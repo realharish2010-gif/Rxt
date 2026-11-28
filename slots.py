@@ -171,6 +171,8 @@ def due(now=None, wanted=None, manual=False, force=False, auto_publish=True):
     last = latest()
     waiting = (not auto_publish and last.get("local_day") == day and not last.get("posted")
                and last.get("slot"))  # made, waiting for a manual publish
+    blocked = (last.get("slot") if last.get("local_day") == day and not last.get("posted")
+               and last.get("blocked") else None)  # Instagram blocked it: don't retry this slot today
     rows = today_schedule(day)
 
     if wanted and wanted not in ("", "next"):
@@ -194,13 +196,17 @@ def due(now=None, wanted=None, manual=False, force=False, auto_publish=True):
         if r["slot"] in done or r["slot"] == waiting:
             continue
         start, end = at(day, r["time"]), at(day, r["window_end"])
+        if start <= now < end and r["slot"] == blocked:
+            return None, None, (f"Instagram blocked the {blocked} post at "
+                                f"{dt.datetime.fromisoformat(last['blocked']['at']).astimezone(tz()):%H:%M}, "
+                                "so this slot is not retried today (the next slot tries again)")
         if start <= now < end:
             late = int((now - start).total_seconds() // 60)
             return r["slot"], r["time"], (f"{r['slot']} slot planned for {r['time']} ({r['why']})"
                                           + (f", running {late} min after" if late >= 5 else ""))
     if manual:  # a person pressed Run: post the next open slot early
         for r in rows:
-            if r["slot"] not in done and r["slot"] != waiting and now < at(day, r["window_end"]):
+            if r["slot"] not in done and r["slot"] not in (waiting, blocked) and now < at(day, r["window_end"]):
                 return r["slot"], r["time"], f"manual run: posting the {r['slot']} slot early"
         if force:
             return "extra", now.strftime("%H:%M"), "manual run with force: an extra post"

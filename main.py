@@ -444,15 +444,50 @@ def publish():
             print(f"Skipping: {why}. Run the publish workflow with 'force' ticked to post anyway.")
             return
     uid = os.environ["IG_USER_ID"]
+    # A post made by an earlier run is a retry. Instagram sometimes puts a post live and still
+    # answers with an error, so look for it on the account before posting it a second time.
+    if post.get("run_id") != os.environ.get("GITHUB_RUN_ID"):
+        live = find_live_post(uid, post["caption"])
+        if live:
+            print("This post is already live on Instagram (an earlier run's publish call errored "
+                  "after it went up). Recording it as posted instead of posting it again.")
+            log_published(post, day, local, {"id": live}, done_today)
+            return
+    try:
+        media = {"id": send_to_instagram(post, uid)}
+    except SystemExit as e:
+        msg = str(e.code)
+        print("Publishing failed, checking whether the post went live anyway...", flush=True)
+        time.sleep(20)  # give Instagram a moment to list a post it has just made
+        live = find_live_post(uid, post["caption"])
+        if live:
+            print("The post is live on Instagram even though Instagram returned this error:", msg)
+            log_published(post, day, local, {"id": live}, done_today)
+            return
+        if is_block(msg):
+            # Retrying every 30 minutes while Instagram is blocking the account only adds to the
+            # calls it is unhappy about. slots.due() leaves this slot alone for the rest of today.
+            post["blocked"] = {"at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
+                               "error": msg[:300]}
+            LATEST.write_text(json.dumps(post, indent=2))
+            print("Instagram is blocking API activity, so this slot will not be retried today. "
+                  "The next slot tries again.")
+        raise
+    log_published(post, day, local, media, done_today)
+
+
+def send_to_instagram(post, uid):
+    """Post the carousel or Reel and return its media id. Exits with Instagram's error text."""
     if post.get("format") == "reel":
         import reels
         check_publish_limit(uid)
-        media = {"id": reels.publish(post, GRAPH, os.environ["IG_TOKEN"], uid)}
-        log_published(post, day, local, media, done_today)
-        return
+        print("Uploading the Reel", flush=True)
+        return reels.publish(post, GRAPH, os.environ["IG_TOKEN"], uid)
     wait_for_urls(post["urls"])
     check_publish_limit(uid)
+    print(f"Creating {len(post['urls'])} slide containers", flush=True)
     kids = [api(f"{uid}/media", image_url=u, is_carousel_item="true")["id"] for u in post["urls"]]
+    print("Creating the carousel container", flush=True)
     parent = api(f"{uid}/media", media_type="CAROUSEL", children=",".join(kids), caption=post["caption"])["id"]
     for _ in range(20):
         status = requests.get(
@@ -465,8 +500,43 @@ def publish():
         if status == "ERROR":
             sys.exit("Instagram could not process the carousel")
         time.sleep(5)
-    media = api(f"{uid}/media_publish", creation_id=parent)
-    log_published(post, day, local, media, done_today)
+    print("Publishing the carousel", flush=True)
+    return api(f"{uid}/media_publish", creation_id=parent).get("id")
+
+
+BLOCK_SIGNS = ("2207051", "5258005", "Action is blocked", "API access blocked", "request limit reached")
+
+
+def is_block(msg):
+    """True for Instagram's anti-spam / rate blocks (not for a bad image or a broken token)."""
+    return any(s.lower() in msg.lower() for s in BLOCK_SIGNS)
+
+
+def _norm(text):
+    return " ".join((text or "").split())[:150]
+
+
+def find_live_post(uid, caption, hours=24):
+    """Id of a post on the account from the last `hours` with this caption, or None.
+    One GET of the 5 newest posts; any failure counts as "not found"."""
+    try:
+        r = requests.get(f"{GRAPH}/{uid}/media",
+                         params={"fields": "id,caption,timestamp", "limit": 5,
+                                 "access_token": os.environ["IG_TOKEN"]}, timeout=30)
+        rows = r.json().get("data") or []
+    except (requests.RequestException, ValueError) as e:
+        print("Could not look up recent posts:", e)
+        return None
+    since = dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=hours)
+    want = _norm(caption)
+    for m in rows:
+        try:
+            when = dt.datetime.strptime(m.get("timestamp", ""), "%Y-%m-%dT%H:%M:%S%z")
+        except ValueError:
+            continue
+        if when >= since and want and _norm(m.get("caption")) == want:
+            return m.get("id")
+    return None
 
 
 def log_published(post, day, local, media, done_today):
