@@ -253,5 +253,23 @@
     "media_id": "17898853050428605",
     "forced": false,
     "at": "2026-11-28T08:48:30+00:00"
+  },
+  {
+    "day": "2026-11-28",
+    "folder": "2026-11-28_135451",
+    "topic": "The 'Emergency Fund vs. Debt Repayment' Myth",
+    "template": "brutal",
+    "hook": "Stop Using All Your Cash to Pay Debt",
+    "content_type": "myth vs fact",
+    "hook_style": "common mistake",
+    "topic_area": "emergency fund",
+    "angle": "educational",
+    "slot": "evening",
+    "post_time": "19:00",
+    "local_day": "2026-11-28",
+    "format": "carousel",
+    "media_id": "18134097943808470",
+    "forced": false,
+    "at": "2026-11-28T14:38:27+00:00"
   }
 ]
