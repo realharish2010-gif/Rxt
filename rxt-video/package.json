@@ -1,0 +1,24 @@
+{
+  "name": "rxt-video",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "audio": "node scripts/gen-audio.mjs",
+    "studio": "remotion studio",
+    "stills": "remotion still RxtIntro out/still-open.png --frame=60 && remotion still RxtIntro out/still-ring.png --frame=150 && remotion still RxtIntro out/still-close.png --frame=1160",
+    "render": "npm run audio && remotion render RxtIntro out/rxt-intro.mp4 --codec=h264"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.547",
+    "@remotion/fonts": "^4.0.547",
+    "@remotion/media-utils": "^4.0.547",
+    "@remotion/transitions": "^4.0.547",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "remotion": "^4.0.547"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.3",
+    "typescript": "^7.0.2"
+  }
+}
