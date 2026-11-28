@@ -155,7 +155,10 @@ creator content, not a slideshow and not generic AI filler:
 - 6 to 9 scenes in total; each scene is ONE idea, 2 to 4 seconds of speech (6 to 14 words).
 - Use at least 3 different scene types, and at least two visual ones (counter, bars, compare, list).
 - Every number must be a clearly hypothetical example ("say you earn ₹40,000") or a widely
-  accepted rule of thumb; never present invented statistics or studies as facts.
+  accepted rule of thumb; never present invented statistics or studies as facts, and never
+  claim what "most people" or "everyone" does.
+- A bold hook is fine, fear is not: no "kills", "destroys", "ruins", "trap", "before it's too
+  late". Be surprising and calm, like a sharp teacher, not an alarm.
 - On-screen text is short and punchy and never just repeats the whole spoken line.
 - Spoken lines are conversational, fast and specific; one concrete example beats three vague tips.
 - The last scene is "cta": a short line that ties back to the hook (so the loop rewatches well),
@@ -207,21 +210,33 @@ def as_carousel(data):
 
 
 def review_script(data, ask):
-    """A strict editor pass on every Reel: rules, accuracy, and whether it is genuinely good."""
+    """A strict editor pass on every Reel. Only real problems (a broken Rule, a wrong or made-up
+    fact) block it; style notes go back to the writer for the next draft but never cost the
+    slot its Reel. Returns (ok, blocking problems, style notes)."""
+    hook_words = len(data["scenes"][0].get("say", "").split())
     prompt = f"""You are a strict editor for {CFG['brand']}'s Instagram Reels.
 Rules: {CFG.get('rules', '')}
-Flag a problem if the Reel script below:
-- breaks any Rule (product picks, promised or implied returns, personal advice, hype, fear, urgency)
-- states a statistic, study or "fact" that is not a widely accepted principle or a clearly
-  hypothetical example, or gets any money concept wrong
-- has a weak hook (generic, a greeting, slow, or over 8 spoken words) or is clickbait the Reel does not pay off
-- is vague or repetitive, has scenes that do not move the idea forward, or on-screen text that is
-  too long to read in the time
-- would feel like low-effort AI content (empty phrases like "unlock", "game-changer", "journey")
+Sort every problem you find into one of two lists.
+"blocking" (the Reel must not be posted), only for:
+- breaking a Rule: naming or recommending a specific product, fund, stock or loan; promising or
+  implying returns; personalised advice ("you should put your money in X"); hype, fear or urgency
+  (e.g. "kills your savings", "before it's too late")
+- a statistic, study or "fact" that is made up or not a widely accepted principle, or a money
+  concept explained wrongly
+"notes" (worth fixing, but the Reel can still go out), for everything else: a hook that could be
+sharper, a vague or slow scene, on-screen text that is a bit long, phrasing that feels generic.
+Do NOT flag as blocking:
+- a general action step or rule of thumb ("keep your emergency fund in a separate account",
+  "pay at least the minimum"). The Rules require one concrete action step per scene; that is not
+  personalised advice.
+- hook length: it is checked in code (this hook has {hook_words} spoken words, the limit is 8).
+- a clearly hypothetical example number ("say you save Rs 2,000 a month").
 Script: {json.dumps(data, ensure_ascii=False)}
-Return ONLY JSON: {{"ok": true, "problems": ["..."]}}"""
-    r = ask(prompt, lambda d: isinstance(d.get("ok"), bool))
-    return r["ok"], [str(x) for x in r.get("problems", [])][:6]
+Return ONLY JSON: {{"blocking": ["..."], "notes": ["..."]}}"""
+    r = ask(prompt, lambda d: isinstance(d.get("blocking"), list))
+    blocking = [str(x) for x in r.get("blocking", [])][:6]
+    notes = [str(x) for x in r.get("notes", [])][:6]
+    return not blocking, blocking, notes
 
 
 def write_script(history, chosen, ask, remake=None, feedback=""):
@@ -248,9 +263,11 @@ def write_script(history, chosen, ask, remake=None, feedback=""):
             print(f"Reel script draft {draft + 1} failed: {e}")
             time.sleep(20)
             continue
-        problems = []
+        problems, notes = [], []
         try:
-            ok, problems = review_script(data, ask)
+            ok, problems, notes = review_script(data, ask)
+            if notes:
+                print("Reel editor notes (not blocking):", notes)
             if ok and (trend or promo_angle):
                 flat = as_carousel(data)
                 if promo_angle:
@@ -264,7 +281,7 @@ def write_script(history, chosen, ask, remake=None, feedback=""):
             return data
         print("Reel script review failed:", problems)
         extra = feedback + ("\n\nAn editor rejected the previous draft for these reasons; fix all of them:\n"
-                            + "\n".join(f"- {p}" for p in problems))
+                            + "\n".join(f"- {p}" for p in problems + notes))
     return None
 
 
