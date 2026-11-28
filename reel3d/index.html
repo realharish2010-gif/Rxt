@@ -1,0 +1,194 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+  html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#04331f;font-family:'Inter',sans-serif}
+  canvas{position:absolute;inset:0}
+  .ov{position:absolute;left:0;right:0;text-align:center;color:#fff;opacity:0;will-change:transform,opacity}
+  .kicker{font-weight:700;font-size:40px;letter-spacing:8px;text-transform:uppercase;color:#F2C94C}
+  .big{font-family:'Inter Display','Inter',sans-serif;font-weight:800;font-size:112px;line-height:1.02;letter-spacing:-3px;padding:0 70px;text-shadow:0 8px 40px rgba(0,0,0,.35)}
+  .big em{font-style:normal;color:#F2C94C}
+  .sub{font-weight:500;font-size:46px;line-height:1.3;padding:0 110px;color:#e6f4ec}
+  .lab{position:absolute;color:#fff;text-align:center;width:300px;margin-left:-150px;opacity:0}
+  .lab b{display:block;font-family:'Inter Display';font-weight:800;font-size:96px;letter-spacing:-2px}
+  .lab span{font-weight:600;font-size:40px;letter-spacing:3px;text-transform:uppercase;color:#cfe9dc}
+  #brand{position:absolute;top:70px;left:0;right:0;text-align:center;color:#fff;font-weight:700;font-size:34px;letter-spacing:6px;opacity:.85}
+  #brand i{font-style:normal;color:#F2C94C}
+  #flash{position:absolute;inset:0;background:#F2C94C;opacity:0}
+  #vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 45%,rgba(0,0,0,.45) 100%)}
+  #foot{position:absolute;bottom:70px;left:0;right:0;text-align:center;color:#a9cdbb;font-size:28px;font-weight:500;opacity:0}
+</style></head>
+<body>
+<div id="vig"></div>
+<div id="brand">RXT <i>•</i> FINANCIAL HEALTH CLINIC</div>
+
+<div class="ov" id="t1a" style="top:250px"><div class="kicker">Payday</div><div class="big" style="margin-top:24px">Your salary<br>lands…</div></div>
+<div class="ov" id="t1b" style="top:1380px"><div class="big">…and <em>vanishes</em><br>by the 20th?</div></div>
+
+<div class="ov" id="t2" style="top:230px"><div class="kicker">Simple fix</div><div class="big" style="margin-top:24px">The <em>50/30/20</em><br>rule</div></div>
+<div class="lab" id="l1"><b>50%</b><span>Needs</span></div>
+<div class="lab" id="l2"><b>30%</b><span>Wants</span></div>
+<div class="lab" id="l3"><b style="color:#F2C94C">20%</b><span>Savings</span></div>
+<div class="ov" id="t2s" style="top:1560px"><div class="sub">Rent, bills, groceries · fun, eating out · your future</div></div>
+
+<div class="ov" id="t3" style="top:230px"><div class="kicker">Step 1</div><div class="big" style="margin-top:24px">Build an<br><em>emergency fund</em></div></div>
+<div class="ov" id="t3s" style="top:1500px"><div class="big" style="font-size:150px" id="cnt">0</div><div class="sub" style="margin-top:6px">months of expenses — aim for 3 to 6</div></div>
+
+<div class="ov" id="t4" style="top:230px"><div class="kicker">Step 2</div><div class="big" style="margin-top:24px">Pay <em>yourself</em><br>first</div></div>
+<div class="ov" id="t4s" style="top:1660px"><div class="sub">Set an auto-transfer to savings<br>the day your salary arrives.</div></div>
+
+<div class="ov" id="t5" style="top:1180px"><div class="big" style="font-size:96px">Better money<br>starts with <em>clarity</em></div><div class="sub" style="margin-top:40px;font-weight:700;color:#F2C94C;font-size:52px">Follow @testrxt</div></div>
+<div id="foot">Educational content only. Not personalised financial advice.</div>
+<div id="flash"></div>
+
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {FontLoader} from 'three/addons/loaders/FontLoader.js';
+import {TextGeometry} from 'three/addons/geometries/TextGeometry.js';
+
+const W=1080,H=1920;
+const renderer=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
+renderer.setSize(W,H);renderer.setPixelRatio(1);
+renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+document.body.prepend(renderer.domElement);
+
+const scene=new THREE.Scene();
+const pm=new THREE.PMREMGenerator(renderer);
+scene.environment=pm.fromScene(new RoomEnvironment(),0.04).texture;
+
+// gradient background
+{const c=document.createElement('canvas');c.width=4;c.height=512;const g=c.getContext('2d');
+ const gr=g.createLinearGradient(0,0,0,512);gr.addColorStop(0,'#0a6b45');gr.addColorStop(.55,'#064a30');gr.addColorStop(1,'#021f14');
+ g.fillStyle=gr;g.fillRect(0,0,4,512);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;scene.background=t;}
+
+const cam=new THREE.PerspectiveCamera(38,W/H,0.1,200);
+scene.add(new THREE.HemisphereLight(0xffffff,0x0a3d28,0.6));
+const key=new THREE.DirectionalLight(0xfff3d6,2.6);key.position.set(6,12,9);key.castShadow=true;
+key.shadow.mapSize.set(2048,2048);Object.assign(key.shadow.camera,{left:-12,right:12,top:12,bottom:-12,near:1,far:40});scene.add(key);
+const rim=new THREE.DirectionalLight(0x7dffc4,1.4);rim.position.set(-8,4,-6);scene.add(rim);
+
+// seeded rng
+let seed=7;const rnd=()=>((seed=(seed*16807)%2147483647)-1)/2147483646;
+
+// materials
+const gold=new THREE.MeshStandardMaterial({color:0xF2C94C,metalness:1,roughness:0.28});
+const goldDark=new THREE.MeshStandardMaterial({color:0xd9a92a,metalness:1,roughness:0.35});
+function faceTex(){const c=document.createElement('canvas');c.width=c.height=512;const g=c.getContext('2d');
+ g.fillStyle='#F2C94C';g.fillRect(0,0,512,512);g.strokeStyle='#b88a1c';g.lineWidth=18;g.beginPath();g.arc(256,256,214,0,7);g.stroke();
+ g.lineWidth=5;g.beginPath();g.arc(256,256,190,0,7);g.stroke();
+ g.fillStyle='#a87a12';g.font='bold 270px "DejaVu Sans"';g.textAlign='center';g.textBaseline='middle';g.fillText('₹',256,272);
+ const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t;}
+const ftex=faceTex();
+const faceMat=new THREE.MeshStandardMaterial({map:ftex,metalness:1,roughness:0.3,bumpMap:ftex,bumpScale:2});
+const coinGeo=new THREE.CylinderGeometry(1,1,0.16,72);
+function coin(s=1){const m=new THREE.Mesh(coinGeo,[goldDark,faceMat,faceMat]);m.scale.setScalar(s);m.castShadow=m.receiveShadow=true;return m;}
+
+const ease=x=>x<0?0:x>1?1:1-Math.pow(1-x,3);
+const eio=x=>x<0?0:x>1?1:x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const back=x=>{x=Math.min(Math.max(x,0),1);const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2);};
+const cl=(x,a,b)=>Math.min(Math.max((x-a)/(b-a),0),1);
+
+const floor=new THREE.Mesh(new THREE.CircleGeometry(30,64),new THREE.ShadowMaterial({opacity:0.35}));
+floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;scene.add(floor);
+
+// ---------- Scene 1: coin rain + hero coin
+const g1=new THREE.Group();scene.add(g1);
+const hero=coin(2.2);g1.add(hero);
+const rain=[];for(let i=0;i<46;i++){const c=coin(0.35+rnd()*0.45);c.userData={x:(rnd()-.5)*12,z:(rnd()-.5)*8-2,d:rnd()*1.6,sp:1+rnd()*2,r:rnd()*6,v:4+rnd()*4};g1.add(c);rain.push(c);}
+
+// ---------- Scene 2: bars
+const g2=new THREE.Group();scene.add(g2);
+const barMats=[new THREE.MeshStandardMaterial({color:0x10a56b,metalness:.2,roughness:.25}),
+               new THREE.MeshStandardMaterial({color:0xf4f7f5,metalness:.1,roughness:.3}),gold];
+const bars=[50,30,20].map((v,i)=>{const geo=new THREE.BoxGeometry(2.2,1,2.2);geo.translate(0,.5,0);
+ const m=new THREE.Mesh(geo,barMats[i]);m.position.x=(i-1)*3;m.castShadow=m.receiveShadow=true;m.userData.h=v/50*6.5;g2.add(m);return m;});
+const barCoins=[];for(let i=0;i<5;i++){const c=coin(0.8);c.position.set(3,0,0);g2.add(c);barCoins.push(c);}
+
+// ---------- Scene 3: coin stack
+const g3=new THREE.Group();scene.add(g3);
+const STACK=27;const stack=[];
+for(let i=0;i<STACK;i++){const c=coin(1.15);c.userData={j:(rnd()-.5)*.12,k:(rnd()-.5)*.12,r:rnd()*6};g3.add(c);stack.push(c);}
+const side=[];for(let s=0;s<2;s++)for(let i=0;i<8;i++){const c=coin(1.0);c.position.set(s?2.8:-2.8,0.08+i*0.17,s?-1.2:-0.6);c.rotation.y=rnd()*6;g3.add(c);side.push(c);}
+
+// ---------- Scene 4: glass jar filling
+const g4=new THREE.Group();scene.add(g4);
+const glass=new THREE.MeshPhysicalMaterial({color:0xffffff,metalness:0,roughness:0.05,transmission:1,thickness:0.4,ior:1.4,transparent:true,opacity:1,side:THREE.DoubleSide});
+const jarPts=[];for(let i=0;i<=20;i++){const y=i/20*6;let r=2.4;if(y>5.1)r=2.4-(y-5.1)*0.7;if(y<0.3)r=2.4-(0.3-y)*1.5;jarPts.push(new THREE.Vector2(r,y));}
+const jar=new THREE.Mesh(new THREE.LatheGeometry(jarPts,72),glass);g4.add(jar);
+const lid=new THREE.Mesh(new THREE.CylinderGeometry(1.95,1.95,0.45,64),new THREE.MeshStandardMaterial({color:0x087A50,metalness:.6,roughness:.3}));lid.position.y=6.25;lid.castShadow=true;g4.add(lid);
+const JC=70;const jarCoins=[];
+for(let i=0;i<JC;i++){const c=coin(0.62);const layer=Math.floor(i/7),k=i%7;const a=k/7*Math.PI*2+layer*0.7;const rr=k===0?0:1.35;
+ c.userData={tx:Math.cos(a)*rr*(k?1:0)+(rnd()-.5)*.2,tz:Math.sin(a)*rr*(k?1:0)+(rnd()-.5)*.2,ty:0.25+layer*0.36,rx:(rnd()-.5)*.6,rz:(rnd()-.5)*.6,ry:rnd()*6,sx:(rnd()-.5)*5};g4.add(c);jarCoins.push(c);}
+
+// ---------- Scene 5: RXT logo
+const g5=new THREE.Group();scene.add(g5);
+let logo=null;const orbit=[];
+for(let i=0;i<14;i++){const c=coin(0.45);c.userData={a:i/14*Math.PI*2,r:3.4+rnd()*.6,y:(rnd()-.5)*2.5,s:rnd()*6};g5.add(c);orbit.push(c);}
+const fontP=new Promise(res=>new FontLoader().load('./node_modules/three/examples/fonts/helvetiker_bold.typeface.json',f=>{
+ const geo=new TextGeometry('RXT',{font:f,size:1.75,depth:0.7,curveSegments:14,bevelEnabled:true,bevelThickness:.14,bevelSize:.08,bevelSegments:6});
+ geo.center();logo=new THREE.Mesh(geo,[gold,goldDark]);logo.castShadow=true;g5.add(logo);res();}));
+
+const $=id=>document.getElementById(id);
+function show(id,t,a,b,dy=60){const el=$(id);const i=ease(cl(t,a,a+.45)),o=1-cl(t,b-.35,b);el.style.opacity=Math.min(i,o);el.style.transform=`translateY(${(1-i)*dy - (1-o)*30}px)`;}
+
+const SC=[0,4.6,10.2,15.4,20.2,25];
+window.DURATION=25;
+const proj=new THREE.Vector3();
+
+window.renderAt=function(t){
+  document.querySelectorAll('.ov,.lab').forEach(e=>e.style.opacity=0);
+  const s=SC.findIndex((v,i)=>t>=v&&t<SC[i+1]);
+  [g1,g2,g3,g4,g5].forEach((g,i)=>g.visible=i===s);
+  // flash transitions
+  let f=0;for(const b of SC.slice(1,5)){const d=t-b;if(d>-.12&&d<.3)f=Math.max(f,d<0?(d+.12)/.12:1-d/.3);} $('flash').style.opacity=f*0.85;
+
+  if(s===0){const lt=t;
+    cam.position.set(Math.sin(lt*.25)*2,4.2-lt*.25,15-lt*.5);cam.lookAt(0,3.2,0);
+    const h=back(cl(lt,0.1,1.2));hero.position.set(0,2.7+ (1-h)*8,0);
+    hero.rotation.set(Math.PI/2+Math.sin(lt*1.3)*.18,0,lt*2.2+(1-h)*6);
+    for(const c of rain){const u=c.userData;const tt=Math.max(lt-u.d,0);let y=16-tt*u.v;const land=0.1;if(y<land)y=land;
+      c.position.set(u.x,y,u.z);c.rotation.set(y>land?u.r+tt*u.sp*3:Math.PI/2*0, u.r, y>land?tt*u.sp*2:0);}
+    // salary vanishes: hero shrinks late
+    const v=cl(lt,3.4,4.4);hero.scale.setScalar(2.2*(1-eio(v)*0.85));
+    show('t1a',t,0.15,2.4);show('t1b',t,2.3,4.55);
+  }
+  if(s===1){const lt=t-SC[1];
+    cam.position.set(Math.sin(lt*.14-.35)*29,8+lt*.2,Math.cos(lt*.14-.35)*29);cam.lookAt(0,5.6,0);cam.updateMatrixWorld();
+    bars.forEach((b,i)=>{const p=back(cl(lt,0.6+i*.35,1.6+i*.35));b.scale.y=Math.max(p*b.userData.h,0.001);});
+    barCoins.forEach((c,i)=>{const p=cl(lt,2.4+i*.35,3.0+i*.35);const top=bars[2].userData.h+0.1+i*0.17;
+      c.position.set(3,top+(1-ease(p))*7,0);c.rotation.set(0,p*6,0);c.visible=p>0;});
+    show('t2',t,SC[1]+.1,SC[2]);show('t2s',t,SC[1]+2.6,SC[2]);
+    ['l1','l2','l3'].forEach((id,i)=>{const b=bars[i];proj.set(b.position.x,b.scale.y+(i===2?1.2:0.2),1.1).project(cam);
+      const el=$(id);el.style.left=((proj.x+1)/2*W)+'px';el.style.top=((1-proj.y)/2*H-190)+'px';
+      el.style.opacity=Math.min(ease(cl(lt,1.4+i*.35,1.9+i*.35)),1-cl(t,SC[2]-.35,SC[2]));});
+  }
+  if(s===2){const lt=t-SC[2];
+    cam.position.set(Math.sin(lt*.3)*10,3+lt*.5,17-lt*.2);cam.lookAt(0,1.6+lt*.55,0);
+    const per=3.6/STACK;
+    stack.forEach((c,i)=>{const u=c.userData;const st=0.3+i*per*1.0;const p=cl(lt,st,st+.45);const ty=0.1+i*0.19;
+      c.visible=p>0;c.position.set(u.j,ty+(1-ease(p))*9,u.k);c.rotation.set((1-p)*2,u.r+(1-p)*4,0);});
+    side.forEach((c,i)=>c.visible=lt>0.1);
+    $('cnt').textContent=Math.round(cl(lt,.4,4.0)*6);
+    show('t3',t,SC[2]+.1,SC[3]);show('t3s',t,SC[2]+.5,SC[3]);
+  }
+  if(s===3){const lt=t-SC[3];
+    cam.position.set(Math.sin(lt*.22+.5)*18,8-lt*.2,Math.cos(lt*.22+.5)*18);cam.lookAt(0,3.9,0);
+    jarCoins.forEach((c,i)=>{const u=c.userData;const st=0.2+i*0.05;const p=cl(lt,st,st+.55);const e=eio(p);
+      c.visible=p>0;const sy=12;c.position.set(u.tx+u.sx*(1-e)*(1-e),u.ty+(sy-u.ty)*(1-e)*(1-e)+Math.sin(e*Math.PI)*1.2*(1-e),u.tz);
+      c.rotation.set(u.rx+(1-e)*8,u.ry,u.rz+(1-e)*5);});
+    lid.position.y=6.25+ (1-back(cl(lt,4.0,4.6)))*4;lid.rotation.y=(1-cl(lt,4,4.6))*3;
+    show('t4',t,SC[3]+.1,SC[4]);show('t4s',t,SC[3]+.8,SC[4]);
+  }
+  if(s===4){const lt=t-SC[4];
+    cam.position.set(Math.sin(lt*.15)*1.5,3.6,24-ease(cl(lt,0,2))*3);cam.lookAt(0,2.6,0);
+    if(logo){const p=back(cl(lt,0.1,1.3));logo.position.set(0,5.4,0);logo.scale.setScalar(Math.max(p,0.001));
+      logo.rotation.set(0.08,(1-ease(cl(lt,0.1,1.8)))*Math.PI*2+Math.sin(lt*1.1)*.18,0);}
+    orbit.forEach(c=>{const u=c.userData;const a=u.a+lt*.6;const e=ease(cl(lt,.3,1.4));c.position.set(Math.cos(a)*u.r*e,5.4+u.y+Math.sin(lt*1.5+u.s)*.2,Math.sin(a)*u.r*e);c.rotation.set(lt*2+u.s,u.s,lt);});
+    show('t5',t,SC[4]+.9,SC[5]+5);$('foot').style.opacity=ease(cl(lt,1.4,2))*0.9;
+  } else $('foot').style.opacity=0;
+  renderer.render(scene,cam);
+};
+fontP.then(()=>{window.READY=true;});
+</script></body></html>

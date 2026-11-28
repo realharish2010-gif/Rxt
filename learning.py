@@ -57,7 +57,7 @@ DIMENSIONS = {"content_type": "content_types", "hook_style": "hook_styles", "top
 # promotional = a creative post about RXT itself (promo.py), told through a promo_angle
 ANGLES = ["educational", "trend-tied", "general trends", "promotional"]
 OLD_ANGLES = {"evergreen": "educational"}  # earlier name, still found in older logs
-TAGS = (*DIMENSIONS, "angle", "promo_angle", "trend", "slot", "post_time", "local_day", "format", "remake_of")  # what each post is logged with, besides topic/template/hook
+TAGS = (*DIMENSIONS, "angle", "promo_angle", "trend", "slot", "post_time", "local_day", "format", "remake_of", "reel_style")  # what each post is logged with, besides topic/template/hook
 LABELS = {"content_type": "Content type", "hook_style": "Hook style", "topic_area": "Topic area",
           "template": "Template", "angle": "Angle", "promo_angle": "Promotional angle",
           "slot": "Time slot", "post_time": "Posting time", "format": "Format (carousel or Reel)"}
@@ -76,8 +76,10 @@ def load_store():
     return json.loads(STORE.read_text()) if STORE.exists() else {}
 
 
-def measured_posts(store=None):
-    """Measured posts, oldest first, limited to the newest `window`."""
+def measured_posts(store=None, ready_made=False):
+    """Measured posts, oldest first, limited to the newest `window`. Ready-made posts from the
+    queue (queued.py, tagged reel_style) are left out unless ready_made=True: they are one-off
+    experiments, so they show in the report but never steer what Gemini makes next."""
     store = load_store() if store is None else store
     import slots  # here, not at the top: slots imports this module
 
@@ -86,7 +88,8 @@ def measured_posts(store=None):
 
     posts = [{**r, "angle": OLD_ANGLES.get(r.get("angle"), r.get("angle")), "slot": slot(r),
               "format": r.get("format") or "carousel"}
-             for r in store.values() if r.get("metrics", {}).get("reach") is not None]
+             for r in store.values() if r.get("metrics", {}).get("reach") is not None
+             and (ready_made or not r.get("reel_style"))]
     posts.sort(key=lambda r: r["posted_at"])
     return posts[-settings()["window"]:]
 
@@ -442,7 +445,7 @@ def prompt_block(chosen):
 
 def write_report(store, status="ok"):
     s = settings()
-    posts = scored(measured_posts(store))
+    posts = scored(measured_posts(store, ready_made=True))
     out = ["# What works on Instagram", "",
            f"Updated {now():%Y-%m-%d %H:%M} UTC. Each post is measured once, "
            f"{s['measure_after_days']} days after it goes out. Score = "
