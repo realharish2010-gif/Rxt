@@ -1,26 +1,8 @@
 {
   "hashtag_ids": {},
-  "updated": "2026-11-28T13:53:42+00:00",
-  "candidates": 166,
+  "updated": "2026-11-28T16:13:22+00:00",
+  "candidates": 167,
   "picks": [
-    {
-      "id": "bank-of-india-raises-mclr-on-overnight-one-month-loans-revis",
-      "kind": "news",
-      "headline": "Bank of India raises MCLR on overnight, one-month loans; revised rates effective December 1 - CNBC TV18",
-      "source": "CNBC TV18",
-      "link": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxOcXZlaGZFMWd2WFlsMi03Q1dzM1hjNWxSSHJvRHhNMTdjc2k3RU1fcWlmOXZISVdjbXNmazRXQm1neGwwczloRGRuWG55VzFCYXFnR3ZNZ0ZrbktlUHIzWkhyVzUyUXNlVVBrbFR0dy1HSWpQNUpmSFlRNlpvaFppeDZ1ZHYtXzA1NExoQlpRLUpXQVhySTZZNVlrYmo3X3kyWjJqWG5aR29aM1cyTjJOeUd5RHNHQUZ2ZFplY2NhdmJGNzN5X0ljb1hDeXF6dm11NXZxb1BHWUJQNWZR0gHiAUFVX3lxTFAwT1otZVpiZ0NsSnE2WW1MT3ViWXdVX3N4ZXlRM1FpMEZ6QlpjaERnVlI3dkgtNjFtN0dNY3NGYVZGNW5hYzJjY0FvZTVjM09mZl9RQ2ZpQzJUWnQ2MlhHN3RGQ084QUtpQ0NiLWFmd3g5cTBJSlYxQ285ZXVtLVZRTzNQbWFpMGljVkstX2dMdGZRN0RHS2ZIWldZZmpndFZEcDRNOVRDZFpWVVRLU0NtS3VBTm5hbkZZTXZad1Q1ZGJjaENoOTlubWRMZktQTkM4bVlBZzRIVEVyR3BUMVdFUkE?oc=5",
-      "published": "2026-11-27T15:24:19+00:00",
-      "topic_area": "debt",
-      "angle": "How lending benchmark rate adjustments affect loan borrowing costs and how to calmly check your repayment terms when rates shift.",
-      "facts": [
-        "Bank of India raises MCLR on overnight, one-month loans",
-        "revised rates effective December 1"
-      ],
-      "avoid": "Do not criticize or recommend specific banks or predict where loan interest rates will go next.",
-      "relevance": 4,
-      "evergreen_ok": true,
-      "format": "news content"
-    },
     {
       "id": "robotic-surgery-how-much-will-your-health-insurance-policy-a",
       "kind": "news",
@@ -29,11 +11,11 @@
       "link": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxOYXItcXhVUXVmSHJXZ21IQUZVS0JLM0hJbnFoX0lXdlgyczNacDVLVE1IN3JzOU5mSU1Zb2FmTGkwTUpjV0tQU1FLZm9qNVFCZ2JTZDlDOGM4a0xvOENmNUFaLTFoSHRtZXotRFpndkRsMVNZX0o4TnN1eTVkbGJfWUZZcF9OR1hJMDRiN3B2bGNldnNRaTc4eTVFSkFpbXlFcGRwTVdFbGtNdHoyOHlrNzV5OVdDeHVUNnE4dUIwOUQ2WFctcUZSOXhPem5YWnRrVGk3WWhCZ2dwS2NseUJ1RjFEUDU2OXBGMXfSAeoBQVVfeXFMTmFyLXF4VVF1ZkhyV2dtSEFGVUtCSzNISW5xaF9JV3ZYMnMzWnA1S1RNSDdyczlOZklNWW9hZkxpME1KY1dLUFNRS2ZvajVRQmdiU2Q5QzhjOGtMbzhDZjVBWi0xaEh0bWV6LURaZ3ZEbDFTWV9KOE5zdXk1ZGxiX1lGWXBfTkdYSTA0YjdwdmxjZXZzUWk3OHk1RUpBaW15RXBkcE1XRWxrTXR6Mjh5azc1eTlXQ3h1VDZxOHVCMDlENlhXLXFGUjl4T3puWFp0a1RpN1loQmdncEtjbHlCdUYxRFA1NjlwRjF3?oc=5",
       "published": "2026-11-26T17:19:48+00:00",
       "topic_area": "insurance basics",
-      "angle": "How sub-limits and modern treatment coverage clauses work in health insurance policies so you are not caught off guard by out-of-pocket hospital costs.",
+      "angle": "Why it is essential to check your health insurance policy for sub-limits and modern treatment caps before an emergency arises.",
       "facts": [
-        "Robotic surgery: How much will your health insurance policy actually pay?"
+        "Robotic surgery coverage raises questions regarding how much health insurance policies will actually pay."
       ],
-      "avoid": "Do not recommend or criticize specific insurers or promote particular medical treatments.",
+      "avoid": "Do not recommend or criticize any specific health insurance company or product.",
       "relevance": 4,
       "evergreen_ok": true,
       "format": "lesson"
@@ -46,40 +28,40 @@
       "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOWUdPRzBDLUdhSGpIRjJUNGVCb21ReEFLWnNqenhCM2lrVmVEUUVSb1Fkakd1Zm1fMXVrcXlXUXdMTDlyRVFvWF9ONkFQQU15aVYwOThHdEN1OVRkLUswdXFmX2d4dUk0REI1MTIxNjN4ZVJ3dko5TS1ISkFMQWp4Z0h1SjBJci1GZGR3Z3IzbGFNQS1tMDhBanpkVVZRTHRJZ0hXTGQ1UkxtUGZXeUFGNVl0M054LTNXay1vMm1mdWJfUExqQWlVOGhyZkg1d9IB0wFBVV95cUxNdlkyeHhaeElJWXlIanFfanNKMUZIY1RLSDRjOVhjMmhoUlowTlg2V2NGNEZKZVoxbm1ZNEEyNHFXU19zRTN5dHprTE5WRjMwN051cmNjN245M3pPcmF5bjRCQ0JWZFZuNVl0blppVjRZSU96WHB6QldubmhvcFhWMnFBVGcwSDF0OVBNZTVjX2YyYmh1V0J1TmZqNk1VbGFNeW1EeUVGeWg0RjhCbl9zZ0NIeGdTTllrTnZTQjl3bjgtQU93dUVHNEtOM2J3bjhMWXlZ?oc=5",
       "published": "2026-11-27T09:57:37+00:00",
       "topic_area": "debt",
-      "angle": "The hidden risks of using personal loans to finance business needs and how to keep personal and business liabilities separate.",
+      "angle": "Why taking on personal debt for business or professional expenses requires careful risk separation and clear repayment plans.",
       "facts": [
-        "Report shows personal borrowing for business grows faster than enterprise loan"
+        "A report shows personal borrowing for business grows faster than enterprise loans."
       ],
-      "avoid": "Do not judge business owners' past borrowing decisions or offer specific commercial credit advice.",
+      "avoid": "Do not judge business owners, recommend specific loan products, or give individual borrowing advice.",
       "relevance": 3,
       "evergreen_ok": true,
       "format": "lesson"
     }
   ],
-  "general_candidates": 123,
+  "general_candidates": 124,
   "general_picks": [
     {
-      "id": "gt-wordle-today-the-answer-and-hints-for-november-27-2026-ma",
+      "id": "gt-kevin-pietersen-turns-phulerawasi-ahead-of-panchayat-seas",
       "kind": "general",
       "format": "general trends",
-      "headline": "Wordle",
-      "story": "Wordle today: The answer and hints for November 27, 2026 - Mashable",
-      "source": "Mashable",
-      "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTFBYVHB3Z2dZYVBBakxZS1ZHZndjYjk2b3RXQ09IcVkxUmFhZVNCZXpFdzByZjNtUU5ha0lkTjJaLUZFSU1XT1RySmlvUDRwUUxMakc1dEpvYXFDUl9aWUhTOFFyRW81QllBN0pzeDdqM0VsZGxMZG93YmNSRQ?oc=5",
-      "published": "2026-11-28T03:06:24+00:00",
+      "headline": "Fictional village life series",
+      "story": "Kevin Pietersen turns Phulerawasi ahead of 'Panchayat Season 5’ premiere, former England cricketer sips - The Times of India",
+      "source": "The Times of India",
+      "link": "https://news.google.com/rss/articles/CBMiygJBVV95cUxQUHhUc3otVXhMdExYUUZvMHhhdjR5TGp0YS05NGF2a25TZ2FlaVh5Z3gyczZyellWQ0tOSUJ5TTQzemlUd00yZmJ0a2U2T3dqVGVMVkNpQTRtMlpJZF80c05faFNKbElCYWtISklDbWJoNk9kU0VQYTd4d2VsRHNvbHREaWFmRjlGemJHNzNMUUdoSXM0ajZ4T0JMNW9ZOENoUkh0dFBNXzZnUVJSSzJCcEdoczdzNkhmdE84cERMQ2JOVlJyZjF5dDJ3NTNvY050RjR6VjVQekZxT2pBdUV2MFQ3VGp5Tk9VM2lNMFR0UzN4TWZtdl9qc25UcThRQnZqRERrdlNYYlE5azdCVndfTk9JU2cxRUhUSmtzcFNucGtuNmxQTmZNel9oTEtDOXN3aml0UUdOTEhLZTJlNlRRUkt0T20tWk9GYlHSAc8CQVVfeXFMUFMzcUFjdGpHYzVWLXFqMEZvMll4UnNfQWhaYkNGLVA2MWRUV0ZQQW9Kb1hCRVN2Q3ZaTUpoT3V2S1c3WWx5bWxBRkVQNDlYcjZfUUplUGN2T0NudjdObVNjZ1k1MjFPUlViOTdSS1VuNzVBcnB3eGpnSnZFTWs0WWZybUkwMHBfX1Y0dlcyM01RQUxRcTJXaFhIWVY1RVZ2Mnp5ODlxbUhqREtTRWpCNXpfN2FOYURWWndOdFRrWkNkb1VFX1NUaWRHOTNucER2SjNSelVyMC1vR3diTDJlWjE2dFZELXVjT2l2QTF5bFNjbVloRHNRNTFLU0pPQUJnaWlKcUdqeDMxcFBlaFFYMG9TNm8wVnRBVGZGb1lqVnluYzdyVDZYR0plMjlfX3Aya1FmYmRORUlMUW54MGNTbkJvbDNKd29wTkttRWdWZEU?oc=5",
+      "published": "2026-11-28T11:01:00+00:00",
       "traffic": "",
-      "topic_area": "money habits and mindset",
-      "why_popular": "It is a widely played daily word puzzle game.",
-      "bridge": "Consistency in guessing the daily Wordle is a lot like checking your budget daily; it's a small, simple habit that builds over time.",
-      "hook": "Your daily financial check-in is like Wordle.",
-      "meme_format": "Things that just make sense",
+      "topic_area": "budgeting",
+      "why_popular": "The upcoming season of the popular village-based web series 'Panchayat' has created a buzz with promotional content.",
+      "bridge": "Even in a simple village, managing the daily 'kharcha' requires clear tracking, just like the characters navigating their local budget.",
+      "hook": "Budgeting secrets from a Phulera resident.",
+      "meme_format": "POV: ...",
       "facts": [
-        "Wordle provides daily hints and answers for users.",
-        "It is a popular, recurring daily puzzle."
+        "Panchayat is a series centered around life in a village.",
+        "Promotional content features public figures participating in the show's theme."
       ],
-      "avoid": "Do not imply that budgeting is a game or that the outcome is based on luck rather than planning.",
+      "avoid": "Do not mention or link to any specific streaming platforms or subscription services.",
       "relevance": 5,
-      "fun": 5
+      "fun": 4
     },
     {
       "id": "gt-ahmedabad-marathon-2026-know-route-map-schedule-and-where",
@@ -91,41 +73,41 @@
       "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxONzdXaHRfTEt2d1RDTk4yMVVEd193ckh2cUlSYmlvODNQNmMtRDlvVzUyU2U5U0R0dXUybDQ2QnVLY1hRVFR1RFlYTWJudjV1aWRIcFprVzJWYzhLdlFyZi1qaV9wU3prVGFMUXh3T3JSTzNLaVNhMzVfV01kaUJEeENVbTNjWVVzZXRDWWtyZFd4YnI1eWJmX1BSTHZOdUk?oc=5",
       "published": "2026-11-27T10:38:00+00:00",
       "traffic": "",
-      "topic_area": "saving",
-      "why_popular": "The event is seeing over 32,000 participant runners.",
-      "bridge": "Just like completing a marathon requires steady pacing rather than sprinting at the start, building savings is a long-term endurance game, not a one-time sprint.",
-      "hook": "Financial success is a marathon, not a sprint.",
-      "meme_format": "none",
+      "topic_area": "financial goals and planning",
+      "why_popular": "More than 32,000 runners are participating in the 10th Adani Ahmedabad Marathon.",
+      "bridge": "Just like a marathon, building financial health is about pacing yourself for the long run, not just one quick sprint.",
+      "hook": "Financial health is a marathon, not a sprint.",
+      "meme_format": "Expectation vs reality",
       "facts": [
-        "The Adani Ahmedabad Marathon is in its 10th edition.",
-        "More than 32,000 runners are participating."
+        "The event features more than 32,000 registered participants.",
+        "It is the 10th edition of the Adani Ahmedabad Marathon."
       ],
-      "avoid": "Do not imply that saving money requires physical exertion or that there is a prize money for saving quickly.",
+      "avoid": "Do not imply that financial goals require extreme endurance or that you need to be an athlete to be financially healthy.",
       "relevance": 4,
       "fun": 4
     },
     {
-      "id": "gt-from-a-rs-2-crore-budget-to-over-rs-450-crore-at-box-offi",
+      "id": "gt-location-dubai-united-arab-emir-instagram",
       "kind": "general",
       "format": "general trends",
-      "headline": "Film Box Office Success",
-      "story": "From A Rs 2 Crore Budget To Over Rs 450 Crore At Box Office: Meet The 3 Women Behind Hanuman Ansh - NDTV",
-      "source": "NDTV",
-      "link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxOZ2gxWmk3b3A5U0VUVHYzVmVpS2pUQ3BidjdiSVpGdktjSF9TZXhWZUlUeGZlVktFaVlVa0ZJSXZrb3k5a1pHNFg0SFpZc0Y2NVI4M0pZS0psNWhPOVVHWmJBNFlfUDNrMG5ycVBtNExQUm5uUUd1WVkwcFRKU2dBSEc1Z296SFNOdkF4UzdRdkstUEd3RFg1Vm02ZEk1TmVwb3B0YzN3OFNQSDBpWGEwbzlXQzMteUtEU0ptWExJWjBpdHFOZWMtVUxkWVV4QTVCZWxMWVgxc9IB3wFBVV95cUxOdWFPbVQ0T2JQaklidUo1ZmtOYXJhQzMyMnZtMmZvZGN1T2V3cVVZN2hhcGJlenFQX28tdklFNUJlWk94dVFVTjd4Q2wtazN0OTZtMm56X1JZTTdFVDN5cDg0MFRJTzJjdmZtWUxST0ZjRWs5cmxTa3R1bV9yUXVlSVBKaFZmZnBmaGtjY05RYnlhaG5BSzdtU3pfVGJFMlBpd1JmdUVkMEFYT202azE3aGNoQWpvN0ZSelk2Vmp0VzRyeG9LWmpIenlITU5YdndPeDNOeVBSU19PaGVGNXJj?oc=5",
-      "published": "2026-11-27T09:41:52+00:00",
+      "headline": "Sari-clad runner",
+      "story": "पारंपरिक भारतीय साडी नेसून एका भारतीय महिलेने दुबईच्या रस्त्यांवर धाव घेतली. भारतीय संस्कृती, परंपरा आणि फिटनेसचा अनोखा संगम यानिमित्ताने पाहायला मिळाला. Location : Dubai, United Arab Emir - Instagram",
+      "source": "Instagram",
+      "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE94eV9XQ3lwR2J5dmUycG5zUGlkUkpxQnhweFRTVnUxNDdDQzN0N2VYZndaNUxtalAzM2JVWE1aTlJRZFQtS0hfQzNDdHNvdkxjODVmU1JB?oc=5",
+      "published": "2026-11-26T06:47:37+00:00",
       "traffic": "",
-      "topic_area": "budgeting",
-      "why_popular": "The film 'Hanuman Ansh' turned a Rs 2 crore budget into over Rs 450 crore.",
-      "bridge": "A successful film plan relies on a clear budget, showing us that when you track your spending, you can achieve big results from small beginnings.",
-      "hook": "Small budget, massive success? It's all in planning.",
-      "meme_format": "Expectation vs reality",
+      "topic_area": "money habits and mindset",
+      "why_popular": "A video of an Indian woman running on the streets of Dubai while wearing a traditional sari has gone viral.",
+      "bridge": "Just like running in a sari, managing money is about finding a way to balance your traditions and values with your practical daily steps.",
+      "hook": "Can you manage money while keeping your style?",
+      "meme_format": "Things that just make sense",
       "facts": [
-        "A film turned a Rs 2 crore budget into Rs 450 crore.",
-        "A 28-day promotional tour helped the film succeed."
+        "A woman was filmed running on the streets of Dubai.",
+        "She was dressed in a traditional Indian sari."
       ],
-      "avoid": "Do not claim that personal finance follows the same exponential scaling or that individuals can replicate this level of profit.",
+      "avoid": "Do not comment on the woman's physical fitness or make gender-based generalizations.",
       "relevance": 3,
-      "fun": 4
+      "fun": 5
     }
   ],
   "patterns": {

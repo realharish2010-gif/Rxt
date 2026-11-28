@@ -1,33 +1,24 @@
 {
   "day": "2026-11-28",
-  "folder": "2026-11-28_135451",
-  "topic": "The 'Emergency Fund vs. Debt Repayment' Myth",
-  "template": "brutal",
-  "content_type": "myth vs fact",
-  "hook_style": "common mistake",
-  "topic_area": "emergency fund",
+  "folder": "2026-11-28_161322",
+  "topic": "Motion-graphics Reel: forgotten subscriptions quietly adding up ($133 a month, $532 a year wasted)",
+  "template": "motion-graphics",
+  "content_type": "common mistakes to avoid",
+  "hook_style": "relatable everyday situation",
+  "topic_area": "budgeting",
   "angle": "educational",
-  "hook": "Stop Using All Your Cash to Pay Debt",
-  "format": "carousel",
+  "format": "reel",
+  "hook": "You're paying for stuff you forgot about.",
+  "reel_style": "motion-graphics",
   "local_day": "2026-11-28",
   "slot": "evening",
   "post_time": "19:00",
   "plan_reasons": {
-    "angle": "educational until there is data on the other types",
-    "content_type": "testing (least tried)",
-    "hook_style": "testing (least tried)",
-    "topic_area": "testing (least tried)",
-    "template": "testing (rotation)"
+    "format": "ready-made Reel from the queue (rxt-intro-subscriptions)"
   },
-  "caption": "Building an emergency buffer and paying off debt don't have to be mutually exclusive. Balancing these two priorities can help protect you from future financial stress. Trying to tackle both at once allows for progress while building a safety net. Do you prioritize building savings or paying down debt first? Save this for later and share it with someone who needs it.\n\n#FinancialHealth #EmergencyFund #DebtManagement #BudgetingTips #PersonalFinance #MoneyManagement #FinancialEducation\n\nEducational content only. This is not personalised financial advice.",
-  "urls": [
-    "https://raw.githubusercontent.com/realharish2010-gif/Rxt/main/posts/2026-11-28_135451/slide_1.jpg",
-    "https://raw.githubusercontent.com/realharish2010-gif/Rxt/main/posts/2026-11-28_135451/slide_2.jpg",
-    "https://raw.githubusercontent.com/realharish2010-gif/Rxt/main/posts/2026-11-28_135451/slide_3.jpg",
-    "https://raw.githubusercontent.com/realharish2010-gif/Rxt/main/posts/2026-11-28_135451/slide_4.jpg",
-    "https://raw.githubusercontent.com/realharish2010-gif/Rxt/main/posts/2026-11-28_135451/slide_5.jpg",
-    "https://raw.githubusercontent.com/realharish2010-gif/Rxt/main/posts/2026-11-28_135451/slide_6.jpg",
-    "https://raw.githubusercontent.com/realharish2010-gif/Rxt/main/posts/2026-11-28_135451/slide_7.jpg"
-  ],
-  "posted": true
+  "caption": "You're paying for stuff you forgot about. 👀\n\nThe gym you stopped going to. Three streaming apps when you watch one. A \"free\" trial that quietly auto-renewed. An app you opened once. Small amounts, every month, and they add up fast.\n\nTry this today: open your bank or card statement, list every recurring payment, and cancel anything you haven't used in the last 30 days. Set a reminder a day before any free trial ends.\n\nHow many subscriptions do you think you're paying for right now? Tell us in the comments.\n\nSave this and share it with someone who needs a money checkup.\n\n#PersonalFinance #MoneyTips #Budgeting #Subscriptions #SavingMoney #FinancialLiteracy #FinancialHealth\n\nEducational content only. This is not personalised financial advice.",
+  "cover_ms": 1500,
+  "queued": "rxt-intro-subscriptions",
+  "run_id": "46163298714",
+  "posted": false
 }
