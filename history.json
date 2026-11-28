@@ -213,5 +213,19 @@
     "local_day": "2026-11-28",
     "slot": "midday",
     "post_time": "14:00"
+  },
+  {
+    "day": "2026-11-28",
+    "topic": "The 'Emergency Fund vs. Debt Repayment' Myth",
+    "template": "brutal",
+    "content_type": "myth vs fact",
+    "hook_style": "common mistake",
+    "topic_area": "emergency fund",
+    "angle": "educational",
+    "hook": "Stop Using All Your Cash to Pay Debt",
+    "format": "carousel",
+    "local_day": "2026-11-28",
+    "slot": "evening",
+    "post_time": "19:00"
   }
 ]

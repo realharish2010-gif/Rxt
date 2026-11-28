@@ -1,21 +1,39 @@
 {
   "hashtag_ids": {},
-  "updated": "2026-11-28T08:39:45+00:00",
-  "candidates": 170,
+  "updated": "2026-11-28T13:53:42+00:00",
+  "candidates": 166,
   "picks": [
+    {
+      "id": "bank-of-india-raises-mclr-on-overnight-one-month-loans-revis",
+      "kind": "news",
+      "headline": "Bank of India raises MCLR on overnight, one-month loans; revised rates effective December 1 - CNBC TV18",
+      "source": "CNBC TV18",
+      "link": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxOcXZlaGZFMWd2WFlsMi03Q1dzM1hjNWxSSHJvRHhNMTdjc2k3RU1fcWlmOXZISVdjbXNmazRXQm1neGwwczloRGRuWG55VzFCYXFnR3ZNZ0ZrbktlUHIzWkhyVzUyUXNlVVBrbFR0dy1HSWpQNUpmSFlRNlpvaFppeDZ1ZHYtXzA1NExoQlpRLUpXQVhySTZZNVlrYmo3X3kyWjJqWG5aR29aM1cyTjJOeUd5RHNHQUZ2ZFplY2NhdmJGNzN5X0ljb1hDeXF6dm11NXZxb1BHWUJQNWZR0gHiAUFVX3lxTFAwT1otZVpiZ0NsSnE2WW1MT3ViWXdVX3N4ZXlRM1FpMEZ6QlpjaERnVlI3dkgtNjFtN0dNY3NGYVZGNW5hYzJjY0FvZTVjM09mZl9RQ2ZpQzJUWnQ2MlhHN3RGQ084QUtpQ0NiLWFmd3g5cTBJSlYxQ285ZXVtLVZRTzNQbWFpMGljVkstX2dMdGZRN0RHS2ZIWldZZmpndFZEcDRNOVRDZFpWVVRLU0NtS3VBTm5hbkZZTXZad1Q1ZGJjaENoOTlubWRMZktQTkM4bVlBZzRIVEVyR3BUMVdFUkE?oc=5",
+      "published": "2026-11-27T15:24:19+00:00",
+      "topic_area": "debt",
+      "angle": "How lending benchmark rate adjustments affect loan borrowing costs and how to calmly check your repayment terms when rates shift.",
+      "facts": [
+        "Bank of India raises MCLR on overnight, one-month loans",
+        "revised rates effective December 1"
+      ],
+      "avoid": "Do not criticize or recommend specific banks or predict where loan interest rates will go next.",
+      "relevance": 4,
+      "evergreen_ok": true,
+      "format": "news content"
+    },
     {
       "id": "robotic-surgery-how-much-will-your-health-insurance-policy-a",
       "kind": "news",
       "headline": "Robotic surgery: How much will your health insurance policy actually pay? - Business Standard",
       "source": "Business Standard",
-      "link": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxNMmt0NDVUeVNJVDFVNXdJa0JBb0IxaG91dThsSTN2OE80S0pHd2dNTFR6a1dqQ2lnd2dWbUd2OVYyanlsZlVvSUVmT25oTWlfMkVTZGxkOUY5QjB5OXROVFdCUXlKb0o4cmdWVTJ0dmtXampFRzdBcTVZZWFvWGFKbHdWTmZLVzlzWmxhQWZmX3FnZUVDN25TS3JoVElLenRGNnBnT0kySmNjTHdmS0RyUTZzZlBqWWlzQ01TUG9qUHhzZjJFRHpkd3UwdW1VVm1EYnRRVWMyNzBqbDRrSWhzTzZUZDDSAeoBQVVfeXFMTmFyLXF4VVF1ZkhyV2dtSEFGVUtCSzNISW5xaF9JV3ZYMnMzWnA1S1RNSDdyczlOZklNWW9hZkxpME1KY1dLUFNRS2ZvajVRQmdiU2Q5QzhjOGtMbzhDZjVBWi0xaEh0bWV6LURaZ3ZEbDFTWV9KOE5zdXk1ZGxiX1lGWXBfTkdYSTA0YjdwdmxjZXZzUWk3OHk1RUpBaW15RXBkcE1XRWxrTXR6Mjh5azc1eTlXQ3h1VDZxOHVCMDlENlhXLXFGUjl4T3puWFp0a1RpN1loQmdncEtjbHlCdUYxRFA1NjlwRjF3?oc=5",
-      "published": "2026-11-26T17:19:20+00:00",
+      "link": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxOYXItcXhVUXVmSHJXZ21IQUZVS0JLM0hJbnFoX0lXdlgyczNacDVLVE1IN3JzOU5mSU1Zb2FmTGkwTUpjV0tQU1FLZm9qNVFCZ2JTZDlDOGM4a0xvOENmNUFaLTFoSHRtZXotRFpndkRsMVNZX0o4TnN1eTVkbGJfWUZZcF9OR1hJMDRiN3B2bGNldnNRaTc4eTVFSkFpbXlFcGRwTVdFbGtNdHoyOHlrNzV5OVdDeHVUNnE4dUIwOUQ2WFctcUZSOXhPem5YWnRrVGk3WWhCZ2dwS2NseUJ1RjFEUDU2OXBGMXfSAeoBQVVfeXFMTmFyLXF4VVF1ZkhyV2dtSEFGVUtCSzNISW5xaF9JV3ZYMnMzWnA1S1RNSDdyczlOZklNWW9hZkxpME1KY1dLUFNRS2ZvajVRQmdiU2Q5QzhjOGtMbzhDZjVBWi0xaEh0bWV6LURaZ3ZEbDFTWV9KOE5zdXk1ZGxiX1lGWXBfTkdYSTA0YjdwdmxjZXZzUWk3OHk1RUpBaW15RXBkcE1XRWxrTXR6Mjh5azc1eTlXQ3h1VDZxOHVCMDlENlhXLXFGUjl4T3puWFp0a1RpN1loQmdncEtjbHlCdUYxRFA1NjlwRjF3?oc=5",
+      "published": "2026-11-26T17:19:48+00:00",
       "topic_area": "insurance basics",
-      "angle": "How to review health insurance policy sub-limits and modern treatment clauses so out-of-pocket medical bills do not derail your savings.",
+      "angle": "How sub-limits and modern treatment coverage clauses work in health insurance policies so you are not caught off guard by out-of-pocket hospital costs.",
       "facts": [
-        "Health insurance policies vary in how much they actually pay for modern treatments like robotic surgery."
+        "Robotic surgery: How much will your health insurance policy actually pay?"
       ],
-      "avoid": "Do not evaluate specific insurance companies, endorse policy cancellation, or guarantee full hospital reimbursement.",
+      "avoid": "Do not recommend or criticize specific insurers or promote particular medical treatments.",
       "relevance": 4,
       "evergreen_ok": true,
       "format": "lesson"
@@ -28,29 +46,12 @@
       "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOWUdPRzBDLUdhSGpIRjJUNGVCb21ReEFLWnNqenhCM2lrVmVEUUVSb1Fkakd1Zm1fMXVrcXlXUXdMTDlyRVFvWF9ONkFQQU15aVYwOThHdEN1OVRkLUswdXFmX2d4dUk0REI1MTIxNjN4ZVJ3dko5TS1ISkFMQWp4Z0h1SjBJci1GZGR3Z3IzbGFNQS1tMDhBanpkVVZRTHRJZ0hXTGQ1UkxtUGZXeUFGNVl0M054LTNXay1vMm1mdWJfUExqQWlVOGhyZkg1d9IB0wFBVV95cUxNdlkyeHhaeElJWXlIanFfanNKMUZIY1RLSDRjOVhjMmhoUlowTlg2V2NGNEZKZVoxbm1ZNEEyNHFXU19zRTN5dHprTE5WRjMwN051cmNjN245M3pPcmF5bjRCQ0JWZFZuNVl0blppVjRZSU96WHB6QldubmhvcFhWMnFBVGcwSDF0OVBNZTVjX2YyYmh1V0J1TmZqNk1VbGFNeW1EeUVGeWg0RjhCbl9zZ0NIeGdTTllrTnZTQjl3bjgtQU93dUVHNEtOM2J3bjhMWXlZ?oc=5",
       "published": "2026-11-27T09:57:37+00:00",
       "topic_area": "debt",
-      "angle": "Why taking personal debt to fund business or self-employment needs increases financial risk, and how to assess personal liability.",
+      "angle": "The hidden risks of using personal loans to finance business needs and how to keep personal and business liabilities separate.",
       "facts": [
-        "A report shows that personal borrowing for business purposes is growing faster than enterprise loans."
+        "Report shows personal borrowing for business grows faster than enterprise loan"
       ],
-      "avoid": "Do not recommend specific business loan providers, discourage entrepreneurship, or offer bespoke debt counseling.",
-      "relevance": 4,
-      "evergreen_ok": true,
-      "format": "lesson"
-    },
-    {
-      "id": "retail-inflation-likely-to-stay-elevated-in-november-as-food",
-      "kind": "news",
-      "headline": "Retail inflation likely to stay elevated in November as food prices remain high: RBI bulletin - The Indian Express",
-      "source": "The Indian Express",
-      "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNRHEtYlk0YndsZ19TU0w5TUR2aDVRWVFTYkVKNnVOM011aW1NbUxWdWJIRHdCYnZ2aTVIaXFTSHQ5LUdOT0JYLWRKTHBEQ1RTV1NjM182eWx1bXA1T3NUTm93OWZpZlFuX1pMd1V4XzBBTUhjWGRzMG1ZRzB2MWRTcVVqazFxQ3Vua1d1VktUdl9mUUgzQk9fLVZTY2s1RjJXbVBUY2gtLUnSAagBQVVfeXFMTURxLWJZNGJ3bGdfU1NMOU1Edmg1UVlRU2JFSjZ1TjNNdWltTW1MVnViSER3QmJ2dmk1SGlxU0h0OS1HTk9CWC1kSkxwRENUU1dTYzNfNnlsdW1wNU9zVE5vdzlmaWZRbl9aTHdVeF8wQU1IY1hkczBtWUcwdjFkU3FVamsxcUN1bmtXdVZLVHZfZlFIM0JPXy1WU2NrNUYyV21QVGNoLS1J?oc=5",
-      "published": "2026-11-25T16:43:18+00:00",
-      "topic_area": "budgeting",
-      "angle": "Practical ways to adjust household grocery categories calmly when staple food prices face short-term inflationary pressure.",
-      "facts": [
-        "An RBI bulletin indicates retail inflation is likely to stay elevated driven by high food prices."
-      ],
-      "avoid": "Do not forecast future interest rates, offer macroeconomic speculation, or promote hoarding groceries.",
-      "relevance": 4,
+      "avoid": "Do not judge business owners' past borrowing decisions or offer specific commercial credit advice.",
+      "relevance": 3,
       "evergreen_ok": true,
       "format": "lesson"
     }
@@ -58,26 +59,72 @@
   "general_candidates": 123,
   "general_picks": [
     {
-      "id": "gt-reliance-digitals-black-friday-sale-enjoy-up-to-50-off-on",
+      "id": "gt-wordle-today-the-answer-and-hints-for-november-27-2026-ma",
       "kind": "general",
       "format": "general trends",
-      "headline": "Black Friday Sales",
-      "story": "Reliance Digitals Black Friday Sale: Enjoy Up to 50% Off on Smartphones, Laptops, TVs, Home Appliances and More - TheWire.in",
-      "source": "TheWire.in",
-      "link": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxNTmFYbEpSb1hqNDBNYUVGRWlZWVBYaFRHZGx2UFkzTWdoOTZpY2cxdHJzdnE4UE5mX0d4NUpIUDNsLUhhdGtveldldU9qZmZoMlY2M1hSLXJJZUZDSnNYMVIwZ0I1WWxmdUVsWE1BY0R6TnNDNHotSDdxZjh3ZzFxeDZIaXRmRDVsZENUUkNxaTBHdXM1S0dRSGRPaktRMTJsSjhWWEVzZmF6dGY5U184c19DeVUzamoxSEdCeHlaOGV5dTFWQzFETUYyLWZjNnMteE5KVE56LV9kWUVRT3fSAeMBQVVfeXFMTnRGdlVia0t3aXNLX0l4Zm5kTXBJc2pqOGNUTzhrQ29saGNlbk9GNVVGOU15NzI4V3pXYTZxRkd1QTRFTHVGSDEtcG5kX2hIeHZVb0NELTBHeE4tLWFWcXkwdmNnNFhxVGlFN0ZTQ1pneEdUSHNSQnU0MlVJQ3ZiRDg2eFh4MGluNVRZVVBSOEtTSG4zb0xfNkdxY2szMEZJNm5yUDYwSHBZRGlMYWdTNkpLb0VvQjZwU1BXWXVrSGhUS1pUaEZtMWp0Y3pWZjZCcE40VFhjZTVqbnN6NnZpYTJLNnc?oc=5",
-      "published": "2026-11-27T05:37:55+00:00",
+      "headline": "Wordle",
+      "story": "Wordle today: The answer and hints for November 27, 2026 - Mashable",
+      "source": "Mashable",
+      "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTFBYVHB3Z2dZYVBBakxZS1ZHZndjYjk2b3RXQ09IcVkxUmFhZVNCZXpFdzByZjNtUU5ha0lkTjJaLUZFSU1XT1RySmlvUDRwUUxMakc1dEpvYXFDUl9aWUhTOFFyRW81QllBN0pzeDdqM0VsZGxMZG93YmNSRQ?oc=5",
+      "published": "2026-11-28T03:06:24+00:00",
+      "traffic": "",
+      "topic_area": "money habits and mindset",
+      "why_popular": "It is a widely played daily word puzzle game.",
+      "bridge": "Consistency in guessing the daily Wordle is a lot like checking your budget daily; it's a small, simple habit that builds over time.",
+      "hook": "Your daily financial check-in is like Wordle.",
+      "meme_format": "Things that just make sense",
+      "facts": [
+        "Wordle provides daily hints and answers for users.",
+        "It is a popular, recurring daily puzzle."
+      ],
+      "avoid": "Do not imply that budgeting is a game or that the outcome is based on luck rather than planning.",
+      "relevance": 5,
+      "fun": 5
+    },
+    {
+      "id": "gt-ahmedabad-marathon-2026-know-route-map-schedule-and-where",
+      "kind": "general",
+      "format": "general trends",
+      "headline": "Ahmedabad Marathon",
+      "story": "Ahmedabad Marathon 2026: Know route map, schedule and where to watch live - Olympics",
+      "source": "Olympics",
+      "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxONzdXaHRfTEt2d1RDTk4yMVVEd193ckh2cUlSYmlvODNQNmMtRDlvVzUyU2U5U0R0dXUybDQ2QnVLY1hRVFR1RFlYTWJudjV1aWRIcFprVzJWYzhLdlFyZi1qaV9wU3prVGFMUXh3T3JSTzNLaVNhMzVfV01kaUJEeENVbTNjWVVzZXRDWWtyZFd4YnI1eWJmX1BSTHZOdUk?oc=5",
+      "published": "2026-11-27T10:38:00+00:00",
+      "traffic": "",
+      "topic_area": "saving",
+      "why_popular": "The event is seeing over 32,000 participant runners.",
+      "bridge": "Just like completing a marathon requires steady pacing rather than sprinting at the start, building savings is a long-term endurance game, not a one-time sprint.",
+      "hook": "Financial success is a marathon, not a sprint.",
+      "meme_format": "none",
+      "facts": [
+        "The Adani Ahmedabad Marathon is in its 10th edition.",
+        "More than 32,000 runners are participating."
+      ],
+      "avoid": "Do not imply that saving money requires physical exertion or that there is a prize money for saving quickly.",
+      "relevance": 4,
+      "fun": 4
+    },
+    {
+      "id": "gt-from-a-rs-2-crore-budget-to-over-rs-450-crore-at-box-offi",
+      "kind": "general",
+      "format": "general trends",
+      "headline": "Film Box Office Success",
+      "story": "From A Rs 2 Crore Budget To Over Rs 450 Crore At Box Office: Meet The 3 Women Behind Hanuman Ansh - NDTV",
+      "source": "NDTV",
+      "link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxOZ2gxWmk3b3A5U0VUVHYzVmVpS2pUQ3BidjdiSVpGdktjSF9TZXhWZUlUeGZlVktFaVlVa0ZJSXZrb3k5a1pHNFg0SFpZc0Y2NVI4M0pZS0psNWhPOVVHWmJBNFlfUDNrMG5ycVBtNExQUm5uUUd1WVkwcFRKU2dBSEc1Z296SFNOdkF4UzdRdkstUEd3RFg1Vm02ZEk1TmVwb3B0YzN3OFNQSDBpWGEwbzlXQzMteUtEU0ptWExJWjBpdHFOZWMtVUxkWVV4QTVCZWxMWVgxc9IB3wFBVV95cUxOdWFPbVQ0T2JQaklidUo1ZmtOYXJhQzMyMnZtMmZvZGN1T2V3cVVZN2hhcGJlenFQX28tdklFNUJlWk94dVFVTjd4Q2wtazN0OTZtMm56X1JZTTdFVDN5cDg0MFRJTzJjdmZtWUxST0ZjRWs5cmxTa3R1bV9yUXVlSVBKaFZmZnBmaGtjY05RYnlhaG5BSzdtU3pfVGJFMlBpd1JmdUVkMEFYT202azE3aGNoQWpvN0ZSelk2Vmp0VzRyeG9LWmpIenlITU5YdndPeDNOeVBSU19PaGVGNXJj?oc=5",
+      "published": "2026-11-27T09:41:52+00:00",
       "traffic": "",
       "topic_area": "budgeting",
-      "why_popular": "Major retailers like Reliance Digital and Croma are offering up to 50% off on electronics and home appliances.",
-      "bridge": "Big sales are great, but the best way to shop is to use a pre-planned 'want list' so you only buy what you truly need and can afford.",
-      "hook": "50% off does not mean 100% free money.",
+      "why_popular": "The film 'Hanuman Ansh' turned a Rs 2 crore budget into over Rs 450 crore.",
+      "bridge": "A successful film plan relies on a clear budget, showing us that when you track your spending, you can achieve big results from small beginnings.",
+      "hook": "Small budget, massive success? It's all in planning.",
       "meme_format": "Expectation vs reality",
       "facts": [
-        "Retailers are offering up to 50% off on smartphones and laptops.",
-        "Electronics like iPhones and home appliances are seeing significant price drops."
+        "A film turned a Rs 2 crore budget into Rs 450 crore.",
+        "A 28-day promotional tour helped the film succeed."
       ],
-      "avoid": "Do not suggest using buy-now-pay-later schemes or credit cards to fund these purchases.",
-      "relevance": 5,
+      "avoid": "Do not claim that personal finance follows the same exponential scaling or that individuals can replicate this level of profit.",
+      "relevance": 3,
       "fun": 4
     }
   ],
