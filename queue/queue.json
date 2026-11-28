@@ -14,5 +14,21 @@
     "hook_style": "relatable everyday situation",
     "topic_area": "budgeting",
     "angle": "educational"
+  },
+  {
+    "id": "rxt-intro-subscriptions",
+    "video": "rxt-video/out/rxt-intro.mp4",
+    "slot": "evening",
+    "not_before": "2026-11-30",
+    "topic": "Motion-graphics Reel: forgotten subscriptions quietly adding up ($133 a month, $532 a year wasted)",
+    "hook": "You're paying for stuff you forgot about.",
+    "caption": "You're paying for stuff you forgot about. 👀\n\nThe gym you stopped going to. Three streaming apps when you watch one. A \"free\" trial that quietly auto-renewed. An app you opened once. Small amounts, every month, and they add up fast.\n\nTry this today: open your bank or card statement, list every recurring payment, and cancel anything you haven't used in the last 30 days. Set a reminder a day before any free trial ends.\n\nHow many subscriptions do you think you're paying for right now? Tell us in the comments.\n\nSave this and share it with someone who needs a money checkup.\n\n#PersonalFinance #MoneyTips #Budgeting #Subscriptions #SavingMoney #FinancialLiteracy #FinancialHealth",
+    "cover_ms": 1500,
+    "template": "motion-graphics",
+    "reel_style": "motion-graphics",
+    "content_type": "common mistakes to avoid",
+    "hook_style": "relatable everyday situation",
+    "topic_area": "budgeting",
+    "angle": "educational"
   }
 ]
