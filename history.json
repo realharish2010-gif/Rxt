@@ -227,20 +227,5 @@
     "local_day": "2026-11-28",
     "slot": "evening",
     "post_time": "19:00"
-  },
-  {
-    "day": "2026-11-28",
-    "topic": "Motion-graphics Reel: forgotten subscriptions quietly adding up ($133 a month, $532 a year wasted)",
-    "template": "motion-graphics",
-    "content_type": "common mistakes to avoid",
-    "hook_style": "relatable everyday situation",
-    "topic_area": "budgeting",
-    "angle": "educational",
-    "format": "reel",
-    "hook": "You're paying for stuff you forgot about.",
-    "reel_style": "motion-graphics",
-    "local_day": "2026-11-28",
-    "slot": "evening",
-    "post_time": "19:00"
   }
 ]
