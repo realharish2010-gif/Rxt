@@ -286,6 +286,8 @@ def generate():
     history = json.loads(HISTORY.read_text()) if HISTORY.exists() else []
     slot, post_time = current_slot()
     local = slots.local_day()
+    if post_queued(history, slot, post_time, local):
+        return
     # plan this post from what has worked so far (content type, hook, topic area, template)
     # and from today's safe news/search trends and what works for similar accounts
     trend_info = trends.current()
@@ -342,6 +344,40 @@ def generate():
     for old in folders[:-21]:
         shutil.rmtree(old)
     print("Generated:", data["topic"])
+
+
+def post_queued(history, slot, post_time, local):
+    """Uses a ready-made Reel from queue/queue.json (see queued.py) for this slot when one is
+    due. Returns True when it did, so nothing new is generated for the slot."""
+    import queued
+    import reels
+    item = queued.due(slot, local, reels.reels_today(history, local), reels.settings()["per_day"])
+    if not item:
+        return False
+    now = dt.datetime.now(dt.timezone.utc)
+    folder = now.strftime("%Y-%m-%d_%H%M%S")
+    outdir = POSTS / folder
+    outdir.mkdir(parents=True, exist_ok=True)
+    # same place as a generated Reel, so the artifact upload, a rerun and publish all find it
+    shutil.copyfile(ROOT / item["video"], outdir / "reel.mp4")
+    tags = {d: item[d] for d in learning.DIMENSIONS}
+    tags.update(angle=item.get("angle", "educational"), format="reel", hook=item["hook"],
+                reel_style=item.get("reel_style", "ready-made"), local_day=local)
+    if slot:
+        tags.update(slot=slot, post_time=post_time)
+    template = item.get("template", "reel")
+    LATEST.write_text(json.dumps({
+        "day": now.date().isoformat(), "folder": folder, "topic": item["topic"], "template": template, **tags,
+        "plan_reasons": {"format": f"ready-made Reel from the queue ({item['id']})"},
+        "caption": (item["caption"].strip() + "\n\n" + CFG.get("caption_footer", "")).strip(),
+        "cover_ms": item.get("cover_ms", 1000), "queued": item["id"],
+        "run_id": os.environ.get("GITHUB_RUN_ID"), "posted": False,
+    }, indent=2, ensure_ascii=False))
+    history.append({"day": now.date().isoformat(), "topic": item["topic"], "template": template, **tags})
+    HISTORY.write_text(json.dumps(history, indent=2))
+    queued.mark_used(item["id"], local, folder)
+    print(f"Using the queued Reel {item['id']!r}: {item['topic']}")
+    return True
 
 
 def make_reel(history, chosen, why, slot, post_time, local):

@@ -155,13 +155,13 @@ window.renderAt=function(t){
     show('t1a',t,0.15,2.4);show('t1b',t,2.3,4.55);
   }
   if(s===1){const lt=t-SC[1];
-    cam.position.set(Math.sin(lt*.14-.35)*29,8+lt*.2,Math.cos(lt*.14-.35)*29);cam.lookAt(0,4.2,0);
+    cam.position.set(Math.sin(lt*.14-.35)*29,8+lt*.2,Math.cos(lt*.14-.35)*29);cam.lookAt(0,5.6,0);cam.updateMatrixWorld();
     bars.forEach((b,i)=>{const p=back(cl(lt,0.6+i*.35,1.6+i*.35));b.scale.y=Math.max(p*b.userData.h,0.001);});
     barCoins.forEach((c,i)=>{const p=cl(lt,2.4+i*.35,3.0+i*.35);const top=bars[2].userData.h+0.1+i*0.17;
       c.position.set(3,top+(1-ease(p))*7,0);c.rotation.set(0,p*6,0);c.visible=p>0;});
     show('t2',t,SC[1]+.1,SC[2]);show('t2s',t,SC[1]+2.6,SC[2]);
-    ['l1','l2','l3'].forEach((id,i)=>{const b=bars[i];proj.set(b.position.x,b.scale.y+0.2,1.1).project(cam);
-      const el=$(id);el.style.left=((proj.x+1)/2*W)+'px';el.style.top=((1-proj.y)/2*H-340)+'px';
+    ['l1','l2','l3'].forEach((id,i)=>{const b=bars[i];proj.set(b.position.x,b.scale.y+(i===2?1.2:0.2),1.1).project(cam);
+      const el=$(id);el.style.left=((proj.x+1)/2*W)+'px';el.style.top=((1-proj.y)/2*H-190)+'px';
       el.style.opacity=Math.min(ease(cl(lt,1.4+i*.35,1.9+i*.35)),1-cl(t,SC[2]-.35,SC[2]));});
   }
   if(s===2){const lt=t-SC[2];
