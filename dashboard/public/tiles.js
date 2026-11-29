@@ -1,11 +1,12 @@
 // Glowing 3D squares behind the signed-in pages.
 // Small raised squares hide in the background and only show when lit. Computers: the squares near the mouse light up
-// green and lift a little, then fade behind it like a trail. Phones: touching sends a ring of light out
-// from your finger, and squares light up along your finger as you drag. Cards are solid, so the squares
-// only show in the space around them. Decoration only, and off for people who ask for less motion.
+// green and lift a little, then fade behind it like a trail. Computers with a mouse only: phones and
+// tablets don't get the squares (Harish's ask). Cards are solid, so the squares only show in the space
+// around them. Decoration only, and off for people who ask for less motion.
 (() => {
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
   const fine = window.matchMedia("(hover: hover) and (pointer: fine)");
+  if (!fine.matches) return;                // touch screens: no squares
   const canvas = document.createElement("canvas");
   canvas.className = "tiles-bg";
   canvas.setAttribute("aria-hidden", "true");
@@ -146,23 +147,6 @@
     kick();
   }, { passive: true });
   document.documentElement.addEventListener("pointerleave", () => { px = py = -1e4; kick(); });
-
-  // phones: a ring of light from each tap, and a trail while the finger moves
-  document.addEventListener("touchstart", (e) => {
-    const t = e.touches[0];
-    if (!t || !on()) return;
-    waves.push({ x: t.clientX, y: t.clientY, t: performance.now() });
-    if (waves.length > 2) waves.shift();
-    px = t.clientX; py = t.clientY; pr = 40; pointerAt = performance.now();
-    kick();
-  }, { passive: true });
-  document.addEventListener("touchmove", (e) => {
-    const t = e.touches[0];
-    if (!t || !on()) return;
-    px = t.clientX; py = t.clientY; pr = 40; pointerAt = performance.now();
-    kick();
-  }, { passive: true });
-  document.addEventListener("touchend", () => { pointerAt = 0; kick(); }, { passive: true });
 
   let resizeTimer = 0;
   window.addEventListener("resize", () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(build, 120); });
