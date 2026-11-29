@@ -7,11 +7,11 @@
   const ctx = canvas.getContext("2d");
   if (!ctx) return;
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
-  let W = 0, H = 0, dpr = 1, srcY = 0.46, motes = [], raf = 0, last = 0;
+  let W = 0, H = 0, dpr = 1, srcY = 0.50, motes = [], raf = 0, last = 0;
 
   const rnd = (a, b) => a + Math.random() * (b - a);
   // more specks near the middle of the light, fewer at its edges
-  const spreadX = () => W / 2 + (Math.random() + Math.random() + Math.random() - 1.5) * W * 0.16;
+  const spreadX = () => W / 2 + (Math.random() + Math.random() + Math.random() - 1.5) * W * 0.2;
   function spawn(m, fresh) {
     m.x = spreadX();
     m.y = fresh ? rnd(H * 0.05, H * srcY) : H * srcY + rnd(-8, 12);
@@ -28,8 +28,8 @@
     W = r.width; H = r.height;
     dpr = Math.min(window.devicePixelRatio || 1, 2);
     canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
-    srcY = window.innerWidth <= 900 ? 0.40 : 0.46;
-    const n = window.innerWidth <= 900 ? 26 : 54;
+    srcY = window.innerWidth <= 900 ? 0.40 : 0.50;
+    const n = window.innerWidth <= 900 ? 30 : 70;
     motes = Array.from({ length: n }, () => spawn({}, true));
   }
   const live = () => document.body.classList.contains("app") && !reduce.matches && !document.hidden && W > 0;

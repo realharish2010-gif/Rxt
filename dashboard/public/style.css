@@ -1387,11 +1387,11 @@ body.app .post-card::after { inset: 0; }
 body.app .rxt-beam {
   display: block;
   position: fixed; z-index: 0; pointer-events: none;
-  left: 50%; top: 0; width: min(1240px, 150vw); height: 100vh; height: 100dvh;
+  left: 50%; top: 0; width: min(1900px, 200vw); height: 100vh; height: 100dvh;
   transform: translateX(-50%);
   background:
-    radial-gradient(ellipse 30% 42% at 50% 40%, rgba(31, 178, 115, 0.58), rgba(31, 178, 115, 0.18) 48%, transparent 74%),
-    radial-gradient(ellipse 55% 30% at 50% 24%, rgba(31, 178, 115, 0.2), transparent 70%),
+    radial-gradient(ellipse 36% 56% at 50% 40%, rgba(31, 178, 115, 0.58), rgba(31, 178, 115, 0.18) 48%, transparent 74%),
+    radial-gradient(ellipse 62% 40% at 50% 24%, rgba(31, 178, 115, 0.2), transparent 70%),
     radial-gradient(ellipse 60% 40% at 50% 100%, rgba(31, 178, 115, 0.16), transparent 70%);
   animation: beam-breathe 9s ease-in-out infinite;
 }
@@ -1434,7 +1434,7 @@ body.app #site-nav a.active::after {
 }
 
 @media (max-width: 900px) {
-  body.app .rxt-beam { width: 180vw; opacity: 0.85; }
+  body.app .rxt-beam { width: 220vw; opacity: 0.85; }
   .tabbar .tab-new-btn { box-shadow: 0 0 24px rgba(31, 178, 115, 0.55), 0 4px 14px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.35); }
 }
 @media (prefers-reduced-motion: reduce) { body.app .rxt-beam { animation: none; opacity: 0.9; } }
@@ -1451,15 +1451,15 @@ body.app .tile .value.value-badge { font-size: 14px; }
    Inside .rxt-beam: two fans of light shafts that sway slowly against each other, uneven rays that
    shimmer, a bright core with a thin horizon flare where the light starts, and specks of light
    drifting up through it (light.js). Source point: --src-y down the screen. */
-body.app .rxt-beam { --src-y: 46%; overflow: hidden; }
+body.app .rxt-beam { --src-y: 50%; overflow: hidden; }
 body.app .rxt-beam::before { display: none; }
 body.app .rxt-beam > i, body.app .rxt-beam > canvas { position: absolute; inset: 0; display: block; pointer-events: none; }
 
 /* fans of light shafts, pointing up from the source */
 body.app .b-fan {
   transform-origin: 50% var(--src-y);
-  -webkit-mask-image: radial-gradient(ellipse 42% 60% at 50% var(--src-y), #000 0%, rgba(0, 0, 0, 0.55) 35%, transparent 72%);
-  mask-image: radial-gradient(ellipse 42% 60% at 50% var(--src-y), #000 0%, rgba(0, 0, 0, 0.55) 35%, transparent 72%);
+  -webkit-mask-image: radial-gradient(ellipse 50% 76% at 50% var(--src-y), #000 0%, rgba(0, 0, 0, 0.55) 38%, transparent 74%);
+  mask-image: radial-gradient(ellipse 50% 76% at 50% var(--src-y), #000 0%, rgba(0, 0, 0, 0.55) 38%, transparent 74%);
   mix-blend-mode: screen;
 }
 body.app .b-fan-1 {
@@ -1484,8 +1484,8 @@ body.app .b-fan-2 {
     rgba(31, 178, 115, 0.14) 61deg, transparent 69deg, transparent 360deg);
   animation: fan-sway-2 23s ease-in-out infinite alternate;
 }
-@keyframes fan-sway { from { transform: rotate(-3.5deg); } to { transform: rotate(3.5deg); } }
-@keyframes fan-sway-2 { from { transform: rotate(4deg) scaleY(1.05); } to { transform: rotate(-4deg) scaleY(0.96); } }
+@keyframes fan-sway { from { transform: scaleX(1.7) rotate(-3deg); } to { transform: scaleX(1.7) rotate(3deg); } }
+@keyframes fan-sway-2 { from { transform: scaleX(1.6) rotate(3.5deg) scaleY(1.05); } to { transform: scaleX(1.6) rotate(-3.5deg) scaleY(0.96); } }
 
 /* uneven vertical rays: three ray patterns of different widths overlap, and drift slowly */
 body.app .b-rays {
@@ -1493,8 +1493,8 @@ body.app .b-rays {
     repeating-linear-gradient(90deg, rgba(150, 250, 200, 0.10) 0 1px, transparent 1px 7px),
     repeating-linear-gradient(90deg, transparent 0 11px, rgba(110, 235, 175, 0.12) 11px 13px, transparent 13px 29px),
     repeating-linear-gradient(90deg, transparent 0 37px, rgba(180, 255, 220, 0.10) 37px 41px, transparent 41px 83px);
-  -webkit-mask-image: radial-gradient(ellipse 24% 52% at 50% calc(var(--src-y) - 4%), #000 0%, rgba(0, 0, 0, 0.45) 45%, transparent 76%);
-  mask-image: radial-gradient(ellipse 24% 52% at 50% calc(var(--src-y) - 4%), #000 0%, rgba(0, 0, 0, 0.45) 45%, transparent 76%);
+  -webkit-mask-image: radial-gradient(ellipse 36% 66% at 50% calc(var(--src-y) - 4%), #000 0%, rgba(0, 0, 0, 0.45) 45%, transparent 78%);
+  mask-image: radial-gradient(ellipse 36% 66% at 50% calc(var(--src-y) - 4%), #000 0%, rgba(0, 0, 0, 0.45) 45%, transparent 78%);
   animation: rays-drift 28s linear infinite;
   mix-blend-mode: screen;
 }
@@ -1504,7 +1504,7 @@ body.app .b-rays {
 body.app .b-core {
   background:
     radial-gradient(ellipse 9% 6% at 50% var(--src-y), rgba(210, 255, 232, 0.55), rgba(60, 220, 150, 0.25) 45%, transparent 75%),
-    radial-gradient(ellipse 22% 12% at 50% var(--src-y), rgba(31, 178, 115, 0.35), transparent 70%);
+    radial-gradient(ellipse 32% 15% at 50% var(--src-y), rgba(31, 178, 115, 0.35), transparent 70%);
   transform-origin: 50% var(--src-y);
   animation: core-pulse 6s ease-in-out infinite;
   mix-blend-mode: screen;
