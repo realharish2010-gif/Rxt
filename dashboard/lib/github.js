@@ -96,8 +96,8 @@ export async function file(env, path, { json = false, fallback = null, ttl = 45 
   }
 }
 
-export async function tree(env) {
-  const t = await gh(env, `/repos/${repo(env)}/git/trees/${encodeURIComponent(branch(env))}?recursive=1`, { ttl: 60 });
+export async function tree(env, sha) {
+  const t = await gh(env, `/repos/${repo(env)}/git/trees/${encodeURIComponent(sha || branch(env))}?recursive=1`, { ttl: sha ? 0 : 60 });
   return t.tree || [];
 }
 
@@ -170,4 +170,75 @@ function cleanBody(b) {
 export async function closeIssue(env, number, note) {
   if (note) await gh(env, `/repos/${repo(env)}/issues/${number}/comments`, { method: "POST", body: { body: note } });
   await gh(env, `/repos/${repo(env)}/issues/${number}`, { method: "PATCH", body: { state: "closed", state_reason: "completed" } });
+}
+
+// ---------------------------------------------------------------- the upload queue (queue/ in the repo)
+
+const enc = (path) => path.split("/").map(encodeURIComponent).join("/");
+
+// A file at one exact commit (so an edit is always made on top of what it read).
+async function fileAt(env, path, sha, fallback) {
+  try {
+    return JSON.parse(await gh(env, `/repos/${repo(env)}/contents/${enc(path)}?ref=${sha}`, { raw: true }));
+  } catch (e) {
+    if (e.status === 404) return fallback;
+    throw e;
+  }
+}
+
+// queue/queue.json (people's entries) with queue/used.json (the bot's notes on what it posted).
+export async function queueAt(env, sha) {
+  const ref = sha || branch(env);
+  const [items, used] = await Promise.all([
+    fileAt(env, "queue/queue.json", ref, []), fileAt(env, "queue/used.json", ref, {}),
+  ]);
+  return { items: Array.isArray(items) ? items : [], used: used && typeof used === "object" ? used : {} };
+}
+
+// Stores one uploaded file in the repo as a git blob. The browser sends GitHub's own JSON body
+// ({"content": base64, "encoding": "base64"}) and it is passed straight through without being read,
+// so big videos cost the server almost no CPU. Returns the blob's sha.
+export async function uploadBlob(env, request) {
+  if (!env.GITHUB_TOKEN) throw new GitHubError(500, "GITHUB_TOKEN is not set on the server");
+  const r = await fetch(`${env.GITHUB_API || "https://api.github.com"}/repos/${repo(env)}/git/blobs`, {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${env.GITHUB_TOKEN}`, Accept: "application/vnd.github+json",
+      "X-GitHub-Api-Version": "2022-11-28", "User-Agent": "rxt-dashboard", "Content-Type": "application/json",
+      ...(request.headers.get("Content-Length") ? { "Content-Length": request.headers.get("Content-Length") } : {}),
+    },
+    body: request.body,
+  });
+  noteExpiry(r);
+  let data = {};
+  try { data = await r.json(); } catch { /* not json */ }
+  if (!r.ok) {
+    let msg = data.message || r.statusText;
+    if (r.status === 403 || r.status === 404) msg += " (the dashboard's GitHub token needs Contents: Read and write to upload; see the setup guide)";
+    throw new GitHubError(r.status === 404 ? 403 : r.status, `GitHub: ${msg}`);
+  }
+  return data.sha;
+}
+
+// One commit on the branch. build(headSha) returns { entries, message } for that head, where
+// entries are git tree entries ({ path, content } to write, { path, sha } to add a blob,
+// { path, sha: null } to delete). If someone (usually the bot) pushed in between, it builds again.
+export async function commit(env, build) {
+  for (let i = 0; i < 4; i++) {
+    const head = (await gh(env, `/repos/${repo(env)}/git/ref/heads/${encodeURIComponent(branch(env))}`)).object.sha;
+    const base = (await gh(env, `/repos/${repo(env)}/git/commits/${head}`)).tree.sha;
+    const { entries, message } = await build(head);
+    const tree = await gh(env, `/repos/${repo(env)}/git/trees`, {
+      method: "POST",
+      body: { base_tree: base, tree: entries.map((e) => ({ mode: "100644", type: "blob", ...e })) },
+    });
+    const c = await gh(env, `/repos/${repo(env)}/git/commits`, { method: "POST", body: { message, tree: tree.sha, parents: [head] } });
+    try {
+      await gh(env, `/repos/${repo(env)}/git/refs/heads/${encodeURIComponent(branch(env))}`, { method: "PATCH", body: { sha: c.sha, force: false } });
+      return c.sha;
+    } catch (e) {
+      if (e.status !== 422 && e.status !== 409) throw e; // 422: the branch moved on, try again on top
+    }
+  }
+  throw new GitHubError(409, "GitHub: the repository kept changing while saving; please try again");
 }

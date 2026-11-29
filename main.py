@@ -282,6 +282,18 @@ def already_made():
     return last.get("slot") == slot and last.get("local_day") == slots.local_day() and not last.get("posted")
 
 
+def queued_due():
+    """True when this slot will post an entry from queue/queue.json (no need for news or trends)."""
+    import queued
+    import reels
+    slot, _ = current_slot()
+    if not slot:
+        return False
+    history = json.loads(HISTORY.read_text()) if HISTORY.exists() else []
+    local = slots.local_day()
+    return queued.due(slot, local, reels.reels_today(history, local), reels.settings()["per_day"]) is not None
+
+
 def generate():
     if already_made():
         print("This slot's carousel already exists, skipping (publish will retry it)")
@@ -290,6 +302,9 @@ def generate():
         last = json.loads(LATEST.read_text())
         if not last.get("posted"):
             print(f"::warning::Replacing a carousel that was never posted: {last.get('topic')}")
+            if last.get("queued"):
+                import queued
+                queued.put_back(last["queued"])  # our own post goes back in the queue, not lost
     history = json.loads(HISTORY.read_text()) if HISTORY.exists() else []
     slot, post_time = current_slot()
     local = slots.local_day()
@@ -354,36 +369,64 @@ def generate():
 
 
 def post_queued(history, slot, post_time, local):
-    """Uses a ready-made Reel from queue/queue.json (see queued.py) for this slot when one is
-    due. Returns True when it did, so nothing new is generated for the slot."""
+    """Posts one of our own uploads (or a ready-made Reel) from queue/queue.json in this slot
+    when one is due (see queued.py). Returns True when it did, so nothing new is generated."""
     import queued
     import reels
-    item = queued.due(slot, local, reels.reels_today(history, local), reels.settings()["per_day"])
-    if not item:
-        return False
-    now = dt.datetime.now(dt.timezone.utc)
-    folder = now.strftime("%Y-%m-%d_%H%M%S")
-    outdir = POSTS / folder
-    outdir.mkdir(parents=True, exist_ok=True)
-    # same place as a generated Reel, so the artifact upload, a rerun and publish all find it
-    shutil.copyfile(ROOT / item["video"], outdir / "reel.mp4")
-    tags = {d: item[d] for d in learning.DIMENSIONS}
-    tags.update(angle=item.get("angle", "educational"), format="reel", hook=item["hook"],
-                reel_style=item.get("reel_style", "ready-made"), local_day=local)
+    queued.prune(local)
+    while True:
+        item = queued.due(slot, local, reels.reels_today(history, local), reels.settings()["per_day"])
+        if not item:
+            return False
+        now = dt.datetime.now(dt.timezone.utc)
+        folder = now.strftime("%Y-%m-%d_%H%M%S")
+        outdir = POSTS / folder
+        outdir.mkdir(parents=True, exist_ok=True)
+        kind, files = queued.kind(item), [ROOT / m for m in queued.media(item)]
+        try:
+            if kind == "reel" and item.get("source") == "upload":
+                queued.prepare_reel(files[0], outdir, item.get("cover_ms", 1000))
+            elif kind == "reel":  # a ready-made Reel already made for Instagram: used as it is
+                shutil.copyfile(files[0], outdir / "reel.mp4")
+            else:
+                names = queued.prepare_images(files[:10], outdir)
+        except queued.BadMedia as e:
+            print(f"::warning::Queued post {item['id']!r} cannot be posted ({e}); "
+                  "it is taken out of the queue and the slot gets a normal post")
+            shutil.rmtree(outdir, ignore_errors=True)
+            queued.mark_failed(item["id"], local, e)
+            continue
+        break
+    fmt = "reel" if kind == "reel" else ("carousel" if len(files) > 1 else "image")
+    caption = (item.get("caption") or "").strip()
+    topic = item.get("topic") or caption.split("\n")[0][:80] or f"Our own {fmt}"
+    tags = {d: item[d] for d in learning.DIMENSIONS if item.get(d)}
+    tags.update(angle=item.get("angle", "educational"), format=fmt,
+                hook=item.get("hook") or caption.split("\n")[0][:120], local_day=local)
+    if kind == "reel":
+        tags["reel_style"] = item.get("reel_style", "ready-made")
+    if item.get("source") == "upload":
+        tags["source"] = "upload"
     if slot:
         tags.update(slot=slot, post_time=post_time)
-    template = item.get("template", "reel")
-    LATEST.write_text(json.dumps({
-        "day": now.date().isoformat(), "folder": folder, "topic": item["topic"], "template": template, **tags,
-        "plan_reasons": {"format": f"ready-made Reel from the queue ({item['id']})"},
-        "caption": (item["caption"].strip() + "\n\n" + CFG.get("caption_footer", "")).strip(),
-        "cover_ms": item.get("cover_ms", 1000), "queued": item["id"],
+    template = item.get("template") or ("own upload" if item.get("source") == "upload" else "reel")
+    post = {
+        "day": now.date().isoformat(), "folder": folder, "topic": topic, "template": template, **tags,
+        "plan_reasons": {"format": f"our own post from the queue ({item['id']}"
+                                  + (f", added by {item['added_by']})" if item.get("added_by") else ")")},
+        "caption": (caption + "\n\n" + CFG.get("caption_footer", "")).strip(), "queued": item["id"],
         "run_id": os.environ.get("GITHUB_RUN_ID"), "posted": False,
-    }, indent=2, ensure_ascii=False))
-    history.append({"day": now.date().isoformat(), "topic": item["topic"], "template": template, **tags})
+    }
+    if kind == "reel":
+        post["cover_ms"] = item.get("cover_ms", 1000)
+    else:
+        repo = os.environ.get("GITHUB_REPOSITORY", "owner/repo")
+        post["urls"] = [f"https://raw.githubusercontent.com/{repo}/main/posts/{folder}/{n}" for n in names]
+    LATEST.write_text(json.dumps(post, indent=2, ensure_ascii=False))
+    history.append({"day": now.date().isoformat(), "topic": topic, "template": template, **tags})
     HISTORY.write_text(json.dumps(history, indent=2))
     queued.mark_used(item["id"], local, folder)
-    print(f"Using the queued Reel {item['id']!r}: {item['topic']}")
+    print(f"Using the queued {fmt} {item['id']!r}: {topic}")
     return True
 
 
@@ -534,10 +577,14 @@ def send_to_instagram(post, uid):
         return reels.publish(post, GRAPH, os.environ["IG_TOKEN"], uid)
     wait_for_urls(post["urls"])
     check_publish_limit(uid)
-    print(f"Creating {len(post['urls'])} slide containers", flush=True)
-    kids = [api(f"{uid}/media", image_url=u, is_carousel_item="true")["id"] for u in post["urls"]]
-    print("Creating the carousel container", flush=True)
-    parent = api(f"{uid}/media", media_type="CAROUSEL", children=",".join(kids), caption=post["caption"])["id"]
+    if post.get("format") == "image" or len(post["urls"]) == 1:  # one picture: a plain photo post
+        print("Creating the photo container", flush=True)
+        parent = api(f"{uid}/media", image_url=post["urls"][0], caption=post["caption"])["id"]
+    else:
+        print(f"Creating {len(post['urls'])} slide containers", flush=True)
+        kids = [api(f"{uid}/media", image_url=u, is_carousel_item="true")["id"] for u in post["urls"]]
+        print("Creating the carousel container", flush=True)
+        parent = api(f"{uid}/media", media_type="CAROUSEL", children=",".join(kids), caption=post["caption"])["id"]
     for _ in range(20):
         status = requests.get(
             f"{GRAPH}/{parent}",
@@ -547,9 +594,9 @@ def send_to_instagram(post, uid):
         if status == "FINISHED":
             break
         if status == "ERROR":
-            sys.exit("Instagram could not process the carousel")
+            sys.exit("Instagram could not process the post")
         time.sleep(5)
-    print("Publishing the carousel", flush=True)
+    print("Publishing the post", flush=True)
     return api(f"{uid}/media_publish", creation_id=parent).get("id")
 
 
@@ -660,6 +707,8 @@ def main(cmd):
     elif cmd == "trends":
         if already_made():
             print("This slot's carousel already exists, skipping trends")
+        elif queued_due():
+            print("One of our own posts from the queue goes out in this slot, skipping trends")
         else:
             trends.refresh(ask=gemini_json if os.environ.get("GEMINI_API_KEY") else None)
     else:
