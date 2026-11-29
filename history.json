@@ -278,5 +278,20 @@
     "local_day": "2026-11-29",
     "slot": "midday",
     "post_time": "13:00"
+  },
+  {
+    "day": "2026-11-29",
+    "topic": "3D Reel: the 50/30/20 rule, an emergency fund and paying yourself first",
+    "template": "reel-3d",
+    "content_type": "quick rule of thumb",
+    "hook_style": "relatable everyday situation",
+    "topic_area": "budgeting",
+    "angle": "educational",
+    "format": "reel",
+    "hook": "Your salary lands... and vanishes by the 20th?",
+    "local_day": "2026-11-29",
+    "reel_style": "3d",
+    "slot": "evening",
+    "post_time": "21:00"
   }
 ]

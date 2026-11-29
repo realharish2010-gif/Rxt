@@ -1,34 +1,24 @@
 {
   "day": "2026-11-29",
-  "folder": "2026-11-29_074232",
-  "topic": "The myth of 'Retail Therapy' for stress relief",
-  "template": "collage",
-  "content_type": "checklist",
-  "hook_style": "myth-busting",
-  "topic_area": "money habits and mindset",
+  "folder": "2026-11-29_153926",
+  "topic": "3D Reel: the 50/30/20 rule, an emergency fund and paying yourself first",
+  "template": "reel-3d",
+  "content_type": "quick rule of thumb",
+  "hook_style": "relatable everyday situation",
+  "topic_area": "budgeting",
   "angle": "educational",
-  "hook": "Retail therapy isn't a cure for stress",
-  "format": "carousel",
+  "format": "reel",
+  "hook": "Your salary lands... and vanishes by the 20th?",
   "local_day": "2026-11-29",
-  "slot": "midday",
-  "post_time": "13:00",
+  "reel_style": "3d",
+  "slot": "evening",
+  "post_time": "21:00",
   "plan_reasons": {
-    "angle": "educational until there is data on the other types",
-    "content_type": "testing (least tried)",
-    "hook_style": "testing (least tried)",
-    "topic_area": "testing (working for similar accounts)",
-    "template": "testing (rotation)"
+    "format": "our own post from the queue (3d-50-30-20)"
   },
-  "caption": "Using spending to manage stress is a common cycle that often distracts from long-term financial health. Recognizing your emotional triggers is the first step toward gaining control over your wallet and your peace of mind. Small changes to how you pause and reflect can make a significant difference in your daily habits. What is one free activity you enjoy that helps you de-stress instead of shopping? Save this for later and share it with someone who needs it. #financialhealth #moneyhabits #budgeting #mindfulspending #financialeducation #stressmanagement\n\nEducational content only. This is not personalised financial advice.",
-  "urls": [
-    "https://raw.githubusercontent.com/realharish2010-gif/Rxt/main/posts/2026-11-29_074232/slide_1.jpg",
-    "https://raw.githubusercontent.com/realharish2010-gif/Rxt/main/posts/2026-11-29_074232/slide_2.jpg",
-    "https://raw.githubusercontent.com/realharish2010-gif/Rxt/main/posts/2026-11-29_074232/slide_3.jpg",
-    "https://raw.githubusercontent.com/realharish2010-gif/Rxt/main/posts/2026-11-29_074232/slide_4.jpg",
-    "https://raw.githubusercontent.com/realharish2010-gif/Rxt/main/posts/2026-11-29_074232/slide_5.jpg",
-    "https://raw.githubusercontent.com/realharish2010-gif/Rxt/main/posts/2026-11-29_074232/slide_6.jpg",
-    "https://raw.githubusercontent.com/realharish2010-gif/Rxt/main/posts/2026-11-29_074232/slide_7.jpg"
-  ],
-  "run_id": "46238870899",
-  "posted": true
+  "caption": "Your salary lands... and vanishes by the 20th? 💸\n\nTry the 50/30/20 rule: 50% for needs like rent, bills and groceries, 30% for wants, and 20% for savings. Use that 20% to build an emergency fund of 3 to 6 months of essential expenses. The easiest way to stick to it is to pay yourself first: set an automatic transfer to savings on the day your salary arrives.\n\nWhich part is hardest for you: needs, wants or savings? Tell us in the comments.\n\nSave this for later and share it with someone who needs it.\n\n#PersonalFinance #MoneyTips #Budgeting #503020Rule #EmergencyFund #SavingMoney #FinancialLiteracy #FinancialHealth\n\nEducational content only. This is not personalised financial advice.",
+  "queued": "3d-50-30-20",
+  "run_id": "46279480818",
+  "posted": false,
+  "cover_ms": 1800
 }
