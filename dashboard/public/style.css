@@ -85,7 +85,7 @@ button { font-family: inherit; }
 .grain { position: fixed; inset: 0; z-index: 100; pointer-events: none; opacity: 0.06; mix-blend-mode: overlay; }
 .grain svg { display: block; }
 
-/* Faint banknote-style engraving behind the app pages (the landing video covers it). */
+/* Faint banknote-style engraving behind the pages (on the landing page it sits behind the 3D capsule). */
 .money-bg {
   position: fixed; inset: 0; z-index: 0; pointer-events: none;
   background: url("/guilloche.svg") center / cover no-repeat;
@@ -94,18 +94,29 @@ button { font-family: inherit; }
   mask-image: radial-gradient(ellipse 75% 70% at 50% 50%, rgba(0, 0, 0, 0.35), #000 100%);
 }
 
-.hero-photo {
+.hero-3d {
   position: fixed;
   inset: 0;
   z-index: 0;
-  background: #000;
-  overflow: hidden;
+  pointer-events: none;
+  /* a soft emerald light behind the capsule, warmer at its centre */
+  background:
+    radial-gradient(ellipse 34% 26% at 50% 27%, rgba(255, 196, 92, 0.07), rgba(255, 196, 92, 0) 70%),
+    radial-gradient(ellipse 58% 44% at 50% 27%, rgba(28, 160, 104, 0.2), rgba(28, 160, 104, 0) 72%);
   animation: in-photo 1.4s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
-.hero-photo video { width: 100%; height: 100%; object-fit: cover; display: block; opacity: 1; }
-.hero-photo::after { content: ""; position: absolute; inset: 0; background: transparent; pointer-events: none; }
-.hero-photo.is-in { animation: none; opacity: 1; }
-body.app .hero-photo { display: none; }
+.hero-3d canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.hero-3d-poster {
+  position: absolute; left: 50%; top: 12vh; transform: translateX(-50%);
+  width: min(26vw, 520px); height: auto;
+  transition: opacity 0.6s ease;
+}
+.hero-3d.is-live .hero-3d-poster { opacity: 0; }
+body.app .hero-3d { display: none; }
+@media (max-width: 700px) {
+  .hero-3d { background: radial-gradient(ellipse 80% 30% at 50% 22%, rgba(28, 160, 104, 0.22), rgba(28, 160, 104, 0) 72%); }
+  .hero-3d-poster { top: 10vh; width: 70vw; }
+}
 
 .page {
   position: relative;
@@ -378,7 +389,7 @@ body.menu-open .burger span:nth-child(3) { transform: translateY(-6.5px) rotate(
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
-  .appear, .hero-photo, .hero h1 em, .badge-star { opacity: 1; transform: none; clip-path: none; filter: none; }
+  .appear, .hero h1 em, .badge-star { opacity: 1; transform: none; clip-path: none; filter: none; }
 }
 
 /* ---------------------------------------------------------------- sign-in sheet & modals */

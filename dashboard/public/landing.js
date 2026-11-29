@@ -5,7 +5,7 @@
   var burger = document.querySelector(".burger");
   var backdrop = document.querySelector(".menu-backdrop");
   var nav = document.getElementById("site-nav");
-  var all = function () { return document.querySelectorAll(".appear, .hero-photo"); };
+  var all = function () { return document.querySelectorAll(".appear"); };
 
   // 1. Each element settles into its final state once its own animation ends.
   Array.prototype.forEach.call(all(), function (el) {
@@ -41,7 +41,4 @@
   var onWide = function () { if (wide.matches) setMenu(false); };
   if (wide.addEventListener) wide.addEventListener("change", onWide); else wide.addListener(onWide);
 
-  // The hero video is decoration: if it cannot play, the page stays plain black.
-  var v = document.getElementById("hero-video");
-  if (v) v.addEventListener("error", function () { v.remove(); });
 })();

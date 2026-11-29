@@ -13,7 +13,7 @@ A private website for the team to run the Instagram bot without touching GitHub:
 - **Reports**: the Monday weekly recap, "What works" and the trends report, as the bot writes them.
 - **Activity log**: who signed in, who started or published a post, and who changed the publishing mode.
 
-Signed-out visitors see a one-screen landing page (black, with a background video); every link on it opens the sign-in box. People sign in with Google (GitHub sign-in is optional). Only email addresses on your allowlist can get in.
+Signed-out visitors see a one-screen landing page (black, with a 3D RXT capsule that opens and lets gold coins out); every link on it opens the sign-in box. People sign in with Google (GitHub sign-in is optional). Only email addresses on your allowlist can get in.
 
 It lives entirely in this `dashboard/` folder. It does not change the bot's code or its workflows, and it adds no GitHub Actions workflows. It only does what a person could do by hand on GitHub: run the **Content calendar** and **Publish latest post** workflows, change the `AUTO_PUBLISH` variable, and commit uploads to `queue/` (the bot's `queued.py` posts them).
 
@@ -162,7 +162,7 @@ npm run dev                       # http://localhost:8788
 
 | Path | What it is |
 |---|---|
-| `public/` | The website: `index.html` (landing page and app shell), `landing.js` (entrance animation fallback and phone menu), `app.js` (all dashboard pages), `style.css`, `markdown.js` (renders the bot's reports safely), `hero.mp4` and `hero-poster.jpg` (landing background video, H.264 so every browser plays it), `_headers` (security headers), self-hosted Inter and Instrument Serif fonts (SIL Open Font License, see `FONTS-LICENSE.txt`) |
+| `public/` | The website: `index.html` (landing page and app shell), `landing.js` (entrance animation fallback and phone menu), `app.js` (all dashboard pages), `style.css`, `markdown.js` (renders the bot's reports safely), `hero3d.js` (the landing page's 3D capsule, drawn with Three.js from `vendor/`, MIT licence in `vendor/three-LICENSE.txt`; add `?still=6` to the address to see one still moment), `hero-3d.webp` (a still of that scene, shown until the 3D is drawn and for browsers without WebGL), `_headers` (security headers), self-hosted Inter and Instrument Serif fonts (SIL Open Font License, see `FONTS-LICENSE.txt`) |
 | `functions/api/[[path]].js` | The backend: every `/api/*` route |
 | `lib/auth.js` | Google and GitHub sign-in, sessions, roles |
 | `lib/github.js` | GitHub API calls (files, runs, starting workflows, the `AUTO_PUBLISH` variable) |
