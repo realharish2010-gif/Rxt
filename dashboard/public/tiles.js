@@ -1,5 +1,5 @@
 // Glowing 3D squares behind the signed-in pages.
-// A faint grid of raised squares fills the background. Computers: the squares near the mouse light up
+// Small raised squares hide in the background and only show when lit. Computers: the squares near the mouse light up
 // green and lift a little, then fade behind it like a trail. Phones: touching sends a ring of light out
 // from your finger, and squares light up along your finger as you drag. Cards are solid, so the squares
 // only show in the space around them. Decoration only, and off for people who ask for less motion.
@@ -14,10 +14,9 @@
   const ctx = canvas.getContext("2d");
   if (!ctx) return;
 
-  let S = 46, G = 6, R = 7;               // square size, gap, corner radius (css px)
+  let S = 22, G = 4, R = 4;               // square size, gap, corner radius (css px)
   let W = 0, H = 0, dpr = 1, cols = 0, rows = 0, ox = 0, oy = 0;
   let glow = new Float32Array(0);
-  let base = null;                        // the quiet grid, drawn once per resize
   const on = () => document.body.classList.contains("app") && !reduce.matches;
 
   function rr(c, x, y, w, h, r) {
@@ -32,7 +31,7 @@
 
   function build() {
     const small = window.innerWidth < 600;
-    S = small ? 38 : 46; G = small ? 5 : 6; R = small ? 6 : 7;
+    S = small ? 18 : 22; G = small ? 3 : 4; R = small ? 3.5 : 4;
     dpr = Math.min(window.devicePixelRatio || 1, 2);
     W = window.innerWidth; H = window.innerHeight;
     canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
@@ -40,29 +39,11 @@
     cols = Math.ceil(W / step) + 1; rows = Math.ceil(H / step) + 1;
     ox = Math.round((W - (cols * step - G)) / 2); oy = Math.round((H - (rows * step - G)) / 2);
     glow = new Float32Array(cols * rows);
-    base = document.createElement("canvas");
-    base.width = canvas.width; base.height = canvas.height;
-    const b = base.getContext("2d");
-    b.scale(dpr, dpr);
-    for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
-      const x = ox + i * step, y = oy + j * step;
-      // a faint raised square: light top edge, dark bottom edge
-      rr(b, x, y, S, S, R);
-      b.fillStyle = "rgba(255,255,255,0.013)";
-      b.fill();
-      b.strokeStyle = "rgba(255,255,255,0.028)";
-      b.lineWidth = 1;
-      b.stroke();
-      b.beginPath(); b.moveTo(x + R, y + 0.5); b.lineTo(x + S - R, y + 0.5);
-      b.strokeStyle = "rgba(255,255,255,0.06)"; b.stroke();
-      b.beginPath(); b.moveTo(x + R, y + S - 0.5); b.lineTo(x + S - R, y + S - 0.5);
-      b.strokeStyle = "rgba(0,0,0,0.7)"; b.stroke();
-    }
     draw();
   }
 
   function cell(x, y, g) {
-    const lift = 3 * g;
+    const lift = 1.6 * g;
     const fx = x - lift, fy = y - lift;
     // shadow under the lifted square
     rr(ctx, x + lift * 0.6, y + lift * 0.6, S, S, R);
@@ -71,7 +52,7 @@
     // the face, with a green glow around it
     ctx.save();
     ctx.shadowColor = `rgba(31,178,115,${0.7 * g})`;
-    ctx.shadowBlur = 22 * g;
+    ctx.shadowBlur = 12 * g;
     rr(ctx, fx, fy, S, S, R);
     const grad = ctx.createLinearGradient(fx, fy, fx + S, fy + S);
     grad.addColorStop(0, `rgba(70,225,155,${0.42 * g})`);
@@ -80,7 +61,7 @@
     ctx.fill();
     ctx.restore();
     // bevels: bright top and left, dark bottom and right
-    ctx.lineWidth = 1.2;
+    ctx.lineWidth = 1;
     ctx.beginPath(); ctx.moveTo(fx + 1, fy + S - R); ctx.lineTo(fx + 1, fy + R); ctx.arcTo(fx + 1, fy + 1, fx + R, fy + 1, R - 1); ctx.lineTo(fx + S - R, fy + 1);
     ctx.strokeStyle = `rgba(190,255,225,${0.75 * g})`; ctx.stroke();
     ctx.beginPath(); ctx.moveTo(fx + S - 1, fy + R); ctx.lineTo(fx + S - 1, fy + S - R); ctx.arcTo(fx + S - 1, fy + S - 1, fx + S - R, fy + S - 1, R - 1); ctx.lineTo(fx + R, fy + S - 1);
@@ -91,7 +72,6 @@
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     if (!on()) return;
-    ctx.drawImage(base, 0, 0);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     const step = S + G;
     for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
@@ -115,14 +95,14 @@
     for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
       const n = j * cols + i;
       const cx = ox + i * step + half, cy = oy + j * step + half;
-      let g = glow[n] * 0.9;                           // fade behind the pointer
+      let g = glow[n] * 0.88;                          // fade behind the pointer
       if (pointerLive) {
         const d = Math.hypot(cx - px, cy - py);
-        if (d < pr) { const t = 1 - d / pr; g = Math.max(g, t * t * 1.15); }
+        if (d < pr) { const t = 1 - d / pr; g = Math.max(g, t * t * 1.3); }
       }
       for (const w of waves) {
         const age = now - w.t, r = age * 0.6, d = Math.hypot(cx - w.x, cy - w.y);
-        const ring = 1 - Math.abs(d - r) / 42;
+        const ring = 1 - Math.abs(d - r) / 26;
         if (ring > 0) g = Math.max(g, ring * (1 - age / 900));
       }
       glow[n] = g < 0.01 ? 0 : g;
@@ -135,7 +115,7 @@
 
   document.addEventListener("pointermove", (e) => {
     if (e.pointerType !== "mouse" || !fine.matches) return;
-    px = e.clientX; py = e.clientY; pr = 120; pointerAt = performance.now();
+    px = e.clientX; py = e.clientY; pr = 75; pointerAt = performance.now();
     kick();
   }, { passive: true });
   document.documentElement.addEventListener("pointerleave", () => { px = py = -1e4; kick(); });
@@ -146,13 +126,13 @@
     if (!t || !on()) return;
     waves.push({ x: t.clientX, y: t.clientY, t: performance.now() });
     if (waves.length > 4) waves.shift();
-    px = t.clientX; py = t.clientY; pr = 80; pointerAt = performance.now();
+    px = t.clientX; py = t.clientY; pr = 55; pointerAt = performance.now();
     kick();
   }, { passive: true });
   document.addEventListener("touchmove", (e) => {
     const t = e.touches[0];
     if (!t || !on()) return;
-    px = t.clientX; py = t.clientY; pr = 80; pointerAt = performance.now();
+    px = t.clientX; py = t.clientY; pr = 55; pointerAt = performance.now();
     kick();
   }, { passive: true });
   document.addEventListener("touchend", () => { pointerAt = 0; kick(); }, { passive: true });
