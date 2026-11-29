@@ -777,3 +777,32 @@ dl.kv dt { color: var(--muted); }
 .token-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; padding: 12px 0; border-top: 1px solid var(--border-soft); }
 .token-row .token-what { flex: 1 1 260px; min-width: 0; }
 .token-row .token-when { flex: 1 1 220px; min-width: 0; color: #e6e6e6; }
+
+/* Polish 2026-11-29: slide arrows and counter in the post viewer, phone fixes. */
+.frame-wrap { position: relative; }
+.nav-arrow { position: absolute; top: 50%; transform: translateY(-50%); width: 36px; height: 36px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.25); background: rgba(0, 0, 0, 0.6); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); color: #fff; font-size: 22px; line-height: 1; cursor: pointer; display: grid; place-items: center; padding: 0 0 3px; opacity: 0.75; transition: opacity 0.2s ease, background 0.2s ease; }
+.nav-arrow:hover, .nav-arrow:focus-visible { opacity: 1; background: rgba(0, 0, 0, 0.85); }
+.nav-arrow.prev { left: 10px; }
+.nav-arrow.next { right: 10px; }
+.slide-count { position: absolute; right: 10px; bottom: 10px; padding: 3px 9px; border-radius: 999px; background: rgba(0, 0, 0, 0.66); color: #fff; font-size: 12px; font-variant-numeric: tabular-nums; pointer-events: none; }
+.modal-close { z-index: 2; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; padding: 0 0 2px; }
+.modal-close:hover, .modal-close:focus-visible { background: rgba(255, 255, 255, 0.08); }
+.post-grid.compact { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.run > .badge { min-width: 72px; justify-content: center; }
+button:disabled, .btn:disabled { cursor: not-allowed; }
+@media (max-width: 560px) {
+  .tile.wide { grid-column: 1 / -1; }
+  .run { grid-template-columns: 76px minmax(0, 1fr); }
+  .post-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .post-grid .post-card .body { padding: 9px 10px 11px; }
+  .post-grid .post-card .topic { font-size: 13px; }
+  .post-grid.compact .post-card .topic { font-size: 12px; overflow-wrap: normal; word-break: normal; }
+  .post-grid.compact .post-card .body { padding: 8px 8px 10px; }
+  .post-grid.compact .thumb .fmt { display: none; }
+  /* wide tables scroll sideways instead of squeezing words letter by letter */
+  .table-wrap > table { min-width: 540px; }
+  .md .table-wrap > table td:first-child { min-width: 150px; }
+  .modal-box { padding: 18px; }
+  .bar-row { grid-template-columns: minmax(70px, 112px) 1fr auto; gap: 8px; }
+  .bar-row .val { min-width: 40px; }
+}

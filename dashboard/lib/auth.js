@@ -25,7 +25,13 @@ export function cookies(request) {
   const out = {};
   for (const part of (request.headers.get("Cookie") || "").split(";")) {
     const i = part.indexOf("=");
-    if (i > 0) out[part.slice(0, i).trim()] = decodeURIComponent(part.slice(i + 1).trim());
+    if (i <= 0) continue;
+    const raw = part.slice(i + 1).trim();
+    try {
+      out[part.slice(0, i).trim()] = decodeURIComponent(raw);
+    } catch {
+      out[part.slice(0, i).trim()] = raw; // a stray cookie with a bad % sequence must not break every request
+    }
   }
   return out;
 }
