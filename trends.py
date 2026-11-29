@@ -294,8 +294,8 @@ For each pick give:
 - evergreen_ok: true if the angle still makes sense even if a detail of the story changes
 
 Items: {json.dumps(items, ensure_ascii=False)}
-Return ONLY JSON: {{"picks": [{{"id": 0, "topic_area": "...", "angle": "...", "facts": ["..."],
-"avoid": "...", "relevance": 3, "evergreen_ok": true}}]}}"""
+Return ONLY JSON: {{"picks": [{{"format": "news content or lesson", "id": 0, "topic_area": "...",
+"angle": "...", "facts": ["..."], "avoid": "...", "relevance": 3, "evergreen_ok": true}}]}}"""
     data = ask(prompt, lambda d: isinstance(d.get("picks"), list))
     s = settings()
     picks = []
@@ -329,15 +329,23 @@ Return ONLY JSON: {{"picks": [{{"id": 0, "topic_area": "...", "angle": "...", "f
 
 def wikipedia_top(errors, limit=40):
     """Yesterday's most-read English Wikipedia pages, minus the site's own pages."""
-    day = now() - dt.timedelta(days=1)
-    url = ("https://wikimedia.org/api/rest_v1/metrics/pageviews/top/en.wikipedia.org/all-access/"
-           f"{day:%Y/%m/%d}")
-    try:
-        r = requests.get(url, headers=UA, timeout=30)
-        r.raise_for_status()
-        rows = r.json()["items"][0]["articles"]
-    except Exception as e:
-        errors.append(f"Wikipedia most-read failed: {e}")
+    rows = None
+    # yesterday's list is often not published yet for the morning slot, so fall back a day
+    for back in (1, 2):
+        day = now() - dt.timedelta(days=back)
+        url = ("https://wikimedia.org/api/rest_v1/metrics/pageviews/top/en.wikipedia.org/all-access/"
+               f"{day:%Y/%m/%d}")
+        try:
+            r = requests.get(url, headers=UA, timeout=30)
+            if r.status_code == 404 and back == 1:
+                continue
+            r.raise_for_status()
+            rows = r.json()["items"][0]["articles"]
+            break
+        except Exception as e:
+            errors.append(f"Wikipedia most-read failed: {e}")
+            return []
+    if rows is None:
         return []
     out = []
     for a in rows:
@@ -346,7 +354,7 @@ def wikipedia_top(errors, limit=40):
             continue
         out.append({"title": name.replace("_", " "), "link": "https://en.wikipedia.org/wiki/" + name,
                     "source": "Wikipedia most-read", "published": day.isoformat(), "summary": "",
-                    "traffic": f"{a.get('views', 0):,} views yesterday", "related": []})
+                    "traffic": f"{a.get('views', 0):,} views on {day:%d %b}", "related": []})
         if len(out) >= limit:
             break
     return out
@@ -524,11 +532,26 @@ def ig_get(path, **params):
 MEDIA_FIELDS = "id,caption,media_type,media_product_type,like_count,comments_count,timestamp,permalink"
 
 
-def competitor_posts(usernames, errors):
+PAUSE_DAYS = 7  # how long an account or hashtag search that Instagram refused is left alone
+
+
+def paused(store, key):
+    until = (store.get("paused") or {}).get(key)
+    return bool(until) and now() < dt.datetime.fromisoformat(until)
+
+
+def pause(store, key):
+    store.setdefault("paused", {})[key] = (now() + dt.timedelta(days=PAUSE_DAYS)).isoformat(timespec="seconds")
+
+
+def competitor_posts(usernames, errors, store=None):
     uid = os.environ["IG_USER_ID"]
+    store = {} if store is None else store
     out = []
     for name in usernames:
         name = name.lstrip("@").strip()
+        if paused(store, f"@{name}"):
+            continue  # Instagram said this account cannot be looked up; asked again after a week
         try:
             d = ig_get(uid, fields=f"business_discovery.username({name})"
                                    f"{{username,followers_count,media.limit(30){{{MEDIA_FIELDS}}}}}")
@@ -536,6 +559,9 @@ def competitor_posts(usernames, errors):
             errors.append(f"Competitor @{name}: {e}"
                           + (" (needs a business/creator account and a token with instagram_basic "
                              "+ pages_read_engagement)" if e.permission else ""))
+            if "invalid user id" in str(e).lower():  # not a business/creator account (or renamed)
+                pause(store, f"@{name}")
+                errors[-1] += f"; skipped for {PAUSE_DAYS} days"
             continue
         bd = d.get("business_discovery", {})
         for m in bd.get("media", {}).get("data", []):
@@ -544,10 +570,15 @@ def competitor_posts(usernames, errors):
     return out
 
 
-def hashtag_posts(tags, cache, errors):
+def hashtag_posts(tags, cache, errors, store=None):
     """Top posts for each hashtag. Instagram allows 30 different hashtags per 7 days, so the
-    hashtag ids are cached and the list should stay short."""
+    hashtag ids are cached and the list should stay short. Without the Public Content Access
+    feature every hashtag call fails, so after one refusal the search waits a week."""
     uid = os.environ["IG_USER_ID"]
+    store = {} if store is None else store
+    if paused(store, "#hashtags"):
+        print("Hashtag search is paused (Instagram refused it recently)")
+        return []
     out = []
     for tag in tags:
         tag = tag.lstrip("#").strip().lower()
@@ -559,6 +590,10 @@ def hashtag_posts(tags, cache, errors):
             perm = isinstance(e, learning.GraphError) and e.permission
             errors.append(f"Hashtag #{tag}: {e}" + (" (hashtag search needs the Instagram Public "
                                                      "Content Access feature on the Meta app)" if perm else ""))
+            if perm:  # the same refusal would come back for every other hashtag
+                pause(store, "#hashtags")
+                errors[-1] += f"; hashtag search paused for {PAUSE_DAYS} days"
+                break
             continue
         for m in rows:
             m.update(account=None, followers=None, via=f"#{tag}")
@@ -682,9 +717,9 @@ def refresh(ask=None):
         print(f"Competitor and hashtag patterns were last fetched {last_try[:16]} UTC, not asking Instagram again yet")
     elif os.environ.get("IG_TOKEN") and os.environ.get("IG_USER_ID"):
         store["patterns_tried"] = now().isoformat(timespec="seconds")
-        posts = competitor_posts(s["competitors"], errors) if s["competitors"] else []
+        posts = competitor_posts(s["competitors"], errors, store) if s["competitors"] else []
         cache = store.get("hashtag_ids", {})
-        posts += hashtag_posts(s["hashtags"], cache, errors)
+        posts += hashtag_posts(s["hashtags"], cache, errors, store)
         store["hashtag_ids"] = cache
         hits = outperformers(posts, s)
         if hits:

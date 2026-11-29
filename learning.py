@@ -211,7 +211,10 @@ def sync(classify=None):
             store[m["id"]] = rec
             print(f"Measured {m['id']} ({rec.get('topic', 'untitled')}): {metrics}")
     except GraphError as e:
-        if e.permission:
+        if any(x in str(e.err).lower() for x in ("api access blocked", "action is blocked", "5258005", "2207051")):
+            status = ("Instagram is temporarily blocking this account's API activity (not a permissions "
+                      f"problem); measuring resumes once the block lifts. Instagram said: {e}")
+        elif e.permission:
             status = ("Instagram refused the insights request. The IG_TOKEN needs the "
                       "instagram_manage_insights permission (and must not be expired). "
                       f"Instagram said: {e}")

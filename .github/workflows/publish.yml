@@ -6,9 +6,6 @@ on:
         description: "Publish even if this slot (or today's limit) is already used"
         type: boolean
         default: false
-concurrency:
-  group: carousel
-  cancel-in-progress: false
 permissions:
   contents: write
   actions: read  # to fetch a Reel's video from the run that made it
@@ -16,6 +13,10 @@ permissions:
 jobs:
   publish:
     runs-on: ubuntu-latest
+    # same line as the calendar's posting job (job level there too), so two posts never overlap
+    concurrency:
+      group: carousel
+      cancel-in-progress: false
     steps:
       - uses: actions/checkout@v4
         with:
