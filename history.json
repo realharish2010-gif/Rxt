@@ -264,5 +264,19 @@
     "local_day": "2026-11-29",
     "slot": "morning",
     "post_time": "08:30"
+  },
+  {
+    "day": "2026-11-29",
+    "topic": "The myth of 'Retail Therapy' for stress relief",
+    "template": "collage",
+    "content_type": "checklist",
+    "hook_style": "myth-busting",
+    "topic_area": "money habits and mindset",
+    "angle": "educational",
+    "hook": "Retail therapy isn't a cure for stress",
+    "format": "carousel",
+    "local_day": "2026-11-29",
+    "slot": "midday",
+    "post_time": "13:00"
   }
 ]

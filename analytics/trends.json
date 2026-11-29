@@ -1,47 +1,98 @@
 {
   "hashtag_ids": {},
-  "updated": "2026-11-29T03:13:32+00:00",
-  "candidates": 189,
+  "updated": "2026-11-29T07:42:29+00:00",
+  "candidates": 192,
   "picks": [
     {
-      "id": "bank-of-india-raises-mclr-on-overnight-one-month-loans-revis",
+      "id": "keep-emis-within-30-40-of-your-salary-to-avoid-financial-str",
       "kind": "news",
-      "headline": "Bank of India raises MCLR on overnight, one-month loans; revised rates effective December 1 - CNBC TV18",
-      "source": "CNBC TV18",
-      "link": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxOcXZlaGZFMWd2WFlsMi03Q1dzM1hjNWxSSHJvRHhNMTdjc2k3RU1fcWlmOXZISVdjbXNmazRXQm1neGwwczloRGRuWG55VzFCYXFnR3ZNZ0ZrbktlUHIzWkhyVzUyUXNlVVBrbFR0dy1HSWpQNUpmSFlRNlpvaFppeDZ1ZHYtXzA1NExoQlpRLUpXQVhySTZZNVlrYmo3X3kyWjJqWG5aR29aM1cyTjJOeUd5RHNHQUZ2ZFplY2NhdmJGNzN5X0ljb1hDeXF6dm11NXZxb1BHWUJQNWZR0gHiAUFVX3lxTFAwT1otZVpiZ0NsSnE2WW1MT3ViWXdVX3N4ZXlRM1FpMEZ6QlpjaERnVlI3dkgtNjFtN0dNY3NGYVZGNW5hYzJjY0FvZTVjM09mZl9RQ2ZpQzJUWnQ2MlhHN3RGQ084QUtpQ0NiLWFmd3g5cTBJSlYxQ285ZXVtLVZRTzNQbWFpMGljVkstX2dMdGZRN0RHS2ZIWldZZmpndFZEcDRNOVRDZFpWVVRLU0NtS3VBTm5hbkZZTXZad1Q1ZGJjaENoOTlubWRMZktQTkM4bVlBZzRIVEVyR3BUMVdFUkE?oc=5",
-      "published": "2026-11-27T15:24:19+00:00",
-      "topic_area": "debt",
-      "angle": "When interest rates on loans change, it is a good time to review your existing debt and see how it impacts your monthly budget.",
-      "facts": [
-        "Bank of India raises MCLR on loans",
-        "Revised rates affect borrowing costs"
-      ],
-      "avoid": "Do not imply that this is a reason to panic or recommend switching banks/loans.",
-      "relevance": 4,
-      "evergreen_ok": true,
-      "format": "lesson"
-    },
-    {
-      "id": "india-s-micro-entrepreneurs-borrow-29-6-lakh-crore-personal",
-      "kind": "news",
-      "headline": "India's micro entrepreneurs borrow ₹29.6 lakh crore; personal business loans grow faster: Report - Livemint",
+      "headline": "Keep EMIs within 30-40% of your salary to avoid financial stress: CRIF India's Sachin Seth - Livemint",
       "source": "Livemint",
-      "link": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxPam9WNzBIWDRTNjEwcEpwbkM2UnMtR3JTVTZWNTFMdVRnY3JDTDdFSWpneENOdGRUU1puZDkyc290UTdKaXpNN3ROanlZdkdsMWxCMVc2QUMtcUZxQjdxU0s3eWtCNUFqQ2xVZVd6OHBnRmtDUDczNDFUY0xyYkZFNmJtbTd5c1JVXzdOZUtMZDBOY25kU2wtUVhWRHhWanR6X0NkOGM0eEtvM3J1UzZjbThKWV9oSmpsbmlGOXJTeGVqVjRDUHIydU5zV0V4RldUVnVBb3doRU40NVlEMzNvdFdLakNZa2RZc3IwRUcydnBOd9IB9wFBVV95cUxNYi1jM0lMWVp1bVBxOGc0RGd4Mzg2cEpBS2FwdnNLQThVSmhLclVNU1hGd0Joby1JbWpLSUtLQ0tDbl9tTTlrWUcxUlM1dGFobGhlUV9rZzU3S1JkdTFmVGlRSXY4T285Wnd3TGg2eVhOLXFYZGFnS1pUTlFZbHNpQlFfNDlEWXc0eC1ka09iT3lSRDZ5c3gzbHVBQXFUX0xTeE5fZTZVd0JYNUhrR3M4eHp0eTkzY3FJRk9lYjluN0dsYkdaV2pxYUNRSllmRU9xa0ZkbzVPVkkzWWpGcW10SWI3NHV1OU1kaVZYbGZpakRoM3lFT0xB?oc=5",
-      "published": "2026-11-27T17:41:28+00:00",
-      "topic_area": "money habits and mindset",
-      "angle": "Mixing personal and business finances can make it harder to track your progress; try keeping separate accounts for better clarity.",
+      "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxNTjlscy0xRjVaaXB4WWNHekJIVnNqNC16REpfZGdMaVNDTEdkTlpsTlNDWGR5bklDc3M3ZkhkLWRvNUZmS2hJdklfYnJCdGpLdlo5bmc1OHNKWERkWnZ2ODJ6ZTZjSzRGQXZOUFdCQ2ZlRkI5WTNVZ0lrUF9Ed01aTF9pZUxHWEZ6V2t2SURubkVmbnNaQTV2SEpjOVRoWGpqVC0zQUVvY2lnazZNWWdkdllGN1pJTjRxNDFXcjJUT1haWDl2NHJ5dmRrd2ZQZHpYcDY5X9IB2gFBVV95cUxPQ3pfcF9uVHU2b2swbkN6RlQwa1RyUC1SeEpyaUx3N1Y4TjBQUHFQckdzWUFLMVdmajdtRHJ3dEJMbURKMUh0MDlwSUs4ajZKZ3g0WVc4MWxtUDhrZUhaRmFpeWN5ZnJPNFNlc1JfaVhHODBBRE5HQ1NQU2drTW5fUlZUcW9ZMnhYd25KYmdDdjNweGZHRnBCa3I5Y3BDczhLYzYzdzVIRFY4MWszY21QNGZIaHJ1QVVISno5ZFViWFlOWlpWTkNLZnJ1dDNsRmRMM2RORkNWTnFBUQ?oc=5",
+      "published": "2026-11-29T04:46:47+00:00",
+      "topic_area": "debt",
+      "angle": "How to assess your monthly loan obligations using the practical guideline of keeping total EMIs within a manageable share of your income.",
       "facts": [
-        "Personal business loans are growing faster than enterprise loans",
-        "Micro entrepreneurs are increasingly using personal borrowing"
+        "Keep EMIs within 30-40% of your salary to avoid financial stress: CRIF India's Sachin Seth"
       ],
-      "avoid": "Do not give specific advice on whether to take a loan or judge business owners' choices.",
-      "relevance": 3,
+      "avoid": "Do not recommend specific loan products, lenders, or guarantee approval criteria.",
+      "relevance": 5,
       "evergreen_ok": true,
       "format": "lesson"
     }
   ],
-  "general_candidates": 82,
-  "general_picks": [],
+  "general_candidates": 98,
+  "general_picks": [
+    {
+      "id": "gt-india-beat-china-to-win-women-s-asian-champions-trophy-20",
+      "kind": "general",
+      "format": "general trends",
+      "headline": "Indian women's hockey team victory",
+      "story": "India beat China to win Women's Asian Champions Trophy 2026 title - Olympics",
+      "source": "Olympics",
+      "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNZWQ2UndDc1ZGY1pDM3JjcS1FelFOeVEtMjFYc3pXV0Mwazd1dmg4VDNDZEVJU09ZVTVwMk02SXVvLWdmZTRtdVpZSmV6VjZVUGZxLUtLLXdSUlFBdm5iQ1pzdmVyTnZxMzhBUzQyaEdGMmR3V1JMN19ENjQzd2lfUGRlWW1pS3lJUGVZeEt1WTZWSW5vV1FvZnRkSE85czRwakNzam1WMk8tY28?oc=5",
+      "published": "2026-11-28T18:12:00+00:00",
+      "traffic": "",
+      "topic_area": "money habits and mindset",
+      "why_popular": "India beat China to win the Women's Asian Champions Trophy 2026 title.",
+      "bridge": "Just like a trophy-winning hockey team, building financial health requires consistent practice, teamwork with your budget, and staying focused on the goal.",
+      "hook": "Winning at money takes more than one shot.",
+      "meme_format": "Main character energy",
+      "facts": [
+        "Indian women created history by winning the Champions Trophy for the fourth time.",
+        "It was their third straight Asian Champions Trophy title."
+      ],
+      "avoid": "Do not imply that financial planning is a competition or a high-pressure sport.",
+      "relevance": 5,
+      "fun": 4
+    },
+    {
+      "id": "gt-cat-exam-analysis",
+      "kind": "general",
+      "format": "general trends",
+      "headline": "Exam season preparation",
+      "story": "cat exam analysis",
+      "source": "Google Trends",
+      "link": "https://trends.google.com/trending/rss?geo=IN",
+      "published": "2026-11-28T22:20:00-08:00",
+      "traffic": "10000+",
+      "topic_area": "budgeting",
+      "why_popular": "Lakhs of students are appearing for the highly competitive CAT 2026 exam this week.",
+      "bridge": "The best way to ace your monthly budget is to treat it like an exam—review your past spending patterns to prepare for future expenses.",
+      "hook": "Cracking your monthly budget shouldn't be an exam.",
+      "meme_format": "Expectation vs reality",
+      "facts": [
+        "Around 2.80 lakh MBA aspirants appear for the CAT 2026 exam.",
+        "The exam involves slot-wise timings and a specific paper pattern."
+      ],
+      "avoid": "Do not compare financial health to grades or academic performance in a way that suggests worthiness.",
+      "relevance": 5,
+      "fun": 3
+    },
+    {
+      "id": "gt-ahmedabad-marathon-2026-know-route-map-schedule-and-where",
+      "kind": "general",
+      "format": "general trends",
+      "headline": "Community marathon events",
+      "story": "Ahmedabad Marathon 2026: Know route map, schedule and where to watch live - Olympics",
+      "source": "Olympics",
+      "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxONzdXaHRfTEt2d1RDTk4yMVVEd193ckh2cUlSYmlvODNQNmMtRDlvVzUyU2U5U0R0dXUybDQ2QnVLY1hRVFR1RFlYTWJudjV1aWRIcFprVzJWYzhLdlFyZi1qaV9wU3prVGFMUXh3T3JSTzNLaVNhMzVfV01kaUJEeENVbTNjWVVzZXRDWWtyZFd4YnI1eWJmX1BSTHZOdUk?oc=5",
+      "published": "2026-11-27T10:38:00+00:00",
+      "traffic": "",
+      "topic_area": "financial goals and planning",
+      "why_popular": "Over 33,000 runners are participating in the Adani Ahmedabad Marathon 2026.",
+      "bridge": "Financial freedom is a marathon, not a sprint, so pace your savings to ensure you finish strong.",
+      "hook": "Your financial journey is a marathon, not sprints.",
+      "meme_format": "If ... were a money habit",
+      "facts": [
+        "Over 33,000 runners take part in the Ahmedabad Marathon.",
+        "The event is celebrating its 10th edition."
+      ],
+      "avoid": "Do not imply that financial health requires physical exertion or specific fitness levels.",
+      "relevance": 4,
+      "fun": 4
+    }
+  ],
   "patterns": {
     "hints": {
       "content_type": [
@@ -265,13 +316,7 @@
     "looked_at": 120
   },
   "errors": [
-    "Wikipedia most-read failed: 404 Client Error: Not Found for url: https://wikimedia.org/api/rest_v1/metrics/pageviews/top/en.wikipedia.org/all-access/2026/11/28",
-    "Competitor @finshots: Invalid user id",
-    "Hashtag #personalfinance: (#10) To use 'Instagram Public Content Access', your use of this endpoint must be reviewed and approved by Facebook. To submit this 'Instagram Public Content Access' feature for review please read our documentation on reviewable features: https://developers.facebook.com/docs/apps/review. (hashtag search needs the Instagram Public Content Access feature on the Meta app)",
-    "Hashtag #moneytips: (#10) To use 'Instagram Public Content Access', your use of this endpoint must be reviewed and approved by Facebook. To submit this 'Instagram Public Content Access' feature for review please read our documentation on reviewable features: https://developers.facebook.com/docs/apps/review. (hashtag search needs the Instagram Public Content Access feature on the Meta app)",
-    "Hashtag #financialliteracy: (#10) To use 'Instagram Public Content Access', your use of this endpoint must be reviewed and approved by Facebook. To submit this 'Instagram Public Content Access' feature for review please read our documentation on reviewable features: https://developers.facebook.com/docs/apps/review. (hashtag search needs the Instagram Public Content Access feature on the Meta app)",
-    "Hashtag #budgeting: (#10) To use 'Instagram Public Content Access', your use of this endpoint must be reviewed and approved by Facebook. To submit this 'Instagram Public Content Access' feature for review please read our documentation on reviewable features: https://developers.facebook.com/docs/apps/review. (hashtag search needs the Instagram Public Content Access feature on the Meta app)",
-    "Hashtag #savingmoney: (#10) To use 'Instagram Public Content Access', your use of this endpoint must be reviewed and approved by Facebook. To submit this 'Instagram Public Content Access' feature for review please read our documentation on reviewable features: https://developers.facebook.com/docs/apps/review. (hashtag search needs the Instagram Public Content Access feature on the Meta app)"
+    "General trend feed failed (https://news.google.com/rss/search?q=viral%20trend%20OR%20meme%20OR%20trending%2): 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=viral%20trend%20OR%20meme%20OR%20trending%20reel%20India%20when%3A3d&hl=en-IN&gl=IN&ceid=IN:en"
   ],
   "used": [
     "2-years-to-sell-a-home-inventory-pile-up-raises-warning-sign",
