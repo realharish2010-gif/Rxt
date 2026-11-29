@@ -34,5 +34,21 @@
       "local_day": "2026-11-28",
       "folder": "2026-11-28_161322"
     }
+  },
+  {
+    "id": "2026-11-30-morning-a8a2bd",
+    "kind": "reel",
+    "media": [
+      "queue/media/2026-11-30-morning-a8a2bd/1.mp4"
+    ],
+    "slot": "morning",
+    "not_before": "2026-11-30",
+    "caption": "Is your money flatlining? 📉💔\n\nBills piling up. Savings on life support. Debt spreading fast. If that sounds familiar, your finances might need a check-up.\n\nMeet RxT, your financial health clinic 🩺💰\nWe diagnose what's draining your wallet, treat it with a plan that fits your life, and help you grow from there.\n\nYour money deserves a doctor too.\n👉 Book your free money check-up: link in bio.\n\n#RxT #FinancialHealth #MoneyTips #PersonalFinance #Budgeting #DebtFree #SavingMoney #FinancialFreedom #MoneyCheckup #FinanceTips",
+    "topic": "Is your money flatlining? 📉💔",
+    "angle": "promotional",
+    "cover_ms": 1000,
+    "source": "upload",
+    "added_by": "Harish",
+    "added_at": "2026-11-29T15:51:40.864Z"
   }
 ]
