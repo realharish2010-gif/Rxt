@@ -271,5 +271,31 @@
     "media_id": "18134097943808470",
     "forced": false,
     "at": "2026-11-28T14:38:27+00:00"
+  },
+  {
+    "day": "2026-11-29",
+    "folder": "2026-11-29_031852",
+    "topic": "Accounting for inflation in your financial planning",
+    "template": "ribbon",
+    "hook": "A pay raise does not always mean more wealth.",
+    "content_type": "simple explainer",
+    "hook_style": "bold clear statement",
+    "topic_area": "financial goals and planning",
+    "angle": "trend-tied",
+    "trend": {
+      "id": "how-much-salary-hike-do-you-need-to-beat-inflation-in-india",
+      "headline": "How much salary hike do you need to beat inflation in India? What it means for your savings, MF SIPs, financial goals - Livemint",
+      "source": "Livemint",
+      "link": "https://news.google.com/rss/articles/CBMijwJBVV95cUxPaUxNb0lPQ1BZWF84Wk85T0h6U1Bjb1RtYWJ0eHl4aHY0RGxBYVBXUnVIUTRiWUFhWk4wXzRndWZQSFpDRzZpOVZRMUhGT01EQTZmQzBqdV8yLU5GUnRDUktsY09pX0dzZ3l5RzJPaFZwbmtxaWNXRWNHYVlIczlaOHY3eENRekJVZVlrV20wVE1tdndaSEVrYXJXUmNySUpDbjlVbHN4VFdNRWhaM013UVk2VW4tbUd1aVYtaHRhOW0wVzlXUzhYQi1ZanJ0VXQ4YU5fcWRxUnV1M2RGME9QeWJJTGVtSGlqMXI2YUxIR3g4ZFh6TW9NbklRN2FSLTBkRTNSc1BBeklqdGFmYzZn0gGUAkFVX3lxTE9wUEN6cEdUV1RoWjRXOVJXR21YVVlRa3p4VGgzTllpcG5EUWdwUnoyd05XNm9ldDBCajJkdHZUclNCV0ZwaURFWW1ESWl1R0VzNkNFRzhQSEpvR2NjMUhsNFhSdmZoNzd0Q3QweEJCOUxEVnBuQTJjV2s0ZWplNjZIOHNYY2Roeko0MFdwSWUtcGJhdDY1dHBRZXZaOUxNdDFGZlpCLVNfUWIycjJtcENxY1owNVZzdFJuVnpmQkV2bmtodGZzYndZdEtBQlBKamNNSzc4Vy1EdFZDZGF2dHY1MmZUbnlBbjBObVVyWk1WV3Y4NThHQTlQLV9ibTgtSG95bTNZVTZEU0xMRm1odmFqSEp1YQ?oc=5",
+      "published": "2026-11-28T16:10:00+00:00",
+      "format": "lesson"
+    },
+    "slot": "morning",
+    "post_time": "08:30",
+    "local_day": "2026-11-29",
+    "format": "carousel",
+    "media_id": "18129560212957471",
+    "forced": false,
+    "at": "2026-11-29T03:20:17+00:00"
   }
 ]
