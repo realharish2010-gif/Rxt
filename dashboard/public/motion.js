@@ -95,6 +95,46 @@
     for (const r of list) r.addedNodes.forEach(scan);
   }).observe(page, { childList: true, subtree: true });
 
+
+  // ------------------------------------------------------------ the card under the pointer lights up
+  // Computers: the card under the mouse lights up where the pointer is, with a faint green edge.
+  // Phones: the card you touch lights up at that spot for a moment. (The glowing squares in the
+  // background are in tiles.js.)
+  const SPOT = ".card, .tile, .post-card, .slot, .choice span, .q-prev";
+  const fine = window.matchMedia("(hover: hover) and (pointer: fine)");
+  let lit = null, pending = null;
+  function light(el, x, y) {
+    if (lit && lit !== el) lit.classList.remove("lit");
+    lit = el;
+    if (!el) return;
+    const r = el.getBoundingClientRect();
+    el.style.setProperty("--mx", `${x - r.left}px`);
+    el.style.setProperty("--my", `${y - r.top}px`);
+    el.classList.add("lit");
+  }
+  document.addEventListener("pointermove", (e) => {
+    if (e.pointerType !== "mouse" || !fine.matches || !document.body.classList.contains("app")) return;
+    const queued = !!pending;
+    pending = e;
+    if (!queued) {
+      requestAnimationFrame(() => {
+        const ev = pending;
+        pending = null;
+        light(ev.target.closest?.(SPOT) || null, ev.clientX, ev.clientY);
+      });
+    }
+  }, { passive: true });
+  document.documentElement.addEventListener("pointerleave", () => light(null));
+  document.addEventListener("pointerdown", (e) => {
+    if (e.pointerType === "mouse" || !document.body.classList.contains("app")) return;
+    const card = e.target.closest?.(SPOT);
+    if (card) light(card, e.clientX, e.clientY);
+  }, { passive: true });
+  const unlightTouch = (e) => { if (e.pointerType !== "mouse") setTimeout(() => light(null), 350); };
+  document.addEventListener("pointerup", unlightTouch, { passive: true });
+  document.addEventListener("pointercancel", unlightTouch, { passive: true });
+  window.addEventListener("hashchange", () => light(null));
+
   // ------------------------------------------------------------ header settles in on scroll
   let ticking = false;
   window.addEventListener("scroll", () => {

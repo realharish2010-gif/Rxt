@@ -1326,3 +1326,55 @@ body.app .q-chip:active, body.app button.q-free:active { transform: scale(0.97);
   .toast { transform: translateX(-50%) !important; }
   body.app .tile:hover, body.app .post-card:hover .thumb img { transform: none; }
 }
+
+/* ---------------------------------------------------------------- cursor and touch glow (2026-11-29)
+   With motion.js. Computers: a soft light trails the mouse behind the cards, and the card under it
+   lights up at the pointer with a faint green edge. Phones: a soft glow spreads where you touch. */
+@property --spot { syntax: "<number>"; inherits: false; initial-value: 0; }
+
+body.app :is(.card, .tile, .post-card, .slot, .q-prev) { position: relative; }
+body.app :is(.card, .tile, .post-card, .slot, .choice span, .q-prev) {
+  --spot: 0;
+  transition: border-color 0.3s ease, transform 0.35s var(--ease-out), box-shadow 0.35s ease, background 0.3s ease, --spot 0.4s ease;
+}
+body.app :is(.card, .tile, .post-card, .slot, .choice span, .q-prev).lit { --spot: 1; }
+
+/* the light inside the card sits under its content */
+body.app :is(.card, .tile, .post-card) {
+  background:
+    radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%), rgba(255, 255, 255, calc(0.07 * var(--spot))), transparent 60%),
+    linear-gradient(180deg, var(--card-top), var(--card-bottom));
+}
+body.app .slot:not(.done):not(.now) {
+  background:
+    radial-gradient(260px circle at var(--mx, 50%) var(--my, 0%), rgba(255, 255, 255, calc(0.07 * var(--spot))), transparent 65%),
+    rgba(255, 255, 255, 0.022);
+}
+
+/* the edge: a thin ring that glows only near the pointer */
+body.app :is(.card, .tile, .post-card, .slot, .q-prev)::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  z-index: 2;
+  background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 0%), rgba(120, 240, 185, 0.55), rgba(255, 255, 255, 0.12) 45%, transparent 75%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  opacity: var(--spot);
+}
+body.app .choice span {
+  background:
+    radial-gradient(140px circle at var(--mx, 50%) var(--my, 0%), rgba(255, 255, 255, calc(0.07 * var(--spot))), transparent 70%),
+    rgba(255, 255, 255, 0.03);
+}
+body.app .choice input:checked + span { background: var(--green-soft); }
+
+/* glowing 3D squares behind the cards (tiles.js draws them on this canvas) */
+.tiles-bg { display: none; }
+body.app .tiles-bg { display: block; position: fixed; inset: 0; z-index: 0; width: 100%; height: 100%; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { body.app .tiles-bg { display: none; } }
+body.app .post-card::after { inset: 0; }
