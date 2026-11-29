@@ -95,8 +95,13 @@ def gemini_json(prompt, check=None):
     raise last_error
 
 
+_MODELS = []  # the model list is fetched once per run, not before every Gemini call
+
+
 def candidate_models(client):
     """Preferred model first, then other available Gemini flash models as backups."""
+    if _MODELS:
+        return _MODELS
     names = [os.environ.get("GEMINI_MODEL", "gemini-3.8-flash")]
     try:
         for m in client.models.list():
@@ -107,7 +112,9 @@ def candidate_models(client):
                     names.append(n)
     except Exception as e:
         print("Could not list models:", e)
-    return names[:4]
+        return names  # not cached: try listing again on the next call
+    _MODELS[:] = names[:4]
+    return _MODELS
 
 
 def available_templates():
@@ -334,7 +341,7 @@ def generate():
         "day": day, "folder": folder, "topic": data["topic"], "template": template, **tags,
         "plan_reasons": why,
         "caption": (data["caption"].strip() + "\n\n" + CFG.get("caption_footer", "")).strip(),
-        "urls": [f"{base}/{n}" for n in names], "posted": False,
+        "urls": [f"{base}/{n}" for n in names], "run_id": os.environ.get("GITHUB_RUN_ID"), "posted": False,
     }, indent=2))
     history.append({"day": day, "topic": data["topic"], "template": template, **tags})
     HISTORY.write_text(json.dumps(history, indent=2))
@@ -392,6 +399,12 @@ def make_reel(history, chosen, why, slot, post_time, local):
         return False
     chosen, why = dict(chosen), {**why, "format": reason}
     remake = reels.pick_remake(history, posts)
+    if remake and remake.get("promo_angle"):
+        # a promotional remake counts towards the daily promotional cap like any other promo post
+        promos_today = slots.types_today(history, local).count("promotional")
+        if promos_today >= slots.settings()["max_promotional_per_day"]:
+            print(f"Not remaking a promotional post: today already has {promos_today} promotional post(s)")
+            remake = None
     if remake:  # a proven carousel, retold as a Reel: same type, hook style and topic area
         chosen.update(trend=None, promo_angle=remake.get("promo_angle"),
                       angle=remake.get("angle") or "educational",

@@ -256,6 +256,8 @@ def health():
                     "failed (look for a separate alert). Content calendar runs: "
                     f"{os.environ.get('GITHUB_SERVER_URL', 'https://github.com')}/{os.environ.get('GITHUB_REPOSITORY')}"
                     "/actions/workflows/calendar.yml", quiet_hours=20)
+    elif os.environ.get("AUTO_PUBLISH", "").strip().lower() == "true":
+        clear_alert("Bot alert: missed posts", f"No slot has been missed today so far ({now_local()}).")
     print("Problems:", int(bool(dash)), "dashboard token,", len(missed), "missed slots")
 
 
