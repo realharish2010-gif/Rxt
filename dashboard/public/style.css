@@ -1005,3 +1005,218 @@ button.q-thumb { cursor: pointer; color: #fff; font-size: 18px; }
 @media (max-width: 900px) and (prefers-reduced-motion: reduce) {
   .more-box, .more-sheet, .tabbar svg, .tabbar > a::before { transition: none !important; }
 }
+
+/* ---------------------------------------------------------------- design refresh (2026-11-29)
+   Same layout, calmer look on the signed-in pages: plain-text top menu with only the current page
+   lit, softer solid cards with a little depth (still opaque, so the background pattern only shows
+   between them), RXT green kept for the main button, "Posted" tags, the key number and the slot
+   that is open now, bigger numbers with smaller labels, gentle motion, and roomier phone controls.
+   The landing page is not changed. */
+:root {
+  --card-top: #111112;
+  --card-bottom: #0a0a0b;
+  --card-line: rgba(255, 255, 255, 0.085);
+  --card-line-hover: rgba(255, 255, 255, 0.16);
+  --card-radius: 16px;
+  --card-shadow: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 10px 30px -12px rgba(0, 0, 0, 0.8);
+  --green-soft: rgba(31, 178, 115, 0.14);
+  --green-line: rgba(31, 178, 115, 0.4);
+  --green-text: #4fd69c;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* 1. Top menu: plain text in one quiet capsule; only the current page gets a soft highlight. */
+body.app #site-nav {
+  gap: 2px;
+  padding: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+body.app #site-nav a {
+  height: calc(var(--nav-h) - 6px);
+  padding: 0 14px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  box-shadow: none;
+  color: #9b9b9b;
+  font-weight: 450;
+  transition: color 0.2s ease, background 0.25s ease;
+}
+body.app #site-nav a::before { display: none; }
+@media (min-width: 901px) and (max-width: 1240px) { body.app #site-nav a { padding: 0 10px; } }
+body.app #site-nav a:hover { color: #fff; background: rgba(255, 255, 255, 0.045); border: 0; box-shadow: none; }
+body.app #site-nav a.active {
+  color: #fff;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0.07));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 2px 10px rgba(0, 0, 0, 0.4);
+}
+body.app .header {
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.88) 55%, rgba(0, 0, 0, 0));
+}
+body.app .me .btn, body.app .me .badge { border-radius: 999px; }
+
+/* 2. Softer, deeper cards (solid, not see-through). */
+body.app .card,
+body.app .tile,
+body.app .post-card {
+  background: linear-gradient(180deg, var(--card-top), var(--card-bottom));
+  border: 1px solid var(--card-line);
+  border-radius: var(--card-radius);
+  box-shadow: var(--card-shadow);
+}
+body.app .card { padding: 22px; }
+body.app .card + .card { margin-top: 18px; }
+body.app .grid > .card + .card, body.app .stack > .card + .card { margin-top: 0; }
+body.app .grid, body.app .stack { gap: 18px; }
+body.app .tiles { gap: 14px; margin-bottom: 18px; }
+body.app .card-head h2 { font-size: 16.5px; font-weight: 550; }
+body.app .slot {
+  border-radius: 13px;
+  border-color: rgba(255, 255, 255, 0.07);
+  background: rgba(255, 255, 255, 0.022);
+  padding: 15px 16px;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+}
+body.app .slot.done { background: linear-gradient(180deg, rgba(31, 178, 115, 0.1), rgba(31, 178, 115, 0.04)); border-color: rgba(31, 178, 115, 0.24); }
+body.app .callout { border-radius: 14px; padding: 14px 16px; }
+body.app .modal-box { border-radius: 18px; }
+body.app .caption, body.app .viewer .frame { border-radius: 13px; }
+body.app .post-card { overflow: hidden; }
+body.app .post-card:hover { border-color: var(--card-line-hover); box-shadow: var(--card-shadow), 0 14px 32px -14px rgba(0, 0, 0, 0.9); transform: translateY(-3px); }
+body.app .q-prev, body.app .q-thumb { border-radius: 11px; }
+body.app .q-free, body.app .q-chip { border-radius: 10px; }
+body.app th, body.app td { border-bottom-color: rgba(255, 255, 255, 0.07); }
+body.app .run, body.app .q-row, body.app .token-row { border-color: rgba(255, 255, 255, 0.07); }
+
+/* Badges become soft pills. */
+body.app .badge { border-radius: 999px; padding: 3px 10px; }
+body.app .badge.good { color: var(--green-text); background: var(--green-soft); border-color: rgba(31, 178, 115, 0.3); }
+
+/* 3. One accent: RXT green for the main button only (ghost buttons stay quiet grey). */
+body.app .btn:not(.btn-ghost):not(.btn-danger) {
+  background: linear-gradient(180deg, #2ccb85 0%, #1fb273 55%, #17995f 100%);
+  border-color: rgba(120, 240, 185, 0.55);
+  color: #03140c;
+  font-weight: 600;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 6px 18px -8px rgba(31, 178, 115, 0.55);
+}
+body.app .btn:not(.btn-ghost):not(.btn-danger)::after { background: linear-gradient(115deg, transparent 20%, rgba(255, 255, 255, 0.3) 48%, transparent 76%); }
+body.app .btn:not(.btn-ghost):not(.btn-danger):hover {
+  background: linear-gradient(180deg, #3ad893 0%, #24bf7c 55%, #1aa466 100%);
+  border-color: rgba(150, 250, 200, 0.8);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 0 22px rgba(31, 178, 115, 0.35), 0 8px 20px -8px rgba(31, 178, 115, 0.6);
+}
+body.app .btn-ghost {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: none;
+}
+body.app .btn-ghost:hover { background: rgba(255, 255, 255, 0.08); border-color: rgba(255, 255, 255, 0.3); box-shadow: none; }
+body.app .btn { border-radius: 10px; transition: background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, transform 0.15s ease; }
+body.app .btn:active:not(:disabled) { transform: scale(0.97); }
+body.app .btn:focus-visible { outline: 2px solid var(--green-text); outline-offset: 3px; }
+/* The publishing-mode switch and choice chips: quiet, with the chosen one lit in soft white. */
+body.app .seg { border-radius: 10px; border-color: rgba(255, 255, 255, 0.12); background: rgba(255, 255, 255, 0.03); padding: 3px; gap: 2px; }
+body.app .seg button { border-radius: 7px; color: #a8a8a8; }
+body.app .seg button + button { border-left: 0; }
+body.app .seg button.on, body.app .seg button.on:hover:not(:disabled) { background: rgba(255, 255, 255, 0.92); color: #0b0b0b; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4); }
+body.app .choice span { border-radius: 11px; border-color: rgba(255, 255, 255, 0.12); background: rgba(255, 255, 255, 0.03); }
+body.app .choice:hover span { border-color: rgba(255, 255, 255, 0.3); }
+body.app .choice input:checked + span { border-color: var(--green-line); background: var(--green-soft); box-shadow: none; }
+body.app .choice input:checked + span small { color: #bfe9d4; }
+body.app .check input { accent-color: var(--rxt-green); }
+body.app select, body.app textarea, body.app input[type="date"], body.app input[type="number"] { border-radius: 10px; border-color: rgba(255, 255, 255, 0.14); background: #0d0d0e; }
+body.app .q-progress > div { background: var(--rxt-green); }
+
+/* 4. Bigger key numbers, smaller labels. */
+body.app .tile { padding: 18px 20px 17px; display: flex; flex-direction: column; }
+body.app .tile .label { font-size: 11.5px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.07em; color: #8a8a8a; }
+body.app .tile .value { font-size: 40px; font-weight: 600; letter-spacing: -0.045em; line-height: 1.05; margin-top: 10px; }
+body.app .tile .value.key { color: var(--green-text); }
+body.app .tile .value .of { font-size: 16px; font-weight: 500; letter-spacing: -0.01em; color: var(--muted); margin-left: 2px; }
+body.app .tile .value-text { font-size: 17px; font-weight: 550; letter-spacing: -0.02em; line-height: 1.3; }
+body.app .tile .value-badge { font-size: 14px; line-height: 1; margin-top: 12px; }
+body.app .tile .sub { margin-top: 6px; font-size: 12.5px; line-height: 1.45; }
+body.app .tile.wide .sub { margin-top: 10px !important; }
+
+/* 5. Gentle motion. */
+/* cards rise in one after another when a page opens */
+#page.enter .card, #page.enter .tile, #page.enter .post-card, #page.enter .callout {
+  animation: card-in 0.55s var(--ease-out) both;
+}
+#page.enter .tiles > :nth-child(2), #page.enter .post-grid > :nth-child(2) { animation-delay: 0.05s; }
+#page.enter .tiles > :nth-child(3), #page.enter .post-grid > :nth-child(3) { animation-delay: 0.1s; }
+#page.enter .tiles > :nth-child(4), #page.enter .post-grid > :nth-child(4) { animation-delay: 0.15s; }
+#page.enter .tiles > :nth-child(n+5), #page.enter .post-grid > :nth-child(n+5) { animation-delay: 0.2s; }
+#page.enter > .card:nth-of-type(2), #page.enter .grid > .card:nth-child(2) { animation-delay: 0.12s; }
+#page.enter > .card:nth-of-type(n+3) { animation-delay: 0.18s; }
+@keyframes card-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+/* the slot whose window is open breathes a soft green glow */
+body.app .slot.now {
+  border-color: var(--green-line);
+  background: linear-gradient(180deg, rgba(31, 178, 115, 0.07), rgba(31, 178, 115, 0.015));
+  animation: slot-glow 3.2s ease-in-out infinite;
+}
+@keyframes slot-glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(31, 178, 115, 0), 0 0 18px -6px rgba(31, 178, 115, 0.25); }
+  50% { box-shadow: 0 0 0 3px rgba(31, 178, 115, 0.08), 0 0 28px -4px rgba(31, 178, 115, 0.35); }
+}
+body.app .slot.now .badge.info { color: var(--green-text); background: var(--green-soft); border-color: rgba(31, 178, 115, 0.3); }
+body.app .tile, body.app .card { transition: border-color 0.3s ease; }
+body.app .tile:hover { border-color: rgba(255, 255, 255, 0.13); }
+@media (prefers-reduced-motion: reduce) {
+  #page.enter .card, #page.enter .tile, #page.enter .post-card, #page.enter .callout, body.app .slot.now { animation: none !important; }
+  body.app .post-card:hover, body.app .btn:active:not(:disabled) { transform: none; }
+}
+
+/* 6. Phones: frosted tab bar, rounder cards, bigger tap areas. */
+@media (max-width: 900px) {
+  :root { --card-radius: 20px; }
+  body.app .card { padding: 18px; }
+  body.app .tile { padding: 16px 17px 15px; }
+  body.app .tile .value { font-size: 31px; }
+  body.app .slot { border-radius: 15px; }
+  body.app .callout { border-radius: 16px; }
+  body.app .header { background: rgba(0, 0, 0, 0.72); -webkit-backdrop-filter: saturate(160%) blur(20px); backdrop-filter: saturate(160%) blur(20px); }
+  body.app .btn { min-height: 44px; }
+  body.app .btn-sm { height: 40px; padding: 0 14px; font-size: 13px; }
+  body.app .seg button { padding: 10px 14px; font-size: 13px; }
+  body.app .choice span { padding: 11px 16px; }
+  body.app select, body.app input[type="date"], body.app input[type="number"] { height: 42px; }
+  body.app .me .btn, body.app .me .badge { min-height: 0; }
+
+  body.app .tabbar {
+    background: rgba(14, 14, 15, 0.7);
+    -webkit-backdrop-filter: saturate(180%) blur(24px);
+    backdrop-filter: saturate(180%) blur(24px);
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.35);
+  }
+  .tabbar > a, .tabbar > button { color: #8a8a8a; }
+  .tabbar > a.active, .tabbar > button.active, .tabbar > button[aria-expanded="true"] { color: #fff; }
+  .tabbar > a::before, .tabbar > button::before { width: 22px; margin-left: -11px; height: 3px; border-radius: 0 0 3px 3px; }
+  .tab-new-btn {
+    width: 50px; height: 50px; margin-top: -25px; border-radius: 17px;
+    border: 1px solid rgba(140, 245, 195, 0.6);
+    background: linear-gradient(180deg, #2ccb85 0%, #1fb273 55%, #17995f 100%);
+    color: #03140c;
+    box-shadow: 0 8px 20px -4px rgba(31, 178, 115, 0.45), 0 4px 14px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    transition: transform 0.15s ease;
+  }
+  .tab-new:active .tab-new-btn { transform: scale(0.94); }
+  .tabbar .tab-new.active .tab-new-btn { border-color: rgba(170, 255, 215, 0.9); box-shadow: 0 8px 24px -4px rgba(31, 178, 115, 0.6), 0 4px 14px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.4); }
+  .tabbar .tab-new-btn svg { stroke-width: 2.4; }
+  .more-box {
+    border-radius: 24px;
+    background: rgba(18, 18, 19, 0.86);
+    -webkit-backdrop-filter: saturate(160%) blur(24px);
+    backdrop-filter: saturate(160%) blur(24px);
+    border-color: rgba(255, 255, 255, 0.1);
+  }
+  .more-ic { border-radius: 12px; border-color: rgba(255, 255, 255, 0.1); background: rgba(255, 255, 255, 0.05); }
+  .more-links a { border-radius: 15px; }
+}
