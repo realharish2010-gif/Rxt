@@ -1378,3 +1378,152 @@ body.app .choice input:checked + span { background: var(--green-soft); }
 body.app .tiles-bg { display: block; position: fixed; inset: 0; z-index: 0; width: 100%; height: 100%; pointer-events: none; }
 @media (prefers-reduced-motion: reduce) { body.app .tiles-bg { display: none; } }
 body.app .post-card::after { inset: 0; }
+
+/* ---------------------------------------------------------------- RXT green light (2026-11-29)
+   A soft column of green light rises behind the page, so the cards look lit from behind, and the
+   key accents (main button, title word, key number, Posted tags, current page) glow green.
+   Signed-in pages only; layout unchanged. */
+.rxt-beam { display: none; }
+body.app .rxt-beam {
+  display: block;
+  position: fixed; z-index: 0; pointer-events: none;
+  left: 50%; top: 0; width: min(1900px, 200vw); height: 100vh; height: 100dvh;
+  transform: translateX(-50%);
+  background:
+    radial-gradient(ellipse 36% 56% at 50% 40%, rgba(31, 178, 115, 0.58), rgba(31, 178, 115, 0.18) 48%, transparent 74%),
+    radial-gradient(ellipse 62% 40% at 50% 24%, rgba(31, 178, 115, 0.2), transparent 70%),
+    radial-gradient(ellipse 60% 40% at 50% 100%, rgba(31, 178, 115, 0.16), transparent 70%);
+  animation: beam-breathe 9s ease-in-out infinite;
+}
+/* fine vertical rays inside the light */
+body.app .rxt-beam::before {
+  content: ""; position: absolute; inset: 0;
+  background: repeating-linear-gradient(90deg, rgba(150, 250, 200, 0.13) 0 1.5px, transparent 1.5px 7px);
+  -webkit-mask-image: radial-gradient(ellipse 26% 48% at 50% 45%, #000 0%, rgba(0, 0, 0, 0.5) 40%, transparent 75%);
+  mask-image: radial-gradient(ellipse 26% 48% at 50% 45%, #000 0%, rgba(0, 0, 0, 0.5) 40%, transparent 75%);
+}
+@keyframes beam-breathe { 0%, 100% { opacity: 0.85; } 50% { opacity: 1; } }
+
+/* cards catch the light on their top edge */
+body.app :is(.card, .tile, .post-card) {
+  border-top-color: rgba(31, 178, 115, 0.3);
+  box-shadow: var(--card-shadow), 0 -14px 36px -22px rgba(31, 178, 115, 0.55), inset 0 1px 0 rgba(120, 240, 185, 0.14);
+  background:
+    radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%), rgba(255, 255, 255, calc(0.07 * var(--spot))), transparent 60%),
+    linear-gradient(180deg, rgba(31, 178, 115, 0.06), transparent 90px),
+    linear-gradient(180deg, var(--card-top), var(--card-bottom));
+}
+body.app .post-card:hover { box-shadow: var(--card-shadow), 0 -16px 40px -20px rgba(31, 178, 115, 0.7), 0 14px 32px -14px rgba(0, 0, 0, 0.9); }
+
+/* glowing accents */
+.page-head h1 em, #page > h1 em { text-shadow: 0 0 22px rgba(31, 178, 115, 0.55), 0 0 2px rgba(31, 178, 115, 0.35); }
+body.app .logo-suffix { text-shadow: 0 0 14px rgba(31, 178, 115, 0.5); }
+body.app .tile .value.key { text-shadow: 0 0 24px rgba(31, 178, 115, 0.55); }
+body.app .badge.good { box-shadow: 0 0 14px -2px rgba(31, 178, 115, 0.45); border-color: rgba(31, 178, 115, 0.5); }
+body.app .slot.done { box-shadow: 0 0 26px -10px rgba(31, 178, 115, 0.5); border-color: rgba(31, 178, 115, 0.35); }
+body.app .btn:not(.btn-ghost):not(.btn-danger) {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 0 26px -2px rgba(31, 178, 115, 0.55), 0 8px 22px -8px rgba(31, 178, 115, 0.7);
+}
+body.app .btn:not(.btn-ghost):not(.btn-danger):hover {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 0 36px 0 rgba(31, 178, 115, 0.65), 0 10px 26px -8px rgba(31, 178, 115, 0.8);
+}
+/* a small green dot beside the current page, like a status light */
+body.app #site-nav a.active::after {
+  content: ""; position: absolute; left: 5px; top: 50%; width: 4px; height: 4px; margin-top: -2px; border-radius: 50%;
+  background: var(--rxt-green); box-shadow: 0 0 8px rgba(31, 178, 115, 0.9);
+}
+
+@media (max-width: 900px) {
+  body.app .rxt-beam { width: 220vw; opacity: 0.85; }
+  .tabbar .tab-new-btn { box-shadow: 0 0 24px rgba(31, 178, 115, 0.55), 0 4px 14px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.35); }
+}
+@media (prefers-reduced-motion: reduce) { body.app .rxt-beam { animation: none; opacity: 0.9; } }
+/* charts in RXT green, with a soft glow */
+body.app .bar-fill { background: linear-gradient(90deg, #17995f, #2ccb85); box-shadow: 0 0 14px -2px rgba(31, 178, 115, 0.55); }
+body.app .bar-row:hover .bar-fill { background: linear-gradient(90deg, #1fb273, #6ee7ac); }
+body.app .chart-svg .col { fill: #1fb273; filter: drop-shadow(0 0 6px rgba(31, 178, 115, 0.55)); }
+body.app .chart-svg .col-hit:hover + .col { fill: #6ee7ac; }
+/* keep text values (Best post) and the bot badge at their own size on phones too */
+body.app .tile .value.value-text { font-size: 17px; }
+body.app .tile .value.value-badge { font-size: 14px; }
+
+/* ---------------------------------------------------------------- the green light, in layers (2026-11-29)
+   Inside .rxt-beam: two fans of light shafts that sway slowly against each other, uneven rays that
+   shimmer, a bright core with a thin horizon flare where the light starts, and specks of light
+   drifting up through it (light.js). Source point: --src-y down the screen. */
+body.app .rxt-beam { --src-y: 50%; overflow: hidden; }
+body.app .rxt-beam::before { display: none; }
+body.app .rxt-beam > i, body.app .rxt-beam > canvas { position: absolute; inset: 0; display: block; pointer-events: none; }
+
+/* fans of light shafts, pointing up from the source */
+body.app .b-fan {
+  transform-origin: 50% var(--src-y);
+  -webkit-mask-image: radial-gradient(ellipse 50% 76% at 50% var(--src-y), #000 0%, rgba(0, 0, 0, 0.55) 38%, transparent 74%);
+  mask-image: radial-gradient(ellipse 50% 76% at 50% var(--src-y), #000 0%, rgba(0, 0, 0, 0.55) 38%, transparent 74%);
+  mix-blend-mode: screen;
+}
+body.app .b-fan-1 {
+  background: conic-gradient(from -44deg at 50% var(--src-y),
+    transparent 0deg, rgba(31, 178, 115, 0.16) 4deg, transparent 9deg,
+    rgba(31, 178, 115, 0.10) 14deg, transparent 17deg,
+    rgba(80, 220, 160, 0.20) 24deg, transparent 31deg,
+    rgba(31, 178, 115, 0.12) 38deg, transparent 41deg,
+    rgba(110, 235, 175, 0.24) 45deg, transparent 52deg,
+    rgba(31, 178, 115, 0.10) 58deg, transparent 63deg,
+    rgba(80, 220, 160, 0.17) 70deg, transparent 76deg,
+    rgba(31, 178, 115, 0.12) 82deg, transparent 88deg, transparent 360deg);
+  animation: fan-sway 17s ease-in-out infinite alternate;
+}
+body.app .b-fan-2 {
+  background: conic-gradient(from -36deg at 50% var(--src-y),
+    transparent 0deg, rgba(150, 245, 200, 0.10) 3deg, transparent 6deg,
+    rgba(31, 178, 115, 0.14) 12deg, transparent 20deg,
+    rgba(150, 245, 200, 0.12) 27deg, transparent 30deg,
+    rgba(31, 178, 115, 0.16) 36deg, transparent 44deg,
+    rgba(150, 245, 200, 0.10) 51deg, transparent 54deg,
+    rgba(31, 178, 115, 0.14) 61deg, transparent 69deg, transparent 360deg);
+  animation: fan-sway-2 23s ease-in-out infinite alternate;
+}
+@keyframes fan-sway { from { transform: scaleX(1.7) rotate(-3deg); } to { transform: scaleX(1.7) rotate(3deg); } }
+@keyframes fan-sway-2 { from { transform: scaleX(1.6) rotate(3.5deg) scaleY(1.05); } to { transform: scaleX(1.6) rotate(-3.5deg) scaleY(0.96); } }
+
+/* uneven vertical rays: three ray patterns of different widths overlap, and drift slowly */
+body.app .b-rays {
+  background:
+    repeating-linear-gradient(90deg, rgba(150, 250, 200, 0.10) 0 1px, transparent 1px 7px),
+    repeating-linear-gradient(90deg, transparent 0 11px, rgba(110, 235, 175, 0.12) 11px 13px, transparent 13px 29px),
+    repeating-linear-gradient(90deg, transparent 0 37px, rgba(180, 255, 220, 0.10) 37px 41px, transparent 41px 83px);
+  -webkit-mask-image: radial-gradient(ellipse 36% 66% at 50% calc(var(--src-y) - 4%), #000 0%, rgba(0, 0, 0, 0.45) 45%, transparent 78%);
+  mask-image: radial-gradient(ellipse 36% 66% at 50% calc(var(--src-y) - 4%), #000 0%, rgba(0, 0, 0, 0.45) 45%, transparent 78%);
+  animation: rays-drift 28s linear infinite;
+  mix-blend-mode: screen;
+}
+@keyframes rays-drift { from { background-position: 0 0, 0 0, 0 0; } to { background-position: 84px 0, -116px 0, 166px 0; } }
+
+/* the bright core and a thin horizon line where the light starts */
+body.app .b-core {
+  background:
+    radial-gradient(ellipse 9% 6% at 50% var(--src-y), rgba(210, 255, 232, 0.55), rgba(60, 220, 150, 0.25) 45%, transparent 75%),
+    radial-gradient(ellipse 32% 15% at 50% var(--src-y), rgba(31, 178, 115, 0.35), transparent 70%);
+  transform-origin: 50% var(--src-y);
+  animation: core-pulse 6s ease-in-out infinite;
+  mix-blend-mode: screen;
+}
+@keyframes core-pulse { 0%, 100% { opacity: 0.8; transform: scale(1); } 50% { opacity: 1; transform: scale(1.06); } }
+body.app .rxt-beam > .b-flare {
+  inset: auto 0 auto 0; top: var(--src-y); height: 2px; margin-top: -1px;
+  background: linear-gradient(90deg, transparent 12%, rgba(31, 178, 115, 0.35) 30%, rgba(220, 255, 238, 0.85) 50%, rgba(31, 178, 115, 0.35) 70%, transparent 88%);
+  box-shadow: 0 0 18px 2px rgba(31, 178, 115, 0.45);
+  filter: blur(0.3px);
+  animation: flare 7s ease-in-out infinite;
+}
+@keyframes flare { 0%, 100% { opacity: 0.55; transform: scaleX(0.92); } 50% { opacity: 0.95; transform: scaleX(1.04); } }
+
+@media (max-width: 900px) {
+  body.app .rxt-beam { --src-y: 40%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.app .rxt-beam > * { animation: none !important; }
+  body.app .b-motes { display: none !important; }
+}
+body.app .rxt-beam > canvas { width: 100%; height: 100%; }
