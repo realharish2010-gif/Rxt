@@ -162,7 +162,7 @@ npm run dev                       # http://localhost:8788
 
 | Path | What it is |
 |---|---|
-| `public/` | The website: `index.html` (landing page and app shell), `landing.js` (entrance animation fallback and phone menu), `app.js` (all dashboard pages), `style.css`, `markdown.js` (renders the bot's reports safely), `hero3d.js` (the landing page's 3D capsule, drawn with Three.js from `vendor/`, MIT licence in `vendor/three-LICENSE.txt`; add `?still=6` to the address to see one still moment), `hero-3d.webp` (a still of that scene, shown until the 3D is drawn and for browsers without WebGL), `_headers` (security headers), self-hosted Inter and Instrument Serif fonts (SIL Open Font License, see `FONTS-LICENSE.txt`) |
+| `public/` | The website: `index.html` (landing page and app shell), `landing.js` (entrance animation fallback and phone menu), `app.js` (all dashboard pages), `style.css`, `markdown.js` (renders the bot's reports safely), `hero3d.js` (the landing page's 3D capsule, drawn with Three.js from `vendor/`, MIT licence in `vendor/three-LICENSE.txt`; add `?still=6` to the address to see one still moment), `hero-3d.webp` (a still of that scene, shown until the 3D is drawn and for browsers without WebGL), `app3d.js` (the 3D emblem in every page's header and the coin-stack chart on Analytics, with a 3D/Flat switch; one shared WebGL renderer, and without WebGL the pages look as before), `_headers` (security headers), self-hosted Inter and Instrument Serif fonts (SIL Open Font License, see `FONTS-LICENSE.txt`) |
 | `functions/api/[[path]].js` | The backend: every `/api/*` route |
 | `lib/auth.js` | Google and GitHub sign-in, sessions, roles |
 | `lib/github.js` | GitHub API calls (files, runs, starting workflows, the `AUTO_PUBLISH` variable) |

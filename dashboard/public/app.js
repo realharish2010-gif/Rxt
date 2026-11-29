@@ -377,7 +377,9 @@
     page.classList.toggle("enter", current !== lastRoute);
     lastRoute = current;
     page.innerHTML = `<div class="empty"><span class="spinner"></span> Loading…</div>`;
-    Promise.resolve(fn()).catch((e) => {
+    Promise.resolve(fn()).then(() => {
+      document.dispatchEvent(new Event("rxt:page"));    // app3d.js adds the page's 3D emblem
+    }, (e) => {
       page.innerHTML = `<div class="callout bad"><strong>Could not load this page</strong>${esc(e.message)}</div>`;
     });
     page.focus({ preventScroll: true });
@@ -1437,7 +1439,7 @@
           <div id="by"></div>
           <details style="margin-top:12px"><summary class="small muted">Show as a table</summary><div id="by-table" class="table-wrap"></div></details>
         </div>
-        <div class="card"><div class="card-head"><h2 id="tl-title"></h2><span class="muted small">one bar per post, oldest on the left</span></div><div id="timeline"></div></div>
+        <div class="card"><div class="card-head"><h2 id="tl-title"></h2><span class="muted small">one per post, oldest on the left</span></div><div id="timeline"></div></div>
         <div class="card"><div class="card-head"><h2>Every post</h2></div><div class="table-wrap" id="all-table"></div></div>
         <p class="muted small" style="margin-top:12px">Score = ${Object.entries(Object.keys(weights).length ? weights : { reach: 1, shares: 5, saved: 3, comments: 2, likes: 1 }).map(([k, v]) => `${v}× ${k}`).join(" + ")} (the same formula the bot uses to learn).</p>`;
       $("#dim").value = ui.dim;
@@ -1504,6 +1506,12 @@
       $("#timeline").innerHTML = `<svg class="chart-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(mLabel)} per post">
         ${ticks.map((v) => `<line class="grid-line" x1="${L}" x2="${W}" y1="${y(v)}" y2="${y(v)}"></line><text class="axis-text" x="${L - 6}" y="${y(v) + 4}" text-anchor="end">${num(v)}</text>`).join("")}
         ${bars}${labels}</svg>`;
+      // app3d.js draws the same numbers as stacks of gold coins above this chart (this one stays as "Flat")
+      window.rxtChart3d = {
+        el: $("#timeline"), values: vals, max: niceMax, ticks: ticks.map((v) => num(v)),
+        tips: rows.map((r, i) => `<b>${esc(r.topic || "")}</b><br>${esc(fmtDate(r.at, false))} · ${esc(r.slot || "")} · ${esc(r.format)}<br>${num(vals[i])} ${esc(mLabel.toLowerCase())}`),
+      };
+      document.dispatchEvent(new Event("rxt:chart"));
     };
 
     draw();
