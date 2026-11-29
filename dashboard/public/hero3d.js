@@ -136,7 +136,7 @@ function start() {
   const SUBJECT_W = 5.0, SUBJECT_H = 3.35;   // world units the scene needs on screen (capsule + coin orbit)
   let W = 0, H = 0;
   function frame() {
-    W = window.innerWidth; H = window.innerHeight;
+    W = window.innerWidth; H = box.clientHeight || window.innerHeight;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     renderer.setPixelRatio(dpr);
     renderer.setSize(W, H, false);
@@ -144,15 +144,19 @@ function start() {
     const header = document.querySelector(".header");
     const badge = document.querySelector(".hero-copy .badge");
     const h1 = document.querySelector(".hero h1");
-    const top = header ? header.getBoundingClientRect().bottom : 70;
-    let bottom = badge ? badge.getBoundingClientRect().top : H * 0.45;
-    // the object may sit a little behind the badge and the first line of the headline
-    if (h1) bottom = Math.max(bottom, Math.min(h1.getBoundingClientRect().top - 6, H * 0.6));
     const phone = W <= 700;
-    const availH = Math.max(150, bottom - top + (phone ? 60 : 10));
-    const availW = W * (phone ? 1.05 : W < 1100 ? 0.82 : 0.6);
+    // on phones the stage scrolls with the page, so measure from the top of the page, not the screen
+    const sy = phone ? -box.getBoundingClientRect().top : 0;
+    const top = (header ? header.getBoundingClientRect().bottom : 70) + sy;
+    let bottom = (badge ? badge.getBoundingClientRect().top : H * 0.45) + sy;
+    // desktop: the object may sit a little behind the badge and the first line of the headline.
+    // phones: keep it fully clear of the text.
+    if (h1 && !phone) bottom = Math.max(bottom, Math.min(h1.getBoundingClientRect().top - 6, H * 0.6));
+    if (phone) bottom -= 10;
+    const availH = Math.max(120, bottom - top + (phone ? -6 : 10));
+    const availW = W * (phone ? 0.92 : W < 1100 ? 0.82 : 0.6);
     const k = Math.min(availW / SUBJECT_W, availH / SUBJECT_H);   // px per world unit
-    const cy = top + (bottom - top) / 2 + (phone ? 14 : 0);
+    const cy = top + (bottom - top) / 2;
 
     // shift the lens so the object's centre lands on cy without looking at it from below
     const s = Math.abs(H / 2 - cy);

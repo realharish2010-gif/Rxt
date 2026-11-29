@@ -114,8 +114,13 @@ button { font-family: inherit; }
 .hero-3d.is-live .hero-3d-poster { opacity: 0; }
 body.app .hero-3d { display: none; }
 @media (max-width: 700px) {
-  .hero-3d { background: radial-gradient(ellipse 80% 30% at 50% 22%, rgba(28, 160, 104, 0.22), rgba(28, 160, 104, 0) 72%); }
-  .hero-3d-poster { top: 10vh; width: 70vw; }
+  /* Phones: the 3D scrolls with the page (so it never slides over the text) and lives in its own stage above the badge. */
+  .hero-3d {
+    position: absolute; bottom: auto; height: 100vh; height: 100svh;
+    background: radial-gradient(ellipse 80% 22% at 50% 20%, rgba(28, 160, 104, 0.22), rgba(28, 160, 104, 0) 72%);
+  }
+  .hero-3d-poster { top: 82px; width: min(60vw, 28svh); }
+  main.hero { padding-top: clamp(200px, 32svh, 300px); }
 }
 
 .page {
