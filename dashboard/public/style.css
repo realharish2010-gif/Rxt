@@ -1526,3 +1526,4 @@ body.app .rxt-beam > .b-flare {
   body.app .rxt-beam > * { animation: none !important; }
   body.app .b-motes { display: none !important; }
 }
+body.app .rxt-beam > canvas { width: 100%; height: 100%; }
