@@ -14,7 +14,7 @@
   const ctx = canvas.getContext("2d");
   if (!ctx) return;
 
-  let S = 22, G = 4, R = 4;               // square size, gap, corner radius (css px)
+  let S = 12, G = 3, R = 2.5;               // square size, gap, corner radius (css px)
   let W = 0, H = 0, dpr = 1, cols = 0, rows = 0, ox = 0, oy = 0;
   let glow = new Float32Array(0);
   const on = () => document.body.classList.contains("app") && !reduce.matches;
@@ -31,7 +31,7 @@
 
   function build() {
     const small = window.innerWidth < 600;
-    S = small ? 18 : 22; G = small ? 3 : 4; R = small ? 3.5 : 4;
+    S = small ? 10 : 12; G = small ? 2.5 : 3; R = small ? 2 : 2.5;
     dpr = Math.min(window.devicePixelRatio || 1, 2);
     W = window.innerWidth; H = window.innerHeight;
     canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
@@ -43,7 +43,7 @@
   }
 
   function cell(x, y, g) {
-    const lift = 1.6 * g;
+    const lift = 1 * g;
     const fx = x - lift, fy = y - lift;
     // shadow under the lifted square
     rr(ctx, x + lift * 0.6, y + lift * 0.6, S, S, R);
@@ -52,7 +52,7 @@
     // the face, with a green glow around it
     ctx.save();
     ctx.shadowColor = `rgba(31,178,115,${0.7 * g})`;
-    ctx.shadowBlur = 12 * g;
+    ctx.shadowBlur = 8 * g;
     rr(ctx, fx, fy, S, S, R);
     const grad = ctx.createLinearGradient(fx, fy, fx + S, fy + S);
     grad.addColorStop(0, `rgba(70,225,155,${0.42 * g})`);
@@ -61,7 +61,7 @@
     ctx.fill();
     ctx.restore();
     // bevels: bright top and left, dark bottom and right
-    ctx.lineWidth = 1;
+    ctx.lineWidth = 0.8;
     ctx.beginPath(); ctx.moveTo(fx + 1, fy + S - R); ctx.lineTo(fx + 1, fy + R); ctx.arcTo(fx + 1, fy + 1, fx + R, fy + 1, R - 1); ctx.lineTo(fx + S - R, fy + 1);
     ctx.strokeStyle = `rgba(190,255,225,${0.75 * g})`; ctx.stroke();
     ctx.beginPath(); ctx.moveTo(fx + S - 1, fy + R); ctx.lineTo(fx + S - 1, fy + S - R); ctx.arcTo(fx + S - 1, fy + S - 1, fx + S - R, fy + S - 1, R - 1); ctx.lineTo(fx + R, fy + S - 1);
@@ -102,7 +102,7 @@
       }
       for (const w of waves) {
         const age = now - w.t, r = age * 0.6, d = Math.hypot(cx - w.x, cy - w.y);
-        const ring = 1 - Math.abs(d - r) / 26;
+        const ring = 1 - Math.abs(d - r) / 16;
         if (ring > 0) g = Math.max(g, ring * (1 - age / 900));
       }
       glow[n] = g < 0.01 ? 0 : g;
@@ -115,7 +115,7 @@
 
   document.addEventListener("pointermove", (e) => {
     if (e.pointerType !== "mouse" || !fine.matches) return;
-    px = e.clientX; py = e.clientY; pr = 75; pointerAt = performance.now();
+    px = e.clientX; py = e.clientY; pr = 52; pointerAt = performance.now();
     kick();
   }, { passive: true });
   document.documentElement.addEventListener("pointerleave", () => { px = py = -1e4; kick(); });
@@ -126,13 +126,13 @@
     if (!t || !on()) return;
     waves.push({ x: t.clientX, y: t.clientY, t: performance.now() });
     if (waves.length > 4) waves.shift();
-    px = t.clientX; py = t.clientY; pr = 55; pointerAt = performance.now();
+    px = t.clientX; py = t.clientY; pr = 40; pointerAt = performance.now();
     kick();
   }, { passive: true });
   document.addEventListener("touchmove", (e) => {
     const t = e.touches[0];
     if (!t || !on()) return;
-    px = t.clientX; py = t.clientY; pr = 55; pointerAt = performance.now();
+    px = t.clientX; py = t.clientY; pr = 40; pointerAt = performance.now();
     kick();
   }, { passive: true });
   document.addEventListener("touchend", () => { pointerAt = 0; kick(); }, { passive: true });
