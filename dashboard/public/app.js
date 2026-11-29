@@ -357,6 +357,13 @@
     return { day, posts, done };
   }
 
+  // The queued post of ours (see the Queue page) that this slot will post today, if any.
+  function queuedFor(overview, slot) {
+    const day = localDay();
+    return (overview.queue || []).filter((x) => x.slot === slot && x.not_before <= day)
+      .sort((a, b) => a.not_before.localeCompare(b.not_before))[0] || null;
+  }
+
   const activeRun = (runs, wf) => (runs || []).find((r) => (!wf || r.workflow === wf) && r.status !== "completed");
 
   // Mirrors slots.due() and main.publish() in the bot, so people see what a run will do
@@ -400,14 +407,17 @@
       else out.why = `Every slot today is done or closed. Tick "Post anyway" for an extra post.`;
     }
 
+    const ours = out.runs && out.slot !== "extra" ? queuedFor(overview, out.slot) : null;
+    const usesOurs = ours && !(format !== "auto" && (format === "reel") !== ((ours.kind || "reel") === "reel"));
+    if (usesOurs) out.notes.push(`The ${out.slot} slot has one of our own posts queued ("${ours.topic || ours.id}", ${KIND_LABEL[ours.kind || "reel"]}), so this run posts that instead of making a new one.`);
     if (out.runs) {
       const reelsToday = t.posts.filter((p) => p.format === "reel").length;
       const reelCfg = overview.reels || {};
-      if (format === "reel" || (format === "auto" && (reelCfg.slots || []).includes(out.slot))) {
+      if (usesOurs) { /* nothing is made, the upload is posted */ } else if (format === "reel" || (format === "auto" && (reelCfg.slots || []).includes(out.slot))) {
         out.notes.push("Reels take about 10 to 15 minutes to make, check and upload.");
         if (format === "reel" && reelsToday >= (reelCfg.per_day || 1)) out.warnings.push(`A Reel already went out today (the plan is ${reelCfg.per_day || 1} a day).`);
       } else out.notes.push("Carousels usually take about 5 minutes to make and publish.");
-      out.notes.push("The bot picks the topic and the content type (educational, news, general trends or promotional) from what has been working, and keeps promotional posts to one a day.");
+      if (!usesOurs) out.notes.push("The bot picks the topic and the content type (educational, news, general trends or promotional) from what has been working, and keeps promotional posts to one a day.");
       if (force) out.warnings.push(`"Post anyway" skips the bot's own daily limits (${maxDay} a day, ${gapMin} min apart, one post per slot). Instagram's own cap of about 100 API posts a day still applies.`);
       if (!overview.autoPublish) out.publishes = false;
       if (!overview.autoPublish) out.notes.push("Manual approval is on, so the post will wait on the Overview page for someone to preview it and press Publish.");
@@ -494,12 +504,14 @@
       const p = t.posts.find((x) => whereSlot(x, s) === name);
       const [a, b] = v.window.map(hmToMin);
       const open = !p && now >= a && now < b;
+      const ours = !p && now < b && queuedFor(o, name);
       const status = p ? `<span class="badge good">Posted ${p.at ? localHM(p.at) : ""}</span>`
         : open ? '<span class="badge info">Open now</span>' : now >= b ? '<span class="badge warn">Missed</span>' : '<span class="badge">Later</span>';
       return `<div class="slot ${p ? "done" : open ? "now" : ""}">
         <div class="slot-name">${esc(name)} ${status}</div>
         <div class="muted small">${esc(v.window[0])}–${esc(v.window[1])} ${tzLabel()}</div>
         ${p ? `<div class="small"><b>${esc(p.topic)}</b><br><span class="muted">${esc(cap(p.content_type || p.angle || ""))}${p.format ? " · " + esc(cap(p.format)) : ""}</span></div>` : ""}
+        ${ours ? `<div class="small"><a href="#/queue"><span class="badge brand">Ours</span> ${esc(ours.topic || "")}</a><br><span class="muted">${esc(KIND_LABEL[ours.kind || "reel"])} from the queue</span></div>` : ""}
       </div>`;
     }).join("");
     const extras = t.posts.filter((x) => !(s.slots || {})[whereSlot(x, s)]);
@@ -681,6 +693,430 @@
     };
   };
 
+  // ---------------------------------------------------------------- Queue (our own uploads)
+
+  // Our own Reels, photos and carousels, each given a day and a slot. They live in queue/ in the
+  // repo; when the calendar runs that slot on that day it posts the upload instead of making a post.
+  const KIND_LABEL = { reel: "Reel", image: "Photo", carousel: "Carousel" };
+  const ANGLE_LABEL = { educational: "Educational", promotional: "Promotional", "trend-tied": "News or trend", "general trends": "Fun trend" };
+  const MAX_VIDEO = 70 * 1024 * 1024; // base64 adds a third; Cloudflare takes 100 MB per request
+  const MAX_IMAGE = 20 * 1024 * 1024;
+  const QUEUE_DAYS = 14;
+
+  function addDays(day, n) {
+    const d = new Date(`${day}T00:00:00Z`);
+    d.setUTCDate(d.getUTCDate() + n);
+    return d.toISOString().slice(0, 10);
+  }
+  const weekday = (day) => ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][new Date(`${day}T00:00:00Z`).getUTCDay()];
+  const mb = (n) => `${(n / 1024 / 1024).toFixed(n < 10 * 1024 * 1024 ? 1 : 0)} MB`;
+
+  // Where an entry stands, worked out the same way queued.py and slots.py decide.
+  function queueStatus(x, q) {
+    if (x.used && x.used.failed) return { cls: "bad", text: "Could not post", note: x.used.failed };
+    if (x.used) {
+      const p = (q.published || []).find((e) => e.folder === x.used.folder);
+      if (p) return { cls: "good", text: `Posted ${p.at ? fmtDate(p.at) + " " + tzLabel() : ""}` };
+      if (q.latest && q.latest.folder === x.used.folder && !q.latest.posted) return { cls: "warn", text: "Made, waiting for Publish", note: "Manual approval is on: publish it from the Overview." };
+      return { cls: "", text: `Taken ${dayLabel(x.used.local_day)}` };
+    }
+    const t = today(q);
+    const win = (q.schedule.slots || {})[x.slot];
+    const closed = win && localMinutes() >= hmToMin(win.window[1]);
+    if (x.not_before < t.day || (x.not_before === t.day && (closed || t.done.has(x.slot)))) {
+      return { cls: "warn", text: `Missed, goes out in the next ${x.slot} slot`, note: "The slot was already used or closed, so the calendar posts it in the same slot the next day." };
+    }
+    if (x.not_before === t.day) return { cls: "info", text: `Today, ${x.slot} (${win ? win.window.join("–") : ""} ${tzLabel()})` };
+    return { cls: "", text: "Waiting" };
+  }
+
+  const queuedMedia = (x) => x.media || (x.video ? [x.video] : []); // older hand-made entries have "video"
+
+  function queueThumb(x, q) {
+    const m = queuedMedia(x)[0];
+    if (!m || x.used) return `<div class="q-thumb"><span>${esc(KIND_LABEL[x.kind || "reel"])}</span></div>`;
+    if ((x.kind || "reel") === "reel") return `<button class="q-thumb" data-play="${esc(x.id)}" aria-label="Play the video"><span>▶</span></button>`;
+    return `<div class="q-thumb"><img src="${esc(q.rawBase + m)}" alt="" loading="lazy">${queuedMedia(x).length > 1 ? `<span class="q-count">${queuedMedia(x).length}</span>` : ""}</div>`;
+  }
+
+  function queueRow(x, q) {
+    const s = queueStatus(x, q);
+    const open = !x.used;
+    return `<div class="q-row" data-id="${esc(x.id)}">
+      ${queueThumb(x, q)}
+      <div class="q-main">
+        <div class="title">${esc(x.topic || x.id)}</div>
+        <div class="muted small">${esc(KIND_LABEL[x.kind || "reel"])} · ${esc(weekday(x.not_before || ""))} ${esc(dayLabel(x.not_before))}, ${esc(cap(x.slot))} · ${esc(ANGLE_LABEL[x.angle] || cap(x.angle || "educational"))}${x.added_by ? ` · added by ${esc(x.added_by)}` : ""}</div>
+        <div><span class="badge ${s.cls}">${esc(s.text)}</span>${s.note ? ` <span class="muted small">${esc(s.note)}</span>` : ""}</div>
+      </div>
+      ${open && canPost() ? `<div class="row"><button class="btn btn-ghost btn-sm" data-edit="${esc(x.id)}">Edit</button><button class="btn btn-ghost btn-sm" data-del="${esc(x.id)}">Remove</button></div>` : ""}
+    </div>`;
+  }
+
+  function queueCalendar(q) {
+    const t = today(q);
+    const slots = Object.entries(q.schedule.slots || {});
+    const waiting = (q.items || []).filter((x) => !x.used);
+    const rows = [];
+    for (let i = 0; i < QUEUE_DAYS; i++) {
+      const day = addDays(t.day, i);
+      const cells = slots.map(([name, v]) => {
+        const x = waiting.find((e) => e.not_before === day && e.slot === name);
+        if (x) return `<td><button class="q-chip" data-open="${esc(x.id)}" title="${esc(x.topic || "")}"><b>${esc(KIND_LABEL[x.kind || "reel"])}</b><span>${esc(x.topic || x.id)}</span></button></td>`;
+        const gone = i === 0 && (t.done.has(name) || localMinutes() >= hmToMin(v.window[1]));
+        if (gone) return `<td><span class="q-free muted">${t.done.has(name) ? "Posted" : "Closed"}</span></td>`;
+        return `<td>${canPost() ? `<button class="q-free" data-pick="${day}|${esc(name)}">Bot post<span>+ add ours</span></button>` : '<span class="q-free muted">Bot post</span>'}</td>`;
+      }).join("");
+      rows.push(`<tr><th scope="row">${esc(weekday(day))} <span class="muted">${esc(i === 0 ? "today" : fmtDate(`${day}T06:30:00Z`, false))}</span></th>${cells}</tr>`);
+    }
+    return `<div class="q-cal-wrap"><table class="q-cal"><thead><tr><th></th>${slots.map(([n, v]) => `<th>${esc(cap(n))}<span class="muted small">${esc(v.window[0])}–${esc(v.window[1])}</span></th>`).join("")}</tr></thead><tbody>${rows.join("")}</tbody></table></div>`;
+  }
+
+  pages.queue = async function () {
+    const q = await cached("/api/queue", 15);
+    setOffset(q.schedule.utc_offset);
+    const t = today(q);
+    const items = q.items || [];
+    const waiting = items.filter((x) => !x.used).sort((a, b) => (a.not_before + a.slot).localeCompare(b.not_before + b.slot));
+    const done = items.filter((x) => x.used).sort((a, b) => (b.used.local_day || "").localeCompare(a.used.local_day || "")).slice(0, 12);
+    const slots = Object.entries(q.schedule.slots || {});
+    page.innerHTML = `
+      <div class="page-head"><div><h1>Our own <em>posts</em></h1><p class="muted">Upload a Reel, a photo or a carousel and pick its day and slot. The calendar posts it then, instead of making a post itself.</p></div></div>
+      <div class="grid grid-2 q-top">
+        ${canPost() ? `<form class="card" id="q-form" novalidate>
+          <h2 style="margin-bottom:14px">Add a post</h2>
+          <fieldset><legend>What is it?</legend><div class="choices">
+            <label class="choice"><input type="radio" name="kind" value="reel" checked><span>Reel<small>one video, 3 s to 15 min</small></span></label>
+            <label class="choice"><input type="radio" name="kind" value="image"><span>Photo<small>one picture</small></span></label>
+            <label class="choice"><input type="radio" name="kind" value="carousel"><span>Carousel<small>2 to 10 pictures</small></span></label>
+          </div></fieldset>
+          <fieldset><legend id="q-files-label">Video</legend>
+            <label class="q-drop" id="q-drop"><input type="file" id="q-file"><span id="q-drop-text">Choose a video</span></label>
+            <div class="q-previews" id="q-previews"></div>
+            <p class="small muted" id="q-file-hint" style="margin-top:8px"></p>
+          </fieldset>
+          <fieldset><legend><label for="q-caption">Caption</label></legend>
+            <textarea id="q-caption" rows="6" placeholder="The words and hashtags that go under the post"></textarea>
+            <p class="small muted" style="margin-top:6px"><span id="q-count">0</span>${q.captionFooter ? ` · this line is added at the end: <i>${esc(q.captionFooter)}</i>` : ""}</p>
+          </fieldset>
+          <fieldset><legend>When</legend>
+            <div class="row" style="gap:12px;align-items:center"><input type="date" id="q-day" min="${t.day}" value="${t.day}" aria-label="Day"><span class="muted small" id="q-day-note"></span></div>
+            <div class="choices" style="margin-top:10px">${slots.map(([n, v], i) => `<label class="choice"><input type="radio" name="slot" value="${esc(n)}" ${i === 0 ? "checked" : ""}><span>${esc(cap(n))}<small>${esc(v.window[0])}–${esc(v.window[1])}</small></span></label>`).join("")}</div>
+          </fieldset>
+          <fieldset><legend><label for="q-angle">Kind of post</label></legend>
+            <select id="q-angle">${Object.entries(ANGLE_LABEL).map(([v, l]) => `<option value="${esc(v)}">${esc(l)}</option>`).join("")}</select>
+            <p class="small muted" style="margin-top:6px">Only used so the bot balances its own posts around it (for example, one promotional post a day).</p>
+          </fieldset>
+          <fieldset id="q-cover-box"><legend><label for="q-cover">Cover frame</label></legend>
+            <div class="row" style="gap:10px;align-items:center"><input type="number" id="q-cover" min="0" step="0.5" value="1" style="width:90px"><span class="muted small">seconds into the video</span></div>
+          </fieldset>
+          <div id="q-check"></div>
+          <div class="q-progress" id="q-progress" hidden><div></div><span class="small muted"></span></div>
+          <button class="btn" type="submit" id="q-go" style="margin-top:12px">Add to the queue</button>
+        </form>` : `<div class="card"><h2>Add a post</h2><div class="callout" style="margin-top:10px">Your role is <b>viewer</b>, so you can see the queue but not add to it. Ask an admin to make you an editor.</div></div>`}
+        <div class="card"><div class="card-head"><h2>Next ${QUEUE_DAYS} days</h2><span class="muted small">times in ${tzLabel()}</span></div>
+          ${queueCalendar(q)}
+          <p class="small muted" style="margin-top:10px">Each slot posts one of ours if one is queued, otherwise the bot makes its post as usual. The daily limits still apply: one post per slot, ${q.schedule.max_per_day || 3} a day, ${q.schedule.min_gap_minutes || 150} min apart.</p>
+        </div>
+      </div>
+      <div class="card" style="margin-top:16px"><div class="card-head"><h2>Waiting</h2><span class="muted small">${waiting.length} post${waiting.length === 1 ? "" : "s"}</span></div>
+        <div id="q-waiting">${waiting.map((x) => queueRow(x, q)).join("") || '<p class="empty">Nothing queued yet. Add a post and it shows up here and on the calendar.</p>'}</div></div>
+      ${done.length ? `<div class="card"><div class="card-head"><h2>Already taken</h2><a href="#/posts" class="small">See them in Posts</a></div><div>${done.map((x) => queueRow(x, q)).join("")}</div></div>` : ""}`;
+
+    wireQueueList(q);
+    page.querySelectorAll("[data-open]").forEach((b) => { b.onclick = () => openQueued(q, b.dataset.open); });
+    if (!canPost()) return;
+    wireQueueForm(q);
+  };
+
+  function wireQueueList(q) {
+    page.querySelectorAll("[data-play]").forEach((b) => { b.onclick = () => openQueued(q, b.dataset.play); });
+    page.querySelectorAll("[data-edit]").forEach((b) => { b.onclick = () => editQueued(q, b.dataset.edit); });
+    page.querySelectorAll("[data-del]").forEach((b) => {
+      b.onclick = async () => {
+        const x = q.items.find((e) => e.id === b.dataset.del);
+        const ok = await confirmBox({ title: "Remove this post from the queue?", body: `<p><b>${esc(x.topic || x.id)}</b> (${esc(KIND_LABEL[x.kind || "reel"])}, ${esc(dayLabel(x.not_before))} ${esc(x.slot)}) will not be posted, and its uploaded files are deleted. The bot makes its own post in that slot instead.</p>`, ok: "Remove", danger: true });
+        if (!ok) return;
+        try {
+          await api("/api/queue/delete", { method: "POST", body: { id: x.id } });
+          toast("Removed from the queue");
+          bust();
+          route();
+        } catch (e) { toast(e.message, 7000); }
+      };
+    });
+  }
+
+  // A look at one queued post: its pictures or video, caption and when it goes out.
+  function openQueued(q, id) {
+    const x = q.items.find((e) => e.id === id);
+    if (!x) return;
+    const s = queueStatus(x, q);
+    const isReel = (x.kind || "reel") === "reel";
+    const urls = x.used ? [] : queuedMedia(x).map((m) => q.rawBase + m);
+    openModal(`<h2 id="modal-title">${esc(x.topic || x.id)}</h2>
+      <div class="detail">
+        <div class="viewer">${isReel ? `<div class="frame reel" id="q-frame">${urls[0] ? '<span class="spinner"></span>' : '<span class="muted">The file was removed after posting</span>'}</div>`
+          : `<div class="frame"><img src="${esc(urls[0] || "")}" alt="Picture 1" id="q-img"></div>${urls.length > 1 ? `<div class="strip">${urls.map((u, i) => `<button data-i="${i}" class="${i ? "" : "on"}" aria-label="Picture ${i + 1}"><img src="${esc(u)}" alt=""></button>`).join("")}</div>` : ""}`}</div>
+        <div class="stack" style="gap:12px">
+          <dl class="kv"><dt>Kind</dt><dd>${esc(KIND_LABEL[x.kind || "reel"])}</dd><dt>Day</dt><dd>${esc(weekday(x.not_before))} ${esc(dayLabel(x.not_before))}</dd><dt>Slot</dt><dd>${esc(cap(x.slot))}</dd>
+            <dt>Status</dt><dd><span class="badge ${s.cls}">${esc(s.text)}</span></dd>${x.added_by ? `<dt>Added by</dt><dd>${esc(x.added_by)}${x.added_at ? `, ${esc(fmtDate(x.added_at))}` : ""}</dd>` : ""}</dl>
+          <div><h3>Caption</h3><p class="caption">${esc(x.caption || "")}${q.captionFooter ? `\n\n<span class="muted">${esc(q.captionFooter)}</span>` : ""}</p></div>
+          ${!x.used && canPost() ? `<div class="row"><button class="btn btn-sm" id="q-edit-open">Edit or move</button></div>` : ""}
+        </div>
+      </div>`, async (el) => {
+      el.querySelectorAll(".strip button").forEach((b) => {
+        b.onclick = () => {
+          el.querySelector("#q-img").src = urls[Number(b.dataset.i)];
+          el.querySelectorAll(".strip button").forEach((o) => o.classList.toggle("on", o === b));
+        };
+      });
+      const ed = el.querySelector("#q-edit-open");
+      if (ed) ed.onclick = () => editQueued(q, x.id);
+      if (isReel && urls[0]) {
+        try {
+          const r = await fetch(urls[0]);
+          if (!r.ok) throw new Error(`GitHub answered ${r.status}`);
+          const blob = new Blob([await r.arrayBuffer()], { type: /\.mov$/i.test(urls[0]) ? "video/quicktime" : "video/mp4" });
+          const frame = el.querySelector("#q-frame");
+          if (!frame) return;
+          frame.innerHTML = `<video controls playsinline src="${URL.createObjectURL(blob)}"></video>`;
+          frame.querySelector("video").onerror = () => { frame.innerHTML = '<span class="muted small">This browser cannot play this video, but Instagram will get a converted copy.</span>'; };
+        } catch (e) {
+          const frame = el.querySelector("#q-frame");
+          if (frame) frame.innerHTML = `<span class="muted small">Could not load the video (${esc(e.message)})</span>`;
+        }
+      }
+    });
+  }
+
+  function editQueued(q, id) {
+    const x = q.items.find((e) => e.id === id);
+    if (!x) return;
+    const slots = Object.entries(q.schedule.slots || {});
+    const t = today(q);
+    openModal(`<h2 id="modal-title">Edit or move</h2>
+      <form class="stack" id="q-edit" style="gap:14px">
+        <div class="row" style="gap:12px;align-items:center"><input type="date" id="qe-day" min="${t.day}" value="${esc(x.not_before >= t.day ? x.not_before : t.day)}" aria-label="Day"></div>
+        <div class="choices">${slots.map(([n, v]) => `<label class="choice"><input type="radio" name="slot" value="${esc(n)}" ${x.slot === n ? "checked" : ""}><span>${esc(cap(n))}<small>${esc(v.window[0])}–${esc(v.window[1])}</small></span></label>`).join("")}</div>
+        <label class="stack" style="gap:6px"><span>Caption</span><textarea id="qe-caption" rows="7">${esc(x.caption || "")}</textarea></label>
+        <label class="stack" style="gap:6px"><span>Kind of post</span><select id="qe-angle">${Object.entries(ANGLE_LABEL).map(([v, l]) => `<option value="${esc(v)}" ${(x.angle || "educational") === v ? "selected" : ""}>${esc(l)}</option>`).join("")}</select></label>
+        <p class="error small" id="qe-err" hidden></p>
+        <div class="row" style="justify-content:flex-end"><button type="button" class="btn btn-ghost" id="qe-cancel">Cancel</button><button class="btn" type="submit" id="qe-save">Save</button></div>
+      </form>`, (el) => {
+      el.querySelector("#qe-cancel").onclick = closeModal;
+      el.querySelector("#q-edit").onsubmit = async (e) => {
+        e.preventDefault();
+        const f = e.target;
+        const btn = el.querySelector("#qe-save");
+        btn.disabled = true;
+        try {
+          await api("/api/queue/update", { method: "POST", body: { id: x.id, day: el.querySelector("#qe-day").value, slot: f.slot.value, caption: el.querySelector("#qe-caption").value, angle: el.querySelector("#qe-angle").value } });
+          closeModal();
+          toast("Saved");
+          bust();
+          route();
+        } catch (err) {
+          el.querySelector("#qe-err").textContent = err.message;
+          el.querySelector("#qe-err").hidden = false;
+          btn.disabled = false;
+        }
+      };
+    });
+  }
+
+  function wireQueueForm(q) {
+    const form = $("#q-form");
+    const picked = []; // { file, url, seconds, w, h }
+    const kind = () => form.kind.value;
+    const footer = q.captionFooter ? q.captionFooter.length + 2 : 0;
+
+    function readMeta(p) {
+      return new Promise((resolve) => {
+        if (p.file.type.startsWith("video") || /\.(mp4|mov|m4v)$/i.test(p.file.name)) {
+          const v = document.createElement("video");
+          v.preload = "metadata";
+          v.onloadedmetadata = () => { p.seconds = v.duration; p.w = v.videoWidth; p.h = v.videoHeight; resolve(); };
+          v.onerror = () => { p.unreadable = true; resolve(); };
+          v.src = p.url;
+        } else {
+          const img = new Image();
+          img.onload = () => { p.w = img.naturalWidth; p.h = img.naturalHeight; resolve(); };
+          img.onerror = () => { p.unreadable = true; resolve(); };
+          img.src = p.url;
+        }
+      });
+    }
+
+    function problems() {
+      const k = kind();
+      const out = { errors: [], warnings: [] };
+      if (!picked.length) out.errors.push(k === "reel" ? "Choose a video." : k === "carousel" ? "Choose 2 to 10 pictures." : "Choose a picture.");
+      if (k === "carousel" && picked.length === 1) out.errors.push("A carousel needs at least 2 pictures (or switch to Photo).");
+      if (k === "carousel" && picked.length > 10) out.errors.push("A carousel takes at most 10 pictures.");
+      for (const p of picked) {
+        const isVideo = /\.(mp4|mov|m4v)$/i.test(p.file.name);
+        if (k === "reel" && !isVideo) out.errors.push(`${p.file.name} is not an MP4 or MOV video.`);
+        if (k !== "reel" && !/\.(jpe?g|png|webp)$/i.test(p.file.name)) out.errors.push(`${p.file.name} is not a JPG, PNG or WebP picture.`);
+        if (isVideo && p.file.size > MAX_VIDEO) out.errors.push(`${p.file.name} is ${mb(p.file.size)}; videos can be up to ${mb(MAX_VIDEO)} here. Export it smaller (1080p is plenty).`);
+        if (!isVideo && p.file.size > MAX_IMAGE) out.errors.push(`${p.file.name} is ${mb(p.file.size)}; pictures can be up to ${mb(MAX_IMAGE)}.`);
+        if (isVideo && p.seconds !== undefined && (p.seconds < 3 || p.seconds > 900)) out.errors.push(`The video is ${Math.round(p.seconds * 10) / 10} s long; Instagram Reels must be 3 s to 15 min.`);
+        if (isVideo && p.unreadable) out.warnings.push("This browser cannot preview the video. It is converted for Instagram when it posts; if it cannot be read then, the slot gets a bot post instead.");
+        if (isVideo && p.w && p.h && Math.abs(p.w / p.h - 9 / 16) > 0.05) out.warnings.push(`The video is ${p.w}×${p.h}. Reels look best upright (9:16, e.g. 1080×1920); it is posted as it is.`);
+        if (!isVideo && p.w && p.h && (p.w / p.h < 0.8 || p.w / p.h > 1.91)) out.warnings.push(`${p.file.name} is taller or wider than Instagram allows; black bars are added so nothing is cut off.`);
+      }
+      if (k === "carousel" && picked.length > 1 && picked.some((p) => p.w && picked[0].w && Math.abs(p.w / p.h - picked[0].w / picked[0].h) > 0.02)) out.warnings.push("The pictures are different shapes. Every slide takes the first picture's shape, with black bars where needed.");
+      const text = $("#q-caption").value.trim();
+      if (!text) out.errors.push("Write a caption.");
+      if (text.length + footer > 2200) out.errors.push(`The caption is too long (Instagram allows ${2200 - footer} characters here).`);
+      if ((text.match(/#[\p{L}\p{N}_]+/gu) || []).length > 30) out.errors.push("Instagram allows at most 30 hashtags.");
+      const day = $("#q-day").value;
+      const slot = form.slot.value;
+      const t = today(q);
+      if (!day || day < t.day) out.errors.push("Choose today or a later day.");
+      const taken = (q.items || []).find((x) => !x.used && x.not_before === day && x.slot === slot);
+      if (taken) out.errors.push(`The ${slot} slot on ${dayLabel(day)} already has one of ours ("${taken.topic || taken.id}"). Pick another slot, or move that one.`);
+      if (day === t.day) {
+        const win = (q.schedule.slots || {})[slot];
+        if (t.done.has(slot)) out.warnings.push(`Today's ${slot} slot has already posted, so this goes out in tomorrow's ${slot} slot.`);
+        else if (win && localMinutes() >= hmToMin(win.window[1])) out.warnings.push(`Today's ${slot} slot has closed, so this goes out in tomorrow's ${slot} slot.`);
+        else if (win && localMinutes() >= hmToMin(win.window[0])) out.warnings.push(`Today's ${slot} slot is open now, so this may go out within the next 30 minutes.`);
+      }
+      return out;
+    }
+
+    function drawFiles() {
+      const k = kind();
+      $("#q-files-label").textContent = k === "reel" ? "Video" : k === "carousel" ? "Pictures (in order)" : "Picture";
+      const input = $("#q-file");
+      input.accept = k === "reel" ? "video/mp4,video/quicktime,.mp4,.mov,.m4v" : "image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp";
+      input.multiple = k === "carousel";
+      $("#q-drop-text").textContent = picked.length ? (k === "carousel" ? "Add more pictures" : "Choose a different file") : k === "reel" ? "Choose a video" : k === "carousel" ? "Choose pictures" : "Choose a picture";
+      $("#q-file-hint").textContent = k === "reel" ? `MP4 or MOV, up to ${mb(MAX_VIDEO)}. Upright 9:16 looks best.` : `JPG, PNG or WebP, up to ${mb(MAX_IMAGE)} each. 4:5 (1080×1350) looks best.`;
+      $("#q-cover-box").hidden = k !== "reel";
+      $("#q-previews").innerHTML = picked.map((p, i) => `<div class="q-prev">
+        ${/\.(mp4|mov|m4v)$/i.test(p.file.name) ? `<video src="${p.url}" muted playsinline controls preload="metadata"></video>` : `<img src="${p.url}" alt="">`}
+        <div class="q-prev-bar"><span class="small">${k === "carousel" ? `${i + 1}. ` : ""}${esc(p.file.name)} · ${mb(p.file.size)}${p.seconds ? ` · ${Math.round(p.seconds)} s` : ""}</span>
+          <span>${k === "carousel" && i > 0 ? `<button type="button" class="btn btn-ghost btn-sm" data-left="${i}" aria-label="Move earlier">←</button>` : ""}<button type="button" class="btn btn-ghost btn-sm" data-rm="${i}" aria-label="Remove">×</button></span></div></div>`).join("");
+      $("#q-previews").querySelectorAll("[data-rm]").forEach((b) => { b.onclick = () => { const [p] = picked.splice(Number(b.dataset.rm), 1); URL.revokeObjectURL(p.url); drawFiles(); check(); }; });
+      $("#q-previews").querySelectorAll("[data-left]").forEach((b) => { b.onclick = () => { const i = Number(b.dataset.left); [picked[i - 1], picked[i]] = [picked[i], picked[i - 1]]; drawFiles(); }; });
+    }
+
+    function check() {
+      const p = problems();
+      $("#q-count").textContent = `${$("#q-caption").value.trim().length + footer} / 2200 characters`;
+      const day = $("#q-day").value;
+      $("#q-day-note").textContent = day ? `${weekday(day)}, ${dayLabel(day)}` : "";
+      $("#q-check").innerHTML = (p.errors.length && (picked.length || $("#q-caption").value.trim()) ? `<div class="callout bad" style="margin-top:4px"><strong>Before it can be added</strong><ul>${p.errors.map((w) => `<li>${esc(w)}</li>`).join("")}</ul></div>` : "")
+        + (p.warnings.length ? `<div class="callout warn" style="margin-top:8px"><strong>Heads up</strong><ul>${p.warnings.map((w) => `<li>${esc(w)}</li>`).join("")}</ul></div>` : "");
+      $("#q-go").disabled = p.errors.length > 0;
+      return p;
+    }
+
+    $("#q-file").onchange = async (e) => {
+      const files = [...e.target.files];
+      e.target.value = "";
+      if (kind() !== "carousel") { picked.splice(0).forEach((p) => URL.revokeObjectURL(p.url)); files.splice(1); }
+      for (const f of files) {
+        const p = { file: f, url: URL.createObjectURL(f) };
+        picked.push(p);
+        await readMeta(p);
+      }
+      drawFiles();
+      check();
+    };
+    form.querySelectorAll('input[name="kind"]').forEach((r) => {
+      r.onchange = () => { picked.splice(0).forEach((p) => URL.revokeObjectURL(p.url)); drawFiles(); check(); };
+    });
+    form.addEventListener("input", check);
+    form.addEventListener("change", check);
+    page.querySelectorAll("[data-pick]").forEach((b) => {
+      b.onclick = () => {
+        const [day, slot] = b.dataset.pick.split("|");
+        $("#q-day").value = day;
+        const r = form.querySelector(`input[name="slot"][value="${slot}"]`);
+        if (r) r.checked = true;
+        check();
+        form.scrollIntoView({ behavior: "smooth", block: "start" });
+      };
+    });
+    drawFiles();
+    check();
+
+    form.onsubmit = async (e) => {
+      e.preventDefault();
+      const p = check();
+      if (p.errors.length) return;
+      const k = kind();
+      const day = $("#q-day").value;
+      const slot = form.slot.value;
+      const ok = await confirmBox({
+        title: "Add this to the queue?",
+        body: `<dl class="kv"><dt>What</dt><dd>${esc(KIND_LABEL[k])}${k === "carousel" ? ` (${picked.length} pictures)` : ""}</dd><dt>When</dt><dd>${esc(weekday(day))} ${esc(dayLabel(day))}, ${esc(cap(slot))} slot</dd><dt>Size</dt><dd>${mb(picked.reduce((s, x) => s + x.file.size, 0))}</dd></dl>
+          ${p.warnings.length ? `<div class="callout warn"><ul>${p.warnings.map((w) => `<li>${esc(w)}</li>`).join("")}</ul></div>` : ""}
+          <p class="small muted">${state.cache["/api/overview"]?.data?.autoPublish === false ? "Manual approval is on, so it will wait on the Overview for someone to press Publish." : "It goes to Instagram by itself in that slot."}</p>`,
+        ok: "Upload and add",
+      });
+      if (!ok) return;
+      const go = $("#q-go");
+      go.disabled = true;
+      form.querySelectorAll("input,textarea,select,button").forEach((x) => { x.disabled = true; });
+      const bar = $("#q-progress");
+      bar.hidden = false;
+      const total = picked.reduce((s, x) => s + x.file.size, 0);
+      let sent = 0;
+      const show = (n, label) => { bar.querySelector("div").style.width = `${Math.min(100, (n / total) * 100)}%`; bar.querySelector("span").textContent = label; };
+      try {
+        const files = [];
+        for (let i = 0; i < picked.length; i++) {
+          const x = picked[i];
+          show(sent, `Uploading ${picked.length > 1 ? `${i + 1} of ${picked.length}` : x.file.name}…`);
+          const sha = await uploadFile(x.file, (f) => show(sent + f * x.file.size, `Uploading ${picked.length > 1 ? `${i + 1} of ${picked.length}` : x.file.name}… ${Math.round(((sent + f * x.file.size) / total) * 100)}%`));
+          sent += x.file.size;
+          files.push({ sha, name: x.file.name, size: x.file.size });
+        }
+        show(total, "Saving to the calendar…");
+        await api("/api/queue", { method: "POST", body: { kind: k, files, caption: $("#q-caption").value, day, slot, angle: $("#q-angle").value, cover_ms: Math.round(Number($("#q-cover").value || 1) * 1000) } });
+        picked.splice(0).forEach((x) => URL.revokeObjectURL(x.url));
+        toast(`Queued for ${dayLabel(day)}, ${slot} slot`);
+        bust();
+        route();
+      } catch (err) {
+        bar.hidden = true;
+        form.querySelectorAll("input,textarea,select,button").forEach((x) => { x.disabled = false; });
+        toast(err.message, 9000);
+        check();
+      }
+    };
+  }
+
+  // One file to /api/queue/file as GitHub's blob JSON, with upload progress (0 to 1).
+  async function uploadFile(file, progress) {
+    const b64 = await new Promise((resolve, reject) => {
+      const r = new FileReader();
+      r.onload = () => resolve(String(r.result).slice(String(r.result).indexOf(",") + 1));
+      r.onerror = () => reject(new Error(`could not read ${file.name}`));
+      r.readAsDataURL(file);
+    });
+    const body = `{"content":"${b64}","encoding":"base64"}`;
+    return new Promise((resolve, reject) => {
+      const x = new XMLHttpRequest();
+      x.open("POST", "/api/queue/file");
+      x.setRequestHeader("Content-Type", "application/json");
+      x.withCredentials = true;
+      x.upload.onprogress = (e) => { if (e.lengthComputable) progress(e.loaded / e.total); };
+      x.onload = () => {
+        let data = null;
+        try { data = JSON.parse(x.responseText); } catch { /* empty */ }
+        if (x.status === 401) { state.me = null; bust(); showSignIn("Your session ended. Please sign in again."); reject(new Error("please sign in")); return; }
+        if (x.status >= 200 && x.status < 300 && data && data.sha) resolve(data.sha);
+        else reject(new Error((data && data.error) || (x.status === 413 ? "that file is too big to upload" : `upload failed (${x.status})`)));
+      };
+      x.onerror = () => reject(new Error("the upload was cut off; check your connection and try again"));
+      x.send(body);
+    });
+  }
+
   // ---------------------------------------------------------------- Posts
 
   function folderOf(p) { return p.folder || p.day; }
@@ -734,7 +1170,7 @@
     page.innerHTML = `
       <div class="page-head"><div><h1>Every <em>post</em></h1><p class="muted">${all.length} post${all.length === 1 ? "" : "s"}. Click one to see its slides or Reel, caption and numbers.</p></div></div>
       <div class="filters">
-        <select id="f-format" aria-label="Format"><option value="">All formats</option><option value="carousel">Carousels</option><option value="reel">Reels</option></select>
+        <select id="f-format" aria-label="Format"><option value="">All formats</option><option value="carousel">Carousels</option><option value="reel">Reels</option><option value="image">Photos</option></select>
         <select id="f-type" aria-label="Content type"><option value="">All content types</option>${types.map((t) => `<option>${esc(t)}</option>`).join("")}</select>
         <select id="f-slot" aria-label="Slot"><option value="">All slots</option>${Object.keys(o.schedule.slots || {}).map((s) => `<option>${esc(s)}</option>`).join("")}</select>
         <span class="muted small" id="live-note"></span>

@@ -57,7 +57,7 @@ DIMENSIONS = {"content_type": "content_types", "hook_style": "hook_styles", "top
 # promotional = a creative post about RXT itself (promo.py), told through a promo_angle
 ANGLES = ["educational", "trend-tied", "general trends", "promotional"]
 OLD_ANGLES = {"evergreen": "educational"}  # earlier name, still found in older logs
-TAGS = (*DIMENSIONS, "angle", "promo_angle", "trend", "slot", "post_time", "local_day", "format", "remake_of", "reel_style")  # what each post is logged with, besides topic/template/hook
+TAGS = (*DIMENSIONS, "angle", "promo_angle", "trend", "slot", "post_time", "local_day", "format", "remake_of", "reel_style", "source")  # what each post is logged with, besides topic/template/hook
 LABELS = {"content_type": "Content type", "hook_style": "Hook style", "topic_area": "Topic area",
           "template": "Template", "angle": "Angle", "promo_angle": "Promotional angle",
           "slot": "Time slot", "post_time": "Posting time", "format": "Format (carousel or Reel)"}
@@ -78,8 +78,8 @@ def load_store():
 
 def measured_posts(store=None, ready_made=False):
     """Measured posts, oldest first, limited to the newest `window`. Ready-made posts from the
-    queue (queued.py, tagged reel_style) are left out unless ready_made=True: they are one-off
-    experiments, so they show in the report but never steer what Gemini makes next."""
+    queue (queued.py, tagged reel_style, or source "upload" for our own uploads) are left out unless
+    ready_made=True: they show in the report but never steer what Gemini makes next."""
     store = load_store() if store is None else store
     import slots  # here, not at the top: slots imports this module
 
@@ -89,7 +89,7 @@ def measured_posts(store=None, ready_made=False):
     posts = [{**r, "angle": OLD_ANGLES.get(r.get("angle"), r.get("angle")), "slot": slot(r),
               "format": r.get("format") or "carousel"}
              for r in store.values() if r.get("metrics", {}).get("reach") is not None
-             and (ready_made or not r.get("reel_style"))]
+             and (ready_made or not (r.get("reel_style") or r.get("source") == "upload"))]
     posts.sort(key=lambda r: r["posted_at"])
     return posts[-settings()["window"]:]
 
@@ -178,7 +178,8 @@ def sync(classify=None):
         media = graph_get(f"{os.environ['IG_USER_ID']}/media",
                           fields="id,caption,media_type,timestamp,permalink", limit=50)["data"]
         for m in media:
-            if m.get("media_type") not in ("CAROUSEL_ALBUM", "VIDEO"):  # carousels and Reels
+            # carousels and Reels; single photos only when the bot posted them (our own uploads)
+            if m.get("media_type") not in ("CAROUSEL_ALBUM", "VIDEO", "IMAGE"):
                 continue
             rec = store.get(m["id"], {})
             if rec.get("metrics"):
@@ -188,11 +189,13 @@ def sync(classify=None):
             if age < dt.timedelta(days=s["measure_after_days"]):
                 continue
             meta = match_log(m, posted, log)
+            if m["media_type"] == "IMAGE" and not meta:
+                continue  # a photo someone posted in the app, not one of ours
             metrics = fetch_metrics(m["id"])
             if metrics is None:
                 print(f"No reach reported yet for {m['id']}, will retry next run")
                 continue
-            fmt = meta.get("format") or ("reel" if m["media_type"] == "VIDEO" else "carousel")
+            fmt = meta.get("format") or {"VIDEO": "reel", "IMAGE": "image"}.get(m["media_type"], "carousel")
             if fmt == "reel":
                 for extra in REEL_METRICS:
                     try:

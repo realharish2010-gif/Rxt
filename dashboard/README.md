@@ -3,6 +3,7 @@
 A private website for the team to run the Instagram bot without touching GitHub:
 
 - **New post**: make a post now. Pick the slot (or "next open slot") and the format (carousel, Reel, or let the bot decide). The page shows what will happen before you press the button, including the daily limits (3 a day, 150 minutes apart, one per slot), and offers **Post anyway** to skip them.
+- **Queue**: upload our own Reel (MP4 or MOV, up to 70 MB), photo or carousel (2 to 10 JPG, PNG or WebP pictures) with its caption, and pick the day and slot. A two-week calendar shows which slots have one of ours. When the calendar runs that slot on that day it posts the upload instead of making a post (if the slot is missed, it goes out in the same slot the next day). Uploads can be moved, re-captioned or removed until they go out. Needs the token's Contents: Read and write (step 1).
 - **Publishing mode**: switch between **Auto-publish** (posts go out by themselves) and **Manual approval** (each post waits on the Overview page so someone can preview every slide, the Reel and the caption, then press **Approve and publish**).
 - **Alerts**: the bot's failure alerts (failed posts, Reels or runs, the dashboard token expiring, missed slots), the same ones emailed to you as GitHub issues labelled `bot-alert`. Overview shows a red banner and the menu a count while any are open. Editors can run the daily health check on demand and mark an alert fixed. Needs the token's Issues permission (step 1); an older token without it just shows a note.
 - **Token reminders**: the dashboard reads its own GitHub token's expiry date from GitHub and saves it in the repo variable `DASHBOARD_TOKEN_EXPIRES`. The bot's nightly health check emails a `bot-alert` issue 14 days before that date, and the Alerts page shows the days left. After renewing the token, open the dashboard once so the new date is saved and the alert closes.
@@ -14,7 +15,7 @@ A private website for the team to run the Instagram bot without touching GitHub:
 
 Signed-out visitors see a one-screen landing page (black, with a background video); every link on it opens the sign-in box. People sign in with Google (GitHub sign-in is optional). Only email addresses on your allowlist can get in.
 
-It lives entirely in this `dashboard/` folder. It does not change the bot's code or its workflows, and it adds no GitHub Actions workflows. It only does what a person could do by hand on GitHub: run the **Content calendar** and **Publish latest post** workflows, and change the `AUTO_PUBLISH` variable.
+It lives entirely in this `dashboard/` folder. It does not change the bot's code or its workflows, and it adds no GitHub Actions workflows. It only does what a person could do by hand on GitHub: run the **Content calendar** and **Publish latest post** workflows, change the `AUTO_PUBLISH` variable, and commit uploads to `queue/` (the bot's `queued.py` posts them).
 
 ## How it works
 
@@ -51,7 +52,7 @@ You need a free Cloudflare account and a Google account. Do the steps in order.
 3. **Resource owner**: `realharish2010-gif`. **Repository access**: *Only select repositories* → `Rxt`.
 4. **Repository permissions**:
    - **Actions**: Read and write (to start posts and see runs)
-   - **Contents**: Read-only (to read posts and reports)
+   - **Contents**: Read and write (to read posts and reports, and to save uploads to the Queue). Read-only still works for everything except the Queue.
    - **Variables**: Read and write (for the publishing-mode switch)
    - **Issues**: Read and write (to show the bot's failure alerts and mark them fixed)
    - Metadata: Read-only is added automatically.

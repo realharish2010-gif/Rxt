@@ -124,9 +124,11 @@ def week_posts(start, end, log, problems):
     for m in media:
         posted = learning.parse_time(m["timestamp"])
         day = posted.astimezone(slots.tz()).date().isoformat()
-        if day not in inweek or m.get("media_type") not in ("CAROUSEL_ALBUM", "VIDEO"):
+        if day not in inweek or m.get("media_type") not in ("CAROUSEL_ALBUM", "VIDEO", "IMAGE"):
             continue
         meta = learning.match_log(m, posted, log)
+        if m.get("media_type") == "IMAGE" and not meta:
+            continue  # single photos count only when the bot posted them (our own uploads)
         if meta:
             seen.add(id(meta))
         live = None
@@ -308,7 +310,7 @@ def build(start, end):
         out += ["## By content type", "", *table([(type_name(r[0]), *r[1:]) for r in by_type], head), ""]
     if by_slot:
         out += ["## By time slot", "", *table(by_slot, head), ""]
-    by_format = group(posts, lambda p: p.get("format") or "carousel", ["carousel", "reel"])
+    by_format = group(posts, lambda p: p.get("format") or "carousel", ["carousel", "reel", "image"])
     if len(by_format) > 1:
         out += ["## Carousels vs Reels", "", *table([(r[0].capitalize(), *r[1:]) for r in by_format], head), ""]
 

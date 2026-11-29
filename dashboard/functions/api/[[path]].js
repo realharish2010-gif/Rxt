@@ -5,13 +5,20 @@ import {
   readSession, roleFor, verifyGoogle,
 } from "../../lib/auth.js";
 import {
-  EXPIRY_VAR, GitHubError, alerts, branch, closeIssue, dispatch, file, gh, repo, runs, setVariable, syncTokenExpiry, tokenExpiry,
-  tree, variable,
+  EXPIRY_VAR, GitHubError, alerts, branch, closeIssue, commit, dispatch, file, gh, queueAt, repo, runs, setVariable,
+  syncTokenExpiry, tokenExpiry, tree, uploadBlob, variable,
 } from "../../lib/github.js";
 import { clearTrigger, markTriggered, recent, record, recentlyTriggered } from "../../lib/audit.js";
 
 const SLOTS = ["next", "morning", "midday", "evening"]; // the choices calendar.yml accepts
 const FORMATS = ["auto", "reel", "carousel"];
+
+// Our own posts waiting for a slot (queue/ in the repo, posted by queued.py in the bot).
+const KINDS = { reel: [1, 1], image: [1, 1], carousel: [2, 10] }; // how many files each kind takes
+const ANGLES = ["educational", "promotional", "trend-tied", "general trends"];
+const VIDEO_EXT = ["mp4", "mov", "m4v"];
+const IMAGE_EXT = ["jpg", "jpeg", "png", "webp"];
+const MAX_UPLOAD = 98 * 1024 * 1024; // one file, base64 included; Cloudflare's free plan takes 100 MB per request
 
 function json(data, status = 200, headers = {}) {
   return new Response(JSON.stringify(data), {
@@ -111,7 +118,7 @@ const routes = {
 
   // Everything the home page needs in one call.
   "GET /api/overview": async ({ env }) => {
-    const [config, published, latest, autoPublish, cal, pub, weekly, health, alertList] = await Promise.all([
+    const [config, published, latest, autoPublish, cal, pub, weekly, health, alertList, queue] = await Promise.all([
       file(env, "config.json", { json: true, fallback: {} }),
       file(env, "posts/published.json", { json: true, fallback: [] }),
       file(env, "posts/latest.json", { json: true, fallback: null }),
@@ -121,8 +128,10 @@ const routes = {
       runs(env, "weekly", 4),
       runs(env, "health", 3).catch(() => []),
       alertsOrNull(env),
+      queueAt(env).catch(() => null),
     ]);
     return json({
+      queue: queue ? withUsed(queue).filter((x) => !x.used).map(({ id, kind, slot, not_before, topic }) => ({ id, kind, slot, not_before, topic })) : [],
       alerts: alertList ? alertList.open.map(({ number, title, url, updated_at }) => ({ number, title, url, updated_at })) : null,
       schedule: config.schedule || {}, reels: config.reels || {}, brand: config.brand, handle: config.handle,
       published, latest: latest && slimLatest(latest), autoPublish: autoPublish === "true", autoPublishRaw: autoPublish,
@@ -299,6 +308,112 @@ const routes = {
     return json({ ok: true });
   },
 
+  // ------------------------------------------------------------ the upload queue
+
+  "GET /api/queue": async ({ env }) => {
+    const [q, config, published, latest] = await Promise.all([
+      queueAt(env),
+      file(env, "config.json", { json: true, fallback: {} }),
+      file(env, "posts/published.json", { json: true, fallback: [] }),
+      file(env, "posts/latest.json", { json: true, fallback: null }),
+    ]);
+    return json({
+      items: withUsed(q), schedule: config.schedule || {}, captionFooter: config.caption_footer || "",
+      published: published.slice(-60), latest: latest && slimLatest(latest),
+      rawBase: `https://raw.githubusercontent.com/${repo(env)}/${branch(env)}/`,
+    });
+  },
+
+  // Step 1 of an upload: one file, stored in the repo as a git blob (see uploadBlob).
+  "POST /api/queue/file": async ({ env, request, session }) => {
+    if (!can.post(session)) throw new HttpError(403, "your role can only view");
+    if (!/^application\/json/.test(request.headers.get("Content-Type") || "")) throw new HttpError(400, "expected a JSON body");
+    const size = Number(request.headers.get("Content-Length") || 0);
+    if (!size) throw new HttpError(411, "the upload needs a Content-Length");
+    if (size > MAX_UPLOAD) throw new HttpError(413, "that file is too big to upload (about 70 MB at most)");
+    return json({ sha: await uploadBlob(env, request) });
+  },
+
+  // Step 2: the entry itself, committed with its files in one go.
+  "POST /api/queue": async ({ env, request, session }) => {
+    if (!can.post(session)) throw new HttpError(403, "your role can only view");
+    const b = await body(request);
+    const config = await file(env, "config.json", { json: true, fallback: {} });
+    const entry = checkEntry(b, config);
+    if (!KINDS[b.kind]) throw new HttpError(400, "choose a Reel, a photo or a carousel");
+    const [min, max] = KINDS[b.kind];
+    const files = Array.isArray(b.files) ? b.files : [];
+    if (files.length < min || files.length > max) {
+      throw new HttpError(400, b.kind === "carousel" ? "a carousel takes 2 to 10 pictures" : `a ${b.kind === "reel" ? "Reel takes one video" : "photo post takes one picture"}`);
+    }
+    const id = `${entry.not_before}-${entry.slot}-${crypto.randomUUID().slice(0, 6)}`;
+    const media = files.map((f, i) => {
+      const ext = String(f.name || "").toLowerCase().split(".").pop();
+      const ok = b.kind === "reel" ? VIDEO_EXT : IMAGE_EXT;
+      if (!ok.includes(ext)) throw new HttpError(400, `${f.name || "a file"} is not a ${b.kind === "reel" ? "MP4 or MOV video" : "JPG, PNG or WebP picture"}`);
+      if (!/^[0-9a-f]{40}$/.test(f.sha || "")) throw new HttpError(400, "a file was not uploaded; please try again");
+      return { path: `queue/media/${id}/${i + 1}.${ext === "jpeg" ? "jpg" : ext}`, sha: f.sha };
+    });
+    const item = {
+      id, kind: b.kind, media: media.map((m) => m.path), ...entry,
+      ...(b.kind === "reel" ? { cover_ms: Math.max(0, Math.min(15 * 60e3, Math.round(Number(b.cover_ms) || 1000))) } : {}),
+      source: "upload", added_by: session.name || session.email || session.github, added_at: new Date().toISOString(),
+    };
+    await commit(env, async (head) => {
+      const q = await queueAt(env, head);
+      clash(q, item);
+      return {
+        message: `Queue: ${item.kind} for ${item.not_before} ${item.slot} (added by ${item.added_by} on the dashboard)`,
+        entries: [...media, { path: "queue/queue.json", content: JSON.stringify([...q.items, item], null, 2) + "\n" }],
+      };
+    });
+    await record(env, session, "queued a post", { kind: item.kind, day: item.not_before, slot: item.slot, topic: item.topic });
+    return json({ ok: true, item });
+  },
+
+  // Move an entry to another day or slot, or change its caption (only before it goes out).
+  "POST /api/queue/update": async ({ env, request, session }) => {
+    if (!can.post(session)) throw new HttpError(403, "your role can only view");
+    const b = await body(request);
+    const config = await file(env, "config.json", { json: true, fallback: {} });
+    let changed;
+    await commit(env, async (head) => {
+      const q = await queueAt(env, head);
+      const old = q.items.find((x) => x.id === b.id);
+      if (!old) throw new HttpError(404, "that post is no longer in the queue");
+      if (old.used || q.used[old.id]) throw new HttpError(409, "that post has already been taken by the calendar");
+      changed = { ...old, ...checkEntry({ ...old, angle: old.angle || "educational", ...b, day: b.day || old.not_before }, config) };
+      if (old.kind === "reel" && b.cover_ms !== undefined) changed.cover_ms = Math.max(0, Math.round(Number(b.cover_ms) || 0));
+      clash(q, changed);
+      return {
+        message: `Queue: ${old.id} moved or edited (by ${session.name || session.email || session.github} on the dashboard)`,
+        entries: [{ path: "queue/queue.json", content: JSON.stringify(q.items.map((x) => (x.id === old.id ? changed : x)), null, 2) + "\n" }],
+      };
+    });
+    await record(env, session, "changed a queued post", { id: changed.id, day: changed.not_before, slot: changed.slot });
+    return json({ ok: true, item: changed });
+  },
+
+  "POST /api/queue/delete": async ({ env, request, session }) => {
+    if (!can.post(session)) throw new HttpError(403, "your role can only view");
+    const { id } = await body(request);
+    let gone;
+    await commit(env, async (head) => {
+      const q = await queueAt(env, head);
+      gone = q.items.find((x) => x.id === id);
+      if (!gone) throw new HttpError(404, "that post is no longer in the queue");
+      const files = await tree(env, head);
+      const media = files.filter((f) => f.type === "blob" && f.path.startsWith(`queue/media/${id}/`));
+      return {
+        message: `Queue: removed ${id} (by ${session.name || session.email || session.github} on the dashboard)`,
+        entries: [...media.map((f) => ({ path: f.path, sha: null })),
+          { path: "queue/queue.json", content: JSON.stringify(q.items.filter((x) => x.id !== id), null, 2) + "\n" }],
+      };
+    });
+    await record(env, session, "removed a queued post", { id, topic: gone.topic || "" });
+    return json({ ok: true });
+  },
+
   "POST /api/autopublish": async ({ env, request, session }) => {
     if (!can.admin(session)) throw new HttpError(403, "only admins can change the publishing mode");
     const { enabled } = await body(request);
@@ -333,6 +448,39 @@ function publicSession(s) {
 function slimLatest(l) {
   const { render, ...rest } = l; // the Reel render timeline is large and not needed
   return { ...rest, render: render ? { duration: render.duration, tts: render.tts, music: render.music } : undefined };
+}
+
+function withUsed(q) {
+  return q.items.map((x) => ({ ...x, used: q.used[x.id] || x.used || null }));
+}
+
+// The fields people can set on a queue entry, checked. day must be today or later (local time).
+function checkEntry(b, config) {
+  const slots = Object.keys(config.schedule?.slots || {});
+  if (!slots.includes(b.slot)) throw new HttpError(400, `choose a slot: ${slots.join(", ")}`);
+  const day = String(b.day || "");
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(day) || Number.isNaN(Date.parse(day))) throw new HttpError(400, "choose a day");
+  if (day < localToday(config.schedule)) throw new HttpError(400, "that day is in the past");
+  const caption = String(b.caption || "").replace(/\r\n/g, "\n").trim();
+  if (!caption) throw new HttpError(400, "write a caption");
+  const room = 2200 - (config.caption_footer ? config.caption_footer.length + 2 : 0);
+  if (caption.length > room) throw new HttpError(400, `the caption is too long (${caption.length} characters; Instagram allows ${room} with the footer)`);
+  if ((caption.match(/#[\p{L}\p{N}_]+/gu) || []).length > 30) throw new HttpError(400, "Instagram allows at most 30 hashtags");
+  const angle = ANGLES.includes(b.angle) ? b.angle : "educational";
+  const topic = String(b.topic || "").trim().slice(0, 100) || caption.split("\n")[0].slice(0, 80);
+  return { slot: b.slot, not_before: day, caption, topic, angle };
+}
+
+function localToday(schedule) {
+  const m = /^([+-])(\d{2}):(\d{2})$/.exec(schedule?.utc_offset || "+05:30");
+  const off = m ? (m[1] === "-" ? -1 : 1) * (Number(m[2]) * 60 + Number(m[3])) : 330;
+  return new Date(Date.now() + off * 60e3).toISOString().slice(0, 10);
+}
+
+// One waiting post per slot per day, so the calendar never has to choose between two of ours.
+function clash(q, item) {
+  const other = q.items.find((x) => x.id !== item.id && !(x.used || q.used[x.id]) && x.slot === item.slot && x.not_before === item.not_before);
+  if (other) throw new HttpError(409, `the ${item.slot} slot on ${item.not_before} already has a queued post ("${other.topic || other.id}"); pick another slot or move that one`);
 }
 
 async function alertsOrNull(env) {
