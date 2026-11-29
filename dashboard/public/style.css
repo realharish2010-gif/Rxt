@@ -1326,3 +1326,78 @@ body.app .q-chip:active, body.app button.q-free:active { transform: scale(0.97);
   .toast { transform: translateX(-50%) !important; }
   body.app .tile:hover, body.app .post-card:hover .thumb img { transform: none; }
 }
+
+/* ---------------------------------------------------------------- cursor and touch glow (2026-11-29)
+   With motion.js. Computers: a soft light trails the mouse behind the cards, and the card under it
+   lights up at the pointer with a faint green edge. Phones: a soft glow spreads where you touch. */
+@property --spot { syntax: "<number>"; inherits: false; initial-value: 0; }
+
+body.app :is(.card, .tile, .post-card, .slot, .q-prev) { position: relative; }
+body.app :is(.card, .tile, .post-card, .slot, .choice span, .q-prev) {
+  --spot: 0;
+  transition: border-color 0.3s ease, transform 0.35s var(--ease-out), box-shadow 0.35s ease, background 0.3s ease, --spot 0.4s ease;
+}
+body.app :is(.card, .tile, .post-card, .slot, .choice span, .q-prev).lit { --spot: 1; }
+
+/* the light inside the card sits under its content */
+body.app :is(.card, .tile, .post-card) {
+  background:
+    radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%), rgba(255, 255, 255, calc(0.07 * var(--spot))), transparent 60%),
+    linear-gradient(180deg, var(--card-top), var(--card-bottom));
+}
+body.app .slot:not(.done):not(.now) {
+  background:
+    radial-gradient(260px circle at var(--mx, 50%) var(--my, 0%), rgba(255, 255, 255, calc(0.07 * var(--spot))), transparent 65%),
+    rgba(255, 255, 255, 0.022);
+}
+
+/* the edge: a thin ring that glows only near the pointer */
+body.app :is(.card, .tile, .post-card, .slot, .q-prev)::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  z-index: 2;
+  background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 0%), rgba(120, 240, 185, 0.55), rgba(255, 255, 255, 0.12) 45%, transparent 75%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  opacity: var(--spot);
+}
+body.app .choice span {
+  background:
+    radial-gradient(140px circle at var(--mx, 50%) var(--my, 0%), rgba(255, 255, 255, calc(0.07 * var(--spot))), transparent 70%),
+    rgba(255, 255, 255, 0.03);
+}
+body.app .choice input:checked + span { background: var(--green-soft); }
+
+/* the soft light that trails the mouse, between the background pattern and the cards */
+.cursor-glow { display: none; }
+body.app .cursor-glow {
+  display: block;
+  position: fixed; left: 0; top: 0; z-index: 0;
+  width: 560px; height: 560px; margin: -280px 0 0 -280px;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(circle, rgba(31, 178, 115, 0.11) 0%, rgba(255, 255, 255, 0.04) 35%, transparent 68%);
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  will-change: transform;
+}
+body.app .cursor-glow.on { opacity: 1; }
+
+/* phones: a soft glow spreads from your finger */
+.touch-glow {
+  position: fixed; z-index: 98; width: 140px; height: 140px; margin: -70px 0 0 -70px;
+  border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.3) 0%, rgba(31, 178, 115, 0.2) 38%, transparent 70%);
+  animation: touch-glow 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+@keyframes touch-glow { from { opacity: 1; transform: scale(0.25); } to { opacity: 0; transform: scale(1.35); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor-glow, .touch-glow { display: none !important; }
+}
+body.app .post-card::after { inset: 0; }
