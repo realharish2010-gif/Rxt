@@ -1543,3 +1543,25 @@ body.app .rxt-beam > .b-flare {
   body.app .b-motes { display: none !important; }
 }
 body.app .rxt-beam > canvas { width: 100%; height: 100%; }
+
+/* ---------------------------------------------------------------- 3D (app3d.js)
+   A small 3D emblem in every page header, and coin-stack charts on Analytics. They fade in once drawn;
+   without WebGL nothing changes. */
+.ph-title { position: relative; padding-left: 128px; }
+.ph3d { position: absolute; left: -22px; top: 50%; width: 150px; height: 124px; transform: translateY(-54%); pointer-events: none; opacity: 0; transition: opacity 0.7s ease; }
+.ph3d.is-live { opacity: 1; }
+.ph-title:not(:has(.ph3d.is-live)) { padding-left: 0; }   /* no WebGL: the title stays where it was */
+.ph3d canvas, .chart3d canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+@media (max-width: 700px) {
+  .ph-title { padding-left: 78px; }
+  .ph3d { left: -14px; width: 96px; height: 84px; }
+}
+
+.chart3d { position: relative; height: clamp(150px, 24vw, 300px); margin: -6px -8px 0; opacity: 0; transition: opacity 0.6s ease; }
+.chart3d.is-live { opacity: 1; }
+.chart3d-ticks { position: absolute; inset: 0; pointer-events: none; }
+.chart3d-ticks span { position: absolute; left: 0; top: 0; padding-right: 6px; font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.chart-flat .chart3d { display: none; }
+/* while the 3D chart shows, the flat one stays in the page for screen readers but takes no space */
+.card.chart-3d-on:not(.chart-flat) #timeline { height: 1px; overflow: hidden; clip-path: inset(50%); margin-top: -1px; }
+.seg-sm button { padding: 5px 11px; font-size: 12px; }
