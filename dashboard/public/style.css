@@ -1146,7 +1146,7 @@ body.app .tile.wide .sub { margin-top: 10px !important; }
 /* 5. Gentle motion. */
 /* cards rise in one after another when a page opens */
 #page.enter .card, #page.enter .tile, #page.enter .post-card, #page.enter .callout {
-  animation: card-in 0.55s var(--ease-out) both;
+  animation: card-in 0.55s var(--ease-out) backwards;
 }
 #page.enter .tiles > :nth-child(2), #page.enter .post-grid > :nth-child(2) { animation-delay: 0.05s; }
 #page.enter .tiles > :nth-child(3), #page.enter .post-grid > :nth-child(3) { animation-delay: 0.1s; }
@@ -1219,4 +1219,110 @@ body.app .tile:hover { border-color: rgba(255, 255, 255, 0.13); }
   }
   .more-ic { border-radius: 12px; border-color: rgba(255, 255, 255, 0.1); background: rgba(255, 255, 255, 0.05); }
   .more-links a { border-radius: 15px; }
+}
+
+/* ---------------------------------------------------------------- motion (2026-11-29)
+   Works with motion.js. Everything below is switched off by the reduced-motion rule further down
+   and by the site-wide one near the top of this file. */
+:root { --spring: cubic-bezier(0.34, 1.4, 0.64, 1); }
+
+/* Top menu: one highlight that slides to the page you pick. */
+body.app #site-nav { position: relative; isolation: isolate; }
+body.app #site-nav a { position: relative; z-index: 1; }
+body.app #site-nav:has(.nav-ink) a.active { background: none; box-shadow: none; }
+.nav-ink { display: none; }
+body.app .nav-ink {
+  display: block; position: absolute; z-index: 0; left: 0; top: 4px;
+  height: calc(var(--nav-h) - 6px);
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0.07));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 2px 10px rgba(0, 0, 0, 0.4);
+  opacity: 0;
+  transition: transform 0.45s var(--spring), width 0.45s var(--spring), opacity 0.2s ease;
+  pointer-events: none;
+}
+
+/* Header gains a soft edge once the page scrolls under it. */
+body.app .header { transition: box-shadow 0.3s ease, border-color 0.3s ease; border-bottom: 1px solid transparent; }
+body.app.scrolled .header { box-shadow: 0 10px 30px -18px rgba(0, 0, 0, 0.9); }
+
+/* Page titles: the green word comes into focus as a page opens. */
+#page.enter .page-head h1 em, #page.enter > h1 em { display: inline-block; animation: title-em 0.9s var(--ease-out) 0.1s backwards; }
+@keyframes title-em { from { opacity: 0; filter: blur(6px); transform: translateY(4px); } to { opacity: 1; filter: none; transform: none; } }
+#page.enter .page-head p { animation: card-in 0.6s var(--ease-out) 0.08s both; }
+
+/* Loading: the spinner only shows if loading takes a moment, so quick pages do not flash. */
+#page > .empty:only-child { animation: fade-late 0.4s ease 0.2s both; }
+@keyframes fade-late { from { opacity: 0; } to { opacity: 1; } }
+
+/* Charts: bars grow from the left and columns rise, one after another. */
+.bar-fill { transform-origin: left center; animation: bar-grow 0.8s var(--ease-out) both; animation-delay: calc(var(--i, 0) * 45ms); }
+@keyframes bar-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.chart-svg .col { transform-box: fill-box; transform-origin: bottom; animation: col-rise 0.7s var(--ease-out) both; animation-delay: calc(var(--i, 0) * 30ms); }
+@keyframes col-rise { from { transform: scaleY(0); opacity: 0.3; } to { transform: scaleY(1); opacity: 1; } }
+
+/* Status tags pop in. */
+#page.enter .slot .badge, #page.enter .run > .badge { animation: tag-pop 0.5s var(--spring) backwards; animation-delay: 0.25s; }
+@keyframes tag-pop { from { opacity: 0; transform: scale(0.7); } to { opacity: 1; transform: none; } }
+
+/* Cards and posts respond to the pointer. */
+body.app .tile { transition: border-color 0.3s ease, transform 0.35s var(--ease-out), box-shadow 0.35s ease; }
+@media (hover: hover) {
+  body.app .tile:hover { transform: translateY(-2px); box-shadow: var(--card-shadow), 0 16px 30px -18px rgba(0, 0, 0, 0.9); }
+  body.app .slot:not(.now):hover { border-color: rgba(255, 255, 255, 0.16); }
+}
+body.app .post-card { transition: border-color 0.3s ease, box-shadow 0.35s ease, transform 0.35s var(--ease-out); }
+body.app .post-card .thumb img { transition: transform 0.6s var(--ease-out); }
+body.app .post-card:hover .thumb img { transform: scale(1.045); }
+body.app .post-card:active { transform: scale(0.985); }
+body.app .choice span { transition: border-color 0.25s ease, background 0.25s ease, transform 0.15s ease; }
+body.app .choice:active span { transform: scale(0.97); }
+body.app .seg button { transition: background 0.25s ease, color 0.25s ease, box-shadow 0.25s ease, transform 0.15s ease; }
+body.app .seg button:active:not(:disabled) { transform: scale(0.96); }
+body.app .q-chip, body.app button.q-free { transition: border-color 0.2s ease, color 0.2s ease, transform 0.15s ease; }
+body.app .q-chip:active, body.app button.q-free:active { transform: scale(0.97); }
+
+/* Pop-ups: the backdrop fades and the box rises in with a little spring. */
+.modal:not([hidden]) { animation: fade-in 0.25s ease both; }
+.modal:not([hidden]) .modal-box { animation: box-in 0.45s var(--spring) both; }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes box-in { from { opacity: 0; transform: translateY(14px) scale(0.97); } to { opacity: 1; transform: none; } }
+.viewer .frame img, .viewer .frame video { animation: fade-in 0.35s ease both; }
+
+/* Toasts slide up and settle. */
+.toast:not([hidden]) { animation: toast-in 0.45s var(--spring) both; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5); border-radius: 12px; }
+@keyframes toast-in { from { opacity: 0; transform: translate(-50%, 16px) scale(0.96); } to { opacity: 1; transform: translate(-50%, 0); } }
+
+/* Phone tab bar: one bar slides above the current tab, and the icon you tap gives a small bounce. */
+.tab-ink { display: none; }
+@media (max-width: 900px) {
+  body.app .tab-ink {
+    display: block; position: absolute; top: 0; left: 0; width: 22px; height: 3px;
+    border-radius: 0 0 3px 3px; background: #fff; opacity: 0;
+    transition: transform 0.45s var(--spring), opacity 0.2s ease;
+    pointer-events: none;
+  }
+  body.app .tabbar:has(.tab-ink) > a::before, body.app .tabbar:has(.tab-ink) > button::before { display: none; }
+  .tabbar > .tap svg { animation: tab-bounce 0.45s var(--spring); }
+  .tabbar > .tab-new.tap svg { animation: none; }
+  .tabbar > .tab-new.tap .tab-new-btn { animation: new-press 0.45s var(--spring); }
+  @keyframes tab-bounce { 0% { transform: scale(1); } 35% { transform: scale(0.82) translateY(1px); } 100% { transform: scale(1); } }
+  @keyframes new-press { 0% { transform: scale(1) rotate(0); } 35% { transform: scale(0.88) rotate(-8deg); } 100% { transform: scale(1) rotate(0); } }
+  /* More sheet: its rows slide in one after another */
+  .more-sheet.open .more-links a { animation: row-in 0.4s var(--ease-out) both; }
+  .more-sheet.open .more-links a:nth-child(2) { animation-delay: 0.03s; }
+  .more-sheet.open .more-links a:nth-child(3) { animation-delay: 0.06s; }
+  .more-sheet.open .more-links a:nth-child(4) { animation-delay: 0.09s; }
+  .more-sheet.open .more-links a:nth-child(5) { animation-delay: 0.12s; }
+  .more-box { transition: transform 0.42s var(--spring), opacity 0.2s ease; }
+  @keyframes row-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-ink, .tab-ink { transition: none !important; }
+  .bar-fill, .chart-svg .col, .modal, .modal-box, .toast, .viewer .frame img, .viewer .frame video,
+  #page.enter .page-head h1 em, #page.enter .page-head p, #page > .empty:only-child,
+  #page.enter .slot .badge, #page.enter .run > .badge { animation: none !important; transform: none !important; opacity: 1 !important; filter: none !important; }
+  .toast { transform: translateX(-50%) !important; }
+  body.app .tile:hover, body.app .post-card:hover .thumb img { transform: none; }
 }
