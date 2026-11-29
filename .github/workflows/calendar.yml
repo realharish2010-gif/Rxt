@@ -32,16 +32,56 @@ on:
         description: "Leave unticked. Set by the Cloudflare timer (timer/), so the run acts like a scheduled one"
         type: boolean
         default: false
-concurrency:
-  group: carousel
-  cancel-in-progress: false
 permissions:
   contents: write
   issues: write  # failure alerts (alerts.py)
-  actions: read  # to name the step that failed
+  actions: read  # to name the step that failed, and to see other runs in the line
 jobs:
-  run:
+  # GitHub keeps only ONE waiting run per concurrency group: a newer arrival cancels the waiting
+  # one without a word. So a clock-started run (timer or schedule) that finds an earlier calendar
+  # or publish run still going steps aside, instead of pushing a Publish or New post that someone
+  # pressed out of the line. The earlier run covers the slot; the next check is 30 minutes later.
+  gate:
     runs-on: ubuntu-latest
+    outputs:
+      go: ${{ steps.line.outputs.go }}
+    steps:
+      - name: Is an earlier post or publish run still going?
+        id: line
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TIMED: ${{ github.event_name == 'schedule' || inputs.timer }}
+        run: |
+          python3 - >> "$GITHUB_OUTPUT" <<'PY'
+          import json, os, urllib.request
+          me, repo = int(os.environ["GITHUB_RUN_ID"]), os.environ["GITHUB_REPOSITORY"]
+          if os.environ.get("TIMED") != "true":
+              print("go=true")  # a person pressed Run: always wait in line
+              raise SystemExit
+          busy = []
+          try:
+              for wf in ("calendar.yml", "publish.yml"):
+                  req = urllib.request.Request(
+                      f"https://api.github.com/repos/{repo}/actions/workflows/{wf}/runs?per_page=20",
+                      headers={"Authorization": "Bearer " + os.environ["GH_TOKEN"],
+                               "Accept": "application/vnd.github+json", "User-Agent": "rxt-calendar"})
+                  with urllib.request.urlopen(req, timeout=20) as r:
+                      runs = json.load(r)["workflow_runs"]
+                  busy += [f"{x['name']} #{x['id']} ({x['status']})" for x in runs
+                           if x["id"] < me and x["status"] != "completed"]
+          except Exception as e:
+              print(f"Could not read other runs ({e}), going ahead", file=__import__("sys").stderr)
+          if busy:
+              print("Stepping aside, earlier run(s) still going: " + ", ".join(busy), file=__import__("sys").stderr)
+          print("go=" + ("false" if busy else "true"))
+          PY
+  run:
+    needs: gate
+    if: needs.gate.outputs.go != 'false'
+    runs-on: ubuntu-latest
+    concurrency:
+      group: carousel
+      cancel-in-progress: false
     steps:
       - uses: actions/checkout@v4
         with:
