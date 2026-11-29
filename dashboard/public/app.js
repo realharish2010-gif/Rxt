@@ -22,7 +22,13 @@
     });
     let data = null;
     try { data = await r.json(); } catch { /* empty */ }
-    if (r.status === 401 && !opts.allow401) { showSignIn(); throw new Error("please sign in"); }
+    if (r.status === 401 && !opts.allow401) {
+      // The 12-hour session ran out: go back to the sign-in sheet and return to this page afterwards.
+      state.me = null;
+      bust();
+      showSignIn("Your session ended. Please sign in again.");
+      throw new Error("please sign in");
+    }
     if (!r.ok) throw new Error((data && data.error) || `request failed (${r.status})`);
     return data;
   }
@@ -122,7 +128,10 @@
 
   // ---------------------------------------------------------------- modal
 
-  function openModal(html, onOpen) {
+  let onModalClose = null;
+  function openModal(html, onOpen, onClose) {
+    if (!$("#modal").hidden) closeModal();
+    onModalClose = onClose || null;
     $("#modal-body").innerHTML = html;
     $("#modal").hidden = false;
     document.body.style.overflow = "hidden";
@@ -135,6 +144,9 @@
     $("#modal").hidden = true;
     $("#modal-body").innerHTML = "";
     document.body.style.overflow = "";
+    const done = onModalClose;
+    onModalClose = null;
+    if (done) done();
   }
   $(".modal-close").addEventListener("click", closeModal);
   $("#modal").addEventListener("click", (e) => { if (e.target.id === "modal") closeModal(); });
@@ -146,10 +158,9 @@
         <div class="row" style="margin-top:18px;justify-content:flex-end">
           <button class="btn btn-ghost" data-act="no">Cancel</button>
           <button class="btn ${danger ? "btn-danger" : ""}" data-act="yes">${esc(ok)}</button></div>`, (el) => {
-        el.querySelector('[data-act="no"]').onclick = () => { closeModal(); resolve(false); };
-        el.querySelector('[data-act="yes"]').onclick = () => { closeModal(); resolve(true); };
-      });
-      $(".modal-close").onclick = () => { closeModal(); resolve(false); };
+        el.querySelector('[data-act="no"]').onclick = () => closeModal();
+        el.querySelector('[data-act="yes"]').onclick = () => { resolve(true); closeModal(); };
+      }, () => resolve(false)); // Cancel, ×, Esc and a click outside all mean "no"
     });
   }
 
@@ -292,6 +303,12 @@
 
   const pages = {};
   window.addEventListener("hashchange", () => { if (state.me) route(); });
+  // The logo points at the landing page's #top; once signed in it means "Overview".
+  $(".logo").addEventListener("click", (e) => {
+    if (!state.me) return;
+    e.preventDefault();
+    if (location.hash === "#/") route(); else location.hash = "#/";
+  });
 
   function route() {
     clearTimers();
@@ -516,7 +533,7 @@
         ${extras.length ? `<p class="small muted" style="margin:10px 0 0">Plus ${extras.length} extra post${extras.length > 1 ? "s" : ""} made with "Post anyway".</p>` : ""}
       </div>
       <div class="grid grid-2" style="margin-top:16px">
-        <div class="card"><div class="card-head"><h2>Latest posts</h2><a href="#/posts" class="small">All posts</a></div><div class="post-grid" id="latest-posts" style="grid-template-columns:repeat(3,minmax(0,1fr))"><div class="empty"><span class="spinner"></span></div></div></div>
+        <div class="card"><div class="card-head"><h2>Latest posts</h2><a href="#/posts" class="small">All posts</a></div><div class="post-grid compact" id="latest-posts"><div class="empty"><span class="spinner"></span></div></div></div>
         <div class="card"><div class="card-head"><h2>Recent runs</h2><a href="#/runs" class="small">All runs</a></div><div id="recent-runs">${(o.runs || []).filter((r) => !runLabel(r).quick).slice(0, 5).map(runRow).join("") || '<p class="empty">No runs yet.</p>'}</div></div>
       </div>`;
 
@@ -538,12 +555,11 @@
       };
     });
     if (draft) {
-      const files = await cached("/api/posts", 30).catch(() => null);
-      if (files) {
-        const imgs = mediaFor(draft, files);
-        $("#draft-thumb").innerHTML = imgs[0] ? `<img src="${esc(imgs[0])}" alt="">` : "";
-        $("#draft-thumb").onclick = $("#draft-view").onclick = () => openPost({ ...draft, draft: true }, files, canPost() ? () => publishDraft(o, draft) : null);
-      }
+      const files = (await cached("/api/posts", 30).catch(() => null)) || { folders: {}, rawBase: "" };
+      const imgs = mediaFor(draft, files);
+      if (!$("#draft-thumb")) return; // the person already moved to another page
+      $("#draft-thumb").innerHTML = imgs[0] ? `<img src="${esc(imgs[0])}" alt="">` : "";
+      $("#draft-thumb").onclick = $("#draft-view").onclick = () => openPost({ ...draft, draft: true }, files, canPost() ? () => publishDraft(o, draft) : null);
     }
     // latest posts + followers, after the main render
     cached("/api/posts", 30).then((p) => {
@@ -567,7 +583,10 @@
       ${oldDay ? `<div class="callout warn">This draft was made for ${esc(dayLabel(draft.local_day || draft.day))}. Check it still fits today.</div>` : ""}
       ${needsForce ? `<div class="callout warn"><strong>Today's limit is already used</strong>${slotDone ? `The ${esc(draft.slot)} slot already posted today.` : full ? `There are already ${t.posts.length} posts today.` : "A post already went out today."}
         <label class="check" style="margin-top:6px"><input type="checkbox" id="pub-force"><span>Post anyway</span></label></div>` : ""}`;
-    const ok = await confirmBox({ title: "Publish this post?", body, ok: "Publish to Instagram" });
+    const asked = confirmBox({ title: "Publish this post?", body, ok: "Publish to Instagram" });
+    // The bot refuses a publish over today's limit unless "Post anyway" is ticked, so ask for the tick first.
+    if (needsForce) $('#modal [data-act="yes"]').disabled = true;
+    const ok = await asked;
     if (!ok) return;
     const force = needsForce ? !!publishDraft.force : false;
     try {
@@ -578,7 +597,12 @@
     } catch (e) { toast(e.message, 6000); }
   }
   // the checkbox lives inside the confirm box, which is removed on close: remember its value
-  document.addEventListener("change", (e) => { if (e.target.id === "pub-force") publishDraft.force = e.target.checked; });
+  document.addEventListener("change", (e) => {
+    if (e.target.id !== "pub-force") return;
+    publishDraft.force = e.target.checked;
+    const yes = $('#modal [data-act="yes"]');
+    if (yes) yes.disabled = !e.target.checked;
+  });
 
   // ---------------------------------------------------------------- New post
 
@@ -741,7 +765,8 @@
     const reasons = p.plan_reasons ? `<h3 style="margin-top:14px">Why the bot chose this</h3><dl class="kv">${Object.entries(p.plan_reasons).map(([k, v]) => `<dt>${esc(cap(k.replace(/_/g, " ")))}</dt><dd>${esc(v)}</dd>`).join("")}</dl>` : "";
     openModal(`<div class="detail">
       <div class="viewer">
-        <div class="frame ${isReel ? "reel" : ""}" id="frame">${imgs[0] ? `<img src="${esc(imgs[0])}" alt="Slide 1">` : '<span class="muted">No preview</span>'}</div>
+        <div class="frame-wrap"><div class="frame ${isReel ? "reel" : ""}" id="frame">${imgs[0] ? `<img src="${esc(imgs[0])}" alt="Slide 1">` : '<span class="muted">No preview</span>'}</div>
+          ${!isReel && imgs.length > 1 ? `<button class="nav-arrow prev" data-step="-1" aria-label="Previous slide">‹</button><button class="nav-arrow next" data-step="1" aria-label="Next slide">›</button><span class="slide-count" id="slide-count">1 / ${imgs.length}</span>` : ""}</div>
         ${!isReel && imgs.length > 1 ? `<div class="strip">${imgs.map((u, i) => `<button data-i="${i}" class="${i ? "" : "on"}" aria-label="Slide ${i + 1}"><img src="${esc(u)}" alt=""></button>`).join("")}</div>` : ""}
         ${isReel ? `<div class="row"><button class="btn btn-sm" id="play">▶ Play the Reel</button><span class="muted small" id="reel-status">Loads the video from GitHub (kept 30 days)</span></div>` : ""}
       </div>
@@ -772,13 +797,26 @@
       </div></div>`, (el) => {
       const ap = el.querySelector("#approve");
       if (ap) ap.onclick = () => { closeModal(); onPublish(); };
-      el.querySelectorAll(".strip button").forEach((b) => {
-        b.onclick = () => {
-          el.querySelectorAll(".strip button").forEach((x) => x.classList.remove("on"));
-          b.classList.add("on");
-          el.querySelector("#frame").innerHTML = `<img src="${esc(imgs[b.dataset.i])}" alt="Slide ${Number(b.dataset.i) + 1}">`;
+      let at = 0;
+      const show = (i) => {
+        at = (i + imgs.length) % imgs.length;
+        el.querySelectorAll(".strip button").forEach((x) => x.classList.toggle("on", Number(x.dataset.i) === at));
+        el.querySelector(".strip button.on")?.scrollIntoView({ block: "nearest", inline: "nearest" });
+        el.querySelector("#frame").innerHTML = `<img src="${esc(imgs[at])}" alt="Slide ${at + 1}">`;
+        const c = el.querySelector("#slide-count");
+        if (c) c.textContent = `${at + 1} / ${imgs.length}`;
+      };
+      el.querySelectorAll(".strip button").forEach((b) => { b.onclick = () => show(Number(b.dataset.i)); });
+      el.querySelectorAll("[data-step]").forEach((b) => { b.onclick = () => show(at + Number(b.dataset.step)); });
+      if (!isReel && imgs.length > 1) {
+        // ← and → flip through the slides while the post is open.
+        const keys = (e) => {
+          if ($("#modal").hidden) { document.removeEventListener("keydown", keys); return; }
+          if (e.key === "ArrowLeft") show(at - 1);
+          if (e.key === "ArrowRight") show(at + 1);
         };
-      });
+        document.addEventListener("keydown", keys);
+      }
       const play = el.querySelector("#play");
       if (play) play.onclick = () => playReel(p, el);
     });
@@ -858,8 +896,7 @@
     const ui = { source: "measured", metric: "reach", dim: "content_type", live: null };
 
     page.innerHTML = `
-      <div class="page-head"><div><h1>What's <em>working</em></h1><p class="muted" id="an-sub"></p></div>
-        <div class="row"></div></div>
+      <div class="page-head"><div><h1>What's <em>working</em></h1><p class="muted" id="an-sub"></p></div></div>
       <div id="an-body"></div>`;
 
     const rowsFor = () => {
@@ -873,7 +910,6 @@
     };
 
     const draw = () => {
-      document.querySelectorAll("#src button").forEach((b) => b.classList.toggle("on", b.dataset.v === ui.source));
       const rows = rowsFor().sort((x, y) => Date.parse(x.at) - Date.parse(y.at));
       $("#an-sub").textContent = ui.source === "measured"
         ? "Each post is measured once, 3 days after it goes out. This is what the bot learns from."
@@ -903,7 +939,7 @@
         </div>
         <div class="card"><div class="card-head"><h2 id="tl-title"></h2><span class="muted small">one bar per post, oldest on the left</span></div><div id="timeline"></div></div>
         <div class="card"><div class="card-head"><h2>Every post</h2></div><div class="table-wrap" id="all-table"></div></div>
-        <p class="muted small">Score = ${Object.entries(Object.keys(weights).length ? weights : { reach: 1, shares: 5, saved: 3, comments: 2, likes: 1 }).map(([k, v]) => `${v}× ${k}`).join(" + ")} (the same formula the bot uses to learn).</p>`;
+        <p class="muted small" style="margin-top:12px">Score = ${Object.entries(Object.keys(weights).length ? weights : { reach: 1, shares: 5, saved: 3, comments: 2, likes: 1 }).map(([k, v]) => `${v}× ${k}`).join(" + ")} (the same formula the bot uses to learn).</p>`;
       $("#dim").value = ui.dim;
       $("#dim").onchange = () => { ui.dim = $("#dim").value; drawGroups(rows); };
       document.querySelectorAll("#met button").forEach((b) => { b.onclick = () => { ui.metric = b.dataset.v; drawGroups(rows); drawTimeline(rows); }; });
@@ -935,7 +971,7 @@
       $("#by").innerHTML = `<div class="bars">${g.map((x) => `<div class="bar-row">
           <span class="lbl" title="${esc(x.k)}">${esc(cap(x.k))}</span>
           <div class="bar-track"><div class="bar-fill" style="width:${(x.avg / max) * 100}%"></div>
-            <span class="bar-hit" data-tip="<b>${esc(cap(x.k))}</b><br>${num1(x.avg)} avg ${esc(mLabel.toLowerCase())}<br>${x.n} post${x.n > 1 ? "s" : ""}"></span></div>
+            <span class="bar-hit" data-tip="${esc(`<b>${esc(cap(x.k))}</b><br>${num1(x.avg)} avg ${esc(mLabel.toLowerCase())}<br>${x.n} post${x.n > 1 ? "s" : ""}`)}"></span></div>
           <span class="val">${ui.metric === "reach" || ui.metric === "score" ? num(x.avg) : num1(x.avg)} <span class="n">· ${x.n}</span></span></div>`).join("")}</div>
           ${g.some((x) => x.n < 3) ? '<p class="muted small" style="margin:10px 0 0">Groups with only 1 or 2 posts can swing a lot; give them time.</p>' : ""}`;
       $("#by-table").innerHTML = `<table><thead><tr><th>${esc(dLabel)}</th><th class="num">Posts</th><th class="num">Avg reach</th><th class="num">Avg saves</th><th class="num">Avg shares</th><th class="num">Avg score</th></tr></thead><tbody>
@@ -945,7 +981,8 @@
     const drawTimeline = (rows) => {
       const mLabel = METRICS.find((x) => x[0] === ui.metric)[1];
       $("#tl-title").textContent = `${mLabel} per post`;
-      const W = 900, H = 220, L = 44, B = 24, T = 8;
+      // Drawn at the box's real width, so the labels stay readable on a phone.
+      const W = Math.max(300, Math.round($("#timeline").clientWidth || 900)), H = W < 600 ? 190 : 220, L = 44, B = 24, T = 8;
       const vals = rows.map((r) => Number(r.m[ui.metric]) || 0);
       const niceMax = (() => { const m = Math.max(...vals, 1); const p = Math.pow(10, Math.floor(Math.log10(m))); return Math.ceil(m / p) * p; })();
       const n = rows.length;
@@ -963,25 +1000,12 @@
         const t = `<b>${esc(r.topic || "")}</b><br>${esc(fmtDate(r.at, false))} · ${esc(r.slot || "")} · ${esc(r.format)}<br>${num(v)} ${esc(mLabel.toLowerCase())}`;
         return `<rect class="col-hit" x="${L + i * slot}" y="${T}" width="${slot}" height="${H - T - B}" data-tip="${esc(t)}"></rect><path class="col" d="${path}"></path>`;
       }).join("");
-      const labels = rows.map((r, i) => (n <= 12 || i % Math.ceil(n / 8) === 0) ? `<text class="axis-text" x="${L + i * slot + slot / 2}" y="${H - 6}" text-anchor="middle">${esc(fmtDate(r.at, false))}</text>` : "").join("");
+      const labels = rows.map((r, i) => (i % Math.max(1, Math.ceil(n / Math.max(2, Math.floor((W - L) / 70)))) === 0) ? `<text class="axis-text" x="${L + i * slot + slot / 2}" y="${H - 6}" text-anchor="middle">${esc(fmtDate(r.at, false))}</text>` : "").join("");
       $("#timeline").innerHTML = `<svg class="chart-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(mLabel)} per post">
         ${ticks.map((v) => `<line class="grid-line" x1="${L}" x2="${W}" y1="${y(v)}" y2="${y(v)}"></line><text class="axis-text" x="${L - 6}" y="${y(v) + 4}" text-anchor="end">${num(v)}</text>`).join("")}
         ${bars}${labels}</svg>`;
     };
 
-    document.querySelectorAll("#src button").forEach((b) => {
-      b.onclick = async () => {
-        ui.source = b.dataset.v;
-        if (ui.source === "live" && !ui.live) {
-          $("#an-body").innerHTML = '<div class="empty"><span class="spinner"></span> Asking Instagram…</div>';
-          try { ui.live = await cached("/api/live", 300); } catch (e) { $("#an-body").innerHTML = `<div class="callout bad">${esc(e.message)}</div>`; return; }
-        }
-        draw();
-      };
-    });
-    if (ui.source === "live") {
-      try { ui.live = await cached("/api/live", 300); } catch (e) { ui.live = { posts: {}, errors: [e.message] }; }
-    }
     draw();
   };
 
@@ -1204,13 +1228,14 @@
         const det = e.details || {};
         if (e.action === "started a post") return `Started a post · slot ${esc(det.slot)}, format ${esc(det.format)}${det.force ? ", post anyway" : ""}`;
         if (e.action === "published the draft") return `Published the draft “${esc(det.topic)}”${det.force ? " (post anyway)" : ""}`;
+        if (e.action === "ran the health check") return "Ran the health check";
         if (e.action === "marked an alert fixed") return `Marked alert fixed · ${esc(det.title || "")}`;
         if (e.action === "sign-in refused") return `<span class="error">Sign-in refused</span> · ${esc(det.reason || "")}`;
         return esc(cap(e.action));
       };
       $("#audit").innerHTML = rows.length ? `<div class="table-wrap"><table><thead><tr><th>When (${tzLabel()})</th><th>Who</th><th>What</th><th></th></tr></thead><tbody>
         ${rows.map((e) => `<tr><td style="white-space:nowrap">${esc(fmtDate(e.at))}</td><td>${esc(e.name || e.who)}<div class="muted small">${esc(e.who)}${e.role ? " · " + esc(e.role) : ""}</div></td><td>${label(e)}</td>
-          <td>${e.details?.run ? `<a class="small" href="#/runs?watch=${e.action === "published the draft" ? "publish" : "calendar"}&id=${esc(e.details.run)}">run</a>` : ""}</td></tr>`).join("")}</tbody></table></div>` : '<p class="empty">Nothing yet.</p>';
+          <td>${e.details?.run ? `<a class="small" href="#/runs?watch=${e.action === "published the draft" ? "publish" : e.action === "ran the health check" ? "health" : "calendar"}&id=${esc(e.details.run)}">run</a>` : ""}</td></tr>`).join("")}</tbody></table></div>` : '<p class="empty">Nothing yet.</p>';
       $("#more").innerHTML = d.cursor ? '<button class="btn btn-ghost btn-sm">Load more</button>' : "";
       if (d.cursor) $("#more button").onclick = () => load(d.cursor);
     };
