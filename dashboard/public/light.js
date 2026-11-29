@@ -26,7 +26,7 @@
   function size() {
     const r = canvas.getBoundingClientRect();
     W = r.width; H = r.height;
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    dpr = W > window.innerWidth ? 1 : Math.min(window.devicePixelRatio || 1, 2);   // phones: the canvas is wider than the screen, so keep it light
     canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
     srcY = window.innerWidth <= 900 ? 0.40 : 0.50;
     const n = window.innerWidth <= 900 ? 30 : 70;
