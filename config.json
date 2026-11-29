@@ -29,7 +29,7 @@
   "trends": {
     "share": 0.25,
     "max_age_days": 3,
-    "competitors": ["finshots", "economictimes", "moneycontrolcom", "labourlawadvisor", "zerodhaonline"]
+    "competitors": ["groww_official", "economictimes", "moneycontrolcom", "labourlawadvisor", "zerodhaonline"]
   },
   "general_trends": {
     "share": 0.25,
