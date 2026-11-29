@@ -359,6 +359,7 @@
   })();
   const morePages = ["analytics", "runs", "alerts", "reports", "audit"];
 
+  let lastRoute = "";
   function route() {
     clearTimers();
     hideTip();
@@ -372,6 +373,9 @@
       if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
     });
     moreBtn.classList.toggle("active", morePages.includes(current));
+    // Cards fade in when you open a page, not on the 30-second refresh of the same page.
+    page.classList.toggle("enter", current !== lastRoute);
+    lastRoute = current;
     page.innerHTML = `<div class="empty"><span class="spinner"></span> Loading…</div>`;
     Promise.resolve(fn()).catch((e) => {
       page.innerHTML = `<div class="callout bad"><strong>Could not load this page</strong>${esc(e.message)}</div>`;
@@ -588,9 +592,9 @@
             <button data-v="auto" role="radio" aria-checked="${o.autoPublish}" class="${o.autoPublish ? "on" : ""}" ${isAdmin() ? "" : "disabled"}>Auto-publish</button>
             <button data-v="manual" role="radio" aria-checked="${!o.autoPublish}" class="${o.autoPublish ? "" : "on"}" ${isAdmin() ? "" : "disabled"}>Manual approval</button></div></div>
           <div class="sub" style="margin-top:6px">${o.autoPublish ? "Posts go to Instagram by themselves" : "Each post waits here for a preview and Publish"}${isAdmin() ? "" : " · admins can change this"}</div></div>
-        <div class="tile"><div class="label">Posted today</div><div class="value">${t.posts.length} <span class="muted" style="font-size:1rem">of ${s.max_per_day || 3}</span></div><div class="sub">${esc(dayLabel(t.day))}</div></div>
-        <div class="tile"><div class="label">Last post</div><div class="value" style="font-size:1.05rem;margin-top:6px">${lastPost ? esc(ago(lastPost.at)) : "–"}</div><div class="sub">${lastPost ? esc(lastPost.topic) : ""}</div></div>
-        <div class="tile"><div class="label">Bot right now</div><div class="value" style="font-size:1.05rem;margin-top:6px">${busy ? `<span class="badge info"><span class="dot pulse"></span>${esc(runLabel(busy).wf)}</span>` : '<span class="badge">Idle</span>'}</div><div class="sub">${busy ? "started " + esc(ago(busy.created_at)) : "checks every 30 min in each window"}</div></div>
+        <div class="tile"><div class="label">Posted today</div><div class="value key">${t.posts.length} <span class="of">of ${s.max_per_day || 3}</span></div><div class="sub">${esc(dayLabel(t.day))}</div></div>
+        <div class="tile"><div class="label">Last post</div><div class="value">${lastPost ? esc(ago(lastPost.at)) : "–"}</div><div class="sub">${lastPost ? esc(lastPost.topic) : ""}</div></div>
+        <div class="tile"><div class="label">Bot right now</div><div class="value value-badge">${busy ? `<span class="badge info"><span class="dot pulse"></span>${esc(runLabel(busy).wf)}</span>` : '<span class="badge">Idle</span>'}</div><div class="sub">${busy ? "started " + esc(ago(busy.created_at)) : "checks every 30 min in each window"}</div></div>
         <div class="tile" id="followers-tile" ${o.liveEnabled ? "" : "hidden"}><div class="label">Followers</div><div class="value" id="followers">–</div><div class="sub">live from Instagram</div></div>
       </div>
       ${draft ? `<div class="card" id="draft"><div class="card-head"><h2>Waiting to publish</h2><span class="badge warn">Draft</span></div>
@@ -1425,7 +1429,7 @@
           <div class="tile"><div class="label">Total reach</div><div class="value">${num(sum("reach"))}</div><div class="sub">avg ${num(sum("reach") / rows.length)} a post</div></div>
           <div class="tile"><div class="label">Saves</div><div class="value">${num(sum("saved"))}</div><div class="sub">avg ${num1(sum("saved") / rows.length)} a post</div></div>
           <div class="tile"><div class="label">Shares</div><div class="value">${num(sum("shares"))}</div><div class="sub">avg ${num1(sum("shares") / rows.length)} a post</div></div>
-          <div class="tile"><div class="label">Best post</div><div class="value" style="font-size:1rem;margin-top:6px">${esc(best.topic || "")}</div><div class="sub">score ${num(best.m.score)}</div></div>
+          <div class="tile"><div class="label">Best post</div><div class="value value-text">${esc(best.topic || "")}</div><div class="sub">score ${num(best.m.score)}</div></div>
         </div>
         <div class="card"><div class="card-head"><h2 id="by-title"></h2>
           <div class="row"><select id="dim" aria-label="Group by">${DIMS.map(([k, l]) => `<option value="${k}">${l}</option>`).join("")}</select>
