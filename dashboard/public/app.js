@@ -196,6 +196,7 @@
     clearTimers();
     closeModal();
     document.body.classList.remove("app", "menu-open");
+    setMore(false);
     document.body.classList.add("landing");
     document.documentElement.classList.add("landing-lock");
     page.innerHTML = "";
@@ -285,7 +286,12 @@
       <span class="name" title="${esc(me.email || me.github)}">${esc(me.name || me.email)}</span></div>
       <span class="badge ${me.role === "admin" ? "brand" : ""}">${esc(cap(me.role))}</span>
       <button class="btn btn-ghost btn-sm" id="logout">Sign out</button>`;
-    $("#logout").onclick = async () => {
+    // The phone "More" sheet shows who is signed in and holds Sign out too.
+    $("#more-me").innerHTML = `${me.picture ? `<img src="${esc(me.picture)}" alt="" referrerpolicy="no-referrer">` : `<span class="more-avatar">${esc((me.name || me.email || "?").trim().charAt(0).toUpperCase())}</span>`}
+      <span class="more-who"><b>${esc(me.name || me.email || me.github)}</b><small>${esc(cap(me.role))}${me.email && me.name ? ` · ${esc(me.email)}` : ""}</small></span>
+      <button class="btn btn-ghost btn-sm" id="logout-more">Sign out</button>`;
+    const logout = async () => {
+      setMore(false);
       await api("/api/auth/logout", { method: "POST", body: {} }).catch(() => {});
       if (window.google?.accounts?.id) google.accounts.id.disableAutoSelect();
       state.me = null;
@@ -293,6 +299,8 @@
       history.replaceState(null, "", "#top");
       showLanding();
     };
+    $("#logout").onclick = logout;
+    $("#logout-more").onclick = logout;
     route();
   }
 
@@ -310,12 +318,60 @@
     if (location.hash === "#/") route(); else location.hash = "#/";
   });
 
+  // ---------------------------------------------------------------- phone navigation
+  // A tab bar at the bottom of the screen for the main pages, and a "More" sheet for the rest.
+  const moreSheet = $("#more-sheet");
+  const moreBtn = $("#tab-more");
+  function setMore(open) {
+    if (!moreSheet) return;
+    if (open === !moreSheet.hidden) return;
+    moreBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    document.body.classList.toggle("more-open", open);
+    if (open) {
+      moreSheet.hidden = false;
+      requestAnimationFrame(() => moreSheet.classList.add("open"));
+      setTimeout(() => moreSheet.querySelector(".more-links a")?.focus({ preventScroll: true }), 50);
+    } else {
+      moreSheet.classList.remove("open");
+      moreSheet.querySelector(".more-box").style.transform = "";
+      setTimeout(() => { if (!moreSheet.classList.contains("open")) moreSheet.hidden = true; }, 260);
+    }
+  }
+  moreBtn.addEventListener("click", () => setMore(moreSheet.hidden));
+  moreSheet.addEventListener("click", (e) => { if (e.target === moreSheet || e.target.closest(".more-links a")) setMore(false); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !moreSheet.hidden) setMore(false); });
+  window.matchMedia("(min-width: 901px)").addEventListener?.("change", (m) => { if (m.matches) setMore(false); });
+  // Drag the sheet down to close it.
+  (() => {
+    const box = moreSheet.querySelector(".more-box");
+    let y0 = null, dy = 0;
+    box.addEventListener("touchstart", (e) => { y0 = e.touches[0].clientY; dy = 0; box.style.transition = "none"; }, { passive: true });
+    box.addEventListener("touchmove", (e) => {
+      if (y0 == null) return;
+      dy = Math.max(0, e.touches[0].clientY - y0);
+      box.style.transform = `translateY(${dy}px)`;
+    }, { passive: true });
+    box.addEventListener("touchend", () => {
+      box.style.transition = "";
+      if (dy > 80) setMore(false); else box.style.transform = "";
+      y0 = null;
+    });
+  })();
+  const morePages = ["analytics", "runs", "alerts", "reports", "audit"];
+
   function route() {
     clearTimers();
     hideTip();
+    setMore(false);
     const name = (location.hash.replace(/^#\/?/, "").split(/[/?]/)[0]) || "overview";
     const fn = pages[name] || pages.overview;
-    document.querySelectorAll(".sidebar a").forEach((a) => a.classList.toggle("active", a.dataset.page === (pages[name] ? name : "overview")));
+    const current = pages[name] ? name : "overview";
+    document.querySelectorAll(".sidebar a, .tabbar a, .more-links a").forEach((a) => {
+      const on = a.dataset.page === current;
+      a.classList.toggle("active", on);
+      if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+    });
+    moreBtn.classList.toggle("active", morePages.includes(current));
     page.innerHTML = `<div class="empty"><span class="spinner"></span> Loading…</div>`;
     Promise.resolve(fn()).catch((e) => {
       page.innerHTML = `<div class="callout bad"><strong>Could not load this page</strong>${esc(e.message)}</div>`;
@@ -328,10 +384,14 @@
   // The red number next to "Alerts" in the menu: open bot alerts (GitHub issues labelled bot-alert).
   function updateAlertCount() {
     cached("/api/alerts", 60).then((a) => {
-      const el = $("#alert-count");
-      if (!el) return;
-      el.textContent = a.open.length;
-      el.hidden = !a.open.length;
+      ["#alert-count", "#alert-count-more"].forEach((sel) => {
+        const el = $(sel);
+        if (!el) return;
+        el.textContent = a.open.length;
+        el.hidden = !a.open.length;
+      });
+      const dot = $("#more-dot");
+      if (dot) dot.hidden = !a.open.length;
     }).catch(() => {});
   }
 
