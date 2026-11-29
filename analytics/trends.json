@@ -1,183 +1,106 @@
 {
   "hashtag_ids": {},
-  "updated": "2026-11-28T16:13:22+00:00",
-  "candidates": 167,
+  "updated": "2026-11-29T03:13:32+00:00",
+  "candidates": 189,
   "picks": [
     {
-      "id": "robotic-surgery-how-much-will-your-health-insurance-policy-a",
+      "id": "bank-of-india-raises-mclr-on-overnight-one-month-loans-revis",
       "kind": "news",
-      "headline": "Robotic surgery: How much will your health insurance policy actually pay? - Business Standard",
-      "source": "Business Standard",
-      "link": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxOYXItcXhVUXVmSHJXZ21IQUZVS0JLM0hJbnFoX0lXdlgyczNacDVLVE1IN3JzOU5mSU1Zb2FmTGkwTUpjV0tQU1FLZm9qNVFCZ2JTZDlDOGM4a0xvOENmNUFaLTFoSHRtZXotRFpndkRsMVNZX0o4TnN1eTVkbGJfWUZZcF9OR1hJMDRiN3B2bGNldnNRaTc4eTVFSkFpbXlFcGRwTVdFbGtNdHoyOHlrNzV5OVdDeHVUNnE4dUIwOUQ2WFctcUZSOXhPem5YWnRrVGk3WWhCZ2dwS2NseUJ1RjFEUDU2OXBGMXfSAeoBQVVfeXFMTmFyLXF4VVF1ZkhyV2dtSEFGVUtCSzNISW5xaF9JV3ZYMnMzWnA1S1RNSDdyczlOZklNWW9hZkxpME1KY1dLUFNRS2ZvajVRQmdiU2Q5QzhjOGtMbzhDZjVBWi0xaEh0bWV6LURaZ3ZEbDFTWV9KOE5zdXk1ZGxiX1lGWXBfTkdYSTA0YjdwdmxjZXZzUWk3OHk1RUpBaW15RXBkcE1XRWxrTXR6Mjh5azc1eTlXQ3h1VDZxOHVCMDlENlhXLXFGUjl4T3puWFp0a1RpN1loQmdncEtjbHlCdUYxRFA1NjlwRjF3?oc=5",
-      "published": "2026-11-26T17:19:48+00:00",
-      "topic_area": "insurance basics",
-      "angle": "Why it is essential to check your health insurance policy for sub-limits and modern treatment caps before an emergency arises.",
-      "facts": [
-        "Robotic surgery coverage raises questions regarding how much health insurance policies will actually pay."
-      ],
-      "avoid": "Do not recommend or criticize any specific health insurance company or product.",
-      "relevance": 4,
-      "evergreen_ok": true,
-      "format": "lesson"
-    },
-    {
-      "id": "report-shows-personal-borrowing-for-business-grows-faster-th",
-      "kind": "news",
-      "headline": "Report shows personal borrowing for business grows faster than enterprise loan - CNBC TV18",
+      "headline": "Bank of India raises MCLR on overnight, one-month loans; revised rates effective December 1 - CNBC TV18",
       "source": "CNBC TV18",
-      "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOWUdPRzBDLUdhSGpIRjJUNGVCb21ReEFLWnNqenhCM2lrVmVEUUVSb1Fkakd1Zm1fMXVrcXlXUXdMTDlyRVFvWF9ONkFQQU15aVYwOThHdEN1OVRkLUswdXFmX2d4dUk0REI1MTIxNjN4ZVJ3dko5TS1ISkFMQWp4Z0h1SjBJci1GZGR3Z3IzbGFNQS1tMDhBanpkVVZRTHRJZ0hXTGQ1UkxtUGZXeUFGNVl0M054LTNXay1vMm1mdWJfUExqQWlVOGhyZkg1d9IB0wFBVV95cUxNdlkyeHhaeElJWXlIanFfanNKMUZIY1RLSDRjOVhjMmhoUlowTlg2V2NGNEZKZVoxbm1ZNEEyNHFXU19zRTN5dHprTE5WRjMwN051cmNjN245M3pPcmF5bjRCQ0JWZFZuNVl0blppVjRZSU96WHB6QldubmhvcFhWMnFBVGcwSDF0OVBNZTVjX2YyYmh1V0J1TmZqNk1VbGFNeW1EeUVGeWg0RjhCbl9zZ0NIeGdTTllrTnZTQjl3bjgtQU93dUVHNEtOM2J3bjhMWXlZ?oc=5",
-      "published": "2026-11-27T09:57:37+00:00",
+      "link": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxOcXZlaGZFMWd2WFlsMi03Q1dzM1hjNWxSSHJvRHhNMTdjc2k3RU1fcWlmOXZISVdjbXNmazRXQm1neGwwczloRGRuWG55VzFCYXFnR3ZNZ0ZrbktlUHIzWkhyVzUyUXNlVVBrbFR0dy1HSWpQNUpmSFlRNlpvaFppeDZ1ZHYtXzA1NExoQlpRLUpXQVhySTZZNVlrYmo3X3kyWjJqWG5aR29aM1cyTjJOeUd5RHNHQUZ2ZFplY2NhdmJGNzN5X0ljb1hDeXF6dm11NXZxb1BHWUJQNWZR0gHiAUFVX3lxTFAwT1otZVpiZ0NsSnE2WW1MT3ViWXdVX3N4ZXlRM1FpMEZ6QlpjaERnVlI3dkgtNjFtN0dNY3NGYVZGNW5hYzJjY0FvZTVjM09mZl9RQ2ZpQzJUWnQ2MlhHN3RGQ084QUtpQ0NiLWFmd3g5cTBJSlYxQ285ZXVtLVZRTzNQbWFpMGljVkstX2dMdGZRN0RHS2ZIWldZZmpndFZEcDRNOVRDZFpWVVRLU0NtS3VBTm5hbkZZTXZad1Q1ZGJjaENoOTlubWRMZktQTkM4bVlBZzRIVEVyR3BUMVdFUkE?oc=5",
+      "published": "2026-11-27T15:24:19+00:00",
       "topic_area": "debt",
-      "angle": "Why taking on personal debt for business or professional expenses requires careful risk separation and clear repayment plans.",
+      "angle": "When interest rates on loans change, it is a good time to review your existing debt and see how it impacts your monthly budget.",
       "facts": [
-        "A report shows personal borrowing for business grows faster than enterprise loans."
+        "Bank of India raises MCLR on loans",
+        "Revised rates affect borrowing costs"
       ],
-      "avoid": "Do not judge business owners, recommend specific loan products, or give individual borrowing advice.",
+      "avoid": "Do not imply that this is a reason to panic or recommend switching banks/loans.",
+      "relevance": 4,
+      "evergreen_ok": true,
+      "format": "lesson"
+    },
+    {
+      "id": "india-s-micro-entrepreneurs-borrow-29-6-lakh-crore-personal",
+      "kind": "news",
+      "headline": "India's micro entrepreneurs borrow ₹29.6 lakh crore; personal business loans grow faster: Report - Livemint",
+      "source": "Livemint",
+      "link": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxPam9WNzBIWDRTNjEwcEpwbkM2UnMtR3JTVTZWNTFMdVRnY3JDTDdFSWpneENOdGRUU1puZDkyc290UTdKaXpNN3ROanlZdkdsMWxCMVc2QUMtcUZxQjdxU0s3eWtCNUFqQ2xVZVd6OHBnRmtDUDczNDFUY0xyYkZFNmJtbTd5c1JVXzdOZUtMZDBOY25kU2wtUVhWRHhWanR6X0NkOGM0eEtvM3J1UzZjbThKWV9oSmpsbmlGOXJTeGVqVjRDUHIydU5zV0V4RldUVnVBb3doRU40NVlEMzNvdFdLakNZa2RZc3IwRUcydnBOd9IB9wFBVV95cUxNYi1jM0lMWVp1bVBxOGc0RGd4Mzg2cEpBS2FwdnNLQThVSmhLclVNU1hGd0Joby1JbWpLSUtLQ0tDbl9tTTlrWUcxUlM1dGFobGhlUV9rZzU3S1JkdTFmVGlRSXY4T285Wnd3TGg2eVhOLXFYZGFnS1pUTlFZbHNpQlFfNDlEWXc0eC1ka09iT3lSRDZ5c3gzbHVBQXFUX0xTeE5fZTZVd0JYNUhrR3M4eHp0eTkzY3FJRk9lYjluN0dsYkdaV2pxYUNRSllmRU9xa0ZkbzVPVkkzWWpGcW10SWI3NHV1OU1kaVZYbGZpakRoM3lFT0xB?oc=5",
+      "published": "2026-11-27T17:41:28+00:00",
+      "topic_area": "money habits and mindset",
+      "angle": "Mixing personal and business finances can make it harder to track your progress; try keeping separate accounts for better clarity.",
+      "facts": [
+        "Personal business loans are growing faster than enterprise loans",
+        "Micro entrepreneurs are increasingly using personal borrowing"
+      ],
+      "avoid": "Do not give specific advice on whether to take a loan or judge business owners' choices.",
       "relevance": 3,
       "evergreen_ok": true,
       "format": "lesson"
     }
   ],
-  "general_candidates": 124,
-  "general_picks": [
-    {
-      "id": "gt-kevin-pietersen-turns-phulerawasi-ahead-of-panchayat-seas",
-      "kind": "general",
-      "format": "general trends",
-      "headline": "Fictional village life series",
-      "story": "Kevin Pietersen turns Phulerawasi ahead of 'Panchayat Season 5’ premiere, former England cricketer sips - The Times of India",
-      "source": "The Times of India",
-      "link": "https://news.google.com/rss/articles/CBMiygJBVV95cUxQUHhUc3otVXhMdExYUUZvMHhhdjR5TGp0YS05NGF2a25TZ2FlaVh5Z3gyczZyellWQ0tOSUJ5TTQzemlUd00yZmJ0a2U2T3dqVGVMVkNpQTRtMlpJZF80c05faFNKbElCYWtISklDbWJoNk9kU0VQYTd4d2VsRHNvbHREaWFmRjlGemJHNzNMUUdoSXM0ajZ4T0JMNW9ZOENoUkh0dFBNXzZnUVJSSzJCcEdoczdzNkhmdE84cERMQ2JOVlJyZjF5dDJ3NTNvY050RjR6VjVQekZxT2pBdUV2MFQ3VGp5Tk9VM2lNMFR0UzN4TWZtdl9qc25UcThRQnZqRERrdlNYYlE5azdCVndfTk9JU2cxRUhUSmtzcFNucGtuNmxQTmZNel9oTEtDOXN3aml0UUdOTEhLZTJlNlRRUkt0T20tWk9GYlHSAc8CQVVfeXFMUFMzcUFjdGpHYzVWLXFqMEZvMll4UnNfQWhaYkNGLVA2MWRUV0ZQQW9Kb1hCRVN2Q3ZaTUpoT3V2S1c3WWx5bWxBRkVQNDlYcjZfUUplUGN2T0NudjdObVNjZ1k1MjFPUlViOTdSS1VuNzVBcnB3eGpnSnZFTWs0WWZybUkwMHBfX1Y0dlcyM01RQUxRcTJXaFhIWVY1RVZ2Mnp5ODlxbUhqREtTRWpCNXpfN2FOYURWWndOdFRrWkNkb1VFX1NUaWRHOTNucER2SjNSelVyMC1vR3diTDJlWjE2dFZELXVjT2l2QTF5bFNjbVloRHNRNTFLU0pPQUJnaWlKcUdqeDMxcFBlaFFYMG9TNm8wVnRBVGZGb1lqVnluYzdyVDZYR0plMjlfX3Aya1FmYmRORUlMUW54MGNTbkJvbDNKd29wTkttRWdWZEU?oc=5",
-      "published": "2026-11-28T11:01:00+00:00",
-      "traffic": "",
-      "topic_area": "budgeting",
-      "why_popular": "The upcoming season of the popular village-based web series 'Panchayat' has created a buzz with promotional content.",
-      "bridge": "Even in a simple village, managing the daily 'kharcha' requires clear tracking, just like the characters navigating their local budget.",
-      "hook": "Budgeting secrets from a Phulera resident.",
-      "meme_format": "POV: ...",
-      "facts": [
-        "Panchayat is a series centered around life in a village.",
-        "Promotional content features public figures participating in the show's theme."
-      ],
-      "avoid": "Do not mention or link to any specific streaming platforms or subscription services.",
-      "relevance": 5,
-      "fun": 4
-    },
-    {
-      "id": "gt-ahmedabad-marathon-2026-know-route-map-schedule-and-where",
-      "kind": "general",
-      "format": "general trends",
-      "headline": "Ahmedabad Marathon",
-      "story": "Ahmedabad Marathon 2026: Know route map, schedule and where to watch live - Olympics",
-      "source": "Olympics",
-      "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxONzdXaHRfTEt2d1RDTk4yMVVEd193ckh2cUlSYmlvODNQNmMtRDlvVzUyU2U5U0R0dXUybDQ2QnVLY1hRVFR1RFlYTWJudjV1aWRIcFprVzJWYzhLdlFyZi1qaV9wU3prVGFMUXh3T3JSTzNLaVNhMzVfV01kaUJEeENVbTNjWVVzZXRDWWtyZFd4YnI1eWJmX1BSTHZOdUk?oc=5",
-      "published": "2026-11-27T10:38:00+00:00",
-      "traffic": "",
-      "topic_area": "financial goals and planning",
-      "why_popular": "More than 32,000 runners are participating in the 10th Adani Ahmedabad Marathon.",
-      "bridge": "Just like a marathon, building financial health is about pacing yourself for the long run, not just one quick sprint.",
-      "hook": "Financial health is a marathon, not a sprint.",
-      "meme_format": "Expectation vs reality",
-      "facts": [
-        "The event features more than 32,000 registered participants.",
-        "It is the 10th edition of the Adani Ahmedabad Marathon."
-      ],
-      "avoid": "Do not imply that financial goals require extreme endurance or that you need to be an athlete to be financially healthy.",
-      "relevance": 4,
-      "fun": 4
-    },
-    {
-      "id": "gt-location-dubai-united-arab-emir-instagram",
-      "kind": "general",
-      "format": "general trends",
-      "headline": "Sari-clad runner",
-      "story": "पारंपरिक भारतीय साडी नेसून एका भारतीय महिलेने दुबईच्या रस्त्यांवर धाव घेतली. भारतीय संस्कृती, परंपरा आणि फिटनेसचा अनोखा संगम यानिमित्ताने पाहायला मिळाला. Location : Dubai, United Arab Emir - Instagram",
-      "source": "Instagram",
-      "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE94eV9XQ3lwR2J5dmUycG5zUGlkUkpxQnhweFRTVnUxNDdDQzN0N2VYZndaNUxtalAzM2JVWE1aTlJRZFQtS0hfQzNDdHNvdkxjODVmU1JB?oc=5",
-      "published": "2026-11-26T06:47:37+00:00",
-      "traffic": "",
-      "topic_area": "money habits and mindset",
-      "why_popular": "A video of an Indian woman running on the streets of Dubai while wearing a traditional sari has gone viral.",
-      "bridge": "Just like running in a sari, managing money is about finding a way to balance your traditions and values with your practical daily steps.",
-      "hook": "Can you manage money while keeping your style?",
-      "meme_format": "Things that just make sense",
-      "facts": [
-        "A woman was filmed running on the streets of Dubai.",
-        "She was dressed in a traditional Indian sari."
-      ],
-      "avoid": "Do not comment on the woman's physical fitness or make gender-based generalizations.",
-      "relevance": 3,
-      "fun": 5
-    }
-  ],
+  "general_candidates": 82,
+  "general_picks": [],
   "patterns": {
     "hints": {
       "content_type": [
         "simple explainer",
-        "worked example with numbers",
-        "myth vs fact"
+        "checklist"
       ],
       "hook_style": [
         "bold clear statement",
-        "direct question",
-        "number or list"
+        "direct question"
       ],
       "topic_area": [
-        "money habits and mindset",
-        "financial goals and planning"
+        "financial goals and planning",
+        "money habits and mindset"
       ]
     },
     "counts": {
       "content_type": {
-        "simple explainer": 19,
-        "myth vs fact": 1,
-        "checklist": 1,
-        "worked example with numbers": 2,
-        "common mistakes to avoid": 1
+        "simple explainer": 23,
+        "checklist": 1
       },
       "hook_style": {
-        "bold clear statement": 16,
-        "relatable everyday situation": 1,
-        "myth-busting": 1,
-        "direct question": 3,
-        "number or list": 2,
-        "common mistake": 1
+        "bold clear statement": 23,
+        "direct question": 1
       },
       "topic_area": {
-        "money habits and mindset": 2,
-        "financial goals and planning": 1
+        "financial goals and planning": 1,
+        "money habits and mindset": 1
       }
     },
     "formats": {
       "reel": 21,
-      "single image/video": 13,
-      "carousel": 5
+      "single image/video": 14,
+      "carousel": 4
     },
     "best_hours_ist": [
+      11,
       13,
       16,
       17,
       18,
       19,
       20,
-      21,
-      23
+      21
     ],
     "notes": [
-      "promises insider shortcuts to generate immediate curiosity",
-      "news style headline stating the core event",
-      "uses direct quote to summarize political tension",
-      "summary of official statement and situational context",
-      "reports legal dispute status with high stakes narrative",
-      "summary of geopolitical action and leadership role",
-      "links common event to actionable financial behavior",
-      "highlights mission and value proposition directly"
+      "Using urgent language to promise helpful information or hacks.",
+      "Reporting on a current news event with descriptive imagery.",
+      "Using breaking news headline to capture immediate attention.",
+      "Linking to external news regarding institutional regulatory updates.",
+      "Descriptive narrative of a specific community event.",
+      "Suggesting a specific action linked to seasonal timing.",
+      "Focusing on the emotional impact of a news event.",
+      "Highlighting a mission-driven approach to educational initiatives."
     ],
     "examples": [
       {
         "account": "labourlawadvisor",
         "permalink": "https://www.instagram.com/reel/DfhgNATxcjG/",
-        "rel": 61.17,
+        "rel": 65.0,
         "format": "REELS",
         "first_line": "Don’t miss these IRCTC Hacks!",
         "content_type": "simple explainer",
@@ -185,51 +108,41 @@
         "topic_area": "other"
       },
       {
-        "account": "economictimes",
-        "permalink": "https://www.instagram.com/reel/DgQABLwSIql/",
-        "rel": 27.0,
+        "account": "moneycontrolcom",
+        "permalink": "https://www.instagram.com/reel/DgSQf6lgRDp/",
+        "rel": 10.91,
         "format": "REELS",
-        "first_line": "#SC orders #Deepam lighting on Nov 28 under #CRPF security; issues contempt notices to #TNOfficials",
-        "content_type": "simple explainer",
-        "hook_style": "bold clear statement",
-        "topic_area": "other"
-      },
-      {
-        "account": "economictimes",
-        "permalink": "https://www.instagram.com/reel/DgQOIHIyxvu/",
-        "rel": 6.5,
-        "format": "REELS",
-        "first_line": "'#SouthIndia share won't #shrink': #Naidu urges #Opposition to back 50% #LokSabha seat #hike | https://tinyl.co/5Pho",
+        "first_line": "#WATCH | Residents and devotees expressed gratitude to CRPF personnel outside the Thiruparankundram temple in Madurai af",
         "content_type": "simple explainer",
         "hook_style": "bold clear statement",
         "topic_area": "other"
       },
       {
         "account": "moneycontrolcom",
-        "permalink": "https://www.instagram.com/p/DgQNYUDhjfq/",
-        "rel": 6.46,
-        "format": "FEED",
-        "first_line": "Prime Minister Narendra Modi on Friday welcomed the Supreme Court's directive ordering the lighting of the Karthigai Dee",
-        "content_type": "simple explainer",
-        "hook_style": "bold clear statement",
-        "topic_area": "other"
-      },
-      {
-        "account": "economictimes",
-        "permalink": "https://www.instagram.com/p/DgP6e_sjb7e/",
-        "rel": 5.34,
-        "format": "FEED",
-        "first_line": "#LinkInBio | After 15 rounds of talks, the Sunjay Kapur inheritance dispute returns to the legal spotlight | The Supreme",
-        "content_type": "simple explainer",
-        "hook_style": "bold clear statement",
-        "topic_area": "other"
-      },
-      {
-        "account": "economictimes",
-        "permalink": "https://www.instagram.com/reel/DgP6sGHSW01/",
-        "rel": 4.47,
+        "permalink": "https://www.instagram.com/reel/DgSMmqzAN2r/",
+        "rel": 10.32,
         "format": "REELS",
-        "first_line": "#Jaishankar hosts 23 member states, calls for stronger #RegionalCooperation amid #geopolitical shifts 🔗 https://tinyl.co",
+        "first_line": "#BREAKING | Emotional scenes were witnessed at Thiruparankundram Hill in Madurai as devotees watched the ceremonial Kart",
+        "content_type": "simple explainer",
+        "hook_style": "bold clear statement",
+        "topic_area": "other"
+      },
+      {
+        "account": "economictimes",
+        "permalink": "https://www.instagram.com/p/DgSmul4miNk/",
+        "rel": 5.03,
+        "format": "FEED",
+        "first_line": "#LinkInBio | RBI issues guide to help banks freeze mule accounts | RBI published revised directions for banks coming acr",
+        "content_type": "simple explainer",
+        "hook_style": "bold clear statement",
+        "topic_area": "other"
+      },
+      {
+        "account": "moneycontrolcom",
+        "permalink": "https://www.instagram.com/reel/DgRhX4_k-BZ/",
+        "rel": 4.52,
+        "format": "REELS",
+        "first_line": "Villagers in Madurai's Thiruparankundram showered flower petals on CRPF personnel deployed at the hill, welcoming the Ce",
         "content_type": "simple explainer",
         "hook_style": "bold clear statement",
         "topic_area": "other"
@@ -241,13 +154,23 @@
         "format": "FEED",
         "first_line": "This festive season, gift stocks, ETFs, or mutual funds to your loved ones.😀",
         "content_type": "simple explainer",
-        "hook_style": "relatable everyday situation",
-        "topic_area": "money habits and mindset"
+        "hook_style": "bold clear statement",
+        "topic_area": "financial goals and planning"
+      },
+      {
+        "account": "moneycontrolcom",
+        "permalink": "https://www.instagram.com/reel/DgSL5Q8CD5w/",
+        "rel": 4.29,
+        "format": "REELS",
+        "first_line": "Devotees became emotional as the ceremonial Karthigai Deepam was lit atop the Deepathoon stone pillar at Thiruparankundr",
+        "content_type": "simple explainer",
+        "hook_style": "bold clear statement",
+        "topic_area": "other"
       },
       {
         "account": "zerodhaonline",
         "permalink": "https://www.instagram.com/p/Dft61niksaP/",
-        "rel": 4.05,
+        "rel": 4.06,
         "format": "FEED",
         "first_line": "Not just on Children’s Day but all year round, across India, we’re helping children learn about money, build financial a",
         "content_type": "simple explainer",
@@ -255,19 +178,19 @@
         "topic_area": "money habits and mindset"
       },
       {
-        "account": "labourlawadvisor",
-        "permalink": "https://www.instagram.com/reel/DfCtqfaoZ4_/",
-        "rel": 4.02,
-        "format": "REELS",
-        "first_line": "FSSAI vs Influencer ",
-        "content_type": "myth vs fact",
-        "hook_style": "myth-busting",
+        "account": "zerodhaonline",
+        "permalink": "https://www.instagram.com/p/DgPvTmOiN-x/",
+        "rel": 3.95,
+        "format": "FEED",
+        "first_line": "In the latest episode of The Back Office, we sit down with vishnus.jpg, one of the earliest members of Zerodha’s tech te",
+        "content_type": "simple explainer",
+        "hook_style": "bold clear statement",
         "topic_area": "other"
       },
       {
         "account": "labourlawadvisor",
         "permalink": "https://www.instagram.com/reel/DfzoDe8zu8h/",
-        "rel": 3.63,
+        "rel": 3.86,
         "format": "REELS",
         "first_line": "Telecom companies have new rules to follow. Do you know your rights as a customer?",
         "content_type": "checklist",
@@ -275,21 +198,21 @@
         "topic_area": "other"
       },
       {
-        "account": "economictimes",
-        "permalink": "https://www.instagram.com/reel/DgP9GSnSdMy/",
-        "rel": 3.56,
+        "account": "moneycontrolcom",
+        "permalink": "https://www.instagram.com/reel/DgRzn_QmcfP/",
+        "rel": 3.65,
         "format": "REELS",
-        "first_line": "₹3L tv, ₹13.62L chandelier, ₹5.47L sofa: #BJP opens #Kejriwal’s ‘#SheeshMahal’ to media",
-        "content_type": "worked example with numbers",
-        "hook_style": "number or list",
+        "first_line": "#WATCH | “Still hard to believe that this actually happened,” Elon Musk wrote on X, sharing footage related to SpaceX’s ",
+        "content_type": "simple explainer",
+        "hook_style": "bold clear statement",
         "topic_area": "other"
       },
       {
-        "account": "moneycontrolcom",
-        "permalink": "https://www.instagram.com/p/DgP69MaBUb7/",
-        "rel": 3.49,
+        "account": "zerodhaonline",
+        "permalink": "https://www.instagram.com/p/DfRt41uEr4D/",
+        "rel": 3.47,
         "format": "FEED",
-        "first_line": "Rohit Sharma is set to lead Mumbai Indians once again, with the franchise confirming him as captain for the 2027 IPL sea",
+        "first_line": "In the latest episode of The Back Office, we talk to Vinay about his journey, how Zerodha’s tech team works, its open-so",
         "content_type": "simple explainer",
         "hook_style": "bold clear statement",
         "topic_area": "other"
@@ -299,50 +222,56 @@
       {
         "account": "labourlawadvisor",
         "permalink": "https://www.instagram.com/reel/DfhgNATxcjG/",
-        "rel": 61.17
+        "rel": 65.0
       },
       {
-        "account": "economictimes",
-        "permalink": "https://www.instagram.com/reel/DgQABLwSIql/",
-        "rel": 27.0
+        "account": "moneycontrolcom",
+        "permalink": "https://www.instagram.com/reel/DgSQf6lgRDp/",
+        "rel": 10.91
       },
       {
-        "account": "economictimes",
-        "permalink": "https://www.instagram.com/reel/DgQOIHIyxvu/",
-        "rel": 6.5
+        "account": "moneycontrolcom",
+        "permalink": "https://www.instagram.com/reel/DgSMmqzAN2r/",
+        "rel": 10.32
       },
       {
-        "account": "economictimes",
-        "permalink": "https://www.instagram.com/reel/DgP6sGHSW01/",
-        "rel": 4.47
+        "account": "moneycontrolcom",
+        "permalink": "https://www.instagram.com/reel/DgRhX4_k-BZ/",
+        "rel": 4.52
       },
       {
-        "account": "labourlawadvisor",
-        "permalink": "https://www.instagram.com/reel/DfCtqfaoZ4_/",
-        "rel": 4.02
+        "account": "moneycontrolcom",
+        "permalink": "https://www.instagram.com/reel/DgSL5Q8CD5w/",
+        "rel": 4.29
       },
       {
         "account": "labourlawadvisor",
         "permalink": "https://www.instagram.com/reel/DfzoDe8zu8h/",
-        "rel": 3.63
-      },
-      {
-        "account": "economictimes",
-        "permalink": "https://www.instagram.com/reel/DgP9GSnSdMy/",
-        "rel": 3.56
+        "rel": 3.86
       },
       {
         "account": "moneycontrolcom",
-        "permalink": "https://www.instagram.com/reel/DgP6g_3jp19/",
-        "rel": 3.25
+        "permalink": "https://www.instagram.com/reel/DgRzn_QmcfP/",
+        "rel": 3.65
+      },
+      {
+        "account": "moneycontrolcom",
+        "permalink": "https://www.instagram.com/reel/DgSEc_kjbvs/",
+        "rel": 3.32
       }
     ],
     "measured": 39,
-    "updated": "2026-11-28T04:09:54+00:00",
+    "updated": "2026-11-29T03:13:32+00:00",
     "looked_at": 120
   },
   "errors": [
-    "Feed failed (https://www.sebi.gov.in/sebirss.xml): HTTPSConnectionPool(host='www.sebi.gov.in', port=443): Max retries exceeded with url: /sebirss.xml (Caused by NameResolutionError(\"HTTPSConnection(host='www.sebi.gov.in', port=443): Failed to resolve 'www.sebi.gov.in' ([Errno -3] Temporary failure in name resolution)\"))"
+    "Wikipedia most-read failed: 404 Client Error: Not Found for url: https://wikimedia.org/api/rest_v1/metrics/pageviews/top/en.wikipedia.org/all-access/2026/11/28",
+    "Competitor @finshots: Invalid user id",
+    "Hashtag #personalfinance: (#10) To use 'Instagram Public Content Access', your use of this endpoint must be reviewed and approved by Facebook. To submit this 'Instagram Public Content Access' feature for review please read our documentation on reviewable features: https://developers.facebook.com/docs/apps/review. (hashtag search needs the Instagram Public Content Access feature on the Meta app)",
+    "Hashtag #moneytips: (#10) To use 'Instagram Public Content Access', your use of this endpoint must be reviewed and approved by Facebook. To submit this 'Instagram Public Content Access' feature for review please read our documentation on reviewable features: https://developers.facebook.com/docs/apps/review. (hashtag search needs the Instagram Public Content Access feature on the Meta app)",
+    "Hashtag #financialliteracy: (#10) To use 'Instagram Public Content Access', your use of this endpoint must be reviewed and approved by Facebook. To submit this 'Instagram Public Content Access' feature for review please read our documentation on reviewable features: https://developers.facebook.com/docs/apps/review. (hashtag search needs the Instagram Public Content Access feature on the Meta app)",
+    "Hashtag #budgeting: (#10) To use 'Instagram Public Content Access', your use of this endpoint must be reviewed and approved by Facebook. To submit this 'Instagram Public Content Access' feature for review please read our documentation on reviewable features: https://developers.facebook.com/docs/apps/review. (hashtag search needs the Instagram Public Content Access feature on the Meta app)",
+    "Hashtag #savingmoney: (#10) To use 'Instagram Public Content Access', your use of this endpoint must be reviewed and approved by Facebook. To submit this 'Instagram Public Content Access' feature for review please read our documentation on reviewable features: https://developers.facebook.com/docs/apps/review. (hashtag search needs the Instagram Public Content Access feature on the Meta app)"
   ],
   "used": [
     "2-years-to-sell-a-home-inventory-pile-up-raises-warning-sign",
@@ -351,7 +280,8 @@
     "gt-bride-and-groom-make-spectacular-entry-at-venue-inside-gi",
     "gt-who-is-sujal-jaiswar-meet-the-creator-behind-instagram-s",
     "gt-youtube-s-official-gta-6-release-day-numbers-are-staggeri",
+    "how-much-salary-hike-do-you-need-to-beat-inflation-in-india",
     "rbi-issues-amendment-directions-on-suspected-money-mule-acco"
   ],
-  "patterns_tried": "2026-11-28T04:09:41+00:00"
+  "patterns_tried": "2026-11-29T03:13:14+00:00"
 }

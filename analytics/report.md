@@ -1,14 +1,14 @@
 # What works on Instagram
 
-Updated 2026-11-28 16:28 UTC. Each post is measured once, 3 days after it goes out. Score = 1x reach + 5x shares + 3x saved + 2x comments + 1x likes; "vs typical" compares it to the median of the last 30 measured posts.
+Updated 2026-11-29 03:08 UTC. Each post is measured once, 3 days after it goes out. Score = 1x reach + 5x shares + 3x saved + 2x comments + 1x likes; "vs typical" compares it to the median of the last 30 measured posts.
 
-Measured posts: **2** (the bot starts leaning on results at 5; until then it rotates through every option to collect data)
+Measured posts: **3** (the bot starts leaning on results at 5; until then it rotates through every option to collect data)
 
 ## Best performers
 
 | Post | Type | Hook | Topic area | Template | Reach | Saves | Shares | Likes | Comments | vs typical |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 2026-11-25 [The 50/30/20 rule is a simple way to organize your monthly income.](https://www.instagram.com/p/DgKjdxgl1eZ/) | quick rule of thumb | bold clear statement | budgeting | ? | 5 | 0 | 2 | 3 | 0 | 1.00x |
+| 2026-11-26 [Love the giant bubble entrance? Check budgets.](https://www.instagram.com/reel/DgL9ivFIkHU/) | general trends | direct question | financial goals and planning | reel | 14 | 0 | 1 | 5 | 0 | 1.33x |
 
 ## Worst performers
 
@@ -20,12 +20,26 @@ Measured posts: **2** (the bot starts leaning on results at 5; until then it rot
 
 | Option | Posts | Avg reach | vs typical |
 |---|---|---|---|
+| reel | 1 | 14 | 1.33x |
 | carousel | 2 | 5 | 1.00x |
+
+## Time slot
+
+| Option | Posts | Avg reach | vs typical |
+|---|---|---|---|
+| morning | 1 | 14 | 1.33x |
+
+## Posting time
+
+| Option | Posts | Avg reach | vs typical |
+|---|---|---|---|
+| 08:30 | 1 | 14 | 1.33x |
 
 ## Content type
 
 | Option | Posts | Avg reach | vs typical |
 |---|---|---|---|
+| general trends | 1 | 14 | 1.33x |
 | quick rule of thumb | 1 | 5 | 1.00x |
 | simple explainer | 1 | 5 | 1.00x |
 
@@ -33,12 +47,32 @@ Measured posts: **2** (the bot starts leaning on results at 5; until then it rot
 
 | Option | Posts | Avg reach | vs typical |
 |---|---|---|---|
+| direct question | 1 | 14 | 1.33x |
 | bold clear statement | 2 | 5 | 1.00x |
 
 ## Topic area
 
 | Option | Posts | Avg reach | vs typical |
 |---|---|---|---|
+| financial goals and planning | 1 | 14 | 1.33x |
 | budgeting | 1 | 5 | 1.00x |
 | credit | 1 | 5 | 1.00x |
+
+## Template
+
+| Option | Posts | Avg reach | vs typical |
+|---|---|---|---|
+| reel | 1 | 14 | 1.33x |
+
+## Angle
+
+| Option | Posts | Avg reach | vs typical |
+|---|---|---|---|
+| general trends | 1 | 14 | 1.33x |
+
+## Content type by time slot (vs typical, posts)
+
+| Slot | general trends |
+|---|---|
+| morning | 1.33x (1) |
 

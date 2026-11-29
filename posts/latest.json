@@ -1,24 +1,41 @@
 {
-  "day": "2026-11-28",
-  "folder": "2026-11-28_161322",
-  "topic": "Motion-graphics Reel: forgotten subscriptions quietly adding up ($133 a month, $532 a year wasted)",
-  "template": "motion-graphics",
-  "content_type": "common mistakes to avoid",
-  "hook_style": "relatable everyday situation",
-  "topic_area": "budgeting",
-  "angle": "educational",
-  "format": "reel",
-  "hook": "You're paying for stuff you forgot about.",
-  "reel_style": "motion-graphics",
-  "local_day": "2026-11-28",
-  "slot": "evening",
-  "post_time": "19:00",
-  "plan_reasons": {
-    "format": "ready-made Reel from the queue (rxt-intro-subscriptions)"
+  "day": "2026-11-29",
+  "folder": "2026-11-29_031852",
+  "topic": "Accounting for inflation in your financial planning",
+  "template": "ribbon",
+  "content_type": "simple explainer",
+  "hook_style": "bold clear statement",
+  "topic_area": "financial goals and planning",
+  "angle": "trend-tied",
+  "trend": {
+    "id": "how-much-salary-hike-do-you-need-to-beat-inflation-in-india",
+    "headline": "How much salary hike do you need to beat inflation in India? What it means for your savings, MF SIPs, financial goals - Livemint",
+    "source": "Livemint",
+    "link": "https://news.google.com/rss/articles/CBMijwJBVV95cUxPaUxNb0lPQ1BZWF84Wk85T0h6U1Bjb1RtYWJ0eHl4aHY0RGxBYVBXUnVIUTRiWUFhWk4wXzRndWZQSFpDRzZpOVZRMUhGT01EQTZmQzBqdV8yLU5GUnRDUktsY09pX0dzZ3l5RzJPaFZwbmtxaWNXRWNHYVlIczlaOHY3eENRekJVZVlrV20wVE1tdndaSEVrYXJXUmNySUpDbjlVbHN4VFdNRWhaM013UVk2VW4tbUd1aVYtaHRhOW0wVzlXUzhYQi1ZanJ0VXQ4YU5fcWRxUnV1M2RGME9QeWJJTGVtSGlqMXI2YUxIR3g4ZFh6TW9NbklRN2FSLTBkRTNSc1BBeklqdGFmYzZn0gGUAkFVX3lxTE9wUEN6cEdUV1RoWjRXOVJXR21YVVlRa3p4VGgzTllpcG5EUWdwUnoyd05XNm9ldDBCajJkdHZUclNCV0ZwaURFWW1ESWl1R0VzNkNFRzhQSEpvR2NjMUhsNFhSdmZoNzd0Q3QweEJCOUxEVnBuQTJjV2s0ZWplNjZIOHNYY2Roeko0MFdwSWUtcGJhdDY1dHBRZXZaOUxNdDFGZlpCLVNfUWIycjJtcENxY1owNVZzdFJuVnpmQkV2bmtodGZzYndZdEtBQlBKamNNSzc4Vy1EdFZDZGF2dHY1MmZUbnlBbjBObVVyWk1WV3Y4NThHQTlQLV9ibTgtSG95bTNZVTZEU0xMRm1odmFqSEp1YQ?oc=5",
+    "published": "2026-11-28T16:10:00+00:00",
+    "format": "lesson"
   },
-  "caption": "You're paying for stuff you forgot about. 👀\n\nThe gym you stopped going to. Three streaming apps when you watch one. A \"free\" trial that quietly auto-renewed. An app you opened once. Small amounts, every month, and they add up fast.\n\nTry this today: open your bank or card statement, list every recurring payment, and cancel anything you haven't used in the last 30 days. Set a reminder a day before any free trial ends.\n\nHow many subscriptions do you think you're paying for right now? Tell us in the comments.\n\nSave this and share it with someone who needs a money checkup.\n\n#PersonalFinance #MoneyTips #Budgeting #Subscriptions #SavingMoney #FinancialLiteracy #FinancialHealth\n\nEducational content only. This is not personalised financial advice.",
-  "cover_ms": 1500,
-  "queued": "rxt-intro-subscriptions",
-  "run_id": "46163298714",
+  "hook": "A pay raise does not always mean more wealth.",
+  "format": "carousel",
+  "local_day": "2026-11-29",
+  "slot": "morning",
+  "post_time": "08:30",
+  "plan_reasons": {
+    "angle": "testing trend-tied posts (25% of posts until there is data)",
+    "content_type": "testing (working for similar accounts)",
+    "hook_style": "testing (working for similar accounts)",
+    "topic_area": "from the trend: How much salary hike do you need to beat inflation in India? What it means for y",
+    "template": "testing (rotation)"
+  },
+  "caption": "Earning more money is great, but protecting your purchasing power is what secures your future.\n\nInflation affects savings and financial goals by slowly changing what your money can buy. That is why salary hikes are often measured against inflation rather than viewed in isolation. Planning ahead means adjusting your targets as everyday prices shift.\n\nContext: Livemint\n\nWhen was the last time you reviewed your long-term savings targets?\n\nSave this for later and share it with someone who needs it.\n\n#FinancialHealth #PersonalFinance #FinancialPlanning #Budgeting #MoneyTips #InflationBasics #SmartMoney\n\nEducational content only. This is not personalised financial advice.",
+  "urls": [
+    "https://raw.githubusercontent.com/realharish2010-gif/Rxt/main/posts/2026-11-29_031852/slide_1.jpg",
+    "https://raw.githubusercontent.com/realharish2010-gif/Rxt/main/posts/2026-11-29_031852/slide_2.jpg",
+    "https://raw.githubusercontent.com/realharish2010-gif/Rxt/main/posts/2026-11-29_031852/slide_3.jpg",
+    "https://raw.githubusercontent.com/realharish2010-gif/Rxt/main/posts/2026-11-29_031852/slide_4.jpg",
+    "https://raw.githubusercontent.com/realharish2010-gif/Rxt/main/posts/2026-11-29_031852/slide_5.jpg",
+    "https://raw.githubusercontent.com/realharish2010-gif/Rxt/main/posts/2026-11-29_031852/slide_6.jpg",
+    "https://raw.githubusercontent.com/realharish2010-gif/Rxt/main/posts/2026-11-29_031852/slide_7.jpg"
+  ],
   "posted": false
 }
