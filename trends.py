@@ -12,8 +12,9 @@ Sources (all free, official or public feeds, no scraping):
   - what people are searching for: the Google Trends "trending now" RSS feed
   - competitor research: Instagram Graph API Business Discovery (public posts of the
     business/creator accounts listed in "competitors")
-  - viral patterns: Instagram Graph API hashtag search (top posts for "hashtags"), plus the
-    competitor posts above, scored against each account's own typical engagement
+  - viral patterns: the competitor posts above, scored against each account's own typical
+    engagement (hashtag search was removed on 2026-11-29 at Harish's request: it always
+    failed without Meta's Public Content Access feature and only used up Instagram calls)
   - trending audio: Instagram has no API for it, and carousels published through the API
     cannot carry music. The report lists the Reels that are outperforming right now so a
     person can open them in the app and see which audio they use.
@@ -63,7 +64,7 @@ DEFAULTS = {
     "share": 0.3,  # share of posts tied to a news/search trend while there is no data on how they do
     "max_age_days": 3,  # ignore news older than this
     "stale_after_hours": 36,  # generate ignores trends.json older than this
-    # news and trends are refreshed before every post; the slower competitor / hashtag research
+    # news and trends are refreshed before every post; the slower competitor research
     # only this often, to save Instagram and Gemini quota at 3 posts a day
     "patterns_every_hours": 20,
     "news_feeds": [
@@ -89,7 +90,6 @@ DEFAULTS = {
         "NDTV Profit", "CNBC TV18", "Business Today",
     ],
     "search_trend_feeds": ["https://trends.google.com/trending/rss?geo=IN"],
-    "hashtags": ["personalfinance", "moneytips", "financialliteracy", "budgeting", "savingmoney"],
     "competitors": [],  # Instagram business/creator usernames (without @) to learn from
     "outperform_at": 1.5,  # a post counts as outperforming at this multiple of its account's median
     # headlines with these words are never used (case-insensitive, whole words or phrases)
@@ -532,7 +532,7 @@ def ig_get(path, **params):
 MEDIA_FIELDS = "id,caption,media_type,media_product_type,like_count,comments_count,timestamp,permalink"
 
 
-PAUSE_DAYS = 7  # how long an account or hashtag search that Instagram refused is left alone
+PAUSE_DAYS = 7  # how long an account that Instagram refused is left alone
 
 
 def paused(store, key):
@@ -570,37 +570,6 @@ def competitor_posts(usernames, errors, store=None):
     return out
 
 
-def hashtag_posts(tags, cache, errors, store=None):
-    """Top posts for each hashtag. Instagram allows 30 different hashtags per 7 days, so the
-    hashtag ids are cached and the list should stay short. Without the Public Content Access
-    feature every hashtag call fails, so after one refusal the search waits a week."""
-    uid = os.environ["IG_USER_ID"]
-    store = {} if store is None else store
-    if paused(store, "#hashtags"):
-        print("Hashtag search is paused (Instagram refused it recently)")
-        return []
-    out = []
-    for tag in tags:
-        tag = tag.lstrip("#").strip().lower()
-        try:
-            if tag not in cache:
-                cache[tag] = ig_get("ig_hashtag_search", user_id=uid, q=tag)["data"][0]["id"]
-            rows = ig_get(f"{cache[tag]}/top_media", user_id=uid, fields=MEDIA_FIELDS, limit=30)["data"]
-        except (learning.GraphError, KeyError, IndexError) as e:
-            perm = isinstance(e, learning.GraphError) and e.permission
-            errors.append(f"Hashtag #{tag}: {e}" + (" (hashtag search needs the Instagram Public "
-                                                     "Content Access feature on the Meta app)" if perm else ""))
-            if perm:  # the same refusal would come back for every other hashtag
-                pause(store, "#hashtags")
-                errors[-1] += f"; hashtag search paused for {PAUSE_DAYS} days"
-                break
-            continue
-        for m in rows:
-            m.update(account=None, followers=None, via=f"#{tag}")
-            out.append(m)
-    return out
-
-
 def engagement(m):
     if m.get("like_count") is None and m.get("comments_count") is None:
         return None
@@ -608,8 +577,8 @@ def engagement(m):
 
 
 def outperformers(posts, s):
-    """Posts doing well *for their own account* (or, for hashtags, against that hashtag's
-    other top posts), so a big account's ordinary post does not look viral."""
+    """Posts doing well *for their own account*, so a big account's ordinary post does not
+    look viral."""
     groups = {}
     for m in posts:
         if engagement(m) is not None:
@@ -714,13 +683,11 @@ def refresh(ask=None):
     fresh = last_try and (now() - dt.datetime.fromisoformat(last_try)
                           < dt.timedelta(hours=s["patterns_every_hours"]))
     if fresh:
-        print(f"Competitor and hashtag patterns were last fetched {last_try[:16]} UTC, not asking Instagram again yet")
+        print(f"Competitor patterns were last fetched {last_try[:16]} UTC, not asking Instagram again yet")
     elif os.environ.get("IG_TOKEN") and os.environ.get("IG_USER_ID"):
         store["patterns_tried"] = now().isoformat(timespec="seconds")
         posts = competitor_posts(s["competitors"], errors, store) if s["competitors"] else []
-        cache = store.get("hashtag_ids", {})
-        posts += hashtag_posts(s["hashtags"], cache, errors, store)
-        store["hashtag_ids"] = cache
+        store.pop("hashtag_ids", None)  # left over from the removed hashtag search
         hits = outperformers(posts, s)
         if hits:
             tags = {}
@@ -735,7 +702,7 @@ def refresh(ask=None):
         elif posts:
             errors.append(f"Looked at {len(posts)} public posts but none had enough engagement data")
     else:
-        errors.append("IG_TOKEN / IG_USER_ID not set, so no competitor or hashtag research")
+        errors.append("IG_TOKEN / IG_USER_ID not set, so no competitor research")
 
     store.update({
         "updated": now().isoformat(timespec="seconds"),
@@ -854,9 +821,9 @@ def write_report(store):
         out.append("None today.")
     out += ["", "## What is working for similar accounts", ""]
     if p.get("measured"):
-        out.append(f"From {p.get('looked_at', '?')} public posts ({len(s['competitors'])} competitor accounts, "
-                   f"{len(s['hashtags'])} hashtags), {p['measured']} are outperforming "
-                   f"(at least {s['outperform_at']}x their account's or hashtag's median engagement).")
+        out.append(f"From {p.get('looked_at', '?')} public posts ({len(s['competitors'])} competitor accounts), "
+                   f"{p['measured']} are outperforming "
+                   f"(at least {s['outperform_at']}x their account's median engagement).")
         out.append("")
         for d in learning.DIMENSIONS:
             c = p.get("counts", {}).get(d, {})
@@ -878,7 +845,7 @@ def write_report(store):
                 "our own results always outrank them."]
     else:
         out.append("No data yet. Add competitor usernames under config.json \"trends\" -> \"competitors\" "
-                   "and make sure IG_TOKEN can use Business Discovery / hashtag search.")
+                   "and make sure IG_TOKEN can use Business Discovery.")
     out += ["", "## Trending audio", "",
             "Instagram has no API for trending audio, and carousels posted through the API cannot carry "
             "music, so the bot cannot pick or add audio. To use it by hand: in the Instagram app, tracks with "
