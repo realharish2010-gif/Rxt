@@ -1521,6 +1521,11 @@ body.app .rxt-beam > .b-flare {
 
 @media (max-width: 900px) {
   body.app .rxt-beam { --src-y: 40%; }
+  /* phones: the light holds still (same look, no sway) so scrolling and the squares stay smooth;
+     only the drifting specks move */
+  body.app .rxt-beam, body.app .rxt-beam > i { animation: none; }
+  body.app .b-fan-1 { transform: scaleX(1.7); }
+  body.app .b-fan-2 { transform: scaleX(1.6); }
 }
 @media (prefers-reduced-motion: reduce) {
   body.app .rxt-beam > * { animation: none !important; }
