@@ -864,3 +864,144 @@ button.q-thumb { cursor: pointer; color: #fff; font-size: 18px; }
   .q-cal thead th .small { display: none; }
   .q-free, .q-chip { min-height: 40px; padding: 5px 6px; font-size: 11.5px; }
 }
+
+/* ---------------------------------------------------------------- phone navigation (2026-11-29)
+   On phones the header pills give way to a tab bar at the bottom of the screen for the pages used
+   most (Home, Queue, New post, Posts) and a "More" sheet for the rest. Desktop is unchanged. */
+.tabbar, .more-sheet { display: none; }
+@media (max-width: 900px) {
+  :root { --tabbar-h: 64px; }
+  /* The old full-screen menu is gone on phones: the landing page has its Sign in button, the app has the tab bar. */
+  .burger, #site-nav, .menu-backdrop { display: none !important; }
+  .header { grid-template-columns: 1fr auto; }
+  body.app .me #logout, body.app .me .who { display: none; }
+  body.app #page { padding-bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom) + 40px); }
+  body.app .toast { bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom) + 14px); }
+  body.more-open { overflow: hidden; }
+
+  body.app .tabbar {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    align-items: end;
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    z-index: 70;
+    height: calc(var(--tabbar-h) + env(safe-area-inset-bottom));
+    padding: 0 max(6px, env(safe-area-inset-right)) env(safe-area-inset-bottom) max(6px, env(safe-area-inset-left));
+    background: rgba(6, 6, 6, 0.86);
+    -webkit-backdrop-filter: saturate(140%) blur(18px);
+    backdrop-filter: saturate(140%) blur(18px);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 -12px 32px rgba(0, 0, 0, 0.55);
+  }
+  .tabbar > a, .tabbar > button {
+    position: relative;
+    height: var(--tabbar-h);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 6px 0 8px;
+    border: 0;
+    background: none;
+    color: #8c8c8c;
+    font: 500 11px/1 var(--sans);
+    letter-spacing: 0.01em;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: color 0.2s ease;
+  }
+  .tabbar svg { width: 23px; height: 23px; transition: transform 0.2s ease; }
+  .tabbar > a:active svg, .tabbar > button:active svg { transform: scale(0.9); }
+  .tabbar > a.active, .tabbar > button.active, .tabbar > button[aria-expanded="true"] { color: #fff; }
+  /* a short bright bar above the current tab */
+  .tabbar > a::before, .tabbar > button::before {
+    content: ""; position: absolute; top: 0; left: 50%; width: 26px; height: 2px; margin-left: -13px;
+    border-radius: 0 0 2px 2px; background: #fff; transform: scaleX(0); transition: transform 0.25s ease;
+  }
+  .tabbar > a.active::before, .tabbar > button.active::before { transform: scaleX(1); }
+  .tabbar > a:focus-visible, .tabbar > button:focus-visible { outline: 2px solid #fff; outline-offset: -4px; border-radius: 10px; }
+
+  /* New post: the raised metal button in the middle, in the same style as the desktop pills */
+  .tabbar .tab-new { color: #cfcfcf; }
+  .tabbar .tab-new::before { display: none; }
+  .tab-new-btn {
+    display: grid; place-items: center;
+    width: 46px; height: 46px; margin-top: -23px;
+    border-radius: 15px;
+    border: 1px solid rgba(220, 220, 220, 0.7);
+    background: linear-gradient(135deg, #0c0c0c 0%, #3a3a3a 50%, #6a6a6a 100%);
+    color: #fff;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.6), 0 0 16px rgba(200, 210, 230, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  }
+  .tab-new-btn svg { width: 22px; height: 22px; stroke-width: 2.1; }
+  .tabbar .tab-new.active { color: #fff; }
+  .tabbar .tab-new.active .tab-new-btn { border-color: #fff; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.6), 0 0 22px rgba(31, 178, 115, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.22); }
+
+  .tab-dot { position: absolute; top: 10px; left: calc(50% + 7px); width: 9px; height: 9px; border-radius: 50%; background: var(--bad); box-shadow: 0 0 0 2px #060606; }
+  .tab-dot[hidden] { display: none; }
+
+  /* the More sheet: slides up from just above the tab bar */
+  body.app .more-sheet:not([hidden]) {
+    display: block;
+    position: fixed; inset: 0; z-index: 65;
+    background: rgba(0, 0, 0, 0);
+    transition: background 0.25s ease;
+  }
+  .more-sheet.open { background: rgba(0, 0, 0, 0.6); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+  .more-box {
+    position: absolute;
+    left: max(8px, env(safe-area-inset-left)); right: max(8px, env(safe-area-inset-right));
+    bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom) + 8px);
+    max-height: calc(100dvh - var(--tabbar-h) - env(safe-area-inset-bottom) - 80px);
+    overflow: auto;
+    padding: 8px 8px 10px;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: #0b0b0b;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7);
+    transform: translateY(24px);
+    opacity: 0;
+    transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s ease;
+    overscroll-behavior: contain;
+  }
+  .more-sheet.open .more-box { transform: translateY(0); opacity: 1; }
+  .more-grip { display: block; width: 38px; height: 4px; margin: 2px auto 8px; border-radius: 2px; background: rgba(255, 255, 255, 0.22); }
+  .more-links { display: flex; flex-direction: column; gap: 2px; }
+  .more-links a {
+    display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 13px;
+    min-height: 58px; padding: 8px 10px; border-radius: 13px;
+    color: #f2f2f2;
+    -webkit-tap-highlight-color: transparent;
+    transition: background 0.15s ease;
+  }
+  .more-links a:active { background: rgba(255, 255, 255, 0.06); }
+  .more-links a.active { background: rgba(255, 255, 255, 0.07); }
+  .more-links a:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
+  .more-ic {
+    display: grid; place-items: center; width: 40px; height: 40px; border-radius: 11px;
+    border: 1px solid rgba(198, 198, 198, 0.35);
+    background: linear-gradient(135deg, #070707 0%, #262626 55%, #3c3c3c 100%);
+  }
+  .more-ic svg { width: 20px; height: 20px; }
+  .more-links a.active .more-ic { border-color: rgba(235, 235, 235, 0.85); color: #fff; }
+  .more-txt { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+  .more-txt b { font-size: 15.5px; font-weight: 550; letter-spacing: -0.01em; display: flex; align-items: center; }
+  .more-txt small { font-size: 12.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .more-chev { color: #5c5c5c; display: grid; }
+  .more-chev svg { width: 18px; height: 18px; }
+  .more-me {
+    display: flex; align-items: center; gap: 11px;
+    margin: 8px 2px 0; padding: 12px 8px 4px;
+    border-top: 1px solid var(--border-soft);
+  }
+  .more-me img, .more-avatar { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--border); flex: none; }
+  .more-avatar { display: grid; place-items: center; background: #1c1c1c; font-weight: 600; }
+  .more-who { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
+  .more-who b { font-size: 14px; font-weight: 550; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .more-who small { font-size: 12px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+}
+@media (max-width: 900px) and (prefers-reduced-motion: reduce) {
+  .more-box, .more-sheet, .tabbar svg, .tabbar > a::before { transition: none !important; }
+}
