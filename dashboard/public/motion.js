@@ -96,13 +96,13 @@
   }).observe(page, { childList: true, subtree: true });
 
 
-  // ------------------------------------------------------------ cursor glow (computers) and touch glow (phones)
-  // Computers: a soft light follows the mouse behind the cards, and the card under the mouse lights up
-  // where the pointer is, with a faint green edge. Phones: a soft glow spreads from where you touch,
-  // and the card you touch lights up at that spot.
+  // ------------------------------------------------------------ the card under the pointer lights up
+  // Computers: the card under the mouse lights up where the pointer is, with a faint green edge.
+  // Phones: the card you touch lights up at that spot for a moment. (The glowing squares in the
+  // background are in tiles.js.)
   const SPOT = ".card, .tile, .post-card, .slot, .choice span, .q-prev";
   const fine = window.matchMedia("(hover: hover) and (pointer: fine)");
-  let lit = null;
+  let lit = null, pending = null;
   function light(el, x, y) {
     if (lit && lit !== el) lit.classList.remove("lit");
     lit = el;
@@ -112,19 +112,6 @@
     el.style.setProperty("--my", `${y - r.top}px`);
     el.classList.add("lit");
   }
-
-  const glow = document.createElement("div");
-  glow.className = "cursor-glow";
-  glow.setAttribute("aria-hidden", "true");
-  document.body.appendChild(glow);
-  let gx = -999, gy = -999, tx = -999, ty = -999, raf = 0, pending = null;
-  const follow = () => {
-    // ease toward the pointer so the light trails it softly
-    gx += (tx - gx) * 0.16;
-    gy += (ty - gy) * 0.16;
-    glow.style.transform = `translate3d(${gx}px, ${gy}px, 0)`;
-    raf = Math.abs(tx - gx) + Math.abs(ty - gy) > 0.5 ? requestAnimationFrame(follow) : 0;
-  };
   document.addEventListener("pointermove", (e) => {
     if (e.pointerType !== "mouse" || !fine.matches || !document.body.classList.contains("app")) return;
     const queued = !!pending;
@@ -134,29 +121,14 @@
         const ev = pending;
         pending = null;
         light(ev.target.closest?.(SPOT) || null, ev.clientX, ev.clientY);
-        if (!still()) {
-          if (gx < -900) { gx = ev.clientX; gy = ev.clientY; }
-          tx = ev.clientX; ty = ev.clientY;
-          glow.classList.add("on");
-          if (!raf) raf = requestAnimationFrame(follow);
-        }
       });
     }
   }, { passive: true });
-  document.documentElement.addEventListener("pointerleave", () => { glow.classList.remove("on"); light(null); });
+  document.documentElement.addEventListener("pointerleave", () => light(null));
   document.addEventListener("pointerdown", (e) => {
     if (e.pointerType === "mouse" || !document.body.classList.contains("app")) return;
     const card = e.target.closest?.(SPOT);
     if (card) light(card, e.clientX, e.clientY);
-    if (still()) return;
-    const dot = document.createElement("span");
-    dot.className = "touch-glow";
-    dot.setAttribute("aria-hidden", "true");
-    dot.style.left = e.clientX + "px";
-    dot.style.top = e.clientY + "px";
-    document.body.appendChild(dot);
-    dot.addEventListener("animationend", () => dot.remove());
-    setTimeout(() => dot.remove(), 1200);
   }, { passive: true });
   const unlightTouch = (e) => { if (e.pointerType !== "mouse") setTimeout(() => light(null), 350); };
   document.addEventListener("pointerup", unlightTouch, { passive: true });

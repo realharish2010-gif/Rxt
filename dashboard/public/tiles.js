@@ -1,0 +1,166 @@
+// Glowing 3D squares behind the signed-in pages.
+// A faint grid of raised squares fills the background. Computers: the squares near the mouse light up
+// green and lift a little, then fade behind it like a trail. Phones: touching sends a ring of light out
+// from your finger, and squares light up along your finger as you drag. Cards are solid, so the squares
+// only show in the space around them. Decoration only, and off for people who ask for less motion.
+(() => {
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const fine = window.matchMedia("(hover: hover) and (pointer: fine)");
+  const canvas = document.createElement("canvas");
+  canvas.className = "tiles-bg";
+  canvas.setAttribute("aria-hidden", "true");
+  const anchor = document.querySelector(".money-bg");
+  if (anchor) anchor.after(canvas); else document.body.prepend(canvas);
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return;
+
+  let S = 46, G = 6, R = 7;               // square size, gap, corner radius (css px)
+  let W = 0, H = 0, dpr = 1, cols = 0, rows = 0, ox = 0, oy = 0;
+  let glow = new Float32Array(0);
+  let base = null;                        // the quiet grid, drawn once per resize
+  const on = () => document.body.classList.contains("app") && !reduce.matches;
+
+  function rr(c, x, y, w, h, r) {
+    c.beginPath();
+    c.moveTo(x + r, y);
+    c.arcTo(x + w, y, x + w, y + h, r);
+    c.arcTo(x + w, y + h, x, y + h, r);
+    c.arcTo(x, y + h, x, y, r);
+    c.arcTo(x, y, x + w, y, r);
+    c.closePath();
+  }
+
+  function build() {
+    const small = window.innerWidth < 600;
+    S = small ? 38 : 46; G = small ? 5 : 6; R = small ? 6 : 7;
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth; H = window.innerHeight;
+    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+    const step = S + G;
+    cols = Math.ceil(W / step) + 1; rows = Math.ceil(H / step) + 1;
+    ox = Math.round((W - (cols * step - G)) / 2); oy = Math.round((H - (rows * step - G)) / 2);
+    glow = new Float32Array(cols * rows);
+    base = document.createElement("canvas");
+    base.width = canvas.width; base.height = canvas.height;
+    const b = base.getContext("2d");
+    b.scale(dpr, dpr);
+    for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
+      const x = ox + i * step, y = oy + j * step;
+      // a faint raised square: light top edge, dark bottom edge
+      rr(b, x, y, S, S, R);
+      b.fillStyle = "rgba(255,255,255,0.013)";
+      b.fill();
+      b.strokeStyle = "rgba(255,255,255,0.028)";
+      b.lineWidth = 1;
+      b.stroke();
+      b.beginPath(); b.moveTo(x + R, y + 0.5); b.lineTo(x + S - R, y + 0.5);
+      b.strokeStyle = "rgba(255,255,255,0.06)"; b.stroke();
+      b.beginPath(); b.moveTo(x + R, y + S - 0.5); b.lineTo(x + S - R, y + S - 0.5);
+      b.strokeStyle = "rgba(0,0,0,0.7)"; b.stroke();
+    }
+    draw();
+  }
+
+  function cell(x, y, g) {
+    const lift = 3 * g;
+    const fx = x - lift, fy = y - lift;
+    // shadow under the lifted square
+    rr(ctx, x + lift * 0.6, y + lift * 0.6, S, S, R);
+    ctx.fillStyle = `rgba(0,0,0,${0.55 * g})`;
+    ctx.fill();
+    // the face, with a green glow around it
+    ctx.save();
+    ctx.shadowColor = `rgba(31,178,115,${0.7 * g})`;
+    ctx.shadowBlur = 22 * g;
+    rr(ctx, fx, fy, S, S, R);
+    const grad = ctx.createLinearGradient(fx, fy, fx + S, fy + S);
+    grad.addColorStop(0, `rgba(70,225,155,${0.42 * g})`);
+    grad.addColorStop(1, `rgba(14,110,70,${0.22 * g})`);
+    ctx.fillStyle = grad;
+    ctx.fill();
+    ctx.restore();
+    // bevels: bright top and left, dark bottom and right
+    ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.moveTo(fx + 1, fy + S - R); ctx.lineTo(fx + 1, fy + R); ctx.arcTo(fx + 1, fy + 1, fx + R, fy + 1, R - 1); ctx.lineTo(fx + S - R, fy + 1);
+    ctx.strokeStyle = `rgba(190,255,225,${0.75 * g})`; ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(fx + S - 1, fy + R); ctx.lineTo(fx + S - 1, fy + S - R); ctx.arcTo(fx + S - 1, fy + S - 1, fx + S - R, fy + S - 1, R - 1); ctx.lineTo(fx + R, fy + S - 1);
+    ctx.strokeStyle = `rgba(4,40,26,${0.9 * g})`; ctx.stroke();
+  }
+
+  function draw() {
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    if (!on()) return;
+    ctx.drawImage(base, 0, 0);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const step = S + G;
+    for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
+      const g = glow[j * cols + i];
+      if (g > 0.02) cell(ox + i * step, oy + j * step, Math.min(1, g));
+    }
+  }
+
+  // ------------------------------------------------------------ what lights the squares
+  let px = -1e4, py = -1e4, pr = 120, pointerAt = 0;  // mouse or finger
+  const waves = [];                                    // rings from a tap: {x, y, t}
+  let raf = 0;
+
+  function frame(now) {
+    raf = 0;
+    if (!on()) { draw(); return; }
+    const step = S + G, half = S / 2;
+    let busy = false;
+    const pointerLive = now - pointerAt < 1200;
+    for (let k = waves.length - 1; k >= 0; k--) if (now - waves[k].t > 900) waves.splice(k, 1);
+    for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
+      const n = j * cols + i;
+      const cx = ox + i * step + half, cy = oy + j * step + half;
+      let g = glow[n] * 0.9;                           // fade behind the pointer
+      if (pointerLive) {
+        const d = Math.hypot(cx - px, cy - py);
+        if (d < pr) { const t = 1 - d / pr; g = Math.max(g, t * t * 1.15); }
+      }
+      for (const w of waves) {
+        const age = now - w.t, r = age * 0.6, d = Math.hypot(cx - w.x, cy - w.y);
+        const ring = 1 - Math.abs(d - r) / 42;
+        if (ring > 0) g = Math.max(g, ring * (1 - age / 900));
+      }
+      glow[n] = g < 0.01 ? 0 : g;
+      if (glow[n]) busy = true;
+    }
+    draw();
+    if (busy || waves.length || pointerLive) raf = requestAnimationFrame(frame);
+  }
+  const kick = () => { if (!raf) raf = requestAnimationFrame(frame); };
+
+  document.addEventListener("pointermove", (e) => {
+    if (e.pointerType !== "mouse" || !fine.matches) return;
+    px = e.clientX; py = e.clientY; pr = 120; pointerAt = performance.now();
+    kick();
+  }, { passive: true });
+  document.documentElement.addEventListener("pointerleave", () => { px = py = -1e4; kick(); });
+
+  // phones: a ring of light from each tap, and a trail while the finger moves
+  document.addEventListener("touchstart", (e) => {
+    const t = e.touches[0];
+    if (!t || !on()) return;
+    waves.push({ x: t.clientX, y: t.clientY, t: performance.now() });
+    if (waves.length > 4) waves.shift();
+    px = t.clientX; py = t.clientY; pr = 80; pointerAt = performance.now();
+    kick();
+  }, { passive: true });
+  document.addEventListener("touchmove", (e) => {
+    const t = e.touches[0];
+    if (!t || !on()) return;
+    px = t.clientX; py = t.clientY; pr = 80; pointerAt = performance.now();
+    kick();
+  }, { passive: true });
+  document.addEventListener("touchend", () => { pointerAt = 0; kick(); }, { passive: true });
+
+  let resizeTimer = 0;
+  window.addEventListener("resize", () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(build, 120); });
+  reduce.addEventListener?.("change", () => { glow.fill(0); draw(); });
+  // the page switches between the landing page and the app by a class on <body>
+  new MutationObserver(() => draw()).observe(document.body, { attributes: true, attributeFilter: ["class"] });
+  build();
+})();

@@ -1373,31 +1373,8 @@ body.app .choice span {
 }
 body.app .choice input:checked + span { background: var(--green-soft); }
 
-/* the soft light that trails the mouse, between the background pattern and the cards */
-.cursor-glow { display: none; }
-body.app .cursor-glow {
-  display: block;
-  position: fixed; left: 0; top: 0; z-index: 0;
-  width: 560px; height: 560px; margin: -280px 0 0 -280px;
-  border-radius: 50%;
-  pointer-events: none;
-  background: radial-gradient(circle, rgba(31, 178, 115, 0.11) 0%, rgba(255, 255, 255, 0.04) 35%, transparent 68%);
-  opacity: 0;
-  transition: opacity 0.5s ease;
-  will-change: transform;
-}
-body.app .cursor-glow.on { opacity: 1; }
-
-/* phones: a soft glow spreads from your finger */
-.touch-glow {
-  position: fixed; z-index: 98; width: 140px; height: 140px; margin: -70px 0 0 -70px;
-  border-radius: 50%; pointer-events: none;
-  background: radial-gradient(circle, rgba(255, 255, 255, 0.3) 0%, rgba(31, 178, 115, 0.2) 38%, transparent 70%);
-  animation: touch-glow 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-@keyframes touch-glow { from { opacity: 1; transform: scale(0.25); } to { opacity: 0; transform: scale(1.35); } }
-
-@media (prefers-reduced-motion: reduce) {
-  .cursor-glow, .touch-glow { display: none !important; }
-}
+/* glowing 3D squares behind the cards (tiles.js draws them on this canvas) */
+.tiles-bg { display: none; }
+body.app .tiles-bg { display: block; position: fixed; inset: 0; z-index: 0; width: 100%; height: 100%; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { body.app .tiles-bg { display: none; } }
 body.app .post-card::after { inset: 0; }
