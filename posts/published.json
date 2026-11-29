@@ -315,5 +315,24 @@
     "media_id": "18204025513381892",
     "forced": false,
     "at": "2026-11-29T07:43:44+00:00"
+  },
+  {
+    "day": "2026-11-29",
+    "folder": "2026-11-29_153926",
+    "topic": "3D Reel: the 50/30/20 rule, an emergency fund and paying yourself first",
+    "template": "reel-3d",
+    "hook": "Your salary lands... and vanishes by the 20th?",
+    "content_type": "quick rule of thumb",
+    "hook_style": "relatable everyday situation",
+    "topic_area": "budgeting",
+    "angle": "educational",
+    "slot": "evening",
+    "post_time": "21:00",
+    "local_day": "2026-11-29",
+    "format": "reel",
+    "reel_style": "3d",
+    "media_id": "17890438071690702",
+    "forced": false,
+    "at": "2026-11-29T15:40:14+00:00"
   }
 ]
