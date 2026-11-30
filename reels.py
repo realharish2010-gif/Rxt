@@ -214,7 +214,15 @@ def as_carousel(data):
     return {"topic": data.get("topic"), "slides": slides, "caption": data.get("caption")}
 
 
-def review_script(data, ask):
+# Reels may show growth at an assumed rate (Harish's call, 2026-11-30), as long as it is plainly
+# an illustration. This is the exact allowance given to Claude and to the checker.
+ILLUSTRATION_OK = ("- an illustration of growth at a clearly labelled ASSUMED yearly rate (e.g. 'at an assumed 12% a "
+                   "year'), computed correctly, with an on-screen line that returns vary and aren't guaranteed. "
+                   "It is NOT promising returns. Block it only if the rate is presented as certain or expected, "
+                   "names a product, or the disclaimer is missing.\n")
+
+
+def review_script(data, ask, allow_illustration=False):
     """A strict editor pass on every Reel. Only real problems (a broken Rule, a wrong or made-up
     fact) block it; style notes go back to the writer for the next draft but never cost the
     slot its Reel. Returns (ok, blocking problems, style notes)."""
@@ -236,7 +244,7 @@ Do NOT flag as blocking:
   personalised advice.
 - hook length: it is checked in code (this hook has {hook_words} spoken words, the limit is 8).
 - a clearly hypothetical example number ("say you save Rs 2,000 a month").
-Script: {json.dumps(data, ensure_ascii=False)}
+{ILLUSTRATION_OK if allow_illustration else ""}Script: {json.dumps(data, ensure_ascii=False)}
 Return ONLY JSON: {{"blocking": ["..."], "notes": ["..."]}}"""
     r = ask(prompt, lambda d: isinstance(d.get("blocking"), list))
     blocking = [str(x) for x in r.get("blocking", [])][:6]

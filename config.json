@@ -49,6 +49,7 @@
   },
   "reels": {
     "style": "claude3d",
+    "illustrative_returns": true,
     "enabled": true,
     "per_day": 1,
     "slots": ["evening"],

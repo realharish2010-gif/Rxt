@@ -46,9 +46,44 @@ effects placed on your `events`.
 - **Readable on a phone**: big text (headlines 90-130px, body 50px or more), max ~8 words on screen
   at once, high contrast. Keep text inside x 70-1010 and y 180-1500. Instagram's buttons cover
   the right edge and the bottom ~380px.
-- Use the brand look: deep RXT green `#087A50`, gold `#F2C94C`, cream and white, glossy 3D gold
-  coins, the Coinu mascot. Bold, playful, premium. The small "RXT • FINANCIAL HEALTH CLINIC" line
-  sits at the top (keep it unless the idea needs the space).
+- Use the brand look: RXT green, gold coins, white and gold text. Bold, playful, premium. The small
+  "RXT • FINANCIAL HEALTH CLINIC" line sits at the top (keep it unless the idea needs the space).
+
+## The RXT house style: personality first (read this twice)
+
+The Reels people loved ("₹100 a day", "10 vs 25 years", "In this town…") were not slideshows of
+numbers. They were **little stories with a character**. Copy the *approach*, never the scenes:
+
+- **A protagonist with feelings.** Build the Reel around one character (`world.Buddy`, the gold coin
+  buddy) whose face changes with the story: bored at "years 1-10: kinda boring", worried, then
+  shocked, then smug with sunglasses dropping on at the payoff. Give it a costume that fits the idea
+  (red beanie, shades, a coin in hand). Change its mood at least every 3 seconds. Eyes follow the
+  action (`look`). It blinks, bobs, squashes on landings, cheers, walks.
+- **A rival or a crowd for contrast.** A silver buddy who starts late, sleeps (`sleepy` + `zzz`)
+  or spends; a town of blocky people partying ("new phones. new shoes. EMI on EMI.") while our hero
+  quietly stacks. Contrast is the story. Name them (Aarav vs Rohan) and give both a live counter.
+- **A world, not a void.** Pick a setting and light it: the RXT green studio with floating gems and
+  a sunburst, a night town with lit windows and a moon, a dusk sky that turns to sunrise at the
+  payoff. Change the sky when the story turns (`world.sky(..., {from, mix})`).
+- **Hook stack in the first 1.5 s** (several effects at once, from frame 1): a cold open on the
+  ending ("I'm the RICHEST guy in this town." with the hero on a huge tower), a big number slamming
+  in with ghosts + screen shake + coins raining, a sunburst behind, a "WHO WINS?" question.
+  Then hit the second beat hard: a VHS rewind "◀◀ 10 YEARS AGO", a 3-2-1-GO countdown, a whip cut.
+- **One thing visibly grows** in sync with a live counter: a coin tower (`world.Tower`) climbing
+  with coins dropping on top, the counter at the top ("YEAR 14 · ₹15,19,109 · you've put in
+  ₹5,47,500") and milestone pills popping ("₹10 LAKH", "₹1 CRORE"). The hero rides the tower.
+- **Captions that tell the story in the hero's voice**, one short line at a time at the bottom,
+  with ONE word highlighted: "Years 1-10: kinda **boring**." → "Then it starts **moving**…" →
+  "Then it gets **ridiculous**." Tension lines like "Surely he wins… right?" before a twist.
+- **Punchline + comment bait as a choice**: "Are you partying… or stacking? Comment PARTY or
+  STACK", "Comment AARAV or ROHAN". End on the hero's smug face so the loop restarts nicely.
+- **Juice on every beat**: confetti bursts on milestones (`world.Confetti`), squash on landings,
+  pop-in springs on every label, speech bubbles from side characters ("bro… can I borrow ₹500?"),
+  tilted tags ("EMI OVERDUE"), a sound event on every visual hit.
+
+`reel3d/world.js` has all of these pieces. `reel3d/samples/same-salary/scene.js` shows them working
+together (study it, then make something different). `reel3d/toons.js` adds a 2D cartoon layer
+(SVG piggy bank, price tags, TVs, marker-swipe captions, whip transitions) you can mix in.
 
 ## Trend formats (pick one, or remix; never the same as the last few Reels)
 
@@ -69,8 +104,13 @@ effects placed on your `events`.
 
 - Educational only. **Never promise or imply returns**, never name or recommend a stock, fund,
   loan, card, app or bank, and never give personalised advice.
-- Money maths is **plain saving** (₹500 × 365 = ₹1,82,500), computed in code, not typed by hand.
-  Don't show investment growth or interest rates.
+- Money maths is computed in code, never typed by hand. **Plain saving** (₹500 × 365 = ₹1,82,500)
+  always works. **Growth at an assumed rate is allowed** when the story needs it (10 vs 25 years,
+  "₹100 a day for 30 years"), only if: the rate is labelled as an assumption ("at an assumed 12% a
+  year"), the maths is right (compound monthly or yearly, and say which in the disclaimer), and
+  this line is on screen whenever growth numbers show: "Illustration at an assumed X% yearly
+  return. Real returns vary and aren't guaranteed." Never call it expected or certain, never tie it
+  to a product, and never in promotional Reels. The brief says whether it is allowed this time.
 - Numbers are clearly hypothetical examples or well-known rules of thumb (50/30/20, 3-6 months of
   expenses as an emergency fund). No made-up statistics ("80% of Indians…").
 - No fear or hype ("destroy", "trap", "before it's too late"). Surprise and fun, yes.
@@ -83,6 +123,7 @@ effects placed on your `events`.
 // <folder>/scene.js
 export default async function (kit) {
   const {THREE, scene, cam, setTheme, coin, Mascot, layer, headline, popWords, fade, cl, ease, back} = kit;
+  const world = await import('/reel3d/world.js');   // the house style (Buddy, Tower, hud, ...)
   // build everything once here: meshes (scene.add), HTML overlays (kit.layer())
   return {
     duration: 16,            // seconds
@@ -132,6 +173,19 @@ export default async function (kit) {
   easings `cl(x, a, b)` (0→1 clamp), `ease`, `eio`, `back` (overshoot), `elastic`. Numbers:
   `fmt(v, '₹')` (Indian grouping: ₹1,82,500), `numHTML(v, pre, suffix)`, `numSize(el, maxValue, pre)`.
 - Finish: `flash(0..1)` (white flash this frame, e.g. on cuts) and `shake(0..1)` (screen shake on impacts).
+- **`reel3d/world.js`** (import it: `const world = await import('/reel3d/world.js')`): the house
+  style. `world.sky(name, {from, mix})` with `studio night dusk day sunset acid blush`;
+  `new world.Buddy({metal: 'gold'|'silver', hat: 'beanie', shades: true, coin: true, scale, seed})`
+  with `.set(mood, t, {look: [x, y]})` (moods `happy grin smug determined bored shocked worried
+  sleepy sad wink`), `.pose(t, {bob, wave, cheer, walk, point, squash, lean, shades: 0..1})`,
+  `.top(dy)`; `new world.Tower({max, r, metal})` with `.at(level)` returning the top y;
+  `new world.Confetti()` `.at(t, t0, {center, spread, height})`; `new world.Gems()` `.at(t)`;
+  `new world.Rays()` `.at(t, opacity)`; `new world.Town()` `.at(t, {lights, party, stars})`;
+  `new world.Person({seed})` `.at(t, {dance, walk})`; `world.tcoin(s)`; `world.aim(from, at, fov)`;
+  `world.whipCuts(t, cutTimes)` (blur + camera offset around cuts); `world.spring(lt)`.
+  HUD: `const h = world.hud()` then `h.counter()`, `h.duo()`, `h.captions(lines)`, `h.bubble()`,
+  `h.tag()`, `h.slam()`, `h.rewind(label)`, `h.countdown()`, `h.vs()`, `h.zzz()`,
+  `h.disclaimer(text)`; each returns an object with `.at(...)` to call every frame (read the file).
 - `reel3d/blocks.js` has ready-made shots (hook, phone with notifications, what-if pile, 10-vs-20
   towers, town sign, quiz countdown, versus, bars, coin stack, leaking jar, flags, checklist, end
   card). **Read it for techniques and copy or remix code freely**, but build your own Reel around

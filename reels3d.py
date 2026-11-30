@@ -385,6 +385,12 @@ def brief(chosen, history, remake=None):
         import promo
         lines.append("This is a PROMOTIONAL Reel about RXT itself. " + promo.prompt_block(chosen["promo_angle"], 7).split("FORMAT:")[0]
                      + "\nOnly claim what is in this list of facts: " + json.dumps(CFG.get("promotional", {}).get("facts", [])))
+    if illustration_ok(chosen):
+        lines.append("ALLOWED in this Reel, as the one exception to 'never imply returns': growth at a clearly "
+                     "labelled ASSUMED yearly rate (say 'at an assumed 12% a year'), computed in code, with this "
+                     "line on screen while the numbers show: 'Illustration at an assumed X% yearly return. Real "
+                     "returns vary and aren't guaranteed.' Never name a product, never say it is expected or certain. "
+                     "Plain-saving maths is still great; use growth only when the story needs it.")
     if remake:
         lines.append(f"Remake a proven post as a Reel (same core idea, new video): topic {remake.get('topic')!r}, hook {remake.get('hook')!r}")
     past = [h for h in history if h.get("format") == "reel"][-12:]
@@ -457,12 +463,17 @@ def as_script(meta):
     return {"topic": meta["topic"], "scenes": scenes, "caption": meta["caption"], "format": meta.get("format")}
 
 
+def illustration_ok(chosen):
+    """Growth at an assumed rate is allowed in Reels (with the disclaimer), never in promotional ones."""
+    return bool(settings().get("illustrative_returns")) and not chosen.get("promo_angle")
+
+
 def compliance(script, chosen, ask):
     """Same Rules as every post: blocking problems only (a broken Rule or a made-up fact)."""
     import reels
     import promo
     import trends
-    ok, problems, notes = reels.review_script(script, ask)
+    ok, problems, notes = reels.review_script(script, ask, allow_illustration=illustration_ok(chosen))
     if ok and chosen.get("promo_angle"):
         ok, problems = promo.check(reels.as_carousel(script), ask)
     elif ok and chosen.get("trend"):

@@ -7,15 +7,19 @@ Three.js scene from scratch, previews frames, fixes what it sees, and `reels3d.p
 
 - `DIRECTOR.md`: Claude's brief (trends, retention, rules, the scene contract, the kit)
 - `kit.js`: the toolbox (renderer, brand themes, coins, the Coinu mascot, jar, 3D text, kinetic text)
+- `world.js`: the RXT house style (coin buddy with moods and costumes, silver rival, night town and
+  crowd, growing coin towers, confetti, gems, sunburst, and the HUD: live counters, captions, bubbles,
+  tags, slams, VHS rewind, countdown)
+- `toons.js`: a 2D cartoon layer (SVG piggy bank, price tags, springs, marker captions, whip cuts)
 - `blocks.js`: ready-made shots; also the backup Reel when Claude is not available
 - `studio.html`: the page the scenes run in (headless Chromium, WebGL via SwiftShader)
-- `samples/`: complete example scenes (`save-500-a-day/scene.js`) and a blocks story
+- `samples/`: complete example scenes (`same-salary/scene.js` is the house style; `save-500-a-day/scene.js`) and a blocks story
 
 Try it locally (needs Python with playwright + numpy + pillow, ffmpeg, Node):
 ```
 cd reel3d && npm ci && cd ..
-python reels3d.py stills reel3d/samples/save-500-a-day/scene.js     # frames + stills/sheet.jpg
-python reels3d.py render reel3d/samples/save-500-a-day/scene.js out.mp4
+python reels3d.py stills reel3d/samples/same-salary/scene.js     # frames + stills/sheet.jpg
+python reels3d.py render reel3d/samples/same-salary/scene.js out.mp4
 ```
 
 `index.html`, `render.js`, `audio.py` and `rxt_3d_finance_reel.mp4` are the original hand-made 3D
