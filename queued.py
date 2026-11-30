@@ -24,6 +24,9 @@ Entry fields:
   caption     the Instagram caption (config caption_footer is added below it)
   topic       short name shown in logs and the dashboard
   cover_ms    Reels: the frame used as the cover, in milliseconds
+  trial       Reels only, optional: post it as a trial Reel (shown to non-followers first).
+              "auto" = Instagram shares it with followers if it does well; "manual" = we
+              decide in the Instagram app (the API cannot do that step)
   angle       educational | promotional | trend-tied | general trends (counts towards the
               daily caps of the posts the bot makes itself, e.g. one promotional a day)
   source      "upload" for posts added on the dashboard; added_by, added_at

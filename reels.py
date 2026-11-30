@@ -367,17 +367,28 @@ def build(history, chosen, ask, outdir, remake=None):
 
 # ---------------------------------------------------------------- publishing
 
+# Trial Reels (queue entries with "trial"): Instagram shows them to non-followers first.
+# "auto" lets Instagram share it with followers if it does well (SS_PERFORMANCE); "manual" leaves
+# that to us in the Instagram app (the API cannot graduate a trial Reel).
+TRIAL_STRATEGY = {"auto": "SS_PERFORMANCE", "manual": "MANUAL"}
+
+
 def publish(post, graph, token, uid):
     """Resumable upload of the local MP4 to Instagram as a Reel. Returns the media id."""
     video = ROOT / "posts" / post["folder"] / "reel.mp4"
     if not video.exists():
         raise SystemExit(f"{video} is missing (the MP4 is kept as a workflow artifact, not in git)")
-    r = requests.post(f"{graph}/{uid}/media", data={
-        "media_type": "REELS", "upload_type": "resumable", "caption": post["caption"],
-        "share_to_feed": "true", "thumb_offset": str(post.get("cover_ms", 1000)), "access_token": token,
-    }, timeout=60)
+    fields = {"media_type": "REELS", "upload_type": "resumable", "caption": post["caption"],
+              "share_to_feed": "true", "thumb_offset": str(post.get("cover_ms", 1000)), "access_token": token}
+    trial = TRIAL_STRATEGY.get(post.get("trial"))
+    if trial:  # shown to non-followers first; Meta's trial example sends no share_to_feed
+        fields.pop("share_to_feed")
+        fields["trial_params"] = json.dumps({"graduation_strategy": trial})
+        print(f"Posting as a trial Reel (graduation: {trial})", flush=True)
+    r = requests.post(f"{graph}/{uid}/media", data=fields, timeout=60)
     if not r.ok:
-        raise SystemExit(f"Instagram error: {r.text}")
+        # never quietly post a trial to followers instead: it fails here and the alert says why
+        raise SystemExit(f"Instagram error{' creating the trial Reel' if trial else ''}: {r.text}")
     cid = r.json()["id"]
     version = graph.rstrip("/").rsplit("/", 1)[-1]
     up = requests.post(f"https://rupload.facebook.com/ig-api-upload/{version}/{cid}",
