@@ -456,6 +456,18 @@ def make_reel(history, chosen, why, slot, post_time, local):
                       **{d: remake[d] for d in learning.DIMENSIONS if remake.get(d)})
         why["remake"] = f"remaking a carousel that scored {remake['rel']:.2f}x typical: {remake.get('topic')}"
         print("Remake:", why["remake"])
+    if reels.settings().get("topics") == "own":
+        # Reels pick their own fun, relatable money topic: no news or promotional Reels (those
+        # stay carousels); a pop-culture trend can still be the hook
+        if remake and (remake.get("promo_angle") or remake.get("angle") == "trend-tied"):
+            remake = None
+            why.pop("remake", None)
+        if chosen.get("trend") and chosen["trend"].get("format") != "general trends":
+            chosen["trend"] = None
+        if chosen.get("promo_angle") or chosen.get("angle") in ("promotional", "trend-tied"):
+            chosen.update(promo_angle=None, angle="educational")
+        if chosen.get("content_type") in ("promotional", "news content"):
+            chosen["content_type"] = "worked example with numbers"
     if chosen.get("promo_angle"):
         chosen["content_type"] = "promotional"
     if chosen.get("trend") and chosen["trend"].get("format") in ("news content", "general trends"):
