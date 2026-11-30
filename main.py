@@ -456,6 +456,18 @@ def make_reel(history, chosen, why, slot, post_time, local):
                       **{d: remake[d] for d in learning.DIMENSIONS if remake.get(d)})
         why["remake"] = f"remaking a carousel that scored {remake['rel']:.2f}x typical: {remake.get('topic')}"
         print("Remake:", why["remake"])
+    if reels.settings().get("topics") == "own":
+        # Reels pick their own fun, relatable money topic: no news or promotional Reels (those
+        # stay carousels); a pop-culture trend can still be the hook
+        if remake and (remake.get("promo_angle") or remake.get("angle") == "trend-tied"):
+            remake = None
+            why.pop("remake", None)
+        if chosen.get("trend") and chosen["trend"].get("format") != "general trends":
+            chosen["trend"] = None
+        if chosen.get("promo_angle") or chosen.get("angle") in ("promotional", "trend-tied"):
+            chosen.update(promo_angle=None, angle="educational")
+        if chosen.get("content_type") in ("promotional", "news content"):
+            chosen["content_type"] = "worked example with numbers"
     if chosen.get("promo_angle"):
         chosen["content_type"] = "promotional"
     if chosen.get("trend") and chosen["trend"].get("format") in ("news content", "general trends"):
@@ -486,6 +498,11 @@ def make_reel(history, chosen, why, slot, post_time, local):
         trends.mark_used(t["id"])
     if remake:
         tags["remake_of"] = remake["media_id"]
+    if info.get("engine") == "reel3d":  # a 3D Reel: who directed it and which trend format it rode
+        # reel_engine, not reel_style: reel_style marks ready-made queue posts, which learning skips
+        tags.update(reel_engine="3d", reel_director=info.get("director"), reel_format=(quality or {}).get("format"))
+        for junk in ("stills", "review"):
+            shutil.rmtree(outdir / junk, ignore_errors=True)
     if slot:
         tags.update(slot=slot, post_time=post_time)
     LATEST.write_text(json.dumps({
@@ -693,6 +710,21 @@ def preview(names=None):
         print("Rendered", t, "->", out)
 
 
+def wait_for_post_time(max_minutes=150):
+    """Clock-started runs that finished early (Reel slots start ahead of time) hold the post
+    until its planned time, so the post goes out when the calendar said it would."""
+    if not slots.timed_run():
+        return
+    last = slots.latest()
+    if last.get("posted") or not (last.get("post_time") and last.get("local_day")):
+        return
+    target = slots.at(last["local_day"], last["post_time"])
+    left = (target - slots.local_now()).total_seconds()
+    if 0 < left <= max_minutes * 60:
+        print(f"Ready early; waiting {left / 60:.0f} min to post at {last['post_time']}", flush=True)
+        time.sleep(left)
+
+
 def main(cmd):
     if cmd == "preview":
         preview(sys.argv[2:])
@@ -703,6 +735,8 @@ def main(cmd):
         learning.sync(classify=gemini_json if os.environ.get("GEMINI_API_KEY") else None)
     elif cmd == "due":
         slots.cli()
+    elif cmd == "wait":
+        wait_for_post_time()
     elif cmd == "weekly":
         import weekly
         weekly.run()

@@ -28,6 +28,10 @@ on:
         type: choice
         options: [auto, reel, carousel]
         default: auto
+      test:
+        description: "Test run: make the post but don't post it or save it (download a Reel from this run's page)"
+        type: boolean
+        default: false
       timer:
         description: "Leave unticked. Set by the Cloudflare timer (timer/), so the run acts like a scheduled one"
         type: boolean
@@ -79,6 +83,7 @@ jobs:
     needs: gate
     if: needs.gate.outputs.go != 'false'
     runs-on: ubuntu-latest
+    timeout-minutes: 180  # a Claude-directed 3D Reel: up to ~60 min to write (x2 if blocked) + ~25 min to render
     concurrency:
       group: carousel
       cancel-in-progress: false
@@ -105,6 +110,8 @@ jobs:
           pip install -r requirements.txt
           playwright install --with-deps chromium
           command -v ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
+          (cd reel3d && npm ci --no-audit --no-fund)   # three.js for the 3D Reels
+          npm install -g --no-audit --no-fund @anthropic-ai/claude-code   # Claude directs the 3D Reels
       - name: Cache the backup voice model (only downloaded if edge-tts is down)
         if: steps.due.outputs.slot != ''
         uses: actions/cache@v4
@@ -136,6 +143,9 @@ jobs:
           POST_TIME: ${{ steps.due.outputs.time }}
           FORMAT: ${{ inputs.format }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          # Claude subscription login for Claude Code (made with `claude setup-token`); without it the
+          # 3D Reels are built from ready-made blocks instead
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}    # optional: free stock b-roll
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}  # optional: free stock b-roll
       - name: Keep the Reel video (download it from this run's summary page)
@@ -147,7 +157,7 @@ jobs:
           if-no-files-found: ignore
           retention-days: 30
       - name: Commit slides
-        if: steps.due.outputs.slot != ''
+        if: steps.due.outputs.slot != '' && !inputs.test
         run: |
           git config user.name "carousel-bot"
           git config user.email "carousel-bot@users.noreply.github.com"
@@ -158,7 +168,7 @@ jobs:
           exit 1
       - name: Is the post a Reel made by an earlier run?
         id: reel
-        if: steps.due.outputs.slot != '' && vars.AUTO_PUBLISH == 'true'
+        if: steps.due.outputs.slot != '' && vars.AUTO_PUBLISH == 'true' && !inputs.test
         # a rerun after a failed publish reuses the saved post, but a Reel's MP4 is not in git
         run: |
           python - >> "$GITHUB_OUTPUT" <<'PY'
@@ -175,9 +185,14 @@ jobs:
           path: posts
           run-id: ${{ steps.reel.outputs.run_id }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Wait for the planned post time (Reel slots start early)
+        if: steps.due.outputs.slot != '' && vars.AUTO_PUBLISH == 'true' && !inputs.test
+        run: python main.py wait
+        env:
+          TIMER: ${{ inputs.timer }}
       - name: Publish (only when AUTO_PUBLISH is true)
         id: publish
-        if: steps.due.outputs.slot != '' && vars.AUTO_PUBLISH == 'true'
+        if: steps.due.outputs.slot != '' && vars.AUTO_PUBLISH == 'true' && !inputs.test
         run: python main.py publish
         env:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}

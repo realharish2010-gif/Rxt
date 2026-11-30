@@ -55,6 +55,22 @@ DEFAULTS = {
     "sfx_volume": 0.6,
     "max_broll_scenes": 3,  # stock footage only behind text scenes, only when an API key is set
     "quality": {"min_score": 7, "min_each": 6},  # Gemini's 1-10 scores the video must reach
+    # "claude3d": Claude (Claude Code on the Claude subscription) writes a brand-new 3D scene for every
+    # Reel, see reels3d.py and reel3d/DIRECTOR.md. "voice": the older Gemini voice-over Reels below.
+    "style": "claude3d",
+    # Harish wants the best quality and doesn't mind using more of the subscription (2026-11-30)
+    "claude_model": "opus",  # the strongest model; falls back to claude_fallback_model when busy
+    "claude_fallback_model": "sonnet",
+    "claude_effort": "high",
+    # pacing so the subscription lasts the week (Harish, 2026-11-30): Claude Code's own cost estimate
+    # per Reel is logged to claude_usage.json; past 70% of the weekly budget the cheaper fallback model
+    # directs, past 100% the ready-made 3D blocks are used until older runs drop out of the 7 days
+    "claude_weekly_budget_usd": 50,
+    "claude_max_turns": 200,
+    "claude_minutes": 60,  # time Claude gets to direct one Reel before the slot falls back
+    "motion_blur": 3,
+    "topics": "shared",  # "own": Reels skip news/promotional types and pick their own topics
+    "lead_minutes": 90,  # Reel slot runs start this early so the Reel is ready at the planned time  # sub-frames averaged per video frame (1 = off); smoother motion, slower render
 }
 
 SCENE_TYPES = {
@@ -208,7 +224,15 @@ def as_carousel(data):
     return {"topic": data.get("topic"), "slides": slides, "caption": data.get("caption")}
 
 
-def review_script(data, ask):
+# Reels may show growth at an assumed rate (Harish's call, 2026-11-30), as long as it is plainly
+# an illustration. This is the exact allowance given to Claude and to the checker.
+ILLUSTRATION_OK = ("- an illustration of growth at a clearly labelled ASSUMED yearly rate (e.g. 'at an assumed 12% a "
+                   "year'), computed correctly, with an on-screen line that returns vary and aren't guaranteed. "
+                   "It is NOT promising returns. Block it only if the rate is presented as certain or expected, "
+                   "names a product, or the disclaimer is missing.\n")
+
+
+def review_script(data, ask, allow_illustration=False):
     """A strict editor pass on every Reel. Only real problems (a broken Rule, a wrong or made-up
     fact) block it; style notes go back to the writer for the next draft but never cost the
     slot its Reel. Returns (ok, blocking problems, style notes)."""
@@ -230,7 +254,7 @@ Do NOT flag as blocking:
   personalised advice.
 - hook length: it is checked in code (this hook has {hook_words} spoken words, the limit is 8).
 - a clearly hypothetical example number ("say you save Rs 2,000 a month").
-Script: {json.dumps(data, ensure_ascii=False)}
+{ILLUSTRATION_OK if allow_illustration else ""}Script: {json.dumps(data, ensure_ascii=False)}
 Return ONLY JSON: {{"blocking": ["..."], "notes": ["..."]}}"""
     r = ask(prompt, lambda d: isinstance(d.get("blocking"), list))
     blocking = [str(x) for x in r.get("blocking", [])][:6]
@@ -343,6 +367,9 @@ Return ONLY JSON: {{"scores": {{"hook": 0, "readability": 0, "pacing": 0, "audio
 
 def build(history, chosen, ask, outdir, remake=None):
     """Script -> video -> quality gate. Returns (script, render info, quality) or None."""
+    if settings().get("style") == "claude3d":
+        import reels3d
+        return reels3d.build(history, chosen, ask, outdir, remake)
     import reel_render
     feedback = ""
     for attempt in range(2):

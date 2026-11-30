@@ -1,0 +1,790 @@
+"""3D Reels directed by Claude: every Reel is a brand-new Three.js scene, written from scratch.
+
+How a Reel is made in the calendar's Reel slot (config.json "reels", style "claude3d"):
+  1. main.make_reel plans the post as usual (content type, topic area, trends, promo rules)
+  2. Claude Code runs headless on GitHub Actions with Harish's Claude subscription
+     (secret CLAUDE_CODE_OAUTH_TOKEN, made with `claude setup-token`). It reads
+     reel3d/DIRECTOR.md, picks a trend format and idea, writes posts/<run>/scene.js (a scene
+     module built on the toolbox in reel3d/kit.js), previews it with `python reels3d.py stills`,
+     looks at the frames, fixes what is off, and writes posts/<run>/meta.json
+  3. this file renders the scene frame by frame in headless Chromium (WebGL), makes music and
+     sound effects that hit on the scene's events, and encodes a 1080x1920 MP4 for Instagram
+  4. a compliance check (Gemini, the same Rules as every post) reads the on-screen text and caption
+  5. anything failing falls back: a Reel from ready-made blocks (reel3d/blocks.js) written by
+     Gemini, else the slot posts a carousel
+
+Commands (run from the repo root):
+  python reels3d.py stills <scene.js|story.json> [t1 t2 ...]   frames + sheet.jpg next to the scene
+  python reels3d.py render <scene.js|story.json> [out.mp4]     the finished video
+  python reels3d.py sample                                     renders the sample story to previews/
+"""
+import functools
+import http.server
+import json
+import os
+import pathlib
+import random
+import shutil
+import subprocess
+import sys
+import threading
+import time
+
+import numpy as np
+
+ROOT = pathlib.Path(__file__).parent
+CFG = json.loads((ROOT / "config.json").read_text())
+KIT = ROOT / "reel3d"
+W, H, FPS, SR = 1080, 1920, 30, 48000
+GL_ARGS = ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"]
+
+
+# ---------------------------------------------------------------- headless studio
+
+class Studio:
+    """The scene open in headless Chromium: boot() once, then shot(t) for any time t."""
+
+    def __init__(self, scene):
+        self.scene = pathlib.Path(scene).resolve()
+        rel = self.scene.relative_to(ROOT.resolve()).as_posix()
+        kind = "story" if self.scene.suffix == ".json" else "scene"
+        handler = functools.partial(_Quiet, directory=str(ROOT))
+        self.srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
+        threading.Thread(target=self.srv.serve_forever, daemon=True).start()
+        self.url = f"http://127.0.0.1:{self.srv.server_port}/reel3d/studio.html?{kind}=/{rel}&v={time.time():.0f}"
+        self.errors = []
+
+    def __enter__(self):
+        from playwright.sync_api import sync_playwright
+        self.pw = sync_playwright().start()
+        self.browser = self.pw.chromium.launch(executable_path=os.environ.get("CHROMIUM_PATH") or None, args=GL_ARGS)
+        self.page = self.browser.new_page(viewport={"width": W, "height": H})
+        self.page.on("pageerror", lambda e: self.errors.append(str(e)))
+        self.page.on("console", lambda m: m.type == "error" and "favicon" not in m.text and self.errors.append(m.text))
+        self.page.goto(self.url)
+        self.page.wait_for_function("window.READY === true", timeout=60000)
+        try:
+            self.info = self.page.evaluate("boot()")
+        except Exception as e:
+            raise RuntimeError(f"the scene did not start: {e}\n" + "\n".join(self.errors[-5:]))
+        return self
+
+    def shot(self, t, **kw):
+        self.page.evaluate(f"renderAt({t:.4f})")
+        return self.page.screenshot(**kw)
+
+    def __exit__(self, *a):
+        self.browser.close()
+        self.pw.stop()
+        self.srv.shutdown()
+
+
+class _Quiet(http.server.SimpleHTTPRequestHandler):
+    def log_message(self, *a):
+        pass
+
+    def end_headers(self):
+        self.send_header("Cache-Control", "no-store")
+        super().end_headers()
+
+
+def ensure_kit():
+    """three.js for the studio (installed once per run; node_modules is not in git)."""
+    if not (KIT / "node_modules" / "three" / "build" / "three.module.js").exists():
+        subprocess.run(["npm", "ci", "--no-audit", "--no-fund"], cwd=KIT, check=True)
+
+
+def stills(scene, times=None, out=None):
+    """Frames at the given times (default: 12 across the video) + one contact sheet, so a
+    director (Claude) can look at the whole Reel in one image. Returns (info, sheet path)."""
+    from PIL import Image
+    ensure_kit()
+    scene = pathlib.Path(scene)
+    out = pathlib.Path(out or scene.parent / "stills")
+    shutil.rmtree(out, ignore_errors=True)
+    out.mkdir(parents=True)
+    with Studio(scene) as st:
+        info = st.info
+        d = info["duration"]
+        ts = [float(x) for x in times] if times else [round(d * (i + .5) / 12, 2) for i in range(12)]
+        files = []
+        for t in ts:
+            f = out / f"t{t:06.2f}.jpg"
+            st.shot(min(t, d - .01), path=str(f), type="jpeg", quality=82)
+            files.append(f)
+        errors = st.errors
+    cols = min(6, len(files))
+    rows = (len(files) + cols - 1) // cols
+    sheet = Image.new("RGB", (cols * 360, rows * 640), "white")
+    for i, f in enumerate(files):
+        sheet.paste(Image.open(f).resize((360, 640)), ((i % cols) * 360, (i // cols) * 640))
+    sheet.save(out / "sheet.jpg", quality=85)
+    print(json.dumps({"duration": info["duration"], "events": len(info["events"]), "cuts": info.get("cuts"),
+                      "frames": [f.name for f in files], "sheet": str(out / "sheet.jpg"), "errors": errors[-8:]}, indent=1))
+    return info, out / "sheet.jpg"
+
+
+def tile(files, out, cols, w=216, h=384, labels=None):
+    """Contact sheet of frames, optionally with a time label on each."""
+    from PIL import Image, ImageDraw
+    rows = (len(files) + cols - 1) // cols
+    sheet = Image.new("RGB", (cols * w, rows * h), "white")
+    d = ImageDraw.Draw(sheet)
+    for i, f in enumerate(files):
+        x, y = (i % cols) * w, (i // cols) * h
+        sheet.paste(Image.open(f).convert("RGB").resize((w, h)), (x, y))
+        if labels:
+            d.rectangle([x, y, x + 54, y + 20], fill="black")
+            d.text((x + 4, y + 4), labels[i], fill="white")
+    sheet.save(out, quality=84)
+    return out
+
+
+def review(scene, out=None):
+    """The director's 'watch it' pass: the hook frame by frame (every 0.2 s for 3 s) and the
+    whole Reel every 0.5 s, as two labelled sheets (hook.jpg, film.jpg). Motion, pacing and
+    dead spots show up here in a way 12 stills can't."""
+    ensure_kit()
+    scene = pathlib.Path(scene)
+    out = pathlib.Path(out or scene.parent / "review")
+    shutil.rmtree(out, ignore_errors=True)
+    out.mkdir(parents=True)
+    with Studio(scene) as st:
+        d = st.info["duration"]
+        hook_t = [round(i * .2, 2) for i in range(16)]
+        film_t = [round(i * .5, 2) for i in range(int(d / .5) + 1) if i * .5 < d]
+        shots = {}
+        for t in sorted(set(hook_t + film_t)):
+            f = out / f"f{t:06.2f}.jpg"
+            st.shot(min(t, d - .01), path=str(f), type="jpeg", quality=70)
+            shots[t] = f
+        errors = st.errors
+    tile([shots[t] for t in hook_t], out / "hook.jpg", 8, labels=[f"{t:.1f}s" for t in hook_t])
+    tile([shots[t] for t in film_t], out / "film.jpg", 10, labels=[f"{t:.1f}s" for t in film_t])
+    for f in shots.values():
+        f.unlink()
+    print(json.dumps({"duration": d, "hook": str(out / "hook.jpg"), "film": str(out / "film.jpg"), "errors": errors[-8:]}, indent=1))
+    return out
+
+
+# ---------------------------------------------------------------- music and sound effects
+
+def _hz(m):
+    return 440 * 2 ** ((m - 69) / 12)
+
+
+def _env(n, a, d):
+    t = np.arange(n) / SR
+    return np.minimum(t / max(a, 1e-4), 1) * np.exp(-t / d)
+
+
+def music(seconds, bpm, seed, style=None):
+    """An upbeat, royalty-free loop made from scratch, locked to the scene's tempo so cuts land on
+    the beat. Styles: 'bounce' (four-on-the-floor pop/house) or 'trap' (half-time 808s and hat rolls)."""
+    rng = np.random.default_rng(seed)
+    style = style or rng.choice(["bounce", "bounce", "trap"])
+    n = int(seconds * SR)
+    beat = 60 / bpm
+    out = np.zeros(n)
+    root = int(rng.choice([45, 47, 48, 50, 52]))
+    prog = [[0, 7, 9, 5], [9, 5, 0, 7], [0, 5, 9, 7], [0, 3, 8, 10]][rng.integers(4)]
+    minor = prog == [0, 3, 8, 10]
+
+    def add(x, t, g=1.0):
+        i = int(t * SR)
+        if i >= n or i < 0:
+            return
+        x = x[:n - i]
+        out[i:i + len(x)] += x * g
+
+    def kick():
+        L = int(.32 * SR); t = np.arange(L) / SR
+        return np.sin(2 * np.pi * np.cumsum(42 + 130 * np.exp(-t * 32)) / SR) * np.exp(-t * 8)
+
+    def hat(open_=False):
+        L = int((.18 if open_ else .05) * SR); x = rng.standard_normal(L)
+        x = x - np.convolve(x, np.ones(3) / 3, "same")
+        return x * np.exp(-np.arange(L) / SR * (18 if open_ else 75)) * .3
+
+    def clap():
+        L = int(.22 * SR); x = rng.standard_normal(L) * np.exp(-np.arange(L) / SR * 22)
+        return np.convolve(x, np.ones(6) / 6, "same") * .5
+
+    def pluck(m, d=.28):
+        L = int(d * SR); t = np.arange(L) / SR; f = _hz(m)
+        return (np.sign(np.sin(2 * np.pi * f * t)) * .3 + np.sin(2 * np.pi * f * t)) * np.exp(-t * 11)
+
+    def sub(m, d):
+        L = int(d * SR); t = np.arange(L) / SR
+        f = _hz(m) * (1 + .5 * np.exp(-t * 25))
+        return np.tanh(2.5 * np.sin(2 * np.pi * np.cumsum(f) / SR)) * np.minimum(1, (d - t) / .05) * .6
+
+    bar = 4 * beat
+    k = 0
+    while k * bar < seconds:
+        t0 = k * bar
+        deg = prog[k % 4]
+        third = 3 if (minor or deg in (9, 2, 4)) else 4
+        chord = [root + 12 + deg, root + 12 + deg + third, root + 19 + deg]
+        intro = t0 < bar * .99  # first bar: lighter, so the hook's impact hits harder
+        for b in range(4):
+            tb = t0 + b * beat
+            if style == "bounce":
+                if not intro or b >= 2:
+                    add(kick(), tb, .9)
+                add(hat(), tb + beat / 2, .55)
+                if b % 2 == 1:
+                    add(clap(), tb, .55)
+                add(sub(root + deg - 12, beat * .45), tb + beat / 2, .55)
+            else:  # trap: kick on 1 and the "and" of 3, snare on 3, rolling hats
+                if b == 0 or (b == 2 and not intro):
+                    add(kick(), tb, .95)
+                if b == 2:
+                    add(clap(), tb, .7)
+                rolls = 4 if (b == 3 and k % 2) else 2
+                for r in range(rolls):
+                    add(hat(), tb + r * beat / rolls, .45)
+                if b in (0, 2):
+                    add(sub(root + deg - 12, beat * 1.6), tb, .7)
+        for j in range(8):  # plucky chord arpeggio on eighths
+            if not intro or j >= 4:
+                add(pluck(chord[[0, 1, 2, 1, 0, 2, 1, 2][j]] + 12), t0 + j * beat / 2, .12)
+        L = int(bar * SR)
+        tt = np.arange(L) / SR
+        pad = sum(np.sin(2 * np.pi * _hz(m) * tt) + .3 * np.sin(2 * np.pi * _hz(m) * 1.004 * tt) for m in chord)
+        add(pad * np.minimum(1, tt / .3) * np.minimum(1, (bar - tt) / .2), t0, .03)
+        k += 1
+    t = np.arange(n) / SR
+    out *= np.minimum(1, t / .05) * np.minimum(1, (seconds - t) / .6)
+    return out / (np.abs(out).max() + 1e-9), style
+
+
+def sfx(kind, rng, length=1.0):
+    t = lambda L: np.arange(L) / SR  # noqa: E731
+    if kind == "whoosh":
+        L = int(.45 * SR); x = rng.standard_normal(L); y = np.zeros(L); v = 0.0
+        for i in range(L):
+            a = .02 + .3 * np.sin(np.pi * i / L) ** 2
+            v += a * (x[i] - v); y[i] = v
+        return y * np.sin(np.pi * t(L) / (L / SR)) ** 2 * 1.4
+    if kind in ("impact", "boom", "reveal"):
+        L = int(.9 * SR); tl = t(L)
+        body = np.sin(2 * np.pi * np.cumsum(38 + 110 * np.exp(-tl * 18)) / SR) * np.exp(-tl * 4.5)
+        crack = rng.standard_normal(L) * np.exp(-tl * 30) * .5
+        x = body + crack
+        if kind == "reveal":
+            for f in (1568, 2093, 2637):
+                x += .25 * np.sin(2 * np.pi * f * tl) * np.exp(-tl * 4)
+        return x * (.9 if kind == "boom" else 1)
+    if kind == "boing":
+        L = int(.45 * SR); tl = t(L)
+        f = 180 + 260 * np.sin(tl * 28) * np.exp(-tl * 6)
+        return np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-tl * 6) * .7
+    if kind == "pop":
+        L = int(.12 * SR); tl = t(L)
+        return np.sin(2 * np.pi * np.cumsum(1100 - 5000 * tl) / SR) * np.exp(-tl * 38) * .8
+    if kind in ("clink", "cash"):
+        L = int(.4 * SR); tl = t(L); f0 = 2200 + rng.random() * 900
+        x = sum(np.sin(2 * np.pi * f0 * r * tl) * np.exp(-tl * (16 + r * 6)) for r in (1, 1.51, 2.33, 3.1)) * .35
+        if kind == "cash":
+            x = x + .4 * np.sin(2 * np.pi * 2637 * tl) * np.exp(-tl * 5)
+        return x
+    if kind == "ding":
+        L = int(.9 * SR); tl = t(L)
+        return (np.sin(2 * np.pi * 1318.5 * tl) + .5 * np.sin(2 * np.pi * 1975.5 * tl)) * np.exp(-tl * 5) * .5
+    if kind == "buzz":
+        L = int(.5 * SR); tl = t(L)
+        gate = (np.sin(2 * np.pi * 9 * tl) > -.2).astype(float)
+        return np.sign(np.sin(2 * np.pi * 155 * tl)) * gate * np.exp(-tl * 2) * .25
+    if kind == "tick":
+        L = int(.05 * SR); return rng.standard_normal(L) * np.exp(-t(L) * 160) * .9
+    if kind == "thunk":
+        L = int(.25 * SR); tl = t(L)
+        return np.sin(2 * np.pi * np.cumsum(120 + 200 * np.exp(-tl * 40)) / SR) * np.exp(-tl * 18)
+    if kind == "riser":
+        L = int(max(.3, length) * SR); tl = t(L); x = rng.standard_normal(L)
+        x = np.convolve(x, np.ones(10) / 10, "same") + .3 * np.sin(2 * np.pi * np.cumsum(200 + 1400 * (tl / tl[-1]) ** 2) / SR)
+        return x * (tl / tl[-1]) ** 2 * .6
+    if kind == "sad":  # wah-wah-wah-waaah
+        out = []
+        for i, m in enumerate([63, 62, 61, 60]):
+            L = int((.28 if i < 3 else .8) * SR); tl = t(L)
+            f = _hz(m - 12) * (1 + .02 * np.sin(2 * np.pi * 6 * tl) * (i == 3))
+            out.append(np.tanh(2 * np.sin(2 * np.pi * np.cumsum(f * np.ones(L)) / SR)) * np.minimum(1, tl / .03) * np.exp(-tl * 1.5) * .35)
+        return np.concatenate(out)
+    if kind == "scratch":
+        L = int(.35 * SR); tl = t(L); x = rng.standard_normal(L)
+        return np.convolve(x, np.ones(5) / 5, "same") * np.abs(np.sin(2 * np.pi * 7 * tl)) * .7
+    return np.zeros(1)
+
+
+def soundtrack(info, seed, out):
+    """Music (a track in assets/music/ if present, else generated at the scene's tempo) plus sound
+    effects on every event; the music dips right before a reveal so the hit lands."""
+    d = info["duration"]
+    n = int(d * SR)
+    rng = np.random.default_rng(seed)
+    tracks = sorted(p for p in (ROOT / "assets" / "music").glob("*") if p.suffix.lower() in (".mp3", ".wav", ".m4a", ".ogg"))
+    if tracks:
+        import reel_render
+        pick = random.Random(seed).choice(tracks)
+        bed = reel_render.read_audio(pick)
+        bed = np.tile(bed, n // max(1, len(bed)) + 1)[:n]
+        name = pick.name
+    else:
+        bed, style = music(d, info.get("bpm") or 120, seed, (info.get("music") or {}).get("style"))
+        name = f"generated ({style}, {info.get('bpm') or 120} bpm)"
+    bed = bed[:n] if len(bed) >= n else np.pad(bed, (0, n - len(bed)))
+    gain = np.full(n, .55)
+    fx = np.zeros(n)
+    for e in info["events"]:
+        k = e.get("kind")
+        x = sfx(k, rng, float(e.get("len", 1)))
+        i = int(float(e["t"]) * SR)
+        if k == "riser":
+            i = max(0, i)
+        if 0 <= i < n:
+            x = x[:n - i]
+            fx[i:i + len(x)] += x * float(e.get("gain", 1)) * .8
+        if k in ("reveal", "drop"):
+            a, b = max(0, i - int(.4 * SR)), i
+            gain[a:b] = np.minimum(gain[a:b], .12)
+    mix = bed * gain + fx
+    mix = np.tanh(mix * 1.1) * .9
+    stereo = np.stack([mix, mix], 1)
+    import wave
+    with wave.open(str(out), "wb") as w:
+        w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR)
+        w.writeframes((np.clip(stereo, -1, 1) * 32767).astype("<i2").tobytes())
+    return name
+
+
+# ---------------------------------------------------------------- render
+
+def render(scene, video, seed=None, blur=None):
+    """scene.js / story.json -> 1080x1920 30 fps H.264 MP4 with music and effects (+ cover.jpg).
+    blur = sub-frames averaged per frame over a 180-degree shutter (real motion blur)."""
+    ensure_kit()
+    if blur is None:
+        try:
+            blur = int(settings().get("motion_blur", 1))
+        except Exception:
+            blur = 1
+    blur = max(1, blur)
+    video = pathlib.Path(video)
+    video.parent.mkdir(parents=True, exist_ok=True)
+    seed = seed if seed is not None else random.randrange(1 << 30)
+    t0 = time.time()
+    with Studio(scene) as st:
+        info = st.info
+        d = float(info["duration"])
+        assert 5 <= d <= 75, f"a {d:.1f}s Reel is too short or too long"
+        audio = video.with_name("mix.wav")
+        track = soundtrack(info, seed, audio)
+        enc = subprocess.Popen(
+            ["ffmpeg", "-v", "error", "-y", "-f", "image2pipe", "-c:v", "mjpeg", "-framerate", str(FPS), "-i", "-",
+             "-i", str(audio), "-map", "0:v", "-map", "1:a",
+             "-c:v", "libx264", "-preset", os.environ.get("X264_PRESET", "medium"), "-crf", "18", "-pix_fmt", "yuv420p",
+             "-profile:v", "high", "-level", "4.1", "-r", str(FPS), "-g", str(FPS * 2),
+             "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-c:a", "aac", "-b:a", "192k", "-ar", "48000",
+             "-movflags", "+faststart", "-shortest", str(video)],
+            stdin=subprocess.PIPE, stderr=subprocess.PIPE)
+        cover_t = min(float(info.get("cover", .6)), d - .1)
+        frames = int(round(d * FPS))
+        # SwiftShader already uses every core, so extra browsers only help on big machines (opt-in)
+        workers = max(1, min(int(os.environ.get("RENDER_WORKERS") or 1), 6)) if frames > 60 else 1
+        if workers > 1:
+            # several browsers render interleaved frames into a temp folder; this one feeds ffmpeg in order
+            import concurrent.futures as cf
+            import tempfile
+            tmp = pathlib.Path(tempfile.mkdtemp(prefix="reel3d-"))
+            import multiprocessing as mp
+            with cf.ProcessPoolExecutor(workers - 1, mp_context=mp.get_context("spawn")) as pool:
+                futs = [pool.submit(_render_part, str(scene), str(tmp), k, workers, frames, blur) for k in range(1, workers)]
+                for f in range(frames):
+                    if f % workers == 0:
+                        shot = st.shot(f / FPS, type="jpeg", quality=92) if blur == 1 else _blurred(st, f / FPS, blur)
+                    else:
+                        fp = tmp / f"{f:05d}.jpg"
+                        while not fp.exists():
+                            bad = [x for x in futs if x.done() and x.exception()]
+                            if bad:
+                                raise RuntimeError(f"a render worker failed: {bad[0].exception()}")
+                            time.sleep(.05)
+                        shot = fp.read_bytes()
+                        fp.unlink()
+                    enc.stdin.write(shot)
+                    if abs(f / FPS - cover_t) < .5 / FPS:
+                        video.with_name("cover.jpg").write_bytes(shot)
+                    if f % 150 == 0:
+                        print(f"  frame {f}/{frames} ({time.time() - t0:.0f}s, {workers} browsers)", flush=True)
+            shutil.rmtree(tmp, ignore_errors=True)
+        for f in range(frames if workers == 1 else 0):
+            t = f / FPS
+            shot = st.shot(t, type="jpeg", quality=92) if blur == 1 else _blurred(st, t, blur)
+            enc.stdin.write(shot)
+            if abs(t - cover_t) < .5 / FPS:
+                video.with_name("cover.jpg").write_bytes(shot)
+            if f % 150 == 0:
+                print(f"  frame {f}/{frames} ({time.time() - t0:.0f}s)", flush=True)
+        errors = st.errors
+    enc.stdin.close()
+    err = enc.stderr.read().decode()
+    if enc.wait():
+        raise RuntimeError("ffmpeg failed: " + err[-800:])
+    audio.unlink(missing_ok=True)
+    if errors:
+        print("Scene console errors:", errors[-5:])
+    print(f"Rendered {video} ({d:.1f}s, {video.stat().st_size / 1e6:.1f} MB, {time.time() - t0:.0f}s)")
+    return {"duration": round(d, 1), "music": track, "cover_ms": int(cover_t * 1000), "seed": seed,
+            "events": len(info["events"]), "cuts": info.get("cuts") or [], "engine": "reel3d"}
+
+
+def _render_part(scene, tmp, k, n, frames, blur):
+    """Worker process: render frames k, k+n, k+2n... to tmp/NNNNN.jpg (written atomically)."""
+    tmp = pathlib.Path(tmp)
+    with Studio(scene) as st:
+        for f in range(k, frames, n):
+            shot = st.shot(f / FPS, type="jpeg", quality=92) if blur == 1 else _blurred(st, f / FPS, blur)
+            part = tmp / f"{f:05d}.part"
+            part.write_bytes(shot)
+            part.rename(tmp / f"{f:05d}.jpg")
+    return True
+
+
+def _blurred(st, t, n, shutter=.5):
+    """Average n sub-frames spread over the shutter (centred on t) into one JPEG."""
+    import io
+    import numpy as np
+    from PIL import Image
+    acc = None
+    for k in range(n):
+        tt = max(0.0, t + (k / (n - 1) - .5) * shutter / FPS) if n > 1 else t
+        img = np.asarray(Image.open(io.BytesIO(st.shot(tt, type="jpeg", quality=95))), dtype=np.float32)
+        acc = img if acc is None else acc + img
+    out = io.BytesIO()
+    Image.fromarray((acc / n).round().astype(np.uint8)).save(out, "JPEG", quality=92)
+    return out.getvalue()
+
+
+# ---------------------------------------------------------------- Claude as director
+
+def settings():
+    import reels
+    return reels.settings()
+
+
+def brief(chosen, history, remake=None):
+    """What this Reel should be about, from the same planning as every other post."""
+    import learning
+    lines = [f"Brand: {CFG['brand']} ({CFG['handle']}). Audience and business: {CFG['niche']}",
+             f"Voice: {CFG.get('voice', '')}",
+             f"RULES (always win): {CFG.get('rules', '')}",
+             f"Content type: {chosen.get('content_type') or chosen.get('angle')}; topic area: {chosen.get('topic_area')}; hook style: {chosen.get('hook_style')}",
+             f"Call to action to end on (in your own words): {CFG.get('cta')}"]
+    t = chosen.get("trend")
+    if t:
+        lines.append(f"Tie it to this trend: {t.get('headline')} ({t.get('source')}, {t.get('link')}). "
+                     f"Angle: {t.get('angle') or t.get('why') or ''}")
+    if chosen.get("promo_angle"):
+        import promo
+        lines.append("This is a PROMOTIONAL Reel about RXT itself. " + promo.prompt_block(chosen["promo_angle"], 7).split("FORMAT:")[0]
+                     + "\nOnly claim what is in this list of facts: " + json.dumps(CFG.get("promotional", {}).get("facts", [])))
+    if illustration_ok(chosen):
+        lines.append("ALLOWED in this Reel, as the one exception to 'never imply returns': growth at a clearly "
+                     "labelled ASSUMED yearly rate (say 'at an assumed 12% a year'), computed in code, with this "
+                     "line on screen while the numbers show: 'Illustration at an assumed X% yearly return. Real "
+                     "returns vary and aren't guaranteed.' Never name a product, never say it is expected or certain. "
+                     "Plain-saving maths is still great; use growth only when the story needs it.")
+    if remake:
+        lines.append(f"Remake a proven post as a Reel (same core idea, new video): topic {remake.get('topic')!r}, hook {remake.get('hook')!r}")
+    past = [h for h in history if h.get("format") == "reel"][-12:]
+    if past:
+        lines.append("Recent Reels (do something different in idea, format and look): "
+                     + "; ".join(f"{h.get('topic')} [{h.get('reel_format', '?')}]" for h in past))
+    try:  # what has actually worked: our Claude-made Reels ranked by format, best hooks first
+        mine = [p for p in learning.scored(learning.measured_posts()) if p.get("reel_format")]
+        if mine:
+            rows = learning.ranking(mine, "reel_format")
+            lines.append("How your past Reel formats performed (1.0 = a typical post; lean toward what works, "
+                         "but still try new formats sometimes): " + "; ".join(f"{o}: {r:.2f}x over {n}" for o, r, n, _ in rows[:8]))
+            best = sorted(mine, key=lambda p: p["rel"], reverse=True)[:3]
+            lines.append("Best Reel hooks so far: " + "; ".join(f"{p.get('hook')!r} ({p['rel']:.2f}x)" for p in best))
+    except Exception as e:
+        print("Reel format stats unavailable:", e)
+    lines.append("Topics already covered recently (pick a fresh one): " + "; ".join(h.get("topic", "") for h in history[-30:]))
+    try:
+        lines.append(learning.prompt_block(chosen))
+    except Exception:
+        pass
+    return "\n".join(lines)
+
+
+USAGE = ROOT / "claude_usage.json"
+
+
+def usage_log():
+    try:
+        return json.loads(USAGE.read_text())
+    except Exception:
+        return []
+
+
+def week_spend(now=None):
+    """Claude Code's estimated cost of the Reels it directed in the last 7 days."""
+    import datetime as dt
+    now = now or dt.datetime.now(dt.timezone.utc)
+    total = 0.0
+    for u in usage_log():
+        try:
+            if now - dt.datetime.fromisoformat(u["at"]) < dt.timedelta(days=7):
+                total += float(u.get("cost_usd") or 0)
+        except Exception:
+            pass
+    return total
+
+
+def pick_model():
+    """Model for today's Reel under the weekly budget: the best model while there is room, the
+    fallback model when the week is getting tight, None (use the ready-made blocks) when it's spent."""
+    s = settings()
+    budget = float(s.get("claude_weekly_budget_usd") or 0)
+    spent = week_spend()
+    best, light = s.get("claude_model") or "", s.get("claude_fallback_model") or ""
+    if not budget:
+        return best
+    print(f"Claude budget: ${spent:.2f} of ${budget:.0f} used in the last 7 days")
+    if spent < .7 * budget:
+        return best
+    if spent < budget:
+        print("::notice::The week's Claude budget is getting tight; the lighter model directs today")
+        return light or best
+    print("::warning::The week's Claude budget is spent; using the ready-made 3D blocks today")
+    return None
+
+
+def log_usage(res, model, seconds):
+    log = usage_log()
+    import datetime as dt
+    log.append({"at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"), "model": model or "default",
+                "cost_usd": round(float(res.get("total_cost_usd") or 0), 3), "turns": res.get("num_turns"),
+                "seconds": round(seconds), "error": res.get("subtype") if res.get("is_error") else None})
+    USAGE.write_text(json.dumps(log[-200:], indent=1))
+
+
+def claude_available():
+    return bool(os.environ.get("CLAUDE_CODE_OAUTH_TOKEN") or os.environ.get("ANTHROPIC_API_KEY")) and shutil.which("claude")
+
+
+def direct(outdir, chosen, history, remake=None, feedback=""):
+    """Claude Code writes outdir/scene.js + meta.json (previewing and fixing it itself).
+    Returns meta or None."""
+    s = settings()
+    outdir = pathlib.Path(outdir).resolve()
+    outdir.mkdir(parents=True, exist_ok=True)
+    (outdir / "brief.md").write_text(brief(chosen, history, remake) + feedback)
+    rel = outdir.relative_to(ROOT.resolve()).as_posix()
+    prompt = f"""You are the director of today's Instagram Reel for RXT. Read reel3d/DIRECTOR.md first and follow it.
+The brief for this Reel is in {rel}/brief.md.
+Write the scene to {rel}/scene.js and the post details to {rel}/meta.json, preview with
+`python reels3d.py stills {rel}/scene.js`, look at {rel}/stills/sheet.jpg (and single frames when
+needed), and keep fixing. Before you finish, do the critic pass in DIRECTOR.md ("Watch it like a
+viewer"): run `python reels3d.py review {rel}/scene.js`, compare it with the reference Reels in
+reel3d/reference/, write {rel}/critique.md, and fix until every score is 8 or more. Do not render
+the final video and do not touch any other file."""
+    cmd = ["claude", "-p", prompt, "--output-format", "json", "--max-turns", str(s.get("claude_max_turns", 80)),
+           "--permission-mode", "acceptEdits",
+           "--allowedTools", "Read,Write,Edit,Glob,Grep,Bash(python reels3d.py stills:*),Bash(python3 reels3d.py stills:*),Bash(python reels3d.py review:*),Bash(python3 reels3d.py review:*),Bash(ls:*),Bash(cat:*)"]
+    model = pick_model()
+    if model is None:
+        return None
+    if model:
+        cmd += ["--model", model]
+        if s.get("claude_fallback_model") and s["claude_fallback_model"] != model:
+            cmd += ["--fallback-model", s["claude_fallback_model"]]
+    if s.get("claude_effort"):
+        cmd += ["--effort", s["claude_effort"]]
+    t0 = time.time()
+    try:
+        r = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, timeout=s.get("claude_minutes", 35) * 60)
+    except subprocess.TimeoutExpired:
+        print("::warning::Claude ran out of time directing the Reel")
+        return None
+    print(f"Claude directed the Reel in {time.time() - t0:.0f}s (exit {r.returncode})")
+    try:
+        res = json.loads(r.stdout)
+        log_usage(res, model, time.time() - t0)
+        print("Claude:", str(res.get("result", ""))[:1500])
+        if res.get("is_error"):
+            print("::warning::Claude Code reported an error:", res.get("subtype"))
+    except Exception:
+        print((r.stdout or "")[-1500:], (r.stderr or "")[-1500:])
+    if not (outdir / "scene.js").exists() or not (outdir / "meta.json").exists():
+        print("::warning::Claude did not finish the scene")
+        return None
+    try:
+        meta = json.loads((outdir / "meta.json").read_text())
+        assert meta.get("caption") and meta.get("topic") and meta.get("hook"), "meta.json needs topic, hook and caption"
+        return meta
+    except Exception as e:
+        print(f"::warning::meta.json is not usable: {e}")
+        return None
+
+
+def as_script(meta):
+    """meta.json in the shape reels.review_script / reels.as_carousel expect."""
+    shown = meta.get("on_screen") or []
+    scenes = [{"type": "hook", "say": meta["hook"], "text": meta["hook"]}]
+    scenes += [{"type": "statement", "say": str(x), "text": str(x)} for x in shown]
+    scenes.append({"type": "cta", "say": meta.get("cta", ""), "text": meta.get("cta", "")})
+    return {"topic": meta["topic"], "scenes": scenes, "caption": meta["caption"], "format": meta.get("format")}
+
+
+def illustration_ok(chosen):
+    """Growth at an assumed rate is allowed in Reels (with the disclaimer), never in promotional ones."""
+    return bool(settings().get("illustrative_returns")) and not chosen.get("promo_angle")
+
+
+def compliance(script, chosen, ask):
+    """Same Rules as every post: blocking problems only (a broken Rule or a made-up fact)."""
+    import reels
+    import promo
+    import trends
+    ok, problems, notes = reels.review_script(script, ask, allow_illustration=illustration_ok(chosen))
+    if ok and chosen.get("promo_angle"):
+        ok, problems = promo.check(reels.as_carousel(script), ask)
+    elif ok and chosen.get("trend"):
+        t = chosen["trend"]
+        check = trends.vibe_check if t.get("format") == "general trends" else trends.fact_check
+        ok, problems = check(reels.as_carousel(script), t, ask)
+    return ok, problems, notes
+
+
+def build(history, chosen, ask, outdir, remake=None):
+    """Claude directs and checks -> render. Returns (script, render info, quality) or None."""
+    outdir = pathlib.Path(outdir)
+    if not claude_available():
+        print("::warning::No CLAUDE_CODE_OAUTH_TOKEN (or the claude CLI); using the ready-made 3D blocks")
+        return build_story(history, chosen, ask, outdir, remake)
+    feedback = ""
+    start = time.time()
+    for attempt in range(2):
+        # stay well inside the workflow's 180-minute limit: no second try after 70 minutes
+        if pick_model() is None or (attempt and time.time() - start > 70 * 60):
+            break
+        meta = direct(outdir, chosen, history, remake, feedback)
+        if not meta:
+            break
+        script = as_script(meta)
+        if os.environ.get("GEMINI_API_KEY"):
+            try:
+                ok, problems, notes = compliance(script, chosen, ask)
+            except Exception as e:
+                ok, problems, notes = False, [f"the compliance check could not run: {e}"], []
+            if not ok:
+                print("Compliance check blocked the Reel:", problems)
+                feedback = ("\n\nYOUR LAST VERSION WAS BLOCKED by the compliance check. Fix all of these and "
+                            "update scene.js and meta.json:\n" + "\n".join(f"- {p}" for p in problems))
+                continue
+        try:
+            late = time.time() - start > 100 * 60  # short on time: skip motion blur (3x faster render)
+            info = render(outdir / "scene.js", outdir / "reel.mp4", blur=1 if late else None)
+        except Exception as e:
+            print(f"::warning::The scene would not render ({e})")
+            feedback = f"\n\nYOUR LAST SCENE FAILED TO RENDER: {str(e)[:800]}. Fix it."
+            continue
+        info["director"] = "claude"
+        script["meta"] = meta
+        return script, info, {"director": "claude", "format": meta.get("format")}
+    print("::warning::Claude's Reel did not make it; trying the ready-made 3D blocks")
+    return build_story(history, chosen, ask, outdir, remake)
+
+
+# ---------------------------------------------------------------- backup: ready-made blocks (Gemini writes the story)
+
+BLOCK_SPECS = {
+    "hook": '{"block":"hook","text":"max 7 words, the scroll-stopper","accent":"word(s) to colour","kicker":"optional 1-2 words e.g. POV","mood":"happy|excited|shocked|sad|cool|smirk|thinking|love"}',
+    "phone": '{"block":"phone","text":"max 6 words","accent":"","kicker":"POV","notifications":[{"title":"generic app name, never a real brand","text":"max 22 chars","tone":"good|bad|neutral"}]}',
+    "whatif": '{"block":"whatif","question":"max 8 words","accent":"","daily":500,"steps":[{"label":"1 day","days":1},{"label":"1 year","days":365}],"note":"max 8 words"}',
+    "timeline": '{"block":"timeline","title":"max 6 words","accent":"","daily":200,"left":{"label":"10 years","years":10},"right":{"label":"20 years","years":20}}',
+    "town": '{"block":"town","text":"In this town, we...","town":"2 words","items":["max 6 words each, 2-3 items"]}',
+    "quiz": '{"block":"quiz","question":"max 9 words","accent":"","answer":{"value":36500,"prefix":"₹","suffix":""},"note":"max 8 words"}',
+    "versus": '{"block":"versus","title":"max 5 words","left":{"label":"1-3 words","value":"max 3 words","mood":"..."},"right":{...},"winner":"left|right|none","prompt":"optional comment bait"}',
+    "bars": '{"block":"bars","title":"max 5 words","accent":"","items":[{"label":"1-2 words","value":50}],"prefix":"","suffix":"%"}',
+    "stack": '{"block":"stack","text":"max 6 words","accent":"","value":6,"prefix":"","suffix":" months","label":"max 6 words"}',
+    "leak": '{"block":"leak","text":"max 6 words","from":40000,"to":3200,"prefix":"₹","label":"max 6 words"}',
+    "jar": '{"block":"jar","text":"max 6 words","accent":"","sub":"max 8 words"}',
+    "flags": '{"block":"flags","kind":"red|green","text":"max 4 words","items":["max 6 words, 2-3 items"]}',
+    "checklist": '{"block":"checklist","title":"max 5 words","items":["max 6 words, 2-4 items"]}',
+    "cta": '{"block":"cta","text":"max 6 words, ties back to the hook","accent":"","prompt":"comment bait, max 8 words","mood":"happy"}',
+}
+
+
+def write_story(history, chosen, ask, remake=None):
+    specs = "\n".join(f"- {v}" for v in BLOCK_SPECS.values())
+    prompt = f"""You plan short, fun, high-retention Instagram Reels for {CFG['brand']} made of animated 3D blocks.
+{brief(chosen, history, remake)}
+Make a 14-22 second Reel riding a fun trend format (POV, what if I saved X every day, 10 years vs
+20 years, in this town we..., guess the number, this or that, red flag / green flag, glow-up).
+5 to 7 blocks, first "hook", last "cta" with a comment prompt that people will actually answer.
+Short words on screen, Indian context, ₹. Hypothetical numbers only; no returns, no products.
+Blocks (JSON shapes):
+{specs}
+Return ONLY JSON: {{"topic":"...","format":"trend format name","hook":"the hook text","blocks":[...],"caption":"under 600 chars, first line is the hook, ends with 5-7 hashtags"}}"""
+
+    def ok(d):
+        b = d.get("blocks") or []
+        return 4 <= len(b) <= 8 and b[0].get("block") == "hook" and b[-1].get("block") == "cta" and d.get("caption") \
+            and all(x.get("block") in BLOCK_SPECS for x in b)
+    return ask(prompt, ok)
+
+
+def build_story(history, chosen, ask, outdir, remake=None):
+    if not os.environ.get("GEMINI_API_KEY"):
+        return None
+    outdir = pathlib.Path(outdir)
+    outdir.mkdir(parents=True, exist_ok=True)
+    for _ in range(2):
+        try:
+            story = write_story(history, chosen, ask, remake)
+        except Exception as e:
+            print(f"Block story failed: {e}")
+            continue
+        meta = {"topic": story["topic"], "hook": story.get("hook") or story["blocks"][0].get("text", ""), "caption": story["caption"],
+                "format": story.get("format"), "on_screen": [json.dumps(b, ensure_ascii=False) for b in story["blocks"][1:-1]],
+                "cta": story["blocks"][-1].get("text", "")}
+        script = as_script(meta)
+        ok, problems, _ = compliance(script, chosen, ask)
+        if not ok:
+            print("Block story blocked:", problems)
+            continue
+        story.update(bpm=random.choice([112, 120, 128]), seed=random.randrange(1 << 20), handle=CFG["handle"])
+        (outdir / "story.json").write_text(json.dumps(story, indent=1, ensure_ascii=False))
+        info = render(outdir / "story.json", outdir / "reel.mp4")
+        info["director"] = "blocks"
+        script["meta"] = meta
+        return script, info, {"director": "blocks", "format": story.get("format")}
+    return None
+
+
+def caption(script):
+    return (script["caption"].strip() + "\n\n" + CFG.get("caption_footer", "")).strip()
+
+
+# ---------------------------------------------------------------- CLI
+
+if __name__ == "__main__":
+    cmd = sys.argv[1] if len(sys.argv) > 1 else ""
+    if cmd == "stills":
+        stills(sys.argv[2], sys.argv[3:] or None)
+    elif cmd == "review":
+        review(sys.argv[2])
+    elif cmd == "render":
+        out = sys.argv[3] if len(sys.argv) > 3 else str(pathlib.Path(sys.argv[2]).with_name("reel.mp4"))
+        print(json.dumps(render(sys.argv[2], out), indent=1))
+    elif cmd == "sample":
+        for f in sorted((KIT / "samples").glob("*")):
+            src = f / "scene.js" if f.is_dir() else f
+            print(json.dumps(render(src, ROOT / "previews" / "reels3d" / f"{f.stem}.mp4", seed=7), indent=1))
+    else:
+        print(__doc__)

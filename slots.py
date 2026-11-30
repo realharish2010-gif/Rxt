@@ -196,14 +196,18 @@ def due(now=None, wanted=None, manual=False, force=False, auto_publish=True):
         if r["slot"] in done or r["slot"] == waiting:
             continue
         start, end = at(day, r["time"]), at(day, r["window_end"])
+        lead = lead_minutes(r["slot"])
+        if lead:  # slow posts (Claude-made Reels) start early and wait for their time before posting
+            start = max(at(day, s["slots"][r["slot"]]["window"][0]), start - dt.timedelta(minutes=lead))
         if start <= now < end and r["slot"] == blocked:
             return None, None, (f"Instagram blocked the {blocked} post at "
                                 f"{dt.datetime.fromisoformat(last['blocked']['at']).astimezone(tz()):%H:%M}, "
                                 "so this slot is not retried today (the next slot tries again)")
         if start <= now < end:
-            late = int((now - start).total_seconds() // 60)
+            late = int((now - at(day, r["time"])).total_seconds() // 60)
             return r["slot"], r["time"], (f"{r['slot']} slot planned for {r['time']} ({r['why']})"
-                                          + (f", running {late} min after" if late >= 5 else ""))
+                                          + (f", running {late} min after" if late >= 5 else "")
+                                          + (f", starting {-late} min early so the Reel is ready" if late < 0 else ""))
     if manual:  # a person pressed Run: post the next open slot early
         for r in rows:
             if r["slot"] not in done and r["slot"] not in (waiting, blocked) and now < at(day, r["window_end"]):
@@ -212,6 +216,20 @@ def due(now=None, wanted=None, manual=False, force=False, auto_publish=True):
             return "extra", now.strftime("%H:%M"), "manual run with force: an extra post"
         return None, None, "every slot today is done or closed (tick 'force' to post anyway)"
     return None, None, "no slot is due right now"
+
+
+def lead_minutes(slot):
+    """How early a slot's run starts: Reel slots made by Claude take over an hour to direct and
+    render, so they start up to reels.lead_minutes before the planned time (never before the
+    slot's window opens) and `main.py wait` holds the post until the planned time."""
+    try:
+        import reels
+        r = reels.settings()
+        if r.get("enabled") and r.get("style") == "claude3d" and slot in (r.get("slots") or []):
+            return int(r.get("lead_minutes", 0))
+    except Exception:
+        pass
+    return 0
 
 
 def timed_run():
