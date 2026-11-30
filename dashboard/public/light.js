@@ -76,21 +76,20 @@
   // lag on computers too. Now each layer is drawn once into a picture with its fade already applied,
   // and only moved (sway, pulse) as a whole, which the graphics card does for free.
   const beam = canvas.closest(".rxt-beam");
-  const urls = [];
+  // Each layer is drawn on its own canvas, placed inside the layer's element (no image encoding,
+  // so it shows straight away).
   function paintLayer(el, w, h, scale, draw) {
+    if (!el) return false;
     const c = document.createElement("canvas");
     c.width = Math.max(1, Math.round(w * scale)); c.height = Math.max(1, Math.round(h * scale));
     const g = c.getContext("2d");
-    if (!g) return Promise.resolve(false);
+    if (!g) return false;
     g.scale(scale, scale);
     draw(g);
-    return new Promise((done) => c.toBlob((blob) => {
-      if (!blob) return done(false);
-      const url = URL.createObjectURL(blob);
-      urls.push(url);
-      el.style.backgroundImage = `url("${url}")`;
-      done(true);
-    }));
+    c.className = "b-baked";
+    el.querySelector(".b-baked")?.remove();
+    el.appendChild(c);
+    return true;
   }
   // CSS radial-gradient(ellipse rx ry at cx cy, ...) used as a fade: keep only what's inside it
   function fade(g, cx, cy, rx, ry, stops) {
@@ -127,8 +126,7 @@
     bakedFor = key;
     const cy = h * (window.innerWidth <= 900 ? 0.40 : 0.50);
     const sharp = Math.min(window.devicePixelRatio || 1, 2);
-    const old = urls.splice(0);
-    Promise.all([
+    const ok = [
       paintLayer(beam.querySelector(".b-fan-1"), w, h, 1, (g) => fan(g, w, h, cy, -44, FAN1)),
       paintLayer(beam.querySelector(".b-fan-2"), w, h, 1, (g) => fan(g, w, h, cy, -36, FAN2)),
       paintLayer(beam.querySelector(".b-rays"), w, h, sharp, (g) => {
@@ -139,10 +137,8 @@
         }
         fade(g, w / 2, cy - h * 0.04, w * 0.36, h * 0.66, [[0, 1], [0.45, 0.45], [0.78, 0]]);
       }),
-    ]).then((ok) => {
-      beam.classList.toggle("baked", ok.every(Boolean));
-      setTimeout(() => old.forEach((u) => URL.revokeObjectURL(u)), 1000);
-    });
+    ];
+    beam.classList.toggle("baked", ok.every(Boolean));
   }
 
   let t = 0;
