@@ -1,8 +1,8 @@
 # What works on Instagram
 
-Updated 2026-11-30 00:17 UTC. Each post is measured once, 3 days after it goes out. Score = 1x reach + 5x shares + 3x saved + 2x comments + 1x likes; "vs typical" compares it to the median of the last 30 measured posts.
+Updated 2026-11-30 02:08 UTC. Each post is measured once, 3 days after it goes out. Score = 1x reach + 5x shares + 3x saved + 2x comments + 1x likes; "vs typical" compares it to the median of the last 30 measured posts.
 
-Measured posts: **8**
+Measured posts: **9**
 
 ## Best performers
 
@@ -17,24 +17,24 @@ Measured posts: **8**
 
 | Post | Type | Hook | Topic area | Template | Reach | Saves | Shares | Likes | Comments | vs typical |
 |---|---|---|---|---|---|---|---|---|---|---|
+| 2026-11-27 [Most financial scams rely on one simple trick](https://www.instagram.com/p/DgOZwJVG8Jb/) | step-by-step how-to | surprising but true fact | money habits and mindset | arches | 4 | 0 | 2 | 1 | 0 | 0.88x |
 | 2026-11-26 [Stop relying on willpower to save money.](https://www.instagram.com/p/DgNUu_3lyso/) | simple explainer | bold clear statement | saving | spray | 5 | 0 | 2 | 1 | 0 | 0.94x |
 | 2026-11-26 [Money stress isn't a permanent condition](https://www.instagram.com/p/DgM4KgmIY30/) | promotional | myth-busting | financial goals and planning | collage | 4 | 0 | 2 | 2 | 0 | 0.94x |
 | 2026-11-26 [Things that make sense: budgeting for your hobbies](https://www.instagram.com/p/DgMzWp6F4Dt/) | general trends | relatable everyday situation | budgeting | arches | 4 | 0 | 2 | 2 | 0 | 0.94x |
-| 2026-11-26 [Why buying a home isn't like a savings account](https://www.instagram.com/p/DgNTifIlyQH/) | simple explainer | common mistake | financial goals and planning | brutal | 4 | 0 | 2 | 3 | 0 | 1.00x |
 
 ## Format (carousel or Reel)
 
 | Option | Posts | Avg reach | vs typical |
 |---|---|---|---|
 | reel | 1 | 14 | 1.41x |
-| carousel | 7 | 4 | 0.99x |
+| carousel | 8 | 4 | 0.98x |
 
 ## Time slot
 
 | Option | Posts | Avg reach | vs typical |
 |---|---|---|---|
 | morning | 1 | 14 | 1.41x |
-| extra | 3 | 4 | 0.98x |
+| extra | 4 | 4 | 0.96x |
 | midday | 1 | 4 | 0.94x |
 | evening | 1 | 4 | 0.94x |
 
@@ -48,6 +48,7 @@ Measured posts: **8**
 | 13:00 | 1 | 4 | 0.94x |
 | 20:00 | 1 | 4 | 0.94x |
 | 19:58 | 1 | 5 | 0.94x |
+| 20:01 | 1 | 4 | 0.88x |
 
 ## Content type
 
@@ -57,6 +58,7 @@ Measured posts: **8**
 | quick rule of thumb | 1 | 5 | 1.06x |
 | simple explainer | 4 | 4 | 1.00x |
 | promotional | 1 | 4 | 0.94x |
+| step-by-step how-to | 1 | 4 | 0.88x |
 
 ## Hook style
 
@@ -67,6 +69,7 @@ Measured posts: **8**
 | common mistake | 1 | 4 | 1.00x |
 | relatable everyday situation | 1 | 4 | 0.94x |
 | myth-busting | 1 | 4 | 0.94x |
+| surprising but true fact | 1 | 4 | 0.88x |
 
 ## Topic area
 
@@ -77,6 +80,7 @@ Measured posts: **8**
 | budgeting | 2 | 4 | 1.00x |
 | debt | 1 | 4 | 1.00x |
 | saving | 1 | 5 | 0.94x |
+| money habits and mindset | 1 | 4 | 0.88x |
 
 ## Template
 
@@ -85,18 +89,18 @@ Measured posts: **8**
 | reel | 1 | 14 | 1.41x |
 | ribbon | 1 | 4 | 1.00x |
 | brutal | 1 | 4 | 1.00x |
-| arches | 1 | 4 | 0.94x |
 | collage | 1 | 4 | 0.94x |
 | spray | 1 | 5 | 0.94x |
+| arches | 2 | 4 | 0.91x |
 
 ## Angle
 
 | Option | Posts | Avg reach | vs typical |
 |---|---|---|---|
 | general trends | 2 | 9 | 1.18x |
-| trend-tied | 1 | 4 | 1.00x |
 | educational | 2 | 4 | 0.97x |
 | promotional | 1 | 4 | 0.94x |
+| trend-tied | 2 | 4 | 0.94x |
 
 ## Promotional angle
 
@@ -109,7 +113,7 @@ Measured posts: **8**
 | Slot | educational | trend-tied | general trends | promotional |
 |---|---|---|---|---|
 | evening | - | - | - | 0.94x (1) |
-| extra | 0.97x (2) | 1.00x (1) | - | - |
+| extra | 0.97x (2) | 0.94x (2) | - | - |
 | midday | - | - | 0.94x (1) | - |
 | morning | - | - | 1.41x (1) | - |
 

@@ -1,24 +1,22 @@
 {
-  "day": "2026-11-29",
-  "folder": "2026-11-29_153926",
-  "topic": "3D Reel: the 50/30/20 rule, an emergency fund and paying yourself first",
-  "template": "reel-3d",
-  "content_type": "quick rule of thumb",
-  "hook_style": "relatable everyday situation",
-  "topic_area": "budgeting",
-  "angle": "educational",
+  "day": "2026-11-30",
+  "folder": "2026-11-30_020849",
+  "topic": "Is your money flatlining? 📉💔",
+  "template": "own upload",
+  "angle": "promotional",
   "format": "reel",
-  "hook": "Your salary lands... and vanishes by the 20th?",
-  "local_day": "2026-11-29",
-  "reel_style": "3d",
-  "slot": "evening",
-  "post_time": "21:00",
+  "hook": "Is your money flatlining? 📉💔",
+  "local_day": "2026-11-30",
+  "reel_style": "ready-made",
+  "source": "upload",
+  "slot": "morning",
+  "post_time": "07:30",
   "plan_reasons": {
-    "format": "our own post from the queue (3d-50-30-20)"
+    "format": "our own post from the queue (2026-11-30-morning-a8a2bd, added by Harish)"
   },
-  "caption": "Your salary lands... and vanishes by the 20th? \ud83d\udcb8\n\nTry the 50/30/20 rule: 50% for needs like rent, bills and groceries, 30% for wants, and 20% for savings. Use that 20% to build an emergency fund of 3 to 6 months of essential expenses. The easiest way to stick to it is to pay yourself first: set an automatic transfer to savings on the day your salary arrives.\n\nWhich part is hardest for you: needs, wants or savings? Tell us in the comments.\n\nSave this for later and share it with someone who needs it.\n\n#PersonalFinance #MoneyTips #Budgeting #503020Rule #EmergencyFund #SavingMoney #FinancialLiteracy #FinancialHealth\n\nEducational content only. This is not personalised financial advice.",
-  "queued": "3d-50-30-20",
-  "run_id": "46279480818",
-  "posted": true,
-  "cover_ms": 1800
+  "caption": "Is your money flatlining? 📉💔\n\nBills piling up. Savings on life support. Debt spreading fast. If that sounds familiar, your finances might need a check-up.\n\nMeet RxT, your financial health clinic 🩺💰\nWe diagnose what's draining your wallet, treat it with a plan that fits your life, and help you grow from there.\n\nYour money deserves a doctor too.\n👉 Book your free money check-up: link in bio.\n\n#RxT #FinancialHealth #MoneyTips #PersonalFinance #Budgeting #DebtFree #SavingMoney #FinancialFreedom #MoneyCheckup #FinanceTips\n\nEducational content only. This is not personalised financial advice.",
+  "queued": "2026-11-30-morning-a8a2bd",
+  "run_id": "46338938064",
+  "posted": false,
+  "cover_ms": 1000
 }
