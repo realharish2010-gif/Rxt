@@ -7,6 +7,11 @@ import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
 import {FontLoader} from 'three/addons/loaders/FontLoader.js';
 import {TextGeometry} from 'three/addons/geometries/TextGeometry.js';
+import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
+import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
+import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
+import {BokehPass} from 'three/addons/postprocessing/BokehPass.js';
+import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
 
 const W = 1080, H = 1920;
 const $ = id => document.getElementById(id);
@@ -293,12 +298,25 @@ export function setTheme(name) {
 /** shows the small "RXT • FINANCIAL HEALTH CLINIC" line at the top (on by default) */
 export const showBrand = on => { $('brand').style.display = on ? '' : 'none'; };
 export function beginFrame() { fx = {flash: 0, shake: 0}; cam.fov = 38; }
+// ---- optional film finish: bloom (glow on bright gold, lights, confetti) and depth of field
+let composer = null, bloomPass = null, bokehPass = null;
+/** post({bloom: 0..1.5, threshold: .75, dof: false}) once at build time turns on the film finish.
+ *  Change it per shot from frame(t) with post.bloom(v) and post.focus(distance, aperture). */
+export function post({bloom = .45, threshold = .78, radius = .5, dof = false, focus = 12, aperture = .0006, maxblur = .006} = {}) {
+  composer = new EffectComposer(renderer); composer.setPixelRatio(1); composer.setSize(W, H);
+  composer.addPass(new RenderPass(scene, cam));
+  if (dof) { bokehPass = new BokehPass(scene, cam, {focus, aperture, maxblur}); composer.addPass(bokehPass); }
+  bloomPass = new UnrealBloomPass(new THREE.Vector2(W / 2, H / 2), bloom, radius, threshold); composer.addPass(bloomPass);
+  composer.addPass(new OutputPass());
+}
+post.bloom = v => { if (bloomPass) bloomPass.strength = v; };
+post.focus = (d, a) => { if (bokehPass) { bokehPass.uniforms.focus.value = d; if (a != null) bokehPass.uniforms.aperture.value = a; } };
 export function endFrame(t) {
   cam.updateProjectionMatrix();
   flashEl.style.opacity = Math.min(1, fx.flash) * .6;
   const sh = fx.shake; stage.style.transform = sh ? `translate(${Math.sin(t * 90) * 14 * sh}px,${Math.cos(t * 77) * 10 * sh}px)` : '';
   grain(Math.round(t * 30));
-  renderer.render(scene, cam);
+  composer ? composer.render() : renderer.render(scene, cam);
 }
 /** an HTML overlay layer for one shot: {dom, fits, show(on)}; theme 'dark' = white text, 'light' = dark green text */
 export function layer(theme = 'dark') {

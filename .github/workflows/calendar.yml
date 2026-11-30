@@ -79,7 +79,7 @@ jobs:
     needs: gate
     if: needs.gate.outputs.go != 'false'
     runs-on: ubuntu-latest
-    timeout-minutes: 100  # a Claude-directed 3D Reel takes up to ~35 min to write + ~6 min to render
+    timeout-minutes: 180  # a Claude-directed 3D Reel: up to ~60 min to write (x2 if blocked) + ~25 min to render
     concurrency:
       group: carousel
       cancel-in-progress: false

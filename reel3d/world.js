@@ -23,7 +23,7 @@ const std = (color, o = {}) => new THREE.MeshStandardMaterial({color, roughness:
 
 // ------------------------------------------------------------------ toon materials
 export const T = {
-  gold: std(0xF6C445, {roughness: .42, metalness: .18}), goldRim: std(0xD99B26, {roughness: .45, metalness: .2}),
+  gold: std(0xF2B532, {roughness: .4, metalness: .22}), goldRim: std(0xC98A1A, {roughness: .45, metalness: .25}),
   silver: std(0xE4E9EF, {roughness: .4, metalness: .2}), silverRim: std(0xA7B1BD, {roughness: .45, metalness: .25}),
   ink: std(0x17181c, {flatShading: false, roughness: .6}), glove: std(0xffffff, {flatShading: false}),
   red: std(0xE5463E), white: std(0xffffff), lens: std(0x0c0c10, {roughness: .12, metalness: .7}),
@@ -75,9 +75,9 @@ function buddyFace(mood, blink, lx, ly, metal) {
   const t = canvasTex(512, 512, g => {
     const silver = metal === 'silver';
     const gr = g.createRadialGradient(200, 170, 30, 256, 256, 300);
-    gr.addColorStop(0, silver ? '#ffffff' : '#FFEFA8'); gr.addColorStop(.6, silver ? '#E6EBF1' : '#F8CF55'); gr.addColorStop(1, silver ? '#C9D1DA' : '#EDB53A');
+    gr.addColorStop(0, silver ? '#ffffff' : '#FFE07A'); gr.addColorStop(.6, silver ? '#E6EBF1' : '#F6C23E'); gr.addColorStop(1, silver ? '#C9D1DA' : '#E5A526');
     g.fillStyle = gr; g.fillRect(0, 0, 512, 512);
-    g.strokeStyle = silver ? '#AEB8C4' : '#D99B26'; g.lineWidth = 30; g.beginPath(); g.arc(256, 256, 236, 0, 7); g.stroke();
+    g.strokeStyle = silver ? '#AEB8C4' : '#C98A1A'; g.lineWidth = 30; g.beginPath(); g.arc(256, 256, 236, 0, 7); g.stroke();
     const ink = '#1d1410';
     if (!['bored', 'sad'].includes(mood)) {
       g.fillStyle = 'rgba(255,105,120,.5)';
@@ -89,7 +89,7 @@ function buddyFace(mood, blink, lx, ly, metal) {
       g.beginPath(); g.ellipse(x, ey, rx, ry, 0, 0, 7); g.fill(); g.stroke();
       g.fillStyle = ink; g.beginPath(); g.arc(x + ox, ey + oy + 4, pr, 0, 7); g.fill();
       g.fillStyle = '#fff'; g.beginPath(); g.arc(x + ox - pr * .35, ey + oy - pr * .2, pr * .38, 0, 7); g.fill();
-      if (lid) { g.fillStyle = silver ? '#E2E8EE' : '#F6C84E'; g.fillRect(x - rx - 4, ey - ry - 4, rx * 2 + 8, (ry * 2 + 8) * lid);
+      if (lid) { g.fillStyle = silver ? '#E2E8EE' : '#F6C23E'; g.fillRect(x - rx - 4, ey - ry - 4, rx * 2 + 8, (ry * 2 + 8) * lid);
         g.strokeStyle = ink; g.lineWidth = 7; g.beginPath(); g.moveTo(x - rx, ey - ry + (ry * 2 + 8) * lid - 4); g.lineTo(x + rx, ey - ry + (ry * 2 + 8) * lid - 4); g.stroke(); }
     };
     const brow = (x, tilt, y = ey - 62, len = 34) => { // tilt > 0: inner end lower (angry)
@@ -282,6 +282,48 @@ export class Rays {
   at(t, opacity = .15) { this.g.rotation.z = t * .25; this.mat.opacity = opacity; this.g.visible = opacity > 0; }
 }
 
+/** Coins (and gems) bursting out from a point and flying PAST the camera: the hook opener of the
+ *  reference Reels. f = new FlyBy({n: 40}); scene.add(f.g); f.at(t, t0, {from: [x, y, z], to: cam.position}) */
+export class FlyBy {
+  constructor({n = 40, seed = 11, silver = .3} = {}) {
+    const R = rng(seed); this.n = n;
+    this.gold = new THREE.InstancedMesh(new THREE.CylinderGeometry(.5, .5, .1, 14), [T.goldRim, T.gold, T.gold], n);
+    this.silver = new THREE.InstancedMesh(new THREE.CylinderGeometry(.5, .5, .1, 14), [T.silverRim, T.silver, T.silver], n);
+    for (const m of [this.gold, this.silver]) { m.frustumCulled = false; m.castShadow = true; }
+    this.p = Array.from({length: n}, () => ({dx: (R() - .5) * 2, dy: (R() - .5) * 2, delay: R() * .35, sp: .7 + R() * .6, w: 4 + R() * 10, a: R() * 6, s: .6 + R() * .9, ag: R() < silver}));
+    this.g = new THREE.Group(); this.g.add(this.gold, this.silver); this.d = new THREE.Object3D();
+  }
+  at(t, t0, {from = [0, 2, -6], to = null, spread = 7, dur = 1.1} = {}) {
+    const tgt = to || cam.position, dt = t - t0; this.g.visible = dt >= 0 && dt < dur + .4; if (!this.g.visible) return;
+    let gi = 0, si = 0;
+    for (const q of this.p) {
+      const p = Math.min(1.2, Math.max(0, (dt - q.delay) / dur * q.sp)), d = this.d;
+      const x = lerp(from[0], tgt.x + q.dx * spread, p), y = lerp(from[1], tgt.y + q.dy * spread * 1.4, p), z = lerp(from[2], tgt.z + 2, p);
+      d.position.set(x, y, z); d.rotation.set(q.a + dt * q.w, q.a, dt * q.w * .5); d.scale.setScalar(p > 0 ? q.s : .001); d.updateMatrix();
+      if (q.ag) this.silver.setMatrixAt(si++, d.matrix); else this.gold.setMatrixAt(gi++, d.matrix);
+    }
+    this.gold.count = gi; this.silver.count = si; this.gold.instanceMatrix.needsUpdate = this.silver.instanceMatrix.needsUpdate = true;
+  }
+}
+/** A shockwave ring on the floor when something lands. r = new Shock(); scene.add(r.g); r.at(t, t0, [x, z]) */
+export class Shock {
+  constructor({color = 0xffffff} = {}) {
+    this.mat = new THREE.MeshBasicMaterial({color, transparent: true, opacity: 0, depthWrite: false, side: THREE.DoubleSide});
+    this.g = new THREE.Mesh(new THREE.RingGeometry(.86, 1, 48), this.mat); this.g.rotation.x = -Math.PI / 2; this.g.position.y = .03;
+  }
+  at(t, t0, [x, z] = [0, 0], {size = 3.5, dur = .5} = {}) {
+    const p = (t - t0) / dur; this.g.visible = p >= 0 && p < 1; if (!this.g.visible) return;
+    this.g.position.x = x; this.g.position.z = z; this.g.scale.setScalar(.3 + ease(p) * size); this.mat.opacity = .8 * (1 - p);
+  }
+}
+/** Drop-and-land for a character or prop: returns {y, squash} for lt seconds since the drop
+ *  started (falls from `height`, lands at `fall` s with a squash and a little bounce). */
+export function land(lt, {height = 8, fall = .35} = {}) {
+  if (lt < 0) return {y: height, squash: 0, landed: false};
+  if (lt < fall) { const p = lt / fall; return {y: height * (1 - p * p), squash: -.12 * p, landed: false}; }
+  const a = lt - fall; return {y: Math.abs(Math.sin(a * 9)) * .35 * Math.exp(-a * 6), squash: .3 * Math.exp(-a * 9) * Math.cos(a * 22), landed: true};
+}
+
 // ------------------------------------------------------------------ the town and its people
 /** A low-poly town street: two rows of houses with lit windows, a road with a centre line, a moon
  *  and stars. town = new Town({houses: 9, seed}); scene.add(town.g); town.at(t, {lights: 0..1, party: 0..1})
@@ -385,7 +427,7 @@ css.textContent = `
   text-shadow:0 0 2px #000,0 4px 0 rgba(0,0,0,.55),0 8px 30px rgba(0,0,0,.45);-webkit-text-stroke:2px rgba(0,0,0,.35)}
 .wh .cap2 .w{display:inline-block;white-space:pre}
 .wh .cap2 .hl{color:#FFC83D} .wh .cap2 .hr{color:#FF5A5A} .wh .cap2 .hg{color:#5CFFB0}
-.wh .bub{position:absolute;transform:translate(-50%,-100%);background:#fff;color:#111;font:800 38px/1.2 'Inter';padding:16px 26px;border-radius:30px;white-space:nowrap;box-shadow:0 12px 30px rgba(0,0,0,.3)}
+.wh .bub{position:absolute;transform:translate(-50%,-100%);background:#fff;color:#111;font:800 46px/1.2 'Inter';padding:18px 30px;border-radius:30px;white-space:nowrap;box-shadow:0 12px 30px rgba(0,0,0,.3)}
 .wh .bub:after{content:'';position:absolute;left:50%;bottom:-18px;margin-left:-14px;border:14px solid transparent;border-top:18px solid #fff;border-bottom:0}
 .wh .tag{position:absolute;transform:translate(-50%,-50%);font:900 34px 'Inter';letter-spacing:1px;padding:10px 20px;border-radius:10px;background:#FF4D4D;color:#fff;white-space:nowrap;box-shadow:0 10px 24px rgba(0,0,0,.3);text-transform:uppercase}
 .wh .slam{position:absolute;left:40px;right:40px;text-align:center;font:400 170px/1 'Archivo Black';letter-spacing:-3px;color:#FFC83D;text-shadow:0 10px 0 rgba(0,0,0,.2),0 20px 60px rgba(0,0,0,.4)}

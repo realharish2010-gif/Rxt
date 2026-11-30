@@ -7,6 +7,10 @@ the samples are only there to show what the toolbox can do.
 
 Your brief (topic area, trend, past Reels to avoid repeating) is in `brief.md` in your output folder.
 
+**Before you plan, open `reel3d/reference/NOTES.md` and look at every image in `reel3d/reference/`.**
+Those are the Reels the owner loved. They are the quality bar: yours must be at least that
+lively, with a different idea.
+
 ## What you deliver
 
 In your output folder (the path is in your prompt):
@@ -172,6 +176,10 @@ export default async function (kit) {
 - Animation: `popWords(element, localTime, start, perWord)` (word-by-word pop), `fade(el, lt, in, out)`,
   easings `cl(x, a, b)` (0→1 clamp), `ease`, `eio`, `back` (overshoot), `elastic`. Numbers:
   `fmt(v, '₹')` (Indian grouping: ₹1,82,500), `numHTML(v, pre, suffix)`, `numSize(el, maxValue, pre)`.
+- Film finish: call `kit.post({bloom: .4, threshold: .85})` once while building for glow on gold,
+  lights and confetti (add `dof: true, focus: <camera distance>` for a soft background, and adjust
+  per shot with `kit.post.bloom(v)` / `kit.post.focus(d)`). Check the stills: light backgrounds
+  can glow too much, so lower bloom there. The final video also gets real motion blur.
 - Finish: `flash(0..1)` (white flash this frame, e.g. on cuts) and `shake(0..1)` (screen shake on impacts).
 - **`reel3d/world.js`** (import it: `const world = await import('/reel3d/world.js')`): the house
   style. `world.sky(name, {from, mix})` with `studio night dusk day sunset acid blush`;
@@ -181,7 +189,9 @@ export default async function (kit) {
   `.top(dy)`; `new world.Tower({max, r, metal})` with `.at(level)` returning the top y;
   `new world.Confetti()` `.at(t, t0, {center, spread, height})`; `new world.Gems()` `.at(t)`;
   `new world.Rays()` `.at(t, opacity)`; `new world.Town()` `.at(t, {lights, party, stars})`;
-  `new world.Person({seed})` `.at(t, {dance, walk})`; `world.tcoin(s)`; `world.aim(from, at, fov)`;
+  `new world.Person({seed})` `.at(t, {dance, walk})`; `new world.FlyBy()` `.at(t, t0, {from})` (coins
+  bursting past the lens, great at 0.0 s); `new world.Shock()` `.at(t, t0, [x, z])` (landing ring);
+  `world.land(lt)` → `{y, squash}` for drop-ins; `world.tcoin(s)`; `world.aim(from, at, fov)`;
   `world.whipCuts(t, cutTimes)` (blur + camera offset around cuts); `world.spring(lt)`.
   HUD: `const h = world.hud()` then `h.counter()`, `h.duo()`, `h.captions(lines)`, `h.bubble()`,
   `h.tag()`, `h.slam()`, `h.rewind(label)`, `h.countdown()`, `h.vs()`, `h.zzz()`,
@@ -190,6 +200,28 @@ export default async function (kit) {
   towers, town sign, quiz countdown, versus, bars, coin stack, leaking jar, flags, checklist, end
   card). **Read it for techniques and copy or remix code freely**, but build your own Reel around
   your own idea. `reel3d/samples/*/scene.js` are complete examples of the contract.
+
+## Watch it like a viewer (the critic pass, required)
+
+When the stills look right, run `python reels3d.py review <folder>/scene.js`. It writes
+`<folder>/review/hook.jpg` (the first 3 s every 0.2 s) and `<folder>/review/film.jpg` (the whole
+Reel every 0.5 s), both time-stamped. Look at them next to the reference sheets and be a harsh
+critic. Write `<folder>/critique.md` with a score out of 10 and one line of evidence for each:
+
+1. **Hook**: is something big happening at 0.0 s and 0.2 s? Are there 3+ effects in the first
+   1.5 s (slam, flying coins, flash, landing, rays, countdown)? Would you stop scrolling?
+2. **Personality**: does the character's face change at least every 3 s and match the story? Is
+   there a rival, crowd or costume? Is there a joke or a turn?
+3. **Motion**: in film.jpg, do any two neighbouring frames (0.5 s apart) look the same? Any 1.5 s
+   with no new thing (cut, reveal, counter jump, reaction)? Those are dead spots.
+4. **Readability**: every text line big, short, high contrast, inside the safe zone, never over a
+   face, never cut off.
+5. **Story and payoff**: does the number or reveal land at 60-80% with confetti or a slam? Does
+   the end invite a comment (a two-option choice) and loop back to the start?
+6. **Polish vs the references**: framing, lighting, depth, nothing clipping or floating.
+
+Fix the lowest scores, run `review` again, and update `critique.md`. Stop only when every score is
+8 or more (or after 3 rounds, keeping the best version).
 
 ## Before you finish
 

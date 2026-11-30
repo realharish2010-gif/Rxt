@@ -7,3 +7,5 @@ posts/**/*.wav
 posts/**/bg/
 posts/**/stills/
 reel3d/samples/**/stills/
+posts/**/review/
+reel3d/samples/**/review/

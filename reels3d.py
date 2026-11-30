@@ -124,6 +124,49 @@ def stills(scene, times=None, out=None):
     return info, out / "sheet.jpg"
 
 
+def tile(files, out, cols, w=216, h=384, labels=None):
+    """Contact sheet of frames, optionally with a time label on each."""
+    from PIL import Image, ImageDraw
+    rows = (len(files) + cols - 1) // cols
+    sheet = Image.new("RGB", (cols * w, rows * h), "white")
+    d = ImageDraw.Draw(sheet)
+    for i, f in enumerate(files):
+        x, y = (i % cols) * w, (i // cols) * h
+        sheet.paste(Image.open(f).convert("RGB").resize((w, h)), (x, y))
+        if labels:
+            d.rectangle([x, y, x + 54, y + 20], fill="black")
+            d.text((x + 4, y + 4), labels[i], fill="white")
+    sheet.save(out, quality=84)
+    return out
+
+
+def review(scene, out=None):
+    """The director's 'watch it' pass: the hook frame by frame (every 0.2 s for 3 s) and the
+    whole Reel every 0.5 s, as two labelled sheets (hook.jpg, film.jpg). Motion, pacing and
+    dead spots show up here in a way 12 stills can't."""
+    ensure_kit()
+    scene = pathlib.Path(scene)
+    out = pathlib.Path(out or scene.parent / "review")
+    shutil.rmtree(out, ignore_errors=True)
+    out.mkdir(parents=True)
+    with Studio(scene) as st:
+        d = st.info["duration"]
+        hook_t = [round(i * .2, 2) for i in range(16)]
+        film_t = [round(i * .5, 2) for i in range(int(d / .5) + 1) if i * .5 < d]
+        shots = {}
+        for t in sorted(set(hook_t + film_t)):
+            f = out / f"f{t:06.2f}.jpg"
+            st.shot(min(t, d - .01), path=str(f), type="jpeg", quality=70)
+            shots[t] = f
+        errors = st.errors
+    tile([shots[t] for t in hook_t], out / "hook.jpg", 8, labels=[f"{t:.1f}s" for t in hook_t])
+    tile([shots[t] for t in film_t], out / "film.jpg", 10, labels=[f"{t:.1f}s" for t in film_t])
+    for f in shots.values():
+        f.unlink()
+    print(json.dumps({"duration": d, "hook": str(out / "hook.jpg"), "film": str(out / "film.jpg"), "errors": errors[-8:]}, indent=1))
+    return out
+
+
 # ---------------------------------------------------------------- music and sound effects
 
 def _hz(m):
@@ -318,9 +361,16 @@ def soundtrack(info, seed, out):
 
 # ---------------------------------------------------------------- render
 
-def render(scene, video, seed=None):
-    """scene.js / story.json -> 1080x1920 30 fps H.264 MP4 with music and effects (+ cover.jpg)."""
+def render(scene, video, seed=None, blur=None):
+    """scene.js / story.json -> 1080x1920 30 fps H.264 MP4 with music and effects (+ cover.jpg).
+    blur = sub-frames averaged per frame over a 180-degree shutter (real motion blur)."""
     ensure_kit()
+    if blur is None:
+        try:
+            blur = int(settings().get("motion_blur", 1))
+        except Exception:
+            blur = 1
+    blur = max(1, blur)
     video = pathlib.Path(video)
     video.parent.mkdir(parents=True, exist_ok=True)
     seed = seed if seed is not None else random.randrange(1 << 30)
@@ -343,7 +393,7 @@ def render(scene, video, seed=None):
         frames = int(round(d * FPS))
         for f in range(frames):
             t = f / FPS
-            shot = st.shot(t, type="jpeg", quality=92)
+            shot = st.shot(t, type="jpeg", quality=92) if blur == 1 else _blurred(st, t, blur)
             enc.stdin.write(shot)
             if abs(t - cover_t) < .5 / FPS:
                 video.with_name("cover.jpg").write_bytes(shot)
@@ -360,6 +410,21 @@ def render(scene, video, seed=None):
     print(f"Rendered {video} ({d:.1f}s, {video.stat().st_size / 1e6:.1f} MB, {time.time() - t0:.0f}s)")
     return {"duration": round(d, 1), "music": track, "cover_ms": int(cover_t * 1000), "seed": seed,
             "events": len(info["events"]), "cuts": info.get("cuts") or [], "engine": "reel3d"}
+
+
+def _blurred(st, t, n, shutter=.5):
+    """Average n sub-frames spread over the shutter (centred on t) into one JPEG."""
+    import io
+    import numpy as np
+    from PIL import Image
+    acc = None
+    for k in range(n):
+        tt = max(0.0, t + (k / (n - 1) - .5) * shutter / FPS) if n > 1 else t
+        img = np.asarray(Image.open(io.BytesIO(st.shot(tt, type="jpeg", quality=95))), dtype=np.float32)
+        acc = img if acc is None else acc + img
+    out = io.BytesIO()
+    Image.fromarray((acc / n).round().astype(np.uint8)).save(out, "JPEG", quality=92)
+    return out.getvalue()
 
 
 # ---------------------------------------------------------------- Claude as director
@@ -405,6 +470,58 @@ def brief(chosen, history, remake=None):
     return "\n".join(lines)
 
 
+USAGE = ROOT / "claude_usage.json"
+
+
+def usage_log():
+    try:
+        return json.loads(USAGE.read_text())
+    except Exception:
+        return []
+
+
+def week_spend(now=None):
+    """Claude Code's estimated cost of the Reels it directed in the last 7 days."""
+    import datetime as dt
+    now = now or dt.datetime.now(dt.timezone.utc)
+    total = 0.0
+    for u in usage_log():
+        try:
+            if now - dt.datetime.fromisoformat(u["at"]) < dt.timedelta(days=7):
+                total += float(u.get("cost_usd") or 0)
+        except Exception:
+            pass
+    return total
+
+
+def pick_model():
+    """Model for today's Reel under the weekly budget: the best model while there is room, the
+    fallback model when the week is getting tight, None (use the ready-made blocks) when it's spent."""
+    s = settings()
+    budget = float(s.get("claude_weekly_budget_usd") or 0)
+    spent = week_spend()
+    best, light = s.get("claude_model") or "", s.get("claude_fallback_model") or ""
+    if not budget:
+        return best
+    print(f"Claude budget: ${spent:.2f} of ${budget:.0f} used in the last 7 days")
+    if spent < .7 * budget:
+        return best
+    if spent < budget:
+        print("::notice::The week's Claude budget is getting tight; the lighter model directs today")
+        return light or best
+    print("::warning::The week's Claude budget is spent; using the ready-made 3D blocks today")
+    return None
+
+
+def log_usage(res, model, seconds):
+    log = usage_log()
+    import datetime as dt
+    log.append({"at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"), "model": model or "default",
+                "cost_usd": round(float(res.get("total_cost_usd") or 0), 3), "turns": res.get("num_turns"),
+                "seconds": round(seconds), "error": res.get("subtype") if res.get("is_error") else None})
+    USAGE.write_text(json.dumps(log[-200:], indent=1))
+
+
 def claude_available():
     return bool(os.environ.get("CLAUDE_CODE_OAUTH_TOKEN") or os.environ.get("ANTHROPIC_API_KEY")) and shutil.which("claude")
 
@@ -421,13 +538,22 @@ def direct(outdir, chosen, history, remake=None, feedback=""):
 The brief for this Reel is in {rel}/brief.md.
 Write the scene to {rel}/scene.js and the post details to {rel}/meta.json, preview with
 `python reels3d.py stills {rel}/scene.js`, look at {rel}/stills/sheet.jpg (and single frames when
-needed), and keep fixing until it is something you would be proud to post. Do not render the
-final video and do not touch any other file."""
+needed), and keep fixing. Before you finish, do the critic pass in DIRECTOR.md ("Watch it like a
+viewer"): run `python reels3d.py review {rel}/scene.js`, compare it with the reference Reels in
+reel3d/reference/, write {rel}/critique.md, and fix until every score is 8 or more. Do not render
+the final video and do not touch any other file."""
     cmd = ["claude", "-p", prompt, "--output-format", "json", "--max-turns", str(s.get("claude_max_turns", 80)),
            "--permission-mode", "acceptEdits",
-           "--allowedTools", "Read,Write,Edit,Glob,Grep,Bash(python reels3d.py stills:*),Bash(python3 reels3d.py stills:*),Bash(ls:*),Bash(cat:*)"]
-    if s.get("claude_model"):
-        cmd += ["--model", s["claude_model"]]
+           "--allowedTools", "Read,Write,Edit,Glob,Grep,Bash(python reels3d.py stills:*),Bash(python3 reels3d.py stills:*),Bash(python reels3d.py review:*),Bash(python3 reels3d.py review:*),Bash(ls:*),Bash(cat:*)"]
+    model = pick_model()
+    if model is None:
+        return None
+    if model:
+        cmd += ["--model", model]
+        if s.get("claude_fallback_model") and s["claude_fallback_model"] != model:
+            cmd += ["--fallback-model", s["claude_fallback_model"]]
+    if s.get("claude_effort"):
+        cmd += ["--effort", s["claude_effort"]]
     t0 = time.time()
     try:
         r = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, timeout=s.get("claude_minutes", 35) * 60)
@@ -437,6 +563,7 @@ final video and do not touch any other file."""
     print(f"Claude directed the Reel in {time.time() - t0:.0f}s (exit {r.returncode})")
     try:
         res = json.loads(r.stdout)
+        log_usage(res, model, time.time() - t0)
         print("Claude:", str(res.get("result", ""))[:1500])
         if res.get("is_error"):
             print("::warning::Claude Code reported an error:", res.get("subtype"))
@@ -491,6 +618,8 @@ def build(history, chosen, ask, outdir, remake=None):
         return build_story(history, chosen, ask, outdir, remake)
     feedback = ""
     for attempt in range(2):
+        if pick_model() is None:
+            break
         meta = direct(outdir, chosen, history, remake, feedback)
         if not meta:
             break
@@ -595,6 +724,8 @@ if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else ""
     if cmd == "stills":
         stills(sys.argv[2], sys.argv[3:] or None)
+    elif cmd == "review":
+        review(sys.argv[2])
     elif cmd == "render":
         out = sys.argv[3] if len(sys.argv) > 3 else str(pathlib.Path(sys.argv[2]).with_name("reel.mp4"))
         print(json.dumps(render(sys.argv[2], out), indent=1))

@@ -5,7 +5,8 @@
 export default async function (kit) {
   const {THREE, scene, cam, flash, shake, fmt, rnd, cl, ease, eio} = kit;
   const world = await import('/reel3d/world.js');
-  const {Buddy, Tower, Confetti, Gems, Rays, Town, Person, sky, aim, whipCuts, hud, spring} = world;
+  const {Buddy, Tower, Confetti, Gems, Rays, Town, Person, FlyBy, Shock, land, sky, aim, whipCuts, hud, spring} = world;
+  kit.post({bloom: .22, threshold: .96, radius: .35});
 
   const DAILY = 200, DAYS = 365, TOTAL = DAILY * DAYS;
   const S = {hook: [0, 2], vs: [2, 4], race: [4, 9], night: [9, 12.5], reveal: [12.5, 15.5], end: [15.5, 19]};
@@ -29,6 +30,8 @@ export default async function (kit) {
   const rays = new Rays({color: '#fff3c4'}); scene.add(rays.g);
   const rain = new Confetti({n: 90, seed: 3}); scene.add(rain.g);
   const party = new Confetti({n: 150, seed: 8}); scene.add(party.g);
+  const burst = new FlyBy({n: 36}); scene.add(burst.g);
+  const shockA = new Shock(), shockR = new Shock(); scene.add(shockA.g, shockR.g);
   const town = new Town({houses: 9}); scene.add(town.g); town.moon.position.set(9, 12, -30);
   const crowd = [0, 1, 2, 3, 4, 5].map(i => { const p = new Person({seed: i + 1, scale: 1.1}); p.g.position.set(RX - 1.2 + (i % 3) * 1.5 + (i > 2 ? .7 : 0), 0, -1.6 - (i > 2 ? 1.6 : 0)); scene.add(p.g); return p; });
 
@@ -56,14 +59,14 @@ export default async function (kit) {
     : t < S.reveal[0] ? 120 + Math.round(cl(t, S.night[0], S.reveal[0]) * 180) : 300 + Math.round(ease(cl(t, S.reveal[0], S.reveal[0] + .8)) * 65);
 
   const events = [
-    {t: 0, kind: 'impact'}, {t: .02, kind: 'boom', gain: .7}, {t: .3, kind: 'clink'}, {t: .8, kind: 'clink'},
+    {t: 0, kind: 'impact'}, {t: .02, kind: 'boom', gain: .7}, {t: .05, kind: 'whoosh'}, {t: .5, kind: 'thunk'}, {t: .8, kind: 'thunk'}, {t: .3, kind: 'clink'}, {t: 1.1, kind: 'clink'},
     {t: 1.9, kind: 'whoosh'}, {t: 2.05, kind: 'pop'}, {t: 2.45, kind: 'pop'},
     {t: 2.7, kind: 'tick'}, {t: 3.1, kind: 'tick'}, {t: 3.5, kind: 'tick'}, {t: 3.9, kind: 'impact'},
     ...[4.6, 5.2, 5.8, 6.4, 7.0, 7.6, 8.2].map(t => ({t, kind: 'clink', gain: .6})),
     {t: 6.6, kind: 'cash'}, {t: 7.2, kind: 'pop'}, {t: 7.8, kind: 'pop'},
     {t: 8.9, kind: 'whoosh'}, {t: 9.05, kind: 'scratch', gain: .6}, {t: 11.3, kind: 'buzz'}, {t: 11.7, kind: 'sad', gain: .7},
     {t: 12.0, kind: 'riser', len: .5}, {t: 12.4, kind: 'whoosh'}, {t: 13.3, kind: 'reveal'}, {t: 13.35, kind: 'boom', gain: .6},
-    {t: 13.9, kind: 'pop'}, {t: 15.4, kind: 'whoosh'}, {t: 15.7, kind: 'ding'},
+    {t: 13.9, kind: 'pop'}, {t: 15.4, kind: 'whoosh'}, {t: 15.7, kind: 'ding'}, {t: 16.6, kind: 'whoosh', gain: .5}, {t: 17.2, kind: 'pop'},
   ];
 
   function frame(t) {
@@ -85,37 +88,43 @@ export default async function (kit) {
     if (t >= 16.5) party.g.visible = false;
 
     // ---------- characters
-    aarav.g.position.set(AX, top + FEET, 0);
-    rohan.g.position.set(RX, FEET, 0);
+    const la = land(t - .15, {height: 9}), lr = land(t - .45, {height: 9});
+    aarav.g.position.set(AX, top + FEET + (t < 2 ? la.y : 0), 0);
+    rohan.g.position.set(RX, FEET + (t < 2 ? lr.y : 0), 0);
+    burst.at(t, -.25, {from: [0, 3, -10], spread: 6});
+    shockA.at(t, .5, [AX, 0]); shockR.at(t, .8, [RX, 0]);
     const nb = Math.min(BOXES, Math.floor(day / DAYS * BOXES * 1.15)); const d = new THREE.Object3D();
     for (let i = 0; i < nb; i++) { const [x, y, z, r] = bpos[i]; const pop = spring((t - (S.race[0] + i * .1)) * 1, {damping: 9, stiffness: 300});
       d.position.set(x, y, z); d.rotation.set(0, r, 0); d.scale.setScalar(Math.min(1.1, Math.max(.01, pop))); d.updateMatrix(); boxes.setMatrixAt(i, d.matrix); }
     boxes.count = nb; boxes.instanceMatrix.needsUpdate = true;
 
     let am = 'happy', rm = 'happy', alook = [0, 0], rlook = [0, 0], apose = {}, rpose = {}, shadesP = 0;
-    if (in_(t, S.hook)) { am = 'smug'; rm = 'happy'; alook = [1, 0]; rlook = [-1, 0]; shadesP = 1; }
+    if (in_(t, S.hook)) { am = 'grin'; rm = 'happy'; alook = [1, 0]; rlook = [-1, 0]; }
     else if (in_(t, S.vs)) { am = 'determined'; rm = 'grin'; alook = [1, 0]; rlook = [-1, 0]; apose = {lean: -.1}; rpose = {wave: t < 3 ? 1 : 0}; }
     else if (in_(t, S.race)) { am = t < 6.5 ? 'determined' : 'happy'; rm = t < 6.5 ? 'happy' : 'grin'; alook = [0, -1]; rlook = t > 6.5 ? [1, 0] : [0, 0]; apose = {hold: 1}; rpose = {cheer: t > 6.6 ? .6 : 0}; }
     else if (night) { am = 'determined'; rm = t < 11.3 ? 'grin' : 'worried'; alook = [1, 0]; rlook = t < 11.3 ? [0, 0] : [0, 1]; rpose = {cheer: t < 11.3 ? 1 : 0}; }
     else if (in_(t, S.reveal)) { am = t < 13.8 ? 'grin' : 'smug'; rm = 'shocked'; alook = [1, 1]; rlook = [-1, -1]; apose = {cheer: t < 13.8 ? 1 : 0}; shadesP = cl(t, 13.6, 14.0); }
-    else { am = 'smug'; rm = 'worried'; alook = [0, 0]; rlook = [-1, -1]; shadesP = 1; apose = {wave: t > 17 ? 1 : 0}; }
+    else { am = t < 17.2 ? 'smug' : 'wink'; rm = 'worried'; alook = t < 16.8 ? [0, 0] : [1, 1]; rlook = [-1, -1]; shadesP = 1; apose = {wave: t > 17.6 ? 1 : 0}; rpose = {wave: t > 16.8 ? 1 : 0}; }
+    if (t < 2) { apose = {...apose, squash: la.squash}; rpose = {...rpose, squash: lr.squash}; }
     aarav.set(am, t, {look: alook}).pose(t, {...apose, shades: shadesP});
     rohan.set(rm, t, {look: rlook}).pose(t, rpose);
 
     // ---------- camera
-    if (in_(t, S.hook)) { const p = ease(cl(t, 0, 2)); aim([whipX, 5.2, 19 - p * 2], [0, 4.4, 0]); rays.g.position.set(0, 3, -8); rays.at(t, .22); }
-    else if (in_(t, S.vs)) { const p = ease(cl(t, 2, 4)); aim([0, 5, 17.5 - p * 1], [0, 4.4, 0]); rays.g.position.set(0, 2.5, -8); rays.at(t, .18); }
+    if (in_(t, S.hook)) { const p = ease(cl(t, 0, 2)); aim([whipX, 5.2, 19 - p * 2], [0, 4.4, 0]); rays.g.position.set(0, 3, -8); rays.at(t, .12); }
+    else if (in_(t, S.vs)) { const p = ease(cl(t, 2, 4)); aim([0, 5, 17.5 - p * 1], [0, 4.4, 0]); rays.g.position.set(0, 2.5, -8); rays.at(t, .1); }
     else if (in_(t, S.race)) { const look = 3.6 + top * .5, D = 17.5 + top * 1.2; aim([whipX + .4, look + .8, D], [0, look, 0]); rays.at(t, 0); }
     else if (night) { const p = ease(cl(t, 9, 12.5)); const look = 3.4 + top * .5; aim([whipX + 1.6 - p * .8, look + .6, 19.5 + top * .9 - p * 1.5], [.4, look, -1]); rays.at(t, 0); }
     else if (in_(t, S.reveal)) { const p = eio(cl(t, 12.5, 13.6)); const look = lerp(3.4 + top * .5, 9.2, p); aim([whipX + .3, look + .8, lerp(20, 26, p)], [0, look, 0]);
       rays.g.position.set(AX, top + 2, -6); rays.at(t, .2); }
-    else { const p = ease(cl(t, 15.5, 16.3)); const y = top + FEET; aim([whipX + AX + lerp(1.5, .4, p), y + .1, lerp(14, 11, p)], [AX, y - 1.1, 0]);
+    else { const p = ease(cl(t, 15.5, 16.3)), q = eio(cl(t, 16.6, 17.4)); const y = top + FEET; aim([whipX + lerp(AX + lerp(1.5, .4, p), 1.2, q), lerp(y + .1, 3.2, q), lerp(lerp(14, 11, p), 13, q)], [lerp(AX, 1.2, q), lerp(y - 1.1, 2.6, q), 0]);
       rays.g.position.set(AX, y, -5); rays.at(t, .22); }
 
     // ---------- HUD
-    slam.at(in_(t, S.hook) ? t : -1, `${fmt(TOTAL, '₹')}<small>Same salary. Only ONE has it.</small>`, {out: 2});
+    slam.at(in_(t, S.hook) ? t + .2 : -1, `${fmt(TOTAL, '₹')}<small>Same salary. Only ONE has it.</small>`, {out: 2.2});
     if (t < .05) shake(1); else if (t < .3) shake(.6 * (1 - t / .3));
-    who.at(in_(t, S.vs) && t < 3.9 ? t - 2 : -1, 'WHO<br>WINS?', {out: 1.9});
+    if (t < .1) flash(.5 * (1 - t / .1));
+    if (Math.abs(t - .5) < .06 || Math.abs(t - .8) < .06) shake(.5);
+    who.at(in_(t, S.vs) && t < 3.9 ? t - 1.9 : -1, 'WHO<br>WINS?', {out: 1.9});
     const ci = cd.at(in_(t, S.vs) ? t - 2.3 : -1);
     if (ci === 3) { flash(.5 * (1 - cl(t, 3.9, 4.1))); }
     vs.at(in_(t, S.vs) ? t - 2.05 : -1, new THREE.Vector3(0, 1.8, 0));
@@ -126,7 +135,7 @@ export default async function (kit) {
       {name: 'Rohan', value: '₹0', sub: `${day} order${day === 1 ? '' : 's'}`, pill: 'TREATING', pillColor: '#FF5A5A', color: '#ffffff'},
     ], {label: done ? 'DAY 365' : `DAY ${day}`});
     caps.at(t);
-    bub.at(night && t > 9.4 && t < 11.2 ? t - 9.4 : -1, 'weekend sorted! 🎉', rohan.top(1.9));
+    bub.at(night && t > 9.4 && t < 11.2 ? t - 9.4 : t > 17.2 ? t - 17.2 : -1, t > 17 ? 'bro… can I borrow ₹500? 🥲' : 'weekend sorted! 🎉', rohan.top(1.9));
     tag.at(night && t > 11.3 ? t - 11.3 : -1, 'CARD BILL DUE', new THREE.Vector3(RX + .2, FEET + 2.3, 0), {rot: -9});
     zz.at(t, false, rohan.top(2));
     disc.at(t >= S.race[0] && t < S.end[0]);

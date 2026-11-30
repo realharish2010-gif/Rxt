@@ -58,9 +58,17 @@ DEFAULTS = {
     # "claude3d": Claude (Claude Code on the Claude subscription) writes a brand-new 3D scene for every
     # Reel, see reels3d.py and reel3d/DIRECTOR.md. "voice": the older Gemini voice-over Reels below.
     "style": "claude3d",
-    "claude_model": "",  # empty = Claude Code's default for the subscription; or e.g. "opus", "sonnet"
-    "claude_max_turns": 80,
-    "claude_minutes": 35,  # time Claude gets to direct one Reel before the slot falls back
+    # Harish wants the best quality and doesn't mind using more of the subscription (2026-11-30)
+    "claude_model": "opus",  # the strongest model; falls back to claude_fallback_model when busy
+    "claude_fallback_model": "sonnet",
+    "claude_effort": "high",
+    # pacing so the subscription lasts the week (Harish, 2026-11-30): Claude Code's own cost estimate
+    # per Reel is logged to claude_usage.json; past 70% of the weekly budget the cheaper fallback model
+    # directs, past 100% the ready-made 3D blocks are used until older runs drop out of the 7 days
+    "claude_weekly_budget_usd": 50,
+    "claude_max_turns": 200,
+    "claude_minutes": 60,  # time Claude gets to direct one Reel before the slot falls back
+    "motion_blur": 3,  # sub-frames averaged per video frame (1 = off); smoother motion, slower render
 }
 
 SCENE_TYPES = {
