@@ -295,5 +295,40 @@
     },
     "measured_at": "2026-11-30T07:10:06+00:00",
     "age_days": 3.2
+  },
+  "18015787583991212": {
+    "media_id": "18015787583991212",
+    "posted_at": "2026-11-27T07:11:48+00:00",
+    "permalink": "https://www.instagram.com/p/DgPHTJql5Kv/",
+    "caption": "Navigating buzz around market listings requires caution and reliable information. Understanding the difference between regulated and unregulated markets is key to protecting your capital. These premiums exist outside of official oversight, meaning your money lacks the standard protections found in legitimate exchanges. Always prioritize regulated channels for your financial decisions. Context: SEBI. Have you ever wondered how official market listings actually work? Save this for later and share it with someone who needs it. #FinancialHealth #InvestingEducation #PersonalFinance #MarketWatch #RX",
+    "topic": "Understanding Unregulated Pre-listing Premiums (GMP)",
+    "template": "brutal",
+    "hook": "Confused by 'Grey Market' IPO premiums?",
+    "folder": "2026-11-27_071101",
+    "content_type": "simple explainer",
+    "hook_style": "relatable everyday situation",
+    "topic_area": "financial goals and planning",
+    "angle": "trend-tied",
+    "trend": {
+      "id": "advisory-regarding-unregulated-pre-listing-premium-often-cal",
+      "headline": "Advisory Regarding Unregulated Pre-listing Premium often called as Grey Market Premium (GMP) for Upcoming Initial Public Offers (IPOs)",
+      "source": "SEBI",
+      "link": "https://www.sebi.gov.in/media-and-notifications/press-releases/nov-2026/advisory-regarding-unregulated-pre-listing-premium-often-called-as-grey-market-premium-gmp-for-upcoming-initial-public-offers-ipos-_105942.html",
+      "published": null,
+      "format": "lesson"
+    },
+    "slot": "midday",
+    "post_time": "12:30",
+    "local_day": "2026-11-27",
+    "format": "carousel",
+    "metrics": {
+      "reach": 4,
+      "saved": 0,
+      "shares": 2,
+      "likes": 2,
+      "comments": 0
+    },
+    "measured_at": "2026-11-30T08:29:26+00:00",
+    "age_days": 3.1
   }
 }
