@@ -698,6 +698,21 @@ def preview(names=None):
         print("Rendered", t, "->", out)
 
 
+def wait_for_post_time(max_minutes=150):
+    """Clock-started runs that finished early (Reel slots start ahead of time) hold the post
+    until its planned time, so the post goes out when the calendar said it would."""
+    if not slots.timed_run():
+        return
+    last = slots.latest()
+    if last.get("posted") or not (last.get("post_time") and last.get("local_day")):
+        return
+    target = slots.at(last["local_day"], last["post_time"])
+    left = (target - slots.local_now()).total_seconds()
+    if 0 < left <= max_minutes * 60:
+        print(f"Ready early; waiting {left / 60:.0f} min to post at {last['post_time']}", flush=True)
+        time.sleep(left)
+
+
 def main(cmd):
     if cmd == "preview":
         preview(sys.argv[2:])
@@ -708,6 +723,8 @@ def main(cmd):
         learning.sync(classify=gemini_json if os.environ.get("GEMINI_API_KEY") else None)
     elif cmd == "due":
         slots.cli()
+    elif cmd == "wait":
+        wait_for_post_time()
     elif cmd == "weekly":
         import weekly
         weekly.run()

@@ -181,6 +181,11 @@ jobs:
           path: posts
           run-id: ${{ steps.reel.outputs.run_id }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Wait for the planned post time (Reel slots start early)
+        if: steps.due.outputs.slot != '' && vars.AUTO_PUBLISH == 'true'
+        run: python main.py wait
+        env:
+          TIMER: ${{ inputs.timer }}
       - name: Publish (only when AUTO_PUBLISH is true)
         id: publish
         if: steps.due.outputs.slot != '' && vars.AUTO_PUBLISH == 'true'

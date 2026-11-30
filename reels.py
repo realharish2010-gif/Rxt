@@ -68,7 +68,8 @@ DEFAULTS = {
     "claude_weekly_budget_usd": 50,
     "claude_max_turns": 200,
     "claude_minutes": 60,  # time Claude gets to direct one Reel before the slot falls back
-    "motion_blur": 3,  # sub-frames averaged per video frame (1 = off); smoother motion, slower render
+    "motion_blur": 3,
+    "lead_minutes": 90,  # Reel slot runs start this early so the Reel is ready at the planned time  # sub-frames averaged per video frame (1 = off); smoother motion, slower render
 }
 
 SCENE_TYPES = {
