@@ -475,7 +475,7 @@
 
     const ours = out.runs && out.slot !== "extra" ? queuedFor(overview, out.slot) : null;
     const usesOurs = ours && !(format !== "auto" && (format === "reel") !== ((ours.kind || "reel") === "reel"));
-    if (usesOurs) out.notes.push(`The ${out.slot} slot has one of our own posts queued ("${ours.topic || ours.id}", ${KIND_LABEL[ours.kind || "reel"]}), so this run posts that instead of making a new one.`);
+    if (usesOurs) out.notes.push(`The ${out.slot} slot has one of our own posts queued ("${ours.topic || ours.id}", ${kindLabel(ours)}), so this run posts that instead of making a new one.`);
     if (out.runs) {
       const reelsToday = t.posts.filter((p) => p.format === "reel").length;
       const reelCfg = overview.reels || {};
@@ -577,7 +577,7 @@
         <div class="slot-name">${esc(name)} ${status}</div>
         <div class="muted small">${esc(v.window[0])}–${esc(v.window[1])} ${tzLabel()}</div>
         ${p ? `<div class="small"><b>${esc(p.topic)}</b><br><span class="muted">${esc(cap(p.content_type || p.angle || ""))}${p.format ? " · " + esc(cap(p.format)) : ""}</span></div>` : ""}
-        ${ours ? `<div class="small"><a href="#/queue"><span class="badge brand">Ours</span> ${esc(ours.topic || "")}</a><br><span class="muted">${esc(KIND_LABEL[ours.kind || "reel"])} from the queue</span></div>` : ""}
+        ${ours ? `<div class="small"><a href="#/queue"><span class="badge brand">Ours</span> ${esc(ours.topic || "")}</a><br><span class="muted">${esc(kindLabel(ours))} from the queue</span></div>` : ""}
       </div>`;
     }).join("");
     const extras = t.posts.filter((x) => !(s.slots || {})[whereSlot(x, s)]);
@@ -764,6 +764,8 @@
   // Our own Reels, photos and carousels, each given a day and a slot. They live in queue/ in the
   // repo; when the calendar runs that slot on that day it posts the upload instead of making a post.
   const KIND_LABEL = { reel: "Reel", image: "Photo", carousel: "Carousel" };
+  const TRIAL_LABEL = { auto: "Shared with followers if it does well", manual: "We decide in the Instagram app" };
+  const kindLabel = (x) => ((x.kind || "reel") === "reel" && x.trial ? "Trial Reel" : KIND_LABEL[x.kind || "reel"]);
   const ANGLE_LABEL = { educational: "Educational", promotional: "Promotional", "trend-tied": "News or trend", "general trends": "Fun trend" };
   const MAX_VIDEO = 70 * 1024 * 1024; // base64 adds a third; Cloudflare takes 100 MB per request
   const MAX_IMAGE = 20 * 1024 * 1024;
@@ -800,7 +802,7 @@
 
   function queueThumb(x, q) {
     const m = queuedMedia(x)[0];
-    if (!m || x.used) return `<div class="q-thumb"><span>${esc(KIND_LABEL[x.kind || "reel"])}</span></div>`;
+    if (!m || x.used) return `<div class="q-thumb"><span>${esc(kindLabel(x))}</span></div>`;
     if ((x.kind || "reel") === "reel") return `<button class="q-thumb" data-play="${esc(x.id)}" aria-label="Play the video"><span>▶</span></button>`;
     return `<div class="q-thumb"><img src="${esc(q.rawBase + m)}" alt="" loading="lazy">${queuedMedia(x).length > 1 ? `<span class="q-count">${queuedMedia(x).length}</span>` : ""}</div>`;
   }
@@ -812,7 +814,7 @@
       ${queueThumb(x, q)}
       <div class="q-main">
         <div class="title">${esc(x.topic || x.id)}</div>
-        <div class="muted small">${esc(KIND_LABEL[x.kind || "reel"])} · ${esc(weekday(x.not_before || ""))} ${esc(dayLabel(x.not_before))}, ${esc(cap(x.slot))} · ${esc(ANGLE_LABEL[x.angle] || cap(x.angle || "educational"))}${x.added_by ? ` · added by ${esc(x.added_by)}` : ""}</div>
+        <div class="muted small">${esc(kindLabel(x))} · ${esc(weekday(x.not_before || ""))} ${esc(dayLabel(x.not_before))}, ${esc(cap(x.slot))} · ${esc(ANGLE_LABEL[x.angle] || cap(x.angle || "educational"))}${x.added_by ? ` · added by ${esc(x.added_by)}` : ""}</div>
         <div><span class="badge ${s.cls}">${esc(s.text)}</span>${s.note ? ` <span class="muted small">${esc(s.note)}</span>` : ""}</div>
       </div>
       ${open && canPost() ? `<div class="row"><button class="btn btn-ghost btn-sm" data-edit="${esc(x.id)}">Edit</button><button class="btn btn-ghost btn-sm" data-del="${esc(x.id)}">Remove</button></div>` : ""}
@@ -828,7 +830,7 @@
       const day = addDays(t.day, i);
       const cells = slots.map(([name, v]) => {
         const x = waiting.find((e) => e.not_before === day && e.slot === name);
-        if (x) return `<td><button class="q-chip" data-open="${esc(x.id)}" title="${esc(x.topic || "")}"><b>${esc(KIND_LABEL[x.kind || "reel"])}</b><span>${esc(x.topic || x.id)}</span></button></td>`;
+        if (x) return `<td><button class="q-chip" data-open="${esc(x.id)}" title="${esc(x.topic || "")}"><b>${esc(kindLabel(x))}</b><span>${esc(x.topic || x.id)}</span></button></td>`;
         const gone = i === 0 && (t.done.has(name) || localMinutes() >= hmToMin(v.window[1]));
         if (gone) return `<td><span class="q-free muted">${t.done.has(name) ? "Posted" : "Closed"}</span></td>`;
         return `<td>${canPost() ? `<button class="q-free" data-pick="${day}|${esc(name)}">Bot post<span>+ add ours</span></button>` : '<span class="q-free muted">Bot post</span>'}</td>`;
@@ -876,6 +878,13 @@
           <fieldset id="q-cover-box"><legend><label for="q-cover">Cover frame</label></legend>
             <div class="row" style="gap:10px;align-items:center"><input type="number" id="q-cover" min="0" step="0.5" value="1" style="width:90px"><span class="muted small">seconds into the video</span></div>
           </fieldset>
+          <fieldset id="q-trial-box"><legend>Trial Reel</legend>
+            <label class="check"><input type="checkbox" id="q-trial"><span>Post as a trial Reel<small class="muted" style="display:block">Instagram shows it to people who don't follow us first, so we can test it before our followers see it.</small></span></label>
+            <div class="choices" id="q-trial-how" style="margin-top:10px" hidden>
+              <label class="choice"><input type="radio" name="trial" value="auto" checked><span>Share if it does well<small>Instagram decides from how it does</small></span></label>
+              <label class="choice"><input type="radio" name="trial" value="manual"><span>I'll decide<small>share it in the Instagram app</small></span></label>
+            </div>
+          </fieldset>
           <div id="q-check"></div>
           <div class="q-progress" id="q-progress" hidden><div></div><span class="small muted"></span></div>
           <button class="btn" type="submit" id="q-go" style="margin-top:12px">Add to the queue</button>
@@ -901,7 +910,7 @@
     page.querySelectorAll("[data-del]").forEach((b) => {
       b.onclick = async () => {
         const x = q.items.find((e) => e.id === b.dataset.del);
-        const ok = await confirmBox({ title: "Remove this post from the queue?", body: `<p><b>${esc(x.topic || x.id)}</b> (${esc(KIND_LABEL[x.kind || "reel"])}, ${esc(dayLabel(x.not_before))} ${esc(x.slot)}) will not be posted, and its uploaded files are deleted. The bot makes its own post in that slot instead.</p>`, ok: "Remove", danger: true });
+        const ok = await confirmBox({ title: "Remove this post from the queue?", body: `<p><b>${esc(x.topic || x.id)}</b> (${esc(kindLabel(x))}, ${esc(dayLabel(x.not_before))} ${esc(x.slot)}) will not be posted, and its uploaded files are deleted. The bot makes its own post in that slot instead.</p>`, ok: "Remove", danger: true });
         if (!ok) return;
         try {
           await api("/api/queue/delete", { method: "POST", body: { id: x.id } });
@@ -925,7 +934,8 @@
         <div class="viewer">${isReel ? `<div class="frame reel" id="q-frame">${urls[0] ? '<span class="spinner"></span>' : '<span class="muted">The file was removed after posting</span>'}</div>`
           : `<div class="frame"><img src="${esc(urls[0] || "")}" alt="Picture 1" id="q-img"></div>${urls.length > 1 ? `<div class="strip">${urls.map((u, i) => `<button data-i="${i}" class="${i ? "" : "on"}" aria-label="Picture ${i + 1}"><img src="${esc(u)}" alt=""></button>`).join("")}</div>` : ""}`}</div>
         <div class="stack" style="gap:12px">
-          <dl class="kv"><dt>Kind</dt><dd>${esc(KIND_LABEL[x.kind || "reel"])}</dd><dt>Day</dt><dd>${esc(weekday(x.not_before))} ${esc(dayLabel(x.not_before))}</dd><dt>Slot</dt><dd>${esc(cap(x.slot))}</dd>
+          <dl class="kv"><dt>Kind</dt><dd>${esc(kindLabel(x))}</dd><dt>Day</dt><dd>${esc(weekday(x.not_before))} ${esc(dayLabel(x.not_before))}</dd><dt>Slot</dt><dd>${esc(cap(x.slot))}</dd>
+            ${isReel && x.trial ? `<dt>Trial</dt><dd>Shown to non-followers first. ${esc(TRIAL_LABEL[x.trial] || "")}.</dd>` : ""}
             <dt>Status</dt><dd><span class="badge ${s.cls}">${esc(s.text)}</span></dd>${x.added_by ? `<dt>Added by</dt><dd>${esc(x.added_by)}${x.added_at ? `, ${esc(fmtDate(x.added_at))}` : ""}</dd>` : ""}</dl>
           <div><h3>Caption</h3><p class="caption">${esc(x.caption || "")}${q.captionFooter ? `\n\n<span class="muted">${esc(q.captionFooter)}</span>` : ""}</p></div>
           ${!x.used && canPost() ? `<div class="row"><button class="btn btn-sm" id="q-edit-open">Edit or move</button></div>` : ""}
@@ -967,6 +977,10 @@
         <div class="choices">${slots.map(([n, v]) => `<label class="choice"><input type="radio" name="slot" value="${esc(n)}" ${x.slot === n ? "checked" : ""}><span>${esc(cap(n))}<small>${esc(v.window[0])}–${esc(v.window[1])}</small></span></label>`).join("")}</div>
         <label class="stack" style="gap:6px"><span>Caption</span><textarea id="qe-caption" rows="7">${esc(x.caption || "")}</textarea></label>
         <label class="stack" style="gap:6px"><span>Kind of post</span><select id="qe-angle">${Object.entries(ANGLE_LABEL).map(([v, l]) => `<option value="${esc(v)}" ${(x.angle || "educational") === v ? "selected" : ""}>${esc(l)}</option>`).join("")}</select></label>
+        ${(x.kind || "reel") === "reel" ? `<label class="stack" style="gap:6px"><span>Trial Reel</span><select id="qe-trial">
+          <option value="">No, a normal Reel for our followers</option>
+          <option value="auto" ${x.trial === "auto" ? "selected" : ""}>Yes, shared with followers if it does well</option>
+          <option value="manual" ${x.trial === "manual" ? "selected" : ""}>Yes, we decide in the Instagram app</option></select></label>` : ""}
         <p class="error small" id="qe-err" hidden></p>
         <div class="row" style="justify-content:flex-end"><button type="button" class="btn btn-ghost" id="qe-cancel">Cancel</button><button class="btn" type="submit" id="qe-save">Save</button></div>
       </form>`, (el) => {
@@ -977,7 +991,7 @@
         const btn = el.querySelector("#qe-save");
         btn.disabled = true;
         try {
-          await api("/api/queue/update", { method: "POST", body: { id: x.id, day: el.querySelector("#qe-day").value, slot: f.slot.value, caption: el.querySelector("#qe-caption").value, angle: el.querySelector("#qe-angle").value } });
+          await api("/api/queue/update", { method: "POST", body: { id: x.id, day: el.querySelector("#qe-day").value, slot: f.slot.value, caption: el.querySelector("#qe-caption").value, angle: el.querySelector("#qe-angle").value, ...(el.querySelector("#qe-trial") ? { trial: el.querySelector("#qe-trial").value || null } : {}) } });
           closeModal();
           toast("Saved");
           bust();
@@ -1060,6 +1074,7 @@
       $("#q-drop-text").textContent = picked.length ? (k === "carousel" ? "Add more pictures" : "Choose a different file") : k === "reel" ? "Choose a video" : k === "carousel" ? "Choose pictures" : "Choose a picture";
       $("#q-file-hint").textContent = k === "reel" ? `MP4 or MOV, up to ${mb(MAX_VIDEO)}. Upright 9:16 looks best.` : `JPG, PNG or WebP, up to ${mb(MAX_IMAGE)} each. 4:5 (1080×1350) looks best.`;
       $("#q-cover-box").hidden = k !== "reel";
+      $("#q-trial-box").hidden = k !== "reel";
       $("#q-previews").innerHTML = picked.map((p, i) => `<div class="q-prev">
         ${/\.(mp4|mov|m4v)$/i.test(p.file.name) ? `<video src="${p.url}" muted playsinline controls preload="metadata"></video>` : `<img src="${p.url}" alt="">`}
         <div class="q-prev-bar"><span class="small">${k === "carousel" ? `${i + 1}. ` : ""}${esc(p.file.name)} · ${mb(p.file.size)}${p.seconds ? ` · ${Math.round(p.seconds)} s` : ""}</span>
@@ -1107,6 +1122,9 @@
       };
     });
     drawFiles();
+    $("#q-trial").onchange = () => { $("#q-trial-how").hidden = !$("#q-trial").checked; };
+    const trialPick = () => (kind() === "reel" && $("#q-trial").checked ? form.trial.value : null);
+
     check();
 
     form.onsubmit = async (e) => {
@@ -1118,7 +1136,7 @@
       const slot = form.slot.value;
       const ok = await confirmBox({
         title: "Add this to the queue?",
-        body: `<dl class="kv"><dt>What</dt><dd>${esc(KIND_LABEL[k])}${k === "carousel" ? ` (${picked.length} pictures)` : ""}</dd><dt>When</dt><dd>${esc(weekday(day))} ${esc(dayLabel(day))}, ${esc(cap(slot))} slot</dd><dt>Size</dt><dd>${mb(picked.reduce((s, x) => s + x.file.size, 0))}</dd></dl>
+        body: `<dl class="kv"><dt>What</dt><dd>${esc(trialPick() ? "Trial Reel" : KIND_LABEL[k])}${k === "carousel" ? ` (${picked.length} pictures)` : ""}</dd>${trialPick() ? `<dt>Followers</dt><dd>${esc(TRIAL_LABEL[trialPick()])}</dd>` : ""}<dt>When</dt><dd>${esc(weekday(day))} ${esc(dayLabel(day))}, ${esc(cap(slot))} slot</dd><dt>Size</dt><dd>${mb(picked.reduce((s, x) => s + x.file.size, 0))}</dd></dl>
           ${p.warnings.length ? `<div class="callout warn"><ul>${p.warnings.map((w) => `<li>${esc(w)}</li>`).join("")}</ul></div>` : ""}
           <p class="small muted">${state.cache["/api/overview"]?.data?.autoPublish === false ? "Manual approval is on, so it will wait on the Overview for someone to press Publish." : "It goes to Instagram by itself in that slot."}</p>`,
         ok: "Upload and add",
@@ -1142,7 +1160,7 @@
           files.push({ sha, name: x.file.name, size: x.file.size });
         }
         show(total, "Saving to the calendar…");
-        await api("/api/queue", { method: "POST", body: { kind: k, files, caption: $("#q-caption").value, day, slot, angle: $("#q-angle").value, cover_ms: Math.round(Number($("#q-cover").value || 1) * 1000) } });
+        await api("/api/queue", { method: "POST", body: { kind: k, files, caption: $("#q-caption").value, day, slot, angle: $("#q-angle").value, cover_ms: Math.round(Number($("#q-cover").value || 1) * 1000), trial: trialPick() } });
         picked.splice(0).forEach((x) => URL.revokeObjectURL(x.url));
         toast(`Queued for ${dayLabel(day)}, ${slot} slot`);
         bust();
@@ -1280,6 +1298,7 @@
           ${p.content_type ? `<span class="badge">${esc(p.content_type)}</span>` : ""}
           ${p.slot ? `<span class="badge">${esc(p.slot)}</span>` : ""}
           ${p.forced ? '<span class="badge warn">posted anyway</span>' : ""}
+          ${p.trial ? '<span class="badge info">trial Reel</span>' : ""}
         </div>
         <dl class="kv">
           <dt>When</dt><dd>${p.at ? esc(fmtDate(p.at)) + " " + tzLabel() : esc(dayLabel(whereDay(p)))}</dd>

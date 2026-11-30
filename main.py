@@ -405,6 +405,8 @@ def post_queued(history, slot, post_time, local):
                 hook=item.get("hook") or caption.split("\n")[0][:120], local_day=local)
     if kind == "reel":
         tags["reel_style"] = item.get("reel_style", "ready-made")
+        if item.get("trial") in ("auto", "manual"):  # a trial Reel, see reels.TRIAL_STRATEGY
+            tags["trial"] = item["trial"]
     if item.get("source") == "upload":
         tags["source"] = "upload"
     if slot:

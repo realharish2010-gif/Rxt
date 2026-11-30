@@ -131,7 +131,7 @@ const routes = {
       queueAt(env).catch(() => null),
     ]);
     return json({
-      queue: queue ? withUsed(queue).filter((x) => !x.used).map(({ id, kind, slot, not_before, topic }) => ({ id, kind, slot, not_before, topic })) : [],
+      queue: queue ? withUsed(queue).filter((x) => !x.used).map(({ id, kind, slot, not_before, topic, trial }) => ({ id, kind, slot, not_before, topic, trial })) : [],
       alerts: alertList ? alertList.open.map(({ number, title, url, updated_at }) => ({ number, title, url, updated_at })) : null,
       schedule: config.schedule || {}, reels: config.reels || {}, brand: config.brand, handle: config.handle,
       published, latest: latest && slimLatest(latest), autoPublish: autoPublish === "true", autoPublishRaw: autoPublish,
@@ -357,6 +357,7 @@ const routes = {
     const item = {
       id, kind: b.kind, media: media.map((m) => m.path), ...entry,
       ...(b.kind === "reel" ? { cover_ms: Math.max(0, Math.min(15 * 60e3, Math.round(Number(b.cover_ms) || 1000))) } : {}),
+      ...(b.kind === "reel" && trialOf(b.trial) ? { trial: trialOf(b.trial) } : {}),
       source: "upload", added_by: session.name || session.email || session.github, added_at: new Date().toISOString(),
     };
     await commit(env, async (head) => {
@@ -384,6 +385,10 @@ const routes = {
       if (old.used || q.used[old.id]) throw new HttpError(409, "that post has already been taken by the calendar");
       changed = { ...old, ...checkEntry({ ...old, angle: old.angle || "educational", ...b, day: b.day || old.not_before }, config) };
       if (old.kind === "reel" && b.cover_ms !== undefined) changed.cover_ms = Math.max(0, Math.round(Number(b.cover_ms) || 0));
+      if ((old.kind || "reel") === "reel" && b.trial !== undefined) {
+        if (trialOf(b.trial)) changed.trial = trialOf(b.trial);
+        else delete changed.trial;
+      }
       clash(q, changed);
       return {
         message: `Queue: ${old.id} moved or edited (by ${session.name || session.email || session.github} on the dashboard)`,
@@ -469,6 +474,12 @@ function checkEntry(b, config) {
   const angle = ANGLES.includes(b.angle) ? b.angle : "educational";
   const topic = String(b.topic || "").trim().slice(0, 100) || caption.split("\n")[0].slice(0, 80);
   return { slot: b.slot, not_before: day, caption, topic, angle };
+}
+
+// A Reel posted as a trial (shown to non-followers first): "auto" lets Instagram share it with
+// followers if it does well, "manual" leaves that to us in the app. Anything else: a normal Reel.
+function trialOf(v) {
+  return v === "auto" || v === "manual" ? v : null;
 }
 
 function localToday(schedule) {
