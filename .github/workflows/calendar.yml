@@ -28,6 +28,10 @@ on:
         type: choice
         options: [auto, reel, carousel]
         default: auto
+      test:
+        description: "Test run: make the post but don't post it or save it (download a Reel from this run's page)"
+        type: boolean
+        default: false
       timer:
         description: "Leave unticked. Set by the Cloudflare timer (timer/), so the run acts like a scheduled one"
         type: boolean
@@ -153,7 +157,7 @@ jobs:
           if-no-files-found: ignore
           retention-days: 30
       - name: Commit slides
-        if: steps.due.outputs.slot != ''
+        if: steps.due.outputs.slot != '' && !inputs.test
         run: |
           git config user.name "carousel-bot"
           git config user.email "carousel-bot@users.noreply.github.com"
@@ -164,7 +168,7 @@ jobs:
           exit 1
       - name: Is the post a Reel made by an earlier run?
         id: reel
-        if: steps.due.outputs.slot != '' && vars.AUTO_PUBLISH == 'true'
+        if: steps.due.outputs.slot != '' && vars.AUTO_PUBLISH == 'true' && !inputs.test
         # a rerun after a failed publish reuses the saved post, but a Reel's MP4 is not in git
         run: |
           python - >> "$GITHUB_OUTPUT" <<'PY'
@@ -182,13 +186,13 @@ jobs:
           run-id: ${{ steps.reel.outputs.run_id }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
       - name: Wait for the planned post time (Reel slots start early)
-        if: steps.due.outputs.slot != '' && vars.AUTO_PUBLISH == 'true'
+        if: steps.due.outputs.slot != '' && vars.AUTO_PUBLISH == 'true' && !inputs.test
         run: python main.py wait
         env:
           TIMER: ${{ inputs.timer }}
       - name: Publish (only when AUTO_PUBLISH is true)
         id: publish
-        if: steps.due.outputs.slot != '' && vars.AUTO_PUBLISH == 'true'
+        if: steps.due.outputs.slot != '' && vars.AUTO_PUBLISH == 'true' && !inputs.test
         run: python main.py publish
         env:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
