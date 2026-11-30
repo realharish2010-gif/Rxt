@@ -10,8 +10,8 @@ How a Reel is made in the calendar's Reel slot (config.json "reels", style "clau
   3. this file renders the scene frame by frame in headless Chromium (WebGL), makes music and
      sound effects that hit on the scene's events, and encodes a 1080x1920 MP4 for Instagram
   4. a compliance check (Gemini, the same Rules as every post) reads the on-screen text and caption
-  5. anything failing falls back: a Reel from ready-made blocks (reel3d/blocks.js) written by
-     Gemini, else the slot posts a carousel
+  5. if Claude can't make it (no login, weekly budget spent, failed checks), the slot posts a
+     carousel instead. Gemini never makes Reels (Harish, 2026-11-30)
 
 Commands (run from the repo root):
   python reels3d.py stills <scene.js|story.json> [t1 t2 ...]   frames + sheet.jpg next to the scene
@@ -326,9 +326,10 @@ def soundtrack(info, seed, out):
     rng = np.random.default_rng(seed)
     tracks = sorted(p for p in (ROOT / "assets" / "music").glob("*") if p.suffix.lower() in (".mp3", ".wav", ".m4a", ".ogg"))
     if tracks:
-        import reel_render
         pick = random.Random(seed).choice(tracks)
-        bed = reel_render.read_audio(pick)
+        r = subprocess.run(["ffmpeg", "-v", "error", "-i", str(pick), "-f", "f32le", "-ac", "1", "-ar", str(SR), "-"],
+                           capture_output=True, check=True)
+        bed = np.frombuffer(r.stdout, dtype=np.float32).copy()
         bed = np.tile(bed, n // max(1, len(bed)) + 1)[:n]
         name = pick.name
     else:
@@ -546,7 +547,7 @@ def week_spend(now=None):
 
 def pick_model():
     """Model for today's Reel under the weekly budget: the best model while there is room, the
-    fallback model when the week is getting tight, None (use the ready-made blocks) when it's spent."""
+    fallback model when the week is getting tight, None (the slot posts a carousel) when it's spent."""
     s = settings()
     budget = float(s.get("claude_weekly_budget_usd") or 0)
     spent = week_spend()
@@ -559,7 +560,7 @@ def pick_model():
     if spent < budget:
         print("::notice::The week's Claude budget is getting tight; the lighter model directs today")
         return light or best
-    print("::warning::The week's Claude budget is spent; using the ready-made 3D blocks today")
+    print("::warning::The week's Claude budget is spent; this slot posts a carousel instead")
     return None
 
 
@@ -664,8 +665,8 @@ def build(history, chosen, ask, outdir, remake=None):
     """Claude directs and checks -> render. Returns (script, render info, quality) or None."""
     outdir = pathlib.Path(outdir)
     if not claude_available():
-        print("::warning::No CLAUDE_CODE_OAUTH_TOKEN (or the claude CLI); using the ready-made 3D blocks")
-        return build_story(history, chosen, ask, outdir, remake)
+        print("::warning::No CLAUDE_CODE_OAUTH_TOKEN (or the claude CLI); this slot posts a carousel instead")
+        return None
     feedback = ""
     start = time.time()
     for attempt in range(2):
@@ -696,74 +697,7 @@ def build(history, chosen, ask, outdir, remake=None):
         info["director"] = "claude"
         script["meta"] = meta
         return script, info, {"director": "claude", "format": meta.get("format")}
-    print("::warning::Claude's Reel did not make it; trying the ready-made 3D blocks")
-    return build_story(history, chosen, ask, outdir, remake)
-
-
-# ---------------------------------------------------------------- backup: ready-made blocks (Gemini writes the story)
-
-BLOCK_SPECS = {
-    "hook": '{"block":"hook","text":"max 7 words, the scroll-stopper","accent":"word(s) to colour","kicker":"optional 1-2 words e.g. POV","mood":"happy|excited|shocked|sad|cool|smirk|thinking|love"}',
-    "phone": '{"block":"phone","text":"max 6 words","accent":"","kicker":"POV","notifications":[{"title":"generic app name, never a real brand","text":"max 22 chars","tone":"good|bad|neutral"}]}',
-    "whatif": '{"block":"whatif","question":"max 8 words","accent":"","daily":500,"steps":[{"label":"1 day","days":1},{"label":"1 year","days":365}],"note":"max 8 words"}',
-    "timeline": '{"block":"timeline","title":"max 6 words","accent":"","daily":200,"left":{"label":"10 years","years":10},"right":{"label":"20 years","years":20}}',
-    "town": '{"block":"town","text":"In this town, we...","town":"2 words","items":["max 6 words each, 2-3 items"]}',
-    "quiz": '{"block":"quiz","question":"max 9 words","accent":"","answer":{"value":36500,"prefix":"₹","suffix":""},"note":"max 8 words"}',
-    "versus": '{"block":"versus","title":"max 5 words","left":{"label":"1-3 words","value":"max 3 words","mood":"..."},"right":{...},"winner":"left|right|none","prompt":"optional comment bait"}',
-    "bars": '{"block":"bars","title":"max 5 words","accent":"","items":[{"label":"1-2 words","value":50}],"prefix":"","suffix":"%"}',
-    "stack": '{"block":"stack","text":"max 6 words","accent":"","value":6,"prefix":"","suffix":" months","label":"max 6 words"}',
-    "leak": '{"block":"leak","text":"max 6 words","from":40000,"to":3200,"prefix":"₹","label":"max 6 words"}',
-    "jar": '{"block":"jar","text":"max 6 words","accent":"","sub":"max 8 words"}',
-    "flags": '{"block":"flags","kind":"red|green","text":"max 4 words","items":["max 6 words, 2-3 items"]}',
-    "checklist": '{"block":"checklist","title":"max 5 words","items":["max 6 words, 2-4 items"]}',
-    "cta": '{"block":"cta","text":"max 6 words, ties back to the hook","accent":"","prompt":"comment bait, max 8 words","mood":"happy"}',
-}
-
-
-def write_story(history, chosen, ask, remake=None):
-    specs = "\n".join(f"- {v}" for v in BLOCK_SPECS.values())
-    prompt = f"""You plan short, fun, high-retention Instagram Reels for {CFG['brand']} made of animated 3D blocks.
-{brief(chosen, history, remake)}
-Make a 14-22 second Reel riding a fun trend format (POV, what if I saved X every day, 10 years vs
-20 years, in this town we..., guess the number, this or that, red flag / green flag, glow-up).
-5 to 7 blocks, first "hook", last "cta" with a comment prompt that people will actually answer.
-Short words on screen, Indian context, ₹. Hypothetical numbers only; no returns, no products.
-Blocks (JSON shapes):
-{specs}
-Return ONLY JSON: {{"topic":"...","format":"trend format name","hook":"the hook text","blocks":[...],"caption":"under 600 chars, first line is the hook, ends with 5-7 hashtags"}}"""
-
-    def ok(d):
-        b = d.get("blocks") or []
-        return 4 <= len(b) <= 8 and b[0].get("block") == "hook" and b[-1].get("block") == "cta" and d.get("caption") \
-            and all(x.get("block") in BLOCK_SPECS for x in b)
-    return ask(prompt, ok)
-
-
-def build_story(history, chosen, ask, outdir, remake=None):
-    if not os.environ.get("GEMINI_API_KEY"):
-        return None
-    outdir = pathlib.Path(outdir)
-    outdir.mkdir(parents=True, exist_ok=True)
-    for _ in range(2):
-        try:
-            story = write_story(history, chosen, ask, remake)
-        except Exception as e:
-            print(f"Block story failed: {e}")
-            continue
-        meta = {"topic": story["topic"], "hook": story.get("hook") or story["blocks"][0].get("text", ""), "caption": story["caption"],
-                "format": story.get("format"), "on_screen": [json.dumps(b, ensure_ascii=False) for b in story["blocks"][1:-1]],
-                "cta": story["blocks"][-1].get("text", "")}
-        script = as_script(meta)
-        ok, problems, _ = compliance(script, chosen, ask)
-        if not ok:
-            print("Block story blocked:", problems)
-            continue
-        story.update(bpm=random.choice([112, 120, 128]), seed=random.randrange(1 << 20), handle=CFG["handle"])
-        (outdir / "story.json").write_text(json.dumps(story, indent=1, ensure_ascii=False))
-        info = render(outdir / "story.json", outdir / "reel.mp4")
-        info["director"] = "blocks"
-        script["meta"] = meta
-        return script, info, {"director": "blocks", "format": story.get("format")}
+    print("::warning::Claude's Reel did not make it; this slot posts a carousel instead")
     return None
 
 
