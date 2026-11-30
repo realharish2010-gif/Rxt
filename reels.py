@@ -55,6 +55,12 @@ DEFAULTS = {
     "sfx_volume": 0.6,
     "max_broll_scenes": 3,  # stock footage only behind text scenes, only when an API key is set
     "quality": {"min_score": 7, "min_each": 6},  # Gemini's 1-10 scores the video must reach
+    # "claude3d": Claude (Claude Code on the Claude subscription) writes a brand-new 3D scene for every
+    # Reel, see reels3d.py and reel3d/DIRECTOR.md. "voice": the older Gemini voice-over Reels below.
+    "style": "claude3d",
+    "claude_model": "",  # empty = Claude Code's default for the subscription; or e.g. "opus", "sonnet"
+    "claude_max_turns": 80,
+    "claude_minutes": 35,  # time Claude gets to direct one Reel before the slot falls back
 }
 
 SCENE_TYPES = {
@@ -343,6 +349,9 @@ Return ONLY JSON: {{"scores": {{"hook": 0, "readability": 0, "pacing": 0, "audio
 
 def build(history, chosen, ask, outdir, remake=None):
     """Script -> video -> quality gate. Returns (script, render info, quality) or None."""
+    if settings().get("style") == "claude3d":
+        import reels3d
+        return reels3d.build(history, chosen, ask, outdir, remake)
     import reel_render
     feedback = ""
     for attempt in range(2):

@@ -1,0 +1,8 @@
+{
+  "name": "rxt-reel3d",
+  "private": true,
+  "description": "Three.js engine for RXT's automatic 3D Reels (rendered by reels3d.py)",
+  "dependencies": {
+    "three": "0.169.0"
+  }
+}

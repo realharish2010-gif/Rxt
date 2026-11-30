@@ -1,0 +1,11 @@
+{"bpm":120,"seed":5,"handle":"@testrxt","blocks":[
+{"block":"hook","text":"What if you saved ₹500 every day?","accent":"₹500","mood":"thinking"},
+{"block":"whatif","question":"₹500 a day. Watch this.","accent":"₹500","daily":500,"steps":[{"label":"1 day","days":1},{"label":"1 month","days":30},{"label":"1 year","days":365},{"label":"10 years","days":3650}],"note":"Plain saving. No returns added."},
+{"block":"timeline","title":"10 years vs 20 years","accent":"20","daily":500,"left":{"label":"10 years","years":10},"right":{"label":"20 years","years":20}},
+{"block":"town","text":"In this town, we...","accent":"town","town":"Savings Town","items":["Save before we spend","Track every rupee","Keep 6 months aside"]},
+{"block":"phone","text":"Day 1 hits different","accent":"Day 1","kicker":"POV","notifications":[{"title":"Bank","text":"₹40,000 credited","tone":"good"},{"title":"Food app","text":"₹1,240 paid","tone":"bad"},{"title":"Shopping","text":"₹3,999 order placed","tone":"bad"}]},
+{"block":"versus","title":"Which one are you?","left":{"label":"Spend first","value":"₹0 saved","mood":"sad"},"right":{"label":"Save first","value":"₹8,000/mo","mood":"cool"},"winner":"right"},
+{"block":"flags","kind":"red","text":"Money red flags","accent":"red","items":["No idea where salary went","Zero emergency fund"]},
+{"block":"checklist","title":"Payday glow-up","accent":"glow-up","items":["Auto-save 20% on payday","Pay bills first","Spend the rest guilt-free"]},
+{"block":"stack","text":"Build your safety net","accent":"safety","value":6,"suffix":" months","label":"of expenses, saved"},
+{"block":"cta","text":"Starting this payday?","accent":"payday","prompt":"Comment 500 if you're in","mood":"happy"}]}

@@ -79,6 +79,7 @@ jobs:
     needs: gate
     if: needs.gate.outputs.go != 'false'
     runs-on: ubuntu-latest
+    timeout-minutes: 100  # a Claude-directed 3D Reel takes up to ~35 min to write + ~6 min to render
     concurrency:
       group: carousel
       cancel-in-progress: false
@@ -105,6 +106,8 @@ jobs:
           pip install -r requirements.txt
           playwright install --with-deps chromium
           command -v ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
+          (cd reel3d && npm ci --no-audit --no-fund)   # three.js for the 3D Reels
+          npm install -g --no-audit --no-fund @anthropic-ai/claude-code   # Claude directs the 3D Reels
       - name: Cache the backup voice model (only downloaded if edge-tts is down)
         if: steps.due.outputs.slot != ''
         uses: actions/cache@v4
@@ -136,6 +139,9 @@ jobs:
           POST_TIME: ${{ steps.due.outputs.time }}
           FORMAT: ${{ inputs.format }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          # Claude subscription login for Claude Code (made with `claude setup-token`); without it the
+          # 3D Reels are built from ready-made blocks instead
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}    # optional: free stock b-roll
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}  # optional: free stock b-roll
       - name: Keep the Reel video (download it from this run's summary page)

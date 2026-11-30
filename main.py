@@ -486,6 +486,9 @@ def make_reel(history, chosen, why, slot, post_time, local):
         trends.mark_used(t["id"])
     if remake:
         tags["remake_of"] = remake["media_id"]
+    if info.get("engine") == "reel3d":  # a 3D Reel: who directed it and which trend format it rode
+        tags.update(reel_style="3d", reel_director=info.get("director"), reel_format=(quality or {}).get("format"))
+        shutil.rmtree(outdir / "stills", ignore_errors=True)
     if slot:
         tags.update(slot=slot, post_time=post_time)
     LATEST.write_text(json.dumps({

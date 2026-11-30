@@ -5,3 +5,5 @@ previews/
 posts/**/reel.mp4
 posts/**/*.wav
 posts/**/bg/
+posts/**/stills/
+reel3d/samples/**/stills/
