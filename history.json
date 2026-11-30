@@ -306,5 +306,18 @@
     "source": "upload",
     "slot": "morning",
     "post_time": "07:30"
+  },
+  {
+    "day": "2026-11-30",
+    "topic": "\u20b9100 a day doesn't sound like much\u2026 until year 20 \ud83d\ude33 Would you have guessed \u20b91 c",
+    "template": "own upload",
+    "angle": "general trends",
+    "format": "reel",
+    "hook": "\u20b9100 a day doesn't sound like much\u2026 until year 20 \ud83d\ude33 Would you have guessed \u20b91 crore? Tag someone who needs to start toda",
+    "local_day": "2026-11-30",
+    "reel_style": "ready-made",
+    "source": "upload",
+    "slot": "midday",
+    "post_time": "12:30"
   }
 ]

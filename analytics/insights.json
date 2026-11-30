@@ -268,5 +268,32 @@
     },
     "measured_at": "2026-11-30T02:08:49+00:00",
     "age_days": 3.1
+  },
+  "18124272175945087": {
+    "media_id": "18124272175945087",
+    "posted_at": "2026-11-27T03:10:26+00:00",
+    "permalink": "https://www.instagram.com/p/DgOrrx_m6ra/",
+    "caption": "Your credit score is not updated in real-time. Knowing that lenders report data on a monthly cycle can help you manage your expectations when monitoring your progress. Regular reviews are more effective than daily checks. How often do you check your credit report? Save this for later and share it with someone who needs it. #creditscore #financialhealth #personalfinance #creditreport #financialliteracy #rxtfinancial\n\nEducational content only. This is not personalised financial advice.",
+    "topic": "The mechanics of credit score reporting frequency",
+    "template": "spray",
+    "hook": "3 Facts About Your Credit Score Updates",
+    "folder": "2026-11-27_030947",
+    "content_type": "simple explainer",
+    "hook_style": "number or list",
+    "topic_area": "credit",
+    "angle": "educational",
+    "slot": "morning",
+    "post_time": "07:30",
+    "local_day": "2026-11-27",
+    "format": "carousel",
+    "metrics": {
+      "reach": 4,
+      "saved": 0,
+      "shares": 2,
+      "likes": 1,
+      "comments": 0
+    },
+    "measured_at": "2026-11-30T07:10:06+00:00",
+    "age_days": 3.2
   }
 }
