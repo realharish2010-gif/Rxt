@@ -487,7 +487,8 @@ def make_reel(history, chosen, why, slot, post_time, local):
     if remake:
         tags["remake_of"] = remake["media_id"]
     if info.get("engine") == "reel3d":  # a 3D Reel: who directed it and which trend format it rode
-        tags.update(reel_style="3d", reel_director=info.get("director"), reel_format=(quality or {}).get("format"))
+        # reel_engine, not reel_style: reel_style marks ready-made queue posts, which learning skips
+        tags.update(reel_engine="3d", reel_director=info.get("director"), reel_format=(quality or {}).get("format"))
         for junk in ("stills", "review"):
             shutil.rmtree(outdir / junk, ignore_errors=True)
     if slot:

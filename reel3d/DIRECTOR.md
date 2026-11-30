@@ -69,6 +69,13 @@ numbers. They were **little stories with a character**. Copy the *approach*, nev
 - **A world, not a void.** Pick a setting and light it: the RXT green studio with floating gems and
   a sunburst, a night town with lit windows and a moon, a dusk sky that turns to sunrise at the
   payoff. Change the sky when the story turns (`world.sky(..., {from, mix})`).
+- **The opening is the whole game. Make it loud, flashy and hyped.** Most viewers decide in the
+  first second, so the first 1.5 s must hit at least **4 effects**, with a new hit every ~0.4 s
+  (use `world.HookFX` for flash + shake + camera punch + coins bursting past the lens + rays on
+  every hit, and stack your own on top: a number slam, characters landing with shockwaves, a
+  VHS rewind, a countdown, confetti). Text on screen at 0.0 s. Never open on a calm frame.
+  "Hype" here means the visuals and energy; the words still follow the Rules (no fake urgency,
+  no get-rich claims).
 - **Hook stack in the first 1.5 s** (several effects at once, from frame 1): a cold open on the
   ending ("I'm the RICHEST guy in this town." with the hero on a huge tower), a big number slamming
   in with ghosts + screen shake + coins raining, a sunburst behind, a "WHO WINS?" question.
@@ -191,7 +198,8 @@ export default async function (kit) {
   `new world.Rays()` `.at(t, opacity)`; `new world.Town()` `.at(t, {lights, party, stars})`;
   `new world.Person({seed})` `.at(t, {dance, walk})`; `new world.FlyBy()` `.at(t, t0, {from})` (coins
   bursting past the lens, great at 0.0 s); `new world.Shock()` `.at(t, t0, [x, z])` (landing ring);
-  `world.land(lt)` → `{y, squash}` for drop-ins; `world.tcoin(s)`; `world.aim(from, at, fov)`;
+  `world.land(lt)` → `{y, squash}` for drop-ins; `new world.HookFX({hits})` `.at(t)` +
+  `.events()` (the hype opener, see the house style); `world.tcoin(s)`; `world.aim(from, at, fov)`;
   `world.whipCuts(t, cutTimes)` (blur + camera offset around cuts); `world.spring(lt)`.
   HUD: `const h = world.hud()` then `h.counter()`, `h.duo()`, `h.captions(lines)`, `h.bubble()`,
   `h.tag()`, `h.slam()`, `h.rewind(label)`, `h.countdown()`, `h.vs()`, `h.zzz()`,
@@ -208,8 +216,9 @@ When the stills look right, run `python reels3d.py review <folder>/scene.js`. It
 Reel every 0.5 s), both time-stamped. Look at them next to the reference sheets and be a harsh
 critic. Write `<folder>/critique.md` with a score out of 10 and one line of evidence for each:
 
-1. **Hook**: is something big happening at 0.0 s and 0.2 s? Are there 3+ effects in the first
-   1.5 s (slam, flying coins, flash, landing, rays, countdown)? Would you stop scrolling?
+1. **Hook (must be 9+)**: is something big happening at 0.0 s and 0.2 s? Count the effects in
+   hook.jpg's first 1.5 s (slam, coins past the lens, flash, punch-in, landing, rays, countdown,
+   rewind); fewer than 4 is a fail. Is it at least as loud as the references' hooks?
 2. **Personality**: does the character's face change at least every 3 s and match the story? Is
    there a rival, crowd or costume? Is there a joke or a turn?
 3. **Motion**: in film.jpg, do any two neighbouring frames (0.5 s apart) look the same? Any 1.5 s
@@ -220,8 +229,8 @@ critic. Write `<folder>/critique.md` with a score out of 10 and one line of evid
    the end invite a comment (a two-option choice) and loop back to the start?
 6. **Polish vs the references**: framing, lighting, depth, nothing clipping or floating.
 
-Fix the lowest scores, run `review` again, and update `critique.md`. Stop only when every score is
-8 or more (or after 3 rounds, keeping the best version).
+Fix the lowest scores, run `review` again, and update `critique.md`. Stop only when the hook is 9+
+and every other score is 8 or more (or after 3 rounds, keeping the best version).
 
 ## Before you finish
 

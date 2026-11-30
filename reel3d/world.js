@@ -324,6 +324,30 @@ export function land(lt, {height = 8, fall = .35} = {}) {
   const a = lt - fall; return {y: Math.abs(Math.sin(a * 9)) * .35 * Math.exp(-a * 6), squash: .3 * Math.exp(-a * 9) * Math.cos(a * 22), landed: true};
 }
 
+/** The opening hype kit: every "hit" (a slam, a landing, a reveal) gets a flash, a screen shake, a
+ *  camera punch-in and a sound; coins burst past the lens from the first frame; rays spin behind.
+ *  fx = new HookFX({hits: [0, .5, .9, 1.4]}); call fx.at(t) every frame AFTER you aim the camera;
+ *  add ...fx.events() to your events. Hits can be anywhere (use it again for the payoff). */
+export class HookFX {
+  constructor({hits = [0, .5, 1], burst = true, rays = true, punch = 7} = {}) {
+    this.hits = hits; this.punch = punch;
+    if (burst) { this.fly = new FlyBy({n: 40}); scene.add(this.fly.g); }
+    if (rays) { this.rays = new Rays({color: '#fff6c8'}); scene.add(this.rays.g); }
+  }
+  at(t, {from = [0, 3, -10], raysAt = [0, 3, -9], raysUntil = 2.2} = {}) {
+    if (this.fly) this.fly.at(t, this.hits[0] - .25, {from});
+    let p = 0;
+    for (const h of this.hits) { const d = t - h; if (d >= 0 && d < .6) {
+      K.flash(.55 * Math.max(0, 1 - d / .09)); K.shake(.85 * Math.max(0, 1 - d / .3)); p = Math.max(p, Math.exp(-d * 9)); } }
+    cam.fov -= p * this.punch; cam.updateProjectionMatrix();
+    if (this.rays) { this.rays.g.position.set(...raysAt); this.rays.g.lookAt(cam.position); this.rays.at(t * 3, t < raysUntil ? .14 * (1 + p) : 0); }
+    return p;
+  }
+  events() {
+    return this.hits.flatMap((h, i) => [{t: Math.max(0, h - .08), kind: 'whoosh', gain: .5}, {t: h, kind: i ? 'impact' : 'boom'}]);
+  }
+}
+
 // ------------------------------------------------------------------ the town and its people
 /** A low-poly town street: two rows of houses with lit windows, a road with a centre line, a moon
  *  and stars. town = new Town({houses: 9, seed}); scene.add(town.g); town.at(t, {lights: 0..1, party: 0..1})
@@ -502,7 +526,8 @@ export function hud(theme = 'dark') {
       const k = spring(lt, {damping: 10, stiffness: 260}); b.style.left = x + 'px'; b.style.top = y + 'px';
       b.style.transform = `translate(-50%,-100%) scale(${k})`; b.style.transformOrigin = '50% 100%'; }}; },
     /** tilted label pinned to a 3D point (e.g. "EMI OVERDUE"): g.at(lt, text, worldVec3, {bg, rot}) */
-    tag() { const b = el('div', 'tag', root); return {at(lt, text, v, {bg = '#FF4D4D', color = '#fff', rot = -8} = {}) {
+    tag() { const b = el('div', 'tag', root); return {at(lt, text, v, {bg = '#FF4D4D', color = '#fff', rot = -8, size = 34} = {}) {
+      b.style.fontSize = size + 'px';
       b.style.display = lt < 0 ? 'none' : ''; if (lt < 0) return; b.textContent = text; b.style.background = bg; b.style.color = color;
       const [x, y] = pinXY(v); const k = spring(lt, {damping: 9, stiffness: 300});
       b.style.left = x + 'px'; b.style.top = y + 'px'; b.style.transform = `translate(-50%,-50%) rotate(${rot}deg) scale(${k})`; }}; },

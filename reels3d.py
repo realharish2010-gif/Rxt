@@ -391,7 +391,35 @@ def render(scene, video, seed=None, blur=None):
             stdin=subprocess.PIPE, stderr=subprocess.PIPE)
         cover_t = min(float(info.get("cover", .6)), d - .1)
         frames = int(round(d * FPS))
-        for f in range(frames):
+        # SwiftShader already uses every core, so extra browsers only help on big machines (opt-in)
+        workers = max(1, min(int(os.environ.get("RENDER_WORKERS") or 1), 6)) if frames > 60 else 1
+        if workers > 1:
+            # several browsers render interleaved frames into a temp folder; this one feeds ffmpeg in order
+            import concurrent.futures as cf
+            import tempfile
+            tmp = pathlib.Path(tempfile.mkdtemp(prefix="reel3d-"))
+            import multiprocessing as mp
+            with cf.ProcessPoolExecutor(workers - 1, mp_context=mp.get_context("spawn")) as pool:
+                futs = [pool.submit(_render_part, str(scene), str(tmp), k, workers, frames, blur) for k in range(1, workers)]
+                for f in range(frames):
+                    if f % workers == 0:
+                        shot = st.shot(f / FPS, type="jpeg", quality=92) if blur == 1 else _blurred(st, f / FPS, blur)
+                    else:
+                        fp = tmp / f"{f:05d}.jpg"
+                        while not fp.exists():
+                            bad = [x for x in futs if x.done() and x.exception()]
+                            if bad:
+                                raise RuntimeError(f"a render worker failed: {bad[0].exception()}")
+                            time.sleep(.05)
+                        shot = fp.read_bytes()
+                        fp.unlink()
+                    enc.stdin.write(shot)
+                    if abs(f / FPS - cover_t) < .5 / FPS:
+                        video.with_name("cover.jpg").write_bytes(shot)
+                    if f % 150 == 0:
+                        print(f"  frame {f}/{frames} ({time.time() - t0:.0f}s, {workers} browsers)", flush=True)
+            shutil.rmtree(tmp, ignore_errors=True)
+        for f in range(frames if workers == 1 else 0):
             t = f / FPS
             shot = st.shot(t, type="jpeg", quality=92) if blur == 1 else _blurred(st, t, blur)
             enc.stdin.write(shot)
@@ -410,6 +438,18 @@ def render(scene, video, seed=None, blur=None):
     print(f"Rendered {video} ({d:.1f}s, {video.stat().st_size / 1e6:.1f} MB, {time.time() - t0:.0f}s)")
     return {"duration": round(d, 1), "music": track, "cover_ms": int(cover_t * 1000), "seed": seed,
             "events": len(info["events"]), "cuts": info.get("cuts") or [], "engine": "reel3d"}
+
+
+def _render_part(scene, tmp, k, n, frames, blur):
+    """Worker process: render frames k, k+n, k+2n... to tmp/NNNNN.jpg (written atomically)."""
+    tmp = pathlib.Path(tmp)
+    with Studio(scene) as st:
+        for f in range(k, frames, n):
+            shot = st.shot(f / FPS, type="jpeg", quality=92) if blur == 1 else _blurred(st, f / FPS, blur)
+            part = tmp / f"{f:05d}.part"
+            part.write_bytes(shot)
+            part.rename(tmp / f"{f:05d}.jpg")
+    return True
 
 
 def _blurred(st, t, n, shutter=.5):
@@ -462,6 +502,16 @@ def brief(chosen, history, remake=None):
     if past:
         lines.append("Recent Reels (do something different in idea, format and look): "
                      + "; ".join(f"{h.get('topic')} [{h.get('reel_format', '?')}]" for h in past))
+    try:  # what has actually worked: our Claude-made Reels ranked by format, best hooks first
+        mine = [p for p in learning.scored(learning.measured_posts()) if p.get("reel_format")]
+        if mine:
+            rows = learning.ranking(mine, "reel_format")
+            lines.append("How your past Reel formats performed (1.0 = a typical post; lean toward what works, "
+                         "but still try new formats sometimes): " + "; ".join(f"{o}: {r:.2f}x over {n}" for o, r, n, _ in rows[:8]))
+            best = sorted(mine, key=lambda p: p["rel"], reverse=True)[:3]
+            lines.append("Best Reel hooks so far: " + "; ".join(f"{p.get('hook')!r} ({p['rel']:.2f}x)" for p in best))
+    except Exception as e:
+        print("Reel format stats unavailable:", e)
     lines.append("Topics already covered recently (pick a fresh one): " + "; ".join(h.get("topic", "") for h in history[-30:]))
     try:
         lines.append(learning.prompt_block(chosen))
@@ -617,8 +667,10 @@ def build(history, chosen, ask, outdir, remake=None):
         print("::warning::No CLAUDE_CODE_OAUTH_TOKEN (or the claude CLI); using the ready-made 3D blocks")
         return build_story(history, chosen, ask, outdir, remake)
     feedback = ""
+    start = time.time()
     for attempt in range(2):
-        if pick_model() is None:
+        # stay well inside the workflow's 180-minute limit: no second try after 70 minutes
+        if pick_model() is None or (attempt and time.time() - start > 70 * 60):
             break
         meta = direct(outdir, chosen, history, remake, feedback)
         if not meta:
@@ -635,7 +687,8 @@ def build(history, chosen, ask, outdir, remake=None):
                             "update scene.js and meta.json:\n" + "\n".join(f"- {p}" for p in problems))
                 continue
         try:
-            info = render(outdir / "scene.js", outdir / "reel.mp4")
+            late = time.time() - start > 100 * 60  # short on time: skip motion blur (3x faster render)
+            info = render(outdir / "scene.js", outdir / "reel.mp4", blur=1 if late else None)
         except Exception as e:
             print(f"::warning::The scene would not render ({e})")
             feedback = f"\n\nYOUR LAST SCENE FAILED TO RENDER: {str(e)[:800]}. Fix it."
