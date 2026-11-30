@@ -39,7 +39,7 @@
     const step = S + G;
     cols = Math.ceil(W / step) + 1; rows = Math.ceil(H / step) + 1;
     ox = Math.round((W - (cols * step - G)) / 2); oy = Math.round((H - (rows * step - G)) / 2);
-    glow = new Float32Array(cols * rows);
+    glow = new Float32Array(cols * rows); lit = null;
     makeSprite();
     draw();
   }
@@ -105,52 +105,50 @@
   }
 
   // ------------------------------------------------------------ what lights the squares
-  let px = -1e4, py = -1e4, pr = 120, pointerAt = 0;  // mouse or finger
-  const waves = [];                                    // rings from a tap: {x, y, t}
-  const LIFE = 700;                                    // ms a ring lasts (it reaches about 350px)
-  let raf = 0;
+  let px = -1e4, py = -1e4, pr = 52, pointerAt = 0;   // mouse
+  let raf = 0, lit = null;                             // lit: {i0, i1, j0, j1} squares still glowing
 
+  // Only the squares near the mouse, plus the ones still fading from last frame, are worked out.
+  // (It used to go through every square on the screen, thousands of them, on every frame.)
   function frame(now) {
     raf = 0;
     if (!on()) { draw(); return; }  // full clear
     const step = S + G, half = S / 2;
-    let busy = false, i0 = cols, i1 = -1, j0 = rows, j1 = -1;
     const pointerLive = now - pointerAt < 1200;
-    for (let k = waves.length - 1; k >= 0; k--) if (now - waves[k].t > LIFE) waves.splice(k, 1);
-    for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
+    let a = lit;
+    if (pointerLive) {
+      const p = { i0: Math.max(0, Math.floor((px - pr - ox - half) / step)), i1: Math.min(cols - 1, Math.ceil((px + pr - ox - half) / step)),
+                  j0: Math.max(0, Math.floor((py - pr - oy - half) / step)), j1: Math.min(rows - 1, Math.ceil((py + pr - oy - half) / step)) };
+      if (p.i0 <= p.i1 && p.j0 <= p.j1) a = a ? { i0: Math.min(a.i0, p.i0), i1: Math.max(a.i1, p.i1), j0: Math.min(a.j0, p.j0), j1: Math.max(a.j1, p.j1) } : p;
+    }
+    let i0 = cols, i1 = -1, j0 = rows, j1 = -1;
+    if (a) for (let j = a.j0; j <= a.j1; j++) for (let i = a.i0; i <= a.i1; i++) {
       const n = j * cols + i;
-      const cx = ox + i * step + half, cy = oy + j * step + half;
       let g = glow[n] * 0.88;                          // fade behind the pointer
       if (pointerLive) {
-        const d = Math.hypot(cx - px, cy - py);
-        if (d < pr) { const t = 1 - d / pr; g = Math.max(g, t * t * 1.3); }
-      }
-      for (const w of waves) {
-        const age = now - w.t, r = age * 0.5, d = Math.abs(cx - w.x) + Math.abs(cy - w.y) > r + 30 ? 1e9 : Math.hypot(cx - w.x, cy - w.y);
-        const ring = 1 - Math.abs(d - r) / 12;
-        if (ring > 0) g = Math.max(g, ring * (1 - age / LIFE));
+        const dx = ox + i * step + half - px, dy = oy + j * step + half - py;
+        const d2 = dx * dx + dy * dy;
+        if (d2 < pr * pr) { const t = 1 - Math.sqrt(d2) / pr; g = Math.max(g, t * t * 1.3); }
       }
       glow[n] = g < 0.01 ? 0 : g;
-      if (glow[n]) {
-        busy = true;
-        if (i < i0) i0 = i; if (i > i1) i1 = i; if (j < j0) j0 = j; if (j > j1) j1 = j;
-      }
+      if (glow[n]) { if (i < i0) i0 = i; if (i > i1) i1 = i; if (j < j0) j0 = j; if (j > j1) j1 = j; }
     }
-    draw(busy ? { i0, i1, j0, j1 } : null);
-    if (busy || waves.length || pointerLive) raf = requestAnimationFrame(frame);
+    lit = i1 >= 0 ? { i0, i1, j0, j1 } : null;
+    draw(lit);
+    if (lit || pointerLive) raf = requestAnimationFrame(frame);
   }
   const kick = () => { if (!raf) raf = requestAnimationFrame(frame); };
 
   document.addEventListener("pointermove", (e) => {
     if (e.pointerType !== "mouse" || !fine.matches) return;
-    px = e.clientX; py = e.clientY; pr = 52; pointerAt = performance.now();
+    px = e.clientX; py = e.clientY; pointerAt = performance.now();
     kick();
   }, { passive: true });
   document.documentElement.addEventListener("pointerleave", () => { px = py = -1e4; kick(); });
 
   let resizeTimer = 0;
   window.addEventListener("resize", () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(build, 120); });
-  reduce.addEventListener?.("change", () => { glow.fill(0); draw(); });
+  reduce.addEventListener?.("change", () => { glow.fill(0); lit = null; draw(); });
   // the page switches between the landing page and the app by a class on <body>
   new MutationObserver(() => draw()).observe(document.body, { attributes: true, attributeFilter: ["class"] });
   build();
