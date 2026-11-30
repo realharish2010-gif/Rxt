@@ -11,7 +11,7 @@ Three.js scene from scratch, previews frames, fixes what it sees, and `reels3d.p
   crowd, growing coin towers, confetti, gems, sunburst, and the HUD: live counters, captions, bubbles,
   tags, slams, VHS rewind, countdown)
 - `toons.js`: a 2D cartoon layer (SVG piggy bank, price tags, springs, marker captions, whip cuts)
-- `blocks.js`: ready-made shots; also the backup Reel when Claude is not available
+- `blocks.js`: ready-made shots Claude can reuse or remix in a scene
 - `studio.html`: the page the scenes run in (headless Chromium, WebGL via SwiftShader)
 - `samples/`: complete example scenes (`same-salary/scene.js` is the house style; `save-500-a-day/scene.js`) and a blocks story
 

@@ -6,11 +6,10 @@
    python main.py learn      -> measures posts that are 3+ days old (see learning.py)
    python main.py trends     -> refreshes news, search trends and competitor patterns (see trends.py)
    python main.py weekly     -> writes last week's recap and opens it as a GitHub issue (see weekly.py)
-   python main.py reel-preview [n] -> renders the sample Reels into previews/reels/ (see reels.py)
    python alerts.py failed|recovered|health -> failure alerts as GitHub issues (see alerts.py)
 
-The calendar's Reel slot (config.json "reels") posts a short video instead of a carousel;
-generate and publish handle both formats.
+The calendar's Reel slot (config.json "reels") posts a 3D Reel that Claude makes (reels3d.py)
+instead of a carousel; Gemini never makes Reels. generate and publish handle both formats.
 """
 import datetime as dt
 import html
@@ -485,8 +484,6 @@ def make_reel(history, chosen, why, slot, post_time, local):
         shutil.rmtree(outdir, ignore_errors=True)
         return False
     data, info, quality = made
-    for f in ("mix.wav", "reel.html"):
-        (outdir / f).unlink(missing_ok=True)
     (outdir / "script.json").write_text(json.dumps(data, indent=2, ensure_ascii=False))
     tags = {d: chosen[d] for d in learning.DIMENSIONS}
     tags.update(angle=chosen["angle"], format="reel", hook=data["scenes"][0]["say"], local_day=local)
@@ -728,9 +725,6 @@ def wait_for_post_time(max_minutes=150):
 def main(cmd):
     if cmd == "preview":
         preview(sys.argv[2:])
-    elif cmd == "reel-preview":
-        import reels
-        reels.preview(int(sys.argv[2]) - 1 if len(sys.argv) > 2 else None)
     elif cmd == "learn":
         learning.sync(classify=gemini_json if os.environ.get("GEMINI_API_KEY") else None)
     elif cmd == "due":
