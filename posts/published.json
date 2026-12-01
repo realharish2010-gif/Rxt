@@ -494,5 +494,34 @@
     "media_id": "18068510450520157",
     "forced": true,
     "at": "2026-12-01T11:04:11+00:00"
+  },
+  {
+    "day": "2026-12-01",
+    "folder": "2026-12-01_125247",
+    "topic": "Spotting 'guaranteed returns' tips: check SEBI registration before you trust an adviser",
+    "template": "reel",
+    "hook": "5% A MONTH \"GUARANTEED!\"",
+    "content_type": "worked example with numbers",
+    "hook_style": "number or list",
+    "topic_area": "money habits and mindset",
+    "angle": "trend-tied",
+    "trend": {
+      "id": "order-in-respect-of-mr-anil-gurjar-in-the-matter-of-unregist",
+      "headline": "Order in respect of Mr. Anil Gurjar in the matter of Unregistered Investment Adviser - Insight Research",
+      "source": "SEBI",
+      "link": "https://www.sebi.gov.in/enforcement/orders/nov-2026/order-in-respect-of-mr-anil-gurjar-in-the-matter-of-unregistered-investment-adviser-insight-research_105999.html",
+      "published": null,
+      "format": "lesson"
+    },
+    "slot": "evening",
+    "post_time": "19:00",
+    "local_day": "2026-12-01",
+    "format": "reel",
+    "reel_engine": "3d",
+    "reel_director": "claude",
+    "reel_format": "Guess the number + the math isn't mathing (live counter, open loop, loop ending)",
+    "media_id": "18117301793136671",
+    "forced": true,
+    "at": "2026-12-01T14:27:59+00:00"
   }
 ]
