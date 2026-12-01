@@ -124,7 +124,7 @@ together (study it, then make something different). `reel3d/toons.js` adds a 2D 
 - **Two friends compared**: same salary or same start, different choices, side by side.
 - **Guess the number**: freeze on "comment your guess", then reveal.
 
-### Idea bank (rotate; skip any idea close to a topic in the brief's recent-topics list)
+### Idea bank (74 ideas; rotate; skip any idea close to a topic in the brief's recent-topics list)
 
 These are concepts, not scripts: pick one, make it your own, keep the house style and the Rules.
 Growth is always an illustration at a clearly labelled ASSUMED rate with the disclaimer, never a
@@ -157,6 +157,58 @@ Fresh concepts:
 22. If you'd invested your food-delivery money since 2020 (at an assumed rate): guess, then a live counter reveal.
 23. The ₹100 note's journey: one note spent vs one invested; loops back to the same note.
 24. Credit card minimum due: the debt counter climbs while the "minimum" stays tiny; horror-film vibe.
+
+More concepts (added 2026-12-01):
+25. Twins, one decision at 22: one buys a car on EMI, one buys a used bike and invests the difference; counters race to 32.
+26. Salary day speedrun: the money is gone in 4 days; a stopwatch counter, then "any% savings" replay where 20% is moved first.
+27. The ₹10 lakh wedding vs the ₹2 lakh wedding: two friends, same love, different counters 10 years later.
+28. Guess my emergency fund: three characters guess how many months they'd survive with no salary; reveal each one.
+29. Rate my money habits: a judge character scores habits 1-10 with a live score counter; the last one surprises.
+30. The 20th of the month: two friends' wallets on day 1 vs day 20; one is still smiling, guess why.
+31. Old me vs new me: the same character, before and after a budget; counters split screen.
+32. Nobody: / me at 25 checking compound interest: a calm character watching a counter speed up.
+33. Small leaks, big ship: subscriptions as tiny leaks in a boat; the counter shows the yearly total; fix one at a time.
+34. ₹1 lakh bonus, three choices: spend it, save it, split it; three counters, guess the winner after 10 years.
+35. The raise trap: a 10% raise, and spending rises 12%; the gap counter goes negative; the fix in one line.
+36. Grandma's piggy bank vs a monthly SIP at an assumed rate: same ₹, different jars, 15 years.
+37. One coffee a day vs one SIP a day: same ₹150, side by side; guess the 20-year gap.
+38. The bill-splitting friend: the one who "will pay later"; an IOU counter climbs all year.
+39. Festival season survival: Diwali to New Year spending vs a savings counter that refuses to drop.
+40. Guess the age: a character becomes a crorepati in the illustration; guess the age they started.
+41. The first salary: two freshers, one rule each; the counters 5 years later.
+42. Expectation vs reality: "I'll save what's left" vs "I save first"; two counters, end of the year.
+43. Price tag on time: every year you wait to start costs ₹X at an assumed rate; a counter per year of delay.
+44. Lifestyle creep in 5 salary hikes: the house, the phone and the car grow each hike while savings stay flat; then the fix.
+45. Three jars: needs, wants, savings; coins rain into the jars on salary day; guess which overflows.
+46. The 50/30/20 rule in 15 seconds: one salary splits into three moving counters.
+47. A day in the life of ₹500: spent once, or growing for 10 years; loops back to the same note.
+48. Red flag, green flag money habits: rapid flags with a habit score counter.
+49. My future self calls me: a phone call from age 45 with a counter that changes as I change one habit.
+50. Two neighbours, same house: one rents and invests, one buys with a stretch EMI; illustration only, no advice.
+51. Who spent more this month? Two roommates' expense counters; the twist is the cheaper-looking one.
+52. The ₹0 balance club vs the 6-month buffer club: a crowd scene, then one surprise bill.
+53. 52-week challenge: save ₹100 more each week; guess the year-end total before the counter shows it.
+54. Cashback trap: "saved ₹50" by spending ₹2,000; a dual counter shows saved vs spent.
+55. The no-spend weekend: a counter of what stayed in the account; friends' FOMO bubbles.
+56. Start with ₹1,000 a month at 22 vs ₹5,000 at 35 (assumed rate): guess who's ahead at 50.
+57. The loan for a holiday: the trip lasts 5 days and the EMI counter lasts 12 months.
+58. Money mood ring: the character's mood follows the account balance through a month.
+59. If your wallet could talk: it gives a sarcastic commentary on each purchase while the counter drops.
+60. The one-ingredient rule: cook once a week, and the food counter vs the delivery counter after a year.
+61. Level up your money: a game HUD with XP for habits; level 1 to level 10 savings.
+62. Two gamers, same allowance: one buys every skin, one levels up savings; the end-of-year leaderboard.
+63. The ₹5 per day habit nobody notices: tiny counter, huge 20-year illustration; guess first.
+64. Before you buy: the 24-hour rule; a counter of things not bought because of it.
+65. Inflation monster: the ₹100 note shrinks every year on screen; the saver's jar keeps growing at an assumed rate.
+66. Your salary in coins: ₹40,000 as a coin pile, and watch where each coin goes.
+67. Interview: "how much should you save?" three answers, one simple rule wins.
+68. The sale that wasn't: 70% off on things you didn't need; a counter of real savings is ₹0.
+69. Monthly reset: day 1 vs day 30 of a budget; a split counter with a satisfying finish.
+70. The friend who always says "YOLO": counters at 25, 30 and 35; ends with "YOLO, but with a plan".
+71. Guess the subscription total: show five apps, guess the yearly cost, then the reveal.
+72. Two sisters, one goal (a trip in 1 year): one saves monthly, one hopes; the counters at month 12.
+73. The ₹2,000 note trick: one note invested every month at an assumed rate; a 10-year stack grows like a tower.
+74. Comment your number: the minimum you'd save every month; the end card shows what each choice becomes.
 
 ## Rules (these always win; they protect the business)
 
