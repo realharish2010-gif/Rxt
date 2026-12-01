@@ -675,9 +675,10 @@ def build(history, chosen, ask, outdir, remake=None):
     best, light = s.get("claude_model") or first, s.get("claude_fallback_model") or first
     # the dashboard's Reel model switch (repo variable REEL_MODEL): that model goes first and the
     # other one is the retry, unless the weekly budget already moved Reels to the lighter model
-    chosen = os.environ.get("REEL_MODEL", "").strip().lower()
-    if chosen in (best, light) and first == best:
-        first, light = chosen, (light if chosen == best else best)
+    # (named "switch", not "chosen": "chosen" is the day's plan that direct() needs below)
+    switch = os.environ.get("REEL_MODEL", "").strip().lower()
+    if switch in (best, light) and first == best:
+        first, light = switch, (light if switch == best else best)
         print(f"Reel model chosen on the dashboard: {first} (retry with {light})")
     feedback = ""
     start = time.time()
