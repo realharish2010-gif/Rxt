@@ -349,5 +349,19 @@
     "reel_format": "Step-by-step how-to as a do-over: 'without vs with' + VHS rewind + 3 steps",
     "slot": "morning",
     "post_time": "09:30"
+  },
+  {
+    "day": "2026-12-01",
+    "topic": "In this town\u2026 everybody goes out spending. Except me. \ud83c\udfc0\ud83d\udcb0",
+    "template": "own upload",
+    "angle": "general trends",
+    "format": "reel",
+    "hook": "In this town\u2026 everybody goes out spending. Except me. \ud83c\udfc0\ud83d\udcb0",
+    "local_day": "2026-12-01",
+    "reel_style": "ready-made",
+    "trial": "auto",
+    "source": "upload",
+    "slot": "midday",
+    "post_time": "14:00"
   }
 ]

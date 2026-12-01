@@ -1,51 +1,23 @@
 {
   "day": "2026-12-01",
-  "folder": "2026-12-01_014251",
-  "topic": "Health insurance basics: 3 things to check in your policy (cover amount, waiting period, co-pay)",
-  "template": "reel",
-  "content_type": "step-by-step how-to",
-  "hook_style": "bold clear statement",
-  "topic_area": "insurance basics",
-  "angle": "educational",
+  "folder": "2026-12-01_083852",
+  "topic": "In this town… everybody goes out spending. Except me. 🏀💰",
+  "template": "own upload",
+  "angle": "general trends",
   "format": "reel",
-  "hook": "Your savings need a BODYGUARD.",
+  "hook": "In this town… everybody goes out spending. Except me. 🏀💰",
   "local_day": "2026-12-01",
-  "reel_engine": "3d",
-  "reel_director": "claude",
-  "reel_format": "Step-by-step how-to as a do-over: 'without vs with' + VHS rewind + 3 steps",
-  "slot": "morning",
-  "post_time": "09:30",
+  "reel_style": "ready-made",
+  "trial": "auto",
+  "source": "upload",
+  "slot": "midday",
+  "post_time": "14:00",
   "plan_reasons": {
-    "angle": "educational until there is data on the other types",
-    "content_type": "testing (working for similar accounts)",
-    "hook_style": "best so far (1.08x typical over 4 posts)",
-    "topic_area": "testing (least tried)",
-    "template": "best so far (1.03x typical over 2 posts)",
-    "format": "chosen by hand"
+    "format": "our own post from the queue (2026-12-01-midday-de0a4b, added by Harish)"
   },
-  "caption": "Your savings need a BODYGUARD. \ud83d\udee1\ufe0f\nA surprise hospital bill shouldn't come out of your savings. Before you need your health insurance, check 3 things:\n1\ufe0f\u20e3 Cover amount: the most it pays in a year\n2\ufe0f\u20e3 Waiting period: some illnesses are covered only after a wait\n3\ufe0f\u20e3 Co-pay: the share of each bill you pay yourself\nExample numbers only; premiums not shown. Every policy is different, so read your own.\nDo you know your cover amount? Comment YES or NO \ud83d\udc47 Save this for your next policy check, and follow RXT for better financial health.\n#HealthInsurance #InsuranceBasics #PersonalFinanceIndia #MoneyTips #FinancialLiteracy #EmergencyFund #RXT\n\nEducational content only. This is not personalised financial advice.",
-  "cover_ms": 15300,
-  "render": {
-    "duration": 20.0,
-    "music": "generated (bounce, 120 bpm)",
-    "cover_ms": 15300,
-    "seed": 988313585,
-    "events": 60,
-    "cuts": [
-      2,
-      6.6,
-      9.2,
-      11.8,
-      14.4,
-      17
-    ],
-    "engine": "reel3d",
-    "director": "claude"
-  },
-  "quality": {
-    "director": "claude",
-    "format": "Step-by-step how-to as a do-over: 'without vs with' + VHS rewind + 3 steps"
-  },
-  "run_id": "46555236704",
-  "posted": true
+  "caption": "In this town… everybody goes out spending. Except me. 🏀💰\n\nNew phones. New shoes. EMI on EMI.\nMeanwhile: ₹500 a day, every day, for 10 years.\n\nNow the whole town wants a loan 👀\n\nAre you partying… or stacking? Comment PARTY or STACK 👇\n\n#InThisTown #HussHussHuss #MoneyTips #PersonalFinance #SavingMoney #FinancialFreedom #SIP #InvestingForBeginners #MoneyMindset #RxT\n\nEducational content only. This is not personalised financial advice.",
+  "queued": "2026-12-01-midday-de0a4b",
+  "run_id": "46608685020",
+  "posted": false,
+  "cover_ms": 1000
 }
