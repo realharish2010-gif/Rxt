@@ -10,7 +10,8 @@ How a Reel is made in the calendar's Reel slot (config.json "reels", style "clau
   3. this file renders the scene frame by frame in headless Chromium (WebGL), makes music and
      sound effects that hit on the scene's events, and encodes a 1080x1920 MP4 for Instagram
   4. a compliance check (Gemini, the same Rules as every post) reads the on-screen text and caption
-  5. if Claude can't make it (no login, weekly budget spent, failed checks), the slot posts a
+  5. if the best model's attempt fails for any reason, the lighter model (Sonnet) tries again;
+     only if both fail (or there's no login, or the weekly budget is spent) does the slot post a
      carousel instead. Gemini never makes Reels (Harish, 2026-11-30)
 
 Commands (run from the repo root):
@@ -577,9 +578,9 @@ def claude_available():
     return bool(os.environ.get("CLAUDE_CODE_OAUTH_TOKEN") or os.environ.get("ANTHROPIC_API_KEY")) and shutil.which("claude")
 
 
-def direct(outdir, chosen, history, remake=None, feedback=""):
-    """Claude Code writes outdir/scene.js + meta.json (previewing and fixing it itself).
-    Returns meta or None."""
+def direct(outdir, chosen, history, remake=None, feedback="", model="", minutes=None):
+    """Claude Code (with `model`) writes outdir/scene.js + meta.json, previewing and fixing it
+    itself. Returns meta or None."""
     s = settings()
     outdir = pathlib.Path(outdir).resolve()
     outdir.mkdir(parents=True, exist_ok=True)
@@ -596,9 +597,6 @@ the final video and do not touch any other file."""
     cmd = ["claude", "-p", prompt, "--output-format", "json", "--max-turns", str(s.get("claude_max_turns", 80)),
            "--permission-mode", "acceptEdits",
            "--allowedTools", "Read,Write,Edit,Glob,Grep,Bash(python reels3d.py stills:*),Bash(python3 reels3d.py stills:*),Bash(python reels3d.py review:*),Bash(python3 reels3d.py review:*),Bash(ls:*),Bash(cat:*)"]
-    model = pick_model()
-    if model is None:
-        return None
     if model:
         cmd += ["--model", model]
         if s.get("claude_fallback_model") and s["claude_fallback_model"] != model:
@@ -607,7 +605,7 @@ the final video and do not touch any other file."""
         cmd += ["--effort", s["claude_effort"]]
     t0 = time.time()
     try:
-        r = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, timeout=s.get("claude_minutes", 35) * 60)
+        r = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, timeout=(minutes or s.get("claude_minutes", 35)) * 60)
     except subprocess.TimeoutExpired:
         print("::warning::Claude ran out of time directing the Reel")
         return None
@@ -667,15 +665,32 @@ def build(history, chosen, ask, outdir, remake=None):
     if not claude_available():
         print("::warning::No CLAUDE_CODE_OAUTH_TOKEN (or the claude CLI); this slot posts a carousel instead")
         return None
+    # Harish (2026-12-01): the best model tries first; if anything fails (plan limit, error,
+    # timeout, blocked by a check, won't render) the lighter model gets a second try, and only
+    # if both fail does the slot post a carousel
+    first = pick_model()
+    if first is None:
+        return None
+    s = settings()
+    light = s.get("claude_fallback_model") or first
     feedback = ""
     start = time.time()
-    for attempt in range(2):
-        # stay well inside the workflow's 180-minute limit: no second try after 70 minutes
-        if pick_model() is None or (attempt and time.time() - start > 70 * 60):
-            break
-        meta = direct(outdir, chosen, history, remake, feedback)
+    for attempt, model in enumerate([first, light]):
+        minutes = s.get("claude_minutes", 35)
+        if attempt:
+            # stay inside the workflow's 180-minute limit: second try only in the first 75 minutes,
+            # and at most 45 minutes of directing, leaving time to render
+            if time.time() - start > 75 * 60:
+                print("::warning::No time left for a second try")
+                break
+            minutes = min(minutes, 45)
+            print(f"::notice::Trying again with {model or 'the default model'}")
+            if (outdir / "scene.js").exists():
+                feedback += ("\n\nAn earlier attempt left scene.js and meta.json in the folder. Keep what is "
+                             "good, fix what is not, and make sure both files are complete.")
+        meta = direct(outdir, chosen, history, remake, feedback, model=model, minutes=minutes)
         if not meta:
-            break
+            continue
         script = as_script(meta)
         if os.environ.get("GEMINI_API_KEY"):
             try:
@@ -695,8 +710,9 @@ def build(history, chosen, ask, outdir, remake=None):
             feedback = f"\n\nYOUR LAST SCENE FAILED TO RENDER: {str(e)[:800]}. Fix it."
             continue
         info["director"] = "claude"
+        info["model"] = model
         script["meta"] = meta
-        return script, info, {"director": "claude", "format": meta.get("format")}
+        return script, info, {"director": "claude", "format": meta.get("format"), "model": model}
     print("::warning::Claude's Reel did not make it; this slot posts a carousel instead")
     return None
 
