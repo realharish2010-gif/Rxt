@@ -1,0 +1,18 @@
+[
+ {
+  "at": "2026-12-01T01:59:58+00:00",
+  "model": "opus",
+  "cost_usd": 4.396,
+  "turns": 106,
+  "seconds": 1026,
+  "error": null
+ },
+ {
+  "at": "2026-12-01T02:06:27+00:00",
+  "model": "opus",
+  "cost_usd": 1.418,
+  "turns": 50,
+  "seconds": 380,
+  "error": null
+ }
+]

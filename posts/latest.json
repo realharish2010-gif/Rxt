@@ -1,23 +1,51 @@
 {
-  "day": "2026-11-30",
-  "folder": "2026-11-30_130859",
-  "topic": "Aarav stopped at 35. Rohan invested 2.5x more. Guess who won? 👀 Comment AARAV o",
-  "template": "own upload",
+  "day": "2026-12-01",
+  "folder": "2026-12-01_014251",
+  "topic": "Health insurance basics: 3 things to check in your policy (cover amount, waiting period, co-pay)",
+  "template": "reel",
+  "content_type": "step-by-step how-to",
+  "hook_style": "bold clear statement",
+  "topic_area": "insurance basics",
   "angle": "educational",
   "format": "reel",
-  "hook": "Aarav stopped at 35. Rohan invested 2.5x more. Guess who won? 👀 Comment AARAV or ROHAN 👇",
-  "local_day": "2026-11-30",
-  "reel_style": "ready-made",
-  "source": "upload",
-  "slot": "evening",
-  "post_time": "20:00",
+  "hook": "Your savings need a BODYGUARD.",
+  "local_day": "2026-12-01",
+  "reel_engine": "3d",
+  "reel_director": "claude",
+  "reel_format": "Step-by-step how-to as a do-over: 'without vs with' + VHS rewind + 3 steps",
+  "slot": "morning",
+  "post_time": "09:30",
   "plan_reasons": {
-    "format": "our own post from the queue (2026-11-30-evening-b51f63, added by Harish)"
+    "angle": "educational until there is data on the other types",
+    "content_type": "testing (working for similar accounts)",
+    "hook_style": "best so far (1.08x typical over 4 posts)",
+    "topic_area": "testing (least tried)",
+    "template": "best so far (1.03x typical over 2 posts)",
+    "format": "chosen by hand"
   },
-  "caption": "Aarav stopped at 35. Rohan invested 2.5x more. Guess who won? 👀 Comment AARAV or ROHAN 👇\n\nEducational content only. This is not personalised financial advice.",
-  "queued": "2026-11-30-evening-b51f63",
-  "run_id": "46425262469",
-  "posted": true,
-  "cover_ms": 2000,
-  "posted_by_hand": true
+  "caption": "Your savings need a BODYGUARD. 🛡️\nA surprise hospital bill shouldn't come out of your savings. Before you need your health insurance, check 3 things:\n1️⃣ Cover amount: the most it pays in a year\n2️⃣ Waiting period: some illnesses are covered only after a wait\n3️⃣ Co-pay: the share of each bill you pay yourself\nExample numbers only; premiums not shown. Every policy is different, so read your own.\nDo you know your cover amount? Comment YES or NO 👇 Save this for your next policy check, and follow RXT for better financial health.\n#HealthInsurance #InsuranceBasics #PersonalFinanceIndia #MoneyTips #FinancialLiteracy #EmergencyFund #RXT\n\nEducational content only. This is not personalised financial advice.",
+  "cover_ms": 15300,
+  "render": {
+    "duration": 20.0,
+    "music": "generated (bounce, 120 bpm)",
+    "cover_ms": 15300,
+    "seed": 988313585,
+    "events": 60,
+    "cuts": [
+      2,
+      6.6,
+      9.2,
+      11.8,
+      14.4,
+      17
+    ],
+    "engine": "reel3d",
+    "director": "claude"
+  },
+  "quality": {
+    "director": "claude",
+    "format": "Step-by-step how-to as a do-over: 'without vs with' + VHS rewind + 3 steps"
+  },
+  "run_id": "46555236704",
+  "posted": false
 }

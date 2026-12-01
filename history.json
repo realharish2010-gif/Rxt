@@ -332,5 +332,22 @@
     "source": "upload",
     "slot": "evening",
     "post_time": "20:00"
+  },
+  {
+    "day": "2026-12-01",
+    "topic": "Health insurance basics: 3 things to check in your policy (cover amount, waiting period, co-pay)",
+    "template": "reel",
+    "content_type": "step-by-step how-to",
+    "hook_style": "bold clear statement",
+    "topic_area": "insurance basics",
+    "angle": "educational",
+    "format": "reel",
+    "hook": "Your savings need a BODYGUARD.",
+    "local_day": "2026-12-01",
+    "reel_engine": "3d",
+    "reel_director": "claude",
+    "reel_format": "Step-by-step how-to as a do-over: 'without vs with' + VHS rewind + 3 steps",
+    "slot": "morning",
+    "post_time": "09:30"
   }
 ]
