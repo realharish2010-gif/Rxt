@@ -98,8 +98,8 @@
 
   // ------------------------------------------------------------ the card under the pointer lights up
   // Computers: the card under the mouse lights up where the pointer is, with a faint green edge.
-  // Phones: the card you touch lights up at that spot for a moment. (The glowing squares in the
-  // background are in tiles.js.)
+  // Phones: the card you touch lights up at that spot for a moment. (The mouse trail in the
+  // background is in trail.js.)
   const SPOT = ".card, .tile, .post-card, .slot, .choice span, .q-prev";
   const fine = window.matchMedia("(hover: hover) and (pointer: fine)");
   let lit = null, pending = null;
