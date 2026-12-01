@@ -645,17 +645,14 @@ def illustration_ok(chosen):
 
 
 def compliance(script, chosen, ask):
-    """Same Rules as every post: blocking problems only (a broken Rule or a made-up fact)."""
+    """Same Rules as every post: blocking problems only (a broken Rule or a made-up fact).
+    No trend check on Reels (Harish, 2026-12-01): it kept blocking good Reels over a trend
+    Claude hadn't even used. Carousels still get it."""
     import reels
     import promo
-    import trends
     ok, problems, notes = reels.review_script(script, ask, allow_illustration=illustration_ok(chosen))
     if ok and chosen.get("promo_angle"):
         ok, problems = promo.check(reels.as_carousel(script), ask)
-    elif ok and chosen.get("trend"):
-        t = chosen["trend"]
-        check = trends.vibe_check if t.get("format") == "general trends" else trends.fact_check
-        ok, problems = check(reels.as_carousel(script), t, ask)
     return ok, problems, notes
 
 

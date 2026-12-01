@@ -515,7 +515,9 @@ Flag a problem if the carousel:
   person, film, team, show or brand is linked to or endorses {CFG['brand']}
 - could be hurtful, mocking, divisive, insensitive or in poor taste
 - has a money lesson that is wrong, misleading, or missing (fun alone is not enough)
-Light humour, casual wording and clearly hypothetical examples are fine.
+Light humour, casual wording and clearly hypothetical examples are fine. Made-up characters,
+example amounts and the sums worked out from them are hypothetical examples, not details about
+the trend: only claims about the trend itself must come from the facts.
 
 Carousel: {json.dumps(data, ensure_ascii=False)}
 Return ONLY JSON: {{"ok": true, "problems": ["..."]}}"""
