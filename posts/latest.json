@@ -1,42 +1,36 @@
 {
   "day": "2026-12-01",
-  "folder": "2026-12-01_101609",
-  "topic": "The financial benefits of investing in quality over quantity",
-  "template": "brutal",
-  "content_type": "general trends",
+  "folder": "2026-12-01_102341",
+  "topic": "Aligning Financial Goals with Life Seasons",
+  "template": "spray",
+  "content_type": "promotional",
   "hook_style": "relatable everyday situation",
-  "topic_area": "money habits and mindset",
-  "angle": "general trends",
-  "trend": {
-    "id": "gt-saif-ali-khan-s-23-year-old-sweater-has-kareena-kapoor-kh",
-    "headline": "Long-term comfort wear",
-    "source": "NDTV",
-    "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOUVdvcVB1SWpGLW9FamUzMm5FRzBxaFppWm9sUVhpTzE0b1ZUU2NDS0pFSjZwSTdCVS12TU1GQXBma1l1dVdRYnIxVWZSTGl2LWJBZmJmYlZYZ2RLRk14eGh4UVlrTDdsUmdQei0zcElZQ2FpTl9jSXM1TUVTUnM1VjEzQ2tVTWNia21lbzcwWFFZYlVBSEc2bU14YTJvamU1V25TOVY1cjhCd1NxekplRnF5N08yMHMwY1RuTGFEYlRHS3FM0gHMAUFVX3lxTE4ycnFtRV84R1pDdlR2eHhQa1ZFTlZacl9EZDk0N1I5TUJUOFNzejRZeUNPSUFXMjNfdHktRW0xNm1RNThJMVZMMWRCYmRaWVJZYU9kdDlzNmNoRVo5UEl2ZFNkZmlmT3VwRkphOUd0SGZkSGdKN2pMMmhONXhoWVZqNE9SWWVmWlJVSzVTbWRQaHlORDIybEFpdENFZGVHajc0SUhTaVJfSmRNb2s0RGRiNElZbzZkSHZxcGJOTE5jS19WTkdHTTFybVRZdA?oc=5",
-    "published": "2026-12-01T08:38:36+00:00",
-    "format": "general trends"
-  },
-  "hook": "Still wearing clothes from 20 years ago?",
+  "topic_area": "financial goals and planning",
+  "angle": "promotional",
+  "promo_angle": "one tip, then us",
+  "hook": "Your money goals change when life does.",
   "format": "carousel",
   "local_day": "2026-12-01",
   "slot": "evening",
   "post_time": "19:00",
   "plan_reasons": {
-    "angle": "testing general trends posts (25% of posts until there is data)",
+    "angle": "testing promotional posts (25% of posts until there is data) (general trends already used enough today)",
     "content_type": "testing (working for similar accounts)",
     "hook_style": "best so far (1.00x typical over 2 posts)",
-    "topic_area": "from the trend: Long-term comfort wear",
-    "template": "best so far (1.03x typical over 2 posts)"
+    "topic_area": "best so far (1.14x typical over 4 posts)",
+    "promo_angle": "testing (least tried)",
+    "template": "testing (rotation)"
   },
-  "caption": "Your favorite old sweater is teaching you a masterclass in smart financial habits. Investing in quality items that last reduces the urge to constantly spend on temporary trends. It is all about shifting from impulsive consumption to choosing things that provide lasting value. Does a specific item in your closet have a better ROI than your savings account? Save this for later and share it with someone who needs it. #FinancialWellness #BudgetTips #SmartSpending #PersonalFinance #MoneyHabits #FinancialHealth #ValueInvesting\n\nEducational content only. This is not personalised financial advice.",
+  "caption": "Your financial goals should evolve alongside your life seasons. Sometimes a shift in your lifestyle requires a fresh look at your budget and savings habits to keep you on track. When you feel unsure about how to adjust, having a simple, practical framework makes all the difference. How has your approach to spending changed over the last year? Save this for later and share it with someone who needs it.\n\n#RXTFinancial #FinancialHealth #BudgetingTips #PersonalFinanceIndia #MoneyManagement #FinancialEducation #SmartSaving\n\nEducational content only. This is not personalised financial advice.",
   "urls": [
-    "https://raw.githubusercontent.com/realharish2010-gif/Rxt/main/posts/2026-12-01_101609/slide_1.jpg",
-    "https://raw.githubusercontent.com/realharish2010-gif/Rxt/main/posts/2026-12-01_101609/slide_2.jpg",
-    "https://raw.githubusercontent.com/realharish2010-gif/Rxt/main/posts/2026-12-01_101609/slide_3.jpg",
-    "https://raw.githubusercontent.com/realharish2010-gif/Rxt/main/posts/2026-12-01_101609/slide_4.jpg",
-    "https://raw.githubusercontent.com/realharish2010-gif/Rxt/main/posts/2026-12-01_101609/slide_5.jpg",
-    "https://raw.githubusercontent.com/realharish2010-gif/Rxt/main/posts/2026-12-01_101609/slide_6.jpg",
-    "https://raw.githubusercontent.com/realharish2010-gif/Rxt/main/posts/2026-12-01_101609/slide_7.jpg"
+    "https://raw.githubusercontent.com/realharish2010-gif/Rxt/main/posts/2026-12-01_102341/slide_1.jpg",
+    "https://raw.githubusercontent.com/realharish2010-gif/Rxt/main/posts/2026-12-01_102341/slide_2.jpg",
+    "https://raw.githubusercontent.com/realharish2010-gif/Rxt/main/posts/2026-12-01_102341/slide_3.jpg",
+    "https://raw.githubusercontent.com/realharish2010-gif/Rxt/main/posts/2026-12-01_102341/slide_4.jpg",
+    "https://raw.githubusercontent.com/realharish2010-gif/Rxt/main/posts/2026-12-01_102341/slide_5.jpg",
+    "https://raw.githubusercontent.com/realharish2010-gif/Rxt/main/posts/2026-12-01_102341/slide_6.jpg",
+    "https://raw.githubusercontent.com/realharish2010-gif/Rxt/main/posts/2026-12-01_102341/slide_7.jpg"
   ],
-  "run_id": "46623686877",
-  "posted": true
+  "run_id": "46625687543",
+  "posted": false
 }

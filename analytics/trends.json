@@ -1,7 +1,43 @@
 {
-  "updated": "2026-12-01T10:10:49+00:00",
-  "candidates": 187,
+  "updated": "2026-12-01T10:23:02+00:00",
+  "candidates": 188,
   "picks": [
+    {
+      "id": "simplification-of-client-on-boarding-and-rationalisation-of",
+      "kind": "official",
+      "headline": "Simplification of client on-boarding and rationalisation of risk management framework at KYC Registration Agencies",
+      "source": "SEBI",
+      "link": "https://www.sebi.gov.in/legal/circulars/nov-2026/simplification-of-client-on-boarding-and-rationalisation-of-risk-management-framework-at-kyc-registration-agencies_105839.html",
+      "published": null,
+      "topic_area": "money habits and mindset",
+      "angle": "Keeping your KYC documents updated is a vital part of financial hygiene that ensures seamless access to your accounts and financial services.",
+      "facts": [
+        "Regulatory agencies work to simplify client on-boarding.",
+        "Risk management frameworks are evolving to be more efficient for users."
+      ],
+      "avoid": "Do not offer advice on specific KYC procedures or apps.",
+      "relevance": 3,
+      "evergreen_ok": true,
+      "format": "lesson"
+    },
+    {
+      "id": "why-every-young-working-indian-should-protect-their-income-b",
+      "kind": "news",
+      "headline": "Why every young working Indian should protect their income before building wealth - Deccan Herald",
+      "source": "Deccan Herald",
+      "link": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxNQTdfd0xmYTgwb3ZiazEyRC1XOEdza2VXaHItczlUX296cHgtSVZBOWR0SlBZRkZJb1RMLXlfVUF2NnlBekgxbVRPWlVqd3JESGg1WEhtQWNjclh0aVczZ0RjaEtDODVkal9XZXc2eVJXbFVYbm5SblZaejExV3dBeEdQTlJTZUJOUG1QaTdaaWRhR1M3Q3hpRnJXUGxHaXNhWHN5X3MzaGVZZ3NURDNHQUpmbUFGT2VvRGdxZUNUZXY2QU5IdGhONEVFYXoxNmdTUXZHVklRR0RyWURq?oc=5",
+      "published": "2026-11-30T09:33:13+00:00",
+      "topic_area": "insurance basics",
+      "angle": "Think of income protection as the foundation of your financial house, ensuring that an unexpected event doesn't leave your family without support.",
+      "facts": [
+        "Young working professionals should focus on income protection.",
+        "Financial stability depends on securing income before building wealth."
+      ],
+      "avoid": "Do not recommend specific insurance companies or products.",
+      "relevance": 5,
+      "evergreen_ok": true,
+      "format": "lesson"
+    },
     {
       "id": "child-s-education-fund-where-to-invest-how-much-to-save-and",
       "kind": "news",
@@ -10,47 +46,12 @@
       "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQd2IwNGpJMzRFYTRwZTdKWUEtN2FuNklHR3dHTjRuU2VRVFZ1S0lybU9FeFJkbWZlTkNsR3hQYVF4cGtmcEFEWFpCeXhOYVVvNlNRU1AyendzbGc1OHZpTWRUa3dqSXU2LW9TV05yWmlwczA3UHZJdlZFdFg0aEZYWUNXc2ZOSDE0al9VcUl3anhkblhpV2xZX2hkVlRsYU1MMl9EU2FYb09vQjMwNDZoajlFTnZoZHV3RUplS0ZVd9IBxAFBVV95cUxNeTRkVlRtTFBCOWpmMWpTczZiMDR4LVZaWEE3TkNqOU5FU0JkT1d5eVZOMEZyQWNlaWtFUURBT0RYNkJrYWIzUVViZUFUZ1BPZDZuN0x3VTFLUUJDbnZTMTNnZzY2eXptajBCWHBSNzRaNFRvTlRObFJmUFF6RklmekU5eXNBZjZ5dmoxX09maFA1dEQzS2Y2eDItVFB4UlBTZUd2VEhlb094b3dLaGczOEtDcFo5ZWVEZ01BRHNMZUU5bnpy?oc=5",
       "published": "2026-12-01T06:59:28+00:00",
       "topic_area": "financial goals and planning",
-      "angle": "When planning for a child's education, focus on the time horizon: start early to leverage the power of compounding, even with small, consistent contributions.",
+      "angle": "When planning for long-term goals like a child's education, start early to allow time and consistency to work in your favor through the power of compounding.",
       "facts": [
-        "Child's education fund",
-        "Where to invest, how much to save and when to start"
+        "Child's education planning requires early preparation.",
+        "Determine the goal amount and timeline before choosing an approach."
       ],
-      "avoid": "Do not recommend specific funds, stocks, or promise specific future returns.",
-      "relevance": 5,
-      "evergreen_ok": true,
-      "format": "lesson"
-    },
-    {
-      "id": "epf-withdrawal-rules-eased-balance-immediate-needs-with-futu",
-      "kind": "news",
-      "headline": "EPF withdrawal rules eased: Balance immediate needs with future security - Business Standard",
-      "source": "Business Standard",
-      "link": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxONjgxVlpsazd1RDF3Y0JRRnRzX3NsUFJHTDFsM0Z0a2Y1NzVpbktMemhqOElRSlR1TC1TOHk4ZWRKNGhKMXZxcFpwV0tWaFdBYWFpWlJyWk51aGx5UjZCRVQ4NkQ4QjFIcjRjTmstd3FyV3RKU0YzLXpfRlJxUjNJMEttWkJvTWoxaUg4OHhaeXhkbEZvR0ktUV9uVUNCcHZaY1hyMHpqVFpDejNyUlhfMFZyaFA0R0h3d3Jkb3dBMmNRMzVlblNWME1jcUZ5VldTTFo1aWxNelJjSDFmUWEybU9SbWjSAeoBQVVfeXFMTWtvM3VXX0ZMellVbTFJQUljWncwRUQ3OG1LR3FUUGFOdDVoWHRrdFAzU0Y4YUJQalFELTRxdHJjUXVuLWdFTDBLSDM5aWdTTjFCWHZxdTJoOFlkLTFBSnNYa1ZqTHZSZ3lvUmZUakJRX2otUzUzQ3k3eUY5c3U2eks3VHluZFpwSC1JYWtNZ1M3ZGJWcHc2TV9ldTI4NlVSX1htUEtOcmtOTVNXNllPN0dZMEVLdUhybmVZVkMzelVSRlpRT0NPRThwU3FEWTY0amdiY0EtYUVYbmRRNkU4dnlOdnBxdUdkS2x3?oc=5",
-      "published": "2026-11-30T17:17:35+00:00",
-      "topic_area": "emergency fund",
-      "angle": "Treat retirement savings as a long-term safety net; while withdrawal rules may allow for access, try to prioritize other sources of funds for immediate needs to protect your future security.",
-      "facts": [
-        "EPF withdrawal rules eased",
-        "Balance immediate needs with future security"
-      ],
-      "avoid": "Do not give specific advice on whether an individual should withdraw their own funds.",
-      "relevance": 4,
-      "evergreen_ok": true,
-      "format": "lesson"
-    },
-    {
-      "id": "the-new-risks-indian-households-can-no-longer-afford-to-igno",
-      "kind": "news",
-      "headline": "The new risks Indian households can no longer afford to ignore - Livemint",
-      "source": "Livemint",
-      "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQQnluNVAwRmVzNFFhRHh4YjFrOFQwU1pzNDNVSWswTlFXM1RqQ3RhcWRQNWc5VVFUeWRSdDVGSWR0NDYtT2ZyX1NXWUFLQ3VtVHh6b3dDRWdPSUtPRmJDTzE0Z2pIZG1zM240Qlh2RnNiaFlwVExrQkVnZWR1RkJCX1BIdERWZW15M0tOT2VISnhYNzcwNzBXbm1TNHNDcS01TlJ3NHY2NHJqNUVVRllzTGVHSDRURnNXbF9qX3hR0gHDAUFVX3lxTE9KVmtmZzlMQlhIZklhVVpaQ21YdWhZSERxMXFzS05oZ0ZYMF80N2s0c2ZCUGF6aVNmLW8wbmJseHctMmNlUUVLYTdkcjRoLVZnQzBmQXdGcWFDUFJ0cUVnREtrUC1uWGk2R2Y0WFplYzNwTjFlQ3Z2dGVLOWlsdTB2OVlFODBMNWVwaGZPbzRxdXROQWtScEVwUUQtaC1QdEZzVjBIaTliNXZoXzNUNHA4QUVmaUhQUWdaMzRINWd4a0h5aw?oc=5",
-      "published": "2026-12-01T05:40:56+00:00",
-      "topic_area": "insurance basics",
-      "angle": "Review your risk management periodically: ensure you have adequate health and life insurance to protect your family's financial stability against unexpected events.",
-      "facts": [
-        "The new risks Indian households can no longer afford to ignore"
-      ],
-      "avoid": "Do not name specific insurance companies or products.",
+      "avoid": "Do not recommend specific investment products, funds, or stocks.",
       "relevance": 4,
       "evergreen_ok": true,
       "format": "lesson"
@@ -68,16 +69,62 @@
       "link": "https://news.google.com/rss/articles/CBMiowNBVV95cUxPcUI0TTAweTJOVWdFN0tDWkxYbDNSalhhd3FzWC1wcU5BWkFLQXdiNEphbkJFWEpOWjZwUTJxRGRlTVVLbDlpLTBzLWpZbjlEWEs5aGRCMjl1ZFhKdm93U1BwWE9LYWY1T2t3LW1ZMVpxTjh1NXhHaGJhTGdXbXlUUXgxa0xwNGFfdGo5NHBTdS1vak11alVvT05udEhGcE9vdENyUmVReEg1U3gyemNMdHJ0eUxmQTl0QnJnUnh4cVc4Z3FCQnZSTHRvS2NlRnZYWkdLRm9sRDkzdG9sYjhYdUIzNXJPMjJjenNlTkRCNF82Zm9YcEdXWUVaaXBXaTZuQTBvcW50eld3NUNJSWxUTmtMeVowclJQZnNxWm52cjFYWU02RjVMZHFac2Q1N3E3a1dZNm4wYThSc0JZdzZNRko3aFhSMlQ5R3BhX0xLVk1KbmJjMzhaR1JFaEdQTUx6cjRUWFRHS2NrNm5zYTZVNFZxWGhuX05HdjIzY1o2U240d3ZVUXhxdnVaSVhoZ25LeDF0Z0ZZVC15ZU03UVlKdk5Faw?oc=5",
       "published": "2026-12-01T07:41:00+00:00",
       "traffic": "",
-      "topic_area": "budgeting",
-      "why_popular": "The topic of increasing pocket money for teenagers has sparked widespread discussion on parenting and financial management.",
-      "bridge": "Just like adjusting pocket money for a teenager's needs, your personal budget needs regular reviews to match your changing lifestyle and cost of living.",
-      "hook": "Is your monthly budget stuck in the past?",
-      "meme_format": "Rating ... out of 10",
+      "topic_area": "money habits and mindset",
+      "why_popular": "Celebrity parents discussing the appropriate amount of weekly allowance for their teenagers has sparked conversations about money values.",
+      "bridge": "Just like adjusting for inflation or changing needs, your budget isn't a static number; it should evolve as your life goals shift.",
+      "hook": "Is your monthly budget growing with your needs?",
+      "meme_format": "Expectation vs reality",
       "facts": [
-        "Shilpa Shetty recently increased her 14-year-old son's pocket money from Rs 500 to Rs 5,000 per week.",
-        "The discussion highlights different parenting approaches to teaching money management."
+        "Parental discussions often involve balancing current costs with teaching financial responsibility.",
+        "The conversation highlights the shift in pocket money amounts over time."
       ],
-      "avoid": "Do not suggest specific amounts people should give to their children or imply that luxury spending is necessary.",
+      "avoid": "Do not comment on the specific celebrity or their parenting choices, and do not suggest specific allowance figures for children.",
+      "relevance": 4,
+      "fun": 4
+    },
+    {
+      "id": "gt-rs-80-lakh-per-post-how-much-samay-raina-raj-shamani-and",
+      "kind": "general",
+      "format": "general trends",
+      "headline": "Content creator earnings",
+      "story": "Rs 80 lakh per post: How much Samay Raina, Raj Shamani and other top creators charge - Moneycontrol.com",
+      "source": "Moneycontrol.com",
+      "link": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxNMERWWWNLblpFZThSTEZtZXRQSHJDLXY1WkZ4bzdEU2hJajdnbzdWaFRRZk5WWEE2eE1KdHlFeTdsZXNNbDdXdldlek0wSUNfS0ZpZldUaG1nZG1vUnFwemtXdFZ3ZlU3aC02ZWpDZk04azZXVFNqLXprQjhyVGN5WFJfRElfUlo0MFE0bDBLMjZrc29vRVJJTEljSEdBMWRqa2FGaXNsd0s3YzVTZUJCODlUSU5zOE1uSFBheW9fOTZXdlBOX0ExNjNMZVZOYTFTYjVhRTEzREdsSENF0gHiAUFVX3lxTE5KV2tXMm9ZSXRFN2xVRmRfcm9vcF8wbmNyUnhCTHhxbDhQZlJhV2k3UUd0dFdURzh4RnRrSGF1bVU0UUJCMXJUVFZXQnNSMnRCcHlUWi0xcWtLOHhBa3BFM1o0OHpxUzNlUUVmV1Jlc0gxQk1HSTBZQ21VMDVOTEFtenc0TEJ4MEFiVG1UOG5KOWM1NEJZOWJ2a256a3JualBxaWNfeWhFcS1fTVZWcERqdzVQeFpoSEhoejZGT2ZMcUN5U2p3NzVrMXRZaFZRSS1mMFR4NEgwcnNKT192THYxQ1E?oc=5",
+      "published": "2026-12-01T07:29:34+00:00",
+      "traffic": "",
+      "topic_area": "financial goals and planning",
+      "why_popular": "Public discourse on how much top digital creators charge per post has people curious about modern income streams.",
+      "bridge": "High earnings from social media are a reminder that your financial plan should always account for all income sources, regardless of how unconventional they may seem.",
+      "hook": "More money doesn't always mean more wealth.",
+      "meme_format": "Tell me you're ... without telling me",
+      "facts": [
+        "Top content creators command significant fees for brand collaborations.",
+        "The creator economy has become a major source of income for many."
+      ],
+      "avoid": "Do not imply that content creation is a guaranteed way to build wealth or mention any specific creators' names.",
+      "relevance": 5,
+      "fun": 3
+    },
+    {
+      "id": "gt-watch-viral-video-grout-bhar-denge-he-once-earned-just-50",
+      "kind": "general",
+      "format": "general trends",
+      "headline": "Viral success stories",
+      "story": "WATCH VIRAL VIDEO: ‘Grout Bhar Denge’ – He Once Earned Just ₹500 a Day as a Tile Worker, Then One Instagram Reel Changed His Life Forever - The Sunday Guardian",
+      "source": "The Sunday Guardian",
+      "link": "https://news.google.com/rss/articles/CBMiigJBVV95cUxNMGZUbk5QekE3ZVQtUFR4S2tCd2tJQi02TGp1SkVLZTFxdnV6V1VCUHF1Rm95R0Z3M2JuNXB6elcyQXMxVEpPNldDVXNYajUyd0lRS0d6YlVFQVgzd0dnc01TeGhUMnZQd3R0X3Z3aDc5NDJjVjcyejk1S2xaZV8ydTNqVVpUMThsX1B4TnJUdnNHZlpnZ3QzRThkZ3pqWmhNTUg4cVFraTVUVnN0NnhrelZycWJWVnZXYy14UlhfbTFISS1SZENNMUJKNWlvdmsxN091RVJzWDMtRndpY2FJOHdyT0VXbzdLQnRsMVY2ZTFmenh2RzR0V29PWGZ1d200cTRRQ3lSRnFad9IBjwJBVV95cUxNbTdIajdLSjl2dGZFcFR3Y0tYS05XbTJqTzZXaDVLNl82WkR4aDNWREtKQWR4ZTJqYjZTVUxrSzdWNGpJaE1paGVETENoTkxyYkUzcFZvU1pYWFBZZEVjcnNrcjBxcTJQTS1oMjc0OTNtRWJRQTc4eWpmOHNXMmFNUWg2cWlpeDZvUHJsYl9NNU5pMHAzT3ZQTkhic1h5djhHZDlqQXhPdHRMai1XaU1MdlJER0VNVzhaOUpWOE02ZnlxWlVjVEZfUnA2NnhsU3pUYmF6VXYyVnBhWnd5YmFqckE0MXMxWi0yME96bnBmWkljdkhUc2VUUHVLellRV05rcFRVSTdyZzdtX1dVLUFr?oc=5",
+      "published": "2026-11-29T13:16:23+00:00",
+      "traffic": "",
+      "topic_area": "saving",
+      "why_popular": "Stories of people transitioning from small daily wages to large-scale viral success are capturing public imagination.",
+      "bridge": "Viral success might happen overnight, but building a solid financial foundation through steady, boring saving is a lifelong habit.",
+      "hook": "The secret to wealth isn't going viral.",
+      "meme_format": "Expectation vs reality",
+      "facts": [
+        "A viral video can dramatically change a person's career path.",
+        "Many creators start with very modest daily earnings."
+      ],
+      "avoid": "Do not suggest that users should rely on virality as a substitute for a disciplined financial plan.",
       "relevance": 4,
       "fun": 4
     }

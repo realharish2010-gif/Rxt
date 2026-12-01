@@ -385,5 +385,20 @@
     "local_day": "2026-12-01",
     "slot": "evening",
     "post_time": "19:00"
+  },
+  {
+    "day": "2026-12-01",
+    "topic": "Aligning Financial Goals with Life Seasons",
+    "template": "spray",
+    "content_type": "promotional",
+    "hook_style": "relatable everyday situation",
+    "topic_area": "financial goals and planning",
+    "angle": "promotional",
+    "promo_angle": "one tip, then us",
+    "hook": "Your money goals change when life does.",
+    "format": "carousel",
+    "local_day": "2026-12-01",
+    "slot": "evening",
+    "post_time": "19:00"
   }
 ]
