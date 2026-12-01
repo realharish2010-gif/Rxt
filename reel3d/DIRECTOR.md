@@ -37,9 +37,13 @@ effects placed on your `events`.
 - **Hook in the first second.** Text is already on screen at t=0 (no fade-in from nothing), with
   motion from frame 1. A surprising number, a relatable POV, a question they want answered, a
   "wait for it". Hook text: max 7 words.
-- **Something changes every 1 to 2.5 seconds**: a cut, a reveal, a counter jump, a camera move or a
-  character reaction. Never let a shot sit still.
-- **Length 12 to 22 seconds.** Short enough to rewatch. Make the last frame flow back into the first
+- **Pacing curve: fast open, then a touch calmer** (Harish, 2026-12-01: "too fast paced"). The
+  first ~3 s stay rapid-fire (the hook stack below). After that, ease to a medium pace, only a
+  little slower, never slow: a new beat (cut, reveal, counter jump, reaction) every 2 to 3 s, and
+  every caption line stays readable on screen for at least 2 s (about 1 s plus 0.3 s per word)
+  before the next replaces it. The big reveal and the end card each hold about 2.5 to 3 s. Between
+  beats keep gentle motion (camera drift, idle bob, gems, counters ticking): calmer, never still.
+- **Length 14 to 24 seconds.** Short enough to rewatch. Make the last frame flow back into the first
   so the loop is seamless.
 - **Open a loop and pay it off late.** Ask the question early ("guess before it shows"), reveal at
   60-80%.
@@ -221,8 +225,10 @@ critic. Write `<folder>/critique.md` with a score out of 10 and one line of evid
    rewind); fewer than 4 is a fail. Is it at least as loud as the references' hooks?
 2. **Personality**: does the character's face change at least every 3 s and match the story? Is
    there a rival, crowd or costume? Is there a joke or a turn?
-3. **Motion**: in film.jpg, do any two neighbouring frames (0.5 s apart) look the same? Any 1.5 s
-   with no new thing (cut, reveal, counter jump, reaction)? Those are dead spots.
+3. **Motion and pacing**: in film.jpg, do any two neighbouring frames (0.5 s apart) look the same?
+   Any gap over 3 s with no new thing (cut, reveal, counter jump, reaction)? Those are dead spots.
+   But also check the other way: after the first 3 s, is any caption on screen for less than 2 s,
+   or do beats come faster than every 2 s? That is too fast to read; slow it down a touch.
 4. **Readability**: every text line big, short, high contrast, inside the safe zone, never over a
    face, never cut off.
 5. **Story and payoff**: does the number or reveal land at 60-80% with confetti or a slam? Does
