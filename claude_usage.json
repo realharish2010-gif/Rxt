@@ -30,5 +30,21 @@
   "turns": 37,
   "seconds": 251,
   "error": null
+ },
+ {
+  "at": "2026-12-01T13:11:10+00:00",
+  "model": "opus",
+  "cost_usd": 3.689,
+  "turns": 96,
+  "seconds": 1103,
+  "error": null
+ },
+ {
+  "at": "2026-12-01T13:14:29+00:00",
+  "model": "sonnet",
+  "cost_usd": 0.276,
+  "turns": 16,
+  "seconds": 194,
+  "error": null
  }
 ]

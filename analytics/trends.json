@@ -1,74 +1,96 @@
 {
-  "updated": "2026-12-01T10:37:33+00:00",
-  "candidates": 189,
+  "updated": "2026-12-01T12:52:47+00:00",
+  "candidates": 192,
   "picks": [
     {
-      "id": "epf-withdrawal-rules-eased-balance-immediate-needs-with-futu",
-      "kind": "news",
-      "headline": "EPF withdrawal rules eased: Balance immediate needs with future security - Business Standard",
-      "source": "Business Standard",
-      "link": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxONjgxVlpsazd1RDF3Y0JRRnRzX3NsUFJHTDFsM0Z0a2Y1NzVpbktMemhqOElRSlR1TC1TOHk4ZWRKNGhKMXZxcFpwV0tWaFdBYWFpWlJyWk51aGx5UjZCRVQ4NkQ4QjFIcjRjTmstd3FyV3RKU0YzLXpfRlJxUjNJMEttWkJvTWoxaUg4OHhaeXhkbEZvR0ktUV9uVUNCcHZaY1hyMHpqVFpDejNyUlhfMFZyaFA0R0h3d3Jkb3dBMmNRMzVlblNWME1jcUZ5VldTTFo1aWxNelJjSDFmUWEybU9SbWjSAeoBQVVfeXFMTWtvM3VXX0ZMellVbTFJQUljWncwRUQ3OG1LR3FUUGFOdDVoWHRrdFAzU0Y4YUJQalFELTRxdHJjUXVuLWdFTDBLSDM5aWdTTjFCWHZxdTJoOFlkLTFBSnNYa1ZqTHZSZ3lvUmZUakJRX2otUzUzQ3k3eUY5c3U2eks3VHluZFpwSC1JYWtNZ1M3ZGJWcHc2TV9ldTI4NlVSX1htUEtOcmtOTVNXNllPN0dZMEVLdUhybmVZVkMzelVSRlpRT0NPRThwU3FEWTY0amdiY0EtYUVYbmRRNkU4dnlOdnBxdUdkS2x3?oc=5",
-      "published": "2026-11-30T17:17:35+00:00",
-      "topic_area": "emergency fund",
-      "angle": "While access to retirement savings may be eased, treat these funds as a last resort to protect your long-term financial security.",
+      "id": "rbi-digital-payments-index-for-march-2026",
+      "kind": "official",
+      "headline": "RBI – Digital Payments Index for March 2026",
+      "source": "RBI",
+      "link": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64090",
+      "published": "2026-12-01T14:40:00+00:00",
+      "topic_area": "budgeting",
+      "angle": "With digital payments continuing to expand across India, putting simple guardrails like daily app limits on your UPI can prevent invisible spending leaks.",
       "facts": [
-        "EPF withdrawal rules have been eased",
-        "Retirement funds are intended for long-term security",
-        "Early withdrawal can impact the compounding growth of your corpus"
+        "The Reserve Bank of India (RBI) publishes the composite RBI - Digital Payments Index (RBI-DPI) to capture the extent of digitisation of payments across the country.",
+        "The index for March 2026 stands at 536.85 compared to 516.76 previously."
       ],
-      "avoid": "Do not give advice on whether a reader should withdraw their specific EPF balance or judge government policy.",
+      "avoid": "Do not criticise digital payment convenience or endorse specific payment apps or digital wallets.",
       "relevance": 4,
       "evergreen_ok": true,
-      "format": "lesson"
+      "format": "news content"
     }
   ],
-  "general_candidates": 120,
+  "general_candidates": 117,
   "general_picks": [
     {
       "id": "gt-shilpa-shetty-reveals-why-she-increased-her-14-year-old-s",
       "kind": "general",
       "format": "general trends",
-      "headline": "Increased pocket money trends",
+      "headline": "Adjusting Kids' Pocket Money",
       "story": "Shilpa Shetty reveals why she increased her 14-year-old son's pocket money from Rs 500 a week to Rs 5,000 - The Times of India",
       "source": "The Times of India",
       "link": "https://news.google.com/rss/articles/CBMiowNBVV95cUxPcUI0TTAweTJOVWdFN0tDWkxYbDNSalhhd3FzWC1wcU5BWkFLQXdiNEphbkJFWEpOWjZwUTJxRGRlTVVLbDlpLTBzLWpZbjlEWEs5aGRCMjl1ZFhKdm93U1BwWE9LYWY1T2t3LW1ZMVpxTjh1NXhHaGJhTGdXbXlUUXgxa0xwNGFfdGo5NHBTdS1vak11alVvT05udEhGcE9vdENyUmVReEg1U3gyemNMdHJ0eUxmQTl0QnJnUnh4cVc4Z3FCQnZSTHRvS2NlRnZYWkdLRm9sRDkzdG9sYjhYdUIzNXJPMjJjenNlTkRCNF82Zm9YcEdXWUVaaXBXaTZuQTBvcW50eld3NUNJSWxUTmtMeVowclJQZnNxWm52cjFYWU02RjVMZHFac2Q1N3E3a1dZNm4wYThSc0JZdzZNRko3aFhSMlQ5R3BhX0xLVk1KbmJjMzhaR1JFaEdQTUx6cjRUWFRHS2NrNm5zYTZVNFZxWGhuX05HdjIzY1o2U240d3ZVUXhxdnVaSVhoZ25LeDF0Z0ZZVC15ZU03UVlKdk5Faw?oc=5",
       "published": "2026-12-01T07:41:00+00:00",
       "traffic": "",
       "topic_area": "budgeting",
-      "why_popular": "Actor Shilpa Shetty recently shared why she increased her teenage son's weekly pocket money.",
-      "bridge": "Just like adjusting a budget as your needs change, managing a fixed allowance teaches us how to allocate funds wisely before we start earning a full salary.",
-      "hook": "Raising your allowance? Here is how to manage it.",
+      "why_popular": "A recent news story about a celebrity parent increasing their teenager's weekly pocket money has sparked discussions on budgeting.",
+      "bridge": "When your income or responsibilities change, it's the perfect time to review your budget and adjust your 'spending cap' accordingly.",
+      "hook": "Time for a pocket money raise?",
+      "meme_format": "If ... were a money habit",
+      "facts": [
+        "A celebrity recently raised their 14-year-old son's weekly allowance from ₹500 to ₹5,000.",
+        "The move highlights the ongoing conversation about teaching financial responsibility to teens."
+      ],
+      "avoid": "Do not judge the parenting style or the specific amount of money being discussed.",
+      "relevance": 4,
+      "fun": 5
+    },
+    {
+      "id": "gt-rs-80-lakh-per-post-how-much-samay-raina-raj-shamani-and",
+      "kind": "general",
+      "format": "general trends",
+      "headline": "Earnings of Top Creators",
+      "story": "Rs 80 lakh per post: How much Samay Raina, Raj Shamani and other top creators charge - Moneycontrol.com",
+      "source": "Moneycontrol.com",
+      "link": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxNMERWWWNLblpFZThSTEZtZXRQSHJDLXY1WkZ4bzdEU2hJajdnbzdWaFRRZk5WWEE2eE1KdHlFeTdsZXNNbDdXdldlek0wSUNfS0ZpZldUaG1nZG1vUnFwemtXdFZ3ZlU3aC02ZWpDZk04azZXVFNqLXprQjhyVGN5WFJfRElfUlo0MFE0bDBLMjZrc29vRVJJTEljSEdBMWRqa2FGaXNsd0s3YzVTZUJCODlUSU5zOE1uSFBheW9fOTZXdlBOX0ExNjNMZVZOYTFTYjVhRTEzREdsSENF0gHiAUFVX3lxTE5KV2tXMm9ZSXRFN2xVRmRfcm9vcF8wbmNyUnhCTHhxbDhQZlJhV2k3UUd0dFdURzh4RnRrSGF1bVU0UUJCMXJUVFZXQnNSMnRCcHlUWi0xcWtLOHhBa3BFM1o0OHpxUzNlUUVmV1Jlc0gxQk1HSTBZQ21VMDVOTEFtenc0TEJ4MEFiVG1UOG5KOWM1NEJZOWJ2a256a3JualBxaWNfeWhFcS1fTVZWcERqdzVQeFpoSEhoejZGT2ZMcUN5U2p3NzVrMXRZaFZRSS1mMFR4NEgwcnNKT192THYxQ1E?oc=5",
+      "published": "2026-12-01T07:29:34+00:00",
+      "traffic": "",
+      "topic_area": "money habits and mindset",
+      "why_popular": "Recent reports have highlighted the massive income potential of top Indian social media content creators.",
+      "bridge": "Seeing big numbers for one post is exciting, but building lasting wealth is about steady habits and managing your cash flow properly.",
+      "hook": "Seeing those creator earnings? Here's the real truth",
       "meme_format": "Expectation vs reality",
       "facts": [
-        "Shilpa Shetty increased her 14-year-old son's pocket money from Rs 500 to Rs 5,000 per week.",
-        "The decision was framed as a lesson in understanding modern living costs."
+        "Reports show top creators can command significant fees per social media post.",
+        "The financial landscape for digital creators is increasingly professionalized."
       ],
-      "avoid": "Do not imply that people should ask for more money or that higher spending is always necessary.",
+      "avoid": "Do not imply that being a creator is an easy or guaranteed way to earn money.",
       "relevance": 4,
       "fun": 4
     },
     {
-      "id": "gt-watch-viral-video-grout-bhar-denge-he-once-earned-just-50",
+      "id": "gt-health-insurance",
       "kind": "general",
       "format": "general trends",
-      "headline": "Viral growth of independent creators",
-      "story": "WATCH VIRAL VIDEO: ‘Grout Bhar Denge’ – He Once Earned Just ₹500 a Day as a Tile Worker, Then One Instagram Reel Changed His Life Forever - The Sunday Guardian",
-      "source": "The Sunday Guardian",
-      "link": "https://news.google.com/rss/articles/CBMiigJBVV95cUxNMGZUbk5QekE3ZVQtUFR4S2tCd2tJQi02TGp1SkVLZTFxdnV6V1VCUHF1Rm95R0Z3M2JuNXB6elcyQXMxVEpPNldDVXNYajUyd0lRS0d6YlVFQVgzd0dnc01TeGhUMnZQd3R0X3Z3aDc5NDJjVjcyejk1S2xaZV8ydTNqVVpUMThsX1B4TnJUdnNHZlpnZ3QzRThkZ3pqWmhNTUg4cVFraTVUVnN0NnhrelZycWJWVnZXYy14UlhfbTFISS1SZENNMUJKNWlvdmsxN091RVJzWDMtRndpY2FJOHdyT0VXbzdLQnRsMVY2ZTFmenh2RzR0V29PWGZ1d200cTRRQ3lSRnFad9IBjwJBVV95cUxNbTdIajdLSjl2dGZFcFR3Y0tYS05XbTJqTzZXaDVLNl82WkR4aDNWREtKQWR4ZTJqYjZTVUxrSzdWNGpJaE1paGVETENoTkxyYkUzcFZvU1pYWFBZZEVjcnNrcjBxcTJQTS1oMjc0OTNtRWJRQTc4eWpmOHNXMmFNUWg2cWlpeDZvUHJsYl9NNU5pMHAzT3ZQTkhic1h5djhHZDlqQXhPdHRMai1XaU1MdlJER0VNVzhaOUpWOE02ZnlxWlVjVEZfUnA2NnhsU3pUYmF6VXYyVnBhWnd5YmFqckE0MXMxWi0yME96bnBmWkljdkhUc2VUUHVLellRV05rcFRVSTdyZzdtX1dVLUFr?oc=5",
-      "published": "2026-11-29T13:16:23+00:00",
-      "traffic": "",
-      "topic_area": "financial goals and planning",
-      "why_popular": "A viral video about a former tile worker becoming an internet creator has resonated with many people starting from scratch.",
-      "bridge": "Building a stable financial future is exactly like building a wall: one tile at a time, consistency is what matters most.",
-      "hook": "Small steps lead to big financial changes.",
-      "meme_format": "Main character energy",
+      "headline": "Health Insurance for Seniors",
+      "story": "health insurance",
+      "source": "Google Trends",
+      "link": "https://trends.google.com/trending/rss?geo=IN",
+      "published": "2026-12-01T04:00:00-08:00",
+      "traffic": "1000+",
+      "topic_area": "insurance basics",
+      "why_popular": "A new health insurance scheme for citizens above 70 has recently been launched in Tamil Nadu.",
+      "bridge": "Just like planning for a rainy day, getting your health insurance sorted early ensures you aren't scrambling when life throws a curveball.",
+      "hook": "Why waiting for age 70 is too late",
+      "meme_format": "Expectation vs reality",
       "facts": [
-        "A former tile worker used to earn Rs 500 a day.",
-        "An Instagram reel helped him reach a larger audience and change his career path."
+        "Tamil Nadu has launched a health insurance scheme for all citizens above 70.",
+        "The scheme aims to provide free treatment to approximately 38 lakh senior citizens."
       ],
-      "avoid": "Do not suggest that content creation is a guaranteed way to get rich or that overnight success is common.",
-      "relevance": 3,
-      "fun": 3
+      "avoid": "Do not imply that specific government schemes are the only option or suggest specific policy providers.",
+      "relevance": 5,
+      "fun": 2
     }
   ],
   "patterns": {
@@ -312,6 +334,7 @@
     "gt-who-is-sujal-jaiswar-meet-the-creator-behind-instagram-s",
     "gt-youtube-s-official-gta-6-release-day-numbers-are-staggeri",
     "how-much-salary-hike-do-you-need-to-beat-inflation-in-india",
+    "order-in-respect-of-mr-anil-gurjar-in-the-matter-of-unregist",
     "rbi-issues-amendment-directions-on-suspected-money-mule-acco"
   ],
   "patterns_tried": "2026-12-01T01:42:24+00:00"
