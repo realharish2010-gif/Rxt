@@ -5,6 +5,10 @@
         "format": "carousel",
         "type": "auto"
       },
+      "midday": {
+        "format": "auto",
+        "type": "auto"
+      },
       "evening": {
         "format": "reel",
         "type": "auto"
