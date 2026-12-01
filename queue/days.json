@@ -9,6 +9,16 @@
         "format": "reel",
         "type": "auto"
       }
+    },
+    "2026-12-03": {
+      "morning": {
+        "format": "carousel",
+        "type": "auto"
+      },
+      "evening": {
+        "format": "reel",
+        "type": "auto"
+      }
     }
   }
 }
