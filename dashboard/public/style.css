@@ -1553,11 +1553,15 @@ body.app .rxt-beam.baked > :is(.b-fan, .b-rays) {
   will-change: transform, opacity;
 }
 body.app .rxt-beam > i > .b-baked { display: none; }
+/* the two fans are drawn and swayed on one small canvas (.b-fans, light.js) */
+body.app .rxt-beam > .b-fans { display: none; }
+body.app .rxt-beam.baked > .b-fan { display: none; }
+body.app .rxt-beam.baked > .b-fans { display: block; width: 100%; height: 100%; }
 body.app .rxt-beam.baked > i > .b-baked { display: block; position: absolute; inset: 0; width: 100%; height: 100%; }
 body.app .rxt-beam.baked > .b-core { mix-blend-mode: normal; will-change: transform, opacity; }
-body.app .rxt-beam.baked > .b-rays { animation: rays-shimmer 7s ease-in-out infinite alternate; }
-@keyframes rays-shimmer { from { opacity: 0.8; } to { opacity: 1; } }
-@media (max-width: 900px) { body.app .rxt-beam.baked > .b-rays { animation: none; } }
+/* light.js now moves all of the light 20 times a second (breathing, core pulse, flare, ray shimmer,
+   fan sway), so the CSS animations are off once it has taken over */
+body.app .rxt-beam.baked, body.app .rxt-beam.baked > * { animation: none; }
 
 /* ---------------------------------------------------------------- 3D (app3d.js)
    A small 3D emblem in every page header, and coin-stack charts on Analytics. They fade in once drawn;
