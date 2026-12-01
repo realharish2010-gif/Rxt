@@ -365,5 +365,32 @@
     },
     "measured_at": "2026-12-01T08:38:52+00:00",
     "age_days": 3.2
+  },
+  "17898853050428605": {
+    "media_id": "17898853050428605",
+    "posted_at": "2026-11-28T08:48:25+00:00",
+    "permalink": "https://www.instagram.com/p/DgR3KBhFDdY/",
+    "caption": "Your childhood experiences shape your current money habits more than you might realize. Identifying these unconscious beliefs helps you make intentional choices rather than reacting out of habit. Understanding why you spend the way you do is a key part of financial health. What is one money belief you remember hearing growing up? Save this for later and share it with someone who needs it. #FinancialHealth #MoneyMindset #BudgetingTips #PersonalFinance #MoneyHabits #FinancialLiteracy #RXT\n\nEducational content only. This is not personalised financial advice.",
+    "topic": "The psychological impact of 'money scripts' on spending habits",
+    "template": "collage",
+    "hook": "Do your childhood money habits control you?",
+    "folder": "2026-11-28_084740",
+    "content_type": "simple explainer",
+    "hook_style": "direct question",
+    "topic_area": "money habits and mindset",
+    "angle": "educational",
+    "slot": "midday",
+    "post_time": "14:00",
+    "local_day": "2026-11-28",
+    "format": "carousel",
+    "metrics": {
+      "reach": 3,
+      "saved": 0,
+      "shares": 0,
+      "likes": 1,
+      "comments": 0
+    },
+    "measured_at": "2026-12-01T09:09:00+00:00",
+    "age_days": 3.0
   }
 }

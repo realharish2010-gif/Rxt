@@ -1,8 +1,8 @@
 # What works on Instagram
 
-Updated 2026-12-01 08:38 UTC. Each post is measured once, 3 days after it goes out. Score = 1x reach + 5x shares + 3x saved + 2x comments + 1x likes; "vs typical" compares it to the median of the last 30 measured posts.
+Updated 2026-12-01 09:09 UTC. Each post is measured once, 3 days after it goes out. Score = 1x reach + 5x shares + 3x saved + 2x comments + 1x likes; "vs typical" compares it to the median of the last 30 measured posts.
 
-Measured posts: **12**
+Measured posts: **13**
 
 ## Best performers
 
@@ -18,27 +18,27 @@ Measured posts: **12**
 
 | Post | Type | Hook | Topic area | Template | Reach | Saves | Shares | Likes | Comments | vs typical |
 |---|---|---|---|---|---|---|---|---|---|---|
+| 2026-11-28 [Do your childhood money habits control you?](https://www.instagram.com/p/DgR3KBhFDdY/) | simple explainer | direct question | money habits and mindset | collage | 3 | 0 | 0 | 1 | 0 | 0.25x |
 | 2026-11-28 [How to Keep Your Bank Account Safe](https://www.instagram.com/p/DgRXdosEvVq/) | worked example with numbers | bold clear statement | money habits and mindset | ribbon | 4 | 0 | 0 | 2 | 0 | 0.38x |
 | 2026-11-27 [3 Facts About Your Credit Score Updates](https://www.instagram.com/p/DgOrrx_m6ra/) | simple explainer | number or list | credit | spray | 4 | 0 | 2 | 1 | 0 | 0.94x |
 | 2026-11-27 [Most financial scams rely on one simple trick](https://www.instagram.com/p/DgOZwJVG8Jb/) | step-by-step how-to | surprising but true fact | money habits and mindset | arches | 4 | 0 | 2 | 1 | 0 | 0.94x |
 | 2026-11-27 [Confused by 'Grey Market' IPO premiums?](https://www.instagram.com/p/DgPHTJql5Kv/) | simple explainer | relatable everyday situation | financial goals and planning | brutal | 4 | 0 | 2 | 2 | 0 | 1.00x |
-| 2026-11-26 [Stop relying on willpower to save money.](https://www.instagram.com/p/DgNUu_3lyso/) | simple explainer | bold clear statement | saving | spray | 5 | 0 | 2 | 1 | 0 | 1.00x |
 
 ## Format (carousel or Reel)
 
 | Option | Posts | Avg reach | vs typical |
 |---|---|---|---|
 | reel | 1 | 14 | 1.50x |
-| carousel | 11 | 4 | 0.97x |
+| carousel | 12 | 4 | 0.91x |
 
 ## Time slot
 
 | Option | Posts | Avg reach | vs typical |
 |---|---|---|---|
 | extra | 4 | 4 | 1.02x |
-| midday | 2 | 4 | 1.00x |
 | evening | 1 | 4 | 1.00x |
 | morning | 3 | 7 | 0.94x |
+| midday | 3 | 4 | 0.75x |
 
 ## Posting time
 
@@ -54,6 +54,7 @@ Measured posts: **12**
 | 20:01 | 1 | 4 | 0.94x |
 | 07:30 | 1 | 4 | 0.94x |
 | 09:30 | 1 | 4 | 0.38x |
+| 14:00 | 1 | 3 | 0.25x |
 
 ## Content type
 
@@ -61,22 +62,22 @@ Measured posts: **12**
 |---|---|---|---|
 | general trends | 2 | 9 | 1.25x |
 | quick rule of thumb | 1 | 5 | 1.12x |
-| simple explainer | 6 | 4 | 1.03x |
 | promotional | 1 | 4 | 1.00x |
 | step-by-step how-to | 1 | 4 | 0.94x |
+| simple explainer | 7 | 4 | 0.92x |
 | worked example with numbers | 1 | 4 | 0.38x |
 
 ## Hook style
 
 | Option | Posts | Avg reach | vs typical |
 |---|---|---|---|
-| direct question | 1 | 14 | 1.50x |
 | common mistake | 1 | 4 | 1.06x |
 | relatable everyday situation | 2 | 4 | 1.00x |
 | myth-busting | 1 | 4 | 1.00x |
 | bold clear statement | 5 | 5 | 0.94x |
 | surprising but true fact | 1 | 4 | 0.94x |
 | number or list | 1 | 4 | 0.94x |
+| direct question | 2 | 8 | 0.88x |
 
 ## Topic area
 
@@ -87,7 +88,7 @@ Measured posts: **12**
 | debt | 1 | 4 | 1.06x |
 | credit | 2 | 4 | 1.03x |
 | saving | 1 | 5 | 1.00x |
-| money habits and mindset | 2 | 4 | 0.66x |
+| money habits and mindset | 3 | 4 | 0.52x |
 
 ## Template
 
@@ -95,10 +96,10 @@ Measured posts: **12**
 |---|---|---|---|
 | reel | 1 | 14 | 1.50x |
 | brutal | 2 | 4 | 1.03x |
-| collage | 1 | 4 | 1.00x |
 | arches | 2 | 4 | 0.97x |
 | spray | 2 | 4 | 0.97x |
 | ribbon | 2 | 4 | 0.72x |
+| collage | 2 | 4 | 0.62x |
 
 ## Angle
 
@@ -106,8 +107,8 @@ Measured posts: **12**
 |---|---|---|---|
 | general trends | 2 | 9 | 1.25x |
 | promotional | 1 | 4 | 1.00x |
-| educational | 3 | 4 | 1.00x |
 | trend-tied | 4 | 4 | 0.84x |
+| educational | 4 | 4 | 0.81x |
 
 ## Promotional angle
 
@@ -121,6 +122,6 @@ Measured posts: **12**
 |---|---|---|---|---|
 | evening | - | - | - | 1.00x (1) |
 | extra | 1.03x (2) | 1.00x (2) | - | - |
-| midday | - | 1.00x (1) | 1.00x (1) | - |
+| midday | 0.25x (1) | 1.00x (1) | 1.00x (1) | - |
 | morning | 0.94x (1) | 0.38x (1) | 1.50x (1) | - |
 
