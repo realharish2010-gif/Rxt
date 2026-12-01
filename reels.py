@@ -134,23 +134,30 @@ def review_script(data, ask, allow_illustration=False):
     fact) block it; style notes go back to the writer for the next draft but never cost the
     slot its Reel. Returns (ok, blocking problems, style notes)."""
     hook_words = len(data["scenes"][0].get("say", "").split())
-    prompt = f"""You are a strict editor for {CFG['brand']}'s Instagram Reels.
+    # Loosened for Reels (Harish, 2026-12-01): only clear, serious rule breaks block a Reel;
+    # anything borderline or a matter of taste is a note. The checker often runs on a small
+    # backup Gemini model that over-blocks, so it is told to block only when sure.
+    prompt = f"""You are an editor for {CFG['brand']}'s Instagram Reels. They are fun, flashy,
+story-led videos; that is on purpose.
 Rules: {CFG.get('rules', '')}
 Sort every problem you find into one of two lists.
-"blocking" (the Reel must not be posted), only for:
-- breaking a Rule: naming or recommending a specific product, fund, stock or loan; promising or
-  implying returns; personalised advice ("you should put your money in X"); hype, fear or urgency
-  (e.g. "kills your savings", "before it's too late")
-- a statistic, study or "fact" that is made up or not a widely accepted principle, or a money
-  concept explained wrongly
-"notes" (worth fixing, but the Reel can still go out), for everything else: a hook that could be
-sharper, a vague or slow scene, on-screen text that is a bit long, phrasing that feels generic.
-Do NOT flag as blocking:
-- a general action step or rule of thumb ("keep your emergency fund in a separate account",
-  "pay at least the minimum"). The Rules require one concrete action step per scene; that is not
-  personalised advice.
-- hook length: it is checked in code (this hook has {hook_words} spoken words, the limit is 8).
-- a clearly hypothetical example number ("say you save Rs 2,000 a month").
+"blocking" (the Reel must not be posted), ONLY for clear, serious breaks:
+- naming or recommending a specific product, fund, stock, lender or app
+- promising returns or saying a rate is certain or expected
+- telling the viewer to put their own money into something specific ("you should buy X")
+- fear-mongering (e.g. "you will go broke", "kills your savings")
+- a statistic, study or "fact" about the real world that is made up, or a money concept or
+  calculation that is plainly wrong
+If you are not sure something is a clear break, put it in "notes", not "blocking".
+"notes" (the Reel still goes out) for everything else.
+These are all FINE and must never be blocking:
+- made-up characters, stories, example amounts, example goals and the sums worked out from them
+- comparing two people (e.g. one starts early, one starts late) and saying "Nx more" when the
+  maths is right
+- energetic, flashy or surprising hooks, countdowns, "guess the number", and endings that ask
+  viewers to comment, pick a side, guess, save or follow
+- a general action step or rule of thumb ("automate it on salary day", "keep an emergency fund")
+- hook length: it is checked in code (this hook has {hook_words} spoken words, the limit is 8)
 {ILLUSTRATION_OK if allow_illustration else ""}Script: {json.dumps(data, ensure_ascii=False)}
 Return ONLY JSON: {{"blocking": ["..."], "notes": ["..."]}}"""
     r = ask(prompt, lambda d: isinstance(d.get("blocking"), list))
