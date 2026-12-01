@@ -639,6 +639,10 @@
             <button data-v="auto" role="radio" aria-checked="${o.autoPublish}" class="${o.autoPublish ? "on" : ""}" ${isAdmin() ? "" : "disabled"}>Auto-publish</button>
             <button data-v="manual" role="radio" aria-checked="${!o.autoPublish}" class="${o.autoPublish ? "" : "on"}" ${isAdmin() ? "" : "disabled"}>Manual approval</button></div></div>
           <div class="sub" style="margin-top:6px">${o.autoPublish ? "Posts go to Instagram by themselves" : "Each post waits here for a preview and Publish"}${isAdmin() ? "" : " · admins can change this"}</div></div>
+        <div class="tile wide"><div class="label">Reel model</div>
+          <div style="margin-top:8px"><div class="seg" id="reel-model" role="radiogroup" aria-label="Reel model">
+            ${["opus", "sonnet"].map((m) => `<button data-v="${m}" role="radio" aria-checked="${o.reelModel === m}" class="${o.reelModel === m ? "on" : ""}" ${isAdmin() ? "" : "disabled"}>${m === "opus" ? "Opus" : "Sonnet"}</button>`).join("")}</div></div>
+          <div class="sub" style="margin-top:6px">${o.reelModel === "sonnet" ? "Sonnet first, Opus if it fails: lighter on your Claude usage" : "Opus first, Sonnet if it fails: best quality"}${isAdmin() ? "" : " · admins can change this"}</div></div>
         <div class="tile"><div class="label">Posted today</div><div class="value key">${t.posts.length} <span class="of">of ${Math.min(s.max_per_day || 3, Object.keys(plan.slots).length)}</span></div><div class="sub">${esc(dayLabel(t.day))}</div></div>
         <div class="tile"><div class="label">Last post</div><div class="value">${lastPost ? esc(ago(lastPost.at)) : "–"}</div><div class="sub">${lastPost ? esc(lastPost.topic) : ""}</div></div>
         <div class="tile"><div class="label">Bot right now</div><div class="value value-badge">${busy ? `<span class="badge info"><span class="dot pulse"></span>${esc(runLabel(busy).wf)}</span>` : '<span class="badge">Idle</span>'}</div><div class="sub">${busy ? "started " + esc(ago(busy.created_at)) : "checks every 30 min in each window"}</div></div>
@@ -672,6 +676,17 @@
         try {
           await api("/api/autopublish", { method: "POST", body: { enabled: enable } });
           toast(enable ? "Auto-publish is on" : "Manual approval is on");
+          bust();
+          route();
+        } catch (e) { toast(e.message, 6000); }
+      };
+    });
+    document.querySelectorAll("#reel-model button").forEach((b) => {
+      b.onclick = async () => {
+        if (!isAdmin() || b.dataset.v === o.reelModel) return;
+        try {
+          await api("/api/reelmodel", { method: "POST", body: { model: b.dataset.v } });
+          toast(`Reels now use ${b.dataset.v === "opus" ? "Opus" : "Sonnet"} first`);
           bust();
           route();
         } catch (e) { toast(e.message, 6000); }
