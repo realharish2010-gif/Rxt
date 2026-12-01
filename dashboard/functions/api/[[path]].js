@@ -5,7 +5,7 @@ import {
   readSession, roleFor, verifyGoogle,
 } from "../../lib/auth.js";
 import {
-  EXPIRY_VAR, GitHubError, alerts, branch, closeIssue, commit, dispatch, file, gh, queueAt, repo, runs, setVariable,
+  EXPIRY_VAR, GitHubError, alerts, branch, closeIssue, commit, dispatch, file, gh, queueAt, repo, runs, setVariable, slotPlanAt,
   syncTokenExpiry, tokenExpiry, tree, uploadBlob, variable,
 } from "../../lib/github.js";
 import { clearTrigger, markTriggered, recent, record, recentlyTriggered } from "../../lib/audit.js";
@@ -16,6 +16,9 @@ const FORMATS = ["auto", "reel", "carousel"];
 // Our own posts waiting for a slot (queue/ in the repo, posted by queued.py in the bot).
 const KINDS = { reel: [1, 1], image: [1, 1], carousel: [2, 10] }; // how many files each kind takes
 const ANGLES = ["educational", "promotional", "trend-tied", "general trends"];
+// The slot plan (queue/days.json): per slot "auto" (the bot decides) or a fixed choice.
+const PLAN_FORMATS = ["auto", "reel", "carousel"];
+const PLAN_TYPES = ["auto", ...ANGLES];
 const VIDEO_EXT = ["mp4", "mov", "m4v"];
 const IMAGE_EXT = ["jpg", "jpeg", "png", "webp"];
 const MAX_UPLOAD = 98 * 1024 * 1024; // one file, base64 included; Cloudflare's free plan takes 100 MB per request
@@ -118,7 +121,7 @@ const routes = {
 
   // Everything the home page needs in one call.
   "GET /api/overview": async ({ env }) => {
-    const [config, published, latest, autoPublish, cal, pub, weekly, health, alertList, queue] = await Promise.all([
+    const [config, published, latest, autoPublish, cal, pub, weekly, health, alertList, queue, slotPlan] = await Promise.all([
       file(env, "config.json", { json: true, fallback: {} }),
       file(env, "posts/published.json", { json: true, fallback: [] }),
       file(env, "posts/latest.json", { json: true, fallback: null }),
@@ -129,8 +132,10 @@ const routes = {
       runs(env, "health", 3).catch(() => []),
       alertsOrNull(env),
       queueAt(env).catch(() => null),
+      slotPlanAt(env).catch(() => ({})),
     ]);
     return json({
+      slotPlan,
       queue: queue ? withUsed(queue).filter((x) => !x.used).map(({ id, kind, slot, not_before, topic, trial }) => ({ id, kind, slot, not_before, topic, trial })) : [],
       alerts: alertList ? alertList.open.map(({ number, title, url, updated_at }) => ({ number, title, url, updated_at })) : null,
       schedule: config.schedule || {}, reels: config.reels || {}, brand: config.brand, handle: config.handle,
@@ -311,14 +316,15 @@ const routes = {
   // ------------------------------------------------------------ the upload queue
 
   "GET /api/queue": async ({ env }) => {
-    const [q, config, published, latest] = await Promise.all([
+    const [q, config, published, latest, slotPlan] = await Promise.all([
       queueAt(env),
       file(env, "config.json", { json: true, fallback: {} }),
       file(env, "posts/published.json", { json: true, fallback: [] }),
       file(env, "posts/latest.json", { json: true, fallback: null }),
+      slotPlanAt(env).catch(() => ({})),
     ]);
     return json({
-      items: withUsed(q), schedule: config.schedule || {}, captionFooter: config.caption_footer || "",
+      slotPlan, items: withUsed(q), schedule: config.schedule || {}, captionFooter: config.caption_footer || "",
       published: published.slice(-60), latest: latest && slimLatest(latest),
       rawBase: `https://raw.githubusercontent.com/${repo(env)}/${branch(env)}/`,
     });
@@ -419,6 +425,69 @@ const routes = {
     return json({ ok: true });
   },
 
+  // ------------------------------------------------------------ the slot plan
+
+  // How many slots run each day and what each one posts. A change carries on to every day
+  // after it until the next change (Harish, 2026-12-01).
+  "GET /api/slots": async ({ env }) => {
+    const [config, slotPlan, published] = await Promise.all([
+      file(env, "config.json", { json: true, fallback: {} }),
+      slotPlanAt(env),
+      file(env, "posts/published.json", { json: true, fallback: [] }),
+    ]);
+    return json({ slotPlan, schedule: config.schedule || {}, reels: config.reels || {}, published: published.slice(-20), today: localToday(config.schedule) });
+  },
+
+  "POST /api/slots": async ({ env, request, session }) => {
+    if (!can.post(session)) throw new HttpError(403, "your role can only view");
+    const b = await body(request);
+    const config = await file(env, "config.json", { json: true, fallback: {} });
+    const today = localToday(config.schedule);
+    const start = String(b.start || "");
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(start) || Number.isNaN(Date.parse(start))) throw new HttpError(400, "choose the day the change starts");
+    if (start < today) throw new HttpError(400, "the change can start today at the earliest");
+    const plan = checkPlan(b.plan, config);
+    let dropped = [];
+    await commit(env, async (head) => {
+      const data = await slotPlanAt(env, head);
+      const from = { ...(data.from || {}) };
+      // later changes would undo this one, which carries on from `start`
+      dropped = Object.keys(from).filter((d) => d > start);
+      dropped.forEach((d) => delete from[d]);
+      from[start] = plan;
+      // keep the last 120 days of changes (the weekly recap and alerts read past days)
+      // (the newest change from before that still says what those days ran, so it stays)
+      const old = Object.keys(from).sort().filter((d) => d < addDays(today, -120));
+      old.slice(0, -1).forEach((d) => delete from[d]);
+      return {
+        message: `Slot plan from ${start}: ${Object.keys(plan).join(", ") || "no slots"} (set by ${session.name || session.email || session.github} on the dashboard)`,
+        entries: [{ path: "queue/days.json", content: JSON.stringify({ ...data, from: sortKeys(from) }, null, 2) + "\n" }],
+      };
+    });
+    await record(env, session, "changed the slot plan", { from: start, slots: planSummary(plan), replaced: dropped.join(", ") });
+    return json({ ok: true, dropped });
+  },
+
+  // Cancel a change that has not started yet.
+  "POST /api/slots/delete": async ({ env, request, session }) => {
+    if (!can.post(session)) throw new HttpError(403, "your role can only view");
+    const { start } = await body(request);
+    const config = await file(env, "config.json", { json: true, fallback: {} });
+    if (!(String(start || "") > localToday(config.schedule))) throw new HttpError(400, "only a change that has not started yet can be cancelled");
+    await commit(env, async (head) => {
+      const data = await slotPlanAt(env, head);
+      const from = { ...(data.from || {}) };
+      if (!from[start]) throw new HttpError(404, "that change is no longer planned");
+      delete from[start];
+      return {
+        message: `Slot plan: cancelled the change from ${start} (by ${session.name || session.email || session.github} on the dashboard)`,
+        entries: [{ path: "queue/days.json", content: JSON.stringify({ ...data, from }, null, 2) + "\n" }],
+      };
+    });
+    await record(env, session, "cancelled a slot plan change", { from: start });
+    return json({ ok: true });
+  },
+
   "POST /api/autopublish": async ({ env, request, session }) => {
     if (!can.admin(session)) throw new HttpError(403, "only admins can change the publishing mode");
     const { enabled } = await body(request);
@@ -474,6 +543,35 @@ function checkEntry(b, config) {
   const angle = ANGLES.includes(b.angle) ? b.angle : "educational";
   const topic = String(b.topic || "").trim().slice(0, 100) || caption.split("\n")[0].slice(0, 80);
   return { slot: b.slot, not_before: day, caption, topic, angle };
+}
+
+// A slot plan from the dashboard: {slot: {format, type}} for the slots that run, checked.
+function checkPlan(plan, config) {
+  if (!plan || typeof plan !== "object" || Array.isArray(plan)) throw new HttpError(400, "send the slots that run");
+  const slots = Object.keys(config.schedule?.slots || { morning: 1, midday: 1, evening: 1 });
+  const out = {};
+  for (const name of slots) {
+    const v = plan[name];
+    if (!v) continue;
+    out[name] = { format: PLAN_FORMATS.includes(v.format) ? v.format : "auto", type: PLAN_TYPES.includes(v.type) ? v.type : "auto" };
+  }
+  const unknown = Object.keys(plan).filter((k) => !slots.includes(k));
+  if (unknown.length) throw new HttpError(400, `unknown slot: ${unknown.join(", ")}`);
+  return out;
+}
+
+function planSummary(plan) {
+  return Object.entries(plan).map(([n, v]) => `${n} ${v.format}/${v.type}`).join(", ") || "no slots";
+}
+
+function sortKeys(o) {
+  return Object.fromEntries(Object.keys(o).sort().map((k) => [k, o[k]]));
+}
+
+function addDays(day, n) {
+  const d = new Date(day + "T00:00:00Z");
+  d.setUTCDate(d.getUTCDate() + n);
+  return d.toISOString().slice(0, 10);
 }
 
 // A Reel posted as a trial (shown to non-followers first): "auto" lets Instagram share it with

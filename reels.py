@@ -60,13 +60,25 @@ def reels_today(history, day):
 
 def choose_format(slot, history, day, posts):
     """("reel" | "carousel", reason) for this slot. FORMAT=reel/carousel forces one.
-    Reel slots post a Reel up to per_day; once both formats have enough measured posts in the
-    slot, the better one wins (with the usual share of tests)."""
+    A format picked for this slot in the day's plan (slots.day_plan, the dashboard's Schedule
+    page) comes first. Otherwise ("auto") Reel slots post a Reel up to per_day; once both
+    formats have enough measured posts in the slot, the better one wins (with the usual share
+    of tests)."""
     import learning
     s = settings()
     forced = os.environ.get("FORMAT", "").strip().lower()
     if forced in ("reel", "carousel"):
         return forced, "chosen by hand"
+    import slots
+    picked = slots.slot_choice(slot, day).get("format", "auto") if slot else "auto"
+    if picked == "carousel":
+        return "carousel", f"the day's plan gives the {slot} slot a carousel"
+    if picked == "reel":
+        # chosen on the Schedule page: no Reels-per-day cap, but the Claude weekly budget still
+        # applies (reels3d.pick_model), and without a Reel the slot posts a carousel
+        if not s["enabled"]:
+            return "carousel", "the day's plan asks for a Reel, but Reels are switched off in config.json"
+        return "reel", f"the day's plan gives the {slot} slot a Reel"
     if not s["enabled"] or s["per_day"] <= 0:
         return "carousel", "Reels are switched off"
     if slot not in s["slots"]:

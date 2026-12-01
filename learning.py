@@ -365,11 +365,13 @@ def choose_angle(posts, shares, available, slot=None, today=()):
     return random.choice(avail), "testing" + note
 
 
-def plan(history, templates, explore_template, trend_info=None, slot=None, today=()):
+def plan(history, templates, explore_template, trend_info=None, slot=None, today=(), want=None):
     """Content type, hook style, topic area, template and angle for the next post, with
     reasons. `trend_info` is trends.current(): today's safe trend picks and the patterns
     that are working for similar accounts. `slot` is the calendar slot being filled and
-    `today` the content types already used in today's earlier slots."""
+    `today` the content types already used in today's earlier slots. `want` is a content type
+    picked for this slot in the day's plan (dashboard Schedule page): it skips the learning and
+    the daily caps, falling back to educational when no safe trend is available for it."""
     s = settings()
     posts = scored(measured_posts())
     last = history[-1] if history else {}
@@ -383,7 +385,13 @@ def plan(history, templates, explore_template, trend_info=None, slot=None, today
     available = [a for a, ok in (("trend-tied", picks), ("general trends", general),
                                  ("promotional", promo_share > 0)) if ok]
     out, why = {}, {}
-    out["angle"], why["angle"] = choose_angle(posts, shares, available, slot, today)
+    if want in ANGLES and (want == "educational" or want in available):
+        out["angle"], why["angle"] = want, "picked for this slot in the day's plan"
+    else:
+        out["angle"], why["angle"] = choose_angle(posts, shares, available, slot, today)
+        if want in ANGLES:
+            why["angle"] = (f"the day's plan picked {want}, but none is available right now "
+                            f"(no safe trend or promotional posts are off); " + why["angle"])
     out["trend"] = None
     out["promo_angle"] = None
     for dim, key in DIMENSIONS.items():

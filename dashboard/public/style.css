@@ -1584,3 +1584,20 @@ body.app .rxt-beam.baked, body.app .rxt-beam.baked > * { animation: none; }
 /* while the 3D chart shows, the flat one stays in the page for screen readers but takes no space */
 .card.chart-3d-on:not(.chart-flat) #timeline { height: 1px; overflow: hidden; clip-path: inset(50%); margin-top: -1px; }
 .seg-sm button { padding: 5px 11px; font-size: 12px; }
+
+/* Slots page (slot plan) */
+.slot-edit { border: 1px solid var(--border-soft); border-radius: 10px; padding: 12px 14px; margin: 0 0 10px; display: grid; gap: 10px; transition: opacity 0.25s ease; }
+.slot-edit.is-off .slot-edit-body { opacity: 0.35; pointer-events: none; }
+.slot-edit-body { display: grid; gap: 10px; }
+.slot-edit .field { display: grid; gap: 4px; }
+.slot-edit select, .slots-date { background: #050505; color: #eee; border: 1px solid rgba(198, 198, 198, 0.4); border-radius: 7px; padding: 8px 10px; font: inherit; font-size: 13px; max-width: 100%; }
+.slots-date { margin-top: 10px; color-scheme: dark; }
+.switch { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+.switch input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.switch-ui { width: 36px; height: 20px; border-radius: 20px; background: #2a2a2a; border: 1px solid rgba(198, 198, 198, 0.35); position: relative; flex: none; transition: background 0.2s ease; }
+.switch-ui::after { content: ""; position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%; background: #bbb; transition: transform 0.2s ease, background 0.2s ease; }
+.switch input:checked + .switch-ui { background: rgba(31, 178, 115, 0.55); border-color: rgba(31, 178, 115, 0.8); }
+.switch input:checked + .switch-ui::after { transform: translateX(16px); background: #fff; }
+.switch input:focus-visible + .switch-ui { outline: 2px solid #fff; outline-offset: 2px; }
+.slot.off { opacity: 0.55; }
+.q-off { border-style: dotted; }

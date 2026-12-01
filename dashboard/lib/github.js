@@ -186,6 +186,13 @@ async function fileAt(env, path, sha, fallback) {
   }
 }
 
+// queue/days.json: the slot plan (which slots run, and each one's format and content type), as
+// changes keyed by the day they start ({"from": {"2026-12-01": {...}}}); see slots.py in the bot.
+export async function slotPlanAt(env, sha) {
+  const data = await fileAt(env, "queue/days.json", sha || branch(env), {});
+  return data && typeof data === "object" && !Array.isArray(data) ? data : {};
+}
+
 // queue/queue.json (people's entries) with queue/used.json (the bot's notes on what it posted).
 export async function queueAt(env, sha) {
   const ref = sha || branch(env);

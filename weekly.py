@@ -257,8 +257,8 @@ def build(start, end):
 
     title = f"Weekly recap: {fmt_day(start)} to {fmt_day(end)} {end.year}"
     out = [f"# {title}", ""]
-    n_slots = len(slots.slot_names()) * 7
-    out.append(f"**{len(posts)} post{'' if len(posts) == 1 else 's'}** went out (of {n_slots} calendar slots).")
+    n_slots = sum(len(slots.day_slots(d)) for d in days(start, end))  # the slots each day's plan ran
+    out.append(f"**{len(posts)} post{'' if len(posts) == 1 else 's'}** went out (of {n_slots} planned calendar slots).")
     bits = [f"**Reach on this week's posts:** {reach:,}{pct(reach, prev.get('reach'))}",
             f"**Saves:** {saves:,}{pct(saves, prev.get('saves'))}",
             f"**Shares:** {shares:,}{pct(shares, prev.get('shares'))}"]
@@ -342,7 +342,7 @@ def build(start, end):
     elif runs is None:
         notes.append("Workflow runs were not checked (no GitHub token).")
     done = {(p["local_day"], p.get("slot")) for p in posts}
-    missed = [(d, s) for d in days(start, end) for s in slots.slot_names()
+    missed = [(d, s) for d in days(start, end) for s in slots.day_slots(d)
               if (d, s) not in done and dt.date.fromisoformat(d) >= first_post_day(log, history)
               and slots.at(d, slots.settings()["slots"][s]["window"][1]) < now]
     if missed:

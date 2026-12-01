@@ -174,6 +174,7 @@ const EMBLEMS = {
   overview: capsuleEmblem,
   new: newPostEmblem,
   queue: queueEmblem,
+  slots: queueEmblem,
   posts: postsEmblem,
   analytics: donutEmblem,
   runs: gearsEmblem,

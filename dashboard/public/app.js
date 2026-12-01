@@ -357,7 +357,7 @@
       y0 = null;
     });
   })();
-  const morePages = ["analytics", "runs", "alerts", "reports", "audit"];
+  const morePages = ["slots", "analytics", "runs", "alerts", "reports", "audit"];
 
   let lastRoute = "";
   function route() {
@@ -430,6 +430,39 @@
       .sort((a, b) => a.not_before.localeCompare(b.not_before))[0] || null;
   }
 
+  // The slot plan (queue/days.json, set on the Slots page): which slots run and what each one
+  // posts. A change carries on to every day after it until the next change. Mirrors
+  // slots.day_plan() in the bot: the latest change that started on or before the day.
+  const FORMAT_LABEL = { auto: "Bot decides", reel: "Reel", carousel: "Carousel" };
+  const TYPE_LABEL = { auto: "Bot decides", educational: "Educational", "trend-tied": "News or trend", "general trends": "Fun trend", promotional: "Promotional" };
+  const slotOrder = (schedule) => Object.keys(schedule.slots || {}).sort((a, b) => hmToMin(schedule.slots[a].window[0]) - hmToMin(schedule.slots[b].window[0]));
+  function cleanPlan(v, schedule) {
+    if (!v || typeof v !== "object" || Array.isArray(v)) return null;
+    const out = {};
+    for (const name of slotOrder(schedule)) {
+      const x = v[name];
+      if (x === undefined || x === null || x === false || (x && x.on === false)) continue;
+      const o = x && typeof x === "object" ? x : {};
+      out[name] = { format: FORMAT_LABEL[o.format] ? o.format : "auto", type: TYPE_LABEL[o.type] ? o.type : "auto" };
+    }
+    return out;
+  }
+  function planFor(data, day, schedule) {
+    const from = (data && data.from) || {};
+    const starts = Object.keys(from).filter((d) => d <= day).sort();
+    for (let i = starts.length - 1; i >= 0; i--) {
+      const plan = cleanPlan(from[starts[i]], schedule);
+      if (plan) return { slots: plan, since: starts[i] };
+    }
+    return { slots: Object.fromEntries(slotOrder(schedule).map((n) => [n, { format: "auto", type: "auto" }])), since: null };
+  }
+  // What a slot will post, in words: "Reel · Promotional", "Bot decides" ...
+  function planText(v, reels, name) {
+    if (!v) return "Off";
+    const fmt = v.format === "auto" ? ((reels?.slots || []).includes(name) && reels?.enabled !== false ? "Bot decides (usually a Reel)" : "Bot decides (usually a carousel)") : FORMAT_LABEL[v.format];
+    return v.type === "auto" ? fmt : `${fmt} · ${TYPE_LABEL[v.type]}`;
+  }
+
   const activeRun = (runs, wf) => (runs || []).find((r) => (!wf || r.workflow === wf) && r.status !== "completed");
 
   // Mirrors slots.due() and main.publish() in the bot, so people see what a run will do
@@ -442,7 +475,8 @@
     const now = localMinutes();
     const latest = overview.latest;
     const waiting = !overview.autoPublish && latest && whereDay(latest) === t.day && !latest.posted ? latest.slot : null;
-    const slots = Object.entries(s.slots || {}).map(([name, v]) => ({ name, start: hmToMin(v.window[0]), end: hmToMin(v.window[1]), window: v.window }));
+    const plan = planFor(overview.slotPlan, t.day, s).slots;
+    const slots = Object.entries(s.slots || {}).filter(([name]) => plan[name]).map(([name, v]) => ({ name, start: hmToMin(v.window[0]), end: hmToMin(v.window[1]), window: v.window }));
     const lastAt = t.posts.map((p) => p.at).filter(Boolean).sort().pop();
     const gap = lastAt ? (Date.now() - Date.parse(lastAt)) / 60e3 : Infinity;
     const out = { runs: false, slot: null, why: "", notes: [], warnings: [], publishes: overview.autoPublish };
@@ -450,6 +484,8 @@
     if (slot && slot !== "next") {
       if (t.done.has(slot) && !force) {
         out.why = `The ${slot} slot already posted today. Tick "Post anyway" to post it again.`;
+      } else if (!plan[slot] && !force) {
+        out.why = `The ${slot} slot is off in the slot plan today. Tick "Post anyway" to post in it anyway, or switch it on in Slots.`;
       } else {
         out.runs = true;
         out.slot = slot;
@@ -470,7 +506,7 @@
       if (current) { out.runs = true; out.slot = current.name; out.why = `Makes the ${current.name} slot's post now (its window is open until ${current.window[1]} ${tzLabel()}).`; }
       else if (next) { out.runs = true; out.slot = next.name; out.why = `Makes the ${next.name} slot's post now, early (its window opens at ${next.window[0]} ${tzLabel()}).`; }
       else if (force) { out.runs = true; out.slot = "extra"; out.why = "Every slot today is done or closed, so this makes an extra post."; }
-      else out.why = `Every slot today is done or closed. Tick "Post anyway" for an extra post.`;
+      else out.why = slots.length ? `Every slot today is done or closed. Tick "Post anyway" for an extra post.` : `No slots run today in the slot plan. Tick "Post anyway" for an extra post.`;
     }
 
     const ours = out.runs && out.slot !== "extra" ? queuedFor(overview, out.slot) : null;
@@ -479,11 +515,14 @@
     if (out.runs) {
       const reelsToday = t.posts.filter((p) => p.format === "reel").length;
       const reelCfg = overview.reels || {};
-      if (usesOurs) { /* nothing is made, the upload is posted */ } else if (format === "reel" || (format === "auto" && (reelCfg.slots || []).includes(out.slot))) {
+      const picked = plan[out.slot] || { format: "auto", type: "auto" };
+      const autoReel = picked.format === "reel" || (picked.format === "auto" && (reelCfg.slots || []).includes(out.slot));
+      if (usesOurs) { /* nothing is made, the upload is posted */ } else if (format === "reel" || (format === "auto" && autoReel)) {
         out.notes.push("Reels take about 10 to 15 minutes to make, check and upload.");
-        if (format === "reel" && reelsToday >= (reelCfg.per_day || 1)) out.warnings.push(`A Reel already went out today (the plan is ${reelCfg.per_day || 1} a day).`);
+        if (format === "auto" && picked.format === "reel") out.notes.push(`The slot plan gives the ${out.slot} slot a Reel. If Claude can't make one (weekly budget, login), it posts a carousel.`);
+        if (format === "reel" && picked.format !== "reel" && reelsToday >= (reelCfg.per_day || 1)) out.warnings.push(`A Reel already went out today (the plan is ${reelCfg.per_day || 1} a day).`);
       } else out.notes.push("Carousels usually take about 5 minutes to make and publish.");
-      if (!usesOurs) out.notes.push("The bot picks the topic and the content type (educational, news, general trends or promotional) from what has been working, and keeps promotional posts to one a day.");
+      if (!usesOurs) out.notes.push(picked.type !== "auto" ? `The slot plan makes this a${picked.type === "educational" ? "n" : ""} ${TYPE_LABEL[picked.type].toLowerCase()} post (educational if no safe trend is around); the bot picks the topic.` : "The bot picks the topic and the content type (educational, news, general trends or promotional) from what has been working, and keeps promotional posts to one a day.");
       if (force) out.warnings.push(`"Post anyway" skips the bot's own daily limits (${maxDay} a day, ${gapMin} min apart, one post per slot). Instagram's own cap of about 100 API posts a day still applies.`);
       if (!overview.autoPublish) out.publishes = false;
       if (!overview.autoPublish) out.notes.push("Manual approval is on, so the post will wait on the Overview page for someone to preview it and press Publish.");
@@ -566,8 +605,13 @@
     const lastPost = (o.published || []).slice(-1)[0];
     const failed = (o.runs || []).filter((r) => r.status === "completed" && r.conclusion === "failure" && Date.now() - Date.parse(r.created_at) < 2 * 86400e3);
 
+    const plan = planFor(o.slotPlan, t.day, s);
     const slotCards = Object.entries(s.slots || {}).map(([name, v]) => {
       const p = t.posts.find((x) => whereSlot(x, s) === name);
+      if (!plan.slots[name] && !p) {
+        return `<div class="slot off"><div class="slot-name">${esc(name)} <span class="badge">Off today</span></div>
+          <div class="muted small">${esc(v.window[0])}–${esc(v.window[1])} ${tzLabel()}</div><div class="muted small">Not in the slot plan</div></div>`;
+      }
       const [a, b] = v.window.map(hmToMin);
       const open = !p && now >= a && now < b;
       const ours = !p && now < b && queuedFor(o, name);
@@ -576,6 +620,7 @@
       return `<div class="slot ${p ? "done" : open ? "now" : ""}">
         <div class="slot-name">${esc(name)} ${status}</div>
         <div class="muted small">${esc(v.window[0])}–${esc(v.window[1])} ${tzLabel()}</div>
+        ${!p && !ours ? `<div class="small">${esc(planText(plan.slots[name], o.reels, name))}</div>` : ""}
         ${p ? `<div class="small"><b>${esc(p.topic)}</b><br><span class="muted">${esc(cap(p.content_type || p.angle || ""))}${p.format ? " · " + esc(cap(p.format)) : ""}</span></div>` : ""}
         ${ours ? `<div class="small"><a href="#/queue"><span class="badge brand">Ours</span> ${esc(ours.topic || "")}</a><br><span class="muted">${esc(kindLabel(ours))} from the queue</span></div>` : ""}
       </div>`;
@@ -594,7 +639,7 @@
             <button data-v="auto" role="radio" aria-checked="${o.autoPublish}" class="${o.autoPublish ? "on" : ""}" ${isAdmin() ? "" : "disabled"}>Auto-publish</button>
             <button data-v="manual" role="radio" aria-checked="${!o.autoPublish}" class="${o.autoPublish ? "" : "on"}" ${isAdmin() ? "" : "disabled"}>Manual approval</button></div></div>
           <div class="sub" style="margin-top:6px">${o.autoPublish ? "Posts go to Instagram by themselves" : "Each post waits here for a preview and Publish"}${isAdmin() ? "" : " · admins can change this"}</div></div>
-        <div class="tile"><div class="label">Posted today</div><div class="value key">${t.posts.length} <span class="of">of ${s.max_per_day || 3}</span></div><div class="sub">${esc(dayLabel(t.day))}</div></div>
+        <div class="tile"><div class="label">Posted today</div><div class="value key">${t.posts.length} <span class="of">of ${Math.min(s.max_per_day || 3, Object.keys(plan.slots).length)}</span></div><div class="sub">${esc(dayLabel(t.day))}</div></div>
         <div class="tile"><div class="label">Last post</div><div class="value">${lastPost ? esc(ago(lastPost.at)) : "–"}</div><div class="sub">${lastPost ? esc(lastPost.topic) : ""}</div></div>
         <div class="tile"><div class="label">Bot right now</div><div class="value value-badge">${busy ? `<span class="badge info"><span class="dot pulse"></span>${esc(runLabel(busy).wf)}</span>` : '<span class="badge">Idle</span>'}</div><div class="sub">${busy ? "started " + esc(ago(busy.created_at)) : "checks every 30 min in each window"}</div></div>
         <div class="tile" id="followers-tile" ${o.liveEnabled ? "" : "hidden"}><div class="label">Followers</div><div class="value" id="followers">–</div><div class="sub">live from Instagram</div></div>
@@ -606,7 +651,7 @@
             <div><b>${esc(draft.topic)}</b><div class="muted small">${esc(cap(draft.format || "carousel"))} · ${esc(cap(draft.content_type || ""))} · made for ${esc(draft.slot || "today")} ${esc(dayLabel(draft.local_day || draft.day))}</div></div>
             <div class="row"><button class="btn btn-sm" id="draft-view">Preview${canPost() ? " and publish" : ""}</button></div>
           </div></div></div>` : ""}
-      <div class="card"><div class="card-head"><h2>Today's calendar</h2><span class="muted small">${esc(dayLabel(t.day))}</span></div>
+      <div class="card"><div class="card-head"><h2>Today's calendar</h2><span class="muted small">${esc(dayLabel(t.day))} · ${Object.keys(plan.slots).length} slot${Object.keys(plan.slots).length === 1 ? "" : "s"} · <a href="#/slots">${canPost() ? "Change slots" : "Slot plan"}</a></span></div>
         <div class="slots">${slotCards}</div>
         ${extras.length ? `<p class="small muted" style="margin:10px 0 0">Plus ${extras.length} extra post${extras.length > 1 ? "s" : ""} made with "Post anyway".</p>` : ""}
       </div>
@@ -701,7 +746,7 @@
             ${slots.map(([n, v]) => `<label class="choice"><input type="radio" name="slot" value="${esc(n)}"><span>${esc(cap(n))}<small>${esc(v.window[0])}–${esc(v.window[1])}</small></span></label>`).join("")}
           </div></fieldset>
           <fieldset><legend>Format</legend><div class="choices">
-            <label class="choice"><input type="radio" name="format" value="auto" checked><span>Let the bot decide<small>${(o.reels?.slots || []).length ? "Reel in the " + esc((o.reels.slots || []).join(", ")) + " slot" : "uses the plan"}</small></span></label>
+            <label class="choice"><input type="radio" name="format" value="auto" checked><span>Let the bot decide<small>follows the slot plan</small></span></label>
             <label class="choice"><input type="radio" name="format" value="carousel"><span>Carousel<small>7 slides</small></span></label>
             <label class="choice"><input type="radio" name="format" value="reel"><span>Reel<small>20–35 s video</small></span></label>
           </div></fieldset>
@@ -791,11 +836,29 @@
     const t = today(q);
     const win = (q.schedule.slots || {})[x.slot];
     const closed = win && localMinutes() >= hmToMin(win.window[1]);
-    if (x.not_before < t.day || (x.not_before === t.day && (closed || t.done.has(x.slot)))) {
-      return { cls: "warn", text: `Missed, goes out in the next ${x.slot} slot`, note: "The slot was already used or closed, so the calendar posts it in the same slot the next day." };
+    // the slot must run on a day for the upload to go out (slot plan, Slots page)
+    const base = x.not_before < t.day ? t.day : x.not_before;
+    const missed = x.not_before < t.day || (x.not_before === t.day && (closed || t.done.has(x.slot)));
+    const runsOn = nextRunDay(q, x.slot, base, base === t.day && (closed || t.done.has(x.slot)));
+    if (runsOn === null) return { cls: "warn", text: `Waiting: the ${x.slot} slot is off`, note: `The slot plan has the ${x.slot} slot switched off, so this goes out once it is back on. Change it in Slots, or move this post.` };
+    if (missed) {
+      return { cls: "warn", text: `Missed, goes out ${runsOn === t.day ? "today" : runsOn === addDays(t.day, 1) ? "tomorrow" : weekday(runsOn) + " " + dayLabel(runsOn)}, ${x.slot}`, note: "The slot was already used or closed, so the calendar posts it in the same slot the next day that slot runs." };
+    }
+    if (runsOn !== base) {
+      return { cls: "warn", text: `Goes out ${weekday(runsOn)} ${dayLabel(runsOn)}`, note: `The ${x.slot} slot is off on ${dayLabel(base)} in the slot plan, so it waits for the next day the slot runs.` };
     }
     if (x.not_before === t.day) return { cls: "info", text: `Today, ${x.slot} (${win ? win.window.join("–") : ""} ${tzLabel()})` };
     return { cls: "", text: "Waiting" };
+  }
+
+  // The first day from `day` on (skipping `day` itself when `skipFirst`) whose slot plan runs this
+  // slot; null if it is off for the next 60 days.
+  function nextRunDay(q, slot, day, skipFirst) {
+    for (let i = skipFirst ? 1 : 0; i < 60; i++) {
+      const d = addDays(day, i);
+      if (planFor(q.slotPlan, d, q.schedule).slots[slot]) return d;
+    }
+    return null;
   }
 
   const queuedMedia = (x) => x.media || (x.video ? [x.video] : []); // older hand-made entries have "video"
@@ -830,10 +893,13 @@
       const day = addDays(t.day, i);
       const cells = slots.map(([name, v]) => {
         const x = waiting.find((e) => e.not_before === day && e.slot === name);
-        if (x) return `<td><button class="q-chip" data-open="${esc(x.id)}" title="${esc(x.topic || "")}"><b>${esc(kindLabel(x))}</b><span>${esc(x.topic || x.id)}</span></button></td>`;
+        const on = planFor(q.slotPlan, day, q.schedule).slots[name];
+        if (x) return `<td><button class="q-chip ${on ? "" : "q-off"}" data-open="${esc(x.id)}" title="${esc(x.topic || "")}"><b>${esc(kindLabel(x))}</b><span>${esc(x.topic || x.id)}</span></button></td>`;
         const gone = i === 0 && (t.done.has(name) || localMinutes() >= hmToMin(v.window[1]));
-        if (gone) return `<td><span class="q-free muted">${t.done.has(name) ? "Posted" : "Closed"}</span></td>`;
-        return `<td>${canPost() ? `<button class="q-free" data-pick="${day}|${esc(name)}">Bot post<span>+ add ours</span></button>` : '<span class="q-free muted">Bot post</span>'}</td>`;
+        if (gone) return `<td><span class="q-free muted">${t.done.has(name) ? "Posted" : on ? "Closed" : "Off"}</span></td>`;
+        if (!on) return `<td><span class="q-free q-off muted" title="Off in the slot plan">Off</span></td>`;
+        const label = on.format === "auto" ? "Bot post" : `Bot ${FORMAT_LABEL[on.format].toLowerCase()}`;
+        return `<td>${canPost() ? `<button class="q-free" data-pick="${day}|${esc(name)}">${esc(label)}<span>+ add ours</span></button>` : `<span class="q-free muted">${esc(label)}</span>`}</td>`;
       }).join("");
       rows.push(`<tr><th scope="row">${esc(weekday(day))} <span class="muted">${esc(i === 0 ? "today" : fmtDate(`${day}T06:30:00Z`, false))}</span></th>${cells}</tr>`);
     }
@@ -1056,6 +1122,10 @@
       if (!day || day < t.day) out.errors.push("Choose today or a later day.");
       const taken = (q.items || []).find((x) => !x.used && x.not_before === day && x.slot === slot);
       if (taken) out.errors.push(`The ${slot} slot on ${dayLabel(day)} already has one of ours ("${taken.topic || taken.id}"). Pick another slot, or move that one.`);
+      if (day && day >= t.day && !planFor(q.slotPlan, day, q.schedule).slots[slot]) {
+        const next = nextRunDay(q, slot, day, false);
+        out.warnings.push(next ? `The ${slot} slot is off on ${dayLabel(day)} in the slot plan, so this goes out on ${weekday(next)} ${dayLabel(next)}, the next day the slot runs.` : `The ${slot} slot is switched off in the slot plan, so this waits until it is back on (Slots page).`);
+      }
       if (day === t.day) {
         const win = (q.schedule.slots || {})[slot];
         if (t.done.has(slot)) out.warnings.push(`Today's ${slot} slot has already posted, so this goes out in tomorrow's ${slot} slot.`);
@@ -1245,6 +1315,150 @@
       el.onclick = () => openPost(list.find((p) => folderOf(p) === el.dataset.key), files);
     });
   }
+
+  // ---------------------------------------------------------------- Slots (the slot plan)
+
+  // How many slots run a day and what each one posts (format and content type). Saved to
+  // queue/days.json under the day it starts; it carries on to every day after that until the next
+  // change. The bot reads it in slots.py (Harish, 2026-12-01).
+  pages.slots = async function () {
+    const d = await cached("/api/slots", 15);
+    setOffset(d.schedule.utc_offset);
+    const s = d.schedule;
+    const day0 = localDay();
+    const names = slotOrder(s);
+    const current = planFor(d.slotPlan, day0, s);
+    const changes = Object.keys((d.slotPlan && d.slotPlan.from) || {}).sort();
+    const upcoming = changes.filter((x) => x > day0);
+    const edit = canPost();
+    const dis = edit ? "" : "disabled";
+    const typeOpts = (v) => Object.entries(TYPE_LABEL).map(([k, l]) => `<option value="${esc(k)}" ${v === k ? "selected" : ""}>${esc(l)}</option>`).join("");
+    const slotBox = (name) => {
+      const v = current.slots[name];
+      const w = s.slots[name].window;
+      return `<fieldset class="slot-edit ${v ? "" : "is-off"}" data-slot="${esc(name)}">
+        <div class="slot-edit-head">
+          <label class="switch"><input type="checkbox" name="on-${esc(name)}" ${v ? "checked" : ""} ${dis}><span class="switch-ui" aria-hidden="true"></span>
+            <span><b>${esc(cap(name))}</b> <span class="muted small">${esc(w[0])}–${esc(w[1])} ${tzLabel()}</span></span></label>
+        </div>
+        <div class="slot-edit-body">
+          <div class="choices">${["auto", "reel", "carousel"].map((f) => `<label class="choice"><input type="radio" name="fmt-${esc(name)}" value="${f}" ${(v ? v.format : "auto") === f ? "checked" : ""} ${dis}><span>${esc(FORMAT_LABEL[f])}<small>${f === "auto" ? ((d.reels.slots || []).includes(name) ? "usually a Reel" : "usually a carousel") : f === "reel" ? "made by Claude" : "7 slides"}</small></span></label>`).join("")}</div>
+          <label class="field"><span class="small muted">Content type</span><select name="type-${esc(name)}" ${dis}>${typeOpts(v ? v.type : "auto")}</select></label>
+        </div>
+      </fieldset>`;
+    };
+    const minDay = day0;
+    page.innerHTML = `
+      <div class="page-head"><div><h1>Daily <em>slots</em></h1><p class="muted">Choose how many posts go out a day and what each slot posts. A change carries on every day after it, until you change it again.</p></div></div>
+      <div class="grid grid-2">
+        <form class="card" id="slots-form">
+          <div class="card-head"><h2>Slots</h2><span class="muted small" id="slots-count"></span></div>
+          ${names.map(slotBox).join("")}
+          <fieldset><legend>Starts</legend><div class="choices">
+            <label class="choice"><input type="radio" name="start" value="today" checked ${dis}><span>Today<small>${esc(fmtDate(`${day0}T06:30:00Z`, false))}</small></span></label>
+            <label class="choice"><input type="radio" name="start" value="tomorrow" ${dis}><span>Tomorrow<small>${esc(dayLabel(addDays(day0, 1)))}</small></span></label>
+            <label class="choice"><input type="radio" name="start" value="date" ${dis}><span>Another day<small>pick below</small></span></label>
+          </div>
+          <input type="date" id="slots-date" class="slots-date" aria-label="Day the change starts" min="${minDay}" value="${addDays(day0, 2)}" ${dis}></fieldset>
+          ${edit ? '<button class="btn" type="submit" id="slots-save">Save slots</button>' : '<div class="callout">Your role is <b>viewer</b>, so you can see the slot plan but not change it.</div>'}
+        </form>
+        <div class="stack">
+          <div class="card" id="slots-what"></div>
+          <div class="card"><div class="card-head"><h2>Next 7 days</h2><span class="muted small">as saved</span></div><div id="slots-week"></div></div>
+          ${upcoming.length ? `<div class="card"><h2>Changes coming up</h2>${upcoming.map((x) => {
+            const pl = cleanPlan(d.slotPlan.from[x], s) || {};
+            return `<div class="row" style="justify-content:space-between;margin-top:10px"><div><b>From ${esc(weekday(x))} ${esc(dayLabel(x))}</b><div class="muted small">${Object.keys(pl).length} slot${Object.keys(pl).length === 1 ? "" : "s"}: ${esc(Object.entries(pl).map(([n, v]) => `${cap(n)} (${planText(v, d.reels, n)})`).join(", ") || "no posts")}</div></div>
+              ${edit ? `<button class="btn btn-ghost btn-sm" data-cancel="${esc(x)}">Cancel</button>` : ""}</div>`;
+          }).join("")}</div>` : ""}
+        </div>
+      </div>`;
+
+    $("#slots-week").innerHTML = `<div class="q-cal-wrap"><table class="q-cal"><thead><tr><th></th>${names.map((n) => `<th>${esc(cap(n))}</th>`).join("")}</tr></thead><tbody>${
+      Array.from({ length: 7 }, (_, i) => addDays(day0, i)).map((day) => {
+        const pl = planFor(d.slotPlan, day, s).slots;
+        return `<tr><th scope="row">${esc(weekday(day))} <span class="muted">${esc(i0(day))}</span></th>${names.map((n) => `<td><span class="q-free ${pl[n] ? "" : "q-off muted"}">${esc(pl[n] ? planText(pl[n], d.reels, n).replace(/ \(usually a (Reel|carousel)\)/, "") : "Off")}</span></td>`).join("")}</tr>`;
+      }).join("")}</tbody></table></div>`;
+    function i0(day) { return day === day0 ? "today" : fmtDate(`${day}T06:30:00Z`, false); }
+
+    const form = $("#slots-form");
+    const read = () => {
+      const plan = {};
+      for (const n of names) {
+        if (!form[`on-${n}`].checked) continue;
+        plan[n] = { format: form[`fmt-${n}`].value, type: form[`type-${n}`].value };
+      }
+      const pick = form.start.value;
+      const start = pick === "today" ? day0 : pick === "tomorrow" ? addDays(day0, 1) : ($("#slots-date").value || "");
+      return { plan, start };
+    };
+    const posted = new Set((d.published || []).filter((p) => whereDay(p) === day0).map((p) => whereSlot(p, s)));
+    function explain() {
+      const { plan, start } = read();
+      const n = Object.keys(plan).length;
+      $("#slots-count").textContent = `${n} slot${n === 1 ? "" : "s"} a day`;
+      form.querySelectorAll(".slot-edit").forEach((el) => el.classList.toggle("is-off", !plan[el.dataset.slot]));
+      const notes = [], warns = [];
+      const reels = Object.values(plan).filter((v) => v.format === "reel").length;
+      const promos = Object.values(plan).filter((v) => v.type === "promotional").length;
+      if (!start || start < day0) warns.push("Choose today or a later day for the change to start.");
+      if (!n) warns.push("No slots: the bot won't post at all from that day until you add a slot back.");
+      if (reels >= 2) warns.push(`${reels} Reels a day uses the weekly Claude budget about ${reels} times as fast. When it runs low, Reels are made by the lighter model, then the Reel slots post carousels until the budget frees up.`);
+      if (promos >= 2) warns.push(`${promos} promotional posts a day. The bot normally keeps it to one; your pick wins.`);
+      if (start === day0) {
+        const now = localMinutes();
+        const passed = names.filter((x) => plan[x] && !posted.has(x) && now >= hmToMin(s.slots[x].window[1]));
+        if (passed.length) notes.push(`Today's ${passed.join(" and ")} window has already closed, so ${passed.length > 1 ? "those slots start" : "that slot starts"} tomorrow.`);
+        const done = names.filter((x) => posted.has(x));
+        if (done.length) notes.push(`Already posted today: ${done.join(", ")}. Those posts stay.`);
+      }
+      const later = upcoming.filter((x) => x > start);
+      if (later.length) warns.push(`This replaces the change${later.length > 1 ? "s" : ""} planned from ${later.map(dayLabel).join(", ")}.`);
+      notes.push("Slots set to Bot decides keep learning which format and content type work best. A Reel slot posts a carousel if Claude can't make a Reel. Our own uploads in the Queue still replace the bot's post in their slot.");
+      $("#slots-what").innerHTML = `<h2>What happens</h2>
+        <p>${n ? `From <b>${esc(start ? (start === day0 ? "today" : weekday(start) + " " + dayLabel(start)) : "…")}</b> on, every day: ` : ""}${n ? Object.entries(plan).map(([x, v]) => `<b>${esc(cap(x))}</b> ${esc(planText(v, d.reels, x))}`).join(", ") : "no posts."}</p>
+        ${warns.map((w) => `<div class="callout warn" style="margin-top:10px">${esc(w)}</div>`).join("")}
+        ${notes.map((w) => `<p class="small muted" style="margin-top:10px">${esc(w)}</p>`).join("")}`;
+      return { plan, start, ok: !!start && start >= day0 };
+    }
+    form.addEventListener("change", explain);
+    form.addEventListener("input", explain);
+    $("#slots-date").addEventListener("change", () => { form.querySelector('input[name="start"][value="date"]').checked = true; explain(); });
+    explain();
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const { plan, start, ok } = explain();
+      if (!ok || !edit) return;
+      const n = Object.keys(plan).length;
+      const yes = await confirmBox({ title: "Save these slots?", body: `<p>From <b>${esc(start === day0 ? "today" : weekday(start) + " " + dayLabel(start))}</b> on, ${n ? `${n} post${n === 1 ? "" : "s"} a day:` : "no posts."}</p>
+        ${n ? `<dl class="kv">${Object.entries(plan).map(([x, v]) => `<dt>${esc(cap(x))}</dt><dd>${esc(planText(v, d.reels, x))}</dd>`).join("")}</dl>` : ""}
+        <p class="small muted">It stays like this every day until you change it again.</p>`, ok: "Save slots" });
+      if (!yes) return;
+      const btn = $("#slots-save");
+      btn.disabled = true;
+      try {
+        await api("/api/slots", { method: "POST", body: { start, plan } });
+        ["/api/slots", "/api/overview", "/api/queue"].forEach((k) => delete state.cache[k]);
+        toast("Slots saved");
+        route();
+      } catch (err) {
+        toast(err.message, 6000);
+        btn.disabled = false;
+      }
+    });
+    page.querySelectorAll("[data-cancel]").forEach((b) => {
+      b.onclick = async () => {
+        const x = b.dataset.cancel;
+        if (!(await confirmBox({ title: "Cancel this change?", body: `<p>The slots planned from <b>${esc(dayLabel(x))}</b> won't start; the current slots carry on.</p>`, ok: "Cancel the change", danger: true }))) return;
+        try {
+          await api("/api/slots/delete", { method: "POST", body: { start: x } });
+          ["/api/slots", "/api/overview", "/api/queue"].forEach((k) => delete state.cache[k]);
+          toast("Change cancelled");
+          route();
+        } catch (err) { toast(err.message, 6000); }
+      };
+    });
+  };
 
   pages.posts = async function () {
     const [files, o] = await Promise.all([cached("/api/posts", 30), cached("/api/overview", 30)]);
@@ -1753,6 +1967,7 @@
       rows.push(...d.entries);
       const label = (e) => {
         const det = e.details || {};
+        if (e.action === "changed the slot plan") return `Changed the slots · from ${esc(det.from)}: ${esc(det.slots)}`;
         if (e.action === "started a post") return `Started a post · slot ${esc(det.slot)}, format ${esc(det.format)}${det.force ? ", post anyway" : ""}`;
         if (e.action === "published the draft") return `Published the draft “${esc(det.topic)}”${det.force ? " (post anyway)" : ""}`;
         if (e.action === "ran the health check") return "Ran the health check";
