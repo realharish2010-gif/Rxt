@@ -25,6 +25,7 @@ import json
 import os
 import pathlib
 import random
+import re
 import shutil
 import subprocess
 import sys
@@ -644,6 +645,18 @@ def illustration_ok(chosen):
     return bool(settings().get("illustrative_returns")) and not chosen.get("promo_angle")
 
 
+def uses_trend(script, trend):
+    """True if the Reel mentions the trend it was offered. Claude often makes its own topic instead,
+    and then the trend checker wrongly blocks every example number as "not in the trend's facts"
+    (2026-12-01: two good Reels lost this way). The Rules check above still runs on every Reel."""
+    text = json.dumps(script, ensure_ascii=False).lower()
+    words = [w for w in re.findall(r"[a-z0-9]+", str(trend.get("headline", "")).lower()) if len(w) >= 4]
+    used = any(w in text for w in words) if words else True
+    if not used:
+        print(f"The Reel does not use the trend {trend.get('headline')!r}; skipping the trend check")
+    return used
+
+
 def compliance(script, chosen, ask):
     """Same Rules as every post: blocking problems only (a broken Rule or a made-up fact)."""
     import reels
@@ -652,7 +665,7 @@ def compliance(script, chosen, ask):
     ok, problems, notes = reels.review_script(script, ask, allow_illustration=illustration_ok(chosen))
     if ok and chosen.get("promo_angle"):
         ok, problems = promo.check(reels.as_carousel(script), ask)
-    elif ok and chosen.get("trend"):
+    elif ok and chosen.get("trend") and uses_trend(script, chosen["trend"]):
         t = chosen["trend"]
         check = trends.vibe_check if t.get("format") == "general trends" else trends.fact_check
         ok, problems = check(reels.as_carousel(script), t, ask)
