@@ -1,0 +1,14 @@
+{
+  "from": {
+    "2026-12-01": {
+      "morning": {
+        "format": "carousel",
+        "type": "auto"
+      },
+      "evening": {
+        "format": "reel",
+        "type": "auto"
+      }
+    }
+  }
+}
