@@ -17,6 +17,7 @@
   "caption": "Aarav stopped at 35. Rohan invested 2.5x more. Guess who won? 👀 Comment AARAV or ROHAN 👇\n\nEducational content only. This is not personalised financial advice.",
   "queued": "2026-11-30-evening-b51f63",
   "run_id": "46425262469",
-  "posted": false,
-  "cover_ms": 2000
+  "posted": true,
+  "cover_ms": 2000,
+  "posted_by_hand": true
 }

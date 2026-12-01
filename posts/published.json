@@ -368,5 +368,22 @@
     "media_id": "18137959768659305",
     "forced": false,
     "at": "2026-11-30T07:11:08+00:00"
+  },
+  {
+    "day": "2026-11-30",
+    "folder": "2026-11-30_130859",
+    "topic": "Aarav stopped at 35. Rohan invested 2.5x more. Guess who won? \ud83d\udc40 Comment AARAV o",
+    "template": "own upload",
+    "hook": "Aarav stopped at 35. Rohan invested 2.5x more. Guess who won? \ud83d\udc40 Comment AARAV or ROHAN \ud83d\udc47",
+    "angle": "educational",
+    "slot": "evening",
+    "post_time": "20:00",
+    "local_day": "2026-11-30",
+    "format": "reel",
+    "reel_style": "ready-made",
+    "source": "upload",
+    "forced": false,
+    "at": "2026-11-30T14:16:44+00:00",
+    "posted_by_hand": true
   }
 ]
