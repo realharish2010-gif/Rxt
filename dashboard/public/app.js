@@ -1355,7 +1355,7 @@
           <div class="card-head"><h2>Slots</h2><span class="muted small" id="slots-count"></span></div>
           ${names.map(slotBox).join("")}
           <fieldset><legend>Starts</legend><div class="choices">
-            <label class="choice"><input type="radio" name="start" value="today" checked ${dis}><span>Today<small>${esc(fmtDate(`${day0}T06:30:00Z`, false))}</small></span></label>
+            <label class="choice"><input type="radio" name="start" value="today" ${dis}><span>Today<small>${esc(fmtDate(`${day0}T06:30:00Z`, false))}</small></span></label>
             <label class="choice"><input type="radio" name="start" value="tomorrow" ${dis}><span>Tomorrow<small>${esc(dayLabel(addDays(day0, 1)))}</small></span></label>
             <label class="choice"><input type="radio" name="start" value="date" ${dis}><span>Another day<small>pick below</small></span></label>
           </div>
@@ -1388,7 +1388,7 @@
         plan[n] = { format: form[`fmt-${n}`].value, type: form[`type-${n}`].value };
       }
       const pick = form.start.value;
-      const start = pick === "today" ? day0 : pick === "tomorrow" ? addDays(day0, 1) : ($("#slots-date").value || "");
+      const start = pick === "today" ? day0 : pick === "tomorrow" ? addDays(day0, 1) : pick === "date" ? ($("#slots-date").value || "") : "";
       return { plan, start };
     };
     const posted = new Set((d.published || []).filter((p) => whereDay(p) === day0).map((p) => whereSlot(p, s)));
@@ -1400,7 +1400,8 @@
       const notes = [], warns = [];
       const reels = Object.values(plan).filter((v) => v.format === "reel").length;
       const promos = Object.values(plan).filter((v) => v.type === "promotional").length;
-      if (!start || start < day0) warns.push("Choose today or a later day for the change to start.");
+      if (!start) warns.push("Pick when this starts: today, tomorrow or another day. Nothing changes before that day.");
+      else if (start < day0) warns.push("Choose today or a later day for the change to start.");
       if (!n) warns.push("No slots: the bot won't post at all from that day until you add a slot back.");
       if (reels >= 2) warns.push(`${reels} Reels a day uses the weekly Claude budget about ${reels} times as fast. When it runs low, Reels are made by the lighter model, then the Reel slots post carousels until the budget frees up.`);
       if (promos >= 2) warns.push(`${promos} promotional posts a day. The bot normally keeps it to one; your pick wins.`);
