@@ -468,5 +468,31 @@
     "media_id": "18122112800022827",
     "forced": true,
     "at": "2026-12-01T10:24:59+00:00"
+  },
+  {
+    "day": "2026-12-01",
+    "folder": "2026-12-01_110254",
+    "topic": "Planning for future education costs",
+    "template": "brutal",
+    "hook": "Small habits grow your child's education fund",
+    "content_type": "step-by-step how-to",
+    "hook_style": "surprising but true fact",
+    "topic_area": "financial goals and planning",
+    "angle": "trend-tied",
+    "trend": {
+      "id": "child-s-education-fund-where-to-invest-how-much-to-save-and",
+      "headline": "Child's education fund: Where to invest, how much to save and when to start - CNBC TV18",
+      "source": "CNBC TV18",
+      "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQd2IwNGpJMzRFYTRwZTdKWUEtN2FuNklHR3dHTjRuU2VRVFZ1S0lybU9FeFJkbWZlTkNsR3hQYVF4cGtmcEFEWFpCeXhOYVVvNlNRU1AyendzbGc1OHZpTWRUa3dqSXU2LW9TV05yWmlwczA3UHZJdlZFdFg0aEZYWUNXc2ZOSDE0al9VcUl3anhkblhpV2xZX2hkVlRsYU1MMl9EU2FYb09vQjMwNDZoajlFTnZoZHV3RUplS0ZVd9IBxAFBVV95cUxNeTRkVlRtTFBCOWpmMWpTczZiMDR4LVZaWEE3TkNqOU5FU0JkT1d5eVZOMEZyQWNlaWtFUURBT0RYNkJrYWIzUVViZUFUZ1BPZDZuN0x3VTFLUUJDbnZTMTNnZzY2eXptajBCWHBSNzRaNFRvTlRObFJmUFF6RklmekU5eXNBZjZ5dmoxX09maFA1dEQzS2Y2eDItVFB4UlBTZUd2VEhlb094b3dLaGczOEtDcFo5ZWVEZ01BRHNMZUU5bnpy?oc=5",
+      "published": "2026-12-01T06:59:28+00:00",
+      "format": "lesson"
+    },
+    "slot": "evening",
+    "post_time": "19:00",
+    "local_day": "2026-12-01",
+    "format": "carousel",
+    "media_id": "18068510450520157",
+    "forced": true,
+    "at": "2026-12-01T11:04:11+00:00"
   }
 ]
