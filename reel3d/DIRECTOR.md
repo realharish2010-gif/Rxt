@@ -115,6 +115,49 @@ together (study it, then make something different). `reel3d/toons.js` adds a 2D 
 - Topical: festivals, salary week, tax season, a trend from the brief. Only light and positive
   ones, never tragedy, politics or religion.
 
+### Core mechanics (Harish's picks, 2026-12-01: build every Reel on at least two)
+
+- **A live ₹ counter** on screen that keeps moving with the story (his best Reel so far used one).
+- **An open loop**: ask the question in the first seconds ("who's richer?", "guess before it
+  shows") and pay it off only at 60-80%.
+- **A loop ending**: the last shot flows back into the first so the Reel replays seamlessly.
+- **Two friends compared**: same salary or same start, different choices, side by side.
+- **Guess the number**: freeze on "comment your guess", then reveal.
+
+### Idea bank (rotate; skip any idea close to a topic in the brief's recent-topics list)
+
+These are concepts, not scripts: pick one, make it your own, keep the house style and the Rules.
+Growth is always an illustration at a clearly labelled ASSUMED rate with the disclaimer, never a
+real index, fund or stock (so "Nifty since 2020" becomes "at an assumed 12% a year").
+
+Sequels to past Reels:
+1. Same salary, 10 years later: two live counters race; the loser's counter crashes at the end.
+2. Same salary, different city: a Bangalore friend vs an Indore friend; guess who's richer, then reveal.
+3. Same salary, part 2, the comeback: the broke friend starts saving; "can he catch up?" answered at the end.
+4. Same salary, one EMI difference: one phone EMI, and the gap grows month by month.
+5. ₹500 a day vs ₹50 a day: both counters; the twist is how close ₹50 gets after 20 years.
+6. Guess what ₹500 a day becomes: freeze on "comment your guess", then the reveal.
+7. Skip one thing a day (chai, food delivery, a cab): each skip adds to the counter; loops back to the first skip.
+8. ₹500 a day from age 18 vs 28: two friends; the 10-year delay gap shows at the end.
+9. In this town, everybody gets a bonus and spends it all, except me: my counter keeps going after theirs hit zero.
+10. In this town, Diwali sale day: everyone's cart vs my counter; loops back to the sale banner.
+11. In this town, nobody checks their UPI history: open loop, "except me, and here's what I found".
+12. In this town, everyone retires at 60, except me at 45: guess how much it takes.
+
+Fresh concepts:
+13. Two brothers, same pocket money: one buys a console, one invests; counters run for 15 years.
+14. Your coffee has a price tag of ₹8 lakh: guess, then the 20-year cost of a daily café habit.
+15. I asked 3 people how much they need to retire: each guesses, the real number beats all three.
+16. Every time you swipe, this counter goes down: a day of spending drains it; the alarm clock restarts the day.
+17. Rich at 25 vs rich at 45: compare when they started, not how much they earn.
+18. The ₹1 challenge: double ₹1 every day; guess the day it hits ₹1 crore, then the counter explodes.
+19. Two roommates, one rent: one splits everything, one always pays "for now"; who's broke by month 6?
+20. What your salary actually buys: ₹30,000 eaten by rent, food, EMI, subscriptions on a live counter; the twist is what's left to save.
+21. She earns half, but she's richer: open loop, revealed at the end.
+22. If you'd invested your food-delivery money since 2020 (at an assumed rate): guess, then a live counter reveal.
+23. The ₹100 note's journey: one note spent vs one invested; loops back to the same note.
+24. Credit card minimum due: the debt counter climbs while the "minimum" stays tiny; horror-film vibe.
+
 ## Rules (these always win; they protect the business)
 
 - Educational only. **Never promise or imply returns**, never name or recommend a stock, fund,
