@@ -1344,7 +1344,7 @@ body.app .q-chip:active, body.app button.q-free:active { transform: scale(0.97);
 }
 
 /* ---------------------------------------------------------------- cursor and touch glow (2026-11-29)
-   With motion.js. Computers: a soft light trails the mouse behind the cards, and the card under it
+   With motion.js. Computers: the card under the mouse
    lights up at the pointer with a faint green edge. Phones: a soft glow spreads where you touch. */
 @property --spot { syntax: "<number>"; inherits: false; initial-value: 0; }
 
@@ -1389,10 +1389,6 @@ body.app .choice span {
 }
 body.app .choice input:checked + span { background: var(--green-soft); }
 
-/* the mouse trail behind the cards (trail.js draws it on this canvas) */
-.trail-bg { display: none; }
-body.app .trail-bg { display: block; position: fixed; inset: 0; z-index: 0; width: 100%; height: 100%; pointer-events: none; }
-@media (prefers-reduced-motion: reduce) { body.app .trail-bg { display: none; } }
 body.app .post-card::after { inset: 0; }
 
 /* ---------------------------------------------------------------- RXT green light (2026-11-29)
