@@ -363,5 +363,27 @@
     "source": "upload",
     "slot": "midday",
     "post_time": "14:00"
+  },
+  {
+    "day": "2026-12-01",
+    "topic": "The financial benefits of investing in quality over quantity",
+    "template": "brutal",
+    "content_type": "general trends",
+    "hook_style": "relatable everyday situation",
+    "topic_area": "money habits and mindset",
+    "angle": "general trends",
+    "trend": {
+      "id": "gt-saif-ali-khan-s-23-year-old-sweater-has-kareena-kapoor-kh",
+      "headline": "Long-term comfort wear",
+      "source": "NDTV",
+      "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOUVdvcVB1SWpGLW9FamUzMm5FRzBxaFppWm9sUVhpTzE0b1ZUU2NDS0pFSjZwSTdCVS12TU1GQXBma1l1dVdRYnIxVWZSTGl2LWJBZmJmYlZYZ2RLRk14eGh4UVlrTDdsUmdQei0zcElZQ2FpTl9jSXM1TUVTUnM1VjEzQ2tVTWNia21lbzcwWFFZYlVBSEc2bU14YTJvamU1V25TOVY1cjhCd1NxekplRnF5N08yMHMwY1RuTGFEYlRHS3FM0gHMAUFVX3lxTE4ycnFtRV84R1pDdlR2eHhQa1ZFTlZacl9EZDk0N1I5TUJUOFNzejRZeUNPSUFXMjNfdHktRW0xNm1RNThJMVZMMWRCYmRaWVJZYU9kdDlzNmNoRVo5UEl2ZFNkZmlmT3VwRkphOUd0SGZkSGdKN2pMMmhONXhoWVZqNE9SWWVmWlJVSzVTbWRQaHlORDIybEFpdENFZGVHajc0SUhTaVJfSmRNb2s0RGRiNElZbzZkSHZxcGJOTE5jS19WTkdHTTFybVRZdA?oc=5",
+      "published": "2026-12-01T08:38:36+00:00",
+      "format": "general trends"
+    },
+    "hook": "Still wearing clothes from 20 years ago?",
+    "format": "carousel",
+    "local_day": "2026-12-01",
+    "slot": "evening",
+    "post_time": "19:00"
   }
 ]

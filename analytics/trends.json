@@ -1,7 +1,25 @@
 {
-  "updated": "2026-12-01T01:42:51+00:00",
-  "candidates": 192,
+  "updated": "2026-12-01T10:10:49+00:00",
+  "candidates": 187,
   "picks": [
+    {
+      "id": "child-s-education-fund-where-to-invest-how-much-to-save-and",
+      "kind": "news",
+      "headline": "Child's education fund: Where to invest, how much to save and when to start - CNBC TV18",
+      "source": "CNBC TV18",
+      "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQd2IwNGpJMzRFYTRwZTdKWUEtN2FuNklHR3dHTjRuU2VRVFZ1S0lybU9FeFJkbWZlTkNsR3hQYVF4cGtmcEFEWFpCeXhOYVVvNlNRU1AyendzbGc1OHZpTWRUa3dqSXU2LW9TV05yWmlwczA3UHZJdlZFdFg0aEZYWUNXc2ZOSDE0al9VcUl3anhkblhpV2xZX2hkVlRsYU1MMl9EU2FYb09vQjMwNDZoajlFTnZoZHV3RUplS0ZVd9IBxAFBVV95cUxNeTRkVlRtTFBCOWpmMWpTczZiMDR4LVZaWEE3TkNqOU5FU0JkT1d5eVZOMEZyQWNlaWtFUURBT0RYNkJrYWIzUVViZUFUZ1BPZDZuN0x3VTFLUUJDbnZTMTNnZzY2eXptajBCWHBSNzRaNFRvTlRObFJmUFF6RklmekU5eXNBZjZ5dmoxX09maFA1dEQzS2Y2eDItVFB4UlBTZUd2VEhlb094b3dLaGczOEtDcFo5ZWVEZ01BRHNMZUU5bnpy?oc=5",
+      "published": "2026-12-01T06:59:28+00:00",
+      "topic_area": "financial goals and planning",
+      "angle": "When planning for a child's education, focus on the time horizon: start early to leverage the power of compounding, even with small, consistent contributions.",
+      "facts": [
+        "Child's education fund",
+        "Where to invest, how much to save and when to start"
+      ],
+      "avoid": "Do not recommend specific funds, stocks, or promise specific future returns.",
+      "relevance": 5,
+      "evergreen_ok": true,
+      "format": "lesson"
+    },
     {
       "id": "epf-withdrawal-rules-eased-balance-immediate-needs-with-futu",
       "kind": "news",
@@ -9,56 +27,61 @@
       "source": "Business Standard",
       "link": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxONjgxVlpsazd1RDF3Y0JRRnRzX3NsUFJHTDFsM0Z0a2Y1NzVpbktMemhqOElRSlR1TC1TOHk4ZWRKNGhKMXZxcFpwV0tWaFdBYWFpWlJyWk51aGx5UjZCRVQ4NkQ4QjFIcjRjTmstd3FyV3RKU0YzLXpfRlJxUjNJMEttWkJvTWoxaUg4OHhaeXhkbEZvR0ktUV9uVUNCcHZaY1hyMHpqVFpDejNyUlhfMFZyaFA0R0h3d3Jkb3dBMmNRMzVlblNWME1jcUZ5VldTTFo1aWxNelJjSDFmUWEybU9SbWjSAeoBQVVfeXFMTWtvM3VXX0ZMellVbTFJQUljWncwRUQ3OG1LR3FUUGFOdDVoWHRrdFAzU0Y4YUJQalFELTRxdHJjUXVuLWdFTDBLSDM5aWdTTjFCWHZxdTJoOFlkLTFBSnNYa1ZqTHZSZ3lvUmZUakJRX2otUzUzQ3k3eUY5c3U2eks3VHluZFpwSC1JYWtNZ1M3ZGJWcHc2TV9ldTI4NlVSX1htUEtOcmtOTVNXNllPN0dZMEVLdUhybmVZVkMzelVSRlpRT0NPRThwU3FEWTY0amdiY0EtYUVYbmRRNkU4dnlOdnBxdUdkS2x3?oc=5",
       "published": "2026-11-30T17:17:35+00:00",
-      "topic_area": "financial goals and planning",
-      "angle": "When long-term savings rules change, remember that retirement funds should ideally remain untouched to allow for the power of compounding.",
+      "topic_area": "emergency fund",
+      "angle": "Treat retirement savings as a long-term safety net; while withdrawal rules may allow for access, try to prioritize other sources of funds for immediate needs to protect your future security.",
       "facts": [
-        "EPF withdrawal rules were eased",
-        "It is important to balance immediate needs with future security"
+        "EPF withdrawal rules eased",
+        "Balance immediate needs with future security"
       ],
-      "avoid": "Do not recommend withdrawing funds or provide specific instructions on how to access the EPF portal.",
-      "relevance": 5,
-      "evergreen_ok": true,
-      "format": "lesson"
-    },
-    {
-      "id": "upi-vs-credit-cards-vs-debit-cards-rbi-data-shows-how-paymen",
-      "kind": "news",
-      "headline": "UPI vs credit cards vs debit cards: RBI data shows how payment habits are changing - CNBC TV18",
-      "source": "CNBC TV18",
-      "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNd0ctdVdtMTVZNXRLTm9USkRYYzdPUE51MXhJWDRKOWVkbk5hSF9WRWs1MnAzS2Q5M1VHVTI4LWp3Q3VuWnY5X0dJejEyNlVZS3Z4SHZxYTZsSlVtX2s2SUpycEtHbzJ2Ql9fN1d3WUViZndsVnN0Y2JwX1B3QnFFcXJ5VG9PYXNlVzhaWk83cnhwQUxiU0w1a3hoX3VETUszQUxYa3FCV0VWTm9Pc3pLWGx5VzM0SVJXMWVLdXJB0gHDAUFVX3lxTE05RGZVZ19tOWpMeHFNdHVMU2pLbFcxWm9pN0E2X3VlNFc3UldnTVREc3EwNmxrZjFIajlTSTk5YWQ2WTNCTjlyTzMtWjYwSWVnLTlIbFdRZk05eEFIZWhlSWFlT1NVREItTlotV1lIbmtFZ2FCRVBTY19lSzl5dWxDYmt1a0taZDRYSmVRX0tVbE4zWF82RlNUaHB1TGhjTzdaTGEtY3hqNnZOR2t6Uk9XM2NiMTNsd29YdjFVOUthYWVrRQ?oc=5",
-      "published": "2026-11-30T07:52:59+00:00",
-      "topic_area": "budgeting",
-      "angle": "Different payment methods have different pros and cons, so choose the one that helps you track your spending most effectively.",
-      "facts": [
-        "Payment habits are changing between UPI, credit cards, and debit cards",
-        "RBI data tracks these shifts"
-      ],
-      "avoid": "Do not favor one payment method over another or recommend specific bank apps.",
+      "avoid": "Do not give specific advice on whether an individual should withdraw their own funds.",
       "relevance": 4,
       "evergreen_ok": true,
       "format": "lesson"
     },
     {
-      "id": "home-loan-rates-ahead-of-december-rbi-mpc-meeting-check-sbi",
+      "id": "the-new-risks-indian-households-can-no-longer-afford-to-igno",
       "kind": "news",
-      "headline": "Home loan rates ahead of December RBI MPC meeting: Check SBI, HDFC Bank, ICICI Bank interest rates - CNBC TV18",
-      "source": "CNBC TV18",
-      "link": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxQcTEtVzZJcWxOTWFMa2p6NEQyX01ZMVNuRU5HZFpTZHpXdkVTbW94ek9PTjFJUXNyaV9zOFVOTGFjRS00MHNoelBqbU9PX2hEeEh2UVE5dzF4bm9nLVRwR1dRZHdSTV8zSzRIODFHNG54MkJWMFVtRzFMNE40b2VUTE5UWWlMV1JlT19GME9kQ0tHWTlUbnN1MUpzSzItLVA5eDdEZUJkWjVYdkFzS3BfN0hlUkljcVlZZHg3dEpHbFdEUlpsQm9DaUxfRE1BVnFNY3pGUlNRaFpEVzE1UkYzd09SaXLSAeoBQVVfeXFMUG43bTJDYzRoZWxaSk9pNXRCYzJyMGRkRm93ZElmN0UtNlFqc2ZCcDM1azROX2VkU1l6dnJTQnVLY1AxbWFvNTVYWFNGaFNWTHdoZE84RVR3TGFfcm1KV3NKQmNaNkN1S1cyLVlDRDd0WHBoamZwN0h3SnVnZDdiMEQ1U3lJRE9vLVotTmUzdHlHRmF1U2xWU1dmbHFudldMSGJwZTNodUt3LWg2clI4Z3dhM1dpMTdIa1N1d0ZQVXlRX0NkUVhQNzdMY2wtam1LVDhrZGtWNXo4cUpjNWU4SGphZGlrdjNIQ1F3?oc=5",
-      "published": "2026-11-30T17:26:01+00:00",
-      "topic_area": "debt",
-      "angle": "Interest rates on loans can change over time, so keep an eye on your loan terms and budget for potential fluctuations in monthly payments.",
+      "headline": "The new risks Indian households can no longer afford to ignore - Livemint",
+      "source": "Livemint",
+      "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQQnluNVAwRmVzNFFhRHh4YjFrOFQwU1pzNDNVSWswTlFXM1RqQ3RhcWRQNWc5VVFUeWRSdDVGSWR0NDYtT2ZyX1NXWUFLQ3VtVHh6b3dDRWdPSUtPRmJDTzE0Z2pIZG1zM240Qlh2RnNiaFlwVExrQkVnZWR1RkJCX1BIdERWZW15M0tOT2VISnhYNzcwNzBXbm1TNHNDcS01TlJ3NHY2NHJqNUVVRllzTGVHSDRURnNXbF9qX3hR0gHDAUFVX3lxTE9KVmtmZzlMQlhIZklhVVpaQ21YdWhZSERxMXFzS05oZ0ZYMF80N2s0c2ZCUGF6aVNmLW8wbmJseHctMmNlUUVLYTdkcjRoLVZnQzBmQXdGcWFDUFJ0cUVnREtrUC1uWGk2R2Y0WFplYzNwTjFlQ3Z2dGVLOWlsdTB2OVlFODBMNWVwaGZPbzRxdXROQWtScEVwUUQtaC1QdEZzVjBIaTliNXZoXzNUNHA4QUVmaUhQUWdaMzRINWd4a0h5aw?oc=5",
+      "published": "2026-12-01T05:40:56+00:00",
+      "topic_area": "insurance basics",
+      "angle": "Review your risk management periodically: ensure you have adequate health and life insurance to protect your family's financial stability against unexpected events.",
       "facts": [
-        "Home loan rates are monitored ahead of RBI policy meetings",
-        "Interest rates vary across different banks"
+        "The new risks Indian households can no longer afford to ignore"
       ],
-      "avoid": "Do not advise readers on when to take a loan or predict what the RBI will decide in the upcoming meeting.",
+      "avoid": "Do not name specific insurance companies or products.",
       "relevance": 4,
       "evergreen_ok": true,
       "format": "lesson"
     }
   ],
-  "general_candidates": 115,
-  "general_picks": [],
+  "general_candidates": 119,
+  "general_picks": [
+    {
+      "id": "gt-shilpa-shetty-reveals-why-she-increased-her-14-year-old-s",
+      "kind": "general",
+      "format": "general trends",
+      "headline": "Adjusting pocket money",
+      "story": "Shilpa Shetty reveals why she increased her 14-year-old son's pocket money from Rs 500 a week to Rs 5,000 - The Times of India",
+      "source": "The Times of India",
+      "link": "https://news.google.com/rss/articles/CBMiowNBVV95cUxPcUI0TTAweTJOVWdFN0tDWkxYbDNSalhhd3FzWC1wcU5BWkFLQXdiNEphbkJFWEpOWjZwUTJxRGRlTVVLbDlpLTBzLWpZbjlEWEs5aGRCMjl1ZFhKdm93U1BwWE9LYWY1T2t3LW1ZMVpxTjh1NXhHaGJhTGdXbXlUUXgxa0xwNGFfdGo5NHBTdS1vak11alVvT05udEhGcE9vdENyUmVReEg1U3gyemNMdHJ0eUxmQTl0QnJnUnh4cVc4Z3FCQnZSTHRvS2NlRnZYWkdLRm9sRDkzdG9sYjhYdUIzNXJPMjJjenNlTkRCNF82Zm9YcEdXWUVaaXBXaTZuQTBvcW50eld3NUNJSWxUTmtMeVowclJQZnNxWm52cjFYWU02RjVMZHFac2Q1N3E3a1dZNm4wYThSc0JZdzZNRko3aFhSMlQ5R3BhX0xLVk1KbmJjMzhaR1JFaEdQTUx6cjRUWFRHS2NrNm5zYTZVNFZxWGhuX05HdjIzY1o2U240d3ZVUXhxdnVaSVhoZ25LeDF0Z0ZZVC15ZU03UVlKdk5Faw?oc=5",
+      "published": "2026-12-01T07:41:00+00:00",
+      "traffic": "",
+      "topic_area": "budgeting",
+      "why_popular": "The topic of increasing pocket money for teenagers has sparked widespread discussion on parenting and financial management.",
+      "bridge": "Just like adjusting pocket money for a teenager's needs, your personal budget needs regular reviews to match your changing lifestyle and cost of living.",
+      "hook": "Is your monthly budget stuck in the past?",
+      "meme_format": "Rating ... out of 10",
+      "facts": [
+        "Shilpa Shetty recently increased her 14-year-old son's pocket money from Rs 500 to Rs 5,000 per week.",
+        "The discussion highlights different parenting approaches to teaching money management."
+      ],
+      "avoid": "Do not suggest specific amounts people should give to their children or imply that luxury spending is necessary.",
+      "relevance": 4,
+      "fun": 4
+    }
+  ],
   "patterns": {
     "hints": {
       "content_type": [
@@ -289,14 +312,13 @@
     "updated": "2026-12-01T01:42:51+00:00",
     "looked_at": 150
   },
-  "errors": [
-    "Gemini general trend screen failed: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
-  ],
+  "errors": [],
   "used": [
     "2-years-to-sell-a-home-inventory-pile-up-raises-warning-sign",
     "advisory-regarding-unregulated-pre-listing-premium-often-cal",
     "caution-to-investors-regarding-impersonation-of-sebi-registe",
     "gt-bride-and-groom-make-spectacular-entry-at-venue-inside-gi",
+    "gt-saif-ali-khan-s-23-year-old-sweater-has-kareena-kapoor-kh",
     "gt-who-is-sujal-jaiswar-meet-the-creator-behind-instagram-s",
     "gt-youtube-s-official-gta-6-release-day-numbers-are-staggeri",
     "how-much-salary-hike-do-you-need-to-beat-inflation-in-india",

@@ -1,22 +1,42 @@
 {
   "day": "2026-12-01",
-  "folder": "2026-12-01_083852",
-  "topic": "In this town\u2026 everybody goes out spending. Except me. \ud83c\udfc0\ud83d\udcb0",
-  "template": "own upload",
+  "folder": "2026-12-01_101609",
+  "topic": "The financial benefits of investing in quality over quantity",
+  "template": "brutal",
+  "content_type": "general trends",
+  "hook_style": "relatable everyday situation",
+  "topic_area": "money habits and mindset",
   "angle": "general trends",
-  "format": "reel",
-  "hook": "In this town\u2026 everybody goes out spending. Except me. \ud83c\udfc0\ud83d\udcb0",
-  "local_day": "2026-12-01",
-  "reel_style": "ready-made",
-  "source": "upload",
-  "slot": "midday",
-  "post_time": "14:00",
-  "plan_reasons": {
-    "format": "our own post from the queue (2026-12-01-midday-de0a4b, added by Harish)"
+  "trend": {
+    "id": "gt-saif-ali-khan-s-23-year-old-sweater-has-kareena-kapoor-kh",
+    "headline": "Long-term comfort wear",
+    "source": "NDTV",
+    "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOUVdvcVB1SWpGLW9FamUzMm5FRzBxaFppWm9sUVhpTzE0b1ZUU2NDS0pFSjZwSTdCVS12TU1GQXBma1l1dVdRYnIxVWZSTGl2LWJBZmJmYlZYZ2RLRk14eGh4UVlrTDdsUmdQei0zcElZQ2FpTl9jSXM1TUVTUnM1VjEzQ2tVTWNia21lbzcwWFFZYlVBSEc2bU14YTJvamU1V25TOVY1cjhCd1NxekplRnF5N08yMHMwY1RuTGFEYlRHS3FM0gHMAUFVX3lxTE4ycnFtRV84R1pDdlR2eHhQa1ZFTlZacl9EZDk0N1I5TUJUOFNzejRZeUNPSUFXMjNfdHktRW0xNm1RNThJMVZMMWRCYmRaWVJZYU9kdDlzNmNoRVo5UEl2ZFNkZmlmT3VwRkphOUd0SGZkSGdKN2pMMmhONXhoWVZqNE9SWWVmWlJVSzVTbWRQaHlORDIybEFpdENFZGVHajc0SUhTaVJfSmRNb2s0RGRiNElZbzZkSHZxcGJOTE5jS19WTkdHTTFybVRZdA?oc=5",
+    "published": "2026-12-01T08:38:36+00:00",
+    "format": "general trends"
   },
-  "caption": "In this town\u2026 everybody goes out spending. Except me. \ud83c\udfc0\ud83d\udcb0\n\nNew phones. New shoes. EMI on EMI.\nMeanwhile: \u20b9500 a day, every day, for 10 years.\n\nNow the whole town wants a loan \ud83d\udc40\n\nAre you partying\u2026 or stacking? Comment PARTY or STACK \ud83d\udc47\n\n#InThisTown #HussHussHuss #MoneyTips #PersonalFinance #SavingMoney #FinancialFreedom #SIP #InvestingForBeginners #MoneyMindset #RxT\n\nEducational content only. This is not personalised financial advice.",
-  "queued": "2026-12-01-midday-de0a4b",
-  "run_id": "46608685020",
-  "posted": true,
-  "cover_ms": 1000
+  "hook": "Still wearing clothes from 20 years ago?",
+  "format": "carousel",
+  "local_day": "2026-12-01",
+  "slot": "evening",
+  "post_time": "19:00",
+  "plan_reasons": {
+    "angle": "testing general trends posts (25% of posts until there is data)",
+    "content_type": "testing (working for similar accounts)",
+    "hook_style": "best so far (1.00x typical over 2 posts)",
+    "topic_area": "from the trend: Long-term comfort wear",
+    "template": "best so far (1.03x typical over 2 posts)"
+  },
+  "caption": "Your favorite old sweater is teaching you a masterclass in smart financial habits. Investing in quality items that last reduces the urge to constantly spend on temporary trends. It is all about shifting from impulsive consumption to choosing things that provide lasting value. Does a specific item in your closet have a better ROI than your savings account? Save this for later and share it with someone who needs it. #FinancialWellness #BudgetTips #SmartSpending #PersonalFinance #MoneyHabits #FinancialHealth #ValueInvesting\n\nEducational content only. This is not personalised financial advice.",
+  "urls": [
+    "https://raw.githubusercontent.com/realharish2010-gif/Rxt/main/posts/2026-12-01_101609/slide_1.jpg",
+    "https://raw.githubusercontent.com/realharish2010-gif/Rxt/main/posts/2026-12-01_101609/slide_2.jpg",
+    "https://raw.githubusercontent.com/realharish2010-gif/Rxt/main/posts/2026-12-01_101609/slide_3.jpg",
+    "https://raw.githubusercontent.com/realharish2010-gif/Rxt/main/posts/2026-12-01_101609/slide_4.jpg",
+    "https://raw.githubusercontent.com/realharish2010-gif/Rxt/main/posts/2026-12-01_101609/slide_5.jpg",
+    "https://raw.githubusercontent.com/realharish2010-gif/Rxt/main/posts/2026-12-01_101609/slide_6.jpg",
+    "https://raw.githubusercontent.com/realharish2010-gif/Rxt/main/posts/2026-12-01_101609/slide_7.jpg"
+  ],
+  "run_id": "46623686877",
+  "posted": false
 }
