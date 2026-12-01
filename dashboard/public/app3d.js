@@ -1,7 +1,8 @@
 // 3D for the signed-in pages: a small emblem in every page's header, and coin-stack charts on Analytics.
-// Everything is drawn by ONE WebGL renderer on a canvas that is never shown; each emblem or chart has its own
-// small 2D canvas on the page, and the picture is copied into it. That keeps the browser to one 3D context
-// however many pieces are on screen, and lets cards and menus cover them normally.
+// Each emblem or chart draws straight into its own WebGL canvas on the page. (It used to draw on one
+// hidden canvas and copy the picture into a 2D canvas per piece, but that copy made the browser wait
+// for the graphics card every frame, which was the main cause of lag on the signed-in pages.) Only one
+// or two pieces are ever on screen, since a page's emblem is dropped when you leave the page.
 // Decoration only: if WebGL is missing, the pages look exactly as before (the flat chart stays).
 // Stops when the tab is hidden or nothing 3D is on screen. People who ask for less motion get still frames.
 import * as THREE from "/vendor/three.module.min.js";
@@ -11,30 +12,27 @@ const fine = window.matchMedia("(hover: hover) and (pointer: fine)");
 const still = () => reduce.matches;
 const GREEN = 0x0b6e45, GOLD = 0xf0c050;
 
-let renderer = null, glCanvas = null, env = null, M = null;   // created on first use
+let ok = null, M = null;        // WebGL works? shared materials (created on first use)
 const views = new Map();        // key -> View
-let running = false, clock = new THREE.Clock(false), elapsed = 0;
+let running = false, raf = 0, last = 0, elapsed = 0;
 
 function init() {
-  if (renderer) return true;
-  try {
-    glCanvas = document.createElement("canvas");
-    renderer = new THREE.WebGLRenderer({ canvas: glCanvas, antialias: true, alpha: true, premultipliedAlpha: true });
-    if (!renderer.getContext()) throw new Error("no WebGL");
-  } catch (e) {
-    console.warn("3D off:", e);
-    renderer = null;
-    return false;
-  }
-  renderer.outputColorSpace = THREE.SRGBColorSpace;
-  renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.05;
-  renderer.setClearColor(0x000000, 0);
-  renderer.setPixelRatio(1);                  // views work in device pixels themselves
-  env = studioEnvironment(renderer);
+  if (ok !== null) return ok;
+  const test = document.createElement("canvas");
+  ok = !!(test.getContext("webgl2") || test.getContext("webgl"));
+  if (!ok) { console.warn("3D off: no WebGL"); return false; }
   M = materials();
-  glCanvas.addEventListener("webglcontextlost", (e) => { e.preventDefault(); for (const v of views.values()) v.box.classList.remove("is-live"); });
   return true;
+}
+function makeRenderer(canvas) {
+  const r = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, premultipliedAlpha: true, powerPreference: "low-power" });
+  if (!r.getContext()) throw new Error("no WebGL");
+  r.outputColorSpace = THREE.SRGBColorSpace;
+  r.toneMapping = THREE.ACESFilmicToneMapping;
+  r.toneMappingExposure = 1.05;
+  r.setClearColor(0x000000, 0);
+  r.setPixelRatio(1);                  // views work in device pixels themselves
+  return r;
 }
 
 // ================================================================== a view: one scene drawn into one box
@@ -44,10 +42,12 @@ class View {
     this.key = key; this.box = box;
     this.cv = document.createElement("canvas");
     this.cv.setAttribute("aria-hidden", "true");
-    this.ctx = this.cv.getContext("2d");
+    this.renderer = makeRenderer(this.cv);
+    this.env = studioEnvironment(this.renderer);
+    this.cv.addEventListener("webglcontextlost", (e) => { e.preventDefault(); this.box.classList.remove("is-live"); });
     box.appendChild(this.cv);
     this.scene = new THREE.Scene();
-    this.scene.environment = env;
+    this.scene.environment = this.env;
     addLights(this.scene);
     this.camera = new THREE.PerspectiveCamera(fov, 1, 0.1, 200);
     this.fit = fit; this.dist = dist;
@@ -70,11 +70,12 @@ class View {
     this.size(); this.dirty = true;
   }
   size() {
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    // 1.5x is as sharp as the eye can tell on these small, soft-lit pieces, and ~45% fewer pixels than 2x
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.5) * quality;
     const r = this.box.getBoundingClientRect();
     this.cssW = r.width; this.cssH = r.height;
     this.w = Math.max(1, Math.round(r.width * dpr)); this.h = Math.max(1, Math.round(r.height * dpr));
-    if (this.cv.width !== this.w || this.cv.height !== this.h) { this.cv.width = this.w; this.cv.height = this.h; }
+    if (this.cv.width !== this.w || this.cv.height !== this.h) this.renderer.setSize(this.w, this.h, false);
     this.camera.aspect = this.w / this.h;
     if (this.onSize) this.onSize(this);
     else {
@@ -90,14 +91,7 @@ class View {
   }
   live() { return this.visible && this.box.isConnected && this.cssW > 0; }
   draw() {
-    const gh = glCanvas.height;
-    renderer.setViewport(0, 0, this.w, this.h);
-    renderer.setScissor(0, 0, this.w, this.h);
-    renderer.setScissorTest(true);
-    renderer.clear();
-    renderer.render(this.scene, this.camera);
-    this.ctx.clearRect(0, 0, this.w, this.h);
-    this.ctx.drawImage(glCanvas, 0, gh - this.h, this.w, this.h, 0, 0, this.w, this.h);
+    this.renderer.render(this.scene, this.camera);
     if (!this.box.classList.contains("is-live")) {
       this.box.classList.add("is-live");
       if (this.key === "chart") this.box.closest(".card")?.classList.add("chart-3d-on");
@@ -106,22 +100,34 @@ class View {
   }
   dispose() {
     this.io.disconnect(); this.ro.disconnect(); this.cv.remove();
+    this.env.dispose(); this.renderer.dispose(); this.renderer.forceContextLoss();
     this.root.traverse((o) => { if (o.geometry && !o.geometry.userData.shared) o.geometry.dispose(); });
   }
 }
 
-function frame() {
-  const dt = Math.min(0.05, clock.getDelta());
-  elapsed += dt;
-  renderAll(dt);
+// The emblems and charts move slowly, so 30 frames a second looks the same as 60 and halves the
+// work. If the computer still can't keep up (frames keep running late), the 3D drops to a lower
+// resolution once or twice: it looks a touch softer instead of making the whole page stutter.
+const STEP = 1 / 30;
+let acc = 0, quality = 1, slow = 0, seen = 0;
+function frame(now) {
+  raf = running ? requestAnimationFrame(frame) : 0;
+  const dt = Math.min(0.1, (now - (last || now)) / 1000); last = now;
+  acc += dt;
+  if (acc < STEP - 0.004) return;
+  const step = Math.min(0.05, acc);
+  acc = acc > STEP * 3 ? 0 : acc % STEP;
+  elapsed += step;
+  seen++; if (step > STEP * 1.6) slow++;
+  if (seen >= 60) {                              // every ~2 s: more than a third of frames late?
+    if (slow > 20 && quality > 0.6) { quality = quality > 0.8 ? 0.75 : 0.55; for (const v of views.values()) v.size(); }
+    seen = slow = 0;
+  }
+  renderAll(step);
 }
 function renderAll(dt) {
   const list = [...views.values()].filter((v) => v.live());
   if (!list.length) return;
-  const needW = Math.max(...list.map((v) => v.w)), needH = Math.max(...list.map((v) => v.h));
-  if (glCanvas.width < needW || glCanvas.height < needH) {
-    renderer.setSize(Math.max(glCanvas.width, needW), Math.max(glCanvas.height, needH), false);
-  }
   for (const v of list) {
     if (still()) { if (!v.dirty) continue; v.update(v.t = 99, 0, true); }
     else {
@@ -133,19 +139,25 @@ function renderAll(dt) {
   }
 }
 function kick() {
-  if (!renderer) return;
+  if (!ok) return;
   const on = document.body.classList.contains("app") && !document.hidden && [...views.values()].some((v) => v.live());
   if (on && !still()) {
-    if (!running) { running = true; clock.start(); renderer.setAnimationLoop(frame); }
+    if (!running) { running = true; last = 0; raf = requestAnimationFrame(frame); }
   } else {
-    if (running) { running = false; clock.stop(); renderer.setAnimationLoop(null); }
+    if (running) { running = false; cancelAnimationFrame(raf); raf = 0; }
     if (on) renderAll(0);                        // still frames for reduced motion
   }
 }
 document.addEventListener("visibilitychange", kick);
 reduce.addEventListener?.("change", () => { for (const v of views.values()) v.dirty = true; kick(); });
+// mouse moves are handled once per frame at most, not for every event (they can come 2-4 times a frame)
+let moveEv = null, moveRaf = 0;
 window.addEventListener("pointermove", (e) => {
   if (e.pointerType !== "mouse") return;
+  moveEv = e;
+  if (!moveRaf) moveRaf = requestAnimationFrame(() => { moveRaf = 0; onPointer(moveEv); });
+}, { passive: true });
+function onPointer(e) {
   for (const v of views.values()) {
     if (!v.live()) continue;
     const r = v.box.getBoundingClientRect();
@@ -154,7 +166,7 @@ window.addEventListener("pointermove", (e) => {
       THREE.MathUtils.clamp((-(e.clientY - (r.top + r.height / 2)) / innerHeight) * 2, -1, 1));
     if (v.onMove) v.onMove(e, r);
   }
-}, { passive: true });
+}
 
 // ================================================================== page emblems
 
@@ -189,7 +201,10 @@ function mountEmblem(name) {
   const key = "emblem:" + name;
   const v = views.get(key);
   if (v) v.attach(box);
-  else views.set(key, new View(key, box, EMBLEMS[name], { fov: 26, fit: 1.08 }));
+  else {
+    try { views.set(key, new View(key, box, EMBLEMS[name], { fov: 26, fit: 1.08 })); }
+    catch (e) { console.warn("3D off:", e); return; }
+  }
   kick();
 }
 
@@ -509,7 +524,10 @@ function mountChart() {
   }
   let v = views.get("chart");
   if (v && v.box !== box) { v.dispose(); views.delete("chart"); v = null; }
-  if (!v) { v = new View("chart", box, coinChart, { fov: 20 }); views.set("chart", v); }
+  if (!v) {
+    try { v = new View("chart", box, coinChart, { fov: 20 }); } catch (e) { console.warn("3D off:", e); return; }
+    views.set("chart", v);
+  }
   v.setData(req);
   kick();
 }

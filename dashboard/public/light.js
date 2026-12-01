@@ -44,9 +44,16 @@
   });
   const live = () => document.body.classList.contains("app") && !reduce.matches && !document.hidden && W > 0;
 
+  let drawnAt = 0;
   function frame(now) {
     raf = 0;
     if (!live()) { ctx.clearRect(0, 0, canvas.width, canvas.height); return; }
+    // Everything in the light moves slowly (specks drift a few pixels a second, the fans sway over
+    // 17-23 s), so it is all updated together 20 times a second instead of 60. The page then only
+    // has to be put together again 20 times a second while you're not doing anything, which is a
+    // third of the work for the graphics card, and nobody can see the difference.
+    if (now - drawnAt < 48) { raf = requestAnimationFrame(frame); return; }
+    drawnAt = now;
     const dt = Math.min(0.05, (now - (last || now)) / 1000);
     last = now;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -66,6 +73,7 @@
       ctx.drawImage(dots[m.hue], m.x - rr, m.y - rr, rr * 2, rr * 2);
     }
     ctx.globalAlpha = 1;
+    ambient(now);
     raf = requestAnimationFrame(frame);
   }
   const start = () => { if (!W && document.body.classList.contains("app")) size(); if (!raf && live()) { last = 0; raf = requestAnimationFrame(frame); } };
@@ -78,6 +86,15 @@
   const beam = canvas.closest(".rxt-beam");
   // Each layer is drawn on its own canvas, placed inside the layer's element (no image encoding,
   // so it shows straight away).
+  function offscreen(w, h, scale, draw) {
+    const c = document.createElement("canvas");
+    c.width = Math.max(1, Math.round(w * scale)); c.height = Math.max(1, Math.round(h * scale));
+    const g = c.getContext("2d");
+    if (!g) return null;
+    g.scale(scale, scale);
+    draw(g);
+    return c;
+  }
   function paintLayer(el, w, h, scale, draw) {
     if (!el) return false;
     const c = document.createElement("canvas");
@@ -126,9 +143,14 @@
     bakedFor = key;
     const cy = h * (window.innerWidth <= 900 ? 0.40 : 0.50);
     const sharp = Math.min(window.devicePixelRatio || 1, 2);
+    // the two fans of light are drawn once each, then swayed together on one small canvas below
+    const FS = 0.5;                                   // soft light: half resolution looks the same
+    fanImgs = [offscreen(w, h, FS, (g) => fan(g, w, h, cy, -44, FAN1)), offscreen(w, h, FS, (g) => fan(g, w, h, cy, -36, FAN2))];
+    if (!fans) { fans = document.createElement("canvas"); fans.className = "b-fans"; beam.querySelector(".b-rays")?.before(fans); }
+    fans.width = Math.round(w * FS); fans.height = Math.round(h * FS);
+    fansCtx = fans.getContext("2d"); fanCy = cy * FS;
     const ok = [
-      paintLayer(beam.querySelector(".b-fan-1"), w, h, 1, (g) => fan(g, w, h, cy, -44, FAN1)),
-      paintLayer(beam.querySelector(".b-fan-2"), w, h, 1, (g) => fan(g, w, h, cy, -36, FAN2)),
+      !!(fanImgs[0] && fanImgs[1] && fansCtx),
       paintLayer(beam.querySelector(".b-rays"), w, h, sharp, (g) => {
         // three ray patterns of different widths (back to front, like the CSS layers)
         for (const [period, x0, x1, col] of [[83, 37, 41, `rgba(180,255,220,${0.10 * RB})`], [29, 11, 13, `rgba(110,235,175,${0.12 * RB})`], [7, 0, 1, `rgba(150,250,200,${0.10 * RB})`]]) {
@@ -139,6 +161,48 @@
       }),
     ];
     beam.classList.toggle("baked", ok.every(Boolean));
+    drawFans(performance.now());
+    ambient(performance.now());
+  }
+
+  // The fans sway slowly against each other (like the old CSS fan-sway animations, 17 s and 23 s,
+  // there and back), drawn on one small canvas, and the light breathes, the core pulses, the horizon
+  // flare and rays shimmer (the old CSS animations, same timings). All of it is moved from the
+  // specks' 20-a-second loop above. Phones and less-motion: everything holds still.
+  let fans = null, fansCtx = null, fanImgs = null, fanCy = 0;
+  const swing = (t, dur) => { let p = (t / dur) % 2; if (p > 1) p = 2 - p; return 0.5 - 0.5 * Math.cos(Math.PI * p); };
+  const still = () => reduce.matches || window.innerWidth <= 900;
+  function drawFans(now) {
+    if (!fansCtx || !fanImgs) return;
+    const c = fansCtx, w = fans.width, h = fans.height, t = still() ? null : now / 1000;
+    c.setTransform(1, 0, 0, 1, 0, 0);
+    c.clearRect(0, 0, w, h);
+    const a = t === null ? 0.5 : swing(t, 17), b = t === null ? 0.5 : swing(t, 23);
+    const layers = [
+      [1.7, (t === null ? 0 : -3 + 6 * a), 1],                       // fan 1: scaleX 1.7, rotate -3..3 deg
+      [1.6, (t === null ? 0 : 3.5 - 7 * b), t === null ? 1 : 1.05 - 0.09 * b],   // fan 2: rotate 3.5..-3.5, scaleY 1.05..0.96
+    ];
+    layers.forEach(([sx, deg, sy], i) => {
+      c.setTransform(1, 0, 0, 1, 0, 0);
+      c.translate(w / 2, fanCy); c.scale(sx, 1); c.rotate(deg * Math.PI / 180); c.scale(1, sy); c.translate(-w / 2, -fanCy);
+      c.drawImage(fanImgs[i], 0, 0, w, h);
+    });
+  }
+  const wave = (t, dur) => 0.5 - 0.5 * Math.cos(2 * Math.PI * t / dur);       // 0 -> 1 -> 0 over dur
+  const parts = beam ? { core: beam.querySelector(".b-core"), flare: beam.querySelector(".b-flare"), rays: beam.querySelector(".b-rays") } : {};
+  function ambient(now) {
+    if (!beam || !beam.classList.contains("baked")) return;
+    if (still()) {
+      if (beam.style.opacity) { beam.style.opacity = ""; for (const el of Object.values(parts)) if (el) { el.style.opacity = ""; el.style.transform = ""; } }
+      return;
+    }
+    const t = now / 1000;
+    drawFans(now);
+    beam.style.opacity = (0.85 + 0.15 * wave(t, 9)).toFixed(3);
+    const c = wave(t, 6), f = wave(t, 7);
+    if (parts.core) { parts.core.style.opacity = (0.8 + 0.2 * c).toFixed(3); parts.core.style.transform = `scale(${(1 + 0.06 * c).toFixed(4)})`; }
+    if (parts.flare) { parts.flare.style.opacity = (0.55 + 0.4 * f).toFixed(3); parts.flare.style.transform = `scaleX(${(0.92 + 0.12 * f).toFixed(4)})`; }
+    if (parts.rays) parts.rays.style.opacity = (0.8 + 0.2 * swing(t, 7)).toFixed(3);
   }
 
   let t = 0;

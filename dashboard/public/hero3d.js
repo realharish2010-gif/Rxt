@@ -134,10 +134,12 @@ function start() {
 
   // ---------------------------------------------------------------- framing: fit the gap above the headline
   const SUBJECT_W = 5.0, SUBJECT_H = 3.35;   // world units the scene needs on screen (capsule + coin orbit)
-  let W = 0, H = 0;
+  let W = 0, H = 0, quality = 1;
   function frame() {
     W = window.innerWidth; H = box.clientHeight || window.innerHeight;
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    // 1.5x looks the same as 2x for this soft, glossy scene and is ~45% fewer pixels to draw;
+    // a computer that still can't keep up drops lower (see tick)
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.5) * quality;
     renderer.setPixelRatio(dpr);
     renderer.setSize(W, H, false);
 
@@ -242,8 +244,13 @@ function start() {
     renderer.render(scene, camera);
     if (!shown) { shown = true; box.classList.add("is-live"); }
   }
+  let seen = 0, slow = 0;
   function tick() {
-    const dt = Math.min(0.05, clock.getDelta());
+    const raw = clock.getDelta();
+    // every ~2 s: if more than a third of frames ran late, draw at a lower resolution
+    seen++; if (raw > 1 / 40) slow++;
+    if (seen >= 120) { if (slow > 40 && quality > 0.6) { quality = quality > 0.8 ? 0.7 : 0.5; frame(); } seen = slow = 0; }
+    const dt = Math.min(0.05, raw);
     t += dt;
     pose(t, dt, false);
     render();
