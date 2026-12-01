@@ -225,7 +225,8 @@ def dashboard_token_problem(now=None):
 
 
 def missed_slots():
-    """Today's slots (India time) whose window has closed without a post, when posting is automatic."""
+    """Today's slots (India time, the ones the day's plan runs) whose window has closed without a
+    post, when posting is automatic."""
     sys.path.insert(0, str(ROOT))
     import slots
     if os.environ.get("AUTO_PUBLISH", "").strip().lower() != "true":
@@ -237,7 +238,8 @@ def missed_slots():
     if len(posted) >= slots.settings()["max_per_day"]:
         return []  # the day's cap was reached (e.g. extra posts), so skipped slots are expected
     done = {slots.where(p)[1] for p in posted}
-    return [name for name in slots.slot_names()
+    # only the slots today's plan runs (Schedule page): a slot switched off is not missed
+    return [name for name in slots.day_slots(day)
             if name not in done and slots.at(day, slots.settings()["slots"][name]["window"][1]) <= now]
 
 

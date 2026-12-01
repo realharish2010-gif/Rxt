@@ -316,7 +316,8 @@ def generate():
         trend_info["share"] = trends.settings()["share"]
         trend_info["general_share"] = trends.general_settings()["share"]
     chosen, why = learning.plan(history, available_templates(), lambda: pick_template(history), trend_info,
-                                slot=slot or None, today=slots.types_today(history, local))
+                                slot=slot or None, today=slots.types_today(history, local),
+                                want=slots.slot_choice(slot, local).get("type") if slot else None)
     forced_tpl = os.environ.get("TEMPLATE", "").strip()
     if forced_tpl:
         chosen["template"] = pick_template(history)  # validates and returns the forced one
@@ -442,7 +443,10 @@ def make_reel(history, chosen, why, slot, post_time, local):
     if fmt != "reel":
         return False
     chosen, why = dict(chosen), {**why, "format": reason}
+    picked = slots.slot_choice(slot, local).get("type", "auto") if slot else "auto"
     remake = reels.pick_remake(history, posts)
+    if remake and picked != "auto" and (remake.get("angle") or "educational") != picked:
+        remake = None  # the day's plan picked this slot's content type; a remake of another type won't do
     if remake and remake.get("promo_angle"):
         # a promotional remake counts towards the daily promotional cap like any other promo post
         promos_today = slots.types_today(history, local).count("promotional")
@@ -455,7 +459,7 @@ def make_reel(history, chosen, why, slot, post_time, local):
                       **{d: remake[d] for d in learning.DIMENSIONS if remake.get(d)})
         why["remake"] = f"remaking a carousel that scored {remake['rel']:.2f}x typical: {remake.get('topic')}"
         print("Remake:", why["remake"])
-    if reels.settings().get("topics") == "own":
+    if reels.settings().get("topics") == "own" and picked == "auto":
         # Reels pick their own fun, relatable money topic: no news or promotional Reels (those
         # stay carousels); a pop-culture trend can still be the hook
         if remake and (remake.get("promo_angle") or remake.get("angle") == "trend-tied"):
