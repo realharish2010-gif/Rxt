@@ -406,5 +406,22 @@
     "media_id": "18109037426366104",
     "forced": false,
     "at": "2026-12-01T02:51:57+00:00"
+  },
+  {
+    "day": "2026-12-01",
+    "folder": "2026-12-01_083852",
+    "topic": "In this town\u2026 everybody goes out spending. Except me. \ud83c\udfc0\ud83d\udcb0",
+    "template": "own upload",
+    "hook": "In this town\u2026 everybody goes out spending. Except me. \ud83c\udfc0\ud83d\udcb0",
+    "angle": "general trends",
+    "slot": "midday",
+    "post_time": "14:00",
+    "local_day": "2026-12-01",
+    "format": "reel",
+    "reel_style": "ready-made",
+    "source": "upload",
+    "media_id": "18104486039537083",
+    "forced": false,
+    "at": "2026-12-01T09:46:40+00:00"
   }
 ]
