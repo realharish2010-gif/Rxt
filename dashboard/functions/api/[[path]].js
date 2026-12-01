@@ -121,11 +121,12 @@ const routes = {
 
   // Everything the home page needs in one call.
   "GET /api/overview": async ({ env }) => {
-    const [config, published, latest, autoPublish, cal, pub, weekly, health, alertList, queue, slotPlan] = await Promise.all([
+    const [config, published, latest, autoPublish, reelModel, cal, pub, weekly, health, alertList, queue, slotPlan] = await Promise.all([
       file(env, "config.json", { json: true, fallback: {} }),
       file(env, "posts/published.json", { json: true, fallback: [] }),
       file(env, "posts/latest.json", { json: true, fallback: null }),
       variable(env, "AUTO_PUBLISH"),
+      variable(env, "REEL_MODEL").catch(() => null),
       runs(env, "calendar", 20),
       runs(env, "publish", 8),
       runs(env, "weekly", 4),
@@ -140,6 +141,7 @@ const routes = {
       alerts: alertList ? alertList.open.map(({ number, title, url, updated_at }) => ({ number, title, url, updated_at })) : null,
       schedule: config.schedule || {}, reels: config.reels || {}, brand: config.brand, handle: config.handle,
       published, latest: latest && slimLatest(latest), autoPublish: autoPublish === "true", autoPublishRaw: autoPublish,
+      reelModel: reelModel === "sonnet" ? "sonnet" : "opus",
       runs: [...cal, ...pub, ...weekly, ...health].sort((a, b) => b.created_at.localeCompare(a.created_at)),
       liveEnabled: liveEnabled(env), repo: repo(env), branch: branch(env),
     });
@@ -495,6 +497,16 @@ const routes = {
     await setVariable(env, "AUTO_PUBLISH", enabled ? "true" : "false");
     await record(env, session, enabled ? "switched to auto-publish" : "switched to manual approval");
     return json({ ok: true, autoPublish: enabled });
+  },
+
+  // which Claude model makes the Reels first (the other one is the retry), repo variable REEL_MODEL
+  "POST /api/reelmodel": async ({ env, request, session }) => {
+    if (!can.admin(session)) throw new HttpError(403, "only admins can change the Reel model");
+    const { model } = await body(request);
+    if (!["opus", "sonnet"].includes(model)) throw new HttpError(400, "model must be opus or sonnet");
+    await setVariable(env, "REEL_MODEL", model);
+    await record(env, session, `set Reels to ${model} first`);
+    return json({ ok: true, reelModel: model });
   },
 };
 
