@@ -700,7 +700,14 @@ def build(history, chosen, ask, outdir, remake=None):
             try:
                 ok, problems, notes = compliance(script, chosen, ask)
             except Exception as e:
-                ok, problems, notes = False, [f"the compliance check could not run: {e}"], []
+                # Harish (2026-12-01): Gemini being down or out of quota says nothing about the
+                # Reel, so it still goes out. Promotional Reels stay blocked: their claims about
+                # RXT must be checked.
+                if chosen.get("promo_angle"):
+                    ok, problems, notes = False, [f"the compliance check could not run: {e}"], []
+                else:
+                    print(f"::warning::The rules check could not run ({str(e)[:300]}); posting the Reel anyway")
+                    ok, problems, notes = True, [], []
             if not ok:
                 print("Compliance check blocked the Reel:", problems)
                 feedback = ("\n\nYOUR LAST VERSION WAS BLOCKED by the compliance check. Fix all of these and "
