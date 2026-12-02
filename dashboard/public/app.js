@@ -522,7 +522,9 @@
         if (format === "auto" && picked.format === "reel") out.notes.push(`The slot plan gives the ${out.slot} slot a Reel. If Claude can't make one (weekly budget, login), it posts a carousel.`);
         if (format === "reel" && picked.format !== "reel" && reelsToday >= (reelCfg.per_day || 1)) out.warnings.push(`A Reel already went out today (the plan is ${reelCfg.per_day || 1} a day).`);
       } else out.notes.push("Carousels usually take about 5 minutes to make and publish.");
-      if (!usesOurs) out.notes.push(picked.type !== "auto" ? `The slot plan makes this a${picked.type === "educational" ? "n" : ""} ${TYPE_LABEL[picked.type].toLowerCase()} post (educational if no safe trend is around); the bot picks the topic.` : "The bot picks the topic and the content type (educational, news, general trends or promotional) from what has been working, and keeps promotional posts to one a day.");
+      const makesReel = format === "reel" || (format === "auto" && autoReel);
+      if (!usesOurs && makesReel) out.notes.push("Reels always come from the idea bank (or a sequel of a winning Reel), whatever the slot's content type. If Claude can't make one, the carousel follows the slot plan.");
+      else if (!usesOurs) out.notes.push(picked.type !== "auto" ? `The slot plan makes this a${picked.type === "educational" ? "n" : ""} ${TYPE_LABEL[picked.type].toLowerCase()} post (educational if no safe trend is around); the bot picks the topic.` : "The bot picks the topic and the content type (educational, news, general trends or promotional) from what has been working, and keeps promotional posts to one a day.");
       if (force) out.warnings.push(`"Post anyway" skips the bot's own daily limits (${maxDay} a day, ${gapMin} min apart, one post per slot). Instagram's own cap of about 100 API posts a day still applies.`);
       if (!overview.autoPublish) out.publishes = false;
       if (!overview.autoPublish) out.notes.push("Manual approval is on, so the post will wait on the Overview page for someone to preview it and press Publish.");
