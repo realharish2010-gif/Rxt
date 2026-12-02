@@ -38,7 +38,9 @@ effects placed on your `events`.
   motion from frame 1. A surprising number, a relatable POV, a question they want answered, a
   "wait for it". Hook text: max 7 words.
 - **Pacing curve: fast open, then a touch calmer** (Harish, 2026-12-01: "too fast paced"). The
-  first ~3 s stay rapid-fire (the hook stack below). After that, ease to a medium pace, only a
+  first ~3.4 s stay rapid-fire but just a tad less frantic than before (Harish, 2026-12-02: "a tad
+  slower, keep the same blasty, hyped intro"): same number of hits and effects, spaced ~12% wider.
+  After that, ease to a medium pace, only a
   little slower, never slow: a new beat (cut, reveal, counter jump, reaction) every 2 to 3 s, and
   every caption line stays readable on screen for at least 2 s (about 1 s plus 0.3 s per word)
   before the next replaces it. The big reveal and the end card each hold about 2.5 to 3 s. Between
@@ -74,13 +76,13 @@ numbers. They were **little stories with a character**. Copy the *approach*, nev
   a sunburst, a night town with lit windows and a moon, a dusk sky that turns to sunrise at the
   payoff. Change the sky when the story turns (`world.sky(..., {from, mix})`).
 - **The opening is the whole game. Make it loud, flashy and hyped.** Most viewers decide in the
-  first second, so the first 1.5 s must hit at least **4 effects**, with a new hit every ~0.4 s
+  first second, so the first 1.7 s must hit at least **4 effects**, with a new hit every ~0.45 s
   (use `world.HookFX` for flash + shake + camera punch + coins bursting past the lens + rays on
   every hit, and stack your own on top: a number slam, characters landing with shockwaves, a
   VHS rewind, a countdown, confetti). Text on screen at 0.0 s. Never open on a calm frame.
   "Hype" here means the visuals and energy; the words still follow the Rules (no fake urgency,
   no get-rich claims).
-- **Hook stack in the first 1.5 s** (several effects at once, from frame 1): a cold open on the
+- **Hook stack in the first 1.7 s** (several effects at once, from frame 1): a cold open on the
   ending ("I'm the RICHEST guy in this town." with the hero on a huge tower), a big number slamming
   in with ghosts + screen shake + coins raining, a sunburst behind, a "WHO WINS?" question.
   Then hit the second beat hard: a VHS rewind "◀◀ 10 YEARS AGO", a 3-2-1-GO countdown, a whip cut.
@@ -316,13 +318,13 @@ Reel every 0.5 s), both time-stamped. Look at them next to the reference sheets 
 critic. Write `<folder>/critique.md` with a score out of 10 and one line of evidence for each:
 
 1. **Hook (must be 9+)**: is something big happening at 0.0 s and 0.2 s? Count the effects in
-   hook.jpg's first 1.5 s (slam, coins past the lens, flash, punch-in, landing, rays, countdown,
+   hook.jpg's first 1.7 s (slam, coins past the lens, flash, punch-in, landing, rays, countdown,
    rewind); fewer than 4 is a fail. Is it at least as loud as the references' hooks?
 2. **Personality**: does the character's face change at least every 3 s and match the story? Is
    there a rival, crowd or costume? Is there a joke or a turn?
 3. **Motion and pacing**: in film.jpg, do any two neighbouring frames (0.5 s apart) look the same?
    Any gap over 3 s with no new thing (cut, reveal, counter jump, reaction)? Those are dead spots.
-   But also check the other way: after the first 3 s, is any caption on screen for less than 2 s,
+   But also check the other way: after the first ~3.4 s, is any caption on screen for less than 2 s,
    or do beats come faster than every 2 s? That is too fast to read; slow it down a touch.
 4. **Readability**: every text line big, short, high contrast, inside the safe zone, never over a
    face, never cut off.
