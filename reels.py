@@ -1,8 +1,9 @@
 """Reels: when a Reel is posted, what it's about, its checks, and publishing it.
 
 How a Reel is made (in the calendar's Reel slot, see config.json "reels"):
-  1. topic: half the time a proven carousel is remade as a Reel (its 3-day score beat a typical
-     post), otherwise the learning loop plans a fresh one exactly like a carousel
+  1. idea (Harish, 2026-12-02): about once a week a sequel of a Reel that clearly beat the others on
+     views; otherwise the next idea from the idea bank in reel3d/DIRECTOR.md (the big-number A list
+     about 3 Reels in 4, the B list the rest). News, checklist and promotional topics stay carousels.
   2. Claude directs and renders a brand-new 3D Reel (reels3d.py, reel3d/DIRECTOR.md)
   3. the same compliance reviews as carousels, plus an editor pass on the script
   4. posted with the Instagram Reels API (resumable upload, so the MP4 never goes in git) and
@@ -48,7 +49,13 @@ DEFAULTS = {
     # machines share the frames (1 = only the calendar run's own), each running this many browsers
     "render_machines": 5,
     "render_browsers": 2,
-    "topics": "shared",  # "own": Reels skip news/promotional types and pick their own topics
+    # where Reel ideas come from (Harish, 2026-12-02): "bank" = the idea bank + sequels of winners
+    # (pick_idea); "own" = the day's plan minus news/promo; "shared" = the day's plan as it is
+    "topics": "bank",
+    "idea_b_share": 0.25,  # share of bank Reels that take a B-list (smaller, everyday) idea
+    "sequel_every_days": 7,  # at most one sequel in this many days
+    "sequel_min_x": 3.0,  # a winner has at least this many times the typical Reel's views
+    "sequel_min_views": 500,  # ...and at least this many views
     "lead_minutes": 90,  # Reel slot runs start this early so the Reel is ready at the planned time
 }
 
@@ -99,6 +106,78 @@ def choose_format(slot, history, day, posts):
         other = "carousel" if best[0] == "reel" else "reel"
         return other, f"testing (best in the {slot} slot is {best[0]})"
     return "reel", f"the {slot} slot is a Reel slot"
+
+
+# ---------------------------------------------------------------- what a Reel is about
+
+DIRECTOR = ROOT / "reel3d" / "DIRECTOR.md"
+
+
+def idea_bank(text=None):
+    """{"A": [(number, idea)], "B": [...]} from the idea bank in reel3d/DIRECTOR.md."""
+    import re
+    text = DIRECTOR.read_text() if text is None else text
+    bank, part = {"A": [], "B": []}, None
+    for line in text.splitlines():
+        if line.startswith("#"):
+            part = "A" if line.startswith("#### A list") else "B" if line.startswith("#### B list") else None
+            continue
+        m = re.match(r"^(\d+)\. (.+)", line)
+        if part and m:
+            bank[part].append((int(m.group(1)), m.group(2).strip()))
+    return bank
+
+
+def pick_idea(history, rng=random):
+    """(number, idea, list) of the next idea-bank Reel: a list by idea_b_share, then a random idea
+    from that list not used since the list last went all the way round."""
+    bank, s = idea_bank(), settings()
+    part = "B" if rng.random() < s["idea_b_share"] else "A"
+    if not bank[part]:
+        part = "A" if part == "B" else "B"
+    ideas = bank[part]
+    numbers = {n for n, _ in ideas}
+    used = []  # this list's ideas, newest first, back to the last full round
+    for h in reversed(history):
+        n = h.get("reel_idea")
+        if n in numbers and n not in used:
+            used.append(n)
+            if len(used) == len(ideas):
+                used.pop()  # every idea used: the oldest is free again
+                break
+    fresh = [(n, i) for n, i in ideas if n not in used] or ideas
+    n, idea = rng.choice(fresh)
+    return n, idea, part
+
+
+def reel_views():
+    import learning
+    return learning.load_views()
+
+
+def pick_sequel(history, views=None, now=None):
+    """A Reel that clearly beat the others on views and has no sequel yet, at most once every
+    sequel_every_days. Our own uploads count too. Returns its views record or None."""
+    import datetime as dt
+    s = settings()
+    now = now or dt.datetime.now(dt.timezone.utc)
+    since = (now - dt.timedelta(days=s["sequel_every_days"])).date().isoformat()
+    if any(h.get("sequel_of") and (h.get("day") or "") >= since for h in history):
+        return None
+    views = reel_views() if views is None else views
+    recs = sorted(views.values(), key=lambda r: r["posted_at"])[-20:]
+    best = [(r, r.get("views_7d") or r.get("views_1d") or 0) for r in recs]
+    counts = sorted(v for _, v in best if v)
+    if len(counts) < 4:
+        return None
+    typical = counts[len(counts) // 2]
+    done = {h.get("sequel_of") for h in history if h.get("sequel_of")}
+    wins = [(r, v) for r, v in best if r["media_id"] not in done and v >= s["sequel_min_views"]
+            and v >= s["sequel_min_x"] * max(typical, 1)]
+    if not wins:
+        return None
+    r, v = max(wins, key=lambda x: x[1])
+    return {**r, "views": v, "typical": typical}
 
 
 def pick_remake(history, posts):
@@ -228,7 +307,8 @@ def publish(post, graph, token, uid):
 
 
 def caption(data, info):
-    text = data["caption"].strip()
+    import reels3d
+    text = reels3d.trim_hashtags(data["caption"].strip())
     srcs = sorted({b["source"] for b in info.get("broll", [])})
     if srcs:
         text += "\n\nStock footage: " + " and ".join(srcs)
