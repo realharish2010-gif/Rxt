@@ -44,8 +44,8 @@ export default async function (kit) {
   const bub = h.bubble(), tag = h.tag(), zz = h.zzz(), stamp = h.tag();
   const disc = h.disclaimer(`Illustration: ₹${DAILY} a day, plain saving, no returns added.`, {top: 500});
   const caps = h.captions([
-    [S.race[0] + .1, 6.5, `Aarav saves ₹${DAILY} a day…`, {hl: [`₹${DAILY}`]}],
-    [6.5, 9, 'Rohan? "Treat yourself."', {red: ['"Treat']}],
+    [S.race[0] + .1, 7.0, `Aarav saves ₹${DAILY} a day…`, {hl: [`₹${DAILY}`]}],
+    [7.0, 9, 'Rohan? "Treat yourself."', {red: ['"Treat']}],
     [9.05, 10.8, 'Every weekend: new plans.', {red: ['plans.']}],
     [10.8, 12.5, 'Aarav? Still stacking.', {hl: ['stacking.']}],
     [12.9, 15.5, `${fmt(TOTAL, "₹")} apart.`, {hl: [fmt(TOTAL, '₹')]}],
@@ -63,7 +63,7 @@ export default async function (kit) {
     {t: 2.5, kind: 'whoosh'}, {t: 2.65, kind: 'pop'}, {t: 2.85, kind: 'pop'},
     {t: 2.6, kind: 'tick'}, {t: 3.15, kind: 'tick'}, {t: 3.7, kind: 'tick'}, {t: 4.25, kind: 'impact'},
     ...[4.6, 5.2, 5.8, 6.4, 7.0, 7.6, 8.2].map(t => ({t, kind: 'clink', gain: .6})),
-    {t: 6.6, kind: 'cash'}, {t: 7.2, kind: 'pop'}, {t: 7.8, kind: 'pop'},
+    {t: 7.1, kind: 'cash'}, {t: 7.4, kind: 'pop'}, {t: 7.8, kind: 'pop'},
     {t: 8.9, kind: 'whoosh'}, {t: 9.05, kind: 'scratch', gain: .6}, {t: 11.3, kind: 'buzz'}, {t: 11.7, kind: 'sad', gain: .7},
     {t: 12.0, kind: 'riser', len: .5}, {t: 12.4, kind: 'whoosh'}, {t: 13.3, kind: 'reveal'}, {t: 13.35, kind: 'boom', gain: .6},
     {t: 13.9, kind: 'pop'}, {t: 15.4, kind: 'whoosh'}, {t: 15.7, kind: 'ding'}, {t: 16.6, kind: 'whoosh', gain: .5}, {t: 17.2, kind: 'pop'},
@@ -100,7 +100,7 @@ export default async function (kit) {
     let am = 'happy', rm = 'happy', alook = [0, 0], rlook = [0, 0], apose = {}, rpose = {}, shadesP = 0;
     if (in_(t, S.hook)) { am = 'grin'; rm = 'happy'; alook = [1, 0]; rlook = [-1, 0]; }
     else if (in_(t, S.vs)) { am = 'determined'; rm = 'grin'; alook = [1, 0]; rlook = [-1, 0]; apose = {lean: -.1}; rpose = {wave: t < 3.6 ? 1 : 0}; }
-    else if (in_(t, S.race)) { am = t < 6.5 ? 'determined' : 'happy'; rm = t < 6.5 ? 'happy' : 'grin'; alook = [0, -1]; rlook = t > 6.5 ? [1, 0] : [0, 0]; apose = {hold: 1}; rpose = {cheer: t > 6.6 ? .6 : 0}; }
+    else if (in_(t, S.race)) { am = t < 7.0 ? 'determined' : 'happy'; rm = t < 7.0 ? 'happy' : 'grin'; alook = [0, -1]; rlook = t > 7.0 ? [1, 0] : [0, 0]; apose = {hold: 1}; rpose = {cheer: t > 7.1 ? .6 : 0}; }
     else if (night) { am = 'determined'; rm = t < 11.3 ? 'grin' : 'worried'; alook = [1, 0]; rlook = t < 11.3 ? [0, 0] : [0, 1]; rpose = {cheer: t < 11.3 ? 1 : 0}; }
     else if (in_(t, S.reveal)) { am = t < 13.8 ? 'grin' : 'smug'; rm = 'shocked'; alook = [1, 1]; rlook = [-1, -1]; apose = {cheer: t < 13.8 ? 1 : 0}; shadesP = cl(t, 13.6, 14.0); }
     else { am = t < 17.2 ? 'smug' : 'wink'; rm = 'worried'; alook = t < 16.8 ? [0, 0] : [1, 1]; rlook = [-1, -1]; shadesP = 1; apose = {wave: t > 17.6 ? 1 : 0}; rpose = {wave: t > 16.8 ? 1 : 0}; }
