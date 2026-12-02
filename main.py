@@ -450,7 +450,11 @@ def make_reel(history, chosen, why, slot, post_time, local):
         # Harish (2026-12-02): Reels come from the idea bank (big-number ideas first) or are a sequel
         # of a Reel that clearly won on views. News, checklists and promos stay carousels; only a
         # slot set by hand to promotional or trend-tied on the Slots page still gets one as a Reel.
-        sequel = reels.pick_sequel(history)
+        try:
+            sequel = reels.pick_sequel(history)
+        except Exception as e:  # bad view data must not cost the slot its Reel
+            print(f"::warning::Could not check for a sequel ({e})")
+            sequel = None
         chosen.update(trend=None, promo_angle=None, angle="educational", content_type="worked example with numbers",
                       reel_idea=None, sequel=None)
         if sequel:

@@ -74,7 +74,11 @@ def now():
 
 
 def load_views():
-    return json.loads(VIEWS.read_text()) if VIEWS.exists() else {}
+    try:
+        return json.loads(VIEWS.read_text()) if VIEWS.exists() else {}
+    except (OSError, ValueError) as e:
+        print(f"::warning::{VIEWS.name} unreadable ({e}); starting it again")
+        return {}
 
 
 def load_store():
@@ -218,7 +222,12 @@ def sync(classify=None):
             })
             store[m["id"]] = rec
             print(f"Measured {m['id']} ({rec.get('topic', 'untitled')}): {metrics}")
-        track_views(media, log)
+        try:
+            track_views(media, log)
+        except GraphError:
+            raise
+        except Exception as e:  # view tracking must never cost this run its carousel measurements
+            print(f"::warning::Reel view tracking failed: {e}")
     except GraphError as e:
         if any(x in str(e.err).lower() for x in ("api access blocked", "action is blocked", "5258005", "2207051")):
             status = ("Instagram is temporarily blocking this account's API activity (not a permissions "
