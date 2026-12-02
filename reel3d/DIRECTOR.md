@@ -156,7 +156,7 @@ together (study it, then make something different). `reel3d/toons.js` adds a 2D 
 - **Two friends compared**: same salary or same start, different choices, side by side.
 - **Guess the number**: freeze on "comment your guess", then reveal.
 
-### Idea bank (74 ideas, numbered; the brief names the one to build)
+### Idea bank (86 ideas, numbered; the brief names the one to build)
 
 The brief tells you which idea to build this time (or that it is a sequel of a winning Reel). Build
 that idea; the pipeline rotates through the bank so nothing repeats too soon. These are concepts, not
@@ -203,6 +203,18 @@ These are the shape of our two best Reels so far: one simple comparison, one gia
 70. The friend who always says "YOLO": counters at 25, 30 and 35; ends with "YOLO, but with a plan".
 73. The ₹2,000 note trick: one note invested every month at an assumed rate; a 10-year stack grows like a tower.
 74. Comment your number: the minimum you'd save every month; the end card shows what each choice becomes.
+75. Guess the salary: three friends show their savings at 40; guess who earned the most, and the twist is the lowest earner is richest.
+76. ₹1 crore speedrun: three characters race to ₹1 crore saving ₹5k, ₹10k or ₹20k a month (assumed rate); guess the years for each, then reveal.
+77. Your first salary, forever: save just one month's salary every year until 50; the stack grows to a giant number.
+78. The cost of "I'll start next year": a counter drops each time the character says it; the final gap is lakhs.
+79. Same ₹50 lakh, two lives: a big wedding plus car loans vs a calm future; 20 years later, "who's smiling?"
+80. Chai math: ₹20 a day for 40 years, plain saving vs an assumed rate; "comment the total before it shows".
+81. Twins born on the same day: one starts saving at 21, one at 31, both stop at 60; guess the gap.
+82. Your food-app habit, really: one weekly order over 10 years, then the reveal.
+83. Mom's ₹500 vs my ₹5,000: mom saved ₹500 a month from 1995 at an assumed rate, I start ₹5,000 today; who's ahead by 2045?
+84. Stop scrolling, guess this number: the screen freezes on a giant blurred ₹ figure that unblurs at the end.
+85. Raise day: one friend spends the whole raise, one saves half; the 10-year gap is bigger than the raise itself.
+86. The ₹10 a day challenge: "tag the friend who can't even do this"; a tiny daily amount grows to a big 30-year number.
 
 #### B list: smaller everyday ideas (used about 1 Reel in 4, for variety)
 
