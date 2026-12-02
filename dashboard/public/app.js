@@ -460,7 +460,7 @@
   function planText(v, reels, name) {
     if (!v) return "Off";
     const fmt = v.format === "auto" ? ((reels?.slots || []).includes(name) && reels?.enabled !== false ? "Bot decides (usually a Reel)" : "Bot decides (usually a carousel)") : FORMAT_LABEL[v.format];
-    return v.type === "auto" ? fmt : `${fmt} · ${TYPE_LABEL[v.type]}`;
+    return v.type === "auto" || v.format === "reel" ? fmt : `${fmt} · ${TYPE_LABEL[v.type]}`;  // Reels: idea bank
   }
 
   const activeRun = (runs, wf) => (runs || []).find((r) => (!wf || r.workflow === wf) && r.status !== "completed");
@@ -1361,7 +1361,8 @@
         </div>
         <div class="slot-edit-body">
           <div class="choices">${["auto", "reel", "carousel"].map((f) => `<label class="choice"><input type="radio" name="fmt-${esc(name)}" value="${f}" ${(v ? v.format : "auto") === f ? "checked" : ""} ${dis}><span>${esc(FORMAT_LABEL[f])}<small>${f === "auto" ? ((d.reels.slots || []).includes(name) ? "usually a Reel" : "usually a carousel") : f === "reel" ? "made by Claude" : "7 slides"}</small></span></label>`).join("")}</div>
-          <label class="field"><span class="small muted">Content type</span><select name="type-${esc(name)}" ${dis}>${typeOpts(v ? v.type : "auto")}</select></label>
+          <label class="field"><span class="small muted">Content type</span><select name="type-${esc(name)}" ${dis || (v && v.format === "reel" ? "disabled" : "")}>${typeOpts(v && v.format !== "reel" ? v.type : "auto")}</select>
+            <small class="muted reel-type-note" ${v && v.format === "reel" ? "" : "hidden"}>Reels always come from the idea bank</small></label>
         </div>
       </fieldset>`;
     };
@@ -1403,7 +1404,8 @@
       const plan = {};
       for (const n of names) {
         if (!form[`on-${n}`].checked) continue;
-        plan[n] = { format: form[`fmt-${n}`].value, type: form[`type-${n}`].value };
+        const fmt = form[`fmt-${n}`].value;  // Reels ignore the content type: they come from the idea bank
+        plan[n] = { format: fmt, type: fmt === "reel" ? "auto" : form[`type-${n}`].value };
       }
       const pick = form.start.value;
       const start = pick === "today" ? day0 : pick === "tomorrow" ? addDays(day0, 1) : pick === "date" ? ($("#slots-date").value || "") : "";
@@ -1415,6 +1417,13 @@
       const n = Object.keys(plan).length;
       $("#slots-count").textContent = `${n} slot${n === 1 ? "" : "s"} a day`;
       form.querySelectorAll(".slot-edit").forEach((el) => el.classList.toggle("is-off", !plan[el.dataset.slot]));
+      if (edit) names.forEach((x) => {  // a Reel slot's content type is locked to "Bot decides"
+        const sel = form[`type-${x}`], reel = form[`fmt-${x}`].value === "reel";
+        if (reel) sel.value = "auto";
+        sel.disabled = reel;
+        const note = sel.parentElement.querySelector(".reel-type-note");
+        if (note) note.hidden = !reel;
+      });
       const notes = [], warns = [];
       const reels = Object.values(plan).filter((v) => v.format === "reel").length;
       const promos = Object.values(plan).filter((v) => v.type === "promotional").length;
