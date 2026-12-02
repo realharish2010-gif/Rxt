@@ -324,7 +324,7 @@ critic. Write `<folder>/critique.md` with a score out of 10 and one line of evid
    there a rival, crowd or costume? Is there a joke or a turn?
 3. **Motion and pacing**: in film.jpg, do any two neighbouring frames (0.5 s apart) look the same?
    Any gap over 3 s with no new thing (cut, reveal, counter jump, reaction)? Those are dead spots.
-   But also check the other way: after the first 3 s, is any caption on screen for less than 2 s,
+   But also check the other way: after the first ~3.4 s, is any caption on screen for less than 2 s,
    or do beats come faster than every 2 s? That is too fast to read; slow it down a touch.
 4. **Readability**: every text line big, short, high contrast, inside the safe zone, never over a
    face, never cut off.
