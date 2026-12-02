@@ -330,18 +330,19 @@ export function land(lt, {height = 8, fall = .35} = {}) {
  *  add ...fx.events() to your events. Hits can be anywhere (use it again for the payoff).
  *  Harish (2026-12-02): the intro was "too flashy and fast to understand", so hits are softer by
  *  default (a light flash, a small shake, a gentle punch-in, fewer coins past the lens) and spaced
- *  ~0.9 s apart so the hook text stays readable. Raise flash/shake only for the big payoff. */
+ *  ~0.9 s apart so the hook text stays readable. Only the first hit flashes (flashAll: true flashes
+ *  every hit, e.g. for the payoff). Raise flash/shake only for the big payoff. */
 export class HookFX {
-  constructor({hits = [0, .9, 1.8], burst = true, rays = true, punch = 4, flash = .25, shake = .4, coins = 22} = {}) {
-    this.hits = hits; this.punch = punch; this.fl = flash; this.sh = shake;
+  constructor({hits = [0, .9, 1.8], burst = true, rays = true, punch = 4, flash = .25, shake = .4, coins = 22, flashAll = false} = {}) {
+    this.hits = hits; this.punch = punch; this.fl = flash; this.sh = shake; this.flashAll = flashAll;
     if (burst) { this.fly = new FlyBy({n: coins}); scene.add(this.fly.g); }
     if (rays) { this.rays = new Rays({color: '#fff6c8'}); scene.add(this.rays.g); }
   }
   at(t, {from = [0, 3, -10], raysAt = [0, 3, -9], raysUntil = 2.2} = {}) {
     if (this.fly) this.fly.at(t, this.hits[0] - .25, {from});
     let p = 0;
-    for (const h of this.hits) { const d = t - h; if (d >= 0 && d < .6) {
-      K.flash(this.fl * Math.max(0, 1 - d / .12)); K.shake(this.sh * Math.max(0, 1 - d / .3)); p = Math.max(p, Math.exp(-d * 7)); } }
+    for (const [i, h] of this.hits.entries()) { const d = t - h; if (d >= 0 && d < .6) {
+      if (i === 0 || this.flashAll) K.flash(this.fl * Math.max(0, 1 - d / .12)); K.shake(this.sh * Math.max(0, 1 - d / .3)); p = Math.max(p, Math.exp(-d * 7)); } }
     cam.fov -= p * this.punch; cam.updateProjectionMatrix();
     if (this.rays) { this.rays.g.position.set(...raysAt); this.rays.g.lookAt(cam.position); this.rays.at(t * 3, t < raysUntil ? .14 * (1 + p) : 0); }
     return p;

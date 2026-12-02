@@ -40,7 +40,7 @@ export default async function (kit) {
   const slam = h.slam({top: 330, size: 190});
   const who = h.slam({top: 250, size: 120, color: '#ffffff'});
   const duo = h.duo({top: 210});
-  const vs = h.vs(), cd = h.countdown({top: 640, step: .45});
+  const vs = h.vs(), cd = h.countdown({top: 640});
   const bub = h.bubble(), tag = h.tag(), zz = h.zzz(), stamp = h.tag();
   const disc = h.disclaimer(`Illustration: ₹${DAILY} a day, plain saving, no returns added.`, {top: 500});
   const caps = h.captions([
@@ -61,7 +61,7 @@ export default async function (kit) {
   const events = [
     ...hype.events(), {t: .15, kind: 'thunk'}, {t: .9, kind: 'thunk'}, {t: 1.8, kind: 'cash'}, {t: .4, kind: 'clink'}, {t: 1.3, kind: 'clink'},
     {t: 2.5, kind: 'whoosh'}, {t: 2.65, kind: 'pop'}, {t: 2.85, kind: 'pop'},
-    {t: 3.0, kind: 'tick'}, {t: 3.45, kind: 'tick'}, {t: 3.9, kind: 'tick'}, {t: 4.35, kind: 'impact'},
+    {t: 2.6, kind: 'tick'}, {t: 3.15, kind: 'tick'}, {t: 3.7, kind: 'tick'}, {t: 4.25, kind: 'impact'},
     ...[4.6, 5.2, 5.8, 6.4, 7.0, 7.6, 8.2].map(t => ({t, kind: 'clink', gain: .6})),
     {t: 6.6, kind: 'cash'}, {t: 7.2, kind: 'pop'}, {t: 7.8, kind: 'pop'},
     {t: 8.9, kind: 'whoosh'}, {t: 9.05, kind: 'scratch', gain: .6}, {t: 11.3, kind: 'buzz'}, {t: 11.7, kind: 'sad', gain: .7},
@@ -123,8 +123,8 @@ export default async function (kit) {
     slam.at(in_(t, S.hook) ? t + .2 : -1, `${fmt(TOTAL, '₹')}<small>Same salary. Only ONE has it.</small>`, {out: 2.6});
     if (t < .3) shake(.35 * (1 - t / .3));
     who.at(in_(t, S.vs) && t < 4.5 ? t - 2.6 : -1, 'WHO<br>WINS?', {out: 1.9});
-    const ci = cd.at(in_(t, S.vs) ? t - 3.0 : -1);
-    if (ci === 3) { flash(.25 * (1 - cl(t, 4.35, 4.55))); }
+    const ci = cd.at(in_(t, S.vs) ? t - 2.6 : -1);
+    if (ci === 3) { flash(.25 * (1 - cl(t, 4.25, 4.45))); }
     vs.at(in_(t, S.vs) ? t - 2.8 : -1, new THREE.Vector3(0, 1.8, 0));
     const showDuo = t >= S.race[0] && t < S.end[0];
     const done = day >= DAYS;
