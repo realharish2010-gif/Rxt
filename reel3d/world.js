@@ -326,19 +326,22 @@ export function land(lt, {height = 8, fall = .35} = {}) {
 
 /** The opening hype kit: every "hit" (a slam, a landing, a reveal) gets a flash, a screen shake, a
  *  camera punch-in and a sound; coins burst past the lens from the first frame; rays spin behind.
- *  fx = new HookFX({hits: [0, .55, 1.05, 1.6]}); call fx.at(t) every frame AFTER you aim the camera;
- *  add ...fx.events() to your events. Hits can be anywhere (use it again for the payoff). */
+ *  fx = new HookFX({hits: [0, .9, 1.8]}); call fx.at(t) every frame AFTER you aim the camera;
+ *  add ...fx.events() to your events. Hits can be anywhere (use it again for the payoff).
+ *  Harish (2026-12-02): the intro was "too flashy and fast to understand", so hits are softer by
+ *  default (a light flash, a small shake, a gentle punch-in, fewer coins past the lens) and spaced
+ *  ~0.9 s apart so the hook text stays readable. Raise flash/shake only for the big payoff. */
 export class HookFX {
-  constructor({hits = [0, .55, 1.1], burst = true, rays = true, punch = 7} = {}) {
-    this.hits = hits; this.punch = punch;
-    if (burst) { this.fly = new FlyBy({n: 40}); scene.add(this.fly.g); }
+  constructor({hits = [0, .9, 1.8], burst = true, rays = true, punch = 4, flash = .25, shake = .4, coins = 22} = {}) {
+    this.hits = hits; this.punch = punch; this.fl = flash; this.sh = shake;
+    if (burst) { this.fly = new FlyBy({n: coins}); scene.add(this.fly.g); }
     if (rays) { this.rays = new Rays({color: '#fff6c8'}); scene.add(this.rays.g); }
   }
   at(t, {from = [0, 3, -10], raysAt = [0, 3, -9], raysUntil = 2.2} = {}) {
     if (this.fly) this.fly.at(t, this.hits[0] - .25, {from});
     let p = 0;
     for (const h of this.hits) { const d = t - h; if (d >= 0 && d < .6) {
-      K.flash(.55 * Math.max(0, 1 - d / .09)); K.shake(.85 * Math.max(0, 1 - d / .3)); p = Math.max(p, Math.exp(-d * 9)); } }
+      K.flash(this.fl * Math.max(0, 1 - d / .12)); K.shake(this.sh * Math.max(0, 1 - d / .3)); p = Math.max(p, Math.exp(-d * 7)); } }
     cam.fov -= p * this.punch; cam.updateProjectionMatrix();
     if (this.rays) { this.rays.g.position.set(...raysAt); this.rays.g.lookAt(cam.position); this.rays.at(t * 3, t < raysUntil ? .14 * (1 + p) : 0); }
     return p;
@@ -536,8 +539,8 @@ export function hud(theme = 'dark') {
       const b = el('div', 'slam', root); b.style.top = top + 'px'; b.style.fontSize = size + 'px'; b.style.color = color;
       return {el: b, at(lt, html, {out = 99} = {}) {
         b.style.display = lt < 0 || lt > out ? 'none' : ''; if (lt < 0 || lt > out) return;
-        const p = Math.min(1, lt / .16), sc = lt < .16 ? 3 - 2 * p * p : 1 + (1 - spring(lt - .16, {damping: 8, stiffness: 300})) * .15;
-        b.innerHTML = html + (lt < .3 ? `<div class="g" style="transform:scale(${1 + (.3 - lt) * 2})">${html}</div>` : '');
+        const p = Math.min(1, lt / .2), sc = lt < .2 ? 2 - p * p : 1 + (1 - spring(lt - .2, {damping: 10, stiffness: 260})) * .1;
+        b.innerHTML = html + (lt < .25 ? `<div class="g" style="transform:scale(${1 + (.25 - lt) * 1.6})">${html}</div>` : '');
         b.style.opacity = Math.min(1, lt * 10) * Math.min(1, (out - lt) * 6); b.style.transform = `scale(${sc})`;
       }};
     },
@@ -549,7 +552,7 @@ export function hud(theme = 'dark') {
         bars.forEach((b, i) => b.style.top = ((t * (900 + i * 400) + i * 600) % 1920) + 'px'); }};
     },
     /** 3, 2, 1, GO! countdown: c.at(lt) one number per `step` seconds; returns the index showing (0..3) or -1 */
-    countdown({step = .45, top = 560} = {}) {
+    countdown({step = .55, top = 560} = {}) {
       const b = el('div', 'cd', root); b.style.top = top + 'px';
       return {at(lt) { const i = Math.floor(lt / step); if (lt < 0 || i > 3) { b.style.display = 'none'; return -1; }
         b.style.display = ''; b.textContent = ['3', '2', '1', 'GO!'][i]; const p = (lt - i * step) / step;
