@@ -489,5 +489,23 @@
     "reel_format": "Step-by-step how-to + guess the number (two friends compared, live cash counter, open loop, loop ending)",
     "slot": "midday",
     "post_time": "13:00"
+  },
+  {
+    "day": "2026-12-02",
+    "topic": "Starting early vs saving more later (part 2 of Aarav vs Rohan)",
+    "template": "reel",
+    "content_type": "worked example with numbers",
+    "hook_style": "relatable everyday situation",
+    "topic_area": "money habits and mindset",
+    "angle": "educational",
+    "format": "reel",
+    "hook": "\u20b93,000 vs \u20b99,000 a month. Who wins?",
+    "local_day": "2026-12-02",
+    "sequel_of": "18401967325206558",
+    "reel_engine": "3d",
+    "reel_director": "claude",
+    "reel_format": "Two friends compared + guess who wins (live twin counters, open loop paid off at 70%, loop ending)",
+    "slot": "evening",
+    "post_time": "21:00"
   }
 ]

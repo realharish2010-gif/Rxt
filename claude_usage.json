@@ -62,5 +62,13 @@
   "turns": 121,
   "seconds": 1072,
   "error": null
+ },
+ {
+  "at": "2026-12-02T13:41:20+00:00",
+  "model": "opus",
+  "cost_usd": 4.079,
+  "turns": 85,
+  "seconds": 1296,
+  "error": null
  }
 ]

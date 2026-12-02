@@ -1,51 +1,41 @@
 {
   "day": "2026-12-02",
-  "folder": "2026-12-02_064016",
-  "topic": "Bank closed for a day (strike or holiday): a 3-step backup plan with a small cash buffer and a second way to pay",
+  "folder": "2026-12-02_131944",
+  "topic": "Starting early vs saving more later (part 2 of Aarav vs Rohan)",
   "template": "reel",
-  "content_type": "step-by-step how-to",
-  "hook_style": "number or list",
+  "content_type": "worked example with numbers",
+  "hook_style": "relatable everyday situation",
   "topic_area": "money habits and mindset",
-  "angle": "trend-tied",
+  "angle": "educational",
   "format": "reel",
-  "hook": "BANK CLOSED TOMORROW? 3 steps to stay ready.",
+  "hook": "₹3,000 vs ₹9,000 a month. Who wins?",
   "local_day": "2026-12-02",
-  "trend": {
-    "id": "bank-strike-on-dec-3-why-are-employees-protesting-and-will-b",
-    "headline": "Bank strike on Dec 3: Why are employees protesting and will banking services be affected - CNBC TV18",
-    "source": "CNBC TV18",
-    "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxPaHNQYldTNEc4N2p4R29SUmMtNjk4X2tMQlRobTJnVHdKX0QxSDUyMS1raDJZZTd3RG1LV2d1U2lBS0pkczFhU25QcWxHR3FMWnEzZjFZa256NGJTWTZfLVEyREtPVE43cUVmRndNV3lMRGg1U00tT2pTTnM5ZDFid1BZUjlJclNLaVQtV0JwR2FmVVpJSlEzc3NsTDBOcTJDZkM5akJ1d1o1UUdqQl9wZnpVQk54WGt1WmgzaWEwUWlmdnlveVl1TzJiamstNlkta0HSAdcBQVVfeXFMT2FzVEtTQmgzckxJbjdiWE84a2thZ2QzbFVrWkliU2Q1NHc4V0NqNEtGekNVdl9vN09CbDlTLUhEM0Q1bGNFMGJSdFdyOXJQc2xOaEhUVjE2dERob1FCb0VRZ0s5YjJldnZ1emt6NmdLenRyUFRUd0tzRE1SRnJLRWkxbUx6dkZFWUV1TlFWY2QzcExCVHpDZWNydTd6ZXV5YVU2eGpfNUxYREo2TnZNdnBscjJkX0lmeG50dTlPS0tvX3U4LUR0RE9ibUQzZVJEVWJFdEoyVHc?oc=5",
-    "published": "2026-12-02T02:20:50+00:00",
-    "format": "lesson"
-  },
+  "sequel_of": "18401967325206558",
   "reel_engine": "3d",
   "reel_director": "claude",
-  "reel_format": "Step-by-step how-to + guess the number (two friends compared, live cash counter, open loop, loop ending)",
-  "slot": "midday",
-  "post_time": "13:00",
+  "reel_format": "Two friends compared + guess who wins (live twin counters, open loop paid off at 70%, loop ending)",
+  "slot": "evening",
+  "post_time": "21:00",
   "plan_reasons": {
     "angle": "testing trend-tied posts (25% of posts until there is data)",
-    "content_type": "best so far (1.44x typical over 2 posts)",
-    "hook_style": "testing (least tried)",
-    "topic_area": "from the trend: Bank strike on Dec 3: Why are employees protesting and will banking services be ",
+    "content_type": "best so far (1.72x typical over 2 posts)",
+    "hook_style": "best so far (1.31x typical over 3 posts)",
+    "topic_area": "from the trend: RBI releases Annual Report of Ombudsman Scheme, 2025-26",
     "template": "testing (rotation)",
-    "format": "the day's plan gives the midday slot a Reel"
+    "format": "chosen by hand",
+    "idea": "sequel of a winning Reel (1693 views, typical 123): Aarav stopped at 35. Rohan invested 2.5x more. Guess who won? 👀 Comment AARAV or ROHAN 👇"
   },
-  "caption": "Bank closed tomorrow? 3 steps to stay ready \ud83c\udfe6\nWith a bank strike in the news, here's a simple routine for any day the branch is shut (strike, holiday or a server hiccup):\n1\ufe0f\u20e3 Do branch work today: deposits, cheques, anything that needs the counter.\n2\ufe0f\u20e3 Keep a second way to pay, like UPI or a card linked to a second account, in case one doesn't work.\n3\ufe0f\u20e3 Keep a small cash buffer for a few days of essentials. In our example, \u20b9500 a day \u00d7 3 days = \u20b91,500 for chai, auto and groceries. Plan for your own daily needs.\nAre you READY or RUSHING? Comment READY or RUSH \ud83d\udc47 Save this for the next bank holiday, and follow RXT for better financial health.\n#MoneyHabits #CashBuffer #PersonalFinanceIndia #FinancialLiteracy #BankHoliday #RXT\n\nEducational content only. This is not personalised financial advice.",
-  "cover_ms": 14800,
+  "caption": "Meera saved ₹3,000 a month. Arjun saved 3x more. Guess who won? 👀 Comment MEERA or ARJUN 👇\n\nIllustration at an assumed 12% yearly return, compounded monthly. Real returns vary and aren't guaranteed.\nEducational content only. This is not personalised financial advice.\nFollow RXT for better financial health.\n\n#personalfinance #moneytips #savingmoney #compounding #financialhealth\n\nEducational content only. This is not personalised financial advice.",
+  "cover_ms": 16700,
   "render": {
-    "duration": 22.4,
+    "duration": 23.0,
     "music": "generated (bounce, 120 bpm)",
-    "cover_ms": 14800,
-    "seed": 1068405010,
-    "events": 51,
+    "cover_ms": 16700,
+    "seed": 588478942,
+    "events": 39,
     "cuts": [
-      3.4,
-      6.6,
-      9.8,
-      14,
-      16.5,
-      19.4
+      18.8,
+      22.45
     ],
     "engine": "reel3d",
     "director": "claude",
@@ -53,9 +43,9 @@
   },
   "quality": {
     "director": "claude",
-    "format": "Step-by-step how-to + guess the number (two friends compared, live cash counter, open loop, loop ending)",
+    "format": "Two friends compared + guess who wins (live twin counters, open loop paid off at 70%, loop ending)",
     "model": "opus"
   },
-  "run_id": "46826135112",
-  "posted": true
+  "run_id": "46889952040",
+  "posted": false
 }

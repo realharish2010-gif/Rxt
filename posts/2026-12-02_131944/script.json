@@ -1,0 +1,159 @@
+{
+  "topic": "Starting early vs saving more later (part 2 of Aarav vs Rohan)",
+  "scenes": [
+    {
+      "type": "hook",
+      "say": "₹3,000 vs ₹9,000 a month. Who wins?",
+      "text": "₹3,000 vs ₹9,000 a month. Who wins?"
+    },
+    {
+      "type": "statement",
+      "say": "RXT • FINANCIAL HEALTH CLINIC",
+      "text": "RXT • FINANCIAL HEALTH CLINIC"
+    },
+    {
+      "type": "statement",
+      "say": "MEERA starts at 22",
+      "text": "MEERA starts at 22"
+    },
+    {
+      "type": "statement",
+      "say": "ARJUN starts at 35",
+      "text": "ARJUN starts at 35"
+    },
+    {
+      "type": "statement",
+      "say": "GO!",
+      "text": "GO!"
+    },
+    {
+      "type": "statement",
+      "say": "AGE 22 … AGE 60 (live counter label)",
+      "text": "AGE 22 … AGE 60 (live counter label)"
+    },
+    {
+      "type": "statement",
+      "say": "MEERA ₹ live total (₹68,716 … ₹2.77 Cr) · put in ₹ (… ₹13.68 L) · ₹3,000/MO",
+      "text": "MEERA ₹ live total (₹68,716 … ₹2.77 Cr) · put in ₹ (… ₹13.68 L) · ₹3,000/MO"
+    },
+    {
+      "type": "statement",
+      "say": "ARJUN ₹ live total (₹0 … ₹1.69 Cr) · put in ₹ (… ₹27 L) · NOT YET / ₹9,000/MO",
+      "text": "ARJUN ₹ live total (₹0 … ₹1.69 Cr) · put in ₹ (… ₹27 L) · NOT YET / ₹9,000/MO"
+    },
+    {
+      "type": "statement",
+      "say": "Meera saves ₹3,000 a month.",
+      "text": "Meera saves ₹3,000 a month."
+    },
+    {
+      "type": "statement",
+      "say": "Later, bro 😎",
+      "text": "Later, bro 😎"
+    },
+    {
+      "type": "statement",
+      "say": "At 35, Arjun saves ₹9,000.",
+      "text": "At 35, Arjun saves ₹9,000."
+    },
+    {
+      "type": "statement",
+      "say": "Surely 3x more wins… right?",
+      "text": "Surely 3x more wins… right?"
+    },
+    {
+      "type": "statement",
+      "say": "₹50 LAKH",
+      "text": "₹50 LAKH"
+    },
+    {
+      "type": "statement",
+      "say": "₹1 CRORE",
+      "text": "₹1 CRORE"
+    },
+    {
+      "type": "statement",
+      "say": "The last 10 years? Ridiculous.",
+      "text": "The last 10 years? Ridiculous."
+    },
+    {
+      "type": "statement",
+      "say": "₹2.77 CRORE",
+      "text": "₹2.77 CRORE"
+    },
+    {
+      "type": "statement",
+      "say": "Meera at 60 · put in ₹13.68 L",
+      "text": "Meera at 60 · put in ₹13.68 L"
+    },
+    {
+      "type": "statement",
+      "say": "Arjun: ₹1.69 Cr · put in ₹27 L",
+      "text": "Arjun: ₹1.69 Cr · put in ₹27 L"
+    },
+    {
+      "type": "statement",
+      "say": "Half the money. ₹1.08 Cr more.",
+      "text": "Half the money. ₹1.08 Cr more."
+    },
+    {
+      "type": "statement",
+      "say": "Start small. Start early.",
+      "text": "Start small. Start early."
+    },
+    {
+      "type": "statement",
+      "say": "Comment MEERA or ARJUN",
+      "text": "Comment MEERA or ARJUN"
+    },
+    {
+      "type": "statement",
+      "say": "Follow RXT for better financial health",
+      "text": "Follow RXT for better financial health"
+    },
+    {
+      "type": "statement",
+      "say": "Monthly deposits, compounded monthly. Illustration at an assumed 12% yearly return. Real returns vary and aren't guaranteed.",
+      "text": "Monthly deposits, compounded monthly. Illustration at an assumed 12% yearly return. Real returns vary and aren't guaranteed."
+    },
+    {
+      "type": "cta",
+      "say": "Comment MEERA or ARJUN · Follow RXT for better financial health",
+      "text": "Comment MEERA or ARJUN · Follow RXT for better financial health"
+    }
+  ],
+  "caption": "Meera saved ₹3,000 a month. Arjun saved 3x more. Guess who won? 👀 Comment MEERA or ARJUN 👇\n\nIllustration at an assumed 12% yearly return, compounded monthly. Real returns vary and aren't guaranteed.\nEducational content only. This is not personalised financial advice.\nFollow RXT for better financial health.\n\n#personalfinance #moneytips #savingmoney #compounding #financialhealth",
+  "format": "Two friends compared + guess who wins (live twin counters, open loop paid off at 70%, loop ending)",
+  "meta": {
+    "topic": "Starting early vs saving more later (part 2 of Aarav vs Rohan)",
+    "format": "Two friends compared + guess who wins (live twin counters, open loop paid off at 70%, loop ending)",
+    "idea": "A money race on an athletics track: Meera saves ₹3,000 a month from 22, Arjun says 'later' and saves 3x more (₹9,000) from 35; at an assumed 12% a year, compounded monthly, Meera ends at 60 with ₹2.77 crore vs Arjun's ₹1.69 crore, after putting in about half the money.",
+    "hook": "₹3,000 vs ₹9,000 a month. Who wins?",
+    "on_screen": [
+      "RXT • FINANCIAL HEALTH CLINIC",
+      "MEERA starts at 22",
+      "ARJUN starts at 35",
+      "GO!",
+      "AGE 22 … AGE 60 (live counter label)",
+      "MEERA ₹ live total (₹68,716 … ₹2.77 Cr) · put in ₹ (… ₹13.68 L) · ₹3,000/MO",
+      "ARJUN ₹ live total (₹0 … ₹1.69 Cr) · put in ₹ (… ₹27 L) · NOT YET / ₹9,000/MO",
+      "Meera saves ₹3,000 a month.",
+      "Later, bro 😎",
+      "At 35, Arjun saves ₹9,000.",
+      "Surely 3x more wins… right?",
+      "₹50 LAKH",
+      "₹1 CRORE",
+      "The last 10 years? Ridiculous.",
+      "₹2.77 CRORE",
+      "Meera at 60 · put in ₹13.68 L",
+      "Arjun: ₹1.69 Cr · put in ₹27 L",
+      "Half the money. ₹1.08 Cr more.",
+      "Start small. Start early.",
+      "Comment MEERA or ARJUN",
+      "Follow RXT for better financial health",
+      "Monthly deposits, compounded monthly. Illustration at an assumed 12% yearly return. Real returns vary and aren't guaranteed."
+    ],
+    "cta": "Comment MEERA or ARJUN · Follow RXT for better financial health",
+    "caption": "Meera saved ₹3,000 a month. Arjun saved 3x more. Guess who won? 👀 Comment MEERA or ARJUN 👇\n\nIllustration at an assumed 12% yearly return, compounded monthly. Real returns vary and aren't guaranteed.\nEducational content only. This is not personalised financial advice.\nFollow RXT for better financial health.\n\n#personalfinance #moneytips #savingmoney #compounding #financialhealth"
+  }
+}

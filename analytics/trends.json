@@ -1,7 +1,25 @@
 {
-  "updated": "2026-12-02T06:40:16+00:00",
-  "candidates": 170,
+  "updated": "2026-12-02T13:19:43+00:00",
+  "candidates": 190,
   "picks": [
+    {
+      "id": "rbi-releases-annual-report-of-ombudsman-scheme-2025-26",
+      "kind": "official",
+      "headline": "RBI releases Annual Report of Ombudsman Scheme, 2025-26",
+      "source": "RBI",
+      "link": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64104",
+      "published": "2026-12-02T17:05:00+00:00",
+      "topic_area": "money habits and mindset",
+      "angle": "When you have a dispute with your bank, you have access to a formal, free-to-use path for resolution known as the Banking Ombudsman.",
+      "facts": [
+        "RBI released the Annual Report of the Ombudsman Scheme",
+        "The scheme covers developments in consumer education and protection"
+      ],
+      "avoid": "Do not frame this as a way to sue banks or imply that all complaints are always resolved in the customer's favor.",
+      "relevance": 4,
+      "evergreen_ok": true,
+      "format": "lesson"
+    },
     {
       "id": "the-new-risks-indian-households-can-no-longer-afford-to-igno",
       "kind": "news",
@@ -10,105 +28,82 @@
       "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQQnluNVAwRmVzNFFhRHh4YjFrOFQwU1pzNDNVSWswTlFXM1RqQ3RhcWRQNWc5VVFUeWRSdDVGSWR0NDYtT2ZyX1NXWUFLQ3VtVHh6b3dDRWdPSUtPRmJDTzE0Z2pIZG1zM240Qlh2RnNiaFlwVExrQkVnZWR1RkJCX1BIdERWZW15M0tOT2VISnhYNzcwNzBXbm1TNHNDcS01TlJ3NHY2NHJqNUVVRllzTGVHSDRURnNXbF9qX3hR0gHDAUFVX3lxTE9KVmtmZzlMQlhIZklhVVpaQ21YdWhZSERxMXFzS05oZ0ZYMF80N2s0c2ZCUGF6aVNmLW8wbmJseHctMmNlUUVLYTdkcjRoLVZnQzBmQXdGcWFDUFJ0cUVnREtrUC1uWGk2R2Y0WFplYzNwTjFlQ3Z2dGVLOWlsdTB2OVlFODBMNWVwaGZPbzRxdXROQWtScEVwUUQtaC1QdEZzVjBIaTliNXZoXzNUNHA4QUVmaUhQUWdaMzRINWd4a0h5aw?oc=5",
       "published": "2026-12-01T05:40:56+00:00",
       "topic_area": "insurance basics",
-      "angle": "Protecting your family's future means identifying and covering major risks early, such as income loss or health emergencies, before focusing on growth.",
+      "angle": "Protecting your income is the first step of building wealth, as it ensures that unexpected life risks don't derail your financial progress.",
       "facts": [
-        "New risks identified for households",
-        "Some risks are significant enough that families can no longer afford to ignore them"
+        "New risks Indian households face",
+        "Households can no longer ignore these risks"
       ],
-      "avoid": "Do not mention specific insurance products or companies, and do not use fear tactics to push for sales.",
+      "avoid": "Do not mention specific insurance companies or products, and avoid scare tactics regarding the nature of the risks.",
       "relevance": 5,
       "evergreen_ok": true,
       "format": "lesson"
     },
     {
-      "id": "da-hike-what-the-latest-inflation-data-indicates-for-the-jan",
+      "id": "did-you-know-india-s-first-cheques-date-back-to-1770-how-has",
       "kind": "news",
-      "headline": "DA hike: What the latest inflation data indicates for the January 2027 revision - CNBC TV18",
-      "source": "CNBC TV18",
-      "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxOaUFXUkE5eTVyWU5QWDJ5N0hRbnEwMV9weHZ5ZmNBU1Jnc2NFXy1COXVVUWVuY05mN3g0YnQzR1R5S0ZlOWJ4eGJYOUFxZWN2aF9scmVpQ3RSN2xWLV93X0NXLV95TVgyRTdzZUlfVUZ6MGJydUFDdEZSUi1yUjZOTUVDYVFGd2ZtRXFFTkxGNkRmdWdxMHVmUzhFV3IxbG1iUU1lLVBRTE9mT2tUVGplcHdUa2NaUzdwQ0VaWWNRdWNrblp0QXhoM0NhU2lUVG04Sjdn0gHYAUFVX3lxTE9OV1IxTkYwcjI1YmpjVGctZkMxSkZ5UWJoSXRETDQtdXEzRl9tc1VyeEt4VjYtNDZlMWt5dU9nQ2ZvWElsdWNQY0Uyb3VhWS1rYkgzVG5oZm1EaXAyRW1KVFdNM0VHMGI5Z2EtTDFkT0MzQS1kTTJyNHBkTEk0b2drZTRBSC1JZm9QUEh5Y3lhdlZjUjk5bU5iTW45X0JHRi16YWU4cnl2TVN2cUpRQ2VabkhjUEJBdHlKUUVnN2M3TGNycTNGMENIWDBwWmFZcDQ1RldMQ1lMRQ?oc=5",
-      "published": "2026-12-02T02:56:10+00:00",
-      "topic_area": "financial goals and planning",
-      "angle": "Inflation impacts the true value of your income, making it essential to regularly review your budget and long-term savings goals.",
+      "headline": "Did you know India's first cheques date back to 1770? How has cheque system evolved over centuries? RBI report reveals - Livemint",
+      "source": "Livemint",
+      "link": "https://news.google.com/rss/articles/CBMikAJBVV95cUxOSm1GaWRRX2lIaURsNTVGbFBzZ2xzSVkwTjl2NktvdXVZdDhaVXNXeWN0VXV6VUtSVGYtWWVOaWVwRjZPS09aRHFUQTN4Z0RPWWhFYVlMYUlkYWMwazJDNTJENmR1TTNIZ1JZLWN1cmNPdzItUHc0UXNVM0tFckstVVlmT1NMbHJwRlNtNy1WYjF6SlltOG9HNnpXd2tyUGZpZVUtNTdFSVhUSExvZ3R0VVFnS29vWXZURXNCVnU1Sm1DTVZQODQtRU1PbE1tbGRFb0lYWFRqYVBnX3R0aFlzRnRRRjlfc3ZndTA1YTJMSTlETGF4M1VYY3BNM0xEY2xqMkxGWGNfU3RLcGtnRmYxUdIBlgJBVV95cUxQYVRmTTdJemtzc256MHNVZ08wR3VDWWtRODZsYUM3MEpST0dxZUJtdHFvYldjWVYwU3Z5N0x5MVJxTTB6QVo1c0RuTkJuUk1PZXJULWtpZlZ1SEx1bUdFUnIyeEltanJBV2plMFREYk5yWjR1bW11LS1YMEZHeEd5OXlyNmZ6THluOEN3YV9IcXo4QWpUUFdsTGhhWFBRMnhjTjNFT0FZNWJXTjF1VkVRaG5LT1l6cm05V0JNTS1UWjVXVjBOM1luRzFMX2REUzlkT2s0bnFYeDcyNmtqQV8tdlFfY3BWMUhlWXFJU19vYTRoVHhnT29hNWhmaHdNM3JfdGROU1ZtX1ZjYng1UmE5QTQ2MnJMdw?oc=5",
+      "published": "2026-12-02T08:53:18+00:00",
+      "topic_area": "money habits and mindset",
+      "angle": "The way we move money has changed drastically over time, but the core principle remains: always verify the details on your payment instruments.",
       "facts": [
-        "Latest inflation data is released",
-        "Data indicates potential future salary or allowance revisions"
+        "India's first cheques date back to 1770",
+        "Cheque system has evolved over centuries"
       ],
-      "avoid": "Do not speculate on specific percentage hikes or provide financial advice on how to invest based on these trends.",
-      "relevance": 4,
+      "avoid": "Do not discuss the technicalities of modern banking apps or predict the future of physical cheques.",
+      "relevance": 2,
       "evergreen_ok": true,
       "format": "lesson"
     }
   ],
-  "general_candidates": 112,
+  "general_candidates": 114,
   "general_picks": [
+    {
+      "id": "gt-pinkvilla-predicts-first-day-box-office-forecast-for-shah",
+      "kind": "general",
+      "format": "general trends",
+      "headline": "Blockbuster film advance bookings",
+      "story": "Pinkvilla Predicts: First day box office forecast for Shah Rukh Khan's King, final update of Maatrubhumi and Eetha - Pinkvilla",
+      "source": "Pinkvilla",
+      "link": "https://news.google.com/rss/articles/CBMi_wFBVV95cUxNQ0FRQVpSWlAyU1lEZllPRlAtTVlab2ZEU1ZGa0tsNTFKbEJJeU1JR3VUZmFXdTNmMGs1UFVwWUVQbHItbllmM19zR2o0bVY2ZmRoeFdjVTNKU0FVS3hiT0w5MFZYalZnVmRGV1djTHFTMXVNdWRoT1lzT1NzbGRLRldaNmxKS0Z2djA3cUFPa0w5enc1MmZMUm9Hc3JnYjExNTctZDBNNDlMdHp2VVQxZkd2UzRqd0oxZURqNVBIU3Y5WFRJckg3ZHE1bkNhQnpQSDJNV0xBUlk5T2dlT2RONEowSU5BU3NzSXV5b2tIU0gxQVdJM0NiOTQwelVaZTDSAYQCQVVfeXFMTnIwbmJ3Yl94eUR2NHNOSm14MVhJOExZdUIzLW1HSWhNLUNCbTJLVEdXNkx5T0ZPUG9uMU4xeDliS2lGQjQ2VW5POFNxMVFtTGkwaGw5U0dlLVd6ekd1VDN5R1dacWVNS1RKcnc0ajV3aGJXWkNoOHBtNW5mZW5zRUd5LWVZMnJRLXplRVJyVG44bzZwU0NkV2xtaWJnU282UWtsRXBZbjJ5VUZvVGlMQUxLNmdGRGYwRUlabE9lMk9hemUzRHRBQWp4dWpKdXJzR1ZqRWdoS2w1MlNQRlhRWFlIWGtKdVUwM0l1UGxmVTREcDdhckJrQkVHUjFGLURJWWk3bWE?oc=5",
+      "published": "2026-12-01T11:23:47+00:00",
+      "traffic": "",
+      "topic_area": "budgeting",
+      "why_popular": "Advance booking for the movie 'King' has opened worldwide, generating significant audience excitement.",
+      "bridge": "Just like queuing up for the first show of a blockbuster, planning your monthly fun budget early helps you enjoy the experience without breaking your bank.",
+      "hook": "Got your tickets? Don't forget your budget!",
+      "meme_format": "Expectation vs reality",
+      "facts": [
+        "Advance booking for the actioner King has opened worldwide.",
+        "The film is expected to drive millions of footfalls this month."
+      ],
+      "avoid": "Do not imply that people should spend their entire savings on entertainment or use debt to fund movie tickets.",
+      "relevance": 5,
+      "fun": 4
+    },
     {
       "id": "gt-bhuvan-bam-at-30-lakh-samay-raina-at-80-lakh-raj-shamani",
       "kind": "general",
       "format": "general trends",
-      "headline": "Content creator earnings reveal",
+      "headline": "Creator economy earnings",
       "story": "Bhuvan Bam at ₹30 lakh, Samay Raina at ₹80 lakh, Raj Shamani at ₹70 lakh: What Indian creators charge per post - Livemint",
       "source": "Livemint",
       "link": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxON2hfWTN2cFBJbldVbWdoU2lka0hFRVpEeTV1MmJsaXQwM25CYmxoX2hYdklmRkV3RjBDU2RoaUJHcm1vVjBGMFUtZjNSYVJSZHpDOS1ld1lXZ1pWUDl4dm5CeVMtbXhDOVNoNHpaemx5bmV1Tmhvc283RTVwUjhmZ3Bmcm9WakttYlV3czBIRVZnam9iUEJDM0VPUGxQZk9md2dGaWUyZU1HNTFCbWNjUXVpbFE4REl0eFoxcUZYaTlFV1lkUUJ2OWxOaFpPTmZKLS1WQ3BMWmlnMnpSLXZoOG8zZU5yVmpZREd4N2YxSGJ0Z9IB9wFBVV95cUxONkpaTDV4Q3V0dTNfd3hDWVF3alRHdzQzWEtjd3BLNUxHRE8xVjU5ME1wLTV2REhNeDlseDBjOEdENFVMSHlNTUNjVnNqcUJNanJkWHhWcDJFT2Z1bjY1SDhDNEdJMDVvSzJsYkdZUjdQYlAySld4R3dyWndvUkVzNE5NUlplREdEYmRVbmhoSkQwTDRwdmNoY21sdHpxcEFVQnJrc1pzOHphMHhWSkYxN3NGNmQwRzNqQTNUNWdPYzdPMHdwUDBTYVVEWGFtUEJycEtHMlR6cE1oU3M1MUZCdlk0MHRBU1pSN1ZHNTNtTnBIODdEYTdN?oc=5",
       "published": "2026-12-01T14:49:21+00:00",
       "traffic": "",
       "topic_area": "money habits and mindset",
-      "why_popular": "Reports are trending on how much popular Indian creators charge per brand post.",
-      "bridge": "While big numbers for posts sound exciting, true financial health is built by managing your own income consistently, not just aiming for viral income.",
-      "hook": "Ever wondered how much creators really make?",
-      "meme_format": "Expectation vs reality",
+      "why_popular": "Reports detailing the high brand-deal fees charged by popular Indian content creators have gained widespread attention.",
+      "bridge": "While top creators earn lakhs per post, your own financial journey is about steady, consistent progress regardless of what others make.",
+      "hook": "Seeing everyone's income online? Stay in your lane.",
+      "meme_format": "Me explaining to my friends ...",
       "facts": [
-        "Samay Raina reported charging ₹80 lakh per post.",
-        "Bhuvan Bam reported charging ₹30 lakh per post."
+        "Top Indian creators charge significant amounts per brand post.",
+        "Public discourse has focused on the transparency of creator income."
       ],
-      "avoid": "Do not suggest that content creation is an easy way to get rich or provide any financial advice regarding digital business.",
-      "relevance": 5,
-      "fun": 4
-    },
-    {
-      "id": "gt-ramayana-overseas-box-office-record-becomes-highest-gross",
-      "kind": "general",
-      "format": "general trends",
-      "headline": "Record-breaking movie box office",
-      "story": "Ramayana Overseas Box Office Record: Becomes Highest-Grossing Film In The History Of Indian Cinema Without Phase 2 Release! - IMDb",
-      "source": "IMDb",
-      "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFBfdVVPSVFuM2w2T1JwV2lfUmtxdFlsalJ5QmpsRHpxM191cG5TdzU5MXZsVzZmRmZ2Z3FucWxXOEhlTlJvV2Y0UDBraW9SMHItM1g5bE1JNDZ2YXpsUXF2dWlB?oc=5",
-      "published": "2026-12-02T02:51:38+00:00",
-      "traffic": "",
-      "topic_area": "budgeting",
-      "why_popular": "The 'Ramayana' film is seeing historic high numbers at the global box office.",
-      "bridge": "Everyone loves a blockbuster, but remember to plan your movie budget before booking tickets so your finances don't end up with a sequel you can't afford.",
-      "hook": "Planning for your next movie night.",
-      "meme_format": "Main character energy",
-      "facts": [
-        "The film crossed the Rs 1,850-crore mark globally.",
-        "It reached this milestone without a Phase 2 release."
-      ],
-      "avoid": "Do not encourage spending excessively on entertainment or comment on the film's content.",
-      "relevance": 5,
-      "fun": 4
-    },
-    {
-      "id": "gt-watch-viral-video-grout-bhar-denge-he-once-earned-just-50",
-      "kind": "general",
-      "format": "general trends",
-      "headline": "Viral growth from humble beginnings",
-      "story": "WATCH VIRAL VIDEO: ‘Grout Bhar Denge’ – He Once Earned Just ₹500 a Day as a Tile Worker, Then One Instagram Reel Changed His Life Forever - The Sunday Guardian",
-      "source": "The Sunday Guardian",
-      "link": "https://news.google.com/rss/articles/CBMiigJBVV95cUxNMGZUbk5QekE3ZVQtUFR4S2tCd2tJQi02TGp1SkVLZTFxdnV6V1VCUHF1Rm95R0Z3M2JuNXB6elcyQXMxVEpPNldDVXNYajUyd0lRS0d6YlVFQVgzd0dnc01TeGhUMnZQd3R0X3Z3aDc5NDJjVjcyejk1S2xaZV8ydTNqVVpUMThsX1B4TnJUdnNHZlpnZ3QzRThkZ3pqWmhNTUg4cVFraTVUVnN0NnhrelZycWJWVnZXYy14UlhfbTFISS1SZENNMUJKNWlvdmsxN091RVJzWDMtRndpY2FJOHdyT0VXbzdLQnRsMVY2ZTFmenh2RzR0V29PWGZ1d200cTRRQ3lSRnFad9IBjwJBVV95cUxNbTdIajdLSjl2dGZFcFR3Y0tYS05XbTJqTzZXaDVLNl82WkR4aDNWREtKQWR4ZTJqYjZTVUxrSzdWNGpJaE1paGVETENoTkxyYkUzcFZvU1pYWFBZZEVjcnNrcjBxcTJQTS1oMjc0OTNtRWJRQTc4eWpmOHNXMmFNUWg2cWlpeDZvUHJsYl9NNU5pMHAzT3ZQTkhic1h5djhHZDlqQXhPdHRMai1XaU1MdlJER0VNVzhaOUpWOE02ZnlxWlVjVEZfUnA2NnhsU3pUYmF6VXYyVnBhWnd5YmFqckE0MXMxWi0yME96bnBmWkljdkhUc2VUUHVLellRV05rcFRVSTdyZzdtX1dVLUFr?oc=5",
-      "published": "2026-11-29T13:16:23+00:00",
-      "traffic": "",
-      "topic_area": "financial goals and planning",
-      "why_popular": "The story of a tile worker becoming a viral sensation through reels is inspiring many.",
-      "bridge": "Just like a viral video takes time to build, your savings grow best with steady, small daily contributions.",
-      "hook": "Turning small steps into big results.",
-      "meme_format": "This or that",
-      "facts": [
-        "The person once earned ₹500 a day as a tile worker.",
-        "Consistent social media effort transformed their life."
-      ],
-      "avoid": "Do not imply that viral fame is a reliable or guaranteed financial strategy.",
+      "avoid": "Do not comment on the specific individuals mentioned or make judgments about their financial choices.",
       "relevance": 4,
-      "fun": 4
+      "fun": 3
     }
   ],
   "patterns": {
@@ -339,9 +334,7 @@
     "updated": "2026-12-02T01:43:11+00:00",
     "looked_at": 150
   },
-  "errors": [
-    "Feed failed (https://news.google.com/rss/search?q=RBI%20repo%20rate%20OR%20RBI%20policy%20whe): 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=RBI%20repo%20rate%20OR%20RBI%20policy%20when%3A3d&hl=en-IN&gl=IN&ceid=IN:en"
-  ],
+  "errors": [],
   "used": [
     "2-years-to-sell-a-home-inventory-pile-up-raises-warning-sign",
     "advisory-regarding-unregulated-pre-listing-premium-often-cal",
