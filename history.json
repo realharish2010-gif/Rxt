@@ -447,5 +447,22 @@
     "reel_format": "Guess the number + the math isn't mathing (live counter, open loop, loop ending)",
     "slot": "evening",
     "post_time": "19:00"
+  },
+  {
+    "day": "2026-12-02",
+    "topic": "Budgeting: a 4-question checklist before you hit BUY on a late-night sale cart",
+    "template": "reel",
+    "content_type": "checklist",
+    "hook_style": "relatable everyday situation",
+    "topic_area": "budgeting",
+    "angle": "educational",
+    "format": "reel",
+    "hook": "11:47 PM. Thumb on BUY NOW\u2026",
+    "local_day": "2026-12-02",
+    "reel_engine": "3d",
+    "reel_director": "claude",
+    "reel_format": "Checklist + guess the number (live cart counter, open loop, loop ending, two roommates compared)",
+    "slot": "morning",
+    "post_time": "08:30"
   }
 ]

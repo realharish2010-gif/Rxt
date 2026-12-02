@@ -1,0 +1,339 @@
+{
+  "topic": "Budgeting: a 4-question checklist before you hit BUY on a late-night sale cart",
+  "scenes": [
+    {
+      "type": "hook",
+      "say": "11:47 PM. Thumb on BUY NOW…",
+      "text": "11:47 PM. Thumb on BUY NOW…"
+    },
+    {
+      "type": "statement",
+      "say": "RXT • FINANCIAL HEALTH CLINIC",
+      "text": "RXT • FINANCIAL HEALTH CLINIC"
+    },
+    {
+      "type": "statement",
+      "say": "11:47 PM",
+      "text": "11:47 PM"
+    },
+    {
+      "type": "statement",
+      "say": "6 items · ₹6,794 in cart",
+      "text": "6 items · ₹6,794 in cart"
+    },
+    {
+      "type": "statement",
+      "say": "11:47",
+      "text": "11:47"
+    },
+    {
+      "type": "statement",
+      "say": "BUY NOW",
+      "text": "BUY NOW"
+    },
+    {
+      "type": "statement",
+      "say": "just buy it bro 😎",
+      "text": "just buy it bro 😎"
+    },
+    {
+      "type": "statement",
+      "say": "WAIT.",
+      "text": "WAIT."
+    },
+    {
+      "type": "statement",
+      "say": "4 checks before I tap.",
+      "text": "4 checks before I tap."
+    },
+    {
+      "type": "statement",
+      "say": "IN MY CART",
+      "text": "IN MY CART"
+    },
+    {
+      "type": "statement",
+      "say": "₹6,794",
+      "text": "₹6,794"
+    },
+    {
+      "type": "statement",
+      "say": "6 items",
+      "text": "6 items"
+    },
+    {
+      "type": "statement",
+      "say": "Guess what I keep in a YEAR.",
+      "text": "Guess what I keep in a YEAR."
+    },
+    {
+      "type": "statement",
+      "say": "Comment your guess 👇",
+      "text": "Comment your guess 👇"
+    },
+    {
+      "type": "statement",
+      "say": "CHECK 1 OF 4",
+      "text": "CHECK 1 OF 4"
+    },
+    {
+      "type": "statement",
+      "say": "1. In this month's budget?",
+      "text": "1. In this month's budget?"
+    },
+    {
+      "type": "statement",
+      "say": "Smartwatch ₹1,499",
+      "text": "Smartwatch ₹1,499"
+    },
+    {
+      "type": "statement",
+      "say": "✕ NOT IN BUDGET",
+      "text": "✕ NOT IN BUDGET"
+    },
+    {
+      "type": "statement",
+      "say": "₹5,295",
+      "text": "₹5,295"
+    },
+    {
+      "type": "statement",
+      "say": "kept ₹1,499",
+      "text": "kept ₹1,499"
+    },
+    {
+      "type": "statement",
+      "say": "CHECK 2 OF 4",
+      "text": "CHECK 2 OF 4"
+    },
+    {
+      "type": "statement",
+      "say": "2. Do I already own one?",
+      "text": "2. Do I already own one?"
+    },
+    {
+      "type": "statement",
+      "say": "Sneakers ₹1,999",
+      "text": "Sneakers ₹1,999"
+    },
+    {
+      "type": "statement",
+      "say": "✕ I OWN 3 PAIRS",
+      "text": "✕ I OWN 3 PAIRS"
+    },
+    {
+      "type": "statement",
+      "say": "₹3,296",
+      "text": "₹3,296"
+    },
+    {
+      "type": "statement",
+      "say": "kept ₹3,498",
+      "text": "kept ₹3,498"
+    },
+    {
+      "type": "statement",
+      "say": "CHECK 3 OF 4",
+      "text": "CHECK 3 OF 4"
+    },
+    {
+      "type": "statement",
+      "say": "3. Would I pay full price?",
+      "text": "3. Would I pay full price?"
+    },
+    {
+      "type": "statement",
+      "say": "Party outfit ₹999",
+      "text": "Party outfit ₹999"
+    },
+    {
+      "type": "statement",
+      "say": "✕ ONLY FOR THE SALE",
+      "text": "✕ ONLY FOR THE SALE"
+    },
+    {
+      "type": "statement",
+      "say": "₹2,297",
+      "text": "₹2,297"
+    },
+    {
+      "type": "statement",
+      "say": "kept ₹4,497",
+      "text": "kept ₹4,497"
+    },
+    {
+      "type": "statement",
+      "say": "CHECK 4 OF 4",
+      "text": "CHECK 4 OF 4"
+    },
+    {
+      "type": "statement",
+      "say": "4. Still want it tomorrow?",
+      "text": "4. Still want it tomorrow?"
+    },
+    {
+      "type": "statement",
+      "say": "Massage gun ₹1,299",
+      "text": "Massage gun ₹1,299"
+    },
+    {
+      "type": "statement",
+      "say": "z Z z",
+      "text": "z Z z"
+    },
+    {
+      "type": "statement",
+      "say": "3:12",
+      "text": "3:12"
+    },
+    {
+      "type": "statement",
+      "say": "8:30",
+      "text": "8:30"
+    },
+    {
+      "type": "statement",
+      "say": "✕ MEH. NOPE.",
+      "text": "✕ MEH. NOPE."
+    },
+    {
+      "type": "statement",
+      "say": "LEFT IN CART",
+      "text": "LEFT IN CART"
+    },
+    {
+      "type": "statement",
+      "say": "₹998",
+      "text": "₹998"
+    },
+    {
+      "type": "statement",
+      "say": "2 items · kept ₹5,796",
+      "text": "2 items · kept ₹5,796"
+    },
+    {
+      "type": "statement",
+      "say": "✓ Desk lamp",
+      "text": "✓ Desk lamp"
+    },
+    {
+      "type": "statement",
+      "say": "✓ Phone stand",
+      "text": "✓ Phone stand"
+    },
+    {
+      "type": "statement",
+      "say": "Example prices. Illustration: ₹5,796 kept every month × 12. Plain saving, no returns.",
+      "text": "Example prices. Illustration: ₹5,796 kept every month × 12. Plain saving, no returns."
+    },
+    {
+      "type": "statement",
+      "say": "Every month like this?",
+      "text": "Every month like this?"
+    },
+    {
+      "type": "statement",
+      "say": "₹69,552",
+      "text": "₹69,552"
+    },
+    {
+      "type": "statement",
+      "say": "kept in a year 🤯",
+      "text": "kept in a year 🤯"
+    },
+    {
+      "type": "statement",
+      "say": "Rishi tapped BUY at 11:48.",
+      "text": "Rishi tapped BUY at 11:48."
+    },
+    {
+      "type": "statement",
+      "say": "where do I keep all this? 😅",
+      "text": "where do I keep all this? 😅"
+    },
+    {
+      "type": "statement",
+      "say": "BUY NOW or SLEEP ON IT?",
+      "text": "BUY NOW or SLEEP ON IT?"
+    },
+    {
+      "type": "statement",
+      "say": "Comment BUY or WAIT",
+      "text": "Comment BUY or WAIT"
+    },
+    {
+      "type": "statement",
+      "say": "Follow RXT for better financial health",
+      "text": "Follow RXT for better financial health"
+    },
+    {
+      "type": "cta",
+      "say": "BUY NOW or SLEEP ON IT? Comment BUY or WAIT. Follow RXT for better financial health.",
+      "text": "BUY NOW or SLEEP ON IT? Comment BUY or WAIT. Follow RXT for better financial health."
+    }
+  ],
+  "caption": "11:47 PM. Thumb on BUY NOW… 🛒\nBefore you tap, run 4 quick checks:\n1️⃣ Is it in this month's budget?\n2️⃣ Do I already own one that works?\n3️⃣ Would I still buy it at full price?\n4️⃣ Will I still want it tomorrow? (Sleep on it.)\nIn this example cart, 4 of 6 items failed and ₹5,796 stayed in the account. If every month went like that, that's ₹69,552 a year, just from plain saving. Example prices only.\nAre you BUY NOW or SLEEP ON IT? Comment BUY or WAIT 👇 Save this for the next sale, and follow RXT for better financial health.\n#Budgeting #MoneyHabits #PersonalFinanceIndia #SaveMoney #FinancialLiteracy #RXT",
+  "format": "Checklist + guess the number (live cart counter, open loop, loop ending, two roommates compared)",
+  "meta": {
+    "topic": "Budgeting: a 4-question checklist before you hit BUY on a late-night sale cart",
+    "format": "Checklist + guess the number (live cart counter, open loop, loop ending, two roommates compared)",
+    "idea": "11:47 PM, a ₹6,794 sale cart: our coin buddy in a nightcap runs 4 checks, one item gets yeeted per check while the live cart counter drops, 'still want it tomorrow?' sleeps on it till morning, and the payoff is what that habit keeps in a year (₹69,552, plain saving) while roommate Rishi, who tapped BUY, is buried in boxes.",
+    "hook": "11:47 PM. Thumb on BUY NOW…",
+    "on_screen": [
+      "RXT • FINANCIAL HEALTH CLINIC",
+      "11:47 PM",
+      "6 items · ₹6,794 in cart",
+      "11:47",
+      "BUY NOW",
+      "just buy it bro 😎",
+      "WAIT.",
+      "4 checks before I tap.",
+      "IN MY CART",
+      "₹6,794",
+      "6 items",
+      "Guess what I keep in a YEAR.",
+      "Comment your guess 👇",
+      "CHECK 1 OF 4",
+      "1. In this month's budget?",
+      "Smartwatch ₹1,499",
+      "✕ NOT IN BUDGET",
+      "₹5,295",
+      "kept ₹1,499",
+      "CHECK 2 OF 4",
+      "2. Do I already own one?",
+      "Sneakers ₹1,999",
+      "✕ I OWN 3 PAIRS",
+      "₹3,296",
+      "kept ₹3,498",
+      "CHECK 3 OF 4",
+      "3. Would I pay full price?",
+      "Party outfit ₹999",
+      "✕ ONLY FOR THE SALE",
+      "₹2,297",
+      "kept ₹4,497",
+      "CHECK 4 OF 4",
+      "4. Still want it tomorrow?",
+      "Massage gun ₹1,299",
+      "z Z z",
+      "3:12",
+      "8:30",
+      "✕ MEH. NOPE.",
+      "LEFT IN CART",
+      "₹998",
+      "2 items · kept ₹5,796",
+      "✓ Desk lamp",
+      "✓ Phone stand",
+      "Example prices. Illustration: ₹5,796 kept every month × 12. Plain saving, no returns.",
+      "Every month like this?",
+      "₹69,552",
+      "kept in a year 🤯",
+      "Rishi tapped BUY at 11:48.",
+      "where do I keep all this? 😅",
+      "BUY NOW or SLEEP ON IT?",
+      "Comment BUY or WAIT",
+      "Follow RXT for better financial health"
+    ],
+    "cta": "BUY NOW or SLEEP ON IT? Comment BUY or WAIT. Follow RXT for better financial health.",
+    "caption": "11:47 PM. Thumb on BUY NOW… 🛒\nBefore you tap, run 4 quick checks:\n1️⃣ Is it in this month's budget?\n2️⃣ Do I already own one that works?\n3️⃣ Would I still buy it at full price?\n4️⃣ Will I still want it tomorrow? (Sleep on it.)\nIn this example cart, 4 of 6 items failed and ₹5,796 stayed in the account. If every month went like that, that's ₹69,552 a year, just from plain saving. Example prices only.\nAre you BUY NOW or SLEEP ON IT? Comment BUY or WAIT 👇 Save this for the next sale, and follow RXT for better financial health.\n#Budgeting #MoneyHabits #PersonalFinanceIndia #SaveMoney #FinancialLiteracy #RXT"
+  }
+}

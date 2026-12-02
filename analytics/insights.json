@@ -392,5 +392,75 @@
     },
     "measured_at": "2026-12-01T09:09:00+00:00",
     "age_days": 3.0
+  },
+  "17911770810330575": {
+    "media_id": "17911770810330575",
+    "posted_at": "2026-11-28T17:12:57+00:00",
+    "permalink": "https://www.instagram.com/reel/DgSw0BPOAG4/",
+    "caption": "Your money has a pulse. Most people never check it. 🩺\n\nDr. Coin ran a wallet's vitals and the problem wasn't income. It was leaks: small, daily, invisible ones.\n\nThe prescription:\n1️⃣ Pay yourself first. Move 20% the day money lands.\n2️⃣ Build a 3-month cushion.\n3️⃣ Kill one forgotten subscription today.\n\nBoring? Yes. That's why it works.\n\nWhich one are you fixing first? Comment 1, 2 or 3 👇\n\nFollow RxT for your next money prescription.\n\nHashtags\n\n#RxT #FinancialHealth #MoneyTips #PersonalFinance #SavingMoney MoneyMindset BudgetingTips FinancialLiteracy EmergencyFund MoneyHabits",
+    "format": "reel",
+    "metrics": {
+      "reach": 41,
+      "saved": 0,
+      "shares": 1,
+      "likes": 5,
+      "comments": 0,
+      "views": 66,
+      "ig_reels_avg_watch_time": 9317
+    },
+    "measured_at": "2026-12-02T01:39:03+00:00",
+    "age_days": 3.4,
+    "tag_tries": 1,
+    "content_type": "checklist",
+    "hook_style": "bold clear statement",
+    "topic_area": "money habits and mindset",
+    "topic": "Financial health checkup",
+    "hook": "Your money has a pulse."
+  },
+  "18119254087830469": {
+    "media_id": "18119254087830469",
+    "posted_at": "2026-11-28T16:37:59+00:00",
+    "permalink": "https://www.instagram.com/reel/DgSsms4sqZc/",
+    "caption": "You're paying for stuff you forgot about. 👀\n\nThe gym you stopped going to. Three streaming apps when you watch one. A \"free\" trial that quietly auto-renewed. An app you opened once. Small amounts, every month, and they add up fast.\n\nTry this today: open your bank or card statement, list every recurring payment, and cancel anything you haven't used in the last 30 days. Set a reminder a day before any free trial ends.\n\nHow many subscriptions do you think you're paying for right now? Tell us in the comments.\n\nSave this and share it with someone who needs a money checkup.\n\n#PersonalFinance #MoneyT",
+    "format": "reel",
+    "metrics": {
+      "reach": 20,
+      "saved": 0,
+      "shares": 1,
+      "likes": 6,
+      "comments": 0,
+      "views": 33,
+      "ig_reels_avg_watch_time": 8574
+    },
+    "measured_at": "2026-12-02T01:39:04+00:00",
+    "age_days": 3.4,
+    "tag_tries": 1,
+    "content_type": "step-by-step how-to",
+    "hook_style": "relatable everyday situation",
+    "topic_area": "budgeting",
+    "topic": "Subscription management",
+    "hook": "You're paying for stuff you forgot about."
+  },
+  "18156744379526571": {
+    "media_id": "18156744379526571",
+    "posted_at": "2026-11-28T13:55:37+00:00",
+    "permalink": "https://www.instagram.com/p/DgSaTxMEReh/",
+    "caption": "Building an emergency buffer and paying off debt don't have to be mutually exclusive. Balancing these two priorities can help protect you from future financial stress. Trying to tackle both at once allows for progress while building a safety net. Do you prioritize building savings or paying down debt first? Save this for later and share it with someone who needs it.\n\n#FinancialHealth #EmergencyFund #DebtManagement #BudgetingTips #PersonalFinance #MoneyManagement #FinancialEducation\n\nEducational content only. This is not personalised financial advice.",
+    "format": "carousel",
+    "metrics": {
+      "reach": 3,
+      "saved": 0,
+      "shares": 0,
+      "likes": 1,
+      "comments": 0
+    },
+    "measured_at": "2026-12-02T01:39:05+00:00",
+    "age_days": 3.5,
+    "tag_tries": 1,
+    "content_type": "simple explainer",
+    "hook_style": "bold clear statement",
+    "topic_area": "financial goals and planning",
+    "topic": "Balancing savings and debt",
+    "hook": "Building an emergency buffer and paying off debt don't have to be mutually exclusive."
   }
 }
