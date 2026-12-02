@@ -8,7 +8,9 @@ How a Reel is made in the calendar's Reel slot (config.json "reels", style "clau
      module built on the toolbox in reel3d/kit.js), previews it with `python reels3d.py stills`,
      looks at the frames, fixes what is off, and writes posts/<run>/meta.json
   3. this file renders the scene frame by frame in headless Chromium (WebGL), makes music and
-     sound effects that hit on the scene's events, and encodes a 1080x1920 MP4 for Instagram
+     sound effects that hit on the scene's events, and encodes a 1080x1920 MP4 for Instagram.
+     The frames are rendered in parallel: two browsers on this machine plus a few helper GitHub
+     machines (render_farm.py, workflow render-part.yml), joined into one encode in order
   4. a compliance check (Gemini, the same Rules as every post) reads the on-screen text and caption
   5. if the best model's attempt fails for any reason, the lighter model (Sonnet) tries again;
      only if both fail (or there's no login, or the weekly budget is spent) does the slot post a
@@ -17,6 +19,7 @@ How a Reel is made in the calendar's Reel slot (config.json "reels", style "clau
 Commands (run from the repo root):
   python reels3d.py stills <scene.js|story.json> [t1 t2 ...]   frames + sheet.jpg next to the scene
   python reels3d.py render <scene.js|story.json> [out.mp4]     the finished video
+  python reels3d.py frames <scene.js> <start> <end> <blur> <dir> <browsers>   frames only (a helper machine)
   python reels3d.py sample                                     renders the sample story to previews/
 """
 import functools
@@ -30,6 +33,9 @@ import subprocess
 import sys
 import threading
 import time
+import concurrent.futures as cf
+import multiprocessing as mp
+import tempfile
 
 import numpy as np
 
@@ -393,43 +399,61 @@ def render(scene, video, seed=None, blur=None):
             stdin=subprocess.PIPE, stderr=subprocess.PIPE)
         cover_t = min(float(info.get("cover", .6)), d - .1)
         frames = int(round(d * FPS))
-        # SwiftShader already uses every core, so extra browsers only help on big machines (opt-in)
-        workers = max(1, min(int(os.environ.get("RENDER_WORKERS") or 1), 6)) if frames > 60 else 1
-        if workers > 1:
-            # several browsers render interleaved frames into a temp folder; this one feeds ffmpeg in order
-            import concurrent.futures as cf
-            import tempfile
-            tmp = pathlib.Path(tempfile.mkdtemp(prefix="reel3d-"))
-            import multiprocessing as mp
-            with cf.ProcessPoolExecutor(workers - 1, mp_context=mp.get_context("spawn")) as pool:
-                futs = [pool.submit(_render_part, str(scene), str(tmp), k, workers, frames, blur) for k in range(1, workers)]
-                for f in range(frames):
-                    if f % workers == 0:
-                        shot = st.shot(f / FPS, type="jpeg", quality=92) if blur == 1 else _blurred(st, f / FPS, blur)
-                    else:
-                        fp = tmp / f"{f:05d}.jpg"
-                        while not fp.exists():
-                            bad = [x for x in futs if x.done() and x.exception()]
-                            if bad:
-                                raise RuntimeError(f"a render worker failed: {bad[0].exception()}")
-                            time.sleep(.05)
-                        shot = fp.read_bytes()
-                        fp.unlink()
-                    enc.stdin.write(shot)
-                    if abs(f / FPS - cover_t) < .5 / FPS:
-                        video.with_name("cover.jpg").write_bytes(shot)
-                    if f % 150 == 0:
-                        print(f"  frame {f}/{frames} ({time.time() - t0:.0f}s, {workers} browsers)", flush=True)
-            shutil.rmtree(tmp, ignore_errors=True)
-        for f in range(frames if workers == 1 else 0):
-            t = f / FPS
-            shot = st.shot(t, type="jpeg", quality=92) if blur == 1 else _blurred(st, t, blur)
+        errors = list(st.errors)
+    # Harish (2026-12-02): rendering took 70 of a 100-minute run, so the frames are now made in
+    # parallel: several browsers on this machine, plus helper machines (render_farm.py) for the
+    # later part of the Reel. Every piece starts PREROLL frames early (thrown away) so it matches
+    # one straight-through render, and every frame goes into the same single encode in order.
+    tmp = pathlib.Path(tempfile.mkdtemp(prefix="reel3d-"))
+    browsers = render_browsers()
+    machines = render_machines() if frames >= 240 else 1
+    parts = split(frames, machines, lead=1.4)  # this machine skips the helpers' ~4 min of setup
+    farm = None
+    pool = cf.ProcessPoolExecutor(browsers, mp_context=mp.get_context("spawn"))
+    jobs = []
+
+    def local(a, b):
+        for x, y in split(b - a, min(browsers, max(1, (b - a) // 40))):
+            jobs.append(pool.submit(render_frames, str(scene), a + x, a + y, blur, str(tmp)))
+
+    try:
+        local(*parts[0])
+        if len(parts) > 1:
+            import render_farm
+            farm = render_farm.Farm(scene, dict(enumerate(parts[1:], 1)), blur, browsers, tmp, lambda k, a, b: local(a, b))
+            if not farm.start():
+                farm = None
+                for a, b in parts[1:]:
+                    local(a, b)
+        print(f"  rendering {frames} frames: {browsers} browsers here" + (f" + {len(parts) - 1} helper machines" if farm else ""), flush=True)
+        for f in range(frames):
+            fp = tmp / f"{f:05d}.jpg"
+            waited = time.time()
+            while not fp.exists():
+                bad = [j for j in jobs if j.done() and j.exception()]
+                if bad:
+                    raise RuntimeError(f"a render browser failed: {bad[0].exception()}")
+                if time.time() - waited > 50 * 60:
+                    raise RuntimeError(f"frame {f} never arrived")
+                time.sleep(.05)
+            shot = fp.read_bytes()
+            fp.unlink()
             enc.stdin.write(shot)
-            if abs(t - cover_t) < .5 / FPS:
+            if abs(f / FPS - cover_t) < .5 / FPS:
                 video.with_name("cover.jpg").write_bytes(shot)
             if f % 150 == 0:
                 print(f"  frame {f}/{frames} ({time.time() - t0:.0f}s)", flush=True)
-        errors = st.errors
+        errors += [e for j in jobs if j.done() and not j.exception() for e in j.result()]
+    except BaseException:
+        enc.kill()
+        for p in list((getattr(pool, "_processes", None) or {}).values()):
+            p.terminate()  # stop browsers still rendering, before a retry renders again
+        raise
+    finally:
+        if farm:
+            farm.close()
+        pool.shutdown(wait=False, cancel_futures=True)
+        shutil.rmtree(tmp, ignore_errors=True)
     enc.stdin.close()
     err = enc.stderr.read().decode()
     if enc.wait():
@@ -442,16 +466,68 @@ def render(scene, video, seed=None, blur=None):
             "events": len(info["events"]), "cuts": info.get("cuts") or [], "engine": "reel3d"}
 
 
-def _render_part(scene, tmp, k, n, frames, blur):
-    """Worker process: render frames k, k+n, k+2n... to tmp/NNNNN.jpg (written atomically)."""
+PREROLL = 15  # frames rendered and thrown away before each piece (Chromium keeps a little state between frames)
+
+
+def split(n, k, lead=1.0):
+    """[0, n) into k contiguous (start, end) pieces; the first is `lead` times the size of the others."""
+    k = max(1, min(k, n))
+    w = [lead] + [1.0] * (k - 1)
+    cuts = [0]
+    for i in range(1, k):
+        cuts.append(int(round(n * sum(w[:i]) / sum(w))))
+    cuts.append(n)
+    return [(a, b) for a, b in zip(cuts, cuts[1:]) if b > a]
+
+
+def _setting(env, key, default):
+    try:
+        v = os.environ.get(env) or settings().get(key, default)
+    except Exception:
+        v = default
+    return int(v)
+
+
+def render_browsers():
+    """Browsers rendering at once on one machine. SwiftShader already spreads one browser over
+    the cores; a second one fills the gaps (screenshots, JPEG work) and was ~1.2x faster on 4 cores."""
+    return max(1, min(_setting("RENDER_BROWSERS", "render_browsers", 2), (os.cpu_count() or 2), 6))
+
+
+def render_machines():
+    """This machine + helpers (only inside GitHub Actions; render_farm.py)."""
+    import render_farm
+    return max(1, min(_setting("RENDER_MACHINES", "render_machines", 5), 8)) if render_farm.available() else 1
+
+
+def render_frames(scene, start, end, blur, tmp, preroll=PREROLL):
+    """Worker process: frames [start, end) to tmp/NNNNN.jpg (written atomically), starting
+    `preroll` frames early so the result matches a render that ran straight through."""
     tmp = pathlib.Path(tmp)
     with Studio(scene) as st:
-        for f in range(k, frames, n):
+        for f in range(max(0, start - preroll), end):
             shot = st.shot(f / FPS, type="jpeg", quality=92) if blur == 1 else _blurred(st, f / FPS, blur)
+            if f < start:
+                continue
             part = tmp / f"{f:05d}.part"
             part.write_bytes(shot)
             part.rename(tmp / f"{f:05d}.jpg")
-    return True
+        return st.errors[-5:]
+
+
+def frames_cli(scene, start, end, blur, out, browsers):
+    """A helper machine's job (render-part.yml): frames [start, end) to out/ with several browsers."""
+    out = pathlib.Path(out)
+    out.mkdir(parents=True, exist_ok=True)
+    ensure_kit()
+    t0 = time.time()
+    pieces = split(end - start, min(browsers, max(1, (end - start) // 40)))
+    with cf.ProcessPoolExecutor(len(pieces), mp_context=mp.get_context("spawn")) as pool:
+        for j in [pool.submit(render_frames, scene, start + a, start + b, blur, str(out)) for a, b in pieces]:
+            j.result()
+    got = len(list(out.glob("*.jpg")))
+    assert got == end - start, f"rendered {got} of {end - start} frames"
+    print(f"Rendered frames {start}-{end - 1} with {len(pieces)} browsers in {time.time() - t0:.0f}s")
 
 
 def _blurred(st, t, n, shutter=.5):
@@ -605,7 +681,10 @@ the final video and do not touch any other file."""
         cmd += ["--effort", s["claude_effort"]]
     t0 = time.time()
     try:
-        r = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, timeout=(minutes or s.get("claude_minutes", 35)) * 60)
+        # GH_TOKEN is only for the render helpers; Claude doesn't need GitHub access
+        env = {k: v for k, v in os.environ.items() if k not in ("GH_TOKEN", "GITHUB_TOKEN")}
+        r = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, env=env,
+                           timeout=(minutes or s.get("claude_minutes", 35)) * 60)
     except subprocess.TimeoutExpired:
         print("::warning::Claude ran out of time directing the Reel")
         return None
@@ -740,6 +819,8 @@ if __name__ == "__main__":
         stills(sys.argv[2], sys.argv[3:] or None)
     elif cmd == "review":
         review(sys.argv[2])
+    elif cmd == "frames":  # scene start end blur out_dir browsers (a helper machine, render-part.yml)
+        frames_cli(sys.argv[2], int(sys.argv[3]), int(sys.argv[4]), int(sys.argv[5]), sys.argv[6], int(sys.argv[7]))
     elif cmd == "render":
         out = sys.argv[3] if len(sys.argv) > 3 else str(pathlib.Path(sys.argv[2]).with_name("reel.mp4"))
         print(json.dumps(render(sys.argv[2], out), indent=1))

@@ -44,6 +44,10 @@ DEFAULTS = {
     "claude_max_turns": 200,
     "claude_minutes": 60,  # time Claude gets to direct one Reel before the slot falls back
     "motion_blur": 3,  # sub-frames averaged per video frame (1 = off); smoother motion, slower render
+    # rendering in parallel (Harish, 2026-12-02; reels3d.render, render_farm.py): this many GitHub
+    # machines share the frames (1 = only the calendar run's own), each running this many browsers
+    "render_machines": 5,
+    "render_browsers": 2,
     "topics": "shared",  # "own": Reels skip news/promotional types and pick their own topics
     "lead_minutes": 90,  # Reel slot runs start this early so the Reel is ready at the planned time
 }
