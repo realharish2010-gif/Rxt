@@ -8,7 +8,7 @@
   "topic_area": "money habits and mindset",
   "angle": "educational",
   "format": "reel",
-  "hook": "₹3,000 vs ₹9,000 a month. Who wins?",
+  "hook": "\u20b93,000 vs \u20b99,000 a month. Who wins?",
   "local_day": "2026-12-02",
   "sequel_of": "18401967325206558",
   "reel_engine": "3d",
@@ -23,9 +23,9 @@
     "topic_area": "from the trend: RBI releases Annual Report of Ombudsman Scheme, 2025-26",
     "template": "testing (rotation)",
     "format": "chosen by hand",
-    "idea": "sequel of a winning Reel (1693 views, typical 123): Aarav stopped at 35. Rohan invested 2.5x more. Guess who won? 👀 Comment AARAV or ROHAN 👇"
+    "idea": "sequel of a winning Reel (1693 views, typical 123): Aarav stopped at 35. Rohan invested 2.5x more. Guess who won? \ud83d\udc40 Comment AARAV or ROHAN \ud83d\udc47"
   },
-  "caption": "Meera saved ₹3,000 a month. Arjun saved 3x more. Guess who won? 👀 Comment MEERA or ARJUN 👇\n\nIllustration at an assumed 12% yearly return, compounded monthly. Real returns vary and aren't guaranteed.\nEducational content only. This is not personalised financial advice.\nFollow RXT for better financial health.\n\n#personalfinance #moneytips #savingmoney #compounding #financialhealth\n\nEducational content only. This is not personalised financial advice.",
+  "caption": "Meera saved \u20b93,000 a month. Arjun saved 3x more. Guess who won? \ud83d\udc40 Comment MEERA or ARJUN \ud83d\udc47\n\nIllustration at an assumed 12% yearly return, compounded monthly. Real returns vary and aren't guaranteed.\nEducational content only. This is not personalised financial advice.\nFollow RXT for better financial health.\n\n#personalfinance #moneytips #savingmoney #compounding #financialhealth\n\nEducational content only. This is not personalised financial advice.",
   "cover_ms": 16700,
   "render": {
     "duration": 23.0,
@@ -47,5 +47,5 @@
     "model": "opus"
   },
   "run_id": "46889952040",
-  "posted": false
+  "posted": true
 }

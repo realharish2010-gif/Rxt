@@ -573,5 +573,27 @@
     "media_id": "18113831446924996",
     "forced": false,
     "at": "2026-12-02T07:30:38+00:00"
+  },
+  {
+    "day": "2026-12-02",
+    "folder": "2026-12-02_131944",
+    "topic": "Starting early vs saving more later (part 2 of Aarav vs Rohan)",
+    "template": "reel",
+    "hook": "\u20b93,000 vs \u20b99,000 a month. Who wins?",
+    "content_type": "worked example with numbers",
+    "hook_style": "relatable everyday situation",
+    "topic_area": "money habits and mindset",
+    "angle": "educational",
+    "slot": "evening",
+    "post_time": "21:00",
+    "local_day": "2026-12-02",
+    "format": "reel",
+    "sequel_of": "18401967325206558",
+    "reel_engine": "3d",
+    "reel_director": "claude",
+    "reel_format": "Two friends compared + guess who wins (live twin counters, open loop paid off at 70%, loop ending)",
+    "media_id": "18156677518542150",
+    "forced": false,
+    "at": "2026-12-02T14:01:37+00:00"
   }
 ]
