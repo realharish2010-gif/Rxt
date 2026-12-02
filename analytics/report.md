@@ -1,8 +1,8 @@
 # What works on Instagram
 
-Updated 2026-12-02 01:39 UTC. Each post is measured once, 3 days after it goes out. Score = 1x reach + 5x shares + 3x saved + 2x comments + 1x likes; "vs typical" compares it to the median of the last 30 measured posts.
+Updated 2026-12-02 06:39 UTC. Each post is measured once, 3 days after it goes out. Score = 1x reach + 5x shares + 3x saved + 2x comments + 1x likes; "vs typical" compares it to the median of the last 30 measured posts.
 
-Measured posts: **16**
+Measured posts: **17**
 
 ## Best performers
 
@@ -20,16 +20,16 @@ Measured posts: **16**
 |---|---|---|---|---|---|---|---|---|---|---|
 | 2026-11-28 [Building an emergency buffer and paying off debt don't have to be mutually exclusive.](https://www.instagram.com/p/DgSaTxMEReh/) | simple explainer | bold clear statement | financial goals and planning | ? | 3 | 0 | 0 | 1 | 0 | 0.25x |
 | 2026-11-28 [Do your childhood money habits control you?](https://www.instagram.com/p/DgR3KBhFDdY/) | simple explainer | direct question | money habits and mindset | collage | 3 | 0 | 0 | 1 | 0 | 0.25x |
+| 2026-11-29 [A pay raise does not always mean more wealth.](https://www.instagram.com/p/DgT2WYSiUn2/) | simple explainer | bold clear statement | financial goals and planning | ribbon | 3 | 0 | 0 | 2 | 0 | 0.31x |
 | 2026-11-28 [How to Keep Your Bank Account Safe](https://www.instagram.com/p/DgRXdosEvVq/) | worked example with numbers | bold clear statement | money habits and mindset | ribbon | 4 | 0 | 0 | 2 | 0 | 0.38x |
 | 2026-11-27 [3 Facts About Your Credit Score Updates](https://www.instagram.com/p/DgOrrx_m6ra/) | simple explainer | number or list | credit | spray | 4 | 0 | 2 | 1 | 0 | 0.94x |
-| 2026-11-27 [Most financial scams rely on one simple trick](https://www.instagram.com/p/DgOZwJVG8Jb/) | step-by-step how-to | surprising but true fact | money habits and mindset | arches | 4 | 0 | 2 | 1 | 0 | 0.94x |
 
 ## Format (carousel or Reel)
 
 | Option | Posts | Avg reach | vs typical |
 |---|---|---|---|
 | reel | 3 | 25 | 2.21x |
-| carousel | 13 | 4 | 0.86x |
+| carousel | 14 | 4 | 0.82x |
 
 ## Time slot
 
@@ -37,14 +37,13 @@ Measured posts: **16**
 |---|---|---|---|
 | evening | 3 | 9 | 1.06x |
 | extra | 4 | 4 | 1.02x |
-| morning | 3 | 7 | 0.94x |
+| morning | 4 | 6 | 0.78x |
 | midday | 3 | 4 | 0.75x |
 
 ## Posting time
 
 | Option | Posts | Avg reach | vs typical |
 |---|---|---|---|
-| 08:30 | 1 | 14 | 1.50x |
 | 18:34 | 1 | 4 | 1.06x |
 | 19:47 | 1 | 4 | 1.06x |
 | 13:00 | 1 | 4 | 1.00x |
@@ -53,6 +52,7 @@ Measured posts: **16**
 | 12:30 | 1 | 4 | 1.00x |
 | 20:01 | 1 | 4 | 0.94x |
 | 07:30 | 1 | 4 | 0.94x |
+| 08:30 | 2 | 8 | 0.91x |
 | 09:30 | 1 | 4 | 0.38x |
 | 14:00 | 1 | 3 | 0.25x |
 
@@ -65,7 +65,7 @@ Measured posts: **16**
 | general trends | 2 | 9 | 1.25x |
 | quick rule of thumb | 1 | 5 | 1.12x |
 | promotional | 1 | 4 | 1.00x |
-| simple explainer | 8 | 4 | 0.84x |
+| simple explainer | 9 | 4 | 0.78x |
 | worked example with numbers | 1 | 4 | 0.38x |
 
 ## Hook style
@@ -73,8 +73,8 @@ Measured posts: **16**
 | Option | Posts | Avg reach | vs typical |
 |---|---|---|---|
 | relatable everyday situation | 3 | 9 | 1.31x |
-| bold clear statement | 7 | 10 | 1.16x |
 | common mistake | 1 | 4 | 1.06x |
+| bold clear statement | 8 | 9 | 1.05x |
 | myth-busting | 1 | 4 | 1.00x |
 | surprising but true fact | 1 | 4 | 0.94x |
 | number or list | 1 | 4 | 0.94x |
@@ -89,7 +89,7 @@ Measured posts: **16**
 | debt | 1 | 4 | 1.06x |
 | credit | 2 | 4 | 1.03x |
 | saving | 1 | 5 | 1.00x |
-| financial goals and planning | 5 | 6 | 0.96x |
+| financial goals and planning | 6 | 5 | 0.85x |
 
 ## Template
 
@@ -99,8 +99,8 @@ Measured posts: **16**
 | brutal | 2 | 4 | 1.03x |
 | arches | 2 | 4 | 0.97x |
 | spray | 2 | 4 | 0.97x |
-| ribbon | 2 | 4 | 0.72x |
 | collage | 2 | 4 | 0.62x |
+| ribbon | 3 | 4 | 0.58x |
 
 ## Angle
 
@@ -108,8 +108,8 @@ Measured posts: **16**
 |---|---|---|---|
 | general trends | 2 | 9 | 1.25x |
 | promotional | 1 | 4 | 1.00x |
-| trend-tied | 4 | 4 | 0.84x |
 | educational | 4 | 4 | 0.81x |
+| trend-tied | 5 | 4 | 0.74x |
 
 ## Promotional angle
 
@@ -124,5 +124,5 @@ Measured posts: **16**
 | evening | - | - | - | 1.00x (1) |
 | extra | 1.03x (2) | 1.00x (2) | - | - |
 | midday | 0.25x (1) | 1.00x (1) | 1.00x (1) | - |
-| morning | 0.94x (1) | 0.38x (1) | 1.50x (1) | - |
+| morning | 0.94x (1) | 0.34x (2) | 1.50x (1) | - |
 

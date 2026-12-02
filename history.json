@@ -464,5 +464,30 @@
     "reel_format": "Checklist + guess the number (live cart counter, open loop, loop ending, two roommates compared)",
     "slot": "morning",
     "post_time": "08:30"
+  },
+  {
+    "day": "2026-12-02",
+    "topic": "Bank closed for a day (strike or holiday): a 3-step backup plan with a small cash buffer and a second way to pay",
+    "template": "reel",
+    "content_type": "step-by-step how-to",
+    "hook_style": "number or list",
+    "topic_area": "money habits and mindset",
+    "angle": "trend-tied",
+    "format": "reel",
+    "hook": "BANK CLOSED TOMORROW? 3 steps to stay ready.",
+    "local_day": "2026-12-02",
+    "trend": {
+      "id": "bank-strike-on-dec-3-why-are-employees-protesting-and-will-b",
+      "headline": "Bank strike on Dec 3: Why are employees protesting and will banking services be affected - CNBC TV18",
+      "source": "CNBC TV18",
+      "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxPaHNQYldTNEc4N2p4R29SUmMtNjk4X2tMQlRobTJnVHdKX0QxSDUyMS1raDJZZTd3RG1LV2d1U2lBS0pkczFhU25QcWxHR3FMWnEzZjFZa256NGJTWTZfLVEyREtPVE43cUVmRndNV3lMRGg1U00tT2pTTnM5ZDFid1BZUjlJclNLaVQtV0JwR2FmVVpJSlEzc3NsTDBOcTJDZkM5akJ1d1o1UUdqQl9wZnpVQk54WGt1WmgzaWEwUWlmdnlveVl1TzJiamstNlkta0HSAdcBQVVfeXFMT2FzVEtTQmgzckxJbjdiWE84a2thZ2QzbFVrWkliU2Q1NHc4V0NqNEtGekNVdl9vN09CbDlTLUhEM0Q1bGNFMGJSdFdyOXJQc2xOaEhUVjE2dERob1FCb0VRZ0s5YjJldnZ1emt6NmdLenRyUFRUd0tzRE1SRnJLRWkxbUx6dkZFWUV1TlFWY2QzcExCVHpDZWNydTd6ZXV5YVU2eGpfNUxYREo2TnZNdnBscjJkX0lmeG50dTlPS0tvX3U4LUR0RE9ibUQzZVJEVWJFdEoyVHc?oc=5",
+      "published": "2026-12-02T02:20:50+00:00",
+      "format": "lesson"
+    },
+    "reel_engine": "3d",
+    "reel_director": "claude",
+    "reel_format": "Step-by-step how-to + guess the number (two friends compared, live cash counter, open loop, loop ending)",
+    "slot": "midday",
+    "post_time": "13:00"
   }
 ]
