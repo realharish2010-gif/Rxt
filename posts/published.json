@@ -523,5 +523,26 @@
     "media_id": "18117301793136671",
     "forced": true,
     "at": "2026-12-01T14:27:59+00:00"
+  },
+  {
+    "day": "2026-12-02",
+    "folder": "2026-12-02_014311",
+    "topic": "Budgeting: a 4-question checklist before you hit BUY on a late-night sale cart",
+    "template": "reel",
+    "hook": "11:47 PM. Thumb on BUY NOW\u2026",
+    "content_type": "checklist",
+    "hook_style": "relatable everyday situation",
+    "topic_area": "budgeting",
+    "angle": "educational",
+    "slot": "morning",
+    "post_time": "08:30",
+    "local_day": "2026-12-02",
+    "format": "reel",
+    "reel_engine": "3d",
+    "reel_director": "claude",
+    "reel_format": "Checklist + guess the number (live cart counter, open loop, loop ending, two roommates compared)",
+    "media_id": "17869733247678288",
+    "forced": false,
+    "at": "2026-12-02T03:00:31+00:00"
   }
 ]

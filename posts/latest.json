@@ -8,7 +8,7 @@
   "topic_area": "budgeting",
   "angle": "educational",
   "format": "reel",
-  "hook": "11:47 PM. Thumb on BUY NOW…",
+  "hook": "11:47 PM. Thumb on BUY NOW\u2026",
   "local_day": "2026-12-02",
   "reel_engine": "3d",
   "reel_director": "claude",
@@ -23,7 +23,7 @@
     "template": "best so far (1.03x typical over 2 posts)",
     "format": "the day's plan gives the morning slot a Reel"
   },
-  "caption": "11:47 PM. Thumb on BUY NOW… 🛒\nBefore you tap, run 4 quick checks:\n1️⃣ Is it in this month's budget?\n2️⃣ Do I already own one that works?\n3️⃣ Would I still buy it at full price?\n4️⃣ Will I still want it tomorrow? (Sleep on it.)\nIn this example cart, 4 of 6 items failed and ₹5,796 stayed in the account. If every month went like that, that's ₹69,552 a year, just from plain saving. Example prices only.\nAre you BUY NOW or SLEEP ON IT? Comment BUY or WAIT 👇 Save this for the next sale, and follow RXT for better financial health.\n#Budgeting #MoneyHabits #PersonalFinanceIndia #SaveMoney #FinancialLiteracy #RXT\n\nEducational content only. This is not personalised financial advice.",
+  "caption": "11:47 PM. Thumb on BUY NOW\u2026 \ud83d\uded2\nBefore you tap, run 4 quick checks:\n1\ufe0f\u20e3 Is it in this month's budget?\n2\ufe0f\u20e3 Do I already own one that works?\n3\ufe0f\u20e3 Would I still buy it at full price?\n4\ufe0f\u20e3 Will I still want it tomorrow? (Sleep on it.)\nIn this example cart, 4 of 6 items failed and \u20b95,796 stayed in the account. If every month went like that, that's \u20b969,552 a year, just from plain saving. Example prices only.\nAre you BUY NOW or SLEEP ON IT? Comment BUY or WAIT \ud83d\udc47 Save this for the next sale, and follow RXT for better financial health.\n#Budgeting #MoneyHabits #PersonalFinanceIndia #SaveMoney #FinancialLiteracy #RXT\n\nEducational content only. This is not personalised financial advice.",
   "cover_ms": 17050,
   "render": {
     "duration": 23.6,
@@ -47,5 +47,5 @@
     "model": "opus"
   },
   "run_id": "46788732465",
-  "posted": false
+  "posted": true
 }
