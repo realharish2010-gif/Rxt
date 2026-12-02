@@ -31,7 +31,7 @@
     "template": "testing (rotation)",
     "format": "the day's plan gives the midday slot a Reel"
   },
-  "caption": "Bank closed tomorrow? 3 steps to stay ready 🏦\nWith a bank strike in the news, here's a simple routine for any day the branch is shut (strike, holiday or a server hiccup):\n1️⃣ Do branch work today: deposits, cheques, anything that needs the counter.\n2️⃣ Keep a second way to pay, like UPI or a card linked to a second account, in case one doesn't work.\n3️⃣ Keep a small cash buffer for a few days of essentials. In our example, ₹500 a day × 3 days = ₹1,500 for chai, auto and groceries. Plan for your own daily needs.\nAre you READY or RUSHING? Comment READY or RUSH 👇 Save this for the next bank holiday, and follow RXT for better financial health.\n#MoneyHabits #CashBuffer #PersonalFinanceIndia #FinancialLiteracy #BankHoliday #RXT\n\nEducational content only. This is not personalised financial advice.",
+  "caption": "Bank closed tomorrow? 3 steps to stay ready \ud83c\udfe6\nWith a bank strike in the news, here's a simple routine for any day the branch is shut (strike, holiday or a server hiccup):\n1\ufe0f\u20e3 Do branch work today: deposits, cheques, anything that needs the counter.\n2\ufe0f\u20e3 Keep a second way to pay, like UPI or a card linked to a second account, in case one doesn't work.\n3\ufe0f\u20e3 Keep a small cash buffer for a few days of essentials. In our example, \u20b9500 a day \u00d7 3 days = \u20b91,500 for chai, auto and groceries. Plan for your own daily needs.\nAre you READY or RUSHING? Comment READY or RUSH \ud83d\udc47 Save this for the next bank holiday, and follow RXT for better financial health.\n#MoneyHabits #CashBuffer #PersonalFinanceIndia #FinancialLiteracy #BankHoliday #RXT\n\nEducational content only. This is not personalised financial advice.",
   "cover_ms": 14800,
   "render": {
     "duration": 22.4,
@@ -57,5 +57,5 @@
     "model": "opus"
   },
   "run_id": "46826135112",
-  "posted": false
+  "posted": true
 }
