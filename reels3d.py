@@ -558,8 +558,22 @@ def brief(chosen, history, remake=None):
     lines = [f"Brand: {CFG['brand']} ({CFG['handle']}). Audience and business: {CFG['niche']}",
              f"Voice: {CFG.get('voice', '')}",
              f"RULES (always win): {CFG.get('rules', '')}",
-             f"Content type: {chosen.get('content_type') or chosen.get('angle')}; topic area: {chosen.get('topic_area')}; hook style: {chosen.get('hook_style')}",
              f"Call to action to end on (in your own words): {CFG.get('cta')}"]
+    idea, sequel = chosen.get("reel_idea"), chosen.get("sequel")
+    if sequel:
+        lines.append(
+            f"THIS REEL IS A SEQUEL of our Reel that won on views ({sequel['views']} views; a typical Reel gets "
+            f"~{sequel['typical']}): {sequel.get('permalink')}\nIts caption: {sequel.get('caption', '')!r}\n"
+            "Keep exactly what made it work (the same kind of comparison or daily-amount idea, one giant ₹ reveal, "
+            "the same kind of comment question) but make it new: new characters, new numbers, new setting and a "
+            "fresh look, so it feels like part 2, not a copy. If it is one of the Reels in reel3d/reference/, "
+            "study that one closely.")
+    elif idea:
+        lines.append(f"BUILD THIS IDEA from the idea bank (#{idea[0]}): {idea[1]}\nMake it your own, but keep it to "
+                     "this one idea, ending on one big ₹ reveal.")
+    else:
+        lines.append(f"Content type: {chosen.get('content_type') or chosen.get('angle')}; topic area: "
+                     f"{chosen.get('topic_area')}; hook style: {chosen.get('hook_style')}")
     t = chosen.get("trend")
     if t:
         lines.append(f"Tie it to this trend: {t.get('headline')} ({t.get('source')}, {t.get('link')}). "
@@ -580,21 +594,23 @@ def brief(chosen, history, remake=None):
     if past:
         lines.append("Recent Reels (do something different in idea, format and look): "
                      + "; ".join(f"{h.get('topic')} [{h.get('reel_format', '?')}]" for h in past))
-    try:  # what has actually worked: our Claude-made Reels ranked by format, best hooks first
-        mine = [p for p in learning.scored(learning.measured_posts()) if p.get("reel_format")]
-        if mine:
-            rows = learning.ranking(mine, "reel_format")
-            lines.append("How your past Reel formats performed (1.0 = a typical post; lean toward what works, "
-                         "but still try new formats sometimes): " + "; ".join(f"{o}: {r:.2f}x over {n}" for o, r, n, _ in rows[:8]))
-            best = sorted(mine, key=lambda p: p["rel"], reverse=True)[:3]
-            lines.append("Best Reel hooks so far: " + "; ".join(f"{p.get('hook')!r} ({p['rel']:.2f}x)" for p in best))
+    try:  # what has actually worked: Reels judged on views (Harish, 2026-12-02), our uploads included
+        recs = sorted(learning.load_views().values(), key=lambda r: r["posted_at"])[-20:]
+        rows = [(r, r.get("views_7d") or r.get("views_1d") or 0) for r in recs]
+        if len(rows) >= 3:
+            rows.sort(key=lambda x: x[1], reverse=True)
+            name = lambda r: r.get("hook") or (r.get("caption") or "").split("\n")[0][:90]
+            lines.append("Our recent Reels by views (learn from the top ones, avoid what the bottom ones did): "
+                         + "; ".join(f"{name(r)!r}: {v} views" for r, v in rows[:5])
+                         + " ... lowest: " + "; ".join(f"{name(r)!r}: {v}" for r, v in rows[-3:]))
     except Exception as e:
-        print("Reel format stats unavailable:", e)
+        print("Reel view stats unavailable:", e)
     lines.append("Topics already covered recently (pick a fresh one): " + "; ".join(h.get("topic", "") for h in history[-30:]))
-    try:
-        lines.append(learning.prompt_block(chosen))
-    except Exception:
-        pass
+    if not (idea or sequel):  # carousel learnings (content types, hooks) only steer non-bank Reels
+        try:
+            lines.append(learning.prompt_block(chosen))
+        except Exception:
+            pass
     return "\n".join(lines)
 
 
@@ -807,8 +823,24 @@ def build(history, chosen, ask, outdir, remake=None):
     return None
 
 
+MAX_HASHTAGS = 5  # like our winning Reels (Harish, 2026-12-02)
+
+
+def trim_hashtags(text, keep=MAX_HASHTAGS):
+    """Keeps the first `keep` hashtags and drops the rest (and any line left empty by that)."""
+    import re
+    seen = 0
+
+    def one(m):
+        nonlocal seen
+        seen += 1
+        return m.group(0) if seen <= keep else ""
+    out = re.sub(r"(?<!\w)#\w+", one, text)
+    return "\n".join(re.sub(r"[ \t]{2,}", " ", l).rstrip() for l in out.split("\n")).strip()
+
+
 def caption(script):
-    return (script["caption"].strip() + "\n\n" + CFG.get("caption_footer", "")).strip()
+    return (trim_hashtags(script["caption"].strip()) + "\n\n" + CFG.get("caption_footer", "")).strip()
 
 
 # ---------------------------------------------------------------- CLI

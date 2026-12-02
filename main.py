@@ -444,21 +444,39 @@ def make_reel(history, chosen, why, slot, post_time, local):
         return False
     chosen, why = dict(chosen), {**why, "format": reason}
     picked = slots.slot_choice(slot, local).get("type", "auto") if slot else "auto"
-    remake = reels.pick_remake(history, posts)
-    if remake and picked != "auto" and (remake.get("angle") or "educational") != picked:
-        remake = None  # the day's plan picked this slot's content type; a remake of another type won't do
-    if remake and remake.get("promo_angle"):
-        # a promotional remake counts towards the daily promotional cap like any other promo post
-        promos_today = slots.types_today(history, local).count("promotional")
-        if promos_today >= slots.settings()["max_promotional_per_day"]:
-            print(f"Not remaking a promotional post: today already has {promos_today} promotional post(s)")
-            remake = None
-    if remake:  # a proven carousel, retold as a Reel: same type, hook style and topic area
-        chosen.update(trend=None, promo_angle=remake.get("promo_angle"),
-                      angle=remake.get("angle") or "educational",
-                      **{d: remake[d] for d in learning.DIMENSIONS if remake.get(d)})
-        why["remake"] = f"remaking a carousel that scored {remake['rel']:.2f}x typical: {remake.get('topic')}"
-        print("Remake:", why["remake"])
+    remake = None
+    bank = reels.settings().get("topics") == "bank" and picked not in ("promotional", "trend-tied")
+    if bank:
+        # Harish (2026-12-02): Reels come from the idea bank (big-number ideas first) or are a sequel
+        # of a Reel that clearly won on views. News, checklists and promos stay carousels; only a
+        # slot set by hand to promotional or trend-tied on the Slots page still gets one as a Reel.
+        sequel = reels.pick_sequel(history)
+        chosen.update(trend=None, promo_angle=None, angle="educational", content_type="worked example with numbers",
+                      reel_idea=None, sequel=None)
+        if sequel:
+            chosen["sequel"] = sequel
+            why["idea"] = f"sequel of a winning Reel ({sequel['views']} views, typical {sequel['typical']}): {sequel.get('hook') or sequel.get('caption', '')[:80]}"
+        else:
+            n, idea, part = reels.pick_idea(history)
+            chosen["reel_idea"] = (n, idea)
+            why["idea"] = f"idea bank {part} list #{n}: {idea}"
+        print("Reel idea:", why["idea"])
+    else:
+        remake = reels.pick_remake(history, posts)
+        if remake and picked != "auto" and (remake.get("angle") or "educational") != picked:
+            remake = None  # the day's plan picked this slot's content type; a remake of another type won't do
+        if remake and remake.get("promo_angle"):
+            # a promotional remake counts towards the daily promotional cap like any other promo post
+            promos_today = slots.types_today(history, local).count("promotional")
+            if promos_today >= slots.settings()["max_promotional_per_day"]:
+                print(f"Not remaking a promotional post: today already has {promos_today} promotional post(s)")
+                remake = None
+        if remake:  # a proven carousel, retold as a Reel: same type, hook style and topic area
+            chosen.update(trend=None, promo_angle=remake.get("promo_angle"),
+                          angle=remake.get("angle") or "educational",
+                          **{d: remake[d] for d in learning.DIMENSIONS if remake.get(d)})
+            why["remake"] = f"remaking a carousel that scored {remake['rel']:.2f}x typical: {remake.get('topic')}"
+            print("Remake:", why["remake"])
     if reels.settings().get("topics") == "own" and picked == "auto":
         # Reels pick their own fun, relatable money topic: no news or promotional Reels (those
         # stay carousels); a pop-culture trend can still be the hook
@@ -499,6 +517,10 @@ def make_reel(history, chosen, why, slot, post_time, local):
         trends.mark_used(t["id"])
     if remake:
         tags["remake_of"] = remake["media_id"]
+    if chosen.get("reel_idea"):
+        tags["reel_idea"] = chosen["reel_idea"][0]
+    if chosen.get("sequel"):
+        tags["sequel_of"] = chosen["sequel"]["media_id"]
     if info.get("engine") == "reel3d":  # a 3D Reel: who directed it and which trend format it rode
         # reel_engine, not reel_style: reel_style marks ready-made queue posts, which learning skips
         tags.update(reel_engine="3d", reel_director=info.get("director"), reel_format=(quality or {}).get("format"))

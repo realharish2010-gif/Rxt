@@ -26,6 +26,7 @@ CFG = json.loads((ROOT / "config.json").read_text())
 DIR = ROOT / "analytics"
 STORE = DIR / "insights.json"  # one record per measured post, keyed by Instagram media id
 REPORT = DIR / "report.md"  # human-readable summary of what works
+VIEWS = DIR / "reel_views.json"  # every Reel's views at 1 and 7 days (ours and uploads), keyed by media id
 PUBLISHED = ROOT / "posts" / "published.json"
 GRAPH = os.environ.get("IG_GRAPH", "https://graph.facebook.com/v27.0")
 METRICS = ["reach", "saved", "shares", "likes", "comments"]
@@ -57,7 +58,7 @@ DIMENSIONS = {"content_type": "content_types", "hook_style": "hook_styles", "top
 # promotional = a creative post about RXT itself (promo.py), told through a promo_angle
 ANGLES = ["educational", "trend-tied", "general trends", "promotional"]
 OLD_ANGLES = {"evergreen": "educational"}  # earlier name, still found in older logs
-TAGS = (*DIMENSIONS, "angle", "promo_angle", "trend", "slot", "post_time", "local_day", "format", "remake_of", "reel_style", "reel_engine", "reel_director", "reel_format", "source", "trial")  # what each post is logged with, besides topic/template/hook
+TAGS = (*DIMENSIONS, "angle", "promo_angle", "trend", "slot", "post_time", "local_day", "format", "remake_of", "reel_idea", "sequel_of", "reel_style", "reel_engine", "reel_director", "reel_format", "source", "trial")  # what each post is logged with, besides topic/template/hook
 LABELS = {"content_type": "Content type", "hook_style": "Hook style", "topic_area": "Topic area",
           "template": "Template", "angle": "Angle", "promo_angle": "Promotional angle",
           "slot": "Time slot", "post_time": "Posting time", "format": "Format (carousel or Reel)"}
@@ -70,6 +71,10 @@ def settings():
 
 def now():
     return dt.datetime.now(dt.timezone.utc)
+
+
+def load_views():
+    return json.loads(VIEWS.read_text()) if VIEWS.exists() else {}
 
 
 def load_store():
@@ -213,6 +218,7 @@ def sync(classify=None):
             })
             store[m["id"]] = rec
             print(f"Measured {m['id']} ({rec.get('topic', 'untitled')}): {metrics}")
+        track_views(media, log)
     except GraphError as e:
         if any(x in str(e.err).lower() for x in ("api access blocked", "action is blocked", "5258005", "2207051")):
             status = ("Instagram is temporarily blocking this account's API activity (not a permissions "
@@ -230,6 +236,42 @@ def sync(classify=None):
     DIR.mkdir(exist_ok=True)
     STORE.write_text(json.dumps(store, indent=2, ensure_ascii=False))
     write_report(store, status)
+
+
+def track_views(media, log):
+    """Reel views at 1 and 7 days, for every Reel including our own uploads (Harish, 2026-12-02).
+    Reels are judged on views; reach-based scoring stays for carousels. Two calls per Reel in all."""
+    views, changed = load_views(), False
+    for m in media:
+        if m.get("media_type") != "VIDEO":
+            continue
+        posted = parse_time(m["timestamp"])
+        age = (now() - posted).total_seconds() / 86400
+        rec = views.get(m["id"], {})
+        todo = [k for k, d in (("views_1d", 1), ("views_7d", 7)) if age >= d and k not in rec]
+        if not todo:
+            continue
+        try:
+            row = graph_get(f"{m['id']}/insights", metric="views")["data"][0]
+            v = (row.get("values") or [{}])[0].get("value") if "values" in row else row.get("total_value", {}).get("value")
+        except (GraphError, IndexError, KeyError) as e:
+            if isinstance(e, GraphError) and e.permission:
+                raise
+            print(f"Views unavailable for {m['id']}: {e}")
+            continue
+        meta = match_log(m, posted, log)
+        rec.update({"media_id": m["id"], "posted_at": posted.isoformat(), "permalink": m.get("permalink"),
+                    "caption": (m.get("caption") or "")[:400],
+                    **{k: meta[k] for k in ("topic", "hook", "folder", "source", "reel_idea", "sequel_of", "reel_format") if meta.get(k)}})
+        for k in todo:  # a 7-day reading taken late also fills a missing 1-day one, marked with its age
+            rec[k] = int(v or 0)
+            rec[k + "_age"] = round(age, 1)
+        views[m["id"]] = rec
+        changed = True
+        print(f"Reel views {m['id']} at {age:.1f} days: {v}")
+    if changed:
+        DIR.mkdir(exist_ok=True)
+        VIEWS.write_text(json.dumps(views, indent=2, ensure_ascii=False))
 
 
 def tag_missing(store, classify):
