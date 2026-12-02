@@ -326,10 +326,10 @@ export function land(lt, {height = 8, fall = .35} = {}) {
 
 /** The opening hype kit: every "hit" (a slam, a landing, a reveal) gets a flash, a screen shake, a
  *  camera punch-in and a sound; coins burst past the lens from the first frame; rays spin behind.
- *  fx = new HookFX({hits: [0, .5, .9, 1.4]}); call fx.at(t) every frame AFTER you aim the camera;
+ *  fx = new HookFX({hits: [0, .55, 1.05, 1.6]}); call fx.at(t) every frame AFTER you aim the camera;
  *  add ...fx.events() to your events. Hits can be anywhere (use it again for the payoff). */
 export class HookFX {
-  constructor({hits = [0, .5, 1], burst = true, rays = true, punch = 7} = {}) {
+  constructor({hits = [0, .55, 1.1], burst = true, rays = true, punch = 7} = {}) {
     this.hits = hits; this.punch = punch;
     if (burst) { this.fly = new FlyBy({n: 40}); scene.add(this.fly.g); }
     if (rays) { this.rays = new Rays({color: '#fff6c8'}); scene.add(this.rays.g); }
