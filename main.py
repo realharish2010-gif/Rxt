@@ -445,11 +445,12 @@ def make_reel(history, chosen, why, slot, post_time, local):
     chosen, why = dict(chosen), {**why, "format": reason}
     picked = slots.slot_choice(slot, local).get("type", "auto") if slot else "auto"
     remake = None
-    bank = reels.settings().get("topics") == "bank" and picked not in ("promotional", "trend-tied")
+    bank = reels.settings().get("topics") == "bank"
     if bank:
-        # Harish (2026-12-02): Reels come from the idea bank (big-number ideas first) or are a sequel
-        # of a Reel that clearly won on views. News, checklists and promos stay carousels; only a
-        # slot set by hand to promotional or trend-tied on the Slots page still gets one as a Reel.
+        # Harish (2026-12-02): Reels always come from the idea bank (big-number ideas first) or are a
+        # sequel of a Reel that clearly won on views. News, checklists and promos stay carousels, even
+        # when a Reel slot's content type was set by hand on the Slots page (he doesn't want a slip
+        # there to turn a promo or news topic into a Reel).
         try:
             sequel = reels.pick_sequel(history)
         except Exception as e:  # bad view data must not cost the slot its Reel
