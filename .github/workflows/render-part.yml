@@ -1,0 +1,65 @@
+name: Render part of a Reel
+run-name: ${{ inputs.title }}
+# A helper machine for a Reel render (render_farm.py). The calendar run starts a few of these,
+# each renders a stretch of frames, and the calendar run joins them into the one video.
+# Nobody needs to start this by hand; if one fails the calendar run renders that part itself.
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: "The throwaway refs/render/... commit that holds the scene"
+        required: true
+      scene:
+        description: "scene.js path in the repo"
+        required: true
+      start:
+        description: "First frame"
+        required: true
+      end:
+        description: "One past the last frame"
+        required: true
+      blur:
+        description: "Motion blur sub-frames"
+        default: "1"
+      browsers:
+        description: "Browsers at once"
+        default: "2"
+      title:
+        description: "Run name (the calendar run finds its helpers by it)"
+        required: true
+      name:
+        description: "Artifact name for the frames"
+        required: true
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: |
+          pip install -r requirements.txt
+          playwright install --with-deps chromium
+          (cd reel3d && npm ci --no-audit --no-fund)
+      - name: Render frames
+        run: python reels3d.py frames "$SCENE" "$START" "$END" "$BLUR" frames "$BROWSERS"
+        env:
+          SCENE: ${{ inputs.scene }}
+          START: ${{ inputs.start }}
+          END: ${{ inputs.end }}
+          BLUR: ${{ inputs.blur }}
+          BROWSERS: ${{ inputs.browsers }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ inputs.name }}
+          path: frames/*.jpg
+          compression-level: 0  # JPEGs don't shrink; skip the work
+          retention-days: 1
+          if-no-files-found: error

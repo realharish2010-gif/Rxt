@@ -1,0 +1,207 @@
+"""Helper machines for rendering a 3D Reel (Harish, 2026-12-02: rendering took 70 of 100 minutes).
+
+The calendar run renders the start of the Reel itself and asks GitHub for a few more machines
+(workflow render-part.yml) to render the rest at the same time. Each helper renders its frames as
+the same JPEGs the calendar run would have made and hands them back as a run artifact; the
+calendar run feeds every frame, in order, into the one ffmpeg encode, so the video is the same as
+a render on one machine.
+
+Nothing here can cost a post: if a helper can't be started, fails, or is too slow, the calendar
+run renders that part itself (see Farm.takeover).
+
+How a helper gets the scene: scene.js is not in git yet while the Reel is being made, so the run
+pushes a throwaway commit with the post's folder to refs/render/<tag> (not a branch, so nothing
+else sees it) and deletes it when the render is done.
+"""
+import io
+import os
+import pathlib
+import subprocess
+import threading
+import time
+import zipfile
+
+ROOT = pathlib.Path(__file__).parent
+WORKFLOW = "render-part.yml"
+API = "https://api.github.com"
+
+
+def available():
+    """Helpers only exist inside GitHub Actions, with a token that can start workflows."""
+    return bool(os.environ.get("GITHUB_ACTIONS") and os.environ.get("GH_TOKEN") and os.environ.get("GITHUB_REPOSITORY"))
+
+
+def _gh(method, path, **kw):
+    import requests
+    r = requests.request(method, API + path, timeout=kw.pop("timeout", 30), headers={
+        "Authorization": "Bearer " + os.environ["GH_TOKEN"], "Accept": "application/vnd.github+json",
+        "X-GitHub-Api-Version": "2022-11-28", "User-Agent": "rxt-reel-render"}, **kw)
+    if r.status_code >= 400:
+        raise RuntimeError(f"GitHub {method} {path}: {r.status_code} {r.text[:300]}")
+    return r
+
+
+def _git(*args, env=None):
+    return subprocess.run(["git", *args], cwd=ROOT, check=True, capture_output=True, text=True,
+                          env={**os.environ, **(env or {})}).stdout.strip()
+
+
+def push_scene(folder, tag):
+    """A commit of HEAD plus the post folder (minus videos and stills), pushed to refs/render/<tag>."""
+    folder = pathlib.Path(folder).resolve()
+    index = ROOT / ".git" / f"render-{tag}.index"
+    who = {"GIT_AUTHOR_NAME": "carousel-bot", "GIT_AUTHOR_EMAIL": "carousel-bot@users.noreply.github.com",
+           "GIT_COMMITTER_NAME": "carousel-bot", "GIT_COMMITTER_EMAIL": "carousel-bot@users.noreply.github.com"}
+    env = {**who, "GIT_INDEX_FILE": str(index)}
+    try:
+        _git("read-tree", "HEAD", env=env)
+        files = [p.relative_to(ROOT.resolve()).as_posix() for p in folder.rglob("*") if p.is_file()
+                 and p.suffix not in (".mp4", ".wav") and "stills" not in p.relative_to(folder).parts
+                 and p.stat().st_size < 20e6]
+        _git("add", "-f", "--", *files, env=env)
+        tree = _git("write-tree", env=env)
+        sha = _git("commit-tree", tree, "-p", "HEAD", "-m", f"Reel scene for render {tag} (throwaway)", env=env)
+    finally:
+        index.unlink(missing_ok=True)
+    _git("push", "-q", "origin", f"{sha}:refs/render/{tag}")
+    return sha
+
+
+def drop_scene(tag):
+    try:
+        _git("push", "-q", "origin", f":refs/render/{tag}")
+    except Exception as e:
+        print(f"  (could not delete refs/render/{tag}: {e})")
+
+
+class Farm:
+    """Starts the helpers, then lands each helper's frames in `tmp` as NNNNN.jpg.
+
+    parts: {k: (start, end)} for the helpers. takeover(k, start, end) is called (once per part)
+    when a helper can't deliver, so the caller renders that part itself."""
+
+    def __init__(self, scene, parts, blur, browsers, tmp, takeover, started_minutes=8, done_minutes=30):
+        self.scene, self.parts, self.blur, self.browsers = pathlib.Path(scene).resolve(), parts, blur, browsers
+        self.tmp, self.takeover = pathlib.Path(tmp), takeover
+        self.repo = os.environ["GITHUB_REPOSITORY"]
+        self.tag = f"{os.environ.get('GITHUB_RUN_ID', 'local')}-{os.environ.get('GITHUB_RUN_ATTEMPT', '1')}-{int(time.time()) % 100000}"
+        self.started_minutes, self.done_minutes = started_minutes, done_minutes
+        self.state = {k: "waiting" for k in parts}
+        self.lock = threading.Lock()
+        self.stop = threading.Event()
+        self.thread = None
+
+    def title(self, k):
+        return f"Render {self.tag} part {k}"
+
+    def start(self):
+        """Push the scene and start one helper per part. False if that didn't work (the caller
+        then renders everything itself)."""
+        try:
+            self.sha = push_scene(self.scene.parent, self.tag)
+            ref = os.environ.get("GITHUB_REF_NAME") or "main"
+            rel = self.scene.relative_to(ROOT.resolve()).as_posix()
+            for k, (a, b) in self.parts.items():
+                _gh("POST", f"/repos/{self.repo}/actions/workflows/{WORKFLOW}/dispatches", json={"ref": ref, "inputs": {
+                    "ref": f"refs/render/{self.tag}", "scene": rel, "start": str(a), "end": str(b),
+                    "blur": str(self.blur), "browsers": str(self.browsers), "title": self.title(k), "name": f"frames-{self.tag}-{k}"}})
+        except Exception as e:
+            print(f"::warning::Could not start the render helpers ({str(e)[:300]}); rendering on this machine only")
+            drop_scene(self.tag)
+            return False
+        self.t0 = time.time()
+        self.thread = threading.Thread(target=self._watch, daemon=True)
+        self.thread.start()
+        print(f"  started {len(self.parts)} helper machine(s): " + ", ".join(f"{a}-{b - 1}" for a, b in self.parts.values()), flush=True)
+        return True
+
+    def _give_up(self, k, why):
+        with self.lock:
+            if self.state[k] in ("done", "local"):
+                return
+            self.state[k] = "local"
+        print(f"::warning::Render helper {k} {why}; this machine renders frames {self.parts[k][0]}-{self.parts[k][1] - 1} itself")
+        run = getattr(self, "runs", {}).get(k)
+        if run:
+            try:
+                _gh("POST", f"/repos/{self.repo}/actions/runs/{run}/cancel")
+            except Exception:
+                pass
+        self.takeover(k, *self.parts[k])
+
+    def _runs(self):
+        r = _gh("GET", f"/repos/{self.repo}/actions/workflows/{WORKFLOW}/runs?event=workflow_dispatch&per_page=50").json()
+        by_title = {x.get("display_title"): x for x in r.get("workflow_runs", [])}
+        return {k: by_title.get(self.title(k)) for k in self.parts}
+
+    def _fetch(self, k):
+        name = f"frames-{self.tag}-{k}"
+        arts = _gh("GET", f"/repos/{self.repo}/actions/artifacts?name={name}&per_page=5").json().get("artifacts", [])
+        arts = [a for a in arts if not a.get("expired")]
+        if not arts:
+            return False
+        z = _gh("GET", f"/repos/{self.repo}/actions/artifacts/{arts[0]['id']}/zip", timeout=300)
+        a, b = self.parts[k]
+        with zipfile.ZipFile(io.BytesIO(z.content)) as zf:
+            names = set(zf.namelist())
+            missing = [f for f in range(a, b) if f"{f:05d}.jpg" not in names]
+            if missing:
+                raise RuntimeError(f"{len(missing)} frames missing from its artifact")
+            for f in range(a, b):
+                part = self.tmp / f"{f:05d}.part"
+                part.write_bytes(zf.read(f"{f:05d}.jpg"))
+                part.rename(self.tmp / f"{f:05d}.jpg")
+        return True
+
+    def _watch(self):
+        try:
+            self._watch_loop()
+        except Exception as e:  # never leave the render waiting on a helper nobody is watching
+            for k in self.parts:
+                self._give_up(k, f"could not be watched ({str(e)[:200]})")
+
+    def _watch_loop(self):
+        self.runs, self.empty = {}, {}
+        while not self.stop.is_set() and any(s == "waiting" for s in self.state.values()):
+            mins = (time.time() - self.t0) / 60
+            try:
+                runs = self._runs()
+            except Exception as e:
+                print(f"  (could not read helper runs: {str(e)[:200]})")
+                runs = {}
+            for k, run in runs.items():
+                if self.state[k] != "waiting":
+                    continue
+                if run:
+                    self.runs[k] = run["id"]
+                if run and run["status"] == "completed":
+                    if run.get("conclusion") != "success":
+                        self._give_up(k, f"failed ({run.get('conclusion')}, {run.get('html_url')})")
+                        continue
+                    try:
+                        if self._fetch(k):
+                            with self.lock:
+                                if self.state[k] == "waiting":
+                                    self.state[k] = "done"
+                                    print(f"  helper {k} delivered frames {self.parts[k][0]}-{self.parts[k][1] - 1} ({mins:.1f} min)", flush=True)
+                        else:  # finished, but its artifact isn't listed yet: try again for a minute
+                            self.empty[k] = self.empty.get(k, 0) + 1
+                            if self.empty[k] > 4:
+                                self._give_up(k, "finished without sending its frames")
+                    except Exception as e:
+                        self._give_up(k, f"sent frames that could not be used ({str(e)[:200]})")
+                elif (not run or run["status"] in ("queued", "waiting", "pending", "requested")) and mins > self.started_minutes:
+                    self._give_up(k, f"had not started after {self.started_minutes} minutes")
+                elif mins > self.done_minutes:
+                    self._give_up(k, f"was not done after {self.done_minutes} minutes")
+            self.stop.wait(15)
+
+    def close(self):
+        self.stop.set()
+        for k, s in self.state.items():
+            if s == "waiting" and self.runs.get(k):
+                try:
+                    _gh("POST", f"/repos/{self.repo}/actions/runs/{self.runs[k]}/cancel")
+                except Exception:
+                    pass
+        drop_scene(self.tag)
