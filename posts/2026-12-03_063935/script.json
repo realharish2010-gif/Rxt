@@ -1,0 +1,159 @@
+{
+  "topic": "Starting early and letting compounding work: ₹3,000 a month from 25 to 60",
+  "scenes": [
+    {
+      "type": "hook",
+      "say": "Nobody: Me at 25:",
+      "text": "Nobody: Me at 25:"
+    },
+    {
+      "type": "statement",
+      "say": "RXT • FINANCIAL HEALTH CLINIC",
+      "text": "RXT • FINANCIAL HEALTH CLINIC"
+    },
+    {
+      "type": "statement",
+      "say": "AGE 25 … AGE 60 (live age counter)",
+      "text": "AGE 25 … AGE 60 (live age counter)"
+    },
+    {
+      "type": "statement",
+      "say": "₹3,000 … ₹1.95 crore (live ₹ counter in full digits, e.g. ₹15,13,728, computed in code)",
+      "text": "₹3,000 … ₹1.95 crore (live ₹ counter in full digits, e.g. ₹15,13,728, computed in code)"
+    },
+    {
+      "type": "statement",
+      "say": "you've put in ₹3,000 … ₹12,60,000",
+      "text": "you've put in ₹3,000 … ₹12,60,000"
+    },
+    {
+      "type": "statement",
+      "say": "*calmly watching ₹3,000 a month grow*",
+      "text": "*calmly watching ₹3,000 a month grow*"
+    },
+    {
+      "type": "statement",
+      "say": "Illustration at an assumed 12% yearly return (₹3,000 a month, compounded monthly). Real returns vary and aren't guaranteed.",
+      "text": "Illustration at an assumed 12% yearly return (₹3,000 a month, compounded monthly). Real returns vary and aren't guaranteed."
+    },
+    {
+      "type": "statement",
+      "say": "Guess the total at 60 👀",
+      "text": "Guess the total at 60 👀"
+    },
+    {
+      "type": "statement",
+      "say": "Years go by. Still calm.",
+      "text": "Years go by. Still calm."
+    },
+    {
+      "type": "statement",
+      "say": "bro… it's just ₹3,000 😴",
+      "text": "bro… it's just ₹3,000 😴"
+    },
+    {
+      "type": "statement",
+      "say": "₹10 LAKH",
+      "text": "₹10 LAKH"
+    },
+    {
+      "type": "statement",
+      "say": "Then it starts sprinting…",
+      "text": "Then it starts sprinting…"
+    },
+    {
+      "type": "statement",
+      "say": "BRO. ARE YOU SEEING THIS?!",
+      "text": "BRO. ARE YOU SEEING THIS?!"
+    },
+    {
+      "type": "statement",
+      "say": "₹50 LAKH",
+      "text": "₹50 LAKH"
+    },
+    {
+      "type": "statement",
+      "say": "Me: *sips chai*",
+      "text": "Me: *sips chai*"
+    },
+    {
+      "type": "statement",
+      "say": "₹1 CRORE",
+      "text": "₹1 CRORE"
+    },
+    {
+      "type": "statement",
+      "say": "₹1.95 CRORE",
+      "text": "₹1.95 CRORE"
+    },
+    {
+      "type": "statement",
+      "say": "at 60. From ₹3,000 a month.",
+      "text": "at 60. From ₹3,000 a month."
+    },
+    {
+      "type": "statement",
+      "say": "I only put in ₹12.6 lakh.",
+      "text": "I only put in ₹12.6 lakh."
+    },
+    {
+      "type": "statement",
+      "say": "ok… I'll start tomorrow 😅",
+      "text": "ok… I'll start tomorrow 😅"
+    },
+    {
+      "type": "statement",
+      "say": "Starting NOW… or LATER?",
+      "text": "Starting NOW… or LATER?"
+    },
+    {
+      "type": "statement",
+      "say": "Comment NOW or LATER 👇",
+      "text": "Comment NOW or LATER 👇"
+    },
+    {
+      "type": "statement",
+      "say": "Follow RXT for better financial health",
+      "text": "Follow RXT for better financial health"
+    },
+    {
+      "type": "cta",
+      "say": "Starting NOW… or LATER? Comment NOW or LATER 👇 Follow RXT for better financial health",
+      "text": "Starting NOW… or LATER? Comment NOW or LATER 👇 Follow RXT for better financial health"
+    }
+  ],
+  "caption": "Me at 25, sipping chai while ₹3,000 a month quietly grows to ₹1.95 crore by 60 🍵 Would you start NOW or LATER? Comment NOW or LATER 👇\nI only put in ₹12.6 lakh. Time did the heavy lifting.\nIllustration at an assumed 12% yearly return, compounded monthly. Real returns vary and aren't guaranteed.\n#CompoundInterest #StartEarly #PersonalFinanceIndia #FinancialHealth #RXT",
+  "format": "Nobody: / me at 25 meme + live counter + guess the number (open loop paid off at 69%, loop ending)",
+  "meta": {
+    "topic": "Starting early and letting compounding work: ₹3,000 a month from 25 to 60",
+    "format": "Nobody: / me at 25 meme + live counter + guess the number (open loop paid off at 69%, loop ending)",
+    "idea": "Nobody: / Me at 25: a calm coin buddy sips chai on a night rooftop while ₹3,000 a month (assumed 12% a year) crawls, then sprints to ₹1.95 crore by 60; his friend panics, he just sips chai.",
+    "hook": "Nobody: Me at 25:",
+    "on_screen": [
+      "RXT • FINANCIAL HEALTH CLINIC",
+      "AGE 25 … AGE 60 (live age counter)",
+      "₹3,000 … ₹1.95 crore (live ₹ counter in full digits, e.g. ₹15,13,728, computed in code)",
+      "you've put in ₹3,000 … ₹12,60,000",
+      "*calmly watching ₹3,000 a month grow*",
+      "Illustration at an assumed 12% yearly return (₹3,000 a month, compounded monthly). Real returns vary and aren't guaranteed.",
+      "Guess the total at 60 👀",
+      "Years go by. Still calm.",
+      "bro… it's just ₹3,000 😴",
+      "₹10 LAKH",
+      "Then it starts sprinting…",
+      "BRO. ARE YOU SEEING THIS?!",
+      "₹50 LAKH",
+      "Me: *sips chai*",
+      "₹1 CRORE",
+      "₹1.95 CRORE",
+      "at 60. From ₹3,000 a month.",
+      "I only put in ₹12.6 lakh.",
+      "ok… I'll start tomorrow 😅",
+      "Starting NOW… or LATER?",
+      "Comment NOW or LATER 👇",
+      "Follow RXT for better financial health"
+    ],
+    "cta": "Starting NOW… or LATER? Comment NOW or LATER 👇 Follow RXT for better financial health",
+    "caption": "Me at 25, sipping chai while ₹3,000 a month quietly grows to ₹1.95 crore by 60 🍵 Would you start NOW or LATER? Comment NOW or LATER 👇\nI only put in ₹12.6 lakh. Time did the heavy lifting.\nIllustration at an assumed 12% yearly return, compounded monthly. Real returns vary and aren't guaranteed.\n#CompoundInterest #StartEarly #PersonalFinanceIndia #FinancialHealth #RXT"
+  }
+}

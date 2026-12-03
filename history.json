@@ -507,5 +507,23 @@
     "reel_format": "Two friends compared + guess who wins (live twin counters, open loop paid off at 70%, loop ending)",
     "slot": "evening",
     "post_time": "21:00"
+  },
+  {
+    "day": "2026-12-03",
+    "topic": "Starting early and letting compounding work: \u20b93,000 a month from 25 to 60",
+    "template": "reel",
+    "content_type": "worked example with numbers",
+    "hook_style": "direct question",
+    "topic_area": "budgeting",
+    "angle": "educational",
+    "format": "reel",
+    "hook": "Nobody: Me at 25:",
+    "local_day": "2026-12-03",
+    "reel_idea": 32,
+    "reel_engine": "3d",
+    "reel_director": "claude",
+    "reel_format": "Nobody: / me at 25 meme + live counter + guess the number (open loop paid off at 69%, loop ending)",
+    "slot": "midday",
+    "post_time": "12:30"
   }
 ]

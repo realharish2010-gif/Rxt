@@ -1,18 +1,18 @@
 # What works on Instagram
 
-Updated 2026-12-02 13:19 UTC. Each post is measured once, 3 days after it goes out. Score = 1x reach + 5x shares + 3x saved + 2x comments + 1x likes; "vs typical" compares it to the median of the last 30 measured posts.
+Updated 2026-12-03 06:39 UTC. Each post is measured once, 3 days after it goes out. Score = 1x reach + 5x shares + 3x saved + 2x comments + 1x likes; "vs typical" compares it to the median of the last 30 measured posts.
 
-Measured posts: **18**
+Measured posts: **20**
 
 ## Best performers
 
 | Post | Type | Hook | Topic area | Template | Reach | Saves | Shares | Likes | Comments | vs typical |
 |---|---|---|---|---|---|---|---|---|---|---|
+| 2026-11-30 [Is your money flatlining? 📉💔](https://www.instagram.com/reel/DgWTESUTku0/) | simple explainer | direct question | financial goals and planning | own upload | 111 | 0 | 0 | 4 | 0 | 7.19x |
 | 2026-11-28 [Your money has a pulse.](https://www.instagram.com/reel/DgSw0BPOAG4/) | checklist | bold clear statement | money habits and mindset | ? | 41 | 0 | 1 | 5 | 0 | 3.19x |
 | 2026-11-28 [You're paying for stuff you forgot about.](https://www.instagram.com/reel/DgSsms4sqZc/) | step-by-step how-to | relatable everyday situation | budgeting | ? | 20 | 0 | 1 | 6 | 0 | 1.94x |
+| 2026-11-29 [Your salary lands... and vanishes by the 20th?](https://www.instagram.com/reel/DgVLA1hsn90/) | quick rule of thumb | relatable everyday situation | budgeting | reel-3d | 24 | 0 | 0 | 5 | 0 | 1.81x |
 | 2026-11-26 [Love the giant bubble entrance? Check budgets.](https://www.instagram.com/reel/DgL9ivFIkHU/) | general trends | direct question | financial goals and planning | reel | 14 | 0 | 1 | 5 | 0 | 1.50x |
-| 2026-11-25 [The 50/30/20 rule is a simple way to organize your monthly income.](https://www.instagram.com/p/DgKjdxgl1eZ/) | quick rule of thumb | bold clear statement | budgeting | ? | 5 | 0 | 2 | 3 | 0 | 1.12x |
-| 2026-11-25 [Keeping your credit card utilization low is one of the simplest ways to protect your credit score.](https://www.instagram.com/p/DgKkYENl0NW/) | simple explainer | bold clear statement | credit | ? | 5 | 0 | 2 | 3 | 0 | 1.12x |
 
 ## Worst performers
 
@@ -28,29 +28,30 @@ Measured posts: **18**
 
 | Option | Posts | Avg reach | vs typical |
 |---|---|---|---|
-| reel | 3 | 25 | 2.21x |
+| reel | 5 | 42 | 3.12x |
 | carousel | 15 | 4 | 0.78x |
 
 ## Time slot
 
 | Option | Posts | Avg reach | vs typical |
 |---|---|---|---|
-| evening | 3 | 9 | 1.06x |
+| morning | 5 | 27 | 2.06x |
+| evening | 4 | 13 | 1.25x |
 | extra | 4 | 4 | 1.02x |
-| morning | 4 | 6 | 0.78x |
 | midday | 4 | 4 | 0.62x |
 
 ## Posting time
 
 | Option | Posts | Avg reach | vs typical |
 |---|---|---|---|
+| 07:30 | 2 | 58 | 4.06x |
+| 21:00 | 1 | 24 | 1.81x |
 | 18:34 | 1 | 4 | 1.06x |
 | 19:47 | 1 | 4 | 1.06x |
 | 20:00 | 1 | 4 | 1.00x |
 | 19:58 | 1 | 5 | 1.00x |
 | 12:30 | 1 | 4 | 1.00x |
 | 20:01 | 1 | 4 | 0.94x |
-| 07:30 | 1 | 4 | 0.94x |
 | 08:30 | 2 | 8 | 0.91x |
 | 13:00 | 2 | 4 | 0.62x |
 | 09:30 | 1 | 4 | 0.38x |
@@ -61,40 +62,42 @@ Measured posts: **18**
 | Option | Posts | Avg reach | vs typical |
 |---|---|---|---|
 | checklist | 2 | 22 | 1.72x |
+| quick rule of thumb | 2 | 14 | 1.47x |
 | step-by-step how-to | 2 | 12 | 1.44x |
+| simple explainer | 10 | 15 | 1.42x |
 | general trends | 2 | 9 | 1.25x |
-| quick rule of thumb | 1 | 5 | 1.12x |
 | promotional | 1 | 4 | 1.00x |
-| simple explainer | 9 | 4 | 0.78x |
 | worked example with numbers | 1 | 4 | 0.38x |
 
 ## Hook style
 
 | Option | Posts | Avg reach | vs typical |
 |---|---|---|---|
-| relatable everyday situation | 3 | 9 | 1.31x |
+| direct question | 3 | 43 | 2.98x |
+| relatable everyday situation | 4 | 13 | 1.44x |
 | common mistake | 1 | 4 | 1.06x |
 | bold clear statement | 8 | 9 | 1.05x |
 | surprising but true fact | 1 | 4 | 0.94x |
 | number or list | 1 | 4 | 0.94x |
-| direct question | 2 | 8 | 0.88x |
 | myth-busting | 2 | 4 | 0.62x |
 
 ## Topic area
 
 | Option | Posts | Avg reach | vs typical |
 |---|---|---|---|
-| budgeting | 3 | 10 | 1.35x |
+| financial goals and planning | 7 | 20 | 1.76x |
+| budgeting | 4 | 13 | 1.47x |
 | debt | 1 | 4 | 1.06x |
 | credit | 2 | 4 | 1.03x |
 | saving | 1 | 5 | 1.00x |
 | money habits and mindset | 5 | 11 | 1.00x |
-| financial goals and planning | 6 | 5 | 0.85x |
 
 ## Template
 
 | Option | Posts | Avg reach | vs typical |
 |---|---|---|---|
+| own upload | 1 | 111 | 7.19x |
+| reel-3d | 1 | 24 | 1.81x |
 | reel | 1 | 14 | 1.50x |
 | brutal | 2 | 4 | 1.03x |
 | arches | 2 | 4 | 0.97x |
@@ -106,10 +109,10 @@ Measured posts: **18**
 
 | Option | Posts | Avg reach | vs typical |
 |---|---|---|---|
+| promotional | 2 | 58 | 4.09x |
 | general trends | 2 | 9 | 1.25x |
-| promotional | 1 | 4 | 1.00x |
+| educational | 6 | 7 | 0.89x |
 | trend-tied | 5 | 4 | 0.74x |
-| educational | 5 | 4 | 0.70x |
 
 ## Promotional angle
 
@@ -121,8 +124,8 @@ Measured posts: **18**
 
 | Slot | educational | trend-tied | general trends | promotional |
 |---|---|---|---|---|
-| evening | - | - | - | 1.00x (1) |
+| evening | 1.81x (1) | - | - | 1.00x (1) |
 | extra | 1.03x (2) | 1.00x (2) | - | - |
 | midday | 0.25x (2) | 1.00x (1) | 1.00x (1) | - |
-| morning | 0.94x (1) | 0.34x (2) | 1.50x (1) | - |
+| morning | 0.94x (1) | 0.34x (2) | 1.50x (1) | 7.19x (1) |
 
