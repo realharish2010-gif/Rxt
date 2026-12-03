@@ -1,24 +1,20 @@
 # Trend intelligence
 
-Updated 2026-12-03 06:39 UTC. 187 fresh headlines and search trends were read; the ones below passed the safety screen (word blocklist + a Gemini check against the brand rules).
+Updated 2026-12-03 13:12 UTC. 187 fresh headlines and search trends were read; the ones below passed the safety screen (word blocklist + a Gemini check against the brand rules).
+
+> **Notes:**
+> - Gemini trend screen failed: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+> - Gemini general trend screen failed: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
 
 ## Usable timely topics
 
-| Relevance | Post type | Topic area | Angle | Story |
-|---|---|---|---|---|
-| 3/5 | lesson | money habits and mindset | Knowing there is a formal ombudsman process provides peace of mind that there is a standard path for grievance redressal in finance. | [RBI releases Annual Report of Ombudsman Scheme, 2025-26](https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64104) |
-| 5/5 | news content | saving | When regulators update rules for non-banking institutions, it's a good reminder to review where your emergency savings are held. | [Have FD with Bajaj Finance, Shriram Finance or other NBFCs? 3 RBI rule changes you should know - Livemint](https://news.google.com/rss/articles/CBMi8gFBVV95cUxPbmhLaGFfLTBERVB3akFsWGJMRHowRUlMMXMycHh6UG9qQVZWQ1pGUFdJdTJ6Mm0zVDFYaG9IVjBwaUdoTkRCQ215U2FNUWk3MG1NWG42TDh4LWh4NHhEWlh5SG5tdXJpMm9FcHVFbDdDRER0d2RzWXFBZjUyTlBnWi00U1pfemJWbHI4WWN2SXlZWWxucFNCamRqblJBbnpPT09rZXdlb3d5b3NRWkFGYmFZMzJCYmlCdndDSW1tLWRLQkxwXzdwalFTLWZ6VTNvWlBodnZWa3FpWVpmb1d2a1l3NGFGOTBNbVAzRElKRHdJUdIB9wFBVV95cUxQeWtwSUowcjRScU4xUTdGWVR6ci0wMzdURzhHQV9zZ0lqNXN1bjVoMy1NVXdvSkF0dVpsLXI4MG9SdGx2cDlwSmp0VkRfdTZhamZBeUgyQk9NQ0Q0QTdmNGZIbGVYaWdMRUZXZXlwcGVjQ0l2LTlTTGl0TzhQWElBSGxXVkpJVVMyWUppbHJsQWFqdlZXQldGb1FOeEV0SkRwLVgyWEluRmlwYV9UOThZSEZ1WWtwZ05HYlVMdzh1UU5zclpGczk0ODFFelhlZDlnWEdCRHdmQkh1c1BDTDFKNE1MWU4yTkVRN2M4S3RNaDBSdFNIWVBN?oc=5) |
-| 4/5 | lesson | money habits and mindset | Keeping your KYC documents updated is the first step toward secure and smooth financial transactions. | [One Nation, One KYC: Finance Ministry plans CKYCRR 2.0 to simplify KYC process - CNBC TV18](https://news.google.com/rss/articles/CBMiywFBVV95cUxOT2c0TVl4MkJLY2RsSkg0Rjd6ellfbm1DR21pbkVPSHhscHJWcGRCTzVEcG8ya0x0bXZXT2FvYUFKNjl2VnMwNUxkU19pcG9uNWwwaUsxMUNlUnFSTlNWVTA3T2FyYnItSkoxTnNFTi1RUXdxSVBITVFkUHBmMlNyM1VBTHk5b0VkZTZDVEFRZmE5VFItS2FHVDlkdk1la3dxTGNKRWZqTEZGeFVlRlE4alB1MHF5YldzaS1QNnBBakQtS0w0OGlRbVNNUdIB0AFBVV95cUxQcDZURVVRM2xoZDZBbGFQY2p0bVBzeF8xUkVfWGJDVFVJWjBXZzFlZV9pMEhEM1haRTVqdVQ4X3NaNS1scTdsZmpYN2c4bHlGbVlCejhXWFJxTUtwLWpjQ1JGOS1qd3RDRUNKQ3g2aFR4d1I5NWNqOVMxOXFiR0pnREg2aEdFZDJyOWRvQVM5d0dwWnQydXFDMU9uQ1dhbTRKZ0FTZjVBRHZBUGhnR2V6bl9WRnY4NkRwWE1Xajc1R09KRDF2NGlIX1BRemFtOVNT?oc=5) |
-| 3/5 | lesson | money habits and mindset | While payment technology changes, the fundamental principle of verifying the recipient and amount remains essential for every transaction. | [Did you know India's first cheques date back to 1770? How has cheque system evolved over centuries? RBI report reveals - Livemint](https://news.google.com/rss/articles/CBMikAJBVV95cUxOSm1GaWRRX2lIaURsNTVGbFBzZ2xzSVkwTjl2NktvdXVZdDhaVXNXeWN0VXV6VUtSVGYtWWVOaWVwRjZPS09aRHFUQTN4Z0RPWWhFYVlMYUlkYWMwazJDNTJENmR1TTNIZ1JZLWN1cmNPdzItUHc0UXNVM0tFckstVVlmT1NMbHJwRlNtNy1WYjF6SlltOG9HNnpXd2tyUGZpZVUtNTdFSVhUSExvZ3R0VVFnS29vWXZURXNCVnU1Sm1DTVZQODQtRU1PbE1tbGRFb0lYWFRqYVBnX3R0aFlzRnRRRjlfc3ZndTA1YTJMSTlETGF4M1VYY3BNM0xEY2xqMkxGWGNfU3RLcGtnRmYxUdIBlgJBVV95cUxQYVRmTTdJemtzc256MHNVZ08wR3VDWWtRODZsYUM3MEpST0dxZUJtdHFvYldjWVYwU3Z5N0x5MVJxTTB6QVo1c0RuTkJuUk1PZXJULWtpZlZ1SEx1bUdFUnIyeEltanJBV2plMFREYk5yWjR1bW11LS1YMEZHeEd5OXlyNmZ6THluOEN3YV9IcXo4QWpUUFdsTGhhWFBRMnhjTjNFT0FZNWJXTjF1VkVRaG5LT1l6cm05V0JNTS1UWjVXVjBOM1luRzFMX2REUzlkT2s0bnFYeDcyNmtqQV8tdlFfY3BWMUhlWXFJU19vYTRoVHhnT29hNWhmaHdNM3JfdGROU1ZtX1ZjYng1UmE5QTQ2MnJMdw?oc=5) |
+None today.
 
 ## General trends
 
-114 popular non-finance trends were read (Google Trends, entertainment / sport / tech news, Wikipedia most-read); these passed the stricter screen (no tragedy, crime, illness, politics, religion or gossip) and fit RXT in a fun way.
+113 popular non-finance trends were read (Google Trends, entertainment / sport / tech news, Wikipedia most-read); these passed the stricter screen (no tragedy, crime, illness, politics, religion or gossip) and fit RXT in a fun way.
 
-| Popular | Fun fit | Topic area | Trend | Link to money | Hook idea |
-|---|---|---|---|---|---|
-| 5/5 | 5/5 | budgeting | [Spotify Wrapped](https://news.google.com/rss/articles/CBMiTkFVX3lxTE1ta3JrVzlMN2w5QjZJT3ZvX3haQmFiWTVQQVNadkxlZzltdG50ZDc4Q3JaQ2pyZFhnRGhDeGwxT1ZRVzFBWlJ1RC0wVy0zUQ?oc=5) | Just like your yearly music summary shows where your time went, tracking monthly expenses shows where your money actually goes. | Your bank account has a 'Wrapped' version too. |
-| 3/5 | 3/5 | financial goals and planning | [Chess matches](https://news.google.com/rss/articles/CBMiZkFVX3lxTFA2ak5CX29kQkVVT0ZiX09WaEJ2X0lIYm1LR3ctYTRIU3NHdGJwX0JMYTFkTzFsWlN4UVE2TE5uOTZWNEsyNVg1OG5GVjRtVnRma29MdXFrYlVaZDc2VFdxbm9RTmplZw?oc=5) | Successful financial planning is like a chess match; you need to think three moves ahead to protect your future. | Your money moves need a grandmaster plan. |
+None today.
 
 ## What is working for similar accounts
 

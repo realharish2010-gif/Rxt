@@ -525,5 +525,23 @@
     "reel_format": "Nobody: / me at 25 meme + live counter + guess the number (open loop paid off at 69%, loop ending)",
     "slot": "midday",
     "post_time": "12:30"
+  },
+  {
+    "day": "2026-12-03",
+    "topic": "Emergency fund: the \u20b90 balance club vs the 6-month buffer club",
+    "template": "reel",
+    "content_type": "worked example with numbers",
+    "hook_style": "relatable everyday situation",
+    "topic_area": "credit",
+    "angle": "educational",
+    "format": "reel",
+    "hook": "\u20b960,000 surprise bill. Who's still smiling?",
+    "local_day": "2026-12-03",
+    "reel_idea": 52,
+    "reel_engine": "3d",
+    "reel_director": "claude",
+    "reel_format": "Two friends compared + guess who's still smiling (live buffer counter, open loop paid off at 70%, loop ending)",
+    "slot": "evening",
+    "post_time": "20:00"
   }
 ]

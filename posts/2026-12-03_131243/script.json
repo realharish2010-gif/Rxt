@@ -1,0 +1,183 @@
+{
+  "topic": "Emergency fund: the ₹0 balance club vs the 6-month buffer club",
+  "scenes": [
+    {
+      "type": "hook",
+      "say": "₹60,000 surprise bill. Who's still smiling?",
+      "text": "₹60,000 surprise bill. Who's still smiling?"
+    },
+    {
+      "type": "statement",
+      "say": "RXT • FINANCIAL HEALTH CLINIC",
+      "text": "RXT • FINANCIAL HEALTH CLINIC"
+    },
+    {
+      "type": "statement",
+      "say": "₹0 BALANCE CLUB (tag over Vikram, then a neon sign over the partying crowd)",
+      "text": "₹0 BALANCE CLUB (tag over Vikram, then a neon sign over the partying crowd)"
+    },
+    {
+      "type": "statement",
+      "say": "6-MONTH BUFFER CLUB",
+      "text": "6-MONTH BUFFER CLUB"
+    },
+    {
+      "type": "statement",
+      "say": "Same salary. Two clubs.",
+      "text": "Same salary. Two clubs."
+    },
+    {
+      "type": "statement",
+      "say": "MONTH 1 … MONTH 30 (live month counter)",
+      "text": "MONTH 1 … MONTH 30 (live month counter)"
+    },
+    {
+      "type": "statement",
+      "say": "VIKRAM ₹0 · salary in, salary out · ₹0 CLUB",
+      "text": "VIKRAM ₹0 · salary in, salary out · ₹0 CLUB"
+    },
+    {
+      "type": "statement",
+      "say": "ANAYA ₹6,000 … ₹1,80,000 (live buffer counter, computed in code) · ₹6,000 a month · BUFFER CLUB",
+      "text": "ANAYA ₹6,000 … ₹1,80,000 (live buffer counter, computed in code) · ₹6,000 a month · BUFFER CLUB"
+    },
+    {
+      "type": "statement",
+      "say": "Example numbers: ₹6,000 a month, plain saving, no returns.",
+      "text": "Example numbers: ₹6,000 a month, plain saving, no returns."
+    },
+    {
+      "type": "statement",
+      "say": "Vikram's club: spend it all.",
+      "text": "Vikram's club: spend it all."
+    },
+    {
+      "type": "statement",
+      "say": "one more round!",
+      "text": "one more round!"
+    },
+    {
+      "type": "statement",
+      "say": "BUFFER CLUB · MEMBERS: 1 (small sign next to Anaya)",
+      "text": "BUFFER CLUB · MEMBERS: 1 (small sign next to Anaya)"
+    },
+    {
+      "type": "statement",
+      "say": "Anaya's club: ₹6,000 saved first.",
+      "text": "Anaya's club: ₹6,000 saved first."
+    },
+    {
+      "type": "statement",
+      "say": "30 months later…",
+      "text": "30 months later…"
+    },
+    {
+      "type": "statement",
+      "say": "6 MONTHS COVERED (then 5 and 4 MONTHS COVERED as she pays the bill)",
+      "text": "6 MONTHS COVERED (then 5 and 4 MONTHS COVERED as she pays the bill)"
+    },
+    {
+      "type": "statement",
+      "say": "SURPRISE BILL: ₹60,000",
+      "text": "SURPRISE BILL: ₹60,000"
+    },
+    {
+      "type": "statement",
+      "say": "SURPRISE BILL · Laptop repair · ₹60,000 · DUE: TODAY (printed on the two bill cards)",
+      "text": "SURPRISE BILL · Laptop repair · ₹60,000 · DUE: TODAY (printed on the two bill cards)"
+    },
+    {
+      "type": "statement",
+      "say": "Then… the laptop dies.",
+      "text": "Then… the laptop dies."
+    },
+    {
+      "type": "statement",
+      "say": "Who's still smiling?",
+      "text": "Who's still smiling?"
+    },
+    {
+      "type": "statement",
+      "say": "Comment your guess",
+      "text": "Comment your guess"
+    },
+    {
+      "type": "statement",
+      "say": "Anaya? Pays it. Calmly.",
+      "text": "Anaya? Pays it. Calmly."
+    },
+    {
+      "type": "statement",
+      "say": "PAID",
+      "text": "PAID"
+    },
+    {
+      "type": "statement",
+      "say": "₹1,20,000 still in her buffer",
+      "text": "₹1,20,000 still in her buffer"
+    },
+    {
+      "type": "statement",
+      "say": "bro… lend me ₹60k?",
+      "text": "bro… lend me ₹60k?"
+    },
+    {
+      "type": "statement",
+      "say": "Which club are you in?",
+      "text": "Which club are you in?"
+    },
+    {
+      "type": "statement",
+      "say": "Comment ZERO or BUFFER",
+      "text": "Comment ZERO or BUFFER"
+    },
+    {
+      "type": "statement",
+      "say": "Follow RXT for better financial health",
+      "text": "Follow RXT for better financial health"
+    },
+    {
+      "type": "cta",
+      "say": "Which club are you in? Comment ZERO or BUFFER. Follow RXT for better financial health",
+      "text": "Which club are you in? Comment ZERO or BUFFER. Follow RXT for better financial health"
+    }
+  ],
+  "caption": "Same ₹60,000 surprise bill. Vikram's in the ₹0 balance club, Anaya's in the 6-month buffer club. Who's still smiling? 👀 Comment ZERO or BUFFER 👇\n₹6,000 a month for 30 months = ₹1,80,000, six months of ₹30,000 costs. After the bill she still has ₹1,20,000.\nExample numbers, plain saving, no returns. Follow RXT for better financial health.\n#EmergencyFund #PersonalFinanceIndia #MoneyHabits #FinancialHealth #RXT",
+  "format": "Two friends compared + guess who's still smiling (live buffer counter, open loop paid off at 70%, loop ending)",
+  "meta": {
+    "topic": "Emergency fund: the ₹0 balance club vs the 6-month buffer club",
+    "format": "Two friends compared + guess who's still smiling (live buffer counter, open loop paid off at 70%, loop ending)",
+    "idea": "Same salary, two clubs: Vikram spends it all, Anaya moves ₹6,000 a month into a buffer (one coin a month, ₹1,80,000 = 6 months of ₹30,000 costs); the same ₹60,000 surprise bill lands on both, she pays from her buffer and still has ₹1,20,000, he asks to borrow.",
+    "hook": "₹60,000 surprise bill. Who's still smiling?",
+    "on_screen": [
+      "RXT • FINANCIAL HEALTH CLINIC",
+      "₹0 BALANCE CLUB (tag over Vikram, then a neon sign over the partying crowd)",
+      "6-MONTH BUFFER CLUB",
+      "Same salary. Two clubs.",
+      "MONTH 1 … MONTH 30 (live month counter)",
+      "VIKRAM ₹0 · salary in, salary out · ₹0 CLUB",
+      "ANAYA ₹6,000 … ₹1,80,000 (live buffer counter, computed in code) · ₹6,000 a month · BUFFER CLUB",
+      "Example numbers: ₹6,000 a month, plain saving, no returns.",
+      "Vikram's club: spend it all.",
+      "one more round!",
+      "BUFFER CLUB · MEMBERS: 1 (small sign next to Anaya)",
+      "Anaya's club: ₹6,000 saved first.",
+      "30 months later…",
+      "6 MONTHS COVERED (then 5 and 4 MONTHS COVERED as she pays the bill)",
+      "SURPRISE BILL: ₹60,000",
+      "SURPRISE BILL · Laptop repair · ₹60,000 · DUE: TODAY (printed on the two bill cards)",
+      "Then… the laptop dies.",
+      "Who's still smiling?",
+      "Comment your guess",
+      "Anaya? Pays it. Calmly.",
+      "PAID",
+      "₹1,20,000 still in her buffer",
+      "bro… lend me ₹60k?",
+      "Which club are you in?",
+      "Comment ZERO or BUFFER",
+      "Follow RXT for better financial health"
+    ],
+    "cta": "Which club are you in? Comment ZERO or BUFFER. Follow RXT for better financial health",
+    "caption": "Same ₹60,000 surprise bill. Vikram's in the ₹0 balance club, Anaya's in the 6-month buffer club. Who's still smiling? 👀 Comment ZERO or BUFFER 👇\n₹6,000 a month for 30 months = ₹1,80,000, six months of ₹30,000 costs. After the bill she still has ₹1,20,000.\nExample numbers, plain saving, no returns. Follow RXT for better financial health.\n#EmergencyFund #PersonalFinanceIndia #MoneyHabits #FinancialHealth #RXT"
+  }
+}
