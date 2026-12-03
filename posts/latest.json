@@ -1,14 +1,14 @@
 {
   "day": "2026-12-03",
   "folder": "2026-12-03_131243",
-  "topic": "Emergency fund: the ₹0 balance club vs the 6-month buffer club",
+  "topic": "Emergency fund: the \u20b90 balance club vs the 6-month buffer club",
   "template": "reel",
   "content_type": "worked example with numbers",
   "hook_style": "relatable everyday situation",
   "topic_area": "credit",
   "angle": "educational",
   "format": "reel",
-  "hook": "₹60,000 surprise bill. Who's still smiling?",
+  "hook": "\u20b960,000 surprise bill. Who's still smiling?",
   "local_day": "2026-12-03",
   "reel_idea": 52,
   "reel_engine": "3d",
@@ -23,9 +23,9 @@
     "topic_area": "best so far (1.03x typical over 2 posts)",
     "template": "testing (rotation)",
     "format": "the day's plan gives the evening slot a Reel",
-    "idea": "idea bank B list #52: The ₹0 balance club vs the 6-month buffer club: a crowd scene, then one surprise bill."
+    "idea": "idea bank B list #52: The \u20b90 balance club vs the 6-month buffer club: a crowd scene, then one surprise bill."
   },
-  "caption": "Same ₹60,000 surprise bill. Vikram's in the ₹0 balance club, Anaya's in the 6-month buffer club. Who's still smiling? 👀 Comment ZERO or BUFFER 👇\n₹6,000 a month for 30 months = ₹1,80,000, six months of ₹30,000 costs. After the bill she still has ₹1,20,000.\nExample numbers, plain saving, no returns. Follow RXT for better financial health.\n#EmergencyFund #PersonalFinanceIndia #MoneyHabits #FinancialHealth #RXT\n\nEducational content only. This is not personalised financial advice.",
+  "caption": "Same \u20b960,000 surprise bill. Vikram's in the \u20b90 balance club, Anaya's in the 6-month buffer club. Who's still smiling? \ud83d\udc40 Comment ZERO or BUFFER \ud83d\udc47\n\u20b96,000 a month for 30 months = \u20b91,80,000, six months of \u20b930,000 costs. After the bill she still has \u20b91,20,000.\nExample numbers, plain saving, no returns. Follow RXT for better financial health.\n#EmergencyFund #PersonalFinanceIndia #MoneyHabits #FinancialHealth #RXT\n\nEducational content only. This is not personalised financial advice.",
   "cover_ms": 17000,
   "render": {
     "duration": 22.0,
@@ -47,5 +47,5 @@
     "model": "opus"
   },
   "run_id": "47112492844",
-  "posted": false
+  "posted": true
 }

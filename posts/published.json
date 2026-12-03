@@ -617,5 +617,27 @@
     "media_id": "18171874225468938",
     "forced": false,
     "at": "2026-12-03T07:18:56+00:00"
+  },
+  {
+    "day": "2026-12-03",
+    "folder": "2026-12-03_131243",
+    "topic": "Emergency fund: the \u20b90 balance club vs the 6-month buffer club",
+    "template": "reel",
+    "hook": "\u20b960,000 surprise bill. Who's still smiling?",
+    "content_type": "worked example with numbers",
+    "hook_style": "relatable everyday situation",
+    "topic_area": "credit",
+    "angle": "educational",
+    "slot": "evening",
+    "post_time": "20:00",
+    "local_day": "2026-12-03",
+    "format": "reel",
+    "reel_idea": 52,
+    "reel_engine": "3d",
+    "reel_director": "claude",
+    "reel_format": "Two friends compared + guess who's still smiling (live buffer counter, open loop paid off at 70%, loop ending)",
+    "media_id": "18125397485054565",
+    "forced": false,
+    "at": "2026-12-03T14:30:36+00:00"
   }
 ]
