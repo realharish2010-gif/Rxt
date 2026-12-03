@@ -1,7 +1,7 @@
 {
   "day": "2026-12-03",
   "folder": "2026-12-03_063935",
-  "topic": "Starting early and letting compounding work: ₹3,000 a month from 25 to 60",
+  "topic": "Starting early and letting compounding work: \u20b93,000 a month from 25 to 60",
   "template": "reel",
   "content_type": "worked example with numbers",
   "hook_style": "direct question",
@@ -26,7 +26,7 @@
     "format": "the day's plan gives the midday slot a Reel",
     "idea": "idea bank A list #32: Nobody: / me at 25 checking compound interest: a calm character watching a counter speed up."
   },
-  "caption": "Me at 25, sipping chai while ₹3,000 a month quietly grows to ₹1.95 crore by 60 🍵 Would you start NOW or LATER? Comment NOW or LATER 👇\nI only put in ₹12.6 lakh. Time did the heavy lifting.\nIllustration at an assumed 12% yearly return, compounded monthly. Real returns vary and aren't guaranteed.\n#CompoundInterest #StartEarly #PersonalFinanceIndia #FinancialHealth #RXT\n\nEducational content only. This is not personalised financial advice.",
+  "caption": "Me at 25, sipping chai while \u20b93,000 a month quietly grows to \u20b91.95 crore by 60 \ud83c\udf75 Would you start NOW or LATER? Comment NOW or LATER \ud83d\udc47\nI only put in \u20b912.6 lakh. Time did the heavy lifting.\nIllustration at an assumed 12% yearly return, compounded monthly. Real returns vary and aren't guaranteed.\n#CompoundInterest #StartEarly #PersonalFinanceIndia #FinancialHealth #RXT\n\nEducational content only. This is not personalised financial advice.",
   "cover_ms": 15600,
   "render": {
     "duration": 21.0,
@@ -49,5 +49,5 @@
     "model": "opus"
   },
   "run_id": "47051491094",
-  "posted": false
+  "posted": true
 }

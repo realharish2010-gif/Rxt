@@ -595,5 +595,27 @@
     "media_id": "18156677518542150",
     "forced": false,
     "at": "2026-12-02T14:01:37+00:00"
+  },
+  {
+    "day": "2026-12-03",
+    "folder": "2026-12-03_063935",
+    "topic": "Starting early and letting compounding work: \u20b93,000 a month from 25 to 60",
+    "template": "reel",
+    "hook": "Nobody: Me at 25:",
+    "content_type": "worked example with numbers",
+    "hook_style": "direct question",
+    "topic_area": "budgeting",
+    "angle": "educational",
+    "slot": "midday",
+    "post_time": "12:30",
+    "local_day": "2026-12-03",
+    "format": "reel",
+    "reel_idea": 32,
+    "reel_engine": "3d",
+    "reel_director": "claude",
+    "reel_format": "Nobody: / me at 25 meme + live counter + guess the number (open loop paid off at 69%, loop ending)",
+    "media_id": "18171874225468938",
+    "forced": false,
+    "at": "2026-12-03T07:18:56+00:00"
   }
 ]
