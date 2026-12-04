@@ -561,5 +561,23 @@
     "reel_format": "Two friends compared + guess who's smiling (live twin counters, open loop paid off at 70%, loop ending)",
     "slot": "midday",
     "post_time": "14:00"
+  },
+  {
+    "day": "2026-12-04",
+    "topic": "Same salary, part 2: the comeback. Aarav saved early and stopped at 35, Rohan spent it all and starts at 35. Can Rohan catch up?",
+    "template": "reel",
+    "content_type": "worked example with numbers",
+    "hook_style": "myth-busting",
+    "topic_area": "credit",
+    "angle": "educational",
+    "format": "reel",
+    "hook": "Can ROHAN catch up?",
+    "local_day": "2026-12-04",
+    "reel_idea": 3,
+    "reel_engine": "3d",
+    "reel_director": "claude",
+    "reel_format": "Same salary, part 2 (the comeback) + two friends compared + guess the number (live age and twin counters, open loop paid off at 63%, loop ending)",
+    "slot": "evening",
+    "post_time": "21:00"
   }
 ]

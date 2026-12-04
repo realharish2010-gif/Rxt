@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-04T07:13:26+00:00",
-  "candidates": 169,
+  "updated": "2026-12-04T14:13:38+00:00",
+  "candidates": 194,
   "picks": [
     {
       "id": "advisory-regarding-investment-in-unregulated-products-includ",
@@ -10,140 +10,162 @@
       "link": "https://www.sebi.gov.in/media-and-notifications/press-releases/dec-2026/advisory-regarding-investment-in-unregulated-products-including-foreign-securities_106036.html",
       "published": null,
       "topic_area": "money habits and mindset",
-      "angle": "Always prioritize regulated financial products to protect your hard-earned money and avoid the risks associated with unregulated offerings.",
+      "angle": "Why sticking to regulated financial avenues protects your hard-earned money from avoidable risks.",
       "facts": [
-        "SEBI issues advisory regarding investment in unregulated products",
-        "Unregulated products include foreign securities"
+        "SEBI issued an advisory regarding investment in unregulated products, including foreign securities"
       ],
-      "avoid": "Do not name specific unregulated companies or products.",
+      "avoid": "Do not mention specific foreign platforms, apps, or unregulated schemes, and do not provide legal advice.",
       "relevance": 4,
       "evergreen_ok": true,
       "format": "lesson"
     },
     {
-      "id": "fd-rates-may-rise-how-can-investors-get-the-best-deal-after",
-      "kind": "news",
-      "headline": "FD rates may rise: How can investors get the best deal after RBI's hike? - Business Standard",
-      "source": "Business Standard",
-      "link": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxPMjN4cHQ2MVpOazFzNVRyRDJFel9Ma3dXcWF3VmNVY3BRZHh1RXlnWjFwRXJ1bnNQc19MNXdSWHBaa2VMdkFwWmV1aTI1RmFwd2Z6NW5wVTZwWXpqZXJEMkV1RDlEUkFLWG1XSXRSN05MMkhHM0s4eTJPbnByaGt5TDBuZWNDb3I1cGhLcWhBMFhGeUxMSDd0eWJNODVBcXBLY0FJbnJROEpnOVhyeXJhRE5JcG5vRDl1dUt0SUZCcjd0OGlUVldyQlFhYVFCbi1fZmlUblR1QXZiWGVRajZOaG5IVdIB6AFBVV95cUxNZUxnVnhVMDhzYU5wVnRYbmVWZklmN1oyc2VBbV9na2tYR2hjMy1RS3pQQl92bWgwNFg3NnZFT05xQnhCNkNrY0ZOajBaQURHLU1pbkF1M0tZWjFOem9wREZaczBZcm1zcDVEYnMtSWVQYi1ydEhZMWV1a21qdElEZ0IwaWFlZmdrZExCekY3SEFCUUQ4Y1gxSW5Lb1FrbUpfZ3JvNzJRaTJ6TkViMFF6clNwM3VXa2NXU1dsQzR4aUMxbE9nNGVSWnA5NUdEZzNsOWNQdHhzc0R5WE9kbHBKUFNjZjVOenFv?oc=5",
-      "published": "2026-12-04T06:39:39+00:00",
-      "topic_area": "saving",
-      "angle": "When interest rates rise, it is a good time to review your savings strategy to ensure you are earning the best possible return on your emergency fund.",
-      "facts": [
-        "FD rates may rise following RBI policy changes",
-        "Investors can compare rates to get the best deal"
-      ],
-      "avoid": "Do not recommend specific banks, interest rate figures, or promise guaranteed returns.",
-      "relevance": 5,
-      "evergreen_ok": true,
-      "format": "lesson"
-    },
-    {
-      "id": "rbi-hikes-repo-rate-by-50-bps-how-much-extra-will-you-pay-on",
-      "kind": "news",
-      "headline": "RBI hikes repo rate by 50 bps: How much extra will you pay on a ₹1 crore home loan - CNBC TV18",
-      "source": "CNBC TV18",
-      "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOVmp0ZGpqRHgzZ0tVMWx3MS1zNk53RzVTangxeU5aQ3ZLNC1mNmsyaE9YYWtpT05CR21OV2xaWU95QUhJUEstSUN0NTYtLXpuYWF5RldMWTBURUJ3Q1U4bWU5TGFmV1dpZ3NCOFZwekIzZjdNZExKby1DWDZRRUY5bnVweW5lLVZaSXZZdW9zbWJWZEs1MVVWemRyLXRzZlFPQWN6alpJc01MLWVXeTU1YkFxZ3hKWVc0V2dTZTkxSllVdTd4Sm52OWFBSE54UdIB0wFBVV95cUxQb3RadWp0RXV2ckZzZkxsTzVUVUpyZWFZVVJuemN6UVhMZ042M1NnSm90LThBcVpzdnI4QWVaVlZYeEktUEFNeUV5SnI2V2xtdFRDQng2WWlhMG1XY2pOcXdtcUY0OG82S3dPMncxNWRnY2ZPdGNVaThLTUk0VEVDanRJdFo0MHp0VHJOY1FIMzhGejkxZF9hQ1FEY01oMzlrWkJ1RzFRX2JFNnJXblZqTk5SUmlPMHB0aXVTUGJjaWV1Sk5LSUp5SzJxX1VBaFdNTlZv?oc=5",
-      "published": "2026-12-04T05:25:08+00:00",
-      "topic_area": "debt",
-      "angle": "When interest rates increase, floating-rate loans typically become more expensive, making it essential to have a plan to manage potential EMI hikes.",
-      "facts": [
-        "RBI hikes repo rate",
-        "Higher rates can impact monthly loan payments"
-      ],
-      "avoid": "Do not predict future rate movements or provide personalized loan advice.",
-      "relevance": 5,
-      "evergreen_ok": true,
-      "format": "lesson"
-    },
-    {
-      "id": "ageing-parents-in-india-5-financial-checks-nris-should-make",
-      "kind": "news",
-      "headline": "Ageing parents in India: 5 financial checks NRIs should make before 2027 - Business Standard",
-      "source": "Business Standard",
-      "link": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxPTzh1dmg2cFBIWXU2dFBpU2RWSXFPQzRGOVhxRWdmX3BtSHA0T0RtTDNNQXR6d0ZfYy1UakxLRVg4YVUzRWZCUUNYQjJvWHlaUnVZUlhTMExLV2drcEZLTGZDYXV2Z0FxeS1PY0tnaURzMW56V0RJRDNNNEx4OGRUaG1zcWx3aWJhSDBZTFVURGFCaHNsUDViTVc1LWFKcDZyNmdYZUJJc2wxUGFxeU5QcTVySTRJNlh4d1R6TEM1ZW1RQ0MtaWVxMGN6dWRiLTljQUtCMVBlQl9LX0RVdlpzQjBDLWTSAeoBQVVfeXFMUG5mdEtYa3dFMF83YXdXczlVaDAyam95ZDhpWkdtRGI4U296NkllQjJtQXpYcnhYYW1HeTNocFI4R1o4Yi1yQUVMWDhUakRmT0dvUGRpRnpRa2lQdHcxNGVkbENjT0dmcjVDUFNKbU8xMWIzYmlXZ3BESl9FMjBLd3h4d3ZRUVlqWkVhLUhVektVUmZUZ3loX21hajlFQUFkVzd4VkpiaU52RG5BUkF4OXdrQVVhRTUwTV9sdjJyMlV5cWFMSzlZY0JYT3hEWTUzQ09DZzdmQW1zVkl2MXRSNC1rQ1pwWnpGcFpR?oc=5",
-      "published": "2026-12-03T07:05:49+00:00",
+      "id": "premature-redemption-under-sovereign-gold-bond-sgb-scheme-re",
+      "kind": "official",
+      "headline": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption of SGB 2021-22 Series VIII due on December 07, 2026",
+      "source": "RBI",
+      "link": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64127",
+      "published": "2026-12-04T17:50:00+00:00",
       "topic_area": "financial goals and planning",
-      "angle": "Year-end is a perfect time to conduct a financial check-up for yourself and your loved ones to ensure insurance coverage and savings goals remain on track.",
+      "angle": "How lock-in periods and premature redemption windows work in government savings instruments to balance liquidity with long-term goals.",
       "facts": [
-        "Essential money and insurance checks to make before the new year",
-        "Financial planning for ageing parents"
+        "Premature redemption under Sovereign Gold Bond (SGB) Scheme is permitted after the fifth year from the date of issue",
+        "Premature redemption of SGB 2021-22 Series VIII is scheduled for December 07, 2026"
       ],
-      "avoid": "Do not provide specific insurance product recommendations or medical advice.",
-      "relevance": 4,
+      "avoid": "Do not speculate on future gold prices or give buy/sell recommendations for Sovereign Gold Bonds.",
+      "relevance": 3,
+      "evergreen_ok": true,
+      "format": "lesson"
+    },
+    {
+      "id": "rbi-mpc-50-bps-rate-hike-impact-on-fd-interest-amount-new-vs",
+      "kind": "news",
+      "headline": "RBI MPC 50 bps rate hike impact on FD interest amount: New vs renewed vs existing fixed deposits compared - Livemint",
+      "source": "Livemint",
+      "link": "https://news.google.com/rss/articles/CBMiggJBVV95cUxPOENEcUdUMnYyZS16QTVuYTluRUwzaTNHZ1pHM18tMG9qMllrTk52TkYxOXB0NkZlUFlrUlNhTjJpZENzZzNub25teUl3REpSYldYc1lQOTlKMnpVS1NyQi1qMnRHYlhnNjBiS0tVVWdISlMtMjlpYWpCU01FRklWLUttYXhoV21NcTVDRS1GdUkzdFpFbTNmV1ItSzRuei1md3RnVVVyMF9VSUJQMEpKVlpTNkdlTk1RWXRlQmFxTXFqRmVWOTNqZ05wRGdCSXVYWjRNNjh6cFVTYW5IaWJ3LVkxWWx4Y3NhY25EcHVvSWtIc2VzeHVNakJaaTVRaTdaWXfSAYcCQVVfeXFMTUtUaTMwbUctdGRxcGxqTDg0OW1SRjE3aXQzc0lKU2dIWU93bVlJaU1sWGthdFVtUWc4V0hhVFI3Tm9EcDhFRU1leHdwaWozSkpiWG1SUUhwMWRLOFVScFVxWUt6Um8teFhiQUFwVVgwelVsdE5NY0M3ay1FLUhhOTlkWlBOVERUQVVxU3hLNXgzS2J0YzBBMlNkTVRCYjBRaUlPVU5oczlpX0pwSENyVmIwZnNSeGpSOUxfNVFNMTJsaFM5aEFDX0xmeFh1ZUNaSnM4V2V1VTNSRjZYeVRjMWdmYkRsLWc0WDJXUTlUdVh6N2FZVktkWFROamxHeDFHZS16UVBmdms?oc=5",
+      "published": "2026-12-04T05:15:30+00:00",
+      "topic_area": "saving",
+      "angle": "How an RBI rate hike affects existing, renewed, and new fixed deposits so you can plan your cash savings effectively.",
+      "facts": [
+        "RBI MPC announced a 50 bps rate hike",
+        "The hike impacts FD interest amounts differently for new vs renewed vs existing fixed deposits"
+      ],
+      "avoid": "Do not recommend specific banks or predict where deposit rates will peak.",
+      "relevance": 5,
+      "evergreen_ok": true,
+      "format": "news content"
+    },
+    {
+      "id": "why-banks-are-celebrating-the-rbi-rate-hike-while-consumers",
+      "kind": "news",
+      "headline": "Why banks are celebrating the RBI rate hike while consumers could feel the pinch - CNBC TV18",
+      "source": "CNBC TV18",
+      "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNckRyT0ZRM3dqN2ktdkZxRG0yNERjMlF1MnJzejhESExId1ktNlpOUF9qbFduWHZLMlFlNlRUYzFXUnZESlZIRUNnUVJRQk93NlpUc3FfSGlCNmZwSkR0RUY2LUxiR0U1Ym5TZENER1dKSGZSaVFXZ3dkM0dTdWdrczRkeTBEZ2txQl9aVTNVTVV5bFFnWHpDSXJtWVp5ZGVLVC1lVTlyVWpXN1Fzd1J6a0xSdm9Rd19LVHUzMFlWeEHSAcYBQVVfeXFMT2cxaHFYSUkxUWJNWXN0S2J2bnkzcTBUMXVDVks3RzA0UDlXLWtlWVRsQ3RvYzJ6QzJSeUxZUFhvd1NzRUJfY3U0d1pQWFJDd2FyZXBLdFBweVdseGNNSlBRNEdYcTItS3lmYjVUSDMxenBhMFdDakJnRVctYUVMOFdUbEtQbW5iVGttVzdYVTQtSXlpQURSdGVPTm41UUl3bDU2S2EyQk41RGtVLXBkUGN2cEV0OFNiNWlKbGJMSVhlY1c5d2lR?oc=5",
+      "published": "2026-12-04T10:21:01+00:00",
+      "topic_area": "debt",
+      "angle": "What happens to your household budget when the central bank hikes interest rates, and how to calmly manage rising loan EMIs.",
+      "facts": [
+        "RBI announced a rate hike",
+        "Consumers could feel the pinch from higher borrowing costs"
+      ],
+      "avoid": "Do not induce panic about debt burdens or advise refinancing to specific lenders.",
+      "relevance": 5,
       "evergreen_ok": true,
       "format": "lesson"
     }
   ],
-  "general_candidates": 120,
+  "general_candidates": 116,
   "general_picks": [
     {
       "id": "gt-someone-made-a-website-to-help-you-find-your-spotify-wrap",
       "kind": "general",
       "format": "general trends",
-      "headline": "Year-End Music Streaming Wrapped",
+      "headline": "Annual music listening recaps",
       "story": "Someone made a website to help you find your Spotify Wrapped Audio Twin - TechCrunch",
       "source": "TechCrunch",
       "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPNUl1UVN4X1o4YXBMNGNOcTJfNWc1anZ1dEpjZ3VkQ0tMdG9GZjU0NnJaYi1VTWFHUE8xTFNzZ3J5Wm9mbzdQcmxHMVBXRVY0NnlJakFmSHQ0akpvRDZ6am1FRkw4alhibzdpdVVhNlV6XzNCWTR6OFc0Zi1yazhrZGZldjRXZS0wTWd2R19ubVJzUlFfOHFmLUkwRGlnS3YxaWVWZ0JJWmFRQQ?oc=5",
       "published": "2026-12-02T20:53:33+00:00",
       "traffic": "",
       "topic_area": "budgeting",
-      "why_popular": "Users are checking and sharing their personalized year-end audio stats and finding audio twins as streaming recaps roll out.",
-      "bridge": "Just like your music recap reveals hours of songs you forgot you played on loop, a spending recap shows small recurring subscriptions that quietly add up.",
-      "hook": "What if your bank gave you a Wrapped?",
+      "why_popular": "Spotify launched its 2026 Wrapped recaps and users are searching for third-party tools to find their audio twin.",
+      "bridge": "Checking your year in music is fun, and doing a quick annual audit of recurring app subscriptions can be just as eye-opening.",
+      "hook": "What if your bank statement had an annual wrapped?",
       "meme_format": "POV: ...",
       "facts": [
-        "Spotify Wrapped released its personalized soundtrack summaries for the year.",
-        "Arijit Singh was the only Indian artist featured in the Global Top 10."
+        "Spotify launched its 2026 Wrapped music listening summary.",
+        "A website was created to help listeners find their Spotify Wrapped Audio Twin."
       ],
-      "avoid": "Do not judge anyone's music taste or shame people for spending money on entertainment subscriptions.",
+      "avoid": "Do not recommend specific music streaming plans, mock personal music tastes, or demand cutting all entertainment expenses.",
       "relevance": 5,
       "fun": 5
     },
     {
-      "id": "gt-panchayat-season-5-set-for-release-all-you-need-to-know",
+      "id": "gt-panchayat-5-review-return-to-heartwarming-comedy-rediff-c",
       "kind": "general",
       "format": "general trends",
-      "headline": "Panchayat Season 5 Anticipation",
-      "story": "'Panchayat' season 5 set for release: All you need to know about when and where to watch, story so far, c - The Times of India",
-      "source": "The Times of India",
-      "link": "https://news.google.com/rss/articles/CBMiogJBVV95cUxQZEZhNFNfaVY4NUd2MTBzSXRDbjlJclkzYTA4eEk1VmZzWFF0cVpqbXh0bV9WV2E5STVKZk1ISV9DeTNpX19laENaM2pLTmF0UzJPU0RvOC1ST1FPdEZscEs2OHU2eTM3enR3ZVBHQmZUdGpsMG5qTG1jRnRZT0FQdTBzcG9XdGRrLXREM2NwQjFrR2g1dms3RHBCYm5MaE1nclVjYTBMX3BkVlBVRmZIR2VPRDZPclpiVU5JNlJsczExMzNhX3NHeHZ4OWNNbUxGTnR0cEF0c0hoVDhZSlE1V1g3ZUJuQkZBTFpQbGRkX0xSXzR6cEl4WklBQ0N1Unl0RGZOajliMFlNUXJPLXJtTzJ1ZWxrZE1wY3RzQTdSdEduZw?oc=5",
-      "published": "2026-12-02T14:48:00+00:00",
+      "headline": "Panchayat Season 5 release",
+      "story": "Panchayat 5 Review: Return To Heartwarming Comedy - Rediff.com",
+      "source": "Rediff.com",
+      "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNM1dxNjFBTkdRb3B1LXlaR0N2bWg5NXpfUC1WeHlTT0w0YjNlTXlJRFQtcDZGRTAzUlpUakxvckhQbG5XSTVxYXhiZXhzQXZDUDYtd0V6NjFydkNtU2NZZzd3ZUdpaDNFRXZDTF9WMl81TGJTaWNTSG5NdGE3eW5PeHNIQlY1RTBOOEoxbE0xZE9lVmhQSENHdDd5RTV3V25zSV9iWGVYOEtSaTTSAa4BQVVfeXFMTy0xdFNFRDl3TktvUzk4T3FYcEF6eTg3SnJLNWJScFhqTGpyNmxPV2dWaFVYSE5Cdjd2d1hhd0dlNzJ2Rm1zTVRGMlJYMmZMbnAzTW1zT3FOUFRvbnFTbkRCUkcwM2VadnNrdWJUcnk1ZHFJTnEtczBLUmtiLXJad2h0ZHhsakcyM1JvQ05lVUc2WTBsaHhmS2RZQTdRUzA0ZDNWelBxWTZWYkgxUjRB?oc=5",
+      "published": "2026-12-03T05:27:31+00:00",
       "traffic": "",
       "topic_area": "money habits and mindset",
-      "why_popular": "The beloved series Panchayat is generating fresh buzz and reviews as Season 5 nears its release.",
-      "bridge": "The unhurried, patient rhythm of Phulera is the exact mindset needed for building financial stability without chasing overnight miracles.",
-      "hook": "Why Phulera energy beats quick-money schemes",
+      "why_popular": "Panchayat Season 5 reviews are out praising its heartwarming comedy, and fans are visiting the real-life Phulera location.",
+      "bridge": "Just like the unhurried village life of Phulera, true financial health comes from slow, steady routines rather than chaotic shortcuts.",
+      "hook": "Slow and steady habits beat overnight money shortcuts.",
       "meme_format": "Things that just make sense",
       "facts": [
-        "'Panchayat' season 5 is preparing for release with strong viewer interest.",
-        "Fans continue to celebrate the show's charming setting of Phulera."
+        "Panchayat Season 5 returned with reviews highlighting its heartwarming comedy.",
+        "Fans are actually visiting the real-life Phulera village location."
       ],
-      "avoid": "Do not mention local governance, political subplots, or cast disputes.",
+      "avoid": "Do not spoil plot points, critique individual actors, or touch upon rural local politics.",
       "relevance": 4,
       "fun": 4
     },
     {
-      "id": "gt-instagram-s-chatgpt-80s-photo-trend-goes-viral-here-s-all",
+      "id": "gt-avengers-doomsday-eyes-bookmyshow-top-10-after-crossing-1",
       "kind": "general",
       "format": "general trends",
-      "headline": "Viral 1980s Retro Photo Trend",
-      "story": "Instagram’s ChatGPT ’80s Photo Trend Goes Viral: Here’s All the Prompts to Try - TechJuice",
-      "source": "TechJuice",
-      "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBaYVBIRzRzNVlOZmttTmhFa1JnVTVFZjRXQ1ZsTFZIZ3l0b3JyTlh0dnp1cFdUV1lfVDVWU2dVNzdpUFdBQjNJOVpTTThFQ29GVlgtbDZWUjhCdUpwMEtaaFZaTnNlSm1fTWRCZTFPSGlSZW0wS0E?oc=5",
-      "published": "2026-12-02T05:10:02+00:00",
+      "headline": "Blockbuster advance ticket frenzy",
+      "story": "Avengers: Doomsday Eyes BookMyShow Top 10 After Crossing 1.2 Million Interests - Sacnilk",
+      "source": "Sacnilk",
+      "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPMHo2YVIzanRSa19sS0pWSFhaUkU4M1hIbVdKc2ZFVElRNjk0MGxMcU42V0oweFpIM0tQM2F4aFdXLVRiZzRCUzh3dlp3TjRQcjVZUTFqWE51d2h1d2Y2NE5RY3RaanhiQVdPNWI5NGN6cVhkd1ZfaG1SMzUyYnJlbzFQTmFIRmhwVEhpb0tzYWdJMmhpVXNmSGZ6Q2VBSnR6REFiUTFLNVU?oc=5",
+      "published": "2026-12-03T07:58:29+00:00",
       "traffic": "",
-      "topic_area": "saving",
-      "why_popular": "Social media users are actively creating and posting AI-generated 1980s vintage style portraits.",
-      "bridge": "Vintage aesthetics look cool in photos, but modern automated savings tools beat old-school cash jars every single time.",
-      "hook": "Vintage photo vibes vs modern money habits",
+      "topic_area": "budgeting",
+      "why_popular": "Interest in Avengers: Doomsday crossed 1.2 million on BookMyShow alongside headlines about premium tickets.",
+      "bridge": "When an upcoming blockbuster triggers excitement, building an entertainment bucket into your monthly plan lets you enjoy the hype guilt-free.",
+      "hook": "Enjoying the biggest movie release without busting your budget.",
       "meme_format": "Expectation vs reality",
       "facts": [
-        "Instagram users are transforming modern pictures into 1980s photo aesthetics using viral prompts.",
-        "Guides and prompt lists for the 80s photo trend are circulating widely across tech outlets."
+        "Avengers: Doomsday crossed 1.2 million interests on BookMyShow.",
+        "Special theater tickets include exclusive collectibles."
       ],
-      "avoid": "Do not promote specific AI applications or lecture people on their screen time.",
-      "relevance": 3,
+      "avoid": "Do not criticize ticket pricing, promote overspending on luxury seats, or discuss spoilers.",
+      "relevance": 4,
+      "fun": 4
+    },
+    {
+      "id": "gt-how-to-watch-fide-world-championship-2026-game-9-chess-co",
+      "kind": "general",
+      "format": "general trends",
+      "headline": "World Chess Championship title match",
+      "story": "How To Watch FIDE World Championship 2026 Game 9 - Chess.com",
+      "source": "Chess.com",
+      "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTE83T251c3dMcm5HRnc1c2pvY0dmbE0zT0JNbXdXdXNhNzhVRTV4c0U3Qk1SbmxXVWMtUTh3YmU1cTRIOVVpMEhMMDJZWGM1ZktFWFc4TmJzMm96UkdBelRET1I2TllIUml6QlhkdGM1MFZuVWljV2JhTWd4UVNxQQ?oc=5",
+      "published": "2026-12-04T08:00:00+00:00",
+      "traffic": "",
+      "topic_area": "financial goals and planning",
+      "why_popular": "Attention is focused on Game 9 of the FIDE World Championship 2026 as Gukesh faces Sindarov.",
+      "bridge": "Chess grandmasters win by thinking several moves ahead instead of reacting in panic, which is the same secret to setting clear savings goals.",
+      "hook": "Smart money planning works just like a chess opening.",
+      "meme_format": "Things that just make sense",
+      "facts": [
+        "The FIDE World Championship 2026 has reached Game 9.",
+        "Gukesh is competing against Sindarov in the championship."
+      ],
+      "avoid": "Do not mention betting odds, offer sports commentary, or encourage treating finances like high-risk gambles.",
+      "relevance": 4,
       "fun": 4
     }
   ],
@@ -381,9 +403,7 @@
     "updated": "2026-12-04T07:13:26+00:00",
     "looked_at": 150
   },
-  "errors": [
-    "Feed failed (https://news.google.com/rss/search?q=credit%20score%20OR%20CIBIL%20OR%20credit%2): 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=credit%20score%20OR%20CIBIL%20OR%20credit%20card%20rules%20when%3A3d&hl=en-IN&gl=IN&ceid=IN:en"
-  ],
+  "errors": [],
   "used": [
     "2-years-to-sell-a-home-inventory-pile-up-raises-warning-sign",
     "advisory-regarding-unregulated-pre-listing-premium-often-cal",
