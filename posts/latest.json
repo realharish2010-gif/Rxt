@@ -1,51 +1,53 @@
 {
-  "day": "2026-12-03",
-  "folder": "2026-12-03_131243",
-  "topic": "Emergency fund: the \u20b90 balance club vs the 6-month buffer club",
+  "day": "2026-12-04",
+  "folder": "2026-12-04_071327",
+  "topic": "Same ₹50 lakh, two lives: a big wedding plus car loans vs a small wedding and a calm future",
   "template": "reel",
   "content_type": "worked example with numbers",
-  "hook_style": "relatable everyday situation",
-  "topic_area": "credit",
+  "hook_style": "bold clear statement",
+  "topic_area": "budgeting",
   "angle": "educational",
   "format": "reel",
-  "hook": "\u20b960,000 surprise bill. Who's still smiling?",
-  "local_day": "2026-12-03",
-  "reel_idea": 52,
+  "hook": "SAME ₹50 LAKH. Two lives.",
+  "local_day": "2026-12-04",
+  "reel_idea": 79,
   "reel_engine": "3d",
   "reel_director": "claude",
-  "reel_format": "Two friends compared + guess who's still smiling (live buffer counter, open loop paid off at 70%, loop ending)",
-  "slot": "evening",
-  "post_time": "20:00",
+  "reel_format": "Two friends compared + guess who's smiling (live twin counters, open loop paid off at 70%, loop ending)",
+  "slot": "midday",
+  "post_time": "14:00",
   "plan_reasons": {
     "angle": "educational until there is data on the other types",
-    "content_type": "best so far (1.72x typical over 2 posts)",
-    "hook_style": "best so far (1.31x typical over 3 posts)",
-    "topic_area": "best so far (1.03x typical over 2 posts)",
+    "content_type": "best so far (3.85x typical over 3 posts)",
+    "hook_style": "best so far (1.90x typical over 9 posts)",
+    "topic_area": "best so far (1.35x typical over 3 posts)",
     "template": "testing (rotation)",
-    "format": "the day's plan gives the evening slot a Reel",
-    "idea": "idea bank B list #52: The \u20b90 balance club vs the 6-month buffer club: a crowd scene, then one surprise bill."
+    "format": "the day's plan gives the midday slot a Reel",
+    "idea": "idea bank A list #79: Same ₹50 lakh, two lives: a big wedding plus car loans vs a calm future; 20 years later, \"who's smiling?\""
   },
-  "caption": "Same \u20b960,000 surprise bill. Vikram's in the \u20b90 balance club, Anaya's in the 6-month buffer club. Who's still smiling? \ud83d\udc40 Comment ZERO or BUFFER \ud83d\udc47\n\u20b96,000 a month for 30 months = \u20b91,80,000, six months of \u20b930,000 costs. After the bill she still has \u20b91,20,000.\nExample numbers, plain saving, no returns. Follow RXT for better financial health.\n#EmergencyFund #PersonalFinanceIndia #MoneyHabits #FinancialHealth #RXT\n\nEducational content only. This is not personalised financial advice.",
-  "cover_ms": 17000,
+  "caption": "Same ₹50 lakh. Two lives. 20 years later, who's smiling? 👀 Comment KABIR or MEERA 👇\n\nKabir: a big wedding plus two cars. Meera: a small wedding, then ₹40 lakh left alone for 20 years.\nIllustration at an assumed 12% yearly return, compounded yearly. Real returns vary and aren't guaranteed. Educational only, not advice.\n\n#RXT #MoneyBasics #FinancialHealth #Savings\n\nEducational content only. This is not personalised financial advice.",
+  "cover_ms": 16900,
   "render": {
-    "duration": 22.0,
+    "duration": 23.0,
     "music": "generated (bounce, 120 bpm)",
-    "cover_ms": 17000,
-    "seed": 266183261,
-    "events": 55,
+    "cover_ms": 16900,
+    "seed": 1031506229,
+    "events": 46,
     "cuts": [
-      5,
-      18.8
+      5.2,
+      10,
+      16.2,
+      19
     ],
     "engine": "reel3d",
     "director": "claude",
-    "model": "opus"
+    "model": "sonnet"
   },
   "quality": {
     "director": "claude",
-    "format": "Two friends compared + guess who's still smiling (live buffer counter, open loop paid off at 70%, loop ending)",
-    "model": "opus"
+    "format": "Two friends compared + guess who's smiling (live twin counters, open loop paid off at 70%, loop ending)",
+    "model": "sonnet"
   },
-  "run_id": "47112492844",
-  "posted": true
+  "run_id": "47286716464",
+  "posted": false
 }

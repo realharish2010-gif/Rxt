@@ -1,53 +1,199 @@
 {
-  "updated": "2026-12-03T13:12:43+00:00",
-  "candidates": 187,
-  "picks": [],
-  "general_candidates": 113,
-  "general_picks": [],
+  "updated": "2026-12-04T07:13:26+00:00",
+  "candidates": 169,
+  "picks": [
+    {
+      "id": "advisory-regarding-investment-in-unregulated-products-includ",
+      "kind": "official",
+      "headline": "Advisory regarding Investment in Unregulated Products, including Foreign Securities",
+      "source": "SEBI",
+      "link": "https://www.sebi.gov.in/media-and-notifications/press-releases/dec-2026/advisory-regarding-investment-in-unregulated-products-including-foreign-securities_106036.html",
+      "published": null,
+      "topic_area": "money habits and mindset",
+      "angle": "Always prioritize regulated financial products to protect your hard-earned money and avoid the risks associated with unregulated offerings.",
+      "facts": [
+        "SEBI issues advisory regarding investment in unregulated products",
+        "Unregulated products include foreign securities"
+      ],
+      "avoid": "Do not name specific unregulated companies or products.",
+      "relevance": 4,
+      "evergreen_ok": true,
+      "format": "lesson"
+    },
+    {
+      "id": "fd-rates-may-rise-how-can-investors-get-the-best-deal-after",
+      "kind": "news",
+      "headline": "FD rates may rise: How can investors get the best deal after RBI's hike? - Business Standard",
+      "source": "Business Standard",
+      "link": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxPMjN4cHQ2MVpOazFzNVRyRDJFel9Ma3dXcWF3VmNVY3BRZHh1RXlnWjFwRXJ1bnNQc19MNXdSWHBaa2VMdkFwWmV1aTI1RmFwd2Z6NW5wVTZwWXpqZXJEMkV1RDlEUkFLWG1XSXRSN05MMkhHM0s4eTJPbnByaGt5TDBuZWNDb3I1cGhLcWhBMFhGeUxMSDd0eWJNODVBcXBLY0FJbnJROEpnOVhyeXJhRE5JcG5vRDl1dUt0SUZCcjd0OGlUVldyQlFhYVFCbi1fZmlUblR1QXZiWGVRajZOaG5IVdIB6AFBVV95cUxNZUxnVnhVMDhzYU5wVnRYbmVWZklmN1oyc2VBbV9na2tYR2hjMy1RS3pQQl92bWgwNFg3NnZFT05xQnhCNkNrY0ZOajBaQURHLU1pbkF1M0tZWjFOem9wREZaczBZcm1zcDVEYnMtSWVQYi1ydEhZMWV1a21qdElEZ0IwaWFlZmdrZExCekY3SEFCUUQ4Y1gxSW5Lb1FrbUpfZ3JvNzJRaTJ6TkViMFF6clNwM3VXa2NXU1dsQzR4aUMxbE9nNGVSWnA5NUdEZzNsOWNQdHhzc0R5WE9kbHBKUFNjZjVOenFv?oc=5",
+      "published": "2026-12-04T06:39:39+00:00",
+      "topic_area": "saving",
+      "angle": "When interest rates rise, it is a good time to review your savings strategy to ensure you are earning the best possible return on your emergency fund.",
+      "facts": [
+        "FD rates may rise following RBI policy changes",
+        "Investors can compare rates to get the best deal"
+      ],
+      "avoid": "Do not recommend specific banks, interest rate figures, or promise guaranteed returns.",
+      "relevance": 5,
+      "evergreen_ok": true,
+      "format": "lesson"
+    },
+    {
+      "id": "rbi-hikes-repo-rate-by-50-bps-how-much-extra-will-you-pay-on",
+      "kind": "news",
+      "headline": "RBI hikes repo rate by 50 bps: How much extra will you pay on a ₹1 crore home loan - CNBC TV18",
+      "source": "CNBC TV18",
+      "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOVmp0ZGpqRHgzZ0tVMWx3MS1zNk53RzVTangxeU5aQ3ZLNC1mNmsyaE9YYWtpT05CR21OV2xaWU95QUhJUEstSUN0NTYtLXpuYWF5RldMWTBURUJ3Q1U4bWU5TGFmV1dpZ3NCOFZwekIzZjdNZExKby1DWDZRRUY5bnVweW5lLVZaSXZZdW9zbWJWZEs1MVVWemRyLXRzZlFPQWN6alpJc01MLWVXeTU1YkFxZ3hKWVc0V2dTZTkxSllVdTd4Sm52OWFBSE54UdIB0wFBVV95cUxQb3RadWp0RXV2ckZzZkxsTzVUVUpyZWFZVVJuemN6UVhMZ042M1NnSm90LThBcVpzdnI4QWVaVlZYeEktUEFNeUV5SnI2V2xtdFRDQng2WWlhMG1XY2pOcXdtcUY0OG82S3dPMncxNWRnY2ZPdGNVaThLTUk0VEVDanRJdFo0MHp0VHJOY1FIMzhGejkxZF9hQ1FEY01oMzlrWkJ1RzFRX2JFNnJXblZqTk5SUmlPMHB0aXVTUGJjaWV1Sk5LSUp5SzJxX1VBaFdNTlZv?oc=5",
+      "published": "2026-12-04T05:25:08+00:00",
+      "topic_area": "debt",
+      "angle": "When interest rates increase, floating-rate loans typically become more expensive, making it essential to have a plan to manage potential EMI hikes.",
+      "facts": [
+        "RBI hikes repo rate",
+        "Higher rates can impact monthly loan payments"
+      ],
+      "avoid": "Do not predict future rate movements or provide personalized loan advice.",
+      "relevance": 5,
+      "evergreen_ok": true,
+      "format": "lesson"
+    },
+    {
+      "id": "ageing-parents-in-india-5-financial-checks-nris-should-make",
+      "kind": "news",
+      "headline": "Ageing parents in India: 5 financial checks NRIs should make before 2027 - Business Standard",
+      "source": "Business Standard",
+      "link": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxPTzh1dmg2cFBIWXU2dFBpU2RWSXFPQzRGOVhxRWdmX3BtSHA0T0RtTDNNQXR6d0ZfYy1UakxLRVg4YVUzRWZCUUNYQjJvWHlaUnVZUlhTMExLV2drcEZLTGZDYXV2Z0FxeS1PY0tnaURzMW56V0RJRDNNNEx4OGRUaG1zcWx3aWJhSDBZTFVURGFCaHNsUDViTVc1LWFKcDZyNmdYZUJJc2wxUGFxeU5QcTVySTRJNlh4d1R6TEM1ZW1RQ0MtaWVxMGN6dWRiLTljQUtCMVBlQl9LX0RVdlpzQjBDLWTSAeoBQVVfeXFMUG5mdEtYa3dFMF83YXdXczlVaDAyam95ZDhpWkdtRGI4U296NkllQjJtQXpYcnhYYW1HeTNocFI4R1o4Yi1yQUVMWDhUakRmT0dvUGRpRnpRa2lQdHcxNGVkbENjT0dmcjVDUFNKbU8xMWIzYmlXZ3BESl9FMjBLd3h4d3ZRUVlqWkVhLUhVektVUmZUZ3loX21hajlFQUFkVzd4VkpiaU52RG5BUkF4OXdrQVVhRTUwTV9sdjJyMlV5cWFMSzlZY0JYT3hEWTUzQ09DZzdmQW1zVkl2MXRSNC1rQ1pwWnpGcFpR?oc=5",
+      "published": "2026-12-03T07:05:49+00:00",
+      "topic_area": "financial goals and planning",
+      "angle": "Year-end is a perfect time to conduct a financial check-up for yourself and your loved ones to ensure insurance coverage and savings goals remain on track.",
+      "facts": [
+        "Essential money and insurance checks to make before the new year",
+        "Financial planning for ageing parents"
+      ],
+      "avoid": "Do not provide specific insurance product recommendations or medical advice.",
+      "relevance": 4,
+      "evergreen_ok": true,
+      "format": "lesson"
+    }
+  ],
+  "general_candidates": 120,
+  "general_picks": [
+    {
+      "id": "gt-someone-made-a-website-to-help-you-find-your-spotify-wrap",
+      "kind": "general",
+      "format": "general trends",
+      "headline": "Year-End Music Streaming Wrapped",
+      "story": "Someone made a website to help you find your Spotify Wrapped Audio Twin - TechCrunch",
+      "source": "TechCrunch",
+      "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPNUl1UVN4X1o4YXBMNGNOcTJfNWc1anZ1dEpjZ3VkQ0tMdG9GZjU0NnJaYi1VTWFHUE8xTFNzZ3J5Wm9mbzdQcmxHMVBXRVY0NnlJakFmSHQ0akpvRDZ6am1FRkw4alhibzdpdVVhNlV6XzNCWTR6OFc0Zi1yazhrZGZldjRXZS0wTWd2R19ubVJzUlFfOHFmLUkwRGlnS3YxaWVWZ0JJWmFRQQ?oc=5",
+      "published": "2026-12-02T20:53:33+00:00",
+      "traffic": "",
+      "topic_area": "budgeting",
+      "why_popular": "Users are checking and sharing their personalized year-end audio stats and finding audio twins as streaming recaps roll out.",
+      "bridge": "Just like your music recap reveals hours of songs you forgot you played on loop, a spending recap shows small recurring subscriptions that quietly add up.",
+      "hook": "What if your bank gave you a Wrapped?",
+      "meme_format": "POV: ...",
+      "facts": [
+        "Spotify Wrapped released its personalized soundtrack summaries for the year.",
+        "Arijit Singh was the only Indian artist featured in the Global Top 10."
+      ],
+      "avoid": "Do not judge anyone's music taste or shame people for spending money on entertainment subscriptions.",
+      "relevance": 5,
+      "fun": 5
+    },
+    {
+      "id": "gt-panchayat-season-5-set-for-release-all-you-need-to-know",
+      "kind": "general",
+      "format": "general trends",
+      "headline": "Panchayat Season 5 Anticipation",
+      "story": "'Panchayat' season 5 set for release: All you need to know about when and where to watch, story so far, c - The Times of India",
+      "source": "The Times of India",
+      "link": "https://news.google.com/rss/articles/CBMiogJBVV95cUxQZEZhNFNfaVY4NUd2MTBzSXRDbjlJclkzYTA4eEk1VmZzWFF0cVpqbXh0bV9WV2E5STVKZk1ISV9DeTNpX19laENaM2pLTmF0UzJPU0RvOC1ST1FPdEZscEs2OHU2eTM3enR3ZVBHQmZUdGpsMG5qTG1jRnRZT0FQdTBzcG9XdGRrLXREM2NwQjFrR2g1dms3RHBCYm5MaE1nclVjYTBMX3BkVlBVRmZIR2VPRDZPclpiVU5JNlJsczExMzNhX3NHeHZ4OWNNbUxGTnR0cEF0c0hoVDhZSlE1V1g3ZUJuQkZBTFpQbGRkX0xSXzR6cEl4WklBQ0N1Unl0RGZOajliMFlNUXJPLXJtTzJ1ZWxrZE1wY3RzQTdSdEduZw?oc=5",
+      "published": "2026-12-02T14:48:00+00:00",
+      "traffic": "",
+      "topic_area": "money habits and mindset",
+      "why_popular": "The beloved series Panchayat is generating fresh buzz and reviews as Season 5 nears its release.",
+      "bridge": "The unhurried, patient rhythm of Phulera is the exact mindset needed for building financial stability without chasing overnight miracles.",
+      "hook": "Why Phulera energy beats quick-money schemes",
+      "meme_format": "Things that just make sense",
+      "facts": [
+        "'Panchayat' season 5 is preparing for release with strong viewer interest.",
+        "Fans continue to celebrate the show's charming setting of Phulera."
+      ],
+      "avoid": "Do not mention local governance, political subplots, or cast disputes.",
+      "relevance": 4,
+      "fun": 4
+    },
+    {
+      "id": "gt-instagram-s-chatgpt-80s-photo-trend-goes-viral-here-s-all",
+      "kind": "general",
+      "format": "general trends",
+      "headline": "Viral 1980s Retro Photo Trend",
+      "story": "Instagram’s ChatGPT ’80s Photo Trend Goes Viral: Here’s All the Prompts to Try - TechJuice",
+      "source": "TechJuice",
+      "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBaYVBIRzRzNVlOZmttTmhFa1JnVTVFZjRXQ1ZsTFZIZ3l0b3JyTlh0dnp1cFdUV1lfVDVWU2dVNzdpUFdBQjNJOVpTTThFQ29GVlgtbDZWUjhCdUpwMEtaaFZaTnNlSm1fTWRCZTFPSGlSZW0wS0E?oc=5",
+      "published": "2026-12-02T05:10:02+00:00",
+      "traffic": "",
+      "topic_area": "saving",
+      "why_popular": "Social media users are actively creating and posting AI-generated 1980s vintage style portraits.",
+      "bridge": "Vintage aesthetics look cool in photos, but modern automated savings tools beat old-school cash jars every single time.",
+      "hook": "Vintage photo vibes vs modern money habits",
+      "meme_format": "Expectation vs reality",
+      "facts": [
+        "Instagram users are transforming modern pictures into 1980s photo aesthetics using viral prompts.",
+        "Guides and prompt lists for the 80s photo trend are circulating widely across tech outlets."
+      ],
+      "avoid": "Do not promote specific AI applications or lecture people on their screen time.",
+      "relevance": 3,
+      "fun": 4
+    }
+  ],
   "patterns": {
     "hints": {
       "content_type": [
         "simple explainer",
         "step-by-step how-to",
-        "worked example with numbers"
+        "common mistakes to avoid"
       ],
       "hook_style": [
         "bold clear statement",
         "direct question",
-        "number or list"
+        "relatable everyday situation"
       ],
       "topic_area": [
         "money habits and mindset",
-        "financial goals and planning"
+        "financial goals and planning",
+        "budgeting"
       ]
     },
     "counts": {
       "content_type": {
-        "simple explainer": 21,
+        "simple explainer": 22,
         "step-by-step how-to": 1,
-        "worked example with numbers": 1,
         "common mistakes to avoid": 1
       },
       "hook_style": {
         "bold clear statement": 20,
-        "direct question": 2,
-        "number or list": 1,
-        "common mistake": 1
+        "direct question": 3,
+        "relatable everyday situation": 1
       },
       "topic_area": {
-        "money habits and mindset": 5,
-        "financial goals and planning": 2
+        "money habits and mindset": 6,
+        "financial goals and planning": 2,
+        "budgeting": 1
       }
     },
     "formats": {
-      "reel": 31,
-      "single image/video": 13,
+      "reel": 26,
+      "single image/video": 19,
       "carousel": 8
     },
     "best_hours_ist": [
       6,
+      7,
+      8,
       9,
       10,
+      11,
       13,
       16,
       17,
@@ -58,100 +204,80 @@
       22
     ],
     "notes": [
-      "Direct address with promise of valuable hacks.",
-      "News announcement about a business partnership.",
-      "Provocative question using political controversy.",
-      "Contextual reporting of political events.",
-      "Summary of political debate exchange.",
-      "Concise headline style news update.",
-      "Reporting regulatory action and penalties.",
-      "Descriptive summary of political discourse."
+      "Uses news-style headlines to create immediate intrigue",
+      "Uses benefit-driven language to promise exclusive information",
+      "Announces significant industry news for professional curiosity",
+      "Uses breaking news alert emojis to command immediate attention",
+      "Combines a policy event with a sensory-driven emotional hook",
+      "Positions the news as a direct impact on the reader",
+      "Uses storytelling to build authority via professional background",
+      "Uses controversial comparison to drive curiosity"
     ],
     "examples": [
       {
+        "account": "economictimes",
+        "permalink": "https://www.instagram.com/reel/DgfnWFsSDEQ/",
+        "rel": 90.55,
+        "format": "REELS",
+        "first_line": "'#NVIDIA #chips smuggled to #China via…': #Huang 'admits' illegal shipments at fiery #Senate hearing 🔗 https://tinyl.co/",
+        "content_type": "simple explainer",
+        "hook_style": "bold clear statement",
+        "topic_area": "other"
+      },
+      {
         "account": "labourlawadvisor",
         "permalink": "https://www.instagram.com/reel/DfhgNATxcjG/",
-        "rel": 67.91,
+        "rel": 67.44,
         "format": "REELS",
         "first_line": "Don’t miss these IRCTC Hacks!",
+        "content_type": "simple explainer",
+        "hook_style": "bold clear statement",
+        "topic_area": "money habits and mindset"
+      },
+      {
+        "account": "economictimes",
+        "permalink": "https://www.instagram.com/reel/DgfnDkjy2qE/",
+        "rel": 17.88,
+        "format": "REELS",
+        "first_line": "#JSWMotors enters #Indian #AutoMarket! launches combat PHEV SUV, targets 10 Lakh cars by 2030",
         "content_type": "simple explainer",
         "hook_style": "bold clear statement",
         "topic_area": "other"
       },
       {
         "account": "moneycontrolcom",
-        "permalink": "https://www.instagram.com/p/DgcdIL1lV6-/",
-        "rel": 33.69,
+        "permalink": "https://www.instagram.com/p/Dgg3IO_ogU3/",
+        "rel": 12.67,
         "format": "FEED",
-        "first_line": "🚨Accenture and Jio Platforms have announced an agreement to form a new company focused on helping global enterprises tra",
+        "first_line": "#BREAKING | 🚨The Reserve Bank Of India (RBI) goes for jumbo 50 bps rate hike, raises repo rate to 6% in aggressive infla",
         "content_type": "simple explainer",
         "hook_style": "bold clear statement",
         "topic_area": "other"
       },
       {
         "account": "economictimes",
-        "permalink": "https://www.instagram.com/reel/DgcynQ6yErH/",
-        "rel": 20.51,
+        "permalink": "https://www.instagram.com/p/Dgg4cKjDQa-/",
+        "rel": 10.36,
+        "format": "FEED",
+        "first_line": "#LinkInBio |  RBI MPC Meeting 2026: Sanjay Malhotra & co hike repo rate by 50 bps to 6.0% as 'silent killer' inflation t",
+        "content_type": "simple explainer",
+        "hook_style": "bold clear statement",
+        "topic_area": "other"
+      },
+      {
+        "account": "moneycontrolcom",
+        "permalink": "https://www.instagram.com/reel/Dgg3jClEjV0/",
+        "rel": 5.5,
         "format": "REELS",
-        "first_line": "‘Gaali Ke Liye Hindu Granth Hi Bacha Hai?’: #AmitShah hits back at #Kharge over Manusmriti, Sharia | https://tinyl.co/5R",
+        "first_line": "#RBIMPC | 🚨The RBI has raised the repo rate by 50 basis points to 6.0%, signalling a continued focus on containing infla",
         "content_type": "simple explainer",
         "hook_style": "direct question",
         "topic_area": "other"
       },
       {
-        "account": "economictimes",
-        "permalink": "https://www.instagram.com/reel/DgcyiKyy8Me/",
-        "rel": 15.72,
-        "format": "REELS",
-        "first_line": "#RajyaSabha banter: #Kharge flags anti-constitutional bid, #Shah recalls #LokSabha cash Bundles | https://tinyl.co/5R3f",
-        "content_type": "simple explainer",
-        "hook_style": "bold clear statement",
-        "topic_area": "other"
-      },
-      {
-        "account": "moneycontrolcom",
-        "permalink": "https://www.instagram.com/reel/DgcXBi-k6_a/",
-        "rel": 13.6,
-        "format": "REELS",
-        "first_line": "#Watch | A sharp exchange unfolded in the Rajya Sabha as Union Home Minister Amit Shah hit back at Congress president Ma",
-        "content_type": "simple explainer",
-        "hook_style": "bold clear statement",
-        "topic_area": "other"
-      },
-      {
-        "account": "economictimes",
-        "permalink": "https://www.instagram.com/reel/DgdFjMSS7ms/",
-        "rel": 10.83,
-        "format": "REELS",
-        "first_line": "#Pawar-struggle in NCP-SP: #SupriyaSule's nephew, #RohitPawar #resigns from part 🔗 https://tinyl.co/5R6y",
-        "content_type": "simple explainer",
-        "hook_style": "bold clear statement",
-        "topic_area": "other"
-      },
-      {
-        "account": "economictimes",
-        "permalink": "https://www.instagram.com/p/Dgc3yhQjgy7/",
-        "rel": 5.56,
-        "format": "FEED",
-        "first_line": "#LinkInBio |  DGCA takes action against IndiGo over audit findings | The Directorate General of Civil Aviation (DGCA) ha",
-        "content_type": "simple explainer",
-        "hook_style": "bold clear statement",
-        "topic_area": "other"
-      },
-      {
-        "account": "economictimes",
-        "permalink": "https://www.instagram.com/reel/Dgc7Ul_ydlJ/",
-        "rel": 4.67,
-        "format": "REELS",
-        "first_line": "Emotional #Modi lists reasons why #Women's cause is close to his heart | #WomenReservationBill 🔗 https://tinyl.co/5R5L",
-        "content_type": "simple explainer",
-        "hook_style": "bold clear statement",
-        "topic_area": "other"
-      },
-      {
         "account": "zerodhaonline",
         "permalink": "https://www.instagram.com/p/DgPvTmOiN-x/",
-        "rel": 4.54,
+        "rel": 4.84,
         "format": "FEED",
         "first_line": "In the latest episode of The Back Office, we sit down with vishnus.jpg, one of the earliest members of Zerodha’s tech te",
         "content_type": "simple explainer",
@@ -159,9 +285,19 @@
         "topic_area": "money habits and mindset"
       },
       {
+        "account": "economictimes",
+        "permalink": "https://www.instagram.com/reel/DgflPQbSUO4/",
+        "rel": 4.72,
+        "format": "REELS",
+        "first_line": "Ball tampering to partial umpires: #Modi compares #Congress with #Pakistan #cricket team 🔗 https://tinyl.co/5RPm",
+        "content_type": "simple explainer",
+        "hook_style": "bold clear statement",
+        "topic_area": "other"
+      },
+      {
         "account": "zerodhaonline",
         "permalink": "https://www.instagram.com/p/DfZJINVOFTI/",
-        "rel": 4.41,
+        "rel": 4.61,
         "format": "FEED",
         "first_line": "This festive season, gift stocks, ETFs, or mutual funds to your loved ones.😀",
         "content_type": "simple explainer",
@@ -170,20 +306,30 @@
       },
       {
         "account": "moneycontrolcom",
-        "permalink": "https://www.instagram.com/reel/DgcrhCYkbc_/",
-        "rel": 4.3,
-        "format": "REELS",
-        "first_line": "#WATCH | \"'Modi has lost! Modi has been defeated! His days are numbered!' Some even went as far as making predictions ba",
+        "permalink": "https://www.instagram.com/p/DggtM5LB-it/",
+        "rel": 4.31,
+        "format": "FEED",
+        "first_line": "Avengers fans may have to pay a small fortune to watch the Marvel spectacle on the big screen.",
         "content_type": "simple explainer",
-        "hook_style": "bold clear statement",
-        "topic_area": "other"
+        "hook_style": "relatable everyday situation",
+        "topic_area": "budgeting"
       },
       {
-        "account": "economictimes",
-        "permalink": "https://www.instagram.com/reel/Dgc-yhSysJ2/",
-        "rel": 4.27,
+        "account": "zerodhaonline",
+        "permalink": "https://www.instagram.com/p/Dft61niksaP/",
+        "rel": 4.22,
+        "format": "FEED",
+        "first_line": "Not just on Children’s Day but all year round, across India, we’re helping children learn about money, build financial a",
+        "content_type": "simple explainer",
+        "hook_style": "bold clear statement",
+        "topic_area": "money habits and mindset"
+      },
+      {
+        "account": "moneycontrolcom",
+        "permalink": "https://www.instagram.com/reel/DggeivimftV/",
+        "rel": 4.19,
         "format": "REELS",
-        "first_line": "#DelimitationBill: #Modi slams #Congress & allies for '#DoubtfulIntentions' hence his actions 🔗 https://tinyl.co/5R5D",
+        "first_line": "#Watch | Congress MP and Lok Sabha LoP Rahul Gandhi spoke about the Opposition's stand on the Delimitation and Women's R",
         "content_type": "simple explainer",
         "hook_style": "bold clear statement",
         "topic_area": "other"
@@ -191,53 +337,52 @@
     ],
     "reels": [
       {
+        "account": "economictimes",
+        "permalink": "https://www.instagram.com/reel/DgfnWFsSDEQ/",
+        "rel": 90.55
+      },
+      {
         "account": "labourlawadvisor",
         "permalink": "https://www.instagram.com/reel/DfhgNATxcjG/",
-        "rel": 67.91
+        "rel": 67.44
       },
       {
         "account": "economictimes",
-        "permalink": "https://www.instagram.com/reel/DgcynQ6yErH/",
-        "rel": 20.51
-      },
-      {
-        "account": "economictimes",
-        "permalink": "https://www.instagram.com/reel/DgcyiKyy8Me/",
-        "rel": 15.72
+        "permalink": "https://www.instagram.com/reel/DgfnDkjy2qE/",
+        "rel": 17.88
       },
       {
         "account": "moneycontrolcom",
-        "permalink": "https://www.instagram.com/reel/DgcXBi-k6_a/",
-        "rel": 13.6
+        "permalink": "https://www.instagram.com/reel/Dgg3jClEjV0/",
+        "rel": 5.5
       },
       {
         "account": "economictimes",
-        "permalink": "https://www.instagram.com/reel/DgdFjMSS7ms/",
-        "rel": 10.83
-      },
-      {
-        "account": "economictimes",
-        "permalink": "https://www.instagram.com/reel/Dgc7Ul_ydlJ/",
-        "rel": 4.67
+        "permalink": "https://www.instagram.com/reel/DgflPQbSUO4/",
+        "rel": 4.72
       },
       {
         "account": "moneycontrolcom",
-        "permalink": "https://www.instagram.com/reel/DgcrhCYkbc_/",
-        "rel": 4.3
+        "permalink": "https://www.instagram.com/reel/DggeivimftV/",
+        "rel": 4.19
       },
       {
-        "account": "economictimes",
-        "permalink": "https://www.instagram.com/reel/Dgc-yhSysJ2/",
-        "rel": 4.27
+        "account": "labourlawadvisor",
+        "permalink": "https://www.instagram.com/reel/DfzoDe8zu8h/",
+        "rel": 4.01
+      },
+      {
+        "account": "groww_official",
+        "permalink": "https://www.instagram.com/reel/DfpCn57RLCQ/",
+        "rel": 3.6
       }
     ],
-    "measured": 52,
-    "updated": "2026-12-03T06:39:35+00:00",
+    "measured": 53,
+    "updated": "2026-12-04T07:13:26+00:00",
     "looked_at": 150
   },
   "errors": [
-    "Gemini trend screen failed: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
-    "Gemini general trend screen failed: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    "Feed failed (https://news.google.com/rss/search?q=credit%20score%20OR%20CIBIL%20OR%20credit%2): 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=credit%20score%20OR%20CIBIL%20OR%20credit%20card%20rules%20when%3A3d&hl=en-IN&gl=IN&ceid=IN:en"
   ],
   "used": [
     "2-years-to-sell-a-home-inventory-pile-up-raises-warning-sign",
@@ -253,5 +398,5 @@
     "order-in-respect-of-mr-anil-gurjar-in-the-matter-of-unregist",
     "rbi-issues-amendment-directions-on-suspected-money-mule-acco"
   ],
-  "patterns_tried": "2026-12-03T06:39:25+00:00"
+  "patterns_tried": "2026-12-04T07:13:17+00:00"
 }

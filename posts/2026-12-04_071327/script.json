@@ -1,0 +1,183 @@
+{
+  "topic": "Same ₹50 lakh, two lives: a big wedding plus car loans vs a small wedding and a calm future",
+  "scenes": [
+    {
+      "type": "hook",
+      "say": "SAME ₹50 LAKH. Two lives.",
+      "text": "SAME ₹50 LAKH. Two lives."
+    },
+    {
+      "type": "statement",
+      "say": "Two lives.",
+      "text": "Two lives."
+    },
+    {
+      "type": "statement",
+      "say": "WHO'S SMILING? in 20 years",
+      "text": "WHO'S SMILING? in 20 years"
+    },
+    {
+      "type": "statement",
+      "say": "KABIR",
+      "text": "KABIR"
+    },
+    {
+      "type": "statement",
+      "say": "MEERA",
+      "text": "MEERA"
+    },
+    {
+      "type": "statement",
+      "say": "TODAY",
+      "text": "TODAY"
+    },
+    {
+      "type": "statement",
+      "say": "₹50 L (live counters: ₹50 L → ₹15 L → ₹0 for Kabir, ₹50 L → ₹40 L → ₹3.86 Cr for Meera)",
+      "text": "₹50 L (live counters: ₹50 L → ₹15 L → ₹0 for Kabir, ₹50 L → ₹40 L → ₹3.86 Cr for Meera)"
+    },
+    {
+      "type": "statement",
+      "say": "Kabir: the BIG wedding.",
+      "text": "Kabir: the BIG wedding."
+    },
+    {
+      "type": "statement",
+      "say": "WEDDING −₹35 L",
+      "text": "WEDDING −₹35 L"
+    },
+    {
+      "type": "statement",
+      "say": "Then two car loans.",
+      "text": "Then two car loans."
+    },
+    {
+      "type": "statement",
+      "say": "CARS + EMIs −₹15 L",
+      "text": "CARS + EMIs −₹15 L"
+    },
+    {
+      "type": "statement",
+      "say": "Meera: a small wedding.",
+      "text": "Meera: a small wedding."
+    },
+    {
+      "type": "statement",
+      "say": "WEDDING −₹10 L",
+      "text": "WEDDING −₹10 L"
+    },
+    {
+      "type": "statement",
+      "say": "The rest? Untouched.",
+      "text": "The rest? Untouched."
+    },
+    {
+      "type": "statement",
+      "say": "YEAR 1 … YEAR 20",
+      "text": "YEAR 1 … YEAR 20"
+    },
+    {
+      "type": "statement",
+      "say": "₹1 CRORE",
+      "text": "₹1 CRORE"
+    },
+    {
+      "type": "statement",
+      "say": "₹2 CRORE",
+      "text": "₹2 CRORE"
+    },
+    {
+      "type": "statement",
+      "say": "₹3 CRORE",
+      "text": "₹3 CRORE"
+    },
+    {
+      "type": "statement",
+      "say": "Wait for it…",
+      "text": "Wait for it…"
+    },
+    {
+      "type": "statement",
+      "say": "Illustration at an assumed 12% yearly return, compounded yearly. Real returns vary and aren't guaranteed.",
+      "text": "Illustration at an assumed 12% yearly return, compounded yearly. Real returns vary and aren't guaranteed."
+    },
+    {
+      "type": "statement",
+      "say": "₹3.86 CRORE",
+      "text": "₹3.86 CRORE"
+    },
+    {
+      "type": "statement",
+      "say": "vs Kabir's ₹0",
+      "text": "vs Kabir's ₹0"
+    },
+    {
+      "type": "statement",
+      "say": "Who's smiling now?",
+      "text": "Who's smiling now?"
+    },
+    {
+      "type": "statement",
+      "say": "bro… borrow ₹5 lakh? 🥲",
+      "text": "bro… borrow ₹5 lakh? 🥲"
+    },
+    {
+      "type": "statement",
+      "say": "KABIR or MEERA?",
+      "text": "KABIR or MEERA?"
+    },
+    {
+      "type": "statement",
+      "say": "Comment KABIR or MEERA",
+      "text": "Comment KABIR or MEERA"
+    },
+    {
+      "type": "statement",
+      "say": "Follow RXT for better financial health",
+      "text": "Follow RXT for better financial health"
+    },
+    {
+      "type": "cta",
+      "say": "Follow RXT for better financial health",
+      "text": "Follow RXT for better financial health"
+    }
+  ],
+  "caption": "Same ₹50 lakh. Two lives. 20 years later, who's smiling? 👀 Comment KABIR or MEERA 👇\n\nKabir: a big wedding plus two cars. Meera: a small wedding, then ₹40 lakh left alone for 20 years.\nIllustration at an assumed 12% yearly return, compounded yearly. Real returns vary and aren't guaranteed. Educational only, not advice.\n\n#RXT #MoneyBasics #FinancialHealth #Savings",
+  "format": "Two friends compared + guess who's smiling (live twin counters, open loop paid off at 70%, loop ending)",
+  "meta": {
+    "topic": "Same ₹50 lakh, two lives: a big wedding plus car loans vs a small wedding and a calm future",
+    "format": "Two friends compared + guess who's smiling (live twin counters, open loop paid off at 70%, loop ending)",
+    "idea": "Kabir and Meera both start with ₹50 lakh: he spends it all on a big wedding and two cars, she has a small wedding and leaves ₹40 lakh alone for 20 years at an assumed 12% a year, so who is smiling?",
+    "hook": "SAME ₹50 LAKH. Two lives.",
+    "on_screen": [
+      "Two lives.",
+      "WHO'S SMILING? in 20 years",
+      "KABIR",
+      "MEERA",
+      "TODAY",
+      "₹50 L (live counters: ₹50 L → ₹15 L → ₹0 for Kabir, ₹50 L → ₹40 L → ₹3.86 Cr for Meera)",
+      "Kabir: the BIG wedding.",
+      "WEDDING −₹35 L",
+      "Then two car loans.",
+      "CARS + EMIs −₹15 L",
+      "Meera: a small wedding.",
+      "WEDDING −₹10 L",
+      "The rest? Untouched.",
+      "YEAR 1 … YEAR 20",
+      "₹1 CRORE",
+      "₹2 CRORE",
+      "₹3 CRORE",
+      "Wait for it…",
+      "Illustration at an assumed 12% yearly return, compounded yearly. Real returns vary and aren't guaranteed.",
+      "₹3.86 CRORE",
+      "vs Kabir's ₹0",
+      "Who's smiling now?",
+      "bro… borrow ₹5 lakh? 🥲",
+      "KABIR or MEERA?",
+      "Comment KABIR or MEERA",
+      "Follow RXT for better financial health"
+    ],
+    "cta": "Follow RXT for better financial health",
+    "caption": "Same ₹50 lakh. Two lives. 20 years later, who's smiling? 👀 Comment KABIR or MEERA 👇\n\nKabir: a big wedding plus two cars. Meera: a small wedding, then ₹40 lakh left alone for 20 years.\nIllustration at an assumed 12% yearly return, compounded yearly. Real returns vary and aren't guaranteed. Educational only, not advice.\n\n#RXT #MoneyBasics #FinancialHealth #Savings"
+  }
+}

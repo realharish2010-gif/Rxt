@@ -543,5 +543,23 @@
     "reel_format": "Two friends compared + guess who's still smiling (live buffer counter, open loop paid off at 70%, loop ending)",
     "slot": "evening",
     "post_time": "20:00"
+  },
+  {
+    "day": "2026-12-04",
+    "topic": "Same \u20b950 lakh, two lives: a big wedding plus car loans vs a small wedding and a calm future",
+    "template": "reel",
+    "content_type": "worked example with numbers",
+    "hook_style": "bold clear statement",
+    "topic_area": "budgeting",
+    "angle": "educational",
+    "format": "reel",
+    "hook": "SAME \u20b950 LAKH. Two lives.",
+    "local_day": "2026-12-04",
+    "reel_idea": 79,
+    "reel_engine": "3d",
+    "reel_director": "claude",
+    "reel_format": "Two friends compared + guess who's smiling (live twin counters, open loop paid off at 70%, loop ending)",
+    "slot": "midday",
+    "post_time": "14:00"
   }
 ]
