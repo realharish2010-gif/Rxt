@@ -639,5 +639,27 @@
     "media_id": "18125397485054565",
     "forced": false,
     "at": "2026-12-03T14:30:36+00:00"
+  },
+  {
+    "day": "2026-12-04",
+    "folder": "2026-12-04_071327",
+    "topic": "Same \u20b950 lakh, two lives: a big wedding plus car loans vs a small wedding and a calm future",
+    "template": "reel",
+    "hook": "SAME \u20b950 LAKH. Two lives.",
+    "content_type": "worked example with numbers",
+    "hook_style": "bold clear statement",
+    "topic_area": "budgeting",
+    "angle": "educational",
+    "slot": "midday",
+    "post_time": "14:00",
+    "local_day": "2026-12-04",
+    "format": "reel",
+    "reel_idea": 79,
+    "reel_engine": "3d",
+    "reel_director": "claude",
+    "reel_format": "Two friends compared + guess who's smiling (live twin counters, open loop paid off at 70%, loop ending)",
+    "media_id": "17953733442357295",
+    "forced": false,
+    "at": "2026-12-04T08:30:46+00:00"
   }
 ]

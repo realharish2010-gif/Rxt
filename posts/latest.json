@@ -1,14 +1,14 @@
 {
   "day": "2026-12-04",
   "folder": "2026-12-04_071327",
-  "topic": "Same ₹50 lakh, two lives: a big wedding plus car loans vs a small wedding and a calm future",
+  "topic": "Same \u20b950 lakh, two lives: a big wedding plus car loans vs a small wedding and a calm future",
   "template": "reel",
   "content_type": "worked example with numbers",
   "hook_style": "bold clear statement",
   "topic_area": "budgeting",
   "angle": "educational",
   "format": "reel",
-  "hook": "SAME ₹50 LAKH. Two lives.",
+  "hook": "SAME \u20b950 LAKH. Two lives.",
   "local_day": "2026-12-04",
   "reel_idea": 79,
   "reel_engine": "3d",
@@ -23,9 +23,9 @@
     "topic_area": "best so far (1.35x typical over 3 posts)",
     "template": "testing (rotation)",
     "format": "the day's plan gives the midday slot a Reel",
-    "idea": "idea bank A list #79: Same ₹50 lakh, two lives: a big wedding plus car loans vs a calm future; 20 years later, \"who's smiling?\""
+    "idea": "idea bank A list #79: Same \u20b950 lakh, two lives: a big wedding plus car loans vs a calm future; 20 years later, \"who's smiling?\""
   },
-  "caption": "Same ₹50 lakh. Two lives. 20 years later, who's smiling? 👀 Comment KABIR or MEERA 👇\n\nKabir: a big wedding plus two cars. Meera: a small wedding, then ₹40 lakh left alone for 20 years.\nIllustration at an assumed 12% yearly return, compounded yearly. Real returns vary and aren't guaranteed. Educational only, not advice.\n\n#RXT #MoneyBasics #FinancialHealth #Savings\n\nEducational content only. This is not personalised financial advice.",
+  "caption": "Same \u20b950 lakh. Two lives. 20 years later, who's smiling? \ud83d\udc40 Comment KABIR or MEERA \ud83d\udc47\n\nKabir: a big wedding plus two cars. Meera: a small wedding, then \u20b940 lakh left alone for 20 years.\nIllustration at an assumed 12% yearly return, compounded yearly. Real returns vary and aren't guaranteed. Educational only, not advice.\n\n#RXT #MoneyBasics #FinancialHealth #Savings\n\nEducational content only. This is not personalised financial advice.",
   "cover_ms": 16900,
   "render": {
     "duration": 23.0,
@@ -49,5 +49,5 @@
     "model": "sonnet"
   },
   "run_id": "47286716464",
-  "posted": false
+  "posted": true
 }
