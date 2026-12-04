@@ -661,5 +661,27 @@
     "media_id": "17953733442357295",
     "forced": false,
     "at": "2026-12-04T08:30:46+00:00"
+  },
+  {
+    "day": "2026-12-04",
+    "folder": "2026-12-04_141338",
+    "topic": "Same salary, part 2: the comeback. Aarav saved early and stopped at 35, Rohan spent it all and starts at 35. Can Rohan catch up?",
+    "template": "reel",
+    "hook": "Can ROHAN catch up?",
+    "content_type": "worked example with numbers",
+    "hook_style": "myth-busting",
+    "topic_area": "credit",
+    "angle": "educational",
+    "slot": "evening",
+    "post_time": "21:00",
+    "local_day": "2026-12-04",
+    "format": "reel",
+    "reel_idea": 3,
+    "reel_engine": "3d",
+    "reel_director": "claude",
+    "reel_format": "Same salary, part 2 (the comeback) + two friends compared + guess the number (live age and twin counters, open loop paid off at 63%, loop ending)",
+    "media_id": "17984850567155798",
+    "forced": false,
+    "at": "2026-12-04T15:30:38+00:00"
   }
 ]
