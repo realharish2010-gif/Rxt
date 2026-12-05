@@ -1,41 +1,43 @@
 {
   "day": "2026-12-05",
-  "folder": "2026-12-05_064030",
-  "topic": "52-week savings challenge: save \u20b9100 more each week, guess the year-end total",
+  "folder": "2026-12-05_131145",
+  "topic": "The ₹10 lakh wedding vs the ₹2 lakh wedding: same love, different counters 10 years later",
   "template": "reel",
   "content_type": "worked example with numbers",
   "hook_style": "number or list",
-  "topic_area": "debt",
+  "topic_area": "budgeting",
   "angle": "educational",
   "format": "reel",
-  "hook": "52 WEEKS +\u20b9100 more every week",
+  "hook": "WEDDING: ₹10 LAKH vs ₹2 LAKH",
   "local_day": "2026-12-05",
-  "reel_idea": 53,
+  "reel_idea": 27,
   "reel_engine": "3d",
   "reel_director": "claude",
-  "reel_format": "Guess the number + 52-week challenge (live \u20b9 counter on a growing coin tower, open loop paid off at 63%, a napping 'next week' friend, loop ending)",
-  "slot": "midday",
-  "post_time": "13:00",
+  "reel_format": "Two friends compared + guess who's richer (live twin counters, open loop paid off at 70%, loop ending)",
+  "slot": "evening",
+  "post_time": "19:00",
   "plan_reasons": {
     "angle": "best overall (2.88x typical over 7 posts)",
     "content_type": "best so far (4.06x typical over 2 posts)",
-    "hook_style": "best so far (4.34x typical over 2 posts)",
-    "topic_area": "testing (least tried)",
+    "hook_style": "best so far (5.44x typical over 3 posts)",
+    "topic_area": "best so far (3.00x typical over 4 posts)",
     "template": "testing (rotation)",
-    "format": "the day's plan gives the midday slot a Reel",
-    "idea": "idea bank A list #53: 52-week challenge: save \u20b9100 more each week; guess the year-end total before the counter shows it."
+    "format": "the day's plan gives the evening slot a Reel",
+    "idea": "idea bank A list #27: The ₹10 lakh wedding vs the ₹2 lakh wedding: two friends, same love, different counters 10 years later."
   },
-  "caption": "Save \u20b9100 more every week for 52 weeks. Guess the year-end total before it shows \ud83d\udc40 Comment IN or LATER \ud83d\udc47\n\nWeek 1: \u20b9100. Week 52: \u20b95,200. Plain saving, no returns added.\nFollow RXT for better financial health.\n\n#52WeekChallenge #SavingsChallenge #MoneyMindset #FinancialHealth\n\nEducational content only. This is not personalised financial advice.",
-  "cover_ms": 14200,
+  "caption": "₹10 lakh wedding or ₹2 lakh wedding? Same love, but who's richer 10 years later? 👀 Comment DEV or ARJUN 👇\n\nDev spends ₹10 lakh on the big day. Arjun spends ₹2 lakh and keeps ₹8 lakh.\nHypothetical example. Illustration at an assumed 12% yearly return, compounded yearly. Real returns vary and aren't guaranteed. Not advice.\nFollow RXT for better financial health.\n\n#FinancialHealth #MoneyTalk #WeddingBudget #RXT\n\nEducational content only. This is not personalised financial advice.",
+  "cover_ms": 1950,
   "render": {
-    "duration": 21.4,
+    "duration": 21.8,
     "music": "generated (bounce, 120 bpm)",
-    "cover_ms": 14200,
-    "seed": 695480258,
-    "events": 42,
+    "cover_ms": 1950,
+    "seed": 32321995,
+    "events": 47,
     "cuts": [
-      5,
-      16.4
+      6.8,
+      9,
+      11.2,
+      18.4
     ],
     "engine": "reel3d",
     "director": "claude",
@@ -43,9 +45,9 @@
   },
   "quality": {
     "director": "claude",
-    "format": "Guess the number + 52-week challenge (live \u20b9 counter on a growing coin tower, open loop paid off at 63%, a napping 'next week' friend, loop ending)",
+    "format": "Two friends compared + guess who's richer (live twin counters, open loop paid off at 70%, loop ending)",
     "model": "sonnet"
   },
-  "run_id": "47489910175",
-  "posted": true
+  "run_id": "47523303143",
+  "posted": false
 }

@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-05T06:40:29+00:00",
-  "candidates": 198,
+  "updated": "2026-12-05T13:11:44+00:00",
+  "candidates": 192,
   "picks": [
     {
       "id": "advisory-regarding-investment-in-unregulated-products-includ",
@@ -10,118 +10,78 @@
       "link": "https://www.sebi.gov.in/media-and-notifications/press-releases/dec-2026/advisory-regarding-investment-in-unregulated-products-including-foreign-securities_106036.html",
       "published": null,
       "topic_area": "money habits and mindset",
-      "angle": "Why verifying whether a financial product is officially regulated is an essential checklist step before putting your savings anywhere.",
+      "angle": "Why checking for official regulatory approval is an essential first habit before committing your savings to any investment opportunity.",
       "facts": [
         "Advisory regarding Investment in Unregulated Products, including Foreign Securities"
       ],
-      "avoid": "Do not name unverified platforms, use scare tactics, or suggest specific investment alternatives.",
+      "avoid": "Do not name specific platforms or unverified apps, promise investment returns, or use fear-driven language.",
       "relevance": 4,
       "evergreen_ok": true,
-      "format": "news content"
+      "format": "lesson"
     },
     {
-      "id": "premature-redemption-under-sovereign-gold-bond-sgb-scheme-re",
-      "kind": "official",
-      "headline": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption of SGB 2021-22 Series VIII due on December 07, 2026",
-      "source": "RBI",
-      "link": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64127",
-      "published": "2026-12-04T17:50:00+00:00",
-      "topic_area": "saving",
-      "angle": "How fixed-term savings schemes handle lock-in periods and early exit windows, helping you match your timelines to the right financial tool.",
-      "facts": [
-        "Premature redemption of Gold Bond may be permitted after fifth year from the date of issue"
-      ],
-      "avoid": "Do not predict gold prices, calculate hypothetical returns, or tell readers whether to redeem or hold.",
-      "relevance": 3,
-      "evergreen_ok": true,
-      "format": "news content"
-    },
-    {
-      "id": "bank-of-india-indian-overseas-bank-hike-lending-rates-by-50",
+      "id": "rbi-raises-repo-rate-to-6-what-debt-mutual-fund-investors-sh",
       "kind": "news",
-      "headline": "Bank of India, Indian Overseas Bank hike lending rates by 50 bps after RBI repo rate increase - CNBC TV18",
+      "headline": "RBI raises repo rate to 6%: What debt mutual fund investors should do now - CNBC TV18",
       "source": "CNBC TV18",
-      "link": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxPeXRKZVRwd3lhNHRURjUyRGstZUh2aTZHMFJqc21TbkM5MTN3Qzc1bEhUWlpWV2tvREFhLTZkbjRnU3FVY0lIZEdZTnN1a09oNDhla3U2Zl8tZm91OFBQTUE0NFBPMHAtbk9XNW8xZHp1UmVBLWJSVHhNbzljbnZKWjQyb0Z2QXdwVmhpeUtrZG5JSzBwXzF6cG8xeUNSOVNLUWNEQXp6WHM1RlRzSTR3R2laM0NIMmI5Ui12ckNPWTRneUpSSGl6NVdhWVB2VGFCMWJBOE9yYzRLT0JwZFBRVGI3cUhLUdIB5gFBVV95cUxPeXRKZVRwd3lhNHRURjUyRGstZUh2aTZHMFJqc21TbkM5MTN3Qzc1bEhUWlpWV2tvREFhLTZkbjRnU3FVY0lIZEdZTnN1a09oNDhla3U2Zl8tZm91OFBQTUE0NFBPMHAtbk9XNW8xZHp1UmVBLWJSVHhNbzljbnZKWjQyb0Z2QXdwVmhpeUtrZG5JSzBwXzF6cG8xeUNSOVNLUWNEQXp6WHM1RlRzSTR3R2laM0NIMmI5Ui12ckNPWTRneUpSSGl6NVdhWVB2VGFCMWJBOE9yYzRLT0JwZFBRVGI3cUhLUQ?oc=5",
-      "published": "2026-12-04T15:18:55+00:00",
+      "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQTGNKb2o5T3otV3RRalpkbjZUSVF1elhmaHZNSjFObmQzcklESU43Q1pJcnNiMXdaS1dwcHdCNGdHMWtZVkZObXViVjR3akVlYlRTM3UxT2ZwcF9BekU2bUE0b1lUczU0dS1nTm9sV20wV3lpbjRaSUpRN0tDb05RMkUtQWk2VExHT3ZJRnRYZFFQblFfTlhaTmdmTWtSMEVyb1dSaVJLcC0zS0JhVVZGZFlMMjhIazA2SWlUUTdB0gHDAUFVX3lxTFBFTzNiN2dDSzlFellnV1hDeU9GZkJDZGM0WkJFZkx3TmZ3NW9Cb3kxRURnNzRidC1nOEhWUUdZa3oxUVVaZXFmZDZ3ejBmQVh3NmZtbG9xUEpiSEZ6cVNSZ2ZDeS0xMzV1cFdqU3JwU3oxMzh0d080T2l6LU9KVEdxaFNFOThKeXZTa0F3M18zcEtHTWpaTWstVGdESHd6VWJKMEhOS1RNaUhWbS1mcDNvR3huNkNwb2JYTVNzaXdaajZEWQ?oc=5",
+      "published": "2026-12-04T11:23:32+00:00",
       "topic_area": "debt",
-      "angle": "How benchmark lending rate hikes affect your loan EMIs or tenure, and practical steps to adjust your monthly household budget.",
+      "angle": "How an increase in the benchmark repo rate can affect floating-rate loan EMIs, and practical ways to budget calmly for higher borrowing costs.",
       "facts": [
-        "Bank of India, Indian Overseas Bank hike lending rates by 50 bps after RBI repo rate increase"
+        "RBI raises repo rate to 6%"
       ],
-      "avoid": "Do not recommend specific banks, advise refinancing to a specific lender, or predict future interest rate directions.",
+      "avoid": "Do not recommend specific debt mutual funds, predict future interest rate decisions, or name specific lenders.",
       "relevance": 5,
       "evergreen_ok": true,
-      "format": "news content"
+      "format": "lesson"
     }
   ],
-  "general_candidates": 118,
+  "general_candidates": 122,
   "general_picks": [
     {
-      "id": "gt-panchayat-season-5-ending-explained-and-series-recap-is-t",
+      "id": "gt-avengers-doomsday-sets-a-new-benchmark-for-north-american",
       "kind": "general",
       "format": "general trends",
-      "headline": "Rural Comedy Web Series Finale",
-      "story": "Panchayat Season 5 Ending Explained And Series Recap: Is This the End of Sachiv And Phulera’s Story? - IMDb",
+      "headline": "Blockbuster Superhero Movie Advance Booking Rush",
+      "story": "Avengers Doomsday Sets a New Benchmark for North American Advance Bookings Ahead of Release - IMDb",
       "source": "IMDb",
-      "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE5pUmhVdnZuMU93c05HRE9WMGwxcmd3VEdXTUlNWk5IcGNvbUd0OHJvd25TQlROLUlsUFdfdEZoMjdSMTRCX3U4VEx1T1VMQzFVQ0pScXFyZ09mYm1qblFVTVVn?oc=5",
-      "published": "2026-12-04T16:59:11+00:00",
+      "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBEM0NpcHVTejNINks1QlBQZ1RIcktVanl0X25ZMldfYy13TlNacFZFX1dTdWJLSGljcVVTbEFTdjNKMktjT1RJUWZ6a0l1bzA1Z2tncGhRczVtT214a2QyWQ?oc=5",
+      "published": "2026-12-04T07:45:42+00:00",
       "traffic": "",
       "topic_area": "budgeting",
-      "why_popular": "The comedy-drama web series Panchayat concluded its fifth season with ending recaps as fans actively visit the real Phulera village location.",
-      "bridge": "Just as managing village administration requires making the most of limited resources, everyday budgeting is about making every rupee of your paycheck work for your real priorities.",
-      "hook": "Living on a monthly budget in Phulera",
-      "meme_format": "POV: ...",
+      "why_popular": "Avengers: Doomsday earned nearly Rs 100 crore in advance pre-sales and sold over 16 lakh tickets in India ahead of its release.",
+      "bridge": "Planning for massive weekend movie outings works best when you set aside a dedicated monthly fun budget so you can enjoy films guilt-free.",
+      "hook": "Booking opening day tickets without breaking your monthly budget",
+      "meme_format": "Expectation vs reality",
       "facts": [
-        "Panchayat Season 5 released its ending recap and finale.",
-        "Fans of the series are actually visiting the real-life village of Phulera."
+        "Advance bookings in India crossed nearly Rs 100 crore ahead of release.",
+        "Over 16 lakh tickets were sold during the pre-sales period."
       ],
-      "avoid": "Do not spoil show plot points, mention political themes from the series, or offer personalized career or financial advice.",
-      "relevance": 4,
+      "avoid": "Do not endorse the movie, review ticket prices, or encourage unbudgeted impulse spending on entertainment.",
+      "relevance": 5,
       "fun": 5
     },
     {
-      "id": "gt-suryakumar-yadav-creates-history-joins-virat-kohli-and-ro",
+      "id": "gt-rupali-ganguly-s-anupamaa-drops-gen-z-slang-leaves-intern",
       "kind": "general",
       "format": "general trends",
-      "headline": "The 10,000 T20 Runs Milestone",
-      "story": "Suryakumar Yadav creates history, joins Virat Kohli and Rohit Sharma in elite club - The Times of India",
-      "source": "The Times of India",
-      "link": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxQTnctRTU5VmhSLU91bWtnRUU3ZkVrcG5ieTl2WTVwZU9aVUUtckRlcklULVdKT1FrQnUzX001by1oS0w1cFV2R05Za3JmUG1LcWl0VU5XXzU5YVlxT1M4VWltcmxOOXBfQzRfRHhuLURGTlVoRkszMXVYSGFGOElkd1EzMzc3TVFoaTJ6ejNWWmIyaktjNjBtX1VNUlpINjU1alJzWFA0NklDVTNTb1dWcmdGMlR5bm11dHB0N1p1UW5vMU54UlZYMTAyVXBKZUdfOW9HR1l0TnBrOWNZRHNBTmQ5Z1NHTDlpd1dzZnlnOWlwNHRudWc?oc=5",
-      "published": "2026-12-05T02:28:00+00:00",
+      "headline": "TV Serial Character Using Gen Z Slang",
+      "story": "Rupali Ganguly's Anupamaa drops Gen Z slang, leaves internet amused - India Today",
+      "source": "India Today",
+      "link": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxOT1V2YXl1UUtkZjB6TF9iMUc2UTBEbndlTjZlWFNYRFRVWHNKS1pHQ1hfOTY4cVZnS1FTWGVzcXZFWFR0QU1sYmpDWWFMeUdoZVlQY1NUQjkxdWhoUE1HS09RTDlKVXV3bFRFNVVfS1RJS3JjbGpzLWRaSFNnclNMaHEyd2JLdEhKZXpUaEhBdTl2SnRGU0t0UHVsVDdtWW96aUkwN1JoelZwaVhDdXI1U2FLcW1JWm9fUVVkWXMwTTdyVW9QQkZqZGRMOTFGaXVnSVVudkdjX2kzNlA40gHcAUFVX3lxTE5PVXZheXVRS2RmMHpMX2IxRzZRMERud2VONmVYU1hEVFVYc0pLWkdDWF85NjhxVmdLUVNYZXNxdkVYVHRBTWxiakNZYUx5R2hlWVBjU1RCOTF1aGhQTUdLT1FMOUpVdXdsVEU1VV9LVElLcmNsanMtZFpIU2dyU0xocTJ3Ykt0SEplelRoSEF1OXZKdEZTS3RQdWxUN21Zb3ppSTA3Umh6VnBpWEN1cjVTYUtxbUlab19RVWRZczBNN3JVb1BCRmpkZEw5MUZpdWdJVW52R2NfaTM2UDg?oc=5",
+      "published": "2026-12-05T07:41:42+00:00",
       "traffic": "",
-      "topic_area": "saving",
-      "why_popular": "Suryakumar Yadav became the third Indian batter to reach the elite career milestone of 10,000 runs in T20 cricket.",
-      "bridge": "Reaching a massive career total happens through taking steady singles match after match, just like building a sizable savings reserve comes from small, regular contributions.",
-      "hook": "Big savings start with small daily singles",
-      "meme_format": "Things that just make sense",
-      "facts": [
-        "Suryakumar Yadav became the third Indian batter to score 10,000 T20 runs.",
-        "He joined Virat Kohli and Rohit Sharma in the 10,000-run club."
-      ],
-      "avoid": "Do not compare players critically, discuss sports betting or fantasy apps, or promise specific investment returns.",
-      "relevance": 4,
-      "fun": 4
-    },
-    {
-      "id": "gt-ipl-2027-srh-auction-srh-s-players-list-price-top-buys-au",
-      "kind": "general",
-      "format": "general trends",
-      "headline": "Cricket Player Auction Strategy",
-      "story": "IPL 2027 SRH Auction | SRH's Players List, Price, Top Buys, Auction Strategy - Cricinfo",
-      "source": "Cricinfo",
-      "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQNVRrcE4yWWo2cmNEWnJtZU55VldteDJwNk8wWU4wM2hPOFREcnZrSE85Wnh3WE9yWlpoVWVZUjlBMEVLcF9LRUVTYTEtMDFndC1OamVuMEhsVGdrQXdRdXBxZC1ETlI0RDlnYm82MUNpVWtheXZ4dTdKZGVTYzh5SEJQNEtQbExZTVNRZA?oc=5",
-      "published": "2026-12-03T20:03:49+00:00",
-      "traffic": "",
-      "topic_area": "budgeting",
-      "why_popular": "The IPL 2027 auction list of 282 players was announced as teams prepare their purse allocations and bidding plans.",
-      "bridge": "Just as a cricket team must allocate a capped purse across batting, bowling, and all-rounders without blowing the budget, a monthly spending plan divides your income into essentials, savings, and want",
-      "hook": "Managing your salary like an auction purse",
+      "topic_area": "money habits and mindset",
+      "why_popular": "A popular TV show lead protagonist dropped Gen Z slang during an episode, leaving social media users amused.",
+      "bridge": "Just as unfamiliar slang sounds baffling until someone translates it simply, financial concepts become easy once you strip away confusing jargon.",
+      "hook": "When financial terms start sounding like Gen Z slang",
       "meme_format": "POV: ...",
       "facts": [
-        "A total of 282 players were finalised for the IPL 2027 auction list.",
-        "Teams are strategising auction spending and player price limits within their purses."
+        "A popular television daily soap protagonist used Gen Z slang on screen.",
+        "The scene amused internet audiences and circulated widely across social platforms."
       ],
-      "avoid": "Do not encourage sports betting, reference fantasy sports leagues, or suggest buying any financial products.",
+      "avoid": "Do not mock older generations or use complex, unexplained finance buzzwords in the lesson.",
       "relevance": 4,
       "fun": 4
     }

@@ -597,5 +597,23 @@
     "reel_format": "Guess the number + 52-week challenge (live \u20b9 counter on a growing coin tower, open loop paid off at 63%, a napping 'next week' friend, loop ending)",
     "slot": "midday",
     "post_time": "13:00"
+  },
+  {
+    "day": "2026-12-05",
+    "topic": "The \u20b910 lakh wedding vs the \u20b92 lakh wedding: same love, different counters 10 years later",
+    "template": "reel",
+    "content_type": "worked example with numbers",
+    "hook_style": "number or list",
+    "topic_area": "budgeting",
+    "angle": "educational",
+    "format": "reel",
+    "hook": "WEDDING: \u20b910 LAKH vs \u20b92 LAKH",
+    "local_day": "2026-12-05",
+    "reel_idea": 27,
+    "reel_engine": "3d",
+    "reel_director": "claude",
+    "reel_format": "Two friends compared + guess who's richer (live twin counters, open loop paid off at 70%, loop ending)",
+    "slot": "evening",
+    "post_time": "19:00"
   }
 ]
