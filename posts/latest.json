@@ -1,14 +1,14 @@
 {
   "day": "2026-12-05",
   "folder": "2026-12-05_131145",
-  "topic": "The ₹10 lakh wedding vs the ₹2 lakh wedding: same love, different counters 10 years later",
+  "topic": "The \u20b910 lakh wedding vs the \u20b92 lakh wedding: same love, different counters 10 years later",
   "template": "reel",
   "content_type": "worked example with numbers",
   "hook_style": "number or list",
   "topic_area": "budgeting",
   "angle": "educational",
   "format": "reel",
-  "hook": "WEDDING: ₹10 LAKH vs ₹2 LAKH",
+  "hook": "WEDDING: \u20b910 LAKH vs \u20b92 LAKH",
   "local_day": "2026-12-05",
   "reel_idea": 27,
   "reel_engine": "3d",
@@ -23,9 +23,9 @@
     "topic_area": "best so far (3.00x typical over 4 posts)",
     "template": "testing (rotation)",
     "format": "the day's plan gives the evening slot a Reel",
-    "idea": "idea bank A list #27: The ₹10 lakh wedding vs the ₹2 lakh wedding: two friends, same love, different counters 10 years later."
+    "idea": "idea bank A list #27: The \u20b910 lakh wedding vs the \u20b92 lakh wedding: two friends, same love, different counters 10 years later."
   },
-  "caption": "₹10 lakh wedding or ₹2 lakh wedding? Same love, but who's richer 10 years later? 👀 Comment DEV or ARJUN 👇\n\nDev spends ₹10 lakh on the big day. Arjun spends ₹2 lakh and keeps ₹8 lakh.\nHypothetical example. Illustration at an assumed 12% yearly return, compounded yearly. Real returns vary and aren't guaranteed. Not advice.\nFollow RXT for better financial health.\n\n#FinancialHealth #MoneyTalk #WeddingBudget #RXT\n\nEducational content only. This is not personalised financial advice.",
+  "caption": "\u20b910 lakh wedding or \u20b92 lakh wedding? Same love, but who's richer 10 years later? \ud83d\udc40 Comment DEV or ARJUN \ud83d\udc47\n\nDev spends \u20b910 lakh on the big day. Arjun spends \u20b92 lakh and keeps \u20b98 lakh.\nHypothetical example. Illustration at an assumed 12% yearly return, compounded yearly. Real returns vary and aren't guaranteed. Not advice.\nFollow RXT for better financial health.\n\n#FinancialHealth #MoneyTalk #WeddingBudget #RXT\n\nEducational content only. This is not personalised financial advice.",
   "cover_ms": 1950,
   "render": {
     "duration": 21.8,
@@ -49,5 +49,5 @@
     "model": "sonnet"
   },
   "run_id": "47523303143",
-  "posted": false
+  "posted": true
 }

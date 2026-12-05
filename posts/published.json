@@ -705,5 +705,27 @@
     "media_id": "18120435718823044",
     "forced": false,
     "at": "2026-12-05T07:30:44+00:00"
+  },
+  {
+    "day": "2026-12-05",
+    "folder": "2026-12-05_131145",
+    "topic": "The \u20b910 lakh wedding vs the \u20b92 lakh wedding: same love, different counters 10 years later",
+    "template": "reel",
+    "hook": "WEDDING: \u20b910 LAKH vs \u20b92 LAKH",
+    "content_type": "worked example with numbers",
+    "hook_style": "number or list",
+    "topic_area": "budgeting",
+    "angle": "educational",
+    "slot": "evening",
+    "post_time": "19:00",
+    "local_day": "2026-12-05",
+    "format": "reel",
+    "reel_idea": 27,
+    "reel_engine": "3d",
+    "reel_director": "claude",
+    "reel_format": "Two friends compared + guess who's richer (live twin counters, open loop paid off at 70%, loop ending)",
+    "media_id": "18119915555101374",
+    "forced": false,
+    "at": "2026-12-05T13:46:56+00:00"
   }
 ]
