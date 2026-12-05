@@ -579,5 +579,23 @@
     "reel_format": "Same salary, part 2 (the comeback) + two friends compared + guess the number (live age and twin counters, open loop paid off at 63%, loop ending)",
     "slot": "evening",
     "post_time": "21:00"
+  },
+  {
+    "day": "2026-12-05",
+    "topic": "52-week savings challenge: save \u20b9100 more each week, guess the year-end total",
+    "template": "reel",
+    "content_type": "worked example with numbers",
+    "hook_style": "number or list",
+    "topic_area": "debt",
+    "angle": "educational",
+    "format": "reel",
+    "hook": "52 WEEKS +\u20b9100 more every week",
+    "local_day": "2026-12-05",
+    "reel_idea": 53,
+    "reel_engine": "3d",
+    "reel_director": "claude",
+    "reel_format": "Guess the number + 52-week challenge (live \u20b9 counter on a growing coin tower, open loop paid off at 63%, a napping 'next week' friend, loop ending)",
+    "slot": "midday",
+    "post_time": "13:00"
   }
 ]

@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-04T14:13:38+00:00",
-  "candidates": 194,
+  "updated": "2026-12-05T06:40:29+00:00",
+  "candidates": 198,
   "picks": [
     {
       "id": "advisory-regarding-investment-in-unregulated-products-includ",
@@ -10,14 +10,14 @@
       "link": "https://www.sebi.gov.in/media-and-notifications/press-releases/dec-2026/advisory-regarding-investment-in-unregulated-products-including-foreign-securities_106036.html",
       "published": null,
       "topic_area": "money habits and mindset",
-      "angle": "Why sticking to regulated financial avenues protects your hard-earned money from avoidable risks.",
+      "angle": "Why verifying whether a financial product is officially regulated is an essential checklist step before putting your savings anywhere.",
       "facts": [
-        "SEBI issued an advisory regarding investment in unregulated products, including foreign securities"
+        "Advisory regarding Investment in Unregulated Products, including Foreign Securities"
       ],
-      "avoid": "Do not mention specific foreign platforms, apps, or unregulated schemes, and do not provide legal advice.",
+      "avoid": "Do not name unverified platforms, use scare tactics, or suggest specific investment alternatives.",
       "relevance": 4,
       "evergreen_ok": true,
-      "format": "lesson"
+      "format": "news content"
     },
     {
       "id": "premature-redemption-under-sovereign-gold-bond-sgb-scheme-re",
@@ -26,145 +26,102 @@
       "source": "RBI",
       "link": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64127",
       "published": "2026-12-04T17:50:00+00:00",
-      "topic_area": "financial goals and planning",
-      "angle": "How lock-in periods and premature redemption windows work in government savings instruments to balance liquidity with long-term goals.",
-      "facts": [
-        "Premature redemption under Sovereign Gold Bond (SGB) Scheme is permitted after the fifth year from the date of issue",
-        "Premature redemption of SGB 2021-22 Series VIII is scheduled for December 07, 2026"
-      ],
-      "avoid": "Do not speculate on future gold prices or give buy/sell recommendations for Sovereign Gold Bonds.",
-      "relevance": 3,
-      "evergreen_ok": true,
-      "format": "lesson"
-    },
-    {
-      "id": "rbi-mpc-50-bps-rate-hike-impact-on-fd-interest-amount-new-vs",
-      "kind": "news",
-      "headline": "RBI MPC 50 bps rate hike impact on FD interest amount: New vs renewed vs existing fixed deposits compared - Livemint",
-      "source": "Livemint",
-      "link": "https://news.google.com/rss/articles/CBMiggJBVV95cUxPOENEcUdUMnYyZS16QTVuYTluRUwzaTNHZ1pHM18tMG9qMllrTk52TkYxOXB0NkZlUFlrUlNhTjJpZENzZzNub25teUl3REpSYldYc1lQOTlKMnpVS1NyQi1qMnRHYlhnNjBiS0tVVWdISlMtMjlpYWpCU01FRklWLUttYXhoV21NcTVDRS1GdUkzdFpFbTNmV1ItSzRuei1md3RnVVVyMF9VSUJQMEpKVlpTNkdlTk1RWXRlQmFxTXFqRmVWOTNqZ05wRGdCSXVYWjRNNjh6cFVTYW5IaWJ3LVkxWWx4Y3NhY25EcHVvSWtIc2VzeHVNakJaaTVRaTdaWXfSAYcCQVVfeXFMTUtUaTMwbUctdGRxcGxqTDg0OW1SRjE3aXQzc0lKU2dIWU93bVlJaU1sWGthdFVtUWc4V0hhVFI3Tm9EcDhFRU1leHdwaWozSkpiWG1SUUhwMWRLOFVScFVxWUt6Um8teFhiQUFwVVgwelVsdE5NY0M3ay1FLUhhOTlkWlBOVERUQVVxU3hLNXgzS2J0YzBBMlNkTVRCYjBRaUlPVU5oczlpX0pwSENyVmIwZnNSeGpSOUxfNVFNMTJsaFM5aEFDX0xmeFh1ZUNaSnM4V2V1VTNSRjZYeVRjMWdmYkRsLWc0WDJXUTlUdVh6N2FZVktkWFROamxHeDFHZS16UVBmdms?oc=5",
-      "published": "2026-12-04T05:15:30+00:00",
       "topic_area": "saving",
-      "angle": "How an RBI rate hike affects existing, renewed, and new fixed deposits so you can plan your cash savings effectively.",
+      "angle": "How fixed-term savings schemes handle lock-in periods and early exit windows, helping you match your timelines to the right financial tool.",
       "facts": [
-        "RBI MPC announced a 50 bps rate hike",
-        "The hike impacts FD interest amounts differently for new vs renewed vs existing fixed deposits"
+        "Premature redemption of Gold Bond may be permitted after fifth year from the date of issue"
       ],
-      "avoid": "Do not recommend specific banks or predict where deposit rates will peak.",
-      "relevance": 5,
+      "avoid": "Do not predict gold prices, calculate hypothetical returns, or tell readers whether to redeem or hold.",
+      "relevance": 3,
       "evergreen_ok": true,
       "format": "news content"
     },
     {
-      "id": "why-banks-are-celebrating-the-rbi-rate-hike-while-consumers",
+      "id": "bank-of-india-indian-overseas-bank-hike-lending-rates-by-50",
       "kind": "news",
-      "headline": "Why banks are celebrating the RBI rate hike while consumers could feel the pinch - CNBC TV18",
+      "headline": "Bank of India, Indian Overseas Bank hike lending rates by 50 bps after RBI repo rate increase - CNBC TV18",
       "source": "CNBC TV18",
-      "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNckRyT0ZRM3dqN2ktdkZxRG0yNERjMlF1MnJzejhESExId1ktNlpOUF9qbFduWHZLMlFlNlRUYzFXUnZESlZIRUNnUVJRQk93NlpUc3FfSGlCNmZwSkR0RUY2LUxiR0U1Ym5TZENER1dKSGZSaVFXZ3dkM0dTdWdrczRkeTBEZ2txQl9aVTNVTVV5bFFnWHpDSXJtWVp5ZGVLVC1lVTlyVWpXN1Fzd1J6a0xSdm9Rd19LVHUzMFlWeEHSAcYBQVVfeXFMT2cxaHFYSUkxUWJNWXN0S2J2bnkzcTBUMXVDVks3RzA0UDlXLWtlWVRsQ3RvYzJ6QzJSeUxZUFhvd1NzRUJfY3U0d1pQWFJDd2FyZXBLdFBweVdseGNNSlBRNEdYcTItS3lmYjVUSDMxenBhMFdDakJnRVctYUVMOFdUbEtQbW5iVGttVzdYVTQtSXlpQURSdGVPTm41UUl3bDU2S2EyQk41RGtVLXBkUGN2cEV0OFNiNWlKbGJMSVhlY1c5d2lR?oc=5",
-      "published": "2026-12-04T10:21:01+00:00",
+      "link": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxPeXRKZVRwd3lhNHRURjUyRGstZUh2aTZHMFJqc21TbkM5MTN3Qzc1bEhUWlpWV2tvREFhLTZkbjRnU3FVY0lIZEdZTnN1a09oNDhla3U2Zl8tZm91OFBQTUE0NFBPMHAtbk9XNW8xZHp1UmVBLWJSVHhNbzljbnZKWjQyb0Z2QXdwVmhpeUtrZG5JSzBwXzF6cG8xeUNSOVNLUWNEQXp6WHM1RlRzSTR3R2laM0NIMmI5Ui12ckNPWTRneUpSSGl6NVdhWVB2VGFCMWJBOE9yYzRLT0JwZFBRVGI3cUhLUdIB5gFBVV95cUxPeXRKZVRwd3lhNHRURjUyRGstZUh2aTZHMFJqc21TbkM5MTN3Qzc1bEhUWlpWV2tvREFhLTZkbjRnU3FVY0lIZEdZTnN1a09oNDhla3U2Zl8tZm91OFBQTUE0NFBPMHAtbk9XNW8xZHp1UmVBLWJSVHhNbzljbnZKWjQyb0Z2QXdwVmhpeUtrZG5JSzBwXzF6cG8xeUNSOVNLUWNEQXp6WHM1RlRzSTR3R2laM0NIMmI5Ui12ckNPWTRneUpSSGl6NVdhWVB2VGFCMWJBOE9yYzRLT0JwZFBRVGI3cUhLUQ?oc=5",
+      "published": "2026-12-04T15:18:55+00:00",
       "topic_area": "debt",
-      "angle": "What happens to your household budget when the central bank hikes interest rates, and how to calmly manage rising loan EMIs.",
+      "angle": "How benchmark lending rate hikes affect your loan EMIs or tenure, and practical steps to adjust your monthly household budget.",
       "facts": [
-        "RBI announced a rate hike",
-        "Consumers could feel the pinch from higher borrowing costs"
+        "Bank of India, Indian Overseas Bank hike lending rates by 50 bps after RBI repo rate increase"
       ],
-      "avoid": "Do not induce panic about debt burdens or advise refinancing to specific lenders.",
+      "avoid": "Do not recommend specific banks, advise refinancing to a specific lender, or predict future interest rate directions.",
       "relevance": 5,
       "evergreen_ok": true,
-      "format": "lesson"
+      "format": "news content"
     }
   ],
-  "general_candidates": 116,
+  "general_candidates": 118,
   "general_picks": [
     {
-      "id": "gt-someone-made-a-website-to-help-you-find-your-spotify-wrap",
+      "id": "gt-panchayat-season-5-ending-explained-and-series-recap-is-t",
       "kind": "general",
       "format": "general trends",
-      "headline": "Annual music listening recaps",
-      "story": "Someone made a website to help you find your Spotify Wrapped Audio Twin - TechCrunch",
-      "source": "TechCrunch",
-      "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPNUl1UVN4X1o4YXBMNGNOcTJfNWc1anZ1dEpjZ3VkQ0tMdG9GZjU0NnJaYi1VTWFHUE8xTFNzZ3J5Wm9mbzdQcmxHMVBXRVY0NnlJakFmSHQ0akpvRDZ6am1FRkw4alhibzdpdVVhNlV6XzNCWTR6OFc0Zi1yazhrZGZldjRXZS0wTWd2R19ubVJzUlFfOHFmLUkwRGlnS3YxaWVWZ0JJWmFRQQ?oc=5",
-      "published": "2026-12-02T20:53:33+00:00",
+      "headline": "Rural Comedy Web Series Finale",
+      "story": "Panchayat Season 5 Ending Explained And Series Recap: Is This the End of Sachiv And Phulera’s Story? - IMDb",
+      "source": "IMDb",
+      "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE5pUmhVdnZuMU93c05HRE9WMGwxcmd3VEdXTUlNWk5IcGNvbUd0OHJvd25TQlROLUlsUFdfdEZoMjdSMTRCX3U4VEx1T1VMQzFVQ0pScXFyZ09mYm1qblFVTVVn?oc=5",
+      "published": "2026-12-04T16:59:11+00:00",
       "traffic": "",
       "topic_area": "budgeting",
-      "why_popular": "Spotify launched its 2026 Wrapped recaps and users are searching for third-party tools to find their audio twin.",
-      "bridge": "Checking your year in music is fun, and doing a quick annual audit of recurring app subscriptions can be just as eye-opening.",
-      "hook": "What if your bank statement had an annual wrapped?",
+      "why_popular": "The comedy-drama web series Panchayat concluded its fifth season with ending recaps as fans actively visit the real Phulera village location.",
+      "bridge": "Just as managing village administration requires making the most of limited resources, everyday budgeting is about making every rupee of your paycheck work for your real priorities.",
+      "hook": "Living on a monthly budget in Phulera",
       "meme_format": "POV: ...",
       "facts": [
-        "Spotify launched its 2026 Wrapped music listening summary.",
-        "A website was created to help listeners find their Spotify Wrapped Audio Twin."
+        "Panchayat Season 5 released its ending recap and finale.",
+        "Fans of the series are actually visiting the real-life village of Phulera."
       ],
-      "avoid": "Do not recommend specific music streaming plans, mock personal music tastes, or demand cutting all entertainment expenses.",
-      "relevance": 5,
+      "avoid": "Do not spoil show plot points, mention political themes from the series, or offer personalized career or financial advice.",
+      "relevance": 4,
       "fun": 5
     },
     {
-      "id": "gt-panchayat-5-review-return-to-heartwarming-comedy-rediff-c",
+      "id": "gt-suryakumar-yadav-creates-history-joins-virat-kohli-and-ro",
       "kind": "general",
       "format": "general trends",
-      "headline": "Panchayat Season 5 release",
-      "story": "Panchayat 5 Review: Return To Heartwarming Comedy - Rediff.com",
-      "source": "Rediff.com",
-      "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNM1dxNjFBTkdRb3B1LXlaR0N2bWg5NXpfUC1WeHlTT0w0YjNlTXlJRFQtcDZGRTAzUlpUakxvckhQbG5XSTVxYXhiZXhzQXZDUDYtd0V6NjFydkNtU2NZZzd3ZUdpaDNFRXZDTF9WMl81TGJTaWNTSG5NdGE3eW5PeHNIQlY1RTBOOEoxbE0xZE9lVmhQSENHdDd5RTV3V25zSV9iWGVYOEtSaTTSAa4BQVVfeXFMTy0xdFNFRDl3TktvUzk4T3FYcEF6eTg3SnJLNWJScFhqTGpyNmxPV2dWaFVYSE5Cdjd2d1hhd0dlNzJ2Rm1zTVRGMlJYMmZMbnAzTW1zT3FOUFRvbnFTbkRCUkcwM2VadnNrdWJUcnk1ZHFJTnEtczBLUmtiLXJad2h0ZHhsakcyM1JvQ05lVUc2WTBsaHhmS2RZQTdRUzA0ZDNWelBxWTZWYkgxUjRB?oc=5",
-      "published": "2026-12-03T05:27:31+00:00",
+      "headline": "The 10,000 T20 Runs Milestone",
+      "story": "Suryakumar Yadav creates history, joins Virat Kohli and Rohit Sharma in elite club - The Times of India",
+      "source": "The Times of India",
+      "link": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxQTnctRTU5VmhSLU91bWtnRUU3ZkVrcG5ieTl2WTVwZU9aVUUtckRlcklULVdKT1FrQnUzX001by1oS0w1cFV2R05Za3JmUG1LcWl0VU5XXzU5YVlxT1M4VWltcmxOOXBfQzRfRHhuLURGTlVoRkszMXVYSGFGOElkd1EzMzc3TVFoaTJ6ejNWWmIyaktjNjBtX1VNUlpINjU1alJzWFA0NklDVTNTb1dWcmdGMlR5bm11dHB0N1p1UW5vMU54UlZYMTAyVXBKZUdfOW9HR1l0TnBrOWNZRHNBTmQ5Z1NHTDlpd1dzZnlnOWlwNHRudWc?oc=5",
+      "published": "2026-12-05T02:28:00+00:00",
       "traffic": "",
-      "topic_area": "money habits and mindset",
-      "why_popular": "Panchayat Season 5 reviews are out praising its heartwarming comedy, and fans are visiting the real-life Phulera location.",
-      "bridge": "Just like the unhurried village life of Phulera, true financial health comes from slow, steady routines rather than chaotic shortcuts.",
-      "hook": "Slow and steady habits beat overnight money shortcuts.",
+      "topic_area": "saving",
+      "why_popular": "Suryakumar Yadav became the third Indian batter to reach the elite career milestone of 10,000 runs in T20 cricket.",
+      "bridge": "Reaching a massive career total happens through taking steady singles match after match, just like building a sizable savings reserve comes from small, regular contributions.",
+      "hook": "Big savings start with small daily singles",
       "meme_format": "Things that just make sense",
       "facts": [
-        "Panchayat Season 5 returned with reviews highlighting its heartwarming comedy.",
-        "Fans are actually visiting the real-life Phulera village location."
+        "Suryakumar Yadav became the third Indian batter to score 10,000 T20 runs.",
+        "He joined Virat Kohli and Rohit Sharma in the 10,000-run club."
       ],
-      "avoid": "Do not spoil plot points, critique individual actors, or touch upon rural local politics.",
+      "avoid": "Do not compare players critically, discuss sports betting or fantasy apps, or promise specific investment returns.",
       "relevance": 4,
       "fun": 4
     },
     {
-      "id": "gt-avengers-doomsday-eyes-bookmyshow-top-10-after-crossing-1",
+      "id": "gt-ipl-2027-srh-auction-srh-s-players-list-price-top-buys-au",
       "kind": "general",
       "format": "general trends",
-      "headline": "Blockbuster advance ticket frenzy",
-      "story": "Avengers: Doomsday Eyes BookMyShow Top 10 After Crossing 1.2 Million Interests - Sacnilk",
-      "source": "Sacnilk",
-      "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPMHo2YVIzanRSa19sS0pWSFhaUkU4M1hIbVdKc2ZFVElRNjk0MGxMcU42V0oweFpIM0tQM2F4aFdXLVRiZzRCUzh3dlp3TjRQcjVZUTFqWE51d2h1d2Y2NE5RY3RaanhiQVdPNWI5NGN6cVhkd1ZfaG1SMzUyYnJlbzFQTmFIRmhwVEhpb0tzYWdJMmhpVXNmSGZ6Q2VBSnR6REFiUTFLNVU?oc=5",
-      "published": "2026-12-03T07:58:29+00:00",
+      "headline": "Cricket Player Auction Strategy",
+      "story": "IPL 2027 SRH Auction | SRH's Players List, Price, Top Buys, Auction Strategy - Cricinfo",
+      "source": "Cricinfo",
+      "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQNVRrcE4yWWo2cmNEWnJtZU55VldteDJwNk8wWU4wM2hPOFREcnZrSE85Wnh3WE9yWlpoVWVZUjlBMEVLcF9LRUVTYTEtMDFndC1OamVuMEhsVGdrQXdRdXBxZC1ETlI0RDlnYm82MUNpVWtheXZ4dTdKZGVTYzh5SEJQNEtQbExZTVNRZA?oc=5",
+      "published": "2026-12-03T20:03:49+00:00",
       "traffic": "",
       "topic_area": "budgeting",
-      "why_popular": "Interest in Avengers: Doomsday crossed 1.2 million on BookMyShow alongside headlines about premium tickets.",
-      "bridge": "When an upcoming blockbuster triggers excitement, building an entertainment bucket into your monthly plan lets you enjoy the hype guilt-free.",
-      "hook": "Enjoying the biggest movie release without busting your budget.",
-      "meme_format": "Expectation vs reality",
+      "why_popular": "The IPL 2027 auction list of 282 players was announced as teams prepare their purse allocations and bidding plans.",
+      "bridge": "Just as a cricket team must allocate a capped purse across batting, bowling, and all-rounders without blowing the budget, a monthly spending plan divides your income into essentials, savings, and want",
+      "hook": "Managing your salary like an auction purse",
+      "meme_format": "POV: ...",
       "facts": [
-        "Avengers: Doomsday crossed 1.2 million interests on BookMyShow.",
-        "Special theater tickets include exclusive collectibles."
+        "A total of 282 players were finalised for the IPL 2027 auction list.",
+        "Teams are strategising auction spending and player price limits within their purses."
       ],
-      "avoid": "Do not criticize ticket pricing, promote overspending on luxury seats, or discuss spoilers.",
-      "relevance": 4,
-      "fun": 4
-    },
-    {
-      "id": "gt-how-to-watch-fide-world-championship-2026-game-9-chess-co",
-      "kind": "general",
-      "format": "general trends",
-      "headline": "World Chess Championship title match",
-      "story": "How To Watch FIDE World Championship 2026 Game 9 - Chess.com",
-      "source": "Chess.com",
-      "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTE83T251c3dMcm5HRnc1c2pvY0dmbE0zT0JNbXdXdXNhNzhVRTV4c0U3Qk1SbmxXVWMtUTh3YmU1cTRIOVVpMEhMMDJZWGM1ZktFWFc4TmJzMm96UkdBelRET1I2TllIUml6QlhkdGM1MFZuVWljV2JhTWd4UVNxQQ?oc=5",
-      "published": "2026-12-04T08:00:00+00:00",
-      "traffic": "",
-      "topic_area": "financial goals and planning",
-      "why_popular": "Attention is focused on Game 9 of the FIDE World Championship 2026 as Gukesh faces Sindarov.",
-      "bridge": "Chess grandmasters win by thinking several moves ahead instead of reacting in panic, which is the same secret to setting clear savings goals.",
-      "hook": "Smart money planning works just like a chess opening.",
-      "meme_format": "Things that just make sense",
-      "facts": [
-        "The FIDE World Championship 2026 has reached Game 9.",
-        "Gukesh is competing against Sindarov in the championship."
-      ],
-      "avoid": "Do not mention betting odds, offer sports commentary, or encourage treating finances like high-risk gambles.",
+      "avoid": "Do not encourage sports betting, reference fantasy sports leagues, or suggest buying any financial products.",
       "relevance": 4,
       "fun": 4
     }
@@ -173,49 +130,45 @@
     "hints": {
       "content_type": [
         "simple explainer",
-        "step-by-step how-to",
-        "common mistakes to avoid"
+        "checklist",
+        "quick rule of thumb"
       ],
       "hook_style": [
         "bold clear statement",
-        "direct question",
-        "relatable everyday situation"
+        "surprising but true fact",
+        "number or list"
       ],
       "topic_area": [
-        "money habits and mindset",
         "financial goals and planning",
-        "budgeting"
+        "money habits and mindset"
       ]
     },
     "counts": {
       "content_type": {
-        "simple explainer": 22,
-        "step-by-step how-to": 1,
-        "common mistakes to avoid": 1
+        "quick rule of thumb": 1,
+        "simple explainer": 20,
+        "checklist": 2,
+        "worked example with numbers": 1
       },
       "hook_style": {
-        "bold clear statement": 20,
-        "direct question": 3,
+        "bold clear statement": 17,
+        "number or list": 2,
+        "surprising but true fact": 3,
+        "direct question": 1,
         "relatable everyday situation": 1
       },
       "topic_area": {
-        "money habits and mindset": 6,
-        "financial goals and planning": 2,
-        "budgeting": 1
+        "financial goals and planning": 1,
+        "money habits and mindset": 1
       }
     },
     "formats": {
-      "reel": 26,
+      "reel": 23,
       "single image/video": 19,
       "carousel": 8
     },
     "best_hours_ist": [
-      6,
-      7,
-      8,
-      9,
       10,
-      11,
       13,
       16,
       17,
@@ -223,184 +176,185 @@
       19,
       20,
       21,
-      22
+      22,
+      23
     ],
     "notes": [
-      "Uses news-style headlines to create immediate intrigue",
-      "Uses benefit-driven language to promise exclusive information",
-      "Announces significant industry news for professional curiosity",
-      "Uses breaking news alert emojis to command immediate attention",
-      "Combines a policy event with a sensory-driven emotional hook",
-      "Positions the news as a direct impact on the reader",
-      "Uses storytelling to build authority via professional background",
-      "Uses controversial comparison to drive curiosity"
+      "Creates urgency with a direct imperative warning against missing out",
+      "Uses breaking news keywords and high-profile entity names immediately",
+      "Leads with prominent figure and formal descriptive narrative tone",
+      "Highlights a high-profile comparison spanning a distinct time contrast",
+      "Uses video tag followed by immediate factual news action",
+      "Opens with an attention-grabbing direct quotation showing conflict",
+      "Leads with provocative quote to spark instant curiosity",
+      "Uses specific numerical increase in headline format upfront"
     ],
     "examples": [
       {
-        "account": "economictimes",
-        "permalink": "https://www.instagram.com/reel/DgfnWFsSDEQ/",
-        "rel": 90.55,
-        "format": "REELS",
-        "first_line": "'#NVIDIA #chips smuggled to #China via…': #Huang 'admits' illegal shipments at fiery #Senate hearing 🔗 https://tinyl.co/",
-        "content_type": "simple explainer",
-        "hook_style": "bold clear statement",
-        "topic_area": "other"
-      },
-      {
         "account": "labourlawadvisor",
         "permalink": "https://www.instagram.com/reel/DfhgNATxcjG/",
-        "rel": 67.44,
+        "rel": 75.81,
         "format": "REELS",
         "first_line": "Don’t miss these IRCTC Hacks!",
-        "content_type": "simple explainer",
+        "content_type": "quick rule of thumb",
         "hook_style": "bold clear statement",
-        "topic_area": "money habits and mindset"
+        "topic_area": "other"
       },
       {
         "account": "economictimes",
-        "permalink": "https://www.instagram.com/reel/DgfnDkjy2qE/",
-        "rel": 17.88,
+        "permalink": "https://www.instagram.com/reel/Dgh2ir9Sdhf/",
+        "rel": 25.41,
         "format": "REELS",
-        "first_line": "#JSWMotors enters #Indian #AutoMarket! launches combat PHEV SUV, targets 10 Lakh cars by 2030",
+        "first_line": "#KarthigaiDeepam Row: TN CM #Vijay joins #Deepathoon celebration after SC stern action 🔗 https://tinyl.co/5RjO",
         "content_type": "simple explainer",
         "hook_style": "bold clear statement",
         "topic_area": "other"
       },
       {
         "account": "moneycontrolcom",
-        "permalink": "https://www.instagram.com/p/Dgg3IO_ogU3/",
-        "rel": 12.67,
-        "format": "FEED",
-        "first_line": "#BREAKING | 🚨The Reserve Bank Of India (RBI) goes for jumbo 50 bps rate hike, raises repo rate to 6% in aggressive infla",
-        "content_type": "simple explainer",
-        "hook_style": "bold clear statement",
-        "topic_area": "other"
-      },
-      {
-        "account": "economictimes",
-        "permalink": "https://www.instagram.com/p/Dgg4cKjDQa-/",
-        "rel": 10.36,
-        "format": "FEED",
-        "first_line": "#LinkInBio |  RBI MPC Meeting 2026: Sanjay Malhotra & co hike repo rate by 50 bps to 6.0% as 'silent killer' inflation t",
+        "permalink": "https://www.instagram.com/reel/Dghp2lMFe-u/",
+        "rel": 16.19,
+        "format": "REELS",
+        "first_line": "Prime Minister Narendra Modi is presented with an idol of Goddess Sri Padmavati Devi during his public rally in Tirupati",
         "content_type": "simple explainer",
         "hook_style": "bold clear statement",
         "topic_area": "other"
       },
       {
         "account": "moneycontrolcom",
-        "permalink": "https://www.instagram.com/reel/Dgg3jClEjV0/",
-        "rel": 5.5,
-        "format": "REELS",
-        "first_line": "#RBIMPC | 🚨The RBI has raised the repo rate by 50 basis points to 6.0%, signalling a continued focus on containing infla",
+        "permalink": "https://www.instagram.com/p/DgiA8MKh9FI/",
+        "rel": 14.82,
+        "format": "FEED",
+        "first_line": "Prime Minister Narendra Modi shared a series of pictures from his meetings with Andhra Pradesh Chief Minister N. Chandra",
         "content_type": "simple explainer",
-        "hook_style": "direct question",
+        "hook_style": "bold clear statement",
+        "topic_area": "other"
+      },
+      {
+        "account": "moneycontrolcom",
+        "permalink": "https://www.instagram.com/reel/DgiCLvDmVkz/",
+        "rel": 13.79,
+        "format": "REELS",
+        "first_line": "#WATCH | Prime Minister Narendra Modi offered prayers and performed pooja at the Sri Venkateswara Swamy Temple in Tirupa",
+        "content_type": "simple explainer",
+        "hook_style": "bold clear statement",
+        "topic_area": "other"
+      },
+      {
+        "account": "moneycontrolcom",
+        "permalink": "https://www.instagram.com/reel/DghlOyXmWvt/",
+        "rel": 9.05,
+        "format": "REELS",
+        "first_line": "#WATCH | \"I wasn't \"absent\"; I had \"abstained.\" Asaduddin Owaisi does not need the Congress party by his side to take on",
+        "content_type": "simple explainer",
+        "hook_style": "bold clear statement",
+        "topic_area": "other"
+      },
+      {
+        "account": "moneycontrolcom",
+        "permalink": "https://www.instagram.com/reel/Dgh79Togvo5/",
+        "rel": 6.34,
+        "format": "REELS",
+        "first_line": "#WATCH | \"Rahul Gandhi is a pappu.\"",
+        "content_type": "simple explainer",
+        "hook_style": "bold clear statement",
+        "topic_area": "other"
+      },
+      {
+        "account": "economictimes",
+        "permalink": "https://www.instagram.com/p/DghuOErje6X/",
+        "rel": 5.97,
+        "format": "FEED",
+        "first_line": "[#LinkInBio] Sabarimala makes room for 10,000 more devotees every day | The daily darshan capacity at Kerala's Sabarimal",
+        "content_type": "simple explainer",
+        "hook_style": "number or list",
+        "topic_area": "other"
+      },
+      {
+        "account": "economictimes",
+        "permalink": "https://www.instagram.com/p/Dgh9Qosja04/",
+        "rel": 5.28,
+        "format": "FEED",
+        "first_line": "[#LinkInBio] Free mock tests, a JEE crash course and more: the Education Ministry has a new study portal | The Ministry ",
+        "content_type": "simple explainer",
+        "hook_style": "number or list",
+        "topic_area": "other"
+      },
+      {
+        "account": "economictimes",
+        "permalink": "https://www.instagram.com/reel/DghwfF3S3rY/",
+        "rel": 4.99,
+        "format": "REELS",
+        "first_line": "#Modi in #Tirupati: Roadshow with #Andhra CM #ChandraBabuNaidu 🔗 https://tinyl.co/5Rit",
+        "content_type": "simple explainer",
+        "hook_style": "bold clear statement",
         "topic_area": "other"
       },
       {
         "account": "zerodhaonline",
         "permalink": "https://www.instagram.com/p/DgPvTmOiN-x/",
-        "rel": 4.84,
+        "rel": 4.66,
         "format": "FEED",
         "first_line": "In the latest episode of The Back Office, we sit down with vishnus.jpg, one of the earliest members of Zerodha’s tech te",
-        "content_type": "simple explainer",
-        "hook_style": "bold clear statement",
-        "topic_area": "money habits and mindset"
-      },
-      {
-        "account": "economictimes",
-        "permalink": "https://www.instagram.com/reel/DgflPQbSUO4/",
-        "rel": 4.72,
-        "format": "REELS",
-        "first_line": "Ball tampering to partial umpires: #Modi compares #Congress with #Pakistan #cricket team 🔗 https://tinyl.co/5RPm",
         "content_type": "simple explainer",
         "hook_style": "bold clear statement",
         "topic_area": "other"
       },
       {
-        "account": "zerodhaonline",
-        "permalink": "https://www.instagram.com/p/DfZJINVOFTI/",
-        "rel": 4.61,
+        "account": "economictimes",
+        "permalink": "https://www.instagram.com/p/Dgh8oNJjY1p/",
+        "rel": 4.58,
         "format": "FEED",
-        "first_line": "This festive season, gift stocks, ETFs, or mutual funds to your loved ones.😀",
+        "first_line": "[#LinkInBio] A ₹4,085 crore bank fraud case against Jet Airways now has a chargesheet | The Central Bureau of Investigat",
         "content_type": "simple explainer",
-        "hook_style": "bold clear statement",
-        "topic_area": "financial goals and planning"
-      },
-      {
-        "account": "moneycontrolcom",
-        "permalink": "https://www.instagram.com/p/DggtM5LB-it/",
-        "rel": 4.31,
-        "format": "FEED",
-        "first_line": "Avengers fans may have to pay a small fortune to watch the Marvel spectacle on the big screen.",
-        "content_type": "simple explainer",
-        "hook_style": "relatable everyday situation",
-        "topic_area": "budgeting"
-      },
-      {
-        "account": "zerodhaonline",
-        "permalink": "https://www.instagram.com/p/Dft61niksaP/",
-        "rel": 4.22,
-        "format": "FEED",
-        "first_line": "Not just on Children’s Day but all year round, across India, we’re helping children learn about money, build financial a",
-        "content_type": "simple explainer",
-        "hook_style": "bold clear statement",
-        "topic_area": "money habits and mindset"
-      },
-      {
-        "account": "moneycontrolcom",
-        "permalink": "https://www.instagram.com/reel/DggeivimftV/",
-        "rel": 4.19,
-        "format": "REELS",
-        "first_line": "#Watch | Congress MP and Lok Sabha LoP Rahul Gandhi spoke about the Opposition's stand on the Delimitation and Women's R",
-        "content_type": "simple explainer",
-        "hook_style": "bold clear statement",
+        "hook_style": "surprising but true fact",
         "topic_area": "other"
       }
     ],
     "reels": [
       {
-        "account": "economictimes",
-        "permalink": "https://www.instagram.com/reel/DgfnWFsSDEQ/",
-        "rel": 90.55
-      },
-      {
         "account": "labourlawadvisor",
         "permalink": "https://www.instagram.com/reel/DfhgNATxcjG/",
-        "rel": 67.44
+        "rel": 75.81
       },
       {
         "account": "economictimes",
-        "permalink": "https://www.instagram.com/reel/DgfnDkjy2qE/",
-        "rel": 17.88
+        "permalink": "https://www.instagram.com/reel/Dgh2ir9Sdhf/",
+        "rel": 25.41
       },
       {
         "account": "moneycontrolcom",
-        "permalink": "https://www.instagram.com/reel/Dgg3jClEjV0/",
-        "rel": 5.5
+        "permalink": "https://www.instagram.com/reel/Dghp2lMFe-u/",
+        "rel": 16.19
+      },
+      {
+        "account": "moneycontrolcom",
+        "permalink": "https://www.instagram.com/reel/DgiCLvDmVkz/",
+        "rel": 13.79
+      },
+      {
+        "account": "moneycontrolcom",
+        "permalink": "https://www.instagram.com/reel/DghlOyXmWvt/",
+        "rel": 9.05
+      },
+      {
+        "account": "moneycontrolcom",
+        "permalink": "https://www.instagram.com/reel/Dgh79Togvo5/",
+        "rel": 6.34
       },
       {
         "account": "economictimes",
-        "permalink": "https://www.instagram.com/reel/DgflPQbSUO4/",
-        "rel": 4.72
-      },
-      {
-        "account": "moneycontrolcom",
-        "permalink": "https://www.instagram.com/reel/DggeivimftV/",
-        "rel": 4.19
+        "permalink": "https://www.instagram.com/reel/DghwfF3S3rY/",
+        "rel": 4.99
       },
       {
         "account": "labourlawadvisor",
         "permalink": "https://www.instagram.com/reel/DfzoDe8zu8h/",
-        "rel": 4.01
-      },
-      {
-        "account": "groww_official",
-        "permalink": "https://www.instagram.com/reel/DfpCn57RLCQ/",
-        "rel": 3.6
+        "rel": 4.46
       }
     ],
-    "measured": 53,
-    "updated": "2026-12-04T07:13:26+00:00",
+    "measured": 50,
+    "updated": "2026-12-05T06:40:29+00:00",
     "looked_at": 150
   },
   "errors": [],
@@ -418,5 +372,5 @@
     "order-in-respect-of-mr-anil-gurjar-in-the-matter-of-unregist",
     "rbi-issues-amendment-directions-on-suspected-money-mule-acco"
   ],
-  "patterns_tried": "2026-12-04T07:13:17+00:00"
+  "patterns_tried": "2026-12-05T06:40:06+00:00"
 }
