@@ -683,5 +683,27 @@
     "media_id": "17984850567155798",
     "forced": false,
     "at": "2026-12-04T15:30:38+00:00"
+  },
+  {
+    "day": "2026-12-05",
+    "folder": "2026-12-05_064030",
+    "topic": "52-week savings challenge: save \u20b9100 more each week, guess the year-end total",
+    "template": "reel",
+    "hook": "52 WEEKS +\u20b9100 more every week",
+    "content_type": "worked example with numbers",
+    "hook_style": "number or list",
+    "topic_area": "debt",
+    "angle": "educational",
+    "slot": "midday",
+    "post_time": "13:00",
+    "local_day": "2026-12-05",
+    "format": "reel",
+    "reel_idea": 53,
+    "reel_engine": "3d",
+    "reel_director": "claude",
+    "reel_format": "Guess the number + 52-week challenge (live \u20b9 counter on a growing coin tower, open loop paid off at 63%, a napping 'next week' friend, loop ending)",
+    "media_id": "18120435718823044",
+    "forced": false,
+    "at": "2026-12-05T07:30:44+00:00"
   }
 ]

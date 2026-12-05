@@ -1,19 +1,19 @@
 {
   "day": "2026-12-05",
   "folder": "2026-12-05_064030",
-  "topic": "52-week savings challenge: save ₹100 more each week, guess the year-end total",
+  "topic": "52-week savings challenge: save \u20b9100 more each week, guess the year-end total",
   "template": "reel",
   "content_type": "worked example with numbers",
   "hook_style": "number or list",
   "topic_area": "debt",
   "angle": "educational",
   "format": "reel",
-  "hook": "52 WEEKS +₹100 more every week",
+  "hook": "52 WEEKS +\u20b9100 more every week",
   "local_day": "2026-12-05",
   "reel_idea": 53,
   "reel_engine": "3d",
   "reel_director": "claude",
-  "reel_format": "Guess the number + 52-week challenge (live ₹ counter on a growing coin tower, open loop paid off at 63%, a napping 'next week' friend, loop ending)",
+  "reel_format": "Guess the number + 52-week challenge (live \u20b9 counter on a growing coin tower, open loop paid off at 63%, a napping 'next week' friend, loop ending)",
   "slot": "midday",
   "post_time": "13:00",
   "plan_reasons": {
@@ -23,9 +23,9 @@
     "topic_area": "testing (least tried)",
     "template": "testing (rotation)",
     "format": "the day's plan gives the midday slot a Reel",
-    "idea": "idea bank A list #53: 52-week challenge: save ₹100 more each week; guess the year-end total before the counter shows it."
+    "idea": "idea bank A list #53: 52-week challenge: save \u20b9100 more each week; guess the year-end total before the counter shows it."
   },
-  "caption": "Save ₹100 more every week for 52 weeks. Guess the year-end total before it shows 👀 Comment IN or LATER 👇\n\nWeek 1: ₹100. Week 52: ₹5,200. Plain saving, no returns added.\nFollow RXT for better financial health.\n\n#52WeekChallenge #SavingsChallenge #MoneyMindset #FinancialHealth\n\nEducational content only. This is not personalised financial advice.",
+  "caption": "Save \u20b9100 more every week for 52 weeks. Guess the year-end total before it shows \ud83d\udc40 Comment IN or LATER \ud83d\udc47\n\nWeek 1: \u20b9100. Week 52: \u20b95,200. Plain saving, no returns added.\nFollow RXT for better financial health.\n\n#52WeekChallenge #SavingsChallenge #MoneyMindset #FinancialHealth\n\nEducational content only. This is not personalised financial advice.",
   "cover_ms": 14200,
   "render": {
     "duration": 21.4,
@@ -43,9 +43,9 @@
   },
   "quality": {
     "director": "claude",
-    "format": "Guess the number + 52-week challenge (live ₹ counter on a growing coin tower, open loop paid off at 63%, a napping 'next week' friend, loop ending)",
+    "format": "Guess the number + 52-week challenge (live \u20b9 counter on a growing coin tower, open loop paid off at 63%, a napping 'next week' friend, loop ending)",
     "model": "sonnet"
   },
   "run_id": "47489910175",
-  "posted": false
+  "posted": true
 }
