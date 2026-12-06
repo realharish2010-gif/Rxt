@@ -990,5 +990,38 @@
     },
     "measured_at": "2026-12-06T13:08:53+00:00",
     "age_days": 3.2
+  },
+  "18125397485054565": {
+    "media_id": "18125397485054565",
+    "posted_at": "2026-12-03T14:30:31+00:00",
+    "permalink": "https://www.instagram.com/reel/DgfWPOyAd0F/",
+    "caption": "Same ₹60,000 surprise bill. Vikram's in the ₹0 balance club, Anaya's in the 6-month buffer club. Who's still smiling? 👀 Comment ZERO or BUFFER 👇\n₹6,000 a month for 30 months = ₹1,80,000, six months of ₹30,000 costs. After the bill she still has ₹1,20,000.\nExample numbers, plain saving, no returns. Follow RXT for better financial health.\n#EmergencyFund #PersonalFinanceIndia #MoneyHabits #FinancialHealth #RXT\n\nEducational content only. This is not personalised financial advice.",
+    "topic": "Emergency fund: the ₹0 balance club vs the 6-month buffer club",
+    "template": "reel",
+    "hook": "₹60,000 surprise bill. Who's still smiling?",
+    "folder": "2026-12-03_131243",
+    "content_type": "worked example with numbers",
+    "hook_style": "relatable everyday situation",
+    "topic_area": "credit",
+    "angle": "educational",
+    "slot": "evening",
+    "post_time": "20:00",
+    "local_day": "2026-12-03",
+    "format": "reel",
+    "reel_idea": 52,
+    "reel_engine": "3d",
+    "reel_director": "claude",
+    "reel_format": "Two friends compared + guess who's still smiling (live buffer counter, open loop paid off at 70%, loop ending)",
+    "metrics": {
+      "reach": 147,
+      "saved": 0,
+      "shares": 0,
+      "likes": 5,
+      "comments": 0,
+      "views": 179,
+      "ig_reels_avg_watch_time": 7400
+    },
+    "measured_at": "2026-12-06T14:38:57+00:00",
+    "age_days": 3.0
   }
 }

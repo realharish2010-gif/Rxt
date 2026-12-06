@@ -1,6 +1,6 @@
 # What works on Instagram
 
-Updated 2026-12-06 13:08 UTC. Each post is measured once, 3 days after it goes out. Score = 1x reach + 5x shares + 3x saved + 2x comments + 1x likes; "vs typical" compares it to the median of the last 30 measured posts.
+Updated 2026-12-06 14:38 UTC. Each post is measured once, 3 days after it goes out. Score = 1x reach + 5x shares + 3x saved + 2x comments + 1x likes; "vs typical" compares it to the median of the last 30 measured posts.
 
 Measured posts: **30**
 
@@ -28,7 +28,7 @@ Measured posts: **30**
 
 | Option | Posts | Avg reach | vs typical |
 |---|---|---|---|
-| reel | 14 | 373 | 22.74x |
+| reel | 14 | 382 | 23.27x |
 | carousel | 16 | 3 | 0.58x |
 
 ## Time slot
@@ -36,8 +36,8 @@ Measured posts: **30**
 | Option | Posts | Avg reach | vs typical |
 |---|---|---|---|
 | midday | 8 | 282 | 17.38x |
-| evening | 10 | 258 | 15.64x |
-| morning | 7 | 55 | 3.62x |
+| evening | 11 | 248 | 15.03x |
+| morning | 6 | 61 | 3.99x |
 | extra | 4 | 4 | 0.96x |
 
 ## Posting time
@@ -45,12 +45,12 @@ Measured posts: **30**
 | Option | Posts | Avg reach | vs typical |
 |---|---|---|---|
 | 12:30 | 3 | 649 | 39.84x |
-| 20:00 | 2 | 640 | 38.79x |
 | 21:00 | 2 | 578 | 34.50x |
+| 20:00 | 3 | 476 | 28.84x |
 | 14:00 | 2 | 91 | 5.59x |
 | 09:30 | 2 | 64 | 4.26x |
+| 08:30 | 2 | 62 | 3.88x |
 | 07:30 | 2 | 58 | 3.82x |
-| 08:30 | 3 | 46 | 3.06x |
 | 13:00 | 3 | 42 | 2.78x |
 | 19:00 | 4 | 29 | 1.93x |
 | 18:34 | 1 | 4 | 1.00x |
@@ -62,21 +62,21 @@ Measured posts: **30**
 
 | Option | Posts | Avg reach | vs typical |
 |---|---|---|---|
-| worked example with numbers | 5 | 671 | 40.22x |
+| worked example with numbers | 6 | 584 | 35.01x |
 | simple explainer | 11 | 130 | 8.39x |
 | step-by-step how-to | 5 | 53 | 3.64x |
 | checklist | 3 | 55 | 3.57x |
 | quick rule of thumb | 1 | 24 | 1.71x |
-| general trends | 3 | 7 | 0.88x |
+| general trends | 2 | 4 | 0.62x |
 | promotional | 2 | 2 | 0.47x |
 
 ## Hook style
 
 | Option | Posts | Avg reach | vs typical |
 |---|---|---|---|
-| direct question | 5 | 447 | 26.92x |
+| direct question | 4 | 555 | 33.29x |
 | surprising but true fact | 3 | 373 | 23.35x |
-| relatable everyday situation | 9 | 165 | 10.16x |
+| relatable everyday situation | 10 | 164 | 10.04x |
 | number or list | 3 | 78 | 5.12x |
 | bold clear statement | 7 | 26 | 2.00x |
 | common mistake | 1 | 4 | 1.00x |
@@ -90,16 +90,16 @@ Measured posts: **30**
 | budgeting | 5 | 200 | 12.29x |
 | money habits and mindset | 10 | 160 | 9.77x |
 | insurance basics | 1 | 124 | 8.18x |
-| financial goals and planning | 9 | 16 | 1.30x |
+| credit | 2 | 76 | 4.91x |
+| financial goals and planning | 8 | 16 | 1.29x |
 | debt | 1 | 4 | 1.00x |
-| credit | 1 | 4 | 0.88x |
 
 ## Template
 
 | Option | Posts | Avg reach | vs typical |
 |---|---|---|---|
 | own upload | 4 | 670 | 40.85x |
-| reel | 7 | 350 | 21.19x |
+| reel | 7 | 369 | 22.27x |
 | reel-3d | 1 | 24 | 1.71x |
 | arches | 2 | 4 | 0.91x |
 | spray | 3 | 3 | 0.61x |
@@ -111,8 +111,8 @@ Measured posts: **30**
 
 | Option | Posts | Avg reach | vs typical |
 |---|---|---|---|
-| educational | 11 | 321 | 19.47x |
-| general trends | 5 | 263 | 16.53x |
+| general trends | 4 | 325 | 20.31x |
+| educational | 12 | 306 | 18.59x |
 | promotional | 3 | 38 | 2.57x |
 | trend-tied | 8 | 31 | 2.26x |
 
@@ -127,8 +127,8 @@ Measured posts: **30**
 
 | Slot | educational | trend-tied | general trends | promotional |
 |---|---|---|---|---|
-| evening | 48.55x (3) | 3.71x (2) | 0.29x (1) | 0.47x (2) |
+| evening | 38.65x (4) | 3.71x (2) | 0.29x (1) | 0.47x (2) |
 | extra | 0.97x (2) | 0.94x (2) | - | - |
 | midday | 16.67x (3) | 4.06x (2) | 26.98x (3) | - |
-| morning | 5.51x (3) | 0.32x (2) | 1.41x (1) | 6.76x (1) |
+| morning | 5.51x (3) | 0.32x (2) | - | 6.76x (1) |
 
