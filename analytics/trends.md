@@ -1,57 +1,58 @@
 # Trend intelligence
 
-Updated 2026-12-05 13:11 UTC. 192 fresh headlines and search trends were read; the ones below passed the safety screen (word blocklist + a Gemini check against the brand rules).
+Updated 2026-12-06 06:42 UTC. 191 fresh headlines and search trends were read; the ones below passed the safety screen (word blocklist + a Gemini check against the brand rules).
 
 ## Usable timely topics
 
 | Relevance | Post type | Topic area | Angle | Story |
 |---|---|---|---|---|
-| 4/5 | lesson | money habits and mindset | Why checking for official regulatory approval is an essential first habit before committing your savings to any investment opportunity. | [Advisory regarding Investment in Unregulated Products, including Foreign Securities](https://www.sebi.gov.in/media-and-notifications/press-releases/dec-2026/advisory-regarding-investment-in-unregulated-products-including-foreign-securities_106036.html) |
-| 5/5 | lesson | debt | How an increase in the benchmark repo rate can affect floating-rate loan EMIs, and practical ways to budget calmly for higher borrowing costs. | [RBI raises repo rate to 6%: What debt mutual fund investors should do now - CNBC TV18](https://news.google.com/rss/articles/CBMivgFBVV95cUxQTGNKb2o5T3otV3RRalpkbjZUSVF1elhmaHZNSjFObmQzcklESU43Q1pJcnNiMXdaS1dwcHdCNGdHMWtZVkZObXViVjR3akVlYlRTM3UxT2ZwcF9BekU2bUE0b1lUczU0dS1nTm9sV20wV3lpbjRaSUpRN0tDb05RMkUtQWk2VExHT3ZJRnRYZFFQblFfTlhaTmdmTWtSMEVyb1dSaVJLcC0zS0JhVVZGZFlMMjhIazA2SWlUUTdB0gHDAUFVX3lxTFBFTzNiN2dDSzlFellnV1hDeU9GZkJDZGM0WkJFZkx3TmZ3NW9Cb3kxRURnNzRidC1nOEhWUUdZa3oxUVVaZXFmZDZ3ejBmQVh3NmZtbG9xUEpiSEZ6cVNSZ2ZDeS0xMzV1cFdqU3JwU3oxMzh0d080T2l6LU9KVEdxaFNFOThKeXZTa0F3M18zcEtHTWpaTWstVGdESHd6VWJKMEhOS1RNaUhWbS1mcDNvR3huNkNwb2JYTVNzaXdaajZEWQ?oc=5) |
+| 5/5 | lesson | saving | Understand how interest rate changes affect your money differently depending on whether you are borrowing or saving. | [FD Investors May Not Benefit As Quickly As Home Loan Borrowers After RBI Rate Hike: Here's Why - NDTV Profit](https://news.google.com/rss/articles/CBMi6AFBVV95cUxQOHJZbzdMbnZVZi1lOHhRNjdzU3BmTi1iY1VlVkd5UF8zcDRqdHNOYzVuNjh5djBnVzNTQnVIVDZ2aGk3ZUs5Mng3c25ZRXNmN3lnMTQ4N1NybXFlMjAxUUx2ZW1PVU5MM1lMWXhHbFlzdFNWWVlxWG5hOGpmTlJqUEhEV21sSjdRNG1IbXRfVXBNNzd1andwMnJOSC1ERWJGLTRwNGd3SXRSem9fd1k5VDJILThFUVhyREIxWjdVeWxkcnE5SDZPdGN5OHpObjhWRWY3eTJIUG5lMTg3Z0E0SFhCbmFqVFhp0gHwAUFVX3lxTFBkc3BwcmlweXY1Yk1yUGc4eWk5Mk9JODJrZDlmdFREWGdXZll4dDQtZmxNV2QxSG1nNUJYbjlIN1k3RTJhU3lIaWpkUGtyWW52akdHT19tdnJJU2xsS0xJYTI3WW50RzVOS1FVLTNEQXhOcGVndThuWGNySU9XTjFwY1VzcmZsZmNMa1oyX3ZTRFl1RDFYSTRnSDV0YzdicHY4aEluZjBfZjJULUZmSl9lN2pxVDFxeFJYcHRER3hWcUQzbTNRTHRPSjFtN19TUWlkSzJNV29sUHQ5V1o1ZTlxcjlXOU9YZG5hY0hzQ1gycw?oc=5) |
+| 5/5 | lesson | debt | When interest rates rise, understanding your loan structure helps you manage your monthly cash flow effectively. | [RBI Hikes Rates By 50 Bps: The Real Cost Of Keeping Your Home Loan EMI Unchanged - NDTV Profit](https://news.google.com/rss/articles/CBMizAFBVV95cUxQSy1weV9lUlJNSGhLTkJRN05ZLVJRUlFCdDV2WGtzdF82Q2RiQjNwUjJJcVU5ZFdIcGVfVkNtQWlxRTRrRTl3Y2xkY1p4cllpTWdQQmtJS2dBRWlYMUlSeWJVWW9Hc2pBT1oyMnptT193SkM5dnVHdWczTm8xZnRlNVZ3TjIwRjlmVTRFaDZCSmJndlltN2stQjA1dU9hb0hpTmcwTWh1WjZJRlhUWGVVQTg0U1NUNFJudkJUS3ctcDY0dmlEQ3UxbFNTMmzSAdQBQVVfeXFMT09CYXR3aFZwQzU2c2swU015Qko2d2VfYzlqTUdKNzhnTTlQd2lHTGZjN1NTbEhIeHZacTlkUVYwZEdtdHMwa2U2WTJWeFFWM0dUb1VHWlNhT01VdUh2LVYwd3BuUDFpQmdZNWVqWGFaeXI0cGx5M1VMZEpsRlZEV1RxZGw0cE9rQTdZSTFmREwwaDFlM3VhZjkxTlFFa01pT04yMTZadV9QS2VKVWp1THMzci02ZWxhVFVxeEpITDl5YXNEaUVwaURsNjJwcEJtbUxPN0I?oc=5) |
+| 4/5 | lesson | budgeting | Large lifestyle events require clear budgeting to ensure you don't compromise your long-term financial health. | [Destination wedding costs in India: A look at budgets and expenses - CNBC TV18](https://news.google.com/rss/articles/CBMitwFBVV95cUxNV1c0OUk4Y0ZDb2w0bGpIYXhnSDhabHRtQWIzbkMwODVYbEdPQW9Ybmozby14LWI4bTZGZGsycHk4M29YdHRxWWRpdnAwNG1XVlNCVkJDVzI1b21QazV1Rm1sOE9rbTVOeXc0M0JaVThXeUZQTHplYTNEbXR1YUljNFRZWXJMaXpWRE1DSVdSUFBfS3J3aUg3ZUVKaXF1UF9JM0t2VFJ1aGI4TE5YRnl0bHBFa3QtY2PSAbwBQVVfeXFMTVEyMGExTHFvS1Bya3A0UHZzS3QzbHlINkhPSm1nRU42UnBVaGVfWEtLUVVMeExNQmdHbmNpN0puSkk3c1liM2tLaXBiMGlCOWxzNzdaUlBTQ2ZibzRLZHJpT0NuR2puUEJPZVN0bkxoeWRLT21SVktkYW1CY2FzVjFYTE9aUjlfODZ4U1dBRzJBTkFJaDVrT1FubFk1b1REajB4bzZhMUx6MmxQU25qVUhYemxkVXZuanJwS2s?oc=5) |
+| 4/5 | lesson | financial goals and planning | Building wealth is only half the journey; learning how to systematically withdraw funds is equally important for retirement. | [India has learnt to SIP, but not to SWP: Is your mutual fund portfolio retirement-ready? - Business Today](https://news.google.com/rss/articles/CBMi6wFBVV95cUxNUklpYnY1YWN0TF9aSjlSU2ExdzRMMWRsQ2ctVkFTbS16NWZDV1FuWFZGUURHYmpiTzZQQ09rWm1VMHpsVXcxdHJEV3ktcjRJc2RTT1lEcmhKMi14MnI3LVB1ME5QekJQeXYzVzkyRmVSY2FRRDB1V3VrRkoyd244a0ZmRjd4d18zYUpFNll0Yl9NLW80Wm1tQm91ajlkOEh0UW9kcENvT0ljMHNnZ3dHRkFpNk9GN0Fpb2k2X2dtV083U1NtSGU4TFRaLUR0WE0waVhFdXh5ZC1CVHRHR09va0JSbk95a2wwa2xV0gHwAUFVX3lxTE1hdF80dTBfZHRJZTRkdDg3d3JLNTFycWFMZ0t4ZnRNRUUtdlVUeDFQVzdZSVVPNDVnVmpFNU9DQTNGcW40X2JyeWFsdlBOQXRwZ2p5d0VQS01IOHFQSXFSbExHTVZFNHBMZ0czd25qMmprX0JUT2JnWGFLV25EM0hDYnFndk03ZVFHeUtGX0NnZTMwZlp3NFJjcTZ5T1VHRjhJRHpiVWhxZnpJdVVHQlg1M2ZNNkRCVDhLNGFRLTBkVlVvNGpDTXluTFFWcHYtV2RvVUZjeURiRnh0OG9uejdDR1VMRW1NQzBlVjJaTEswRA?oc=5) |
 
 ## General trends
 
-122 popular non-finance trends were read (Google Trends, entertainment / sport / tech news, Wikipedia most-read); these passed the stricter screen (no tragedy, crime, illness, politics, religion or gossip) and fit RXT in a fun way.
+117 popular non-finance trends were read (Google Trends, entertainment / sport / tech news, Wikipedia most-read); these passed the stricter screen (no tragedy, crime, illness, politics, religion or gossip) and fit RXT in a fun way.
 
 | Popular | Fun fit | Topic area | Trend | Link to money | Hook idea |
 |---|---|---|---|---|---|
-| 5/5 | 5/5 | budgeting | [Blockbuster Superhero Movie Advance Booking Rush](https://news.google.com/rss/articles/CBMiYEFVX3lxTFBEM0NpcHVTejNINks1QlBQZ1RIcktVanl0X25ZMldfYy13TlNacFZFX1dTdWJLSGljcVVTbEFTdjNKMktjT1RJUWZ6a0l1bzA1Z2tncGhRczVtT214a2QyWQ?oc=5) | Planning for massive weekend movie outings works best when you set aside a dedicated monthly fun budget so you can enjoy films guilt-free. | Booking opening day tickets without breaking your monthly budget |
-| 4/5 | 4/5 | money habits and mindset | [TV Serial Character Using Gen Z Slang](https://news.google.com/rss/articles/CBMi3AFBVV95cUxOT1V2YXl1UUtkZjB6TF9iMUc2UTBEbndlTjZlWFNYRFRVWHNKS1pHQ1hfOTY4cVZnS1FTWGVzcXZFWFR0QU1sYmpDWWFMeUdoZVlQY1NUQjkxdWhoUE1HS09RTDlKVXV3bFRFNVVfS1RJS3JjbGpzLWRaSFNnclNMaHEyd2JLdEhKZXpUaEhBdTl2SnRGU0t0UHVsVDdtWW96aUkwN1JoelZwaVhDdXI1U2FLcW1JWm9fUVVkWXMwTTdyVW9QQkZqZGRMOTFGaXVnSVVudkdjX2kzNlA40gHcAUFVX3lxTE5PVXZheXVRS2RmMHpMX2IxRzZRMERud2VONmVYU1hEVFVYc0pLWkdDWF85NjhxVmdLUVNYZXNxdkVYVHRBTWxiakNZYUx5R2hlWVBjU1RCOTF1aGhQTUdLT1FMOUpVdXdsVEU1VV9LVElLcmNsanMtZFpIU2dyU0xocTJ3Ykt0SEplelRoSEF1OXZKdEZTS3RQdWxUN21Zb3ppSTA3Umh6VnBpWEN1cjVTYUtxbUlab19RVWRZczBNN3JVb1BCRmpkZEw5MUZpdWdJVW52R2NfaTM2UDg?oc=5) | Just as unfamiliar slang sounds baffling until someone translates it simply, financial concepts become easy once you strip away confusing jargon. | When financial terms start sounding like Gen Z slang |
+| 4/5 | 4/5 | budgeting | [Blockbuster Movie Advance Booking Craze](https://news.google.com/rss/articles/CBMi6wFBVV95cUxQakc1YnE1dHFjNERDdU5hY3pOQ3cxMXRFSnJ5cU1vMElwQkE4VjNqSGNOYlFwc1ByclI5Y2FwWTU2Y0Q3TWMyeURyV01VVGluc2JCY1VVclRtX1NlYkhZcUpUaUMySjl5a1NuanNRV2ZUc2JDbWQycmk1Ykg2SVc5TlplcjRGWUVaTWIyVkp1SEVnZFJzemp5cWw1U2w2RmhJMGkzdEV1UGVEa3FpNlVHeXZlVHd1TWdnQ3VVelZmdHNWVFl1QldDclJfaTN4Y2tPTHlocHFpRkVsb29lS3F2XzVjUmtPaTZxbFEw?oc=5) | When excitement tempts you to spend heavily on opening weekend tickets and snacks, having a dedicated entertainment category lets you enjoy the hype guilt-free. | Love first-day movie shows? Budget for them guilt-free. |
 
 ## What is working for similar accounts
 
-From 150 public posts (5 competitor accounts), 50 are outperforming (at least 1.5x their account's median engagement).
+From 150 public posts (5 competitor accounts), 51 are outperforming (at least 1.5x their account's median engagement).
 
-- **Content type:** simple explainer (20), checklist (2), quick rule of thumb (1), worked example with numbers (1)
-- **Hook style:** bold clear statement (17), surprising but true fact (3), number or list (2), direct question (1), relatable everyday situation (1)
-- **Topic area:** financial goals and planning (1), money habits and mindset (1)
-- **Format:** reel (23), single image/video (19), carousel (8)
-- **Hours (IST) that show up more than once:** 10, 13, 16, 17, 18, 19, 20, 21, 22, 23
+- **Content type:** simple explainer (21), quick rule of thumb (2), checklist (1)
+- **Hook style:** bold clear statement (16), surprising but true fact (5), relatable everyday situation (2), direct question (1)
+- **Topic area:** financial goals and planning (2), saving (1), money habits and mindset (1)
+- **Format:** reel (18), single image/video (25), carousel (8)
+- **Hours (IST) that show up more than once:** 8, 9, 10, 13, 16, 17, 18, 19, 20, 21
 
 Patterns:
-- Creates urgency with a direct imperative warning against missing out
-- Uses breaking news keywords and high-profile entity names immediately
-- Leads with prominent figure and formal descriptive narrative tone
-- Highlights a high-profile comparison spanning a distinct time contrast
-- Uses video tag followed by immediate factual news action
-- Opens with an attention-grabbing direct quotation showing conflict
-- Leads with provocative quote to spark instant curiosity
-- Uses specific numerical increase in headline format upfront
+- Imperative call to action highlighting actionable hacks creates immediate FOMO
+- News-style declaration naming authority figure establishes instant credibility and urgency
+- High-profile personality name-drop paired with exclusive luxury brand launch
+- Specific numerical metric combined with authoritative political update drives interest
+- Influential industry leader quote addressing widespread trending career concerns
+- Urgent news hook signaling high-conflict visual breaking news report
+- Behind-the-scenes insider storytelling format builds immediate human interest
+- Direct question on rights paired with clear bulleted guidance
 
 | Post | Account | vs typical | Opening line |
 |---|---|---|---|
-| [REELS](https://www.instagram.com/reel/DfhgNATxcjG/) | labourlawadvisor | 75.81x | Don’t miss these IRCTC Hacks! |
-| [REELS](https://www.instagram.com/reel/Dgh2ir9Sdhf/) | economictimes | 25.41x | #KarthigaiDeepam Row: TN CM #Vijay joins #Deepathoon celebration after SC stern action 🔗 https://tinyl.co/5RjO |
-| [REELS](https://www.instagram.com/reel/Dghp2lMFe-u/) | moneycontrolcom | 16.19x | Prime Minister Narendra Modi is presented with an idol of Goddess Sri Padmavati Devi during his public rally in Tirupati |
-| [FEED](https://www.instagram.com/p/DgiA8MKh9FI/) | moneycontrolcom | 14.82x | Prime Minister Narendra Modi shared a series of pictures from his meetings with Andhra Pradesh Chief Minister N. Chandra |
-| [REELS](https://www.instagram.com/reel/DgiCLvDmVkz/) | moneycontrolcom | 13.79x | #WATCH / Prime Minister Narendra Modi offered prayers and performed pooja at the Sri Venkateswara Swamy Temple in Tirupa |
-| [REELS](https://www.instagram.com/reel/DghlOyXmWvt/) | moneycontrolcom | 9.05x | #WATCH / "I wasn't "absent"; I had "abstained." Asaduddin Owaisi does not need the Congress party by his side to take on |
-| [REELS](https://www.instagram.com/reel/Dgh79Togvo5/) | moneycontrolcom | 6.34x | #WATCH / "Rahul Gandhi is a pappu." |
-| [FEED](https://www.instagram.com/p/DghuOErje6X/) | economictimes | 5.97x | [#LinkInBio] Sabarimala makes room for 10,000 more devotees every day / The daily darshan capacity at Kerala's Sabarimal |
-| [FEED](https://www.instagram.com/p/Dgh9Qosja04/) | economictimes | 5.28x | [#LinkInBio] Free mock tests, a JEE crash course and more: the Education Ministry has a new study portal / The Ministry  |
-| [REELS](https://www.instagram.com/reel/DghwfF3S3rY/) | economictimes | 4.99x | #Modi in #Tirupati: Roadshow with #Andhra CM #ChandraBabuNaidu 🔗 https://tinyl.co/5Rit |
-| [FEED](https://www.instagram.com/p/DgPvTmOiN-x/) | zerodhaonline | 4.66x | In the latest episode of The Back Office, we sit down with vishnus.jpg, one of the earliest members of Zerodha’s tech te |
-| [FEED](https://www.instagram.com/p/Dgh8oNJjY1p/) | economictimes | 4.58x | [#LinkInBio] A ₹4,085 crore bank fraud case against Jet Airways now has a chargesheet / The Central Bureau of Investigat |
+| [REELS](https://www.instagram.com/reel/DfhgNATxcjG/) | labourlawadvisor | 79.47x | Don’t miss these IRCTC Hacks! |
+| [FEED](https://www.instagram.com/p/DgkEW8-Qfl1/) | moneycontrolcom | 22.03x | Union Finance Minister Nirmala Sitharaman on December 5 weighed in on the Thiruparankundram Deepam controversy in Tamil  |
+| [REELS](https://www.instagram.com/reel/Dgl4dBFihru/) | moneycontrolcom | 12.03x | Reliance Foundation Chairperson Nita Ambani welcomes Swiss luxury watchmaker Audemars Piguet to India with the opening o |
+| [FEED](https://www.instagram.com/p/DgkcquQBxdT/) | moneycontrolcom | 8.88x | The Centre has identified a nearly 54-acre land parcel in central Delhi to build additional residential accommodation fo |
+| [FEED](https://www.instagram.com/p/Dgl7C1ThKAa/) | moneycontrolcom | 5.71x | As artificial intelligence (AI) transforms India's technology industry, Infosys founder NR Narayana Murthy has called on |
+| [REELS](https://www.instagram.com/reel/DgmDB-8gTNR/) | moneycontrolcom | 5.16x | #WATCH / A worker's death following an accident at JK Cement's facility in Rajasthan's Jaisalmer district triggered prot |
+| [FEED](https://www.instagram.com/p/DgPvTmOiN-x/) | zerodhaonline | 4.68x | In the latest episode of The Back Office, we sit down with vishnus.jpg, one of the earliest members of Zerodha’s tech te |
+| [REELS](https://www.instagram.com/reel/DfzoDe8zu8h/) | labourlawadvisor | 4.6x | Telecom companies have new rules to follow. Do you know your rights as a customer? |
+| [REELS](https://www.instagram.com/reel/DglvrlBmfuF/) | moneycontrolcom | 4.41x | The death toll in the suspected hooch tragedy in Odisha's Balasore district rose to 37 on December, prompting Chief Mini |
+| [FEED](https://www.instagram.com/p/DfZJINVOFTI/) | zerodhaonline | 4.35x | This festive season, gift stocks, ETFs, or mutual funds to your loved ones.😀 |
+| [FEED](https://www.instagram.com/p/Dgkmno3jKxn/) | economictimes | 4.2x | [#LinkInBio] Licences of two Mumbai restaurants suspended after inspections find rats, cockroaches and larvae / The Maha |
+| [FEED](https://www.instagram.com/p/Dft61niksaP/) | zerodhaonline | 3.99x | Not just on Children’s Day but all year round, across India, we’re helping children learn about money, build financial a |
 
 The bot uses these as hints when it tests something new (see analytics/report.md); our own results always outrank them.
 
@@ -59,11 +60,11 @@ The bot uses these as hints when it tests something new (see analytics/report.md
 
 Instagram has no API for trending audio, and carousels posted through the API cannot carry music, so the bot cannot pick or add audio. To use it by hand: in the Instagram app, tracks with a small upward arrow in the Reels audio picker are trending. The Reels below are outperforming right now; open them to see which audio they use.
 
-- [labourlawadvisor](https://www.instagram.com/reel/DfhgNATxcjG/) (75.81x typical)
-- [economictimes](https://www.instagram.com/reel/Dgh2ir9Sdhf/) (25.41x typical)
-- [moneycontrolcom](https://www.instagram.com/reel/Dghp2lMFe-u/) (16.19x typical)
-- [moneycontrolcom](https://www.instagram.com/reel/DgiCLvDmVkz/) (13.79x typical)
-- [moneycontrolcom](https://www.instagram.com/reel/DghlOyXmWvt/) (9.05x typical)
-- [moneycontrolcom](https://www.instagram.com/reel/Dgh79Togvo5/) (6.34x typical)
-- [economictimes](https://www.instagram.com/reel/DghwfF3S3rY/) (4.99x typical)
-- [labourlawadvisor](https://www.instagram.com/reel/DfzoDe8zu8h/) (4.46x typical)
+- [labourlawadvisor](https://www.instagram.com/reel/DfhgNATxcjG/) (79.47x typical)
+- [moneycontrolcom](https://www.instagram.com/reel/Dgl4dBFihru/) (12.03x typical)
+- [moneycontrolcom](https://www.instagram.com/reel/DgmDB-8gTNR/) (5.16x typical)
+- [labourlawadvisor](https://www.instagram.com/reel/DfzoDe8zu8h/) (4.6x typical)
+- [moneycontrolcom](https://www.instagram.com/reel/DglvrlBmfuF/) (4.41x typical)
+- [groww_official](https://www.instagram.com/reel/DfpCn57RLCQ/) (3.56x typical)
+- [labourlawadvisor](https://www.instagram.com/reel/DgAdGSBtzeD/) (3.35x typical)
+- [moneycontrolcom](https://www.instagram.com/reel/Dgl-U9hCemM/) (2.75x typical)

@@ -615,5 +615,23 @@
     "reel_format": "Two friends compared + guess who's richer (live twin counters, open loop paid off at 70%, loop ending)",
     "slot": "evening",
     "post_time": "19:00"
+  },
+  {
+    "day": "2026-12-06",
+    "topic": "How a digital payment really works: where your \u20b9200 goes when you tap Pay",
+    "template": "reel",
+    "content_type": "worked example with numbers",
+    "hook_style": "relatable everyday situation",
+    "topic_area": "money habits and mindset",
+    "angle": "educational",
+    "format": "reel",
+    "hook": "Where does your \u20b9200 actually go?",
+    "local_day": "2026-12-06",
+    "reel_genre": "how-it-works",
+    "reel_engine": "3d",
+    "reel_director": "claude",
+    "reel_format": "How it actually works: follow the rupee (a paper message travels, no coin does)",
+    "slot": "midday",
+    "post_time": "13:00"
   }
 ]
