@@ -1,14 +1,14 @@
 {
   "day": "2026-12-06",
   "folder": "2026-12-06_064209",
-  "topic": "How a digital payment really works: where your ₹200 goes when you tap Pay",
+  "topic": "How a digital payment really works: where your \u20b9200 goes when you tap Pay",
   "template": "reel",
   "content_type": "worked example with numbers",
   "hook_style": "relatable everyday situation",
   "topic_area": "money habits and mindset",
   "angle": "educational",
   "format": "reel",
-  "hook": "Where does your ₹200 actually go?",
+  "hook": "Where does your \u20b9200 actually go?",
   "local_day": "2026-12-06",
   "reel_genre": "how-it-works",
   "reel_engine": "3d",
@@ -25,7 +25,7 @@
     "format": "the day's plan gives the midday slot a Reel",
     "idea": "Claude invents a new Reel in the genre 'How it actually works' (taking turns (the genre used least recently))"
   },
-  "caption": "When you tap Pay, where does your ₹200 actually go? 👀 Comment CREDIT SCORE or CHEQUE and tell us what to explain next 👇\n\nSpoiler: no coin travels. Only a message does.\nEducational only. Not personalised advice.\nFollow RXT for better financial health.\n\n#FinancialHealth #MoneyBasics #HowItWorks #RXT\n\nEducational content only. This is not personalised financial advice.",
+  "caption": "When you tap Pay, where does your \u20b9200 actually go? \ud83d\udc40 Comment CREDIT SCORE or CHEQUE and tell us what to explain next \ud83d\udc47\n\nSpoiler: no coin travels. Only a message does.\nEducational only. Not personalised advice.\nFollow RXT for better financial health.\n\n#FinancialHealth #MoneyBasics #HowItWorks #RXT\n\nEducational content only. This is not personalised financial advice.",
   "cover_ms": 1000,
   "render": {
     "duration": 23.8,
@@ -47,5 +47,5 @@
     "model": "sonnet"
   },
   "run_id": "47618856117",
-  "posted": false
+  "posted": true
 }

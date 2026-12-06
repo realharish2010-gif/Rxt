@@ -727,5 +727,27 @@
     "media_id": "18119915555101374",
     "forced": false,
     "at": "2026-12-05T13:46:56+00:00"
+  },
+  {
+    "day": "2026-12-06",
+    "folder": "2026-12-06_064209",
+    "topic": "How a digital payment really works: where your \u20b9200 goes when you tap Pay",
+    "template": "reel",
+    "hook": "Where does your \u20b9200 actually go?",
+    "content_type": "worked example with numbers",
+    "hook_style": "relatable everyday situation",
+    "topic_area": "money habits and mindset",
+    "angle": "educational",
+    "slot": "midday",
+    "post_time": "13:00",
+    "local_day": "2026-12-06",
+    "format": "reel",
+    "reel_genre": "how-it-works",
+    "reel_engine": "3d",
+    "reel_director": "claude",
+    "reel_format": "How it actually works: follow the rupee (a paper message travels, no coin does)",
+    "media_id": "18123064015969315",
+    "forced": false,
+    "at": "2026-12-06T07:30:37+00:00"
   }
 ]
