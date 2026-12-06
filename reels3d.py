@@ -564,8 +564,8 @@ def brief(chosen, history, remake=None):
         lines.append(
             f"THIS REEL IS A SEQUEL of our Reel that won on views ({sequel['views']} views; a typical Reel gets "
             f"~{sequel['typical']}): {sequel.get('permalink')}\nIts caption: {sequel.get('caption', '')!r}\n"
-            "Keep exactly what made it work (the same kind of comparison or daily-amount idea, one giant ₹ reveal, "
-            "the same kind of comment question) but make it new: new characters, new numbers, new setting and a "
+            "Keep what made it work"
+            " (but no live ₹ counter, two-friends comparison or guess-the-number), and make it new: new characters, new numbers, new setting and a "
             "fresh look, so it feels like part 2, not a copy. If it is one of the Reels in reel3d/reference/, "
             "study that one closely.")
     elif invent:

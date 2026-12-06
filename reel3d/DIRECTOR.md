@@ -24,9 +24,8 @@ In your output folder (the path is in your prompt):
     "cta": "the closing line", "caption": "Instagram caption (rules below)"}
    ```
 
-   **Caption**, like our winners: the first line is the hook as a question with a named choice
-   to comment ("Aarav stopped at 35. Rohan invested 2.5x more. Guess who won? 👀 Comment AARAV
-   or ROHAN 👇"), then 1-3 short lines (the disclaimer if growth is shown), then **3 to 5
+   **Caption**, like our winners: the first line is the hook as a question people want to answer
+   in the comments, then 1-3 short lines (the disclaimer if growth is shown), then **3 to 5
    hashtags**. No step-by-step lists in the caption either.
 
 Then preview and fix. Run `python reels3d.py stills <folder>/scene.js` and **look at**
@@ -46,11 +45,11 @@ ones they watch to the end, replay and share. Two Reels broke out (about 1,500+ 
 ~150): **"₹100 a day… until year 20"** (₹100 a day becomes ~₹1 crore) and **"Aarav vs Rohan, guess
 who won"** (10 vs 25 years, ₹2.3 crore). Both are in `reel3d/reference/`. What they share:
 
-- **One idea.** One comparison (two friends, two choices) or one small daily amount. No step lists.
+- **One idea.** No step lists.
 - **One giant ₹ reveal** at the end that makes people say "wait, what?" (lakhs or crores, honestly
   computed, plain saving or a labelled assumed rate). Small numbers like ₹1,500 don't travel.
-- **One question** asked early and answered late ("would you have guessed?", "who won?").
-- A comment choice with names or letters ("Comment AARAV or ROHAN").
+- **One question** asked early and answered late.
+- A comment question people actually answer.
 
 Reels that did worse were useful but dense: 3-4 step checklists, ~50 lines of text, news topics,
 small payoffs. Keep those for carousels.
@@ -67,15 +66,14 @@ small payoffs. Keep those for carousels.
   and **stays still and readable for at least 2 s** before anything replaces it, big hits come
   about **0.9 s apart** (3 in the first ~2.5 s, not 5), and only one new text element appears at a
   time. After about 2.5 s, ease to a medium pace, only a
-  little slower, never slow: a new beat (cut, reveal, counter jump, reaction) every 2 to 3 s, and
+  little slower, never slow: a new beat (cut, reveal, reaction) every 2 to 3 s, and
   every caption line stays readable on screen for at least 2 s (about 1 s plus 0.3 s per word)
   before the next replaces it. The big reveal and the end card each hold about 2.5 to 3 s. Between
-  beats keep gentle motion (camera drift, idle bob, gems, counters ticking): calmer, never still.
+  beats keep gentle motion (camera drift, idle bob, gems): calmer, never still.
 - **Length 14 to 24 seconds.** Short enough to rewatch. Make the last frame flow back into the first
   so the loop is seamless.
-- **Open a loop and pay it off late.** Ask the question early ("guess before it shows"), reveal at
-  60-80%.
-- **Comment bait** that people actually answer: "Comment your guess", "A or B?", "Tag the friend
+- **Open a loop and pay it off late.** Raise a question early, pay it off at 60-80%.
+- **Comment bait** that people actually answer: "A or B?", "Tag the friend
   who…", "What would you add?". **Save bait** for useful numbers: "Save this for payday".
 - **Relatable and fun beats preachy.** Humour, characters, Indian context (chai, Swiggy-style
   orders written as a generic "food app", UPI, rent, salary day, Diwali shopping, EMIs), ₹ amounts.
@@ -97,7 +95,7 @@ numbers. They were **little stories with a character**. Copy the *approach*, nev
   action (`look`). It blinks, bobs, squashes on landings, cheers, walks.
 - **A rival or a crowd for contrast.** A silver buddy who starts late, sleeps (`sleepy` + `zzz`)
   or spends; a town of blocky people partying ("new phones. new shoes. EMI on EMI.") while our hero
-  quietly stacks. Contrast is the story. Name them (Aarav vs Rohan) and give both a live counter.
+  quietly stacks. Contrast is the story.
 - **A world, not a void.** Pick a setting and light it: the RXT green studio with floating gems and
   a sunburst, a night town with lit windows and a moon, a dusk sky that turns to sunrise at the
   payoff. Change the sky when the story turns (`world.sky(..., {from, mix})`).
@@ -116,14 +114,11 @@ numbers. They were **little stories with a character**. Copy the *approach*, nev
   slamming in once with a sunburst behind and the characters landing; let it sit so it can be read.
   Then the second beat: a "WHO WINS?" question, a VHS rewind "◀◀ 10 YEARS AGO", a 3-2-1-GO
   countdown or a whip cut (pick one or two, not all).
-- **One thing visibly grows** in sync with a live counter: a coin tower (`world.Tower`) climbing
-  with coins dropping on top, the counter at the top ("YEAR 14 · ₹15,19,109 · you've put in
-  ₹5,47,500") and milestone pills popping ("₹10 LAKH", "₹1 CRORE"). The hero rides the tower.
 - **Captions that tell the story in the hero's voice**, one short line at a time at the bottom,
   with ONE word highlighted: "Years 1-10: kinda **boring**." → "Then it starts **moving**…" →
   "Then it gets **ridiculous**." Tension lines like "Surely he wins… right?" before a twist.
 - **Punchline + comment bait as a choice**: "Are you partying… or stacking? Comment PARTY or
-  STACK", "Comment AARAV or ROHAN". End on the hero's smug face so the loop restarts nicely.
+  STACK". End on the hero's smug face so the loop restarts nicely.
 - **Juice on every beat**: confetti bursts on milestones (`world.Confetti`), squash on landings,
   pop-in springs on every label, speech bubbles from side characters ("bro… can I borrow ₹500?"),
   tilted tags ("EMI OVERDUE"), a sound event on every visual hit.
@@ -138,7 +133,6 @@ together (study it, then make something different). `reel3d/toons.js` adds a 2D 
 - **10 years vs 20 years** (or "start at 25 vs start at 35"): two worlds side by side, time running.
 - **In this town, we…**: house rules for money ("In this town, we save before we spend").
 - **POV:** salary day, the 20th of the month, a phone lighting up with notifications.
-- **Guess the number / wait for it**: countdown, then the reveal.
 - **This or that / which one are you?** A or B, comment your pick.
 - **Red flag / green flag** money habits.
 - **Expectation vs reality**, **"the math isn't mathing"**, **"things that just make sense"**,
@@ -147,14 +141,13 @@ together (study it, then make something different). `reel3d/toons.js` adds a 2D 
 - Topical: festivals, salary week, tax season, a trend from the brief. Only light and positive
   ones, never tragedy, politics or religion.
 
-### Core mechanics (Harish's picks, 2026-12-01: build every Reel on at least two)
+### Core mechanics (Harish's picks; use them when they fit)
 
-- **A live ₹ counter** on screen that keeps moving with the story (his best Reel so far used one).
-- **An open loop**: ask the question in the first seconds ("who's richer?", "guess before it
-  shows") and pay it off only at 60-80%.
+Harish (2026-12-06): no live ₹ counters, no two-friends / same-salary comparisons and no
+guess-the-number Reels. Find other ways to tell the story.
+
+- **An open loop**: raise a question in the first seconds and pay it off only at 60-80%.
 - **A loop ending**: the last shot flows back into the first so the Reel replays seamlessly.
-- **Two friends compared**: same salary or same start, different choices, side by side.
-- **Guess the number**: freeze on "comment your guess", then reveal.
 
 ### Your idea (invent it every time)
 
@@ -277,7 +270,7 @@ critic. Write `<folder>/critique.md` with a score out of 10 and one line of evid
 2. **Personality**: does the character's face change at least every 3 s and match the story? Is
    there a rival, crowd or costume? Is there a joke or a turn?
 3. **Motion and pacing**: in film.jpg, do any two neighbouring frames (0.5 s apart) look the same?
-   Any gap over 3 s with no new thing (cut, reveal, counter jump, reaction)? Those are dead spots.
+   Any gap over 3 s with no new thing (cut, reveal, reaction)? Those are dead spots.
    But also check the other way: after the first ~2.5 s, is any caption on screen for less than 2 s,
    or do beats come faster than every 2 s? That is too fast to read; slow it down a touch.
 4. **Readability**: every text line big, short, high contrast, inside the safe zone, never over a
@@ -285,8 +278,7 @@ critic. Write `<folder>/critique.md` with a score out of 10 and one line of evid
 5. **Story and payoff**: does the number or reveal land at 60-80% with confetti or a slam? Does
    the end invite a comment (a two-option choice) and loop back to the start?
 6. **Polish vs the references**: framing, lighting, depth, nothing clipping or floating.
-7. **One idea**: could a viewer say the whole Reel in one sentence ("same salary, one started at
-   22, ₹X crore gap")? Is there no step list, at most 30 on-screen lines, and one big ₹ reveal?
+7. **One idea**: could a viewer say the whole Reel in one sentence? Is there no step list, at most 30 on-screen lines, and one big ₹ reveal?
 
 Fix the lowest scores, run `review` again, and update `critique.md`. Stop only when the hook is 9+
 and every other score is 8 or more (or after 3 rounds, keeping the best version).
