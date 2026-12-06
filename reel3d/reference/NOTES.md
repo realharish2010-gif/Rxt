@@ -1,7 +1,7 @@
 # Reference Reels (the bar to beat)
 
 These are RXT Reels Harish loved. Each has a `-hook.jpg` (first 3 seconds, every 0.2 s, time-stamped)
-and a `-film.jpg` (the whole Reel, every 0.5 s, read left to right). **Look at all six images before
+and a `-film.jpg` (the whole Reel, every 0.5 s, read left to right). **Look at all four images before
 you plan.** Copy the craft (pacing, juice, character acting, story shape), never the scenes or
 scripts. Your Reel must be a new idea.
 
@@ -16,17 +16,6 @@ scripts. Your Reel must be a new idea.
 - Payoff: "You put in ₹10.95 lakh / It became ₹1.07 crore", then the character in sunglasses:
   "Start early. Let time do the heavy lifting." Disclaimer at the bottom while growth shows.
 
-## 10-vs-25-years (26 s): "₹2.3 CRORE. Only ONE of them gets it."
-- Hook stack (0-1.5 s): bright flash, a burst of gold and silver coins flying past the camera,
-  the number slamming in, then gold and silver characters LANDING with shockwave rings on the floor.
-- Second beat (1.6-3 s): names + "10 YEARS" vs "25 YEARS" pop over each, a red VS badge, "Same
-  ₹5,000 a month." + "WHO WINS?", then a 3-2-1-GO countdown.
-- The race: twin live counters with status pills (INVESTING / STOPPED / NOT YET), the silver one
-  sleeping with "z z" until he starts, then grumpy; the gold one stops at 35 and still wins.
-- Tension captions: "…and STOPS at 35. Forever." (red), "He puts in 2.5x more money.", "Surely he
-  wins… right?" (gold), then the reveal with confetti and the winner in sunglasses.
-- End: "Time beats money. Which one are you?" + pill "Comment AARAV or ROHAN".
-
 ## in-this-town (21 s): "I'm the RICHEST guy in this town."
 - Cold open on the ending: the hero (red beanie, sunglasses) on a big coin stack, ₹35.33 L above.
 - VHS rewind "◀◀ 10 YEARS AGO" with scanlines into a night town: "In this town… everybody goes out
@@ -40,9 +29,8 @@ scripts. Your Reel must be a new idea.
 
 ## What they all share
 - A character with a face that changes every few seconds, and a costume or prop.
-- A story with a turn (boring → moving → ridiculous; stops early → still wins; partying → loans).
-- One live number that keeps changing on screen, and a visual that grows with it.
+- A story with a turn (boring → moving → ridiculous; partying → loans).
 - One short caption line at a time, with one coloured word.
 - Effects on every beat: flashes, coins flying past the lens, landings with rings, confetti,
   countdowns, scanlines, pop-in pills. Never a still frame.
-- A comment prompt that is a choice between two names or two words.
+- A comment prompt people actually answer.

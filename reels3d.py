@@ -601,7 +601,7 @@ def brief(chosen, history, remake=None):
         if len(rows) >= 3:
             rows.sort(key=lambda x: x[1], reverse=True)
             name = lambda r: r.get("hook") or (r.get("caption") or "").split("\n")[0][:90]
-            lines.append("Our recent Reels by views (learn from the top ones, avoid what the bottom ones did): "
+            lines.append("How our recent Reels did on views (context only: never reuse their ideas, characters, names or formats): "
                          + "; ".join(f"{name(r)!r}: {v} views" for r, v in rows[:5])
                          + " ... lowest: " + "; ".join(f"{name(r)!r}: {v}" for r, v in rows[-3:]))
     except Exception as e:

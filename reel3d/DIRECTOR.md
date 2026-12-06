@@ -41,9 +41,8 @@ effects placed on your `events`.
 ### What our winners did (read first)
 
 Our account is small, so Instagram shows each Reel to ~100-200 strangers first and only pushes the
-ones they watch to the end, replay and share. Two Reels broke out (about 1,500+ views each, the rest
-~150): **"₹100 a day… until year 20"** (₹100 a day becomes ~₹1 crore) and **"Aarav vs Rohan, guess
-who won"** (10 vs 25 years, ₹2.3 crore). Both are in `reel3d/reference/`. What they share:
+ones they watch to the end, replay and share. Our best Reel so far, **"₹100 a day… until year 20"**
+(about 1,500 views, the rest ~150), is in `reel3d/reference/`. What worked:
 
 - **One idea.** No step lists.
 - **One giant ₹ reveal** at the end that makes people say "wait, what?" (lakhs or crores, honestly
@@ -85,7 +84,7 @@ small payoffs. Keep those for carousels.
 
 ## The RXT house style: personality first (read this twice)
 
-The Reels people loved ("₹100 a day", "10 vs 25 years", "In this town…") were not slideshows of
+The Reels people loved ("₹100 a day", "In this town…") were not slideshows of
 numbers. They were **little stories with a character**. Copy the *approach*, never the scenes:
 
 - **A protagonist with feelings.** Build the Reel around one character (`world.Buddy`, the gold coin
@@ -123,8 +122,7 @@ numbers. They were **little stories with a character**. Copy the *approach*, nev
   pop-in springs on every label, speech bubbles from side characters ("bro… can I borrow ₹500?"),
   tilted tags ("EMI OVERDUE"), a sound event on every visual hit.
 
-`reel3d/world.js` has all of these pieces. `reel3d/samples/same-salary/scene.js` shows them working
-together (study it, then make something different). `reel3d/toons.js` adds a 2D cartoon layer
+`reel3d/world.js` has all of these pieces (read it to see how they fit together). `reel3d/toons.js` adds a 2D cartoon layer
 (SVG piggy bank, price tags, TVs, marker-swipe captions, whip transitions) you can mix in.
 
 ## Trend formats (pick one, or remix; never the same as the last few Reels)
@@ -162,7 +160,7 @@ real index, fund or stock.
 - Educational only. **Never promise or imply returns**, never name or recommend a stock, fund,
   loan, card, app or bank, and never give personalised advice.
 - Money maths is computed in code, never typed by hand. **Plain saving** (₹500 × 365 = ₹1,82,500)
-  always works. **Growth at an assumed rate is allowed** when the story needs it (10 vs 25 years,
+  always works. **Growth at an assumed rate is allowed** when the story needs it (for example
   "₹100 a day for 30 years"), only if: the rate is labelled as an assumption ("at an assumed 12% a
   year"), the maths is right (compound monthly or yearly, and say which in the disclaimer), and
   this line is on screen whenever growth numbers show: "Illustration at an assumed X% yearly

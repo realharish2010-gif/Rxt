@@ -1,4 +1,4 @@
-// RXT "toon world" kit: the look of the hand-made RXT Reels (100 a day, 10 vs 25 years, In this town).
+// RXT "toon world" kit: the look of the hand-made RXT Reels (100 a day, In this town).
 // Low-poly, flat-shaded, bright and characterful: a coin buddy with real expressions and costumes,
 // a rival silver buddy, a night town with a partying crowd, growing coin towers, confetti, floating
 // gems, sunburst rays, plus the HUD those videos use (live counters, bottom captions with a
