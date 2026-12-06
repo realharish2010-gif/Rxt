@@ -24,9 +24,8 @@ In your output folder (the path is in your prompt):
     "cta": "the closing line", "caption": "Instagram caption (rules below)"}
    ```
 
-   **Caption**, like our winners: the first line is the hook as a question with a named choice
-   to comment ("Aarav stopped at 35. Rohan invested 2.5x more. Guess who won? 👀 Comment AARAV
-   or ROHAN 👇"), then 1-3 short lines (the disclaimer if growth is shown), then **3 to 5
+   **Caption**, like our winners: the first line is the hook as a question people want to answer
+   in the comments, then 1-3 short lines (the disclaimer if growth is shown), then **3 to 5
    hashtags**. No step-by-step lists in the caption either.
 
 Then preview and fix. Run `python reels3d.py stills <folder>/scene.js` and **look at**
@@ -46,11 +45,11 @@ ones they watch to the end, replay and share. Two Reels broke out (about 1,500+ 
 ~150): **"₹100 a day… until year 20"** (₹100 a day becomes ~₹1 crore) and **"Aarav vs Rohan, guess
 who won"** (10 vs 25 years, ₹2.3 crore). Both are in `reel3d/reference/`. What they share:
 
-- **One idea.** One comparison (two friends, two choices) or one small daily amount. No step lists.
+- **One idea.** No step lists.
 - **One giant ₹ reveal** at the end that makes people say "wait, what?" (lakhs or crores, honestly
   computed, plain saving or a labelled assumed rate). Small numbers like ₹1,500 don't travel.
-- **One question** asked early and answered late ("would you have guessed?", "who won?").
-- A comment choice with names or letters ("Comment AARAV or ROHAN").
+- **One question** asked early and answered late.
+- A comment question people actually answer.
 
 Reels that did worse were useful but dense: 3-4 step checklists, ~50 lines of text, news topics,
 small payoffs. Keep those for carousels.
@@ -67,15 +66,14 @@ small payoffs. Keep those for carousels.
   and **stays still and readable for at least 2 s** before anything replaces it, big hits come
   about **0.9 s apart** (3 in the first ~2.5 s, not 5), and only one new text element appears at a
   time. After about 2.5 s, ease to a medium pace, only a
-  little slower, never slow: a new beat (cut, reveal, counter jump, reaction) every 2 to 3 s, and
+  little slower, never slow: a new beat (cut, reveal, reaction) every 2 to 3 s, and
   every caption line stays readable on screen for at least 2 s (about 1 s plus 0.3 s per word)
   before the next replaces it. The big reveal and the end card each hold about 2.5 to 3 s. Between
-  beats keep gentle motion (camera drift, idle bob, gems, counters ticking): calmer, never still.
+  beats keep gentle motion (camera drift, idle bob, gems): calmer, never still.
 - **Length 14 to 24 seconds.** Short enough to rewatch. Make the last frame flow back into the first
   so the loop is seamless.
-- **Open a loop and pay it off late.** Ask the question early ("guess before it shows"), reveal at
-  60-80%.
-- **Comment bait** that people actually answer: "Comment your guess", "A or B?", "Tag the friend
+- **Open a loop and pay it off late.** Raise a question early, pay it off at 60-80%.
+- **Comment bait** that people actually answer: "A or B?", "Tag the friend
   who…", "What would you add?". **Save bait** for useful numbers: "Save this for payday".
 - **Relatable and fun beats preachy.** Humour, characters, Indian context (chai, Swiggy-style
   orders written as a generic "food app", UPI, rent, salary day, Diwali shopping, EMIs), ₹ amounts.
@@ -97,7 +95,7 @@ numbers. They were **little stories with a character**. Copy the *approach*, nev
   action (`look`). It blinks, bobs, squashes on landings, cheers, walks.
 - **A rival or a crowd for contrast.** A silver buddy who starts late, sleeps (`sleepy` + `zzz`)
   or spends; a town of blocky people partying ("new phones. new shoes. EMI on EMI.") while our hero
-  quietly stacks. Contrast is the story. Name them (Aarav vs Rohan) and give both a live counter.
+  quietly stacks. Contrast is the story.
 - **A world, not a void.** Pick a setting and light it: the RXT green studio with floating gems and
   a sunburst, a night town with lit windows and a moon, a dusk sky that turns to sunrise at the
   payoff. Change the sky when the story turns (`world.sky(..., {from, mix})`).
@@ -116,14 +114,11 @@ numbers. They were **little stories with a character**. Copy the *approach*, nev
   slamming in once with a sunburst behind and the characters landing; let it sit so it can be read.
   Then the second beat: a "WHO WINS?" question, a VHS rewind "◀◀ 10 YEARS AGO", a 3-2-1-GO
   countdown or a whip cut (pick one or two, not all).
-- **One thing visibly grows** in sync with a live counter: a coin tower (`world.Tower`) climbing
-  with coins dropping on top, the counter at the top ("YEAR 14 · ₹15,19,109 · you've put in
-  ₹5,47,500") and milestone pills popping ("₹10 LAKH", "₹1 CRORE"). The hero rides the tower.
 - **Captions that tell the story in the hero's voice**, one short line at a time at the bottom,
   with ONE word highlighted: "Years 1-10: kinda **boring**." → "Then it starts **moving**…" →
   "Then it gets **ridiculous**." Tension lines like "Surely he wins… right?" before a twist.
 - **Punchline + comment bait as a choice**: "Are you partying… or stacking? Comment PARTY or
-  STACK", "Comment AARAV or ROHAN". End on the hero's smug face so the loop restarts nicely.
+  STACK". End on the hero's smug face so the loop restarts nicely.
 - **Juice on every beat**: confetti bursts on milestones (`world.Confetti`), squash on landings,
   pop-in springs on every label, speech bubbles from side characters ("bro… can I borrow ₹500?"),
   tilted tags ("EMI OVERDUE"), a sound event on every visual hit.
@@ -138,7 +133,6 @@ together (study it, then make something different). `reel3d/toons.js` adds a 2D 
 - **10 years vs 20 years** (or "start at 25 vs start at 35"): two worlds side by side, time running.
 - **In this town, we…**: house rules for money ("In this town, we save before we spend").
 - **POV:** salary day, the 20th of the month, a phone lighting up with notifications.
-- **Guess the number / wait for it**: countdown, then the reveal.
 - **This or that / which one are you?** A or B, comment your pick.
 - **Red flag / green flag** money habits.
 - **Expectation vs reality**, **"the math isn't mathing"**, **"things that just make sense"**,
@@ -147,119 +141,21 @@ together (study it, then make something different). `reel3d/toons.js` adds a 2D 
 - Topical: festivals, salary week, tax season, a trend from the brief. Only light and positive
   ones, never tragedy, politics or religion.
 
-### Core mechanics (Harish's picks, 2026-12-01: build every Reel on at least two)
+### Core mechanics (Harish's picks; use them when they fit)
 
-- **A live ₹ counter** on screen that keeps moving with the story (his best Reel so far used one).
-- **An open loop**: ask the question in the first seconds ("who's richer?", "guess before it
-  shows") and pay it off only at 60-80%.
+Harish (2026-12-06): no live ₹ counters, no two-friends / same-salary comparisons and no
+guess-the-number Reels. Find other ways to tell the story.
+
+- **An open loop**: raise a question in the first seconds and pay it off only at 60-80%.
 - **A loop ending**: the last shot flows back into the first so the Reel replays seamlessly.
-- **Two friends compared**: same salary or same start, different choices, side by side.
-- **Guess the number**: freeze on "comment your guess", then reveal.
 
-### Idea bank (86 ideas, numbered; the brief names the one to build)
+### Your idea (invent it every time)
 
-The brief tells you which idea to build this time (or that it is a sequel of a winning Reel). Build
-that idea; the pipeline rotates through the bank so nothing repeats too soon. These are concepts, not
-scripts: make it your own, keep the house style and the Rules.
+There is no list of ideas to pick from. Every Reel is an original concept you invent from scratch:
+your own story, characters, setting and structure, different from the recent Reels named in the
+brief. (The brief may instead say it is a sequel of a winning Reel; then follow the brief.)
 Growth is always an illustration at a clearly labelled ASSUMED rate with the disclaimer, never a
-real index, fund or stock (so "Nifty since 2020" becomes "at an assumed 12% a year").
-
-#### A list: big-number ideas (used about 3 Reels in 4)
-
-These are the shape of our two best Reels so far: one simple comparison, one giant ₹ reveal.
-
-1. Same salary, 10 years later: two live counters race; the loser's counter crashes at the end.
-2. Same salary, different city: a Bangalore friend vs an Indore friend; guess who's richer, then reveal.
-3. Same salary, part 2, the comeback: the broke friend starts saving; "can he catch up?" answered at the end.
-4. Same salary, one EMI difference: one phone EMI, and the gap grows month by month.
-5. ₹500 a day vs ₹50 a day: both counters; the twist is how close ₹50 gets after 20 years.
-6. Guess what ₹500 a day becomes: freeze on "comment your guess", then the reveal.
-7. Skip one thing a day (chai, food delivery, a cab): each skip adds to the counter; loops back to the first skip.
-8. ₹500 a day from age 18 vs 28: two friends; the 10-year delay gap shows at the end.
-9. In this town, everybody gets a bonus and spends it all, except me: my counter keeps going after theirs hit zero.
-12. In this town, everyone retires at 60, except me at 45: guess how much it takes.
-13. Two brothers, same pocket money: one buys a console, one invests; counters run for 15 years.
-14. Your coffee has a price tag of ₹8 lakh: guess, then the 20-year cost of a daily café habit.
-15. I asked 3 people how much they need to retire: each guesses, the real number beats all three.
-17. Rich at 25 vs rich at 45: compare when they started, not how much they earn.
-18. The ₹1 challenge: double ₹1 every day; guess the day it hits ₹1 crore, then the counter explodes.
-21. She earns half, but she's richer: open loop, revealed at the end.
-22. If you'd invested your food-delivery money since 2020 (at an assumed rate): guess, then a live counter reveal.
-23. The ₹100 note's journey: one note spent vs one invested; loops back to the same note.
-25. Twins, one decision at 22: one buys a car on EMI, one buys a used bike and invests the difference; counters race to 32.
-27. The ₹10 lakh wedding vs the ₹2 lakh wedding: two friends, same love, different counters 10 years later.
-32. Nobody: / me at 25 checking compound interest: a calm character watching a counter speed up.
-34. ₹1 lakh bonus, three choices: spend it, save it, split it; three counters, guess the winner after 10 years.
-36. Grandma's piggy bank vs a monthly SIP at an assumed rate: same ₹, different jars, 15 years.
-37. One coffee a day vs one SIP a day: same ₹150, side by side; guess the 20-year gap.
-40. Guess the age: a character becomes a crorepati in the illustration; guess the age they started.
-43. Price tag on time: every year you wait to start costs ₹X at an assumed rate; a counter per year of delay.
-47. A day in the life of ₹500: spent once, or growing for 10 years; loops back to the same note.
-49. My future self calls me: a phone call from age 45 with a counter that changes as I change one habit.
-53. 52-week challenge: save ₹100 more each week; guess the year-end total before the counter shows it.
-56. Start with ₹1,000 a month at 22 vs ₹5,000 at 35 (assumed rate): guess who's ahead at 50.
-63. The ₹5 per day habit nobody notices: tiny counter, huge 20-year illustration; guess first.
-65. Inflation monster: the ₹100 note shrinks every year on screen; the saver's jar keeps growing at an assumed rate.
-70. The friend who always says "YOLO": counters at 25, 30 and 35; ends with "YOLO, but with a plan".
-73. The ₹2,000 note trick: one note invested every month at an assumed rate; a 10-year stack grows like a tower.
-74. Comment your number: the minimum you'd save every month; the end card shows what each choice becomes.
-75. Guess the salary: three friends show their savings at 40; guess who earned the most, and the twist is the lowest earner is richest.
-76. ₹1 crore speedrun: three characters race to ₹1 crore saving ₹5k, ₹10k or ₹20k a month (assumed rate); guess the years for each, then reveal.
-77. Your first salary, forever: save just one month's salary every year until 50; the stack grows to a giant number.
-78. The cost of "I'll start next year": a counter drops each time the character says it; the final gap is lakhs.
-79. Same ₹50 lakh, two lives: a big wedding plus car loans vs a calm future; 20 years later, "who's smiling?"
-80. Chai math: ₹20 a day for 40 years, plain saving vs an assumed rate; "comment the total before it shows".
-81. Twins born on the same day: one starts saving at 21, one at 31, both stop at 60; guess the gap.
-82. Your food-app habit, really: one weekly order over 10 years, then the reveal.
-83. Mom's ₹500 vs my ₹5,000: mom saved ₹500 a month from 1995 at an assumed rate, I start ₹5,000 today; who's ahead by 2045?
-84. Stop scrolling, guess this number: the screen freezes on a giant blurred ₹ figure that unblurs at the end.
-85. Raise day: one friend spends the whole raise, one saves half; the 10-year gap is bigger than the raise itself.
-86. The ₹10 a day challenge: "tag the friend who can't even do this"; a tiny daily amount grows to a big 30-year number.
-
-#### B list: smaller everyday ideas (used about 1 Reel in 4, for variety)
-
-Still keep them to one idea and end on the biggest honest number the idea allows (a year's or ten
-years' total beats a month's).
-
-10. In this town, Diwali sale day: everyone's cart vs my counter; loops back to the sale banner.
-11. In this town, nobody checks their UPI history: open loop, "except me, and here's what I found".
-16. Every time you swipe, this counter goes down: a day of spending drains it; the alarm clock restarts the day.
-19. Two roommates, one rent: one splits everything, one always pays "for now"; who's broke by month 6?
-20. What your salary actually buys: ₹30,000 eaten by rent, food, EMI, subscriptions on a live counter; the twist is what's left to save.
-24. Credit card minimum due: the debt counter climbs while the "minimum" stays tiny; horror-film vibe.
-26. Salary day speedrun: the money is gone in 4 days; a stopwatch counter, then "any% savings" replay where 20% is moved first.
-28. Guess my emergency fund: three characters guess how many months they'd survive with no salary; reveal each one.
-29. Rate my money habits: a judge character scores habits 1-10 with a live score counter; the last one surprises.
-30. The 20th of the month: two friends' wallets on day 1 vs day 20; one is still smiling, guess why.
-31. Old me vs new me: the same character, before and after a budget; counters split screen.
-33. Small leaks, big ship: subscriptions as tiny leaks in a boat; the counter shows the yearly total; fix one at a time.
-35. The raise trap: a 10% raise, and spending rises 12%; the gap counter goes negative; the fix in one line.
-38. The bill-splitting friend: the one who "will pay later"; an IOU counter climbs all year.
-39. Festival season survival: Diwali to New Year spending vs a savings counter that refuses to drop.
-41. The first salary: two freshers, one rule each; the counters 5 years later.
-42. Expectation vs reality: "I'll save what's left" vs "I save first"; two counters, end of the year.
-44. Lifestyle creep in 5 salary hikes: the house, the phone and the car grow each hike while savings stay flat; then the fix.
-45. Three jars: needs, wants, savings; coins rain into the jars on salary day; guess which overflows.
-46. The 50/30/20 rule in 15 seconds: one salary splits into three moving counters.
-48. Red flag, green flag money habits: rapid flags with a habit score counter.
-50. Two neighbours, same house: one rents and invests, one buys with a stretch EMI; illustration only, no advice.
-51. Who spent more this month? Two roommates' expense counters; the twist is the cheaper-looking one.
-52. The ₹0 balance club vs the 6-month buffer club: a crowd scene, then one surprise bill.
-54. Cashback trap: "saved ₹50" by spending ₹2,000; a dual counter shows saved vs spent.
-55. The no-spend weekend: a counter of what stayed in the account; friends' FOMO bubbles.
-57. The loan for a holiday: the trip lasts 5 days and the EMI counter lasts 12 months.
-58. Money mood ring: the character's mood follows the account balance through a month.
-59. If your wallet could talk: it gives a sarcastic commentary on each purchase while the counter drops.
-60. The one-ingredient rule: cook once a week, and the food counter vs the delivery counter after a year.
-61. Level up your money: a game HUD with XP for habits; level 1 to level 10 savings.
-62. Two gamers, same allowance: one buys every skin, one levels up savings; the end-of-year leaderboard.
-64. Before you buy: the 24-hour rule; a counter of things not bought because of it.
-66. Your salary in coins: ₹40,000 as a coin pile, and watch where each coin goes.
-67. Interview: "how much should you save?" three answers, one simple rule wins.
-68. The sale that wasn't: 70% off on things you didn't need; a counter of real savings is ₹0.
-69. Monthly reset: day 1 vs day 30 of a budget; a split counter with a satisfying finish.
-71. Guess the subscription total: show five apps, guess the yearly cost, then the reveal.
-72. Two sisters, one goal (a trip in 1 year): one saves monthly, one hopes; the counters at month 12.
+real index, fund or stock.
 
 ## Rules (these always win; they protect the business)
 
@@ -374,7 +270,7 @@ critic. Write `<folder>/critique.md` with a score out of 10 and one line of evid
 2. **Personality**: does the character's face change at least every 3 s and match the story? Is
    there a rival, crowd or costume? Is there a joke or a turn?
 3. **Motion and pacing**: in film.jpg, do any two neighbouring frames (0.5 s apart) look the same?
-   Any gap over 3 s with no new thing (cut, reveal, counter jump, reaction)? Those are dead spots.
+   Any gap over 3 s with no new thing (cut, reveal, reaction)? Those are dead spots.
    But also check the other way: after the first ~2.5 s, is any caption on screen for less than 2 s,
    or do beats come faster than every 2 s? That is too fast to read; slow it down a touch.
 4. **Readability**: every text line big, short, high contrast, inside the safe zone, never over a
@@ -382,8 +278,7 @@ critic. Write `<folder>/critique.md` with a score out of 10 and one line of evid
 5. **Story and payoff**: does the number or reveal land at 60-80% with confetti or a slam? Does
    the end invite a comment (a two-option choice) and loop back to the start?
 6. **Polish vs the references**: framing, lighting, depth, nothing clipping or floating.
-7. **One idea**: could a viewer say the whole Reel in one sentence ("same salary, one started at
-   22, ₹X crore gap")? Is there no step list, at most 30 on-screen lines, and one big ₹ reveal?
+7. **One idea**: could a viewer say the whole Reel in one sentence? Is there no step list, at most 30 on-screen lines, and one big ₹ reveal?
 
 Fix the lowest scores, run `review` again, and update `critique.md`. Stop only when the hook is 9+
 and every other score is 8 or more (or after 3 rounds, keeping the best version).

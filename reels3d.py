@@ -559,18 +559,19 @@ def brief(chosen, history, remake=None):
              f"Voice: {CFG.get('voice', '')}",
              f"RULES (always win): {CFG.get('rules', '')}",
              f"Call to action to end on (in your own words): {CFG.get('cta')}"]
-    idea, sequel = chosen.get("reel_idea"), chosen.get("sequel")
+    invent, sequel = chosen.get("invent"), chosen.get("sequel")
     if sequel:
         lines.append(
             f"THIS REEL IS A SEQUEL of our Reel that won on views ({sequel['views']} views; a typical Reel gets "
             f"~{sequel['typical']}): {sequel.get('permalink')}\nIts caption: {sequel.get('caption', '')!r}\n"
-            "Keep exactly what made it work (the same kind of comparison or daily-amount idea, one giant ₹ reveal, "
-            "the same kind of comment question) but make it new: new characters, new numbers, new setting and a "
+            "Keep what made it work"
+            " (but no live ₹ counter, two-friends comparison or guess-the-number), and make it new: new characters, new numbers, new setting and a "
             "fresh look, so it feels like part 2, not a copy. If it is one of the Reels in reel3d/reference/, "
             "study that one closely.")
-    elif idea:
-        lines.append(f"BUILD THIS IDEA from the idea bank (#{idea[0]}): {idea[1]}\nMake it your own, but keep it to "
-                     "this one idea, ending on one big ₹ reveal.")
+    elif invent:
+        lines.append("INVENT THIS REEL'S IDEA YOURSELF: an original concept of your own, from scratch. There is no "
+                     "idea list to pick from and nothing to copy. Make it clearly different in story, structure and "
+                     "look from the recent Reels below.")
     else:
         lines.append(f"Content type: {chosen.get('content_type') or chosen.get('angle')}; topic area: "
                      f"{chosen.get('topic_area')}; hook style: {chosen.get('hook_style')}")
@@ -606,7 +607,7 @@ def brief(chosen, history, remake=None):
     except Exception as e:
         print("Reel view stats unavailable:", e)
     lines.append("Topics already covered recently (pick a fresh one): " + "; ".join(h.get("topic", "") for h in history[-30:]))
-    if not (idea or sequel):  # carousel learnings (content types, hooks) only steer non-bank Reels
+    if not (invent or sequel):  # carousel learnings (content types, hooks) only steer plan-based Reels
         try:
             lines.append(learning.prompt_block(chosen))
         except Exception:
