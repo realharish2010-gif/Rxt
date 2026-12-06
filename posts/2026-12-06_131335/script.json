@@ -1,0 +1,171 @@
+{
+  "topic": "Lifestyle creep: what happens to a raise when spending rises with it",
+  "scenes": [
+    {
+      "type": "hook",
+      "say": "He got a ₹10,000 raise.",
+      "text": "He got a ₹10,000 raise."
+    },
+    {
+      "type": "statement",
+      "say": "₹10,000",
+      "text": "₹10,000"
+    },
+    {
+      "type": "statement",
+      "say": "Plan: save it ALL.",
+      "text": "Plan: save it ALL."
+    },
+    {
+      "type": "statement",
+      "say": "Month 1: nicer flat.",
+      "text": "Month 1: nicer flat."
+    },
+    {
+      "type": "statement",
+      "say": "It has a BALCONY, bro!",
+      "text": "It has a BALCONY, bro!"
+    },
+    {
+      "type": "statement",
+      "say": "-₹4,000",
+      "text": "-₹4,000"
+    },
+    {
+      "type": "statement",
+      "say": "Month 2: food app.",
+      "text": "Month 2: food app."
+    },
+    {
+      "type": "statement",
+      "say": "FOOD APP",
+      "text": "FOOD APP"
+    },
+    {
+      "type": "statement",
+      "say": "Just ₹100 a day, bro.",
+      "text": "Just ₹100 a day, bro."
+    },
+    {
+      "type": "statement",
+      "say": "-₹3,000",
+      "text": "-₹3,000"
+    },
+    {
+      "type": "statement",
+      "say": "Month 3: phone EMI.",
+      "text": "Month 3: phone EMI."
+    },
+    {
+      "type": "statement",
+      "say": "EMI",
+      "text": "EMI"
+    },
+    {
+      "type": "statement",
+      "say": "It's only ₹3,000 a month.",
+      "text": "It's only ₹3,000 a month."
+    },
+    {
+      "type": "statement",
+      "say": "Surely something's left?",
+      "text": "Surely something's left?"
+    },
+    {
+      "type": "statement",
+      "say": "₹0",
+      "text": "₹0"
+    },
+    {
+      "type": "statement",
+      "say": "left from the raise",
+      "text": "left from the raise"
+    },
+    {
+      "type": "statement",
+      "say": "◀◀ WHAT IF…",
+      "text": "◀◀ WHAT IF…"
+    },
+    {
+      "type": "statement",
+      "say": "SAVE",
+      "text": "SAVE"
+    },
+    {
+      "type": "statement",
+      "say": "Day 1: ₹5,000 saved first.",
+      "text": "Day 1: ₹5,000 saved first."
+    },
+    {
+      "type": "statement",
+      "say": "₹60,000",
+      "text": "₹60,000"
+    },
+    {
+      "type": "statement",
+      "say": "saved in one year",
+      "text": "saved in one year"
+    },
+    {
+      "type": "statement",
+      "say": "Plain saving: ₹5,000 × 12 months. No returns added.",
+      "text": "Plain saving: ₹5,000 × 12 months. No returns added."
+    },
+    {
+      "type": "statement",
+      "say": "SAVE first or SPEND?",
+      "text": "SAVE first or SPEND?"
+    },
+    {
+      "type": "statement",
+      "say": "Comment SAVE or SPEND",
+      "text": "Comment SAVE or SPEND"
+    },
+    {
+      "type": "statement",
+      "say": "Follow RXT for better financial health",
+      "text": "Follow RXT for better financial health"
+    },
+    {
+      "type": "cta",
+      "say": "Follow RXT for better financial health",
+      "text": "Follow RXT for better financial health"
+    }
+  ],
+  "caption": "He got a ₹10,000 raise… and was left with ₹0. 😬 Would YOU save first or spend first? Comment SAVE or SPEND 👇\nA simple example: ₹5,000 saved each month for 12 months is ₹60,000 (plain saving, no returns added).\nEducational only, not personal advice. Follow RXT for better financial health.\n#RXT #MoneyHabits #SalaryDay #FinancialHealth",
+  "format": "Mini drama with a twist (raise day, ₹0 twist, rewind: save first)",
+  "meta": {
+    "topic": "Lifestyle creep: what happens to a raise when spending rises with it",
+    "format": "Mini drama with a twist (raise day, ₹0 twist, rewind: save first)",
+    "idea": "Buddy gets a ₹10,000 monthly raise and plans to save it all, but a silver friend talks him into a nicer flat, a daily food app and a phone EMI until ₹0 is left; rewind: if ₹5,000 had been saved first, that is ₹60,000 in a year.",
+    "hook": "He got a ₹10,000 raise.",
+    "on_screen": [
+      "₹10,000",
+      "Plan: save it ALL.",
+      "Month 1: nicer flat.",
+      "It has a BALCONY, bro!",
+      "-₹4,000",
+      "Month 2: food app.",
+      "FOOD APP",
+      "Just ₹100 a day, bro.",
+      "-₹3,000",
+      "Month 3: phone EMI.",
+      "EMI",
+      "It's only ₹3,000 a month.",
+      "Surely something's left?",
+      "₹0",
+      "left from the raise",
+      "◀◀ WHAT IF…",
+      "SAVE",
+      "Day 1: ₹5,000 saved first.",
+      "₹60,000",
+      "saved in one year",
+      "Plain saving: ₹5,000 × 12 months. No returns added.",
+      "SAVE first or SPEND?",
+      "Comment SAVE or SPEND",
+      "Follow RXT for better financial health"
+    ],
+    "cta": "Follow RXT for better financial health",
+    "caption": "He got a ₹10,000 raise… and was left with ₹0. 😬 Would YOU save first or spend first? Comment SAVE or SPEND 👇\nA simple example: ₹5,000 saved each month for 12 months is ₹60,000 (plain saving, no returns added).\nEducational only, not personal advice. Follow RXT for better financial health.\n#RXT #MoneyHabits #SalaryDay #FinancialHealth"
+  }
+}

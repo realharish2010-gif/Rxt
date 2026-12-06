@@ -957,5 +957,38 @@
     },
     "measured_at": "2026-12-06T06:38:57+00:00",
     "age_days": 3.7
+  },
+  "18171874225468938": {
+    "media_id": "18171874225468938",
+    "posted_at": "2026-12-03T07:18:51+00:00",
+    "permalink": "https://www.instagram.com/reel/Dgek1eUBf_M/",
+    "caption": "Me at 25, sipping chai while ₹3,000 a month quietly grows to ₹1.95 crore by 60 🍵 Would you start NOW or LATER? Comment NOW or LATER 👇\nI only put in ₹12.6 lakh. Time did the heavy lifting.\nIllustration at an assumed 12% yearly return, compounded monthly. Real returns vary and aren't guaranteed.\n#CompoundInterest #StartEarly #PersonalFinanceIndia #FinancialHealth #RXT\n\nEducational content only. This is not personalised financial advice.",
+    "topic": "Starting early and letting compounding work: ₹3,000 a month from 25 to 60",
+    "template": "reel",
+    "hook": "Nobody: Me at 25:",
+    "folder": "2026-12-03_063935",
+    "content_type": "worked example with numbers",
+    "hook_style": "direct question",
+    "topic_area": "budgeting",
+    "angle": "educational",
+    "slot": "midday",
+    "post_time": "12:30",
+    "local_day": "2026-12-03",
+    "format": "reel",
+    "reel_idea": 32,
+    "reel_engine": "3d",
+    "reel_director": "claude",
+    "reel_format": "Nobody: / me at 25 meme + live counter + guess the number (open loop paid off at 69%, loop ending)",
+    "metrics": {
+      "reach": 829,
+      "saved": 1,
+      "shares": 0,
+      "likes": 10,
+      "comments": 0,
+      "views": 1052,
+      "ig_reels_avg_watch_time": 11071
+    },
+    "measured_at": "2026-12-06T13:08:53+00:00",
+    "age_days": 3.2
   }
 }

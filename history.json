@@ -633,5 +633,23 @@
     "reel_format": "How it actually works: follow the rupee (a paper message travels, no coin does)",
     "slot": "midday",
     "post_time": "13:00"
+  },
+  {
+    "day": "2026-12-06",
+    "topic": "Lifestyle creep: what happens to a raise when spending rises with it",
+    "template": "reel",
+    "content_type": "worked example with numbers",
+    "hook_style": "direct question",
+    "topic_area": "budgeting",
+    "angle": "educational",
+    "format": "reel",
+    "hook": "He got a \u20b910,000 raise.",
+    "local_day": "2026-12-06",
+    "reel_genre": "mini-drama",
+    "reel_engine": "3d",
+    "reel_director": "claude",
+    "reel_format": "Mini drama with a twist (raise day, \u20b90 twist, rewind: save first)",
+    "slot": "evening",
+    "post_time": "20:00"
   }
 ]
