@@ -23,6 +23,7 @@ import time
 
 import requests
 
+import genres
 import learning
 import promo
 import slots
@@ -450,16 +451,27 @@ def make_reel(history, chosen, why, slot, post_time, local):
         # clearly won on views (2026-12-02); otherwise Claude invents an original concept from
         # scratch, with no idea list to copy (2026-12-06). News, checklists and promos stay
         # carousels, even when a Reel slot's content type was set by hand on the Slots page.
+        # Harish's own Reel genres (2026-12-06): a genre is a prompt Claude follows to invent a
+        # brand-new Reel; one picked by hand (New post or Slots page) always wins over a sequel
         try:
-            sequel = reels.pick_sequel(history)
+            genre, genre_why = genres.pick(slot, local, history)
+        except Exception as e:  # a broken genre file must not cost the slot its Reel
+            print(f"::warning::Could not pick a Reel genre ({e})")
+            genre, genre_why = None, "genre pick failed"
+        by_hand = genre is not None and not genre_why.startswith("taking turns")
+        try:
+            sequel = None if by_hand else reels.pick_sequel(history)
         except Exception as e:  # bad view data must not cost the slot its Reel
             print(f"::warning::Could not check for a sequel ({e})")
             sequel = None
         chosen.update(trend=None, promo_angle=None, angle="educational", content_type="worked example with numbers",
-                      invent=True, sequel=None)
+                      invent=True, sequel=None, genre=None)
         if sequel:
             chosen["sequel"] = sequel
             why["idea"] = f"sequel of a winning Reel ({sequel['views']} views, typical {sequel['typical']}): {sequel.get('hook') or sequel.get('caption', '')[:80]}"
+        elif genre:
+            chosen["genre"] = genre
+            why["idea"] = f"Claude invents a new Reel in the genre {genre['name']!r} ({genre_why})"
         else:
             why["idea"] = "Claude invents an original concept"
         print("Reel idea:", why["idea"])
@@ -521,6 +533,8 @@ def make_reel(history, chosen, why, slot, post_time, local):
         tags["remake_of"] = remake["media_id"]
     if chosen.get("sequel"):
         tags["sequel_of"] = chosen["sequel"]["media_id"]
+    if chosen.get("genre"):
+        tags["reel_genre"] = chosen["genre"]["id"]
     if info.get("engine") == "reel3d":  # a 3D Reel: who directed it and which trend format it rode
         # reel_engine, not reel_style: reel_style marks ready-made queue posts, which learning skips
         tags.update(reel_engine="3d", reel_director=info.get("director"), reel_format=(quality or {}).get("format"))

@@ -26,7 +26,9 @@ on to every day after it until it is changed again: the file keeps each change u
 starts, so past days keep the plan they had (the weekly recap and alerts stay right):
     {"from": {"2026-12-01": {"morning": {"format": "reel", "type": "auto"},
                              "evening": {"format": "carousel", "type": "promotional"}}}}
-A plan lists only the slots that run; a slot left out is off ({} = no posts). "auto" lets the
+A slot may also name a Reel "genre" (genres.py; Harish, 2026-12-06): the genre a Reel made in that
+slot follows ("auto" or missing = take turns). A plan lists only the slots that run; a slot left
+out is off ({} = no posts). "auto" lets the
 bot decide as before. With no file, or before the first change, every slot runs and the bot
 decides everything.
 """
@@ -128,6 +130,9 @@ def _clean(day_value):
         fmt = v.get("format") if v.get("format") in FORMATS else "auto"
         typ = learning.OLD_ANGLES.get(v.get("type"), v.get("type"))
         out[name] = {"format": fmt, "type": typ if typ in TYPES else "auto"}
+        genre = str(v.get("genre") or "auto").strip().lower()  # Reel genre (genres.py): "auto" or a genre id
+        if genre != "auto":
+            out[name]["genre"] = genre
     return out
 
 

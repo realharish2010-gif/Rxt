@@ -249,3 +249,34 @@ export async function commit(env, build) {
   }
   throw new GitHubError(409, "GitHub: the repository kept changing while saving; please try again");
 }
+
+// Reel genres (Harish, 2026-12-06): reel_genres/<id>.md, "# Name" then the prompt Claude follows to
+// invent a brand-new Reel. See genres.py in the bot. Returns [{id, name, prompt}] sorted by name.
+export const GENRE_DIR = "reel_genres";
+export const GENRE_ID = /^[a-z0-9][a-z0-9-]{0,47}$/;
+export function parseGenre(text, id) {
+  const lines = String(text || "").trim().split(/\r?\n/);
+  let name = id.replace(/-/g, " ").replace(/^./, (c) => c.toUpperCase());
+  if (lines[0] && lines[0].startsWith("# ")) name = lines.shift().slice(2).trim() || name;
+  return { id, name, prompt: lines.join("\n").trim() };
+}
+export function genreFile(name, prompt) {
+  return `# ${name}\n${prompt.trim()}\n`;
+}
+export async function genresAt(env, sha) {
+  const ref = sha || branch(env);
+  let list;
+  try {
+    list = await gh(env, `/repos/${repo(env)}/contents/${GENRE_DIR}?ref=${encodeURIComponent(ref)}`, {});
+  } catch (e) {
+    if (e.status === 404) return [];
+    throw e;
+  }
+  const files = (Array.isArray(list) ? list : []).filter((f) => f.type === "file" && f.name.endsWith(".md") && GENRE_ID.test(f.name.slice(0, -3)));
+  const out = await Promise.all(files.map(async (f) => {
+    const id = f.name.slice(0, -3);
+    const text = await gh(env, `/repos/${repo(env)}/contents/${GENRE_DIR}/${encodeURIComponent(f.name)}?ref=${encodeURIComponent(ref)}`, { raw: true });
+    return { ...parseGenre(text, id), sha: f.sha };
+  }));
+  return out.filter((g) => g.prompt).sort((a, b) => a.name.toLowerCase().localeCompare(b.name.toLowerCase()));
+}

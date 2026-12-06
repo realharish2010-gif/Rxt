@@ -28,6 +28,10 @@ on:
         type: choice
         options: [auto, reel, carousel]
         default: auto
+      genre:
+        description: "Reel genre id from reel_genres/ (auto = the slot plan's genre, or take turns)"
+        type: string
+        default: auto
       test:
         description: "Test run: make the post but don't post it or save it (download a Reel from this run's page)"
         type: boolean
@@ -136,6 +140,7 @@ jobs:
           SLOT: ${{ steps.due.outputs.slot }}
           POST_TIME: ${{ steps.due.outputs.time }}
           FORMAT: ${{ inputs.format }}
+          GENRE: ${{ inputs.genre }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           # Claude subscription login for Claude Code (made with `claude setup-token`); without it the
           # Reel slot posts a carousel instead (Gemini never makes Reels)

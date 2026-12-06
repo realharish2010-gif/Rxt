@@ -357,7 +357,7 @@
       y0 = null;
     });
   })();
-  const morePages = ["slots", "analytics", "runs", "alerts", "reports", "audit"];
+  const morePages = ["slots", "genres", "analytics", "runs", "alerts", "reports", "audit"];
 
   let lastRoute = "";
   function route() {
@@ -444,6 +444,7 @@
       if (x === undefined || x === null || x === false || (x && x.on === false)) continue;
       const o = x && typeof x === "object" ? x : {};
       out[name] = { format: FORMAT_LABEL[o.format] ? o.format : "auto", type: TYPE_LABEL[o.type] ? o.type : "auto" };
+      if (o.genre && o.genre !== "auto") out[name].genre = String(o.genre);
     }
     return out;
   }
@@ -456,18 +457,27 @@
     }
     return { slots: Object.fromEntries(slotOrder(schedule).map((n) => [n, { format: "auto", type: "auto" }])), since: null };
   }
-  // What a slot will post, in words: "Reel · Promotional", "Bot decides" ...
+  // Harish's Reel genres (reel_genres/ in the repo, Genres page): id -> name, filled in by the pages
+  // that load them. A Reel slot can name one; "auto" (or none) takes turns through all of them.
+  const GENRES = {};
+  const noteGenres = (list) => { (list || []).forEach((g) => { GENRES[g.id] = g.name; }); };
+  // (pages that haven't loaded the list show the id tidied up: "hidden-cost" -> "Hidden cost")
+  const genreName = (id) => (id && id !== "auto" ? (GENRES[id] || cap(String(id).replace(/-/g, " "))) : "");
+  // What a slot will post, in words: "Reel · Mini drama", "Bot decides" ...
   function planText(v, reels, name) {
     if (!v) return "Off";
     const fmt = v.format === "auto" ? ((reels?.slots || []).includes(name) && reels?.enabled !== false ? "Bot decides (usually a Reel)" : "Bot decides (usually a carousel)") : FORMAT_LABEL[v.format];
-    return v.type === "auto" || v.format === "reel" ? fmt : `${fmt} · ${TYPE_LABEL[v.type]}`;  // Reels: Claude invents the idea
+    const bits = [fmt];
+    if (v.type !== "auto" && v.format !== "reel") bits.push(TYPE_LABEL[v.type]);  // Reels: Claude invents the idea
+    if (v.genre && v.format !== "carousel") bits.push(`${v.format === "auto" ? "Reel genre " : ""}${genreName(v.genre)}`);
+    return bits.join(" · ");
   }
 
   const activeRun = (runs, wf) => (runs || []).find((r) => (!wf || r.workflow === wf) && r.status !== "completed");
 
   // Mirrors slots.due() and main.publish() in the bot, so people see what a run will do
   // before they press the button. The bot makes the final call.
-  function predict(overview, { slot, format, force }) {
+  function predict(overview, { slot, format, force, genre }) {
     const s = overview.schedule || {};
     const maxDay = s.max_per_day || 3;
     const gapMin = s.min_gap_minutes || 150;
@@ -523,7 +533,7 @@
         if (format === "reel" && picked.format !== "reel" && reelsToday >= (reelCfg.per_day || 1)) out.warnings.push(`A Reel already went out today (the plan is ${reelCfg.per_day || 1} a day).`);
       } else out.notes.push("Carousels usually take about 5 minutes to make and publish.");
       const makesReel = format === "reel" || (format === "auto" && autoReel);
-      if (!usesOurs && makesReel) out.notes.push("Claude invents each Reel's idea itself (or makes a sequel of a winning Reel), whatever the slot's content type. If Claude can't make one, the carousel follows the slot plan.");
+      if (!usesOurs && makesReel) out.notes.push(Object.keys(GENRES).length ? `Claude invents a brand-new Reel following ${genre && genre !== "auto" ? `the genre ${genreName(genre)}` : picked.genre ? `the slot plan's genre, ${genreName(picked.genre)}` : "one of your genres (they take turns), or makes a sequel of a winning Reel about once a week"}. If Claude can't make one, the carousel follows the slot plan.` : "Claude invents each Reel's idea itself (or makes a sequel of a winning Reel), whatever the slot's content type. If Claude can't make one, the carousel follows the slot plan.");
       else if (!usesOurs) out.notes.push(picked.type !== "auto" ? `The slot plan makes this a${picked.type === "educational" ? "n" : ""} ${TYPE_LABEL[picked.type].toLowerCase()} post (educational if no safe trend is around); the bot picks the topic.` : "The bot picks the topic and the content type (educational, news, general trends or promotional) from what has been working, and keeps promotional posts to one a day.");
       if (force) out.warnings.push(`"Post anyway" skips the bot's own daily limits (${maxDay} a day, ${gapMin} min apart, one post per slot). Instagram's own cap of about 100 API posts a day still applies.`);
       if (!overview.autoPublish) out.publishes = false;
@@ -750,7 +760,9 @@
   // ---------------------------------------------------------------- New post
 
   pages.new = async function () {
-    const o = await cached("/api/overview", 15);
+    const [o, gd] = await Promise.all([cached("/api/overview", 15), cached("/api/slots", 15).catch(() => ({ genres: [] }))]);
+    const genres = gd.genres || [];
+    noteGenres(genres);
     setOffset(o.schedule.utc_offset);
     if (!canPost()) {
       page.innerHTML = `<h1>Make a <em>new post</em></h1><div class="callout">Your role is <b>viewer</b>, so you can see everything but not make posts. Ask an admin to make you an editor.</div>`;
@@ -770,6 +782,9 @@
             <label class="choice"><input type="radio" name="format" value="carousel"><span>Carousel<small>7 slides</small></span></label>
             <label class="choice"><input type="radio" name="format" value="reel"><span>Reel<small>20–35 s video</small></span></label>
           </div></fieldset>
+          ${genres.length ? `<fieldset id="genre-box"><legend>Reel genre</legend>
+            <select name="genre" class="genre-select"><option value="auto">Follow the slot plan (or take turns)</option>${genres.map((g) => `<option value="${esc(g.id)}">${esc(g.name)}</option>`).join("")}</select>
+            <p class="small muted" style="margin:6px 0 0">Used if this post is a Reel. Claude follows the genre's prompt and invents a brand-new Reel. <a href="#/genres">Edit genres</a></p></fieldset>` : ""}
           <fieldset><legend>Limits</legend>
             <label class="check"><input type="checkbox" name="force"><span><b>Post anyway</b><br><span class="muted small">Skip the bot's daily limits: ${o.schedule.max_per_day || 3} posts a day, ${o.schedule.min_gap_minutes || 150} min apart, one per slot.</span></span></label>
           </fieldset>
@@ -785,8 +800,9 @@
     $("#today-mini").innerHTML = t.posts.length ? `<table><tbody>${t.posts.map((p) => `<tr><td>${p.at ? localHM(p.at) : ""}</td><td>${esc(cap(whereSlot(p, o.schedule)))}</td><td>${esc(p.topic)}</td><td>${esc(cap(p.format || "carousel"))}</td></tr>`).join("")}</tbody></table>` : '<p class="muted">Nothing posted yet today.</p>';
 
     const form = $("#new-form");
-    const read = () => ({ slot: form.slot.value, format: form.format.value, force: form.force.checked });
+    const read = () => ({ slot: form.slot.value, format: form.format.value, force: form.force.checked, genre: form.genre ? form.genre.value : "auto" });
     const update = () => {
+      if ($("#genre-box")) $("#genre-box").hidden = form.format.value === "carousel";
       const p = predict(o, read());
       $("#prediction").innerHTML = `<h2>What will happen</h2>
         <div class="callout ${p.runs ? (p.publishes ? "good" : "info") : "warn"}"><strong>${p.runs ? (p.publishes ? "A new post will be made and published" : "A new post will be made, not published yet") : "Nothing will be posted"}</strong>${esc(p.why)}</div>
@@ -805,7 +821,7 @@
       if (!p.runs) return;
       const ok = await confirmBox({
         title: p.publishes ? "Make and publish a post now?" : "Make a post now?",
-        body: `<p>${esc(p.why)}</p><dl class="kv"><dt>Slot</dt><dd>${esc(cap(input.slot === "next" ? p.slot + " (next open)" : input.slot))}</dd><dt>Format</dt><dd>${esc(input.format === "auto" ? "Bot decides" : cap(input.format))}</dd><dt>Post anyway</dt><dd>${input.force ? "Yes" : "No"}</dd></dl>
+        body: `<p>${esc(p.why)}</p><dl class="kv"><dt>Slot</dt><dd>${esc(cap(input.slot === "next" ? p.slot + " (next open)" : input.slot))}</dd><dt>Format</dt><dd>${esc(input.format === "auto" ? "Bot decides" : cap(input.format))}</dd>${input.format !== "carousel" && input.genre !== "auto" ? `<dt>Reel genre</dt><dd>${esc(genreName(input.genre))}</dd>` : ""}<dt>Post anyway</dt><dd>${input.force ? "Yes" : "No"}</dd></dl>
           ${p.warnings.length ? `<div class="callout warn"><ul>${p.warnings.map((w) => `<li>${esc(w)}</li>`).join("")}</ul></div>` : ""}
           ${p.publishes ? '<p class="small muted">It goes to Instagram automatically when it is ready.</p>' : ""}`,
         ok: p.publishes ? "Make and publish" : "Make the post",
@@ -1336,6 +1352,105 @@
     });
   }
 
+  // ---------------------------------------------------------------- Reel genres
+
+  // Harish's own kinds of Reel (2026-12-06). Each genre is a name and a prompt, a creative brief
+  // Claude follows to invent a brand-new Reel: not a list of ideas, and nothing about the look.
+  // Stored as reel_genres/<id>.md in the repo; the bot's genres.py reads them.
+  pages.genres = async function () {
+    const d = await api("/api/genres");
+    setOffset(d.schedule.utc_offset);
+    const genres = d.genres || [];
+    noteGenres(genres);
+    const edit = canPost();
+    const day0 = localDay();
+    const plan = planFor(d.slotPlan, day0, d.schedule).slots;
+    const usedIn = (id) => Object.entries(plan).filter(([, v]) => v.genre === id && v.format !== "carousel").map(([n]) => cap(n));
+    const editing = new URLSearchParams(location.hash.split("?")[1] || "").get("edit") || "";
+    const cur = genres.find((g) => g.id === editing) || null;
+    page.innerHTML = `
+      <div class="page-head"><div><h1>Reel <em>genres</em></h1><p class="muted">Your own kinds of Reel. Each genre is a prompt: Claude follows it and invents a brand-new Reel every time. Genres set the story and content, not the look.</p></div></div>
+      <div class="grid grid-2 genres-grid">
+        <div class="stack">
+          <div class="card"><div class="card-head"><h2>Your genres</h2><span class="muted small">${genres.length} genre${genres.length === 1 ? "" : "s"}</span></div>
+            ${genres.length ? genres.map((g) => {
+              const used = usedIn(g.id);
+              return `<article class="genre-item ${g.id === editing ? "is-editing" : ""}">
+                <div class="row" style="justify-content:space-between;align-items:flex-start;gap:10px">
+                  <div><b>${esc(g.name)}</b>${used.length ? ` <span class="genre-used">${esc(used.join(", "))} slot${used.length > 1 ? "s" : ""}</span>` : ""}</div>
+                  ${edit ? `<div class="row" style="gap:6px"><a class="btn btn-ghost btn-sm" href="#/genres?edit=${esc(g.id)}">Edit</a><button class="btn btn-ghost btn-sm" data-del="${esc(g.id)}">Delete</button></div>` : ""}
+                </div>
+                <p class="genre-prompt small">${esc(g.prompt)}</p>
+              </article>`;
+            }).join("") : '<p class="empty">No genres yet, so Claude invents each Reel freely. Add your first genre.</p>'}
+          </div>
+        </div>
+        <div class="stack">
+          ${edit ? `<form class="card" id="genre-form">
+            <div class="card-head"><h2>${cur ? `Edit “${esc(cur.name)}”` : "Add a genre"}</h2>${cur ? '<a class="small" href="#/genres">Add a new one instead</a>' : ""}</div>
+            <label class="field genre-field-row"><span class="small muted">Name</span><input type="text" name="name" maxlength="60" required placeholder="e.g. Mini drama with a twist" value="${esc(cur ? cur.name : "")}"></label>
+            <label class="field genre-field-row"><span class="small muted">Prompt: what kind of Reel this is</span><textarea name="prompt" rows="11" maxlength="4000" required placeholder="Describe the kind of story, its structure, the angle and how it should end. Claude invents a new idea inside it every time.">${esc(cur ? cur.prompt : "")}</textarea>
+              <small class="muted" id="genre-count"></small></label>
+            <div class="row" style="gap:8px"><button class="btn" type="submit" id="genre-save">${cur ? "Save changes" : "Add genre"}</button>${cur ? '<a class="btn btn-ghost" href="#/genres">Cancel</a>' : ""}</div>
+          </form>` : '<div class="card"><div class="callout">Your role is <b>viewer</b>, so you can see the genres but not change them.</div></div>'}
+          <div class="card"><h2>How genres work</h2>
+            <ul class="small muted genre-help">
+              <li>Pick a genre for each Reel slot on <a href="#/slots">Slots</a>, or for one Reel on <a href="#/new">New post</a>.</li>
+              <li><b>Bot decides</b> takes turns: the genre used least recently goes next. About once a week a Reel that clearly won on views gets a sequel instead (only when the genre is left to the bot).</li>
+              <li>Write the prompt as a creative brief, not a list of topics: the kind of story, how it's built, the angle, how it ends. Claude invents a brand-new idea inside it every time and avoids repeating earlier Reels in the same genre.</li>
+              <li>Leave the look out: visuals follow the Reel house style. The money-claims rules and the 30-line limit always still apply, even if a genre says otherwise.</li>
+              <li>News, checklists and promotional posts stay carousels.</li>
+            </ul>
+          </div>
+        </div>
+      </div>`;
+
+    page.querySelectorAll("[data-del]").forEach((b) => {
+      b.onclick = async () => {
+        const g = genres.find((x) => x.id === b.dataset.del);
+        const used = usedIn(g.id);
+        if (!(await confirmBox({ title: `Delete “${g.name}”?`, body: `<p>Claude stops using this genre.${used.length ? ` The ${esc(used.join(" and "))} slot${used.length > 1 ? "s" : ""} use${used.length > 1 ? "" : "s"} it now and will take turns through the other genres instead.` : ""}</p><p class="small muted">It stays in the repo's history if you ever want it back.</p>`, ok: "Delete genre", danger: true }))) return;
+        b.disabled = true;
+        try {
+          await api("/api/genres/delete", { method: "POST", body: { id: g.id } });
+          ["/api/slots", "/api/overview"].forEach((k) => delete state.cache[k]);
+          toast("Genre deleted");
+          if (editing === g.id) location.hash = "#/genres"; else route();
+        } catch (err) {
+          toast(err.message, 6000);
+          b.disabled = false;
+        }
+      };
+    });
+
+    page.querySelectorAll(".genre-prompt").forEach((el) => { el.onclick = () => el.classList.toggle("open"); });
+    const form = $("#genre-form");
+    if (!form) return;
+    const count = () => { $("#genre-count").textContent = `${form.prompt.value.trim().length} / 4,000 characters`; };
+    form.prompt.addEventListener("input", count);
+    count();
+    if (cur) { form.scrollIntoView({ block: "start", behavior: "smooth" }); form.name.focus({ preventScroll: true }); }
+    form.onsubmit = async (e) => {
+      e.preventDefault();
+      const name = form.name.value.trim(), prompt = form.prompt.value.trim();
+      if (name.length < 2) return toast("Give the genre a name");
+      if (prompt.length < 20) return toast("Write a prompt of at least a sentence or two");
+      const btn = $("#genre-save");
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spinner"></span> Saving…';
+      try {
+        await api("/api/genres", { method: "POST", body: { id: cur ? cur.id : undefined, name, prompt } });
+        ["/api/slots", "/api/overview"].forEach((k) => delete state.cache[k]);
+        toast(cur ? "Genre saved" : "Genre added");
+        if (cur) location.hash = "#/genres"; else route();
+      } catch (err) {
+        toast(err.message, 6000);
+        btn.disabled = false;
+        btn.textContent = cur ? "Save changes" : "Add genre";
+      }
+    };
+  };
+
   // ---------------------------------------------------------------- Slots (the slot plan)
 
   // How many slots run a day and what each one posts (format and content type). Saved to
@@ -1344,6 +1459,7 @@
   pages.slots = async function () {
     const d = await cached("/api/slots", 15);
     setOffset(d.schedule.utc_offset);
+    noteGenres(d.genres);
     const s = d.schedule;
     const day0 = localDay();
     const names = slotOrder(s);
@@ -1353,6 +1469,9 @@
     const edit = canPost();
     const dis = edit ? "" : "disabled";
     const typeOpts = (v) => Object.entries(TYPE_LABEL).map(([k, l]) => `<option value="${esc(k)}" ${v === k ? "selected" : ""}>${esc(l)}</option>`).join("");
+    const genres = d.genres || [];
+    const genreOpts = (v) => `<option value="auto">Bot decides (takes turns)</option>` + genres.map((g) => `<option value="${esc(g.id)}" ${v === g.id ? "selected" : ""}>${esc(g.name)}</option>`).join("")
+      + (v && v !== "auto" && !genres.some((g) => g.id === v) ? `<option value="auto" selected>Deleted genre (takes turns now)</option>` : "");
     const slotBox = (name) => {
       const v = current.slots[name];
       const w = s.slots[name].window;
@@ -1363,8 +1482,9 @@
         </div>
         <div class="slot-edit-body">
           <div class="choices">${["auto", "reel", "carousel"].map((f) => `<label class="choice"><input type="radio" name="fmt-${esc(name)}" value="${f}" ${(v ? v.format : "auto") === f ? "checked" : ""} ${dis}><span>${esc(FORMAT_LABEL[f])}<small>${f === "auto" ? ((d.reels.slots || []).includes(name) ? "usually a Reel" : "usually a carousel") : f === "reel" ? "made by Claude" : "7 slides"}</small></span></label>`).join("")}</div>
-          <label class="field"><span class="small muted">Content type</span><select name="type-${esc(name)}" ${dis || (v && v.format === "reel" ? "disabled" : "")}>${typeOpts(v && v.format !== "reel" ? v.type : "auto")}</select>
-            <small class="muted reel-type-note" ${v && v.format === "reel" ? "" : "hidden"}>Claude invents each Reel's idea</small></label>
+          <label class="field type-field" ${v && v.format === "reel" ? "hidden" : ""}><span class="small muted">Content type${v && v.format === "auto" ? " (carousels)" : ""}</span><select name="type-${esc(name)}" ${dis}>${typeOpts(v && v.format !== "reel" ? v.type : "auto")}</select></label>
+          <label class="field genre-field" ${!v || v.format !== "carousel" ? "" : "hidden"}><span class="small muted">Reel genre${v && v.format === "auto" ? " (if it's a Reel)" : ""}</span><select name="genre-${esc(name)}" ${dis || (genres.length ? "" : "disabled")}>${genreOpts(v && v.genre)}</select>
+            <small class="muted">${genres.length ? `Claude follows the genre's prompt and invents a brand-new Reel. <a href="#/genres">Edit genres</a>` : `No genres yet: Claude invents freely. <a href="#/genres">Add a genre</a>`}</small></label>
         </div>
       </fieldset>`;
     };
@@ -1406,8 +1526,10 @@
       const plan = {};
       for (const n of names) {
         if (!form[`on-${n}`].checked) continue;
-        const fmt = form[`fmt-${n}`].value;  // Reels ignore the content type: Claude invents the idea
+        const fmt = form[`fmt-${n}`].value;  // Reels ignore the content type: their genre steers them
         plan[n] = { format: fmt, type: fmt === "reel" ? "auto" : form[`type-${n}`].value };
+        const g = form[`genre-${n}`].value;
+        if (fmt !== "carousel" && g && g !== "auto") plan[n].genre = g;
       }
       const pick = form.start.value;
       const start = pick === "today" ? day0 : pick === "tomorrow" ? addDays(day0, 1) : pick === "date" ? ($("#slots-date").value || "") : "";
@@ -1419,12 +1541,13 @@
       const n = Object.keys(plan).length;
       $("#slots-count").textContent = `${n} slot${n === 1 ? "" : "s"} a day`;
       form.querySelectorAll(".slot-edit").forEach((el) => el.classList.toggle("is-off", !plan[el.dataset.slot]));
-      if (edit) names.forEach((x) => {  // a Reel slot's content type is locked to "Bot decides"
-        const sel = form[`type-${x}`], reel = form[`fmt-${x}`].value === "reel";
-        if (reel) sel.value = "auto";
-        sel.disabled = reel;
-        const note = sel.parentElement.querySelector(".reel-type-note");
-        if (note) note.hidden = !reel;
+      names.forEach((x) => {  // Reel slots pick a genre, carousel slots a content type, Bot decides both
+        const fmt = form[`fmt-${x}`].value;
+        const box = form.querySelector(`.slot-edit[data-slot="${x}"]`);
+        box.querySelector(".type-field").hidden = fmt === "reel";
+        box.querySelector(".genre-field").hidden = fmt === "carousel";
+        box.querySelector(".type-field .small").textContent = fmt === "auto" ? "Content type (carousels)" : "Content type";
+        box.querySelector(".genre-field .small").textContent = fmt === "auto" ? "Reel genre (if it's a Reel)" : "Reel genre";
       });
       const notes = [], warns = [];
       const reels = Object.values(plan).filter((v) => v.format === "reel").length;
@@ -1443,6 +1566,7 @@
       }
       const later = upcoming.filter((x) => x > start);
       if (later.length) warns.push(`This replaces the change${later.length > 1 ? "s" : ""} planned from ${later.map(dayLabel).join(", ")}.`);
+      if (genres.length) notes.push(`Reel genres set to Bot decides take turns through your ${genres.length} genres (the one used least recently goes next), and about once a week a winning Reel gets a sequel instead. A genre picked here always wins.`);
       notes.push("Slots set to Bot decides keep learning which format and content type work best. A Reel slot posts a carousel if Claude can't make a Reel. Our own uploads in the Queue still replace the bot's post in their slot.");
       $("#slots-what").innerHTML = `<h2>What happens</h2>
         <p>${n ? `From <b>${esc(start ? (start === day0 ? "today" : weekday(start) + " " + dayLabel(start)) : "…")}</b> on, every day: ` : ""}${n ? Object.entries(plan).map(([x, v]) => `<b>${esc(cap(x))}</b> ${esc(planText(v, d.reels, x))}`).join(", ") : "no posts."}</p>
@@ -1998,7 +2122,8 @@
       const label = (e) => {
         const det = e.details || {};
         if (e.action === "changed the slot plan") return `Changed the slots · from ${esc(det.from)}: ${esc(det.slots)}`;
-        if (e.action === "started a post") return `Started a post · slot ${esc(det.slot)}, format ${esc(det.format)}${det.force ? ", post anyway" : ""}`;
+        if (e.action === "started a post") return `Started a post · slot ${esc(det.slot)}, format ${esc(det.format)}${det.genre && det.genre !== "auto" ? `, genre ${esc(det.genre)}` : ""}${det.force ? ", post anyway" : ""}`;
+        if (/a Reel genre$/.test(e.action)) return `${esc(cap(e.action))} · ${esc(det.name || det.id || "")}`;
         if (e.action === "published the draft") return `Published the draft “${esc(det.topic)}”${det.force ? " (post anyway)" : ""}`;
         if (e.action === "ran the health check") return "Ran the health check";
         if (e.action === "marked an alert fixed") return `Marked alert fixed · ${esc(det.title || "")}`;

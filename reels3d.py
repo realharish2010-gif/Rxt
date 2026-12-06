@@ -568,6 +568,11 @@ def brief(chosen, history, remake=None):
             " (but no live ₹ counter, two-friends comparison or guess-the-number), and make it new: new characters, new numbers, new setting and a "
             "fresh look, so it feels like part 2, not a copy. If it is one of the Reels in reel3d/reference/, "
             "study that one closely.")
+    elif invent and chosen.get("genre"):
+        import genres
+        lines.append("INVENT THIS REEL'S IDEA YOURSELF, inside the genre below: an original concept of your own, "
+                     "from scratch. There is no idea list to pick from and nothing to copy.\n"
+                     + genres.prompt_block(chosen["genre"], history))
     elif invent:
         lines.append("INVENT THIS REEL'S IDEA YOURSELF: an original concept of your own, from scratch. There is no "
                      "idea list to pick from and nothing to copy. Make it clearly different in story, structure and "
