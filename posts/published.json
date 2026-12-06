@@ -749,5 +749,27 @@
     "media_id": "18123064015969315",
     "forced": false,
     "at": "2026-12-06T07:30:37+00:00"
+  },
+  {
+    "day": "2026-12-06",
+    "folder": "2026-12-06_131335",
+    "topic": "Lifestyle creep: what happens to a raise when spending rises with it",
+    "template": "reel",
+    "hook": "He got a \u20b910,000 raise.",
+    "content_type": "worked example with numbers",
+    "hook_style": "direct question",
+    "topic_area": "budgeting",
+    "angle": "educational",
+    "slot": "evening",
+    "post_time": "20:00",
+    "local_day": "2026-12-06",
+    "format": "reel",
+    "reel_genre": "mini-drama",
+    "reel_engine": "3d",
+    "reel_director": "claude",
+    "reel_format": "Mini drama with a twist (raise day, \u20b90 twist, rewind: save first)",
+    "media_id": "17916585192571777",
+    "forced": false,
+    "at": "2026-12-06T14:39:44+00:00"
   }
 ]
