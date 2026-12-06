@@ -445,26 +445,23 @@ def make_reel(history, chosen, why, slot, post_time, local):
     chosen, why = dict(chosen), {**why, "format": reason}
     picked = slots.slot_choice(slot, local).get("type", "auto") if slot else "auto"
     remake = None
-    bank = reels.settings().get("topics") == "bank"
-    if bank:
-        # Harish (2026-12-02): Reels always come from the idea bank (big-number ideas first) or are a
-        # sequel of a Reel that clearly won on views. News, checklists and promos stay carousels, even
-        # when a Reel slot's content type was set by hand on the Slots page (he doesn't want a slip
-        # there to turn a promo or news topic into a Reel).
+    if reels.invents():
+        # Harish: Reels never come from the day's plan. About once a week a sequel of a Reel that
+        # clearly won on views (2026-12-02); otherwise Claude invents an original concept from
+        # scratch, with no idea list to copy (2026-12-06). News, checklists and promos stay
+        # carousels, even when a Reel slot's content type was set by hand on the Slots page.
         try:
             sequel = reels.pick_sequel(history)
         except Exception as e:  # bad view data must not cost the slot its Reel
             print(f"::warning::Could not check for a sequel ({e})")
             sequel = None
         chosen.update(trend=None, promo_angle=None, angle="educational", content_type="worked example with numbers",
-                      reel_idea=None, sequel=None)
+                      invent=True, sequel=None)
         if sequel:
             chosen["sequel"] = sequel
             why["idea"] = f"sequel of a winning Reel ({sequel['views']} views, typical {sequel['typical']}): {sequel.get('hook') or sequel.get('caption', '')[:80]}"
         else:
-            n, idea, part = reels.pick_idea(history)
-            chosen["reel_idea"] = (n, idea)
-            why["idea"] = f"idea bank {part} list #{n}: {idea}"
+            why["idea"] = "Claude invents an original concept"
         print("Reel idea:", why["idea"])
     else:
         remake = reels.pick_remake(history, posts)
@@ -522,8 +519,6 @@ def make_reel(history, chosen, why, slot, post_time, local):
         trends.mark_used(t["id"])
     if remake:
         tags["remake_of"] = remake["media_id"]
-    if chosen.get("reel_idea"):
-        tags["reel_idea"] = chosen["reel_idea"][0]
     if chosen.get("sequel"):
         tags["sequel_of"] = chosen["sequel"]["media_id"]
     if info.get("engine") == "reel3d":  # a 3D Reel: who directed it and which trend format it rode

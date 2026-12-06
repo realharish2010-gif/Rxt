@@ -460,7 +460,7 @@
   function planText(v, reels, name) {
     if (!v) return "Off";
     const fmt = v.format === "auto" ? ((reels?.slots || []).includes(name) && reels?.enabled !== false ? "Bot decides (usually a Reel)" : "Bot decides (usually a carousel)") : FORMAT_LABEL[v.format];
-    return v.type === "auto" || v.format === "reel" ? fmt : `${fmt} · ${TYPE_LABEL[v.type]}`;  // Reels: idea bank
+    return v.type === "auto" || v.format === "reel" ? fmt : `${fmt} · ${TYPE_LABEL[v.type]}`;  // Reels: Claude invents the idea
   }
 
   const activeRun = (runs, wf) => (runs || []).find((r) => (!wf || r.workflow === wf) && r.status !== "completed");
@@ -523,7 +523,7 @@
         if (format === "reel" && picked.format !== "reel" && reelsToday >= (reelCfg.per_day || 1)) out.warnings.push(`A Reel already went out today (the plan is ${reelCfg.per_day || 1} a day).`);
       } else out.notes.push("Carousels usually take about 5 minutes to make and publish.");
       const makesReel = format === "reel" || (format === "auto" && autoReel);
-      if (!usesOurs && makesReel) out.notes.push("Reels always come from the idea bank (or a sequel of a winning Reel), whatever the slot's content type. If Claude can't make one, the carousel follows the slot plan.");
+      if (!usesOurs && makesReel) out.notes.push("Claude invents each Reel's idea itself (or makes a sequel of a winning Reel), whatever the slot's content type. If Claude can't make one, the carousel follows the slot plan.");
       else if (!usesOurs) out.notes.push(picked.type !== "auto" ? `The slot plan makes this a${picked.type === "educational" ? "n" : ""} ${TYPE_LABEL[picked.type].toLowerCase()} post (educational if no safe trend is around); the bot picks the topic.` : "The bot picks the topic and the content type (educational, news, general trends or promotional) from what has been working, and keeps promotional posts to one a day.");
       if (force) out.warnings.push(`"Post anyway" skips the bot's own daily limits (${maxDay} a day, ${gapMin} min apart, one post per slot). Instagram's own cap of about 100 API posts a day still applies.`);
       if (!overview.autoPublish) out.publishes = false;
@@ -1364,7 +1364,7 @@
         <div class="slot-edit-body">
           <div class="choices">${["auto", "reel", "carousel"].map((f) => `<label class="choice"><input type="radio" name="fmt-${esc(name)}" value="${f}" ${(v ? v.format : "auto") === f ? "checked" : ""} ${dis}><span>${esc(FORMAT_LABEL[f])}<small>${f === "auto" ? ((d.reels.slots || []).includes(name) ? "usually a Reel" : "usually a carousel") : f === "reel" ? "made by Claude" : "7 slides"}</small></span></label>`).join("")}</div>
           <label class="field"><span class="small muted">Content type</span><select name="type-${esc(name)}" ${dis || (v && v.format === "reel" ? "disabled" : "")}>${typeOpts(v && v.format !== "reel" ? v.type : "auto")}</select>
-            <small class="muted reel-type-note" ${v && v.format === "reel" ? "" : "hidden"}>Reels always come from the idea bank</small></label>
+            <small class="muted reel-type-note" ${v && v.format === "reel" ? "" : "hidden"}>Claude invents each Reel's idea</small></label>
         </div>
       </fieldset>`;
     };
@@ -1406,7 +1406,7 @@
       const plan = {};
       for (const n of names) {
         if (!form[`on-${n}`].checked) continue;
-        const fmt = form[`fmt-${n}`].value;  // Reels ignore the content type: they come from the idea bank
+        const fmt = form[`fmt-${n}`].value;  // Reels ignore the content type: Claude invents the idea
         plan[n] = { format: fmt, type: fmt === "reel" ? "auto" : form[`type-${n}`].value };
       }
       const pick = form.start.value;
