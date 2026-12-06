@@ -452,15 +452,15 @@ def make_reel(history, chosen, why, slot, post_time, local):
         # scratch, with no idea list to copy (2026-12-06). News, checklists and promos stay
         # carousels, even when a Reel slot's content type was set by hand on the Slots page.
         # Harish's own Reel genres (2026-12-06): a genre is a prompt Claude follows to invent a
-        # brand-new Reel; one picked by hand (New post or Slots page) always wins over a sequel
+        # brand-new Reel. Once any genre exists the genres simply cycle (or follow the one picked
+        # on New post / the Slots page), with no weekly sequel breaking the cycle (his call)
         try:
             genre, genre_why = genres.pick(slot, local, history)
         except Exception as e:  # a broken genre file must not cost the slot its Reel
             print(f"::warning::Could not pick a Reel genre ({e})")
             genre, genre_why = None, "genre pick failed"
-        by_hand = genre is not None and not genre_why.startswith("taking turns")
         try:
-            sequel = None if by_hand else reels.pick_sequel(history)
+            sequel = None if genre else reels.pick_sequel(history)
         except Exception as e:  # bad view data must not cost the slot its Reel
             print(f"::warning::Could not check for a sequel ({e})")
             sequel = None

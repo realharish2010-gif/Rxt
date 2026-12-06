@@ -9,8 +9,9 @@ Each genre is one file, reel_genres/<id>.md:
 
 The dashboard's Genres page adds, edits and deletes them; they can also be edited in the repo.
 The Slots page (queue/days.json, "genre" per slot) and New post (GENRE) pick one for a Reel;
-"auto" takes turns: the genre used least recently goes next. With no genre files at all,
-Claude invents freely as before.
+"auto" cycles: the genre used least recently goes next, so every genre gets a turn before any
+repeats, and no weekly sequel breaks the cycle (Harish, 2026-12-06). With no genre files at all,
+Claude invents freely as before (and the weekly sequel of a winning Reel comes back).
 """
 import os
 import pathlib

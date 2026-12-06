@@ -533,7 +533,7 @@
         if (format === "reel" && picked.format !== "reel" && reelsToday >= (reelCfg.per_day || 1)) out.warnings.push(`A Reel already went out today (the plan is ${reelCfg.per_day || 1} a day).`);
       } else out.notes.push("Carousels usually take about 5 minutes to make and publish.");
       const makesReel = format === "reel" || (format === "auto" && autoReel);
-      if (!usesOurs && makesReel) out.notes.push(Object.keys(GENRES).length ? `Claude invents a brand-new Reel following ${genre && genre !== "auto" ? `the genre ${genreName(genre)}` : picked.genre ? `the slot plan's genre, ${genreName(picked.genre)}` : "one of your genres (they take turns), or makes a sequel of a winning Reel about once a week"}. If Claude can't make one, the carousel follows the slot plan.` : "Claude invents each Reel's idea itself (or makes a sequel of a winning Reel), whatever the slot's content type. If Claude can't make one, the carousel follows the slot plan.");
+      if (!usesOurs && makesReel) out.notes.push(Object.keys(GENRES).length ? `Claude invents a brand-new Reel following ${genre && genre !== "auto" ? `the genre ${genreName(genre)}` : picked.genre ? `the slot plan's genre, ${genreName(picked.genre)}` : "the next of your genres (they cycle in turn)"}. If Claude can't make one, the carousel follows the slot plan.` : "Claude invents each Reel's idea itself (or makes a sequel of a winning Reel), whatever the slot's content type. If Claude can't make one, the carousel follows the slot plan.");
       else if (!usesOurs) out.notes.push(picked.type !== "auto" ? `The slot plan makes this a${picked.type === "educational" ? "n" : ""} ${TYPE_LABEL[picked.type].toLowerCase()} post (educational if no safe trend is around); the bot picks the topic.` : "The bot picks the topic and the content type (educational, news, general trends or promotional) from what has been working, and keeps promotional posts to one a day.");
       if (force) out.warnings.push(`"Post anyway" skips the bot's own daily limits (${maxDay} a day, ${gapMin} min apart, one post per slot). Instagram's own cap of about 100 API posts a day still applies.`);
       if (!overview.autoPublish) out.publishes = false;
@@ -1396,7 +1396,7 @@
           <div class="card"><h2>How genres work</h2>
             <ul class="small muted genre-help">
               <li>Pick a genre for each Reel slot on <a href="#/slots">Slots</a>, or for one Reel on <a href="#/new">New post</a>.</li>
-              <li><b>Bot decides</b> takes turns: the genre used least recently goes next. About once a week a Reel that clearly won on views gets a sequel instead (only when the genre is left to the bot).</li>
+              <li><b>Bot decides</b> cycles through every genre in turn: the genre used least recently goes next, so each one gets a turn before any repeats.</li>
               <li>Write the prompt as a creative brief, not a list of topics: the kind of story, how it's built, the angle, how it ends. Claude invents a brand-new idea inside it every time and avoids repeating earlier Reels in the same genre.</li>
               <li>Leave the look out: visuals follow the Reel house style. The money-claims rules and the 30-line limit always still apply, even if a genre says otherwise.</li>
               <li>News, checklists and promotional posts stay carousels.</li>
@@ -1566,7 +1566,7 @@
       }
       const later = upcoming.filter((x) => x > start);
       if (later.length) warns.push(`This replaces the change${later.length > 1 ? "s" : ""} planned from ${later.map(dayLabel).join(", ")}.`);
-      if (genres.length) notes.push(`Reel genres set to Bot decides take turns through your ${genres.length} genres (the one used least recently goes next), and about once a week a winning Reel gets a sequel instead. A genre picked here always wins.`);
+      if (genres.length) notes.push(`Reel genres set to Bot decides cycle through your ${genres.length} genres, one after another (the one used least recently goes next). A genre picked here always wins.`);
       notes.push("Slots set to Bot decides keep learning which format and content type work best. A Reel slot posts a carousel if Claude can't make a Reel. Our own uploads in the Queue still replace the bot's post in their slot.");
       $("#slots-what").innerHTML = `<h2>What happens</h2>
         <p>${n ? `From <b>${esc(start ? (start === day0 ? "today" : weekday(start) + " " + dayLabel(start)) : "…")}</b> on, every day: ` : ""}${n ? Object.entries(plan).map(([x, v]) => `<b>${esc(cap(x))}</b> ${esc(planText(v, d.reels, x))}`).join(", ") : "no posts."}</p>
