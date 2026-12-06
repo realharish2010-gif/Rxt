@@ -5,7 +5,7 @@ import {
   readSession, roleFor, verifyGoogle,
 } from "../../lib/auth.js";
 import {
-  EXPIRY_VAR, GitHubError, alerts, branch, closeIssue, commit, dispatch, file, gh, queueAt, repo, runs, setVariable, slotPlanAt,
+  EXPIRY_VAR, GENRE_DIR, GENRE_ID, GitHubError, alerts, branch, closeIssue, commit, dispatch, file, genreFile, genresAt, gh, queueAt, repo, runs, setVariable, slotPlanAt,
   syncTokenExpiry, tokenExpiry, tree, uploadBlob, variable,
 } from "../../lib/github.js";
 import { clearTrigger, markTriggered, recent, record, recentlyTriggered } from "../../lib/audit.js";
@@ -252,16 +252,17 @@ const routes = {
     const slot = SLOTS.includes(b.slot) ? b.slot : "next";
     const format = FORMATS.includes(b.format) ? b.format : "auto";
     const force = b.force === true;
+    const genre = GENRE_ID.test(String(b.genre || "")) ? String(b.genre) : "auto";  // Reel genre, see genres.py
     if (await recentlyTriggered(env, "calendar")) throw new HttpError(409, "a post was started less than 90 seconds ago; check Runs before starting another");
     await markTriggered(env, "calendar", 90);
     let run;
     try {
-      run = await dispatch(env, "calendar", { slot, format, force: String(force) });
+      run = await dispatch(env, "calendar", { slot, format, force: String(force), genre });
     } catch (e) {
       await clearTrigger(env, "calendar");
       throw e;
     }
-    await record(env, session, "started a post", { slot, format, force, run: run?.id ? String(run.id) : "" });
+    await record(env, session, "started a post", { slot, format, force, genre, run: run?.id ? String(run.id) : "" });
     return json({ ok: true, run, started_at: new Date().toISOString() });
   },
 
@@ -432,12 +433,13 @@ const routes = {
   // How many slots run each day and what each one posts. A change carries on to every day
   // after it until the next change (Harish, 2026-12-01).
   "GET /api/slots": async ({ env }) => {
-    const [config, slotPlan, published] = await Promise.all([
+    const [config, slotPlan, published, genres] = await Promise.all([
       file(env, "config.json", { json: true, fallback: {} }),
       slotPlanAt(env),
       file(env, "posts/published.json", { json: true, fallback: [] }),
+      genresAt(env).catch(() => []),
     ]);
-    return json({ slotPlan, schedule: config.schedule || {}, reels: config.reels || {}, published: published.slice(-20), today: localToday(config.schedule) });
+    return json({ slotPlan, schedule: config.schedule || {}, reels: config.reels || {}, published: published.slice(-20), today: localToday(config.schedule), genres: genres.map(({ id, name }) => ({ id, name })) });
   },
 
   "POST /api/slots": async ({ env, request, session }) => {
@@ -448,7 +450,7 @@ const routes = {
     const start = String(b.start || "");
     if (!/^\d{4}-\d{2}-\d{2}$/.test(start) || Number.isNaN(Date.parse(start))) throw new HttpError(400, "choose the day the change starts");
     if (start < today) throw new HttpError(400, "the change can start today at the earliest");
-    const plan = checkPlan(b.plan, config);
+    const plan = checkPlan(b.plan, config, (await genresAt(env)).map((g) => g.id));
     let dropped = [];
     await commit(env, async (head) => {
       const data = await slotPlanAt(env, head);
@@ -487,6 +489,62 @@ const routes = {
       };
     });
     await record(env, session, "cancelled a slot plan change", { from: start });
+    return json({ ok: true });
+  },
+
+  // ------------------------------------------------------------ Reel genres
+
+  // Harish's own kinds of Reel (2026-12-06): a name and a prompt that Claude follows to invent a
+  // brand-new Reel. One file each in reel_genres/ (genres.py in the bot).
+  "GET /api/genres": async ({ env }) => {
+    const [genres, slotPlan, config] = await Promise.all([genresAt(env), slotPlanAt(env), file(env, "config.json", { json: true, fallback: {} })]);
+    return json({ genres, slotPlan, schedule: config.schedule || {}, today: localToday(config.schedule) });
+  },
+
+  "POST /api/genres": async ({ env, request, session }) => {
+    if (!can.post(session)) throw new HttpError(403, "your role can only view");
+    const b = await body(request);
+    const name = String(b.name || "").replace(/\s+/g, " ").trim();
+    const prompt = String(b.prompt || "").replace(/\r\n/g, "\n").trim();
+    if (name.length < 2 || name.length > 60) throw new HttpError(400, "give the genre a name of 2 to 60 characters");
+    if (prompt.length < 20) throw new HttpError(400, "write a prompt of at least a sentence or two");
+    if (prompt.length > 4000) throw new HttpError(400, "keep the prompt under 4,000 characters");
+    const editing = b.id ? String(b.id) : "";
+    if (editing && !GENRE_ID.test(editing)) throw new HttpError(400, "bad genre id");
+    let id = editing;
+    await commit(env, async (head) => {
+      const all = await genresAt(env, head);
+      if (editing && !all.some((g) => g.id === editing)) throw new HttpError(404, "that genre was deleted; reload the page");
+      if (all.some((g) => g.id !== editing && g.name.toLowerCase() === name.toLowerCase())) throw new HttpError(400, `there is already a genre called ${name}`);
+      if (!editing) {
+        const base = name.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 40) || "genre";
+        id = base;
+        for (let i = 2; all.some((g) => g.id === id); i++) id = `${base}-${i}`;
+      }
+      return {
+        message: `Reel genre ${editing ? "edited" : "added"}: ${name} (by ${session.name || session.email || session.github} on the dashboard)`,
+        entries: [{ path: `${GENRE_DIR}/${id}.md`, content: genreFile(name, prompt) }],
+      };
+    });
+    await record(env, session, editing ? "edited a Reel genre" : "added a Reel genre", { id, name });
+    return json({ ok: true, id });
+  },
+
+  "POST /api/genres/delete": async ({ env, request, session }) => {
+    if (!can.post(session)) throw new HttpError(403, "your role can only view");
+    const id = String((await body(request)).id || "");
+    if (!GENRE_ID.test(id)) throw new HttpError(400, "bad genre id");
+    let name = id;
+    await commit(env, async (head) => {
+      const g = (await genresAt(env, head)).find((x) => x.id === id);
+      if (!g) throw new HttpError(404, "that genre is already gone");
+      name = g.name;
+      return {
+        message: `Reel genre deleted: ${g.name} (by ${session.name || session.email || session.github} on the dashboard)`,
+        entries: [{ path: `${GENRE_DIR}/${id}.md`, sha: null }],
+      };
+    });
+    await record(env, session, "deleted a Reel genre", { id, name });
     return json({ ok: true });
   },
 
@@ -558,7 +616,7 @@ function checkEntry(b, config) {
 }
 
 // A slot plan from the dashboard: {slot: {format, type}} for the slots that run, checked.
-function checkPlan(plan, config) {
+function checkPlan(plan, config, genreIds = []) {
   if (!plan || typeof plan !== "object" || Array.isArray(plan)) throw new HttpError(400, "send the slots that run");
   const slots = Object.keys(config.schedule?.slots || { morning: 1, midday: 1, evening: 1 });
   const out = {};
@@ -566,6 +624,11 @@ function checkPlan(plan, config) {
     const v = plan[name];
     if (!v) continue;
     out[name] = { format: PLAN_FORMATS.includes(v.format) ? v.format : "auto", type: PLAN_TYPES.includes(v.type) ? v.type : "auto" };
+    // the Reel genre a Reel in this slot follows ("auto" = take turns); never for carousel-only slots
+    if (v.genre && v.genre !== "auto" && out[name].format !== "carousel") {
+      if (!genreIds.includes(v.genre)) throw new HttpError(400, `that Reel genre no longer exists: ${v.genre}`);
+      out[name].genre = v.genre;
+    }
   }
   const unknown = Object.keys(plan).filter((k) => !slots.includes(k));
   if (unknown.length) throw new HttpError(400, `unknown slot: ${unknown.join(", ")}`);
@@ -573,7 +636,7 @@ function checkPlan(plan, config) {
 }
 
 function planSummary(plan) {
-  return Object.entries(plan).map(([n, v]) => `${n} ${v.format}/${v.type}`).join(", ") || "no slots";
+  return Object.entries(plan).map(([n, v]) => `${n} ${v.format}/${v.type}${v.genre ? ` genre ${v.genre}` : ""}`).join(", ") || "no slots";
 }
 
 function sortKeys(o) {

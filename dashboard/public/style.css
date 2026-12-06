@@ -824,13 +824,13 @@ button:disabled, .btn:disabled { cursor: not-allowed; }
 }
 
 /* ---------------------------------------------------------------- Queue page (our own uploads) */
-textarea, input[type="date"], input[type="number"] {
+textarea, input[type="date"], input[type="number"], input[type="text"] {
   font: inherit; font-size: 13.5px; color: #fff; background: #0c0c0c; border: 1px solid rgba(198, 198, 198, 0.35);
   border-radius: 8px; padding: 9px 11px; width: 100%; color-scheme: dark;
 }
 input[type="date"], input[type="number"] { width: auto; height: 36px; padding: 0 10px; }
 textarea { resize: vertical; min-height: 110px; line-height: 1.5; }
-textarea:focus, input[type="date"]:focus, input[type="number"]:focus { outline: 2px solid rgba(255, 255, 255, 0.7); outline-offset: 1px; }
+textarea:focus, input[type="date"]:focus, input[type="number"]:focus, input[type="text"]:focus { outline: 2px solid rgba(255, 255, 255, 0.7); outline-offset: 1px; }
 .q-top { align-items: start; }
 .q-drop { display: grid; place-items: center; border: 1px dashed rgba(220, 220, 220, 0.45); border-radius: 10px; padding: 22px 14px; cursor: pointer; background: rgba(255, 255, 255, 0.025); text-align: center; position: relative; transition: border-color 0.2s ease, background 0.2s ease; }
 .q-drop:hover, .q-drop:focus-within { border-color: rgba(255, 255, 255, 0.9); background: rgba(255, 255, 255, 0.05); }
@@ -1621,3 +1621,14 @@ body.app .ov-control > .sub { flex: 1 1 180px; margin-top: 10px !important; }
   body.app .ov-stats #followers-tile { order: 4; }
   body.app .tiles.ov-controls { grid-template-columns: 1fr; }
 }
+
+/* ---------------------------------------------------------------- Reel genres page */
+.genre-item { border-top: 1px solid var(--border-soft); padding: 12px 0; }
+.genre-item:first-of-type { border-top: 0; padding-top: 4px; }
+.genre-item.is-editing { border-left: 2px solid #2fbf71; padding-left: 10px; }
+.genre-prompt { white-space: pre-wrap; margin: 6px 0 0; color: var(--muted, #aaa); display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; cursor: pointer; }
+.genre-prompt.open { -webkit-line-clamp: unset; display: block; }
+.genre-field-row { display: grid; gap: 6px; margin: 0 0 12px; }
+.genre-help { padding-left: 18px; margin: 8px 0 0; display: grid; gap: 6px; }
+.genre-select, body.app .genre-select { background: #050505; color: #eee; border: 1px solid rgba(198, 198, 198, 0.4); border-radius: 7px; padding: 8px 10px; font: inherit; font-size: 13px; width: 100%; }
+.genre-used { display: inline-block; margin-left: 6px; font-size: 11.5px; padding: 2px 8px; border-radius: 999px; border: 1px solid rgba(47, 191, 113, 0.5); color: #8fe3b4; vertical-align: 1px; }

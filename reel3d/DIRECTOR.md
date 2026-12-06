@@ -152,6 +152,9 @@ guess-the-number Reels. Find other ways to tell the story.
 There is no list of ideas to pick from. Every Reel is an original concept you invent from scratch:
 your own story, characters, setting and structure, different from the recent Reels named in the
 brief. (The brief may instead say it is a sequel of a winning Reel; then follow the brief.)
+When the brief names a **genre**, that genre's brief is Harish's own creative direction for what
+kind of Reel this is: follow it closely and invent your new idea inside it. A genre sets the story
+and content only; the look and the house style below still apply, and the Rules always win.
 Growth is always an illustration at a clearly labelled ASSUMED rate with the disclaimer, never a
 real index, fund or stock.
 
