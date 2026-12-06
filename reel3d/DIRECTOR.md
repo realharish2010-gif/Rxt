@@ -142,7 +142,10 @@ numbers. They were **little stories with a character**. Copy the *approach*, nev
 ### Core mechanics (Harish's picks; use them when they fit)
 
 Harish (2026-12-06): no live ₹ counters, no two-friends / same-salary comparisons and no
-guess-the-number Reels. Find other ways to tell the story.
+guess-the-number Reels. Find other ways to tell the story. **The one exception** is the genre
+"The big number" (`reel_genres/big-number.md`): when the brief names that genre, Harish allows
+the growing coin stack with a live ₹ counter, the side-by-side comparison and guess-the-number,
+in that Reel only.
 
 - **An open loop**: raise a question in the first seconds and pay it off only at 60-80%.
 - **A loop ending**: the last shot flows back into the first so the Reel replays seamlessly.
