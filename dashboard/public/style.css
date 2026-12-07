@@ -1650,3 +1650,8 @@ body.app .ov-control > .sub { flex: 1 1 180px; margin-top: 10px !important; }
 .style-desc { margin: 0; }
 .scope-ticks { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; margin-top: 8px; }
 .check-inline { display: inline-flex; gap: 6px; align-items: center; font-size: 13px; cursor: pointer; }
+
+/* Style per genre (Styles page) */
+.genre-style-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 8px 16px; }
+.genre-style-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 6px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.06); font-size: 14px; }
+.genre-style-row select { width: 200px; max-width: 60%; flex: none; }

@@ -27,6 +27,13 @@ const VIDEO_EXT = ["mp4", "mov", "m4v"];
 const IMAGE_EXT = ["jpg", "jpeg", "png", "webp"];
 const MAX_UPLOAD = 98 * 1024 * 1024; // one file, base64 included; Cloudflare's free plan takes 100 MB per request
 
+// {genre id: style id} from styles.json, for styles that still exist (styles.py genre_styles)
+function genreStyles(sk) {
+  const m = (sk.settings && sk.settings.genre_styles) || {};
+  const ids = sk.styles.map((x) => x.id);
+  return Object.fromEntries(Object.entries(typeof m === "object" ? m : {}).filter(([, v]) => ids.includes(v)));
+}
+
 function json(data, status = 200, headers = {}) {
   return new Response(JSON.stringify(data), {
     status,
@@ -567,13 +574,14 @@ const routes = {
   // only); helper skills in reel_helpers/<id>/ add story, rules, brand and Blender know-how to the
   // styles in their scope. See styles.py in the bot.
   "GET /api/styles": async ({ env }) => {
-    const [sk, slotPlan, config, published] = await Promise.all([skillsAt(env), slotPlanAt(env), file(env, "config.json", { json: true, fallback: {} }),
-      file(env, "posts/published.json", { json: true, fallback: [] })]);
+    const [sk, slotPlan, config, published, genres] = await Promise.all([skillsAt(env), slotPlanAt(env), file(env, "config.json", { json: true, fallback: {} }),
+      file(env, "posts/published.json", { json: true, fallback: [] }), genresAt(env).catch(() => [])]);
     const used = {};
     for (const p of published) if (p.reel_visual_style) used[p.reel_visual_style] = (used[p.reel_visual_style] || 0) + 1;
     const slim = ({ text, meta, ...x }) => x;
     return json({ styles: sk.styles.map((x) => ({ ...slim(x), posts: used[x.id] || 0 })), helpers: sk.helpers.map(slim), default: sk.default,
       rotate: sk.rotate, rotation: sk.rotation,
+      genres: genres.map(({ id, name }) => ({ id, name })), genreStyles: genreStyles(sk),
       slotPlan, schedule: config.schedule || {}, today: localToday(config.schedule), repo: repo(env), branch: branch(env) });
   },
 
@@ -609,6 +617,33 @@ const routes = {
         entries: [{ path: `${STYLE_DIR}/styles.json`, content: JSON.stringify({ ...sk.settings, rotate: on, rotation: ids.length >= 2 ? ids : sk.rotation }, null, 2) + "\n" }] };
     });
     await record(env, session, on ? "turned on Reel style rotation" : "turned off Reel style rotation", { name: names.join(", ") });
+    return json({ ok: true });
+  },
+
+  // A style for one genre (optional; Harish, 2026-12-07): Reels in that genre use it, unless a slot or
+  // a single post picks a style. Other genres keep rotating (or the default), that style included.
+  "POST /api/styles/genre": async ({ env, request, session }) => {
+    if (!can.post(session)) throw new HttpError(403, "your role can only view");
+    const b = await body(request);
+    const genre = String(b.genre || ""), style = String(b.style || "auto");
+    if (!GENRE_ID.test(genre)) throw new HttpError(400, "bad genre id");
+    let gname = genre, sname = "";
+    await commit(env, async (head) => {
+      const [sk, genres] = await Promise.all([skillsAt(env, head), genresAt(env, head)]);
+      const g = genres.find((x) => x.id === genre);
+      if (!g) throw new HttpError(404, "that genre is gone; reload the page");
+      gname = g.name;
+      const map = { ...genreStyles(sk) };
+      if (style === "auto") delete map[genre];
+      else {
+        const st = sk.styles.find((x) => x.id === style);
+        if (!st) throw new HttpError(404, "that style is gone; reload the page");
+        map[genre] = style; sname = st.name;
+      }
+      return { message: `Reel style for the genre ${g.name}: ${sname || "none (rotate or default)"} (by ${who(session)} on the dashboard)`,
+        entries: [{ path: `${STYLE_DIR}/styles.json`, content: JSON.stringify({ ...sk.settings, genre_styles: map }, null, 2) + "\n" }] };
+    });
+    await record(env, session, "set a Reel genre's style", { name: `${gname}: ${sname || "none"}` });
     return json({ ok: true });
   },
 
