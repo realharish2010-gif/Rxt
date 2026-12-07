@@ -1023,5 +1023,38 @@
     },
     "measured_at": "2026-12-06T14:38:57+00:00",
     "age_days": 3.0
+  },
+  "17953733442357295": {
+    "media_id": "17953733442357295",
+    "posted_at": "2026-12-04T08:30:39+00:00",
+    "permalink": "https://www.instagram.com/reel/DghR2D5KWKj/",
+    "caption": "Same ₹50 lakh. Two lives. 20 years later, who's smiling? 👀 Comment KABIR or MEERA 👇\n\nKabir: a big wedding plus two cars. Meera: a small wedding, then ₹40 lakh left alone for 20 years.\nIllustration at an assumed 12% yearly return, compounded yearly. Real returns vary and aren't guaranteed. Educational only, not advice.\n\n#RXT #MoneyBasics #FinancialHealth #Savings\n\nEducational content only. This is not personalised financial advice.",
+    "topic": "Same ₹50 lakh, two lives: a big wedding plus car loans vs a small wedding and a calm future",
+    "template": "reel",
+    "hook": "SAME ₹50 LAKH. Two lives.",
+    "folder": "2026-12-04_071327",
+    "content_type": "worked example with numbers",
+    "hook_style": "bold clear statement",
+    "topic_area": "budgeting",
+    "angle": "educational",
+    "slot": "midday",
+    "post_time": "14:00",
+    "local_day": "2026-12-04",
+    "format": "reel",
+    "reel_idea": 79,
+    "reel_engine": "3d",
+    "reel_director": "claude",
+    "reel_format": "Two friends compared + guess who's smiling (live twin counters, open loop paid off at 70%, loop ending)",
+    "metrics": {
+      "reach": 145,
+      "saved": 0,
+      "shares": 0,
+      "likes": 4,
+      "comments": 0,
+      "views": 156,
+      "ig_reels_avg_watch_time": 7432
+    },
+    "measured_at": "2026-12-07T08:58:07+00:00",
+    "age_days": 3.0
   }
 }
