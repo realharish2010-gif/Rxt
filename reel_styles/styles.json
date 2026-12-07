@@ -1,1 +1,14 @@
-{"default": "tiny-money-world"}
+{
+  "default": "tiny-money-world",
+  "rotate": true,
+  "rotation": [
+    "web-3d-coin",
+    "coin-city",
+    "coin-noir",
+    "iso-city",
+    "lowpoly-bollywood",
+    "retro-tv",
+    "tiny-money-world",
+    "vinyl-toy"
+  ]
+}
