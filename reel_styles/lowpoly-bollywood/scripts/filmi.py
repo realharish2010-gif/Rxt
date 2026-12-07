@@ -5,7 +5,8 @@ Low-poly means few faces and flat shading: build with low vertex counts and neve
 """
 import bpy, bmesh, math, random
 from mathutils import Vector, Matrix, Euler
-import kit
+import kit, render
+import numpy as np
 
 BOLD = dict(magenta="E6197A", saffron="FF9A1F", teal="0FB5AE", royal="3B2BBF", ruby="C21837",
             leaf="2FA84F", sun="FFD23F", plum="5A1A6E", sky_top="2A0F5C", sky_mid="9C2A7A", sky_low="FF8A3D")
@@ -368,7 +369,140 @@ def water(loc=(0, -6, -0.25), size=(80, 16), col="3E7F86"):
     return kit.plane(loc, size, m)
 
 
-def valley(frames=600, lake=True, cabins=2, pines=70, leafy=14, rocks=34, clouds=5, mountains=True):
+def look(bloom=0.35, warmth=1.0, vignette=0.7, grain=0.006, exposure=-0.35):
+    """The polished-game finish: AgX medium-high contrast, warm sunlit highlights and slightly cool
+    shadows, a soft bloom round the brightest faces (sun on water, lit windows, sky), a gentle
+    vignette and a whisper of grain so flat faces never look like plastic. Call once after setup."""
+    S = bpy.context.scene
+    S.view_settings.look = "AgX - Medium High Contrast"; S.view_settings.exposure = exposure
+
+    def grade(a):
+        from PIL import Image, ImageFilter
+        rgb = a[..., :3]
+        lum = (rgb @ np.array([0.2126, 0.7152, 0.0722], np.float32))[..., None]
+        sh = np.clip(1 - lum * 2.4, 0, 1); hi = np.clip(lum * 1.6 - 0.55, 0, 1)
+        rgb = rgb + sh * np.array([-0.012, 0.0, 0.025], np.float32) + hi * warmth * np.array([0.035, 0.015, -0.03], np.float32)
+        if bloom:
+            br = np.clip(lum - 0.7, 0, 1)[..., 0]
+            im = Image.fromarray((br * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(a.shape[0] * 0.02))
+            g = np.asarray(im, np.float32)[..., None] / 255
+            rgb = rgb + bloom * g * np.array([1.0, 0.85, 0.6], np.float32)
+        h, w = rgb.shape[:2]
+        yy, xx = np.mgrid[0:h, 0:w]
+        d = ((xx / w - 0.5) ** 2 * 1.4 + (yy / h - 0.5) ** 2) ** 0.5
+        rgb = np.clip(rgb * np.clip(1.1 - d * 0.6 * vignette, 0.5, 1)[..., None], 0, 1)
+        out = a.copy(); out[..., :3] = rgb
+        return out
+
+    def finish(a, f):
+        n = np.random.default_rng(2000 + f).normal(0, grain, a.shape[:2]).astype(np.float32)
+        a[..., :3] = np.clip(a[..., :3] + n[..., None], 0, 1)
+        return a
+
+    render.GRADE, render.FINISH = grade, finish
+
+
+# ---------------------------------------------------------------- small low-poly detail (game-level density)
+
+def tuft(F, loc, h=0.35, col=None):
+    """A grass tuft: 3-5 thin 3-sided blades leaning out."""
+    x, y, z = loc
+    for k in range(random.randint(3, 5)):
+        a = random.uniform(0, 2 * math.pi)
+        F.cone((x + math.cos(a) * 0.06, y + math.sin(a) * 0.06, z + h / 2), 0.05, 0.0, h * random.uniform(0.7, 1.2),
+               col or random.choice(("grass2", "pine2", "meadow")), 3, rz=a, tilt=(math.cos(a) * 0.35, math.sin(a) * 0.35))
+
+
+def flower(F, loc, col=None):
+    x, y, z = loc
+    F.cone((x, y, z + 0.12), 0.015, 0.015, 0.24, "pine2", 3)
+    F.ico((x, y, z + 0.27), 0.07, col or random.choice(("F2F0EA", "E8A93A", "D9566B", "9A7BD9", "F2D04A")), 0, 0.1)
+
+
+def bush(F, loc, r=0.6):
+    x, y, z = loc
+    for k in range(3):
+        F.ico((x + random.uniform(-r, r) * 0.5, y + random.uniform(-r, r) * 0.5, z + r * 0.5), r * random.uniform(0.6, 0.9),
+              ["pine2", "grass2", "pine"], 0, 0.25, squash=(1, 1, 0.8))
+
+
+def mushroom(F, loc):
+    x, y, z = loc
+    F.cone((x, y, z + 0.08), 0.03, 0.025, 0.16, "F2F0EA", 5)
+    F.cone((x, y, z + 0.18), 0.1, 0.0, 0.09, "C2413A", 6)
+
+
+def fence(F, a, b, posts=6, col="wood2"):
+    """A rustic post-and-rail fence from a to b (ground points)."""
+    a, b = Vector(a), Vector(b)
+    for k in range(posts):
+        p = a.lerp(b, k / (posts - 1))
+        F.box((p.x, p.y, p.z + 0.45), (0.12, 0.12, 0.9), col, rot=(0, 0, random.uniform(-0.1, 0.1)))
+    d = b - a; ang = math.atan2(d.y, d.x); L = d.length; m = (a + b) / 2
+    for z in (0.35, 0.7):
+        F.box((m.x, m.y, m.z + z), (L, 0.07, 0.07), "wood", rot=(0, 0, ang))
+
+
+def path(F, a, b, n=9):
+    """Stepping stones from a to b."""
+    a, b = Vector(a), Vector(b)
+    for k in range(n):
+        p = a.lerp(b, k / (n - 1)) + Vector((random.uniform(-0.25, 0.25), random.uniform(-0.15, 0.15), 0))
+        F.ico((p.x, p.y, p.z + 0.02), random.uniform(0.22, 0.32), ["rock3", "rock"], 0, 0.2, squash=(1.2, 1, 0.25))
+
+
+def jetty(F, loc, length=5.0, boat=True):
+    """A plank jetty out over the lake, with a rowboat tied alongside."""
+    x, y, z = loc
+    for k in range(int(length / 0.35)):
+        F.box((x, y - k * 0.35, z + 0.12), (1.3, 0.3, 0.08), ["wood", "wood2"], rot=(0, 0, random.uniform(-0.03, 0.03)))
+    for k in range(0, int(length) + 1, 2):
+        for e in (-0.6, 0.6):
+            F.box((x + e, y - k, z - 0.4), (0.14, 0.14, 1.2), "trunk")
+    if boat:
+        bx, by = x + 1.5, y - length * 0.6
+        F.cone((bx, by, z - 0.1), 0.6, 0.35, 0.35, "B2453A", 6, rz=0, tilt=(0, 0))
+        F.box((bx, by, z + 0.05), (0.9, 0.12, 0.06), "wood")
+
+
+def campfire(F, loc):
+    """Logs in a ring with a glowing low-poly flame and a warm point light (dusk scenes)."""
+    x, y, z = loc
+    for k in range(6):
+        a = k * math.pi / 3
+        F.ico((x + math.cos(a) * 0.45, y + math.sin(a) * 0.45, z + 0.08), 0.13, "rock2", 0, 0.2)
+    for k in range(3):
+        F.box((x, y, z + 0.12), (0.9, 0.1, 0.1), "trunk", rot=(0, 0.2, k * math.pi / 3))
+    fl = kit.glow("FF9A3A", 6)
+    me = bpy.data.meshes.new("flame"); import bmesh as _b; bm = _b.new()
+    _b.ops.create_cone(bm, cap_ends=True, segments=5, radius1=0.25, radius2=0.0, depth=0.7,
+                       matrix=Matrix.Translation((x, y, z + 0.45)))
+    bm.to_mesh(me); bm.free(); o = bpy.data.objects.new("flame", me); bpy.context.scene.collection.objects.link(o)
+    me.materials.append(fl)
+    l = bpy.data.lights.new("fire", "POINT"); l.energy = 120; l.color = kit.rgb("FFA04A")[:3]; l.shadow_soft_size = 0.2
+    lo = bpy.data.objects.new("fire", l); bpy.context.scene.collection.objects.link(lo); lo.location = (x, y, z + 0.6)
+
+
+def scatter(F, height, area=(-14, 14, -0.4, 14), tufts=220, flowers=90, bushes=14, shrooms=12, keep=((0, 1.5, 2.2),)):
+    """Game-level ground cover: grass tufts, flowers, bushes and mushrooms over the near ground,
+    kept clear of the stage spots in `keep` ((x, y, radius))."""
+    def ok(x, y):
+        return all((x - kx) ** 2 + (y - ky) ** 2 > r * r for kx, ky, r in keep)
+    def spot():
+        for _ in range(20):
+            x = random.uniform(area[0], area[1]); y = random.uniform(area[2], area[3])
+            if ok(x, y):
+                return x, y, height(x, y)
+        return None
+    for fn, n in ((tuft, tufts), (flower, flowers), (bush, bushes), (mushroom, shrooms)):
+        for _ in range(n):
+            p = spot()
+            if p:
+                fn(F, p)
+
+
+def valley(frames=600, lake=True, cabins=2, pines=70, leafy=14, rocks=34, clouds=5, mountains=True, detail=1.0,
+           jetty_at=(-5.5, -0.6), fire_at=None, fence_on=True):
     """A low-poly valley like a storybook game level: a lake in front, a grassy bank where the hero
     stands (about (0, 1.5)), rocks along the shore, cabins left and right, a pine forest rising
     behind, autumn trees, faceted mountains and chunky clouds. Returns the Facets mesh object."""
@@ -405,6 +539,15 @@ def valley(frames=600, lake=True, cabins=2, pines=70, leafy=14, rocks=34, clouds
     for k in range(leafy):
         x = random.choice((-1, 1)) * random.uniform(3.5, 20); y = random.uniform(1, 20)
         leaf_tree(F, (x, y, height(x, y) - 0.1), random.uniform(2.2, 3.6))
+    if detail:
+        scatter(F, height, tufts=int(220 * detail), flowers=int(90 * detail), bushes=int(14 * detail), shrooms=int(12 * detail))
+        path(F, (0.6, 0.2, height(0.6, 0.2)), (-6.5, 6.5, height(-6.5, 6.5)))
+        if fence_on:
+            fence(F, (5.0, 3.0, height(5, 3)), (11.0, 5.5, height(11, 5.5)))
+        if lake and jetty_at:
+            jetty(F, (jetty_at[0], jetty_at[1], -0.15))
+        if fire_at:
+            campfire(F, (fire_at[0], fire_at[1], height(*fire_at)))
     if mountains:
         for k in range(9):
             F.ico((random.uniform(-70, 70), random.uniform(75, 95), -6), random.uniform(18, 30),

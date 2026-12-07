@@ -23,7 +23,11 @@ The skill gives you a look and a kit of parts. It is not a fixed scene. For each
 
 **Colour.** Soft, natural storybook colours (`filmi.LOW`): yellow-green grass, warm brown wood, grey-brown rocks, deep green pines, autumn gold and orange trees, dark or red roofs, white clouds, blue-grey mountains, a teal lake. Each face is shaded slightly differently (the Facets `var`), which is what makes it read as low poly. Gold stays for the buddy and coins. No neon.
 
-**Light.** Daylight: a clear blue sky gradient (`filmi.day_sky()`), a warm low sun with soft shadows (`filmi.sun(elev, azim)`), a soft key on the buddy. Exposure about -0.35 so the bright sky doesn't wash out. Golden hour or dusk with lit cabin windows are fine for a mood change; keep the sky deep enough at the top that the white text reads.
+**Detail (Noir-level density, still low-poly).** Shapes stay chunky and faceted, but the world is as full as a polished indie game. `filmi.valley(detail=1.0)` scatters grass tufts, flowers, bushes and mushrooms over the near ground (`filmi.scatter`, keeping the stage clear), lays a stepping-stone path (`filmi.path`), a rustic fence (`filmi.fence`), a plank jetty with a rowboat (`filmi.jetty`) and, for dusk, a campfire with a real warm light (`filmi.campfire`, `fire_at=(x, y)`). Every new place (desert canyon, snowy village, beach, farm, floating islands) gets the same density from these pieces and your own `F.ico/cone/box` shapes, all in one Facets mesh.
+
+**Finish.** Call `filmi.look()` once after `render.setup()`: AgX medium-high contrast, warm sunlit highlights and slightly cool shadows, soft bloom on the brightest faces, a gentle vignette and a faint grain. Prefer a low sun (`filmi.sun(strength=3.6, elev=22, azim=-48, col="FFD6A0")`) for long shadows that show off the facets.
+
+**Light.** Daylight: a clear blue sky gradient (`filmi.day_sky()`), a warm low sun with soft shadows (`filmi.sun(elev, azim)`), a soft key on the buddy. `filmi.look()` sets exposure -0.35 so the bright sky doesn't wash out. Golden hour or dusk with lit cabin windows are fine for a mood change; keep the sky deep enough at the top that the white text reads.
 
 **Camera.** Portrait, 26 mm, low, near the ground just in front of the buddy so the world opens up behind it, f/4 (low-poly worlds look best mostly sharp). Slow push-ins, rises and orbits (`kit.move`), a `kit.punch` on the big line, `filmi.whip` for one fast reveal. One camera, no hard cuts. For a loop ending, key the camera back to its frame-1 pose.
 
@@ -49,7 +53,7 @@ This style does not choose what the Reel shows: counters, coin towers, number be
 ## Render settings (`render.setup`)
 - Cycles CPU, 810x1440, 30 fps, 16 samples with adaptive sampling and the OpenImageDenoise denoiser. The pipeline upscales to 1080x1920.
 - AgX with the "Medium High Contrast" look, exposure about -0.35. Motion blur on.
-- If yours goes over 35 s per frame, cut in this order: fewer pines and clouds (`valley(pines=40, clouds=3)`), a smaller ground sheet, motion blur off. The sample frame rendered in about 13 s on 4 cores. Change these for the whole video, never per machine.
+- If yours goes over 35 s per frame, cut in this order: fewer pines and clouds (`valley(pines=40, clouds=3)`), a smaller ground sheet, motion blur off. The sample frame with full detail rendered in about 15 s on 4 cores; `detail=0.5` halves the ground cover. Change these for the whole video, never per machine.
 - Keep a set under about 2,500 objects, use `kit.instance` for repeats, and put detail where the camera looks.
 - Everything is keyframed from a fixed seed, so any frame renders the same on any machine. Never use simulations or unseeded randomness.
 

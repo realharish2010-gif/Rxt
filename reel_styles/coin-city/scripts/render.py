@@ -56,13 +56,22 @@ def composite(base, top):
     out[..., 3] = 1
     return out
 
+# Optional per-style image passes (numpy, float RGBA, rows bottom-up), set by sets.py:
+# GRADE(base) runs on the set before the text goes on; FINISH(out) runs on the finished frame.
+GRADE = None
+FINISH = None
+
 def frame(main, overlay, f, outdir):
     """Writes outdir/f_####.png. Returns (seconds, set_pixels, text_pixels)."""
     t = time.time()
     a, b = os.path.join(outdir, f"_set{f}.png"), os.path.join(outdir, f"_txt{f}.png")
     _render(main, f, a); _render(overlay.scene, f, b)
     base, top = _pixels(a), _pixels(b)
+    if GRADE:
+        base = GRADE(base)
     out = composite(base, top)
+    if FINISH:
+        out = FINISH(out, f)
     _save(out, os.path.join(outdir, f"f_{f:04d}.png"))
     os.remove(a); os.remove(b)
     return time.time() - t, base, top
