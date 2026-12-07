@@ -231,6 +231,28 @@ def punch(rig, frame, strength=1.0):
         off = 0.08 * strength * math.exp(-k / 3) * math.sin(k * 2.2)
         key(cam, "location", frame + k, base + Vector((off * 0.6, off * -1.2, off)))
 
+def intro(rig, hero, f0=1, length=12):
+    """The flashy cold open, for the first ~0.5 s: the camera snaps in from a little further back and
+    kicks on arrival, gold coins burst past the lens, the neon rims flare pink/cyan and settle, and a
+    gold ring spreads under the hero as the camera lands. Frame 1 still shows the hero and the place,
+    so it works as a thumbnail. Returns the frame it ends on: start other camera moves after it."""
+    cam, tgt, _ = rig
+    bpy.context.scene.frame_set(f0)
+    base = cam.location.copy(); d = tgt.location - base
+    land = f0 + length
+    for i in range(0, length + 1, 2):   # snap in: fast ease-out
+        u = 1 - (1 - i / length) ** 3
+        key(cam, "location", f0 + i, base - d * 0.2 * (1 - u))
+    punch(rig, land, 0.9)
+    flyby(f0, base, n=22, life=16)
+    h = Vector(hero)
+    for name, off, col in (("flare_a", Vector((3.5, 3.5, 3.5)), "FF5DA8"), ("flare_b", Vector((-3.5, 3.5, 3.5)), "4FD8FF")):
+        o = area(name, h + off, h, 0, col, 1.5)   # behind and above: lights the buddy's edges, not the road
+        for f, e in ((f0, 2400), (f0 + 3, 600), (f0 + 6, 1900), (land, 400), (land + 12, 0)):
+            o.data.energy = e; o.data.keyframe_insert("energy", frame=f)
+    shockwave((h.x, h.y, 0.05), land, r=3.0)
+    return land + 10
+
 # ---------- money props and effects ----------
 def coin(loc, r=0.5, rot=(0, 0, 0), metal="gold"):
     m = mat("gold" if metal == "gold" else "silver", 0.2, 1.0, coat=0.5)

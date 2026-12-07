@@ -99,7 +99,10 @@ class Overlay:
         fit = min(1.0, maxw * 9 / total) if total else 1.0
         root.scale = (fit,) * 3
         root["w"] = total
-        if pop and start > 1:
+        if pop == "slam" and start > 1:   # hook lines: land big and snap into place
+            for f, k in [(start, 1.45), (start + 3, 0.94), (start + 6, 1.03), (start + 8, 1.0)]:
+                kit.key(root, "scale", f, (fit * k,) * 3)
+        elif pop and start > 1:
             for f, k in [(start, 0.6), (start + 5, 1.08), (start + 9, 1.0)]:
                 kit.key(root, "scale", f, (fit * k,) * 3)
         self.items.append((objs[0][0][0], start, end, role, body))

@@ -23,7 +23,6 @@ kit.hero_lights(hero=(0, 1.2, 1.5))
 
 # --- CHARACTERS AND PROPS ---
 b = Buddy(loc=(-0.9, 1.2, 0), hat="beanie")
-kit.flyby(1, (0, -9.8, 2.4))          # cold open: coins burst past the lens
 b.hop(20)
 kit.shockwave((-0.9, 1.2, 0.05), 30)
 b.pose(1, 300, bob=1)
@@ -36,14 +35,17 @@ b.finish(FRAMES)
 
 # --- CAMERA ---
 rig = kit.camera(pos=(0, -9.8, 2.4), look=(0.1, 1.2, 2.5), focus=(0, 1.2, 1.5))
-kit.move(rig, "push_in", 1, 90, 0.8)
+after = kit.intro(rig, hero=(-0.9, 1.2, 1.5))   # flashy cold open, first ~0.5 s
+kit.move(rig, "push_in", after, 90, 0.8)
 kit.move(rig, "drift", 90, 320)
 kit.punch(rig, 330)
 kit.move(rig, "pull_back", 335, 420, 0.6)
 
 # --- TEXT (all strings and numbers come from the script given to you; these are placeholders) ---
 ov = Overlay(S)
-ov.text("[HOOK LINE]", "line", 1, 90, hi="[HOOK")
+ov.text("[HOOK LINE 1]", "line", 1, 90, y=0.13)
+ov.text("[HOOK LINE 2]", "line", 5, 90, y=0.21, hi="[KEY]", pop="slam")
+ov.text("[HOOK LINE 3]", "line", 9, 90, y=0.29, pop="slam")
 ov.text("[LABEL TEXT]", "label", 90)
 ov.counter(100, 1234567, 100, 330)
 ov.text("[SMALL PRINT LINE]", "small", 100)
