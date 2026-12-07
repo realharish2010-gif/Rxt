@@ -99,8 +99,18 @@ def helpers():
     return out
 
 
+# helpers every Reel must get whatever their scope says (the money-claims rules)
+REQUIRED = ("rxt-rules",)
+
+
 def helpers_for(style_id):
-    return [h for h in helpers() if h["scope"] == "all" or style_id in h["scope"]]
+    """Helpers for this style. Raises if a required one (REQUIRED) is missing, so no Reel is
+    ever made without the claims rules."""
+    hs = helpers()
+    missing = [r for r in REQUIRED if r not in {h["id"] for h in hs}]
+    if missing:
+        raise RuntimeError("required Reel helper missing from reel_helpers/: " + ", ".join(missing))
+    return [h for h in hs if h["scope"] == "all" or style_id in h["scope"] or h["id"] in REQUIRED]
 
 
 def settings():

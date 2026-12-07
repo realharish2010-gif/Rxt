@@ -653,6 +653,7 @@ const routes = {
     const dir = kind === "helper" ? HELPER_DIR : STYLE_DIR;
     const id = String(b.id || "");
     if (!SKILL_ID.test(id)) throw new HttpError(400, "bad id");
+    if (kind === "helper" && REQUIRED_HELPERS.includes(id)) throw new HttpError(400, "the money-claims rules helper is required for every Reel and can't be deleted");
     let name = id;
     await commit(env, async (head) => {
       const sk = await skillsAt(env, head);

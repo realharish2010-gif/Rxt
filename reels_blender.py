@@ -441,7 +441,11 @@ def direct(outdir, chosen, history, remake=None, feedback="", model="", minutes=
     (outdir / "style.json").write_text(json.dumps({"style": style["id"]}))
     (outdir / "brief.md").write_text(brief(chosen, history, remake, outdir) + feedback)
     rel = outdir.relative_to(ROOT.resolve()).as_posix()
-    helpers = styles.helpers_for(style["id"])
+    try:
+        helpers = styles.helpers_for(style["id"])
+    except RuntimeError as e:
+        print(f"::warning::{e}; no Blender Reel")
+        return None
     helper_list = "\n".join(f"- {styles.rel(h['skill'])}: {h['description']}" for h in helpers) or "- (none)"
     restyle = bool(chosen.get("restyle"))
     prompt = f"""You are making today's Instagram Reel for RXT in Blender, in the visual style "{style['name']}".
@@ -498,9 +502,11 @@ Do not render the full video and do not change any file outside {rel}/."""
         print(f"::warning::meta.json is not usable: {e}")
         return None
     old = ((chosen.get("restyle") or {}).get("meta") or {}).get("caption")
-    if old and " ".join(old.split()).lower() == " ".join(meta["caption"].split()).lower():
-        # an identical caption would let the publish step mistake the earlier post for this one
-        meta["caption"] = meta["caption"].rstrip() + "\n\nSame story, new look."
+    same = lambda a, b: " ".join(a.split()).lower()[:150] == " ".join(b.split()).lower()[:150]
+    if old and same(old, meta["caption"]):
+        # the publish step matches captions on their first 150 characters: an identical start would
+        # let it mistake the earlier post for this one
+        meta["caption"] = "Same story, new look. " + meta["caption"].lstrip()
         (outdir / "meta.json").write_text(json.dumps(meta, indent=2, ensure_ascii=False))
     bad = text_check(outdir)
     if bad:
@@ -535,7 +541,8 @@ def text_check(folder):
                 walk(x)
     walk(meta)
     norm = lambda t: re.sub(r"\s+", " ", t).strip().lower()
-    words = "\n".join(norm(t) for t in texts + exact)
+    words = "\n".join(norm(t) for t in texts)
+    exact = {norm(t) for t in exact}   # a bare number in meta matches only that whole number
     digits = "\n".join([re.sub(r"\D", "", t) for t in texts] + nums)
     try:
         tree = ast.parse((folder / "scene.py").read_text())
@@ -550,7 +557,7 @@ def text_check(folder):
             a = node.args[0]
             if not (isinstance(a, ast.Constant) and isinstance(a.value, str)):
                 bad.append(f"line {node.lineno}: text must be a plain string")
-            elif norm(a.value) not in words:
+            elif norm(a.value) not in words and norm(a.value) not in exact:
                 bad.append(f"line {node.lineno}: {a.value!r}")
         elif name == "counter" and len(node.args) >= 2:
             for a in node.args[:2]:
