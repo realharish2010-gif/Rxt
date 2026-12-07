@@ -8,7 +8,7 @@
   "topic_area": "budgeting",
   "angle": "educational",
   "format": "reel",
-  "hook": "“Beta, salary kitna?”",
+  "hook": "\u201cBeta, salary kitna?\u201d",
   "local_day": "2026-12-07",
   "reel_genre": "desi-family-drama",
   "reel_visual_style": "tiny-money-world",
@@ -28,7 +28,7 @@
     "style": "Tiny money world (the default style)",
     "idea": "Claude invents a new Reel in the genre 'Desi family drama' (taking turns (the genre used least recently))"
   },
-  "caption": "Which relative do YOU have: Salary Aunty or Sharma ji's Uncle? 😅 Tell us below 👇\nA calm answer starts with paying yourself first, even a small amount. Just an example: ₹5,000 a month is ₹60,000 in a year of plain saving, no returns assumed.\nFollow RXT for better financial health.\n#RXT #MoneyTips #DesiFamily #SalaryDay #FinancialHealth\n\nEducational content only. This is not personalised financial advice.",
+  "caption": "Which relative do YOU have: Salary Aunty or Sharma ji's Uncle? \ud83d\ude05 Tell us below \ud83d\udc47\nA calm answer starts with paying yourself first, even a small amount. Just an example: \u20b95,000 a month is \u20b960,000 in a year of plain saving, no returns assumed.\nFollow RXT for better financial health.\n#RXT #MoneyTips #DesiFamily #SalaryDay #FinancialHealth\n\nEducational content only. This is not personalised financial advice.",
   "cover_ms": 600,
   "render": {
     "duration": 21.0,
@@ -47,5 +47,5 @@
     "model": "sonnet"
   },
   "run_id": "47827167248",
-  "posted": false
+  "posted": true
 }
