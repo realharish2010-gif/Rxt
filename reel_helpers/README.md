@@ -11,7 +11,7 @@ scope: all
 ---
 ```
 
-`scope` is `all` (every Blender style) or a comma-separated list of style ids, such as `scope: coin-city, tiny-money-world`.
+`scope` is `all` (every Blender style) or a comma-separated list of style ids, such as `scope: coin-city, coin-noir`.
 
 The starters (split from `reel3d/DIRECTOR.md`, which the old web 3D style still uses as is):
 

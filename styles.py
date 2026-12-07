@@ -51,7 +51,7 @@ def front(text):
 
 
 def title(name, sid):
-    """A readable name: skills are often named like `rxt-tiny-money-world`."""
+    """A readable name: skills are often named like `rxt-coin-city`."""
     n = (name or sid).strip()
     if re.fullmatch(r"[a-z0-9-]+", n):
         n = re.sub(r"^rxt-", "", n).replace("-", " ").capitalize()

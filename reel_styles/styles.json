@@ -1,15 +1,15 @@
 {
-  "default": "tiny-money-world",
+  "default": "cinematic-real",
   "rotate": true,
   "rotation": [
     "web-3d-coin",
+    "cinematic-real",
     "coin-city",
     "cinematic-real",
     "coin-noir",
     "iso-city",
     "lowpoly-bollywood",
     "retro-tv",
-    "tiny-money-world",
     "vinyl-toy"
   ],
   "genre_styles": {
