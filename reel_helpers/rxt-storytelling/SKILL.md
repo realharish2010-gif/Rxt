@@ -10,6 +10,32 @@ The goal: **people watch to the end, rewatch, comment and share.** Our account i
 Instagram shows each Reel to ~100-200 strangers first and only pushes the ones they finish,
 replay and share. This skill is about what the Reel says and when. The style decides the look.
 
+## A story that makes sense (Harish, 2026-12-07: "bad story, I don't understand it, it feels random")
+The look is great; what loses people is a story whose beats don't connect. Every Reel must be a
+real story where each moment is **caused by** the one before it.
+- **Write the story spine first**, before any scene or text, as a chain of beats joined only by
+  **"so"** or **"but"**, never "and then": "Buddy gets a raise, SO he plans to save it, BUT his
+  friend pushes upgrades, SO the raise is gone, BUT he rewinds and saves first, SO he ends with
+  ₹60,000." Put it in `meta.json` as `"spine"`. If two beats can only be joined by "and then",
+  one of them is random: cut it or make it a consequence.
+- **One character, one want, from the start.** By the end of the setup the viewer knows who the
+  story is about, what they want and what's in the way. Everything after is about that want.
+- **The hook is a promise; the ending keeps it.** The question or situation in the first seconds
+  is exactly what the payoff answers, in so many words. Never end on a different point than the
+  one you opened with.
+- **Set up before you pay off, pay off what you set up.** Any person, number, object or place
+  that matters later is shown earlier with a reason to care; anything you introduce comes back.
+  Nothing appears out of nowhere at the end (no new character, rule or number in the payoff).
+- **Introduce before you use.** Never show a name, label or number before the viewer knows what
+  it is and why it matters ("Who is Rohan? Why ₹8 lakh?"). Say it in the line where it appears.
+- **The money point comes out of the story.** The turn should be a money choice the character
+  makes (or avoids), and the payoff is its result. Don't bolt a lesson onto a story it doesn't
+  follow from.
+- **Show time and jumps clearly.** When time passes or the story rewinds, say so on screen
+  ("3 months later", "Rewind: day 1") so the viewer never loses the thread.
+- **A twist must be fair**: surprising, but it makes sense looking back, because the clues were
+  there.
+
 ## The idea
 - **Invent it every time**: your own story, characters, setting and structure, clearly different
   from the recent Reels in the brief (unless the brief says it is a sequel or a restyle; then
@@ -50,7 +76,15 @@ comments, then 1 to 3 short lines (the disclaimer if growth is shown), then **3 
 No step-by-step lists.
 
 ## Before you finish, watch it like a viewer
-Look at the stills sheet as a stranger scrolling past and score each out of 10 in
-`critique.md` with one line of evidence: hook (must be 9+), personality, motion and pacing,
-readability, story and payoff, polish, one idea. Fix the lowest and look again, until the hook
-is 9+ and the rest 8+ (or after 3 rounds, keeping the best version).
+First the **story test**, on the words alone: read the hook and the `on_screen` lines in order,
+as someone who has never seen RXT, and write in `critique.md` what happens, beat by beat, joined
+with "so" and "but". Check: is every link a "so" or a "but" (no "and then")? Does each beat
+follow from the one before? Is every name, number and object introduced before it's used? Does
+the ending answer the hook? Does nothing new appear in the payoff? Fix the words until all are
+yes, before working on the look.
+
+Then look at the stills sheet as a stranger scrolling past and score each out of 10 in
+`critique.md` with one line of evidence: hook, **story (does every beat follow from the last,
+and could a stranger retell it?)**, personality, motion and pacing, readability, payoff,
+polish, one idea. Fix the lowest and look again, until the hook and story are 9+ and the rest
+8+ (or after 3 rounds, keeping the best version).
