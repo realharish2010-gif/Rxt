@@ -27,7 +27,8 @@ starts, so past days keep the plan they had (the weekly recap and alerts stay ri
     {"from": {"2026-12-01": {"morning": {"format": "reel", "type": "auto"},
                              "evening": {"format": "carousel", "type": "promotional"}}}}
 A slot may also name a Reel "genre" (genres.py; Harish, 2026-12-06): the genre a Reel made in that
-slot follows ("auto" or missing = take turns). A plan lists only the slots that run; a slot left
+slot follows ("auto" or missing = take turns), and a Reel visual "style" (styles.py; Harish,
+2026-12-07; "auto" or missing = the default style). A plan lists only the slots that run; a slot left
 out is off ({} = no posts). "auto" lets the
 bot decide as before. With no file, or before the first change, every slot runs and the bot
 decides everything.
@@ -133,6 +134,9 @@ def _clean(day_value):
         genre = str(v.get("genre") or "auto").strip().lower()  # Reel genre (genres.py): "auto" or a genre id
         if genre != "auto":
             out[name]["genre"] = genre
+        style = str(v.get("style") or "auto").strip().lower()  # Reel visual style (styles.py): "auto" or a style id
+        if style != "auto":
+            out[name]["style"] = style
     return out
 
 

@@ -9,6 +9,9 @@ a render on one machine.
 Nothing here can cost a post: if a helper can't be started, fails, or is too slow, the calendar
 run renders that part itself (see Farm.takeover).
 
+Blender Reels (reels_blender.py) use the same helpers with engine "blender": each one installs
+Blender's Python module and renders its stretch of scene.py.
+
 How a helper gets the scene: scene.js is not in git yet while the Reel is being made, so the run
 pushes a throwaway commit with the post's folder to refs/render/<tag> (not a branch, so nothing
 else sees it) and deletes it when the render is done.
@@ -80,8 +83,9 @@ class Farm:
     parts: {k: (start, end)} for the helpers. takeover(k, start, end) is called (once per part)
     when a helper can't deliver, so the caller renders that part itself."""
 
-    def __init__(self, scene, parts, blur, browsers, tmp, takeover, started_minutes=8, done_minutes=30):
+    def __init__(self, scene, parts, blur, browsers, tmp, takeover, started_minutes=8, done_minutes=30, engine="web3d"):
         self.scene, self.parts, self.blur, self.browsers = pathlib.Path(scene).resolve(), parts, blur, browsers
+        self.engine = engine  # web3d (scene.js in a browser) or blender (scene.py, reels_blender.py)
         self.tmp, self.takeover = pathlib.Path(tmp), takeover
         self.repo = os.environ["GITHUB_REPOSITORY"]
         self.tag = f"{os.environ.get('GITHUB_RUN_ID', 'local')}-{os.environ.get('GITHUB_RUN_ATTEMPT', '1')}-{int(time.time()) % 100000}"
@@ -104,7 +108,8 @@ class Farm:
             for k, (a, b) in self.parts.items():
                 _gh("POST", f"/repos/{self.repo}/actions/workflows/{WORKFLOW}/dispatches", json={"ref": ref, "inputs": {
                     "ref": f"refs/render/{self.tag}", "scene": rel, "start": str(a), "end": str(b),
-                    "blur": str(self.blur), "browsers": str(self.browsers), "title": self.title(k), "name": f"frames-{self.tag}-{k}"}})
+                    "blur": str(self.blur), "browsers": str(self.browsers), "title": self.title(k), "name": f"frames-{self.tag}-{k}",
+                    "engine": self.engine}})
         except Exception as e:
             print(f"::warning::Could not start the render helpers ({str(e)[:300]}); rendering on this machine only")
             drop_scene(self.tag)

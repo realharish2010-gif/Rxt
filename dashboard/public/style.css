@@ -1603,11 +1603,15 @@ body.app .rxt-beam.baked, body.app .rxt-beam.baked > * { animation: none; }
 .q-off { border-style: dotted; }
 
 /* ---------------------------------------------------------------- Overview: today at a glance (2026-12-01)
-   Numbers on one even row (Posted today, Last post, Bot right now, Followers when live), then the two
-   settings as an even pair below, so no row is left half empty. Phones: the numbers pair up and the
+   Numbers on one even row (Posted today, Last post, Bot right now, Followers when live), then the three
+   settings in a row below (two plus one full row on narrower screens), so no row is left half empty. Phones: the numbers pair up and the
    last post takes a full row; the settings stack. */
 body.app .tiles.ov-stats { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); margin-bottom: 14px; }
-body.app .tiles.ov-controls { grid-template-columns: 1fr 1fr; }
+body.app .tiles.ov-controls { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 1180px) {  /* the three settings: a pair, then Reel style across the full width */
+  body.app .tiles.ov-controls { grid-template-columns: 1fr 1fr; }
+  body.app .ov-controls .ov-control:nth-child(3) { grid-column: 1 / -1; }
+}
 body.app .ov-stats .tile { min-height: 132px; }
 body.app .ov-last .sub { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 body.app .ov-stats .tile .sub { margin-top: auto; padding-top: 6px; }
@@ -1620,6 +1624,7 @@ body.app .ov-control > .sub { flex: 1 1 180px; margin-top: 10px !important; }
   body.app .ov-stats .ov-last { grid-column: 1 / -1; order: 3; min-height: 0; }
   body.app .ov-stats #followers-tile { order: 4; }
   body.app .tiles.ov-controls { grid-template-columns: 1fr; }
+  body.app .ov-controls .ov-control:nth-child(3) { grid-column: auto; }
 }
 
 /* ---------------------------------------------------------------- Reel genres page */
@@ -1632,3 +1637,16 @@ body.app .ov-control > .sub { flex: 1 1 180px; margin-top: 10px !important; }
 .genre-help { padding-left: 18px; margin: 8px 0 0; display: grid; gap: 6px; }
 .genre-select, body.app .genre-select { background: #050505; color: #eee; border: 1px solid rgba(198, 198, 198, 0.4); border-radius: 7px; padding: 8px 10px; font: inherit; font-size: 13px; width: 100%; }
 .genre-used { display: inline-block; margin-left: 6px; font-size: 11.5px; padding: 2px 8px; border-radius: 999px; border: 1px solid rgba(47, 191, 113, 0.5); color: #8fe3b4; vertical-align: 1px; }
+
+/* ---------------------------------------------------------------- Reel styles page */
+.style-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+.style-card { display: flex; flex-direction: column; gap: 10px; }
+.style-grid > .card + .card, body.app .style-grid > .card + .card { margin-top: 0; }
+.style-card.is-default { border-color: rgba(47, 191, 113, 0.55); }
+.style-sample { aspect-ratio: 9 / 16; max-height: 260px; width: auto; margin: 0 auto 4px; height: 260px; border-radius: 10px; background: rgba(255, 255, 255, 0.04); border: 1px solid var(--border-soft); display: grid; place-items: center; align-content: center; gap: 6px; overflow: hidden; }
+.style-sample video { width: 100%; height: 100%; object-fit: cover; }
+.style-play { width: 52px; height: 52px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.5); background: rgba(0, 0, 0, 0.4); color: #fff; font-size: 18px; cursor: pointer; }
+.style-play:hover { background: rgba(255, 255, 255, 0.12); }
+.style-desc { margin: 0; }
+.scope-ticks { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; margin-top: 8px; }
+.check-inline { display: inline-flex; gap: 6px; align-items: center; font-size: 13px; cursor: pointer; }

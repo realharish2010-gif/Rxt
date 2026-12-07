@@ -49,6 +49,12 @@ DEFAULTS = {
     # machines share the frames (1 = only the calendar run's own), each running this many browsers
     "render_machines": 5,
     "render_browsers": 2,
+    # Blender styles (reels_blender.py; Harish, 2026-12-07): GitHub machines sharing the frames
+    # (a public repo can run 20 jobs at once), minutes one helper gets for its stretch before this
+    # machine takes it over, and the most the whole render may take
+    "blender_machines": 16,
+    "blender_part_minutes": 75,
+    "blender_render_minutes": 110,
     # where Reel ideas come from: "invent" (Harish, 2026-12-06) = Claude invents an original concept
     # every time, plus sequels of winners ("bank", the old idea bank, now means the same);
     # "own" = the day's plan minus news/promo; "shared" = the day's plan as it is
@@ -223,6 +229,10 @@ def build(history, chosen, ask, outdir, remake=None):
     """Claude directs a brand-new 3D Reel (reels3d.py). Returns (script, render info, quality) or
     None, and then the slot posts a carousel instead. Gemini never makes Reels (Harish, 2026-11-30)."""
     import reels3d
+    style = chosen.get("style")
+    if style and style.get("engine") == "blender":  # a Blender visual style (styles.py, reels_blender.py)
+        import reels_blender
+        return reels_blender.build(history, chosen, ask, outdir, remake)
     return reels3d.build(history, chosen, ask, outdir, remake)
 
 

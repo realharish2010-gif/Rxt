@@ -32,6 +32,14 @@ on:
         description: "Reel genre id from reel_genres/ (auto = the slot plan's genre, or take turns)"
         type: string
         default: auto
+      style:
+        description: "Reel visual style id from reel_styles/ (auto = the slot plan's style, or the default)"
+        type: string
+        default: auto
+      restyle:
+        description: "Remake this earlier Reel (its posts/ folder name) in the style above: same story, new look"
+        type: string
+        default: ""
       test:
         description: "Test run: make the post but don't post it or save it (download a Reel from this run's page)"
         type: boolean
@@ -97,7 +105,10 @@ jobs:
           ref: ${{ github.ref }}  # branch tip, so a run queued behind another sees its commits
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          # 3.13 is for Blender's Python module (Blender Reel styles, reels_blender.py); 3.12, listed last, stays the default
+          python-version: |
+            3.13
+            3.12
       - name: Is a post due?
         id: due
         run: |
@@ -127,6 +138,7 @@ jobs:
       - name: Refresh news, search trends and similar accounts
         if: steps.due.outputs.slot != ''
         continue-on-error: true  # never block a post if a feed or Instagram fails
+        timeout-minutes: 15      # it once hung for 45+ minutes and held up the whole slot
         run: python main.py trends
         env:
           SLOT: ${{ steps.due.outputs.slot }}
@@ -139,8 +151,10 @@ jobs:
         env:
           SLOT: ${{ steps.due.outputs.slot }}
           POST_TIME: ${{ steps.due.outputs.time }}
-          FORMAT: ${{ inputs.format }}
+          FORMAT: ${{ inputs.restyle != '' && 'reel' || inputs.format }}  # a remake is always a Reel
           GENRE: ${{ inputs.genre }}
+          STYLE: ${{ inputs.style }}
+          RESTYLE: ${{ inputs.restyle }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           # Claude subscription login for Claude Code (made with `claude setup-token`); without it the
           # Reel slot posts a carousel instead (Gemini never makes Reels)
@@ -164,6 +178,17 @@ jobs:
           git commit -m "New carousel $(date -u +%F) ${{ steps.due.outputs.slot }}" || true
           # main may have moved on (a merged PR) while the post was being made
           for i in 1 2 3 4; do git push -q && exit 0; echo "Push refused (main moved on), rebasing and retrying"; git pull --rebase -q || { git rebase --abort; exit 1; }; sleep 5; done
+          exit 1
+      - name: Keep the Claude usage log when a remake fails
+        # a failed "remake in another style" stops Generate, so Commit slides is skipped, but the
+        # Claude it used still counts toward the weekly Reel budget
+        if: failure() && inputs.restyle != '' && !inputs.test
+        run: |
+          git config user.name "carousel-bot"
+          git config user.email "carousel-bot@users.noreply.github.com"
+          git add claude_usage.json 2>/dev/null || exit 0
+          git commit -m "Claude usage of a failed Reel remake" || exit 0
+          for i in 1 2 3 4; do git push -q && exit 0; git pull --rebase --autostash -q || { git rebase --abort; exit 1; }; sleep 5; done
           exit 1
       - name: Is the post a Reel made by an earlier run?
         id: reel
