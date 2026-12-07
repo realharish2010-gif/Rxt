@@ -1,5 +1,5 @@
 """Text on its own overlay layer: always sharp, never hidden by the city or blurred by depth of field.
-RXT green, heavy, with a dark drop shadow; one word per line may be highlighted in gold (`hi=`)."""
+RXT green, heavy, with a thick dark outline and a soft drop shadow; one word per line may be highlighted in gold (`hi=`)."""
 import bpy
 import kit
 
@@ -38,14 +38,21 @@ class Overlay:
         if name in bpy.data.materials:
             return bpy.data.materials[name]
         m = bpy.data.materials.new(name); m.use_nodes = True; nt = m.node_tree
-        em = nt.nodes.new("ShaderNodeEmission"); em.inputs["Color"].default_value = kit.rgb(col)
-        nt.links.new(em.outputs[0], nt.nodes["Material Output"].inputs["Surface"])
+        em = nt.nodes.new("ShaderNodeEmission")
+        em.inputs["Color"].default_value = kit.rgb({"outline": "06120C", "shadow": "000000", "plate": "05070A"}.get(col, col))
+        out = em.outputs[0]
+        if col in ("shadow", "plate"):   # see-through black
+            tr = nt.nodes.new("ShaderNodeBsdfTransparent"); mx = nt.nodes.new("ShaderNodeMixShader")
+            mx.inputs["Fac"].default_value = 0.6 if col == "shadow" else 0.55
+            nt.links.new(tr.outputs[0], mx.inputs[1]); nt.links.new(em.outputs[0], mx.inputs[2]); out = mx.outputs[0]
+        nt.links.new(out, nt.nodes["Material Output"].inputs["Surface"])
         return m
 
     def _word(self, root, body, size, col, start, end):
-        """Face + shadow for one run of text. Returns [face, shadow]."""
+        """Face, outline and shadow for one run of text. Returns [face, outline, shadow]."""
         out = []
-        for z, off, bold, c in [(0.2, 0.0, 0.0, col), (0.0, 0.07, 0.06, "shade")]:
+        # face, a thick dark outline hugging the letters, then a soft drop shadow below
+        for z, off, bold, c in [(0.3, 0.0, 0.0, col), (0.2, 0.0, 0.16, "outline"), (0.1, 0.12, 0.22, "shadow")]:
             cu = bpy.data.curves.new("t", "FONT"); cu.body = body; cu.font = self.font
             cu.align_x = "LEFT"; cu.align_y = "CENTER"; cu.size = size * 16
             cu.offset = bold * size * 16 * 0.5
@@ -56,7 +63,7 @@ class Overlay:
             out.append(o)
         return out
 
-    def text(self, body, role="line", start=1, end=None, y=None, color=None, hi=None, pop=True, x=0.0, maxw=MAXW):
+    def text(self, body, role="line", start=1, end=None, y=None, color=None, hi=None, pop=True, x=0.0, maxw=MAXW, plate=True):
         """One centred line. hi="word" paints that word gold (one per line, the key word)."""
         size, dy, col = ROLES[role]
         col = color or col
@@ -78,6 +85,16 @@ class Overlay:
             for part in o:
                 part.location.x += cx
             cx += w
+        if plate:   # a soft see-through dark plate behind the line, so it reads on any background
+            h = size * 16
+            bpy.ops.mesh.primitive_cube_add(size=1, location=(0, -h * 0.04, -0.5))
+            pl = bpy.context.object
+            bpy.context.scene.collection.objects.unlink(pl); self.scene.collection.objects.link(pl)
+            pl.scale = (total + h * 0.9, h * 1.45, 0.1)
+            bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
+            bv = pl.modifiers.new("round", "BEVEL"); bv.width = h * 0.4; bv.segments = 6; bv.affect = "EDGES"
+            pl.data.materials.append(self._mat("plate")); pl.parent = root
+            kit.show_between(pl, start, end)
         fit = min(1.0, maxw * 9 / total) if total else 1.0
         root.scale = (fit,) * 3
         root["w"] = total
