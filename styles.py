@@ -30,7 +30,7 @@ HELPERS = ROOT / "reel_helpers"
 SETTINGS = DIR / "styles.json"
 ID = re.compile(r"^[a-z0-9][a-z0-9-]{0,47}$")
 ENGINES = ("blender", "web3d")
-FALLBACK = "web-3d-coin"  # the Three.js Reels, until a Blender style is made the default
+FALLBACK = "web-3d-coin"  # the old Three.js Reels, only if styles.json names no style that exists
 
 
 def front(text):
