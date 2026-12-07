@@ -35,7 +35,7 @@ Whatever the place, keep these from the look rules below: night, depth with lit 
 
 **Energy.** Coins fly past the lens on the first frames (`kit.flyby`). Use a shockwave ring on landings (`kit.shockwave`), confetti on the big reveal (`kit.confetti`, at most twice) and a soft gold sunburst behind a reveal (`kit.rays`). The first frame must already read as a thumbnail, so have the buddy and the place visible on frame 1.
 
-**Type** (`typography.Overlay`). Big Poppins Bold in RXT green (`rxt_green`) with a thick dark outline and a soft drop shadow, centred, on its own layer so it is always sharp. One key word per line can be gold (`hi="word"`). Big numbers use role `hero`, and ₹ always uses Indian grouping (`typography.inr`). Show one huge number at a time.
+**Type** (`typography.Overlay`). Big Poppins Bold in RXT green (`rxt_green`) with a thin dark edge, a soft blurred shadow and a soft green glow behind it, centred, on its own layer so it is always sharp. One key word per line can be gold (`hi="word"`). Big numbers use role `hero`, and ₹ always uses Indian grouping (`typography.inr`). Show one huge number at a time.
 
 | Role | Size (share of height) | Default y from top |
 |---|---|---|

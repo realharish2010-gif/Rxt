@@ -1,5 +1,5 @@
 """Text on its own overlay layer: always sharp, never hidden by the city or blurred by depth of field.
-RXT green, heavy, with a thick dark outline and a soft drop shadow; one word per line may be highlighted in gold (`hi=`)."""
+RXT green, heavy, with a thin dark edge, a soft blurred shadow and a green glow (render.frame); one word per line may be highlighted in gold (`hi=`)."""
 import bpy
 import kit
 
@@ -49,10 +49,11 @@ class Overlay:
         return m
 
     def _word(self, root, body, size, col, start, end):
-        """Face, outline and shadow for one run of text. Returns [face, outline, shadow]."""
+        """Face and thin outline for one run of text. Returns [face, outline]."""
         out = []
-        # face, a thick dark outline hugging the letters, then a soft drop shadow below
-        for z, off, bold, c in [(0.3, 0.0, 0.0, col), (0.2, 0.0, 0.16, "outline"), (0.1, 0.12, 0.22, "shadow")]:
+        # face and a thin dark edge; the soft shadow and the glow are added when frames are
+        # composited (render.frame), blurred from this layer's shape
+        for z, off, bold, c in [(0.3, 0.0, 0.0, col), (0.2, 0.0, 0.05, "outline")]:
             cu = bpy.data.curves.new("t", "FONT"); cu.body = body; cu.font = self.font
             cu.align_x = "LEFT"; cu.align_y = "CENTER"; cu.size = size * 16
             cu.offset = bold * size * 16 * 0.5
@@ -63,7 +64,7 @@ class Overlay:
             out.append(o)
         return out
 
-    def text(self, body, role="line", start=1, end=None, y=None, color=None, hi=None, pop=True, x=0.0, maxw=MAXW, plate=True):
+    def text(self, body, role="line", start=1, end=None, y=None, color=None, hi=None, pop=True, x=0.0, maxw=MAXW, plate=False):
         """One centred line. hi="word" paints that word gold (one per line, the key word)."""
         size, dy, col = ROLES[role]
         col = color or col
