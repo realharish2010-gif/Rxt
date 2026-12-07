@@ -771,5 +771,27 @@
     "media_id": "17916585192571777",
     "forced": false,
     "at": "2026-12-06T14:39:44+00:00"
+  },
+  {
+    "day": "2026-12-07",
+    "folder": "2026-12-07_063918",
+    "topic": "Money myth: a 50% loss is won back by a 50% gain",
+    "template": "reel",
+    "hook": "Lose 50%. Gain 50%. Even!",
+    "content_type": "worked example with numbers",
+    "hook_style": "direct question",
+    "topic_area": "saving",
+    "angle": "educational",
+    "slot": "midday",
+    "post_time": "12:30",
+    "local_day": "2026-12-07",
+    "format": "reel",
+    "reel_genre": "myth-busted",
+    "reel_engine": "3d",
+    "reel_director": "claude",
+    "reel_format": "Money myth, busted: confident myth, one maths check, the real picture, one thing to do, which-myth question",
+    "media_id": "18081834407726962",
+    "forced": false,
+    "at": "2026-12-07T07:04:22+00:00"
   }
 ]

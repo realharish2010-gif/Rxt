@@ -25,7 +25,7 @@
     "format": "the day's plan gives the midday slot a Reel",
     "idea": "Claude invents a new Reel in the genre 'Money myth, busted' (taking turns (the genre used least recently))"
   },
-  "caption": "Which money myth did you believe the longest? 👇 Tell us in the comments.\nLose 50%, then gain 50%? It isn't back to even: ₹1,00,000 → ₹50,000 → ₹75,000. To get back, ₹50,000 has to double (+100%).\nRound-number example for learning only. Not a forecast, advice or a promise of returns.\n#MoneyMyths #FinancialLiteracy #PersonalFinance #RXT\n\nEducational content only. This is not personalised financial advice.",
+  "caption": "Which money myth did you believe the longest? \ud83d\udc47 Tell us in the comments.\nLose 50%, then gain 50%? It isn't back to even: \u20b91,00,000 \u2192 \u20b950,000 \u2192 \u20b975,000. To get back, \u20b950,000 has to double (+100%).\nRound-number example for learning only. Not a forecast, advice or a promise of returns.\n#MoneyMyths #FinancialLiteracy #PersonalFinance #RXT\n\nEducational content only. This is not personalised financial advice.",
   "cover_ms": 1300,
   "render": {
     "duration": 20.6,
@@ -44,5 +44,5 @@
     "model": "sonnet"
   },
   "run_id": "47765266460",
-  "posted": false
+  "posted": true
 }
