@@ -8,7 +8,7 @@ from mathutils import Vector
 FONT = os.path.join(os.path.dirname(__file__), "..", "assets", "Poppins-Bold.ttf")
 PAL = dict(gold="FFC43D", gold_deep="E39A12", gold_rim="C98A1A", silver="C9D1DA", silver_deep="8D97A3",
            white="FFFFFF", cream="FFF4DC", ink="17181C", shade="0B0C10", glove="F7F7F2",
-           green="18B36B", green_deep="0B5E3A", mint="7CF5B8", coral="FF6B6B", sky="0A1030",
+           green="18B36B", rxt_green="2BD97F", green_deep="0B5E3A", mint="7CF5B8", coral="FF6B6B", sky="0A1030",
            asphalt="121317", concrete="4E4F55", warm="FFC98A", cool="CFE0FF", amber="FF9F3A",
            neon_pink="FF2D7A", neon_cyan="22E1FF", neon_violet="8B5CF6", neon_lime="9BFF3B", red="FF2A2A")
 

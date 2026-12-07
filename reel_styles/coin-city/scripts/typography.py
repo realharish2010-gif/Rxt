@@ -1,12 +1,12 @@
 """Text on its own overlay layer: always sharp, never hidden by the city or blurred by depth of field.
-White, heavy, with a dark drop shadow; one word per line may be highlighted in gold (`hi=`)."""
+RXT green, heavy, with a dark drop shadow; one word per line may be highlighted in gold (`hi=`)."""
 import bpy
 import kit
 
 # Roles: (cap size as fraction of frame height, default y from top, colour)
-ROLES = {"label": (0.034, 0.17, "white"), "hero": (0.09, 0.25, "gold"),
-         "line": (0.044, 0.19, "white"), "small": (0.025, 0.34, "cream"),
-         "tag_a": (0.032, 0.40, "mint"), "tag_b": (0.032, 0.40, "coral")}
+ROLES = {"label": (0.042, 0.17, "rxt_green"), "hero": (0.105, 0.25, "rxt_green"),
+         "line": (0.054, 0.19, "rxt_green"), "small": (0.03, 0.34, "rxt_green"),
+         "tag_a": (0.038, 0.40, "mint"), "tag_b": (0.038, 0.40, "coral")}
 SAFE_TOP, SAFE_BOTTOM, MAXW = 0.12, 0.62, 0.86   # below 0.62 stays free for captions
 
 def inr(n):
