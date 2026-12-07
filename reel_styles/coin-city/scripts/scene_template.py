@@ -1,0 +1,48 @@
+"""Copy to scene.py and edit only the marked blocks. Run through the pipeline:
+python reels_blender.py run <folder> -- --check 1,150,330,600 --out test
+python reels_blender.py run <folder> -- --start 1 --end 40 --out frames
+"""
+import os, sys
+SKILL = os.environ.get("STYLE_SKILL", os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, SKILL)
+import kit, city, render
+from buddy import Buddy
+from typography import Overlay
+
+FRAMES = 600            # round(duration * 30)
+kit.reset(seed=7)       # change the seed per Reel for a different city layout
+S = render.setup(frames=FRAMES)
+
+# --- SET (vary per Reel: street or rooftop, density, cars, people) ---
+city.street(frames=FRAMES, cars=10, people=8)
+kit.night_sky()
+kit.hero_lights(hero=(0, 1.2, 1.5))
+
+# --- CHARACTERS AND PROPS ---
+b = Buddy(loc=(-0.9, 1.2, 0), hat="beanie")
+kit.flyby(1, (0, -9.8, 2.4))          # cold open: coins burst past the lens
+b.hop(20)
+kit.shockwave((-0.9, 1.2, 0.05), 30)
+b.pose(1, 300, bob=1)
+b.mood("happy", 1); b.mood("shocked", 330); b.mood("grin", 344)
+b.pose(300, FRAMES, cheer=1)
+kit.tower(1.3, 1.4, 22, grow=(60, 330))
+kit.confetti((0.2, 1.2, 2.2), 330)
+kit.rays((0.2, 6, 3.4), 330)
+b.finish(FRAMES)
+
+# --- CAMERA ---
+rig = kit.camera(pos=(0, -9.8, 2.4), look=(0.1, 1.2, 2.5), focus=(0, 1.2, 1.5))
+kit.move(rig, "push_in", 1, 90, 0.8)
+kit.move(rig, "drift", 90, 320)
+kit.punch(rig, 330)
+kit.move(rig, "pull_back", 335, 420, 0.6)
+
+# --- TEXT (all strings and numbers come from the script given to you; these are placeholders) ---
+ov = Overlay(S)
+ov.text("[HOOK LINE]", "line", 1, 90, hi="[HOOK")
+ov.text("[LABEL TEXT]", "label", 90)
+ov.counter(100, 1234567, 100, 330)
+ov.text("[SMALL PRINT LINE]", "small", 100)
+
+render.run(S, ov, render.cli())
