@@ -27,7 +27,7 @@ Whatever the place, keep these from the look rules below: night, depth with lit 
 
 **Materials.** Wet asphalt with mirror puddles (`city.wet_road`). Glass windows reflect the street. Coins and any gold props are polished gold metal with a clear coat (`kit.coin`, `kit.tower`). The buddy is matte and painted. It must never be made shiny metal.
 
-**Palette** (`kit.PAL`). Navy and asphalt base, warm window amber, neon pink, cyan, violet and lime accents. Text is RXT green. Gold is for coins, the buddy and the highlighted word only. Mint and coral are only for telling two sides apart.
+**Palette** (`kit.PAL`). Navy and asphalt base, warm window amber, neon pink, cyan, violet and lime accents. Text is white. Gold is for coins, the buddy and the highlighted word only. Mint and coral are only for telling two sides apart.
 
 **Characters** (`buddy.Buddy`): the RXT coin buddy from the hand-made Reels. It has a 16-sided gold disc, a painted face, ink stick limbs, white gloves and ink shoes, and it is about 2.5 m tall. Options are `metal="silver"` for a rival, `hat="beanie"`, `shades=True` with `shades_on(frame)`, and `coin=True` for a held coin. Moods: happy grin smug determined bored shocked worried sleepy sad wink (`b.mood(name, frame)`). Body language: `b.pose(f0, f1, bob, wave, cheer, walk, point, lean)`, `b.hop`, `b.drop_in`, `b.walk_to`. Always end with `b.finish(FRAMES)`, which bakes the faces and natural blinks. Never change its shape, face, colours or limbs. At most 3 characters on screen.
 
@@ -35,17 +35,17 @@ Whatever the place, keep these from the look rules below: night, depth with lit 
 
 **Energy.** Coins fly past the lens on the first frames (`kit.flyby`). Use a shockwave ring on landings (`kit.shockwave`), confetti on the big reveal (`kit.confetti`, at most twice) and a soft gold sunburst behind a reveal (`kit.rays`). The first frame must already read as a thumbnail, so have the buddy and the place visible on frame 1.
 
-**Type** (`typography.Overlay`). Big Poppins Bold in RXT green (`rxt_green`) with a thin dark edge, a soft blurred shadow and a soft green glow behind it, centred, on its own layer so it is always sharp. One key word per line can be gold (`hi="word"`). Big numbers use role `hero`, and ₹ always uses Indian grouping (`typography.inr`). Show one huge number at a time.
+**Type** (`typography.Overlay`). Big, heavy white Poppins Black with a soft dark drop shadow just below it (no outline, no glow, no plate), centred, on its own layer so it is always sharp. One key word per line can be gold (`hi="word"`). Big numbers use role `hero`, and ₹ always uses Indian grouping (`typography.inr`). Show one huge number at a time.
 
 | Role | Size (share of height) | Default y from top |
 |---|---|---|
-| `label` | 4.2% | 0.17 |
-| `line` | 5.4% | 0.19 |
-| `hero` | 10.5% | 0.25 |
-| `small` | 3% | 0.34 |
+| `label` | 5% | 0.17 |
+| `line` | 8.2% | 0.19 |
+| `hero` | 12% | 0.25 |
+| `small` | 3.4% | 0.34 |
 | `tag_a` / `tag_b` | 3.8% | 0.40, side by side (x = -0.25 / 0.25, maxw 0.4) |
 
-Text stays between y = 0.12 and 0.62. Below that is kept free for captions. Split lines longer than about 20 characters into two calls, and keep at most 4 elements on screen. Give every element an `end` before another takes its slot. Any disclaimer in the script uses `small` and stays on screen for as long as the number it qualifies.
+Text stays between y = 0.12 and 0.62. Below that is kept free for captions. Split lines longer than about 12 characters (`line`) into stacked calls about 0.08 apart in y (e.g. 0.13, 0.21, 0.29), so a hook reads as 2 to 3 big, tight lines, and keep at most 4 elements on screen. Give every element an `end` before another takes its slot. Any disclaimer in the script uses `small` and stays on screen for as long as the number it qualifies.
 
 ## Scale and layout
 The buddy stands on the stage near the origin, at about x = -0.9. Any prop goes at x of about 1.3. In portrait, only about x = -2.2 to 2.2 is visible near the stage. This style does not choose what the Reel shows: counters, coin towers and number beats come only from the story and genre, never from this skill. If the story does use a coin tower, its height must be in true proportion to the value (cap the tall one at about 36 coins, minimum 1). Keep a set under about 2,500 objects, use `kit.instance` for repeats, and put detail where the camera looks.

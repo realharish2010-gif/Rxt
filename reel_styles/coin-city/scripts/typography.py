@@ -1,11 +1,11 @@
 """Text on its own overlay layer: always sharp, never hidden by the city or blurred by depth of field.
-RXT green, heavy, with a thin dark edge, a soft blurred shadow and a green glow (render.frame); one word per line may be highlighted in gold (`hi=`)."""
+Heavy white Poppins Black with a soft dark drop shadow (render.composite); one word per line may be highlighted in gold (`hi=`)."""
 import bpy
 import kit
 
 # Roles: (cap size as fraction of frame height, default y from top, colour)
-ROLES = {"label": (0.042, 0.17, "rxt_green"), "hero": (0.105, 0.25, "rxt_green"),
-         "line": (0.054, 0.19, "rxt_green"), "small": (0.03, 0.34, "rxt_green"),
+ROLES = {"label": (0.05, 0.17, "white"), "hero": (0.12, 0.25, "white"),
+         "line": (0.082, 0.19, "white"), "small": (0.034, 0.34, "white"),
          "tag_a": (0.038, 0.40, "mint"), "tag_b": (0.038, 0.40, "coral")}
 SAFE_TOP, SAFE_BOTTOM, MAXW = 0.12, 0.62, 0.86   # below 0.62 stays free for captions
 
@@ -49,11 +49,11 @@ class Overlay:
         return m
 
     def _word(self, root, body, size, col, start, end):
-        """Face and thin outline for one run of text. Returns [face, outline]."""
+        """The face of one run of text. Returns [face]."""
         out = []
-        # face and a thin dark edge; the soft shadow and the glow are added when frames are
-        # composited (render.frame), blurred from this layer's shape
-        for z, off, bold, c in [(0.3, 0.0, 0.0, col), (0.2, 0.0, 0.05, "outline")]:
+        # the soft drop shadow is added when frames are composited (render.composite),
+        # blurred from this layer's shape
+        for z, off, bold, c in [(0.3, 0.0, 0.0, col)]:
             cu = bpy.data.curves.new("t", "FONT"); cu.body = body; cu.font = self.font
             cu.align_x = "LEFT"; cu.align_y = "CENTER"; cu.size = size * 16
             cu.offset = bold * size * 16 * 0.5
@@ -76,7 +76,7 @@ class Overlay:
             runs = [(r, c) for r, c in ((a, col), (hi, "gold"), (b, col)) if r.strip()]
         objs = [(self._word(root, r.strip(), size, c, start, end), r) for r, c in runs]
         self.scene.view_layers[0].update()
-        space = size * 16 * 0.26
+        space = size * 16 * 0.13
         gaps = [space if (i and (runs[i - 1][0].endswith(" ") or r.startswith(" "))) else 0.0
                 for i, (o, r) in enumerate(objs)]
         widths = [o[0].dimensions.x for o, r in objs]

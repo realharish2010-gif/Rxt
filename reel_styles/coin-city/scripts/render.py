@@ -38,23 +38,19 @@ def _render(scene, frame, path):
     scene.frame_set(frame); scene.render.filepath = path
     bpy.ops.render.render(write_still=True, scene=scene.name)
 
-GLOW = (0.17, 0.85, 0.5)   # rxt_green, display values
-
 def _blur(a, radius):
     from PIL import Image, ImageFilter
     im = Image.fromarray((np.clip(a, 0, 1) * 255).astype(np.uint8), "L").filter(ImageFilter.GaussianBlur(radius))
     return np.asarray(im, np.float32) / 255
 
 def composite(base, top):
-    """Text over the set with a soft drop shadow and a soft green glow, both blurred from the text's
-    own shape (pixel rows run bottom-up, as Blender stores them)."""
+    """Text over the set with a soft dark drop shadow just below it, blurred from the text's own
+    shape (pixel rows run bottom-up, as Blender stores them)."""
     h = base.shape[0]
     al = top[..., 3]
-    shadow = np.roll(_blur(al, h * 0.006), -int(h * 0.004), axis=0) * 0.55
-    glow = _blur(al, h * 0.018)
+    shadow = np.clip(np.roll(_blur(al, h * 0.009), -int(h * 0.006), axis=0) * 1.15, 0, 0.8)
     out = base.copy()
     out[..., :3] *= (1 - shadow[..., None])
-    out[..., :3] += glow[..., None] * np.array(GLOW, np.float32) * 0.55
     a = al[..., None]
     out[..., :3] = top[..., :3] * a + out[..., :3] * (1 - a)
     out[..., 3] = 1

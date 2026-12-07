@@ -23,7 +23,7 @@ def run(main, overlay, frames, out):
         live = [(o, role, body) for o, s, e, role, body in overlay.items if s <= f and (e is None or f < e)]
         boxes = []
         for o, role, body in live:
-            y = o.parent.location.y; half = typ.ROLES[role][0] * 16 * 0.5
+            y = o.parent.location.y; half = typ.ROLES[role][0] * 16 * 0.4   # ink height, not the em box, so stacked lines may sit tight
             x = o.parent.location.x; wide = o.parent.get("w", o.dimensions.x) * o.parent.scale.x / 2
             boxes.append((y - half, y + half, body, x - wide, x + wide))
         for i, a in enumerate(boxes):
