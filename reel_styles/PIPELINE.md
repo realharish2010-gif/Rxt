@@ -10,6 +10,7 @@ and how the pipeline previews, renders and finishes them.
 
    ```json
    {"topic": "short topic", "format": "the kind of Reel", "idea": "one line: the concept",
+    "spine": "the story as beats joined by 'so' and 'but' (see the storytelling helper)",
     "hook": "the exact hook text on screen in the first second",
     "on_screen": ["every other line of text that appears on screen, in order"],
     "cta": "the closing line", "caption": "Instagram caption",

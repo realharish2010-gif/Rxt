@@ -38,6 +38,12 @@ effects placed on your `events`.
 
 ## Make it something people finish and comment on
 
+### A story that makes sense (Harish, 2026-12-07)
+
+Follow "A story that makes sense" in `reel_helpers/rxt-storytelling/SKILL.md`: write the spine
+first (beats joined only by "so" or "but"), one character with one want, the ending answers the
+hook, set up before you pay off, nothing random. Do its story test in the critic pass.
+
 ### What our winners did (read first)
 
 Our account is small, so Instagram shows each Reel to ~100-200 strangers first and only pushes the
