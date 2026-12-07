@@ -1,2 +1,0 @@
-# POV: the moment you realise
-A first-person "POV" Reel about a relatable moment where money suddenly hits differently: checking the bank app on the 25th, splitting a bill with friends, seeing an auto-debit you forgot, getting your first salary, a parent asking "how much do you save?". Put the viewer inside the moment so they think "this is literally me". Use humour and a small exaggeration, then land one honest, useful realisation at the end. Keep it about the feeling first and the lesson second. End on a question people want to answer about their own version of the moment.
