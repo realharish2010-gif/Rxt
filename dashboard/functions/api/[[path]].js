@@ -259,6 +259,7 @@ const routes = {
     const restyle = /^\d{4}-\d{2}-\d{2}_\d{6}$/.test(String(b.restyle || "")) ? String(b.restyle) : "";
     if (b.restyle && !restyle) throw new HttpError(400, "that Reel can't be remade (no posts folder)");
     if (restyle && style === "auto") throw new HttpError(400, "choose the style to remake it in");
+    if (restyle && !(await file(env, `posts/${restyle}/meta.json`, { ttl: 0 }))) throw new HttpError(400, "that Reel's story (posts/" + restyle + "/meta.json) is gone, so it can't be remade");
     if (await recentlyTriggered(env, "calendar")) throw new HttpError(409, "a post was started less than 90 seconds ago; check Runs before starting another");
     await markTriggered(env, "calendar", 90);
     let run;
@@ -611,7 +612,8 @@ const routes = {
   // The browser uploads every other file first as a blob (POST /api/queue/file, streamed, so big
   // fonts or videos cost the server nothing) and sends SKILL.md's text plus [{path, sha}] here.
   "POST /api/styles/add": async ({ env, request, session }) => {
-    if (!can.post(session)) throw new HttpError(403, "your role can only view");
+    // a style can bring Python that runs in the Reel job, so only admins add one
+    if (!can.admin(session)) throw new HttpError(403, "only admins can add styles and helpers");
     const b = await body(request);
     const kind = b.kind === "helper" ? "helper" : "style";
     const dir = kind === "helper" ? HELPER_DIR : STYLE_DIR;
@@ -625,16 +627,18 @@ const routes = {
     if (!meta.name && !meta.title) throw new HttpError(400, "SKILL.md needs a name in its front matter (--- name: ... ---)");
     const name = skillTitle(meta.title || meta.name, "");
     const base = String(meta.name || meta.title).toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 40) || kind;
+    const baseId = ["auto", "default"].includes(base) ? `${base}-${kind}` : base;  // "auto"/"default" mean "pick for me" in the pickers
     let skillText = text;
     if (kind === "helper" && (b.scope === "all" || Array.isArray(b.scope))) {
       const ids = Array.isArray(b.scope) ? b.scope.filter((x) => SKILL_ID.test(String(x))) : [];
-      skillText = setFront(text, "scope", b.scope === "all" || !ids.length ? "all" : ids.join(", "));
+      if (b.scope !== "all" && !ids.length) throw new HttpError(400, "tick at least one style (or All styles) for this helper");
+      skillText = setFront(text, "scope", b.scope === "all" ? "all" : ids.join(", "));
     }
     let id = base;
     await commit(env, async (head) => {
       const sk = await skillsAt(env, head);
-      id = base;
-      for (let i = 2; sk.paths.some((p) => p.startsWith(`${dir}/${id}/`)); i++) id = `${base}-${i}`;
+      id = baseId;
+      for (let i = 2; sk.paths.some((p) => p.startsWith(`${dir}/${id}/`)); i++) id = `${baseId}-${i}`;
       return { message: `Reel ${kind} added: ${name} (by ${who(session)} on the dashboard)`,
         entries: [{ path: `${dir}/${id}/SKILL.md`, content: skillText }, ...files.map((f) => ({ path: `${dir}/${id}/${f.path}`, sha: f.sha }))] };
     });

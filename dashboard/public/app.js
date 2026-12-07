@@ -1483,7 +1483,7 @@
     const scopeText = (h) => (h.scope === "all" ? "All styles" : h.scope.map(styleName).join(", "));
     page.innerHTML = `
       <div class="page-head"><div><h1>Reel <em>styles</em></h1><p class="muted">How Reels look. Each style is a Claude skill with visuals only; Claude still makes every Reel from scratch. Helper skills add the story, rules, brand and Blender know-how.</p></div>
-        ${edit ? '<div class="row" style="gap:8px"><button class="btn btn-ghost" data-add="helper">+ Add helper</button><button class="btn" data-add="style">+ Add style</button></div>' : ""}</div>
+        ${isAdmin() ? '<div class="row" style="gap:8px"><button class="btn btn-ghost" data-add="helper">+ Add helper</button><button class="btn" data-add="style">+ Add style</button></div>' : ""}</div>
       <div class="style-grid">${styles.map((x) => {
         const used = usedIn(x.id);
         return `<article class="card style-card ${x.id === d.default ? "is-default" : ""}">
@@ -1587,38 +1587,44 @@
         <div class="row" style="justify-content:flex-end;gap:8px"><button class="btn btn-ghost" type="button" data-act="no">Cancel</button><button class="btn" type="submit" id="sk-go" disabled>Add ${kind}</button></div>
       </form>`, (el) => {
       el.querySelector('[data-act="no"]').onclick = () => closeModal();
-      let picked = null; // {skill: text, files: [{path, blob}]}
+      let picked = null, busy = false; // picked = {skill: text, files: [{path, blob}]}
       const list = el.querySelector("#sk-list"), go = el.querySelector("#sk-go");
       const all = el.querySelector("#sk-all");
       if (all) all.onchange = () => el.querySelectorAll("[data-scope]").forEach((t) => { t.disabled = all.checked; if (all.checked) t.checked = true; });
       const show = async (entries) => {
+        if (busy) return;   // the upload in progress keeps the bundle it started with
         try {
           picked = await skillFromFiles(entries);
           const name = (/^name:\s*(.+)$/m.exec(picked.skill) || [])[1] || "?";
           list.innerHTML = `<b>${esc(name.trim())}</b>: SKILL.md + ${picked.files.length} other file${picked.files.length === 1 ? "" : "s"} (${Math.round(picked.files.reduce((n, f) => n + f.blob.size, 0) / 1e3)} KB)`;
-          go.disabled = false;
+          go.disabled = busy;
         } catch (e) { picked = null; go.disabled = true; list.innerHTML = `<span class="error">${esc(e.message)}</span>`; }
       };
       el.querySelector("#sk-files").onchange = (e) => show([...e.target.files].map((f) => ({ path: f.name, blob: f })));
       el.querySelector("#sk-folder").onchange = (e) => show([...e.target.files].map((f) => ({ path: f.webkitRelativePath || f.name, blob: f })));
       el.querySelector("#skill-form").onsubmit = async (e) => {
         e.preventDefault();
-        if (!picked) return;
-        go.disabled = true;
+        if (!picked || busy) return;
+        const bundle = picked;   // snapshot: SKILL.md and its files always go together
+        busy = true; go.disabled = true;
+        el.querySelectorAll("#sk-files, #sk-folder").forEach((i) => { i.disabled = true; });
         try {
           const files = [];
-          for (const [i, f] of picked.files.entries()) {
-            go.innerHTML = `<span class="spinner"></span> Uploading ${i + 1} of ${picked.files.length}…`;
+          for (const [i, f] of bundle.files.entries()) {
+            go.innerHTML = `<span class="spinner"></span> Uploading ${i + 1} of ${bundle.files.length}…`;
             files.push({ path: f.path, sha: await uploadFile(f.blob, () => {}) });
           }
           go.innerHTML = '<span class="spinner"></span> Saving…';
           const scope = kind !== "helper" || !all || all.checked ? "all" : [...el.querySelectorAll("[data-scope]")].filter((t) => t.checked).map((t) => t.dataset.scope);
-          const r = await api("/api/styles/add", { method: "POST", body: { kind, skill: picked.skill, files, scope } });
+          const r = await api("/api/styles/add", { method: "POST", body: { kind, skill: bundle.skill, files, scope } });
           closeModal();
           ["/api/slots", "/api/overview"].forEach((k) => delete state.cache[k]);
           toast(`${kind === "style" ? "Style" : "Helper"} added (${r.id})`);
           route();
-        } catch (err) { toast(err.message, 6000); go.disabled = false; go.textContent = `Add ${kind}`; }
+        } catch (err) {
+          toast(err.message, 6000); busy = false; go.disabled = false; go.textContent = `Add ${kind}`;
+          el.querySelectorAll("#sk-files, #sk-folder").forEach((i) => { i.disabled = false; });
+        }
       };
     });
   }

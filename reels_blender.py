@@ -94,10 +94,19 @@ def style_of(folder):
     return s
 
 
+# Scene code comes from style skills (anyone with style access can add one) and from Claude, so it
+# runs without the job's credentials: no GitHub, Claude, Gemini or Instagram tokens.
+SECRET_ENV = ("GH_TOKEN", "GITHUB_TOKEN", "CLAUDE_CODE_OAUTH_TOKEN", "ANTHROPIC_API_KEY", "GEMINI_API_KEY",
+              "IG_TOKEN", "IG_USER_ID", "PEXELS_API_KEY", "PIXABAY_API_KEY", "ACTIONS_RUNTIME_TOKEN",
+              "ACTIONS_ID_TOKEN_REQUEST_TOKEN", "ACTIONS_ID_TOKEN_REQUEST_URL")
+
+
 def scene_env(folder):
     s = style_of(folder)
     scripts = s["dir"] / "scripts"
-    return {**os.environ, "STYLE_DIR": str(s["dir"].resolve()),
+    env = {k: v for k, v in os.environ.items()
+           if k not in SECRET_ENV and not any(w in k for w in ("TOKEN", "SECRET", "PASSWORD", "API_KEY"))}
+    return {**env, "STYLE_DIR": str(s["dir"].resolve()),
             "STYLE_SKILL": str((scripts if scripts.is_dir() else s["dir"]).resolve()),
             "PYTHONDONTWRITEBYTECODE": "1"}
 
@@ -109,6 +118,17 @@ def run_scene(folder, args, timeout=None, quiet=False):
     cmd = [py, str(folder / "scene.py"), "--", *[str(a) for a in args]]
     p = subprocess.Popen(cmd, cwd=folder, env=scene_env(folder), stdout=subprocess.PIPE,
                          stderr=subprocess.STDOUT, text=True, bufsize=1)
+    _ACTIVE.add(p)
+    try:
+        return _follow(p, timeout, quiet)
+    finally:
+        _ACTIVE.discard(p)
+
+
+_ACTIVE = set()   # Blender processes running now (render() stops them when it gives up)
+
+
+def _follow(p, timeout, quiet):
     out = []
     t0 = time.time()
     for line in p.stdout:
@@ -199,8 +219,11 @@ def frames(scene, start, end, outdir, done=None):
         img.save(part, "JPEG", quality=93)
         part.rename(outdir / f"{f:05d}.jpg")
         path.unlink()
+        made.add(f)
         if done:
             done(f)
+
+    made = set()
 
     def watch():  # hand each frame on as soon as Blender has written it (the next one has started)
         while not stop.is_set():
@@ -219,7 +242,7 @@ def frames(scene, start, end, outdir, done=None):
     for p in sorted(raw.glob("f_*.png")):
         convert(p)
     shutil.rmtree(raw, ignore_errors=True)
-    got = [f for f in range(start, end) if (outdir / f"{f:05d}.jpg").exists()]
+    got = [f for f in range(start, end) if f in made]   # the reader may already have taken the files
     if len(got) != end - start:
         raise RuntimeError(f"Blender made {len(got)} of {end - start} frames ({start}-{end - 1})")
 
@@ -326,9 +349,17 @@ def render(folder, video=None, seed=None):
     except BaseException:
         if enc:
             enc.kill()
+        while not jobs.empty():   # drop stretches not started yet and stop Blender before removing its folder
+            try:
+                jobs.get_nowait()
+            except queue.Empty:
+                break
+        for p in list(_ACTIVE):
+            p.kill()
         raise
     finally:
         jobs.put(None)
+        local.join(timeout=60)
         if farm:
             farm.close()
         shutil.rmtree(tmp, ignore_errors=True)
@@ -436,10 +467,46 @@ Do not render the full video and do not change any file outside {rel}/."""
         meta = json.loads((outdir / "meta.json").read_text())
         assert meta.get("caption") and meta.get("topic") and meta.get("hook"), "meta.json needs topic, hook and caption"
         timeline(outdir)
-        return meta
     except Exception as e:
         print(f"::warning::meta.json is not usable: {e}")
         return None
+    bad = text_check(outdir)
+    if bad:
+        print("::warning::scene.py shows text that is not in meta.json (so the claims check never saw it): "
+              + "; ".join(bad[:6]))
+        return None
+    return meta
+
+
+def text_check(folder):
+    """Every string the scene puts on screen through a text call (`.text(...)`, `.counter(...)`) must
+    be written literally in scene.py and appear in meta.json, because only meta.json goes through the
+    money-claims check. Returns the problems (empty = fine)."""
+    import ast
+    import re
+    folder = pathlib.Path(folder)
+    meta = json.loads((folder / "meta.json").read_text())
+    blob = json.dumps({k: v for k, v in meta.items() if k != "timeline"}, ensure_ascii=False)
+    norm = lambda t: re.sub(r"\s+", " ", t).strip().lower()
+    words, digits = norm(blob), re.sub(r"\D", "", blob)
+    bad = []
+    for node in ast.walk(ast.parse((folder / "scene.py").read_text())):
+        if not (isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute)):
+            continue
+        name = node.func.attr
+        if name == "text" and node.args:
+            a = node.args[0]
+            if not (isinstance(a, ast.Constant) and isinstance(a.value, str)):
+                bad.append(f"line {node.lineno}: text must be a plain string")
+            elif norm(a.value) not in words:
+                bad.append(f"line {node.lineno}: {a.value!r}")
+        elif name == "counter" and len(node.args) >= 2:
+            for a in node.args[:2]:
+                if not (isinstance(a, ast.Constant) and isinstance(a.value, (int, float))):
+                    bad.append(f"line {node.lineno}: counter values must be plain numbers")
+                elif a.value and str(int(round(a.value))) not in digits:
+                    bad.append(f"line {node.lineno}: number {a.value} is not in meta.json")
+    return bad
 
 
 def build(history, chosen, ask, outdir, remake=None):

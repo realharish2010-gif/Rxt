@@ -54,11 +54,13 @@ def cli():
     p = argparse.ArgumentParser()
     p.add_argument("--start", type=int, default=1); p.add_argument("--end", type=int, default=0)
     p.add_argument("--out", default="frames"); p.add_argument("--check", default="")
-    p.add_argument("--samples", type=int, default=32)
+    p.add_argument("--samples", type=int, default=0)
     return p.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
 
 def run(main, overlay, args):
     out = os.path.abspath(args.out); os.makedirs(out, exist_ok=True)
+    if args.samples:
+        main.cycles.samples = args.samples
     if args.check:
         import check
         check.run(main, overlay, [int(x) for x in args.check.split(",")], out)

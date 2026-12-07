@@ -35,8 +35,8 @@ Everything here is free on Cloudflare's free plan (100,000 requests a day, 1,000
 | Role | Can do |
 |---|---|
 | `viewer` | See everything |
-| `editor` | Also make new posts and approve drafts |
-| `admin` | Also switch between auto-publish and manual approval |
+| `editor` | Also make new posts, approve drafts, remake Reels in another style and pick Reel styles |
+| `admin` | Also switch between auto-publish and manual approval, and add Reel styles and helper skills (a style can bring code that runs in the Reel job) |
 
 You set them with three lists (see step 3). An entry is an email address (`asha@company.com`), a whole domain (`@company.com`), or a GitHub username (`gh:asha-dev`, only if you turn on GitHub sign-in). Anyone on no list cannot sign in. Changes take effect straight away, even for people already signed in.
 

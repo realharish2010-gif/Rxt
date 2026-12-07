@@ -7,9 +7,11 @@ Skills every Reel (or some styles) gets on top of its visual style. Each folder 
 ---
 name: RXT storytelling
 description: one line on what it covers
-scope: all                    # every Blender style, or a comma-separated list of style ids
+scope: all
 ---
 ```
+
+`scope` is `all` (every Blender style) or a comma-separated list of style ids, such as `scope: coin-city, tiny-money-world`.
 
 The starters (split from `reel3d/DIRECTOR.md`, which the old web 3D style still uses as is):
 

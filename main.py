@@ -295,7 +295,11 @@ def queued_due():
 
 
 def generate():
-    if already_made():
+    restyling = bool(os.environ.get("RESTYLE", "").strip())
+    if restyling and not load_restyle(os.environ["RESTYLE"]):
+        # never fall back to a brand-new Reel (it could auto-publish something nobody asked for)
+        raise SystemExit("RESTYLE names no Reel with a meta.json in posts/: nothing made")
+    if already_made() and not restyling:
         print("This slot's carousel already exists, skipping (publish will retry it)")
         return
     if LATEST.exists():
@@ -308,7 +312,7 @@ def generate():
     history = json.loads(HISTORY.read_text()) if HISTORY.exists() else []
     slot, post_time = current_slot()
     local = slots.local_day()
-    if post_queued(history, slot, post_time, local):
+    if not restyling and post_queued(history, slot, post_time, local):
         return
     # plan this post from what has worked so far (content type, hook, topic area, template)
     # and from today's safe news/search trends and what works for similar accounts

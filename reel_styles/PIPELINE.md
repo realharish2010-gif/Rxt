@@ -51,8 +51,11 @@ and how the pipeline previews, renders and finishes them.
   and only files from the repo (or ones the script makes itself).
 - **Fast enough.** Aim for 35 s a frame or less on a 4-core CPU with no GPU (Cycles CPU or
   Eevee). A 20 s Reel is 600 frames: 16 machines at 35 s a frame take about 25 minutes.
-- **All text that appears on screen is in `meta.json`**, word for word. It goes through the
-  money-claims check, and anything missing from it fails the Reel.
+- **All text that appears on screen is in `meta.json`**, word for word, because only `meta.json`
+  goes through the money-claims check. The pipeline checks this before rendering: every
+  `.text(...)` string and `.counter(...)` number in `scene.py` must be written literally (no
+  variables or f-strings) and appear in `meta.json`, or the Reel fails.
+- **No credentials.** `scene.py` runs without the job's tokens and keys; it needs none.
 
 ## Preview and fix
 

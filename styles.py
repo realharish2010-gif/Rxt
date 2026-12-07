@@ -56,7 +56,7 @@ def title(name, sid):
 
 def _skill(folder):
     f = folder / "SKILL.md"
-    if not (ID.match(folder.name) and f.is_file()):
+    if not (ID.match(folder.name) and folder.name not in ("auto", "default") and f.is_file()):
         return None
     meta, body = front(f.read_text())
     return {"id": folder.name, "name": title(meta.get("title") or meta.get("name"), folder.name),
