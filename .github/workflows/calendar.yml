@@ -151,7 +151,7 @@ jobs:
         env:
           SLOT: ${{ steps.due.outputs.slot }}
           POST_TIME: ${{ steps.due.outputs.time }}
-          FORMAT: ${{ inputs.format }}
+          FORMAT: ${{ inputs.restyle != '' && 'reel' || inputs.format }}  # a remake is always a Reel
           GENRE: ${{ inputs.genre }}
           STYLE: ${{ inputs.style }}
           RESTYLE: ${{ inputs.restyle }}

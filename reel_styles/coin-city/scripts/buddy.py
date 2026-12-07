@@ -244,6 +244,21 @@ class Buddy:
                     for p in ("hide_render", "hide_viewport"):
                         setattr(o, p, not vis); o.keyframe_insert(p, frame=f)
                     prev = vis
+        # body, limbs, hat and shades: hidden before drop_in's frame; shades also until shades_on's
+        enter = getattr(self, "enter", 1)
+        faces = set(self.faces.values())
+
+        def show_from(o, start):
+            for c in o.children:
+                if c in faces:
+                    continue
+                st = max(start, getattr(self, "shades_at", 1)) if c is self.shades else start
+                if st > 1:
+                    for p in ("hide_render", "hide_viewport"):
+                        setattr(c, p, True); c.keyframe_insert(p, frame=1)
+                        setattr(c, p, False); c.keyframe_insert(p, frame=st)
+                show_from(c, st)
+        show_from(self.g, enter)
 
     # ---------- motion (all baked to keyframes) ----------
     def pose(self, f0, f1, bob=1.0, wave=0.0, cheer=0.0, walk=0.0, point=0.0, lean=0.0, squash=0.0, hold=0.0, step=2):
@@ -269,19 +284,7 @@ class Buddy:
     def drop_in(self, frame, height=7.0, length=14):
         """Falls in from above and lands with a squash on frame + length (pair with a shockwave/impact)."""
         g = self.g; base = g.location.copy()
-        faces = set(self.faces.values())       # the face discs keep their own mood keys
-
-        def hide(o):                           # hidden until it starts falling (wide shots see high up)
-            for c in o.children:
-                if c in faces:
-                    continue
-                if frame > 1:
-                    for p in ("hide_render", "hide_viewport"):
-                        setattr(c, p, True); c.keyframe_insert(p, frame=1)
-                        setattr(c, p, False); c.keyframe_insert(p, frame=frame)
-                hide(c)
-        hide(g)
-        self.enter = frame                     # finish() keeps the faces hidden before this too
+        self.enter = frame                     # finish() hides the whole buddy before this
         for i in range(0, length + 1, 2):
             u = i / length
             kit.key(g, "location", frame + i, base + Vector((0, 0, height * (1 - u * u))))
@@ -307,7 +310,7 @@ class Buddy:
         """The sunglasses drop onto the face from above, with a little spin."""
         assert self.shades, "build with shades=True"
         s = self.shades
-        kit.show_between(s, frame)
+        self.shades_at = frame                 # finish() keys when they appear
         for i in range(0, length + 1, 2):
             p = kit.back(i / length)
             kit.key(s, "location", frame + i, (0, -0.24, 0.26 + (1 - p) * 2.4))

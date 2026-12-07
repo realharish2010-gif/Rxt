@@ -380,8 +380,9 @@ def restyle_block(restyle):
     m = restyle.get("meta") or {}
     keep = {k: m[k] for k in ("topic", "format", "idea", "hook", "on_screen", "cta", "caption", "timeline") if k in m}
     lines = ["THIS REEL IS A RESTYLE of an earlier Reel: the SAME story in a new visual style. Keep its words "
-             "exactly (hook, every on-screen line, the call to action, the caption), in the same order, with "
-             "about the same timing and length. Only the look changes. Do not invent a new idea.",
+             "exactly (hook, every on-screen line, the call to action), in the same order, with "
+             "about the same timing and length. Only the look changes. Do not invent a new idea. Reword the "
+             "caption's first line (same facts and question) so the new post's caption is not identical.",
              f"The earlier Reel ({restyle.get('folder')}): " + json.dumps(keep, ensure_ascii=False)]
     if not m.get("timeline"):
         lines.append("It has no timeline: make one with the same pacing (look at its scene file in "
@@ -496,6 +497,11 @@ Do not render the full video and do not change any file outside {rel}/."""
     except Exception as e:
         print(f"::warning::meta.json is not usable: {e}")
         return None
+    old = ((chosen.get("restyle") or {}).get("meta") or {}).get("caption")
+    if old and " ".join(old.split()).lower() == " ".join(meta["caption"].split()).lower():
+        # an identical caption would let the publish step mistake the earlier post for this one
+        meta["caption"] = meta["caption"].rstrip() + "\n\nSame story, new look."
+        (outdir / "meta.json").write_text(json.dumps(meta, indent=2, ensure_ascii=False))
     bad = text_check(outdir)
     if bad:
         print("::warning::scene.py shows text that is not in meta.json (so the claims check never saw it): "
@@ -512,13 +518,14 @@ def text_check(folder):
     import re
     folder = pathlib.Path(folder)
     meta = json.loads((folder / "meta.json").read_text())
-    texts = []
+    texts, exact, nums = [], [], []
 
     def walk(v):   # every string in meta.json except the timeline, decoded
         if isinstance(v, str):
             texts.append(v)
         elif isinstance(v, (int, float)) and not isinstance(v, bool):
-            texts.append(str(int(round(v))))
+            exact.append(str(v))                  # exact, for .text()
+            nums.append(str(int(round(v))))       # rounded, for .counter() only
         elif isinstance(v, dict):
             for k, x in v.items():
                 if k != "timeline":
@@ -528,8 +535,8 @@ def text_check(folder):
                 walk(x)
     walk(meta)
     norm = lambda t: re.sub(r"\s+", " ", t).strip().lower()
-    words = "\n".join(norm(t) for t in texts)
-    digits = "\n".join(re.sub(r"\D", "", t) for t in texts)
+    words = "\n".join(norm(t) for t in texts + exact)
+    digits = "\n".join([re.sub(r"\D", "", t) for t in texts] + nums)
     try:
         tree = ast.parse((folder / "scene.py").read_text())
     except SyntaxError as e:
