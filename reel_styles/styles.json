@@ -5,12 +5,9 @@
     "web-3d-coin",
     "cinematic-real",
     "coin-city",
-    "cinematic-real",
     "coin-noir",
-    "iso-city",
     "lowpoly-bollywood",
-    "retro-tv",
-    "vinyl-toy"
+    "retro-tv"
   ],
   "genre_styles": {
     "desi-family-drama": "cinematic-real",
@@ -22,7 +19,7 @@
     "hot-take": "retro-tv",
     "red-flag-green-flag": "retro-tv",
     "roast-my-spending": "retro-tv",
-    "survive-the-month": "iso-city",
+    "survive-the-month": "cinematic-real",
     "time-traveller": "lowpoly-bollywood",
     "big-number": "coin-city"
   }
