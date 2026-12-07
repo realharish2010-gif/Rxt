@@ -1,92 +1,9 @@
 {
-  "updated": "2026-12-07T06:39:18+00:00",
-  "candidates": 195,
-  "picks": [
-    {
-      "id": "pnb-union-bank-of-india-hike-lending-rates-by-50-bps-after-r",
-      "kind": "news",
-      "headline": "PNB, Union Bank of India hike lending rates by 50 bps after RBI repo rate increase - CNBC TV18",
-      "source": "CNBC TV18",
-      "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQUjBiT2dwSDdxR2NRNHZNU3RRdW5iSFdFVGdMa0plelkybEVGQzJJLUFaeUZOMnoyY1lUTW5MbGlXQ05vanFJM2Y1RUNDUmtKOW1HQW9kQUZ1OUxjVFNYb24xVm15MjNwUFVfWUI1eEk0Z1NxMVlLREc3bjBkaElSTlZ4U1NfWFpaMVkxbkZXTmpWczREanV1R0NDYTdySV9uanpna2FXazNXUGQ2MGQ0QlI3Q05DdlBHNXZCa29jeWR2c25yQkh2OFV30gHPAUFVX3lxTE1tVS1Qak5fbGRpUWgyYXU0NjdPRVhYOTJXMlJvcGVRV2wxb2RDblNoQTI5SVlTaHNvVm9kbDJXcmJNa05zVTBvWllKZWpkVkRhekpIRGxHbGZHUFRDdmJweG1aZEJCTS1qZ2lXTDlkR0RCTGhMbzN0Sm9rd2ktZWd5dHhsSmJ1UXV1Z1pUSWxyeFQyeHV3Q1hvRFVYbC0wUmFSV08xYzRoSEdPN1VISXVWODVaNkZFOWhJQnN5LTFocVFUM0RSdU5nS1NSZDk2WQ?oc=5",
-      "published": "2026-12-06T11:23:48+00:00",
-      "topic_area": "debt",
-      "angle": "When central bank interest rates rise, banks often pass those costs on to borrowers, meaning your floating-rate loans like home or personal loans might see an increase in monthly interest payments.",
-      "facts": [
-        "Lending rates hike by 50 bps",
-        "Banks adjust lending rates after repo rate changes"
-      ],
-      "avoid": "Do not name specific banks or predict future interest rate movements.",
-      "relevance": 5,
-      "evergreen_ok": true,
-      "format": "lesson"
-    },
-    {
-      "id": "destination-wedding-costs-in-india-a-look-at-budgets-and-exp",
-      "kind": "news",
-      "headline": "Destination wedding costs in India: A look at budgets and expenses - CNBC TV18",
-      "source": "CNBC TV18",
-      "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNV1c0OUk4Y0ZDb2w0bGpIYXhnSDhabHRtQWIzbkMwODVYbEdPQW9Ybmozby14LWI4bTZGZGsycHk4M29YdHRxWWRpdnAwNG1XVlNCVkJDVzI1b21QazV1Rm1sOE9rbTVOeXc0M0JaVThXeUZQTHplYTNEbXR1YUljNFRZWXJMaXpWRE1DSVdSUFBfS3J3aUg3ZUVKaXF1UF9JM0t2VFJ1aGI4TE5YRnl0bHBFa3QtY2PSAbwBQVVfeXFMTVEyMGExTHFvS1Bya3A0UHZzS3QzbHlINkhPSm1nRU42UnBVaGVfWEtLUVVMeExNQmdHbmNpN0puSkk3c1liM2tLaXBiMGlCOWxzNzdaUlBTQ2ZibzRLZHJpT0NuR2puUEJPZVN0bkxoeWRLT21SVktkYW1CY2FzVjFYTE9aUjlfODZ4U1dBRzJBTkFJaDVrT1FubFk1b1REajB4bzZhMUx6MmxQU25qVUhYemxkVXZuanJwS2s?oc=5",
-      "published": "2026-12-06T06:07:57+00:00",
-      "topic_area": "financial goals and planning",
-      "angle": "Big life events like destination weddings require breaking down the total cost into specific line items to ensure your savings goals remain realistic and don't compromise your emergency fund.",
-      "facts": [
-        "Destination wedding costs in India"
-      ],
-      "avoid": "Do not provide specific cost estimates or promote wedding loans/products.",
-      "relevance": 4,
-      "evergreen_ok": true,
-      "format": "lesson"
-    }
-  ],
-  "general_candidates": 119,
-  "general_picks": [
-    {
-      "id": "gt-sikkim-buddhist-monk-goes-viral-dancing-to-rap-song-askin",
-      "kind": "general",
-      "format": "general trends",
-      "headline": "Viral wish-list dance",
-      "story": "Sikkim Buddhist monk goes viral dancing to rap song asking God for a Mahindra Thar, six-pack abs, and end - The Times of India",
-      "source": "The Times of India",
-      "link": "https://news.google.com/rss/articles/CBMimgJBVV95cUxPSV9BUDVZOVc4blI1YUFvQWNIaXVRLUs3VW5JMTI3Um9VQW5ubFBkT0M1SGRYOXREdmlRbl8tdTcwZW4tVFVLTlY4XzROR2dmaEpUSUwtT0hiNmFhdW10YjdmVWtkVl9jWk5PQ09mTEt5a2lYTThLaVRIOXVWZDNEVDFSTEY4TXFwZUlUZ1VXcmZBeDdDUXBjTlpmNTV1dHFlSXBjUEUtOHk0SlQ4NXNUSGhxLS1EX292VS1QNU96WmU4TWltSDlYaG5JRTZtQkVubXVTOGc1TkZtNlhWOWh0Zm11aTdLUXJBeFl1V1FaQ0Etc2otb0ZKelh2aW9lbWFQUFdOMHVEbHJkaTQ1UllweE5KNGZLSmxHZnfSAZ8CQVVfeXFMUElBZXVRZjJCWmVtWUFQRmpwZFBDWTBkRWhMWXBQc3UzV3BpWm5MY2pDZ2pfTjA0ekl5dUNBUDdNV0twQ01qVEotU09iX0JVTUcyajFRS0d5YnViN1l2YVBBaVNqMUtseS0wSkt1YTNYNXFLSjhDei1Wb1k1RkZVNWk0NmEySU52S2pRaWZaY0Y4N054Mzc5NGJMdWMxNk5kYUlrbUhJWnFCOHhCMGJ6Qmg2WXZJRnZfc05sbFpTUGg0QU82LU1zdEd6U0VtWE56Q3Rfb0tUTUtPbnBxeWRjdEhPR1UtMmJUSzJ2eWZhZEltU3QzeHc1N25QN0haMlFRbklaM2hNeTRoYi1FNXhMZ2tiY2VJdDQyQ09TZGpHUzg?oc=5",
-      "published": "2026-12-04T08:14:00+00:00",
-      "traffic": "",
-      "topic_area": "financial goals and planning",
-      "why_popular": "A video of a Sikkim monk dancing to a rap song while jokingly asking for a luxury vehicle and fitness goals has gone viral.",
-      "bridge": "Having big dreams is great, but even the best wishes need a solid, realistic savings plan to actually come true.",
-      "hook": "Asking for money vs. actually building it.",
-      "meme_format": "Expectation vs reality",
-      "facts": [
-        "A Sikkim monk went viral for a dance reel.",
-        "The reel features humorous requests like a Thar, six-pack abs, and money."
-      ],
-      "avoid": "Do not imply that specific luxury items are financial goals or that prayer replaces financial planning.",
-      "relevance": 5,
-      "fun": 5
-    },
-    {
-      "id": "gt-irctc-vande-bharat-meal-policy",
-      "kind": "general",
-      "format": "general trends",
-      "headline": "Mandatory meal policy",
-      "story": "irctc vande bharat meal policy",
-      "source": "Google Trends",
-      "link": "https://trends.google.com/trending/rss?geo=IN",
-      "published": "2026-12-06T22:10:00-08:00",
-      "traffic": "200+",
-      "topic_area": "budgeting",
-      "why_popular": "Passengers are discussing the new policy requiring payment for meals on Vande Bharat trains even if they do not eat.",
-      "bridge": "Just like a mandatory meal charge, sometimes our monthly budgets have 'hidden' subscriptions we pay for but don't actually use.",
-      "hook": "Are you paying for subscriptions you never use?",
-      "meme_format": "Things that just make sense",
-      "facts": [
-        "Indian Railways is introducing mandatory meal charges for certain Vande Bharat passengers.",
-        "The policy applies to 39 trains."
-      ],
-      "avoid": "Do not criticize railway policies or express political opinions.",
-      "relevance": 4,
-      "fun": 3
-    }
-  ],
+  "updated": "2026-12-07T13:09:05+00:00",
+  "candidates": 167,
+  "picks": [],
+  "general_candidates": 120,
+  "general_picks": [],
   "patterns": {
     "hints": {
       "content_type": [
@@ -315,7 +232,11 @@
     "updated": "2026-12-07T06:39:18+00:00",
     "looked_at": 150
   },
-  "errors": [],
+  "errors": [
+    "Feed failed (https://news.google.com/rss/search?q=income%20tax%20India%20OR%20GST%20OR%20budg): 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=income%20tax%20India%20OR%20GST%20OR%20budget%20when%3A3d&hl=en-IN&gl=IN&ceid=IN:en",
+    "Gemini trend screen failed: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+    "Gemini general trend screen failed: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+  ],
   "used": [
     "2-years-to-sell-a-home-inventory-pile-up-raises-warning-sign",
     "advisory-regarding-unregulated-pre-listing-premium-often-cal",
