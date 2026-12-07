@@ -16,8 +16,9 @@ Helper skills live in reel_helpers/<id>/SKILL.md, with a `scope` in the front ma
 (every Blender style) or a comma-separated list of style ids. They hold what every Reel shares:
 storytelling, the money-claims rules, the brand, Blender know-how.
 
-reel_styles/styles.json holds the default style ({"default": "<id>"}); the dashboard's Styles page
-sets it. A Reel's style: New post (STYLE) wins, then the slot plan's style, then the default.
+reel_styles/styles.json holds the default style ({"default": "<id>"}) and Rotate ("rotate": true,
+"rotation": [ids]); the dashboard's Styles page sets them. A Reel's style: New post (STYLE) wins, then
+the slot plan's style, then the next style in the rotation if Rotate is on, else the default.
 """
 import json
 import os
@@ -142,8 +143,40 @@ def pick(slot, day):
         if wanted in all_:
             return all_[wanted], src
         print(f"::warning::Style {wanted!r} ({src}) no longer exists; using the default style")
+    if settings().get("rotate"):
+        nxt = next_in_rotation(all_)
+        if nxt:
+            return all_[nxt], "taking turns (Rotate is on)"
     d = default_id(all_)
     return all_.get(d), "the default style"
+
+
+def rotation(all_=None):
+    """The styles Rotate takes turns with, in order (styles.json "rotation"; all styles if fewer than 2 are listed)."""
+    all_ = all_ if all_ is not None else load()
+    ids = [i for i in settings().get("rotation") or [] if i in all_]
+    return ids if len(ids) >= 2 else list(all_)
+
+
+def last_style():
+    """reel_visual_style of the latest Reel in history.json, or None."""
+    try:
+        hist = json.loads((ROOT / "history.json").read_text())
+    except Exception:
+        return None
+    for h in reversed(hist):
+        if h.get("reel_visual_style"):
+            return h["reel_visual_style"]
+    return None
+
+
+def next_in_rotation(all_=None):
+    """Rotate (Harish, 2026-12-07): every Reel takes the next style after the last Reel's one."""
+    order = rotation(all_)
+    if not order:
+        return None
+    last = last_style()
+    return order[(order.index(last) + 1) % len(order)] if last in order else order[0]
 
 
 def rel(p):
