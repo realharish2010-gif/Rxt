@@ -21,11 +21,11 @@ The skill gives you a look and a kit of parts. It is not a fixed scene. For each
 ## The look
 **World.** Dense: every block is packed with small parts, like a finished city-builder save. One floating slab (`iso.board(n=4, size, road, plaza, kinds, water_edge, night)`) with a grass rim and a soil cut-away side. Each block is houses, towers, shops, a park or an open plaza (`iso.block`, or force them with `kinds={(i, j): kind}`); leave a plaza where the buddy stands. Add cars driving on the roads (`iso.car(line, half, frames)` for lines from `board()`), trees (`iso.tree`), clouds floating beside the slab (`iso.clouds`) and your own pieces built from boxes (`iso.house`, `iso.tower`, `iso.shop`, `iso.person`, `iso.lamp`). Every block already gets sidewalks, lamps and people; houses have roofs, chimneys, doors and windows; towers have ledges and busy roofs; parks have paths, flower beds, benches and ponds; junctions have zebra crossings. Add extra small parts through the batch (`iso.B.box/cyl/ball(...)`, then `iso.B.flush()`), never thousands of separate objects. Only the -y and +x sides of buildings face the camera, so put windows and doors there. Colours are soft pastels (`iso.PASTEL`) with coral roofs; gold stays for the buddy and coins. Signs stay blank.
 
-**Background.** A deep vertical gradient (`iso.sky(top, bottom)`), dark at the top so the white text reads above the board. Change its colours per Reel (dawn, day, dusk, night with lit windows).
+**Background.** A vertical gradient (`iso.sky(top, bottom)`), deep at the top so the white text reads above the island, lighter low down. Change its colours per Reel (dawn, day, dusk, night with lit windows), but avoid muddy browns.
 
-**Light.** A low sun with crisp toy shadows (`iso.lights(sun, angle)`) and a soft area light on the buddy (`hero=`). Night versions dim the sun and let the windows glow.
+**Light.** Golden-hour toy lighting (`iso.lights(sun, elev, azim, hero=...)`): a warm low sun from the front-left so the -y faces glow and the +x faces fall into soft blue shade, long crisp shadows across the streets, a cool sky fill so shade is blue and never black, and a soft key on the buddy. The two visible sides of every building must read as clearly different brightnesses; never light from behind the camera (flat). Night versions dim the sun and let the windows glow.
 
-**Camera.** True isometric: orthographic, 35.26 degrees down, 45 degrees around (`iso.camera(target, scale)`, where `scale` is how many metres fit top to bottom). Never use a perspective camera in this style. The board sits in the lower two thirds of the frame, the text above it; its far corners may crop a little. Move with eased zooms (`iso.zoom`) and slides (`kit.move` "drift"); `push_in` does nothing on an ortho camera. One camera, no hard cuts. For a loop ending, return to the frame-1 scale and target.
+**Camera.** True isometric: orthographic, 35.26 degrees down, 45 degrees around (`iso.camera(target, scale)`, where `scale` is how many metres fit top to bottom). Never use a perspective camera in this style. The **whole island always fits** in the frame with a little margin (corners, soil sides and tallest towers included): for the 4x4 board that is `scale` about 27 with the target raised to z about 4, so the island sits under the text. Zoom in for a beat only if the story needs it, then zoom back out. Move with eased zooms (`iso.zoom`) and slides (`kit.move` "drift"); `push_in` does nothing on an ortho camera. One camera, no hard cuts. For a loop ending, return to the frame-1 scale and target.
 
 **Characters.** The buddy is a giant here (`Buddy(..., scale=1.0-1.3)`), turned 45 degrees to face the camera (`rz=math.radians(45)`), standing in a plaza where nothing in front hides its face.
 
@@ -51,14 +51,15 @@ This style does not choose what the Reel shows: counters, coin towers, number be
 ## Render settings (`render.setup`)
 - Cycles CPU, 810x1440, 30 fps, 16 samples with adaptive sampling and the OpenImageDenoise denoiser. The pipeline upscales to 1080x1920.
 - AgX with the "Medium High Contrast" look and a small saturation lift (`iso.look()`). Motion blur on.
-- The sample frame rendered in about 11 s on 4 cores. If yours goes over 35 s per frame, cut in this order: fewer cars, fewer trees per park, a smaller board (`n=2`), motion blur off. Change these for the whole video, never per machine.
+- The sample frame rendered in about 8 s on 4 cores. If yours goes over 35 s per frame, cut in this order: fewer cars, fewer trees per park, a smaller board (`n=2`), motion blur off. Change these for the whole video, never per machine.
 - Keep a set under about 2,500 objects, use `kit.instance` for repeats, and put detail where the camera looks.
 - Everything is keyframed from a fixed seed, so any frame renders the same on any machine. Never use simulations or unseeded randomness.
 
 ## Visual self-check (before the full render)
 Run `--check a,b,c,d` on frame 1, a mid frame, the biggest-number frame and the last frame. Fix every FAIL. Then look at the images:
 - [ ] Frame 1 reads as a thumbnail: the buddy, the place and the hook are all visible.
-- [ ] The camera is truly isometric (parallel lines stay parallel) and the whole slab fits the frame.
+- [ ] The camera is truly isometric (parallel lines stay parallel) and the whole island fits the frame.
+- [ ] The lit and shaded sides of the buildings are clearly different.
 - [ ] No building or tree hides the buddy's face.
 - [ ] Every string matches the script exactly, including ₹ and the digits.
 - [ ] Nothing important is cropped at the frame edges, and the text doesn't sit on top of the buddy's face.

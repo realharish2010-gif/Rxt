@@ -31,7 +31,7 @@ def look():
     render.GRADE = grade
 
 
-def sky(top="141A3A", bottom="3A5BA8", strength=1.0, light=0.55, light_col="DDE8FF"):
+def sky(top="121A44", bottom="6FA0DA", strength=1.0, light=0.35, light_col="C9D8FF"):
     """Camera sees a vertical gradient (dark at the top for the text, bluer low down);
     the board is lit by a soft cool sky."""
     S = bpy.context.scene
@@ -53,15 +53,21 @@ def sky(top="141A3A", bottom="3A5BA8", strength=1.0, light=0.55, light_col="DDE8
     nt.links.new(mix.outputs[0], out.inputs["Surface"])
 
 
-def lights(sun=4.0, angle=(50, 0, 35), warm="FFE9C7", hero=None, hero_power=400):
-    """Low sun for long toy shadows; optional soft area light on the hero."""
-    l = bpy.data.lights.new("sun", "SUN"); l.energy = sun; l.color = kit.rgb(warm)[:3]; l.angle = math.radians(3)
+def lights(sun=5.0, elev=36, azim=-32, warm="FFE2B8", hero=None, hero_power=300, sky_fill=True):
+    """Golden-hour key: a warm low sun from the front-left (the -y faces glow, the +x faces fall
+    into soft blue shade), long crisp toy shadows, a cool sky fill from the opposite side and a
+    soft light on the hero. elev/azim in degrees; azim 0 = sun behind the camera's left shoulder."""
+    l = bpy.data.lights.new("sun", "SUN"); l.energy = sun; l.color = kit.rgb(warm)[:3]; l.angle = math.radians(2)
     o = bpy.data.objects.new("sun", l); bpy.context.scene.collection.objects.link(o)
-    o.rotation_euler = [math.radians(v) for v in angle]
+    o.rotation_euler = (math.radians(90 - elev), 0, math.radians(azim))
+    if sky_fill:   # cool bounce from the shaded side so shadows are blue, not black
+        f = bpy.data.lights.new("fill", "SUN"); f.energy = 0.8; f.color = kit.rgb("9DB8FF")[:3]; f.angle = math.radians(30)
+        fo = bpy.data.objects.new("fill", f); bpy.context.scene.collection.objects.link(fo)
+        fo.rotation_euler = (math.radians(50), 0, math.radians(azim + 160))
     if hero:
         h = Vector(hero)
         kit.area("hero_key", h + Vector((-3, -5, 5)), h, hero_power, "FFF2DD", 3)
-        kit.area("hero_rim", h + Vector((4, 4, 3)), h, hero_power * 0.8, "9CCBFF", 2)
+        kit.area("hero_rim", h + Vector((-4, 4, 3)), h, hero_power * 0.8, "FFC27A", 2)
     return o
 
 

@@ -1,10 +1,11 @@
-"""Low-poly Bollywood pieces: a flat-shaded, faceted filmi stage with bold saturated colours,
+"""Low-poly World pieces: a true low-poly daylight world (Facets mesh, pines, rocks, cabins, lake, clouds)
+plus the older flat-shaded filmi stage with bold colours, spotlight beams, marquee bulbs and camera whips.
 coloured spotlight beams, marquee bulbs and dramatic camera whips.
 
 Low-poly means few faces and flat shading: build with low vertex counts and never smooth.
 """
 import bpy, bmesh, math, random
-from mathutils import Vector
+from mathutils import Vector, Matrix, Euler
 import kit
 
 BOLD = dict(magenta="E6197A", saffron="FF9A1F", teal="0FB5AE", royal="3B2BBF", ruby="C21837",
@@ -201,3 +202,214 @@ def whip(rig, f0, length=8, angle=0.9, back=True):
         rot = Vector((d.x * math.cos(a) - d.y * math.sin(a), d.x * math.sin(a) + d.y * math.cos(a), d.z))
         kit.key(cam, "location", f0 + i, t + rot)
     return f0 + length
+
+
+# ================================================================ low-poly world (daylight)
+# The real low-poly look: a whole place built from chunky faceted shapes, every face its own
+# flat shade, soft warm daylight. Everything goes into one Facets mesh (fast to build and render).
+
+class Facets:
+    """One mesh for a whole low-poly world. Every add_* call takes a colour (hex or BOLD/LOW
+    name, or a list to pick from per face) and gives each face a slightly different shade."""
+
+    def __init__(self, var=0.1):
+        self.bm = bmesh.new(); self.var = var
+        self.col = self.bm.loops.layers.float_color.new("shade")
+
+    def _paint(self, verts, col, var=None):
+        faces = {f for v in verts for f in v.link_faces}
+        var = self.var if var is None else var
+        cols = col if isinstance(col, (list, tuple)) else [col]
+        for f in faces:
+            c = _hex(LOW.get(c0 := random.choice(cols), c0), 1 + random.uniform(-var, var))
+            for l in f.loops:
+                l[self.col] = c
+        return faces
+
+    def ico(self, loc, r, col, sub=1, jitter=0.25, squash=(1, 1, 1), rz=0.0, var=None):
+        g = bmesh.ops.create_icosphere(self.bm, subdivisions=sub, radius=r)
+        R = Matrix.Rotation(rz, 3, "Z")
+        for v in g["verts"]:
+            p = Vector((v.co.x * squash[0], v.co.y * squash[1], v.co.z * squash[2])) * (1 + random.uniform(-jitter, jitter))
+            v.co = R @ p + Vector(loc)
+        return self._paint(g["verts"], col, var)
+
+    def cone(self, loc, r1, r2, depth, col, seg=6, rz=0.0, tilt=(0, 0), var=None):
+        M = Matrix.LocRotScale(Vector(loc), Euler((tilt[0], tilt[1], rz)).to_quaternion(), Vector((1, 1, 1)))
+        g = bmesh.ops.create_cone(self.bm, cap_ends=True, segments=seg, radius1=r1, radius2=r2, depth=depth, matrix=M)
+        return self._paint(g["verts"], col, var)
+
+    def box(self, loc, size, col, rot=(0, 0, 0), var=None):
+        M = Matrix.LocRotScale(Vector(loc), Euler(rot).to_quaternion(), Vector(size))
+        g = bmesh.ops.create_cube(self.bm, size=1, matrix=M)
+        return self._paint(g["verts"], col, var)
+
+    def surface(self, nx, ny, size, origin, height, colour, var=None):
+        """A faceted ground sheet: height(x, y) -> z, colour(x, y, z, slope) -> colour per face."""
+        vs = [[self.bm.verts.new((origin[0] + i * size + (random.uniform(-0.3, 0.3) * size if 0 < i < nx else 0),
+                                  origin[1] + j * size + (random.uniform(-0.3, 0.3) * size if 0 < j < ny else 0), 0))
+               for j in range(ny + 1)] for i in range(nx + 1)]
+        for row in vs:
+            for v in row:
+                v.co.z = height(v.co.x, v.co.y)
+        var = self.var if var is None else var
+        for i in range(nx):
+            for j in range(ny):
+                a, b, c, d = vs[i][j], vs[i + 1][j], vs[i + 1][j + 1], vs[i][j + 1]
+                for tri in ((a, b, c), (a, c, d)) if (i + j) % 2 else ((a, b, d), (b, c, d)):
+                    f = self.bm.faces.new(tri); f.normal_update()
+                    cen = sum((v.co for v in tri), Vector()) / 3
+                    col = colour(cen.x, cen.y, cen.z, 1 - f.normal.z)
+                    cc = _hex(LOW.get(col, col), 1 + random.uniform(-var, var))
+                    for l in f.loops:
+                        l[self.col] = cc
+
+    def flush(self, name="world", rough=0.75):
+        me = bpy.data.meshes.new(name); self.bm.to_mesh(me); self.bm.free()
+        for p in me.polygons:
+            p.use_smooth = False
+        o = bpy.data.objects.new(name, me); bpy.context.scene.collection.objects.link(o)
+        me.materials.append(vcol_mat(rough))
+        return o
+
+
+LOW = dict(grass="B7B94A", grass2="9DB244", meadow="C9C25A", dirt="9A7B4F", rock="8E8C86", rock2="6F716E",
+           rock3="A7A49B", pine="2E6B3C", pine2="3F7F45", pine3="24573A", trunk="6B4428", wood="8C4A2E",
+           wood2="A65A36", roof="3D3946", roof2="B2453A", gold_leaf="E8A93A", orange_leaf="E07A2E",
+           snow="F2F0EA", cloud="FFFFFF", cloud2="EDEFF2")
+
+
+def day_sky(top="1F5FA8", mid="3F8ACB", horizon="9ACBE6", light=0.6):
+    """A clear daytime sky gradient (camera sees it; it also lights the world softly blue)."""
+    kit.night_sky(top=top, mid=mid, horizon=horizon, strength=1.0, light=light)
+    w = bpy.context.scene.world
+    for n in w.node_tree.nodes:   # make the fill light the sky's own blue, not the night navy
+        if n.type == "BACKGROUND" and abs(n.inputs["Strength"].default_value - light) < 1e-6:
+            n.inputs["Color"].default_value = kit.rgb("A9CFEA")
+
+
+def sun(strength=3.2, elev=38, azim=-35, col="FFE2B8", soft=2.5):
+    """Warm afternoon sun with soft-edged shadows."""
+    l = bpy.data.lights.new("sun", "SUN"); l.energy = strength; l.color = kit.rgb(col)[:3]; l.angle = math.radians(soft)
+    o = bpy.data.objects.new("sun", l); bpy.context.scene.collection.objects.link(o)
+    o.rotation_euler = (math.radians(90 - elev), 0, math.radians(azim))
+    return o
+
+
+def pine(F, loc, h=4.0, tiers=3, col=None):
+    """A low-poly pine: a 5-sided trunk and stacked 6-sided cones."""
+    x, y, z = loc
+    col = col or random.choice(("pine", "pine2", "pine3"))
+    F.cone((x, y, z + h * 0.12), h * 0.05, h * 0.04, h * 0.24, "trunk", 5)
+    for k in range(tiers):
+        r = h * (0.3 - k * 0.07); zz = z + h * (0.32 + k * 0.22)
+        F.cone((x, y, zz), r, 0.0, h * 0.42, col, 6, rz=random.uniform(0, 1))
+
+
+def leaf_tree(F, loc, h=3.0, col=None):
+    """A round-topped tree in autumn gold/orange: trunk + a jittered icosphere blob or two."""
+    x, y, z = loc
+    col = col or random.choice((["gold_leaf"], ["orange_leaf"], ["gold_leaf", "orange_leaf"]))
+    F.cone((x, y, z + h * 0.25), h * 0.05, h * 0.035, h * 0.5, "trunk", 5)
+    F.ico((x, y, z + h * 0.65), h * 0.28, col, 1, 0.2)
+    if random.random() < 0.6:
+        F.ico((x + h * 0.15, y, z + h * 0.82), h * 0.18, col, 1, 0.2)
+
+
+def rock(F, loc, r=1.0, col=None, flat=0.7):
+    F.ico(loc, r, col or ["rock", "rock2", "rock3"], 1, 0.35, squash=(1.2, 1.0, flat), rz=random.uniform(0, 3), var=0.14)
+
+
+def cabin(F, loc, w=4.0, d=3.4, h=2.6, rz=0.0, wall=None, roof=None, glow=True):
+    """A plank cabin: log walls, a steep two-slope roof with overhang, chimney, door, porch, and
+    warm lit windows (separate glow objects)."""
+    x, y, z = loc
+    wall = wall or random.choice(("wood", "wood2"))
+    roof = roof or random.choice(("roof", "roof2"))
+    R = Matrix.Rotation(rz, 3, "Z"); O = Vector(loc)
+    P = lambda px, py, pz: tuple(O + R @ Vector((px, py, pz)))
+    F.box(P(0, 0, h / 2), (w, d, h), wall, rot=(0, 0, rz), var=0.05)
+    for k in range(int(h / 0.32)):            # log lines
+        F.box(P(0, -d / 2 - 0.03, 0.2 + k * 0.32), (w + 0.1, 0.08, 0.07), wall, rot=(0, 0, rz), var=0.2)
+        F.box(P(w / 2 + 0.03, 0, 0.2 + k * 0.32), (0.08, d + 0.1, 0.07), wall, rot=(0, 0, rz), var=0.2)
+    pitch = 0.75; half = d / 2 + 0.4
+    for s in (-1, 1):                         # roof slopes
+        F.box(P(0, s * half / 2, h + math.tan(pitch) * half / 2 - 0.1), (w + 0.7, half / math.cos(pitch) + 0.1, 0.22),
+              roof, rot=(s * -pitch, 0, rz), var=0.08)
+    for s in (-1, 1):                         # gable ends
+        F.box(P(s * (w / 2 - 0.05), 0, h + 0.55), (0.12, d * 0.6, 1.1), wall, rot=(0, 0, rz))
+    F.box(P(w * 0.28, d * 0.15, h + 1.3), (0.5, 0.5, 1.6), ["rock2", "rock"], rot=(0, 0, rz), var=0.15)   # chimney
+    F.box(P(-w * 0.2, -d / 2 - 0.05, 0.9), (0.8, 0.1, 1.8), "roof", rot=(0, 0, rz))                       # door
+    F.box(P(0, -d / 2 - 0.7, 0.12), (w * 0.9, 1.2, 0.24), "wood2", rot=(0, 0, rz), var=0.15)                # porch
+    for px in (-w * 0.42, w * 0.42):
+        F.box(P(px, -d / 2 - 1.2, 0.8), (0.14, 0.14, 1.5), "wood", rot=(0, 0, rz))
+    win = kit.glow("FFC66B", 3.0 if glow else 0.6)
+    for px in (w * 0.18,):
+        o = kit.cube(P(px, -d / 2 - 0.06, 1.4), (0.8, 0.06, 0.7), win, rz=rz)
+    o = kit.cube(P(w / 2 + 0.06, 0, 1.4), (0.06, 0.8, 0.7), win, rz=rz)
+
+
+def cloud(F, loc, s=1.0):
+    """A chunky faceted cloud: a few squashed icospheres side by side."""
+    x, y, z = loc
+    for k in range(random.randint(3, 5)):
+        F.ico((x + (k - 2) * 2.2 * s + random.uniform(-0.5, 0.5), y + random.uniform(-0.6, 0.6), z + random.uniform(-0.3, 0.6) * s),
+              random.uniform(1.6, 2.6) * s, ["cloud", "cloud2"], 1, 0.12, squash=(1.3, 0.8, 0.75), var=0.06)
+
+
+def water(loc=(0, -6, -0.25), size=(80, 16), col="3E7F86"):
+    """A calm lake: dark teal, nearly mirror, with soft ripples."""
+    m = bpy.data.materials.new("lake"); m.use_nodes = True; nt = m.node_tree; b = nt.nodes["Principled BSDF"]
+    b.inputs["Base Color"].default_value = kit.rgb(col); b.inputs["Roughness"].default_value = 0.04
+    tc = nt.nodes.new("ShaderNodeTexCoord"); n = nt.nodes.new("ShaderNodeTexNoise"); n.inputs["Scale"].default_value = 1.2
+    mp = nt.nodes.new("ShaderNodeMapping"); mp.inputs["Scale"].default_value = (1, 6, 1)
+    nt.links.new(tc.outputs["Object"], mp.inputs["Vector"]); nt.links.new(mp.outputs["Vector"], n.inputs["Vector"])
+    bp = nt.nodes.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = 0.08
+    nt.links.new(n.outputs["Fac"], bp.inputs["Height"]); nt.links.new(bp.outputs["Normal"], b.inputs["Normal"])
+    return kit.plane(loc, size, m)
+
+
+def valley(frames=600, lake=True, cabins=2, pines=70, leafy=14, rocks=34, clouds=5, mountains=True):
+    """A low-poly valley like a storybook game level: a lake in front, a grassy bank where the hero
+    stands (about (0, 1.5)), rocks along the shore, cabins left and right, a pine forest rising
+    behind, autumn trees, faceted mountains and chunky clouds. Returns the Facets mesh object."""
+    F = Facets(var=0.1)
+    def height(x, y):
+        if y < -1.0:
+            return -1.2                                          # lake bed
+        base = 0.0 if abs(x) < 3.5 and y < 6 else 0.0
+        hill = max(0.0, (abs(x) - 3.5)) * 0.18 + max(0.0, y - 6) * 0.12
+        return base + hill * (1 + 0.6 * math.sin(x * 0.35 + y * 0.2)) + random.uniform(-0.12, 0.12)
+    def colour(x, y, z, slope):
+        if y < -0.6:
+            return "dirt"
+        if slope > 0.35:
+            return random.choice(("rock", "rock2"))
+        return random.choice(("grass", "grass", "grass2", "meadow"))
+    F.surface(36, 30, 2.0, (-36, -3), height, colour)
+    if lake:
+        water()
+        for k in range(rocks // 2):                              # shore rocks, half-sunk
+            rock(F, (random.uniform(-20, 20), random.uniform(-2.2, -0.4), -0.3), random.uniform(0.5, 1.3))
+    for k in range(rocks - rocks // 2):
+        x = random.choice((-1, 1)) * random.uniform(3, 22); y = random.uniform(-0.5, 18)
+        rock(F, (x, y, height(x, y) - 0.1), random.uniform(0.4, 1.4))
+    spots = [(-8, 7, -0.35), (8.5, 10, 0.4), (-14, 15, 0.2)]
+    for i in range(cabins):
+        x, y, rz = spots[i % len(spots)]
+        cabin(F, (x, y, height(x, y) - 0.1), rz=rz)
+    for k in range(pines):
+        x = random.uniform(-34, 34); y = random.uniform(4, 52)
+        if abs(x) < 4 and y < 12:
+            continue
+        pine(F, (x, y, height(x, y) - 0.1), random.uniform(3.5, 7.5))
+    for k in range(leafy):
+        x = random.choice((-1, 1)) * random.uniform(3.5, 20); y = random.uniform(1, 20)
+        leaf_tree(F, (x, y, height(x, y) - 0.1), random.uniform(2.2, 3.6))
+    if mountains:
+        for k in range(9):
+            F.ico((random.uniform(-70, 70), random.uniform(75, 95), -6), random.uniform(18, 30),
+                  ["7FA0B8", "8FAFC4", "6F8FA8"], 1, 0.25, squash=(1.3, 0.8, 1.0), var=0.08)
+    for k in range(clouds):
+        cloud(F, (random.uniform(-40, 40), random.uniform(50, 70), random.uniform(16, 26)), random.uniform(1.0, 1.6))
+    return F.flush("valley")
