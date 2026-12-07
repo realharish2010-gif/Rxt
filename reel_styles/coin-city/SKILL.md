@@ -13,7 +13,7 @@ A matte **cartoon** coin character on a **realistic**, path-traced night backgro
 
 ## Build a new place for every Reel
 The skill gives you a look and a kit of parts. It is not a fixed scene. For each Reel:
-1. Read the story and decide where it happens. Choose the place that best tells this story, for example a neon street, a rooftop above the skyline, a night market, a metro platform, an office lobby at 2 AM, a bank-vault-like room of glowing coin towers, a parking lot under one streetlight, or a highway bridge with light trails. The two ready sets (`city.street`, `city.rooftop`) are examples and starting points.
+1. Read the story and decide where it happens. Choose the place that best tells this story, for example a neon street, a rooftop above the skyline, a night market, a metro platform, an office lobby at 2 AM, a bank-vault-like room glowing with gold, a parking lot under one streetlight, or a highway bridge with light trails. The two ready sets (`city.street`, `city.rooftop`) are examples and starting points.
 2. Your prompt lists the places of the latest Reels in this style. Never repeat any of the first 3, and vary the layout and camera moves as well. Put a one-line description of your place in `meta.json` as `"set"`.
 3. Build the place in `scene.py` from the kit (`kit`, `city` pieces and your own geometry with the same materials). Set `kit.reset(seed=...)` per Reel so the layout changes. You can add new set functions to `scene.py`. Keep them in that file and don't edit the skill's scripts.
 4. Copy `scripts/scene_template.py` to `scene.py` as the skeleton. It shows the order: set, lights, characters, props, camera, text, render.
@@ -25,13 +25,13 @@ Whatever the place, keep these from the look rules below: night, depth with lit 
 
 **Light.** This is ray-traced lighting (Cycles path tracing, the "RTX" look). Use a warm key on the hero, two coloured rims (cool blue and neon pink), a soft fill and a top light (`kit.hero_lights(hero=<buddy body centre>)`). Real lamp spots light the stage. Neon and windows glow but are not sampled as lights (`kit.glow`, `no_light_sampling`), which matters for speed. Never add a sun.
 
-**Materials.** Wet asphalt with mirror puddles (`city.wet_road`). Glass windows reflect the street. Coins and towers are polished gold metal with a clear coat (`kit.coin`, `kit.tower`). The buddy is matte and painted. It must never be made shiny metal.
+**Materials.** Wet asphalt with mirror puddles (`city.wet_road`). Glass windows reflect the street. Coins and any gold props are polished gold metal with a clear coat (`kit.coin`, `kit.tower`). The buddy is matte and painted. It must never be made shiny metal.
 
 **Palette** (`kit.PAL`). Navy and asphalt base, warm window amber, neon pink, cyan, violet and lime accents. Text is RXT green. Gold is for coins, the buddy and the highlighted word only. Mint and coral are only for telling two sides apart.
 
 **Characters** (`buddy.Buddy`): the RXT coin buddy from the hand-made Reels. It has a 16-sided gold disc, a painted face, ink stick limbs, white gloves and ink shoes, and it is about 2.5 m tall. Options are `metal="silver"` for a rival, `hat="beanie"`, `shades=True` with `shades_on(frame)`, and `coin=True` for a held coin. Moods: happy grin smug determined bored shocked worried sleepy sad wink (`b.mood(name, frame)`). Body language: `b.pose(f0, f1, bob, wave, cheer, walk, point, lean)`, `b.hop`, `b.drop_in`, `b.walk_to`. Always end with `b.finish(FRAMES)`, which bakes the faces and natural blinks. Never change its shape, face, colours or limbs. At most 3 characters on screen.
 
-**Camera.** Portrait, 32 mm, low street-level angle looking slightly up so the towers loom, very shallow depth of field (f/0.9) with the buddy sharp and the city melting into bokeh. Use smooth eased moves (`kit.move`: push_in, pull_back, rise, crane_down, orbit_l, orbit_r, drift, hold). Moves must not overlap. Add `kit.punch` on impacts. Use one camera with no hard cuts. For a loop ending, key the camera back to its frame-1 pose.
+**Camera.** Portrait, 32 mm, low street-level angle looking slightly up so the buildings loom, very shallow depth of field (f/0.9) with the buddy sharp and the city melting into bokeh. Use smooth eased moves (`kit.move`: push_in, pull_back, rise, crane_down, orbit_l, orbit_r, drift, hold). Moves must not overlap. Add `kit.punch` on impacts. Use one camera with no hard cuts. For a loop ending, key the camera back to its frame-1 pose.
 
 **Energy.** Coins fly past the lens on the first frames (`kit.flyby`). Use a shockwave ring on landings (`kit.shockwave`), confetti on the big reveal (`kit.confetti`, at most twice) and a soft gold sunburst behind a reveal (`kit.rays`). The first frame must already read as a thumbnail, so have the buddy and the place visible on frame 1.
 
@@ -48,7 +48,7 @@ Whatever the place, keep these from the look rules below: night, depth with lit 
 Text stays between y = 0.12 and 0.62. Below that is kept free for captions. Split lines longer than about 20 characters into two calls, and keep at most 4 elements on screen. Give every element an `end` before another takes its slot. Any disclaimer in the script uses `small` and stays on screen for as long as the number it qualifies.
 
 ## Scale and layout
-The buddy stands on the stage near the origin, at about x = -0.9. The coin tower or prop goes at x of about 1.3. In portrait, only about x = -2.2 to 2.2 is visible near the stage. Tower heights must be in true proportion to the values they show. If one value is far bigger, cap the tall tower at about 36 coins and scale the other honestly, with a minimum of 1 coin. Keep a set under about 2,500 objects, use `kit.instance` for repeats, and put detail where the camera looks.
+The buddy stands on the stage near the origin, at about x = -0.9. Any prop goes at x of about 1.3. In portrait, only about x = -2.2 to 2.2 is visible near the stage. This style does not choose what the Reel shows: counters, coin towers and number beats come only from the story and genre, never from this skill. If the story does use a coin tower, its height must be in true proportion to the value (cap the tall one at about 36 coins, minimum 1). Keep a set under about 2,500 objects, use `kit.instance` for repeats, and put detail where the camera looks.
 
 ## Render settings (`render.setup`)
 - Cycles CPU, 810x1440, 30 fps, 16 samples with adaptive sampling (0.03) and the OpenImageDenoise denoiser. The pipeline upscales to 1080x1920.

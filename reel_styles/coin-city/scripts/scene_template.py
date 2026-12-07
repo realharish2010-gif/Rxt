@@ -1,6 +1,9 @@
 """Copy to scene.py and edit only the marked blocks. Run through the pipeline:
 python reels_blender.py run <folder> -- --check 1,150,330,600 --out test
 python reels_blender.py run <folder> -- --start 1 --end 40 --out frames
+
+The tower, counter and confetti below only show how the helpers are called.
+They are not default content: use them only when the story and genre ask.
 """
 import os, sys
 SKILL = os.environ.get("STYLE_SKILL", os.path.dirname(os.path.abspath(__file__)))
