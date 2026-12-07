@@ -8,16 +8,17 @@ They are not default content: use them only when the story and genre ask.
 import os, sys
 SKILL = os.environ.get("STYLE_SKILL", os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, SKILL)
-import kit, city, render
+import kit, city, real, render
 from buddy import Buddy
 from typography import Overlay
 
 FRAMES = 600            # round(duration * 30)
 kit.reset(seed=7)       # change the seed per Reel for a different city layout
 S = render.setup(frames=FRAMES)
+real.look(split=0.7, warmth=0.8, halation=0.6, grain=0.014, exposure=0.6, vignette=0.6)   # film finish
 
 # --- SET (vary per Reel: street or rooftop, density, cars, people) ---
-city.street(frames=FRAMES, cars=10, people=8)
+city.street(frames=FRAMES, cars=10, people=8, steam=True)   # near=70 adds real kerbside detail
 kit.night_sky()
 kit.hero_lights(hero=(0, 1.2, 1.5))
 
@@ -43,9 +44,9 @@ kit.move(rig, "pull_back", 335, 420, 0.6)
 
 # --- TEXT (all strings and numbers come from the script given to you; these are placeholders) ---
 ov = Overlay(S)
-ov.text("[HOOK LINE 1]", "line", 1, 90, y=0.13)
-ov.text("[HOOK LINE 2]", "line", 5, 90, y=0.21, hi="[KEY]", pop="slam")
-ov.text("[HOOK LINE 3]", "line", 9, 90, y=0.29, pop="slam")
+ov.text("[HOOK LINE 1]", "line", 1, 90, y=0.14)
+ov.text("[HOOK LINE 2]", "line", 5, 90, y=0.22, hi="[KEY]", pop="slam")
+ov.text("[HOOK LINE 3]", "line", 9, 90, y=0.30, pop="slam")
 ov.text("[LABEL TEXT]", "label", 90)
 ov.counter(100, 1234567, 100, 330)
 ov.text("[SMALL PRINT LINE]", "small", 100)

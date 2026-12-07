@@ -14,12 +14,11 @@ from typography import Overlay
 FRAMES = 600            # round(duration * 30)
 kit.reset(seed=5)       # change the seed per Reel for a different layout
 S = render.setup(frames=FRAMES)
-S.view_settings.look = "AgX - Medium High Contrast"
-S.view_settings.exposure = -0.35
+filmi.look()            # polished-game finish: warm/cool grade, soft bloom, vignette, faint grain
 
 # --- SET (build a new low-poly place per Reel; the lakeside valley is one example) ---
 filmi.day_sky()
-filmi.sun(elev=32, azim=-40)
+filmi.sun(strength=3.6, elev=22, azim=-48, col="FFD6A0")   # low warm sun, long shadows
 filmi.valley(frames=FRAMES)
 kit.area("hero_key", (-3, -4, 5), (0, 1.5, 1.4), 600, "FFF0DC", 3)
 

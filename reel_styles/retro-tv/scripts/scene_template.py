@@ -17,9 +17,10 @@ S = render.setup(frames=FRAMES)
 retro.look()            # CRT scanlines, colour fringing, VHS grain, PLAY display
 
 # --- SET (build a new 90s TV place per Reel; the game show is one example) ---
-kit.night_sky(top="0A0618", mid="1A0D33", horizon="2A1450", strength=0.6, light=0.3)
+kit.night_sky(top="0A0618", mid="1A0D33", horizon="2A1450", strength=0.6, light=1.0)
 retro.gameshow()
-retro.lights(hero=(0, 1.5, 1.6))
+retro.studio()          # the real studio around the set: truss, lamps, audience, camera, tape marks
+retro.lights(hero=(0, 1.5, 1.6), power=1.3)
 
 # --- CHARACTERS ---
 b = Buddy(loc=(0, 1.5, 0), hat="beanie")
@@ -28,7 +29,7 @@ b.mood("grin", 1)
 b.finish(FRAMES)
 
 # --- CAMERA ---
-rig = kit.camera(pos=(0, -8.5, 2.2), look=(0, 3, 3.4), focus=(0, 1.5, 1.6), lens=30, fstop=2.2)
+rig = kit.camera(pos=(1.0, -7.6, 1.5), look=(-0.3, 3, 4.2), focus=(0, 1.5, 1.6), lens=24, fstop=2.2)
 kit.move(rig, "push_in", 1, 150, 0.4)
 
 # --- TEXT (strings come from the script given to you; these are placeholders) ---

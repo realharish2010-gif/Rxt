@@ -7,7 +7,8 @@ Both share the facade shader, neon, billboards, street lights and traffic.
 """
 import bpy, math, random
 from mathutils import Vector
-import kit
+import kit, real
+B = real.B
 
 # ---------- materials ----------
 def facade(name, wall, lit=0.45, win_w=1.8, floor_h=3.4, warm=0.6):
@@ -191,8 +192,78 @@ def skyline(y0, y1, x_span, n, facs, hmin=60, hmax=180):
         x = random.uniform(-x_span, x_span); y = random.uniform(y0, y1)
         building(x, y, w, d, h, facs, side=1 if x < 0 else -1)
 
+def scooter(x, y, rz=0.0):
+    """A parked scooter: body, seat, front apron, handlebar, mirror stalks and two small wheels."""
+    body = kit.mat(random.choice(["8A1F24", "1F3F6B", "C9C3B5", "2B2B2E", "3F6B4A"]), 0.25, coat=1)
+    tyre = kit.mat("0C0C0D", 0.8); chrome = kit.mat("D0D4DA", 0.15, 1.0)
+    c, s_ = math.cos(rz), math.sin(rz)
+    P = lambda dx, dy, z: (x + dx * c - dy * s_, y + dx * s_ + dy * c, z)
+    B.box(P(0, 0, 0.45), (0.42, 1.2, 0.32), body, rz=rz)
+    B.box(P(0, -0.15, 0.68), (0.36, 0.62, 0.12), kit.mat("151515", 0.6), rz=rz)      # seat
+    B.box(P(0, 0.55, 0.75), (0.38, 0.16, 0.7), body, rz=rz)                          # apron
+    B.box(P(0, 0.6, 1.15), (0.62, 0.05, 0.05), chrome, rz=rz)                         # handlebar
+    for e in (-1, 1):
+        B.box(P(e * 0.22, 0.6, 1.28), (0.02, 0.02, 0.24), chrome, rz=rz)
+        B.ball(P(e * 0.24, 0.6, 1.42), 0.05, chrome, 1, (1, 0.5, 0.7))
+    for dy in (-0.45, 0.55):
+        B.cyl(P(0, dy, 0.22), 0.22, 0.1, tyre, 16, rot=(0, math.pi / 2, rz))
+        B.cyl(P(0, dy, 0.22), 0.12, 0.11, chrome, 12, rot=(0, math.pi / 2, rz))
+
+
+def street_life(x0, sx, y0, y1, frames):
+    """Real street-level detail for the stretch the camera sees up close: shop shutters and
+    awnings, AC units and drainpipes on the walls, kerb stones, bollards, bins, a hydrant,
+    parked scooters, potted plants, a manhole with steam. Built through the batch (fast)."""
+    wall = sx * x0
+    shutter = kit.mat("6A6E73", 0.35, 0.8, bump=0.4, scale=30)
+    rib = kit.mat("3E4247", 0.4, 0.8)
+    kerb = kit.mat("8A8780", 0.7, bump=0.5, scale=12)
+    y = y0
+    while y < y1:
+        w = random.uniform(3.2, 5.0)
+        if random.random() < 0.45:                                    # rolled-down shutter
+            B.box((wall - sx * 0.06, y + w / 2, 1.6), (0.06, w * 0.86, 3.2), shutter)
+            for k in range(26):
+                B.box((wall - sx * 0.1, y + w / 2, 0.15 + k * 0.12), (0.02, w * 0.86, 0.02), rib)
+            B.box((wall - sx * 0.25, y + w / 2, 3.35), (0.5, w * 0.9, 0.3), rib)   # shutter box
+        else:                                                         # lit shop with an awning
+            aw = kit.mat(random.choice(["7A2E2E", "2E4A6B", "6B5A2E", "2E6B4A", "4A2E6B"]), 0.7)
+            a = math.radians(18)
+            B.box((wall - sx * 0.75, y + w / 2, 3.25), (1.5, w * 0.92, 0.04), aw, rot=(0, -sx * a, 0))
+            for k in range(int(w * 1.6)):                             # scalloped fringe
+                B.box((wall - sx * 1.46, y + 0.3 + k * 0.62, 2.95), (0.02, 0.5, 0.18), aw)
+            B.box((wall - sx * 0.3, y + w / 2, 0.45), (0.6, w * 0.6, 0.9), kit.mat("3A2A1E", 0.5))   # counter / crates
+            for k in range(int(w * 2)):
+                B.box((wall - sx * 0.3, y + 0.5 + k * 0.45, 1.0), (0.3, 0.3, 0.2),
+                      kit.mat(random.choice(["C9A86A", "8A9A6A", "B5523B", "D8CFC0"]), 0.8))
+        for z in (5.2, 8.6, 12.0):                                    # AC units up the wall
+            if random.random() < 0.55:
+                real.ac_unit(wall, y + random.uniform(0.8, w - 0.8), z + random.uniform(-0.3, 0.3), sx)
+        if random.random() < 0.4:
+            real.pipe(wall, y + 0.2, sx, random.uniform(10, 16))
+        # kerb, bollards, bins, plants, scooters
+        B.box((sx * (x0 - 3.9), y + w / 2, 0.16), (0.25, w - 0.05, 0.32), kerb, bev=0.01)
+        r = random.random()
+        kx = sx * (x0 - 3.45)
+        if r < 0.3:
+            scooter(kx + sx * 0.2, y + w / 2, random.uniform(-0.4, 0.4) + math.pi / 2 * 0.15)
+        elif r < 0.45:
+            B.cyl((sx * (x0 - 0.8), y + w / 2, 0.75), 0.3, 0.9, kit.mat("2F5A3A", 0.5, 0.3), 16)   # bin
+            B.cyl((sx * (x0 - 0.8), y + w / 2, 1.22), 0.32, 0.05, kit.mat("1E3A26", 0.5, 0.3), 16)
+        elif r < 0.6:
+            B.cyl((sx * (x0 - 0.7), y + w / 2, 0.6), 0.32, 0.6, kit.mat("8A5A3A", 0.8), 12, r2=0.26)  # pot
+            B.ball((sx * (x0 - 0.7), y + w / 2, 1.2), 0.45, kit.mat("2E4A26", 0.8, bump=0.6, scale=40), 2)
+        for k in range(2):
+            B.cyl((sx * (x0 - 3.6), y + 0.6 + k * w / 2, 0.75), 0.07, 0.9, kit.mat("2A2D33", 0.4, 0.7), 10)
+        y += w
+    if sx < 0:
+        B.cyl((-1.8, 10, 0.01), 0.42, 0.02, kit.mat("1A1A1C", 0.35, 0.8, bump=0.6, scale=40), 24)   # manhole
+        B.cyl((sx * (x0 - 3.7), 8.5, 0.5), 0.14, 0.7, kit.mat("A82A22", 0.3, 0.2, coat=1), 16)      # hydrant
+        B.ball((sx * (x0 - 3.7), 8.5, 0.88), 0.14, kit.mat("A82A22", 0.3, 0.2, coat=1), 2)
+
+
 # ---------- sets ----------
-def street(frames=600, length=260, road_w=7.0, walk_w=4.0, density=1.0, cars=10, people=0):
+def street(frames=600, length=260, road_w=7.0, walk_w=4.0, density=1.0, cars=10, people=0, near=70, wires=True, steam=False, rain=False):
     """A wet neon avenue straight ahead of the camera, packed with towers (two rows deep each side
     so the city fills every gap), shops, neon, billboards, lamp posts and traffic.
     The stage is the zebra crossing at y 0..3."""
@@ -228,6 +299,16 @@ def street(frames=600, length=260, road_w=7.0, walk_w=4.0, density=1.0, cars=10,
                 building(sx * (x0 + dep + random.uniform(8, 16)), y + random.uniform(0, w), random.uniform(12, 20),
                          random.uniform(12, 20), h * random.uniform(1.3, 2.2), facs, side=sx, detail=False)
             y += w + random.uniform(0.2, 1.2)
+    if near:                                   # real detail where the camera looks
+        for sx in (-1, 1):
+            street_life(x0, sx, -14, near, frames)
+        if wires:
+            real.wires(2 * x0, near, n=7, sag=1.2)
+        B.flush("street_life")
+        if steam:
+            real.steam((-1.8, 10, 0), frames)
+        if rain:
+            real.rain(frames, sheets=3, area=(2 * x0, 40))
     skyline(length * 0.9, length * 1.3, 90, 22, facs)
     street_lights(road_w + 0.8, [9, 32, 55, 78, 101, 130, 160, 190, 220])
     traffic([(-3.4, True), (3.4, False), (-1.2, True), (1.2, False)], (40, length * 1.2), cars, frames)

@@ -23,9 +23,11 @@ Call `retro.look()` once, after `render.setup()`. It hooks two passes into rende
 
 **World.** A TV studio built for the camera: glittery backdrops with neon rings or stars (`retro.star`), podiums with bulbs (`retro.podium`), a prize wheel (`retro.prize_wheel`), a header sign with chaser bulbs, a shiny grid floor. Header signs and screens stay blank or show shapes, never readable writing. Colours are loud 90s TV (`retro.SHOW`: electric blue, hot pink, lime, cyan, violet), with gold kept for the buddy, coins and the key word.
 
+**Detail (Noir-level).** The show set sits inside a real, detailed TV studio. Call `retro.studio()` after building the set: two lighting trusses hung with par cans and barn-doored lamps (two are real spot lights making hard pools on the floor), a colour wash on the backdrop, a stage lip with step lights, gaffer-tape marks and scuffs on the floor, cables, tiered audience seats with silhouetted heads on both sides, and a studio camera on a pedestal. Any new format (talk show couch, news desk, cooking show, aerobics show, quiz with buzzers) gets the same density: build extra pieces with `real.B.box/cyl/ball(...)` then `real.B.flush()`, never thousands of separate objects. Frame wide enough (about 24 mm) that the truss, podiums and some audience show at the edges.
+
 **Light.** Studio TV lighting (`retro.lights(hero=...)`): bright and flat-ish on the host, coloured rims, glowing bulbs and neon. The CRT passes soften everything, so keep the set a little brighter and more saturated than looks right in the raw render.
 
-**Camera.** Portrait, 30 mm, a TV studio camera at chest height, f/2.2 (TV cameras had deep focus). Zooms and push-ins like a studio operator (`kit.move`), the occasional crash zoom with `kit.punch` on a reveal. One camera, no hard cuts. For a loop ending, key the camera back to its frame-1 pose.
+**Camera.** Portrait, 24 to 30 mm, a TV studio camera at chest height, f/2.2 (TV cameras had deep focus). Zooms and push-ins like a studio operator (`kit.move`), the occasional crash zoom with `kit.punch` on a reveal. One camera, no hard cuts. For a loop ending, key the camera back to its frame-1 pose.
 
 **Energy.** Opens like a show starting: in the first ~0.5 s the bulbs chase, the PLAY sign blinks and the camera crash-zooms onto the buddy host, who is visible on frame 1. A tracking glitch can mark a twist. Confetti from the ceiling on the big reveal, at most twice.
 
@@ -49,7 +51,7 @@ This style does not choose what the Reel shows: counters, coin towers, number be
 ## Render settings (`render.setup`)
 - Cycles CPU, 810x1440, 30 fps, 16 samples with adaptive sampling and the OpenImageDenoise denoiser. The pipeline upscales to 1080x1920.
 - AgX with the "Punchy" look; the CRT and VHS passes run after the text is added (`retro.look()`). Motion blur on.
-- The sample frame rendered in about 18 s on 4 cores. If yours goes over 35 s per frame, cut in this order: fewer podiums and bulbs (`retro.gameshow(podiums=2, bulbs=False)`), no prize wheel, motion blur off. Change these for the whole video, never per machine.
+- The sample frame with `retro.studio()` rendered in about 19 s on 4 cores. If yours goes over 35 s per frame, cut in this order: `retro.studio(audience=False)`, fewer podiums and bulbs (`retro.gameshow(podiums=2, bulbs=False)`), no prize wheel, motion blur off. Change these for the whole video, never per machine.
 - Keep a set under about 2,500 objects, use `kit.instance` for repeats, and put detail where the camera looks.
 - Everything is keyframed from a fixed seed, so any frame renders the same on any machine. Never use simulations or unseeded randomness.
 
