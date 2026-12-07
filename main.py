@@ -433,6 +433,19 @@ def post_queued(history, slot, post_time, local):
     return True
 
 
+def load_restyle(folder):
+    """{"folder", "meta"} of an earlier Reel to remake in another style (RESTYLE), or None."""
+    import re
+    folder = folder.strip()
+    if not folder:
+        return None
+    meta = POSTS / folder / "meta.json"
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}_\d{6}", folder) or not meta.is_file():
+        print(f"::warning::Can't remake {folder!r} in another style: no such Reel with a meta.json in posts/")
+        return None
+    return {"folder": folder, "meta": json.loads(meta.read_text())}
+
+
 def make_reel(history, chosen, why, slot, post_time, local):
     """Makes this slot's post a Reel when the calendar says so (reels.choose_format). Returns
     False, and the slot posts a carousel instead, if Reels are off or the Reel did not pass
@@ -446,7 +459,25 @@ def make_reel(history, chosen, why, slot, post_time, local):
     chosen, why = dict(chosen), {**why, "format": reason}
     picked = slots.slot_choice(slot, local).get("type", "auto") if slot else "auto"
     remake = None
-    if reels.invents():
+    # Reel visual style (Harish, 2026-12-07): New post's pick, else the slot plan's, else the default
+    # (styles.py, reel_styles/). It sets only the look; Claude still makes the Reel from scratch
+    import styles
+    try:
+        style, style_why = styles.pick(slot, local)
+    except Exception as e:  # a broken style folder must not cost the slot its Reel
+        print(f"::warning::Could not pick a Reel style ({e})")
+        style, style_why = None, "style pick failed"
+    chosen["style"] = style
+    why["style"] = f"{style['name']} ({style_why})" if style else style_why
+    print("Reel style:", why["style"])
+    restyle = load_restyle(os.environ.get("RESTYLE", ""))
+    if restyle:
+        # "Remake in another style" on the Posts page: the same Reel, same words, new look
+        chosen.update(trend=None, promo_angle=None, angle="educational",
+                      invent=False, sequel=None, genre=None, restyle=restyle)
+        why["idea"] = f"the Reel {restyle['meta'].get('topic')!r} ({restyle['folder']}) remade in another style"
+        print("Restyle:", why["idea"])
+    elif reels.invents():
         # Harish: Reels never come from the day's plan. About once a week a sequel of a Reel that
         # clearly won on views (2026-12-02); otherwise Claude invents an original concept from
         # scratch, with no idea list to copy (2026-12-06). News, checklists and promos stay
@@ -535,7 +566,15 @@ def make_reel(history, chosen, why, slot, post_time, local):
         tags["sequel_of"] = chosen["sequel"]["media_id"]
     if chosen.get("genre"):
         tags["reel_genre"] = chosen["genre"]["id"]
-    if info.get("engine") == "reel3d":  # a 3D Reel: who directed it and which trend format it rode
+    if chosen.get("style"):
+        tags["reel_visual_style"] = chosen["style"]["id"]
+    if chosen.get("restyle"):
+        tags["restyle_of"] = chosen["restyle"]["folder"]
+    if info.get("engine") == "blender":  # a Blender Reel (reels_blender.py)
+        tags.update(reel_engine="blender", reel_director=info.get("director"), reel_format=(quality or {}).get("format"))
+        for junk in ("stills", "review"):
+            shutil.rmtree(outdir / junk, ignore_errors=True)
+    elif info.get("engine") == "reel3d":  # a 3D Reel: who directed it and which trend format it rode
         # reel_engine, not reel_style: reel_style marks ready-made queue posts, which learning skips
         tags.update(reel_engine="3d", reel_director=info.get("director"), reel_format=(quality or {}).get("format"))
         for junk in ("stills", "review"):

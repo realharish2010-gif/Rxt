@@ -5,7 +5,7 @@ import {
   readSession, roleFor, verifyGoogle,
 } from "../../lib/auth.js";
 import {
-  EXPIRY_VAR, GENRE_DIR, GENRE_ID, GitHubError, alerts, branch, closeIssue, commit, dispatch, file, genreFile, genresAt, gh, queueAt, repo, runs, setVariable, slotPlanAt,
+  EXPIRY_VAR, GENRE_DIR, GENRE_ID, GitHubError, HELPER_DIR, SKILL_ID, STYLE_DIR, frontMatter, setFront, skillTitle, skillsAt, alerts, branch, closeIssue, commit, dispatch, file, genreFile, genresAt, gh, queueAt, repo, runs, setVariable, slotPlanAt,
   syncTokenExpiry, tokenExpiry, tree, uploadBlob, variable,
 } from "../../lib/github.js";
 import { clearTrigger, markTriggered, recent, record, recentlyTriggered } from "../../lib/audit.js";
@@ -121,7 +121,7 @@ const routes = {
 
   // Everything the home page needs in one call.
   "GET /api/overview": async ({ env }) => {
-    const [config, published, latest, autoPublish, reelModel, cal, pub, weekly, health, alertList, queue, slotPlan] = await Promise.all([
+    const [config, published, latest, autoPublish, reelModel, cal, pub, weekly, health, alertList, queue, slotPlan, reelStyle] = await Promise.all([
       file(env, "config.json", { json: true, fallback: {} }),
       file(env, "posts/published.json", { json: true, fallback: [] }),
       file(env, "posts/latest.json", { json: true, fallback: null }),
@@ -134,9 +134,10 @@ const routes = {
       alertsOrNull(env),
       queueAt(env).catch(() => null),
       slotPlanAt(env).catch(() => ({})),
+      defaultStyle(env).catch(() => null),
     ]);
     return json({
-      slotPlan,
+      slotPlan, reelStyle,
       queue: queue ? withUsed(queue).filter((x) => !x.used).map(({ id, kind, slot, not_before, topic, trial }) => ({ id, kind, slot, not_before, topic, trial })) : [],
       alerts: alertList ? alertList.open.map(({ number, title, url, updated_at }) => ({ number, title, url, updated_at })) : null,
       schedule: config.schedule || {}, reels: config.reels || {}, brand: config.brand, handle: config.handle,
@@ -253,16 +254,21 @@ const routes = {
     const format = FORMATS.includes(b.format) ? b.format : "auto";
     const force = b.force === true;
     const genre = GENRE_ID.test(String(b.genre || "")) ? String(b.genre) : "auto";  // Reel genre, see genres.py
+    const style = SKILL_ID.test(String(b.style || "")) ? String(b.style) : "auto";  // Reel visual style, see styles.py
+    // "Remake in another style" (Posts): the earlier Reel's posts/ folder
+    const restyle = /^\d{4}-\d{2}-\d{2}_\d{6}$/.test(String(b.restyle || "")) ? String(b.restyle) : "";
+    if (b.restyle && !restyle) throw new HttpError(400, "that Reel can't be remade (no posts folder)");
+    if (restyle && style === "auto") throw new HttpError(400, "choose the style to remake it in");
     if (await recentlyTriggered(env, "calendar")) throw new HttpError(409, "a post was started less than 90 seconds ago; check Runs before starting another");
     await markTriggered(env, "calendar", 90);
     let run;
     try {
-      run = await dispatch(env, "calendar", { slot, format, force: String(force), genre });
+      run = await dispatch(env, "calendar", { slot, format: restyle ? "reel" : format, force: String(force), genre, style, restyle });
     } catch (e) {
       await clearTrigger(env, "calendar");
       throw e;
     }
-    await record(env, session, "started a post", { slot, format, force, genre, run: run?.id ? String(run.id) : "" });
+    await record(env, session, restyle ? "remade a Reel in another style" : "started a post", { slot, format, force, genre, style, restyle, run: run?.id ? String(run.id) : "" });
     return json({ ok: true, run, started_at: new Date().toISOString() });
   },
 
@@ -433,13 +439,15 @@ const routes = {
   // How many slots run each day and what each one posts. A change carries on to every day
   // after it until the next change (Harish, 2026-12-01).
   "GET /api/slots": async ({ env }) => {
-    const [config, slotPlan, published, genres] = await Promise.all([
+    const [config, slotPlan, published, genres, sk] = await Promise.all([
       file(env, "config.json", { json: true, fallback: {} }),
       slotPlanAt(env),
       file(env, "posts/published.json", { json: true, fallback: [] }),
       genresAt(env).catch(() => []),
+      skillsAt(env).catch(() => null),
     ]);
-    return json({ slotPlan, schedule: config.schedule || {}, reels: config.reels || {}, published: published.slice(-20), today: localToday(config.schedule), genres: genres.map(({ id, name }) => ({ id, name })) });
+    return json({ slotPlan, schedule: config.schedule || {}, reels: config.reels || {}, published: published.slice(-20), today: localToday(config.schedule), genres: genres.map(({ id, name }) => ({ id, name })),
+      styles: sk ? sk.styles.map(({ id, name, engine }) => ({ id, name, engine })) : [], defaultStyle: sk ? sk.default : null });
   },
 
   "POST /api/slots": async ({ env, request, session }) => {
@@ -450,7 +458,7 @@ const routes = {
     const start = String(b.start || "");
     if (!/^\d{4}-\d{2}-\d{2}$/.test(start) || Number.isNaN(Date.parse(start))) throw new HttpError(400, "choose the day the change starts");
     if (start < today) throw new HttpError(400, "the change can start today at the earliest");
-    const plan = checkPlan(b.plan, config, (await genresAt(env)).map((g) => g.id));
+    const plan = checkPlan(b.plan, config, (await genresAt(env)).map((g) => g.id), (await skillsAt(env)).styles.map((x) => x.id));
     let dropped = [];
     await commit(env, async (head) => {
       const data = await slotPlanAt(env, head);
@@ -548,6 +556,113 @@ const routes = {
     return json({ ok: true });
   },
 
+  // ------------------------------------------------------------ Reel styles and helper skills
+
+  // How Reels look (Harish, 2026-12-07). A style is a Claude skill in reel_styles/<id>/ (visuals
+  // only); helper skills in reel_helpers/<id>/ add story, rules, brand and Blender know-how to the
+  // styles in their scope. See styles.py in the bot.
+  "GET /api/styles": async ({ env }) => {
+    const [sk, slotPlan, config, published] = await Promise.all([skillsAt(env), slotPlanAt(env), file(env, "config.json", { json: true, fallback: {} }),
+      file(env, "posts/published.json", { json: true, fallback: [] })]);
+    const used = {};
+    for (const p of published) if (p.reel_visual_style) used[p.reel_visual_style] = (used[p.reel_visual_style] || 0) + 1;
+    const slim = ({ text, meta, ...x }) => x;
+    return json({ styles: sk.styles.map((x) => ({ ...slim(x), posts: used[x.id] || 0 })), helpers: sk.helpers.map(slim), default: sk.default,
+      slotPlan, schedule: config.schedule || {}, today: localToday(config.schedule), repo: repo(env), branch: branch(env) });
+  },
+
+  "POST /api/styles/default": async ({ env, request, session }) => {
+    if (!can.post(session)) throw new HttpError(403, "your role can only view");
+    const id = String((await body(request)).id || "");
+    let name = id;
+    await commit(env, async (head) => {
+      const s = (await skillsAt(env, head)).styles.find((x) => x.id === id);
+      if (!s) throw new HttpError(404, "that style is gone; reload the page");
+      name = s.name;
+      return { message: `Default Reel style: ${s.name} (by ${who(session)} on the dashboard)`,
+        entries: [{ path: `${STYLE_DIR}/styles.json`, content: JSON.stringify({ default: id }, null, 2) + "\n" }] };
+    });
+    await record(env, session, "set the default Reel style", { id, name });
+    return json({ ok: true });
+  },
+
+  "POST /api/helpers/scope": async ({ env, request, session }) => {
+    if (!can.post(session)) throw new HttpError(403, "your role can only view");
+    const b = await body(request);
+    const id = String(b.id || "");
+    if (!SKILL_ID.test(id)) throw new HttpError(400, "bad helper id");
+    let name = id, scope = "all";
+    await commit(env, async (head) => {
+      const sk = await skillsAt(env, head);
+      const h = sk.helpers.find((x) => x.id === id);
+      if (!h) throw new HttpError(404, "that helper is gone; reload the page");
+      name = h.name;
+      const ids = Array.isArray(b.scope) ? b.scope.filter((x) => sk.styles.some((s) => s.id === x)) : [];
+      if (b.scope !== "all" && !ids.length) throw new HttpError(400, "tick All styles or at least one style");
+      scope = b.scope === "all" ? "all" : ids.join(", ");
+      return { message: `Reel helper ${h.name}: used by ${scope === "all" ? "all styles" : scope} (by ${who(session)} on the dashboard)`,
+        entries: [{ path: `${HELPER_DIR}/${id}/SKILL.md`, content: setFront(h.text, "scope", scope) }] };
+    });
+    await record(env, session, "changed a Reel helper's styles", { id, name, scope });
+    return json({ ok: true });
+  },
+
+  // + Add style / + Add helper: a SKILL.md, a skill folder or a .zip/.skill, unpacked in the browser.
+  // The browser uploads every other file first as a blob (POST /api/queue/file, streamed, so big
+  // fonts or videos cost the server nothing) and sends SKILL.md's text plus [{path, sha}] here.
+  "POST /api/styles/add": async ({ env, request, session }) => {
+    if (!can.post(session)) throw new HttpError(403, "your role can only view");
+    const b = await body(request);
+    const kind = b.kind === "helper" ? "helper" : "style";
+    const dir = kind === "helper" ? HELPER_DIR : STYLE_DIR;
+    const text = String(b.skill || "").replace(/\r\n/g, "\n");
+    if (text.trim().length < 20) throw new HttpError(400, "SKILL.md is empty");
+    if (text.length > 200000) throw new HttpError(400, "SKILL.md is over 200 KB");
+    const files = (Array.isArray(b.files) ? b.files : []).map((f) => ({ path: String(f.path || "").replace(/\\/g, "/").replace(/^\/+/, ""), sha: String(f.sha || "") }));
+    if (files.length > 300) throw new HttpError(400, "a skill can have at most 300 files here");
+    if (files.some((f) => !/^[0-9a-f]{40}$/.test(f.sha) || !f.path || f.path === "SKILL.md" || f.path.split("/").some((x) => !x || x === "." || x === ".." || x.startsWith(".")))) throw new HttpError(400, "a file has a bad path");
+    const { meta } = frontMatter(text);
+    if (!meta.name && !meta.title) throw new HttpError(400, "SKILL.md needs a name in its front matter (--- name: ... ---)");
+    const name = skillTitle(meta.title || meta.name, "");
+    const base = String(meta.name || meta.title).toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 40) || kind;
+    let skillText = text;
+    if (kind === "helper" && (b.scope === "all" || Array.isArray(b.scope))) {
+      const ids = Array.isArray(b.scope) ? b.scope.filter((x) => SKILL_ID.test(String(x))) : [];
+      skillText = setFront(text, "scope", b.scope === "all" || !ids.length ? "all" : ids.join(", "));
+    }
+    let id = base;
+    await commit(env, async (head) => {
+      const sk = await skillsAt(env, head);
+      id = base;
+      for (let i = 2; sk.paths.some((p) => p.startsWith(`${dir}/${id}/`)); i++) id = `${base}-${i}`;
+      return { message: `Reel ${kind} added: ${name} (by ${who(session)} on the dashboard)`,
+        entries: [{ path: `${dir}/${id}/SKILL.md`, content: skillText }, ...files.map((f) => ({ path: `${dir}/${id}/${f.path}`, sha: f.sha }))] };
+    });
+    await record(env, session, `added a Reel ${kind}`, { id, name, files: files.length + 1 });
+    return json({ ok: true, id });
+  },
+
+  "POST /api/styles/delete": async ({ env, request, session }) => {
+    if (!can.post(session)) throw new HttpError(403, "your role can only view");
+    const b = await body(request);
+    const kind = b.kind === "helper" ? "helper" : "style";
+    const dir = kind === "helper" ? HELPER_DIR : STYLE_DIR;
+    const id = String(b.id || "");
+    if (!SKILL_ID.test(id)) throw new HttpError(400, "bad id");
+    let name = id;
+    await commit(env, async (head) => {
+      const sk = await skillsAt(env, head);
+      const x = (kind === "helper" ? sk.helpers : sk.styles).find((y) => y.id === id);
+      if (!x) throw new HttpError(404, `that ${kind} is already gone`);
+      if (kind === "style" && sk.default === id) throw new HttpError(400, "this is the default style; make another style the default first");
+      name = x.name;
+      return { message: `Reel ${kind} deleted: ${x.name} (by ${who(session)} on the dashboard)`,
+        entries: sk.paths.filter((p) => p.startsWith(`${dir}/${id}/`)).map((p) => ({ path: p, sha: null })) };
+    });
+    await record(env, session, `deleted a Reel ${kind}`, { id, name });
+    return json({ ok: true });
+  },
+
   "POST /api/autopublish": async ({ env, request, session }) => {
     if (!can.admin(session)) throw new HttpError(403, "only admins can change the publishing mode");
     const { enabled } = await body(request);
@@ -616,7 +731,7 @@ function checkEntry(b, config) {
 }
 
 // A slot plan from the dashboard: {slot: {format, type}} for the slots that run, checked.
-function checkPlan(plan, config, genreIds = []) {
+function checkPlan(plan, config, genreIds = [], styleIds = []) {
   if (!plan || typeof plan !== "object" || Array.isArray(plan)) throw new HttpError(400, "send the slots that run");
   const slots = Object.keys(config.schedule?.slots || { morning: 1, midday: 1, evening: 1 });
   const out = {};
@@ -629,14 +744,33 @@ function checkPlan(plan, config, genreIds = []) {
       if (!genreIds.includes(v.genre)) throw new HttpError(400, `that Reel genre no longer exists: ${v.genre}`);
       out[name].genre = v.genre;
     }
+    // the visual style a Reel in this slot is made in ("auto" = the default style)
+    if (v.style && v.style !== "auto" && out[name].format !== "carousel") {
+      if (!styleIds.includes(v.style)) throw new HttpError(400, `that Reel style no longer exists: ${v.style}`);
+      out[name].style = v.style;
+    }
   }
   const unknown = Object.keys(plan).filter((k) => !slots.includes(k));
   if (unknown.length) throw new HttpError(400, `unknown slot: ${unknown.join(", ")}`);
   return out;
 }
 
+function who(session) {
+  return session.name || session.email || session.github;
+}
+
+// The default Reel style's id and name, for the Overview (two small reads, not the whole tree).
+async function defaultStyle(env) {
+  const settings = await file(env, `${STYLE_DIR}/styles.json`, { json: true, fallback: {} });
+  const id = SKILL_ID.test(String(settings.default || "")) ? settings.default : "web-3d-coin";
+  const text = await file(env, `${STYLE_DIR}/${id}/SKILL.md`, { fallback: null });
+  if (text === null) return null;
+  const { meta } = frontMatter(text);
+  return { id, name: skillTitle(meta.title || meta.name, id), engine: (meta.engine || "blender").toLowerCase() === "web3d" ? "web3d" : "blender" };
+}
+
 function planSummary(plan) {
-  return Object.entries(plan).map(([n, v]) => `${n} ${v.format}/${v.type}${v.genre ? ` genre ${v.genre}` : ""}`).join(", ") || "no slots";
+  return Object.entries(plan).map(([n, v]) => `${n} ${v.format}/${v.type}${v.genre ? ` genre ${v.genre}` : ""}${v.style ? ` style ${v.style}` : ""}`).join(", ") || "no slots";
 }
 
 function sortKeys(o) {

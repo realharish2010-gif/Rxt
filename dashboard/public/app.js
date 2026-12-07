@@ -357,7 +357,7 @@
       y0 = null;
     });
   })();
-  const morePages = ["slots", "genres", "analytics", "runs", "alerts", "reports", "audit"];
+  const morePages = ["slots", "genres", "styles", "analytics", "runs", "alerts", "reports", "audit"];
 
   let lastRoute = "";
   function route() {
@@ -445,6 +445,7 @@
       const o = x && typeof x === "object" ? x : {};
       out[name] = { format: FORMAT_LABEL[o.format] ? o.format : "auto", type: TYPE_LABEL[o.type] ? o.type : "auto" };
       if (o.genre && o.genre !== "auto") out[name].genre = String(o.genre);
+      if (o.style && o.style !== "auto") out[name].style = String(o.style);
     }
     return out;
   }
@@ -463,6 +464,10 @@
   const noteGenres = (list) => { (list || []).forEach((g) => { GENRES[g.id] = g.name; }); };
   // (pages that haven't loaded the list show the id tidied up: "hidden-cost" -> "Hidden cost")
   const genreName = (id) => (id && id !== "auto" ? (GENRES[id] || cap(String(id).replace(/-/g, " "))) : "");
+  // Reel visual styles (reel_styles/ in the repo, Styles page): id -> name, like GENRES.
+  const STYLES = {};
+  const noteStyles = (list) => { (list || []).forEach((g) => { STYLES[g.id] = g.name; }); };
+  const styleName = (id) => (id && id !== "auto" ? (STYLES[id] || cap(String(id).replace(/-/g, " "))) : "");
   // What a slot will post, in words: "Reel · Mini drama", "Bot decides" ...
   function planText(v, reels, name) {
     if (!v) return "Off";
@@ -470,6 +475,7 @@
     const bits = [fmt];
     if (v.type !== "auto" && v.format !== "reel") bits.push(TYPE_LABEL[v.type]);  // Reels: Claude invents the idea
     if (v.genre && v.format !== "carousel") bits.push(`${v.format === "auto" ? "Reel genre " : ""}${genreName(v.genre)}`);
+    if (v.style && v.format !== "carousel") bits.push(`${styleName(v.style)} style`);
     return bits.join(" · ");
   }
 
@@ -662,6 +668,9 @@
           <div style="margin-top:8px"><div class="seg" id="reel-model" role="radiogroup" aria-label="Reel model">
             ${["opus", "sonnet"].map((m) => `<button data-v="${m}" role="radio" aria-checked="${o.reelModel === m}" class="${o.reelModel === m ? "on" : ""}" ${isAdmin() ? "" : "disabled"}>${m === "opus" ? "Opus" : "Sonnet"}</button>`).join("")}</div></div>
           <div class="sub" style="margin-top:6px">${o.reelModel === "sonnet" ? "Sonnet first, Opus if it fails: lighter on your Claude usage" : "Opus first, Sonnet if it fails: best quality"}${isAdmin() ? "" : " · admins can change this"}</div></div>
+        <div class="tile ov-control"><div class="label">Reel style</div>
+          <div class="value" style="margin-top:8px;font-size:20px">${o.reelStyle ? esc(o.reelStyle.name) : "–"}</div>
+          <div class="sub" style="margin-top:6px">The default look for new Reels${o.reelStyle ? ` (${o.reelStyle.engine === "web3d" ? "web 3D" : "Blender"})` : ""} · <a href="#/styles">${canPost() ? "Change on Styles" : "See styles"}</a></div></div>
       </div>
       ${draft ? `<div class="card" id="draft"><div class="card-head"><h2>Waiting to publish</h2><span class="badge warn">Draft</span></div>
         <div class="row" style="align-items:flex-start;gap:16px">
@@ -763,6 +772,8 @@
     const [o, gd] = await Promise.all([cached("/api/overview", 15), cached("/api/slots", 15).catch(() => ({ genres: [] }))]);
     const genres = gd.genres || [];
     noteGenres(genres);
+    const styles = gd.styles || [];
+    noteStyles(styles);
     setOffset(o.schedule.utc_offset);
     if (!canPost()) {
       page.innerHTML = `<h1>Make a <em>new post</em></h1><div class="callout">Your role is <b>viewer</b>, so you can see everything but not make posts. Ask an admin to make you an editor.</div>`;
@@ -785,6 +796,9 @@
           ${genres.length ? `<fieldset id="genre-box"><legend>Reel genre</legend>
             <select name="genre" class="genre-select"><option value="auto">Follow the slot plan (or take turns)</option>${genres.map((g) => `<option value="${esc(g.id)}">${esc(g.name)}</option>`).join("")}</select>
             <p class="small muted" style="margin:6px 0 0">Used if this post is a Reel. Claude follows the genre's prompt and invents a brand-new Reel. <a href="#/genres">Edit genres</a></p></fieldset>` : ""}
+          ${styles.length > 1 ? `<fieldset id="style-box"><legend>Reel style</legend>
+            <select name="style" class="genre-select"><option value="auto">Follow the slot plan (or the default${gd.defaultStyle ? `: ${esc(styleName(gd.defaultStyle))}` : ""})</option>${styles.map((g) => `<option value="${esc(g.id)}">${esc(g.name)}</option>`).join("")}</select>
+            <p class="small muted" style="margin:6px 0 0">How the Reel looks. Claude still makes it from scratch. <a href="#/styles">See styles</a></p></fieldset>` : ""}
           <fieldset><legend>Limits</legend>
             <label class="check"><input type="checkbox" name="force"><span><b>Post anyway</b><br><span class="muted small">Skip the bot's daily limits: ${o.schedule.max_per_day || 3} posts a day, ${o.schedule.min_gap_minutes || 150} min apart, one per slot.</span></span></label>
           </fieldset>
@@ -800,9 +814,10 @@
     $("#today-mini").innerHTML = t.posts.length ? `<table><tbody>${t.posts.map((p) => `<tr><td>${p.at ? localHM(p.at) : ""}</td><td>${esc(cap(whereSlot(p, o.schedule)))}</td><td>${esc(p.topic)}</td><td>${esc(cap(p.format || "carousel"))}</td></tr>`).join("")}</tbody></table>` : '<p class="muted">Nothing posted yet today.</p>';
 
     const form = $("#new-form");
-    const read = () => ({ slot: form.slot.value, format: form.format.value, force: form.force.checked, genre: form.genre ? form.genre.value : "auto" });
+    const read = () => ({ slot: form.slot.value, format: form.format.value, force: form.force.checked, genre: form.genre ? form.genre.value : "auto", style: form.style ? form.style.value : "auto" });
     const update = () => {
       if ($("#genre-box")) $("#genre-box").hidden = form.format.value === "carousel";
+      if ($("#style-box")) $("#style-box").hidden = form.format.value === "carousel";
       const p = predict(o, read());
       $("#prediction").innerHTML = `<h2>What will happen</h2>
         <div class="callout ${p.runs ? (p.publishes ? "good" : "info") : "warn"}"><strong>${p.runs ? (p.publishes ? "A new post will be made and published" : "A new post will be made, not published yet") : "Nothing will be posted"}</strong>${esc(p.why)}</div>
@@ -821,7 +836,7 @@
       if (!p.runs) return;
       const ok = await confirmBox({
         title: p.publishes ? "Make and publish a post now?" : "Make a post now?",
-        body: `<p>${esc(p.why)}</p><dl class="kv"><dt>Slot</dt><dd>${esc(cap(input.slot === "next" ? p.slot + " (next open)" : input.slot))}</dd><dt>Format</dt><dd>${esc(input.format === "auto" ? "Bot decides" : cap(input.format))}</dd>${input.format !== "carousel" && input.genre !== "auto" ? `<dt>Reel genre</dt><dd>${esc(genreName(input.genre))}</dd>` : ""}<dt>Post anyway</dt><dd>${input.force ? "Yes" : "No"}</dd></dl>
+        body: `<p>${esc(p.why)}</p><dl class="kv"><dt>Slot</dt><dd>${esc(cap(input.slot === "next" ? p.slot + " (next open)" : input.slot))}</dd><dt>Format</dt><dd>${esc(input.format === "auto" ? "Bot decides" : cap(input.format))}</dd>${input.format !== "carousel" && input.genre !== "auto" ? `<dt>Reel genre</dt><dd>${esc(genreName(input.genre))}</dd>` : ""}${input.format !== "carousel" && input.style !== "auto" ? `<dt>Reel style</dt><dd>${esc(styleName(input.style))}</dd>` : ""}<dt>Post anyway</dt><dd>${input.force ? "Yes" : "No"}</dd></dl>
           ${p.warnings.length ? `<div class="callout warn"><ul>${p.warnings.map((w) => `<li>${esc(w)}</li>`).join("")}</ul></div>` : ""}
           ${p.publishes ? '<p class="small muted">It goes to Instagram automatically when it is ready.</p>' : ""}`,
         ok: p.publishes ? "Make and publish" : "Make the post",
@@ -1451,6 +1466,185 @@
     };
   };
 
+  // ---------------------------------------------------------------- Reel styles
+
+  // How Reels look (Harish, 2026-12-07). Each style is a Claude skill in reel_styles/<id>/ (visuals
+  // only); helper skills in reel_helpers/<id>/ (story, rules, brand, Blender tips) go with the styles
+  // ticked for them. The default style makes every Reel unless Slots or New post picks another.
+  pages.styles = async function () {
+    const d = await api("/api/styles");
+    setOffset(d.schedule.utc_offset);
+    const styles = d.styles || [], helpers = d.helpers || [];
+    noteStyles(styles);
+    const edit = canPost();
+    const plan = planFor(d.slotPlan, localDay(), d.schedule).slots;
+    const usedIn = (id) => Object.entries(plan).filter(([, v]) => v.format !== "carousel" && (v.style === id || (!v.style && id === d.default))).map(([n]) => cap(n));
+    const kb = (n) => (n > 1e6 ? `${(n / 1e6).toFixed(1)} MB` : `${Math.max(1, Math.round(n / 1e3))} KB`);
+    const scopeText = (h) => (h.scope === "all" ? "All styles" : h.scope.map(styleName).join(", "));
+    page.innerHTML = `
+      <div class="page-head"><div><h1>Reel <em>styles</em></h1><p class="muted">How Reels look. Each style is a Claude skill with visuals only; Claude still makes every Reel from scratch. Helper skills add the story, rules, brand and Blender know-how.</p></div>
+        ${edit ? '<div class="row" style="gap:8px"><button class="btn btn-ghost" data-add="helper">+ Add helper</button><button class="btn" data-add="style">+ Add style</button></div>' : ""}</div>
+      <div class="style-grid">${styles.map((x) => {
+        const used = usedIn(x.id);
+        return `<article class="card style-card ${x.id === d.default ? "is-default" : ""}">
+          <div class="style-sample" data-sample="${esc(x.sample || "")}">${x.sample ? '<button class="style-play" aria-label="Play the sample clip">▶</button><span class="small muted">Sample clip</span>' : '<span class="small muted">No sample clip yet</span>'}</div>
+          <div class="row" style="justify-content:space-between;align-items:flex-start;gap:8px">
+            <h2 style="margin:0">${esc(x.name)}</h2>
+            ${x.id === d.default ? '<span class="badge good">Default</span>' : ""}</div>
+          <div class="tags"><span class="badge">${x.engine === "web3d" ? "Web 3D (old)" : "Blender"}</span>${used.length ? `<span class="genre-used">${esc(used.join(", "))} slot${used.length > 1 ? "s" : ""}</span>` : ""}${x.posts ? `<span class="badge">${x.posts} post${x.posts > 1 ? "s" : ""}</span>` : ""}</div>
+          <p class="small muted style-desc">${esc(x.description || "No description in its SKILL.md.")}</p>
+          <p class="small muted" style="margin:0">${x.files} file${x.files > 1 ? "s" : ""} · ${kb(x.size)} · <code>reel_styles/${esc(x.id)}/</code></p>
+          ${edit ? `<div class="row" style="gap:6px;margin-top:auto">${x.id === d.default ? "" : `<button class="btn btn-sm" data-default="${esc(x.id)}">Set as default</button>`}
+            <a class="btn btn-ghost btn-sm" href="https://github.com/${esc(d.repo)}/tree/${esc(d.branch)}/reel_styles/${esc(x.id)}" target="_blank" rel="noopener noreferrer">Open in GitHub</a>
+            ${x.id === d.default ? "" : `<button class="btn btn-ghost btn-sm" data-del-style="${esc(x.id)}">Delete</button>`}</div>` : ""}
+        </article>`;
+      }).join("") || '<p class="empty">No styles yet.</p>'}</div>
+      <div class="card" style="margin-top:16px"><div class="card-head"><h2>Helper skills</h2><span class="muted small">Added to the styles ticked for each</span></div>
+        ${helpers.map((h) => `<article class="genre-item helper-item" data-helper="${esc(h.id)}">
+          <div class="row" style="justify-content:space-between;align-items:flex-start;gap:10px">
+            <div><b>${esc(h.name)}</b> <span class="genre-used">${esc(scopeText(h))}</span><p class="small muted" style="margin:4px 0 0">${esc(h.description)}</p></div>
+            ${edit ? `<div class="row" style="gap:6px"><a class="btn btn-ghost btn-sm" href="https://github.com/${esc(d.repo)}/blob/${esc(d.branch)}/reel_helpers/${esc(h.id)}/SKILL.md" target="_blank" rel="noopener noreferrer">Open</a><button class="btn btn-ghost btn-sm" data-del-helper="${esc(h.id)}">Delete</button></div>` : ""}</div>
+          <div class="scope-ticks">
+            <label class="check-inline"><input type="checkbox" data-scope-all ${h.scope === "all" ? "checked" : ""} ${edit ? "" : "disabled"}> All styles</label>
+            ${styles.filter((x) => x.engine === "blender").map((x) => `<label class="check-inline"><input type="checkbox" data-scope="${esc(x.id)}" ${h.scope === "all" || h.scope.includes(x.id) ? "checked" : ""} ${h.scope === "all" || !edit ? "disabled" : ""}> ${esc(x.name)}</label>`).join("")}
+            ${edit ? '<button class="btn btn-sm" data-save-scope hidden>Save</button>' : ""}
+          </div>
+        </article>`).join("") || '<p class="empty">No helper skills yet.</p>'}
+        <p class="small muted" style="margin:12px 0 0">Helpers go with Blender styles. The old web 3D style keeps its own playbook (reel3d/DIRECTOR.md).</p>
+      </div>
+      <div class="card" style="margin-top:16px"><h2>How styles work</h2>
+        <ul class="small muted genre-help">
+          <li>The <b>default</b> style makes every Reel, unless a slot on <a href="#/slots">Slots</a> or one post on <a href="#/new">New post</a> picks another. It stays the default until you change it.</li>
+          <li>A style is a Claude skill: a <code>SKILL.md</code> with a name and description in its front matter, plus any scripts, fonts or images it needs. Add one from a SKILL.md, a skill folder or a .zip / .skill file. Put <code>engine: web3d</code> in the front matter only for the old browser style; everything else is Blender.</li>
+          <li>Styles hold <b>visuals only</b>. Story, wording and the money rules live in the helper skills, so every style follows them.</li>
+          <li>Add a <code>sample.mp4</code> to a style's folder to show a clip on its card.</li>
+          <li>On <a href="#/posts">Posts</a>, open a Reel and press <b>Remake in another style</b> to make the same Reel again with a new look.</li>
+        </ul>
+      </div>`;
+
+    page.querySelectorAll(".style-play").forEach((b) => {
+      b.onclick = async () => {
+        const box = b.closest(".style-sample");
+        box.innerHTML = '<span class="spinner"></span>';
+        try {
+          const r = await fetch(`https://raw.githubusercontent.com/${d.repo}/${d.branch}/${box.dataset.sample}`);
+          if (!r.ok) throw new Error(`could not load the clip (${r.status})`);
+          const url = URL.createObjectURL(new Blob([await r.arrayBuffer()], { type: "video/mp4" }));
+          box.innerHTML = `<video src="${url}" controls autoplay muted playsinline loop></video>`;
+        } catch (e) { box.innerHTML = `<span class="small error">${esc(e.message)}</span>`; }
+      };
+    });
+    const after = (msg) => { ["/api/slots", "/api/overview"].forEach((k) => delete state.cache[k]); toast(msg); route(); };
+    page.querySelectorAll("[data-default]").forEach((b) => {
+      b.onclick = async () => {
+        const x = styles.find((y) => y.id === b.dataset.default);
+        if (!(await confirmBox({ title: `Make “${x.name}” the default?`, body: `<p>Every new Reel is made in this style from now on, unless a slot or a single post picks another style.</p>${x.engine === "blender" ? '<p class="small muted">Blender Reels render on up to 16 GitHub machines and take about 25 to 40 minutes after Claude finishes.</p>' : ""}`, ok: "Make it the default" }))) return;
+        b.disabled = true;
+        try { await api("/api/styles/default", { method: "POST", body: { id: x.id } }); after(`${x.name} is the default style`); } catch (e) { toast(e.message, 6000); b.disabled = false; }
+      };
+    });
+    const del = (kind, id) => async (ev) => {
+      const list = kind === "style" ? styles : helpers;
+      const x = list.find((y) => y.id === id);
+      if (!(await confirmBox({ title: `Delete “${x.name}”?`, body: `<p>${kind === "style" ? "Reels stop using this style. Slots set to it use the default style instead." : "Styles stop getting this helper."}</p><p class="small muted">It stays in the repo's history if you ever want it back.</p>`, ok: `Delete ${kind}`, danger: true }))) return;
+      ev.target.disabled = true;
+      try { await api("/api/styles/delete", { method: "POST", body: { kind, id } }); after(`${cap(kind)} deleted`); } catch (e) { toast(e.message, 6000); ev.target.disabled = false; }
+    };
+    page.querySelectorAll("[data-del-style]").forEach((b) => { b.onclick = del("style", b.dataset.delStyle); });
+    page.querySelectorAll("[data-del-helper]").forEach((b) => { b.onclick = del("helper", b.dataset.delHelper); });
+    page.querySelectorAll(".helper-item").forEach((row) => {
+      const all = row.querySelector("[data-scope-all]"), save = row.querySelector("[data-save-scope]");
+      const ticks = [...row.querySelectorAll("[data-scope]")];
+      const changed = () => {
+        ticks.forEach((t) => { t.disabled = all.checked || !edit; if (all.checked) t.checked = true; });
+        if (save) save.hidden = false;
+      };
+      all.onchange = changed;
+      ticks.forEach((t) => { t.onchange = changed; });
+      if (save) save.onclick = async () => {
+        const scope = all.checked ? "all" : ticks.filter((t) => t.checked).map((t) => t.dataset.scope);
+        if (scope !== "all" && !scope.length) return toast("Tick All styles or at least one style");
+        save.disabled = true;
+        try { await api("/api/helpers/scope", { method: "POST", body: { id: row.dataset.helper, scope } }); after("Saved"); } catch (e) { toast(e.message, 6000); save.disabled = false; }
+      };
+    });
+    page.querySelectorAll("[data-add]").forEach((b) => { b.onclick = () => addSkill(b.dataset.add, styles); });
+  };
+
+  // + Add style / + Add helper: a SKILL.md, a whole skill folder, or a .zip / .skill (a zip). Unpacked
+  // here; every file but SKILL.md goes up as a blob first (the same upload as the Queue).
+  function addSkill(kind, styles) {
+    openModal(`<h2 id="modal-title">Add a ${kind === "style" ? "Reel style" : "helper skill"}</h2>
+      <form class="stack" id="skill-form" style="gap:12px">
+        <p class="muted small">${kind === "style" ? "A style is a Claude skill that sets only how Reels look: no story or content." : "A helper skill is added to the styles you tick, on top of their own skill."} Choose a <b>SKILL.md</b>, a <b>.zip / .skill</b> file, or a whole skill <b>folder</b>.</p>
+        <div class="row" style="gap:8px;flex-wrap:wrap">
+          <label class="btn btn-ghost btn-sm"><input type="file" id="sk-files" accept=".md,.zip,.skill" multiple hidden>Choose files</label>
+          <label class="btn btn-ghost btn-sm"><input type="file" id="sk-folder" webkitdirectory multiple hidden>Choose a folder</label>
+        </div>
+        <div id="sk-list" class="small muted">Nothing chosen yet.</div>
+        ${kind === "helper" ? `<fieldset><legend>Used by</legend><label class="check-inline"><input type="checkbox" id="sk-all" checked> All styles</label>
+          ${styles.filter((x) => x.engine === "blender").map((x) => `<label class="check-inline"><input type="checkbox" data-scope="${esc(x.id)}" checked disabled> ${esc(x.name)}</label>`).join("")}</fieldset>` : ""}
+        <div class="row" style="justify-content:flex-end;gap:8px"><button class="btn btn-ghost" type="button" data-act="no">Cancel</button><button class="btn" type="submit" id="sk-go" disabled>Add ${kind}</button></div>
+      </form>`, (el) => {
+      el.querySelector('[data-act="no"]').onclick = () => closeModal();
+      let picked = null; // {skill: text, files: [{path, blob}]}
+      const list = el.querySelector("#sk-list"), go = el.querySelector("#sk-go");
+      const all = el.querySelector("#sk-all");
+      if (all) all.onchange = () => el.querySelectorAll("[data-scope]").forEach((t) => { t.disabled = all.checked; if (all.checked) t.checked = true; });
+      const show = async (entries) => {
+        try {
+          picked = await skillFromFiles(entries);
+          const name = (/^name:\s*(.+)$/m.exec(picked.skill) || [])[1] || "?";
+          list.innerHTML = `<b>${esc(name.trim())}</b>: SKILL.md + ${picked.files.length} other file${picked.files.length === 1 ? "" : "s"} (${Math.round(picked.files.reduce((n, f) => n + f.blob.size, 0) / 1e3)} KB)`;
+          go.disabled = false;
+        } catch (e) { picked = null; go.disabled = true; list.innerHTML = `<span class="error">${esc(e.message)}</span>`; }
+      };
+      el.querySelector("#sk-files").onchange = (e) => show([...e.target.files].map((f) => ({ path: f.name, blob: f })));
+      el.querySelector("#sk-folder").onchange = (e) => show([...e.target.files].map((f) => ({ path: f.webkitRelativePath || f.name, blob: f })));
+      el.querySelector("#skill-form").onsubmit = async (e) => {
+        e.preventDefault();
+        if (!picked) return;
+        go.disabled = true;
+        try {
+          const files = [];
+          for (const [i, f] of picked.files.entries()) {
+            go.innerHTML = `<span class="spinner"></span> Uploading ${i + 1} of ${picked.files.length}…`;
+            files.push({ path: f.path, sha: await uploadFile(f.blob, () => {}) });
+          }
+          go.innerHTML = '<span class="spinner"></span> Saving…';
+          const scope = kind !== "helper" || !all || all.checked ? "all" : [...el.querySelectorAll("[data-scope]")].filter((t) => t.checked).map((t) => t.dataset.scope);
+          const r = await api("/api/styles/add", { method: "POST", body: { kind, skill: picked.skill, files, scope } });
+          closeModal();
+          ["/api/slots", "/api/overview"].forEach((k) => delete state.cache[k]);
+          toast(`${kind === "style" ? "Style" : "Helper"} added (${r.id})`);
+          route();
+        } catch (err) { toast(err.message, 6000); go.disabled = false; go.textContent = `Add ${kind}`; }
+      };
+    });
+  }
+
+  // [{path, blob}] (loose files, a folder, or a zip among them) -> {skill: SKILL.md text, files: [{path, blob}]},
+  // paths relative to the folder that holds SKILL.md; hidden files and system junk left out.
+  async function skillFromFiles(entries) {
+    let all = [];
+    for (const e of entries) {
+      if (/\.(zip|skill)$/i.test(e.path)) {
+        for (const z of await unzipAll(await e.blob.arrayBuffer())) all.push({ path: z.name, blob: new Blob([z.data]) });
+      } else all.push(e);
+    }
+    all = all.filter((f) => f.path && !/\/$/.test(f.path) && !f.path.split("/").some((x) => x.startsWith(".") || x === "__MACOSX"));
+    const skills = all.filter((f) => /(^|\/)SKILL\.md$/i.test(f.path)).sort((a, b) => a.path.split("/").length - b.path.split("/").length);
+    if (!skills.length) throw new Error("No SKILL.md found. A skill needs a SKILL.md at its top.");
+    const root = skills[0].path.slice(0, skills[0].path.length - "SKILL.md".length);
+    const inside = all.filter((f) => f.path.startsWith(root) && f !== skills[0]).map((f) => ({ path: f.path.slice(root.length), blob: f.blob }));
+    if (inside.length > 300) throw new Error(`That's ${inside.length} files; a skill can have up to 300 here.`);
+    const big = inside.find((f) => f.blob.size > 70e6);
+    if (big) throw new Error(`${big.path} is over 70 MB.`);
+    const skill = await skills[0].blob.text();
+    if (!/^---\s*\n[\s\S]*?\bname\s*:/m.test(skill)) throw new Error("SKILL.md needs a front matter with a name (--- name: ... ---).");
+    return { skill, files: inside };
+  }
+
   // ---------------------------------------------------------------- Slots (the slot plan)
 
   // How many slots run a day and what each one posts (format and content type). Saved to
@@ -1460,6 +1654,7 @@
     const d = await cached("/api/slots", 15);
     setOffset(d.schedule.utc_offset);
     noteGenres(d.genres);
+    noteStyles(d.styles);
     const s = d.schedule;
     const day0 = localDay();
     const names = slotOrder(s);
@@ -1472,6 +1667,9 @@
     const genres = d.genres || [];
     const genreOpts = (v) => `<option value="auto">Bot decides (takes turns)</option>` + genres.map((g) => `<option value="${esc(g.id)}" ${v === g.id ? "selected" : ""}>${esc(g.name)}</option>`).join("")
       + (v && v !== "auto" && !genres.some((g) => g.id === v) ? `<option value="auto" selected>Deleted genre (takes turns now)</option>` : "");
+    const styles = d.styles || [];
+    const styleOpts = (v) => `<option value="auto">Default style${d.defaultStyle ? ` (${esc(styleName(d.defaultStyle))})` : ""}</option>` + styles.map((g) => `<option value="${esc(g.id)}" ${v === g.id ? "selected" : ""}>${esc(g.name)}</option>`).join("")
+      + (v && v !== "auto" && !styles.some((g) => g.id === v) ? `<option value="auto" selected>Deleted style (default now)</option>` : "");
     const slotBox = (name) => {
       const v = current.slots[name];
       const w = s.slots[name].window;
@@ -1485,6 +1683,8 @@
           <label class="field type-field" ${v && v.format === "reel" ? "hidden" : ""}><span class="small muted">Content type${v && v.format === "auto" ? " (carousels)" : ""}</span><select name="type-${esc(name)}" ${dis}>${typeOpts(v && v.format !== "reel" ? v.type : "auto")}</select></label>
           <label class="field genre-field" ${!v || v.format !== "carousel" ? "" : "hidden"}><span class="small muted">Reel genre${v && v.format === "auto" ? " (if it's a Reel)" : ""}</span><select name="genre-${esc(name)}" ${dis || (genres.length ? "" : "disabled")}>${genreOpts(v && v.genre)}</select>
             <small class="muted">${genres.length ? `Claude follows the genre's prompt and invents a brand-new Reel. <a href="#/genres">Edit genres</a>` : `No genres yet: Claude invents freely. <a href="#/genres">Add a genre</a>`}</small></label>
+          <label class="field style-field" ${!v || v.format !== "carousel" ? "" : "hidden"}><span class="small muted">Reel style${v && v.format === "auto" ? " (if it's a Reel)" : ""}</span><select name="style-${esc(name)}" ${dis}>${styleOpts(v && v.style)}</select>
+            <small class="muted">How the Reel looks. <a href="#/styles">See styles</a></small></label>
         </div>
       </fieldset>`;
     };
@@ -1530,6 +1730,8 @@
         plan[n] = { format: fmt, type: fmt === "reel" ? "auto" : form[`type-${n}`].value };
         const g = form[`genre-${n}`].value;
         if (fmt !== "carousel" && g && g !== "auto") plan[n].genre = g;
+        const st = form[`style-${n}`] ? form[`style-${n}`].value : "auto";
+        if (fmt !== "carousel" && st && st !== "auto") plan[n].style = st;
       }
       const pick = form.start.value;
       const start = pick === "today" ? day0 : pick === "tomorrow" ? addDays(day0, 1) : pick === "date" ? ($("#slots-date").value || "") : "";
@@ -1546,6 +1748,8 @@
         const box = form.querySelector(`.slot-edit[data-slot="${x}"]`);
         box.querySelector(".type-field").hidden = fmt === "reel";
         box.querySelector(".genre-field").hidden = fmt === "carousel";
+        box.querySelector(".style-field").hidden = fmt === "carousel";
+        box.querySelector(".style-field .small").textContent = fmt === "auto" ? "Reel style (if it's a Reel)" : "Reel style";
         box.querySelector(".type-field .small").textContent = fmt === "auto" ? "Content type (carousels)" : "Content type";
         box.querySelector(".genre-field .small").textContent = fmt === "auto" ? "Reel genre (if it's a Reel)" : "Reel genre";
       });
@@ -1682,10 +1886,13 @@
         ${!m.measured && !m.live && !p.draft ? '<p class="muted small" style="margin-top:12px">Numbers appear here 3 days after posting, when the bot measures each post.</p>' : ""}
         ${reasons}
         ${p.caption ? `<h3 style="margin-top:14px">Caption</h3><div class="caption">${esc(p.caption)}</div>` : ""}
+        ${isReel && canPost() && p.folder && /^\d{4}-\d{2}-\d{2}_\d{6}$/.test(p.folder) && !p.reel_style ? `<div class="row" style="margin-top:16px"><button class="btn btn-ghost btn-sm" id="restyle">Remake in another style</button><span class="muted small">Same story and words, new look${p.reel_visual_style ? ` (this one: ${esc(styleName(p.reel_visual_style))})` : ""}</span></div>` : ""}
         ${onPublish ? `<div class="row" style="margin-top:16px"><button class="btn" id="approve">Approve and publish</button><span class="muted small">Check every slide${isReel ? " and the Reel" : ""} and the caption first.</span></div>` : ""}
       </div></div>`, (el) => {
       const ap = el.querySelector("#approve");
       if (ap) ap.onclick = () => { closeModal(); onPublish(); };
+      const rs = el.querySelector("#restyle");
+      if (rs) rs.onclick = () => restyleReel(p);
       let at = 0;
       const show = (i) => {
         at = (i + imgs.length) % imgs.length;
@@ -1711,6 +1918,44 @@
     });
   }
 
+  // "Remake in another style" (Harish, 2026-12-05): the same Reel, same words and story, made again
+  // in another visual style. A normal calendar run with RESTYLE set; it costs a full Reel of Claude usage.
+  async function restyleReel(p) {
+    let d;
+    try { d = await cached("/api/slots", 15); } catch (e) { toast(e.message, 6000); return; }
+    noteStyles(d.styles);
+    const styles = (d.styles || []).filter((x) => x.id !== p.reel_visual_style);
+    if (!styles.length) { toast("There is no other style yet. Add one on the Styles page."); return; }
+    const slots = Object.entries(d.schedule.slots || {});
+    openModal(`<h2 id="modal-title">Remake “${esc(p.topic)}” in another style</h2>
+      <form class="stack" id="restyle-form" style="gap:12px">
+        <p class="muted small">Claude remakes the same Reel, keeping its words, order and timing, with a new look. It is a new post in the slot you pick and uses about one Reel's worth of your Claude usage.</p>
+        <label class="field genre-field-row"><span class="small muted">Style</span><select name="style" class="genre-select">${styles.map((g) => `<option value="${esc(g.id)}">${esc(g.name)}</option>`).join("")}</select></label>
+        <label class="field genre-field-row"><span class="small muted">Slot</span><select name="slot" class="genre-select"><option value="next">Next open slot</option>${slots.map(([n, v]) => `<option value="${esc(n)}">${esc(cap(n))} (${esc(v.window[0])}–${esc(v.window[1])})</option>`).join("")}</select></label>
+        <label class="check"><input type="checkbox" name="force"><span><b>Post anyway</b><br><span class="muted small">Skip the bot's daily limits (posts a day, gap between posts, one per slot).</span></span></label>
+        <div class="row" style="justify-content:flex-end;gap:8px"><button class="btn btn-ghost" type="button" data-act="no">Cancel</button><button class="btn" type="submit" id="restyle-go">Remake it</button></div>
+      </form>`, (el) => {
+      el.querySelector('[data-act="no"]').onclick = () => closeModal();
+      const f = el.querySelector("#restyle-form");
+      f.onsubmit = async (e) => {
+        e.preventDefault();
+        const btn = el.querySelector("#restyle-go");
+        btn.disabled = true;
+        btn.innerHTML = '<span class="spinner"></span> Starting…';
+        try {
+          await api("/api/trigger", { method: "POST", body: { slot: f.slot.value, format: "reel", force: f.force.checked, style: f.style.value, restyle: p.folder } });
+          closeModal();
+          bust();
+          toast(`Started: the Reel is being remade in ${styleName(f.style.value)}. Follow it on Runs.`, 6000);
+        } catch (err) {
+          toast(err.message, 6000);
+          btn.disabled = false;
+          btn.textContent = "Remake it";
+        }
+      };
+    });
+  }
+
   async function playReel(p, el) {
     const status = el.querySelector("#reel-status");
     const btn = el.querySelector("#play");
@@ -1731,6 +1976,37 @@
       status.innerHTML = `<span class="error">${esc(e.message)}</span>`;
       btn.disabled = false;
     }
+  }
+
+  // Every file in a zip: [{name, data}] (a skill's .zip / .skill on the Styles page).
+  async function unzipAll(buf) {
+    const v = new DataView(buf);
+    let eocd = -1;
+    for (let i = buf.byteLength - 22; i >= Math.max(0, buf.byteLength - 70000); i--) {
+      if (v.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
+    }
+    if (eocd < 0) throw new Error("that file is not a zip");
+    const count = v.getUint16(eocd + 10, true);
+    let p = v.getUint32(eocd + 16, true);
+    const out = [];
+    for (let n = 0; n < count; n++) {
+      if (v.getUint32(p, true) !== 0x02014b50) break;
+      const method = v.getUint16(p + 10, true);
+      const csize = v.getUint32(p + 20, true);
+      const nameLen = v.getUint16(p + 28, true);
+      const extraLen = v.getUint16(p + 30, true);
+      const commentLen = v.getUint16(p + 32, true);
+      const off = v.getUint32(p + 42, true);
+      const name = new TextDecoder().decode(new Uint8Array(buf, p + 46, nameLen));
+      p += 46 + nameLen + extraLen + commentLen;
+      if (name.endsWith("/")) continue;
+      const start = off + 30 + v.getUint16(off + 26, true) + v.getUint16(off + 28, true);
+      const data = new Uint8Array(buf, start, csize);
+      if (method === 0) out.push({ name, data });
+      else if (method === 8) out.push({ name, data: new Uint8Array(await new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).arrayBuffer()) });
+      else throw new Error(`${name}: unsupported zip compression`);
+    }
+    return out;
   }
 
   // Reads one file out of a zip (GitHub hands out artifacts as zips).
@@ -2124,6 +2400,8 @@
         if (e.action === "changed the slot plan") return `Changed the slots · from ${esc(det.from)}: ${esc(det.slots)}`;
         if (e.action === "started a post") return `Started a post · slot ${esc(det.slot)}, format ${esc(det.format)}${det.genre && det.genre !== "auto" ? `, genre ${esc(det.genre)}` : ""}${det.force ? ", post anyway" : ""}`;
         if (/a Reel genre$/.test(e.action)) return `${esc(cap(e.action))} · ${esc(det.name || det.id || "")}`;
+        if (/Reel (style|helper)|default Reel style|helper's styles/.test(e.action)) return `${esc(cap(e.action))} · ${esc(det.name || det.id || "")}${det.scope ? ` (${esc(det.scope)})` : ""}`;
+        if (e.action === "remade a Reel in another style") return `Remade a Reel in another style · ${esc(det.restyle || "")} as ${esc(det.style || "")}`;
         if (e.action === "published the draft") return `Published the draft “${esc(det.topic)}”${det.force ? " (post anyway)" : ""}`;
         if (e.action === "ran the health check") return "Ran the health check";
         if (e.action === "marked an alert fixed") return `Marked alert fixed · ${esc(det.title || "")}`;

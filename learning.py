@@ -58,7 +58,7 @@ DIMENSIONS = {"content_type": "content_types", "hook_style": "hook_styles", "top
 # promotional = a creative post about RXT itself (promo.py), told through a promo_angle
 ANGLES = ["educational", "trend-tied", "general trends", "promotional"]
 OLD_ANGLES = {"evergreen": "educational"}  # earlier name, still found in older logs
-TAGS = (*DIMENSIONS, "angle", "promo_angle", "trend", "slot", "post_time", "local_day", "format", "remake_of", "reel_idea", "sequel_of", "reel_genre", "reel_style", "reel_engine", "reel_director", "reel_format", "source", "trial")  # what each post is logged with, besides topic/template/hook
+TAGS = (*DIMENSIONS, "angle", "promo_angle", "trend", "slot", "post_time", "local_day", "format", "remake_of", "reel_idea", "sequel_of", "reel_genre", "reel_visual_style", "restyle_of", "reel_style", "reel_engine", "reel_director", "reel_format", "source", "trial")  # what each post is logged with, besides topic/template/hook
 LABELS = {"content_type": "Content type", "hook_style": "Hook style", "topic_area": "Topic area",
           "template": "Template", "angle": "Angle", "promo_angle": "Promotional angle",
           "slot": "Time slot", "post_time": "Posting time", "format": "Format (carousel or Reel)"}
@@ -271,7 +271,7 @@ def track_views(media, log):
         meta = match_log(m, posted, log)
         rec.update({"media_id": m["id"], "posted_at": posted.isoformat(), "permalink": m.get("permalink"),
                     "caption": (m.get("caption") or "")[:400],
-                    **{k: meta[k] for k in ("topic", "hook", "folder", "source", "reel_idea", "sequel_of", "reel_genre", "reel_format") if meta.get(k)}})
+                    **{k: meta[k] for k in ("topic", "hook", "folder", "source", "reel_idea", "sequel_of", "reel_genre", "reel_visual_style", "reel_format") if meta.get(k)}})
         for k in todo:  # a 7-day reading taken late also fills a missing 1-day one, marked with its age
             rec[k] = int(v or 0)
             rec[k + "_age"] = round(age, 1)

@@ -1,0 +1,140 @@
+"""Reel visual styles (Harish, 2026-12-05/07): how a Reel LOOKS, never what it says.
+
+A style is a Claude skill: a folder reel_styles/<id>/ with a SKILL.md (and any scripts or assets
+it needs). Its front matter:
+
+    ---
+    name: Tiny Money World          # shown on the dashboard
+    description: one line on the look
+    engine: blender                 # blender (default) or web3d (the old Three.js Reels)
+    ---
+
+Claude still makes every Reel from scratch: the style skill only sets the look, the helper
+skills set the rest. Harish's rule: a style skill holds visuals only, nothing about story or content.
+
+Helper skills live in reel_helpers/<id>/SKILL.md, with a `scope` in the front matter: `all`
+(every Blender style) or a comma-separated list of style ids. They hold what every Reel shares:
+storytelling, the money-claims rules, the brand, Blender know-how.
+
+reel_styles/styles.json holds the default style ({"default": "<id>"}); the dashboard's Styles page
+sets it. A Reel's style: New post (STYLE) wins, then the slot plan's style, then the default.
+"""
+import json
+import os
+import pathlib
+import re
+
+ROOT = pathlib.Path(__file__).parent
+DIR = ROOT / "reel_styles"
+HELPERS = ROOT / "reel_helpers"
+SETTINGS = DIR / "styles.json"
+ID = re.compile(r"^[a-z0-9][a-z0-9-]{0,47}$")
+ENGINES = ("blender", "web3d")
+FALLBACK = "web-3d-coin"  # the Three.js Reels, until a Blender style is made the default
+
+
+def front(text):
+    """(front matter dict, body) of a SKILL.md. Only simple `key: value` lines are read."""
+    meta, body = {}, text
+    m = re.match(r"^---\s*\n(.*?)\n---\s*\n?", text, re.S)
+    if m:
+        body = text[m.end():]
+        for line in m.group(1).splitlines():
+            k, sep, v = line.partition(":")
+            if sep and k.strip() and not k.startswith((" ", "\t")):
+                meta[k.strip().lower()] = v.strip().strip('"').strip("'")
+    return meta, body
+
+
+def title(name, sid):
+    """A readable name: skills are often named like `rxt-tiny-money-world`."""
+    n = (name or sid).strip()
+    if re.fullmatch(r"[a-z0-9-]+", n):
+        n = re.sub(r"^rxt-", "", n).replace("-", " ").capitalize()
+    return n
+
+
+def _skill(folder):
+    f = folder / "SKILL.md"
+    if not (ID.match(folder.name) and f.is_file()):
+        return None
+    meta, body = front(f.read_text())
+    return {"id": folder.name, "name": title(meta.get("title") or meta.get("name"), folder.name),
+            "description": meta.get("description", ""), "dir": folder, "skill": f, "meta": meta, "body": body.strip()}
+
+
+def load():
+    """{id: style} for every style folder with a SKILL.md, sorted by name."""
+    out = []
+    if DIR.is_dir():
+        for folder in DIR.iterdir():
+            try:
+                s = folder.is_dir() and _skill(folder)
+            except Exception as e:
+                print(f"::warning::Could not read style {folder.name}: {e}")
+                continue
+            if s:
+                eng = s["meta"].get("engine", "blender").lower()
+                s["engine"] = eng if eng in ENGINES else "blender"
+                s["sample"] = next((p for p in (folder / "sample.mp4", folder / "assets" / "sample.mp4") if p.is_file()), None)
+                out.append(s)
+    return {s["id"]: s for s in sorted(out, key=lambda s: s["name"].lower())}
+
+
+def helpers():
+    """Every helper skill: [{id, name, description, scope: "all" | [style ids], ...}]."""
+    out = []
+    if HELPERS.is_dir():
+        for folder in sorted(HELPERS.iterdir()):
+            try:
+                h = folder.is_dir() and _skill(folder)
+            except Exception as e:
+                print(f"::warning::Could not read helper {folder.name}: {e}")
+                continue
+            if h:
+                raw = (h["meta"].get("scope") or "all").strip().strip("[]")
+                ids = [x.strip().strip('"').strip("'") for x in raw.split(",") if x.strip()]
+                h["scope"] = "all" if not ids or "all" in ids else ids
+                out.append(h)
+    return out
+
+
+def helpers_for(style_id):
+    return [h for h in helpers() if h["scope"] == "all" or style_id in h["scope"]]
+
+
+def settings():
+    try:
+        return json.loads(SETTINGS.read_text())
+    except Exception:
+        return {}
+
+
+def default_id(all_=None):
+    all_ = all_ if all_ is not None else load()
+    d = str(settings().get("default") or FALLBACK)
+    return d if d in all_ else (FALLBACK if FALLBACK in all_ else next(iter(all_), FALLBACK))
+
+
+def pick(slot, day):
+    """(style, reason). New post's STYLE wins, then the slot plan's style, then the default.
+    None only if there is no style folder at all (the old Three.js Reels then run as before)."""
+    import slots
+    all_ = load()
+    if not all_:
+        return None, "no styles in reel_styles/"
+    wanted = os.environ.get("STYLE", "").strip().lower()
+    src = "chosen on New post"
+    if not wanted or wanted in ("auto", "default"):
+        wanted = (slots.slot_choice(slot, day).get("style") or "auto") if slot else "auto"
+        src = f"the slot plan's style for the {slot} slot"
+    if wanted not in ("auto", "default"):
+        if wanted in all_:
+            return all_[wanted], src
+        print(f"::warning::Style {wanted!r} ({src}) no longer exists; using the default style")
+    d = default_id(all_)
+    return all_.get(d), "the default style"
+
+
+def rel(p):
+    return pathlib.Path(p).resolve().relative_to(ROOT.resolve()).as_posix()

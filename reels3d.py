@@ -594,8 +594,13 @@ def brief(chosen, history, remake=None):
                      "line on screen while the numbers show: 'Illustration at an assumed X% yearly return. Real "
                      "returns vary and aren't guaranteed.' Never name a product, never say it is expected or certain. "
                      "Plain-saving maths is still great; use growth only when the story needs it.")
+    if chosen.get("restyle"):  # the same Reel again in another visual style (Posts page)
+        import reels_blender
+        lines.append(reels_blender.restyle_block(chosen["restyle"]))
     if remake:
         lines.append(f"Remake a proven post as a Reel (same core idea, new video): topic {remake.get('topic')!r}, hook {remake.get('hook')!r}")
+    if chosen.get("restyle"):  # same story again: no "pick something fresh" lists
+        return "\n".join(lines)
     past = [h for h in history if h.get("format") == "reel"][-12:]
     if past:
         lines.append("Recent Reels (do something different in idea, format and look): "
@@ -612,7 +617,7 @@ def brief(chosen, history, remake=None):
     except Exception as e:
         print("Reel view stats unavailable:", e)
     lines.append("Topics already covered recently (pick a fresh one): " + "; ".join(h.get("topic", "") for h in history[-30:]))
-    if not (invent or sequel):  # carousel learnings (content types, hooks) only steer plan-based Reels
+    if not (invent or sequel or chosen.get("restyle")):  # carousel learnings (content types, hooks) only steer plan-based Reels
         try:
             lines.append(learning.prompt_block(chosen))
         except Exception:
@@ -757,9 +762,13 @@ def compliance(script, chosen, ask):
     return ok, problems, notes
 
 
-def build(history, chosen, ask, outdir, remake=None):
-    """Claude directs and checks -> render. Returns (script, render info, quality) or None."""
+def build(history, chosen, ask, outdir, remake=None, director=None, scene_name="scene.js", renderer=None):
+    """Claude directs and checks -> render. Returns (script, render info, quality) or None.
+    director / scene_name / renderer: the Blender styles (reels_blender.build) swap these in;
+    by default the web 3D Reel (scene.js, rendered in a browser)."""
     outdir = pathlib.Path(outdir)
+    director = director or direct
+    renderer = renderer or (lambda out, late: render(out / "scene.js", out / "reel.mp4", blur=1 if late else None))
     if not claude_available():
         print("::warning::No CLAUDE_CODE_OAUTH_TOKEN (or the claude CLI); this slot posts a carousel instead")
         return None
@@ -790,10 +799,10 @@ def build(history, chosen, ask, outdir, remake=None):
                 break
             minutes = min(minutes, 45)
             print(f"::notice::Trying again with {model or 'the default model'}")
-            if (outdir / "scene.js").exists():
-                feedback += ("\n\nAn earlier attempt left scene.js and meta.json in the folder. Keep what is "
+            if (outdir / scene_name).exists():
+                feedback += (f"\n\nAn earlier attempt left {scene_name} and meta.json in the folder. Keep what is "
                              "good, fix what is not, and make sure both files are complete.")
-        meta = direct(outdir, chosen, history, remake, feedback, model=model, minutes=minutes)
+        meta = director(outdir, chosen, history, remake, feedback, model=model, minutes=minutes)
         if not meta:
             continue
         script = as_script(meta)
@@ -812,11 +821,11 @@ def build(history, chosen, ask, outdir, remake=None):
             if not ok:
                 print("Compliance check blocked the Reel:", problems)
                 feedback = ("\n\nYOUR LAST VERSION WAS BLOCKED by the compliance check. Fix all of these and "
-                            "update scene.js and meta.json:\n" + "\n".join(f"- {p}" for p in problems))
+                            f"update {scene_name} and meta.json:\n" + "\n".join(f"- {p}" for p in problems))
                 continue
         try:
             late = time.time() - start > 100 * 60  # short on time: skip motion blur (3x faster render)
-            info = render(outdir / "scene.js", outdir / "reel.mp4", blur=1 if late else None)
+            info = renderer(outdir, late)
         except Exception as e:
             print(f"::warning::The scene would not render ({e})")
             feedback = f"\n\nYOUR LAST SCENE FAILED TO RENDER: {str(e)[:800]}. Fix it."

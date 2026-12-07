@@ -30,25 +30,45 @@ on:
       name:
         description: "Artifact name for the frames"
         required: true
+      engine:
+        description: "web3d (scene.js in a browser) or blender (scene.py)"
+        default: "web3d"
 permissions:
   contents: read
 jobs:
   render:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
         with:
           ref: ${{ inputs.ref }}
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          # 3.13 is for Blender's Python module (reels_blender.py); 3.12, listed last, stays the default
+          python-version: |
+            3.13
+            3.12
       - name: Install
+        if: inputs.engine != 'blender'
         run: |
           pip install -r requirements.txt
           playwright install --with-deps chromium
           (cd reel3d && npm ci --no-audit --no-fund)
+      - name: Install Blender
+        if: inputs.engine == 'blender'
+        run: |
+          pip install -q numpy pillow requests
+          python reels_blender.py setup
+      - name: Render frames (Blender)
+        if: inputs.engine == 'blender'
+        run: python reels_blender.py frames "$SCENE" "$START" "$END" frames
+        env:
+          SCENE: ${{ inputs.scene }}
+          START: ${{ inputs.start }}
+          END: ${{ inputs.end }}
       - name: Render frames
+        if: inputs.engine != 'blender'
         run: python reels3d.py frames "$SCENE" "$START" "$END" "$BLUR" frames "$BROWSERS"
         env:
           SCENE: ${{ inputs.scene }}

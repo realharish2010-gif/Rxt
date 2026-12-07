@@ -280,3 +280,74 @@ export async function genresAt(env, sha) {
   }));
   return out.filter((g) => g.prompt).sort((a, b) => a.name.toLowerCase().localeCompare(b.name.toLowerCase()));
 }
+
+// Reel visual styles and helper skills (Harish, 2026-12-07): reel_styles/<id>/SKILL.md (+ files) and
+// reel_helpers/<id>/SKILL.md, each a Claude skill. See styles.py in the bot.
+export const STYLE_DIR = "reel_styles";
+export const HELPER_DIR = "reel_helpers";
+export const SKILL_ID = /^[a-z0-9][a-z0-9-]{0,47}$/;
+export function frontMatter(text) {
+  const meta = {};
+  let body = String(text || "");
+  const m = /^---\s*\n([\s\S]*?)\n---\s*\n?/.exec(body);
+  if (m) {
+    body = body.slice(m[0].length);
+    for (const line of m[1].split(/\r?\n/)) {
+      const i = line.indexOf(":");
+      if (i > 0 && !/^\s/.test(line)) meta[line.slice(0, i).trim().toLowerCase()] = line.slice(i + 1).trim().replace(/^["']|["']$/g, "");
+    }
+  }
+  return { meta, body };
+}
+// sets (or adds) one `key: value` line in a SKILL.md's front matter
+export function setFront(text, key, value) {
+  const s = String(text || "");
+  const m = /^---\s*\n([\s\S]*?)\n---\s*\n?/.exec(s);
+  if (!m) return `---\n${key}: ${value}\n---\n\n${s}`;
+  const lines = m[1].split(/\r?\n/).filter((l) => !new RegExp(`^${key}\\s*:`, "i").test(l));
+  lines.push(`${key}: ${value}`);
+  return `---\n${lines.join("\n")}\n---\n${s.slice(m[0].length)}`;
+}
+export function skillTitle(name, id) {
+  let n = String(name || id).trim();
+  if (/^[a-z0-9-]+$/.test(n)) n = n.replace(/^rxt-/, "").replace(/-/g, " ").replace(/^./, (c) => c.toUpperCase());
+  return n;
+}
+export function helperScope(meta) {
+  const ids = String(meta.scope || "all").replace(/^\[|\]$/g, "").split(",").map((x) => x.trim().replace(/^["']|["']$/g, "")).filter(Boolean);
+  return !ids.length || ids.includes("all") ? "all" : ids;
+}
+// Every style and helper at a commit: one tree read plus one read per SKILL.md.
+export async function skillsAt(env, sha) {
+  const ref = sha || branch(env);
+  const paths = (await tree(env, sha)).filter((t) => t.type === "blob");
+  const read = async (dir) => {
+    const ids = new Map();
+    for (const t of paths) {
+      const m = new RegExp(`^${dir}/([^/]+)/(.+)$`).exec(t.path);
+      if (!m || !SKILL_ID.test(m[1])) continue;
+      const e = ids.get(m[1]) || { files: [], size: 0 };
+      e.files.push(m[2]);
+      e.size += t.size || 0;
+      if (m[2] === "SKILL.md") e.skillSha = t.sha;
+      ids.set(m[1], e);
+    }
+    const out = await Promise.all([...ids].filter(([, e]) => e.skillSha).map(async ([id, e]) => {
+      const text = await gh(env, `/repos/${repo(env)}/contents/${dir}/${id}/SKILL.md?ref=${encodeURIComponent(ref)}`, { raw: true, ttl: sha ? 0 : 60 });
+      const { meta } = frontMatter(text);
+      const sample = e.files.find((f) => f === "sample.mp4" || f === "assets/sample.mp4");
+      return { id, name: skillTitle(meta.title || meta.name, id), description: meta.description || "", meta, text,
+        files: e.files.length, size: e.size, sample: sample ? `${dir}/${id}/${sample}` : null };
+    }));
+    return out.sort((a, b) => a.name.toLowerCase().localeCompare(b.name.toLowerCase()));
+  };
+  const [styles, helpers, settings] = await Promise.all([
+    read(STYLE_DIR), read(HELPER_DIR), fileAt(env, `${STYLE_DIR}/styles.json`, ref, {}),
+  ]);
+  styles.forEach((s) => { s.engine = (s.meta.engine || "blender").toLowerCase() === "web3d" ? "web3d" : "blender"; });
+  helpers.forEach((h) => { h.scope = helperScope(h.meta); });
+  const ids = styles.map((s) => s.id);
+  const want = settings && settings.default;
+  const def = ids.includes(want) ? want : ids.includes("web-3d-coin") ? "web-3d-coin" : ids[0] || null;
+  return { styles, helpers, default: def, paths: paths.map((t) => t.path) };
+}
