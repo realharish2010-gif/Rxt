@@ -1,24 +1,7 @@
 {
-  "updated": "2026-12-06T13:13:34+00:00",
-  "candidates": 184,
+  "updated": "2026-12-07T06:39:18+00:00",
+  "candidates": 195,
   "picks": [
-    {
-      "id": "advisory-regarding-investment-in-unregulated-products-includ",
-      "kind": "official",
-      "headline": "Advisory regarding Investment in Unregulated Products, including Foreign Securities",
-      "source": "SEBI",
-      "link": "https://www.sebi.gov.in/media-and-notifications/press-releases/dec-2026/advisory-regarding-investment-in-unregulated-products-including-foreign-securities_106036.html",
-      "published": null,
-      "topic_area": "money habits and mindset",
-      "angle": "Protect your hard-earned savings by making it a habit to check whether an investment offering or platform is officially regulated before transferring any funds.",
-      "facts": [
-        "Advisory regarding Investment in Unregulated Products, including Foreign Securities"
-      ],
-      "avoid": "Do not name specific unregulated apps or platforms, discuss crypto or forex trading, or promise safe returns.",
-      "relevance": 4,
-      "evergreen_ok": true,
-      "format": "news content"
-    },
     {
       "id": "pnb-union-bank-of-india-hike-lending-rates-by-50-bps-after-r",
       "kind": "news",
@@ -27,14 +10,15 @@
       "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQUjBiT2dwSDdxR2NRNHZNU3RRdW5iSFdFVGdMa0plelkybEVGQzJJLUFaeUZOMnoyY1lUTW5MbGlXQ05vanFJM2Y1RUNDUmtKOW1HQW9kQUZ1OUxjVFNYb24xVm15MjNwUFVfWUI1eEk0Z1NxMVlLREc3bjBkaElSTlZ4U1NfWFpaMVkxbkZXTmpWczREanV1R0NDYTdySV9uanpna2FXazNXUGQ2MGQ0QlI3Q05DdlBHNXZCa29jeWR2c25yQkh2OFV30gHPAUFVX3lxTE1tVS1Qak5fbGRpUWgyYXU0NjdPRVhYOTJXMlJvcGVRV2wxb2RDblNoQTI5SVlTaHNvVm9kbDJXcmJNa05zVTBvWllKZWpkVkRhekpIRGxHbGZHUFRDdmJweG1aZEJCTS1qZ2lXTDlkR0RCTGhMbzN0Sm9rd2ktZWd5dHhsSmJ1UXV1Z1pUSWxyeFQyeHV3Q1hvRFVYbC0wUmFSV08xYzRoSEdPN1VISXVWODVaNkZFOWhJQnN5LTFocVFUM0RSdU5nS1NSZDk2WQ?oc=5",
       "published": "2026-12-06T11:23:48+00:00",
       "topic_area": "debt",
-      "angle": "When banks increase lending rates following a central bank repo rate hike, check your loan statement to understand whether your monthly EMI or loan tenure has increased and adjust your budget calmly.",
+      "angle": "When central bank interest rates rise, banks often pass those costs on to borrowers, meaning your floating-rate loans like home or personal loans might see an increase in monthly interest payments.",
       "facts": [
-        "PNB, Union Bank of India hike lending rates by 50 bps after RBI repo rate increase"
+        "Lending rates hike by 50 bps",
+        "Banks adjust lending rates after repo rate changes"
       ],
-      "avoid": "Do not recommend refinancing with any specific lender or make predictions about where interest rates will head next.",
+      "avoid": "Do not name specific banks or predict future interest rate movements.",
       "relevance": 5,
       "evergreen_ok": true,
-      "format": "news content"
+      "format": "lesson"
     },
     {
       "id": "destination-wedding-costs-in-india-a-look-at-budgets-and-exp",
@@ -43,131 +27,107 @@
       "source": "CNBC TV18",
       "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNV1c0OUk4Y0ZDb2w0bGpIYXhnSDhabHRtQWIzbkMwODVYbEdPQW9Ybmozby14LWI4bTZGZGsycHk4M29YdHRxWWRpdnAwNG1XVlNCVkJDVzI1b21QazV1Rm1sOE9rbTVOeXc0M0JaVThXeUZQTHplYTNEbXR1YUljNFRZWXJMaXpWRE1DSVdSUFBfS3J3aUg3ZUVKaXF1UF9JM0t2VFJ1aGI4TE5YRnl0bHBFa3QtY2PSAbwBQVVfeXFMTVEyMGExTHFvS1Bya3A0UHZzS3QzbHlINkhPSm1nRU42UnBVaGVfWEtLUVVMeExNQmdHbmNpN0puSkk3c1liM2tLaXBiMGlCOWxzNzdaUlBTQ2ZibzRLZHJpT0NuR2puUEJPZVN0bkxoeWRLT21SVktkYW1CY2FzVjFYTE9aUjlfODZ4U1dBRzJBTkFJaDVrT1FubFk1b1REajB4bzZhMUx6MmxQU25qVUhYemxkVXZuanJwS2s?oc=5",
       "published": "2026-12-06T06:07:57+00:00",
-      "topic_area": "budgeting",
-      "angle": "When planning for major life milestones like celebrations, setting a clear expense boundary in advance prevents debt and keeps long-term financial health intact.",
+      "topic_area": "financial goals and planning",
+      "angle": "Big life events like destination weddings require breaking down the total cost into specific line items to ensure your savings goals remain realistic and don't compromise your emergency fund.",
       "facts": [
-        "Destination wedding costs in India: A look at budgets and expenses"
+        "Destination wedding costs in India"
       ],
-      "avoid": "Do not criticize personal lifestyle choices or suggest taking personal loans or credit card debt to cover event expenses.",
-      "relevance": 3,
+      "avoid": "Do not provide specific cost estimates or promote wedding loans/products.",
+      "relevance": 4,
       "evergreen_ok": true,
       "format": "lesson"
     }
   ],
-  "general_candidates": 118,
+  "general_candidates": 119,
   "general_picks": [
     {
-      "id": "gt-panchayat-season-5-similar-shows",
+      "id": "gt-sikkim-buddhist-monk-goes-viral-dancing-to-rap-song-askin",
       "kind": "general",
       "format": "general trends",
-      "headline": "Binge-watching post-Panchayat web series",
-      "story": "panchayat season 5 similar shows",
+      "headline": "Viral wish-list dance",
+      "story": "Sikkim Buddhist monk goes viral dancing to rap song asking God for a Mahindra Thar, six-pack abs, and end - The Times of India",
+      "source": "The Times of India",
+      "link": "https://news.google.com/rss/articles/CBMimgJBVV95cUxPSV9BUDVZOVc4blI1YUFvQWNIaXVRLUs3VW5JMTI3Um9VQW5ubFBkT0M1SGRYOXREdmlRbl8tdTcwZW4tVFVLTlY4XzROR2dmaEpUSUwtT0hiNmFhdW10YjdmVWtkVl9jWk5PQ09mTEt5a2lYTThLaVRIOXVWZDNEVDFSTEY4TXFwZUlUZ1VXcmZBeDdDUXBjTlpmNTV1dHFlSXBjUEUtOHk0SlQ4NXNUSGhxLS1EX292VS1QNU96WmU4TWltSDlYaG5JRTZtQkVubXVTOGc1TkZtNlhWOWh0Zm11aTdLUXJBeFl1V1FaQ0Etc2otb0ZKelh2aW9lbWFQUFdOMHVEbHJkaTQ1UllweE5KNGZLSmxHZnfSAZ8CQVVfeXFMUElBZXVRZjJCWmVtWUFQRmpwZFBDWTBkRWhMWXBQc3UzV3BpWm5MY2pDZ2pfTjA0ekl5dUNBUDdNV0twQ01qVEotU09iX0JVTUcyajFRS0d5YnViN1l2YVBBaVNqMUtseS0wSkt1YTNYNXFLSjhDei1Wb1k1RkZVNWk0NmEySU52S2pRaWZaY0Y4N054Mzc5NGJMdWMxNk5kYUlrbUhJWnFCOHhCMGJ6Qmg2WXZJRnZfc05sbFpTUGg0QU82LU1zdEd6U0VtWE56Q3Rfb0tUTUtPbnBxeWRjdEhPR1UtMmJUSzJ2eWZhZEltU3QzeHc1N25QN0haMlFRbklaM2hNeTRoYi1FNXhMZ2tiY2VJdDQyQ09TZGpHUzg?oc=5",
+      "published": "2026-12-04T08:14:00+00:00",
+      "traffic": "",
+      "topic_area": "financial goals and planning",
+      "why_popular": "A video of a Sikkim monk dancing to a rap song while jokingly asking for a luxury vehicle and fitness goals has gone viral.",
+      "bridge": "Having big dreams is great, but even the best wishes need a solid, realistic savings plan to actually come true.",
+      "hook": "Asking for money vs. actually building it.",
+      "meme_format": "Expectation vs reality",
+      "facts": [
+        "A Sikkim monk went viral for a dance reel.",
+        "The reel features humorous requests like a Thar, six-pack abs, and money."
+      ],
+      "avoid": "Do not imply that specific luxury items are financial goals or that prayer replaces financial planning.",
+      "relevance": 5,
+      "fun": 5
+    },
+    {
+      "id": "gt-irctc-vande-bharat-meal-policy",
+      "kind": "general",
+      "format": "general trends",
+      "headline": "Mandatory meal policy",
+      "story": "irctc vande bharat meal policy",
       "source": "Google Trends",
       "link": "https://trends.google.com/trending/rss?geo=IN",
-      "published": "2026-12-06T04:50:00-08:00",
+      "published": "2026-12-06T22:10:00-08:00",
       "traffic": "200+",
       "topic_area": "budgeting",
-      "why_popular": "Audiences are actively searching for lighthearted web series and OTT shows to watch after finishing Panchayat Season 5.",
-      "bridge": "Hopping between multiple streaming platforms to catch the next series can quietly balloon recurring entertainment expenses if unused subscriptions are left running.",
-      "hook": "POV: You have five subscriptions and nothing to watch",
-      "meme_format": "POV: ...",
+      "why_popular": "Passengers are discussing the new policy requiring payment for meals on Vande Bharat trains even if they do not eat.",
+      "bridge": "Just like a mandatory meal charge, sometimes our monthly budgets have 'hidden' subscriptions we pay for but don't actually use.",
+      "hook": "Are you paying for subscriptions you never use?",
+      "meme_format": "Things that just make sense",
       "facts": [
-        "5 lighthearted web series to watch after Panchayat Season 5",
-        "'Panchayat Season 5' left you wanting more? These 8 OTT shows deserve a spot on your watchlist"
+        "Indian Railways is introducing mandatory meal charges for certain Vande Bharat passengers.",
+        "The policy applies to 39 trains."
       ],
-      "avoid": "Do not criticize specific streaming platforms or advise users to completely cut out entertainment spending.",
+      "avoid": "Do not criticize railway policies or express political opinions.",
       "relevance": 4,
-      "fun": 4
-    },
-    {
-      "id": "gt-rupali-ganguly-s-anupamaa-drops-gen-z-slang-leaves-intern",
-      "kind": "general",
-      "format": "general trends",
-      "headline": "TV serial matriarch using Gen Z slang",
-      "story": "Rupali Ganguly's Anupamaa drops Gen Z slang, leaves internet amused - India Today",
-      "source": "India Today",
-      "link": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxOT1V2YXl1UUtkZjB6TF9iMUc2UTBEbndlTjZlWFNYRFRVWHNKS1pHQ1hfOTY4cVZnS1FTWGVzcXZFWFR0QU1sYmpDWWFMeUdoZVlQY1NUQjkxdWhoUE1HS09RTDlKVXV3bFRFNVVfS1RJS3JjbGpzLWRaSFNnclNMaHEyd2JLdEhKZXpUaEhBdTl2SnRGU0t0UHVsVDdtWW96aUkwN1JoelZwaVhDdXI1U2FLcW1JWm9fUVVkWXMwTTdyVW9QQkZqZGRMOTFGaXVnSVVudkdjX2kzNlA40gHcAUFVX3lxTE5PVXZheXVRS2RmMHpMX2IxRzZRMERud2VONmVYU1hEVFVYc0pLWkdDWF85NjhxVmdLUVNYZXNxdkVYVHRBTWxiakNZYUx5R2hlWVBjU1RCOTF1aGhQTUdLT1FMOUpVdXdsVEU1VV9LVElLcmNsanMtZFpIU2dyU0xocTJ3Ykt0SEplelRoSEF1OXZKdEZTS3RQdWxUN21Zb3ppSTA3Umh6VnBpWEN1cjVTYUtxbUlab19RVWRZczBNN3JVb1BCRmpkZEw5MUZpdWdJVW52R2NfaTM2UDg?oc=5",
-      "published": "2026-12-05T07:41:42+00:00",
-      "traffic": "",
-      "topic_area": "money habits and mindset",
-      "why_popular": "An iconic daily soap lead character amused viewers online by casually dropping modern Gen Z slang into her dialogue.",
-      "bridge": "Hearing unfamiliar slang on TV feels intimidating at first, just like financial jargon confuses people until it is broken down into simple terms.",
-      "hook": "Tell me financial jargon confuses you without telling me",
-      "meme_format": "Tell me you're ... without telling me",
-      "facts": [
-        "Rupali Ganguly's Anupamaa drops Gen Z slang, leaves internet amused"
-      ],
-      "avoid": "Do not mock older generations or daily soap viewers, and do not give formal definitions of complex financial products.",
-      "relevance": 4,
-      "fun": 4
-    },
-    {
-      "id": "gt-instagram-s-chatgpt-80s-photo-trend-goes-viral-here-s-all",
-      "kind": "general",
-      "format": "general trends",
-      "headline": "'80s retro photo trend on social media",
-      "story": "Instagram’s ChatGPT ’80s Photo Trend Goes Viral: Here’s All the Prompts to Try - TechJuice",
-      "source": "TechJuice",
-      "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBaYVBIRzRzNVlOZmttTmhFa1JnVTVFZjRXQ1ZsTFZIZ3l0b3JyTlh0dnp1cFdUV1lfVDVWU2dVNzdpUFdBQjNJOVpTTThFQ29GVlgtbDZWUjhCdUpwMEtaaFZaTnNlSm1fTWRCZTFPSGlSZW0wS0E?oc=5",
-      "published": "2026-12-05T06:03:55+00:00",
-      "traffic": "",
-      "topic_area": "saving",
-      "why_popular": "An eighties retro photo aesthetic trend has gone viral across Instagram with users sharing vintage portrait prompts.",
-      "bridge": "Vintage aesthetics constantly come back into style, but classic habits like setting aside a dedicated percentage of income each month never get outdated.",
-      "hook": "If 1980s nostalgia were a monthly money habit",
-      "meme_format": "If ... were a money habit",
-      "facts": [
-        "Instagram’s ChatGPT ’80s Photo Trend Goes Viral: Here’s All the Prompts to Try"
-      ],
-      "avoid": "Do not promote specific AI software, apps, or paid tools, and do not make historical claims about economic eras.",
-      "relevance": 3,
-      "fun": 4
+      "fun": 3
     }
   ],
   "patterns": {
     "hints": {
       "content_type": [
         "simple explainer",
-        "quick rule of thumb",
-        "checklist"
+        "checklist",
+        "worked example with numbers"
       ],
       "hook_style": [
         "bold clear statement",
-        "surprising but true fact",
-        "relatable everyday situation"
+        "direct question",
+        "number or list"
       ],
       "topic_area": [
-        "financial goals and planning",
-        "saving",
-        "money habits and mindset"
+        "money habits and mindset",
+        "financial goals and planning"
       ]
     },
     "counts": {
       "content_type": {
-        "quick rule of thumb": 2,
         "simple explainer": 21,
-        "checklist": 1
+        "checklist": 1,
+        "worked example with numbers": 1,
+        "myth vs fact": 1
       },
       "hook_style": {
-        "bold clear statement": 16,
-        "direct question": 1,
-        "surprising but true fact": 5,
-        "relatable everyday situation": 2
+        "bold clear statement": 20,
+        "direct question": 2,
+        "number or list": 1,
+        "myth-busting": 1
       },
       "topic_area": {
-        "saving": 1,
-        "financial goals and planning": 2,
-        "money habits and mindset": 1
+        "financial goals and planning": 1,
+        "money habits and mindset": 2
       }
     },
     "formats": {
-      "reel": 18,
-      "single image/video": 25,
-      "carousel": 8
+      "reel": 21,
+      "single image/video": 19,
+      "carousel": 12
     },
     "best_hours_ist": [
-      8,
-      9,
       10,
       13,
       16,
@@ -178,72 +138,32 @@
       21
     ],
     "notes": [
-      "Imperative call to action highlighting actionable hacks creates immediate FOMO",
-      "News-style declaration naming authority figure establishes instant credibility and urgency",
-      "High-profile personality name-drop paired with exclusive luxury brand launch",
-      "Specific numerical metric combined with authoritative political update drives interest",
-      "Influential industry leader quote addressing widespread trending career concerns",
-      "Urgent news hook signaling high-conflict visual breaking news report",
-      "Behind-the-scenes insider storytelling format builds immediate human interest",
-      "Direct question on rights paired with clear bulleted guidance"
+      "Uses a curiosity-driven phrase to promise quick utility",
+      "News-style announcement regarding pop culture updates",
+      "Storytelling approach introducing a guest for brand authority",
+      "Leverages direct questioning to highlight personal relevance",
+      "Simple call to action tied to seasonal relevance",
+      "Mission-driven statement focusing on long-term impact",
+      "Uses a data-backed ranking to promise comparative insights",
+      "Objective reporting on current political events"
     ],
     "examples": [
       {
         "account": "labourlawadvisor",
         "permalink": "https://www.instagram.com/reel/DfhgNATxcjG/",
-        "rel": 79.47,
+        "rel": 80.24,
         "format": "REELS",
         "first_line": "Don’t miss these IRCTC Hacks!",
-        "content_type": "quick rule of thumb",
+        "content_type": "simple explainer",
         "hook_style": "bold clear statement",
-        "topic_area": "saving"
+        "topic_area": "other"
       },
       {
-        "account": "moneycontrolcom",
-        "permalink": "https://www.instagram.com/p/DgkEW8-Qfl1/",
-        "rel": 22.03,
+        "account": "economictimes",
+        "permalink": "https://www.instagram.com/p/DgnD7K5iBE6/",
+        "rel": 4.73,
         "format": "FEED",
-        "first_line": "Union Finance Minister Nirmala Sitharaman on December 5 weighed in on the Thiruparankundram Deepam controversy in Tamil ",
-        "content_type": "simple explainer",
-        "hook_style": "bold clear statement",
-        "topic_area": "other"
-      },
-      {
-        "account": "moneycontrolcom",
-        "permalink": "https://www.instagram.com/reel/Dgl4dBFihru/",
-        "rel": 12.03,
-        "format": "REELS",
-        "first_line": "Reliance Foundation Chairperson Nita Ambani welcomes Swiss luxury watchmaker Audemars Piguet to India with the opening o",
-        "content_type": "simple explainer",
-        "hook_style": "bold clear statement",
-        "topic_area": "other"
-      },
-      {
-        "account": "moneycontrolcom",
-        "permalink": "https://www.instagram.com/p/DgkcquQBxdT/",
-        "rel": 8.88,
-        "format": "FEED",
-        "first_line": "The Centre has identified a nearly 54-acre land parcel in central Delhi to build additional residential accommodation fo",
-        "content_type": "simple explainer",
-        "hook_style": "bold clear statement",
-        "topic_area": "other"
-      },
-      {
-        "account": "moneycontrolcom",
-        "permalink": "https://www.instagram.com/p/Dgl7C1ThKAa/",
-        "rel": 5.71,
-        "format": "FEED",
-        "first_line": "As artificial intelligence (AI) transforms India's technology industry, Infosys founder NR Narayana Murthy has called on",
-        "content_type": "simple explainer",
-        "hook_style": "bold clear statement",
-        "topic_area": "other"
-      },
-      {
-        "account": "moneycontrolcom",
-        "permalink": "https://www.instagram.com/reel/DgmDB-8gTNR/",
-        "rel": 5.16,
-        "format": "REELS",
-        "first_line": "#WATCH | A worker's death following an accident at JK Cement's facility in Rajasthan's Jaisalmer district triggered prot",
+        "first_line": "#LinkInBio | 'Dhurandhar' is returning to theatres in March | The makers of the Dhurandhar franchise have announced a th",
         "content_type": "simple explainer",
         "hook_style": "bold clear statement",
         "topic_area": "other"
@@ -251,7 +171,7 @@
       {
         "account": "zerodhaonline",
         "permalink": "https://www.instagram.com/p/DgPvTmOiN-x/",
-        "rel": 4.68,
+        "rel": 4.72,
         "format": "FEED",
         "first_line": "In the latest episode of The Back Office, we sit down with vishnus.jpg, one of the earliest members of Zerodha’s tech te",
         "content_type": "simple explainer",
@@ -261,7 +181,7 @@
       {
         "account": "labourlawadvisor",
         "permalink": "https://www.instagram.com/reel/DfzoDe8zu8h/",
-        "rel": 4.6,
+        "rel": 4.58,
         "format": "REELS",
         "first_line": "Telecom companies have new rules to follow. Do you know your rights as a customer?",
         "content_type": "checklist",
@@ -269,90 +189,130 @@
         "topic_area": "other"
       },
       {
-        "account": "moneycontrolcom",
-        "permalink": "https://www.instagram.com/reel/DglvrlBmfuF/",
-        "rel": 4.41,
-        "format": "REELS",
-        "first_line": "The death toll in the suspected hooch tragedy in Odisha's Balasore district rose to 37 on December, prompting Chief Mini",
-        "content_type": "simple explainer",
-        "hook_style": "surprising but true fact",
-        "topic_area": "other"
-      },
-      {
         "account": "zerodhaonline",
         "permalink": "https://www.instagram.com/p/DfZJINVOFTI/",
-        "rel": 4.35,
+        "rel": 4.32,
         "format": "FEED",
         "first_line": "This festive season, gift stocks, ETFs, or mutual funds to your loved ones.😀",
-        "content_type": "quick rule of thumb",
-        "hook_style": "relatable everyday situation",
-        "topic_area": "financial goals and planning"
-      },
-      {
-        "account": "economictimes",
-        "permalink": "https://www.instagram.com/p/Dgkmno3jKxn/",
-        "rel": 4.2,
-        "format": "FEED",
-        "first_line": "[#LinkInBio] Licences of two Mumbai restaurants suspended after inspections find rats, cockroaches and larvae | The Maha",
         "content_type": "simple explainer",
-        "hook_style": "surprising but true fact",
-        "topic_area": "other"
+        "hook_style": "bold clear statement",
+        "topic_area": "financial goals and planning"
       },
       {
         "account": "zerodhaonline",
         "permalink": "https://www.instagram.com/p/Dft61niksaP/",
-        "rel": 3.99,
+        "rel": 3.97,
         "format": "FEED",
         "first_line": "Not just on Children’s Day but all year round, across India, we’re helping children learn about money, build financial a",
         "content_type": "simple explainer",
         "hook_style": "bold clear statement",
         "topic_area": "money habits and mindset"
+      },
+      {
+        "account": "groww_official",
+        "permalink": "https://www.instagram.com/p/DfBlWoDMswS/",
+        "rel": 3.71,
+        "format": "FEED",
+        "first_line": "India’s largest telecom company has made its stock market debut with the country’s biggest IPO ever!",
+        "content_type": "worked example with numbers",
+        "hook_style": "number or list",
+        "topic_area": "other"
+      },
+      {
+        "account": "moneycontrolcom",
+        "permalink": "https://www.instagram.com/reel/DgnHcPxkYAt/",
+        "rel": 3.61,
+        "format": "REELS",
+        "first_line": "Prime Minister Narendra Modi energetically chants “Vetri, Vetri, Vetrivel” during his visit to Thiruparankundram in Tami",
+        "content_type": "simple explainer",
+        "hook_style": "bold clear statement",
+        "topic_area": "other"
+      },
+      {
+        "account": "groww_official",
+        "permalink": "https://www.instagram.com/reel/DfpCn57RLCQ/",
+        "rel": 3.52,
+        "format": "REELS",
+        "first_line": "It has been a year since we became a publicly listed company.",
+        "content_type": "simple explainer",
+        "hook_style": "bold clear statement",
+        "topic_area": "other"
+      },
+      {
+        "account": "moneycontrolcom",
+        "permalink": "https://www.instagram.com/p/DgmuthLBAWj/",
+        "rel": 3.52,
+        "format": "FEED",
+        "first_line": "#InPics | Prime Minister Narendra Modi arrives in Madurai, Tamil Nadu, to offer prayers at the Arulmigu Subramaniya Swam",
+        "content_type": "simple explainer",
+        "hook_style": "bold clear statement",
+        "topic_area": "other"
+      },
+      {
+        "account": "economictimes",
+        "permalink": "https://www.instagram.com/p/DgodxnHjIzI/",
+        "rel": 3.5,
+        "format": "FEED",
+        "first_line": "#LinkInBio |  Gold and silver just took a hard fall | The world’s favourite safe-haven asset, gold, is going through an ",
+        "content_type": "simple explainer",
+        "hook_style": "bold clear statement",
+        "topic_area": "other"
+      },
+      {
+        "account": "zerodhaonline",
+        "permalink": "https://www.instagram.com/p/DfRt41uEr4D/",
+        "rel": 3.41,
+        "format": "FEED",
+        "first_line": "In the latest episode of The Back Office, we talk to Vinay about his journey, how Zerodha’s tech team works, its open-so",
+        "content_type": "simple explainer",
+        "hook_style": "bold clear statement",
+        "topic_area": "other"
       }
     ],
     "reels": [
       {
         "account": "labourlawadvisor",
         "permalink": "https://www.instagram.com/reel/DfhgNATxcjG/",
-        "rel": 79.47
-      },
-      {
-        "account": "moneycontrolcom",
-        "permalink": "https://www.instagram.com/reel/Dgl4dBFihru/",
-        "rel": 12.03
-      },
-      {
-        "account": "moneycontrolcom",
-        "permalink": "https://www.instagram.com/reel/DgmDB-8gTNR/",
-        "rel": 5.16
+        "rel": 80.24
       },
       {
         "account": "labourlawadvisor",
         "permalink": "https://www.instagram.com/reel/DfzoDe8zu8h/",
-        "rel": 4.6
+        "rel": 4.58
       },
       {
         "account": "moneycontrolcom",
-        "permalink": "https://www.instagram.com/reel/DglvrlBmfuF/",
-        "rel": 4.41
+        "permalink": "https://www.instagram.com/reel/DgnHcPxkYAt/",
+        "rel": 3.61
       },
       {
         "account": "groww_official",
         "permalink": "https://www.instagram.com/reel/DfpCn57RLCQ/",
-        "rel": 3.56
+        "rel": 3.52
       },
       {
         "account": "labourlawadvisor",
         "permalink": "https://www.instagram.com/reel/DgAdGSBtzeD/",
-        "rel": 3.35
+        "rel": 3.33
       },
       {
         "account": "moneycontrolcom",
-        "permalink": "https://www.instagram.com/reel/Dgl-U9hCemM/",
-        "rel": 2.75
+        "permalink": "https://www.instagram.com/reel/Dgm2XjRikc5/",
+        "rel": 2.81
+      },
+      {
+        "account": "labourlawadvisor",
+        "permalink": "https://www.instagram.com/reel/DgK2jqfTzXQ/",
+        "rel": 2.73
+      },
+      {
+        "account": "labourlawadvisor",
+        "permalink": "https://www.instagram.com/reel/DgaZUKdTim8/",
+        "rel": 2.49
       }
     ],
-    "measured": 51,
-    "updated": "2026-12-06T06:42:09+00:00",
+    "measured": 52,
+    "updated": "2026-12-07T06:39:18+00:00",
     "looked_at": 150
   },
   "errors": [],
@@ -370,5 +330,5 @@
     "order-in-respect-of-mr-anil-gurjar-in-the-matter-of-unregist",
     "rbi-issues-amendment-directions-on-suspected-money-mule-acco"
   ],
-  "patterns_tried": "2026-12-06T06:40:29+00:00"
+  "patterns_tried": "2026-12-07T06:39:08+00:00"
 }

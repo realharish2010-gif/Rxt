@@ -651,5 +651,23 @@
     "reel_format": "Mini drama with a twist (raise day, \u20b90 twist, rewind: save first)",
     "slot": "evening",
     "post_time": "20:00"
+  },
+  {
+    "day": "2026-12-07",
+    "topic": "Money myth: a 50% loss is won back by a 50% gain",
+    "template": "reel",
+    "content_type": "worked example with numbers",
+    "hook_style": "direct question",
+    "topic_area": "saving",
+    "angle": "educational",
+    "format": "reel",
+    "hook": "Lose 50%. Gain 50%. Even!",
+    "local_day": "2026-12-07",
+    "reel_genre": "myth-busted",
+    "reel_engine": "3d",
+    "reel_director": "claude",
+    "reel_format": "Money myth, busted: confident myth, one maths check, the real picture, one thing to do, which-myth question",
+    "slot": "midday",
+    "post_time": "12:30"
   }
 ]
