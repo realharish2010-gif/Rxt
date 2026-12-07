@@ -138,6 +138,7 @@ jobs:
       - name: Refresh news, search trends and similar accounts
         if: steps.due.outputs.slot != ''
         continue-on-error: true  # never block a post if a feed or Instagram fails
+        timeout-minutes: 15      # it once hung for 45+ minutes and held up the whole slot
         run: python main.py trends
         env:
           SLOT: ${{ steps.due.outputs.slot }}
