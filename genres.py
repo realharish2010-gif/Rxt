@@ -76,8 +76,13 @@ def prompt_block(genre, history):
     out = [f"THIS REEL'S GENRE: {genre['name']}",
            "Harish wrote this genre's creative brief. Follow it closely: it sets what kind of Reel this is "
            "(story, structure, angle). Inside it, invent a brand-new idea of your own; nothing from past "
-           "Reels is reused. It is about content only: the look still follows DIRECTOR.md. The RULES above "
+           "Reels is reused. It is about content only: the look follows the Reel's visual style. The RULES above "
            "always win over the genre if they ever clash.",
+           "CLEAR FIRST (Harish, 2026-12-07): the genre sets the flavour, but a stranger must follow the whole "
+           "story on the first watch with the sound off. Keep it to one simple story in five beats, plain "
+           "words, at most 2 characters and 3 ₹ amounts" + (" (here: the one big total and the counter that builds "
+           "it are fine)" if genre["id"] == "big-number" else "") + ", one thing to read at a time, and a payoff line "
+           "that says the point in words. If the genre's idea would need explaining, choose a simpler idea inside the genre.",
            "--- genre brief ---", genre["prompt"], "--- end of genre brief ---"]
     if same:
         out.append("Earlier Reels in this genre (make this one clearly different): " + "; ".join(same))

@@ -38,6 +38,14 @@ effects placed on your `events`.
 
 ## Make it something people finish and comment on
 
+### Clear first (Harish, 2026-12-07)
+
+A stranger must get the whole story on the first watch with the sound off. Follow the "Clear
+first" section of `reel_helpers/rxt-storytelling/SKILL.md`: a one-sentence logline in
+`meta.json`, five beats (hook, setup, turn, payoff, question), at most 2 characters and 3 ₹
+amounts, plain words, one thing to read at a time, 12 to 18 lines of text, and a payoff line
+that says the point in words. In the critic pass, clarity must score 9+.
+
 ### What our winners did (read first)
 
 Our account is small, so Instagram shows each Reel to ~100-200 strangers first and only pushes the
