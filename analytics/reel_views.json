@@ -45,7 +45,9 @@
     "folder": "2026-11-30_071006",
     "source": "upload",
     "views_1d": 1547,
-    "views_1d_age": 2.3
+    "views_1d_age": 2.3,
+    "views_7d": 1550,
+    "views_7d_age": 7.0
   },
   "18654213121017433": {
     "media_id": "18654213121017433",
@@ -232,6 +234,19 @@
     "reel_idea": 27,
     "reel_format": "Two friends compared + guess who's richer (live twin counters, open loop paid off at 70%, loop ending)",
     "views_1d": 559,
+    "views_1d_age": 1.0
+  },
+  "18123064015969315": {
+    "media_id": "18123064015969315",
+    "posted_at": "2026-12-06T07:30:31+00:00",
+    "permalink": "https://www.instagram.com/reel/DgmUjkQgjBM/",
+    "caption": "When you tap Pay, where does your ₹200 actually go? 👀 Comment CREDIT SCORE or CHEQUE and tell us what to explain next 👇\n\nSpoiler: no coin travels. Only a message does.\nEducational only. Not personalised advice.\nFollow RXT for better financial health.\n\n#FinancialHealth #MoneyBasics #HowItWorks #RXT\n\nEducational content only. This is not personalised financial advice.",
+    "topic": "How a digital payment really works: where your ₹200 goes when you tap Pay",
+    "hook": "Where does your ₹200 actually go?",
+    "folder": "2026-12-06_064209",
+    "reel_genre": "how-it-works",
+    "reel_format": "How it actually works: follow the rupee (a paper message travels, no coin does)",
+    "views_1d": 170,
     "views_1d_age": 1.0
   }
 }
