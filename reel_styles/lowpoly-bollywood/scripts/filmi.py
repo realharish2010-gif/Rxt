@@ -1,6 +1,5 @@
 """Low-poly World pieces: a true low-poly daylight world (Facets mesh, pines, rocks, cabins, lake, clouds)
 plus the older flat-shaded filmi stage with bold colours, spotlight beams, marquee bulbs and camera whips.
-coloured spotlight beams, marquee bulbs and dramatic camera whips.
 
 Low-poly means few faces and flat shading: build with low vertex counts and never smooth.
 """
