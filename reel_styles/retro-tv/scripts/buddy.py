@@ -1,0 +1,321 @@
+"""The RXT coin buddy (the mascot from the hand-made Reels), rebuilt for Blender.
+
+A matte cartoon coin: 16-sided gold disc, painted face, thin ink limbs, white gloves, ink shoes.
+Gold or silver (the rival). Optional red beanie, hex sunglasses, a held coin. Faces toward -Y.
+Do not restyle it: only pose, move, place and pick moods.
+
+    b = buddy.Buddy(loc=(-1, 0, 0), metal="gold", hat="beanie", shades=True)
+    b.mood("happy", 1); b.mood("shocked", 120); b.mood("grin", 134)
+    b.pose(1, 120, bob=1); b.pose(120, 200, cheer=1)
+    b.drop_in(1); b.hop(300); b.shades_on(150); b.walk_to(200, 260, (1.5, 0))
+    b.finish(S.frame_end)          # always last: bakes moods + blinks
+"""
+import bpy, math, os, tempfile
+import numpy as np
+from PIL import Image, ImageDraw
+from mathutils import Vector
+import kit
+
+MOODS = ["happy", "grin", "smug", "determined", "bored", "shocked", "worried", "sleepy", "sad", "wink"]
+BODY_Z = 1.5   # disc centre above the feet (scale 1); total height ~2.5 m
+
+# ---------- painted faces (a port of the web Reels' buddyFace) ----------
+def _paint(mood, metal, blink):
+    S = 2; W = 512 * S
+    yy, xx = np.mgrid[0:W, 0:W] / S
+    r = np.clip(np.hypot(xx - 200, yy - 170) / 300, 0, 1)
+    if metal == "silver":
+        c0, c1, c2 = np.array([255, 255, 255]), np.array([230, 235, 241]), np.array([201, 209, 218])
+        rim, lidc = (174, 184, 196, 255), (226, 232, 238, 255)
+    else:
+        c0, c1, c2 = np.array([255, 224, 122]), np.array([246, 194, 62]), np.array([229, 165, 38])
+        rim, lidc = (201, 138, 26, 255), (246, 194, 62, 255)
+    t1 = np.clip(r / .6, 0, 1)[..., None]; t2 = np.clip((r - .6) / .4, 0, 1)[..., None]
+    col = np.where((r < .6)[..., None], c0 * (1 - t1) + c1 * t1, c1 * (1 - t2) + c2 * t2)
+    img = Image.fromarray(np.dstack([col, np.full((W, W), 255)]).astype("uint8"), "RGBA")
+    d = ImageDraw.Draw(img); s = lambda v: v * S
+    ink, mouth, pink, white = (29, 20, 16, 255), (74, 19, 12, 255), (255, 123, 134, 255), (255, 255, 255, 255)
+
+    def ell(cx, cy, rx, ry, fill=None, outline=None, width=0):
+        d.ellipse([s(cx - rx), s(cy - ry), s(cx + rx), s(cy + ry)], fill=fill, outline=outline, width=s(width))
+
+    def dot(x, y, w):
+        ell(x, y, w / 2 - .5, w / 2 - .5, fill=ink)
+
+    def arc(cx, cy, rad, a0, a1, width):
+        d.arc([s(cx - rad), s(cy - rad), s(cx + rad), s(cy + rad)], math.degrees(a0), math.degrees(a1), fill=ink, width=s(width))
+        for a in (a0, a1):
+            dot(cx + rad * math.cos(a), cy + rad * math.sin(a), width)
+
+    def line(pts, width):
+        d.line([(s(x), s(y)) for x, y in pts], fill=ink, width=s(width), joint="curve")
+        for x, y in (pts[0], pts[-1]):
+            dot(x, y, width)
+
+    def quad(p0, p1, p2, n=16):
+        return [((1 - t) ** 2 * p0[0] + 2 * (1 - t) * t * p1[0] + t * t * p2[0],
+                 (1 - t) ** 2 * p0[1] + 2 * (1 - t) * t * p1[1] + t * t * p2[1]) for t in (i / n for i in range(n + 1))]
+
+    ell(256, 256, 236, 236, outline=rim, width=30)
+    if mood not in ("bored", "sad"):
+        ov = Image.new("RGBA", img.size, (0, 0, 0, 0)); od = ImageDraw.Draw(ov)
+        for x in (146, 366):
+            od.ellipse([s(x - 34), s(280), s(x + 34), s(320)], fill=(255, 105, 120, 128))
+        img.alpha_composite(ov); d = ImageDraw.Draw(img)
+    E, ey = (192, 320), 222
+
+    def eye(x, rx, ry, pr=15, lid=0.0):
+        ell(x, ey, rx, ry, fill=white, outline=ink, width=5)
+        ell(x, ey + 4, pr, pr, fill=ink)
+        ell(x - pr * .35, ey - pr * .2, pr * .38, pr * .38, fill=white)
+        if lid:
+            hgt = (ry * 2 + 8) * lid
+            d.rectangle([s(x - rx - 4), s(ey - ry - 4), s(x + rx + 4), s(ey - ry - 4 + hgt)], fill=lidc)
+            line([(x - rx, ey - ry + hgt - 4), (x + rx, ey - ry + hgt - 4)], 7)
+
+    def brow(x, tilt, y=ey - 62, ln=34):
+        sg = 1 if x < 256 else -1
+        line([(x - ln * sg, y - tilt * 12), (x + ln * sg, y + tilt * 12)], 12)
+
+    def closed(x, up):
+        if up:
+            arc(x, ey + 16, 26, math.pi * 1.15, math.pi * 1.85, 11)
+        else:
+            arc(x, ey - 10, 26, math.pi * .15, math.pi * .85, 11)
+
+    if blink and mood not in ("sleepy", "wink"):
+        for x in E: closed(x, False)
+    elif mood == "shocked":
+        for x in E: eye(x, 40, 48, 11); brow(x, -1, ey - 78)
+    elif mood == "sleepy":
+        for x in E: closed(x, False)
+    elif mood == "wink":
+        eye(E[0], 30, 38); closed(E[1], True); brow(E[0], -.3)
+    elif mood == "bored":
+        for x in E: eye(x, 30, 32, 14, .5)
+    elif mood == "smug":
+        for x in E: eye(x, 30, 34, 15, .38); brow(x, .2, ey - 56)
+    elif mood == "determined":
+        for x in E: eye(x, 28, 32, 16, .25); brow(x, 1.3, ey - 48, 38)
+    elif mood == "worried":
+        for x in E: eye(x, 32, 40, 14); brow(x, -1.2)
+    elif mood == "sad":
+        for x in E: eye(x, 28, 34, 15, .3); brow(x, -1.1, ey - 50)
+    else:
+        for x in E: eye(x, 30, 38); brow(x, -.4 if mood == "grin" else 0, ey - 66, 28)
+    my = 330
+    if mood in ("grin", "wink"):
+        pts = quad((196, my), (256, my + 8), (316, my)) + quad((316, my), (306, my + 78), (256, my + 80)) + \
+              quad((256, my + 80), (206, my + 78), (196, my))
+        d.polygon([(s(x), s(y)) for x, y in pts], fill=mouth)
+        ell(256, my + 56, 30, 16, fill=pink)
+    elif mood == "shocked":
+        ell(256, my + 30, 26, 34, fill=mouth)
+    elif mood == "sleepy":
+        ell(256, my + 22, 14, 16, fill=mouth)
+    elif mood in ("bored", "determined"):
+        line([(222, my + 22), (290, my + 22)], 12)
+    elif mood == "smug":
+        line(quad((210, my + 22), (270, my + 42), (312, my + 6)), 12)
+    elif mood == "worried":
+        line(quad((212, my + 30), (234, my + 14), (256, my + 30)) + quad((256, my + 30), (278, my + 46), (300, my + 30))[1:], 12)
+    elif mood == "sad":
+        arc(256, my + 62, 40, math.pi * 1.2, math.pi * 1.8, 12)
+    else:
+        arc(256, my - 12, 52, math.pi * .22, math.pi * .78, 12)
+    return img.convert("RGB")
+
+_FACE_DIR = os.path.join(tempfile.gettempdir(), "coin_city_faces")
+
+def _face_mat(mood, metal, blink=False):
+    key = f"face_{metal}_{mood}{'_blink' if blink else ''}"
+    if key in bpy.data.materials:
+        return bpy.data.materials[key]
+    os.makedirs(_FACE_DIR, exist_ok=True)
+    path = os.path.join(_FACE_DIR, key + ".png")
+    if not os.path.exists(path):
+        _paint(mood, metal, blink).save(path)
+    m = bpy.data.materials.new(key); m.use_nodes = True; nt = m.node_tree
+    tex = nt.nodes.new("ShaderNodeTexImage"); tex.image = bpy.data.images.load(path)
+    b = nt.nodes["Principled BSDF"]; b.inputs["Roughness"].default_value = 0.5; b.inputs["Metallic"].default_value = 0.05
+    hs = nt.nodes.new("ShaderNodeHueSaturation"); hs.inputs["Saturation"].default_value = 1.8; hs.inputs["Value"].default_value = 0.85
+    nt.links.new(tex.outputs["Color"], hs.inputs["Color"]); nt.links.new(hs.outputs["Color"], b.inputs["Base Color"])
+    nt.links.new(hs.outputs["Color"], b.inputs["Emission Color"]); b.inputs["Emission Strength"].default_value = 0.08
+    kit.no_light_sampling(m)
+    return m
+
+def _mesh(o, m, smooth=True):
+    o.data.materials.append(m)
+    for p in o.data.polygons:
+        p.use_smooth = smooth
+    return o
+
+class Buddy:
+    def __init__(self, loc=(0, 0, 0), metal="gold", hat=None, shades=False, coin=False, scale=1.0, rz=0.0, seed=1):
+        self.metal, self.seed, self.scale = metal, seed, scale
+        silver = metal == "silver"
+        self.rim = kit.mat("AEB8C4" if silver else "E39A12", 0.45, 0.2, emit=0.15, sample=False)
+        ink = kit.mat("1D1410", 0.5); glove = kit.mat("FFFFFF", 0.5, emit=0.35, sample=False)
+        self.g = kit.empty(loc, "buddy"); self.g.rotation_euler.z = rz; self.g.scale = (scale,) * 3
+        self.root = kit.empty((0, 0, BODY_Z), "buddy_body"); self.root.parent = self.g
+        def child(o, parent=None):
+            o.parent = parent or self.root; return o
+        bpy.ops.mesh.primitive_cylinder_add(vertices=16, radius=1.0, depth=0.34, rotation=(math.pi / 2, 0, 0))
+        child(_mesh(bpy.context.object, self.rim, smooth=False))
+        bpy.ops.mesh.primitive_torus_add(major_radius=1.0, minor_radius=0.1, major_segments=16, minor_segments=6,
+                                         location=(0, -0.12, 0), rotation=(math.pi / 2, 0, 0))
+        child(_mesh(bpy.context.object, self.rim, smooth=False))
+        # one face disc per mood (+ a blink face); finish() keys which one shows
+        self.faces = {}
+        for name in MOODS + ["blink"]:
+            bpy.ops.mesh.primitive_circle_add(vertices=16, radius=0.97, fill_type="NGON", location=(0, -0.172, 0),
+                                              rotation=(math.pi / 2, 0, 0))
+            f = child(bpy.context.object); uv = f.data.uv_layers.new()
+            for lp in f.data.loops:
+                v = f.data.vertices[lp.vertex_index].co
+                uv.data[lp.index].uv = (v.x / 2 + 0.5, v.y / 2 + 0.5)
+            f.data.materials.append(_face_mat("happy" if name == "blink" else name, metal, name == "blink"))
+            self.faces[name] = f
+        self.arms = []
+        for sd in (-1, 1):
+            p = child(kit.empty((sd * 0.97, 0, -0.1), "arm"))
+            child(kit.cyl((0, 0, -0.33), 0.055, 0.56, ink, 10, smooth=True), p)
+            child(kit.ball((0, -0.02, -0.64), 0.15, glove, 16), p)
+            self.arms.append(p)
+        self.legs = []
+        for sd in (-1, 1):
+            p = child(kit.empty((sd * 0.36, 0, BODY_Z - 0.95), "leg"), self.g)
+            child(kit.cyl((0, 0, -0.2), 0.06, 0.46, ink, 10, smooth=True), p)
+            child(kit.ball((0, -0.07, -0.44), (0.16, 0.24, 0.1), ink, 16), p)
+            self.legs.append(p)
+        self.hat = self.shades = None
+        if hat == "beanie":
+            red = kit.mat("E0322F", 0.75, bump=0.25, scale=60)
+            h = child(kit.empty((0, 0, 0.66), "beanie")); h.scale = (1, 0.55, 0.85); h.rotation_euler.y = 0.08
+            bpy.ops.mesh.primitive_uv_sphere_add(segments=16, ring_count=8, radius=0.78)
+            dome = child(_mesh(bpy.context.object, red), h)
+            for v in dome.data.vertices:   # flatten the lower half into the cuff line
+                v.co.z = max(v.co.z, 0.0)
+            child(kit.cyl((0, 0, 0.02), 0.82, 0.26, red, 16, smooth=True), h)
+            child(kit.ball((0, 0, 0.84), 0.2, kit.mat("FFFFFF", 0.8)), h)
+            self.hat = h
+        if shades:
+            lens = kit.mat("0E0F14", 0.06, 0.2, coat=1.0)
+            sh = child(kit.empty((0, -0.24, 0.26), "shades"))
+            for x in (-0.36, 0.36):
+                child(kit.cyl((x, 0, 0), 0.3, 0.06, lens, 6, (math.pi / 2, math.pi / 6, 0), bev=0.01), sh)
+            child(kit.cube((0, 0, 0.02), (0.22, 0.05, 0.05), lens), sh)
+            self.shades = sh
+        if coin:
+            c = kit.cyl((0.12, -0.12, -0.72), 0.26, 0.06, kit.mat("FFC43D" if not silver else "C9D1DA", 0.45, 0.15), 14,
+                        (math.pi / 2, 0, 0))
+            child(c, self.arms[1])
+        self._moods = [(1, "happy")]
+        self._locked = []   # frame spans where the face is chosen outright (no blinks)
+
+    # ---------- faces ----------
+    def mood(self, name, frame):
+        """From this frame on, show this mood (happy grin smug determined bored shocked worried sleepy sad wink)."""
+        assert name in MOODS, name
+        self._moods.append((frame, name))
+
+    def finish(self, frames):
+        """Bake the face changes and natural blinks (~every 3.3 s). Call once, after all mood() calls."""
+        seq = sorted(self._moods, key=lambda m: m[0])   # stable: a later call on the same frame wins
+        def mood_at(f):
+            cur = "happy"
+            for fr, m in seq:
+                if fr <= f:
+                    cur = m
+            return cur
+        period, off = 99, (self.seed * 23) % 99
+        shown = []
+        for f in range(1, frames + 1):
+            m = mood_at(f)
+            changed = any(fr <= f < fr + 6 for fr, _ in seq if fr > 1)
+            if m not in ("sleepy", "wink", "shocked") and not changed and (f + off) % period < 4:
+                m = "blink"
+            shown.append(m)
+        for name, o in self.faces.items():
+            prev = None
+            for f, m in enumerate(shown, 1):
+                vis = m == name and f >= getattr(self, "enter", 1)
+                if vis != prev:
+                    for p in ("hide_render", "hide_viewport"):
+                        setattr(o, p, not vis); o.keyframe_insert(p, frame=f)
+                    prev = vis
+        # body, limbs, hat and shades: hidden before drop_in's frame; shades also until shades_on's
+        enter = getattr(self, "enter", 1)
+        faces = set(self.faces.values())
+
+        def show_from(o, start):
+            for c in o.children:
+                if c in faces:
+                    continue
+                st = max(start, getattr(self, "shades_at", 1)) if c is self.shades else start
+                if st > 1:
+                    for p in ("hide_render", "hide_viewport"):
+                        setattr(c, p, True); c.keyframe_insert(p, frame=1)
+                        setattr(c, p, False); c.keyframe_insert(p, frame=st)
+                show_from(c, st)
+        show_from(self.g, enter)
+
+    # ---------- motion (all baked to keyframes) ----------
+    def pose(self, f0, f1, bob=1.0, wave=0.0, cheer=0.0, walk=0.0, point=0.0, lean=0.0, squash=0.0, hold=0.0, step=2):
+        """Procedural body language for frames f0..f1 (same as the web buddy): bob, wave (right arm),
+        cheer (both arms up), walk (legs + hop, use with walk_to), point (right arm out), lean (-1..1)."""
+        for f in list(range(f0, f1, step)) + [f1]:
+            ph = (f - 1) / 30 + self.seed
+            hop = abs(math.sin(ph * 9)) * .18 * walk if walk else abs(math.sin(ph * 3.6)) * .07 * bob
+            sq = squash or (0 if walk else math.sin(ph * 7.2) * .025 * bob)
+            kit.key(self.root, "location", f, (0, 0, BODY_Z + hop))
+            kit.key(self.root, "scale", f, (1 + sq * .6, 1 + sq * .6, 1 - sq))
+            rz = math.sin(ph * 1.8) * .05 * bob + lean * .3 + (math.sin(ph * 9) * .06 if walk else 0)
+            kit.key(self.root, "rotation_euler", f, (0, -rz, 0))
+            sw = math.sin(ph * 10) * .45
+            a0 = -.2 - cheer * 2.6 + math.sin(ph * 3) * .08 + (math.sin(ph * 9) * .5 * walk if walk else 0) - cheer * math.sin(ph * 12) * .2
+            a1 = (.2 + cheer * 2.6 + wave * (2.2 + sw) + point * 1.4 + hold * .9 - math.sin(ph * 3) * .08
+                  - (math.sin(ph * 9) * .5 * walk if walk else 0) + cheer * math.sin(ph * 12) * .2)
+            kit.key(self.arms[0], "rotation_euler", f, (0, -a0, 0))
+            kit.key(self.arms[1], "rotation_euler", f, (point * .5, -a1, 0))
+            for i, l in enumerate(self.legs):
+                kit.key(l, "rotation_euler", f, (math.sin(ph * 9 + i * math.pi) * .6 * walk if walk else 0, -math.sin(ph * 7 + i * 3) * .05 * bob, 0))
+
+    def drop_in(self, frame, height=7.0, length=14):
+        """Falls in from above and lands with a squash on frame + length (pair with a shockwave/impact)."""
+        g = self.g; base = g.location.copy()
+        self.enter = frame                     # finish() hides the whole buddy before this
+        for i in range(0, length + 1, 2):
+            u = i / length
+            kit.key(g, "location", frame + i, base + Vector((0, 0, height * (1 - u * u))))
+        land = frame + length
+        for df, k in [(0, 0.55), (3, 1.18), (6, 0.92), (9, 1.04), (12, 1.0)]:
+            kit.key(self.root, "scale", land + df, (1 / k ** 0.5, 1 / k ** 0.5, k))
+        return land
+
+    def hop(self, frame, height=0.9):
+        g = self.g; base = g.location.copy()
+        for df, dz in [(0, 0), (5, height), (10, 0), (13, height * 0.15), (16, 0)]:
+            kit.key(g, "location", frame + df, base + Vector((0, 0, dz)))
+
+    def walk_to(self, f0, f1, xy):
+        """Slides the buddy to xy (use pose(..., walk=1) over the same frames for the gait)."""
+        g = self.g; a = g.location.copy(); b = Vector((xy[0], xy[1], a.z))
+        kit.key(g, "location", f0, a)
+        n = max(2, (f1 - f0) // 3)
+        for i in range(1, n + 1):
+            kit.key(g, "location", round(f0 + (f1 - f0) * i / n), a.lerp(b, kit.ease(i / n)))
+
+    def shades_on(self, frame, length=12):
+        """The sunglasses drop onto the face from above, with a little spin."""
+        assert self.shades, "build with shades=True"
+        s = self.shades
+        self.shades_at = frame                 # finish() keys when they appear
+        for i in range(0, length + 1, 2):
+            p = kit.back(i / length)
+            kit.key(s, "location", frame + i, (0, -0.24, 0.26 + (1 - p) * 2.4))
+            kit.key(s, "rotation_euler", frame + i, (0, -(1 - p) * 0.6, 0))
+
+    def top(self, dz=1.4):
+        """World point just above the head (for tags and props)."""
+        return self.g.location + Vector((0, 0, (BODY_Z + dz) * self.scale))
