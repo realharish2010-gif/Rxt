@@ -1505,6 +1505,14 @@
         <div class="scope-ticks">${styles.map((x) => `<label class="check-inline"><input type="checkbox" data-rot="${esc(x.id)}" ${(d.rotation || []).includes(x.id) ? "checked" : ""} ${edit ? "" : "disabled"}> ${esc(x.name)}</label>`).join("")}
           ${edit ? '<button class="btn btn-sm" id="rotate-save" hidden>Save</button>' : ""}</div>
       </div>
+      <div class="card" id="genre-style-card" style="margin-top:16px"><div class="card-head"><h2>Style per genre</h2><span class="muted small">Optional</span></div>
+        <p class="small muted" style="margin:0 0 8px">Give a genre its own style if you want. Reels in that genre always use it; every other genre keeps ${d.rotate ? "rotating through the ticked styles (this style included)" : "using the default style"}. A slot or a single post that picks a style still wins.</p>
+        ${(d.genres || []).length ? `<div class="genre-style-list">${d.genres.map((g) => {
+          const cur = (d.genreStyles || {})[g.id] || "auto";
+          return `<label class="genre-style-row"><span>${esc(g.name)}</span>
+            <select data-genre-style="${esc(g.id)}" ${edit ? "" : "disabled"}><option value="auto">${d.rotate ? "No fixed style (rotate)" : "No fixed style (default)"}</option>${styles.map((x) => `<option value="${esc(x.id)}" ${cur === x.id ? "selected" : ""}>${esc(x.name)}</option>`).join("")}</select></label>`;
+        }).join("")}</div>` : '<p class="empty">No genres yet. Add them on <a href="#/genres">Genres</a>.</p>'}
+      </div>
       <div class="card" style="margin-top:16px"><div class="card-head"><h2>Helper skills</h2><span class="muted small">Added to the styles ticked for each</span></div>
         ${helpers.map((h) => `<article class="genre-item helper-item" data-helper="${esc(h.id)}">
           <div class="row" style="justify-content:space-between;align-items:flex-start;gap:10px">
@@ -1522,6 +1530,7 @@
         <ul class="small muted genre-help">
           <li>The <b>default</b> style makes every Reel, unless a slot on <a href="#/slots">Slots</a> or one post on <a href="#/new">New post</a> picks another. It stays the default until you change it.</li>
           <li>Turn on <b>Rotate styles</b> to make each Reel in the next ticked style instead, so the look changes every post.</li>
+          <li>Under <b>Style per genre</b> you can tie a genre to one style (optional). That genre always gets it; the rest keep rotating, and the style still takes its turn for them.</li>
           <li>A style is a Claude skill: a <code>SKILL.md</code> with a name and description in its front matter, plus any scripts, fonts or images it needs. Add one from a SKILL.md, a skill folder or a .zip / .skill file. Put <code>engine: web3d</code> in the front matter only for the old browser style; everything else is Blender.</li>
           <li>Styles hold <b>visuals only</b>. Story, wording and the money rules live in the helper skills, so every style follows them.</li>
           <li>Add a <code>sample.mp4</code> to a style's folder to show a clip on its card.</li>
@@ -1563,6 +1572,16 @@
         catch (e) { toast(e.message, 6000); rotSave.disabled = false; }
       };
     }
+    page.querySelectorAll("[data-genre-style]").forEach((sel) => {
+      sel.onchange = async () => {
+        const g = (d.genres || []).find((x) => x.id === sel.dataset.genreStyle);
+        sel.disabled = true;
+        try {
+          await api("/api/styles/genre", { method: "POST", body: { genre: g.id, style: sel.value } });
+          after(sel.value === "auto" ? `${g.name} has no fixed style now` : `${g.name} Reels now use ${styleName(sel.value)}`);
+        } catch (e) { toast(e.message, 6000); sel.disabled = false; }
+      };
+    });
     const del = (kind, id) => async (ev) => {
       const list = kind === "style" ? styles : helpers;
       const x = list.find((y) => y.id === id);

@@ -509,6 +509,16 @@ def make_reel(history, chosen, why, slot, post_time, local):
         elif genre:
             chosen["genre"] = genre
             why["idea"] = f"Claude invents a new Reel in the genre {genre['name']!r} ({genre_why})"
+            # a genre can have its own style (optional, Styles page; Harish 2026-12-07)
+            try:
+                style, style_why, by_genre = styles.for_genre(chosen.get("style"), style_why, genre["id"])
+            except Exception as e:
+                print(f"::warning::Could not check the genre's style ({e})")
+                by_genre = False
+            if by_genre:
+                chosen.update(style=style, style_by="genre")
+                why["style"] = f"{style['name']} ({style_why})"
+                print("Reel style:", why["style"])
         else:
             why["idea"] = "Claude invents an original concept"
         print("Reel idea:", why["idea"])
@@ -574,6 +584,8 @@ def make_reel(history, chosen, why, slot, post_time, local):
         tags["reel_genre"] = chosen["genre"]["id"]
     if chosen.get("style"):
         tags["reel_visual_style"] = chosen["style"]["id"]
+        if chosen.get("style_by"):
+            tags["reel_style_by"] = chosen["style_by"]
     if chosen.get("restyle"):
         tags["restyle_of"] = chosen["restyle"]["folder"]
     if info.get("engine") == "blender":  # a Blender Reel (reels_blender.py)
