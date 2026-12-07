@@ -364,7 +364,7 @@ def alley(frames=600, depth=60, width=7.0, lamps=1, blinds=True, clutter=1.0, fo
         sx = -1 if i % 2 == 0 else 1
         lamp_at(Vector((sx * (width / 2 - 0.2), 4 + i * 14, 5.2)))
     if blinds:
-        blind_light(Vector((width / 2 + 3, 1.5, 4.5)), Vector((-width / 2 - 0.2, 2.5, 2.6)))
+        blind_light(Vector((width / 2 - 0.4, 0.5, 4.5)), Vector((-width / 2 - 0.2, 2.5, 2.6)))   # inside the alley, not behind the wall
     # the far end of the alley: a lit street beyond, seen through haze
     kit.plane((0, depth + 2, 8), (width * 3, 18), kit.glow("C9D6E6", 0.9), rot=(math.pi / 2, 0, 0))
     lamp_at(Vector((width / 2 - 0.3, depth - 4, 6)), 3000)
@@ -405,10 +405,11 @@ def rain(frames, sheets=3, n=540, area=(16, 40), height=18.0, speed=26.0):
     m = kit.glow("C8D2E0", 0.45)
     for s in range(sheets):
         me = bpy.data.meshes.new("rain"); bm = bmesh.new()
-        for rep in (0, 1):
-            for i in range(n // sheets):
-                x = random.uniform(-area[0] / 2, area[0] / 2); y = random.uniform(-4, area[1])
-                z = random.uniform(0, height) + rep * height; L = random.uniform(0.35, 0.7)
+        drops = [(random.uniform(-area[0] / 2, area[0] / 2), random.uniform(-4, area[1]), random.uniform(0, height),
+                  random.uniform(0.35, 0.7)) for _ in range(n // sheets)]
+        for rep in (0, 1):           # the same drops twice, one period apart, so the loop is seamless
+            for x, y, z0, L in drops:
+                z = z0 + rep * height
                 v = [bm.verts.new((x + dx, y, z + dz)) for dx, dz in ((0, 0), (0.012, 0), (0.012, L), (0, L))]
                 bm.faces.new(v)
         bm.to_mesh(me); bm.free()

@@ -335,11 +335,15 @@ def car(line, half, frames, speed=0.06, col=None, z=0.0, offset=0.0, lane=0.15):
     g = kit.group([body, cab] + wheels, name="car")
     span = 2 * half
     g.rotation_euler.z = 0 if axis == "x" else math.pi / 2
+    wraps, prev = [], None
     for f in range(1, frames + 2, 2):
         t = ((offset + f * speed) % span) - half
+        if prev is not None and t < prev:
+            wraps.append(f - 2)                   # jump back to the start: no sliding across the board
+        prev = t
         loc = (t, c - lane, z) if axis == "x" else (c + lane, t, z)
         kit.key(g, "location", f, Vector(loc))
-    _linear(g)
+    _linear(g, constant_at=wraps)
     return g
 
 
@@ -354,8 +358,10 @@ def clouds(n=4, z=3.5, spread=9):
                      (random.uniform(0.5, 0.8),) * 3, m, 10)
 
 
-def _linear(o):
-    """Linear keys (steady driving), on Blender 4 and 5 actions alike."""
+def _linear(o, constant_at=()):
+    """Linear keys (steady driving), on Blender 4 and 5 actions alike. Keys at constant_at frames
+    hold until the next key, so a wrap jumps instead of sliding back."""
+    hold = set(constant_at)
     act = o.animation_data.action
     try:
         curves = list(act.fcurves)
@@ -363,4 +369,4 @@ def _linear(o):
         curves = [fc for layer in act.layers for strip in layer.strips for bag in strip.channelbags for fc in bag.fcurves]
     for fc in curves:
         for kp in fc.keyframe_points:
-            kp.interpolation = "LINEAR"
+            kp.interpolation = "CONSTANT" if round(kp.co.x) in hold else "LINEAR"

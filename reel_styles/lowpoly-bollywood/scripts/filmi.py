@@ -195,7 +195,7 @@ def whip(rig, f0, length=8, angle=0.9, back=True):
     bpy.context.scene.frame_set(f0)
     p, t = cam.location.copy(), tgt.location.copy()
     d = p - t
-    for i in range(0, length + 1, 2):
+    for i in sorted(set(range(0, length + 1, 2)) | {length}):   # always key the end frame
         u = kit.ease(i / length)
         a = angle * (u if not back else math.sin(u * math.pi))
         rot = Vector((d.x * math.cos(a) - d.y * math.sin(a), d.x * math.sin(a) + d.y * math.cos(a), d.z))

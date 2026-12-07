@@ -30,7 +30,8 @@ def look(scan=0.18, fringe=2, noise=0.05, osd=True):
         h, w = a.shape[:2]
         out = a.copy()
         k = state["fringe"]                                             # colour fringing
-        out[:, k:, 0] = a[:, :-k, 0]; out[:, :-k, 2] = a[:, k:, 2]
+        if k:
+            out[:, k:, 0] = a[:, :-k, 0]; out[:, :-k, 2] = a[:, k:, 2]
         rows = (np.arange(h) % 3 == 0)                                  # scanlines
         out[rows, :, :3] *= 1 - state["scan"]
         rng = np.random.default_rng(500 + f)                            # tape grain
