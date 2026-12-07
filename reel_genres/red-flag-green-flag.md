@@ -1,0 +1,2 @@
+# Red flag, green flag
+Entertainment first: a fast, fun "red flag or green flag" round about money behaviour in friends, partners, flatmates or bosses ("splits every bill to the rupee", "has an emergency fund", "borrows and forgets", "checks prices before ordering"). Each one gets a dramatic verdict with a big red or green reveal and a funny one-line reason. Include at least one surprising verdict that viewers will want to argue about in the comments. Keep it light and playful, not judgemental. End by asking viewers to comment a money red flag they've seen.

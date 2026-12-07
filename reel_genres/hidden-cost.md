@@ -1,2 +1,0 @@
-# The hidden cost
-Pick one everyday thing whose real price is hidden: a "no-cost" EMI, a late fee, a minimum-due credit card payment, a subscription you never use, a "free" trial, buy-now-pay-later, delivery fees, a phone upgrade every year. Start with the price everyone sees, then peel it open layer by layer until the true cost is revealed as one big, surprising ₹ number worked out properly. Make the reveal feel like solving a mystery. Finish with one simple way to avoid the trap. Only use numbers you can show the maths for.

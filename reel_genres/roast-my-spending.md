@@ -1,0 +1,2 @@
+# Roast my spending
+Entertainment first: a savage but friendly roast of one character's spending habits, in the style of a comedy roast or a brutally honest best friend. Pick a believable character and roast their purchases one by one with sharp, funny lines (the ₹400 coffee, the unused gym membership, the tenth pair of sneakers, three streaming apps). Make it funny, never cruel or shaming about money troubles. Then flip into a quick glow-up: what the same person does differently and how that feels. End by inviting viewers to comment what they'd get roasted for.
