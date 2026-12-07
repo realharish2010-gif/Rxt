@@ -8,7 +8,11 @@ import {
   EXPIRY_VAR, GENRE_DIR, GENRE_ID, GitHubError, HELPER_DIR, SKILL_ID, STYLE_DIR, frontMatter, setFront, skillTitle, skillsAt, alerts, branch, closeIssue, commit, dispatch, file, genreFile, genresAt, gh, queueAt, repo, runs, setVariable, slotPlanAt,
   syncTokenExpiry, tokenExpiry, tree, uploadBlob, variable,
 } from "../../lib/github.js";
+
 import { clearTrigger, markTriggered, recent, record, recentlyTriggered } from "../../lib/audit.js";
+
+// helpers every Reel needs whatever the dashboard says (the money-claims rules; styles.REQUIRED)
+const REQUIRED_HELPERS = ["rxt-rules"];
 
 const SLOTS = ["next", "morning", "midday", "evening"]; // the choices calendar.yml accepts
 const FORMATS = ["auto", "reel", "carousel"];
@@ -592,6 +596,7 @@ const routes = {
     const b = await body(request);
     const id = String(b.id || "");
     if (!SKILL_ID.test(id)) throw new HttpError(400, "bad helper id");
+    if (REQUIRED_HELPERS.includes(id) && b.scope !== "all") throw new HttpError(400, "the money-claims rules helper is used by every style and can't be narrowed");
     let name = id, scope = "all";
     await commit(env, async (head) => {
       const sk = await skillsAt(env, head);
