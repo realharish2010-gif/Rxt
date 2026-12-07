@@ -221,7 +221,7 @@ class Buddy:
 
     def finish(self, frames):
         """Bake the face changes and natural blinks (~every 3.3 s). Call once, after all mood() calls."""
-        seq = sorted(self._moods)
+        seq = sorted(self._moods, key=lambda m: m[0])   # stable: a later call on the same frame wins
         def mood_at(f):
             cur = "happy"
             for fr, m in seq:
@@ -268,9 +268,7 @@ class Buddy:
 
     def drop_in(self, frame, height=7.0, length=14):
         """Falls in from above and lands with a squash on frame + length (pair with a shockwave/impact)."""
-        g = self.g; base = g.location.copy()
-        if frame > 1:
-            kit.show_between(g, frame)
+        g = self.g; base = g.location.copy()   # starts out of shot above, so no visibility keys needed
         for i in range(0, length + 1, 2):
             u = i / length
             kit.key(g, "location", frame + i, base + Vector((0, 0, height * (1 - u * u))))

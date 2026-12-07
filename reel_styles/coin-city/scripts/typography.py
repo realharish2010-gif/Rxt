@@ -90,9 +90,9 @@ class Overlay:
             h = size * 16
             bpy.ops.mesh.primitive_cube_add(size=1, location=(0, -h * 0.04, -0.5))
             pl = bpy.context.object
-            bpy.context.scene.collection.objects.unlink(pl); self.scene.collection.objects.link(pl)
             pl.scale = (total + h * 0.9, h * 1.45, 0.1)
-            bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
+            bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)   # while still active
+            bpy.context.scene.collection.objects.unlink(pl); self.scene.collection.objects.link(pl)
             bv = pl.modifiers.new("round", "BEVEL"); bv.width = h * 0.4; bv.segments = 6; bv.affect = "EDGES"
             pl.data.materials.append(self._mat("plate")); pl.parent = root
             kit.show_between(pl, start, end)

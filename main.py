@@ -329,6 +329,8 @@ def generate():
     notes = (trend_info.get("patterns") or {}).get("notes") or []
     if make_reel(history, chosen, why, slot, post_time, local):
         return
+    if restyling:   # a remake is a Reel or nothing, never an unrelated carousel
+        raise SystemExit("The Reel could not be remade in the new style (Reels off, today's Reel cap, or the render failed): nothing posted")
     data = write_carousel(history, chosen, notes)
 
     now = dt.datetime.now(dt.timezone.utc)

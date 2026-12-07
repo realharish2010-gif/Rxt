@@ -14,7 +14,7 @@ A matte **cartoon** coin character on a **realistic**, path-traced night backgro
 ## Build a new place for every Reel
 The skill gives you a look and a kit of parts. It is not a fixed scene. For each Reel:
 1. Read the story and decide where it happens. Choose the place that best tells this story, for example a neon street, a rooftop above the skyline, a night market, a metro platform, an office lobby at 2 AM, a bank-vault-like room of glowing coin towers, a parking lot under one streetlight, or a highway bridge with light trails. The two ready sets (`city.street`, `city.rooftop`) are examples and starting points.
-2. Read `recent_sets.txt` in the project repo (create it if it is missing). Never repeat any of its last 3 places, layouts or camera moves. Append one line describing yours after the stills pass.
+2. Your prompt lists the places of the latest Reels in this style. Never repeat any of the first 3, and vary the layout and camera moves as well. Put a one-line description of your place in `meta.json` as `"set"`.
 3. Build the place in `scene.py` from the kit (`kit`, `city` pieces and your own geometry with the same materials). Set `kit.reset(seed=...)` per Reel so the layout changes. You can add new set functions to `scene.py`. Keep them in that file and don't edit the skill's scripts.
 4. Copy `scripts/scene_template.py` to `scene.py` as the skeleton. It shows the order: set, lights, characters, props, camera, text, render.
 

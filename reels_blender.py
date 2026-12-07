@@ -399,7 +399,29 @@ def brief(chosen, history, remake=None):
     others = [h for h in history if h.get("reel_visual_style") == s["id"] and h.get("topic")][-6:]
     if others:
         text += "\nEarlier Reels in this style (vary the setting, layout and camera): " + "; ".join(h["topic"] for h in others)
+    places = recent_sets(s["id"])
+    if places:
+        text += ("\nPlaces used by the latest Reels in this style, newest first (never repeat the first 3; "
+                 "put a one-line description of yours in meta.json as \"set\"): " + " | ".join(places))
     return text
+
+
+def recent_sets(style_id, n=8):
+    """meta.json "set" lines of the latest Reels made in this style (newest first)."""
+    root = pathlib.Path(__file__).resolve().parent / "posts"
+    out = []
+    for d in sorted(root.glob("20*_*"), reverse=True)[:120]:
+        try:
+            if json.loads((d / "style.json").read_text()).get("style") != style_id:
+                continue
+            m = json.loads((d / "meta.json").read_text())
+        except Exception:
+            continue
+        if m.get("set"):
+            out.append(str(m["set"])[:160])
+        if len(out) >= n:
+            break
+    return out
 
 
 def direct(outdir, chosen, history, remake=None, feedback="", model="", minutes=None):
@@ -486,11 +508,28 @@ def text_check(folder):
     import re
     folder = pathlib.Path(folder)
     meta = json.loads((folder / "meta.json").read_text())
-    blob = json.dumps({k: v for k, v in meta.items() if k != "timeline"}, ensure_ascii=False)
+    texts = []
+
+    def walk(v):   # every string in meta.json except the timeline, decoded
+        if isinstance(v, str):
+            texts.append(v)
+        elif isinstance(v, dict):
+            for k, x in v.items():
+                if k != "timeline":
+                    walk(x)
+        elif isinstance(v, list):
+            for x in v:
+                walk(x)
+    walk(meta)
     norm = lambda t: re.sub(r"\s+", " ", t).strip().lower()
-    words, digits = norm(blob), re.sub(r"\D", "", blob)
+    words = "\n".join(norm(t) for t in texts)
+    digits = "\n".join(re.sub(r"\D", "", t) for t in texts)
+    try:
+        tree = ast.parse((folder / "scene.py").read_text())
+    except SyntaxError as e:
+        return [f"scene.py does not parse: {e}"]
     bad = []
-    for node in ast.walk(ast.parse((folder / "scene.py").read_text())):
+    for node in ast.walk(tree):
         if not (isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute)):
             continue
         name = node.func.attr

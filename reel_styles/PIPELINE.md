@@ -21,6 +21,8 @@ and how the pipeline previews, renders and finishes them.
     }}
    ```
 
+   - Optional `"set"`: one line describing the place you built. The prompt of later Reels in the
+     same style lists these, so they don't repeat a place.
    - `duration` in seconds (the frame count is `round(duration * 30)`).
    - `music.style`: `bounce` (upbeat four-on-the-floor) or `trap` (half-time 808s).
    - `cover`: the time of the cover frame. Make it a strong frame.
