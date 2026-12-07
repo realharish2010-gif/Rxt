@@ -10,5 +10,8 @@
     "retro-tv",
     "tiny-money-world",
     "vinyl-toy"
-  ]
+  ],
+  "genre_styles": {
+    "desi-family-drama": "tiny-money-world"
+  }
 }
