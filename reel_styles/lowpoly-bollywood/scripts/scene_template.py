@@ -25,6 +25,7 @@ filmi.lights(hero=(0, 1.5, 1.6))
 
 # --- CHARACTERS ---
 b = Buddy(loc=(0, 1.5, 0), shades=True)
+filmi.facet_buddy(b)
 b.pose(1, FRAMES, bob=1, cheer=0.4)
 b.mood("smug", 1)
 b.finish(FRAMES)

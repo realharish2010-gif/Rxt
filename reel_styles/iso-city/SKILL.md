@@ -19,15 +19,15 @@ The skill gives you a look and a kit of parts. It is not a fixed scene. For each
 4. Copy `scripts/scene_template.py` to `scene.py` as the skeleton. It shows the order: look, set, lights, characters, camera, text, render.
 
 ## The look
-**World.** One or more floating slabs (`iso.board(n, size, road, plaza, kinds, water_edge)`) with a grass rim and a soil cut-away side. Each block is houses, towers, shops, a park or an open plaza (`iso.block`, or force them with `kinds={(i, j): kind}`); leave a plaza where the buddy stands. Add cars driving on the roads (`iso.car(line, half, frames)` for lines from `board()`), trees (`iso.tree`), clouds floating beside the slab (`iso.clouds`) and your own pieces built from boxes (`iso.house`, `iso.tower`, `iso.shop`). Colours are soft pastels (`iso.PASTEL`) with coral roofs; gold stays for the buddy and coins. Signs stay blank.
+**World.** Dense: every block is packed with small parts, like a finished city-builder save. One floating slab (`iso.board(n=4, size, road, plaza, kinds, water_edge, night)`) with a grass rim and a soil cut-away side. Each block is houses, towers, shops, a park or an open plaza (`iso.block`, or force them with `kinds={(i, j): kind}`); leave a plaza where the buddy stands. Add cars driving on the roads (`iso.car(line, half, frames)` for lines from `board()`), trees (`iso.tree`), clouds floating beside the slab (`iso.clouds`) and your own pieces built from boxes (`iso.house`, `iso.tower`, `iso.shop`, `iso.person`, `iso.lamp`). Every block already gets sidewalks, lamps and people; houses have roofs, chimneys, doors and windows; towers have ledges and busy roofs; parks have paths, flower beds, benches and ponds; junctions have zebra crossings. Add extra small parts through the batch (`iso.B.box/cyl/ball(...)`, then `iso.B.flush()`), never thousands of separate objects. Only the -y and +x sides of buildings face the camera, so put windows and doors there. Colours are soft pastels (`iso.PASTEL`) with coral roofs; gold stays for the buddy and coins. Signs stay blank.
 
 **Background.** A deep vertical gradient (`iso.sky(top, bottom)`), dark at the top so the white text reads above the board. Change its colours per Reel (dawn, day, dusk, night with lit windows).
 
 **Light.** A low sun with crisp toy shadows (`iso.lights(sun, angle)`) and a soft area light on the buddy (`hero=`). Night versions dim the sun and let the windows glow.
 
-**Camera.** True isometric: orthographic, 35.26 degrees down, 45 degrees around (`iso.camera(target, scale)`, where `scale` is how many metres fit top to bottom). Never use a perspective camera in this style. The board sits in the lower two thirds of the frame, the text above it. Move with eased zooms (`iso.zoom`) and slides (`kit.move` "drift"); `push_in` does nothing on an ortho camera. One camera, no hard cuts. For a loop ending, return to the frame-1 scale and target.
+**Camera.** True isometric: orthographic, 35.26 degrees down, 45 degrees around (`iso.camera(target, scale)`, where `scale` is how many metres fit top to bottom). Never use a perspective camera in this style. The board sits in the lower two thirds of the frame, the text above it; its far corners may crop a little. Move with eased zooms (`iso.zoom`) and slides (`kit.move` "drift"); `push_in` does nothing on an ortho camera. One camera, no hard cuts. For a loop ending, return to the frame-1 scale and target.
 
-**Characters.** The buddy is a giant here (`Buddy(..., scale=0.8-1.0)`), turned 45 degrees to face the camera (`rz=math.radians(45)`), standing in a plaza where nothing in front hides its face.
+**Characters.** The buddy is a giant here (`Buddy(..., scale=1.0-1.3)`), turned 45 degrees to face the camera (`rz=math.radians(45)`), standing in a plaza where nothing in front hides its face.
 
 **Energy.** Game-like and satisfying. Open with the slab dropping in or the camera zooming out from the buddy to the whole board in the first ~0.5 s, buddy visible on frame 1. Buildings can pop up from the ground with a bounce (scale keys with `kit.back`), cars keep moving, and a block can light up or change when the story turns.
 
@@ -51,7 +51,7 @@ This style does not choose what the Reel shows: counters, coin towers, number be
 ## Render settings (`render.setup`)
 - Cycles CPU, 810x1440, 30 fps, 16 samples with adaptive sampling and the OpenImageDenoise denoiser. The pipeline upscales to 1080x1920.
 - AgX with the "Medium High Contrast" look and a small saturation lift (`iso.look()`). Motion blur on.
-- The sample frame rendered in about 9 s on 4 cores. If yours goes over 35 s per frame, cut in this order: fewer cars, fewer trees per park, a smaller board (`n=2`), motion blur off. Change these for the whole video, never per machine.
+- The sample frame rendered in about 11 s on 4 cores. If yours goes over 35 s per frame, cut in this order: fewer cars, fewer trees per park, a smaller board (`n=2`), motion blur off. Change these for the whole video, never per machine.
 - Keep a set under about 2,500 objects, use `kit.instance` for repeats, and put detail where the camera looks.
 - Everything is keyframed from a fixed seed, so any frame renders the same on any machine. Never use simulations or unseeded randomness.
 

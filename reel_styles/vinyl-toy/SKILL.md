@@ -21,13 +21,13 @@ The skill gives you a look and a kit of parts. It is not a fixed scene. For each
 ## The look
 **Scale.** Units are "toy metres": the buddy is about 2.5 tall, so a pencil is about 10 long, a mug about 4.6 tall. Keep real objects at that true scale; the giant world is the joke.
 
-**World.** A seamless backdrop or a softly blurred room (`toy.studio(backdrop=...)`), a real surface (`toy.desk(wood, mat_col)`), and the figure on its display base (`toy.base`). Props: `toy.pencil`, `toy.mug`, `toy.blocks`, `toy.sticky`, `toy.toy_car`, plus your own everyday objects in plain materials (`toy.vinyl(col)` for plastic, `kit.mat` for others). Sticky notes and paper stay blank: no readable writing. Colours are soft pastels (`toy.PASTEL`) on a calm backdrop, with gold kept for the buddy and any coins.
+**World.** Dense, real tabletop detail, like a real photo of a toy on someone's desk. Behind it a real room melted by depth of field (`toy.studio(seamless=False)` + `toy.room(wall, shelf, window, fairy)`: a shelf of books, a window, warm fairy lights that turn into round bokeh), or a plain seamless backdrop (`toy.studio(backdrop=...)`) for a clean product shot. Real wood grain (`toy.wood(col)`), a real surface (`toy.desk(wood, mat_col)`), and the figure on its display base (`toy.base`). Props: the figure's window box (`toy.package`), `toy.pencil`, `toy.ruler`, `toy.eraser`, `toy.tape_roll`, `toy.paperclips`, `toy.plant`, `toy.books`, `toy.mug`, `toy.blocks`, `toy.sticky`, `toy.toy_car`; fill the foreground, mid-ground and background so the frame never looks empty, plus your own everyday objects in plain materials (`toy.vinyl(col)` for plastic, `kit.mat` for others). Sticky notes and paper stay blank: no readable writing. Colours are soft pastels (`toy.PASTEL`) on a calm backdrop, with gold kept for the buddy and any coins.
 
 **Material.** Call `toy.figure(b)` on every buddy: it turns the body into glossy painted vinyl with a clear coat. Silver rivals get the same treatment.
 
 **Light.** Studio product lighting (`toy.lights(hero=...)`): a big soft key, a top light, a coloured rim and a weak fill. Soft shadows on the surface, gentle highlights on the vinyl. No hard sun, no neon.
 
-**Camera.** Macro product shot: 60 mm, close and a little above the figure, f/1.6 so only the figure is sharp and the props melt. Slow orbits, push-ins and slides like a turntable shot (`kit.move`). A gentle `kit.punch` on a reveal. One camera, no hard cuts. For a loop ending, key the camera back to its frame-1 pose.
+**Camera.** Macro product shot: 60 mm, a little above the figure and far enough back to show the props around it, f/1.4 so only the figure is sharp and the props melt. Slow orbits, push-ins and slides like a turntable shot (`kit.move`). A gentle `kit.punch` on a reveal. One camera, no hard cuts. For a loop ending, key the camera back to its frame-1 pose.
 
 **Energy.** Playful and tactile. Open with the figure dropping onto its base (`b.drop_in`) or a fast rack-focus from a prop to the figure in the first ~0.5 s, buddy visible on frame 1. Props can topple, roll or slide in like stop-motion. Confetti only as small paper bits, at most once.
 

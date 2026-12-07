@@ -17,14 +17,21 @@ S = render.setup(frames=FRAMES)
 S.view_settings.look = "AgX - Base Contrast"
 
 # --- SET (build a new desk scene per Reel; these props are examples) ---
-toy.studio(backdrop="6C86D9")
+toy.studio(seamless=False)
+toy.room(wall="7A8FD0")                 # a blurred room: shelf of books, window, fairy-light bokeh
 toy.desk()
 top = toy.base((0, 1.2, 0))
-toy.mug((7.5, 9, 0), col="7FD6FF")
-toy.pencil((-6, 5, 0), rz=1.2)
-toy.sticky((5, 0.5, 0), rz=-0.2)
-toy.blocks(n=5)
-toy.toy_car((-6.5, 6, 0), rz=0.6)
+toy.package((6.5, 9.5, 0), col="FF8FB1", rz=-0.35)
+toy.mug((-8, 10, 0), col="7FD6FF")
+toy.plant((9.5, 12, 0))
+toy.pencil((-5.5, 4.5, 0), rz=1.2)
+toy.ruler((1, -2.6, 0), rz=0.12)
+toy.eraser((4.4, 1.2, 0), rz=0.5)
+toy.tape_roll((-4.2, 0.6, 0))
+toy.paperclips((3.5, -0.6, 0))
+toy.sticky((-7.5, 2.2, 0), rz=-0.2)
+toy.blocks(n=4, area=((-9, -3), (5, 11)))
+toy.toy_car((-10, 6, 0), rz=0.6)
 toy.lights(hero=(0, 1.2, 2.2))
 
 # --- CHARACTERS ---
@@ -35,7 +42,7 @@ b.mood("happy", 1)
 b.finish(FRAMES)
 
 # --- CAMERA (macro product shot) ---
-rig = kit.camera(pos=(0, -11, 4.2), look=(0, 2, 2.4), focus=(0, 1.2, 2.0), lens=60, fstop=1.6)
+rig = kit.camera(pos=(0, -16, 5.5), look=(0, 2, 2.6), focus=(0, 1.2, 2.0), lens=62, fstop=1.4)
 kit.move(rig, "orbit_l", 1, 200, 0.4)
 
 # --- TEXT (strings come from the script given to you; these are placeholders) ---
