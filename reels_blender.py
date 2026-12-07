@@ -389,7 +389,7 @@ def restyle_block(restyle):
     return "\n".join(lines)
 
 
-def brief(chosen, history, remake=None):
+def brief(chosen, history, remake=None, outdir=None):
     import reels3d
     import styles
     s = chosen["style"]
@@ -399,18 +399,22 @@ def brief(chosen, history, remake=None):
     others = [h for h in history if h.get("reel_visual_style") == s["id"] and h.get("topic")][-6:]
     if others:
         text += "\nEarlier Reels in this style (vary the setting, layout and camera): " + "; ".join(h["topic"] for h in others)
-    places = recent_sets(s["id"])
+    places = recent_sets(s["id"], skip=outdir)
     if places:
         text += ("\nPlaces used by the latest Reels in this style, newest first (never repeat the first 3; "
                  "put a one-line description of yours in meta.json as \"set\"): " + " | ".join(places))
     return text
 
 
-def recent_sets(style_id, n=8):
-    """meta.json "set" lines of the latest Reels made in this style (newest first)."""
+def recent_sets(style_id, n=8, skip=None):
+    """meta.json "set" lines of the latest Reels made in this style (newest first), leaving out
+    the folder being made now (`skip`)."""
     root = pathlib.Path(__file__).resolve().parent / "posts"
+    skip = pathlib.Path(skip).resolve() if skip else None
     out = []
     for d in sorted(root.glob("20*_*"), reverse=True)[:120]:
+        if skip and d.resolve() == skip:
+            continue
         try:
             if json.loads((d / "style.json").read_text()).get("style") != style_id:
                 continue
@@ -434,7 +438,7 @@ def direct(outdir, chosen, history, remake=None, feedback="", model="", minutes=
     outdir = pathlib.Path(outdir).resolve()
     outdir.mkdir(parents=True, exist_ok=True)
     (outdir / "style.json").write_text(json.dumps({"style": style["id"]}))
-    (outdir / "brief.md").write_text(brief(chosen, history, remake) + feedback)
+    (outdir / "brief.md").write_text(brief(chosen, history, remake, outdir) + feedback)
     rel = outdir.relative_to(ROOT.resolve()).as_posix()
     helpers = styles.helpers_for(style["id"])
     helper_list = "\n".join(f"- {styles.rel(h['skill'])}: {h['description']}" for h in helpers) or "- (none)"
@@ -513,6 +517,8 @@ def text_check(folder):
     def walk(v):   # every string in meta.json except the timeline, decoded
         if isinstance(v, str):
             texts.append(v)
+        elif isinstance(v, (int, float)) and not isinstance(v, bool):
+            texts.append(str(int(round(v))))
         elif isinstance(v, dict):
             for k, x in v.items():
                 if k != "timeline":

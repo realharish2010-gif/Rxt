@@ -179,6 +179,17 @@ jobs:
           # main may have moved on (a merged PR) while the post was being made
           for i in 1 2 3 4; do git push -q && exit 0; echo "Push refused (main moved on), rebasing and retrying"; git pull --rebase -q || { git rebase --abort; exit 1; }; sleep 5; done
           exit 1
+      - name: Keep the Claude usage log when a remake fails
+        # a failed "remake in another style" stops Generate, so Commit slides is skipped, but the
+        # Claude it used still counts toward the weekly Reel budget
+        if: failure() && inputs.restyle != '' && !inputs.test
+        run: |
+          git config user.name "carousel-bot"
+          git config user.email "carousel-bot@users.noreply.github.com"
+          git add claude_usage.json 2>/dev/null || exit 0
+          git commit -m "Claude usage of a failed Reel remake" || exit 0
+          for i in 1 2 3 4; do git push -q && exit 0; git pull --rebase --autostash -q || { git rebase --abort; exit 1; }; sleep 5; done
+          exit 1
       - name: Is the post a Reel made by an earlier run?
         id: reel
         if: steps.due.outputs.slot != '' && vars.AUTO_PUBLISH == 'true' && !inputs.test
