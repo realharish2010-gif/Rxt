@@ -349,5 +349,8 @@ export async function skillsAt(env, sha) {
   const ids = styles.map((s) => s.id);
   const want = settings && settings.default;
   const def = ids.includes(want) ? want : ids.includes("web-3d-coin") ? "web-3d-coin" : ids[0] || null;
-  return { styles, helpers, default: def, paths: paths.map((t) => t.path) };
+  // Rotate (Harish, 2026-12-07): each Reel takes the next of these styles (styles.py next_in_rotation)
+  const listed = Array.isArray(settings && settings.rotation) ? settings.rotation.filter((x) => ids.includes(x)) : [];
+  return { styles, helpers, default: def, rotate: !!(settings && settings.rotate), rotation: listed.length >= 2 ? listed : ids,
+    settings: settings || {}, paths: paths.map((t) => t.path) };
 }

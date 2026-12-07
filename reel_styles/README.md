@@ -15,9 +15,9 @@ engine: blender               # blender (default) or web3d (the old Three.js Ree
 ---
 ```
 
-- `styles.json` holds the default style. The dashboard's **Styles** page sets it.
+- `styles.json` holds the default style and **Rotate** (`"rotate": true, "rotation": [ids]`). The dashboard's **Styles** page sets both.
 - A `sample.mp4` in a style's folder is shown on its card on the dashboard.
-- A Reel's style: the one picked on **New post**, else the slot's style on **Slots**, else the default.
+- A Reel's style: the one picked on **New post**, else the slot's style on **Slots**, else the next style in the rotation when Rotate is on, else the default.
 - Blender styles are made by `reels_blender.py`. How a Blender scene has to work so the pipeline
   can preview and render it on many machines is in `PIPELINE.md` (every Blender style gets it).
 - Add a style here in the repo, or with **+ Add style** on the dashboard (a SKILL.md, a skill

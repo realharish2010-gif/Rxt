@@ -669,8 +669,8 @@
             ${["opus", "sonnet"].map((m) => `<button data-v="${m}" role="radio" aria-checked="${o.reelModel === m}" class="${o.reelModel === m ? "on" : ""}" ${isAdmin() ? "" : "disabled"}>${m === "opus" ? "Opus" : "Sonnet"}</button>`).join("")}</div></div>
           <div class="sub" style="margin-top:6px">${o.reelModel === "sonnet" ? "Sonnet first, Opus if it fails: lighter on your Claude usage" : "Opus first, Sonnet if it fails: best quality"}${isAdmin() ? "" : " · admins can change this"}</div></div>
         <div class="tile ov-control"><div class="label">Reel style</div>
-          <div class="value" style="margin-top:8px;font-size:20px">${o.reelStyle ? esc(o.reelStyle.name) : "–"}</div>
-          <div class="sub" style="margin-top:6px">The default look for new Reels${o.reelStyle ? ` (${o.reelStyle.engine === "web3d" ? "web 3D" : "Blender"})` : ""} · <a href="#/styles">${canPost() ? "Change on Styles" : "See styles"}</a></div></div>
+          <div class="value" style="margin-top:8px;font-size:20px">${o.reelStyle ? (o.reelStyle.rotate ? "Rotating" : esc(o.reelStyle.name)) : "–"}</div>
+          <div class="sub" style="margin-top:6px">${o.reelStyle && o.reelStyle.rotate ? "Each Reel takes the next style in turn" : `The default look for new Reels${o.reelStyle ? ` (${o.reelStyle.engine === "web3d" ? "web 3D" : "Blender"})` : ""}`} · <a href="#/styles">${canPost() ? "Change on Styles" : "See styles"}</a></div></div>
       </div>
       ${draft ? `<div class="card" id="draft"><div class="card-head"><h2>Waiting to publish</h2><span class="badge warn">Draft</span></div>
         <div class="row" style="align-items:flex-start;gap:16px">
@@ -797,7 +797,7 @@
             <select name="genre" class="genre-select"><option value="auto">Follow the slot plan (or take turns)</option>${genres.map((g) => `<option value="${esc(g.id)}">${esc(g.name)}</option>`).join("")}</select>
             <p class="small muted" style="margin:6px 0 0">Used if this post is a Reel. Claude follows the genre's prompt and invents a brand-new Reel. <a href="#/genres">Edit genres</a></p></fieldset>` : ""}
           ${styles.length > 1 ? `<fieldset id="style-box"><legend>Reel style</legend>
-            <select name="style" class="genre-select"><option value="auto">Follow the slot plan (or the default${gd.defaultStyle ? `: ${esc(styleName(gd.defaultStyle))}` : ""})</option>${styles.map((g) => `<option value="${esc(g.id)}">${esc(g.name)}</option>`).join("")}</select>
+            <select name="style" class="genre-select"><option value="auto">Follow the slot plan (or ${gd.rotate ? "take turns: Rotate is on" : `the default${gd.defaultStyle ? `: ${esc(styleName(gd.defaultStyle))}` : ""}`})</option>${styles.map((g) => `<option value="${esc(g.id)}">${esc(g.name)}</option>`).join("")}</select>
             <p class="small muted" style="margin:6px 0 0">How the Reel looks. Claude still makes it from scratch. <a href="#/styles">See styles</a></p></fieldset>` : ""}
           <fieldset><legend>Limits</legend>
             <label class="check"><input type="checkbox" name="force"><span><b>Post anyway</b><br><span class="muted small">Skip the bot's daily limits: ${o.schedule.max_per_day || 3} posts a day, ${o.schedule.min_gap_minutes || 150} min apart, one per slot.</span></span></label>
@@ -1499,6 +1499,12 @@
             ${x.id === d.default ? "" : `<button class="btn btn-ghost btn-sm" data-del-style="${esc(x.id)}">Delete</button>`}</div>` : ""}
         </article>`;
       }).join("") || '<p class="empty">No styles yet.</p>'}</div>
+      <div class="card" id="rotate-card" style="margin-top:16px"><div class="card-head"><h2>Rotate styles</h2>
+          <label class="check-inline"><input type="checkbox" id="rotate-on" ${d.rotate ? "checked" : ""} ${edit ? "" : "disabled"}> ${d.rotate ? "On" : "Off"}</label></div>
+        <p class="small muted" style="margin:0 0 8px">When on, each Reel takes the next ticked style in turn, instead of the default. A slot or a single post that picks a style still wins.</p>
+        <div class="scope-ticks">${styles.map((x) => `<label class="check-inline"><input type="checkbox" data-rot="${esc(x.id)}" ${(d.rotation || []).includes(x.id) ? "checked" : ""} ${edit ? "" : "disabled"}> ${esc(x.name)}</label>`).join("")}
+          ${edit ? '<button class="btn btn-sm" id="rotate-save" hidden>Save</button>' : ""}</div>
+      </div>
       <div class="card" style="margin-top:16px"><div class="card-head"><h2>Helper skills</h2><span class="muted small">Added to the styles ticked for each</span></div>
         ${helpers.map((h) => `<article class="genre-item helper-item" data-helper="${esc(h.id)}">
           <div class="row" style="justify-content:space-between;align-items:flex-start;gap:10px">
@@ -1515,6 +1521,7 @@
       <div class="card" style="margin-top:16px"><h2>How styles work</h2>
         <ul class="small muted genre-help">
           <li>The <b>default</b> style makes every Reel, unless a slot on <a href="#/slots">Slots</a> or one post on <a href="#/new">New post</a> picks another. It stays the default until you change it.</li>
+          <li>Turn on <b>Rotate styles</b> to make each Reel in the next ticked style instead, so the look changes every post.</li>
           <li>A style is a Claude skill: a <code>SKILL.md</code> with a name and description in its front matter, plus any scripts, fonts or images it needs. Add one from a SKILL.md, a skill folder or a .zip / .skill file. Put <code>engine: web3d</code> in the front matter only for the old browser style; everything else is Blender.</li>
           <li>Styles hold <b>visuals only</b>. Story, wording and the money rules live in the helper skills, so every style follows them.</li>
           <li>Add a <code>sample.mp4</code> to a style's folder to show a clip on its card.</li>
@@ -1543,6 +1550,19 @@
         try { await api("/api/styles/default", { method: "POST", body: { id: x.id } }); after(`${x.name} is the default style`); } catch (e) { toast(e.message, 6000); b.disabled = false; }
       };
     });
+    const rotOn = page.querySelector("#rotate-on"), rotSave = page.querySelector("#rotate-save");
+    if (rotOn && rotSave) {
+      const show = () => { rotSave.hidden = false; };
+      rotOn.onchange = show;
+      page.querySelectorAll("[data-rot]").forEach((t) => { t.onchange = show; });
+      rotSave.onclick = async () => {
+        const ids = [...page.querySelectorAll("[data-rot]")].filter((t) => t.checked).map((t) => t.dataset.rot);
+        if (rotOn.checked && ids.length < 2) return toast("Tick at least two styles to rotate", 5000);
+        rotSave.disabled = true;
+        try { await api("/api/styles/rotate", { method: "POST", body: { on: rotOn.checked, ids } }); after(rotOn.checked ? "Rotate is on: each Reel takes the next style" : "Rotate is off: Reels use the default style"); }
+        catch (e) { toast(e.message, 6000); rotSave.disabled = false; }
+      };
+    }
     const del = (kind, id) => async (ev) => {
       const list = kind === "style" ? styles : helpers;
       const x = list.find((y) => y.id === id);
@@ -1674,7 +1694,7 @@
     const genreOpts = (v) => `<option value="auto">Bot decides (takes turns)</option>` + genres.map((g) => `<option value="${esc(g.id)}" ${v === g.id ? "selected" : ""}>${esc(g.name)}</option>`).join("")
       + (v && v !== "auto" && !genres.some((g) => g.id === v) ? `<option value="auto" selected>Deleted genre (takes turns now)</option>` : "");
     const styles = d.styles || [];
-    const styleOpts = (v) => `<option value="auto">Default style${d.defaultStyle ? ` (${esc(styleName(d.defaultStyle))})` : ""}</option>` + styles.map((g) => `<option value="${esc(g.id)}" ${v === g.id ? "selected" : ""}>${esc(g.name)}</option>`).join("")
+    const styleOpts = (v) => `<option value="auto">${d.rotate ? "Rotate (take turns)" : `Default style${d.defaultStyle ? ` (${esc(styleName(d.defaultStyle))})` : ""}`}</option>` + styles.map((g) => `<option value="${esc(g.id)}" ${v === g.id ? "selected" : ""}>${esc(g.name)}</option>`).join("")
       + (v && v !== "auto" && !styles.some((g) => g.id === v) ? `<option value="auto" selected>Deleted style (default now)</option>` : "");
     const slotBox = (name) => {
       const v = current.slots[name];
@@ -2406,7 +2426,7 @@
         if (e.action === "changed the slot plan") return `Changed the slots · from ${esc(det.from)}: ${esc(det.slots)}`;
         if (e.action === "started a post") return `Started a post · slot ${esc(det.slot)}, format ${esc(det.format)}${det.genre && det.genre !== "auto" ? `, genre ${esc(det.genre)}` : ""}${det.force ? ", post anyway" : ""}`;
         if (/a Reel genre$/.test(e.action)) return `${esc(cap(e.action))} · ${esc(det.name || det.id || "")}`;
-        if (/Reel (style|helper)|default Reel style|helper's styles/.test(e.action)) return `${esc(cap(e.action))} · ${esc(det.name || det.id || "")}${det.scope ? ` (${esc(det.scope)})` : ""}`;
+        if (/Reel (style|helper)|default Reel style|helper's styles|Reel style rotation/.test(e.action)) return `${esc(cap(e.action))} · ${esc(det.name || det.id || "")}${det.scope ? ` (${esc(det.scope)})` : ""}`;
         if (e.action === "remade a Reel in another style") return `Remade a Reel in another style · ${esc(det.restyle || "")} as ${esc(det.style || "")}`;
         if (e.action === "published the draft") return `Published the draft “${esc(det.topic)}”${det.force ? " (post anyway)" : ""}`;
         if (e.action === "ran the health check") return "Ran the health check";
