@@ -279,7 +279,15 @@ def already_made():
     if not (slot and LATEST.exists()):
         return False
     last = json.loads(LATEST.read_text())
-    return last.get("slot") == slot and last.get("local_day") == slots.local_day() and not last.get("posted")
+    if not (last.get("slot") == slot and last.get("local_day") == slots.local_day() and not last.get("posted")):
+        return False
+    # a format picked by hand that the waiting post doesn't match (e.g. a Reel asked for while an
+    # unposted carousel from an earlier failed run sits there) gets a new post, not the old one
+    forced = os.environ.get("FORMAT", "").strip().lower()
+    if forced in ("reel", "carousel") and (last.get("format") or "carousel") != forced:
+        print(f"::notice::The waiting unposted {last.get('format') or 'carousel'} is replaced: a {forced} was picked by hand")
+        return False
+    return True
 
 
 def queued_due():
