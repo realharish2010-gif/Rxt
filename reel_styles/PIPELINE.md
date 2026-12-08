@@ -16,7 +16,7 @@ and how the pipeline previews, renders and finishes them.
     "cta": "the closing line", "caption": "Instagram caption",
     "timeline": {
       "duration": 20.0,
-      "bpm": 120, "music": {"style": "bounce"},
+      "bpm": 96, "music": {"track": "tense-detective"},
       "cover": 0.6,
       "events": [{"t": 0, "kind": "impact"}, {"t": 1.9, "kind": "riser", "len": 1.1}, {"t": 3, "kind": "reveal"}],
       "voice": [{"t": 0.2, "say": "Four thousand five hundred rupees vanish every month."},
@@ -27,7 +27,10 @@ and how the pipeline previews, renders and finishes them.
    - Optional `"set"`: one line describing the place you built. The prompt of later Reels in the
      same style lists these, so they don't repeat a place.
    - `duration` in seconds (the frame count is `round(duration * 30)`).
-   - `music.style`: `bounce` (upbeat four-on-the-floor) or `trap` (half-time 808s).
+   - `music.track`: the id of one of Harish's tracks from the MUSIC list in the brief: the one
+     that fits the Reel's genre and mood best, never one marked "used recently". Set `bpm` to that
+     track's bpm so cuts land on its beat. (If the brief lists no music, write
+     `{"style": "bounce"}` or `{"style": "trap"}` instead: a generated beat.)
    - `cover`: the time of the cover frame. Make it a strong frame.
    - Sound `events` (the pipeline makes the sound effects and music and puts them on these
      times): `impact`, `boom`, `reveal` (the music dips just before it), `whoosh` (put one about

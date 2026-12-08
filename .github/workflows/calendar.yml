@@ -159,6 +159,7 @@ jobs:
           # Claude subscription login for Claude Code (made with `claude setup-token`); without it the
           # Reel slot posts a carousel instead (Gemini never makes Reels)
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          MUSIC_KEY: ${{ secrets.MUSIC_KEY }}  # unlocks Harish's music tracks in assets/music/ (music_library.py)
           REEL_MODEL: ${{ vars.REEL_MODEL }}  # opus or sonnet, set on the dashboard; the other is the retry
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}  # starts helper machines to render the Reel faster (render_farm.py)
       - name: Keep the Reel video (download it from this run's summary page)

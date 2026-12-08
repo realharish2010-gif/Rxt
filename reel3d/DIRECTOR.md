@@ -195,7 +195,8 @@ export default async function (kit) {
   return {
     duration: 16,            // seconds
     bpm: 120,                // music tempo; time your cuts to beats (60/bpm s per beat)
-    music: {style: 'bounce'},// 'bounce' (upbeat four-on-the-floor) or 'trap' (half-time 808s)
+    music: {track: 'id'},    // one of Harish's tracks from the MUSIC list in the brief (fits the genre/mood,
+                             // not "used recently"; set bpm to its bpm). No list: {style: 'bounce'} or 'trap'.
     cover: 0.6,              // time of the cover frame (make it a strong one)
     events: [{t: 0, kind: 'impact'}, {t: 1.9, kind: 'riser', len: 1.1}, {t: 3, kind: 'reveal'}],
     frame(t) { /* draw time t: camera, theme, visibility, overlay opacity. Pure function of t. */ },
