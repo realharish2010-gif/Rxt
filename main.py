@@ -18,6 +18,7 @@ import os
 import pathlib
 import random
 import shutil
+import subprocess
 import sys
 import time
 
@@ -635,10 +636,35 @@ def wait_for_urls(urls):
     sys.exit("Slide images are not publicly reachable yet (is the repo public and pushed?)")
 
 
+def marked_by_hand(post):
+    """True when someone pressed "Mark as posted" on the dashboard (they put this post on Instagram
+    themselves) after this run checked out the repo, e.g. while a Reel waited for its post time.
+    Takes the dashboard's latest.json and published.json so the run saves the same state."""
+    try:
+        subprocess.run(["git", "fetch", "-q", "origin", "main"], check=True, timeout=60)
+        remote = json.loads(subprocess.run(["git", "show", "origin/main:posts/latest.json"], check=True,
+                                           capture_output=True, text=True, timeout=30).stdout)
+    except Exception as e:  # no git, no network: carry on as before
+        print("Could not check main for a post marked as posted by hand:", e)
+        return False
+    if not (remote.get("posted") and remote.get("posted_by_hand") and remote.get("folder") == post.get("folder")):
+        return False
+    # the dashboard's exact files, so saving this run's state later adds nothing that clashes with main
+    try:
+        subprocess.run(["git", "checkout", "origin/main", "--", str(LATEST), str(PUBLISHED)], check=True, timeout=30)
+    except Exception as e:
+        print("Could not take the dashboard's posted state:", e)
+        LATEST.write_text(json.dumps(remote, indent=2))
+    return True
+
+
 def publish():
     post = json.loads(LATEST.read_text())
     if post["posted"]:
         print("Latest carousel was already posted")
+        return
+    if marked_by_hand(post):
+        print("This post was marked as posted on the dashboard (put on Instagram by hand), so it is not posted again")
         return
     day = today()
     local = slots.local_day()

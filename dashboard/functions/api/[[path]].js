@@ -5,7 +5,7 @@ import {
   readSession, roleFor, verifyGoogle,
 } from "../../lib/auth.js";
 import {
-  EXPIRY_VAR, GENRE_DIR, GENRE_ID, MUSIC_DIR, MUSIC_ID, musicAt, GitHubError, HELPER_DIR, SKILL_ID, STYLE_DIR, frontMatter, setFront, skillTitle, skillsAt, alerts, branch, closeIssue, commit, dispatch, file, genreFile, genresAt, gh, queueAt, repo, runs, setVariable, slotPlanAt,
+  EXPIRY_VAR, fileAt, GENRE_DIR, GENRE_ID, MUSIC_DIR, MUSIC_ID, musicAt, GitHubError, HELPER_DIR, SKILL_ID, STYLE_DIR, frontMatter, setFront, skillTitle, skillsAt, alerts, branch, closeIssue, commit, dispatch, file, genreFile, genresAt, gh, queueAt, repo, runs, setVariable, slotPlanAt,
   syncTokenExpiry, tokenExpiry, tree, uploadBlob, variable,
 } from "../../lib/github.js";
 
@@ -300,6 +300,38 @@ const routes = {
     }
     await record(env, session, "published the draft", { topic: latest.topic, slot: latest.slot || "", force: b.force === true, run: run?.id ? String(run.id) : "" });
     return json({ ok: true, run, started_at: new Date().toISOString() });
+  },
+
+  // Harish (2026-12-08): the waiting post was put on Instagram by hand, so the bot must never post it.
+  // Marks posts/latest.json posted and logs it in posts/published.json (no media id: the bot's
+  // measuring matches it to the Instagram post by time, so press this soon after posting).
+  "POST /api/draft/posted": async ({ env, request, session }) => {
+    if (!can.post(session)) throw new HttpError(403, "your role can only view");
+    const b = await body(request);
+    let topic = "";
+    await commit(env, async (head) => {
+      const latest = await fileAt(env, "posts/latest.json", head, null);
+      if (!latest || latest.posted) throw new HttpError(409, "there is no draft waiting: it may have just been posted");
+      if (b.folder && latest.folder && b.folder !== latest.folder) throw new HttpError(409, "the waiting draft changed; reload the page");
+      const log = await fileAt(env, "posts/published.json", head, []);
+      const now = new Date();
+      const config = await fileAt(env, "config.json", head, {});
+      const entry = { day: now.toISOString().slice(0, 10), folder: latest.folder || latest.day, topic: latest.topic, template: latest.template ?? null };
+      for (const k of LOG_TAGS) if (latest[k]) entry[k] = latest[k];
+      Object.assign(entry, { local_day: localToday(config.schedule), media_id: null, forced: false, by_hand: true,
+        ...(latest.run_id ? { run_id: String(latest.run_id) } : {}), at: now.toISOString().replace(/\.\d+Z$/, "+00:00") });
+      topic = latest.topic;
+      const marked = { ...latest, posted: true, posted_by_hand: { at: entry.at, by: session.name || session.email || session.github || "" } };
+      return {
+        message: `Mark posted by hand: ${latest.topic} (set by ${session.name || session.email || session.github} on the dashboard)`,
+        entries: [
+          { path: "posts/latest.json", content: JSON.stringify(marked, null, 2) + "\n" },
+          { path: "posts/published.json", content: JSON.stringify([...(Array.isArray(log) ? log : []), entry].slice(-200), null, 2) + "\n" },
+        ],
+      };
+    });
+    await record(env, session, "marked the draft as posted", { topic });
+    return json({ ok: true });
   },
 
   "POST /api/health": async ({ env, session }) => {
@@ -866,6 +898,11 @@ function redirectHome(message) {
 function publicSession(s) {
   return { email: s.email, github: s.github || null, name: s.name, picture: s.picture, role: s.role, via: s.via };
 }
+
+// what the bot logs with each post in posts/published.json (main.log_published: "hook" + learning.TAGS)
+const LOG_TAGS = ["hook", "content_type", "hook_style", "topic_area", "angle", "promo_angle", "trend", "slot", "post_time", "local_day",
+  "format", "remake_of", "reel_idea", "sequel_of", "reel_genre", "reel_visual_style", "reel_style_by", "restyle_of", "reel_style",
+  "reel_engine", "reel_director", "reel_format", "source", "trial"];
 
 function slimLatest(l) {
   const { render, ...rest } = l; // the Reel render timeline is large and not needed

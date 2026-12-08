@@ -177,7 +177,7 @@ export async function closeIssue(env, number, note) {
 const enc = (path) => path.split("/").map(encodeURIComponent).join("/");
 
 // A file at one exact commit (so an edit is always made on top of what it read).
-async function fileAt(env, path, sha, fallback) {
+export async function fileAt(env, path, sha, fallback) {
   try {
     return JSON.parse(await gh(env, `/repos/${repo(env)}/contents/${enc(path)}?ref=${sha}`, { raw: true }));
   } catch (e) {

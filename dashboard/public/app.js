@@ -678,7 +678,7 @@
           <div style="width:120px" class="thumb" id="draft-thumb"></div>
           <div style="flex:1;min-width:200px;gap:8px" class="stack">
             <div><b>${esc(draft.topic)}</b><div class="muted small">${esc(cap(draft.format || "carousel"))} · ${esc(cap(draft.content_type || ""))} · made for ${esc(draft.slot || "today")} ${esc(dayLabel(draft.local_day || draft.day))}</div></div>
-            <div class="row"><button class="btn btn-sm" id="draft-view">Preview${canPost() ? " and publish" : ""}</button></div>
+            <div class="row"><button class="btn btn-sm" id="draft-view">Preview${canPost() ? " and publish" : ""}</button>${canPost() ? '<button class="btn btn-sm btn-ghost" id="draft-posted" title="You put it on Instagram yourself: the bot will not post it">Mark as posted</button>' : ""}</div>
           </div></div></div>` : ""}
       <div class="card"><div class="card-head"><h2>Today's calendar</h2><span class="muted small">${esc(dayLabel(t.day))} · ${Object.keys(plan.slots).length} slot${Object.keys(plan.slots).length === 1 ? "" : "s"} · <a href="#/slots">${canPost() ? "Change slots" : "Slot plan"}</a></span></div>
         <div class="slots">${slotCards}</div>
@@ -724,6 +724,7 @@
       $("#draft-thumb").innerHTML = imgs[0] ? `<img src="${esc(imgs[0])}" alt="">` : "";
       $("#draft-thumb").onclick = $("#draft-view").onclick = () => openPost({ ...draft, draft: true }, files, canPost() ? () => publishDraft(o, draft) : null);
     }
+    if (draft && $("#draft-posted")) $("#draft-posted").onclick = () => markDraftPosted(draft);
     // latest posts + followers, after the main render
     cached("/api/posts", 30).then((p) => {
       const list = postList(p, o.schedule).slice(0, 3);
@@ -759,6 +760,23 @@
       location.hash = `#/runs?watch=publish&since=${encodeURIComponent(res.started_at)}${res.run?.id ? "&id=" + res.run.id : ""}`;
     } catch (e) { toast(e.message, 6000); }
   }
+  // Harish (2026-12-08): he posted the bot's draft on Instagram himself; the bot must not post it again.
+  async function markDraftPosted(draft) {
+    const ok = await confirmBox({
+      title: "Mark as posted?",
+      body: `<p>Only press this after you have put <b>${esc(draft.topic)}</b> on Instagram yourself. The bot then counts it as posted and never posts it, even if a run is waiting to post it right now.</p>
+        <p class="muted small">Press it soon after posting (within about 15 minutes), so the bot can match it to your Instagram post and measure how it does.</p>`,
+      ok: "Mark as posted",
+    });
+    if (!ok) return;
+    try {
+      await api("/api/draft/posted", { method: "POST", body: { folder: draft.folder || "" } });
+      toast("Marked as posted. The bot won't post it.");
+      bust();
+      route();
+    } catch (e) { toast(e.message, 6000); }
+  }
+
   // the checkbox lives inside the confirm box, which is removed on close: remember its value
   document.addEventListener("change", (e) => {
     if (e.target.id !== "pub-force") return;
@@ -2770,6 +2788,7 @@
         if (/a Reel genre$/.test(e.action)) return `${esc(cap(e.action))} · ${esc(det.name || det.id || "")}`;
         if (/Reel (style|helper)|default Reel style|helper's styles|Reel style rotation/.test(e.action)) return `${esc(cap(e.action))} · ${esc(det.name || det.id || "")}${det.scope ? ` (${esc(det.scope)})` : ""}`;
         if (e.action === "remade a Reel in another style") return `Remade a Reel in another style · ${esc(det.restyle || "")} as ${esc(det.style || "")}`;
+        if (e.action === "marked the draft as posted") return `Marked the draft “${esc(det.topic)}” as posted (put on Instagram by hand)`;
         if (e.action === "published the draft") return `Published the draft “${esc(det.topic)}”${det.force ? " (post anyway)" : ""}`;
         if (e.action === "ran the health check") return "Ran the health check";
         if (e.action === "marked an alert fixed") return `Marked alert fixed · ${esc(det.title || "")}`;
