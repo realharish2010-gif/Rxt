@@ -357,7 +357,7 @@
       y0 = null;
     });
   })();
-  const morePages = ["slots", "genres", "styles", "analytics", "runs", "alerts", "reports", "audit"];
+  const morePages = ["slots", "genres", "music", "styles", "analytics", "runs", "alerts", "reports", "audit"];
 
   let lastRoute = "";
   function route() {
@@ -1462,6 +1462,309 @@
         toast(err.message, 6000);
         btn.disabled = false;
         btn.textContent = cur ? "Save changes" : "Add genre";
+      }
+    };
+  };
+
+  // ---------------------------------------------------------------- Reel music
+
+  // Harish's own tracks for Reels (2026-12-08; music_library.py in the bot). Each track plays for the
+  // genres ticked on it, from its best part, softly under the voice. The repo is public, so files are
+  // stored locked (AES, openssl's "Salted__" format, key MUSIC_KEY): this page locks a file before
+  // upload and unlocks it to play, all in the browser.
+  const music = { key: null, urls: {} };
+  async function musicKey() {
+    if (!music.key) music.key = (await api("/api/music/key")).key;
+    return music.key;
+  }
+  async function musicCipher(salt) {
+    const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(await musicKey()), "PBKDF2", false, ["deriveBits"]);
+    const bits = new Uint8Array(await crypto.subtle.deriveBits({ name: "PBKDF2", salt, iterations: 200000, hash: "SHA-256" }, base, 384));
+    return { key: await crypto.subtle.importKey("raw", bits.slice(0, 32), "AES-CBC", false, ["encrypt", "decrypt"]), iv: bits.slice(32, 48) };
+  }
+  async function musicLock(buf) {
+    const salt = crypto.getRandomValues(new Uint8Array(8));
+    const { key, iv } = await musicCipher(salt);
+    const ct = new Uint8Array(await crypto.subtle.encrypt({ name: "AES-CBC", iv }, key, buf));
+    const out = new Uint8Array(16 + ct.length);
+    out.set(new TextEncoder().encode("Salted__"));
+    out.set(salt, 8);
+    out.set(ct, 16);
+    return out;
+  }
+  async function musicUnlock(buf) {
+    const b = new Uint8Array(buf);
+    if (new TextDecoder().decode(b.slice(0, 8)) !== "Salted__") return buf; // a plain file
+    const { key, iv } = await musicCipher(b.slice(8, 16));
+    try {
+      return await crypto.subtle.decrypt({ name: "AES-CBC", iv }, key, b.slice(16));
+    } catch {
+      throw new Error("this track can't be unlocked: MUSIC_KEY on the website doesn't match the bot's");
+    }
+  }
+  const AUDIO_TYPE = { mp3: "audio/mpeg", m4a: "audio/mp4", aac: "audio/aac", wav: "audio/wav", ogg: "audio/ogg", flac: "audio/flac" };
+  const mmss = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
+
+  // Mono samples of a decoded file, at a low rate that is plenty for loudness and beats.
+  async function musicSamples(buf) {
+    const ctx = new (window.OfflineAudioContext || window.webkitOfflineAudioContext)(1, 1, 22050);
+    const a = await ctx.decodeAudioData(buf.slice(0));
+    const n = a.length, ch = a.numberOfChannels, out = new Float32Array(n);
+    for (let c = 0; c < ch; c++) { const d = a.getChannelData(c); for (let i = 0; i < n; i++) out[i] += d[i] / ch; }
+    return { x: out, sr: a.sampleRate, seconds: a.duration };
+  }
+  // Tempo: the strongest repeat (60 to 180 BPM) in the onset strength of a 30 s stretch.
+  function musicTempo({ x, sr }) {
+    const hop = Math.round(sr / 86), from = Math.min(x.length, Math.round(sr * 15)), to = Math.min(x.length, from + sr * 30);
+    const env = [];
+    let prev = 0;
+    for (let i = from; i + hop <= to; i += hop) {
+      let e = 0;
+      for (let j = i; j < i + hop; j++) e += x[j] * x[j];
+      e = Math.log1p(e * 1000);
+      env.push(Math.max(0, e - prev));
+      prev = e;
+    }
+    if (env.length < 200) return 0;
+    const m = env.reduce((a, b) => a + b, 0) / env.length;
+    const f = env.map((v) => v - m), fps = sr / hop;
+    let best = 0, bestLag = 0;
+    for (let lag = Math.round(fps * 60 / 180); lag <= Math.round(fps * 60 / 60); lag++) {
+      let s = 0;
+      for (let i = 0; i + lag < f.length; i++) s += f[i] * f[i + lag];
+      if (s > best) { best = s; bestLag = lag; }
+    }
+    return bestLag ? Math.round(60 * fps / bestLag) : 0;
+  }
+  // Where a Reel of `seconds` starts: the same rule as best_start() in the bot's music_library.py
+  // (the strongest steady stretch, clear of the fade-out, favouring a new section kicking in).
+  function musicBest({ x, sr }, seconds) {
+    const hop = Math.floor(sr / 2), m = Math.floor(x.length / hop), w = Math.ceil(seconds * 2);
+    if (m < w + 2) return 0;
+    const db = [];
+    for (let i = 0; i < m; i++) { let e = 0; for (let j = i * hop; j < (i + 1) * hop; j++) e += x[j] * x[j]; db.push(10 * Math.log10(e / hop + 1e-10)); }
+    const tail = Math.max(4, Math.floor(m / 25)), top = [...db].sort((a, b) => a - b)[Math.floor(db.length * 0.95)];
+    const mean = (a) => a.reduce((s, v) => s + v, 0) / a.length;
+    let best = -Infinity, at = 0;
+    for (let i = 0; i <= m - w - tail; i++) {
+      const seg = db.slice(i, i + w);
+      const before = i ? mean(db.slice(Math.max(0, i - 4), i)) : mean(seg.slice(0, 4)) - 3;
+      const rise = Math.min(6, Math.max(0, mean(seg.slice(0, 4)) - before));
+      const dips = mean(seg.map((v) => Math.max(0, top - 6 - v)));
+      const sc = mean(seg) + 0.5 * Math.min(...seg) - 1.5 * dips + 0.6 * rise;
+      if (sc > best) { best = sc; at = i; }
+    }
+    return at / 2;
+  }
+
+  pages.music = async function () {
+    const d = await api("/api/music");
+    const tracks = d.tracks || [], genres = d.genres || [];
+    noteGenres(genres);
+    const edit = canPost() && d.keySet;
+    const gname = (id) => (genres.find((g) => g.id === id) || {}).name || id;
+    const editing = new URLSearchParams(location.hash.split("?")[1] || "").get("edit") || "";
+    const ticks = (name, on) => `<div class="scope-ticks">${genres.map((g) => `<label class="check-inline"><input type="checkbox" name="${name}" value="${esc(g.id)}" ${on.includes(g.id) ? "checked" : ""}> ${esc(g.name)}</label>`).join("")}</div>`;
+    const trackRow = (t) => {
+      const meta = [t.seconds ? mmss(t.seconds) : "", t.bpm ? `${t.bpm} BPM` : "", (t.moods || []).join(", ")].filter(Boolean).join(" · ");
+      const on = t.genres || [];
+      return `<article class="genre-item music-item ${t.id === editing ? "is-editing" : ""}" data-id="${esc(t.id)}">
+        <div class="row music-head" style="justify-content:space-between;align-items:flex-start;gap:10px">
+          <div class="row music-title" style="gap:10px;align-items:center;min-width:0">
+            <button class="music-play" data-play="${esc(t.id)}" aria-label="Play ${esc(t.title || t.id)}" ${d.keySet ? "" : "disabled"}>▶</button>
+            <div style="min-width:0"><b>${esc(t.title || t.id)}</b><div class="small muted">${esc(meta)}</div></div>
+          </div>
+          ${edit ? `<div class="row music-actions" style="gap:6px"><a class="btn btn-ghost btn-sm" href="#/music?edit=${esc(t.id)}">Edit</a><button class="btn btn-ghost btn-sm" data-del="${esc(t.id)}">Delete</button></div>` : ""}
+        </div>
+        <div class="music-genres">${on.length ? on.map((g) => `<span class="genre-used">${esc(gname(g))}</span>`).join("") : '<span class="small muted">Not used by any genre yet</span>'}</div>
+        <div class="music-player" id="player-${esc(t.id)}" hidden></div>
+        ${t.id === editing && edit ? `<form class="music-edit stack" data-edit="${esc(t.id)}" style="gap:10px;margin-top:10px">
+          <label class="field genre-field-row"><span class="small muted">Name</span><input type="text" name="title" maxlength="80" value="${esc(t.title || "")}" required></label>
+          <div><span class="small muted">Plays for these genres</span>${ticks("g", on)}</div>
+          <div class="row" style="gap:10px"><label class="field genre-field-row" style="flex:2"><span class="small muted">Mood words (optional, comma between)</span><input type="text" name="moods" value="${esc((t.moods || []).join(", "))}" placeholder="e.g. dark, tense"></label>
+            <label class="field genre-field-row" style="flex:1"><span class="small muted">Tempo (BPM)</span><input type="number" name="bpm" min="40" max="220" value="${esc(t.bpm || "")}"></label></div>
+          <div class="row" style="gap:8px"><button class="btn" type="submit">Save</button><a class="btn btn-ghost" href="#/music">Cancel</a></div>
+        </form>` : ""}
+      </article>`;
+    };
+    page.innerHTML = `
+      <div class="page-head"><div><h1>Reel <em>music</em></h1><p class="muted">Your own tracks. Each Reel plays a track picked for its genre, from the track's strongest part, softly under the voice. A genre with no track uses the bot's generated beat.</p></div></div>
+      ${d.keySet ? "" : `<div class="callout warn" style="margin-bottom:16px"><strong>One setup step left</strong><span>Add <code>MUSIC_KEY</code> to the website's Cloudflare settings (Workers &amp; Pages → rxt → Settings → Variables and secrets, the same value as the GitHub secret), then redeploy. Until then tracks can't be played or uploaded here.</span></div>`}
+      <div class="grid grid-2 genres-grid">
+        <div class="stack">
+          <div class="card"><div class="card-head"><h2>Your tracks</h2><span class="muted small">${tracks.length} track${tracks.length === 1 ? "" : "s"}</span></div>
+            ${tracks.length ? tracks.map(trackRow).join("") : '<p class="empty">No tracks yet, so every Reel uses the generated beat. Add your first track.</p>'}
+          </div>
+        </div>
+        <div class="stack">
+          <div class="card"><div class="card-head"><h2>Music per genre</h2></div>
+            <div>${genres.map((g) => {
+              const mine = tracks.filter((t) => (t.genres || []).includes(g.id));
+              const others = tracks.filter((t) => !(t.genres || []).includes(g.id));
+              return `<div class="music-genre-row">
+                <div class="music-genre-name">${esc(g.name)}</div>
+                <div class="music-genre-tracks">${mine.length ? mine.map((t) => `<span class="music-chip">${esc(t.title || t.id)}${edit ? `<button data-unlink="${esc(t.id)}" data-genre="${esc(g.id)}" aria-label="Stop using ${esc(t.title || t.id)} for ${esc(g.name)}" title="Remove from this genre">×</button>` : ""}</span>`).join("") : '<span class="small muted">Generated beat</span>'}
+                  ${edit && others.length ? `<select class="genre-select music-link" data-genre="${esc(g.id)}" aria-label="Add a track to ${esc(g.name)}"><option value="">+ Add track</option>${others.map((t) => `<option value="${esc(t.id)}">${esc(t.title || t.id)}</option>`).join("")}</select>` : ""}</div>
+              </div>`;
+            }).join("") || '<p class="empty">No genres yet. Add them on <a href="#/genres">Genres</a>.</p>'}</div>
+            <p class="small muted" style="margin:10px 0 0">With two or more tracks in a genre, Claude picks the one that fits each story and the same track doesn't play twice in a row.</p>
+          </div>
+          ${edit ? `<form class="card" id="music-form">
+            <div class="card-head"><h2>Add a track</h2></div>
+            <label class="field genre-field-row"><span class="small muted">Audio file (MP3, M4A, WAV, or an MP4 with sound)</span><input type="file" name="file" accept="audio/*,.mp3,.m4a,.wav,.ogg,.aac,.flac,.mp4" required></label>
+            <p class="small muted" id="music-info" hidden></p>
+            <label class="field genre-field-row"><span class="small muted">Name</span><input type="text" name="title" maxlength="80" required placeholder="e.g. Knockout"></label>
+            <div style="margin-bottom:12px"><span class="small muted">Plays for these genres</span>${ticks("g", [])}</div>
+            <div class="row" style="gap:10px"><label class="field genre-field-row" style="flex:2"><span class="small muted">Mood words (optional, comma between)</span><input type="text" name="moods" placeholder="e.g. punchy, confident"></label>
+              <label class="field genre-field-row" style="flex:1"><span class="small muted">Tempo (BPM)</span><input type="number" name="bpm" min="40" max="220" placeholder="auto"></label></div>
+            <label class="check-inline" style="margin:4px 0 14px"><input type="checkbox" name="rights" required> I have the rights to use this track on Instagram</label>
+            <div class="row" style="gap:8px"><button class="btn" type="submit" id="music-save">Add track</button></div>
+            <div class="q-progress" id="music-progress" hidden><div></div><span class="small muted"></span></div>
+          </form>` : canPost() ? "" : '<div class="card"><div class="callout">Your role is <b>viewer</b>, so you can listen to the tracks but not change them.</div></div>'}
+        </div>
+      </div>`;
+
+    const done = (msg) => { delete state.cache["/api/music"]; toast(msg); };
+    const save = async (t, patch) => api("/api/music/update", { method: "POST", body: { id: t.id, title: t.title || t.id, genres: t.genres || [], moods: t.moods || [], bpm: t.bpm || 0, ...patch } });
+
+    // Play: fetch the locked file, unlock it here, and play it with a jump to the part Reels use.
+    page.querySelectorAll("[data-play]").forEach((b) => {
+      b.onclick = async () => {
+        const t = tracks.find((x) => x.id === b.dataset.play);
+        const box = $(`#player-${CSS.escape(t.id)}`);
+        if (!box.hidden) { box.querySelector("audio")?.pause(); box.hidden = true; b.textContent = "▶"; return; }
+        page.querySelectorAll(".music-player audio").forEach((a) => a.pause());
+        b.disabled = true;
+        b.innerHTML = '<span class="spinner"></span>';
+        try {
+          if (!music.urls[t.id]) {
+            const r = await fetch(`/api/music/file?id=${encodeURIComponent(t.id)}`, { credentials: "same-origin" });
+            if (!r.ok) throw new Error(((await r.json().catch(() => null)) || {}).error || `could not load the track (${r.status})`);
+            const plain = await musicUnlock(await r.arrayBuffer());
+            const ext = t.file.replace(/\.enc$/, "").split(".").pop();
+            let best = null;
+            try { best = musicBest(await musicSamples(plain), 25); } catch { /* the browser can't decode it; still try to play */ }
+            music.urls[t.id] = { url: URL.createObjectURL(new Blob([plain], { type: AUDIO_TYPE[ext] || "audio/mpeg" })), best };
+          }
+          const { url, best } = music.urls[t.id];
+          box.innerHTML = `<audio controls preload="auto" src="${url}"></audio>
+            ${best !== null ? `<div class="row small" style="gap:8px;align-items:center"><button class="btn btn-ghost btn-sm" data-jump="${best}">Play the part Reels use (from ${mmss(best)})</button><span class="muted">for a 25 s Reel</span></div>` : ""}`;
+          box.hidden = false;
+          const a = box.querySelector("audio");
+          box.querySelector("[data-jump]")?.addEventListener("click", () => { a.currentTime = best; a.play(); });
+          a.play().catch(() => {});
+          b.textContent = "■";
+        } catch (err) {
+          toast(err.message, 7000);
+          b.textContent = "▶";
+        }
+        b.disabled = false;
+      };
+    });
+
+    page.querySelectorAll("[data-del]").forEach((b) => {
+      b.onclick = async () => {
+        const t = tracks.find((x) => x.id === b.dataset.del);
+        const gs = (t.genres || []).map(gname);
+        if (!(await confirmBox({ title: `Delete “${t.title || t.id}”?`, body: `<p>Reels stop using this track.${gs.length ? ` ${esc(gs.join(", "))} will use ${gs.length > 1 ? "their" : "its"} other tracks, or the generated beat if ${gs.length > 1 ? "they have" : "it has"} none.` : ""}</p><p class="small muted">It stays in the repo's history if you ever want it back.</p>`, ok: "Delete track", danger: true }))) return;
+        b.disabled = true;
+        try {
+          await api("/api/music/delete", { method: "POST", body: { id: t.id } });
+          done("Track deleted");
+          if (editing === t.id) location.hash = "#/music"; else route();
+        } catch (err) { toast(err.message, 6000); b.disabled = false; }
+      };
+    });
+
+    page.querySelectorAll("[data-unlink]").forEach((b) => {
+      b.onclick = async () => {
+        const t = tracks.find((x) => x.id === b.dataset.unlink);
+        b.disabled = true;
+        try {
+          await save(t, { genres: (t.genres || []).filter((g) => g !== b.dataset.genre) });
+          done(`${t.title || t.id} no longer plays for ${gname(b.dataset.genre)}`);
+          route();
+        } catch (err) { toast(err.message, 6000); b.disabled = false; }
+      };
+    });
+    page.querySelectorAll(".music-link").forEach((s) => {
+      s.onchange = async () => {
+        const t = tracks.find((x) => x.id === s.value);
+        if (!t) return;
+        s.disabled = true;
+        try {
+          await save(t, { genres: [...(t.genres || []), s.dataset.genre] });
+          done(`${t.title || t.id} now plays for ${gname(s.dataset.genre)}`);
+          route();
+        } catch (err) { toast(err.message, 6000); s.disabled = false; s.value = ""; }
+      };
+    });
+
+    const moodsOf = (v) => v.split(",").map((x) => x.trim()).filter(Boolean);
+    page.querySelectorAll("form[data-edit]").forEach((f) => {
+      const t = tracks.find((x) => x.id === f.dataset.edit);
+      f.scrollIntoView({ block: "center", behavior: "smooth" });
+      f.onsubmit = async (e) => {
+        e.preventDefault();
+        const btn = f.querySelector("button[type=submit]");
+        btn.disabled = true;
+        try {
+          await save(t, { title: f.title.value.trim(), genres: [...f.querySelectorAll("input[name=g]:checked")].map((x) => x.value), moods: moodsOf(f.moods.value), bpm: Number(f.bpm.value) || 0 });
+          done("Track saved");
+          location.hash = "#/music";
+        } catch (err) { toast(err.message, 6000); btn.disabled = false; }
+      };
+    });
+
+    const form = $("#music-form");
+    if (!form) return;
+    let picked = null; // { buf, ext, seconds, bpm, best }
+    form.file.onchange = async () => {
+      picked = null;
+      const f = form.file.files[0];
+      const info = $("#music-info");
+      if (!f) { info.hidden = true; return; }
+      if (f.size > 45 * 1024 * 1024) { toast("That file is over 45 MB; use a shorter or smaller track", 7000); form.file.value = ""; return; }
+      const raw = f.name.toLowerCase().split(".").pop();
+      const ext = raw === "mp4" || raw === "m4v" ? "m4a" : raw;
+      if (!AUDIO_TYPE[ext]) { toast("Choose an MP3, M4A, WAV, OGG, AAC, FLAC or MP4 file", 6000); form.file.value = ""; return; }
+      if (!form.title.value.trim()) form.title.value = f.name.replace(/\.[^.]+$/, "").replace(/[_-]+/g, " ").trim().slice(0, 80);
+      info.hidden = false;
+      info.innerHTML = '<span class="spinner"></span> Listening to the track…';
+      const buf = await f.arrayBuffer();
+      try {
+        const s = await musicSamples(buf);
+        const bpm = musicTempo(s), best = musicBest(s, 25);
+        picked = { buf, ext, seconds: Math.round(s.seconds), bpm, best };
+        if (bpm && !form.bpm.value) form.bpm.value = bpm;
+        info.textContent = `${mmss(s.seconds)} long${bpm ? ` · about ${bpm} BPM` : ""} · a 25 s Reel would start at ${mmss(best)}.`;
+      } catch {
+        info.textContent = "This browser can't read that file. Try an MP3 or M4A.";
+        form.file.value = "";
+      }
+    };
+    form.onsubmit = async (e) => {
+      e.preventDefault();
+      if (!picked) return toast("Choose an audio file first");
+      const gs = [...form.querySelectorAll("input[name=g]:checked")].map((x) => x.value);
+      if (!gs.length && !(await confirmBox({ title: "No genre ticked", body: "<p>The track is saved but no Reel uses it until you tick a genre for it. Add it anyway?</p>", ok: "Add anyway" }))) return;
+      const btn = $("#music-save"), bar = $("#music-progress");
+      btn.disabled = true;
+      bar.hidden = false;
+      const step = (p, msg) => { bar.firstElementChild.style.width = `${Math.round(p * 100)}%`; bar.lastElementChild.textContent = msg; };
+      try {
+        step(0.02, "Locking the file…");
+        const locked = await musicLock(picked.buf);
+        const sha = await uploadFile(new File([locked], "track.enc"), (p) => step(0.05 + p * 0.85, `Uploading… ${Math.round(p * 100)}%`));
+        step(0.95, "Saving…");
+        await api("/api/music", { method: "POST", body: { sha, ext: picked.ext, title: form.title.value.trim(), genres: gs, moods: moodsOf(form.moods.value), bpm: Number(form.bpm.value) || 0, seconds: picked.seconds } });
+        step(1, "Done");
+        done("Track added");
+        route();
+      } catch (err) {
+        toast(err.message, 8000);
+        bar.hidden = true;
+        btn.disabled = false;
       }
     };
   };

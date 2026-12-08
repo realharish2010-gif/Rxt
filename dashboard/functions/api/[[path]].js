@@ -5,7 +5,7 @@ import {
   readSession, roleFor, verifyGoogle,
 } from "../../lib/auth.js";
 import {
-  EXPIRY_VAR, GENRE_DIR, GENRE_ID, GitHubError, HELPER_DIR, SKILL_ID, STYLE_DIR, frontMatter, setFront, skillTitle, skillsAt, alerts, branch, closeIssue, commit, dispatch, file, genreFile, genresAt, gh, queueAt, repo, runs, setVariable, slotPlanAt,
+  EXPIRY_VAR, GENRE_DIR, GENRE_ID, MUSIC_DIR, MUSIC_ID, musicAt, GitHubError, HELPER_DIR, SKILL_ID, STYLE_DIR, frontMatter, setFront, skillTitle, skillsAt, alerts, branch, closeIssue, commit, dispatch, file, genreFile, genresAt, gh, queueAt, repo, runs, setVariable, slotPlanAt,
   syncTokenExpiry, tokenExpiry, tree, uploadBlob, variable,
 } from "../../lib/github.js";
 
@@ -568,6 +568,103 @@ const routes = {
     return json({ ok: true });
   },
 
+  // ------------------------------------------------------------ Reel music
+
+  // Harish's own tracks (2026-12-08). Each one plays for the genres ticked on it; a Reel in a genre
+  // with tracks only uses those (music_library.py). Files are encrypted with MUSIC_KEY because the
+  // repo is public: the browser encrypts before upload and decrypts to play, so the server never
+  // spends CPU on audio.
+  "GET /api/music": async ({ env }) => {
+    const [lib, genres] = await Promise.all([musicAt(env), genresAt(env).catch(() => [])]);
+    return json({ tracks: lib.tracks, genres: genres.map(({ id, name }) => ({ id, name })), keySet: !!env.MUSIC_KEY });
+  },
+
+  // The key that unlocks the tracks, for signed-in people only (needed to listen and to upload).
+  "GET /api/music/key": async ({ env }) => {
+    if (!env.MUSIC_KEY) throw new HttpError(404, "MUSIC_KEY is not set on the website yet (Cloudflare Pages settings)");
+    return json({ key: env.MUSIC_KEY });
+  },
+
+  // One track's encrypted file, streamed from GitHub as it is (the browser decrypts it).
+  "GET /api/music/file": async ({ env, url }) => {
+    const id = url.searchParams.get("id") || "";
+    if (!MUSIC_ID.test(id)) throw new HttpError(400, "bad track id");
+    const t = (await musicAt(env)).tracks.find((x) => x.id === id);
+    if (!t) throw new HttpError(404, "that track is gone; reload the page");
+    const r = await fetch(`${env.GITHUB_API || "https://api.github.com"}/repos/${repo(env)}/contents/${MUSIC_DIR}/${encodeURIComponent(t.file)}?ref=${encodeURIComponent(branch(env))}`, {
+      headers: { Authorization: `Bearer ${env.GITHUB_TOKEN}`, Accept: "application/vnd.github.raw", "X-GitHub-Api-Version": "2022-11-28", "User-Agent": "rxt-dashboard" },
+    });
+    if (!r.ok) throw new HttpError(r.status === 404 ? 404 : 502, r.status === 404 ? "that track's file is missing" : `GitHub: ${r.statusText}`);
+    return new Response(r.body, { headers: { "Content-Type": "application/octet-stream", "Cache-Control": "private, max-age=3600" } });
+  },
+
+  // Add a track: the browser has already encrypted it and uploaded it as a blob (POST /api/queue/file).
+  "POST /api/music": async ({ env, request, session }) => {
+    if (!can.post(session)) throw new HttpError(403, "your role can only view");
+    if (!env.MUSIC_KEY) throw new HttpError(400, "set MUSIC_KEY on the website first, so tracks are stored locked");
+    const b = await body(request);
+    const t = checkTrack(b);
+    const ext = String(b.ext || "").toLowerCase();
+    if (!["mp3", "m4a", "wav", "ogg", "aac", "flac"].includes(ext)) throw new HttpError(400, "choose an MP3, M4A, WAV, OGG, AAC or FLAC file");
+    if (!/^[0-9a-f]{40}$/.test(String(b.sha || ""))) throw new HttpError(400, "the file was not uploaded; please try again");
+    const seconds = Math.round(Number(b.seconds) || 0);
+    if (seconds < 5) throw new HttpError(400, "that track is under 5 seconds");
+    let id;
+    await commit(env, async (head) => {
+      const lib = await musicAt(env, head);
+      const base = t.title.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 40) || "track";
+      id = base;
+      for (let i = 2; lib.tracks.some((x) => x.id === id); i++) id = `${base}-${i}`;
+      const entry = { id, file: `${id}.${ext}.enc`, title: t.title, genres: t.genres, moods: t.moods, seconds,
+        ...(t.bpm ? { bpm: t.bpm } : {}), source: `uploaded by ${who(session)} on the dashboard`, added: new Date().toISOString().slice(0, 10) };
+      return { message: `Music: added ${t.title} (by ${who(session)} on the dashboard)`,
+        entries: [{ path: `${MUSIC_DIR}/${entry.file}`, sha: b.sha },
+          { path: `${MUSIC_DIR}/library.json`, content: JSON.stringify({ ...lib, tracks: [...lib.tracks, entry] }, null, 1) + "\n" }] };
+    });
+    await record(env, session, "added a music track", { id, title: t.title, genres: t.genres.join(", ") });
+    return json({ ok: true, id });
+  },
+
+  // Change a track's name, genres, moods or tempo.
+  "POST /api/music/update": async ({ env, request, session }) => {
+    if (!can.post(session)) throw new HttpError(403, "your role can only view");
+    const b = await body(request);
+    const id = String(b.id || "");
+    if (!MUSIC_ID.test(id)) throw new HttpError(400, "bad track id");
+    const t = checkTrack(b);
+    await commit(env, async (head) => {
+      const lib = await musicAt(env, head);
+      const old = lib.tracks.find((x) => x.id === id);
+      if (!old) throw new HttpError(404, "that track was deleted; reload the page");
+      const next = { ...old, title: t.title, genres: t.genres, moods: t.moods };
+      if (t.bpm) next.bpm = t.bpm; else delete next.bpm;
+      return { message: `Music: ${t.title} now plays for ${t.genres.join(", ") || "no genre"} (by ${who(session)} on the dashboard)`,
+        entries: [{ path: `${MUSIC_DIR}/library.json`, content: JSON.stringify({ ...lib, tracks: lib.tracks.map((x) => (x.id === id ? next : x)) }, null, 1) + "\n" }] };
+    });
+    await record(env, session, "changed a music track", { id, title: t.title, genres: t.genres.join(", ") });
+    return json({ ok: true });
+  },
+
+  "POST /api/music/delete": async ({ env, request, session }) => {
+    if (!can.post(session)) throw new HttpError(403, "your role can only view");
+    const id = String((await body(request)).id || "");
+    if (!MUSIC_ID.test(id)) throw new HttpError(400, "bad track id");
+    let title = id;
+    await commit(env, async (head) => {
+      const lib = await musicAt(env, head);
+      const t = lib.tracks.find((x) => x.id === id);
+      if (!t) throw new HttpError(404, "that track is already gone");
+      title = t.title || id;
+      const files = await tree(env, head);
+      const has = files.some((f) => f.path === `${MUSIC_DIR}/${t.file}`);
+      return { message: `Music: deleted ${title} (by ${who(session)} on the dashboard)`,
+        entries: [...(has ? [{ path: `${MUSIC_DIR}/${t.file}`, sha: null }] : []),
+          { path: `${MUSIC_DIR}/library.json`, content: JSON.stringify({ ...lib, tracks: lib.tracks.filter((x) => x.id !== id) }, null, 1) + "\n" }] };
+    });
+    await record(env, session, "deleted a music track", { id, title });
+    return json({ ok: true });
+  },
+
   // ------------------------------------------------------------ Reel styles and helper skills
 
   // How Reels look (Harish, 2026-12-07). A style is a Claude skill in reel_styles/<id>/ (visuals
@@ -777,6 +874,18 @@ function slimLatest(l) {
 
 function withUsed(q) {
   return q.items.map((x) => ({ ...x, used: q.used[x.id] || x.used || null }));
+}
+
+// A music track's fields from the Music page, checked.
+function checkTrack(b) {
+  const title = String(b.title || "").replace(/\s+/g, " ").trim();
+  if (title.length < 2 || title.length > 80) throw new HttpError(400, "give the track a name of 2 to 80 characters");
+  const list = (v, n) => (Array.isArray(v) ? v : []).map((x) => String(x).trim()).filter(Boolean).slice(0, n);
+  const genres = [...new Set(list(b.genres, 30).filter((g) => GENRE_ID.test(g)))];
+  const moods = [...new Set(list(b.moods, 8).map((m) => m.toLowerCase().replace(/[^a-z0-9 -]/g, "").slice(0, 24)).filter(Boolean))];
+  const bpm = Math.round(Number(b.bpm) || 0);
+  if (bpm && (bpm < 40 || bpm > 220)) throw new HttpError(400, "the tempo should be between 40 and 220 BPM (or leave it empty)");
+  return { title, genres, moods, bpm };
 }
 
 // The fields people can set on a queue entry, checked. day must be today or later (local time).
