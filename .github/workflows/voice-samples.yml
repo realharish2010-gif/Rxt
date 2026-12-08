@@ -1,0 +1,48 @@
+name: Voice samples (temporary)
+# Makes narrator voice samples for Harish to pick from, then commits them to this branch.
+on:
+  push:
+    branches: [claude/project-thread-fj3cn0]
+    paths: [voice_samples/lines.json, voice_samples/make.py, .github/workflows/voice-samples.yml]
+permissions:
+  contents: write
+jobs:
+  make:
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [gemini, chatterbox, edge, kokoro]
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - name: Install
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq espeak-ng ffmpeg >/dev/null
+          case "${{ matrix.engine }}" in
+            gemini) pip install -q -U google-genai ;;
+            chatterbox) pip install -q chatterbox-tts ;;
+            edge) pip install -q edge-tts ;;
+            kokoro) pip install -q kokoro soundfile ;;
+          esac
+      - name: Make
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python voice_samples/make.py ${{ matrix.engine }} out
+      - uses: actions/upload-artifact@v4
+        with: {name: "voice-${{ matrix.engine }}", path: out, if-no-files-found: ignore}
+  commit:
+    needs: make
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {path: got, pattern: "voice-*", merge-multiple: true}
+      - name: Commit samples
+        run: |
+          mkdir -p voice_samples/out && cp got/* voice_samples/out/ 2>/dev/null || true
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add voice_samples/out && git commit -m "Voice samples" && git push || echo nothing
