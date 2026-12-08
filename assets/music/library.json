@@ -1,1 +1,27 @@
-{"tracks": []}
+{
+ "tracks": [
+  {
+   "id": "knockout",
+   "file": "knockout.m4a.enc",
+   "seconds": 137,
+   "title": "Knockout",
+   "genres": [
+    "hot-take",
+    "roast-my-spending",
+    "scam-exposed",
+    "big-number"
+   ],
+   "moods": [
+    "punchy",
+    "confident",
+    "bold",
+    "hard-hitting",
+    "dark"
+   ],
+   "energy": "high",
+   "bpm": 94,
+   "notes": "bass-heavy, minor key; strong from 0:10, breakdown 0:50-1:30, back to full 1:35-2:10",
+   "source": "Harish's upload"
+  }
+ ]
+}
