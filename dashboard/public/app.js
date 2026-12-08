@@ -2259,11 +2259,14 @@
         ${!m.measured && !m.live && !p.draft ? '<p class="muted small" style="margin-top:12px">Numbers appear here 3 days after posting, when the bot measures each post.</p>' : ""}
         ${reasons}
         ${p.caption ? `<h3 style="margin-top:14px">Caption</h3><div class="caption">${esc(p.caption)}</div>` : ""}
+        ${isReel ? `<div class="row" style="margin-top:16px"><button class="btn btn-ghost btn-sm" id="reel-download">Download Reel</button><span class="muted small">MP4, to post it on Instagram yourself${p.draft ? " (then press Mark as posted on the Overview)" : ""}</span></div>` : ""}
         ${isReel && canPost() && p.folder && /^\d{4}-\d{2}-\d{2}_\d{6}$/.test(p.folder) && !p.reel_style ? `<div class="row" style="margin-top:16px"><button class="btn btn-ghost btn-sm" id="restyle">Remake in another style</button><span class="muted small">Same story and words, new look${p.reel_visual_style ? ` (this one: ${esc(styleName(p.reel_visual_style))})` : ""}</span></div>` : ""}
         ${onPublish ? `<div class="row" style="margin-top:16px"><button class="btn" id="approve">Approve and publish</button><span class="muted small">Check every slide${isReel ? " and the Reel" : ""} and the caption first.</span></div>` : ""}
       </div></div>`, (el) => {
       const ap = el.querySelector("#approve");
       if (ap) ap.onclick = () => { closeModal(); onPublish(); };
+      const dl = el.querySelector("#reel-download");
+      if (dl) dl.onclick = () => downloadReel(p, dl);
       const rs = el.querySelector("#restyle");
       if (rs) rs.onclick = () => restyleReel(p);
       let at = 0;
@@ -2333,14 +2336,11 @@
     });
   }
 
-  async function playReel(p, el) {
-    const status = el.querySelector("#reel-status");
-    const btn = el.querySelector("#play");
-    btn.disabled = true;
-    btn.classList.add("loading");
-    btn.innerHTML = '<span class="spinner"></span>';
-    status.textContent = "Downloading the video…";
-    try {
+  // The Reel's MP4 as a blob URL, fetched once per post (play and download share it).
+  const reelUrls = {};
+  function reelUrl(p) {
+    const key = `${p.run_id || ""}|${p.folder || ""}`;
+    if (!reelUrls[key]) reelUrls[key] = (async () => {
       const q = new URLSearchParams();
       if (p.run_id) q.set("run_id", p.run_id);
       if (p.folder) q.set("folder", p.folder);
@@ -2351,7 +2351,37 @@
       const mine = p.folder ? `${p.folder}/reel.mp4` : "";
       const mp4 = await unzipFirst(await r.arrayBuffer(), (name) => name === mine || (/\.mp4$/i.test(name) && !name.includes("/")),
         "this post's video is not in the download");
-      const url = URL.createObjectURL(new Blob([mp4], { type: "video/mp4" }));
+      return URL.createObjectURL(new Blob([mp4], { type: "video/mp4" }));
+    })().catch((e) => { delete reelUrls[key]; throw e; });
+    return reelUrls[key];
+  }
+
+  // Harish (2026-12-08): save the Reel to post it on Instagram by hand (then "Mark as posted").
+  async function downloadReel(p, btn) {
+    const label = btn.textContent;
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spinner"></span> Downloading…';
+    try {
+      const a = document.createElement("a");
+      a.href = await reelUrl(p);
+      a.download = `rxt-reel-${(p.folder || p.run_id || "video").replace(/[^\w-]/g, "")}.mp4`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    } catch (e) { toast(e.message, 6000); }
+    btn.disabled = false;
+    btn.textContent = label;
+  }
+
+  async function playReel(p, el) {
+    const status = el.querySelector("#reel-status");
+    const btn = el.querySelector("#play");
+    btn.disabled = true;
+    btn.classList.add("loading");
+    btn.innerHTML = '<span class="spinner"></span>';
+    status.textContent = "Downloading the video…";
+    try {
+      const url = await reelUrl(p);
       el.querySelector("#frame").innerHTML = `<video src="${url}" controls autoplay playsinline></video>`;
       status.textContent = "";
       btn.hidden = true;
