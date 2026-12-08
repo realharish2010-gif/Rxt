@@ -8,7 +8,7 @@
   "topic_area": "insurance basics",
   "angle": "educational",
   "format": "reel",
-  "hook": "₹4,500 vanishes every month. Who took it?",
+  "hook": "\u20b94,500 vanishes every month. Who took it?",
   "local_day": "2026-12-08",
   "reel_genre": "money-mystery",
   "reel_visual_style": "coin-noir",
@@ -28,7 +28,7 @@
     "style": "Coin Noir (chosen on New post)",
     "idea": "Claude invents a new Reel in the genre 'Money mystery' (chosen on New post)"
   },
-  "caption": "What's quietly stealing from YOUR wallet? 🕵️💸\nThe case: ₹150 a day × 30 days = ₹4,500 a month, or ₹54,000 a year. Small taps add up fast (made-up example, not advice).\nTry tallying your small taps for one week.\n#moneymystery #personalfinance #moneytips #financialhealth #RXT\n\nEducational content only. This is not personalised financial advice.",
+  "caption": "What's quietly stealing from YOUR wallet? \ud83d\udd75\ufe0f\ud83d\udcb8\nThe case: \u20b9150 a day \u00d7 30 days = \u20b94,500 a month, or \u20b954,000 a year. Small taps add up fast (made-up example, not advice).\nTry tallying your small taps for one week.\n#moneymystery #personalfinance #moneytips #financialhealth #RXT\n\nEducational content only. This is not personalised financial advice.",
   "cover_ms": 2400,
   "render": {
     "duration": 23.0,
@@ -47,5 +47,5 @@
     "model": "sonnet"
   },
   "run_id": "47970400484",
-  "posted": false
+  "posted": true
 }

@@ -857,5 +857,29 @@
     "forced": true,
     "run_id": "47959788828",
     "at": "2026-12-08T02:17:00+00:00"
+  },
+  {
+    "day": "2026-12-08",
+    "folder": "2026-12-08_022552",
+    "topic": "Money mystery: the small daily taps are the thief",
+    "template": "reel",
+    "hook": "\u20b94,500 vanishes every month. Who took it?",
+    "content_type": "worked example with numbers",
+    "hook_style": "direct question",
+    "topic_area": "insurance basics",
+    "angle": "educational",
+    "slot": "midday",
+    "post_time": "12:30",
+    "local_day": "2026-12-08",
+    "format": "reel",
+    "reel_genre": "money-mystery",
+    "reel_visual_style": "coin-noir",
+    "reel_engine": "blender",
+    "reel_director": "claude",
+    "reel_format": "Money mystery: a noir detective case with three suspects, a clue and a fair twist",
+    "media_id": "18045261791841866",
+    "forced": true,
+    "run_id": "47970400484",
+    "at": "2026-12-08T04:05:51+00:00"
   }
 ]
