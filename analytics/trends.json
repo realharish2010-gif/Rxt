@@ -1,27 +1,108 @@
 {
-  "updated": "2026-12-08T07:24:21+00:00",
-  "candidates": 188,
+  "updated": "2026-12-08T07:40:34+00:00",
+  "candidates": 189,
   "picks": [
     {
-      "id": "icici-bank-to-stop-sms-alerts-for-these-small-value-transact",
-      "kind": "news",
-      "headline": "ICICI Bank to stop SMS alerts for these small-value transactions from January 7 - CNBC TV18",
-      "source": "CNBC TV18",
-      "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNTm5XLUdsTjJiSXdNemtEVXAydHZ0eTNOb0lYSlo1aGFUQUxXS0xxX1ZBUXVpNHBhUlpDaWg0MDk1T3NkU1BWckZoYU5fbHBic1Qxd2VSdGVuRGJ1S3RDbDRRTmJKdUdHMmZmamlMeDBjelJ0cVdfbWIwTzdtdmROaVVLMlhVR3NGQUhYbW8yWVd0MUppOG9VTjFCbmNjQ2VlNjhEMm1neXdhN3E4clZLUzFPcmFScEVER2dIWDlYaUpMYkHSAcgBQVVfeXFMTk53XzREd3JMNmRpR0QxbnBvRS03VzJ6NW1PZDExWEFrY05UVEQxRzZxMTRnXzk0N253NXBsbXo5THVkVUNtcF8wR09URXluRE13WFczdnExM2RXTmdla0ppNHo1eHpYUGNDS3RwN2pRczU5aU1nSGtFS3JoN2ZodzlOQjQ4Q2VkUEpzR3dUWENnRU9IRERRQ192WHB6aTV5Wno4bUZwM2ZoT1pTSzVPREYtTlZQZ3JsbTZVQ1RPbDlqMUJfQnZJTGY?oc=5",
-      "published": "2026-12-08T02:31:11+00:00",
-      "topic_area": "money habits and mindset",
-      "angle": "When banks change how they send transaction alerts, it is a great time to audit your own account monitoring habits.",
+      "id": "premature-redemption-under-sovereign-gold-bond-sgb-scheme-re",
+      "kind": "official",
+      "headline": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption of SGB 2021-22 Series III due on December 08, 2026",
+      "source": "RBI",
+      "link": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64144",
+      "published": "2026-12-07T17:40:00+00:00",
+      "topic_area": "saving",
+      "angle": "Understanding lock-in periods and official exit windows helps you match your savings instruments to your actual financial timelines.",
       "facts": [
-        "ICICI Bank to stop SMS alerts for these small-value transactions from January 7"
+        "premature redemption of Gold Bond may be permitted after fifth year from the date of issue of such Gold Bond on the date on which interest is payable"
       ],
-      "avoid": "Do not imply this is a sign of bank instability or suggest moving accounts.",
-      "relevance": 4,
+      "avoid": "Do not predict gold prices or give specific advice on whether to redeem or hold bonds.",
+      "relevance": 3,
       "evergreen_ok": true,
-      "format": "news content"
+      "format": "lesson"
+    },
+    {
+      "id": "pnb-union-bank-of-india-hike-lending-rates-by-50-bps-after-r",
+      "kind": "news",
+      "headline": "PNB, Union Bank of India hike lending rates by 50 bps after RBI repo rate increase - CNBC TV18",
+      "source": "CNBC TV18",
+      "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQUjBiT2dwSDdxR2NRNHZNU3RRdW5iSFdFVGdMa0plelkybEVGQzJJLUFaeUZOMnoyY1lUTW5MbGlXQ05vanFJM2Y1RUNDUmtKOW1HQW9kQUZ1OUxjVFNYb24xVm15MjNwUFVfWUI1eEk0Z1NxMVlLREc3bjBkaElSTlZ4U1NfWFpaMVkxbkZXTmpWczREanV1R0NDYTdySV9uanpna2FXazNXUGQ2MGQ0QlI3Q05DdlBHNXZCa29jeWR2c25yQkh2OFV30gHPAUFVX3lxTE1tVS1Qak5fbGRpUWgyYXU0NjdPRVhYOTJXMlJvcGVRV2wxb2RDblNoQTI5SVlTaHNvVm9kbDJXcmJNa05zVTBvWllKZWpkVkRhekpIRGxHbGZHUFRDdmJweG1aZEJCTS1qZ2lXTDlkR0RCTGhMbzN0Sm9rd2ktZWd5dHhsSmJ1UXV1Z1pUSWxyeFQyeHV3Q1hvRFVYbC0wUmFSV08xYzRoSEdPN1VISXVWODVaNkZFOWhJQnN5LTFocVFUM0RSdU5nS1NSZDk2WQ?oc=5",
+      "published": "2026-12-06T11:23:48+00:00",
+      "topic_area": "debt",
+      "angle": "When banks increase lending rates, here is how floating-rate loan EMIs and tenures adjust and what steps you can take to manage your budget.",
+      "facts": [
+        "PNB, Union Bank of India hike lending rates by 50 bps after RBI repo rate increase"
+      ],
+      "avoid": "Do not recommend switching to a specific lender or predict future interest rate decisions.",
+      "relevance": 5,
+      "evergreen_ok": true,
+      "format": "lesson"
+    },
+    {
+      "id": "destination-wedding-costs-in-india-a-look-at-budgets-and-exp",
+      "kind": "news",
+      "headline": "Destination wedding costs in India: A look at budgets and expenses - CNBC TV18",
+      "source": "CNBC TV18",
+      "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNV1c0OUk4Y0ZDb2w0bGpIYXhnSDhabHRtQWIzbkMwODVYbEdPQW9Ybmozby14LWI4bTZGZGsycHk4M29YdHRxWWRpdnAwNG1XVlNCVkJDVzI1b21QazV1Rm1sOE9rbTVOeXc0M0JaVThXeUZQTHplYTNEbXR1YUljNFRZWXJMaXpWRE1DSVdSUFBfS3J3aUg3ZUVKaXF1UF9JM0t2VFJ1aGI4TE5YRnl0bHBFa3QtY2PSAbwBQVVfeXFMTVEyMGExTHFvS1Bya3A0UHZzS3QzbHlINkhPSm1nRU42UnBVaGVfWEtLUVVMeExNQmdHbmNpN0puSkk3c1liM2tLaXBiMGlCOWxzNzdaUlBTQ2ZibzRLZHJpT0NuR2puUEJPZVN0bkxoeWRLT21SVktkYW1CY2FzVjFYTE9aUjlfODZ4U1dBRzJBTkFJaDVrT1FubFk1b1REajB4bzZhMUx6MmxQU25qVUhYemxkVXZuanJwS2s?oc=5",
+      "published": "2026-12-06T06:07:57+00:00",
+      "topic_area": "financial goals and planning",
+      "angle": "How to plan and budget for major family events calmly without dipping into emergency funds or taking on consumer debt.",
+      "facts": [
+        "Destination wedding costs in India: A look at budgets and expenses"
+      ],
+      "avoid": "Do not judge individual lifestyle spending or recommend specific wedding vendors.",
+      "relevance": 3,
+      "evergreen_ok": true,
+      "format": "lesson"
     }
   ],
-  "general_candidates": 122,
-  "general_picks": [],
+  "general_candidates": 120,
+  "general_picks": [
+    {
+      "id": "gt-",
+      "kind": "general",
+      "format": "general trends",
+      "headline": "Big Bash League",
+      "story": "बिग बैश लीग",
+      "source": "Google Trends",
+      "link": "https://trends.google.com/trending/rss?geo=IN",
+      "published": "2026-12-07T23:20:00-08:00",
+      "traffic": "200+",
+      "topic_area": "financial goals and planning",
+      "why_popular": "The cricket tournament is set to kick off with intense anticipation across India.",
+      "bridge": "Just like a long cricket innings, building financial health requires patience, staying at the crease, and avoiding risky shots to ensure you reach your goal.",
+      "hook": "Financial health is a long innings, not T20.",
+      "meme_format": "If ... were a money habit",
+      "facts": [
+        "The tournament opener is hosted at the Chepauk stadium in Chennai.",
+        "The league represents a growing partnership between Cricket Australia and India."
+      ],
+      "avoid": "Do not imply that saving money is like betting or gambling on match outcomes.",
+      "relevance": 5,
+      "fun": 4
+    },
+    {
+      "id": "gt-sanjay-dutt-and-arshad-warsi-reunite-as-munna-bhai-and-ci",
+      "kind": "general",
+      "format": "general trends",
+      "headline": "Munna Bhai reunion",
+      "story": "Sanjay Dutt and Arshad Warsi Reunite as Munna Bhai and Circuit - Dadasaheb Phalke International Film Festival | DPIFF",
+      "source": "Dadasaheb Phalke International Film Festival | DPIFF",
+      "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBkY2IxamRRU0NyMng1LWU0bmxIcnduQVFOdjU0NUE0MkJZNUhhOFNnRHhqRld1M1J2SDFqS2U2Z2hXSEk2UG8wREtsQUhjVGJGcmY1OWI0RGJ5ZERISFZKTDhpR3NPQ0t5UkpDVDA0RWt4LVNwR2tFdTVSZjhZMmc?oc=5",
+      "published": "2026-12-07T17:16:26+00:00",
+      "traffic": "",
+      "topic_area": "money habits and mindset",
+      "why_popular": "Fans are excited to see the iconic duo of Munna Bhai and Circuit reunite on screen.",
+      "bridge": "Having a trusted partner or mentor for your finances is like the bond between the duo; it makes navigating tricky situations much easier.",
+      "hook": "Your financial journey needs a 'Circuit' by your side.",
+      "meme_format": "Main character energy",
+      "facts": [
+        "Sanjay Dutt and Arshad Warsi reunited at the Dadasaheb Phalke International Film Festival.",
+        "The reunion took place at the restored premiere of their original film."
+      ],
+      "avoid": "Do not mention specific films, quotes, or plot points related to crime or anti-social behavior.",
+      "relevance": 4,
+      "fun": 5
+    }
+  ],
   "patterns": {
     "hints": {
       "content_type": [],
@@ -219,9 +300,7 @@
     "updated": "2026-12-08T04:15:12+00:00",
     "looked_at": 150
   },
-  "errors": [
-    "Gemini general trend screen failed: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
-  ],
+  "errors": [],
   "used": [
     "2-years-to-sell-a-home-inventory-pile-up-raises-warning-sign",
     "advisory-regarding-unregulated-pre-listing-premium-often-cal",
@@ -235,6 +314,7 @@
     "gt-who-is-sujal-jaiswar-meet-the-creator-behind-instagram-s",
     "gt-youtube-s-official-gta-6-release-day-numbers-are-staggeri",
     "how-much-salary-hike-do-you-need-to-beat-inflation-in-india",
+    "icici-bank-to-stop-sms-alerts-for-these-small-value-transact",
     "order-in-respect-of-mr-anil-gurjar-in-the-matter-of-unregist",
     "rbi-issues-amendment-directions-on-suspected-money-mule-acco"
   ],

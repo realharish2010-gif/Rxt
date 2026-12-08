@@ -1089,5 +1089,38 @@
     },
     "measured_at": "2026-12-08T00:58:04+00:00",
     "age_days": 3.4
+  },
+  "18120435718823044": {
+    "media_id": "18120435718823044",
+    "posted_at": "2026-12-05T07:30:39+00:00",
+    "permalink": "https://www.instagram.com/reel/DgjvxOLCocO/",
+    "caption": "Save ₹100 more every week for 52 weeks. Guess the year-end total before it shows 👀 Comment IN or LATER 👇\n\nWeek 1: ₹100. Week 52: ₹5,200. Plain saving, no returns added.\nFollow RXT for better financial health.\n\n#52WeekChallenge #SavingsChallenge #MoneyMindset #FinancialHealth\n\nEducational content only. This is not personalised financial advice.",
+    "topic": "52-week savings challenge: save ₹100 more each week, guess the year-end total",
+    "template": "reel",
+    "hook": "52 WEEKS +₹100 more every week",
+    "folder": "2026-12-05_064030",
+    "content_type": "worked example with numbers",
+    "hook_style": "number or list",
+    "topic_area": "debt",
+    "angle": "educational",
+    "slot": "midday",
+    "post_time": "13:00",
+    "local_day": "2026-12-05",
+    "format": "reel",
+    "reel_idea": 53,
+    "reel_engine": "3d",
+    "reel_director": "claude",
+    "reel_format": "Guess the number + 52-week challenge (live ₹ counter on a growing coin tower, open loop paid off at 63%, a napping 'next week' friend, loop ending)",
+    "metrics": {
+      "reach": 133,
+      "saved": 0,
+      "shares": 0,
+      "likes": 5,
+      "comments": 0,
+      "views": 163,
+      "ig_reels_avg_watch_time": 7402
+    },
+    "measured_at": "2026-12-08T07:34:48+00:00",
+    "age_days": 3.0
   }
 }

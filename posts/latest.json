@@ -1,42 +1,34 @@
 {
   "day": "2026-12-08",
-  "folder": "2026-12-08_072800",
-  "topic": "Calculating the true cost of digital personal loans",
-  "template": "spray",
+  "folder": "2026-12-08_074203",
+  "topic": "The hidden cost of small, recurring digital subscriptions",
+  "template": "arches",
   "content_type": "worked example with numbers",
-  "hook_style": "direct question",
-  "topic_area": "debt",
-  "angle": "trend-tied",
-  "trend": {
-    "id": "digital-nbfcs-account-for-69-percent-of-personal-loan-volume",
-    "headline": "Digital NBFCs Account for 69 Percent of Personal Loan Volumes in India in H1 FY27, Says FACE Report - CNBC TV18",
-    "source": "CNBC TV18",
-    "link": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxOa1pFMklfbWtubnZ2MmpvSElrNnFHbkRIUlNDbWVLWDVmczBtdng4S1Y3WjZ6QmhQYUw0Njhid1RQbC1KYnlQLW05azYwa1BjSjJaV2tjREVWblMxT0Z5bUdsVi1OWDhsa2R6c1lsM1c0amg2M2NCeFI1TXo1N2RpSjNhU1VybXVod290WHYyMDFadjRIRmVOYnhjM2NXU1JxeTd1eDdkYmFyRkRpdmI1WE9jd2s1Z0pjSVp1REZEYnd2V2I3UjhiOG52OTBtVnpUWUR3cElKbHVPUy16dEFMcExNLXBYYWvSAecBQVVfeXFMTmtaRTJJX21rbm52djJqb0hJazZxR25ESFJTQ21lS1g1ZnMwbXZ4OEtWN1o2ekJoUGFMNDY4YndUUGwtSmJ5UC1tOWs2MGtQY0oyWldrY0RFVm5TMU9GeW1HbFYtTlg4bGtkenNZbDNXNGpoNjNjQnhSNU16NTdkaUozYVNVcm11aHdvdFh2MjAxWnY0SEZlTmJ4YzNjV1NScXk3dXg3ZGJhckZEaXZiNVhPY3drNWdKY0ladURGRGJ3dldiN1I4YjhudjkwbVZ6VFlEd3BJSmx1T1MtenRBTHBMTS1wWGFr?oc=5",
-    "published": "2026-12-08T03:18:42+00:00",
-    "format": "lesson"
-  },
-  "hook": "Are you borrowing more than you think?",
+  "hook_style": "surprising but true fact",
+  "topic_area": "budgeting",
+  "angle": "educational",
+  "hook": "Your \u20b9500 subscription is actually costing you \u20b96,000",
   "format": "carousel",
   "local_day": "2026-12-08",
   "slot": "extra",
-  "post_time": "12:51",
+  "post_time": "13:04",
   "plan_reasons": {
     "angle": "best overall (2.26x typical over 8 posts) (educational, general trends already used enough today)",
-    "content_type": "best so far (22.49x typical over 7 posts)",
-    "hook_style": "best so far (17.06x typical over 3 posts)",
-    "topic_area": "from the trend: Digital NBFCs Account for 69 Percent of Personal Loan Volumes in India in H1 FY2",
+    "content_type": "best so far (20.69x typical over 8 posts)",
+    "hook_style": "testing (least tried)",
+    "topic_area": "from the trend: ICICI Bank to stop SMS alerts for these small-value transactions from January 7 ",
     "template": "testing (rotation)"
   },
-  "caption": "Understanding the total cost of a loan is the first step to staying in control of your finances. Digital lending has made borrowing fast, but the math behind those loans remains the same. Always look beyond the monthly EMI to calculate the actual interest and fees you are paying. Context: CNBC TV18. How do you evaluate the cost of a loan before you decide to borrow? Save this for later and share it with someone who needs it. #FinancialHealth #PersonalFinance #Budgeting #DebtManagement #SmartSpending #FinancialLiteracy #RXT\n\nEducational content only. This is not personalised financial advice.",
+  "caption": "Your small monthly subscriptions often add up to a much larger yearly cost than you realize. Taking a few minutes to audit your recurring digital payments can free up money for more important goals. Are you currently paying for a subscription you haven't used in over 30 days? Save this for later and share it with someone who needs it. #financialhealth #budgeting #moneytips #personalfinance #savingmoney #financialliteracy #rxtfinancial\n\nEducational content only. This is not personalised financial advice.",
   "urls": [
-    "https://raw.githubusercontent.com/realharish2010-gif/Rxt/main/posts/2026-12-08_072800/slide_1.jpg",
-    "https://raw.githubusercontent.com/realharish2010-gif/Rxt/main/posts/2026-12-08_072800/slide_2.jpg",
-    "https://raw.githubusercontent.com/realharish2010-gif/Rxt/main/posts/2026-12-08_072800/slide_3.jpg",
-    "https://raw.githubusercontent.com/realharish2010-gif/Rxt/main/posts/2026-12-08_072800/slide_4.jpg",
-    "https://raw.githubusercontent.com/realharish2010-gif/Rxt/main/posts/2026-12-08_072800/slide_5.jpg",
-    "https://raw.githubusercontent.com/realharish2010-gif/Rxt/main/posts/2026-12-08_072800/slide_6.jpg",
-    "https://raw.githubusercontent.com/realharish2010-gif/Rxt/main/posts/2026-12-08_072800/slide_7.jpg"
+    "https://raw.githubusercontent.com/realharish2010-gif/Rxt/main/posts/2026-12-08_074203/slide_1.jpg",
+    "https://raw.githubusercontent.com/realharish2010-gif/Rxt/main/posts/2026-12-08_074203/slide_2.jpg",
+    "https://raw.githubusercontent.com/realharish2010-gif/Rxt/main/posts/2026-12-08_074203/slide_3.jpg",
+    "https://raw.githubusercontent.com/realharish2010-gif/Rxt/main/posts/2026-12-08_074203/slide_4.jpg",
+    "https://raw.githubusercontent.com/realharish2010-gif/Rxt/main/posts/2026-12-08_074203/slide_5.jpg",
+    "https://raw.githubusercontent.com/realharish2010-gif/Rxt/main/posts/2026-12-08_074203/slide_6.jpg",
+    "https://raw.githubusercontent.com/realharish2010-gif/Rxt/main/posts/2026-12-08_074203/slide_7.jpg"
   ],
-  "run_id": "48009829332",
-  "posted": true
+  "run_id": "48011681912",
+  "posted": false
 }

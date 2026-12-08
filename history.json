@@ -821,5 +821,19 @@
     "local_day": "2026-12-08",
     "slot": "extra",
     "post_time": "12:51"
+  },
+  {
+    "day": "2026-12-08",
+    "topic": "The hidden cost of small, recurring digital subscriptions",
+    "template": "arches",
+    "content_type": "worked example with numbers",
+    "hook_style": "surprising but true fact",
+    "topic_area": "budgeting",
+    "angle": "educational",
+    "hook": "Your \u20b9500 subscription is actually costing you \u20b96,000",
+    "format": "carousel",
+    "local_day": "2026-12-08",
+    "slot": "extra",
+    "post_time": "13:04"
   }
 ]
