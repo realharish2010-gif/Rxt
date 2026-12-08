@@ -1908,9 +1908,10 @@
     openModal(`<div class="detail">
       <div class="viewer">
         <div class="frame-wrap"><div class="frame ${isReel ? "reel" : ""}" id="frame">${imgs[0] ? `<img src="${esc(imgs[0])}" alt="Slide 1">` : '<span class="muted">No preview</span>'}</div>
+          ${isReel ? `<button class="reel-play-btn" id="play" aria-label="Play the Reel (loads the video from GitHub, kept 30 days)" title="Play the Reel">▶</button>` : ""}
           ${!isReel && imgs.length > 1 ? `<button class="nav-arrow prev" data-step="-1" aria-label="Previous slide">‹</button><button class="nav-arrow next" data-step="1" aria-label="Next slide">›</button><span class="slide-count" id="slide-count">1 / ${imgs.length}</span>` : ""}</div>
         ${!isReel && imgs.length > 1 ? `<div class="strip">${imgs.map((u, i) => `<button data-i="${i}" class="${i ? "" : "on"}" aria-label="Slide ${i + 1}"><img src="${esc(u)}" alt=""></button>`).join("")}</div>` : ""}
-        ${isReel ? `<div class="row reel-play"><button class="btn btn-sm" id="play">▶ Play the Reel</button><span class="muted small" id="reel-status">Loads the video from GitHub (kept 30 days)</span></div>` : ""}
+        ${isReel ? `<div class="reel-status muted small" id="reel-status"></div>` : ""}
       </div>
       <div>
         <h2 id="modal-title">${esc(p.topic)}</h2>
@@ -1964,7 +1965,11 @@
         document.addEventListener("keydown", keys);
       }
       const play = el.querySelector("#play");
-      if (play) play.onclick = () => playReel(p, el);
+      if (play) {
+        play.onclick = () => playReel(p, el);
+        // tapping the preview itself plays it too (until the video is there)
+        el.querySelector("#frame").onclick = () => { if (!play.hidden && !play.disabled) playReel(p, el); };
+      }
     });
   }
 
@@ -2010,7 +2015,9 @@
     const status = el.querySelector("#reel-status");
     const btn = el.querySelector("#play");
     btn.disabled = true;
-    status.innerHTML = '<span class="spinner"></span> Downloading…';
+    btn.classList.add("loading");
+    btn.innerHTML = '<span class="spinner"></span>';
+    status.textContent = "Downloading the video…";
     try {
       const q = new URLSearchParams();
       if (p.run_id) q.set("run_id", p.run_id);
@@ -2029,6 +2036,8 @@
     } catch (e) {
       status.innerHTML = `<span class="error">${esc(e.message)}</span>`;
       btn.disabled = false;
+      btn.classList.remove("loading");
+      btn.textContent = "▶";
     }
   }
 
