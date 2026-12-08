@@ -356,3 +356,16 @@ export async function skillsAt(env, sha) {
   return { styles, helpers, default: def, rotate: !!(settings && settings.rotate), rotation: listed.length >= 2 ? listed : ids,
     settings: settings || {}, paths: paths.map((t) => t.path) };
 }
+
+// ---------------------------------------------------------------- Reel music (Music page)
+
+// Harish's own tracks for Reels (2026-12-08; music_library.py in the bot). assets/music/library.json
+// lists them, each with the genres it plays for; the files are AES-encrypted with MUSIC_KEY
+// (openssl enc format) because the repo is public. The browser encrypts uploads and decrypts to play.
+export const MUSIC_DIR = "assets/music";
+export const MUSIC_ID = /^[a-z0-9][a-z0-9-]{0,47}$/;
+export async function musicAt(env, sha) {
+  const data = await fileAt(env, `${MUSIC_DIR}/library.json`, sha || branch(env), { tracks: [] });
+  const tracks = data && Array.isArray(data.tracks) ? data.tracks.filter((t) => t && MUSIC_ID.test(String(t.id || "")) && t.file) : [];
+  return { ...(data && typeof data === "object" ? data : {}), tracks };
+}

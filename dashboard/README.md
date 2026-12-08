@@ -115,6 +115,10 @@ Add two more variables to the Pages project, as secrets: `IG_TOKEN` and `IG_USER
 
 This puts a second copy of the Instagram token in Cloudflare. It is never sent to the browser, but skip this step if you prefer to keep that token only in GitHub.
 
+### Reel music (optional)
+
+The **Music** page plays, uploads, edits and deletes the Reel tracks in `assets/music/`. They are stored encrypted, so add one more secret to the Pages project: `MUSIC_KEY`, the same value as the repository's `MUSIC_KEY` Actions secret. Then redeploy. Tracks are unlocked and locked in the browser, so the key is only given to signed-in users, and only editors and admins can change tracks.
+
 ### 7. Optional: GitHub sign-in
 
 For teammates who would rather use GitHub:
