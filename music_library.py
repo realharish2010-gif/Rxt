@@ -152,8 +152,7 @@ def decode(track, seconds, sr):
             out = np.concatenate([out, x[xf:]])
         x = out
     x = x[:n]
-    body = x[: min(n, 20 * sr)]
-    rms = float(np.sqrt((body ** 2).mean())) + 1e-9
+    rms = float(np.sqrt((x ** 2).mean())) + 1e-9  # over the part this Reel actually plays
     x = x * (BED_RMS / rms)
     t = np.arange(n) / sr
     x *= np.minimum(1, t / (.04 if start == 0 else .25)) * np.minimum(1, (seconds - t) / 1.2)

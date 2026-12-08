@@ -1,1 +1,27 @@
-{"tracks": []}
+{
+ "tracks": [
+  {
+   "id": "resonance-home",
+   "file": "resonance-home.mp3.enc",
+   "seconds": 213,
+   "title": "Resonance (HOME)",
+   "genres": [
+    "time-traveller",
+    "relatable-skit",
+    "desi-family-drama"
+   ],
+   "moods": [
+    "nostalgic",
+    "dreamy",
+    "warm",
+    "steady",
+    "retro"
+   ],
+   "energy": "mid",
+   "bpm": 86,
+   "start": 0,
+   "notes": "warm, steady bed with no big builds or drops; quieter first 30 s; Harish's upload 2026-12-08",
+   "source": "Harish's upload"
+  }
+ ]
+}
