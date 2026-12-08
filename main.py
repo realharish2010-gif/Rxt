@@ -757,6 +757,8 @@ def log_published(post, day, local, media, done_today):
         "template": post.get("template"),
         **{k: post[k] for k in ("hook", *learning.TAGS) if post.get(k)},
         "local_day": local, "media_id": media.get("id"), "forced": forced() and bool(done_today),
+        # the run that made the post: its reel-<run_id> artifact holds the Reel video (dashboard playback)
+        **({"run_id": str(post["run_id"])} if post.get("run_id") else {}),
         "at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
     })
     PUBLISHED.write_text(json.dumps(log[-200:], indent=2))

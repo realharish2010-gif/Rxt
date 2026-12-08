@@ -887,13 +887,26 @@ async function findReelArtifact(env, runId, folder) {
     const a = (r.artifacts || []).find((x) => x.name === `reel-${runId}` && !x.expired);
     if (a) return a;
   }
-  // Older log entries have no run id: match the artifact made right after the post's folder.
+  // Log entries made before 2026-12-08 have no run id: take the first Reel video saved after the
+  // post's folder was made. A Blender Reel's video is saved about an hour after its folder (the
+  // render takes that long), and slots are hours apart, so look up to 3 hours ahead. The earliest
+  // one wins: a later rerun of the same slot saves a copy without this Reel in it.
   const m = /^(\d{4}-\d{2}-\d{2})_(\d{2})(\d{2})(\d{2})$/.exec(folder || "");
   if (!m) return null;
   const made = Date.parse(`${m[1]}T${m[2]}:${m[3]}:${m[4]}Z`);
-  const r = await gh(env, `/repos/${repo(env)}/actions/artifacts?per_page=100`, { ttl: 300 });
-  return (r.artifacts || []).find((x) => x.name.startsWith("reel-") && !x.expired &&
-    Date.parse(x.created_at) >= made - 60e3 && Date.parse(x.created_at) <= made + 45 * 60e3) || null;
+  let best = null;
+  // the helper machines' frame artifacts fill the list too, so read a few pages (newest first)
+  for (let page = 1; page <= 3; page++) {
+    const r = await gh(env, `/repos/${repo(env)}/actions/artifacts?per_page=100&page=${page}`, { ttl: 300 });
+    const list = r.artifacts || [];
+    for (const x of list) {
+      const at = Date.parse(x.created_at);
+      if (!/^reel-\d+$/.test(x.name) || x.expired || at < made - 60e3 || at > made + 3 * 3600e3) continue;
+      if (!best || at < Date.parse(best.created_at)) best = x;
+    }
+    if (list.length < 100 || (list.length && Date.parse(list[list.length - 1].created_at) < made - 60e3)) break;
+  }
+  return best;
 }
 
 const liveCache = { at: 0, value: null };

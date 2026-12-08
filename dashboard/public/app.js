@@ -2017,7 +2017,11 @@
       if (p.folder) q.set("folder", p.folder);
       const r = await fetch(`/api/reel?${q}`, { credentials: "same-origin" });
       if (!r.ok) throw new Error((await r.json().catch(() => ({}))).error || `could not load the Reel (${r.status})`);
-      const mp4 = await unzipFirst(await r.arrayBuffer(), /\.mp4$/i);
+      // the download can hold other posts' videos too (one old Reel sat in git from 6 Dec and went into
+      // every download, and it came first): take this post's own folder/reel.mp4, never another folder's
+      const mine = p.folder ? `${p.folder}/reel.mp4` : "";
+      const mp4 = await unzipFirst(await r.arrayBuffer(), (name) => name === mine || (/\.mp4$/i.test(name) && !name.includes("/")),
+        "this post's video is not in the download");
       const url = URL.createObjectURL(new Blob([mp4], { type: "video/mp4" }));
       el.querySelector("#frame").innerHTML = `<video src="${url}" controls autoplay playsinline></video>`;
       status.textContent = "";
@@ -2060,7 +2064,8 @@
   }
 
   // Reads one file out of a zip (GitHub hands out artifacts as zips).
-  async function unzipFirst(buf, pattern) {
+  async function unzipFirst(buf, pattern, missing = "no video in the download") {
+    const wanted = typeof pattern === "function" ? pattern : (name) => pattern.test(name);
     const v = new DataView(buf);
     let eocd = -1;
     for (let i = buf.byteLength - 22; i >= Math.max(0, buf.byteLength - 70000); i--) {
@@ -2079,7 +2084,7 @@
       const off = v.getUint32(p + 42, true);
       const name = new TextDecoder().decode(new Uint8Array(buf, p + 46, nameLen));
       p += 46 + nameLen + extraLen + commentLen;
-      if (!pattern.test(name)) continue;
+      if (!wanted(name)) continue;
       const start = off + 30 + v.getUint16(off + 26, true) + v.getUint16(off + 28, true);
       const data = new Uint8Array(buf, start, csize);
       if (method === 0) return data;
@@ -2087,7 +2092,7 @@
       const stream = new Blob([data]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
       return new Uint8Array(await new Response(stream).arrayBuffer());
     }
-    throw new Error("no video in the download");
+    throw new Error(missing);
   }
 
   // ---------------------------------------------------------------- Analytics
