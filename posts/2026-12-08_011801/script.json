@@ -1,0 +1,238 @@
+{
+  "topic": "Splitting the restaurant bill equally when you ate far less: ask for separate bills before you order",
+  "scenes": [
+    {
+      "type": "hook",
+      "say": "6 dishes for him. Dal for me.",
+      "text": "6 dishes for him. Dal for me."
+    },
+    {
+      "type": "statement",
+      "say": "6 dishes for him.",
+      "text": "6 dishes for him."
+    },
+    {
+      "type": "statement",
+      "say": "Dal for me.",
+      "text": "Dal for me."
+    },
+    {
+      "type": "statement",
+      "say": "My dal: ₹200.",
+      "text": "My dal: ₹200."
+    },
+    {
+      "type": "statement",
+      "say": "The bill: ₹1,200.",
+      "text": "The bill: ₹1,200."
+    },
+    {
+      "type": "statement",
+      "say": "Him:",
+      "text": "Him:"
+    },
+    {
+      "type": "statement",
+      "say": "Split",
+      "text": "Split"
+    },
+    {
+      "type": "statement",
+      "say": "equally?",
+      "text": "equally?"
+    },
+    {
+      "type": "statement",
+      "say": "₹600 each.",
+      "text": "₹600 each."
+    },
+    {
+      "type": "statement",
+      "say": "₹400 extra.",
+      "text": "₹400 extra."
+    },
+    {
+      "type": "statement",
+      "say": "For dal.",
+      "text": "For dal."
+    },
+    {
+      "type": "statement",
+      "say": "Next dinner:",
+      "text": "Next dinner:"
+    },
+    {
+      "type": "statement",
+      "say": "Separate bills",
+      "text": "Separate bills"
+    },
+    {
+      "type": "statement",
+      "say": "before ordering.",
+      "text": "before ordering."
+    },
+    {
+      "type": "statement",
+      "say": "I pay ₹200.",
+      "text": "I pay ₹200."
+    },
+    {
+      "type": "statement",
+      "say": "₹4,800",
+      "text": "₹4,800"
+    },
+    {
+      "type": "statement",
+      "say": "saved: ₹400 × 12 dinners",
+      "text": "saved: ₹400 × 12 dinners"
+    },
+    {
+      "type": "statement",
+      "say": "Tag that",
+      "text": "Tag that"
+    },
+    {
+      "type": "statement",
+      "say": "friend.",
+      "text": "friend."
+    },
+    {
+      "type": "statement",
+      "say": "Follow RXT for better financial health",
+      "text": "Follow RXT for better financial health"
+    },
+    {
+      "type": "cta",
+      "say": "Tag that friend. Follow RXT for better financial health",
+      "text": "Tag that friend. Follow RXT for better financial health"
+    }
+  ],
+  "caption": "Which friend in your gang always says 'split equally'? 😅\nSix dishes for them, one dal for you, and the bill still gets halved. Saying 'separate bills' before you order keeps the ₹400 difference in your pocket (hypothetical example: ₹400 × 12 dinners = ₹4,800 a year).\nTag that friend. Follow RXT for better financial health.\n#relatable #splitthebill #moneytips #financialhealth #rxt",
+  "format": "Relatable skit: two coin friends at a late-night eatery, a 'split equally' bill, a rewind-free 'next dinner' fix",
+  "meta": {
+    "topic": "Splitting the restaurant bill equally when you ate far less: ask for separate bills before you order",
+    "format": "Relatable skit: two coin friends at a late-night eatery, a 'split equally' bill, a rewind-free 'next dinner' fix",
+    "idea": "Silver orders six dishes, Gold has a ₹200 dal, and the ₹1,200 bill gets 'split equally'. Gold pays ₹400 extra. Next dinner he says one sentence before ordering ('separate bills') and keeps that ₹400: ₹4,800 over 12 dinners.",
+    "set": "A late-night budget eatery: green-tiled wall, red check oilcloth table, steel katoris and tumblers, two warm pendant bulbs, a barred window onto a night street, a water cooler and a cash counter",
+    "spine": "Gold meets his friend Silver for a cheap dinner and plans to eat just a ₹200 dal, BUT Silver orders six dishes, SO the bill comes to ₹1,200, BUT Silver says 'split equally', SO Gold must pay ₹600 for a ₹200 dal, which is ₹400 extra, BUT next dinner Gold says 'separate bills' before ordering, SO he pays only his ₹200, and keeping that ₹400 on 12 dinners is ₹4,800 a year, SO the whole gang knows the friend to tag.",
+    "hook": "6 dishes for him. Dal for me.",
+    "on_screen": [
+      "6 dishes for him.",
+      "Dal for me.",
+      "My dal: ₹200.",
+      "The bill: ₹1,200.",
+      "Him:",
+      "Split",
+      "equally?",
+      "₹600 each.",
+      "₹400 extra.",
+      "For dal.",
+      "Next dinner:",
+      "Separate bills",
+      "before ordering.",
+      "I pay ₹200.",
+      "₹4,800",
+      "saved: ₹400 × 12 dinners",
+      "Tag that",
+      "friend.",
+      "Follow RXT for better financial health"
+    ],
+    "cta": "Tag that friend. Follow RXT for better financial health",
+    "caption": "Which friend in your gang always says 'split equally'? 😅\nSix dishes for them, one dal for you, and the bill still gets halved. Saying 'separate bills' before you order keeps the ₹400 difference in your pocket (hypothetical example: ₹400 × 12 dinners = ₹4,800 a year).\nTag that friend. Follow RXT for better financial health.\n#relatable #splitthebill #moneytips #financialhealth #rxt",
+    "timeline": {
+      "duration": 23.7,
+      "bpm": 112,
+      "music": {
+        "style": "bounce"
+      },
+      "cover": 1.4,
+      "events": [
+        {
+          "t": 0.0,
+          "kind": "impact",
+          "gain": 0.7
+        },
+        {
+          "t": 0.63,
+          "kind": "pop"
+        },
+        {
+          "t": 2.8,
+          "kind": "pop"
+        },
+        {
+          "t": 4.1,
+          "kind": "riser",
+          "len": 0.8
+        },
+        {
+          "t": 4.8,
+          "kind": "reveal"
+        },
+        {
+          "t": 4.9,
+          "kind": "thunk"
+        },
+        {
+          "t": 6.95,
+          "kind": "pop"
+        },
+        {
+          "t": 7.4,
+          "kind": "boing"
+        },
+        {
+          "t": 9.4,
+          "kind": "impact",
+          "gain": 0.8
+        },
+        {
+          "t": 11.5,
+          "kind": "sad"
+        },
+        {
+          "t": 13.2,
+          "kind": "whoosh"
+        },
+        {
+          "t": 13.95,
+          "kind": "ding"
+        },
+        {
+          "t": 14.3,
+          "kind": "pop"
+        },
+        {
+          "t": 16.3,
+          "kind": "clink"
+        },
+        {
+          "t": 16.4,
+          "kind": "cash"
+        },
+        {
+          "t": 17.5,
+          "kind": "riser",
+          "len": 0.9
+        },
+        {
+          "t": 18.3,
+          "kind": "reveal"
+        },
+        {
+          "t": 18.4,
+          "kind": "ding"
+        },
+        {
+          "t": 20.6,
+          "kind": "pop"
+        },
+        {
+          "t": 21.3,
+          "kind": "pop",
+          "gain": 0.6
+        }
+      ]
+    }
+  }
+}

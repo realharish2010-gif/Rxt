@@ -701,5 +701,24 @@
     "source": "upload",
     "slot": "morning",
     "post_time": "09:30"
+  },
+  {
+    "day": "2026-12-08",
+    "topic": "Splitting the restaurant bill equally when you ate far less: ask for separate bills before you order",
+    "template": "reel",
+    "content_type": "worked example with numbers",
+    "hook_style": "bold clear statement",
+    "topic_area": "budgeting",
+    "angle": "educational",
+    "format": "reel",
+    "hook": "6 dishes for him. Dal for me.",
+    "local_day": "2026-12-08",
+    "reel_genre": "relatable-skit",
+    "reel_visual_style": "cinematic-real",
+    "reel_engine": "blender",
+    "reel_director": "claude",
+    "reel_format": "Relatable skit: two coin friends at a late-night eatery, a 'split equally' bill, a rewind-free 'next dinner' fix",
+    "slot": "morning",
+    "post_time": "09:30"
   }
 ]
