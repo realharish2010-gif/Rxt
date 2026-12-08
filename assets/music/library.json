@@ -85,6 +85,26 @@
    "bpm": 129,
    "notes": "quiet first 12 s, hits hard at ~0:15 and stays full to the end; bass-heavy; 1:03",
    "source": "Harish's upload"
+  },
+  {
+   "id": "breathtaker",
+   "file": "breathtaker.m4a.enc",
+   "seconds": 60,
+   "title": "Breathtaker",
+   "genres": [
+    "money-mystery",
+    "scam-exposed"
+   ],
+   "moods": [
+    "dark",
+    "mysterious",
+    "tense",
+    "suspense"
+   ],
+   "energy": "mid",
+   "bpm": 104,
+   "notes": "dark, minor key; even energy from 0:15 to 0:55, fades after; 1:00",
+   "source": "Harish's upload"
   }
  ]
 }
