@@ -42,6 +42,27 @@
    "bpm": 80,
    "notes": "Indian music (Harish); major key, steady; full from 0:20, dip 0:50-1:05, full again 1:10-2:05",
    "source": "Harish's upload"
+  },
+  {
+   "id": "pretty-chill",
+   "file": "pretty-chill.m4a.enc",
+   "seconds": 68,
+   "title": "Pretty Chill",
+   "genres": [
+    "time-traveller",
+    "red-flag-green-flag"
+   ],
+   "moods": [
+    "chill",
+    "calm",
+    "easygoing",
+    "warm",
+    "light"
+   ],
+   "energy": "low",
+   "bpm": 120,
+   "notes": "laid-back ~60 BPM feel (120 double-time); even energy start to end, no builds or drops; 1:07, loops",
+   "source": "Harish's upload"
   }
  ]
 }
