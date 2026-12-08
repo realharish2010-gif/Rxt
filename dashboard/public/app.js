@@ -1487,7 +1487,7 @@
       <div class="style-grid">${styles.map((x) => {
         const used = usedIn(x.id);
         return `<article class="card style-card ${x.id === d.default ? "is-default" : ""}">
-          <div class="style-sample" data-sample="${esc(x.sample || "")}">${x.sample ? '<button class="style-play" aria-label="Play the sample clip">▶</button><span class="small muted">Sample clip</span>' : '<span class="small muted">No sample clip yet</span>'}</div>
+          <div class="style-sample${x.poster ? " has-poster" : ""}" data-sample="${esc(x.sample || "")}" data-poster="${esc(x.poster || "")}">${x.poster ? `<img class="style-poster" src="https://raw.githubusercontent.com/${esc(d.repo)}/${esc(d.branch)}/${esc(x.poster)}" alt="A frame from the ${esc(x.name)} style" loading="lazy">` : ""}${x.sample ? `<button class="style-play" aria-label="Play the sample clip">▶</button>${x.poster ? "" : '<span class="small muted">Sample clip</span>'}` : (x.poster ? "" : '<span class="small muted">No sample clip yet</span>')}</div>
           <div class="row" style="justify-content:space-between;align-items:flex-start;gap:8px">
             <h2 style="margin:0">${esc(x.name)}</h2>
             ${x.id === d.default ? '<span class="badge good">Default</span>' : ""}</div>
@@ -1533,20 +1533,25 @@
           <li>Under <b>Style per genre</b> you can tie a genre to one style (optional). That genre always gets it; the rest keep rotating, and the style still takes its turn for them.</li>
           <li>A style is a Claude skill: a <code>SKILL.md</code> with a name and description in its front matter, plus any scripts, fonts or images it needs. Add one from a SKILL.md, a skill folder or a .zip / .skill file. Put <code>engine: web3d</code> in the front matter only for the old browser style; everything else is Blender.</li>
           <li>Styles hold <b>visuals only</b>. Story, wording and the money rules live in the helper skills, so every style follows them.</li>
-          <li>Add a <code>sample.mp4</code> to a style's folder to show a clip on its card.</li>
+          <li>Add a <code>sample.mp4</code> to a style's folder to show a clip on its card, and a <code>poster.jpg</code> to show one frame on the card before it plays.</li>
           <li>On <a href="#/posts">Posts</a>, open a Reel and press <b>Remake in another style</b> to make the same Reel again with a new look.</li>
         </ul>
       </div>`;
 
+    page.querySelectorAll(".style-poster").forEach((img) => {
+      img.onclick = () => img.parentElement.querySelector(".style-play")?.click();
+      img.onerror = () => { img.parentElement.classList.remove("has-poster"); img.remove(); };
+    });
     page.querySelectorAll(".style-play").forEach((b) => {
       b.onclick = async () => {
         const box = b.closest(".style-sample");
-        box.innerHTML = '<span class="spinner"></span>';
+        b.outerHTML = '<span class="spinner"></span>';
         try {
           const r = await fetch(`https://raw.githubusercontent.com/${d.repo}/${d.branch}/${box.dataset.sample}`);
           if (!r.ok) throw new Error(`could not load the clip (${r.status})`);
           const url = URL.createObjectURL(new Blob([await r.arrayBuffer()], { type: "video/mp4" }));
-          box.innerHTML = `<video src="${url}" controls autoplay muted playsinline loop></video>`;
+          const poster = box.querySelector(".style-poster");
+          box.innerHTML = `<video src="${url}"${poster ? ` poster="${esc(poster.src)}"` : ""} controls autoplay muted playsinline loop></video>`;
         } catch (e) { box.innerHTML = `<span class="small error">${esc(e.message)}</span>`; }
       };
     });

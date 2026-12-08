@@ -336,8 +336,10 @@ export async function skillsAt(env, sha) {
       const text = await gh(env, `/repos/${repo(env)}/contents/${dir}/${id}/SKILL.md?ref=${encodeURIComponent(ref)}`, { raw: true, ttl: sha ? 0 : 60 });
       const { meta } = frontMatter(text);
       const sample = e.files.find((f) => f === "sample.mp4" || f === "assets/sample.mp4");
+      const poster = ["poster.jpg", "poster.png", "assets/poster.jpg", "assets/poster.png"].find((f) => e.files.includes(f));
       return { id, name: skillTitle(meta.title || meta.name, id), description: meta.description || "", meta, text,
-        files: e.files.length, size: e.size, sample: sample ? `${dir}/${id}/${sample}` : null };
+        files: e.files.length, size: e.size, sample: sample ? `${dir}/${id}/${sample}` : null,
+        poster: poster ? `${dir}/${id}/${poster}` : null };
     }));
     return out.sort((a, b) => a.name.toLowerCase().localeCompare(b.name.toLowerCase()));
   };
