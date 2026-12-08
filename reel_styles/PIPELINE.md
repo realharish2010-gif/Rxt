@@ -18,7 +18,9 @@ and how the pipeline previews, renders and finishes them.
       "duration": 20.0,
       "bpm": 120, "music": {"style": "bounce"},
       "cover": 0.6,
-      "events": [{"t": 0, "kind": "impact"}, {"t": 1.9, "kind": "riser", "len": 1.1}, {"t": 3, "kind": "reveal"}]
+      "events": [{"t": 0, "kind": "impact"}, {"t": 1.9, "kind": "riser", "len": 1.1}, {"t": 3, "kind": "reveal"}],
+      "voice": [{"t": 0.2, "say": "Four thousand five hundred rupees vanish every month."},
+                {"t": 3.1, "say": "Who took it?"}]
     }}
    ```
 
@@ -32,6 +34,29 @@ and how the pipeline previews, renders and finishes them.
      0.1 s before a cut or big move), `pop`, `boing`, `clink`, `cash`, `ding`, `buzz`, `tick`,
      `thunk`, `riser` (builds for `len` seconds), `sad`, `scratch`. Optional `gain` 0 to 1.
      Put one on every visual hit.
+
+   - **Voiceover** `voice` (every Reel has one; Harish 2026-12-08): a narrator (Microsoft
+     "Andrew", a warm male voice) reads the story. Each item is one spoken line and the time `t`
+     it starts. The pipeline speaks it, lays it on the timeline and dips the music gently under it.
+     - **Sync with the video.** A line starts when its on-screen text appears (or up to 0.2 s
+       before, so the words land as the text pops). The text stays up at least as long as it is
+       spoken. Put the sound `events` on the same beats.
+     - **It must flow.** Lines follow each other with short natural pauses (0.15 to 0.5 s), never
+       overlapping, never long silences. Leave a beat of silence just before a big reveal, then
+       say the reveal. Usually one spoken line per on-screen line or pair of lines; the narrator
+       may add a few linking words ("so", "but here's the thing") so it sounds like a person
+       telling a story, never a robot reading captions. Say nothing new that is not on screen
+       about money: amounts, rates and claims must match `on_screen` exactly.
+     - **Proper punctuation**, written for the ear: full stops, commas where a person breathes,
+       question marks on questions, an ellipsis (...) for a suspense pause, an exclamation mark
+       only on the one big reveal. Write amounts the way they are said: "four thousand five
+       hundred rupees", "twenty rupees a day", "fifty-four thousand a year" (not "₹4,500",
+       "₹20/day" or "54k"); "×" is "times", "=" is "is" or "that's". No emoji, hashtags or symbols.
+     - **Check the timing** with `python reels_blender.py voice <folder>`: it speaks every line,
+       prints how long each takes and where it ends, and flags any line that runs into the next.
+       Then set the on-screen text and the scene's moves to those times, and run it again after
+       any change to the words. A Reel's speech is usually 60 to 80% of its duration.
+     - The last line is the call to action, spoken the way it is written on screen.
 
 2. `scene.py`: a Blender Python script that builds the whole Reel and renders frames.
 
@@ -67,5 +92,6 @@ and how the pipeline previews, renders and finishes them.
 - `python reels_blender.py stills <folder> 1 45 300` renders those frames (1-based) only.
   Single frames are in `<folder>/stills/`.
 - The command prints how long each frame took and any Python errors.
-- Do not render the full video yourself. The pipeline does that on many machines, adds the music
-  and the sound effects on your `events`, and makes the 1080x1920 MP4.
+- Do not render the full video yourself. The pipeline does that on many machines, adds the music,
+  the sound effects on your `events` and the voiceover on your `voice` lines, and makes the
+  1080x1920 MP4.

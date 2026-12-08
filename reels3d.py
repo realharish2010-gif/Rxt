@@ -11,7 +11,7 @@ How a Reel is made in the calendar's Reel slot (config.json "reels", style "clau
      sound effects that hit on the scene's events, and encodes a 1080x1920 MP4 for Instagram.
      The frames are rendered in parallel: two browsers on this machine plus a few helper GitHub
      machines (render_farm.py, workflow render-part.yml), joined into one encode in order
-  4. a compliance check (Gemini, the same Rules as every post) reads the on-screen text and caption
+  4. a compliance check (Gemini, the same Rules as every post) reads the on-screen text, the voiceover and the caption
   5. if the best model's attempt fails for any reason, the lighter model (Sonnet) tries again;
      only if both fail (or there's no login, or the weekly budget is spent) does the slot post a
      carousel instead. Gemini never makes Reels (Harish, 2026-11-30)
@@ -359,12 +359,37 @@ def soundtrack(info, seed, out):
             gain[a:b] = np.minimum(gain[a:b], .12)
     mix = bed * gain + fx
     mix = np.tanh(mix * 1.1) * .9
+    # Voiceover (voice.py, Harish 2026-12-08): the music and effects dip gently under the voice.
+    import voice
+    said, env, report = voice.narration(info, SR)
+    if said is not None:
+        mix = mix * (1 - env * (1 - voice.DUCK)) + said
+        peak = float(np.abs(mix).max())
+        if peak > .97:
+            mix = mix * (.97 / peak)
+        name = f"{name} + voice ({report['lines']} lines)"
     stereo = np.stack([mix, mix], 1)
     import wave
     with wave.open(str(out), "wb") as w:
         w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR)
         w.writeframes((np.clip(stereo, -1, 1) * 32767).astype("<i2").tobytes())
     return name
+
+
+def loudness_filter(wav, target=-16):
+    """Two-pass loudnorm in linear mode: the whole mix is turned up or down by one fixed amount,
+    so the voice and music never pump or swell (Harish 2026-12-08: not too loud, flows nicely).
+    Falls back to the one-pass filter if the measuring pass fails."""
+    base = f"loudnorm=I={target}:TP=-2:LRA=11"
+    try:
+        r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(wav), "-af", base + ":print_format=json",
+                            "-f", "null", "-"], capture_output=True, text=True, timeout=120)
+        m = json.loads(r.stderr[r.stderr.rindex("{"):r.stderr.rindex("}") + 1])
+        return (f"{base}:measured_I={m['input_i']}:measured_TP={m['input_tp']}:measured_LRA={m['input_lra']}"
+                f":measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true")
+    except Exception as e:
+        print(f"  loudness: one-pass ({e})", flush=True)
+        return base
 
 
 # ---------------------------------------------------------------- render
@@ -394,7 +419,7 @@ def render(scene, video, seed=None, blur=None):
              "-i", str(audio), "-map", "0:v", "-map", "1:a",
              "-c:v", "libx264", "-preset", os.environ.get("X264_PRESET", "medium"), "-crf", "18", "-pix_fmt", "yuv420p",
              "-profile:v", "high", "-level", "4.1", "-r", str(FPS), "-g", str(FPS * 2),
-             "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-c:a", "aac", "-b:a", "192k", "-ar", "48000",
+             "-af", loudness_filter(audio), "-c:a", "aac", "-b:a", "192k", "-ar", "48000",
              "-movflags", "+faststart", "-shortest", str(video)],
             stdin=subprocess.PIPE, stderr=subprocess.PIPE)
         cover_t = min(float(info.get("cover", .6)), d - .1)
@@ -742,6 +767,9 @@ def as_script(meta):
     scenes = [{"type": "hook", "say": meta["hook"], "text": meta["hook"]}]
     scenes += [{"type": "statement", "say": str(x), "text": str(x)} for x in shown]
     scenes.append({"type": "cta", "say": meta.get("cta", ""), "text": meta.get("cta", "")})
+    # the voiceover is checked like the on-screen words (it says money things out loud too)
+    scenes += [{"type": "voiceover", "say": str(v.get("say", "")), "text": ""}
+               for v in ((meta.get("timeline") or {}).get("voice") or []) if isinstance(v, dict)]
     return {"topic": meta["topic"], "scenes": scenes, "caption": meta["caption"], "format": meta.get("format")}
 
 
