@@ -412,7 +412,7 @@ def render(scene, video, seed=None, blur=None):
         enc = subprocess.Popen(
             ["ffmpeg", "-v", "error", "-y", "-f", "image2pipe", "-c:v", "mjpeg", "-framerate", str(FPS), "-i", "-",
              "-i", str(audio), "-map", "0:v", "-map", "1:a",
-             "-c:v", "libx264", "-preset", os.environ.get("X264_PRESET", "medium"), "-crf", "18", "-pix_fmt", "yuv420p",
+             "-c:v", "libx264", "-preset", os.environ.get("X264_PRESET", "medium"), "-crf", "18", "-maxrate", "15M", "-bufsize", "30M", "-pix_fmt", "yuv420p",  # Instagram rejects Reels over 25 Mbps
              "-profile:v", "high", "-level", "4.1", "-r", str(FPS), "-g", str(FPS * 2),
              "-af", loudness_filter(audio), "-c:a", "aac", "-b:a", "192k", "-ar", "48000",
              "-movflags", "+faststart", "-shortest", str(video)],
