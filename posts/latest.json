@@ -28,7 +28,7 @@
     "style": "Coin Noir (chosen on New post)",
     "idea": "Claude invents a new Reel in the genre 'Scam exposed' (chosen on New post)"
   },
-  "caption": "What's the weirdest scam message you've ever got? Tell us below 👇\nMade-up story: a stranger tells Buddy he must pay a ₹2,000 registration fee, once, to get a job, and to do it in 10 minutes. Red flag 1: a real job doesn't charge you to join. Red flag 2: a fake rush. Real offers can wait.\nFollow RXT for better financial health.\n#scamalert #jobscam #financialhealth #moneytips #RXT\n\nEducational content only. This is not personalised financial advice.",
+  "caption": "What's the weirdest scam message you've ever got? Tell us below \ud83d\udc47\nMade-up story: a stranger tells Buddy he must pay a \u20b92,000 registration fee, once, to get a job, and to do it in 10 minutes. Red flag 1: a real job doesn't charge you to join. Red flag 2: a fake rush. Real offers can wait.\nFollow RXT for better financial health.\n#scamalert #jobscam #financialhealth #moneytips #RXT\n\nEducational content only. This is not personalised financial advice.",
   "cover_ms": 2600,
   "render": {
     "duration": 24.0,
@@ -47,5 +47,5 @@
     "model": "sonnet"
   },
   "run_id": "47984731219",
-  "posted": false
+  "posted": true
 }
