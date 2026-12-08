@@ -1,0 +1,307 @@
+{
+  "topic": "Money mystery: the small daily taps are the thief",
+  "scenes": [
+    {
+      "type": "hook",
+      "say": "₹4,500 vanishes every month. Who took it?",
+      "text": "₹4,500 vanishes every month. Who took it?"
+    },
+    {
+      "type": "statement",
+      "say": "₹4,500 vanishes",
+      "text": "₹4,500 vanishes"
+    },
+    {
+      "type": "statement",
+      "say": "every month.",
+      "text": "every month."
+    },
+    {
+      "type": "statement",
+      "say": "Who took it?",
+      "text": "Who took it?"
+    },
+    {
+      "type": "statement",
+      "say": "Rent, bills, food:",
+      "text": "Rent, bills, food:"
+    },
+    {
+      "type": "statement",
+      "say": "all counted.",
+      "text": "all counted."
+    },
+    {
+      "type": "statement",
+      "say": "₹4,500 still short.",
+      "text": "₹4,500 still short."
+    },
+    {
+      "type": "statement",
+      "say": "A made-up case.",
+      "text": "A made-up case."
+    },
+    {
+      "type": "statement",
+      "say": "Suspect: daily chai",
+      "text": "Suspect: daily chai"
+    },
+    {
+      "type": "statement",
+      "say": "₹20 × 30 = ₹600",
+      "text": "₹20 × 30 = ₹600"
+    },
+    {
+      "type": "statement",
+      "say": "Suspect: app plan",
+      "text": "Suspect: app plan"
+    },
+    {
+      "type": "statement",
+      "say": "₹199 a month",
+      "text": "₹199 a month"
+    },
+    {
+      "type": "statement",
+      "say": "Suspect: friend loan",
+      "text": "Suspect: friend loan"
+    },
+    {
+      "type": "statement",
+      "say": "₹1,000, paid back",
+      "text": "₹1,000, paid back"
+    },
+    {
+      "type": "statement",
+      "say": "₹600 + ₹199 = ₹799",
+      "text": "₹600 + ₹199 = ₹799"
+    },
+    {
+      "type": "statement",
+      "say": "Not ₹4,500.",
+      "text": "Not ₹4,500."
+    },
+    {
+      "type": "statement",
+      "say": "Look closer:",
+      "text": "Look closer:"
+    },
+    {
+      "type": "statement",
+      "say": "₹150, every day.",
+      "text": "₹150, every day."
+    },
+    {
+      "type": "statement",
+      "say": "₹150 × 30 days",
+      "text": "₹150 × 30 days"
+    },
+    {
+      "type": "statement",
+      "say": "₹4,500",
+      "text": "₹4,500"
+    },
+    {
+      "type": "statement",
+      "say": "Small taps add up:",
+      "text": "Small taps add up:"
+    },
+    {
+      "type": "statement",
+      "say": "₹54,000 a year.",
+      "text": "₹54,000 a year."
+    },
+    {
+      "type": "statement",
+      "say": "Try tallying them weekly.",
+      "text": "Try tallying them weekly."
+    },
+    {
+      "type": "statement",
+      "say": "What's quietly stealing",
+      "text": "What's quietly stealing"
+    },
+    {
+      "type": "statement",
+      "say": "from your wallet?",
+      "text": "from your wallet?"
+    },
+    {
+      "type": "cta",
+      "say": "Follow RXT for healthier money",
+      "text": "Follow RXT for healthier money"
+    }
+  ],
+  "caption": "What's quietly stealing from YOUR wallet? 🕵️💸\nThe case: ₹150 a day × 30 days = ₹4,500 a month, or ₹54,000 a year. Small taps add up fast (made-up example, not advice).\nTry tallying your small taps for one week.\n#moneymystery #personalfinance #moneytips #financialhealth #RXT",
+  "format": "Money mystery: a noir detective case with three suspects, a clue and a fair twist",
+  "meta": {
+    "topic": "Money mystery: the small daily taps are the thief",
+    "format": "Money mystery: a noir detective case with three suspects, a clue and a fair twist",
+    "idea": "Buddy the detective can't find where ₹4,500 goes every month. Three suspects (chai, an app plan, a loan to a friend) are cleared by the numbers. The real culprit was on his desk all along: a ₹150 daily tap, 30 slips on a receipt spike.",
+    "set": "A detective's office at night: brick wall, rainy window with half-drawn blinds, a big desk with a banker's lamp and a receipt spike, and a case board with three suspect cards and one empty silhouette",
+    "spine": "Buddy counts his rent, bills and food, BUT ₹4,500 is still short every month, SO he opens a case and pins three suspects on his board (daily chai, an app plan, a loan to a friend), BUT the numbers clear them (₹20 × 30 = ₹600, ₹199, and the ₹1,000 was paid back, so ₹600 + ₹199 = ₹799, not ₹4,500), SO he looks closer at the receipt spike that has been growing on his desk all month and finds the same ₹150 slip every day, SO the culprit is the small daily tap: ₹150 × 30 days = ₹4,500, which is ₹54,000 a year, BUT now he can see it, so he can tally his taps weekly, SO he asks you what is quietly stealing from your wallet.",
+    "hook": "₹4,500 vanishes every month. Who took it?",
+    "on_screen": [
+      "₹4,500 vanishes",
+      "every month.",
+      "Who took it?",
+      "Rent, bills, food:",
+      "all counted.",
+      "₹4,500 still short.",
+      "A made-up case.",
+      "Suspect: daily chai",
+      "₹20 × 30 = ₹600",
+      "Suspect: app plan",
+      "₹199 a month",
+      "Suspect: friend loan",
+      "₹1,000, paid back",
+      "₹600 + ₹199 = ₹799",
+      "Not ₹4,500.",
+      "Look closer:",
+      "₹150, every day.",
+      "₹150 × 30 days",
+      "₹4,500",
+      "Small taps add up:",
+      "₹54,000 a year.",
+      "Try tallying them weekly.",
+      "What's quietly stealing",
+      "from your wallet?"
+    ],
+    "cta": "Follow RXT for healthier money",
+    "caption": "What's quietly stealing from YOUR wallet? 🕵️💸\nThe case: ₹150 a day × 30 days = ₹4,500 a month, or ₹54,000 a year. Small taps add up fast (made-up example, not advice).\nTry tallying your small taps for one week.\n#moneymystery #personalfinance #moneytips #financialhealth #RXT",
+    "timeline": {
+      "duration": 23.0,
+      "bpm": 90,
+      "music": {
+        "style": "trap"
+      },
+      "cover": 2.4,
+      "events": [
+        {
+          "t": 0.0,
+          "kind": "impact"
+        },
+        {
+          "t": 0.77,
+          "kind": "pop"
+        },
+        {
+          "t": 1.5,
+          "kind": "pop"
+        },
+        {
+          "t": 3.55,
+          "kind": "whoosh"
+        },
+        {
+          "t": 3.63,
+          "kind": "pop"
+        },
+        {
+          "t": 4.5,
+          "kind": "buzz"
+        },
+        {
+          "t": 6.2,
+          "kind": "whoosh"
+        },
+        {
+          "t": 6.3,
+          "kind": "pop"
+        },
+        {
+          "t": 7.7,
+          "kind": "thunk"
+        },
+        {
+          "t": 8.17,
+          "kind": "pop"
+        },
+        {
+          "t": 9.57,
+          "kind": "thunk"
+        },
+        {
+          "t": 10.03,
+          "kind": "pop"
+        },
+        {
+          "t": 11.43,
+          "kind": "thunk"
+        },
+        {
+          "t": 11.9,
+          "kind": "pop"
+        },
+        {
+          "t": 12.37,
+          "kind": "buzz"
+        },
+        {
+          "t": 13.7,
+          "kind": "scratch"
+        },
+        {
+          "t": 14.8,
+          "kind": "riser",
+          "len": 1.0
+        },
+        {
+          "t": 15.77,
+          "kind": "reveal"
+        },
+        {
+          "t": 15.77,
+          "kind": "impact"
+        },
+        {
+          "t": 16.0,
+          "kind": "clink",
+          "gain": 0.6
+        },
+        {
+          "t": 16.4,
+          "kind": "clink",
+          "gain": 0.6
+        },
+        {
+          "t": 16.83,
+          "kind": "boom"
+        },
+        {
+          "t": 16.83,
+          "kind": "cash"
+        },
+        {
+          "t": 18.15,
+          "kind": "whoosh"
+        },
+        {
+          "t": 18.23,
+          "kind": "pop"
+        },
+        {
+          "t": 18.4,
+          "kind": "ding"
+        },
+        {
+          "t": 19.1,
+          "kind": "tick"
+        },
+        {
+          "t": 20.1,
+          "kind": "whoosh"
+        },
+        {
+          "t": 20.23,
+          "kind": "ding"
+        },
+        {
+          "t": 21.1,
+          "kind": "pop",
+          "gain": 0.5
+        }
+      ]
+    }
+  }
+}

@@ -1,123 +1,54 @@
 {
-  "updated": "2026-12-08T01:18:01+00:00",
-  "candidates": 181,
-  "picks": [
-    {
-      "id": "general-remittance-advice-against-arvind-shukla-defaulter-pa",
-      "kind": "official",
-      "headline": "General Remittance Advice against: Arvind Shukla [Defaulter] PAN: ISZPS7481G in the matter of market manipulation using social media in the scrip of Moksh Ornaments Limited: under Recovery Certificate",
-      "source": "SEBI",
-      "link": "https://www.sebi.gov.in/enforcement/recovery-proceedings/dec-2026/general-remittance-advice-against-arvind-shukla-defaulter-pan-iszps7481g-in-the-matter-of-market-manipulation-using-social-media-in-the-scrip-of-moksh-ornaments-limited-under-recovery-certificate-_106119.html",
-      "published": null,
-      "topic_area": "money habits and mindset",
-      "angle": "Regulatory penalties around social media manipulation highlight the importance of avoiding unsolicited money tips online.",
-      "facts": [
-        "Official action taken in the matter of market manipulation using social media"
-      ],
-      "avoid": "Do not discuss specific stock tickers, accuse individuals of crimes, or encourage speculative trading.",
-      "relevance": 3,
-      "evergreen_ok": true,
-      "format": "lesson"
-    },
-    {
-      "id": "pnb-union-bank-of-india-hike-lending-rates-by-50-bps-after-r",
-      "kind": "news",
-      "headline": "PNB, Union Bank of India hike lending rates by 50 bps after RBI repo rate increase - CNBC TV18",
-      "source": "CNBC TV18",
-      "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQUjBiT2dwSDdxR2NRNHZNU3RRdW5iSFdFVGdMa0plelkybEVGQzJJLUFaeUZOMnoyY1lUTW5MbGlXQ05vanFJM2Y1RUNDUmtKOW1HQW9kQUZ1OUxjVFNYb24xVm15MjNwUFVfWUI1eEk0Z1NxMVlLREc3bjBkaElSTlZ4U1NfWFpaMVkxbkZXTmpWczREanV1R0NDYTdySV9uanpna2FXazNXUGQ2MGQ0QlI3Q05DdlBHNXZCa29jeWR2c25yQkh2OFV30gHPAUFVX3lxTE1tVS1Qak5fbGRpUWgyYXU0NjdPRVhYOTJXMlJvcGVRV2wxb2RDblNoQTI5SVlTaHNvVm9kbDJXcmJNa05zVTBvWllKZWpkVkRhekpIRGxHbGZHUFRDdmJweG1aZEJCTS1qZ2lXTDlkR0RCTGhMbzN0Sm9rd2ktZWd5dHhsSmJ1UXV1Z1pUSWxyeFQyeHV3Q1hvRFVYbC0wUmFSV08xYzRoSEdPN1VISXVWODVaNkZFOWhJQnN5LTFocVFUM0RSdU5nS1NSZDk2WQ?oc=5",
-      "published": "2026-12-06T11:23:48+00:00",
-      "topic_area": "debt",
-      "angle": "When lending rates rise, here is how borrowers can calmly evaluate whether their loan tenure or EMI will change and plan their cash flow.",
-      "facts": [
-        "PNB, Union Bank of India hike lending rates by 50 bps after RBI repo rate increase"
-      ],
-      "avoid": "Do not forecast future interest rate paths or recommend specific banks or refinancing products.",
-      "relevance": 5,
-      "evergreen_ok": true,
-      "format": "news content"
-    },
-    {
-      "id": "bank-of-maharashtra-raises-fixed-deposit-rates-by-up-to-125",
-      "kind": "news",
-      "headline": "Bank of Maharashtra raises fixed deposit rates by up to 125 basis points across select tenures - CNBC TV18",
-      "source": "CNBC TV18",
-      "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxPSDloNVZZZlJhdjktTzFTTTAyZnlFSDI0UFphcmRMVHlVU29YUVViWUZ6WXhNTnMtRFZnM1l4VkZiWl9FclRTaEgwY3o0M250Qi00UTBoeHdCYUd2ZVRMYUd0VTZsZEIzX1cwVjhLSkhtZmMzS2J1WlotZ3JXcmltNHNpUGF4Tnl3SnRIMXY0RG5vWTdpRFlyN25BNjVndW1QV2h4T1ZTNXpPY1ZmbTJGMmIxbWFiQzhhaGRoT3UyaE4tak1JRi1GcHo3dWtiT2QyLUHSAdcBQVVfeXFMTTcxeVBVSm04SmJNdi12dEpzdHRybDJ2NkFaUVFBaTZhbUFlRUlKUHhCY1FONkdsWXZvWFA5YzUwQTlBRXNuVWs5LUxUVHc0ZmJHbjZuWlhYUXJrVUU4M0lQWWQ2ekVseHp1VzQ1Sm40ZDB4OTlmclRQdGdMM2JVdXVwSE9Rb3NZWC1VemVSN2E5NnRWSzE1M0lYUEpwWHIzR0k0bUE5QlhUYnNJaFBnVEpNckhhRVNBNzdSeEdKSWhoeHR0RkYtNDNXbS1ZRzgxU2hCTmVvT28?oc=5",
-      "published": "2026-12-06T04:42:53+00:00",
-      "topic_area": "saving",
-      "angle": "When banks increase deposit rates, understanding how fixed deposit laddering works can help you balance higher interest with liquidity.",
-      "facts": [
-        "Bank of Maharashtra raises fixed deposit rates by up to 125 basis points across select tenures"
-      ],
-      "avoid": "Do not recommend any single bank, promise guaranteed gains, or advise locking away emergency cash in long lock-ins.",
-      "relevance": 4,
-      "evergreen_ok": true,
-      "format": "news content"
-    },
-    {
-      "id": "destination-wedding-costs-in-india-a-look-at-budgets-and-exp",
-      "kind": "news",
-      "headline": "Destination wedding costs in India: A look at budgets and expenses - CNBC TV18",
-      "source": "CNBC TV18",
-      "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNV1c0OUk4Y0ZDb2w0bGpIYXhnSDhabHRtQWIzbkMwODVYbEdPQW9Ybmozby14LWI4bTZGZGsycHk4M29YdHRxWWRpdnAwNG1XVlNCVkJDVzI1b21QazV1Rm1sOE9rbTVOeXc0M0JaVThXeUZQTHplYTNEbXR1YUljNFRZWXJMaXpWRE1DSVdSUFBfS3J3aUg3ZUVKaXF1UF9JM0t2VFJ1aGI4TE5YRnl0bHBFa3QtY2PSAbwBQVVfeXFMTVEyMGExTHFvS1Bya3A0UHZzS3QzbHlINkhPSm1nRU42UnBVaGVfWEtLUVVMeExNQmdHbmNpN0puSkk3c1liM2tLaXBiMGlCOWxzNzdaUlBTQ2ZibzRLZHJpT0NuR2puUEJPZVN0bkxoeWRLT21SVktkYW1CY2FzVjFYTE9aUjlfODZ4U1dBRzJBTkFJaDVrT1FubFk1b1REajB4bzZhMUx6MmxQU25qVUhYemxkVXZuanJwS2s?oc=5",
-      "published": "2026-12-06T06:07:57+00:00",
-      "topic_area": "financial goals and planning",
-      "angle": "Major life milestones like weddings require intentional goal-setting so you can celebrate without relying on high-interest debt.",
-      "facts": [
-        "Destination wedding costs in India: A look at budgets and expenses"
-      ],
-      "avoid": "Do not shame people for their event spending choices or suggest taking personal loans for lifestyle events.",
-      "relevance": 4,
-      "evergreen_ok": true,
-      "format": "lesson"
-    }
-  ],
-  "general_candidates": 118,
+  "updated": "2026-12-08T02:25:51+00:00",
+  "candidates": 176,
+  "picks": [],
+  "general_candidates": 120,
   "general_picks": [
-    {
-      "id": "gt-box-office-avengers-doomsday-headed-on-track-for-rs-100-c",
-      "kind": "general",
-      "format": "general trends",
-      "headline": "Blockbuster movie advance bookings",
-      "story": "Box Office: Avengers: Doomsday headed on track for Rs. 100 crore opening day in India; sells 4 Lakh tickets in national chains already - Bollywood Hungama",
-      "source": "Bollywood Hungama",
-      "link": "https://news.google.com/rss/articles/CBMiowJBVV95cUxPelJ0UEtXR3Nqc2tSUWNwR3NXUXY5bGNuWHJjNi1sdDhHeGZYNUctYjdRa2g3ZWJKUlNSbmJ4ZVZFMVBWbWo1dXlqSkRvbWlFbnF3VXM3am03bl9rcXpVal9NSkRpdVZhLTVpNUpfV21qdHNXdXlkQUJ6aUVDTTVtbkpDN0FvRXgwY0VDWi1ldUczbXlqdkFYc1hlekt4N2tGNEZ3QU81ZnJ6MnAyNHpaWXY0RTlXYXVDRFNob1oyQm5GaDJQNzFGQ3hOLTFUbUxzQmVMeTNkeXp3ZWNQSG1hTlo2YmNTUWl1X285UUtONjlRSk5ncmxLOGhjbFR4TkNXU3Vkc0NRV1lYSkdxR1dtS0llTVJrcjVQbllpbzVWNTBtR0XSAagCQVVfeXFMT3dfZUJFTFZXUGlzaXowS2kyaWFsVDY2WkxKVFlVM0oyUExmZmZjdFQ5VDlDek1aRjk4YXlJMU45TEFJenVobGpPN2pMMkZlUTJFVEIxaDE4emxSd3JmMUZudG1fcmpNUHJRQWxwbVdNd1BKcUxUUUhlQk9iODluZDd0amdQbzBVNno1VDdhcUJ5Mkl4ZE53ZWZaa2drWVd1SnJvbFpmOEotaGNVU18zSWNkZldLbFFHYkdIdmF3WjlnYTd1QTZvTkFjV1ZFdEExMkw4bmxYRE1wbUJqeFF5anp6bHVxOWRFc2lpZ096cXJ2MFQwcHdnVENnSE1pdlJUVkNlZHpkUHFyLTk2c0pYVmZUOWozelFSVDJPTjFzNFpnM21TcnhJdFY?oc=5",
-      "published": "2026-12-06T16:30:28+00:00",
-      "traffic": "",
-      "topic_area": "budgeting",
-      "why_popular": "The upcoming Avengers movie is generating massive interest with 4 lakh tickets sold in advance in India.",
-      "bridge": "Just like rushing to book the best seats for a big movie premiere, planning your entertainment budget ahead of time helps you enjoy the show without the post-movie money stress.",
-      "hook": "Booking tickets? Don't forget to budget for popcorn!",
-      "meme_format": "Expectation vs reality",
-      "facts": [
-        "Avengers: Doomsday is tracking for a ₹100 crore opening day in India.",
-        "Over 4 lakh tickets have already been sold in national chains."
-      ],
-      "avoid": "Do not imply that going to the cinema is a bad habit or discourage spending on leisure.",
-      "relevance": 5,
-      "fun": 4
-    },
     {
       "id": "gt-hey-bhagwaan-give-me-a-thar-sikkim-monks-funny-reel-goes",
       "kind": "general",
       "format": "general trends",
-      "headline": "Viral monk wish video",
+      "headline": "Monks wishing for a Thar",
       "story": "Hey Bhagwaan, Give Me A Thar: Sikkim Monks Funny Reel Goes Viral, Wins Hearts Online - WATCH - Free Press Journal",
       "source": "Free Press Journal",
       "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQaTZmUmptemRVWGo0S1k4R1UtcVI5c1BCMWVkbF9XTFVHbGFid0FxOTZGZDgweVk5Umc4akkxX0NqaWJ5WUVZWGlGZXhMSHRpTG9xcXN2d3AtQ0gxS1BRWm02UXNtNGozbEhIWF80c2RzTGlHXzZuaU5wSUp5WGswVEVKcTJXX3dKaDdXM19HSlVMS0tjZ2ZDNGVHX2NPeHJMVS0tNm9IV29JQmZBLUtCWGxGT3B1a0FWSlJoV0ZBRFBpeUHSAcgBQVVfeXFMTkVBMmR0NXZZOGN3Y2FyakhxSjcxMkU4a053cFI5UHotNzI0QUdpcm5YLWlSamN1TzlHR1pmYXpycm03Z0hWVVYxbXpXQzVVbDhJT3BiSHFzNnpXLUZDaTViMnpZT1NCZkN2UHU0b1Nlb2tMb3l0bUtGXzNnaHpjZEpEQS1ZUExvdC11U0FrQTZIVDByUDdtOWo5bHp6QktDWlNyRDB3YzBnX2YwZUt2d3FQNXI5bkV5MHZqNnBaN1JQX01zWFk0emQ?oc=5",
       "published": "2026-12-05T14:00:30+00:00",
       "traffic": "",
       "topic_area": "financial goals and planning",
-      "why_popular": "A lighthearted video of Sikkim monks humorously sharing their life wishes has gone viral and won hearts online.",
-      "bridge": "It's fun to dream big about our wishes, but turning those 'I wish I had' thoughts into a clear savings goal is the first step to making them a reality.",
-      "hook": "We all have a wish list, right?",
+      "why_popular": "A hilarious Instagram reel of Sikkim monks wishing for a Mahindra Thar has gone viral and is winning hearts online.",
+      "bridge": "It's fun to dream about big-ticket purchases, but setting clear financial goals helps you move from just 'wishing' to 'planning' for them.",
+      "hook": "POV: You're manifesting that big dream purchase",
+      "meme_format": "POV: ...",
+      "facts": [
+        "A reel featuring Sikkim monks jokingly asking for a Mahindra Thar went viral.",
+        "The video also included a wish for 6-pack abs."
+      ],
+      "avoid": "Do not imply that buying an expensive car should be your only financial priority or promise that saving will guarantee the purchase.",
+      "relevance": 5,
+      "fun": 5
+    },
+    {
+      "id": "gt-the-game-awards-2026-players-voice-finalists-are-in-and-g",
+      "kind": "general",
+      "format": "general trends",
+      "headline": "Players' Voice awards",
+      "story": "The Game Awards 2026 Players’ Voice Finalists Are In, and GTA 6 Has Some Competition - Beebom",
+      "source": "Beebom",
+      "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE9xRHRfUlNhbVFCS25WcHh1T05Wa0VpWHB3NTJYbEp4aVlNb3FwZzlxQUpSZDlIQ2UzWGxmaU9EcDIzYVZ2NnJGUnpaM215REY2RkZJRXd5cGRtMS1aSUxQRDF6XzhEX2l1MzhFdWRFbkstd9IBd0FVX3lxTE5ZRlMyaG9YSFlwZm8zTzh4enYtU1NhUzZEVEotM3l3bGhmbTNZZ3RweGEzUU1fMXhLOV9BeUpoNnNYWDRJcThJa0otVkhxZkFzcDhqc0VLWTZSOXNNTHFNNnlPdTlLTHhWcDZsWEQ3SmxxNzFJTkJN?oc=5",
+      "published": "2026-12-07T19:37:24+00:00",
+      "traffic": "",
+      "topic_area": "budgeting",
+      "why_popular": "Fans are actively voting for their favourite games in the The Game Awards 2026 Players' Voice finalists.",
+      "bridge": "Just like casting a vote for your top game, you have to choose where your limited monthly 'votes' (rupees) go in your budget.",
+      "hook": "If your money had a voting ballot...",
       "meme_format": "If ... were a money habit",
       "facts": [
-        "Sikkim monks shared their dreams in a lighthearted rap-style Instagram video.",
-        "The video features unusual and funny requests that resonated with social media users."
+        "The Game Awards 2026 Players' Voice finalists are currently in the voting stage.",
+        "Fan voting for the Game of the Year closes on December 9."
       ],
-      "avoid": "Do not make fun of the monks or treat their specific spiritual context disrespectfully.",
+      "avoid": "Do not mention specific games or endorse gaming as a way to make money.",
       "relevance": 4,
-      "fun": 5
+      "fun": 4
     }
   ],
   "patterns": {
@@ -349,7 +280,8 @@
     "looked_at": 150
   },
   "errors": [
-    "Feed failed (https://www.rbi.org.in/pressreleases_rss.xml): 418 Client Error: Unknown Code for url: https://www.rbi.org.in/pressreleases_rss.xml"
+    "Feed failed (https://www.rbi.org.in/pressreleases_rss.xml): 418 Client Error: Unknown Code for url: https://www.rbi.org.in/pressreleases_rss.xml",
+    "Gemini trend screen failed: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
   ],
   "used": [
     "2-years-to-sell-a-home-inventory-pile-up-raises-warning-sign",
