@@ -20,17 +20,15 @@ jobs:
           make() {  # style run folder
             gh run download "$2" -R "$GITHUB_REPOSITORY" -n "reel-$2" -D "/tmp/r$2"
             find "/tmp/r$2" -name '*.mp4' -printf '%s %p\n' | sort -n
-            src=$(find "/tmp/r$2" -name 'reel.mp4' | head -1)
-            [ -n "$src" ] || src=$(find "/tmp/r$2" -name '*.mp4' -printf '%s %p\n' | sort -n | tail -1 | cut -d' ' -f2-)
+            src="/tmp/r$2/$3/reel.mp4"
             ffprobe -v error -show_entries format=duration:stream=width,height -of csv=p=0 "$src"
             ffmpeg -v error -y -i "$src" -vf scale=720:1280 -c:v libx264 -preset slow -crf 26 -pix_fmt yuv420p -c:a aac -b:a 96k -movflags +faststart "reel_styles/$1/sample.mp4"
             ffmpeg -v error -y -i "posts/$3/cover.jpg" -vf scale=540:-1 -q:v 3 "reel_styles/$1/poster.jpg"
             ls -la "reel_styles/$1"
           }
-          make coin-noir 47970400484 2026-12-08_022552
           make cinematic-real 47959788828 2026-12-08_011801
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add reel_styles/coin-noir reel_styles/cinematic-real
-          git commit -m "Style samples: Coin Noir and Cinematic Real from their posted Reels"
+          git add reel_styles/cinematic-real
+          git commit -m "Style samples: Cinematic Real from its posted Reel (6 dishes for him)"
           git push origin HEAD:claude/project-thread-5q6w0f
