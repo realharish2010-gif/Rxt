@@ -688,5 +688,18 @@
     "reel_format": "Desi family drama: a TV-serial wedding scene with a villain-ish aunty, one calm money move wins it",
     "slot": "evening",
     "post_time": "20:00"
+  },
+  {
+    "day": "2026-12-08",
+    "topic": "I'm the richest guy in this town \ud83d\ude0e\ud83d\udcb0",
+    "template": "own upload",
+    "angle": "general trends",
+    "format": "reel",
+    "hook": "I'm the richest guy in this town \ud83d\ude0e\ud83d\udcb0",
+    "local_day": "2026-12-08",
+    "reel_style": "ready-made",
+    "source": "upload",
+    "slot": "morning",
+    "post_time": "09:30"
   }
 ]
