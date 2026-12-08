@@ -956,5 +956,32 @@
     "forced": true,
     "run_id": "48008393548",
     "at": "2026-12-08T07:13:43+00:00"
+  },
+  {
+    "day": "2026-12-08",
+    "folder": "2026-12-08_072800",
+    "topic": "Calculating the true cost of digital personal loans",
+    "template": "spray",
+    "hook": "Are you borrowing more than you think?",
+    "content_type": "worked example with numbers",
+    "hook_style": "direct question",
+    "topic_area": "debt",
+    "angle": "trend-tied",
+    "trend": {
+      "id": "digital-nbfcs-account-for-69-percent-of-personal-loan-volume",
+      "headline": "Digital NBFCs Account for 69 Percent of Personal Loan Volumes in India in H1 FY27, Says FACE Report - CNBC TV18",
+      "source": "CNBC TV18",
+      "link": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxOa1pFMklfbWtubnZ2MmpvSElrNnFHbkRIUlNDbWVLWDVmczBtdng4S1Y3WjZ6QmhQYUw0Njhid1RQbC1KYnlQLW05azYwa1BjSjJaV2tjREVWblMxT0Z5bUdsVi1OWDhsa2R6c1lsM1c0amg2M2NCeFI1TXo1N2RpSjNhU1VybXVod290WHYyMDFadjRIRmVOYnhjM2NXU1JxeTd1eDdkYmFyRkRpdmI1WE9jd2s1Z0pjSVp1REZEYnd2V2I3UjhiOG52OTBtVnpUWUR3cElKbHVPUy16dEFMcExNLXBYYWvSAecBQVVfeXFMTmtaRTJJX21rbm52djJqb0hJazZxR25ESFJTQ21lS1g1ZnMwbXZ4OEtWN1o2ekJoUGFMNDY4YndUUGwtSmJ5UC1tOWs2MGtQY0oyWldrY0RFVm5TMU9GeW1HbFYtTlg4bGtkenNZbDNXNGpoNjNjQnhSNU16NTdkaUozYVNVcm11aHdvdFh2MjAxWnY0SEZlTmJ4YzNjV1NScXk3dXg3ZGJhckZEaXZiNVhPY3drNWdKY0ladURGRGJ3dldiN1I4YjhudjkwbVZ6VFlEd3BJSmx1T1MtenRBTHBMTS1wWGFr?oc=5",
+      "published": "2026-12-08T03:18:42+00:00",
+      "format": "lesson"
+    },
+    "slot": "extra",
+    "post_time": "12:51",
+    "local_day": "2026-12-08",
+    "format": "carousel",
+    "media_id": "18200865400395155",
+    "forced": true,
+    "run_id": "48009829332",
+    "at": "2026-12-08T07:29:14+00:00"
   }
 ]
