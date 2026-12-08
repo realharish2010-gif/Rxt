@@ -1910,7 +1910,7 @@
         <div class="frame-wrap"><div class="frame ${isReel ? "reel" : ""}" id="frame">${imgs[0] ? `<img src="${esc(imgs[0])}" alt="Slide 1">` : '<span class="muted">No preview</span>'}</div>
           ${!isReel && imgs.length > 1 ? `<button class="nav-arrow prev" data-step="-1" aria-label="Previous slide">‹</button><button class="nav-arrow next" data-step="1" aria-label="Next slide">›</button><span class="slide-count" id="slide-count">1 / ${imgs.length}</span>` : ""}</div>
         ${!isReel && imgs.length > 1 ? `<div class="strip">${imgs.map((u, i) => `<button data-i="${i}" class="${i ? "" : "on"}" aria-label="Slide ${i + 1}"><img src="${esc(u)}" alt=""></button>`).join("")}</div>` : ""}
-        ${isReel ? `<div class="row"><button class="btn btn-sm" id="play">▶ Play the Reel</button><span class="muted small" id="reel-status">Loads the video from GitHub (kept 30 days)</span></div>` : ""}
+        ${isReel ? `<div class="row reel-play"><button class="btn btn-sm" id="play">▶ Play the Reel</button><span class="muted small" id="reel-status">Loads the video from GitHub (kept 30 days)</span></div>` : ""}
       </div>
       <div>
         <h2 id="modal-title">${esc(p.topic)}</h2>
