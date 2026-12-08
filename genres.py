@@ -80,7 +80,7 @@ def prompt_block(genre, history):
            "always win over the genre if they ever clash.",
            "A STORY THAT MAKES SENSE (Harish, 2026-12-07): whatever the genre, the Reel is one connected story. "
            "Write its spine first, beats joined only by 'so' or 'but' (never 'and then'); one character with one "
-           "want; the ending answers the hook; everything that matters is set up before it pays off; nothing "
+           "want; every ₹ amount names what it buys and who pays; the ending answers the hook; everything that matters is set up before it pays off; nothing "
            "random. Follow the storytelling helper.",
            "--- genre brief ---", genre["prompt"], "--- end of genre brief ---"]
     if same:
