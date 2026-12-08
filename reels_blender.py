@@ -21,6 +21,7 @@ Commands (from the repo root):
   python reels_blender.py stills <folder> [frame ...]        preview frames + stills/sheet.jpg
   python reels_blender.py run <folder> -- <args>             run scene.py with Blender (style tools)
   python reels_blender.py render <folder> [out.mp4]          the finished video (tests)
+  python reels_blender.py voice <folder>                     speak timeline.voice, print each line's length
   python reels_blender.py frames <scene.py> <start> <end> <dir>   frames only (a helper machine)
   python reels_blender.py setup                              install Blender's Python module
 """
@@ -155,7 +156,7 @@ def timeline(folder):
     assert 5 <= d <= 75, f"meta.json timeline.duration is {d}: a Reel must be 5 to 75 s"
     events = [e for e in (tl.get("events") or []) if isinstance(e, dict) and "t" in e]
     return {"duration": d, "bpm": tl.get("bpm") or 120, "music": tl.get("music") or {},
-            "cover": float(tl.get("cover", .6)), "events": events}
+            "cover": float(tl.get("cover", .6)), "events": events, "voice": tl.get("voice") or []}
 
 
 def frame_count(folder):
@@ -327,7 +328,7 @@ def render(folder, video=None, seed=None):
              "-i", str(audio), "-map", "0:v", "-map", "1:a",
              "-c:v", "libx264", "-preset", os.environ.get("X264_PRESET", "medium"), "-crf", "18", "-pix_fmt", "yuv420p",
              "-profile:v", "high", "-level", "4.1", "-r", str(FPS), "-g", str(FPS * 2),
-             "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-c:a", "aac", "-b:a", "192k", "-ar", "48000",
+             "-af", reels3d.loudness_filter(audio), "-c:a", "aac", "-b:a", "192k", "-ar", "48000",
              "-movflags", "+faststart", "-shortest", str(video)],
             stdin=subprocess.PIPE, stderr=subprocess.PIPE)
         limit = float(_settings().get("blender_render_minutes", 110)) * 60
@@ -453,7 +454,8 @@ def direct(outdir, chosen, history, remake=None, feedback="", model="", minutes=
 1. Read these helper skills. They decide what the Reel says, the rules, the brand and Blender know-how:
 {helper_list}
 2. Read the brief in {rel}/brief.md. {"It is a restyle: copy the earlier Reel's words and timing into" if restyle else "Invent the Reel and write"} {rel}/meta.json
-   with its timeline, as reel_styles/PIPELINE.md describes.
+   with its timeline and its voiceover (timeline.voice), as reel_styles/PIPELINE.md describes. Run
+   `python reels_blender.py voice {rel}` to hear how long each spoken line takes, and time the on-screen text to it.
 3. Read reel_styles/PIPELINE.md (how the scene must work), then the style skill {styles.rel(style['skill'])} and the
    files it points to in {styles.rel(style['dir'])}/. The style decides the look only. Build {rel}/scene.py in it.
 4. Preview with `python reels_blender.py stills {rel}`, look at {rel}/stills/sheet.jpg and single frames, and keep
@@ -464,7 +466,8 @@ Do not render the full video and do not change any file outside {rel}/."""
     cmd = ["claude", "-p", prompt, "--output-format", "json", "--max-turns", str(s.get("claude_max_turns", 80)),
            "--permission-mode", "acceptEdits",
            "--allowedTools", "Read,Write,Edit,Glob,Grep,Bash(python reels_blender.py stills:*),Bash(python3 reels_blender.py stills:*),"
-                             "Bash(python reels_blender.py run:*),Bash(python3 reels_blender.py run:*),Bash(ls:*),Bash(cat:*)"]
+                             "Bash(python reels_blender.py run:*),Bash(python3 reels_blender.py run:*),"
+                             "Bash(python reels_blender.py voice:*),Bash(python3 reels_blender.py voice:*),Bash(ls:*),Bash(cat:*)"]
     if model:
         cmd += ["--model", model]
         if s.get("claude_fallback_model") and s["claude_fallback_model"] != model:
@@ -593,6 +596,9 @@ def main(argv):
         run_scene(rest[0], args)
     elif cmd == "render":
         render(rest[0], rest[1] if len(rest) > 1 else None)
+    elif cmd == "voice":
+        import voice
+        voice.check(rest[0])
     elif cmd == "frames":
         frames_cli(rest[0], int(rest[1]), int(rest[2]), rest[3])
     else:
