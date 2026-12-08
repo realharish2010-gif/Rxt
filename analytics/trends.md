@@ -1,23 +1,22 @@
 # Trend intelligence
 
-Updated 2026-12-08 07:12 UTC. 187 fresh headlines and search trends were read; the ones below passed the safety screen (word blocklist + a Gemini check against the brand rules).
+Updated 2026-12-08 07:24 UTC. 188 fresh headlines and search trends were read; the ones below passed the safety screen (word blocklist + a Gemini check against the brand rules).
 
 > **Notes:**
-> - Gemini trend screen failed: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+> - Gemini general trend screen failed: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
 
 ## Usable timely topics
 
-None today.
+| Relevance | Post type | Topic area | Angle | Story |
+|---|---|---|---|---|
+| 5/5 | lesson | debt | Digital personal loans have become very common, which makes it even more important to understand the total cost of borrowing before clicking 'apply'. | [Digital NBFCs Account for 69 Percent of Personal Loan Volumes in India in H1 FY27, Says FACE Report - CNBC TV18](https://news.google.com/rss/articles/CBMi5wFBVV95cUxOa1pFMklfbWtubnZ2MmpvSElrNnFHbkRIUlNDbWVLWDVmczBtdng4S1Y3WjZ6QmhQYUw0Njhid1RQbC1KYnlQLW05azYwa1BjSjJaV2tjREVWblMxT0Z5bUdsVi1OWDhsa2R6c1lsM1c0amg2M2NCeFI1TXo1N2RpSjNhU1VybXVod290WHYyMDFadjRIRmVOYnhjM2NXU1JxeTd1eDdkYmFyRkRpdmI1WE9jd2s1Z0pjSVp1REZEYnd2V2I3UjhiOG52OTBtVnpUWUR3cElKbHVPUy16dEFMcExNLXBYYWvSAecBQVVfeXFMTmtaRTJJX21rbm52djJqb0hJazZxR25ESFJTQ21lS1g1ZnMwbXZ4OEtWN1o2ekJoUGFMNDY4YndUUGwtSmJ5UC1tOWs2MGtQY0oyWldrY0RFVm5TMU9GeW1HbFYtTlg4bGtkenNZbDNXNGpoNjNjQnhSNU16NTdkaUozYVNVcm11aHdvdFh2MjAxWnY0SEZlTmJ4YzNjV1NScXk3dXg3ZGJhckZEaXZiNVhPY3drNWdKY0ladURGRGJ3dldiN1I4YjhudjkwbVZ6VFlEd3BJSmx1T1MtenRBTHBMTS1wWGFr?oc=5) |
+| 4/5 | news content | money habits and mindset | When banks change how they send transaction alerts, it is a great time to audit your own account monitoring habits. | [ICICI Bank to stop SMS alerts for these small-value transactions from January 7 - CNBC TV18](https://news.google.com/rss/articles/CBMiwwFBVV95cUxNTm5XLUdsTjJiSXdNemtEVXAydHZ0eTNOb0lYSlo1aGFUQUxXS0xxX1ZBUXVpNHBhUlpDaWg0MDk1T3NkU1BWckZoYU5fbHBic1Qxd2VSdGVuRGJ1S3RDbDRRTmJKdUdHMmZmamlMeDBjelJ0cVdfbWIwTzdtdmROaVVLMlhVR3NGQUhYbW8yWVd0MUppOG9VTjFCbmNjQ2VlNjhEMm1neXdhN3E4clZLUzFPcmFScEVER2dIWDlYaUpMYkHSAcgBQVVfeXFMTk53XzREd3JMNmRpR0QxbnBvRS03VzJ6NW1PZDExWEFrY05UVEQxRzZxMTRnXzk0N253NXBsbXo5THVkVUNtcF8wR09URXluRE13WFczdnExM2RXTmdla0ppNHo1eHpYUGNDS3RwN2pRczU5aU1nSGtFS3JoN2ZodzlOQjQ4Q2VkUEpzR3dUWENnRU9IRERRQ192WHB6aTV5Wno4bUZwM2ZoT1pTSzVPREYtTlZQZ3JsbTZVQ1RPbDlqMUJfQnZJTGY?oc=5) |
 
 ## General trends
 
-119 popular non-finance trends were read (Google Trends, entertainment / sport / tech news, Wikipedia most-read); these passed the stricter screen (no tragedy, crime, illness, politics, religion or gossip) and fit RXT in a fun way.
+122 popular non-finance trends were read (Google Trends, entertainment / sport / tech news, Wikipedia most-read); these passed the stricter screen (no tragedy, crime, illness, politics, religion or gossip) and fit RXT in a fun way.
 
-| Popular | Fun fit | Topic area | Trend | Link to money | Hook idea |
-|---|---|---|---|---|---|
-| 5/5 | 5/5 | budgeting | [Box office clash meme battle](https://news.google.com/rss/articles/CBMi4wFBVV95cUxQSGM4Q0JTQnRLaTctNEFVQUhKcDlMMmFaSUNOSlRueDBDaVhOR1dBZ3kxdkt0UnNCMmwzUGw2cUhuNWZvWXhzR0h1cmhJOU5Cd1dXMEhlMDlTcHJrcFRkcE9PNVROZDduemw4d0hfbE9wdHdZZ2owSUZEWHQ3UEc3SGM4N0YxVUNKZnBnZzFnYXBTUVNwclpsQlJqS2hFU1NpeFJ3UUFLbEZldEo0aEpxV1BpNF9Ib1pzZk9nTnFPUGozeFpYYjhsRkZoX2ZXaExVSkdfNDFfcXg3cHFMYXBUcDdHQdIB4wFBVV95cUxQSGM4Q0JTQnRLaTctNEFVQUhKcDlMMmFaSUNOSlRueDBDaVhOR1dBZ3kxdkt0UnNCMmwzUGw2cUhuNWZvWXhzR0h1cmhJOU5Cd1dXMEhlMDlTcHJrcFRkcE9PNVROZDduemw4d0hfbE9wdHdZZ2owSUZEWHQ3UEc3SGM4N0YxVUNKZnBnZzFnYXBTUVNwclpsQlJqS2hFU1NpeFJ3UUFLbEZldEo0aEpxV1BpNF9Ib1pzZk9nTnFPUGozeFpYYjhsRkZoX2ZXaExVSkdfNDFfcXg3cHFMYXBUcDdHQQ?oc=5) | Just like you can't watch two movies at once, your budget can't fund every 'must-have' item at once; pick your priority to stay on track. | Expectation vs Reality: Planning your monthly entertainment budget. |
-| 4/5 | 4/5 | money habits and mindset | [Stay humble, focus on the basics](https://news.google.com/rss/articles/CBMiigJBVV95cUxPT09mMkx1aTZ6U0lsdTBjNF9VMGhCMmhROU9kd2h1bWFuclFmZFFqREIyN0xMZjgxZkZFUXJwRFJoUkpfOXNLeFBoVWo5WE1fS3hiV2RabmlFZHdlYUo0S3hlVDhQc1c3YTd3czNZVUxETTFaeW8yV3J0cDlaUHpYMHZSYmdEaGdxT3hESDl2dW1YQ05EVHJKMjdBNEN1RUw2a1dITFZGbGxiLWUyM3kwZUx4Q1Bfb1g5UjRxSzZkUVd3U2ZFTnNnYV9aUjBHdTdPOGk1eXdkbTRJU2N5NnpKOWM0d1lqYTVJd2Yta3ZWazJxdUFySVNITTdBTjE5YWlyR1BiOGJ4ajNzdw?oc=5) | Financial success is built on the same principle as sports; focus on the fundamentals like saving and budgeting, not just chasing the big win. | The secret to winning the long financial game. |
-| 3/5 | 3/5 | financial goals and planning | [Focusing on progress over past results](https://news.google.com/rss/articles/CBMipwFBVV95cUxNZFBVaFhkcFFqaFhpMXNRUjRLcmVCYnZmZk9iN1pDLUxoeUJlaE1DMjU1ck1PNWd2TzRDZnBGNk8zeEZ6d2h6QUg3Tzk2RFo5SDdlNU9ZVDZsSGNTWXdvUEtOM3UwckttRmxvZ3R0TWY3ajg2dmNsbk9ZWlhHd3pneFVvYXVDSmFRZDZvMlFmRFBfWTF0VnJ4SmhCWkNpOWNaTDVDTUM0Yw?oc=5) | Financial goals work best when you don't dwell on past spending mistakes but focus on building consistent, better habits starting today. | Stop dwelling on yesterday's financial mistakes. |
+None today.
 
 ## What is working for similar accounts
 
