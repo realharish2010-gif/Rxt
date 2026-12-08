@@ -1,0 +1,25 @@
+{
+ "duration": 12.0,
+ "lines": [
+  {
+   "t": 0.25,
+   "say": "Six dishes for him. Dal for me."
+  },
+  {
+   "t": 2.41,
+   "say": "My dal? Two hundred rupees."
+  },
+  {
+   "t": 4.56,
+   "say": "The bill? Twelve hundred."
+  },
+  {
+   "t": 6.27,
+   "say": "And then he says... let's split it equally?"
+  },
+  {
+   "t": 9.14,
+   "say": "That's four hundred extra. For dal!"
+  }
+ ]
+}
