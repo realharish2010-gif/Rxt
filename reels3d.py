@@ -326,20 +326,15 @@ def sfx(kind, rng, length=1.0):
 
 
 def soundtrack(info, seed, out):
-    """Music (a track in assets/music/ if present, else generated at the scene's tempo) plus sound
-    effects on every event; the music dips right before a reveal so the hit lands."""
+    """Music (Harish's own tracks from the music library, music_library.py; the generated beat at the
+    scene's tempo only if none can be used) plus sound effects on every event; the music dips right
+    before a reveal so the hit lands."""
+    import music_library
     d = info["duration"]
     n = int(d * SR)
     rng = np.random.default_rng(seed)
-    tracks = sorted(p for p in (ROOT / "assets" / "music").glob("*") if p.suffix.lower() in (".mp3", ".wav", ".m4a", ".ogg"))
-    if tracks:
-        pick = random.Random(seed).choice(tracks)
-        r = subprocess.run(["ffmpeg", "-v", "error", "-i", str(pick), "-f", "f32le", "-ac", "1", "-ar", str(SR), "-"],
-                           capture_output=True, check=True)
-        bed = np.frombuffer(r.stdout, dtype=np.float32).copy()
-        bed = np.tile(bed, n // max(1, len(bed)) + 1)[:n]
-        name = pick.name
-    else:
+    bed, name = music_library.bed(info, seed, SR, pathlib.Path(out).parent)
+    if bed is None:
         bed, style = music(d, info.get("bpm") or 120, seed, (info.get("music") or {}).get("style"))
         name = f"generated ({style}, {info.get('bpm') or 120} bpm)"
     bed = bed[:n] if len(bed) >= n else np.pad(bed, (0, n - len(bed)))
@@ -624,6 +619,13 @@ def brief(chosen, history, remake=None):
         lines.append(reels_blender.restyle_block(chosen["restyle"]))
     if remake:
         lines.append(f"Remake a proven post as a Reel (same core idea, new video): topic {remake.get('topic')!r}, hook {remake.get('hook')!r}")
+    try:  # Harish's music library (2026-12-08): Claude picks the track that fits
+        import music_library
+        tune = music_library.prompt_block((chosen.get("genre") or {}).get("id"))
+        if tune:
+            lines.append(tune)
+    except Exception as e:
+        print(f"::warning::music library: {e}")
     if chosen.get("restyle"):  # same story again: no "pick something fresh" lists
         return "\n".join(lines)
     past = [h for h in history if h.get("format") == "reel"][-12:]
@@ -815,6 +817,9 @@ def build(history, chosen, ask, outdir, remake=None, director=None, scene_name="
     if switch in (best, light) and first == best:
         first, light = switch, (light if switch == best else best)
         print(f"Reel model chosen on the dashboard: {first} (retry with {light})")
+    outdir.mkdir(parents=True, exist_ok=True)
+    if chosen.get("genre"):  # the music library matches tracks to the genre
+        (outdir / "genre.json").write_text(json.dumps({"genre": chosen["genre"]["id"]}) + "\n")
     feedback = ""
     start = time.time()
     for attempt, model in enumerate([first, light]):
