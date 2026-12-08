@@ -1,10 +1,9 @@
 # Trend intelligence
 
-Updated 2026-12-08 05:28 UTC. 190 fresh headlines and search trends were read; the ones below passed the safety screen (word blocklist + a Gemini check against the brand rules).
+Updated 2026-12-08 07:12 UTC. 187 fresh headlines and search trends were read; the ones below passed the safety screen (word blocklist + a Gemini check against the brand rules).
 
 > **Notes:**
 > - Gemini trend screen failed: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
-> - Gemini general trend screen failed: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
 
 ## Usable timely topics
 
@@ -12,9 +11,13 @@ None today.
 
 ## General trends
 
-122 popular non-finance trends were read (Google Trends, entertainment / sport / tech news, Wikipedia most-read); these passed the stricter screen (no tragedy, crime, illness, politics, religion or gossip) and fit RXT in a fun way.
+119 popular non-finance trends were read (Google Trends, entertainment / sport / tech news, Wikipedia most-read); these passed the stricter screen (no tragedy, crime, illness, politics, religion or gossip) and fit RXT in a fun way.
 
-None today.
+| Popular | Fun fit | Topic area | Trend | Link to money | Hook idea |
+|---|---|---|---|---|---|
+| 5/5 | 5/5 | budgeting | [Box office clash meme battle](https://news.google.com/rss/articles/CBMi4wFBVV95cUxQSGM4Q0JTQnRLaTctNEFVQUhKcDlMMmFaSUNOSlRueDBDaVhOR1dBZ3kxdkt0UnNCMmwzUGw2cUhuNWZvWXhzR0h1cmhJOU5Cd1dXMEhlMDlTcHJrcFRkcE9PNVROZDduemw4d0hfbE9wdHdZZ2owSUZEWHQ3UEc3SGM4N0YxVUNKZnBnZzFnYXBTUVNwclpsQlJqS2hFU1NpeFJ3UUFLbEZldEo0aEpxV1BpNF9Ib1pzZk9nTnFPUGozeFpYYjhsRkZoX2ZXaExVSkdfNDFfcXg3cHFMYXBUcDdHQdIB4wFBVV95cUxQSGM4Q0JTQnRLaTctNEFVQUhKcDlMMmFaSUNOSlRueDBDaVhOR1dBZ3kxdkt0UnNCMmwzUGw2cUhuNWZvWXhzR0h1cmhJOU5Cd1dXMEhlMDlTcHJrcFRkcE9PNVROZDduemw4d0hfbE9wdHdZZ2owSUZEWHQ3UEc3SGM4N0YxVUNKZnBnZzFnYXBTUVNwclpsQlJqS2hFU1NpeFJ3UUFLbEZldEo0aEpxV1BpNF9Ib1pzZk9nTnFPUGozeFpYYjhsRkZoX2ZXaExVSkdfNDFfcXg3cHFMYXBUcDdHQQ?oc=5) | Just like you can't watch two movies at once, your budget can't fund every 'must-have' item at once; pick your priority to stay on track. | Expectation vs Reality: Planning your monthly entertainment budget. |
+| 4/5 | 4/5 | money habits and mindset | [Stay humble, focus on the basics](https://news.google.com/rss/articles/CBMiigJBVV95cUxPT09mMkx1aTZ6U0lsdTBjNF9VMGhCMmhROU9kd2h1bWFuclFmZFFqREIyN0xMZjgxZkZFUXJwRFJoUkpfOXNLeFBoVWo5WE1fS3hiV2RabmlFZHdlYUo0S3hlVDhQc1c3YTd3czNZVUxETTFaeW8yV3J0cDlaUHpYMHZSYmdEaGdxT3hESDl2dW1YQ05EVHJKMjdBNEN1RUw2a1dITFZGbGxiLWUyM3kwZUx4Q1Bfb1g5UjRxSzZkUVd3U2ZFTnNnYV9aUjBHdTdPOGk1eXdkbTRJU2N5NnpKOWM0d1lqYTVJd2Yta3ZWazJxdUFySVNITTdBTjE5YWlyR1BiOGJ4ajNzdw?oc=5) | Financial success is built on the same principle as sports; focus on the fundamentals like saving and budgeting, not just chasing the big win. | The secret to winning the long financial game. |
+| 3/5 | 3/5 | financial goals and planning | [Focusing on progress over past results](https://news.google.com/rss/articles/CBMipwFBVV95cUxNZFBVaFhkcFFqaFhpMXNRUjRLcmVCYnZmZk9iN1pDLUxoeUJlaE1DMjU1ck1PNWd2TzRDZnBGNk8zeEZ6d2h6QUg3Tzk2RFo5SDdlNU9ZVDZsSGNTWXdvUEtOM3UwckttRmxvZ3R0TWY3ajg2dmNsbk9ZWlhHd3pneFVvYXVDSmFRZDZvMlFmRFBfWTF0VnJ4SmhCWkNpOWNaTDVDTUM0Yw?oc=5) | Financial goals work best when you don't dwell on past spending mistakes but focus on building consistent, better habits starting today. | Stop dwelling on yesterday's financial mistakes. |
 
 ## What is working for similar accounts
 

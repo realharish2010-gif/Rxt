@@ -1,9 +1,56 @@
 {
-  "updated": "2026-12-08T05:28:02+00:00",
-  "candidates": 190,
+  "updated": "2026-12-08T07:12:14+00:00",
+  "candidates": 187,
   "picks": [],
-  "general_candidates": 122,
-  "general_picks": [],
+  "general_candidates": 119,
+  "general_picks": [
+    {
+      "id": "gt-dunesday-takes-over-marvel-or-dune-internet-turns-decembe",
+      "kind": "general",
+      "format": "general trends",
+      "headline": "Box office clash meme battle",
+      "story": "Dunesday Takes Over: Marvel Or Dune? Internet Turns Decembers Biggest Box Office Clash Into A Meme Battle - Free Press Journal",
+      "source": "Free Press Journal",
+      "link": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxQSGM4Q0JTQnRLaTctNEFVQUhKcDlMMmFaSUNOSlRueDBDaVhOR1dBZ3kxdkt0UnNCMmwzUGw2cUhuNWZvWXhzR0h1cmhJOU5Cd1dXMEhlMDlTcHJrcFRkcE9PNVROZDduemw4d0hfbE9wdHdZZ2owSUZEWHQ3UEc3SGM4N0YxVUNKZnBnZzFnYXBTUVNwclpsQlJqS2hFU1NpeFJ3UUFLbEZldEo0aEpxV1BpNF9Ib1pzZk9nTnFPUGozeFpYYjhsRkZoX2ZXaExVSkdfNDFfcXg3cHFMYXBUcDdHQdIB4wFBVV95cUxQSGM4Q0JTQnRLaTctNEFVQUhKcDlMMmFaSUNOSlRueDBDaVhOR1dBZ3kxdkt0UnNCMmwzUGw2cUhuNWZvWXhzR0h1cmhJOU5Cd1dXMEhlMDlTcHJrcFRkcE9PNVROZDduemw4d0hfbE9wdHdZZ2owSUZEWHQ3UEc3SGM4N0YxVUNKZnBnZzFnYXBTUVNwclpsQlJqS2hFU1NpeFJ3UUFLbEZldEo0aEpxV1BpNF9Ib1pzZk9nTnFPUGozeFpYYjhsRkZoX2ZXaExVSkdfNDFfcXg3cHFMYXBUcDdHQQ?oc=5",
+      "published": "2026-12-06T03:30:00+00:00",
+      "traffic": "",
+      "topic_area": "budgeting",
+      "why_popular": "The internet is turning the massive box office competition between Marvel and Dune into a viral meme battle.",
+      "bridge": "Just like you can't watch two movies at once, your budget can't fund every 'must-have' item at once; pick your priority to stay on track.",
+      "hook": "Expectation vs Reality: Planning your monthly entertainment budget.",
+      "meme_format": "Expectation vs reality",
+      "facts": [
+        "December features a major box office clash.",
+        "Social media is driving a meme battle between the two movie franchises."
+      ],
+      "avoid": "Do not imply that you should spend all your savings on cinema tickets.",
+      "relevance": 5,
+      "fun": 5
+    },
+    {
+      "id": "gt-an-seyoung-chases-record-12th-title-of-year-at-2026-bwf-w",
+      "kind": "general",
+      "format": "general trends",
+      "headline": "Focusing on progress over past results",
+      "story": "An Seyoung chases record 12th title of year at 2026 BWF World Tour Finals – stars to follow, schedule and how to watch live - Olympics",
+      "source": "Olympics",
+      "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNZFBVaFhkcFFqaFhpMXNRUjRLcmVCYnZmZk9iN1pDLUxoeUJlaE1DMjU1ck1PNWd2TzRDZnBGNk8zeEZ6d2h6QUg3Tzk2RFo5SDdlNU9ZVDZsSGNTWXdvUEtOM3UwckttRmxvZ3R0TWY3ajg2dmNsbk9ZWlhHd3pneFVvYXVDSmFRZDZvMlFmRFBfWTF0VnJ4SmhCWkNpOWNaTDVDTUM0Yw?oc=5",
+      "published": "2026-12-07T12:18:00+00:00",
+      "traffic": "",
+      "topic_area": "financial goals and planning",
+      "why_popular": "Top athletes are finding success by not dwelling on the past and keeping their eyes on the next title.",
+      "bridge": "Financial goals work best when you don't dwell on past spending mistakes but focus on building consistent, better habits starting today.",
+      "hook": "Stop dwelling on yesterday's financial mistakes.",
+      "meme_format": "Main character energy",
+      "facts": [
+        "An Seyoung is chasing a record 12th title this year.",
+        "Success is attributed to not dwelling on the past."
+      ],
+      "avoid": "Do not use the athlete's specific sports performance to promise future financial returns.",
+      "relevance": 3,
+      "fun": 3
+    }
+  ],
   "patterns": {
     "hints": {
       "content_type": [],
@@ -202,8 +249,7 @@
     "looked_at": 150
   },
   "errors": [
-    "Gemini trend screen failed: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
-    "Gemini general trend screen failed: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    "Gemini trend screen failed: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
   ],
   "used": [
     "2-years-to-sell-a-home-inventory-pile-up-raises-warning-sign",
@@ -213,6 +259,7 @@
     "child-s-education-fund-where-to-invest-how-much-to-save-and",
     "gt-bride-and-groom-make-spectacular-entry-at-venue-inside-gi",
     "gt-saif-ali-khan-s-23-year-old-sweater-has-kareena-kapoor-kh",
+    "gt-stay-humble-focus-on-cricket-vaibhav-sooryavanshi-reveal",
     "gt-who-is-sujal-jaiswar-meet-the-creator-behind-instagram-s",
     "gt-youtube-s-official-gta-6-release-day-numbers-are-staggeri",
     "how-much-salary-hike-do-you-need-to-beat-inflation-in-india",
