@@ -929,5 +929,32 @@
     "forced": true,
     "run_id": "47994295493",
     "at": "2026-12-08T06:52:35+00:00"
+  },
+  {
+    "day": "2026-12-08",
+    "folder": "2026-12-08_071226",
+    "topic": "Fundamentals of long-term financial success",
+    "template": "ribbon",
+    "hook": "Want to win the long financial game?",
+    "content_type": "general trends",
+    "hook_style": "direct question",
+    "topic_area": "money habits and mindset",
+    "angle": "general trends",
+    "trend": {
+      "id": "gt-stay-humble-focus-on-cricket-vaibhav-sooryavanshi-reveal",
+      "headline": "Stay humble, focus on the basics",
+      "source": "The Times of India",
+      "link": "https://news.google.com/rss/articles/CBMiigJBVV95cUxPT09mMkx1aTZ6U0lsdTBjNF9VMGhCMmhROU9kd2h1bWFuclFmZFFqREIyN0xMZjgxZkZFUXJwRFJoUkpfOXNLeFBoVWo5WE1fS3hiV2RabmlFZHdlYUo0S3hlVDhQc1c3YTd3czNZVUxETTFaeW8yV3J0cDlaUHpYMHZSYmdEaGdxT3hESDl2dW1YQ05EVHJKMjdBNEN1RUw2a1dITFZGbGxiLWUyM3kwZUx4Q1Bfb1g5UjRxSzZkUVd3U2ZFTnNnYV9aUjBHdTdPOGk1eXdkbTRJU2N5NnpKOWM0d1lqYTVJd2Yta3ZWazJxdUFySVNITTdBTjE5YWlyR1BiOGJ4ajNzdw?oc=5",
+      "published": "2026-12-08T05:57:00+00:00",
+      "format": "general trends"
+    },
+    "slot": "extra",
+    "post_time": "12:41",
+    "local_day": "2026-12-08",
+    "format": "carousel",
+    "media_id": "17905087539610033",
+    "forced": true,
+    "run_id": "48008393548",
+    "at": "2026-12-08T07:13:43+00:00"
   }
 ]
