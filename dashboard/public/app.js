@@ -535,6 +535,7 @@
       const autoReel = picked.format === "reel" || (picked.format === "auto" && (reelCfg.slots || []).includes(out.slot));
       if (usesOurs) { /* nothing is made, the upload is posted */ } else if (format === "reel" || (format === "auto" && autoReel)) {
         out.notes.push("Reels take about 10 to 15 minutes to make, check and upload.");
+        if (format === "reel") out.notes.push("You picked a Reel, so it's made even if the week's Claude budget is spent (the lighter model makes it then), and uses more of your Claude plan.");
         if (format === "auto" && picked.format === "reel") out.notes.push(`The slot plan gives the ${out.slot} slot a Reel. If Claude can't make one (weekly budget, login), it posts a carousel.`);
         if (format === "reel" && picked.format !== "reel" && reelsToday >= (reelCfg.per_day || 1)) out.warnings.push(`A Reel already went out today (the plan is ${reelCfg.per_day || 1} a day).`);
       } else out.notes.push("Carousels usually take about 5 minutes to make and publish.");
