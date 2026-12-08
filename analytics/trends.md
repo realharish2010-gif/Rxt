@@ -1,12 +1,10 @@
 # Trend intelligence
 
-Updated 2026-12-08 04:15 UTC. 171 fresh headlines and search trends were read; the ones below passed the safety screen (word blocklist + a Gemini check against the brand rules).
+Updated 2026-12-08 05:28 UTC. 190 fresh headlines and search trends were read; the ones below passed the safety screen (word blocklist + a Gemini check against the brand rules).
 
 > **Notes:**
-> - Feed failed (https://news.google.com/rss/search?q=personal%20finance%20India%20when%3A3d&hl=e): 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=personal%20finance%20India%20when%3A3d&hl=en-IN&gl=IN&ceid=IN:en
 > - Gemini trend screen failed: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
 > - Gemini general trend screen failed: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
-> - Gemini pattern tagging failed: Server disconnected without sending a response.
 
 ## Usable timely topics
 
@@ -14,7 +12,7 @@ None today.
 
 ## General trends
 
-125 popular non-finance trends were read (Google Trends, entertainment / sport / tech news, Wikipedia most-read); these passed the stricter screen (no tragedy, crime, illness, politics, religion or gossip) and fit RXT in a fun way.
+122 popular non-finance trends were read (Google Trends, entertainment / sport / tech news, Wikipedia most-read); these passed the stricter screen (no tragedy, crime, illness, politics, religion or gossip) and fit RXT in a fun way.
 
 None today.
 

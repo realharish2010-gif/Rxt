@@ -758,5 +758,24 @@
     "reel_format": "Scam exposed: a smooth stranger pitches, two red flags show, he gets caught in the act",
     "slot": "evening",
     "post_time": "21:00"
+  },
+  {
+    "day": "2026-12-08",
+    "topic": "Saving first for a Diwali phone instead of a 12-EMI flash-sale deal",
+    "template": "reel",
+    "content_type": "worked example with numbers",
+    "hook_style": "common mistake",
+    "topic_area": "budgeting",
+    "angle": "educational",
+    "format": "reel",
+    "hook": "THIS DIWALI\u2026 \u20b924,000 PHONE. ZERO EMIs?",
+    "local_day": "2026-12-08",
+    "reel_genre": "trailer-parody",
+    "reel_visual_style": "coin-city",
+    "reel_engine": "blender",
+    "reel_director": "claude",
+    "reel_format": "Movie trailer parody",
+    "slot": "extra",
+    "post_time": "10:56"
   }
 ]

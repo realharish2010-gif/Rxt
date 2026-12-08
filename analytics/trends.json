@@ -1,8 +1,8 @@
 {
-  "updated": "2026-12-08T04:15:12+00:00",
-  "candidates": 171,
+  "updated": "2026-12-08T05:28:02+00:00",
+  "candidates": 190,
   "picks": [],
-  "general_candidates": 125,
+  "general_candidates": 122,
   "general_picks": [],
   "patterns": {
     "hints": {
@@ -202,10 +202,8 @@
     "looked_at": 150
   },
   "errors": [
-    "Feed failed (https://news.google.com/rss/search?q=personal%20finance%20India%20when%3A3d&hl=e): 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=personal%20finance%20India%20when%3A3d&hl=en-IN&gl=IN&ceid=IN:en",
     "Gemini trend screen failed: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
-    "Gemini general trend screen failed: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
-    "Gemini pattern tagging failed: Server disconnected without sending a response."
+    "Gemini general trend screen failed: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
   ],
   "used": [
     "2-years-to-sell-a-home-inventory-pile-up-raises-warning-sign",

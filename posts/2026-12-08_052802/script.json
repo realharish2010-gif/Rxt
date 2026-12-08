@@ -1,0 +1,399 @@
+{
+  "topic": "Saving first for a Diwali phone instead of a 12-EMI flash-sale deal",
+  "scenes": [
+    {
+      "type": "hook",
+      "say": "THIS DIWALI… ₹24,000 PHONE. ZERO EMIs?",
+      "text": "THIS DIWALI… ₹24,000 PHONE. ZERO EMIs?"
+    },
+    {
+      "type": "statement",
+      "say": "THIS DIWALI…",
+      "text": "THIS DIWALI…"
+    },
+    {
+      "type": "statement",
+      "say": "₹24,000 PHONE.",
+      "text": "₹24,000 PHONE."
+    },
+    {
+      "type": "statement",
+      "say": "ZERO EMIs?",
+      "text": "ZERO EMIs?"
+    },
+    {
+      "type": "statement",
+      "say": "BUDDY WANTS",
+      "text": "BUDDY WANTS"
+    },
+    {
+      "type": "statement",
+      "say": "THAT PHONE.",
+      "text": "THAT PHONE."
+    },
+    {
+      "type": "statement",
+      "say": "BUT THE FLASH",
+      "text": "BUT THE FLASH"
+    },
+    {
+      "type": "statement",
+      "say": "SALE ENDS",
+      "text": "SALE ENDS"
+    },
+    {
+      "type": "statement",
+      "say": "TONIGHT.",
+      "text": "TONIGHT."
+    },
+    {
+      "type": "statement",
+      "say": "PHONE ON 12 EMIs:",
+      "text": "PHONE ON 12 EMIs:"
+    },
+    {
+      "type": "statement",
+      "say": "₹2,000",
+      "text": "₹2,000"
+    },
+    {
+      "type": "statement",
+      "say": "a month from his salary",
+      "text": "a month from his salary"
+    },
+    {
+      "type": "statement",
+      "say": "EMI = monthly instalment",
+      "text": "EMI = monthly instalment"
+    },
+    {
+      "type": "statement",
+      "say": "ONE CHOICE.",
+      "text": "ONE CHOICE."
+    },
+    {
+      "type": "statement",
+      "say": "EVERY SALARY DAY:",
+      "text": "EVERY SALARY DAY:"
+    },
+    {
+      "type": "statement",
+      "say": "₹2,000 INTO",
+      "text": "₹2,000 INTO"
+    },
+    {
+      "type": "statement",
+      "say": "THE PHONE FUND",
+      "text": "THE PHONE FUND"
+    },
+    {
+      "type": "statement",
+      "say": "12 MONTHS",
+      "text": "12 MONTHS"
+    },
+    {
+      "type": "statement",
+      "say": "LATER…",
+      "text": "LATER…"
+    },
+    {
+      "type": "statement",
+      "say": "12 × ₹2,000 =",
+      "text": "12 × ₹2,000 ="
+    },
+    {
+      "type": "statement",
+      "say": "₹24,000",
+      "text": "₹24,000"
+    },
+    {
+      "type": "statement",
+      "say": "PAID IN FULL. ZERO EMIs.",
+      "text": "PAID IN FULL. ZERO EMIs."
+    },
+    {
+      "type": "statement",
+      "say": "THE PHONE FUND",
+      "text": "THE PHONE FUND"
+    },
+    {
+      "type": "statement",
+      "say": "COMING SOON TO",
+      "text": "COMING SOON TO"
+    },
+    {
+      "type": "statement",
+      "say": "YOUR BANK ACCOUNT",
+      "text": "YOUR BANK ACCOUNT"
+    },
+    {
+      "type": "statement",
+      "say": "WHICH MOVIE",
+      "text": "WHICH MOVIE"
+    },
+    {
+      "type": "statement",
+      "say": "HAVE YOU LIVED?",
+      "text": "HAVE YOU LIVED?"
+    },
+    {
+      "type": "statement",
+      "say": "FLASH SALE",
+      "text": "FLASH SALE"
+    },
+    {
+      "type": "statement",
+      "say": "PHONE FUND",
+      "text": "PHONE FUND"
+    },
+    {
+      "type": "statement",
+      "say": "FOLLOW RXT FOR BETTER",
+      "text": "FOLLOW RXT FOR BETTER"
+    },
+    {
+      "type": "statement",
+      "say": "FINANCIAL HEALTH",
+      "text": "FINANCIAL HEALTH"
+    },
+    {
+      "type": "cta",
+      "say": "Follow RXT for better financial health",
+      "text": "Follow RXT for better financial health"
+    }
+  ],
+  "caption": "Which money movie have you lived: THE FLASH SALE or THE PHONE FUND? 🎬\nBuddy wanted a ₹24,000 phone and had nothing saved. Instead of 12 EMIs of ₹2,000 a month from his salary, he put ₹2,000 into a phone fund every salary day: 12 × ₹2,000 = ₹24,000.\nA hypothetical example with plain saving maths. Educational only.\nFollow RXT for better financial health.\n#personalfinance #savingmoney #diwali #moneytips #rxt",
+  "format": "Movie trailer parody",
+  "meta": {
+    "topic": "Saving first for a Diwali phone instead of a 12-EMI flash-sale deal",
+    "format": "Movie trailer parody",
+    "idea": "An everyday Diwali flash-sale temptation told as an epic movie trailer: a looming red clock is the villain, one choice is the climax, a 12-coin phone fund is the hero's winning move, and the title drop says 'coming soon to your bank account'.",
+    "set": "A Diwali-eve shopping lane at night: wet road strung with fairy lights and glowing lanterns, a rangoli and diyas on the crossing, a phone on a lit pedestal and a dark giant clock sign over the lane that turns red",
+    "spine": "Buddy wants a ₹24,000 phone this Diwali but has nothing saved, BUT the flash-sale clock says the sale ends tonight and offers 12 EMIs of ₹2,000 a month from his salary, SO he faces one choice, SO he lets the sale go and puts ₹2,000 into a phone fund every salary day, SO 12 months later the stack is 12 x ₹2,000 = ₹24,000, SO he buys the phone paid in full with zero EMIs.",
+    "hook": "THIS DIWALI… ₹24,000 PHONE. ZERO EMIs?",
+    "on_screen": [
+      "THIS DIWALI…",
+      "₹24,000 PHONE.",
+      "ZERO EMIs?",
+      "BUDDY WANTS",
+      "THAT PHONE.",
+      "BUT THE FLASH",
+      "SALE ENDS",
+      "TONIGHT.",
+      "PHONE ON 12 EMIs:",
+      "₹2,000",
+      "a month from his salary",
+      "EMI = monthly instalment",
+      "ONE CHOICE.",
+      "EVERY SALARY DAY:",
+      "₹2,000 INTO",
+      "THE PHONE FUND",
+      "12 MONTHS",
+      "LATER…",
+      "12 × ₹2,000 =",
+      "₹24,000",
+      "PAID IN FULL. ZERO EMIs.",
+      "THE PHONE FUND",
+      "COMING SOON TO",
+      "YOUR BANK ACCOUNT",
+      "WHICH MOVIE",
+      "HAVE YOU LIVED?",
+      "FLASH SALE",
+      "PHONE FUND",
+      "FOLLOW RXT FOR BETTER",
+      "FINANCIAL HEALTH"
+    ],
+    "cta": "Follow RXT for better financial health",
+    "caption": "Which money movie have you lived: THE FLASH SALE or THE PHONE FUND? 🎬\nBuddy wanted a ₹24,000 phone and had nothing saved. Instead of 12 EMIs of ₹2,000 a month from his salary, he put ₹2,000 into a phone fund every salary day: 12 × ₹2,000 = ₹24,000.\nA hypothetical example with plain saving maths. Educational only.\nFollow RXT for better financial health.\n#personalfinance #savingmoney #diwali #moneytips #rxt",
+    "timeline": {
+      "duration": 24.0,
+      "bpm": 110,
+      "music": {
+        "style": "trap"
+      },
+      "cover": 17.6,
+      "events": [
+        {
+          "t": 0,
+          "kind": "impact"
+        },
+        {
+          "t": 0.13,
+          "kind": "impact",
+          "gain": 0.7
+        },
+        {
+          "t": 0.27,
+          "kind": "impact",
+          "gain": 0.8
+        },
+        {
+          "t": 2.55,
+          "kind": "whoosh"
+        },
+        {
+          "t": 2.8,
+          "kind": "ding"
+        },
+        {
+          "t": 4.1,
+          "kind": "riser",
+          "len": 0.5
+        },
+        {
+          "t": 4.6,
+          "kind": "boom"
+        },
+        {
+          "t": 4.9,
+          "kind": "buzz",
+          "gain": 0.5
+        },
+        {
+          "t": 6.62,
+          "kind": "whoosh"
+        },
+        {
+          "t": 6.7,
+          "kind": "tick"
+        },
+        {
+          "t": 7.2,
+          "kind": "tick"
+        },
+        {
+          "t": 7.7,
+          "kind": "tick"
+        },
+        {
+          "t": 8.2,
+          "kind": "tick"
+        },
+        {
+          "t": 8.7,
+          "kind": "tick"
+        },
+        {
+          "t": 9.2,
+          "kind": "sad",
+          "gain": 0.6
+        },
+        {
+          "t": 9.5,
+          "kind": "scratch"
+        },
+        {
+          "t": 9.65,
+          "kind": "thunk"
+        },
+        {
+          "t": 11.83,
+          "kind": "clink",
+          "gain": 0.8
+        },
+        {
+          "t": 12.1,
+          "kind": "clink",
+          "gain": 0.8
+        },
+        {
+          "t": 12.37,
+          "kind": "clink",
+          "gain": 0.8
+        },
+        {
+          "t": 12.67,
+          "kind": "clink",
+          "gain": 0.8
+        },
+        {
+          "t": 13.03,
+          "kind": "clink",
+          "gain": 0.8
+        },
+        {
+          "t": 13.2,
+          "kind": "clink",
+          "gain": 0.8
+        },
+        {
+          "t": 13.47,
+          "kind": "clink",
+          "gain": 0.8
+        },
+        {
+          "t": 13.73,
+          "kind": "clink",
+          "gain": 0.8
+        },
+        {
+          "t": 14.0,
+          "kind": "clink",
+          "gain": 0.8
+        },
+        {
+          "t": 14.3,
+          "kind": "clink",
+          "gain": 0.8
+        },
+        {
+          "t": 14.57,
+          "kind": "clink",
+          "gain": 0.8
+        },
+        {
+          "t": 14.83,
+          "kind": "clink",
+          "gain": 0.8
+        },
+        {
+          "t": 14.9,
+          "kind": "whoosh"
+        },
+        {
+          "t": 15.0,
+          "kind": "pop"
+        },
+        {
+          "t": 16.0,
+          "kind": "riser",
+          "len": 0.8
+        },
+        {
+          "t": 16.85,
+          "kind": "reveal"
+        },
+        {
+          "t": 16.9,
+          "kind": "cash"
+        },
+        {
+          "t": 17.0,
+          "kind": "ding"
+        },
+        {
+          "t": 19.55,
+          "kind": "whoosh"
+        },
+        {
+          "t": 19.65,
+          "kind": "boom"
+        },
+        {
+          "t": 21.45,
+          "kind": "pop"
+        },
+        {
+          "t": 21.6,
+          "kind": "pop",
+          "gain": 0.7
+        },
+        {
+          "t": 22.4,
+          "kind": "ding",
+          "gain": 0.6
+        }
+      ]
+    }
+  }
+}
