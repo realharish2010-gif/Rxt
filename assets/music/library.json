@@ -63,6 +63,28 @@
    "bpm": 120,
    "notes": "laid-back ~60 BPM feel (120 double-time); even energy start to end, no builds or drops; 1:07, loops",
    "source": "Harish's upload"
+  },
+  {
+   "id": "highlight-reel",
+   "file": "highlight-reel.m4a.enc",
+   "seconds": 63,
+   "title": "Highlight Reel",
+   "genres": [
+    "plot-twist",
+    "survive-the-month",
+    "trailer-parody"
+   ],
+   "moods": [
+    "hype",
+    "upbeat",
+    "driving",
+    "energetic",
+    "bright"
+   ],
+   "energy": "high",
+   "bpm": 129,
+   "notes": "quiet first 12 s, hits hard at ~0:15 and stays full to the end; bass-heavy; 1:03",
+   "source": "Harish's upload"
   }
  ]
 }
