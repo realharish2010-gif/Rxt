@@ -22,6 +22,27 @@
    "bpm": 94,
    "notes": "bass-heavy, minor key; strong from 0:10, breakdown 0:50-1:30, back to full 1:35-2:10",
    "source": "Harish's upload"
+  },
+  {
+   "id": "blessed",
+   "file": "blessed.m4a.enc",
+   "seconds": 129,
+   "title": "Blessed",
+   "genres": [
+    "desi-family-drama",
+    "relatable-skit",
+    "time-traveller"
+   ],
+   "moods": [
+    "indian",
+    "desi",
+    "warm",
+    "feel-good"
+   ],
+   "energy": "mid",
+   "bpm": 80,
+   "notes": "Indian music (Harish); major key, steady; full from 0:20, dip 0:50-1:05, full again 1:10-2:05",
+   "source": "Harish's upload"
   }
  ]
 }
