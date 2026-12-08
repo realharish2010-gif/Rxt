@@ -1,0 +1,24 @@
+name: Voice sample with music (temporary)
+on:
+  push:
+    branches: [claude/project-thread-fj3cn0]
+    paths: [voice_samples/andrew_music.py, .github/workflows/voice-samples.yml]
+permissions:
+  contents: write
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null && pip install -q -r requirements.txt
+      - name: Make
+        env:
+          MUSIC_KEY: ${{ secrets.MUSIC_KEY }}
+        run: python voice_samples/andrew_music.py 2>&1 | tee voice_samples/log.txt; mkdir -p voice_samples/out; cp voice_samples/log.txt voice_samples/out/
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f voice_samples/out && git commit -m "Andrew + music sample" && git push
