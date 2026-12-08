@@ -816,5 +816,22 @@
     "media_id": "18124821218065305",
     "forced": false,
     "at": "2026-12-07T14:30:37+00:00"
+  },
+  {
+    "day": "2026-12-08",
+    "folder": "2026-12-08_005805",
+    "topic": "I'm the richest guy in this town \ud83d\ude0e\ud83d\udcb0",
+    "template": "own upload",
+    "hook": "I'm the richest guy in this town \ud83d\ude0e\ud83d\udcb0",
+    "angle": "general trends",
+    "slot": "morning",
+    "post_time": "09:30",
+    "local_day": "2026-12-08",
+    "format": "reel",
+    "reel_style": "ready-made",
+    "source": "upload",
+    "media_id": "18105747578651656",
+    "forced": false,
+    "at": "2026-12-08T00:59:29+00:00"
   }
 ]
