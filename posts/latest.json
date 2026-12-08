@@ -8,7 +8,7 @@
   "topic_area": "budgeting",
   "angle": "educational",
   "format": "reel",
-  "hook": "THIS DIWALI… ₹24,000 PHONE. ZERO EMIs?",
+  "hook": "THIS DIWALI\u2026 \u20b924,000 PHONE. ZERO EMIs?",
   "local_day": "2026-12-08",
   "reel_genre": "trailer-parody",
   "reel_visual_style": "coin-city",
@@ -28,7 +28,7 @@
     "style": "3D Coin City (chosen on New post)",
     "idea": "Claude invents a new Reel in the genre 'Movie trailer parody' (chosen on New post)"
   },
-  "caption": "Which money movie have you lived: THE FLASH SALE or THE PHONE FUND? 🎬\nBuddy wanted a ₹24,000 phone and had nothing saved. Instead of 12 EMIs of ₹2,000 a month from his salary, he put ₹2,000 into a phone fund every salary day: 12 × ₹2,000 = ₹24,000.\nA hypothetical example with plain saving maths. Educational only.\nFollow RXT for better financial health.\n#personalfinance #savingmoney #diwali #moneytips #rxt\n\nEducational content only. This is not personalised financial advice.",
+  "caption": "Which money movie have you lived: THE FLASH SALE or THE PHONE FUND? \ud83c\udfac\nBuddy wanted a \u20b924,000 phone and had nothing saved. Instead of 12 EMIs of \u20b92,000 a month from his salary, he put \u20b92,000 into a phone fund every salary day: 12 \u00d7 \u20b92,000 = \u20b924,000.\nA hypothetical example with plain saving maths. Educational only.\nFollow RXT for better financial health.\n#personalfinance #savingmoney #diwali #moneytips #rxt\n\nEducational content only. This is not personalised financial advice.",
   "cover_ms": 17600,
   "render": {
     "duration": 24.0,
@@ -47,5 +47,5 @@
     "model": "sonnet"
   },
   "run_id": "47994295493",
-  "posted": false
+  "posted": true
 }
