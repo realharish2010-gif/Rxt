@@ -691,6 +691,12 @@ def pick_model():
     if spent < budget:
         print("::notice::The week's Claude budget is getting tight; the lighter model directs today")
         return light or best
+    if os.environ.get("FORMAT", "").strip().lower() == "reel":
+        # Harish (2026-12-08): a Reel picked by hand (New post, remake in another style) is made
+        # anyway on the lighter model; only the bot's own Reels wait for the budget to free up
+        print("::notice::The week's Claude budget is spent, but this Reel was picked by hand, "
+              "so the lighter model makes it anyway")
+        return light or best
     print("::warning::The week's Claude budget is spent; this slot posts a carousel instead")
     return None
 
