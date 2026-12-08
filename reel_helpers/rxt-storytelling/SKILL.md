@@ -28,6 +28,14 @@ real story where each moment is **caused by** the one before it.
   Nothing appears out of nowhere at the end (no new character, rule or number in the payoff).
 - **Introduce before you use.** Never show a name, label or number before the viewer knows what
   it is and why it matters ("Who is Rohan? Why ₹8 lakh?"). Say it in the line where it appears.
+- **Every ₹ amount is a real thing** (Harish, 2026-12-08: "where is the ₹150 going? it doesn't
+  say what it's spent on"). Each amount on screen names **what it buys or pays for, who pays and
+  how often**, in the same line: "₹150 on a food-app snack every night", not "₹150 a day", "a
+  daily tap", "small spends" or "a leak". Never leave money abstract; the viewer must be able to
+  picture the thing being bought. If you add up several things, name each one.
+- **The answer is one of the things you showed.** A reveal, culprit or twist must point at a
+  concrete thing the viewer already saw (or that was clearly on screen in the setup), named in
+  words. Never reveal a new amount or a vague category at the end.
 - **The money point comes out of the story.** The turn should be a money choice the character
   makes (or avoids), and the payoff is its result. Don't bolt a lesson onto a story it doesn't
   follow from.
@@ -73,13 +81,15 @@ real story where each moment is **caused by** the one before it.
 ## The caption (`meta.json` "caption")
 Like our winners: the first line is the hook as a question people want to answer in the
 comments, then 1 to 3 short lines (the disclaimer if growth is shown), then **3 to 5 hashtags**.
+Every ₹ amount in the caption names what it is spent on, like on screen ("₹150 on a snack every
+night × 30 = ₹4,500"), never a bare "₹150 a day".
 No step-by-step lists.
 
 ## Before you finish, watch it like a viewer
 First the **story test**, on the words alone: read the hook and the `on_screen` lines in order,
 as someone who has never seen RXT, and write in `critique.md` what happens, beat by beat, joined
 with "so" and "but". Check: is every link a "so" or a "but" (no "and then")? Does each beat
-follow from the one before? Is every name, number and object introduced before it's used? Does
+follow from the one before? Is every name, number and object introduced before it's used? For every ₹ amount, can you say what it buys and who pays, from the screen alone? Is the reveal a thing the viewer already saw, named in words? Does
 the ending answer the hook? Does nothing new appear in the payoff? Fix the words until all are
 yes, before working on the look.
 
