@@ -983,5 +983,24 @@
     "forced": true,
     "run_id": "48009829332",
     "at": "2026-12-08T07:29:14+00:00"
+  },
+  {
+    "day": "2026-12-08",
+    "folder": "2026-12-08_074203",
+    "topic": "The hidden cost of small, recurring digital subscriptions",
+    "template": "arches",
+    "hook": "Your \u20b9500 subscription is actually costing you \u20b96,000",
+    "content_type": "worked example with numbers",
+    "hook_style": "surprising but true fact",
+    "topic_area": "budgeting",
+    "angle": "educational",
+    "slot": "extra",
+    "post_time": "13:04",
+    "local_day": "2026-12-08",
+    "format": "carousel",
+    "media_id": "18124367524948916",
+    "forced": true,
+    "run_id": "48011681912",
+    "at": "2026-12-08T07:45:49+00:00"
   }
 ]

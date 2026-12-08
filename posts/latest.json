@@ -30,7 +30,7 @@
     "https://raw.githubusercontent.com/realharish2010-gif/Rxt/main/posts/2026-12-08_074203/slide_7.jpg"
   ],
   "run_id": "48011681912",
-  "posted": false,
+  "posted": true,
   "blocked": {
     "at": "2026-12-08T07:43:21+00:00",
     "error": "Instagram error: {\"error\":{\"message\":\"Application request limit reached\",\"code\":4,\"type\":\"OAuthException\",\"error_subcode\":2207051,\"is_transient\":false,\"error_user_msg\":\"We restrict certain activity to protect our community. Tell us if you think that we've made a mistake.\",\"error_user_title\":\"Action "
