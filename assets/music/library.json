@@ -1,1 +1,48 @@
-{"tracks": []}
+{
+ "tracks": [
+  {
+   "id": "resonance-home",
+   "file": "resonance-home.mp3.enc",
+   "seconds": 213,
+   "title": "Resonance (HOME)",
+   "genres": [
+    "time-traveller",
+    "relatable-skit",
+    "desi-family-drama"
+   ],
+   "moods": [
+    "nostalgic",
+    "dreamy",
+    "warm",
+    "steady",
+    "retro"
+   ],
+   "energy": "mid",
+   "bpm": 86,
+   "notes": "warm, steady bed with no big builds or drops",
+   "source": "Harish's upload"
+  },
+  {
+   "id": "cornfield-chase",
+   "file": "cornfield-chase.mp3.enc",
+   "seconds": 127,
+   "title": "Cornfield Chase (Interstellar, London Music Works cover)",
+   "genres": [
+    "trailer-parody",
+    "plot-twist",
+    "survive-the-month",
+    "big-number"
+   ],
+   "moods": [
+    "epic",
+    "cinematic",
+    "building",
+    "tense",
+    "emotional"
+   ],
+   "energy": "building",
+   "notes": "no steady beat; very quiet first 35 s, builds the whole way to a big peak at 1:45-1:55, abrupt end; best for one slow build to a reveal",
+   "source": "Harish's upload"
+  }
+ ]
+}
