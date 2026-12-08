@@ -4,11 +4,13 @@ assets/music/library.json lists every track:
 
     {"tracks": [{"id": "tense-detective", "file": "tense-detective.mp3.enc", "title": "Tense Detective",
                  "moods": ["suspense", "dark"], "genres": ["money-mystery", "scam-exposed"],
-                 "energy": "mid", "bpm": 96, "seconds": 142, "start": 8.0,
+                 "energy": "mid", "bpm": 96, "seconds": 142,
                  "source": "Pixabay", "licence": "Pixabay Content License"}]}
 
 - Files ending in .enc are AES-256 encrypted with the MUSIC_KEY secret (the repo is public and free
   music licences don't allow sharing the files themselves); plain .mp3/.wav/.m4a/.ogg files work too.
+- The pipeline plays the track's best part: the strongest sustained stretch as long as the Reel,
+  starting on a beat (best_start). A number in "start" fixes the start point instead.
 - Claude picks a track per Reel in meta.json timeline.music {"track": "<id>"} from the list in its
   brief. The pipeline keeps it unless it was used in one of the last few Reels; otherwise (or with
   no pick) it chooses the best match for the Reel's genre and moods that hasn't been used lately.
@@ -118,9 +120,51 @@ def choose(want, genre=None, moods=(), seed=0, skip=None):
     return max(fresh, key=score), ("auto (claude's pick was used lately)" if want in by_id else "auto")
 
 
-def decode(track, seconds, sr):
-    """The track as mono float32 at `sr`, `seconds` long, from its `start`, looped with a crossfade
-    if it is shorter, matched to the generated beats' loudness, with a soft fade-out."""
+def best_start(x, sr, seconds, seed=0):
+    """Where the Reel's stretch of the track starts (Harish 2026-12-08: use the best part): the
+    strongest sustained section of `seconds` (loud, no quiet dips, clear of the ending's fade),
+    favouring one that begins as a new section kicks in, snapped to the nearest beat hit. Among
+    near-equal sections the seed picks, so a track reused later can play a different part."""
+    hop = sr // 2
+    m = len(x) // hop
+    w = int(np.ceil(seconds * 2))
+    if m < w + 2:
+        return 0.0
+    db = np.array([10 * np.log10(np.mean(x[i * hop:(i + 1) * hop] ** 2) + 1e-10) for i in range(m)])
+    tail = max(4, m // 25)        # the last part (fade-out) never counts as the best bit
+    top = np.percentile(db, 95)
+    scores = []
+    for i in range(0, m - w - tail + 1):
+        seg = db[i:i + w]
+        before = db[max(0, i - 4):i].mean() if i else seg[:4].mean() - 3
+        rise = float(np.clip(seg[:4].mean() - before, 0, 6))       # a section starting here
+        dips = float(np.clip(top - 6 - seg, 0, None).mean())        # quiet holes inside the stretch
+        scores.append((seg.mean() + .5 * seg.min() - 1.5 * dips + .6 * rise, i))
+    if not scores:
+        return 0.0
+    best = max(scores)[0]
+    picks, taken = [], []
+    for sc, i in sorted(scores, reverse=True):
+        if sc < best - 1.5 or len(picks) >= 3:
+            break
+        if all(abs(i - j) >= 16 for j in taken):
+            picks.append(i); taken.append(i)
+    i = random.Random(seed).choice(picks)
+    t0 = i * hop                   # snap to the strongest low-end hit within half a second
+    a, b = max(0, t0 - hop), min(len(x) - 1, t0 + hop)
+    frame = 512
+    seg = x[a:b]
+    if len(seg) > 4 * frame:
+        e = np.array([np.sum(seg[k:k + frame] ** 2) for k in range(0, len(seg) - frame, frame // 2)])
+        hit = int(np.argmax(np.diff(e, prepend=e[0])))
+        t0 = a + hit * frame // 2
+    return round(max(0, t0 - .02 * sr) / sr, 2)
+
+
+def decode(track, seconds, sr, seed=0):
+    """(audio, start): the track as mono float at `sr`, `seconds` long, from its best part (or the
+    `start` set in library.json), looped with a crossfade if it is shorter, matched to the
+    generated beats' loudness, with soft fades."""
     path = DIR / track["file"]
     tmp = None
     try:
@@ -133,31 +177,33 @@ def decode(track, seconds, sr):
             subprocess.run(["openssl", "enc", "-d", "-aes-256-cbc", "-pbkdf2", "-iter", "200000", "-in", str(path),
                             "-out", tmp.name, "-pass", "env:MUSIC_KEY"], check=True, capture_output=True)
             path = pathlib.Path(tmp.name)
-        start = max(0.0, float(track.get("start") or 0))
-        r = subprocess.run(["ffmpeg", "-v", "error", "-ss", str(start), "-i", str(path), "-f", "f32le", "-ac", "1",
+        r = subprocess.run(["ffmpeg", "-v", "error", "-i", str(path), "-f", "f32le", "-ac", "1",
                             "-ar", str(sr), "-"], capture_output=True, check=True)
     finally:
         if tmp:
             pathlib.Path(tmp.name).unlink(missing_ok=True)
-    x = np.frombuffer(r.stdout, dtype=np.float32).astype(np.float64)
-    if len(x) < sr:
+    full = np.frombuffer(r.stdout, dtype=np.float32).astype(np.float64)
+    if len(full) < sr:
         raise RuntimeError(f"{track['file']} decoded to under a second of audio")
+    fixed = track.get("start")
+    start = float(fixed) if isinstance(fixed, (int, float)) else best_start(full, sr, seconds, seed)
+    x = full[int(start * sr):]
     n = int(seconds * sr)
     if len(x) < n:  # loop it, crossfading 1.5 s each time round
-        xf = min(int(1.5 * sr), len(x) // 3)
+        xf = min(int(1.5 * sr), len(full) // 3)
         ramp = np.linspace(0, 1, xf)
         out = x.copy()
         while len(out) < n:
-            out[-xf:] = out[-xf:] * (1 - ramp) + x[:xf] * ramp
-            out = np.concatenate([out, x[xf:]])
+            out[-xf:] = out[-xf:] * (1 - ramp) + full[:xf] * ramp
+            out = np.concatenate([out, full[xf:]])
         x = out
     x = x[:n]
     rms = float(np.sqrt((x ** 2).mean())) + 1e-9  # over the part this Reel actually plays
     x = x * (BED_RMS / rms)
     t = np.arange(n) / sr
-    x *= np.minimum(1, t / (.04 if start == 0 else .25)) * np.minimum(1, (seconds - t) / 1.2)
+    x *= np.minimum(1, t / (.04 if start == 0 else .15)) * np.minimum(1, (seconds - t) / 1.2)
     peak = float(np.abs(x).max())
-    return x / peak if peak > 1 else x
+    return (x / peak if peak > 1 else x), start
 
 
 def bed(info, seed, sr, folder=None):
@@ -178,14 +224,14 @@ def bed(info, seed, sr, folder=None):
     if not track:
         return None, "no tracks in the music library"
     try:
-        x = decode(track, float(info["duration"]), sr)
+        x, start = decode(track, float(info["duration"]), sr, seed)
     except Exception as e:
         print(f"::warning::Music track {track['id']} unusable ({e}); generated beat instead", flush=True)
         return None, str(e)
     if folder:
         (pathlib.Path(folder) / "music.json").write_text(json.dumps(
-            {"track": track["id"], "title": track.get("title", ""), "picked_by": how}, ensure_ascii=False) + "\n")
-    return x, f"{track.get('title') or track['id']} ({track['id']}, {how})"
+            {"track": track["id"], "title": track.get("title", ""), "picked_by": how, "from": start}, ensure_ascii=False) + "\n")
+    return x, f"{track.get('title') or track['id']} ({track['id']}, {how}, from {int(start // 60)}:{start % 60:04.1f})"
 
 
 def add(src, track_id, **tags):
@@ -213,6 +259,8 @@ def add(src, track_id, **tags):
     for k, v in tags.items():
         if k in ("moods", "genres"):
             v = [s.strip() for s in v.split(",") if s.strip()]
+        elif k == "start" and v == "auto":
+            continue
         elif k in ("bpm", "start"):
             v = float(v) if "." in v else int(v)
         entry[k] = v
