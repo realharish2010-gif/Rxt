@@ -905,5 +905,29 @@
     "forced": true,
     "run_id": "47984731219",
     "at": "2026-12-08T05:20:14+00:00"
+  },
+  {
+    "day": "2026-12-08",
+    "folder": "2026-12-08_052802",
+    "topic": "Saving first for a Diwali phone instead of a 12-EMI flash-sale deal",
+    "template": "reel",
+    "hook": "THIS DIWALI\u2026 \u20b924,000 PHONE. ZERO EMIs?",
+    "content_type": "worked example with numbers",
+    "hook_style": "common mistake",
+    "topic_area": "budgeting",
+    "angle": "educational",
+    "slot": "extra",
+    "post_time": "10:56",
+    "local_day": "2026-12-08",
+    "format": "reel",
+    "reel_genre": "trailer-parody",
+    "reel_visual_style": "coin-city",
+    "reel_engine": "blender",
+    "reel_director": "claude",
+    "reel_format": "Movie trailer parody",
+    "media_id": "17941580016406199",
+    "forced": true,
+    "run_id": "47994295493",
+    "at": "2026-12-08T06:52:35+00:00"
   }
 ]
