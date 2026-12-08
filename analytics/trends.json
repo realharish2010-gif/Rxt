@@ -1,136 +1,128 @@
 {
-  "updated": "2026-12-08T02:25:51+00:00",
-  "candidates": 176,
+  "updated": "2026-12-08T04:15:12+00:00",
+  "candidates": 171,
   "picks": [],
-  "general_candidates": 120,
-  "general_picks": [
-    {
-      "id": "gt-hey-bhagwaan-give-me-a-thar-sikkim-monks-funny-reel-goes",
-      "kind": "general",
-      "format": "general trends",
-      "headline": "Monks wishing for a Thar",
-      "story": "Hey Bhagwaan, Give Me A Thar: Sikkim Monks Funny Reel Goes Viral, Wins Hearts Online - WATCH - Free Press Journal",
-      "source": "Free Press Journal",
-      "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQaTZmUmptemRVWGo0S1k4R1UtcVI5c1BCMWVkbF9XTFVHbGFid0FxOTZGZDgweVk5Umc4akkxX0NqaWJ5WUVZWGlGZXhMSHRpTG9xcXN2d3AtQ0gxS1BRWm02UXNtNGozbEhIWF80c2RzTGlHXzZuaU5wSUp5WGswVEVKcTJXX3dKaDdXM19HSlVMS0tjZ2ZDNGVHX2NPeHJMVS0tNm9IV29JQmZBLUtCWGxGT3B1a0FWSlJoV0ZBRFBpeUHSAcgBQVVfeXFMTkVBMmR0NXZZOGN3Y2FyakhxSjcxMkU4a053cFI5UHotNzI0QUdpcm5YLWlSamN1TzlHR1pmYXpycm03Z0hWVVYxbXpXQzVVbDhJT3BiSHFzNnpXLUZDaTViMnpZT1NCZkN2UHU0b1Nlb2tMb3l0bUtGXzNnaHpjZEpEQS1ZUExvdC11U0FrQTZIVDByUDdtOWo5bHp6QktDWlNyRDB3YzBnX2YwZUt2d3FQNXI5bkV5MHZqNnBaN1JQX01zWFk0emQ?oc=5",
-      "published": "2026-12-05T14:00:30+00:00",
-      "traffic": "",
-      "topic_area": "financial goals and planning",
-      "why_popular": "A hilarious Instagram reel of Sikkim monks wishing for a Mahindra Thar has gone viral and is winning hearts online.",
-      "bridge": "It's fun to dream about big-ticket purchases, but setting clear financial goals helps you move from just 'wishing' to 'planning' for them.",
-      "hook": "POV: You're manifesting that big dream purchase",
-      "meme_format": "POV: ...",
-      "facts": [
-        "A reel featuring Sikkim monks jokingly asking for a Mahindra Thar went viral.",
-        "The video also included a wish for 6-pack abs."
-      ],
-      "avoid": "Do not imply that buying an expensive car should be your only financial priority or promise that saving will guarantee the purchase.",
-      "relevance": 5,
-      "fun": 5
-    },
-    {
-      "id": "gt-the-game-awards-2026-players-voice-finalists-are-in-and-g",
-      "kind": "general",
-      "format": "general trends",
-      "headline": "Players' Voice awards",
-      "story": "The Game Awards 2026 Players’ Voice Finalists Are In, and GTA 6 Has Some Competition - Beebom",
-      "source": "Beebom",
-      "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE9xRHRfUlNhbVFCS25WcHh1T05Wa0VpWHB3NTJYbEp4aVlNb3FwZzlxQUpSZDlIQ2UzWGxmaU9EcDIzYVZ2NnJGUnpaM215REY2RkZJRXd5cGRtMS1aSUxQRDF6XzhEX2l1MzhFdWRFbkstd9IBd0FVX3lxTE5ZRlMyaG9YSFlwZm8zTzh4enYtU1NhUzZEVEotM3l3bGhmbTNZZ3RweGEzUU1fMXhLOV9BeUpoNnNYWDRJcThJa0otVkhxZkFzcDhqc0VLWTZSOXNNTHFNNnlPdTlLTHhWcDZsWEQ3SmxxNzFJTkJN?oc=5",
-      "published": "2026-12-07T19:37:24+00:00",
-      "traffic": "",
-      "topic_area": "budgeting",
-      "why_popular": "Fans are actively voting for their favourite games in the The Game Awards 2026 Players' Voice finalists.",
-      "bridge": "Just like casting a vote for your top game, you have to choose where your limited monthly 'votes' (rupees) go in your budget.",
-      "hook": "If your money had a voting ballot...",
-      "meme_format": "If ... were a money habit",
-      "facts": [
-        "The Game Awards 2026 Players' Voice finalists are currently in the voting stage.",
-        "Fan voting for the Game of the Year closes on December 9."
-      ],
-      "avoid": "Do not mention specific games or endorse gaming as a way to make money.",
-      "relevance": 4,
-      "fun": 4
-    }
-  ],
+  "general_candidates": 125,
+  "general_picks": [],
   "patterns": {
     "hints": {
-      "content_type": [
-        "simple explainer",
-        "checklist",
-        "worked example with numbers"
-      ],
-      "hook_style": [
-        "bold clear statement",
-        "direct question",
-        "number or list"
-      ],
-      "topic_area": [
-        "money habits and mindset",
-        "financial goals and planning"
-      ]
+      "content_type": [],
+      "hook_style": [],
+      "topic_area": []
     },
     "counts": {
-      "content_type": {
-        "simple explainer": 21,
-        "checklist": 1,
-        "worked example with numbers": 1,
-        "myth vs fact": 1
-      },
-      "hook_style": {
-        "bold clear statement": 20,
-        "direct question": 2,
-        "number or list": 1,
-        "myth-busting": 1
-      },
-      "topic_area": {
-        "financial goals and planning": 1,
-        "money habits and mindset": 2
-      }
+      "content_type": {},
+      "hook_style": {},
+      "topic_area": {}
     },
     "formats": {
-      "reel": 21,
-      "single image/video": 19,
-      "carousel": 12
+      "reel": 22,
+      "carousel": 10,
+      "single image/video": 18
     },
     "best_hours_ist": [
-      10,
       13,
+      14,
+      15,
       16,
       17,
       18,
       19,
       20,
-      21
+      21,
+      22
     ],
-    "notes": [
-      "Uses a curiosity-driven phrase to promise quick utility",
-      "News-style announcement regarding pop culture updates",
-      "Storytelling approach introducing a guest for brand authority",
-      "Leverages direct questioning to highlight personal relevance",
-      "Simple call to action tied to seasonal relevance",
-      "Mission-driven statement focusing on long-term impact",
-      "Uses a data-backed ranking to promise comparative insights",
-      "Objective reporting on current political events"
-    ],
+    "notes": [],
     "examples": [
       {
         "account": "labourlawadvisor",
         "permalink": "https://www.instagram.com/reel/DfhgNATxcjG/",
-        "rel": 80.24,
+        "rel": 82.37,
         "format": "REELS",
         "first_line": "Don’t miss these IRCTC Hacks!",
-        "content_type": "simple explainer",
-        "hook_style": "bold clear statement",
-        "topic_area": "other"
+        "content_type": null,
+        "hook_style": null,
+        "topic_area": null
       },
       {
         "account": "economictimes",
-        "permalink": "https://www.instagram.com/p/DgnD7K5iBE6/",
-        "rel": 4.73,
+        "permalink": "https://www.instagram.com/reel/DgpkAnUyv6A/",
+        "rel": 10.69,
+        "format": "REELS",
+        "first_line": "#PMModi promises ‘permanent solution’ of #Deepam row; strikes emotional chord with #Tamil #Hindus 🔗 https://tinyl.co/5SN",
+        "content_type": null,
+        "hook_style": null,
+        "topic_area": null
+      },
+      {
+        "account": "moneycontrolcom",
+        "permalink": "https://www.instagram.com/reel/Dgo7jj4iS9V/",
+        "rel": 9.75,
+        "format": "REELS",
+        "first_line": "#WATCH | A BJP MLA in Madhya Pradesh was spotted walking to the state Assembly in Bhopal after his scooty was stolen fro",
+        "content_type": null,
+        "hook_style": null,
+        "topic_area": null
+      },
+      {
+        "account": "moneycontrolcom",
+        "permalink": "https://www.instagram.com/p/DgpgCK-hoCe/",
+        "rel": 5.89,
         "format": "FEED",
-        "first_line": "#LinkInBio | 'Dhurandhar' is returning to theatres in March | The makers of the Dhurandhar franchise have announced a th",
-        "content_type": "simple explainer",
-        "hook_style": "bold clear statement",
-        "topic_area": "other"
+        "first_line": "Bihar Industries Minister Shreyasi Singh has invited Zerodha co-founder Nikhil Kamath to consider building his proposed ",
+        "content_type": null,
+        "hook_style": null,
+        "topic_area": null
+      },
+      {
+        "account": "economictimes",
+        "permalink": "https://www.instagram.com/p/Dgp0F58l8L7/",
+        "rel": 5.69,
+        "format": "FEED",
+        "first_line": "#LinkInBio | Rahul Gandhi praises MPs who opposed delimitation | Leader of Opposition in Lok Sabha Rahul Gandhi has writ",
+        "content_type": null,
+        "hook_style": null,
+        "topic_area": null
+      },
+      {
+        "account": "moneycontrolcom",
+        "permalink": "https://www.instagram.com/reel/Dgp7IbMlUO_/",
+        "rel": 5.69,
+        "format": "REELS",
+        "first_line": "#WATCH | Prime Minister Narendra Modi on Monday took an apparent swipe at Congress leader Rahul Gandhi and the Oppositio",
+        "content_type": null,
+        "hook_style": null,
+        "topic_area": null
+      },
+      {
+        "account": "moneycontrolcom",
+        "permalink": "https://www.instagram.com/p/DgpD4T0BLzq/",
+        "rel": 5.52,
+        "format": "FEED",
+        "first_line": "Aditya Birla Group scion Ananya Birla-led Svatantra Microfin Private Ltd, one of India’s largest microfinance institutio",
+        "content_type": null,
+        "hook_style": null,
+        "topic_area": null
+      },
+      {
+        "account": "economictimes",
+        "permalink": "https://www.instagram.com/p/DgpnWRsFyWt/",
+        "rel": 5.41,
+        "format": "FEED",
+        "first_line": "#LinkInBio | Undisclosed relationship ends Accenture's Americas CEO’s tenure | Accenture has fired John Walsh, its CEO f",
+        "content_type": null,
+        "hook_style": null,
+        "topic_area": null
+      },
+      {
+        "account": "economictimes",
+        "permalink": "https://www.instagram.com/reel/DgrDN-zyjWQ/",
+        "rel": 4.79,
+        "format": "REELS",
+        "first_line": "'You're a thief': #French #media tycoon #VincentBollore slapped in the face as he arrives for #trial 🔗 https://tinyl.co/",
+        "content_type": null,
+        "hook_style": null,
+        "topic_area": null
       },
       {
         "account": "zerodhaonline",
@@ -138,150 +130,82 @@
         "rel": 4.72,
         "format": "FEED",
         "first_line": "In the latest episode of The Back Office, we sit down with vishnus.jpg, one of the earliest members of Zerodha’s tech te",
-        "content_type": "simple explainer",
-        "hook_style": "bold clear statement",
-        "topic_area": "other"
+        "content_type": null,
+        "hook_style": null,
+        "topic_area": null
       },
       {
         "account": "labourlawadvisor",
         "permalink": "https://www.instagram.com/reel/DfzoDe8zu8h/",
-        "rel": 4.58,
+        "rel": 4.67,
         "format": "REELS",
         "first_line": "Telecom companies have new rules to follow. Do you know your rights as a customer?",
-        "content_type": "checklist",
-        "hook_style": "direct question",
-        "topic_area": "other"
+        "content_type": null,
+        "hook_style": null,
+        "topic_area": null
       },
       {
         "account": "zerodhaonline",
         "permalink": "https://www.instagram.com/p/DfZJINVOFTI/",
-        "rel": 4.32,
+        "rel": 4.3,
         "format": "FEED",
         "first_line": "This festive season, gift stocks, ETFs, or mutual funds to your loved ones.😀",
-        "content_type": "simple explainer",
-        "hook_style": "bold clear statement",
-        "topic_area": "financial goals and planning"
-      },
-      {
-        "account": "zerodhaonline",
-        "permalink": "https://www.instagram.com/p/Dft61niksaP/",
-        "rel": 3.97,
-        "format": "FEED",
-        "first_line": "Not just on Children’s Day but all year round, across India, we’re helping children learn about money, build financial a",
-        "content_type": "simple explainer",
-        "hook_style": "bold clear statement",
-        "topic_area": "money habits and mindset"
-      },
-      {
-        "account": "groww_official",
-        "permalink": "https://www.instagram.com/p/DfBlWoDMswS/",
-        "rel": 3.71,
-        "format": "FEED",
-        "first_line": "India’s largest telecom company has made its stock market debut with the country’s biggest IPO ever!",
-        "content_type": "worked example with numbers",
-        "hook_style": "number or list",
-        "topic_area": "other"
-      },
-      {
-        "account": "moneycontrolcom",
-        "permalink": "https://www.instagram.com/reel/DgnHcPxkYAt/",
-        "rel": 3.61,
-        "format": "REELS",
-        "first_line": "Prime Minister Narendra Modi energetically chants “Vetri, Vetri, Vetrivel” during his visit to Thiruparankundram in Tami",
-        "content_type": "simple explainer",
-        "hook_style": "bold clear statement",
-        "topic_area": "other"
-      },
-      {
-        "account": "groww_official",
-        "permalink": "https://www.instagram.com/reel/DfpCn57RLCQ/",
-        "rel": 3.52,
-        "format": "REELS",
-        "first_line": "It has been a year since we became a publicly listed company.",
-        "content_type": "simple explainer",
-        "hook_style": "bold clear statement",
-        "topic_area": "other"
-      },
-      {
-        "account": "moneycontrolcom",
-        "permalink": "https://www.instagram.com/p/DgmuthLBAWj/",
-        "rel": 3.52,
-        "format": "FEED",
-        "first_line": "#InPics | Prime Minister Narendra Modi arrives in Madurai, Tamil Nadu, to offer prayers at the Arulmigu Subramaniya Swam",
-        "content_type": "simple explainer",
-        "hook_style": "bold clear statement",
-        "topic_area": "other"
-      },
-      {
-        "account": "economictimes",
-        "permalink": "https://www.instagram.com/p/DgodxnHjIzI/",
-        "rel": 3.5,
-        "format": "FEED",
-        "first_line": "#LinkInBio |  Gold and silver just took a hard fall | The world’s favourite safe-haven asset, gold, is going through an ",
-        "content_type": "simple explainer",
-        "hook_style": "bold clear statement",
-        "topic_area": "other"
-      },
-      {
-        "account": "zerodhaonline",
-        "permalink": "https://www.instagram.com/p/DfRt41uEr4D/",
-        "rel": 3.41,
-        "format": "FEED",
-        "first_line": "In the latest episode of The Back Office, we talk to Vinay about his journey, how Zerodha’s tech team works, its open-so",
-        "content_type": "simple explainer",
-        "hook_style": "bold clear statement",
-        "topic_area": "other"
+        "content_type": null,
+        "hook_style": null,
+        "topic_area": null
       }
     ],
     "reels": [
       {
         "account": "labourlawadvisor",
         "permalink": "https://www.instagram.com/reel/DfhgNATxcjG/",
-        "rel": 80.24
+        "rel": 82.37
+      },
+      {
+        "account": "economictimes",
+        "permalink": "https://www.instagram.com/reel/DgpkAnUyv6A/",
+        "rel": 10.69
+      },
+      {
+        "account": "moneycontrolcom",
+        "permalink": "https://www.instagram.com/reel/Dgo7jj4iS9V/",
+        "rel": 9.75
+      },
+      {
+        "account": "moneycontrolcom",
+        "permalink": "https://www.instagram.com/reel/Dgp7IbMlUO_/",
+        "rel": 5.69
+      },
+      {
+        "account": "economictimes",
+        "permalink": "https://www.instagram.com/reel/DgrDN-zyjWQ/",
+        "rel": 4.79
       },
       {
         "account": "labourlawadvisor",
         "permalink": "https://www.instagram.com/reel/DfzoDe8zu8h/",
-        "rel": 4.58
-      },
-      {
-        "account": "moneycontrolcom",
-        "permalink": "https://www.instagram.com/reel/DgnHcPxkYAt/",
-        "rel": 3.61
+        "rel": 4.67
       },
       {
         "account": "groww_official",
         "permalink": "https://www.instagram.com/reel/DfpCn57RLCQ/",
-        "rel": 3.52
+        "rel": 3.59
       },
       {
         "account": "labourlawadvisor",
         "permalink": "https://www.instagram.com/reel/DgAdGSBtzeD/",
-        "rel": 3.33
-      },
-      {
-        "account": "moneycontrolcom",
-        "permalink": "https://www.instagram.com/reel/Dgm2XjRikc5/",
-        "rel": 2.81
-      },
-      {
-        "account": "labourlawadvisor",
-        "permalink": "https://www.instagram.com/reel/DgK2jqfTzXQ/",
-        "rel": 2.73
-      },
-      {
-        "account": "labourlawadvisor",
-        "permalink": "https://www.instagram.com/reel/DgaZUKdTim8/",
-        "rel": 2.49
+        "rel": 3.4
       }
     ],
-    "measured": 52,
-    "updated": "2026-12-07T06:39:18+00:00",
+    "measured": 50,
+    "updated": "2026-12-08T04:15:12+00:00",
     "looked_at": 150
   },
   "errors": [
-    "Feed failed (https://www.rbi.org.in/pressreleases_rss.xml): 418 Client Error: Unknown Code for url: https://www.rbi.org.in/pressreleases_rss.xml",
-    "Gemini trend screen failed: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    "Feed failed (https://news.google.com/rss/search?q=personal%20finance%20India%20when%3A3d&hl=e): 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=personal%20finance%20India%20when%3A3d&hl=en-IN&gl=IN&ceid=IN:en",
+    "Gemini trend screen failed: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+    "Gemini general trend screen failed: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+    "Gemini pattern tagging failed: Server disconnected without sending a response."
   ],
   "used": [
     "2-years-to-sell-a-home-inventory-pile-up-raises-warning-sign",
@@ -297,5 +221,5 @@
     "order-in-respect-of-mr-anil-gurjar-in-the-matter-of-unregist",
     "rbi-issues-amendment-directions-on-suspected-money-mule-acco"
   ],
-  "patterns_tried": "2026-12-07T06:39:08+00:00"
+  "patterns_tried": "2026-12-08T04:14:26+00:00"
 }

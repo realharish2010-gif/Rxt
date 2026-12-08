@@ -739,5 +739,24 @@
     "reel_format": "Money mystery: a noir detective case with three suspects, a clue and a fair twist",
     "slot": "midday",
     "post_time": "12:30"
+  },
+  {
+    "day": "2026-12-08",
+    "topic": "Scam exposed: a fake job offer that charges you a registration fee",
+    "template": "reel",
+    "content_type": "worked example with numbers",
+    "hook_style": "direct question",
+    "topic_area": "emergency fund",
+    "angle": "educational",
+    "format": "reel",
+    "hook": "A job offer that makes ME pay?",
+    "local_day": "2026-12-08",
+    "reel_genre": "scam-exposed",
+    "reel_visual_style": "coin-noir",
+    "reel_engine": "blender",
+    "reel_director": "claude",
+    "reel_format": "Scam exposed: a smooth stranger pitches, two red flags show, he gets caught in the act",
+    "slot": "evening",
+    "post_time": "21:00"
   }
 ]
