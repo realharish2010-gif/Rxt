@@ -835,5 +835,24 @@
     "local_day": "2026-12-08",
     "slot": "extra",
     "post_time": "13:04"
+  },
+  {
+    "day": "2026-12-08",
+    "topic": "Roast my spending: a TV roast of one character's money habits, then a glow-up",
+    "template": "reel",
+    "content_type": "worked example with numbers",
+    "hook_style": "surprising but true fact",
+    "topic_area": "money habits and mindset",
+    "angle": "educational",
+    "format": "reel",
+    "hook": "Why is he broke by the 20th?",
+    "local_day": "2026-12-08",
+    "reel_genre": "roast-my-spending",
+    "reel_visual_style": "retro-tv",
+    "reel_engine": "blender",
+    "reel_director": "claude",
+    "reel_format": "Roast my spending: a 90s TV roast show, buddy in the hot seat, three purchases roasted one by one, then a quick glow-up",
+    "slot": "extra",
+    "post_time": "13:59"
   }
 ]

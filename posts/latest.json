@@ -1,38 +1,51 @@
 {
   "day": "2026-12-08",
-  "folder": "2026-12-08_074203",
-  "topic": "The hidden cost of small, recurring digital subscriptions",
-  "template": "arches",
+  "folder": "2026-12-08_083013",
+  "topic": "Roast my spending: a TV roast of one character's money habits, then a glow-up",
+  "template": "reel",
   "content_type": "worked example with numbers",
   "hook_style": "surprising but true fact",
-  "topic_area": "budgeting",
+  "topic_area": "money habits and mindset",
   "angle": "educational",
-  "hook": "Your \u20b9500 subscription is actually costing you \u20b96,000",
-  "format": "carousel",
+  "format": "reel",
+  "hook": "Why is he broke by the 20th?",
   "local_day": "2026-12-08",
+  "reel_genre": "roast-my-spending",
+  "reel_visual_style": "retro-tv",
+  "reel_engine": "blender",
+  "reel_director": "claude",
+  "reel_format": "Roast my spending: a 90s TV roast show, buddy in the hot seat, three purchases roasted one by one, then a quick glow-up",
   "slot": "extra",
-  "post_time": "13:04",
+  "post_time": "13:59",
   "plan_reasons": {
-    "angle": "best overall (2.26x typical over 8 posts) (educational, general trends already used enough today)",
-    "content_type": "best so far (20.69x typical over 8 posts)",
+    "angle": "testing (overall best is trend-tied) (educational, general trends already used enough today)",
+    "content_type": "testing (least tried)",
     "hook_style": "testing (least tried)",
-    "topic_area": "from the trend: ICICI Bank to stop SMS alerts for these small-value transactions from January 7 ",
-    "template": "testing (rotation)"
+    "topic_area": "best so far (9.64x typical over 9 posts)",
+    "promo_angle": "testing (least tried)",
+    "template": "testing (rotation)",
+    "format": "chosen by hand",
+    "style": "Retro 90s TV (chosen on New post)",
+    "idea": "Claude invents a new Reel in the genre 'Roast my spending' (chosen on New post)"
   },
-  "caption": "Your small monthly subscriptions often add up to a much larger yearly cost than you realize. Taking a few minutes to audit your recurring digital payments can free up money for more important goals. Are you currently paying for a subscription you haven't used in over 30 days? Save this for later and share it with someone who needs it. #financialhealth #budgeting #moneytips #personalfinance #savingmoney #financialliteracy #rxtfinancial\n\nEducational content only. This is not personalised financial advice.",
-  "urls": [
-    "https://raw.githubusercontent.com/realharish2010-gif/Rxt/main/posts/2026-12-08_074203/slide_1.jpg",
-    "https://raw.githubusercontent.com/realharish2010-gif/Rxt/main/posts/2026-12-08_074203/slide_2.jpg",
-    "https://raw.githubusercontent.com/realharish2010-gif/Rxt/main/posts/2026-12-08_074203/slide_3.jpg",
-    "https://raw.githubusercontent.com/realharish2010-gif/Rxt/main/posts/2026-12-08_074203/slide_4.jpg",
-    "https://raw.githubusercontent.com/realharish2010-gif/Rxt/main/posts/2026-12-08_074203/slide_5.jpg",
-    "https://raw.githubusercontent.com/realharish2010-gif/Rxt/main/posts/2026-12-08_074203/slide_6.jpg",
-    "https://raw.githubusercontent.com/realharish2010-gif/Rxt/main/posts/2026-12-08_074203/slide_7.jpg"
-  ],
-  "run_id": "48011681912",
-  "posted": true,
-  "blocked": {
-    "at": "2026-12-08T07:43:21+00:00",
-    "error": "Instagram error: {\"error\":{\"message\":\"Application request limit reached\",\"code\":4,\"type\":\"OAuthException\",\"error_subcode\":2207051,\"is_transient\":false,\"error_user_msg\":\"We restrict certain activity to protect our community. Tell us if you think that we've made a mistake.\",\"error_user_title\":\"Action "
-  }
+  "caption": "What would YOU get roasted for? 🔥 Comment below!\nBuddy's roast: 4 café coffees at ₹400 each (₹1,600), a gym he never visits (₹1,500) and 3 streaming apps at ₹200 each (₹600) = ₹3,700 a month. He keeps the coffee, cancels the gym and 2 apps, and saves ₹1,900 a month = ₹22,800 in a year.\nFollow RXT for better financial health.\n#roastmyspending #moneytok #personalfinance #savingmoney #rxt\n\nEducational content only. This is not personalised financial advice.",
+  "cover_ms": 3400,
+  "render": {
+    "duration": 24.0,
+    "music": "Knockout (knockout, claude, from 1:46.0) + voice (8 lines)",
+    "cover_ms": 3400,
+    "seed": 521258381,
+    "events": 23,
+    "engine": "blender",
+    "style": "retro-tv",
+    "director": "claude",
+    "model": "sonnet"
+  },
+  "quality": {
+    "director": "claude",
+    "format": "Roast my spending: a 90s TV roast show, buddy in the hot seat, three purchases roasted one by one, then a quick glow-up",
+    "model": "sonnet"
+  },
+  "run_id": "48019965107",
+  "posted": false
 }

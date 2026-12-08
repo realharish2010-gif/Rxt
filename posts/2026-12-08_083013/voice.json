@@ -1,0 +1,55 @@
+{
+ "voice": "en-US-AndrewMultilingualNeural",
+ "duration": 24.0,
+ "lines": [
+  {
+   "t": 0.15,
+   "say": "Why is Buddy broke by the twentieth?",
+   "seconds": 1.71,
+   "ends": 1.86
+  },
+  {
+   "t": 2.0,
+   "say": "Four coffees at four hundred. Warm milk, big ego.",
+   "seconds": 2.97,
+   "ends": 4.97
+  },
+  {
+   "t": 5.15,
+   "say": "Gym, fifteen hundred. Visits? Zero.",
+   "seconds": 3.04,
+   "ends": 8.19
+  },
+  {
+   "t": 8.35,
+   "say": "Three apps, two hundred each. Watched none.",
+   "seconds": 2.65,
+   "ends": 11.0,
+   "problem": "runs 0.02 s into the next line (fits after a small speed-up)"
+  },
+  {
+   "t": 11.1,
+   "say": "Thirty-seven hundred a month. Gone.",
+   "seconds": 1.94,
+   "ends": 13.04
+  },
+  {
+   "t": 13.25,
+   "say": "He cancels the gym and two apps. Nineteen hundred saved.",
+   "seconds": 3.56,
+   "ends": 16.81
+  },
+  {
+   "t": 16.95,
+   "say": "A year? Twenty-two thousand eight hundred.",
+   "seconds": 2.62,
+   "ends": 19.57
+  },
+  {
+   "t": 19.8,
+   "say": "What would you get roasted for? Follow RXT for better financial health.",
+   "seconds": 3.96,
+   "ends": 23.76
+  }
+ ]
+}
