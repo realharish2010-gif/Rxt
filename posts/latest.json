@@ -27,7 +27,7 @@
     "style": "Cinematic Real (chosen on New post)",
     "idea": "Claude invents a new Reel in the genre 'Relatable skit' (chosen on New post)"
   },
-  "caption": "Which friend in your gang always says 'split equally'? 😅\nSix dishes for them, one dal for you, and the bill still gets halved. Saying 'separate bills' before you order keeps the ₹400 difference in your pocket (hypothetical example: ₹400 × 12 dinners = ₹4,800 a year).\nTag that friend. Follow RXT for better financial health.\n#relatable #splitthebill #moneytips #financialhealth #rxt\n\nEducational content only. This is not personalised financial advice.",
+  "caption": "Which friend in your gang always says 'split equally'? \ud83d\ude05\nSix dishes for them, one dal for you, and the bill still gets halved. Saying 'separate bills' before you order keeps the \u20b9400 difference in your pocket (hypothetical example: \u20b9400 \u00d7 12 dinners = \u20b94,800 a year).\nTag that friend. Follow RXT for better financial health.\n#relatable #splitthebill #moneytips #financialhealth #rxt\n\nEducational content only. This is not personalised financial advice.",
   "cover_ms": 1400,
   "render": {
     "duration": 23.7,
@@ -46,5 +46,5 @@
     "model": "sonnet"
   },
   "run_id": "47959788828",
-  "posted": false
+  "posted": true
 }
