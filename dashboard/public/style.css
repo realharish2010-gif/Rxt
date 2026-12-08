@@ -573,7 +573,17 @@ select { font: inherit; font-size: 13px; height: 34px; padding: 0 10px; border-r
 .viewer { display: grid; gap: 8px; }
 .viewer .frame { aspect-ratio: 4 / 5; background: #111; border-radius: 10px; overflow: hidden; display: grid; place-items: center; }
 .viewer .frame.reel { aspect-ratio: 9 / 16; max-height: 70vh; margin: 0 auto; width: 100%; max-width: 400px; }
-.viewer .reel-play { width: 100%; max-width: 400px; margin: 6px auto 0; flex-direction: column; gap: 6px; text-align: center; }
+/* the Reel's play button sits on the preview, like the style cards (Harish, 2026-12-08) */
+.viewer .frame.reel:has(img) { cursor: pointer; }
+.reel-play-btn { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 76px; height: 76px; border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.55); background: rgba(0, 0, 0, 0.55); color: #fff; font-size: 26px; line-height: 1; padding-left: 5px;
+  display: grid; place-items: center; cursor: pointer; box-shadow: 0 6px 26px rgba(0, 0, 0, 0.5); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  transition: transform 0.2s ease, background 0.2s ease; }
+.reel-play-btn:hover { background: rgba(0, 0, 0, 0.72); transform: translate(-50%, -50%) scale(1.06); }
+.reel-play-btn.loading { padding-left: 0; cursor: progress; }
+.reel-play-btn .spinner { width: 28px; height: 28px; color: #fff; }
+.viewer .reel-status { text-align: center; min-height: 0; }
+.viewer .reel-status:empty { display: none; }
 .viewer img, .viewer video { width: 100%; height: 100%; object-fit: contain; display: block; }
 .strip { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; }
 .strip button { border: 2px solid transparent; padding: 0; border-radius: 6px; overflow: hidden; width: 52px; flex: none; cursor: pointer; background: none; opacity: 0.6; }
