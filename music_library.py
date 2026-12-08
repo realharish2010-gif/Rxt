@@ -36,6 +36,12 @@ BED_RMS = .2        # the generated beats sit at ~0.19-0.22 RMS: tracks are matc
 NO_REPEAT = 4       # a track isn't used again within this many Reels (fewer if the library is small)
 
 
+def for_genre(lib, genre):
+    """Harish assigns each track to genres: a Reel in a genre that has tracks uses only those."""
+    own = [t for t in lib if genre and genre in (t.get("genres") or [])]
+    return own or lib
+
+
 def tracks():
     """Every track in library.json whose file is in assets/music/."""
     try:
@@ -69,7 +75,7 @@ def window(lib):
 
 def prompt_block(genre=None, skip=None):
     """The library as Claude sees it in the brief ("" when there are no tracks)."""
-    lib = tracks()
+    lib = for_genre(tracks(), genre)
     if not lib:
         return ""
     used = recent(skip)[:window(lib)]
@@ -99,7 +105,7 @@ def prompt_block(genre=None, skip=None):
 
 def choose(want, genre=None, moods=(), seed=0, skip=None):
     """(track, how) for this Reel: Claude's pick if it is fresh, else the best fresh match."""
-    lib = tracks()
+    lib = for_genre(tracks(), genre)
     if not lib:
         return None, None
     used = recent(skip)[:window(lib)]
