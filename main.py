@@ -284,7 +284,8 @@ def already_made():
     # a format picked by hand that the waiting post doesn't match (e.g. a Reel asked for while an
     # unposted carousel from an earlier failed run sits there) gets a new post, not the old one
     forced = os.environ.get("FORMAT", "").strip().lower()
-    if forced in ("reel", "carousel") and (last.get("format") or "carousel") != forced:
+    waiting_is_reel = (last.get("format") or "carousel") == "reel"  # a queued single "image" counts as non-Reel
+    if forced in ("reel", "carousel") and waiting_is_reel != (forced == "reel"):
         print(f"::notice::The waiting unposted {last.get('format') or 'carousel'} is replaced: a {forced} was picked by hand")
         return False
     return True
