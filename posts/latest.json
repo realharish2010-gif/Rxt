@@ -31,7 +31,7 @@
   "caption": "What would YOU get roasted for? 🔥 Comment below!\nBuddy's roast: 4 café coffees at ₹400 each (₹1,600), a gym he never visits (₹1,500) and 3 streaming apps at ₹200 each (₹600) = ₹3,700 a month. He keeps the coffee, cancels the gym and 2 apps, and saves ₹1,900 a month = ₹22,800 in a year.\nFollow RXT for better financial health.\n#roastmyspending #moneytok #personalfinance #savingmoney #rxt\n\nEducational content only. This is not personalised financial advice.",
   "cover_ms": 3400,
   "render": {
-    "duration": 24.0,
+    "duration": 24,
     "music": "Knockout (knockout, claude, from 1:46.0) + voice (8 lines)",
     "cover_ms": 3400,
     "seed": 521258381,
@@ -47,5 +47,9 @@
     "model": "sonnet"
   },
   "run_id": "48019965107",
-  "posted": false
+  "posted": true,
+  "posted_by_hand": {
+    "at": "2026-12-08T10:05:31+00:00",
+    "by": "Harish"
+  }
 }
