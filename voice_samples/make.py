@@ -55,10 +55,22 @@ def chatterbox(out):
     from chatterbox.tts import ChatterboxTTS
     m = ChatterboxTTS.from_pretrained(device="cpu")
     text = plain(L["en"])
-    for name, ex, cfg in [("chatterbox-en-expressive", .75, .3), ("chatterbox-en-calm", .5, .5)]:
+    if os.environ.get("ONLY") == "gemini_edge":
+        return
+    parts = re.split(r"(?<=[.?!])\s+", text)
+    chunks, cur = [], ""
+    for x in parts:
+        if len(cur) + len(x) > 140 and cur:
+            chunks.append(cur); cur = x
+        else:
+            cur = (cur + " " + x).strip()
+    chunks.append(cur)
+    for name, ex, cfg in [("chatterbox-en-expressive-full", .75, .3)]:
         torch.manual_seed(7)
-        wav = m.generate(text, exaggeration=ex, cfg_weight=cfg)
+        gap = torch.zeros(1, int(m.sr * .18))
+        wav = torch.cat(sum([[m.generate(c, exaggeration=ex, cfg_weight=cfg), gap] for c in chunks], []), dim=1)
         ta.save(str(out / f"{name}.wav"), wav, m.sr); print(name, "ok")
+    return
     try:
         from chatterbox.tts_turbo import ChatterboxTurboTTS
         t = ChatterboxTurboTTS.from_pretrained(device="cpu")
@@ -73,9 +85,9 @@ def edge(out):
     import edge_tts
 
     async def go():
-        for name, voice, lang in [("edge-ava-en", "en-US-AvaMultilingualNeural", "en"),
-                                  ("edge-andrew-en", "en-US-AndrewMultilingualNeural", "en"),
-                                  ("edge-madhur-hinglish", "hi-IN-MadhurNeural", "hinglish")]:
+        for name, voice, lang in [("edge-ava-hinglish", "en-US-AvaMultilingualNeural", "hinglish"),
+                                  ("edge-prabhat-hinglish", "en-IN-PrabhatNeural", "hinglish"),
+                                  ("edge-swara-hinglish", "hi-IN-SwaraNeural", "hinglish")]:
             try:
                 await edge_tts.Communicate(plain(L[lang]), voice, rate="+8%").save(str(out / f"{name}.mp3"))
                 print(name, "ok")
@@ -95,5 +107,9 @@ def kokoro(out):
 
 
 if __name__ == "__main__":
+    import traceback
     out = Path(sys.argv[2]); out.mkdir(parents=True, exist_ok=True)
-    globals()[sys.argv[1]](out)
+    try:
+        globals()[sys.argv[1]](out)
+    except Exception:
+        traceback.print_exc()
