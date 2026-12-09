@@ -31,7 +31,7 @@
   "caption": "Hot take: only lend a friend what you'd happily gift. Agree or disagree? 👇\nSay you save ₹500 a month in a jar. A friend asks for ₹5,000 for a phone repair. If it never comes back, that's ₹5,000 ÷ ₹500 = 10 months of saving gone. Lend ₹500 and the worst case is 1 month, and your friend is still helped.\nFollow RXT for better financial health.\n#hottake #moneytalk #personalfinance #lendingmoney #rxt\n\nEducational content only. This is not personalised financial advice.",
   "cover_ms": 1400,
   "render": {
-    "duration": 24.0,
+    "duration": 24,
     "music": "Knockout (knockout, claude, from 1:35.1) + voice (9 lines)",
     "cover_ms": 1400,
     "seed": 868518721,
@@ -47,5 +47,9 @@
     "model": "sonnet"
   },
   "run_id": "48245245854",
-  "posted": false
+  "posted": true,
+  "posted_by_hand": {
+    "at": "2026-12-09T08:43:40+00:00",
+    "by": "Harish"
+  }
 }

@@ -1027,5 +1027,31 @@
     "by_hand": true,
     "run_id": "48019965107",
     "at": "2026-12-08T10:05:31+00:00"
+  },
+  {
+    "day": "2026-12-09",
+    "folder": "2026-12-09_064133",
+    "topic": "Hot take: only lend a friend what you'd be happy to gift",
+    "template": "reel",
+    "hook": "Only lend what you'd gift.",
+    "content_type": "worked example with numbers",
+    "hook_style": "direct question",
+    "topic_area": "financial goals and planning",
+    "angle": "educational",
+    "slot": "midday",
+    "post_time": "12:30",
+    "local_day": "2026-12-09",
+    "format": "reel",
+    "reel_genre": "hot-take",
+    "reel_visual_style": "retro-tv",
+    "reel_style_by": "genre",
+    "reel_engine": "blender",
+    "reel_director": "claude",
+    "reel_format": "Hot take on a 90s TV debate show: bold opinion, the obvious objection, one worked-out number (a jar of coins), then agree or disagree?",
+    "media_id": null,
+    "forced": false,
+    "by_hand": true,
+    "run_id": "48245245854",
+    "at": "2026-12-09T08:43:40+00:00"
   }
 ]
