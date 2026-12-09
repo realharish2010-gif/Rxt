@@ -1,110 +1,171 @@
 {
-  "updated": "2026-12-08T08:30:13+00:00",
-  "candidates": 192,
+  "updated": "2026-12-09T06:41:33+00:00",
+  "candidates": 189,
   "picks": [
     {
-      "id": "pnb-union-bank-of-india-hike-lending-rates-by-50-bps-after-r",
-      "kind": "news",
-      "headline": "PNB, Union Bank of India hike lending rates by 50 bps after RBI repo rate increase - CNBC TV18",
-      "source": "CNBC TV18",
-      "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQUjBiT2dwSDdxR2NRNHZNU3RRdW5iSFdFVGdMa0plelkybEVGQzJJLUFaeUZOMnoyY1lUTW5MbGlXQ05vanFJM2Y1RUNDUmtKOW1HQW9kQUZ1OUxjVFNYb24xVm15MjNwUFVfWUI1eEk0Z1NxMVlLREc3bjBkaElSTlZ4U1NfWFpaMVkxbkZXTmpWczREanV1R0NDYTdySV9uanpna2FXazNXUGQ2MGQ0QlI3Q05DdlBHNXZCa29jeWR2c25yQkh2OFV30gHPAUFVX3lxTE1tVS1Qak5fbGRpUWgyYXU0NjdPRVhYOTJXMlJvcGVRV2wxb2RDblNoQTI5SVlTaHNvVm9kbDJXcmJNa05zVTBvWllKZWpkVkRhekpIRGxHbGZHUFRDdmJweG1aZEJCTS1qZ2lXTDlkR0RCTGhMbzN0Sm9rd2ktZWd5dHhsSmJ1UXV1Z1pUSWxyeFQyeHV3Q1hvRFVYbC0wUmFSV08xYzRoSEdPN1VISXVWODVaNkZFOWhJQnN5LTFocVFUM0RSdU5nS1NSZDk2WQ?oc=5",
-      "published": "2026-12-06T11:23:48+00:00",
+      "id": "rbi-issues-draft-amendment-directions-for-disclosure-of-inte",
+      "kind": "official",
+      "headline": "RBI issues Draft Amendment Directions for ‘Disclosure of Interest Rates on Loans by Regulated Entities’",
+      "source": "RBI",
+      "link": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64150",
+      "published": "2026-12-08T16:05:00+00:00",
       "topic_area": "debt",
-      "angle": "When overall lending rates rise, it is a good time to review your existing debts and prioritize paying off high-interest loans to save on total interest costs.",
+      "angle": "When you take a loan, always look beyond the interest rate to understand the full cost of borrowing including processing fees and hidden charges.",
       "facts": [
-        "PNB, Union Bank of India hike lending rates by 50 bps after RBI repo rate increase"
+        "RBI issues draft directions for disclosure of interest rates on loans",
+        "Instructions apply to banks and microfinance lenders"
       ],
-      "avoid": "Do not predict future rate changes or offer specific financial product recommendations.",
+      "avoid": "Do not imply that specific loans or interest rate products are better than others.",
       "relevance": 5,
       "evergreen_ok": true,
       "format": "lesson"
     },
     {
-      "id": "destination-wedding-costs-in-india-a-look-at-budgets-and-exp",
-      "kind": "news",
-      "headline": "Destination wedding costs in India: A look at budgets and expenses - CNBC TV18",
-      "source": "CNBC TV18",
-      "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNV1c0OUk4Y0ZDb2w0bGpIYXhnSDhabHRtQWIzbkMwODVYbEdPQW9Ybmozby14LWI4bTZGZGsycHk4M29YdHRxWWRpdnAwNG1XVlNCVkJDVzI1b21QazV1Rm1sOE9rbTVOeXc0M0JaVThXeUZQTHplYTNEbXR1YUljNFRZWXJMaXpWRE1DSVdSUFBfS3J3aUg3ZUVKaXF1UF9JM0t2VFJ1aGI4TE5YRnl0bHBFa3QtY2PSAbwBQVVfeXFMTVEyMGExTHFvS1Bya3A0UHZzS3QzbHlINkhPSm1nRU42UnBVaGVfWEtLUVVMeExNQmdHbmNpN0puSkk3c1liM2tLaXBiMGlCOWxzNzdaUlBTQ2ZibzRLZHJpT0NuR2puUEJPZVN0bkxoeWRLT21SVktkYW1CY2FzVjFYTE9aUjlfODZ4U1dBRzJBTkFJaDVrT1FubFk1b1REajB4bzZhMUx6MmxQU25qVUhYemxkVXZuanJwS2s?oc=5",
-      "published": "2026-12-06T06:07:57+00:00",
-      "topic_area": "budgeting",
-      "angle": "Large events like destination weddings require a 'sinking fund' strategy—start saving small amounts consistently well in advance to avoid relying on high-interest personal loans.",
+      "id": "sebi-and-whatsapp-strengthen-collaboration-on-investment-sca",
+      "kind": "official",
+      "headline": "SEBI and WhatsApp strengthen collaboration on investment scams awareness; WhatsApp launches Scam Alert",
+      "source": "SEBI",
+      "link": "https://www.sebi.gov.in/media-and-notifications/press-releases/dec-2026/sebi-and-whatsapp-strengthen-collaboration-on-investment-scams-awareness-whatsapp-launches-scam-alert_106149.html",
+      "published": null,
+      "topic_area": "money habits and mindset",
+      "angle": "Protect yourself from financial scams by using official verification channels and never sharing sensitive account details on messaging apps.",
       "facts": [
-        "Destination wedding costs in India: A look at budgets and expenses"
+        "SEBI and WhatsApp collaborate on investment scams awareness",
+        "WhatsApp launches Scam Alert feature"
       ],
-      "avoid": "Do not comment on the luxury aspect or imply that people should or should not have destination weddings.",
+      "avoid": "Do not use fear-mongering language or suggest specific security apps.",
+      "relevance": 5,
+      "evergreen_ok": true,
+      "format": "lesson"
+    },
+    {
+      "id": "1-cr-buys-a-2bhk-in-just-2-cities-the-reality-behind-india",
+      "kind": "news",
+      "headline": "₹1 cr buys a 2BHK in just 2 cities: The reality behind India's housing boom - Business Standard",
+      "source": "Business Standard",
+      "link": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxQbGhhSFlzOFYyNW05MEhLOFpBdy1pMjYwT2NyOEJBMTRUNGo5NUVmNHdtU3ltUU12V3Q0aVRYWFNMcmtQM284Skd3bm52RklzZzVQWGNBS1lGMndURGVDNndTMWRFanFlN2ZmR1ZBV3ZTWWduRnF4WEpFaE1CSTBkbWhocHVkMFdwSWZpcVhNb3NCaDNKTEZmOWo4bmVMZG1acHJla2k1MjcxdFRKekpkVS1zbHJpVkMtdVB2amhpeF9zaWRxN1I0el9JZnM5Mm9ic0FiREtvNUFvN3N3aWctRk5UaEhDWlnSAewBQVVfeXFMTUl1eklmZGJsSXNYYktTdnZtalYxUHBSTk9xeTFFZ0F6MHZ6MWRIb05JR3ZSUG53NWJCRi1ndmNEdlFGUHJsYTZoeHNWSmdFa2daR3dwbUdEWDllMVhLUGl5VFJCSlVDRGswSzVVcWJxd2lQTTRGcF9UQXVGYWZHYUJJSTdkX05jRUVDUm1rQUFYNVBPN0V2Tzh2ZjN3b0pLRi1yZHVHTmxqclRtZ0s3eWw1S3JkekJvVzdFdnYyVmFrTHI2VXBWN1FweHNyQXlMT0dCLXBObWJqbmx2bjQwVHowNEp6UGF5S0QwMHY?oc=5",
+      "published": "2026-12-09T03:46:56+00:00",
+      "topic_area": "financial goals and planning",
+      "angle": "When planning to purchase a home, research the actual market prices in your specific area rather than relying on national averages to set realistic savings goals.",
+      "facts": [
+        "National housing market reports show wide variance in property costs",
+        "Cost of property significantly impacts affordability"
+      ],
+      "avoid": "Do not give advice on whether it is a good time to buy a house or predict real estate market trends.",
       "relevance": 4,
       "evergreen_ok": true,
       "format": "lesson"
     }
   ],
-  "general_candidates": 118,
+  "general_candidates": 110,
   "general_picks": [
     {
-      "id": "gt-dunesday-takes-over-marvel-or-dune-internet-turns-decembe",
+      "id": "gt-i-had-to-be-there-manisha-koirala-poses-with-sanjay-dutt",
       "kind": "general",
       "format": "general trends",
-      "headline": "Box office clash meme battle",
-      "story": "Dunesday Takes Over: Marvel Or Dune? Internet Turns Decembers Biggest Box Office Clash Into A Meme Battle - Free Press Journal",
-      "source": "Free Press Journal",
-      "link": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxQSGM4Q0JTQnRLaTctNEFVQUhKcDlMMmFaSUNOSlRueDBDaVhOR1dBZ3kxdkt0UnNCMmwzUGw2cUhuNWZvWXhzR0h1cmhJOU5Cd1dXMEhlMDlTcHJrcFRkcE9PNVROZDduemw4d0hfbE9wdHdZZ2owSUZEWHQ3UEc3SGM4N0YxVUNKZnBnZzFnYXBTUVNwclpsQlJqS2hFU1NpeFJ3UUFLbEZldEo0aEpxV1BpNF9Ib1pzZk9nTnFPUGozeFpYYjhsRkZoX2ZXaExVSkdfNDFfcXg3cHFMYXBUcDdHQdIB4wFBVV95cUxQSGM4Q0JTQnRLaTctNEFVQUhKcDlMMmFaSUNOSlRueDBDaVhOR1dBZ3kxdkt0UnNCMmwzUGw2cUhuNWZvWXhzR0h1cmhJOU5Cd1dXMEhlMDlTcHJrcFRkcE9PNVROZDduemw4d0hfbE9wdHdZZ2owSUZEWHQ3UEc3SGM4N0YxVUNKZnBnZzFnYXBTUVNwclpsQlJqS2hFU1NpeFJ3UUFLbEZldEo0aEpxV1BpNF9Ib1pzZk9nTnFPUGozeFpYYjhsRkZoX2ZXaExVSkdfNDFfcXg3cHFMYXBUcDdHQQ?oc=5",
-      "published": "2026-12-06T03:30:00+00:00",
+      "headline": "Classic comedy film re-release",
+      "story": "\"I Had To Be There\": Manisha Koirala Poses With Sanjay Dutt, Vidhu Vinod Chopra At Restored Munna Bhai M.B.B.S. Premiere - NDTV",
+      "source": "NDTV",
+      "link": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxNY0ZtNzR1bHhfSUhBeG5IaGN4TjJyRElNdm1haEk4NXgzMUo2end4bmNnUGZKa3htb196ZTQzSWZqRTlISjJNc0RhZG5WT1NzM0pVQWF6dkg4dG1MSHFZdEFYbzMybVNidnNvaWQ0TFZSZ3NkUkdWX2JuLW5oWnN4NmJ3NGNoSFRSMVNONElqWlQwUlhTZkhjdi04R3NKbl9XTURYSHZqeU1wb1oteXdITjN0NmM4WVVxOVNTN05KaXl0TzZRNVpselUwbnJRRXhodlZ2b1hIa3pUeUNBd3E0TTRocjhsb0dMTjdCVDVDQzDSAfgBQVVfeXFMUHRFVGNBSDlSbnI1WVVCbW4zRlRSWVp0LXgxNS1Wd1d1ZWprZkhrZHlBM0Qzd3Y0V3p4SmI1cE9tYmRzX0lXZjgwU3JDYXZWYk5pa3dxWWI3cEY4bVU2VEQxNFpGSC0yRFJkb2lWcExvcjR4YzYyTEZNUFF2Q0dLdnFWWU5XUlVHcVZiLWtHOWRaaDFTTmZnNng2WWNoY2lHM0ZnRV81RTJJVmRobTg1T2RaUUJjY0xVbVZBVFcwN2RJRVNma1JNdjlYdGpxYzV2V1ZKeEVJUjdiYVNFMGRhNGpKNXJPNkNYbEVDUE9EM3lYdG1MRjdZdHk?oc=5",
+      "published": "2026-12-08T04:04:38+00:00",
       "traffic": "",
-      "topic_area": "budgeting",
-      "why_popular": "The internet is turning the December movie release competition between major film franchises into a playful meme battle.",
-      "bridge": "Just like you can't watch two movies at once, your wallet can't fund every 'must-have' want simultaneously; prioritize your entertainment spending to keep your budget happy.",
-      "hook": "Choosing which movie to watch like a pro",
-      "meme_format": "This or that",
+      "topic_area": "emergency fund",
+      "why_popular": "A restored premiere of the beloved classic film Munna Bhai M.B.B.S. brought the original cast members back together.",
+      "bridge": "Just like the movie's main lead always relies on his dependable partner to handle sudden trouble, your monthly budget needs an emergency fund backing it up.",
+      "hook": "Every money goal needs a dependable partner",
+      "meme_format": "Things that just make sense",
       "facts": [
-        "Internet is turning December's biggest box office clash into a meme battle.",
-        "The trend compares two major entertainment franchises competing for audience attention."
+        "A restored premiere was held for the film Munna Bhai M.B.B.S.",
+        "Cast members reunited at the premiere event."
       ],
-      "avoid": "Do not imply that you should stop watching movies or that specific films are bad investments.",
+      "avoid": "Do not recommend movie tickets, reference medical advice, or give personalised financial recommendations.",
       "relevance": 4,
       "fun": 5
     },
     {
-      "id": "gt-horoscope-today-december-8-2026-vogue-india",
+      "id": "gt-gta-vi-vinyl-and-cds-arrive-in-india-at-calcuttarecords-c",
       "kind": "general",
       "format": "general trends",
-      "headline": "Daily horoscope obsession",
-      "story": "Horoscope Today: December 8, 2026 - Vogue India",
-      "source": "Vogue India",
-      "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBCZXJTeHlBSDRheElSSW15eTlNYTJpbWZzd2dKSEdEeFJheXJwLXQ3R0RRcS1ISTdQU0FTZThIMExWd0lmSWhFb2VvMXhPQi1vUW9KbjJUMjRnc0hFTEFGLXF5Q3FMSHBPN2FheA?oc=5",
-      "published": "2026-12-08T00:30:00+00:00",
+      "headline": "Blockbuster video game full setup cost",
+      "story": "GTA VI Vinyl and CDs Arrive in India at CalcuttaRecords.com - ThePrint",
+      "source": "ThePrint",
+      "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQRDNhNjNVZlRiRWFZdkoxTFBVdU5KanNJNkFvb1ZqZV9EcXVOa25Db3dTZkZhaDRkaXRObl9NX1FVbmlBY296dzJJczVIZEJpcHlJekpWWHBPRU5RV1VDV2hlUW91NlRzYmJNSXZBWGZXSTl2STNOUzRTbXRuMlRpQlNqT2lCT25jWVllN2ROcjBsTEtReEZ1d0djWEZhUllUQkgzcDBsWGpBQnc?oc=5",
+      "published": "2026-12-08T05:30:23+00:00",
+      "traffic": "",
+      "topic_area": "budgeting",
+      "why_popular": "Headlines highlighted that playing the anticipated game costs ₹5,999 alone, but totals ₹70,989 when including the console required to run it.",
+      "bridge": "Major purchases often come with secondary add-on costs, highlighting the importance of budgeting for the true total expense beforehand.",
+      "hook": "Expectation vs reality of a shiny new purchase",
+      "meme_format": "Expectation vs reality",
+      "facts": [
+        "GTA 6 costs ₹5,999 in India, but ₹70,989 if you don't own a PS5.",
+        "The report breaks down the full bill required to play."
+      ],
+      "avoid": "Do not promote gaming consoles, encourage taking debt for electronics, or endorse specific brands.",
+      "relevance": 4,
+      "fun": 5
+    },
+    {
+      "id": "gt-yashraj-mukhate-turns-anupamaa-s-viral-gen-z-dialogue-int",
+      "kind": "general",
+      "format": "general trends",
+      "headline": "Viral TV dialogue garba remix",
+      "story": "Yashraj Mukhate turns Anupamaa's viral Gen Z dialogue into a full-blown garba number - India Today",
+      "source": "India Today",
+      "link": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxNM2lId2xEVkoycFF6c1oyOUcwejZHMU9KNkpkMUFaR1JZNm0yQVMxaXZzTUFPYmNWSVZ6ME5fU05ha29Cc0cxYlZSNndiUUVzbWhTS2JDeWJ4cndkaFRxeEJCSkxEYk5qRmxXVm90bFUzOG1JM19oSm4tYUFtZV9jbUg4cHRMVkh1RGFpQ2hsMjIzRXppUGE4S3RkQXIyeGRlSXF4bDNidWcyVC1ZS3JjcFEzRjRZWUxMMUdQSnFpSEh3NjgtUzA5X0FaeDE1SnZOczdMQURIUGJBa2t1M3FIeXFsZU9MVUHSAecBQVVfeXFMTTNpSHdsRFZKMnBRenNaMjlHMHo2RzFPSjZKZDFBWkdSWTZtMkFTMWl2c01BT2JjVklWejBOX1NOYWtvQnNHMWJWUjZ3YlFFc21oU0tiQ3lieHJ3ZGhUcXhCQkpMRGJOakZsV1ZvdGxVMzhtSTNfaEpuLWFBbWVfY21IOHB0TFZIdURhaUNobDIyM0V6aVBhOEt0ZEFyMnhkZUlxeGwzYnVnMlQtWUtyY3BRM0Y0WVlMTDFHUEpxaUhIdzY4LVMwOV9BWngxNUp2TnM3TEFESFBiQWtrdTNxSHlxbGVPTFVB?oc=5",
+      "published": "2026-12-08T09:14:40+00:00",
       "traffic": "",
       "topic_area": "money habits and mindset",
-      "why_popular": "People are actively searching for daily horoscope predictions to gain a sense of ambition, discipline, and opportunity.",
-      "bridge": "While stars might predict your day, your financial habits predict your future; replace 'waiting for luck' with 'planning for consistency'.",
-      "hook": "My financial horoscope for the month",
-      "meme_format": "If ... were a money habit",
+      "why_popular": "A viral dialogue from the television show Anupamaa was transformed into a catchy garba dance track.",
+      "bridge": "Just like a fresh beat turns ordinary words into an engaging track, adding simple positive rituals to your money routine makes good habits stick.",
+      "hook": "Remixing your money routine to make it work",
+      "meme_format": "Things that just make sense",
       "facts": [
-        "Daily horoscopes cover all 12 zodiac signs.",
-        "Predictions often focus on themes like ambition, discipline, and new opportunities."
+        "A viral Gen Z dialogue from Anupamaa was turned into a full-blown garba number."
       ],
-      "avoid": "Do not suggest that astrology has any actual bearing on financial market performance or luck.",
-      "relevance": 5,
+      "avoid": "Do not mock television serials or actors, and do not promise effortless financial success.",
+      "relevance": 4,
       "fun": 4
     }
   ],
   "patterns": {
     "hints": {
-      "content_type": [],
-      "hook_style": [],
-      "topic_area": []
+      "content_type": [
+        "simple explainer",
+        "checklist"
+      ],
+      "hook_style": [
+        "bold clear statement",
+        "direct question"
+      ],
+      "topic_area": [
+        "money habits and mindset",
+        "financial goals and planning"
+      ]
     },
     "counts": {
-      "content_type": {},
-      "hook_style": {},
-      "topic_area": {}
+      "content_type": {
+        "simple explainer": 23,
+        "checklist": 1
+      },
+      "hook_style": {
+        "bold clear statement": 23,
+        "direct question": 1
+      },
+      "topic_area": {
+        "money habits and mindset": 4,
+        "financial goals and planning": 1
+      }
     },
     "formats": {
-      "reel": 22,
-      "carousel": 10,
-      "single image/video": 18
+      "single image/video": 19,
+      "carousel": 11,
+      "reel": 21
     },
     "best_hours_ist": [
+      10,
+      11,
       13,
-      14,
       15,
       16,
       17,
@@ -114,173 +175,182 @@
       21,
       22
     ],
-    "notes": [],
+    "notes": [
+      "Uses news headlines to provide context on business developments.",
+      "Reports celebrity news as a simple factual summary.",
+      "Uses high-level macro economic data to anchor the narrative.",
+      "Tells a founder or expert story to build professional credibility.",
+      "Factual reporting of public political figures.",
+      "Asks a provocative question about consumer rights to pique interest.",
+      "Summarizes industry-specific policy changes.",
+      "Direct call to action regarding seasonal gifting."
+    ],
     "examples": [
       {
-        "account": "labourlawadvisor",
-        "permalink": "https://www.instagram.com/reel/DfhgNATxcjG/",
-        "rel": 82.37,
-        "format": "REELS",
-        "first_line": "Don’t miss these IRCTC Hacks!",
-        "content_type": null,
-        "hook_style": null,
-        "topic_area": null
-      },
-      {
         "account": "economictimes",
-        "permalink": "https://www.instagram.com/reel/DgpkAnUyv6A/",
-        "rel": 10.69,
-        "format": "REELS",
-        "first_line": "#PMModi promises ‘permanent solution’ of #Deepam row; strikes emotional chord with #Tamil #Hindus 🔗 https://tinyl.co/5SN",
-        "content_type": null,
-        "hook_style": null,
-        "topic_area": null
+        "permalink": "https://www.instagram.com/p/DgsibURl6t3/",
+        "rel": 17.09,
+        "format": "FEED",
+        "first_line": "#LinkInBio | Bihar is pitching big for its startup ambitions | Bihar Minister Shreyasi Singh has invited Zerodha co-foun",
+        "content_type": "simple explainer",
+        "hook_style": "bold clear statement",
+        "topic_area": "other"
       },
       {
         "account": "moneycontrolcom",
-        "permalink": "https://www.instagram.com/reel/Dgo7jj4iS9V/",
-        "rel": 9.75,
-        "format": "REELS",
-        "first_line": "#WATCH | A BJP MLA in Madhya Pradesh was spotted walking to the state Assembly in Bhopal after his scooty was stolen fro",
-        "content_type": null,
-        "hook_style": null,
-        "topic_area": null
-      },
-      {
-        "account": "moneycontrolcom",
-        "permalink": "https://www.instagram.com/p/DgpgCK-hoCe/",
-        "rel": 5.89,
+        "permalink": "https://www.instagram.com/p/DgrxLqzBwvN/",
+        "rel": 7.05,
         "format": "FEED",
-        "first_line": "Bihar Industries Minister Shreyasi Singh has invited Zerodha co-founder Nikhil Kamath to consider building his proposed ",
-        "content_type": null,
-        "hook_style": null,
-        "topic_area": null
+        "first_line": "#InPics | Brazilian football star Neymar Jr. visited Anant Ambani’s Vantara in Jamnagar, Gujarat, on December 7 and 8, s",
+        "content_type": "simple explainer",
+        "hook_style": "bold clear statement",
+        "topic_area": "other"
       },
       {
         "account": "economictimes",
-        "permalink": "https://www.instagram.com/p/Dgp0F58l8L7/",
-        "rel": 5.69,
+        "permalink": "https://www.instagram.com/p/DgtviwVl4o4/",
+        "rel": 5.61,
         "format": "FEED",
-        "first_line": "#LinkInBio | Rahul Gandhi praises MPs who opposed delimitation | Leader of Opposition in Lok Sabha Rahul Gandhi has writ",
-        "content_type": null,
-        "hook_style": null,
-        "topic_area": null
-      },
-      {
-        "account": "moneycontrolcom",
-        "permalink": "https://www.instagram.com/reel/Dgp7IbMlUO_/",
-        "rel": 5.69,
-        "format": "REELS",
-        "first_line": "#WATCH | Prime Minister Narendra Modi on Monday took an apparent swipe at Congress leader Rahul Gandhi and the Oppositio",
-        "content_type": null,
-        "hook_style": null,
-        "topic_area": null
-      },
-      {
-        "account": "moneycontrolcom",
-        "permalink": "https://www.instagram.com/p/DgpD4T0BLzq/",
-        "rel": 5.52,
-        "format": "FEED",
-        "first_line": "Aditya Birla Group scion Ananya Birla-led Svatantra Microfin Private Ltd, one of India’s largest microfinance institutio",
-        "content_type": null,
-        "hook_style": null,
-        "topic_area": null
-      },
-      {
-        "account": "economictimes",
-        "permalink": "https://www.instagram.com/p/DgpnWRsFyWt/",
-        "rel": 5.41,
-        "format": "FEED",
-        "first_line": "#LinkInBio | Undisclosed relationship ends Accenture's Americas CEO’s tenure | Accenture has fired John Walsh, its CEO f",
-        "content_type": null,
-        "hook_style": null,
-        "topic_area": null
-      },
-      {
-        "account": "economictimes",
-        "permalink": "https://www.instagram.com/reel/DgrDN-zyjWQ/",
-        "rel": 4.79,
-        "format": "REELS",
-        "first_line": "'You're a thief': #French #media tycoon #VincentBollore slapped in the face as he arrives for #trial 🔗 https://tinyl.co/",
-        "content_type": null,
-        "hook_style": null,
-        "topic_area": null
+        "first_line": "[#LinkInBio] China's trade surplus is closing in on last year's record | China's trade surplus ballooned to $1.16 trilli",
+        "content_type": "simple explainer",
+        "hook_style": "bold clear statement",
+        "topic_area": "other"
       },
       {
         "account": "zerodhaonline",
         "permalink": "https://www.instagram.com/p/DgPvTmOiN-x/",
-        "rel": 4.72,
+        "rel": 5.01,
         "format": "FEED",
         "first_line": "In the latest episode of The Back Office, we sit down with vishnus.jpg, one of the earliest members of Zerodha’s tech te",
-        "content_type": null,
-        "hook_style": null,
-        "topic_area": null
+        "content_type": "simple explainer",
+        "hook_style": "bold clear statement",
+        "topic_area": "money habits and mindset"
+      },
+      {
+        "account": "moneycontrolcom",
+        "permalink": "https://www.instagram.com/p/Dgr7skPFPkx/",
+        "rel": 4.8,
+        "format": "FEED",
+        "first_line": "#InPics | Samajwadi Party chief Akhilesh Yadav arrived in Ayodhya Dham with his wife and party MP Dimple Yadav. The coup",
+        "content_type": "simple explainer",
+        "hook_style": "bold clear statement",
+        "topic_area": "other"
       },
       {
         "account": "labourlawadvisor",
         "permalink": "https://www.instagram.com/reel/DfzoDe8zu8h/",
-        "rel": 4.67,
+        "rel": 4.63,
         "format": "REELS",
         "first_line": "Telecom companies have new rules to follow. Do you know your rights as a customer?",
-        "content_type": null,
-        "hook_style": null,
-        "topic_area": null
+        "content_type": "checklist",
+        "hook_style": "direct question",
+        "topic_area": "other"
+      },
+      {
+        "account": "economictimes",
+        "permalink": "https://www.instagram.com/p/DgsimzsF9LO/",
+        "rel": 4.56,
+        "format": "FEED",
+        "first_line": "#LinkInBio | A smoother route for Scotch into India | The alcoholic beverages industry has welcomed the government's dec",
+        "content_type": "simple explainer",
+        "hook_style": "bold clear statement",
+        "topic_area": "other"
       },
       {
         "account": "zerodhaonline",
         "permalink": "https://www.instagram.com/p/DfZJINVOFTI/",
-        "rel": 4.3,
+        "rel": 4.51,
         "format": "FEED",
         "first_line": "This festive season, gift stocks, ETFs, or mutual funds to your loved ones.😀",
-        "content_type": null,
-        "hook_style": null,
-        "topic_area": null
+        "content_type": "simple explainer",
+        "hook_style": "bold clear statement",
+        "topic_area": "financial goals and planning"
+      },
+      {
+        "account": "zerodhaonline",
+        "permalink": "https://www.instagram.com/p/Dft61niksaP/",
+        "rel": 4.15,
+        "format": "FEED",
+        "first_line": "Not just on Children’s Day but all year round, across India, we’re helping children learn about money, build financial a",
+        "content_type": "simple explainer",
+        "hook_style": "bold clear statement",
+        "topic_area": "money habits and mindset"
+      },
+      {
+        "account": "economictimes",
+        "permalink": "https://www.instagram.com/p/DgsVPe7SjgD/",
+        "rel": 4.12,
+        "format": "FEED",
+        "first_line": "At the Economic Times CEO Roundtable, Sajjan Jindal, Chairman, jsw.group, shared his confidence in India's long-term gro",
+        "content_type": "simple explainer",
+        "hook_style": "bold clear statement",
+        "topic_area": "other"
+      },
+      {
+        "account": "economictimes",
+        "permalink": "https://www.instagram.com/p/Dgt5TSeDbLj/",
+        "rel": 4.09,
+        "format": "FEED",
+        "first_line": "[#LinkInBio] Afghanistan says it launched airstrikes on Pakistan in retaliation for a bombing in Nimroz | Afghanistan's ",
+        "content_type": "simple explainer",
+        "hook_style": "bold clear statement",
+        "topic_area": "other"
+      },
+      {
+        "account": "groww_official",
+        "permalink": "https://www.instagram.com/reel/DfpCn57RLCQ/",
+        "rel": 3.63,
+        "format": "REELS",
+        "first_line": "It has been a year since we became a publicly listed company.",
+        "content_type": "simple explainer",
+        "hook_style": "bold clear statement",
+        "topic_area": "money habits and mindset"
       }
     ],
     "reels": [
       {
         "account": "labourlawadvisor",
-        "permalink": "https://www.instagram.com/reel/DfhgNATxcjG/",
-        "rel": 82.37
-      },
-      {
-        "account": "economictimes",
-        "permalink": "https://www.instagram.com/reel/DgpkAnUyv6A/",
-        "rel": 10.69
-      },
-      {
-        "account": "moneycontrolcom",
-        "permalink": "https://www.instagram.com/reel/Dgo7jj4iS9V/",
-        "rel": 9.75
-      },
-      {
-        "account": "moneycontrolcom",
-        "permalink": "https://www.instagram.com/reel/Dgp7IbMlUO_/",
-        "rel": 5.69
-      },
-      {
-        "account": "economictimes",
-        "permalink": "https://www.instagram.com/reel/DgrDN-zyjWQ/",
-        "rel": 4.79
-      },
-      {
-        "account": "labourlawadvisor",
         "permalink": "https://www.instagram.com/reel/DfzoDe8zu8h/",
-        "rel": 4.67
+        "rel": 4.63
       },
       {
         "account": "groww_official",
         "permalink": "https://www.instagram.com/reel/DfpCn57RLCQ/",
-        "rel": 3.59
+        "rel": 3.63
+      },
+      {
+        "account": "economictimes",
+        "permalink": "https://www.instagram.com/reel/DgsTnTwylln/",
+        "rel": 3.57
+      },
+      {
+        "account": "moneycontrolcom",
+        "permalink": "https://www.instagram.com/reel/Dgr10wyFPwq/",
+        "rel": 3.4
       },
       {
         "account": "labourlawadvisor",
         "permalink": "https://www.instagram.com/reel/DgAdGSBtzeD/",
-        "rel": 3.4
+        "rel": 3.37
+      },
+      {
+        "account": "moneycontrolcom",
+        "permalink": "https://www.instagram.com/reel/DgsL8XhEzDi/",
+        "rel": 2.95
+      },
+      {
+        "account": "labourlawadvisor",
+        "permalink": "https://www.instagram.com/reel/DgK2jqfTzXQ/",
+        "rel": 2.78
+      },
+      {
+        "account": "moneycontrolcom",
+        "permalink": "https://www.instagram.com/reel/Dgr55Q2iP8E/",
+        "rel": 2.73
       }
     ],
-    "measured": 50,
-    "updated": "2026-12-08T04:15:12+00:00",
+    "measured": 51,
+    "updated": "2026-12-09T06:41:33+00:00",
     "looked_at": 150
   },
   "errors": [],
@@ -301,5 +371,5 @@
     "order-in-respect-of-mr-anil-gurjar-in-the-matter-of-unregist",
     "rbi-issues-amendment-directions-on-suspected-money-mule-acco"
   ],
-  "patterns_tried": "2026-12-08T04:14:26+00:00"
+  "patterns_tried": "2026-12-09T06:41:23+00:00"
 }

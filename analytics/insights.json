@@ -1122,5 +1122,38 @@
     },
     "measured_at": "2026-12-08T07:34:48+00:00",
     "age_days": 3.0
+  },
+  "18119915555101374": {
+    "media_id": "18119915555101374",
+    "posted_at": "2026-12-05T13:46:49+00:00",
+    "permalink": "https://www.instagram.com/reel/Dgka0hUNEDM/",
+    "caption": "₹10 lakh wedding or ₹2 lakh wedding? Same love, but who's richer 10 years later? 👀 Comment DEV or ARJUN 👇\n\nDev spends ₹10 lakh on the big day. Arjun spends ₹2 lakh and keeps ₹8 lakh.\nHypothetical example. Illustration at an assumed 12% yearly return, compounded yearly. Real returns vary and aren't guaranteed. Not advice.\nFollow RXT for better financial health.\n\n#FinancialHealth #MoneyTalk #WeddingBudget #RXT\n\nEducational content only. This is not personalised financial advice.",
+    "topic": "The ₹10 lakh wedding vs the ₹2 lakh wedding: same love, different counters 10 years later",
+    "template": "reel",
+    "hook": "WEDDING: ₹10 LAKH vs ₹2 LAKH",
+    "folder": "2026-12-05_131145",
+    "content_type": "worked example with numbers",
+    "hook_style": "number or list",
+    "topic_area": "budgeting",
+    "angle": "educational",
+    "slot": "evening",
+    "post_time": "19:00",
+    "local_day": "2026-12-05",
+    "format": "reel",
+    "reel_idea": 27,
+    "reel_engine": "3d",
+    "reel_director": "claude",
+    "reel_format": "Two friends compared + guess who's richer (live twin counters, open loop paid off at 70%, loop ending)",
+    "metrics": {
+      "reach": 455,
+      "saved": 0,
+      "shares": 0,
+      "likes": 3,
+      "comments": 0,
+      "views": 568,
+      "ig_reels_avg_watch_time": 10958
+    },
+    "measured_at": "2026-12-09T06:39:00+00:00",
+    "age_days": 3.7
   }
 }

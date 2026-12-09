@@ -1,0 +1,401 @@
+{
+  "topic": "Hot take: only lend a friend what you'd be happy to gift",
+  "scenes": [
+    {
+      "type": "hook",
+      "say": "Only lend what you'd gift.",
+      "text": "Only lend what you'd gift."
+    },
+    {
+      "type": "statement",
+      "say": "Only lend",
+      "text": "Only lend"
+    },
+    {
+      "type": "statement",
+      "say": "what you'd",
+      "text": "what you'd"
+    },
+    {
+      "type": "statement",
+      "say": "gift.",
+      "text": "gift."
+    },
+    {
+      "type": "statement",
+      "say": "But friends",
+      "text": "But friends"
+    },
+    {
+      "type": "statement",
+      "say": "help friends!",
+      "text": "help friends!"
+    },
+    {
+      "type": "statement",
+      "say": "Buddy's jar:",
+      "text": "Buddy's jar:"
+    },
+    {
+      "type": "statement",
+      "say": "₹500",
+      "text": "₹500"
+    },
+    {
+      "type": "statement",
+      "say": "a month. 10 months in.",
+      "text": "a month. 10 months in."
+    },
+    {
+      "type": "statement",
+      "say": "His friend asks",
+      "text": "His friend asks"
+    },
+    {
+      "type": "statement",
+      "say": "₹5,000",
+      "text": "₹5,000"
+    },
+    {
+      "type": "statement",
+      "say": "phone repair, back Friday",
+      "text": "phone repair, back Friday"
+    },
+    {
+      "type": "statement",
+      "say": "Never paid back?",
+      "text": "Never paid back?"
+    },
+    {
+      "type": "statement",
+      "say": "10 months",
+      "text": "10 months"
+    },
+    {
+      "type": "statement",
+      "say": "of saving, gone.",
+      "text": "of saving, gone."
+    },
+    {
+      "type": "statement",
+      "say": "Rewind: lend",
+      "text": "Rewind: lend"
+    },
+    {
+      "type": "statement",
+      "say": "₹500",
+      "text": "₹500"
+    },
+    {
+      "type": "statement",
+      "say": "an amount you'd gift",
+      "text": "an amount you'd gift"
+    },
+    {
+      "type": "statement",
+      "say": "Worst case",
+      "text": "Worst case"
+    },
+    {
+      "type": "statement",
+      "say": "1 month",
+      "text": "1 month"
+    },
+    {
+      "type": "statement",
+      "say": "lost. Friend still helped.",
+      "text": "lost. Friend still helped."
+    },
+    {
+      "type": "statement",
+      "say": "Agree or",
+      "text": "Agree or"
+    },
+    {
+      "type": "statement",
+      "say": "disagree?",
+      "text": "disagree?"
+    },
+    {
+      "type": "statement",
+      "say": "Follow RXT for better",
+      "text": "Follow RXT for better"
+    },
+    {
+      "type": "statement",
+      "say": "financial health",
+      "text": "financial health"
+    },
+    {
+      "type": "cta",
+      "say": "Follow RXT for better financial health",
+      "text": "Follow RXT for better financial health"
+    },
+    {
+      "type": "voiceover",
+      "say": "Hot take: only lend what you'd gift.",
+      "text": ""
+    },
+    {
+      "type": "voiceover",
+      "say": "Cold? But friends help friends!",
+      "text": ""
+    },
+    {
+      "type": "voiceover",
+      "say": "Buddy's jar. Five hundred a month. Ten months in.",
+      "text": ""
+    },
+    {
+      "type": "voiceover",
+      "say": "His friend asks five thousand. Phone repair, back Friday.",
+      "text": ""
+    },
+    {
+      "type": "voiceover",
+      "say": "Never paid back? Ten months of saving, gone.",
+      "text": ""
+    },
+    {
+      "type": "voiceover",
+      "say": "Rewind. Lend five hundred. An amount you'd gift.",
+      "text": ""
+    },
+    {
+      "type": "voiceover",
+      "say": "Worst case? One month. Friend still helped.",
+      "text": ""
+    },
+    {
+      "type": "voiceover",
+      "say": "Agree or disagree?",
+      "text": ""
+    },
+    {
+      "type": "voiceover",
+      "say": "Follow RXT for better financial health.",
+      "text": ""
+    }
+  ],
+  "caption": "Hot take: only lend a friend what you'd happily gift. Agree or disagree? 👇\nSay you save ₹500 a month in a jar. A friend asks for ₹5,000 for a phone repair. If it never comes back, that's ₹5,000 ÷ ₹500 = 10 months of saving gone. Lend ₹500 and the worst case is 1 month, and your friend is still helped.\nFollow RXT for better financial health.\n#hottake #moneytalk #personalfinance #lendingmoney #rxt",
+  "format": "Hot take on a 90s TV debate show: bold opinion, the obvious objection, one worked-out number (a jar of coins), then agree or disagree?",
+  "meta": {
+    "topic": "Hot take: only lend a friend what you'd be happy to gift",
+    "format": "Hot take on a 90s TV debate show: bold opinion, the obvious objection, one worked-out number (a jar of coins), then agree or disagree?",
+    "idea": "Buddy hosts a debate show and says: only lend a friend what you'd gift. The crowd says that's cold, friends help friends. So we test it with Buddy's jar of 10 months of saving: lend the whole jar and a late repayment costs 10 months; lend a gift-sized coin and the worst case is 1 month, and the friend is still helped.",
+    "set": "A 90s TV debate-duel studio: two glowing round risers facing each other across a lime-ringed jar pedestal, a wall of lit colour panels, a big green AGREE lamp and a red DISAGREE lamp overhead, truss and tiered audience at the edges",
+    "spine": "Buddy says a hot take, only lend what you'd gift, BUT the crowd says that's cold, friends help friends, SO he opens his jar: he saves 500 rupees a month and has 10 months in it, BUT his friend asks for 5,000 rupees for a phone repair, back Friday, SO the whole jar would go, BUT if Friday never comes that is 10 months of saving gone, SO he rewinds and lends 500 rupees, an amount he would gift, SO the worst case is 1 month of saving, not 10, and the friend is still helped, SO the hot take holds, and the viewer is asked: agree or disagree?",
+    "hook": "Only lend what you'd gift.",
+    "on_screen": [
+      "Only lend",
+      "what you'd",
+      "gift.",
+      "But friends",
+      "help friends!",
+      "Buddy's jar:",
+      "₹500",
+      "a month. 10 months in.",
+      "His friend asks",
+      "₹5,000",
+      "phone repair, back Friday",
+      "Never paid back?",
+      "10 months",
+      "of saving, gone.",
+      "Rewind: lend",
+      "₹500",
+      "an amount you'd gift",
+      "Worst case",
+      "1 month",
+      "lost. Friend still helped.",
+      "Agree or",
+      "disagree?",
+      "Follow RXT for better",
+      "financial health"
+    ],
+    "cta": "Follow RXT for better financial health",
+    "caption": "Hot take: only lend a friend what you'd happily gift. Agree or disagree? 👇\nSay you save ₹500 a month in a jar. A friend asks for ₹5,000 for a phone repair. If it never comes back, that's ₹5,000 ÷ ₹500 = 10 months of saving gone. Lend ₹500 and the worst case is 1 month, and your friend is still helped.\nFollow RXT for better financial health.\n#hottake #moneytalk #personalfinance #lendingmoney #rxt",
+    "timeline": {
+      "duration": 24.0,
+      "bpm": 94,
+      "music": {
+        "track": "knockout"
+      },
+      "cover": 1.4,
+      "events": [
+        {
+          "t": 0.0,
+          "kind": "impact"
+        },
+        {
+          "t": 0.15,
+          "kind": "pop"
+        },
+        {
+          "t": 0.3,
+          "kind": "pop"
+        },
+        {
+          "t": 2.0,
+          "kind": "whoosh"
+        },
+        {
+          "t": 2.15,
+          "kind": "buzz",
+          "gain": 0.7
+        },
+        {
+          "t": 4.05,
+          "kind": "whoosh"
+        },
+        {
+          "t": 4.2,
+          "kind": "pop"
+        },
+        {
+          "t": 4.65,
+          "kind": "clink",
+          "gain": 0.6
+        },
+        {
+          "t": 5.3,
+          "kind": "clink",
+          "gain": 0.6
+        },
+        {
+          "t": 5.95,
+          "kind": "clink",
+          "gain": 0.6
+        },
+        {
+          "t": 6.55,
+          "kind": "cash",
+          "gain": 0.7
+        },
+        {
+          "t": 7.1,
+          "kind": "whoosh"
+        },
+        {
+          "t": 7.2,
+          "kind": "pop"
+        },
+        {
+          "t": 8.0,
+          "kind": "boing"
+        },
+        {
+          "t": 9.0,
+          "kind": "whoosh"
+        },
+        {
+          "t": 9.6,
+          "kind": "clink"
+        },
+        {
+          "t": 10.2,
+          "kind": "sad"
+        },
+        {
+          "t": 10.85,
+          "kind": "whoosh"
+        },
+        {
+          "t": 10.95,
+          "kind": "thunk"
+        },
+        {
+          "t": 11.2,
+          "kind": "riser",
+          "len": 0.4
+        },
+        {
+          "t": 13.4,
+          "kind": "scratch"
+        },
+        {
+          "t": 13.65,
+          "kind": "pop"
+        },
+        {
+          "t": 14.0,
+          "kind": "clink",
+          "gain": 0.6
+        },
+        {
+          "t": 14.8,
+          "kind": "whoosh"
+        },
+        {
+          "t": 15.4,
+          "kind": "clink"
+        },
+        {
+          "t": 16.75,
+          "kind": "whoosh"
+        },
+        {
+          "t": 16.9,
+          "kind": "pop"
+        },
+        {
+          "t": 17.5,
+          "kind": "reveal"
+        },
+        {
+          "t": 17.6,
+          "kind": "ding"
+        },
+        {
+          "t": 19.9,
+          "kind": "whoosh"
+        },
+        {
+          "t": 20.0,
+          "kind": "pop"
+        },
+        {
+          "t": 21.3,
+          "kind": "pop"
+        }
+      ],
+      "voice": [
+        {
+          "t": 0.1,
+          "say": "Hot take: only lend what you'd gift."
+        },
+        {
+          "t": 2.2,
+          "say": "Cold? But friends help friends!"
+        },
+        {
+          "t": 4.2,
+          "say": "Buddy's jar. Five hundred a month. Ten months in."
+        },
+        {
+          "t": 7.2,
+          "say": "His friend asks five thousand. Phone repair, back Friday."
+        },
+        {
+          "t": 10.95,
+          "say": "Never paid back? Ten months of saving, gone."
+        },
+        {
+          "t": 13.65,
+          "say": "Rewind. Lend five hundred. An amount you'd gift."
+        },
+        {
+          "t": 16.9,
+          "say": "Worst case? One month. Friend still helped."
+        },
+        {
+          "t": 20.0,
+          "say": "Agree or disagree?"
+        },
+        {
+          "t": 21.3,
+          "say": "Follow RXT for better financial health."
+        }
+      ]
+    }
+  }
+}

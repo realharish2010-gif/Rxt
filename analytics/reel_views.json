@@ -9,7 +9,9 @@
     "folder": "2026-12-01_083852",
     "source": "upload",
     "views_1d": 208,
-    "views_1d_age": 1.1
+    "views_1d_age": 1.1,
+    "views_7d": 211,
+    "views_7d_age": 7.9
   },
   "18109037426366104": {
     "media_id": "18109037426366104",
@@ -123,7 +125,9 @@
     "folder": "2026-12-02_014311",
     "reel_format": "Checklist + guess the number (live cart counter, open loop, loop ending, two roommates compared)",
     "views_1d": 147,
-    "views_1d_age": 1.2
+    "views_1d_age": 1.2,
+    "views_7d": 150,
+    "views_7d_age": 7.2
   },
   "18117301793136671": {
     "media_id": "18117301793136671",
@@ -135,7 +139,9 @@
     "folder": "2026-12-01_125247",
     "reel_format": "Guess the number + the math isn't mathing (live counter, open loop, loop ending)",
     "views_1d": 140,
-    "views_1d_age": 1.7
+    "views_1d_age": 1.7,
+    "views_7d": 143,
+    "views_7d_age": 7.7
   },
   "18113831446924996": {
     "media_id": "18113831446924996",
@@ -278,5 +284,73 @@
     "reel_format": "Money myth, busted: confident myth, one maths check, the real picture, one thing to do, which-myth question",
     "views_1d": 122,
     "views_1d_age": 1.0
+  },
+  "18124682015049998": {
+    "media_id": "18124682015049998",
+    "posted_at": "2026-12-08T05:20:12+00:00",
+    "permalink": "https://www.instagram.com/reel/DgrPMUFzwIM/",
+    "caption": "What's the weirdest scam message you've ever got? Tell us below 👇\nMade-up story: a stranger tells Buddy he must pay a ₹2,000 registration fee, once, to get a job, and to do it in 10 minutes. Red flag 1: a real job doesn't charge you to join. Red flag 2: a fake rush. Real offers can wait.\nFollow RXT for better financial health.\n#scamalert #jobscam #financialhealth #moneytips #RXT\n\nEducational conte",
+    "topic": "Scam exposed: a fake job offer that charges you a registration fee",
+    "hook": "A job offer that makes ME pay?",
+    "folder": "2026-12-08_041512",
+    "reel_genre": "scam-exposed",
+    "reel_visual_style": "coin-noir",
+    "reel_format": "Scam exposed: a smooth stranger pitches, two red flags show, he gets caught in the act",
+    "views_1d": 124,
+    "views_1d_age": 1.1
+  },
+  "18045261791841866": {
+    "media_id": "18045261791841866",
+    "posted_at": "2026-12-08T04:05:47+00:00",
+    "permalink": "https://www.instagram.com/reel/DgrGtsoKWAi/",
+    "caption": "What's quietly stealing from YOUR wallet? 🕵️💸\nThe case: ₹150 a day × 30 days = ₹4,500 a month, or ₹54,000 a year. Small taps add up fast (made-up example, not advice).\nTry tallying your small taps for one week.\n#moneymystery #personalfinance #moneytips #financialhealth #RXT\n\nEducational content only. This is not personalised financial advice.",
+    "topic": "Money mystery: the small daily taps are the thief",
+    "hook": "₹4,500 vanishes every month. Who took it?",
+    "folder": "2026-12-08_022552",
+    "reel_genre": "money-mystery",
+    "reel_visual_style": "coin-noir",
+    "reel_format": "Money mystery: a noir detective case with three suspects, a clue and a fair twist",
+    "views_1d": 239,
+    "views_1d_age": 1.1
+  },
+  "17935801851162485": {
+    "media_id": "17935801851162485",
+    "posted_at": "2026-12-08T02:16:54+00:00",
+    "permalink": "https://www.instagram.com/reel/Dgq6QUFtzRI/",
+    "caption": "Which friend in your gang always says 'split equally'? 😅\nSix dishes for them, one dal for you, and the bill still gets halved. Saying 'separate bills' before you order keeps the ₹400 difference in your pocket (hypothetical example: ₹400 × 12 dinners = ₹4,800 a year).\nTag that friend. Follow RXT for better financial health.\n#relatable #splitthebill #moneytips #financialhealth #rxt\n\nEducational cont",
+    "topic": "Splitting the restaurant bill equally when you ate far less: ask for separate bills before you order",
+    "hook": "6 dishes for him. Dal for me.",
+    "folder": "2026-12-08_011801",
+    "reel_genre": "relatable-skit",
+    "reel_visual_style": "cinematic-real",
+    "reel_format": "Relatable skit: two coin friends at a late-night eatery, a 'split equally' bill, a rewind-free 'next dinner' fix",
+    "views_1d": 1420,
+    "views_1d_age": 1.2
+  },
+  "18105747578651656": {
+    "media_id": "18105747578651656",
+    "posted_at": "2026-12-08T00:59:24+00:00",
+    "permalink": "https://www.instagram.com/reel/DgqxXZBPWVq/",
+    "caption": "I'm the richest guy in this town 😎💰\n\n10 years ago everybody went out spending… new phones, new shoes, EMI on EMI.\nI just saved ₹500 a day.\n\nNow the whole town wants a loan 👀\n\nAre you partying or stacking? Comment PARTY or STACK 👇\n\n#InThisTown #MoneyTips #PersonalFinance #SavingMoney #SIP #FinancialFreedom #InvestingForBeginners #RxT\n\nEducational content only. This is not personalised financial adv",
+    "topic": "I'm the richest guy in this town 😎💰",
+    "hook": "I'm the richest guy in this town 😎💰",
+    "folder": "2026-12-08_005805",
+    "source": "upload",
+    "views_1d": 174,
+    "views_1d_age": 1.2
+  },
+  "18124821218065305": {
+    "media_id": "18124821218065305",
+    "posted_at": "2026-12-07T14:30:31+00:00",
+    "permalink": "https://www.instagram.com/reel/Dgpparjx1ch/",
+    "caption": "Which relative do YOU have: Salary Aunty or Sharma ji's Uncle? 😅 Tell us below 👇\nA calm answer starts with paying yourself first, even a small amount. Just an example: ₹5,000 a month is ₹60,000 in a year of plain saving, no returns assumed.\nFollow RXT for better financial health.\n#RXT #MoneyTips #DesiFamily #SalaryDay #FinancialHealth\n\nEducational content only. This is not personalised financial a",
+    "topic": "Calm answer to 'beta, salary kitna?': pay yourself first",
+    "hook": "“Beta, salary kitna?”",
+    "folder": "2026-12-07_130906",
+    "reel_genre": "desi-family-drama",
+    "reel_visual_style": "tiny-money-world",
+    "reel_format": "Desi family drama: a TV-serial wedding scene with a villain-ish aunty, one calm money move wins it",
+    "views_1d": 160,
+    "views_1d_age": 1.7
   }
 }

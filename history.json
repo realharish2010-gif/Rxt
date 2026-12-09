@@ -854,5 +854,25 @@
     "reel_format": "Roast my spending: a 90s TV roast show, buddy in the hot seat, three purchases roasted one by one, then a quick glow-up",
     "slot": "extra",
     "post_time": "13:59"
+  },
+  {
+    "day": "2026-12-09",
+    "topic": "Hot take: only lend a friend what you'd be happy to gift",
+    "template": "reel",
+    "content_type": "worked example with numbers",
+    "hook_style": "direct question",
+    "topic_area": "financial goals and planning",
+    "angle": "educational",
+    "format": "reel",
+    "hook": "Only lend what you'd gift.",
+    "local_day": "2026-12-09",
+    "reel_genre": "hot-take",
+    "reel_visual_style": "retro-tv",
+    "reel_style_by": "genre",
+    "reel_engine": "blender",
+    "reel_director": "claude",
+    "reel_format": "Hot take on a 90s TV debate show: bold opinion, the obvious objection, one worked-out number (a jar of coins), then agree or disagree?",
+    "slot": "midday",
+    "post_time": "12:30"
   }
 ]

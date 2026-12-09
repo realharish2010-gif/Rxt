@@ -1,0 +1,60 @@
+{
+ "voice": "en-US-AndrewMultilingualNeural",
+ "duration": 24.0,
+ "lines": [
+  {
+   "t": 0.1,
+   "say": "Hot take: only lend what you'd gift.",
+   "seconds": 1.91,
+   "ends": 2.01
+  },
+  {
+   "t": 2.2,
+   "say": "Cold? But friends help friends!",
+   "seconds": 1.83,
+   "ends": 4.03
+  },
+  {
+   "t": 4.2,
+   "say": "Buddy's jar. Five hundred a month. Ten months in.",
+   "seconds": 2.84,
+   "ends": 7.04
+  },
+  {
+   "t": 7.2,
+   "say": "His friend asks five thousand. Phone repair, back Friday.",
+   "seconds": 3.58,
+   "ends": 10.78
+  },
+  {
+   "t": 10.95,
+   "say": "Never paid back? Ten months of saving, gone.",
+   "seconds": 2.54,
+   "ends": 13.49
+  },
+  {
+   "t": 13.65,
+   "say": "Rewind. Lend five hundred. An amount you'd gift.",
+   "seconds": 3.1,
+   "ends": 16.75
+  },
+  {
+   "t": 16.9,
+   "say": "Worst case? One month. Friend still helped.",
+   "seconds": 2.95,
+   "ends": 19.85
+  },
+  {
+   "t": 20.0,
+   "say": "Agree or disagree?",
+   "seconds": 1.06,
+   "ends": 21.06
+  },
+  {
+   "t": 21.3,
+   "say": "Follow RXT for better financial health.",
+   "seconds": 2.52,
+   "ends": 23.82
+  }
+ ]
+}

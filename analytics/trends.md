@@ -1,44 +1,59 @@
 # Trend intelligence
 
-Updated 2026-12-08 08:30 UTC. 192 fresh headlines and search trends were read; the ones below passed the safety screen (word blocklist + a Gemini check against the brand rules).
+Updated 2026-12-09 06:41 UTC. 189 fresh headlines and search trends were read; the ones below passed the safety screen (word blocklist + a Gemini check against the brand rules).
 
 ## Usable timely topics
 
 | Relevance | Post type | Topic area | Angle | Story |
 |---|---|---|---|---|
-| 5/5 | lesson | debt | When overall lending rates rise, it is a good time to review your existing debts and prioritize paying off high-interest loans to save on total interest costs. | [PNB, Union Bank of India hike lending rates by 50 bps after RBI repo rate increase - CNBC TV18](https://news.google.com/rss/articles/CBMiygFBVV95cUxQUjBiT2dwSDdxR2NRNHZNU3RRdW5iSFdFVGdMa0plelkybEVGQzJJLUFaeUZOMnoyY1lUTW5MbGlXQ05vanFJM2Y1RUNDUmtKOW1HQW9kQUZ1OUxjVFNYb24xVm15MjNwUFVfWUI1eEk0Z1NxMVlLREc3bjBkaElSTlZ4U1NfWFpaMVkxbkZXTmpWczREanV1R0NDYTdySV9uanpna2FXazNXUGQ2MGQ0QlI3Q05DdlBHNXZCa29jeWR2c25yQkh2OFV30gHPAUFVX3lxTE1tVS1Qak5fbGRpUWgyYXU0NjdPRVhYOTJXMlJvcGVRV2wxb2RDblNoQTI5SVlTaHNvVm9kbDJXcmJNa05zVTBvWllKZWpkVkRhekpIRGxHbGZHUFRDdmJweG1aZEJCTS1qZ2lXTDlkR0RCTGhMbzN0Sm9rd2ktZWd5dHhsSmJ1UXV1Z1pUSWxyeFQyeHV3Q1hvRFVYbC0wUmFSV08xYzRoSEdPN1VISXVWODVaNkZFOWhJQnN5LTFocVFUM0RSdU5nS1NSZDk2WQ?oc=5) |
-| 4/5 | lesson | budgeting | Large events like destination weddings require a 'sinking fund' strategy—start saving small amounts consistently well in advance to avoid relying on high-interest personal loans. | [Destination wedding costs in India: A look at budgets and expenses - CNBC TV18](https://news.google.com/rss/articles/CBMitwFBVV95cUxNV1c0OUk4Y0ZDb2w0bGpIYXhnSDhabHRtQWIzbkMwODVYbEdPQW9Ybmozby14LWI4bTZGZGsycHk4M29YdHRxWWRpdnAwNG1XVlNCVkJDVzI1b21QazV1Rm1sOE9rbTVOeXc0M0JaVThXeUZQTHplYTNEbXR1YUljNFRZWXJMaXpWRE1DSVdSUFBfS3J3aUg3ZUVKaXF1UF9JM0t2VFJ1aGI4TE5YRnl0bHBFa3QtY2PSAbwBQVVfeXFMTVEyMGExTHFvS1Bya3A0UHZzS3QzbHlINkhPSm1nRU42UnBVaGVfWEtLUVVMeExNQmdHbmNpN0puSkk3c1liM2tLaXBiMGlCOWxzNzdaUlBTQ2ZibzRLZHJpT0NuR2puUEJPZVN0bkxoeWRLT21SVktkYW1CY2FzVjFYTE9aUjlfODZ4U1dBRzJBTkFJaDVrT1FubFk1b1REajB4bzZhMUx6MmxQU25qVUhYemxkVXZuanJwS2s?oc=5) |
+| 5/5 | lesson | debt | When you take a loan, always look beyond the interest rate to understand the full cost of borrowing including processing fees and hidden charges. | [RBI issues Draft Amendment Directions for ‘Disclosure of Interest Rates on Loans by Regulated Entities’](https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64150) |
+| 5/5 | lesson | money habits and mindset | Protect yourself from financial scams by using official verification channels and never sharing sensitive account details on messaging apps. | [SEBI and WhatsApp strengthen collaboration on investment scams awareness; WhatsApp launches Scam Alert](https://www.sebi.gov.in/media-and-notifications/press-releases/dec-2026/sebi-and-whatsapp-strengthen-collaboration-on-investment-scams-awareness-whatsapp-launches-scam-alert_106149.html) |
+| 4/5 | lesson | financial goals and planning | When planning to purchase a home, research the actual market prices in your specific area rather than relying on national averages to set realistic savings goals. | [₹1 cr buys a 2BHK in just 2 cities: The reality behind India's housing boom - Business Standard](https://news.google.com/rss/articles/CBMi5wFBVV95cUxQbGhhSFlzOFYyNW05MEhLOFpBdy1pMjYwT2NyOEJBMTRUNGo5NUVmNHdtU3ltUU12V3Q0aVRYWFNMcmtQM284Skd3bm52RklzZzVQWGNBS1lGMndURGVDNndTMWRFanFlN2ZmR1ZBV3ZTWWduRnF4WEpFaE1CSTBkbWhocHVkMFdwSWZpcVhNb3NCaDNKTEZmOWo4bmVMZG1acHJla2k1MjcxdFRKekpkVS1zbHJpVkMtdVB2amhpeF9zaWRxN1I0el9JZnM5Mm9ic0FiREtvNUFvN3N3aWctRk5UaEhDWlnSAewBQVVfeXFMTUl1eklmZGJsSXNYYktTdnZtalYxUHBSTk9xeTFFZ0F6MHZ6MWRIb05JR3ZSUG53NWJCRi1ndmNEdlFGUHJsYTZoeHNWSmdFa2daR3dwbUdEWDllMVhLUGl5VFJCSlVDRGswSzVVcWJxd2lQTTRGcF9UQXVGYWZHYUJJSTdkX05jRUVDUm1rQUFYNVBPN0V2Tzh2ZjN3b0pLRi1yZHVHTmxqclRtZ0s3eWw1S3JkekJvVzdFdnYyVmFrTHI2VXBWN1FweHNyQXlMT0dCLXBObWJqbmx2bjQwVHowNEp6UGF5S0QwMHY?oc=5) |
 
 ## General trends
 
-118 popular non-finance trends were read (Google Trends, entertainment / sport / tech news, Wikipedia most-read); these passed the stricter screen (no tragedy, crime, illness, politics, religion or gossip) and fit RXT in a fun way.
+110 popular non-finance trends were read (Google Trends, entertainment / sport / tech news, Wikipedia most-read); these passed the stricter screen (no tragedy, crime, illness, politics, religion or gossip) and fit RXT in a fun way.
 
 | Popular | Fun fit | Topic area | Trend | Link to money | Hook idea |
 |---|---|---|---|---|---|
-| 4/5 | 5/5 | budgeting | [Box office clash meme battle](https://news.google.com/rss/articles/CBMi4wFBVV95cUxQSGM4Q0JTQnRLaTctNEFVQUhKcDlMMmFaSUNOSlRueDBDaVhOR1dBZ3kxdkt0UnNCMmwzUGw2cUhuNWZvWXhzR0h1cmhJOU5Cd1dXMEhlMDlTcHJrcFRkcE9PNVROZDduemw4d0hfbE9wdHdZZ2owSUZEWHQ3UEc3SGM4N0YxVUNKZnBnZzFnYXBTUVNwclpsQlJqS2hFU1NpeFJ3UUFLbEZldEo0aEpxV1BpNF9Ib1pzZk9nTnFPUGozeFpYYjhsRkZoX2ZXaExVSkdfNDFfcXg3cHFMYXBUcDdHQdIB4wFBVV95cUxQSGM4Q0JTQnRLaTctNEFVQUhKcDlMMmFaSUNOSlRueDBDaVhOR1dBZ3kxdkt0UnNCMmwzUGw2cUhuNWZvWXhzR0h1cmhJOU5Cd1dXMEhlMDlTcHJrcFRkcE9PNVROZDduemw4d0hfbE9wdHdZZ2owSUZEWHQ3UEc3SGM4N0YxVUNKZnBnZzFnYXBTUVNwclpsQlJqS2hFU1NpeFJ3UUFLbEZldEo0aEpxV1BpNF9Ib1pzZk9nTnFPUGozeFpYYjhsRkZoX2ZXaExVSkdfNDFfcXg3cHFMYXBUcDdHQQ?oc=5) | Just like you can't watch two movies at once, your wallet can't fund every 'must-have' want simultaneously; prioritize your entertainment spending to keep your budget happy. | Choosing which movie to watch like a pro |
-| 5/5 | 4/5 | money habits and mindset | [Daily horoscope obsession](https://news.google.com/rss/articles/CBMibEFVX3lxTFBCZXJTeHlBSDRheElSSW15eTlNYTJpbWZzd2dKSEdEeFJheXJwLXQ3R0RRcS1ISTdQU0FTZThIMExWd0lmSWhFb2VvMXhPQi1vUW9KbjJUMjRnc0hFTEFGLXF5Q3FMSHBPN2FheA?oc=5) | While stars might predict your day, your financial habits predict your future; replace 'waiting for luck' with 'planning for consistency'. | My financial horoscope for the month |
+| 4/5 | 5/5 | emergency fund | [Classic comedy film re-release](https://news.google.com/rss/articles/CBMi8AFBVV95cUxNY0ZtNzR1bHhfSUhBeG5IaGN4TjJyRElNdm1haEk4NXgzMUo2end4bmNnUGZKa3htb196ZTQzSWZqRTlISjJNc0RhZG5WT1NzM0pVQWF6dkg4dG1MSHFZdEFYbzMybVNidnNvaWQ0TFZSZ3NkUkdWX2JuLW5oWnN4NmJ3NGNoSFRSMVNONElqWlQwUlhTZkhjdi04R3NKbl9XTURYSHZqeU1wb1oteXdITjN0NmM4WVVxOVNTN05KaXl0TzZRNVpselUwbnJRRXhodlZ2b1hIa3pUeUNBd3E0TTRocjhsb0dMTjdCVDVDQzDSAfgBQVVfeXFMUHRFVGNBSDlSbnI1WVVCbW4zRlRSWVp0LXgxNS1Wd1d1ZWprZkhrZHlBM0Qzd3Y0V3p4SmI1cE9tYmRzX0lXZjgwU3JDYXZWYk5pa3dxWWI3cEY4bVU2VEQxNFpGSC0yRFJkb2lWcExvcjR4YzYyTEZNUFF2Q0dLdnFWWU5XUlVHcVZiLWtHOWRaaDFTTmZnNng2WWNoY2lHM0ZnRV81RTJJVmRobTg1T2RaUUJjY0xVbVZBVFcwN2RJRVNma1JNdjlYdGpxYzV2V1ZKeEVJUjdiYVNFMGRhNGpKNXJPNkNYbEVDUE9EM3lYdG1MRjdZdHk?oc=5) | Just like the movie's main lead always relies on his dependable partner to handle sudden trouble, your monthly budget needs an emergency fund backing it up. | Every money goal needs a dependable partner |
+| 4/5 | 5/5 | budgeting | [Blockbuster video game full setup cost](https://news.google.com/rss/articles/CBMiqwFBVV95cUxQRDNhNjNVZlRiRWFZdkoxTFBVdU5KanNJNkFvb1ZqZV9EcXVOa25Db3dTZkZhaDRkaXRObl9NX1FVbmlBY296dzJJczVIZEJpcHlJekpWWHBPRU5RV1VDV2hlUW91NlRzYmJNSXZBWGZXSTl2STNOUzRTbXRuMlRpQlNqT2lCT25jWVllN2ROcjBsTEtReEZ1d0djWEZhUllUQkgzcDBsWGpBQnc?oc=5) | Major purchases often come with secondary add-on costs, highlighting the importance of budgeting for the true total expense beforehand. | Expectation vs reality of a shiny new purchase |
+| 4/5 | 4/5 | money habits and mindset | [Viral TV dialogue garba remix](https://news.google.com/rss/articles/CBMi5wFBVV95cUxNM2lId2xEVkoycFF6c1oyOUcwejZHMU9KNkpkMUFaR1JZNm0yQVMxaXZzTUFPYmNWSVZ6ME5fU05ha29Cc0cxYlZSNndiUUVzbWhTS2JDeWJ4cndkaFRxeEJCSkxEYk5qRmxXVm90bFUzOG1JM19oSm4tYUFtZV9jbUg4cHRMVkh1RGFpQ2hsMjIzRXppUGE4S3RkQXIyeGRlSXF4bDNidWcyVC1ZS3JjcFEzRjRZWUxMMUdQSnFpSEh3NjgtUzA5X0FaeDE1SnZOczdMQURIUGJBa2t1M3FIeXFsZU9MVUHSAecBQVVfeXFMTTNpSHdsRFZKMnBRenNaMjlHMHo2RzFPSjZKZDFBWkdSWTZtMkFTMWl2c01BT2JjVklWejBOX1NOYWtvQnNHMWJWUjZ3YlFFc21oU0tiQ3lieHJ3ZGhUcXhCQkpMRGJOakZsV1ZvdGxVMzhtSTNfaEpuLWFBbWVfY21IOHB0TFZIdURhaUNobDIyM0V6aVBhOEt0ZEFyMnhkZUlxeGwzYnVnMlQtWUtyY3BRM0Y0WVlMTDFHUEpxaUhIdzY4LVMwOV9BWngxNUp2TnM3TEFESFBiQWtrdTNxSHlxbGVPTFVB?oc=5) | Just like a fresh beat turns ordinary words into an engaging track, adding simple positive rituals to your money routine makes good habits stick. | Remixing your money routine to make it work |
 
 ## What is working for similar accounts
 
-From 150 public posts (5 competitor accounts), 50 are outperforming (at least 1.5x their account's median engagement).
+From 150 public posts (5 competitor accounts), 51 are outperforming (at least 1.5x their account's median engagement).
 
-- **Format:** reel (22), carousel (10), single image/video (18)
-- **Hours (IST) that show up more than once:** 13, 14, 15, 16, 17, 18, 19, 20, 21, 22
+- **Content type:** simple explainer (23), checklist (1)
+- **Hook style:** bold clear statement (23), direct question (1)
+- **Topic area:** money habits and mindset (4), financial goals and planning (1)
+- **Format:** single image/video (19), carousel (11), reel (21)
+- **Hours (IST) that show up more than once:** 10, 11, 13, 15, 16, 17, 18, 19, 20, 21, 22
+
+Patterns:
+- Uses news headlines to provide context on business developments.
+- Reports celebrity news as a simple factual summary.
+- Uses high-level macro economic data to anchor the narrative.
+- Tells a founder or expert story to build professional credibility.
+- Factual reporting of public political figures.
+- Asks a provocative question about consumer rights to pique interest.
+- Summarizes industry-specific policy changes.
+- Direct call to action regarding seasonal gifting.
 
 | Post | Account | vs typical | Opening line |
 |---|---|---|---|
-| [REELS](https://www.instagram.com/reel/DfhgNATxcjG/) | labourlawadvisor | 82.37x | Don’t miss these IRCTC Hacks! |
-| [REELS](https://www.instagram.com/reel/DgpkAnUyv6A/) | economictimes | 10.69x | #PMModi promises ‘permanent solution’ of #Deepam row; strikes emotional chord with #Tamil #Hindus 🔗 https://tinyl.co/5SN |
-| [REELS](https://www.instagram.com/reel/Dgo7jj4iS9V/) | moneycontrolcom | 9.75x | #WATCH / A BJP MLA in Madhya Pradesh was spotted walking to the state Assembly in Bhopal after his scooty was stolen fro |
-| [FEED](https://www.instagram.com/p/DgpgCK-hoCe/) | moneycontrolcom | 5.89x | Bihar Industries Minister Shreyasi Singh has invited Zerodha co-founder Nikhil Kamath to consider building his proposed  |
-| [FEED](https://www.instagram.com/p/Dgp0F58l8L7/) | economictimes | 5.69x | #LinkInBio / Rahul Gandhi praises MPs who opposed delimitation / Leader of Opposition in Lok Sabha Rahul Gandhi has writ |
-| [REELS](https://www.instagram.com/reel/Dgp7IbMlUO_/) | moneycontrolcom | 5.69x | #WATCH / Prime Minister Narendra Modi on Monday took an apparent swipe at Congress leader Rahul Gandhi and the Oppositio |
-| [FEED](https://www.instagram.com/p/DgpD4T0BLzq/) | moneycontrolcom | 5.52x | Aditya Birla Group scion Ananya Birla-led Svatantra Microfin Private Ltd, one of India’s largest microfinance institutio |
-| [FEED](https://www.instagram.com/p/DgpnWRsFyWt/) | economictimes | 5.41x | #LinkInBio / Undisclosed relationship ends Accenture's Americas CEO’s tenure / Accenture has fired John Walsh, its CEO f |
-| [REELS](https://www.instagram.com/reel/DgrDN-zyjWQ/) | economictimes | 4.79x | 'You're a thief': #French #media tycoon #VincentBollore slapped in the face as he arrives for #trial 🔗 https://tinyl.co/ |
-| [FEED](https://www.instagram.com/p/DgPvTmOiN-x/) | zerodhaonline | 4.72x | In the latest episode of The Back Office, we sit down with vishnus.jpg, one of the earliest members of Zerodha’s tech te |
-| [REELS](https://www.instagram.com/reel/DfzoDe8zu8h/) | labourlawadvisor | 4.67x | Telecom companies have new rules to follow. Do you know your rights as a customer? |
-| [FEED](https://www.instagram.com/p/DfZJINVOFTI/) | zerodhaonline | 4.3x | This festive season, gift stocks, ETFs, or mutual funds to your loved ones.😀 |
+| [FEED](https://www.instagram.com/p/DgsibURl6t3/) | economictimes | 17.09x | #LinkInBio / Bihar is pitching big for its startup ambitions / Bihar Minister Shreyasi Singh has invited Zerodha co-foun |
+| [FEED](https://www.instagram.com/p/DgrxLqzBwvN/) | moneycontrolcom | 7.05x | #InPics / Brazilian football star Neymar Jr. visited Anant Ambani’s Vantara in Jamnagar, Gujarat, on December 7 and 8, s |
+| [FEED](https://www.instagram.com/p/DgtviwVl4o4/) | economictimes | 5.61x | [#LinkInBio] China's trade surplus is closing in on last year's record / China's trade surplus ballooned to $1.16 trilli |
+| [FEED](https://www.instagram.com/p/DgPvTmOiN-x/) | zerodhaonline | 5.01x | In the latest episode of The Back Office, we sit down with vishnus.jpg, one of the earliest members of Zerodha’s tech te |
+| [FEED](https://www.instagram.com/p/Dgr7skPFPkx/) | moneycontrolcom | 4.8x | #InPics / Samajwadi Party chief Akhilesh Yadav arrived in Ayodhya Dham with his wife and party MP Dimple Yadav. The coup |
+| [REELS](https://www.instagram.com/reel/DfzoDe8zu8h/) | labourlawadvisor | 4.63x | Telecom companies have new rules to follow. Do you know your rights as a customer? |
+| [FEED](https://www.instagram.com/p/DgsimzsF9LO/) | economictimes | 4.56x | #LinkInBio / A smoother route for Scotch into India / The alcoholic beverages industry has welcomed the government's dec |
+| [FEED](https://www.instagram.com/p/DfZJINVOFTI/) | zerodhaonline | 4.51x | This festive season, gift stocks, ETFs, or mutual funds to your loved ones.😀 |
+| [FEED](https://www.instagram.com/p/Dft61niksaP/) | zerodhaonline | 4.15x | Not just on Children’s Day but all year round, across India, we’re helping children learn about money, build financial a |
+| [FEED](https://www.instagram.com/p/DgsVPe7SjgD/) | economictimes | 4.12x | At the Economic Times CEO Roundtable, Sajjan Jindal, Chairman, jsw.group, shared his confidence in India's long-term gro |
+| [FEED](https://www.instagram.com/p/Dgt5TSeDbLj/) | economictimes | 4.09x | [#LinkInBio] Afghanistan says it launched airstrikes on Pakistan in retaliation for a bombing in Nimroz / Afghanistan's  |
+| [REELS](https://www.instagram.com/reel/DfpCn57RLCQ/) | groww_official | 3.63x | It has been a year since we became a publicly listed company. |
 
 The bot uses these as hints when it tests something new (see analytics/report.md); our own results always outrank them.
 
@@ -46,11 +61,11 @@ The bot uses these as hints when it tests something new (see analytics/report.md
 
 Instagram has no API for trending audio, and carousels posted through the API cannot carry music, so the bot cannot pick or add audio. To use it by hand: in the Instagram app, tracks with a small upward arrow in the Reels audio picker are trending. The Reels below are outperforming right now; open them to see which audio they use.
 
-- [labourlawadvisor](https://www.instagram.com/reel/DfhgNATxcjG/) (82.37x typical)
-- [economictimes](https://www.instagram.com/reel/DgpkAnUyv6A/) (10.69x typical)
-- [moneycontrolcom](https://www.instagram.com/reel/Dgo7jj4iS9V/) (9.75x typical)
-- [moneycontrolcom](https://www.instagram.com/reel/Dgp7IbMlUO_/) (5.69x typical)
-- [economictimes](https://www.instagram.com/reel/DgrDN-zyjWQ/) (4.79x typical)
-- [labourlawadvisor](https://www.instagram.com/reel/DfzoDe8zu8h/) (4.67x typical)
-- [groww_official](https://www.instagram.com/reel/DfpCn57RLCQ/) (3.59x typical)
-- [labourlawadvisor](https://www.instagram.com/reel/DgAdGSBtzeD/) (3.4x typical)
+- [labourlawadvisor](https://www.instagram.com/reel/DfzoDe8zu8h/) (4.63x typical)
+- [groww_official](https://www.instagram.com/reel/DfpCn57RLCQ/) (3.63x typical)
+- [economictimes](https://www.instagram.com/reel/DgsTnTwylln/) (3.57x typical)
+- [moneycontrolcom](https://www.instagram.com/reel/Dgr10wyFPwq/) (3.4x typical)
+- [labourlawadvisor](https://www.instagram.com/reel/DgAdGSBtzeD/) (3.37x typical)
+- [moneycontrolcom](https://www.instagram.com/reel/DgsL8XhEzDi/) (2.95x typical)
+- [labourlawadvisor](https://www.instagram.com/reel/DgK2jqfTzXQ/) (2.78x typical)
+- [moneycontrolcom](https://www.instagram.com/reel/Dgr55Q2iP8E/) (2.73x typical)
