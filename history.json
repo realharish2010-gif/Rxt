@@ -874,5 +874,25 @@
     "reel_format": "Hot take on a 90s TV debate show: bold opinion, the obvious objection, one worked-out number (a jar of coins), then agree or disagree?",
     "slot": "midday",
     "post_time": "12:30"
+  },
+  {
+    "day": "2026-12-09",
+    "topic": "Emergency fund: the 'villain' dabba that took \u20b92,000 every salary day turns out to be the hero",
+    "template": "reel",
+    "content_type": "worked example with numbers",
+    "hook_style": "direct question",
+    "topic_area": "budgeting",
+    "angle": "educational",
+    "format": "reel",
+    "hook": "Meet the villain of my salary.",
+    "local_day": "2026-12-09",
+    "reel_genre": "plot-twist",
+    "reel_visual_style": "cinematic-real",
+    "reel_style_by": "genre",
+    "reel_engine": "blender",
+    "reel_director": "claude",
+    "reel_format": "Plot twist: the villain was the hero (one character, a planted clue, a fair flip, loop ending)",
+    "slot": "evening",
+    "post_time": "21:00"
   }
 ]

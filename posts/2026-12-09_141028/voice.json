@@ -1,0 +1,60 @@
+{
+ "voice": "en-US-AndrewMultilingualNeural",
+ "duration": 24.0,
+ "lines": [
+  {
+   "t": 0.2,
+   "say": "Meet the villain of my salary.",
+   "seconds": 1.28,
+   "ends": 1.48
+  },
+  {
+   "t": 2.0,
+   "say": "Mom's rule. Two thousand rupees of every salary goes in.",
+   "seconds": 4.03,
+   "ends": 6.03
+  },
+  {
+   "t": 6.15,
+   "say": "Six salary days later, I still hate it.",
+   "seconds": 2.12,
+   "ends": 8.27
+  },
+  {
+   "t": 8.5,
+   "say": "But in month seven, my laptop dies.",
+   "seconds": 2.22,
+   "ends": 10.72
+  },
+  {
+   "t": 10.85,
+   "say": "Repair, twelve thousand. Payday, weeks away.",
+   "seconds": 2.7,
+   "ends": 13.55
+  },
+  {
+   "t": 13.7,
+   "say": "So I open the villain...",
+   "seconds": 1.02,
+   "ends": 14.72
+  },
+  {
+   "t": 15.4,
+   "say": "Twelve thousand rupees!",
+   "seconds": 1.47,
+   "ends": 16.87
+  },
+  {
+   "t": 17.9,
+   "say": "Not a villain. My emergency fund.",
+   "seconds": 2.11,
+   "ends": 20.01
+  },
+  {
+   "t": 20.2,
+   "say": "Saw it coming? Follow RXT for better financial health.",
+   "seconds": 3.47,
+   "ends": 23.67
+  }
+ ]
+}
