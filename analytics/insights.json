@@ -1155,5 +1155,38 @@
     },
     "measured_at": "2026-12-09T06:39:00+00:00",
     "age_days": 3.7
+  },
+  "18123064015969315": {
+    "media_id": "18123064015969315",
+    "posted_at": "2026-12-06T07:30:31+00:00",
+    "permalink": "https://www.instagram.com/reel/DgmUjkQgjBM/",
+    "caption": "When you tap Pay, where does your ₹200 actually go? 👀 Comment CREDIT SCORE or CHEQUE and tell us what to explain next 👇\n\nSpoiler: no coin travels. Only a message does.\nEducational only. Not personalised advice.\nFollow RXT for better financial health.\n\n#FinancialHealth #MoneyBasics #HowItWorks #RXT\n\nEducational content only. This is not personalised financial advice.",
+    "topic": "How a digital payment really works: where your ₹200 goes when you tap Pay",
+    "template": "reel",
+    "hook": "Where does your ₹200 actually go?",
+    "folder": "2026-12-06_064209",
+    "content_type": "worked example with numbers",
+    "hook_style": "relatable everyday situation",
+    "topic_area": "money habits and mindset",
+    "angle": "educational",
+    "slot": "midday",
+    "post_time": "13:00",
+    "local_day": "2026-12-06",
+    "format": "reel",
+    "reel_genre": "how-it-works",
+    "reel_engine": "3d",
+    "reel_director": "claude",
+    "reel_format": "How it actually works: follow the rupee (a paper message travels, no coin does)",
+    "metrics": {
+      "reach": 146,
+      "saved": 0,
+      "shares": 0,
+      "likes": 6,
+      "comments": 0,
+      "views": 174,
+      "ig_reels_avg_watch_time": 7952
+    },
+    "measured_at": "2026-12-09T08:08:57+00:00",
+    "age_days": 3.0
   }
 }
