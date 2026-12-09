@@ -1,7 +1,7 @@
 {
   "day": "2026-12-09",
   "folder": "2026-12-09_141028",
-  "topic": "Emergency fund: the 'villain' dabba that took ₹2,000 every salary day turns out to be the hero",
+  "topic": "Emergency fund: the 'villain' dabba that took \u20b92,000 every salary day turns out to be the hero",
   "template": "reel",
   "content_type": "worked example with numbers",
   "hook_style": "direct question",
@@ -28,7 +28,7 @@
     "style": "Cinematic Real (the style set for this genre)",
     "idea": "Claude invents a new Reel in the genre 'Plot twist' (taking turns (the genre used least recently))"
   },
-  "caption": "Saw the twist coming? Yes or no? 👀\nMom's rule: ₹2,000 of my salary goes in the dabba every salary day. I called it the villain. Then my laptop died and the repair was ₹12,000: exactly ₹2,000 × 6 salary days (hypothetical example).\nAn emergency fund is money kept only for surprises. Follow RXT for better financial health.\n#plottwist #emergencyfund #firstsalary #moneytips #rxt\n\nEducational content only. This is not personalised financial advice.",
+  "caption": "Saw the twist coming? Yes or no? \ud83d\udc40\nMom's rule: \u20b92,000 of my salary goes in the dabba every salary day. I called it the villain. Then my laptop died and the repair was \u20b912,000: exactly \u20b92,000 \u00d7 6 salary days (hypothetical example).\nAn emergency fund is money kept only for surprises. Follow RXT for better financial health.\n#plottwist #emergencyfund #firstsalary #moneytips #rxt\n\nEducational content only. This is not personalised financial advice.",
   "cover_ms": 15800,
   "render": {
     "duration": 24.0,
@@ -47,5 +47,5 @@
     "model": "opus"
   },
   "run_id": "48320109454",
-  "posted": false
+  "posted": true
 }
