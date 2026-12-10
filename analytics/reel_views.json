@@ -198,7 +198,9 @@
     "reel_idea": 52,
     "reel_format": "Two friends compared + guess who's still smiling (live buffer counter, open loop paid off at 70%, loop ending)",
     "views_1d": 179,
-    "views_1d_age": 1.7
+    "views_1d_age": 1.7,
+    "views_7d": 180,
+    "views_7d_age": 7.0
   },
   "17953733442357295": {
     "media_id": "17953733442357295",
@@ -393,6 +395,20 @@
     "reel_visual_style": "retro-tv",
     "reel_format": "Hot take on a 90s TV debate show: bold opinion, the obvious objection, one worked-out number (a jar of coins), then agree or disagree?",
     "views_1d": 142,
+    "views_1d_age": 1.0
+  },
+  "18123401570517788": {
+    "media_id": "18123401570517788",
+    "posted_at": "2026-12-09T15:30:39+00:00",
+    "permalink": "https://www.instagram.com/reel/Dgu54vyhJuA/",
+    "caption": "Saw the twist coming? Yes or no? 👀\nMom's rule: ₹2,000 of my salary goes in the dabba every salary day. I called it the villain. Then my laptop died and the repair was ₹12,000: exactly ₹2,000 × 6 salary days (hypothetical example).\nAn emergency fund is money kept only for surprises. Follow RXT for better financial health.\n#plottwist #emergencyfund #firstsalary #moneytips #rxt\n\nEducational content o",
+    "topic": "Emergency fund: the 'villain' dabba that took ₹2,000 every salary day turns out to be the hero",
+    "hook": "Meet the villain of my salary.",
+    "folder": "2026-12-09_141028",
+    "reel_genre": "plot-twist",
+    "reel_visual_style": "cinematic-real",
+    "reel_format": "Plot twist: the villain was the hero (one character, a planted clue, a fair flip, loop ending)",
+    "views_1d": 137,
     "views_1d_age": 1.0
   }
 }

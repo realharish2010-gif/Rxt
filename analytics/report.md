@@ -1,6 +1,6 @@
 # What works on Instagram
 
-Updated 2026-12-10 14:09 UTC. Each post is measured once, 3 days after it goes out. Score = 1x reach + 5x shares + 3x saved + 2x comments + 1x likes; "vs typical" compares it to the median of the last 30 measured posts.
+Updated 2026-12-10 15:39 UTC. Each post is measured once, 3 days after it goes out. Score = 1x reach + 5x shares + 3x saved + 2x comments + 1x likes; "vs typical" compares it to the median of the last 30 measured posts.
 
 Measured posts: **30**
 
@@ -8,11 +8,11 @@ Measured posts: **30**
 
 | Post | Type | Hook | Topic area | Template | Reach | Saves | Shares | Likes | Comments | vs typical |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 2026-11-30 [Aarav stopped at 35. Rohan invested 2.5x more. Guess who won? 👀 Comment AARAV or ROHAN 👇](https://www.instagram.com/reel/DgXl-80tQ8V/) | worked example with numbers | direct question | saving | own upload | 1277 | 0 | 3 | 11 | 0 | 10.59x |
-| 2026-11-30 [₹100 a day doesn't sound like much… until year 20 😳 Would you have guessed ₹1 crore? Tag someone who needs to start toda](https://www.instagram.com/reel/DgW1js8QxwH/) | simple explainer | surprising but true fact | saving | own upload | 1115 | 1 | 8 | 16 | 0 | 9.54x |
-| 2026-12-02 [₹3,000 vs ₹9,000 a month. Who wins?](https://www.instagram.com/reel/DgcuHwZiScs/) | worked example with numbers | relatable everyday situation | money habits and mindset | reel | 1133 | 0 | 0 | 11 | 0 | 9.30x |
-| 2026-12-03 [Nobody: Me at 25:](https://www.instagram.com/reel/Dgek1eUBf_M/) | worked example with numbers | direct question | budgeting | reel | 829 | 1 | 0 | 10 | 0 | 6.85x |
-| 2026-12-05 [WEDDING: ₹10 LAKH vs ₹2 LAKH](https://www.instagram.com/reel/Dgka0hUNEDM/) | worked example with numbers | number or list | budgeting | reel | 455 | 0 | 0 | 3 | 0 | 3.72x |
+| 2026-11-30 [Aarav stopped at 35. Rohan invested 2.5x more. Guess who won? 👀 Comment AARAV or ROHAN 👇](https://www.instagram.com/reel/DgXl-80tQ8V/) | worked example with numbers | direct question | saving | own upload | 1277 | 0 | 3 | 11 | 0 | 10.55x |
+| 2026-11-30 [₹100 a day doesn't sound like much… until year 20 😳 Would you have guessed ₹1 crore? Tag someone who needs to start toda](https://www.instagram.com/reel/DgW1js8QxwH/) | simple explainer | surprising but true fact | saving | own upload | 1115 | 1 | 8 | 16 | 0 | 9.51x |
+| 2026-12-02 [₹3,000 vs ₹9,000 a month. Who wins?](https://www.instagram.com/reel/DgcuHwZiScs/) | worked example with numbers | relatable everyday situation | money habits and mindset | reel | 1133 | 0 | 0 | 11 | 0 | 9.26x |
+| 2026-12-03 [Nobody: Me at 25:](https://www.instagram.com/reel/Dgek1eUBf_M/) | worked example with numbers | direct question | budgeting | reel | 829 | 1 | 0 | 10 | 0 | 6.82x |
+| 2026-12-05 [WEDDING: ₹10 LAKH vs ₹2 LAKH](https://www.instagram.com/reel/Dgka0hUNEDM/) | worked example with numbers | number or list | budgeting | reel | 455 | 0 | 0 | 3 | 0 | 3.71x |
 
 ## Worst performers
 
@@ -28,40 +28,40 @@ Measured posts: **30**
 
 | Option | Posts | Avg reach | vs typical |
 |---|---|---|---|
-| reel | 21 | 319 | 2.69x |
-| carousel | 9 | 3 | 0.04x |
+| reel | 22 | 310 | 2.60x |
+| carousel | 8 | 2 | 0.03x |
 
 ## Time slot
 
 | Option | Posts | Avg reach | vs typical |
 |---|---|---|---|
-| evening | 13 | 272 | 2.28x |
-| midday | 11 | 253 | 2.14x |
-| morning | 5 | 73 | 0.64x |
+| midday | 10 | 278 | 2.33x |
+| evening | 14 | 261 | 2.18x |
+| morning | 5 | 73 | 0.63x |
 
 ## Posting time
 
 | Option | Posts | Avg reach | vs typical |
 |---|---|---|---|
-| 12:30 | 4 | 515 | 4.36x |
-| 20:00 | 3 | 519 | 4.31x |
-| 21:00 | 3 | 461 | 3.88x |
-| 19:00 | 5 | 114 | 0.96x |
+| 12:30 | 3 | 685 | 5.74x |
+| 21:00 | 3 | 461 | 3.87x |
+| 20:00 | 4 | 420 | 3.47x |
+| 19:00 | 5 | 114 | 0.95x |
 | 07:30 | 1 | 111 | 0.93x |
-| 14:00 | 3 | 109 | 0.92x |
-| 13:00 | 4 | 100 | 0.85x |
+| 14:00 | 3 | 109 | 0.91x |
+| 13:00 | 4 | 100 | 0.84x |
 | 09:30 | 2 | 64 | 0.59x |
-| 08:30 | 2 | 62 | 0.54x |
+| 08:30 | 2 | 62 | 0.53x |
 
 ## Content type
 
 | Option | Posts | Avg reach | vs typical |
 |---|---|---|---|
-| worked example with numbers | 13 | 373 | 3.11x |
-| simple explainer | 7 | 203 | 1.75x |
+| worked example with numbers | 14 | 355 | 2.95x |
+| simple explainer | 6 | 236 | 2.01x |
 | step-by-step how-to | 4 | 66 | 0.60x |
 | checklist | 3 | 55 | 0.49x |
-| quick rule of thumb | 1 | 24 | 0.24x |
+| quick rule of thumb | 1 | 24 | 0.23x |
 | general trends | 1 | 3 | 0.04x |
 | promotional | 1 | 0 | 0.00x |
 
@@ -69,45 +69,45 @@ Measured posts: **30**
 
 | Option | Posts | Avg reach | vs typical |
 |---|---|---|---|
-| surprising but true fact | 2 | 558 | 4.78x |
-| direct question | 6 | 411 | 3.41x |
-| number or list | 4 | 205 | 1.71x |
-| relatable everyday situation | 10 | 178 | 1.50x |
-| myth-busting | 2 | 114 | 1.07x |
+| surprising but true fact | 2 | 558 | 4.76x |
+| direct question | 7 | 370 | 3.05x |
+| number or list | 4 | 205 | 1.70x |
+| relatable everyday situation | 9 | 197 | 1.64x |
+| myth-busting | 2 | 114 | 1.06x |
 | bold clear statement | 6 | 53 | 0.48x |
 
 ## Topic area
 
 | Option | Posts | Avg reach | vs typical |
 |---|---|---|---|
-| saving | 3 | 834 | 7.02x |
-| budgeting | 7 | 247 | 2.06x |
-| credit | 2 | 186 | 1.67x |
+| saving | 3 | 834 | 6.99x |
+| budgeting | 8 | 231 | 1.92x |
+| credit | 2 | 186 | 1.66x |
 | money habits and mindset | 10 | 174 | 1.46x |
 | insurance basics | 1 | 124 | 1.13x |
 | debt | 1 | 133 | 1.12x |
-| financial goals and planning | 6 | 20 | 0.19x |
+| financial goals and planning | 5 | 24 | 0.20x |
 
 ## Template
 
 | Option | Posts | Avg reach | vs typical |
 |---|---|---|---|
-| own upload | 4 | 670 | 5.65x |
-| reel | 14 | 281 | 2.35x |
-| reel-3d | 1 | 24 | 0.24x |
-| brutal | 3 | 3 | 0.06x |
+| own upload | 4 | 670 | 5.62x |
+| reel | 15 | 271 | 2.26x |
+| reel-3d | 1 | 24 | 0.23x |
 | ribbon | 2 | 4 | 0.04x |
 | collage | 2 | 3 | 0.03x |
+| brutal | 2 | 2 | 0.03x |
 | spray | 1 | 0 | 0.00x |
 
 ## Angle
 
 | Option | Posts | Avg reach | vs typical |
 |---|---|---|---|
-| general trends | 3 | 432 | 3.70x |
-| educational | 16 | 313 | 2.62x |
+| general trends | 3 | 432 | 3.68x |
+| educational | 17 | 302 | 2.51x |
 | promotional | 2 | 56 | 0.47x |
-| trend-tied | 6 | 40 | 0.37x |
+| trend-tied | 5 | 48 | 0.42x |
 
 ## Promotional angle
 
@@ -119,7 +119,7 @@ Measured posts: **30**
 
 | Slot | educational | trend-tied | general trends | promotional |
 |---|---|---|---|---|
-| evening | 4.04x (7) | 0.51x (2) | 0.04x (1) | 0.00x (1) |
-| midday | 1.63x (7) | 0.56x (2) | 5.53x (2) | - |
+| evening | 3.65x (8) | 0.51x (2) | 0.04x (1) | 0.00x (1) |
+| midday | 1.62x (7) | 0.99x (1) | 5.51x (2) | - |
 | morning | 1.08x (2) | 0.04x (2) | - | 0.93x (1) |
 

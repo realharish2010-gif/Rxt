@@ -1254,5 +1254,39 @@
     },
     "measured_at": "2026-12-10T08:08:51+00:00",
     "age_days": 3.0
+  },
+  "18124821218065305": {
+    "media_id": "18124821218065305",
+    "posted_at": "2026-12-07T14:30:31+00:00",
+    "permalink": "https://www.instagram.com/reel/Dgpparjx1ch/",
+    "caption": "Which relative do YOU have: Salary Aunty or Sharma ji's Uncle? 😅 Tell us below 👇\nA calm answer starts with paying yourself first, even a small amount. Just an example: ₹5,000 a month is ₹60,000 in a year of plain saving, no returns assumed.\nFollow RXT for better financial health.\n#RXT #MoneyTips #DesiFamily #SalaryDay #FinancialHealth\n\nEducational content only. This is not personalised financial advice.",
+    "topic": "Calm answer to 'beta, salary kitna?': pay yourself first",
+    "template": "reel",
+    "hook": "“Beta, salary kitna?”",
+    "folder": "2026-12-07_130906",
+    "content_type": "worked example with numbers",
+    "hook_style": "direct question",
+    "topic_area": "budgeting",
+    "angle": "educational",
+    "slot": "evening",
+    "post_time": "20:00",
+    "local_day": "2026-12-07",
+    "format": "reel",
+    "reel_genre": "desi-family-drama",
+    "reel_visual_style": "tiny-money-world",
+    "reel_engine": "blender",
+    "reel_director": "claude",
+    "reel_format": "Desi family drama: a TV-serial wedding scene with a villain-ish aunty, one calm money move wins it",
+    "metrics": {
+      "reach": 122,
+      "saved": 0,
+      "shares": 0,
+      "likes": 1,
+      "comments": 0,
+      "views": 160,
+      "ig_reels_avg_watch_time": 8719
+    },
+    "measured_at": "2026-12-10T15:38:59+00:00",
+    "age_days": 3.0
   }
 }
