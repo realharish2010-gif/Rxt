@@ -1103,5 +1103,30 @@
     "forced": false,
     "run_id": "48488892115",
     "at": "2026-12-10T09:10:09+00:00"
+  },
+  {
+    "day": "2026-12-10",
+    "folder": "2026-12-10_140916",
+    "topic": "Survive the month: \u20b99,000 for 30 days, where a \u20b91,500 sale (not a \u20b91,500 cracked screen) breaks the budget",
+    "template": "reel",
+    "hook": "\u20b99,000 for 30 days.",
+    "content_type": "worked example with numbers",
+    "hook_style": "direct question",
+    "topic_area": "budgeting",
+    "angle": "educational",
+    "slot": "evening",
+    "post_time": "21:00",
+    "local_day": "2026-12-10",
+    "format": "reel",
+    "reel_genre": "survive-the-month",
+    "reel_visual_style": "cinematic-real",
+    "reel_style_by": "genre",
+    "reel_engine": "blender",
+    "reel_director": "claude",
+    "reel_format": "Survive the month: one character, a fixed \u20b99,000 shown as 30 coins (one per day), two curveballs priced in days, one smart move, one mistake, a fair twist and a how-many-days question",
+    "media_id": "18504580279110919",
+    "forced": false,
+    "run_id": "48564082362",
+    "at": "2026-12-10T16:09:55+00:00"
   }
 ]
