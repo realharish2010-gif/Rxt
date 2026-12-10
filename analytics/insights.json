@@ -1221,5 +1221,38 @@
     },
     "measured_at": "2026-12-10T06:38:49+00:00",
     "age_days": 3.7
+  },
+  "18081834407726962": {
+    "media_id": "18081834407726962",
+    "posted_at": "2026-12-07T07:04:16+00:00",
+    "permalink": "https://www.instagram.com/reel/Dgo2WRfSG7W/",
+    "caption": "Which money myth did you believe the longest? 👇 Tell us in the comments.\nLose 50%, then gain 50%? It isn't back to even: ₹1,00,000 → ₹50,000 → ₹75,000. To get back, ₹50,000 has to double (+100%).\nRound-number example for learning only. Not a forecast, advice or a promise of returns.\n#MoneyMyths #FinancialLiteracy #PersonalFinance #RXT\n\nEducational content only. This is not personalised financial advice.",
+    "topic": "Money myth: a 50% loss is won back by a 50% gain",
+    "template": "reel",
+    "hook": "Lose 50%. Gain 50%. Even!",
+    "folder": "2026-12-07_063918",
+    "content_type": "worked example with numbers",
+    "hook_style": "direct question",
+    "topic_area": "saving",
+    "angle": "educational",
+    "slot": "midday",
+    "post_time": "12:30",
+    "local_day": "2026-12-07",
+    "format": "reel",
+    "reel_genre": "myth-busted",
+    "reel_engine": "3d",
+    "reel_director": "claude",
+    "reel_format": "Money myth, busted: confident myth, one maths check, the real picture, one thing to do, which-myth question",
+    "metrics": {
+      "reach": 111,
+      "saved": 0,
+      "shares": 0,
+      "likes": 1,
+      "comments": 0,
+      "views": 123,
+      "ig_reels_avg_watch_time": 5871
+    },
+    "measured_at": "2026-12-10T08:08:51+00:00",
+    "age_days": 3.0
   }
 }
