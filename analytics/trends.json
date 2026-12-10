@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-09T14:10:28+00:00",
-  "candidates": 190,
+  "updated": "2026-12-10T06:39:29+00:00",
+  "candidates": 191,
   "picks": [
     {
       "id": "sebi-and-whatsapp-strengthen-collaboration-on-investment-sca",
@@ -10,14 +10,49 @@
       "link": "https://www.sebi.gov.in/media-and-notifications/press-releases/dec-2026/sebi-and-whatsapp-strengthen-collaboration-on-investment-scams-awareness-whatsapp-launches-scam-alert_106149.html",
       "published": null,
       "topic_area": "money habits and mindset",
-      "angle": "As SEBI partners with WhatsApp to combat investment scams, learn the common red flags of fraudulent investment groups and how to protect yourself.",
+      "angle": "SEBI and WhatsApp have partnered to raise scam awareness, highlighting the importance of verifying financial advice before acting.",
       "facts": [
-        "SEBI and WhatsApp strengthen collaboration on investment scams awareness; WhatsApp launches Scam Alert"
+        "SEBI and WhatsApp strengthen collaboration on investment scams awareness",
+        "WhatsApp launches Scam Alert"
       ],
-      "avoid": "Do not sensationalize scam stories, name specific fraudulent groups, or guarantee absolute protection from fraud.",
+      "avoid": "Do not sensationalize scam horror stories, name specific fraudulent groups, or recommend private anti-fraud apps.",
       "relevance": 5,
       "evergreen_ok": true,
       "format": "news content"
+    },
+    {
+      "id": "laid-off-from-a-tech-firm-in-india-7-in-10-don-t-know-the-se",
+      "kind": "news",
+      "headline": "Laid off from a tech firm in India? 7 in 10 don't know the severance terms - Business Standard",
+      "source": "Business Standard",
+      "link": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxNTm15NzBvUlEyRmZnSVBsLTM4RzRQMnI2by13RG9FQnU0TFRWZUI1QjBzV29uS0lkSUl6MHd0NWlDX1A3WmcyaThBVGJhUVlocFh3WktwZ2hNZ1BfUzNOVFBBWGtuWmxnN3VsR0ZhcHpQblpCb0dpdTRYYXB0SXp3clRhUlB1aXJBSG5YLTVCdjZabXdjUjZQdzFRLWgxMDFkczUyenBSWjVQc2pHVVQtZEdYZEQwb0Fwc1M1Y2U3NTZmLVFlZ2FHYjlGakhPb0VjN3VjV29zTDI2T2dDMHdUNDV6ZFRqN1HSAewBQVVfeXFMUHNzQm43ZkRsbzBWdU1WaGQzRjRobGpEMVlwbVY1c29LNFVQOEpBV0swQXRWVlo2RkZ0ZG05MWc4ZU83Y0F3VEdIMTZaMUdOUFBrR3pGaHBuQ1ZIY2lLa0s0OUJJWVpNbVBGLUNWRU02aG05aVhyQTY0OWNwcFB5M2NXZ0hlQ2pBUkU0VFRQSTd3LTl3RWQzTkFvVHpwMk9DUDBSdlVrVjhTWUpqWTZ0U2Z2T0U5VEpUTFAwSm5VR2JjTzAwNEttQXR4UW42WUFYXzNjRHJDenc4Zm1Xdlcxb0xhdDRRY05kenJZbEQ?oc=5",
+      "published": "2026-12-10T05:45:16+00:00",
+      "topic_area": "emergency fund",
+      "angle": "A lack of job transition buffers highlights why maintaining a 3- to 6-month emergency fund is essential for financial peace of mind.",
+      "facts": [
+        "7 in 10 tech workers surveyed in India do not know their severance terms"
+      ],
+      "avoid": "Do not create panic around layoffs, criticize specific employers, or give legal advice on employment contracts.",
+      "relevance": 4,
+      "evergreen_ok": true,
+      "format": "lesson"
+    },
+    {
+      "id": "rbi-rules-on-loan-recovery-what-can-banks-and-recovery-agent",
+      "kind": "news",
+      "headline": "RBI Rules On Loan Recovery: What Can Banks And Recovery Agents Legally Do? - NDTV Profit",
+      "source": "NDTV Profit",
+      "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOLU82ajVSOEZDM2lPenQ4WVN6UWJhVHNzZkY0Qmg3ckdLdlRwV1N4MWFKTm5kVU53X0ZpVzhXLXVPYW0yd3phRjc5dHl6V1RXWGlyalVCOUY4dkloQXczOG1iSEk2OGcwdDJqNnBWQnd3VEgyVVl1TXBKUkliYWR1MDI3UTVNaUhLU0REVmRqaER1SGpvRjE3NkEyQUxjSERlM0JFbnlTc0w0Tk5QS3ZKN1luYkN5d0hFZXQ5Y2lnWHcyS1XSAcsBQVVfeXFMUHJDanZzVDcwSVZPTWRMYWhILVVueFo4cWlDU2JKdXZ3Ukd6WVpwajR1VGxyTU1KZF9RdFNwd2UtZ2llS1lpMFVSdHNFQ1diMEI0ZTB0VDQ5YkZ5SDBTUmwzN09xY3k1dWtHOW80TndDZ203RVdTZ2tXSk9oX290bFJTcFRFX19EZ29UR0NSMVFsU2RYbmVZLTVKYy1iM2E0bWhmWEF2aE5GX29NdXNUQV90eFpmZXlwM1RKbXh2Ums0QTN4c0o0dGhUd0E?oc=5",
+      "published": "2026-12-08T06:52:46+00:00",
+      "topic_area": "debt",
+      "angle": "Clear recovery regulations demonstrate that borrowers have defined rights, and early communication with lenders is the best way to handle debt stress.",
+      "facts": [
+        "RBI rules define what banks and recovery agents can legally do during loan recovery"
+      ],
+      "avoid": "Do not encourage defaulting on loans, criticize specific banks, or provide legal advice.",
+      "relevance": 4,
+      "evergreen_ok": true,
+      "format": "lesson"
     },
     {
       "id": "india-has-made-investing-easier-tracking-financial-assets-re",
@@ -27,144 +62,81 @@
       "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPd1R5cHYxdEFGemdWOFBQZ28yckpuU1pkSnZVUFBkUWZIbWg1RS0xY044QlBydmQ1M0czbjRqMEt1ckhVenR4YnZTQ2tjZWlsNnROUlhRdTJwR04yLVRfZlRNYW8yWWhSTHh6SU52WlY5U0drQ1ZhT19BR1IzSm1ZOFUyTF9UVmNDS01Mc1dYSWgzQmNIQ3lMSVJBNkxCdU5hT2dwYWxwV1lyYU1vMEhkQ1lnakw5dGk2UlZVVDdBUVJxS0lkdTdCVUhB0gHPAUFVX3lxTFA4Z1NaMFRxRUUzcDJ1dHhlalBsVWg1SXdYM0Y3ME5rRktJVjdtMC1JcDlLZ2sxVkJYRkZwR3FDMmJhZzJjS0tLWVh1MVAyX3ZkNEhpS2tjR2gwZk5NdmZKSXNQNkYxZ1ZBRWtOMDJzTWNKRzFSQUstYTgza0RjZGptUlNDRXR4RjM0Q2E3TUlEZVo2SkVMX2tTWFFQMnR3aVY3REs3LTZRb2hFcjlhVFZZYlplbWJycnNWdG90SjYzVENDLUotUzdwVkg3bkpPdw?oc=5",
       "published": "2026-12-09T07:34:35+00:00",
       "topic_area": "financial goals and planning",
-      "angle": "While starting investments has become very accessible, maintaining a simple, secure personal record of all your accounts is essential for your family's financial security.",
+      "angle": "Keeping a simple personal financial directory prevents scattered assets and ensures your loved ones can locate what you own.",
       "facts": [
-        "India has made investing easier. Tracking financial assets remains a challenge"
+        "Tracking financial assets remains a widespread challenge for Indian investors"
       ],
-      "avoid": "Do not promote or name commercial net-worth tracking apps, financial institutions, or digital tools.",
+      "avoid": "Do not recommend specific asset-tracking apps or promote paid wealth management tools.",
       "relevance": 4,
       "evergreen_ok": true,
       "format": "lesson"
     },
     {
-      "id": "home-loan-rates-after-rbi-hike-which-banks-are-offering-the",
+      "id": "india-ranks-fifth-globally-in-investor-overconfidence-wef-fl",
       "kind": "news",
-      "headline": "Home loan rates after RBI hike: Which banks are offering the cheapest loans now - CNBC TV18",
+      "headline": "India ranks fifth globally in investor overconfidence; WEF flags financial literacy gap - CNBC TV18",
       "source": "CNBC TV18",
-      "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQMnJWV0c1VGN3dzBKQVM0Z2FkenQzeENBSEZXS1FXTW9sVEVyR3VzeXdWNXhibnNOcVU3M1dQWXVZclNKcVc5d1NzUmotMTcyckFoQ21TSHhFaC1hTWx0X0s0R2cya3lSOS1YWm03UjVpMzJaQ2x4aFVlNExtdUxMakRaaGN2RzdkNGdXZ0pEdWctWjhJcXM0QzEzVnJtRHFPTWpkVFY2cjhoYmFSakZia2pEVnc5M2JrdlI2Y1dn0gHDAUFVX3lxTE5ocTFzOTZyaFgzaUtxR1U4a3FFRi1keU9xRUplT25TWlFydElvYXF5cFgxaEtaaWtfMUlkS1dhVWdaS0ZnVERyY09ZYzRSd2hzbXlacXlCR1VRbVVOZGxpN3ROdHFhM0gzdU1TWjZVUE9NX2tvTWtuTXppUm91ajlRT1ktamVOMkJXUjc0TEV1V1FTTGxZYXhrVVd6d2VSdXdXNWd4blZZb3h4SVp1UXBUbmk0dERQSmQtUWdkbVItSEdMSQ?oc=5",
-      "published": "2026-12-07T08:12:55+00:00",
-      "topic_area": "debt",
-      "angle": "When benchmark interest rates rise, learn how floating-rate loans typically adjust loan tenure or EMI amounts and how to adjust your budget calmly.",
+      "link": "https://news.google.com/rss/articles/CBMi_wFBVV95cUxPaXZ4bm1WbE9uS05uUlFYMGZMbXRKeU9rN0VuZUpEb3ZuWHBPY0ZWbUh4SEh2YUo4aGUtYUpVUVVMMkx2czNGWUw5WHJydjBSN3h2NDJjclZ4RlczTDB2V095SDVrOWNYRXNHMU1RMFZ2a2hjb2E1UFluZVRjYlZSenA0Mmt4Zy13aGdkZVY3ODBUQXh6ZGJDUkR0a21IMmgwemZ1T1JCYW5WXy1SUEJIblRuTnhUMDB6bW1OUm4wOC0zSGZyREZISjJsTURWc0psVXA2d2pIakhub3U3VGYzaFE3VlJhZ0NuZTFLWGtxZ2pONV9jeFhZQWxSNVlvejTSAYQCQVVfeXFMT3N5Yjh6OXJVRjFLcDhJWEJqbGdpeW0wYWllZVFUc011XzQzeE9ZUVdwd2hWOW5Hc2YtaWZHRnBMSXV1d21mQTFMRU9BNEk3QVdSOGluX25BcmNhUzBWRDBIX1JhWS1hRFg0dW5DdlhnbjgxODBHVWx5emFhYzR1SHdmc3hCODVISGFPdjVROWpickY0RndRUEpCU2VjMWJrd01SQ2VnR2RoOTFWMU42aGJBaWdZSlFET2MxNThyZkpaZVp1cEJ4dVdLWGlETW1IcWtKWW8wWk4yOG5kUGZiMW9Rby1kNnRlWGl0VDhoWFJMSjZPSHItNkZRcUFCRGNVVi1RVUg?oc=5",
+      "published": "2026-12-10T03:07:44+00:00",
+      "topic_area": "money habits and mindset",
+      "angle": "Overcoming overconfidence in financial decisions starts with mastering the fundamentals of budgeting and disciplined saving.",
       "facts": [
-        "Home loan rates after RBI hike"
+        "India ranks fifth globally in investor overconfidence",
+        "WEF flags financial literacy gap in India"
       ],
-      "avoid": "Do not recommend specific banks, compare lender rates, or predict future interest rate decisions.",
+      "avoid": "Do not shame new investors, predict market outcomes, or promise that financial knowledge guarantees high returns.",
       "relevance": 4,
       "evergreen_ok": true,
       "format": "lesson"
     }
   ],
-  "general_candidates": 111,
-  "general_picks": [
-    {
-      "id": "gt-bengaluru-woman-drops-mother-at-airport-but-remains-stuck",
-      "kind": "general",
-      "format": "general trends",
-      "headline": "Traffic gridlock",
-      "story": "Bengaluru woman drops mother at airport but remains stuck in traffic even after she lands at her destinati - The Economic Times",
-      "source": "The Economic Times",
-      "link": "https://news.google.com/rss/articles/CBMimwJBVV95cUxOVUNfNzRyMGpJRGtWU3ZoenlHX21OU01iaF9kLWNrbGl5MndaZld0M1hRRnZyOF9pM091X1BDWTFRQ1c4YWFycFFTbTk3UWpNeWN6N0E4eFpKTUVRWFNFODI4b1FxWVJ3REdkUDFnZWczZHRyT29mbXJMclhUNVlwbEZSQ3RadHBBVUtVMm4zajFZd3AwNS1zNmhUNTI4SHBaZDI3OHlxQWhJZ3V6cG5TZDl4bm1MZ3JwczBhSzFnS1BpMjJpVFJlZjdHOUlyb2FsR2M1cWRNXzRmN3k1YnNXTDFJS0wxaDU3TV9pTWtvNDRZeUt0SzJrOTF4cE1Od2Z4SXZISDQ5Y0taV0MwNE16b3VlaEhUMkRPM0Zn0gGgAkFVX3lxTE1UUURlS0pzR1R1RnpPSG85Um5vZ2lTNlRTRGg0QWozOXVEUTExc18zUGgtUFFrMGtXQnJsMDZEMmdEZVRlU1dfWWpqSS1hM0pQNUlodWJOS3BGMF9pdUxUU29pWkJEeEQxdjBrTVBKbDctVVkydFA5YmtIdlJza2JvTVZSMC14NWVSQzIyRTNiZVNVTEt3SXYwLXo3a2x4NU52OTNJdzlRZVZxNTM3cU85SzdCWjF4amFNclZKRmh1aUhveEt6U0F1ZmtzWkpaOVYxR1dSc3hadDVOcl9pcTcxZ2syT0ZjRmhQMXM1ejg3V0xWZllVdlZ1c1ZUYWJieUE1aWdtRGNQUXpYOFlfZF9IXzNqT3RTb056dzF3SlVSNg?oc=5",
-      "published": "2026-12-09T09:01:02+00:00",
-      "traffic": "",
-      "topic_area": "financial goals and planning",
-      "why_popular": "A viral story of a person stuck in Bengaluru traffic longer than their mother's flight duration has resonated widely.",
-      "bridge": "Just like navigating peak-hour traffic, financial goals require patience; if you take short-cuts or panic, you might miss your turn.",
-      "hook": "Stuck in life's traffic? Your money needs a plan.",
-      "meme_format": "Expectation vs reality",
-      "facts": [
-        "A Bengaluru woman dropped her mother at the airport but remained stuck in traffic after the flight landed.",
-        "Commuter frustration in major Indian cities is a frequent topic of public discussion."
-      ],
-      "avoid": "Do not imply that people should stop spending money on transport or commute during peak hours.",
-      "relevance": 5,
-      "fun": 4
-    },
-    {
-      "id": "gt-today-s-wordle-hints-for-december-10-2026-the-new-york-ti",
-      "kind": "general",
-      "format": "general trends",
-      "headline": "Daily word puzzles",
-      "story": "Today’s Wordle Hints for December 10, 2026 - The New York Times",
-      "source": "The New York Times",
-      "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTFBNVGUtZzZyUVdHRDVKUjZNc1NDQjlnNXhoOWZaM05YUGc5LTQ3MTRNaHZVaDRiWUx1djQ3ZDRxQjFaTF9SQ1VkM1pqVDlSZzA4dmJyRnVZYzlMdGlmY0RmZW9PT1FpbEdXTG1TQXU0Z2pEdFNaOVYtWA?oc=5",
-      "published": "2026-12-09T11:00:03+00:00",
-      "traffic": "",
-      "topic_area": "money habits and mindset",
-      "why_popular": "People across India engage daily with the latest hints for popular online word puzzles.",
-      "bridge": "Consistency in solving a daily puzzle is a lot like daily saving; small, steady efforts lead to the final result.",
-      "hook": "Daily habits build your financial future.",
-      "meme_format": "If ... were a money habit",
-      "facts": [
-        "Wordle hints are a daily search trend.",
-        "The game is a widely known digital habit."
-      ],
-      "avoid": "Do not suggest gambling or betting on games.",
-      "relevance": 4,
-      "fun": 4
-    },
-    {
-      "id": "gt-samsung-galaxy-26-fe-price-drops-below-rs-55-000-details",
-      "kind": "general",
-      "format": "general trends",
-      "headline": "Tech product price drops",
-      "story": "Samsung Galaxy 26 FE price drops below Rs 55,000, details here - India Today",
-      "source": "India Today",
-      "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNTFRreVlIYXhkZzh4b01FWE5WR3pZVHJuSmN5Z0xsQVh0b2xra0Zsd1JlaFRVTUk1a05lVURnSm1NVXZ2MTQwazFhYnlfbU1BcndIS3E5LWpSUHFXdVgtUTdlZ3BlcVFRNEpQRFB0dW1JektOaHJTZUUySTNJaGx3WC1XVGlQT1ozYzI3S3M4Wm1WZnZrTnZMVVlPc1RJaFJmelQ1UExaN2tUTUZmMU5aMmR3SWtaVXRhSjFYRUZVYVBkSktSNDcyV9IByAFBVV95cUxNTFRreVlIYXhkZzh4b01FWE5WR3pZVHJuSmN5Z0xsQVh0b2xra0Zsd1JlaFRVTUk1a05lVURnSm1NVXZ2MTQwazFhYnlfbU1BcndIS3E5LWpSUHFXdVgtUTdlZ3BlcVFRNEpQRFB0dW1JektOaHJTZUUySTNJaGx3WC1XVGlQT1ozYzI3S3M4Wm1WZnZrTnZMVVlPc1RJaFJmelQ1UExaN2tUTUZmMU5aMmR3SWtaVXRhSjFYRUZVYVBkSktSNDcyVw?oc=5",
-      "published": "2026-12-09T10:06:18+00:00",
-      "traffic": "",
-      "topic_area": "budgeting",
-      "why_popular": "Increased search interest in price drops for popular mid-range smartphones during year-end sales.",
-      "bridge": "A price drop is a great chance to save, but only if you were already planning to buy that item with saved money.",
-      "hook": "Saw a 'great deal'? Pause before you swipe.",
-      "meme_format": "Red flag / green flag",
-      "facts": [
-        "Samsung Galaxy 26 FE price has dropped below Rs 55,000.",
-        "Price alerts for consumer electronics are trending in India."
-      ],
-      "avoid": "Do not recommend specific smartphone models, brands, or credit schemes to buy them.",
-      "relevance": 4,
-      "fun": 3
-    }
-  ],
+  "general_candidates": 115,
+  "general_picks": [],
   "patterns": {
     "hints": {
       "content_type": [
         "simple explainer",
-        "checklist"
+        "checklist",
+        "quick rule of thumb"
       ],
       "hook_style": [
         "bold clear statement",
+        "surprising but true fact",
         "direct question"
       ],
       "topic_area": [
-        "money habits and mindset",
-        "financial goals and planning"
+        "financial goals and planning",
+        "money habits and mindset"
       ]
     },
     "counts": {
       "content_type": {
-        "simple explainer": 23,
-        "checklist": 1
+        "simple explainer": 22,
+        "checklist": 1,
+        "quick rule of thumb": 1
       },
       "hook_style": {
-        "bold clear statement": 23,
-        "direct question": 1
+        "bold clear statement": 18,
+        "surprising but true fact": 3,
+        "direct question": 2,
+        "relatable everyday situation": 1
       },
       "topic_area": {
-        "money habits and mindset": 4,
-        "financial goals and planning": 1
+        "financial goals and planning": 2,
+        "money habits and mindset": 1
       }
     },
     "formats": {
-      "single image/video": 19,
-      "carousel": 11,
-      "reel": 21
+      "single image/video": 21,
+      "reel": 18,
+      "carousel": 8
     },
     "best_hours_ist": [
+      0,
+      6,
+      9,
       10,
-      11,
       13,
-      15,
       16,
       17,
       18,
@@ -174,62 +146,72 @@
       22
     ],
     "notes": [
-      "Uses news headlines to provide context on business developments.",
-      "Reports celebrity news as a simple factual summary.",
-      "Uses high-level macro economic data to anchor the narrative.",
-      "Tells a founder or expert story to build professional credibility.",
-      "Factual reporting of public political figures.",
-      "Asks a provocative question about consumer rights to pique interest.",
-      "Summarizes industry-specific policy changes.",
-      "Direct call to action regarding seasonal gifting."
+      "Legal headline paired with authoritative ruling explanation",
+      "Urgent breaking news alert with macroeconomic projections",
+      "Direct announcement of a key monetary policy update",
+      "Corporate executive shakeup presented as direct news hook",
+      "Eye-catching salary figure creates instant curiosity and contrast",
+      "Podcast guest introduction highlighted by career milestones",
+      "Direct question on consumer rights followed by regulatory checklist",
+      "Festive seasonal nudge linked directly to investing action"
     ],
     "examples": [
       {
         "account": "economictimes",
-        "permalink": "https://www.instagram.com/p/DgsibURl6t3/",
-        "rel": 17.09,
+        "permalink": "https://www.instagram.com/p/DgvGUP7F3nT/",
+        "rel": 20.88,
         "format": "FEED",
-        "first_line": "#LinkInBio | Bihar is pitching big for its startup ambitions | Bihar Minister Shreyasi Singh has invited Zerodha co-foun",
+        "first_line": "#LinkInBio |  Supreme Court clarifies the EWS quota | The Supreme Court said that 10 per cent reservation in the economi",
         "content_type": "simple explainer",
         "hook_style": "bold clear statement",
         "topic_area": "other"
       },
       {
         "account": "moneycontrolcom",
-        "permalink": "https://www.instagram.com/p/DgrxLqzBwvN/",
-        "rel": 7.05,
+        "permalink": "https://www.instagram.com/p/DgvUj-uyFS2/",
+        "rel": 7.27,
         "format": "FEED",
-        "first_line": "#InPics | Brazilian football star Neymar Jr. visited Anant Ambani’s Vantara in Jamnagar, Gujarat, on December 7 and 8, s",
+        "first_line": "BREAKING | 🚨The Federal Reserve projects another 50 basis points of rate hikes in 2027.",
+        "content_type": "simple explainer",
+        "hook_style": "bold clear statement",
+        "topic_area": "other"
+      },
+      {
+        "account": "moneycontrolcom",
+        "permalink": "https://www.instagram.com/reel/Dgv7YYDCO71/",
+        "rel": 6.9,
+        "format": "REELS",
+        "first_line": "#Watch | The US Federal Reserve has raised its benchmark interest rate by 25 basis points to 4.25%, the highest level in",
         "content_type": "simple explainer",
         "hook_style": "bold clear statement",
         "topic_area": "other"
       },
       {
         "account": "economictimes",
-        "permalink": "https://www.instagram.com/p/DgtviwVl4o4/",
-        "rel": 5.61,
+        "permalink": "https://www.instagram.com/p/DgwQc2HDlZo/",
+        "rel": 6.69,
         "format": "FEED",
-        "first_line": "[#LinkInBio] China's trade surplus is closing in on last year's record | China's trade surplus ballooned to $1.16 trilli",
+        "first_line": "[#LinkInBio] Honda is reshuffling its top team, with Mibe set to become chairman | Shikama will replace Toshihiro Mibe, ",
         "content_type": "simple explainer",
         "hook_style": "bold clear statement",
+        "topic_area": "other"
+      },
+      {
+        "account": "economictimes",
+        "permalink": "https://www.instagram.com/p/DgwY_5tF-68/",
+        "rel": 5.52,
+        "format": "FEED",
+        "first_line": "[#LinkInBio] One dollar a year: Jensen Huang returns to Nvidia's top job on a token salary | Nvidia CEO Jensen Huang wil",
+        "content_type": "simple explainer",
+        "hook_style": "surprising but true fact",
         "topic_area": "other"
       },
       {
         "account": "zerodhaonline",
         "permalink": "https://www.instagram.com/p/DgPvTmOiN-x/",
-        "rel": 5.01,
+        "rel": 5.13,
         "format": "FEED",
         "first_line": "In the latest episode of The Back Office, we sit down with vishnus.jpg, one of the earliest members of Zerodha’s tech te",
-        "content_type": "simple explainer",
-        "hook_style": "bold clear statement",
-        "topic_area": "money habits and mindset"
-      },
-      {
-        "account": "moneycontrolcom",
-        "permalink": "https://www.instagram.com/p/Dgr7skPFPkx/",
-        "rel": 4.8,
-        "format": "FEED",
-        "first_line": "#InPics | Samajwadi Party chief Akhilesh Yadav arrived in Ayodhya Dham with his wife and party MP Dimple Yadav. The coup",
         "content_type": "simple explainer",
         "hook_style": "bold clear statement",
         "topic_area": "other"
@@ -237,21 +219,11 @@
       {
         "account": "labourlawadvisor",
         "permalink": "https://www.instagram.com/reel/DfzoDe8zu8h/",
-        "rel": 4.63,
+        "rel": 4.58,
         "format": "REELS",
         "first_line": "Telecom companies have new rules to follow. Do you know your rights as a customer?",
         "content_type": "checklist",
         "hook_style": "direct question",
-        "topic_area": "other"
-      },
-      {
-        "account": "economictimes",
-        "permalink": "https://www.instagram.com/p/DgsimzsF9LO/",
-        "rel": 4.56,
-        "format": "FEED",
-        "first_line": "#LinkInBio | A smoother route for Scotch into India | The alcoholic beverages industry has welcomed the government's dec",
-        "content_type": "simple explainer",
-        "hook_style": "bold clear statement",
         "topic_area": "other"
       },
       {
@@ -260,9 +232,39 @@
         "rel": 4.51,
         "format": "FEED",
         "first_line": "This festive season, gift stocks, ETFs, or mutual funds to your loved ones.😀",
+        "content_type": "quick rule of thumb",
+        "hook_style": "relatable everyday situation",
+        "topic_area": "financial goals and planning"
+      },
+      {
+        "account": "moneycontrolcom",
+        "permalink": "https://www.instagram.com/p/DgvS3FvS0fs/",
+        "rel": 4.5,
+        "format": "FEED",
+        "first_line": "#BREAKING | 🚨US Federal Reserve raises interest rates by 25 basis points to 4-4.25% in a unanimous 12-0 decision.",
         "content_type": "simple explainer",
         "hook_style": "bold clear statement",
-        "topic_area": "financial goals and planning"
+        "topic_area": "other"
+      },
+      {
+        "account": "economictimes",
+        "permalink": "https://www.instagram.com/p/DgwOcZEjct4/",
+        "rel": 4.48,
+        "format": "FEED",
+        "first_line": "[#LinkInBio] The \"mother of all deals\" clears its last hurdle before Modi lands in Brussels | India and the European Uni",
+        "content_type": "simple explainer",
+        "hook_style": "bold clear statement",
+        "topic_area": "other"
+      },
+      {
+        "account": "economictimes",
+        "permalink": "https://www.instagram.com/reel/DgvHQvNSanw/",
+        "rel": 4.29,
+        "format": "REELS",
+        "first_line": "#FCRA #bill: #JPC seeks extension, more consultations as #christian groups & experts flag concerns 🔗http://ecoti.in/hbHe",
+        "content_type": "simple explainer",
+        "hook_style": "bold clear statement",
+        "topic_area": "other"
       },
       {
         "account": "zerodhaonline",
@@ -273,43 +275,23 @@
         "content_type": "simple explainer",
         "hook_style": "bold clear statement",
         "topic_area": "money habits and mindset"
-      },
-      {
-        "account": "economictimes",
-        "permalink": "https://www.instagram.com/p/DgsVPe7SjgD/",
-        "rel": 4.12,
-        "format": "FEED",
-        "first_line": "At the Economic Times CEO Roundtable, Sajjan Jindal, Chairman, jsw.group, shared his confidence in India's long-term gro",
-        "content_type": "simple explainer",
-        "hook_style": "bold clear statement",
-        "topic_area": "other"
-      },
-      {
-        "account": "economictimes",
-        "permalink": "https://www.instagram.com/p/Dgt5TSeDbLj/",
-        "rel": 4.09,
-        "format": "FEED",
-        "first_line": "[#LinkInBio] Afghanistan says it launched airstrikes on Pakistan in retaliation for a bombing in Nimroz | Afghanistan's ",
-        "content_type": "simple explainer",
-        "hook_style": "bold clear statement",
-        "topic_area": "other"
-      },
-      {
-        "account": "groww_official",
-        "permalink": "https://www.instagram.com/reel/DfpCn57RLCQ/",
-        "rel": 3.63,
-        "format": "REELS",
-        "first_line": "It has been a year since we became a publicly listed company.",
-        "content_type": "simple explainer",
-        "hook_style": "bold clear statement",
-        "topic_area": "money habits and mindset"
       }
     ],
     "reels": [
       {
+        "account": "moneycontrolcom",
+        "permalink": "https://www.instagram.com/reel/Dgv7YYDCO71/",
+        "rel": 6.9
+      },
+      {
         "account": "labourlawadvisor",
         "permalink": "https://www.instagram.com/reel/DfzoDe8zu8h/",
-        "rel": 4.63
+        "rel": 4.58
+      },
+      {
+        "account": "economictimes",
+        "permalink": "https://www.instagram.com/reel/DgvHQvNSanw/",
+        "rel": 4.29
       },
       {
         "account": "groww_official",
@@ -317,41 +299,33 @@
         "rel": 3.63
       },
       {
-        "account": "economictimes",
-        "permalink": "https://www.instagram.com/reel/DgsTnTwylln/",
-        "rel": 3.57
-      },
-      {
-        "account": "moneycontrolcom",
-        "permalink": "https://www.instagram.com/reel/Dgr10wyFPwq/",
-        "rel": 3.4
-      },
-      {
         "account": "labourlawadvisor",
         "permalink": "https://www.instagram.com/reel/DgAdGSBtzeD/",
-        "rel": 3.37
+        "rel": 3.33
       },
       {
         "account": "moneycontrolcom",
-        "permalink": "https://www.instagram.com/reel/DgsL8XhEzDi/",
-        "rel": 2.95
+        "permalink": "https://www.instagram.com/reel/DgufB2AHNDk/",
+        "rel": 3.21
       },
       {
         "account": "labourlawadvisor",
         "permalink": "https://www.instagram.com/reel/DgK2jqfTzXQ/",
-        "rel": 2.78
+        "rel": 2.76
       },
       {
-        "account": "moneycontrolcom",
-        "permalink": "https://www.instagram.com/reel/Dgr55Q2iP8E/",
-        "rel": 2.73
+        "account": "zerodhaonline",
+        "permalink": "https://www.instagram.com/reel/Dfo_w_UoIn7/",
+        "rel": 2.59
       }
     ],
-    "measured": 51,
-    "updated": "2026-12-09T06:41:33+00:00",
+    "measured": 47,
+    "updated": "2026-12-10T06:39:29+00:00",
     "looked_at": 150
   },
-  "errors": [],
+  "errors": [
+    "Gemini general trend screen failed: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+  ],
   "used": [
     "2-years-to-sell-a-home-inventory-pile-up-raises-warning-sign",
     "advisory-regarding-unregulated-pre-listing-premium-often-cal",
@@ -369,5 +343,5 @@
     "order-in-respect-of-mr-anil-gurjar-in-the-matter-of-unregist",
     "rbi-issues-amendment-directions-on-suspected-money-mule-acco"
   ],
-  "patterns_tried": "2026-12-09T06:41:23+00:00"
+  "patterns_tried": "2026-12-10T06:39:15+00:00"
 }

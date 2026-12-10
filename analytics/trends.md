@@ -1,59 +1,60 @@
 # Trend intelligence
 
-Updated 2026-12-09 14:10 UTC. 190 fresh headlines and search trends were read; the ones below passed the safety screen (word blocklist + a Gemini check against the brand rules).
+Updated 2026-12-10 06:39 UTC. 191 fresh headlines and search trends were read; the ones below passed the safety screen (word blocklist + a Gemini check against the brand rules).
+
+> **Notes:**
+> - Gemini general trend screen failed: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
 
 ## Usable timely topics
 
 | Relevance | Post type | Topic area | Angle | Story |
 |---|---|---|---|---|
-| 5/5 | news content | money habits and mindset | As SEBI partners with WhatsApp to combat investment scams, learn the common red flags of fraudulent investment groups and how to protect yourself. | [SEBI and WhatsApp strengthen collaboration on investment scams awareness; WhatsApp launches Scam Alert](https://www.sebi.gov.in/media-and-notifications/press-releases/dec-2026/sebi-and-whatsapp-strengthen-collaboration-on-investment-scams-awareness-whatsapp-launches-scam-alert_106149.html) |
-| 4/5 | lesson | financial goals and planning | While starting investments has become very accessible, maintaining a simple, secure personal record of all your accounts is essential for your family's financial security. | [India has made investing easier. Tracking financial assets remains a challenge - Livemint](https://news.google.com/rss/articles/CBMiygFBVV95cUxPd1R5cHYxdEFGemdWOFBQZ28yckpuU1pkSnZVUFBkUWZIbWg1RS0xY044QlBydmQ1M0czbjRqMEt1ckhVenR4YnZTQ2tjZWlsNnROUlhRdTJwR04yLVRfZlRNYW8yWWhSTHh6SU52WlY5U0drQ1ZhT19BR1IzSm1ZOFUyTF9UVmNDS01Mc1dYSWgzQmNIQ3lMSVJBNkxCdU5hT2dwYWxwV1lyYU1vMEhkQ1lnakw5dGk2UlZVVDdBUVJxS0lkdTdCVUhB0gHPAUFVX3lxTFA4Z1NaMFRxRUUzcDJ1dHhlalBsVWg1SXdYM0Y3ME5rRktJVjdtMC1JcDlLZ2sxVkJYRkZwR3FDMmJhZzJjS0tLWVh1MVAyX3ZkNEhpS2tjR2gwZk5NdmZKSXNQNkYxZ1ZBRWtOMDJzTWNKRzFSQUstYTgza0RjZGptUlNDRXR4RjM0Q2E3TUlEZVo2SkVMX2tTWFFQMnR3aVY3REs3LTZRb2hFcjlhVFZZYlplbWJycnNWdG90SjYzVENDLUotUzdwVkg3bkpPdw?oc=5) |
-| 4/5 | lesson | debt | When benchmark interest rates rise, learn how floating-rate loans typically adjust loan tenure or EMI amounts and how to adjust your budget calmly. | [Home loan rates after RBI hike: Which banks are offering the cheapest loans now - CNBC TV18](https://news.google.com/rss/articles/CBMivgFBVV95cUxQMnJWV0c1VGN3dzBKQVM0Z2FkenQzeENBSEZXS1FXTW9sVEVyR3VzeXdWNXhibnNOcVU3M1dQWXVZclNKcVc5d1NzUmotMTcyckFoQ21TSHhFaC1hTWx0X0s0R2cya3lSOS1YWm03UjVpMzJaQ2x4aFVlNExtdUxMakRaaGN2RzdkNGdXZ0pEdWctWjhJcXM0QzEzVnJtRHFPTWpkVFY2cjhoYmFSakZia2pEVnc5M2JrdlI2Y1dn0gHDAUFVX3lxTE5ocTFzOTZyaFgzaUtxR1U4a3FFRi1keU9xRUplT25TWlFydElvYXF5cFgxaEtaaWtfMUlkS1dhVWdaS0ZnVERyY09ZYzRSd2hzbXlacXlCR1VRbVVOZGxpN3ROdHFhM0gzdU1TWjZVUE9NX2tvTWtuTXppUm91ajlRT1ktamVOMkJXUjc0TEV1V1FTTGxZYXhrVVd6d2VSdXdXNWd4blZZb3h4SVp1UXBUbmk0dERQSmQtUWdkbVItSEdMSQ?oc=5) |
+| 5/5 | news content | money habits and mindset | SEBI and WhatsApp have partnered to raise scam awareness, highlighting the importance of verifying financial advice before acting. | [SEBI and WhatsApp strengthen collaboration on investment scams awareness; WhatsApp launches Scam Alert](https://www.sebi.gov.in/media-and-notifications/press-releases/dec-2026/sebi-and-whatsapp-strengthen-collaboration-on-investment-scams-awareness-whatsapp-launches-scam-alert_106149.html) |
+| 4/5 | lesson | emergency fund | A lack of job transition buffers highlights why maintaining a 3- to 6-month emergency fund is essential for financial peace of mind. | [Laid off from a tech firm in India? 7 in 10 don't know the severance terms - Business Standard](https://news.google.com/rss/articles/CBMi5wFBVV95cUxNTm15NzBvUlEyRmZnSVBsLTM4RzRQMnI2by13RG9FQnU0TFRWZUI1QjBzV29uS0lkSUl6MHd0NWlDX1A3WmcyaThBVGJhUVlocFh3WktwZ2hNZ1BfUzNOVFBBWGtuWmxnN3VsR0ZhcHpQblpCb0dpdTRYYXB0SXp3clRhUlB1aXJBSG5YLTVCdjZabXdjUjZQdzFRLWgxMDFkczUyenBSWjVQc2pHVVQtZEdYZEQwb0Fwc1M1Y2U3NTZmLVFlZ2FHYjlGakhPb0VjN3VjV29zTDI2T2dDMHdUNDV6ZFRqN1HSAewBQVVfeXFMUHNzQm43ZkRsbzBWdU1WaGQzRjRobGpEMVlwbVY1c29LNFVQOEpBV0swQXRWVlo2RkZ0ZG05MWc4ZU83Y0F3VEdIMTZaMUdOUFBrR3pGaHBuQ1ZIY2lLa0s0OUJJWVpNbVBGLUNWRU02aG05aVhyQTY0OWNwcFB5M2NXZ0hlQ2pBUkU0VFRQSTd3LTl3RWQzTkFvVHpwMk9DUDBSdlVrVjhTWUpqWTZ0U2Z2T0U5VEpUTFAwSm5VR2JjTzAwNEttQXR4UW42WUFYXzNjRHJDenc4Zm1Xdlcxb0xhdDRRY05kenJZbEQ?oc=5) |
+| 4/5 | lesson | debt | Clear recovery regulations demonstrate that borrowers have defined rights, and early communication with lenders is the best way to handle debt stress. | [RBI Rules On Loan Recovery: What Can Banks And Recovery Agents Legally Do? - NDTV Profit](https://news.google.com/rss/articles/CBMiwwFBVV95cUxOLU82ajVSOEZDM2lPenQ4WVN6UWJhVHNzZkY0Qmg3ckdLdlRwV1N4MWFKTm5kVU53X0ZpVzhXLXVPYW0yd3phRjc5dHl6V1RXWGlyalVCOUY4dkloQXczOG1iSEk2OGcwdDJqNnBWQnd3VEgyVVl1TXBKUkliYWR1MDI3UTVNaUhLU0REVmRqaER1SGpvRjE3NkEyQUxjSERlM0JFbnlTc0w0Tk5QS3ZKN1luYkN5d0hFZXQ5Y2lnWHcyS1XSAcsBQVVfeXFMUHJDanZzVDcwSVZPTWRMYWhILVVueFo4cWlDU2JKdXZ3Ukd6WVpwajR1VGxyTU1KZF9RdFNwd2UtZ2llS1lpMFVSdHNFQ1diMEI0ZTB0VDQ5YkZ5SDBTUmwzN09xY3k1dWtHOW80TndDZ203RVdTZ2tXSk9oX290bFJTcFRFX19EZ29UR0NSMVFsU2RYbmVZLTVKYy1iM2E0bWhmWEF2aE5GX29NdXNUQV90eFpmZXlwM1RKbXh2Ums0QTN4c0o0dGhUd0E?oc=5) |
+| 4/5 | lesson | financial goals and planning | Keeping a simple personal financial directory prevents scattered assets and ensures your loved ones can locate what you own. | [India has made investing easier. Tracking financial assets remains a challenge - Livemint](https://news.google.com/rss/articles/CBMiygFBVV95cUxPd1R5cHYxdEFGemdWOFBQZ28yckpuU1pkSnZVUFBkUWZIbWg1RS0xY044QlBydmQ1M0czbjRqMEt1ckhVenR4YnZTQ2tjZWlsNnROUlhRdTJwR04yLVRfZlRNYW8yWWhSTHh6SU52WlY5U0drQ1ZhT19BR1IzSm1ZOFUyTF9UVmNDS01Mc1dYSWgzQmNIQ3lMSVJBNkxCdU5hT2dwYWxwV1lyYU1vMEhkQ1lnakw5dGk2UlZVVDdBUVJxS0lkdTdCVUhB0gHPAUFVX3lxTFA4Z1NaMFRxRUUzcDJ1dHhlalBsVWg1SXdYM0Y3ME5rRktJVjdtMC1JcDlLZ2sxVkJYRkZwR3FDMmJhZzJjS0tLWVh1MVAyX3ZkNEhpS2tjR2gwZk5NdmZKSXNQNkYxZ1ZBRWtOMDJzTWNKRzFSQUstYTgza0RjZGptUlNDRXR4RjM0Q2E3TUlEZVo2SkVMX2tTWFFQMnR3aVY3REs3LTZRb2hFcjlhVFZZYlplbWJycnNWdG90SjYzVENDLUotUzdwVkg3bkpPdw?oc=5) |
+| 4/5 | lesson | money habits and mindset | Overcoming overconfidence in financial decisions starts with mastering the fundamentals of budgeting and disciplined saving. | [India ranks fifth globally in investor overconfidence; WEF flags financial literacy gap - CNBC TV18](https://news.google.com/rss/articles/CBMi_wFBVV95cUxPaXZ4bm1WbE9uS05uUlFYMGZMbXRKeU9rN0VuZUpEb3ZuWHBPY0ZWbUh4SEh2YUo4aGUtYUpVUVVMMkx2czNGWUw5WHJydjBSN3h2NDJjclZ4RlczTDB2V095SDVrOWNYRXNHMU1RMFZ2a2hjb2E1UFluZVRjYlZSenA0Mmt4Zy13aGdkZVY3ODBUQXh6ZGJDUkR0a21IMmgwemZ1T1JCYW5WXy1SUEJIblRuTnhUMDB6bW1OUm4wOC0zSGZyREZISjJsTURWc0psVXA2d2pIakhub3U3VGYzaFE3VlJhZ0NuZTFLWGtxZ2pONV9jeFhZQWxSNVlvejTSAYQCQVVfeXFMT3N5Yjh6OXJVRjFLcDhJWEJqbGdpeW0wYWllZVFUc011XzQzeE9ZUVdwd2hWOW5Hc2YtaWZHRnBMSXV1d21mQTFMRU9BNEk3QVdSOGluX25BcmNhUzBWRDBIX1JhWS1hRFg0dW5DdlhnbjgxODBHVWx5emFhYzR1SHdmc3hCODVISGFPdjVROWpickY0RndRUEpCU2VjMWJrd01SQ2VnR2RoOTFWMU42aGJBaWdZSlFET2MxNThyZkpaZVp1cEJ4dVdLWGlETW1IcWtKWW8wWk4yOG5kUGZiMW9Rby1kNnRlWGl0VDhoWFJMSjZPSHItNkZRcUFCRGNVVi1RVUg?oc=5) |
 
 ## General trends
 
-111 popular non-finance trends were read (Google Trends, entertainment / sport / tech news, Wikipedia most-read); these passed the stricter screen (no tragedy, crime, illness, politics, religion or gossip) and fit RXT in a fun way.
+115 popular non-finance trends were read (Google Trends, entertainment / sport / tech news, Wikipedia most-read); these passed the stricter screen (no tragedy, crime, illness, politics, religion or gossip) and fit RXT in a fun way.
 
-| Popular | Fun fit | Topic area | Trend | Link to money | Hook idea |
-|---|---|---|---|---|---|
-| 5/5 | 4/5 | financial goals and planning | [Traffic gridlock](https://news.google.com/rss/articles/CBMimwJBVV95cUxOVUNfNzRyMGpJRGtWU3ZoenlHX21OU01iaF9kLWNrbGl5MndaZld0M1hRRnZyOF9pM091X1BDWTFRQ1c4YWFycFFTbTk3UWpNeWN6N0E4eFpKTUVRWFNFODI4b1FxWVJ3REdkUDFnZWczZHRyT29mbXJMclhUNVlwbEZSQ3RadHBBVUtVMm4zajFZd3AwNS1zNmhUNTI4SHBaZDI3OHlxQWhJZ3V6cG5TZDl4bm1MZ3JwczBhSzFnS1BpMjJpVFJlZjdHOUlyb2FsR2M1cWRNXzRmN3k1YnNXTDFJS0wxaDU3TV9pTWtvNDRZeUt0SzJrOTF4cE1Od2Z4SXZISDQ5Y0taV0MwNE16b3VlaEhUMkRPM0Zn0gGgAkFVX3lxTE1UUURlS0pzR1R1RnpPSG85Um5vZ2lTNlRTRGg0QWozOXVEUTExc18zUGgtUFFrMGtXQnJsMDZEMmdEZVRlU1dfWWpqSS1hM0pQNUlodWJOS3BGMF9pdUxUU29pWkJEeEQxdjBrTVBKbDctVVkydFA5YmtIdlJza2JvTVZSMC14NWVSQzIyRTNiZVNVTEt3SXYwLXo3a2x4NU52OTNJdzlRZVZxNTM3cU85SzdCWjF4amFNclZKRmh1aUhveEt6U0F1ZmtzWkpaOVYxR1dSc3hadDVOcl9pcTcxZ2syT0ZjRmhQMXM1ejg3V0xWZllVdlZ1c1ZUYWJieUE1aWdtRGNQUXpYOFlfZF9IXzNqT3RTb056dzF3SlVSNg?oc=5) | Just like navigating peak-hour traffic, financial goals require patience; if you take short-cuts or panic, you might miss your turn. | Stuck in life's traffic? Your money needs a plan. |
-| 4/5 | 4/5 | money habits and mindset | [Daily word puzzles](https://news.google.com/rss/articles/CBMieEFVX3lxTFBNVGUtZzZyUVdHRDVKUjZNc1NDQjlnNXhoOWZaM05YUGc5LTQ3MTRNaHZVaDRiWUx1djQ3ZDRxQjFaTF9SQ1VkM1pqVDlSZzA4dmJyRnVZYzlMdGlmY0RmZW9PT1FpbEdXTG1TQXU0Z2pEdFNaOVYtWA?oc=5) | Consistency in solving a daily puzzle is a lot like daily saving; small, steady efforts lead to the final result. | Daily habits build your financial future. |
-| 4/5 | 3/5 | budgeting | [Tech product price drops](https://news.google.com/rss/articles/CBMiyAFBVV95cUxNTFRreVlIYXhkZzh4b01FWE5WR3pZVHJuSmN5Z0xsQVh0b2xra0Zsd1JlaFRVTUk1a05lVURnSm1NVXZ2MTQwazFhYnlfbU1BcndIS3E5LWpSUHFXdVgtUTdlZ3BlcVFRNEpQRFB0dW1JektOaHJTZUUySTNJaGx3WC1XVGlQT1ozYzI3S3M4Wm1WZnZrTnZMVVlPc1RJaFJmelQ1UExaN2tUTUZmMU5aMmR3SWtaVXRhSjFYRUZVYVBkSktSNDcyV9IByAFBVV95cUxNTFRreVlIYXhkZzh4b01FWE5WR3pZVHJuSmN5Z0xsQVh0b2xra0Zsd1JlaFRVTUk1a05lVURnSm1NVXZ2MTQwazFhYnlfbU1BcndIS3E5LWpSUHFXdVgtUTdlZ3BlcVFRNEpQRFB0dW1JektOaHJTZUUySTNJaGx3WC1XVGlQT1ozYzI3S3M4Wm1WZnZrTnZMVVlPc1RJaFJmelQ1UExaN2tUTUZmMU5aMmR3SWtaVXRhSjFYRUZVYVBkSktSNDcyVw?oc=5) | A price drop is a great chance to save, but only if you were already planning to buy that item with saved money. | Saw a 'great deal'? Pause before you swipe. |
+None today.
 
 ## What is working for similar accounts
 
-From 150 public posts (5 competitor accounts), 51 are outperforming (at least 1.5x their account's median engagement).
+From 150 public posts (5 competitor accounts), 47 are outperforming (at least 1.5x their account's median engagement).
 
-- **Content type:** simple explainer (23), checklist (1)
-- **Hook style:** bold clear statement (23), direct question (1)
-- **Topic area:** money habits and mindset (4), financial goals and planning (1)
-- **Format:** single image/video (19), carousel (11), reel (21)
-- **Hours (IST) that show up more than once:** 10, 11, 13, 15, 16, 17, 18, 19, 20, 21, 22
+- **Content type:** simple explainer (22), checklist (1), quick rule of thumb (1)
+- **Hook style:** bold clear statement (18), surprising but true fact (3), direct question (2), relatable everyday situation (1)
+- **Topic area:** financial goals and planning (2), money habits and mindset (1)
+- **Format:** single image/video (21), reel (18), carousel (8)
+- **Hours (IST) that show up more than once:** 0, 6, 9, 10, 13, 16, 17, 18, 19, 20, 21, 22
 
 Patterns:
-- Uses news headlines to provide context on business developments.
-- Reports celebrity news as a simple factual summary.
-- Uses high-level macro economic data to anchor the narrative.
-- Tells a founder or expert story to build professional credibility.
-- Factual reporting of public political figures.
-- Asks a provocative question about consumer rights to pique interest.
-- Summarizes industry-specific policy changes.
-- Direct call to action regarding seasonal gifting.
+- Legal headline paired with authoritative ruling explanation
+- Urgent breaking news alert with macroeconomic projections
+- Direct announcement of a key monetary policy update
+- Corporate executive shakeup presented as direct news hook
+- Eye-catching salary figure creates instant curiosity and contrast
+- Podcast guest introduction highlighted by career milestones
+- Direct question on consumer rights followed by regulatory checklist
+- Festive seasonal nudge linked directly to investing action
 
 | Post | Account | vs typical | Opening line |
 |---|---|---|---|
-| [FEED](https://www.instagram.com/p/DgsibURl6t3/) | economictimes | 17.09x | #LinkInBio / Bihar is pitching big for its startup ambitions / Bihar Minister Shreyasi Singh has invited Zerodha co-foun |
-| [FEED](https://www.instagram.com/p/DgrxLqzBwvN/) | moneycontrolcom | 7.05x | #InPics / Brazilian football star Neymar Jr. visited Anant Ambani’s Vantara in Jamnagar, Gujarat, on December 7 and 8, s |
-| [FEED](https://www.instagram.com/p/DgtviwVl4o4/) | economictimes | 5.61x | [#LinkInBio] China's trade surplus is closing in on last year's record / China's trade surplus ballooned to $1.16 trilli |
-| [FEED](https://www.instagram.com/p/DgPvTmOiN-x/) | zerodhaonline | 5.01x | In the latest episode of The Back Office, we sit down with vishnus.jpg, one of the earliest members of Zerodha’s tech te |
-| [FEED](https://www.instagram.com/p/Dgr7skPFPkx/) | moneycontrolcom | 4.8x | #InPics / Samajwadi Party chief Akhilesh Yadav arrived in Ayodhya Dham with his wife and party MP Dimple Yadav. The coup |
-| [REELS](https://www.instagram.com/reel/DfzoDe8zu8h/) | labourlawadvisor | 4.63x | Telecom companies have new rules to follow. Do you know your rights as a customer? |
-| [FEED](https://www.instagram.com/p/DgsimzsF9LO/) | economictimes | 4.56x | #LinkInBio / A smoother route for Scotch into India / The alcoholic beverages industry has welcomed the government's dec |
+| [FEED](https://www.instagram.com/p/DgvGUP7F3nT/) | economictimes | 20.88x | #LinkInBio /  Supreme Court clarifies the EWS quota / The Supreme Court said that 10 per cent reservation in the economi |
+| [FEED](https://www.instagram.com/p/DgvUj-uyFS2/) | moneycontrolcom | 7.27x | BREAKING / 🚨The Federal Reserve projects another 50 basis points of rate hikes in 2027. |
+| [REELS](https://www.instagram.com/reel/Dgv7YYDCO71/) | moneycontrolcom | 6.9x | #Watch / The US Federal Reserve has raised its benchmark interest rate by 25 basis points to 4.25%, the highest level in |
+| [FEED](https://www.instagram.com/p/DgwQc2HDlZo/) | economictimes | 6.69x | [#LinkInBio] Honda is reshuffling its top team, with Mibe set to become chairman / Shikama will replace Toshihiro Mibe,  |
+| [FEED](https://www.instagram.com/p/DgwY_5tF-68/) | economictimes | 5.52x | [#LinkInBio] One dollar a year: Jensen Huang returns to Nvidia's top job on a token salary / Nvidia CEO Jensen Huang wil |
+| [FEED](https://www.instagram.com/p/DgPvTmOiN-x/) | zerodhaonline | 5.13x | In the latest episode of The Back Office, we sit down with vishnus.jpg, one of the earliest members of Zerodha’s tech te |
+| [REELS](https://www.instagram.com/reel/DfzoDe8zu8h/) | labourlawadvisor | 4.58x | Telecom companies have new rules to follow. Do you know your rights as a customer? |
 | [FEED](https://www.instagram.com/p/DfZJINVOFTI/) | zerodhaonline | 4.51x | This festive season, gift stocks, ETFs, or mutual funds to your loved ones.😀 |
+| [FEED](https://www.instagram.com/p/DgvS3FvS0fs/) | moneycontrolcom | 4.5x | #BREAKING / 🚨US Federal Reserve raises interest rates by 25 basis points to 4-4.25% in a unanimous 12-0 decision. |
+| [FEED](https://www.instagram.com/p/DgwOcZEjct4/) | economictimes | 4.48x | [#LinkInBio] The "mother of all deals" clears its last hurdle before Modi lands in Brussels / India and the European Uni |
+| [REELS](https://www.instagram.com/reel/DgvHQvNSanw/) | economictimes | 4.29x | #FCRA #bill: #JPC seeks extension, more consultations as #christian groups & experts flag concerns 🔗http://ecoti.in/hbHe |
 | [FEED](https://www.instagram.com/p/Dft61niksaP/) | zerodhaonline | 4.15x | Not just on Children’s Day but all year round, across India, we’re helping children learn about money, build financial a |
-| [FEED](https://www.instagram.com/p/DgsVPe7SjgD/) | economictimes | 4.12x | At the Economic Times CEO Roundtable, Sajjan Jindal, Chairman, jsw.group, shared his confidence in India's long-term gro |
-| [FEED](https://www.instagram.com/p/Dgt5TSeDbLj/) | economictimes | 4.09x | [#LinkInBio] Afghanistan says it launched airstrikes on Pakistan in retaliation for a bombing in Nimroz / Afghanistan's  |
-| [REELS](https://www.instagram.com/reel/DfpCn57RLCQ/) | groww_official | 3.63x | It has been a year since we became a publicly listed company. |
 
 The bot uses these as hints when it tests something new (see analytics/report.md); our own results always outrank them.
 
@@ -61,11 +62,11 @@ The bot uses these as hints when it tests something new (see analytics/report.md
 
 Instagram has no API for trending audio, and carousels posted through the API cannot carry music, so the bot cannot pick or add audio. To use it by hand: in the Instagram app, tracks with a small upward arrow in the Reels audio picker are trending. The Reels below are outperforming right now; open them to see which audio they use.
 
-- [labourlawadvisor](https://www.instagram.com/reel/DfzoDe8zu8h/) (4.63x typical)
+- [moneycontrolcom](https://www.instagram.com/reel/Dgv7YYDCO71/) (6.9x typical)
+- [labourlawadvisor](https://www.instagram.com/reel/DfzoDe8zu8h/) (4.58x typical)
+- [economictimes](https://www.instagram.com/reel/DgvHQvNSanw/) (4.29x typical)
 - [groww_official](https://www.instagram.com/reel/DfpCn57RLCQ/) (3.63x typical)
-- [economictimes](https://www.instagram.com/reel/DgsTnTwylln/) (3.57x typical)
-- [moneycontrolcom](https://www.instagram.com/reel/Dgr10wyFPwq/) (3.4x typical)
-- [labourlawadvisor](https://www.instagram.com/reel/DgAdGSBtzeD/) (3.37x typical)
-- [moneycontrolcom](https://www.instagram.com/reel/DgsL8XhEzDi/) (2.95x typical)
-- [labourlawadvisor](https://www.instagram.com/reel/DgK2jqfTzXQ/) (2.78x typical)
-- [moneycontrolcom](https://www.instagram.com/reel/Dgr55Q2iP8E/) (2.73x typical)
+- [labourlawadvisor](https://www.instagram.com/reel/DgAdGSBtzeD/) (3.33x typical)
+- [moneycontrolcom](https://www.instagram.com/reel/DgufB2AHNDk/) (3.21x typical)
+- [labourlawadvisor](https://www.instagram.com/reel/DgK2jqfTzXQ/) (2.76x typical)
+- [zerodhaonline](https://www.instagram.com/reel/Dfo_w_UoIn7/) (2.59x typical)

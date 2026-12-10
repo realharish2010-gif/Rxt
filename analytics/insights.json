@@ -1188,5 +1188,38 @@
     },
     "measured_at": "2026-12-09T08:08:57+00:00",
     "age_days": 3.0
+  },
+  "17916585192571777": {
+    "media_id": "17916585192571777",
+    "posted_at": "2026-12-06T14:39:39+00:00",
+    "permalink": "https://www.instagram.com/reel/DgnFqgRRWb9/",
+    "caption": "He got a ₹10,000 raise… and was left with ₹0. 😬 Would YOU save first or spend first? Comment SAVE or SPEND 👇\nA simple example: ₹5,000 saved each month for 12 months is ₹60,000 (plain saving, no returns added).\nEducational only, not personal advice. Follow RXT for better financial health.\n#RXT #MoneyHabits #SalaryDay #FinancialHealth\n\nEducational content only. This is not personalised financial advice.",
+    "topic": "Lifestyle creep: what happens to a raise when spending rises with it",
+    "template": "reel",
+    "hook": "He got a ₹10,000 raise.",
+    "folder": "2026-12-06_131335",
+    "content_type": "worked example with numbers",
+    "hook_style": "direct question",
+    "topic_area": "budgeting",
+    "angle": "educational",
+    "slot": "evening",
+    "post_time": "20:00",
+    "local_day": "2026-12-06",
+    "format": "reel",
+    "reel_genre": "mini-drama",
+    "reel_engine": "3d",
+    "reel_director": "claude",
+    "reel_format": "Mini drama with a twist (raise day, ₹0 twist, rewind: save first)",
+    "metrics": {
+      "reach": 134,
+      "saved": 0,
+      "shares": 0,
+      "likes": 3,
+      "comments": 0,
+      "views": 152,
+      "ig_reels_avg_watch_time": 6675
+    },
+    "measured_at": "2026-12-10T06:38:49+00:00",
+    "age_days": 3.7
   }
 }

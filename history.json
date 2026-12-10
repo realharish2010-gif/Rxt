@@ -894,5 +894,25 @@
     "reel_format": "Plot twist: the villain was the hero (one character, a planted clue, a fair flip, loop ending)",
     "slot": "evening",
     "post_time": "21:00"
+  },
+  {
+    "day": "2026-12-10",
+    "topic": "Red flag, green flag: a flatmate's money habits",
+    "template": "reel",
+    "content_type": "worked example with numbers",
+    "hook_style": "common mistake",
+    "topic_area": "money habits and mindset",
+    "angle": "educational",
+    "format": "reel",
+    "hook": "Flatmate wanted: red flag or green?",
+    "local_day": "2026-12-10",
+    "reel_genre": "red-flag-green-flag",
+    "reel_visual_style": "retro-tv",
+    "reel_style_by": "genre",
+    "reel_engine": "blender",
+    "reel_director": "claude",
+    "reel_format": "Red flag, green flag round on a 90s TV 'Flatmate Wanted' show: three money habits, three big verdicts, one arguable green",
+    "slot": "midday",
+    "post_time": "12:30"
   }
 ]

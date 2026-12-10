@@ -1,0 +1,54 @@
+{
+ "voice": "en-US-AndrewMultilingualNeural",
+ "duration": 24.0,
+ "lines": [
+  {
+   "t": 0.1,
+   "say": "Flatmate wanted. Red flag, or green?",
+   "seconds": 2.45,
+   "ends": 2.55
+  },
+  {
+   "t": 2.7,
+   "say": "Rent is eighteen thousand. Silver wants the room.",
+   "seconds": 3.2,
+   "ends": 5.9
+  },
+  {
+   "t": 6.05,
+   "say": "Pays his half, on the first. Green flag.",
+   "seconds": 2.57,
+   "ends": 8.62
+  },
+  {
+   "t": 8.77,
+   "say": "Borrows two hundred. Forgets. Red flag.",
+   "seconds": 2.96,
+   "ends": 11.73
+  },
+  {
+   "t": 11.88,
+   "say": "Splits a twenty rupee chai. Petty? Green flag!",
+   "seconds": 3.26,
+   "ends": 15.14
+  },
+  {
+   "t": 15.29,
+   "say": "Two green, one red. Room's his, once he repays.",
+   "seconds": 3.43,
+   "ends": 18.72
+  },
+  {
+   "t": 18.87,
+   "say": "Comment a money red flag you've seen.",
+   "seconds": 2.01,
+   "ends": 20.88
+  },
+  {
+   "t": 21.03,
+   "say": "Follow RXT for better financial health.",
+   "seconds": 2.52,
+   "ends": 23.55
+  }
+ ]
+}

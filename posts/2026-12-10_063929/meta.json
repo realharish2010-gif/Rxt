@@ -1,0 +1,47 @@
+{
+ "topic": "Red flag, green flag: a flatmate's money habits",
+ "format": "Red flag, green flag round on a 90s TV 'Flatmate Wanted' show: three money habits, three big verdicts, one arguable green",
+ "idea": "Buddy needs a flatmate to split his ₹18,000 rent. Silver wants the room, so the show checks three money habits with a giant red or green flag each: pays his half on the 1st (green), borrows ₹200 and forgets (red), splits a ₹20 chai to the rupee (green, but petty?). Two greens and a red: the room is his, once the ₹200 is back.",
+ "set": "A 90s TV 'Flatmate Wanted' studio: glossy teal-and-plum checkerboard floor, a curtain of vertical neon tubes, two pastel host desks (Buddy's blue, Silver's lime) with bulb strips, a pair of gold poles carrying a big rippling verdict flag (red or green), and a gold house key on a hook, with truss and tiered audience at the edges",
+ "spine": "Buddy needs a flatmate to split his ₹18,000 rent, SO Silver auditions for the room on a red-flag-green-flag show, SO the first habit is paying his ₹9,000 half on the 1st, which is GREEN, BUT the second is borrowing ₹200 from Buddy for dinner and forgetting, which is RED, SO Buddy is worried, BUT the third (splitting a ₹20 chai to ₹10 each, down to the rupee) sounds petty and is still GREEN, SO it is two greens and one red, SO the room is his once the ₹200 is back, and the viewer is asked to comment a money red flag they have seen.",
+ "hook": "Flatmate wanted: red flag or green?",
+ "on_screen": [
+  "Flatmate wanted:", "Red flag", "or green?",
+  "Buddy's rent", "₹18,000", "a month", "Silver wants", "the room.",
+  "Pays half the rent", "₹9,000", "GREEN FLAG", "Rent never late.",
+  "Borrows for dinner", "₹200", "RED FLAG", "Buddy's still waiting.",
+  "Splits a ₹20 chai", "₹10 each", "Petty?", "GREEN FLAG", "No month-end fights.",
+  "2 green. 1 red.", "Room's his", "once ₹200 is back.",
+  "Comment a money", "red flag you've seen.",
+  "Follow RXT for better", "financial health"
+ ],
+ "cta": "Follow RXT for better financial health",
+ "caption": "Flatmate wanted: is this a red flag or a green flag? 👇\nRent is ₹18,000 a month, split two ways: ₹9,000 each. Pays his ₹9,000 half on the 1st: green. Borrows ₹200 from you for dinner and forgets: red. Splits a ₹20 chai ₹10 each, down to the rupee: green or petty? Tell us.\nComment a money red flag you've seen. Follow RXT for better financial health.\n#redflaggreenflag #flatmates #moneytalk #personalfinance #rxt",
+ "timeline": {
+  "duration": 24.0, "bpm": 120, "music": {"track": "pretty-chill"}, "cover": 1.8,
+  "events": [
+   {"t": 0.0, "kind": "impact"}, {"t": 0.15, "kind": "pop"}, {"t": 0.3, "kind": "pop"},
+   {"t": 2.6, "kind": "whoosh"}, {"t": 2.75, "kind": "pop"}, {"t": 3.0, "kind": "pop", "gain": 0.6},
+   {"t": 4.9, "kind": "pop"}, {"t": 5.95, "kind": "whoosh"}, {"t": 6.05, "kind": "pop"}, {"t": 6.3, "kind": "pop", "gain": 0.6},
+   {"t": 7.35, "kind": "whoosh"}, {"t": 7.45, "kind": "reveal"}, {"t": 7.55, "kind": "ding"},
+   {"t": 8.65, "kind": "whoosh"}, {"t": 8.75, "kind": "pop"}, {"t": 9.55, "kind": "clink"},
+   {"t": 10.65, "kind": "whoosh"}, {"t": 10.75, "kind": "buzz"}, {"t": 11.0, "kind": "sad"},
+   {"t": 11.75, "kind": "whoosh"}, {"t": 11.88, "kind": "pop"}, {"t": 13.4, "kind": "boing"},
+   {"t": 14.05, "kind": "whoosh"}, {"t": 14.15, "kind": "reveal"}, {"t": 14.25, "kind": "ding"},
+   {"t": 15.15, "kind": "whoosh"}, {"t": 15.3, "kind": "pop"}, {"t": 16.75, "kind": "clink"},
+   {"t": 17.3, "kind": "whoosh"}, {"t": 17.4, "kind": "cash"}, {"t": 17.5, "kind": "ding"},
+   {"t": 18.75, "kind": "whoosh"}, {"t": 18.87, "kind": "pop"},
+   {"t": 21.0, "kind": "whoosh"}, {"t": 21.05, "kind": "pop"}
+  ],
+  "voice": [
+   {"t": 0.1, "say": "Flatmate wanted. Red flag, or green?"},
+   {"t": 2.7, "say": "Rent is eighteen thousand. Silver wants the room."},
+   {"t": 6.05, "say": "Pays his half, on the first. Green flag."},
+   {"t": 8.77, "say": "Borrows two hundred. Forgets. Red flag."},
+   {"t": 11.88, "say": "Splits a twenty rupee chai. Petty? Green flag!"},
+   {"t": 15.29, "say": "Two green, one red. Room's his, once he repays."},
+   {"t": 18.87, "say": "Comment a money red flag you've seen."},
+   {"t": 21.03, "say": "Follow RXT for better financial health."}
+  ]
+ }
+}
