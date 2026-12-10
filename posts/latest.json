@@ -29,7 +29,7 @@
     "style": "Retro 90s TV (the style set for this genre)",
     "idea": "Claude invents a new Reel in the genre 'Red flag, green flag' (taking turns (the genre used least recently))"
   },
-  "caption": "Flatmate wanted: is this a red flag or a green flag? 👇\nRent is ₹18,000 a month, split two ways: ₹9,000 each. Pays his ₹9,000 half on the 1st: green. Borrows ₹200 from you for dinner and forgets: red. Splits a ₹20 chai ₹10 each, down to the rupee: green or petty? Tell us.\nComment a money red flag you've seen. Follow RXT for better financial health.\n#redflaggreenflag #flatmates #moneytalk #personalfinance #rxt\n\nEducational content only. This is not personalised financial advice.",
+  "caption": "Flatmate wanted: is this a red flag or a green flag? \ud83d\udc47\nRent is \u20b918,000 a month, split two ways: \u20b99,000 each. Pays his \u20b99,000 half on the 1st: green. Borrows \u20b9200 from you for dinner and forgets: red. Splits a \u20b920 chai \u20b910 each, down to the rupee: green or petty? Tell us.\nComment a money red flag you've seen. Follow RXT for better financial health.\n#redflaggreenflag #flatmates #moneytalk #personalfinance #rxt\n\nEducational content only. This is not personalised financial advice.",
   "cover_ms": 1800,
   "render": {
     "duration": 24.0,
@@ -48,5 +48,5 @@
     "model": "sonnet"
   },
   "run_id": "48488892115",
-  "posted": false
+  "posted": true
 }

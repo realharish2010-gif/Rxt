@@ -1078,5 +1078,30 @@
     "forced": false,
     "run_id": "48320109454",
     "at": "2026-12-09T15:30:46+00:00"
+  },
+  {
+    "day": "2026-12-10",
+    "folder": "2026-12-10_063929",
+    "topic": "Red flag, green flag: a flatmate's money habits",
+    "template": "reel",
+    "hook": "Flatmate wanted: red flag or green?",
+    "content_type": "worked example with numbers",
+    "hook_style": "common mistake",
+    "topic_area": "money habits and mindset",
+    "angle": "educational",
+    "slot": "midday",
+    "post_time": "12:30",
+    "local_day": "2026-12-10",
+    "format": "reel",
+    "reel_genre": "red-flag-green-flag",
+    "reel_visual_style": "retro-tv",
+    "reel_style_by": "genre",
+    "reel_engine": "blender",
+    "reel_director": "claude",
+    "reel_format": "Red flag, green flag round on a 90s TV 'Flatmate Wanted' show: three money habits, three big verdicts, one arguable green",
+    "media_id": "18086366573342861",
+    "forced": false,
+    "run_id": "48488892115",
+    "at": "2026-12-10T09:10:09+00:00"
   }
 ]
