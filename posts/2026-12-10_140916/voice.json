@@ -1,0 +1,63 @@
+{
+ "voice": "en-US-AndrewMultilingualNeural",
+ "duration": 24.0,
+ "lines": [
+  {
+   "t": 0.1,
+   "say": "Nine thousand rupees for thirty days. Can I make it?",
+   "seconds": 3.24,
+   "ends": 3.34,
+   "problem": "runs 0.06 s into the next line (fits after a small speed-up)"
+  },
+  {
+   "t": 3.4,
+   "say": "One coin, one day.",
+   "seconds": 1.05,
+   "ends": 4.45
+  },
+  {
+   "t": 5.4,
+   "say": "Day six, my screen cracks. Five days to fix.",
+   "seconds": 3.1,
+   "ends": 8.5,
+   "problem": "runs 0.07 s into the next line (fits after a small speed-up)"
+  },
+  {
+   "t": 8.55,
+   "say": "It still works. It can wait.",
+   "seconds": 1.7,
+   "ends": 10.25
+  },
+  {
+   "t": 10.5,
+   "say": "Day nineteen, a sale. Same five days.",
+   "seconds": 2.86,
+   "ends": 13.36
+  },
+  {
+   "t": 13.5,
+   "say": "I tap buy.",
+   "seconds": 0.66,
+   "ends": 14.16
+  },
+  {
+   "t": 15.5,
+   "say": "Day twenty-six... zero left!",
+   "seconds": 2.02,
+   "ends": 17.52
+  },
+  {
+   "t": 17.75,
+   "say": "Not the crack. The sale.",
+   "seconds": 1.61,
+   "ends": 19.36
+  },
+  {
+   "t": 20.1,
+   "say": "How many days would you last? Follow RXT for healthier money.",
+   "seconds": 3.8,
+   "ends": 23.9,
+   "problem": "runs 0.02 s into the end of the Reel (fits after a small speed-up)"
+  }
+ ]
+}

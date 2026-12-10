@@ -914,5 +914,25 @@
     "reel_format": "Red flag, green flag round on a 90s TV 'Flatmate Wanted' show: three money habits, three big verdicts, one arguable green",
     "slot": "midday",
     "post_time": "12:30"
+  },
+  {
+    "day": "2026-12-10",
+    "topic": "Survive the month: \u20b99,000 for 30 days, where a \u20b91,500 sale (not a \u20b91,500 cracked screen) breaks the budget",
+    "template": "reel",
+    "content_type": "worked example with numbers",
+    "hook_style": "direct question",
+    "topic_area": "budgeting",
+    "angle": "educational",
+    "format": "reel",
+    "hook": "\u20b99,000 for 30 days.",
+    "local_day": "2026-12-10",
+    "reel_genre": "survive-the-month",
+    "reel_visual_style": "cinematic-real",
+    "reel_style_by": "genre",
+    "reel_engine": "blender",
+    "reel_director": "claude",
+    "reel_format": "Survive the month: one character, a fixed \u20b99,000 shown as 30 coins (one per day), two curveballs priced in days, one smart move, one mistake, a fair twist and a how-many-days question",
+    "slot": "evening",
+    "post_time": "21:00"
   }
 ]

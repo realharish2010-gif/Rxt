@@ -1,96 +1,8 @@
 {
-  "updated": "2026-12-10T06:39:29+00:00",
+  "updated": "2026-12-10T14:09:15+00:00",
   "candidates": 191,
-  "picks": [
-    {
-      "id": "sebi-and-whatsapp-strengthen-collaboration-on-investment-sca",
-      "kind": "official",
-      "headline": "SEBI and WhatsApp strengthen collaboration on investment scams awareness; WhatsApp launches Scam Alert",
-      "source": "SEBI",
-      "link": "https://www.sebi.gov.in/media-and-notifications/press-releases/dec-2026/sebi-and-whatsapp-strengthen-collaboration-on-investment-scams-awareness-whatsapp-launches-scam-alert_106149.html",
-      "published": null,
-      "topic_area": "money habits and mindset",
-      "angle": "SEBI and WhatsApp have partnered to raise scam awareness, highlighting the importance of verifying financial advice before acting.",
-      "facts": [
-        "SEBI and WhatsApp strengthen collaboration on investment scams awareness",
-        "WhatsApp launches Scam Alert"
-      ],
-      "avoid": "Do not sensationalize scam horror stories, name specific fraudulent groups, or recommend private anti-fraud apps.",
-      "relevance": 5,
-      "evergreen_ok": true,
-      "format": "news content"
-    },
-    {
-      "id": "laid-off-from-a-tech-firm-in-india-7-in-10-don-t-know-the-se",
-      "kind": "news",
-      "headline": "Laid off from a tech firm in India? 7 in 10 don't know the severance terms - Business Standard",
-      "source": "Business Standard",
-      "link": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxNTm15NzBvUlEyRmZnSVBsLTM4RzRQMnI2by13RG9FQnU0TFRWZUI1QjBzV29uS0lkSUl6MHd0NWlDX1A3WmcyaThBVGJhUVlocFh3WktwZ2hNZ1BfUzNOVFBBWGtuWmxnN3VsR0ZhcHpQblpCb0dpdTRYYXB0SXp3clRhUlB1aXJBSG5YLTVCdjZabXdjUjZQdzFRLWgxMDFkczUyenBSWjVQc2pHVVQtZEdYZEQwb0Fwc1M1Y2U3NTZmLVFlZ2FHYjlGakhPb0VjN3VjV29zTDI2T2dDMHdUNDV6ZFRqN1HSAewBQVVfeXFMUHNzQm43ZkRsbzBWdU1WaGQzRjRobGpEMVlwbVY1c29LNFVQOEpBV0swQXRWVlo2RkZ0ZG05MWc4ZU83Y0F3VEdIMTZaMUdOUFBrR3pGaHBuQ1ZIY2lLa0s0OUJJWVpNbVBGLUNWRU02aG05aVhyQTY0OWNwcFB5M2NXZ0hlQ2pBUkU0VFRQSTd3LTl3RWQzTkFvVHpwMk9DUDBSdlVrVjhTWUpqWTZ0U2Z2T0U5VEpUTFAwSm5VR2JjTzAwNEttQXR4UW42WUFYXzNjRHJDenc4Zm1Xdlcxb0xhdDRRY05kenJZbEQ?oc=5",
-      "published": "2026-12-10T05:45:16+00:00",
-      "topic_area": "emergency fund",
-      "angle": "A lack of job transition buffers highlights why maintaining a 3- to 6-month emergency fund is essential for financial peace of mind.",
-      "facts": [
-        "7 in 10 tech workers surveyed in India do not know their severance terms"
-      ],
-      "avoid": "Do not create panic around layoffs, criticize specific employers, or give legal advice on employment contracts.",
-      "relevance": 4,
-      "evergreen_ok": true,
-      "format": "lesson"
-    },
-    {
-      "id": "rbi-rules-on-loan-recovery-what-can-banks-and-recovery-agent",
-      "kind": "news",
-      "headline": "RBI Rules On Loan Recovery: What Can Banks And Recovery Agents Legally Do? - NDTV Profit",
-      "source": "NDTV Profit",
-      "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOLU82ajVSOEZDM2lPenQ4WVN6UWJhVHNzZkY0Qmg3ckdLdlRwV1N4MWFKTm5kVU53X0ZpVzhXLXVPYW0yd3phRjc5dHl6V1RXWGlyalVCOUY4dkloQXczOG1iSEk2OGcwdDJqNnBWQnd3VEgyVVl1TXBKUkliYWR1MDI3UTVNaUhLU0REVmRqaER1SGpvRjE3NkEyQUxjSERlM0JFbnlTc0w0Tk5QS3ZKN1luYkN5d0hFZXQ5Y2lnWHcyS1XSAcsBQVVfeXFMUHJDanZzVDcwSVZPTWRMYWhILVVueFo4cWlDU2JKdXZ3Ukd6WVpwajR1VGxyTU1KZF9RdFNwd2UtZ2llS1lpMFVSdHNFQ1diMEI0ZTB0VDQ5YkZ5SDBTUmwzN09xY3k1dWtHOW80TndDZ203RVdTZ2tXSk9oX290bFJTcFRFX19EZ29UR0NSMVFsU2RYbmVZLTVKYy1iM2E0bWhmWEF2aE5GX29NdXNUQV90eFpmZXlwM1RKbXh2Ums0QTN4c0o0dGhUd0E?oc=5",
-      "published": "2026-12-08T06:52:46+00:00",
-      "topic_area": "debt",
-      "angle": "Clear recovery regulations demonstrate that borrowers have defined rights, and early communication with lenders is the best way to handle debt stress.",
-      "facts": [
-        "RBI rules define what banks and recovery agents can legally do during loan recovery"
-      ],
-      "avoid": "Do not encourage defaulting on loans, criticize specific banks, or provide legal advice.",
-      "relevance": 4,
-      "evergreen_ok": true,
-      "format": "lesson"
-    },
-    {
-      "id": "india-has-made-investing-easier-tracking-financial-assets-re",
-      "kind": "news",
-      "headline": "India has made investing easier. Tracking financial assets remains a challenge - Livemint",
-      "source": "Livemint",
-      "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPd1R5cHYxdEFGemdWOFBQZ28yckpuU1pkSnZVUFBkUWZIbWg1RS0xY044QlBydmQ1M0czbjRqMEt1ckhVenR4YnZTQ2tjZWlsNnROUlhRdTJwR04yLVRfZlRNYW8yWWhSTHh6SU52WlY5U0drQ1ZhT19BR1IzSm1ZOFUyTF9UVmNDS01Mc1dYSWgzQmNIQ3lMSVJBNkxCdU5hT2dwYWxwV1lyYU1vMEhkQ1lnakw5dGk2UlZVVDdBUVJxS0lkdTdCVUhB0gHPAUFVX3lxTFA4Z1NaMFRxRUUzcDJ1dHhlalBsVWg1SXdYM0Y3ME5rRktJVjdtMC1JcDlLZ2sxVkJYRkZwR3FDMmJhZzJjS0tLWVh1MVAyX3ZkNEhpS2tjR2gwZk5NdmZKSXNQNkYxZ1ZBRWtOMDJzTWNKRzFSQUstYTgza0RjZGptUlNDRXR4RjM0Q2E3TUlEZVo2SkVMX2tTWFFQMnR3aVY3REs3LTZRb2hFcjlhVFZZYlplbWJycnNWdG90SjYzVENDLUotUzdwVkg3bkpPdw?oc=5",
-      "published": "2026-12-09T07:34:35+00:00",
-      "topic_area": "financial goals and planning",
-      "angle": "Keeping a simple personal financial directory prevents scattered assets and ensures your loved ones can locate what you own.",
-      "facts": [
-        "Tracking financial assets remains a widespread challenge for Indian investors"
-      ],
-      "avoid": "Do not recommend specific asset-tracking apps or promote paid wealth management tools.",
-      "relevance": 4,
-      "evergreen_ok": true,
-      "format": "lesson"
-    },
-    {
-      "id": "india-ranks-fifth-globally-in-investor-overconfidence-wef-fl",
-      "kind": "news",
-      "headline": "India ranks fifth globally in investor overconfidence; WEF flags financial literacy gap - CNBC TV18",
-      "source": "CNBC TV18",
-      "link": "https://news.google.com/rss/articles/CBMi_wFBVV95cUxPaXZ4bm1WbE9uS05uUlFYMGZMbXRKeU9rN0VuZUpEb3ZuWHBPY0ZWbUh4SEh2YUo4aGUtYUpVUVVMMkx2czNGWUw5WHJydjBSN3h2NDJjclZ4RlczTDB2V095SDVrOWNYRXNHMU1RMFZ2a2hjb2E1UFluZVRjYlZSenA0Mmt4Zy13aGdkZVY3ODBUQXh6ZGJDUkR0a21IMmgwemZ1T1JCYW5WXy1SUEJIblRuTnhUMDB6bW1OUm4wOC0zSGZyREZISjJsTURWc0psVXA2d2pIakhub3U3VGYzaFE3VlJhZ0NuZTFLWGtxZ2pONV9jeFhZQWxSNVlvejTSAYQCQVVfeXFMT3N5Yjh6OXJVRjFLcDhJWEJqbGdpeW0wYWllZVFUc011XzQzeE9ZUVdwd2hWOW5Hc2YtaWZHRnBMSXV1d21mQTFMRU9BNEk3QVdSOGluX25BcmNhUzBWRDBIX1JhWS1hRFg0dW5DdlhnbjgxODBHVWx5emFhYzR1SHdmc3hCODVISGFPdjVROWpickY0RndRUEpCU2VjMWJrd01SQ2VnR2RoOTFWMU42aGJBaWdZSlFET2MxNThyZkpaZVp1cEJ4dVdLWGlETW1IcWtKWW8wWk4yOG5kUGZiMW9Rby1kNnRlWGl0VDhoWFJMSjZPSHItNkZRcUFCRGNVVi1RVUg?oc=5",
-      "published": "2026-12-10T03:07:44+00:00",
-      "topic_area": "money habits and mindset",
-      "angle": "Overcoming overconfidence in financial decisions starts with mastering the fundamentals of budgeting and disciplined saving.",
-      "facts": [
-        "India ranks fifth globally in investor overconfidence",
-        "WEF flags financial literacy gap in India"
-      ],
-      "avoid": "Do not shame new investors, predict market outcomes, or promise that financial knowledge guarantees high returns.",
-      "relevance": 4,
-      "evergreen_ok": true,
-      "format": "lesson"
-    }
-  ],
-  "general_candidates": 115,
+  "picks": [],
+  "general_candidates": 114,
   "general_picks": [],
   "patterns": {
     "hints": {
@@ -324,6 +236,7 @@
     "looked_at": 150
   },
   "errors": [
+    "Gemini trend screen failed: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
     "Gemini general trend screen failed: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
   ],
   "used": [
