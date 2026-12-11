@@ -213,7 +213,9 @@
     "reel_idea": 79,
     "reel_format": "Two friends compared + guess who's smiling (live twin counters, open loop paid off at 70%, loop ending)",
     "views_1d": 155,
-    "views_1d_age": 1.2
+    "views_1d_age": 1.2,
+    "views_7d": 157,
+    "views_7d_age": 7.2
   },
   "17984850567155798": {
     "media_id": "17984850567155798",
@@ -417,6 +419,20 @@
     "permalink": "https://www.instagram.com/reel/DgwEndCh5QB/",
     "caption": "2:47 AM. Still doing the math. 🕰️\n\nRent. EMI. Card bill. You add it up one more time, hoping the numbers change. They don't.\n\nHere's the thing no one tells you: money stress isn't a math problem. It's a health problem. It shows up as lost sleep, a tight chest every time your phone buzzes, and decisions made in panic instead of with a plan.\n\nAt RxT, we treat your finances the way a good doctor trea",
     "views_1d": 34,
+    "views_1d_age": 1.2
+  },
+  "18086366573342861": {
+    "media_id": "18086366573342861",
+    "posted_at": "2026-12-10T09:10:02+00:00",
+    "permalink": "https://www.instagram.com/reel/DgwzHVPNDZJ/",
+    "caption": "Flatmate wanted: is this a red flag or a green flag? 👇\nRent is ₹18,000 a month, split two ways: ₹9,000 each. Pays his ₹9,000 half on the 1st: green. Borrows ₹200 from you for dinner and forgets: red. Splits a ₹20 chai ₹10 each, down to the rupee: green or petty? Tell us.\nComment a money red flag you've seen. Follow RXT for better financial health.\n#redflaggreenflag #flatmates #moneytalk #personalf",
+    "topic": "Red flag, green flag: a flatmate's money habits",
+    "hook": "Flatmate wanted: red flag or green?",
+    "folder": "2026-12-10_063929",
+    "reel_genre": "red-flag-green-flag",
+    "reel_visual_style": "retro-tv",
+    "reel_format": "Red flag, green flag round on a 90s TV 'Flatmate Wanted' show: three money habits, three big verdicts, one arguable green",
+    "views_1d": 133,
     "views_1d_age": 1.2
   }
 }

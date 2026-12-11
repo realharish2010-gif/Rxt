@@ -1,0 +1,54 @@
+{
+ "voice": "en-US-AndrewMultilingualNeural",
+ "duration": 24.0,
+ "lines": [
+  {
+   "t": 0.2,
+   "say": "He brought one hundred rupees from two thousand six.",
+   "seconds": 2.69,
+   "ends": 2.89
+  },
+  {
+   "t": 3.1,
+   "say": "A chai was five rupees then. That's twenty chais.",
+   "seconds": 2.96,
+   "ends": 6.06
+  },
+  {
+   "t": 6.3,
+   "say": "But today, a chai costs twenty rupees.",
+   "seconds": 2.52,
+   "ends": 8.82
+  },
+  {
+   "t": 8.95,
+   "say": "So his hundred rupees buys... just five chais!",
+   "seconds": 2.79,
+   "ends": 11.74
+  },
+  {
+   "t": 12.0,
+   "say": "Your money didn't shrink. Prices climbed while it sat still.",
+   "seconds": 3.08,
+   "ends": 15.08
+  },
+  {
+   "t": 15.25,
+   "say": "Money that sits still buys less each year. Give savings a goal.",
+   "seconds": 3.6,
+   "ends": 18.85
+  },
+  {
+   "t": 19.0,
+   "say": "What did five rupees buy you as a kid?",
+   "seconds": 1.73,
+   "ends": 20.73
+  },
+  {
+   "t": 21.0,
+   "say": "Follow RXT for better financial health.",
+   "seconds": 2.52,
+   "ends": 23.52
+  }
+ ]
+}

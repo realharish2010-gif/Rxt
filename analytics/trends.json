@@ -1,146 +1,47 @@
 {
-  "updated": "2026-12-11T06:34:18+00:00",
-  "candidates": 188,
+  "updated": "2026-12-11T14:13:15+00:00",
+  "candidates": 45,
   "picks": [
     {
-      "id": "sebi-and-whatsapp-strengthen-collaboration-on-investment-sca",
+      "id": "rbi-issues-draft-amendment-directions-on-internal-grievance",
       "kind": "official",
-      "headline": "SEBI and WhatsApp strengthen collaboration on investment scams awareness; WhatsApp launches Scam Alert",
-      "source": "SEBI",
-      "link": "https://www.sebi.gov.in/media-and-notifications/press-releases/dec-2026/sebi-and-whatsapp-strengthen-collaboration-on-investment-scams-awareness-whatsapp-launches-scam-alert_106149.html",
-      "published": null,
+      "headline": "RBI issues Draft Amendment Directions on ‘Internal Grievance Redress Mechanism’",
+      "source": "RBI",
+      "link": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64187",
+      "published": "2026-12-11T17:55:00+00:00",
       "topic_area": "money habits and mindset",
-      "angle": "Learn how regulatory scam alerts and simple verification habits can help you avoid fraudulent investment messages.",
+      "angle": "What to do step-by-step when you have an unresolved dispute with your bank or financial service provider.",
       "facts": [
-        "SEBI and WhatsApp strengthen collaboration on investment scams awareness",
-        "WhatsApp launches Scam Alert"
+        "RBI issued Draft Amendment Directions on 'Internal Grievance Redress Mechanism'",
+        "The Reserve Bank issues instructions to Regulated Entities on customer service and grievance redress",
+        "An effective grievance redress mechanism is integral to consumer protection"
       ],
-      "avoid": "Do not sensationalize scam horror stories or promise foolproof immunity from fraud.",
-      "relevance": 5,
+      "avoid": "Do not criticize specific banks, speculate on draft regulatory timelines, or provide legal advice.",
+      "relevance": 4,
       "evergreen_ok": true,
-      "format": "news content"
+      "format": "lesson"
     },
     {
-      "id": "rbi-rules-on-loan-recovery-what-can-banks-and-recovery-agent",
-      "kind": "news",
-      "headline": "RBI Rules On Loan Recovery: What Can Banks And Recovery Agents Legally Do? - NDTV Profit",
-      "source": "NDTV Profit",
-      "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOLU82ajVSOEZDM2lPenQ4WVN6UWJhVHNzZkY0Qmg3ckdLdlRwV1N4MWFKTm5kVU53X0ZpVzhXLXVPYW0yd3phRjc5dHl6V1RXWGlyalVCOUY4dkloQXczOG1iSEk2OGcwdDJqNnBWQnd3VEgyVVl1TXBKUkliYWR1MDI3UTVNaUhLU0REVmRqaER1SGpvRjE3NkEyQUxjSERlM0JFbnlTc0w0Tk5QS3ZKN1luYkN5d0hFZXQ5Y2lnWHcyS1XSAcsBQVVfeXFMUHJDanZzVDcwSVZPTWRMYWhILVVueFo4cWlDU2JKdXZ3Ukd6WVpwajR1VGxyTU1KZF9RdFNwd2UtZ2llS1lpMFVSdHNFQ1diMEI0ZTB0VDQ5YkZ5SDBTUmwzN09xY3k1dWtHOW80TndDZ203RVdTZ2tXSk9oX290bFJTcFRFX19EZ29UR0NSMVFsU2RYbmVZLTVKYy1iM2E0bWhmWEF2aE5GX29NdXNUQV90eFpmZXlwM1RKbXh2Ums0QTN4c0o0dGhUd0E?oc=5",
-      "published": "2026-12-08T06:52:46+00:00",
+      "id": "rbi-cancels-certificate-of-registration-of-36-nbfcs",
+      "kind": "official",
+      "headline": "RBI cancels Certificate of Registration of 36 NBFCs",
+      "source": "RBI",
+      "link": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64186",
+      "published": "2026-12-11T17:40:00+00:00",
       "topic_area": "debt",
-      "angle": "Understanding basic regulatory guardrails on loan recovery helps borrowers navigate financial stress calmly and know their rights.",
+      "angle": "How to verify that a loan provider or lending app is officially registered before borrowing money.",
       "facts": [
-        "RBI Rules On Loan Recovery",
-        "What Can Banks And Recovery Agents Legally Do?"
+        "RBI cancelled the Certificate of Registration of 36 NBFCs",
+        "The action was taken under Section 45-IA (6) of the Reserve Bank of India Act, 1934"
       ],
-      "avoid": "Do not encourage defaulting on legitimate debts or attack specific lenders.",
-      "relevance": 4,
-      "evergreen_ok": true,
-      "format": "lesson"
-    },
-    {
-      "id": "india-has-made-investing-easier-tracking-financial-assets-re",
-      "kind": "news",
-      "headline": "India has made investing easier. Tracking financial assets remains a challenge - Livemint",
-      "source": "Livemint",
-      "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPd1R5cHYxdEFGemdWOFBQZ28yckpuU1pkSnZVUFBkUWZIbWg1RS0xY044QlBydmQ1M0czbjRqMEt1ckhVenR4YnZTQ2tjZWlsNnROUlhRdTJwR04yLVRfZlRNYW8yWWhSTHh6SU52WlY5U0drQ1ZhT19BR1IzSm1ZOFUyTF9UVmNDS01Mc1dYSWgzQmNIQ3lMSVJBNkxCdU5hT2dwYWxwV1lyYU1vMEhkQ1lnakw5dGk2UlZVVDdBUVJxS0lkdTdCVUhB0gHPAUFVX3lxTFA4Z1NaMFRxRUUzcDJ1dHhlalBsVWg1SXdYM0Y3ME5rRktJVjdtMC1JcDlLZ2sxVkJYRkZwR3FDMmJhZzJjS0tLWVh1MVAyX3ZkNEhpS2tjR2gwZk5NdmZKSXNQNkYxZ1ZBRWtOMDJzTWNKRzFSQUstYTgza0RjZGptUlNDRXR4RjM0Q2E3TUlEZVo2SkVMX2tTWFFQMnR3aVY3REs3LTZRb2hFcjlhVFZZYlplbWJycnNWdG90SjYzVENDLUotUzdwVkg3bkpPdw?oc=5",
-      "published": "2026-12-09T07:34:35+00:00",
-      "topic_area": "financial goals and planning",
-      "angle": "Keeping a simple personal financial inventory ensures you and your family can easily locate and manage all your assets.",
-      "facts": [
-        "India has made investing easier",
-        "Tracking financial assets remains a challenge"
-      ],
-      "avoid": "Do not recommend proprietary portfolio tracking apps, softwares, or platforms.",
-      "relevance": 4,
-      "evergreen_ok": true,
-      "format": "lesson"
-    },
-    {
-      "id": "india-ranks-fifth-globally-in-investor-overconfidence-wef-fl",
-      "kind": "news",
-      "headline": "India ranks fifth globally in investor overconfidence; WEF flags financial literacy gap - CNBC TV18",
-      "source": "CNBC TV18",
-      "link": "https://news.google.com/rss/articles/CBMi_wFBVV95cUxPaXZ4bm1WbE9uS05uUlFYMGZMbXRKeU9rN0VuZUpEb3ZuWHBPY0ZWbUh4SEh2YUo4aGUtYUpVUVVMMkx2czNGWUw5WHJydjBSN3h2NDJjclZ4RlczTDB2V095SDVrOWNYRXNHMU1RMFZ2a2hjb2E1UFluZVRjYlZSenA0Mmt4Zy13aGdkZVY3ODBUQXh6ZGJDUkR0a21IMmgwemZ1T1JCYW5WXy1SUEJIblRuTnhUMDB6bW1OUm4wOC0zSGZyREZISjJsTURWc0psVXA2d2pIakhub3U3VGYzaFE3VlJhZ0NuZTFLWGtxZ2pONV9jeFhZQWxSNVlvejQ?oc=5",
-      "published": "2026-12-10T03:07:44+00:00",
-      "topic_area": "money habits and mindset",
-      "angle": "Recognizing overconfidence bias can protect you from taking uncalculated risks before your financial foundation is solid.",
-      "facts": [
-        "India ranks fifth globally in investor overconfidence",
-        "WEF flags financial literacy gap"
-      ],
-      "avoid": "Do not shame new investors or offer speculative market commentary.",
-      "relevance": 4,
-      "evergreen_ok": true,
-      "format": "lesson"
-    },
-    {
-      "id": "laid-off-from-a-tech-firm-in-india-7-in-10-don-t-know-the-se",
-      "kind": "news",
-      "headline": "Laid off from a tech firm in India? 7 in 10 don't know the severance terms - Business Standard",
-      "source": "Business Standard",
-      "link": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxNTm15NzBvUlEyRmZnSVBsLTM4RzRQMnI2by13RG9FQnU0TFRWZUI1QjBzV29uS0lkSUl6MHd0NWlDX1A3WmcyaThBVGJhUVlocFh3WktwZ2hNZ1BfUzNOVFBBWGtuWmxnN3VsR0ZhcHpQblpCb0dpdTRYYXB0SXp3clRhUlB1aXJBSG5YLTVCdjZabXdjUjZQdzFRLWgxMDFkczUyenBSWjVQc2pHVVQtZEdYZEQwb0Fwc1M1Y2U3NTZmLVFlZ2FHYjlGakhPb0VjN3VjV29zTDI2T2dDMHdUNDV6ZFRqN1HSAewBQVVfeXFMUHNzQm43ZkRsbzBWdU1WaGQzRjRobGpEMVlwbVY1c29LNFVQOEpBV0swQXRWVlo2RkZ0ZG05MWc4ZU83Y0F3VEdIMTZaMUdOUFBrR3pGaHBuQ1ZIY2lLa0s0OUJJWVpNbVBGLUNWRU02aG05aVhyQTY0OWNwcFB5M2NXZ0hlQ2pBUkU0VFRQSTd3LTl3RWQzTkFvVHpwMk9DUDBSdlVrVjhTWUpqWTZ0U2Z2T0U5VEpUTFAwSm5VR2JjTzAwNEttQXR4UW42WUFYXzNjRHJDenc4Zm1Xdlcxb0xhdDRRY05kenJZbEQ?oc=5",
-      "published": "2026-12-10T05:45:16+00:00",
-      "topic_area": "emergency fund",
-      "angle": "Sudden career disruptions reinforce why building a dedicated emergency fund is more reliable than relying solely on employment severance.",
-      "facts": [
-        "Laid off from a tech firm in India? 7 in 10 don't know the severance terms"
-      ],
-      "avoid": "Do not create anxiety around job security or provide legal employment guidance.",
+      "avoid": "Do not name specific cancelled entities, create fear around borrowing, or recommend specific lenders.",
       "relevance": 4,
       "evergreen_ok": true,
       "format": "lesson"
     }
   ],
-  "general_candidates": 119,
-  "general_picks": [
-    {
-      "id": "gt-67-ravi-kishan-to-nihilist-penguin-10-memes-that-ruled-in",
-      "kind": "general",
-      "format": "general trends",
-      "headline": "Viral memes of 2026",
-      "story": "67, Ravi Kishan To Nihilist Penguin: 10 Memes That Ruled India's Internet In 2026 - News18",
-      "source": "News18",
-      "link": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxNOWpIdU9nZXRjOXNIQk5vSnJHZVZEV29XeXdMZkdYSzJqbF84SlZlT1V5dng0X0NPNVhPSU9LaVo2Y21BVG5KZVgxUWpyMVdPbklqSnIydGl2b3d0YkwxaGNuMm5tOEpVeFk1RWFlaDNZNkFyeUF6VmJoR3RUUzlmSGltdFdsbXR0eWpYTi1jWV83d0M3c0RRZVdER2lNVkNRdjgtOFFXNnBkbjg1VC1nNThKWlE5bUJ2Q1pQZ1NNbW55YlB6dWZMdU5GdHZhaHEzTlowUUNidndnakxDMTgwM1p5ZFgyM0kxQmpDeTE5S2o1VjJaaXfSAfsBQVVfeXFMT3BzVmFyXzZRM0YyZmtEMHlZbVNYT1VaN1lrdmJVM0lYSlU0TWxzNFhmcm9vWUNYVjFMTl8wZ3hrUDEtaTJYNGwwcWM0X2ZnS1pBQUhQZTBwZWREWGRpc1FXTDlOb2MxSE1mdk5tTDRQT05vUHB2OVVjZTFHOGhhOFJuVEtneVBQTXI0RG5QZ1VhZGhNQk8wY0c4WkJTc3o2TGF6MXF3cGpIbHk5eGpKZGQ1RUdGVXBaOGhYemRFU1ctc01LMHNPdDUyRU5MZDNWRmJsYnJDMkUzUWlQazZvbnIyaVlVSlZQQ1d2ZlB4LWZQR1FueHhoZlh3RVk?oc=5",
-      "published": "2026-12-10T06:00:33+00:00",
-      "traffic": "",
-      "topic_area": "money habits and mindset",
-      "why_popular": "Major news outlets like NDTV and News18 are highlighting the most viral memes that defined internet culture in India throughout 2026.",
-      "bridge": "Just like a viral meme becomes a staple of conversation, building a 'money habit' turns big financial goals into manageable, everyday routines.",
-      "hook": "POV: Your money habits are finally going viral.",
-      "meme_format": "POV: ...",
-      "facts": [
-        "2026 saw a wave of internet-defining memes.",
-        "Google released a top 10 list of India's biggest meme obsessions."
-      ],
-      "avoid": "Do not imply that financial planning is a joke or promote getting rich quickly through viral trends.",
-      "relevance": 5,
-      "fun": 4
-    },
-    {
-      "id": "gt-wordle-today-the-answer-and-hints-for-december-10-2026-ma",
-      "kind": "general",
-      "format": "general trends",
-      "headline": "Daily Wordle puzzles",
-      "story": "Wordle today: The answer and hints for December 10, 2026 - Mashable",
-      "source": "Mashable",
-      "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE5yWFJZRGQ0TzRqZUtDMGZ5TXJNSGtCUWRfb3RrZld2NWZpaVRra2piLVptZmp4OWxfaUVGbHcxUmJIa2hOU2RzMVNvNmZuMDdOODRVWUZNcXVYaDhWVWM4WThHNHVxQXRxdHNPUzVxUUxtR2RwUWhDSXF2MA?oc=5",
-      "published": "2026-12-11T03:53:53+00:00",
-      "traffic": "",
-      "topic_area": "financial goals and planning",
-      "why_popular": "It remains a daily ritual for many, with news outlets consistently covering the day's hints and solutions for puzzle number 2,001.",
-      "bridge": "Consistency in guessing the right word each day is exactly how consistency in saving small amounts leads to big results.",
-      "hook": "Wordle strategy: 5 letters, 1 goal: Financial freedom.",
-      "meme_format": "If ... were a money habit",
-      "facts": [
-        "People have played Wordle every day for 4 years.",
-        "There are over 2,000 puzzles released so far."
-      ],
-      "avoid": "Do not suggest that financial planning is a guessing game or gamble.",
-      "relevance": 4,
-      "fun": 4
-    }
-  ],
+  "general_candidates": 40,
+  "general_picks": [],
   "patterns": {
     "hints": {
       "content_type": [
@@ -372,7 +273,19 @@
     "updated": "2026-12-11T06:34:18+00:00",
     "looked_at": 150
   },
-  "errors": [],
+  "errors": [
+    "Feed failed (https://news.google.com/rss/search?q=personal%20finance%20India%20when%3A3d&hl=e): 503 Server Error: Service Unavailable for url: https://news.google.com/rss/search?q=personal%20finance%20India%20when%3A3d&hl=en-IN&gl=IN&ceid=IN:en",
+    "Feed failed (https://news.google.com/rss/search?q=RBI%20repo%20rate%20OR%20RBI%20policy%20whe): 503 Server Error: Service Unavailable for url: https://news.google.com/rss/search?q=RBI%20repo%20rate%20OR%20RBI%20policy%20when%3A3d&hl=en-IN&gl=IN&ceid=IN:en",
+    "Feed failed (https://news.google.com/rss/search?q=income%20tax%20India%20OR%20GST%20OR%20budg): 503 Server Error: Service Unavailable for url: https://news.google.com/rss/search?q=income%20tax%20India%20OR%20GST%20OR%20budget%20when%3A3d&hl=en-IN&gl=IN&ceid=IN:en",
+    "Feed failed (https://news.google.com/rss/search?q=inflation%20India%20OR%20EMI%20OR%20home%20): 503 Server Error: Service Unavailable for url: https://news.google.com/rss/search?q=inflation%20India%20OR%20EMI%20OR%20home%20loan%20rates%20when%3A3d&hl=en-IN&gl=IN&ceid=IN:en",
+    "Feed failed (https://news.google.com/rss/search?q=credit%20score%20OR%20CIBIL%20OR%20credit%2): 503 Server Error: Service Unavailable for url: https://news.google.com/rss/search?q=credit%20score%20OR%20CIBIL%20OR%20credit%20card%20rules%20when%3A3d&hl=en-IN&gl=IN&ceid=IN:en",
+    "Feed failed (https://news.google.com/rss/search?q=UPI%20OR%20digital%20payments%20fraud%20whe): 503 Server Error: Service Unavailable for url: https://news.google.com/rss/search?q=UPI%20OR%20digital%20payments%20fraud%20when%3A3d&hl=en-IN&gl=IN&ceid=IN:en",
+    "General trend feed failed (https://news.google.com/rss/headlines/section/topic/ENTERTAINMENT?hl=en-IN&gl=IN): 503 Server Error: Service Unavailable for url: https://news.google.com/rss/headlines/section/topic/ENTERTAINMENT?hl=en-IN&gl=IN&ceid=IN:en",
+    "General trend feed failed (https://news.google.com/rss/headlines/section/topic/SPORTS?hl=en-IN&gl=IN&ceid=I): 503 Server Error: Service Unavailable for url: https://news.google.com/rss/headlines/section/topic/SPORTS?hl=en-IN&gl=IN&ceid=IN:en",
+    "General trend feed failed (https://news.google.com/rss/headlines/section/topic/TECHNOLOGY?hl=en-IN&gl=IN&ce): 503 Server Error: Service Unavailable for url: https://news.google.com/rss/headlines/section/topic/TECHNOLOGY?hl=en-IN&gl=IN&ceid=IN:en",
+    "General trend feed failed (https://news.google.com/rss/search?q=viral%20trend%20OR%20meme%20OR%20trending%2): 503 Server Error: Service Unavailable for url: https://news.google.com/rss/search?q=viral%20trend%20OR%20meme%20OR%20trending%20reel%20India%20when%3A3d&hl=en-IN&gl=IN&ceid=IN:en",
+    "Gemini general trend screen failed: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+  ],
   "used": [
     "2-years-to-sell-a-home-inventory-pile-up-raises-warning-sign",
     "advisory-regarding-unregulated-pre-listing-premium-often-cal",

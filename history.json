@@ -954,5 +954,25 @@
     "reel_format": "The big number: one saving idea, one honest giant \u20b9 reveal, frozen on 'comment your guess' before it shows",
     "slot": "midday",
     "post_time": "12:30"
+  },
+  {
+    "day": "2026-12-11",
+    "topic": "Prices rise while saved money sits still: what \u20b9100 buys in chais, then vs now",
+    "template": "reel",
+    "content_type": "worked example with numbers",
+    "hook_style": "bold clear statement",
+    "topic_area": "money habits and mindset",
+    "angle": "educational",
+    "format": "reel",
+    "hook": "He brought \u20b9100 from 2006",
+    "local_day": "2026-12-11",
+    "reel_genre": "time-traveller",
+    "reel_visual_style": "lowpoly-bollywood",
+    "reel_style_by": "genre",
+    "reel_engine": "blender",
+    "reel_director": "claude",
+    "reel_format": "Time traveller: a coin buddy from 2006 lands in today's India and meets today's chai price",
+    "slot": "evening",
+    "post_time": "21:00"
   }
 ]
