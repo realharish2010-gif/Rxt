@@ -1,0 +1,48 @@
+{
+ "voice": "en-US-AndrewMultilingualNeural",
+ "duration": 24.0,
+ "lines": [
+  {
+   "t": 0.2,
+   "say": "Guess the number... before it shows.",
+   "seconds": 1.87,
+   "ends": 2.07
+  },
+  {
+   "t": 2.35,
+   "say": "Meet Kiran. Ten thousand rupees a month, on food-app dinners.",
+   "seconds": 3.97,
+   "ends": 6.32
+  },
+  {
+   "t": 6.55,
+   "say": "What if that went into a coin stack?",
+   "seconds": 1.5,
+   "ends": 8.05
+  },
+  {
+   "t": 8.3,
+   "say": "Twenty-five years of that is thirty lakh.",
+   "seconds": 2.26,
+   "ends": 10.56
+  },
+  {
+   "t": 10.8,
+   "say": "Add an assumed twelve percent a year. Comment your guess.",
+   "seconds": 3.16,
+   "ends": 13.96
+  },
+  {
+   "t": 17.6,
+   "say": "One crore, sixty lakh, sixty-four rupees!",
+   "seconds": 3.2,
+   "ends": 20.8
+  },
+  {
+   "t": 21.3,
+   "say": "Follow RXT for better financial health.",
+   "seconds": 2.52,
+   "ends": 23.82
+  }
+ ]
+}

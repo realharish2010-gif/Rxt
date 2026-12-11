@@ -934,5 +934,25 @@
     "reel_format": "Survive the month: one character, a fixed \u20b99,000 shown as 30 coins (one per day), two curveballs priced in days, one smart move, one mistake, a fair twist and a how-many-days question",
     "slot": "evening",
     "post_time": "21:00"
+  },
+  {
+    "day": "2026-12-11",
+    "topic": "What \u20b910,000 a month of food-app dinners becomes as a coin stack over 25 years",
+    "template": "reel",
+    "content_type": "worked example with numbers",
+    "hook_style": "bold clear statement",
+    "topic_area": "money habits and mindset",
+    "angle": "educational",
+    "format": "reel",
+    "hook": "Guess the number before it shows",
+    "local_day": "2026-12-11",
+    "reel_genre": "big-number",
+    "reel_visual_style": "coin-city",
+    "reel_style_by": "genre",
+    "reel_engine": "blender",
+    "reel_director": "claude",
+    "reel_format": "The big number: one saving idea, one honest giant \u20b9 reveal, frozen on 'comment your guess' before it shows",
+    "slot": "midday",
+    "post_time": "12:30"
   }
 ]

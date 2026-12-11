@@ -1,9 +1,146 @@
 {
-  "updated": "2026-12-10T14:09:15+00:00",
-  "candidates": 191,
-  "picks": [],
-  "general_candidates": 114,
-  "general_picks": [],
+  "updated": "2026-12-11T06:34:18+00:00",
+  "candidates": 188,
+  "picks": [
+    {
+      "id": "sebi-and-whatsapp-strengthen-collaboration-on-investment-sca",
+      "kind": "official",
+      "headline": "SEBI and WhatsApp strengthen collaboration on investment scams awareness; WhatsApp launches Scam Alert",
+      "source": "SEBI",
+      "link": "https://www.sebi.gov.in/media-and-notifications/press-releases/dec-2026/sebi-and-whatsapp-strengthen-collaboration-on-investment-scams-awareness-whatsapp-launches-scam-alert_106149.html",
+      "published": null,
+      "topic_area": "money habits and mindset",
+      "angle": "Learn how regulatory scam alerts and simple verification habits can help you avoid fraudulent investment messages.",
+      "facts": [
+        "SEBI and WhatsApp strengthen collaboration on investment scams awareness",
+        "WhatsApp launches Scam Alert"
+      ],
+      "avoid": "Do not sensationalize scam horror stories or promise foolproof immunity from fraud.",
+      "relevance": 5,
+      "evergreen_ok": true,
+      "format": "news content"
+    },
+    {
+      "id": "rbi-rules-on-loan-recovery-what-can-banks-and-recovery-agent",
+      "kind": "news",
+      "headline": "RBI Rules On Loan Recovery: What Can Banks And Recovery Agents Legally Do? - NDTV Profit",
+      "source": "NDTV Profit",
+      "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOLU82ajVSOEZDM2lPenQ4WVN6UWJhVHNzZkY0Qmg3ckdLdlRwV1N4MWFKTm5kVU53X0ZpVzhXLXVPYW0yd3phRjc5dHl6V1RXWGlyalVCOUY4dkloQXczOG1iSEk2OGcwdDJqNnBWQnd3VEgyVVl1TXBKUkliYWR1MDI3UTVNaUhLU0REVmRqaER1SGpvRjE3NkEyQUxjSERlM0JFbnlTc0w0Tk5QS3ZKN1luYkN5d0hFZXQ5Y2lnWHcyS1XSAcsBQVVfeXFMUHJDanZzVDcwSVZPTWRMYWhILVVueFo4cWlDU2JKdXZ3Ukd6WVpwajR1VGxyTU1KZF9RdFNwd2UtZ2llS1lpMFVSdHNFQ1diMEI0ZTB0VDQ5YkZ5SDBTUmwzN09xY3k1dWtHOW80TndDZ203RVdTZ2tXSk9oX290bFJTcFRFX19EZ29UR0NSMVFsU2RYbmVZLTVKYy1iM2E0bWhmWEF2aE5GX29NdXNUQV90eFpmZXlwM1RKbXh2Ums0QTN4c0o0dGhUd0E?oc=5",
+      "published": "2026-12-08T06:52:46+00:00",
+      "topic_area": "debt",
+      "angle": "Understanding basic regulatory guardrails on loan recovery helps borrowers navigate financial stress calmly and know their rights.",
+      "facts": [
+        "RBI Rules On Loan Recovery",
+        "What Can Banks And Recovery Agents Legally Do?"
+      ],
+      "avoid": "Do not encourage defaulting on legitimate debts or attack specific lenders.",
+      "relevance": 4,
+      "evergreen_ok": true,
+      "format": "lesson"
+    },
+    {
+      "id": "india-has-made-investing-easier-tracking-financial-assets-re",
+      "kind": "news",
+      "headline": "India has made investing easier. Tracking financial assets remains a challenge - Livemint",
+      "source": "Livemint",
+      "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPd1R5cHYxdEFGemdWOFBQZ28yckpuU1pkSnZVUFBkUWZIbWg1RS0xY044QlBydmQ1M0czbjRqMEt1ckhVenR4YnZTQ2tjZWlsNnROUlhRdTJwR04yLVRfZlRNYW8yWWhSTHh6SU52WlY5U0drQ1ZhT19BR1IzSm1ZOFUyTF9UVmNDS01Mc1dYSWgzQmNIQ3lMSVJBNkxCdU5hT2dwYWxwV1lyYU1vMEhkQ1lnakw5dGk2UlZVVDdBUVJxS0lkdTdCVUhB0gHPAUFVX3lxTFA4Z1NaMFRxRUUzcDJ1dHhlalBsVWg1SXdYM0Y3ME5rRktJVjdtMC1JcDlLZ2sxVkJYRkZwR3FDMmJhZzJjS0tLWVh1MVAyX3ZkNEhpS2tjR2gwZk5NdmZKSXNQNkYxZ1ZBRWtOMDJzTWNKRzFSQUstYTgza0RjZGptUlNDRXR4RjM0Q2E3TUlEZVo2SkVMX2tTWFFQMnR3aVY3REs3LTZRb2hFcjlhVFZZYlplbWJycnNWdG90SjYzVENDLUotUzdwVkg3bkpPdw?oc=5",
+      "published": "2026-12-09T07:34:35+00:00",
+      "topic_area": "financial goals and planning",
+      "angle": "Keeping a simple personal financial inventory ensures you and your family can easily locate and manage all your assets.",
+      "facts": [
+        "India has made investing easier",
+        "Tracking financial assets remains a challenge"
+      ],
+      "avoid": "Do not recommend proprietary portfolio tracking apps, softwares, or platforms.",
+      "relevance": 4,
+      "evergreen_ok": true,
+      "format": "lesson"
+    },
+    {
+      "id": "india-ranks-fifth-globally-in-investor-overconfidence-wef-fl",
+      "kind": "news",
+      "headline": "India ranks fifth globally in investor overconfidence; WEF flags financial literacy gap - CNBC TV18",
+      "source": "CNBC TV18",
+      "link": "https://news.google.com/rss/articles/CBMi_wFBVV95cUxPaXZ4bm1WbE9uS05uUlFYMGZMbXRKeU9rN0VuZUpEb3ZuWHBPY0ZWbUh4SEh2YUo4aGUtYUpVUVVMMkx2czNGWUw5WHJydjBSN3h2NDJjclZ4RlczTDB2V095SDVrOWNYRXNHMU1RMFZ2a2hjb2E1UFluZVRjYlZSenA0Mmt4Zy13aGdkZVY3ODBUQXh6ZGJDUkR0a21IMmgwemZ1T1JCYW5WXy1SUEJIblRuTnhUMDB6bW1OUm4wOC0zSGZyREZISjJsTURWc0psVXA2d2pIakhub3U3VGYzaFE3VlJhZ0NuZTFLWGtxZ2pONV9jeFhZQWxSNVlvejQ?oc=5",
+      "published": "2026-12-10T03:07:44+00:00",
+      "topic_area": "money habits and mindset",
+      "angle": "Recognizing overconfidence bias can protect you from taking uncalculated risks before your financial foundation is solid.",
+      "facts": [
+        "India ranks fifth globally in investor overconfidence",
+        "WEF flags financial literacy gap"
+      ],
+      "avoid": "Do not shame new investors or offer speculative market commentary.",
+      "relevance": 4,
+      "evergreen_ok": true,
+      "format": "lesson"
+    },
+    {
+      "id": "laid-off-from-a-tech-firm-in-india-7-in-10-don-t-know-the-se",
+      "kind": "news",
+      "headline": "Laid off from a tech firm in India? 7 in 10 don't know the severance terms - Business Standard",
+      "source": "Business Standard",
+      "link": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxNTm15NzBvUlEyRmZnSVBsLTM4RzRQMnI2by13RG9FQnU0TFRWZUI1QjBzV29uS0lkSUl6MHd0NWlDX1A3WmcyaThBVGJhUVlocFh3WktwZ2hNZ1BfUzNOVFBBWGtuWmxnN3VsR0ZhcHpQblpCb0dpdTRYYXB0SXp3clRhUlB1aXJBSG5YLTVCdjZabXdjUjZQdzFRLWgxMDFkczUyenBSWjVQc2pHVVQtZEdYZEQwb0Fwc1M1Y2U3NTZmLVFlZ2FHYjlGakhPb0VjN3VjV29zTDI2T2dDMHdUNDV6ZFRqN1HSAewBQVVfeXFMUHNzQm43ZkRsbzBWdU1WaGQzRjRobGpEMVlwbVY1c29LNFVQOEpBV0swQXRWVlo2RkZ0ZG05MWc4ZU83Y0F3VEdIMTZaMUdOUFBrR3pGaHBuQ1ZIY2lLa0s0OUJJWVpNbVBGLUNWRU02aG05aVhyQTY0OWNwcFB5M2NXZ0hlQ2pBUkU0VFRQSTd3LTl3RWQzTkFvVHpwMk9DUDBSdlVrVjhTWUpqWTZ0U2Z2T0U5VEpUTFAwSm5VR2JjTzAwNEttQXR4UW42WUFYXzNjRHJDenc4Zm1Xdlcxb0xhdDRRY05kenJZbEQ?oc=5",
+      "published": "2026-12-10T05:45:16+00:00",
+      "topic_area": "emergency fund",
+      "angle": "Sudden career disruptions reinforce why building a dedicated emergency fund is more reliable than relying solely on employment severance.",
+      "facts": [
+        "Laid off from a tech firm in India? 7 in 10 don't know the severance terms"
+      ],
+      "avoid": "Do not create anxiety around job security or provide legal employment guidance.",
+      "relevance": 4,
+      "evergreen_ok": true,
+      "format": "lesson"
+    }
+  ],
+  "general_candidates": 119,
+  "general_picks": [
+    {
+      "id": "gt-67-ravi-kishan-to-nihilist-penguin-10-memes-that-ruled-in",
+      "kind": "general",
+      "format": "general trends",
+      "headline": "Viral memes of 2026",
+      "story": "67, Ravi Kishan To Nihilist Penguin: 10 Memes That Ruled India's Internet In 2026 - News18",
+      "source": "News18",
+      "link": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxNOWpIdU9nZXRjOXNIQk5vSnJHZVZEV29XeXdMZkdYSzJqbF84SlZlT1V5dng0X0NPNVhPSU9LaVo2Y21BVG5KZVgxUWpyMVdPbklqSnIydGl2b3d0YkwxaGNuMm5tOEpVeFk1RWFlaDNZNkFyeUF6VmJoR3RUUzlmSGltdFdsbXR0eWpYTi1jWV83d0M3c0RRZVdER2lNVkNRdjgtOFFXNnBkbjg1VC1nNThKWlE5bUJ2Q1pQZ1NNbW55YlB6dWZMdU5GdHZhaHEzTlowUUNidndnakxDMTgwM1p5ZFgyM0kxQmpDeTE5S2o1VjJaaXfSAfsBQVVfeXFMT3BzVmFyXzZRM0YyZmtEMHlZbVNYT1VaN1lrdmJVM0lYSlU0TWxzNFhmcm9vWUNYVjFMTl8wZ3hrUDEtaTJYNGwwcWM0X2ZnS1pBQUhQZTBwZWREWGRpc1FXTDlOb2MxSE1mdk5tTDRQT05vUHB2OVVjZTFHOGhhOFJuVEtneVBQTXI0RG5QZ1VhZGhNQk8wY0c4WkJTc3o2TGF6MXF3cGpIbHk5eGpKZGQ1RUdGVXBaOGhYemRFU1ctc01LMHNPdDUyRU5MZDNWRmJsYnJDMkUzUWlQazZvbnIyaVlVSlZQQ1d2ZlB4LWZQR1FueHhoZlh3RVk?oc=5",
+      "published": "2026-12-10T06:00:33+00:00",
+      "traffic": "",
+      "topic_area": "money habits and mindset",
+      "why_popular": "Major news outlets like NDTV and News18 are highlighting the most viral memes that defined internet culture in India throughout 2026.",
+      "bridge": "Just like a viral meme becomes a staple of conversation, building a 'money habit' turns big financial goals into manageable, everyday routines.",
+      "hook": "POV: Your money habits are finally going viral.",
+      "meme_format": "POV: ...",
+      "facts": [
+        "2026 saw a wave of internet-defining memes.",
+        "Google released a top 10 list of India's biggest meme obsessions."
+      ],
+      "avoid": "Do not imply that financial planning is a joke or promote getting rich quickly through viral trends.",
+      "relevance": 5,
+      "fun": 4
+    },
+    {
+      "id": "gt-wordle-today-the-answer-and-hints-for-december-10-2026-ma",
+      "kind": "general",
+      "format": "general trends",
+      "headline": "Daily Wordle puzzles",
+      "story": "Wordle today: The answer and hints for December 10, 2026 - Mashable",
+      "source": "Mashable",
+      "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE5yWFJZRGQ0TzRqZUtDMGZ5TXJNSGtCUWRfb3RrZld2NWZpaVRra2piLVptZmp4OWxfaUVGbHcxUmJIa2hOU2RzMVNvNmZuMDdOODRVWUZNcXVYaDhWVWM4WThHNHVxQXRxdHNPUzVxUUxtR2RwUWhDSXF2MA?oc=5",
+      "published": "2026-12-11T03:53:53+00:00",
+      "traffic": "",
+      "topic_area": "financial goals and planning",
+      "why_popular": "It remains a daily ritual for many, with news outlets consistently covering the day's hints and solutions for puzzle number 2,001.",
+      "bridge": "Consistency in guessing the right word each day is exactly how consistency in saving small amounts leads to big results.",
+      "hook": "Wordle strategy: 5 letters, 1 goal: Financial freedom.",
+      "meme_format": "If ... were a money habit",
+      "facts": [
+        "People have played Wordle every day for 4 years.",
+        "There are over 2,000 puzzles released so far."
+      ],
+      "avoid": "Do not suggest that financial planning is a guessing game or gamble.",
+      "relevance": 4,
+      "fun": 4
+    }
+  ],
   "patterns": {
     "hints": {
       "content_type": [
@@ -13,8 +150,8 @@
       ],
       "hook_style": [
         "bold clear statement",
-        "surprising but true fact",
-        "direct question"
+        "relatable everyday situation",
+        "surprising but true fact"
       ],
       "topic_area": [
         "financial goals and planning",
@@ -28,27 +165,27 @@
         "quick rule of thumb": 1
       },
       "hook_style": {
-        "bold clear statement": 18,
-        "surprising but true fact": 3,
-        "direct question": 2,
-        "relatable everyday situation": 1
+        "surprising but true fact": 2,
+        "bold clear statement": 17,
+        "relatable everyday situation": 4,
+        "direct question": 1
       },
       "topic_area": {
-        "financial goals and planning": 2,
+        "financial goals and planning": 1,
         "money habits and mindset": 1
       }
     },
     "formats": {
-      "single image/video": 21,
-      "reel": 18,
-      "carousel": 8
+      "reel": 25,
+      "single image/video": 16,
+      "carousel": 10
     },
     "best_hours_ist": [
-      0,
-      6,
-      9,
+      8,
       10,
       13,
+      14,
+      15,
       16,
       17,
       18,
@@ -58,72 +195,112 @@
       22
     ],
     "notes": [
-      "Legal headline paired with authoritative ruling explanation",
-      "Urgent breaking news alert with macroeconomic projections",
-      "Direct announcement of a key monetary policy update",
-      "Corporate executive shakeup presented as direct news hook",
-      "Eye-catching salary figure creates instant curiosity and contrast",
-      "Podcast guest introduction highlighted by career milestones",
-      "Direct question on consumer rights followed by regulatory checklist",
-      "Festive seasonal nudge linked directly to investing action"
+      "Emotional narrative opening engages readers through touching real-world storytelling",
+      "Visual sighting headline drives high curiosity about an upcoming debut",
+      "High-profile international event coverage taps into community pride",
+      "Dramatic conflict opening immediately hooks interest through unfolding controversy",
+      "Action-oriented headline promises important legal and regulatory updates",
+      "Bold political claim sparks immediate intrigue and debate",
+      "Concise breaking news announcement delivers immediate impact without fluff",
+      "Decisive policy resolution hook instantly resolves audience apprehension"
     ],
     "examples": [
       {
-        "account": "economictimes",
-        "permalink": "https://www.instagram.com/p/DgvGUP7F3nT/",
-        "rel": 20.88,
-        "format": "FEED",
-        "first_line": "#LinkInBio |  Supreme Court clarifies the EWS quota | The Supreme Court said that 10 per cent reservation in the economi",
-        "content_type": "simple explainer",
-        "hook_style": "bold clear statement",
-        "topic_area": "other"
-      },
-      {
         "account": "moneycontrolcom",
-        "permalink": "https://www.instagram.com/p/DgvUj-uyFS2/",
-        "rel": 7.27,
-        "format": "FEED",
-        "first_line": "BREAKING | 🚨The Federal Reserve projects another 50 basis points of rate hikes in 2027.",
-        "content_type": "simple explainer",
-        "hook_style": "bold clear statement",
-        "topic_area": "other"
-      },
-      {
-        "account": "moneycontrolcom",
-        "permalink": "https://www.instagram.com/reel/Dgv7YYDCO71/",
-        "rel": 6.9,
+        "permalink": "https://www.instagram.com/reel/Dgw6HZhk4d9/",
+        "rel": 35.13,
         "format": "REELS",
-        "first_line": "#Watch | The US Federal Reserve has raised its benchmark interest rate by 25 basis points to 4.25%, the highest level in",
-        "content_type": "simple explainer",
-        "hook_style": "bold clear statement",
-        "topic_area": "other"
-      },
-      {
-        "account": "economictimes",
-        "permalink": "https://www.instagram.com/p/DgwQc2HDlZo/",
-        "rel": 6.69,
-        "format": "FEED",
-        "first_line": "[#LinkInBio] Honda is reshuffling its top team, with Mibe set to become chairman | Shikama will replace Toshihiro Mibe, ",
-        "content_type": "simple explainer",
-        "hook_style": "bold clear statement",
-        "topic_area": "other"
-      },
-      {
-        "account": "economictimes",
-        "permalink": "https://www.instagram.com/p/DgwY_5tF-68/",
-        "rel": 5.52,
-        "format": "FEED",
-        "first_line": "[#LinkInBio] One dollar a year: Jensen Huang returns to Nvidia's top job on a token salary | Nvidia CEO Jensen Huang wil",
+        "first_line": "#Trending | A heartwarming clip is circulating online where a lioness named Josie, who lost her eyesight to glaucoma at ",
         "content_type": "simple explainer",
         "hook_style": "surprising but true fact",
         "topic_area": "other"
       },
       {
+        "account": "moneycontrolcom",
+        "permalink": "https://www.instagram.com/reel/Dgw5E3NPOaN/",
+        "rel": 14.0,
+        "format": "REELS",
+        "first_line": "#WATCH | Red Shinkansen spotted during test run in Japan ahead of India trials",
+        "content_type": "simple explainer",
+        "hook_style": "surprising but true fact",
+        "topic_area": "other"
+      },
+      {
+        "account": "moneycontrolcom",
+        "permalink": "https://www.instagram.com/reel/DgxQGxolIgh/",
+        "rel": 10.25,
+        "format": "REELS",
+        "first_line": "#WATCH | Chief Minister Thiru C. Joseph Vijay at the 2026 Nobel Peace Prize ceremony in Oslo, honouring Navanethem “Navi",
+        "content_type": "simple explainer",
+        "hook_style": "bold clear statement",
+        "topic_area": "other"
+      },
+      {
+        "account": "moneycontrolcom",
+        "permalink": "https://www.instagram.com/reel/Dgw4GcFiDqE/",
+        "rel": 9.97,
+        "format": "REELS",
+        "first_line": "WATCH | In an escalation of tensions between auto-rickshaw drivers and bike taxi operators in Bengaluru, more than 50 au",
+        "content_type": "simple explainer",
+        "hook_style": "bold clear statement",
+        "topic_area": "other"
+      },
+      {
+        "account": "economictimes",
+        "permalink": "https://www.instagram.com/p/Dgxc7ylDLUz/",
+        "rel": 8.36,
+        "format": "FEED",
+        "first_line": "#LinkInBio |  Maharashtra cracks down on paper leaks | The Maharashtra Legislative Assembly unanimously passed a bill pr",
+        "content_type": "simple explainer",
+        "hook_style": "bold clear statement",
+        "topic_area": "other"
+      },
+      {
+        "account": "economictimes",
+        "permalink": "https://www.instagram.com/p/DgxqB8SEV2q/",
+        "rel": 7.72,
+        "format": "FEED",
+        "first_line": "#LinkInBio |  Gift-wrapped 63 seats for 2029 | West Bengal CM Suvendu Adhikari said that after delimitation, Bengal will",
+        "content_type": "simple explainer",
+        "hook_style": "bold clear statement",
+        "topic_area": "other"
+      },
+      {
+        "account": "economictimes",
+        "permalink": "https://www.instagram.com/reel/DgxjZ6Gtxei/",
+        "rel": 6.9,
+        "format": "REELS",
+        "first_line": "Former #ICC #judge #NaviPillay receives 2026 #NobelPeacePrize",
+        "content_type": "simple explainer",
+        "hook_style": "bold clear statement",
+        "topic_area": "other"
+      },
+      {
+        "account": "economictimes",
+        "permalink": "https://www.instagram.com/p/DgxhB__jYvA/",
+        "rel": 6.57,
+        "format": "FEED",
+        "first_line": "#LinkInBio |  A SIM-removal shutdown plan is off the table | India has dropped a proposal mandating WhatsApp and other m",
+        "content_type": "simple explainer",
+        "hook_style": "bold clear statement",
+        "topic_area": "other"
+      },
+      {
         "account": "zerodhaonline",
         "permalink": "https://www.instagram.com/p/DgPvTmOiN-x/",
-        "rel": 5.13,
+        "rel": 5.64,
         "format": "FEED",
         "first_line": "In the latest episode of The Back Office, we sit down with vishnus.jpg, one of the earliest members of Zerodha’s tech te",
+        "content_type": "simple explainer",
+        "hook_style": "relatable everyday situation",
+        "topic_area": "other"
+      },
+      {
+        "account": "economictimes",
+        "permalink": "https://www.instagram.com/p/Dgxcw9njTar/",
+        "rel": 5.2,
+        "format": "FEED",
+        "first_line": "#LinkInBio |  Tata Sons takes decisive step towards IPO | Tata Sons has formally informed the Reserve Bank of India (RBI",
         "content_type": "simple explainer",
         "hook_style": "bold clear statement",
         "topic_area": "other"
@@ -131,7 +308,7 @@
       {
         "account": "labourlawadvisor",
         "permalink": "https://www.instagram.com/reel/DfzoDe8zu8h/",
-        "rel": 4.58,
+        "rel": 5.18,
         "format": "REELS",
         "first_line": "Telecom companies have new rules to follow. Do you know your rights as a customer?",
         "content_type": "checklist",
@@ -141,104 +318,61 @@
       {
         "account": "zerodhaonline",
         "permalink": "https://www.instagram.com/p/DfZJINVOFTI/",
-        "rel": 4.51,
+        "rel": 4.89,
         "format": "FEED",
         "first_line": "This festive season, gift stocks, ETFs, or mutual funds to your loved ones.😀",
         "content_type": "quick rule of thumb",
         "hook_style": "relatable everyday situation",
         "topic_area": "financial goals and planning"
-      },
-      {
-        "account": "moneycontrolcom",
-        "permalink": "https://www.instagram.com/p/DgvS3FvS0fs/",
-        "rel": 4.5,
-        "format": "FEED",
-        "first_line": "#BREAKING | 🚨US Federal Reserve raises interest rates by 25 basis points to 4-4.25% in a unanimous 12-0 decision.",
-        "content_type": "simple explainer",
-        "hook_style": "bold clear statement",
-        "topic_area": "other"
-      },
-      {
-        "account": "economictimes",
-        "permalink": "https://www.instagram.com/p/DgwOcZEjct4/",
-        "rel": 4.48,
-        "format": "FEED",
-        "first_line": "[#LinkInBio] The \"mother of all deals\" clears its last hurdle before Modi lands in Brussels | India and the European Uni",
-        "content_type": "simple explainer",
-        "hook_style": "bold clear statement",
-        "topic_area": "other"
-      },
-      {
-        "account": "economictimes",
-        "permalink": "https://www.instagram.com/reel/DgvHQvNSanw/",
-        "rel": 4.29,
-        "format": "REELS",
-        "first_line": "#FCRA #bill: #JPC seeks extension, more consultations as #christian groups & experts flag concerns 🔗http://ecoti.in/hbHe",
-        "content_type": "simple explainer",
-        "hook_style": "bold clear statement",
-        "topic_area": "other"
-      },
-      {
-        "account": "zerodhaonline",
-        "permalink": "https://www.instagram.com/p/Dft61niksaP/",
-        "rel": 4.15,
-        "format": "FEED",
-        "first_line": "Not just on Children’s Day but all year round, across India, we’re helping children learn about money, build financial a",
-        "content_type": "simple explainer",
-        "hook_style": "bold clear statement",
-        "topic_area": "money habits and mindset"
       }
     ],
     "reels": [
       {
         "account": "moneycontrolcom",
-        "permalink": "https://www.instagram.com/reel/Dgv7YYDCO71/",
+        "permalink": "https://www.instagram.com/reel/Dgw6HZhk4d9/",
+        "rel": 35.13
+      },
+      {
+        "account": "moneycontrolcom",
+        "permalink": "https://www.instagram.com/reel/Dgw5E3NPOaN/",
+        "rel": 14.0
+      },
+      {
+        "account": "moneycontrolcom",
+        "permalink": "https://www.instagram.com/reel/DgxQGxolIgh/",
+        "rel": 10.25
+      },
+      {
+        "account": "moneycontrolcom",
+        "permalink": "https://www.instagram.com/reel/Dgw4GcFiDqE/",
+        "rel": 9.97
+      },
+      {
+        "account": "economictimes",
+        "permalink": "https://www.instagram.com/reel/DgxjZ6Gtxei/",
         "rel": 6.9
       },
       {
         "account": "labourlawadvisor",
         "permalink": "https://www.instagram.com/reel/DfzoDe8zu8h/",
-        "rel": 4.58
+        "rel": 5.18
       },
       {
-        "account": "economictimes",
-        "permalink": "https://www.instagram.com/reel/DgvHQvNSanw/",
-        "rel": 4.29
+        "account": "labourlawadvisor",
+        "permalink": "https://www.instagram.com/reel/DgAdGSBtzeD/",
+        "rel": 3.77
       },
       {
         "account": "groww_official",
         "permalink": "https://www.instagram.com/reel/DfpCn57RLCQ/",
         "rel": 3.63
-      },
-      {
-        "account": "labourlawadvisor",
-        "permalink": "https://www.instagram.com/reel/DgAdGSBtzeD/",
-        "rel": 3.33
-      },
-      {
-        "account": "moneycontrolcom",
-        "permalink": "https://www.instagram.com/reel/DgufB2AHNDk/",
-        "rel": 3.21
-      },
-      {
-        "account": "labourlawadvisor",
-        "permalink": "https://www.instagram.com/reel/DgK2jqfTzXQ/",
-        "rel": 2.76
-      },
-      {
-        "account": "zerodhaonline",
-        "permalink": "https://www.instagram.com/reel/Dfo_w_UoIn7/",
-        "rel": 2.59
       }
     ],
-    "measured": 47,
-    "updated": "2026-12-10T06:39:29+00:00",
+    "measured": 51,
+    "updated": "2026-12-11T06:34:18+00:00",
     "looked_at": 150
   },
-  "errors": [
-    "Gemini trend screen failed: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
-    "Gemini general trend screen failed: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
-  ],
+  "errors": [],
   "used": [
     "2-years-to-sell-a-home-inventory-pile-up-raises-warning-sign",
     "advisory-regarding-unregulated-pre-listing-premium-often-cal",
@@ -256,5 +390,5 @@
     "order-in-respect-of-mr-anil-gurjar-in-the-matter-of-unregist",
     "rbi-issues-amendment-directions-on-suspected-money-mule-acco"
   ],
-  "patterns_tried": "2026-12-10T06:39:15+00:00"
+  "patterns_tried": "2026-12-11T06:33:37+00:00"
 }
