@@ -1128,5 +1128,30 @@
     "forced": false,
     "run_id": "48564082362",
     "at": "2026-12-10T16:09:55+00:00"
+  },
+  {
+    "day": "2026-12-11",
+    "folder": "2026-12-11_063418",
+    "topic": "What \u20b910,000 a month of food-app dinners becomes as a coin stack over 25 years",
+    "template": "reel",
+    "hook": "Guess the number before it shows",
+    "content_type": "worked example with numbers",
+    "hook_style": "bold clear statement",
+    "topic_area": "money habits and mindset",
+    "angle": "educational",
+    "slot": "midday",
+    "post_time": "12:30",
+    "local_day": "2026-12-11",
+    "format": "reel",
+    "reel_genre": "big-number",
+    "reel_visual_style": "coin-city",
+    "reel_style_by": "genre",
+    "reel_engine": "blender",
+    "reel_director": "claude",
+    "reel_format": "The big number: one saving idea, one honest giant \u20b9 reveal, frozen on 'comment your guess' before it shows",
+    "media_id": "18118636574276188",
+    "forced": false,
+    "run_id": "48728963143",
+    "at": "2026-12-11T07:56:47+00:00"
   }
 ]

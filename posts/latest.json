@@ -1,7 +1,7 @@
 {
   "day": "2026-12-11",
   "folder": "2026-12-11_063418",
-  "topic": "What ₹10,000 a month of food-app dinners becomes as a coin stack over 25 years",
+  "topic": "What \u20b910,000 a month of food-app dinners becomes as a coin stack over 25 years",
   "template": "reel",
   "content_type": "worked example with numbers",
   "hook_style": "bold clear statement",
@@ -15,7 +15,7 @@
   "reel_style_by": "genre",
   "reel_engine": "blender",
   "reel_director": "claude",
-  "reel_format": "The big number: one saving idea, one honest giant ₹ reveal, frozen on 'comment your guess' before it shows",
+  "reel_format": "The big number: one saving idea, one honest giant \u20b9 reveal, frozen on 'comment your guess' before it shows",
   "slot": "midday",
   "post_time": "12:30",
   "plan_reasons": {
@@ -28,7 +28,7 @@
     "style": "3D Coin City (the style set for this genre)",
     "idea": "Claude invents a new Reel in the genre 'The big number' (taking turns (the genre used least recently))"
   },
-  "caption": "Guess: what does ₹10,000 a month of food-app dinners become if it goes into a coin stack for 25 years? 🪙\nThat's ₹1,20,000 saved a year × 25 years = ₹30,00,000 put in. Then watch what an assumed 12% a year does to the stack. Comment your guess below: low or high?\nIllustration at an assumed 12% yearly return, saved once a year and compounded yearly. Real returns vary and aren't guaranteed.\n#RXT #MoneyBasics #SavingHabits #FinancialHealth #BigNumber\n\nEducational content only. This is not personalised financial advice.",
+  "caption": "Guess: what does \u20b910,000 a month of food-app dinners become if it goes into a coin stack for 25 years? \ud83e\ude99\nThat's \u20b91,20,000 saved a year \u00d7 25 years = \u20b930,00,000 put in. Then watch what an assumed 12% a year does to the stack. Comment your guess below: low or high?\nIllustration at an assumed 12% yearly return, saved once a year and compounded yearly. Real returns vary and aren't guaranteed.\n#RXT #MoneyBasics #SavingHabits #FinancialHealth #BigNumber\n\nEducational content only. This is not personalised financial advice.",
   "cover_ms": 1500,
   "render": {
     "duration": 24.0,
@@ -43,9 +43,9 @@
   },
   "quality": {
     "director": "claude",
-    "format": "The big number: one saving idea, one honest giant ₹ reveal, frozen on 'comment your guess' before it shows",
+    "format": "The big number: one saving idea, one honest giant \u20b9 reveal, frozen on 'comment your guess' before it shows",
     "model": "sonnet"
   },
   "run_id": "48728963143",
-  "posted": false
+  "posted": true
 }
