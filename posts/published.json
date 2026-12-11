@@ -1153,5 +1153,30 @@
     "forced": false,
     "run_id": "48728963143",
     "at": "2026-12-11T07:56:47+00:00"
+  },
+  {
+    "day": "2026-12-11",
+    "folder": "2026-12-11_141315",
+    "topic": "Prices rise while saved money sits still: what \u20b9100 buys in chais, then vs now",
+    "template": "reel",
+    "hook": "He brought \u20b9100 from 2006",
+    "content_type": "worked example with numbers",
+    "hook_style": "bold clear statement",
+    "topic_area": "money habits and mindset",
+    "angle": "educational",
+    "slot": "evening",
+    "post_time": "21:00",
+    "local_day": "2026-12-11",
+    "format": "reel",
+    "reel_genre": "time-traveller",
+    "reel_visual_style": "lowpoly-bollywood",
+    "reel_style_by": "genre",
+    "reel_engine": "blender",
+    "reel_director": "claude",
+    "reel_format": "Time traveller: a coin buddy from 2006 lands in today's India and meets today's chai price",
+    "media_id": "18128578615923384",
+    "forced": false,
+    "run_id": "48799024977",
+    "at": "2026-12-11T15:30:42+00:00"
   }
 ]

@@ -1,14 +1,14 @@
 {
   "day": "2026-12-11",
   "folder": "2026-12-11_141315",
-  "topic": "Prices rise while saved money sits still: what ₹100 buys in chais, then vs now",
+  "topic": "Prices rise while saved money sits still: what \u20b9100 buys in chais, then vs now",
   "template": "reel",
   "content_type": "worked example with numbers",
   "hook_style": "bold clear statement",
   "topic_area": "money habits and mindset",
   "angle": "educational",
   "format": "reel",
-  "hook": "He brought ₹100 from 2006",
+  "hook": "He brought \u20b9100 from 2006",
   "local_day": "2026-12-11",
   "reel_genre": "time-traveller",
   "reel_visual_style": "lowpoly-bollywood",
@@ -22,13 +22,13 @@
     "angle": "testing trend-tied posts (25% of posts until there is data)",
     "content_type": "best so far (2.60x typical over 17 posts)",
     "hook_style": "best so far (1.93x typical over 7 posts)",
-    "topic_area": "from the trend: RBI issues Draft Amendment Directions on ‘Internal Grievance Redress Mechanism’",
+    "topic_area": "from the trend: RBI issues Draft Amendment Directions on \u2018Internal Grievance Redress Mechanism\u2019",
     "template": "testing (rotation)",
     "format": "the day's plan gives the evening slot a Reel",
     "style": "Low-poly World (the style set for this genre)",
     "idea": "Claude invents a new Reel in the genre 'Time traveller' (taking turns (the genre used least recently))"
   },
-  "caption": "What did ₹5 buy you as a kid? 🪙\nA buddy from 2006 landed with ₹100: at ₹5 a chai that's 20 chais, at an example ₹20 a chai today it's only 5. His money didn't shrink, prices climbed while it sat still. Give your savings a goal.\nExample prices for fun, not exact.\n#RXT #MoneyBasics #SavingHabits #FinancialHealth #TimeTraveller\n\nEducational content only. This is not personalised financial advice.",
+  "caption": "What did \u20b95 buy you as a kid? \ud83e\ude99\nA buddy from 2006 landed with \u20b9100: at \u20b95 a chai that's 20 chais, at an example \u20b920 a chai today it's only 5. His money didn't shrink, prices climbed while it sat still. Give your savings a goal.\nExample prices for fun, not exact.\n#RXT #MoneyBasics #SavingHabits #FinancialHealth #TimeTraveller\n\nEducational content only. This is not personalised financial advice.",
   "cover_ms": 1000,
   "render": {
     "duration": 24.0,
@@ -47,5 +47,5 @@
     "model": "sonnet"
   },
   "run_id": "48799024977",
-  "posted": false
+  "posted": true
 }
