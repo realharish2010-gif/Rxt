@@ -228,7 +228,9 @@
     "reel_idea": 3,
     "reel_format": "Same salary, part 2 (the comeback) + two friends compared + guess the number (live age and twin counters, open loop paid off at 63%, loop ending)",
     "views_1d": 284,
-    "views_1d_age": 1.6
+    "views_1d_age": 1.6,
+    "views_7d": 285,
+    "views_7d_age": 7.6
   },
   "18120435718823044": {
     "media_id": "18120435718823044",
@@ -434,5 +436,19 @@
     "reel_format": "Red flag, green flag round on a 90s TV 'Flatmate Wanted' show: three money habits, three big verdicts, one arguable green",
     "views_1d": 133,
     "views_1d_age": 1.2
+  },
+  "18504580279110919": {
+    "media_id": "18504580279110919",
+    "posted_at": "2026-12-10T16:09:48+00:00",
+    "permalink": "https://www.instagram.com/reel/DgxjJmKBYAP/",
+    "caption": "How many days would YOU last on ₹9,000? 👇\n₹9,000 after rent = 30 coins of ₹300, one day of food and travel each. A cracked screen (₹1,500 repair) didn't break me: it still worked, so the repair waited for payday. A ₹1,500 sneaker sale did: 5 days gone (hypothetical example).\nBefore a sale, count it in days. Follow RXT for healthier money.\n#survivethemonth #budgeting #firstsalary #moneytips #rxt\n\nE",
+    "topic": "Survive the month: ₹9,000 for 30 days, where a ₹1,500 sale (not a ₹1,500 cracked screen) breaks the budget",
+    "hook": "₹9,000 for 30 days.",
+    "folder": "2026-12-10_140916",
+    "reel_genre": "survive-the-month",
+    "reel_visual_style": "cinematic-real",
+    "reel_format": "Survive the month: one character, a fixed ₹9,000 shown as 30 coins (one per day), two curveballs priced in days, one smart move, one mistake, a fair twist and a how-many-days question",
+    "views_1d": 354,
+    "views_1d_age": 1.6
   }
 }

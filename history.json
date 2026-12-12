@@ -974,5 +974,25 @@
     "reel_format": "Time traveller: a coin buddy from 2006 lands in today's India and meets today's chai price",
     "slot": "evening",
     "post_time": "21:00"
+  },
+  {
+    "day": "2026-12-12",
+    "topic": "A calm 'functions dabba': saving a small fixed amount every salary day for family weddings, so a big gift demand is not a panic",
+    "template": "reel",
+    "content_type": "worked example with numbers",
+    "hook_style": "bold clear statement",
+    "topic_area": "budgeting",
+    "angle": "educational",
+    "format": "reel",
+    "hook": "Bua ji wants a \u20b911,000 gift. Today.",
+    "local_day": "2026-12-12",
+    "reel_genre": "desi-family-drama",
+    "reel_visual_style": "cinematic-real",
+    "reel_style_by": "genre",
+    "reel_engine": "blender",
+    "reel_director": "claude",
+    "reel_format": "Desi family drama: a TV-serial scene where a loud Bua ji demands a wedding gift and the calm money move wins the room",
+    "slot": "midday",
+    "post_time": "12:30"
   }
 ]

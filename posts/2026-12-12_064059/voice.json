@@ -1,0 +1,48 @@
+{
+ "voice": "en-US-AndrewMultilingualNeural",
+ "duration": 23.8,
+ "lines": [
+  {
+   "t": 0.2,
+   "say": "Bua ji wants an eleven thousand rupee gift for Pinky's wedding.",
+   "seconds": 3.37,
+   "ends": 3.57
+  },
+  {
+   "t": 3.9,
+   "say": "Buddy freezes... then spots the steel dabba.",
+   "seconds": 2.81,
+   "ends": 6.71
+  },
+  {
+   "t": 7.0,
+   "say": "Every salary day: one thousand rupees, for family functions.",
+   "seconds": 4.05,
+   "ends": 11.05
+  },
+  {
+   "t": 11.4,
+   "say": "Twelve salary days... twelve thousand rupees!",
+   "seconds": 2.66,
+   "ends": 14.06
+  },
+  {
+   "t": 14.4,
+   "say": "Buddy pays the eleven thousand gift. One thousand left.",
+   "seconds": 3.48,
+   "ends": 17.88
+  },
+  {
+   "t": 18.0,
+   "say": "Which relative is in your family?",
+   "seconds": 1.57,
+   "ends": 19.57
+  },
+  {
+   "t": 20.6,
+   "say": "Follow RXT for better financial health.",
+   "seconds": 2.52,
+   "ends": 23.12
+  }
+ ]
+}

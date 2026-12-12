@@ -1,0 +1,274 @@
+{
+  "topic": "A calm 'functions dabba': saving a small fixed amount every salary day for family weddings, so a big gift demand is not a panic",
+  "scenes": [
+    {
+      "type": "hook",
+      "say": "Bua ji wants a ₹11,000 gift. Today.",
+      "text": "Bua ji wants a ₹11,000 gift. Today."
+    },
+    {
+      "type": "statement",
+      "say": "From Buddy. For cousin Pinky's wedding.",
+      "text": "From Buddy. For cousin Pinky's wedding."
+    },
+    {
+      "type": "statement",
+      "say": "The steel dabba.",
+      "text": "The steel dabba."
+    },
+    {
+      "type": "statement",
+      "say": "Every salary day:",
+      "text": "Every salary day:"
+    },
+    {
+      "type": "statement",
+      "say": "₹1,000 for family functions.",
+      "text": "₹1,000 for family functions."
+    },
+    {
+      "type": "statement",
+      "say": "₹1,000 × 12 salary days",
+      "text": "₹1,000 × 12 salary days"
+    },
+    {
+      "type": "statement",
+      "say": "= ₹12,000",
+      "text": "= ₹12,000"
+    },
+    {
+      "type": "statement",
+      "say": "₹11,000 gift: paid.",
+      "text": "₹11,000 gift: paid."
+    },
+    {
+      "type": "statement",
+      "say": "₹1,000 still left.",
+      "text": "₹1,000 still left."
+    },
+    {
+      "type": "statement",
+      "say": "Which relative is in your family?",
+      "text": "Which relative is in your family?"
+    },
+    {
+      "type": "cta",
+      "say": "Follow RXT for better financial health",
+      "text": "Follow RXT for better financial health"
+    },
+    {
+      "type": "voiceover",
+      "say": "Bua ji wants an eleven thousand rupee gift for Pinky's wedding.",
+      "text": ""
+    },
+    {
+      "type": "voiceover",
+      "say": "Buddy freezes... then spots the steel dabba.",
+      "text": ""
+    },
+    {
+      "type": "voiceover",
+      "say": "Every salary day: one thousand rupees, for family functions.",
+      "text": ""
+    },
+    {
+      "type": "voiceover",
+      "say": "Twelve salary days... twelve thousand rupees!",
+      "text": ""
+    },
+    {
+      "type": "voiceover",
+      "say": "Buddy pays the eleven thousand gift. One thousand left.",
+      "text": ""
+    },
+    {
+      "type": "voiceover",
+      "say": "Which relative is in your family?",
+      "text": ""
+    },
+    {
+      "type": "voiceover",
+      "say": "Follow RXT for better financial health.",
+      "text": ""
+    }
+  ],
+  "caption": "Which relative is in YOUR family: Bua ji, or Sharma ji's son? 😄\nBua ji wanted an ₹11,000 wedding gift for cousin Pinky, today. Buddy stayed calm: ₹1,000 into the steel dabba every salary day for family functions × 12 = ₹12,000. Gift paid, ₹1,000 left.\nWeddings are never a surprise. Plan for them monthly.\nFollow RXT for better financial health.\n#RXT #FinancialHealth #MoneyTips #DesiFamily #SalaryDay",
+  "format": "Desi family drama: a TV-serial scene where a loud Bua ji demands a wedding gift and the calm money move wins the room",
+  "meta": {
+    "topic": "A calm 'functions dabba': saving a small fixed amount every salary day for family weddings, so a big gift demand is not a panic",
+    "format": "Desi family drama: a TV-serial scene where a loud Bua ji demands a wedding gift and the calm money move wins the room",
+    "idea": "Bua ji storms in demanding a ₹11,000 wedding gift for cousin Pinky; Buddy freezes, then opens the steel dabba he has been filling with ₹1,000 every salary day for family functions, and pays calmly.",
+    "set": "A Sunday-morning joint-family drawing room in daylight: butter-yellow plaster with a green painted dado, a barred window with a hard sun shaft on glossy tiles, a printed diwan with bolsters, a low wooden centre table with a steel dabba, tumblers and a wedding card, a steel almirah in shadow, a turning ceiling fan",
+    "spine": "Buddy's cousin Pinky is getting married, SO loud Bua ji storms in and demands an ₹11,000 wedding gift from Buddy today, BUT that is a lot to find in one day, SO Buddy freezes, BUT then he spots the steel dabba on the table that he fills with ₹1,000 every salary day for family functions, SO twelve salary days made ₹12,000, SO he calmly hands over the ₹11,000 gift with ₹1,000 still left, SO Bua ji beams and we ask which relative is in your family.",
+    "hook": "Bua ji wants a ₹11,000 gift. Today.",
+    "on_screen": [
+      "From Buddy. For cousin Pinky's wedding.",
+      "The steel dabba.",
+      "Every salary day:",
+      "₹1,000 for family functions.",
+      "₹1,000 × 12 salary days",
+      "= ₹12,000",
+      "₹11,000 gift: paid.",
+      "₹1,000 still left.",
+      "Which relative is in your family?"
+    ],
+    "cta": "Follow RXT for better financial health",
+    "caption": "Which relative is in YOUR family: Bua ji, or Sharma ji's son? 😄\nBua ji wanted an ₹11,000 wedding gift for cousin Pinky, today. Buddy stayed calm: ₹1,000 into the steel dabba every salary day for family functions × 12 = ₹12,000. Gift paid, ₹1,000 left.\nWeddings are never a surprise. Plan for them monthly.\nFollow RXT for better financial health.\n#RXT #FinancialHealth #MoneyTips #DesiFamily #SalaryDay",
+    "timeline": {
+      "duration": 23.8,
+      "bpm": 80,
+      "music": {
+        "track": "blessed"
+      },
+      "cover": 1.0,
+      "events": [
+        {
+          "t": 0.0,
+          "kind": "impact"
+        },
+        {
+          "t": 0.43,
+          "kind": "thunk"
+        },
+        {
+          "t": 0.97,
+          "kind": "thunk"
+        },
+        {
+          "t": 2.7,
+          "kind": "whoosh"
+        },
+        {
+          "t": 2.8,
+          "kind": "pop"
+        },
+        {
+          "t": 3.75,
+          "kind": "whoosh"
+        },
+        {
+          "t": 3.9,
+          "kind": "scratch"
+        },
+        {
+          "t": 5.0,
+          "kind": "ding"
+        },
+        {
+          "t": 7.0,
+          "kind": "pop"
+        },
+        {
+          "t": 8.1,
+          "kind": "clink"
+        },
+        {
+          "t": 9.3,
+          "kind": "pop"
+        },
+        {
+          "t": 11.2,
+          "kind": "thunk"
+        },
+        {
+          "t": 11.4,
+          "kind": "pop"
+        },
+        {
+          "t": 11.5,
+          "kind": "riser",
+          "len": 1.1
+        },
+        {
+          "t": 11.8,
+          "kind": "tick",
+          "gain": 0.5
+        },
+        {
+          "t": 12.1,
+          "kind": "tick",
+          "gain": 0.5
+        },
+        {
+          "t": 12.6,
+          "kind": "reveal"
+        },
+        {
+          "t": 12.65,
+          "kind": "impact",
+          "gain": 0.7
+        },
+        {
+          "t": 14.3,
+          "kind": "whoosh"
+        },
+        {
+          "t": 14.4,
+          "kind": "cash"
+        },
+        {
+          "t": 14.45,
+          "kind": "impact",
+          "gain": 0.6
+        },
+        {
+          "t": 14.8,
+          "kind": "clink",
+          "gain": 0.7
+        },
+        {
+          "t": 15.3,
+          "kind": "clink",
+          "gain": 0.7
+        },
+        {
+          "t": 15.8,
+          "kind": "clink",
+          "gain": 0.7
+        },
+        {
+          "t": 16.3,
+          "kind": "pop"
+        },
+        {
+          "t": 18.0,
+          "kind": "ding"
+        },
+        {
+          "t": 20.6,
+          "kind": "pop"
+        }
+      ],
+      "voice": [
+        {
+          "t": 0.2,
+          "say": "Bua ji wants an eleven thousand rupee gift for Pinky's wedding."
+        },
+        {
+          "t": 3.9,
+          "say": "Buddy freezes... then spots the steel dabba."
+        },
+        {
+          "t": 7.0,
+          "say": "Every salary day: one thousand rupees, for family functions."
+        },
+        {
+          "t": 11.4,
+          "say": "Twelve salary days... twelve thousand rupees!"
+        },
+        {
+          "t": 14.4,
+          "say": "Buddy pays the eleven thousand gift. One thousand left."
+        },
+        {
+          "t": 18.0,
+          "say": "Which relative is in your family?"
+        },
+        {
+          "t": 20.6,
+          "say": "Follow RXT for better financial health."
+        }
+      ]
+    }
+  }
+}
