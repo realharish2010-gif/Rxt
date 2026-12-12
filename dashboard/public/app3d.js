@@ -1,4 +1,5 @@
-// 3D for the signed-in pages: a small emblem in every page's header, and coin-stack charts on Analytics.
+// 3D for the signed-in pages: a small emblem in every page's header, the RXT prescription bottle on the
+// Overview, and coin-stack charts on Analytics.
 // Each emblem or chart draws straight into its own WebGL canvas on the page. (It used to draw on one
 // hidden canvas and copy the picture into a 2D canvas per piece, but that copy made the browser wait
 // for the graphics card every frame, which was the main cause of lag on the signed-in pages.) Only one
@@ -494,6 +495,274 @@ function shieldEmblem(v) {
   };
 }
 
+// ================================================================== the signature piece: RXT's prescription bottle
+// On the Overview masthead (wide screens): a green glass pill bottle with a gold cap, an RXT label and a
+// pile of gold coins inside. It leans toward the mouse, spins when you drag it, and a click or tap gives
+// a "dose": the cap twists off, a few coins hop out and drop back in, and the cap goes back on.
+// Decoration only, like everything in this file. It is built only when the Overview is open on a screen
+// wide enough for it, after the page has settled; phones, data saver and very small computers keep the
+// small capsule emblem instead. People who ask for less motion get a still bottle they can still turn.
+
+const SIG_MIN_W = 760;
+function sigAllowed() {
+  if (innerWidth < SIG_MIN_W) return false;
+  if (navigator.connection && navigator.connection.saveData) return false;
+  if ((navigator.hardwareConcurrency || 8) <= 2) return false;
+  return true;
+}
+
+let sigPending = 0;
+function mountSignature(name) {
+  const head = document.querySelector("#page .page-head");
+  const want = name === "overview" && head && sigAllowed();
+  if (!want) {
+    if (views.has("signature")) { views.get("signature").dispose(); views.delete("signature"); }
+    document.querySelectorAll("#page .sig3d").forEach((b) => b.remove());
+    return false;
+  }
+  let box = head.querySelector(".sig3d");
+  if (!box) {
+    box = document.createElement("div");
+    box.className = "sig3d";
+    box.setAttribute("aria-hidden", "true");
+    head.appendChild(box);
+  }
+  const v = views.get("signature");
+  if (v) { v.attach(box); bindSigPointer(v); kick(); return true; }
+  // build it once the page has drawn, so it never slows the page itself down
+  if (!sigPending) {
+    const idle = window.requestIdleCallback || ((f) => setTimeout(f, 200));
+    sigPending = idle(() => {
+      sigPending = 0;
+      const b = document.querySelector("#page .page-head .sig3d");
+      if (!b || views.has("signature") || currentPage() !== "overview") return;
+      try {
+        const view = new View("signature", b, signatureBottle, { fov: 24, fit: 1.45 });
+        views.set("signature", view);
+        bindSigPointer(view);
+      } catch (e) { console.warn("3D off:", e); b.remove(); return; }
+      kick();
+    }, { timeout: 900 });
+  }
+  return true;
+}
+
+// drag to spin, click or tap for a dose (bound to whichever box the bottle lives in now)
+function bindSigPointer(v) {
+  const box = v.box;
+  if (box.dataset.bound) return;
+  box.dataset.bound = "1";
+  let down = null;
+  box.addEventListener("pointerdown", (e) => {
+    if (e.button !== 0) return;
+    down = { x: e.clientX, y: e.clientY, last: e.clientX, moved: 0, id: e.pointerId };
+    box.classList.add("grabbing");
+    v.dragging = true;
+  });
+  box.addEventListener("pointermove", (e) => {
+    if (!down || e.pointerId !== down.id) return;
+    const dx = e.clientX - down.last;
+    down.last = e.clientX;
+    down.moved = Math.max(down.moved, Math.hypot(e.clientX - down.x, e.clientY - down.y));
+    if (down.moved > 6 && !box.hasPointerCapture?.(e.pointerId)) { try { box.setPointerCapture(e.pointerId); } catch {} }
+    if (down.moved > 6) { v.spinBy?.(dx); if (still()) { v.dirty = true; kick(); } }
+  });
+  const up = (e) => {
+    if (!down || e.pointerId !== down.id) return;
+    const tap = down.moved <= 6 && e.type === "pointerup";
+    down = null;
+    v.dragging = false;
+    box.classList.remove("grabbing");
+    if (tap) { v.dose?.(); kick(); }
+  };
+  box.addEventListener("pointerup", up);
+  box.addEventListener("pointercancel", up);
+}
+
+function signatureBottle(v) {
+  const root = new THREE.Group(), turn = new THREE.Group(), body = new THREE.Group();
+  root.add(turn); turn.add(body);
+  const R = 0.62, NECK = 0.45, Y0 = -0.95, SHOULDER = 0.42, Y1 = 0.74;
+
+  // the glass: one lathe for the outside, a slightly smaller one seen from inside for thickness
+  const prof = [];
+  prof.push(new THREE.Vector2(0.0001, Y0));
+  for (let i = 0; i <= 8; i++) { const a = (i / 8) * (Math.PI / 2); prof.push(new THREE.Vector2(R - 0.1 + Math.sin(a) * 0.1, Y0 + 0.1 - Math.cos(a) * 0.1)); }
+  prof.push(new THREE.Vector2(R, SHOULDER - 0.02));
+  for (let i = 1; i <= 14; i++) { const a = (i / 14) * (Math.PI / 2); prof.push(new THREE.Vector2(NECK + (R - NECK) * Math.cos(a), SHOULDER + Math.sin(a) * 0.2)); }
+  prof.push(new THREE.Vector2(NECK, Y1));
+  const glassGeo = new THREE.LatheGeometry(prof, 96);
+  const innerGeo = new THREE.LatheGeometry(prof.map((p) => new THREE.Vector2(Math.max(0.0001, p.x * 0.93), p.y * 0.97 + 0.01)), 96);
+  const glass = new THREE.Mesh(glassGeo, new THREE.MeshPhysicalMaterial({
+    color: 0x48d79a, roughness: 0.05, metalness: 0, transparent: true, opacity: 0.26, depthWrite: false,
+    clearcoat: 1, clearcoatRoughness: 0.02, envMapIntensity: 2.4, specularIntensity: 1, ior: 1.5,
+  }));
+  const inner = new THREE.Mesh(innerGeo, new THREE.MeshPhysicalMaterial({
+    color: 0x0b6e45, roughness: 0.1, transparent: true, opacity: 0.22, depthWrite: false, side: THREE.BackSide, envMapIntensity: 1.2,
+  }));
+  inner.renderOrder = 1; glass.renderOrder = 2;
+  // a green glass base, thick like a real bottle's
+  const base = new THREE.Mesh(new THREE.CylinderGeometry(R * 0.9, R * 0.92, 0.09, 64), new THREE.MeshPhysicalMaterial({
+    color: 0x0f8a57, roughness: 0.12, transparent: true, opacity: 0.6, clearcoat: 1, envMapIntensity: 1.6,
+  }));
+  base.position.y = Y0 + 0.05;
+
+  // the label: a printed sheet wrapped round the front
+  const labelTex = labelTexture();
+  const label = new THREE.Mesh(new THREE.CylinderGeometry(R + 0.006, R + 0.006, 0.46, 96, 1, true, -1.1, 2.2),
+    new THREE.MeshPhysicalMaterial({ map: labelTex, roughness: 0.55, clearcoat: 0.3, clearcoatRoughness: 0.4, envMapIntensity: 0.5 }));
+  label.position.y = -0.5;
+  if (document.fonts?.ready) document.fonts.ready.then(() => { labelTexture(labelTex.image); labelTex.needsUpdate = true; v.dirty = true; kick(); });
+
+  // the cap: ridged gold, with a coin pressed into the top
+  const cap = new THREE.Group();
+  const capBody = new THREE.Mesh(new THREE.CylinderGeometry(0.505, 0.505, 0.34, 96, 1), [M.coinEdge, M.gold, M.gold]);
+  const capTop = coin(1.86); capTop.position.y = 0.175;
+  cap.add(capBody, capTop);
+  const CAP_Y = Y1 - 0.06;
+  cap.position.y = CAP_Y;
+
+  // the coins inside: a settled pile, drawn in one go
+  const pile = [];
+  let seed = 7;
+  const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+  const inR = R * 0.82;
+  for (let i = 0; i < 70; i++) {
+    const layer = Math.floor(i / 7), ang = rnd() * Math.PI * 2, dist = Math.sqrt(rnd()) * (inR - 0.2);
+    const y = Y0 + 0.16 + layer * 0.085 + rnd() * 0.05 - dist * 0.12;
+    pile.push({ x: Math.cos(ang) * dist, y, z: Math.sin(ang) * dist, rx: (rnd() - 0.5) * 1.3, ry: rnd() * 6, rz: (rnd() - 0.5) * 1.3, s: 0.82 + rnd() * 0.12, ph: rnd() * 6 });
+  }
+  const coins = new THREE.InstancedMesh(M.coinGeo, [M.coinEdge, M.coinFace, M.coinFace], pile.length);
+  coins.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+  // and two RXT capsules resting on top
+  const capsGeo = new THREE.CapsuleGeometry(0.075, 0.2, 8, 24);
+  const pills = [[M.emerald, 0.12, 0.16, 0.4, 0.3], [M.gold, -0.18, 0.2, -0.3, 1.9]].map(([mat, x, y, z, ry]) => {
+    const g = new THREE.Group();
+    const a = new THREE.Mesh(capsGeo, mat);
+    g.add(a); g.position.set(x, y, z * 0.5); g.rotation.set(Math.PI / 2 - 0.25, ry, 0.3);
+    return g;
+  });
+
+  // coins that hop out during a dose
+  const hop = [0, 1, 2, 3, 4].map((i) => { const c = coin(0.9); c.visible = false; root.add(c); return { c, dir: (i / 5) * Math.PI * 2 + 0.4, h: 0.3 + (i % 3) * 0.12, d: 0.5 + (i % 2) * 0.25 }; });
+
+  // a soft gold light behind the bottle and a faint ring on the "floor"
+  const glow = M.glowSprite(); glow.scale.setScalar(3.4); glow.material.opacity = 0.5; glow.position.set(0, 0.05, -1.1);
+  const ring = new THREE.Mesh(new THREE.RingGeometry(0.78, 0.8, 96), new THREE.MeshBasicMaterial({ color: GOLD, transparent: true, opacity: 0.35, depthWrite: false, side: THREE.DoubleSide }));
+  ring.rotation.x = -Math.PI / 2; ring.position.y = Y0 - 0.02;
+  const ring2 = ring.clone(); ring2.material = ring.material.clone(); ring2.material.opacity = 0.14; ring2.scale.setScalar(1.35);
+
+  body.add(base, coins, ...pills, label, inner, glass, cap);
+  root.add(glow, ring, ring2);
+  root.rotation.z = -0.08;
+
+  const dummy = new THREE.Object3D();
+  let rattle = 0;
+  function placePile(t, shake) {
+    pile.forEach((p, i) => {
+      const j = shake * Math.sin(t * 38 + p.ph) * 0.02;
+      dummy.position.set(p.x + j, p.y + Math.abs(j) * 0.6, p.z - j);
+      dummy.rotation.set(p.rx + j * 3, p.ry, p.rz - j * 2);
+      dummy.scale.setScalar(p.s);
+      dummy.updateMatrix();
+      coins.setMatrixAt(i, dummy.matrix);
+    });
+    coins.instanceMatrix.needsUpdate = true;
+  }
+  placePile(0, 0);
+
+  // spin from dragging keeps going for a moment, then the bottle eases back toward the front
+  let spin = 0, vel = 0, doseAt = -1, clock = 0;
+  v.spinBy = (dx) => { const d = dx * 0.012; spin += d; vel = d / (1 / 30); };
+  v.dose = () => { if (still()) { rattle = 0; return; } if (doseAt < 0 || clock - doseAt > 1.9) doseAt = clock; };
+
+  return {
+    root, update(t, dt, isStill) {
+      clock = t;
+      const k = intro(t);
+      root.scale.setScalar(0.7 + 0.3 * k);
+      if (isStill) {
+        turn.rotation.set(0.12, -0.35 + spin, 0);
+        root.position.y = 0;
+        cap.position.y = CAP_Y; cap.rotation.set(0, 0, 0);
+        hop.forEach((h) => { h.c.visible = false; });
+        placePile(0, 0);
+        return;
+      }
+      // spin: drag momentum, then a slow pull back toward a three-quarter view
+      if (v.dragging) { /* the hand turns it */ }
+      else if (Math.abs(vel) > 0.001) { spin += vel * dt; vel *= Math.pow(0.04, dt); }
+      else { vel = 0; const home = Math.round(spin / (Math.PI * 2)) * Math.PI * 2; spin += (home - spin) * Math.min(1, dt * 0.8); }
+      turn.rotation.y = -0.35 + Math.sin(t * 0.35) * 0.32 + spin + v.look.x * 0.5;
+      turn.rotation.x = 0.12 - v.look.y * 0.22 + Math.sin(t * 0.5) * 0.03;
+      root.position.y = Math.sin(t * 1.1) * 0.05;
+      // the dose
+      const dp = doseAt >= 0 ? (t - doseAt) / 1.8 : 2;
+      if (dp < 1) {
+        const open = easeIO(Math.min(1, dp / 0.22)) * (1 - easeIO((dp - 0.78) / 0.22));
+        cap.position.y = CAP_Y + open * 0.52;
+        cap.rotation.y = open * Math.PI * 1.5;
+        cap.rotation.z = open * 0.22;
+        hop.forEach((h, i) => {
+          const p = (dp - 0.18 - i * 0.05) / 0.62;
+          h.c.visible = p > 0 && p < 1;
+          if (!h.c.visible) return;
+          const up = 4 * p * (1 - p);                 // up and back down into the neck
+          const out = Math.sin(p * Math.PI) * h.d;
+          // the hop happens in the bottle's own frame, so the coins leave through the neck
+          const lp = new THREE.Vector3(Math.cos(h.dir) * out * 0.6, Y1 + up * h.h - (p > 0.85 ? (p - 0.85) * 2 : 0), Math.sin(h.dir) * out * 0.6);
+          body.localToWorld(lp); root.worldToLocal(lp);
+          h.c.position.copy(lp);
+          h.c.rotation.set(p * 9 + i, p * 4, p * 6);
+        });
+        rattle = Math.max(rattle, dp < 0.3 ? 1 : 0);
+      } else {
+        cap.position.y = CAP_Y; cap.rotation.set(0, 0, 0);
+        hop.forEach((h) => { h.c.visible = false; });
+        if (doseAt >= 0 && dp >= 1) doseAt = -1;
+      }
+      // every few seconds the coins settle with a small rattle, as if the bottle was set down
+      if ((t % 7) < dt * 1.5 && t > 2) rattle = 0.6;
+      rattle = Math.max(0, rattle - dt * 2.2);
+      placePile(t, rattle);
+    },
+  };
+}
+
+// the pharmacy label, in the site's own type: green on sage paper, a gold rule and a barcode
+function labelTexture(reuse) {
+  const w = 1024, h = 300;
+  const c = reuse || document.createElement("canvas");
+  c.width = w; c.height = h;
+  const g = c.getContext("2d");
+  g.fillStyle = "#dfe5da"; g.fillRect(0, 0, w, h);
+  g.fillStyle = "#c8d0c4"; g.fillRect(0, 0, w, 8); g.fillRect(0, h - 8, w, 8);
+  g.fillStyle = "#e2b93f"; g.fillRect(70, 52, 884, 5);
+  g.fillStyle = "#0c1410";
+  g.font = '600 26px "Inter", system-ui, sans-serif'; g.textBaseline = "alphabetic";
+  g.fillText("RXT  ·  FINANCIAL HEALTH CLINIC", 70, 40);
+  g.textAlign = "right"; g.fillText("No. 01", 954, 40); g.textAlign = "left";
+  g.fillStyle = "#066a45";
+  g.font = '850 132px "Archivo", "Inter", system-ui, sans-serif';
+  g.fillText("RXT", 66, 182);
+  g.fillStyle = "#0c1410";
+  g.font = 'italic 400 44px "Instrument Serif", Georgia, serif';
+  g.fillText("Take daily, as directed.", 70, 240);
+  g.font = '600 22px "Inter", system-ui, sans-serif';
+  g.fillStyle = "#3e4740";
+  g.fillText("QTY  70 COINS   ·   REFILLS  ∞", 70, 278);
+  // barcode
+  let x = 690; let s = 3;
+  for (let i = 0; i < 58; i++) { s = (s * 7 + 3) % 11; const bw = 2 + (s % 4); g.fillStyle = "#0c1410"; g.fillRect(x, 94, bw, 120); x += bw + 2 + (s % 3); if (x > 950) break; }
+  g.font = '500 18px "Inter", system-ui, sans-serif'; g.fillText("0 70 RXT 2026 1", 690, 240);
+  // the gold seal
+  g.fillStyle = "#e2b93f"; g.beginPath(); g.arc(600, 150, 50, 0, 7); g.fill();
+  g.fillStyle = "#0c1410"; g.font = '400 56px "Mrs Saint Delafield", "Saint Delafield", cursive'; g.textAlign = "center"; g.fillText("Rx", 600, 172); g.textAlign = "left";
+  if (reuse) return reuse;
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+  return t;
+}
+
 // ================================================================== Analytics: one stack of gold coins per post
 
 let chartReq = null;
@@ -696,7 +965,9 @@ function currentPage() { return (location.hash.replace(/^#\/?/, "").split(/[/?]/
 function onPage() {
   if (!document.body.classList.contains("app")) return;
   if (!init()) return;
-  mountEmblem(currentPage());
+  const name = currentPage();
+  // on the Overview, the bottle takes the place of the small emblem where there is room for it
+  mountEmblem(mountSignature(name) ? "" : name);
   if (views.has("chart") && !views.get("chart").box.isConnected) { views.get("chart").dispose(); views.delete("chart"); }
 }
 document.addEventListener("rxt:page", onPage);
@@ -704,9 +975,14 @@ let pend = 0;
 const pageEl = document.getElementById("page");
 if (pageEl) new MutationObserver(() => {
   if (pend) return;
-  pend = requestAnimationFrame(() => { pend = 0; const h = document.querySelector("#page .page-head"); if (h && !h.querySelector(".ph3d")) onPage(); });
+  pend = requestAnimationFrame(() => { pend = 0; const h = document.querySelector("#page .page-head"); if (h && !h.querySelector(".ph3d, .sig3d")) onPage(); });
 }).observe(pageEl, { childList: true });
 document.addEventListener("rxt:chart", mountChart);
+let resizeT = 0;
+window.addEventListener("resize", () => {
+  clearTimeout(resizeT);
+  resizeT = setTimeout(() => { if (currentPage() === "overview" && (views.has("signature") !== sigAllowed())) onPage(); }, 250);
+});
 new MutationObserver(() => {
   if (!document.body.classList.contains("app")) {        // signed out: drop everything
     for (const v of views.values()) v.dispose();
