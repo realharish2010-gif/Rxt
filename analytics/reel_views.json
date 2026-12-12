@@ -243,7 +243,9 @@
     "reel_idea": 53,
     "reel_format": "Guess the number + 52-week challenge (live ₹ counter on a growing coin tower, open loop paid off at 63%, a napping 'next week' friend, loop ending)",
     "views_1d": 162,
-    "views_1d_age": 1.2
+    "views_1d_age": 1.2,
+    "views_7d": 165,
+    "views_7d_age": 7.0
   },
   "18119915555101374": {
     "media_id": "18119915555101374",
@@ -450,5 +452,19 @@
     "reel_format": "Survive the month: one character, a fixed ₹9,000 shown as 30 coins (one per day), two curveballs priced in days, one smart move, one mistake, a fair twist and a how-many-days question",
     "views_1d": 354,
     "views_1d_age": 1.6
+  },
+  "18118636574276188": {
+    "media_id": "18118636574276188",
+    "posted_at": "2026-12-11T07:56:42+00:00",
+    "permalink": "https://www.instagram.com/reel/DgzPhddK13z/",
+    "caption": "Guess: what does ₹10,000 a month of food-app dinners become if it goes into a coin stack for 25 years? 🪙\nThat's ₹1,20,000 saved a year × 25 years = ₹30,00,000 put in. Then watch what an assumed 12% a year does to the stack. Comment your guess below: low or high?\nIllustration at an assumed 12% yearly return, saved once a year and compounded yearly. Real returns vary and aren't guaranteed.\n#RXT #Mon",
+    "topic": "What ₹10,000 a month of food-app dinners becomes as a coin stack over 25 years",
+    "hook": "Guess the number before it shows",
+    "folder": "2026-12-11_063418",
+    "reel_genre": "big-number",
+    "reel_visual_style": "coin-city",
+    "reel_format": "The big number: one saving idea, one honest giant ₹ reveal, frozen on 'comment your guess' before it shows",
+    "views_1d": 131,
+    "views_1d_age": 1.0
   }
 }
