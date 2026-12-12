@@ -1507,5 +1507,40 @@
     },
     "measured_at": "2026-12-11T14:09:31+00:00",
     "age_days": 3.3
+  },
+  "18159442831535249": {
+    "media_id": "18159442831535249",
+    "posted_at": "2026-12-09T08:44:20+00:00",
+    "permalink": "https://www.instagram.com/reel/DguLWWsBReB/",
+    "caption": "Hot take: only lend a friend what you'd happily gift. Agree or disagree? 👇\nSay you save ₹500 a month in a jar. A friend asks for ₹5,000 for a phone repair. If it never comes back, that's ₹5,000 ÷ ₹500 = 10 months of saving gone. Lend ₹500 and the worst case is 1 month, and your friend is still helped.\nFollow RXT for better financial health.\n#hottake #moneytalk #personalfinance #lendingmoney #rxt\n\nEducational content only. This is not personalised financial advice.",
+    "topic": "Hot take: only lend a friend what you'd be happy to gift",
+    "template": "reel",
+    "hook": "Only lend what you'd gift.",
+    "folder": "2026-12-09_064133",
+    "content_type": "worked example with numbers",
+    "hook_style": "direct question",
+    "topic_area": "financial goals and planning",
+    "angle": "educational",
+    "slot": "midday",
+    "post_time": "12:30",
+    "local_day": "2026-12-09",
+    "format": "reel",
+    "reel_genre": "hot-take",
+    "reel_visual_style": "retro-tv",
+    "reel_style_by": "genre",
+    "reel_engine": "blender",
+    "reel_director": "claude",
+    "reel_format": "Hot take on a 90s TV debate show: bold opinion, the obvious objection, one worked-out number (a jar of coins), then agree or disagree?",
+    "metrics": {
+      "reach": 118,
+      "saved": 0,
+      "shares": 0,
+      "likes": 3,
+      "comments": 0,
+      "views": 145,
+      "ig_reels_avg_watch_time": 7337
+    },
+    "measured_at": "2026-12-12T14:09:08+00:00",
+    "age_days": 3.2
   }
 }

@@ -994,5 +994,27 @@
     "reel_format": "Desi family drama: a TV-serial scene where a loud Bua ji demands a wedding gift and the calm money move wins the room",
     "slot": "midday",
     "post_time": "12:30"
+  },
+  {
+    "day": "2026-12-12",
+    "topic": "Budgeting for Blockbuster Entertainment",
+    "template": "collage",
+    "content_type": "general trends",
+    "hook_style": "direct question",
+    "topic_area": "budgeting",
+    "angle": "general trends",
+    "trend": {
+      "id": "gt-avengers-doomsday-advance-booking-robert-downey-jr-starr",
+      "headline": "Blockbuster Movie Advance Booking Craze",
+      "source": "The Times of India",
+      "link": "https://news.google.com/rss/articles/CBMixwJBVV95cUxQSGVWY3ZXZFg4aURCaEFCZU5FNXU5eFdBd3BadnVFUXlLX19BUVpiVHBSV0dhclVxRzhzZVNkSFBQa3NSZ1J6dkRCRE9kZlhncVU0aEJVRThtVFNzTWlaSFoyY240TFpncTNhRVB6SnBXbHY1NzhGOUt2ZzRGdmVnQ090Y0NHS2E5dVdWdUN2VnkyU2dmVzNTX2JJMjlQRm5lYkhGTGJyNmJpdXVOU2ZhSjFNbTczMUY1X0dmaVNpMTEyNC0tcDBhVFhxcXRmaUFxRlRKa05QeUdoTDQzR1hwcGEybG5MYnM0Z3lzUEVYNm42LXlTMklkaDRlcEIxMm11Q3IzOXdYX0tsNWZnRGpyaEhhcmo3MkhEMTZKaURHYWNyWXJZaTVva1gzMy1KdDJWeWJrUWktU0hXZkRKMVlYYXdGY2J0bkk?oc=5",
+      "published": "2026-12-12T05:52:00+00:00",
+      "format": "general trends"
+    },
+    "hook": "Day-one movie tickets without the guilt?",
+    "format": "carousel",
+    "local_day": "2026-12-12",
+    "slot": "evening",
+    "post_time": "21:00"
   }
 ]

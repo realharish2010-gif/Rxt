@@ -246,5 +246,21 @@
   "turns": 97,
   "seconds": 2595,
   "error": null
+ },
+ {
+  "at": "2026-12-12T14:12:45+00:00",
+  "model": "sonnet",
+  "cost_usd": 0.0,
+  "turns": 1,
+  "seconds": 1,
+  "error": "success"
+ },
+ {
+  "at": "2026-12-12T14:12:47+00:00",
+  "model": "sonnet",
+  "cost_usd": 0.0,
+  "turns": 1,
+  "seconds": 1,
+  "error": "success"
  }
 ]
