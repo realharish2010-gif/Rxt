@@ -125,7 +125,7 @@ function start() {
     { x: 0.5, y: 0.02, size: 0.66, tilt: -24, turn: 0.4, open: 1.0, coins: 1.0, glow: 1.0, fade: 1 },       // formula: opens, coins out
     { x: -0.56, y: -0.12, size: 0.6, tilt: 32, turn: 1.6, open: 0.62, coins: 0.75, glow: 0.5, fade: 1 },    // routine: steps aside
     { x: -0.18, y: -0.5, size: 0.42, tilt: -90, turn: 0.0, open: 0.0, coins: 0.0, glow: 0.0, fade: 1 },     // label: closed, imprint up
-    { x: 0.0, y: -0.2, size: 0.3, tilt: -90, turn: 0.0, open: 0.0, coins: 0.0, glow: 0.0, fade: 0, hold: 0.9 }, // handover: out of sight while the hands meet
+    { x: 0.0, y: -0.36, size: 0.56, tilt: -90, turn: 0.15, open: 0.12, coins: 0.2, glow: 0.2, fade: 0, hold: 0.8 }, // handover: out of sight while the hands meet, then rises into the last call
     { x: 0.0, y: 0.04, size: 0.9, tilt: -90, turn: 0.15, open: 0.42, coins: 0.9, glow: 0.85, fade: 0.9 },   // last call: centred, open
   ];
   const PHONE = [
@@ -133,7 +133,7 @@ function start() {
     { x: 0.55, y: 0.62, size: 0.44, tilt: -30, turn: 0.4, open: 1.0, coins: 0.7, glow: 0.9, fade: 0.55 },
     { x: 0.62, y: 0.66, size: 0.34, tilt: 30, turn: 1.6, open: 0.5, coins: 0.4, glow: 0.4, fade: 0.4 },
     { x: 0.6, y: 0.68, size: 0.3, tilt: -90, turn: 0.0, open: 0.0, coins: 0.0, glow: 0.0, fade: 0.4 },
-    { x: 0.0, y: 0.3, size: 0.3, tilt: -90, turn: 0.0, open: 0.0, coins: 0.0, glow: 0.0, fade: 0, hold: 0.9 },
+    { x: 0.0, y: 0.24, size: 0.36, tilt: -90, turn: 0.15, open: 0.12, coins: 0.2, glow: 0.2, fade: 0, hold: 0.8 },
     { x: 0.0, y: 0.5, size: 0.56, tilt: -90, turn: 0.15, open: 0.42, coins: 0.8, glow: 0.8, fade: 0.8 },
   ];
   const KEYS = Object.keys(DESK[0]);

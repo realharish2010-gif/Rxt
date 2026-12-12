@@ -504,8 +504,8 @@ main.hero { display: block; position: relative; }
 .handover-spark i { left: -40px; top: -40px; width: 80px; height: 80px; border-radius: 50%; border: 1px solid var(--gold); opacity: 0; }
 .chapter--handover.is-met .handover-spark i { animation: handover-ring 1.8s var(--ease) both; }
 @keyframes handover-ring { from { opacity: 0.9; transform: scale(0.3); } to { opacity: 0; transform: scale(5); } }
-/* the 3D capsule steps out while the hands have the stage */
-body.landing[data-chapter="4"] .hero-3d { opacity: 0; }
+/* the 3D capsule fades out with the scroll while the hands have the stage (hero3d.js); its still picture does too */
+body:not([data-chapter="0"])[data-chapter="4"] .hero-3d:not(.is-live) .hero-3d-poster { opacity: 0; }
 
 /* --- 05 take it from here (ink) */
 .chapter--cta { text-align: center; padding-top: clamp(160px, 30vh, 320px); padding-bottom: clamp(80px, 14vh, 160px); }
