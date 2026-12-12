@@ -11,7 +11,9 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="preload" href="/inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="/theme.js"></script>
   <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/app-theme.css">
   <link rel="modulepreload" href="/vendor/three.module.min.js">
 </head>
 <body class="landing" style="background:#000;color:#fff">
@@ -37,23 +39,24 @@
       </a>
 
       <nav id="site-nav" class="sidebar" aria-label="Primary">
-        <a href="#/" data-page="overview" class="appear appear--scale" style="--d:0.16s">Overview</a>
-        <a href="#/new" data-page="new" class="appear appear--soft" style="--d:0.28s">New post</a>
-        <a href="#/queue" data-page="queue" class="app-only">Queue</a>
-        <a href="#/slots" data-page="slots" class="app-only">Slots</a>
-        <a href="#/genres" data-page="genres" class="app-only">Genres</a>
-        <a href="#/music" data-page="music" class="app-only">Music</a>
-        <a href="#/styles" data-page="styles" class="app-only">Styles</a>
-        <a href="#/posts" data-page="posts" class="app-only">Posts</a>
-        <a href="#/analytics" data-page="analytics" class="appear appear--scale" style="--d:0.40s">Analytics</a>
-        <a href="#/runs" data-page="runs" class="app-only">Runs</a>
-        <a href="#/alerts" data-page="alerts" class="app-only">Alerts<span class="nav-count" id="alert-count" hidden></span></a>
-        <a href="#/reports" data-page="reports" class="appear appear--soft" style="--d:0.52s">Reports</a>
-        <a href="#/audit" data-page="audit" class="app-only">Activity</a>
+        <a href="#/" data-page="overview" class="appear appear--scale" style="--d:0.16s"><svg class="nav-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10.5 12 3.8l8.5 6.7"/><path d="M5.5 9v10.2c0 .7.5 1.2 1.2 1.2h3.6v-6h3.4v6h3.6c.7 0 1.2-.5 1.2-1.2V9"/></svg><span class="nav-txt">Overview</span></a>
+        <a href="#/new" data-page="new" class="appear appear--soft" style="--d:0.28s"><svg class="nav-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 8v8M8 12h8"/></svg><span class="nav-txt">New post</span></a>
+        <a href="#/queue" data-page="queue" class="app-only"><svg class="nav-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 9.8h17M8 3.2v3.4M16 3.2v3.4"/><path d="M8 14h3.5M8 17h6"/></svg><span class="nav-txt">Queue</span></a>
+        <a href="#/slots" data-page="slots" class="app-only"><svg class="nav-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.2 1.9"/></svg><span class="nav-txt">Slots</span></a>
+        <a href="#/genres" data-page="genres" class="app-only"><svg class="nav-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="3.5" width="15" height="17" rx="2.2"/><path d="m10 9 5 3-5 3z"/></svg><span class="nav-txt">Genres</span></a>
+        <a href="#/music" data-page="music" class="app-only"><svg class="nav-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5.5l10.5-2v12.5"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17" cy="16" r="2.5"/></svg><span class="nav-txt">Music</span></a>
+        <a href="#/styles" data-page="styles" class="app-only"><svg class="nav-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="9" cy="10" r="1.3"/><circle cx="14.5" cy="8.8" r="1.3"/><circle cx="15.8" cy="13.8" r="1.3"/><path d="M12 20.5a2 2 0 0 1 0-4h1.5"/></svg><span class="nav-txt">Styles</span></a>
+        <a href="#/posts" data-page="posts" class="app-only"><svg class="nav-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7.2" height="7.2" rx="1.6"/><rect x="13.3" y="3.5" width="7.2" height="7.2" rx="1.6"/><rect x="3.5" y="13.3" width="7.2" height="7.2" rx="1.6"/><rect x="13.3" y="13.3" width="7.2" height="7.2" rx="1.6"/></svg><span class="nav-txt">Posts</span></a>
+        <a href="#/analytics" data-page="analytics" class="appear appear--scale" style="--d:0.40s"><svg class="nav-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20.5h16"/><path d="M6.5 16.5v-5M11 16.5V7M15.5 16.5v-7M20 16.5V4.5"/></svg><span class="nav-txt">Analytics</span></a>
+        <a href="#/runs" data-page="runs" class="app-only"><svg class="nav-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h3l2-5 4 10 2-5h3"/></svg><span class="nav-txt">Runs</span></a>
+        <a href="#/alerts" data-page="alerts" class="app-only"><svg class="nav-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.2 16.5V11a5.8 5.8 0 0 1 11.6 0v5.5l1.7 2H4.5z"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/></svg><span class="nav-txt">Alerts</span><span class="nav-count" id="alert-count" hidden></span></a>
+        <a href="#/reports" data-page="reports" class="appear appear--soft" style="--d:0.52s"><svg class="nav-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5h7.5l4.5 4.5v12.5H6.5z"/><path d="M13.5 3.5V8.5h5M9.5 13h6M9.5 16.5h6"/></svg><span class="nav-txt">Reports</span></a>
+        <a href="#/audit" data-page="audit" class="app-only"><svg class="nav-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h2M4 12h2M4 18h2M9.5 6H20M9.5 12H20M9.5 18H20"/></svg><span class="nav-txt">Activity</span></a>
       </nav>
 
       <div class="header-end">
         <a class="btn btn-solid header-cta appear appear--scale landing-only" href="#signin" data-signin style="--d:0.34s">Sign in</a>
+        <button class="theme-toggle app-only" type="button" data-theme-toggle><svg class="theme-ic theme-ic-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.8v2M12 19.2v2M2.8 12h2M19.2 12h2M5.5 5.5l1.4 1.4M17.1 17.1l1.4 1.4M5.5 18.5l1.4-1.4M17.1 6.9l1.4-1.4"/></svg><svg class="theme-ic theme-ic-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.5 14.6A8 8 0 0 1 9.4 4.5a8 8 0 1 0 10.1 10.1z"/></svg><span class="theme-text">Light theme</span></button>
         <div class="me app-only" id="me"></div>
         <button class="burger appear appear--scale" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Open menu" style="--d:0.34s">
           <span></span><span></span><span></span>
@@ -104,6 +107,7 @@
         <a href="#/reports" data-page="reports"><span class="more-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5h7.5l4.5 4.5v12.5H6.5z"/><path d="M13.5 3.5V8.5h5M9.5 13h6M9.5 16.5h6"/></svg></span><span class="more-txt"><b>Reports</b><small>Weekly recaps and reviews</small></span><span class="more-chev"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></span></a>
         <a href="#/audit" data-page="audit"><span class="more-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h2M4 12h2M4 18h2M9.5 6H20M9.5 12H20M9.5 18H20"/></svg></span><span class="more-txt"><b>Activity</b><small>Who did what, and when</small></span><span class="more-chev"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></span></a>
         </nav>
+        <button class="more-theme" type="button" data-theme-toggle><span class="more-ic"><svg class="theme-ic theme-ic-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.8v2M12 19.2v2M2.8 12h2M19.2 12h2M5.5 5.5l1.4 1.4M17.1 17.1l1.4 1.4M5.5 18.5l1.4-1.4M17.1 6.9l1.4-1.4"/></svg><svg class="theme-ic theme-ic-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.5 14.6A8 8 0 0 1 9.4 4.5a8 8 0 1 0 10.1 10.1z"/></svg></span><span class="theme-text">Light theme</span></button>
         <div class="more-me" id="more-me"></div>
       </div>
     </div>

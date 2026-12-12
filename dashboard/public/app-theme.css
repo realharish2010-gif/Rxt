@@ -1,0 +1,415 @@
+/* Signed-in pages: the light and dark themes (theme.js picks one; the landing page is not affected).
+   Each grey in style.css is written as var(--nV, original); the maps below give those greys their
+   value in each theme, and the rules after them are the new look: a left sidebar on desktop, calm
+   solid cards, RXT green for the main button and gold for the page you are on. */
+
+/* Generated from style.css's neutral greys (each written there as var(--nV, original)). */
+html[data-theme="dark"] body.app {
+  --n0: #08110e; --n0-rgb: 8, 17, 14;
+  --n5: #0b1712; --n5-rgb: 11, 23, 18;
+  --n6: #0c1813; --n6-rgb: 12, 24, 19;
+  --n7: #0d1a14; --n7-rgb: 13, 26, 20;
+  --n8: #0d1b15; --n8-rgb: 13, 27, 21;
+  --n10: #0f1d17; --n10-rgb: 15, 29, 23;
+  --n11: #0f1e18; --n11-rgb: 15, 30, 24;
+  --n12: #101f19; --n12-rgb: 16, 31, 25;
+  --n17: #14251e; --n17-rgb: 20, 37, 30;
+  --n21: #162a22; --n21-rgb: 22, 42, 34;
+  --n28: #1c3128; --n28-rgb: 28, 49, 40;
+  --n38: #233c32; --n38-rgb: 35, 60, 50;
+  --n40: #253e34; --n40-rgb: 37, 62, 52;
+  --n42: #274036; --n42-rgb: 39, 64, 54;
+  --n58: #345044; --n58-rgb: 52, 80, 68;
+  --n60: #365246; --n60-rgb: 54, 82, 70;
+  --n74: #426053; --n74-rgb: 66, 96, 83;
+  --n92: #527064; --n92-rgb: 82, 112, 100;
+  --n106: #607d71; --n106-rgb: 96, 125, 113;
+  --n125: #728d82; --n125-rgb: 114, 141, 130;
+  --n138: #81968d; --n138-rgb: 129, 150, 141;
+  --n140: #83988f; --n140-rgb: 131, 152, 143;
+  --n154: #93a29c; --n154-rgb: 147, 162, 156;
+  --n155: #94a39d; --n155-rgb: 148, 163, 157;
+  --n168: #a2ada8; --n168-rgb: 162, 173, 168;
+  --n170: #a4afaa; --n170-rgb: 164, 175, 170;
+  --n187: #b5bcb9; --n187-rgb: 181, 188, 185;
+  --n198: #c0c6c3; --n198-rgb: 192, 198, 195;
+  --n207: #c9cdcc; --n207-rgb: 201, 205, 204;
+  --n216: #d2d5d4; --n216-rgb: 210, 213, 212;
+  --n220: #d6d9d7; --n220-rgb: 214, 217, 215;
+  --n226: #dbdedd; --n226-rgb: 219, 222, 221;
+  --n230: #dfe1e1; --n230-rgb: 223, 225, 225;
+  --n231: #e0e2e1; --n231-rgb: 224, 226, 225;
+  --n232: #e1e3e2; --n232-rgb: 225, 227, 226;
+  --n235: #e4e6e5; --n235-rgb: 228, 230, 229;
+  --n238: #e7e9e8; --n238-rgb: 231, 233, 232;
+  --n242: #ebecec; --n242-rgb: 235, 236, 236;
+  --n243: #ecedec; --n243-rgb: 236, 237, 236;
+  --n255: #f7f8f7; --n255-rgb: 247, 248, 247;
+}
+html[data-theme="light"] body.app {
+  --n0: #faf9f5; --n0-rgb: 250, 249, 245;
+  --n5: #f7f5ef; --n5-rgb: 247, 245, 239;
+  --n6: #f7f5ee; --n6-rgb: 247, 245, 238;
+  --n7: #f6f4ed; --n7-rgb: 246, 244, 237;
+  --n8: #f5f3ec; --n8-rgb: 245, 243, 236;
+  --n10: #f4f2ea; --n10-rgb: 244, 242, 234;
+  --n11: #f4f1e9; --n11-rgb: 244, 241, 233;
+  --n12: #f3f0e7; --n12-rgb: 243, 240, 231;
+  --n17: #f0ece2; --n17-rgb: 240, 236, 226;
+  --n21: #ede9dd; --n21-rgb: 237, 233, 221;
+  --n28: #e8e4d6; --n28-rgb: 232, 228, 214;
+  --n38: #e1dccb; --n38-rgb: 225, 220, 203;
+  --n40: #e0dac9; --n40-rgb: 224, 218, 201;
+  --n42: #ded8c7; --n42-rgb: 222, 216, 199;
+  --n58: #d2cbb7; --n58-rgb: 210, 203, 183;
+  --n60: #d0c9b5; --n60-rgb: 208, 201, 181;
+  --n74: #c5bda7; --n74-rgb: 197, 189, 167;
+  --n92: #b5ae97; --n92-rgb: 181, 174, 151;
+  --n106: #a9a18a; --n106-rgb: 169, 161, 138;
+  --n125: #79988e; --n125-rgb: 121, 152, 142;
+  --n138: #6f8b82; --n138-rgb: 111, 139, 130;
+  --n140: #6e8980; --n140-rgb: 110, 137, 128;
+  --n154: #647a72; --n154-rgb: 100, 122, 114;
+  --n155: #637871; --n155-rgb: 99, 120, 113;
+  --n168: #5a6b65; --n168-rgb: 90, 107, 101;
+  --n170: #596963; --n170-rgb: 89, 105, 99;
+  --n187: #4c5753; --n187-rgb: 76, 87, 83;
+  --n198: #434c49; --n198-rgb: 67, 76, 73;
+  --n207: #3c4341; --n207-rgb: 60, 67, 65;
+  --n216: #343b39; --n216-rgb: 52, 59, 57;
+  --n220: #313735; --n220-rgb: 49, 55, 53;
+  --n226: #2c3130; --n226-rgb: 44, 49, 48;
+  --n230: #292d2c; --n230-rgb: 41, 45, 44;
+  --n231: #282c2b; --n231-rgb: 40, 44, 43;
+  --n232: #272c2a; --n232-rgb: 39, 44, 42;
+  --n235: #252927; --n235-rgb: 37, 41, 39;
+  --n238: #222625; --n238-rgb: 34, 38, 37;
+  --n242: #1f2221; --n242-rgb: 31, 34, 33;
+  --n243: #1e2120; --n243-rgb: 30, 33, 32;
+  --n255: #141615; --n255-rgb: 20, 22, 21;
+  --c6ee7ac: #168850;
+  --c8fdcae: #247b47;
+  --c8fe3b4: #207e49;
+  --c99ffbb: #108e3a;
+  --cb4c8ff: #10328e;
+  --cbfe9d4: #247b4f;
+  --cbff0d3: #1e8046;
+  --ccdf3dd: #1f7f47;
+  --cd5def2: #243f7b;
+  --cf2715f: #8e1f10;
+  --cf2f6ff: #10378e;
+  --cf3f6ff: #102f8e;
+  --cf5806f: #8e2010;
+  --cff8f80: #8e1f10;
+  --cffb0a5: #8e1f10;
+  --cffc2b9: #8e2010;
+  --cffc6be: #8e1f10;
+  --cffd5cf: #8e2010;
+}
+
+/* ---------------------------------------------------------------- design tokens per theme */
+html[data-theme] body.app {
+  --side-w: 232px;
+  --radius: 14px;
+  --radius-sm: 10px;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --gold: #f2c94c;
+  --brand: #087a50;
+}
+html[data-theme="dark"] body.app {
+  color-scheme: dark;
+  --bg: #08110e;
+  --bg-glow: rgba(31, 178, 115, 0.10);
+  --bg-glow-2: rgba(242, 201, 76, 0.05);
+  --side-bg: #0b1511;
+  --side-line: rgba(255, 255, 255, 0.06);
+  --text: #f2f5f3;
+  --muted: #93a29c;
+  --stat: #cfd8d3;
+  --border: rgba(255, 255, 255, 0.11);
+  --border-soft: rgba(255, 255, 255, 0.075);
+  --surface: rgba(255, 255, 255, 0.03);
+  --surface-2: rgba(255, 255, 255, 0.06);
+  --card-top: #101b16;
+  --card-bottom: #0e1813;
+  --card-line: rgba(255, 255, 255, 0.07);
+  --card-line-hover: rgba(242, 201, 76, 0.35);
+  --card-shadow: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 12px 28px -18px rgba(0, 0, 0, 0.9);
+  --accent: #f2c94c;            /* gold: the page you are on, highlights */
+  --accent-soft: rgba(242, 201, 76, 0.12);
+  --accent-ink: #1b1503;
+  --primary: #1fb273;           /* RXT green: the main button */
+  --primary-hover: #27c482;
+  --primary-ink: #04140c;
+  --green-text: #5fdca4;
+  --green-soft: rgba(31, 178, 115, 0.14);
+  --green-line: rgba(31, 178, 115, 0.4);
+  --good: #6fdfa8; --good-bg: rgba(31, 178, 115, 0.12);
+  --warn: #f2c94c; --warn-bg: rgba(242, 201, 76, 0.1);
+  --bad: #ff8f80;  --bad-bg: rgba(255, 143, 128, 0.1);
+  --info: #a9c1ff; --info-bg: rgba(169, 193, 255, 0.1);
+  --bar: #cfd8d3;
+  --shade: 0, 0, 0; --shade-k: 1;
+  --focus: #f2c94c;
+}
+html[data-theme="light"] body.app {
+  color-scheme: light;
+  --bg: #f6f4ef;
+  --bg-glow: rgba(31, 178, 115, 0.07);
+  --bg-glow-2: rgba(242, 201, 76, 0.10);
+  --side-bg: #fbfaf7;
+  --side-line: rgba(20, 30, 25, 0.08);
+  --text: #141a17;
+  --muted: #5d6a64;
+  --stat: #2c3531;
+  --border: rgba(20, 30, 25, 0.14);
+  --border-soft: rgba(20, 30, 25, 0.09);
+  --surface: rgba(20, 30, 25, 0.025);
+  --surface-2: rgba(20, 30, 25, 0.05);
+  --card-top: #ffffff;
+  --card-bottom: #ffffff;
+  --card-line: rgba(20, 30, 25, 0.09);
+  --card-line-hover: rgba(8, 122, 80, 0.35);
+  --card-shadow: 0 1px 2px rgba(20, 30, 25, 0.04), 0 8px 24px -14px rgba(20, 30, 25, 0.18);
+  --accent: #b8860b;
+  --accent-soft: #fbf0cc;
+  --accent-ink: #4a3500;
+  --primary: #087a50;
+  --primary-hover: #0a8c5c;
+  --primary-ink: #ffffff;
+  --green-text: #08724b;
+  --green-soft: rgba(8, 122, 80, 0.09);
+  --green-line: rgba(8, 122, 80, 0.35);
+  --good: #08724b; --good-bg: rgba(8, 122, 80, 0.09);
+  --warn: #8a5a00; --warn-bg: rgba(242, 201, 76, 0.2);
+  --bad: #b3261e;  --bad-bg: rgba(179, 38, 30, 0.07);
+  --info: #2f4fa8; --info-bg: rgba(47, 79, 168, 0.07);
+  --bar: #2c3531;
+  --shade: 30, 40, 35; --shade-k: 0.3;
+  --focus: #087a50;
+}
+
+/* the landing page keeps its pills plain: the icons are for the signed-in menu */
+body:not(.app) #site-nav .nav-ic { display: none; }
+.theme-toggle, .more-theme { display: none; }
+
+html[data-theme] body.app,
+html[data-theme]:has(body.app) { background: var(--bg) !important; color: var(--text) !important; }
+html.theme-switching body.app * { transition: background-color 0.3s var(--ease), border-color 0.3s var(--ease), color 0.3s var(--ease) !important; }
+
+/* ---------------------------------------------------------------- background: calm, no beam */
+html[data-theme] body.app .rxt-beam,
+html[data-theme] body.app .grain { display: none !important; }
+html[data-theme] body.app .money-bg {
+  background:
+    radial-gradient(900px 520px at 78% -8%, var(--bg-glow-2), transparent 70%),
+    radial-gradient(1100px 620px at 30% -12%, var(--bg-glow), transparent 70%);
+  opacity: 1;
+  -webkit-mask-image: none; mask-image: none;
+}
+
+/* ---------------------------------------------------------------- type */
+html[data-theme] body.app .page-head h1,
+html[data-theme] body.app #page > h1 { font-size: 34px; font-weight: 600; letter-spacing: -0.035em; color: var(--text); }
+html[data-theme] body.app .page-head h1 em,
+html[data-theme] body.app #page > h1 em { color: var(--primary); text-shadow: none; font-weight: 400; }
+html[data-theme="dark"] body.app .page-head h1 em,
+html[data-theme="dark"] body.app #page > h1 em { color: var(--accent); }
+html[data-theme] body.app .page-head p { color: var(--muted); font-size: 14.5px; }
+html[data-theme] body.app #page a:not(.btn) { text-decoration-color: color-mix(in srgb, var(--text) 30%, transparent); }
+html[data-theme] body.app #page a:not(.btn):hover { text-decoration-color: var(--text); }
+html[data-theme] body.app :focus-visible { outline-color: var(--focus) !important; }
+
+/* ---------------------------------------------------------------- cards */
+html[data-theme] body.app :is(.card, .tile, .post-card) {
+  background: var(--card-top);
+  border: 1px solid var(--card-line);
+  border-radius: var(--radius);
+  box-shadow: var(--card-shadow);
+}
+html[data-theme] body.app .post-card:hover {
+  border-color: var(--card-line-hover);
+  box-shadow: var(--card-shadow), 0 16px 32px -18px rgba(var(--shade), calc(0.9 * var(--shade-k)));
+}
+html[data-theme] body.app .tile .label,
+html[data-theme] body.app .card-head .label { letter-spacing: 0.06em; }
+html[data-theme] body.app .tile .value { font-weight: 600; letter-spacing: -0.035em; }
+html[data-theme] body.app .tile .value.key { color: var(--primary); text-shadow: none; }
+html[data-theme="dark"] body.app .tile .value.key { color: var(--green-text); }
+html[data-theme] body.app .card-head h2 { font-weight: 600; letter-spacing: -0.015em; }
+html[data-theme] body.app .slot { background: var(--surface); border-color: var(--border-soft); border-radius: 12px; }
+html[data-theme] body.app .slot.done { background: var(--green-soft); border-color: var(--green-line); box-shadow: none; }
+html[data-theme] body.app .modal-box,
+html[data-theme] body.app .sheet-box { background: var(--card-top); border-color: var(--card-line); box-shadow: 0 30px 80px -20px rgba(var(--shade), calc(0.8 * var(--shade-k))); }
+html[data-theme] body.app :is(.modal, .sheet) { background: rgba(var(--shade), calc(0.5 * var(--shade-k) + 0.05)); }
+html[data-theme] body.app th, html[data-theme] body.app td { border-bottom-color: var(--border-soft); }
+html[data-theme] body.app :is(.run, .q-row, .token-row) { border-color: var(--border-soft); }
+
+/* ---------------------------------------------------------------- buttons, tags, controls */
+html[data-theme] body.app .btn { border-radius: 10px; }
+html[data-theme] body.app .btn::after { display: none; }
+html[data-theme] body.app .btn:not(.btn-ghost):not(.btn-danger) {
+  background: var(--primary);
+  border: 1px solid var(--primary);
+  color: var(--primary-ink);
+  font-weight: 600;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.18) inset, 0 6px 16px -10px var(--primary);
+}
+html[data-theme] body.app .btn:not(.btn-ghost):not(.btn-danger):hover {
+  background: var(--primary-hover); border-color: var(--primary-hover);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.2) inset, 0 8px 20px -10px var(--primary);
+}
+html[data-theme] body.app .btn:not(.btn-ghost):not(.btn-danger):disabled { background: var(--surface-2); border-color: var(--border-soft); color: var(--muted); box-shadow: none; }
+html[data-theme] body.app .btn-ghost { background: var(--surface); border: 1px solid var(--border); color: var(--text); box-shadow: none; }
+html[data-theme] body.app .btn-ghost:hover { background: var(--surface-2); border-color: var(--border); box-shadow: none; }
+html[data-theme="light"] body.app .btn-danger { background: #b3261e; border-color: #b3261e; color: #fff; }
+html[data-theme="light"] body.app .btn-danger:hover { background: #c62f26; border-color: #c62f26; box-shadow: none; }
+
+html[data-theme] body.app .badge { border-radius: 999px; }
+html[data-theme] body.app .badge.good { color: var(--green-text); background: var(--green-soft); border-color: var(--green-line); box-shadow: none; }
+html[data-theme] body.app .badge.brand { background: var(--accent-soft); border-color: transparent; color: var(--accent-ink); }
+html[data-theme="dark"] body.app .badge.brand { color: var(--accent); }
+
+html[data-theme] body.app :is(input:not([type=checkbox]):not([type=radio]), select, textarea) {
+  background-color: var(--card-top);
+  border-color: var(--border);
+  color: var(--text);
+  border-radius: 10px;
+}
+html[data-theme="light"] body.app :is(input:not([type=checkbox]):not([type=radio]), select, textarea) { background-color: #fff; }
+html[data-theme] body.app :is(input, select, textarea):focus { border-color: var(--primary); outline: none; box-shadow: 0 0 0 3px var(--green-soft); }
+html[data-theme] body.app input:is([type=checkbox], [type=radio]) { accent-color: var(--primary); }
+html[data-theme] body.app .choice input:checked + span { background: var(--green-soft); border-color: var(--green-line); box-shadow: none; }
+
+/* charts */
+html[data-theme] body.app .bar-fill { background: var(--primary); box-shadow: none; border-radius: 6px; }
+html[data-theme] body.app .bar-row:hover .bar-fill { background: var(--primary-hover); }
+html[data-theme] body.app .chart-svg .col { fill: var(--primary); filter: none; }
+html[data-theme] body.app .chart-svg .col-hit:hover + .col { fill: var(--accent); }
+
+/* ---------------------------------------------------------------- desktop: left sidebar */
+@media (min-width: 901px) {
+  html[data-theme] body.app .page {
+    grid-template-columns: var(--side-w) minmax(0, 1fr);
+    grid-template-rows: 1fr;
+  }
+  html[data-theme] body.app .header {
+    grid-column: 1; grid-row: 1;
+    position: sticky; top: 0;
+    height: 100vh; height: 100dvh;
+    display: flex; flex-direction: column; align-items: stretch; gap: 18px;
+    padding: 22px 14px 16px;
+    background: var(--side-bg);
+    border-right: 1px solid var(--side-line);
+    -webkit-backdrop-filter: none; backdrop-filter: none;
+    overflow-y: auto;
+    scrollbar-width: thin;
+  }
+  html[data-theme] body.app #page { grid-column: 2; grid-row: 1; padding: 34px 44px 80px; max-width: 1280px; }
+  html[data-theme] body.app .logo { padding: 2px 10px 6px; }
+  html[data-theme] body.app .logo-mark { height: 30px; }
+
+  html[data-theme] body.app #site-nav {
+    flex-direction: column; align-items: stretch; justify-self: auto;
+    gap: 2px; padding: 0; background: none; border: 0; border-radius: 0;
+  }
+  html[data-theme] body.app #site-nav a {
+    display: flex; align-items: center; justify-content: flex-start; gap: 11px;
+    height: 38px; padding: 0 12px;
+    border-radius: var(--radius-sm);
+    font-size: 14px; font-weight: 500;
+    color: var(--muted);
+    background: none; box-shadow: none;
+    position: relative;
+  }
+  html[data-theme] body.app #site-nav a .nav-ic { flex: none; opacity: 0.85; }
+  html[data-theme] body.app #site-nav a:hover { color: var(--text); background: var(--surface-2); }
+  html[data-theme] body.app #site-nav a.active {
+    color: var(--text); font-weight: 600;
+    background: var(--accent-soft);
+    box-shadow: none;
+  }
+  html[data-theme] body.app #site-nav a.active .nav-ic { color: var(--accent); opacity: 1; }
+  html[data-theme="light"] body.app #site-nav a.active { color: var(--accent-ink); }
+  html[data-theme] body.app #site-nav a.active::after { display: none; }
+  html[data-theme] body.app #site-nav:has(.nav-ink) a.active { background: none; }
+  html[data-theme] body.app .nav-ink {
+    border-radius: var(--radius-sm);
+    background: var(--accent-soft);
+    box-shadow: none;
+    transition: transform 0.4s var(--ease), height 0.4s var(--ease), opacity 0.2s ease;
+  }
+  html[data-theme] body.app #site-nav a::before {
+    display: block; position: absolute; left: 12px; top: -20px; transform: none;
+    background: none; width: auto; height: auto; inset: auto auto auto 12px;
+    font-size: 10.5px; font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase;
+    color: var(--muted); opacity: 0.7; content: none; pointer-events: none;
+  }
+  /* three groups: run the bot, make content, see results */
+  html[data-theme] body.app #site-nav a[data-page="genres"],
+  html[data-theme] body.app #site-nav a[data-page="analytics"] { margin-top: 26px; }
+  html[data-theme] body.app #site-nav a[data-page="overview"] { margin-top: 18px; }
+  html[data-theme] body.app #site-nav a[data-page="overview"]::before { content: "Run"; top: -18px; }
+  html[data-theme] body.app #site-nav a[data-page="genres"]::before { content: "Create"; top: -20px; }
+  html[data-theme] body.app #site-nav a[data-page="analytics"]::before { content: "Results"; top: -20px; }
+  html[data-theme] body.app #site-nav .nav-count { margin-left: auto; }
+
+  html[data-theme] body.app .header-end {
+    margin-top: auto; justify-self: auto;
+    display: flex; flex-direction: column; align-items: stretch; gap: 8px;
+    padding-top: 14px; border-top: 1px solid var(--side-line);
+  }
+  html[data-theme] body.app .burger { display: none; }
+  html[data-theme] body.app .me { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 8px 6px; padding: 4px 6px; }
+  html[data-theme] body.app .me .who { min-width: 0; }
+  html[data-theme] body.app .me .name { display: block; color: var(--text); font-weight: 500; max-width: 120px; }
+  html[data-theme] body.app .me #logout { grid-column: 1 / -1; width: 100%; justify-content: center; }
+  html[data-theme] body.app .theme-toggle {
+    display: flex; align-items: center; gap: 10px; width: 100%;
+    height: 36px; padding: 0 12px; border-radius: var(--radius-sm);
+    border: 1px solid var(--border-soft); background: var(--surface);
+    color: var(--muted); font: inherit; font-size: 13px; cursor: pointer;
+    order: 2;
+  }
+  html[data-theme] body.app .theme-toggle:hover { color: var(--text); background: var(--surface-2); }
+  html[data-theme] body.app .me { order: 1; }
+}
+@media (min-width: 901px) and (max-width: 1100px) {
+  html[data-theme] body.app { --side-w: 200px; }
+  html[data-theme] body.app #page { padding: 28px 28px 72px; }
+}
+/* one icon shows at a time: the sun offers light, the moon offers dark */
+html[data-theme="light"] .theme-ic-sun,
+html[data-theme="dark"] .theme-ic-moon { display: none; }
+
+/* ---------------------------------------------------------------- phones */
+@media (max-width: 900px) {
+  html[data-theme] body.app .header {
+    background: color-mix(in srgb, var(--bg) 92%, transparent);
+    -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--side-line);
+  }
+  html[data-theme] body.app .tabbar {
+    background: color-mix(in srgb, var(--side-bg) 94%, transparent);
+    border-top: 1px solid var(--side-line);
+  }
+  html[data-theme] body.app .tabbar a.active,
+  html[data-theme] body.app .tabbar .active { color: var(--text); }
+  html[data-theme] body.app .tab-new-btn { background: var(--primary); color: var(--primary-ink); box-shadow: 0 8px 18px -8px var(--primary); }
+  html[data-theme] body.app .more-box { background: var(--side-bg); border-color: var(--side-line); }
+  html[data-theme] body.app .more-theme {
+    display: flex; align-items: center; gap: 14px; width: 100%;
+    margin: 6px 0 4px; padding: 12px 14px; border-radius: 14px;
+    border: 1px solid var(--border-soft); background: var(--surface);
+    color: var(--text); font: inherit; font-size: 16px; font-weight: 550; cursor: pointer; text-align: left;
+  }
+  html[data-theme] body.app .more-theme .more-ic { display: grid; place-items: center; }
+}
+
+/* on/off switches: a white knob on a solid track in both themes */
+html[data-theme] body.app .switch-ui { background: var(--surface-2); border-color: var(--border); }
+html[data-theme] body.app .switch-ui::after { background: #fff; box-shadow: 0 1px 3px rgba(var(--shade), calc(0.5 * var(--shade-k) + 0.1)); }
+html[data-theme="dark"] body.app .switch-ui::after { background: var(--muted); }
+html[data-theme] body.app .switch input:checked + .switch-ui { background: var(--primary); border-color: var(--primary); }
+html[data-theme] body.app .switch input:checked + .switch-ui::after { background: #fff; }
+html[data-theme] body.app .switch input:focus-visible + .switch-ui { outline-color: var(--focus); }

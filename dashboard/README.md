@@ -14,6 +14,8 @@ A private website for the team to run the Instagram bot without touching GitHub:
 - **Reports**: the Monday weekly recap, "What works" and the trends report, as the bot writes them.
 - **Activity log**: who signed in, who started or published a post, and who changed the publishing mode.
 
+Signed-in pages come in a **light** and a **dark** theme, with the menu in a left sidebar on desktop. They follow the device's setting until someone picks one with the switch at the bottom of the sidebar (or in **More** on a phone), and that browser remembers the choice. The styles are in `public/app-theme.css`, chosen by `public/theme.js`.
+
 Signed-out visitors see a one-screen landing page (black, with a 3D RXT capsule that opens and lets gold coins out); every link on it opens the sign-in box. People sign in with Google (GitHub sign-in is optional). Only email addresses on your allowlist can get in.
 
 It lives entirely in this `dashboard/` folder. It does not change the bot's code or its workflows, and it adds no GitHub Actions workflows. It only does what a person could do by hand on GitHub: run the **Content calendar** and **Publish latest post** workflows, change the `AUTO_PUBLISH` variable, and commit uploads to `queue/` (the bot's `queued.py` posts them).

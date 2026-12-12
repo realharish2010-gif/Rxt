@@ -32,7 +32,9 @@
   }
   slider(document.getElementById("site-nav"), "nav-ink", "a.active", (ink, a) => {
     ink.style.width = a.offsetWidth + "px";
-    ink.style.transform = `translateX(${a.offsetLeft}px)`;
+    ink.style.height = a.offsetHeight + "px";
+    // the menu is a row at the top of the page, or a column in the desktop sidebar
+    ink.style.transform = `translate(${a.offsetLeft}px, ${a.offsetTop}px)`;
   });
   slider(document.querySelector(".tabbar"), "tab-ink", "a.active:not(.tab-new), button.active", (ink, a) => {
     ink.style.transform = `translateX(${a.offsetLeft + a.offsetWidth / 2 - 11}px)`;
