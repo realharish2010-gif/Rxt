@@ -3,86 +3,154 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#000000">
-  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0d1611">
+  <meta name="color-scheme" content="light dark">
   <title>RXT Marketing — Instagram on Autopilot</title>
   <meta name="robots" content="noindex, nofollow">
   <link rel="icon" type="image/png" href="/favicon-64.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/inter.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/style.css">
   <link rel="modulepreload" href="/vendor/three.module.min.js">
 </head>
-<body class="landing" style="background:#000;color:#fff">
-  <div class="grain" aria-hidden="true">
-    <svg width="100%" height="100%" preserveAspectRatio="none"><filter id="grain-f"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.55 0"/></filter><rect width="100%" height="100%" filter="url(#grain-f)"/></svg>
-  </div>
+<body class="landing">
+  <!-- Engraved money lines behind every page (a mask, so each page tone can colour them). -->
+  <div class="contours" aria-hidden="true"></div>
 
-  <div class="rxt-beam" aria-hidden="true"><i class="b-fan b-fan-1"></i><i class="b-fan b-fan-2"></i><i class="b-rays"></i><i class="b-core"></i><i class="b-flare"></i><canvas class="b-motes"></canvas></div>
-  <div class="money-bg" aria-hidden="true"></div>
-
-  <!-- 3D hero (hero3d.js). The picture is the same scene, shown until the 3D is drawn or if WebGL is missing. -->
+  <!-- The 3D capsule (hero3d.js) sits behind the landing story and moves with it as you scroll.
+       The picture is shown until the 3D is drawn, and stays for devices without WebGL or with less motion. -->
   <div class="hero-3d" aria-hidden="true">
     <img class="hero-3d-poster" src="/hero-3d.webp" alt="" decoding="async">
     <canvas></canvas>
+  </div>
+  <!-- Points of interest on the capsule; hero3d.js places them over the 3D and hides them when it can't draw. -->
+  <div class="hotspots landing-only" hidden>
+    <button type="button" class="hotspot" data-spot="green" aria-describedby="spot-green"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-card" id="spot-green" role="tooltip"><b>The emerald half</b>The plan: slots, formats and genres, set from the dashboard.</span></button>
+    <button type="button" class="hotspot" data-spot="gold" aria-describedby="spot-gold"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-card" id="spot-gold" role="tooltip"><b>The gold half</b>The results: every post measured three days after it goes out.</span></button>
+    <button type="button" class="hotspot" data-spot="seam" aria-describedby="spot-seam"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-card" id="spot-seam" role="tooltip"><b>The seam</b>You. Preview, approve or step in before anything goes live.</span></button>
   </div>
 
   <div class="page">
     <div class="menu-backdrop" aria-hidden="true"></div>
 
     <header class="header">
-      <a class="logo appear appear--scale" href="#top" style="--d:0.08s" aria-label="RXT Marketing">
+      <a class="logo appear appear--soft" href="#top" style="--d:0.05s" aria-label="RXT Marketing">
         <img class="logo-mark" src="/rxt-logo.png" width="181" height="74" alt="">
+        <span class="logo-tag landing-only" aria-hidden="true">Marketing<br>desk</span>
       </a>
 
       <nav id="site-nav" class="sidebar" aria-label="Primary">
-        <a href="#/" data-page="overview" class="appear appear--scale" style="--d:0.16s">Overview</a>
-        <a href="#/new" data-page="new" class="appear appear--soft" style="--d:0.28s">New post</a>
+        <a href="#/" data-page="overview" class="appear appear--soft" style="--d:0.12s">Overview</a>
+        <a href="#/new" data-page="new" class="appear appear--soft" style="--d:0.18s">New post</a>
         <a href="#/queue" data-page="queue" class="app-only">Queue</a>
         <a href="#/slots" data-page="slots" class="app-only">Slots</a>
         <a href="#/genres" data-page="genres" class="app-only">Genres</a>
         <a href="#/music" data-page="music" class="app-only">Music</a>
         <a href="#/styles" data-page="styles" class="app-only">Styles</a>
         <a href="#/posts" data-page="posts" class="app-only">Posts</a>
-        <a href="#/analytics" data-page="analytics" class="appear appear--scale" style="--d:0.40s">Analytics</a>
+        <a href="#/analytics" data-page="analytics" class="appear appear--soft" style="--d:0.24s">Analytics</a>
         <a href="#/runs" data-page="runs" class="app-only">Runs</a>
         <a href="#/alerts" data-page="alerts" class="app-only">Alerts<span class="nav-count" id="alert-count" hidden></span></a>
-        <a href="#/reports" data-page="reports" class="appear appear--soft" style="--d:0.52s">Reports</a>
+        <a href="#/reports" data-page="reports" class="appear appear--soft" style="--d:0.30s">Reports</a>
         <a href="#/audit" data-page="audit" class="app-only">Activity</a>
       </nav>
 
       <div class="header-end">
-        <a class="btn btn-solid header-cta appear appear--scale landing-only" href="#signin" data-signin style="--d:0.34s">Sign in</a>
+        <a class="btn btn-solid header-cta appear appear--soft landing-only" href="#signin" data-signin style="--d:0.36s">Sign in <span class="btn-arrow" aria-hidden="true">→</span></a>
         <div class="me app-only" id="me"></div>
-        <button class="burger appear appear--scale" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Open menu" style="--d:0.34s">
+        <button class="burger" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Open menu">
           <span></span><span></span><span></span>
         </button>
       </div>
     </header>
 
     <main class="hero landing-only" id="top">
-      <div class="hero-copy">
-        <span class="badge appear appear--pop" style="--d:0.22s">
-          <svg class="badge-star" width="18" height="20" viewBox="0 0 24 24" fill="#f2c94c" aria-hidden="true"><path d="M12 2.6C12.55 2.6 12.88 3.15 13.08 4.7c.62 4.7 1.52 5.6 6.22 6.22 1.55.2 2.1.53 2.1 1.08s-.55.88-2.1 1.08c-4.7.62-5.6 1.52-6.22 6.22-.2 1.55-.53 2.1-1.08 2.1s-.88-.55-1.08-2.1c-.62-4.7-1.52-5.6-6.22-6.22C3.15 12.88 2.6 12.55 2.6 12s.55-.88 2.1-1.08c4.7-.62 5.6-1.52 6.22-6.22C11.12 3.15 11.45 2.6 12 2.6Z"/></svg>
-          RXT Financial Health Clinic · Marketing
-        </span>
-        <h1>
-          <span class="headline-line"><span class="appear appear--mask" style="--d:0.42s">Run <em>RXT's Instagram</em> on</span></span>
-          <span class="headline-line"><span class="appear appear--mask" style="--d:0.62s"><em class="y">autopilot</em>, with you in charge.</span></span>
-        </h1>
-        <p class="lede appear appear--soft" style="--d:0.82s">Make a post whenever you want, preview and approve drafts before they go live, and see what works by type, slot and format.</p>
-        <div class="hero-actions">
-          <a class="btn btn-solid appear appear--btn" href="#signin" data-signin style="--d:0.96s">Sign in to the dashboard</a>
-          <a class="btn btn-ghost appear appear--side" href="#/analytics" style="--d:1.10s">See what's working</a>
+      <section class="chapter chapter--hero" data-tone="paper" data-chapter="0" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="rx-meta appear appear--soft" style="--d:0.2s" aria-label="Prescription">
+            <span class="rx-mark" aria-hidden="true">Rx</span>
+            <span><small>Dose</small>3 posts a day</span>
+            <span><small>Slots</small>Morning · Midday · Evening</span>
+            <span class="rx-meta-tz"><small>Clock</small>IST</span>
+          </p>
+          <span class="badge appear appear--soft" style="--d:0.28s">RXT Financial Health Clinic · Marketing desk</span>
+          <h1 id="hero-title">
+            <span class="headline-line h-serif"><span class="appear appear--mask" style="--d:0.36s">RXT's Instagram, on</span></span>
+            <span class="headline-line h-display"><span class="appear appear--mask" style="--d:0.48s">Autopilot</span></span>
+            <span class="h-script appear appear--write" style="--d:1.05s">with you in charge</span>
+          </h1>
+          <div class="hero-foot">
+            <p class="lede appear appear--soft" style="--d:0.7s">Plan, make and post three times a day. Preview every slide, approve what goes live, and see what works by type, slot and format.</p>
+            <div class="hero-actions">
+              <a class="btn btn-solid appear appear--btn" href="#signin" data-signin style="--d:0.82s">Sign in to the dashboard <span class="btn-arrow" aria-hidden="true">→</span></a>
+              <a class="btn btn-ghost appear appear--btn" href="#/analytics" style="--d:0.92s">See what's working</a>
+            </div>
+          </div>
         </div>
-      </div>
+        <a class="scroll-cue appear appear--soft" href="#formula" style="--d:1.3s"><span>The full prescription</span><i aria-hidden="true"></i></a>
+      </section>
+
+      <section class="chapter chapter--formula" id="formula" data-tone="ink" data-chapter="1" aria-labelledby="formula-title">
+        <p class="eyebrow" data-reveal><span class="eyebrow-no">01</span> The formula</p>
+        <h2 class="statement" id="formula-title" data-words>Every post is measured. The next one learns.</h2>
+        <div class="formula-foot" data-reveal>
+          <p class="note">Three days after a post goes out, its reach, saves, shares and comments come back and are weighed. The calendar then leans toward what worked, and keeps trying a few new ideas.</p>
+          <dl class="weights" aria-label="How a post is scored">
+            <div><dt>Shares</dt><dd>×5</dd></div>
+            <div><dt>Saves</dt><dd>×3</dd></div>
+            <div><dt>Comments</dt><dd>×2</dd></div>
+            <div><dt>Reach</dt><dd>×1</dd></div>
+            <div><dt>Likes</dt><dd>×1</dd></div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="chapter chapter--routine" id="routine" data-tone="paper" data-chapter="2" aria-labelledby="routine-title">
+        <div class="routine-head" data-reveal>
+          <p class="eyebrow"><span class="eyebrow-no">02</span> The routine</p>
+          <h2 id="routine-title">Four steps, <em>every slot</em></h2>
+        </div>
+        <ol class="steps-list">
+          <li data-reveal><span class="step-no">01</span><h3>Plan</h3><p>The calendar picks the slot, the format and the topic, inside the daily limits.</p><a class="step-link" href="#/slots">Slots</a></li>
+          <li data-reveal><span class="step-no">02</span><h3>Make</h3><p>A carousel or a Reel is made in RXT's style, with its caption and tags.</p><a class="step-link" href="#/styles">Styles</a></li>
+          <li data-reveal><span class="step-no">03</span><h3>Approve</h3><p>Posts go out on their own, or wait for someone to preview every slide and approve.</p><a class="step-link" href="#/">Overview</a></li>
+          <li data-reveal><span class="step-no">04</span><h3>Learn</h3><p>The numbers come back after three days and steer the next pick.</p><a class="step-link" href="#/analytics">Analytics</a></li>
+        </ol>
+      </section>
+
+      <section class="chapter chapter--label" id="label" data-tone="paper" data-chapter="3" aria-labelledby="label-title">
+        <div class="label-copy" data-reveal>
+          <p class="eyebrow"><span class="eyebrow-no">03</span> On the label</p>
+          <h2 id="label-title">House rules,<br><em>kept for you</em></h2>
+          <p class="note">The limits are built in. Anyone on the team can still step in with a post of their own, and every action carries a name.</p>
+        </div>
+        <div class="rx-label" data-reveal role="group" aria-label="The daily limits">
+          <div class="rx-label-head"><span class="rx-mark" aria-hidden="true">Rx</span><span>RXT Marketing desk</span><span class="rx-label-no">No. 001</span></div>
+          <dl>
+            <div><dt>Dose</dt><dd>3 posts a day</dd></div>
+            <div><dt>Interval</dt><dd>At least 150 minutes apart</dd></div>
+            <div><dt>Slots</dt><dd>One each: morning, midday, evening</dd></div>
+            <div><dt>Review</dt><dd>Every post measured after 3 days</dd></div>
+            <div><dt>Record</dt><dd>Every action logged by name</dd></div>
+          </dl>
+          <div class="rx-label-sign"><span class="rx-signature" aria-hidden="true">RXT</span><small>Educational content only. Not personalised financial advice.</small></div>
+        </div>
+      </section>
+
+      <section class="chapter chapter--cta" id="start" data-tone="ink" data-chapter="4" aria-labelledby="cta-title">
+        <h2 class="cta-title" id="cta-title" data-reveal><span class="h-display">Take it</span> <span class="h-serif">from here.</span></h2>
+        <div class="hero-actions cta-actions" data-reveal>
+          <a class="btn btn-solid" href="#signin" data-signin>Sign in to the dashboard <span class="btn-arrow" aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost" href="#/reports">Read the weekly report</a>
+        </div>
+      </section>
     </main>
 
     <main id="page" class="app-only" tabindex="-1"></main>
 
-    <!-- Phone navigation: a tab bar for the pages used most, and a "More" sheet for the rest. Desktop uses the header pills. -->
-    <nav class="tabbar app-only" aria-label="Main">
+<nav class="tabbar app-only" aria-label="Main">
       <a href="#/" data-page="overview"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10.5 12 3.8l8.5 6.7"/><path d="M5.5 9v10.2c0 .7.5 1.2 1.2 1.2h3.6v-6h3.4v6h3.6c.7 0 1.2-.5 1.2-1.2V9"/></svg><span>Home</span></a>
       <a href="#/queue" data-page="queue"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 9.8h17M8 3.2v3.4M16 3.2v3.4"/><path d="M8 14h3.5M8 17h6"/></svg><span>Queue</span></a>
       <a href="#/new" data-page="new" class="tab-new" id="tab-new" aria-label="New post"><span class="tab-new-btn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.5v13M5.5 12h13"/></svg></span><span>New</span></a>
@@ -108,46 +176,14 @@
       </div>
     </div>
 
-    <footer class="stats landing-only">
-      <div class="stat appear appear--stat" style="--d:1.12s">
-        <svg class="stat-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
-          <defs>
-            <linearGradient id="pill-a" x1="3" y1="2" x2="14" y2="22" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ffffff" stop-opacity="0.38"/><stop offset="1" stop-color="#3a3a3a" stop-opacity="0.62"/></linearGradient>
-            <linearGradient id="pill-b" x1="13" y1="2" x2="24" y2="22" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#3a3a3a" stop-opacity="0.38"/><stop offset="1" stop-color="#ffffff" stop-opacity="0.62"/></linearGradient>
-          </defs>
-          <rect x="3.4" y="2.6" width="7.2" height="18.8" rx="3.6" fill="url(#pill-a)"/>
-          <rect x="13.4" y="2.6" width="7.2" height="18.8" rx="3.6" fill="url(#pill-b)"/>
-          <rect x="9.2" y="10.9" width="5.6" height="2.2" rx="1.1" fill="#4a4a4a"/>
-        </svg>
-        <span><b class="y">3 posts a day</b>, on schedule</span>
-      </div>
-      <div class="stat appear appear--stat" style="--d:1.28s">
-        <svg class="stat-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
-          <rect x="2.4" y="2.4" width="19.2" height="19.2" rx="6.2" fill="#ffffff"/>
-          <path d="M12 7.1v7.4" stroke="#111" stroke-width="1.85" stroke-linecap="round" fill="none"/>
-          <path d="M8.15 12.35L12 16.2l3.85-3.85" stroke="#111" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-        </svg>
-        <span>Every post measured, the next one <b class="g">learns</b></span>
-      </div>
-      <div class="stat appear appear--stat" style="--d:1.44s">
-        <svg class="stat-icon-wide" width="38" height="21" viewBox="0 0 40 22" aria-hidden="true">
-          <circle cx="10.2" cy="11" r="9.2" fill="#2b2b2b"/>
-          <path d="M5.6 9.4L6.4 5.2l3 3.1z M14.8 9.4L14 5.2l-3 3.1z" fill="#f4f4f4"/>
-          <ellipse cx="10.2" cy="12.1" rx="4.15" ry="3.7" fill="#f4f4f4"/>
-          <circle cx="8.7" cy="11.6" r="0.7" fill="#1a1a1a"/><circle cx="11.7" cy="11.6" r="0.7" fill="#1a1a1a"/>
-          <circle cx="20.2" cy="11" r="9.2" fill="#ffffff" stroke="#000" stroke-width="0.8"/>
-          <circle cx="17.4" cy="9.6" r="1.7" fill="#111"/><circle cx="23" cy="9.6" r="1.7" fill="#111"/>
-          <ellipse cx="20.2" cy="12" rx="0.9" ry="0.6" fill="#111"/>
-          <path d="M17.3 14.2c1.6 1.6 4.2 1.6 5.8 0" stroke="#111" stroke-width="1.2" stroke-linecap="round" fill="none"/>
-          <circle cx="30.2" cy="11" r="9.2" fill="#f26b1d" stroke="#000" stroke-width="0.8"/>
-          <text x="30.2" y="15.1" font-size="12.5" text-anchor="middle" fill="#ffffff" font-family="Inter, system-ui, sans-serif" font-weight="700">R</text>
-        </svg>
-        <span>Every action logged by name</span>
-      </div>
+        <footer class="stats landing-only">
+      <span class="stat"><b>RXT</b> Financial Health Clinic</span>
+      <span class="stat">Team dashboard · sign-in only</span>
+      <span class="stat">Every action logged by name</span>
     </footer>
   </div>
 
-  <div id="signin" class="sheet" hidden>
+<div id="signin" class="sheet" hidden>
     <div class="sheet-box" role="dialog" aria-modal="true" aria-labelledby="signin-title">
       <button class="sheet-close" type="button" aria-label="Close">×</button>
       <h2 id="signin-title">Sign in to <em>RXT</em></h2>
@@ -169,11 +205,11 @@
   <div id="tooltip" class="tooltip" role="tooltip" hidden></div>
   <div id="toast" class="toast" role="status" hidden></div>
 
-  <script src="/landing.js"></script>
+    <script src="/landing.js"></script>
   <script src="/markdown.js"></script>
   <script src="/app.js"></script>
   <script src="/motion.js"></script>
-  <script src="/light.js"></script>
+  <script src="/story.js"></script>
   <script type="module" src="/hero3d.js"></script>
   <script type="module" src="/app3d.js"></script>
 </body>
