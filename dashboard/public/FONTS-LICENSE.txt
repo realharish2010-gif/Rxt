@@ -1,3 +1,6 @@
 inter.woff2: Inter (latin, variable weight), Copyright 2016 The Inter Project Authors. SIL Open Font License 1.1.
+instrument-serif.woff2: Instrument Serif (latin), Copyright 2022 The Instrument Serif Project Authors. SIL Open Font License 1.1.
 instrument-serif-italic.woff2: Instrument Serif Italic (latin), Copyright 2022 The Instrument Serif Project Authors. SIL Open Font License 1.1.
+archivo-var.woff2: Archivo (latin, variable weight and width), Copyright 2020 The Archivo Project Authors. SIL Open Font License 1.1.
+saint-delafield.woff2: Mrs Saint Delafield (latin), Copyright (c) 2004 Alejandro Paul, Reserved Font Name "Mrs Saint Delafield". SIL Open Font License 1.1.
 Full licence text: https://openfontlicense.org
