@@ -8,7 +8,7 @@
   "topic_area": "budgeting",
   "angle": "educational",
   "format": "reel",
-  "hook": "Bua ji wants a ₹11,000 gift. Today.",
+  "hook": "Bua ji wants a \u20b911,000 gift. Today.",
   "local_day": "2026-12-12",
   "reel_genre": "desi-family-drama",
   "reel_visual_style": "cinematic-real",
@@ -28,7 +28,7 @@
     "style": "Cinematic Real (the style set for this genre)",
     "idea": "Claude invents a new Reel in the genre 'Desi family drama' (taking turns (the genre used least recently))"
   },
-  "caption": "Which relative is in YOUR family: Bua ji, or Sharma ji's son? 😄\nBua ji wanted an ₹11,000 wedding gift for cousin Pinky, today. Buddy stayed calm: ₹1,000 into the steel dabba every salary day for family functions × 12 = ₹12,000. Gift paid, ₹1,000 left.\nWeddings are never a surprise. Plan for them monthly.\nFollow RXT for better financial health.\n#RXT #FinancialHealth #MoneyTips #DesiFamily #SalaryDay\n\nEducational content only. This is not personalised financial advice.",
+  "caption": "Which relative is in YOUR family: Bua ji, or Sharma ji's son? \ud83d\ude04\nBua ji wanted an \u20b911,000 wedding gift for cousin Pinky, today. Buddy stayed calm: \u20b91,000 into the steel dabba every salary day for family functions \u00d7 12 = \u20b912,000. Gift paid, \u20b91,000 left.\nWeddings are never a surprise. Plan for them monthly.\nFollow RXT for better financial health.\n#RXT #FinancialHealth #MoneyTips #DesiFamily #SalaryDay\n\nEducational content only. This is not personalised financial advice.",
   "cover_ms": 1000,
   "render": {
     "duration": 23.8,
@@ -47,5 +47,5 @@
     "model": "sonnet"
   },
   "run_id": "48942567141",
-  "posted": false
+  "posted": true
 }

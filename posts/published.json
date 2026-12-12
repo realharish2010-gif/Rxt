@@ -1178,5 +1178,30 @@
     "forced": false,
     "run_id": "48799024977",
     "at": "2026-12-11T15:30:42+00:00"
+  },
+  {
+    "day": "2026-12-12",
+    "folder": "2026-12-12_064059",
+    "topic": "A calm 'functions dabba': saving a small fixed amount every salary day for family weddings, so a big gift demand is not a panic",
+    "template": "reel",
+    "hook": "Bua ji wants a \u20b911,000 gift. Today.",
+    "content_type": "worked example with numbers",
+    "hook_style": "bold clear statement",
+    "topic_area": "budgeting",
+    "angle": "educational",
+    "slot": "midday",
+    "post_time": "12:30",
+    "local_day": "2026-12-12",
+    "format": "reel",
+    "reel_genre": "desi-family-drama",
+    "reel_visual_style": "cinematic-real",
+    "reel_style_by": "genre",
+    "reel_engine": "blender",
+    "reel_director": "claude",
+    "reel_format": "Desi family drama: a TV-serial scene where a loud Bua ji demands a wedding gift and the calm money move wins the room",
+    "media_id": "18124785923591526",
+    "forced": false,
+    "run_id": "48942567141",
+    "at": "2026-12-12T08:09:50+00:00"
   }
 ]
