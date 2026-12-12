@@ -1203,5 +1203,32 @@
     "forced": false,
     "run_id": "48942567141",
     "at": "2026-12-12T08:09:50+00:00"
+  },
+  {
+    "day": "2026-12-12",
+    "folder": "2026-12-12_141353",
+    "topic": "Budgeting for Blockbuster Entertainment",
+    "template": "collage",
+    "hook": "Day-one movie tickets without the guilt?",
+    "content_type": "general trends",
+    "hook_style": "direct question",
+    "topic_area": "budgeting",
+    "angle": "general trends",
+    "trend": {
+      "id": "gt-avengers-doomsday-advance-booking-robert-downey-jr-starr",
+      "headline": "Blockbuster Movie Advance Booking Craze",
+      "source": "The Times of India",
+      "link": "https://news.google.com/rss/articles/CBMixwJBVV95cUxQSGVWY3ZXZFg4aURCaEFCZU5FNXU5eFdBd3BadnVFUXlLX19BUVpiVHBSV0dhclVxRzhzZVNkSFBQa3NSZ1J6dkRCRE9kZlhncVU0aEJVRThtVFNzTWlaSFoyY240TFpncTNhRVB6SnBXbHY1NzhGOUt2ZzRGdmVnQ090Y0NHS2E5dVdWdUN2VnkyU2dmVzNTX2JJMjlQRm5lYkhGTGJyNmJpdXVOU2ZhSjFNbTczMUY1X0dmaVNpMTEyNC0tcDBhVFhxcXRmaUFxRlRKa05QeUdoTDQzR1hwcGEybG5MYnM0Z3lzUEVYNm42LXlTMklkaDRlcEIxMm11Q3IzOXdYX0tsNWZnRGpyaEhhcmo3MkhEMTZKaURHYWNyWXJZaTVva1gzMy1KdDJWeWJrUWktU0hXZkRKMVlYYXdGY2J0bkk?oc=5",
+      "published": "2026-12-12T05:52:00+00:00",
+      "format": "general trends"
+    },
+    "slot": "evening",
+    "post_time": "21:00",
+    "local_day": "2026-12-12",
+    "format": "carousel",
+    "media_id": "18060446543583953",
+    "forced": false,
+    "run_id": "48983570305",
+    "at": "2026-12-12T15:31:05+00:00"
   }
 ]
