@@ -8,7 +8,7 @@
   "topic_area": "money habits and mindset",
   "angle": "educational",
   "format": "reel",
-  "hook": "FREE DELIVERY COST ME ₹150",
+  "hook": "FREE DELIVERY COST ME \u20b9150",
   "local_day": "2026-12-13",
   "reel_genre": "relatable-skit",
   "reel_visual_style": "cinematic-real",
@@ -29,7 +29,7 @@
     "style": "Cinematic Real (the style set for this genre)",
     "idea": "Claude invents a new Reel in the genre 'Relatable skit' (taking turns (the genre used least recently))"
   },
-  "caption": "Who is your 'add one more item, delivery is free' friend? 👇\nDal and atta ₹349 + a ₹49 delivery fee. Chips ₹70 + noodles ₹45 + choco ₹35 = ₹150 of snacks just to dodge it. ₹150 spent to save ₹49.\nFree delivery isn't free if you buy things you didn't need. Educational only.\n#relatablemoney #moneytips #savingmoney #personalfinanceindia #rxt\n\nEducational content only. This is not personalised financial advice.",
+  "caption": "Who is your 'add one more item, delivery is free' friend? \ud83d\udc47\nDal and atta \u20b9349 + a \u20b949 delivery fee. Chips \u20b970 + noodles \u20b945 + choco \u20b935 = \u20b9150 of snacks just to dodge it. \u20b9150 spent to save \u20b949.\nFree delivery isn't free if you buy things you didn't need. Educational only.\n#relatablemoney #moneytips #savingmoney #personalfinanceindia #rxt\n\nEducational content only. This is not personalised financial advice.",
   "cover_ms": 1400,
   "render": {
     "duration": 19.9,
@@ -48,5 +48,5 @@
     "model": "sonnet"
   },
   "run_id": "49077607510",
-  "posted": false
+  "posted": true
 }

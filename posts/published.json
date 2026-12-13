@@ -1230,5 +1230,30 @@
     "forced": false,
     "run_id": "48983570305",
     "at": "2026-12-12T15:31:05+00:00"
+  },
+  {
+    "day": "2026-12-13",
+    "folder": "2026-12-13_064143",
+    "topic": "Free delivery that isn't free: padding a cart to dodge a delivery fee",
+    "template": "reel",
+    "hook": "FREE DELIVERY COST ME \u20b9150",
+    "content_type": "worked example with numbers",
+    "hook_style": "bold clear statement",
+    "topic_area": "money habits and mindset",
+    "angle": "educational",
+    "slot": "midday",
+    "post_time": "12:30",
+    "local_day": "2026-12-13",
+    "format": "reel",
+    "reel_genre": "relatable-skit",
+    "reel_visual_style": "cinematic-real",
+    "reel_style_by": "genre",
+    "reel_engine": "blender",
+    "reel_director": "claude",
+    "reel_format": "Relatable skit",
+    "media_id": "18062450498569203",
+    "forced": false,
+    "run_id": "49077607510",
+    "at": "2026-12-13T08:09:37+00:00"
   }
 ]
