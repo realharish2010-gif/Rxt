@@ -12,7 +12,7 @@ from unittest import mock
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
 import learning  # noqa: E402
-from intel import analyze, collect, content, learn, stats, store, trends_ig  # noqa: E402
+from intel import ai, analyze, collect, content, learn, stats, store, trends_ig  # noqa: E402
 
 NOW = dt.datetime(2026, 12, 13, 6, 0, tzinfo=dt.timezone.utc)
 
@@ -179,7 +179,7 @@ class IntelTest(unittest.TestCase):
             media[1].update(like_count=900, caption="Breaking news: budget 2027")  # excluded
             return {"business_discovery": {"username": name, "followers_count": 10, "media": {"data": media}}}
 
-        def ask(prompt, check=None):
+        def ask(prompt, check=None, step=None):
             if "find reusable FORMATS" in prompt:
                 return {"a0": {"format_id": None, "format": "POV relatable situation", "structure": "POV line, reaction, twist",
                                "hook_pattern": "POV text on frame 1"}}
@@ -211,6 +211,28 @@ class IntelTest(unittest.TestCase):
         self.assertEqual(trends_ig.mark_used(oid, "m1")["format_id"], "pov-relatable-situation")
         self.assertIsNone(trends_ig.mark_used(oid, "m2"))  # another Reel can't take it over
         self.assertEqual(store.load(trends_ig.OPPS)["generated_for"], cat["researched_at"])
+
+    def test_claude_first_gemini_backup_and_cost_logged(self):
+        class R:
+            returncode, stderr = 0, ""
+            stdout = json.dumps({"result": 'Here: {"a": 1}', "total_cost_usd": 0.12, "num_turns": 1})
+        seen = {}
+
+        def run(cmd, cwd=None, **kw):
+            seen["cmd"], seen["cwd"], seen["env"] = cmd, cwd, kw["env"]
+            return R()
+        with mock.patch.object(ai, "claude_ready", lambda: (True, None)), mock.patch.object(ai.subprocess, "run", run), \
+                mock.patch.dict(os.environ, {"GH_TOKEN": "secret"}):
+            self.assertEqual(ai.ask_json("p", "ideas", lambda d: isinstance(d, dict)), ({"a": 1}, "claude"))
+        self.assertNotIn("GH_TOKEN", seen["env"])  # no repo credentials for Claude
+        self.assertNotIn("Rxt", seen["cwd"])  # runs in an empty folder
+        self.assertIn("Bash", seen["cmd"][seen["cmd"].index("--disallowedTools") + 1])
+        self.assertAlmostEqual(ai.week_cost(), 0.12)
+        import main
+        with mock.patch.object(ai, "claude_ready", lambda: (True, None)), \
+                mock.patch.object(ai, "claude_json", mock.Mock(side_effect=RuntimeError("down"))), \
+                mock.patch.object(main, "gemini_json", lambda p, c=None: {"b": 2}):
+            self.assertEqual(ai.ask_json("p", "ideas"), ({"b": 2}, "gemini"))
 
     def test_bad_opportunity_and_idea_scores_are_dropped(self):
         g = ["hot-take"]

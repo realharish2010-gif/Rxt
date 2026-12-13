@@ -1,0 +1,119 @@
+"""Which AI does the intelligence layer's thinking (Harish, 2026-12-13: "you can switch to claude").
+
+Trend research and the Reel ideas use Claude (Claude Code headless on the same subscription login
+as the Reels, CLAUDE_CODE_OAUTH_TOKEN), with Claude's own web search for the research. Gemini is
+the backup: when Claude isn't set up, fails, or the week's Claude budget (config
+reels.claude_weekly_budget_usd, shared with the Reels) is spent. Tagging every new post stays on
+Gemini: it runs every 4 hours and is simple sorting, not worth the subscription.
+
+Claude here gets NO file or shell access: it runs in an empty temp folder, with only the web tools
+when a step needs them, and its answer is plain JSON that the code checks before using.
+Costs are logged in analytics/intel/claude_usage.json and count toward the same weekly budget as
+the Reels (reels3d.week_spend reads both files).
+"""
+import datetime as dt
+import json
+import os
+import re
+import shutil
+import subprocess
+import tempfile
+import time
+
+from . import store
+
+USAGE = "claude_usage.json"
+
+
+def settings():
+    s = store.settings()
+    return {"engine": s.get("ai", "claude"), "model": s.get("claude_model", "sonnet"),
+            "minutes": s.get("claude_minutes", 10), "max_turns": s.get("claude_max_turns", 20)}
+
+
+def claude_ready():
+    if settings()["engine"] != "claude":
+        return False, "config intel.ai is not 'claude'"
+    if not (os.environ.get("CLAUDE_CODE_OAUTH_TOKEN") or os.environ.get("ANTHROPIC_API_KEY")) or not shutil.which("claude"):
+        return False, "Claude Code or its login is not available here"
+    try:
+        import reels3d
+        budget = float(reels3d.settings().get("claude_weekly_budget_usd") or 0)
+        spent = reels3d.week_spend()
+        if budget and spent >= budget:
+            return False, f"the week's Claude budget is spent (${spent:.2f} of ${budget:.0f}); Reels come first"
+    except Exception as e:  # budget unreadable: don't block, the Reels have their own guard
+        print("Claude budget check skipped:", e)
+    return True, None
+
+
+def parse_json(text):
+    m = re.search(r"\{.*\}|\[.*\]", text or "", re.S)
+    if not m:
+        return None
+    try:
+        return json.loads(m.group(0))
+    except ValueError:
+        return None
+
+
+def _log(res, seconds, step):
+    log = store.load(USAGE, {"runs": []})
+    log.setdefault("runs", []).append({
+        "at": store.iso(), "step": step, "model": settings()["model"],
+        "cost_usd": round(float(res.get("total_cost_usd") or 0), 3), "turns": res.get("num_turns"),
+        "seconds": round(seconds), "error": res.get("subtype") if res.get("is_error") else None})
+    log["runs"] = log["runs"][-200:]
+    store.save(USAGE, log)
+
+
+def claude_json(prompt, step, web=False, check=None):
+    """Ask Claude for JSON. Returns the parsed value, or raises so the caller can fall back."""
+    s = settings()
+    tools = "WebSearch,WebFetch" if web else ""
+    cmd = ["claude", "-p", prompt + "\n\nAnswer with ONLY the JSON, no other text.", "--output-format", "json",
+           "--max-turns", str(s["max_turns"] if web else 3), "--model", s["model"]]
+    cmd += ["--allowedTools", tools] if tools else []
+    cmd += ["--disallowedTools", "Bash,Read,Write,Edit,Glob,Grep,NotebookEdit,Task"]
+    env = {k: v for k, v in os.environ.items() if k not in ("GH_TOKEN", "GITHUB_TOKEN", "IG_TOKEN", "GEMINI_API_KEY")}
+    t0 = time.time()
+    with tempfile.TemporaryDirectory() as empty:  # nothing of the repo in reach
+        r = subprocess.run(cmd, cwd=empty, capture_output=True, text=True, env=env, timeout=s["minutes"] * 60)
+    try:
+        res = json.loads(r.stdout)
+    except ValueError:
+        raise RuntimeError(f"Claude gave no answer (exit {r.returncode}): {(r.stderr or r.stdout)[-300:]}")
+    _log(res, time.time() - t0, step)
+    if res.get("is_error"):
+        raise RuntimeError(f"Claude: {res.get('subtype')} {str(res.get('result'))[:200]}")
+    data = parse_json(res.get("result"))
+    if data is None or (check and not check(data)):
+        raise RuntimeError("Claude's answer was not the JSON asked for")
+    print(f"Claude ({step}): {time.time() - t0:.0f}s, ${float(res.get('total_cost_usd') or 0):.3f}")
+    return data
+
+
+def ask_json(prompt, step, check=None):
+    """Claude first, Gemini if Claude can't. Returns (data, engine)."""
+    ok, why = claude_ready()
+    if ok:
+        try:
+            return claude_json(prompt, step, check=check), "claude"
+        except Exception as e:
+            print(f"::warning::Claude failed at {step}, using Gemini: {e}")
+    else:
+        print(f"{step}: using Gemini ({why})")
+    import main
+    return main.gemini_json(prompt, check), "gemini"
+
+
+def week_cost(now=None):
+    now = now or store.now()
+    total = 0.0
+    for u in store.load(USAGE, {"runs": []}).get("runs", []):
+        try:
+            if now - dt.datetime.fromisoformat(u["at"]) < dt.timedelta(days=7):
+                total += float(u.get("cost_usd") or 0)
+        except Exception:
+            pass
+    return total

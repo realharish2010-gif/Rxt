@@ -320,7 +320,7 @@
     const used = (d.opportunities || []).filter((o) => o.status === "used");
     page.innerHTML = `
       <div class="page-head"><div><h1>Instagram <em>trend</em> intelligence</h1>
-        <p class="muted">Reel formats that are working on Instagram now, from viral accounts across niches and published Instagram trend write-ups, scored for RXT and turned into Reel ideas. Formats only: no news, holidays or search trends. ${cat.researched_at ? `Researched ${esc(ago(cat.researched_at))}` : "Not researched yet"}${(cat.accounts_checked || []).length ? ` · ${cat.accounts_checked.length} accounts read` : ""}.</p></div></div>
+        <p class="muted">Reel formats that are working on Instagram now, from viral accounts across niches and published Instagram trend write-ups, scored for RXT and turned into Reel ideas. Formats only: no news, holidays or search trends. ${cat.researched_at ? `Researched ${esc(ago(cat.researched_at))}` : "Not researched yet"}${(cat.accounts_checked || []).length ? ` · ${cat.accounts_checked.length} accounts read` : ""}${cat.engines && Object.keys(cat.engines).length ? ` · AI: ${esc([...new Set(Object.values(cat.engines))].map(cap).join(" + "))}` : ""}.</p></div></div>
       ${freshWarn(d.freshness, ["trends", "opportunities"])}${(cat.errors || []).length ? `<details class="small muted" style="margin-bottom:14px"><summary>${cat.errors.length} source note(s) from the last run</summary><ul>${cat.errors.map((e) => `<li>${esc(e)}</li>`).join("")}</ul></details>` : ""}
       <div id="tr-body"></div>`;
     if (!fm.length) {
