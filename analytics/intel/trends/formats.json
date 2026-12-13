@@ -34,23 +34,23 @@
    "structure": "Seemingly normal action unfolds, reality bends via clever jump-cut or set trick, creator casually continues.",
    "hook_pattern": "Unusual visual setup with immediate impossibility shown in motion.",
    "predicted": {
-    "instagram_relevance": 6,
-    "audience_relevance": 4,
-    "shareability": 6,
-    "save_potential": 3,
+    "instagram_relevance": 7,
+    "audience_relevance": 3,
+    "shareability": 5,
+    "save_potential": 2,
     "retention_potential": 7,
     "brand_compatibility": 6,
-    "ease_of_adaptation": 8,
-    "saturation": 5,
-    "fit_note": "Easy to animate in Blender, but translating optical tricks into practical, calm money advice feels forced."
+    "ease_of_adaptation": 6,
+    "saturation": 6,
+    "fit_note": "Animation suits impossible tricks, but a money lesson is hard to link to an illusion."
    },
    "observed": {
     "popularity": 2,
     "momentum": 9,
-    "freshness": 5
+    "freshness": 4
    },
    "stage": "emerging",
-   "score": 5.6,
+   "score": 5.2,
    "last_seen": "2026-12-13T06:06:48+00:00",
    "confidence": "medium"
   },
@@ -114,23 +114,23 @@
    "structure": "Comedian introduces premise on stage, delivers relatable observation, hits punchline followed by audience laughter.",
    "hook_pattern": "Deadpan relatable statement delivered directly on a stand-up stage.",
    "predicted": {
-    "instagram_relevance": 8,
-    "audience_relevance": 5,
+    "instagram_relevance": 6,
+    "audience_relevance": 6,
     "shareability": 6,
-    "save_potential": 2,
-    "retention_potential": 7,
-    "brand_compatibility": 5,
+    "save_potential": 3,
+    "retention_potential": 6,
+    "brand_compatibility": 6,
     "ease_of_adaptation": 4,
-    "saturation": 8,
-    "fit_note": "Buddy performing stand-up is possible, but lacks the organic narrative storytelling central to the brand."
+    "saturation": 7,
+    "fit_note": "Buddy could do a stage bit on money habits, but it depends on voice and timing."
    },
    "observed": {
     "popularity": 2,
     "momentum": 10,
-    "freshness": 2
+    "freshness": 3
    },
    "stage": "emerging",
-   "score": 5.3,
+   "score": 5.4,
    "last_seen": "2026-12-13T06:06:48+00:00",
    "confidence": "high"
   },
@@ -156,6 +156,15 @@
      "metric": "15.56x its account's usual likes+comments",
      "likes": 8731895,
      "comments": 51544
+    },
+    {
+     "kind": "observed",
+     "date": "2026-12-13T06:23:06+00:00",
+     "account": "khaby00",
+     "url": "https://www.instagram.com/reel/Dasx8ShCnYW/",
+     "metric": "4.48x its account's usual likes+comments",
+     "likes": 2508766,
+     "comments": 17478
     }
    ],
    "stage_history": [
@@ -167,24 +176,24 @@
    "structure": "Shows overcomplicated life hack or absurd video, cuts to silent deadpan reaction presenting the obvious simple solution.",
    "hook_pattern": "Clip of an over-engineered or absurd viral hack playing immediately.",
    "predicted": {
-    "instagram_relevance": 8,
-    "audience_relevance": 9,
-    "shareability": 8,
-    "save_potential": 7,
-    "retention_potential": 8,
-    "brand_compatibility": 9,
-    "ease_of_adaptation": 9,
-    "saturation": 7,
-    "fit_note": "Buddy silently debunking absurd money trends with simple, grounded financial habits works exceptionally well."
+    "instagram_relevance": 7,
+    "audience_relevance": 7,
+    "shareability": 7,
+    "save_potential": 6,
+    "retention_potential": 7,
+    "brand_compatibility": 7,
+    "ease_of_adaptation": 7,
+    "saturation": 5,
+    "fit_note": "Buddy deadpans at an overcomplicated money hack and shows the simple fix. This is a clear lesson."
    },
    "observed": {
     "popularity": 2,
-    "momentum": 9,
-    "freshness": 3
+    "momentum": 10,
+    "freshness": 5
    },
    "stage": "emerging",
-   "score": 7.1,
-   "last_seen": "2026-12-13T06:06:48+00:00",
+   "score": 6.5,
+   "last_seen": "2026-12-13T06:23:06+00:00",
    "confidence": "medium"
   },
   "ai-workflow-tutorial": {
@@ -229,15 +238,15 @@
    "structure": "Hook claiming a breakthrough capability, rapid screen demo showing workflow, CTA to comment a keyword for prompts/guide.",
    "hook_pattern": "Bold claim on video editing breakthrough paired with fast screen recording.",
    "predicted": {
-    "instagram_relevance": 8,
-    "audience_relevance": 2,
-    "shareability": 3,
-    "save_potential": 4,
+    "instagram_relevance": 6,
+    "audience_relevance": 3,
+    "shareability": 4,
+    "save_potential": 6,
     "retention_potential": 5,
-    "brand_compatibility": 2,
-    "ease_of_adaptation": 2,
+    "brand_compatibility": 3,
+    "ease_of_adaptation": 3,
     "saturation": 9,
-    "fit_note": "Irrelevant to everyday personal finance education and conflicts with RXT's character-driven animation style."
+    "fit_note": "Hype-driven, relies on screen demos, off-audience and off-brand."
    },
    "observed": {
     "popularity": 2,
@@ -245,7 +254,7 @@
     "freshness": 1
    },
    "stage": "emerging",
-   "score": 4.0,
+   "score": 4.4,
    "last_seen": "2026-12-13T06:06:48+00:00",
    "confidence": "medium"
   },
@@ -273,20 +282,20 @@
    "structure": "Host introduces extreme challenge and massive incentive, stages rapid escalation of tension, reveals climactic outcome.",
    "hook_pattern": "Loud, energetic premise statement with massive set piece visible.",
    "predicted": {
-    "instagram_relevance": 8,
-    "audience_relevance": 4,
+    "instagram_relevance": 7,
+    "audience_relevance": 3,
     "shareability": 6,
     "save_potential": 2,
-    "retention_potential": 7,
-    "brand_compatibility": 2,
-    "ease_of_adaptation": 5,
-    "saturation": 8,
-    "fit_note": "The sensationalist, high-stakes nature directly clashes with RXT's calm, trustworthy, hype-free educational mission."
+    "retention_potential": 8,
+    "brand_compatibility": 3,
+    "ease_of_adaptation": 4,
+    "saturation": 7,
+    "fit_note": "Escalating tension and big prizes clash with the calm, no-hype brand."
    },
    "observed": {
     "popularity": 2,
     "momentum": 7,
-    "freshness": 2
+    "freshness": 3
    },
    "stage": "emerging",
    "score": 4.6,
@@ -317,15 +326,15 @@
    "structure": "Presents cheap item/experience, contrasts directly with absurdly expensive version, tests features of both side by side.",
    "hook_pattern": "Split-screen or rapid cut contrasting low cost vs outrageous price.",
    "predicted": {
-    "instagram_relevance": 8,
-    "audience_relevance": 8,
-    "shareability": 8,
-    "save_potential": 7,
-    "retention_potential": 8,
-    "brand_compatibility": 8,
-    "ease_of_adaptation": 8,
+    "instagram_relevance": 7,
+    "audience_relevance": 6,
+    "shareability": 6,
+    "save_potential": 5,
+    "retention_potential": 7,
+    "brand_compatibility": 5,
+    "ease_of_adaptation": 6,
     "saturation": 7,
-    "fit_note": "Great visual vehicle for Buddy to highlight lifestyle inflation, smart spending, and practical value trade-offs."
+    "fit_note": "Cheap versus lavish suits animation and can teach value and spending, but it risks encouraging luxury."
    },
    "observed": {
     "popularity": 2,
@@ -333,7 +342,7 @@
     "freshness": 3
    },
    "stage": "emerging",
-   "score": 6.6,
+   "score": 5.4,
    "last_seen": "2026-12-13T06:06:48+00:00",
    "confidence": "low"
   },
@@ -370,15 +379,15 @@
    "structure": "Close-up hero shot of hardware/software feature, hands-on interaction showing animation, brief commentary on design execution.",
    "hook_pattern": "Macro crisp footage of phone screen interaction in motion.",
    "predicted": {
-    "instagram_relevance": 6,
+    "instagram_relevance": 5,
     "audience_relevance": 2,
-    "shareability": 2,
-    "save_potential": 2,
-    "retention_potential": 5,
-    "brand_compatibility": 3,
-    "ease_of_adaptation": 3,
+    "shareability": 3,
+    "save_potential": 3,
+    "retention_potential": 4,
+    "brand_compatibility": 4,
+    "ease_of_adaptation": 4,
     "saturation": 6,
-    "fit_note": "Tailored for consumer hardware tech, making it incompatible with financial literacy and character storytelling."
+    "fit_note": "Product-focused and has little connection to financial education."
    },
    "observed": {
     "popularity": 2,
@@ -386,7 +395,7 @@
     "freshness": 4
    },
    "stage": "emerging",
-   "score": 3.9,
+   "score": 4.1,
    "last_seen": "2026-12-13T06:06:48+00:00",
    "confidence": "medium"
   },
@@ -414,23 +423,23 @@
    "structure": "Presents a lineup of suspects, contestants interrogate or observe them, final reveal of who is the real expert.",
    "hook_pattern": "Host points at a lineup asking viewers to spot the expert.",
    "predicted": {
-    "instagram_relevance": 7,
-    "audience_relevance": 4,
-    "shareability": 5,
-    "save_potential": 2,
-    "retention_potential": 7,
-    "brand_compatibility": 5,
-    "ease_of_adaptation": 3,
-    "saturation": 7,
-    "fit_note": "Extremely labor-intensive to animate multiple cast members and dialogue for minimal educational payoff."
+    "instagram_relevance": 6,
+    "audience_relevance": 5,
+    "shareability": 6,
+    "save_potential": 3,
+    "retention_potential": 8,
+    "brand_compatibility": 6,
+    "ease_of_adaptation": 7,
+    "saturation": 3,
+    "fit_note": "Animated coins in a lineup, guess which one has an emergency fund. It is novel and engaging."
    },
    "observed": {
     "popularity": 2,
     "momentum": 7,
-    "freshness": 3
+    "freshness": 7
    },
    "stage": "emerging",
-   "score": 4.6,
+   "score": 5.7,
    "last_seen": "2026-12-13T06:06:48+00:00",
    "confidence": "low"
   },
@@ -458,23 +467,23 @@
    "structure": "Plays viral or cringe pop-culture clip, cuts to creator pausing and delivering a humorous roast or punchline.",
    "hook_pattern": "Hilarious or unhinged celebrity clip followed by deadpan reaction face.",
    "predicted": {
-    "instagram_relevance": 8,
-    "audience_relevance": 5,
-    "shareability": 7,
+    "instagram_relevance": 6,
+    "audience_relevance": 4,
+    "shareability": 6,
     "save_potential": 2,
-    "retention_potential": 7,
-    "brand_compatibility": 3,
-    "ease_of_adaptation": 5,
-    "saturation": 8,
-    "fit_note": "Roasting viral videos risks appearing cynical, violating the brand's calm, supportive, and trustworthy identity."
+    "retention_potential": 6,
+    "brand_compatibility": 4,
+    "ease_of_adaptation": 4,
+    "saturation": 7,
+    "fit_note": "Needs viral clips of real people, and roasting conflicts with the calm, trustworthy tone."
    },
    "observed": {
     "popularity": 2,
     "momentum": 7,
-    "freshness": 2
+    "freshness": 3
    },
    "stage": "emerging",
-   "score": 4.9,
+   "score": 4.5,
    "last_seen": "2026-12-13T06:06:48+00:00",
    "confidence": "low"
   },
@@ -512,22 +521,22 @@
    "hook_pattern": "Everyday relatable struggle depicted instantly through exaggerated body language.",
    "predicted": {
     "instagram_relevance": 8,
-    "audience_relevance": 9,
-    "shareability": 9,
-    "save_potential": 6,
-    "retention_potential": 8,
-    "brand_compatibility": 9,
+    "audience_relevance": 8,
+    "shareability": 8,
+    "save_potential": 4,
+    "retention_potential": 7,
+    "brand_compatibility": 7,
     "ease_of_adaptation": 9,
-    "saturation": 6,
-    "fit_note": "Perfect for Buddy experiencing visual money struggles like unexpected bills before delivering a simple lesson."
+    "saturation": 5,
+    "fit_note": "Buddy wordlessly struggles with bills or impulse buys. It is perfect for 3D animation and ends with a lesson."
    },
    "observed": {
     "popularity": 2,
     "momentum": 9,
-    "freshness": 4
+    "freshness": 5
    },
    "stage": "emerging",
-   "score": 7.3,
+   "score": 6.7,
    "last_seen": "2026-12-13T06:06:48+00:00",
    "confidence": "medium"
   },
@@ -573,15 +582,15 @@
    "structure": "Contrarian hook about tech giant strategy, explains the hidden monetization model, shares takeaway on who really profits.",
    "hook_pattern": "Contrarian statement claiming a famous company is playing a completely different game.",
    "predicted": {
-    "instagram_relevance": 7,
-    "audience_relevance": 6,
-    "shareability": 6,
-    "save_potential": 7,
-    "retention_potential": 7,
-    "brand_compatibility": 7,
-    "ease_of_adaptation": 6,
+    "instagram_relevance": 6,
+    "audience_relevance": 5,
+    "shareability": 5,
+    "save_potential": 6,
+    "retention_potential": 6,
+    "brand_compatibility": 5,
+    "ease_of_adaptation": 5,
     "saturation": 7,
-    "fit_note": "Good for explaining hidden banking fees, but risks drifting too far from basic personal budgeting."
+    "fit_note": "Explaining how companies profit can teach money literacy, but contrarian hooks risk hype."
    },
    "observed": {
     "popularity": 2,
@@ -589,7 +598,7 @@
     "freshness": 3
    },
    "stage": "emerging",
-   "score": 6.1,
+   "score": 5.3,
    "last_seen": "2026-12-13T06:06:48+00:00",
    "confidence": "medium"
   },
@@ -617,15 +626,15 @@
    "structure": "Rapid montage of chaotic lifestyle clips, casual banter among friends, ending on an upbeat teaser for full video.",
    "hook_pattern": "Fast-paced montage of backstage banter and chaotic behind-the-scenes moments.",
    "predicted": {
-    "instagram_relevance": 7,
-    "audience_relevance": 2,
-    "shareability": 3,
+    "instagram_relevance": 5,
+    "audience_relevance": 3,
+    "shareability": 4,
     "save_potential": 1,
     "retention_potential": 5,
-    "brand_compatibility": 3,
+    "brand_compatibility": 4,
     "ease_of_adaptation": 2,
     "saturation": 8,
-    "fit_note": "Requires live-action lifestyle footage, directly violating the account's 100% 3D animated mascot constraint."
+    "fit_note": "Relies on live-action lifestyle footage and friends, and has no space for a lesson."
    },
    "observed": {
     "popularity": 2,
@@ -633,7 +642,7 @@
     "freshness": 2
    },
    "stage": "emerging",
-   "score": 3.5,
+   "score": 3.7,
    "last_seen": "2026-12-13T06:06:48+00:00",
    "confidence": "low"
   },
@@ -659,6 +668,15 @@
      "metric": "5.32x its account's usual likes+comments",
      "likes": 5429,
      "comments": 51
+    },
+    {
+     "kind": "observed",
+     "date": "2026-12-13T06:23:06+00:00",
+     "account": "filtercopy",
+     "url": "https://www.instagram.com/reel/Dgr-1SsoRb6/",
+     "metric": "4.3x its account's usual likes+comments",
+     "likes": 3647,
+     "comments": 38
     }
    ],
    "stage_history": [
@@ -670,24 +688,24 @@
    "structure": "Establishes chaotic institutional setting, creator plays exaggerated character encountering awkward obstacle, finishes on dramatic punchline.",
    "hook_pattern": "Aggressive character confrontation delivered directly to the camera.",
    "predicted": {
-    "instagram_relevance": 9,
-    "audience_relevance": 9,
-    "shareability": 9,
-    "save_potential": 7,
-    "retention_potential": 9,
-    "brand_compatibility": 9,
-    "ease_of_adaptation": 9,
-    "saturation": 8,
-    "fit_note": "Buddy navigating awkward everyday money scenarios provides high comedic retention paired with an actionable lesson."
+    "instagram_relevance": 8,
+    "audience_relevance": 7,
+    "shareability": 8,
+    "save_potential": 3,
+    "retention_potential": 7,
+    "brand_compatibility": 7,
+    "ease_of_adaptation": 7,
+    "saturation": 7,
+    "fit_note": "Buddy faces an awkward money moment, like a bank queue or a surprise bill. It is relatable and animatable."
    },
    "observed": {
     "popularity": 4,
-    "momentum": 9,
-    "freshness": 2
+    "momentum": 10,
+    "freshness": 3
    },
    "stage": "emerging",
-   "score": 7.6,
-   "last_seen": "2026-12-13T06:06:48+00:00",
+   "score": 6.6,
+   "last_seen": "2026-12-13T06:23:06+00:00",
    "confidence": "medium"
   },
   "celebrity-debate-interview": {
@@ -714,23 +732,23 @@
    "structure": "Host poses polarizing everyday question to two celebrities, guests argue their conflicting stances, comedic banter ensues.",
    "hook_pattern": "Relatable polarizing question asked to famous actors sitting opposite each other.",
    "predicted": {
-    "instagram_relevance": 7,
-    "audience_relevance": 2,
-    "shareability": 4,
-    "save_potential": 1,
-    "retention_potential": 6,
-    "brand_compatibility": 2,
-    "ease_of_adaptation": 1,
-    "saturation": 7,
-    "fit_note": "Infeasible given the brand's animated mascot constraint and total absence of live-action human guests."
+    "instagram_relevance": 5,
+    "audience_relevance": 4,
+    "shareability": 5,
+    "save_potential": 2,
+    "retention_potential": 5,
+    "brand_compatibility": 3,
+    "ease_of_adaptation": 3,
+    "saturation": 6,
+    "fit_note": "Real celebrities are not possible. Mascot debaters like Saver versus Spender could work, but it is a stretch."
    },
    "observed": {
     "popularity": 2,
     "momentum": 7,
-    "freshness": 3
+    "freshness": 4
    },
    "stage": "emerging",
-   "score": 3.6,
+   "score": 4.1,
    "last_seen": "2026-12-13T06:06:48+00:00",
    "confidence": "low"
   },
@@ -758,23 +776,23 @@
    "structure": "Shows polished final visual effect, cuts behind the camera to expose the practical rigs and crew coordination.",
    "hook_pattern": "Side-by-side clip comparing the polished illusion with raw reality.",
    "predicted": {
-    "instagram_relevance": 7,
-    "audience_relevance": 4,
-    "shareability": 5,
-    "save_potential": 4,
-    "retention_potential": 7,
-    "brand_compatibility": 8,
-    "ease_of_adaptation": 7,
-    "saturation": 5,
-    "fit_note": "Highlights Blender craft nicely, but attracts 3D animators rather than everyday people needing financial help."
+    "instagram_relevance": 5,
+    "audience_relevance": 2,
+    "shareability": 3,
+    "save_potential": 2,
+    "retention_potential": 5,
+    "brand_compatibility": 6,
+    "ease_of_adaptation": 5,
+    "saturation": 4,
+    "fit_note": "A Blender breakdown is interesting but does not deliver a money lesson for the audience."
    },
    "observed": {
     "popularity": 2,
     "momentum": 7,
-    "freshness": 5
+    "freshness": 6
    },
    "stage": "emerging",
-   "score": 5.6,
+   "score": 4.3,
    "last_seen": "2026-12-13T06:06:48+00:00",
    "confidence": "low"
   },
@@ -811,23 +829,23 @@
    "structure": "Curated highlight scene from comedy series featuring eccentric characters, escalating verbal conflict, comedic resolution.",
    "hook_pattern": "High-energy comedic character outburst opening the scene.",
    "predicted": {
-    "instagram_relevance": 8,
-    "audience_relevance": 9,
-    "shareability": 9,
-    "save_potential": 7,
-    "retention_potential": 9,
-    "brand_compatibility": 9,
-    "ease_of_adaptation": 9,
-    "saturation": 6,
-    "fit_note": "Matches RXT's core format seamlessly: character-led 3D animated story resolving into a clear money takeaway."
+    "instagram_relevance": 6,
+    "audience_relevance": 6,
+    "shareability": 6,
+    "save_potential": 3,
+    "retention_potential": 7,
+    "brand_compatibility": 7,
+    "ease_of_adaptation": 7,
+    "saturation": 5,
+    "fit_note": "Animated Buddy mini-episodes with quirky characters carry a lesson well, but they take effort and need dialogue."
    },
    "observed": {
     "popularity": 2,
     "momentum": 9,
-    "freshness": 4
+    "freshness": 5
    },
    "stage": "emerging",
-   "score": 7.4,
+   "score": 5.9,
    "last_seen": "2026-12-13T06:06:48+00:00",
    "confidence": "medium"
   },
@@ -855,24 +873,429 @@
    "structure": "Presenter announces top tools for a future use-case, rapidly showcases items with on-screen text, offers resource link via comments.",
    "hook_pattern": "Bold future-proof statement urging viewers to save these specific AI tools.",
    "predicted": {
-    "instagram_relevance": 7,
-    "audience_relevance": 7,
-    "shareability": 6,
-    "save_potential": 9,
-    "retention_potential": 6,
-    "brand_compatibility": 7,
-    "ease_of_adaptation": 5,
-    "saturation": 9,
-    "fit_note": "High save potential for budgeting apps, but awkward to translate into a narrative 3D animation."
+    "instagram_relevance": 6,
+    "audience_relevance": 6,
+    "shareability": 5,
+    "save_potential": 8,
+    "retention_potential": 5,
+    "brand_compatibility": 5,
+    "ease_of_adaptation": 6,
+    "saturation": 8,
+    "fit_note": "Money-tool lists get saved, but they risk reading as product promotion and are saturated."
    },
    "observed": {
     "popularity": 2,
     "momentum": 7,
-    "freshness": 1
+    "freshness": 2
    },
    "stage": "emerging",
-   "score": 5.6,
+   "score": 5.1,
    "last_seen": "2026-12-13T06:06:48+00:00",
+   "confidence": "low"
+  },
+  "numbered-stages-storytelling-template": {
+   "id": "numbered-stages-storytelling-template",
+   "name": "numbered stages storytelling template",
+   "first_seen": "2026-12-13T06:23:06+00:00",
+   "evidence": [
+    {
+     "kind": "reported",
+     "date": "2026-12-13T06:23:06+00:00",
+     "claim": "A December trend post describes a '5 Stages of Being' storytelling template: a text-opening Reel followed by numbered clips.",
+     "source": "Instagram Trends: December 2026 — Updated Weekly",
+     "url": "https://newengen.com/insights/instagram-trends/"
+    }
+   ],
+   "stage_history": [
+    {
+     "stage": "emerging",
+     "date": "2026-12-13T06:23:06+00:00"
+    }
+   ],
+   "structure": "Text-opening hook states the premise, then numbered clips show each stage (for example '5 Stages of...'), ending on a relatable punchline.",
+   "why": "Numbering creates a curiosity loop and an obvious payoff. Relatable stages prompt viewers to send it to friends.",
+   "hook_pattern": "On-screen text: 'The 5 stages of being...'",
+   "editing": "Fast cuts per numbered stage, bold text overlays, same sound throughout",
+   "stage_hint": "emerging",
+   "predicted": {
+    "instagram_relevance": 8,
+    "audience_relevance": 8,
+    "shareability": 8,
+    "save_potential": 6,
+    "retention_potential": 8,
+    "brand_compatibility": 8,
+    "ease_of_adaptation": 9,
+    "saturation": 5,
+    "fit_note": "Buddy goes through '5 stages of building an emergency fund'. Numbering hooks viewers and the payoff is a lesson."
+   },
+   "observed": {
+    "popularity": 1,
+    "momentum": 7,
+    "freshness": 5
+   },
+   "stage": "emerging",
+   "score": 6.7,
+   "last_seen": "2026-12-13T06:23:06+00:00",
+   "confidence": "low"
+  },
+  "carousel-with-music-reels-eligible-carousel": {
+   "id": "carousel-with-music-reels-eligible-carousel",
+   "name": "carousel with music (Reels-eligible carousel)",
+   "first_seen": "2026-12-13T06:23:06+00:00",
+   "evidence": [
+    {
+     "kind": "reported",
+     "date": "2026-12-13T06:23:06+00:00",
+     "claim": "Mosseri says carousels with music can appear in the Reels viewer, and an unswiped carousel may be re-shown from slide two.",
+     "source": "Instagram carousels get more reach: 3 reasons from Adam Mosseri",
+     "url": "https://www.clicky.co.uk/blog/instagram-carousels-reach-mosseri"
+    }
+   ],
+   "stage_history": [
+    {
+     "stage": "emerging",
+     "date": "2026-12-13T06:23:06+00:00"
+    }
+   ],
+   "structure": "Strong first-slide hook, 5-7 swipeable slides with one idea each, a payoff or CTA on the last slide, with music added.",
+   "why": "Music makes carousels eligible for the Reels viewer. Instagram can also re-serve unswiped carousels starting at slide two.",
+   "hook_pattern": "Bold promise headline on slide one",
+   "editing": "Consistent template, big text, swipe cues, music added",
+   "stage_hint": "growing",
+   "predicted": {
+    "instagram_relevance": 7,
+    "audience_relevance": 8,
+    "shareability": 6,
+    "save_potential": 9,
+    "retention_potential": 6,
+    "brand_compatibility": 8,
+    "ease_of_adaptation": 6,
+    "saturation": 6,
+    "fit_note": "Swipeable money tips with Buddy art. It is highly saveable, but the brief calls for animated Reels and trending audio is ruled out."
+   },
+   "observed": {
+    "popularity": 1,
+    "momentum": 7,
+    "freshness": 4
+   },
+   "stage": "emerging",
+   "score": 6.0,
+   "last_seen": "2026-12-13T06:23:06+00:00",
+   "confidence": "low"
+  },
+  "reel-to-carousel-repurposing": {
+   "id": "reel-to-carousel-repurposing",
+   "name": "reel-to-carousel repurposing",
+   "first_seen": "2026-12-13T06:23:06+00:00",
+   "evidence": [
+    {
+     "kind": "reported",
+     "date": "2026-12-13T06:23:06+00:00",
+     "claim": "Mosseri reportedly suggested turning a successful Reel into a carousel, or explaining a carousel's idea on camera.",
+     "source": "Instagram's CEO: three ways to repurpose a successful Reel",
+     "url": "https://heymark.ai/en/guides/adam-mosseri-repurpose-instagram-reels/"
+    }
+   ],
+   "stage_history": [
+    {
+     "stage": "emerging",
+     "date": "2026-12-13T06:23:06+00:00"
+    }
+   ],
+   "structure": "Take a winning Reel and rebuild its idea as a carousel. Alternatively, explain a carousel's idea on camera as a Reel.",
+   "why": "Reuses a proven idea for a second audience. The carousel drives saves and the Reel drives reach.",
+   "hook_pattern": "Same proven hook, restated in the new format",
+   "editing": "Reel key frames become slides, or slides become on-screen text beats",
+   "stage_hint": "growing",
+   "predicted": {
+    "instagram_relevance": 7,
+    "audience_relevance": 8,
+    "shareability": 6,
+    "save_potential": 8,
+    "retention_potential": 6,
+    "brand_compatibility": 8,
+    "ease_of_adaptation": 8,
+    "saturation": 4,
+    "fit_note": "Turning Buddy Reels into lesson carousels reuses assets and adds saves."
+   },
+   "observed": {
+    "popularity": 1,
+    "momentum": 7,
+    "freshness": 6
+   },
+   "stage": "emerging",
+   "score": 6.3,
+   "last_seen": "2026-12-13T06:23:06+00:00",
+   "confidence": "low"
+  },
+  "carousel-save-and-share-strategy": {
+   "id": "carousel-save-and-share-strategy",
+   "name": "carousel save-and-share strategy",
+   "first_seen": "2026-12-13T06:23:06+00:00",
+   "evidence": [
+    {
+     "kind": "reported",
+     "date": "2026-12-13T06:23:06+00:00",
+     "claim": "Carousels are reported to be beating Reels on views at every account size, with saves and shares driving the gap.",
+     "source": "Carousels are beating Reels on Instagram at every account size",
+     "url": "https://thisweekinsocialmedia.com/p/instagram-carousels-vs-reels-views"
+    }
+   ],
+   "stage_history": [
+    {
+     "stage": "emerging",
+     "date": "2026-12-13T06:23:06+00:00"
+    }
+   ],
+   "structure": "Hook slide, then a value-dense checklist or framework, then a recap slide that prompts a save or send.",
+   "why": "Saves signal value and sends signal shareability. Carousels reportedly beat Reels on engagement at every account size.",
+   "hook_pattern": "Cover slide with a specific outcome promise",
+   "editing": "Uniform design, one idea per slide, progress cues",
+   "stage_hint": "popular",
+   "predicted": {
+    "instagram_relevance": 7,
+    "audience_relevance": 9,
+    "shareability": 7,
+    "save_potential": 10,
+    "retention_potential": 5,
+    "brand_compatibility": 9,
+    "ease_of_adaptation": 6,
+    "saturation": 7,
+    "fit_note": "Checklists such as budgeting steps are highly saveable and trustworthy, but the format is not an animated Reel."
+   },
+   "observed": {
+    "popularity": 1,
+    "momentum": 7,
+    "freshness": 3
+   },
+   "stage": "emerging",
+   "score": 6.2,
+   "last_seen": "2026-12-13T06:23:06+00:00",
+   "confidence": "low"
+  },
+  "send-worthy-relatable-reel": {
+   "id": "send-worthy-relatable-reel",
+   "name": "send-worthy relatable Reel",
+   "first_seen": "2026-12-13T06:23:06+00:00",
+   "evidence": [
+    {
+     "kind": "reported",
+     "date": "2026-12-13T06:23:06+00:00",
+     "claim": "Mosseri names watch time, likes per reach and sends per reach as the top ranking signals.",
+     "source": "Head Of Instagram Reveals Algorithm Tips For 2025",
+     "url": "https://www.inman.com/2025/03/07/head-of-instagram-reveals-secrets-to-social-media-success/"
+    }
+   ],
+   "stage_history": [
+    {
+     "stage": "emerging",
+     "date": "2026-12-13T06:23:06+00:00"
+    }
+   ],
+   "structure": "Open on a pain point or relatable moment, deliver an 'this is so us' payoff, and make it obviously suited to tagging or DMing a friend.",
+   "why": "Sends per reach is a top ranking signal. Content that makes viewers think of a specific person gets shared.",
+   "hook_pattern": "Send this to someone who...",
+   "editing": "Tight cuts, captions on screen, short loopable runtime",
+   "stage_hint": "popular",
+   "predicted": {
+    "instagram_relevance": 9,
+    "audience_relevance": 8,
+    "shareability": 9,
+    "save_potential": 5,
+    "retention_potential": 7,
+    "brand_compatibility": 8,
+    "ease_of_adaptation": 8,
+    "saturation": 6,
+    "fit_note": "Buddy in a 'this is so us' money moment, such as splitting bills, which people send to a friend."
+   },
+   "observed": {
+    "popularity": 1,
+    "momentum": 7,
+    "freshness": 4
+   },
+   "stage": "emerging",
+   "score": 6.5,
+   "last_seen": "2026-12-13T06:23:06+00:00",
+   "confidence": "low"
+  },
+  "grwm-and-outfit-transition": {
+   "id": "grwm-and-outfit-transition",
+   "name": "GRWM and outfit transition",
+   "first_seen": "2026-12-13T06:23:06+00:00",
+   "evidence": [
+    {
+     "kind": "reported",
+     "date": "2026-12-13T06:23:06+00:00",
+     "claim": "Trend roundups list GRWM and outfit transitions among the formats getting reach.",
+     "source": "Top 12 Instagram Reels Trends to Try in 2026 for More Views",
+     "url": "https://influish.com/blog/instagram-reels-trends-2026"
+    }
+   ],
+   "stage_history": [
+    {
+     "stage": "emerging",
+     "date": "2026-12-13T06:23:06+00:00"
+    }
+   ],
+   "structure": "Hook on the finished look or a transition cue, then a quick sequence of steps or outfit changes, ending on the reveal.",
+   "why": "The visual payoff and the satisfying transition drive rewatches.",
+   "hook_pattern": "Final look flashed in the first second",
+   "editing": "Snap, whip or hand-cover transitions, beat-synced cuts",
+   "stage_hint": "popular",
+   "predicted": {
+    "instagram_relevance": 6,
+    "audience_relevance": 2,
+    "shareability": 4,
+    "save_potential": 2,
+    "retention_potential": 6,
+    "brand_compatibility": 4,
+    "ease_of_adaptation": 4,
+    "saturation": 8,
+    "fit_note": "Fashion and live-action driven. Buddy can transform, but the link to money is weak."
+   },
+   "observed": {
+    "popularity": 1,
+    "momentum": 7,
+    "freshness": 2
+   },
+   "stage": "emerging",
+   "score": 3.9,
+   "last_seen": "2026-12-13T06:23:06+00:00",
+   "confidence": "low"
+  },
+  "before-and-after-split-screen": {
+   "id": "before-and-after-split-screen",
+   "name": "before-and-after split-screen",
+   "first_seen": "2026-12-13T06:23:06+00:00",
+   "evidence": [
+    {
+     "kind": "reported",
+     "date": "2026-12-13T06:23:06+00:00",
+     "claim": "Before-and-after and split-screen comparisons are listed among the recurring formats earning reach.",
+     "source": "Instagram Reels Trends 2026: 8 Formats That Get More Reach",
+     "url": "https://sociolyzer.com/blog/instagram-reels-trends/"
+    }
+   ],
+   "stage_history": [
+    {
+     "stage": "emerging",
+     "date": "2026-12-13T06:23:06+00:00"
+    }
+   ],
+   "structure": "Show the 'before' state, run a quick process montage, then reveal the 'after' with a side-by-side comparison.",
+   "why": "The viewer waits for the reveal, and the comparison invites a rewatch to check the difference.",
+   "hook_pattern": "Before shot with the text 'wait for the after'",
+   "editing": "Split-screen or wipe reveal, time-lapse middle",
+   "stage_hint": "popular",
+   "predicted": {
+    "instagram_relevance": 7,
+    "audience_relevance": 7,
+    "shareability": 6,
+    "save_potential": 6,
+    "retention_potential": 7,
+    "brand_compatibility": 6,
+    "ease_of_adaptation": 8,
+    "saturation": 5,
+    "fit_note": "Messy finances versus an organized budget, shown in 3D. Avoid exaggerated results claims."
+   },
+   "observed": {
+    "popularity": 1,
+    "momentum": 7,
+    "freshness": 5
+   },
+   "stage": "emerging",
+   "score": 5.9,
+   "last_seen": "2026-12-13T06:23:06+00:00",
+   "confidence": "low"
+  },
+  "text-first-hook-explainer-sound-off-optimized": {
+   "id": "text-first-hook-explainer-sound-off-optimized",
+   "name": "text-first hook explainer (sound-off optimized)",
+   "first_seen": "2026-12-13T06:23:06+00:00",
+   "evidence": [
+    {
+     "kind": "reported",
+     "date": "2026-12-13T06:23:06+00:00",
+     "claim": "Sources say the first 2-3 seconds decide most of the outcome and that captions matter because many viewers watch muted.",
+     "source": "Instagram Reels Guide 2026: Algorithm, Growth & Monetization",
+     "url": "https://invideo.io/blog/instagram-reels-guide/"
+    }
+   ],
+   "stage_history": [
+    {
+     "stage": "emerging",
+     "date": "2026-12-13T06:23:06+00:00"
+    }
+   ],
+   "structure": "A 2-3 second clear promise or surprising statement as text, then fast value delivery with captions, ending on a loopable close.",
+   "why": "The first 2-3 seconds decide retention, and many viewers watch without sound.",
+   "hook_pattern": "Surprising statement or clear promise in the first 3 seconds",
+   "editing": "Large captions, jump cuts, visual interrupt at the start",
+   "stage_hint": "popular",
+   "predicted": {
+    "instagram_relevance": 8,
+    "audience_relevance": 8,
+    "shareability": 6,
+    "save_potential": 8,
+    "retention_potential": 7,
+    "brand_compatibility": 8,
+    "ease_of_adaptation": 8,
+    "saturation": 7,
+    "fit_note": "A clear text hook, then Buddy explains with captions. It works with sound off and carries a clear lesson."
+   },
+   "observed": {
+    "popularity": 1,
+    "momentum": 7,
+    "freshness": 3
+   },
+   "stage": "emerging",
+   "score": 6.2,
+   "last_seen": "2026-12-13T06:23:06+00:00",
+   "confidence": "low"
+  },
+  "year-end-recap-and-reaction-meme": {
+   "id": "year-end-recap-and-reaction-meme",
+   "name": "year-end recap and reaction meme",
+   "first_seen": "2026-12-13T06:23:06+00:00",
+   "evidence": [
+    {
+     "kind": "reported",
+     "date": "2026-12-13T06:23:06+00:00",
+     "claim": "Trend roundups list year-end recap and reaction memes among the formats currently getting reach.",
+     "source": "Instagram Reel Trends 2026: Formats & Ideas That Are Getting Reach Right Now",
+     "url": "https://insights.vaizle.com/instagram-reel-trends/"
+    }
+   ],
+   "stage_history": [
+    {
+     "stage": "emerging",
+     "date": "2026-12-13T06:23:06+00:00"
+    }
+   ],
+   "structure": "Setup text names a year-end situation, then rapid clips or memes react to it, ending on a shareable punchline.",
+   "why": "Everyone has a shared reference point, so viewers tag friends and rewatch for the jokes.",
+   "hook_pattern": "Text overlay: 'My year in one Reel'",
+   "editing": "Rapid montage cuts, meme inserts, captions",
+   "stage_hint": "emerging",
+   "predicted": {
+    "instagram_relevance": 7,
+    "audience_relevance": 6,
+    "shareability": 7,
+    "save_potential": 3,
+    "retention_potential": 6,
+    "brand_compatibility": 6,
+    "ease_of_adaptation": 6,
+    "saturation": 6,
+    "fit_note": "A seasonal hook for holiday spending and year-end money check-ins. It is timely, but memes often use trending clips and audio."
+   },
+   "observed": {
+    "popularity": 1,
+    "momentum": 7,
+    "freshness": 4
+   },
+   "stage": "emerging",
+   "score": 5.3,
+   "last_seen": "2026-12-13T06:23:06+00:00",
    "confidence": "low"
   }
  },
@@ -896,11 +1319,8 @@
   "zachking",
   "zakirkhan_208"
  ],
- "researched_at": "2026-12-13T06:06:48+00:00",
- "errors": [
-  "@warikoo: Invalid user id",
-  "Web research: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. ', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}]}}"
- ],
+ "researched_at": "2026-12-13T06:23:06+00:00",
+ "errors": [],
  "factors": {
   "instagram_relevance": "predicted",
   "popularity": "observed",
@@ -913,5 +1333,48 @@
   "freshness": "predicted",
   "ease_of_adaptation": "predicted"
  },
- "updated": "2026-12-13T06:08:47+00:00"
+ "updated": "2026-12-13T06:24:30+00:00",
+ "sources_last_run": [
+  {
+   "url": "https://newengen.com/insights/instagram-trends/",
+   "title": "Instagram Trends: December 2026 — Updated Weekly"
+  },
+  {
+   "url": "https://www.clicky.co.uk/blog/instagram-carousels-reach-mosseri",
+   "title": "Instagram carousels get more reach: 3 reasons from Adam Mosseri"
+  },
+  {
+   "url": "https://heymark.ai/en/guides/adam-mosseri-repurpose-instagram-reels/",
+   "title": "Instagram's CEO: three ways to repurpose a successful Reel"
+  },
+  {
+   "url": "https://thisweekinsocialmedia.com/p/instagram-carousels-vs-reels-views",
+   "title": "Carousels are beating Reels on Instagram at every account size"
+  },
+  {
+   "url": "https://www.inman.com/2025/03/07/head-of-instagram-reveals-secrets-to-social-media-success/",
+   "title": "Head Of Instagram Reveals Algorithm Tips For 2025"
+  },
+  {
+   "url": "https://influish.com/blog/instagram-reels-trends-2026",
+   "title": "Top 12 Instagram Reels Trends to Try in 2026 for More Views"
+  },
+  {
+   "url": "https://sociolyzer.com/blog/instagram-reels-trends/",
+   "title": "Instagram Reels Trends 2026: 8 Formats That Get More Reach"
+  },
+  {
+   "url": "https://invideo.io/blog/instagram-reels-guide/",
+   "title": "Instagram Reels Guide 2026: Algorithm, Growth & Monetization"
+  },
+  {
+   "url": "https://insights.vaizle.com/instagram-reel-trends/",
+   "title": "Instagram Reel Trends 2026: Formats & Ideas That Are Getting Reach Right Now"
+  }
+ ],
+ "engines": {
+  "classify": "claude",
+  "research": "claude",
+  "scoring": "claude"
+ }
 }

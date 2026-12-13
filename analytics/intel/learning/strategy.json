@@ -2,39 +2,16 @@
  "schema": 1,
  "version": "20261213",
  "reels_used": 27,
- "levers": {
-  "topic_cluster": {
-   "lean in": [
-    {
-     "option": "investing and compounding",
-     "goal": "views",
-     "estimate": 1.42,
-     "n": 5,
-     "confidence": "medium",
-     "range80": [
-      1.01,
-      2.0
-     ],
-     "posts": [
-      "18156677518542150",
-      "18171874225468938",
-      "17953733442357295",
-      "17984850567155798",
-      "18081834407726962"
-     ]
-    }
-   ]
-  }
- },
+ "levers": {},
  "tests": [
   {
    "lever": "hook_type",
-   "option": "shocking number",
-   "reels_so_far": 0
+   "option": "pov",
+   "reels_so_far": 1
   },
   {
    "lever": "hook_type",
-   "option": "pov",
+   "option": "myth to bust",
    "reels_so_far": 1
   },
   {
@@ -53,13 +30,21 @@
    "reels_so_far": 0
   },
   {
-   "lever": "cta_type",
-   "option": "agree or disagree",
+   "lever": "length_band",
+   "option": "under 20 s",
    "reels_so_far": 0
   }
  ],
  "genres": {
+  "big-number": {
+   "reels": 1,
+   "levers": []
+  },
   "desi-family-drama": {
+   "reels": 1,
+   "levers": []
+  },
+  "hot-take": {
    "reels": 1,
    "levers": []
   },
@@ -79,23 +64,15 @@
    "reels": 1,
    "levers": []
   },
-  "relatable-skit": {
-   "reels": 1,
-   "levers": []
-  },
-  "big-number": {
-   "reels": 1,
-   "levers": []
-  },
-  "hot-take": {
-   "reels": 1,
-   "levers": []
-  },
   "plot-twist": {
    "reels": 1,
    "levers": []
   },
   "red-flag-green-flag": {
+   "reels": 1,
+   "levers": []
+  },
+  "relatable-skit": {
    "reels": 1,
    "levers": []
   },
@@ -183,5 +160,5 @@
   }
  ],
  "explore_share": 0.33,
- "updated": "2026-12-13T06:06:48+00:00"
+ "updated": "2026-12-13T06:23:06+00:00"
 }
