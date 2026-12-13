@@ -1,0 +1,917 @@
+{
+ "schema": 1,
+ "formats": {
+  "visual-illusion-trick": {
+   "id": "visual-illusion-trick",
+   "name": "visual illusion trick",
+   "first_seen": "2026-12-13T06:06:48+00:00",
+   "evidence": [
+    {
+     "kind": "observed",
+     "date": "2026-12-13T06:06:48+00:00",
+     "account": "zachking",
+     "url": "https://www.instagram.com/reel/Dgw7LLTNfj8/",
+     "metric": "82.29x its account's usual likes+comments",
+     "likes": 3186576,
+     "comments": 10832
+    },
+    {
+     "kind": "observed",
+     "date": "2026-12-13T06:06:48+00:00",
+     "account": "zachking",
+     "url": "https://www.instagram.com/reel/DgsXyxexfwo/",
+     "metric": "5.51x its account's usual likes+comments",
+     "likes": 213084,
+     "comments": 842
+    }
+   ],
+   "stage_history": [
+    {
+     "stage": "emerging",
+     "date": "2026-12-13T06:06:48+00:00"
+    }
+   ],
+   "structure": "Seemingly normal action unfolds, reality bends via clever jump-cut or set trick, creator casually continues.",
+   "hook_pattern": "Unusual visual setup with immediate impossibility shown in motion.",
+   "predicted": {
+    "instagram_relevance": 6,
+    "audience_relevance": 4,
+    "shareability": 6,
+    "save_potential": 3,
+    "retention_potential": 7,
+    "brand_compatibility": 6,
+    "ease_of_adaptation": 8,
+    "saturation": 5,
+    "fit_note": "Easy to animate in Blender, but translating optical tricks into practical, calm money advice feels forced."
+   },
+   "observed": {
+    "popularity": 2,
+    "momentum": 9,
+    "freshness": 5
+   },
+   "stage": "emerging",
+   "score": 5.6,
+   "last_seen": "2026-12-13T06:06:48+00:00",
+   "confidence": "medium"
+  },
+  "stand-up-comedy-clip": {
+   "id": "stand-up-comedy-clip",
+   "name": "stand-up comedy clip",
+   "first_seen": "2026-12-13T06:06:48+00:00",
+   "evidence": [
+    {
+     "kind": "observed",
+     "date": "2026-12-13T06:06:48+00:00",
+     "account": "zakirkhan_208",
+     "url": "https://www.instagram.com/reel/DXFA4y6k7OT/",
+     "metric": "33.56x its account's usual likes+comments",
+     "likes": 1741925,
+     "comments": 3460
+    },
+    {
+     "kind": "observed",
+     "date": "2026-12-13T06:06:48+00:00",
+     "account": "zakirkhan_208",
+     "url": "https://www.instagram.com/reel/DW-8X6gE2RU/",
+     "metric": "7.74x its account's usual likes+comments",
+     "likes": 398564,
+     "comments": 1904
+    },
+    {
+     "kind": "observed",
+     "date": "2026-12-13T06:06:48+00:00",
+     "account": "zakirkhan_208",
+     "url": "https://www.instagram.com/reel/Dd1qYQMMUGG/",
+     "metric": "7.46x its account's usual likes+comments",
+     "likes": 372778,
+     "comments": 5667
+    },
+    {
+     "kind": "observed",
+     "date": "2026-12-13T06:06:48+00:00",
+     "account": "zakirkhan_208",
+     "url": "https://www.instagram.com/reel/DYAbg2vIiAU/",
+     "metric": "5.29x its account's usual likes+comments",
+     "likes": 274078,
+     "comments": 656
+    },
+    {
+     "kind": "observed",
+     "date": "2026-12-13T06:06:48+00:00",
+     "account": "zakirkhan_208",
+     "url": "https://www.instagram.com/reel/DYIepQlyovt/",
+     "metric": "4.33x its account's usual likes+comments",
+     "likes": 223600,
+     "comments": 857
+    }
+   ],
+   "stage_history": [
+    {
+     "stage": "emerging",
+     "date": "2026-12-13T06:06:48+00:00"
+    }
+   ],
+   "structure": "Comedian introduces premise on stage, delivers relatable observation, hits punchline followed by audience laughter.",
+   "hook_pattern": "Deadpan relatable statement delivered directly on a stand-up stage.",
+   "predicted": {
+    "instagram_relevance": 8,
+    "audience_relevance": 5,
+    "shareability": 6,
+    "save_potential": 2,
+    "retention_potential": 7,
+    "brand_compatibility": 5,
+    "ease_of_adaptation": 4,
+    "saturation": 8,
+    "fit_note": "Buddy performing stand-up is possible, but lacks the organic narrative storytelling central to the brand."
+   },
+   "observed": {
+    "popularity": 2,
+    "momentum": 10,
+    "freshness": 2
+   },
+   "stage": "emerging",
+   "score": 5.3,
+   "last_seen": "2026-12-13T06:06:48+00:00",
+   "confidence": "high"
+  },
+  "silent-reaction-debunk": {
+   "id": "silent-reaction-debunk",
+   "name": "silent reaction debunk",
+   "first_seen": "2026-12-13T06:06:48+00:00",
+   "evidence": [
+    {
+     "kind": "observed",
+     "date": "2026-12-13T06:06:48+00:00",
+     "account": "khaby00",
+     "url": "https://www.instagram.com/reel/DceEuVnii0u/",
+     "metric": "20.33x its account's usual likes+comments",
+     "likes": 11439576,
+     "comments": 57650
+    },
+    {
+     "kind": "observed",
+     "date": "2026-12-13T06:06:48+00:00",
+     "account": "khaby00",
+     "url": "https://www.instagram.com/reel/DePXzh9CsL8/",
+     "metric": "15.56x its account's usual likes+comments",
+     "likes": 8731895,
+     "comments": 51544
+    }
+   ],
+   "stage_history": [
+    {
+     "stage": "emerging",
+     "date": "2026-12-13T06:06:48+00:00"
+    }
+   ],
+   "structure": "Shows overcomplicated life hack or absurd video, cuts to silent deadpan reaction presenting the obvious simple solution.",
+   "hook_pattern": "Clip of an over-engineered or absurd viral hack playing immediately.",
+   "predicted": {
+    "instagram_relevance": 8,
+    "audience_relevance": 9,
+    "shareability": 8,
+    "save_potential": 7,
+    "retention_potential": 8,
+    "brand_compatibility": 9,
+    "ease_of_adaptation": 9,
+    "saturation": 7,
+    "fit_note": "Buddy silently debunking absurd money trends with simple, grounded financial habits works exceptionally well."
+   },
+   "observed": {
+    "popularity": 2,
+    "momentum": 9,
+    "freshness": 3
+   },
+   "stage": "emerging",
+   "score": 7.1,
+   "last_seen": "2026-12-13T06:06:48+00:00",
+   "confidence": "medium"
+  },
+  "ai-workflow-tutorial": {
+   "id": "ai-workflow-tutorial",
+   "name": "AI workflow tutorial",
+   "first_seen": "2026-12-13T06:06:48+00:00",
+   "evidence": [
+    {
+     "kind": "observed",
+     "date": "2026-12-13T06:06:48+00:00",
+     "account": "ishansharma7390",
+     "url": "https://www.instagram.com/reel/DfztT2moBS7/",
+     "metric": "17.71x its account's usual likes+comments",
+     "likes": 7943,
+     "comments": 9508
+    },
+    {
+     "kind": "observed",
+     "date": "2026-12-13T06:06:48+00:00",
+     "account": "ishansharma7390",
+     "url": "https://www.instagram.com/reel/Df7Nm-RIHA4/",
+     "metric": "6.24x its account's usual likes+comments",
+     "likes": 4969,
+     "comments": 2623
+    },
+    {
+     "kind": "observed",
+     "date": "2026-12-13T06:06:48+00:00",
+     "account": "ishansharma7390",
+     "url": "https://www.instagram.com/reel/DgAg10mowQx/",
+     "metric": "4.22x its account's usual likes+comments",
+     "likes": 3892,
+     "comments": 1602
+    }
+   ],
+   "stage_history": [
+    {
+     "stage": "emerging",
+     "date": "2026-12-13T06:06:48+00:00"
+    }
+   ],
+   "structure": "Hook claiming a breakthrough capability, rapid screen demo showing workflow, CTA to comment a keyword for prompts/guide.",
+   "hook_pattern": "Bold claim on video editing breakthrough paired with fast screen recording.",
+   "predicted": {
+    "instagram_relevance": 8,
+    "audience_relevance": 2,
+    "shareability": 3,
+    "save_potential": 4,
+    "retention_potential": 5,
+    "brand_compatibility": 2,
+    "ease_of_adaptation": 2,
+    "saturation": 9,
+    "fit_note": "Irrelevant to everyday personal finance education and conflicts with RXT's character-driven animation style."
+   },
+   "observed": {
+    "popularity": 2,
+    "momentum": 10,
+    "freshness": 1
+   },
+   "stage": "emerging",
+   "score": 4.0,
+   "last_seen": "2026-12-13T06:06:48+00:00",
+   "confidence": "medium"
+  },
+  "high-stakes-challenge": {
+   "id": "high-stakes-challenge",
+   "name": "high-stakes challenge",
+   "first_seen": "2026-12-13T06:06:48+00:00",
+   "evidence": [
+    {
+     "kind": "observed",
+     "date": "2026-12-13T06:06:48+00:00",
+     "account": "mrbeast",
+     "url": "https://www.instagram.com/reel/DfsVTzKsaab/",
+     "metric": "16.31x its account's usual likes+comments",
+     "likes": 723361,
+     "comments": 28798
+    }
+   ],
+   "stage_history": [
+    {
+     "stage": "emerging",
+     "date": "2026-12-13T06:06:48+00:00"
+    }
+   ],
+   "structure": "Host introduces extreme challenge and massive incentive, stages rapid escalation of tension, reveals climactic outcome.",
+   "hook_pattern": "Loud, energetic premise statement with massive set piece visible.",
+   "predicted": {
+    "instagram_relevance": 8,
+    "audience_relevance": 4,
+    "shareability": 6,
+    "save_potential": 2,
+    "retention_potential": 7,
+    "brand_compatibility": 2,
+    "ease_of_adaptation": 5,
+    "saturation": 8,
+    "fit_note": "The sensationalist, high-stakes nature directly clashes with RXT's calm, trustworthy, hype-free educational mission."
+   },
+   "observed": {
+    "popularity": 2,
+    "momentum": 7,
+    "freshness": 2
+   },
+   "stage": "emerging",
+   "score": 4.6,
+   "last_seen": "2026-12-13T06:06:48+00:00",
+   "confidence": "low"
+  },
+  "extreme-price-comparison": {
+   "id": "extreme-price-comparison",
+   "name": "extreme price comparison",
+   "first_seen": "2026-12-13T06:06:48+00:00",
+   "evidence": [
+    {
+     "kind": "observed",
+     "date": "2026-12-13T06:06:48+00:00",
+     "account": "mrbeast",
+     "url": "https://www.instagram.com/reel/DgFxKIIu4wh/",
+     "metric": "16.19x its account's usual likes+comments",
+     "likes": 657321,
+     "comments": 48704
+    }
+   ],
+   "stage_history": [
+    {
+     "stage": "emerging",
+     "date": "2026-12-13T06:06:48+00:00"
+    }
+   ],
+   "structure": "Presents cheap item/experience, contrasts directly with absurdly expensive version, tests features of both side by side.",
+   "hook_pattern": "Split-screen or rapid cut contrasting low cost vs outrageous price.",
+   "predicted": {
+    "instagram_relevance": 8,
+    "audience_relevance": 8,
+    "shareability": 8,
+    "save_potential": 7,
+    "retention_potential": 8,
+    "brand_compatibility": 8,
+    "ease_of_adaptation": 8,
+    "saturation": 7,
+    "fit_note": "Great visual vehicle for Buddy to highlight lifestyle inflation, smart spending, and practical value trade-offs."
+   },
+   "observed": {
+    "popularity": 2,
+    "momentum": 7,
+    "freshness": 3
+   },
+   "stage": "emerging",
+   "score": 6.6,
+   "last_seen": "2026-12-13T06:06:48+00:00",
+   "confidence": "low"
+  },
+  "gadget-feature-showcase": {
+   "id": "gadget-feature-showcase",
+   "name": "gadget feature showcase",
+   "first_seen": "2026-12-13T06:06:48+00:00",
+   "evidence": [
+    {
+     "kind": "observed",
+     "date": "2026-12-13T06:06:48+00:00",
+     "account": "mkbhd",
+     "url": "https://www.instagram.com/reel/DdFHJkpyy58/",
+     "metric": "12.56x its account's usual likes+comments",
+     "likes": 1135945,
+     "comments": 13642
+    },
+    {
+     "kind": "observed",
+     "date": "2026-12-13T06:06:48+00:00",
+     "account": "mkbhd",
+     "url": "https://www.instagram.com/reel/DcezzvJQRen/",
+     "metric": "3.79x its account's usual likes+comments",
+     "likes": 348591,
+     "comments": 2300
+    }
+   ],
+   "stage_history": [
+    {
+     "stage": "emerging",
+     "date": "2026-12-13T06:06:48+00:00"
+    }
+   ],
+   "structure": "Close-up hero shot of hardware/software feature, hands-on interaction showing animation, brief commentary on design execution.",
+   "hook_pattern": "Macro crisp footage of phone screen interaction in motion.",
+   "predicted": {
+    "instagram_relevance": 6,
+    "audience_relevance": 2,
+    "shareability": 2,
+    "save_potential": 2,
+    "retention_potential": 5,
+    "brand_compatibility": 3,
+    "ease_of_adaptation": 3,
+    "saturation": 6,
+    "fit_note": "Tailored for consumer hardware tech, making it incompatible with financial literacy and character storytelling."
+   },
+   "observed": {
+    "popularity": 2,
+    "momentum": 9,
+    "freshness": 4
+   },
+   "stage": "emerging",
+   "score": 3.9,
+   "last_seen": "2026-12-13T06:06:48+00:00",
+   "confidence": "medium"
+  },
+  "lineup-guessing-challenge": {
+   "id": "lineup-guessing-challenge",
+   "name": "lineup guessing challenge",
+   "first_seen": "2026-12-13T06:06:48+00:00",
+   "evidence": [
+    {
+     "kind": "observed",
+     "date": "2026-12-13T06:06:48+00:00",
+     "account": "mrbeast",
+     "url": "https://www.instagram.com/reel/Dero7QJsruR/",
+     "metric": "12.04x its account's usual likes+comments",
+     "likes": 495857,
+     "comments": 33850
+    }
+   ],
+   "stage_history": [
+    {
+     "stage": "emerging",
+     "date": "2026-12-13T06:06:48+00:00"
+    }
+   ],
+   "structure": "Presents a lineup of suspects, contestants interrogate or observe them, final reveal of who is the real expert.",
+   "hook_pattern": "Host points at a lineup asking viewers to spot the expert.",
+   "predicted": {
+    "instagram_relevance": 7,
+    "audience_relevance": 4,
+    "shareability": 5,
+    "save_potential": 2,
+    "retention_potential": 7,
+    "brand_compatibility": 5,
+    "ease_of_adaptation": 3,
+    "saturation": 7,
+    "fit_note": "Extremely labor-intensive to animate multiple cast members and dialogue for minimal educational payoff."
+   },
+   "observed": {
+    "popularity": 2,
+    "momentum": 7,
+    "freshness": 3
+   },
+   "stage": "emerging",
+   "score": 4.6,
+   "last_seen": "2026-12-13T06:06:48+00:00",
+   "confidence": "low"
+  },
+  "comedy-reaction-roast": {
+   "id": "comedy-reaction-roast",
+   "name": "comedy reaction roast",
+   "first_seen": "2026-12-13T06:06:48+00:00",
+   "evidence": [
+    {
+     "kind": "observed",
+     "date": "2026-12-13T06:06:48+00:00",
+     "account": "tanmaybhat",
+     "url": "https://www.instagram.com/reel/DZU1ZzONlL0/",
+     "metric": "11.75x its account's usual likes+comments",
+     "likes": 309040,
+     "comments": 863
+    }
+   ],
+   "stage_history": [
+    {
+     "stage": "emerging",
+     "date": "2026-12-13T06:06:48+00:00"
+    }
+   ],
+   "structure": "Plays viral or cringe pop-culture clip, cuts to creator pausing and delivering a humorous roast or punchline.",
+   "hook_pattern": "Hilarious or unhinged celebrity clip followed by deadpan reaction face.",
+   "predicted": {
+    "instagram_relevance": 8,
+    "audience_relevance": 5,
+    "shareability": 7,
+    "save_potential": 2,
+    "retention_potential": 7,
+    "brand_compatibility": 3,
+    "ease_of_adaptation": 5,
+    "saturation": 8,
+    "fit_note": "Roasting viral videos risks appearing cynical, violating the brand's calm, supportive, and trustworthy identity."
+   },
+   "observed": {
+    "popularity": 2,
+    "momentum": 7,
+    "freshness": 2
+   },
+   "stage": "emerging",
+   "score": 4.9,
+   "last_seen": "2026-12-13T06:06:48+00:00",
+   "confidence": "low"
+  },
+  "silent-relatable-skit": {
+   "id": "silent-relatable-skit",
+   "name": "silent relatable skit",
+   "first_seen": "2026-12-13T06:06:48+00:00",
+   "evidence": [
+    {
+     "kind": "observed",
+     "date": "2026-12-13T06:06:48+00:00",
+     "account": "khaby00",
+     "url": "https://www.instagram.com/reel/Dd9Wmf3CX9w/",
+     "metric": "7.88x its account's usual likes+comments",
+     "likes": 4451295,
+     "comments": 17251
+    },
+    {
+     "kind": "observed",
+     "date": "2026-12-13T06:06:48+00:00",
+     "account": "khaby00",
+     "url": "https://www.instagram.com/reel/Dasx8ShCnYW/",
+     "metric": "4.48x its account's usual likes+comments",
+     "likes": 2508584,
+     "comments": 17478
+    }
+   ],
+   "stage_history": [
+    {
+     "stage": "emerging",
+     "date": "2026-12-13T06:06:48+00:00"
+    }
+   ],
+   "structure": "Sets up common relatable struggle without dialogue, exaggerates the misery with physical humor, ends on defeat.",
+   "hook_pattern": "Everyday relatable struggle depicted instantly through exaggerated body language.",
+   "predicted": {
+    "instagram_relevance": 8,
+    "audience_relevance": 9,
+    "shareability": 9,
+    "save_potential": 6,
+    "retention_potential": 8,
+    "brand_compatibility": 9,
+    "ease_of_adaptation": 9,
+    "saturation": 6,
+    "fit_note": "Perfect for Buddy experiencing visual money struggles like unexpected bills before delivering a simple lesson."
+   },
+   "observed": {
+    "popularity": 2,
+    "momentum": 9,
+    "freshness": 4
+   },
+   "stage": "emerging",
+   "score": 7.3,
+   "last_seen": "2026-12-13T06:06:48+00:00",
+   "confidence": "medium"
+  },
+  "business-breakdown": {
+   "id": "business-breakdown",
+   "name": "business breakdown",
+   "first_seen": "2026-12-13T06:06:48+00:00",
+   "evidence": [
+    {
+     "kind": "observed",
+     "date": "2026-12-13T06:06:48+00:00",
+     "account": "financewithsharan",
+     "url": "https://www.instagram.com/reel/DgfifNrAP7j/",
+     "metric": "7.34x its account's usual likes+comments",
+     "likes": 25944,
+     "comments": 83
+    },
+    {
+     "kind": "observed",
+     "date": "2026-12-13T06:06:48+00:00",
+     "account": "financewithsharan",
+     "url": "https://www.instagram.com/reel/DfmwQ9eMlS5/",
+     "metric": "4.92x its account's usual likes+comments",
+     "likes": 17172,
+     "comments": 129
+    },
+    {
+     "kind": "observed",
+     "date": "2026-12-13T06:06:48+00:00",
+     "account": "financewithsharan",
+     "url": "https://www.instagram.com/reel/DgcFECFAxbO/",
+     "metric": "3.79x its account's usual likes+comments",
+     "likes": 13416,
+     "comments": 38
+    }
+   ],
+   "stage_history": [
+    {
+     "stage": "emerging",
+     "date": "2026-12-13T06:06:48+00:00"
+    }
+   ],
+   "structure": "Contrarian hook about tech giant strategy, explains the hidden monetization model, shares takeaway on who really profits.",
+   "hook_pattern": "Contrarian statement claiming a famous company is playing a completely different game.",
+   "predicted": {
+    "instagram_relevance": 7,
+    "audience_relevance": 6,
+    "shareability": 6,
+    "save_potential": 7,
+    "retention_potential": 7,
+    "brand_compatibility": 7,
+    "ease_of_adaptation": 6,
+    "saturation": 7,
+    "fit_note": "Good for explaining hidden banking fees, but risks drifting too far from basic personal budgeting."
+   },
+   "observed": {
+    "popularity": 2,
+    "momentum": 10,
+    "freshness": 3
+   },
+   "stage": "emerging",
+   "score": 6.1,
+   "last_seen": "2026-12-13T06:06:48+00:00",
+   "confidence": "medium"
+  },
+  "vlog-montage": {
+   "id": "vlog-montage",
+   "name": "vlog montage",
+   "first_seen": "2026-12-13T06:06:48+00:00",
+   "evidence": [
+    {
+     "kind": "observed",
+     "date": "2026-12-13T06:06:48+00:00",
+     "account": "tanmaybhat",
+     "url": "https://www.instagram.com/reel/DVgEkF4DLx1/",
+     "metric": "6.95x its account's usual likes+comments",
+     "likes": 181818,
+     "comments": 808
+    }
+   ],
+   "stage_history": [
+    {
+     "stage": "emerging",
+     "date": "2026-12-13T06:06:48+00:00"
+    }
+   ],
+   "structure": "Rapid montage of chaotic lifestyle clips, casual banter among friends, ending on an upbeat teaser for full video.",
+   "hook_pattern": "Fast-paced montage of backstage banter and chaotic behind-the-scenes moments.",
+   "predicted": {
+    "instagram_relevance": 7,
+    "audience_relevance": 2,
+    "shareability": 3,
+    "save_potential": 1,
+    "retention_potential": 5,
+    "brand_compatibility": 3,
+    "ease_of_adaptation": 2,
+    "saturation": 8,
+    "fit_note": "Requires live-action lifestyle footage, directly violating the account's 100% 3D animated mascot constraint."
+   },
+   "observed": {
+    "popularity": 2,
+    "momentum": 7,
+    "freshness": 2
+   },
+   "stage": "emerging",
+   "score": 3.5,
+   "last_seen": "2026-12-13T06:06:48+00:00",
+   "confidence": "low"
+  },
+  "pov-relatable-sketch": {
+   "id": "pov-relatable-sketch",
+   "name": "POV relatable sketch",
+   "first_seen": "2026-12-13T06:06:48+00:00",
+   "evidence": [
+    {
+     "kind": "observed",
+     "date": "2026-12-13T06:06:48+00:00",
+     "account": "kushakapila",
+     "url": "https://www.instagram.com/reel/DgmU_nGs8Mi/",
+     "metric": "6.51x its account's usual likes+comments",
+     "likes": 399263,
+     "comments": 4127
+    },
+    {
+     "kind": "observed",
+     "date": "2026-12-13T06:06:48+00:00",
+     "account": "filtercopy",
+     "url": "https://www.instagram.com/reel/Dgpd8SAMozn/",
+     "metric": "5.32x its account's usual likes+comments",
+     "likes": 5429,
+     "comments": 51
+    }
+   ],
+   "stage_history": [
+    {
+     "stage": "emerging",
+     "date": "2026-12-13T06:06:48+00:00"
+    }
+   ],
+   "structure": "Establishes chaotic institutional setting, creator plays exaggerated character encountering awkward obstacle, finishes on dramatic punchline.",
+   "hook_pattern": "Aggressive character confrontation delivered directly to the camera.",
+   "predicted": {
+    "instagram_relevance": 9,
+    "audience_relevance": 9,
+    "shareability": 9,
+    "save_potential": 7,
+    "retention_potential": 9,
+    "brand_compatibility": 9,
+    "ease_of_adaptation": 9,
+    "saturation": 8,
+    "fit_note": "Buddy navigating awkward everyday money scenarios provides high comedic retention paired with an actionable lesson."
+   },
+   "observed": {
+    "popularity": 4,
+    "momentum": 9,
+    "freshness": 2
+   },
+   "stage": "emerging",
+   "score": 7.6,
+   "last_seen": "2026-12-13T06:06:48+00:00",
+   "confidence": "medium"
+  },
+  "celebrity-debate-interview": {
+   "id": "celebrity-debate-interview",
+   "name": "celebrity debate interview",
+   "first_seen": "2026-12-13T06:06:48+00:00",
+   "evidence": [
+    {
+     "kind": "observed",
+     "date": "2026-12-13T06:06:48+00:00",
+     "account": "ladbible",
+     "url": "https://www.instagram.com/reel/DgyLUf-vRC8/",
+     "metric": "6.43x its account's usual likes+comments",
+     "likes": 43225,
+     "comments": 407
+    }
+   ],
+   "stage_history": [
+    {
+     "stage": "emerging",
+     "date": "2026-12-13T06:06:48+00:00"
+    }
+   ],
+   "structure": "Host poses polarizing everyday question to two celebrities, guests argue their conflicting stances, comedic banter ensues.",
+   "hook_pattern": "Relatable polarizing question asked to famous actors sitting opposite each other.",
+   "predicted": {
+    "instagram_relevance": 7,
+    "audience_relevance": 2,
+    "shareability": 4,
+    "save_potential": 1,
+    "retention_potential": 6,
+    "brand_compatibility": 2,
+    "ease_of_adaptation": 1,
+    "saturation": 7,
+    "fit_note": "Infeasible given the brand's animated mascot constraint and total absence of live-action human guests."
+   },
+   "observed": {
+    "popularity": 2,
+    "momentum": 7,
+    "freshness": 3
+   },
+   "stage": "emerging",
+   "score": 3.6,
+   "last_seen": "2026-12-13T06:06:48+00:00",
+   "confidence": "low"
+  },
+  "behind-the-scenes-reveal": {
+   "id": "behind-the-scenes-reveal",
+   "name": "behind-the-scenes reveal",
+   "first_seen": "2026-12-13T06:06:48+00:00",
+   "evidence": [
+    {
+     "kind": "observed",
+     "date": "2026-12-13T06:06:48+00:00",
+     "account": "zachking",
+     "url": "https://www.instagram.com/reel/DfxCgbBS19R/",
+     "metric": "5.6x its account's usual likes+comments",
+     "likes": 217736,
+     "comments": 465
+    }
+   ],
+   "stage_history": [
+    {
+     "stage": "emerging",
+     "date": "2026-12-13T06:06:48+00:00"
+    }
+   ],
+   "structure": "Shows polished final visual effect, cuts behind the camera to expose the practical rigs and crew coordination.",
+   "hook_pattern": "Side-by-side clip comparing the polished illusion with raw reality.",
+   "predicted": {
+    "instagram_relevance": 7,
+    "audience_relevance": 4,
+    "shareability": 5,
+    "save_potential": 4,
+    "retention_potential": 7,
+    "brand_compatibility": 8,
+    "ease_of_adaptation": 7,
+    "saturation": 5,
+    "fit_note": "Highlights Blender craft nicely, but attracts 3D animators rather than everyday people needing financial help."
+   },
+   "observed": {
+    "popularity": 2,
+    "momentum": 7,
+    "freshness": 5
+   },
+   "stage": "emerging",
+   "score": 5.6,
+   "last_seen": "2026-12-13T06:06:48+00:00",
+   "confidence": "low"
+  },
+  "narrative-comedy-scene": {
+   "id": "narrative-comedy-scene",
+   "name": "narrative comedy scene",
+   "first_seen": "2026-12-13T06:06:48+00:00",
+   "evidence": [
+    {
+     "kind": "observed",
+     "date": "2026-12-13T06:06:48+00:00",
+     "account": "bhuvan.bam22",
+     "url": "https://www.instagram.com/reel/DgKawDBIkxV/",
+     "metric": "5.25x its account's usual likes+comments",
+     "likes": 766846,
+     "comments": 5322
+    },
+    {
+     "kind": "observed",
+     "date": "2026-12-13T06:06:48+00:00",
+     "account": "bhuvan.bam22",
+     "url": "https://www.instagram.com/reel/DgANOMmPxYJ/",
+     "metric": "3.75x its account's usual likes+comments",
+     "likes": 547260,
+     "comments": 4192
+    }
+   ],
+   "stage_history": [
+    {
+     "stage": "emerging",
+     "date": "2026-12-13T06:06:48+00:00"
+    }
+   ],
+   "structure": "Curated highlight scene from comedy series featuring eccentric characters, escalating verbal conflict, comedic resolution.",
+   "hook_pattern": "High-energy comedic character outburst opening the scene.",
+   "predicted": {
+    "instagram_relevance": 8,
+    "audience_relevance": 9,
+    "shareability": 9,
+    "save_potential": 7,
+    "retention_potential": 9,
+    "brand_compatibility": 9,
+    "ease_of_adaptation": 9,
+    "saturation": 6,
+    "fit_note": "Matches RXT's core format seamlessly: character-led 3D animated story resolving into a clear money takeaway."
+   },
+   "observed": {
+    "popularity": 2,
+    "momentum": 9,
+    "freshness": 4
+   },
+   "stage": "emerging",
+   "score": 7.4,
+   "last_seen": "2026-12-13T06:06:48+00:00",
+   "confidence": "medium"
+  },
+  "curated-tools-listicle": {
+   "id": "curated-tools-listicle",
+   "name": "curated tools listicle",
+   "first_seen": "2026-12-13T06:06:48+00:00",
+   "evidence": [
+    {
+     "kind": "observed",
+     "date": "2026-12-13T06:06:48+00:00",
+     "account": "ishansharma7390",
+     "url": "https://www.instagram.com/reel/Dgfb0xDIr1F/",
+     "metric": "4.61x its account's usual likes+comments",
+     "likes": 4615,
+     "comments": 1626
+    }
+   ],
+   "stage_history": [
+    {
+     "stage": "emerging",
+     "date": "2026-12-13T06:06:48+00:00"
+    }
+   ],
+   "structure": "Presenter announces top tools for a future use-case, rapidly showcases items with on-screen text, offers resource link via comments.",
+   "hook_pattern": "Bold future-proof statement urging viewers to save these specific AI tools.",
+   "predicted": {
+    "instagram_relevance": 7,
+    "audience_relevance": 7,
+    "shareability": 6,
+    "save_potential": 9,
+    "retention_potential": 6,
+    "brand_compatibility": 7,
+    "ease_of_adaptation": 5,
+    "saturation": 9,
+    "fit_note": "High save potential for budgeting apps, but awkward to translate into a narrative 3D animation."
+   },
+   "observed": {
+    "popularity": 2,
+    "momentum": 7,
+    "freshness": 1
+   },
+   "stage": "emerging",
+   "score": 5.6,
+   "last_seen": "2026-12-13T06:06:48+00:00",
+   "confidence": "low"
+  }
+ },
+ "paused": {
+  "warikoo": "2026-12-20T06:07:08+00:00"
+ },
+ "accounts_checked": [
+  "9gag",
+  "bhuvan.bam22",
+  "dhruvrathee",
+  "filtercopy",
+  "financewithsharan",
+  "ghantaa",
+  "ishansharma7390",
+  "khaby00",
+  "kushakapila",
+  "ladbible",
+  "mkbhd",
+  "mrbeast",
+  "tanmaybhat",
+  "zachking",
+  "zakirkhan_208"
+ ],
+ "researched_at": "2026-12-13T06:06:48+00:00",
+ "errors": [
+  "@warikoo: Invalid user id",
+  "Web research: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. ', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}]}}"
+ ],
+ "factors": {
+  "instagram_relevance": "predicted",
+  "popularity": "observed",
+  "momentum": "observed",
+  "audience_relevance": "predicted",
+  "shareability": "predicted",
+  "save_potential": "predicted",
+  "retention_potential": "predicted",
+  "brand_compatibility": "predicted",
+  "freshness": "predicted",
+  "ease_of_adaptation": "predicted"
+ },
+ "updated": "2026-12-13T06:08:47+00:00"
+}

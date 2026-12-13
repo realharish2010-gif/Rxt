@@ -1,15 +1,15 @@
 # Analytics intelligence
 
-Updated 2026-12-13T05:31:44+00:00 UTC. Posts with numbers: 36 Reels, 19 carousels/photos. Group results are correlations, shrunk toward typical; 'low' confidence can easily be chance.
+Updated 2026-12-13T06:06:48+00:00 UTC. Posts with numbers: 36 Reels, 19 carousels/photos. Group results are correlations, shrunk toward typical; 'low' confidence can easily be chance.
 
 ## Checks
 
 | Check | Status | Note |
 |---|---|---|
 | Reach turning into followers | not enough data | needs 8 daily account readings (collected from now on) |
-| Engaging Reels that do not spread | ok | 1 of the last 10 Reels |
+| Engaging Reels that do not spread | ok | 1 of the last 11 Reels |
 | Strong first day that fades | ok | typical 7-day/1-day view ratio 1.02 |
-| Viewers watching less of each Reel | not enough data | 7 Reels with watch time and a known length, needs 10 |
+| Viewers watching less of each Reel | not enough data | 8 Reels with watch time and a known length, needs 10 |
 | Profile visits turning into follows | not enough data | Instagram gives profile visits per post only for carousels and photos; 1 so far, needs 20 |
 | Content attracting the wrong audience | unavailable | Instagram shares audience demographics only from 100 followers (now 8) |
 
@@ -17,82 +17,108 @@ Updated 2026-12-13T05:31:44+00:00 UTC. Posts with numbers: 36 Reels, 19 carousel
 
 | Option | Posts | vs typical (shrunk) | 80% range | Confidence |
 |---|---|---|---|---|
-| relatable-skit | 1 | 1.54x | 0.94-2.51x | low |
+| relatable-skit | 1 | 1.55x | 0.95-2.51x | low |
 | survive-the-month | 1 | 1.11x | 0.68-1.81x | low |
-| money-mystery | 1 | 0.98x | 0.6-1.6x | low |
-| time-traveller | 1 | 0.96x | 0.59-1.57x | low |
+| money-mystery | 1 | 0.98x | 0.61-1.6x | low |
+| time-traveller | 1 | 0.97x | 0.59-1.57x | low |
 | how-it-works | 1 | 0.93x | 0.57-1.51x | low |
-| desi-family-drama | 1 | 0.9x | 0.55-1.48x | low |
-| mini-drama | 1 | 0.89x | 0.55-1.46x | low |
+| desi-family-drama | 1 | 0.91x | 0.56-1.47x | low |
+| mini-drama | 1 | 0.9x | 0.55-1.46x | low |
+| hot-take | 1 | 0.88x | 0.54-1.44x | low |
 | plot-twist | 1 | 0.88x | 0.54-1.43x | low |
-| red-flag-green-flag | 1 | 0.86x | 0.53-1.41x | low |
-| big-number | 1 | 0.86x | 0.53-1.41x | low |
+| red-flag-green-flag | 1 | 0.87x | 0.53-1.41x | low |
+| big-number | 1 | 0.87x | 0.53-1.41x | low |
 | myth-busted | 1 | 0.85x | 0.52-1.38x | low |
-| scam-exposed | 1 | 0.83x | 0.51-1.36x | low |
-| trailer-parody | 1 | 0.82x | 0.5-1.34x | low |
+| scam-exposed | 1 | 0.84x | 0.52-1.36x | low |
+| trailer-parody | 1 | 0.82x | 0.51-1.34x | low |
 
 ## Reels by visual style
 
 | Option | Posts | vs typical (shrunk) | 80% range | Confidence |
 |---|---|---|---|---|
-| cinematic-real | 3 | 1.31x | 0.88-1.95x | low |
-| lowpoly-bollywood | 1 | 0.96x | 0.59-1.57x | low |
-| tiny-money-world | 1 | 0.9x | 0.55-1.48x | low |
-| retro-tv | 1 | 0.86x | 0.53-1.41x | low |
-| coin-noir | 2 | 0.85x | 0.55-1.32x | low |
-| coin-city | 2 | 0.76x | 0.49-1.18x | low |
+| cinematic-real | 3 | 1.32x | 0.89-1.96x | low |
+| lowpoly-bollywood | 1 | 0.97x | 0.59-1.57x | low |
+| tiny-money-world | 1 | 0.91x | 0.56-1.47x | low |
+| coin-noir | 2 | 0.86x | 0.55-1.32x | low |
+| retro-tv | 2 | 0.81x | 0.52-1.25x | low |
+| coin-city | 2 | 0.77x | 0.5-1.18x | low |
 
 ## Reels by reel length
 
 | Option | Posts | vs typical (shrunk) | 80% range | Confidence |
 |---|---|---|---|---|
-| 20-30 s | 10 | 0.87x | 0.67-1.15x | low |
+| 20-30 s | 11 | 0.86x | 0.67-1.12x | low |
 
 ## Reels by time slot
 
 | Option | Posts | vs typical (shrunk) | 80% range | Confidence |
 |---|---|---|---|---|
-| morning | 3 | 1.37x | 0.92-2.04x | low |
-| evening | 11 | 1.05x | 0.81-1.36x | low |
-| midday | 9 | 0.86x | 0.65-1.15x | low |
-| extra | 1 | 0.82x | 0.5-1.34x | low |
+| morning | 3 | 1.38x | 0.93-2.05x | low |
+| evening | 11 | 1.07x | 0.82-1.38x | low |
+| midday | 10 | 0.85x | 0.65-1.12x | low |
+| extra | 1 | 0.82x | 0.51-1.34x | low |
 
 ## Reels by hook type
 
 | Option | Posts | vs typical (shrunk) | 80% range | Confidence |
 |---|---|---|---|---|
-| bold claim or hot take | 1 | 1.12x | 0.68-1.82x | low |
+| pov | 1 | 1.49x | 0.92-2.42x | low |
+| question | 4 | 1.28x | 0.89-1.85x | low |
+| relatable situation | 3 | 1.2x | 0.81-1.78x | low |
+| bold claim or hot take | 2 | 1.04x | 0.68-1.61x | low |
+| story cold open | 3 | 1.02x | 0.69-1.52x | low |
+| mystery or open loop | 1 | 0.98x | 0.61-1.6x | low |
+| challenge or dare | 1 | 0.92x | 0.57-1.49x | low |
+| list promise | 1 | 0.91x | 0.56-1.48x | low |
+| myth to bust | 1 | 0.85x | 0.52-1.38x | low |
 
 ## Reels by story structure
 
 | Option | Posts | vs typical (shrunk) | 80% range | Confidence |
 |---|---|---|---|---|
-| mini story with a twist | 1 | 1.12x | 0.68-1.82x | low |
+| pov scenario | 1 | 1.49x | 0.92-2.42x | low |
+| comparison | 5 | 1.38x | 0.98-1.94x | low |
+| skit or dialogue | 2 | 1.31x | 0.85-2.02x | low |
+| mini story with a twist | 3 | 0.99x | 0.67-1.47x | low |
+| reveal or countdown | 1 | 0.92x | 0.57-1.49x | low |
+| explainer | 2 | 0.9x | 0.58-1.39x | low |
+| list or steps | 2 | 0.88x | 0.57-1.36x | low |
+| myth vs fact | 1 | 0.85x | 0.52-1.38x | low |
 
 ## Reels by call to action
 
 | Option | Posts | vs typical (shrunk) | 80% range | Confidence |
 |---|---|---|---|---|
-| question to comment | 1 | 1.12x | 0.68-1.82x | low |
+| share or tag a friend | 1 | 1.55x | 0.95-2.51x | low |
+| question to comment | 15 | 1.1x | 0.87-1.38x | low |
+| follow | 1 | 0.98x | 0.61-1.6x | low |
 
 ## Reels by topic
 
 | Option | Posts | vs typical (shrunk) | 80% range | Confidence |
 |---|---|---|---|---|
-| insurance | 1 | 1.12x | 0.68-1.82x | low |
+| family and social money | 3 | 1.46x | 0.98-2.16x | low |
+| investing and compounding | 5 | 1.42x | 1.01-2.0x | medium |
+| insurance | 1 | 1.12x | 0.69-1.82x | low |
+| scams and safety | 1 | 0.94x | 0.58-1.53x | low |
+| saving | 1 | 0.92x | 0.57-1.49x | low |
+| spending habits | 3 | 0.9x | 0.61-1.34x | low |
+| emergency fund | 2 | 0.9x | 0.58-1.38x | low |
+| income and salary | 1 | 0.9x | 0.55-1.46x | low |
 
 ## Reels by objective
 
 | Option | Posts | vs typical (shrunk) | 80% range | Confidence |
 |---|---|---|---|---|
-| educate | 1 | 1.12x | 0.68-1.82x | low |
+| entertain | 2 | 1.31x | 0.85-2.02x | low |
+| educate | 15 | 1.12x | 0.89-1.4x | low |
 
 ## Reels by content type
 
 | Option | Posts | vs typical (shrunk) | 80% range | Confidence |
 |---|---|---|---|---|
-| educational | 22 | 1.03x | 0.84-1.25x | low |
-| trend-tied | 2 | 0.88x | 0.57-1.36x | low |
+| educational | 23 | 1.02x | 0.85-1.24x | low |
+| trend-tied | 2 | 0.89x | 0.57-1.37x | low |
 
 ## Carousels by time slot
 
@@ -109,40 +135,42 @@ Updated 2026-12-13T05:31:44+00:00 UTC. Posts with numbers: 36 Reels, 19 carousel
 |---|---|---|---|---|
 | list promise | 2 | 1.14x | 0.86-1.51x | low |
 | challenge or dare | 1 | 1.13x | 0.83-1.56x | low |
-| bold claim or hot take | 3 | 1.09x | 0.84-1.41x | low |
-| question | 2 | 1.09x | 0.82-1.44x | low |
+| question | 3 | 1.09x | 0.84-1.41x | low |
 | mystery or open loop | 1 | 1.08x | 0.79-1.49x | low |
+| bold claim or hot take | 5 | 0.84x | 0.67-1.05x | low |
 
 ## Carousels by story structure
 
 | Option | Posts | vs typical (shrunk) | 80% range | Confidence |
 |---|---|---|---|---|
-| explainer | 8 | 1.21x | 1.0-1.46x | low |
 | list or steps | 1 | 1.08x | 0.79-1.49x | low |
+| explainer | 11 | 1.02x | 0.86-1.21x | low |
 
 ## Carousels by call to action
 
 | Option | Posts | vs typical (shrunk) | 80% range | Confidence |
 |---|---|---|---|---|
 | question to comment | 9 | 1.22x | 1.02-1.46x | medium |
+| save | 3 | 0.74x | 0.57-0.96x | low |
 
 ## Carousels by topic
 
 | Option | Posts | vs typical (shrunk) | 80% range | Confidence |
 |---|---|---|---|---|
 | scams and safety | 2 | 1.14x | 0.86-1.51x | low |
-| saving | 1 | 1.13x | 0.83-1.56x | low |
-| spending habits | 2 | 1.09x | 0.82-1.44x | low |
+| spending habits | 3 | 1.09x | 0.84-1.41x | low |
 | credit | 1 | 1.08x | 0.79-1.49x | low |
 | investing and compounding | 1 | 1.08x | 0.79-1.49x | low |
 | family and social money | 1 | 1.02x | 0.75-1.41x | low |
 | income and salary | 1 | 1.02x | 0.75-1.41x | low |
+| saving | 2 | 0.98x | 0.74-1.3x | low |
+| budgeting | 1 | 0.72x | 0.53-0.99x | low |
 
 ## Carousels by objective
 
 | Option | Posts | vs typical (shrunk) | 80% range | Confidence |
 |---|---|---|---|---|
-| educate | 9 | 1.22x | 1.02-1.46x | medium |
+| educate | 12 | 1.04x | 0.88-1.23x | low |
 
 ## Carousels by content type
 

@@ -1,50 +1,93 @@
 {
  "schema": 1,
  "version": "20261213",
- "reels_used": 26,
- "levers": {},
+ "reels_used": 27,
+ "levers": {
+  "topic_cluster": {
+   "lean in": [
+    {
+     "option": "investing and compounding",
+     "goal": "views",
+     "estimate": 1.42,
+     "n": 5,
+     "confidence": "medium",
+     "range80": [
+      1.01,
+      2.0
+     ],
+     "posts": [
+      "18156677518542150",
+      "18171874225468938",
+      "17953733442357295",
+      "17984850567155798",
+      "18081834407726962"
+     ]
+    }
+   ]
+  }
+ },
  "tests": [
-  {
-   "lever": "hook_type",
-   "option": "question",
-   "reels_so_far": 0
-  },
   {
    "lever": "hook_type",
    "option": "shocking number",
    "reels_so_far": 0
   },
   {
+   "lever": "hook_type",
+   "option": "pov",
+   "reels_so_far": 1
+  },
+  {
    "lever": "structure",
-   "option": "skit or dialogue",
+   "option": "before and after",
    "reels_so_far": 0
   },
   {
    "lever": "structure",
-   "option": "list or steps",
-   "reels_so_far": 0
-  },
-  {
-   "lever": "cta_type",
-   "option": "follow",
+   "option": "debate or opinion",
    "reels_so_far": 0
   },
   {
    "lever": "cta_type",
    "option": "save",
    "reels_so_far": 0
+  },
+  {
+   "lever": "cta_type",
+   "option": "agree or disagree",
+   "reels_so_far": 0
   }
  ],
  "genres": {
-  "big-number": {
-   "reels": 1,
-   "levers": []
-  },
   "desi-family-drama": {
    "reels": 1,
    "levers": []
   },
+  "how-it-works": {
+   "reels": 1,
+   "levers": []
+  },
+  "mini-drama": {
+   "reels": 1,
+   "levers": []
+  },
   "money-mystery": {
+   "reels": 1,
+   "levers": []
+  },
+  "myth-busted": {
+   "reels": 1,
+   "levers": []
+  },
+  "relatable-skit": {
+   "reels": 1,
+   "levers": []
+  },
+  "big-number": {
+   "reels": 1,
+   "levers": []
+  },
+  "hot-take": {
    "reels": 1,
    "levers": []
   },
@@ -53,10 +96,6 @@
    "levers": []
   },
   "red-flag-green-flag": {
-   "reels": 1,
-   "levers": []
-  },
-  "relatable-skit": {
    "reels": 1,
    "levers": []
   },
@@ -73,18 +112,6 @@
    "levers": []
   },
   "trailer-parody": {
-   "reels": 1,
-   "levers": []
-  },
-  "how-it-works": {
-   "reels": 1,
-   "levers": []
-  },
-  "mini-drama": {
-   "reels": 1,
-   "levers": []
-  },
-  "myth-busted": {
    "reels": 1,
    "levers": []
   }
@@ -119,9 +146,9 @@
    "hook": "Aarav stopped at 35. Rohan invested 2.5x more. Guess who won? 👀 Comment AARAV or ROHAN 👇",
    "genre": null,
    "x": 28.15,
-   "hook_type": null,
-   "structure": null,
-   "cta_type": null,
+   "hook_type": "story cold open",
+   "structure": "comparison",
+   "cta_type": "question to comment",
    "length_band": null
   },
   {
@@ -129,9 +156,9 @@
    "hook": "₹3,000 vs ₹9,000 a month. Who wins?",
    "genre": null,
    "x": 10.49,
-   "hook_type": null,
-   "structure": null,
-   "cta_type": null,
+   "hook_type": "question",
+   "structure": "comparison",
+   "cta_type": "question to comment",
    "length_band": null
   },
   {
@@ -139,9 +166,9 @@
    "hook": "6 dishes for him. Dal for me.",
    "genre": "relatable-skit",
    "x": 8.39,
-   "hook_type": null,
-   "structure": null,
-   "cta_type": null,
+   "hook_type": "relatable situation",
+   "structure": "skit or dialogue",
+   "cta_type": "share or tag a friend",
    "length_band": "20-30 s"
   },
   {
@@ -149,12 +176,12 @@
    "hook": "Nobody: Me at 25:",
    "genre": null,
    "x": 7.18,
-   "hook_type": null,
-   "structure": null,
-   "cta_type": null,
+   "hook_type": "pov",
+   "structure": "pov scenario",
+   "cta_type": "question to comment",
    "length_band": null
   }
  ],
  "explore_share": 0.33,
- "updated": "2026-12-13T05:31:44+00:00"
+ "updated": "2026-12-13T06:06:48+00:00"
 }

@@ -1,0 +1,233 @@
+{
+ "schema": 1,
+ "items": [
+  {
+   "id": "pov-relatable-sketch-20261213",
+   "format_id": "pov-relatable-sketch",
+   "format": "POV relatable sketch",
+   "created": "2026-12-13T06:09:44+00:00",
+   "status": "new",
+   "score": 7.6,
+   "stage": "emerging",
+   "confidence": "medium",
+   "why": null,
+   "evidence": [
+    {
+     "kind": "observed",
+     "date": "2026-12-13T06:06:48+00:00",
+     "account": "kushakapila",
+     "url": "https://www.instagram.com/reel/DgmU_nGs8Mi/",
+     "metric": "6.51x its account's usual likes+comments",
+     "likes": 399263,
+     "comments": 4127
+    },
+    {
+     "kind": "observed",
+     "date": "2026-12-13T06:06:48+00:00",
+     "account": "filtercopy",
+     "url": "https://www.instagram.com/reel/Dgpd8SAMozn/",
+     "metric": "5.32x its account's usual likes+comments",
+     "likes": 5429,
+     "comments": 51
+    }
+   ],
+   "window": "morning (best so far for Reels, 1.38x typical, low confidence)",
+   "title": "The Ghost Subscription Interrogation",
+   "adaptation": "Buddy confronts a smug bureaucratic clerk inside an exaggerated 'Bank of Autopay' after realizing five recurring micro-subscriptions have silently drained his account all year.",
+   "hooks": [
+    "Excuse me! Who authorized this gym app I haven't opened since 2022 to take my money?!",
+    "Look me in the eye and explain why I just paid for three cloud storages!",
+    "I came here for my salary, not a monthly donation to mystery apps!"
+   ],
+   "script": [
+    "CLERK: 'Sir, you accepted the terms during your 7-day free trial... 14 months ago.'",
+    "BUDDY: (slams tiny desk) 'That was a free trial! It had the word FREE in it!'",
+    "CLERK: (stamps paper) 'Recurring autopay is forever, sir. Enjoy your premium streaming service in 4K on a phone you lost.'",
+    "BUDDY: 'I don't even own a TV!'",
+    "ON-SCREEN CARD: Silent money leak: unreviewed auto-debits.",
+    "BUDDY: (whispers to camera) 'One monthly statement audit saves more than cutting your daily chai.'"
+   ],
+   "direction": "Snappy comedy pacing with extreme fish-eye close-ups of Buddy's panicked expressions. Snappy jump cuts between desk slam and deadpan clerk stamp.",
+   "caption": "A 'free trial' is just a subscription with amnesia. If you haven't reviewed your active auto-debits in the last three months, take five minutes today to audit your bank statement. Cancel what you don't use—keep what actually serves you.",
+   "cta": "Check your bank statement today and drop the number of useless subscriptions you found below.",
+   "fits_genres": [
+    "relatable-skit",
+    "roast-my-spending",
+    "survive-the-month"
+   ],
+   "shareability_note": "Highly relatable for anyone paying for forgotten gym or streaming subscriptions.",
+   "label": "AI-generated idea from observed/reported evidence; predicted, not yet tested on RXT"
+  },
+  {
+   "id": "narrative-comedy-scene-20261213",
+   "format_id": "narrative-comedy-scene",
+   "format": "narrative comedy scene",
+   "created": "2026-12-13T06:09:44+00:00",
+   "status": "new",
+   "score": 7.4,
+   "stage": "emerging",
+   "confidence": "medium",
+   "why": null,
+   "evidence": [
+    {
+     "kind": "observed",
+     "date": "2026-12-13T06:06:48+00:00",
+     "account": "bhuvan.bam22",
+     "url": "https://www.instagram.com/reel/DgKawDBIkxV/",
+     "metric": "5.25x its account's usual likes+comments",
+     "likes": 766846,
+     "comments": 5322
+    },
+    {
+     "kind": "observed",
+     "date": "2026-12-13T06:06:48+00:00",
+     "account": "bhuvan.bam22",
+     "url": "https://www.instagram.com/reel/DgANOMmPxYJ/",
+     "metric": "3.75x its account's usual likes+comments",
+     "likes": 547260,
+     "comments": 4192
+    }
+   ],
+   "window": "morning (best so far for Reels, 1.38x typical, low confidence)",
+   "title": "The Market-Timing Mastermind",
+   "adaptation": "An eccentric uncle character dramatically forbids Buddy from investing small amounts, insisting on waiting for the mythical 'perfect market crash.'",
+   "hooks": [
+    "STOP! You are trying to start investing with pocket money?! Blasphemy!",
+    "Put that money back! We must wait for the blood moon market crash!",
+    "Do NOT invest that yet! My market-predicting parrot hasn't squawked!"
+   ],
+   "script": [
+    "UNCLE: 'A direct investment of a few hundred rupees? Madness! You wait until the entire market hits the floor!'",
+    "BUDDY: 'Uncle, you've been waiting for the dip since 2018.'",
+    "UNCLE: 'And when it arrives, I shall be a king!'",
+    "BUDDY: (pulls up compounding chart) 'Meanwhile, steady monthly investing has quietly compounded every single year.'",
+    "UNCLE: (stares at chart, whispers) 'Can your chart predict when my back pain ends?'",
+    "ON-SCREEN CARD: Time in the market beats timing the market."
+   ],
+   "direction": "Theatrical sitcom lighting. Exaggerated hand gestures from Uncle holding crystal ball, contrasting with clean 3D graphic reveals next to calm Buddy.",
+   "caption": "Waiting for the 'perfect dip' usually means watching compounding happen from the sidelines. Investing consistently—even small, manageable amounts you can afford to leave alone—builds financial health far better than trying to predict the market.",
+   "cta": "Share this with someone who keeps saying they will start investing 'next month.'",
+   "fits_genres": [
+    "desi-family-drama",
+    "hot-take",
+    "relatable-skit"
+   ],
+   "shareability_note": "Perfect send-to-family material for chronic overthinkers waiting for the 'right time'.",
+   "label": "AI-generated idea from observed/reported evidence; predicted, not yet tested on RXT"
+  },
+  {
+   "id": "silent-relatable-skit-20261213",
+   "format_id": "silent-relatable-skit",
+   "format": "silent relatable skit",
+   "created": "2026-12-13T06:09:44+00:00",
+   "status": "new",
+   "score": 7.3,
+   "stage": "emerging",
+   "confidence": "medium",
+   "why": null,
+   "evidence": [
+    {
+     "kind": "observed",
+     "date": "2026-12-13T06:06:48+00:00",
+     "account": "khaby00",
+     "url": "https://www.instagram.com/reel/Dd9Wmf3CX9w/",
+     "metric": "7.88x its account's usual likes+comments",
+     "likes": 4451295,
+     "comments": 17251
+    },
+    {
+     "kind": "observed",
+     "date": "2026-12-13T06:06:48+00:00",
+     "account": "khaby00",
+     "url": "https://www.instagram.com/reel/Dasx8ShCnYW/",
+     "metric": "4.48x its account's usual likes+comments",
+     "likes": 2508584,
+     "comments": 17478
+    }
+   ],
+   "window": "morning (best so far for Reels, 1.38x typical, low confidence)",
+   "title": "The Fragile Zero-Buffer Life",
+   "adaptation": "Buddy attempts to navigate the final five days before payday on exact zero balance without an emergency buffer, facing slapstick micro-disasters.",
+   "hooks": [
+    "POV: Trying to make your account balance survive until the 31st.",
+    "The exact moment life realizes you have zero buffer left.",
+    "When you promised yourself you wouldn't spend a single rupee this week."
+   ],
+   "script": [
+    "Buddy sits proudly at desk with exactly ₹200 left on screen, smiling with relief.",
+    "Suddenly, shoe sole snaps in half with a squeak.",
+    "A surprise wedding invitation flies through window, landing directly in his lap.",
+    "Phone falls off table; screen cracks in dramatic slow motion.",
+    "Buddy drops head onto desk in cartoon exhaustion.",
+    "ON-SCREEN CARD: Life happens. A basic 1-month emergency buffer turns crises into minor inconveniences."
+   ],
+   "direction": "Pantomime physical comedy, zero dialogue. Uses crisp Foley sound effects (creak, snap, thud) and expressive squash-and-stretch character animation.",
+   "caption": "Running your checking account down to zero every month turns every minor accident into a financial crisis. Building an emergency fund—even starting with one month of basic living expenses—gives you breathing room when life gets clumsy.",
+   "cta": "Tell us: what is the most random surprise expense you faced this year?",
+   "fits_genres": [
+    "survive-the-month",
+    "relatable-skit"
+   ],
+   "shareability_note": "Universal end-of-month anxiety makes viewers instantly tag friends and coworkers.",
+   "label": "AI-generated idea from observed/reported evidence; predicted, not yet tested on RXT"
+  },
+  {
+   "id": "silent-reaction-debunk-20261213",
+   "format_id": "silent-reaction-debunk",
+   "format": "silent reaction debunk",
+   "created": "2026-12-13T06:09:44+00:00",
+   "status": "new",
+   "score": 7.1,
+   "stage": "emerging",
+   "confidence": "medium",
+   "why": null,
+   "evidence": [
+    {
+     "kind": "observed",
+     "date": "2026-12-13T06:06:48+00:00",
+     "account": "khaby00",
+     "url": "https://www.instagram.com/reel/DceEuVnii0u/",
+     "metric": "20.33x its account's usual likes+comments",
+     "likes": 11439576,
+     "comments": 57650
+    },
+    {
+     "kind": "observed",
+     "date": "2026-12-13T06:06:48+00:00",
+     "account": "khaby00",
+     "url": "https://www.instagram.com/reel/DePXzh9CsL8/",
+     "metric": "15.56x its account's usual likes+comments",
+     "likes": 8731895,
+     "comments": 51544
+    }
+   ],
+   "window": "morning (best so far for Reels, 1.38x typical, low confidence)",
+   "title": "The Overcomplicated Money Hack",
+   "adaptation": "An absurd 10-step viral budgeting routine plays, cut to Buddy giving a deadpan stare and demonstrating the boring, effective alternative.",
+   "hooks": [
+    "Financial gurus on social media making saving money look like rocket science:",
+    "Why does every viral money routine require 17 envelopes and a label maker?",
+    "You don't need a 10-step morning budgeting ritual. You need this."
+   ],
+   "script": [
+    "CLIP: Energetic creator sorts cash into 8 color-coded binders, freezes cards in ice blocks, and logs chai in three separate spreadsheets.",
+    "CUT TO: Buddy staring straight into camera with unblinking, deadpan eyes.",
+    "Buddy taps phone screen once: 'Automate monthly savings to a separate account on payday.'",
+    "Buddy sips water and calmly closes phone.",
+    "ON-SCREEN CARD: Simple automated systems beat complicated manual hacks every time."
+   ],
+   "direction": "High-contrast split: fast-paced, chaotic montage on the left/top, cutting hard to deadpan Buddy in a quiet, minimalist studio frame.",
+   "caption": "You don't need color-coded cash envelopes, freezer blocks, or three tracking apps to manage money well. Financial health is about consistency: automate a fixed savings amount the day your salary lands, and spend what remains guilt-free.",
+   "cta": "Save this reel to remind yourself to keep your finances simple this week.",
+   "fits_genres": [
+    "hot-take",
+    "relatable-skit",
+    "plot-twist"
+   ],
+   "shareability_note": "Validates viewer frustration with absurd productivity trends; highly saveable advice.",
+   "label": "AI-generated idea from observed/reported evidence; predicted, not yet tested on RXT"
+  }
+ ],
+ "generated_for": "2026-12-13T06:06:48+00:00",
+ "updated": "2026-12-13T06:09:44+00:00"
+}
