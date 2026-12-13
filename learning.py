@@ -85,10 +85,12 @@ def load_store():
     return json.loads(STORE.read_text()) if STORE.exists() else {}
 
 
-def measured_posts(store=None, ready_made=False):
+def measured_posts(store=None, ready_made=False, reels=False):
     """Measured posts, oldest first, limited to the newest `window`. Ready-made posts from the
     queue (queued.py, tagged reel_style, or source "upload" for our own uploads) are left out unless
-    ready_made=True: they show in the report but never steer what Gemini makes next."""
+    ready_made=True: they show in the report but never steer what Gemini makes next.
+    Reels are left out unless reels=True (Harish, 2026-12-13): this is the carousel loop; Reels
+    have their own (intel/), and the two never feed each other."""
     store = load_store() if store is None else store
     import slots  # here, not at the top: slots imports this module
 
@@ -98,7 +100,8 @@ def measured_posts(store=None, ready_made=False):
     posts = [{**r, "angle": OLD_ANGLES.get(r.get("angle"), r.get("angle")), "slot": slot(r),
               "format": r.get("format") or "carousel"}
              for r in store.values() if r.get("metrics", {}).get("reach") is not None
-             and (ready_made or not (r.get("reel_style") or r.get("source") == "upload"))]
+             and (ready_made or not (r.get("reel_style") or r.get("source") == "upload"))
+             and (reels or (r.get("format") or "carousel") != "reel")]
     posts.sort(key=lambda r: r["posted_at"])
     return posts[-settings()["window"]:]
 
