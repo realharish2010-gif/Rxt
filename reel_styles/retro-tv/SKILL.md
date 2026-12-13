@@ -11,12 +11,12 @@ This is a visual style only. The text, numbers, order and timing come from the s
 
 A 90s TV show seen on an old CRT and recorded on VHS. The set is glittery and over the top (game shows, quiz shows, studio news desks, talk shows, ad breaks), and the picture has scanlines, colour fringing, tape grain, a rolling tracking band, a rounded-screen vignette and a small blinking PLAY sign in the corner.
 
-## Build a new place for every Reel
+## Build new places for every Reel
 The skill gives you a look and a kit of parts. It is not a fixed scene. For each Reel:
-1. Read the story and decide where it happens. Choose the 90s TV format that best tells this story, for example a game show, a quiz with a hot seat, a studio news desk, a cooking show, a late-night talk show, a teleshopping ad break, a weather report, a music countdown or a cricket studio. The ready game-show set (`retro.gameshow`) is an example and a starting point, never the default answer.
-2. Your prompt lists the places of the latest Reels in this style. Never repeat any of the first 3, and vary the layout and camera moves as well. Put a one-line description of your place in `meta.json` as `"set"`.
-3. Build the place in `scene.py` from the kit (`kit`, `retro` pieces and your own geometry with the same materials). Set `kit.reset(seed=...)` per Reel so the layout changes. You can add new set functions to `scene.py`. Keep them in that file and don't edit the skill's scripts.
-4. Copy `scripts/scene_template.py` to `scene.py` as the skeleton. It shows the order: look, set, lights, characters, camera, text, render.
+1. Read the story and decide where it happens. Choose the 90s TV format that best tells this story, for example a game show, a quiz with a hot seat, a studio news desk, a cooking show, a late-night talk show, a teleshopping ad break, a weather report, a music countdown or a cricket studio. The ready game-show set (`retro.gameshow`) is an example and a starting point, never the default answer. Every Reel happens in **at least 2 genuinely different 90s TV sets or segments, each its own studio set or an outside broadcast (the game-show floor, then the news desk, then a 'live from the street' segment)**: the cinematography helper explains how to pick them from the story and how to film them.
+2. Your prompt lists the places of the latest Reels in this style. Never repeat any of the first 3, and vary the layout and camera moves as well. Put one line naming all your places in `meta.json` as `"set"`.
+3. Build each place in `scene.py` inside its own `with D.place(...)` block, from the kit (`kit`, `retro` pieces and your own geometry with the same materials). Set `kit.reset(seed=...)` per Reel so the layout changes. You can add new set functions to `scene.py`. Keep them in that file and don't edit the skill's scripts.
+4. Copy `scripts/scene_template.py` to `scene.py` as the skeleton. It shows the order: look, places (set, lights, characters), shots, text, render.
 
 ## The look
 Call `retro.look()` once, after `render.setup()`. It hooks two passes into render: GRADE warms the set and lifts the blacks like analogue video, and FINISH adds scanlines, colour fringing, tape grain, a rolling tracking band, a rounded CRT vignette and the PLAY display (`look(scan, fringe, noise, osd)` tunes them; never turn them all off, because they are the look).
@@ -27,7 +27,7 @@ Call `retro.look()` once, after `render.setup()`. It hooks two passes into rende
 
 **Light.** Studio TV lighting (`retro.lights(hero=...)`): bright and flat-ish on the host, coloured rims, glowing bulbs and neon. The CRT passes soften everything, so keep the set a little brighter and more saturated than looks right in the raw render.
 
-**Camera.** Portrait, 24 to 30 mm, a TV studio camera at chest height, f/2.2 (TV cameras had deep focus). Zooms and push-ins like a studio operator (`kit.move`), the occasional crash zoom with `kit.punch` on a reveal. One camera, no hard cuts. For a loop ending, key the camera back to its frame-1 pose.
+**Camera.** Filmed with the cinematography helper (`film.Director`; read its SKILL.md): several places and a real shot list, never one camera on one set. This style's camera is a 90s studio crew: 22 to 75 mm, locked off (no handheld), deep TV focus, chest height. Favour pedestal and crane moves, slow push-ins (`dolly_in`), a crash-in (`open="snap"` or a `push` transition) on a reveal, wide shots that show the trusses and audience, and close-ups of the host. Between places use a `cut` or `dip` (like cutting to another camera or segment); no whips. For a loop ending, make the last shot match the first.
 
 **Energy.** Opens like a show starting: in the first ~0.5 s the bulbs chase, the PLAY sign blinks and the camera crash-zooms onto the buddy host, who is visible on frame 1. A tracking glitch can mark a twist. Confetti from the ceiling on the big reveal, at most twice.
 
@@ -58,6 +58,7 @@ This style does not choose what the Reel shows: counters, coin towers, number be
 ## Visual self-check (before the full render)
 Run `--check a,b,c,d` on frame 1, a mid frame, the biggest-number frame and the last frame. Fix every FAIL. Then look at the images:
 - [ ] Frame 1 reads as a thumbnail: the buddy, the place and the hook are all visible.
+- [ ] `FILM_CHECK PASS`, and stills from every place: each is a genuinely different, fully detailed location in this style's look, the buddy identical in all of them, and the text readable in every shot.
 - [ ] It reads instantly as an old TV picture: scanlines, fringing, grain and the PLAY sign are all visible.
 - [ ] The text still reads clearly through the CRT effect.
 - [ ] Every string matches the script exactly, including ₹ and the digits.

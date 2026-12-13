@@ -253,6 +253,21 @@ def intro(rig, hero, f0=1, length=12):
     shockwave((h.x, h.y, 0.05), land, r=3.0)
     return land + 10
 
+def intro_fx(hero, cam_pos, f0=1, length=12):
+    """The cold open's effects without moving the camera, for Reels filmed with film.Director
+    (give the first shot open="snap" for the camera's snap-in and kick): gold coins burst past the
+    lens from cam_pos (D.cam_at(0)), the neon rims flare pink/cyan and settle, and a gold ring
+    spreads under the hero as the camera lands. Returns the frame the burst ends on."""
+    land = f0 + length
+    flyby(f0, Vector(cam_pos), n=22, life=16)
+    h = Vector(hero)
+    for name, off, col in (("flare_a", Vector((3.5, 3.5, 3.5)), "FF5DA8"), ("flare_b", Vector((-3.5, 3.5, 3.5)), "4FD8FF")):
+        o = area(name, h + off, h, 0, col, 1.5)
+        for f, e in ((f0, 2400), (f0 + 3, 600), (f0 + 6, 1900), (land, 400), (land + 12, 0)):
+            o.data.energy = e; o.data.keyframe_insert("energy", frame=f)
+    shockwave((h.x, h.y, 0.05), land, r=3.0)
+    return land + 10
+
 # ---------- money props and effects ----------
 def coin(loc, r=0.5, rot=(0, 0, 0), metal="gold"):
     m = mat("gold" if metal == "gold" else "silver", 0.2, 1.0, coat=0.5)

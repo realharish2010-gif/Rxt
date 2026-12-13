@@ -11,12 +11,12 @@ This is a visual style only. The text, numbers, order and timing come from the s
 
 A real **low-poly** world like a cosy indie game level: every rock, tree, roof, hill and cloud is a chunky faceted shape, each flat face a slightly different shade, lit by soft warm daylight. Nothing is smooth. The buddy is the hero standing in it.
 
-## Build a new place for every Reel
+## Build new places for every Reel
 The skill gives you a look and a kit of parts. It is not a fixed scene. For each Reel:
-1. Read the story and decide where it happens. Choose the low-poly place that best tells this story, for example a lakeside village, a mountain pass, a desert canyon with a dhaba, a beach with palms and fishing boats, a hill station with tea gardens, a farm with a tractor, a snowy cabin, a market square, a river crossing or a temple on a hill. The ready lakeside valley (`filmi.valley`) is an example and a starting point, never the default answer.
-2. Your prompt lists the places of the latest Reels in this style. Never repeat any of the first 3, and vary the layout and camera moves as well. Put a one-line description of your place in `meta.json` as `"set"`.
-3. Build the place in `scene.py` from the kit (`kit`, `filmi` pieces and your own geometry). Set `kit.reset(seed=...)` per Reel so the layout changes. You can add new set functions to `scene.py`. Keep them in that file and don't edit the skill's scripts.
-4. Copy `scripts/scene_template.py` to `scene.py` as the skeleton. It shows the order: look, set, lights, characters, camera, text, render.
+1. Read the story and decide where it happens. Choose the low-poly place that best tells this story, for example a lakeside village, a mountain pass, a desert canyon with a dhaba, a beach with palms and fishing boats, a hill station with tea gardens, a farm with a tractor, a snowy cabin, a market square, a river crossing or a temple on a hill. The ready lakeside valley (`filmi.valley`) is an example and a starting point, never the default answer. Every Reel happens in **at least 2 genuinely different low-poly places, each its own landscape or spot (the village square, then the lake jetty, then the hilltop)**: the cinematography helper explains how to pick them from the story and how to film them.
+2. Your prompt lists the places of the latest Reels in this style. Never repeat any of the first 3, and vary the layout and camera moves as well. Put one line naming all your places in `meta.json` as `"set"`.
+3. Build each place in `scene.py` inside its own `with D.place(...)` block, from the kit (`kit`, `filmi` pieces and your own geometry). Set `kit.reset(seed=...)` per Reel so the layout changes. You can add new set functions to `scene.py`. Keep them in that file and don't edit the skill's scripts.
+4. Copy `scripts/scene_template.py` to `scene.py` as the skeleton. It shows the order: look, places (set, lights, characters), shots, text, render.
 
 ## The look
 **Shapes.** Everything goes into one `filmi.Facets()` mesh, then `F.flush()` (fast to build and render): `F.surface(nx, ny, size, origin, height, colour)` for faceted ground (your own height and colour functions: grass, dirt, rock on slopes, sand, snow), `F.ico` for rocks, hills, bushes, clouds and tree crowns (subdivisions 0 or 1, jittered), `F.cone` for pines, trunks, posts and roofs (5 to 8 sides), `F.box` for planks, houses, boats, fences. Ready pieces: `filmi.pine`, `filmi.leaf_tree`, `filmi.rock`, `filmi.cabin`, `filmi.cloud`, `filmi.water` (a calm mirror lake). Round things get at most 8 sides. Never smooth shading, never a subdivision modifier. Call `filmi.facet_buddy(b)` so the buddy is flat shaded too (its shape and face stay the same).
@@ -29,7 +29,7 @@ The skill gives you a look and a kit of parts. It is not a fixed scene. For each
 
 **Light.** Daylight: a clear blue sky gradient (`filmi.day_sky()`), a warm low sun with soft shadows (`filmi.sun(elev, azim)`), a soft key on the buddy. `filmi.look()` sets exposure -0.35 so the bright sky doesn't wash out. Golden hour or dusk with lit cabin windows are fine for a mood change; keep the sky deep enough at the top that the white text reads.
 
-**Camera.** Portrait, 26 mm, low, near the ground just in front of the buddy so the world opens up behind it, f/4 (low-poly worlds look best mostly sharp). Slow push-ins, rises and orbits (`kit.move`), a `kit.punch` on the big line, `filmi.whip` for one fast reveal. One camera, no hard cuts. For a loop ending, key the camera back to its frame-1 pose.
+**Camera.** Filmed with the cinematography helper (`film.Director`; read its SKILL.md): several places and a real shot list, never one camera on one set. This style's camera is a game-cinematic camera: wide lenses (18 to 60 mm), mostly sharp (deep focus), no handheld. Favour wide establishing shots of each landscape, `crane_down` arrivals, slow `arc` moves round the buddy, low shots near the ground so the world opens up behind it, and `whip` transitions between places (`filmi.whip` still works for an in-shot whip on a rig, but between places use `into="whip_left"`). `D.punch` on the big line. For a loop ending, make the last shot match the first.
 
 **Energy.** Calm and charming, like a game opening. Open with a quick rise or push onto the buddy in the first ~0.5 s, buddy visible on frame 1. Leaves, petals or chunky confetti on the big reveal, at most twice.
 
@@ -60,6 +60,7 @@ This style does not choose what the Reel shows: counters, coin towers, number be
 ## Visual self-check (before the full render)
 Run `--check a,b,c,d` on frame 1, a mid frame, the biggest-number frame and the last frame. Fix every FAIL. Then look at the images:
 - [ ] Frame 1 reads as a thumbnail: the buddy, the place and the hook are all visible.
+- [ ] `FILM_CHECK PASS`, and stills from every place: each is a genuinely different, fully detailed location in this style's look, the buddy identical in all of them, and the text readable in every shot.
 - [ ] Everything is faceted low-poly with flat shading, and you can see the individual faces.
 - [ ] The sky behind the text is deep enough that the white text reads clearly.
 - [ ] Every string matches the script exactly, including ₹ and the digits.

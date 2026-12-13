@@ -45,6 +45,8 @@ SIZES = {
     "close":        (1.65, 0.60, 2.0),   # the face fills most of the width
     "ecu":          (0.95, 0.62, 1.8),   # eyes and mouth, edges cropped
 }
+# where the subject's eye line sits, from the top (text lives between 0.12 and 0.62, so faces go low)
+SCREEN_Y = {"establishing": 0.62, "wide": 0.64, "full": 0.66, "medium": 0.66, "close": 0.68, "ecu": 0.6}
 ORDER = ["establishing", "wide", "full", "medium", "close", "ecu"]
 # camera pitch in degrees (positive = camera above the eye line, looking down)
 ANGLES = {"eye": 3.0, "low": -14.0, "worm": -30.0, "high": 26.0, "top": 78.0, "ots": 6.0}
@@ -146,7 +148,7 @@ class Director:
     # ------------------------------------------------------------- shots
     def shot(self, t0, t1, place, subject=None, size="medium", angle="eye", move="static", amount=1.0,
              ease="inout", yaw=None, frame="auto", lens=None, fstop=None, over=None, focus=None, rack=None,
-             roll=0.0, into="cut", screen_y=None, pos=None, look=None, height=None, note=""):
+             roll=0.0, into="cut", screen_y=None, pos=None, look=None, height=None, open=None, note=""):
         """One shot from t0 to t1 seconds, in a place, framed on a subject.
 
         subject: a Buddy, any object, or a point (x, y, z) on the ground (give height=).
@@ -157,6 +159,8 @@ class Director:
         rack: [(t, target), ...] pulls focus to target (Buddy/object/point) at time t.
         into: how this shot is entered from the previous one: cut match whip_left whip_right dip push.
         pos/look: give exact camera and aim points instead of framing on a subject.
+        open="snap": the camera snaps in from a little further back over ~0.4 s and kicks on
+        arrival (a style's hype opener; use on the first shot only, where the style asks for it).
         """
         assert size in SIZES, f"size must be one of {ORDER}"
         assert angle in ANGLES, f"angle must be one of {list(ANGLES)}"
@@ -169,9 +173,19 @@ class Director:
         sh.__dict__.update(t0=t0, t1=t1, place=place, subject=subject, size=size, angle=angle, move=str(move),
                            amount=amount, ease=ease, yaw=yaw, frame_side=frame, lens=lens, fstop=fstop, over=over,
                            focus=focus, rack=rack or [], roll=roll, into=into, screen_y=screen_y, pos=pos,
-                           look=look, height=height, note=note)
+                           look=look, height=height, open=open, note=note)
         self.shots.append(sh)
         return sh
+
+    def punch(self, t, strength=1.0):
+        """A short camera kick on an impact (a landing, the big reveal). Decays in ~8 frames."""
+        self.kicks = getattr(self, "kicks", []) + [(self.frame(t), strength)]
+
+    def cam_at(self, t):
+        """World position of the filming camera at time t (after finish())."""
+        f = self.frame(t)
+        self.S.frame_set(f)
+        return self.cams[self.owner[f]].matrix_world.translation.copy()
 
     # ------------------------------------------------------------- geometry helpers
     def _subject(self, s, f, height=None):
@@ -245,7 +259,7 @@ class Director:
             side = "center" if sh.size in ("close", "ecu") or sh.angle == "top" else ("left" if i % 2 == 0 else "right")
         fw = fh * 9 / 16
         shift = {"left": 1, "right": -1}.get(side, 0) * fw / 6
-        sy = sh.screen_y if sh.screen_y is not None else (0.6 if sh.size in ("close", "ecu") else 0.64)
+        sy = sh.screen_y if sh.screen_y is not None else SCREEN_Y[sh.size]
         lift = (sy - 0.5) * fh * math.cos(pitch)
         aim = eye + right * shift + UP * lift
         cam = cam + right * shift + UP * lift
@@ -354,6 +368,13 @@ class Director:
             elif sh.into == "dip":
                 self.fx.append(("dip", prev.f1 - 4, sh.f0 + 4, 1))
 
+        kick = {}
+        for i, sh in enumerate(shots):
+            if sh.open == "snap":
+                self.kicks = getattr(self, "kicks", []) + [(sh.f0 + 12, 0.9)]
+        for fr, st in getattr(self, "kicks", []):
+            for k in range(10):
+                kick[fr + k] = kick.get(fr + k, 0) + 0.08 * st * math.exp(-k / 3) * math.sin(k * 2.2)
         self.cams = []
         speeds = []
         for i, sh in enumerate(shots):
@@ -384,6 +405,12 @@ class Director:
                 c, t, ln = self._moved(sh, cam0, aim0, lens0, d, u, off)
                 if f in push:
                     c += (t - c).normalized() * d * push[f]
+                if sh.open == "snap" and f < sh.f0 + 12:
+                    c -= (t - c).normalized() * d * 0.2 * (1 - EASES["out"]((f - sh.f0) / 12))
+                if f in kick:
+                    fw_ = (t - c).normalized(); rt_ = fw_.cross(UP).normalized()
+                    sc = max(0.3, d / 9)
+                    c += (rt_ * 0.6 + UP - fw_ * 1.2) * kick[f] * sc
                 c = self._clamp(sh, c)
                 c += _breath(f / FPS, i + 1, self.p["handheld"] * 0.006 * d)
                 t += _breath(f / FPS + 7.3, i + 3, self.p["handheld"] * 0.004 * d)
@@ -406,7 +433,8 @@ class Director:
                 fwd = (t - c).normalized()
                 camd.dof.focus_distance = max(0.1, (fp - c).dot(fwd))
                 camd.dof.keyframe_insert("focus_distance", frame=f)
-                if sh.f0 <= f <= sh.f1 and f not in whip:
+                if sh.f0 <= f <= sh.f1 and f not in whip and f not in push and f not in kick \
+                        and not (sh.open and f < sh.f0 + 12):
                     if prev_dir is not None:
                         speeds.append((math.degrees(prev_dir.angle(fwd, 0)) * FPS, i))
                     prev_dir = fwd

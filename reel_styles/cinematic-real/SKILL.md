@@ -11,12 +11,12 @@ This is a visual style only. The text, numbers, order and timing come from the s
 
 A still from a well-shot Indian film or web series, in full colour. The place looks completely real (worn plaster, glossy tiles, steel tumblers, wires, stains, clutter) and is lit like a movie set, and the cartoon coin buddy stands in it as the only cartoon thing. It is Coin Noir's realism and lighting without the black and white, so it fits any story: a family at home, an office, a street market, a train, a bank queue, a rooftop, a hostel room, a wedding hall, a shop, by day or by night.
 
-## Build a new place for every Reel
+## Build new places for every Reel
 The skill gives you a look and a kit of parts. It is not a fixed scene. For each Reel:
-1. Read the story and decide where it happens. Choose the real place that best tells this story and the time of day that fits its mood. The ready sets `real.room()` (an apartment living room at dusk) and `real.alley()` (a wet back lane at night) are examples and starting points, never the default answer.
-2. Your prompt lists the places of the latest Reels in this style. Never repeat any of the first 3, and vary the layout, time of day and camera as well. Put a one-line description of your place in `meta.json` as `"set"`.
-3. Build the place in `scene.py` from the kit (`kit`, `real` pieces and your own geometry with the same materials). Set `kit.reset(seed=...)` per Reel so the layout changes. You can add new set functions to `scene.py`. Keep them in that file and don't edit the skill's scripts.
-4. Copy `scripts/scene_template.py` to `scene.py` as the skeleton. It shows the order: look, set, lights, characters, camera, text, render.
+1. Read the story and decide where it happens. Choose the real place that best tells this story and the time of day that fits its mood. The ready sets `real.room()` (an apartment living room at dusk) and `real.alley()` (a wet back lane at night) are examples and starting points, never the default answer. Every Reel happens in **at least 2 genuinely different real places, each with its own time of day and light that fit the story (a dim flat at night, then the bright market outside, then the bank queue next morning)**: the cinematography helper explains how to pick them from the story and how to film them.
+2. Your prompt lists the places of the latest Reels in this style. Never repeat any of the first 3, and vary the layout, time of day and camera as well. Put one line naming all your places in `meta.json` as `"set"`.
+3. Build each place in `scene.py` inside its own `with D.place(...)` block, from the kit (`kit`, `real` pieces and your own geometry with the same materials). Set `kit.reset(seed=...)` per Reel so the layout changes. You can add new set functions to `scene.py`. Keep them in that file and don't edit the skill's scripts.
+4. Copy `scripts/scene_template.py` to `scene.py` as the skeleton. It shows the order: look, places (set, lights, characters), shots, text, render.
 
 ## The look
 Call `real.look()` once, after `render.setup()`. It hooks the film grade into render: AgX with medium-high contrast, teal shadows and amber highlights (`split`, `warmth`), a soft S-curve, warm halation round bright lights (`halation`), a vignette and fine film grain (`grain`). `exposure` sets the mood: about -0.3 to -0.6 for evening and night, 0 for day. Keep the grade the same for the whole Reel.
@@ -25,7 +25,7 @@ Call `real.look()` once, after `render.setup()`. It hooks the film grade into re
 
 **Light.** Light like a cinematographer, not a showroom: motivated sources only (a window, a lamp, a tube light, a streetlight, the sun), with pools of light and real falloff into shadow. Warm practicals against a cool window or sky is the default palette; daytime gets one hard sun shaft through a window or between buildings. `real.lights(hero=...)` gives the buddy a soft key, a cool rim to separate it from the background and a little fill. Keep at least a third of the frame in soft shadow so it never looks flat; `kit.night_sky(..., light=...)` or a day sky sets the ambient level, so keep it low indoors.
 
-**Camera.** Portrait, 28 to 40 mm, at about the height of a person sitting or standing, f/1.8 to f/2.8 with the buddy sharp and the background soft. Put something real close to the lens (a table edge, a doorframe, a plant, a railing) for depth, and place the buddy off-centre, not filling the frame. Slow push-ins, drifts and pans (`kit.move`), a snap `kit.punch` only on the one big reveal. One camera, no hard cuts. For a loop ending, key the camera back to its frame-1 pose.
+**Camera.** Filmed with the cinematography helper (`film.Director`; read its SKILL.md): several places and a real shot list, never one camera on one set. This style's camera is a naturalistic film camera: 20 to 65 mm, at the height of a person sitting or standing, shallow depth (f/1.8 to f/2.8) with the buddy sharp and the place soft, gentle handheld breathing (the toolkit adds it). Favour eye-level and over-the-shoulder coverage, slow dolly-ins and arcs, a foreground reveal on entering a place, and rack focus between a prop and a face. Something real close to the lens in most shots (a table edge, a doorframe, a plant, a railing). `D.punch` only on the one big reveal. For a loop ending, make the last shot match the first (same place, size and angle).
 
 **Energy.** Cinematic, not flashy: no confetti, no coin flybys, no neon flares. Open with the light changing over the first ~0.5 s (a lamp clicking on, a curtain moving so sun falls in, headlights sweeping past) with the buddy already in frame on frame 1. A glint across the buddy's rim or a coin is the "sparkle".
 
@@ -56,6 +56,7 @@ This style does not choose what the Reel shows: counters, coin towers, number be
 ## Visual self-check (before the full render)
 Run `--check a,b,c,d` on frame 1, a mid frame, the biggest-number frame and the last frame. Fix every FAIL. Then look at the images:
 - [ ] Frame 1 reads as a thumbnail: the buddy, the place and the hook are all visible.
+- [ ] `FILM_CHECK PASS`, and stills from every place: each is a genuinely different, fully detailed location in this style's look, the buddy identical in all of them, and the text readable in every shot.
 - [ ] It could pass for a still from a real film: real materials, wear, clutter and motivated light with shadow.
 - [ ] There is depth: something soft in the foreground, the buddy sharp, the background soft.
 - [ ] The buddy is off-centre and its face is lit well enough to read its mood.

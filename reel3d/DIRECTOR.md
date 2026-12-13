@@ -266,6 +266,31 @@ export default async function (kit) {
   card). **Read it for techniques and copy or remix code freely**, but build your own Reel around
   your own idea. `reel3d/samples/*/scene.js` are complete examples of the contract.
 
+## Cinematography and places (required, visuals only)
+
+Film every Reel like a director of photography, following `reel_helpers/cinematography/SKILL.md`
+(read it: it is the same for every style). In short: **at least 2 genuinely different places**
+picked from the story (usually 3), a storyboarded shot list with a new shot every 2 to 4 s, a mix
+of wide, medium and close sizes, motivated eased moves (dolly, arc, crane, track, tilt, rack
+focus), plain cuts inside a place and a whip, push, dip or match cut between places, and the same
+characters in every place. It never changes the words, numbers or timing of the story.
+
+Tools (import them like world.js):
+- `const C = await import('/reel3d/cine.js'); const D = C.director()`. `D.place(name, {sky})` returns a
+  `THREE.Group` that is visible only during that place's shots (with its own `world.sky` preset).
+  `D.shot(t0, t1, place, subject, {size, angle, move, into, ...})` with the same options as
+  film.py (sizes establishing wide full medium close ecu; angles eye low worm high top ots; moves
+  dolly_in dolly_out truck_* arc_* crane_* pedestal_* tilt_* pan_* dolly_zoom track, two with `+`;
+  into cut match whip_left whip_right dip push; `rack`, `roll`, `yaw`, `frame`, `pos`/`look`).
+  Call `D.at(t)` first thing in `frame(t)`: it sets the camera, the visible place, the sky, the
+  focus and the transition effects, so don't set the camera yourself. `D.check(duration)` returns
+  the problems (log it and fix until it is empty).
+- `const P = await import('/reel3d/places.js')`: ready toon places to dress and extend:
+  `P.bedroom`, `P.office`, `P.shop`, `P.street`, `P.park` (each fills a place group and returns
+  `{stage, sky}`; a Buddy stands at `stage` with its centre 1.45 above it). Build other places the
+  same way, and give interiors `g.userData.bounds` so the camera stays inside the walls.
+- `reel3d/samples/cinematic-places/scene.js` shows the pattern.
+
 ## Watch it like a viewer (the critic pass, required)
 
 When the stills look right, run `python reels3d.py review <folder>/scene.js`. It writes
@@ -289,7 +314,8 @@ critic. Write `<folder>/critique.md` with a score out of 10 and one line of evid
 5. **Story and payoff**: does the number or reveal land at 60-80% with confetti or a slam? Does
    the end invite a comment (a two-option choice) and loop back to the start?
 6. **Polish vs the references**: framing, lighting, depth, nothing clipping or floating.
-7. **One idea**: could a viewer say the whole Reel in one sentence? Is there no step list, at most 30 on-screen lines, and one big ₹ reveal?
+7. **Film**: 2+ genuinely different places that follow the story? Wide, medium and close mixed, no two neighbouring shots alike, every move smooth and motivated, `D.check` empty?
+8. **One idea**: could a viewer say the whole Reel in one sentence? Is there no step list, at most 30 on-screen lines, and one big ₹ reveal?
 
 Fix the lowest scores, run `review` again, and update `critique.md`. Stop only when the hook is 9+
 and every other score is 8 or more (or after 3 rounds, keeping the best version).

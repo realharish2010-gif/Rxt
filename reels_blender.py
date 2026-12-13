@@ -22,6 +22,7 @@ Commands (from the repo root):
   python reels_blender.py run <folder> -- <args>             run scene.py with Blender (style tools)
   python reels_blender.py render <folder> [out.mp4]          the finished video (tests)
   python reels_blender.py voice <folder>                     speak timeline.voice, print each line's length
+  python reels_blender.py shots <folder>                     the shot list + film check (film.json)
   python reels_blender.py frames <scene.py> <start> <end> <dir>   frames only (a helper machine)
   python reels_blender.py setup                              install Blender's Python module
 """
@@ -468,7 +469,10 @@ def direct(outdir, chosen, history, remake=None, feedback="", model="", minutes=
    with its timeline and its voiceover (timeline.voice), as reel_styles/PIPELINE.md describes. Run
    `python reels_blender.py voice {rel}` to hear how long each spoken line takes, and time the on-screen text to it.
 3. Read reel_styles/PIPELINE.md (how the scene must work), then the style skill {styles.rel(style['skill'])} and the
-   files it points to in {styles.rel(style['dir'])}/. The style decides the look only. Build {rel}/scene.py in it.
+   files it points to in {styles.rel(style['dir'])}/. The style decides the look only; the cinematography helper
+   decides how it is filmed: plan the places and shots ("film" in meta.json), then build {rel}/scene.py with
+   film.Director (at least 2 genuinely different places, a varied shot list). `python reels_blender.py shots {rel}`
+   shows the film check; fix every FAIL.
 4. Preview with `python reels_blender.py stills {rel}`, look at {rel}/stills/sheet.jpg and single frames, and keep
    fixing. Run the style's own tools with `python reels_blender.py run {rel} -- <args>`. Blender is slow here (about
    30-60 s a frame on CPU): preview a few frames at a time and leave time for the critic pass.
@@ -478,7 +482,8 @@ Do not render the full video and do not change any file outside {rel}/."""
            "--permission-mode", "acceptEdits",
            "--allowedTools", "Read,Write,Edit,Glob,Grep,Bash(python reels_blender.py stills:*),Bash(python3 reels_blender.py stills:*),"
                              "Bash(python reels_blender.py run:*),Bash(python3 reels_blender.py run:*),"
-                             "Bash(python reels_blender.py voice:*),Bash(python3 reels_blender.py voice:*),Bash(ls:*),Bash(cat:*)"]
+                             "Bash(python reels_blender.py voice:*),Bash(python3 reels_blender.py voice:*),"
+                             "Bash(python reels_blender.py shots:*),Bash(python3 reels_blender.py shots:*),Bash(ls:*),Bash(cat:*)"]
     if model:
         cmd += ["--model", model]
         if s.get("claude_fallback_model") and s["claude_fallback_model"] != model:
@@ -522,12 +527,43 @@ Do not render the full video and do not change any file outside {rel}/."""
         # let it mistake the earlier post for this one
         meta["caption"] = "Same story, new look. " + meta["caption"].lstrip()
         (outdir / "meta.json").write_text(json.dumps(meta, indent=2, ensure_ascii=False))
+    film = film_check(outdir)
+    if film:
+        # visual only: the Reel still renders (a camera rule never costs a Reel), but the run says so
+        print("::warning::film check: " + film)
     bad = text_check(outdir)
     if bad:
         print("::warning::scene.py shows text that is not in meta.json (so the claims check never saw it): "
               + "; ".join(bad[:6]))
         return None
     return meta
+
+
+def film_check(folder):
+    """The cinematography helper's check (film.json, written whenever scene.py runs film.Director).
+    Returns a problem line, or "" when it passed."""
+    p = pathlib.Path(folder) / "film.json"
+    if not p.exists():
+        return "scene.py does not use film.Director (one place, one camera)"
+    try:
+        f = json.loads(p.read_text())
+    except Exception as e:
+        return f"film.json unreadable: {e}"
+    return "" if f.get("check") == "PASS" else "; ".join(f.get("problems") or ["FAIL"])
+
+
+def shots(folder):
+    """Prints the shot list and film check from the last run of scene.py."""
+    p = pathlib.Path(folder) / "film.json"
+    if not p.exists():
+        print("No film.json yet: scene.py must use film.Director and call D.finish(); run stills or run first.")
+        return
+    f = json.loads(p.read_text())
+    print("Places: " + ", ".join(f"{n} {v['seconds']}s" for n, v in f["places"].items()))
+    for s in f["shots"]:
+        print(f"  {s['t0']:5.1f}-{s['t1']:5.1f}s  {s['place']:<14} {s['size']:<12} {s['angle']:<5} {s['move']:<22} "
+              f"in:{s['into']:<11} {s['lens']:.0f}mm f/{s['fstop']}  {s.get('note') or ''}")
+    print("FILM_CHECK " + f["check"] + "".join("\n  - " + x for x in f["problems"]))
 
 
 def text_check(folder):
@@ -607,6 +643,8 @@ def main(argv):
         run_scene(rest[0], args)
     elif cmd == "render":
         render(rest[0], rest[1] if len(rest) > 1 else None)
+    elif cmd == "shots":
+        shots(rest[0])
     elif cmd == "voice":
         import voice
         voice.check(rest[0])

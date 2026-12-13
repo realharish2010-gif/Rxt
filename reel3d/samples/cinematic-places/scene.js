@@ -1,0 +1,41 @@
+// Camera crew + places demo for the web 3D style (reel3d/cine.js, reel3d/places.js): one buddy,
+// three places, a storyboarded shot list. It shows how the tools are called, not a Reel's content.
+export default async function (kit) {
+  const {layer, headline, fade} = kit;
+  const Wd = await import('/reel3d/world.js');
+  const C = await import('/reel3d/cine.js');
+  const P = await import('/reel3d/places.js');
+  const D = C.director({handheld: .3});
+  const hero = () => new Wd.Buddy({hat: 'beanie', seed: 3});   // the same buddy in every place
+  const stand = (b, [x, y, z]) => b.g.position.set(x, y + 1.45, z);   // its centre sits 1.45 above its feet
+
+  const home = D.place('home', {sky: 'night'}); const h = P.bedroom(home);
+  const b1 = hero(); stand(b1, h.stage); b1.g.rotation.y = .3; home.add(b1.g);
+  const road = D.place('street', {sky: 'night'}); const s = P.street(road);
+  const b2 = hero(); stand(b2, s.stage); road.add(b2.g);
+  const store = D.place('shop', {sky: 'dusk'}); const k = P.shop(store);
+  const b3 = hero(); stand(b3, k.stage); b3.g.rotation.y = -.25; store.add(b3.g);
+
+  D.shot(0, 3, 'home', b1.g, {size: 'wide', angle: 'high', move: 'dolly_in'});
+  D.shot(3, 5.5, 'home', b1.g, {size: 'close', move: 'arc_left'});
+  D.shot(5.5, 8.5, 'street', b2.g, {size: 'full', angle: 'low', move: 'track+truck_right', into: 'whip_right'});
+  D.shot(8.5, 11, 'street', b2.g, {size: 'establishing', angle: 'high', move: 'crane_down'});
+  D.shot(11, 14, 'shop', b3.g, {size: 'medium', angle: 'eye', move: 'dolly_in', into: 'push'});
+  D.shot(14, 16, 'shop', b3.g, {size: 'ecu', move: 'static'});
+  console.log('FILM_CHECK', JSON.stringify(D.check(16)));
+
+  const L = layer('dark');
+  const t1 = headline(L, 'THREE PLACES', ['PLACES'], null, 230, 300);
+  L.fit();
+  return {
+    duration: 16, bpm: 96, cover: .6,
+    events: [{t: 5.4, kind: 'whoosh'}, {t: 10.9, kind: 'whoosh'}],
+    frame(t) {
+      D.at(t);
+      b1.set(t < 3 ? 'worried' : 'shocked', t); b1.pose(t, {bob: .6});
+      b2.g.position.x = s.stage[0] + Math.max(0, Math.min(1, (t - 5.5) / 3)) * 3; b2.set('determined', t); b2.pose(t, {walk: t > 5.5 && t < 8.5 ? 1 : 0});
+      b3.set('grin', t); b3.pose(t, {bob: 1});
+      L.show(t < 3); fade(t1, t, 0, 3);
+    },
+  };
+}
