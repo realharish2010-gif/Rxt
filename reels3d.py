@@ -632,15 +632,16 @@ def brief(chosen, history, remake=None):
     if past:
         lines.append("Recent Reels (do something different in idea, format and look): "
                      + "; ".join(f"{h.get('topic')} [{h.get('reel_format', '?')}]" for h in past))
-    try:  # what has actually worked: Reels judged on views (Harish, 2026-12-02), our uploads included
-        recs = sorted(learning.load_views().values(), key=lambda r: r["posted_at"])[-20:]
-        rows = [(r, r.get("views_7d") or r.get("views_1d") or 0) for r in recs]
+    try:  # what has actually worked, from the intelligence layer's measurements (intel/), uploads included
+        from intel import analyze as intel_analyze, store as intel_store
+        rows = [p for p in intel_store.load(intel_analyze.FILE).get("posts", [])
+                if p.get("kind") == "reel" and (p.get("latest") or {}).get("views") is not None][-20:]
         if len(rows) >= 3:
-            rows.sort(key=lambda x: x[1], reverse=True)
-            name = lambda r: r.get("hook") or (r.get("caption") or "").split("\n")[0][:90]
+            rows.sort(key=lambda p: p["latest"]["views"], reverse=True)
+            name = lambda p: (p.get("hook") or p.get("topic") or "")[:90]
             lines.append("How our recent Reels did on views (context only: never reuse their ideas, characters, names or formats): "
-                         + "; ".join(f"{name(r)!r}: {v} views" for r, v in rows[:5])
-                         + " ... lowest: " + "; ".join(f"{name(r)!r}: {v}" for r, v in rows[-3:]))
+                         + "; ".join(f"{name(p)!r}: {p['latest']['views']} views" for p in rows[:5])
+                         + " ... lowest: " + "; ".join(f"{name(p)!r}: {p['latest']['views']}" for p in rows[-3:]))
     except Exception as e:
         print("Reel view stats unavailable:", e)
     lines.append("Topics already covered recently (pick a fresh one): " + "; ".join(h.get("topic", "") for h in history[-30:]))
