@@ -204,13 +204,40 @@ def types_today(history, day):
 
 # ---------------------------------------------------------------- planning times
 
+def reel_slot(slot, day):
+    """Does this slot post a Reel today? (its format is set to Reel, or it is a Reel slot on "auto")"""
+    pick = slot_choice(slot, day).get("format", "auto")
+    if pick != "auto":
+        return pick == "reel"
+    r = CFG.get("reels") or {}
+    return bool(r.get("enabled", True)) and slot in (r.get("slots") or [])
+
+
+def reel_results(slot):
+    """This slot's Reels from the intelligence layer (intel/), shaped for learning.ranking:
+    each with post_time and rel (= views vs our typical Reel)."""
+    try:
+        from intel import analyze, store
+        rows = store.load(analyze.FILE).get("posts", [])
+    except Exception as e:
+        print("Reel results unavailable:", e)
+        return []
+    return [{"post_time": p.get("post_time"), "rel": p["score"], "slot": p.get("slot"),
+             "metrics": {"reach": (p.get("latest") or {}).get("reach") or 0}} for p in rows
+            if p.get("kind") == "reel" and p.get("source") == "bot" and p.get("slot") == slot
+            and p.get("post_time") and p.get("score") is not None]
+
+
 def plan_time(slot, day):
     """(time, reason) for this slot today. Exploits the best measured time in the slot,
     otherwise tests the least-tried one. Seeded so every run that day agrees."""
     cands = settings()["slots"][slot]["times"]
     ls = learning.settings()
     rng = random.Random(f"{day}:{slot}")
-    posts = [p for p in learning.scored(learning.measured_posts()) if p.get("slot") == slot]
+    if reel_slot(slot, day):  # Reel slots learn their time from Reels only, measured by intel/
+        posts = reel_results(slot)
+    else:
+        posts = [p for p in learning.scored(learning.measured_posts()) if p.get("slot") == slot]
     ranked = [r for r in learning.ranking(posts, "post_time") if r[2] >= ls["min_per_option"] and r[0] in cands]
     if len(posts) >= ls["min_measured"] and ranked and ranked[0][1] >= 1.0 and rng.random() >= ls["explore_rate"]:
         return ranked[0][0], f"best {slot} time so far ({ranked[0][1]:.2f}x typical over {ranked[0][2]} posts)"

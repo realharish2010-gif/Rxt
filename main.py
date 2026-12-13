@@ -467,7 +467,7 @@ def make_reel(history, chosen, why, slot, post_time, local):
     False, and the slot posts a carousel instead, if Reels are off or the Reel did not pass
     its reviews and quality check."""
     import reels
-    posts = learning.scored(learning.measured_posts())
+    posts = learning.scored(learning.measured_posts(reels=True))  # Reel vs carousel, for "bot decides" slots only
     fmt, reason = reels.choose_format(slot, history, local, posts)
     print(f"Format: {fmt} ({reason})")
     if fmt != "reel":
@@ -511,8 +511,10 @@ def make_reel(history, chosen, why, slot, post_time, local):
         except Exception as e:  # bad view data must not cost the slot its Reel
             print(f"::warning::Could not check for a sequel ({e})")
             sequel = None
+        # the carousel loop's plan for this slot (hook style, topic area) is dropped, not just ignored,
+        # so it is not logged on the Reel either (Harish: the two loops stay fully separate)
         chosen.update(trend=None, promo_angle=None, angle="educational", content_type="worked example with numbers",
-                      invent=True, sequel=None, genre=None)
+                      hook_style=None, topic_area=None, invent=True, sequel=None, genre=None)
         if sequel:
             chosen["sequel"] = sequel
             why["idea"] = f"sequel of a winning Reel ({sequel['views']} views, typical {sequel['typical']}): {sequel.get('hook') or sequel.get('caption', '')[:80]}"
