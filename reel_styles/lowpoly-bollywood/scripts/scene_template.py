@@ -41,7 +41,7 @@ with D.place("lake"):
 
 # --- PLACE 2 (a village square: a genuinely different landscape, same faceted look) ---
 with D.place("village"):
-    filmi.day_sky(top="2A6FB8", mid="5A9BD4", horizon="F2C994")
+    filmi.day_sky(top="2A6FB8", mid="5A9BD4", horizon="CDE7F2")
     filmi.sun(strength=3.4, elev=30, azim=40, col="FFE2B8")
     V = filmi.Facets(var=0.1)
     ground = lambda x, y: 0.0 if abs(x) < 9 and y < 14 else max(abs(x) - 9, y - 14, 0) * 0.25

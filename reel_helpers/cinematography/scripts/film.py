@@ -28,7 +28,7 @@ time while it is off screen. Every camera pose is computed and baked per frame f
 list, so any frame renders the same on any machine. finish() writes film.json (the shot list and
 a PASS/FAIL check) next to scene.py and prints it; `python reels_blender.py shots <folder>` shows it.
 """
-import bpy, json, math, os
+import bpy, json, math, os, time
 from mathutils import Vector, Quaternion
 
 FPS = 30
@@ -97,6 +97,7 @@ class Place:
 
     def __enter__(self):
         self._before = set(bpy.data.objects)
+        self._t0 = time.time()
         self._world = self.D.S.world
         return self
 
@@ -112,6 +113,8 @@ class Place:
         if S.world is not self._world:
             self.world = S.world
         self.objects = len(new)
+        self.build_s = round(time.time() - self._t0, 1)
+        print(f"FILM place {self.name!r}: {len(new)} objects, built in {self.build_s}s", flush=True)
         return False
 
 
@@ -574,7 +577,8 @@ class Director:
             v, i = max(fast)
             problems.append(f"shot {i + 1} turns the camera {v:.0f} deg/s (keep moves under ~70 deg/s; whips are the exception)")
         plan = {"style": self.style, "duration": round(dur, 2),
-                "places": {n: {"seconds": round(on.get(n, 0), 2), "objects": getattr(p, "objects", 0)}
+                "places": {n: {"seconds": round(on.get(n, 0), 2), "objects": getattr(p, "objects", 0),
+                               "build_s": getattr(p, "build_s", 0)}
                            for n, p in self.places.items()},
                 "shots": [{"t0": s.t0, "t1": s.t1, "place": s.place, "size": s.size, "angle": s.angle,
                            "move": s.move, "into": s.into, "lens": s.lens_used, "fstop": s.fstop_used,

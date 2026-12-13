@@ -37,7 +37,7 @@ with D.place("alley", bounds=((-3.2, -9, 0), (3.2, 60, 20))):
     b1.finish(FRAMES)
 
 # --- PLACE 2 (a detective's office: a genuinely different location, built to the same density) ---
-with D.place("office", exposure=-0.2, bounds=((-3.4, -3.5, 0), (3.4, 4.3, 3.1))):
+with D.place("office", bounds=((-3.4, -3.5, 0), (3.4, 4.3, 3.1))):
     kit.night_sky(top="05060A", mid="0C0E14", horizon="1A1C22", strength=0.2, light=0.03)
     wall = noir.brick("6A6058", scale=0.8, wet=0.0, side="y")
     kit.cube((0, 4.5, 1.6), (7, 0.2, 3.2), wall)
@@ -51,10 +51,10 @@ with D.place("office", exposure=-0.2, bounds=((-3.4, -3.5, 0), (3.4, 4.3, 3.1)))
     kit.cube((-2.6, 3.9, 0.7), (0.6, 0.5, 1.4), kit.mat("4A4C50", 0.35, 0.8))  # filing cabinet
     for k in range(6):                                                       # files on the desk
         kit.cube((1.1, 1.5 + k * 0.03, 0.8 + k * 0.012), (0.32, 0.24, 0.01), kit.mat("C8C2B5", 0.8), rz=0.1 * k)
-    noir.lamp_at(Vector((-0.6, 1.9, 1.6)), energy=160)
-    noir.blind_light((-3.0, 4.0, 2.6), (0.8, 3.2, 1.0), energy=1400)        # blind stripes on the wall behind
-    noir.lights(hero=(0.2, 2.4, 1.0), power=0.18)
-    b2 = hero(loc=(0.2, 2.4, 0), rz=0.5)
+    noir.lamp_at(Vector((0.9, 1.8, 1.5)), energy=420)                       # desk lamp
+    noir.blind_light((-3.0, 4.0, 2.6), (-0.6, 4.3, 1.4), energy=2600)       # blind stripes on the wall behind
+    noir.lights(hero=(-1.2, 1.6, 1.0), power=0.4)
+    b2 = hero(loc=(-1.2, 1.6, 0), rz=0.3)   # beside the desk, not behind it
     b2.pose(F(10), FRAMES, bob=0.4, lean=0.2)
     b2.mood("worried", 1)
     b2.finish(FRAMES)
