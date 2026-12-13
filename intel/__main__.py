@@ -1,6 +1,6 @@
 import sys
 
-from . import analyze, backfill, collect, learn, tags
+from . import analyze, backfill, collect, learn, tags, trends_ig
 
 
 def main(cmd):
@@ -14,9 +14,15 @@ def main(cmd):
         tags.run()
         analyze.run()
         learn.run()
+        try:  # every 3 days by itself; a failure here never loses the analytics above
+            trends_ig.refresh()
+        except Exception as e:
+            print("::warning::Trend research failed:", e)
     elif cmd in ("analyse", "analyze"):
         analyze.run()
         learn.run()
+    elif cmd == "trends":
+        trends_ig.refresh(force=True)
     elif cmd == "report":
         analyze.run()
         learn.run(weekly=True)

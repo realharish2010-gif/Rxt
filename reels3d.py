@@ -600,7 +600,7 @@ def brief(chosen, history, remake=None):
     else:
         lines.append(f"Content type: {chosen.get('content_type') or chosen.get('angle')}; topic area: "
                      f"{chosen.get('topic_area')}; hook style: {chosen.get('hook_style')}")
-    t = chosen.get("trend")
+    t = None  # Harish (2026-12-13): Reels never get news or search trends; Instagram formats come from intel/
     if t:
         lines.append(f"Tie it to this trend: {t.get('headline')} ({t.get('source')}, {t.get('link')}). "
                      f"Angle: {t.get('angle') or t.get('why') or ''}")
@@ -644,6 +644,13 @@ def brief(chosen, history, remake=None):
     except Exception as e:
         print("Reel view stats unavailable:", e)
     lines.append("Topics already covered recently (pick a fresh one): " + "; ".join(h.get("topic", "") for h in history[-30:]))
+    try:  # intelligence layer (intel/): learning + Instagram format opportunities, for every genre alike
+        from intel import brief as intel_brief
+        block = intel_brief.block((chosen.get("genre") or {}).get("id"), sum(h.get("format") == "reel" for h in history))
+        if block:
+            lines.append(block)
+    except Exception as e:  # never cost a Reel its brief
+        print(f"::warning::intelligence brief unavailable: {e}")
     if not (invent or sequel or chosen.get("restyle")):  # carousel learnings (content types, hooks) only steer plan-based Reels
         try:
             lines.append(learning.prompt_block(chosen))

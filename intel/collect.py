@@ -217,14 +217,26 @@ def collect_account(acct, budget):
     return True
 
 
+def paused_until():
+    """When Instagram limited us, every Instagram call in intel waits until this time (or None)."""
+    p = store.load("freshness.json").get("sources", {}).get("instagram", {}).get("paused_until")
+    return p if p and store.now() < dt.datetime.fromisoformat(p) else None
+
+
+def pause(note):
+    until = store.iso(store.now() + dt.timedelta(hours=6))
+    store.mark("instagram", False, "Instagram is limiting API calls; paused for 6 hours. Instagram said: " + note,
+               paused_until=until)
+    return until
+
+
 def run():
     if not (os.environ.get("IG_TOKEN") and os.environ.get("IG_USER_ID")):
         print("IG_TOKEN / IG_USER_ID not set: skipping Instagram collection")
         store.mark("instagram", False, "IG_TOKEN / IG_USER_ID not set")
         return
-    fresh = store.load("freshness.json").get("sources", {}).get("instagram", {})
-    paused = fresh.get("paused_until")
-    if paused and store.now() < dt.datetime.fromisoformat(paused):
+    paused = paused_until()
+    if paused:
         print(f"Instagram collection paused until {paused} (Instagram was limiting us)")
         return
     db = content.sync()

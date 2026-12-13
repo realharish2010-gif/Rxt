@@ -357,10 +357,12 @@
       y0 = null;
     });
   })();
-  const morePages = ["slots", "genres", "music", "styles", "analytics", "runs", "alerts", "reports", "audit"];
+  const morePages = ["slots", "genres", "music", "styles", "analytics", "learning", "trends", "runs", "alerts", "reports", "audit"];
 
   let lastRoute = "";
+  let routeSeq = 0;  // a page that finishes loading after you moved on must not replace the new page
   function route() {
+    const seq = ++routeSeq;
     clearTimers();
     hideTip();
     setMore(false);
@@ -380,6 +382,7 @@
     Promise.resolve(fn()).then(() => {
       document.dispatchEvent(new Event("rxt:page"));    // app3d.js adds the page's 3D emblem
     }, (e) => {
+      if (seq !== routeSeq) return;
       page.innerHTML = `<div class="callout bad"><strong>Could not load this page</strong>${esc(e.message)}</div>`;
     });
     page.focus({ preventScroll: true });
@@ -2458,143 +2461,7 @@
 
   // ---------------------------------------------------------------- Analytics
 
-  const DIMS = [
-    ["content_type", "Content type"], ["slot", "Slot"], ["format", "Format"],
-    ["hook_style", "Hook style"], ["topic_area", "Topic area"], ["template", "Design"],
-  ];
-  const METRICS = [["reach", "Reach"], ["saved", "Saves"], ["shares", "Shares"], ["score", "Score"]];
-
-  pages.analytics = async function () {
-    const a = await cached("/api/analytics", 60);
-    setOffset(a.schedule.utc_offset);
-    const weights = a.learning.weights || {};
-    const measured = Object.values(a.insights || {}).filter((r) => r.metrics && r.metrics.reach !== undefined).map((r) => ({
-      ...r, format: r.format || "carousel", slot: r.slot || (r.posted_at ? slotOf(r.posted_at, a.schedule) : ""),
-      at: r.posted_at, m: { ...r.metrics, score: score(r.metrics, weights) },
-    }));
-    const pubById = Object.fromEntries((a.published || []).filter((p) => p.media_id).map((p) => [p.media_id, p]));
-    // live per-post numbers were dropped to keep Instagram calls down (Harish, 2026-11-27)
-    const ui = { source: "measured", metric: "reach", dim: "content_type", live: null };
-
-    page.innerHTML = `
-      <div class="page-head"><div><h1>What's <em>working</em></h1><p class="muted" id="an-sub"></p></div></div>
-      <div id="an-body"></div>`;
-
-    const rowsFor = () => {
-      if (ui.source === "measured") return measured;
-      const live = ui.live?.posts || {};
-      return Object.entries(live).map(([id, x]) => {
-        const p = pubById[id] || {};
-        const fmt = p.format || (x.media_type === "VIDEO" ? "reel" : "carousel");
-        return { ...p, media_id: id, topic: p.topic || "(not posted by the bot)", format: fmt, slot: whereSlot({ ...p, at: p.at || x.timestamp }, a.schedule), at: p.at || x.timestamp, m: { ...x, score: score(x, weights) }, permalink: x.permalink };
-      }).filter((r) => r.m.reach !== undefined);
-    };
-
-    const draw = () => {
-      const rows = rowsFor().sort((x, y) => Date.parse(x.at) - Date.parse(y.at));
-      $("#an-sub").textContent = ui.source === "measured"
-        ? "Each post is measured once, 3 days after it goes out. This is what the bot learns from."
-        : `Live Instagram numbers for the latest 30 posts${ui.live?.fetched_at ? ", fetched " + ago(ui.live.fetched_at) : ""}. Recent posts are still growing.`;
-      if (!rows.length) {
-        $("#an-body").innerHTML = `<div class="card empty"><h2>No numbers yet</h2><p>${ui.source === "measured"
-          ? `The bot measures each post 3 days after it goes out, so the first results show up 3 days after the first post.`
-          : "Instagram has no numbers for these posts yet."}</p>
-          ${(ui.live?.errors || []).length ? `<p class="error small">${esc(ui.live.errors[0])}</p>` : ""}</div>`;
-        return;
-      }
-      const sum = (k) => rows.reduce((s, r) => s + (Number(r.m[k]) || 0), 0);
-      const best = rows.slice().sort((x, y) => y.m.score - x.m.score)[0];
-      $("#an-body").innerHTML = `
-        <div class="tiles">
-          <div class="tile"><div class="label">Posts</div><div class="value">${rows.length}</div><div class="sub">${rows.filter((r) => r.format === "reel").length} Reels</div></div>
-          <div class="tile"><div class="label">Total reach</div><div class="value">${num(sum("reach"))}</div><div class="sub">avg ${num(sum("reach") / rows.length)} a post</div></div>
-          <div class="tile"><div class="label">Saves</div><div class="value">${num(sum("saved"))}</div><div class="sub">avg ${num1(sum("saved") / rows.length)} a post</div></div>
-          <div class="tile"><div class="label">Shares</div><div class="value">${num(sum("shares"))}</div><div class="sub">avg ${num1(sum("shares") / rows.length)} a post</div></div>
-          <div class="tile"><div class="label">Best post</div><div class="value value-text">${esc(best.topic || "")}</div><div class="sub">score ${num(best.m.score)}</div></div>
-        </div>
-        <div class="card"><div class="card-head"><h2 id="by-title"></h2>
-          <div class="row"><select id="dim" aria-label="Group by">${DIMS.map(([k, l]) => `<option value="${k}">${l}</option>`).join("")}</select>
-          <div class="seg" id="met">${METRICS.map(([k, l]) => `<button data-v="${k}">${l}</button>`).join("")}</div></div></div>
-          <div id="by"></div>
-          <details style="margin-top:12px"><summary class="small muted">Show as a table</summary><div id="by-table" class="table-wrap"></div></details>
-        </div>
-        <div class="card"><div class="card-head"><h2 id="tl-title"></h2><span class="muted small">one per post, oldest on the left</span></div><div id="timeline"></div></div>
-        <div class="card"><div class="card-head"><h2>Every post</h2></div><div class="table-wrap" id="all-table"></div></div>
-        <p class="muted small" style="margin-top:12px">Score = ${Object.entries(Object.keys(weights).length ? weights : { reach: 1, shares: 5, saved: 3, comments: 2, likes: 1 }).map(([k, v]) => `${v}× ${k}`).join(" + ")} (the same formula the bot uses to learn).</p>`;
-      $("#dim").value = ui.dim;
-      $("#dim").onchange = () => { ui.dim = $("#dim").value; drawGroups(rows); };
-      document.querySelectorAll("#met button").forEach((b) => { b.onclick = () => { ui.metric = b.dataset.v; drawGroups(rows); drawTimeline(rows); }; });
-      drawGroups(rows);
-      drawTimeline(rows);
-      $("#all-table").innerHTML = `<table><thead><tr><th>Posted</th><th>Topic</th><th>Type</th><th>Slot</th><th>Format</th><th class="num">Reach</th><th class="num">Saves</th><th class="num">Shares</th><th class="num">Likes</th><th class="num">Score</th></tr></thead><tbody>
-        ${rows.slice().reverse().map((r) => `<tr><td>${esc(fmtDate(r.at, false))}</td><td>${r.permalink && /^https:\/\/(www\.)?instagram\.com\//.test(r.permalink) ? `<a href="${esc(r.permalink)}" target="_blank" rel="noopener noreferrer">${esc(r.topic)}</a>` : esc(r.topic)}</td><td>${esc(r.content_type || "")}</td><td>${esc(r.slot || "")}</td><td>${esc(r.format)}</td>
-          <td class="num">${num(r.m.reach)}</td><td class="num">${num(r.m.saved)}</td><td class="num">${num(r.m.shares)}</td><td class="num">${num(r.m.likes)}</td><td class="num">${num(r.m.score)}</td></tr>`).join("")}</tbody></table>`;
-    };
-
-    const drawGroups = (rows) => {
-      document.querySelectorAll("#met button").forEach((b) => b.classList.toggle("on", b.dataset.v === ui.metric));
-      const mLabel = METRICS.find((x) => x[0] === ui.metric)[1];
-      const dLabel = DIMS.find((x) => x[0] === ui.dim)[1];
-      $("#by-title").textContent = `Average ${mLabel.toLowerCase()} by ${dLabel.toLowerCase()}`;
-      const groups = {};
-      for (const r of rows) {
-        const k = r[ui.dim] || "unknown";
-        (groups[k] ||= []).push(r);
-      }
-      const g = Object.entries(groups).map(([k, list]) => ({
-        k, n: list.length, avg: list.reduce((s, r) => s + (Number(r.m[ui.metric]) || 0), 0) / list.length,
-        reach: list.reduce((s, r) => s + (Number(r.m.reach) || 0), 0) / list.length,
-        saved: list.reduce((s, r) => s + (Number(r.m.saved) || 0), 0) / list.length,
-        shares: list.reduce((s, r) => s + (Number(r.m.shares) || 0), 0) / list.length,
-        score: list.reduce((s, r) => s + (Number(r.m.score) || 0), 0) / list.length,
-      })).sort((a, b) => b.avg - a.avg);
-      const max = Math.max(...g.map((x) => x.avg), 1);
-      $("#by").innerHTML = `<div class="bars">${g.map((x) => `<div class="bar-row">
-          <span class="lbl" title="${esc(x.k)}">${esc(cap(x.k))}</span>
-          <div class="bar-track"><div class="bar-fill" style="width:${(x.avg / max) * 100}%"></div>
-            <span class="bar-hit" data-tip="${esc(`<b>${esc(cap(x.k))}</b><br>${num1(x.avg)} avg ${esc(mLabel.toLowerCase())}<br>${x.n} post${x.n > 1 ? "s" : ""}`)}"></span></div>
-          <span class="val">${ui.metric === "reach" || ui.metric === "score" ? num(x.avg) : num1(x.avg)} <span class="n">· ${x.n}</span></span></div>`).join("")}</div>
-          ${g.some((x) => x.n < 3) ? '<p class="muted small" style="margin:10px 0 0">Groups with only 1 or 2 posts can swing a lot; give them time.</p>' : ""}`;
-      $("#by-table").innerHTML = `<table><thead><tr><th>${esc(dLabel)}</th><th class="num">Posts</th><th class="num">Avg reach</th><th class="num">Avg saves</th><th class="num">Avg shares</th><th class="num">Avg score</th></tr></thead><tbody>
-        ${g.map((x) => `<tr><td>${esc(x.k)}</td><td class="num">${x.n}</td><td class="num">${num(x.reach)}</td><td class="num">${num1(x.saved)}</td><td class="num">${num1(x.shares)}</td><td class="num">${num(x.score)}</td></tr>`).join("")}</tbody></table>`;
-    };
-
-    const drawTimeline = (rows) => {
-      const mLabel = METRICS.find((x) => x[0] === ui.metric)[1];
-      $("#tl-title").textContent = `${mLabel} per post`;
-      // Drawn at the box's real width, so the labels stay readable on a phone.
-      const W = Math.max(300, Math.round($("#timeline").clientWidth || 900)), H = W < 600 ? 190 : 220, L = 44, B = 24, T = 8;
-      const vals = rows.map((r) => Number(r.m[ui.metric]) || 0);
-      const niceMax = (() => { const m = Math.max(...vals, 1); const p = Math.pow(10, Math.floor(Math.log10(m))); return Math.ceil(m / p) * p; })();
-      const n = rows.length;
-      const slot = (W - L) / n;
-      const bw = Math.max(2, Math.min(28, slot - 2));
-      const y = (v) => T + (H - T - B) * (1 - v / niceMax);
-      const ticks = [0, niceMax / 2, niceMax];
-      const r4 = Math.min(4, bw / 2);
-      const bars = rows.map((r, i) => {
-        const v = vals[i];
-        const x = L + i * slot + (slot - bw) / 2;
-        const top = y(v);
-        const h = Math.max(0, H - B - top);
-        const path = h > r4 ? `M${x},${H - B}V${top + r4}Q${x},${top} ${x + r4},${top}H${x + bw - r4}Q${x + bw},${top} ${x + bw},${top + r4}V${H - B}Z` : `M${x},${H - B}V${top}H${x + bw}V${H - B}Z`;
-        const t = `<b>${esc(r.topic || "")}</b><br>${esc(fmtDate(r.at, false))} · ${esc(r.slot || "")} · ${esc(r.format)}<br>${num(v)} ${esc(mLabel.toLowerCase())}`;
-        return `<rect class="col-hit" x="${L + i * slot}" y="${T}" width="${slot}" height="${H - T - B}" data-tip="${esc(t)}"></rect><path class="col" d="${path}"></path>`;
-      }).join("");
-      const labels = rows.map((r, i) => (i % Math.max(1, Math.ceil(n / Math.max(2, Math.floor((W - L) / 70)))) === 0) ? `<text class="axis-text" x="${L + i * slot + slot / 2}" y="${H - 6}" text-anchor="middle">${esc(fmtDate(r.at, false))}</text>` : "").join("");
-      $("#timeline").innerHTML = `<svg class="chart-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(mLabel)} per post">
-        ${ticks.map((v) => `<line class="grid-line" x1="${L}" x2="${W}" y1="${y(v)}" y2="${y(v)}"></line><text class="axis-text" x="${L - 6}" y="${y(v) + 4}" text-anchor="end">${num(v)}</text>`).join("")}
-        ${bars}${labels}</svg>`;
-      // app3d.js draws the same numbers as stacks of gold coins above this chart (this one stays as "Flat")
-      window.rxtChart3d = {
-        el: $("#timeline"), values: vals, max: niceMax, ticks: ticks.map((v) => num(v)),
-        tips: rows.map((r, i) => `<b>${esc(r.topic || "")}</b><br>${esc(fmtDate(r.at, false))} · ${esc(r.slot || "")} · ${esc(r.format)}<br>${num(vals[i])} ${esc(mLabel.toLowerCase())}`),
-      };
-      document.dispatchEvent(new Event("rxt:chart"));
-    };
-
-    draw();
-  };
+  // Analytics: see intel.js (Analytics intelligence, Learning and Trends pages)
 
   // ---------------------------------------------------------------- Runs
 
@@ -2834,5 +2701,10 @@
     await load();
   };
 
-  boot();
+  // intel.js (Analytics intelligence, Learning, Trends pages) uses these
+  window.rxtApp = { pages, $, esc, api, cached, num, num1, cap, fmtDate, ago, setOffset, page, route, hideTip,
+    routeToken: () => routeSeq };
+
+  // Start after every script on the page has run, so intel.js has added its pages before the first route.
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
 })();

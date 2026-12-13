@@ -34,7 +34,7 @@ DIMS = ["hook_type", "structure", "cta_type", "topic_cluster", "objective", "len
 LEVER_DIMS = ["hook_type", "structure", "cta_type", "topic_cluster", "length_band", "hook_has_number",
               "hook_is_question", "hook_says_you", "hook_length"]  # what the strategy may steer
 GOALS = {"views": "views vs typical", "shares": "shares per 1,000 reached", "saves": "saves per 1,000 reached",
-         "watch": "watch-through (estimated)"}
+         "watch": "watch-through (estimated)", "hold": "viewers kept past 3 s (1 - skip rate)"}
 LEAN, EASE = 1.15, 0.87  # estimate thresholds (x typical) for lean in / ease off
 
 
@@ -55,12 +55,12 @@ def goal_values(posts):
     """Per post, one log-lift per goal, each relative to the account's own median for that goal."""
     out = {}
     med = {g: stats.median([p["derived"].get(k) for p in posts]) for g, k in
-           (("shares", "shares_per_1k_reach"), ("saves", "saves_per_1k_reach"), ("watch", "watch_through"))}
+           (("shares", "shares_per_1k_reach"), ("saves", "saves_per_1k_reach"), ("watch", "watch_through"), ("hold", "hook_hold"))}
     for p in posts:
         v = {}
         if p.get("compare_at"):
             v["views"] = p["lift"][p["compare_at"]]["log"]
-        for g, k, pad in (("shares", "shares_per_1k_reach", 2.0), ("saves", "saves_per_1k_reach", 2.0), ("watch", "watch_through", 0.05)):
+        for g, k, pad in (("shares", "shares_per_1k_reach", 2.0), ("saves", "saves_per_1k_reach", 2.0), ("watch", "watch_through", 0.05), ("hold", "hook_hold", 0.05)):
             x = p["derived"].get(k)
             if x is not None and med[g] is not None and (p["latest"].get("reach") or 0) >= 30:
                 v[g] = math.log((x + pad) / (med[g] + pad))  # padded: one share on a tiny reach is not a 10x signal
@@ -120,7 +120,7 @@ def classify(e):
 def build_strategy(b, analysis):
     """Lean in / ease off / test, per lever, from the views belief first, then shares/saves/watch."""
     levers = {}
-    for goal in ("views", "shares", "saves", "watch"):
+    for goal in ("views", "shares", "saves", "watch", "hold"):
         acct = b["beliefs"].get(goal, {}).get("account", {})
         for dim in LEVER_DIMS:
             for opt, e in acct.get(dim, {}).items():
@@ -183,24 +183,30 @@ def log_decisions(old, new, analysis):
         if a == b:
             continue
         x = (after.get(key) or before.get(key))[1]
-        out.append({"at": store.iso(), "type": "change", "lever": key[0], "option": key[1], "goal": GOALS[key[2]],
+        out.append({"at": store.iso(), "type": "change", "lever": key[0], "option": key[1], "goal": GOALS[key[2]], "goal_id": key[2],
                     "from": b, "to": a, "estimate": x["estimate"], "range80": x["range80"], "n": x["n"],
                     "confidence": x["confidence"] if a != "test" else "back to testing", "evidence": x["posts"],
                     "basis": "correlation", "check_on": (today + dt.timedelta(days=14)).isoformat()})
     # check-backs: a change made 14+ days ago, judged on the Reels made since
     past = read_decisions()
-    done = {(d.get("of_at"), d.get("lever"), d.get("option")) for d in past if d["type"] == "check"}
-    posts = {p["media_id"]: p for p in analysis["posts"] if p["kind"] == "reel" and p.get("score") is not None}
+    by_label = {v: k for k, v in GOALS.items()}
+    gid = lambda d: d.get("goal_id") or by_label.get(d.get("goal"), "views")
+    done = {(d.get("of_at"), d.get("lever"), d.get("option"), gid(d)) for d in past if d["type"] == "check"}
+    reels = [p for p in analysis["posts"] if p["kind"] == "reel" and p.get("derived") is not None and p.get("latest") is not None]
+    gv = goal_values(reels)
     for d in past:
-        if d["type"] != "change" or d["check_on"] > today.isoformat() or (d["at"], d["lever"], d["option"]) in done:
+        goal = gid(d)
+        if d["type"] != "change" or d["check_on"] > today.isoformat() or (d["at"], d["lever"], d["option"], goal) in done:
             continue
-        since = [p for p in posts.values() if (p["posted_at"] or "") > d["at"] and p.get(d["lever"]) == d["option"]]
+        # judged on the decision's own goal (hook hold on hold, views on views); no reading = still pending
+        since = [gv[p["media_id"]][goal] for p in reels if (p["posted_at"] or "") > d["at"]
+                 and p.get(d["lever"]) == d["option"] and goal in gv.get(p["media_id"], {})]
         if not since:
-            continue  # nothing made with it yet; checked again next time
-        avg = math.exp(sum(math.log(p["score"]) for p in since) / len(since))
+            continue  # nothing measured with it yet; checked again next time
+        avg = math.exp(sum(since) / len(since))
         held = (avg >= 1 if d["to"] == "lean in" else avg < 1 if d["to"] == "ease off" else None)
         out.append({"at": store.iso(), "type": "check", "of_at": d["at"], "lever": d["lever"], "option": d["option"],
-                    "posts_since": [p["media_id"] for p in since], "views_vs_typical": round(avg, 2),
+                    "goal": GOALS.get(goal, goal), "goal_id": goal, "posts_since": len(since), "vs_typical": round(avg, 2),
                     "result": "held" if held else "did not hold" if held is False else "noted"})
     with path.open("a") as f:
         for d in out:
@@ -243,7 +249,8 @@ def report(strategy, changes, analysis):
     if chk:
         L += ["", "## Earlier changes checked", ""]
         L += [f"- {LABEL.get(c['lever'], c['lever'])}: {c['option']}: {c['result']} "
-              f"({len(c['posts_since'])} Reels since, {c['views_vs_typical']}x typical views)" for c in chk]
+              f"({c['posts_since'] if isinstance(c['posts_since'], int) else len(c['posts_since'])} Reels since, "
+              f"{c.get('vs_typical', c.get('views_vs_typical'))}x typical, {c.get('goal') or 'views'})" for c in chk]
     L += ["", "## Formats", ""]
     for k, f in strategy["formats"].items():
         L.append(f"- {'Reels' if k == 'reel' else 'Carousels'}: {f['direction']}"

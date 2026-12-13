@@ -187,6 +187,35 @@ const routes = {
     return json({ insights, published, learning: config.learning || {}, schedule: config.schedule || {}, liveEnabled: liveEnabled(env) });
   },
 
+  // The intelligence layer (bot's intel/ folder, data in analytics/intel/): analytics, learning and
+  // Instagram trend research. Read-only; everything is computed by the bot, nothing here calls Instagram.
+  "GET /api/intel": async ({ env, url }) => {
+    const part = url.searchParams.get("part") || "analytics";
+    const f = (name, fallback = {}) => file(env, `analytics/intel/${name}`, { json: true, fallback, ttl: 60 });
+    // freshness is optional metadata: if it can't be read, the page still shows its data
+    const freshness = await f("freshness.json").catch(() => ({ unavailable: true }));
+    if (part === "analytics") {
+      const [analysis, content, snapshots, config] = await Promise.all([
+        f("analysis.json"), f("content.json"), f("snapshots.json"), file(env, "config.json", { json: true, fallback: {} }),
+      ]);
+      return json({ analysis, content: content.posts || {}, snapshots: snapshots.posts || {}, freshness, schedule: config.schedule || {} });
+    }
+    if (part === "learning") {
+      const [strategy, beliefs, decisions, files] = await Promise.all([
+        f("learning/strategy.json"), f("learning/beliefs.json"),
+        file(env, "analytics/intel/learning/decisions.jsonl", { fallback: "", ttl: 60 }), tree(env),
+      ]);
+      const list = String(decisions || "").split("\n").map((l) => { try { return JSON.parse(l); } catch { return null; } }).filter(Boolean);
+      const reports = files.filter((x) => /^analytics\/intel\/reports\/[\w.-]+\.md$/.test(x.path)).map((x) => x.path.split("/").pop()).sort().reverse();
+      return json({ strategy, beliefs, decisions: list.slice(-200).reverse(), reports, freshness });
+    }
+    if (part === "trends") {
+      const [formats, opportunities] = await Promise.all([f("trends/formats.json"), f("trends/opportunities.json")]);
+      return json({ formats, opportunities: opportunities.items || [], freshness });
+    }
+    throw new HttpError(400, "unknown part");
+  },
+
   // Live follower count (only if IG_TOKEN and IG_USER_ID are set). One Instagram call at most every
   // 30 minutes per server instance; per-post numbers come from the bot's 3-day measurements instead,
   // to keep Instagram traffic low (Harish asked, 2026-11-27).
@@ -206,6 +235,8 @@ const routes = {
     const paths = { report: "analytics/report.md", trends: "analytics/trends.md" };
     let path = paths[name];
     if (!path && /^weekly\/[\w.-]+\.md$/.test(name)) path = `analytics/${name}`;
+    if (!path && /^intel\/[\w.-]+\.md$/.test(name)) path = `analytics/intel/reports/${name.slice(6)}`;
+    if (!path && name === "intel-analysis") path = "analytics/intel/analysis.md";
     if (!path) throw new HttpError(400, "unknown document");
     const text = await file(env, path, { fallback: null, ttl: 60 });
     if (text === null) throw new HttpError(404, "that page has not been written yet");
