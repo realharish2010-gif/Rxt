@@ -107,8 +107,19 @@ def scene_env(folder):
     scripts = s["dir"] / "scripts"
     env = {k: v for k, v in os.environ.items()
            if k not in SECRET_ENV and not any(w in k for w in ("TOKEN", "SECRET", "PASSWORD", "API_KEY"))}
+    # helper skills may ship Python too (reel_helpers/<id>/scripts/, e.g. cinematography's film.py):
+    # put the ones this style gets on the path, so a scene can `import film` in any style
+    import styles
+    try:
+        hs = styles.helpers_for(s["id"])
+    except RuntimeError:
+        hs = []
+    paths = [str((h["dir"] / "scripts").resolve()) for h in hs if (h["dir"] / "scripts").is_dir()]
+    if env.get("PYTHONPATH"):
+        paths.append(env["PYTHONPATH"])
     return {**env, "STYLE_DIR": str(s["dir"].resolve()),
             "STYLE_SKILL": str((scripts if scripts.is_dir() else s["dir"]).resolve()),
+            "PYTHONPATH": os.pathsep.join(paths),
             "PYTHONDONTWRITEBYTECODE": "1"}
 
 

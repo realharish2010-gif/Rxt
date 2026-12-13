@@ -103,8 +103,9 @@ def helpers():
     return out
 
 
-# helpers every Reel must get whatever their scope says (the money-claims rules)
-REQUIRED = ("rxt-rules",)
+# helpers every Reel must get whatever their scope says (the money-claims rules, and the shared
+# camera crew: multi-place filming applies to every style)
+REQUIRED = ("rxt-rules", "cinematography")
 
 
 def helpers_for(style_id):

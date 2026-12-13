@@ -1,0 +1,563 @@
+"""film.py: the shared camera crew and location manager for every Blender Reel style.
+
+A style decides how the world LOOKS (its kit, materials, light, grade, characters). This module
+decides how it is FILMED: several real places per Reel, a shot list with proper shot sizes,
+angles and motivated camera moves, rack focus, and clean transitions between shots and places.
+It never draws text and never touches the story.
+
+    import film
+    D = film.Director(S, FRAMES)              # after render.setup() and the style's look()
+
+    with D.place("kitchen", exposure=-0.4):   # everything built inside belongs to this place
+        kit.night_sky(...)                    # its own sky/world light
+        ...set, props, lights...
+        b1 = hero(loc=(0, 3, 0), rz=0.3)      # the same character, built the same way in each place
+
+    with D.place("street"):
+        ...
+
+    D.shot(0.0, 3.2, "kitchen", b1, size="wide", angle="high", move="dolly_in")
+    D.shot(3.2, 6.0, "kitchen", b1, size="close", move="arc_left", into="cut")
+    D.shot(6.0, 9.5, "street", b2, size="establishing", angle="low", move="crane_down", into="whip")
+    ...
+    D.finish()                                # before render.run(...)
+
+Places are built on top of each other at the origin; only the place of the current shot is
+rendered (its collection, its world, its exposure), so a place costs build time but no render
+time while it is off screen. Every camera pose is computed and baked per frame from the shot
+list, so any frame renders the same on any machine. finish() writes film.json (the shot list and
+a PASS/FAIL check) next to scene.py and prints it; `python reels_blender.py shots <folder>` shows it.
+"""
+import bpy, json, math, os
+from mathutils import Vector, Quaternion
+
+FPS = 30
+UP = Vector((0, 0, 1))
+
+# shot size: (frame height as a multiple of the subject's height, where the eye looks on the
+# subject as a share of its height, base f-stop). Tuned for the 9:16 frame: the frame is narrow,
+# so a round character fills its width long before its height (the buddy is ~0.8 h wide).
+SIZES = {
+    "establishing": (12.0, 0.50, 8.0),   # the whole place, the character small in it
+    "wide":         (6.5, 0.50, 5.6),    # the character and the space round it
+    "full":         (3.4, 0.55, 3.2),    # head to toe with room
+    "medium":       (2.4, 0.60, 2.4),    # body and face, legs may crop
+    "close":        (1.65, 0.60, 2.0),   # the face fills most of the width
+    "ecu":          (0.95, 0.62, 1.8),   # eyes and mouth, edges cropped
+}
+ORDER = ["establishing", "wide", "full", "medium", "close", "ecu"]
+# camera pitch in degrees (positive = camera above the eye line, looking down)
+ANGLES = {"eye": 3.0, "low": -14.0, "worm": -30.0, "high": 26.0, "top": 78.0, "ots": 6.0}
+MOVES = ("static", "dolly_in", "dolly_out", "truck_left", "truck_right", "arc_left", "arc_right",
+         "crane_up", "crane_down", "pedestal_up", "pedestal_down", "tilt_up", "tilt_down",
+         "pan_left", "pan_right", "dolly_zoom", "track")
+TRANSITIONS = ("cut", "match", "whip_left", "whip_right", "whip", "dip", "push")
+
+# How each style holds the camera. Picked from the style's folder name; any other style gets
+# "default". lens per size (mm), handheld breathing (0 = locked off), depth (1 = shallow film
+# depth of field, lower = deeper focus), energy (scales how far moves travel).
+PERSONALITY = {
+    "default":           dict(lens=(20, 24, 32, 40, 50, 65), handheld=0.3, depth=1.0, energy=1.0),
+    "cinematic-real":    dict(lens=(20, 24, 32, 40, 50, 65), handheld=0.45, depth=1.0, energy=0.9),
+    "coin-noir":         dict(lens=(21, 28, 35, 45, 55, 75), handheld=0.25, depth=1.1, energy=0.8),
+    "coin-city":         dict(lens=(18, 24, 30, 38, 50, 65), handheld=0.2, depth=0.9, energy=1.1),
+    "lowpoly-bollywood": dict(lens=(18, 22, 28, 35, 45, 60), handheld=0.0, depth=0.55, energy=1.0),
+    "retro-tv":          dict(lens=(22, 28, 35, 45, 60, 75), handheld=0.0, depth=0.35, energy=0.8),
+}
+
+
+def smoother(u):
+    u = min(max(u, 0.0), 1.0)
+    return u * u * u * (u * (u * 6 - 15) + 10)
+
+
+EASES = {"inout": smoother, "out": lambda u: 1 - (1 - min(max(u, 0), 1)) ** 3,
+         "in": lambda u: min(max(u, 0), 1) ** 3, "linear": lambda u: min(max(u, 0), 1)}
+
+
+def _breath(t, seed, amp):
+    """Deterministic 'operator breathing': a few slow incommensurate sines (no randomness)."""
+    if not amp:
+        return Vector()
+    s = seed * 1.618
+    x = math.sin(t * 0.83 + s) * 0.6 + math.sin(t * 1.91 + s * 2.3) * 0.3 + math.sin(t * 3.7 + s * 0.7) * 0.1
+    y = math.sin(t * 0.67 + s * 1.3) * 0.6 + math.sin(t * 2.33 + s * 0.4) * 0.3 + math.sin(t * 4.1 + s) * 0.1
+    z = math.sin(t * 0.71 + s * 2.9) * 0.6 + math.sin(t * 1.57 + s * 1.1) * 0.4
+    return Vector((x, y, z)) * amp
+
+
+class Place:
+    def __init__(self, D, name, exposure, bounds=None):
+        self.D, self.name, self.exposure, self.bounds = D, name, exposure, bounds
+        self.coll = bpy.data.collections.new("place_" + name)
+        D.S.collection.children.link(self.coll)
+        self.world = None
+
+    def __enter__(self):
+        self._before = set(bpy.data.objects)
+        self._world = self.D.S.world
+        return self
+
+    def __exit__(self, *exc):
+        if exc[0]:
+            return False
+        S = self.D.S
+        new = [o for o in bpy.data.objects if o not in self._before and S.name in {s.name for s in o.users_scene}]
+        for o in new:
+            for c in list(o.users_collection):
+                c.objects.unlink(o)
+            self.coll.objects.link(o)
+        if S.world is not self._world:
+            self.world = S.world
+        self.objects = len(new)
+        return False
+
+
+class Shot:
+    pass
+
+
+class Director:
+    def __init__(self, scene=None, frames=None, style=None, **personality):
+        self.S = scene or bpy.context.scene
+        self.frames = frames or self.S.frame_end
+        sid = style or os.path.basename(os.path.normpath(os.environ.get("STYLE_DIR", ""))) or "default"
+        self.style = sid
+        self.p = dict(PERSONALITY.get(sid, PERSONALITY["default"]))
+        self.p.update(personality)
+        self.places, self.shots, self.fx = {}, [], []
+        self.base_world = self.S.world
+
+    # ------------------------------------------------------------- places
+    def place(self, name, exposure=None, bounds=None):
+        """`with D.place("name"):` everything built inside (objects, lights, its world) is this place.
+        exposure: this place's exposure (e.g. a bright street after a dark room). bounds: for an
+        interior, ((xmin, ymin, zmin), (xmax, ymax, zmax)) the camera must stay inside (inside the
+        walls); a shot that would need to stand further back gets a wider lens instead."""
+        assert name not in self.places, f"place {name!r} built twice"
+        p = Place(self, name, exposure, bounds)
+        self.places[name] = p
+        return p
+
+    @staticmethod
+    def frame(t):
+        return int(round(t * FPS)) + 1
+
+    # ------------------------------------------------------------- shots
+    def shot(self, t0, t1, place, subject=None, size="medium", angle="eye", move="static", amount=1.0,
+             ease="inout", yaw=None, frame="auto", lens=None, fstop=None, over=None, focus=None, rack=None,
+             roll=0.0, into="cut", screen_y=None, pos=None, look=None, height=None, note=""):
+        """One shot from t0 to t1 seconds, in a place, framed on a subject.
+
+        subject: a Buddy, any object, or a point (x, y, z) on the ground (give height=).
+        size: establishing wide full medium close ecu. angle: eye low worm high top ots (with over=).
+        move: one of MOVES, or two joined with '+', e.g. "dolly_in+arc_left". amount scales it.
+        yaw: degrees round the subject from its front (0 = straight on); default alternates ±28.
+        frame: where the subject sits across the frame: left, right, center, auto.
+        rack: [(t, target), ...] pulls focus to target (Buddy/object/point) at time t.
+        into: how this shot is entered from the previous one: cut match whip_left whip_right dip push.
+        pos/look: give exact camera and aim points instead of framing on a subject.
+        """
+        assert size in SIZES, f"size must be one of {ORDER}"
+        assert angle in ANGLES, f"angle must be one of {list(ANGLES)}"
+        for m in str(move).split("+"):
+            assert m in MOVES, f"move {m!r} must be one of {MOVES}"
+        assert into in TRANSITIONS, f"into must be one of {TRANSITIONS}"
+        assert place in self.places, f"place {place!r} is not built (D.place first)"
+        assert subject is not None or (pos and look), "give a subject, or pos= and look="
+        sh = Shot()
+        sh.__dict__.update(t0=t0, t1=t1, place=place, subject=subject, size=size, angle=angle, move=str(move),
+                           amount=amount, ease=ease, yaw=yaw, frame_side=frame, lens=lens, fstop=fstop, over=over,
+                           focus=focus, rack=rack or [], roll=roll, into=into, screen_y=screen_y, pos=pos,
+                           look=look, height=height, note=note)
+        self.shots.append(sh)
+        return sh
+
+    # ------------------------------------------------------------- geometry helpers
+    def _subject(self, s, f, height=None):
+        """(ground point, height, facing) of a subject at frame f."""
+        if isinstance(s, (tuple, list, Vector)):
+            v = Vector(s[:3])
+            return v, height or 1.0, None
+        self.S.frame_set(f)
+        if hasattr(s, "faces") and hasattr(s, "g"):              # a Buddy
+            mw = s.g.matrix_world
+            fac = mw.to_3x3() @ Vector((0, -1, 0)); fac.z = 0
+            return mw.translation.copy(), height or 2.5 * s.scale, fac.normalized() if fac.length else None
+        o = getattr(s, "g", s)
+        pts = []
+
+        def walk(x):
+            if x.type in ("MESH", "CURVE", "FONT"):
+                pts.extend(x.matrix_world @ Vector(c) for c in x.bound_box)
+            for c in x.children:
+                walk(c)
+        walk(o)
+        if not pts:
+            return o.matrix_world.translation.copy(), height or 1.0, None
+        lo = Vector((min(p.x for p in pts), min(p.y for p in pts), min(p.z for p in pts)))
+        hi = Vector((max(p.x for p in pts), max(p.y for p in pts), max(p.z for p in pts)))
+        return Vector(((lo.x + hi.x) / 2, (lo.y + hi.y) / 2, lo.z)), height or max(hi.z - lo.z, 0.2), None
+
+    def _point(self, s, f):
+        """The point to focus on for a subject (its eye height)."""
+        if s is None:
+            return None
+        p, h, _ = self._subject(s, f)
+        return p + UP * (0.6 * h if not isinstance(s, (tuple, list, Vector)) else 0)
+
+    def _lens(self, sh):
+        return sh.lens or self.p["lens"][ORDER.index(sh.size)]
+
+    def _frame_pose(self, sh, i, f):
+        """Camera position, aim point, lens and subject eye point for the shot's key composition."""
+        lens = self._lens(sh)
+        if sh.pos and sh.look:
+            cam, aim = Vector(sh.pos), Vector(sh.look)
+            eye = self._point(sh.subject, f) if sh.subject is not None else aim
+            return cam, aim, lens, eye, (cam - aim).length
+        p, h, facing = self._subject(sh.subject, f, sh.height)
+        mult, lookfrac, _ = SIZES[sh.size]
+        vfov = 2 * math.atan(18.0 / lens)
+        fh = mult * h
+        d = fh / 2 / math.tan(vfov / 2)
+        eye = p + UP * (lookfrac * h)
+        front = facing or Vector((0, -1, 0))
+        yaw = sh.yaw if sh.yaw is not None else (28 if i % 2 == 0 else -28) * (0.4 if sh.size in ("close", "ecu") else 1)
+        dirh = Quaternion(UP, math.radians(yaw)) @ front
+        if sh.angle == "ots" and sh.over is not None:
+            po, ho, _ = self._subject(sh.over, f)
+            back = (po - p); back.z = 0
+            back = back.normalized() if back.length else dirh
+            right = (-back).cross(UP).normalized()
+            shoulder = po + UP * (0.62 * ho)
+            side = -1 if sh.frame_side == "left" else 1
+            cam = shoulder + back * (0.55 * ho) + right * (side * 0.42 * ho) + UP * (0.12 * ho)
+            return cam, eye, sh.lens or max(lens, 40), eye, (cam - eye).length
+        pitch = math.radians(ANGLES[sh.angle])
+        cam = eye + d * (math.cos(pitch) * dirh + math.sin(pitch) * UP)
+        fwd = (eye - cam).normalized()
+        right = fwd.cross(UP)
+        right = right.normalized() if right.length > 1e-4 else Vector((1, 0, 0))
+        # composition: subject on a third (or centre), eye line low enough to clear the text zone
+        side = sh.frame_side
+        if side == "auto":
+            side = "center" if sh.size in ("close", "ecu") or sh.angle == "top" else ("left" if i % 2 == 0 else "right")
+        fw = fh * 9 / 16
+        shift = {"left": 1, "right": -1}.get(side, 0) * fw / 6
+        sy = sh.screen_y if sh.screen_y is not None else (0.6 if sh.size in ("close", "ecu") else 0.64)
+        lift = (sy - 0.5) * fh * math.cos(pitch)
+        aim = eye + right * shift + UP * lift
+        cam = cam + right * shift + UP * lift
+        cam.z = max(cam.z, p.z + 0.12)
+        inside = self._clamp(sh, cam)
+        if (inside - cam).length > 1e-3:     # an interior wall is in the way: stand inside it, widen the lens
+            nd = max((inside - eye).length, 0.3)
+            if nd < d:
+                lens = max(14.0, lens * nd / d)
+            cam = inside
+        return cam, aim, lens, eye, d
+
+    def _clamp(self, sh, v):
+        b = self.places[sh.place].bounds
+        if not b:
+            return v
+        (x0, y0, z0), (x1, y1, z1) = b
+        m = 0.15
+        return Vector((min(max(v.x, x0 + m), x1 - m), min(max(v.y, y0 + m), y1 - m), min(max(v.z, z0 + m), z1 - m)))
+
+    def _moved(self, sh, cam, aim, lens, d, u, sub_offset):
+        """Apply the shot's move(s) at eased progress u (0..1)."""
+        a = sh.amount * self.p["energy"]
+        fwd = (aim - cam).normalized()
+        right = fwd.cross(UP)
+        right = right.normalized() if right.length > 1e-4 else Vector((1, 0, 0))
+        c, t, ln = cam.copy(), aim.copy(), lens
+        for m in sh.move.split("+"):
+            if m == "dolly_in":
+                c -= fwd * d * 0.24 * a * (1 - u)
+            elif m == "dolly_out":
+                c -= fwd * d * 0.24 * a * u
+            elif m in ("truck_left", "truck_right"):
+                s = -1 if m == "truck_left" else 1
+                off = right * d * 0.16 * a * (u - 0.5) * s
+                c += off; t += off
+            elif m in ("arc_left", "arc_right"):
+                s = 1 if m == "arc_left" else -1
+                q = Quaternion(UP, math.radians(18 * a * (u - 0.5) * s))
+                c = t + q @ (c - t)
+            elif m in ("crane_up", "crane_down"):
+                s = 1 if m == "crane_up" else -1
+                c += UP * d * 0.32 * a * (u - 0.5) * s
+                t += UP * d * 0.1 * a * (u - 0.5) * s
+            elif m in ("pedestal_up", "pedestal_down"):
+                s = 1 if m == "pedestal_up" else -1
+                off = UP * d * 0.12 * a * (u - 0.5) * s
+                c += off; t += off
+            elif m in ("tilt_up", "tilt_down"):
+                s = 1 if m == "tilt_up" else -1
+                t += UP * d * 0.35 * a * (u - 1) * s
+            elif m in ("pan_left", "pan_right"):
+                s = -1 if m == "pan_left" else 1
+                t += right * d * 0.3 * a * (u - 1) * s
+            elif m == "dolly_zoom":
+                k = 0.3 * a * u
+                c += fwd * d * k
+                ln = lens * (1 - k)
+            elif m == "track":
+                c += sub_offset; t += sub_offset
+        return c, t, ln
+
+    # ------------------------------------------------------------- baking
+    def finish(self):
+        S = self.S
+        self._base_exposure = S.view_settings.exposure
+        assert self.shots, "no shots: add D.shot(...) calls"
+        shots = sorted(self.shots, key=lambda s: s.t0)
+        self.shots = shots
+        for sh in shots:
+            sh.f0, sh.f1 = self.frame(sh.t0), self.frame(sh.t1) - 1
+        shots[-1].f1 = self.frames
+        problems, notes = [], []
+        if shots[0].f0 != 1:
+            problems.append(f"the first shot must start at 0.0 s (starts at {shots[0].t0})")
+            shots[0].f0 = 1
+        for a, b in zip(shots, shots[1:]):
+            if b.f0 != a.f1 + 1:
+                problems.append(f"gap or overlap between the shot ending {a.t1}s and the one starting {b.t0}s")
+                a.f1 = b.f0 - 1
+        self.owner = [0] * (self.frames + 2)
+        for i, sh in enumerate(shots):
+            for f in range(max(1, sh.f0), min(self.frames, sh.f1) + 1):
+                self.owner[f] = i
+        self.owner[0] = 0
+        self.owner[self.frames + 1] = len(shots) - 1
+
+        whip = {}   # frame -> extra yaw degrees (camera swing) for whip transitions
+        push = {}   # frame -> extra dolly as a share of the distance
+        for i, sh in enumerate(shots):
+            if i == 0 or sh.into in ("cut", "match"):
+                continue
+            prev = shots[i - 1]
+            if sh.into.startswith("whip"):
+                s = -1 if sh.into == "whip_left" else 1
+                for k, deg in enumerate((2, 7, 16, 30)):
+                    whip[prev.f1 - 3 + k] = s * deg
+                for k, deg in enumerate((-30, -16, -7, -2)):
+                    whip[sh.f0 + k] = s * deg
+                self.fx.append(("whip", prev.f1 - 3, sh.f0 + 3, s))
+            elif sh.into == "push":
+                for k in range(6):
+                    push[prev.f1 - 5 + k] = 0.45 * ((k + 1) / 6) ** 2.2
+                    push[sh.f0 + k] = -0.3 * (1 - k / 6) ** 2
+                self.fx.append(("push", prev.f1 - 5, sh.f0 + 5, 1))
+            elif sh.into == "dip":
+                self.fx.append(("dip", prev.f1 - 4, sh.f0 + 4, 1))
+
+        self.cams = []
+        speeds = []
+        for i, sh in enumerate(shots):
+            camd = bpy.data.cameras.new(f"shot{i + 1:02d}")
+            camd.sensor_fit = "VERTICAL"; camd.sensor_height = 36; camd.clip_start = 0.05; camd.clip_end = 3000
+            o = bpy.data.objects.new(f"shot{i + 1:02d}_{sh.size}", camd)
+            S.collection.objects.link(o)
+            self.cams.append(o)
+            ref = sh.f0
+            cam0, aim0, lens0, eye0, d = self._frame_pose(sh, i, ref)
+            sub0 = self._subject(sh.subject, ref, sh.height)[0] if sh.subject is not None and "track" in sh.move else None
+            fstop = sh.fstop or SIZES[sh.size][2] / max(self.p["depth"], 0.05)
+            camd.dof.use_dof = True
+            camd.dof.aperture_fstop = fstop
+            ease = EASES.get(sh.ease, smoother)
+            focus_pts = [(sh.f0, self._point(sh.focus, ref) if sh.focus is not None else eye0)]
+            for (tr, tgt) in sh.rack:
+                fr = self.frame(tr)
+                focus_pts.append((fr, self._point(tgt, fr)))
+            prev_dir, prev_rot = None, None
+            span = max(1, sh.f1 - sh.f0)
+            for f in range(sh.f0 - 1, sh.f1 + 2):      # one frame either side for motion blur
+                u = ease((f - sh.f0) / span)
+                off = Vector()
+                if sub0 is not None:
+                    off = self._subject(sh.subject, min(max(f, sh.f0), sh.f1), sh.height)[0] - sub0
+                    off.z = 0
+                c, t, ln = self._moved(sh, cam0, aim0, lens0, d, u, off)
+                if f in push:
+                    c += (t - c).normalized() * d * push[f]
+                c = self._clamp(sh, c)
+                c += _breath(f / FPS, i + 1, self.p["handheld"] * 0.006 * d)
+                t += _breath(f / FPS + 7.3, i + 3, self.p["handheld"] * 0.004 * d)
+                o.location = c
+                q = (t - c).to_track_quat("-Z", "Y")
+                if sh.roll:
+                    q = q @ Quaternion((0, 0, 1), math.radians(sh.roll))
+                if f in whip:
+                    q = Quaternion(UP, math.radians(-whip[f])) @ q
+                rot = q.to_euler("XYZ", prev_rot) if prev_rot else q.to_euler("XYZ")
+                o.rotation_euler = rot; prev_rot = rot
+                o.keyframe_insert("location", frame=f); o.keyframe_insert("rotation_euler", frame=f)
+                camd.lens = ln; camd.keyframe_insert("lens", frame=f)
+                # focus: the latest rack target, eased over 0.5 s
+                fp = focus_pts[0][1]
+                for (fr, pt), (fr0, pt0) in zip(focus_pts[1:], focus_pts[:-1]):
+                    if f >= fr:
+                        w = smoother((f - fr) / 15)
+                        fp = pt0.lerp(pt, w)
+                fwd = (t - c).normalized()
+                camd.dof.focus_distance = max(0.1, (fp - c).dot(fwd))
+                camd.dof.keyframe_insert("focus_distance", frame=f)
+                if sh.f0 <= f <= sh.f1 and f not in whip:
+                    if prev_dir is not None:
+                        speeds.append((math.degrees(prev_dir.angle(fwd, 0)) * FPS, i))
+                    prev_dir = fwd
+            sh.lens_used, sh.fstop_used, sh.dist = lens0, round(fstop, 1), round(d, 2)
+
+        # visibility, world and exposure switch with the shot (rounded frame, so a motion-blur
+        # subframe belongs to the frame it is blurred into)
+        for p in self.places.values():
+            p.coll.hide_render = True
+        self._state = None
+        handlers = bpy.app.handlers.frame_change_pre
+        for h in [h for h in handlers if getattr(h, "__name__", "") == "_film_switch"]:
+            handlers.remove(h)
+        D = self
+
+        def _film_switch(scene, depsgraph=None):
+            if scene != D.S:
+                return
+            f = int(round(scene.frame_current + scene.frame_subframe))
+            D._apply(D.owner[min(max(f, 0), D.frames + 1)])
+        handlers.append(_film_switch)
+        self._apply(0)
+        self._install_fx()
+        self._report(problems, notes, speeds)
+
+    def _apply(self, i):
+        if self._state == i:
+            return
+        self._state = i
+        sh = self.shots[i]
+        S = self.S
+        S.camera = self.cams[i]
+        for name, p in self.places.items():
+            hide = name != sh.place
+            if p.coll.hide_render != hide:
+                p.coll.hide_render = hide
+        pl = self.places[sh.place]
+        w = pl.world or self.base_world
+        if w is not None and S.world is not w:
+            S.world = w
+        if pl.exposure is not None:
+            S.view_settings.exposure = pl.exposure
+        elif hasattr(self, "_base_exposure"):
+            S.view_settings.exposure = self._base_exposure
+
+    # ------------------------------------------------------------- 2D transition passes
+    def _install_fx(self):
+        if not self.fx:
+            return
+        import numpy as np
+        fx = list(self.fx)
+
+        def smear(a, amount):          # horizontal motion smear (whip)
+            if amount <= 0:
+                return a
+            w = a.shape[1]
+            n = 9
+            acc = np.zeros_like(a)
+            for k in range(n):
+                acc += np.roll(a, int((k / (n - 1) - 0.5) * amount * w), axis=1)
+            return acc / n
+
+        def zoom(a, amount):           # radial zoom blur (push)
+            if amount <= 0:
+                return a
+            h, w = a.shape[:2]
+            acc = np.zeros_like(a)
+            n = 7
+            for k in range(n):
+                s = 1 + amount * k / (n - 1)
+                yi = np.clip(((np.arange(h) - h / 2) / s + h / 2).astype(int), 0, h - 1)
+                xi = np.clip(((np.arange(w) - w / 2) / s + w / 2).astype(int), 0, w - 1)
+                acc += a[yi][:, xi]
+            return acc / n
+
+        def apply(base, f):
+            for kind, a, b, s in fx:
+                if not a <= f <= b:
+                    continue
+                mid = (a + b) / 2
+                k = 1 - abs(f - mid) / ((b - a) / 2 + 1)
+                if kind == "whip":
+                    base = smear(base, 0.16 * k ** 1.5)
+                elif kind == "push":
+                    base = zoom(base, 0.12 * k ** 2)
+                elif kind == "dip":
+                    base = base.copy(); base[..., :3] *= (1 - k) ** 1.5
+            return base
+
+        try:
+            import render
+        except ImportError:
+            render = None
+        if render is not None and hasattr(render, "FX"):
+            render.FX.append(apply)
+        elif render is not None:
+            prev = render.FINISH          # older render.py: falls back to the finished frame
+
+            def finish(a, f):
+                a = apply(a, f)
+                return prev(a, f) if prev else a
+            render.FINISH = finish
+
+    # ------------------------------------------------------------- the check
+    def _report(self, problems, notes, speeds):
+        shots = self.shots
+        dur = self.frames / FPS
+        on = {}
+        for sh in shots:
+            on[sh.place] = on.get(sh.place, 0) + (sh.f1 - sh.f0 + 1) / FPS
+        used = [p for p in on if on[p] > 0]
+        if len(used) < 2:
+            problems.append("only one place on screen: every Reel needs at least 2 genuinely different places")
+        for p, s in on.items():
+            if s < 2.0:
+                problems.append(f"place {p!r} is on screen only {s:.1f}s (give each place at least 2 s)")
+        unused = [p for p in self.places if p not in on]
+        if unused:
+            problems.append("built but never filmed (costs build time for nothing): " + ", ".join(unused))
+        need = max(4, math.ceil(dur / 4.5))
+        if len(shots) < need:
+            problems.append(f"{len(shots)} shots for {dur:.0f}s: use at least {need} (a new shot every 2-4 s)")
+        if len({s.size for s in shots}) < 3:
+            problems.append("use at least 3 different shot sizes (wide, medium, close...)")
+        for a, b in zip(shots, shots[1:]):
+            if a.place == b.place and a.size == b.size and a.angle == b.angle and a.subject is b.subject \
+                    and abs((a.yaw or 0) - (b.yaw or 0)) < 20:
+                problems.append(f"jump cut at {b.t0}s: same place, size and angle as the shot before")
+        for sh in shots:
+            ln = (sh.f1 - sh.f0 + 1) / FPS
+            if ln < 0.7:
+                problems.append(f"shot at {sh.t0}s is only {ln:.2f}s (too short to read; at least 0.7 s)")
+            if ln > 7 and sh.move == "static":
+                problems.append(f"static shot at {sh.t0}s holds {ln:.1f}s (give it a move or split it)")
+        fast = [(v, i) for v, i in speeds if v > 70]
+        if fast:
+            v, i = max(fast)
+            problems.append(f"shot {i + 1} turns the camera {v:.0f} deg/s (keep moves under ~70 deg/s; whips are the exception)")
+        plan = {"style": self.style, "duration": round(dur, 2),
+                "places": {n: {"seconds": round(on.get(n, 0), 2), "objects": getattr(p, "objects", 0)}
+                           for n, p in self.places.items()},
+                "shots": [{"t0": s.t0, "t1": s.t1, "place": s.place, "size": s.size, "angle": s.angle,
+                           "move": s.move, "into": s.into, "lens": s.lens_used, "fstop": s.fstop_used,
+                           "note": s.note} for s in shots],
+                "check": "PASS" if not problems else "FAIL", "problems": problems, "notes": notes}
+        try:
+            with open(os.path.join(os.getcwd(), "film.json"), "w") as fh:
+                json.dump(plan, fh, indent=1)
+        except OSError:
+            pass
+        print(f"FILM {len(shots)} shots, places: " + ", ".join(f"{n} {on.get(n, 0):.1f}s" for n in self.places), flush=True)
+        for s in shots:
+            print(f"FILM  {s.t0:5.1f}-{s.t1:5.1f}s  {s.place:<14} {s.size:<12} {s.angle:<5} {s.move:<22} in:{s.into}", flush=True)
+        print("FILM_CHECK", plan["check"] + ("" if not problems else ": " + " | ".join(problems)), flush=True)

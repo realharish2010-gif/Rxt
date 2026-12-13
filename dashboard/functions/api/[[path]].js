@@ -11,8 +11,9 @@ import {
 
 import { clearTrigger, markTriggered, recent, record, recentlyTriggered } from "../../lib/audit.js";
 
-// helpers every Reel needs whatever the dashboard says (the money-claims rules; styles.REQUIRED)
-const REQUIRED_HELPERS = ["rxt-rules"];
+// helpers every Reel needs whatever the dashboard says (the money-claims rules and the shared
+// cinematography helper; styles.REQUIRED)
+const REQUIRED_HELPERS = ["rxt-rules", "cinematography"];
 
 const SLOTS = ["next", "morning", "midday", "evening"]; // the choices calendar.yml accepts
 const FORMATS = ["auto", "reel", "carousel"];
@@ -812,7 +813,7 @@ const routes = {
     const b = await body(request);
     const id = String(b.id || "");
     if (!SKILL_ID.test(id)) throw new HttpError(400, "bad helper id");
-    if (REQUIRED_HELPERS.includes(id) && b.scope !== "all") throw new HttpError(400, "the money-claims rules helper is used by every style and can't be narrowed");
+    if (REQUIRED_HELPERS.includes(id) && b.scope !== "all") throw new HttpError(400, `the ${id} helper is used by every style and can't be narrowed`);
     let name = id, scope = "all";
     await commit(env, async (head) => {
       const sk = await skillsAt(env, head);
@@ -874,7 +875,7 @@ const routes = {
     const dir = kind === "helper" ? HELPER_DIR : STYLE_DIR;
     const id = String(b.id || "");
     if (!SKILL_ID.test(id)) throw new HttpError(400, "bad id");
-    if (kind === "helper" && REQUIRED_HELPERS.includes(id)) throw new HttpError(400, "the money-claims rules helper is required for every Reel and can't be deleted");
+    if (kind === "helper" && REQUIRED_HELPERS.includes(id)) throw new HttpError(400, `the ${id} helper is required for every Reel and can't be deleted`);
     let name = id;
     await commit(env, async (head) => {
       const sk = await skillsAt(env, head);
