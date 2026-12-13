@@ -1,0 +1,156 @@
+{
+ "schema": 1,
+ "version": "20261213",
+ "reels_used": 25,
+ "levers": {},
+ "tests": [
+  {
+   "lever": "hook_type",
+   "option": "question",
+   "reels_so_far": 0
+  },
+  {
+   "lever": "hook_type",
+   "option": "bold claim or hot take",
+   "reels_so_far": 0
+  },
+  {
+   "lever": "structure",
+   "option": "mini story with a twist",
+   "reels_so_far": 0
+  },
+  {
+   "lever": "structure",
+   "option": "skit or dialogue",
+   "reels_so_far": 0
+  },
+  {
+   "lever": "cta_type",
+   "option": "question to comment",
+   "reels_so_far": 0
+  },
+  {
+   "lever": "cta_type",
+   "option": "follow",
+   "reels_so_far": 0
+  }
+ ],
+ "genres": {
+  "big-number": {
+   "reels": 1,
+   "levers": []
+  },
+  "desi-family-drama": {
+   "reels": 1,
+   "levers": []
+  },
+  "money-mystery": {
+   "reels": 1,
+   "levers": []
+  },
+  "plot-twist": {
+   "reels": 1,
+   "levers": []
+  },
+  "red-flag-green-flag": {
+   "reels": 1,
+   "levers": []
+  },
+  "relatable-skit": {
+   "reels": 1,
+   "levers": []
+  },
+  "scam-exposed": {
+   "reels": 1,
+   "levers": []
+  },
+  "survive-the-month": {
+   "reels": 1,
+   "levers": []
+  },
+  "trailer-parody": {
+   "reels": 1,
+   "levers": []
+  },
+  "how-it-works": {
+   "reels": 1,
+   "levers": []
+  },
+  "mini-drama": {
+   "reels": 1,
+   "levers": []
+  },
+  "myth-busted": {
+   "reels": 1,
+   "levers": []
+  }
+ },
+ "formats": {
+  "reel": {
+   "recent": 0.83,
+   "before": 0.8,
+   "change": 1.04,
+   "direction": "steady"
+  },
+  "feed": {
+   "recent": 0.4,
+   "before": 0.8,
+   "change": 0.5,
+   "direction": "declining"
+  }
+ },
+ "winners": [
+  {
+   "media_id": "18137959768659305",
+   "hook": "₹100 a day doesn't sound like much… until year 20 😳 Would you have guessed ₹1 crore? Tag someone who needs to start toda",
+   "genre": null,
+   "x": 29.83,
+   "hook_type": null,
+   "structure": null,
+   "cta_type": null,
+   "length_band": null
+  },
+  {
+   "media_id": "18401967325206558",
+   "hook": "Aarav stopped at 35. Rohan invested 2.5x more. Guess who won? 👀 Comment AARAV or ROHAN 👇",
+   "genre": null,
+   "x": 28.15,
+   "hook_type": null,
+   "structure": null,
+   "cta_type": null,
+   "length_band": null
+  },
+  {
+   "media_id": "18156677518542150",
+   "hook": "₹3,000 vs ₹9,000 a month. Who wins?",
+   "genre": null,
+   "x": 10.49,
+   "hook_type": null,
+   "structure": null,
+   "cta_type": null,
+   "length_band": null
+  },
+  {
+   "media_id": "17935801851162485",
+   "hook": "6 dishes for him. Dal for me.",
+   "genre": "relatable-skit",
+   "x": 8.39,
+   "hook_type": null,
+   "structure": null,
+   "cta_type": null,
+   "length_band": "20-30 s"
+  },
+  {
+   "media_id": "18171874225468938",
+   "hook": "Nobody: Me at 25:",
+   "genre": null,
+   "x": 7.18,
+   "hook_type": null,
+   "structure": null,
+   "cta_type": null,
+   "length_band": null
+  }
+ ],
+ "explore_share": 0.33,
+ "updated": "2026-12-13T05:18:35+00:00"
+}

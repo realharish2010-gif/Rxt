@@ -1,0 +1,26 @@
+{
+ "schema": 1,
+ "sources": {
+  "content": {
+   "last_try": "2026-12-13T05:15:50+00:00",
+   "last_ok": "2026-12-13T05:15:50+00:00",
+   "note": "55 posts on record, 55 updated"
+  },
+  "backfill": {
+   "last_try": "2026-12-13T05:15:50+00:00",
+   "last_ok": "2026-12-13T05:15:50+00:00",
+   "note": "97 legacy readings added"
+  },
+  "analysis": {
+   "last_try": "2026-12-13T05:16:52+00:00",
+   "last_ok": "2026-12-13T05:16:52+00:00",
+   "note": "54 posts analysed, 0 findings"
+  },
+  "learning": {
+   "last_try": "2026-12-13T05:18:35+00:00",
+   "last_ok": "2026-12-13T05:18:35+00:00",
+   "note": "25 Reels, 0 changes"
+  }
+ },
+ "updated": "2026-12-13T05:18:35+00:00"
+}

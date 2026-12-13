@@ -1,0 +1,155 @@
+"""Offline tests for the intelligence layer: Instagram is faked, files go to a temp folder.
+    python -m unittest tests.test_intel
+"""
+import datetime as dt
+import json
+import os
+import pathlib
+import sys
+import tempfile
+import unittest
+from unittest import mock
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
+import learning  # noqa: E402
+from intel import analyze, collect, content, learn, stats, store  # noqa: E402
+
+NOW = dt.datetime(2026, 12, 13, 6, 0, tzinfo=dt.timezone.utc)
+
+
+def ts(hours_ago):
+    return (NOW - dt.timedelta(hours=hours_ago)).strftime("%Y-%m-%dT%H:%M:%S+0000")
+
+
+class FakeGraph:
+    """Answers like the Graph API; refuses the metrics in `refuse`, counts calls."""
+
+    def __init__(self, media, refuse=(), block=False):
+        self.media, self.refuse, self.block, self.calls = media, set(refuse), block, []
+
+    def __call__(self, path, **p):
+        self.calls.append((path, p))
+        if self.block:
+            raise learning.GraphError({"message": "Application request limit reached", "code": 4})
+        if path.endswith("/media"):
+            return {"data": self.media}
+        if path.endswith("/insights") and "breakdown" not in p and "period" not in p:
+            ms = p["metric"].split(",")
+            bad = [m for m in ms if m in self.refuse]
+            if bad:
+                raise learning.GraphError({"message": f"metric {bad[0]} not supported", "code": 100})
+            return {"data": [{"name": m, "values": [{"value": 10}]} for m in ms]}
+        if path.endswith("/insights"):
+            return {"data": [{"name": p["metric"].split(",")[0], "total_value": {"value": 50, "breakdowns": [
+                {"results": [{"dimension_values": ["FOLLOWER"], "value": 5}, {"dimension_values": ["NON_FOLLOWER"], "value": 45}]}]}}]}
+        return {"followers_count": 7, "media_count": 60}
+
+
+class IntelTest(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.dir = pathlib.Path(self.tmp.name)
+        self.patches = [mock.patch.object(store, "DIR", self.dir), mock.patch.object(store, "now", lambda: NOW),
+                        mock.patch.object(analyze, "REPORT", self.dir / "analysis.md"),
+                        mock.patch.object(content, "PUBLISHED", self.dir / "published.json"),
+                        mock.patch.dict(os.environ, {"IG_TOKEN": "x", "IG_USER_ID": "1"})]
+        for p in self.patches:
+            p.start()
+        (self.dir / "published.json").write_text(json.dumps([
+            {"media_id": "r1", "folder": "none", "format": "reel", "reel_genre": "hot-take", "at": ts(30)}]))
+
+    def tearDown(self):
+        for p in self.patches:
+            p.stop()
+        self.tmp.cleanup()
+
+    def run_collect(self, graph):
+        with mock.patch.object(learning, "graph_get", graph):
+            collect.run()
+        return store.load(collect.FILE).get("posts", {})
+
+    def test_checkpoints_once_and_no_duplicates(self):
+        g = FakeGraph([{"id": "r1", "media_type": "VIDEO", "timestamp": ts(30), "caption": "Hook?\nFollow RXT"}])
+        posts = self.run_collect(g)
+        self.assertEqual(set(posts["r1"]["checkpoints"]), {"1h", "1d"})  # 1h missed, 1d read
+        self.assertEqual(posts["r1"]["checkpoints"]["1h"]["status"], "missed")
+        n = len(g.calls)
+        posts = self.run_collect(g)  # a rerun at the same age reads nothing new
+        self.assertEqual(len(posts["r1"]["checkpoints"]), 2)
+        insight_calls = [c for c in g.calls[n:] if c[0] == "r1/insights"]
+        self.assertEqual(insight_calls, [])
+
+    def test_refused_metric_marked_unavailable(self):
+        g = FakeGraph([{"id": "r1", "media_type": "VIDEO", "timestamp": ts(30)}], refuse={"reels_skip_rate"})
+        cp = self.run_collect(g)["r1"]["checkpoints"]["1d"]
+        self.assertEqual(cp["metric_status"]["reels_skip_rate"], "unavailable")
+        self.assertEqual(cp["metric_status"]["views"], "measured")
+        caps = store.load(collect.CAPS)
+        self.assertFalse(caps["reel"]["reels_skip_rate"]["ok"])
+
+    def test_block_pauses_collection(self):
+        self.run_collect(FakeGraph([], block=True))
+        fresh = store.load("freshness.json")["sources"]["instagram"]
+        self.assertIn("paused_until", fresh)
+        self.assertIn("limiting", fresh["error"])
+        g = FakeGraph([])
+        self.run_collect(g)
+        self.assertEqual(g.calls, [])  # paused: no calls at all
+
+    def test_budget_stops_cleanly(self):
+        media = [{"id": f"m{i}", "media_type": "VIDEO", "timestamp": ts(30)} for i in range(60)]
+        g = FakeGraph(media)
+        with mock.patch.object(store, "settings", lambda: {**store.DEFAULTS, "max_calls_per_run": 5}):
+            posts = self.run_collect(g)
+        self.assertEqual(len(g.calls), 5)
+        self.assertEqual(sum("1d" in p["checkpoints"] for p in posts.values()), 4)  # kept what it read
+
+    def test_account_day(self):
+        self.run_collect(FakeGraph([]))
+        day = store.load(collect.ACCOUNT)["days"]["2026-12-12"]
+        self.assertEqual(day["followers"], 7)
+        self.assertEqual(day["reach_non_follower"], 45)
+        self.assertIn("100+ followers", day["status"]["follows"])
+
+    def test_shrinkage_and_confidence(self):
+        one = stats.effect([2.0], 0.6)  # one viral post
+        self.assertEqual(one["confidence"], "low")
+        self.assertLess(one["estimate"], 2.0)  # pulled toward typical
+        many = stats.effect([0.5] * 16, 0.3)
+        self.assertEqual(many["confidence"], "high")
+
+    def test_cta_from_caption(self):
+        cap = "Hot take\nAgree or disagree? 👇\n#x\n\nEducational content only. This is not personalised financial advice."
+        self.assertEqual(content.cta_from_caption(cap), "Agree or disagree? 👇")
+
+
+    def fake_analysis(self, special):
+        """20 typical Reels plus `special` Reels with a 'pov' hook that scored 2x."""
+        posts = []
+        for i in range(20 + len(special)):
+            pov = i >= 20
+            x = special[i - 20] if pov else 1.0
+            posts.append({"media_id": f"p{i}", "kind": "reel", "source": "bot", "posted_at": f"2026-12-{i % 28 + 1:02d}",
+                          "genre": "hot-take" if i % 2 else "plot-twist", "hook": "Hook", "compare_at": "1d",
+                          "lift": {"1d": {"log": stats.log_lift(100 * x, 100)}}, "score": x,
+                          "hook_type": "pov" if pov else "question", "derived": {}, "latest": {}})
+        return {"posts": posts, "formats": {}}
+
+    def test_one_viral_reel_changes_nothing(self):
+        b = learn.build_beliefs(self.fake_analysis([3.0]))
+        s = learn.build_strategy(b, self.fake_analysis([3.0]))
+        self.assertNotIn("hook_type", s["levers"])
+
+    def test_consistent_pattern_leans_in_and_is_logged(self):
+        a = self.fake_analysis([2.0] * 8)
+        s = learn.build_strategy(learn.build_beliefs(a), a)
+        self.assertEqual(s["levers"]["hook_type"]["lean in"][0]["option"], "pov")
+        changes = learn.log_decisions({}, s, a)
+        self.assertTrue(any(c["option"] == "pov" and c["to"] == "lean in" and c["evidence"] for c in changes))
+        self.assertEqual(learn.log_decisions(s, s, a), [])  # no change, no new decision
+        g = s["genres"]["hot-take"]["levers"]  # every genre gets its own view
+        self.assertIsInstance(g, list)
+
+
+if __name__ == "__main__":
+    unittest.main()

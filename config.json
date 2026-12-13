@@ -47,6 +47,11 @@
       "RXT does not sell or recommend specific financial products, and never promises returns."
     ]
   },
+  "intel": {
+    "max_calls_per_run": 40,
+    "baseline_window": 20,
+    "min_baseline": 5
+  },
   "reels": {
     "style": "claude3d",
     "illustrative_returns": true,

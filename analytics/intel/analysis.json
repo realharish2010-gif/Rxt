@@ -1,0 +1,4078 @@
+{
+ "schema": 1,
+ "updated_at": "2026-12-13T05:16:52+00:00",
+ "counts": {
+  "reel": 35,
+  "feed": 19
+ },
+ "posts": [
+  {
+   "media_id": "18147814348597541",
+   "posted_at": "2026-11-25T12:41:45+00:00",
+   "kind": "feed",
+   "format": "carousel",
+   "source": "instagram app",
+   "permalink": "https://www.instagram.com/p/DgKjdxgl1eZ/",
+   "hook": "The 50/30/20 rule is a simple way to organize your monthly income. By splitting your money into needs, wants, and savings, you can gain a clearer picture of whe",
+   "topic": null,
+   "cta": null,
+   "genre": null,
+   "style": null,
+   "slot": null,
+   "post_time": null,
+   "duration_s": null,
+   "length_band": null,
+   "angle": null,
+   "template": null,
+   "record": "partial",
+   "hook_type": null,
+   "structure": null,
+   "cta_type": null,
+   "topic_cluster": null,
+   "objective": null,
+   "values": {
+    "3d": 5
+   },
+   "latest_checkpoint": "3d",
+   "latest": {
+    "reach": 5,
+    "saved": 0,
+    "shares": 2,
+    "likes": 3,
+    "comments": 0
+   },
+   "latest_status": {
+    "reach": "measured",
+    "saved": "measured",
+    "shares": "measured",
+    "likes": "measured",
+    "comments": "measured"
+   },
+   "derived": {
+    "engagement_rate": 1.0,
+    "saves_per_1k_reach": 0.0,
+    "shares_per_1k_reach": 400.0
+   },
+   "legacy": true,
+   "lift": {},
+   "compare_at": null,
+   "score": null
+  },
+  {
+   "media_id": "18118740704141799",
+   "posted_at": "2026-11-25T12:49:37+00:00",
+   "kind": "feed",
+   "format": "carousel",
+   "source": "instagram app",
+   "permalink": "https://www.instagram.com/p/DgKkYENl0NW/",
+   "hook": "Keeping your credit card utilization low is one of the simplest ways to protect your credit score. 📊",
+   "topic": null,
+   "cta": "Save this for later and share it with someone who needs it.",
+   "genre": null,
+   "style": null,
+   "slot": null,
+   "post_time": null,
+   "duration_s": null,
+   "length_band": null,
+   "angle": null,
+   "template": null,
+   "record": "partial",
+   "hook_type": null,
+   "structure": null,
+   "cta_type": null,
+   "topic_cluster": null,
+   "objective": null,
+   "values": {
+    "3d": 5
+   },
+   "latest_checkpoint": "3d",
+   "latest": {
+    "reach": 5,
+    "saved": 0,
+    "shares": 2,
+    "likes": 3,
+    "comments": 0
+   },
+   "latest_status": {
+    "reach": "measured",
+    "saved": "measured",
+    "shares": "measured",
+    "likes": "measured",
+    "comments": "measured"
+   },
+   "derived": {
+    "engagement_rate": 1.0,
+    "saves_per_1k_reach": 0.0,
+    "shares_per_1k_reach": 400.0
+   },
+   "legacy": true,
+   "lift": {},
+   "compare_at": null,
+   "score": null
+  },
+  {
+   "media_id": "18473441830184136",
+   "posted_at": "2026-11-26T01:49:13+00:00",
+   "kind": "reel",
+   "format": "reel",
+   "source": "bot",
+   "permalink": "https://www.instagram.com/reel/DgL9ivFIkHU/",
+   "hook": "Love the giant bubble entrance? Check budgets.",
+   "topic": "Financial planning for wedding celebrations",
+   "cta": null,
+   "genre": null,
+   "style": null,
+   "slot": "morning",
+   "post_time": "08:30",
+   "duration_s": null,
+   "length_band": null,
+   "angle": "general trends",
+   "template": null,
+   "record": "partial",
+   "hook_type": null,
+   "structure": null,
+   "cta_type": null,
+   "topic_cluster": null,
+   "objective": null,
+   "values": {
+    "3d": 46,
+    "7d": 51
+   },
+   "latest_checkpoint": "7d",
+   "latest": {
+    "views": 51
+   },
+   "latest_status": {
+    "views": "measured"
+   },
+   "derived": {},
+   "legacy": true,
+   "lift": {},
+   "compare_at": null,
+   "score": null
+  },
+  {
+   "media_id": "17954307960055643",
+   "posted_at": "2026-11-26T09:38:59+00:00",
+   "kind": "feed",
+   "format": "carousel",
+   "source": "bot",
+   "permalink": "https://www.instagram.com/p/DgMzWp6F4Dt/",
+   "hook": "Things that make sense: budgeting for your hobbies",
+   "topic": "Budgeting for hobbies and entertainment releases",
+   "cta": "Save this for later and share it with someone who needs it.",
+   "genre": null,
+   "style": null,
+   "slot": "midday",
+   "post_time": "13:00",
+   "duration_s": null,
+   "length_band": null,
+   "angle": "general trends",
+   "template": "arches",
+   "record": "partial",
+   "hook_type": null,
+   "structure": null,
+   "cta_type": null,
+   "topic_cluster": null,
+   "objective": null,
+   "values": {
+    "3d": 4
+   },
+   "latest_checkpoint": "3d",
+   "latest": {
+    "reach": 4,
+    "saved": 0,
+    "shares": 2,
+    "likes": 2,
+    "comments": 0
+   },
+   "latest_status": {
+    "reach": "measured",
+    "saved": "measured",
+    "shares": "measured",
+    "likes": "measured",
+    "comments": "measured"
+   },
+   "derived": {
+    "engagement_rate": 1.0,
+    "saves_per_1k_reach": 0.0,
+    "shares_per_1k_reach": 500.0
+   },
+   "legacy": true,
+   "lift": {},
+   "compare_at": null,
+   "score": null
+  },
+  {
+   "media_id": "17875627185642802",
+   "posted_at": "2026-11-26T10:21:05+00:00",
+   "kind": "feed",
+   "format": "carousel",
+   "source": "bot",
+   "permalink": "https://www.instagram.com/p/DgM4KgmIY30/",
+   "hook": "Money stress isn't a permanent condition",
+   "topic": "The value of a regular financial health check-up",
+   "cta": null,
+   "genre": null,
+   "style": null,
+   "slot": "evening",
+   "post_time": "20:00",
+   "duration_s": null,
+   "length_band": null,
+   "angle": "promotional",
+   "template": "collage",
+   "record": "partial",
+   "hook_type": null,
+   "structure": null,
+   "cta_type": null,
+   "topic_cluster": null,
+   "objective": null,
+   "values": {
+    "3d": 4
+   },
+   "latest_checkpoint": "3d",
+   "latest": {
+    "reach": 4,
+    "saved": 0,
+    "shares": 2,
+    "likes": 2,
+    "comments": 0
+   },
+   "latest_status": {
+    "reach": "measured",
+    "saved": "measured",
+    "shares": "measured",
+    "likes": "measured",
+    "comments": "measured"
+   },
+   "derived": {
+    "engagement_rate": 1.0,
+    "saves_per_1k_reach": 0.0,
+    "shares_per_1k_reach": 500.0
+   },
+   "legacy": true,
+   "lift": {},
+   "compare_at": null,
+   "score": null
+  },
+  {
+   "media_id": "17921411943463226",
+   "posted_at": "2026-11-26T13:11:17+00:00",
+   "kind": "feed",
+   "format": "carousel",
+   "source": "bot",
+   "permalink": "https://www.instagram.com/p/DgNLoy6kZ5r/",
+   "hook": "Two proven ways to pay down debt",
+   "topic": "The Debt Avalanche vs. Debt Snowball methods",
+   "cta": null,
+   "genre": null,
+   "style": null,
+   "slot": "extra",
+   "post_time": "18:34",
+   "duration_s": null,
+   "length_band": null,
+   "angle": "educational",
+   "template": "ribbon",
+   "record": "partial",
+   "hook_type": null,
+   "structure": null,
+   "cta_type": null,
+   "topic_cluster": null,
+   "objective": null,
+   "values": {
+    "3d": 4
+   },
+   "latest_checkpoint": "3d",
+   "latest": {
+    "reach": 4,
+    "saved": 0,
+    "shares": 2,
+    "likes": 3,
+    "comments": 0
+   },
+   "latest_status": {
+    "reach": "measured",
+    "saved": "measured",
+    "shares": "measured",
+    "likes": "measured",
+    "comments": "measured"
+   },
+   "derived": {
+    "engagement_rate": 1.25,
+    "saves_per_1k_reach": 0.0,
+    "shares_per_1k_reach": 500.0
+   },
+   "legacy": true,
+   "lift": {},
+   "compare_at": null,
+   "score": null
+  },
+  {
+   "media_id": "18095266871227491",
+   "posted_at": "2026-11-26T14:20:18+00:00",
+   "kind": "feed",
+   "format": "carousel",
+   "source": "bot",
+   "permalink": "https://www.instagram.com/p/DgNTifIlyQH/",
+   "hook": "Why buying a home isn't like a savings account",
+   "topic": "Liquidity planning for major purchases",
+   "cta": null,
+   "genre": null,
+   "style": null,
+   "slot": "extra",
+   "post_time": "19:47",
+   "duration_s": null,
+   "length_band": null,
+   "angle": "trend-tied",
+   "template": "brutal",
+   "record": "partial",
+   "hook_type": null,
+   "structure": null,
+   "cta_type": null,
+   "topic_cluster": null,
+   "objective": null,
+   "values": {
+    "3d": 4
+   },
+   "latest_checkpoint": "3d",
+   "latest": {
+    "reach": 4,
+    "saved": 0,
+    "shares": 2,
+    "likes": 3,
+    "comments": 0
+   },
+   "latest_status": {
+    "reach": "measured",
+    "saved": "measured",
+    "shares": "measured",
+    "likes": "measured",
+    "comments": "measured"
+   },
+   "derived": {
+    "engagement_rate": 1.25,
+    "saves_per_1k_reach": 0.0,
+    "shares_per_1k_reach": 500.0
+   },
+   "legacy": true,
+   "lift": {
+    "3d": {
+     "x": 1.0,
+     "baseline": 4,
+     "n": 5,
+     "log": 0.0
+    }
+   },
+   "compare_at": "3d",
+   "score": 1.0
+  },
+  {
+   "media_id": "18122121443050168",
+   "posted_at": "2026-11-26T14:30:45+00:00",
+   "kind": "feed",
+   "format": "carousel",
+   "source": "bot",
+   "permalink": "https://www.instagram.com/p/DgNUu_3lyso/",
+   "hook": "Stop relying on willpower to save money.",
+   "topic": "Automating your savings strategy",
+   "cta": null,
+   "genre": null,
+   "style": null,
+   "slot": "extra",
+   "post_time": "19:58",
+   "duration_s": null,
+   "length_band": null,
+   "angle": "educational",
+   "template": "spray",
+   "record": "partial",
+   "hook_type": null,
+   "structure": null,
+   "cta_type": null,
+   "topic_cluster": null,
+   "objective": null,
+   "values": {
+    "3d": 5
+   },
+   "latest_checkpoint": "3d",
+   "latest": {
+    "reach": 5,
+    "saved": 0,
+    "shares": 2,
+    "likes": 1,
+    "comments": 0
+   },
+   "latest_status": {
+    "reach": "measured",
+    "saved": "measured",
+    "shares": "measured",
+    "likes": "measured",
+    "comments": "measured"
+   },
+   "derived": {
+    "engagement_rate": 0.6,
+    "saves_per_1k_reach": 0.0,
+    "shares_per_1k_reach": 400.0
+   },
+   "legacy": true,
+   "lift": {
+    "3d": {
+     "x": 1.2,
+     "baseline": 4.0,
+     "n": 6,
+     "log": 0.1823215567939546
+    }
+   },
+   "compare_at": "3d",
+   "score": 1.2
+  },
+  {
+   "media_id": "18237705850321622",
+   "posted_at": "2026-11-27T00:33:52+00:00",
+   "kind": "feed",
+   "format": "carousel",
+   "source": "bot",
+   "permalink": "https://www.instagram.com/p/DgOZwJVG8Jb/",
+   "hook": "Most financial scams rely on one simple trick",
+   "topic": "Protecting yourself from financial impersonation",
+   "cta": null,
+   "genre": null,
+   "style": null,
+   "slot": "extra",
+   "post_time": "20:01",
+   "duration_s": null,
+   "length_band": null,
+   "angle": "trend-tied",
+   "template": "arches",
+   "record": "partial",
+   "hook_type": null,
+   "structure": null,
+   "cta_type": null,
+   "topic_cluster": null,
+   "objective": null,
+   "values": {
+    "3d": 4
+   },
+   "latest_checkpoint": "3d",
+   "latest": {
+    "reach": 4,
+    "saved": 0,
+    "shares": 2,
+    "likes": 1,
+    "comments": 0
+   },
+   "latest_status": {
+    "reach": "measured",
+    "saved": "measured",
+    "shares": "measured",
+    "likes": "measured",
+    "comments": "measured"
+   },
+   "derived": {
+    "engagement_rate": 0.75,
+    "saves_per_1k_reach": 0.0,
+    "shares_per_1k_reach": 500.0
+   },
+   "legacy": true,
+   "lift": {
+    "3d": {
+     "x": 1.0,
+     "baseline": 4,
+     "n": 7,
+     "log": 0.0
+    }
+   },
+   "compare_at": "3d",
+   "score": 1.0
+  },
+  {
+   "media_id": "18124272175945087",
+   "posted_at": "2026-11-27T03:10:26+00:00",
+   "kind": "feed",
+   "format": "carousel",
+   "source": "bot",
+   "permalink": "https://www.instagram.com/p/DgOrrx_m6ra/",
+   "hook": "3 Facts About Your Credit Score Updates",
+   "topic": "The mechanics of credit score reporting frequency",
+   "cta": null,
+   "genre": null,
+   "style": null,
+   "slot": "morning",
+   "post_time": "07:30",
+   "duration_s": null,
+   "length_band": null,
+   "angle": "educational",
+   "template": "spray",
+   "record": "partial",
+   "hook_type": null,
+   "structure": null,
+   "cta_type": null,
+   "topic_cluster": null,
+   "objective": null,
+   "values": {
+    "3d": 4
+   },
+   "latest_checkpoint": "3d",
+   "latest": {
+    "reach": 4,
+    "saved": 0,
+    "shares": 2,
+    "likes": 1,
+    "comments": 0
+   },
+   "latest_status": {
+    "reach": "measured",
+    "saved": "measured",
+    "shares": "measured",
+    "likes": "measured",
+    "comments": "measured"
+   },
+   "derived": {
+    "engagement_rate": 0.75,
+    "saves_per_1k_reach": 0.0,
+    "shares_per_1k_reach": 500.0
+   },
+   "legacy": true,
+   "lift": {
+    "3d": {
+     "x": 1.0,
+     "baseline": 4.0,
+     "n": 8,
+     "log": 0.0
+    }
+   },
+   "compare_at": "3d",
+   "score": 1.0
+  },
+  {
+   "media_id": "18015787583991212",
+   "posted_at": "2026-11-27T07:11:48+00:00",
+   "kind": "feed",
+   "format": "carousel",
+   "source": "bot",
+   "permalink": "https://www.instagram.com/p/DgPHTJql5Kv/",
+   "hook": "Confused by 'Grey Market' IPO premiums?",
+   "topic": "Understanding Unregulated Pre-listing Premiums (GMP)",
+   "cta": null,
+   "genre": null,
+   "style": null,
+   "slot": "midday",
+   "post_time": "12:30",
+   "duration_s": null,
+   "length_band": null,
+   "angle": "trend-tied",
+   "template": "brutal",
+   "record": "partial",
+   "hook_type": null,
+   "structure": null,
+   "cta_type": null,
+   "topic_cluster": null,
+   "objective": null,
+   "values": {
+    "3d": 4
+   },
+   "latest_checkpoint": "3d",
+   "latest": {
+    "reach": 4,
+    "saved": 0,
+    "shares": 2,
+    "likes": 2,
+    "comments": 0
+   },
+   "latest_status": {
+    "reach": "measured",
+    "saved": "measured",
+    "shares": "measured",
+    "likes": "measured",
+    "comments": "measured"
+   },
+   "derived": {
+    "engagement_rate": 1.0,
+    "saves_per_1k_reach": 0.0,
+    "shares_per_1k_reach": 500.0
+   },
+   "legacy": true,
+   "lift": {
+    "3d": {
+     "x": 1.0,
+     "baseline": 4,
+     "n": 9,
+     "log": 0.0
+    }
+   },
+   "compare_at": "3d",
+   "score": 1.0
+  },
+  {
+   "media_id": "18120371740821300",
+   "posted_at": "2026-11-28T04:11:31+00:00",
+   "kind": "feed",
+   "format": "carousel",
+   "source": "bot",
+   "permalink": "https://www.instagram.com/p/DgRXdosEvVq/",
+   "hook": "How to Keep Your Bank Account Safe",
+   "topic": "Protecting your personal financial accounts from unauthorized use",
+   "cta": null,
+   "genre": null,
+   "style": null,
+   "slot": "morning",
+   "post_time": "09:30",
+   "duration_s": null,
+   "length_band": null,
+   "angle": "trend-tied",
+   "template": "ribbon",
+   "record": "partial",
+   "hook_type": null,
+   "structure": null,
+   "cta_type": null,
+   "topic_cluster": null,
+   "objective": null,
+   "values": {
+    "3d": 4
+   },
+   "latest_checkpoint": "3d",
+   "latest": {
+    "reach": 4,
+    "saved": 0,
+    "shares": 0,
+    "likes": 2,
+    "comments": 0
+   },
+   "latest_status": {
+    "reach": "measured",
+    "saved": "measured",
+    "shares": "measured",
+    "likes": "measured",
+    "comments": "measured"
+   },
+   "derived": {
+    "engagement_rate": 0.5,
+    "saves_per_1k_reach": 0.0,
+    "shares_per_1k_reach": 0.0
+   },
+   "legacy": true,
+   "lift": {
+    "3d": {
+     "x": 1.0,
+     "baseline": 4.0,
+     "n": 10,
+     "log": 0.0
+    }
+   },
+   "compare_at": "3d",
+   "score": 1.0
+  },
+  {
+   "media_id": "17898853050428605",
+   "posted_at": "2026-11-28T08:48:25+00:00",
+   "kind": "feed",
+   "format": "carousel",
+   "source": "bot",
+   "permalink": "https://www.instagram.com/p/DgR3KBhFDdY/",
+   "hook": "Do your childhood money habits control you?",
+   "topic": "The psychological impact of 'money scripts' on spending habits",
+   "cta": null,
+   "genre": null,
+   "style": null,
+   "slot": "midday",
+   "post_time": "14:00",
+   "duration_s": null,
+   "length_band": null,
+   "angle": "educational",
+   "template": "collage",
+   "record": "partial",
+   "hook_type": null,
+   "structure": null,
+   "cta_type": null,
+   "topic_cluster": null,
+   "objective": null,
+   "values": {
+    "3d": 3
+   },
+   "latest_checkpoint": "3d",
+   "latest": {
+    "reach": 3,
+    "saved": 0,
+    "shares": 0,
+    "likes": 1,
+    "comments": 0
+   },
+   "latest_status": {
+    "reach": "measured",
+    "saved": "measured",
+    "shares": "measured",
+    "likes": "measured",
+    "comments": "measured"
+   },
+   "derived": {
+    "engagement_rate": 0.3333,
+    "saves_per_1k_reach": 0.0,
+    "shares_per_1k_reach": 0.0
+   },
+   "legacy": true,
+   "lift": {
+    "3d": {
+     "x": 0.8,
+     "baseline": 4,
+     "n": 11,
+     "log": -0.2231435513142097
+    }
+   },
+   "compare_at": "3d",
+   "score": 0.8
+  },
+  {
+   "media_id": "18156744379526571",
+   "posted_at": "2026-11-28T13:55:37+00:00",
+   "kind": "feed",
+   "format": "carousel",
+   "source": "instagram app",
+   "permalink": "https://www.instagram.com/p/DgSaTxMEReh/",
+   "hook": "Building an emergency buffer and paying off debt don't have to be mutually exclusive. Balancing these two priorities can help protect you from future financial ",
+   "topic": null,
+   "cta": null,
+   "genre": null,
+   "style": null,
+   "slot": null,
+   "post_time": null,
+   "duration_s": null,
+   "length_band": null,
+   "angle": null,
+   "template": null,
+   "record": "partial",
+   "hook_type": null,
+   "structure": null,
+   "cta_type": null,
+   "topic_cluster": null,
+   "objective": null,
+   "values": {
+    "3d": 3
+   },
+   "latest_checkpoint": "3d",
+   "latest": {
+    "reach": 3,
+    "saved": 0,
+    "shares": 0,
+    "likes": 1,
+    "comments": 0
+   },
+   "latest_status": {
+    "reach": "measured",
+    "saved": "measured",
+    "shares": "measured",
+    "likes": "measured",
+    "comments": "measured"
+   },
+   "derived": {
+    "engagement_rate": 0.3333,
+    "saves_per_1k_reach": 0.0,
+    "shares_per_1k_reach": 0.0
+   },
+   "legacy": true,
+   "lift": {
+    "3d": {
+     "x": 0.8,
+     "baseline": 4.0,
+     "n": 12,
+     "log": -0.2231435513142097
+    }
+   },
+   "compare_at": "3d",
+   "score": 0.8
+  },
+  {
+   "media_id": "18119254087830469",
+   "posted_at": "2026-11-28T16:37:59+00:00",
+   "kind": "reel",
+   "format": "reel",
+   "source": "instagram app",
+   "permalink": "https://www.instagram.com/reel/DgSsms4sqZc/",
+   "hook": "You're paying for stuff you forgot about. 👀",
+   "topic": null,
+   "cta": "Save this and share it with someone who needs a money checkup.",
+   "genre": null,
+   "style": null,
+   "slot": null,
+   "post_time": null,
+   "duration_s": null,
+   "length_band": null,
+   "angle": null,
+   "template": null,
+   "record": "partial",
+   "hook_type": null,
+   "structure": null,
+   "cta_type": null,
+   "topic_cluster": null,
+   "objective": null,
+   "values": {
+    "3d": 33,
+    "7d": 35
+   },
+   "latest_checkpoint": "7d",
+   "latest": {
+    "views": 35
+   },
+   "latest_status": {
+    "views": "measured"
+   },
+   "derived": {},
+   "legacy": true,
+   "lift": {},
+   "compare_at": null,
+   "score": null
+  },
+  {
+   "media_id": "17911770810330575",
+   "posted_at": "2026-11-28T17:12:57+00:00",
+   "kind": "reel",
+   "format": "reel",
+   "source": "instagram app",
+   "permalink": "https://www.instagram.com/reel/DgSw0BPOAG4/",
+   "hook": "Your money has a pulse. Most people never check it. 🩺",
+   "topic": null,
+   "cta": "Follow RxT for your next money prescription.",
+   "genre": null,
+   "style": null,
+   "slot": null,
+   "post_time": null,
+   "duration_s": null,
+   "length_band": null,
+   "angle": null,
+   "template": null,
+   "record": "partial",
+   "hook_type": null,
+   "structure": null,
+   "cta_type": null,
+   "topic_cluster": null,
+   "objective": null,
+   "values": {
+    "3d": 66,
+    "7d": 68
+   },
+   "latest_checkpoint": "7d",
+   "latest": {
+    "views": 68
+   },
+   "latest_status": {
+    "views": "measured"
+   },
+   "derived": {},
+   "legacy": true,
+   "lift": {},
+   "compare_at": null,
+   "score": null
+  },
+  {
+   "media_id": "18129560212957471",
+   "posted_at": "2026-11-29T03:19:53+00:00",
+   "kind": "feed",
+   "format": "carousel",
+   "source": "bot",
+   "permalink": "https://www.instagram.com/p/DgT2WYSiUn2/",
+   "hook": "A pay raise does not always mean more wealth.",
+   "topic": "Accounting for inflation in your financial planning",
+   "cta": "Save this for later and share it with someone who needs it.",
+   "genre": null,
+   "style": null,
+   "slot": "morning",
+   "post_time": "08:30",
+   "duration_s": null,
+   "length_band": null,
+   "angle": "trend-tied",
+   "template": "ribbon",
+   "record": "partial",
+   "hook_type": null,
+   "structure": null,
+   "cta_type": null,
+   "topic_cluster": null,
+   "objective": null,
+   "values": {
+    "3d": 3
+   },
+   "latest_checkpoint": "3d",
+   "latest": {
+    "reach": 3,
+    "saved": 0,
+    "shares": 0,
+    "likes": 2,
+    "comments": 0
+   },
+   "latest_status": {
+    "reach": "measured",
+    "saved": "measured",
+    "shares": "measured",
+    "likes": "measured",
+    "comments": "measured"
+   },
+   "derived": {
+    "engagement_rate": 0.6667,
+    "saves_per_1k_reach": 0.0,
+    "shares_per_1k_reach": 0.0
+   },
+   "legacy": true,
+   "lift": {
+    "3d": {
+     "x": 0.8,
+     "baseline": 4,
+     "n": 13,
+     "log": -0.2231435513142097
+    }
+   },
+   "compare_at": "3d",
+   "score": 0.8
+  },
+  {
+   "media_id": "18204025513381892",
+   "posted_at": "2026-11-29T07:43:19+00:00",
+   "kind": "feed",
+   "format": "carousel",
+   "source": "bot",
+   "permalink": "https://www.instagram.com/p/DgUUf9zDyEh/",
+   "hook": "Retail therapy isn't a cure for stress",
+   "topic": "The myth of 'Retail Therapy' for stress relief",
+   "cta": null,
+   "genre": null,
+   "style": null,
+   "slot": "midday",
+   "post_time": "13:00",
+   "duration_s": null,
+   "length_band": null,
+   "angle": "educational",
+   "template": "collage",
+   "record": "partial",
+   "hook_type": null,
+   "structure": null,
+   "cta_type": null,
+   "topic_cluster": null,
+   "objective": null,
+   "values": {
+    "3d": 3
+   },
+   "latest_checkpoint": "3d",
+   "latest": {
+    "reach": 3,
+    "saved": 0,
+    "shares": 0,
+    "likes": 1,
+    "comments": 0
+   },
+   "latest_status": {
+    "reach": "measured",
+    "saved": "measured",
+    "shares": "measured",
+    "likes": "measured",
+    "comments": "measured"
+   },
+   "derived": {
+    "engagement_rate": 0.3333,
+    "saves_per_1k_reach": 0.0,
+    "shares_per_1k_reach": 0.0
+   },
+   "legacy": true,
+   "lift": {
+    "3d": {
+     "x": 0.8,
+     "baseline": 4.0,
+     "n": 14,
+     "log": -0.2231435513142097
+    }
+   },
+   "compare_at": "3d",
+   "score": 0.8
+  },
+  {
+   "media_id": "17890438071690702",
+   "posted_at": "2026-11-29T15:40:08+00:00",
+   "kind": "reel",
+   "format": "reel",
+   "source": "bot",
+   "permalink": "https://www.instagram.com/reel/DgVLA1hsn90/",
+   "hook": "Your salary lands... and vanishes by the 20th?",
+   "topic": "3D Reel: the 50/30/20 rule, an emergency fund and paying yourself first",
+   "cta": "Save this for later and share it with someone who needs it.",
+   "genre": null,
+   "style": null,
+   "slot": "evening",
+   "post_time": "21:00",
+   "duration_s": null,
+   "length_band": null,
+   "angle": "educational",
+   "template": null,
+   "record": "partial",
+   "hook_type": null,
+   "structure": null,
+   "cta_type": null,
+   "topic_cluster": null,
+   "objective": null,
+   "values": {
+    "3d": 29,
+    "7d": 30
+   },
+   "latest_checkpoint": "7d",
+   "latest": {
+    "views": 30
+   },
+   "latest_status": {
+    "views": "measured"
+   },
+   "derived": {},
+   "legacy": true,
+   "lift": {},
+   "compare_at": null,
+   "score": null
+  },
+  {
+   "media_id": "18654213121017433",
+   "posted_at": "2026-11-30T02:09:40+00:00",
+   "kind": "reel",
+   "format": "reel",
+   "source": "upload",
+   "permalink": "https://www.instagram.com/reel/DgWTESUTku0/",
+   "hook": "Is your money flatlining? 📉💔",
+   "topic": "Is your money flatlining? 📉💔",
+   "cta": null,
+   "genre": null,
+   "style": null,
+   "slot": "morning",
+   "post_time": "07:30",
+   "duration_s": null,
+   "length_band": null,
+   "angle": "promotional",
+   "template": null,
+   "record": "partial",
+   "hook_type": null,
+   "structure": null,
+   "cta_type": null,
+   "topic_cluster": null,
+   "objective": null,
+   "values": {
+    "3d": 123,
+    "7d": 124
+   },
+   "latest_checkpoint": "7d",
+   "latest": {
+    "views": 124
+   },
+   "latest_status": {
+    "views": "measured"
+   },
+   "derived": {},
+   "legacy": true,
+   "lift": {},
+   "compare_at": null,
+   "score": null
+  },
+  {
+   "media_id": "18137959768659305",
+   "posted_at": "2026-11-30T07:11:03+00:00",
+   "kind": "reel",
+   "format": "reel",
+   "source": "upload",
+   "permalink": "https://www.instagram.com/reel/DgW1js8QxwH/",
+   "hook": "₹100 a day doesn't sound like much… until year 20 😳 Would you have guessed ₹1 crore? Tag someone who needs to start toda",
+   "topic": "₹100 a day doesn't sound like much… until year 20 😳 Would you have guessed ₹1 c",
+   "cta": null,
+   "genre": null,
+   "style": null,
+   "slot": "midday",
+   "post_time": "12:30",
+   "duration_s": null,
+   "length_band": null,
+   "angle": "general trends",
+   "template": null,
+   "record": "partial",
+   "hook_type": null,
+   "structure": null,
+   "cta_type": null,
+   "topic_cluster": null,
+   "objective": null,
+   "values": {
+    "3d": 1550,
+    "7d": 1550
+   },
+   "latest_checkpoint": "7d",
+   "latest": {
+    "views": 1550
+   },
+   "latest_status": {
+    "views": "measured"
+   },
+   "derived": {},
+   "legacy": true,
+   "lift": {
+    "3d": {
+     "x": 33.0,
+     "baseline": 46,
+     "n": 5,
+     "log": 3.4965075614664802
+    },
+    "7d": {
+     "x": 29.83,
+     "baseline": 51,
+     "n": 5,
+     "log": 3.3954114445951116
+    }
+   },
+   "compare_at": "7d",
+   "score": 29.83
+  },
+  {
+   "media_id": "18401967325206558",
+   "posted_at": "2026-11-30T14:15:11+00:00",
+   "kind": "reel",
+   "format": "reel",
+   "source": "instagram app",
+   "permalink": "https://www.instagram.com/reel/DgXl-80tQ8V/",
+   "hook": "Aarav stopped at 35. Rohan invested 2.5x more. Guess who won? 👀 Comment AARAV or ROHAN 👇",
+   "topic": null,
+   "cta": null,
+   "genre": null,
+   "style": null,
+   "slot": null,
+   "post_time": null,
+   "duration_s": null,
+   "length_band": null,
+   "angle": null,
+   "template": null,
+   "record": "partial",
+   "hook_type": null,
+   "structure": null,
+   "cta_type": null,
+   "topic_cluster": null,
+   "objective": null,
+   "values": {
+    "3d": 1697,
+    "1d": 1693,
+    "7d": 1702
+   },
+   "latest_checkpoint": "7d",
+   "latest": {
+    "views": 1702
+   },
+   "latest_status": {
+    "views": "measured"
+   },
+   "derived": {},
+   "legacy": true,
+   "lift": {
+    "3d": {
+     "x": 29.79,
+     "baseline": 56.0,
+     "n": 6,
+     "log": 3.3941550990367424
+    },
+    "7d": {
+     "x": 28.15,
+     "baseline": 59.5,
+     "n": 6,
+     "log": 3.3375033156258924
+    }
+   },
+   "compare_at": "7d",
+   "score": 28.15
+  },
+  {
+   "media_id": "18109037426366104",
+   "posted_at": "2026-12-01T02:51:50+00:00",
+   "kind": "reel",
+   "format": "reel",
+   "source": "bot",
+   "permalink": "https://www.instagram.com/reel/DgY8r_yg3OD/",
+   "hook": "Your savings need a BODYGUARD.",
+   "topic": "Health insurance basics: 3 things to check in your policy (cover amount, waiting period, co-pay)",
+   "cta": "Do you know your cover amount? Comment YES or NO. Follow RXT for better financial health.",
+   "genre": null,
+   "style": null,
+   "slot": "morning",
+   "post_time": "09:30",
+   "duration_s": null,
+   "length_band": null,
+   "angle": "educational",
+   "template": null,
+   "record": "full",
+   "hook_type": null,
+   "structure": null,
+   "cta_type": null,
+   "topic_cluster": null,
+   "objective": null,
+   "values": {
+    "3d": 158,
+    "1d": 156,
+    "7d": 159
+   },
+   "latest_checkpoint": "7d",
+   "latest": {
+    "views": 159
+   },
+   "latest_status": {
+    "views": "measured"
+   },
+   "derived": {},
+   "legacy": true,
+   "lift": {
+    "3d": {
+     "x": 2.37,
+     "baseline": 66,
+     "n": 7,
+     "log": 0.8642115828292655
+    },
+    "7d": {
+     "x": 2.32,
+     "baseline": 68,
+     "n": 7,
+     "log": 0.8410673106365676
+    }
+   },
+   "compare_at": "7d",
+   "score": 2.32
+  },
+  {
+   "media_id": "18104486039537083",
+   "posted_at": "2026-12-01T09:46:35+00:00",
+   "kind": "reel",
+   "format": "reel",
+   "source": "upload",
+   "permalink": "https://www.instagram.com/reel/DgZsJ6FBYWK/",
+   "hook": "In this town… everybody goes out spending. Except me. 🏀💰",
+   "topic": "In this town… everybody goes out spending. Except me. 🏀💰",
+   "cta": null,
+   "genre": null,
+   "style": null,
+   "slot": "midday",
+   "post_time": "14:00",
+   "duration_s": null,
+   "length_band": null,
+   "angle": "general trends",
+   "template": null,
+   "record": "partial",
+   "hook_type": null,
+   "structure": null,
+   "cta_type": null,
+   "topic_cluster": null,
+   "objective": null,
+   "values": {
+    "3d": 210,
+    "1d": 208,
+    "7d": 211
+   },
+   "latest_checkpoint": "7d",
+   "latest": {
+    "views": 211
+   },
+   "latest_status": {
+    "views": "measured"
+   },
+   "derived": {},
+   "legacy": true,
+   "lift": {
+    "3d": {
+     "x": 2.21,
+     "baseline": 94.5,
+     "n": 8,
+     "log": 0.792731885989382
+    },
+    "7d": {
+     "x": 2.19,
+     "baseline": 96.0,
+     "n": 8,
+     "log": 0.7818752961686295
+    }
+   },
+   "compare_at": "7d",
+   "score": 2.19
+  },
+  {
+   "media_id": "18020651642953138",
+   "posted_at": "2026-12-01T10:16:52+00:00",
+   "kind": "feed",
+   "format": "carousel",
+   "source": "bot",
+   "permalink": "https://www.instagram.com/p/DgZvqgsjDB9/",
+   "hook": "Still wearing clothes from 20 years ago?",
+   "topic": "The financial benefits of investing in quality over quantity",
+   "cta": null,
+   "genre": null,
+   "style": null,
+   "slot": "evening",
+   "post_time": "19:00",
+   "duration_s": null,
+   "length_band": null,
+   "angle": "general trends",
+   "template": "brutal",
+   "record": "partial",
+   "hook_type": null,
+   "structure": null,
+   "cta_type": null,
+   "topic_cluster": null,
+   "objective": null,
+   "values": {
+    "3d": 3
+   },
+   "latest_checkpoint": "3d",
+   "latest": {
+    "reach": 3,
+    "saved": 0,
+    "shares": 0,
+    "likes": 2,
+    "comments": 0
+   },
+   "latest_status": {
+    "reach": "measured",
+    "saved": "measured",
+    "shares": "measured",
+    "likes": "measured",
+    "comments": "measured"
+   },
+   "derived": {
+    "engagement_rate": 0.6667,
+    "saves_per_1k_reach": 0.0,
+    "shares_per_1k_reach": 0.0
+   },
+   "legacy": true,
+   "lift": {
+    "3d": {
+     "x": 0.8,
+     "baseline": 4,
+     "n": 15,
+     "log": -0.2231435513142097
+    }
+   },
+   "compare_at": "3d",
+   "score": 0.8
+  },
+  {
+   "media_id": "18122112800022827",
+   "posted_at": "2026-12-01T10:24:34+00:00",
+   "kind": "feed",
+   "format": "carousel",
+   "source": "bot",
+   "permalink": "https://www.instagram.com/p/DgZwimKjJQ5/",
+   "hook": "Your money goals change when life does.",
+   "topic": "Aligning Financial Goals with Life Seasons",
+   "cta": null,
+   "genre": null,
+   "style": null,
+   "slot": "evening",
+   "post_time": "19:00",
+   "duration_s": null,
+   "length_band": null,
+   "angle": "promotional",
+   "template": "spray",
+   "record": "partial",
+   "hook_type": null,
+   "structure": null,
+   "cta_type": null,
+   "topic_cluster": null,
+   "objective": null,
+   "values": {
+    "3d": 0
+   },
+   "latest_checkpoint": "3d",
+   "latest": {
+    "reach": 0,
+    "saved": 0,
+    "shares": 0,
+    "likes": 0,
+    "comments": 0
+   },
+   "latest_status": {
+    "reach": "measured",
+    "saved": "measured",
+    "shares": "measured",
+    "likes": "measured",
+    "comments": "measured"
+   },
+   "derived": {},
+   "legacy": true,
+   "lift": {
+    "3d": {
+     "x": 0.2,
+     "baseline": 4.0,
+     "n": 16,
+     "log": -1.6094379124341003
+    }
+   },
+   "compare_at": "3d",
+   "score": 0.2
+  },
+  {
+   "media_id": "18068510450520157",
+   "posted_at": "2026-12-01T11:03:47+00:00",
+   "kind": "feed",
+   "format": "carousel",
+   "source": "bot",
+   "permalink": "https://www.instagram.com/p/DgZ1CMEDQu2/",
+   "hook": "Small habits grow your child's education fund",
+   "topic": "Planning for future education costs",
+   "cta": null,
+   "genre": null,
+   "style": null,
+   "slot": "evening",
+   "post_time": "19:00",
+   "duration_s": null,
+   "length_band": null,
+   "angle": "trend-tied",
+   "template": "brutal",
+   "record": "partial",
+   "hook_type": null,
+   "structure": null,
+   "cta_type": null,
+   "topic_cluster": null,
+   "objective": null,
+   "values": {
+    "3d": 1
+   },
+   "latest_checkpoint": "3d",
+   "latest": {
+    "reach": 1,
+    "saved": 0,
+    "shares": 0,
+    "likes": 1,
+    "comments": 0
+   },
+   "latest_status": {
+    "reach": "measured",
+    "saved": "measured",
+    "shares": "measured",
+    "likes": "measured",
+    "comments": "measured"
+   },
+   "derived": {
+    "engagement_rate": 1.0,
+    "saves_per_1k_reach": 0.0,
+    "shares_per_1k_reach": 0.0
+   },
+   "legacy": true,
+   "lift": {
+    "3d": {
+     "x": 0.4,
+     "baseline": 4,
+     "n": 17,
+     "log": -0.916290731874155
+    }
+   },
+   "compare_at": "3d",
+   "score": 0.4
+  },
+  {
+   "media_id": "18117301793136671",
+   "posted_at": "2026-12-01T14:27:51+00:00",
+   "kind": "reel",
+   "format": "reel",
+   "source": "bot",
+   "permalink": "https://www.instagram.com/reel/DgaMVtpBk0v/",
+   "hook": "5% A MONTH \"GUARANTEED!\"",
+   "topic": "Spotting 'guaranteed returns' tips: check SEBI registration before you trust an adviser",
+   "cta": "Follow RXT for better financial health. Ever got a 'guaranteed' tip? Comment YES or NO",
+   "genre": null,
+   "style": null,
+   "slot": "evening",
+   "post_time": "19:00",
+   "duration_s": null,
+   "length_band": null,
+   "angle": "trend-tied",
+   "template": null,
+   "record": "full",
+   "hook_type": null,
+   "structure": null,
+   "cta_type": null,
+   "topic_cluster": null,
+   "objective": null,
+   "values": {
+    "3d": 142,
+    "1d": 140,
+    "7d": 143
+   },
+   "latest_checkpoint": "7d",
+   "latest": {
+    "views": 143
+   },
+   "latest_status": {
+    "views": "measured"
+   },
+   "derived": {},
+   "legacy": true,
+   "lift": {
+    "3d": {
+     "x": 1.15,
+     "baseline": 123,
+     "n": 9,
+     "log": 0.14256306465487048
+    },
+    "7d": {
+     "x": 1.15,
+     "baseline": 124,
+     "n": 9,
+     "log": 0.14149956227369942
+    }
+   },
+   "compare_at": "7d",
+   "score": 1.15
+  },
+  {
+   "media_id": "17869733247678288",
+   "posted_at": "2026-12-02T03:00:26+00:00",
+   "kind": "reel",
+   "format": "reel",
+   "source": "bot",
+   "permalink": "https://www.instagram.com/reel/DgbiemXgkaW/",
+   "hook": "11:47 PM. Thumb on BUY NOW…",
+   "topic": "Budgeting: a 4-question checklist before you hit BUY on a late-night sale cart",
+   "cta": "BUY NOW or SLEEP ON IT? Comment BUY or WAIT. Follow RXT for better financial health.",
+   "genre": null,
+   "style": null,
+   "slot": "morning",
+   "post_time": "08:30",
+   "duration_s": null,
+   "length_band": null,
+   "angle": "educational",
+   "template": null,
+   "record": "full",
+   "hook_type": null,
+   "structure": null,
+   "cta_type": null,
+   "topic_cluster": null,
+   "objective": null,
+   "values": {
+    "3d": 149,
+    "1d": 147,
+    "7d": 150
+   },
+   "latest_checkpoint": "7d",
+   "latest": {
+    "views": 150
+   },
+   "latest_status": {
+    "views": "measured"
+   },
+   "derived": {},
+   "legacy": true,
+   "lift": {
+    "3d": {
+     "x": 1.12,
+     "baseline": 132.5,
+     "n": 10,
+     "log": 0.1165338162559516
+    },
+    "7d": {
+     "x": 1.12,
+     "baseline": 133.5,
+     "n": 10,
+     "log": 0.1157156377730306
+    }
+   },
+   "compare_at": "7d",
+   "score": 1.12
+  },
+  {
+   "media_id": "18113831446924996",
+   "posted_at": "2026-12-02T07:30:31+00:00",
+   "kind": "reel",
+   "format": "reel",
+   "source": "bot",
+   "permalink": "https://www.instagram.com/reel/DgcBYEuspeA/",
+   "hook": "BANK CLOSED TOMORROW? 3 steps to stay ready.",
+   "topic": "Bank closed for a day (strike or holiday): a 3-step backup plan with a small cash buffer and a second way to pay",
+   "cta": "READY… or RUSHING? Comment READY or RUSH. Follow RXT for better financial health.",
+   "genre": null,
+   "style": null,
+   "slot": "midday",
+   "post_time": "13:00",
+   "duration_s": null,
+   "length_band": null,
+   "angle": "trend-tied",
+   "template": null,
+   "record": "full",
+   "hook_type": null,
+   "structure": null,
+   "cta_type": null,
+   "topic_cluster": null,
+   "objective": null,
+   "values": {
+    "3d": 145,
+    "1d": 142,
+    "7d": 146
+   },
+   "latest_checkpoint": "7d",
+   "latest": {
+    "views": 146
+   },
+   "latest_status": {
+    "views": "measured"
+   },
+   "derived": {},
+   "legacy": true,
+   "lift": {
+    "3d": {
+     "x": 1.02,
+     "baseline": 142,
+     "n": 11,
+     "log": 0.020761991448429225
+    },
+    "1d": {
+     "x": 0.91,
+     "baseline": 156,
+     "n": 5,
+     "log": -0.09340117508840076
+    },
+    "7d": {
+     "x": 1.02,
+     "baseline": 143,
+     "n": 11,
+     "log": 0.02061928720273561
+    }
+   },
+   "compare_at": "7d",
+   "score": 1.02
+  },
+  {
+   "media_id": "18156677518542150",
+   "posted_at": "2026-12-02T14:01:33+00:00",
+   "kind": "reel",
+   "format": "reel",
+   "source": "bot",
+   "permalink": "https://www.instagram.com/reel/DgcuHwZiScs/",
+   "hook": "₹3,000 vs ₹9,000 a month. Who wins?",
+   "topic": "Starting early vs saving more later (part 2 of Aarav vs Rohan)",
+   "cta": "Comment MEERA or ARJUN · Follow RXT for better financial health",
+   "genre": null,
+   "style": null,
+   "slot": "evening",
+   "post_time": "21:00",
+   "duration_s": null,
+   "length_band": null,
+   "angle": "educational",
+   "template": null,
+   "record": "full",
+   "hook_type": null,
+   "structure": null,
+   "cta_type": null,
+   "topic_cluster": null,
+   "objective": null,
+   "values": {
+    "3d": 1524,
+    "1d": 1522,
+    "7d": 1526
+   },
+   "latest_checkpoint": "7d",
+   "latest": {
+    "views": 1526
+   },
+   "latest_status": {
+    "views": "measured"
+   },
+   "derived": {},
+   "legacy": true,
+   "lift": {
+    "3d": {
+     "x": 10.55,
+     "baseline": 143.5,
+     "n": 12,
+     "log": 2.356470181489025
+    },
+    "1d": {
+     "x": 9.99,
+     "baseline": 151.5,
+     "n": 6,
+     "log": 2.3012727568476956
+    },
+    "7d": {
+     "x": 10.49,
+     "baseline": 144.5,
+     "n": 12,
+     "log": 2.350884218607085
+    }
+   },
+   "compare_at": "7d",
+   "score": 10.49
+  },
+  {
+   "media_id": "18171874225468938",
+   "posted_at": "2026-12-03T07:18:51+00:00",
+   "kind": "reel",
+   "format": "reel",
+   "source": "bot",
+   "permalink": "https://www.instagram.com/reel/Dgek1eUBf_M/",
+   "hook": "Nobody: Me at 25:",
+   "topic": "Starting early and letting compounding work: ₹3,000 a month from 25 to 60",
+   "cta": "Starting NOW… or LATER? Comment NOW or LATER 👇 Follow RXT for better financial health",
+   "genre": null,
+   "style": null,
+   "slot": "midday",
+   "post_time": "12:30",
+   "duration_s": null,
+   "length_band": null,
+   "angle": "educational",
+   "template": null,
+   "record": "full",
+   "hook_type": null,
+   "structure": null,
+   "cta_type": null,
+   "topic_cluster": null,
+   "objective": null,
+   "values": {
+    "3d": 1052,
+    "1d": 1048,
+    "7d": 1054
+   },
+   "latest_checkpoint": "7d",
+   "latest": {
+    "views": 1054
+   },
+   "latest_status": {
+    "views": "measured"
+   },
+   "derived": {},
+   "legacy": true,
+   "lift": {
+    "3d": {
+     "x": 7.21,
+     "baseline": 145,
+     "n": 13,
+     "log": 1.975791890425639
+    },
+    "1d": {
+     "x": 6.68,
+     "baseline": 156,
+     "n": 7,
+     "log": 1.899346803047989
+    },
+    "7d": {
+     "x": 7.18,
+     "baseline": 146,
+     "n": 13,
+     "log": 1.9708634591314305
+    }
+   },
+   "compare_at": "7d",
+   "score": 7.18
+  },
+  {
+   "media_id": "18125397485054565",
+   "posted_at": "2026-12-03T14:30:31+00:00",
+   "kind": "reel",
+   "format": "reel",
+   "source": "bot",
+   "permalink": "https://www.instagram.com/reel/DgfWPOyAd0F/",
+   "hook": "₹60,000 surprise bill. Who's still smiling?",
+   "topic": "Emergency fund: the ₹0 balance club vs the 6-month buffer club",
+   "cta": "Which club are you in? Comment ZERO or BUFFER. Follow RXT for better financial health",
+   "genre": null,
+   "style": null,
+   "slot": "evening",
+   "post_time": "20:00",
+   "duration_s": null,
+   "length_band": null,
+   "angle": "educational",
+   "template": null,
+   "record": "full",
+   "hook_type": null,
+   "structure": null,
+   "cta_type": null,
+   "topic_cluster": null,
+   "objective": null,
+   "values": {
+    "3d": 179,
+    "1d": 179,
+    "7d": 180
+   },
+   "latest_checkpoint": "7d",
+   "latest": {
+    "views": 180
+   },
+   "latest_status": {
+    "views": "measured"
+   },
+   "derived": {},
+   "legacy": true,
+   "lift": {
+    "3d": {
+     "x": 1.22,
+     "baseline": 147.0,
+     "n": 14,
+     "log": 0.19574457712609533
+    },
+    "1d": {
+     "x": 0.98,
+     "baseline": 182.0,
+     "n": 8,
+     "log": -0.016529301951210582
+    },
+    "7d": {
+     "x": 1.21,
+     "baseline": 148.0,
+     "n": 14,
+     "log": 0.19455072532036655
+    }
+   },
+   "compare_at": "7d",
+   "score": 1.21
+  },
+  {
+   "media_id": "17953733442357295",
+   "posted_at": "2026-12-04T08:30:39+00:00",
+   "kind": "reel",
+   "format": "reel",
+   "source": "bot",
+   "permalink": "https://www.instagram.com/reel/DghR2D5KWKj/",
+   "hook": "SAME ₹50 LAKH. Two lives.",
+   "topic": "Same ₹50 lakh, two lives: a big wedding plus car loans vs a small wedding and a calm future",
+   "cta": "Follow RXT for better financial health",
+   "genre": null,
+   "style": null,
+   "slot": "midday",
+   "post_time": "14:00",
+   "duration_s": null,
+   "length_band": null,
+   "angle": "educational",
+   "template": null,
+   "record": "full",
+   "hook_type": null,
+   "structure": null,
+   "cta_type": null,
+   "topic_cluster": null,
+   "objective": null,
+   "values": {
+    "3d": 156,
+    "1d": 155,
+    "7d": 157
+   },
+   "latest_checkpoint": "7d",
+   "latest": {
+    "views": 157
+   },
+   "latest_status": {
+    "views": "measured"
+   },
+   "derived": {},
+   "legacy": true,
+   "lift": {
+    "3d": {
+     "x": 1.05,
+     "baseline": 149,
+     "n": 15,
+     "log": 0.045610511252052274
+    },
+    "1d": {
+     "x": 0.87,
+     "baseline": 179,
+     "n": 9,
+     "log": -0.1431008436406733
+    },
+    "7d": {
+     "x": 1.05,
+     "baseline": 150,
+     "n": 15,
+     "log": 0.04531519621204249
+    }
+   },
+   "compare_at": "7d",
+   "score": 1.05
+  },
+  {
+   "media_id": "17984850567155798",
+   "posted_at": "2026-12-04T15:30:33+00:00",
+   "kind": "reel",
+   "format": "reel",
+   "source": "bot",
+   "permalink": "https://www.instagram.com/reel/DgiB5goxPvo/",
+   "hook": "Can ROHAN catch up?",
+   "topic": "Same salary, part 2: the comeback. Aarav saved early and stopped at 35, Rohan spent it all and starts at 35. Can Rohan catch up?",
+   "cta": "Follow RXT for better financial health",
+   "genre": null,
+   "style": null,
+   "slot": "evening",
+   "post_time": "21:00",
+   "duration_s": null,
+   "length_band": null,
+   "angle": "educational",
+   "template": null,
+   "record": "full",
+   "hook_type": null,
+   "structure": null,
+   "cta_type": null,
+   "topic_cluster": null,
+   "objective": null,
+   "values": {
+    "3d": 284,
+    "1d": 284,
+    "7d": 285
+   },
+   "latest_checkpoint": "7d",
+   "latest": {
+    "views": 285
+   },
+   "latest_status": {
+    "views": "measured"
+   },
+   "derived": {},
+   "legacy": true,
+   "lift": {
+    "3d": {
+     "x": 1.86,
+     "baseline": 152.5,
+     "n": 16,
+     "log": 0.6187886132413987
+    },
+    "1d": {
+     "x": 1.69,
+     "baseline": 167.5,
+     "n": 10,
+     "log": 0.5255534304762342
+    },
+    "7d": {
+     "x": 1.85,
+     "baseline": 153.5,
+     "n": 16,
+     "log": 0.6157977144820524
+    }
+   },
+   "compare_at": "7d",
+   "score": 1.85
+  },
+  {
+   "media_id": "18120435718823044",
+   "posted_at": "2026-12-05T07:30:39+00:00",
+   "kind": "reel",
+   "format": "reel",
+   "source": "bot",
+   "permalink": "https://www.instagram.com/reel/DgjvxOLCocO/",
+   "hook": "52 WEEKS +₹100 more every week",
+   "topic": "52-week savings challenge: save ₹100 more each week, guess the year-end total",
+   "cta": "Follow RXT for better financial health",
+   "genre": null,
+   "style": null,
+   "slot": "midday",
+   "post_time": "13:00",
+   "duration_s": null,
+   "length_band": null,
+   "angle": "educational",
+   "template": null,
+   "record": "full",
+   "hook_type": null,
+   "structure": null,
+   "cta_type": null,
+   "topic_cluster": null,
+   "objective": null,
+   "values": {
+    "3d": 163,
+    "1d": 162,
+    "7d": 165
+   },
+   "latest_checkpoint": "7d",
+   "latest": {
+    "views": 165
+   },
+   "latest_status": {
+    "views": "measured"
+   },
+   "derived": {},
+   "legacy": true,
+   "lift": {
+    "3d": {
+     "x": 1.04,
+     "baseline": 156,
+     "n": 17,
+     "log": 0.04362062247589035
+    },
+    "1d": {
+     "x": 0.91,
+     "baseline": 179,
+     "n": 11,
+     "log": -0.09920665008344803
+    },
+    "7d": {
+     "x": 1.05,
+     "baseline": 157,
+     "n": 17,
+     "log": 0.049392755329576474
+    }
+   },
+   "compare_at": "7d",
+   "score": 1.05
+  },
+  {
+   "media_id": "18119915555101374",
+   "posted_at": "2026-12-05T13:46:49+00:00",
+   "kind": "reel",
+   "format": "reel",
+   "source": "bot",
+   "permalink": "https://www.instagram.com/reel/Dgka0hUNEDM/",
+   "hook": "WEDDING: ₹10 LAKH vs ₹2 LAKH",
+   "topic": "The ₹10 lakh wedding vs the ₹2 lakh wedding: same love, different counters 10 years later",
+   "cta": "Follow RXT for better financial health",
+   "genre": null,
+   "style": null,
+   "slot": "evening",
+   "post_time": "19:00",
+   "duration_s": null,
+   "length_band": null,
+   "angle": "educational",
+   "template": null,
+   "record": "full",
+   "hook_type": null,
+   "structure": null,
+   "cta_type": null,
+   "topic_cluster": null,
+   "objective": null,
+   "values": {
+    "3d": 568,
+    "1d": 559,
+    "7d": 568
+   },
+   "latest_checkpoint": "7d",
+   "latest": {
+    "views": 568
+   },
+   "latest_status": {
+    "views": "measured"
+   },
+   "derived": {},
+   "legacy": true,
+   "lift": {
+    "3d": {
+     "x": 3.6,
+     "baseline": 157.0,
+     "n": 18,
+     "log": 1.2812854010993642
+    },
+    "1d": {
+     "x": 3.27,
+     "baseline": 170.5,
+     "n": 12,
+     "log": 1.1833535171232004
+    },
+    "7d": {
+     "x": 3.58,
+     "baseline": 158.0,
+     "n": 18,
+     "log": 1.2749762319060993
+    }
+   },
+   "compare_at": "7d",
+   "score": 3.58
+  },
+  {
+   "media_id": "18123064015969315",
+   "posted_at": "2026-12-06T07:30:31+00:00",
+   "kind": "reel",
+   "format": "reel",
+   "source": "bot",
+   "permalink": "https://www.instagram.com/reel/DgmUjkQgjBM/",
+   "hook": "Where does your ₹200 actually go?",
+   "topic": "How a digital payment really works: where your ₹200 goes when you tap Pay",
+   "cta": "Follow RXT for better financial health",
+   "genre": "how-it-works",
+   "style": null,
+   "slot": "midday",
+   "post_time": "13:00",
+   "duration_s": null,
+   "length_band": null,
+   "angle": "educational",
+   "template": null,
+   "record": "full",
+   "hook_type": null,
+   "structure": null,
+   "cta_type": null,
+   "topic_cluster": null,
+   "objective": null,
+   "values": {
+    "3d": 174,
+    "1d": 170
+   },
+   "latest_checkpoint": "3d",
+   "latest": {
+    "reach": 146,
+    "saved": 0,
+    "shares": 0,
+    "likes": 6,
+    "comments": 0,
+    "views": 174,
+    "ig_reels_avg_watch_time": 7952
+   },
+   "latest_status": {
+    "reach": "measured",
+    "saved": "measured",
+    "shares": "measured",
+    "likes": "measured",
+    "comments": "measured",
+    "views": "measured",
+    "ig_reels_avg_watch_time": "measured"
+   },
+   "derived": {
+    "engagement_rate": 0.0411,
+    "saves_per_1k_reach": 0.0,
+    "shares_per_1k_reach": 0.0,
+    "views_per_viewer": 1.19
+   },
+   "legacy": true,
+   "lift": {
+    "3d": {
+     "x": 1.1,
+     "baseline": 158,
+     "n": 19,
+     "log": 0.0958817717032825
+    },
+    "1d": {
+     "x": 0.95,
+     "baseline": 179,
+     "n": 13,
+     "log": -0.05129329438755058
+    }
+   },
+   "compare_at": "3d",
+   "score": 1.1
+  },
+  {
+   "media_id": "17916585192571777",
+   "posted_at": "2026-12-06T14:39:39+00:00",
+   "kind": "reel",
+   "format": "reel",
+   "source": "bot",
+   "permalink": "https://www.instagram.com/reel/DgnFqgRRWb9/",
+   "hook": "He got a ₹10,000 raise.",
+   "topic": "Lifestyle creep: what happens to a raise when spending rises with it",
+   "cta": "Follow RXT for better financial health",
+   "genre": "mini-drama",
+   "style": null,
+   "slot": "evening",
+   "post_time": "20:00",
+   "duration_s": null,
+   "length_band": null,
+   "angle": "educational",
+   "template": null,
+   "record": "full",
+   "hook_type": null,
+   "structure": null,
+   "cta_type": null,
+   "topic_cluster": null,
+   "objective": null,
+   "values": {
+    "3d": 152,
+    "1d": 148
+   },
+   "latest_checkpoint": "3d",
+   "latest": {
+    "reach": 134,
+    "saved": 0,
+    "shares": 0,
+    "likes": 3,
+    "comments": 0,
+    "views": 152,
+    "ig_reels_avg_watch_time": 6675
+   },
+   "latest_status": {
+    "reach": "measured",
+    "saved": "measured",
+    "shares": "measured",
+    "likes": "measured",
+    "comments": "measured",
+    "views": "measured",
+    "ig_reels_avg_watch_time": "measured"
+   },
+   "derived": {
+    "engagement_rate": 0.0224,
+    "saves_per_1k_reach": 0.0,
+    "shares_per_1k_reach": 0.0,
+    "views_per_viewer": 1.13
+   },
+   "legacy": true,
+   "lift": {
+    "3d": {
+     "x": 0.95,
+     "baseline": 160.5,
+     "n": 20,
+     "log": -0.05406722127027582
+    },
+    "1d": {
+     "x": 0.85,
+     "baseline": 174.5,
+     "n": 14,
+     "log": -0.1636927369604613
+    }
+   },
+   "compare_at": "3d",
+   "score": 0.95
+  },
+  {
+   "media_id": "18081834407726962",
+   "posted_at": "2026-12-07T07:04:16+00:00",
+   "kind": "reel",
+   "format": "reel",
+   "source": "bot",
+   "permalink": "https://www.instagram.com/reel/Dgo2WRfSG7W/",
+   "hook": "Lose 50%. Gain 50%. Even!",
+   "topic": "Money myth: a 50% loss is won back by a 50% gain",
+   "cta": "Follow RXT for better financial health",
+   "genre": "myth-busted",
+   "style": null,
+   "slot": "midday",
+   "post_time": "12:30",
+   "duration_s": null,
+   "length_band": null,
+   "angle": "educational",
+   "template": null,
+   "record": "full",
+   "hook_type": null,
+   "structure": null,
+   "cta_type": null,
+   "topic_cluster": null,
+   "objective": null,
+   "values": {
+    "3d": 123,
+    "1d": 122
+   },
+   "latest_checkpoint": "3d",
+   "latest": {
+    "reach": 111,
+    "saved": 0,
+    "shares": 0,
+    "likes": 1,
+    "comments": 0,
+    "views": 123,
+    "ig_reels_avg_watch_time": 5871
+   },
+   "latest_status": {
+    "reach": "measured",
+    "saved": "measured",
+    "shares": "measured",
+    "likes": "measured",
+    "comments": "measured",
+    "views": "measured",
+    "ig_reels_avg_watch_time": "measured"
+   },
+   "derived": {
+    "engagement_rate": 0.009,
+    "saves_per_1k_reach": 0.0,
+    "shares_per_1k_reach": 0.0,
+    "views_per_viewer": 1.11
+   },
+   "legacy": true,
+   "lift": {
+    "3d": {
+     "x": 0.77,
+     "baseline": 160.5,
+     "n": 20,
+     "log": -0.2642235770576744
+    },
+    "1d": {
+     "x": 0.72,
+     "baseline": 170,
+     "n": 15,
+     "log": -0.3294792011302423
+    }
+   },
+   "compare_at": "3d",
+   "score": 0.77
+  },
+  {
+   "media_id": "18124821218065305",
+   "posted_at": "2026-12-07T14:30:31+00:00",
+   "kind": "reel",
+   "format": "reel",
+   "source": "bot",
+   "permalink": "https://www.instagram.com/reel/Dgpparjx1ch/",
+   "hook": "“Beta, salary kitna?”",
+   "topic": "Calm answer to 'beta, salary kitna?': pay yourself first",
+   "cta": "Follow RXT for better financial health",
+   "genre": "desi-family-drama",
+   "style": "tiny-money-world",
+   "slot": "evening",
+   "post_time": "20:00",
+   "duration_s": 21.0,
+   "length_band": "20-30 s",
+   "angle": "educational",
+   "template": null,
+   "record": "full",
+   "hook_type": null,
+   "structure": null,
+   "cta_type": null,
+   "topic_cluster": null,
+   "objective": null,
+   "values": {
+    "3d": 160,
+    "1d": 160
+   },
+   "latest_checkpoint": "3d",
+   "latest": {
+    "reach": 122,
+    "saved": 0,
+    "shares": 0,
+    "likes": 1,
+    "comments": 0,
+    "views": 160,
+    "ig_reels_avg_watch_time": 8719
+   },
+   "latest_status": {
+    "reach": "measured",
+    "saved": "measured",
+    "shares": "measured",
+    "likes": "measured",
+    "comments": "measured",
+    "views": "measured",
+    "ig_reels_avg_watch_time": "measured"
+   },
+   "derived": {
+    "engagement_rate": 0.0082,
+    "saves_per_1k_reach": 0.0,
+    "shares_per_1k_reach": 0.0,
+    "watch_through": 0.415,
+    "views_per_viewer": 1.31
+   },
+   "legacy": true,
+   "lift": {
+    "3d": {
+     "x": 1.0,
+     "baseline": 160.5,
+     "n": 20,
+     "log": -0.003100777678248271
+    },
+    "1d": {
+     "x": 0.96,
+     "baseline": 166.0,
+     "n": 16,
+     "log": -0.03658944743229206
+    }
+   },
+   "compare_at": "3d",
+   "score": 1.0
+  },
+  {
+   "media_id": "18105747578651656",
+   "posted_at": "2026-12-08T00:59:24+00:00",
+   "kind": "reel",
+   "format": "reel",
+   "source": "upload",
+   "permalink": "https://www.instagram.com/reel/DgqxXZBPWVq/",
+   "hook": "I'm the richest guy in this town 😎💰",
+   "topic": "I'm the richest guy in this town 😎💰",
+   "cta": null,
+   "genre": null,
+   "style": null,
+   "slot": "morning",
+   "post_time": "09:30",
+   "duration_s": null,
+   "length_band": null,
+   "angle": "general trends",
+   "template": null,
+   "record": "partial",
+   "hook_type": null,
+   "structure": null,
+   "cta_type": null,
+   "topic_cluster": null,
+   "objective": null,
+   "values": {
+    "3d": 175,
+    "1d": 174
+   },
+   "latest_checkpoint": "3d",
+   "latest": {
+    "reach": 133,
+    "saved": 1,
+    "shares": 1,
+    "likes": 1,
+    "comments": 0,
+    "views": 175,
+    "ig_reels_avg_watch_time": 9217
+   },
+   "latest_status": {
+    "reach": "measured",
+    "saved": "measured",
+    "shares": "measured",
+    "likes": "measured",
+    "comments": "measured",
+    "views": "measured",
+    "ig_reels_avg_watch_time": "measured"
+   },
+   "derived": {
+    "engagement_rate": 0.0226,
+    "saves_per_1k_reach": 7.5,
+    "shares_per_1k_reach": 7.5,
+    "views_per_viewer": 1.32
+   },
+   "legacy": true,
+   "lift": {
+    "3d": {
+     "x": 1.08,
+     "baseline": 161.5,
+     "n": 20,
+     "log": 0.07980599326835958
+    },
+    "1d": {
+     "x": 1.07,
+     "baseline": 162,
+     "n": 17,
+     "log": 0.07103577311675174
+    }
+   },
+   "compare_at": "3d",
+   "score": 1.08
+  },
+  {
+   "media_id": "17935801851162485",
+   "posted_at": "2026-12-08T02:16:54+00:00",
+   "kind": "reel",
+   "format": "reel",
+   "source": "bot",
+   "permalink": "https://www.instagram.com/reel/Dgq6QUFtzRI/",
+   "hook": "6 dishes for him. Dal for me.",
+   "topic": "Splitting the restaurant bill equally when you ate far less: ask for separate bills before you order",
+   "cta": "Tag that friend. Follow RXT for better financial health",
+   "genre": "relatable-skit",
+   "style": "cinematic-real",
+   "slot": "morning",
+   "post_time": "09:30",
+   "duration_s": 23.7,
+   "length_band": "20-30 s",
+   "angle": "educational",
+   "template": null,
+   "record": "full",
+   "hook_type": null,
+   "structure": null,
+   "cta_type": null,
+   "topic_cluster": null,
+   "objective": null,
+   "values": {
+    "3d": 1421,
+    "1d": 1420
+   },
+   "latest_checkpoint": "3d",
+   "latest": {
+    "reach": 1188,
+    "saved": 0,
+    "shares": 0,
+    "likes": 8,
+    "comments": 0,
+    "views": 1421,
+    "ig_reels_avg_watch_time": 12543
+   },
+   "latest_status": {
+    "reach": "measured",
+    "saved": "measured",
+    "shares": "measured",
+    "likes": "measured",
+    "comments": "measured",
+    "views": "measured",
+    "ig_reels_avg_watch_time": "measured"
+   },
+   "derived": {
+    "engagement_rate": 0.0067,
+    "saves_per_1k_reach": 0.0,
+    "shares_per_1k_reach": 0.0,
+    "watch_through": 0.529,
+    "views_per_viewer": 1.2
+   },
+   "legacy": true,
+   "lift": {
+    "3d": {
+     "x": 8.39,
+     "baseline": 168.5,
+     "n": 20,
+     "log": 2.126966683542681
+    },
+    "1d": {
+     "x": 8.51,
+     "baseline": 166.0,
+     "n": 18,
+     "log": 2.1411223156803456
+    }
+   },
+   "compare_at": "3d",
+   "score": 8.39
+  },
+  {
+   "media_id": "18045261791841866",
+   "posted_at": "2026-12-08T04:05:47+00:00",
+   "kind": "reel",
+   "format": "reel",
+   "source": "bot",
+   "permalink": "https://www.instagram.com/reel/DgrGtsoKWAi/",
+   "hook": "₹4,500 vanishes every month. Who took it?",
+   "topic": "Money mystery: the small daily taps are the thief",
+   "cta": "Follow RXT for healthier money",
+   "genre": "money-mystery",
+   "style": "coin-noir",
+   "slot": "midday",
+   "post_time": "12:30",
+   "duration_s": 23.0,
+   "length_band": "20-30 s",
+   "angle": "educational",
+   "template": null,
+   "record": "full",
+   "hook_type": null,
+   "structure": null,
+   "cta_type": null,
+   "topic_cluster": null,
+   "objective": null,
+   "values": {
+    "3d": 240,
+    "1d": 239
+   },
+   "latest_checkpoint": "3d",
+   "latest": {
+    "reach": 192,
+    "saved": 1,
+    "shares": 0,
+    "likes": 4,
+    "comments": 0,
+    "views": 240,
+    "ig_reels_avg_watch_time": 9011
+   },
+   "latest_status": {
+    "reach": "measured",
+    "saved": "measured",
+    "shares": "measured",
+    "likes": "measured",
+    "comments": "measured",
+    "views": "measured",
+    "ig_reels_avg_watch_time": "measured"
+   },
+   "derived": {
+    "engagement_rate": 0.026,
+    "saves_per_1k_reach": 5.2,
+    "shares_per_1k_reach": 0.0,
+    "watch_through": 0.392,
+    "views_per_viewer": 1.25
+   },
+   "legacy": true,
+   "lift": {
+    "3d": {
+     "x": 1.37,
+     "baseline": 174.5,
+     "n": 20,
+     "log": 0.3171578905847344
+    },
+    "1d": {
+     "x": 1.4,
+     "baseline": 170,
+     "n": 19,
+     "log": 0.3389753668393314
+    }
+   },
+   "compare_at": "3d",
+   "score": 1.37
+  },
+  {
+   "media_id": "18124682015049998",
+   "posted_at": "2026-12-08T05:20:12+00:00",
+   "kind": "reel",
+   "format": "reel",
+   "source": "bot",
+   "permalink": "https://www.instagram.com/reel/DgrPMUFzwIM/",
+   "hook": "A job offer that makes ME pay?",
+   "topic": "Scam exposed: a fake job offer that charges you a registration fee",
+   "cta": "Your weirdest scam message? Comment it below. Follow RXT for better financial health",
+   "genre": "scam-exposed",
+   "style": "coin-noir",
+   "slot": "evening",
+   "post_time": "21:00",
+   "duration_s": 24.0,
+   "length_band": "20-30 s",
+   "angle": "educational",
+   "template": null,
+   "record": "full",
+   "hook_type": null,
+   "structure": null,
+   "cta_type": null,
+   "topic_cluster": null,
+   "objective": null,
+   "values": {
+    "3d": 125,
+    "1d": 124
+   },
+   "latest_checkpoint": "3d",
+   "latest": {
+    "reach": 111,
+    "saved": 0,
+    "shares": 0,
+    "likes": 4,
+    "comments": 0,
+    "views": 125,
+    "ig_reels_avg_watch_time": 5907
+   },
+   "latest_status": {
+    "reach": "measured",
+    "saved": "measured",
+    "shares": "measured",
+    "likes": "measured",
+    "comments": "measured",
+    "views": "measured",
+    "ig_reels_avg_watch_time": "measured"
+   },
+   "derived": {
+    "engagement_rate": 0.036,
+    "saves_per_1k_reach": 0.0,
+    "shares_per_1k_reach": 0.0,
+    "watch_through": 0.246,
+    "views_per_viewer": 1.13
+   },
+   "legacy": true,
+   "lift": {
+    "3d": {
+     "x": 0.72,
+     "baseline": 174.5,
+     "n": 20,
+     "log": -0.3313571359544425
+    },
+    "1d": {
+     "x": 0.72,
+     "baseline": 172.0,
+     "n": 20,
+     "log": -0.3249778571954778
+    }
+   },
+   "compare_at": "3d",
+   "score": 0.72
+  },
+  {
+   "media_id": "17941580016406199",
+   "posted_at": "2026-12-08T06:52:29+00:00",
+   "kind": "reel",
+   "format": "reel",
+   "source": "bot",
+   "permalink": "https://www.instagram.com/reel/DgrZykyhCzb/",
+   "hook": "THIS DIWALI… ₹24,000 PHONE. ZERO EMIs?",
+   "topic": "Saving first for a Diwali phone instead of a 12-EMI flash-sale deal",
+   "cta": "Follow RXT for better financial health",
+   "genre": "trailer-parody",
+   "style": "coin-city",
+   "slot": "extra",
+   "post_time": "10:56",
+   "duration_s": 24.0,
+   "length_band": "20-30 s",
+   "angle": "educational",
+   "template": null,
+   "record": "full",
+   "hook_type": null,
+   "structure": null,
+   "cta_type": null,
+   "topic_cluster": null,
+   "objective": null,
+   "values": {
+    "3d": 114,
+    "1d": 112
+   },
+   "latest_checkpoint": "3d",
+   "latest": {
+    "reach": 100,
+    "saved": 1,
+    "shares": 0,
+    "likes": 3,
+    "comments": 0,
+    "views": 114,
+    "ig_reels_avg_watch_time": 3769
+   },
+   "latest_status": {
+    "reach": "measured",
+    "saved": "measured",
+    "shares": "measured",
+    "likes": "measured",
+    "comments": "measured",
+    "views": "measured",
+    "ig_reels_avg_watch_time": "measured"
+   },
+   "derived": {
+    "engagement_rate": 0.04,
+    "saves_per_1k_reach": 10.0,
+    "shares_per_1k_reach": 0.0,
+    "watch_through": 0.157,
+    "views_per_viewer": 1.14
+   },
+   "legacy": true,
+   "lift": {
+    "3d": {
+     "x": 0.68,
+     "baseline": 168.5,
+     "n": 20,
+     "log": -0.38792079845725486
+    },
+    "1d": {
+     "x": 0.68,
+     "baseline": 166.0,
+     "n": 20,
+     "log": -0.3906059937044145
+    }
+   },
+   "compare_at": "3d",
+   "score": 0.68
+  },
+  {
+   "media_id": "18124367524948916",
+   "posted_at": "2026-12-08T07:45:26+00:00",
+   "kind": "feed",
+   "format": "carousel",
+   "source": "bot",
+   "permalink": "https://www.instagram.com/p/Dgrf4j4nOTk/",
+   "hook": "Your ₹500 subscription is actually costing you ₹6,000",
+   "topic": "The hidden cost of small, recurring digital subscriptions",
+   "cta": null,
+   "genre": null,
+   "style": null,
+   "slot": "extra",
+   "post_time": "13:04",
+   "duration_s": null,
+   "length_band": null,
+   "angle": "educational",
+   "template": "arches",
+   "record": "partial",
+   "hook_type": null,
+   "structure": null,
+   "cta_type": null,
+   "topic_cluster": null,
+   "objective": null,
+   "values": {
+    "3d": 1
+   },
+   "latest_checkpoint": "3d",
+   "latest": {
+    "reach": 1,
+    "saved": 0,
+    "shares": 0,
+    "likes": 1,
+    "comments": 0
+   },
+   "latest_status": {
+    "reach": "measured",
+    "saved": "measured",
+    "shares": "measured",
+    "likes": "measured",
+    "comments": "measured"
+   },
+   "derived": {
+    "engagement_rate": 1.0,
+    "saves_per_1k_reach": 0.0,
+    "shares_per_1k_reach": 0.0
+   },
+   "legacy": true,
+   "lift": {
+    "3d": {
+     "x": 0.4,
+     "baseline": 4.0,
+     "n": 18,
+     "log": -0.916290731874155
+    }
+   },
+   "compare_at": "3d",
+   "score": 0.4
+  },
+  {
+   "media_id": "17912645946327045",
+   "posted_at": "2026-12-08T10:26:30+00:00",
+   "kind": "reel",
+   "format": "reel",
+   "source": "instagram app",
+   "permalink": "https://www.instagram.com/reel/DgryLZANhcv/",
+   "hook": "ROASTING YOUR SPENDING HABITS",
+   "topic": null,
+   "cta": null,
+   "genre": null,
+   "style": null,
+   "slot": null,
+   "post_time": null,
+   "duration_s": null,
+   "length_band": null,
+   "angle": null,
+   "template": null,
+   "record": "partial",
+   "hook_type": null,
+   "structure": null,
+   "cta_type": null,
+   "topic_cluster": null,
+   "objective": null,
+   "values": {
+    "3d": 135,
+    "1d": 132
+   },
+   "latest_checkpoint": "3d",
+   "latest": {
+    "reach": 111,
+    "saved": 0,
+    "shares": 0,
+    "likes": 4,
+    "comments": 0,
+    "views": 135,
+    "ig_reels_avg_watch_time": 7743
+   },
+   "latest_status": {
+    "reach": "measured",
+    "saved": "measured",
+    "shares": "measured",
+    "likes": "measured",
+    "comments": "measured",
+    "views": "measured",
+    "ig_reels_avg_watch_time": "measured"
+   },
+   "derived": {
+    "engagement_rate": 0.036,
+    "saves_per_1k_reach": 0.0,
+    "shares_per_1k_reach": 0.0,
+    "views_per_viewer": 1.22
+   },
+   "legacy": true,
+   "lift": {
+    "3d": {
+     "x": 0.8,
+     "baseline": 168.5,
+     "n": 20,
+     "log": -0.22019804108445296
+    },
+    "1d": {
+     "x": 0.8,
+     "baseline": 166.0,
+     "n": 20,
+     "log": -0.22764468419500142
+    }
+   },
+   "compare_at": "3d",
+   "score": 0.8
+  },
+  {
+   "media_id": "18159442831535249",
+   "posted_at": "2026-12-09T08:44:20+00:00",
+   "kind": "reel",
+   "format": "reel",
+   "source": "instagram app",
+   "permalink": "https://www.instagram.com/reel/DguLWWsBReB/",
+   "hook": "Hot take: only lend a friend what you'd happily gift. Agree or disagree? 👇",
+   "topic": null,
+   "cta": "Follow RXT for better financial health.",
+   "genre": null,
+   "style": null,
+   "slot": null,
+   "post_time": null,
+   "duration_s": null,
+   "length_band": null,
+   "angle": null,
+   "template": null,
+   "record": "partial",
+   "hook_type": null,
+   "structure": null,
+   "cta_type": null,
+   "topic_cluster": null,
+   "objective": null,
+   "values": {
+    "3d": 145,
+    "1d": 142
+   },
+   "latest_checkpoint": "3d",
+   "latest": {
+    "reach": 118,
+    "saved": 0,
+    "shares": 0,
+    "likes": 3,
+    "comments": 0,
+    "views": 145,
+    "ig_reels_avg_watch_time": 7337
+   },
+   "latest_status": {
+    "reach": "measured",
+    "saved": "measured",
+    "shares": "measured",
+    "likes": "measured",
+    "comments": "measured",
+    "views": "measured",
+    "ig_reels_avg_watch_time": "measured"
+   },
+   "derived": {
+    "engagement_rate": 0.0254,
+    "saves_per_1k_reach": 0.0,
+    "shares_per_1k_reach": 0.0,
+    "views_per_viewer": 1.23
+   },
+   "legacy": true,
+   "lift": {
+    "3d": {
+     "x": 0.9,
+     "baseline": 161.5,
+     "n": 20,
+     "log": -0.10707138006145578
+    },
+    "1d": {
+     "x": 0.88,
+     "baseline": 161.0,
+     "n": 20,
+     "log": -0.12475170497247676
+    }
+   },
+   "compare_at": "3d",
+   "score": 0.9
+  },
+  {
+   "media_id": "18123401570517788",
+   "posted_at": "2026-12-09T15:30:39+00:00",
+   "kind": "reel",
+   "format": "reel",
+   "source": "bot",
+   "permalink": "https://www.instagram.com/reel/Dgu54vyhJuA/",
+   "hook": "Meet the villain of my salary.",
+   "topic": "Emergency fund: the 'villain' dabba that took ₹2,000 every salary day turns out to be the hero",
+   "cta": "Saw it coming? Yes or no? Follow RXT for better financial health",
+   "genre": "plot-twist",
+   "style": "cinematic-real",
+   "slot": "evening",
+   "post_time": "21:00",
+   "duration_s": 24.0,
+   "length_band": "20-30 s",
+   "angle": "educational",
+   "template": null,
+   "record": "full",
+   "hook_type": null,
+   "structure": null,
+   "cta_type": null,
+   "topic_cluster": null,
+   "objective": null,
+   "values": {
+    "1d": 137
+   },
+   "latest_checkpoint": "1d",
+   "latest": {
+    "views": 137
+   },
+   "latest_status": {
+    "views": "measured"
+   },
+   "derived": {},
+   "legacy": true,
+   "lift": {
+    "1d": {
+     "x": 0.85,
+     "baseline": 161.0,
+     "n": 20,
+     "log": -0.16034265007517937
+    }
+   },
+   "compare_at": "1d",
+   "score": 0.85
+  },
+  {
+   "media_id": "18020456930974381",
+   "posted_at": "2026-12-10T02:23:30+00:00",
+   "kind": "reel",
+   "format": "reel",
+   "source": "instagram app",
+   "permalink": "https://www.instagram.com/reel/DgwEndCh5QB/",
+   "hook": "2:47 AM. Still doing the math. 🕰️",
+   "topic": null,
+   "cta": null,
+   "genre": null,
+   "style": null,
+   "slot": null,
+   "post_time": null,
+   "duration_s": null,
+   "length_band": null,
+   "angle": null,
+   "template": null,
+   "record": "partial",
+   "hook_type": null,
+   "structure": null,
+   "cta_type": null,
+   "topic_cluster": null,
+   "objective": null,
+   "values": {
+    "1d": 34
+   },
+   "latest_checkpoint": "1d",
+   "latest": {
+    "views": 34
+   },
+   "latest_status": {
+    "views": "measured"
+   },
+   "derived": {},
+   "legacy": true,
+   "lift": {
+    "1d": {
+     "x": 0.22,
+     "baseline": 161.0,
+     "n": 20,
+     "log": -1.5322482737429703
+    }
+   },
+   "compare_at": "1d",
+   "score": 0.22
+  },
+  {
+   "media_id": "18086366573342861",
+   "posted_at": "2026-12-10T09:10:02+00:00",
+   "kind": "reel",
+   "format": "reel",
+   "source": "bot",
+   "permalink": "https://www.instagram.com/reel/DgwzHVPNDZJ/",
+   "hook": "Flatmate wanted: red flag or green?",
+   "topic": "Red flag, green flag: a flatmate's money habits",
+   "cta": "Follow RXT for better financial health",
+   "genre": "red-flag-green-flag",
+   "style": "retro-tv",
+   "slot": "midday",
+   "post_time": "12:30",
+   "duration_s": 24.0,
+   "length_band": "20-30 s",
+   "angle": "educational",
+   "template": null,
+   "record": "full",
+   "hook_type": null,
+   "structure": null,
+   "cta_type": null,
+   "topic_cluster": null,
+   "objective": null,
+   "values": {
+    "1d": 133
+   },
+   "latest_checkpoint": "1d",
+   "latest": {
+    "views": 133
+   },
+   "latest_status": {
+    "views": "measured"
+   },
+   "derived": {},
+   "legacy": true,
+   "lift": {
+    "1d": {
+     "x": 0.83,
+     "baseline": 161.0,
+     "n": 20,
+     "log": -0.18975653528147268
+    }
+   },
+   "compare_at": "1d",
+   "score": 0.83
+  },
+  {
+   "media_id": "18504580279110919",
+   "posted_at": "2026-12-10T16:09:48+00:00",
+   "kind": "reel",
+   "format": "reel",
+   "source": "bot",
+   "permalink": "https://www.instagram.com/reel/DgxjJmKBYAP/",
+   "hook": "₹9,000 for 30 days.",
+   "topic": "Survive the month: ₹9,000 for 30 days, where a ₹1,500 sale (not a ₹1,500 cracked screen) breaks the budget",
+   "cta": "How many days would you last? Follow RXT for healthier money",
+   "genre": "survive-the-month",
+   "style": "cinematic-real",
+   "slot": "evening",
+   "post_time": "21:00",
+   "duration_s": 24.0,
+   "length_band": "20-30 s",
+   "angle": "educational",
+   "template": null,
+   "record": "full",
+   "hook_type": null,
+   "structure": null,
+   "cta_type": null,
+   "topic_cluster": null,
+   "objective": null,
+   "values": {
+    "1d": 354
+   },
+   "latest_checkpoint": "1d",
+   "latest": {
+    "views": 354
+   },
+   "latest_status": {
+    "views": "measured"
+   },
+   "derived": {},
+   "legacy": true,
+   "lift": {
+    "1d": {
+     "x": 2.24,
+     "baseline": 157.5,
+     "n": 20,
+     "log": 0.8063631961580804
+    }
+   },
+   "compare_at": "1d",
+   "score": 2.24
+  },
+  {
+   "media_id": "18118636574276188",
+   "posted_at": "2026-12-11T07:56:42+00:00",
+   "kind": "reel",
+   "format": "reel",
+   "source": "bot",
+   "permalink": "https://www.instagram.com/reel/DgzPhddK13z/",
+   "hook": "Guess the number before it shows",
+   "topic": "What ₹10,000 a month of food-app dinners becomes as a coin stack over 25 years",
+   "cta": "Follow RXT for better financial health",
+   "genre": "big-number",
+   "style": "coin-city",
+   "slot": "midday",
+   "post_time": "12:30",
+   "duration_s": 24.0,
+   "length_band": "20-30 s",
+   "angle": "educational",
+   "template": null,
+   "record": "full",
+   "hook_type": null,
+   "structure": null,
+   "cta_type": null,
+   "topic_cluster": null,
+   "objective": null,
+   "values": {
+    "1d": 131
+   },
+   "latest_checkpoint": "1d",
+   "latest": {
+    "views": 131
+   },
+   "latest_status": {
+    "views": "measured"
+   },
+   "derived": {},
+   "legacy": true,
+   "lift": {
+    "1d": {
+     "x": 0.83,
+     "baseline": 157.5,
+     "n": 20,
+     "log": -0.1829526707309644
+    }
+   },
+   "compare_at": "1d",
+   "score": 0.83
+  }
+ ],
+ "groups": {
+  "reel": {
+   "genre": [
+    {
+     "n": 1,
+     "raw": 5.58,
+     "estimate": 1.54,
+     "range80": [
+      0.93,
+      2.54
+     ],
+     "range95": [
+      0.71,
+      3.31
+     ],
+     "direction": "better",
+     "confidence": "low",
+     "option": "relatable-skit",
+     "posts": [
+      "17935801851162485"
+     ]
+    },
+    {
+     "n": 1,
+     "raw": 1.49,
+     "estimate": 1.1,
+     "range80": [
+      0.67,
+      1.82
+     ],
+     "range95": [
+      0.51,
+      2.38
+     ],
+     "direction": "better",
+     "confidence": "low",
+     "option": "survive-the-month",
+     "posts": [
+      "18504580279110919"
+     ]
+    },
+    {
+     "n": 1,
+     "raw": 0.91,
+     "estimate": 0.98,
+     "range80": [
+      0.59,
+      1.61
+     ],
+     "range95": [
+      0.45,
+      2.1
+     ],
+     "direction": "worse",
+     "confidence": "low",
+     "option": "money-mystery",
+     "posts": [
+      "18045261791841866"
+     ]
+    },
+    {
+     "n": 1,
+     "raw": 0.73,
+     "estimate": 0.92,
+     "range80": [
+      0.56,
+      1.53
+     ],
+     "range95": [
+      0.43,
+      1.99
+     ],
+     "direction": "worse",
+     "confidence": "low",
+     "option": "how-it-works",
+     "posts": [
+      "18123064015969315"
+     ]
+    },
+    {
+     "n": 1,
+     "raw": 0.66,
+     "estimate": 0.9,
+     "range80": [
+      0.55,
+      1.49
+     ],
+     "range95": [
+      0.42,
+      1.94
+     ],
+     "direction": "worse",
+     "confidence": "low",
+     "option": "desi-family-drama",
+     "posts": [
+      "18124821218065305"
+     ]
+    },
+    {
+     "n": 1,
+     "raw": 0.63,
+     "estimate": 0.89,
+     "range80": [
+      0.54,
+      1.47
+     ],
+     "range95": [
+      0.41,
+      1.92
+     ],
+     "direction": "worse",
+     "confidence": "low",
+     "option": "mini-drama",
+     "posts": [
+      "17916585192571777"
+     ]
+    },
+    {
+     "n": 1,
+     "raw": 0.57,
+     "estimate": 0.87,
+     "range80": [
+      0.53,
+      1.43
+     ],
+     "range95": [
+      0.4,
+      1.87
+     ],
+     "direction": "worse",
+     "confidence": "low",
+     "option": "plot-twist",
+     "posts": [
+      "18123401570517788"
+     ]
+    },
+    {
+     "n": 1,
+     "raw": 0.55,
+     "estimate": 0.86,
+     "range80": [
+      0.52,
+      1.42
+     ],
+     "range95": [
+      0.4,
+      1.85
+     ],
+     "direction": "worse",
+     "confidence": "low",
+     "option": "red-flag-green-flag",
+     "posts": [
+      "18086366573342861"
+     ]
+    },
+    {
+     "n": 1,
+     "raw": 0.55,
+     "estimate": 0.86,
+     "range80": [
+      0.52,
+      1.42
+     ],
+     "range95": [
+      0.4,
+      1.86
+     ],
+     "direction": "worse",
+     "confidence": "low",
+     "option": "big-number",
+     "posts": [
+      "18118636574276188"
+     ]
+    },
+    {
+     "n": 1,
+     "raw": 0.51,
+     "estimate": 0.85,
+     "range80": [
+      0.51,
+      1.4
+     ],
+     "range95": [
+      0.39,
+      1.82
+     ],
+     "direction": "worse",
+     "confidence": "low",
+     "option": "myth-busted",
+     "posts": [
+      "18081834407726962"
+     ]
+    },
+    {
+     "n": 1,
+     "raw": 0.48,
+     "estimate": 0.83,
+     "range80": [
+      0.5,
+      1.37
+     ],
+     "range95": [
+      0.39,
+      1.79
+     ],
+     "direction": "worse",
+     "confidence": "low",
+     "option": "scam-exposed",
+     "posts": [
+      "18124682015049998"
+     ]
+    },
+    {
+     "n": 1,
+     "raw": 0.45,
+     "estimate": 0.82,
+     "range80": [
+      0.5,
+      1.35
+     ],
+     "range95": [
+      0.38,
+      1.76
+     ],
+     "direction": "worse",
+     "confidence": "low",
+     "option": "trailer-parody",
+     "posts": [
+      "17941580016406199"
+     ]
+    }
+   ],
+   "style": [
+    {
+     "n": 3,
+     "raw": 1.68,
+     "estimate": 1.29,
+     "range80": [
+      0.86,
+      1.95
+     ],
+     "range95": [
+      0.69,
+      2.42
+     ],
+     "direction": "better",
+     "confidence": "low",
+     "option": "cinematic-real",
+     "posts": [
+      "17935801851162485",
+      "18123401570517788",
+      "18504580279110919"
+     ]
+    },
+    {
+     "n": 1,
+     "raw": 0.66,
+     "estimate": 0.9,
+     "range80": [
+      0.55,
+      1.49
+     ],
+     "range95": [
+      0.42,
+      1.94
+     ],
+     "direction": "worse",
+     "confidence": "low",
+     "option": "tiny-money-world",
+     "posts": [
+      "18124821218065305"
+     ]
+    },
+    {
+     "n": 1,
+     "raw": 0.55,
+     "estimate": 0.86,
+     "range80": [
+      0.52,
+      1.42
+     ],
+     "range95": [
+      0.4,
+      1.85
+     ],
+     "direction": "worse",
+     "confidence": "low",
+     "option": "retro-tv",
+     "posts": [
+      "18086366573342861"
+     ]
+    },
+    {
+     "n": 2,
+     "raw": 0.66,
+     "estimate": 0.85,
+     "range80": [
+      0.54,
+      1.33
+     ],
+     "range95": [
+      0.43,
+      1.68
+     ],
+     "direction": "worse",
+     "confidence": "low",
+     "option": "coin-noir",
+     "posts": [
+      "18045261791841866",
+      "18124682015049998"
+     ]
+    },
+    {
+     "n": 2,
+     "raw": 0.5,
+     "estimate": 0.76,
+     "range80": [
+      0.48,
+      1.19
+     ],
+     "range95": [
+      0.38,
+      1.5
+     ],
+     "direction": "worse",
+     "confidence": "low",
+     "option": "coin-city",
+     "posts": [
+      "17941580016406199",
+      "18118636574276188"
+     ]
+    }
+   ],
+   "length_band": [
+    {
+     "n": 9,
+     "raw": 0.83,
+     "estimate": 0.87,
+     "range80": [
+      0.65,
+      1.16
+     ],
+     "range95": [
+      0.56,
+      1.35
+     ],
+     "direction": "worse",
+     "confidence": "low",
+     "option": "20-30 s",
+     "posts": [
+      "18124821218065305",
+      "17935801851162485",
+      "18045261791841866",
+      "18124682015049998",
+      "17941580016406199",
+      "18123401570517788",
+      "18086366573342861",
+      "18504580279110919",
+      "18118636574276188"
+     ]
+    }
+   ],
+   "slot": [
+    {
+     "n": 3,
+     "raw": 1.86,
+     "estimate": 1.36,
+     "range80": [
+      0.91,
+      2.05
+     ],
+     "range95": [
+      0.73,
+      2.55
+     ],
+     "direction": "better",
+     "confidence": "low",
+     "option": "morning",
+     "posts": [
+      "18109037426366104",
+      "17869733247678288",
+      "17935801851162485"
+     ]
+    },
+    {
+     "n": 10,
+     "raw": 1.08,
+     "estimate": 1.06,
+     "range80": [
+      0.8,
+      1.4
+     ],
+     "range95": [
+      0.69,
+      1.62
+     ],
+     "direction": "better",
+     "confidence": "low",
+     "option": "evening",
+     "posts": [
+      "18117301793136671",
+      "18156677518542150",
+      "18125397485054565",
+      "17984850567155798",
+      "18119915555101374",
+      "17916585192571777",
+      "18124821218065305",
+      "18124682015049998",
+      "18123401570517788",
+      "18504580279110919"
+     ]
+    },
+    {
+     "n": 9,
+     "raw": 0.82,
+     "estimate": 0.86,
+     "range80": [
+      0.64,
+      1.15
+     ],
+     "range95": [
+      0.55,
+      1.34
+     ],
+     "direction": "worse",
+     "confidence": "low",
+     "option": "midday",
+     "posts": [
+      "18113831446924996",
+      "18171874225468938",
+      "17953733442357295",
+      "18120435718823044",
+      "18123064015969315",
+      "18081834407726962",
+      "18045261791841866",
+      "18086366573342861",
+      "18118636574276188"
+     ]
+    },
+    {
+     "n": 1,
+     "raw": 0.45,
+     "estimate": 0.82,
+     "range80": [
+      0.5,
+      1.35
+     ],
+     "range95": [
+      0.38,
+      1.76
+     ],
+     "direction": "worse",
+     "confidence": "low",
+     "option": "extra",
+     "posts": [
+      "17941580016406199"
+     ]
+    }
+   ],
+   "angle": [
+    {
+     "n": 21,
+     "raw": 1.03,
+     "estimate": 1.03,
+     "range80": [
+      0.84,
+      1.26
+     ],
+     "range95": [
+      0.75,
+      1.41
+     ],
+     "direction": "better",
+     "confidence": "low",
+     "option": "educational",
+     "posts": [
+      "18109037426366104",
+      "17869733247678288",
+      "18156677518542150",
+      "18171874225468938",
+      "18125397485054565",
+      "17953733442357295",
+      "17984850567155798",
+      "18120435718823044",
+      "18119915555101374",
+      "18123064015969315",
+      "17916585192571777",
+      "18081834407726962",
+      "18124821218065305",
+      "17935801851162485",
+      "18045261791841866",
+      "18124682015049998",
+      "17941580016406199",
+      "18123401570517788",
+      "18086366573342861",
+      "18504580279110919",
+      "18118636574276188"
+     ]
+    },
+    {
+     "n": 2,
+     "raw": 0.72,
+     "estimate": 0.88,
+     "range80": [
+      0.56,
+      1.37
+     ],
+     "range95": [
+      0.44,
+      1.74
+     ],
+     "direction": "worse",
+     "confidence": "low",
+     "option": "trend-tied",
+     "posts": [
+      "18117301793136671",
+      "18113831446924996"
+     ]
+    }
+   ]
+  },
+  "feed": {
+   "slot": [
+    {
+     "n": 3,
+     "raw": 1.28,
+     "estimate": 1.13,
+     "range80": [
+      0.87,
+      1.46
+     ],
+     "range95": [
+      0.76,
+      1.68
+     ],
+     "direction": "better",
+     "confidence": "low",
+     "option": "morning",
+     "posts": [
+      "18124272175945087",
+      "18120371740821300",
+      "18129560212957471"
+     ]
+    },
+    {
+     "n": 3,
+     "raw": 1.19,
+     "estimate": 1.09,
+     "range80": [
+      0.84,
+      1.41
+     ],
+     "range95": [
+      0.73,
+      1.62
+     ],
+     "direction": "better",
+     "confidence": "low",
+     "option": "midday",
+     "posts": [
+      "18015787583991212",
+      "17898853050428605",
+      "18204025513381892"
+     ]
+    },
+    {
+     "n": 4,
+     "raw": 1.15,
+     "estimate": 1.08,
+     "range80": [
+      0.85,
+      1.37
+     ],
+     "range95": [
+      0.75,
+      1.56
+     ],
+     "direction": "better",
+     "confidence": "low",
+     "option": "extra",
+     "posts": [
+      "18095266871227491",
+      "18122121443050168",
+      "18237705850321622",
+      "18124367524948916"
+     ]
+    },
+    {
+     "n": 3,
+     "raw": 0.55,
+     "estimate": 0.74,
+     "range80": [
+      0.57,
+      0.96
+     ],
+     "range95": [
+      0.5,
+      1.1
+     ],
+     "direction": "worse",
+     "confidence": "low",
+     "option": "evening",
+     "posts": [
+      "18020651642953138",
+      "18122112800022827",
+      "18068510450520157"
+     ]
+    }
+   ],
+   "angle": [
+    {
+     "n": 6,
+     "raw": 1.14,
+     "estimate": 1.09,
+     "range80": [
+      0.88,
+      1.35
+     ],
+     "range95": [
+      0.79,
+      1.51
+     ],
+     "direction": "better",
+     "confidence": "low",
+     "option": "trend-tied",
+     "posts": [
+      "18095266871227491",
+      "18237705850321622",
+      "18015787583991212",
+      "18120371740821300",
+      "18129560212957471",
+      "18068510450520157"
+     ]
+    },
+    {
+     "n": 5,
+     "raw": 1.09,
+     "estimate": 1.05,
+     "range80": [
+      0.84,
+      1.32
+     ],
+     "range95": [
+      0.75,
+      1.48
+     ],
+     "direction": "better",
+     "confidence": "low",
+     "option": "educational",
+     "posts": [
+      "18122121443050168",
+      "18124272175945087",
+      "17898853050428605",
+      "18204025513381892",
+      "18124367524948916"
+     ]
+    },
+    {
+     "n": 1,
+     "raw": 1.1,
+     "estimate": 1.02,
+     "range80": [
+      0.75,
+      1.41
+     ],
+     "range95": [
+      0.63,
+      1.66
+     ],
+     "direction": "better",
+     "confidence": "low",
+     "option": "general trends",
+     "posts": [
+      "18020651642953138"
+     ]
+    },
+    {
+     "n": 1,
+     "raw": 0.28,
+     "estimate": 0.72,
+     "range80": [
+      0.53,
+      0.99
+     ],
+     "range95": [
+      0.45,
+      1.18
+     ],
+     "direction": "worse",
+     "confidence": "low",
+     "option": "promotional",
+     "posts": [
+      "18122112800022827"
+     ]
+    }
+   ],
+   "template": [
+    {
+     "n": 2,
+     "raw": 1.23,
+     "estimate": 1.09,
+     "range80": [
+      0.82,
+      1.44
+     ],
+     "range95": [
+      0.7,
+      1.68
+     ],
+     "direction": "better",
+     "confidence": "low",
+     "option": "ribbon",
+     "posts": [
+      "18120371740821300",
+      "18129560212957471"
+     ]
+    },
+    {
+     "n": 2,
+     "raw": 1.1,
+     "estimate": 1.04,
+     "range80": [
+      0.78,
+      1.38
+     ],
+     "range95": [
+      0.67,
+      1.6
+     ],
+     "direction": "better",
+     "confidence": "low",
+     "option": "collage",
+     "posts": [
+      "17898853050428605",
+      "18204025513381892"
+     ]
+    },
+    {
+     "n": 4,
+     "raw": 1.04,
+     "estimate": 1.02,
+     "range80": [
+      0.8,
+      1.3
+     ],
+     "range95": [
+      0.71,
+      1.47
+     ],
+     "direction": "better",
+     "confidence": "low",
+     "option": "brutal",
+     "posts": [
+      "18095266871227491",
+      "18015787583991212",
+      "18020651642953138",
+      "18068510450520157"
+     ]
+    },
+    {
+     "n": 2,
+     "raw": 0.87,
+     "estimate": 0.95,
+     "range80": [
+      0.71,
+      1.26
+     ],
+     "range95": [
+      0.61,
+      1.46
+     ],
+     "direction": "worse",
+     "confidence": "low",
+     "option": "arches",
+     "posts": [
+      "18237705850321622",
+      "18124367524948916"
+     ]
+    },
+    {
+     "n": 3,
+     "raw": 0.86,
+     "estimate": 0.92,
+     "range80": [
+      0.71,
+      1.2
+     ],
+     "range95": [
+      0.62,
+      1.37
+     ],
+     "direction": "worse",
+     "confidence": "low",
+     "option": "spray",
+     "posts": [
+      "18122121443050168",
+      "18124272175945087",
+      "18122112800022827"
+     ]
+    }
+   ]
+  }
+ },
+ "leaders": {
+  "reel": {
+   "best": [
+    "18137959768659305",
+    "18401967325206558",
+    "18156677518542150",
+    "17935801851162485",
+    "18171874225468938"
+   ],
+   "worst": [
+    "18020456930974381",
+    "17941580016406199",
+    "18124682015049998",
+    "18081834407726962",
+    "17912645946327045"
+   ],
+   "most_shared": [
+    "18105747578651656",
+    "18123064015969315",
+    "17916585192571777",
+    "18081834407726962",
+    "18124821218065305"
+   ],
+   "most_saved": [
+    "17941580016406199",
+    "18105747578651656",
+    "18045261791841866",
+    "18123064015969315",
+    "17916585192571777"
+   ],
+   "best_watch_through": [
+    "17935801851162485",
+    "18124821218065305",
+    "18045261791841866",
+    "18124682015049998",
+    "17941580016406199"
+   ]
+  },
+  "feed": {
+   "best": [
+    "18122121443050168",
+    "18095266871227491",
+    "18237705850321622",
+    "18124272175945087",
+    "18015787583991212"
+   ],
+   "worst": [
+    "18122112800022827",
+    "18068510450520157",
+    "18124367524948916",
+    "17898853050428605",
+    "18156744379526571"
+   ],
+   "most_shared": [],
+   "most_saved": [],
+   "best_watch_through": []
+  }
+ },
+ "formats": {
+  "reel": {
+   "recent": 0.83,
+   "before": 0.8,
+   "change": 1.04,
+   "direction": "steady"
+  },
+  "feed": {
+   "recent": 0.4,
+   "before": 0.8,
+   "change": 0.5,
+   "direction": "declining"
+  }
+ },
+ "checks": [
+  {
+   "id": "reach_to_follow",
+   "name": "Reach turning into followers",
+   "status": "not enough data",
+   "note": "needs 8 daily account readings (collected from now on)"
+  },
+  {
+   "id": "engaged_low_reach",
+   "name": "Engaging Reels that do not spread",
+   "status": "ok",
+   "note": "1 of the last 8 Reels"
+  },
+  {
+   "id": "early_fade",
+   "name": "Strong first day that fades",
+   "status": "ok",
+   "note": "typical 7-day/1-day view ratio 1.02"
+  },
+  {
+   "id": "retention",
+   "name": "Viewers watching less of each Reel",
+   "status": "not enough data",
+   "note": "5 Reels with watch time and a known length, needs 10"
+  },
+  {
+   "id": "visits_to_follows",
+   "name": "Profile visits turning into follows",
+   "status": "not enough data",
+   "note": "Instagram gives profile visits per post only for carousels and photos; 0 so far, needs 20"
+  },
+  {
+   "id": "audience_fit",
+   "name": "Content attracting the wrong audience",
+   "status": "unavailable",
+   "note": "Instagram shares audience demographics only from 100 followers"
+  }
+ ],
+ "findings": [],
+ "account": [],
+ "availability": {
+  "measured": [
+   "views",
+   "reach",
+   "likes",
+   "comments",
+   "saves",
+   "shares",
+   "average watch time",
+   "total watch time (Reels, when Meta returns it)",
+   "profile visits and follows (carousels/photos)",
+   "account reach and views by followers / non-followers",
+   "followers"
+  ],
+  "estimated": [
+   "engagement rate",
+   "watch-through (average watch time / length)",
+   "saves and shares per 1,000 reached",
+   "follows from Reels (account follower change, not per Reel)"
+  ],
+  "unavailable": [
+   "retention curve (Instagram has none in its API)",
+   "profile visits and follows per Reel",
+   "follower vs non-follower split per post",
+   "audience demographics (under 100 followers)"
+  ]
+ },
+ "updated": "2026-12-13T05:16:52+00:00"
+}
