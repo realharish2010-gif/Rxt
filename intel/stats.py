@@ -22,13 +22,15 @@ def spread(values):
     return statistics.pstdev(vals) if len(vals) >= 3 else 0.6  # 0.6 ~ the spread seen on this account so far
 
 
-def effect(values, sd):
-    """Shrunk mean, its 80% and 95% ranges (as multipliers of typical) and a confidence label."""
+def effect(values, sd, prior_mean=0.0):
+    """Shrunk mean, its 80% and 95% ranges (as multipliers of typical) and a confidence label.
+    prior_mean: where a group starts before its own posts count (0 = typical; for a genre-level
+    estimate, the account-wide estimate for the same option, so thin genres borrow strength)."""
     vals = [v for v in values if v is not None]
     n = len(vals)
     if not n:
         return None
-    mean = sum(vals) / (n + PRIOR)
+    mean = (sum(vals) + PRIOR * prior_mean) / (n + PRIOR)
     se = (sd or 0.6) / math.sqrt(n + PRIOR)
     lo80, hi80 = mean - Z80 * se, mean + Z80 * se
     lo95, hi95 = mean - Z95 * se, mean + Z95 * se

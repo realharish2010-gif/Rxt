@@ -12,7 +12,7 @@ from unittest import mock
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
 import learning  # noqa: E402
-from intel import analyze, collect, content, stats, store  # noqa: E402
+from intel import analyze, collect, content, learn, stats, store  # noqa: E402
 
 NOW = dt.datetime(2026, 12, 13, 6, 0, tzinfo=dt.timezone.utc)
 
@@ -121,6 +121,34 @@ class IntelTest(unittest.TestCase):
     def test_cta_from_caption(self):
         cap = "Hot take\nAgree or disagree? 👇\n#x\n\nEducational content only. This is not personalised financial advice."
         self.assertEqual(content.cta_from_caption(cap), "Agree or disagree? 👇")
+
+
+    def fake_analysis(self, special):
+        """20 typical Reels plus `special` Reels with a 'pov' hook that scored 2x."""
+        posts = []
+        for i in range(20 + len(special)):
+            pov = i >= 20
+            x = special[i - 20] if pov else 1.0
+            posts.append({"media_id": f"p{i}", "kind": "reel", "source": "bot", "posted_at": f"2026-12-{i % 28 + 1:02d}",
+                          "genre": "hot-take" if i % 2 else "plot-twist", "hook": "Hook", "compare_at": "1d",
+                          "lift": {"1d": {"log": stats.log_lift(100 * x, 100)}}, "score": x,
+                          "hook_type": "pov" if pov else "question", "derived": {}, "latest": {}})
+        return {"posts": posts, "formats": {}}
+
+    def test_one_viral_reel_changes_nothing(self):
+        b = learn.build_beliefs(self.fake_analysis([3.0]))
+        s = learn.build_strategy(b, self.fake_analysis([3.0]))
+        self.assertNotIn("hook_type", s["levers"])
+
+    def test_consistent_pattern_leans_in_and_is_logged(self):
+        a = self.fake_analysis([2.0] * 8)
+        s = learn.build_strategy(learn.build_beliefs(a), a)
+        self.assertEqual(s["levers"]["hook_type"]["lean in"][0]["option"], "pov")
+        changes = learn.log_decisions({}, s, a)
+        self.assertTrue(any(c["option"] == "pov" and c["to"] == "lean in" and c["evidence"] for c in changes))
+        self.assertEqual(learn.log_decisions(s, s, a), [])  # no change, no new decision
+        g = s["genres"]["hot-take"]["levers"]  # every genre gets its own view
+        self.assertIsInstance(g, list)
 
 
 if __name__ == "__main__":

@@ -53,6 +53,7 @@ def save(name, data):
     if isinstance(data, dict):
         data = {"schema": SCHEMA, **{k: v for k, v in data.items() if k != "schema"}, "updated": iso()}
     path = DIR / name
+    path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_suffix(path.suffix + ".tmp")
     tmp.write_text(json.dumps(data, indent=1, ensure_ascii=False, sort_keys=False) + "\n")
     os.replace(tmp, path)  # a crash mid-write never leaves half a file
