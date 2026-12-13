@@ -170,7 +170,8 @@ def attach_caption(db, media_id, caption, permalink=None, posted_at=None, media_
         if len(cands) == 1:
             ig = {k: v for k, v in (rec or {}).items() if k in ("caption", "permalink", "posted_at")}
             rec = posts[media_id] = {**posts.pop(cands[0]), **ig, "media_id": media_id}
-            rec.pop("source", None)
+            if rec.get("source") == "instagram app":  # only the placeholder goes; "upload" etc. stay
+                rec.pop("source")
     if rec is None:  # posted in the app by hand, not through the bot
         rec = posts[media_id] = {"media_id": media_id, "source": "instagram app", "record": "partial",
                                  "format": FMT.get(media_type)}

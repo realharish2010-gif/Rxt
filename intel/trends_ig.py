@@ -380,6 +380,10 @@ direction that works in any of our styles, max 40 words>", "caption": "...", "ct
                       **o,
                       "label": "AI-generated idea from observed/reported evidence; predicted, not yet tested on RXT"})
     opp["items"] = items[-80:]
+    if not any(o["format_id"] in fmt and o["status"] == "new" and o["id"].endswith(f"{now:%Y%m%d}") for o in items):
+        store.save(OPPS, opp)  # nothing usable came back: left for the next run to retry
+        store.mark("opportunities", False, "the AI returned no usable Reel ideas; retrying next run")
+        return
     opp["generated_for"] = cat.get("researched_at")
     store.save(OPPS, opp)
     store.mark("opportunities", True, f"{sum(o['status'] == 'new' for o in items)} open")

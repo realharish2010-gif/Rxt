@@ -51,6 +51,7 @@ class IntelTest(unittest.TestCase):
         self.dir = pathlib.Path(self.tmp.name)
         self.patches = [mock.patch.object(store, "DIR", self.dir), mock.patch.object(store, "now", lambda: NOW),
                         mock.patch.object(analyze, "REPORT", self.dir / "analysis.md"),
+                        mock.patch.object(learn, "REPORTS", self.dir / "reports"),
                         mock.patch.object(content, "PUBLISHED", self.dir / "published.json"),
                         mock.patch.dict(os.environ, {"IG_TOKEN": "x", "IG_USER_ID": "1"})]
         for p in self.patches:
@@ -149,6 +150,22 @@ class IntelTest(unittest.TestCase):
         self.assertEqual(learn.log_decisions(s, s, a), [])  # no change, no new decision
         g = s["genres"]["hot-take"]["levers"]  # every genre gets its own view
         self.assertIsInstance(g, list)
+
+    def test_check_back_uses_its_goal_and_report_reads_it(self):
+        old = {"at": "2026-11-20T00:00:00+00:00", "type": "change", "lever": "hook_type", "option": "pov",
+               "goal": learn.GOALS["views"], "goal_id": "views", "from": "test", "to": "lean in", "estimate": 2,
+               "range80": [1, 3], "n": 8, "confidence": "medium", "evidence": [], "basis": "correlation",
+               "check_on": "2026-12-04"}
+        hold = dict(old, goal=learn.GOALS["hold"], goal_id="hold")
+        (self.dir / learn.DECISIONS).parent.mkdir(parents=True, exist_ok=True)
+        (self.dir / learn.DECISIONS).write_text(json.dumps(old) + "\n" + json.dumps(hold) + "\n")
+        a = self.fake_analysis([2.0] * 3)
+        for p in a["posts"]:
+            p["posted_at"] = "2026-12-10"
+        out = learn.log_decisions({}, {}, a)
+        self.assertEqual([(c["goal_id"], c["result"]) for c in out if c["type"] == "check"], [("views", "held")])  # hold: no reading yet
+        s = learn.build_strategy(learn.build_beliefs(a), a)
+        learn.report(s, out, a)  # must not crash on the check-back
 
 
     def test_trend_research_end_to_end(self):

@@ -189,14 +189,15 @@ def log_decisions(old, new, analysis):
                     "basis": "correlation", "check_on": (today + dt.timedelta(days=14)).isoformat()})
     # check-backs: a change made 14+ days ago, judged on the Reels made since
     past = read_decisions()
-    done = {(d.get("of_at"), d.get("lever"), d.get("option")) for d in past if d["type"] == "check"}
+    by_label = {v: k for k, v in GOALS.items()}
+    gid = lambda d: d.get("goal_id") or by_label.get(d.get("goal"), "views")
+    done = {(d.get("of_at"), d.get("lever"), d.get("option"), gid(d)) for d in past if d["type"] == "check"}
     reels = [p for p in analysis["posts"] if p["kind"] == "reel" and p.get("derived") is not None and p.get("latest") is not None]
     gv = goal_values(reels)
-    by_label = {v: k for k, v in GOALS.items()}
     for d in past:
-        if d["type"] != "change" or d["check_on"] > today.isoformat() or (d["at"], d["lever"], d["option"]) in done:
+        goal = gid(d)
+        if d["type"] != "change" or d["check_on"] > today.isoformat() or (d["at"], d["lever"], d["option"], goal) in done:
             continue
-        goal = d.get("goal_id") or by_label.get(d.get("goal"), "views")
         # judged on the decision's own goal (hook hold on hold, views on views); no reading = still pending
         since = [gv[p["media_id"]][goal] for p in reels if (p["posted_at"] or "") > d["at"]
                  and p.get(d["lever"]) == d["option"] and goal in gv.get(p["media_id"], {})]
@@ -205,7 +206,7 @@ def log_decisions(old, new, analysis):
         avg = math.exp(sum(since) / len(since))
         held = (avg >= 1 if d["to"] == "lean in" else avg < 1 if d["to"] == "ease off" else None)
         out.append({"at": store.iso(), "type": "check", "of_at": d["at"], "lever": d["lever"], "option": d["option"],
-                    "goal": GOALS.get(goal, goal), "posts_since": len(since), "vs_typical": round(avg, 2),
+                    "goal": GOALS.get(goal, goal), "goal_id": goal, "posts_since": len(since), "vs_typical": round(avg, 2),
                     "result": "held" if held else "did not hold" if held is False else "noted"})
     with path.open("a") as f:
         for d in out:
@@ -248,7 +249,8 @@ def report(strategy, changes, analysis):
     if chk:
         L += ["", "## Earlier changes checked", ""]
         L += [f"- {LABEL.get(c['lever'], c['lever'])}: {c['option']}: {c['result']} "
-              f"({len(c['posts_since'])} Reels since, {c['views_vs_typical']}x typical views)" for c in chk]
+              f"({c['posts_since'] if isinstance(c['posts_since'], int) else len(c['posts_since'])} Reels since, "
+              f"{c.get('vs_typical', c.get('views_vs_typical'))}x typical, {c.get('goal') or 'views'})" for c in chk]
     L += ["", "## Formats", ""]
     for k, f in strategy["formats"].items():
         L.append(f"- {'Reels' if k == 'reel' else 'Carousels'}: {f['direction']}"
