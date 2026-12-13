@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "updated_at": "2026-12-13T05:16:52+00:00",
+ "updated_at": "2026-12-13T05:31:44+00:00",
  "counts": {
-  "reel": 35,
+  "reel": 36,
   "feed": 19
  },
  "posts": [
@@ -129,11 +129,11 @@
    "angle": "general trends",
    "template": null,
    "record": "partial",
-   "hook_type": null,
-   "structure": null,
-   "cta_type": null,
-   "topic_cluster": null,
-   "objective": null,
+   "hook_type": "relatable situation",
+   "structure": "list or steps",
+   "cta_type": "follow",
+   "topic_cluster": "budgeting",
+   "objective": "educate",
    "values": {
     "3d": 46,
     "7d": 51
@@ -170,11 +170,11 @@
    "angle": "general trends",
    "template": "arches",
    "record": "partial",
-   "hook_type": null,
-   "structure": null,
-   "cta_type": null,
-   "topic_cluster": null,
-   "objective": null,
+   "hook_type": "bold claim or hot take",
+   "structure": "explainer",
+   "cta_type": "question to comment",
+   "topic_cluster": "budgeting",
+   "objective": "educate",
    "values": {
     "3d": 4
    },
@@ -222,11 +222,11 @@
    "angle": "promotional",
    "template": "collage",
    "record": "partial",
-   "hook_type": null,
-   "structure": null,
-   "cta_type": null,
-   "topic_cluster": null,
-   "objective": null,
+   "hook_type": "bold claim or hot take",
+   "structure": "explainer",
+   "cta_type": "question to comment",
+   "topic_cluster": "about RXT",
+   "objective": "promote RXT",
    "values": {
     "3d": 4
    },
@@ -274,11 +274,11 @@
    "angle": "educational",
    "template": "ribbon",
    "record": "partial",
-   "hook_type": null,
-   "structure": null,
-   "cta_type": null,
-   "topic_cluster": null,
-   "objective": null,
+   "hook_type": "list promise",
+   "structure": "comparison",
+   "cta_type": "question to comment",
+   "topic_cluster": "debt and loans",
+   "objective": "educate",
    "values": {
     "3d": 4
    },
@@ -326,11 +326,11 @@
    "angle": "trend-tied",
    "template": "brutal",
    "record": "partial",
-   "hook_type": null,
-   "structure": null,
-   "cta_type": null,
-   "topic_cluster": null,
-   "objective": null,
+   "hook_type": "bold claim or hot take",
+   "structure": "explainer",
+   "cta_type": "question to comment",
+   "topic_cluster": "spending habits",
+   "objective": "educate",
    "values": {
     "3d": 4
    },
@@ -385,11 +385,11 @@
    "angle": "educational",
    "template": "spray",
    "record": "partial",
-   "hook_type": null,
-   "structure": null,
-   "cta_type": null,
-   "topic_cluster": null,
-   "objective": null,
+   "hook_type": "challenge or dare",
+   "structure": "explainer",
+   "cta_type": "question to comment",
+   "topic_cluster": "saving",
+   "objective": "educate",
    "values": {
     "3d": 5
    },
@@ -444,11 +444,11 @@
    "angle": "trend-tied",
    "template": "arches",
    "record": "partial",
-   "hook_type": null,
-   "structure": null,
-   "cta_type": null,
-   "topic_cluster": null,
-   "objective": null,
+   "hook_type": "mystery or open loop",
+   "structure": "explainer",
+   "cta_type": "question to comment",
+   "topic_cluster": "scams and safety",
+   "objective": "educate",
    "values": {
     "3d": 4
    },
@@ -503,11 +503,11 @@
    "angle": "educational",
    "template": "spray",
    "record": "partial",
-   "hook_type": null,
-   "structure": null,
-   "cta_type": null,
-   "topic_cluster": null,
-   "objective": null,
+   "hook_type": "list promise",
+   "structure": "list or steps",
+   "cta_type": "question to comment",
+   "topic_cluster": "credit",
+   "objective": "educate",
    "values": {
     "3d": 4
    },
@@ -562,11 +562,11 @@
    "angle": "trend-tied",
    "template": "brutal",
    "record": "partial",
-   "hook_type": null,
-   "structure": null,
-   "cta_type": null,
-   "topic_cluster": null,
-   "objective": null,
+   "hook_type": "question",
+   "structure": "explainer",
+   "cta_type": "question to comment",
+   "topic_cluster": "investing and compounding",
+   "objective": "educate",
    "values": {
     "3d": 4
    },
@@ -621,11 +621,11 @@
    "angle": "trend-tied",
    "template": "ribbon",
    "record": "partial",
-   "hook_type": null,
-   "structure": null,
-   "cta_type": null,
-   "topic_cluster": null,
-   "objective": null,
+   "hook_type": "list promise",
+   "structure": "explainer",
+   "cta_type": "question to comment",
+   "topic_cluster": "scams and safety",
+   "objective": "educate",
    "values": {
     "3d": 4
    },
@@ -680,11 +680,11 @@
    "angle": "educational",
    "template": "collage",
    "record": "partial",
-   "hook_type": null,
-   "structure": null,
-   "cta_type": null,
-   "topic_cluster": null,
-   "objective": null,
+   "hook_type": "question",
+   "structure": "explainer",
+   "cta_type": "question to comment",
+   "topic_cluster": "family and social money",
+   "objective": "educate",
    "values": {
     "3d": 3
    },
@@ -880,11 +880,11 @@
    "angle": "trend-tied",
    "template": "ribbon",
    "record": "partial",
-   "hook_type": null,
-   "structure": null,
-   "cta_type": null,
-   "topic_cluster": null,
-   "objective": null,
+   "hook_type": "bold claim or hot take",
+   "structure": "explainer",
+   "cta_type": "question to comment",
+   "topic_cluster": "income and salary",
+   "objective": "educate",
    "values": {
     "3d": 3
    },
@@ -939,11 +939,11 @@
    "angle": "educational",
    "template": "collage",
    "record": "partial",
-   "hook_type": null,
-   "structure": null,
-   "cta_type": null,
-   "topic_cluster": null,
-   "objective": null,
+   "hook_type": "bold claim or hot take",
+   "structure": "explainer",
+   "cta_type": "question to comment",
+   "topic_cluster": "spending habits",
+   "objective": "educate",
    "values": {
     "3d": 3
    },
@@ -998,11 +998,11 @@
    "angle": "educational",
    "template": null,
    "record": "partial",
-   "hook_type": null,
-   "structure": null,
-   "cta_type": null,
-   "topic_cluster": null,
-   "objective": null,
+   "hook_type": "relatable situation",
+   "structure": "explainer",
+   "cta_type": "question to comment",
+   "topic_cluster": "budgeting",
+   "objective": "educate",
    "values": {
     "3d": 29,
     "7d": 30
@@ -1029,7 +1029,7 @@
    "permalink": "https://www.instagram.com/reel/DgWTESUTku0/",
    "hook": "Is your money flatlining? 📉💔",
    "topic": "Is your money flatlining? 📉💔",
-   "cta": null,
+   "cta": "Is your money flatlining? 📉💔",
    "genre": null,
    "style": null,
    "slot": "morning",
@@ -1039,11 +1039,11 @@
    "angle": "promotional",
    "template": null,
    "record": "partial",
-   "hook_type": null,
-   "structure": null,
-   "cta_type": null,
-   "topic_cluster": null,
-   "objective": null,
+   "hook_type": "question",
+   "structure": "explainer",
+   "cta_type": "none",
+   "topic_cluster": "about RXT",
+   "objective": "promote RXT",
    "values": {
     "3d": 123,
     "7d": 124
@@ -1080,11 +1080,11 @@
    "angle": "general trends",
    "template": null,
    "record": "partial",
-   "hook_type": null,
-   "structure": null,
-   "cta_type": null,
-   "topic_cluster": null,
-   "objective": null,
+   "hook_type": "shocking number",
+   "structure": "reveal or countdown",
+   "cta_type": "share or tag a friend",
+   "topic_cluster": "investing and compounding",
+   "objective": "educate",
    "values": {
     "3d": 1550,
     "7d": 1550
@@ -1189,11 +1189,11 @@
    "angle": "educational",
    "template": null,
    "record": "full",
-   "hook_type": null,
-   "structure": null,
-   "cta_type": null,
-   "topic_cluster": null,
-   "objective": null,
+   "hook_type": "bold claim or hot take",
+   "structure": "mini story with a twist",
+   "cta_type": "question to comment",
+   "topic_cluster": "insurance",
+   "objective": "educate",
    "values": {
     "3d": 158,
     "1d": 156,
@@ -1244,11 +1244,11 @@
    "angle": "general trends",
    "template": null,
    "record": "partial",
-   "hook_type": null,
-   "structure": null,
-   "cta_type": null,
-   "topic_cluster": null,
-   "objective": null,
+   "hook_type": "relatable situation",
+   "structure": "before and after",
+   "cta_type": "question to comment",
+   "topic_cluster": "investing and compounding",
+   "objective": "entertain",
    "values": {
     "3d": 210,
     "1d": 208,
@@ -1305,29 +1305,44 @@
    "topic_cluster": null,
    "objective": null,
    "values": {
-    "3d": 3
+    "3d": 3,
+    "7d": 3
    },
-   "latest_checkpoint": "3d",
+   "latest_checkpoint": "7d",
    "latest": {
     "reach": 3,
+    "likes": 2,
+    "comments": 0,
     "saved": 0,
     "shares": 0,
-    "likes": 2,
-    "comments": 0
+    "views": 7,
+    "total_interactions": 2,
+    "profile_visits": 0,
+    "profile_activity": 0,
+    "follows": 0,
+    "reposts": 0
    },
    "latest_status": {
     "reach": "measured",
+    "likes": "measured",
+    "comments": "measured",
     "saved": "measured",
     "shares": "measured",
-    "likes": "measured",
-    "comments": "measured"
+    "views": "measured",
+    "total_interactions": "measured",
+    "profile_visits": "measured",
+    "profile_activity": "measured",
+    "follows": "measured",
+    "reposts": "measured"
    },
    "derived": {
     "engagement_rate": 0.6667,
     "saves_per_1k_reach": 0.0,
-    "shares_per_1k_reach": 0.0
+    "shares_per_1k_reach": 0.0,
+    "visit_rate": 0.0,
+    "views_per_viewer": 2.33
    },
-   "legacy": true,
+   "legacy": false,
    "lift": {
     "3d": {
      "x": 0.8,
@@ -1364,25 +1379,45 @@
    "topic_cluster": null,
    "objective": null,
    "values": {
-    "3d": 0
+    "3d": 0,
+    "7d": 1
    },
-   "latest_checkpoint": "3d",
+   "latest_checkpoint": "7d",
    "latest": {
-    "reach": 0,
+    "reach": 1,
+    "likes": 1,
+    "comments": 0,
     "saved": 0,
     "shares": 0,
-    "likes": 0,
-    "comments": 0
+    "views": 10,
+    "total_interactions": 1,
+    "profile_visits": 1,
+    "profile_activity": 0,
+    "follows": 0,
+    "reposts": 0
    },
    "latest_status": {
     "reach": "measured",
+    "likes": "measured",
+    "comments": "measured",
     "saved": "measured",
     "shares": "measured",
-    "likes": "measured",
-    "comments": "measured"
+    "views": "measured",
+    "total_interactions": "measured",
+    "profile_visits": "measured",
+    "profile_activity": "measured",
+    "follows": "measured",
+    "reposts": "measured"
    },
-   "derived": {},
-   "legacy": true,
+   "derived": {
+    "engagement_rate": 1.0,
+    "saves_per_1k_reach": 0.0,
+    "shares_per_1k_reach": 0.0,
+    "visit_rate": 1.0,
+    "visit_to_follow": 0.0,
+    "views_per_viewer": 10.0
+   },
+   "legacy": false,
    "lift": {
     "3d": {
      "x": 0.2,
@@ -1419,29 +1454,44 @@
    "topic_cluster": null,
    "objective": null,
    "values": {
-    "3d": 1
+    "3d": 1,
+    "7d": 2
    },
-   "latest_checkpoint": "3d",
+   "latest_checkpoint": "7d",
    "latest": {
-    "reach": 1,
+    "reach": 2,
+    "likes": 1,
+    "comments": 0,
     "saved": 0,
     "shares": 0,
-    "likes": 1,
-    "comments": 0
+    "views": 6,
+    "total_interactions": 1,
+    "profile_visits": 0,
+    "profile_activity": 0,
+    "follows": 0,
+    "reposts": 0
    },
    "latest_status": {
     "reach": "measured",
+    "likes": "measured",
+    "comments": "measured",
     "saved": "measured",
     "shares": "measured",
-    "likes": "measured",
-    "comments": "measured"
+    "views": "measured",
+    "total_interactions": "measured",
+    "profile_visits": "measured",
+    "profile_activity": "measured",
+    "follows": "measured",
+    "reposts": "measured"
    },
    "derived": {
-    "engagement_rate": 1.0,
+    "engagement_rate": 0.5,
     "saves_per_1k_reach": 0.0,
-    "shares_per_1k_reach": 0.0
+    "shares_per_1k_reach": 0.0,
+    "visit_rate": 0.0,
+    "views_per_viewer": 3.0
    },
-   "legacy": true,
+   "legacy": false,
    "lift": {
     "3d": {
      "x": 0.4,
@@ -2921,27 +2971,60 @@
    "topic_cluster": null,
    "objective": null,
    "values": {
-    "1d": 137
+    "1d": 137,
+    "3d": 143
    },
-   "latest_checkpoint": "1d",
+   "latest_checkpoint": "3d",
    "latest": {
-    "views": 137
+    "views": 143,
+    "reach": 117,
+    "likes": 2,
+    "comments": 0,
+    "saved": 0,
+    "shares": 0,
+    "ig_reels_avg_watch_time": 8443,
+    "total_interactions": 2,
+    "ig_reels_video_view_total_time": 1080789,
+    "reposts": 0,
+    "reels_skip_rate": 37.3
    },
    "latest_status": {
-    "views": "measured"
+    "views": "measured",
+    "reach": "measured",
+    "likes": "measured",
+    "comments": "measured",
+    "saved": "measured",
+    "shares": "measured",
+    "ig_reels_avg_watch_time": "measured",
+    "total_interactions": "measured",
+    "ig_reels_video_view_total_time": "measured",
+    "reposts": "measured",
+    "reels_skip_rate": "measured"
    },
-   "derived": {},
-   "legacy": true,
+   "derived": {
+    "engagement_rate": 0.0171,
+    "saves_per_1k_reach": 0.0,
+    "shares_per_1k_reach": 0.0,
+    "watch_through": 0.352,
+    "views_per_viewer": 1.22
+   },
+   "legacy": false,
    "lift": {
     "1d": {
      "x": 0.85,
      "baseline": 161.0,
      "n": 20,
      "log": -0.16034265007517937
+    },
+    "3d": {
+     "x": 0.89,
+     "baseline": 161.5,
+     "n": 20,
+     "log": -0.12086470219379153
     }
    },
-   "compare_at": "1d",
-   "score": 0.85
+   "compare_at": "3d",
+   "score": 0.89
   },
   {
    "media_id": "18020456930974381",
@@ -2968,27 +3051,59 @@
    "topic_cluster": null,
    "objective": null,
    "values": {
-    "1d": 34
+    "1d": 34,
+    "3d": 40
    },
-   "latest_checkpoint": "1d",
+   "latest_checkpoint": "3d",
    "latest": {
-    "views": 34
+    "views": 40,
+    "reach": 26,
+    "likes": 2,
+    "comments": 0,
+    "saved": 0,
+    "shares": 0,
+    "ig_reels_avg_watch_time": 4034,
+    "total_interactions": 2,
+    "ig_reels_video_view_total_time": 153311,
+    "reposts": 0,
+    "reels_skip_rate": 68.6
    },
    "latest_status": {
-    "views": "measured"
+    "views": "measured",
+    "reach": "measured",
+    "likes": "measured",
+    "comments": "measured",
+    "saved": "measured",
+    "shares": "measured",
+    "ig_reels_avg_watch_time": "measured",
+    "total_interactions": "measured",
+    "ig_reels_video_view_total_time": "measured",
+    "reposts": "measured",
+    "reels_skip_rate": "measured"
    },
-   "derived": {},
-   "legacy": true,
+   "derived": {
+    "engagement_rate": 0.0769,
+    "saves_per_1k_reach": 0.0,
+    "shares_per_1k_reach": 0.0,
+    "views_per_viewer": 1.54
+   },
+   "legacy": false,
    "lift": {
     "1d": {
      "x": 0.22,
      "baseline": 161.0,
      "n": 20,
      "log": -1.5322482737429703
+    },
+    "3d": {
+     "x": 0.25,
+     "baseline": 161.5,
+     "n": 20,
+     "log": -1.3771059350654844
     }
    },
-   "compare_at": "1d",
-   "score": 0.22
+   "compare_at": "3d",
+   "score": 0.25
   },
   {
    "media_id": "18086366573342861",
@@ -3130,6 +3245,79 @@
    },
    "compare_at": "1d",
    "score": 0.83
+  },
+  {
+   "media_id": "18128578615923384",
+   "posted_at": "2026-12-11T15:30:36+00:00",
+   "kind": "reel",
+   "format": "reel",
+   "source": "bot",
+   "permalink": "https://www.instagram.com/reel/Dg0Dd_qBQB5/",
+   "hook": "He brought ₹100 from 2006",
+   "topic": "Prices rise while saved money sits still: what ₹100 buys in chais, then vs now",
+   "cta": "Follow RXT for better financial health",
+   "genre": "time-traveller",
+   "style": "lowpoly-bollywood",
+   "slot": "evening",
+   "post_time": "21:00",
+   "duration_s": 24.0,
+   "length_band": "20-30 s",
+   "angle": "educational",
+   "template": null,
+   "record": "full",
+   "hook_type": null,
+   "structure": null,
+   "cta_type": null,
+   "topic_cluster": null,
+   "objective": null,
+   "values": {
+    "1d": 193
+   },
+   "latest_checkpoint": "1d",
+   "latest": {
+    "views": 193,
+    "reach": 156,
+    "likes": 6,
+    "comments": 0,
+    "saved": 0,
+    "shares": 0,
+    "ig_reels_avg_watch_time": 8109,
+    "total_interactions": 6,
+    "ig_reels_video_view_total_time": 1362395,
+    "reposts": 0,
+    "reels_skip_rate": 44.8
+   },
+   "latest_status": {
+    "views": "measured",
+    "reach": "measured",
+    "likes": "measured",
+    "comments": "measured",
+    "saved": "measured",
+    "shares": "measured",
+    "ig_reels_avg_watch_time": "measured",
+    "total_interactions": "measured",
+    "ig_reels_video_view_total_time": "measured",
+    "reposts": "measured",
+    "reels_skip_rate": "measured"
+   },
+   "derived": {
+    "engagement_rate": 0.0385,
+    "saves_per_1k_reach": 0.0,
+    "shares_per_1k_reach": 0.0,
+    "watch_through": 0.338,
+    "views_per_viewer": 1.24
+   },
+   "legacy": false,
+   "lift": {
+    "1d": {
+     "x": 1.27,
+     "baseline": 151.5,
+     "n": 20,
+     "log": 0.24069356301586178
+    }
+   },
+   "compare_at": "1d",
+   "score": 1.27
   }
  ],
  "groups": {
@@ -3137,15 +3325,15 @@
    "genre": [
     {
      "n": 1,
-     "raw": 5.58,
+     "raw": 5.61,
      "estimate": 1.54,
      "range80": [
-      0.93,
-      2.54
+      0.94,
+      2.51
      ],
      "range95": [
-      0.71,
-      3.31
+      0.73,
+      3.26
      ],
      "direction": "better",
      "confidence": "low",
@@ -3156,15 +3344,15 @@
     },
     {
      "n": 1,
-     "raw": 1.49,
-     "estimate": 1.1,
+     "raw": 1.5,
+     "estimate": 1.11,
      "range80": [
-      0.67,
-      1.82
+      0.68,
+      1.81
      ],
      "range95": [
-      0.51,
-      2.38
+      0.52,
+      2.34
      ],
      "direction": "better",
      "confidence": "low",
@@ -3175,15 +3363,15 @@
     },
     {
      "n": 1,
-     "raw": 0.91,
+     "raw": 0.92,
      "estimate": 0.98,
      "range80": [
-      0.59,
-      1.61
+      0.6,
+      1.6
      ],
      "range95": [
-      0.45,
-      2.1
+      0.46,
+      2.07
      ],
      "direction": "worse",
      "confidence": "low",
@@ -3194,15 +3382,34 @@
     },
     {
      "n": 1,
-     "raw": 0.73,
-     "estimate": 0.92,
+     "raw": 0.85,
+     "estimate": 0.96,
      "range80": [
-      0.56,
-      1.53
+      0.59,
+      1.57
      ],
      "range95": [
-      0.43,
-      1.99
+      0.45,
+      2.03
+     ],
+     "direction": "worse",
+     "confidence": "low",
+     "option": "time-traveller",
+     "posts": [
+      "18128578615923384"
+     ]
+    },
+    {
+     "n": 1,
+     "raw": 0.74,
+     "estimate": 0.93,
+     "range80": [
+      0.57,
+      1.51
+     ],
+     "range95": [
+      0.44,
+      1.96
      ],
      "direction": "worse",
      "confidence": "low",
@@ -3213,15 +3420,15 @@
     },
     {
      "n": 1,
-     "raw": 0.66,
+     "raw": 0.67,
      "estimate": 0.9,
      "range80": [
       0.55,
-      1.49
+      1.48
      ],
      "range95": [
-      0.42,
-      1.94
+      0.43,
+      1.91
      ],
      "direction": "worse",
      "confidence": "low",
@@ -3235,12 +3442,12 @@
      "raw": 0.63,
      "estimate": 0.89,
      "range80": [
-      0.54,
-      1.47
+      0.55,
+      1.46
      ],
      "range95": [
-      0.41,
-      1.92
+      0.42,
+      1.89
      ],
      "direction": "worse",
      "confidence": "low",
@@ -3251,15 +3458,15 @@
     },
     {
      "n": 1,
-     "raw": 0.57,
-     "estimate": 0.87,
+     "raw": 0.59,
+     "estimate": 0.88,
      "range80": [
-      0.53,
+      0.54,
       1.43
      ],
      "range95": [
-      0.4,
-      1.87
+      0.41,
+      1.86
      ],
      "direction": "worse",
      "confidence": "low",
@@ -3273,12 +3480,12 @@
      "raw": 0.55,
      "estimate": 0.86,
      "range80": [
-      0.52,
-      1.42
+      0.53,
+      1.41
      ],
      "range95": [
-      0.4,
-      1.85
+      0.41,
+      1.83
      ],
      "direction": "worse",
      "confidence": "low",
@@ -3289,15 +3496,15 @@
     },
     {
      "n": 1,
-     "raw": 0.55,
+     "raw": 0.56,
      "estimate": 0.86,
      "range80": [
-      0.52,
-      1.42
+      0.53,
+      1.41
      ],
      "range95": [
-      0.4,
-      1.86
+      0.41,
+      1.83
      ],
      "direction": "worse",
      "confidence": "low",
@@ -3311,12 +3518,12 @@
      "raw": 0.51,
      "estimate": 0.85,
      "range80": [
-      0.51,
-      1.4
+      0.52,
+      1.38
      ],
      "range95": [
-      0.39,
-      1.82
+      0.4,
+      1.79
      ],
      "direction": "worse",
      "confidence": "low",
@@ -3330,12 +3537,12 @@
      "raw": 0.48,
      "estimate": 0.83,
      "range80": [
-      0.5,
-      1.37
+      0.51,
+      1.36
      ],
      "range95": [
       0.39,
-      1.79
+      1.76
      ],
      "direction": "worse",
      "confidence": "low",
@@ -3350,11 +3557,11 @@
      "estimate": 0.82,
      "range80": [
       0.5,
-      1.35
+      1.34
      ],
      "range95": [
-      0.38,
-      1.76
+      0.39,
+      1.74
      ],
      "direction": "worse",
      "confidence": "low",
@@ -3367,15 +3574,15 @@
    "style": [
     {
      "n": 3,
-     "raw": 1.68,
-     "estimate": 1.29,
+     "raw": 1.71,
+     "estimate": 1.31,
      "range80": [
-      0.86,
+      0.88,
       1.95
      ],
      "range95": [
-      0.69,
-      2.42
+      0.71,
+      2.41
      ],
      "direction": "better",
      "confidence": "low",
@@ -3388,15 +3595,34 @@
     },
     {
      "n": 1,
-     "raw": 0.66,
+     "raw": 0.85,
+     "estimate": 0.96,
+     "range80": [
+      0.59,
+      1.57
+     ],
+     "range95": [
+      0.45,
+      2.03
+     ],
+     "direction": "worse",
+     "confidence": "low",
+     "option": "lowpoly-bollywood",
+     "posts": [
+      "18128578615923384"
+     ]
+    },
+    {
+     "n": 1,
+     "raw": 0.67,
      "estimate": 0.9,
      "range80": [
       0.55,
-      1.49
+      1.48
      ],
      "range95": [
-      0.42,
-      1.94
+      0.43,
+      1.91
      ],
      "direction": "worse",
      "confidence": "low",
@@ -3410,12 +3636,12 @@
      "raw": 0.55,
      "estimate": 0.86,
      "range80": [
-      0.52,
-      1.42
+      0.53,
+      1.41
      ],
      "range95": [
-      0.4,
-      1.85
+      0.41,
+      1.83
      ],
      "direction": "worse",
      "confidence": "low",
@@ -3429,12 +3655,12 @@
      "raw": 0.66,
      "estimate": 0.85,
      "range80": [
-      0.54,
-      1.33
+      0.55,
+      1.32
      ],
      "range95": [
       0.43,
-      1.68
+      1.66
      ],
      "direction": "worse",
      "confidence": "low",
@@ -3449,12 +3675,12 @@
      "raw": 0.5,
      "estimate": 0.76,
      "range80": [
-      0.48,
-      1.19
+      0.49,
+      1.18
      ],
      "range95": [
-      0.38,
-      1.5
+      0.39,
+      1.49
      ],
      "direction": "worse",
      "confidence": "low",
@@ -3467,16 +3693,16 @@
    ],
    "length_band": [
     {
-     "n": 9,
-     "raw": 0.83,
+     "n": 10,
+     "raw": 0.84,
      "estimate": 0.87,
      "range80": [
-      0.65,
-      1.16
+      0.67,
+      1.15
      ],
      "range95": [
-      0.56,
-      1.35
+      0.58,
+      1.32
      ],
      "direction": "worse",
      "confidence": "low",
@@ -3490,22 +3716,23 @@
       "18123401570517788",
       "18086366573342861",
       "18504580279110919",
-      "18118636574276188"
+      "18118636574276188",
+      "18128578615923384"
      ]
     }
    ],
    "slot": [
     {
      "n": 3,
-     "raw": 1.86,
-     "estimate": 1.36,
+     "raw": 1.87,
+     "estimate": 1.37,
      "range80": [
-      0.91,
-      2.05
+      0.92,
+      2.04
      ],
      "range95": [
-      0.73,
-      2.55
+      0.74,
+      2.52
      ],
      "direction": "better",
      "confidence": "low",
@@ -3517,16 +3744,16 @@
      ]
     },
     {
-     "n": 10,
-     "raw": 1.08,
-     "estimate": 1.06,
+     "n": 11,
+     "raw": 1.06,
+     "estimate": 1.05,
      "range80": [
-      0.8,
-      1.4
+      0.81,
+      1.36
      ],
      "range95": [
-      0.69,
-      1.62
+      0.7,
+      1.57
      ],
      "direction": "better",
      "confidence": "low",
@@ -3541,7 +3768,8 @@
       "18124821218065305",
       "18124682015049998",
       "18123401570517788",
-      "18504580279110919"
+      "18504580279110919",
+      "18128578615923384"
      ]
     },
     {
@@ -3549,12 +3777,12 @@
      "raw": 0.82,
      "estimate": 0.86,
      "range80": [
-      0.64,
+      0.65,
       1.15
      ],
      "range95": [
-      0.55,
-      1.34
+      0.56,
+      1.33
      ],
      "direction": "worse",
      "confidence": "low",
@@ -3577,11 +3805,11 @@
      "estimate": 0.82,
      "range80": [
       0.5,
-      1.35
+      1.34
      ],
      "range95": [
-      0.38,
-      1.76
+      0.39,
+      1.74
      ],
      "direction": "worse",
      "confidence": "low",
@@ -3591,18 +3819,123 @@
      ]
     }
    ],
+   "hook_type": [
+    {
+     "n": 1,
+     "raw": 1.55,
+     "estimate": 1.12,
+     "range80": [
+      0.68,
+      1.82
+     ],
+     "range95": [
+      0.53,
+      2.36
+     ],
+     "direction": "better",
+     "confidence": "low",
+     "option": "bold claim or hot take",
+     "posts": [
+      "18109037426366104"
+     ]
+    }
+   ],
+   "structure": [
+    {
+     "n": 1,
+     "raw": 1.55,
+     "estimate": 1.12,
+     "range80": [
+      0.68,
+      1.82
+     ],
+     "range95": [
+      0.53,
+      2.36
+     ],
+     "direction": "better",
+     "confidence": "low",
+     "option": "mini story with a twist",
+     "posts": [
+      "18109037426366104"
+     ]
+    }
+   ],
+   "cta_type": [
+    {
+     "n": 1,
+     "raw": 1.55,
+     "estimate": 1.12,
+     "range80": [
+      0.68,
+      1.82
+     ],
+     "range95": [
+      0.53,
+      2.36
+     ],
+     "direction": "better",
+     "confidence": "low",
+     "option": "question to comment",
+     "posts": [
+      "18109037426366104"
+     ]
+    }
+   ],
+   "topic_cluster": [
+    {
+     "n": 1,
+     "raw": 1.55,
+     "estimate": 1.12,
+     "range80": [
+      0.68,
+      1.82
+     ],
+     "range95": [
+      0.53,
+      2.36
+     ],
+     "direction": "better",
+     "confidence": "low",
+     "option": "insurance",
+     "posts": [
+      "18109037426366104"
+     ]
+    }
+   ],
+   "objective": [
+    {
+     "n": 1,
+     "raw": 1.55,
+     "estimate": 1.12,
+     "range80": [
+      0.68,
+      1.82
+     ],
+     "range95": [
+      0.53,
+      2.36
+     ],
+     "direction": "better",
+     "confidence": "low",
+     "option": "educate",
+     "posts": [
+      "18109037426366104"
+     ]
+    }
+   ],
    "angle": [
     {
-     "n": 21,
+     "n": 22,
      "raw": 1.03,
      "estimate": 1.03,
      "range80": [
       0.84,
-      1.26
+      1.25
      ],
      "range95": [
-      0.75,
-      1.41
+      0.76,
+      1.39
      ],
      "direction": "better",
      "confidence": "low",
@@ -3628,7 +3961,8 @@
       "18123401570517788",
       "18086366573342861",
       "18504580279110919",
-      "18118636574276188"
+      "18118636574276188",
+      "18128578615923384"
      ]
     },
     {
@@ -3636,12 +3970,12 @@
      "raw": 0.72,
      "estimate": 0.88,
      "range80": [
-      0.56,
-      1.37
+      0.57,
+      1.36
      ],
      "range95": [
-      0.44,
-      1.74
+      0.45,
+      1.72
      ],
      "direction": "worse",
      "confidence": "low",
@@ -3738,6 +4072,349 @@
       "18020651642953138",
       "18122112800022827",
       "18068510450520157"
+     ]
+    }
+   ],
+   "hook_type": [
+    {
+     "n": 2,
+     "raw": 1.38,
+     "estimate": 1.14,
+     "range80": [
+      0.86,
+      1.51
+     ],
+     "range95": [
+      0.74,
+      1.75
+     ],
+     "direction": "better",
+     "confidence": "low",
+     "option": "list promise",
+     "posts": [
+      "18124272175945087",
+      "18120371740821300"
+     ]
+    },
+    {
+     "n": 1,
+     "raw": 1.65,
+     "estimate": 1.13,
+     "range80": [
+      0.83,
+      1.56
+     ],
+     "range95": [
+      0.7,
+      1.84
+     ],
+     "direction": "better",
+     "confidence": "low",
+     "option": "challenge or dare",
+     "posts": [
+      "18122121443050168"
+     ]
+    },
+    {
+     "n": 3,
+     "raw": 1.19,
+     "estimate": 1.09,
+     "range80": [
+      0.84,
+      1.41
+     ],
+     "range95": [
+      0.73,
+      1.62
+     ],
+     "direction": "better",
+     "confidence": "low",
+     "option": "bold claim or hot take",
+     "posts": [
+      "18095266871227491",
+      "18129560212957471",
+      "18204025513381892"
+     ]
+    },
+    {
+     "n": 2,
+     "raw": 1.23,
+     "estimate": 1.09,
+     "range80": [
+      0.82,
+      1.44
+     ],
+     "range95": [
+      0.7,
+      1.68
+     ],
+     "direction": "better",
+     "confidence": "low",
+     "option": "question",
+     "posts": [
+      "18015787583991212",
+      "17898853050428605"
+     ]
+    },
+    {
+     "n": 1,
+     "raw": 1.38,
+     "estimate": 1.08,
+     "range80": [
+      0.79,
+      1.49
+     ],
+     "range95": [
+      0.67,
+      1.76
+     ],
+     "direction": "better",
+     "confidence": "low",
+     "option": "mystery or open loop",
+     "posts": [
+      "18237705850321622"
+     ]
+    }
+   ],
+   "structure": [
+    {
+     "n": 8,
+     "raw": 1.3,
+     "estimate": 1.21,
+     "range80": [
+      1.0,
+      1.46
+     ],
+     "range95": [
+      0.9,
+      1.62
+     ],
+     "direction": "better",
+     "confidence": "low",
+     "option": "explainer",
+     "posts": [
+      "18095266871227491",
+      "18122121443050168",
+      "18237705850321622",
+      "18015787583991212",
+      "18120371740821300",
+      "17898853050428605",
+      "18129560212957471",
+      "18204025513381892"
+     ]
+    },
+    {
+     "n": 1,
+     "raw": 1.38,
+     "estimate": 1.08,
+     "range80": [
+      0.79,
+      1.49
+     ],
+     "range95": [
+      0.67,
+      1.76
+     ],
+     "direction": "better",
+     "confidence": "low",
+     "option": "list or steps",
+     "posts": [
+      "18124272175945087"
+     ]
+    }
+   ],
+   "cta_type": [
+    {
+     "n": 9,
+     "raw": 1.3,
+     "estimate": 1.22,
+     "range80": [
+      1.02,
+      1.46
+     ],
+     "range95": [
+      0.92,
+      1.61
+     ],
+     "direction": "better",
+     "confidence": "medium",
+     "option": "question to comment",
+     "posts": [
+      "18095266871227491",
+      "18122121443050168",
+      "18237705850321622",
+      "18124272175945087",
+      "18015787583991212",
+      "18120371740821300",
+      "17898853050428605",
+      "18129560212957471",
+      "18204025513381892"
+     ]
+    }
+   ],
+   "topic_cluster": [
+    {
+     "n": 2,
+     "raw": 1.38,
+     "estimate": 1.14,
+     "range80": [
+      0.86,
+      1.51
+     ],
+     "range95": [
+      0.74,
+      1.75
+     ],
+     "direction": "better",
+     "confidence": "low",
+     "option": "scams and safety",
+     "posts": [
+      "18237705850321622",
+      "18120371740821300"
+     ]
+    },
+    {
+     "n": 1,
+     "raw": 1.65,
+     "estimate": 1.13,
+     "range80": [
+      0.83,
+      1.56
+     ],
+     "range95": [
+      0.7,
+      1.84
+     ],
+     "direction": "better",
+     "confidence": "low",
+     "option": "saving",
+     "posts": [
+      "18122121443050168"
+     ]
+    },
+    {
+     "n": 2,
+     "raw": 1.23,
+     "estimate": 1.09,
+     "range80": [
+      0.82,
+      1.44
+     ],
+     "range95": [
+      0.7,
+      1.68
+     ],
+     "direction": "better",
+     "confidence": "low",
+     "option": "spending habits",
+     "posts": [
+      "18095266871227491",
+      "18204025513381892"
+     ]
+    },
+    {
+     "n": 1,
+     "raw": 1.38,
+     "estimate": 1.08,
+     "range80": [
+      0.79,
+      1.49
+     ],
+     "range95": [
+      0.67,
+      1.76
+     ],
+     "direction": "better",
+     "confidence": "low",
+     "option": "credit",
+     "posts": [
+      "18124272175945087"
+     ]
+    },
+    {
+     "n": 1,
+     "raw": 1.38,
+     "estimate": 1.08,
+     "range80": [
+      0.79,
+      1.49
+     ],
+     "range95": [
+      0.67,
+      1.76
+     ],
+     "direction": "better",
+     "confidence": "low",
+     "option": "investing and compounding",
+     "posts": [
+      "18015787583991212"
+     ]
+    },
+    {
+     "n": 1,
+     "raw": 1.1,
+     "estimate": 1.02,
+     "range80": [
+      0.75,
+      1.41
+     ],
+     "range95": [
+      0.63,
+      1.66
+     ],
+     "direction": "better",
+     "confidence": "low",
+     "option": "family and social money",
+     "posts": [
+      "17898853050428605"
+     ]
+    },
+    {
+     "n": 1,
+     "raw": 1.1,
+     "estimate": 1.02,
+     "range80": [
+      0.75,
+      1.41
+     ],
+     "range95": [
+      0.63,
+      1.66
+     ],
+     "direction": "better",
+     "confidence": "low",
+     "option": "income and salary",
+     "posts": [
+      "18129560212957471"
+     ]
+    }
+   ],
+   "objective": [
+    {
+     "n": 9,
+     "raw": 1.3,
+     "estimate": 1.22,
+     "range80": [
+      1.02,
+      1.46
+     ],
+     "range95": [
+      0.92,
+      1.61
+     ],
+     "direction": "better",
+     "confidence": "medium",
+     "option": "educate",
+     "posts": [
+      "18095266871227491",
+      "18122121443050168",
+      "18237705850321622",
+      "18124272175945087",
+      "18015787583991212",
+      "18120371740821300",
+      "17898853050428605",
+      "18129560212957471",
+      "18204025513381892"
      ]
     }
    ],
@@ -3969,8 +4646,8 @@
     "17935801851162485",
     "18124821218065305",
     "18045261791841866",
-    "18124682015049998",
-    "17941580016406199"
+    "18123401570517788",
+    "18128578615923384"
    ]
   },
   "feed": {
@@ -4018,7 +4695,7 @@
    "id": "engaged_low_reach",
    "name": "Engaging Reels that do not spread",
    "status": "ok",
-   "note": "1 of the last 8 Reels"
+   "note": "1 of the last 10 Reels"
   },
   {
    "id": "early_fade",
@@ -4030,23 +4707,37 @@
    "id": "retention",
    "name": "Viewers watching less of each Reel",
    "status": "not enough data",
-   "note": "5 Reels with watch time and a known length, needs 10"
+   "note": "7 Reels with watch time and a known length, needs 10"
   },
   {
    "id": "visits_to_follows",
    "name": "Profile visits turning into follows",
    "status": "not enough data",
-   "note": "Instagram gives profile visits per post only for carousels and photos; 0 so far, needs 20"
+   "note": "Instagram gives profile visits per post only for carousels and photos; 1 so far, needs 20"
   },
   {
    "id": "audience_fit",
    "name": "Content attracting the wrong audience",
    "status": "unavailable",
-   "note": "Instagram shares audience demographics only from 100 followers"
+   "note": "Instagram shares audience demographics only from 100 followers (now 8)"
   }
  ],
  "findings": [],
- "account": [],
+ "account": [
+  {
+   "day": "2026-12-12",
+   "followers": 8,
+   "media_count": 57,
+   "reach": 229,
+   "reach_non_follower": 227,
+   "reach_follower": 2,
+   "total_interactions": 4,
+   "profile_links_taps": 0,
+   "accounts_engaged": 3,
+   "complete": true,
+   "at": "2026-12-13T05:31:08+00:00"
+  }
+ ],
  "availability": {
   "measured": [
    "views",
@@ -4074,5 +4765,5 @@
    "audience demographics (under 100 followers)"
   ]
  },
- "updated": "2026-12-13T05:16:52+00:00"
+ "updated": "2026-12-13T05:31:44+00:00"
 }

@@ -122,6 +122,18 @@
      },
      "status": "done",
      "from": "legacy"
+    },
+    "1h": {
+     "status": "missed",
+     "note": "no reading was taken in time"
+    },
+    "1d": {
+     "status": "missed",
+     "note": "no reading was taken in time"
+    },
+    "7d": {
+     "status": "missed",
+     "note": "no reading was taken in time"
     }
    }
   },
@@ -252,6 +264,18 @@
      },
      "status": "done",
      "from": "legacy"
+    },
+    "1h": {
+     "status": "missed",
+     "note": "no reading was taken in time"
+    },
+    "1d": {
+     "status": "missed",
+     "note": "no reading was taken in time"
+    },
+    "7d": {
+     "status": "missed",
+     "note": "no reading was taken in time"
     }
    }
   },
@@ -278,6 +302,18 @@
      },
      "status": "done",
      "from": "legacy"
+    },
+    "1h": {
+     "status": "missed",
+     "note": "no reading was taken in time"
+    },
+    "1d": {
+     "status": "missed",
+     "note": "no reading was taken in time"
+    },
+    "7d": {
+     "status": "missed",
+     "note": "no reading was taken in time"
     }
    }
   },
@@ -304,6 +340,18 @@
      },
      "status": "done",
      "from": "legacy"
+    },
+    "1h": {
+     "status": "missed",
+     "note": "no reading was taken in time"
+    },
+    "1d": {
+     "status": "missed",
+     "note": "no reading was taken in time"
+    },
+    "7d": {
+     "status": "missed",
+     "note": "no reading was taken in time"
     }
    }
   },
@@ -330,6 +378,18 @@
      },
      "status": "done",
      "from": "legacy"
+    },
+    "1h": {
+     "status": "missed",
+     "note": "no reading was taken in time"
+    },
+    "1d": {
+     "status": "missed",
+     "note": "no reading was taken in time"
+    },
+    "7d": {
+     "status": "missed",
+     "note": "no reading was taken in time"
     }
    }
   },
@@ -356,6 +416,18 @@
      },
      "status": "done",
      "from": "legacy"
+    },
+    "1h": {
+     "status": "missed",
+     "note": "no reading was taken in time"
+    },
+    "1d": {
+     "status": "missed",
+     "note": "no reading was taken in time"
+    },
+    "7d": {
+     "status": "missed",
+     "note": "no reading was taken in time"
     }
    }
   },
@@ -402,6 +474,10 @@
      },
      "status": "done",
      "from": "legacy"
+    },
+    "1h": {
+     "status": "missed",
+     "note": "no reading was taken in time"
     }
    }
   },
@@ -448,6 +524,10 @@
      },
      "status": "done",
      "from": "legacy"
+    },
+    "1h": {
+     "status": "missed",
+     "note": "no reading was taken in time"
     }
    }
   },
@@ -474,6 +554,18 @@
      },
      "status": "done",
      "from": "legacy"
+    },
+    "1h": {
+     "status": "missed",
+     "note": "no reading was taken in time"
+    },
+    "1d": {
+     "status": "missed",
+     "note": "no reading was taken in time"
+    },
+    "7d": {
+     "status": "missed",
+     "note": "no reading was taken in time"
     }
    }
   },
@@ -500,6 +592,18 @@
      },
      "status": "done",
      "from": "legacy"
+    },
+    "1h": {
+     "status": "missed",
+     "note": "no reading was taken in time"
+    },
+    "1d": {
+     "status": "missed",
+     "note": "no reading was taken in time"
+    },
+    "7d": {
+     "status": "missed",
+     "note": "no reading was taken in time"
     }
    }
   },
@@ -526,6 +630,18 @@
      },
      "status": "done",
      "from": "legacy"
+    },
+    "1h": {
+     "status": "missed",
+     "note": "no reading was taken in time"
+    },
+    "1d": {
+     "status": "missed",
+     "note": "no reading was taken in time"
+    },
+    "7d": {
+     "status": "missed",
+     "note": "no reading was taken in time"
     }
    }
   },
@@ -572,6 +688,10 @@
      },
      "status": "done",
      "from": "legacy"
+    },
+    "1h": {
+     "status": "missed",
+     "note": "no reading was taken in time"
     }
    }
   },
@@ -618,6 +738,10 @@
      },
      "status": "done",
      "from": "legacy"
+    },
+    "1h": {
+     "status": "missed",
+     "note": "no reading was taken in time"
     }
    }
   },
@@ -664,6 +788,10 @@
      },
      "status": "done",
      "from": "legacy"
+    },
+    "1h": {
+     "status": "missed",
+     "note": "no reading was taken in time"
     }
    }
   },
@@ -718,6 +846,10 @@
      },
      "status": "done",
      "from": "legacy"
+    },
+    "1h": {
+     "status": "missed",
+     "note": "no reading was taken in time"
     }
    }
   },
@@ -772,6 +904,10 @@
      },
      "status": "done",
      "from": "legacy"
+    },
+    "1h": {
+     "status": "missed",
+     "note": "no reading was taken in time"
     }
    }
   },
@@ -798,6 +934,45 @@
      },
      "status": "done",
      "from": "legacy"
+    },
+    "1h": {
+     "status": "missed",
+     "note": "no reading was taken in time"
+    },
+    "1d": {
+     "status": "missed",
+     "note": "no reading was taken in time"
+    },
+    "7d": {
+     "at": "2026-12-13T05:31:03+00:00",
+     "age_h": 282.5,
+     "metrics": {
+      "reach": 2,
+      "likes": 1,
+      "comments": 0,
+      "saved": 0,
+      "shares": 0,
+      "views": 6,
+      "total_interactions": 1,
+      "profile_visits": 0,
+      "profile_activity": 0,
+      "follows": 0,
+      "reposts": 0
+     },
+     "metric_status": {
+      "reach": "measured",
+      "likes": "measured",
+      "comments": "measured",
+      "saved": "measured",
+      "shares": "measured",
+      "views": "measured",
+      "total_interactions": "measured",
+      "profile_visits": "measured",
+      "profile_activity": "measured",
+      "follows": "measured",
+      "reposts": "measured"
+     },
+     "status": "done"
     }
    }
   },
@@ -824,6 +999,45 @@
      },
      "status": "done",
      "from": "legacy"
+    },
+    "1h": {
+     "status": "missed",
+     "note": "no reading was taken in time"
+    },
+    "1d": {
+     "status": "missed",
+     "note": "no reading was taken in time"
+    },
+    "7d": {
+     "at": "2026-12-13T05:31:04+00:00",
+     "age_h": 283.1,
+     "metrics": {
+      "reach": 1,
+      "likes": 1,
+      "comments": 0,
+      "saved": 0,
+      "shares": 0,
+      "views": 10,
+      "total_interactions": 1,
+      "profile_visits": 1,
+      "profile_activity": 0,
+      "follows": 0,
+      "reposts": 0
+     },
+     "metric_status": {
+      "reach": "measured",
+      "likes": "measured",
+      "comments": "measured",
+      "saved": "measured",
+      "shares": "measured",
+      "views": "measured",
+      "total_interactions": "measured",
+      "profile_visits": "measured",
+      "profile_activity": "measured",
+      "follows": "measured",
+      "reposts": "measured"
+     },
+     "status": "done"
     }
    }
   },
@@ -850,6 +1064,45 @@
      },
      "status": "done",
      "from": "legacy"
+    },
+    "1h": {
+     "status": "missed",
+     "note": "no reading was taken in time"
+    },
+    "1d": {
+     "status": "missed",
+     "note": "no reading was taken in time"
+    },
+    "7d": {
+     "at": "2026-12-13T05:31:05+00:00",
+     "age_h": 283.2,
+     "metrics": {
+      "reach": 3,
+      "likes": 2,
+      "comments": 0,
+      "saved": 0,
+      "shares": 0,
+      "views": 7,
+      "total_interactions": 2,
+      "profile_visits": 0,
+      "profile_activity": 0,
+      "follows": 0,
+      "reposts": 0
+     },
+     "metric_status": {
+      "reach": "measured",
+      "likes": "measured",
+      "comments": "measured",
+      "saved": "measured",
+      "shares": "measured",
+      "views": "measured",
+      "total_interactions": "measured",
+      "profile_visits": "measured",
+      "profile_activity": "measured",
+      "follows": "measured",
+      "reposts": "measured"
+     },
+     "status": "done"
     }
    }
   },
@@ -904,6 +1157,10 @@
      },
      "status": "done",
      "from": "legacy"
+    },
+    "1h": {
+     "status": "missed",
+     "note": "no reading was taken in time"
     }
    }
   },
@@ -958,6 +1215,10 @@
      },
      "status": "done",
      "from": "legacy"
+    },
+    "1h": {
+     "status": "missed",
+     "note": "no reading was taken in time"
     }
    }
   },
@@ -1012,6 +1273,10 @@
      },
      "status": "done",
      "from": "legacy"
+    },
+    "1h": {
+     "status": "missed",
+     "note": "no reading was taken in time"
     }
    }
   },
@@ -1066,6 +1331,10 @@
      },
      "status": "done",
      "from": "legacy"
+    },
+    "1h": {
+     "status": "missed",
+     "note": "no reading was taken in time"
     }
    }
   },
@@ -1120,6 +1389,10 @@
      },
      "status": "done",
      "from": "legacy"
+    },
+    "1h": {
+     "status": "missed",
+     "note": "no reading was taken in time"
     }
    }
   },
@@ -1174,6 +1447,10 @@
      },
      "status": "done",
      "from": "legacy"
+    },
+    "1h": {
+     "status": "missed",
+     "note": "no reading was taken in time"
     }
    }
   },
@@ -1228,6 +1505,10 @@
      },
      "status": "done",
      "from": "legacy"
+    },
+    "1h": {
+     "status": "missed",
+     "note": "no reading was taken in time"
     }
    }
   },
@@ -1282,6 +1563,10 @@
      },
      "status": "done",
      "from": "legacy"
+    },
+    "1h": {
+     "status": "missed",
+     "note": "no reading was taken in time"
     }
    }
   },
@@ -1336,6 +1621,10 @@
      },
      "status": "done",
      "from": "legacy"
+    },
+    "1h": {
+     "status": "missed",
+     "note": "no reading was taken in time"
     }
    }
   },
@@ -1390,6 +1679,10 @@
      },
      "status": "done",
      "from": "legacy"
+    },
+    "1h": {
+     "status": "missed",
+     "note": "no reading was taken in time"
     }
    }
   },
@@ -1444,6 +1737,10 @@
      },
      "status": "done",
      "from": "legacy"
+    },
+    "1h": {
+     "status": "missed",
+     "note": "no reading was taken in time"
     }
    }
   },
@@ -1486,6 +1783,10 @@
      },
      "status": "done",
      "from": "legacy"
+    },
+    "1h": {
+     "status": "missed",
+     "note": "no reading was taken in time"
     }
    }
   },
@@ -1528,6 +1829,10 @@
      },
      "status": "done",
      "from": "legacy"
+    },
+    "1h": {
+     "status": "missed",
+     "note": "no reading was taken in time"
     }
    }
   },
@@ -1570,6 +1875,10 @@
      },
      "status": "done",
      "from": "legacy"
+    },
+    "1h": {
+     "status": "missed",
+     "note": "no reading was taken in time"
     }
    }
   },
@@ -1612,6 +1921,10 @@
      },
      "status": "done",
      "from": "legacy"
+    },
+    "1h": {
+     "status": "missed",
+     "note": "no reading was taken in time"
     }
    }
   },
@@ -1654,6 +1967,10 @@
      },
      "status": "done",
      "from": "legacy"
+    },
+    "1h": {
+     "status": "missed",
+     "note": "no reading was taken in time"
     }
    }
   },
@@ -1696,6 +2013,10 @@
      },
      "status": "done",
      "from": "legacy"
+    },
+    "1h": {
+     "status": "missed",
+     "note": "no reading was taken in time"
     }
    }
   },
@@ -1738,6 +2059,10 @@
      },
      "status": "done",
      "from": "legacy"
+    },
+    "1h": {
+     "status": "missed",
+     "note": "no reading was taken in time"
     }
    }
   },
@@ -1780,6 +2105,10 @@
      },
      "status": "done",
      "from": "legacy"
+    },
+    "1h": {
+     "status": "missed",
+     "note": "no reading was taken in time"
     }
    }
   },
@@ -1822,6 +2151,10 @@
      },
      "status": "done",
      "from": "legacy"
+    },
+    "1h": {
+     "status": "missed",
+     "note": "no reading was taken in time"
     }
    }
   },
@@ -1848,6 +2181,14 @@
      },
      "status": "done",
      "from": "legacy"
+    },
+    "1h": {
+     "status": "missed",
+     "note": "no reading was taken in time"
+    },
+    "1d": {
+     "status": "missed",
+     "note": "no reading was taken in time"
     }
    }
   },
@@ -1890,6 +2231,10 @@
      },
      "status": "done",
      "from": "legacy"
+    },
+    "1h": {
+     "status": "missed",
+     "note": "no reading was taken in time"
     }
    }
   },
@@ -1932,6 +2277,10 @@
      },
      "status": "done",
      "from": "legacy"
+    },
+    "1h": {
+     "status": "missed",
+     "note": "no reading was taken in time"
     }
    }
   },
@@ -1950,6 +2299,41 @@
      },
      "status": "done",
      "from": "legacy"
+    },
+    "1h": {
+     "status": "missed",
+     "note": "no reading was taken in time"
+    },
+    "3d": {
+     "at": "2026-12-13T05:31:03+00:00",
+     "age_h": 86.0,
+     "metrics": {
+      "views": 143,
+      "reach": 117,
+      "likes": 2,
+      "comments": 0,
+      "saved": 0,
+      "shares": 0,
+      "ig_reels_avg_watch_time": 8443,
+      "total_interactions": 2,
+      "ig_reels_video_view_total_time": 1080789,
+      "reposts": 0,
+      "reels_skip_rate": 37.3
+     },
+     "metric_status": {
+      "views": "measured",
+      "reach": "measured",
+      "likes": "measured",
+      "comments": "measured",
+      "saved": "measured",
+      "shares": "measured",
+      "ig_reels_avg_watch_time": "measured",
+      "total_interactions": "measured",
+      "ig_reels_video_view_total_time": "measured",
+      "reposts": "measured",
+      "reels_skip_rate": "measured"
+     },
+     "status": "done"
     }
    }
   },
@@ -1968,6 +2352,41 @@
      },
      "status": "done",
      "from": "legacy"
+    },
+    "1h": {
+     "status": "missed",
+     "note": "no reading was taken in time"
+    },
+    "3d": {
+     "at": "2026-12-13T05:31:02+00:00",
+     "age_h": 75.1,
+     "metrics": {
+      "views": 40,
+      "reach": 26,
+      "likes": 2,
+      "comments": 0,
+      "saved": 0,
+      "shares": 0,
+      "ig_reels_avg_watch_time": 4034,
+      "total_interactions": 2,
+      "ig_reels_video_view_total_time": 153311,
+      "reposts": 0,
+      "reels_skip_rate": 68.6
+     },
+     "metric_status": {
+      "views": "measured",
+      "reach": "measured",
+      "likes": "measured",
+      "comments": "measured",
+      "saved": "measured",
+      "shares": "measured",
+      "ig_reels_avg_watch_time": "measured",
+      "total_interactions": "measured",
+      "ig_reels_video_view_total_time": "measured",
+      "reposts": "measured",
+      "reels_skip_rate": "measured"
+     },
+     "status": "done"
     }
    }
   },
@@ -1986,6 +2405,10 @@
      },
      "status": "done",
      "from": "legacy"
+    },
+    "1h": {
+     "status": "missed",
+     "note": "no reading was taken in time"
     }
    }
   },
@@ -2004,6 +2427,10 @@
      },
      "status": "done",
      "from": "legacy"
+    },
+    "1h": {
+     "status": "missed",
+     "note": "no reading was taken in time"
     }
    }
   },
@@ -2022,9 +2449,74 @@
      },
      "status": "done",
      "from": "legacy"
+    },
+    "1h": {
+     "status": "missed",
+     "note": "no reading was taken in time"
+    }
+   }
+  },
+  "18060446543583953": {
+   "posted_at": "2026-12-12T15:30:41+00:00",
+   "kind": "feed",
+   "checkpoints": {
+    "1h": {
+     "status": "missed",
+     "note": "no reading was taken in time"
+    }
+   }
+  },
+  "18124785923591526": {
+   "posted_at": "2026-12-12T08:09:45+00:00",
+   "kind": "reel",
+   "checkpoints": {
+    "1h": {
+     "status": "missed",
+     "note": "no reading was taken in time"
+    }
+   }
+  },
+  "18128578615923384": {
+   "posted_at": "2026-12-11T15:30:36+00:00",
+   "kind": "reel",
+   "checkpoints": {
+    "1h": {
+     "status": "missed",
+     "note": "no reading was taken in time"
+    },
+    "1d": {
+     "at": "2026-12-13T05:31:01+00:00",
+     "age_h": 38.0,
+     "metrics": {
+      "views": 193,
+      "reach": 156,
+      "likes": 6,
+      "comments": 0,
+      "saved": 0,
+      "shares": 0,
+      "ig_reels_avg_watch_time": 8109,
+      "total_interactions": 6,
+      "ig_reels_video_view_total_time": 1362395,
+      "reposts": 0,
+      "reels_skip_rate": 44.8
+     },
+     "metric_status": {
+      "views": "measured",
+      "reach": "measured",
+      "likes": "measured",
+      "comments": "measured",
+      "saved": "measured",
+      "shares": "measured",
+      "ig_reels_avg_watch_time": "measured",
+      "total_interactions": "measured",
+      "ig_reels_video_view_total_time": "measured",
+      "reposts": "measured",
+      "reels_skip_rate": "measured"
+     },
+     "status": "done"
     }
    }
   }
  },
- "updated": "2026-12-13T05:15:50+00:00"
+ "updated": "2026-12-13T05:31:08+00:00"
 }

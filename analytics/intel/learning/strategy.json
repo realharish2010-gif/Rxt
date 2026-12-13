@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "version": "20261213",
- "reels_used": 25,
+ "reels_used": 26,
  "levers": {},
  "tests": [
   {
@@ -11,12 +11,7 @@
   },
   {
    "lever": "hook_type",
-   "option": "bold claim or hot take",
-   "reels_so_far": 0
-  },
-  {
-   "lever": "structure",
-   "option": "mini story with a twist",
+   "option": "shocking number",
    "reels_so_far": 0
   },
   {
@@ -25,13 +20,18 @@
    "reels_so_far": 0
   },
   {
-   "lever": "cta_type",
-   "option": "question to comment",
+   "lever": "structure",
+   "option": "list or steps",
    "reels_so_far": 0
   },
   {
    "lever": "cta_type",
    "option": "follow",
+   "reels_so_far": 0
+  },
+  {
+   "lever": "cta_type",
+   "option": "save",
    "reels_so_far": 0
   }
  ],
@@ -65,6 +65,10 @@
    "levers": []
   },
   "survive-the-month": {
+   "reels": 1,
+   "levers": []
+  },
+  "time-traveller": {
    "reels": 1,
    "levers": []
   },
@@ -105,9 +109,9 @@
    "hook": "₹100 a day doesn't sound like much… until year 20 😳 Would you have guessed ₹1 crore? Tag someone who needs to start toda",
    "genre": null,
    "x": 29.83,
-   "hook_type": null,
-   "structure": null,
-   "cta_type": null,
+   "hook_type": "shocking number",
+   "structure": "reveal or countdown",
+   "cta_type": "share or tag a friend",
    "length_band": null
   },
   {
@@ -152,5 +156,5 @@
   }
  ],
  "explore_share": 0.33,
- "updated": "2026-12-13T05:18:35+00:00"
+ "updated": "2026-12-13T05:31:44+00:00"
 }
