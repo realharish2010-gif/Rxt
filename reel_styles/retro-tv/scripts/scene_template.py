@@ -33,7 +33,7 @@ with D.place("gameshow"):
     retro.studio()          # the real studio around the set: truss, lamps, audience, camera, tape marks
     retro.lights(hero=(0, 1.5, 1.6), power=1.3)
     b1 = hero(loc=(0, 1.5, 0))
-    b1.pose(1, F(10), bob=1, wave=0.5)
+    b1.pose(1, FRAMES, bob=1, wave=0.5)
     b1.mood("grin", 1)
     b1.finish(FRAMES)
 

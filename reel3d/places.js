@@ -116,9 +116,9 @@ export function street(g, {seed = 4, houses = 9} = {}) {
 /** A park in daylight: grass, a path, benches, round trees, a pond, lamp posts. */
 export function park(g, {seed = 5} = {}) {
   const r = rng(seed);
-  cyl(g, 30, .1, [0, -.12, -8], std(0x7ac77f), 32);
-  box(g, [3, .04, 40], [0, -.06, -8], std(0xd9c7a3));
-  cyl(g, 5, .06, [-9, -.06, -12], std(0x5fb3d9, {roughness: .2}), 24);
+  cyl(g, 30, .1, [0, -.106, -8], std(0x7ac77f), 32);   // grass, path and pond sit just above the global ground (-.01)
+  box(g, [3, .1, 40], [0, -.103, -8], std(0xd9c7a3));
+  cyl(g, 5, .1, [-9, -.102, -12], std(0x5fb3d9, {roughness: .2}), 24);
   for (let i = 0; i < 16; i++) {
     const x = (r() < .5 ? -1 : 1) * (5 + r() * 18), z = -2 - r() * 26;
     cyl(g, .25, 1.6, [x, 0, z], std(0x6b4428)); const top = new THREE.Mesh(new THREE.IcosahedronGeometry(1.4 + r(), 0), std([0x2e8b4f, 0x4aa35a, 0x3f7f45][i % 3]));

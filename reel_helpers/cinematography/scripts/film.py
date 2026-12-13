@@ -334,8 +334,14 @@ class Director:
         self.shots = shots
         for sh in shots:
             sh.f0, sh.f1 = self.frame(sh.t0), self.frame(sh.t1) - 1
-        shots[-1].f1 = self.frames
         problems, notes = [], []
+        last = shots[-1]
+        if self.frames - last.f1 > 3:
+            problems.append(f"the last shot ends at {last.t1}s but the Reel runs {self.frames / FPS:.1f}s: "
+                            f"end the last shot at the Reel's duration (it was stretched to fill)")
+        if last.f1 != self.frames:
+            last.f1 = self.frames
+            last.t1 = round(self.frames / FPS, 2)       # report the endpoint that is actually rendered
         if shots[0].f0 != 1:
             problems.append(f"the first shot must start at 0.0 s (starts at {shots[0].t0})")
             shots[0].f0 = 1
@@ -429,7 +435,10 @@ class Director:
                 camd.lens = ln; camd.keyframe_insert("lens", frame=f)
                 # focus: the latest rack target, eased over 0.5 s
                 fp = focus_pts[0][1]
-                for (fr, pt), (fr0, pt0) in zip(focus_pts[1:], focus_pts[:-1]):
+                if sh.focus is None and sh.subject is not None:
+                    fp = fp + off            # default focus rides with a tracked subject
+                pts = [(focus_pts[0][0], fp)] + focus_pts[1:]   # a rack starts from where focus is
+                for (fr, pt), (fr0, pt0) in zip(pts[1:], pts[:-1]):
                     if f >= fr:
                         w = smoother((f - fr) / 15)
                         fp = pt0.lerp(pt, w)

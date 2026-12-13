@@ -34,7 +34,7 @@ with D.place("street"):
     kit.hero_lights(hero=(-0.9, 1.2, 1.5))
     b1 = hero(loc=(-0.9, 1.2, 0))
     b1.hop(20)
-    b1.pose(1, F(10), bob=1)
+    b1.pose(1, FRAMES, bob=1)
     b1.mood("happy", 1); b1.mood("shocked", F(6))
     b1.finish(FRAMES)
 

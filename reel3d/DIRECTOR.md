@@ -282,9 +282,11 @@ Tools (import them like world.js):
   film.py (sizes establishing wide full medium close ecu; angles eye low worm high top ots; moves
   dolly_in dolly_out truck_* arc_* crane_* pedestal_* tilt_* pan_* dolly_zoom track, two with `+`;
   into cut match whip_left whip_right dip push; `rack`, `roll`, `yaw`, `frame`, `pos`/`look`).
-  Call `D.at(t)` first thing in `frame(t)`: it sets the camera, the visible place, the sky, the
-  focus and the transition effects, so don't set the camera yourself. `D.check(duration)` returns
-  the problems (log it and fix until it is empty).
+  Put all character posing in one `animate(t)` function (a pure function of t) and call
+  `D.at(t, animate)` first thing in `frame(t)`: it poses the characters at the shot's start to frame
+  the shot, then at t, and sets the camera, the visible place, the sky, the focus and the
+  transition effects, so don't set the camera yourself. `D.check(duration)` returns the problems
+  (log it and fix until it is empty; the last shot must end at the duration).
 - `const P = await import('/reel3d/places.js')`: ready toon places to dress and extend:
   `P.bedroom`, `P.office`, `P.shop`, `P.street`, `P.park` (each fills a place group and returns
   `{stage, sky}`; a Buddy stands at `stage` with its centre 1.45 above it). Build other places the

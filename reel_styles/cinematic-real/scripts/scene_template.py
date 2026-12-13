@@ -33,7 +33,7 @@ with D.place("home", exposure=-0.3, bounds=((-3.2, -3.9, 0), (3.2, 5.9, 3.05))):
     real.B.flush("fg")
     real.lights(hero=(-0.9, 3.5, 0.9), power=0.5)
     b1 = hero(loc=(-0.9, 3.5, 0), rz=0.4)
-    b1.pose(1, F(10), bob=0.6, lean=0.2)
+    b1.pose(1, FRAMES, bob=0.6, lean=0.2)
     b1.mood("worried", 1)
     b1.finish(FRAMES)
 

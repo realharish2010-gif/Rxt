@@ -28,11 +28,11 @@ def hero(**kw):         # the same buddy in every place: same arguments every ti
 
 
 # --- PLACE 1 (the alley is one example) ---
-with D.place("alley", bounds=((-3.2, -9, 0), (3.2, 60, 20))):
-    noir.alley(frames=FRAMES, lamps=2)
+with D.place("alley", exposure=0.25, bounds=((-3.2, -9, 0), (3.2, 60, 20))):
+    noir.alley(frames=FRAMES, lamps=3)
     noir.lights(hero=(-0.6, 1.4, 1.5))
     b1 = hero(loc=(-0.6, 1.4, 0))
-    b1.pose(1, F(10), bob=0.6)
+    b1.pose(1, FRAMES, bob=0.6)
     b1.mood("smug", 1)
     b1.finish(FRAMES)
 
@@ -62,7 +62,7 @@ with D.place("office", bounds=((-3.4, -3.5, 0), (3.4, 4.3, 3.1))):
 # --- SHOTS (cover the whole Reel; cut on the story's beats) ---
 D.shot(0.0, 3.5, "alley", b1, size="full", angle="low", move="dolly_in")
 D.shot(3.5, 6.5, "alley", b1, size="close", move="static", rack=[(5.0, (0, 8, 2))], focus=None)
-D.shot(6.5, 10.0, "alley", b1, size="wide", angle="high", move="crane_up")
+D.shot(6.5, 10.0, "alley", b1, size="wide", angle="eye", move="crane_up")
 D.shot(10.0, 14.0, "office", b2, size="medium", angle="eye", move="dolly_in", into="dip")
 D.shot(14.0, 17.0, "office", b2, size="close", angle="low", move="arc_left", roll=7)
 D.shot(17.0, 20.0, "alley", b1, size="full", angle="low", move="dolly_in", into="dip")   # loops to frame 1
