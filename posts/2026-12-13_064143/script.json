@@ -1,0 +1,330 @@
+{
+  "topic": "Free delivery that isn't free: padding a cart to dodge a delivery fee",
+  "scenes": [
+    {
+      "type": "hook",
+      "say": "FREE DELIVERY COST ME ₹150",
+      "text": "FREE DELIVERY COST ME ₹150"
+    },
+    {
+      "type": "statement",
+      "say": "FREE DELIVERY",
+      "text": "FREE DELIVERY"
+    },
+    {
+      "type": "statement",
+      "say": "COST ME ₹150",
+      "text": "COST ME ₹150"
+    },
+    {
+      "type": "statement",
+      "say": "₹349",
+      "text": "₹349"
+    },
+    {
+      "type": "statement",
+      "say": "of dal and atta",
+      "text": "of dal and atta"
+    },
+    {
+      "type": "statement",
+      "say": "+ ₹49 delivery fee",
+      "text": "+ ₹49 delivery fee"
+    },
+    {
+      "type": "statement",
+      "say": "Flatmate says:",
+      "text": "Flatmate says:"
+    },
+    {
+      "type": "statement",
+      "say": "Add ₹150 more!",
+      "text": "Add ₹150 more!"
+    },
+    {
+      "type": "statement",
+      "say": "Free above ₹499",
+      "text": "Free above ₹499"
+    },
+    {
+      "type": "statement",
+      "say": "Chips ₹70 + noodles ₹45 + choco ₹35",
+      "text": "Chips ₹70 + noodles ₹45 + choco ₹35"
+    },
+    {
+      "type": "statement",
+      "say": "Saved ₹49!",
+      "text": "Saved ₹49!"
+    },
+    {
+      "type": "statement",
+      "say": "Next night...",
+      "text": "Next night..."
+    },
+    {
+      "type": "statement",
+      "say": "Flatmate ate every snack",
+      "text": "Flatmate ate every snack"
+    },
+    {
+      "type": "statement",
+      "say": "₹150 spent",
+      "text": "₹150 spent"
+    },
+    {
+      "type": "statement",
+      "say": "to save ₹49",
+      "text": "to save ₹49"
+    },
+    {
+      "type": "statement",
+      "say": "Pay the ₹49.",
+      "text": "Pay the ₹49."
+    },
+    {
+      "type": "statement",
+      "say": "Follow RXT",
+      "text": "Follow RXT"
+    },
+    {
+      "type": "statement",
+      "say": "for better financial health",
+      "text": "for better financial health"
+    },
+    {
+      "type": "statement",
+      "say": "Tag your 'add one more' friend",
+      "text": "Tag your 'add one more' friend"
+    },
+    {
+      "type": "cta",
+      "say": "Follow RXT for better financial health",
+      "text": "Follow RXT for better financial health"
+    },
+    {
+      "type": "voiceover",
+      "say": "Free delivery cost me one hundred fifty rupees.",
+      "text": ""
+    },
+    {
+      "type": "voiceover",
+      "say": "Dal and atta, three hundred forty-nine.",
+      "text": ""
+    },
+    {
+      "type": "voiceover",
+      "say": "Flatmate says, add one hundred fifty. Delivery's free!",
+      "text": ""
+    },
+    {
+      "type": "voiceover",
+      "say": "Flatmate ate every snack.",
+      "text": ""
+    },
+    {
+      "type": "voiceover",
+      "say": "One hundred fifty to save forty-nine. Just pay the fee.",
+      "text": ""
+    },
+    {
+      "type": "voiceover",
+      "say": "Follow RXT for better financial health.",
+      "text": ""
+    }
+  ],
+  "caption": "Who is your 'add one more item, delivery is free' friend? 👇\nDal and atta ₹349 + a ₹49 delivery fee. Chips ₹70 + noodles ₹45 + choco ₹35 = ₹150 of snacks just to dodge it. ₹150 spent to save ₹49.\nFree delivery isn't free if you buy things you didn't need. Educational only.\n#relatablemoney #moneytips #savingmoney #personalfinanceindia #rxt",
+  "format": "Relatable skit",
+  "meta": {
+    "topic": "Free delivery that isn't free: padding a cart to dodge a delivery fee",
+    "format": "Relatable skit",
+    "idea": "Buddy pads his ₹349 dal-and-atta order with ₹150 of snacks to dodge a ₹49 delivery fee, then his flatmate eats every snack: he paid ₹150 to save ₹49.",
+    "spine": "Buddy only wants dal and atta, BUT delivery adds a ₹49 fee, SO he grumbles at the cart. His flatmate says add ₹150 more and delivery is free, SO Buddy adds chips, noodles and choco and cheers that he saved ₹49. BUT the next night the flatmate eats every snack, SO Buddy has spent ₹150 to save ₹49 and has no snacks to show for it. SO next time he just pays the ₹49 fee.",
+    "hook": "FREE DELIVERY COST ME ₹150",
+    "on_screen": [
+      "FREE DELIVERY",
+      "COST ME ₹150",
+      "₹349",
+      "of dal and atta",
+      "+ ₹49 delivery fee",
+      "Flatmate says:",
+      "Add ₹150 more!",
+      "Free above ₹499",
+      "Chips ₹70 + noodles ₹45 + choco ₹35",
+      "Saved ₹49!",
+      "Next night...",
+      "Flatmate ate every snack",
+      "₹150 spent",
+      "to save ₹49",
+      "Pay the ₹49.",
+      "Follow RXT",
+      "for better financial health",
+      "Tag your 'add one more' friend"
+    ],
+    "cta": "Follow RXT for better financial health",
+    "caption": "Who is your 'add one more item, delivery is free' friend? 👇\nDal and atta ₹349 + a ₹49 delivery fee. Chips ₹70 + noodles ₹45 + choco ₹35 = ₹150 of snacks just to dodge it. ₹150 spent to save ₹49.\nFree delivery isn't free if you buy things you didn't need. Educational only.\n#relatablemoney #moneytips #savingmoney #personalfinanceindia #rxt",
+    "set": "A rented-flat kitchen at night: green-tiled splashback, steel gas stove with a pressure cooker, steel dabbas on a wall shelf, a barred window onto a dark lane with a streetlamp glow, a quilted-cover fridge, a laptop glowing on the granite counter.",
+    "idea_scores": [
+      {
+        "concept": "Free-delivery trap skit: Buddy pads a ₹349 grocery cart with ₹150 of snacks to dodge a ₹49 fee; the flatmate eats every snack.",
+        "scores": {
+          "past_results": 6,
+          "audience_relevance": 9,
+          "trend_fit": 8,
+          "shareability": 9,
+          "save_value": 6,
+          "educational_value": 7,
+          "brand_fit": 8,
+          "growth_potential": 8
+        },
+        "total": 61,
+        "reason": "Everyone has padded a cart for free delivery, and a flatmate eating the snacks is a tag-a-friend punchline. Clearly different from the bill-splitting skit and the late-night-cart checklist. Past results: relatable everyday-food hooks did best (1420 views); no data for this exact angle."
+      },
+      {
+        "concept": "Bank of Autopay: Buddy confronts a deadpan clerk about five forgotten subscriptions.",
+        "scores": {
+          "past_results": 4,
+          "audience_relevance": 8,
+          "trend_fit": 8,
+          "shareability": 8,
+          "save_value": 6,
+          "educational_value": 7,
+          "brand_fit": 7,
+          "growth_potential": 7
+        },
+        "total": 55,
+        "reason": "Strong trend fit, but the subscriptions topic was covered recently and it needs a second, prop-heavy set."
+      },
+      {
+        "concept": "'I'll pay you back' skit: a friend keeps dodging a ₹500 loan and Buddy sends a polite reminder.",
+        "scores": {
+          "past_results": 4,
+          "audience_relevance": 9,
+          "trend_fit": 6,
+          "shareability": 8,
+          "save_value": 4,
+          "educational_value": 5,
+          "brand_fit": 6,
+          "growth_potential": 6
+        },
+        "total": 48,
+        "reason": "Relatable, but it overlaps the recent 'lend only what you'd gift' hot take and its smart move is weaker."
+      }
+    ],
+    "levers": {
+      "hook_type": "shocking number",
+      "structure": "skit with a twist (what you save vs what you spend)",
+      "cta_type": "share or tag a friend, then follow",
+      "test": "length under 20 s (19.8 s)",
+      "opportunity": null
+    },
+    "timeline": {
+      "duration": 19.95,
+      "bpm": 80,
+      "music": {
+        "track": "blessed"
+      },
+      "cover": 1.4,
+      "events": [
+        {
+          "t": 0.0,
+          "kind": "impact",
+          "gain": 0.7
+        },
+        {
+          "t": 0.95,
+          "kind": "impact"
+        },
+        {
+          "t": 3.4,
+          "kind": "pop"
+        },
+        {
+          "t": 4.0,
+          "kind": "buzz",
+          "gain": 0.6
+        },
+        {
+          "t": 5.4,
+          "kind": "whoosh"
+        },
+        {
+          "t": 6.7,
+          "kind": "pop"
+        },
+        {
+          "t": 7.6,
+          "kind": "ding"
+        },
+        {
+          "t": 9.6,
+          "kind": "pop"
+        },
+        {
+          "t": 9.9,
+          "kind": "pop"
+        },
+        {
+          "t": 10.2,
+          "kind": "pop"
+        },
+        {
+          "t": 10.4,
+          "kind": "cash"
+        },
+        {
+          "t": 11.85,
+          "kind": "scratch",
+          "gain": 0.7
+        },
+        {
+          "t": 12.5,
+          "kind": "boing"
+        },
+        {
+          "t": 14.1,
+          "kind": "thunk"
+        },
+        {
+          "t": 14.8,
+          "kind": "sad",
+          "gain": 0.7
+        },
+        {
+          "t": 15.5,
+          "kind": "clink"
+        },
+        {
+          "t": 17.3,
+          "kind": "ding",
+          "gain": 0.8
+        }
+      ],
+      "voice": [
+        {
+          "t": 0.2,
+          "say": "Free delivery cost me one hundred fifty rupees."
+        },
+        {
+          "t": 3.4,
+          "say": "Dal and atta, three hundred forty-nine."
+        },
+        {
+          "t": 6.2,
+          "say": "Flatmate says, add one hundred fifty. Delivery's free!"
+        },
+        {
+          "t": 12.0,
+          "say": "Flatmate ate every snack."
+        },
+        {
+          "t": 14.0,
+          "say": "One hundred fifty to save forty-nine. Just pay the fee."
+        },
+        {
+          "t": 17.3,
+          "say": "Follow RXT for better financial health."
+        }
+      ]
+    }
+  }
+}

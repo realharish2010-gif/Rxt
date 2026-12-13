@@ -1016,5 +1016,25 @@
     "local_day": "2026-12-12",
     "slot": "evening",
     "post_time": "21:00"
+  },
+  {
+    "day": "2026-12-13",
+    "topic": "Free delivery that isn't free: padding a cart to dodge a delivery fee",
+    "template": "reel",
+    "content_type": "worked example with numbers",
+    "hook_style": "bold clear statement",
+    "topic_area": "money habits and mindset",
+    "angle": "educational",
+    "format": "reel",
+    "hook": "FREE DELIVERY COST ME \u20b9150",
+    "local_day": "2026-12-13",
+    "reel_genre": "relatable-skit",
+    "reel_visual_style": "cinematic-real",
+    "reel_style_by": "genre",
+    "reel_engine": "blender",
+    "reel_director": "claude",
+    "reel_format": "Relatable skit",
+    "slot": "midday",
+    "post_time": "12:30"
   }
 ]
