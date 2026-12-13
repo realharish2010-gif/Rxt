@@ -45,7 +45,7 @@ FACTORS = {  # name: (weight, observed or predicted)
     "instagram_relevance": (1.0, "predicted"), "popularity": (1.5, "observed"), "momentum": (1.5, "observed"),
     "audience_relevance": (1.2, "predicted"), "shareability": (1.2, "predicted"), "save_potential": (0.8, "predicted"),
     "retention_potential": (1.2, "predicted"), "brand_compatibility": (1.2, "predicted"),
-    "freshness": (1.0, "observed"), "ease_of_adaptation": (1.0, "predicted"),
+    "freshness": (1.0, "predicted"), "ease_of_adaptation": (1.0, "predicted"),
 }
 
 
@@ -227,6 +227,8 @@ def refresh(force=False):
     last = cat.get("researched_at")
     if not force and last and store.now() - dt.datetime.fromisoformat(last) < dt.timedelta(hours=s["every_hours"]):
         print(f"Trend research is fresh (last {last}); next in {s['every_hours']} h")
+        if store.load(OPPS).get("generated_for") != last:  # the ideas step failed last time: retry only that
+            opportunities(cat)
         return
     if not os.environ.get("GEMINI_API_KEY"):
         store.mark("trends", False, "GEMINI_API_KEY not set")
@@ -234,7 +236,10 @@ def refresh(force=False):
     today, errors = store.iso(), []
     # observed
     hits = []
-    if os.environ.get("IG_TOKEN") and os.environ.get("IG_USER_ID"):
+    from . import collect
+    if collect.paused_until():
+        errors.append(f"Instagram: skipped, paused until {collect.paused_until()} (Instagram was limiting us)")
+    elif os.environ.get("IG_TOKEN") and os.environ.get("IG_USER_ID"):
         try:
             reels, errs = account_reels(s["accounts"], len(s["accounts"]), cat.setdefault("paused", {}))
             errors += errs
@@ -243,6 +248,8 @@ def refresh(force=False):
             cat["accounts_checked"] = sorted({m["account"] for m in reels})
         except learning.GraphError as e:
             errors.append(f"Instagram: {e}")
+            if any(b in str(e).lower() for b in collect.BLOCKED):
+                collect.pause(str(e))  # same 6-hour pause the collector uses, so posting is not affected
     tags = classify_hits(hits, fmts) if hits else {}
     for m in hits:
         t = tags.get(m["id"]) or {}
@@ -272,8 +279,14 @@ def refresh(force=False):
             f["stage_hint"] = r.get("stage_hint")
             src = next((x for x in sources if r.get("source_title") and x.get("title") and
                         r["source_title"].lower()[:30] in x["title"].lower()), sources[0] if sources else {})
-            f["evidence"].append({"kind": "reported", "date": today, "claim": r.get("evidence"),
-                                  "source": src.get("title") or r.get("source_title"), "url": src.get("url")})
+            ev = {"kind": "reported", "date": today, "claim": r.get("evidence"),
+                  "source": src.get("title") or r.get("source_title"), "url": src.get("url")}
+            same = next((e for e in f["evidence"] if e["kind"] == "reported" and e.get("url") == ev["url"]
+                         and (e.get("claim") or "").strip().lower() == (ev["claim"] or "").strip().lower()), None)
+            if same:  # the same article saying the same thing is not new evidence
+                same["last_checked"] = today
+            else:
+                f["evidence"].append(ev)
         cat["sources_last_run"] = sources[:20]
     except Exception as e:
         errors.append(f"Web research: {e}")
@@ -327,6 +340,7 @@ def opportunities(cat=None):
     pool.sort(key=lambda f: f["score"], reverse=True)
     pick = pool[:max(0, s["opportunities"] - len(open_))]
     if not pick:
+        opp["generated_for"] = cat.get("researched_at")
         store.save(OPPS, opp)
         return
     strategy = store.load("learning/strategy.json")
@@ -357,15 +371,16 @@ direction that works in any of our styles, max 40 words>", "caption": "...", "ct
         return
     for fid, o in (got or {}).items():
         f = cat["formats"].get(fid)
-        if not f or not isinstance(o, dict) or len(o.get("hooks") or []) < 3:
+        o = clean_opportunity(o, genres)
+        if fid not in fmt or not f or not o:  # only the formats we asked about, only well-formed ideas
             continue
         items.append({"id": f"{fid}-{now:%Y%m%d}", "format_id": fid, "format": f["name"], "created": store.iso(),
                       "status": "new", "score": f["score"], "stage": f["stage"], "confidence": f.get("confidence"),
                       "why": f.get("why"), "evidence": f["evidence"][-5:], "window": best_slot,
-                      **{k: o.get(k) for k in ("title", "adaptation", "hooks", "script", "direction", "caption", "cta",
-                                               "fits_genres", "shareability_note")},
+                      **o,
                       "label": "AI-generated idea from observed/reported evidence; predicted, not yet tested on RXT"})
     opp["items"] = items[-80:]
+    opp["generated_for"] = cat.get("researched_at")
     store.save(OPPS, opp)
     store.mark("opportunities", True, f"{sum(o['status'] == 'new' for o in items)} open")
 
@@ -374,13 +389,44 @@ def for_genre(genre, k=2):
     """Open opportunities that fit a genre (all genres can use format-agnostic ones)."""
     items = [o for o in store.load(OPPS).get("items", []) if o["status"] == "new"]
     fit = [o for o in items if genre and genre in (o.get("fits_genres") or [])]
-    rest = [o for o in items if o not in fit]
+    rest = [o for o in items if not o.get("fits_genres")]  # never one meant for another genre
     return (sorted(fit, key=lambda o: -(o.get("score") or 0)) + sorted(rest, key=lambda o: -(o.get("score") or 0)))[:k]
 
 
-def mark_used(opp_id, media_or_folder):
+def mark_used(opp_id, media_or_folder, also=()):
+    """Record that a Reel used an opportunity. Returns the opportunity, or None when the id is not one we
+    offered (the model may write anything) or another Reel already used it."""
     opp = store.load(OPPS)
+    mine = {media_or_folder, *also} - {None}
     for o in opp.get("items", []):
-        if o["id"] == opp_id:
-            o.update(status="used", used_at=store.iso(), used_by=media_or_folder)
-    store.save(OPPS, opp)
+        if o["id"] != opp_id:
+            continue
+        if o["status"] == "used":
+            return o if o.get("used_by") in mine else None
+        if o["status"] != "new":
+            return None
+        o.update(status="used", used_at=store.iso(), used_by=media_or_folder)
+        store.save(OPPS, opp)
+        return o
+    return None
+
+
+def clean_opportunity(o, genres):
+    """Keep a model-written idea only if it has the right shape and stays formats-only (no news etc.)."""
+    if not isinstance(o, dict):
+        return None
+    txt = lambda v, n=400: v.strip()[:n] if isinstance(v, str) and v.strip() else None
+    script = o.get("script")
+    if isinstance(script, str):
+        script = [ln for ln in script.split("\n")]
+    out = {
+        "title": txt(o.get("title"), 120), "adaptation": txt(o.get("adaptation")),
+        "hooks": [h for h in (txt(x, 160) for x in (o.get("hooks") if isinstance(o.get("hooks"), list) else [])) if h][:3],
+        "script": [b for b in (txt(x, 200) for x in (script if isinstance(script, list) else [])) if b][:20],
+        "direction": txt(o.get("direction")), "caption": txt(o.get("caption"), 1000), "cta": txt(o.get("cta"), 200),
+        "fits_genres": [g for g in (o.get("fits_genres") if isinstance(o.get("fits_genres"), list) else []) if g in genres],
+        "shareability_note": txt(o.get("shareability_note"), 160),
+    }
+    if not out["title"] or len(out["hooks"]) < 3 or not out["script"] or EXCLUDE.search(json.dumps(out, ensure_ascii=False)):
+        return None
+    return out

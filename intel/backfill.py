@@ -46,8 +46,20 @@ def adopt(db, mid, rec, legacy):
         if got.get("on_screen") or got.get("voiceover"):
             rec.update({k: v for k, v in got.items() if not rec.get(k) or k in ("hook", "cta", "caption")})
             rec["record"] = "full"
+            content.record_opportunity(rec, got, mid, rec["folder"])
     if rec.get("source") == "instagram app" and (legacy.get("reel_genre") or legacy.get("folder")):
         rec["source"] = "bot"
+
+
+def link(db, mid, r, media_type):
+    """Join a legacy post to its content record: by the folder the legacy file names first, and only
+    then by time (attach_caption), so a nearby folder can't claim it."""
+    posts = db.setdefault("posts", {})
+    folder = r.get("folder")
+    if folder and mid not in posts and f"folder:{folder}" in posts:
+        posts[mid] = {**posts.pop(f"folder:{folder}"), "media_id": mid}
+    rec = content.attach_caption(db, mid, r.get("caption"), r.get("permalink"), r.get("posted_at"), media_type)
+    adopt(db, mid, rec, r)
 
 
 def run():
@@ -63,14 +75,11 @@ def run():
         rec = posts.setdefault(mid, {"posted_at": r.get("posted_at"), "kind": k})
         age_h = (r.get("age_days") or 3) * 24
         cp = nearest_checkpoint(age_h) or "3d"
-        if cp in rec.setdefault("checkpoints", {}):
-            continue
-        rec["checkpoints"][cp] = {"at": r.get("measured_at"), "age_h": round(age_h, 1), "metrics": m,
-                                  "metric_status": {x: "measured" for x in m}, "status": "done", "from": "legacy"}
-        added += 1
-        rec_c = content.attach_caption(db, mid, r.get("caption"), r.get("permalink"), r.get("posted_at"),
-                                       "VIDEO" if k == "reel" else "CAROUSEL_ALBUM")
-        adopt(db, mid, rec_c, r)
+        if cp not in rec.setdefault("checkpoints", {}):  # an existing reading is never overwritten
+            rec["checkpoints"][cp] = {"at": r.get("measured_at"), "age_h": round(age_h, 1), "metrics": m,
+                                      "metric_status": {x: "measured" for x in m}, "status": "done", "from": "legacy"}
+            added += 1
+        link(db, mid, r, "VIDEO" if k == "reel" else "CAROUSEL_ALBUM")  # content is joined either way
     for mid, r in _load(LEGACY_VIEWS).items():
         rec = posts.setdefault(mid, {"posted_at": r.get("posted_at"), "kind": "reel"})
         for key, cp in (("views_1d", "1d"), ("views_7d", "7d")):
@@ -83,7 +92,7 @@ def run():
             rec["checkpoints"][cp] = {"at": None, "age_h": round(age_h, 1), "metrics": {"views": r[key]},
                                       "metric_status": {"views": "measured"}, "status": "done", "from": "legacy"}
             added += 1
-        adopt(db, mid, content.attach_caption(db, mid, r.get("caption"), r.get("permalink"), r.get("posted_at"), "VIDEO"), r)
+        link(db, mid, r, "VIDEO")
     store.save(collect.FILE, snaps)
     store.save(content.FILE, db)
     store.mark("backfill", True, f"{added} legacy readings added")

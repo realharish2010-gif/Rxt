@@ -192,7 +192,8 @@ const routes = {
   "GET /api/intel": async ({ env, url }) => {
     const part = url.searchParams.get("part") || "analytics";
     const f = (name, fallback = {}) => file(env, `analytics/intel/${name}`, { json: true, fallback, ttl: 60 });
-    const freshness = await f("freshness.json");
+    // freshness is optional metadata: if it can't be read, the page still shows its data
+    const freshness = await f("freshness.json").catch(() => ({ unavailable: true }));
     if (part === "analytics") {
       const [analysis, content, snapshots, config] = await Promise.all([
         f("analysis.json"), f("content.json"), f("snapshots.json"), file(env, "config.json", { json: true, fallback: {} }),

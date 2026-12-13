@@ -188,6 +188,39 @@ class IntelTest(unittest.TestCase):
         opp = store.load(trends_ig.OPPS)["items"]
         self.assertEqual(len(opp), 1)
         self.assertEqual(trends_ig.for_genre("relatable-skit")[0]["format_id"], "pov-relatable-situation")
+        self.assertEqual(trends_ig.for_genre("hot-take"), [])  # meant for another genre: never offered
+        oid = opp[0]["id"]
+        self.assertIsNone(trends_ig.mark_used("made-up-id", "m1"))
+        self.assertEqual(trends_ig.mark_used(oid, "m1")["format_id"], "pov-relatable-situation")
+        self.assertIsNone(trends_ig.mark_used(oid, "m2"))  # another Reel can't take it over
+        self.assertEqual(store.load(trends_ig.OPPS)["generated_for"], cat["researched_at"])
+
+    def test_bad_opportunity_and_idea_scores_are_dropped(self):
+        g = ["hot-take"]
+        self.assertIsNone(trends_ig.clean_opportunity({"title": "t", "hooks": ["a", "b"], "script": ["x"]}, g))
+        self.assertIsNone(trends_ig.clean_opportunity({"title": "Breaking news twist", "hooks": ["a", "b", "c"], "script": ["x"]}, g))
+        o = trends_ig.clean_opportunity({"title": "t", "hooks": ["a", "b", "c"], "script": "one\ntwo", "fits_genres": ["hot-take", "nope"]}, g)
+        self.assertEqual((o["script"], o["fits_genres"]), (["one", "two"], ["hot-take"]))
+        self.assertIsNone(analyze.idea_score(["first", {}, {}]))
+        self.assertEqual(analyze.idea_score([{"total": 7.5}]), 7.5)
+
+    def test_hand_posted_folder_joins_once_and_only_when_unambiguous(self):
+        db = {"posts": {"folder:A": {"folder": "A", "format": "reel", "published_at": ts(10)},
+                        "folder:B": {"folder": "B", "format": "carousel", "published_at": ts(10)}}}
+        t = (NOW - dt.timedelta(hours=10, minutes=-5)).isoformat()
+        content.attach_caption(db, "m1", "cap", posted_at=t, media_type="VIDEO")  # only A is a Reel
+        self.assertEqual(db["posts"]["m1"]["folder"], "A")
+        self.assertIn("folder:B", db["posts"])
+        db["posts"]["folder:C"] = {"folder": "C", "format": "reel", "published_at": ts(10)}
+        db["posts"]["folder:D"] = {"folder": "D", "format": "reel", "published_at": ts(10)}
+        content.attach_caption(db, "m2", "cap", posted_at=t, media_type="VIDEO")  # two fit: left unresolved
+        self.assertEqual(db["posts"]["m2"]["source"], "instagram app")
+        # the next sync finds A under its media id instead of making a second record
+        (self.dir / "published.json").write_text(json.dumps([{"media_id": None, "folder": "A", "format": "reel", "at": ts(10)}]))
+        store.save(content.FILE, {"posts": {"m1": db["posts"]["m1"]}})
+        out = content.sync()
+        self.assertEqual(list(out["posts"]), ["m1"])
+        self.assertEqual(out["posts"]["m1"]["media_id"], "m1")
 
 
 if __name__ == "__main__":

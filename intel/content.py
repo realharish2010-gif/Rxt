@@ -68,7 +68,8 @@ def read_folder(folder, use_git=False):
         "cta": meta.get("cta"), "caption": meta.get("caption"),
         "duration_s": voice.get("duration") or timeline.get("duration"),
         # from the intelligence brief (intel/brief.py): the 3 scored concepts and the levers used
-        "idea_scores": meta.get("idea_scores") if isinstance(meta.get("idea_scores"), list) else None,
+        "idea_scores": [x for x in meta["idea_scores"] if isinstance(x, dict)][:3] or None
+        if isinstance(meta.get("idea_scores"), list) else None,
         "levers": meta.get("levers") if isinstance(meta.get("levers"), dict) else None,
     }
     g, s, m = get("genre.json") or {}, get("style.json") or {}, get("music.json") or {}
@@ -104,11 +105,14 @@ def sync(use_git=False):
             continue
         key = e.get("media_id") or f"folder:{e['folder']}"
         old_key = f"folder:{e['folder']}" if e.get("folder") else None
+        if not e.get("media_id") and e.get("folder"):
+            # posted by hand: once matched to its Instagram media id (attach_caption) the record lives there
+            key = next((k for k, r in posts.items() if not k.startswith("folder:") and r.get("folder") == e["folder"]), key)
         rec = posts.pop(old_key, None) if (old_key and old_key != key and old_key in posts) else None
         rec = rec or posts.get(key) or {}
         before = json.dumps(rec, sort_keys=True)
         rec.update({k: e[k] for k in LOG_FIELDS if e.get(k) not in (None, "")})
-        rec.update(media_id=e.get("media_id"), folder=e.get("folder"), published_at=e.get("at"),
+        rec.update(media_id=e.get("media_id") or rec.get("media_id"), folder=e.get("folder"), published_at=e.get("at"),
                    by_hand=bool(e.get("by_hand")) or None)
         if e.get("trend"):
             rec["trend"] = {k: e["trend"].get(k) for k in ("id", "headline", "source", "link") if e["trend"].get(k)}
@@ -117,12 +121,7 @@ def sync(use_git=False):
             if got.get("on_screen") or got.get("voiceover"):
                 rec.update(got)
                 rec["record"] = "full"
-                opp = (got.get("levers") or {}).get("opportunity")
-                if opp and isinstance(opp, str) and opp.lower() not in ("null", "none"):
-                    from . import trends_ig
-                    trends_ig.mark_used(opp, e.get("media_id") or e["folder"])
-                    rec["opportunity"] = opp
-                    rec["trend_format"] = opp.rsplit("-", 1)[0]
+                record_opportunity(rec, got, rec.get("media_id") or e["folder"], e["folder"])
         rec.setdefault("format", "reel" if rec.get("reel_genre") or rec.get("genre") else rec.get("format"))
         rec["genre"] = rec.get("genre") or rec.get("reel_genre")
         rec["style"] = rec.get("style") or rec.get("reel_visual_style")
@@ -139,21 +138,42 @@ def sync(use_git=False):
     return db
 
 
+def record_opportunity(rec, got, owner, folder=None):
+    """A Reel names the opportunity it used (levers.opportunity). Count it only if it is one we offered."""
+    opp = (got.get("levers") or {}).get("opportunity")
+    if not (opp and isinstance(opp, str) and opp.lower() not in ("null", "none")):
+        return
+    from . import trends_ig
+    o = trends_ig.mark_used(opp, owner, also=(folder, f"folder:{folder}" if folder else None, rec.get("media_id")))
+    if o:
+        rec["opportunity"], rec["trend_format"] = o["id"], o["format_id"]
+    else:  # kept for diagnosis, not counted as a format
+        rec["opportunity_unverified"] = opp
+
+
+FMT = {"VIDEO": "reel", "REELS": "reel", "CAROUSEL_ALBUM": "carousel", "IMAGE": "image"}
+
+
 def attach_caption(db, media_id, caption, permalink=None, posted_at=None, media_type=None):
     """Fill in what only Instagram knows (the caption as posted, the link), and the CTA from it."""
     posts = db.setdefault("posts", {})
     rec = posts.get(media_id)
-    if rec is None and posted_at:  # a bot post logged without its media id (posted by hand): match by time
+    if posted_at and (rec is None or (rec.get("source") == "instagram app" and not rec.get("folder"))):
+        # a bot post logged without its media id (posted by hand): match by time, same format, and only
+        # when exactly one folder fits; otherwise leave it unresolved rather than guess
         import datetime as dt
         t = dt.datetime.fromisoformat(posted_at)
-        for k, r in list(posts.items()):
-            if k.startswith("folder:") and r.get("published_at") and \
-                    abs((dt.datetime.fromisoformat(r["published_at"]) - t).total_seconds()) < 15 * 60:
-                rec = posts[media_id] = {**posts.pop(k), "media_id": media_id}
-                break
+        kind = FMT.get(media_type)
+        cands = [k for k, r in posts.items() if k.startswith("folder:") and r.get("published_at")
+                 and abs((dt.datetime.fromisoformat(r["published_at"]) - t).total_seconds()) < 15 * 60
+                 and (not kind or not r.get("format") or r["format"] == kind)]
+        if len(cands) == 1:
+            ig = {k: v for k, v in (rec or {}).items() if k in ("caption", "permalink", "posted_at")}
+            rec = posts[media_id] = {**posts.pop(cands[0]), **ig, "media_id": media_id}
+            rec.pop("source", None)
     if rec is None:  # posted in the app by hand, not through the bot
         rec = posts[media_id] = {"media_id": media_id, "source": "instagram app", "record": "partial",
-                                 "format": {"VIDEO": "reel", "CAROUSEL_ALBUM": "carousel", "IMAGE": "image"}.get(media_type)}
+                                 "format": FMT.get(media_type)}
     if caption and not rec.get("caption"):
         rec["caption"] = caption[:2200]
     if not rec.get("cta"):

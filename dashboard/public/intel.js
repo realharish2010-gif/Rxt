@@ -51,7 +51,9 @@
   // ------------------------------------------------------------------ Analytics intelligence
 
   pages.analytics = async function () {
+    const tok = A.routeToken();
     const d = await cached("/api/intel?part=analytics", 60);
+    if (tok !== A.routeToken()) return;  // you opened another page meanwhile
     setOffset((d.schedule || {}).utc_offset);
     const a = d.analysis || {};
     const all = a.posts || [];
@@ -81,7 +83,7 @@
     const filtered = () => {
       const since = ui.days === "all" ? 0 : Date.now() - Number(ui.days) * 864e5;
       return all.filter((p) => p.kind === ui.kind && Date.parse(p.posted_at || 0) >= since
-        && (!ui.genre || p.genre === ui.genre) && (!ui.topic || p.topic_cluster === ui.topic));
+        && (!ui.genre || ui.kind !== "reel" || p.genre === ui.genre) && (!ui.topic || p.topic_cluster === ui.topic));
     };
 
     const draw = () => {
@@ -116,7 +118,7 @@
         <div class="card"><div class="card-head"><h2>What goes with better results</h2>
           <select id="ai-dim" aria-label="Group by">${Object.keys((a.groups || {})[ui.kind] || {}).map((k) => `<option value="${k}">${esc(LEVER[k] || k)}</option>`).join("")}</select></div>
           <div id="ai-groups"></div>
-          <p class="muted small" style="margin:12px 0 0">Bot-made posts only, each against our other posts. Estimates are pulled toward typical until enough posts back them, so one viral post cannot top a list on its own. Correlation, not proof: a deliberate test is what settles it.</p></div>
+          <p class="muted small" style="margin:12px 0 0">All-time estimates: the date, genre and topic filters don't change this section. Bot-made posts only, each against our other posts. Estimates are pulled toward typical until enough posts back them, so one viral post cannot top a list on its own. Correlation, not proof: a deliberate test is what settles it.</p></div>
         <div class="card"><div class="card-head"><h2>Leaders</h2></div><div class="leaders" id="ai-leaders"></div></div>
         <div class="card" id="ai-drill" hidden></div>
         <div class="card"><div class="card-head"><h2>Every post</h2></div><div class="table-wrap" id="ai-table"></div></div>
@@ -125,15 +127,15 @@
       drawDots(rows);
       const dims = Object.keys((a.groups || {})[ui.kind] || {});
       if (!dims.includes(ui.dim)) ui.dim = dims[0];
-      if (dims.length) { $("#ai-dim").value = ui.dim; $("#ai-dim").onchange = () => { ui.dim = $("#ai-dim").value; drawGroups(rows); }; }
-      drawGroups(rows);
+      if (dims.length) { $("#ai-dim").value = ui.dim; $("#ai-dim").onchange = () => { ui.dim = $("#ai-dim").value; drawGroups(); }; }
+      drawGroups();
       drawLeaders(rows);
       $("#ai-table").innerHTML = `<table><thead><tr><th>Posted</th><th>Hook</th>${ui.kind === "reel" ? "<th>Genre</th><th>Style</th>" : "<th>Type</th>"}<th class="num">${cap(metric)}</th><th class="num">vs typical</th><th class="num">Shares</th><th class="num">Saves</th>${ui.kind === "reel" ? '<th class="num">Watch-through</th>' : ""}<th>At</th></tr></thead><tbody>
-        ${rows.slice().reverse().map((p) => `<tr class="click" data-id="${esc(p.media_id)}"><td>${esc(fmtDate(p.posted_at, false))}</td><td>${esc((p.hook || p.topic || "").slice(0, 70))}${p.source !== "bot" ? ` <span class="badge info">${esc(p.source)}</span>` : ""}</td>
+        ${rows.slice().reverse().map((p) => `<tr class="click" data-id="${esc(p.media_id)}"><td>${esc(fmtDate(p.posted_at, false))}</td><td><button type="button" class="linkish" data-id="${esc(p.media_id)}">${esc((p.hook || p.topic || "Post").slice(0, 70))}</button>${p.source !== "bot" ? ` <span class="badge info">${esc(p.source)}</span>` : ""}</td>
           ${ui.kind === "reel" ? `<td>${esc(p.genre || "")}</td><td>${esc(p.style || "")}</td>` : `<td>${esc(p.angle || "")}</td>`}
           <td class="num">${num(p.latest[metric])}</td><td class="num">${xx(p.score)}</td><td class="num">${num(p.latest.shares)}</td><td class="num">${num(p.latest.saved)}</td>
           ${ui.kind === "reel" ? `<td class="num">${pct(p.derived.watch_through)}</td>` : ""}<td class="small muted">${esc(p.latest_checkpoint)}</td></tr>`).join("")}</tbody></table>`;
-      document.querySelectorAll("#ai-table tr.click").forEach((tr) => { tr.onclick = () => drill(tr.dataset.id); });
+      document.querySelectorAll("#ai-table tr.click").forEach((tr) => { tr.onclick = () => drill(tr.dataset.id); });  // the button inside each row gives keyboard access
       if (ui.open && rows.some((p) => p.media_id === ui.open)) drill(ui.open);
     };
 
@@ -150,24 +152,24 @@
       const metric = ui.kind === "reel" ? "views" : "reach";
       box.innerHTML = `<svg class="chart-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Each post compared with our typical post">
         ${ticks.map((v) => `<line class="grid-line${v === 1 ? " one" : ""}" x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}"></line><text class="axis-text" x="${L - 6}" y="${Y(v) + 4}" text-anchor="end">${v === 1 ? "typical" : v + "×"}</text>`).join("")}
-        ${pts.map((p) => { const t = `<b>${esc((p.hook || p.topic || "").slice(0, 80))}</b><br>${esc(fmtDate(p.posted_at, false))}${p.genre ? " · " + esc(p.genre) : ""}<br>${num(p.latest[metric])} ${metric} · ${xx(p.score)} typical (at ${esc(p.compare_at)})`;
+        ${pts.map((p) => { const t = `<b>${esc((p.hook || p.topic || "").slice(0, 80))}</b><br>${esc(fmtDate(p.posted_at, false))}${p.genre ? " · " + esc(p.genre) : ""}<br>${num((p.values || {})[p.compare_at] ?? p.latest[metric])} ${metric} at ${esc(p.compare_at)} · ${xx(p.score)} typical`;
           return `<circle class="pt ${p.score >= 1 ? "up" : "down"}" cx="${X(Date.parse(p.posted_at))}" cy="${Y(p.score)}" r="${W < 600 ? 4.5 : 5.5}" data-id="${esc(p.media_id)}" data-tip="${esc(t)}"></circle>`; }).join("")}
         <text class="axis-text" x="${L}" y="${H - 6}">${esc(fmtDate(pts[0].posted_at, false))}</text><text class="axis-text" x="${W - R}" y="${H - 6}" text-anchor="end">${esc(fmtDate(pts[pts.length - 1].posted_at, false))}</text></svg>`;
       box.querySelectorAll("circle.pt").forEach((c) => { c.onclick = () => drill(c.dataset.id); });
     };
 
-    const drawGroups = (rows) => {
-      const ids = new Set(rows.map((p) => p.media_id));
-      const g = (((a.groups || {})[ui.kind] || {})[ui.dim] || []).map((r) => ({ ...r, posts: r.posts.filter((x) => ids.has(x)) }))
-        .filter((r) => r.posts.length);
+    const drawGroups = () => {  // whole-history estimates, shown as they are (never cut down by the filters)
+      const g = ((a.groups || {})[ui.kind] || {})[ui.dim] || [];
       $("#ai-groups").innerHTML = rangeRows(g, { label: (r) => String(r.option).replace(/-/g, " ") });
     };
 
-    const drawLeaders = (rows) => {
-      const by = Object.fromEntries(rows.map((p) => [p.media_id, p]));
-      const L = (a.leaders || {})[ui.kind] || {};
+    const drawLeaders = (rows) => {  // ranked within the filtered posts, same rules as the bot's analysis
+      const scored = rows.filter((p) => p.score !== null && p.score !== undefined);
+      const top = (key) => rows.filter((p) => (p.derived[key] || 0) > 0 && (p.latest.reach || 0) >= 30).sort((p, q) => q.derived[key] - p.derived[key]).slice(0, 5);
+      const L = { best: scored.slice().sort((p, q) => q.score - p.score).slice(0, 5), worst: scored.slice().sort((p, q) => p.score - q.score).slice(0, 5),
+        most_shared: top("shares_per_1k_reach"), most_saved: top("saves_per_1k_reach"), best_watch_through: top("watch_through"), best_hook_hold: top("hook_hold") };
       const list = (key, title, fmt) => {
-        const items = (L[key] || []).map((id) => by[id]).filter(Boolean);
+        const items = L[key] || [];
         return `<div><h3>${esc(title)}</h3>${items.length ? `<ol>${items.map((p) => `<li><a href="#" data-id="${esc(p.media_id)}">${esc((p.hook || p.topic || "").slice(0, 60))}</a> <span class="muted small">${fmt(p)}</span></li>`).join("")}</ol>` : '<p class="muted small">Not enough data</p>'}</div>`;
       };
       $("#ai-leaders").innerHTML = list("best", "Best vs typical", (p) => xx(p.score)) + list("worst", "Weakest vs typical", (p) => xx(p.score))
@@ -222,10 +224,13 @@
   // ------------------------------------------------------------------ AI learning engine
 
   pages.learning = async function () {
+    const tok = A.routeToken();
     const d = await cached("/api/intel?part=learning", 60);
+    if (tok !== A.routeToken()) return;
     const s = d.strategy || {};
     const b = (d.beliefs || {}).beliefs || {};
-    const ui = { goal: "views", scope: "account", lever: "hook_type" };
+    const goals = Object.keys(GOAL).filter((g) => b[g]);
+    const ui = { goal: goals.includes("views") ? "views" : goals[0], scope: "account", lever: "hook_type" };
     page.innerHTML = `
       <div class="page-head"><div><h1>AI <em>learning</em> engine</h1>
         <p class="muted">What the bot has learned from its own Reels, what it changed, and what it is testing next. It steers how every Reel is told, in every genre; it never picks the genre or style for you. ${esc(freshLine(d.freshness, "learning", "Updated"))}.</p></div></div>
@@ -261,7 +266,7 @@
       <div class="card"><div class="card-head"><h2>Decision history</h2><span class="muted small">every strategy change, with evidence and a check-back 14 days later</span></div>
         ${d.decisions.length ? `<ul class="timeline">${d.decisions.map((x) => x.type === "change"
           ? `<li><span class="when">${esc(fmtDate(x.at, false))}</span><div><b>${esc(LEVER[x.lever] || x.lever)}: ${esc(x.option)}</b> ${esc(x.from)} → <b>${esc(x.to)}</b><div class="small muted">${esc(x.goal)} ${xx(x.estimate)} (80% ${xx(x.range80[0])}–${xx(x.range80[1])}), ${x.n} Reels, ${esc(x.confidence)} · ${esc(x.basis)} · check on ${esc(x.check_on)}</div></div></li>`
-          : `<li><span class="when">${esc(fmtDate(x.at, false))}</span><div>Check-back: <b>${esc(LEVER[x.lever] || x.lever)}: ${esc(x.option)}</b> <span class="badge ${x.result === "held" ? "good" : "warn"}">${esc(x.result)}</span><div class="small muted">${x.posts_since.length} Reels since, ${xx(x.views_vs_typical)} typical views</div></div></li>`).join("")}</ul>` : '<p class="muted">No changes yet. The first one is logged when a pattern reaches medium confidence.</p>'}</div>
+          : `<li><span class="when">${esc(fmtDate(x.at, false))}</span><div>Check-back: <b>${esc(LEVER[x.lever] || x.lever)}: ${esc(x.option)}</b> <span class="badge ${x.result === "held" ? "good" : "warn"}">${esc(x.result)}</span><div class="small muted">${Array.isArray(x.posts_since) ? x.posts_since.length : x.posts_since} Reels since, ${xx(x.vs_typical ?? x.views_vs_typical)} typical ${esc(x.goal || "views")}</div></div></li>`).join("")}</ul>` : '<p class="muted">No changes yet. The first one is logged when a pattern reaches medium confidence.</p>'}</div>
       <div class="card"><div class="card-head"><h2>Learning reports</h2>${d.reports.length ? `<select id="ln-rep" aria-label="Report">${d.reports.map((r) => `<option value="${esc(r)}">${esc(r.replace(/^learning-|\.md$/g, ""))}</option>`).join("")}</select>` : ""}</div><div class="md" id="ln-doc">${d.reports.length ? "" : '<p class="muted">The first weekly report is written on Monday.</p>'}</div></div>`;
     const scopes = () => [["account", "Account-wide"], ...Object.keys((b[ui.goal] || {}).genres || {}).sort().map((g) => [g, cap(g.replace(/-/g, " "))])];
     const levers = () => Object.keys(ui.scope === "account" ? ((b[ui.goal] || {}).account || {}) : (((b[ui.goal] || {}).genres || {})[ui.scope] || {}));
@@ -284,9 +289,14 @@
     $("#ln-lever").onchange = () => { ui.lever = $("#ln-lever").value; drawB(); };
     drawB();
     if (d.reports.length) {
+      let want = null;
       const show = async (r) => {
-        $("#ln-doc").innerHTML = '<div class="empty"><span class="spinner"></span></div>';
-        try { $("#ln-doc").innerHTML = window.renderMarkdown((await cached(`/api/doc?name=${encodeURIComponent("intel/" + r)}`, 60)).text); } catch (e) { $("#ln-doc").innerHTML = `<p class="error">${esc(e.message)}</p>`; }
+        want = r;
+        const box = $("#ln-doc");
+        box.innerHTML = '<div class="empty"><span class="spinner"></span></div>';
+        let html;
+        try { html = window.renderMarkdown((await cached(`/api/doc?name=${encodeURIComponent("intel/" + r)}`, 60)).text); } catch (e) { html = `<p class="error">${esc(e.message)}</p>`; }
+        if (want === r && box.isConnected) box.innerHTML = html;  // only the report still picked
       };
       $("#ln-rep").onchange = () => show($("#ln-rep").value);
       show(d.reports[0]);
@@ -298,10 +308,12 @@
   const STAGES = ["emerging", "growing", "popular", "saturated", "declining"];
   const FACTOR = { instagram_relevance: "Instagram relevance", popularity: "Popularity now", momentum: "Momentum", audience_relevance: "Audience fit",
     shareability: "Shareability", save_potential: "Save potential", retention_potential: "Retention potential", brand_compatibility: "Brand fit",
-    freshness: "Not saturated", ease_of_adaptation: "Easy to animate" };
+    freshness: "Not saturated (AI estimate)", ease_of_adaptation: "Easy to animate" };
 
   pages.trends = async function () {
+    const tok = A.routeToken();
     const d = await cached("/api/intel?part=trends", 60);
+    if (tok !== A.routeToken()) return;
     const cat = d.formats || {};
     const fm = Object.values(cat.formats || {}).filter((f) => (f.evidence || []).length);
     const opps = (d.opportunities || []).filter((o) => o.status === "new").sort((p, q) => (q.score || 0) - (p.score || 0));
@@ -328,10 +340,10 @@
           <div class="row"><span class="badge brand">${esc(o.score ?? "–")}/10</span><span class="badge info">${esc(o.stage || "")}</span>${confBadge(o.confidence)}</div>
           <h3>${esc(o.title || o.format)}</h3><p class="muted small">${esc(o.format)} · ${esc(o.why || "")}</p>
           <p>${esc(o.adaptation || "")}</p>
-          <h4>Three hooks</h4><ol>${(o.hooks || []).map((h) => `<li>${esc(h)}</li>`).join("")}</ol>
-          <details><summary class="small">Script, direction, caption</summary><ol class="small">${(o.script || []).map((l) => `<li>${esc(l)}</li>`).join("")}</ol>
+          <h4>Three hooks</h4><ol>${(Array.isArray(o.hooks) ? o.hooks : []).map((h) => `<li>${esc(h)}</li>`).join("")}</ol>
+          <details><summary class="small">Script, direction, caption</summary><ol class="small">${(Array.isArray(o.script) ? o.script : o.script ? [String(o.script)] : []).map((l) => `<li>${esc(l)}</li>`).join("")}</ol>
             <p class="small"><b>Visual and editing:</b> ${esc(o.direction || "")}</p><p class="small"><b>Caption:</b> ${esc(o.caption || "")}</p><p class="small"><b>CTA:</b> ${esc(o.cta || "")}</p></details>
-          <p class="small muted">Fits: ${(o.fits_genres || []).map((g) => `<span class="chip">${esc(g)}</span>`).join(" ") || "any genre"} · window: ${esc(o.window || "")}</p>
+          <p class="small muted">Fits: ${(Array.isArray(o.fits_genres) ? o.fits_genres : []).map((g) => `<span class="chip">${esc(g)}</span>`).join(" ") || "any genre"} · window: ${esc(o.window || "")}</p>
           <details><summary class="small">Evidence (${(o.evidence || []).length})</summary>${evidence(o.evidence)}</details></article>`).join("")}</div>` : '<p class="muted">No open ideas: every strong format was used recently (14-day cool-down) or none scored high enough.</p>'}</div>
       <div class="card"><div class="card-head"><h2>Formats by lifecycle</h2><span class="muted small">click a format for its evidence and scores</span></div>
         <div class="lanes">${STAGES.map((st) => `<div class="lane"><h3>${esc(cap(st))} <span class="muted small">${fm.filter((f) => f.stage === st).length}</span></h3>

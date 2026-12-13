@@ -1683,7 +1683,7 @@ ol.calls { list-style: decimal; padding-left: 18px; }
 .timeline { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
 .timeline li { display: grid; grid-template-columns: 90px 1fr; gap: 12px; font-size: 13px; padding-left: 12px; border-left: 2px solid var(--line-2); }
 .timeline .when { color: var(--muted); font-size: 12px; }
-.opp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+.opp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 14px; }
 .opp { display: grid; gap: 8px; align-content: start; padding: 16px; border: 1px solid var(--line-2); border-radius: var(--radius); background: var(--wash); }
 .opp h3 { font-size: 17px; margin: 0; }
 .opp p { margin: 0; font-size: 13px; } .opp ol { margin: 0; padding-left: 18px; font-size: 13px; display: grid; gap: 3px; }

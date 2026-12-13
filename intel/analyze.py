@@ -35,6 +35,13 @@ def length_band(sec):
     return next(label for lo, hi, label in LENGTH_BANDS if lo <= sec < hi)
 
 
+def idea_score(scores):
+    """The made concept's total from a Reel's idea_scores; anything malformed is just ignored."""
+    first = scores[0] if isinstance(scores, list) and scores else None
+    total = first.get("total") if isinstance(first, dict) else None
+    return total if isinstance(total, (int, float)) and not isinstance(total, bool) else None
+
+
 def derived(m, rec):
     """Rates from one reading. All 'estimated': computed by us from measured numbers."""
     out = {}
@@ -80,7 +87,7 @@ def rows():
             "post_time": rec.get("post_time"), "duration_s": rec.get("duration_s"),
             "length_band": length_band(rec.get("duration_s")), "angle": rec.get("angle"), "trend_format": rec.get("trend_format"),
             "test": (rec.get("levers") or {}).get("test"),
-            "idea_score": ((rec.get("idea_scores") or [{}])[0] or {}).get("total"),
+            "idea_score": idea_score(rec.get("idea_scores")),
             "template": rec.get("template") if kind == "feed" else None,
             "record": rec.get("record", "partial"), **{d: t.get(d) for d in tags.TAXONOMY},
             "values": {cp: v["metrics"].get(headline_metric(kind)) for cp, v in cps.items()},

@@ -183,24 +183,29 @@ def log_decisions(old, new, analysis):
         if a == b:
             continue
         x = (after.get(key) or before.get(key))[1]
-        out.append({"at": store.iso(), "type": "change", "lever": key[0], "option": key[1], "goal": GOALS[key[2]],
+        out.append({"at": store.iso(), "type": "change", "lever": key[0], "option": key[1], "goal": GOALS[key[2]], "goal_id": key[2],
                     "from": b, "to": a, "estimate": x["estimate"], "range80": x["range80"], "n": x["n"],
                     "confidence": x["confidence"] if a != "test" else "back to testing", "evidence": x["posts"],
                     "basis": "correlation", "check_on": (today + dt.timedelta(days=14)).isoformat()})
     # check-backs: a change made 14+ days ago, judged on the Reels made since
     past = read_decisions()
     done = {(d.get("of_at"), d.get("lever"), d.get("option")) for d in past if d["type"] == "check"}
-    posts = {p["media_id"]: p for p in analysis["posts"] if p["kind"] == "reel" and p.get("score") is not None}
+    reels = [p for p in analysis["posts"] if p["kind"] == "reel" and p.get("derived") is not None and p.get("latest") is not None]
+    gv = goal_values(reels)
+    by_label = {v: k for k, v in GOALS.items()}
     for d in past:
         if d["type"] != "change" or d["check_on"] > today.isoformat() or (d["at"], d["lever"], d["option"]) in done:
             continue
-        since = [p for p in posts.values() if (p["posted_at"] or "") > d["at"] and p.get(d["lever"]) == d["option"]]
+        goal = d.get("goal_id") or by_label.get(d.get("goal"), "views")
+        # judged on the decision's own goal (hook hold on hold, views on views); no reading = still pending
+        since = [gv[p["media_id"]][goal] for p in reels if (p["posted_at"] or "") > d["at"]
+                 and p.get(d["lever"]) == d["option"] and goal in gv.get(p["media_id"], {})]
         if not since:
-            continue  # nothing made with it yet; checked again next time
-        avg = math.exp(sum(math.log(p["score"]) for p in since) / len(since))
+            continue  # nothing measured with it yet; checked again next time
+        avg = math.exp(sum(since) / len(since))
         held = (avg >= 1 if d["to"] == "lean in" else avg < 1 if d["to"] == "ease off" else None)
         out.append({"at": store.iso(), "type": "check", "of_at": d["at"], "lever": d["lever"], "option": d["option"],
-                    "posts_since": [p["media_id"] for p in since], "views_vs_typical": round(avg, 2),
+                    "goal": GOALS.get(goal, goal), "posts_since": len(since), "vs_typical": round(avg, 2),
                     "result": "held" if held else "did not hold" if held is False else "noted"})
     with path.open("a") as f:
         for d in out:

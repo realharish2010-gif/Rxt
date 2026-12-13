@@ -360,7 +360,9 @@
   const morePages = ["slots", "genres", "music", "styles", "analytics", "learning", "trends", "runs", "alerts", "reports", "audit"];
 
   let lastRoute = "";
+  let routeSeq = 0;  // a page that finishes loading after you moved on must not replace the new page
   function route() {
+    const seq = ++routeSeq;
     clearTimers();
     hideTip();
     setMore(false);
@@ -380,6 +382,7 @@
     Promise.resolve(fn()).then(() => {
       document.dispatchEvent(new Event("rxt:page"));    // app3d.js adds the page's 3D emblem
     }, (e) => {
+      if (seq !== routeSeq) return;
       page.innerHTML = `<div class="callout bad"><strong>Could not load this page</strong>${esc(e.message)}</div>`;
     });
     page.focus({ preventScroll: true });
@@ -2699,7 +2702,9 @@
   };
 
   // intel.js (Analytics intelligence, Learning, Trends pages) uses these
-  window.rxtApp = { pages, $, esc, api, cached, num, num1, cap, fmtDate, ago, setOffset, page, route, hideTip };
+  window.rxtApp = { pages, $, esc, api, cached, num, num1, cap, fmtDate, ago, setOffset, page, route, hideTip,
+    routeToken: () => routeSeq };
 
-  boot();
+  // Start after every script on the page has run, so intel.js has added its pages before the first route.
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
 })();
