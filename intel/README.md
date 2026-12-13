@@ -33,3 +33,25 @@ Needs: `IG_TOKEN` with `instagram_manage_insights` and `IG_USER_ID` (already set
 | `learning/strategy.json` | Lean in / ease off (only at medium or high confidence), what to test next (least-tried options), per-genre calls, winners' characteristics. Steers how a Reel is told, never which genre or style runs. |
 | `learning/decisions.jsonl` | Every strategy change with evidence (post ids), estimate, range, confidence, check-back date; check-backs 14 days later on the Reels made since ("held" / "did not hold"). |
 | `reports/learning-<date>.md` | Weekly (Mondays) and whenever the strategy changes. `python -m intel report` writes one now. |
+
+## Stage 5: Instagram trend intelligence (done)
+
+`trends_ig.py`, every 3 days (inside the 4-hourly job; `python -m intel trends` forces it):
+viral-format Reels of 18 public accounts across niches (Business Discovery; hits = 1.8x their
+own account's usual likes+comments), grouped into named formats by Gemini; Instagram trend
+write-ups found by a web-grounded Gemini search (sources kept); news, holidays, politics and
+broad trends filtered out. Each format: structure, why it works, hook pattern, evidence (observed
+/ reported, dated, linked), lifecycle stage with history, 10 factor scores marked observed or
+predicted, confidence. The best formats not used in the last 14 days become opportunities
+(3 hooks, script, direction, caption, CTA, fitting genres, window). Accounts are in
+config `intel.trend_accounts` (default list in the code). Hashtag search stays off: Meta's
+Public Content Access feature is required and this app does not have it.
+
+## Stage 6: connected to every Reel (done)
+
+`brief.py` adds one block to every Reel brief (all genres, all styles): account-wide and
+genre learning, one deliberate test, up to 2 fitting format opportunities, and the idea-scoring
+step (3 concepts scored on 8 criteria, saved in meta.json as `idea_scores` and `levers`).
+The content database picks these up, marks the opportunity used, and analysis groups results by
+format used and test. Reels never get news or search trends (main.py, reels3d.py); carousels
+keep their news and general-trend types.

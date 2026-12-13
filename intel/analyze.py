@@ -51,6 +51,8 @@ def derived(m, rec):
     dur = rec.get("duration_s")
     if m.get("ig_reels_avg_watch_time") and dur:
         out["watch_through"] = round(min(1.5, m["ig_reels_avg_watch_time"] / 1000 / dur), 3)  # >1 = rewatches
+    if m.get("reels_skip_rate") is not None:  # Meta: share of views skipped in the first 3 s (its own estimate)
+        out["hook_hold"] = round(1 - m["reels_skip_rate"] / 100, 3)
     if m.get("views") and m.get("reach"):
         out["views_per_viewer"] = round(m["views"] / m["reach"], 2)
     return out
@@ -76,7 +78,9 @@ def rows():
             "hook": rec.get("hook"), "topic": rec.get("topic"), "cta": rec.get("cta"),
             "genre": rec.get("genre"), "style": rec.get("style"), "slot": rec.get("slot"),
             "post_time": rec.get("post_time"), "duration_s": rec.get("duration_s"),
-            "length_band": length_band(rec.get("duration_s")), "angle": rec.get("angle"),
+            "length_band": length_band(rec.get("duration_s")), "angle": rec.get("angle"), "trend_format": rec.get("trend_format"),
+            "test": (rec.get("levers") or {}).get("test"),
+            "idea_score": ((rec.get("idea_scores") or [{}])[0] or {}).get("total"),
             "template": rec.get("template") if kind == "feed" else None,
             "record": rec.get("record", "partial"), **{d: t.get(d) for d in tags.TAXONOMY},
             "values": {cp: v["metrics"].get(headline_metric(kind)) for cp, v in cps.items()},
@@ -109,7 +113,8 @@ def add_lifts(posts):
 
 GROUPS = {"genre": "Genre", "style": "Visual style", "length_band": "Reel length", "slot": "Time slot",
           "hook_type": "Hook type", "structure": "Story structure", "cta_type": "Call to action",
-          "topic_cluster": "Topic", "objective": "Objective", "angle": "Content type", "template": "Carousel template"}
+          "topic_cluster": "Topic", "objective": "Objective", "angle": "Content type", "template": "Carousel template",
+          "trend_format": "Instagram format used"}
 
 
 def group_effects(posts, kind):
@@ -142,7 +147,7 @@ def leaders(posts, kind, k=5):
     scored = [p for p in mine if p.get("score") is not None]
 
     def top(key, rev=True):
-        vals = [p for p in mine if p["derived"].get(key) is not None and (p["latest"].get("reach") or 0) >= 30]
+        vals = [p for p in mine if (p["derived"].get(key) or 0) > 0 and (p["latest"].get("reach") or 0) >= 30]
         return [p["media_id"] for p in sorted(vals, key=lambda p: p["derived"][key], reverse=rev)[:k]]
 
     return {
@@ -150,6 +155,7 @@ def leaders(posts, kind, k=5):
         "worst": [p["media_id"] for p in sorted(scored, key=lambda p: p["score"])[:k]],
         "most_shared": top("shares_per_1k_reach"), "most_saved": top("saves_per_1k_reach"),
         "best_watch_through": top("watch_through") if kind == "reel" else [],
+        "best_hook_hold": top("hook_hold") if kind == "reel" else [],
     }
 
 
@@ -315,7 +321,7 @@ def run():
         "checks": checks, "findings": findings,
         "account": [{"day": d, **{k: v for k, v in r.items() if k != "status"}} for d, r in sorted(acct.get("days", {}).items())],
         "availability": {
-            "measured": ["views", "reach", "likes", "comments", "saves", "shares", "average watch time",
+            "measured": ["views", "reach", "likes", "comments", "saves", "shares", "average watch time", "skip rate in the first 3 s (Reels; Meta's own estimate)",
                          "total watch time (Reels, when Meta returns it)", "profile visits and follows (carousels/photos)",
                          "account reach and views by followers / non-followers", "followers"],
             "estimated": ["engagement rate", "watch-through (average watch time / length)", "saves and shares per 1,000 reached",

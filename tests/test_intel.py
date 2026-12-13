@@ -12,7 +12,7 @@ from unittest import mock
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
 import learning  # noqa: E402
-from intel import analyze, collect, content, learn, stats, store  # noqa: E402
+from intel import analyze, collect, content, learn, stats, store, trends_ig  # noqa: E402
 
 NOW = dt.datetime(2026, 12, 13, 6, 0, tzinfo=dt.timezone.utc)
 
@@ -149,6 +149,45 @@ class IntelTest(unittest.TestCase):
         self.assertEqual(learn.log_decisions(s, s, a), [])  # no change, no new decision
         g = s["genres"]["hot-take"]["levers"]  # every genre gets its own view
         self.assertIsInstance(g, list)
+
+
+    def test_trend_research_end_to_end(self):
+        def bd(path, **p):
+            name = p["fields"].split("(")[1].split(")")[0]
+            if name == "personal_acc":
+                raise learning.GraphError({"message": "Invalid user id", "code": 110})
+            media = [{"id": f"{name}{i}", "media_type": "VIDEO", "media_product_type": "REELS", "like_count": 100,
+                      "comments_count": 0, "caption": "normal", "permalink": f"https://ig/{name}{i}"} for i in range(6)]
+            media[0].update(like_count=900, caption="POV: your friend asks to split the bill")
+            media[1].update(like_count=900, caption="Breaking news: budget 2027")  # excluded
+            return {"business_discovery": {"username": name, "followers_count": 10, "media": {"data": media}}}
+
+        def ask(prompt, check=None):
+            if "find reusable FORMATS" in prompt:
+                return {"a0": {"format_id": None, "format": "POV relatable situation", "structure": "POV line, reaction, twist",
+                               "hook_pattern": "POV text on frame 1"}}
+            if "Score each" in prompt:
+                return {"pov-relatable-situation": {"instagram_relevance": 9, "audience_relevance": 8, "shareability": 8,
+                        "save_potential": 4, "retention_potential": 7, "brand_compatibility": 8, "ease_of_adaptation": 9,
+                        "saturation": 6, "fit_note": "ok"}}
+            return {"pov-relatable-situation": {"title": "POV: Buddy splits the bill", "adaptation": "x", "hooks": ["a", "b", "c"],
+                    "script": ["1"], "direction": "d", "caption": "c", "cta": "Comment", "fits_genres": ["relatable-skit"]}}
+
+        with mock.patch.object(learning, "graph_get", bd), mock.patch.object(trends_ig, "gemini_json", ask), \
+                mock.patch.object(trends_ig, "grounded", lambda p: ('[{"format": "Holi special", "evidence": "x"}]', [])), \
+                mock.patch.object(trends_ig, "settings", lambda: {"accounts": ["a", "personal_acc"], "every_hours": 72,
+                                                                   "hit_at": 1.8, "cooldown_days": 14, "opportunities": 4}), \
+                mock.patch.dict(os.environ, {"GEMINI_API_KEY": "x"}):
+            trends_ig.refresh(force=True)
+        cat = store.load(trends_ig.FORMATS)
+        self.assertEqual(list(cat["formats"]), ["pov-relatable-situation"])  # news + holiday excluded
+        f = cat["formats"]["pov-relatable-situation"]
+        self.assertEqual(f["evidence"][0]["kind"], "observed")
+        self.assertEqual(f["stage"], "emerging")
+        self.assertIn("personal_acc", cat["paused"])
+        opp = store.load(trends_ig.OPPS)["items"]
+        self.assertEqual(len(opp), 1)
+        self.assertEqual(trends_ig.for_genre("relatable-skit")[0]["format_id"], "pov-relatable-situation")
 
 
 if __name__ == "__main__":

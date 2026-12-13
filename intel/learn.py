@@ -34,7 +34,7 @@ DIMS = ["hook_type", "structure", "cta_type", "topic_cluster", "objective", "len
 LEVER_DIMS = ["hook_type", "structure", "cta_type", "topic_cluster", "length_band", "hook_has_number",
               "hook_is_question", "hook_says_you", "hook_length"]  # what the strategy may steer
 GOALS = {"views": "views vs typical", "shares": "shares per 1,000 reached", "saves": "saves per 1,000 reached",
-         "watch": "watch-through (estimated)"}
+         "watch": "watch-through (estimated)", "hold": "viewers kept past 3 s (1 - skip rate)"}
 LEAN, EASE = 1.15, 0.87  # estimate thresholds (x typical) for lean in / ease off
 
 
@@ -55,12 +55,12 @@ def goal_values(posts):
     """Per post, one log-lift per goal, each relative to the account's own median for that goal."""
     out = {}
     med = {g: stats.median([p["derived"].get(k) for p in posts]) for g, k in
-           (("shares", "shares_per_1k_reach"), ("saves", "saves_per_1k_reach"), ("watch", "watch_through"))}
+           (("shares", "shares_per_1k_reach"), ("saves", "saves_per_1k_reach"), ("watch", "watch_through"), ("hold", "hook_hold"))}
     for p in posts:
         v = {}
         if p.get("compare_at"):
             v["views"] = p["lift"][p["compare_at"]]["log"]
-        for g, k, pad in (("shares", "shares_per_1k_reach", 2.0), ("saves", "saves_per_1k_reach", 2.0), ("watch", "watch_through", 0.05)):
+        for g, k, pad in (("shares", "shares_per_1k_reach", 2.0), ("saves", "saves_per_1k_reach", 2.0), ("watch", "watch_through", 0.05), ("hold", "hook_hold", 0.05)):
             x = p["derived"].get(k)
             if x is not None and med[g] is not None and (p["latest"].get("reach") or 0) >= 30:
                 v[g] = math.log((x + pad) / (med[g] + pad))  # padded: one share on a tiny reach is not a 10x signal
@@ -120,7 +120,7 @@ def classify(e):
 def build_strategy(b, analysis):
     """Lean in / ease off / test, per lever, from the views belief first, then shares/saves/watch."""
     levers = {}
-    for goal in ("views", "shares", "saves", "watch"):
+    for goal in ("views", "shares", "saves", "watch", "hold"):
         acct = b["beliefs"].get(goal, {}).get("account", {})
         for dim in LEVER_DIMS:
             for opt, e in acct.get(dim, {}).items():

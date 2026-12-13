@@ -67,6 +67,9 @@ def read_folder(folder, use_git=False):
         "voiceover": [ln.get("say") for ln in voice.get("lines", []) if isinstance(ln, dict) and ln.get("say")] or None,
         "cta": meta.get("cta"), "caption": meta.get("caption"),
         "duration_s": voice.get("duration") or timeline.get("duration"),
+        # from the intelligence brief (intel/brief.py): the 3 scored concepts and the levers used
+        "idea_scores": meta.get("idea_scores") if isinstance(meta.get("idea_scores"), list) else None,
+        "levers": meta.get("levers") if isinstance(meta.get("levers"), dict) else None,
     }
     g, s, m = get("genre.json") or {}, get("style.json") or {}, get("music.json") or {}
     if g.get("genre"):
@@ -114,6 +117,12 @@ def sync(use_git=False):
             if got.get("on_screen") or got.get("voiceover"):
                 rec.update(got)
                 rec["record"] = "full"
+                opp = (got.get("levers") or {}).get("opportunity")
+                if opp and isinstance(opp, str) and opp.lower() not in ("null", "none"):
+                    from . import trends_ig
+                    trends_ig.mark_used(opp, e.get("media_id") or e["folder"])
+                    rec["opportunity"] = opp
+                    rec["trend_format"] = opp.rsplit("-", 1)[0]
         rec.setdefault("format", "reel" if rec.get("reel_genre") or rec.get("genre") else rec.get("format"))
         rec["genre"] = rec.get("genre") or rec.get("reel_genre")
         rec["style"] = rec.get("style") or rec.get("reel_visual_style")
@@ -134,6 +143,14 @@ def attach_caption(db, media_id, caption, permalink=None, posted_at=None, media_
     """Fill in what only Instagram knows (the caption as posted, the link), and the CTA from it."""
     posts = db.setdefault("posts", {})
     rec = posts.get(media_id)
+    if rec is None and posted_at:  # a bot post logged without its media id (posted by hand): match by time
+        import datetime as dt
+        t = dt.datetime.fromisoformat(posted_at)
+        for k, r in list(posts.items()):
+            if k.startswith("folder:") and r.get("published_at") and \
+                    abs((dt.datetime.fromisoformat(r["published_at"]) - t).total_seconds()) < 15 * 60:
+                rec = posts[media_id] = {**posts.pop(k), "media_id": media_id}
+                break
     if rec is None:  # posted in the app by hand, not through the bot
         rec = posts[media_id] = {"media_id": media_id, "source": "instagram app", "record": "partial",
                                  "format": {"VIDEO": "reel", "CAROUSEL_ALBUM": "carousel", "IMAGE": "image"}.get(media_type)}

@@ -560,6 +560,15 @@ def make_reel(history, chosen, why, slot, post_time, local):
             chosen.update(promo_angle=None, angle="educational")
         if chosen.get("content_type") in ("promotional", "news content"):
             chosen["content_type"] = "worked example with numbers"
+    # Harish (2026-12-13): Reels never get news (or broad search trends); news stays in carousels.
+    # Instagram-native format ideas reach Reels through the intelligence brief (intel/brief.py)
+    if remake and remake.get("angle") in ("trend-tied", "general trends"):
+        remake = None
+        why.pop("remake", None)
+    if chosen.get("trend") or chosen.get("angle") in ("trend-tied", "general trends"):
+        chosen.update(trend=None, angle="educational")
+        if chosen.get("content_type") in ("news content", "general trends"):
+            chosen["content_type"] = "worked example with numbers"
     if chosen.get("promo_angle"):
         chosen["content_type"] = "promotional"
     if chosen.get("trend") and chosen["trend"].get("format") in ("news content", "general trends"):
