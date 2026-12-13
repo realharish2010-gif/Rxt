@@ -8,6 +8,11 @@ on:
   schedule:
     - cron: "23 */4 * * *"
   workflow_dispatch:
+    inputs:
+      trends:
+        description: "Also redo the Instagram trend research now (normally every 3 days)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -19,16 +24,22 @@ concurrency:
 jobs:
   collect:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - run: pip install -q requests google-genai
+      - name: Claude Code (trend research and Reel ideas; Gemini is the backup)
+        run: npm install -g --no-audit --no-fund @anthropic-ai/claude-code || echo "::warning::Claude Code install failed; Gemini does the research"
       - name: Collect, tag and analyse
-        run: python -m intel run
+        run: |
+          python -m intel run
+          if [ "${{ inputs.trends }}" = "true" ]; then python -m intel trends || echo "::warning::Trend research failed"; fi
         env:
+          # same subscription login as the Reels; its use counts toward the weekly Reel budget
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}

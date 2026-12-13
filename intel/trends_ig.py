@@ -95,9 +95,14 @@ def account_reels(accounts, budget, paused):
 
 # ---------------------------------------------------------------- AI helpers
 
-def gemini_json(prompt, check=None):
-    import main
-    return main.gemini_json(prompt, check)
+ENGINES = {}  # step -> "claude" or "gemini", shown on the Trends page
+
+
+def gemini_json(prompt, check=None, step="trends"):
+    """Claude first (intel/ai.py), Gemini as the backup. Kept under this name for the tests."""
+    from . import ai
+    data, ENGINES[step] = ai.ask_json(prompt, step, check)
+    return data
 
 
 def grounded(prompt):
@@ -148,7 +153,7 @@ Skip (format null) anything that is news, politics, a holiday/festival, a giveaw
 Reels: {json.dumps(items, ensure_ascii=False)}
 Return ONLY JSON: {{"<reel id>": {{"format_id": "<known id or null>", "format": "<name or null>",
 "structure": "<the beats in order, max 25 words>", "hook_pattern": "<how the first 2 seconds grab, max 15 words>"}}}}"""
-    return gemini_json(prompt, lambda d: isinstance(d, dict)) or {}
+    return gemini_json(prompt, lambda d: isinstance(d, dict), step="classify") or {}
 
 
 def research_reported(catalogue):
@@ -163,7 +168,25 @@ Formats we already track: {names}
 Return ONLY a JSON list (max 10) of: {{"format": "<name>", "structure": "<beats, max 25 words>",
 "why": "<why it holds attention, max 25 words>", "hook_pattern": "<max 15 words>",
 "editing": "<editing/transition style, max 15 words>", "stage_hint": "emerging|growing|popular|saturated|declining",
-"evidence": "<what the source says, max 25 words>", "source_title": "<page title>"}}"""
+"evidence": "<what the source says, max 25 words>", "source_title": "<page title>", "source_url": "<the page's https URL>"}}"""
+    from . import ai
+    ok, why = ai.claude_ready()
+    if ok:  # Claude with its own web search; every item names the page it came from
+        try:
+            data = ai.claude_json(prompt, "research", web=True, check=lambda d: isinstance(d, list))
+            ENGINES["research"] = "claude"
+            sources, seen = [], set()
+            for r in data:
+                u = r.get("source_url") if isinstance(r, dict) else None
+                if isinstance(u, str) and u.startswith("https://") and u not in seen:
+                    seen.add(u)
+                    sources.append({"url": u, "title": r.get("source_title")})
+            return [r for r in data if isinstance(r, dict)], sources
+        except Exception as e:
+            print(f"::warning::Claude web research failed, using Gemini search: {e}")
+    else:
+        print(f"research: using Gemini search ({why})")
+    ENGINES["research"] = "gemini"
     text, sources = grounded(prompt)
     data = parse_json(text)
     return (data if isinstance(data, list) else []), sources
@@ -184,7 +207,7 @@ Formats: {json.dumps(items, ensure_ascii=False)}
 Return ONLY JSON: {{"<id>": {{"instagram_relevance": n, "audience_relevance": n, "shareability": n,
 "save_potential": n, "retention_potential": n, "brand_compatibility": n, "ease_of_adaptation": n,
 "saturation": n, "fit_note": "<max 20 words>"}}}}"""
-    return gemini_json(prompt, lambda d: isinstance(d, dict)) or {}
+    return gemini_json(prompt, lambda d: isinstance(d, dict), step="scoring") or {}
 
 
 def lifecycle(f):
@@ -230,8 +253,9 @@ def refresh(force=False):
         if store.load(OPPS).get("generated_for") != last:  # the ideas step failed last time: retry only that
             opportunities(cat)
         return
-    if not os.environ.get("GEMINI_API_KEY"):
-        store.mark("trends", False, "GEMINI_API_KEY not set")
+    from . import ai
+    if not os.environ.get("GEMINI_API_KEY") and not ai.claude_ready()[0]:
+        store.mark("trends", False, "neither Claude nor GEMINI_API_KEY is available")
         return
     today, errors = store.iso(), []
     # observed
@@ -277,7 +301,8 @@ def refresh(force=False):
                 if r.get(k) and not f.get(k):
                     f[k] = r[k]
             f["stage_hint"] = r.get("stage_hint")
-            src = next((x for x in sources if r.get("source_title") and x.get("title") and
+            src = ({"url": r["source_url"], "title": r.get("source_title")} if isinstance(r.get("source_url"), str)
+                   and r["source_url"].startswith("https://") else None) or next((x for x in sources if r.get("source_title") and x.get("title") and
                         r["source_title"].lower()[:30] in x["title"].lower()), sources[0] if sources else {})
             ev = {"kind": "reported", "date": today, "claim": r.get("evidence"),
                   "source": src.get("title") or r.get("source_title"), "url": src.get("url")}
@@ -316,6 +341,7 @@ def refresh(force=False):
     cat["researched_at"] = today
     cat["errors"] = errors[-20:]
     cat["factors"] = {k: v[1] for k, v in FACTORS.items()}
+    cat["engines"] = dict(ENGINES)
     store.save(FORMATS, cat)
     store.mark("trends", not (errors and not live), "; ".join(errors)[:300] or f"{len(live)} formats tracked")
     print(f"Trend research: {len(hits)} hit Reels, {len(live)} formats, {len(errors)} errors")
@@ -365,7 +391,7 @@ Return ONLY JSON: {{"<format id>": {{"title": "...", "adaptation": "<how RXT doe
 direction that works in any of our styles, max 40 words>", "caption": "...", "cta": "...",
 "fits_genres": ["<genre id>", "..."], "shareability_note": "<max 15 words>"}}}}"""
     try:
-        got = gemini_json(prompt, lambda d: isinstance(d, dict))
+        got = gemini_json(prompt, lambda d: isinstance(d, dict), step="ideas")
     except Exception as e:
         store.mark("opportunities", False, str(e))
         return

@@ -55,3 +55,13 @@ step (3 concepts scored on 8 criteria, saved in meta.json as `idea_scores` and `
 The content database picks these up, marks the opportunity used, and analysis groups results by
 format used and test. Reels never get news or search trends (main.py, reels3d.py); carousels
 keep their news and general-trend types.
+
+## Which AI (2026-12-13)
+Trend research (with Claude's own web search), format scoring and the Reel ideas run on **Claude**
+(Claude Code headless, same `CLAUDE_CODE_OAUTH_TOKEN` as the Reels, model `intel.claude_model`,
+default sonnet), see `intel/ai.py`. Claude gets no file or shell access: an empty temp folder, web
+tools only for research, JSON answers checked by code. **Gemini is the backup** when Claude isn't
+set up, fails, or the weekly Claude budget is spent. Costs go to `analytics/intel/claude_usage.json`
+and count toward the Reels' weekly budget (`reels3d.week_spend`). Tagging stays on Gemini.
+Set `intel.ai` to anything but `"claude"` to use Gemini only. Actions > Intelligence > Run workflow
+with "trends" ticked redoes the research at once.

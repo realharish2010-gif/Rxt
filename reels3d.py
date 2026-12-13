@@ -670,11 +670,15 @@ def usage_log():
 
 
 def week_spend(now=None):
-    """Claude Code's estimated cost of the Reels it directed in the last 7 days."""
+    """Claude Code's estimated cost in the last 7 days: the Reels it directed plus intel's research."""
     import datetime as dt
     now = now or dt.datetime.now(dt.timezone.utc)
     total = 0.0
-    for u in usage_log():
+    try:  # the intelligence layer's Claude use (trend research, Reel ideas) shares the same budget
+        intel = json.loads((ROOT / "analytics/intel/claude_usage.json").read_text()).get("runs", [])
+    except Exception:
+        intel = []
+    for u in usage_log() + intel:
         try:
             if now - dt.datetime.fromisoformat(u["at"]) < dt.timedelta(days=7):
                 total += float(u.get("cost_usd") or 0)
