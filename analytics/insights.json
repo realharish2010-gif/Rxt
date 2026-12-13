@@ -1601,5 +1601,40 @@
     },
     "measured_at": "2026-12-13T06:39:14+00:00",
     "age_days": 3.6
+  },
+  "18086366573342861": {
+    "media_id": "18086366573342861",
+    "posted_at": "2026-12-10T09:10:02+00:00",
+    "permalink": "https://www.instagram.com/reel/DgwzHVPNDZJ/",
+    "caption": "Flatmate wanted: is this a red flag or a green flag? 👇\nRent is ₹18,000 a month, split two ways: ₹9,000 each. Pays his ₹9,000 half on the 1st: green. Borrows ₹200 from you for dinner and forgets: red. Splits a ₹20 chai ₹10 each, down to the rupee: green or petty? Tell us.\nComment a money red flag you've seen. Follow RXT for better financial health.\n#redflaggreenflag #flatmates #moneytalk #personalfinance #rxt\n\nEducational content only. This is not personalised financial advice.",
+    "topic": "Red flag, green flag: a flatmate's money habits",
+    "template": "reel",
+    "hook": "Flatmate wanted: red flag or green?",
+    "folder": "2026-12-10_063929",
+    "content_type": "worked example with numbers",
+    "hook_style": "common mistake",
+    "topic_area": "money habits and mindset",
+    "angle": "educational",
+    "slot": "midday",
+    "post_time": "12:30",
+    "local_day": "2026-12-10",
+    "format": "reel",
+    "reel_genre": "red-flag-green-flag",
+    "reel_visual_style": "retro-tv",
+    "reel_style_by": "genre",
+    "reel_engine": "blender",
+    "reel_director": "claude",
+    "reel_format": "Red flag, green flag round on a 90s TV 'Flatmate Wanted' show: three money habits, three big verdicts, one arguable green",
+    "metrics": {
+      "reach": 111,
+      "saved": 0,
+      "shares": 0,
+      "likes": 4,
+      "comments": 0,
+      "views": 137,
+      "ig_reels_avg_watch_time": 8002
+    },
+    "measured_at": "2026-12-13T14:09:02+00:00",
+    "age_days": 3.2
   }
 }

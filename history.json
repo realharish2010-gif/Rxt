@@ -1036,5 +1036,27 @@
     "reel_format": "Relatable skit",
     "slot": "midday",
     "post_time": "12:30"
+  },
+  {
+    "day": "2026-12-13",
+    "topic": "Budgeting for blockbuster ticket rushes without guilt",
+    "template": "brutal",
+    "content_type": "general trends",
+    "hook_style": "myth-busting",
+    "topic_area": "budgeting",
+    "angle": "general trends",
+    "trend": {
+      "id": "gt-box-office-avengers-doomsday-already-becomes-3rd-highest",
+      "headline": "Blockbuster Advance Ticket Rush",
+      "source": "IMDb",
+      "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE83SDlLellnd0otNGZDc2E0WnlfYk5NbXZBcVlvZ094eXY0SWdVTlpHdGpQM2JjeG1TZFZmTzdzSjNMMDlPbjhON0xXZnlISFhTT193cWJXeWlobExxdGV2elpR?oc=5",
+      "published": "2026-12-12T12:58:05+00:00",
+      "format": "general trends"
+    },
+    "hook": "Expectation: Fun ruins budgets. Reality: It shouldn't.",
+    "format": "carousel",
+    "local_day": "2026-12-13",
+    "slot": "evening",
+    "post_time": "21:00"
   }
 ]

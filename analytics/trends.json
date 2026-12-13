@@ -1,40 +1,20 @@
 {
-  "updated": "2026-12-13T06:41:43+00:00",
-  "candidates": 191,
+  "updated": "2026-12-13T14:10:06+00:00",
+  "candidates": 184,
   "picks": [
     {
-      "id": "rbi-issues-draft-amendment-directions-on-internal-grievance",
-      "kind": "official",
-      "headline": "RBI issues Draft Amendment Directions on ‘Internal Grievance Redress Mechanism’",
-      "source": "RBI",
-      "link": "http://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64187",
-      "published": "2026-12-11T17:55:00+00:00",
-      "topic_area": "money habits and mindset",
-      "angle": "Learn how the financial grievance redress process works so you can calmly escalate unresolved issues with your bank or lender.",
-      "facts": [
-        "RBI issued Draft Amendment Directions on Internal Grievance Redress Mechanism.",
-        "The instructions cover customer service and grievance redress for Regulated Entities.",
-        "Effective grievance redress is integral to consumer protection in the financial system."
-      ],
-      "avoid": "Do not criticise specific banks or promise that escalating a complaint will guarantee a specific refund or outcome.",
-      "relevance": 4,
-      "evergreen_ok": true,
-      "format": "lesson"
-    },
-    {
-      "id": "rbi-cancels-certificate-of-registration-of-36-nbfcs",
-      "kind": "official",
-      "headline": "RBI cancels Certificate of Registration of 36 NBFCs",
-      "source": "RBI",
-      "link": "http://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64186",
-      "published": "2026-12-11T17:40:00+00:00",
+      "id": "gold-loans-overtakes-personal-loans-to-become-india-s-second",
+      "kind": "news",
+      "headline": "Gold Loans Overtakes Personal Loans To Become India's Second-largest Retail Credit Segment - NDTV Profit",
+      "source": "NDTV Profit",
+      "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQS1p4N18zaF92LXV5aXB1c01JbzIxUlkxRFVxMll2aHRDRXZvU2FMWlRVbFZuem0tSTVSVm5BQjJwdDhiTHJCMWtDa05lcXRMRHRZQnZHVjBKUFRFOGVsT1lIT09UTDFPdUNnMXdwd3JCTFladEJ1VHVUdE1sVlJSa1czWWRkUWhWUFExT3Nkc0ZaUmVzM0l1VzV4VzBSMHlFZGZRdkhCU0RqX0NLVGxJOWxDWjk2UnNuSURYbzZIdTg0NkJaTWRpb0ZnUklacHlyekhnRW54Q3LSAeABQVVfeXFMTUlfUENkdVdUTndQVlZCSGVfUnh5RjlTWFBxQlNNUmJVYlF2Nmo5cUdTV1pQMFk1X2lfd0Yyc1ViN1ZYcmhaMjJNc2lTYm92RVFIb3FnVUhDczA0TnFteVQ2Q01TUC13dHZZbkdsYlVzZ0RjT1Fsb0lQY05qc3BWcU1Wb1c1RXVOaEJIUE1rTE43aUVQZWhEVWthUzhpRzlzTk4yY2w1a1pqNmM3VTNrM05BX1ZtSTVRU1NDcXRQRDJTb09Yb1Zvc0gxNHIydXpoTHVCWlIyNFpoWmVGOTR6anI?oc=5",
+      "published": "2026-12-13T08:37:47+00:00",
       "topic_area": "debt",
-      "angle": "Always check whether a lending entity holds a valid certificate of registration before borrowing to protect yourself from illegitimate loan providers.",
+      "angle": "Understand the key differences between secured borrowing like gold loans and unsecured personal loans before taking on credit.",
       "facts": [
-        "RBI cancelled the Certificate of Registration of 36 NBFCs.",
-        "The action was taken under Section 45-IA (6) of the Reserve Bank of India Act, 1934."
+        "Gold loans overtook personal loans to become India's second-largest retail credit segment."
       ],
-      "avoid": "Do not name or shame the cancelled companies or imply all non-bank lenders are unsafe.",
+      "avoid": "Do not recommend specific lenders, promote borrowing gold loans, or encourage using debt for non-essential spending.",
       "relevance": 4,
       "evergreen_ok": true,
       "format": "lesson"
@@ -47,141 +27,78 @@
       "link": "https://news.google.com/rss/articles/CBMijAJBVV95cUxOU3NUaGpWcGlyejJ4cUgtbWstMC1Cc0Y3ZE4yUm9DU0dLc1F4bzQyNHJ5YXJGbVgzOGZaOEN6NnlKdjN1T3BvNkhadWpPWW53d3dUdTh2UGYzdlFnS1Z5U2VacUs0S0JzdzdFR29mc3dDNTRJVXAzMzVCZk80anRKandLQ0twZGdndm5JMmFFaGZJdFU1NmZkb3A5Y2x1YkZ0MDI2WkFkRUxvb2E4Z1FWMmI1ajEwUUpQSzJPc1ZidllKOGxEeEhMTUx6V3dCRktCMlctR282MzhMS0R3Ynlpd1k2eFVuelpuY0EwNlprMDlpdGFRU1A3c3VIWUdTRGtpMThrV0dYaW0tdzJP0gGSAkFVX3lxTFA4QlFBekxDaEtaaUxabDVId3A4YzBaOVJHZm16WWk5NWI3akNSV2hMbkljbGtXN1B0SFJlT0dMOWtqRHg2eXQzWlRUOW0zRkstTm44M3RuSlVZa3NzdDJqMFdqUlBLNHM0WVNvZGZSbWJkeVUwRGVlX2VCek5EVWpWd20xeTJ0NkVINkNyUUJxb1MzYjF1OWdjVnVFUWdjUzZrRjd2RHdmNkt3QkFmTmlQTjItdk15Y0xIZ1FQOHp5ZDZJTHlWQ0RLeFNMZ3l3Q0k1U1JXUVkxSHhKYUVMOW82VGxQQnhUSmw1elVTMGYxWHQxZnNEbTUzS3lDN193b1pQTXBNbEFHTXVwN2VIOGJzbGc?oc=5",
       "published": "2026-12-11T17:00:12+00:00",
       "topic_area": "budgeting",
-      "angle": "Establish a clear spending cap for major life milestones to celebrate meaningfully without taking on high-interest loans.",
+      "angle": "How to create a realistic, values-based budget for major life celebrations without depleting emergency savings or taking high-cost debt.",
       "facts": [
-        "Wedding costs in India can equal 11.5 months of household income."
+        "Wedding costs now equal 11.5 months of household income."
       ],
-      "avoid": "Do not judge personal wedding choices or offer specific vendor budgeting endorsements.",
+      "avoid": "Do not judge personal spending choices, shame families, or give specific vendor or wedding planning advice.",
       "relevance": 4,
       "evergreen_ok": true,
       "format": "lesson"
     },
     {
-      "id": "reddit-user-shares-how-one-declined-payment-exposed-a-mounta",
+      "id": "how-couples-should-split-expenses-and-property-under-indian",
       "kind": "news",
-      "headline": "Reddit User Shares How One Declined Payment Exposed A Mountain Of Hidden Debt - NDTV Profit",
+      "headline": "How Couples Should Split Expenses And Property Under Indian Law: Monika Halan Explains - NDTV Profit",
       "source": "NDTV Profit",
-      "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPa1RMdE5JdC1hN21Md3YtRDJLbE9OY0FCcWRuVmxTY0dyaS1hMi0xUVI2OWRDSUNmdzIzWERWUW8yNFhwYzBoM3lVcmFhVUxkRlpMa2NlQ1NvendxNkkzaDBFb2t1ZjFfbnhzdEh1Y1p2aFlKLVF1QXRLYUs1dGFub3A1clU5WVE1cllYRjhQWUUxNzFtUFczd3RYZEJCOW9IM2JTTGhMZWZqazZkanBpLdIBuAFBVV95cUxQWExpaTFsYlJEZlR2dWI2R3c2Mjl1X3BBVjZ3eWpIaHdiSVlDcm9FUk1zWG4xMXJXeGVWZnZuQnJ6RVNVYk5mRU8yem4zRUVkenNtSmVUZ0JtY09qUElaS2lLRVZiSFdXa0U4WmdwV0s1VGtqMndyUndSZERjZ2k1ME9haGhiRHdFM0dnNHJwVEh4Wk1ZZjlrT2pWUWQwNUhPVURrMkVudG5hS1dGblo1M09aSFlid2Fn?oc=5",
-      "published": "2026-12-10T10:50:26+00:00",
-      "topic_area": "debt",
-      "angle": "Perform a monthly debt audit to keep track of all credit cards, pay-later accounts, and loans before missed payments happen.",
+      "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxPZjIwQ21MMEpzWjZETHRHSFRKaUk3bURub3k1Z2dvckpFS1d6bkZDNlprUVRPZTlxLXQyVFU4Y0hWanNkc1gyVFlnOFNMbldrQkEzeTcwVHNOMWQ0TEFTT3d5TG0wWk5ZNUVvbjFMZl9JQ3N3UnZLZjhzN21WLWhoTmtTVlFLdjN0dGg4OWg3N1g2bG9BT1RqY3FFZkUydko0bTRkX1ZjWWF1VFFFME9MWlhhRWtQQVZQNHV5a05YVWp1U2MtWkZLYWtTNWIyNi1NdjcybdIB3AFBVV95cUxPNjJTeE1MS3FuMFVsMEpwUE1mS0FYbTFRd0VpOVV3QUtObHhjeDRVcDdLbG1IMFF4Z2Yxa1NOZHQ1QjRHc3duZTRJb2h5VnByUGk3M3RKWFVOckdMNG1NLTMza1JTLS04bXpGN3ZGYm1CbXVUVzByakdJRmJ2Z3h6YTJ0dEwyOHQxdS1XYkN6Rmsxd3ZObnBfUlFKQkVrM1FnZU41b1dCelU3MGNDM0VPb1ZsQzNJTHF6Mm1wSVlyWHdUQ2FGWGVnWmQtN0ZSbmxJSTBwWE9NV2haYWpj?oc=5",
+      "published": "2026-12-12T10:39:01+00:00",
+      "topic_area": "money habits and mindset",
+      "angle": "How couples can establish open money conversations and build a simple system to split shared household expenses fairly.",
       "facts": [
-        "One declined payment exposed a mountain of hidden debt."
+        "Covers how couples can split expenses and property."
       ],
-      "avoid": "Do not shame people struggling with debt or sensationalise the personal story.",
+      "avoid": "Do not give legal counsel, marital advice, or prescribe rigid percentages that every household must follow.",
       "relevance": 4,
-      "evergreen_ok": true,
-      "format": "lesson"
-    },
-    {
-      "id": "atal-pension-yojana-how-much-contribution-can-get-you-monthl",
-      "kind": "news",
-      "headline": "Atal Pension Yojana: How Much Contribution Can Get You Monthly Pension Of Rs 1,000, Rs 3,000 Or Rs 5,000? - NDTV Profit",
-      "source": "NDTV Profit",
-      "link": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxQM284ZGFXekdxT0twR3BVaFZUWjJFNTFiRExrQU5lM3BpRFV2NkQ3amU2RlhIN1h6WFlzU3JjWFJYaXBYdTRuY3kydlhGdXFnUnhreFNwOHpEWVd0QWs4NG53cUxIZlNFbEVTYlFHajFpTXBqWmVjUjVOYWZPVm9DOUVsSWdaZVJzSUFkUERrTExZQWU1cFRxdWlWMkhwUGphTzBvempmdE4zcy1aSk9tdUpMVDdydkhYLUNxSGcydXZlUGNvd3dhZlZzTFhkaUtuTHBzTmJpVmRxQ0l4U1FoTEdUME00U01udXhV0gHzAUFVX3lxTFB1NGhKMjZRbUw2UEZEWFlzOTV1cUZ6WVdBblB4QXFfazdabFBSanlPaHN1UzJGM1dYZ2dtcUhqOFNpaFo4aFFjMnpINElMWXRoTHR0b2N1LTYzcFp4Vl8yZkg5RG8zeDAtUDJMc0VfWWwxeEJtQ2dCQXJ2bTA1UHFlbjU2RUM3Uk41OF9ycEZmN1RmUUJFNHkwSTJTdVY1d0ZiNEhCNmw4bTZ2enlEdXVYRU9nY1BXUy1ERE84TkVveFRjNXJXUGpWUTAtX0FFSldLNS1YcXFJa3k3SC1nU3R4d0gwVDgyaFFBamxnTVZvVG42cw?oc=5",
-      "published": "2026-12-10T07:13:06+00:00",
-      "topic_area": "financial goals and planning",
-      "angle": "Understand how structured government pension frameworks help you build a guaranteed minimum monthly cash flow for retirement.",
-      "facts": [
-        "Atal Pension Yojana offers defined monthly pension tiers of Rs 1,000, Rs 3,000, or Rs 5,000."
-      ],
-      "avoid": "Do not claim this pension alone is sufficient for all retirement needs or predict future inflation impacts.",
-      "relevance": 3,
       "evergreen_ok": true,
       "format": "lesson"
     }
   ],
-  "general_candidates": 115,
+  "general_candidates": 107,
   "general_picks": [
     {
-      "id": "gt-avengers-doomsday-recovers-entire-400-million-budget-befo",
+      "id": "gt-india-vs-sri-lanka-1st-odi-match-live-cricket-score-full",
       "kind": "general",
       "format": "general trends",
-      "headline": "Blockbuster advance booking records",
-      "story": "Avengers Doomsday recovers entire $400 million budget before release, breaks Dhurandhar 2's record for advance booking in India | Hollywood - Hindustan Times",
-      "source": "Hindustan Times",
-      "link": "https://news.google.com/rss/articles/CBMimgJBVV95cUxPVktKSExLMmF2VlVKbTB1RGdMTW1tMlFsRG1laXBjQlUyS2VFTzVtYmZldHcxVUYyX1BHR0Mxc0w1SVhLN1pZVTZsNnh0NEpfWjN4U0s4ZmtPSHcwVnJiN2RTRFJfZjczTlZSQnB6R2dSOUQ2cGhnTktSaWFOTGJzZjBkcUhCeTNzb0NfbU1pM25GYnNKV2R5Tm85WVlfZ0lyNjZRdG11emRsY2ZQWmpzNmRLYTB5TUltV2F4MEFGanpfUGV0bXBHSnVybXVwMXpIem1BZU9tZWJhdXhwcExabEc3ZU83T2Y5R2VBU1BKaldQcFgxT3BncjhFRnVhSlJfM2lRNVprMTN5LXFEYjRkR1pIMmhvdmVhaWfSAZ8CQVVfeXFMTnpRYjNuZlVTZGJLUkJhTktsYlAxcUVPcWJFR1dQZTBGWlZxM1VvSmNxS0RyNWptTTI0aFR4VUU4R2VtMlZtWUNOU0lqaU4ycERMTkhyT1dwN3R4VUVpeHpHMXlyQmNiRjF5ZU11SXUwVXRhTHU0TFlORDJiQ0RSQ01vYjYyQnQtZmkzdEtURXpsSHBiYldCN3VqM00wRmxwVG8wZU9Lblo4UzlKd0s5bTB3TUJOR2hLV3VOSjJGemdsZnowdzFhSG1STXFfb0xvSUhtOHcwUGpSMDlDQ2FKeWVzNms3REpYSVpmX2dfT1dpLXZVaTZzYWVnbUpqVXY0S2pidEhqcE5jV240MFRrQy0yR3BlNklJWWlmVXhaaDg?oc=5",
-      "published": "2026-12-12T04:34:42+00:00",
+      "headline": "One-Day International Cricket Match",
+      "story": "India vs Sri Lanka 1st ODI Match - Live Cricket Score, Full Scorecard - The Indian Express",
+      "source": "The Indian Express",
+      "link": "https://news.google.com/rss/articles/CBMijAJBVV95cUxNNEZnV2VadHJrOUY5RGk2N1JZQm1aMzJnYl94SE93bHFmaHp1a2wzV2ZQYXlCcHNoa1RmVzNyZWRkX0M4ODZlQXJlMTVUaHRzWDcxQ1o4cFNZWmdpM29mUmhxUWhJUFhhOFJIb1Jvc3lXbUJpSXY1RU9mXzEwTF9kZ3A1MlliaWUyek1XQlNJTFhGZzhRdHN1c2NLcl9WLWF3ZEhUR1ozT0djMU1HbXJJNEJDVTVLT1F6WkY3ZGVJSFhTT1VEOG5yYkVSYmtnenpTZDRndkVlT3djbTlNSXpOX29qSjRNeVMxWHNHbjVLNWtlWVVUN3dfUWpaMkhxeUpFaDM0QXoxNFItUTkw?oc=5",
+      "published": "2026-12-13T13:25:00+00:00",
       "traffic": "",
-      "topic_area": "budgeting",
-      "why_popular": "Avengers Doomsday set an advance booking record of Rs 167 crore in India and recovered its entire $400 million budget before release.",
-      "bridge": "Just as a production recovers costs by planning finances well in advance, allocating your salary into fixed buckets before the month starts keeps you stress-free.",
-      "hook": "Planning your budget before the month even starts",
-      "meme_format": "Main character energy",
+      "topic_area": "saving",
+      "why_popular": "Cricket followers across India are actively tracking live scores and updates for the first ODI between India and Sri Lanka.",
+      "bridge": "A successful 50-over chase requires pacing singles and steady rotation, just like building savings through consistent small monthly contributions.",
+      "hook": "Treat your savings plan like a 50-over chase",
+      "meme_format": "If ... were a money habit",
       "facts": [
-        "Avengers Doomsday broke advance booking records in India with Rs 167 crore.",
-        "The film recovered its entire $400 million budget before release."
+        "India and Sri Lanka are competing in the 1st ODI match.",
+        "Audiences are tracking live scorecards and commentary online."
       ],
-      "avoid": "Do not encourage overspending on movie tickets or hype film box office returns as financial benchmarks.",
-      "relevance": 5,
+      "avoid": "Do not reference fantasy sports, betting platforms, match outcomes, or criticize individual cricket players.",
+      "relevance": 4,
       "fun": 4
     },
     {
       "id": "gt-how-to-make-japan-trend-in-india-reels-on-instagram-turn",
       "kind": "general",
       "format": "general trends",
-      "headline": "Cinematic aesthetic reels trend",
+      "headline": "Cinematic Aesthetic Video Reels",
       "story": "How to make Japan trend in India reels on Instagram? Turn everyday desi locations into cinematic Japanese-style videos with viral Shounenki song - Indiatimes",
       "source": "Indiatimes",
       "link": "https://news.google.com/rss/articles/CBMirwJBVV95cUxQS0VFQjY2VGpOMFN6TnBHdGNWN2J2M2w1TjgxUzN1Vy04U19pdnoyVDZTQ1J1ZjRqSUMxQnhtdVIydWZyaWEzTWhtcFpFd0dCM295THNKV0hxWkNySjhIRGJNRmNBOWdzaXVtMXA2TVBXMko2Um55R3dBVnBaM3BRWE95a0NIa2ZRWjdBRXl2REwwWENFczVYNEgtR2ZVVzA5em9wXzdKcm1ELWE3c1JUQ0xnNTNPa0lsTHhZY2t3M18ySHBrcm5DdEZoU29yUF9mZjNNU29vaEt1SnhvblotNDJabWdhenNicThTaXFpQmxkN1BPMXJNRktZVFdfZjZtTENzMERXcm9OOVRpMFl4NDNvbHFaaEo2UllwSkJqWGJUNV9MakZpT1pGSUNuYXPSAbQCQVVfeXFMT0FGU0t0QkhtY1RZTnptZnVvVzR6amREUzllTHVtQkJzbThNdGtFdnpRNXd1OVc2UG1tRjBwOVRhc25kZGRJN2tkT1B5SFlvNERnZnk4WGhXUGl6ajN0QWY2WWpOTks5WUZsRzZNNF9zcWtJcjV3WWd4eHYwZEN4Z0VJdTJUYkVjOXVIZ2Z2a0VLeFRybVZ3QjhrNlRlMXBrVlN0Q3lWeVlPcWhJcjROTmhINWlJVVlMeDA1cmdnNVkzVmY0MDE3VERGUDJiaTMwdk5SWUdHWWdSb2dveldDU3JlT1pNMV9yNGFyYlJpaVMzal9ncThFcUxqR3VVa20wSVRscDBhekdqU1NrZ3BsXzZuZUJMU1hCeFZOcGlOWTJ2YXB5SV80UVh0a2VMSUJRZE1XVW8?oc=5",
       "published": "2026-12-12T14:38:54+00:00",
       "traffic": "",
-      "topic_area": "budgeting",
-      "why_popular": "Creators are turning everyday desi locations into cinematic Japanese-style clips using the viral Shounenki audio on Instagram.",
-      "bridge": "It is fun to put an aesthetic filter on ordinary surroundings, but taking an honest, unfiltered look at monthly bank statements is what keeps your budget grounded.",
-      "hook": "Romanticising your lifestyle vs checking your bank balance",
-      "meme_format": "Expectation vs reality",
-      "facts": [
-        "Creators transform everyday Indian locations into cinematic anime-style videos.",
-        "The trend uses the viral Shounenki song."
-      ],
-      "avoid": "Do not shame people for enjoying creative trends or suggest lifestyle downgrades through guilt.",
-      "relevance": 4,
-      "fun": 5
-    },
-    {
-      "id": "gt-wordle-today-the-answer-and-hints-for-december-12-2026-ma",
-      "kind": "general",
-      "format": "general trends",
-      "headline": "Daily Wordle streak milestone",
-      "story": "Wordle today: The answer and hints for December 12, 2026 - Mashable",
-      "source": "Mashable",
-      "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE15d1ltS3htc3YyVnhyNGhyeC1wOC10SXRaaEE0YmQxZFRKb1YtaVY2WTJZdENJR2NER0xjVW5QU3NYVTZfd0FvZWNDdEpFMkVUc05oNHFlNHFNbW5qb2ppZml5d2VwS2RIenZHblpYc0paRkFJeEpUdVllTQ?oc=5",
-      "published": "2026-12-13T03:26:31+00:00",
-      "traffic": "",
       "topic_area": "money habits and mindset",
-      "why_popular": "Wordle players marked puzzle number 2,000 as hints and streak tracking trended online.",
-      "bridge": "Keeping a daily puzzle streak alive takes just a few minutes of steady effort, just like reviewing your daily expenses builds lasting financial discipline.",
-      "hook": "When your savings streak beats your Wordle streak",
+      "why_popular": "Social media users in India are filming everyday local locations and styling them into cinematic anime-inspired reels with a viral song.",
+      "bridge": "Just as a cinematic lens reveals beauty in everyday streets, romanticizing simple daily financial routines helps good money habits stick.",
+      "hook": "Romanticizing ordinary money habits until they feel aesthetic",
       "meme_format": "Things that just make sense",
       "facts": [
-        "Wordle celebrated puzzle number 2,000.",
-        "Players maintain daily streaks over multiple years."
+        "Users turn everyday desi locations into cinematic Japanese-style videos.",
+        "The viral Instagram format pairs local footage with the Shounenki song."
       ],
-      "avoid": "Do not imply that building financial health is a guessing game or based on luck.",
-      "relevance": 4,
-      "fun": 4
-    },
-    {
-      "id": "gt-ipl-auction-2027-what-the-teams-need-cricbuzz",
-      "kind": "general",
-      "format": "general trends",
-      "headline": "IPL auction wishlist discussions",
-      "story": "IPL Auction 2027: What the teams need - Cricbuzz",
-      "source": "Cricbuzz",
-      "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOYWJ1VDQ0cVNMdmoxQTdwajhBVlhTWFZ0OEJaQ2tsTXR2M1ZTQVFLeEZSVDlILWd0OS1ETWx3dzc1b0Mzb3VxLTIyMEF3S0lzTy0yOWZ0NE9RUmVKTFNyM2oyS0RnNTludm5kMVoxSnlDOHRNYnVla2VWR1BoUEVudkh6XzNQVUR6RFByLVhJdUJjaUp4cElUZQ?oc=5",
-      "published": "2026-12-12T03:34:08+00:00",
-      "traffic": "",
-      "topic_area": "financial goals and planning",
-      "why_popular": "Fans and sports analysts are debating team needs and shopping lists ahead of the IPL 2027 auction.",
-      "bridge": "Just as cricket franchises enter an auction with strict purse limits and clear team gaps to fill, entering sales with a clear shopping list prevents impulse purchases.",
-      "hook": "What your budget can learn from IPL auctions",
-      "meme_format": "Starter pack",
-      "facts": [
-        "Cricket teams analyse their squad needs and prepare target lists before the auction.",
-        "Franchises must build their squads within a fixed purse budget."
-      ],
-      "avoid": "Do not reference fantasy sports, betting, or player salaries as personal financial advice.",
+      "avoid": "Do not mock social media users, promote aesthetic lifestyle inflation, or suggest spending money for Instagram aesthetics.",
       "relevance": 4,
       "fun": 4
     }
@@ -428,6 +345,7 @@
     "child-s-education-fund-where-to-invest-how-much-to-save-and",
     "digital-nbfcs-account-for-69-percent-of-personal-loan-volume",
     "gt-avengers-doomsday-advance-booking-robert-downey-jr-starr",
+    "gt-box-office-avengers-doomsday-already-becomes-3rd-highest",
     "gt-bride-and-groom-make-spectacular-entry-at-venue-inside-gi",
     "gt-saif-ali-khan-s-23-year-old-sweater-has-kareena-kapoor-kh",
     "gt-stay-humble-focus-on-cricket-vaibhav-sooryavanshi-reveal",
