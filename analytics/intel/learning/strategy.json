@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "version": "20261213",
- "reels_used": 27,
+ "reels_used": 28,
  "levers": {},
  "tests": [
   {
@@ -41,7 +41,7 @@
    "levers": []
   },
   "desi-family-drama": {
-   "reels": 1,
+   "reels": 2,
    "levers": []
   },
   "hot-take": {
@@ -95,10 +95,10 @@
  },
  "formats": {
   "reel": {
-   "recent": 0.83,
+   "recent": 1.27,
    "before": 0.8,
-   "change": 1.04,
-   "direction": "steady"
+   "change": 1.59,
+   "direction": "improving"
   },
   "feed": {
    "recent": 0.4,
@@ -160,5 +160,5 @@
   }
  ],
  "explore_share": 0.33,
- "updated": "2026-12-13T06:23:06+00:00"
+ "updated": "2026-12-13T23:56:06+00:00"
 }

@@ -7,12 +7,7 @@
    "folder": "2026-11-25",
    "published_at": "2026-11-25T12:49:41+00:00",
    "target_audience": "RXT is a financial health clinic. It helps individuals build financial health through simple financial education and guidance: budgeting, saving, debt, credit, emergency funds, insurance basics, and making informed money decisions. The audience is everyday people who feel unsure about money and want",
-   "record": "partial",
-   "media_id": null,
-   "by_hand": null,
-   "format": null,
-   "genre": null,
-   "style": null
+   "record": "partial"
   },
   "18473441830184136": {
    "topic": "Financial planning for wedding celebrations",
@@ -49,10 +44,7 @@
     "topic_cluster": "budgeting",
     "objective": "educate"
    },
-   "tags_by": "gemini",
-   "by_hand": null,
-   "genre": null,
-   "style": null
+   "tags_by": "gemini"
   },
   "17954307960055643": {
    "topic": "Budgeting for hobbies and entertainment releases",
@@ -91,10 +83,7 @@
     "topic_cluster": "budgeting",
     "objective": "educate"
    },
-   "tags_by": "gemini",
-   "by_hand": null,
-   "genre": null,
-   "style": null
+   "tags_by": "gemini"
   },
   "17875627185642802": {
    "topic": "The value of a regular financial health check-up",
@@ -126,10 +115,7 @@
     "topic_cluster": "about RXT",
     "objective": "promote RXT"
    },
-   "tags_by": "gemini",
-   "by_hand": null,
-   "genre": null,
-   "style": null
+   "tags_by": "gemini"
   },
   "17921411943463226": {
    "topic": "The Debt Avalanche vs. Debt Snowball methods",
@@ -160,10 +146,7 @@
     "topic_cluster": "debt and loans",
     "objective": "educate"
    },
-   "tags_by": "gemini",
-   "by_hand": null,
-   "genre": null,
-   "style": null
+   "tags_by": "gemini"
   },
   "18095266871227491": {
    "topic": "Liquidity planning for major purchases",
@@ -200,10 +183,7 @@
     "topic_cluster": "spending habits",
     "objective": "educate"
    },
-   "tags_by": "gemini",
-   "by_hand": null,
-   "genre": null,
-   "style": null
+   "tags_by": "gemini"
   },
   "18122121443050168": {
    "topic": "Automating your savings strategy",
@@ -234,10 +214,7 @@
     "topic_cluster": "saving",
     "objective": "educate"
    },
-   "tags_by": "gemini",
-   "by_hand": null,
-   "genre": null,
-   "style": null
+   "tags_by": "gemini"
   },
   "18237705850321622": {
    "topic": "Protecting yourself from financial impersonation",
@@ -274,10 +251,7 @@
     "topic_cluster": "scams and safety",
     "objective": "educate"
    },
-   "tags_by": "gemini",
-   "by_hand": null,
-   "genre": null,
-   "style": null
+   "tags_by": "gemini"
   },
   "18124272175945087": {
    "topic": "The mechanics of credit score reporting frequency",
@@ -308,10 +282,7 @@
     "topic_cluster": "credit",
     "objective": "educate"
    },
-   "tags_by": "gemini",
-   "by_hand": null,
-   "genre": null,
-   "style": null
+   "tags_by": "gemini"
   },
   "18015787583991212": {
    "topic": "Understanding Unregulated Pre-listing Premiums (GMP)",
@@ -348,10 +319,7 @@
     "topic_cluster": "investing and compounding",
     "objective": "educate"
    },
-   "tags_by": "gemini",
-   "by_hand": null,
-   "genre": null,
-   "style": null
+   "tags_by": "gemini"
   },
   "18120371740821300": {
    "topic": "Protecting your personal financial accounts from unauthorized use",
@@ -388,10 +356,7 @@
     "topic_cluster": "scams and safety",
     "objective": "educate"
    },
-   "tags_by": "gemini",
-   "by_hand": null,
-   "genre": null,
-   "style": null
+   "tags_by": "gemini"
   },
   "17898853050428605": {
    "topic": "The psychological impact of 'money scripts' on spending habits",
@@ -422,10 +387,7 @@
     "topic_cluster": "family and social money",
     "objective": "educate"
    },
-   "tags_by": "gemini",
-   "by_hand": null,
-   "genre": null,
-   "style": null
+   "tags_by": "gemini"
   },
   "18134097943808470": {
    "topic": "The 'Emergency Fund vs. Debt Repayment' Myth",
@@ -453,10 +415,7 @@
     "topic_cluster": "debt and loans",
     "objective": "educate"
    },
-   "tags_by": "gemini",
-   "by_hand": null,
-   "genre": null,
-   "style": null
+   "tags_by": "gemini"
   },
   "18129560212957471": {
    "topic": "Accounting for inflation in your financial planning",
@@ -495,10 +454,7 @@
     "topic_cluster": "income and salary",
     "objective": "educate"
    },
-   "tags_by": "gemini",
-   "by_hand": null,
-   "genre": null,
-   "style": null
+   "tags_by": "gemini"
   },
   "18204025513381892": {
    "topic": "The myth of 'Retail Therapy' for stress relief",
@@ -529,10 +485,7 @@
     "topic_cluster": "spending habits",
     "objective": "educate"
    },
-   "tags_by": "gemini",
-   "by_hand": null,
-   "genre": null,
-   "style": null
+   "tags_by": "gemini"
   },
   "17890438071690702": {
    "topic": "3D Reel: the 50/30/20 rule, an emergency fund and paying yourself first",
@@ -565,10 +518,7 @@
     "topic_cluster": "budgeting",
     "objective": "educate"
    },
-   "tags_by": "gemini",
-   "by_hand": null,
-   "genre": null,
-   "style": null
+   "tags_by": "gemini"
   },
   "18654213121017433": {
    "topic": "Is your money flatlining? 📉💔",
@@ -599,10 +549,7 @@
     "topic_cluster": "about RXT",
     "objective": "promote RXT"
    },
-   "tags_by": "gemini",
-   "by_hand": null,
-   "genre": null,
-   "style": null
+   "tags_by": "gemini"
   },
   "18137959768659305": {
    "topic": "₹100 a day doesn't sound like much… until year 20 😳 Would you have guessed ₹1 c",
@@ -631,10 +578,7 @@
     "topic_cluster": "investing and compounding",
     "objective": "educate"
    },
-   "tags_by": "gemini",
-   "by_hand": null,
-   "genre": null,
-   "style": null
+   "tags_by": "gemini"
   },
   "18109037426366104": {
    "topic": "Health insurance basics: 3 things to check in your policy (cover amount, waiting period, co-pay)",
@@ -716,10 +660,7 @@
     "topic_cluster": "insurance",
     "objective": "educate"
    },
-   "tags_by": "gemini",
-   "by_hand": null,
-   "genre": null,
-   "style": null
+   "tags_by": "gemini"
   },
   "18104486039537083": {
    "topic": "In this town… everybody goes out spending. Except me. 🏀💰",
@@ -748,10 +689,7 @@
     "topic_cluster": "investing and compounding",
     "objective": "entertain"
    },
-   "tags_by": "gemini",
-   "by_hand": null,
-   "genre": null,
-   "style": null
+   "tags_by": "gemini"
   },
   "18020651642953138": {
    "topic": "The financial benefits of investing in quality over quantity",
@@ -788,10 +726,7 @@
     "topic_cluster": "spending habits",
     "objective": "educate"
    },
-   "tags_by": "gemini",
-   "by_hand": null,
-   "genre": null,
-   "style": null
+   "tags_by": "gemini"
   },
   "18122112800022827": {
    "topic": "Aligning Financial Goals with Life Seasons",
@@ -823,10 +758,7 @@
     "topic_cluster": "budgeting",
     "objective": "educate"
    },
-   "tags_by": "gemini",
-   "by_hand": null,
-   "genre": null,
-   "style": null
+   "tags_by": "gemini"
   },
   "18068510450520157": {
    "topic": "Planning for future education costs",
@@ -863,10 +795,7 @@
     "topic_cluster": "saving",
     "objective": "educate"
    },
-   "tags_by": "gemini",
-   "by_hand": null,
-   "genre": null,
-   "style": null
+   "tags_by": "gemini"
   },
   "18117301793136671": {
    "topic": "Spotting 'guaranteed returns' tips: check SEBI registration before you trust an adviser",
@@ -943,10 +872,7 @@
     "topic_cluster": "scams and safety",
     "objective": "educate"
    },
-   "tags_by": "gemini",
-   "by_hand": null,
-   "genre": null,
-   "style": null
+   "tags_by": "gemini"
   },
   "17869733247678288": {
    "topic": "Budgeting: a 4-question checklist before you hit BUY on a late-night sale cart",
@@ -1036,10 +962,7 @@
     "topic_cluster": "spending habits",
     "objective": "educate"
    },
-   "tags_by": "gemini",
-   "by_hand": null,
-   "genre": null,
-   "style": null
+   "tags_by": "gemini"
   },
   "18113831446924996": {
    "topic": "Bank closed for a day (strike or holiday): a 3-step backup plan with a small cash buffer and a second way to pay",
@@ -1135,10 +1058,7 @@
     "topic_cluster": "emergency fund",
     "objective": "educate"
    },
-   "tags_by": "gemini",
-   "by_hand": null,
-   "genre": null,
-   "style": null
+   "tags_by": "gemini"
   },
   "18156677518542150": {
    "topic": "Starting early vs saving more later (part 2 of Aarav vs Rohan)",
@@ -1199,10 +1119,7 @@
     "topic_cluster": "investing and compounding",
     "objective": "educate"
    },
-   "tags_by": "gemini",
-   "by_hand": null,
-   "genre": null,
-   "style": null
+   "tags_by": "gemini"
   },
   "18171874225468938": {
    "topic": "Starting early and letting compounding work: ₹3,000 a month from 25 to 60",
@@ -1263,10 +1180,7 @@
     "topic_cluster": "investing and compounding",
     "objective": "educate"
    },
-   "tags_by": "gemini",
-   "by_hand": null,
-   "genre": null,
-   "style": null
+   "tags_by": "gemini"
   },
   "18125397485054565": {
    "topic": "Emergency fund: the ₹0 balance club vs the 6-month buffer club",
@@ -1331,10 +1245,7 @@
     "topic_cluster": "emergency fund",
     "objective": "educate"
    },
-   "tags_by": "gemini",
-   "by_hand": null,
-   "genre": null,
-   "style": null
+   "tags_by": "gemini"
   },
   "17953733442357295": {
    "topic": "Same ₹50 lakh, two lives: a big wedding plus car loans vs a small wedding and a calm future",
@@ -1399,10 +1310,7 @@
     "topic_cluster": "investing and compounding",
     "objective": "educate"
    },
-   "tags_by": "gemini",
-   "by_hand": null,
-   "genre": null,
-   "style": null
+   "tags_by": "gemini"
   },
   "17984850567155798": {
    "topic": "Same salary, part 2: the comeback. Aarav saved early and stopped at 35, Rohan spent it all and starts at 35. Can Rohan catch up?",
@@ -1469,10 +1377,7 @@
     "topic_cluster": "investing and compounding",
     "objective": "educate"
    },
-   "tags_by": "gemini",
-   "by_hand": null,
-   "genre": null,
-   "style": null
+   "tags_by": "gemini"
   },
   "18120435718823044": {
    "topic": "52-week savings challenge: save ₹100 more each week, guess the year-end total",
@@ -1535,10 +1440,7 @@
     "topic_cluster": "saving",
     "objective": "educate"
    },
-   "tags_by": "gemini",
-   "by_hand": null,
-   "genre": null,
-   "style": null
+   "tags_by": "gemini"
   },
   "18119915555101374": {
    "topic": "The ₹10 lakh wedding vs the ₹2 lakh wedding: same love, different counters 10 years later",
@@ -1603,10 +1505,7 @@
     "topic_cluster": "family and social money",
     "objective": "educate"
    },
-   "tags_by": "gemini",
-   "by_hand": null,
-   "genre": null,
-   "style": null
+   "tags_by": "gemini"
   },
   "18123064015969315": {
    "topic": "How a digital payment really works: where your ₹200 goes when you tap Pay",
@@ -1671,9 +1570,7 @@
     "topic_cluster": "spending habits",
     "objective": "educate"
    },
-   "tags_by": "gemini",
-   "by_hand": null,
-   "style": null
+   "tags_by": "gemini"
   },
   "17916585192571777": {
    "topic": "Lifestyle creep: what happens to a raise when spending rises with it",
@@ -1737,9 +1634,7 @@
     "topic_cluster": "income and salary",
     "objective": "educate"
    },
-   "tags_by": "gemini",
-   "by_hand": null,
-   "style": null
+   "tags_by": "gemini"
   },
   "18081834407726962": {
    "topic": "Money myth: a 50% loss is won back by a 50% gain",
@@ -1795,9 +1690,7 @@
     "topic_cluster": "investing and compounding",
     "objective": "educate"
    },
-   "tags_by": "gemini",
-   "by_hand": null,
-   "style": null
+   "tags_by": "gemini"
   },
   "18124821218065305": {
    "topic": "Calm answer to 'beta, salary kitna?': pay yourself first",
@@ -1856,8 +1749,7 @@
     "topic_cluster": "family and social money",
     "objective": "entertain"
    },
-   "tags_by": "gemini",
-   "by_hand": null
+   "tags_by": "gemini"
   },
   "18105747578651656": {
    "topic": "I'm the richest guy in this town 😎💰",
@@ -1886,10 +1778,7 @@
     "topic_cluster": "saving",
     "objective": "entertain"
    },
-   "tags_by": "gemini",
-   "by_hand": null,
-   "genre": null,
-   "style": null
+   "tags_by": "gemini"
   },
   "17935801851162485": {
    "topic": "Splitting the restaurant bill equally when you ate far less: ask for separate bills before you order",
@@ -1954,8 +1843,7 @@
     "topic_cluster": "family and social money",
     "objective": "entertain"
    },
-   "tags_by": "gemini",
-   "by_hand": null
+   "tags_by": "gemini"
   },
   "18045261791841866": {
    "topic": "Money mystery: the small daily taps are the thief",
@@ -2025,8 +1913,7 @@
     "topic_cluster": "spending habits",
     "objective": "educate"
    },
-   "tags_by": "gemini",
-   "by_hand": null
+   "tags_by": "gemini"
   },
   "18124682015049998": {
    "topic": "Scam exposed: a fake job offer that charges you a registration fee",
@@ -2088,7 +1975,6 @@
    "target_audience": "RXT is a financial health clinic. It helps individuals build financial health through simple financial education and guidance: budgeting, saving, debt, credit, emergency funds, insurance basics, and making informed money decisions. The audience is everyday people who feel unsure about money and want",
    "permalink": "https://www.instagram.com/reel/DgrPMUFzwIM/",
    "posted_at": "2026-12-08T05:20:12+00:00",
-   "by_hand": null,
    "tag_tries": 1,
    "tags": {
     "hook_type": "question",
@@ -2165,7 +2051,6 @@
    "target_audience": "RXT is a financial health clinic. It helps individuals build financial health through simple financial education and guidance: budgeting, saving, debt, credit, emergency funds, insurance basics, and making informed money decisions. The audience is everyday people who feel unsure about money and want",
    "permalink": "https://www.instagram.com/reel/DgrZykyhCzb/",
    "posted_at": "2026-12-08T06:52:29+00:00",
-   "by_hand": null,
    "tag_tries": 1,
    "tags": {
     "hook_type": "shocking number",
@@ -2201,9 +2086,6 @@
    },
    "target_audience": "RXT is a financial health clinic. It helps individuals build financial health through simple financial education and guidance: budgeting, saving, debt, credit, emergency funds, insurance basics, and making informed money decisions. The audience is everyday people who feel unsure about money and want",
    "record": "partial",
-   "by_hand": null,
-   "genre": null,
-   "style": null,
    "tag_tries": 1,
    "tags": {
     "hook_type": "question",
@@ -2239,9 +2121,6 @@
    },
    "target_audience": "RXT is a financial health clinic. It helps individuals build financial health through simple financial education and guidance: budgeting, saving, debt, credit, emergency funds, insurance basics, and making informed money decisions. The audience is everyday people who feel unsure about money and want",
    "record": "partial",
-   "by_hand": null,
-   "genre": null,
-   "style": null,
    "tag_tries": 1,
    "tags": {
     "hook_type": "question",
@@ -2274,9 +2153,6 @@
    "caption": "Your small monthly subscriptions often add up to a much larger yearly cost than you realize. Taking a few minutes to audit your recurring digital payments can free up money for more important goals. Are you currently paying for a subscription you haven't used in over 30 days? Save this for later and share it with someone who needs it. #financialhealth #budgeting #moneytips #personalfinance #savingmoney #financialliteracy #rxtfinancial\n\nEducational content only. This is not personalised financial advice.",
    "permalink": "https://www.instagram.com/p/Dgrf4j4nOTk/",
    "posted_at": "2026-12-08T07:45:26+00:00",
-   "by_hand": null,
-   "genre": null,
-   "style": null,
    "tag_tries": 1,
    "tags": {
     "hook_type": "shocking number",
@@ -2361,7 +2237,6 @@
    "music": "knockout",
    "record": "full",
    "target_audience": "RXT is a financial health clinic. It helps individuals build financial health through simple financial education and guidance: budgeting, saving, debt, credit, emergency funds, insurance basics, and making informed money decisions. The audience is everyday people who feel unsure about money and want",
-   "media_id": null,
    "tag_tries": 1,
    "tags": {
     "hook_type": "question",
@@ -2443,7 +2318,6 @@
    "target_audience": "RXT is a financial health clinic. It helps individuals build financial health through simple financial education and guidance: budgeting, saving, debt, credit, emergency funds, insurance basics, and making informed money decisions. The audience is everyday people who feel unsure about money and want",
    "permalink": "https://www.instagram.com/reel/Dgu54vyhJuA/",
    "posted_at": "2026-12-09T15:30:39+00:00",
-   "by_hand": null,
    "tag_tries": 1,
    "tags": {
     "hook_type": "mystery or open loop",
@@ -2530,7 +2404,6 @@
    "target_audience": "RXT is a financial health clinic. It helps individuals build financial health through simple financial education and guidance: budgeting, saving, debt, credit, emergency funds, insurance basics, and making informed money decisions. The audience is everyday people who feel unsure about money and want",
    "permalink": "https://www.instagram.com/reel/DgwzHVPNDZJ/",
    "posted_at": "2026-12-10T09:10:02+00:00",
-   "by_hand": null,
    "tag_tries": 1,
    "tags": {
     "hook_type": "question",
@@ -2608,7 +2481,6 @@
    "target_audience": "RXT is a financial health clinic. It helps individuals build financial health through simple financial education and guidance: budgeting, saving, debt, credit, emergency funds, insurance basics, and making informed money decisions. The audience is everyday people who feel unsure about money and want",
    "permalink": "https://www.instagram.com/reel/DgxjJmKBYAP/",
    "posted_at": "2026-12-10T16:09:48+00:00",
-   "by_hand": null,
    "tag_tries": 1,
    "tags": {
     "hook_type": "shocking number",
@@ -2690,7 +2562,6 @@
    "target_audience": "RXT is a financial health clinic. It helps individuals build financial health through simple financial education and guidance: budgeting, saving, debt, credit, emergency funds, insurance basics, and making informed money decisions. The audience is everyday people who feel unsure about money and want",
    "permalink": "https://www.instagram.com/reel/DgzPhddK13z/",
    "posted_at": "2026-12-11T07:56:42+00:00",
-   "by_hand": null,
    "tag_tries": 1,
    "tags": {
     "hook_type": "challenge or dare",
@@ -2775,7 +2646,6 @@
    "target_audience": "RXT is a financial health clinic. It helps individuals build financial health through simple financial education and guidance: budgeting, saving, debt, credit, emergency funds, insurance basics, and making informed money decisions. The audience is everyday people who feel unsure about money and want",
    "permalink": "https://www.instagram.com/reel/Dg0Dd_qBQB5/",
    "posted_at": "2026-12-11T15:30:36+00:00",
-   "by_hand": null,
    "tag_tries": 1,
    "tags": {
     "hook_type": "story cold open",
@@ -2842,7 +2712,6 @@
    "target_audience": "RXT is a financial health clinic. It helps individuals build financial health through simple financial education and guidance: budgeting, saving, debt, credit, emergency funds, insurance basics, and making informed money decisions. The audience is everyday people who feel unsure about money and want",
    "permalink": "https://www.instagram.com/reel/Dg110dfp99O/",
    "posted_at": "2026-12-12T08:09:45+00:00",
-   "by_hand": null,
    "tag_tries": 1,
    "tags": {
     "hook_type": "relatable situation",
@@ -2883,9 +2752,6 @@
    "cta_from": "caption",
    "permalink": "https://www.instagram.com/p/Dg2oT2jDZVr/",
    "posted_at": "2026-12-12T15:30:41+00:00",
-   "by_hand": null,
-   "genre": null,
-   "style": null,
    "tag_tries": 1,
    "tags": {
     "hook_type": "question",
@@ -3029,10 +2895,7 @@
    "caption": "Aarav stopped at 35. Rohan invested 2.5x more. Guess who won? 👀 Comment AARAV or ROHAN 👇\n\nEducational content only. This is not personalised financial advice.",
    "permalink": "https://www.instagram.com/reel/DgXl-80tQ8V/",
    "posted_at": "2026-11-30T14:15:11+00:00",
-   "media_id": "18401967325206558",
-   "by_hand": null,
-   "genre": null,
-   "style": null
+   "media_id": "18401967325206558"
   },
   "17912645946327045": {
    "media_id": "17912645946327045",
@@ -3147,8 +3010,185 @@
    "hook": "2:47 AM. Still doing the math. 🕰️",
    "hook_from": "caption",
    "permalink": "https://www.instagram.com/reel/DgwEndCh5QB/",
-   "posted_at": "2026-12-10T02:23:30+00:00"
+   "posted_at": "2026-12-10T02:23:30+00:00",
+   "tag_tries": 1,
+   "tags": {
+    "hook_type": "relatable situation",
+    "structure": "explainer",
+    "cta_type": "none",
+    "topic_cluster": "about RXT",
+    "objective": "promote RXT"
+   },
+   "tags_by": "gemini"
+  },
+  "18062450498569203": {
+   "topic": "Free delivery that isn't free: padding a cart to dodge a delivery fee",
+   "hook": "FREE DELIVERY COST ME ₹150",
+   "template": "reel",
+   "content_type": "worked example with numbers",
+   "hook_style": "bold clear statement",
+   "topic_area": "money habits and mindset",
+   "angle": "educational",
+   "slot": "midday",
+   "post_time": "12:30",
+   "local_day": "2026-12-13",
+   "format": "reel",
+   "reel_genre": "relatable-skit",
+   "reel_visual_style": "cinematic-real",
+   "reel_style_by": "genre",
+   "reel_engine": "blender",
+   "reel_director": "claude",
+   "reel_format": "Relatable skit",
+   "run_id": "49077607510",
+   "forced": false,
+   "media_id": "18062450498569203",
+   "folder": "2026-12-13_064143",
+   "published_at": "2026-12-13T08:09:37+00:00",
+   "idea": "Buddy pads his ₹349 dal-and-atta order with ₹150 of snacks to dodge a ₹49 delivery fee, then his flatmate eats every snack: he paid ₹150 to save ₹49.",
+   "set": "A rented-flat kitchen at night: green-tiled splashback, steel gas stove with a pressure cooker, steel dabbas on a wall shelf, a barred window onto a dark lane with a streetlamp glow, a quilted-cover fridge, a laptop glowing on the granite counter.",
+   "spine": "Buddy only wants dal and atta, BUT delivery adds a ₹49 fee, SO he grumbles at the cart. His flatmate says add ₹150 more and delivery is free, SO Buddy adds chips, noodles and choco and cheers that he saved ₹49. BUT the next night the flatmate eats every snack, SO Buddy has spent ₹150 to save ₹49 and has no snacks to show for it. SO next time he just pays the ₹49 fee.",
+   "on_screen": [
+    "FREE DELIVERY",
+    "COST ME ₹150",
+    "₹349",
+    "of dal and atta",
+    "+ ₹49 delivery fee",
+    "Flatmate says:",
+    "Add ₹150 more!",
+    "Free above ₹499",
+    "Chips ₹70 + noodles ₹45 + choco ₹35",
+    "Saved ₹49!",
+    "Next night...",
+    "Flatmate ate every snack",
+    "₹150 spent",
+    "to save ₹49",
+    "Pay the ₹49.",
+    "Follow RXT",
+    "for better financial health",
+    "Tag your 'add one more' friend"
+   ],
+   "voiceover": [
+    "Free delivery cost me one hundred fifty rupees.",
+    "Dal and atta, three hundred forty-nine.",
+    "Flatmate says, add one hundred fifty. Delivery's free!",
+    "Flatmate ate every snack.",
+    "One hundred fifty to save forty-nine. Just pay the fee.",
+    "Follow RXT for better financial health."
+   ],
+   "cta": "Follow RXT for better financial health",
+   "caption": "Who is your 'add one more item, delivery is free' friend? 👇\nDal and atta ₹349 + a ₹49 delivery fee. Chips ₹70 + noodles ₹45 + choco ₹35 = ₹150 of snacks just to dodge it. ₹150 spent to save ₹49.\nFree delivery isn't free if you buy things you didn't need. Educational only.\n#relatablemoney #moneytips #savingmoney #personalfinanceindia #rxt",
+   "duration_s": 19.95,
+   "idea_scores": [
+    {
+     "concept": "Free-delivery trap skit: Buddy pads a ₹349 grocery cart with ₹150 of snacks to dodge a ₹49 fee; the flatmate eats every snack.",
+     "scores": {
+      "past_results": 6,
+      "audience_relevance": 9,
+      "trend_fit": 8,
+      "shareability": 9,
+      "save_value": 6,
+      "educational_value": 7,
+      "brand_fit": 8,
+      "growth_potential": 8
+     },
+     "total": 61,
+     "reason": "Everyone has padded a cart for free delivery, and a flatmate eating the snacks is a tag-a-friend punchline. Clearly different from the bill-splitting skit and the late-night-cart checklist. Past results: relatable everyday-food hooks did best (1420 views); no data for this exact angle."
+    },
+    {
+     "concept": "Bank of Autopay: Buddy confronts a deadpan clerk about five forgotten subscriptions.",
+     "scores": {
+      "past_results": 4,
+      "audience_relevance": 8,
+      "trend_fit": 8,
+      "shareability": 8,
+      "save_value": 6,
+      "educational_value": 7,
+      "brand_fit": 7,
+      "growth_potential": 7
+     },
+     "total": 55,
+     "reason": "Strong trend fit, but the subscriptions topic was covered recently and it needs a second, prop-heavy set."
+    },
+    {
+     "concept": "'I'll pay you back' skit: a friend keeps dodging a ₹500 loan and Buddy sends a polite reminder.",
+     "scores": {
+      "past_results": 4,
+      "audience_relevance": 9,
+      "trend_fit": 6,
+      "shareability": 8,
+      "save_value": 4,
+      "educational_value": 5,
+      "brand_fit": 6,
+      "growth_potential": 6
+     },
+     "total": 48,
+     "reason": "Relatable, but it overlaps the recent 'lend only what you'd gift' hot take and its smart move is weaker."
+    }
+   ],
+   "levers": {
+    "hook_type": "shocking number",
+    "structure": "skit with a twist (what you save vs what you spend)",
+    "cta_type": "share or tag a friend, then follow",
+    "test": "length under 20 s (19.8 s)",
+    "opportunity": null
+   },
+   "genre": "relatable-skit",
+   "style": "cinematic-real",
+   "music": "blessed",
+   "record": "full",
+   "target_audience": "RXT is a financial health clinic. It helps individuals build financial health through simple financial education and guidance: budgeting, saving, debt, credit, emergency funds, insurance basics, and making informed money decisions. The audience is everyday people who feel unsure about money and want",
+   "permalink": "https://www.instagram.com/reel/Dg4ak7EzD2g/",
+   "posted_at": "2026-12-13T08:09:32+00:00",
+   "tag_tries": 1,
+   "tags": {
+    "hook_type": "bold claim or hot take",
+    "structure": "skit or dialogue",
+    "cta_type": "follow",
+    "topic_cluster": "spending habits",
+    "objective": "entertain"
+   },
+   "tags_by": "gemini"
+  },
+  "18182348896442808": {
+   "topic": "Budgeting for blockbuster ticket rushes without guilt",
+   "hook": "Expectation: Fun ruins budgets. Reality: It shouldn't.",
+   "template": "brutal",
+   "content_type": "general trends",
+   "hook_style": "myth-busting",
+   "topic_area": "budgeting",
+   "angle": "general trends",
+   "slot": "evening",
+   "post_time": "21:00",
+   "local_day": "2026-12-13",
+   "format": "carousel",
+   "run_id": "49119448858",
+   "forced": false,
+   "media_id": "18182348896442808",
+   "folder": "2026-12-13_142024",
+   "published_at": "2026-12-13T15:31:13+00:00",
+   "trend": {
+    "id": "gt-box-office-avengers-doomsday-already-becomes-3rd-highest",
+    "headline": "Blockbuster Advance Ticket Rush",
+    "source": "IMDb",
+    "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE83SDlLellnd0otNGZDc2E0WnlfYk5NbXZBcVlvZ094eXY0SWdVTlpHdGpQM2JjeG1TZFZmTzdzSjNMMDlPbjhON0xXZnlISFhTT193cWJXeWlobExxdGV2elpR?oc=5"
+   },
+   "target_audience": "RXT is a financial health clinic. It helps individuals build financial health through simple financial education and guidance: budgeting, saving, debt, credit, emergency funds, insurance basics, and making informed money decisions. The audience is everyday people who feel unsure about money and want",
+   "record": "partial",
+   "caption": "You don't have to skip blockbuster opening days to protect your financial health 🎟️\n\nWith advance sales setting records heading for the 150 crore mark in India, cinema hype is high. Big movie outings feel so much sweeter when funded by a dedicated, guilt-free entertainment bucket instead of unplanned credit.\n\nWhat is your go-to rule for keeping movie night snacks and tickets in check? 🍿\n\nSave this for later and share it with someone who needs it.\n\n#BudgetingBasics #SmartSpending #FinancialHealth #MoneyManagement #PersonalFinanceIndia #GuiltFreeSpending #RXTClinic\n\nEducational content only. This is not personalised financial advice.",
+   "cta": "Save this for later and share it with someone who needs it.",
+   "cta_from": "caption",
+   "permalink": "https://www.instagram.com/p/Dg5NHOrDJOg/",
+   "posted_at": "2026-12-13T15:30:49+00:00",
+   "tag_tries": 1,
+   "tags": {
+    "hook_type": "myth to bust",
+    "structure": "myth vs fact",
+    "cta_type": "save",
+    "topic_cluster": "budgeting",
+    "objective": "educate"
+   },
+   "tags_by": "gemini"
   }
  },
- "updated": "2026-12-13T06:23:06+00:00"
+ "updated": "2026-12-13T23:56:06+00:00"
 }

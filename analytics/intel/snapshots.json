@@ -1787,6 +1787,37 @@
     "1h": {
      "status": "missed",
      "note": "no reading was taken in time"
+    },
+    "7d": {
+     "at": "2026-12-13T23:55:30+00:00",
+     "age_h": 184.4,
+     "metrics": {
+      "views": 174,
+      "reach": 146,
+      "likes": 6,
+      "comments": 0,
+      "saved": 0,
+      "shares": 0,
+      "ig_reels_avg_watch_time": 7952,
+      "total_interactions": 6,
+      "ig_reels_video_view_total_time": 1224736,
+      "reposts": 0,
+      "reels_skip_rate": 43.1
+     },
+     "metric_status": {
+      "views": "measured",
+      "reach": "measured",
+      "likes": "measured",
+      "comments": "measured",
+      "saved": "measured",
+      "shares": "measured",
+      "ig_reels_avg_watch_time": "measured",
+      "total_interactions": "measured",
+      "ig_reels_video_view_total_time": "measured",
+      "reposts": "measured",
+      "reels_skip_rate": "measured"
+     },
+     "status": "done"
     }
    }
   },
@@ -1833,6 +1864,37 @@
     "1h": {
      "status": "missed",
      "note": "no reading was taken in time"
+    },
+    "7d": {
+     "at": "2026-12-13T23:55:30+00:00",
+     "age_h": 177.3,
+     "metrics": {
+      "views": 152,
+      "reach": 134,
+      "likes": 3,
+      "comments": 0,
+      "saved": 0,
+      "shares": 0,
+      "ig_reels_avg_watch_time": 6675,
+      "total_interactions": 3,
+      "ig_reels_video_view_total_time": 927943,
+      "reposts": 0,
+      "reels_skip_rate": 49.3
+     },
+     "metric_status": {
+      "views": "measured",
+      "reach": "measured",
+      "likes": "measured",
+      "comments": "measured",
+      "saved": "measured",
+      "shares": "measured",
+      "ig_reels_avg_watch_time": "measured",
+      "total_interactions": "measured",
+      "ig_reels_video_view_total_time": "measured",
+      "reposts": "measured",
+      "reels_skip_rate": "measured"
+     },
+     "status": "done"
     }
    }
   },
@@ -2409,6 +2471,37 @@
     "1h": {
      "status": "missed",
      "note": "no reading was taken in time"
+    },
+    "3d": {
+     "at": "2026-12-13T23:55:29+00:00",
+     "age_h": 86.8,
+     "metrics": {
+      "views": 137,
+      "reach": 111,
+      "likes": 4,
+      "comments": 0,
+      "saved": 0,
+      "shares": 0,
+      "ig_reels_avg_watch_time": 8002,
+      "total_interactions": 4,
+      "ig_reels_video_view_total_time": 976340,
+      "reposts": 0,
+      "reels_skip_rate": 44.6
+     },
+     "metric_status": {
+      "views": "measured",
+      "reach": "measured",
+      "likes": "measured",
+      "comments": "measured",
+      "saved": "measured",
+      "shares": "measured",
+      "ig_reels_avg_watch_time": "measured",
+      "total_interactions": "measured",
+      "ig_reels_video_view_total_time": "measured",
+      "reposts": "measured",
+      "reels_skip_rate": "measured"
+     },
+     "status": "done"
     }
    }
   },
@@ -2431,6 +2524,37 @@
     "1h": {
      "status": "missed",
      "note": "no reading was taken in time"
+    },
+    "3d": {
+     "at": "2026-12-13T23:55:28+00:00",
+     "age_h": 79.8,
+     "metrics": {
+      "views": 357,
+      "reach": 300,
+      "likes": 5,
+      "comments": 0,
+      "saved": 0,
+      "shares": 0,
+      "ig_reels_avg_watch_time": 7639,
+      "total_interactions": 5,
+      "ig_reels_video_view_total_time": 2360613,
+      "reposts": 0,
+      "reels_skip_rate": 36.6
+     },
+     "metric_status": {
+      "views": "measured",
+      "reach": "measured",
+      "likes": "measured",
+      "comments": "measured",
+      "saved": "measured",
+      "shares": "measured",
+      "ig_reels_avg_watch_time": "measured",
+      "total_interactions": "measured",
+      "ig_reels_video_view_total_time": "measured",
+      "reposts": "measured",
+      "reels_skip_rate": "measured"
+     },
+     "status": "done"
     }
    }
   },
@@ -2463,6 +2587,37 @@
     "1h": {
      "status": "missed",
      "note": "no reading was taken in time"
+    },
+    "1d": {
+     "at": "2026-12-13T23:55:27+00:00",
+     "age_h": 32.4,
+     "metrics": {
+      "reach": 1,
+      "likes": 1,
+      "comments": 0,
+      "saved": 0,
+      "shares": 0,
+      "views": 9,
+      "total_interactions": 1,
+      "profile_visits": 1,
+      "profile_activity": 0,
+      "follows": 0,
+      "reposts": 0
+     },
+     "metric_status": {
+      "reach": "measured",
+      "likes": "measured",
+      "comments": "measured",
+      "saved": "measured",
+      "shares": "measured",
+      "views": "measured",
+      "total_interactions": "measured",
+      "profile_visits": "measured",
+      "profile_activity": "measured",
+      "follows": "measured",
+      "reposts": "measured"
+     },
+     "status": "done"
     }
    }
   },
@@ -2473,6 +2628,37 @@
     "1h": {
      "status": "missed",
      "note": "no reading was taken in time"
+    },
+    "1d": {
+     "at": "2026-12-13T23:55:27+00:00",
+     "age_h": 39.8,
+     "metrics": {
+      "views": 258,
+      "reach": 224,
+      "likes": 3,
+      "comments": 0,
+      "saved": 0,
+      "shares": 0,
+      "ig_reels_avg_watch_time": 8303,
+      "total_interactions": 3,
+      "ig_reels_video_view_total_time": 1909918,
+      "reposts": 0,
+      "reels_skip_rate": 30.6
+     },
+     "metric_status": {
+      "views": "measured",
+      "reach": "measured",
+      "likes": "measured",
+      "comments": "measured",
+      "saved": "measured",
+      "shares": "measured",
+      "ig_reels_avg_watch_time": "measured",
+      "total_interactions": "measured",
+      "ig_reels_video_view_total_time": "measured",
+      "reposts": "measured",
+      "reels_skip_rate": "measured"
+     },
+     "status": "done"
     }
    }
   },
@@ -2516,7 +2702,27 @@
      "status": "done"
     }
    }
+  },
+  "18182348896442808": {
+   "posted_at": "2026-12-13T15:30:49+00:00",
+   "kind": "feed",
+   "checkpoints": {
+    "1h": {
+     "status": "missed",
+     "note": "no reading was taken in time"
+    }
+   }
+  },
+  "18062450498569203": {
+   "posted_at": "2026-12-13T08:09:32+00:00",
+   "kind": "reel",
+   "checkpoints": {
+    "1h": {
+     "status": "missed",
+     "note": "no reading was taken in time"
+    }
+   }
   }
  },
- "updated": "2026-12-13T06:21:57+00:00"
+ "updated": "2026-12-13T23:55:33+00:00"
 }

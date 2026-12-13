@@ -18,7 +18,25 @@
    "accounts_engaged": 3,
    "complete": true,
    "at": "2026-12-13T05:31:08+00:00"
+  },
+  "2026-12-13": {
+   "status": {
+    "reach": "measured",
+    "views": "unavailable: (#100) breakdown[0] must be one of the following values: country, city, age, gender, follow_type, media_product_type, contact_button_type",
+    "interactions": "measured",
+    "follows": "unavailable: Instagram reports follows and unfollows only for accounts with 100+ followers"
+   },
+   "followers": 8,
+   "media_count": 59,
+   "reach": 114,
+   "reach_follower": 2,
+   "reach_non_follower": 112,
+   "total_interactions": 4,
+   "profile_links_taps": 0,
+   "accounts_engaged": 3,
+   "complete": true,
+   "at": "2026-12-13T23:55:33+00:00"
   }
  },
- "updated": "2026-12-13T06:21:57+00:00"
+ "updated": "2026-12-13T23:55:33+00:00"
 }
