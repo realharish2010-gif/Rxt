@@ -1,0 +1,67 @@
+"""One-time backfill of the intelligence store from what the bot already kept:
+  - content.json from the publish log, the Reel folders still in posts/, and (on a full git clone)
+    the folders that were pruned, read back from git history
+  - snapshots.json from learning.py's single 3-day reading (analytics/insights.json) and the Reel
+    view counts at 1 and 7 days (analytics/reel_views.json), marked "from": "legacy"
+
+Safe to run again: it never overwrites a checkpoint the collector took itself.
+"""
+import json
+
+from . import collect, content, store
+
+LEGACY_INSIGHTS = store.ROOT / "analytics" / "insights.json"
+LEGACY_VIEWS = store.ROOT / "analytics" / "reel_views.json"
+
+
+def _load(p):
+    try:
+        return json.loads(p.read_text())
+    except (OSError, ValueError):
+        return {}
+
+
+def nearest_checkpoint(age_h):
+    for name, target, latest in collect.CHECKPOINTS:
+        if target <= age_h <= latest:
+            return name
+    return None
+
+
+def run():
+    db = content.sync(use_git=True)
+    snaps = store.load(collect.FILE)
+    posts = snaps.setdefault("posts", {})
+    added = 0
+    for mid, r in _load(LEGACY_INSIGHTS).items():
+        m = r.get("metrics") or {}
+        if m.get("reach") is None:
+            continue
+        k = "reel" if r.get("format") == "reel" else "feed"
+        rec = posts.setdefault(mid, {"posted_at": r.get("posted_at"), "kind": k})
+        age_h = (r.get("age_days") or 3) * 24
+        cp = nearest_checkpoint(age_h) or "3d"
+        if cp in rec.setdefault("checkpoints", {}):
+            continue
+        rec["checkpoints"][cp] = {"at": r.get("measured_at"), "age_h": round(age_h, 1), "metrics": m,
+                                  "metric_status": {x: "measured" for x in m}, "status": "done", "from": "legacy"}
+        added += 1
+        content.attach_caption(db, mid, r.get("caption"), r.get("permalink"), r.get("posted_at"),
+                               "VIDEO" if k == "reel" else "CAROUSEL_ALBUM")
+    for mid, r in _load(LEGACY_VIEWS).items():
+        rec = posts.setdefault(mid, {"posted_at": r.get("posted_at"), "kind": "reel"})
+        for key, cp in (("views_1d", "1d"), ("views_7d", "7d")):
+            if r.get(key) is None or cp in rec.setdefault("checkpoints", {}):
+                continue
+            age_h = (r.get(key + "_age") or (1 if cp == "1d" else 7)) * 24
+            if nearest_checkpoint(age_h) != cp:
+                rec["checkpoints"].setdefault(cp, {"status": "missed", "note": f"legacy reading at {age_h / 24:.1f} days"})
+                continue
+            rec["checkpoints"][cp] = {"at": None, "age_h": round(age_h, 1), "metrics": {"views": r[key]},
+                                      "metric_status": {"views": "measured"}, "status": "done", "from": "legacy"}
+            added += 1
+        content.attach_caption(db, mid, r.get("caption"), r.get("permalink"), r.get("posted_at"), "VIDEO")
+    store.save(collect.FILE, snaps)
+    store.save(content.FILE, db)
+    store.mark("backfill", True, f"{added} legacy readings added")
+    print(f"Backfill: {added} legacy readings, {len(db.get('posts', {}))} posts on record")
