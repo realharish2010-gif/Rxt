@@ -24,6 +24,13 @@ export default async function (kit) {
   D.shot(14, 16, 'shop', b3.g, {size: 'ecu', move: 'static'});
   console.log('FILM_CHECK', JSON.stringify(D.check(16)));
 
+  // every character's pose as a pure function of t (cine.js calls it, so frames can render in any order)
+  const animate = t => {
+    b1.set(t < 3 ? 'worried' : 'shocked', t); b1.pose(t, {bob: .6});
+    b2.g.position.x = s.stage[0] + Math.max(0, Math.min(1, (t - 5.5) / 3)) * 3; b2.set('determined', t); b2.pose(t, {walk: t > 5.5 && t < 8.5 ? 1 : 0});
+    b3.set('grin', t); b3.pose(t, {bob: 1});
+  };
+
   const L = layer('dark');
   const t1 = headline(L, 'THREE PLACES', ['PLACES'], null, 230, 300);
   L.fit();
@@ -31,10 +38,7 @@ export default async function (kit) {
     duration: 16, bpm: 96, cover: .6,
     events: [{t: 5.4, kind: 'whoosh'}, {t: 10.9, kind: 'whoosh'}],
     frame(t) {
-      D.at(t);
-      b1.set(t < 3 ? 'worried' : 'shocked', t); b1.pose(t, {bob: .6});
-      b2.g.position.x = s.stage[0] + Math.max(0, Math.min(1, (t - 5.5) / 3)) * 3; b2.set('determined', t); b2.pose(t, {walk: t > 5.5 && t < 8.5 ? 1 : 0});
-      b3.set('grin', t); b3.pose(t, {bob: 1});
+      D.at(t, animate);   // poses the characters itself (shot start, then t), then sets the camera
       L.show(t < 3); fade(t1, t, 0, 3);
     },
   };

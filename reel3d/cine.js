@@ -10,11 +10,13 @@
 //   D.shot(0, 3, 'home', buddy.g, {size: 'wide', angle: 'high', move: 'dolly_in'});
 //   D.shot(3, 6, 'street', buddy2.g, {size: 'close', move: 'arc_left', into: 'whip_right'});
 //   ...
-//   frame(t) { const s = D.at(t); ...animate the characters...; }
-//   D.check() returns the problems (empty = PASS); call it once after the shots and console.log it.
+//   const animate = t => { ...pose every character for time t (pure function of t)... };
+//   frame(t) { const s = D.at(t, animate); ... }   // at() poses the characters itself: shot-start
+//                                                  // framing, then time t, so any frame order works
+//   D.check(duration) returns the problems (empty = PASS); call it once after the shots and console.log it.
 import * as K from './kit.js';
 import * as Wd from './world.js';
-const {THREE, cam, stage, scene} = K;
+const {THREE, cam, stage, scene, key, hemi} = K;
 
 // frame height as a multiple of the subject's height, eye point as a share of its height
 export const SIZES = {establishing: [12, .5], wide: [6.5, .5], full: [3.4, .55], medium: [2.4, .6], close: [1.65, .6], ecu: [.95, .62]};
@@ -34,9 +36,12 @@ const breath = (t, s, a) => new THREE.Vector3(Math.sin(t * .83 + s) * .6 + Math.
 export function director({handheld = .3, energy = 1} = {}) {
   const places = {}, shots = [];
   let dipEl = null;
+  // the kit's own lighting, restored for theme places so no earlier place's fog or light leaks in
+  const base = {fog: scene.fog, key: key.intensity, hemi: hemi.intensity, ground: Wd.ground.material.color.clone()};
   const D = {
     /** A place: a THREE.Group added to the scene, shown only while one of its shots is on.
-     *  sky: a world.sky preset for this place; theme: a kit theme (setTheme) instead. */
+     *  sky: a world.sky preset for this place (fog: its fog on/off); theme: a kit theme (setTheme)
+     *  instead, with the kit's default lights and no fog. */
     place(name, {sky = null, theme = null, fog = true} = {}) {
       const g = new THREE.Group(); g.name = 'place_' + name; g.visible = false; scene.add(g);
       places[name] = {g, sky, theme, fog};
@@ -56,15 +61,32 @@ export function director({handheld = .3, energy = 1} = {}) {
       return s;
     },
     shots, places,
-    /** Sets the camera, the visible place and its sky for time t. Returns {shot, u (0..1 in the shot)}. */
-    at(t) {
+    /** Sets the camera, the visible place and its sky for time t. Returns {shot, u (0..1 in the shot)}.
+     *  animate(t): poses every character for time t. at() calls it at the shot's start (to frame the
+     *  shot) and then at t, so a static shot holds still and a track follows from where the subject
+     *  began, whatever order frames are rendered in. Without it, pose the characters before calling
+     *  at() (the shot is then framed on where the subject is now). */
+    at(t, animate = null) {
       let i = shots.findIndex(s => t < s.t1); if (i < 0) i = shots.length - 1;
       const s = shots[i];
       for (const [n, p] of Object.entries(places)) p.g.visible = n === s.place;
       const p = places[s.place];
-      if (D._sky !== s.place) { if (p.sky) Wd.sky(p.sky, {fog: p.fog}); else if (p.theme) K.setTheme(p.theme); D._sky = s.place; }
+      if (D._sky !== s.place) {
+        if (p.sky) Wd.sky(p.sky, {fog: p.fog});
+        else if (p.theme) {
+          scene.fog = base.fog; key.intensity = base.key; hemi.intensity = base.hemi;
+          Wd.ground.material.color.copy(base.ground); K.setTheme(p.theme);
+        }
+        D._sky = s.place;
+      }
       const u = (t - s.t0) / Math.max(.01, s.t1 - s.t0);
-      const pose = poseAt(s, t, u);
+      let anchor = null, over = null;
+      if (!(s.pos && s.look)) {
+        if (animate) animate(s.t0);
+        anchor = subjectAt(s.subject, s.height); over = s.over ? subjectAt(s.over) : null;
+        if (animate) animate(t);
+      }
+      const pose = poseAt(s, t, u, anchor, over);
       // transitions
       let yaw = 0, push = 0, blur = 0, dip = 0;
       const next = shots[i + 1];
@@ -80,6 +102,13 @@ export function director({handheld = .3, energy = 1} = {}) {
       const fwd = pose.look.clone().sub(pose.cam).normalize();
       const c = pose.cam.clone().addScaledVector(fwd, push * pose.d);
       if (s.open === 'snap' && u * (s.t1 - s.t0) < .4) c.addScaledVector(fwd, -.2 * pose.d * (1 - EASE.out(u * (s.t1 - s.t0) / .4)));
+      // interiors: keep the moved camera inside the walls too, widening the lens to hold the framing
+      if (p.g.userData.bounds) {
+        const before = c.distanceTo(pose.look);
+        clampIn(p.g.userData.bounds, c);
+        const after = Math.max(.3, c.distanceTo(pose.look));
+        if (after < before - 1e-3) pose.fov = Math.min(75, THREE.MathUtils.radToDeg(2 * Math.atan(Math.tan(THREE.MathUtils.degToRad(pose.fov) / 2) * before / after)));
+      }
       c.add(breath(t, i + 1, handheld * .006 * pose.d));
       const lk = pose.look.clone().add(breath(t + 7.3, i + 3, handheld * .004 * pose.d));
       if (yaw) { const r = lk.clone().sub(c).applyAxisAngle(UP, THREE.MathUtils.degToRad(-yaw)); lk.copy(c).add(r); }
@@ -96,7 +125,9 @@ export function director({handheld = .3, energy = 1} = {}) {
     /** The film check: [] when it passes, else the problems (same rules as film.py). */
     check(duration) {
       const pr = [], on = {};
-      const dur = duration || (shots.length ? shots[shots.length - 1].t1 : 0);
+      const end = shots.length ? shots[shots.length - 1].t1 : 0;
+      const dur = duration || end;
+      if (duration && Math.abs(end - duration) > .1) pr.push(`the last shot ends at ${end}s but the Reel runs ${duration}s: end it at the duration`);
       shots.forEach(s => { on[s.place] = (on[s.place] || 0) + s.t1 - s.t0; });
       if (Object.keys(on).length < 2) pr.push('only one place on screen: every Reel needs at least 2 genuinely different places');
       for (const [n, v] of Object.entries(on)) if (v < 2) pr.push(`place ${n} is on screen only ${v.toFixed(1)}s`);
@@ -126,23 +157,27 @@ export function director({handheld = .3, energy = 1} = {}) {
     return {p, h: height || Math.max(.2, b.max.y - b.min.y), front: front.lengthSq() > 1e-6 ? front.normalize() : null};
   }
 
-  function poseAt(s, t, u) {
+  function clampIn(B, c) {
+    for (let k = 0; k < 3; k++) c.setComponent(k, Math.min(Math.max(c.getComponent(k), B[0][k] + .15), B[1][k] - .15));
+    return c;
+  }
+
+  // a: the subject at the shot's start (the anchor), o: the ots shoulder subject at that time
+  function poseAt(s, t, u, a, o) {
     const fov0 = s.fov || FOV[s.size];
     let fov0b = fov0;
     if (s.pos && s.look) {
       const c = new THREE.Vector3(...s.pos), l = new THREE.Vector3(...s.look);
       return moved(s, c, l, fov0, c.distanceTo(l), EASE[s.ease](u), new THREE.Vector3(), l);
     }
-    // frame on the subject where it is at the shot's start (track follows it from there)
-    const a = subjectAt(s.subject, s.height);
+    // frame on the subject where it was at the shot's start (track follows it from there)
     const [mult, eyeAt] = SIZES[s.size];
     const fh = mult * a.h, d = fh / 2 / Math.tan(THREE.MathUtils.degToRad(fov0) / 2);
     const eye = a.p.clone().addScaledVector(UP, eyeAt * a.h);
     const yaw = s.yaw != null ? s.yaw : (s.i % 2 ? -28 : 28) * (s.size === 'close' || s.size === 'ecu' ? .4 : 1);
     const dir = (a.front || new THREE.Vector3(0, 0, 1)).clone().applyAxisAngle(UP, THREE.MathUtils.degToRad(yaw));
     let c, l;
-    if (s.angle === 'ots' && s.over) {
-      const o = subjectAt(s.over);
+    if (s.angle === 'ots' && o) {
       const back = o.p.clone().sub(a.p); back.y = 0; back.normalize();
       const right = back.clone().negate().cross(UP).normalize();
       c = o.p.clone().addScaledVector(UP, .62 * o.h).addScaledVector(back, .55 * o.h).addScaledVector(right, (s.frame === 'left' ? -1 : 1) * .42 * o.h).addScaledVector(UP, .12 * o.h);
@@ -161,7 +196,7 @@ export function director({handheld = .3, energy = 1} = {}) {
     }
     const B = places[s.place].g.userData.bounds;
     if (B) {   // an interior: stand inside the walls and widen the lens instead
-      const inside = new THREE.Vector3(...[0, 1, 2].map(k => Math.min(Math.max(c.getComponent(k), B[0][k] + .15), B[1][k] - .15)));
+      const inside = clampIn(B, c.clone());
       if (inside.distanceTo(c) > 1e-3) {
         const nd = Math.max(.3, inside.distanceTo(eye));
         if (nd < d) fov0b = Math.min(75, THREE.MathUtils.radToDeg(2 * Math.atan(Math.tan(THREE.MathUtils.degToRad(fov0) / 2) * d / nd)));

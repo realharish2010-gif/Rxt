@@ -35,7 +35,7 @@ with D.place("lake"):
     filmi.valley(frames=FRAMES)
     kit.area("hero_key", (-3, -4, 5), (0, 1.5, 1.4), 600, "FFF0DC", 3)
     b1 = hero(loc=(0, 1.5, 0))
-    b1.pose(1, F(10), bob=1, wave=0.5)
+    b1.pose(1, FRAMES, bob=1, wave=0.5)
     b1.mood("happy", 1)
     b1.finish(FRAMES)
 
