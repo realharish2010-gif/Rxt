@@ -11,12 +11,12 @@ This is a visual style only. The text, numbers, order and timing come from the s
 
 A 1940s detective film in a rainy city at night. Everything is black and white **except gold**: the cartoon coin buddy, any coins and the highlighted word stay gold, so money is the only colour on screen. Keep that rule, because it is the look.
 
-## Build a new place for every Reel
+## Build new places for every Reel
 The skill gives you a look and a kit of parts. It is not a fixed scene. For each Reel:
-1. Read the story and decide where it happens. Choose the noir place that best tells this story, for example a rainy alley, a detective's office with blinds, a diner at 3 AM, a train platform in fog, a stairwell, a pawn shop, a hotel corridor, a rooftop water tank or a parked car under a streetlamp. The ready set `noir.alley()` is an example and a starting point, never the default answer.
-2. Your prompt lists the places of the latest Reels in this style. Never repeat any of the first 3, and vary the layout and camera moves as well. Put a one-line description of your place in `meta.json` as `"set"`.
-3. Build the place in `scene.py` from the kit (`kit`, `noir` pieces and your own geometry with the same materials). Set `kit.reset(seed=...)` per Reel so the layout changes. You can add new set functions to `scene.py`. Keep them in that file and don't edit the skill's scripts.
-4. Copy `scripts/scene_template.py` to `scene.py` as the skeleton. It shows the order: look, set, lights, characters, camera, text, render.
+1. Read the story and decide where it happens. Choose the noir place that best tells this story, for example a rainy alley, a detective's office with blinds, a diner at 3 AM, a train platform in fog, a stairwell, a pawn shop, a hotel corridor, a rooftop water tank or a parked car under a streetlamp. The ready set `noir.alley()` is an example and a starting point, never the default answer. Every Reel happens in **at least 2 genuinely different noir places, each night-time and wet, each its own location (the alley, then the pawn shop, then the stairwell)**: the cinematography helper explains how to pick them from the story and how to film them.
+2. Your prompt lists the places of the latest Reels in this style. Never repeat any of the first 3, and vary the layout and camera moves as well. Put one line naming all your places in `meta.json` as `"set"`.
+3. Build each place in `scene.py` inside its own `with D.place(...)` block, from the kit (`kit`, `noir` pieces and your own geometry with the same materials). Set `kit.reset(seed=...)` per Reel so the layout changes. You can add new set functions to `scene.py`. Keep them in that file and don't edit the skill's scripts.
+4. Copy `scripts/scene_template.py` to `scene.py` as the skeleton. It shows the order: look, places (set, lights, characters), shots, text, render.
 
 ## The look
 Call `noir.look()` once, after `render.setup()`. It hooks the grade into render: the set is lit and rendered in colour, then everything turns black and white except saturated gold, with strong contrast, haze, a vignette and film grain.
@@ -25,7 +25,7 @@ Call `noir.look()` once, after `render.setup()`. It hooks the grade into render:
 
 **Light.** Hard, low, from one side. Use real lamp spots (`noir.lamp_at`), cold sky light raking down the walls so every brick and sill casts a shadow (`alley(rake=...)`), optional thin haze for visible light shafts (`alley(fog=0.004)` or `noir.haze`, slow: only if the render budget allows), venetian-blind slats of light across walls and the buddy (`noir.blind_light(src, target)`), and a strong rim so the buddy's edge separates from the dark (`noir.lights(hero=...)`). Big shadows are the point: a silhouette on a wall, a hat brim's shadow, a lamp cone in rain. About half the frame can be near black.
 
-**Camera.** Portrait, 35 mm, low and close for tension, f/1.4 with the buddy sharp. Slow push-ins and drifts (`kit.move`), a snap `kit.punch` only on the one big reveal. One camera, no hard cuts. For a loop ending, key the camera back to its frame-1 pose.
+**Camera.** Filmed with the cinematography helper (`film.Director`; read its SKILL.md): several places and a real shot list, never one camera on one set. This style's camera is slow and deliberate: 21 to 75 mm, low angles and close framings for tension, deep shadow across the frame, f/1.4 to f/2 with the buddy sharp. Favour slow dolly-ins, low tracking shots through rain, high angles when the buddy is cornered, and one dutch tilt (`roll` 6 to 9) at the turn of the story at most. Prefer `dip` (through black) or a hard `cut` between places; no whips. `D.punch` only on the one big reveal. For a loop ending, make the last shot match the first.
 
 **Energy.** This style is moody, not flashy: no confetti, no coin flybys, no neon flares. Open with a lightning-style flash of the rim light or a lamp clicking on over the first ~0.5 s, with the buddy already in frame on frame 1. A slow gold glint across a coin or the buddy's rim is the noir "sparkle".
 
@@ -58,6 +58,7 @@ This style does not choose what the Reel shows: counters, coin towers, number be
 ## Visual self-check (before the full render)
 Run `--check a,b,c,d` on frame 1, a mid frame, the biggest-number frame and the last frame. Fix every FAIL. Then look at the images:
 - [ ] Frame 1 reads as a thumbnail: the buddy, the place and the hook are all visible.
+- [ ] `FILM_CHECK PASS`, and stills from every place: each is a genuinely different, fully detailed location in this style's look, the buddy identical in all of them, and the text readable in every shot.
 - [ ] Everything is black and white except gold, and the buddy clearly reads gold.
 - [ ] There is at least one hard light shape (blinds, lamp cone or silhouette) and real rain or wet surfaces.
 - [ ] The buddy's face is lit well enough to read its mood.

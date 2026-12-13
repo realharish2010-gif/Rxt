@@ -1,0 +1,198 @@
+// RXT camera crew + places for the web 3D Reels: the Three.js twin of
+// reel_helpers/cinematography/scripts/film.py (read reel_helpers/cinematography/SKILL.md for the
+// rules: 2+ genuinely different places, a varied shot list, motivated moves, clean transitions).
+// Everything is a pure function of t, like the rest of the kit.
+//
+//   const C = await import('/reel3d/cine.js');
+//   const D = C.director();
+//   const home = D.place('home', {sky: 'dusk'});        // a THREE.Group: add the place's meshes to it
+//   home.add(...);                                       // or build with /reel3d/places.js
+//   D.shot(0, 3, 'home', buddy.g, {size: 'wide', angle: 'high', move: 'dolly_in'});
+//   D.shot(3, 6, 'street', buddy2.g, {size: 'close', move: 'arc_left', into: 'whip_right'});
+//   ...
+//   frame(t) { const s = D.at(t); ...animate the characters...; }
+//   D.check() returns the problems (empty = PASS); call it once after the shots and console.log it.
+import * as K from './kit.js';
+import * as Wd from './world.js';
+const {THREE, cam, stage, scene} = K;
+
+// frame height as a multiple of the subject's height, eye point as a share of its height
+export const SIZES = {establishing: [12, .5], wide: [6.5, .5], full: [3.4, .55], medium: [2.4, .6], close: [1.65, .6], ecu: [.95, .62]};
+const ORDER = Object.keys(SIZES);
+const FOV = {establishing: 50, wide: 44, full: 38, medium: 34, close: 30, ecu: 26};   // vertical degrees
+export const ANGLES = {eye: 3, low: -14, worm: -30, high: 26, top: 78, ots: 6};
+export const MOVES = ['static', 'dolly_in', 'dolly_out', 'truck_left', 'truck_right', 'arc_left', 'arc_right', 'crane_up',
+  'crane_down', 'pedestal_up', 'pedestal_down', 'tilt_up', 'tilt_down', 'pan_left', 'pan_right', 'dolly_zoom', 'track'];
+export const INTO = ['cut', 'match', 'whip_left', 'whip_right', 'dip', 'push'];
+const UP = new THREE.Vector3(0, 1, 0);
+const smoother = u => { u = Math.min(Math.max(u, 0), 1); return u * u * u * (u * (u * 6 - 15) + 10); };
+const EASE = {inout: smoother, out: u => 1 - (1 - Math.min(Math.max(u, 0), 1)) ** 3, in: u => Math.min(Math.max(u, 0), 1) ** 3,
+  linear: u => Math.min(Math.max(u, 0), 1)};
+const breath = (t, s, a) => new THREE.Vector3(Math.sin(t * .83 + s) * .6 + Math.sin(t * 1.91 + s * 2.3) * .3,
+  Math.sin(t * .67 + s * 1.3) * .6 + Math.sin(t * 2.33 + s * .4) * .3, Math.sin(t * .71 + s * 2.9) * .6).multiplyScalar(a);
+
+export function director({handheld = .3, energy = 1} = {}) {
+  const places = {}, shots = [];
+  let dipEl = null;
+  const D = {
+    /** A place: a THREE.Group added to the scene, shown only while one of its shots is on.
+     *  sky: a world.sky preset for this place; theme: a kit theme (setTheme) instead. */
+    place(name, {sky = null, theme = null, fog = true} = {}) {
+      const g = new THREE.Group(); g.name = 'place_' + name; g.visible = false; scene.add(g);
+      places[name] = {g, sky, theme, fog};
+      return g;
+    },
+    /** One shot from t0 to t1 s. subject: an Object3D (its world box frames the shot) or [x, y, z]
+     *  with opts.height. opts like film.py: size angle move amount ease yaw frame into rack roll
+     *  over (ots) pos/look (exact camera) open ('snap') note. */
+    shot(t0, t1, place, subject, o = {}) {
+      if (!places[place]) throw new Error(`place ${place} is not built`);
+      const s = Object.assign({size: 'medium', angle: 'eye', move: 'static', amount: 1, ease: 'inout', yaw: null, frame: 'auto',
+        into: 'cut', rack: [], roll: 0, over: null, pos: null, look: null, open: null, height: null, note: ''}, o, {t0, t1, place, subject});
+      if (!SIZES[s.size]) throw new Error('size: ' + ORDER.join(' '));
+      for (const m of s.move.split('+')) if (!MOVES.includes(m)) throw new Error('move: ' + MOVES.join(' '));
+      if (!INTO.includes(s.into)) throw new Error('into: ' + INTO.join(' '));
+      s.i = shots.length; shots.push(s); shots.sort((a, b) => a.t0 - b.t0); shots.forEach((x, i) => x.i = i);
+      return s;
+    },
+    shots, places,
+    /** Sets the camera, the visible place and its sky for time t. Returns {shot, u (0..1 in the shot)}. */
+    at(t) {
+      let i = shots.findIndex(s => t < s.t1); if (i < 0) i = shots.length - 1;
+      const s = shots[i];
+      for (const [n, p] of Object.entries(places)) p.g.visible = n === s.place;
+      const p = places[s.place];
+      if (D._sky !== s.place) { if (p.sky) Wd.sky(p.sky, {fog: p.fog}); else if (p.theme) K.setTheme(p.theme); D._sky = s.place; }
+      const u = (t - s.t0) / Math.max(.01, s.t1 - s.t0);
+      const pose = poseAt(s, t, u);
+      // transitions
+      let yaw = 0, push = 0, blur = 0, dip = 0;
+      const next = shots[i + 1];
+      const intoFx = (x, dt) => {   // dt: time since that shot's start (negative = before it)
+        const k = Math.max(0, 1 - Math.abs(dt) / .14);
+        // whip: the outgoing shot swings away, the incoming one swings in from the other side
+        if (x.into.startsWith('whip')) { yaw += (x.into === 'whip_left' ? -1 : 1) * (dt < 0 ? 1 : -1) * k * k * 32; blur = Math.max(blur, k * 24); }
+        if (x.into === 'push') { const kk = Math.max(0, 1 - Math.abs(dt) / .2); push += (dt < 0 ? .45 : -.3) * kk * kk; blur = Math.max(blur, kk * 10); }
+        if (x.into === 'dip') dip = Math.max(dip, Math.max(0, 1 - Math.abs(dt) / .14));
+      };
+      if (i > 0) intoFx(s, t - s.t0);
+      if (next) intoFx(next, t - next.t0);
+      const fwd = pose.look.clone().sub(pose.cam).normalize();
+      const c = pose.cam.clone().addScaledVector(fwd, push * pose.d);
+      if (s.open === 'snap' && u * (s.t1 - s.t0) < .4) c.addScaledVector(fwd, -.2 * pose.d * (1 - EASE.out(u * (s.t1 - s.t0) / .4)));
+      c.add(breath(t, i + 1, handheld * .006 * pose.d));
+      const lk = pose.look.clone().add(breath(t + 7.3, i + 3, handheld * .004 * pose.d));
+      if (yaw) { const r = lk.clone().sub(c).applyAxisAngle(UP, THREE.MathUtils.degToRad(-yaw)); lk.copy(c).add(r); }
+      cam.position.copy(c); cam.up.set(0, 1, 0); cam.lookAt(lk);
+      if (s.roll) cam.rotateZ(THREE.MathUtils.degToRad(s.roll));
+      cam.fov = pose.fov;
+      if (K.post && K.post.focus) K.post.focus(pose.focus.distanceTo(c));
+      stage.style.filter = blur > .5 ? `blur(${blur.toFixed(1)}px)` : '';
+      if (!dipEl) { dipEl = document.createElement('div'); dipEl.style.cssText = 'position:absolute;inset:0;background:#000;pointer-events:none';
+        stage.insertBefore(dipEl, K.$('vig')); }
+      dipEl.style.opacity = (dip ** 1.5).toFixed(3);
+      return {shot: s, u, place: s.place};
+    },
+    /** The film check: [] when it passes, else the problems (same rules as film.py). */
+    check(duration) {
+      const pr = [], on = {};
+      const dur = duration || (shots.length ? shots[shots.length - 1].t1 : 0);
+      shots.forEach(s => { on[s.place] = (on[s.place] || 0) + s.t1 - s.t0; });
+      if (Object.keys(on).length < 2) pr.push('only one place on screen: every Reel needs at least 2 genuinely different places');
+      for (const [n, v] of Object.entries(on)) if (v < 2) pr.push(`place ${n} is on screen only ${v.toFixed(1)}s`);
+      for (const n of Object.keys(places)) if (!on[n]) pr.push(`place ${n} is built but never filmed`);
+      const need = Math.max(4, Math.ceil(dur / 4.5));
+      if (shots.length < need) pr.push(`${shots.length} shots for ${dur.toFixed(0)}s: use at least ${need}`);
+      if (new Set(shots.map(s => s.size)).size < 3) pr.push('use at least 3 different shot sizes');
+      if (shots.length && shots[0].t0 > 0) pr.push('the first shot must start at 0');
+      shots.forEach((s, i) => {
+        const n = shots[i + 1];
+        if (n && Math.abs(n.t0 - s.t1) > .01) pr.push(`gap or overlap at ${s.t1}s`);
+        if (n && n.place === s.place && n.size === s.size && n.angle === s.angle && n.subject === s.subject) pr.push(`jump cut at ${n.t0}s`);
+        if (s.t1 - s.t0 < .7) pr.push(`shot at ${s.t0}s is under 0.7 s`);
+        if (s.t1 - s.t0 > 7 && s.move === 'static') pr.push(`static shot at ${s.t0}s holds over 7 s`);
+      });
+      return pr;
+    },
+  };
+
+  function subjectAt(x, height) {
+    if (Array.isArray(x)) return {p: new THREE.Vector3(...x), h: height || 1, front: null};
+    x.updateWorldMatrix(true, true);
+    const b = new THREE.Box3().setFromObject(x);
+    const p = new THREE.Vector3((b.min.x + b.max.x) / 2, b.min.y, (b.min.z + b.max.z) / 2);
+    const q = new THREE.Quaternion(); x.getWorldQuaternion(q);
+    const front = new THREE.Vector3(0, 0, 1).applyQuaternion(q); front.y = 0;
+    return {p, h: height || Math.max(.2, b.max.y - b.min.y), front: front.lengthSq() > 1e-6 ? front.normalize() : null};
+  }
+
+  function poseAt(s, t, u) {
+    const fov0 = s.fov || FOV[s.size];
+    let fov0b = fov0;
+    if (s.pos && s.look) {
+      const c = new THREE.Vector3(...s.pos), l = new THREE.Vector3(...s.look);
+      return moved(s, c, l, fov0, c.distanceTo(l), EASE[s.ease](u), new THREE.Vector3(), l);
+    }
+    // frame on the subject where it is at the shot's start (track follows it from there)
+    const a = subjectAt(s.subject, s.height);
+    const [mult, eyeAt] = SIZES[s.size];
+    const fh = mult * a.h, d = fh / 2 / Math.tan(THREE.MathUtils.degToRad(fov0) / 2);
+    const eye = a.p.clone().addScaledVector(UP, eyeAt * a.h);
+    const yaw = s.yaw != null ? s.yaw : (s.i % 2 ? -28 : 28) * (s.size === 'close' || s.size === 'ecu' ? .4 : 1);
+    const dir = (a.front || new THREE.Vector3(0, 0, 1)).clone().applyAxisAngle(UP, THREE.MathUtils.degToRad(yaw));
+    let c, l;
+    if (s.angle === 'ots' && s.over) {
+      const o = subjectAt(s.over);
+      const back = o.p.clone().sub(a.p); back.y = 0; back.normalize();
+      const right = back.clone().negate().cross(UP).normalize();
+      c = o.p.clone().addScaledVector(UP, .62 * o.h).addScaledVector(back, .55 * o.h).addScaledVector(right, (s.frame === 'left' ? -1 : 1) * .42 * o.h).addScaledVector(UP, .12 * o.h);
+      l = eye.clone();
+    } else {
+      const pitch = THREE.MathUtils.degToRad(ANGLES[s.angle]);
+      c = eye.clone().addScaledVector(dir, d * Math.cos(pitch)).addScaledVector(UP, d * Math.sin(pitch));
+      const fwd = eye.clone().sub(c).normalize(), right = fwd.clone().cross(UP).normalize();
+      let side = s.frame;
+      if (side === 'auto') side = (s.size === 'close' || s.size === 'ecu' || s.angle === 'top') ? 'center' : (s.i % 2 ? 'right' : 'left');
+      const shift = ({left: 1, right: -1}[side] || 0) * fh * 9 / 16 / 6;
+      const lift = ((s.screenY ?? {establishing: .62, wide: .64, full: .66, medium: .64, close: .6, ecu: .56}[s.size]) - .5) * fh * Math.cos(pitch);
+      c.addScaledVector(right, shift).addScaledVector(UP, lift);
+      l = eye.clone().addScaledVector(right, shift).addScaledVector(UP, lift);
+      c.y = Math.max(c.y, a.p.y + .12);
+    }
+    const B = places[s.place].g.userData.bounds;
+    if (B) {   // an interior: stand inside the walls and widen the lens instead
+      const inside = new THREE.Vector3(...[0, 1, 2].map(k => Math.min(Math.max(c.getComponent(k), B[0][k] + .15), B[1][k] - .15)));
+      if (inside.distanceTo(c) > 1e-3) {
+        const nd = Math.max(.3, inside.distanceTo(eye));
+        if (nd < d) fov0b = Math.min(75, THREE.MathUtils.radToDeg(2 * Math.atan(Math.tan(THREE.MathUtils.degToRad(fov0) / 2) * d / nd)));
+        c.copy(inside);
+      }
+    }
+    let off = new THREE.Vector3();
+    if (s.move.includes('track')) { const now = subjectAt(s.subject, s.height); off = now.p.clone().sub(a.p); off.y = 0; }
+    let focus = eye.clone().add(off);
+    for (const [tr, tgt] of s.rack) if (t >= tr) { const w = smoother((t - tr) / .5); const f2 = subjectAt(tgt).p.clone().addScaledVector(UP, Array.isArray(tgt) ? 0 : .6 * subjectAt(tgt).h); focus = focus.clone().lerp(f2, w); }
+    return moved(s, c, l, fov0b, d, EASE[s.ease](u), off, focus);
+  }
+
+  function moved(s, cam0, look0, fov, d, u, off, focus) {
+    const a = s.amount * energy;
+    const c = cam0.clone(), l = look0.clone();
+    const fwd = l.clone().sub(c).normalize(), right = fwd.clone().cross(UP).normalize();
+    let fv = fov;
+    for (const m of s.move.split('+')) {
+      if (m === 'dolly_in') c.addScaledVector(fwd, -d * .24 * a * (1 - u));
+      else if (m === 'dolly_out') c.addScaledVector(fwd, -d * .24 * a * u);
+      else if (m.startsWith('truck')) { const o = right.clone().multiplyScalar(d * .16 * a * (u - .5) * (m === 'truck_left' ? -1 : 1)); c.add(o); l.add(o); }
+      else if (m.startsWith('arc')) { const r = c.clone().sub(l).applyAxisAngle(UP, THREE.MathUtils.degToRad(18 * a * (u - .5) * (m === 'arc_left' ? 1 : -1))); c.copy(l).add(r); }
+      else if (m.startsWith('crane')) { const k = (m === 'crane_up' ? 1 : -1) * (u - .5) * a * d; c.addScaledVector(UP, .32 * k); l.addScaledVector(UP, .1 * k); }
+      else if (m.startsWith('pedestal')) { const k = (m === 'pedestal_up' ? 1 : -1) * (u - .5) * a * d * .12; c.addScaledVector(UP, k); l.addScaledVector(UP, k); }
+      else if (m.startsWith('tilt')) l.addScaledVector(UP, d * .35 * a * (u - 1) * (m === 'tilt_up' ? 1 : -1));
+      else if (m.startsWith('pan')) l.addScaledVector(right, d * .3 * a * (u - 1) * (m === 'pan_right' ? 1 : -1));
+      else if (m === 'dolly_zoom') { const k = .3 * a * u; c.addScaledVector(fwd, d * k); fv = THREE.MathUtils.radToDeg(2 * Math.atan(Math.tan(THREE.MathUtils.degToRad(fov) / 2) / (1 - k))); }
+      else if (m === 'track') { c.add(off); l.add(off); }
+    }
+    return {cam: c, look: l, fov: fv, d, focus};
+  }
+  return D;
+}

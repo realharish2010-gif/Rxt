@@ -41,7 +41,8 @@ fast and the same on every machine.
 - Use AgX (`scene.view_settings.view_transform = "AgX"`) for natural highlights; check the
   exact look names in this Blender version (`bpy.types.ColorManagedViewSettings`) instead of
   guessing.
-- Ease every camera move; no linear starts and stops. Keep the main subject in the middle
+- Film with `film.Director` (the cinematography helper): it eases every move, keeps several places
+  in one file and renders only the place on screen. Build each place's detail where its shots look. Keep the main subject in the middle
   60% of the frame: Instagram covers the bottom ~20% and the right edge with buttons.
 - Check the API when unsure: this is Blender 5.3 run as a Python module (`bpy`), and some names
   changed from Blender 3 and 4. `python reels_blender.py run <folder> -- --help` style probing

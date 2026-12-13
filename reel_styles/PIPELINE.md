@@ -24,8 +24,10 @@ and how the pipeline previews, renders and finishes them.
     }}
    ```
 
-   - Optional `"set"`: one line describing the place you built. The prompt of later Reels in the
-     same style lists these, so they don't repeat a place.
+   - `"set"`: one line naming the places you built (every Reel has at least 2). The prompt of
+     later Reels in the same style lists these, so they don't repeat a place.
+   - `"film"`: the storyboard, the places and the shot list (see
+     `reel_helpers/cinematography/SKILL.md`). Visual planning only: it never changes the words.
    - `duration` in seconds (the frame count is `round(duration * 30)`).
    - `music.track`: the id of one of Harish's tracks from the MUSIC list in the brief: the one
      that fits the Reel's genre and mood best, never one marked "used recently". Set `bpm` to that
@@ -61,7 +63,9 @@ and how the pipeline previews, renders and finishes them.
        any change to the words. A Reel's speech is usually 60 to 80% of its duration.
      - The last line is the call to action, spoken the way it is written on screen.
 
-2. `scene.py`: a Blender Python script that builds the whole Reel and renders frames.
+2. `scene.py`: a Blender Python script that builds the whole Reel and renders frames. It films the
+   Reel with `film.Director` from the cinematography helper (`import film` works in every style):
+   each place in its own `with D.place(...)` block, then the shot list, then `D.finish()`.
 
 ## The rules `scene.py` must keep
 
@@ -94,6 +98,9 @@ and how the pipeline previews, renders and finishes them.
   `<folder>/stills/sheet.jpg` with each frame's time. Look at it.
 - `python reels_blender.py stills <folder> 1 45 300` renders those frames (1-based) only.
   Single frames are in `<folder>/stills/`.
+- `python reels_blender.py shots <folder>` prints the shot list and the film check from the last
+  run of the scene (`film.json`). Fix every FAIL. Preview a frame from every place and the frames
+  around each transition.
 - The command prints how long each frame took and any Python errors.
 - Do not render the full video yourself. The pipeline does that on many machines, adds the music,
   the sound effects on your `events` and the voiceover on your `voice` lines, and makes the

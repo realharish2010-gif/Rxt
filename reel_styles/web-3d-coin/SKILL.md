@@ -12,3 +12,6 @@ Three.js `scene.js` and the browser renderer (`reels3d.py`) films it.
 Its whole playbook, look and story together, is `reel3d/DIRECTOR.md`, with the toolbox in
 `reel3d/kit.js`, `reel3d/world.js`, `reel3d/toons.js` and `reel3d/blocks.js`. It stays as it is
 until the Blender styles replace it.
+
+It is filmed like every other style (`reel_helpers/cinematography/SKILL.md`): several places and a
+real shot list, with the Three.js tools `reel3d/cine.js` and `reel3d/places.js` (see DIRECTOR.md).

@@ -60,6 +60,9 @@ def composite(base, top):
 # GRADE(base) runs on the set before the text goes on; FINISH(out) runs on the finished frame.
 GRADE = None
 FINISH = None
+# Shared passes on the set only (never the text), each fx(base, frame) -> base. The film helper
+# (reel_helpers/cinematography) puts its camera transitions (whip smear, push blur, dip) here.
+FX = []
 
 def frame(main, overlay, f, outdir):
     """Writes outdir/f_####.png. Returns (seconds, set_pixels, text_pixels)."""
@@ -69,6 +72,8 @@ def frame(main, overlay, f, outdir):
     base, top = _pixels(a), _pixels(b)
     if GRADE:
         base = GRADE(base)
+    for fx in FX:
+        base = fx(base, f)
     out = composite(base, top)
     if FINISH:
         out = FINISH(out, f)
