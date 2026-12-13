@@ -159,8 +159,8 @@ Return ONLY JSON: {{"<reel id>": {{"format_id": "<known id or null>", "format": 
 def research_reported(catalogue):
     names = [f["name"] for f in catalogue.values()][:40]
     prompt = f"""Search the web for what is working on Instagram Reels RIGHT NOW (last 30 days): Reel formats,
-structures, hook patterns, editing and transition styles, carousel storytelling formats, and what makes
-Reels get shared, saved and rewatched. Prefer Instagram's own creator guidance (@creators, the Instagram
+structures, hook patterns, editing and transition styles, and what makes Reels get shared, saved and
+rewatched. REEL formats only (not carousel or posting strategies, not repurposing tips). Prefer Instagram's own creator guidance (@creators, the Instagram
 blog, Adam Mosseri's updates) and recent Instagram trend reports from social media publications.
 ONLY Instagram-native content formats. EXCLUDE: news, finance news, holidays/festivals/seasonal events,
 trending audio names, politics, generic internet discussion.

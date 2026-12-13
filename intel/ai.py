@@ -37,14 +37,32 @@ def claude_ready():
     if not (os.environ.get("CLAUDE_CODE_OAUTH_TOKEN") or os.environ.get("ANTHROPIC_API_KEY")) or not shutil.which("claude"):
         return False, "Claude Code or its login is not available here"
     try:
-        import reels3d
-        budget = float(reels3d.settings().get("claude_weekly_budget_usd") or 0)
-        spent = reels3d.week_spend()
+        budget = float((store.CFG.get("reels") or {}).get("claude_weekly_budget_usd") or 0)
+        spent = reels_week_cost() + week_cost()
         if budget and spent >= budget:
             return False, f"the week's Claude budget is spent (${spent:.2f} of ${budget:.0f}); Reels come first"
+        print(f"Claude budget: ${spent:.2f} of ${budget:.0f} used in the last 7 days (Reels + research)")
     except Exception as e:  # budget unreadable: don't block, the Reels have their own guard
         print("Claude budget check skipped:", e)
     return True, None
+
+
+def reels_week_cost(now=None):
+    """The Reels' Claude cost in the last 7 days (claude_usage.json at the repo root, as reels3d logs it;
+    read here directly so this job doesn't need the Reel tool stack)."""
+    now = now or store.now()
+    try:
+        log = json.loads((store.ROOT / "claude_usage.json").read_text())
+    except Exception:
+        return 0.0
+    total = 0.0
+    for u in log if isinstance(log, list) else []:
+        try:
+            if now - dt.datetime.fromisoformat(u["at"]) < dt.timedelta(days=7):
+                total += float(u.get("cost_usd") or 0)
+        except Exception:
+            pass
+    return total
 
 
 def parse_json(text):
