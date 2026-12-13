@@ -437,7 +437,8 @@ class Director:
                 fp = focus_pts[0][1]
                 if sh.focus is None and sh.subject is not None:
                     fp = fp + off            # default focus rides with a tracked subject
-                for (fr, pt), (fr0, pt0) in zip(focus_pts[1:], focus_pts[:-1]):
+                pts = [(focus_pts[0][0], fp)] + focus_pts[1:]   # a rack starts from where focus is
+                for (fr, pt), (fr0, pt0) in zip(pts[1:], pts[:-1]):
                     if f >= fr:
                         w = smoother((f - fr) / 15)
                         fp = pt0.lerp(pt, w)

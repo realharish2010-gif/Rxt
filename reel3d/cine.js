@@ -84,8 +84,8 @@ export function director({handheld = .3, energy = 1} = {}) {
       if (!(s.pos && s.look)) {
         if (animate) animate(s.t0);
         anchor = subjectAt(s.subject, s.height); over = s.over ? subjectAt(s.over) : null;
-        if (animate) animate(t);
       }
+      if (animate) animate(t);
       const pose = poseAt(s, t, u, anchor, over);
       // transitions
       let yaw = 0, push = 0, blur = 0, dip = 0;
