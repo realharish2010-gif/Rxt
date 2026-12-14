@@ -1,5 +1,5 @@
 name: Intelligence (analytics collection)
-# Every 4 hours: reads Instagram numbers for each post at fixed ages (1 h, 1 day, 3, 7, 28 days),
+# About hourly in the posting windows (after each calendar run), else every 4 hours: reads Instagram numbers for each post at fixed ages (1 h, 1 day, 3, 7, 28 days),
 # the account's daily numbers, tags new posts' hooks/structure/CTA (Gemini) and rebuilds the
 # analysis in analytics/intel/ (see intel/). Kept apart from posting: it never blocks a post,
 # stays inside a call budget (config.json "intel" max_calls_per_run) and pauses itself for
@@ -7,6 +7,13 @@ name: Intelligence (analytics collection)
 on:
   schedule:
     - cron: "23 */4 * * *"
+  # GitHub drops most scheduled runs on this repo (seen since 2026-11-26; on 2026-12-13/14 this job ran
+  # twice in 30 h, so a Reel's 1-hour reading was missed). The content calendar is started by an
+  # outside timer every 30 minutes in the posting windows, so ride on it; the gate below keeps it to
+  # about once an hour.
+  workflow_run:
+    workflows: ["Content calendar"]
+    types: [completed]
   workflow_dispatch:
     inputs:
       trends:
@@ -27,13 +34,31 @@ jobs:
     timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
+      - name: Gate (after a calendar run, only if the last Instagram read was 50+ minutes ago)
+        id: gate
+        if: github.event_name == 'workflow_run'
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import datetime as dt, json, pathlib
+          try:
+              s = json.loads(pathlib.Path("analytics/intel/freshness.json").read_text())["sources"]["instagram"]
+              last = dt.datetime.fromisoformat(s.get("last_try"))
+              ago = (dt.datetime.now(dt.timezone.utc) - last).total_seconds() / 60
+          except Exception:
+              ago = 999
+          print("skip=" + ("true" if ago < 50 else "false"))
+          PY
       - uses: actions/setup-python@v5
+        if: steps.gate.outputs.skip != 'true'
         with:
           python-version: "3.12"
       - run: pip install -q requests google-genai
+        if: steps.gate.outputs.skip != 'true'
       - name: Claude Code (trend research and Reel ideas; Gemini is the backup)
+        if: steps.gate.outputs.skip != 'true'
         run: npm install -g --no-audit --no-fund @anthropic-ai/claude-code || echo "::warning::Claude Code install failed; Gemini does the research"
       - name: Collect, tag and analyse
+        if: steps.gate.outputs.skip != 'true'
         run: |
           python -m intel run
           if [ "${{ inputs.trends }}" = "true" ]; then python -m intel trends || echo "::warning::Trend research failed"; fi
@@ -45,6 +70,7 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           PYTHONUNBUFFERED: "1"
       - name: Save
+        if: steps.gate.outputs.skip != 'true'
         run: |
           git config user.name "carousel-bot"
           git config user.email "carousel-bot@users.noreply.github.com"
