@@ -323,7 +323,7 @@ const routes = {
       await clearTrigger(env, "calendar");
       throw e;
     }
-    await record(env, session, restyle ? "remade a Reel in another style" : opportunity ? "made a Reel from a trend opportunity" : "started a post",
+    await record(env, session, restyle ? "remade a Reel in another style" : opportunity ? "started a Reel from a trend opportunity" : "started a post",
       { slot, format: opportunity ? "reel" : format, force, genre, style, restyle, opportunity, run: run?.id ? String(run.id) : "" });
     return json({ ok: true, run, started_at: new Date().toISOString() });
   },

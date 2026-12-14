@@ -596,10 +596,25 @@ def make_reel(history, chosen, why, slot, post_time, local, opportunity=None):
         print(f"::warning::Reel failed ({e}); posting a carousel in this slot instead")
         made = None
     if not made:
-        print("::warning::No Reel passed the checks; posting a carousel in this slot instead")
         shutil.rmtree(outdir, ignore_errors=True)
+        if chosen.get("opportunity"):
+            # a Reel picked on Trends never turns into some other post; the idea stays open to try again
+            raise SystemExit(f"The Reel for opportunity {chosen['opportunity']['id']} could not be made: nothing posted")
+        print("::warning::No Reel passed the checks; posting a carousel in this slot instead")
         return False
     data, info, quality = made
+    if chosen.get("opportunity"):
+        # the hand-picked idea is the Reel's opportunity, whatever the director wrote, so the intel
+        # loop (content.record_opportunity reads levers.opportunity) credits the right one
+        mp = outdir / "meta.json"
+        try:
+            meta = json.loads(mp.read_text()) if mp.exists() else {}
+            if not isinstance(meta.get("levers"), dict):
+                meta["levers"] = {}
+            meta["levers"]["opportunity"] = chosen["opportunity"]["id"]
+            mp.write_text(json.dumps(meta, indent=2, ensure_ascii=False))
+        except Exception as e:
+            print(f"::warning::Could not record the opportunity in meta.json ({e})")
     (outdir / "script.json").write_text(json.dumps(data, indent=2, ensure_ascii=False))
     tags = {d: chosen[d] for d in learning.DIMENSIONS}
     tags.update(angle=chosen["angle"], format="reel", hook=data["scenes"][0]["say"], local_day=local)
