@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "version": "20261213",
- "reels_used": 28,
+ "version": "20261214",
+ "reels_used": 30,
  "levers": {},
  "tests": [
   {
@@ -31,7 +31,7 @@
   },
   {
    "lever": "length_band",
-   "option": "under 20 s",
+   "option": "30-45 s",
    "reels_so_far": 0
   }
  ],
@@ -57,7 +57,7 @@
    "levers": []
   },
   "money-mystery": {
-   "reels": 1,
+   "reels": 2,
    "levers": []
   },
   "myth-busted": {
@@ -73,7 +73,7 @@
    "levers": []
   },
   "relatable-skit": {
-   "reels": 1,
+   "reels": 2,
    "levers": []
   },
   "scam-exposed": {
@@ -96,8 +96,8 @@
  "formats": {
   "reel": {
    "recent": 1.27,
-   "before": 0.8,
-   "change": 1.59,
+   "before": 0.85,
+   "change": 1.49,
    "direction": "improving"
   },
   "feed": {
@@ -160,5 +160,5 @@
   }
  ],
  "explore_share": 0.33,
- "updated": "2026-12-13T23:56:06+00:00"
+ "updated": "2026-12-14T14:31:19+00:00"
 }

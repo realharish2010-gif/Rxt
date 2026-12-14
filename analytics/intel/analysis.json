@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "updated_at": "2026-12-13T23:56:06+00:00",
+ "updated_at": "2026-12-14T14:31:19+00:00",
  "counts": {
-  "reel": 37,
+  "reel": 39,
   "feed": 20
  },
  "posts": [
@@ -2421,34 +2421,44 @@
    "objective": "educate",
    "values": {
     "3d": 123,
-    "1d": 122
+    "1d": 122,
+    "7d": 124
    },
-   "latest_checkpoint": "3d",
+   "latest_checkpoint": "7d",
    "latest": {
-    "reach": 111,
-    "saved": 0,
-    "shares": 0,
+    "views": 124,
+    "reach": 112,
     "likes": 1,
     "comments": 0,
-    "views": 123,
-    "ig_reels_avg_watch_time": 5871
+    "saved": 0,
+    "shares": 0,
+    "ig_reels_avg_watch_time": 5846,
+    "total_interactions": 1,
+    "ig_reels_video_view_total_time": 678221,
+    "reposts": 0,
+    "reels_skip_rate": 50
    },
    "latest_status": {
+    "views": "measured",
     "reach": "measured",
-    "saved": "measured",
-    "shares": "measured",
     "likes": "measured",
     "comments": "measured",
-    "views": "measured",
-    "ig_reels_avg_watch_time": "measured"
+    "saved": "measured",
+    "shares": "measured",
+    "ig_reels_avg_watch_time": "measured",
+    "total_interactions": "measured",
+    "ig_reels_video_view_total_time": "measured",
+    "reposts": "measured",
+    "reels_skip_rate": "measured"
    },
    "derived": {
-    "engagement_rate": 0.009,
+    "engagement_rate": 0.0089,
     "saves_per_1k_reach": 0.0,
     "shares_per_1k_reach": 0.0,
+    "hook_hold": 0.5,
     "views_per_viewer": 1.11
    },
-   "legacy": true,
+   "legacy": false,
    "lift": {
     "3d": {
      "x": 0.77,
@@ -2461,9 +2471,15 @@
      "baseline": 170,
      "n": 15,
      "log": -0.3294792011302423
+    },
+    "7d": {
+     "x": 0.77,
+     "baseline": 162.0,
+     "n": 20,
+     "log": -0.2654364635044612
     }
    },
-   "compare_at": "3d",
+   "compare_at": "7d",
    "score": 0.77
   },
   {
@@ -2495,35 +2511,45 @@
    "objective": "entertain",
    "values": {
     "3d": 160,
-    "1d": 160
+    "1d": 160,
+    "7d": 160
    },
-   "latest_checkpoint": "3d",
+   "latest_checkpoint": "7d",
    "latest": {
+    "views": 160,
     "reach": 122,
-    "saved": 0,
-    "shares": 0,
     "likes": 1,
     "comments": 0,
-    "views": 160,
-    "ig_reels_avg_watch_time": 8719
+    "saved": 0,
+    "shares": 0,
+    "ig_reels_avg_watch_time": 8719,
+    "total_interactions": 1,
+    "ig_reels_video_view_total_time": 1089879,
+    "reposts": 0,
+    "reels_skip_rate": 41.5
    },
    "latest_status": {
+    "views": "measured",
     "reach": "measured",
-    "saved": "measured",
-    "shares": "measured",
     "likes": "measured",
     "comments": "measured",
-    "views": "measured",
-    "ig_reels_avg_watch_time": "measured"
+    "saved": "measured",
+    "shares": "measured",
+    "ig_reels_avg_watch_time": "measured",
+    "total_interactions": "measured",
+    "ig_reels_video_view_total_time": "measured",
+    "reposts": "measured",
+    "reels_skip_rate": "measured"
    },
    "derived": {
     "engagement_rate": 0.0082,
     "saves_per_1k_reach": 0.0,
     "shares_per_1k_reach": 0.0,
     "watch_through": 0.415,
+    "hook_hold": 0.585,
     "views_per_viewer": 1.31
    },
-   "legacy": true,
+   "legacy": false,
    "lift": {
     "3d": {
      "x": 1.0,
@@ -2536,10 +2562,16 @@
      "baseline": 166.0,
      "n": 16,
      "log": -0.03658944743229206
+    },
+    "7d": {
+     "x": 0.99,
+     "baseline": 162.0,
+     "n": 20,
+     "log": -0.012345835822299379
     }
    },
-   "compare_at": "3d",
-   "score": 1.0
+   "compare_at": "7d",
+   "score": 0.99
   },
   {
    "media_id": "18105747578651656",
@@ -3489,27 +3521,61 @@
    "topic_cluster": "investing and compounding",
    "objective": "educate",
    "values": {
-    "1d": 131
+    "1d": 131,
+    "3d": 135
    },
-   "latest_checkpoint": "1d",
+   "latest_checkpoint": "3d",
    "latest": {
-    "views": 131
+    "views": 135,
+    "reach": 110,
+    "likes": 4,
+    "comments": 0,
+    "saved": 0,
+    "shares": 0,
+    "ig_reels_avg_watch_time": 5994,
+    "total_interactions": 4,
+    "ig_reels_video_view_total_time": 749365,
+    "reposts": 0,
+    "reels_skip_rate": 45.9
    },
    "latest_status": {
-    "views": "measured"
+    "views": "measured",
+    "reach": "measured",
+    "likes": "measured",
+    "comments": "measured",
+    "saved": "measured",
+    "shares": "measured",
+    "ig_reels_avg_watch_time": "measured",
+    "total_interactions": "measured",
+    "ig_reels_video_view_total_time": "measured",
+    "reposts": "measured",
+    "reels_skip_rate": "measured"
    },
-   "derived": {},
-   "legacy": true,
+   "derived": {
+    "engagement_rate": 0.0364,
+    "saves_per_1k_reach": 0.0,
+    "shares_per_1k_reach": 0.0,
+    "watch_through": 0.25,
+    "hook_hold": 0.541,
+    "views_per_viewer": 1.23
+   },
+   "legacy": false,
    "lift": {
     "1d": {
      "x": 0.83,
      "baseline": 157.5,
      "n": 20,
      "log": -0.1829526707309644
+    },
+    "3d": {
+     "x": 0.86,
+     "baseline": 158.0,
+     "n": 20,
+     "log": -0.15624931648417947
     }
    },
-   "compare_at": "1d",
-   "score": 0.83
+   "compare_at": "3d",
+   "score": 0.86
   },
   {
    "media_id": "18128578615923384",
@@ -3734,41 +3800,189 @@
    "lift": {},
    "compare_at": null,
    "score": null
+  },
+  {
+   "media_id": "18062450498569203",
+   "posted_at": "2026-12-13T08:09:32+00:00",
+   "kind": "reel",
+   "format": "reel",
+   "source": "bot",
+   "permalink": "https://www.instagram.com/reel/Dg4ak7EzD2g/",
+   "hook": "FREE DELIVERY COST ME ₹150",
+   "topic": "Free delivery that isn't free: padding a cart to dodge a delivery fee",
+   "cta": "Follow RXT for better financial health",
+   "genre": "relatable-skit",
+   "style": "cinematic-real",
+   "slot": "midday",
+   "post_time": "12:30",
+   "duration_s": 19.95,
+   "length_band": "under 20 s",
+   "angle": "educational",
+   "trend_format": null,
+   "test": "length under 20 s (19.8 s)",
+   "idea_score": 61,
+   "template": null,
+   "record": "full",
+   "hook_type": "bold claim or hot take",
+   "structure": "skit or dialogue",
+   "cta_type": "follow",
+   "topic_cluster": "spending habits",
+   "objective": "entertain",
+   "values": {
+    "1d": 135
+   },
+   "latest_checkpoint": "1d",
+   "latest": {
+    "views": 135,
+    "reach": 118,
+    "likes": 3,
+    "comments": 0,
+    "saved": 0,
+    "shares": 2,
+    "ig_reels_avg_watch_time": 5288,
+    "total_interactions": 5,
+    "ig_reels_video_view_total_time": 634606,
+    "reposts": 0,
+    "reels_skip_rate": 52.9
+   },
+   "latest_status": {
+    "views": "measured",
+    "reach": "measured",
+    "likes": "measured",
+    "comments": "measured",
+    "saved": "measured",
+    "shares": "measured",
+    "ig_reels_avg_watch_time": "measured",
+    "total_interactions": "measured",
+    "ig_reels_video_view_total_time": "measured",
+    "reposts": "measured",
+    "reels_skip_rate": "measured"
+   },
+   "derived": {
+    "engagement_rate": 0.0424,
+    "saves_per_1k_reach": 0.0,
+    "shares_per_1k_reach": 16.9,
+    "watch_through": 0.265,
+    "hook_hold": 0.471,
+    "views_per_viewer": 1.14
+   },
+   "legacy": false,
+   "lift": {
+    "1d": {
+     "x": 0.88,
+     "baseline": 154.0,
+     "n": 20,
+     "log": -0.13077023118319459
+    }
+   },
+   "compare_at": "1d",
+   "score": 0.88
+  },
+  {
+   "media_id": "18660314026055060",
+   "posted_at": "2026-12-14T08:36:08+00:00",
+   "kind": "reel",
+   "format": "reel",
+   "source": "bot",
+   "permalink": "https://www.instagram.com/reel/Dg7Cav8i7Ch/",
+   "hook": "POV: your money keeps vanishing.",
+   "topic": "Money mystery: a forgotten gym auto-pay quietly takes the same ₹499 on the 5th of every month",
+   "cta": "What's quietly stealing from your wallet? Follow RXT for better financial health",
+   "genre": "money-mystery",
+   "style": "coin-noir",
+   "slot": "midday",
+   "post_time": "14:00",
+   "duration_s": 24.0,
+   "length_band": "20-30 s",
+   "angle": "educational",
+   "trend_format": null,
+   "test": "hook type = pov: the hook is 'POV: your money keeps vanishing.' and the whole Reel is told to 'you'",
+   "idea_score": 62,
+   "template": null,
+   "record": "full",
+   "hook_type": "pov",
+   "structure": "mini story with a twist",
+   "cta_type": "question to comment",
+   "topic_cluster": "spending habits",
+   "objective": "educate",
+   "values": {
+    "1h": 20
+   },
+   "latest_checkpoint": "1h",
+   "latest": {
+    "views": 20,
+    "reach": 13,
+    "likes": 3,
+    "comments": 0,
+    "saved": 0,
+    "shares": 0,
+    "ig_reels_avg_watch_time": 13569,
+    "total_interactions": 3,
+    "ig_reels_video_view_total_time": 203539,
+    "reposts": 0,
+    "reels_skip_rate": 50
+   },
+   "latest_status": {
+    "views": "measured",
+    "reach": "measured",
+    "likes": "measured",
+    "comments": "measured",
+    "saved": "measured",
+    "shares": "measured",
+    "ig_reels_avg_watch_time": "measured",
+    "total_interactions": "measured",
+    "ig_reels_video_view_total_time": "measured",
+    "reposts": "measured",
+    "reels_skip_rate": "measured"
+   },
+   "derived": {
+    "engagement_rate": 0.2308,
+    "saves_per_1k_reach": 0.0,
+    "shares_per_1k_reach": 0.0,
+    "watch_through": 0.565,
+    "hook_hold": 0.5,
+    "views_per_viewer": 1.54
+   },
+   "legacy": false,
+   "lift": {},
+   "compare_at": null,
+   "score": null
   }
  ],
  "groups": {
   "reel": {
    "genre": [
     {
-     "n": 1,
-     "raw": 5.69,
-     "estimate": 1.54,
+     "n": 2,
+     "raw": 1.87,
+     "estimate": 1.29,
      "range80": [
-      0.96,
-      2.48
+      0.84,
+      1.96
      ],
      "range95": [
-      0.75,
-      3.2
+      0.68,
+      2.45
      ],
      "direction": "better",
      "confidence": "low",
      "option": "relatable-skit",
      "posts": [
-      "17935801851162485"
+      "17935801851162485",
+      "18062450498569203"
      ]
     },
     {
      "n": 1,
-     "raw": 1.53,
-     "estimate": 1.11,
+     "raw": 1.56,
+     "estimate": 1.12,
      "range80": [
-      0.69,
+      0.7,
       1.79
      ],
      "range95": [
       0.54,
-      2.3
+      2.29
      ],
      "direction": "better",
      "confidence": "low",
@@ -3779,14 +3993,14 @@
     },
     {
      "n": 1,
-     "raw": 0.93,
-     "estimate": 0.98,
+     "raw": 0.95,
+     "estimate": 0.99,
      "range80": [
-      0.61,
+      0.62,
       1.58
      ],
      "range95": [
-      0.47,
+      0.48,
       2.03
      ],
      "direction": "worse",
@@ -3798,8 +4012,8 @@
     },
     {
      "n": 1,
-     "raw": 0.86,
-     "estimate": 0.96,
+     "raw": 0.88,
+     "estimate": 0.97,
      "range80": [
       0.6,
       1.55
@@ -3817,15 +4031,15 @@
     },
     {
      "n": 2,
-     "raw": 0.88,
+     "raw": 0.89,
      "estimate": 0.95,
      "range80": [
-      0.62,
+      0.63,
       1.45
      ],
      "range95": [
-      0.49,
-      1.82
+      0.5,
+      1.81
      ],
      "direction": "worse",
      "confidence": "low",
@@ -3837,7 +4051,7 @@
     },
     {
      "n": 1,
-     "raw": 0.74,
+     "raw": 0.76,
      "estimate": 0.93,
      "range80": [
       0.58,
@@ -3845,7 +4059,7 @@
      ],
      "range95": [
       0.45,
-      1.92
+      1.91
      ],
      "direction": "worse",
      "confidence": "low",
@@ -3856,15 +4070,15 @@
     },
     {
      "n": 1,
-     "raw": 0.64,
-     "estimate": 0.89,
+     "raw": 0.65,
+     "estimate": 0.9,
      "range80": [
       0.56,
       1.44
      ],
      "range95": [
-      0.43,
-      1.85
+      0.44,
+      1.84
      ],
      "direction": "worse",
      "confidence": "low",
@@ -3875,15 +4089,15 @@
     },
     {
      "n": 1,
-     "raw": 0.61,
-     "estimate": 0.88,
+     "raw": 0.62,
+     "estimate": 0.89,
      "range80": [
       0.55,
       1.42
      ],
      "range95": [
       0.43,
-      1.83
+      1.82
      ],
      "direction": "worse",
      "confidence": "low",
@@ -3894,7 +4108,7 @@
     },
     {
      "n": 1,
-     "raw": 0.6,
+     "raw": 0.61,
      "estimate": 0.88,
      "range80": [
       0.55,
@@ -3913,14 +4127,14 @@
     },
     {
      "n": 1,
-     "raw": 0.58,
-     "estimate": 0.87,
+     "raw": 0.59,
+     "estimate": 0.88,
      "range80": [
-      0.54,
+      0.55,
       1.4
      ],
      "range95": [
-      0.42,
+      0.43,
       1.8
      ],
      "direction": "worse",
@@ -3932,15 +4146,15 @@
     },
     {
      "n": 1,
-     "raw": 0.56,
-     "estimate": 0.87,
+     "raw": 0.59,
+     "estimate": 0.88,
      "range80": [
-      0.54,
-      1.39
+      0.55,
+      1.4
      ],
      "range95": [
-      0.42,
-      1.79
+      0.43,
+      1.8
      ],
      "direction": "worse",
      "confidence": "low",
@@ -3951,15 +4165,15 @@
     },
     {
      "n": 1,
-     "raw": 0.52,
+     "raw": 0.53,
      "estimate": 0.85,
      "range80": [
       0.53,
       1.37
      ],
      "range95": [
-      0.41,
-      1.76
+      0.42,
+      1.75
      ],
      "direction": "worse",
      "confidence": "low",
@@ -3970,15 +4184,15 @@
     },
     {
      "n": 1,
-     "raw": 0.49,
+     "raw": 0.5,
      "estimate": 0.84,
      "range80": [
       0.52,
       1.34
      ],
      "range95": [
-      0.4,
-      1.73
+      0.41,
+      1.72
      ],
      "direction": "worse",
      "confidence": "low",
@@ -3989,10 +4203,10 @@
     },
     {
      "n": 1,
-     "raw": 0.46,
-     "estimate": 0.82,
+     "raw": 0.47,
+     "estimate": 0.83,
      "range80": [
-      0.51,
+      0.52,
       1.32
      ],
      "range95": [
@@ -4009,16 +4223,16 @@
    ],
    "style": [
     {
-     "n": 4,
-     "raw": 1.56,
-     "estimate": 1.29,
+     "n": 5,
+     "raw": 1.31,
+     "estimate": 1.18,
      "range80": [
-      0.9,
-      1.85
+      0.85,
+      1.65
      ],
      "range95": [
-      0.74,
-      2.23
+      0.71,
+      1.97
      ],
      "direction": "better",
      "confidence": "low",
@@ -4027,13 +4241,14 @@
       "17935801851162485",
       "18123401570517788",
       "18504580279110919",
-      "18124785923591526"
+      "18124785923591526",
+      "18062450498569203"
      ]
     },
     {
      "n": 1,
-     "raw": 0.86,
-     "estimate": 0.96,
+     "raw": 0.88,
+     "estimate": 0.97,
      "range80": [
       0.6,
       1.55
@@ -4054,12 +4269,12 @@
      "raw": 0.68,
      "estimate": 0.91,
      "range80": [
-      0.56,
-      1.46
+      0.57,
+      1.45
      ],
      "range95": [
       0.44,
-      1.88
+      1.87
      ],
      "direction": "worse",
      "confidence": "low",
@@ -4070,8 +4285,8 @@
     },
     {
      "n": 2,
-     "raw": 0.67,
-     "estimate": 0.85,
+     "raw": 0.69,
+     "estimate": 0.86,
      "range80": [
       0.56,
       1.31
@@ -4090,15 +4305,15 @@
     },
     {
      "n": 2,
-     "raw": 0.59,
-     "estimate": 0.81,
+     "raw": 0.6,
+     "estimate": 0.82,
      "range80": [
-      0.53,
+      0.54,
       1.24
      ],
      "range95": [
-      0.42,
-      1.55
+      0.43,
+      1.56
      ],
      "direction": "worse",
      "confidence": "low",
@@ -4110,15 +4325,15 @@
     },
     {
      "n": 2,
-     "raw": 0.51,
-     "estimate": 0.76,
+     "raw": 0.53,
+     "estimate": 0.77,
      "range80": [
-      0.5,
-      1.17
+      0.51,
+      1.18
      ],
      "range95": [
-      0.4,
-      1.46
+      0.41,
+      1.47
      ],
      "direction": "worse",
      "confidence": "low",
@@ -4132,15 +4347,15 @@
    "length_band": [
     {
      "n": 12,
-     "raw": 0.85,
-     "estimate": 0.88,
+     "raw": 0.87,
+     "estimate": 0.89,
      "range80": [
-      0.69,
-      1.12
+      0.7,
+      1.14
      ],
      "range95": [
-      0.6,
-      1.28
+      0.62,
+      1.29
      ],
      "direction": "worse",
      "confidence": "low",
@@ -4159,20 +4374,39 @@
       "18128578615923384",
       "18124785923591526"
      ]
+    },
+    {
+     "n": 1,
+     "raw": 0.61,
+     "estimate": 0.88,
+     "range80": [
+      0.55,
+      1.41
+     ],
+     "range95": [
+      0.43,
+      1.81
+     ],
+     "direction": "worse",
+     "confidence": "low",
+     "option": "under 20 s",
+     "posts": [
+      "18062450498569203"
+     ]
     }
    ],
    "slot": [
     {
      "n": 3,
-     "raw": 1.9,
-     "estimate": 1.38,
+     "raw": 1.93,
+     "estimate": 1.39,
      "range80": [
-      0.93,
-      2.03
+      0.95,
+      2.04
      ],
      "range95": [
-      0.76,
-      2.49
+      0.77,
+      2.5
      ],
      "direction": "better",
      "confidence": "low",
@@ -4185,15 +4419,15 @@
     },
     {
      "n": 11,
-     "raw": 1.08,
-     "estimate": 1.06,
+     "raw": 1.1,
+     "estimate": 1.08,
      "range80": [
-      0.82,
-      1.37
+      0.84,
+      1.38
      ],
      "range95": [
-      0.72,
-      1.57
+      0.73,
+      1.58
      ],
      "direction": "better",
      "confidence": "low",
@@ -4213,16 +4447,16 @@
      ]
     },
     {
-     "n": 11,
-     "raw": 0.84,
-     "estimate": 0.87,
+     "n": 12,
+     "raw": 0.83,
+     "estimate": 0.86,
      "range80": [
       0.67,
-      1.12
+      1.1
      ],
      "range95": [
       0.59,
-      1.28
+      1.25
      ],
      "direction": "worse",
      "confidence": "low",
@@ -4238,15 +4472,16 @@
       "18159442831535249",
       "18086366573342861",
       "18118636574276188",
-      "18124785923591526"
+      "18124785923591526",
+      "18062450498569203"
      ]
     },
     {
      "n": 1,
-     "raw": 0.46,
-     "estimate": 0.82,
+     "raw": 0.47,
+     "estimate": 0.83,
      "range80": [
-      0.51,
+      0.52,
       1.32
      ],
      "range95": [
@@ -4264,15 +4499,15 @@
    "hook_type": [
     {
      "n": 1,
-     "raw": 4.87,
+     "raw": 4.96,
      "estimate": 1.49,
      "range80": [
-      0.92,
+      0.93,
       2.39
      ],
      "range95": [
-      0.72,
-      3.07
+      0.73,
+      3.06
      ],
      "direction": "better",
      "confidence": "low",
@@ -4283,14 +4518,14 @@
     },
     {
      "n": 4,
-     "raw": 1.35,
-     "estimate": 1.19,
+     "raw": 1.37,
+     "estimate": 1.2,
      "range80": [
-      0.83,
-      1.7
+      0.84,
+      1.71
      ],
      "range95": [
-      0.69,
+      0.7,
       2.06
      ],
      "direction": "better",
@@ -4305,15 +4540,15 @@
     },
     {
      "n": 6,
-     "raw": 1.07,
-     "estimate": 1.05,
+     "raw": 1.09,
+     "estimate": 1.06,
      "range80": [
-      0.76,
-      1.44
+      0.78,
+      1.45
      ],
      "range95": [
-      0.65,
-      1.7
+      0.66,
+      1.71
      ],
      "direction": "better",
      "confidence": "low",
@@ -4329,17 +4564,17 @@
     },
     {
      "n": 4,
-     "raw": 0.99,
-     "estimate": 0.99,
+     "raw": 1.0,
+     "estimate": 1.0,
      "range80": [
-      0.69,
-      1.42
+      0.7,
+      1.43
      ],
      "range95": [
-      0.57,
-      1.72
+      0.58,
+      1.73
      ],
-     "direction": "worse",
+     "direction": "better",
      "confidence": "low",
      "option": "story cold open",
      "posts": [
@@ -4350,32 +4585,11 @@
      ]
     },
     {
-     "n": 3,
-     "raw": 0.91,
-     "estimate": 0.95,
-     "range80": [
-      0.65,
-      1.4
-     ],
-     "range95": [
-      0.53,
-      1.73
-     ],
-     "direction": "worse",
-     "confidence": "low",
-     "option": "bold claim or hot take",
-     "posts": [
-      "18109037426366104",
-      "18117301793136671",
-      "18159442831535249"
-     ]
-    },
-    {
      "n": 2,
-     "raw": 0.84,
-     "estimate": 0.93,
+     "raw": 0.85,
+     "estimate": 0.94,
      "range80": [
-      0.61,
+      0.62,
       1.43
      ],
      "range95": [
@@ -4392,15 +4606,15 @@
     },
     {
      "n": 1,
-     "raw": 0.69,
-     "estimate": 0.91,
+     "raw": 0.71,
+     "estimate": 0.92,
      "range80": [
       0.57,
       1.47
      ],
      "range95": [
-      0.44,
-      1.89
+      0.45,
+      1.88
      ],
      "direction": "worse",
      "confidence": "low",
@@ -4410,15 +4624,37 @@
      ]
     },
     {
-     "n": 2,
-     "raw": 0.75,
-     "estimate": 0.89,
+     "n": 4,
+     "raw": 0.83,
+     "estimate": 0.9,
      "range80": [
-      0.58,
-      1.36
+      0.63,
+      1.28
      ],
      "range95": [
-      0.46,
+      0.52,
+      1.55
+     ],
+     "direction": "worse",
+     "confidence": "low",
+     "option": "bold claim or hot take",
+     "posts": [
+      "18109037426366104",
+      "18117301793136671",
+      "18159442831535249",
+      "18062450498569203"
+     ]
+    },
+    {
+     "n": 2,
+     "raw": 0.76,
+     "estimate": 0.9,
+     "range80": [
+      0.59,
+      1.37
+     ],
+     "range95": [
+      0.47,
       1.71
      ],
      "direction": "worse",
@@ -4431,15 +4667,15 @@
     },
     {
      "n": 1,
-     "raw": 0.52,
+     "raw": 0.53,
      "estimate": 0.85,
      "range80": [
       0.53,
       1.37
      ],
      "range95": [
-      0.41,
-      1.76
+      0.42,
+      1.75
      ],
      "direction": "worse",
      "confidence": "low",
@@ -4450,15 +4686,15 @@
     },
     {
      "n": 2,
-     "raw": 0.63,
-     "estimate": 0.83,
+     "raw": 0.66,
+     "estimate": 0.84,
      "range80": [
-      0.54,
-      1.28
+      0.55,
+      1.29
      ],
      "range95": [
       0.44,
-      1.6
+      1.61
      ],
      "direction": "worse",
      "confidence": "low",
@@ -4472,15 +4708,15 @@
    "structure": [
     {
      "n": 1,
-     "raw": 4.87,
+     "raw": 4.96,
      "estimate": 1.49,
      "range80": [
-      0.92,
+      0.93,
       2.39
      ],
      "range95": [
-      0.72,
-      3.07
+      0.73,
+      3.06
      ],
      "direction": "better",
      "confidence": "low",
@@ -4490,36 +4726,37 @@
      ]
     },
     {
-     "n": 2,
-     "raw": 1.96,
-     "estimate": 1.31,
+     "n": 3,
+     "raw": 1.34,
+     "estimate": 1.16,
      "range80": [
-      0.86,
-      2.0
+      0.79,
+      1.7
      ],
      "range95": [
-      0.68,
-      2.51
+      0.64,
+      2.08
      ],
      "direction": "better",
      "confidence": "low",
      "option": "skit or dialogue",
      "posts": [
       "18124821218065305",
-      "17935801851162485"
+      "17935801851162485",
+      "18062450498569203"
      ]
     },
     {
      "n": 8,
-     "raw": 1.15,
-     "estimate": 1.11,
+     "raw": 1.17,
+     "estimate": 1.12,
      "range80": [
-      0.83,
-      1.47
+      0.85,
+      1.49
      ],
      "range95": [
-      0.71,
-      1.72
+      0.73,
+      1.73
      ],
      "direction": "better",
      "confidence": "low",
@@ -4537,15 +4774,15 @@
     },
     {
      "n": 7,
-     "raw": 0.9,
-     "estimate": 0.93,
+     "raw": 0.92,
+     "estimate": 0.94,
      "range80": [
-      0.69,
-      1.25
+      0.7,
+      1.27
      ],
      "range95": [
-      0.59,
-      1.47
+      0.6,
+      1.48
      ],
      "direction": "worse",
      "confidence": "low",
@@ -4562,11 +4799,11 @@
     },
     {
      "n": 2,
-     "raw": 0.76,
+     "raw": 0.78,
      "estimate": 0.9,
      "range80": [
       0.59,
-      1.37
+      1.38
      ],
      "range95": [
       0.47,
@@ -4582,15 +4819,15 @@
     },
     {
      "n": 1,
-     "raw": 0.52,
+     "raw": 0.53,
      "estimate": 0.85,
      "range80": [
       0.53,
       1.37
      ],
      "range95": [
-      0.41,
-      1.76
+      0.42,
+      1.75
      ],
      "direction": "worse",
      "confidence": "low",
@@ -4601,15 +4838,15 @@
     },
     {
      "n": 2,
-     "raw": 0.63,
-     "estimate": 0.83,
+     "raw": 0.66,
+     "estimate": 0.84,
      "range80": [
-      0.54,
-      1.28
+      0.55,
+      1.29
      ],
      "range95": [
       0.44,
-      1.6
+      1.61
      ],
      "direction": "worse",
      "confidence": "low",
@@ -4621,15 +4858,15 @@
     },
     {
      "n": 3,
-     "raw": 0.67,
-     "estimate": 0.82,
+     "raw": 0.68,
+     "estimate": 0.83,
      "range80": [
       0.56,
-      1.21
+      1.22
      ],
      "range95": [
-      0.45,
-      1.48
+      0.46,
+      1.49
      ],
      "direction": "worse",
      "confidence": "low",
@@ -4644,15 +4881,15 @@
    "cta_type": [
     {
      "n": 1,
-     "raw": 5.69,
-     "estimate": 1.54,
+     "raw": 5.8,
+     "estimate": 1.55,
      "range80": [
-      0.96,
+      0.97,
       2.48
      ],
      "range95": [
-      0.75,
-      3.2
+      0.76,
+      3.19
      ],
      "direction": "better",
      "confidence": "low",
@@ -4663,15 +4900,15 @@
     },
     {
      "n": 17,
-     "raw": 1.08,
-     "estimate": 1.06,
+     "raw": 1.1,
+     "estimate": 1.08,
      "range80": [
-      0.86,
-      1.32
+      0.88,
+      1.33
      ],
      "range95": [
-      0.77,
-      1.47
+      0.78,
+      1.49
      ],
      "direction": "better",
      "confidence": "low",
@@ -4698,11 +4935,11 @@
     },
     {
      "n": 2,
-     "raw": 0.61,
+     "raw": 0.62,
      "estimate": 0.82,
      "range80": [
-      0.53,
-      1.25
+      0.54,
+      1.26
      ],
      "range95": [
       0.43,
@@ -4717,16 +4954,16 @@
      ]
     },
     {
-     "n": 6,
-     "raw": 0.72,
-     "estimate": 0.8,
+     "n": 7,
+     "raw": 0.71,
+     "estimate": 0.79,
      "range80": [
-      0.58,
-      1.1
+      0.59,
+      1.06
      ],
      "range95": [
-      0.49,
-      1.3
+      0.5,
+      1.25
      ],
      "direction": "worse",
      "confidence": "low",
@@ -4737,22 +4974,23 @@
       "18086366573342861",
       "18118636574276188",
       "18128578615923384",
-      "18124785923591526"
+      "18124785923591526",
+      "18062450498569203"
      ]
     }
    ],
    "topic_cluster": [
     {
      "n": 7,
-     "raw": 1.34,
-     "estimate": 1.23,
+     "raw": 1.37,
+     "estimate": 1.25,
      "range80": [
-      0.91,
-      1.66
+      0.93,
+      1.68
      ],
      "range95": [
-      0.78,
-      1.95
+      0.79,
+      1.97
      ],
      "direction": "better",
      "confidence": "low",
@@ -4769,15 +5007,15 @@
     },
     {
      "n": 6,
-     "raw": 1.24,
-     "estimate": 1.16,
+     "raw": 1.27,
+     "estimate": 1.17,
      "range80": [
-      0.84,
-      1.59
+      0.86,
+      1.6
      ],
      "range95": [
-      0.71,
-      1.88
+      0.72,
+      1.89
      ],
      "direction": "better",
      "confidence": "low",
@@ -4793,15 +5031,15 @@
     },
     {
      "n": 1,
-     "raw": 1.57,
-     "estimate": 1.12,
+     "raw": 1.6,
+     "estimate": 1.13,
      "range80": [
       0.7,
       1.8
      ],
      "range95": [
-      0.54,
-      2.32
+      0.55,
+      2.31
      ],
      "direction": "better",
      "confidence": "low",
@@ -4812,15 +5050,15 @@
     },
     {
      "n": 1,
-     "raw": 1.53,
-     "estimate": 1.11,
+     "raw": 1.56,
+     "estimate": 1.12,
      "range80": [
-      0.69,
+      0.7,
       1.79
      ],
      "range95": [
       0.54,
-      2.3
+      2.29
      ],
      "direction": "better",
      "confidence": "low",
@@ -4830,37 +5068,16 @@
      ]
     },
     {
-     "n": 3,
-     "raw": 0.81,
-     "estimate": 0.9,
-     "range80": [
-      0.61,
-      1.32
-     ],
-     "range95": [
-      0.5,
-      1.63
-     ],
-     "direction": "worse",
-     "confidence": "low",
-     "option": "spending habits",
-     "posts": [
-      "17869733247678288",
-      "18123064015969315",
-      "18045261791841866"
-     ]
-    },
-    {
      "n": 1,
-     "raw": 0.64,
-     "estimate": 0.89,
+     "raw": 0.65,
+     "estimate": 0.9,
      "range80": [
       0.56,
       1.44
      ],
      "range95": [
-      0.43,
-      1.85
+      0.44,
+      1.84
      ],
      "direction": "worse",
      "confidence": "low",
@@ -4870,16 +5087,38 @@
      ]
     },
     {
-     "n": 3,
-     "raw": 0.7,
-     "estimate": 0.84,
+     "n": 4,
+     "raw": 0.76,
+     "estimate": 0.86,
      "range80": [
-      0.57,
-      1.23
+      0.6,
+      1.22
      ],
      "range95": [
-      0.46,
-      1.51
+      0.5,
+      1.47
+     ],
+     "direction": "worse",
+     "confidence": "low",
+     "option": "spending habits",
+     "posts": [
+      "17869733247678288",
+      "18123064015969315",
+      "18045261791841866",
+      "18062450498569203"
+     ]
+    },
+    {
+     "n": 3,
+     "raw": 0.71,
+     "estimate": 0.84,
+     "range80": [
+      0.58,
+      1.24
+     ],
+     "range95": [
+      0.47,
+      1.52
      ],
      "direction": "worse",
      "confidence": "low",
@@ -4892,14 +5131,14 @@
     },
     {
      "n": 2,
-     "raw": 0.62,
-     "estimate": 0.82,
+     "raw": 0.63,
+     "estimate": 0.83,
      "range80": [
-      0.54,
+      0.55,
       1.26
      ],
      "range95": [
-      0.43,
+      0.44,
       1.58
      ],
      "direction": "worse",
@@ -4912,11 +5151,11 @@
     },
     {
      "n": 2,
-     "raw": 0.57,
-     "estimate": 0.8,
+     "raw": 0.58,
+     "estimate": 0.81,
      "range80": [
-      0.52,
-      1.22
+      0.53,
+      1.23
      ],
      "range95": [
       0.42,
@@ -4933,16 +5172,16 @@
    ],
    "objective": [
     {
-     "n": 4,
-     "raw": 1.26,
-     "estimate": 1.14,
+     "n": 5,
+     "raw": 1.1,
+     "estimate": 1.06,
      "range80": [
-      0.8,
-      1.63
+      0.76,
+      1.48
      ],
      "range95": [
-      0.66,
-      1.98
+      0.64,
+      1.77
      ],
      "direction": "better",
      "confidence": "low",
@@ -4951,20 +5190,21 @@
       "18124821218065305",
       "17935801851162485",
       "18086366573342861",
-      "18124785923591526"
+      "18124785923591526",
+      "18062450498569203"
      ]
     },
     {
      "n": 22,
-     "raw": 0.96,
-     "estimate": 0.96,
+     "raw": 0.98,
+     "estimate": 0.98,
      "range80": [
-      0.8,
-      1.17
+      0.81,
+      1.18
      ],
      "range95": [
-      0.72,
-      1.29
+      0.74,
+      1.31
      ],
      "direction": "worse",
      "confidence": "low",
@@ -4997,16 +5237,16 @@
    ],
    "angle": [
     {
-     "n": 24,
-     "raw": 1.03,
+     "n": 25,
+     "raw": 1.02,
      "estimate": 1.02,
      "range80": [
       0.85,
-      1.23
+      1.22
      ],
      "range95": [
-      0.77,
-      1.35
+      0.78,
+      1.34
      ],
      "direction": "better",
      "confidence": "low",
@@ -5035,20 +5275,21 @@
       "18504580279110919",
       "18118636574276188",
       "18128578615923384",
-      "18124785923591526"
+      "18124785923591526",
+      "18062450498569203"
      ]
     },
     {
      "n": 2,
-     "raw": 0.74,
-     "estimate": 0.88,
+     "raw": 0.75,
+     "estimate": 0.89,
      "range80": [
       0.58,
-      1.35
+      1.36
      ],
      "range95": [
-      0.46,
-      1.69
+      0.47,
+      1.7
      ],
      "direction": "worse",
      "confidence": "low",
@@ -5776,6 +6017,7 @@
     "17912645946327045"
    ],
    "most_shared": [
+    "18062450498569203",
     "18105747578651656"
    ],
    "most_saved": [
@@ -5794,8 +6036,8 @@
     "18124785923591526",
     "18504580279110919",
     "18123401570517788",
-    "18123064015969315",
-    "18086366573342861"
+    "18124821218065305",
+    "18123064015969315"
    ]
   },
   "feed": {
@@ -5822,8 +6064,8 @@
  "formats": {
   "reel": {
    "recent": 1.27,
-   "before": 0.8,
-   "change": 1.59,
+   "before": 0.85,
+   "change": 1.49,
    "direction": "improving"
   },
   "feed": {
@@ -5843,8 +6085,8 @@
   {
    "id": "engaged_low_reach",
    "name": "Engaging Reels that do not spread",
-   "status": "flagged",
-   "note": "2 of the last 14 Reels"
+   "status": "ok",
+   "note": "1 of the last 15 Reels"
   },
   {
    "id": "early_fade",
@@ -5856,7 +6098,7 @@
    "id": "retention",
    "name": "Viewers watching less of each Reel",
    "status": "ok",
-   "note": "median watch-through 34% (last 5) vs 31% (5 before); estimated"
+   "note": "median watch-through 34% (last 5) vs 32% (5 before); estimated"
   },
   {
    "id": "visits_to_follows",
@@ -5871,26 +6113,7 @@
    "note": "Instagram shares audience demographics only from 100 followers (now 8)"
   }
  ],
- "findings": [
-  {
-   "id": "engaged_low_reach",
-   "title": "Good engagement, poor reach",
-   "what": "2 recent Reels got at least 1.5x our usual engagement rate but at most 0.8x our usual views.",
-   "evidence": {
-    "posts": [
-     "18124682015049998",
-     "17941580016406199"
-    ],
-    "median_engagement_rate": 0.023899999999999998
-   },
-   "why": "Likely: the people who see them like them, but the first seconds do not stop enough non-followers, so Instagram stops testing them on new audiences.",
-   "action": "Keep these Reels' topics and endings; rework only the first 2 seconds (visual hook + text on frame 1).",
-   "measure": "Views vs typical for Reels with the reworked opening, next 6 Reels.",
-   "severity": "warning",
-   "check_on": "2026-12-27",
-   "basis": "correlation"
-  }
- ],
+ "findings": [],
  "account": [
   {
    "day": "2026-12-12",
@@ -5947,5 +6170,5 @@
    "audience demographics (under 100 followers)"
   ]
  },
- "updated": "2026-12-13T23:56:06+00:00"
+ "updated": "2026-12-14T14:31:19+00:00"
 }

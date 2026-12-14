@@ -7,7 +7,12 @@
    "folder": "2026-11-25",
    "published_at": "2026-11-25T12:49:41+00:00",
    "target_audience": "RXT is a financial health clinic. It helps individuals build financial health through simple financial education and guidance: budgeting, saving, debt, credit, emergency funds, insurance basics, and making informed money decisions. The audience is everyday people who feel unsure about money and want",
-   "record": "partial"
+   "record": "partial",
+   "media_id": null,
+   "by_hand": null,
+   "format": null,
+   "genre": null,
+   "style": null
   },
   "18473441830184136": {
    "topic": "Financial planning for wedding celebrations",
@@ -44,7 +49,10 @@
     "topic_cluster": "budgeting",
     "objective": "educate"
    },
-   "tags_by": "gemini"
+   "tags_by": "gemini",
+   "by_hand": null,
+   "genre": null,
+   "style": null
   },
   "17954307960055643": {
    "topic": "Budgeting for hobbies and entertainment releases",
@@ -83,7 +91,10 @@
     "topic_cluster": "budgeting",
     "objective": "educate"
    },
-   "tags_by": "gemini"
+   "tags_by": "gemini",
+   "by_hand": null,
+   "genre": null,
+   "style": null
   },
   "17875627185642802": {
    "topic": "The value of a regular financial health check-up",
@@ -115,7 +126,10 @@
     "topic_cluster": "about RXT",
     "objective": "promote RXT"
    },
-   "tags_by": "gemini"
+   "tags_by": "gemini",
+   "by_hand": null,
+   "genre": null,
+   "style": null
   },
   "17921411943463226": {
    "topic": "The Debt Avalanche vs. Debt Snowball methods",
@@ -146,7 +160,10 @@
     "topic_cluster": "debt and loans",
     "objective": "educate"
    },
-   "tags_by": "gemini"
+   "tags_by": "gemini",
+   "by_hand": null,
+   "genre": null,
+   "style": null
   },
   "18095266871227491": {
    "topic": "Liquidity planning for major purchases",
@@ -183,7 +200,10 @@
     "topic_cluster": "spending habits",
     "objective": "educate"
    },
-   "tags_by": "gemini"
+   "tags_by": "gemini",
+   "by_hand": null,
+   "genre": null,
+   "style": null
   },
   "18122121443050168": {
    "topic": "Automating your savings strategy",
@@ -214,7 +234,10 @@
     "topic_cluster": "saving",
     "objective": "educate"
    },
-   "tags_by": "gemini"
+   "tags_by": "gemini",
+   "by_hand": null,
+   "genre": null,
+   "style": null
   },
   "18237705850321622": {
    "topic": "Protecting yourself from financial impersonation",
@@ -251,7 +274,10 @@
     "topic_cluster": "scams and safety",
     "objective": "educate"
    },
-   "tags_by": "gemini"
+   "tags_by": "gemini",
+   "by_hand": null,
+   "genre": null,
+   "style": null
   },
   "18124272175945087": {
    "topic": "The mechanics of credit score reporting frequency",
@@ -282,7 +308,10 @@
     "topic_cluster": "credit",
     "objective": "educate"
    },
-   "tags_by": "gemini"
+   "tags_by": "gemini",
+   "by_hand": null,
+   "genre": null,
+   "style": null
   },
   "18015787583991212": {
    "topic": "Understanding Unregulated Pre-listing Premiums (GMP)",
@@ -319,7 +348,10 @@
     "topic_cluster": "investing and compounding",
     "objective": "educate"
    },
-   "tags_by": "gemini"
+   "tags_by": "gemini",
+   "by_hand": null,
+   "genre": null,
+   "style": null
   },
   "18120371740821300": {
    "topic": "Protecting your personal financial accounts from unauthorized use",
@@ -356,7 +388,10 @@
     "topic_cluster": "scams and safety",
     "objective": "educate"
    },
-   "tags_by": "gemini"
+   "tags_by": "gemini",
+   "by_hand": null,
+   "genre": null,
+   "style": null
   },
   "17898853050428605": {
    "topic": "The psychological impact of 'money scripts' on spending habits",
@@ -387,7 +422,10 @@
     "topic_cluster": "family and social money",
     "objective": "educate"
    },
-   "tags_by": "gemini"
+   "tags_by": "gemini",
+   "by_hand": null,
+   "genre": null,
+   "style": null
   },
   "18134097943808470": {
    "topic": "The 'Emergency Fund vs. Debt Repayment' Myth",
@@ -415,7 +453,10 @@
     "topic_cluster": "debt and loans",
     "objective": "educate"
    },
-   "tags_by": "gemini"
+   "tags_by": "gemini",
+   "by_hand": null,
+   "genre": null,
+   "style": null
   },
   "18129560212957471": {
    "topic": "Accounting for inflation in your financial planning",
@@ -454,7 +495,10 @@
     "topic_cluster": "income and salary",
     "objective": "educate"
    },
-   "tags_by": "gemini"
+   "tags_by": "gemini",
+   "by_hand": null,
+   "genre": null,
+   "style": null
   },
   "18204025513381892": {
    "topic": "The myth of 'Retail Therapy' for stress relief",
@@ -485,7 +529,10 @@
     "topic_cluster": "spending habits",
     "objective": "educate"
    },
-   "tags_by": "gemini"
+   "tags_by": "gemini",
+   "by_hand": null,
+   "genre": null,
+   "style": null
   },
   "17890438071690702": {
    "topic": "3D Reel: the 50/30/20 rule, an emergency fund and paying yourself first",
@@ -518,7 +565,10 @@
     "topic_cluster": "budgeting",
     "objective": "educate"
    },
-   "tags_by": "gemini"
+   "tags_by": "gemini",
+   "by_hand": null,
+   "genre": null,
+   "style": null
   },
   "18654213121017433": {
    "topic": "Is your money flatlining? 📉💔",
@@ -549,7 +599,10 @@
     "topic_cluster": "about RXT",
     "objective": "promote RXT"
    },
-   "tags_by": "gemini"
+   "tags_by": "gemini",
+   "by_hand": null,
+   "genre": null,
+   "style": null
   },
   "18137959768659305": {
    "topic": "₹100 a day doesn't sound like much… until year 20 😳 Would you have guessed ₹1 c",
@@ -578,7 +631,10 @@
     "topic_cluster": "investing and compounding",
     "objective": "educate"
    },
-   "tags_by": "gemini"
+   "tags_by": "gemini",
+   "by_hand": null,
+   "genre": null,
+   "style": null
   },
   "18109037426366104": {
    "topic": "Health insurance basics: 3 things to check in your policy (cover amount, waiting period, co-pay)",
@@ -660,7 +716,10 @@
     "topic_cluster": "insurance",
     "objective": "educate"
    },
-   "tags_by": "gemini"
+   "tags_by": "gemini",
+   "by_hand": null,
+   "genre": null,
+   "style": null
   },
   "18104486039537083": {
    "topic": "In this town… everybody goes out spending. Except me. 🏀💰",
@@ -689,7 +748,10 @@
     "topic_cluster": "investing and compounding",
     "objective": "entertain"
    },
-   "tags_by": "gemini"
+   "tags_by": "gemini",
+   "by_hand": null,
+   "genre": null,
+   "style": null
   },
   "18020651642953138": {
    "topic": "The financial benefits of investing in quality over quantity",
@@ -726,7 +788,10 @@
     "topic_cluster": "spending habits",
     "objective": "educate"
    },
-   "tags_by": "gemini"
+   "tags_by": "gemini",
+   "by_hand": null,
+   "genre": null,
+   "style": null
   },
   "18122112800022827": {
    "topic": "Aligning Financial Goals with Life Seasons",
@@ -758,7 +823,10 @@
     "topic_cluster": "budgeting",
     "objective": "educate"
    },
-   "tags_by": "gemini"
+   "tags_by": "gemini",
+   "by_hand": null,
+   "genre": null,
+   "style": null
   },
   "18068510450520157": {
    "topic": "Planning for future education costs",
@@ -795,7 +863,10 @@
     "topic_cluster": "saving",
     "objective": "educate"
    },
-   "tags_by": "gemini"
+   "tags_by": "gemini",
+   "by_hand": null,
+   "genre": null,
+   "style": null
   },
   "18117301793136671": {
    "topic": "Spotting 'guaranteed returns' tips: check SEBI registration before you trust an adviser",
@@ -872,7 +943,10 @@
     "topic_cluster": "scams and safety",
     "objective": "educate"
    },
-   "tags_by": "gemini"
+   "tags_by": "gemini",
+   "by_hand": null,
+   "genre": null,
+   "style": null
   },
   "17869733247678288": {
    "topic": "Budgeting: a 4-question checklist before you hit BUY on a late-night sale cart",
@@ -962,7 +1036,10 @@
     "topic_cluster": "spending habits",
     "objective": "educate"
    },
-   "tags_by": "gemini"
+   "tags_by": "gemini",
+   "by_hand": null,
+   "genre": null,
+   "style": null
   },
   "18113831446924996": {
    "topic": "Bank closed for a day (strike or holiday): a 3-step backup plan with a small cash buffer and a second way to pay",
@@ -1058,7 +1135,10 @@
     "topic_cluster": "emergency fund",
     "objective": "educate"
    },
-   "tags_by": "gemini"
+   "tags_by": "gemini",
+   "by_hand": null,
+   "genre": null,
+   "style": null
   },
   "18156677518542150": {
    "topic": "Starting early vs saving more later (part 2 of Aarav vs Rohan)",
@@ -1119,7 +1199,10 @@
     "topic_cluster": "investing and compounding",
     "objective": "educate"
    },
-   "tags_by": "gemini"
+   "tags_by": "gemini",
+   "by_hand": null,
+   "genre": null,
+   "style": null
   },
   "18171874225468938": {
    "topic": "Starting early and letting compounding work: ₹3,000 a month from 25 to 60",
@@ -1180,7 +1263,10 @@
     "topic_cluster": "investing and compounding",
     "objective": "educate"
    },
-   "tags_by": "gemini"
+   "tags_by": "gemini",
+   "by_hand": null,
+   "genre": null,
+   "style": null
   },
   "18125397485054565": {
    "topic": "Emergency fund: the ₹0 balance club vs the 6-month buffer club",
@@ -1245,7 +1331,10 @@
     "topic_cluster": "emergency fund",
     "objective": "educate"
    },
-   "tags_by": "gemini"
+   "tags_by": "gemini",
+   "by_hand": null,
+   "genre": null,
+   "style": null
   },
   "17953733442357295": {
    "topic": "Same ₹50 lakh, two lives: a big wedding plus car loans vs a small wedding and a calm future",
@@ -1310,7 +1399,10 @@
     "topic_cluster": "investing and compounding",
     "objective": "educate"
    },
-   "tags_by": "gemini"
+   "tags_by": "gemini",
+   "by_hand": null,
+   "genre": null,
+   "style": null
   },
   "17984850567155798": {
    "topic": "Same salary, part 2: the comeback. Aarav saved early and stopped at 35, Rohan spent it all and starts at 35. Can Rohan catch up?",
@@ -1377,7 +1469,10 @@
     "topic_cluster": "investing and compounding",
     "objective": "educate"
    },
-   "tags_by": "gemini"
+   "tags_by": "gemini",
+   "by_hand": null,
+   "genre": null,
+   "style": null
   },
   "18120435718823044": {
    "topic": "52-week savings challenge: save ₹100 more each week, guess the year-end total",
@@ -1440,7 +1535,10 @@
     "topic_cluster": "saving",
     "objective": "educate"
    },
-   "tags_by": "gemini"
+   "tags_by": "gemini",
+   "by_hand": null,
+   "genre": null,
+   "style": null
   },
   "18119915555101374": {
    "topic": "The ₹10 lakh wedding vs the ₹2 lakh wedding: same love, different counters 10 years later",
@@ -1505,7 +1603,10 @@
     "topic_cluster": "family and social money",
     "objective": "educate"
    },
-   "tags_by": "gemini"
+   "tags_by": "gemini",
+   "by_hand": null,
+   "genre": null,
+   "style": null
   },
   "18123064015969315": {
    "topic": "How a digital payment really works: where your ₹200 goes when you tap Pay",
@@ -1570,7 +1671,9 @@
     "topic_cluster": "spending habits",
     "objective": "educate"
    },
-   "tags_by": "gemini"
+   "tags_by": "gemini",
+   "by_hand": null,
+   "style": null
   },
   "17916585192571777": {
    "topic": "Lifestyle creep: what happens to a raise when spending rises with it",
@@ -1634,7 +1737,9 @@
     "topic_cluster": "income and salary",
     "objective": "educate"
    },
-   "tags_by": "gemini"
+   "tags_by": "gemini",
+   "by_hand": null,
+   "style": null
   },
   "18081834407726962": {
    "topic": "Money myth: a 50% loss is won back by a 50% gain",
@@ -1690,7 +1795,9 @@
     "topic_cluster": "investing and compounding",
     "objective": "educate"
    },
-   "tags_by": "gemini"
+   "tags_by": "gemini",
+   "by_hand": null,
+   "style": null
   },
   "18124821218065305": {
    "topic": "Calm answer to 'beta, salary kitna?': pay yourself first",
@@ -1749,7 +1856,8 @@
     "topic_cluster": "family and social money",
     "objective": "entertain"
    },
-   "tags_by": "gemini"
+   "tags_by": "gemini",
+   "by_hand": null
   },
   "18105747578651656": {
    "topic": "I'm the richest guy in this town 😎💰",
@@ -1778,7 +1886,10 @@
     "topic_cluster": "saving",
     "objective": "entertain"
    },
-   "tags_by": "gemini"
+   "tags_by": "gemini",
+   "by_hand": null,
+   "genre": null,
+   "style": null
   },
   "17935801851162485": {
    "topic": "Splitting the restaurant bill equally when you ate far less: ask for separate bills before you order",
@@ -1843,7 +1954,8 @@
     "topic_cluster": "family and social money",
     "objective": "entertain"
    },
-   "tags_by": "gemini"
+   "tags_by": "gemini",
+   "by_hand": null
   },
   "18045261791841866": {
    "topic": "Money mystery: the small daily taps are the thief",
@@ -1913,7 +2025,8 @@
     "topic_cluster": "spending habits",
     "objective": "educate"
    },
-   "tags_by": "gemini"
+   "tags_by": "gemini",
+   "by_hand": null
   },
   "18124682015049998": {
    "topic": "Scam exposed: a fake job offer that charges you a registration fee",
@@ -1983,7 +2096,8 @@
     "topic_cluster": "scams and safety",
     "objective": "educate"
    },
-   "tags_by": "gemini"
+   "tags_by": "gemini",
+   "by_hand": null
   },
   "17941580016406199": {
    "topic": "Saving first for a Diwali phone instead of a 12-EMI flash-sale deal",
@@ -2059,7 +2173,8 @@
     "topic_cluster": "saving",
     "objective": "educate"
    },
-   "tags_by": "gemini"
+   "tags_by": "gemini",
+   "by_hand": null
   },
   "17905087539610033": {
    "topic": "Fundamentals of long-term financial success",
@@ -2094,7 +2209,10 @@
     "topic_cluster": "investing and compounding",
     "objective": "educate"
    },
-   "tags_by": "gemini"
+   "tags_by": "gemini",
+   "by_hand": null,
+   "genre": null,
+   "style": null
   },
   "18200865400395155": {
    "topic": "Calculating the true cost of digital personal loans",
@@ -2129,7 +2247,10 @@
     "topic_cluster": "debt and loans",
     "objective": "educate"
    },
-   "tags_by": "gemini"
+   "tags_by": "gemini",
+   "by_hand": null,
+   "genre": null,
+   "style": null
   },
   "18124367524948916": {
    "topic": "The hidden cost of small, recurring digital subscriptions",
@@ -2161,7 +2282,10 @@
     "topic_cluster": "spending habits",
     "objective": "educate"
    },
-   "tags_by": "gemini"
+   "tags_by": "gemini",
+   "by_hand": null,
+   "genre": null,
+   "style": null
   },
   "folder:2026-12-08_083013": {
    "topic": "Roast my spending: a TV roast of one character's money habits, then a glow-up",
@@ -2245,7 +2369,8 @@
     "topic_cluster": "spending habits",
     "objective": "entertain"
    },
-   "tags_by": "gemini"
+   "tags_by": "gemini",
+   "media_id": null
   },
   "18123401570517788": {
    "topic": "Emergency fund: the 'villain' dabba that took ₹2,000 every salary day turns out to be the hero",
@@ -2326,7 +2451,8 @@
     "topic_cluster": "emergency fund",
     "objective": "educate"
    },
-   "tags_by": "gemini"
+   "tags_by": "gemini",
+   "by_hand": null
   },
   "18086366573342861": {
    "topic": "Red flag, green flag: a flatmate's money habits",
@@ -2412,7 +2538,8 @@
     "topic_cluster": "family and social money",
     "objective": "entertain"
    },
-   "tags_by": "gemini"
+   "tags_by": "gemini",
+   "by_hand": null
   },
   "18504580279110919": {
    "topic": "Survive the month: ₹9,000 for 30 days, where a ₹1,500 sale (not a ₹1,500 cracked screen) breaks the budget",
@@ -2489,7 +2616,8 @@
     "topic_cluster": "budgeting",
     "objective": "educate"
    },
-   "tags_by": "gemini"
+   "tags_by": "gemini",
+   "by_hand": null
   },
   "18118636574276188": {
    "topic": "What ₹10,000 a month of food-app dinners becomes as a coin stack over 25 years",
@@ -2570,7 +2698,8 @@
     "topic_cluster": "investing and compounding",
     "objective": "educate"
    },
-   "tags_by": "gemini"
+   "tags_by": "gemini",
+   "by_hand": null
   },
   "18128578615923384": {
    "topic": "Prices rise while saved money sits still: what ₹100 buys in chais, then vs now",
@@ -2654,7 +2783,8 @@
     "topic_cluster": "investing and compounding",
     "objective": "educate"
    },
-   "tags_by": "gemini"
+   "tags_by": "gemini",
+   "by_hand": null
   },
   "18124785923591526": {
    "topic": "A calm 'functions dabba': saving a small fixed amount every salary day for family weddings, so a big gift demand is not a panic",
@@ -2720,7 +2850,8 @@
     "topic_cluster": "family and social money",
     "objective": "entertain"
    },
-   "tags_by": "gemini"
+   "tags_by": "gemini",
+   "by_hand": null
   },
   "18060446543583953": {
    "topic": "Budgeting for Blockbuster Entertainment",
@@ -2760,7 +2891,10 @@
     "topic_cluster": "budgeting",
     "objective": "educate"
    },
-   "tags_by": "gemini"
+   "tags_by": "gemini",
+   "by_hand": null,
+   "genre": null,
+   "style": null
   },
   "18118740704141799": {
    "media_id": "18118740704141799",
@@ -2895,7 +3029,10 @@
    "caption": "Aarav stopped at 35. Rohan invested 2.5x more. Guess who won? 👀 Comment AARAV or ROHAN 👇\n\nEducational content only. This is not personalised financial advice.",
    "permalink": "https://www.instagram.com/reel/DgXl-80tQ8V/",
    "posted_at": "2026-11-30T14:15:11+00:00",
-   "media_id": "18401967325206558"
+   "media_id": "18401967325206558",
+   "by_hand": null,
+   "genre": null,
+   "style": null
   },
   "17912645946327045": {
    "media_id": "17912645946327045",
@@ -3147,7 +3284,8 @@
     "topic_cluster": "spending habits",
     "objective": "entertain"
    },
-   "tags_by": "gemini"
+   "tags_by": "gemini",
+   "by_hand": null
   },
   "18182348896442808": {
    "topic": "Budgeting for blockbuster ticket rushes without guilt",
@@ -3187,8 +3325,148 @@
     "topic_cluster": "budgeting",
     "objective": "educate"
    },
+   "tags_by": "gemini",
+   "by_hand": null,
+   "genre": null,
+   "style": null
+  },
+  "18660314026055060": {
+   "topic": "Money mystery: a forgotten gym auto-pay quietly takes the same ₹499 on the 5th of every month",
+   "hook": "POV: your money keeps vanishing.",
+   "template": "reel",
+   "content_type": "worked example with numbers",
+   "angle": "educational",
+   "slot": "midday",
+   "post_time": "14:00",
+   "local_day": "2026-12-14",
+   "format": "reel",
+   "reel_genre": "money-mystery",
+   "reel_visual_style": "coin-noir",
+   "reel_style_by": "genre",
+   "reel_engine": "blender",
+   "reel_director": "claude",
+   "reel_format": "Money mystery stakeout: one amount, one date, three alibis, a midnight stakeout, a catch in the act",
+   "run_id": "49232600430",
+   "forced": false,
+   "media_id": "18660314026055060",
+   "folder": "2026-12-14_071133",
+   "published_at": "2026-12-14T08:36:14+00:00",
+   "idea": "POV: your account is ₹499 short on the 5th of every month. Buddy the detective clears three suspects (the food-app dinner, the sale shoes, a friend's loan) because none of them hits on the same day for the same amount, then stakes out his phone at midnight on the 5th and catches the real thief: a gym membership that charges itself, for a gym he has not visited in months (the dusty gym bag in the corner of his flat was the clue from the first shot). Worked out: ₹499 × 12 months = ₹5,988 a year. The fix is a monthly look at what is on auto-pay.",
+   "set": "A cramped rented bedsit at night (plaster walls, an iron-grilled window throwing a grid of street light, a bare bulb, a string cot, a kitchenette corner, a study table with a laptop glow and a dusty gym bag in the corner), a rain-soaked rooftop with a water tank, a stair hut with a caged lamp and the city glowing behind the parapet, and a closed night gym (mirror wall, dusty treadmills, dumbbell rack, lockers, a turnstile with a coin slot)",
+   "spine": "Buddy's account is ₹499 short on the 5th of every month, SO he opens a case and checks the suspects (the food-app dinner, the sale shoes, a friend's loan), BUT none of them hits on the same day, SO he stakes out his phone at midnight on the 5th, BUT the money just leaves by itself and nobody taps anything, SO the thief is a gym fee that charges itself every month (the dusty gym bag he has not touched was the clue), SO ₹499 × 12 months = ₹5,988 a year, SO he will check his auto-pays once a month, and he asks what is quietly stealing from your wallet.",
+   "on_screen": [
+    "POV: your money",
+    "keeps vanishing.",
+    "₹499 leaves",
+    "your account",
+    "every 5th.",
+    "Who took it?",
+    "Food-app dinner?",
+    "Sale shoes?",
+    "Friend's loan?",
+    "Wrong days.",
+    "Stakeout.",
+    "Midnight. The 5th.",
+    "Gone.",
+    "Nobody tapped.",
+    "The thief:",
+    "A gym fee",
+    "that charges",
+    "itself.",
+    "₹499 × 12 months",
+    "₹5,988",
+    "a year.",
+    "Check auto-pays",
+    "monthly.",
+    "What's quietly",
+    "stealing from",
+    "your wallet?",
+    "Follow RXT for better financial health"
+   ],
+   "voiceover": [
+    "Your money keeps vanishing.",
+    "Four hundred ninety-nine rupees, gone every fifth.",
+    "Dinner? Shoes? A loan? Wrong days.",
+    "A midnight stakeout... gone. Nobody tapped.",
+    "The thief: a gym fee that charges itself.",
+    "Five thousand, nine hundred eighty-eight a year.",
+    "Check auto-pays monthly.",
+    "What's quietly stealing from your wallet? Follow RXT for better financial health."
+   ],
+   "cta": "What's quietly stealing from your wallet? Follow RXT for better financial health",
+   "caption": "What's quietly stealing from YOUR wallet? Tell us below 👇\nMade-up case: a ₹499 gym fee on auto-pay, forgotten, leaves your account on the 5th of every month. ₹499 × 12 months = ₹5,988 a year for a gym nobody visits. Once a month, check what is on auto-pay and cancel what you don't use.\nFollow RXT for better financial health.\n#moneymystery #autopay #financialhealth #moneytips #RXT",
+   "duration_s": 24.0,
+   "idea_scores": [
+    {
+     "concept": "The stakeout: ₹499 leaves on the 5th of every month; three suspects get cleared because none match the day; a midnight stakeout catches a forgotten gym auto-pay (planted as a dusty gym bag in shot 1); ₹499 × 12 = ₹5,988 a year",
+     "scores": {
+      "past_results": 5,
+      "audience_relevance": 9,
+      "trend_fit": 7,
+      "shareability": 8,
+      "save_value": 8,
+      "educational_value": 9,
+      "brand_fit": 9,
+      "growth_potential": 7
+     },
+     "total": 62,
+     "reason": "Only 1 measured Money mystery Reel (240 views), so past results are thin. A single fixed amount on a fixed date is a clean, fair clue, the culprit is concrete and planted early, it differs from the earlier 'small daily taps' mystery in structure (stakeout instead of a line-up), and an auto-pay check is a concrete action."
+    },
+    {
+     "concept": "The loan that never came back: a friend borrowed ₹2,000 for chai and 'forgot', Buddy investigates where a month's budget went",
+     "scores": {
+      "past_results": 4,
+      "audience_relevance": 8,
+      "trend_fit": 6,
+      "shareability": 7,
+      "save_value": 5,
+      "educational_value": 6,
+      "brand_fit": 7,
+      "growth_potential": 5
+     },
+     "total": 48,
+     "reason": "Lending to a friend was just covered by a hot-take Reel (no data on it either), and the culprit is a person, so the twist is less about a money habit you can fix in one step."
+    },
+    {
+     "concept": "The ₹150 snack ordered every night turns out to be the thief",
+     "scores": {
+      "past_results": 3,
+      "audience_relevance": 8,
+      "trend_fit": 6,
+      "shareability": 6,
+      "save_value": 6,
+      "educational_value": 7,
+      "brand_fit": 8,
+      "growth_potential": 4
+     },
+     "total": 48,
+     "reason": "Too close to the last Money mystery ('small daily taps are the thief') and to the food-app-dinner coin stack Reel, so the brief's 'make it clearly different' fails."
+    }
+   ],
+   "levers": {
+    "hook_type": "pov",
+    "structure": "stakeout and reveal",
+    "cta_type": "question to comment",
+    "test": "hook type = pov: the hook is 'POV: your money keeps vanishing.' and the whole Reel is told to 'you'",
+    "opportunity": null
+   },
+   "genre": "money-mystery",
+   "style": "coin-noir",
+   "music": "breathtaker",
+   "record": "full",
+   "target_audience": "RXT is a financial health clinic. It helps individuals build financial health through simple financial education and guidance: budgeting, saving, debt, credit, emergency funds, insurance basics, and making informed money decisions. The audience is everyday people who feel unsure about money and want",
+   "permalink": "https://www.instagram.com/reel/Dg7Cav8i7Ch/",
+   "posted_at": "2026-12-14T08:36:08+00:00",
+   "tag_tries": 1,
+   "tags": {
+    "hook_type": "pov",
+    "structure": "mini story with a twist",
+    "cta_type": "question to comment",
+    "topic_cluster": "spending habits",
+    "objective": "educate"
+   },
    "tags_by": "gemini"
   }
  },
- "updated": "2026-12-13T23:56:06+00:00"
+ "updated": "2026-12-14T14:31:19+00:00"
 }
