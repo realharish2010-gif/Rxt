@@ -1078,5 +1078,25 @@
     "reel_format": "Money mystery stakeout: one amount, one date, three alibis, a midnight stakeout, a catch in the act",
     "slot": "midday",
     "post_time": "14:00"
+  },
+  {
+    "day": "2026-12-14",
+    "topic": "Scam exposed: the 'approve to receive' request trick, where a PIN is only ever for sending money",
+    "template": "reel",
+    "content_type": "worked example with numbers",
+    "hook_style": null,
+    "topic_area": null,
+    "angle": "educational",
+    "format": "reel",
+    "hook": "MYTH: a PIN gets you paid.",
+    "local_day": "2026-12-14",
+    "reel_genre": "scam-exposed",
+    "reel_visual_style": "coin-noir",
+    "reel_style_by": "genre",
+    "reel_engine": "blender",
+    "reel_director": "claude",
+    "reel_format": "Scam exposed sting: a smooth buyer pitches, two red flags show, he is caught in the floodlight with the PAY request still open",
+    "slot": "evening",
+    "post_time": "21:00"
   }
 ]

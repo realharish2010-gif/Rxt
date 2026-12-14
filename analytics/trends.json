@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-14T07:11:33+00:00",
-  "candidates": 197,
+  "updated": "2026-12-14T15:37:13+00:00",
+  "candidates": 193,
   "picks": [
     {
       "id": "rbi-issues-draft-amendment-directions-on-internal-grievance",
@@ -10,15 +10,16 @@
       "link": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64187",
       "published": "2026-12-11T17:55:00+00:00",
       "topic_area": "money habits and mindset",
-      "angle": "Learn how internal grievance redressal mechanisms work at financial institutions and the exact steps to escalate a banking issue effectively.",
+      "angle": "Understand how formal grievance redressal works so you know the exact steps to take if you face an unresolved issue with your bank.",
       "facts": [
-        "RBI issues Draft Amendment Directions on ‘Internal Grievance Redress Mechanism’",
-        "An effective grievance redress mechanism is integral to consumer protection and fostering customer confidence in the financial system."
+        "RBI issued Draft Amendment Directions on ‘Internal Grievance Redress Mechanism’",
+        "Instructions apply to Regulated Entities on customer service and grievance redress",
+        "Grievance redress mechanisms are designed to protect consumers and build system confidence"
       ],
-      "avoid": "Do not give legal advice, criticize specific banks, or speculate on draft amendments before final implementation.",
+      "avoid": "Do not criticize individual banks or promise guaranteed compensation in financial disputes.",
       "relevance": 4,
       "evergreen_ok": true,
-      "format": "news content"
+      "format": "lesson"
     },
     {
       "id": "rbi-cancels-certificate-of-registration-of-36-nbfcs",
@@ -28,48 +29,15 @@
       "link": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64186",
       "published": "2026-12-11T17:40:00+00:00",
       "topic_area": "debt",
-      "angle": "Why verifying that a lender holds an active Certificate of Registration with the RBI is a critical safety step before taking a loan.",
+      "angle": "Why checking whether a lender holds an active registration is a vital first step before taking any loan.",
       "facts": [
-        "RBI cancels Certificate of Registration of 36 NBFCs under Section 45-IA (6) of the Reserve Bank of India Act, 1934."
+        "RBI cancels Certificate of Registration of 36 NBFCs",
+        "Cancellations were exercised under Section 45-IA (6) of the Reserve Bank of India Act, 1934"
       ],
-      "avoid": "Do not name or shame specific companies, induce panic among existing borrowers, or recommend specific lenders.",
+      "avoid": "Do not name or shame specific companies or use panic-inducing language about loan defaults.",
       "relevance": 4,
       "evergreen_ok": true,
       "format": "news content"
-    },
-    {
-      "id": "increase-your-emergency-fund-to-three-years-reddit-users-war",
-      "kind": "news",
-      "headline": "Increase Your Emergency Fund To Three Years': Reddit Users Warn India's Middle Class For 2027 - NDTV Profit",
-      "source": "NDTV Profit",
-      "link": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxPbGlWMm5TR2h3RktYY0pubUtCa0RLVmtVY3BSem1PWklzV1V0c0FRMkpoOHNmd1hNanNibTZrU1VhZDhEY0dYMklEUHBpZEUyNTVBZnZYVHhjYTlvbUtXeURFVGJ6SlJSanQtMUxJX3B5Tk83RlYwQXpTX2FGRWJnakVCZUd4Y1pFM01RbG8tWTQ2eE5BM0J1WEFhRGRYRG5tRmI5ZlpieGh0SmZHcTZ2UGpOc2NrdS00dXBNSFdWb3pGdFJ0cE9tMFVhMkdCWHlCdktWNkF3RG9Gc3PSAeMBQVVfeXFMT3VaSlp0d0IwZWZvZGcwNDFTXzF1anRJRExBSEFoYkctLTU0MEpzeEJZN2liY0ZEMkF4RzQ4LTZib0dPRE9fNEduQWxYazhfajlaS212ZzJfQmptWkl4amVUTHZGTFdDRXFmcFpHY0RMNTlsVGFDSVhsNDNzME5TTTRfb3BJYVBpUHo2bE9yVG5QRWx5N2xJWnZlNUtKTGJ6OG8zWnQzbmM0WnRLb1FrWk15SmNjM0pWTXEyYTVhXzFfb2JSVTl3b2w3LTJVd1R1MUJIbVBESmlIdmVNWHJoQXBfQk0?oc=5",
-      "published": "2026-12-12T11:18:08+00:00",
-      "topic_area": "emergency fund",
-      "angle": "How to calmly determine the right size for your emergency fund based on your personal expenses instead of reacting to extreme online advice.",
-      "facts": [
-        "Reddit users warn India's middle class to increase emergency fund to three years."
-      ],
-      "avoid": "Do not promote panic, predict economic downturns for 2027, or shame readers who currently have small savings.",
-      "relevance": 4,
-      "evergreen_ok": true,
-      "format": "lesson"
-    },
-    {
-      "id": "planning-a-wedding-in-india-costs-now-equal-11-5-months-of-h",
-      "kind": "news",
-      "headline": "Planning a wedding in India? Costs now equal 11.5 months of household income. Here’s how couples can budget wisely - Livemint",
-      "source": "Livemint",
-      "link": "https://news.google.com/rss/articles/CBMijAJBVV95cUxOU3NUaGpWcGlyejJ4cUgtbWstMC1Cc0Y3ZE4yUm9DU0dLc1F4bzQyNHJ5YXJGbVgzOGZaOEN6NnlKdjN1T3BvNkhadWpPWW53d3dUdTh2UGYzdlFnS1Z5U2VacUs0S0JzdzdFR29mc3dDNTRJVXAzMzVCZk80anRKandLQ0twZGdndm5JMmFFaGZJdFU1NmZkb3A5Y2x1YkZ0MDI2WkFkRUxvb2E4Z1FWMmI1ajEwUUpQSzJPc1ZidllKOGxEeEhMTUx6V3dCRktCMlctR282MzhMS0R3Ynlpd1k2eFVuelpuY0EwNlprMDlpdGFRU1A3c3VIWUdTRGtpMThrV0dYaW0tdzJP0gGSAkFVX3lxTFA4QlFBekxDaEtaaUxabDVId3A4YzBaOVJHZm16WWk5NWI3akNSV2hMbkljbGtXN1B0SFJlT0dMOWtqRHg2eXQzWlRUOW0zRkstTm44M3RuSlVZa3NzdDJqMFdqUlBLNHM0WVNvZGZSbWJkeVUwRGVlX2VCek5EVWpWd20xeTJ0NkVINkNyUUJxb1MzYjF1OWdjVnVFUWdjUzZrRjd2RHdmNkt3QkFmTmlQTjItdk15Y0xIZ1FQOHp5ZDZJTHlWQ0RLeFNMZ3l3Q0k1U1JXUVkxSHhKYUVMOW82VGxQQnhUSmw1elVTMGYxWHQxZnNEbTUzS3lDN193b1pQTXBNbEFHTXVwN2VIOGJzbGc?oc=5",
-      "published": "2026-12-11T17:00:12+00:00",
-      "topic_area": "budgeting",
-      "angle": "How to plan and budget for major life milestones like weddings without putting your long-term financial stability at risk.",
-      "facts": [
-        "Wedding costs in India now equal 11.5 months of household income."
-      ],
-      "avoid": "Do not judge personal wedding spending, give lifestyle advice, or suggest taking loans to fund celebrations.",
-      "relevance": 4,
-      "evergreen_ok": true,
-      "format": "lesson"
     },
     {
       "id": "gold-loans-overtakes-personal-loans-to-become-india-s-second",
@@ -79,11 +47,28 @@
       "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQS1p4N18zaF92LXV5aXB1c01JbzIxUlkxRFVxMll2aHRDRXZvU2FMWlRVbFZuem0tSTVSVm5BQjJwdDhiTHJCMWtDa05lcXRMRHRZQnZHVjBKUFRFOGVsT1lIT09UTDFPdUNnMXdwd3JCTFladEJ1VHVUdE1sVlJSa1czWWRkUWhWUFExT3Nkc0ZaUmVzM0l1VzV4VzBSMHlFZGZRdkhCU0RqX0NLVGxJOWxDWjk2UnNuSURYbzZIdTg0NkJaTWRpb0ZnUklacHlyekhnRW54Q3LSAeABQVVfeXFMTUlfUENkdVdUTndQVlZCSGVfUnh5RjlTWFBxQlNNUmJVYlF2Nmo5cUdTV1pQMFk1X2lfd0Yyc1ViN1ZYcmhaMjJNc2lTYm92RVFIb3FnVUhDczA0TnFteVQ2Q01TUC13dHZZbkdsYlVzZ0RjT1Fsb0lQY05qc3BWcU1Wb1c1RXVOaEJIUE1rTE43aUVQZWhEVWthUzhpRzlzTk4yY2w1a1pqNmM3VTNrM05BX1ZtSTVRU1NDcXRQRDJTb09Yb1Zvc0gxNHIydXpoTHVCWlIyNFpoWmVGOTR6anI?oc=5",
       "published": "2026-12-13T08:37:47+00:00",
       "topic_area": "debt",
-      "angle": "Understanding the difference between secured borrowing like gold loans and unsecured credit, and the risk of pledging collateral.",
+      "angle": "The key difference between secured and unsecured debt, and what to keep in mind before pledging an asset to borrow money.",
       "facts": [
-        "Gold loans have overtaken personal loans to become India's second-largest retail credit segment."
+        "Gold loans have overtaken personal loans to become India's second-largest retail credit segment"
       ],
-      "avoid": "Do not forecast gold prices, recommend specific lenders, or urge people to take or avoid gold loans.",
+      "avoid": "Do not predict gold price movements or recommend borrowing against gold over other options.",
+      "relevance": 4,
+      "evergreen_ok": true,
+      "format": "lesson"
+    },
+    {
+      "id": "increase-your-emergency-fund-to-three-years-reddit-users-war",
+      "kind": "news",
+      "headline": "Increase Your Emergency Fund To Three Years': Reddit Users Warn India's Middle Class For 2027 - NDTV Profit",
+      "source": "NDTV Profit",
+      "link": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxPbGlWMm5TR2h3RktYY0pubUtCa0RLVmtVY3BSem1PWklzV1V0c0FRMkpoOHNmd1hNanNibTZrU1VhZDhEY0dYMklEUHBpZEUyNTVBZnZYVHhjYTlvbUtXeURFVGJ6SlJSanQtMUxJX3B5Tk83RlYwQXpTX2FGRWJnakVCZUd4Y1pFM01RbG8tWTQ2eE5BM0J1WEFhRGRYRG5tRmI5ZlpieGh0SmZHcTZ2UGpOc2NrdS00dXBNSFdWb3pGdFJ0cE9tMFVhMkdCWHlCdktWNkF3RG9Gc3PSAeMBQVVfeXFMT3VaSlp0d0IwZWZvZGcwNDFTXzF1anRJRExBSEFoYkctLTU0MEpzeEJZN2liY0ZEMkF4RzQ4LTZib0dPRE9fNEduQWxYazhfajlaS212ZzJfQmptWkl4amVUTHZGTFdDRXFmcFpHY0RMNTlsVGFDSVhsNDNzME5TTTRfb3BJYVBpUHo2bE9yVG5QRWx5N2xJWnZlNUtKTGJ6OG8zWnQzbmM0WnRLb1FrWk15SmNjM0pWTXEyYTVhXzFfb2JSVTl3b2w3LTJVd1R1MUJIbVBESmlIdmVNWHJoQXBfQk0?oc=5",
+      "published": "2026-12-12T11:18:08+00:00",
+      "topic_area": "emergency fund",
+      "angle": "How to calculate a realistic, stress-free emergency fund target without getting overwhelmed by extreme social media advice.",
+      "facts": [
+        "Online discussions suggest middle-class households hold up to three years of emergency savings"
+      ],
+      "avoid": "Do not validate extreme fear-mongering about future economic crashes or advocate keeping excessive cash idle.",
       "relevance": 4,
       "evergreen_ok": true,
       "format": "lesson"
@@ -92,72 +77,118 @@
   "general_candidates": 111,
   "general_picks": [
     {
-      "id": "gt-avengers-doomsday-advance-booking-robert-downey-jr-and-c",
+      "id": "gt-avengers-doomsday-becomes-hollywood-s-biggest-opener-in-i",
       "kind": "general",
       "format": "general trends",
-      "headline": "Blockbuster superhero advance bookings",
-      "story": "‘Avengers: Doomsday’ advance booking: Robert Downey Jr and Chris Evans starrer sets record as it crosses - The Times of India",
-      "source": "The Times of India",
-      "link": "https://news.google.com/rss/articles/CBMigwNBVV95cUxNQkRPQVl0OGczRzFGeFp5VTM5N3A2V1BVY3I5eDhRdm03QnZ1T18wOXBGTUxQMWVlMmJqYk00cmRqbW1RV1JVZmxZdEdCX0RWZnB2M2N2S19ZMDNLNkRYZFE4OHU5T3pFaVg3MFNXTmFBaW5Bb1RMY2Q4YjZrX2NwVTVQVDd5amloT0dSZVNjTDNNVVA2VG5uei1BMEhqUUdZdnN1bVFDNVR4azZEVEZ1Y1dHbXF0SkJpbDBXa3ZmMjU2OVYyMzZSM2V2UUwycmRGcmFsbnZvb3ltRzFmVmI4dTBPVTZxQjIwZW1JOHE3cGd1VllMZzFzdUdoTmJVaWIzUlNKZ0wxYzludnJTTzBxRXNQcXFZN3ltbGY0R214Nm9abkQxOExncmhsd2Ytd0JxZjltd3BuLVpEbzdJR2w0cy1KczctMFYxSTVTaW42NmFwOUNfTlk3U1VaeWVPX29hVlc0bm5ucF82ZDJqWEpIMm9fSkNxY1ZjWnVrVDhHcUZUYmM?oc=5",
-      "published": "2026-12-14T03:46:00+00:00",
+      "headline": "Blockbuster Superhero Movie Advance Ticket Rush",
+      "story": "Avengers: Doomsday Becomes Hollywood's Biggest Opener In India With Rs 197 Crore Advance Sales - NDTV",
+      "source": "NDTV",
+      "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNcVRBcXBqS0cxQ2xkS1NOTHdqTHRUdGlfa2tibGtKZ0VkMTNockJpWEJZQmpkMHppX3dKSTRTazBLVXBTS2J3X0pXVkhydHVNTjJaSVlRUkhrYkp0aEZNYWo1NWtZSjFPNUhoZThOZ1VwN1E3dTBjOHJYZFd4bmZwalpVQTRxZlRWQmR5dTY2dmJXVnlEQW1zWEU5ZFhRcDlMM2dXNFRqWC00aUJ5Y2Zidy1qNEwxX0p0N2ZBZi1HNkJrLVNJMVV0TVprRERaNUo1ckHSAdoBQVVfeXFMTWhtamxILVNNTS1NVE5BNk9vbXdISUx1Y0IzaHpPUVpqUkNkSFB5Rm95TTBrZ1FkRTkxYmZva3BPVnRvUlBwMGwwN1R0RHZldVYzTERnNjJLOWhVenZjNGFXcVVpUlhkb2l5cThDNmJ5enRyV0FmNzlqUWQ4R1Rub0xOaGp6d1hhM0t0M3BKbldHSnFNSjRGeFNWdmQyeGVHSU0zMDNEdWdKYVBTX0dpTG9SRHU0a1BsM3RTdUZMMDdSeVhKVWhGOTlLWmZZRnhKNmhaSlozZkplaUE?oc=5",
+      "published": "2026-12-13T16:53:39+00:00",
       "traffic": "",
       "topic_area": "budgeting",
-      "why_popular": "The upcoming film has set advance booking records and is eyeing a 100-crore opening day in India.",
-      "bridge": "Just like booking movie tickets early before prices spike, planning a monthly entertainment budget lets you enjoy big releases completely guilt-free.",
-      "hook": "Booking blockbuster tickets? Budget for fun without guilt!",
+      "why_popular": "Advance ticket sales for Avengers: Doomsday crossed over Rs 197 crore in India ahead of its release.",
+      "bridge": "Big movie releases often cause excitement and impulse spending, which makes having a dedicated monthly guilt-free entertainment fund so useful.",
+      "hook": "Did your weekend budget survive the advance bookings rush?",
       "meme_format": "POV: ...",
       "facts": [
-        "The film set advance booking records and is eyeing a Rs 100-crore opening day in India.",
-        "It stars Robert Downey Jr and Chris Evans."
+        "Avengers: Doomsday crossed Rs 197 crore in advance ticket sales in India.",
+        "It is eyeing one of the biggest box office openings for a Hollywood film in the country."
       ],
-      "avoid": "Do not review the film, criticize ticket prices, or tell people not to spend money on recreation.",
+      "avoid": "Do not tell followers to skip fun activities or judge ticket buyers.",
       "relevance": 5,
-      "fun": 5
+      "fun": 4
     },
     {
       "id": "gt-how-to-make-japan-trend-in-india-reels-on-instagram-turn",
       "kind": "general",
       "format": "general trends",
-      "headline": "Cinematic everyday aesthetic reels",
+      "headline": "Cinematic Aesthetic Travel Video Reel Trend",
       "story": "How to make Japan trend in India reels on Instagram? Turn everyday desi locations into cinematic Japanese-style videos with viral Shounenki song - Indiatimes",
       "source": "Indiatimes",
       "link": "https://news.google.com/rss/articles/CBMirwJBVV95cUxQS0VFQjY2VGpOMFN6TnBHdGNWN2J2M2w1TjgxUzN1Vy04U19pdnoyVDZTQ1J1ZjRqSUMxQnhtdVIydWZyaWEzTWhtcFpFd0dCM295THNKV0hxWkNySjhIRGJNRmNBOWdzaXVtMXA2TVBXMko2Um55R3dBVnBaM3BRWE95a0NIa2ZRWjdBRXl2REwwWENFczVYNEgtR2ZVVzA5em9wXzdKcm1ELWE3c1JUQ0xnNTNPa0lsTHhZY2t3M18ySHBrcm5DdEZoU29yUF9mZjNNU29vaEt1SnhvblotNDJabWdhenNicThTaXFpQmxkN1BPMXJNRktZVFdfZjZtTENzMERXcm9OOVRpMFl4NDNvbHFaaEo2UllwSkJqWGJUNV9MakZpT1pGSUNuYXPSAbQCQVVfeXFMT0FGU0t0QkhtY1RZTnptZnVvVzR6amREUzllTHVtQkJzbThNdGtFdnpRNXd1OVc2UG1tRjBwOVRhc25kZGRJN2tkT1B5SFlvNERnZnk4WGhXUGl6ajN0QWY2WWpOTks5WUZsRzZNNF9zcWtJcjV3WWd4eHYwZEN4Z0VJdTJUYkVjOXVIZ2Z2a0VLeFRybVZ3QjhrNlRlMXBrVlN0Q3lWeVlPcWhJcjROTmhINWlJVVlMeDA1cmdnNVkzVmY0MDE3VERGUDJiaTMwdk5SWUdHWWdSb2dveldDU3JlT1pNMV9yNGFyYlJpaVMzal9ncThFcUxqR3VVa20wSVRscDBhekdqU1NrZ3BsXzZuZUJMU1hCeFZOcGlOWTJ2YXB5SV80UVh0a2VMSUJRZE1XVW8?oc=5",
       "published": "2026-12-12T14:38:54+00:00",
       "traffic": "",
-      "topic_area": "money habits and mindset",
-      "why_popular": "Creators are turning everyday desi locations into cinematic Japanese-style videos on Instagram reels with a trending song.",
-      "bridge": "Romanticizing your everyday familiar spots shows that having fun and creating memories does not always need expensive splurges.",
-      "hook": "Enjoying simple moments without blowing your monthly budget",
+      "topic_area": "saving",
+      "why_popular": "A viral Instagram trend in India has creators transforming everyday desi locations into cinematic Japanese-style videos set to the song Shounenki.",
+      "bridge": "While romanticising neighbourhood corners with filters is entertaining, setting up a recurring monthly sinking fund helps you turn real dream vacations into reality.",
+      "hook": "Romanticising everyday spots while saving for real travel.",
       "meme_format": "Expectation vs reality",
       "facts": [
-        "Creators are turning everyday Indian locations into cinematic Japanese-style reels.",
-        "The trend uses the viral Shounenki song."
+        "Creators are turning everyday desi locations into cinematic Japanese-style videos on Instagram.",
+        "The videos are paired with the viral song Shounenki."
       ],
-      "avoid": "Do not mock social media users or imply people should never spend money on travel.",
+      "avoid": "Do not promote travel loans or give unrealistic travel cost figures.",
       "relevance": 4,
       "fun": 5
     },
     {
-      "id": "gt-kolkata",
+      "id": "gt-glamour-grandeur-glory-we-wanted-it-all-karan-johar-on-b",
       "kind": "general",
       "format": "general trends",
-      "headline": "Sudden winter chill in Bengal",
-      "story": "kolkata",
-      "source": "Google Trends",
-      "link": "https://trends.google.com/trending/rss?geo=IN",
-      "published": "2026-12-13T22:30:00-08:00",
-      "traffic": "20000+",
-      "topic_area": "emergency fund",
-      "why_popular": "Temperatures dropped sharply across Kolkata and South Bengal as the winter season arrived.",
-      "bridge": "Just like keeping your winter layers ready before the cold sets in, an emergency fund protects you before life throws a sudden chill.",
-      "hook": "Winter chill is here: is your financial jacket ready?",
-      "meme_format": "Things that just make sense",
+      "headline": "Classic Bollywood Family Drama 25th Anniversary",
+      "story": "‘Glamour, grandeur, glory. We wanted it all’: Karan Johar on Bollywood blockbuster Kabhi Khushi Kabhie Gham at 25 - The Guardian",
+      "source": "The Guardian",
+      "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOWUVrWnpVUDFPR0JGWnlUOHhkdjZxS0VVRWdfaGdvSjZyaC03bFJVMEdQbGhuYjlPRHl2R29pMUZKZnJKYU9tLTJVWXNTbUx3T1Y1NFR6c0xlSW1NeVJ5dDZ2X29vbU1NZWlJcnRjVmZWUGRpZFBZczdDMnBBWnBOLTI2Y2poVWFKam9WVHE4cEpKdUxnWUxXVjdqQmdBb19JR0pzR29YYjVNNnVQR0pj?oc=5",
+      "published": "2026-12-14T12:36:00+00:00",
+      "traffic": "",
+      "topic_area": "budgeting",
+      "why_popular": "Filmmakers and audiences are marking the 25th anniversary of the classic Bollywood blockbuster Kabhi Khushi Kabhie Gham.",
+      "bridge": "Grand movie mansions and luxury lifestyle scenes are fun on screen, but in reality, keeping a realistic budget prevents lifestyle inflation from draining your income.",
+      "hook": "Living like a billionaire on an entry-level salary?",
+      "meme_format": "Expectation vs reality",
       "facts": [
-        "Temperatures dropped by two to five degrees as cold weather set in across Kolkata and South Bengal."
+        "The film Kabhi Khushi Kabhie Gham marked its 25th anniversary.",
+        "The movie is celebrated for its glamour, grandeur, and grand family mansion."
       ],
-      "avoid": "Do not mention health issues, seasonal sickness, or make light of extreme weather difficulties.",
+      "avoid": "Do not criticise anyone's personal spending or mock the movie.",
       "relevance": 4,
       "fun": 4
+    },
+    {
+      "id": "gt-dc-appoint-kl-rahul-as-captain-for-ipl-2027-cricinfo",
+      "kind": "general",
+      "format": "general trends",
+      "headline": "Cricket League Team Captaincy Announcement",
+      "story": "DC appoint KL Rahul as captain for IPL 2027 - Cricinfo",
+      "source": "Cricinfo",
+      "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxObWc1MUg1aTIycEdUNXlDbmFDQ2M0Q0pETzNnZjFIQVljMlpJR2ZfX191U1M5THNqZy0zLVJKY3lnLVNPZkdqemMzbEdFN3VaWUFtSFhQcDFzRmVfQm1CTUZIZWpLN0o4RXBCMGpVb0hoVzZLeW5URGtWaFNmbjl5TVQ1UV9GNVNzT1F1RF9DRVhENlhwSmfSAacBQVVfeXFMT0hCU2NKZWFlMENObzlLRTdDQmtZc1BNZVBHMHZOU1dHME9KaW1aX0x6N0VfM0ZlTkhMc24yVVU2ekVzS1I4ZWpZV3lROVgzYl9SX2tjazRPYnd0MUdwVGJBOVRRLVg2cW9qZzgzM1R4UGxMd2VYVEd4cU95c0otekMwc1EzZnFuX25Dbm5hYzVaWUk0Z0Y5WVVDUTJFeDNXb3dya2Q1SUk?oc=5",
+      "published": "2026-12-14T13:00:57+00:00",
+      "traffic": "",
+      "topic_area": "financial goals and planning",
+      "why_popular": "Delhi Capitals announced a new team captain ahead of the upcoming IPL 2027 season.",
+      "bridge": "Just as a sports team needs a clear captain to steer game plans, taking the lead on your personal money helps you hit long-term milestones.",
+      "hook": "Taking captaincy of your money starting this month.",
+      "meme_format": "Main character energy",
+      "facts": [
+        "KL Rahul was appointed as the captain for Delhi Capitals for the 2027 IPL season."
+      ],
+      "avoid": "Do not mention sports betting, fantasy leagues, or team controversies.",
+      "relevance": 4,
+      "fun": 4
+    },
+    {
+      "id": "gt-bajaj-pune-marathon-2026-julius-ochieng-sharon-kipchumba",
+      "kind": "general",
+      "format": "general trends",
+      "headline": "City Marathon and Pacing Mindset",
+      "story": "Bajaj Pune Marathon 2026: Julius Ochieng, Sharon Kipchumba bag elite titles - winners list - Olympics",
+      "source": "Olympics",
+      "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPakFncmJYT3dMNG9paklJVElJSGdaS1JBY2JhTDVhTGgtejAzOGhMNThWSmdWRXl3NllNQ2FhblJteW1XU2VtZ3BKVjNRMkUzZGJPTGs1ajk2MzdWeDJMNmhqcV9WajVoMlpISVFtM1lSVGJPeFRpQmlBZDhuVGo4cDgzN0dlYnVNeE1F?oc=5",
+      "published": "2026-12-13T09:21:00+00:00",
+      "traffic": "",
+      "topic_area": "money habits and mindset",
+      "why_popular": "The 7th edition of the Bajaj Pune Marathon concluded with elite runners competing under the theme 'Be More'.",
+      "bridge": "Distance runners succeed through steady pacing rather than exhausting sprints, which mirrors how small, automated monthly savings create lasting financial security.",
+      "hook": "Building your savings is a marathon, not a sprint.",
+      "meme_format": "Things that just make sense",
+      "facts": [
+        "The Bajaj Pune Marathon held its 7th edition under the theme 'Be More'.",
+        "Julius Ochieng and Sharon Kipchumba won elite titles at the event."
+      ],
+      "avoid": "Do not offer medical advice, fitness prescriptions, or promise rapid wealth accumulation.",
+      "relevance": 3,
+      "fun": 3
     }
   ],
   "patterns": {

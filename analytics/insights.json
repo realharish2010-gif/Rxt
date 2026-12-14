@@ -1706,5 +1706,40 @@
     },
     "measured_at": "2026-12-14T14:13:32+00:00",
     "age_days": 3.3
+  },
+  "18128578615923384": {
+    "media_id": "18128578615923384",
+    "posted_at": "2026-12-11T15:30:36+00:00",
+    "permalink": "https://www.instagram.com/reel/Dg0Dd_qBQB5/",
+    "caption": "What did ₹5 buy you as a kid? 🪙\nA buddy from 2006 landed with ₹100: at ₹5 a chai that's 20 chais, at an example ₹20 a chai today it's only 5. His money didn't shrink, prices climbed while it sat still. Give your savings a goal.\nExample prices for fun, not exact.\n#RXT #MoneyBasics #SavingHabits #FinancialHealth #TimeTraveller\n\nEducational content only. This is not personalised financial advice.",
+    "topic": "Prices rise while saved money sits still: what ₹100 buys in chais, then vs now",
+    "template": "reel",
+    "hook": "He brought ₹100 from 2006",
+    "folder": "2026-12-11_141315",
+    "content_type": "worked example with numbers",
+    "hook_style": "bold clear statement",
+    "topic_area": "money habits and mindset",
+    "angle": "educational",
+    "slot": "evening",
+    "post_time": "21:00",
+    "local_day": "2026-12-11",
+    "format": "reel",
+    "reel_genre": "time-traveller",
+    "reel_visual_style": "lowpoly-bollywood",
+    "reel_style_by": "genre",
+    "reel_engine": "blender",
+    "reel_director": "claude",
+    "reel_format": "Time traveller: a coin buddy from 2006 lands in today's India and meets today's chai price",
+    "metrics": {
+      "reach": 156,
+      "saved": 0,
+      "shares": 0,
+      "likes": 6,
+      "comments": 0,
+      "views": 196,
+      "ig_reels_avg_watch_time": 8004
+    },
+    "measured_at": "2026-12-14T15:33:44+00:00",
+    "age_days": 3.0
   }
 }
