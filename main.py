@@ -312,10 +312,17 @@ def generate():
     # "Make this Reel" on the Trends page (Harish, 2026-12-14): a Reel built on one Instagram format opportunity
     opp_id = os.environ.get("OPPORTUNITY", "").strip()
     opportunity = None
-    if opp_id and not restyling:
+    if opp_id and restyling:
+        raise SystemExit("Pick either a remake (RESTYLE) or a Trends opportunity (OPPORTUNITY), not both: nothing made")
+    if opp_id:
         from intel import trends_ig
         opportunity = trends_ig.get_open(opp_id)
         if not opportunity:
+            last = json.loads(LATEST.read_text()) if LATEST.exists() else {}
+            if last.get("opportunity") == opp_id and not last.get("posted"):
+                # a rerun after a failed publish: this idea's Reel is already made and waiting, publish retries it
+                print(f"The Reel for {opp_id} is already made and waiting to publish ({last.get('folder')})")
+                return
             # never fall back to some other Reel nobody asked for
             raise SystemExit(f"OPPORTUNITY {opp_id!r} is not an open Reel opportunity any more (used or expired): nothing made")
     if already_made() and not (restyling or opportunity):
@@ -502,7 +509,7 @@ def make_reel(history, chosen, why, slot, post_time, local, opportunity=None):
                       invent=False, sequel=None, genre=None, restyle=restyle)
         why["idea"] = f"the Reel {restyle['meta'].get('topic')!r} ({restyle['folder']}) remade in another style"
         print("Restyle:", why["idea"])
-    elif reels.invents():
+    elif reels.invents() or opportunity:  # a Trends pick is always invented around its format
         # Harish: Reels never come from the day's plan. About once a week a sequel of a Reel that
         # clearly won on views (2026-12-02); otherwise Claude invents an original concept from
         # scratch, with no idea list to copy (2026-12-06). News, checklists and promos stay
