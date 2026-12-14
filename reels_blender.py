@@ -470,8 +470,9 @@ def direct(outdir, chosen, history, remake=None, feedback="", model="", minutes=
    `python reels_blender.py voice {rel}` to hear how long each spoken line takes, and time the on-screen text to it.
 3. Read reel_styles/PIPELINE.md (how the scene must work), then the style skill {styles.rel(style['skill'])} and the
    files it points to in {styles.rel(style['dir'])}/. The style decides the look only; the cinematography helper
-   decides how it is filmed: plan the places and shots ("film" in meta.json), then build {rel}/scene.py with
-   film.Director (at least 2 genuinely different places, a varied shot list). `python reels_blender.py shots {rel}`
+   decides how it is directed and filmed: plan the opening, the retention map, the places and shots ("film" in
+   meta.json), then build {rel}/scene.py with film.Director (a striking but clear first second, at least 2 genuinely
+   different places, a varied shot list with a re-hook in the middle). `python reels_blender.py shots {rel}`
    shows the film check; fix every FAIL.
 4. Preview with `python reels_blender.py stills {rel}`, look at {rel}/stills/sheet.jpg and single frames, and keep
    fixing. Run the style's own tools with `python reels_blender.py run {rel} -- <args>`. Blender is slow here (about

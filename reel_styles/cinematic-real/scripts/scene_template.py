@@ -48,10 +48,10 @@ with D.place("lane", exposure=-0.5, bounds=((-3.2, -6, 0), (3.2, 40, 18))):
     b2.finish(FRAMES)
 
 # --- SHOTS (cover the whole Reel; cut on the story's beats) ---
-D.shot(0.0, 3.5, "home", b1, size="wide", angle="high", move="dolly_in")
-D.shot(3.5, 6.5, "home", b1, size="close", move="arc_left")
+D.shot(0.0, 3.0, "home", b1, size="medium", angle="eye", move="dolly_in")   # the style's "reveal" opener: glide past the foreground, focus pulls to the face
+D.shot(3.0, 6.5, "home", b1, size="close", angle="low", move="arc_left")
 D.shot(6.5, 10.0, "home", b1, size="medium", angle="low", move="truck_right", frame="right")
-D.shot(10.0, 14.0, "lane", b2, size="full", angle="low", move="track", into="push")
+D.shot(10.0, 14.0, "lane", b2, size="full", angle="low", move="track", into="defocus")
 D.shot(14.0, 17.0, "lane", b2, size="establishing", angle="high", move="crane_down")
 D.shot(17.0, 20.0, "home", b1, size="wide", angle="high", move="dolly_in", into="dip")   # loops to frame 1
 D.finish()

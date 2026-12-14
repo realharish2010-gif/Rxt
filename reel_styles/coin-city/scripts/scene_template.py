@@ -56,7 +56,7 @@ D.shot(3.0, 6.0, "street", b1, size="wide", angle="high", move="crane_down", fra
 D.shot(6.0, 10.0, "street", b1, size="close", move="arc_right")
 D.shot(10.0, 14.0, "rooftop", b2, size="establishing", angle="high", move="crane_down", into="whip_right")
 D.shot(14.0, 17.0, "rooftop", b2, size="medium", angle="low", move="dolly_in")
-D.shot(17.0, 20.0, "rooftop", b2, size="close", move="static", frame="center")
+D.shot(17.0, 20.0, "rooftop", b2, size="close", move="static", frame="center", into="smash")   # the reveal lands punched in
 D.punch(16.0)
 D.finish()
 kit.intro_fx(hero=(-0.9, 1.2, 1.5), cam_pos=D.cam_at(0))   # the cold open's coin burst, rim flare and ring

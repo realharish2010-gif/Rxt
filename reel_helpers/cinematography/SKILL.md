@@ -1,6 +1,6 @@
 ---
 name: Cinematography
-description: How every Reel is filmed, in every style: several genuinely different places per Reel, a storyboarded shot list (sizes, angles, motivated camera moves, rack focus), clean transitions and continuity. Visuals only. Blender tool: scripts/film.py.
+description: How every Reel is directed and filmed, in every style: a director's plan, a striking but clear opening, a retention map, several genuinely different places, a storyboarded shot list (sizes, angles, motivated moves, rack focus), lighting per shot, clean transitions and continuity. Visuals only. Blender tool: scripts/film.py.
 scope: all
 ---
 
@@ -15,10 +15,28 @@ The style skill still decides the look: its materials, light, grade, characters 
 skill sits on top of every style. It adapts to the style (see "Per style" below) rather than
 making styles look alike.
 
+## 0. Direct it: think like a director and a retention editor
+
+You are the director, the director of photography and the editor of a premium short film that
+has to win a thumb on Instagram. Beautiful shots get attention; purposeful shots keep it. Before
+any scene code, answer these in one line each, in `meta.json` as `"film"."plan"`:
+
+- **open**: the strongest possible first second. What does the viewer see first, and what makes
+  them curious? (see "The opening" below)
+- **places**: which real places tell this story best, and how the light or time changes between them.
+- **energy**: where the energy rises, where it rests, where the re-hook lands, where it peaks.
+- **look**: what the viewer must notice first in each place (the face, the phone, the bill), and
+  how light, focus and framing point to it.
+- **end**: how the last shot satisfies (answers the hook, or matches the first frame for a loop).
+
+Every shot must earn its place: if you can't say in a few words why a shot exists and what it
+shows that the last one didn't, cut it or change it. The shots belong to one production: the same
+characters, the same grade, a coherent light logic, screen direction that carries over.
+
 ## 1. Plan before you build: the storyboard
 
 Read the finished `meta.json` (story, `on_screen`, `timeline.voice`) and write a storyboard in
-`meta.json` as `"film"` before writing any scene code:
+`meta.json` as `"film"` before writing any scene code (each shot's `why` is a few words):
 
 ```json
 "film": {
@@ -28,9 +46,9 @@ Read the finished `meta.json` (story, `on_screen`, `timeline.voice`) and write a
     {"id": "atm",     "what": "a tiny ATM booth, flickering tube light, glass door"}
   ],
   "shots": [
-    {"t": 0.0, "place": "bedroom", "shot": "wide high, slow dolly in: the buddy alone at the desk"},
-    {"t": 2.6, "place": "bedroom", "shot": "close, eye level, arc left: worried face, laptop light"},
-    {"t": 4.8, "place": "street",  "shot": "whip in; low full shot tracking the buddy walking"}
+    {"t": 0.0, "place": "bedroom", "shot": "medium, reveal opener past the lamp: worried face in laptop light", "why": "hook: who and what"},
+    {"t": 2.6, "place": "bedroom", "shot": "ecu top-down on the phone: the bank message", "why": "second look: the problem"},
+    {"t": 4.8, "place": "street",  "shot": "whip in; low full shot tracking the buddy walking", "why": "the story moves out"}
   ]
 }
 ```
@@ -51,6 +69,57 @@ Keep `"set"` too: one line naming all the places (later Reels read it so they do
   opening place returning at the end if the story closes the loop (it makes a loop ending easy).
 - Every place is built to the style's full detail standard (foreground, midground, background
   and lighting), not a bare stage. Spend the detail where the camera looks.
+
+### The opening (the first 3 seconds decide the Reel)
+Make it a little flashier than a calm film opening, but never cluttered: the impact comes from the
+camera, the composition, the light and a reveal, not from extra flashes, shakes, speed or
+effects. The viewer must know what the Reel is about within about a second.
+
+- **Frame 1 is already a picture**: the character (or the story's key object), the place and the
+  first hook line, in a strong composition. Never open on an empty establishing shot, a black
+  frame or a blur.
+- **The opener** (`open=` on the first shot): in the first ~1 s the camera arrives from a striking
+  position and lands on a clean, readable framing, eased out (fast start, soft landing). Every
+  style has a default (see "Per style"), used when you give none; pick another when the story
+  asks for it:
+  - `rush`: a controlled crash-in from far back on a wider lens (shock, urgency, "wait, what?").
+  - `drop`: swings down from above onto the character (arrival, "here's the situation", scale).
+  - `rise`: rises from near the ground, looking up (menace, determination, a big claim).
+  - `reveal`: glides sideways past something in the foreground while focus pulls from it to the
+    character (mystery, intimacy). Put a real object on that side of the camera (a doorframe, a
+    shelf edge, a cup, a railing) so the glide passes it; frame 1 must still show the face.
+  - `orbit`: swings round the character from the side (confidence, a showdown).
+  - `snap`: the short snap-in and kick (the loudest styles' cold open).
+  - `none`: no opener (only for a match-cut loop where frame 1 must equal the last frame).
+- **One unexpected but relevant visual** in the first 2 s, taken from the story: an object at a
+  surprising scale or angle (a bill as tall as the buddy, the phone filling the foreground), a
+  striking low or top-down angle, a light changing (a lamp clicking on, headlights sweeping), a
+  reflection or a silhouette. One idea, clearly read, never several at once.
+- **The second look**: cut to a contrasting framing between ~1.5 and 3.5 s (wide to close, eye
+  level to top-down, the face to the thing it is looking at). After frame 1 this first cut is the
+  strongest moment for keeping viewers. The check fails a first shot over ~4.2 s.
+- **Clarity guard**: the camera settles before the second hook line lands; nothing bright, busy or
+  fast moves behind the hook text; the style's limits on flashes and shake still apply.
+
+### The retention map (keep them watching)
+Shape the visual energy over the Reel like an editor:
+1. **Hook (0 to ~3 s)**: the opener, then the second look. High energy, very clear.
+2. **Build**: a new framing every 2.5 to 3.5 s, alternating scale (wide, then close), the camera
+   moving with purpose. Each shot adds information; never re-show what was just seen.
+3. **Re-hook (about 35 to 65% in)**: where attention dips, one **pattern interrupt** that the
+   story motivates: a new place, a jump of two shot sizes, a striking top-down or low angle, a
+   `smash` or `push` cut, a rack focus to something new, a light change. The check fails a Reel of
+   12 s or more with no interrupt between 30% and 72%.
+4. **Peak (the reveal or the twist)**: the tightest or most dramatic framing of the Reel, the
+   camera nearly still while the key number or line is read, a `smash` cut or `D.punch` on the hit.
+5. **Payoff and end**: release: wider and calmer, the answer to the hook on screen, then a last
+   shot that satisfies (a loop ending matching frame 1 helps rewatches).
+
+**Visual progression**: the Reel should look different at the end than at the start, the way the
+story feels different: a dim room to a bright street, cold light to warm, tight and trapped to
+wide and free, night to morning. Never three shots in a row of the same size (the check fails it)
+and avoid three in a row with the same move. Never cut just to move: every cut answers "what does
+the viewer need to see now?"
 
 ### Shots
 - **A new shot every 2 to 4 s**, cut on the story's own beats: when a new line appears, the voice
@@ -73,6 +142,28 @@ Keep `"set"` too: one line naming all the places (later Reels read it so they do
   plant), the subject sharp in the middle, the place soft behind it. Use rack focus when the
   story moves attention: from the phone to the face, from the bill to the shocked reaction.
 - **Frame 1 is the thumbnail**: the first shot shows the character, the place and the hook text.
+
+### Light every shot like a cinematographer
+- **Shape, don't flood**: a key light 30 to 60° off the camera axis, a rim or back light that
+  separates the character from the background, and a background a little darker than the face.
+  Keep part of the frame in soft shadow (the style decides how dark).
+- **Motivated sources in frame**: a lamp, a window, a sign, a screen. The light on the character
+  should look like it comes from something we can see or believe.
+- **Colour contrast**: warm practicals against cool ambient (or the style's own pair); the face or
+  the story's key object is the brightest, clearest thing in its part of the frame.
+- **The eye light** (automatic in `film.py`): on medium and closer shots a soft light travels with
+  the camera and lights only the characters (light linking), so the face and its mood always read
+  without flattening the place. Each style sets its strength; `film.Director(S, FRAMES,
+  eyelight=0)` turns it off for a deliberate silhouette.
+- **Depth through light**: layers of light and dark from foreground to background (a lit
+  foreground edge, a darker midground, a glowing background), never one even wash.
+
+### Avoid the generic AI look
+- Characters floating, sliding or standing on nothing: feet on the ground, contact shadows.
+- Every shot centred, front-on, at eye level and at the same distance.
+- Even, shadowless light; spotless, empty, perfectly tidy places; one prop copied in a grid.
+- Random orbits and constant zooming; transitions as decoration; effects with no story reason.
+- Saturated colour everywhere: gold and the brand colour lose their meaning when everything glows.
 
 ### Camera moves
 Every move has a reason. Pick the move from what the moment is doing:
@@ -102,7 +193,11 @@ Every move has a reason. Pick the move from what the moment is doing:
   - `whip_left` / `whip_right`: a fast pan with a motion smear, for energy and "meanwhile".
   - `push`: the camera rushes forward into the next place, for "and then" / consequence.
   - `dip`: a short dip through black, for time passing ("a month later").
-  Use at most 2 to 3 flashy transitions (whip, push) in a Reel; the rest are cuts.
+  - `defocus`: focus melts out and back in, for a calm change of place or a memory (quiet and
+    premium; good for the realistic styles).
+  - `smash`: a hard cut that lands punched-in and settles with a small kick: the reveal or the
+    twist, on a sound hit (`impact` or `boom`). Once, at most twice, in a Reel.
+  Use at most 2 to 3 flashy transitions (whip, push, smash) in a Reel; the rest are cuts.
 
 ### Continuity
 - **Characters never change.** Build every character with one function you call in each place,
@@ -161,13 +256,18 @@ D.finish()                          # after every character and prop is animated
   front view); `frame` left right center auto (subject on a third); `rack=[(t, target)]`;
   `focus=` another focus target; `roll` (dutch); `lens`, `fstop` to override; `screen_y` (where
   the eye line sits, 0.6 = a bit below the middle); `pos=` and `look=` to place the camera exactly
-  (aerials, inserts of a prop); `into` cut match whip_left whip_right dip push; `note` (why).
+  (aerials, inserts of a prop); `into` cut match whip_left whip_right dip push defocus smash;
+  `open` (first shot only) rush drop rise reveal orbit snap none (default: the style's opener);
+  `note` (why).
   A subject can be a Buddy, any object, or a point `(x, y, z)` with `height=`.
 - `D.frame(t)` gives the 1-based frame of a time.
 - `D.finish()` prints the shot list and `FILM_CHECK PASS` or `FAIL: ...`, and writes `film.json`.
   It fails on: fewer than 2 places on screen, a place under 2 s, a built place never filmed, too few
   shots for the length, fewer than 3 sizes, a jump cut, a shot under 0.7 s, a static shot over 7 s,
-  or a camera turning faster than ~70°/s outside a whip. Fix every FAIL.
+  or a camera turning faster than ~70°/s outside a whip; and for retention: a first shot that is an
+  establishing shot or holds over ~4.2 s, three shots in a row of the same size, a shot over 6.5 s,
+  or (12 s and longer) no pattern interrupt between 30% and 72%. `FILM_NOTE` lines are advice
+  (repeated moves, one angle only, no loop ending). Fix every FAIL.
 - `python reels_blender.py shots <folder>` shows the last check (it runs whenever the scene runs).
 
 Cost: each place adds build time on every render machine (usually 5 to 30 s) but not render
@@ -180,20 +280,33 @@ breathing, depth of field, how far moves travel). The style skill may add its ow
 follow them on top of this.
 
 - **Cinematic Real**: naturalistic film camera, gentle handheld breathing, shallow depth, OTS and
-  eye-level coverage, slow dolly-ins, motivated practical light in every place.
+  eye-level coverage, slow dolly-ins, motivated practical light in every place. Opener `reveal`
+  (a glide past a real foreground object, focus pulling to the face); `defocus` and plain cuts
+  between places; one `smash` at most.
 - **Coin Noir**: slower and more deliberate, low angles and hard shadows, long lenses, a dutch tilt
-  allowed once, dips through black between places.
+  allowed once, dips through black between places. Opener `rise` (up out of the wet street or a
+  shadow); re-hooks through light (a lamp clicking on, a silhouette on a wall) more than speed.
 - **3D Coin City**: the most energetic: sweeping crane and arc moves over the neon city, low
-  angles, whip transitions between places.
-- **Low-poly World**: deeper focus, wider lenses, crane and arc moves over the landscape, no handheld.
+  angles, whip transitions between places. Opener `snap` with the coin burst; `smash` on the reveal.
+- **Low-poly World**: deeper focus, wider lenses, crane and arc moves over the landscape, no
+  handheld. Opener `drop` (a game-opening crane down onto the buddy); whips between landscapes.
 - **Retro 90s TV**: a studio camera crew: locked-off pedestal and tilt moves, deep focus, no
   handheld; places are TV sets and studio segments ("live from the street", the news desk, the
-  game-show floor); dips and cuts, no whips.
-- **3D Coin (web)**: the same rules in Three.js with `reel3d/cine.js` (see `reel3d/DIRECTOR.md`).
+  game-show floor); dips and cuts, no whips. Opener `rush` (a studio crash zoom); `smash` as the
+  vision mixer's hard cut on the reveal.
+- **3D Coin (web)**: the same rules in Three.js with `reel3d/cine.js` (see `reel3d/DIRECTOR.md`):
+  default opener `rush`, the same `open`, `defocus` and `smash` options and retention checks (no
+  eye light).
 
 ## 4. Check it (add to the critic pass)
-Render stills from every place and around every transition. Then add a **Film** score to
-`critique.md` (8+ to pass), with one line of evidence each:
+Render stills from every place, frames 1, 10, 20 and 35 (the opener), and around every
+transition. Then add a **Film** score to `critique.md` (8+ to pass), with one line of evidence
+each, and improve anything that looks cheap, repetitive, artificial or weak:
+- Does the opening grab attention in the first second, and is it clear what the Reel is about?
+- Does it look professionally produced: shaped light, depth, intentional composition?
+- Does the energy keep moving (a second look by ~3 s, a re-hook in the middle, a peak, a
+  satisfying end), with no stretch that looks the same for long?
+- Does it still look like its own style, and avoid the generic AI look?
 - Are there 2+ places that a viewer would call different locations? Does each change of place
   follow the story?
 - Does the shot list mix wide, medium and close, with no two neighbouring shots alike?

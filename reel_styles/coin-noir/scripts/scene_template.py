@@ -60,8 +60,8 @@ with D.place("office", bounds=((-3.4, -3.5, 0), (3.4, 4.3, 3.1))):
     b2.finish(FRAMES)
 
 # --- SHOTS (cover the whole Reel; cut on the story's beats) ---
-D.shot(0.0, 3.5, "alley", b1, size="full", angle="low", move="dolly_in")
-D.shot(3.5, 6.5, "alley", b1, size="close", move="static", rack=[(5.0, (0, 8, 2))], focus=None)
+D.shot(0.0, 3.0, "alley", b1, size="full", angle="low", move="dolly_in")   # the style's "rise" opener: up out of the wet street
+D.shot(3.0, 6.5, "alley", b1, size="close", angle="high", move="static", rack=[(5.0, (0, 8, 2))], focus=None)
 D.shot(6.5, 10.0, "alley", b1, size="wide", angle="eye", move="crane_up")
 D.shot(10.0, 14.0, "office", b2, size="medium", angle="eye", move="dolly_in", into="dip")
 D.shot(14.0, 17.0, "office", b2, size="close", angle="low", move="arc_left", roll=7)

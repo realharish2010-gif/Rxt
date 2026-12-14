@@ -25,7 +25,9 @@ const FOV = {establishing: 50, wide: 44, full: 38, medium: 34, close: 30, ecu: 2
 export const ANGLES = {eye: 3, low: -14, worm: -30, high: 26, top: 78, ots: 6};
 export const MOVES = ['static', 'dolly_in', 'dolly_out', 'truck_left', 'truck_right', 'arc_left', 'arc_right', 'crane_up',
   'crane_down', 'pedestal_up', 'pedestal_down', 'tilt_up', 'tilt_down', 'pan_left', 'pan_right', 'dolly_zoom', 'track'];
-export const INTO = ['cut', 'match', 'whip_left', 'whip_right', 'dip', 'push'];
+export const INTO = ['cut', 'match', 'whip_left', 'whip_right', 'dip', 'push', 'defocus', 'smash'];
+// how the first shot arrives: [seconds to land, kick on landing] (same as film.py OPENERS)
+export const OPENERS = {rush: [.9, .45], drop: [1.2, 0], rise: [1.1, 0], reveal: [1.1, 0], orbit: [1.1, 0], snap: [.4, .9], none: [0, 0]};
 const UP = new THREE.Vector3(0, 1, 0);
 const smoother = u => { u = Math.min(Math.max(u, 0), 1); return u * u * u * (u * (u * 6 - 15) + 10); };
 const EASE = {inout: smoother, out: u => 1 - (1 - Math.min(Math.max(u, 0), 1)) ** 3, in: u => Math.min(Math.max(u, 0), 1) ** 3,
@@ -33,7 +35,7 @@ const EASE = {inout: smoother, out: u => 1 - (1 - Math.min(Math.max(u, 0), 1)) *
 const breath = (t, s, a) => new THREE.Vector3(Math.sin(t * .83 + s) * .6 + Math.sin(t * 1.91 + s * 2.3) * .3,
   Math.sin(t * .67 + s * 1.3) * .6 + Math.sin(t * 2.33 + s * .4) * .3, Math.sin(t * .71 + s * 2.9) * .6).multiplyScalar(a);
 
-export function director({handheld = .3, energy = 1} = {}) {
+export function director({handheld = .3, energy = 1, opener = 'rush'} = {}) {
   const places = {}, shots = [];
   let dipEl = null;
   // the kit's own lighting, restored for theme places so no earlier place's fog or light leaks in
@@ -49,7 +51,8 @@ export function director({handheld = .3, energy = 1} = {}) {
     },
     /** One shot from t0 to t1 s. subject: an Object3D (its world box frames the shot) or [x, y, z]
      *  with opts.height. opts like film.py: size angle move amount ease yaw frame into rack roll
-     *  over (ots) pos/look (exact camera) open ('snap') note. */
+     *  over (ots) pos/look (exact camera) open (first shot only: rush drop rise reveal orbit snap none;
+     *  default the director's opener) note. into adds defocus and smash. */
     shot(t0, t1, place, subject, o = {}) {
       if (!places[place]) throw new Error(`place ${place} is not built`);
       const s = Object.assign({size: 'medium', angle: 'eye', move: 'static', amount: 1, ease: 'inout', yaw: null, frame: 'auto',
@@ -57,6 +60,7 @@ export function director({handheld = .3, energy = 1} = {}) {
       if (!SIZES[s.size]) throw new Error('size: ' + ORDER.join(' '));
       for (const m of s.move.split('+')) if (!MOVES.includes(m)) throw new Error('move: ' + MOVES.join(' '));
       if (!INTO.includes(s.into)) throw new Error('into: ' + INTO.join(' '));
+      if (s.open != null && !OPENERS[s.open]) throw new Error('open: ' + Object.keys(OPENERS).join(' '));
       s.i = shots.length; shots.push(s); shots.sort((a, b) => a.t0 - b.t0); shots.forEach((x, i) => x.i = i);
       return s;
     },
@@ -96,18 +100,47 @@ export function director({handheld = .3, energy = 1} = {}) {
         if (x.into.startsWith('whip')) { yaw += (x.into === 'whip_left' ? -1 : 1) * (dt < 0 ? 1 : -1) * k * k * 32; blur = Math.max(blur, k * 24); }
         if (x.into === 'push') { const kk = Math.max(0, 1 - Math.abs(dt) / .2); push += (dt < 0 ? .45 : -.3) * kk * kk; blur = Math.max(blur, kk * 10); }
         if (x.into === 'dip') dip = Math.max(dip, Math.max(0, 1 - Math.abs(dt) / .14));
+        if (x.into === 'defocus') blur = Math.max(blur, Math.max(0, 1 - Math.abs(dt) / .2) ** 1.4 * 14);
+        if (x.into === 'smash' && dt >= 0 && dt < .27) push += .16 * (1 - dt / .27) ** 2;   // lands punched in, settles
       };
       if (i > 0) intoFx(s, t - s.t0);
       if (next) intoFx(next, t - next.t0);
       const fwd = pose.look.clone().sub(pose.cam).normalize();
       const c = pose.cam.clone().addScaledVector(fwd, push * pose.d);
-      if (s.open === 'snap' && u * (s.t1 - s.t0) < .4) c.addScaledVector(fwd, -.2 * pose.d * (1 - EASE.out(u * (s.t1 - s.t0) / .4)));
       // interiors: keep the moved camera inside the walls too, widening the lens to hold the framing
       if (p.g.userData.bounds) {
         const before = c.distanceTo(pose.look);
         clampIn(p.g.userData.bounds, c);
         const after = Math.max(.3, c.distanceTo(pose.look));
         if (after < before - 1e-3) pose.fov = Math.min(75, THREE.MathUtils.radToDeg(2 * Math.atan(Math.tan(THREE.MathUtils.degToRad(pose.fov) / 2) * before / after)));
+      }
+      // the opener: the first shot's arrival (the director's default when the shot gives none)
+      const el = t - s.t0, kind = i === 0 ? (s.open || opener) : null;
+      const land = kind ? Math.min(OPENERS[kind][0], Math.max(0, s.t1 - s.t0 - .2)) : 0;
+      let kickAmt = 0;
+      if (kind && el < land) {
+        const w = 1 - EASE.out(el / land);
+        const right = fwd.clone().cross(UP).normalize();
+        if (kind === 'snap') c.addScaledVector(fwd, -.2 * pose.d * w);
+        else if (kind === 'rush') { c.addScaledVector(fwd, -1.1 * pose.d * w); pose.fov = Math.min(85, pose.fov * (1 + .45 * w)); }
+        else if (kind === 'drop' || kind === 'rise') {
+          const rel = c.clone().sub(pose.look).applyAxisAngle(right, THREE.MathUtils.degToRad((kind === 'drop' ? 34 : -22) * w))
+            .multiplyScalar(1 + (kind === 'drop' ? .35 : -.15) * w);
+          c.copy(pose.look).add(rel);
+          if (kind === 'rise') pose.look.addScaledVector(UP, .12 * pose.d * w);
+        } else if (kind === 'reveal') {
+          c.addScaledVector(right, .24 * pose.d * w).addScaledVector(fwd, -.08 * pose.d * w); pose.look.addScaledVector(right, .1 * pose.d * w);
+          pose.focus = pose.focus.clone().lerp(c.clone().addScaledVector(fwd, .35 * pose.d + .3), w);
+        } else if (kind === 'orbit') c.copy(pose.look).add(c.clone().sub(pose.look).applyAxisAngle(UP, THREE.MathUtils.degToRad(48 * w)));
+        if (p.g.userData.bounds) clampIn(p.g.userData.bounds, c);   // inside the walls: the wider lens does the rush
+        c.y = Math.max(c.y, .12);
+      }
+      if (kind && OPENERS[kind][1] && el >= land && el < land + .34) kickAmt = OPENERS[kind][1];
+      if (i > 0 && s.into === 'smash' && el < .34) kickAmt = .6;
+      if (kickAmt) {    // a short decaying kick on landing (same shape as film.py's punch)
+        const k = Math.round((el - (i === 0 ? land : 0)) * 30), v = .08 * kickAmt * Math.exp(-k / 3) * Math.sin(k * 2.2);
+        const rt = fwd.clone().cross(UP).normalize();
+        c.addScaledVector(rt, .6 * v * Math.max(.3, pose.d / 9)).addScaledVector(UP, v * Math.max(.3, pose.d / 9)).addScaledVector(fwd, -1.2 * v * Math.max(.3, pose.d / 9));
       }
       c.add(breath(t, i + 1, handheld * .006 * pose.d));
       const lk = pose.look.clone().add(breath(t + 7.3, i + 3, handheld * .004 * pose.d));
@@ -142,7 +175,23 @@ export function director({handheld = .3, energy = 1} = {}) {
         if (n && n.place === s.place && n.size === s.size && n.angle === s.angle && n.subject === s.subject) pr.push(`jump cut at ${n.t0}s`);
         if (s.t1 - s.t0 < .7) pr.push(`shot at ${s.t0}s is under 0.7 s`);
         if (s.t1 - s.t0 > 7 && s.move === 'static') pr.push(`static shot at ${s.t0}s holds over 7 s`);
+        else if (s.t1 - s.t0 > 6.5) pr.push(`shot at ${s.t0}s holds ${(s.t1 - s.t0).toFixed(1)}s: split it (a new framing every 2-4 s)`);
+        const n2 = shots[i + 2];
+        if (n && n2 && s.size === n.size && n.size === n2.size) pr.push(`three ${s.size} shots in a row from ${s.t0}s: change the shot size`);
       });
+      // retention: open on the subject, a second look by ~3.5 s, a re-hook in the middle
+      const f = shots[0];
+      if (f && f.size === 'establishing' && !f.pos) pr.push('the first shot is an establishing shot: open on the subject (wide or closer)');
+      if (f && shots.length > 1 && f.t1 - f.t0 > 4.2) pr.push(`the first shot holds ${(f.t1 - f.t0).toFixed(1)}s: cut by about 3.5 s`);
+      if (dur >= 12 && shots.length > 3) {
+        const strong = ['low', 'worm', 'high', 'top'];
+        const hit = shots.some((b, k) => k > 0 && b.t0 >= .3 * dur && b.t0 <= .72 * dur && (() => {
+          const a = shots[k - 1];
+          return a.place !== b.place || Math.abs(ORDER.indexOf(a.size) - ORDER.indexOf(b.size)) >= 2
+            || (strong.includes(b.angle) && b.angle !== a.angle) || ['smash', 'push', 'whip_left', 'whip_right'].includes(b.into);
+        })());
+        if (!hit) pr.push(`no re-hook between ${(.3 * dur).toFixed(0)}s and ${(.72 * dur).toFixed(0)}s: add a pattern interrupt (new place, a two-size jump, a strong angle or a smash/push cut)`);
+      }
       return pr;
     },
   };
