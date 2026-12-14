@@ -593,15 +593,19 @@ class Director:
             for ch in x.children:
                 add(ch)
         for sh in self.shots:
-            if sh.subject is not None and hasattr(sh.subject, "g"):
-                add(sh.subject.g)
+            subj = getattr(sh.subject, "g", sh.subject)     # a Buddy's group, or any framed object
+            if hasattr(subj, "type"):                        # points (x, y, z) have nothing to light
+                add(subj)
         try:
             if not rec.objects:
                 raise ValueError("no characters")
             o.light_linking.receiver_collection = rec
         except (AttributeError, ValueError):
+            # no light linking or nothing to link: no eye light at all, so it never lights the place
             bpy.data.collections.remove(rec)
-            s *= 0.5                  # no light linking: a gentler light, since it also reaches the place
+            bpy.data.objects.remove(o)
+            bpy.data.lights.remove(ld)
+            return
         prev_rot = None
         for i, sh in enumerate(self.shots):
             on = sh.size in ("medium", "close", "ecu") and sh.subject is not None and sh.angle != "top"

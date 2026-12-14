@@ -108,10 +108,11 @@ Shape the visual energy over the Reel like an editor:
    moving with purpose. Each shot adds information; never re-show what was just seen.
 3. **Re-hook (about 35 to 65% in)**: where attention dips, one **pattern interrupt** that the
    story motivates: a new place, a jump of two shot sizes, a striking top-down or low angle, a
-   `smash` or `push` cut, a rack focus to something new, a light change. The check fails a Reel of
-   12 s or more with no interrupt between 30% and 72%.
+   `smash` or `push` cut. A rack focus or a light change adds to it, but the check only counts the
+   cut itself (place, two sizes, strong angle, smash/push/whip), so pair them with one of those.
+   The check fails a Reel of 12 s or more with no such interrupt between 30% and 72%.
 4. **Peak (the reveal or the twist)**: the tightest or most dramatic framing of the Reel, the
-   camera nearly still while the key number or line is read, a `smash` cut or `D.punch` on the hit.
+   camera nearly still while the key number or line is read, a `smash` cut (or, in Blender only, `D.punch`) on the hit.
 5. **Payoff and end**: release: wider and calmer, the answer to the hook on screen, then a last
    shot that satisfies (a loop ending matching frame 1 helps rewatches).
 
@@ -285,7 +286,8 @@ follow them on top of this.
   between places; one `smash` at most.
 - **Coin Noir**: slower and more deliberate, low angles and hard shadows, long lenses, a dutch tilt
   allowed once, dips through black between places. Opener `rise` (up out of the wet street or a
-  shadow); re-hooks through light (a lamp clicking on, a silhouette on a wall) more than speed.
+  shadow); re-hooks through light (a lamp clicking on, a silhouette on a wall) more than speed,
+  on a cut the check counts (a new place, a two-size jump or a strong angle).
 - **3D Coin City**: the most energetic: sweeping crane and arc moves over the neon city, low
   angles, whip transitions between places. Opener `snap` with the coin burst; `smash` on the reveal.
 - **Low-poly World**: deeper focus, wider lenses, crane and arc moves over the landscape, no

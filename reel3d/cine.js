@@ -124,7 +124,7 @@ export function director({handheld = .3, energy = 1, opener = 'rush'} = {}) {
         if (kind === 'snap') c.addScaledVector(fwd, -.2 * pose.d * w);
         else if (kind === 'rush') { c.addScaledVector(fwd, -1.1 * pose.d * w); pose.fov = Math.min(85, pose.fov * (1 + .45 * w)); }
         else if (kind === 'drop' || kind === 'rise') {
-          const rel = c.clone().sub(pose.look).applyAxisAngle(right, THREE.MathUtils.degToRad((kind === 'drop' ? 34 : -22) * w))
+          const rel = c.clone().sub(pose.look).applyAxisAngle(right, THREE.MathUtils.degToRad((kind === 'drop' ? -34 : 22) * w))   // three.js turns the other way round `right` than Blender
             .multiplyScalar(1 + (kind === 'drop' ? .35 : -.15) * w);
           c.copy(pose.look).add(rel);
           if (kind === 'rise') pose.look.addScaledVector(UP, .12 * pose.d * w);
@@ -149,7 +149,8 @@ export function director({handheld = .3, energy = 1, opener = 'rush'} = {}) {
       if (s.roll) cam.rotateZ(THREE.MathUtils.degToRad(s.roll));
       cam.fov = pose.fov;
       if (K.post && K.post.focus) K.post.focus(pose.focus.distanceTo(c));
-      stage.style.filter = blur > .5 ? `blur(${blur.toFixed(1)}px)` : '';
+      // blur only the 3D canvas, never the caption layers on top of it
+      K.renderer.domElement.style.filter = blur > .5 ? `blur(${blur.toFixed(1)}px)` : '';
       if (!dipEl) { dipEl = document.createElement('div'); dipEl.style.cssText = 'position:absolute;inset:0;background:#000;pointer-events:none';
         stage.insertBefore(dipEl, K.$('vig')); }
       dipEl.style.opacity = (dip ** 1.5).toFixed(3);
