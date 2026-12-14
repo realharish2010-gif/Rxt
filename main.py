@@ -309,7 +309,24 @@ def generate():
     if restyling and not load_restyle(os.environ["RESTYLE"]):
         # never fall back to a brand-new Reel (it could auto-publish something nobody asked for)
         raise SystemExit("RESTYLE names no Reel with a meta.json in posts/: nothing made")
-    if already_made() and not restyling:
+    # "Make this Reel" on the Trends page (Harish, 2026-12-14): a Reel built on one Instagram format opportunity
+    opp_id = os.environ.get("OPPORTUNITY", "").strip()
+    opportunity = None
+    if opp_id and restyling:
+        raise SystemExit("Pick either a remake (RESTYLE) or a Trends opportunity (OPPORTUNITY), not both: nothing made")
+    if opp_id:
+        from intel import trends_ig
+        opportunity = trends_ig.get_open(opp_id)
+        if not opportunity:
+            last = json.loads(LATEST.read_text()) if LATEST.exists() else {}
+            if (last.get("opportunity") == opp_id and not last.get("posted")
+                    and last.get("slot") == current_slot()[0] and last.get("local_day") == slots.local_day()):
+                # a rerun after a failed publish: this idea's Reel is already made and waiting, publish retries it
+                print(f"The Reel for {opp_id} is already made and waiting to publish ({last.get('folder')})")
+                return
+            # never fall back to some other Reel nobody asked for
+            raise SystemExit(f"OPPORTUNITY {opp_id!r} is not an open Reel opportunity any more (used or expired): nothing made")
+    if already_made() and not (restyling or opportunity):
         print("This slot's carousel already exists, skipping (publish will retry it)")
         return
     if LATEST.exists():
@@ -322,7 +339,7 @@ def generate():
     history = json.loads(HISTORY.read_text()) if HISTORY.exists() else []
     slot, post_time = current_slot()
     local = slots.local_day()
-    if not restyling and post_queued(history, slot, post_time, local):
+    if not restyling and not opportunity and post_queued(history, slot, post_time, local):
         return
     # plan this post from what has worked so far (content type, hook, topic area, template)
     # and from today's safe news/search trends and what works for similar accounts
@@ -337,7 +354,7 @@ def generate():
     if forced_tpl:
         chosen["template"] = pick_template(history)  # validates and returns the forced one
     notes = (trend_info.get("patterns") or {}).get("notes") or []
-    if make_reel(history, chosen, why, slot, post_time, local):
+    if make_reel(history, chosen, why, slot, post_time, local, opportunity):
         return
     if restyling:   # a remake is a Reel or nothing, never an unrelated carousel
         raise SystemExit("The Reel could not be remade in the new style (Reels off, today's Reel cap, or the render failed): nothing posted")
@@ -462,7 +479,7 @@ def load_restyle(folder):
     return {"folder": folder, "meta": json.loads(meta.read_text())}
 
 
-def make_reel(history, chosen, why, slot, post_time, local):
+def make_reel(history, chosen, why, slot, post_time, local, opportunity=None):
     """Makes this slot's post a Reel when the calendar says so (reels.choose_format). Returns
     False, and the slot posts a carousel instead, if Reels are off or the Reel did not pass
     its reviews and quality check."""
@@ -493,7 +510,7 @@ def make_reel(history, chosen, why, slot, post_time, local):
                       invent=False, sequel=None, genre=None, restyle=restyle)
         why["idea"] = f"the Reel {restyle['meta'].get('topic')!r} ({restyle['folder']}) remade in another style"
         print("Restyle:", why["idea"])
-    elif reels.invents():
+    elif reels.invents() or opportunity:  # a Trends pick is always invented around its format
         # Harish: Reels never come from the day's plan. About once a week a sequel of a Reel that
         # clearly won on views (2026-12-02); otherwise Claude invents an original concept from
         # scratch, with no idea list to copy (2026-12-06). News, checklists and promos stay
@@ -507,7 +524,7 @@ def make_reel(history, chosen, why, slot, post_time, local):
             print(f"::warning::Could not pick a Reel genre ({e})")
             genre, genre_why = None, "genre pick failed"
         try:
-            sequel = None if genre else reels.pick_sequel(history)
+            sequel = None if (genre or opportunity) else reels.pick_sequel(history)
         except Exception as e:  # bad view data must not cost the slot its Reel
             print(f"::warning::Could not check for a sequel ({e})")
             sequel = None
@@ -533,6 +550,9 @@ def make_reel(history, chosen, why, slot, post_time, local):
                 print("Reel style:", why["style"])
         else:
             why["idea"] = "Claude invents an original concept"
+        if opportunity:
+            chosen["opportunity"] = opportunity
+            why["idea"] += f", built on the Instagram format {opportunity.get('format')!r} picked on Trends ({opportunity['id']})"
         print("Reel idea:", why["idea"])
     else:
         remake = reels.pick_remake(history, posts)
@@ -584,10 +604,25 @@ def make_reel(history, chosen, why, slot, post_time, local):
         print(f"::warning::Reel failed ({e}); posting a carousel in this slot instead")
         made = None
     if not made:
-        print("::warning::No Reel passed the checks; posting a carousel in this slot instead")
         shutil.rmtree(outdir, ignore_errors=True)
+        if chosen.get("opportunity"):
+            # a Reel picked on Trends never turns into some other post; the idea stays open to try again
+            raise SystemExit(f"The Reel for opportunity {chosen['opportunity']['id']} could not be made: nothing posted")
+        print("::warning::No Reel passed the checks; posting a carousel in this slot instead")
         return False
     data, info, quality = made
+    if chosen.get("opportunity"):
+        # the hand-picked idea is the Reel's opportunity, whatever the director wrote, so the intel
+        # loop (content.record_opportunity reads levers.opportunity) credits the right one
+        mp = outdir / "meta.json"
+        try:
+            meta = json.loads(mp.read_text()) if mp.exists() else {}
+            if not isinstance(meta.get("levers"), dict):
+                meta["levers"] = {}
+            meta["levers"]["opportunity"] = chosen["opportunity"]["id"]
+            mp.write_text(json.dumps(meta, indent=2, ensure_ascii=False))
+        except Exception as e:
+            print(f"::warning::Could not record the opportunity in meta.json ({e})")
     (outdir / "script.json").write_text(json.dumps(data, indent=2, ensure_ascii=False))
     tags = {d: chosen[d] for d in learning.DIMENSIONS}
     tags.update(angle=chosen["angle"], format="reel", hook=data["scenes"][0]["say"], local_day=local)
@@ -603,6 +638,13 @@ def make_reel(history, chosen, why, slot, post_time, local):
         tags["sequel_of"] = chosen["sequel"]["media_id"]
     if chosen.get("genre"):
         tags["reel_genre"] = chosen["genre"]["id"]
+    if chosen.get("opportunity"):
+        tags["opportunity"] = chosen["opportunity"]["id"]
+        try:  # taken off the Trends page's open list; the intel loop later credits its results to this format
+            from intel import trends_ig
+            trends_ig.mark_used(chosen["opportunity"]["id"], folder)
+        except Exception as e:
+            print(f"::warning::Could not mark the opportunity used ({e})")
     if chosen.get("style"):
         tags["reel_visual_style"] = chosen["style"]["id"]
         if chosen.get("style_by"):

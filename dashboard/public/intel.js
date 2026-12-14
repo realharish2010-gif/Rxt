@@ -344,13 +344,17 @@
           <details><summary class="small">Script, direction, caption</summary><ol class="small">${(Array.isArray(o.script) ? o.script : o.script ? [String(o.script)] : []).map((l) => `<li>${esc(l)}</li>`).join("")}</ol>
             <p class="small"><b>Visual and editing:</b> ${esc(o.direction || "")}</p><p class="small"><b>Caption:</b> ${esc(o.caption || "")}</p><p class="small"><b>CTA:</b> ${esc(o.cta || "")}</p></details>
           <p class="small muted">Fits: ${(Array.isArray(o.fits_genres) ? o.fits_genres : []).map((g) => `<span class="chip">${esc(g)}</span>`).join(" ") || "any genre"} · window: ${esc(o.window || "")}</p>
-          <details><summary class="small">Evidence (${(o.evidence || []).length})</summary>${evidence(o.evidence)}</details></article>`).join("")}</div>` : '<p class="muted">No open ideas: every strong format was used recently (14-day cool-down) or none scored high enough.</p>'}</div>
+          <details><summary class="small">Evidence (${(o.evidence || []).length})</summary>${evidence(o.evidence)}</details>
+          ${A.canPost && A.canPost() ? `<div class="row" style="justify-content:flex-end"><button class="btn opp-make" type="button" data-id="${esc(o.id)}">Make this Reel</button></div>` : ""}</article>`).join("")}</div>` : '<p class="muted">No open ideas: every strong format was used recently (14-day cool-down) or none scored high enough.</p>'}</div>
       <div class="card"><div class="card-head"><h2>Formats by lifecycle</h2><span class="muted small">click a format for its evidence and scores</span></div>
         <div class="lanes">${STAGES.map((st) => `<div class="lane"><h3>${esc(cap(st))} <span class="muted small">${fm.filter((f) => f.stage === st).length}</span></h3>
           ${sorted.filter((f) => f.stage === st).map((f) => `<button class="fmt" data-id="${esc(f.id)}"><b>${esc(f.name)}</b><span class="small muted">${esc(f.score ?? "–")}/10 · ${(f.evidence || []).length} evidence · ${esc(f.confidence || "low")}</span></button>`).join("") || '<p class="muted small">none</p>'}</div>`).join("")}</div>
         <div id="tr-fmt"></div></div>
       ${used.length ? `<div class="card"><div class="card-head"><h2>Formats RXT has used</h2></div><div class="table-wrap"><table><thead><tr><th>Format</th><th>Used</th><th>Post</th></tr></thead><tbody>${used.map((o) => `<tr><td>${esc(o.format)}</td><td>${esc(fmtDate(o.used_at, false))}</td><td class="small">${esc(o.used_by || "")}</td></tr>`).join("")}</tbody></table></div></div>` : ""}
       ${(cat.sources_last_run || []).length ? `<div class="card"><div class="card-head"><h2>Web sources from the last run</h2></div><ul class="small">${cat.sources_last_run.map((x) => safeLink(x.url) ? `<li><a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${esc(x.title || x.url)}</a></li>` : "").join("")}</ul></div>` : ""}`;
+    document.querySelectorAll("#tr-body .opp-make").forEach((btn) => {
+      btn.onclick = () => makeReel(opps.find((o) => o.id === btn.dataset.id));
+    });
     document.querySelectorAll("#tr-body .fmt").forEach((btn) => { btn.onclick = () => {
       document.querySelectorAll("#tr-body .fmt").forEach((x) => x.classList.toggle("on", x === btn));
       const f = cat.formats[btn.dataset.id];
@@ -365,6 +369,48 @@
       $("#tr-fmt").scrollIntoView({ behavior: "smooth", block: "nearest" });
     }; });
   };
+
+  // "Make this Reel" (Harish, 2026-12-14): a hand-picked Reel built on one opportunity, the same as a
+  // New post Reel (made even when the week's Claude budget is spent, on the lighter model). The genre
+  // starts on the first genre the idea fits; the usual pick order applies to anything left on auto.
+  async function makeReel(o) {
+    if (!o) return;
+    let d;
+    try { d = await cached("/api/slots", 15); } catch (e) { A.toast(e.message, 6000); return; }
+    A.noteStyles(d.styles);
+    const fits = (Array.isArray(o.fits_genres) ? o.fits_genres : []);
+    const genres = (d.genres || []).slice().sort((p, q) => (fits.includes(q.id) - fits.includes(p.id)));
+    const first = genres.find((g) => fits.includes(g.id));
+    const slots = Object.entries((d.schedule || {}).slots || {});
+    A.openModal(`<h2 id="modal-title">Make “${esc(o.title || o.format)}” as a Reel</h2>
+      <form class="stack" id="opp-form" style="gap:12px">
+        <p class="muted small">Claude makes a new Reel built on this format (its hooks, beats and direction), told inside the genre you pick. It is a normal Reel post in the slot you pick, uses about one Reel's worth of your Claude usage, and is made even if this week's budget is spent (on the lighter model). The idea then leaves this list. If the Reel can't be made, nothing is posted and the idea stays here.</p>
+        <label class="field genre-field-row"><span class="small muted">Genre</span><select name="genre" class="genre-select"><option value="auto"${first ? "" : " selected"}>Auto (slot plan, or take turns)</option>${genres.map((g) => `<option value="${esc(g.id)}"${first && g.id === first.id ? " selected" : ""}>${esc(g.name)}${fits.includes(g.id) ? " · fits this idea" : ""}</option>`).join("")}</select></label>
+        <label class="field genre-field-row"><span class="small muted">Style</span><select name="style" class="genre-select"><option value="auto">Auto (slot plan, genre's style, or default)</option>${(d.styles || []).map((g) => `<option value="${esc(g.id)}">${esc(g.name)}</option>`).join("")}</select></label>
+        <label class="field genre-field-row"><span class="small muted">Slot</span><select name="slot" class="genre-select"><option value="next">Next open slot</option>${slots.map(([n, v]) => `<option value="${esc(n)}">${esc(cap(n))}${v.window ? ` (${esc(v.window[0])}–${esc(v.window[1])})` : ""}</option>`).join("")}</select></label>
+        <label class="check"><input type="checkbox" name="force"><span><b>Post anyway</b><br><span class="muted small">Skip the bot's daily limits (posts a day, gap between posts, one per slot).</span></span></label>
+        <div class="row" style="justify-content:flex-end;gap:8px"><button class="btn btn-ghost" type="button" data-act="no">Cancel</button><button class="btn" type="submit" id="opp-go">Make this Reel</button></div>
+      </form>`, (el) => {
+      el.querySelector('[data-act="no"]').onclick = () => A.closeModal();
+      const f = el.querySelector("#opp-form");
+      f.onsubmit = async (e) => {
+        e.preventDefault();
+        const btn = el.querySelector("#opp-go");
+        btn.disabled = true;
+        btn.innerHTML = '<span class="spinner"></span> Starting…';
+        try {
+          const res = await A.api("/api/trigger", { method: "POST", body: { slot: f.slot.value, format: "reel", force: f.force.checked, genre: f.genre.value, style: f.style.value, opportunity: o.id } });
+          A.closeModal();
+          A.bust();
+          location.hash = `#/runs?watch=calendar&since=${encodeURIComponent(res.started_at)}${res.run?.id ? "&id=" + res.run.id : ""}`;
+        } catch (err) {
+          A.toast(err.message, 7000);
+          btn.disabled = false;
+          btn.textContent = "Make this Reel";
+        }
+      };
+    });
+  }
 
   function evidence(list) {
     return `<ul class="ev">${(list || []).slice().reverse().map((e) => `<li>${kindBadge(e.kind)} <span class="muted small">${esc(fmtDate(e.date, false))}</span>

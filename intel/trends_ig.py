@@ -423,6 +423,15 @@ def for_genre(genre, k=2):
     return (sorted(fit, key=lambda o: -(o.get("score") or 0)) + sorted(rest, key=lambda o: -(o.get("score") or 0)))[:k]
 
 
+def get_open(opp_id):
+    """The open (not yet used or expired) opportunity with this id, or None. Used when Harish presses
+    "Make this Reel" on the Trends page (OPPORTUNITY on the calendar run)."""
+    for o in store.load(OPPS).get("items", []):
+        if o.get("id") == opp_id and o.get("status") == "new":
+            return o
+    return None
+
+
 def mark_used(opp_id, media_or_folder, also=()):
     """Record that a Reel used an opportunity. Returns the opportunity, or None when the id is not one we
     offered (the model may write anything) or another Reel already used it."""
