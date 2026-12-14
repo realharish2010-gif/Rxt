@@ -156,7 +156,8 @@ the viewer need to see now?"
 - **The eye light** (automatic in `film.py`): on medium and closer shots a soft light travels with
   the camera and lights only the characters (light linking), so the face and its mood always read
   without flattening the place. It works only when the shot's subject is a Buddy (pass the Buddy
-  itself, not its raw object or a prop), and lights only Buddies. Each style sets its strength; `film.Director(S, FRAMES,
+  itself, not its raw object or a prop), and lights only Buddies. A `top` angle gets no eye light;
+  light those shots yourself. Each style sets its strength; `film.Director(S, FRAMES,
   eyelight=0)` turns it off for a deliberate silhouette.
 - **Depth through light**: layers of light and dark from foreground to background (a lit
   foreground edge, a darker midground, a glowing background), never one even wash.
