@@ -142,6 +142,7 @@ export function director({handheld = .3, energy = 1, opener = 'rush'} = {}) {
         const rt = fwd.clone().cross(UP).normalize();
         c.addScaledVector(rt, .6 * v * Math.max(.3, pose.d / 9)).addScaledVector(UP, v * Math.max(.3, pose.d / 9)).addScaledVector(fwd, -1.2 * v * Math.max(.3, pose.d / 9));
       }
+      if (kickAmt && p.g.userData.bounds) clampIn(p.g.userData.bounds, c);   // a landing or smash kick never pushes through a wall
       c.add(breath(t, i + 1, handheld * .006 * pose.d));
       const lk = pose.look.clone().add(breath(t + 7.3, i + 3, handheld * .004 * pose.d));
       if (yaw) { const r = lk.clone().sub(c).applyAxisAngle(UP, THREE.MathUtils.degToRad(-yaw)); lk.copy(c).add(r); }
