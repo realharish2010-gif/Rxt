@@ -1,20 +1,55 @@
 {
-  "updated": "2026-12-13T14:10:06+00:00",
-  "candidates": 184,
+  "updated": "2026-12-14T07:11:33+00:00",
+  "candidates": 197,
   "picks": [
     {
-      "id": "gold-loans-overtakes-personal-loans-to-become-india-s-second",
-      "kind": "news",
-      "headline": "Gold Loans Overtakes Personal Loans To Become India's Second-largest Retail Credit Segment - NDTV Profit",
-      "source": "NDTV Profit",
-      "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQS1p4N18zaF92LXV5aXB1c01JbzIxUlkxRFVxMll2aHRDRXZvU2FMWlRVbFZuem0tSTVSVm5BQjJwdDhiTHJCMWtDa05lcXRMRHRZQnZHVjBKUFRFOGVsT1lIT09UTDFPdUNnMXdwd3JCTFladEJ1VHVUdE1sVlJSa1czWWRkUWhWUFExT3Nkc0ZaUmVzM0l1VzV4VzBSMHlFZGZRdkhCU0RqX0NLVGxJOWxDWjk2UnNuSURYbzZIdTg0NkJaTWRpb0ZnUklacHlyekhnRW54Q3LSAeABQVVfeXFMTUlfUENkdVdUTndQVlZCSGVfUnh5RjlTWFBxQlNNUmJVYlF2Nmo5cUdTV1pQMFk1X2lfd0Yyc1ViN1ZYcmhaMjJNc2lTYm92RVFIb3FnVUhDczA0TnFteVQ2Q01TUC13dHZZbkdsYlVzZ0RjT1Fsb0lQY05qc3BWcU1Wb1c1RXVOaEJIUE1rTE43aUVQZWhEVWthUzhpRzlzTk4yY2w1a1pqNmM3VTNrM05BX1ZtSTVRU1NDcXRQRDJTb09Yb1Zvc0gxNHIydXpoTHVCWlIyNFpoWmVGOTR6anI?oc=5",
-      "published": "2026-12-13T08:37:47+00:00",
-      "topic_area": "debt",
-      "angle": "Understand the key differences between secured borrowing like gold loans and unsecured personal loans before taking on credit.",
+      "id": "rbi-issues-draft-amendment-directions-on-internal-grievance",
+      "kind": "official",
+      "headline": "RBI issues Draft Amendment Directions on ‘Internal Grievance Redress Mechanism’",
+      "source": "RBI",
+      "link": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64187",
+      "published": "2026-12-11T17:55:00+00:00",
+      "topic_area": "money habits and mindset",
+      "angle": "Learn how internal grievance redressal mechanisms work at financial institutions and the exact steps to escalate a banking issue effectively.",
       "facts": [
-        "Gold loans overtook personal loans to become India's second-largest retail credit segment."
+        "RBI issues Draft Amendment Directions on ‘Internal Grievance Redress Mechanism’",
+        "An effective grievance redress mechanism is integral to consumer protection and fostering customer confidence in the financial system."
       ],
-      "avoid": "Do not recommend specific lenders, promote borrowing gold loans, or encourage using debt for non-essential spending.",
+      "avoid": "Do not give legal advice, criticize specific banks, or speculate on draft amendments before final implementation.",
+      "relevance": 4,
+      "evergreen_ok": true,
+      "format": "news content"
+    },
+    {
+      "id": "rbi-cancels-certificate-of-registration-of-36-nbfcs",
+      "kind": "official",
+      "headline": "RBI cancels Certificate of Registration of 36 NBFCs",
+      "source": "RBI",
+      "link": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64186",
+      "published": "2026-12-11T17:40:00+00:00",
+      "topic_area": "debt",
+      "angle": "Why verifying that a lender holds an active Certificate of Registration with the RBI is a critical safety step before taking a loan.",
+      "facts": [
+        "RBI cancels Certificate of Registration of 36 NBFCs under Section 45-IA (6) of the Reserve Bank of India Act, 1934."
+      ],
+      "avoid": "Do not name or shame specific companies, induce panic among existing borrowers, or recommend specific lenders.",
+      "relevance": 4,
+      "evergreen_ok": true,
+      "format": "news content"
+    },
+    {
+      "id": "increase-your-emergency-fund-to-three-years-reddit-users-war",
+      "kind": "news",
+      "headline": "Increase Your Emergency Fund To Three Years': Reddit Users Warn India's Middle Class For 2027 - NDTV Profit",
+      "source": "NDTV Profit",
+      "link": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxPbGlWMm5TR2h3RktYY0pubUtCa0RLVmtVY3BSem1PWklzV1V0c0FRMkpoOHNmd1hNanNibTZrU1VhZDhEY0dYMklEUHBpZEUyNTVBZnZYVHhjYTlvbUtXeURFVGJ6SlJSanQtMUxJX3B5Tk83RlYwQXpTX2FGRWJnakVCZUd4Y1pFM01RbG8tWTQ2eE5BM0J1WEFhRGRYRG5tRmI5ZlpieGh0SmZHcTZ2UGpOc2NrdS00dXBNSFdWb3pGdFJ0cE9tMFVhMkdCWHlCdktWNkF3RG9Gc3PSAeMBQVVfeXFMT3VaSlp0d0IwZWZvZGcwNDFTXzF1anRJRExBSEFoYkctLTU0MEpzeEJZN2liY0ZEMkF4RzQ4LTZib0dPRE9fNEduQWxYazhfajlaS212ZzJfQmptWkl4amVUTHZGTFdDRXFmcFpHY0RMNTlsVGFDSVhsNDNzME5TTTRfb3BJYVBpUHo2bE9yVG5QRWx5N2xJWnZlNUtKTGJ6OG8zWnQzbmM0WnRLb1FrWk15SmNjM0pWTXEyYTVhXzFfb2JSVTl3b2w3LTJVd1R1MUJIbVBESmlIdmVNWHJoQXBfQk0?oc=5",
+      "published": "2026-12-12T11:18:08+00:00",
+      "topic_area": "emergency fund",
+      "angle": "How to calmly determine the right size for your emergency fund based on your personal expenses instead of reacting to extreme online advice.",
+      "facts": [
+        "Reddit users warn India's middle class to increase emergency fund to three years."
+      ],
+      "avoid": "Do not promote panic, predict economic downturns for 2027, or shame readers who currently have small savings.",
       "relevance": 4,
       "evergreen_ok": true,
       "format": "lesson"
@@ -27,78 +62,100 @@
       "link": "https://news.google.com/rss/articles/CBMijAJBVV95cUxOU3NUaGpWcGlyejJ4cUgtbWstMC1Cc0Y3ZE4yUm9DU0dLc1F4bzQyNHJ5YXJGbVgzOGZaOEN6NnlKdjN1T3BvNkhadWpPWW53d3dUdTh2UGYzdlFnS1Z5U2VacUs0S0JzdzdFR29mc3dDNTRJVXAzMzVCZk80anRKandLQ0twZGdndm5JMmFFaGZJdFU1NmZkb3A5Y2x1YkZ0MDI2WkFkRUxvb2E4Z1FWMmI1ajEwUUpQSzJPc1ZidllKOGxEeEhMTUx6V3dCRktCMlctR282MzhMS0R3Ynlpd1k2eFVuelpuY0EwNlprMDlpdGFRU1A3c3VIWUdTRGtpMThrV0dYaW0tdzJP0gGSAkFVX3lxTFA4QlFBekxDaEtaaUxabDVId3A4YzBaOVJHZm16WWk5NWI3akNSV2hMbkljbGtXN1B0SFJlT0dMOWtqRHg2eXQzWlRUOW0zRkstTm44M3RuSlVZa3NzdDJqMFdqUlBLNHM0WVNvZGZSbWJkeVUwRGVlX2VCek5EVWpWd20xeTJ0NkVINkNyUUJxb1MzYjF1OWdjVnVFUWdjUzZrRjd2RHdmNkt3QkFmTmlQTjItdk15Y0xIZ1FQOHp5ZDZJTHlWQ0RLeFNMZ3l3Q0k1U1JXUVkxSHhKYUVMOW82VGxQQnhUSmw1elVTMGYxWHQxZnNEbTUzS3lDN193b1pQTXBNbEFHTXVwN2VIOGJzbGc?oc=5",
       "published": "2026-12-11T17:00:12+00:00",
       "topic_area": "budgeting",
-      "angle": "How to create a realistic, values-based budget for major life celebrations without depleting emergency savings or taking high-cost debt.",
+      "angle": "How to plan and budget for major life milestones like weddings without putting your long-term financial stability at risk.",
       "facts": [
-        "Wedding costs now equal 11.5 months of household income."
+        "Wedding costs in India now equal 11.5 months of household income."
       ],
-      "avoid": "Do not judge personal spending choices, shame families, or give specific vendor or wedding planning advice.",
+      "avoid": "Do not judge personal wedding spending, give lifestyle advice, or suggest taking loans to fund celebrations.",
       "relevance": 4,
       "evergreen_ok": true,
       "format": "lesson"
     },
     {
-      "id": "how-couples-should-split-expenses-and-property-under-indian",
+      "id": "gold-loans-overtakes-personal-loans-to-become-india-s-second",
       "kind": "news",
-      "headline": "How Couples Should Split Expenses And Property Under Indian Law: Monika Halan Explains - NDTV Profit",
+      "headline": "Gold Loans Overtakes Personal Loans To Become India's Second-largest Retail Credit Segment - NDTV Profit",
       "source": "NDTV Profit",
-      "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxPZjIwQ21MMEpzWjZETHRHSFRKaUk3bURub3k1Z2dvckpFS1d6bkZDNlprUVRPZTlxLXQyVFU4Y0hWanNkc1gyVFlnOFNMbldrQkEzeTcwVHNOMWQ0TEFTT3d5TG0wWk5ZNUVvbjFMZl9JQ3N3UnZLZjhzN21WLWhoTmtTVlFLdjN0dGg4OWg3N1g2bG9BT1RqY3FFZkUydko0bTRkX1ZjWWF1VFFFME9MWlhhRWtQQVZQNHV5a05YVWp1U2MtWkZLYWtTNWIyNi1NdjcybdIB3AFBVV95cUxPNjJTeE1MS3FuMFVsMEpwUE1mS0FYbTFRd0VpOVV3QUtObHhjeDRVcDdLbG1IMFF4Z2Yxa1NOZHQ1QjRHc3duZTRJb2h5VnByUGk3M3RKWFVOckdMNG1NLTMza1JTLS04bXpGN3ZGYm1CbXVUVzByakdJRmJ2Z3h6YTJ0dEwyOHQxdS1XYkN6Rmsxd3ZObnBfUlFKQkVrM1FnZU41b1dCelU3MGNDM0VPb1ZsQzNJTHF6Mm1wSVlyWHdUQ2FGWGVnWmQtN0ZSbmxJSTBwWE9NV2haYWpj?oc=5",
-      "published": "2026-12-12T10:39:01+00:00",
-      "topic_area": "money habits and mindset",
-      "angle": "How couples can establish open money conversations and build a simple system to split shared household expenses fairly.",
+      "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQS1p4N18zaF92LXV5aXB1c01JbzIxUlkxRFVxMll2aHRDRXZvU2FMWlRVbFZuem0tSTVSVm5BQjJwdDhiTHJCMWtDa05lcXRMRHRZQnZHVjBKUFRFOGVsT1lIT09UTDFPdUNnMXdwd3JCTFladEJ1VHVUdE1sVlJSa1czWWRkUWhWUFExT3Nkc0ZaUmVzM0l1VzV4VzBSMHlFZGZRdkhCU0RqX0NLVGxJOWxDWjk2UnNuSURYbzZIdTg0NkJaTWRpb0ZnUklacHlyekhnRW54Q3LSAeABQVVfeXFMTUlfUENkdVdUTndQVlZCSGVfUnh5RjlTWFBxQlNNUmJVYlF2Nmo5cUdTV1pQMFk1X2lfd0Yyc1ViN1ZYcmhaMjJNc2lTYm92RVFIb3FnVUhDczA0TnFteVQ2Q01TUC13dHZZbkdsYlVzZ0RjT1Fsb0lQY05qc3BWcU1Wb1c1RXVOaEJIUE1rTE43aUVQZWhEVWthUzhpRzlzTk4yY2w1a1pqNmM3VTNrM05BX1ZtSTVRU1NDcXRQRDJTb09Yb1Zvc0gxNHIydXpoTHVCWlIyNFpoWmVGOTR6anI?oc=5",
+      "published": "2026-12-13T08:37:47+00:00",
+      "topic_area": "debt",
+      "angle": "Understanding the difference between secured borrowing like gold loans and unsecured credit, and the risk of pledging collateral.",
       "facts": [
-        "Covers how couples can split expenses and property."
+        "Gold loans have overtaken personal loans to become India's second-largest retail credit segment."
       ],
-      "avoid": "Do not give legal counsel, marital advice, or prescribe rigid percentages that every household must follow.",
+      "avoid": "Do not forecast gold prices, recommend specific lenders, or urge people to take or avoid gold loans.",
       "relevance": 4,
       "evergreen_ok": true,
       "format": "lesson"
     }
   ],
-  "general_candidates": 107,
+  "general_candidates": 111,
   "general_picks": [
     {
-      "id": "gt-india-vs-sri-lanka-1st-odi-match-live-cricket-score-full",
+      "id": "gt-avengers-doomsday-advance-booking-robert-downey-jr-and-c",
       "kind": "general",
       "format": "general trends",
-      "headline": "One-Day International Cricket Match",
-      "story": "India vs Sri Lanka 1st ODI Match - Live Cricket Score, Full Scorecard - The Indian Express",
-      "source": "The Indian Express",
-      "link": "https://news.google.com/rss/articles/CBMijAJBVV95cUxNNEZnV2VadHJrOUY5RGk2N1JZQm1aMzJnYl94SE93bHFmaHp1a2wzV2ZQYXlCcHNoa1RmVzNyZWRkX0M4ODZlQXJlMTVUaHRzWDcxQ1o4cFNZWmdpM29mUmhxUWhJUFhhOFJIb1Jvc3lXbUJpSXY1RU9mXzEwTF9kZ3A1MlliaWUyek1XQlNJTFhGZzhRdHN1c2NLcl9WLWF3ZEhUR1ozT0djMU1HbXJJNEJDVTVLT1F6WkY3ZGVJSFhTT1VEOG5yYkVSYmtnenpTZDRndkVlT3djbTlNSXpOX29qSjRNeVMxWHNHbjVLNWtlWVVUN3dfUWpaMkhxeUpFaDM0QXoxNFItUTkw?oc=5",
-      "published": "2026-12-13T13:25:00+00:00",
+      "headline": "Blockbuster superhero advance bookings",
+      "story": "‘Avengers: Doomsday’ advance booking: Robert Downey Jr and Chris Evans starrer sets record as it crosses - The Times of India",
+      "source": "The Times of India",
+      "link": "https://news.google.com/rss/articles/CBMigwNBVV95cUxNQkRPQVl0OGczRzFGeFp5VTM5N3A2V1BVY3I5eDhRdm03QnZ1T18wOXBGTUxQMWVlMmJqYk00cmRqbW1RV1JVZmxZdEdCX0RWZnB2M2N2S19ZMDNLNkRYZFE4OHU5T3pFaVg3MFNXTmFBaW5Bb1RMY2Q4YjZrX2NwVTVQVDd5amloT0dSZVNjTDNNVVA2VG5uei1BMEhqUUdZdnN1bVFDNVR4azZEVEZ1Y1dHbXF0SkJpbDBXa3ZmMjU2OVYyMzZSM2V2UUwycmRGcmFsbnZvb3ltRzFmVmI4dTBPVTZxQjIwZW1JOHE3cGd1VllMZzFzdUdoTmJVaWIzUlNKZ0wxYzludnJTTzBxRXNQcXFZN3ltbGY0R214Nm9abkQxOExncmhsd2Ytd0JxZjltd3BuLVpEbzdJR2w0cy1KczctMFYxSTVTaW42NmFwOUNfTlk3U1VaeWVPX29hVlc0bm5ucF82ZDJqWEpIMm9fSkNxY1ZjWnVrVDhHcUZUYmM?oc=5",
+      "published": "2026-12-14T03:46:00+00:00",
       "traffic": "",
-      "topic_area": "saving",
-      "why_popular": "Cricket followers across India are actively tracking live scores and updates for the first ODI between India and Sri Lanka.",
-      "bridge": "A successful 50-over chase requires pacing singles and steady rotation, just like building savings through consistent small monthly contributions.",
-      "hook": "Treat your savings plan like a 50-over chase",
-      "meme_format": "If ... were a money habit",
+      "topic_area": "budgeting",
+      "why_popular": "The upcoming film has set advance booking records and is eyeing a 100-crore opening day in India.",
+      "bridge": "Just like booking movie tickets early before prices spike, planning a monthly entertainment budget lets you enjoy big releases completely guilt-free.",
+      "hook": "Booking blockbuster tickets? Budget for fun without guilt!",
+      "meme_format": "POV: ...",
       "facts": [
-        "India and Sri Lanka are competing in the 1st ODI match.",
-        "Audiences are tracking live scorecards and commentary online."
+        "The film set advance booking records and is eyeing a Rs 100-crore opening day in India.",
+        "It stars Robert Downey Jr and Chris Evans."
       ],
-      "avoid": "Do not reference fantasy sports, betting platforms, match outcomes, or criticize individual cricket players.",
-      "relevance": 4,
-      "fun": 4
+      "avoid": "Do not review the film, criticize ticket prices, or tell people not to spend money on recreation.",
+      "relevance": 5,
+      "fun": 5
     },
     {
       "id": "gt-how-to-make-japan-trend-in-india-reels-on-instagram-turn",
       "kind": "general",
       "format": "general trends",
-      "headline": "Cinematic Aesthetic Video Reels",
+      "headline": "Cinematic everyday aesthetic reels",
       "story": "How to make Japan trend in India reels on Instagram? Turn everyday desi locations into cinematic Japanese-style videos with viral Shounenki song - Indiatimes",
       "source": "Indiatimes",
       "link": "https://news.google.com/rss/articles/CBMirwJBVV95cUxQS0VFQjY2VGpOMFN6TnBHdGNWN2J2M2w1TjgxUzN1Vy04U19pdnoyVDZTQ1J1ZjRqSUMxQnhtdVIydWZyaWEzTWhtcFpFd0dCM295THNKV0hxWkNySjhIRGJNRmNBOWdzaXVtMXA2TVBXMko2Um55R3dBVnBaM3BRWE95a0NIa2ZRWjdBRXl2REwwWENFczVYNEgtR2ZVVzA5em9wXzdKcm1ELWE3c1JUQ0xnNTNPa0lsTHhZY2t3M18ySHBrcm5DdEZoU29yUF9mZjNNU29vaEt1SnhvblotNDJabWdhenNicThTaXFpQmxkN1BPMXJNRktZVFdfZjZtTENzMERXcm9OOVRpMFl4NDNvbHFaaEo2UllwSkJqWGJUNV9MakZpT1pGSUNuYXPSAbQCQVVfeXFMT0FGU0t0QkhtY1RZTnptZnVvVzR6amREUzllTHVtQkJzbThNdGtFdnpRNXd1OVc2UG1tRjBwOVRhc25kZGRJN2tkT1B5SFlvNERnZnk4WGhXUGl6ajN0QWY2WWpOTks5WUZsRzZNNF9zcWtJcjV3WWd4eHYwZEN4Z0VJdTJUYkVjOXVIZ2Z2a0VLeFRybVZ3QjhrNlRlMXBrVlN0Q3lWeVlPcWhJcjROTmhINWlJVVlMeDA1cmdnNVkzVmY0MDE3VERGUDJiaTMwdk5SWUdHWWdSb2dveldDU3JlT1pNMV9yNGFyYlJpaVMzal9ncThFcUxqR3VVa20wSVRscDBhekdqU1NrZ3BsXzZuZUJMU1hCeFZOcGlOWTJ2YXB5SV80UVh0a2VMSUJRZE1XVW8?oc=5",
       "published": "2026-12-12T14:38:54+00:00",
       "traffic": "",
       "topic_area": "money habits and mindset",
-      "why_popular": "Social media users in India are filming everyday local locations and styling them into cinematic anime-inspired reels with a viral song.",
-      "bridge": "Just as a cinematic lens reveals beauty in everyday streets, romanticizing simple daily financial routines helps good money habits stick.",
-      "hook": "Romanticizing ordinary money habits until they feel aesthetic",
+      "why_popular": "Creators are turning everyday desi locations into cinematic Japanese-style videos on Instagram reels with a trending song.",
+      "bridge": "Romanticizing your everyday familiar spots shows that having fun and creating memories does not always need expensive splurges.",
+      "hook": "Enjoying simple moments without blowing your monthly budget",
+      "meme_format": "Expectation vs reality",
+      "facts": [
+        "Creators are turning everyday Indian locations into cinematic Japanese-style reels.",
+        "The trend uses the viral Shounenki song."
+      ],
+      "avoid": "Do not mock social media users or imply people should never spend money on travel.",
+      "relevance": 4,
+      "fun": 5
+    },
+    {
+      "id": "gt-kolkata",
+      "kind": "general",
+      "format": "general trends",
+      "headline": "Sudden winter chill in Bengal",
+      "story": "kolkata",
+      "source": "Google Trends",
+      "link": "https://trends.google.com/trending/rss?geo=IN",
+      "published": "2026-12-13T22:30:00-08:00",
+      "traffic": "20000+",
+      "topic_area": "emergency fund",
+      "why_popular": "Temperatures dropped sharply across Kolkata and South Bengal as the winter season arrived.",
+      "bridge": "Just like keeping your winter layers ready before the cold sets in, an emergency fund protects you before life throws a sudden chill.",
+      "hook": "Winter chill is here: is your financial jacket ready?",
       "meme_format": "Things that just make sense",
       "facts": [
-        "Users turn everyday desi locations into cinematic Japanese-style videos.",
-        "The viral Instagram format pairs local footage with the Shounenki song."
+        "Temperatures dropped by two to five degrees as cold weather set in across Kolkata and South Bengal."
       ],
-      "avoid": "Do not mock social media users, promote aesthetic lifestyle inflation, or suggest spending money for Instagram aesthetics.",
+      "avoid": "Do not mention health issues, seasonal sickness, or make light of extreme weather difficulties.",
       "relevance": 4,
       "fun": 4
     }
@@ -107,124 +164,124 @@
     "hints": {
       "content_type": [
         "simple explainer",
-        "checklist",
-        "myth vs fact"
+        "quick rule of thumb",
+        "checklist"
       ],
       "hook_style": [
         "bold clear statement",
-        "relatable everyday situation",
-        "surprising but true fact"
+        "surprising but true fact",
+        "number or list"
       ],
       "topic_area": [
-        "money habits and mindset",
         "financial goals and planning",
-        "credit"
+        "money habits and mindset"
       ]
     },
     "counts": {
       "content_type": {
-        "simple explainer": 22,
+        "simple explainer": 21,
+        "quick rule of thumb": 1,
         "checklist": 1,
         "myth vs fact": 1
       },
       "hook_style": {
-        "bold clear statement": 17,
-        "relatable everyday situation": 3,
-        "surprising but true fact": 1,
-        "direct question": 1,
-        "common mistake": 1,
-        "myth-busting": 1
+        "bold clear statement": 19,
+        "number or list": 1,
+        "surprising but true fact": 2,
+        "relatable everyday situation": 1,
+        "direct question": 1
       },
       "topic_area": {
-        "money habits and mindset": 7,
         "financial goals and planning": 1,
-        "credit": 1
+        "money habits and mindset": 1
       }
     },
     "formats": {
-      "single image/video": 14,
-      "reel": 25,
-      "carousel": 9
+      "single image/video": 20,
+      "reel": 22,
+      "carousel": 10
     },
     "best_hours_ist": [
+      7,
+      8,
+      9,
+      10,
+      11,
       13,
-      14,
-      15,
       16,
       17,
       18,
       19,
       20,
-      21,
-      22
+      21
     ],
     "notes": [
-      "Presents news update on employment issues using a bold summary",
-      "Captions visual content with a descriptive scene setter",
-      "Highlights a public figure interaction using a direct news summary",
-      "Introduces a new development with a catchy descriptive label",
-      "Uses descriptive, evocative imagery to invite the reader to experience",
-      "Describes a direct event featuring a public official",
-      "Tells a compelling personal career journey story to hook readers",
-      "Focuses on a viral observation of modern daily behavior"
+      "Breaking headline summarizes key incident immediately",
+      "Action-focused lead captures exciting sports highlight",
+      "Catchy metaphorical headline sparks curiosity about technology",
+      "Direct provocative quote grabs immediate attention",
+      "Big striking statistic leads urgent news report",
+      "Direct announcement of widespread issue affecting users",
+      "Episode announcement highlighting an intriguing behind-the-scenes backstory",
+      "Urgent situational update outlines passenger impacts clearly"
     ],
     "examples": [
       {
         "account": "economictimes",
-        "permalink": "https://www.instagram.com/p/Dg2kvIQjQeA/",
-        "rel": 11.63,
+        "permalink": "https://www.instagram.com/p/Dg5KKF-Dfrq/",
+        "rel": 29.48,
         "format": "FEED",
-        "first_line": "[#LinkInBio] From campus placement success to an unexpected hiring limbo | Accenture has told a section of students sele",
+        "first_line": "#LinkInBio | Udaipur tightens security after 20-year-old's killing | Udaipur violence Rahul Gayari killing: Udaipur auth",
         "content_type": "simple explainer",
         "hook_style": "bold clear statement",
         "topic_area": "other"
       },
       {
         "account": "moneycontrolcom",
-        "permalink": "https://www.instagram.com/reel/Dg1xufvFEt9/",
-        "rel": 9.59,
+        "permalink": "https://www.instagram.com/reel/Dg5KXpkEmV3/",
+        "rel": 15.34,
         "format": "REELS",
-        "first_line": "#WATCH | Dehradun, Uttarakhand: Cadets of the Indian Military Academy (IMA) take part in the passing-out parade amid hea",
-        "content_type": "simple explainer",
-        "hook_style": "bold clear statement",
-        "topic_area": "other"
-      },
-      {
-        "account": "moneycontrolcom",
-        "permalink": "https://www.instagram.com/reel/Dg15qwJoECe/",
-        "rel": 9.39,
-        "format": "REELS",
-        "first_line": "#WATCH | Union Home Minister Amit Shah called Nationalist Congress Party (Sharadchandra Pawar) chief Sharad Pawar on Sat",
+        "first_line": "#WATCH | Virat Kohli brought back his iconic ‘let the bat do the talking’ celebration after smashing his 56th ODI centur",
         "content_type": "simple explainer",
         "hook_style": "bold clear statement",
         "topic_area": "other"
       },
       {
         "account": "economictimes",
-        "permalink": "https://www.instagram.com/p/Dg2i0FdDSpe/",
-        "rel": 9.23,
+        "permalink": "https://www.instagram.com/p/Dg5S323DRWc/",
+        "rel": 11.97,
         "format": "FEED",
-        "first_line": "[#LinkInBio] India's homegrown AK-203 is ready to roar and it goes by the name of SHER | India's first fully indigenous ",
+        "first_line": "#LinkInBio | India's roads get a high-tech doctor | Nitin Gadkari inspected a Rs 60 crore 'Road Doctor' vehicle being te",
         "content_type": "simple explainer",
         "hook_style": "bold clear statement",
         "topic_area": "other"
       },
       {
         "account": "economictimes",
-        "permalink": "https://www.instagram.com/p/Dg2YE-jjY3h/",
-        "rel": 7.42,
-        "format": "FEED",
-        "first_line": "[#LinkInBio] Mizoram has mist, carols and a nine-day party with your name on it | Spend December amid mist-covered hills",
+        "permalink": "https://www.instagram.com/reel/Dg5E1gByRgz/",
+        "rel": 8.24,
+        "format": "REELS",
+        "first_line": "'Use for skilling yourself, not merely making #reels': #CM #Yogi while distributing tablets to girl #students",
         "content_type": "simple explainer",
-        "hook_style": "relatable everyday situation",
+        "hook_style": "bold clear statement",
         "topic_area": "other"
       },
       {
-        "account": "moneycontrolcom",
-        "permalink": "https://www.instagram.com/reel/Dg2JeUAgQgB/",
-        "rel": 6.29,
-        "format": "REELS",
-        "first_line": "#WATCH | Defence Minister Rajnath Singh on Saturday held in his hands and reviewed the first indigenously manufactured A",
+        "account": "economictimes",
+        "permalink": "https://www.instagram.com/p/Dg6cGHKDRB_/",
+        "rel": 6.35,
+        "format": "FEED",
+        "first_line": "#LinkInBio | IndiGo's flight disruption hits 281 cancellations | IndiGo has cancelled 281 flights amid an ongoing techni",
+        "content_type": "simple explainer",
+        "hook_style": "number or list",
+        "topic_area": "other"
+      },
+      {
+        "account": "economictimes",
+        "permalink": "https://www.instagram.com/p/Dg6tp7WyFY1/",
+        "rel": 6.18,
+        "format": "FEED",
+        "first_line": "#LinkInBio | Meta users hit by a social media outage | Users of Meta-owned platforms Facebook, Instagram and WhatsApp ha",
         "content_type": "simple explainer",
         "hook_style": "bold clear statement",
         "topic_area": "other"
@@ -236,27 +293,47 @@
         "format": "FEED",
         "first_line": "In the latest episode of The Back Office, we sit down with vishnus.jpg, one of the earliest members of Zerodha’s tech te",
         "content_type": "simple explainer",
-        "hook_style": "relatable everyday situation",
-        "topic_area": "money habits and mindset"
+        "hook_style": "bold clear statement",
+        "topic_area": "other"
       },
       {
         "account": "moneycontrolcom",
-        "permalink": "https://www.instagram.com/reel/Dg2Uc2zGX87/",
-        "rel": 5.34,
+        "permalink": "https://www.instagram.com/reel/Dg6R092je6E/",
+        "rel": 5.59,
         "format": "REELS",
-        "first_line": "#WATCH | India's digital revolution is taking convenience to the streets! A viral video from Tamil Nadu shows men making",
+        "first_line": "#WATCH | Flight disruptions continue at airports across India as a global Microsoft service outage affects airline opera",
         "content_type": "simple explainer",
-        "hook_style": "surprising but true fact",
-        "topic_area": "money habits and mindset"
+        "hook_style": "bold clear statement",
+        "topic_area": "other"
       },
       {
-        "account": "labourlawadvisor",
-        "permalink": "https://www.instagram.com/reel/DfzoDe8zu8h/",
-        "rel": 4.99,
-        "format": "REELS",
-        "first_line": "Telecom companies have new rules to follow. Do you know your rights as a customer?",
-        "content_type": "checklist",
-        "hook_style": "direct question",
+        "account": "economictimes",
+        "permalink": "https://www.instagram.com/p/Dg5I1HFDakx/",
+        "rel": 5.55,
+        "format": "FEED",
+        "first_line": "#LinkInBio | BCCI tightens press conference rules amid Gambhir row | The BCCI has tightened its rules for Team India pre",
+        "content_type": "simple explainer",
+        "hook_style": "bold clear statement",
+        "topic_area": "other"
+      },
+      {
+        "account": "moneycontrolcom",
+        "permalink": "https://www.instagram.com/p/Dg49N7RtyRK/",
+        "rel": 5.44,
+        "format": "FEED",
+        "first_line": "Virat Kohli has once again etched his name in the history books of cricket with a world record of most centuries scored ",
+        "content_type": "simple explainer",
+        "hook_style": "surprising but true fact",
+        "topic_area": "other"
+      },
+      {
+        "account": "economictimes",
+        "permalink": "https://www.instagram.com/p/Dg5IRE1jRsM/",
+        "rel": 5.12,
+        "format": "FEED",
+        "first_line": "#LinkInBio | A complaint puts Prakash Raj in the spotlight | A case has been registered against actor Prakash Raj in Tel",
+        "content_type": "simple explainer",
+        "hook_style": "bold clear statement",
         "topic_area": "other"
       },
       {
@@ -265,61 +342,31 @@
         "rel": 4.89,
         "format": "FEED",
         "first_line": "This festive season, gift stocks, ETFs, or mutual funds to your loved ones.😀",
-        "content_type": "simple explainer",
-        "hook_style": "bold clear statement",
+        "content_type": "quick rule of thumb",
+        "hook_style": "relatable everyday situation",
         "topic_area": "financial goals and planning"
-      },
-      {
-        "account": "zerodhaonline",
-        "permalink": "https://www.instagram.com/p/Dft61niksaP/",
-        "rel": 4.51,
-        "format": "FEED",
-        "first_line": "Not just on Children’s Day but all year round, across India, we’re helping children learn about money, build financial a",
-        "content_type": "simple explainer",
-        "hook_style": "bold clear statement",
-        "topic_area": "money habits and mindset"
-      },
-      {
-        "account": "moneycontrolcom",
-        "permalink": "https://www.instagram.com/p/Dg2EMkWlA7m/",
-        "rel": 4.33,
-        "format": "FEED",
-        "first_line": "#BankingWithMC | HDFC Bank customers across India were startled on December 12 after receiving multiple SMS alerts in th",
-        "content_type": "simple explainer",
-        "hook_style": "common mistake",
-        "topic_area": "credit"
       }
     ],
     "reels": [
       {
         "account": "moneycontrolcom",
-        "permalink": "https://www.instagram.com/reel/Dg1xufvFEt9/",
-        "rel": 9.59
+        "permalink": "https://www.instagram.com/reel/Dg5KXpkEmV3/",
+        "rel": 15.34
+      },
+      {
+        "account": "economictimes",
+        "permalink": "https://www.instagram.com/reel/Dg5E1gByRgz/",
+        "rel": 8.24
       },
       {
         "account": "moneycontrolcom",
-        "permalink": "https://www.instagram.com/reel/Dg15qwJoECe/",
-        "rel": 9.39
-      },
-      {
-        "account": "moneycontrolcom",
-        "permalink": "https://www.instagram.com/reel/Dg2JeUAgQgB/",
-        "rel": 6.29
-      },
-      {
-        "account": "moneycontrolcom",
-        "permalink": "https://www.instagram.com/reel/Dg2Uc2zGX87/",
-        "rel": 5.34
+        "permalink": "https://www.instagram.com/reel/Dg6R092je6E/",
+        "rel": 5.59
       },
       {
         "account": "labourlawadvisor",
         "permalink": "https://www.instagram.com/reel/DfzoDe8zu8h/",
-        "rel": 4.99
-      },
-      {
-        "account": "moneycontrolcom",
-        "permalink": "https://www.instagram.com/reel/Dg2vWC5vIOc/",
-        "rel": 4.15
+        "rel": 4.86
       },
       {
         "account": "groww_official",
@@ -329,11 +376,21 @@
       {
         "account": "labourlawadvisor",
         "permalink": "https://www.instagram.com/reel/DgAdGSBtzeD/",
-        "rel": 3.63
+        "rel": 3.53
+      },
+      {
+        "account": "economictimes",
+        "permalink": "https://www.instagram.com/reel/Dg5Ge3lS6tI/",
+        "rel": 3.39
+      },
+      {
+        "account": "labourlawadvisor",
+        "permalink": "https://www.instagram.com/reel/DgK2jqfTzXQ/",
+        "rel": 2.93
       }
     ],
-    "measured": 48,
-    "updated": "2026-12-13T06:41:43+00:00",
+    "measured": 52,
+    "updated": "2026-12-14T07:11:33+00:00",
     "looked_at": 150
   },
   "errors": [],
@@ -356,5 +413,5 @@
     "order-in-respect-of-mr-anil-gurjar-in-the-matter-of-unregist",
     "rbi-issues-amendment-directions-on-suspected-money-mule-acco"
   ],
-  "patterns_tried": "2026-12-13T06:41:31+00:00"
+  "patterns_tried": "2026-12-14T07:10:24+00:00"
 }
