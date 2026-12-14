@@ -373,7 +373,9 @@
     "reel_visual_style": "tiny-money-world",
     "reel_format": "Desi family drama: a TV-serial wedding scene with a villain-ish aunty, one calm money move wins it",
     "views_1d": 160,
-    "views_1d_age": 1.7
+    "views_1d_age": 1.7,
+    "views_7d": 160,
+    "views_7d_age": 7.0
   },
   "17941580016406199": {
     "media_id": "17941580016406199",
