@@ -647,7 +647,8 @@ def brief(chosen, history, remake=None):
     lines.append("Topics already covered recently (pick a fresh one): " + "; ".join(h.get("topic", "") for h in history[-30:]))
     try:  # intelligence layer (intel/): learning + Instagram format opportunities, for every genre alike
         from intel import brief as intel_brief
-        block = intel_brief.block((chosen.get("genre") or {}).get("id"), sum(h.get("format") == "reel" for h in history))
+        block = intel_brief.block((chosen.get("genre") or {}).get("id"), sum(h.get("format") == "reel" for h in history),
+                                 picked=chosen.get("opportunity"))  # "Make this Reel" on the Trends page
         if block:
             lines.append(block)
     except Exception as e:  # never cost a Reel its brief

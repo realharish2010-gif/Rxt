@@ -243,6 +243,26 @@ class IntelTest(unittest.TestCase):
         self.assertIsNone(analyze.idea_score(["first", {}, {}]))
         self.assertEqual(analyze.idea_score([{"total": 7.5}]), 7.5)
 
+    def test_make_this_reel_brief_and_open_check(self):
+        from intel import brief
+        mk = lambda i, st, g: {"id": i, "format_id": i[:-9], "format": "POV skit", "status": st, "score": 8, "stage": "growing",
+                               "title": "Rent day POV", "adaptation": "Buddy lives it", "hooks": ["h1", "h2", "h3"],
+                               "script": ["beat one", "beat two"], "direction": "handheld", "fits_genres": g}
+        store.save(trends_ig.OPPS, {"items": [mk("pov-skit-20261213", "new", ["hot-take"]),
+                                              mk("other-fmt-20261213", "new", ["hot-take"]),
+                                              mk("old-fmt-20261201", "used", [])]})
+        self.assertIsNone(trends_ig.get_open("old-fmt-20261201"))
+        self.assertIsNone(trends_ig.get_open("nope-20261213"))
+        picked = trends_ig.get_open("pov-skit-20261213")
+        text = brief.block("hot-take", 3, picked=picked)
+        self.assertIn("HAND-PICKED INSTAGRAM FORMAT ([pov-skit-20261213]", text)
+        self.assertIn("beat one | beat two", text)
+        self.assertIn('"opportunity": "pov-skit-20261213"', text)
+        self.assertNotIn("other-fmt-20261213", text)  # no other ideas offered beside the picked one
+        self.assertIn("other-fmt-20261213", brief.block("hot-take", 3))  # unpicked Reels still see them
+        self.assertEqual(trends_ig.mark_used("pov-skit-20261213", "2026-12-14_100000")["status"], "used")
+        self.assertIsNone(trends_ig.get_open("pov-skit-20261213"))
+
     def test_hand_posted_folder_joins_once_and_only_when_unambiguous(self):
         db = {"posts": {"folder:A": {"folder": "A", "format": "reel", "published_at": ts(10)},
                         "folder:B": {"folder": "B", "format": "carousel", "published_at": ts(10)}}}

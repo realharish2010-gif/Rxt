@@ -40,6 +40,10 @@ on:
         description: "Remake this earlier Reel (its posts/ folder name) in the style above: same story, new look"
         type: string
         default: ""
+      opportunity:
+        description: "Make a Reel built on this Instagram format opportunity (its id, from Analytics > Trends)"
+        type: string
+        default: ""
       test:
         description: "Test run: make the post but don't post it or save it (download a Reel from this run's page)"
         type: boolean
@@ -151,10 +155,11 @@ jobs:
         env:
           SLOT: ${{ steps.due.outputs.slot }}
           POST_TIME: ${{ steps.due.outputs.time }}
-          FORMAT: ${{ inputs.restyle != '' && 'reel' || inputs.format }}  # a remake is always a Reel
+          FORMAT: ${{ (inputs.restyle != '' || inputs.opportunity != '') && 'reel' || inputs.format }}  # a remake or a Trends pick is always a Reel
           GENRE: ${{ inputs.genre }}
           STYLE: ${{ inputs.style }}
           RESTYLE: ${{ inputs.restyle }}
+          OPPORTUNITY: ${{ inputs.opportunity }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           # Claude subscription login for Claude Code (made with `claude setup-token`); without it the
           # Reel slot posts a carousel instead (Gemini never makes Reels)

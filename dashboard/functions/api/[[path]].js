@@ -303,16 +303,28 @@ const routes = {
     if (b.restyle && !restyle) throw new HttpError(400, "that Reel can't be remade (no posts folder)");
     if (restyle && style === "auto") throw new HttpError(400, "choose the style to remake it in");
     if (restyle && !(await file(env, `posts/${restyle}/meta.json`, { ttl: 0 }))) throw new HttpError(400, "that Reel's story (posts/" + restyle + "/meta.json) is gone, so it can't be remade");
+    // "Make this Reel" on Analytics > Trends: a Reel built on one open Instagram format opportunity (intel/trends_ig.py)
+    const opportunity = /^[a-z0-9][a-z0-9-]{0,100}-\d{8}$/.test(String(b.opportunity || "")) ? String(b.opportunity) : "";
+    if (b.opportunity && !opportunity) throw new HttpError(400, "that isn't a Reel opportunity id");
+    if (opportunity && restyle) throw new HttpError(400, "pick either a remake or a trend opportunity, not both");
+    if (opportunity) {
+      const opps = await file(env, "analytics/intel/trends/opportunities.json", { json: true, fallback: {}, ttl: 0 });
+      const o = (opps.items || []).find((x) => x.id === opportunity);
+      if (!o) throw new HttpError(400, "that Reel opportunity is gone; reload the Trends page");
+      if (o.status !== "new") throw new HttpError(409, `that Reel opportunity was already ${o.status === "used" ? "used" : "retired (" + o.status + ")"}; reload the Trends page`);
+    }
     if (await recentlyTriggered(env, "calendar")) throw new HttpError(409, "a post was started less than 90 seconds ago; check Runs before starting another");
     await markTriggered(env, "calendar", 90);
     let run;
     try {
-      run = await dispatch(env, "calendar", { slot, format: restyle ? "reel" : format, force: String(force), genre, style, restyle });
+      run = await dispatch(env, "calendar", { slot, format: restyle || opportunity ? "reel" : format, force: String(force), genre, style, restyle,
+        ...(opportunity ? { opportunity } : {}) });
     } catch (e) {
       await clearTrigger(env, "calendar");
       throw e;
     }
-    await record(env, session, restyle ? "remade a Reel in another style" : "started a post", { slot, format, force, genre, style, restyle, run: run?.id ? String(run.id) : "" });
+    await record(env, session, restyle ? "remade a Reel in another style" : opportunity ? "made a Reel from a trend opportunity" : "started a post",
+      { slot, format: opportunity ? "reel" : format, force, genre, style, restyle, opportunity, run: run?.id ? String(run.id) : "" });
     return json({ ok: true, run, started_at: new Date().toISOString() });
   },
 

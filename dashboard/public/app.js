@@ -2703,6 +2703,7 @@
 
   // intel.js (Analytics intelligence, Learning, Trends pages) uses these
   window.rxtApp = { pages, $, esc, api, cached, num, num1, cap, fmtDate, ago, setOffset, page, route, hideTip,
+    openModal, closeModal, toast, bust, noteStyles, canPost,
     routeToken: () => routeSeq };
 
   // Start after every script on the page has run, so intel.js has added its pages before the first route.
