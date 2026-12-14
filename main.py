@@ -319,7 +319,8 @@ def generate():
         opportunity = trends_ig.get_open(opp_id)
         if not opportunity:
             last = json.loads(LATEST.read_text()) if LATEST.exists() else {}
-            if last.get("opportunity") == opp_id and not last.get("posted"):
+            if (last.get("opportunity") == opp_id and not last.get("posted")
+                    and last.get("slot") == current_slot()[0] and last.get("local_day") == slots.local_day()):
                 # a rerun after a failed publish: this idea's Reel is already made and waiting, publish retries it
                 print(f"The Reel for {opp_id} is already made and waiting to publish ({last.get('folder')})")
                 return
