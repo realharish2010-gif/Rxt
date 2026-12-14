@@ -1671,5 +1671,40 @@
     },
     "measured_at": "2026-12-14T00:17:42+00:00",
     "age_days": 3.3
+  },
+  "18118636574276188": {
+    "media_id": "18118636574276188",
+    "posted_at": "2026-12-11T07:56:42+00:00",
+    "permalink": "https://www.instagram.com/reel/DgzPhddK13z/",
+    "caption": "Guess: what does ₹10,000 a month of food-app dinners become if it goes into a coin stack for 25 years? 🪙\nThat's ₹1,20,000 saved a year × 25 years = ₹30,00,000 put in. Then watch what an assumed 12% a year does to the stack. Comment your guess below: low or high?\nIllustration at an assumed 12% yearly return, saved once a year and compounded yearly. Real returns vary and aren't guaranteed.\n#RXT #MoneyBasics #SavingHabits #FinancialHealth #BigNumber\n\nEducational content only. This is not personalised financial advice.",
+    "topic": "What ₹10,000 a month of food-app dinners becomes as a coin stack over 25 years",
+    "template": "reel",
+    "hook": "Guess the number before it shows",
+    "folder": "2026-12-11_063418",
+    "content_type": "worked example with numbers",
+    "hook_style": "bold clear statement",
+    "topic_area": "money habits and mindset",
+    "angle": "educational",
+    "slot": "midday",
+    "post_time": "12:30",
+    "local_day": "2026-12-11",
+    "format": "reel",
+    "reel_genre": "big-number",
+    "reel_visual_style": "coin-city",
+    "reel_style_by": "genre",
+    "reel_engine": "blender",
+    "reel_director": "claude",
+    "reel_format": "The big number: one saving idea, one honest giant ₹ reveal, frozen on 'comment your guess' before it shows",
+    "metrics": {
+      "reach": 110,
+      "saved": 0,
+      "shares": 0,
+      "likes": 4,
+      "comments": 0,
+      "views": 135,
+      "ig_reels_avg_watch_time": 5994
+    },
+    "measured_at": "2026-12-14T14:13:32+00:00",
+    "age_days": 3.3
   }
 }
