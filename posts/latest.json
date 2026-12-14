@@ -1,7 +1,7 @@
 {
   "day": "2026-12-14",
   "folder": "2026-12-14_071133",
-  "topic": "Money mystery: a forgotten gym auto-pay quietly takes the same ₹499 on the 5th of every month",
+  "topic": "Money mystery: a forgotten gym auto-pay quietly takes the same \u20b9499 on the 5th of every month",
   "template": "reel",
   "content_type": "worked example with numbers",
   "hook_style": null,
@@ -28,7 +28,7 @@
     "style": "Coin Noir (the style set for this genre)",
     "idea": "Claude invents a new Reel in the genre 'Money mystery' (taking turns (the genre used least recently))"
   },
-  "caption": "What's quietly stealing from YOUR wallet? Tell us below 👇\nMade-up case: a ₹499 gym fee on auto-pay, forgotten, leaves your account on the 5th of every month. ₹499 × 12 months = ₹5,988 a year for a gym nobody visits. Once a month, check what is on auto-pay and cancel what you don't use.\nFollow RXT for better financial health.\n#moneymystery #autopay #financialhealth #moneytips #RXT\n\nEducational content only. This is not personalised financial advice.",
+  "caption": "What's quietly stealing from YOUR wallet? Tell us below \ud83d\udc47\nMade-up case: a \u20b9499 gym fee on auto-pay, forgotten, leaves your account on the 5th of every month. \u20b9499 \u00d7 12 months = \u20b95,988 a year for a gym nobody visits. Once a month, check what is on auto-pay and cancel what you don't use.\nFollow RXT for better financial health.\n#moneymystery #autopay #financialhealth #moneytips #RXT\n\nEducational content only. This is not personalised financial advice.",
   "cover_ms": 800,
   "render": {
     "duration": 24.0,
@@ -47,5 +47,5 @@
     "model": "sonnet"
   },
   "run_id": "49232600430",
-  "posted": false
+  "posted": true
 }

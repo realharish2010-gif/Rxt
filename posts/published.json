@@ -1282,5 +1282,28 @@
     "forced": false,
     "run_id": "49119448858",
     "at": "2026-12-13T15:31:13+00:00"
+  },
+  {
+    "day": "2026-12-14",
+    "folder": "2026-12-14_071133",
+    "topic": "Money mystery: a forgotten gym auto-pay quietly takes the same \u20b9499 on the 5th of every month",
+    "template": "reel",
+    "hook": "POV: your money keeps vanishing.",
+    "content_type": "worked example with numbers",
+    "angle": "educational",
+    "slot": "midday",
+    "post_time": "14:00",
+    "local_day": "2026-12-14",
+    "format": "reel",
+    "reel_genre": "money-mystery",
+    "reel_visual_style": "coin-noir",
+    "reel_style_by": "genre",
+    "reel_engine": "blender",
+    "reel_director": "claude",
+    "reel_format": "Money mystery stakeout: one amount, one date, three alibis, a midnight stakeout, a catch in the act",
+    "media_id": "18660314026055060",
+    "forced": false,
+    "run_id": "49232600430",
+    "at": "2026-12-14T08:36:14+00:00"
   }
 ]
