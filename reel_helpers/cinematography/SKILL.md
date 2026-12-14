@@ -109,7 +109,8 @@ Shape the visual energy over the Reel like an editor:
 3. **Re-hook (about 35 to 65% in)**: where attention dips, one **pattern interrupt** that the
    story motivates: a new place, a jump of two shot sizes, a striking top-down or low angle, a
    `smash` or `push` cut. A rack focus or a light change adds to it, but the check only counts the
-   cut itself (place, two sizes, strong angle, smash/push/whip), so pair them with one of those.
+   cut itself (a new place, a jump of two sizes, a change to a strong angle different from the shot
+   before, or a smash/push/whip), so pair them with one of those.
    The check fails a Reel of 12 s or more with no such interrupt between 30% and 72%.
 4. **Peak (the reveal or the twist)**: the tightest or most dramatic framing of the Reel, the
    camera nearly still while the key number or line is read, a `smash` cut (or, in Blender only, `D.punch`) on the hit.
@@ -287,7 +288,7 @@ follow them on top of this.
 - **Coin Noir**: slower and more deliberate, low angles and hard shadows, long lenses, a dutch tilt
   allowed once, dips through black between places. Opener `rise` (up out of the wet street or a
   shadow); re-hooks through light (a lamp clicking on, a silhouette on a wall) more than speed,
-  on a cut the check counts (a new place, a two-size jump or a strong angle).
+  on a cut the check counts (a new place, a two-size jump, or a change to a low/high angle).
 - **3D Coin City**: the most energetic: sweeping crane and arc moves over the neon city, low
   angles, whip transitions between places. Opener `snap` with the coin burst; `smash` on the reveal.
 - **Low-poly World**: deeper focus, wider lenses, crane and arc moves over the landscape, no

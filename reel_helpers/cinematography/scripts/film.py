@@ -593,9 +593,8 @@ class Director:
             for ch in x.children:
                 add(ch)
         for sh in self.shots:
-            subj = getattr(sh.subject, "g", sh.subject)     # a Buddy's group, or any framed object
-            if hasattr(subj, "type"):                        # points (x, y, z) have nothing to light
-                add(subj)
+            if hasattr(sh.subject, "g"):                     # characters only, never a prop or the set
+                add(sh.subject.g)
         try:
             if not rec.objects:
                 raise ValueError("no characters")
@@ -608,7 +607,7 @@ class Director:
             return
         prev_rot = None
         for i, sh in enumerate(self.shots):
-            on = sh.size in ("medium", "close", "ecu") and sh.subject is not None and sh.angle != "top"
+            on = sh.size in ("medium", "close", "ecu") and hasattr(sh.subject, "g") and sh.angle != "top"
             for f in range(sh.f0, sh.f1 + 1):
                 if f != sh.f0 and f != sh.f1 and (f - sh.f0) % 3:
                     continue          # key every 3rd frame (and both ends); the light moves slowly

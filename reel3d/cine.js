@@ -124,7 +124,7 @@ export function director({handheld = .3, energy = 1, opener = 'rush'} = {}) {
         if (kind === 'snap') c.addScaledVector(fwd, -.2 * pose.d * w);
         else if (kind === 'rush') { c.addScaledVector(fwd, -1.1 * pose.d * w); pose.fov = Math.min(85, pose.fov * (1 + .45 * w)); }
         else if (kind === 'drop' || kind === 'rise') {
-          const rel = c.clone().sub(pose.look).applyAxisAngle(right, THREE.MathUtils.degToRad((kind === 'drop' ? -34 : 22) * w))   // three.js turns the other way round `right` than Blender
+          const rel = c.clone().sub(pose.look).applyAxisAngle(right, THREE.MathUtils.degToRad((kind === 'drop' ? -34 : 22) * w))   // the same turn as film.py's Quaternion(right, -angle)
             .multiplyScalar(1 + (kind === 'drop' ? .35 : -.15) * w);
           c.copy(pose.look).add(rel);
           if (kind === 'rise') pose.look.addScaledVector(UP, .12 * pose.d * w);
@@ -132,8 +132,8 @@ export function director({handheld = .3, energy = 1, opener = 'rush'} = {}) {
           c.addScaledVector(right, .24 * pose.d * w).addScaledVector(fwd, -.08 * pose.d * w); pose.look.addScaledVector(right, .1 * pose.d * w);
           pose.focus = pose.focus.clone().lerp(c.clone().addScaledVector(fwd, .35 * pose.d + .3), w);
         } else if (kind === 'orbit') c.copy(pose.look).add(c.clone().sub(pose.look).applyAxisAngle(UP, THREE.MathUtils.degToRad(48 * w)));
-        if (p.g.userData.bounds) clampIn(p.g.userData.bounds, c);   // inside the walls: the wider lens does the rush
         c.y = Math.max(c.y, .12);
+        if (p.g.userData.bounds) clampIn(p.g.userData.bounds, c);   // inside the walls (last): the wider lens does the rush
       }
       if (kind && OPENERS[kind][1] && el >= land && el < land + .34) kickAmt = OPENERS[kind][1];
       if (i > 0 && s.into === 'smash' && el < .34) kickAmt = .6;
