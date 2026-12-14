@@ -72,7 +72,8 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           PYTHONUNBUFFERED: "1"
       - name: Save
-        if: steps.gate.outputs.skip != 'true'
+        # also after a failed step, so a recorded Instagram pause or last try is never lost
+        if: ${{ !cancelled() && steps.gate.outputs.skip != 'true' }}
         run: |
           git config user.name "carousel-bot"
           git config user.email "carousel-bot@users.noreply.github.com"
