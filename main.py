@@ -346,7 +346,7 @@ def generate():
     if forced_tpl:
         chosen["template"] = pick_template(history)  # validates and returns the forced one
     notes = (trend_info.get("patterns") or {}).get("notes") or []
-    if make_reel(history, chosen, why, slot, post_time, local):
+    if make_reel(history, chosen, why, slot, post_time, local, opportunity):
         return
     if restyling:   # a remake is a Reel or nothing, never an unrelated carousel
         raise SystemExit("The Reel could not be remade in the new style (Reels off, today's Reel cap, or the render failed): nothing posted")
@@ -471,7 +471,7 @@ def load_restyle(folder):
     return {"folder": folder, "meta": json.loads(meta.read_text())}
 
 
-def make_reel(history, chosen, why, slot, post_time, local):
+def make_reel(history, chosen, why, slot, post_time, local, opportunity=None):
     """Makes this slot's post a Reel when the calendar says so (reels.choose_format). Returns
     False, and the slot posts a carousel instead, if Reels are off or the Reel did not pass
     its reviews and quality check."""
