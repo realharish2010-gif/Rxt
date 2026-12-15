@@ -60,11 +60,11 @@ with D.place("newsdesk"):
     b2.finish(FRAMES)
 
 # --- SHOTS (cover the whole Reel; a studio crew: locked off, cut like a vision mixer) ---
-D.shot(0.0, 3.5, "gameshow", b1, size="wide", angle="eye", move="dolly_in", open="snap")
-D.shot(3.5, 6.5, "gameshow", b1, size="close", move="pedestal_up")
+D.shot(0.0, 3.0, "gameshow", b1, size="full", angle="eye", move="dolly_in")   # the style's "rush" opener: a studio crash zoom
+D.shot(3.0, 6.5, "gameshow", b1, size="close", move="pedestal_up")
 D.shot(6.5, 10.0, "gameshow", b1, size="establishing", angle="high", move="crane_down")
 D.shot(10.0, 14.0, "newsdesk", b2, size="medium", angle="high", move="dolly_in", into="dip")
-D.shot(14.0, 17.0, "newsdesk", b2, size="close", angle="eye", move="pedestal_up", frame="center")
+D.shot(14.0, 17.0, "newsdesk", b2, size="close", angle="eye", move="pedestal_up", frame="center", into="smash")   # the reveal: a vision-mixer hard cut
 D.shot(17.0, 20.0, "gameshow", b1, size="wide", angle="eye", move="dolly_in", into="cut")
 D.finish()
 

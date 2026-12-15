@@ -281,7 +281,8 @@ Tools (import them like world.js):
   `D.shot(t0, t1, place, subject, {size, angle, move, into, ...})` with the same options as
   film.py (sizes establishing wide full medium close ecu; angles eye low worm high top ots; moves
   dolly_in dolly_out truck_* arc_* crane_* pedestal_* tilt_* pan_* dolly_zoom track, two with `+`;
-  into cut match whip_left whip_right dip push; `rack`, `roll`, `yaw`, `frame`, `pos`/`look`).
+  into cut match whip_left whip_right dip push defocus smash; `rack`, `roll`, `yaw`, `frame`,
+  `pos`/`look`; `open` on the first shot: rush drop rise reveal orbit snap none).
   Put all character posing in one `animate(t)` function (a pure function of t) and call
   `D.at(t, animate)` first thing in `frame(t)`: it poses the characters at the shot's start to frame
   the shot, then at t, and sets the camera, the visible place, the sky, the focus and the
@@ -292,6 +293,20 @@ Tools (import them like world.js):
   `{stage, sky}`; a Buddy stands at `stage` with its centre 1.45 above it). Build other places the
   same way, and give interiors `g.userData.bounds` so the camera stays inside the walls.
 - `reel3d/samples/cinematic-places/scene.js` shows the pattern.
+- **Opening and retention** (the cinematography helper's "The opening" and "The retention map"):
+  the first shot arrives with an opener that lands in about a second (`C.director({opener})`,
+  default `rush`, a controlled crash-in; or `open:` on the first shot), the second look comes by
+  ~3 s in a contrasting framing, a pattern interrupt lands in the middle (a new place, a two-size
+  jump, a strong angle, a `smash` or `push` cut), and the reveal gets the tightest, stillest
+  framing with `smash` on the hit. This replaces piling on flashes or shake: the PR #70 limits on
+  flashes and hook pacing above still apply. `D.check` fails the same retention rules as film.py.
+- **The hook with the director**: keep `world.HookFX` (above) for the opening hits; put its
+  `hits` on the opener's landing, e.g. `[0, .9, 1.8]` with the default `rush` (lands at ~0.9 s).
+- **Light effects**: the director adds a hit (bloom and colour pulse plus a soft streak band) on
+  the opener's landing and smash cuts, a smaller one on whip and push cuts, and a warm light leak
+  down the left edge during the opener; `D.flash(t, strength)` adds one on the reveal (two or three
+  a Reel at most). Canvas only, never the captions, never white. `C.director({flash: .5})` calmer,
+  `flash: 0` off; `streak`/`leak` take 'r,g,b' colours.
 
 ## Watch it like a viewer (the critic pass, required)
 

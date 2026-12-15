@@ -65,9 +65,9 @@ with D.place("village"):
     b2.finish(FRAMES)
 
 # --- SHOTS (cover the whole Reel; cut on the story's beats) ---
-D.shot(0.0, 3.5, "lake", b1, size="establishing", angle="high", move="crane_down")
-D.shot(3.5, 6.5, "lake", b1, size="medium", angle="low", move="arc_left")
-D.shot(6.5, 10.0, "lake", b1, size="close", move="dolly_in")
+D.shot(0.0, 3.0, "lake", b1, size="wide", angle="low", move="arc_left")   # opens with the style's "drop" opener
+D.shot(3.0, 6.5, "lake", b1, size="medium", angle="eye", move="dolly_in")
+D.shot(6.5, 10.0, "lake", b1, size="close", move="arc_right")
 D.shot(10.0, 14.0, "village", b2, size="wide", angle="high", move="track+truck_left", into="whip_left")
 D.shot(14.0, 17.0, "village", b2, size="full", angle="low", move="dolly_out")
 D.shot(17.0, 20.0, "lake", b1, size="establishing", angle="high", move="crane_down", into="whip_right")

@@ -470,9 +470,11 @@ def direct(outdir, chosen, history, remake=None, feedback="", model="", minutes=
    `python reels_blender.py voice {rel}` to hear how long each spoken line takes, and time the on-screen text to it.
 3. Read reel_styles/PIPELINE.md (how the scene must work), then the style skill {styles.rel(style['skill'])} and the
    files it points to in {styles.rel(style['dir'])}/. The style decides the look only; the cinematography helper
-   decides how it is filmed: plan the places and shots ("film" in meta.json), then build {rel}/scene.py with
-   film.Director (at least 2 genuinely different places, a varied shot list). `python reels_blender.py shots {rel}`
-   shows the film check; fix every FAIL.
+   decides how it is directed and filmed: plan the opening, the retention map, the places and shots ("film" in
+   meta.json), then build {rel}/scene.py with film.Director (a striking but clear first second, at least 2 genuinely
+   different places, a varied shot list with a re-hook in the middle). `python reels_blender.py shots {rel}`
+   shows the film check; fix every FAIL. The film helper adds the opening hook (3 hits in ~2.5 s); put the
+   whoosh/boom/impact sounds and the hook-line slams on the FILM_HOOK times it prints.
 4. Preview with `python reels_blender.py stills {rel}`, look at {rel}/stills/sheet.jpg and single frames, and keep
    fixing. Run the style's own tools with `python reels_blender.py run {rel} -- <args>`. Blender is slow here (about
    30-60 s a frame on CPU): preview a few frames at a time and leave time for the critic pass.
@@ -563,6 +565,8 @@ def shots(folder):
     for s in f["shots"]:
         print(f"  {s['t0']:5.1f}-{s['t1']:5.1f}s  {s['place']:<14} {s['size']:<12} {s['angle']:<5} {s['move']:<22} "
               f"in:{s['into']:<11} {s['lens']:.0f}mm f/{s['fstop']}  {s.get('note') or ''}")
+    if f.get("hook"):
+        print("FILM_HOOK hits at " + ", ".join(f"{h:.2f}s" for h in f["hook"]) + " (sounds and hook-line slams go here)")
     print("FILM_CHECK " + f["check"] + "".join("\n  - " + x for x in f["problems"]))
 
 

@@ -5,7 +5,7 @@ export default async function (kit) {
   const Wd = await import('/reel3d/world.js');
   const C = await import('/reel3d/cine.js');
   const P = await import('/reel3d/places.js');
-  const D = C.director({handheld: .3});
+  const D = C.director({handheld: .3, opener: 'rush'});   // the first shot arrives with a controlled crash-in
   const hero = () => new Wd.Buddy({hat: 'beanie', seed: 3});   // the same buddy in every place
   const stand = (b, [x, y, z]) => b.g.position.set(x, y + 1.45, z);   // its centre sits 1.45 above its feet
 
@@ -21,7 +21,7 @@ export default async function (kit) {
   D.shot(5.5, 8.5, 'street', b2.g, {size: 'full', angle: 'low', move: 'track+truck_right', into: 'whip_right'});
   D.shot(8.5, 11, 'street', b2.g, {size: 'establishing', angle: 'high', move: 'crane_down'});
   D.shot(11, 14, 'shop', b3.g, {size: 'medium', angle: 'eye', move: 'dolly_in', into: 'push'});
-  D.shot(14, 16, 'shop', b3.g, {size: 'ecu', move: 'static'});
+  D.shot(14, 16, 'shop', b3.g, {size: 'ecu', move: 'static', into: 'smash'});   // the reveal lands punched in
   console.log('FILM_CHECK', JSON.stringify(D.check(16)));
 
   // every character's pose as a pure function of t (cine.js calls it, so frames can render in any order)

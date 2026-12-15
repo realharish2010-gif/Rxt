@@ -53,18 +53,63 @@ ANGLES = {"eye": 3.0, "low": -14.0, "worm": -30.0, "high": 26.0, "top": 78.0, "o
 MOVES = ("static", "dolly_in", "dolly_out", "truck_left", "truck_right", "arc_left", "arc_right",
          "crane_up", "crane_down", "pedestal_up", "pedestal_down", "tilt_up", "tilt_down",
          "pan_left", "pan_right", "dolly_zoom", "track")
-TRANSITIONS = ("cut", "match", "whip_left", "whip_right", "whip", "dip", "push")
+TRANSITIONS = ("cut", "match", "whip_left", "whip_right", "whip", "dip", "push", "defocus", "smash")
+
+# Openers: how the first shot arrives (the first ~1 s of the Reel). Each starts from a striking but
+# readable camera position and lands, eased out, on the shot's own framing; the shot's own move
+# carries on from there. (seconds to land, camera kick on landing). "none" turns it off.
+#   rush    a controlled crash-in: starts far back on a wider lens, rushes onto the subject
+#   drop    starts high above, swings down to the shot's angle (a crane arrival)
+#   rise    starts low near the ground looking up, rises to the shot's angle
+#   reveal  glides sideways past the foreground while focus pulls from near to the subject
+#   orbit   swings round the subject from the side into the shot's angle
+#   snap    the short snap-in and kick (0.4 s), for the loudest styles
+# Light effects (2D, on the set only, never the text): on the opener's landing, smash cuts and
+# D.flash(t) a short hit (an anamorphic lens streak off the bright parts, a bloom pulse and a
+# colour split that settle in ~0.4 s); during the opener a soft coloured light leak drifts across
+# one edge. Whip and push cuts get a smaller hit. Never a white flash: colour and glow only.
+# Per style: FLASH[style] = (amount, colour split, streak colour, leak colour); amount 0 = off.
+FLASH = {
+    "default":           (0.8, 0.6, (1.0, 0.85, 0.65), (1.0, 0.55, 0.25)),
+    "cinematic-real":    (0.8, 0.45, (1.0, 0.82, 0.6), (1.0, 0.55, 0.22)),
+    "coin-noir":         (0.6, 0.3, (0.8, 0.88, 1.0), (0.7, 0.8, 1.0)),
+    "coin-city":         (1.0, 0.8, (1.0, 0.4, 0.8), (0.25, 0.8, 1.0)),
+    "lowpoly-bollywood": (0.8, 0.3, (1.0, 0.85, 0.55), (1.0, 0.72, 0.35)),
+    "retro-tv":          (0.8, 1.0, (1.0, 0.95, 0.9), (1.0, 0.3, 0.65)),
+}
+# The hook (the old web 3D cold open Harish's best Reels used): frame 1 is an explosion (Harish
+# 2026-12-15): a warm white bang fading out in ~0.4 s, a hard camera shake dying away over ~0.6 s, a
+# radial blast blur, gold coins blasting out from the middle and falling away; the first shot's character
+# drops in from above and lands at ~0.6 s (squash, bounce, a glowing ring); one more hit on the
+# next beat (the opener's landing or 1.5 s). Each hit punches the lens in, kicks the camera and gets
+# a lens hit (above). The white bang is the only white flash. Sounds and text slams go on the same
+# beats (FILM_HOOK prints them). Per style: (punch-in, shake, white bang, coins).
+HOOK = {
+    "default":           (0.12, 0.5, 0.92, 36),
+    "cinematic-real":    (0.10, 0.4, 0.88, 32),
+    "coin-noir":         (0.08, 0.35, 0.9, 24),
+    "coin-city":         (0.12, 0.6, 0.9, 30),
+    "lowpoly-bollywood": (0.10, 0.4, 0.88, 32),
+    "retro-tv":          (0.12, 0.5, 0.92, 32),
+}
+EYELIGHT_W = 9.0     # eye light power per metre squared of distance at eyelight 1 (tuned on the samples)
+
+OPENERS = {"rush": (0.9, 0.45), "drop": (1.2, 0.0), "rise": (1.1, 0.0), "reveal": (1.1, 0.0),
+           "orbit": (1.1, 0.0), "snap": (0.4, 0.9), "none": (0.0, 0.0)}
 
 # How each style holds the camera. Picked from the style's folder name; any other style gets
 # "default". lens per size (mm), handheld breathing (0 = locked off), depth (1 = shallow film
 # depth of field, lower = deeper focus), energy (scales how far moves travel).
+# opener: the first shot's default arrival (OPENERS) when the shot gives none. eyelight: strength of
+# the soft light that travels with the camera on medium and closer shots, so the buddy's face and
+# mood always read (a film "eye light"; 0 = off). It falls off fast, so the place keeps its own light.
 PERSONALITY = {
-    "default":           dict(lens=(20, 24, 32, 40, 50, 65), handheld=0.3, depth=1.0, energy=1.0),
-    "cinematic-real":    dict(lens=(20, 24, 32, 40, 50, 65), handheld=0.45, depth=1.0, energy=0.9),
-    "coin-noir":         dict(lens=(21, 28, 35, 45, 55, 75), handheld=0.25, depth=1.1, energy=0.8),
-    "coin-city":         dict(lens=(18, 24, 30, 38, 50, 65), handheld=0.2, depth=0.9, energy=1.1),
-    "lowpoly-bollywood": dict(lens=(18, 22, 28, 35, 45, 60), handheld=0.0, depth=0.55, energy=1.0),
-    "retro-tv":          dict(lens=(22, 28, 35, 45, 60, 75), handheld=0.0, depth=0.35, energy=0.8),
+    "default":           dict(lens=(20, 24, 32, 40, 50, 65), handheld=0.3, depth=1.0, energy=1.0, opener="rush", eyelight=0.8),
+    "cinematic-real":    dict(lens=(20, 24, 32, 40, 50, 65), handheld=0.45, depth=1.0, energy=0.9, opener="reveal", eyelight=1.0),
+    "coin-noir":         dict(lens=(21, 28, 35, 45, 55, 75), handheld=0.25, depth=1.1, energy=0.8, opener="rise", eyelight=0.5),
+    "coin-city":         dict(lens=(18, 24, 30, 38, 50, 65), handheld=0.2, depth=0.9, energy=1.1, opener="snap", eyelight=0.8),
+    "lowpoly-bollywood": dict(lens=(18, 22, 28, 35, 45, 60), handheld=0.0, depth=0.55, energy=1.0, opener="drop", eyelight=0.5),
+    "retro-tv":          dict(lens=(22, 28, 35, 45, 60, 75), handheld=0.0, depth=0.35, energy=0.8, opener="rush", eyelight=0.7),
 }
 
 
@@ -75,6 +120,21 @@ def smoother(u):
 
 EASES = {"inout": smoother, "out": lambda u: 1 - (1 - min(max(u, 0), 1)) ** 3,
          "in": lambda u: min(max(u, 0), 1) ** 3, "linear": lambda u: min(max(u, 0), 1)}
+
+
+def _fcurves(action):
+    """An action's F-curves, in Blender's older flat actions and its newer layered ones."""
+    if hasattr(action, "fcurves") and action.fcurves is not None:
+        try:
+            return list(action.fcurves)
+        except TypeError:
+            pass
+    out = []
+    for layer in getattr(action, "layers", []):
+        for strip in layer.strips:
+            for bag in getattr(strip, "channelbags", []):
+                out.extend(bag.fcurves)
+    return out
 
 
 def _breath(t, seed, amp):
@@ -129,7 +189,18 @@ class Director:
         sid = style or os.path.basename(os.path.normpath(os.environ.get("STYLE_DIR", ""))) or "default"
         self.style = sid
         self.p = dict(PERSONALITY.get(sid, PERSONALITY["default"]))
+        self.p["flash"] = FLASH.get(sid, FLASH["default"])
+        if "flash" in personality and not isinstance(personality["flash"], (tuple, list)):
+            amt = float(personality.pop("flash"))      # Director(flash=0) off, 0.5 calmer, 1.2 louder
+            self.p["flash"] = (self.p["flash"][0] * amt,) + tuple(self.p["flash"][1:])
+        self.p["hook"] = HOOK.get(sid, HOOK["default"])
+        if "hook" in personality:
+            amt = float(personality.pop("hook"))       # Director(hook=0) off, 0.5 calmer
+            self.p["hook"] = tuple(v * amt for v in self.p["hook"][:3]) + (int(self.p["hook"][3] * min(1, amt)),)
         self.p.update(personality)
+        self.flashes = []
+        self.hook_at = None
+        self.hook_drop = True
         self.places, self.shots, self.fx = {}, [], []
         self.base_world = self.S.world
 
@@ -160,16 +231,20 @@ class Director:
         yaw: degrees round the subject from its front (0 = straight on); default alternates ±28.
         frame: where the subject sits across the frame: left, right, center, auto.
         rack: [(t, target), ...] pulls focus to target (Buddy/object/point) at time t.
-        into: how this shot is entered from the previous one: cut match whip_left whip_right dip push.
+        into: how this shot is entered from the previous one: cut match whip_left whip_right dip
+        push defocus (soft focus out and in, for a calm change of place or time) smash (a hard cut
+        that lands punched-in and settles with a kick: the reveal, at most once or twice).
         pos/look: give exact camera and aim points instead of framing on a subject.
-        open="snap": the camera snaps in from a little further back over ~0.4 s and kicks on
-        arrival (a style's hype opener; use on the first shot only, where the style asks for it).
+        open: how the first shot arrives (OPENERS: rush drop rise reveal orbit snap none). The first
+        shot gets the style's opener when it gives none; it lands in about a second, then the
+        shot's own move carries on. Only the first shot uses it.
         """
         assert size in SIZES, f"size must be one of {ORDER}"
         assert angle in ANGLES, f"angle must be one of {list(ANGLES)}"
         for m in str(move).split("+"):
             assert m in MOVES, f"move {m!r} must be one of {MOVES}"
         assert into in TRANSITIONS, f"into must be one of {TRANSITIONS}"
+        assert open is None or open in OPENERS, f"open must be one of {list(OPENERS)}"
         assert place in self.places, f"place {place!r} is not built (D.place first)"
         assert subject is not None or (pos and look), "give a subject, or pos= and look="
         sh = Shot()
@@ -179,6 +254,21 @@ class Director:
                            look=look, height=height, open=open, note=note)
         self.shots.append(sh)
         return sh
+
+    def hook(self, *times, drop=True):
+        """The opening hits, in seconds (default: 0, 0.6 and the opener's landing or 1.5). The
+        first is the white bang on frame 1 with the coin rain; the second is the first shot's
+        character landing (drop=True: it falls in from above the frame and lands with a squash
+        and a ring). Give the times your hook lines slam in or your sound hits land, at most 3 in
+        2.5 s. D.hook() with no times turns the hook off for a deliberately quiet opening."""
+        self.hook_at = [float(t) for t in times]
+        self.hook_drop = drop
+
+    def flash(self, t, strength=1.0):
+        """A light hit at t (lens streak, bloom pulse, colour split; settles in ~0.4 s), on the set only.
+        The opener's landing and smash cuts get one already; add one for the big reveal or the payoff
+        beat, at most two or three a Reel. strength 0.5 is a glint, 1 a full hit."""
+        self.flashes.append((self.frame(t), strength))
 
     def punch(self, t, strength=1.0):
         """A short camera kick on an impact (a landing, the big reveal). Decays in ~8 frames."""
@@ -369,22 +459,81 @@ class Director:
                 for k, deg in enumerate((-30, -16, -7, -2)):
                     whip[sh.f0 + k] = s * deg
                 self.fx.append(("whip", prev.f1 - 3, sh.f0 + 3, s))
+                self.flashes.append((sh.f0, 0.5))
             elif sh.into == "push":
                 for k in range(6):
                     push[prev.f1 - 5 + k] = 0.45 * ((k + 1) / 6) ** 2.2
                     push[sh.f0 + k] = -0.3 * (1 - k / 6) ** 2
                 self.fx.append(("push", prev.f1 - 5, sh.f0 + 5, 1))
+                self.flashes.append((sh.f0, 0.5))
             elif sh.into == "dip":
                 self.fx.append(("dip", prev.f1 - 4, sh.f0 + 4, 1))
+            elif sh.into == "defocus":
+                self.fx.append(("defocus", prev.f1 - 6, sh.f0 + 6, 1))
+            elif sh.into == "smash":
+                for k in range(8):
+                    push[sh.f0 + k] = 0.16 * (1 - k / 8) ** 2      # lands punched in, settles back
+                self.kicks = getattr(self, "kicks", []) + [(sh.f0, 0.6)]
+                self.flashes.append((sh.f0, 1.0))
 
+        # the opener: the first shot's arrival (the style's default when the shot gives none)
+        for sh in shots:
+            sh.open_n = 0
+        first = shots[0]
+        if first.open is None:
+            first.open = self.p.get("opener", "rush")
+        land, kk = OPENERS.get(first.open, (0, 0))
+        first.open_n = min(int(round(land * FPS)), max(0, first.f1 - first.f0 - 6))
+        for sh in shots[1:]:
+            sh.open = None
+        if first.open_n:     # the opener lands with a hit and a light leak drifts over the arrival
+            self.flashes.append((first.f0 + first.open_n, 1.0 if kk else 0.75))
+            self.fx.append(("leak", first.f0, first.f0 + first.open_n + 10, 1.0))
+        # the hook: ~3 hits in the first ~2.5 s
+        punch_k, shake_k, white_k, n_coins = self.p["hook"]
+        if self.hook_at is None:
+            land_t = (first.f0 + first.open_n - 1) / FPS
+            # the old web 3D hook: a warm white bang on frame 1 fading out as coins rain through,
+            # the character drops in and lands (~0.6 s), then one more hit on the next beat
+            h3 = max(land_t, 1.5)
+            self.hook_at = [0.0, 0.6, h3] if h3 <= 2.7 else [0.0, 0.6]
+        hits = sorted(self.frame(t) for t in self.hook_at if t * FPS < self.frames)
+        hits = [h for i, h in enumerate(hits) if i == 0 or h - hits[i - 1] >= 12]   # never two inside ~0.4 s
+        self.hook_frames = hits
+        lens_k = {}
+        if punch_k > 0 or shake_k > 0:
+            for i, fr in enumerate(hits):
+                for k in range(14):
+                    lens_k[fr + k] = max(lens_k.get(fr + k, 0), punch_k * math.exp(-k / FPS * 7))
+                if shake_k > 0 and fr > first.f0 and all(abs(fr - kf) > 3 for kf, _ in getattr(self, "kicks", [])):
+                    self.kicks = getattr(self, "kicks", []) + [(fr, shake_k)]
+                self.flashes.append((fr, 1.0 if i == 0 else 0.8))
+            if hits and white_k > 0:
+                self.fx.append(("white", hits[0], hits[0] + 12, white_k))
+                self.fx.append(("blast", hits[0], hits[0] + 8, 1))
+        if self.p["flash"][0] > 0:
+            seen = {}
+            for fr, st in self.flashes:          # one hit per frame, the strongest
+                seen[fr] = max(seen.get(fr, 0), st)
+            self.fx += [("hit", fr, fr + 13, st) for fr, st in sorted(seen.items())]
+        else:
+            self.fx = [x for x in self.fx if x[0] != "leak"]
+        # the bang is an explosion: a hard camera shake (sideways, up and down, a little roll) that
+        # dies away over ~0.6 s, on the first hit
+        quake = {}
+        if hits and shake_k > 0 and white_k > 0:
+            for k in range(20):
+                e = math.exp(-k / 5.0) * min(1.0, shake_k / 0.5)
+                quake[hits[0] + k] = (0.032 * e * math.sin(k * 3.1 + 0.4), 0.026 * e * math.sin(k * 2.3 + 1.7),
+                                      2.6 * e * math.sin(k * 2.7 + 0.9))
         kick = {}
-        for i, sh in enumerate(shots):
-            if sh.open == "snap":
-                self.kicks = getattr(self, "kicks", []) + [(sh.f0 + 12, 0.9)]
+        if first.open_n and kk:
+            self.kicks = getattr(self, "kicks", []) + [(first.f0 + first.open_n, kk)]
         for fr, st in getattr(self, "kicks", []):
             for k in range(10):
                 kick[fr + k] = kick.get(fr + k, 0) + 0.08 * st * math.exp(-k / 3) * math.sin(k * 2.2)
         self.cams = []
+        self._path = {}
         speeds = []
         for i, sh in enumerate(shots):
             camd = bpy.data.cameras.new(f"shot{i + 1:02d}")
@@ -412,14 +561,21 @@ class Director:
                     off = self._subject(sh.subject, min(max(f, sh.f0), sh.f1), sh.height)[0] - sub0
                     off.z = 0
                 c, t, ln = self._moved(sh, cam0, aim0, lens0, d, u, off)
+                if f in lens_k:
+                    ln *= 1 + lens_k[f]           # the hook's punch-in
                 if f in push:
                     c += (t - c).normalized() * d * push[f]
-                if sh.open == "snap" and f < sh.f0 + 12:
-                    c -= (t - c).normalized() * d * 0.2 * (1 - EASES["out"]((f - sh.f0) / 12))
+                near = None
+                if sh.open_n and f < sh.f0 + sh.open_n:
+                    c, t, ln, near = self._opener(sh, c, t, ln, d, (f - sh.f0) / sh.open_n)
                 if f in kick:
                     fw_ = (t - c).normalized(); rt_ = fw_.cross(UP).normalized()
                     sc = max(0.3, d / 9)
                     c += (rt_ * 0.6 + UP - fw_ * 1.2) * kick[f] * sc
+                if f in quake:
+                    fw_ = (t - c).normalized(); rt_ = fw_.cross(UP).normalized(); up_ = rt_.cross(fw_)
+                    c += (rt_ * quake[f][0] + up_ * quake[f][1]) * d
+                    t += (rt_ * quake[f][0] + up_ * quake[f][1]) * d * 0.4
                 c = self._clamp(sh, c)
                 c += _breath(f / FPS, i + 1, self.p["handheld"] * 0.006 * d)
                 t += _breath(f / FPS + 7.3, i + 3, self.p["handheld"] * 0.004 * d)
@@ -429,6 +585,8 @@ class Director:
                     q = q @ Quaternion((0, 0, 1), math.radians(sh.roll))
                 if f in whip:
                     q = Quaternion(UP, math.radians(-whip[f])) @ q
+                if f in quake:
+                    q = q @ Quaternion((0, 0, 1), math.radians(quake[f][2]))
                 rot = q.to_euler("XYZ", prev_rot) if prev_rot else q.to_euler("XYZ")
                 o.rotation_euler = rot; prev_rot = rot
                 o.keyframe_insert("location", frame=f); o.keyframe_insert("rotation_euler", frame=f)
@@ -443,14 +601,27 @@ class Director:
                         w = smoother((f - fr) / 15)
                         fp = pt0.lerp(pt, w)
                 fwd = (t - c).normalized()
-                camd.dof.focus_distance = max(0.1, (fp - c).dot(fwd))
+                fdist = max(0.1, (fp - c).dot(fwd))
+                if near is not None:          # the reveal opener pulls focus from near the lens to the subject
+                    fdist = fdist + (min(fdist, 0.35 * d + 0.3) - fdist) * near
+                camd.dof.focus_distance = fdist
+                if sh.f0 <= f <= sh.f1:
+                    self._path[f] = (c.copy(), fp.copy(), d)
                 camd.dof.keyframe_insert("focus_distance", frame=f)
-                if sh.f0 <= f <= sh.f1 and f not in whip and f not in push and f not in kick \
-                        and not (sh.open and f < sh.f0 + 12):
+                if sh.f0 <= f <= sh.f1 and f not in whip and f not in push and f not in kick and f not in quake \
+                        and not (sh.open_n and f < sh.f0 + sh.open_n):
                     if prev_dir is not None:
                         speeds.append((math.degrees(prev_dir.angle(fwd, 0)) * FPS, i))
                     prev_dir = fwd
             sh.lens_used, sh.fstop_used, sh.dist = lens0, round(fstop, 1), round(d, 2)
+
+        if hits and n_coins:
+            self._burst(hits[0], n_coins)
+        if len(hits) > 1 and self.hook_drop and hasattr(first.subject, "g") and hits[1] > first.f0 + 6:
+            self._drop(first.subject, hits[1])
+        if hits:
+            print("FILM_HOOK hits at " + ", ".join(f"{(h - 1) / FPS:.2f}s" for h in hits)
+                  + ": put a whoosh then boom/impact on each and slam the hook lines in on them")
 
         # visibility, world and exposure switch with the shot (rounded frame, so a motion-blur
         # subframe belongs to the frame it is blurred into)
@@ -469,8 +640,213 @@ class Director:
             D._apply(D.owner[min(max(f, 0), D.frames + 1)])
         handlers.append(_film_switch)
         self._apply(0)
+        self._eyelight()
         self._install_fx()
         self._report(problems, notes, speeds)
+
+    def _opener(self, sh, c, t, ln, d, k):
+        """The first shot's arrival at progress k (0 -> 1, eased out): returns camera, aim, lens and,
+        for the reveal, how far focus is still held near the lens (1 -> 0)."""
+        w = 1 - EASES["out"](k)          # 1 at frame 1, 0 when it lands
+        fwd = (t - c).normalized()
+        right = fwd.cross(UP)
+        right = right.normalized() if right.length > 1e-4 else Vector((1, 0, 0))
+        floor = self._subject(sh.subject, sh.f0, sh.height)[0].z + 0.12 if sh.subject is not None else c.z
+        near = None
+        kind = sh.open
+        if kind == "snap":
+            c = c - fwd * d * 0.2 * w
+        elif kind == "rush":             # far back on a wider lens: the perspective stretches, then settles
+            c = c - fwd * d * 1.1 * w
+            ln = ln * (1 - 0.38 * w)     # inside walls the camera can't back off: the wider lens still rushes
+        elif kind in ("drop", "rise"):   # swing over the subject (up) or under it (down) to the shot's angle
+            ang = math.radians((34 if kind == "drop" else -22) * w)
+            q = Quaternion(right, -ang)
+            c = t + q @ (c - t) * (1 + (0.35 if kind == "drop" else -0.15) * w)
+            if kind == "rise":
+                t = t + UP * d * 0.12 * w
+        elif kind == "reveal":           # glide sideways past the foreground, focus pulls to the subject
+            c = c + right * d * 0.24 * w - fwd * d * 0.08 * w
+            t = t + right * d * 0.1 * w
+            near = w
+        elif kind == "orbit":
+            c = t + Quaternion(UP, math.radians(48 * w)) @ (c - t)
+        c = self._clamp(sh, c)
+        c.z = max(c.z, floor)
+        return c, t, ln, near
+
+    def _drop(self, buddy, land):
+        """The character falls in from above the frame and lands at frame `land` with a squash, a
+        little bounce and a glowing ring on the ground. Uses delta transforms, so the character's
+        own animation (walks, squashes) is untouched; added after the cameras are framed."""
+        g = buddy.g
+        if land not in self._path:
+            return
+        c, fp, d = self._path[land]
+        hgt = d * 0.95                                  # starts well above the top of the frame
+        f0 = max(1, land - 14)
+        for f in range(f0, land + 1):
+            u = (f - f0) / (land - f0)
+            g.delta_location = (0, 0, hgt * (1 - u * u))        # falls with gravity
+            g.keyframe_insert("delta_location", frame=f)
+        g.delta_location = (0, 0, hgt); g.keyframe_insert("delta_location", frame=1)
+        for k, z in enumerate((0, 0.06, 0.09, 0.06, 0.0, 0.015, 0.0)):
+            g.delta_location = (0, 0, z * hgt * 0.35); g.keyframe_insert("delta_location", frame=land + 2 * k)
+        for k, (sx, sz) in enumerate(((1, 1), (1.22, 0.72), (0.92, 1.1), (1.04, 0.97), (1, 1))):
+            g.delta_scale = (sx, sx, sz); g.keyframe_insert("delta_scale", frame=land + (0, 1, 4, 7, 10)[k])
+        g.delta_scale = (0.9, 0.9, 1.15); g.keyframe_insert("delta_scale", frame=land - 3)   # stretched as it falls
+        # the landing ring
+        self.S.frame_set(land)
+        base = g.matrix_world.translation.copy()
+        bpy.ops.mesh.primitive_torus_add(major_radius=1, minor_radius=0.025, major_segments=64, minor_segments=6,
+                                         location=(base.x, base.y, base.z + 0.03))
+        ring = bpy.context.object; ring.name = "film_land_ring"
+        for col in ring.users_collection:
+            col.objects.unlink(ring)
+        coll = bpy.data.collections.get("film_burst") or bpy.data.collections.new("film_burst")
+        if coll.name not in self.S.collection.children:
+            self.S.collection.children.link(coll)
+        coll.objects.link(ring)
+        m = bpy.data.materials.new("film_ring"); m.use_nodes = True
+        nt = m.node_tree; nt.nodes.clear()
+        em = nt.nodes.new("ShaderNodeEmission"); em.inputs[0].default_value = (1.0, 0.85, 0.55, 1)
+        em.inputs[1].default_value = 6.0
+        out = nt.nodes.new("ShaderNodeOutputMaterial"); nt.links.new(em.outputs[0], out.inputs[0])
+        ring.data.materials.append(m)
+        r = 1.1 * buddy.scale
+        for f, hide in ((1, True), (land, False), (land + 15, True)):
+            ring.hide_render = hide; ring.keyframe_insert("hide_render", frame=f)
+        for k in (0, 5, 10, 14):
+            sc = 0.25 * r + (r * 1.4 - 0.25 * r) * (1 - (1 - k / 14) ** 2)
+            ring.scale = (sc, sc, 1); ring.keyframe_insert("scale", frame=land + k)
+
+    def _burst(self, f0, n, life=16):
+        """Coins raining down through the frame from the first hit (the old web 3D cold open), in
+        camera space so they ride with the opener's move; the character drops in as they clear."""
+        import random
+        rnd = random.Random(7)
+        low = self.style == "lowpoly-bollywood"
+        me = bpy.data.meshes.get("film_coin")
+        if me is None:
+            bpy.ops.mesh.primitive_cylinder_add(vertices=8 if low else 32, radius=1, depth=0.2)
+            tmp = bpy.context.object
+            me = tmp.data; me.name = "film_coin"
+            bpy.data.objects.remove(tmp, do_unlink=True)
+            m = bpy.data.materials.new("film_coin_gold"); m.use_nodes = True
+            b = m.node_tree.nodes.get("Principled BSDF")
+            b.inputs["Base Color"].default_value = (1.0, 0.66, 0.18, 1)
+            b.inputs["Metallic"].default_value = 1.0
+            b.inputs["Roughness"].default_value = 0.45 if low else 0.22
+            me.materials.append(m)
+            for poly in me.polygons:
+                poly.use_smooth = not low
+        coll = bpy.data.collections.get("film_burst") or bpy.data.collections.new("film_burst")
+        if coll.name not in self.S.collection.children:
+            self.S.collection.children.link(coll)
+        for i in range(n):
+            o = bpy.data.objects.new(f"film_coin{i:02d}", me)
+            coll.objects.link(o)
+            # coins blast out from the middle of the frame (an explosion), then fall away; a few
+            # come at the lens
+            a = rnd.uniform(0.6, 1.2)                       # depth ahead, as a share of the distance
+            ang = rnd.uniform(0, 2 * math.pi)
+            sp = rnd.uniform(0.25, 0.55) * a
+            a0 = (rnd.uniform(-0.03, 0.03) * a, rnd.uniform(-0.05, 0.05) * a, a)
+            a1 = (math.cos(ang) * sp, math.sin(ang) * sp * 1.3 + 0.15 * a, a * rnd.uniform(0.25, 0.8))
+            life = rnd.randint(18, 26)
+            st = f0 + rnd.randint(0, 2)
+            spin = Vector((rnd.uniform(-14, 14), rnd.uniform(-14, 14), rnd.uniform(-4, 4)))
+            for f, hide in ((1, True), (st, False), (st + life + 1, True)):
+                o.hide_render = hide; o.hide_viewport = hide
+                o.keyframe_insert("hide_render", frame=f); o.keyframe_insert("hide_viewport", frame=f)
+            for k in range(0, life + 1, 2):
+                f = st + k
+                if f not in self._path:
+                    continue
+                c, fp, d = self._path[f]
+                fw = (fp - c).normalized(); rt = fw.cross(UP).normalized(); up = rt.cross(fw)
+                u = 1 - (1 - k / life) ** 2.2                     # fast out, slowing
+                r, z, a = (x0 + (x1 - x0) * u for x0, x1 in zip(a0, a1))
+                z -= 0.9 * a1[2] * (k / life) ** 2                 # then gravity pulls them down
+                o.location = c + (rt * r + up * z + fw * a) * d
+                o.scale = (0.042 * d,) * 3
+                o.rotation_euler = spin * (k / life)
+                o.keyframe_insert("location", frame=f); o.keyframe_insert("scale", frame=f)
+                o.keyframe_insert("rotation_euler", frame=f)
+
+    def _eyelight(self):
+        """A soft light that travels with the camera on medium and closer shots (off on wider ones),
+        slightly to the key side and above the lens, so the subject's face reads in every place. Its
+        power scales with distance so it lights the face the same on every shot and falls off fast
+        behind it. Never seen by the camera or in reflections."""
+        s = self.p.get("eyelight", 0)
+        if not s:
+            return
+        S = self.S
+        ld = bpy.data.lights.new("film_eyelight", "AREA")
+        ld.shape = "DISK"; ld.color = (1.0, 0.93, 0.84)
+        if hasattr(ld, "use_shadow"):
+            ld.use_shadow = True
+        o = bpy.data.objects.new("film_eyelight", ld)
+        S.collection.objects.link(o)
+        for attr in ("visible_camera", "visible_glossy", "visible_transmission"):
+            if hasattr(o, attr):
+                setattr(o, attr, False)
+        # light linking: the eye light lights only the characters the shots frame, never the place
+        rec = bpy.data.collections.new("film_eyelight_receivers")
+        seen = set()
+
+        def add(x):
+            if x.name in seen:
+                return
+            seen.add(x.name)
+            if x.type in ("MESH", "CURVE", "FONT", "SURFACE", "META"):
+                rec.objects.link(x)
+            for ch in x.children:
+                add(ch)
+        for sh in self.shots:
+            if hasattr(sh.subject, "g"):                     # characters only, never a prop or the set
+                add(sh.subject.g)
+        try:
+            if not rec.objects:
+                raise ValueError("no characters")
+            o.light_linking.receiver_collection = rec
+        except (AttributeError, ValueError):
+            # no light linking or nothing to link: no eye light at all, so it never lights the place
+            bpy.data.collections.remove(rec)
+            bpy.data.objects.remove(o)
+            bpy.data.lights.remove(ld)
+            return
+        prev_rot = None
+        for i, sh in enumerate(self.shots):
+            on = sh.size in ("medium", "close", "ecu") and hasattr(sh.subject, "g") and sh.angle != "top"
+            for f in range(sh.f0, sh.f1 + 1):
+                if f != sh.f0 and f != sh.f1 and (f - sh.f0) % 3:
+                    continue          # key every 3rd frame (and both ends); the light moves slowly
+                if f not in self._path:
+                    continue
+                cam, eye, _ = self._path[f]          # the camera and where it focuses (the face)
+                to = (eye - cam)
+                dist = max(to.length, 0.3)
+                fwd = to.normalized()
+                right = fwd.cross(UP)
+                right = right.normalized() if right.length > 1e-4 else Vector((1, 0, 0))
+                side = 1 if i % 2 == 0 else -1
+                pos = cam + right * side * dist * 0.35 + UP * dist * 0.22 + fwd * dist * 0.15
+                o.location = pos
+                q = (eye - pos).to_track_quat("-Z", "Y")
+                rot = q.to_euler("XYZ", prev_rot) if prev_rot else q.to_euler("XYZ")
+                o.rotation_euler = rot; prev_rot = rot
+                ld.size = 0.5 * dist
+                ld.energy = (s * EYELIGHT_W * (eye - pos).length ** 2) if on else 0.0
+                o.keyframe_insert("location", frame=f); o.keyframe_insert("rotation_euler", frame=f)
+                ld.keyframe_insert("energy", frame=f); ld.keyframe_insert("size", frame=f)
+        for idb in (ld, o):
+            if not (idb.animation_data and idb.animation_data.action):
+                continue
+            for fc in _fcurves(idb.animation_data.action):
+                for kp in fc.keyframe_points:
+                    kp.interpolation = "LINEAR"   # keys sit on both sides of every cut, so it switches cleanly
 
     def _apply(self, i):
         if self._state == i:
@@ -522,6 +898,70 @@ class Director:
                 acc += a[yi][:, xi]
             return acc / n
 
+        def soft(a, r):                # separable box blur, three passes (close to a gaussian)
+            r = int(r)
+            if r < 1:
+                return a
+            out = a
+            for ax in (0, 1):
+                for _ in range(3):
+                    c = np.cumsum(np.pad(out, [(r + 1, r) if k == ax else (0, 0) for k in range(out.ndim)], mode="edge"), axis=ax)
+                    n = out.shape[ax]
+                    hi = np.take(c, np.arange(2 * r + 1, 2 * r + 1 + n), axis=ax)
+                    lo = np.take(c, np.arange(0, n), axis=ax)
+                    out = (hi - lo) / (2 * r + 1)
+            return out
+
+        amt, split, streak_c, leak_c = self.p["flash"]
+        streak_c, leak_c = np.array(streak_c, np.float32), np.array(leak_c, np.float32)
+
+        def small(a):                  # quarter size (effects are soft, so cheap)
+            return a[::4, ::4, :3]
+
+        def big(q, h, w):
+            return np.repeat(np.repeat(q, 4, axis=0), 4, axis=1)[:h, :w]
+
+        def hit(a, k, st):
+            """Lens streak + bloom pulse + colour split. k: 1 at the hit, decaying."""
+            h, w = a.shape[:2]
+            q = small(a)
+            lum = q @ np.array([0.2126, 0.7152, 0.0722], np.float32)
+            hot = np.clip((lum - 0.55) / 0.45, 0, 1)[..., None] * q
+            streak = soft_axis(hot, w // 4 * 0.12, 1)                       # long horizontal streak
+            streak = soft_axis(streak, 1, 0)
+            glow = soft(hot, w // 4 * 0.03)
+            add = streak * streak_c * (2.2 * k) + glow * (0.6 * k)
+            out = a.copy()
+            out[..., :3] = 1 - (1 - out[..., :3]) * (1 - np.clip(big(add * amt * st, h, w), 0, 1))  # screen
+            px = int(round(w * 0.006 * split * st * k ** 1.5))
+            if px:
+                out[..., 0] = np.roll(out[..., 0], px, axis=1)
+                out[..., 2] = np.roll(out[..., 2], -px, axis=1)
+            return out
+
+        def leak(a, u, k):
+            """A soft coloured light leak drifting down one edge. u: 0..1 through it, k: strength."""
+            h, w = a.shape[:2]
+            qh, qw = (h + 3) // 4, (w + 3) // 4
+            y = np.linspace(0, 1, qh, dtype=np.float32)[:, None]
+            x = np.linspace(0, 1, qw, dtype=np.float32)[None, :]
+            cy = 0.85 - 0.5 * u                     # rows are bottom-up: starts high, drifts down
+            g = np.exp(-((x - 0.02) ** 2) / 0.05 - ((y - cy) ** 2) / 0.09)[..., None] * leak_c
+            out = a.copy()
+            out[..., :3] = 1 - (1 - out[..., :3]) * (1 - np.clip(big(g * 0.55 * amt * k, h, w), 0, 1))
+            return out
+
+        def soft_axis(a, r, ax):       # box blur along one axis, three passes
+            r = int(r)
+            if r < 1:
+                return a
+            out = a
+            for _ in range(3):
+                c = np.cumsum(np.pad(out, [(r + 1, r) if k == ax else (0, 0) for k in range(out.ndim)], mode="edge"), axis=ax)
+                n = out.shape[ax]
+                out = (np.take(c, np.arange(2 * r + 1, 2 * r + 1 + n), axis=ax) - np.take(c, np.arange(0, n), axis=ax)) / (2 * r + 1)
+            return out
+
         def apply(base, f):
             for kind, a, b, s in fx:
                 if not a <= f <= b:
@@ -534,6 +974,19 @@ class Director:
                     base = zoom(base, 0.12 * k ** 2)
                 elif kind == "dip":
                     base = base.copy(); base[..., :3] *= (1 - k) ** 1.5
+                elif kind == "defocus":
+                    base = soft(base, base.shape[1] * 0.012 * k ** 1.4)
+                elif kind == "blast":       # the explosion's radial blur, gone in ~0.25 s
+                    base = zoom(base, 0.09 * (1 - (f - a) / 8) ** 2)
+                elif kind == "white":       # the hook's one white bang (at most one in the first 2.5 s)
+                    w = s * (1 - min(1.0, (f - a) / 12)) ** 1.6       # full on the hit, fades out in ~0.4 s
+                    base = base.copy()
+                    base[..., :3] = base[..., :3] * (1 - w) + np.array((1.0, 0.95, 0.82), np.float32) * w
+                elif kind == "hit" and amt > 0:
+                    base = hit(base, math.exp(-(f - a) / 3.2), s)
+                elif kind == "leak" and amt > 0:
+                    u = (f - a) / max(1, b - a)
+                    base = leak(base, u, math.sin(math.pi * u) ** 1.2 * s)
             return base
 
         try:
@@ -581,6 +1034,39 @@ class Director:
                 problems.append(f"shot at {sh.t0}s is only {ln:.2f}s (too short to read; at least 0.7 s)")
             if ln > 7 and sh.move == "static":
                 problems.append(f"static shot at {sh.t0}s holds {ln:.1f}s (give it a move or split it)")
+        # retention: the opening, rhythm and a re-hook in the middle (cheap to fix, costly to miss)
+        f0 = shots[0]
+        if f0.size == "establishing" and not f0.pos:
+            problems.append("the first shot is an establishing shot: open on the subject (wide or closer) so the "
+                            "viewer knows what the Reel is about in the first second")
+        first_len = (f0.f1 - f0.f0 + 1) / FPS
+        if len(shots) > 1 and first_len > 4.2:
+            problems.append(f"the first shot holds {first_len:.1f}s: cut by about 3.5 s (the hook needs a second look "
+                            f"in a new framing before the viewer decides to stay)")
+        for a, b, c in zip(shots, shots[1:], shots[2:]):
+            if a.size == b.size == c.size:
+                problems.append(f"three {a.size} shots in a row from {a.t0}s: change the shot size")
+            if a.move == b.move == c.move and a.move != "static":
+                notes.append(f"three {a.move} shots in a row from {a.t0}s: vary the move")
+        for sh in shots:
+            ln = (sh.f1 - sh.f0 + 1) / FPS
+            if 6.5 < ln <= 7 or (ln > 7 and sh.move != "static"):
+                problems.append(f"shot at {sh.t0}s holds {ln:.1f}s: split it (a new framing every 2-4 s keeps viewers)")
+        if dur >= 12 and len(shots) > 3:
+            idx = {s: k for k, s in enumerate(ORDER)}
+            strong = {"low", "worm", "high", "top"}
+
+            def interrupt(a, b):
+                return (a.place != b.place or abs(idx[a.size] - idx[b.size]) >= 2
+                        or (b.angle in strong and b.angle != a.angle) or b.into in ("smash", "push", "whip_left", "whip_right", "whip"))
+            mids = [b for a, b in zip(shots, shots[1:]) if 0.3 * dur <= b.t0 <= 0.72 * dur and interrupt(a, b)]
+            if not mids:
+                problems.append(f"no re-hook between {0.3 * dur:.0f}s and {0.72 * dur:.0f}s: put one pattern interrupt "
+                                f"there (a new place, a jump of two shot sizes, a strong low/high/top angle or a smash/push cut)")
+        if len({s.angle for s in shots}) < 2:
+            notes.append("every shot uses the same angle: use low or high where the story's power shifts")
+        if shots[-1].place != f0.place:
+            notes.append("the last shot is not in the first place: a loop ending (last shot matching the first) helps rewatches")
         fast = [(v, i) for v, i in speeds if v > 70]
         if fast:
             v, i = max(fast)
@@ -590,8 +1076,9 @@ class Director:
                                "build_s": getattr(p, "build_s", 0)}
                            for n, p in self.places.items()},
                 "shots": [{"t0": s.t0, "t1": s.t1, "place": s.place, "size": s.size, "angle": s.angle,
-                           "move": s.move, "into": s.into, "lens": s.lens_used, "fstop": s.fstop_used,
+                           "move": s.move, "into": s.into, "open": s.open, "lens": s.lens_used, "fstop": s.fstop_used,
                            "note": s.note} for s in shots],
+                "hook": [round((h - 1) / FPS, 2) for h in getattr(self, "hook_frames", [])],
                 "check": "PASS" if not problems else "FAIL", "problems": problems, "notes": notes}
         try:
             with open(os.path.join(os.getcwd(), "film.json"), "w") as fh:
@@ -601,4 +1088,6 @@ class Director:
         print(f"FILM {len(shots)} shots, places: " + ", ".join(f"{n} {on.get(n, 0):.1f}s" for n in self.places), flush=True)
         for s in shots:
             print(f"FILM  {s.t0:5.1f}-{s.t1:5.1f}s  {s.place:<14} {s.size:<12} {s.angle:<5} {s.move:<22} in:{s.into}", flush=True)
+        for n in notes:
+            print("FILM_NOTE", n, flush=True)
         print("FILM_CHECK", plan["check"] + ("" if not problems else ": " + " | ".join(problems)), flush=True)
