@@ -963,7 +963,13 @@ class Director:
                         dist = (loc - o).length
                         layers[0 if dist < 0.6 * d else 1 if dist < 1.7 * d else 2] += 1
                 tot = bare + dressed + void + surf
-                if not tot:
+                if hidden_by > 0.12 * max(1, seen + hidden_by) and hidden_by >= 3:
+                    problems.append(f"foreground hides the subject in the {sh.size} shot at {sh.t0}s ({sh.place!r}): "
+                                    f"{hidden_by / (seen + hidden_by):.0%} of the character is behind {', '.join(sorted(blockers, key=blockers.get)[::-1][:3])} near the lens. "
+                                    f"Foreground pieces frame the subject from the edge of the frame; move them aside")
+                if not tot:                        # the lens sees only characters: nothing to score as set
+                    self.set_report.append({"t0": sh.t0, "place": sh.place, "size": sh.size, "score": 1.0, "layers": 0,
+                                            "subject_hidden": round(hidden_by / max(1, seen + hidden_by), 2)})
                     continue
                 share = (dressed + 0.5 * surf + 0.25 * void) / tot   # open sky counts a little (an exterior needs some)
                 lay = sum(1 for k in layers if dressed and k / max(1, dressed) >= 0.06 and k >= 4)
@@ -977,10 +983,6 @@ class Director:
                     problems.append(f"thin set in the {sh.size} shot at {sh.t0}s ({sh.place!r}): set score {share:.0%} (needs {need:.0%}): "
                                     f"{dressed / tot:.0%} of the frame is props/structure, {bare / tot:.0%} plain floor/wall, {void / tot:.0%} empty sky/void). Dress what this "
                                     f"lens sees: props and structure around the subject, a busy back wall or street, something near the lens")
-                if hidden_by > 0.12 * max(1, seen + hidden_by) and hidden_by >= 3:
-                    problems.append(f"foreground hides the subject in the {sh.size} shot at {sh.t0}s ({sh.place!r}): "
-                                    f"{hidden_by / (seen + hidden_by):.0%} of the character is behind {', '.join(sorted(blockers, key=blockers.get)[::-1][:3])} near the lens. "
-                                    f"Foreground pieces frame the subject from the edge of the frame; move them aside")
                 elif wide and lay < 2:
                     notes.append(f"flat set in the {sh.size} shot at {sh.t0}s ({sh.place!r}): its dressing sits in one depth "
                                  f"layer; add a foreground piece near the lens or detail far behind the subject")
