@@ -50,6 +50,36 @@ def vcol_mat(rough=0.6, emit=0.0):
     return m
 
 
+def wind(o, strength=0.32, speed=0.6):
+    """A steady breeze through a faceted mesh's "sway" vertices: a slow cloud texture rolling past
+    displaces them (tree tops most, trunks not at all). Keyframed linearly, the same on every machine."""
+    tex = bpy.data.textures.new("wind", "CLOUDS"); tex.noise_scale = 6.0; tex.noise_depth = 1
+    drift = kit.empty((0, 0, 0), "wind_drift")
+    frames = bpy.context.scene.frame_end
+    for axis, mid in (("X", 0), ("Y", 1)):
+        md = o.modifiers.new("wind" + axis, "DISPLACE"); md.texture = tex; md.direction = axis
+        md.vertex_group = "sway"; md.strength = strength * (1 if axis == "X" else 0.6); md.mid_level = 0.5
+        md.texture_coords = "OBJECT"; md.texture_coords_object = drift
+    try:
+        o.cycles.use_deform_motion = False   # a slow breeze needs no deformation blur (keeps the render cost down)
+    except AttributeError:
+        pass
+    drift.location = (0, 0, 0); drift.keyframe_insert("location", frame=1)
+    drift.location = (frames / 30 * speed * 2.0, frames / 30 * speed, 0); drift.keyframe_insert("location", frame=frames)
+    for fc in _curves(drift):
+        for kp in fc.keyframe_points:
+            kp.interpolation = "LINEAR"
+    return drift
+
+
+def _curves(o):
+    act = o.animation_data.action
+    try:
+        return list(act.fcurves)
+    except AttributeError:
+        return [fc for layer in act.layers for strip in layer.strips for bag in strip.channelbags for fc in bag.fcurves]
+
+
 def tri_mesh(bm, colour, name="facets", rough=0.6, emit=0.0, var=0.12):
     """Turn a bmesh into a faceted object: triangulated, flat shaded, each face its own colour
     (colour(face_centre) -> hex or BOLD name) with a random brightness step of +-var."""
@@ -217,6 +247,7 @@ class Facets:
     def __init__(self, var=0.1):
         self.bm = bmesh.new(); self.var = var
         self.col = self.bm.loops.layers.float_color.new("shade")
+        self.dl = self.bm.verts.layers.deform.verify(); self.swaying = False
 
     def _paint(self, verts, col, var=None):
         faces = {f for v in verts for f in v.link_faces}
@@ -266,12 +297,23 @@ class Facets:
                     for l in f.loops:
                         l[self.col] = cc
 
+    def sway(self, faces, base, h, amount=1.0):
+        """Mark these faces to move in the wind: nothing at the base, most at the top (trees, grass)."""
+        self.swaying = True
+        for v in {v for f in faces for v in f.verts}:
+            w = min(max((v.co.z - base) / max(h, 1e-3), 0.0), 1.0) ** 1.5 * amount
+            v[self.dl][0] = max(v[self.dl].get(0, 0.0), w)
+
     def flush(self, name="world", rough=0.75):
+        sway = self.swaying
         me = bpy.data.meshes.new(name); self.bm.to_mesh(me); self.bm.free()
         for p in me.polygons:
             p.use_smooth = False
         o = bpy.data.objects.new(name, me); bpy.context.scene.collection.objects.link(o)
         me.materials.append(vcol_mat(rough))
+        if sway:
+            o.vertex_groups.new(name="sway")
+            wind(o)
         return o
 
 
@@ -305,7 +347,7 @@ def pine(F, loc, h=4.0, tiers=3, col=None):
     F.cone((x, y, z + h * 0.12), h * 0.05, h * 0.04, h * 0.24, "trunk", 5)
     for k in range(tiers):
         r = h * (0.3 - k * 0.07); zz = z + h * (0.32 + k * 0.22)
-        F.cone((x, y, zz), r, 0.0, h * 0.42, col, 6, rz=random.uniform(0, 1))
+        F.sway(F.cone((x, y, zz), r, 0.0, h * 0.42, col, 6, rz=random.uniform(0, 1)), z, h, 0.6)
 
 
 def leaf_tree(F, loc, h=3.0, col=None):
@@ -313,9 +355,9 @@ def leaf_tree(F, loc, h=3.0, col=None):
     x, y, z = loc
     col = col or random.choice((["gold_leaf"], ["orange_leaf"], ["gold_leaf", "orange_leaf"]))
     F.cone((x, y, z + h * 0.25), h * 0.05, h * 0.035, h * 0.5, "trunk", 5)
-    F.ico((x, y, z + h * 0.65), h * 0.28, col, 1, 0.2)
+    F.sway(F.ico((x, y, z + h * 0.65), h * 0.28, col, 1, 0.2), z, h, 0.8)
     if random.random() < 0.6:
-        F.ico((x + h * 0.15, y, z + h * 0.82), h * 0.18, col, 1, 0.2)
+        F.sway(F.ico((x + h * 0.15, y, z + h * 0.82), h * 0.18, col, 1, 0.2), z, h, 0.8)
 
 
 def rock(F, loc, r=1.0, col=None, flat=0.7):
@@ -368,6 +410,9 @@ def water(loc=(0, -6, -0.25), size=(80, 16), col="3E7F86"):
     nt.links.new(tc.outputs["Object"], mp.inputs["Vector"]); nt.links.new(mp.outputs["Vector"], n.inputs["Vector"])
     bp = nt.nodes.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = 0.08
     nt.links.new(n.outputs["Fac"], bp.inputs["Height"]); nt.links.new(bp.outputs["Normal"], b.inputs["Normal"])
+    frames = bpy.context.scene.frame_end                 # the ripples drift slowly with the breeze
+    kit.key(mp.inputs["Location"], "default_value", 1, (0, 0, 0))
+    kit.key(mp.inputs["Location"], "default_value", frames, (frames / 30 * 0.12, frames / 30 * 0.05, frames / 30 * 0.2))
     return kit.plane(loc, size, m)
 
 
@@ -411,8 +456,8 @@ def tuft(F, loc, h=0.35, col=None):
     x, y, z = loc
     for k in range(random.randint(3, 5)):
         a = random.uniform(0, 2 * math.pi)
-        F.cone((x + math.cos(a) * 0.06, y + math.sin(a) * 0.06, z + h / 2), 0.05, 0.0, h * random.uniform(0.7, 1.2),
-               col or random.choice(("grass2", "pine2", "meadow")), 3, rz=a, tilt=(math.cos(a) * 0.35, math.sin(a) * 0.35))
+        F.sway(F.cone((x + math.cos(a) * 0.06, y + math.sin(a) * 0.06, z + h / 2), 0.05, 0.0, h * random.uniform(0.7, 1.2),
+                      col or random.choice(("grass2", "pine2", "meadow")), 3, rz=a, tilt=(math.cos(a) * 0.35, math.sin(a) * 0.35)), z, h, 0.5)
 
 
 def flower(F, loc, col=None):
