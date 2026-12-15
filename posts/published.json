@@ -1305,5 +1305,28 @@
     "forced": false,
     "run_id": "49232600430",
     "at": "2026-12-14T08:36:14+00:00"
+  },
+  {
+    "day": "2026-12-15",
+    "folder": "2026-12-15_064256",
+    "topic": "A first salary of \u20b930,000 as a movie trailer: split it into three jars (50/30/20) before the Flash Sale strikes",
+    "template": "reel",
+    "hook": "THIS MONTH\u2026 ONE SALARY.",
+    "content_type": "worked example with numbers",
+    "angle": "educational",
+    "slot": "midday",
+    "post_time": "12:30",
+    "local_day": "2026-12-15",
+    "format": "reel",
+    "reel_genre": "trailer-parody",
+    "reel_visual_style": "coin-city",
+    "reel_style_by": "genre",
+    "reel_engine": "blender",
+    "reel_director": "claude",
+    "reel_format": "Movie trailer parody, before and after: no plan means gone by the 12th, the three-jar split means the sale can only reach the fun jar",
+    "media_id": "18646743646024884",
+    "forced": false,
+    "run_id": "49480864357",
+    "at": "2026-12-15T08:01:49+00:00"
   }
 ]

@@ -1,14 +1,14 @@
 {
   "day": "2026-12-15",
   "folder": "2026-12-15_064256",
-  "topic": "A first salary of ₹30,000 as a movie trailer: split it into three jars (50/30/20) before the Flash Sale strikes",
+  "topic": "A first salary of \u20b930,000 as a movie trailer: split it into three jars (50/30/20) before the Flash Sale strikes",
   "template": "reel",
   "content_type": "worked example with numbers",
   "hook_style": null,
   "topic_area": null,
   "angle": "educational",
   "format": "reel",
-  "hook": "THIS MONTH… ONE SALARY.",
+  "hook": "THIS MONTH\u2026 ONE SALARY.",
   "local_day": "2026-12-15",
   "reel_genre": "trailer-parody",
   "reel_visual_style": "coin-city",
@@ -28,7 +28,7 @@
     "style": "3D Coin City (the style set for this genre)",
     "idea": "Claude invents a new Reel in the genre 'Movie trailer parody' (taking turns (the genre used least recently))"
   },
-  "caption": "Which money movie have you lived: A) 'Gone by the 12th' or B) 'The Three Jars'? 🎬\nMade-up trailer: a ₹30,000 first salary is 30 coins of ₹1,000. With no plan, a flash sale takes it all. Split first, the common 50/30/20 rule of thumb: ₹15,000 for rent and groceries, ₹9,000 for outings and food apps, ₹6,000 saved for later. The sale can only reach the fun jar.\n50/30/20 is a general rule of thumb for learning, not personal advice. Comment A or B. Follow RXT for better financial health.\n#RXT #FinancialHealth #BudgetingBasics #FirstSalary #MoneyTips\n\nEducational content only. This is not personalised financial advice.",
+  "caption": "Which money movie have you lived: A) 'Gone by the 12th' or B) 'The Three Jars'? \ud83c\udfac\nMade-up trailer: a \u20b930,000 first salary is 30 coins of \u20b91,000. With no plan, a flash sale takes it all. Split first, the common 50/30/20 rule of thumb: \u20b915,000 for rent and groceries, \u20b99,000 for outings and food apps, \u20b96,000 saved for later. The sale can only reach the fun jar.\n50/30/20 is a general rule of thumb for learning, not personal advice. Comment A or B. Follow RXT for better financial health.\n#RXT #FinancialHealth #BudgetingBasics #FirstSalary #MoneyTips\n\nEducational content only. This is not personalised financial advice.",
   "cover_ms": 1700,
   "render": {
     "duration": 24.0,
@@ -47,5 +47,5 @@
     "model": "sonnet"
   },
   "run_id": "49480864357",
-  "posted": false
+  "posted": true
 }
