@@ -95,6 +95,85 @@ def _m(col, rough=0.6, metal=0.0, bump=0.0):
     return kit.mat(col, rough, metal, bump=bump, scale=30) if bump else kit.mat(col, rough, metal)
 
 
+def _fab(col):
+    """Cloth (bags, washing, bundles): woven bump and sheen. Its name starts with "fabric", so the
+    style's batch gives it soft rounded edges instead of a box's crisp ones."""
+    if _style is not None and hasattr(_style, "fabric"):
+        return _style.fabric(col)
+    name = f"fabric_dress_{col}"
+    if name in bpy.data.materials:
+        return bpy.data.materials[name]
+    m = kit.mat(col, 0.92, bump=0.25, scale=140).copy(); m.name = name
+    b = m.node_tree.nodes["Principled BSDF"]
+    b.inputs["Sheen Weight"].default_value = 0.5; b.inputs["Sheen Roughness"].default_value = 0.4
+    return m
+
+
+def _card(col="A9875A"):
+    """Cardboard: matt, faint fibre bump."""
+    return _m(col, 0.88, bump=0.06)
+
+
+def _picture(rng, kind):
+    """What is inside a frame: a soft painted / photographed look (two colours blended by a noise or
+    voronoi pattern), never blank and never text."""
+    a, b = _pick(kind, rng), rng.choice(["E8D9B5", "7FA6B8", "3F5A3A", "B5523B", "D9CFC0", "2F4F6F"])
+    v = rng.randint(0, 3)
+    name = f"pic_{a}_{b}_{v}"
+    if name in bpy.data.materials:
+        return bpy.data.materials[name]
+    m = kit.mat(a, 0.5).copy(); m.name = name
+    nt = m.node_tree; L = nt.links.new; bs = nt.nodes["Principled BSDF"]
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    t = nt.nodes.new("ShaderNodeTexVoronoi" if v == 0 else "ShaderNodeTexNoise")
+    t.inputs["Scale"].default_value = (3, 2.5, 5, 9)[v]
+    if v:
+        t.inputs["Detail"].default_value = 4
+    L(tc.outputs["Object"], t.inputs["Vector"])
+    ramp = nt.nodes.new("ShaderNodeValToRGB")
+    ramp.color_ramp.elements[0].color = kit.rgb(a); ramp.color_ramp.elements[1].color = kit.rgb(b)
+    ramp.color_ramp.elements[0].position = 0.35; ramp.color_ramp.elements[1].position = 0.65
+    L(t.outputs["Distance" if v == 0 else "Fac"], ramp.inputs["Fac"])
+    L(ramp.outputs["Color"], bs.inputs["Base Color"])
+    return m
+
+
+def _carton(loc, size, rz, rng, col=None):
+    """A cardboard carton with a strip of packing tape over the top."""
+    x, y, z = loc; w, d, h = size
+    B.box(loc, size, _card(col or rng.choice(["A9875A", "B89668", "9C7A4E"])), rz=rz)
+    B.box((x, y, z + h / 2 + 0.002), (w * 1.002, 0.06, 0.004), _m("C8B48A", 0.35), rz=rz)
+
+
+def _crate(P, z, s, rz, rng):
+    """A slatted wooden crate (posts and slats with gaps, not a solid box)."""
+    wd = _m(rng.choice(["9C7A4E", "8A6A42", "A88A5E"]), 0.8, bump=0.12)
+    w, d, h = 0.6 * s, 0.45 * s, 0.4 * s
+    for a in (-1, 1):
+        for b in (-1, 1):
+            B.box(P(a * (w / 2 - 0.02 * s), b * (d / 2 - 0.02 * s), z + h / 2), (0.04 * s, 0.04 * s, h), wd, rz=rz)
+    for k in range(3):
+        zz = z + (0.07 + k * 0.13) * s
+        for b in (-1, 1):
+            B.box(P(0, b * d / 2, zz), (w, 0.015 * s, 0.09 * s), wd, rz=rz)
+        for a in (-1, 1):
+            B.box(P(a * w / 2, 0, zz), (0.015 * s, d, 0.09 * s), wd, rz=rz)
+    B.box(P(0, 0, z + 0.01 * s), (w * 0.95, d * 0.95, 0.02 * s), wd, rz=rz)
+    if rng.random() < 0.7:                                  # something in it: produce, bottles, rags
+        c = rng.choice(["C0392B", "D17F2E", "3C8D5A", "E3C16F"])
+        for k in range(rng.randint(4, 8)):
+            _ball(P(rng.uniform(-w / 3, w / 3), rng.uniform(-d / 3, d / 3), z + h * 0.8), 0.06 * s, _m(c, 0.5), 1)
+    return h
+
+
+def _bag(x, y, z, rz, col, rng, s=1.0):
+    """A cloth bag / sack slumped on the floor or hanging: soft body, a strap."""
+    w, d, h = rng.uniform(0.28, 0.42) * s, rng.uniform(0.16, 0.24) * s, rng.uniform(0.26, 0.36) * s
+    f = _fab(col)
+    B.box((x, y, z + h / 2), (w, d, h), f, bev=0.06 * s, rot=(rng.uniform(-0.12, 0.12), rng.uniform(-0.08, 0.08), rz))
+    _cyl((x, y, z + h + 0.03 * s), 0.1 * s, 0.025 * s, f, 10, rot=(math.pi / 2, 0, rz + math.pi / 2))   # strap loop
+
+
 def _pick(kind, rng):
     return rng.choice(PALETTE.get(kind, PALETTE["home"]))
 
@@ -130,8 +209,8 @@ def _item(P, x, z, depth, kind, rng, rz, room=0.3):
         return 2 * r + 0.02
     # a box / packet / small appliance
     w = rng.uniform(0.1, 0.3); h = rng.uniform(0.08, min(0.3, room)); d = rng.uniform(0.12, 0.25)
-    B.box(P(x + w / 2, depth, z + h / 2), (w, d, h), _m(col, 0.75), rz=rz)
-    if rng.random() < 0.3:
+    B.box(P(x + w / 2, depth, z + h / 2), (w, d, h), _card() if rng.random() < 0.35 else _m(col, 0.75), rz=rz)
+    if rng.random() < 0.5:
         B.box(P(x + w / 2, depth - d / 2 - 0.001, z + h * 0.6), (w * 0.7, 0.004, h * 0.3), _m("E8E2D0", 0.8), rz=rz)   # label
     return w + rng.uniform(0.01, 0.05)
 
@@ -221,7 +300,11 @@ def wall(x0, x1, y, kind="home", z0=0.3, z1=2.6, facing=-1, density=1.0, seed=No
                       (pw, 0.004, ph), _m(rng.choice(["F5F1E6", "E8E2D0", "E89A9A", "9ACBE6"]), 0.8))
         elif t < 0.75:                                                       # a framed picture / mirror (blank)
             B.box((cx, y + off, cz), (fw + 0.05, 0.03, fh + 0.05), _m(rng.choice(["2A211B", "8A7F6A", "F4F1EA"]), 0.5))
-            B.box((cx, y + off * 1.8, cz), (fw, 0.01, fh), _m(_pick(kind, rng), 0.6 if rng.random() < 0.7 else 0.08))
+            if rng.random() < 0.8:                                           # a picture: a painting / family photo
+                B.box((cx, y + off * 1.6, cz), (fw * 0.97, 0.01, fh * 0.97), _m("EDE6D6", 0.8))   # the mount
+                B.box((cx, y + off * 2.0, cz), (fw * 0.82, 0.01, fh * 0.82), _picture(rng, kind))
+            else:                                                            # a mirror
+                B.box((cx, y + off * 1.8, cz), (fw, 0.01, fh), _m("B8BCC0", 0.04, 1.0))
         elif t < 0.88:                                                       # a small wall shelf with things
             B.box((cx, y + off * 6, cz), (fw + 0.2, 0.2, 0.025), _m("6B4226", 0.55))
             P = _frame((cx, y + off * 6, cz + 0.013), 0.0)
@@ -233,7 +316,7 @@ def wall(x0, x1, y, kind="home", z0=0.3, z1=2.6, facing=-1, density=1.0, seed=No
                 hx = cx - fw / 2 + j * 0.18
                 _cyl((hx, y + off * 3, cz + 0.1), 0.012, 0.08, dark, 6, rot=(math.pi / 2, 0, 0))
                 if rng.random() < 0.7:
-                    B.box((hx, y + off * 5, cz - 0.12), (0.16, 0.05, 0.3), _m(_pick(kind, rng), 0.85), rot=(0, rng.uniform(-0.1, 0.1), 0))
+                    B.box((hx, y + off * 5, cz - 0.12), (0.16, 0.06, 0.3), _fab(_pick(kind, rng)), bev=0.03, rot=(0, rng.uniform(-0.1, 0.1), 0))
     if kind in ("home", "office", "kitchen") and rng.random() < 0.8:          # a clock and a calendar (no numbers)
         cx = rng.uniform(x0 + 0.4, x1 - 0.4)
         _cyl((cx, y + off, z1 - 0.15), 0.15, 0.04, _m("F5F1E6", 0.4), 20, rot=(math.pi / 2, 0, 0))
@@ -265,9 +348,11 @@ def floor(area, kind="home", n=None, keep=(), seed=None):
             h = 0
             for j in range(rng.randint(1, 3)):
                 s = rng.uniform(0.35, 0.55)
-                B.box((x + rng.uniform(-0.04, 0.04), y, h + s * 0.35), (s, s * 0.8, s * 0.7),
-                      _m(rng.choice(["B08A5A", "9C7A4E", col]), 0.85), rz=rz + rng.uniform(-0.15, 0.15))
-                h += s * 0.7
+                if rng.random() < 0.6:
+                    _carton((x + rng.uniform(-0.04, 0.04), y, h + s * 0.35), (s, s * 0.8, s * 0.7), rz + rng.uniform(-0.15, 0.15), rng)
+                    h += s * 0.7
+                else:
+                    h += _crate(_frame((x, y, 0), rz), h, s / 0.6, rz, rng)
         elif kind in ("home", "kitchen") and t < 0.35:                      # a bucket / a steel pot / slippers
             if rng.random() < 0.5:
                 _cyl((x, y, 0.15), 0.17, 0.3, _m(col, 0.5), 14, r2=0.14)
@@ -275,7 +360,7 @@ def floor(area, kind="home", n=None, keep=(), seed=None):
                 for j in (-1, 1):
                     B.box((x + j * 0.06, y, 0.02), (0.1, 0.26, 0.03), _m(col, 0.7), rz=rz)
         elif t < 0.7:                                                       # a bag / a bundle / a basket
-            B.box((x, y, 0.16), (rng.uniform(0.3, 0.45), 0.22, 0.32), _m(col, 0.85), rz=rz)
+            _bag(x, y, 0, rz, col, rng)
         elif t < 0.85 and kind in ("home", "office", "studio"):             # a stool / a small side table
             _cyl((x, y, 0.42), 0.18, 0.04, _m("6B4226", 0.5), 16)
             for j in range(3):
@@ -308,8 +393,18 @@ def overhead(x0, x1, y, z, kind="bulbs", n=None, sag=0.35, y1=None, seed=None):
         elif kind == "bunting":
             c = rng.choice(PALETTE["shop"])
             B.box(tuple(p - Vector((0, 0, 0.1))), (0.16, 0.005, 0.18), _m(c, 0.8), rot=(0, math.pi / 4, 0))
-        elif kind == "washing" and rng.random() < 0.8:
-            B.box(tuple(p - Vector((0, 0, 0.3))), (rng.uniform(0.2, 0.45), 0.01, rng.uniform(0.3, 0.6)), _m(_pick("home", rng), 0.9))
+        elif kind == "washing" and rng.random() < 0.75:                     # shirts, towels, a dupatta: small, cloth
+            f = _fab(rng.choice(["F2EFE8", "7A8C99", "B5523B", "2F4F6F", "D9CFC0", "5A6B4A", "C9B27A", "8E2F2F"]))
+            t = rng.random(); x, yy, z = p
+            tilt = (0, rng.uniform(-0.08, 0.08), 0)
+            if t < 0.45:                                                  # a shirt: body + sleeves
+                B.box((x, yy, z - 0.2), (0.26, 0.012, 0.34), f, rot=tilt)
+                for j in (-1, 1):
+                    B.box((x + j * 0.16, yy, z - 0.1), (0.1, 0.012, 0.14), f, rot=(0, j * 0.6, 0))
+            elif t < 0.8:                                                 # a towel folded over the line
+                B.box((x, yy, z - 0.16), (rng.uniform(0.22, 0.32), 0.012, 0.3), f, rot=tilt)
+            else:                                                         # a long dupatta / sari length
+                B.box((x, yy, z - 0.35), (0.16, 0.01, 0.68), f, rot=tilt)
 
 
 def backdrop(y, width=60, kind="city", x=0.0, z0=0.0, rows=3, night=True, scale=1.0, seed=None):
@@ -371,9 +466,8 @@ def near(loc, kind="plant", rz=0.0, s=1.0, seed=None):
             B.box(P((-1.2 + k * 0.3) * s, 0, 0.5 * s), (0.025, 0.025, 1.0 * s), mm, rz=rz)
     elif kind == "crates":
         h = 0
-        for j in range(3):
-            B.box(P(rng.uniform(-0.05, 0.05), 0, h + 0.2 * s), (0.6 * s, 0.45 * s, 0.4 * s), _m("9C7A4E", 0.85), rz=rz + rng.uniform(-0.1, 0.1))
-            h += 0.4 * s
+        for j in range(2):
+            h += _crate(_frame(P(rng.uniform(-0.05, 0.05), 0, 0), rz + rng.uniform(-0.1, 0.1)), h, s, rz + rng.uniform(-0.1, 0.1), rng)
     elif kind == "curtain_edge":
         for k in range(5):
             _cyl(P(k * 0.07, 0, 1.4 * s), 0.05, 2.8 * s, _m("8E2F2F", 0.9), 8)
