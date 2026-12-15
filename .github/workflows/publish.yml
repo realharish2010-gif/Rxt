@@ -6,6 +6,10 @@ on:
         description: "Publish even if this slot (or today's limit) is already used"
         type: boolean
         default: false
+      folder:
+        description: "The draft's posts/ folder: publish only if posts/latest.json is still this draft (empty = whatever is latest)"
+        type: string
+        default: ""
 permissions:
   contents: write
   actions: read  # to fetch a Reel's video from the run that made it
@@ -28,7 +32,9 @@ jobs:
       - name: Is the latest post a Reel?
         id: latest
         run: |
-          python -c "import json; p = json.load(open('posts/latest.json')); print('run_id=' + (p.get('run_id') or '') if p.get('format') == 'reel' else 'run_id=')" >> "$GITHUB_OUTPUT"
+          python -c "import json, os; p = json.load(open('posts/latest.json')); want = os.environ.get('PUBLISH_FOLDER', ''); same = not want or p.get('folder') == want; print('run_id=' + (p.get('run_id') or '') if p.get('format') == 'reel' and same else 'run_id=')" >> "$GITHUB_OUTPUT"
+        env:
+          PUBLISH_FOLDER: ${{ inputs.folder }}
       - name: Fetch the Reel video
         if: steps.latest.outputs.run_id != ''
         uses: actions/download-artifact@v4
@@ -44,6 +50,11 @@ jobs:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           FORCE_PUBLISH: ${{ inputs.force }}
+          PUBLISH_FOLDER: ${{ inputs.folder }}  # the exact draft approved on the dashboard
+      # the dashboard's Runs page looks for this step's name to say nothing was posted
+      - name: "Stopped: the draft changed, nothing was posted"
+        if: steps.publish.outputs.draft_changed != ''
+        run: echo "::warning::A newer post replaced the approved draft (${{ inputs.folder }}). Nothing was posted; check the new draft on the dashboard."
       - name: Save posted state
         run: |
           git config user.name "carousel-bot"

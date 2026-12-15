@@ -33,9 +33,11 @@ import learning
 from . import store
 
 FORMATS, OPPS = "trends/formats.json", "trends/opportunities.json"
-ACCOUNTS = [  # viral formats across niches, not just finance (Harish, 2026-12-13); edit in config intel.trend_accounts
+# viral formats across niches, not just finance (Harish, 2026-12-13); edit in config intel.trend_accounts.
+# 2026-12-15: "warikoo" was not an Instagram account (business discovery refused it); his handle is ankurwarikoo.
+ACCOUNTS = [
     "9gag", "ladbible", "unilad", "sarcastic_us", "ghantaa", "filtercopy", "bhuvan.bam22", "zakirkhan_208",
-    "kushakapila", "zachking", "khaby00", "mrbeast", "mkbhd", "dhruvrathee", "ishansharma7390", "warikoo",
+    "kushakapila", "zachking", "khaby00", "mrbeast", "mkbhd", "dhruvrathee", "ishansharma7390", "ankurwarikoo",
     "financewithsharan", "tanmaybhat",
 ]
 EXCLUDE = re.compile(r"(?i)\b(news|breaking|budget 20\d\d|rbi|sebi|repo rate|election|diwali|holi|christmas|"

@@ -43,6 +43,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: ${{ inputs.ref }}
+          persist-credentials: false  # runs Claude-written scene code; it needs no git access
       - uses: actions/setup-python@v5
         with:
           # 3.13 is for Blender's Python module (reels_blender.py); 3.12, listed last, stays the default

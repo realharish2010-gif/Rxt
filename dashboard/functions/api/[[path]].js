@@ -335,16 +335,24 @@ const routes = {
     const b = await body(request);
     const latest = await file(env, "posts/latest.json", { json: true, ttl: 0 });
     if (!latest || latest.posted) throw new HttpError(409, "there is no draft waiting to be published");
+    // Harish (2026-12-15): publish only the exact draft that was on screen. If a newer post replaced
+    // it, post nothing and hand the new draft back so the page can show it for a fresh look.
+    const folder = typeof b.folder === "string" ? b.folder : "";
+    if (!folder) throw new HttpError(409, "this page is out of date; reload it and check the draft again");
+    if (latest.folder !== folder) {
+      return json({ error: "a newer draft replaced the one you were looking at, so nothing was posted. Check the new one first.",
+        changed: true, latest: slimLatest(latest) }, 409);
+    }
     if (await recentlyTriggered(env, "publish")) throw new HttpError(409, "publishing was started less than 90 seconds ago");
     await markTriggered(env, "publish", 90);
     let run;
     try {
-      run = await dispatch(env, "publish", { force: String(b.force === true) });
+      run = await dispatch(env, "publish", { force: String(b.force === true), folder });
     } catch (e) {
       await clearTrigger(env, "publish");
       throw e;
     }
-    await record(env, session, "published the draft", { topic: latest.topic, slot: latest.slot || "", force: b.force === true, run: run?.id ? String(run.id) : "" });
+    await record(env, session, "published the draft", { topic: latest.topic, slot: latest.slot || "", folder, force: b.force === true, run: run?.id ? String(run.id) : "" });
     return json({ ok: true, run, started_at: new Date().toISOString() });
   },
 

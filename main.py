@@ -306,6 +306,10 @@ def queued_due():
 
 
 def generate():
+    # first, before anything Claude wrote can run: take the render helpers' token into this
+    # process only (render_farm.load_token; the step itself has no git credentials)
+    import render_farm
+    render_farm.load_token()
     restyling = bool(os.environ.get("RESTYLE", "").strip())
     if restyling and not load_restyle(os.environ["RESTYLE"]):
         # never fall back to a brand-new Reel (it could auto-publish something nobody asked for)
@@ -716,6 +720,17 @@ def publish():
     post = json.loads(LATEST.read_text())
     if post["posted"]:
         print("Latest carousel was already posted")
+        return
+    # Harish (2026-12-15): Publish on the dashboard sends the folder of the draft that was on screen.
+    # If a newer post replaced it before this run got here, post nothing: he checks the new one first.
+    want = os.environ.get("PUBLISH_FOLDER", "")
+    if want and post.get("folder") != want:
+        print(f"Not publishing: the approved draft was {want}, but the latest post is now "
+              f"{post.get('folder') or 'another one'}. Check the new draft on the dashboard.")
+        out = os.environ.get("GITHUB_OUTPUT")
+        if out:
+            with open(out, "a") as f:
+                f.write("draft_changed=1\n")
         return
     if marked_by_hand(post):
         print("This post was marked as posted on the dashboard (put on Instagram by hand), so it is not posted again")
