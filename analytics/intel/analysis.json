@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated_at": "2026-12-15T07:08:20+00:00",
+ "updated_at": "2026-12-15T08:02:31+00:00",
  "counts": {
   "reel": 39,
   "feed": 21
@@ -3055,29 +3055,44 @@
    "topic_cluster": "spending habits",
    "objective": "educate",
    "values": {
-    "3d": 1
+    "3d": 1,
+    "7d": 2
    },
-   "latest_checkpoint": "3d",
+   "latest_checkpoint": "7d",
    "latest": {
-    "reach": 1,
+    "reach": 2,
+    "likes": 1,
+    "comments": 0,
     "saved": 0,
     "shares": 0,
-    "likes": 1,
-    "comments": 0
+    "views": 7,
+    "total_interactions": 1,
+    "profile_visits": 0,
+    "profile_activity": 0,
+    "follows": 0,
+    "reposts": 0
    },
    "latest_status": {
     "reach": "measured",
+    "likes": "measured",
+    "comments": "measured",
     "saved": "measured",
     "shares": "measured",
-    "likes": "measured",
-    "comments": "measured"
+    "views": "measured",
+    "total_interactions": "measured",
+    "profile_visits": "measured",
+    "profile_activity": "measured",
+    "follows": "measured",
+    "reposts": "measured"
    },
    "derived": {
-    "engagement_rate": 1.0,
+    "engagement_rate": 0.5,
     "saves_per_1k_reach": 0.0,
-    "shares_per_1k_reach": 0.0
+    "shares_per_1k_reach": 0.0,
+    "visit_rate": 0.0,
+    "views_per_viewer": 3.5
    },
-   "legacy": true,
+   "legacy": false,
    "lift": {
     "3d": {
      "x": 0.4,
@@ -6340,5 +6355,5 @@
    "audience demographics (under 100 followers)"
   ]
  },
- "updated": "2026-12-15T07:08:20+00:00"
+ "updated": "2026-12-15T08:02:31+00:00"
 }

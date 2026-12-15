@@ -2437,6 +2437,37 @@
     "1d": {
      "status": "missed",
      "note": "no reading was taken in time"
+    },
+    "7d": {
+     "at": "2026-12-15T08:02:28+00:00",
+     "age_h": 168.3,
+     "metrics": {
+      "reach": 2,
+      "likes": 1,
+      "comments": 0,
+      "saved": 0,
+      "shares": 0,
+      "views": 7,
+      "total_interactions": 1,
+      "profile_visits": 0,
+      "profile_activity": 0,
+      "follows": 0,
+      "reposts": 0
+     },
+     "metric_status": {
+      "reach": "measured",
+      "likes": "measured",
+      "comments": "measured",
+      "saved": "measured",
+      "shares": "measured",
+      "views": "measured",
+      "total_interactions": "measured",
+      "profile_visits": "measured",
+      "profile_activity": "measured",
+      "follows": "measured",
+      "reposts": "measured"
+     },
+     "status": "done"
     }
    }
   },
@@ -3100,7 +3131,12 @@
      "status": "done"
     }
    }
+  },
+  "18646743646024884": {
+   "posted_at": "2026-12-15T08:01:44+00:00",
+   "kind": "reel",
+   "checkpoints": {}
   }
  },
- "updated": "2026-12-15T07:08:20+00:00"
+ "updated": "2026-12-15T08:02:29+00:00"
 }
