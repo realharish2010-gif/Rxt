@@ -648,7 +648,11 @@ class Director:
         self._apply(0)
         self._eyelight()
         self._install_fx()
-        self._set_check(problems, notes)
+        try:                                   # advisory: a failure here must never stop the Reel rendering
+            self._set_check(problems, notes)
+        except Exception as e:
+            import traceback; traceback.print_exc()
+            notes.append(f"set check did not complete ({type(e).__name__}: {e}); the set was not measured")
         self._report(problems, notes, speeds)
 
     def _opener(self, sh, c, t, ln, d, k):
@@ -969,13 +973,13 @@ class Director:
                                     f"Foreground pieces frame the subject from the edge of the frame; move them aside")
                 if not tot:                        # the lens sees only characters: nothing to score as set
                     self.set_report.append({"t0": sh.t0, "place": sh.place, "size": sh.size, "score": 1.0, "layers": 0,
-                                            "subject_hidden": round(hidden_by / max(1, seen + hidden_by), 2)})
+                                            "subject_hidden": round(hidden_by / max(1, seen + hidden_by), 2) if mine else None})
                     continue
                 share = (dressed + 0.5 * surf + 0.25 * void) / tot   # open sky counts a little (an exterior needs some)
                 lay = sum(1 for k in layers if dressed and k / max(1, dressed) >= 0.06 and k >= 4)
                 rep = {"t0": sh.t0, "place": sh.place, "size": sh.size, "score": round(share, 2), "dressed": round(dressed / tot, 2),
                        "textured": round(surf / tot, 2), "bare": round(bare / tot, 2), "void": round(void / tot, 2), "layers": lay,
-                       "subject_hidden": round(hidden_by / max(1, seen + hidden_by), 2)}
+                       "subject_hidden": round(hidden_by / max(1, seen + hidden_by), 2) if mine else None}   # None: a point subject, not measured
                 self.set_report.append(rep)
                 wide = sh.size in ("establishing", "wide", "full", "medium")
                 need = SET_NEED.get(self.style, SET_NEED["default"]) * (1 if wide else 0.6)
