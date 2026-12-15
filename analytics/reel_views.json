@@ -319,7 +319,9 @@
     "reel_visual_style": "coin-noir",
     "reel_format": "Scam exposed: a smooth stranger pitches, two red flags show, he gets caught in the act",
     "views_1d": 124,
-    "views_1d_age": 1.1
+    "views_1d_age": 1.1,
+    "views_7d": 128,
+    "views_7d_age": 7.1
   },
   "18045261791841866": {
     "media_id": "18045261791841866",
@@ -333,7 +335,9 @@
     "reel_visual_style": "coin-noir",
     "reel_format": "Money mystery: a noir detective case with three suspects, a clue and a fair twist",
     "views_1d": 239,
-    "views_1d_age": 1.1
+    "views_1d_age": 1.1,
+    "views_7d": 242,
+    "views_7d_age": 7.1
   },
   "17935801851162485": {
     "media_id": "17935801851162485",
@@ -347,7 +351,9 @@
     "reel_visual_style": "cinematic-real",
     "reel_format": "Relatable skit: two coin friends at a late-night eatery, a 'split equally' bill, a rewind-free 'next dinner' fix",
     "views_1d": 1420,
-    "views_1d_age": 1.2
+    "views_1d_age": 1.2,
+    "views_7d": 1423,
+    "views_7d_age": 7.2
   },
   "18105747578651656": {
     "media_id": "18105747578651656",
@@ -359,7 +365,9 @@
     "folder": "2026-12-08_005805",
     "source": "upload",
     "views_1d": 174,
-    "views_1d_age": 1.2
+    "views_1d_age": 1.2,
+    "views_7d": 175,
+    "views_7d_age": 7.2
   },
   "18124821218065305": {
     "media_id": "18124821218065305",

@@ -1,0 +1,84 @@
+{
+ "voice": "en-US-AndrewMultilingualNeural",
+ "duration": 24.0,
+ "lines": [
+  {
+   "t": 0.1,
+   "say": "This month...",
+   "seconds": 0.65,
+   "ends": 0.75
+  },
+  {
+   "t": 1.0,
+   "say": "One salary.",
+   "seconds": 0.75,
+   "ends": 1.75
+  },
+  {
+   "t": 2.0,
+   "say": "Thirty thousand rupees.",
+   "seconds": 1.38,
+   "ends": 3.38
+  },
+  {
+   "t": 3.55,
+   "say": "Last till the thirtieth.",
+   "seconds": 1.2,
+   "ends": 4.75
+  },
+  {
+   "t": 5.0,
+   "say": "But the Flash Sale wants it all.",
+   "seconds": 1.39,
+   "ends": 6.39
+  },
+  {
+   "t": 6.65,
+   "say": "Gone by the twelfth.",
+   "seconds": 0.89,
+   "ends": 7.54
+  },
+  {
+   "t": 7.75,
+   "say": "Split it first.",
+   "seconds": 0.79,
+   "ends": 8.54
+  },
+  {
+   "t": 8.9,
+   "say": "Fifteen thousand, rent. Nine thousand, fun. Six thousand, saved.",
+   "seconds": 4.54,
+   "ends": 13.44
+  },
+  {
+   "t": 13.6,
+   "say": "Sale again. Only the fun jar.",
+   "seconds": 1.9,
+   "ends": 15.5
+  },
+  {
+   "t": 15.7,
+   "say": "Day thirty. Still saved.",
+   "seconds": 2.01,
+   "ends": 17.71
+  },
+  {
+   "t": 17.95,
+   "say": "Coming soon, to your bank account.",
+   "seconds": 1.83,
+   "ends": 19.78
+  },
+  {
+   "t": 20.05,
+   "say": "Which movie have you lived?",
+   "seconds": 0.94,
+   "ends": 20.99
+  },
+  {
+   "t": 21.15,
+   "say": "Follow RXT for better financial health.",
+   "seconds": 2.64,
+   "ends": 23.79
+  }
+ ]
+}

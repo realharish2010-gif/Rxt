@@ -1098,5 +1098,25 @@
     "reel_format": "Scam exposed sting: a smooth buyer pitches, two red flags show, he is caught in the floodlight with the PAY request still open",
     "slot": "evening",
     "post_time": "21:00"
+  },
+  {
+    "day": "2026-12-15",
+    "topic": "A first salary of \u20b930,000 as a movie trailer: split it into three jars (50/30/20) before the Flash Sale strikes",
+    "template": "reel",
+    "content_type": "worked example with numbers",
+    "hook_style": null,
+    "topic_area": null,
+    "angle": "educational",
+    "format": "reel",
+    "hook": "THIS MONTH\u2026 ONE SALARY.",
+    "local_day": "2026-12-15",
+    "reel_genre": "trailer-parody",
+    "reel_visual_style": "coin-city",
+    "reel_style_by": "genre",
+    "reel_engine": "blender",
+    "reel_director": "claude",
+    "reel_format": "Movie trailer parody, before and after: no plan means gone by the 12th, the three-jar split means the sale can only reach the fun jar",
+    "slot": "midday",
+    "post_time": "12:30"
   }
 ]
