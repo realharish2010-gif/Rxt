@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated_at": "2026-12-15T02:08:30+00:00",
+ "updated_at": "2026-12-15T03:08:43+00:00",
  "counts": {
   "reel": 39,
   "feed": 21
@@ -2692,35 +2692,45 @@
    "objective": "entertain",
    "values": {
     "3d": 1421,
-    "1d": 1420
+    "1d": 1420,
+    "7d": 1423
    },
-   "latest_checkpoint": "3d",
+   "latest_checkpoint": "7d",
    "latest": {
-    "reach": 1188,
-    "saved": 0,
-    "shares": 0,
+    "views": 1423,
+    "reach": 1189,
     "likes": 8,
     "comments": 0,
-    "views": 1421,
-    "ig_reels_avg_watch_time": 12543
+    "saved": 0,
+    "shares": 0,
+    "ig_reels_avg_watch_time": 12536,
+    "total_interactions": 8,
+    "ig_reels_video_view_total_time": 14792574,
+    "reposts": 0,
+    "reels_skip_rate": 30.4
    },
    "latest_status": {
+    "views": "measured",
     "reach": "measured",
-    "saved": "measured",
-    "shares": "measured",
     "likes": "measured",
     "comments": "measured",
-    "views": "measured",
-    "ig_reels_avg_watch_time": "measured"
+    "saved": "measured",
+    "shares": "measured",
+    "ig_reels_avg_watch_time": "measured",
+    "total_interactions": "measured",
+    "ig_reels_video_view_total_time": "measured",
+    "reposts": "measured",
+    "reels_skip_rate": "measured"
    },
    "derived": {
     "engagement_rate": 0.0067,
     "saves_per_1k_reach": 0.0,
     "shares_per_1k_reach": 0.0,
     "watch_through": 0.529,
+    "hook_hold": 0.696,
     "views_per_viewer": 1.2
    },
-   "legacy": true,
+   "legacy": false,
    "lift": {
     "3d": {
      "x": 8.39,
@@ -2733,10 +2743,16 @@
      "baseline": 166.0,
      "n": 18,
      "log": 2.1411223156803456
+    },
+    "7d": {
+     "x": 8.35,
+     "baseline": 169.5,
+     "n": 20,
+     "log": 2.1224897952483497
     }
    },
-   "compare_at": "3d",
-   "score": 8.39
+   "compare_at": "7d",
+   "score": 8.35
   },
   {
    "media_id": "18045261791841866",
@@ -4048,14 +4064,14 @@
     {
      "n": 2,
      "raw": 1.87,
-     "estimate": 1.29,
+     "estimate": 1.28,
      "range80": [
       0.84,
       1.96
      ],
      "range95": [
       0.68,
-      2.45
+      2.44
      ],
      "direction": "better",
      "confidence": "low",
@@ -4406,7 +4422,7 @@
      ],
      "range95": [
       0.43,
-      1.56
+      1.55
      ],
      "direction": "worse",
      "confidence": "low",
@@ -4544,7 +4560,7 @@
      "raw": 0.83,
      "estimate": 0.86,
      "range80": [
-      0.67,
+      0.68,
       1.1
      ],
      "range95": [
@@ -4641,7 +4657,7 @@
      ],
      "range95": [
       0.66,
-      1.72
+      1.71
      ],
      "direction": "better",
      "confidence": "low",
@@ -4722,7 +4738,7 @@
      "estimate": 0.9,
      "range80": [
       0.63,
-      1.29
+      1.28
      ],
      "range95": [
       0.52,
@@ -4955,7 +4971,7 @@
      "estimate": 0.83,
      "range80": [
       0.56,
-      1.22
+      1.21
      ],
      "range95": [
       0.46,
@@ -4974,7 +4990,7 @@
    "cta_type": [
     {
      "n": 1,
-     "raw": 5.8,
+     "raw": 5.77,
      "estimate": 1.55,
      "range80": [
       0.97,
@@ -4982,7 +4998,7 @@
      ],
      "range95": [
       0.76,
-      3.19
+      3.18
      ],
      "direction": "better",
      "confidence": "low",
@@ -5103,7 +5119,7 @@
      "raw": 1.27,
      "estimate": 1.17,
      "range80": [
-      0.86,
+      0.85,
       1.6
      ],
      "range95": [
@@ -5377,7 +5393,7 @@
      "raw": 0.75,
      "estimate": 0.89,
      "range80": [
-      0.58,
+      0.59,
       1.36
      ],
      "range95": [
@@ -6126,11 +6142,11 @@
     "18124785923591526"
    ],
    "best_hook_hold": [
+    "17935801851162485",
     "18124785923591526",
     "18504580279110919",
     "18123401570517788",
-    "18105747578651656",
-    "18124821218065305"
+    "18105747578651656"
    ]
   },
   "feed": {
@@ -6276,5 +6292,5 @@
    "audience demographics (under 100 followers)"
   ]
  },
- "updated": "2026-12-15T02:08:30+00:00"
+ "updated": "2026-12-15T03:08:43+00:00"
 }

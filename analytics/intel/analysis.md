@@ -1,6 +1,6 @@
 # Analytics intelligence
 
-Updated 2026-12-15T02:08:30+00:00 UTC. Posts with numbers: 39 Reels, 21 carousels/photos. Group results are correlations, shrunk toward typical; 'low' confidence can easily be chance.
+Updated 2026-12-15T03:08:43+00:00 UTC. Posts with numbers: 39 Reels, 21 carousels/photos. Group results are correlations, shrunk toward typical; 'low' confidence can easily be chance.
 
 ## Checks
 
@@ -17,7 +17,7 @@ Updated 2026-12-15T02:08:30+00:00 UTC. Posts with numbers: 39 Reels, 21 carousel
 
 | Option | Posts | vs typical (shrunk) | 80% range | Confidence |
 |---|---|---|---|---|
-| relatable-skit | 2 | 1.29x | 0.84-1.96x | low |
+| relatable-skit | 2 | 1.28x | 0.84-1.96x | low |
 | survive-the-month | 1 | 1.12x | 0.7-1.79x | low |
 | money-mystery | 1 | 0.99x | 0.62-1.58x | low |
 | time-traveller | 1 | 0.97x | 0.6-1.55x | low |
@@ -56,7 +56,7 @@ Updated 2026-12-15T02:08:30+00:00 UTC. Posts with numbers: 39 Reels, 21 carousel
 |---|---|---|---|---|
 | morning | 3 | 1.39x | 0.95-2.04x | low |
 | evening | 11 | 1.08x | 0.84-1.38x | low |
-| midday | 12 | 0.86x | 0.67-1.1x | low |
+| midday | 12 | 0.86x | 0.68-1.1x | low |
 | extra | 1 | 0.83x | 0.52-1.32x | low |
 
 ## Reels by hook type
@@ -69,7 +69,7 @@ Updated 2026-12-15T02:08:30+00:00 UTC. Posts with numbers: 39 Reels, 21 carousel
 | story cold open | 4 | 1.0x | 0.7-1.43x | low |
 | shocking number | 2 | 0.94x | 0.62-1.43x | low |
 | list promise | 1 | 0.92x | 0.57-1.47x | low |
-| bold claim or hot take | 4 | 0.9x | 0.63-1.29x | low |
+| bold claim or hot take | 4 | 0.9x | 0.63-1.28x | low |
 | mystery or open loop | 2 | 0.9x | 0.59-1.37x | low |
 | myth to bust | 1 | 0.85x | 0.53-1.37x | low |
 | challenge or dare | 2 | 0.84x | 0.55-1.29x | low |
@@ -85,7 +85,7 @@ Updated 2026-12-15T02:08:30+00:00 UTC. Posts with numbers: 39 Reels, 21 carousel
 | explainer | 2 | 0.9x | 0.59-1.38x | low |
 | myth vs fact | 1 | 0.85x | 0.53-1.37x | low |
 | reveal or countdown | 2 | 0.84x | 0.55-1.29x | low |
-| list or steps | 3 | 0.83x | 0.56-1.22x | low |
+| list or steps | 3 | 0.83x | 0.56-1.21x | low |
 
 ## Reels by call to action
 
@@ -101,7 +101,7 @@ Updated 2026-12-15T02:08:30+00:00 UTC. Posts with numbers: 39 Reels, 21 carousel
 | Option | Posts | vs typical (shrunk) | 80% range | Confidence |
 |---|---|---|---|---|
 | investing and compounding | 7 | 1.25x | 0.93-1.68x | low |
-| family and social money | 6 | 1.17x | 0.86-1.6x | low |
+| family and social money | 6 | 1.17x | 0.85-1.6x | low |
 | insurance | 1 | 1.13x | 0.7-1.8x | low |
 | budgeting | 1 | 1.12x | 0.7-1.79x | low |
 | income and salary | 1 | 0.9x | 0.56-1.44x | low |
@@ -122,7 +122,7 @@ Updated 2026-12-15T02:08:30+00:00 UTC. Posts with numbers: 39 Reels, 21 carousel
 | Option | Posts | vs typical (shrunk) | 80% range | Confidence |
 |---|---|---|---|---|
 | educational | 25 | 1.02x | 0.85-1.22x | low |
-| trend-tied | 2 | 0.89x | 0.58-1.36x | low |
+| trend-tied | 2 | 0.89x | 0.59-1.36x | low |
 
 ## Carousels by time slot
 
