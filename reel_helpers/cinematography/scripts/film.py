@@ -77,6 +77,20 @@ FLASH = {
     "lowpoly-bollywood": (0.8, 0.3, (1.0, 0.85, 0.55), (1.0, 0.72, 0.35)),
     "retro-tv":          (0.8, 1.0, (1.0, 0.95, 0.9), (1.0, 0.3, 0.65)),
 }
+# The hook (the old web 3D HookFX energy, at Harish's PR #70 level): ~3 hits in the first ~2.5 s,
+# at the first frame, the opener's landing and ~0.9 s later. Each hit punches the lens in and
+# settles (~0.4 s), kicks the camera, and gets a lens hit (above); the first hit also gets one
+# light flash (at most one in the first 2.5 s) and a burst of coins past the lens, kept to the
+# frame's sides so they never cross the faces or the hook text. Sounds and text slams go on the
+# same beats (FILM_HOOK prints them). Per style: (punch-in, shake, first-hit flash, coins).
+HOOK = {
+    "default":           (0.12, 0.5, 0.25, 18),
+    "cinematic-real":    (0.10, 0.4, 0.18, 16),
+    "coin-noir":         (0.08, 0.35, 0.25, 12),
+    "coin-city":         (0.12, 0.6, 0.0, 0),      # kit.intro_fx already bursts coins and flares (no white)
+    "lowpoly-bollywood": (0.10, 0.4, 0.2, 16),
+    "retro-tv":          (0.12, 0.5, 0.25, 16),
+}
 EYELIGHT_W = 9.0     # eye light power per metre squared of distance at eyelight 1 (tuned on the samples)
 
 OPENERS = {"rush": (0.9, 0.45), "drop": (1.2, 0.0), "rise": (1.1, 0.0), "reveal": (1.1, 0.0),
@@ -178,8 +192,13 @@ class Director:
         if "flash" in personality and not isinstance(personality["flash"], (tuple, list)):
             amt = float(personality.pop("flash"))      # Director(flash=0) off, 0.5 calmer, 1.2 louder
             self.p["flash"] = (self.p["flash"][0] * amt,) + tuple(self.p["flash"][1:])
+        self.p["hook"] = HOOK.get(sid, HOOK["default"])
+        if "hook" in personality:
+            amt = float(personality.pop("hook"))       # Director(hook=0) off, 0.5 calmer
+            self.p["hook"] = tuple(v * amt for v in self.p["hook"][:3]) + (int(self.p["hook"][3] * min(1, amt)),)
         self.p.update(personality)
         self.flashes = []
+        self.hook_at = None
         self.places, self.shots, self.fx = {}, [], []
         self.base_world = self.S.world
 
@@ -233,6 +252,12 @@ class Director:
                            look=look, height=height, open=open, note=note)
         self.shots.append(sh)
         return sh
+
+    def hook(self, *times):
+        """The opening hits, in seconds (default: 0, the opener's landing, ~0.9 s later). Give the
+        times your hook lines slam in or your sound hits land, ~0.9 s apart, at most 3 in 2.5 s.
+        D.hook() with no times turns the hook off for a deliberately quiet opening."""
+        self.hook_at = [float(t) for t in times]
 
     def flash(self, t, strength=1.0):
         """A light hit at t (lens streak, bloom pulse, colour split; settles in ~0.4 s), on the set only.
@@ -459,6 +484,25 @@ class Director:
         if first.open_n:     # the opener lands with a hit and a light leak drifts over the arrival
             self.flashes.append((first.f0 + first.open_n, 1.0 if kk else 0.75))
             self.fx.append(("leak", first.f0, first.f0 + first.open_n + 10, 1.0))
+        # the hook: ~3 hits in the first ~2.5 s
+        punch_k, shake_k, white_k, n_coins = self.p["hook"]
+        if self.hook_at is None:
+            land_t = (first.f0 + first.open_n - 1) / FPS
+            h2 = max(land_t, 0.75)
+            self.hook_at = [0.0, h2, h2 + 0.9] if h2 + 0.9 <= 2.7 else [0.0, h2]
+        hits = sorted(self.frame(t) for t in self.hook_at if t * FPS < self.frames)
+        hits = [h for i, h in enumerate(hits) if i == 0 or h - hits[i - 1] >= 12]   # never two inside ~0.4 s
+        self.hook_frames = hits
+        lens_k = {}
+        if punch_k > 0 or shake_k > 0:
+            for i, fr in enumerate(hits):
+                for k in range(14):
+                    lens_k[fr + k] = max(lens_k.get(fr + k, 0), punch_k * math.exp(-k / FPS * 7))
+                if shake_k > 0 and fr > first.f0 and all(abs(fr - kf) > 3 for kf, _ in getattr(self, "kicks", [])):
+                    self.kicks = getattr(self, "kicks", []) + [(fr, shake_k)]
+                self.flashes.append((fr, 1.0 if i == 0 else 0.8))
+            if hits and white_k > 0:
+                self.fx.append(("white", hits[0], hits[0] + 4, white_k))
         if self.p["flash"][0] > 0:
             seen = {}
             for fr, st in self.flashes:          # one hit per frame, the strongest
@@ -501,6 +545,8 @@ class Director:
                     off = self._subject(sh.subject, min(max(f, sh.f0), sh.f1), sh.height)[0] - sub0
                     off.z = 0
                 c, t, ln = self._moved(sh, cam0, aim0, lens0, d, u, off)
+                if f in lens_k:
+                    ln *= 1 + lens_k[f]           # the hook's punch-in
                 if f in push:
                     c += (t - c).normalized() * d * push[f]
                 near = None
@@ -546,6 +592,12 @@ class Director:
                         speeds.append((math.degrees(prev_dir.angle(fwd, 0)) * FPS, i))
                     prev_dir = fwd
             sh.lens_used, sh.fstop_used, sh.dist = lens0, round(fstop, 1), round(d, 2)
+
+        if hits and n_coins:
+            self._burst(hits[0], n_coins)
+        if hits:
+            print("FILM_HOOK hits at " + ", ".join(f"{(h - 1) / FPS:.2f}s" for h in hits)
+                  + ": put a whoosh then boom/impact on each and slam the hook lines in on them")
 
         # visibility, world and exposure switch with the shot (rounded frame, so a motion-blur
         # subframe belongs to the frame it is blurred into)
@@ -598,6 +650,54 @@ class Director:
         c = self._clamp(sh, c)
         c.z = max(c.z, floor)
         return c, t, ln, near
+
+    def _burst(self, f0, n, life=16):
+        """Coins bursting past the lens at the first hit, in camera space (they ride with the
+        opener's move), flying out to the frame's sides and bottom, never across the middle."""
+        import random
+        rnd = random.Random(7)
+        low = self.style == "lowpoly-bollywood"
+        me = bpy.data.meshes.get("film_coin")
+        if me is None:
+            bpy.ops.mesh.primitive_cylinder_add(vertices=8 if low else 32, radius=1, depth=0.2)
+            tmp = bpy.context.object
+            me = tmp.data; me.name = "film_coin"
+            bpy.data.objects.remove(tmp, do_unlink=True)
+            m = bpy.data.materials.new("film_coin_gold"); m.use_nodes = True
+            b = m.node_tree.nodes.get("Principled BSDF")
+            b.inputs["Base Color"].default_value = (1.0, 0.66, 0.18, 1)
+            b.inputs["Metallic"].default_value = 1.0
+            b.inputs["Roughness"].default_value = 0.45 if low else 0.22
+            me.materials.append(m)
+            for poly in me.polygons:
+                poly.use_smooth = not low
+        coll = bpy.data.collections.get("film_burst") or bpy.data.collections.new("film_burst")
+        if coll.name not in self.S.collection.children:
+            self.S.collection.children.link(coll)
+        for i in range(n):
+            o = bpy.data.objects.new(f"film_coin{i:02d}", me)
+            coll.objects.link(o)
+            side = -1 if i % 2 else 1
+            a0 = (side * rnd.uniform(0.04, 0.14), rnd.uniform(-0.28, -0.02), rnd.uniform(0.6, 0.9))   # right, up, ahead (x d)
+            a1 = (side * rnd.uniform(0.2, 0.32), rnd.uniform(-0.3, -0.1), rnd.uniform(0.04, 0.12))
+            st = f0 + rnd.randint(0, 5)
+            spin = Vector((rnd.uniform(-14, 14), rnd.uniform(-14, 14), rnd.uniform(-4, 4)))
+            for f, hide in ((1, True), (st, False), (st + life + 1, True)):
+                o.hide_render = hide; o.hide_viewport = hide
+                o.keyframe_insert("hide_render", frame=f); o.keyframe_insert("hide_viewport", frame=f)
+            for k in range(0, life + 1, 2):
+                f = st + k
+                if f not in self._path:
+                    continue
+                c, fp, d = self._path[f]
+                fw = (fp - c).normalized(); rt = fw.cross(UP).normalized(); up = rt.cross(fw)
+                u = 1 - (1 - k / life) ** 1.6
+                r, z, a = (x0 + (x1 - x0) * u for x0, x1 in zip(a0, a1))
+                o.location = c + (rt * r + up * z + fw * a) * d
+                o.scale = (0.05 * d,) * 3
+                o.rotation_euler = spin * (k / life)
+                o.keyframe_insert("location", frame=f); o.keyframe_insert("scale", frame=f)
+                o.keyframe_insert("rotation_euler", frame=f)
 
     def _eyelight(self):
         """A soft light that travels with the camera on medium and closer shots (off on wider ones),
@@ -801,6 +901,9 @@ class Director:
                     base = base.copy(); base[..., :3] *= (1 - k) ** 1.5
                 elif kind == "defocus":
                     base = soft(base, base.shape[1] * 0.012 * k ** 1.4)
+                elif kind == "white":       # the hook's one light flash (PR #70: at most one)
+                    w = s * max(0.0, 1 - (f - a) / 3.6)
+                    base = base.copy(); base[..., :3] = 1 - (1 - base[..., :3]) * (1 - w)
                 elif kind == "hit" and amt > 0:
                     base = hit(base, math.exp(-(f - a) / 3.2), s)
                 elif kind == "leak" and amt > 0:
@@ -897,6 +1000,7 @@ class Director:
                 "shots": [{"t0": s.t0, "t1": s.t1, "place": s.place, "size": s.size, "angle": s.angle,
                            "move": s.move, "into": s.into, "open": s.open, "lens": s.lens_used, "fstop": s.fstop_used,
                            "note": s.note} for s in shots],
+                "hook": [round((h - 1) / FPS, 2) for h in getattr(self, "hook_frames", [])],
                 "check": "PASS" if not problems else "FAIL", "problems": problems, "notes": notes}
         try:
             with open(os.path.join(os.getcwd(), "film.json"), "w") as fh:

@@ -300,6 +300,8 @@ Tools (import them like world.js):
   jump, a strong angle, a `smash` or `push` cut), and the reveal gets the tightest, stillest
   framing with `smash` on the hit. This replaces piling on flashes or shake: the PR #70 limits on
   flashes and hook pacing above still apply. `D.check` fails the same retention rules as film.py.
+- **The hook with the director**: keep `world.HookFX` (above) for the opening hits; put its
+  `hits` on the opener's landing, e.g. `[0, .9, 1.8]` with the default `rush` (lands at ~0.9 s).
 - **Light effects**: the director adds a hit (bloom and colour pulse plus a soft streak band) on
   the opener's landing and smash cuts, a smaller one on whip and push cuts, and a warm light leak
   down the left edge during the opener; `D.flash(t, strength)` adds one on the reveal (two or three

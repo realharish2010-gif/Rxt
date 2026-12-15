@@ -71,10 +71,19 @@ Keep `"set"` too: one line naming all the places (later Reels read it so they do
   and lighting), not a bare stage. Spend the detail where the camera looks.
 
 ### The opening (the first 3 seconds decide the Reel)
-Make it a little flashier than a calm film opening, but never cluttered: the impact comes from the
-camera, the composition, the light and a reveal, plus the toolkit's light effects (a lens streak
-and light leak as the opener lands, see Light effects), not from extra flashes, shakes, speed or
-effects. The viewer must know what the Reel is about within about a second.
+Open with energy, like RXT's old flashy web 3D hook that kept people watching, but never
+cluttered: the viewer must know what the Reel is about within about a second.
+
+- **The hook (automatic in `film.py`)**: about 3 hits in the first ~2.5 s, ~0.9 s apart: on frame
+  1, on the opener's landing and ~0.9 s later. Each hit punches the lens in and settles, kicks the
+  camera and gets a lens hit (streak, bloom, colour split); the first hit also gets one light flash
+  (the only one in the first 2.5 s) and a burst of gold coins past the lens, kept to the frame's
+  sides and bottom so they never cross a face or the hook text. `FILM_HOOK` prints the hit times:
+  put a `whoosh` just before and a `boom` (first) or `impact` on each in the timeline, and slam a
+  hook line in on each (`pop="slam"`), one line per hit, never two changes inside 0.5 s.
+  `D.hook(t1, t2, t3)` moves the hits onto your own beats; `D.hook()` turns it off (only for a
+  deliberately quiet, eerie opening). Per style strength is in `HOOK` in film.py;
+  `film.Director(S, FRAMES, hook=0.5)` makes it calmer.
 
 - **Frame 1 is already a picture**: the character (or the story's key object), the place and the
   first hook line, in a strong composition. Never open on an empty establishing shot, a black
@@ -205,7 +214,8 @@ Every move has a reason. Pick the move from what the moment is doing:
   Use at most 2 to 3 flashy transitions (whip, push, smash) in a Reel; the rest are cuts.
 
 ### Light effects (automatic, a bit of flash without losing clarity)
-`film.py` adds them on the set only, never on the text, and never as a white flash:
+`film.py` adds them on the set only, never on the text, and (apart from the hook's one light flash)
+never as a white flash:
 - a **hit** (an anamorphic lens streak off the bright parts, a bloom pulse and a short colour
   split, settling in ~0.4 s) on the opener's landing, every `smash` cut, and a smaller one on
   `whip` and `push` cuts;
