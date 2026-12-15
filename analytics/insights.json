@@ -1776,5 +1776,40 @@
     },
     "measured_at": "2026-12-15T13:08:51+00:00",
     "age_days": 3.2
+  },
+  "18060446543583953": {
+    "media_id": "18060446543583953",
+    "posted_at": "2026-12-12T15:30:41+00:00",
+    "permalink": "https://www.instagram.com/p/Dg2oT2jDZVr/",
+    "caption": "Blockbuster hype shouldn't come with post-movie financial regret 🍿\n\nWith advance bookings recently crossing ₹175 crore, big cinema releases bring massive excitement. You do not have to skip the first-day experience to be responsible with money. Allocating a dedicated entertainment category in your monthly budget lets you enjoy the biggest movies completely guilt-free.\n\nWhat is your must-have snack when you head to the movies?\n\nSave this for later and share it with someone who needs it.\n\n#BudgetingTips #PersonalFinance #MoneyHabits #FinancialHealth #SmartSpending #MovieCraze #EntertainmentBudge",
+    "topic": "Budgeting for Blockbuster Entertainment",
+    "template": "collage",
+    "hook": "Day-one movie tickets without the guilt?",
+    "folder": "2026-12-12_141353",
+    "content_type": "general trends",
+    "hook_style": "direct question",
+    "topic_area": "budgeting",
+    "angle": "general trends",
+    "trend": {
+      "id": "gt-avengers-doomsday-advance-booking-robert-downey-jr-starr",
+      "headline": "Blockbuster Movie Advance Booking Craze",
+      "source": "The Times of India",
+      "link": "https://news.google.com/rss/articles/CBMixwJBVV95cUxQSGVWY3ZXZFg4aURCaEFCZU5FNXU5eFdBd3BadnVFUXlLX19BUVpiVHBSV0dhclVxRzhzZVNkSFBQa3NSZ1J6dkRCRE9kZlhncVU0aEJVRThtVFNzTWlaSFoyY240TFpncTNhRVB6SnBXbHY1NzhGOUt2ZzRGdmVnQ090Y0NHS2E5dVdWdUN2VnkyU2dmVzNTX2JJMjlQRm5lYkhGTGJyNmJpdXVOU2ZhSjFNbTczMUY1X0dmaVNpMTEyNC0tcDBhVFhxcXRmaUFxRlRKa05QeUdoTDQzR1hwcGEybG5MYnM0Z3lzUEVYNm42LXlTMklkaDRlcEIxMm11Q3IzOXdYX0tsNWZnRGpyaEhhcmo3MkhEMTZKaURHYWNyWXJZaTVva1gzMy1KdDJWeWJrUWktU0hXZkRKMVlYYXdGY2J0bkk?oc=5",
+      "published": "2026-12-12T05:52:00+00:00",
+      "format": "general trends"
+    },
+    "slot": "evening",
+    "post_time": "21:00",
+    "local_day": "2026-12-12",
+    "format": "carousel",
+    "metrics": {
+      "reach": 1,
+      "saved": 0,
+      "shares": 0,
+      "likes": 1,
+      "comments": 0
+    },
+    "measured_at": "2026-12-15T15:38:59+00:00",
+    "age_days": 3.0
   }
 }
