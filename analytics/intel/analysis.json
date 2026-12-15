@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated_at": "2026-12-15T06:08:29+00:00",
+ "updated_at": "2026-12-15T07:08:20+00:00",
  "counts": {
   "reel": 39,
   "feed": 21
@@ -2965,35 +2965,45 @@
    "objective": "educate",
    "values": {
     "3d": 114,
-    "1d": 112
+    "1d": 112,
+    "7d": 116
    },
-   "latest_checkpoint": "3d",
+   "latest_checkpoint": "7d",
    "latest": {
+    "views": 116,
     "reach": 100,
-    "saved": 1,
-    "shares": 0,
     "likes": 3,
     "comments": 0,
-    "views": 114,
-    "ig_reels_avg_watch_time": 3769
+    "saved": 1,
+    "shares": 0,
+    "ig_reels_avg_watch_time": 3787,
+    "total_interactions": 4,
+    "ig_reels_video_view_total_time": 420389,
+    "reposts": 0,
+    "reels_skip_rate": 62
    },
    "latest_status": {
+    "views": "measured",
     "reach": "measured",
-    "saved": "measured",
-    "shares": "measured",
     "likes": "measured",
     "comments": "measured",
-    "views": "measured",
-    "ig_reels_avg_watch_time": "measured"
+    "saved": "measured",
+    "shares": "measured",
+    "ig_reels_avg_watch_time": "measured",
+    "total_interactions": "measured",
+    "ig_reels_video_view_total_time": "measured",
+    "reposts": "measured",
+    "reels_skip_rate": "measured"
    },
    "derived": {
     "engagement_rate": 0.04,
     "saves_per_1k_reach": 10.0,
     "shares_per_1k_reach": 0.0,
-    "watch_through": 0.157,
-    "views_per_viewer": 1.14
+    "watch_through": 0.158,
+    "hook_hold": 0.38,
+    "views_per_viewer": 1.16
    },
-   "legacy": true,
+   "legacy": false,
    "lift": {
     "3d": {
      "x": 0.68,
@@ -3006,10 +3016,16 @@
      "baseline": 166.0,
      "n": 20,
      "log": -0.3906059937044145
+    },
+    "7d": {
+     "x": 0.69,
+     "baseline": 169.5,
+     "n": 20,
+     "log": -0.37656136192581546
     }
    },
-   "compare_at": "3d",
-   "score": 0.68
+   "compare_at": "7d",
+   "score": 0.69
   },
   {
    "media_id": "18124367524948916",
@@ -4276,25 +4292,6 @@
      ],
      "range95": [
       0.43,
-      1.79
-     ],
-     "direction": "worse",
-     "confidence": "low",
-     "option": "red-flag-green-flag",
-     "posts": [
-      "18086366573342861"
-     ]
-    },
-    {
-     "n": 1,
-     "raw": 0.59,
-     "estimate": 0.88,
-     "range80": [
-      0.55,
-      1.4
-     ],
-     "range95": [
-      0.43,
       1.8
      ],
      "direction": "worse",
@@ -4302,6 +4299,25 @@
      "option": "big-number",
      "posts": [
       "18118636574276188"
+     ]
+    },
+    {
+     "n": 1,
+     "raw": 0.59,
+     "estimate": 0.87,
+     "range80": [
+      0.55,
+      1.4
+     ],
+     "range95": [
+      0.43,
+      1.79
+     ],
+     "direction": "worse",
+     "confidence": "low",
+     "option": "red-flag-green-flag",
+     "posts": [
+      "18086366573342861"
      ]
     },
     {
@@ -4348,7 +4364,7 @@
      "estimate": 0.83,
      "range80": [
       0.52,
-      1.32
+      1.33
      ],
      "range95": [
       0.4,
@@ -4373,7 +4389,7 @@
      ],
      "range95": [
       0.71,
-      1.97
+      1.96
      ],
      "direction": "better",
      "confidence": "low",
@@ -4547,7 +4563,7 @@
      ],
      "range95": [
       0.77,
-      2.5
+      2.49
      ],
      "direction": "better",
      "confidence": "low",
@@ -4564,7 +4580,7 @@
      "estimate": 1.08,
      "range80": [
       0.84,
-      1.39
+      1.38
      ],
      "range95": [
       0.73,
@@ -4592,7 +4608,7 @@
      "raw": 0.83,
      "estimate": 0.86,
      "range80": [
-      0.68,
+      0.67,
       1.1
      ],
      "range95": [
@@ -4623,7 +4639,7 @@
      "estimate": 0.83,
      "range80": [
       0.52,
-      1.32
+      1.33
      ],
      "range95": [
       0.4,
@@ -4727,7 +4743,7 @@
     },
     {
      "n": 2,
-     "raw": 0.85,
+     "raw": 0.86,
      "estimate": 0.94,
      "range80": [
       0.62,
@@ -4735,7 +4751,7 @@
      ],
      "range95": [
       0.49,
-      1.78
+      1.79
      ],
      "direction": "worse",
      "confidence": "low",
@@ -4751,7 +4767,7 @@
      "estimate": 0.92,
      "range80": [
       0.57,
-      1.47
+      1.46
      ],
      "range95": [
       0.45,
@@ -4868,11 +4884,11 @@
     },
     {
      "n": 3,
-     "raw": 1.34,
+     "raw": 1.33,
      "estimate": 1.16,
      "range80": [
       0.79,
-      1.7
+      1.69
      ],
      "range95": [
       0.64,
@@ -4892,7 +4908,7 @@
      "raw": 1.17,
      "estimate": 1.12,
      "range80": [
-      0.84,
+      0.85,
       1.49
      ],
      "range95": [
@@ -4947,7 +4963,7 @@
       1.37
      ],
      "range95": [
-      0.47,
+      0.48,
       1.72
      ],
      "direction": "worse",
@@ -5022,7 +5038,7 @@
    "cta_type": [
     {
      "n": 1,
-     "raw": 5.77,
+     "raw": 5.76,
      "estimate": 1.55,
      "range80": [
       0.97,
@@ -5096,7 +5112,7 @@
     },
     {
      "n": 7,
-     "raw": 0.71,
+     "raw": 0.72,
      "estimate": 0.79,
      "range80": [
       0.59,
@@ -5104,7 +5120,7 @@
      ],
      "range95": [
       0.5,
-      1.24
+      1.25
      ],
      "direction": "worse",
      "confidence": "low",
@@ -5272,7 +5288,7 @@
     },
     {
      "n": 2,
-     "raw": 0.64,
+     "raw": 0.63,
      "estimate": 0.83,
      "range80": [
       0.55,
@@ -5280,7 +5296,7 @@
      ],
      "range95": [
       0.44,
-      1.59
+      1.58
      ],
      "direction": "worse",
      "confidence": "low",
@@ -5292,7 +5308,7 @@
     },
     {
      "n": 2,
-     "raw": 0.58,
+     "raw": 0.59,
      "estimate": 0.81,
      "range80": [
       0.53,
@@ -6324,5 +6340,5 @@
    "audience demographics (under 100 followers)"
   ]
  },
- "updated": "2026-12-15T06:08:29+00:00"
+ "updated": "2026-12-15T07:08:20+00:00"
 }

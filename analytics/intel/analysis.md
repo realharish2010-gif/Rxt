@@ -1,6 +1,6 @@
 # Analytics intelligence
 
-Updated 2026-12-15T06:08:29+00:00 UTC. Posts with numbers: 39 Reels, 21 carousels/photos. Group results are correlations, shrunk toward typical; 'low' confidence can easily be chance.
+Updated 2026-12-15T07:08:20+00:00 UTC. Posts with numbers: 39 Reels, 21 carousels/photos. Group results are correlations, shrunk toward typical; 'low' confidence can easily be chance.
 
 ## Checks
 
@@ -26,11 +26,11 @@ Updated 2026-12-15T06:08:29+00:00 UTC. Posts with numbers: 39 Reels, 21 carousel
 | mini-drama | 1 | 0.9x | 0.56-1.43x | low |
 | hot-take | 1 | 0.89x | 0.55-1.42x | low |
 | plot-twist | 1 | 0.88x | 0.55-1.41x | low |
-| red-flag-green-flag | 1 | 0.88x | 0.55-1.4x | low |
 | big-number | 1 | 0.88x | 0.55-1.4x | low |
+| red-flag-green-flag | 1 | 0.87x | 0.55-1.4x | low |
 | myth-busted | 1 | 0.85x | 0.53-1.36x | low |
 | scam-exposed | 1 | 0.84x | 0.53-1.35x | low |
-| trailer-parody | 1 | 0.83x | 0.52-1.32x | low |
+| trailer-parody | 1 | 0.83x | 0.52-1.33x | low |
 
 ## Reels by visual style
 
@@ -55,9 +55,9 @@ Updated 2026-12-15T06:08:29+00:00 UTC. Posts with numbers: 39 Reels, 21 carousel
 | Option | Posts | vs typical (shrunk) | 80% range | Confidence |
 |---|---|---|---|---|
 | morning | 3 | 1.39x | 0.95-2.04x | low |
-| evening | 11 | 1.08x | 0.84-1.39x | low |
-| midday | 12 | 0.86x | 0.68-1.1x | low |
-| extra | 1 | 0.83x | 0.52-1.32x | low |
+| evening | 11 | 1.08x | 0.84-1.38x | low |
+| midday | 12 | 0.86x | 0.67-1.1x | low |
+| extra | 1 | 0.83x | 0.52-1.33x | low |
 
 ## Reels by hook type
 
@@ -68,7 +68,7 @@ Updated 2026-12-15T06:08:29+00:00 UTC. Posts with numbers: 39 Reels, 21 carousel
 | question | 6 | 1.06x | 0.78-1.45x | low |
 | story cold open | 4 | 1.0x | 0.7-1.43x | low |
 | shocking number | 2 | 0.94x | 0.62-1.43x | low |
-| list promise | 1 | 0.92x | 0.57-1.47x | low |
+| list promise | 1 | 0.92x | 0.57-1.46x | low |
 | bold claim or hot take | 4 | 0.9x | 0.63-1.28x | low |
 | mystery or open loop | 2 | 0.9x | 0.59-1.37x | low |
 | myth to bust | 1 | 0.85x | 0.53-1.36x | low |
@@ -79,8 +79,8 @@ Updated 2026-12-15T06:08:29+00:00 UTC. Posts with numbers: 39 Reels, 21 carousel
 | Option | Posts | vs typical (shrunk) | 80% range | Confidence |
 |---|---|---|---|---|
 | pov scenario | 1 | 1.49x | 0.93-2.39x | low |
-| skit or dialogue | 3 | 1.16x | 0.79-1.7x | low |
-| comparison | 8 | 1.12x | 0.84-1.49x | low |
+| skit or dialogue | 3 | 1.16x | 0.79-1.69x | low |
+| comparison | 8 | 1.12x | 0.85-1.49x | low |
 | mini story with a twist | 7 | 0.94x | 0.7-1.27x | low |
 | explainer | 2 | 0.9x | 0.59-1.37x | low |
 | myth vs fact | 1 | 0.85x | 0.53-1.36x | low |
