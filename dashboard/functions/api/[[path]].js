@@ -147,11 +147,11 @@ const routes = {
       queueAt(env).catch(() => null),
       slotPlanAt(env).catch(() => ({})),
       defaultStyle(env).catch(() => null),
-      variable(env, "POST_FACEBOOK").catch(() => null),
-      variable(env, "POST_YOUTUBE").catch(() => null),
+      variable(env, "POST_FACEBOOK").catch(() => undefined), // undefined = could not read; null = never set (off)
+      variable(env, "POST_YOUTUBE").catch(() => undefined),
     ]);
     return json({
-      slotPlan, reelStyle, crosspost: { facebook: isTrue(postFacebook), youtube: isTrue(postYoutube) },
+      slotPlan, reelStyle, crosspost: { facebook: isTrue(postFacebook), youtube: isTrue(postYoutube), unknown: postFacebook === undefined || postYoutube === undefined },
       queue: queue ? withUsed(queue).filter((x) => !x.used).map(({ id, kind, slot, not_before, topic, trial }) => ({ id, kind, slot, not_before, topic, trial })) : [],
       alerts: alertList ? alertList.open.map(({ number, title, url, updated_at }) => ({ number, title, url, updated_at })) : null,
       schedule: config.schedule || {}, reels: config.reels || {}, brand: config.brand, handle: config.handle,

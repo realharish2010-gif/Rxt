@@ -40,6 +40,14 @@ class Skip(Exception):
     """A network that is switched on but can't post yet (a missing key): not an error."""
 
 
+class Failed(RuntimeError):
+    """An upload that went wrong after the network made a video (`video_id`), so it may still exist there."""
+
+    def __init__(self, msg, video_id=None):
+        super().__init__(msg)
+        self.video_id = video_id
+
+
 def settings():
     return {**DEFAULTS, **CFG.get("crosspost", {})}
 
@@ -48,15 +56,22 @@ def switched_on(name):
     return os.environ.get(name, "").strip().lower() == "true"
 
 
-def run(post, video):
+def run(post, video, save=None):
     """Cross-post a published Reel. Returns {"facebook": {...}, "youtube": {...}} for the networks
-    that are switched on: {"id": ...} when posted, {"skipped": why} or {"error": why} otherwise."""
+    that are switched on: {"id": ...} when posted, {"skipped": why} or {"error": ...} otherwise.
+    `save(done)` is called after each network, so a result is kept even if the run stops later.
+    The results are committed to the repo, so an error keeps only a fixed note (and the video id,
+    when there is one); the full message from Facebook or Google goes to the run log only."""
     wanted = [n for n, var in (("facebook", "POST_FACEBOOK"), ("youtube", "POST_YOUTUBE")) if switched_on(var)]
     if not wanted:
         return {}
     if post.get("format") != "reel":
         print(f"Not cross-posting to {' and '.join(wanted)}: only Reels go there, this is a {post.get('format') or 'carousel'}")
         return {}
+    if post.get("trial"):
+        print(f"::warning::Not cross-posting to {' and '.join(wanted)}: this is an Instagram trial Reel, "
+              "shown to non-followers first. Post it there by hand if you share it more widely.")
+        return {n: {"skipped": "trial Reel: kept to Instagram"} for n in wanted}
     video = pathlib.Path(video)
     done = {}
     for name in wanted:
@@ -75,16 +90,19 @@ def run(post, video):
             done[name] = {"skipped": str(e)}
             print(f"::warning::Not posted to {label}: {e}")
         except (Exception, SystemExit) as e:  # never stop the run: Instagram already has the post
-            done[name] = {"error": str(e)[:300]}
+            vid = getattr(e, "video_id", None)
+            done[name] = {"error": "upload failed, see the run log", **({"id": vid} if vid else {})}
             print(f"::warning::Posting to {label} failed: {str(e)[:500]}")
+        if save:
+            save(done)
     return done
 
 
 # ---------------------------------------------------------------- Facebook Page Reels
 
-def _fb_check(r, what):
+def _fb_check(r, what, video_id=None):
     if not r.ok:
-        raise RuntimeError(f"Facebook error {what}: {r.text[:400]}")
+        raise Failed(f"Facebook error {what}: {r.text[:400]}", video_id)
     return r.json()
 
 
@@ -116,14 +134,15 @@ def to_facebook(post, video):
     vid = start["video_id"]
     version = GRAPH.rstrip("/").rsplit("/", 1)[-1]
     url = start.get("upload_url") or f"https://rupload.facebook.com/video-upload/{version}/{vid}"
-    _fb_check(requests.post(url, headers={"Authorization": f"OAuth {token}", "offset": "0",
-                                          "file_size": str(video.stat().st_size),
-                                          "Content-Type": "application/octet-stream"},
-                            data=video.read_bytes(), timeout=600), "uploading the video")
+    with open(video, "rb") as f:  # streamed, not read into memory
+        _fb_check(requests.post(url, headers={"Authorization": f"OAuth {token}", "offset": "0",
+                                              "file_size": str(video.stat().st_size),
+                                              "Content-Type": "application/octet-stream"},
+                                data=f, timeout=600), "uploading the video")
     _fb_check(requests.post(f"{GRAPH}/{page}/video_reels",
                             data={"upload_phase": "finish", "video_id": vid, "video_state": "PUBLISHED",
                                   "description": post.get("caption", ""), "access_token": token},
-                            timeout=60), "publishing the Reel")
+                            timeout=60), "publishing the Reel", vid)
     for _ in range(30):  # Facebook processes the video after "finish"; usually under 2 minutes
         try:
             st = requests.get(f"{GRAPH}/{vid}", params={"fields": "status"},
@@ -132,7 +151,7 @@ def to_facebook(post, video):
             st = {}
         phases = [st.get("video_status")] + [(st.get(k) or {}).get("status") for k in ("processing_phase", "publishing_phase")]
         if "error" in phases:
-            raise RuntimeError(f"Facebook could not process or publish the Reel (video {vid}): {json.dumps(st)[:300]}")
+            raise Failed(f"Facebook could not process or publish the Reel (video {vid}): {json.dumps(st)[:300]}", vid)
         if (st.get("publishing_phase") or {}).get("status") == "complete":
             return {"id": vid}
         time.sleep(10)
@@ -231,12 +250,14 @@ def to_youtube(post, video):
                       data=json.dumps(meta), timeout=60)
     if not r.ok or not r.headers.get("Location"):
         raise RuntimeError(f"YouTube error starting the upload: {r.text[:400]}")
-    up = requests.put(r.headers["Location"], headers={"Authorization": f"Bearer {token}", "Content-Type": "video/mp4"},
-                      data=video.read_bytes(), timeout=600)
+    with open(video, "rb") as f:  # streamed, not read into memory
+        up = requests.put(r.headers["Location"], headers={"Authorization": f"Bearer {token}", "Content-Type": "video/mp4"},
+                          data=f, timeout=600)
     if not up.ok:
         raise RuntimeError(f"YouTube error uploading the video: {up.text[:400]}")
     body = up.json()
-    if (body.get("status") or {}).get("privacyStatus") not in (None, s["youtube_privacy"]):
-        print(f"::warning::YouTube set this Short to {body['status']['privacyStatus']}: an API project that "
+    privacy = (body.get("status") or {}).get("privacyStatus") or s["youtube_privacy"]
+    if privacy != s["youtube_privacy"]:
+        print(f"::warning::YouTube set this Short to {privacy}: an API project that "
               "Google has not audited can only upload private videos")
-    return {"id": body["id"]}
+    return {"id": body["id"], "privacy": privacy}

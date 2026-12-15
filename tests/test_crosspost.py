@@ -74,9 +74,23 @@ class Switches(unittest.TestCase):
                 mock.patch.dict(os.environ, {**FB_KEYS, **YT_KEYS}, clear=True), \
                 mock.patch("requests.post", side_effect=fake_post):
             done = crosspost.run(REEL, video_file(tmp))
-        self.assertIn("boom", done["facebook"]["error"])
-        self.assertIn("refresh token", done["youtube"]["error"])
+        # the saved record keeps a fixed note only: provider text stays in the run log
+        self.assertEqual(done["facebook"], {"error": "upload failed, see the run log"})
+        self.assertEqual(done["youtube"], {"error": "upload failed, see the run log"})
         self.assertTrue(any("oauth2" in c for c in calls))
+
+    def test_trial_reels_stay_on_instagram(self):
+        with mock.patch.dict(os.environ, {**FB_KEYS, **YT_KEYS}, clear=True), mock.patch("requests.post") as post:
+            done = crosspost.run({**REEL, "trial": "auto"}, "x.mp4")
+        self.assertIn("trial", done["facebook"]["skipped"])
+        self.assertIn("trial", done["youtube"]["skipped"])
+        post.assert_not_called()
+
+    def test_saves_after_each_network(self):
+        saved = []
+        with mock.patch.dict(os.environ, {"POST_FACEBOOK": "true", "POST_YOUTUBE": "true"}, clear=True):
+            crosspost.run(REEL, "/nowhere/reel.mp4", save=lambda d: saved.append(dict(d)))
+        self.assertEqual([sorted(d) for d in saved], [["facebook"], ["facebook", "youtube"]])
 
 
 class Facebook(unittest.TestCase):
@@ -120,7 +134,8 @@ class Facebook(unittest.TestCase):
         failed = Resp({"status": {"video_status": "ready", "publishing_phase": {"status": "error"}}})
         with tempfile.TemporaryDirectory() as tmp, mock.patch.dict(os.environ, FB_KEYS, clear=True), \
                 mock.patch("requests.post", side_effect=fake_post), mock.patch("requests.get", return_value=failed):
-            self.assertIn("v2", crosspost.run(REEL, video_file(tmp))["facebook"]["error"])
+            self.assertEqual(crosspost.run(REEL, video_file(tmp))["facebook"],
+                             {"error": "upload failed, see the run log", "id": "v2"})
 
     def test_page_token_from_instagram_token(self):
         keys = {"POST_FACEBOOK": "true", "FB_PAGE_ID": "123", "IG_TOKEN": "user"}
@@ -158,7 +173,7 @@ class YouTube(unittest.TestCase):
                 mock.patch.object(crosspost, "CFG", {}), mock.patch.object(crosspost, "video_shape", return_value=(30.0, 1080, 1920)), \
                 mock.patch("requests.post", side_effect=fake_post), mock.patch("requests.put", put):
             done = crosspost.run(REEL, video_file(tmp))
-        self.assertEqual(done, {"youtube": {"id": "yt1"}})
+        self.assertEqual(done, {"youtube": {"id": "yt1", "privacy": "public"}})
         meta = json.loads(posts[1][3])
         self.assertEqual(meta["status"], {"privacyStatus": "public", "selfDeclaredMadeForKids": False})
         self.assertEqual(meta["snippet"]["categoryId"], "27")
@@ -172,6 +187,50 @@ class YouTube(unittest.TestCase):
                 done = crosspost.run(REEL, video_file(tmp))
             self.assertIn(why, done["youtube"]["skipped"])
             post.assert_not_called()
+
+
+class MainStep(unittest.TestCase):
+    """main.py crosspost: only the Reel this run just published, results saved with it."""
+
+    def setUp(self):
+        import main
+        self.main, self.tmp = main, tempfile.TemporaryDirectory()
+        t = pathlib.Path(self.tmp.name)
+        self.patches = [mock.patch.object(main, "POSTS", t), mock.patch.object(main, "LATEST", t / "latest.json"),
+                        mock.patch.object(main, "PUBLISHED", t / "published.json")]
+        for p in self.patches:
+            p.start()
+        main.LATEST.write_text(json.dumps({**REEL, "posted": True}))
+        main.PUBLISHED.write_text(json.dumps([{"folder": "old"}, {"folder": REEL["folder"]}]))
+
+    def tearDown(self):
+        for p in self.patches:
+            p.stop()
+        self.tmp.cleanup()
+
+    def test_only_the_reel_this_run_published(self):
+        with mock.patch.dict(os.environ, {"POST_YOUTUBE": "true", "CROSSPOST_FOLDER": "someone-else"}, clear=True), \
+                mock.patch("crosspost.run") as run:
+            self.main.cross_post()
+        run.assert_not_called()
+
+    def test_results_saved_with_the_post(self):
+        with mock.patch.dict(os.environ, {"POST_YOUTUBE": "true", "CROSSPOST_FOLDER": REEL["folder"]}, clear=True):
+            self.main.cross_post()
+        latest = json.loads(self.main.LATEST.read_text())
+        log = json.loads(self.main.PUBLISHED.read_text())
+        self.assertIn("skipped", latest["crossposts"]["youtube"])
+        self.assertEqual(log[-1]["crossposts"], latest["crossposts"])
+        self.assertNotIn("crossposts", log[0])
+        with mock.patch.dict(os.environ, {"POST_YOUTUBE": "true", "CROSSPOST_FOLDER": REEL["folder"]}, clear=True), \
+                mock.patch("crosspost.run") as run:
+            self.main.cross_post()  # already done: never twice
+        run.assert_not_called()
+
+    def test_errors_never_escape(self):
+        with mock.patch.dict(os.environ, {"CROSSPOST_FOLDER": REEL["folder"]}, clear=True), \
+                mock.patch("crosspost.run", side_effect=RuntimeError("x")):
+            self.main.cross_post()
 
 
 if __name__ == "__main__":
