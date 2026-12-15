@@ -746,7 +746,7 @@ def breeze(o, strength=0.05, speed=0.25, weight=None):
         md.strength = strength * k; md.mid_level = 0.5
         md.texture_coords = "OBJECT"; md.texture_coords_object = drift
         if weight is not None:
-            md.vertex_group = "sway"
+            md.vertex_group = vg.name
     try:
         o.cycles.use_deform_motion = False   # slow air needs no deformation blur (keeps the render cost down)
     except AttributeError:
@@ -793,7 +793,7 @@ def curtain(x0, x1, y, top, bottom, col="B5523B", pleats=None, depth=0.07, air=0
     me.materials.append(fabric(col))
     sol = o.modifiers.new("thick", "SOLIDIFY"); sol.thickness = 0.008
     if air:
-        breeze(o, strength=air, speed=0.3, weight=lambda co: ((top - co.z) / Hh) ** 1.6)
+        breeze(o, strength=air, speed=0.3, weight=lambda co: max(0.0, (top - co.z) / Hh) ** 1.6)
     return o
 
 
@@ -808,7 +808,7 @@ def plant(loc, s=1.0, air=0.0):
         LB.ball((x + math.cos(a) * r, y + math.sin(a) * r, z + h), 0.07 * s, lm, 1, squash=(1.0, 0.4, 0.8))
     if air:
         for o in LB.flush("plant_leaves"):
-            breeze(o, strength=air, speed=0.35, weight=lambda co: (co.z - z - 0.25 * s) / (0.7 * s))
+            breeze(o, strength=air, speed=0.35, weight=lambda co: max(0.0, (co.z - z - 0.25 * s) / (0.7 * s)))
 
 
 def rug(loc, w=2.2, d=1.6):

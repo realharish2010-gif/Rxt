@@ -285,11 +285,14 @@ class Buddy:
     def _walk_phase(self, f, ph):
         """Step phase locked to the ground covered by walk_to (about one step per 0.45 m at scale 1),
         so the feet don't skate. Walking in place (no walk_to) keeps the old rhythm."""
-        for f0, f1, a, b in getattr(self, "_walks", []):
-            if f0 - 6 <= f <= f1 + 6:
-                u = kit.ease(min(max((f - f0) / max(1, f1 - f0), 0.0), 1.0))
-                dist = (b - a).length * u / max(self.scale, 1e-3)
-                return dist / 0.45 * math.pi + self.seed
+        walks = getattr(self, "_walks", [])
+        hit = (next((w for w in walks if w[0] <= f <= w[1]), None)            # an active walk wins
+               or next((w for w in walks if w[0] - 6 <= f <= w[1] + 6), None))  # then a walk's run-in/run-out
+        if hit:
+            f0, f1, a, b, d0 = hit
+            u = kit.ease(min(max((f - f0) / max(1, f1 - f0), 0.0), 1.0))
+            dist = d0 + (b - a).length * u / max(self.scale, 1e-3)   # d0: ground already covered, so steps carry on
+            return dist / 0.45 * math.pi + self.seed
         return ph * 9
 
     def pose(self, f0, f1, bob=1.0, wave=0.0, cheer=0.0, walk=0.0, point=0.0, lean=0.0, squash=0.0, hold=0.0, step=2):
@@ -297,17 +300,24 @@ class Buddy:
         cheer (both arms up), walk (legs + hop, use with walk_to), point (right arm out), lean (-1..1).
         A new pose eases in from the previous one over ~0.3 s (weight carries over, nothing snaps)."""
         P = dict(bob=bob, wave=wave, cheer=cheer, walk=walk, point=point, lean=lean, squash=squash, hold=hold)
-        prev = next((q for a, b, q in reversed(getattr(self, "_spans", [])) if a < f0 <= b + 1), None)
-        blend = 9
+        spans = getattr(self, "_spans", [])
+        prev = next((i for i in range(len(spans) - 1, -1, -1) if spans[i][0] < f0 <= spans[i][1] + 1), None)
+        self._spans = spans + [(f0, f1, P, prev)]
+        me = len(self._spans) - 1
         for f in list(range(f0, f1, step)) + [f1]:
-            cur = self._pose_at(f, P)
-            if prev is not None and f - f0 < blend:
-                w = kit.ease((f - f0) / blend)
-                old = self._pose_at(f, prev)
-                cur = {k: tuple(o + (c - o) * w for o, c in zip(old[k], v)) for k, v in cur.items()}
-            for (o, path), v in cur.items():
+            for (o, path), v in self._eff(f, me).items():
                 kit.key(o, path, f, v)
-        self._spans = getattr(self, "_spans", []) + [(f0, f1, P)]
+
+    def _eff(self, f, i, blend=9):
+        """The pose span i really shows at frame f: its target, eased in from what the previous span
+        really showed (not that span's target), so a short pose never makes the next one snap."""
+        f0, f1, P, prev = self._spans[i]
+        cur = self._pose_at(f, P)
+        if prev is not None and f - f0 < blend:
+            w = kit.ease((f - f0) / blend)
+            old = self._eff(f, prev, blend)
+            cur = {k: tuple(o + (c - o) * w for o, c in zip(old[k], v)) for k, v in cur.items()}
+        return cur
 
     def _squash(self, frame, keys):
         """Squash-and-stretch on top of whatever pose() is doing (delta scale, so the two never fight)."""
@@ -337,7 +347,9 @@ class Buddy:
         """Moves the buddy to xy (use pose(..., walk=1) over the same frames for the gait: its steps
         follow the distance, so the feet plant instead of sliding)."""
         g = self.g; a = g.location.copy(); b = Vector((xy[0], xy[1], a.z))
-        self._walks = getattr(self, "_walks", []) + [(f0, f1, a.copy(), b.copy())]
+        walks = getattr(self, "_walks", [])
+        d0 = (walks[-1][4] + (walks[-1][3] - walks[-1][2]).length / max(self.scale, 1e-3)) if walks else 0.0
+        self._walks = walks + [(f0, f1, a.copy(), b.copy(), d0)]
         kit.key(g, "location", f0, a)
         n = max(2, (f1 - f0) // 3)
         for i in range(1, n + 1):
