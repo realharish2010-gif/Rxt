@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated_at": "2026-12-15T09:08:46+00:00",
+ "updated_at": "2026-12-15T10:44:42+00:00",
  "counts": {
   "reel": 40,
   "feed": 21
@@ -3133,34 +3133,44 @@
    "objective": "entertain",
    "values": {
     "3d": 135,
-    "1d": 132
+    "1d": 132,
+    "7d": 139
    },
-   "latest_checkpoint": "3d",
+   "latest_checkpoint": "7d",
    "latest": {
-    "reach": 111,
-    "saved": 0,
-    "shares": 0,
+    "views": 139,
+    "reach": 112,
     "likes": 4,
     "comments": 0,
-    "views": 135,
-    "ig_reels_avg_watch_time": 7743
+    "saved": 0,
+    "shares": 0,
+    "ig_reels_avg_watch_time": 7590,
+    "total_interactions": 4,
+    "ig_reels_video_view_total_time": 956439,
+    "reposts": 0,
+    "reels_skip_rate": 38.8
    },
    "latest_status": {
+    "views": "measured",
     "reach": "measured",
-    "saved": "measured",
-    "shares": "measured",
     "likes": "measured",
     "comments": "measured",
-    "views": "measured",
-    "ig_reels_avg_watch_time": "measured"
+    "saved": "measured",
+    "shares": "measured",
+    "ig_reels_avg_watch_time": "measured",
+    "total_interactions": "measured",
+    "ig_reels_video_view_total_time": "measured",
+    "reposts": "measured",
+    "reels_skip_rate": "measured"
    },
    "derived": {
-    "engagement_rate": 0.036,
+    "engagement_rate": 0.0357,
     "saves_per_1k_reach": 0.0,
     "shares_per_1k_reach": 0.0,
-    "views_per_viewer": 1.22
+    "hook_hold": 0.612,
+    "views_per_viewer": 1.24
    },
-   "legacy": true,
+   "legacy": false,
    "lift": {
     "3d": {
      "x": 0.8,
@@ -3173,10 +3183,16 @@
      "baseline": 166.0,
      "n": 20,
      "log": -0.22764468419500142
+    },
+    "7d": {
+     "x": 0.82,
+     "baseline": 169.5,
+     "n": 20,
+     "log": -0.19709287411426712
     }
    },
-   "compare_at": "3d",
-   "score": 0.8
+   "compare_at": "7d",
+   "score": 0.82
   },
   {
    "media_id": "18159442831535249",
@@ -6469,5 +6485,5 @@
    "audience demographics (under 100 followers)"
   ]
  },
- "updated": "2026-12-15T09:08:46+00:00"
+ "updated": "2026-12-15T10:44:42+00:00"
 }
