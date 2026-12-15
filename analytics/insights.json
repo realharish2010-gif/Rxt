@@ -1741,5 +1741,40 @@
     },
     "measured_at": "2026-12-14T15:33:44+00:00",
     "age_days": 3.0
+  },
+  "18124785923591526": {
+    "media_id": "18124785923591526",
+    "posted_at": "2026-12-12T08:09:45+00:00",
+    "permalink": "https://www.instagram.com/reel/Dg110dfp99O/",
+    "caption": "Which relative is in YOUR family: Bua ji, or Sharma ji's son? 😄\nBua ji wanted an ₹11,000 wedding gift for cousin Pinky, today. Buddy stayed calm: ₹1,000 into the steel dabba every salary day for family functions × 12 = ₹12,000. Gift paid, ₹1,000 left.\nWeddings are never a surprise. Plan for them monthly.\nFollow RXT for better financial health.\n#RXT #FinancialHealth #MoneyTips #DesiFamily #SalaryDay\n\nEducational content only. This is not personalised financial advice.",
+    "topic": "A calm 'functions dabba': saving a small fixed amount every salary day for family weddings, so a big gift demand is not a panic",
+    "template": "reel",
+    "hook": "Bua ji wants a ₹11,000 gift. Today.",
+    "folder": "2026-12-12_064059",
+    "content_type": "worked example with numbers",
+    "hook_style": "bold clear statement",
+    "topic_area": "budgeting",
+    "angle": "educational",
+    "slot": "midday",
+    "post_time": "12:30",
+    "local_day": "2026-12-12",
+    "format": "reel",
+    "reel_genre": "desi-family-drama",
+    "reel_visual_style": "cinematic-real",
+    "reel_style_by": "genre",
+    "reel_engine": "blender",
+    "reel_director": "claude",
+    "reel_format": "Desi family drama: a TV-serial scene where a loud Bua ji demands a wedding gift and the calm money move wins the room",
+    "metrics": {
+      "reach": 224,
+      "saved": 0,
+      "shares": 0,
+      "likes": 3,
+      "comments": 0,
+      "views": 259,
+      "ig_reels_avg_watch_time": 8274
+    },
+    "measured_at": "2026-12-15T13:08:51+00:00",
+    "age_days": 3.2
   }
 }

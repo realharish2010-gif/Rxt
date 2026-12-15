@@ -1,107 +1,146 @@
 {
-  "updated": "2026-12-15T06:42:56+00:00",
+  "updated": "2026-12-15T13:12:00+00:00",
   "candidates": 187,
   "picks": [
     {
-      "id": "repo-rate-hike-boosts-fd-returns-should-senior-citizens-choo",
+      "id": "sbi-hikes-mclr-by-up-to-15-basis-points-across-tenures-will",
       "kind": "news",
-      "headline": "Repo Rate Hike Boosts FD Returns: Should Senior Citizens Choose FDs Over SCSS? - NDTV Profit",
-      "source": "NDTV Profit",
-      "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQR094U2d5b3gxemVfWXNkOFVQVWxDcm5jZ0xnZWZiVHdMTlJVRnlEczlJdXBnMl9IbHIyQXh1WE9pZEMxWUVVNEcwZW41YUZHYW9PRjhZRDNjZGVUcUtzQlB1QVpqOUU4czd0ZC1XLXdCVUplY0Y5bjdFU1o5U1hZUGdWNkVsOExfZjF2UVpkRW9vbVM2TS10WXc5SlJvcUlfUkc3c0VJbk5mcV9CS1hsMUFvQWZoal94QjJkYVgwdzhxcXZrMmNFVtIB0AFBVV95cUxPUEEzSWdhTmtZY1VqTmthMGlDZkZtWDc1T18yWkxrek05RE1jTXRLajNQMUxQSFdKQy0wZktWaFc5Skg5akVudmM2dU91MXFXZGdxRDc1dHVpbUlEMVBtc0xDR0UtaC1GYlhfbkVOYkR0a0psTV9rUWhkcVZLQi0yajJnZmpTdkZNLWYzTTVvX1loZUt4WFJFeWlzRU90NGhlYjZfcTZHQjIxR054cGhrc09QaWtkUzcwN0JuVmtFaW14djdZVkdHSmRPV0s2MW4x?oc=5",
-      "published": "2026-12-14T12:47:32+00:00",
-      "topic_area": "saving",
-      "angle": "When interest rate changes push up fixed deposit rates, evaluate savings options based on lock-in tenure and liquidity needs rather than chasing headline numbers.",
-      "facts": [
-        "Repo Rate Hike Boosts FD Returns",
-        "Should Senior Citizens Choose FDs Over SCSS?"
-      ],
-      "avoid": "Do not recommend specific banks, NBFCs, or post office schemes, and do not provide personalized investment advice.",
-      "relevance": 4,
-      "evergreen_ok": true,
-      "format": "lesson"
-    },
-    {
-      "id": "india-s-gold-loan-boom-was-built-on-rising-prices-not-new-bo",
-      "kind": "news",
-      "headline": "India’s Gold Loan Boom Was Built On Rising Prices, Not New Borrowers: Here’s The Proof - NDTV Profit",
-      "source": "NDTV Profit",
-      "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxOTnY1T2dGTl9xZkFsQUdxZmtmbHY4MXpOZGJvbzNERXVySVZKLXJPSWlRbWJsQktpOEtTYU5aYjdTZjR1OS03NFpxdlJTWDBCYnRtdUhic0FCQ2lsU3pCcGVkLXFkald1M04yTmpIYm1zUm95T0x3b2lxZmtmSEZ4WDJWT1g3SEZKV2xwaGk4bjJONXZ4dW1JMWN1c3V2clJCWUhYY3FiZXNJZzB5LXZIWmFqTk5qbWtDaGlnRXYzbklmZTJBTzVpa3hDMnN2Z3E0WVRF0gHbAUFVX3lxTFBoUEgzQzBnM1dvNTVuenFZVDJabC1iUXBDN0puXzQ5eXk1QUNsSFRNNktUQ2U3UEJYY3RJTVk3d2tLQnVWdEY3S3lPZUZVMVZOd2Q2TjNjUFQ0MVVBOXlWWVJWbU02VGRuQ3p2M0JWM0xlMElfTUVHSWZ1NTZnUTZQUE9jRjgyWGJyTkprM1haYUtEWXRubTFIb19Yb0ttZHlxMXZvbEVoQ3NsOEZ5U3RELV9BQnkxZnZ3M1YwR1ZGRnZLVWpUOW9pRkQwVG9XcGZJQ2kyZUkwdEoybw?oc=5",
-      "published": "2026-12-13T11:12:02+00:00",
+      "headline": "SBI hikes MCLR by up to 15 basis points across tenures: Will your home loan EMI rise - CNBC TV18",
+      "source": "CNBC TV18",
+      "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPSkQtSG9SamhDRUdhLUNNai1xMFB4WVpQVHJ1cENYNEg3Z1dfdVVvYmNPWUEyRnRXbFdQLXBWMmpHYlV0d3B4UTJiRFM0Snl5VGozUGxPUVFsZmVmVTRFRkxLMmVSVDVtSTdCcFpCb2tNZDFsLVlnOVFtNDJMZWtYbDVDZ0hXTGQ1Y1BacTRBYnMtdGU3cy00UmhBX0czS213WV9STHJaUDNoNFQ0NkpPNnpuSdIBuAFBVV95cUxNMElYOEFKTjVrZlZLSl9JeE93Ny1FSW1aeGxvRl90OThqaGs3RlctYU0xRWk3WXJFZ3pVZ0lkZHhGQ1NzXzJqR2pYWXdIXzdsSnZaY0pIUDJmLVRHX3FGU2dST3BsYzFDRVpqbVU5M1F2OTFwckFRbHhpSDNiVndHMXNwOVpDZjdhSFBEOE1OaGQ0MzNqQkF5X2xhT3FYRXAyRVE1RG5ocy1lNE1FU0dWYzA1c0Z1OVZt?oc=5",
+      "published": "2026-12-15T08:45:27+00:00",
       "topic_area": "debt",
-      "angle": "Understand how borrowing against an asset works, and why higher valuations should not tempt you into taking on more debt than your cash flow can comfortably repay.",
+      "angle": "How benchmark lending rate hikes impact floating-rate loans, and practical steps to manage rising EMIs or extended loan tenures calmly.",
       "facts": [
-        "India’s Gold Loan Boom Was Built On Rising Prices, Not New Borrowers: Here’s The Proof"
+        "SBI hikes MCLR by up to 15 basis points across tenures"
       ],
-      "avoid": "Do not forecast gold prices or encourage taking out loans against jewelry.",
+      "avoid": "Do not forecast future interest rate trends, compare or criticize specific lenders, or push for loan refinancing.",
+      "relevance": 5,
+      "evergreen_ok": true,
+      "format": "lesson"
+    },
+    {
+      "id": "bima-sugam-goes-live-with-new-vehicle-insurance-how-the-plat",
+      "kind": "news",
+      "headline": "Bima Sugam goes live with new vehicle insurance: How the platform works - CNBC TV18",
+      "source": "CNBC TV18",
+      "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQdlpGU2xaZWNDbUthYjQ0WmlTcjVuQnhKcGdlWm9RUmFMYW1wR21scG1zMzhPT3RqTnFyYWVjT3ROWnZzai0zZHR5aFpncVRHdFpkMWFZeTFrbC1idDBNWWNDVFJNZHkyUUlnM3daZnNva3U2TnVnUHpVN0RMQUxVVUdCaFEwLVpkUmZmT2NCYUxLLUhSaGMxRGZlYW9jMGg3SVQ3TGNFVzZRN2FtQ1Y0NnZxYlRJWDVDMGJXdVFPWjZhMzlvZXAwS1dReU5CbWJFcHfSAdcBQVVfeXFMT3djWC1QNTkwYzdOalJmOVNaWE5GV2wzWFpDeUU5Ymk5czd4X0tpUDkwY3dZbXVFNVQ0ZzljbVROSTJVckg5QkZhSU54ZHBRTTFmSDBBNkwzV0tGYmRmbnZ1YjZGSzV3SHhQRVhUdmhlamJqNEg5UHFwT1RFQkE3UXY0bWNXLVVmeGRuSVFTa2ZDMGp1UUdIbURQN0VFeTY5ekxaZW5JdXBhMFM0aEtOMGRCQlB5ekprZngzbWtPSS1CUzBxdW82ZHJDUkVVQ25hMDNQdmYwUTA?oc=5",
+      "published": "2026-12-15T10:11:01+00:00",
+      "topic_area": "insurance basics",
+      "angle": "Why maintaining active vehicle insurance is essential, and how digital platforms can simplify comparing coverage and managing policy documents.",
+      "facts": [
+        "Bima Sugam goes live with new vehicle insurance"
+      ],
+      "avoid": "Do not endorse specific insurers, promise cheaper premiums, or provide legal advice on policy claims.",
       "relevance": 4,
       "evergreen_ok": true,
       "format": "lesson"
     },
     {
-      "id": "rs-30-lakh-a-year-rs-15-crore-to-retire-a-fund-manager-s-war",
+      "id": "from-saving-to-spending-on-experiences-how-india-s-gen-z-is",
       "kind": "news",
-      "headline": "Rs 30 Lakh A Year, Rs 15 Crore To Retire? A Fund Manager's Warning For India's High Earners - NDTV Profit",
-      "source": "NDTV Profit",
-      "link": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxQS1VHLXlMeWoyejQxUHhPem4za2lRcTA1OVh5S0I0dHowY296RUc2WDdsNnNmU3kzQmpyclRKSzNKazQyc2tMZUVHV3J3Zjd1UW5PTGF2RE5EaVNibkZiOE1JZmU4SWRWcnhzUEF0MGpjSTNBd2pBbGZMSWV6c2tyeWdqcjZiTmlZU1FTSzMxdmpqVVFkbzVENWRPbEpBQ3VyV0czNWZHOTBSejAtYmdsSVBBN3VBbUFmOE8wRXM5VVBoSnpVZjBCUHU1YWRIWTl1dER0WUQzemVGYnFlYmJLVy1KNDlHc1Z60gHwAUFVX3lxTE9COHdhdFp1cHVrbS1yN1gxcDFNWHhZdi0yLTd1YVRTZllvaUJRdUxyN2tQM3RBcC0xbmJhZ2loZ3lFeWxsSnRqTTdRSEV2Ym5qR01uN25YbjgxdVM4SlhIdzN3Tm1jSGZ0eklOZ1NBekRYUTBDbUZQQ29BMWNHM0ZXeVdOMkNMTjRCUGtFVHJzQ0hDM3ZtZGVVR3lORGdiZHByTWdZVDM1QWpRQXdmSFZnTjRhX3JPSjM2NVJBVDl2V3lrUDRNOFFVYTRfckZlT2R4U1haV2Z5ZVJ5cnBEY3l0RVZjalZnUmdNVzZWbVZ1OQ?oc=5",
-      "published": "2026-12-15T03:39:48+00:00",
-      "topic_area": "financial goals and planning",
-      "angle": "Sensational retirement target numbers can feel intimidating, but sustainable retirement planning starts with knowing your basic annual living expenses and saving steadily.",
+      "headline": "From saving to spending on experiences: How India’s Gen Z is reshaping a $860 billion consumer market - Business Today",
+      "source": "Business Today",
+      "link": "https://news.google.com/rss/articles/CBMi_AFBVV95cUxQYU5OekZteFE4RG94VU10RnRObVZ6YlpVSzUwTHA3cGszb1FycTJOYTd0WHkyN0VJWjdsWmtTUXRKaWxqT09oSEttQkdScVJGUkdlc05ham9QLXBzRlF5REN5T0VydS1GTnBOYXljZ3lwb0dUenlSY2I3TWppRnI0YzJzZktlbjE1Z1JlU0pDUzVDQzF1MnhmMDV1VlY0OW13Rjkwa2hmOFZXeTMxVUViYzRsM2xVRmh0VGxkT3Iyc01LRVpxUlpjN2RySl9mbWh0RDBpV2hrUnYxNU5qaEQzTC14cFMyenV2NFhPUDBOOHptMnA1Y2pRQ1dxYXHSAYICQVVfeXFMTVV3MGVjM0M0MFRzVmNKZjU2cnVqWGg5ejNjYXBNR2ZoS3U1aWFoVUdMaExOcW5ZTUd6Y002cFgwaWhlRGs2djZ4Qnc5RFBVNVJNbEQ5UzZJUGZRUk0xSkhxX25fcFRTbndNRUU5NDRxanNjdk1IWnBLNTk5dGozOXNFTFRsMEI3aFpONHdxM29Lc2t1ZmpPTFgyTUs0d09WalVYMF9CM2hCVi1BMVI4aTRmYlZvSG8wbFI2SDFGUHdxcHVsYTZNVE5veUpheThfNkpCWFg2UWF6WnZkQjdFZHRrMXhiZDlJTWUyX0FhRUo4S2JQSGY5YnIzVGpYd25FdEhR?oc=5",
+      "published": "2026-12-14T23:30:08+00:00",
+      "topic_area": "budgeting",
+      "angle": "How to create a guilt-free spending plan for travel and lifestyle experiences while keeping foundational savings on track.",
       "facts": [
-        "Rs 30 Lakh A Year, Rs 15 Crore To Retire? A Fund Manager's Warning For India's High Earners"
+        "From saving to spending on experiences: How India’s Gen Z is reshaping a $860 billion consumer market"
       ],
-      "avoid": "Do not validate specific target amounts, promise investment yields, or use fear-based messaging about retirement.",
-      "relevance": 3,
+      "avoid": "Do not criticize personal lifestyle spending, lecture younger demographics, or prescribe strict deprivation diets.",
+      "relevance": 4,
+      "evergreen_ok": true,
+      "format": "lesson"
+    },
+    {
+      "id": "not-invested-due-to-fear-of-taxes-man-with-rs-18-lakh-savin",
+      "kind": "news",
+      "headline": "'Not Invested Due To Fear Of Taxes’: Man With Rs 18 Lakh Savings Seeks Online Advice On Handling Finances - NDTV Profit",
+      "source": "NDTV Profit",
+      "link": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxNRk55UkpXQkVNUS1JZEVQZnAzdXZKelEtN2U0S0VRYmdjc0JJOWNqdlEtRlJwUVRZNUNRVWtBRjlVMHBvU0JKdE1hZHBKdFB6MmRDRWFmUTR0SUhoS0xlODd2VkNMcEJ0MkxKRlIxSmZMRWpqc3psVmxpZ1A0UE1IMHlhcTJ1Nm9TOHZGaU4wWklXZnNreXZkS1A3ZV9RTVdzVDdJZkhEdTN6eEdNeFhDbU9nLU5rU3kxeUdPVHNUVG1oOGV5QmhmTExVUC1TZFFVdThwS0d5bzh4VGNiWWxyM25yYnhaT3VTa2Vn0gHzAUFVX3lxTFBqa1BUVjJEUGgtRTNDUVRRR0tXbHpPM2kxeXhaeGlPU0JkS1VfQklUVXozYll4b2MyMnJBWGF2cl9LNGRYaUVxWXBuczViekFaZVd6elJyOXJabm1kZDI3RmNudlJ5aUlLSTZ1eEIzUkNwbk00UERnNW5DaDlHVTU5X1VZQ3RQSENwWGJyNGROT0V5WXVLUU1qZVZlRGd4bC1HbjVKcnFTbDVyN2E2dWVMQ2J3ekY1Y0ZHQWJLT2ZhcTZtLXhQY0RxU3d2bzlnY0Y4S29ZOXI5NkdTUE5LaXA1OXpCeHAwS3pJUTlDNTAyS0V3RQ?oc=5",
+      "published": "2026-12-14T09:04:40+00:00",
+      "topic_area": "money habits and mindset",
+      "angle": "Why holding excess cash out of tax confusion can quietly erode purchasing power, and how to evaluate your money based on net post-tax value.",
+      "facts": [
+        "'Not Invested Due To Fear Of Taxes’: Man With Rs 18 Lakh Savings Seeks Online Advice On Handling Finances"
+      ],
+      "avoid": "Do not provide specific tax-filing instructions, mock financial uncertainty, or recommend high-risk investment products.",
+      "relevance": 4,
       "evergreen_ok": true,
       "format": "lesson"
     }
   ],
-  "general_candidates": 117,
+  "general_candidates": 112,
   "general_picks": [
     {
-      "id": "gt-marvel-avengers-doomsday",
+      "id": "gt-avengers-doomsday-eyes-rs-150-crore-plus-opening-in-india",
       "kind": "general",
       "format": "general trends",
-      "headline": "Avengers: Doomsday hype",
-      "story": "marvel avengers doomsday",
-      "source": "Google Trends",
-      "link": "https://trends.google.com/trending/rss?geo=IN",
-      "published": "2026-12-14T21:20:00-08:00",
-      "traffic": "2000+",
-      "topic_area": "financial goals and planning",
-      "why_popular": "The world premiere and anticipation for the new Avengers movie are generating significant online buzz.",
-      "bridge": "Even superheroes need a game plan to succeed; your financial future works best when you have a clear plan for your next big goal.",
-      "hook": "Every hero needs a plan. What's yours?",
+      "headline": "Blockbuster movie anticipation",
+      "story": "Avengers Doomsday Eyes Rs 150 Crore-Plus Opening in India, Putting Baahubali 2's Nine-Year-Old Benchmark Under Threat - Sacnilk",
+      "source": "Sacnilk",
+      "link": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxOOUo0VXA1ZkplRkh3R1ZDZTRYSTlGUHV2NjNhNU9NLUVNYXlIRU1qUjhzaUJDbXYwMDNmcnRuV29NRXlwaU5RLVAtSkpnZGtqMDNUZ3puOXhnTkJzRFc0anRRLUxvM1ZkVENHSm1WTjF4RkJOc3RBUllRbTd4VmhTMkxSY1hJb1I5UHlULVFUUkswUmo3OXZjYTMydk04bUpnNzhnZTlzNC0tZlM5NWt4clhIVGNKZ3l0RlJ3LUE3UGJONUpMSzJQXzRqWDBKbV9rb0Nua1UwMWtBZDUw?oc=5",
+      "published": "2026-12-15T09:38:51+00:00",
+      "traffic": "",
+      "topic_area": "budgeting",
+      "why_popular": "Avengers Doomsday is generating massive advance booking numbers and widespread excitement in India.",
+      "bridge": "Just like planning early for a highly anticipated movie premiere, setting aside money for your 'fun fund' each month ensures you enjoy life without breaking your budget.",
+      "hook": "Got your tickets? Don't forget your budget!",
+      "meme_format": "Expectation vs reality",
+      "facts": [
+        "Avengers Doomsday is eyeing a 150 crore-plus opening in India.",
+        "Advance bookings for the movie have already crossed 200 crore."
+      ],
+      "avoid": "Do not suggest spending beyond your means or taking loans for entertainment.",
+      "relevance": 5,
+      "fun": 4
+    },
+    {
+      "id": "gt-how-to-make-japan-trend-in-india-reels-on-instagram-turn",
+      "kind": "general",
+      "format": "general trends",
+      "headline": "Turning local locations into cinematic reels",
+      "story": "How to make Japan trend in India reels on Instagram? Turn everyday desi locations into cinematic Japanese-style videos with viral Shounenki song - Indiatimes",
+      "source": "Indiatimes",
+      "link": "https://news.google.com/rss/articles/CBMirwJBVV95cUxQS0VFQjY2VGpOMFN6TnBHdGNWN2J2M2w1TjgxUzN1Vy04U19pdnoyVDZTQ1J1ZjRqSUMxQnhtdVIydWZyaWEzTWhtcFpFd0dCM295THNKV0hxWkNySjhIRGJNRmNBOWdzaXVtMXA2TVBXMko2Um55R3dBVnBaM3BRWE95a0NIa2ZRWjdBRXl2REwwWENFczVYNEgtR2ZVVzA5em9wXzdKcm1ELWE3c1JUQ0xnNTNPa0lsTHhZY2t3M18ySHBrcm5DdEZoU29yUF9mZjNNU29vaEt1SnhvblotNDJabWdhenNicThTaXFpQmxkN1BPMXJNRktZVFdfZjZtTENzMERXcm9OOVRpMFl4NDNvbHFaaEo2UllwSkJqWGJUNV9MakZpT1pGSUNuYXPSAbQCQVVfeXFMT0FGU0t0QkhtY1RZTnptZnVvVzR6amREUzllTHVtQkJzbThNdGtFdnpRNXd1OVc2UG1tRjBwOVRhc25kZGRJN2tkT1B5SFlvNERnZnk4WGhXUGl6ajN0QWY2WWpOTks5WUZsRzZNNF9zcWtJcjV3WWd4eHYwZEN4Z0VJdTJUYkVjOXVIZ2Z2a0VLeFRybVZ3QjhrNlRlMXBrVlN0Q3lWeVlPcWhJcjROTmhINWlJVVlMeDA1cmdnNVkzVmY0MDE3VERGUDJiaTMwdk5SWUdHWWdSb2dveldDU3JlT1pNMV9yNGFyYlJpaVMzal9ncThFcUxqR3VVa20wSVRscDBhekdqU1NrZ3BsXzZuZUJMU1hCeFZOcGlOWTJ2YXB5SV80UVh0a2VMSUJRZE1XVW8?oc=5",
+      "published": "2026-12-12T14:38:54+00:00",
+      "traffic": "",
+      "topic_area": "money habits and mindset",
+      "why_popular": "People are using a viral Japanese-style song to transform everyday desi locations into aesthetic, cinematic videos.",
+      "bridge": "Just like a new filter changes how a place looks, shifting your perspective on small savings can reveal they are actually the 'main character' of your financial journey.",
+      "hook": "Change your lens, change your bank balance.",
       "meme_format": "Main character energy",
       "facts": [
-        "The movie has a worldwide premiere generating first reactions.",
-        "Fans are catching up on previous content to prepare."
+        "The trend uses the viral Shounenki song.",
+        "It focuses on turning everyday desi locations into cinematic-style videos."
       ],
-      "avoid": "Do not imply that financial planning is like a fantasy or entertainment.",
-      "relevance": 5,
+      "avoid": "Do not imply that you can become rich instantly or that money is just about appearances.",
+      "relevance": 4,
       "fun": 5
     },
     {
-      "id": "gt-top-selling-cars-in-india-november-2026",
+      "id": "gt-aries-horoscope-today-december-15-2026-vogue-india",
       "kind": "general",
       "format": "general trends",
-      "headline": "Top selling cars in India",
-      "story": "top selling cars in india november 2026",
-      "source": "Google Trends",
-      "link": "https://trends.google.com/trending/rss?geo=IN",
-      "published": "2026-12-14T21:30:00-08:00",
-      "traffic": "1000+",
-      "topic_area": "budgeting",
-      "why_popular": "Maruti Suzuki dominates the top 5 best-selling car list for November 2026.",
-      "bridge": "Just like researching the perfect car, building a budget requires looking at the 'specs' of your income and expenses to ensure you're driving towards your goals.",
-      "hook": "Picking your next car? Don't forget your budget!",
-      "meme_format": "Starter pack",
+      "headline": "Daily horoscopes",
+      "story": "Aries Horoscope Today: December 15, 2026 - Vogue India",
+      "source": "Vogue India",
+      "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE12eFBZWUNOSmF3ZkNSanJOZVhWdDEyQ3RjaUR5ZHQ1ZF9KblJYTmxEUU9zYl9xX3BKZWJsazFwUjNYMGg0YVBiUEZ1QURBSmUzTlFaemxlUC1wOWFoV01OZ0FPTEhEdEd1WmVwNTBYTHJuRDQ1M3c?oc=5",
+      "published": "2026-12-15T00:20:00+00:00",
+      "traffic": "",
+      "topic_area": "financial goals and planning",
+      "why_popular": "Horoscopes remain a consistent, widely searched topic as people look for daily guidance and insights.",
+      "bridge": "While stars might predict your day, your financial future is best written by your own consistent habits, not celestial alignment.",
+      "hook": "Your money fortune? It's in your hands.",
+      "meme_format": "If ... were a money habit",
       "facts": [
-        "Maruti dominates the top 25 best-selling cars.",
-        "The Dzire is back at the #1 spot."
+        "Daily horoscopes are a top search trend on December 15, 2026.",
+        "They offer insights for all 12 zodiac signs."
       ],
-      "avoid": "Do not recommend specific car brands, models, or financing options.",
+      "avoid": "Do not claim to predict future financial outcomes or provide any form of financial advice based on astrology.",
       "relevance": 5,
-      "fun": 4
+      "fun": 3
     }
   ],
   "patterns": {

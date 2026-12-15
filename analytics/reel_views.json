@@ -397,7 +397,9 @@
     "reel_visual_style": "coin-city",
     "reel_format": "Movie trailer parody",
     "views_1d": 112,
-    "views_1d_age": 1.1
+    "views_1d_age": 1.1,
+    "views_7d": 116,
+    "views_7d_age": 7.3
   },
   "17912645946327045": {
     "media_id": "17912645946327045",
@@ -405,7 +407,9 @@
     "permalink": "https://www.instagram.com/reel/DgryLZANhcv/",
     "caption": "ROASTING YOUR SPENDING HABITS\n\nBro treats his bank account like a charity fund. Every unnecessary purchase gets approved, but savings? Apparently, that's a subscription he forgot to renew.\n\nHis wallet isn't empty because of inflation. It's empty because he has absolutely no financial discipline.\n\nGlow-up starts when your money stops disappearing.\n\n#MoneyHabits #FinancialLiteracy #MoneyManagement #",
     "views_1d": 132,
-    "views_1d_age": 1.2
+    "views_1d_age": 1.2,
+    "views_7d": 139,
+    "views_7d_age": 7.1
   },
   "18159442831535249": {
     "media_id": "18159442831535249",
@@ -526,5 +530,19 @@
     "reel_format": "Relatable skit",
     "views_1d": 135,
     "views_1d_age": 1.3
+  },
+  "18660314026055060": {
+    "media_id": "18660314026055060",
+    "posted_at": "2026-12-14T08:36:08+00:00",
+    "permalink": "https://www.instagram.com/reel/Dg7Cav8i7Ch/",
+    "caption": "What's quietly stealing from YOUR wallet? Tell us below 👇\nMade-up case: a ₹499 gym fee on auto-pay, forgotten, leaves your account on the 5th of every month. ₹499 × 12 months = ₹5,988 a year for a gym nobody visits. Once a month, check what is on auto-pay and cancel what you don't use.\nFollow RXT for better financial health.\n#moneymystery #autopay #financialhealth #moneytips #RXT\n\nEducational cont",
+    "topic": "Money mystery: a forgotten gym auto-pay quietly takes the same ₹499 on the 5th of every month",
+    "hook": "POV: your money keeps vanishing.",
+    "folder": "2026-12-14_071133",
+    "reel_genre": "money-mystery",
+    "reel_visual_style": "coin-noir",
+    "reel_format": "Money mystery stakeout: one amount, one date, three alibis, a midnight stakeout, a catch in the act",
+    "views_1d": 33,
+    "views_1d_age": 1.2
   }
 }

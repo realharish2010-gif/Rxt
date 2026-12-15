@@ -1118,5 +1118,25 @@
     "reel_format": "Movie trailer parody, before and after: no plan means gone by the 12th, the three-jar split means the sale can only reach the fun jar",
     "slot": "midday",
     "post_time": "12:30"
+  },
+  {
+    "day": "2026-12-15",
+    "topic": "Roast my spending: a 90s TV Spending Court puts Buddy's treats on trial, then the glow-up",
+    "template": "reel",
+    "content_type": "worked example with numbers",
+    "hook_style": null,
+    "topic_area": null,
+    "angle": "educational",
+    "format": "reel",
+    "hook": "WHERE DID HIS SALARY GO?",
+    "local_day": "2026-12-15",
+    "reel_genre": "roast-my-spending",
+    "reel_visual_style": "retro-tv",
+    "reel_style_by": "genre",
+    "reel_engine": "blender",
+    "reel_director": "claude",
+    "reel_format": "Roast my spending as a debate/opinion: a TV court case where Buddy's purchases are the exhibits, the verdict is the opinion (keep the treat you love, cancel what you never use), then a quick glow-up",
+    "slot": "evening",
+    "post_time": "20:00"
   }
 ]

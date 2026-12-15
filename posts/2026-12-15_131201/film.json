@@ -1,0 +1,257 @@
+{
+ "style": "retro-tv",
+ "duration": 24.0,
+ "places": {
+  "court": {
+   "seconds": 14.67,
+   "objects": 348,
+   "build_s": 4.3
+  },
+  "lounge": {
+   "seconds": 9.33,
+   "objects": 251,
+   "build_s": 7.2
+  }
+ },
+ "shots": [
+  {
+   "t0": 0.0,
+   "t1": 2.04,
+   "place": "court",
+   "size": "full",
+   "angle": "eye",
+   "move": "dolly_in",
+   "into": "cut",
+   "open": "rush",
+   "lens": 35,
+   "fstop": 9.1,
+   "note": "hook: the bang over the court, Buddy drops into the witness stand, the bench and Silver behind"
+  },
+  {
+   "t0": 2.04,
+   "t1": 4.6,
+   "place": "court",
+   "size": "close",
+   "angle": "low",
+   "move": "dolly_in",
+   "into": "cut",
+   "open": null,
+   "lens": 60,
+   "fstop": 5.7,
+   "note": "second look: Exhibit A, the big coffee cup pops onto the pedestal"
+  },
+  {
+   "t0": 4.6,
+   "t1": 7.66,
+   "place": "court",
+   "size": "medium",
+   "angle": "eye",
+   "move": "truck_right",
+   "into": "cut",
+   "open": null,
+   "lens": 45,
+   "fstop": 6.9,
+   "note": "Exhibit B: three streaming apps, one lit, beside worried Buddy"
+  },
+  {
+   "t0": 7.66,
+   "t1": 10.85,
+   "place": "court",
+   "size": "close",
+   "angle": "top",
+   "move": "dolly_in",
+   "into": "cut",
+   "open": null,
+   "lens": 60,
+   "fstop": 5.7,
+   "note": "Exhibit C: the dusty gym pass and dumbbell from straight above"
+  },
+  {
+   "t0": 10.85,
+   "t1": 14.68,
+   "place": "court",
+   "size": "medium",
+   "angle": "low",
+   "move": "dolly_in",
+   "into": "smash",
+   "open": null,
+   "lens": 45,
+   "fstop": 6.9,
+   "note": "the verdict: Silver bangs the gavel from a low angle (a vision-mixer hard cut)"
+  },
+  {
+   "t0": 14.68,
+   "t1": 17.24,
+   "place": "lounge",
+   "size": "wide",
+   "angle": "high",
+   "move": "crane_down",
+   "into": "dip",
+   "open": null,
+   "lens": 28,
+   "fstop": 16.0,
+   "note": "new place: the morning-show lounge, coins drop into the savings box (1,900)"
+  },
+  {
+   "t0": 17.24,
+   "t1": 19.78,
+   "place": "lounge",
+   "size": "close",
+   "angle": "eye",
+   "move": "dolly_in",
+   "into": "smash",
+   "open": null,
+   "lens": 60,
+   "fstop": 5.7,
+   "note": "the peak: Buddy's smug face, nearly still, while 22,800 a year is read out"
+  },
+  {
+   "t0": 19.78,
+   "t1": 21.9,
+   "place": "lounge",
+   "size": "medium",
+   "angle": "low",
+   "move": "arc_right",
+   "into": "cut",
+   "open": null,
+   "lens": 45,
+   "fstop": 6.9,
+   "note": "the question to the viewer: Silver raises the coffee"
+  },
+  {
+   "t0": 21.9,
+   "t1": 24.0,
+   "place": "lounge",
+   "size": "wide",
+   "angle": "low",
+   "move": "crane_up",
+   "into": "cut",
+   "open": null,
+   "lens": 28,
+   "fstop": 16.0,
+   "note": "release: the whole bright lounge, the call to action"
+  }
+ ],
+ "hook": [
+  0.0,
+  0.6,
+  1.5
+ ],
+ "set": [
+  {
+   "t0": 0.0,
+   "place": "court",
+   "size": "full",
+   "score": 0.62,
+   "dressed": 0.27,
+   "textured": 0.71,
+   "bare": 0.03,
+   "void": 0.0,
+   "layers": 1,
+   "subject_hidden": 0.02
+  },
+  {
+   "t0": 2.04,
+   "place": "court",
+   "size": "close",
+   "score": 0.71,
+   "dressed": 0.44,
+   "textured": 0.54,
+   "bare": 0.02,
+   "void": 0.0,
+   "layers": 2,
+   "subject_hidden": null
+  },
+  {
+   "t0": 4.6,
+   "place": "court",
+   "size": "medium",
+   "score": 0.68,
+   "dressed": 0.56,
+   "textured": 0.25,
+   "bare": 0.19,
+   "void": 0.0,
+   "layers": 2,
+   "subject_hidden": null
+  },
+  {
+   "t0": 7.66,
+   "place": "court",
+   "size": "close",
+   "score": 0.45,
+   "dressed": 0.2,
+   "textured": 0.5,
+   "bare": 0.3,
+   "void": 0.0,
+   "layers": 1,
+   "subject_hidden": null
+  },
+  {
+   "t0": 10.85,
+   "place": "court",
+   "size": "medium",
+   "score": 0.66,
+   "dressed": 0.33,
+   "textured": 0.65,
+   "bare": 0.01,
+   "void": 0.0,
+   "layers": 2,
+   "subject_hidden": 0.0
+  },
+  {
+   "t0": 14.68,
+   "place": "lounge",
+   "size": "wide",
+   "score": 0.54,
+   "dressed": 0.18,
+   "textured": 0.72,
+   "bare": 0.1,
+   "void": 0.0,
+   "layers": 2,
+   "subject_hidden": null
+  },
+  {
+   "t0": 17.24,
+   "place": "lounge",
+   "size": "close",
+   "score": 0.46,
+   "dressed": 0.14,
+   "textured": 0.64,
+   "bare": 0.22,
+   "void": 0.0,
+   "layers": 1,
+   "subject_hidden": 0.0
+  },
+  {
+   "t0": 19.78,
+   "place": "lounge",
+   "size": "medium",
+   "score": 0.61,
+   "dressed": 0.33,
+   "textured": 0.55,
+   "bare": 0.12,
+   "void": 0.0,
+   "layers": 3,
+   "subject_hidden": 0.04
+  },
+  {
+   "t0": 21.9,
+   "place": "lounge",
+   "size": "wide",
+   "score": 0.48,
+   "dressed": 0.12,
+   "textured": 0.73,
+   "bare": 0.16,
+   "void": 0.0,
+   "layers": 1,
+   "subject_hidden": null
+  }
+ ],
+ "check": "PASS",
+ "problems": [],
+ "notes": [
+  "flat set in the full shot at 0.0s ('court'): its dressing sits in one depth layer; add a foreground piece near the lens or detail far behind the subject",
+  "flat set in the wide shot at 21.9s ('lounge'): its dressing sits in one depth layer; add a foreground piece near the lens or detail far behind the subject",
+  "the last shot is not in the first place: a loop ending (last shot matching the first) helps rewatches"
+ ]
+}
