@@ -77,8 +77,9 @@ FLASH = {
     "lowpoly-bollywood": (0.8, 0.3, (1.0, 0.85, 0.55), (1.0, 0.72, 0.35)),
     "retro-tv":          (0.8, 1.0, (1.0, 0.95, 0.9), (1.0, 0.3, 0.65)),
 }
-# The hook (the old web 3D cold open Harish's best Reels used): a warm white bang on frame 1 that
-# fades out in ~0.4 s while gold coins rain down through the frame; the first shot's character
+# The hook (the old web 3D cold open Harish's best Reels used): frame 1 is an explosion (Harish
+# 2026-12-15): a warm white bang fading out in ~0.4 s, a hard camera shake dying away over ~0.6 s, a
+# radial blast blur, gold coins blasting out from the middle and falling away; the first shot's character
 # drops in from above and lands at ~0.6 s (squash, bounce, a glowing ring); one more hit on the
 # next beat (the opener's landing or 1.5 s). Each hit punches the lens in, kicks the camera and gets
 # a lens hit (above). The white bang is the only white flash. Sounds and text slams go on the same
@@ -509,6 +510,7 @@ class Director:
                 self.flashes.append((fr, 1.0 if i == 0 else 0.8))
             if hits and white_k > 0:
                 self.fx.append(("white", hits[0], hits[0] + 12, white_k))
+                self.fx.append(("blast", hits[0], hits[0] + 8, 1))
         if self.p["flash"][0] > 0:
             seen = {}
             for fr, st in self.flashes:          # one hit per frame, the strongest
@@ -516,6 +518,14 @@ class Director:
             self.fx += [("hit", fr, fr + 13, st) for fr, st in sorted(seen.items())]
         else:
             self.fx = [x for x in self.fx if x[0] != "leak"]
+        # the bang is an explosion: a hard camera shake (sideways, up and down, a little roll) that
+        # dies away over ~0.6 s, on the first hit
+        quake = {}
+        if hits and shake_k > 0 and white_k > 0:
+            for k in range(20):
+                e = math.exp(-k / 5.0) * min(1.0, shake_k / 0.5)
+                quake[hits[0] + k] = (0.032 * e * math.sin(k * 3.1 + 0.4), 0.026 * e * math.sin(k * 2.3 + 1.7),
+                                      2.6 * e * math.sin(k * 2.7 + 0.9))
         kick = {}
         if first.open_n and kk:
             self.kicks = getattr(self, "kicks", []) + [(first.f0 + first.open_n, kk)]
@@ -562,6 +572,10 @@ class Director:
                     fw_ = (t - c).normalized(); rt_ = fw_.cross(UP).normalized()
                     sc = max(0.3, d / 9)
                     c += (rt_ * 0.6 + UP - fw_ * 1.2) * kick[f] * sc
+                if f in quake:
+                    fw_ = (t - c).normalized(); rt_ = fw_.cross(UP).normalized(); up_ = rt_.cross(fw_)
+                    c += (rt_ * quake[f][0] + up_ * quake[f][1]) * d
+                    t += (rt_ * quake[f][0] + up_ * quake[f][1]) * d * 0.4
                 c = self._clamp(sh, c)
                 c += _breath(f / FPS, i + 1, self.p["handheld"] * 0.006 * d)
                 t += _breath(f / FPS + 7.3, i + 3, self.p["handheld"] * 0.004 * d)
@@ -571,6 +585,8 @@ class Director:
                     q = q @ Quaternion((0, 0, 1), math.radians(sh.roll))
                 if f in whip:
                     q = Quaternion(UP, math.radians(-whip[f])) @ q
+                if f in quake:
+                    q = q @ Quaternion((0, 0, 1), math.radians(quake[f][2]))
                 rot = q.to_euler("XYZ", prev_rot) if prev_rot else q.to_euler("XYZ")
                 o.rotation_euler = rot; prev_rot = rot
                 o.keyframe_insert("location", frame=f); o.keyframe_insert("rotation_euler", frame=f)
@@ -592,7 +608,7 @@ class Director:
                 if sh.f0 <= f <= sh.f1:
                     self._path[f] = (c.copy(), fp.copy(), d)
                 camd.dof.keyframe_insert("focus_distance", frame=f)
-                if sh.f0 <= f <= sh.f1 and f not in whip and f not in push and f not in kick \
+                if sh.f0 <= f <= sh.f1 and f not in whip and f not in push and f not in kick and f not in quake \
                         and not (sh.open_n and f < sh.f0 + sh.open_n):
                     if prev_dir is not None:
                         speeds.append((math.degrees(prev_dir.angle(fwd, 0)) * FPS, i))
@@ -730,13 +746,15 @@ class Director:
         for i in range(n):
             o = bpy.data.objects.new(f"film_coin{i:02d}", me)
             coll.objects.link(o)
-            # coins rain down through the whole frame from the top (some close to the lens)
-            a = rnd.uniform(0.55, 1.25)                     # depth ahead, as a share of the distance
-            x = rnd.uniform(-0.27, 0.27) * a
-            a0 = (x, a * rnd.uniform(0.55, 0.8), a)          # right, up, ahead (x d)
-            a1 = (x + rnd.uniform(-0.08, 0.08), -a * rnd.uniform(0.6, 0.8), a * rnd.uniform(0.9, 1.0))
-            life = rnd.randint(14, 22)
-            st = f0 + rnd.randint(0, 8)
+            # coins blast out from the middle of the frame (an explosion), then fall away; a few
+            # come at the lens
+            a = rnd.uniform(0.6, 1.2)                       # depth ahead, as a share of the distance
+            ang = rnd.uniform(0, 2 * math.pi)
+            sp = rnd.uniform(0.25, 0.55) * a
+            a0 = (rnd.uniform(-0.03, 0.03) * a, rnd.uniform(-0.05, 0.05) * a, a)
+            a1 = (math.cos(ang) * sp, math.sin(ang) * sp * 1.3 + 0.15 * a, a * rnd.uniform(0.25, 0.8))
+            life = rnd.randint(18, 26)
+            st = f0 + rnd.randint(0, 2)
             spin = Vector((rnd.uniform(-14, 14), rnd.uniform(-14, 14), rnd.uniform(-4, 4)))
             for f, hide in ((1, True), (st, False), (st + life + 1, True)):
                 o.hide_render = hide; o.hide_viewport = hide
@@ -747,8 +765,9 @@ class Director:
                     continue
                 c, fp, d = self._path[f]
                 fw = (fp - c).normalized(); rt = fw.cross(UP).normalized(); up = rt.cross(fw)
-                u = (k / life) ** 1.25
+                u = 1 - (1 - k / life) ** 2.2                     # fast out, slowing
                 r, z, a = (x0 + (x1 - x0) * u for x0, x1 in zip(a0, a1))
+                z -= 0.9 * a1[2] * (k / life) ** 2                 # then gravity pulls them down
                 o.location = c + (rt * r + up * z + fw * a) * d
                 o.scale = (0.042 * d,) * 3
                 o.rotation_euler = spin * (k / life)
@@ -957,6 +976,8 @@ class Director:
                     base = base.copy(); base[..., :3] *= (1 - k) ** 1.5
                 elif kind == "defocus":
                     base = soft(base, base.shape[1] * 0.012 * k ** 1.4)
+                elif kind == "blast":       # the explosion's radial blur, gone in ~0.25 s
+                    base = zoom(base, 0.09 * (1 - (f - a) / 8) ** 2)
                 elif kind == "white":       # the hook's one white bang (at most one in the first 2.5 s)
                     w = s * (1 - min(1.0, (f - a) / 12)) ** 1.6       # full on the hit, fades out in ~0.4 s
                     base = base.copy()

@@ -74,8 +74,10 @@ Keep `"set"` too: one line naming all the places (later Reels read it so they do
 Open with energy, like RXT's old flashy web 3D hook that kept people watching, but never
 cluttered: the viewer must know what the Reel is about within about a second.
 
-- **The hook (automatic in `film.py`)**, the cold open of RXT's best old Reels: frame 1 is a warm
-  white bang that fades out in ~0.4 s while gold coins rain down through the frame; the first
+- **The hook (automatic in `film.py`)**, the cold open of RXT's best old Reels: frame 1 is an explosion: a
+  warm white bang that fades out in ~0.4 s, a hard camera shake (with a little roll) that dies away
+  over ~0.6 s, a quick radial blast blur, and gold coins blasting out from the middle of the frame
+  and falling away; the first
   shot's character drops in from above and lands at ~0.6 s (a squash, a little bounce, a glowing
   ring on the ground); one more hit lands on the next beat (the opener's landing, or 1.5 s). Each
   hit punches the lens in, kicks the camera and gets a lens hit (streak, bloom, colour split); the
