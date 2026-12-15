@@ -1,17 +1,67 @@
 {
  "schema": 1,
  "version": "20261215",
- "reels_used": 30,
- "levers": {},
+ "reels_used": 31,
+ "levers": {
+  "hook_has_number": {
+   "ease off": [
+    {
+     "option": "no number in hook",
+     "goal": "views",
+     "estimate": 0.74,
+     "n": 9,
+     "confidence": "medium",
+     "range80": [
+      0.55,
+      0.99
+     ],
+     "posts": [
+      "18109037426366104",
+      "17984850567155798",
+      "18124821218065305",
+      "18124682015049998",
+      "18159442831535249",
+      "18123401570517788",
+      "18086366573342861",
+      "18118636574276188",
+      "18660314026055060"
+     ]
+    }
+   ]
+  },
+  "hook_is_question": {
+   "lean in": [
+    {
+     "option": "question hook",
+     "goal": "saves",
+     "estimate": 1.25,
+     "n": 6,
+     "confidence": "medium",
+     "range80": [
+      1.01,
+      1.55
+     ],
+     "posts": [
+      "18123064015969315",
+      "18124821218065305",
+      "18045261791841866",
+      "18124682015049998",
+      "17941580016406199",
+      "18086366573342861"
+     ]
+    }
+   ]
+  }
+ },
  "tests": [
   {
    "lever": "hook_type",
-   "option": "pov",
+   "option": "myth to bust",
    "reels_so_far": 1
   },
   {
    "lever": "hook_type",
-   "option": "myth to bust",
+   "option": "list promise",
    "reels_so_far": 1
   },
   {
@@ -89,16 +139,16 @@
    "levers": []
   },
   "trailer-parody": {
-   "reels": 1,
+   "reels": 2,
    "levers": []
   }
  },
  "formats": {
   "reel": {
-   "recent": 1.27,
-   "before": 0.85,
-   "change": 1.49,
-   "direction": "improving"
+   "recent": 0.88,
+   "before": 0.89,
+   "change": 0.99,
+   "direction": "steady"
   },
   "feed": {
    "recent": 0.4,
@@ -160,5 +210,5 @@
   }
  ],
  "explore_share": 0.33,
- "updated": "2026-12-15T08:02:31+00:00"
+ "updated": "2026-12-15T09:08:46+00:00"
 }
