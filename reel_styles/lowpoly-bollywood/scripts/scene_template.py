@@ -10,7 +10,7 @@ import os, sys
 SKILL = os.environ.get("STYLE_SKILL", os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, SKILL)
 import math, random
-import kit, filmi, render, film
+import kit, filmi, render, film, dress
 from buddy import Buddy
 from typography import Overlay
 
@@ -32,7 +32,14 @@ def hero(**kw):         # the same buddy in every place: same arguments every ti
 with D.place("lake"):
     filmi.day_sky()
     filmi.sun(strength=3.6, elev=22, azim=-48, col="FFD6A0")   # low warm sun, long shadows
-    filmi.valley(frames=FRAMES)
+    filmi.valley(frames=FRAMES, clouds=10)   # a fuller sky: the low opener sees a lot of it
+    # production design: someone camps here (a fire, a boat's crates, a flag line between two posts)
+    C = filmi.Facets(var=0.12)
+    filmi.campfire(C, (2.2, 3.0, 0))
+    C.flush("camp")
+    dress.near((-2.4, -1.6, 0), "crates", rz=0.5, s=0.9)
+    dress.overhead(-4, 4, 5.5, 2.6, "bunting", sag=0.45)
+    dress.flush("camp_dressing")
     kit.area("hero_key", (-3, -4, 5), (0, 1.5, 1.4), 600, "FFF0DC", 3)
     b1 = hero(loc=(0, 1.5, 0))
     b1.pose(1, FRAMES, bob=1, wave=0.5)
@@ -58,6 +65,10 @@ with D.place("village"):
     filmi.fence(V, (-9, -1, 0), (-4, -1, 0)); filmi.fence(V, (4, -1, 0), (9, -1, 0))
     filmi.scatter(V, ground, area=(-12, 12, -2, 14), tufts=160, flowers=60, bushes=10, shrooms=6, keep=((0, 2.5, 2.5), (0, 5, 1.8)))
     V.flush("village")
+    dress.overhead(-7, 7, 6.5, 3.4, "bunting", y1=7.0, sag=0.6)               # festival bunting across the square
+    dress.overhead(-3.5, 4, 12.5, 3.0, "bunting", y1=13.0, sag=0.5)
+    dress.floor((-8, 8, 0.5, 10), "shop", n=10, keep=[(0, 2.5, 2.2), (0, 5, 1.8), (-0.5, 2.0, 1.5)], seed=41)   # baskets and crates by the doors
+    dress.flush("square_dressing")
     kit.area("hero_key2", (3, -4, 5), (0, 2.5, 1.4), 600, "FFF0DC", 3)
     b2 = hero(loc=(1.5, 2.5, 0), rz=0.3)
     b2.walk_to(F(10), F(13), (-0.5, 2.0)); b2.pose(F(10), F(13), walk=1); b2.pose(F(13), FRAMES, cheer=0.6)
