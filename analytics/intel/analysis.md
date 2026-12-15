@@ -1,6 +1,6 @@
 # Analytics intelligence
 
-Updated 2026-12-15T03:08:43+00:00 UTC. Posts with numbers: 39 Reels, 21 carousels/photos. Group results are correlations, shrunk toward typical; 'low' confidence can easily be chance.
+Updated 2026-12-15T04:08:45+00:00 UTC. Posts with numbers: 39 Reels, 21 carousels/photos. Group results are correlations, shrunk toward typical; 'low' confidence can easily be chance.
 
 ## Checks
 
@@ -39,7 +39,7 @@ Updated 2026-12-15T03:08:43+00:00 UTC. Posts with numbers: 39 Reels, 21 carousel
 | cinematic-real | 5 | 1.18x | 0.85-1.65x | low |
 | lowpoly-bollywood | 1 | 0.97x | 0.6-1.55x | low |
 | tiny-money-world | 1 | 0.91x | 0.57-1.45x | low |
-| coin-noir | 2 | 0.86x | 0.56-1.31x | low |
+| coin-noir | 2 | 0.86x | 0.57-1.31x | low |
 | retro-tv | 2 | 0.82x | 0.54-1.24x | low |
 | coin-city | 2 | 0.77x | 0.51-1.18x | low |
 
@@ -93,7 +93,7 @@ Updated 2026-12-15T03:08:43+00:00 UTC. Posts with numbers: 39 Reels, 21 carousel
 |---|---|---|---|---|
 | share or tag a friend | 1 | 1.55x | 0.97-2.48x | low |
 | question to comment | 17 | 1.08x | 0.88-1.33x | low |
-| agree or disagree | 2 | 0.82x | 0.54-1.26x | low |
+| agree or disagree | 2 | 0.82x | 0.54-1.25x | low |
 | follow | 7 | 0.79x | 0.59-1.06x | low |
 
 ## Reels by topic
