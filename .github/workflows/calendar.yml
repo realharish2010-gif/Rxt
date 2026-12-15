@@ -107,6 +107,9 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.ref }}  # branch tip, so a run queued behind another sees its commits
+          # no push access while Claude-written scene code runs (Generate); the steps after it get
+          # it from "Let the steps below push" (reel_guard.py, 2026-12-15)
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           # 3.13 is for Blender's Python module (Blender Reel styles, reels_blender.py); 3.12, listed last, stays the default
@@ -149,6 +152,13 @@ jobs:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      # Generate runs Blender/web scene code Claude wrote, so it gets no git credentials: the token
+      # that starts the render helpers goes to a private file that main.py reads and deletes first
+      - name: Hand the render helpers' token to the Reel step
+        if: steps.due.outputs.slot != ''
+        run: python reel_guard.py hand-over
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: Generate
         if: steps.due.outputs.slot != ''
         run: python main.py generate
@@ -166,7 +176,18 @@ jobs:
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           MUSIC_KEY: ${{ secrets.MUSIC_KEY }}  # unlocks Harish's music tracks in assets/music/ (music_library.py)
           REEL_MODEL: ${{ vars.REEL_MODEL }}  # opus or sonnet, set on the dashboard; the other is the retry
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}  # starts helper machines to render the Reel faster (render_farm.py)
+          # (the render helpers' token comes from the step above, never as an env var here)
+      - name: Stop anything the Reel step left running
+        if: always() && steps.due.outputs.slot != ''
+        run: python reel_guard.py reap
+      - name: Let the steps below push (Claude's scene code has stopped)
+        if: always() && steps.due.outputs.slot != ''
+        run: |
+          git config user.name "carousel-bot"
+          git config user.email "carousel-bot@users.noreply.github.com"
+          git config --local http.https://github.com/.extraheader "AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: Keep the Reel video (download it from this run's summary page)
         if: steps.due.outputs.slot != ''
         uses: actions/upload-artifact@v4

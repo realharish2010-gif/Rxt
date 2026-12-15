@@ -29,7 +29,12 @@
       showSignIn("Your session ended. Please sign in again.");
       throw new Error("please sign in");
     }
-    if (!r.ok) throw new Error((data && data.error) || `request failed (${r.status})`);
+    if (!r.ok) {
+      const err = new Error((data && data.error) || `request failed (${r.status})`);
+      err.status = r.status;
+      err.data = data;
+      throw err;
+    }
     return data;
   }
 
@@ -783,11 +788,27 @@
     if (!ok) return;
     const force = needsForce ? !!publishDraft.force : false;
     try {
-      const res = await api("/api/publish", { method: "POST", body: { force } });
+      // the folder pins the publish to this exact draft: the bot refuses any other one
+      const res = await api("/api/publish", { method: "POST", body: { force, folder: draft.folder || "" } });
       toast("Publishing started. It takes a few minutes.");
       bust();
       location.hash = `#/runs?watch=publish&since=${encodeURIComponent(res.started_at)}${res.run?.id ? "&id=" + res.run.id : ""}`;
-    } catch (e) { toast(e.message, 6000); }
+    } catch (e) {
+      toast(e.message, 8000);
+      if (e.data?.changed && e.data.latest) showNewDraft(e.data.latest);
+    }
+  }
+  // Harish (2026-12-15): the draft he was viewing was replaced, so nothing was posted. Refresh the
+  // Overview and open the new draft's preview, with its own Publish button, for a fresh look.
+  async function showNewDraft(latest) {
+    bust();
+    route();
+    try {
+      const o = await cached("/api/overview", 0);
+      const draft = latest; // straight from the server's check, newer than any cached Overview
+      const files = (await cached("/api/posts", 0).catch(() => null)) || { folders: {}, rawBase: "" };
+      openPost({ ...draft, draft: true }, files, canPost() ? () => publishDraft(o, draft) : null);
+    } catch { /* the Overview still shows the new draft */ }
   }
   // Harish (2026-12-08): he posted the bot's draft on Instagram himself; the bot must not post it again.
   async function markDraftPosted(draft) {
@@ -2544,6 +2565,8 @@
       } else if (done && r.conclusion === "success") {
         if (watch === "calendar" && gen && gen.conclusion === "skipped") {
           result = `<div class="callout warn" style="margin-top:12px"><strong>The bot decided not to post</strong>The slot or today's limit was already used. <a href="${esc(r.url)}" target="_blank" rel="noopener">The run's summary</a> says why. You can try again with "Post anyway".</div>`;
+        } else if (watch === "publish" && flat.some((s) => /^Stopped: the draft changed/.test(s.name) && s.conclusion === "success")) {
+          result = `<div class="callout warn" style="margin-top:12px"><strong>Nothing was posted</strong>A newer post replaced the draft you approved before this run started. <a href="#/">Check the new draft on the Overview</a> and publish it if it looks right.</div>`;
         } else if (watch === "calendar" && pub && pub.conclusion === "skipped") {
           result = `<div class="callout info" style="margin-top:12px"><strong>The post is made and waiting</strong>Auto-publish is paused, so it is a draft now. <a href="#/">Publish it from the Overview</a>.</div>`;
         } else {

@@ -13,9 +13,17 @@ Blender Reels (reels_blender.py) use the same helpers with engine "blender": eac
 Blender's Python module and renders its stretch of scene.py.
 
 How a helper gets the scene: scene.js is not in git yet while the Reel is being made, so the run
-pushes a throwaway commit with the post's folder to refs/render/<tag> (not a branch, so nothing
+makes a throwaway commit with the post's folder at refs/render/<tag> (not a branch, so nothing
 else sees it) and deletes it when the render is done.
+
+Credentials (2026-12-15, CodeRabbit's flag): the Reel step runs code Claude wrote (Blender scene.py,
+scene.js), so it gets no git credentials at all. The checkout keeps none, and the token that
+starts the helpers reaches this module through a file the workflow writes just before the step
+(RXT_GH_TOKEN_FILE). load_token() reads it once, deletes it, and keeps it in this process only:
+never in os.environ, a child's environment or a command line, so nothing Claude wrote can read it.
+The throwaway commit is made through GitHub's REST API for the same reason (no `git push`).
 """
+import base64
 import io
 import os
 import pathlib
@@ -29,51 +37,86 @@ WORKFLOW = "render-part.yml"
 API = "https://api.github.com"
 
 
+_TOKEN = None
+
+
+def load_token():
+    """Take the helpers' token out of the file the workflow left (and delete the file), or out of
+    GH_TOKEN for a local run (removed from os.environ, so children never inherit it). Call it
+    before any code Claude wrote can run; calling again is harmless."""
+    global _TOKEN
+    path = os.environ.pop("RXT_GH_TOKEN_FILE", "")
+    if path:
+        f = pathlib.Path(path)
+        try:
+            _TOKEN = f.read_text().strip() or _TOKEN
+        except OSError:
+            pass
+        f.unlink(missing_ok=True)
+    env = os.environ.pop("GH_TOKEN", "")
+    _TOKEN = _TOKEN or env.strip() or None
+    return bool(_TOKEN)
+
+
 def available():
     """Helpers only exist inside GitHub Actions, with a token that can start workflows."""
-    return bool(os.environ.get("GITHUB_ACTIONS") and os.environ.get("GH_TOKEN") and os.environ.get("GITHUB_REPOSITORY"))
+    load_token()
+    return bool(os.environ.get("GITHUB_ACTIONS") and _TOKEN and os.environ.get("GITHUB_REPOSITORY"))
 
 
 def _gh(method, path, **kw):
     import requests
+    load_token()
+    if not _TOKEN:
+        raise RuntimeError("no GitHub token for the render helpers")
     r = requests.request(method, API + path, timeout=kw.pop("timeout", 30), headers={
-        "Authorization": "Bearer " + os.environ["GH_TOKEN"], "Accept": "application/vnd.github+json",
+        "Authorization": "Bearer " + _TOKEN, "Accept": "application/vnd.github+json",
         "X-GitHub-Api-Version": "2022-11-28", "User-Agent": "rxt-reel-render"}, **kw)
     if r.status_code >= 400:
         raise RuntimeError(f"GitHub {method} {path}: {r.status_code} {r.text[:300]}")
     return r
 
 
-def _git(*args, env=None):
-    return subprocess.run(["git", *args], cwd=ROOT, check=True, capture_output=True, text=True,
-                          env={**os.environ, **(env or {})}).stdout.strip()
+def _git(*args):
+    """Local, read-only git (no network, no credentials)."""
+    return subprocess.run(["git", *args], cwd=ROOT, check=True, capture_output=True, text=True).stdout.strip()
+
+
+def _repo():
+    return os.environ["GITHUB_REPOSITORY"]
 
 
 def push_scene(folder, tag):
-    """A commit of HEAD plus the post folder (minus videos and stills), pushed to refs/render/<tag>."""
+    """A commit of HEAD plus the post folder (minus videos and stills) at refs/render/<tag>, made
+    with GitHub's REST API: upload each file as a blob, a tree on top of HEAD's, a commit, a ref."""
     folder = pathlib.Path(folder).resolve()
-    index = ROOT / ".git" / f"render-{tag}.index"
-    who = {"GIT_AUTHOR_NAME": "carousel-bot", "GIT_AUTHOR_EMAIL": "carousel-bot@users.noreply.github.com",
-           "GIT_COMMITTER_NAME": "carousel-bot", "GIT_COMMITTER_EMAIL": "carousel-bot@users.noreply.github.com"}
-    env = {**who, "GIT_INDEX_FILE": str(index)}
-    try:
-        _git("read-tree", "HEAD", env=env)
-        files = [p.relative_to(ROOT.resolve()).as_posix() for p in folder.rglob("*") if p.is_file()
-                 and p.suffix not in (".mp4", ".wav") and "stills" not in p.relative_to(folder).parts
-                 and p.stat().st_size < 20e6]
-        _git("add", "-f", "--", *files, env=env)
-        tree = _git("write-tree", env=env)
-        sha = _git("commit-tree", tree, "-p", "HEAD", "-m", f"Reel scene for render {tag} (throwaway)", env=env)
-    finally:
-        index.unlink(missing_ok=True)
-    _git("push", "-q", "origin", f"{sha}:refs/render/{tag}")
+    root = ROOT.resolve()
+    files = sorted(p for p in folder.rglob("*") if p.is_file()
+                   and p.suffix not in (".mp4", ".wav") and "stills" not in p.relative_to(folder).parts
+                   and p.stat().st_size < 20e6)
+    if len(files) > 150:  # GitHub limits how fast content can be created; render here instead
+        raise RuntimeError(f"the post folder has {len(files)} files, too many to send to helpers")
+    head, base = _git("rev-parse", "HEAD"), _git("rev-parse", "HEAD^{tree}")
+    entries = []
+    for p in files:
+        blob = _gh("POST", f"/repos/{_repo()}/git/blobs", timeout=120,
+                   json={"content": base64.b64encode(p.read_bytes()).decode(), "encoding": "base64"}).json()["sha"]
+        entries.append({"path": p.relative_to(root).as_posix(), "mode": "100644", "type": "blob", "sha": blob})
+    tree = _gh("POST", f"/repos/{_repo()}/git/trees", json={"base_tree": base, "tree": entries}).json()["sha"]
+    bot = {"name": "carousel-bot", "email": "carousel-bot@users.noreply.github.com"}
+    sha = _gh("POST", f"/repos/{_repo()}/git/commits", json={
+        "message": f"Reel scene for render {tag} (throwaway)", "tree": tree, "parents": [head],
+        "author": bot, "committer": bot}).json()["sha"]
+    _gh("POST", f"/repos/{_repo()}/git/refs", json={"ref": f"refs/render/{tag}", "sha": sha})
     return sha
 
 
 def drop_scene(tag):
     try:
-        _git("push", "-q", "origin", f":refs/render/{tag}")
+        _gh("DELETE", f"/repos/{_repo()}/git/refs/render/{tag}")
     except Exception as e:
+        if " 404 " in str(e) or " 422 " in str(e):  # never made (the push itself failed)
+            return
         print(f"  (could not delete refs/render/{tag}: {e})")
 
 
