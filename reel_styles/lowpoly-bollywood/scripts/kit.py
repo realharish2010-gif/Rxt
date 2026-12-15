@@ -67,6 +67,10 @@ def glow(col, strength=8.0):
     return m
 
 # ---------- primitives ----------
+# Real objects have softened edges that catch a thin line of light. kit.cube and the batches give
+# every box a small chamfer automatically (geometry only, no render cost); low-poly turns it off.
+CHAMFER = True
+
 def _finish(o, m, bev=0.0, smooth=False, seg=3):
     if m:
         o.data.materials.append(m)
@@ -81,6 +85,11 @@ def cube(loc, size, m, bev=0.0, rz=0.0):
     bpy.ops.mesh.primitive_cube_add(size=1, location=loc, rotation=(0, 0, rz))
     o = bpy.context.object; o.scale = size
     bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
+    t = min(abs(v) for v in size)
+    if not bev and CHAMFER and t >= 0.03 and m is not None:
+        bev = min(0.012, t * 0.2)
+        _finish(o, m, bev, seg=1)
+        return o
     return _finish(o, m, bev)
 
 def cyl(loc, r, d, m, v=32, rot=(0, 0, 0), bev=0.0, smooth=False):

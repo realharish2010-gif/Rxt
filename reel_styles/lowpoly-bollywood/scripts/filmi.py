@@ -8,6 +8,8 @@ from mathutils import Vector, Matrix, Euler
 import kit, render
 import numpy as np
 
+kit.CHAMFER = False   # low-poly facets keep their crisp edges
+
 BOLD = dict(magenta="E6197A", saffron="FF9A1F", teal="0FB5AE", royal="3B2BBF", ruby="C21837",
             leaf="2FA84F", sun="FFD23F", plum="5A1A6E", sky_top="2A0F5C", sky_mid="9C2A7A", sky_low="FF8A3D")
 

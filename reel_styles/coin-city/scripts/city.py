@@ -322,19 +322,42 @@ def rooftop(frames=600, density=1.0, ledge_y=2.5, streams=8):
     lit city that spreads to the horizon, with streets of moving light trails below."""
     facs = facades()
     H = 60.0   # roof height: the stage sits at z = 0, the city below at z = -H
-    roof = kit.mat("5A5B60", 0.55, bump=0.35, scale=5)
+    B = real.Batch()                                                    # its own batch: never takes the caller's pending parts
+    roof = real.concrete("5A5B60", wet=0.55, scale=1.0)                 # weathered, with damp patches that mirror the city
     kit.cube((0, -2, -0.5), (18, 14, 1.0), roof)
     kit.cube((0, -2, -H / 2 - 1), (18, 14, H - 1), facs[0])
-    rail = kit.mat("2A2D33", 0.3, 0.9)
+    parapet = real.concrete("6A6A6E", wet=0.0, scale=2.0)
+    rail = kit.mat("2A2D33", 0.3, 0.9, bump=0.15, scale=60)
     for x in range(-8, 9, 2):
         kit.cyl((x, ledge_y + 2.4, 0.6), 0.05, 1.2, rail, 8)
     kit.cube((0, ledge_y + 2.4, 1.2), (17, 0.08, 0.08), rail)
-    kit.cube((0, ledge_y + 2.6, 0.15), (18, 0.4, 0.3), roof)
-    unit = kit.mat("8C8F96", 0.4, 0.5)
+    kit.cube((0, ledge_y + 2.6, 0.15), (18, 0.4, 0.3), parapet)
+    for k in range(9):                                                   # tar-sealed joints between roof slabs
+        B.box((-8 + k * 2, -2, 0.003), (0.05, 14, 0.006), kit.mat("0E0F11", 0.25))
+    # rooftop AC condensers: painted steel case, fan grille with a guard, side fins, pipes to the wall
+    case = kit.mat("8C8F96", 0.4, 0.5, bump=0.12, scale=25)
+    dark = kit.mat("1E2024", 0.45, 0.7)
     for x, y in ((-6, -3), (6.5, -1.5), (-6.8, 1.5)):
-        kit.cube((x, y, 0.7), (2.2, 1.6, 1.4), unit, bev=0.05)
-        kit.cyl((x, y - 0.81, 0.75), 0.5, 0.05, kit.mat("2A2D33", 0.4, 0.8), 24, (math.pi / 2, 0, 0))
+        kit.cube((x, y, 0.7), (2.2, 1.6, 1.4), case, bev=0.05)
+        kit.cyl((x, y - 0.81, 0.75), 0.5, 0.05, dark, 24, (math.pi / 2, 0, 0))
+        for r in (0.18, 0.32, 0.46):                                     # fan guard rings
+            kit.tube([(x + r * math.cos(a), y - 0.85, 0.75 + r * math.sin(a)) for a in [i * math.pi / 6 for i in range(13)]], 0.008, dark)
+        for k in range(14):                                              # side fins
+            B.box((x + 1.11, y - 0.7 + k * 0.1, 0.7), (0.02, 0.03, 1.2), dark)
+        for k in range(4):                                               # feet
+            B.box((x + (-0.9 if k % 2 else 0.9), y + (-0.6 if k < 2 else 0.6), 0.03), (0.15, 0.15, 0.06), dark)
+        B.cyl((x - 1.15, y + 0.5, 0.4), 0.03, 0.8, kit.mat("B87333", 0.3, 1.0), 10)   # copper pipe
+    for x, y in ((-2.5, 3.4), (3.0, 3.6), (0.6, -6.5)):                 # vent stacks with caps
+        B.cyl((x, y, 0.45), 0.09, 0.9, kit.mat("6E7075", 0.35, 0.8), 14)
+        B.cyl((x, y, 0.95), 0.16, 0.06, kit.mat("6E7075", 0.35, 0.8), 14)
+    for k in range(7):                                                   # a cable tray along the parapet
+        B.box((-7 + k * 2.2, ledge_y + 1.95, 0.12), (2.0, 0.22, 0.04), kit.mat("4A4C50", 0.5, 0.6))
     kit.cyl((7, 2.2, 2.2), 1.3, 3.2, kit.mat("6B4A35", 0.7, bump=0.4), 24)   # water tank
+    for k in range(5):                                                   # its ribs and a ladder
+        kit.cyl((7, 2.2, 0.9 + k * 0.65), 1.32, 0.05, kit.mat("4A3427", 0.6, 0.3), 24)
+    for k in range(6):
+        B.box((5.68, 2.2, 0.8 + k * 0.45), (0.04, 0.5, 0.03), dark)
+    B.flush("roof_detail")
     for x in (-5, 5):
         kit.cube((x, ledge_y + 2.25, 1.6), (0.1, 0.1, 0.1), kit.glow("warm", 8))
     # the city below: a grid of blocks, streets with light trails, towers that get taller farther out
