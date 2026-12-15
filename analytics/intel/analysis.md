@@ -1,6 +1,6 @@
 # Analytics intelligence
 
-Updated 2026-12-15T15:11:05+00:00 UTC. Posts with numbers: 40 Reels, 21 carousels/photos. Group results are correlations, shrunk toward typical; 'low' confidence can easily be chance.
+Updated 2026-12-15T16:11:27+00:00 UTC. Posts with numbers: 40 Reels, 21 carousels/photos. Group results are correlations, shrunk toward typical; 'low' confidence can easily be chance.
 
 ## Good engagement, poor reach
 
@@ -135,70 +135,70 @@ Updated 2026-12-15T15:11:05+00:00 UTC. Posts with numbers: 40 Reels, 21 carousel
 
 | Option | Posts | vs typical (shrunk) | 80% range | Confidence |
 |---|---|---|---|---|
-| morning | 3 | 1.13x | 0.87-1.46x | low |
-| midday | 3 | 1.09x | 0.84-1.41x | low |
-| extra | 4 | 1.08x | 0.85-1.37x | low |
-| evening | 3 | 0.74x | 0.57-0.96x | low |
+| morning | 3 | 1.15x | 0.89-1.5x | low |
+| extra | 4 | 1.11x | 0.87-1.41x | low |
+| midday | 3 | 1.11x | 0.86-1.45x | low |
+| evening | 4 | 0.73x | 0.57-0.93x | low |
 
 ## Carousels by hook type
 
 | Option | Posts | vs typical (shrunk) | 80% range | Confidence |
 |---|---|---|---|---|
-| list promise | 2 | 1.14x | 0.86-1.51x | low |
-| challenge or dare | 1 | 1.13x | 0.83-1.56x | low |
-| question | 3 | 1.09x | 0.84-1.41x | low |
-| mystery or open loop | 1 | 1.08x | 0.79-1.49x | low |
-| shocking number | 1 | 0.86x | 0.63-1.18x | low |
-| bold claim or hot take | 5 | 0.84x | 0.67-1.05x | low |
+| list promise | 2 | 1.16x | 0.87-1.54x | low |
+| challenge or dare | 1 | 1.15x | 0.83-1.58x | low |
+| mystery or open loop | 1 | 1.09x | 0.79-1.51x | low |
+| question | 4 | 1.01x | 0.79-1.29x | low |
+| shocking number | 1 | 0.87x | 0.63-1.2x | low |
+| bold claim or hot take | 5 | 0.86x | 0.69-1.08x | low |
 
 ## Carousels by story structure
 
 | Option | Posts | vs typical (shrunk) | 80% range | Confidence |
 |---|---|---|---|---|
-| list or steps | 1 | 1.08x | 0.79-1.49x | low |
-| explainer | 12 | 0.98x | 0.83-1.15x | low |
+| list or steps | 1 | 1.09x | 0.79-1.51x | low |
+| explainer | 13 | 0.98x | 0.83-1.15x | low |
 
 ## Carousels by call to action
 
 | Option | Posts | vs typical (shrunk) | 80% range | Confidence |
 |---|---|---|---|---|
-| question to comment | 9 | 1.22x | 1.02-1.46x | medium |
-| save | 4 | 0.71x | 0.56-0.9x | low |
+| question to comment | 9 | 1.26x | 1.05-1.52x | medium |
+| save | 5 | 0.71x | 0.56-0.89x | medium |
 
 ## Carousels by topic
 
 | Option | Posts | vs typical (shrunk) | 80% range | Confidence |
 |---|---|---|---|---|
-| scams and safety | 2 | 1.14x | 0.86-1.51x | low |
-| credit | 1 | 1.08x | 0.79-1.49x | low |
-| investing and compounding | 1 | 1.08x | 0.79-1.49x | low |
-| family and social money | 1 | 1.02x | 0.75-1.41x | low |
-| income and salary | 1 | 1.02x | 0.75-1.41x | low |
-| spending habits | 4 | 0.99x | 0.78-1.26x | low |
-| saving | 2 | 0.98x | 0.74-1.3x | low |
-| budgeting | 1 | 0.72x | 0.53-0.99x | low |
+| scams and safety | 2 | 1.16x | 0.87-1.54x | low |
+| credit | 1 | 1.09x | 0.79-1.51x | low |
+| investing and compounding | 1 | 1.09x | 0.79-1.51x | low |
+| family and social money | 1 | 1.04x | 0.75-1.43x | low |
+| income and salary | 1 | 1.04x | 0.75-1.43x | low |
+| spending habits | 4 | 1.01x | 0.79-1.29x | low |
+| saving | 2 | 1.0x | 0.75-1.33x | low |
+| budgeting | 2 | 0.7x | 0.52-0.93x | low |
 
 ## Carousels by objective
 
 | Option | Posts | vs typical (shrunk) | 80% range | Confidence |
 |---|---|---|---|---|
-| educate | 13 | 1.0x | 0.85-1.17x | low |
+| educate | 14 | 1.0x | 0.86-1.17x | low |
 
 ## Carousels by content type
 
 | Option | Posts | vs typical (shrunk) | 80% range | Confidence |
 |---|---|---|---|---|
-| trend-tied | 6 | 1.09x | 0.88-1.35x | low |
-| educational | 5 | 1.05x | 0.84-1.32x | low |
-| general trends | 1 | 1.02x | 0.75-1.41x | low |
-| promotional | 1 | 0.72x | 0.53-0.99x | low |
+| trend-tied | 6 | 1.12x | 0.91-1.39x | low |
+| educational | 5 | 1.08x | 0.86-1.36x | low |
+| general trends | 2 | 0.92x | 0.69-1.23x | low |
+| promotional | 1 | 0.73x | 0.53-1.01x | low |
 
 ## Carousels by carousel template
 
 | Option | Posts | vs typical (shrunk) | 80% range | Confidence |
 |---|---|---|---|---|
-| ribbon | 2 | 1.09x | 0.82-1.44x | low |
-| collage | 2 | 1.04x | 0.78-1.38x | low |
-| brutal | 4 | 1.02x | 0.8-1.3x | low |
-| arches | 2 | 0.95x | 0.71-1.26x | low |
-| spray | 3 | 0.92x | 0.71-1.2x | low |
+| ribbon | 2 | 1.11x | 0.83-1.47x | low |
+| brutal | 4 | 1.05x | 0.82-1.33x | low |
+| arches | 2 | 0.96x | 0.72-1.28x | low |
+| collage | 3 | 0.95x | 0.73-1.24x | low |
+| spray | 3 | 0.94x | 0.73-1.23x | low |
