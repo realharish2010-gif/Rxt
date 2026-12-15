@@ -322,6 +322,7 @@ def rooftop(frames=600, density=1.0, ledge_y=2.5, streams=8):
     lit city that spreads to the horizon, with streets of moving light trails below."""
     facs = facades()
     H = 60.0   # roof height: the stage sits at z = 0, the city below at z = -H
+    B = real.Batch()                                                    # its own batch: never takes the caller's pending parts
     roof = real.concrete("5A5B60", wet=0.55, scale=1.0)                 # weathered, with damp patches that mirror the city
     kit.cube((0, -2, -0.5), (18, 14, 1.0), roof)
     kit.cube((0, -2, -H / 2 - 1), (18, 14, H - 1), facs[0])
