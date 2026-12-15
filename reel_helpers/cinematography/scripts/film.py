@@ -48,6 +48,12 @@ SIZES = {
 # where the subject's eye line sits, from the top (text lives between 0.12 and 0.62, so faces go low)
 SCREEN_Y = {"establishing": 0.62, "wide": 0.64, "full": 0.66, "medium": 0.66, "close": 0.68, "ecu": 0.6}
 ORDER = ["establishing", "wide", "full", "medium", "close", "ecu"]
+
+# set design check: the share of a wide/medium frame that must be dressed (props and structure count
+# fully; textured, per-face coloured or mirror surfaces half; open sky a quarter). Close shots need 60%
+# of it. The retro studio's glossy grid stage floor is part of its look, so it needs less.
+SET_NEED = {"default": 0.45, "retro-tv": 0.3}
+TEXT_BAND = 0.28     # the top of the frame holds the captions: it is left out of the set check
 # camera pitch in degrees (positive = camera above the eye line, looking down)
 ANGLES = {"eye": 3.0, "low": -14.0, "worm": -30.0, "high": 26.0, "top": 78.0, "ots": 6.0}
 MOVES = ("static", "dolly_in", "dolly_out", "truck_left", "truck_right", "arc_left", "arc_right",
@@ -642,6 +648,11 @@ class Director:
         self._apply(0)
         self._eyelight()
         self._install_fx()
+        try:                                   # advisory: a failure here must never stop the Reel rendering
+            self._set_check(problems, notes)
+        except Exception as e:
+            import traceback; traceback.print_exc()
+            notes.append(f"set check did not complete ({type(e).__name__}: {e}); the set was not measured")
         self._report(problems, notes, speeds)
 
     def _opener(self, sh, c, t, ln, d, k):
@@ -868,6 +879,151 @@ class Director:
         elif hasattr(self, "_base_exposure"):
             S.view_settings.exposure = self._base_exposure
 
+    # ------------------------------------------------------------- set design check
+    def _set_check(self, problems, notes, cols=18, rows=32):
+        """Looks through every shot's lens (a grid of rays at the shot's middle frame) and measures the set:
+        how much of the frame (below the caption band) is bare (no hit, sky, or one big plain face: an empty floor, a blank wall)
+        versus dressed (props, structure, foliage, people), and whether the dressing sits in more than one
+        depth layer (foreground near the lens, midground around the subject, background behind it).
+        The subject itself is left out. Results go in film.json ("set" per shot)."""
+        S = self.S
+        if os.environ.get("RXT_SETCHECK", "1") == "0":
+            return
+        t0 = time.time()
+        hidden = {n: p.coll.hide_viewport for n, p in self.places.items()}
+        subj_objs = set()                  # characters (any shot's): never scored as scenery
+        for sh in self.shots:
+            g = getattr(sh.subject, "g", None)          # a raw prop is left out only in its own shot (mine)
+            if g is not None:
+                subj_objs.add(g.name)
+                subj_objs.update(o.name for o in g.children_recursive)
+        self.set_report = []
+        cur = S.frame_current
+        try:
+            for i, sh in enumerate(self.shots):
+                for n, p in self.places.items():
+                    p.coll.hide_viewport = n != sh.place
+                f = (sh.f0 + sh.f1) // 2
+                S.frame_set(f)
+                dg = bpy.context.evaluated_depsgraph_get()
+                cam = self.cams[i]
+                mw = cam.matrix_world
+                o = mw.translation.copy()
+                corners = [mw @ v for v in cam.data.view_frame(scene=S)]   # tr, br, bl, tl
+                tr, br, bl, tl = corners
+                d = (self._path.get(f) or (None, None, None))[2] or 3.0
+                bare = dressed = void = surf = 0
+                seen = hidden_by = 0               # rays on the subject: seen, or blocked by something near the lens
+                blockers = {}
+                g = self._subject_root(sh.subject)
+                mine = {g.name, *(c.name for c in g.children_recursive)} if g is not None else set()
+                layers = [0, 0, 0]
+                areas = {}
+                for r in range(rows):
+                    v = (r + 0.5) / rows
+                    if v < TEXT_BAND:                  # the caption band stays calm: not judged
+                        continue
+                    left, right = tl.lerp(bl, v), tr.lerp(br, v)
+                    for c in range(cols):
+                        u = (c + 0.5) / cols
+                        dirv = (left.lerp(right, u) - o).normalized()
+                        hit, loc, nrm, idx, ob, _m = S.ray_cast(dg, o, dirv)
+                        if not hit:
+                            void += 1
+                            continue
+                        if ob.name in mine or (ob.parent is not None and ob.parent.name in mine):
+                            seen += 1                    # this shot's own subject
+                            continue
+                        if mine and (loc - o).length < 0.75 * d:    # foreground: does it stand in front of the subject?
+                            p2 = loc + dirv * 0.01
+                            for _ in range(6):
+                                h2, l2, _n, _i, o2, _m2 = S.ray_cast(dg, p2, dirv)
+                                if not h2:
+                                    break
+                                if o2.name in mine or (o2.parent is not None and o2.parent.name in mine):
+                                    hidden_by += 1
+                                    bn = ob.name + (f" ({ob.active_material.name})" if os.environ.get("RXT_SETDEBUG") and ob.active_material else ""); blockers[bn] = blockers.get(bn, 0) + 1
+                                    break
+                                p2 = l2 + dirv * 0.01
+                        if ob.name in subj_objs or (ob.parent and ob.parent.name in subj_objs):
+                            continue                     # another character: checked as a blocker above, not scored as set
+                        key = (ob.name, idx)
+                        a = areas.get(key)
+                        if a is None:
+                            try:
+                                me = ob.evaluated_get(dg).data
+                                sc = ob.matrix_world.to_scale()
+                                a = me.polygons[idx].area * abs(sc.x * sc.y * sc.z) ** (2 / 3)
+                            except Exception:
+                                a = 0.0
+                            areas[key] = a
+                        if a >= 1.5:
+                            if self._textured(ob, idx, dg):
+                                surf += 1           # a big face with real texture (brick, tiles, cobbles): half credit
+                            else:
+                                bare += 1
+                            continue
+                        dressed += 1
+                        dist = (loc - o).length
+                        layers[0 if dist < 0.6 * d else 1 if dist < 1.7 * d else 2] += 1
+                tot = bare + dressed + void + surf
+                if hidden_by > 0.12 * max(1, seen + hidden_by) and hidden_by >= 3:
+                    problems.append(f"foreground hides the subject in the {sh.size} shot at {sh.t0}s ({sh.place!r}): "
+                                    f"{hidden_by / (seen + hidden_by):.0%} of the character is behind {', '.join(sorted(blockers, key=blockers.get)[::-1][:3])} near the lens. "
+                                    f"Foreground pieces frame the subject from the edge of the frame; move them aside")
+                if not tot:                        # the lens sees only characters: nothing to score as set
+                    self.set_report.append({"t0": sh.t0, "place": sh.place, "size": sh.size, "score": 1.0, "layers": 0,
+                                            "subject_hidden": round(hidden_by / max(1, seen + hidden_by), 2) if mine else None})
+                    continue
+                share = (dressed + 0.5 * surf + 0.25 * void) / tot   # open sky counts a little (an exterior needs some)
+                lay = sum(1 for k in layers if dressed and k / max(1, dressed) >= 0.06 and k >= 4)
+                rep = {"t0": sh.t0, "place": sh.place, "size": sh.size, "score": round(share, 2), "dressed": round(dressed / tot, 2),
+                       "textured": round(surf / tot, 2), "bare": round(bare / tot, 2), "void": round(void / tot, 2), "layers": lay,
+                       "subject_hidden": round(hidden_by / max(1, seen + hidden_by), 2) if mine else None}   # None: a point subject, not measured
+                self.set_report.append(rep)
+                wide = sh.size in ("establishing", "wide", "full", "medium")
+                need = SET_NEED.get(self.style, SET_NEED["default"]) * (1 if wide else 0.6)
+                if round(share, 2) < round(need, 2):
+                    problems.append(f"thin set in the {sh.size} shot at {sh.t0}s ({sh.place!r}): set score {share:.0%} (needs {need:.0%}): "
+                                    f"{dressed / tot:.0%} of the frame is props/structure, {bare / tot:.0%} plain floor/wall, {void / tot:.0%} empty sky/void). Dress what this "
+                                    f"lens sees: props and structure around the subject, a busy back wall or street, something near the lens")
+                elif wide and lay < 2:
+                    notes.append(f"flat set in the {sh.size} shot at {sh.t0}s ({sh.place!r}): its dressing sits in one depth "
+                                 f"layer; add a foreground piece near the lens or detail far behind the subject")
+        finally:
+            for n, p in self.places.items():
+                p.coll.hide_viewport = hidden[n]
+            self._state = None
+            S.frame_set(cur)
+        print(f"FILM set check in {time.time() - t0:.1f}s: " + ", ".join(
+            f"{r['t0']}s {r['score']:.0%}/{r['layers']}L" + (f" hidden {r['subject_hidden']:.0%}" if r["subject_hidden"] else "")
+            for r in self.set_report), flush=True)
+
+    @staticmethod
+    def _subject_root(subj):
+        """The object a shot is about: a Buddy's root (.g) or a raw object; None for a point or no subject."""
+        g = getattr(subj, "g", None)
+        if g is None and isinstance(subj, bpy.types.Object):
+            g = subj
+        return g
+
+    def _textured(self, ob, idx, dg, cache={}):
+        """Does the face's material vary across the surface (a texture driving its colour or bump)?"""
+        try:
+            me = ob.evaluated_get(dg).data
+            m = ob.material_slots[me.polygons[idx].material_index].material
+        except Exception:
+            return False
+        if m is None or not m.use_nodes:
+            return False
+        if m.name not in cache:
+            nodes = m.node_tree.nodes
+            glossy = any(n.type == "BSDF_PRINCIPLED" and not n.inputs["Roughness"].is_linked
+                         and n.inputs["Roughness"].default_value < 0.2 for n in nodes)   # a mirror floor shows the set
+            cache[m.name] = glossy or any(n.type.startswith("TEX_") or n.type in ("ATTRIBUTE", "VERTEX_COLOR")
+                                          for n in nodes)       # textures, or per-face colour (low-poly facets)
+        return cache[m.name]
+
     # ------------------------------------------------------------- 2D transition passes
     def _install_fx(self):
         if not self.fx:
@@ -1079,6 +1235,7 @@ class Director:
                            "move": s.move, "into": s.into, "open": s.open, "lens": s.lens_used, "fstop": s.fstop_used,
                            "note": s.note} for s in shots],
                 "hook": [round((h - 1) / FPS, 2) for h in getattr(self, "hook_frames", [])],
+                "set": getattr(self, "set_report", []),
                 "check": "PASS" if not problems else "FAIL", "problems": problems, "notes": notes}
         try:
             with open(os.path.join(os.getcwd(), "film.json"), "w") as fh:

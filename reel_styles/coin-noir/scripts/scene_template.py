@@ -10,7 +10,7 @@ import os, sys
 SKILL = os.environ.get("STYLE_SKILL", os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, SKILL)
 import math
-import kit, noir, render, film
+import kit, noir, render, film, dress
 from mathutils import Vector
 from buddy import Buddy
 from typography import Overlay
@@ -51,6 +51,15 @@ with D.place("office", bounds=((-3.4, -3.5, 0), (3.4, 4.3, 3.1))):
     kit.cube((-2.6, 3.9, 0.7), (0.6, 0.5, 1.4), kit.mat("4A4C50", 0.35, 0.8))  # filing cabinet
     for k in range(6):                                                       # files on the desk
         kit.cube((1.1, 1.5 + k * 0.03, 0.8 + k * 0.012), (0.32, 0.24, 0.01), kit.mat("C8C2B5", 0.8), rz=0.1 * k)
+    # production design, in three layers (dress.py): the back wall and shelves behind him, the
+    # things people leave on floors and desks around him, and something soft near the lens
+    dress.shelves((1.6, 4.15, 0), "office", w=1.6, h=2.2, seed=4)            # files, ledgers, boxes
+    dress.wall(-3.3, 0.7, 4.38, "office", seed=5)                            # pinboard, frames, switchboard, conduit
+    dress.wall(-3.0, 4.2, -3.38, "office", facing=1, side=True, seed=6)      # the left wall too (x = -3.38, facing in)
+    dress.floor((-3.0, 3.0, 0.4, 4.0), "office", keep=[(-1.2, 1.6, 0.6), (0.6, 1.6, 1.0)], seed=7)
+    dress.overhead(-3.2, 3.2, 3.2, 2.85, "cables", sag=0.25)
+    dress.near((1.9, -0.6, 0), "chair", rz=2.6)                              # a chair back close to the lens
+    dress.flush("office_dressing")
     noir.lamp_at(Vector((0.9, 1.8, 1.5)), energy=420)                       # desk lamp
     noir.blind_light((-3.0, 4.0, 2.6), (-0.6, 4.3, 1.4), energy=2600)       # blind stripes on the wall behind
     noir.lights(hero=(-1.2, 1.6, 1.0), power=0.4)

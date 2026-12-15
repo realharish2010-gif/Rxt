@@ -70,6 +70,49 @@ Keep `"set"` too: one line naming all the places (later Reels read it so they do
 - Every place is built to the style's full detail standard (foreground, midground, background
   and lighting), not a bare stage. Spend the detail where the camera looks.
 
+### Production design: build a set, not a background
+Before you write a place's code, design it like a film's production designer, in the storyboard's
+place entry (`"what"`) and then in code:
+1. **Who lives or works here, and what happened here today?** Pick 5 to 8 specific things that say
+   it (a school bag by the door, a steel tiffin on the counter, unpaid bills pinned to a board,
+   a scooter helmet on a hook, festival bunting not yet taken down). Specific beats many.
+2. **Three depth layers in every framing.** Foreground: something soft near the lens (a plant, a
+   chair back, a railing, a door edge). Midground: the subject's surroundings at arm's length (a
+   table with things on it, shelves, crates, a counter). Background: a busy wall or a view
+   (shelves, pinned notices, frames, conduit, a window onto the city, a street receding with lit
+   windows). Something overhead often helps (bulbs, bunting, washing, cables, a fan).
+3. **The world beyond.** Windows, doors, the end of a street and the edge of a roof show
+   something: layered buildings with lit windows, hills, a market. Never a flat void.
+4. **Variety between Reels.** Read the places of earlier Reels in the brief: change the location
+   type, time of day, weather, scale (a cramped bedsit after a big hall), palette and layout.
+5. **Calm where the text goes.** Keep the top of the frame (the caption band) quieter: the busy
+   detail sits at and below the subject's eyes.
+
+`dress.py` (next to `film.py`, `import dress`) builds this fast in any Blender style, batched into a
+few meshes (no render cost to speak of):
+- `dress.shelves(loc, kind, w, h, rz)`: a filled shelf unit (jars, tins, books, files, boxes, tools).
+- `dress.wall(x0, x1, y, kind)`: a lived-in wall (frames, notices, switchboards, conduit, a clock, a
+  calendar, hooks with bags, a small shelf, pipes); `side=True` for a side wall at x=y.
+- `dress.floor((x0, x1, y0, y1), kind, keep=[(x, y, r)])`: things on the floor, clear of the
+  subject's marks and walking path.
+- `dress.overhead(x0, x1, y, z, "bulbs"|"bunting"|"washing"|"cables", y1=, sag=)`: a string across.
+- `dress.backdrop(y, width, "city"|"hills", rows, night, scale)`: what lies beyond (scale 0.3 is a
+  studio's painted skyline flat).
+- `dress.near(loc, "plant"|"chair"|"railing"|"crates"|"curtain_edge"|"lamp")`: a foreground piece.
+- `dress.flush("name")` once per place. kind: home, kitchen, shop, office, garage, studio, street.
+  Pass a different `seed` per Reel. These are building blocks: still add the place's own specific
+  hero props with the style's kit.
+
+**The set check.** When the scene runs, `film.py` looks through every shot's lens (a grid of rays at
+the shot's middle frame, below the caption band) and scores the set: props and structure count
+fully, textured, per-face coloured or mirror surfaces half, open sky a quarter, plain floors and
+blank walls nothing. A wide or medium shot needs 45% (close shots 27%; the retro studio's glossy
+stage 30%). A thin set is a FILM_CHECK FAIL naming the shot and what it sees; a set with all its
+dressing in one depth layer gets a FILM_NOTE. Dressing near the lens that hides more than 12% of
+the character is a FAIL too: foreground pieces frame the subject from the edges of the frame, and
+floor clutter goes beside and behind the character, not on the line between it and the lens. Fix it by dressing what that lens sees, never by
+moving the camera to a blank corner. The scores are in `film.json` under `"set"`.
+
 ### The opening (the first 3 seconds decide the Reel)
 Open with energy, like RXT's old flashy web 3D hook that kept people watching, but never
 cluttered: the viewer must know what the Reel is about within about a second.
@@ -346,3 +389,5 @@ each, and improve anything that looks cheap, repetitive, artificial or weak:
 - Is every move motivated, smooth and slow enough to read the text? Is the text readable on
   every shot (nothing busy or bright behind it, no face under it)?
 - Is the character identical in every place, and does the first frame work as a thumbnail?
+- Does every place look like a real, specific, lived-in location with foreground, midground and
+  background, and something beyond its windows, doors or edges? Would a viewer remember it?

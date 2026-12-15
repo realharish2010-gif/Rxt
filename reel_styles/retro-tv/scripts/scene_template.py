@@ -10,7 +10,7 @@ import os, sys
 SKILL = os.environ.get("STYLE_SKILL", os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, SKILL)
 import math, random
-import kit, retro, render, film
+import kit, retro, render, film, dress
 from buddy import Buddy
 from typography import Overlay
 
@@ -31,6 +31,14 @@ with D.place("gameshow"):
     kit.night_sky(top="0A0618", mid="1A0D33", horizon="2A1450", strength=0.6, light=1.0)
     retro.gameshow()
     retro.studio()          # the real studio around the set: truss, lamps, audience, camera, tape marks
+    # production design (dress.py): a painted city skyline flat behind the stage, a marquee of bulbs
+    # and bunting over it, and flight cases near the lens (the stage floor itself stays clear)
+    dress.backdrop(11.0, width=40, rows=2, scale=0.3, seed=24)                  # the painted city skyline flat behind the stage
+    dress.overhead(-9, 9, 4.5, 5.6, "bulbs", sag=0.6)
+    dress.overhead(-9, 9, 6.5, 7.2, "bunting", sag=0.4)
+    dress.overhead(-7, 7, 9.0, 3.4, "bulbs", sag=0.3)                          # a low string across the back of the stage
+    dress.near((-2.2, -3.2, 0), "crates", rz=0.4)
+    dress.flush("stage_dressing")
     retro.lights(hero=(0, 1.5, 1.6), power=1.3)
     b1 = hero(loc=(0, 1.5, 0))
     b1.pose(1, FRAMES, bob=1, wave=0.5)
@@ -52,6 +60,18 @@ with D.place("newsdesk"):
         kit.cube((x, 4.5, 2.2), (2.4, 0.3, 1.6), kit.mat("15151A", 0.4))
         kit.cube((x, 4.33, 2.2), (2.1, 0.02, 1.3), kit.glow(S_["cyan"], 2.5))
     retro.studio(audience=False)
+    # the newsroom behind the anchor: tape shelves, a pinned-up wall, a bulb string, a lamp near the lens
+    dress.shelves((-2.6, 6.2, 0), "studio", w=2.0, h=2.4, seed=31)
+    dress.shelves((2.6, 6.2, 0), "office", w=2.0, h=2.4, seed=32)
+    dress.wall(-6, 6, 8.85, "office", z0=0.4, z1=3.2, density=0.8, seed=33)
+    dress.overhead(-6, 6, 5.5, 4.2, "bulbs", sag=0.4)
+    dress.near((-1.8, -0.8, 0), "lamp")
+    for r in range(3):                                                         # the wall of monitors behind the anchor
+        for c in range(5):
+            x, z = -2.4 + c * 1.2, 2.2 + r * 0.95
+            dress.B.box((x, 8.7, z), (1.1, 0.5, 0.85), kit.mat("15151A", 0.4))
+            dress.B.box((x, 8.44, z), (0.95, 0.02, 0.7), kit.glow(random.choice([S_["cyan"], S_["blue"], S_["hot"], "F2F2F2"]), 2.2))
+    dress.flush("news_dressing")
     retro.lights(hero=(0, 3.6, 1.6), power=1.1)
     kit.cube((0, 3.9, 0.175), (2.6, 1.6, 0.35), kit.mat(S_["purple"], 0.4))   # the anchor's riser
     b2 = hero(loc=(0, 3.9, 0.35))   # on a riser behind the desk, like an anchor

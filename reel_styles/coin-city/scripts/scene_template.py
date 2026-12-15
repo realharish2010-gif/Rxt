@@ -11,7 +11,7 @@ the story and genre ask.
 import os, sys
 SKILL = os.environ.get("STYLE_SKILL", os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, SKILL)
-import kit, city, real, render, film
+import kit, city, real, render, film, dress
 from buddy import Buddy
 from typography import Overlay
 
@@ -42,6 +42,13 @@ with D.place("street"):
 with D.place("rooftop"):
     city.rooftop(frames=FRAMES)
     kit.night_sky(top="05081A", mid="141B44", horizon="5A3A6A")
+    # production design: someone lives up here (dress.py): festive bulbs strung over the
+    # roof, crates and a plastic stool, potted plants near the lens
+    dress.overhead(-6, 6, 1.5, 3.2, "bulbs", y1=3.0, sag=0.5)
+    dress.floor((-6, 6, -2.5, 2.0), "street", n=12, keep=[(0.5, 0.0, 1.4), (2.4, 0.5, 0.8)], seed=12)   # beside and behind him, not between him and the lens
+    dress.near((-1.9, -4.2, 0), "plant", s=1.2)
+    dress.near((3.7, -4.0, 0), "crates", rz=0.3, s=0.75)
+    dress.flush("roof_dressing")
     kit.hero_lights(hero=(0.5, 0.0, 1.5))
     b2 = hero(loc=(0.5, 0.0, 0), rz=-0.3)
     b2.pose(F(10), FRAMES, cheer=1)
