@@ -48,6 +48,30 @@ def look(split=1.0, warmth=1.0, halation=0.35, grain=0.018, vignette=1.0, exposu
     render.GRADE, render.FINISH = grade, finish
 
 
+
+
+def chamfer(bm, verts, size, bev=0.0, soft=False):
+    """Softens a new box's edges with a small 45-degree chamfer (about 0.6 cm, at most a fifth of
+    its thinnest side), so every edge catches a thin highlight instead of reading as a razor CG edge.
+    Pure geometry: no render cost. Boxes thinner than 1.5 cm stay as they are."""
+    if not kit.CHAMFER:
+        return
+    t = min(abs(v) for v in size)
+    w = bev or min(0.006 + 0.004 * min(t, 1.0), t * 0.2)
+    if t < 0.015 or w <= 0:
+        return
+    seg = 1
+    if soft:                       # cushions, upholstery, bags: rounded, stuffed edges
+        w, seg = min(0.06, t * 0.35), 3
+    vs = set(verts)
+    edges = list({e for v in verts for e in v.link_edges})
+    res = bmesh.ops.bevel(bm, geom=list(vs) + edges, offset=w, offset_type="OFFSET", segments=seg, profile=0.5,
+                          affect="EDGES", clamp_overlap=True)
+    if soft:
+        for f in res["faces"]:
+            f.smooth = True
+
+
 class Batch:
     """Collects many small boxes and cylinders into one mesh per material. Building thousands of
     separate objects with bpy.ops is very slow; a batch builds the same detail in seconds."""
@@ -61,7 +85,9 @@ class Batch:
     def box(self, loc, size, m, bev=0.0, rz=0.0, rot=None):
         rot = rot or (0, 0, rz)
         M = Matrix.LocRotScale(Vector(loc), Euler(rot).to_quaternion(), Vector(size))
-        bmesh.ops.create_cube(self._bm(m), size=1, matrix=M)
+        bm = self._bm(m)
+        g = bmesh.ops.create_cube(bm, size=1, matrix=M)
+        chamfer(bm, g["verts"], size, bev, soft=m.name.startswith("fabric"))
 
     def cyl(self, loc, r, d, m, v=12, rot=(0, 0, 0), smooth=False, r2=None):
         M = Matrix.LocRotScale(Vector(loc), Euler(rot).to_quaternion(), Vector((1, 1, 1)))
@@ -497,11 +523,102 @@ def tiles(col="CFC6B8", col2="BDB2A2", grout="8C8478", size=0.6, rough=0.18):
 
 
 def wood(col="6B4226", rough=0.45):
-    return kit.mat(col, rough, bump=0.25, scale=30)
+    """Real wood: long grain stretched along the board (wave + noise), darker late-wood lines,
+    a slightly glossier varnish on the grain and a fine pore bump."""
+    name = f"wood_{col}_{rough}"
+    if name in bpy.data.materials:
+        return bpy.data.materials[name]
+    m, nt, b = _nodes(name); L = nt.links.new
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    mp = nt.nodes.new("ShaderNodeMapping"); mp.inputs["Scale"].default_value = (1.0, 1.0, 9.0)
+    L(tc.outputs["Object"], mp.inputs["Vector"])
+    wv = nt.nodes.new("ShaderNodeTexWave"); wv.wave_type = "RINGS"; wv.rings_direction = "Z"
+    wv.inputs["Scale"].default_value = 3.2; wv.inputs["Distortion"].default_value = 6.0
+    wv.inputs["Detail"].default_value = 3.0; wv.inputs["Detail Scale"].default_value = 1.4
+    L(mp.outputs["Vector"], wv.inputs["Vector"])
+    c = kit.rgb(col)
+    ramp = nt.nodes.new("ShaderNodeValToRGB"); e = ramp.color_ramp.elements
+    e[0].position = 0.15; e[0].color = [v * 0.55 for v in c[:3]] + [1]
+    e[1].position = 0.75; e[1].color = [min(1, v * 1.15) for v in c[:3]] + [1]
+    L(wv.outputs["Fac"], ramp.inputs["Fac"]); L(ramp.outputs["Color"], b.inputs["Base Color"])
+    rr = nt.nodes.new("ShaderNodeMapRange"); rr.inputs["To Min"].default_value = rough * 0.7; rr.inputs["To Max"].default_value = min(1, rough * 1.25)
+    L(wv.outputs["Fac"], rr.inputs["Value"]); L(rr.outputs["Result"], b.inputs["Roughness"])
+    pore = nt.nodes.new("ShaderNodeTexNoise"); pore.inputs["Scale"].default_value = 90; pore.inputs["Detail"].default_value = 2
+    L(mp.outputs["Vector"], pore.inputs["Vector"])
+    bp = nt.nodes.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = 0.08
+    L(pore.outputs["Fac"], bp.inputs["Height"])
+    bp2 = nt.nodes.new("ShaderNodeBump"); bp2.inputs["Strength"].default_value = 0.06
+    L(wv.outputs["Fac"], bp2.inputs["Height"]); L(bp.outputs["Normal"], bp2.inputs["Normal"])
+    L(bp2.outputs["Normal"], b.inputs["Normal"])
+    return m
 
 
 def fabric(col="7A3B3B"):
-    return kit.mat(col, 0.95, bump=0.5, scale=120)
+    """Woven cloth: a fine crossed weave bump, soft sheen at grazing angles, a little colour drift."""
+    name = f"fabric_{col}"
+    if name in bpy.data.materials:
+        return bpy.data.materials[name]
+    m, nt, b = _nodes(name); L = nt.links.new
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    b.inputs["Base Color"].default_value = kit.rgb(col); b.inputs["Roughness"].default_value = 0.92
+    b.inputs["Sheen Weight"].default_value = 0.6; b.inputs["Sheen Roughness"].default_value = 0.4
+    b.inputs["Sheen Tint"].default_value = [min(1, v * 1.6 + 0.15) for v in kit.rgb(col)[:3]] + [1]
+    w1 = nt.nodes.new("ShaderNodeTexWave"); w1.inputs["Scale"].default_value = 260; w1.bands_direction = "X"
+    w2 = nt.nodes.new("ShaderNodeTexWave"); w2.inputs["Scale"].default_value = 260; w2.bands_direction = "Y"
+    for w in (w1, w2):
+        L(tc.outputs["Object"], w.inputs["Vector"])
+    mx = nt.nodes.new("ShaderNodeMath"); mx.operation = "MULTIPLY"
+    L(w1.outputs["Fac"], mx.inputs[0]); L(w2.outputs["Fac"], mx.inputs[1])
+    n = nt.nodes.new("ShaderNodeTexNoise"); n.inputs["Scale"].default_value = 30; n.inputs["Detail"].default_value = 2
+    L(tc.outputs["Object"], n.inputs["Vector"])
+    bp = nt.nodes.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = 0.35
+    L(mx.outputs[0], bp.inputs["Height"])
+    bp2 = nt.nodes.new("ShaderNodeBump"); bp2.inputs["Strength"].default_value = 0.2
+    L(n.outputs["Fac"], bp2.inputs["Height"]); L(bp.outputs["Normal"], bp2.inputs["Normal"])
+    L(bp2.outputs["Normal"], b.inputs["Normal"])
+    return m
+
+
+def concrete(col="5A5B60", wet=0.0, scale=1.0):
+    """Weathered cast concrete: tonal blotches and water stains, darker grime gathering in a
+    large-scale pattern, fine aggregate bump, shallow cracks, and (wet>0) glossy damp patches
+    that mirror the lights around them."""
+    name = f"concrete_{col}_{wet}_{scale}"
+    if name in bpy.data.materials:
+        return bpy.data.materials[name]
+    m, nt, b = _nodes(name); L = nt.links.new
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    c = kit.rgb(col)
+    big = nt.nodes.new("ShaderNodeTexNoise"); big.inputs["Scale"].default_value = 0.35 * scale; big.inputs["Detail"].default_value = 5
+    L(tc.outputs["Object"], big.inputs["Vector"])
+    ramp = nt.nodes.new("ShaderNodeValToRGB"); e = ramp.color_ramp.elements
+    e[0].position = 0.3; e[0].color = [v * 0.55 for v in c[:3]] + [1]
+    e[1].position = 0.7; e[1].color = [min(1, v * 1.12) for v in c[:3]] + [1]
+    L(big.outputs["Fac"], ramp.inputs["Fac"])
+    cr = nt.nodes.new("ShaderNodeTexVoronoi"); cr.feature = "DISTANCE_TO_EDGE"; cr.inputs["Scale"].default_value = 0.55 * scale
+    L(tc.outputs["Object"], cr.inputs["Vector"])
+    crack = nt.nodes.new("ShaderNodeMapRange"); crack.inputs["From Min"].default_value = 0.0; crack.inputs["From Max"].default_value = 0.012
+    crack.inputs["To Min"].default_value = 0.8; crack.inputs["To Max"].default_value = 1.0   # hairline, not crazy paving
+    L(cr.outputs["Distance"], crack.inputs["Value"])
+    mul = nt.nodes.new("ShaderNodeVectorMath"); mul.operation = "SCALE"
+    L(ramp.outputs["Color"], mul.inputs[0]); L(crack.outputs["Result"], mul.inputs["Scale"])
+    L(mul.outputs["Vector"], b.inputs["Base Color"])
+    if wet:
+        pud = nt.nodes.new("ShaderNodeTexNoise"); pud.inputs["Scale"].default_value = 0.5 * scale; pud.inputs["Detail"].default_value = 3
+        L(tc.outputs["Object"], pud.inputs["Vector"])
+        pm = nt.nodes.new("ShaderNodeMapRange"); pm.inputs["From Min"].default_value = 0.62 - wet * 0.15; pm.inputs["From Max"].default_value = 0.68 - wet * 0.15
+        pm.inputs["To Min"].default_value = 0.78; pm.inputs["To Max"].default_value = 0.04
+        L(pud.outputs["Fac"], pm.inputs["Value"]); L(pm.outputs["Result"], b.inputs["Roughness"])
+    else:
+        b.inputs["Roughness"].default_value = 0.82
+    ag = nt.nodes.new("ShaderNodeTexNoise"); ag.inputs["Scale"].default_value = 70; ag.inputs["Detail"].default_value = 3
+    L(tc.outputs["Object"], ag.inputs["Vector"])
+    bp = nt.nodes.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = 0.18
+    L(ag.outputs["Fac"], bp.inputs["Height"])
+    bp2 = nt.nodes.new("ShaderNodeBump"); bp2.inputs["Strength"].default_value = 0.15; bp2.inputs["Distance"].default_value = 0.01
+    L(crack.outputs["Result"], bp2.inputs["Height"]); L(bp.outputs["Normal"], bp2.inputs["Normal"])
+    L(bp2.outputs["Normal"], b.inputs["Normal"])
+    return m
 
 
 def ceiling_fan(loc, frames, rpm=0.9):

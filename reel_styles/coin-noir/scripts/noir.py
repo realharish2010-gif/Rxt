@@ -47,6 +47,30 @@ def look(fog=0.10, gold_keep=1.0):
     render.GRADE, render.FINISH = grade, finish
 
 
+
+
+def chamfer(bm, verts, size, bev=0.0, soft=False):
+    """Softens a new box's edges with a small 45-degree chamfer (about 0.6 cm, at most a fifth of
+    its thinnest side), so every edge catches a thin highlight instead of reading as a razor CG edge.
+    Pure geometry: no render cost. Boxes thinner than 1.5 cm stay as they are."""
+    if not kit.CHAMFER:
+        return
+    t = min(abs(v) for v in size)
+    w = bev or min(0.006 + 0.004 * min(t, 1.0), t * 0.2)
+    if t < 0.015 or w <= 0:
+        return
+    seg = 1
+    if soft:                       # cushions, upholstery, bags: rounded, stuffed edges
+        w, seg = min(0.06, t * 0.35), 3
+    vs = set(verts)
+    edges = list({e for v in verts for e in v.link_edges})
+    res = bmesh.ops.bevel(bm, geom=list(vs) + edges, offset=w, offset_type="OFFSET", segments=seg, profile=0.5,
+                          affect="EDGES", clamp_overlap=True)
+    if soft:
+        for f in res["faces"]:
+            f.smooth = True
+
+
 class Batch:
     """Collects many small boxes and cylinders into one mesh per material. Building thousands of
     separate objects with bpy.ops is very slow; a batch builds the same detail in seconds."""
@@ -60,7 +84,9 @@ class Batch:
     def box(self, loc, size, m, bev=0.0, rz=0.0, rot=None):
         rot = rot or (0, 0, rz)
         M = Matrix.LocRotScale(Vector(loc), Euler(rot).to_quaternion(), Vector(size))
-        bmesh.ops.create_cube(self._bm(m), size=1, matrix=M)
+        bm = self._bm(m)
+        g = bmesh.ops.create_cube(bm, size=1, matrix=M)
+        chamfer(bm, g["verts"], size, bev, soft=m.name.startswith("fabric"))
 
     def cyl(self, loc, r, d, m, v=12, rot=(0, 0, 0), smooth=False):
         M = Matrix.LocRotScale(Vector(loc), Euler(rot).to_quaternion(), Vector((1, 1, 1)))
