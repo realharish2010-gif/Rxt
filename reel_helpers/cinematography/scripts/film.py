@@ -887,9 +887,9 @@ class Director:
             return
         t0 = time.time()
         hidden = {n: p.coll.hide_viewport for n, p in self.places.items()}
-        subj_objs = set()
+        subj_objs = set()                  # characters (any shot's): never scored as scenery
         for sh in self.shots:
-            g = self._subject_root(sh.subject)
+            g = getattr(sh.subject, "g", None)          # a raw prop is left out only in its own shot (mine)
             if g is not None:
                 subj_objs.add(g.name)
                 subj_objs.update(o.name for o in g.children_recursive)
@@ -927,8 +927,8 @@ class Director:
                         if not hit:
                             void += 1
                             continue
-                        if ob.name in subj_objs or (ob.parent and ob.parent.name in subj_objs):
-                            seen += ob.name in mine or (ob.parent is not None and ob.parent.name in mine)
+                        if ob.name in mine or (ob.parent is not None and ob.parent.name in mine):
+                            seen += 1                    # this shot's own subject
                             continue
                         if mine and (loc - o).length < 0.75 * d:    # foreground: does it stand in front of the subject?
                             p2 = loc + dirv * 0.01
@@ -941,6 +941,8 @@ class Director:
                                     bn = ob.name + (f" ({ob.active_material.name})" if os.environ.get("RXT_SETDEBUG") and ob.active_material else ""); blockers[bn] = blockers.get(bn, 0) + 1
                                     break
                                 p2 = l2 + dirv * 0.01
+                        if ob.name in subj_objs or (ob.parent and ob.parent.name in subj_objs):
+                            continue                     # another character: checked as a blocker above, not scored as set
                         key = (ob.name, idx)
                         a = areas.get(key)
                         if a is None:
