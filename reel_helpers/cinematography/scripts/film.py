@@ -80,16 +80,17 @@ FLASH = {
 # The hook (the old web 3D HookFX energy, at Harish's PR #70 level): ~3 hits in the first ~2.5 s,
 # at the first frame, the opener's landing and ~0.9 s later. Each hit punches the lens in and
 # settles (~0.4 s), kicks the camera, and gets a lens hit (above); the first hit also gets one
-# light flash (at most one in the first 2.5 s) and a burst of coins past the lens, kept to the
+# white bang (Harish 2026-12-15: "in the first second a white bang a bit"; still the only one in the
+# first 2.5 s, peaking on frame 2 so frame 1 stays a clean thumbnail) and a burst of coins past the lens, kept to the
 # frame's sides so they never cross the faces or the hook text. Sounds and text slams go on the
 # same beats (FILM_HOOK prints them). Per style: (punch-in, shake, first-hit flash, coins).
 HOOK = {
-    "default":           (0.12, 0.5, 0.25, 18),
-    "cinematic-real":    (0.10, 0.4, 0.18, 16),
-    "coin-noir":         (0.08, 0.35, 0.25, 12),
-    "coin-city":         (0.12, 0.6, 0.0, 0),      # kit.intro_fx already bursts coins and flares (no white)
-    "lowpoly-bollywood": (0.10, 0.4, 0.2, 16),
-    "retro-tv":          (0.12, 0.5, 0.25, 16),
+    "default":           (0.12, 0.5, 0.7, 18),
+    "cinematic-real":    (0.10, 0.4, 0.65, 16),
+    "coin-noir":         (0.08, 0.35, 0.75, 12),   # like lightning
+    "coin-city":         (0.12, 0.6, 0.65, 0),     # kit.intro_fx already bursts coins
+    "lowpoly-bollywood": (0.10, 0.4, 0.6, 16),
+    "retro-tv":          (0.12, 0.5, 0.7, 16),
 }
 EYELIGHT_W = 9.0     # eye light power per metre squared of distance at eyelight 1 (tuned on the samples)
 
@@ -199,6 +200,7 @@ class Director:
         self.p.update(personality)
         self.flashes = []
         self.hook_at = None
+        self.hook_appear = True
         self.places, self.shots, self.fx = {}, [], []
         self.base_world = self.S.world
 
@@ -253,11 +255,14 @@ class Director:
         self.shots.append(sh)
         return sh
 
-    def hook(self, *times):
-        """The opening hits, in seconds (default: 0, the opener's landing, ~0.9 s later). Give the
-        times your hook lines slam in or your sound hits land, ~0.9 s apart, at most 3 in 2.5 s.
-        D.hook() with no times turns the hook off for a deliberately quiet opening."""
+    def hook(self, *times, appear=True):
+        """The opening hits, in seconds (default: 0.4, the opener's landing or 1.3, ~0.9 s later).
+        Give the times your hook lines slam in or your sound hits land, ~0.9 s apart, at most 3 in
+        2.5 s; the first is the white bang, inside the first second. appear: the first shot's
+        character is not there until the bang and appears in it (Harish's opening). D.hook() with
+        no times turns the hook off for a deliberately quiet opening."""
         self.hook_at = [float(t) for t in times]
+        self.hook_appear = appear
 
     def flash(self, t, strength=1.0):
         """A light hit at t (lens streak, bloom pulse, colour split; settles in ~0.4 s), on the set only.
@@ -488,8 +493,8 @@ class Director:
         punch_k, shake_k, white_k, n_coins = self.p["hook"]
         if self.hook_at is None:
             land_t = (first.f0 + first.open_n - 1) / FPS
-            h2 = max(land_t, 0.75)
-            self.hook_at = [0.0, h2, h2 + 0.9] if h2 + 0.9 <= 2.7 else [0.0, h2]
+            h2 = max(land_t, 1.3)
+            self.hook_at = [0.4, h2, h2 + 0.9] if h2 + 0.9 <= 2.7 else [0.4, h2]
         hits = sorted(self.frame(t) for t in self.hook_at if t * FPS < self.frames)
         hits = [h for i, h in enumerate(hits) if i == 0 or h - hits[i - 1] >= 12]   # never two inside ~0.4 s
         self.hook_frames = hits
@@ -502,7 +507,7 @@ class Director:
                     self.kicks = getattr(self, "kicks", []) + [(fr, shake_k)]
                 self.flashes.append((fr, 1.0 if i == 0 else 0.8))
             if hits and white_k > 0:
-                self.fx.append(("white", hits[0], hits[0] + 4, white_k))
+                self.fx.append(("white", hits[0], hits[0] + 8, white_k))
         if self.p["flash"][0] > 0:
             seen = {}
             for fr, st in self.flashes:          # one hit per frame, the strongest
@@ -595,6 +600,8 @@ class Director:
 
         if hits and n_coins:
             self._burst(hits[0], n_coins)
+        if hits and self.hook_appear and white_k > 0 and hasattr(first.subject, "g") and hits[0] > first.f0:
+            self._appear(first.subject.g, hits[0] + 1)
         if hits:
             print("FILM_HOOK hits at " + ", ".join(f"{(h - 1) / FPS:.2f}s" for h in hits)
                   + ": put a whoosh then boom/impact on each and slam the hook lines in on them")
@@ -650,6 +657,23 @@ class Director:
         c = self._clamp(sh, c)
         c.z = max(c.z, floor)
         return c, t, ln, near
+
+    def _appear(self, root, f):
+        """The character is not there until frame f (the white bang's peak), then appears in it.
+        Uses ray visibility, so the character's own hide_render keys (mood faces) keep working."""
+        props = ("visible_camera", "visible_shadow", "visible_diffuse", "visible_glossy",
+                 "visible_transmission", "visible_volume_scatter")
+        for o in [root] + list(root.children_recursive):
+            for fr, on in ((1, False), (f - 1, False), (f, True)):
+                for p in props:
+                    if hasattr(o, p):
+                        setattr(o, p, on)
+                        o.keyframe_insert(p, frame=fr)
+            ad = o.animation_data
+            for fc in (_fcurves(ad.action) if ad and ad.action else []):
+                if fc.data_path in props:
+                    for kp in fc.keyframe_points:
+                        kp.interpolation = "CONSTANT"
 
     def _burst(self, f0, n, life=16):
         """Coins bursting past the lens at the first hit, in camera space (they ride with the
@@ -901,8 +925,8 @@ class Director:
                     base = base.copy(); base[..., :3] *= (1 - k) ** 1.5
                 elif kind == "defocus":
                     base = soft(base, base.shape[1] * 0.012 * k ** 1.4)
-                elif kind == "white":       # the hook's one light flash (PR #70: at most one)
-                    w = s * max(0.0, 1 - (f - a) / 3.6)
+                elif kind == "white":       # the hook's one white bang (at most one in the first 2.5 s)
+                    w = s * (0.35, 1.0, 0.72, 0.48, 0.3, 0.17, 0.08, 0.03, 0.0)[min(8, f - a)]
                     base = base.copy(); base[..., :3] = 1 - (1 - base[..., :3]) * (1 - w)
                 elif kind == "hit" and amt > 0:
                     base = hit(base, math.exp(-(f - a) / 3.2), s)

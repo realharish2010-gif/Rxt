@@ -74,9 +74,11 @@ Keep `"set"` too: one line naming all the places (later Reels read it so they do
 Open with energy, like RXT's old flashy web 3D hook that kept people watching, but never
 cluttered: the viewer must know what the Reel is about within about a second.
 
-- **The hook (automatic in `film.py`)**: about 3 hits in the first ~2.5 s, ~0.9 s apart: on frame
-  1, on the opener's landing and ~0.9 s later. Each hit punches the lens in and settles, kicks the
-  camera and gets a lens hit (streak, bloom, colour split); the first hit also gets one light flash
+- **The hook (automatic in `film.py`)**: about 3 hits in the first ~2.5 s, ~0.9 s apart: at ~0.4 s,
+  on the opener's landing (or ~1.3 s) and ~0.9 s later. Frame 1 shows the place and the first hook
+  line; the first shot's character is not there yet and **appears in the white bang** at ~0.4 s
+  (Harish's opening; `D.hook(..., appear=False)` keeps it on screen from frame 1). Each hit punches the lens in and settles, kicks the
+  camera and gets a lens hit (streak, bloom, colour split); the first hit also gets a white bang
   (the only one in the first 2.5 s) and a burst of gold coins past the lens, kept to the frame's
   sides and bottom so they never cross a face or the hook text. `FILM_HOOK` prints the hit times:
   put a `whoosh` just before and a `boom` (first) or `impact` on each in the timeline, and slam a
@@ -85,8 +87,8 @@ cluttered: the viewer must know what the Reel is about within about a second.
   deliberately quiet, eerie opening). Per style strength is in `HOOK` in film.py;
   `film.Director(S, FRAMES, hook=0.5)` makes it calmer.
 
-- **Frame 1 is already a picture**: the character (or the story's key object), the place and the
-  first hook line, in a strong composition. Never open on an empty establishing shot, a black
+- **Frame 1 is already a picture**: the place and the first hook line in a strong composition,
+  framed for the character who lands in it with the white bang (or the story's key object). Never open on an empty establishing shot, a black
   frame or a blur.
 - **The opener** (`open=` on the first shot): in the first ~1 s the camera arrives from a striking
   position and lands on a clean, readable framing, eased out (fast start, soft landing). Every
@@ -97,7 +99,7 @@ cluttered: the viewer must know what the Reel is about within about a second.
   - `rise`: rises from near the ground, looking up (menace, determination, a big claim).
   - `reveal`: glides sideways past something in the foreground while focus pulls from it to the
     character (mystery, intimacy). Put a real object on that side of the camera (a doorframe, a
-    shelf edge, a cup, a railing) so the glide passes it; frame 1 must still show the face.
+    shelf edge, a cup, a railing) so the glide passes it; the face is clear from the bang on.
   - `orbit`: swings round the character from the side (confidence, a showdown).
   - `snap`: the short snap-in and kick (the loudest styles' cold open).
   - `none`: no opener (only for a match-cut loop where frame 1 must equal the last frame).
@@ -214,7 +216,7 @@ Every move has a reason. Pick the move from what the moment is doing:
   Use at most 2 to 3 flashy transitions (whip, push, smash) in a Reel; the rest are cuts.
 
 ### Light effects (automatic, a bit of flash without losing clarity)
-`film.py` adds them on the set only, never on the text, and (apart from the hook's one light flash)
+`film.py` adds them on the set only, never on the text, and (apart from the hook's one white bang)
 never as a white flash:
 - a **hit** (an anamorphic lens streak off the bright parts, a bloom pulse and a short colour
   split, settling in ~0.4 s) on the opener's landing, every `smash` cut, and a smaller one on
