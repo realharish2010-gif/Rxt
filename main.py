@@ -2,6 +2,7 @@
    python main.py due        -> is a calendar slot due now? prints today's schedule
    python main.py generate   -> Gemini writes it, Playwright renders slides
    python main.py publish    -> posts the latest generated carousel to Instagram
+   python main.py crosspost  -> also posts the Reel just published to Facebook / YouTube (crosspost.py)
    python main.py preview [template ...] -> renders sample slides for each template into previews/
    python main.py learn      -> measures posts that are 3+ days old (see learning.py)
    python main.py trends     -> refreshes news, search trends and competitor patterns (see trends.py)
@@ -756,6 +757,7 @@ def publish():
         if live:
             print("The post is live on Instagram even though Instagram returned this error:", msg)
             log_published(post, day, local, {"id": live}, done_today)
+            # a caption match doesn't prove this upload is the live one, so no cross-post here
             return
         if is_block(msg):
             # Retrying every 30 minutes while Instagram is blocking the account only adds to the
@@ -767,6 +769,52 @@ def publish():
                   "The next slot tries again.")
         raise
     log_published(post, day, local, media, done_today)
+    # Facebook and YouTube run in the workflow's next steps, after the Instagram state is saved
+    out = os.environ.get("GITHUB_OUTPUT")
+    if out and post.get("format") == "reel":
+        with open(out, "a") as f:
+            f.write(f"crosspost={post.get('folder', '')}\n")
+
+
+def cross_post(post=None):
+    """Also put a Reel on Facebook and YouTube when they are switched on (crosspost.py). The
+    workflow runs this as its own step, only when this run's publish step just put the Reel on
+    Instagram (CROSSPOST_FOLDER), after that is saved, and it never fails the run.
+    (A post found live after an error is not cross-posted: it may be an older post.)"""
+    if post is None:
+        post = json.loads(LATEST.read_text()) if LATEST.exists() else {}
+        want = os.environ.get("CROSSPOST_FOLDER", "")
+        if not (want and post.get("posted") and post.get("folder") == want):
+            print("Nothing to cross-post: this run did not just publish that Reel")
+            return
+        if post.get("crossposts"):
+            print("This Reel was already cross-posted:", post["crossposts"])
+            return
+
+    def save(done):
+        try:
+            post["crossposts"] = dict(done)
+            log = published_log()
+            for entry in reversed(log):
+                if entry.get("folder") == post.get("folder"):
+                    entry["crossposts"] = dict(done)
+                    break
+            # whole files or nothing: these hold the Instagram post's saved state
+            for path, data in ((LATEST, post), (PUBLISHED, log[-200:])):
+                tmp = path.with_name(path.name + ".tmp")
+                tmp.write_text(json.dumps(data, indent=2))
+                tmp.replace(path)
+        except (OSError, ValueError) as e:
+            print(f"::warning::Could not save the Facebook and YouTube results with the post: {e}")
+
+    try:
+        import crosspost
+        done = crosspost.run(post, POSTS / post.get("folder", "-") / "reel.mp4", save=save)
+    except (Exception, SystemExit) as e:
+        print(f"::warning::Cross-posting to Facebook and YouTube failed: {e}")
+        return
+    if done and post.get("crossposts") != done:
+        save(done)  # e.g. every network skipped at once
 
 
 def send_to_instagram(post, uid):
@@ -929,7 +977,7 @@ def main(cmd):
         else:
             trends.refresh(ask=gemini_json if os.environ.get("GEMINI_API_KEY") else None)
     else:
-        {"generate": generate, "publish": publish}[cmd]()
+        {"generate": generate, "publish": publish, "crosspost": cross_post}[cmd]()
 
 
 ALERTED = ("due", "generate", "publish", "weekly")  # steps that stop a run; learn/trends never do

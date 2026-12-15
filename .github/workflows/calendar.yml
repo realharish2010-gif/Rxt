@@ -239,6 +239,35 @@ jobs:
           # must land, or the next run would post this slot again
           for i in 1 2 3 4; do git push -q && exit 0; echo "Push refused (main moved on), rebasing and retrying"; git pull --rebase -q || { git rebase --abort; exit 1; }; sleep 5; done
           exit 1
+      # Facebook and YouTube Shorts (crosspost.py): off unless switched on on the dashboard. Runs
+      # only after the Instagram state above is saved, and can never fail the run.
+      - name: Also post the Reel to Facebook and YouTube (when switched on)
+        id: crosspost
+        if: success() && steps.publish.outputs.crosspost != ''
+        continue-on-error: true
+        timeout-minutes: 25
+        run: python main.py crosspost
+        env:
+          CROSSPOST_FOLDER: ${{ steps.publish.outputs.crosspost }}
+          POST_FACEBOOK: ${{ vars.POST_FACEBOOK }}
+          POST_YOUTUBE: ${{ vars.POST_YOUTUBE }}
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          PYTHONUNBUFFERED: "1"
+      - name: Save the Facebook and YouTube results
+        if: always() && steps.crosspost.outcome != 'skipped' && steps.crosspost.outcome != ''
+        continue-on-error: true
+        run: |
+          git config user.name "carousel-bot"
+          git config user.email "carousel-bot@users.noreply.github.com"
+          git add posts/latest.json posts/published.json
+          git commit -m "Facebook and YouTube results" || exit 0
+          for i in 1 2 3 4; do git push -q && exit 0; echo "Push refused (main moved on), rebasing and retrying"; git pull --rebase -q || { git rebase --abort; exit 1; }; sleep 5; done
+          exit 1
       - name: Email an alert if this run failed (opens a GitHub issue, see alerts.py)
         if: failure() || cancelled()
         run: python alerts.py failed
