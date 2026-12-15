@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "version": "20261214",
+ "version": "20261215",
  "reels_used": 30,
  "levers": {},
  "tests": [
@@ -160,5 +160,5 @@
   }
  ],
  "explore_share": 0.33,
- "updated": "2026-12-14T14:31:19+00:00"
+ "updated": "2026-12-15T02:08:30+00:00"
 }

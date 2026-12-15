@@ -1,6 +1,6 @@
 # Analytics intelligence
 
-Updated 2026-12-14T14:31:19+00:00 UTC. Posts with numbers: 39 Reels, 20 carousels/photos. Group results are correlations, shrunk toward typical; 'low' confidence can easily be chance.
+Updated 2026-12-15T02:08:30+00:00 UTC. Posts with numbers: 39 Reels, 21 carousels/photos. Group results are correlations, shrunk toward typical; 'low' confidence can easily be chance.
 
 ## Checks
 
@@ -9,8 +9,8 @@ Updated 2026-12-14T14:31:19+00:00 UTC. Posts with numbers: 39 Reels, 20 carousel
 | Reach turning into followers | not enough data | needs 8 daily account readings (collected from now on) |
 | Engaging Reels that do not spread | ok | 1 of the last 15 Reels |
 | Strong first day that fades | ok | typical 7-day/1-day view ratio 1.02 |
-| Viewers watching less of each Reel | ok | median watch-through 34% (last 5) vs 32% (5 before); estimated |
-| Profile visits turning into follows | not enough data | Instagram gives profile visits per post only for carousels and photos; 2 so far, needs 20 |
+| Viewers watching less of each Reel | ok | median watch-through 33% (last 5) vs 32% (5 before); estimated |
+| Profile visits turning into follows | not enough data | Instagram gives profile visits per post only for carousels and photos; 3 so far, needs 20 |
 | Content attracting the wrong audience | unavailable | Instagram shares audience demographics only from 100 followers (now 8) |
 
 ## Reels by genre
@@ -69,7 +69,7 @@ Updated 2026-12-14T14:31:19+00:00 UTC. Posts with numbers: 39 Reels, 20 carousel
 | story cold open | 4 | 1.0x | 0.7-1.43x | low |
 | shocking number | 2 | 0.94x | 0.62-1.43x | low |
 | list promise | 1 | 0.92x | 0.57-1.47x | low |
-| bold claim or hot take | 4 | 0.9x | 0.63-1.28x | low |
+| bold claim or hot take | 4 | 0.9x | 0.63-1.29x | low |
 | mystery or open loop | 2 | 0.9x | 0.59-1.37x | low |
 | myth to bust | 1 | 0.85x | 0.53-1.37x | low |
 | challenge or dare | 2 | 0.84x | 0.55-1.29x | low |

@@ -1,9 +1,9 @@
 {
  "schema": 1,
- "updated_at": "2026-12-14T14:31:19+00:00",
+ "updated_at": "2026-12-15T02:08:30+00:00",
  "counts": {
   "reel": 39,
-  "feed": 20
+  "feed": 21
  },
  "posts": [
   {
@@ -2602,34 +2602,44 @@
    "objective": "entertain",
    "values": {
     "3d": 175,
-    "1d": 174
+    "1d": 174,
+    "7d": 175
    },
-   "latest_checkpoint": "3d",
+   "latest_checkpoint": "7d",
    "latest": {
+    "views": 175,
     "reach": 133,
-    "saved": 1,
-    "shares": 1,
     "likes": 1,
     "comments": 0,
-    "views": 175,
-    "ig_reels_avg_watch_time": 9217
+    "saved": 1,
+    "shares": 1,
+    "ig_reels_avg_watch_time": 9217,
+    "total_interactions": 3,
+    "ig_reels_video_view_total_time": 1281164,
+    "reposts": 0,
+    "reels_skip_rate": 37.7
    },
    "latest_status": {
+    "views": "measured",
     "reach": "measured",
-    "saved": "measured",
-    "shares": "measured",
     "likes": "measured",
     "comments": "measured",
-    "views": "measured",
-    "ig_reels_avg_watch_time": "measured"
+    "saved": "measured",
+    "shares": "measured",
+    "ig_reels_avg_watch_time": "measured",
+    "total_interactions": "measured",
+    "ig_reels_video_view_total_time": "measured",
+    "reposts": "measured",
+    "reels_skip_rate": "measured"
    },
    "derived": {
     "engagement_rate": 0.0226,
     "saves_per_1k_reach": 7.5,
     "shares_per_1k_reach": 7.5,
+    "hook_hold": 0.623,
     "views_per_viewer": 1.32
    },
-   "legacy": true,
+   "legacy": false,
    "lift": {
     "3d": {
      "x": 1.08,
@@ -2642,9 +2652,15 @@
      "baseline": 162,
      "n": 17,
      "log": 0.07103577311675174
+    },
+    "7d": {
+     "x": 1.08,
+     "baseline": 162.5,
+     "n": 20,
+     "log": 0.07367100470084362
     }
    },
-   "compare_at": "3d",
+   "compare_at": "7d",
    "score": 1.08
   },
   {
@@ -3605,21 +3621,22 @@
    "topic_cluster": "investing and compounding",
    "objective": "educate",
    "values": {
-    "1d": 193
+    "1d": 193,
+    "3d": 196
    },
-   "latest_checkpoint": "1d",
+   "latest_checkpoint": "3d",
    "latest": {
-    "views": 193,
+    "views": 196,
     "reach": 156,
     "likes": 6,
     "comments": 0,
     "saved": 0,
     "shares": 0,
-    "ig_reels_avg_watch_time": 8109,
+    "ig_reels_avg_watch_time": 8004,
     "total_interactions": 6,
-    "ig_reels_video_view_total_time": 1362395,
+    "ig_reels_video_view_total_time": 1368812,
     "reposts": 0,
-    "reels_skip_rate": 44.8
+    "reels_skip_rate": 45.2
    },
    "latest_status": {
     "views": "measured",
@@ -3638,9 +3655,9 @@
     "engagement_rate": 0.0385,
     "saves_per_1k_reach": 0.0,
     "shares_per_1k_reach": 0.0,
-    "watch_through": 0.338,
-    "hook_hold": 0.552,
-    "views_per_viewer": 1.24
+    "watch_through": 0.333,
+    "hook_hold": 0.548,
+    "views_per_viewer": 1.26
    },
    "legacy": false,
    "lift": {
@@ -3649,9 +3666,15 @@
      "baseline": 151.5,
      "n": 20,
      "log": 0.24069356301586178
+    },
+    "3d": {
+     "x": 1.27,
+     "baseline": 154.0,
+     "n": 20,
+     "log": 0.2397786118187419
     }
    },
-   "compare_at": "1d",
+   "compare_at": "3d",
    "score": 1.27
   },
   {
@@ -3877,6 +3900,76 @@
    },
    "compare_at": "1d",
    "score": 0.88
+  },
+  {
+   "media_id": "18182348896442808",
+   "posted_at": "2026-12-13T15:30:49+00:00",
+   "kind": "feed",
+   "format": "carousel",
+   "source": "bot",
+   "permalink": "https://www.instagram.com/p/Dg5NHOrDJOg/",
+   "hook": "Expectation: Fun ruins budgets. Reality: It shouldn't.",
+   "topic": "Budgeting for blockbuster ticket rushes without guilt",
+   "cta": "Save this for later and share it with someone who needs it.",
+   "genre": null,
+   "style": null,
+   "slot": "evening",
+   "post_time": "21:00",
+   "duration_s": null,
+   "length_band": null,
+   "angle": "general trends",
+   "trend_format": null,
+   "test": null,
+   "idea_score": null,
+   "template": "brutal",
+   "record": "partial",
+   "hook_type": "myth to bust",
+   "structure": "myth vs fact",
+   "cta_type": "save",
+   "topic_cluster": "budgeting",
+   "objective": "educate",
+   "values": {
+    "1d": 1
+   },
+   "latest_checkpoint": "1d",
+   "latest": {
+    "reach": 1,
+    "likes": 1,
+    "comments": 0,
+    "saved": 0,
+    "shares": 0,
+    "views": 9,
+    "total_interactions": 1,
+    "profile_visits": 1,
+    "profile_activity": 0,
+    "follows": 0,
+    "reposts": 0
+   },
+   "latest_status": {
+    "reach": "measured",
+    "likes": "measured",
+    "comments": "measured",
+    "saved": "measured",
+    "shares": "measured",
+    "views": "measured",
+    "total_interactions": "measured",
+    "profile_visits": "measured",
+    "profile_activity": "measured",
+    "follows": "measured",
+    "reposts": "measured"
+   },
+   "derived": {
+    "engagement_rate": 1.0,
+    "saves_per_1k_reach": 0.0,
+    "shares_per_1k_reach": 0.0,
+    "visit_rate": 1.0,
+    "visit_to_follow": 0.0,
+    "views_per_viewer": 9.0
+   },
+   "legacy": false,
+   "lift": {},
+   "compare_at": null,
+   "score": null
   },
   {
    "media_id": "18660314026055060",
@@ -4548,7 +4641,7 @@
      ],
      "range95": [
       0.66,
-      1.71
+      1.72
      ],
      "direction": "better",
      "confidence": "low",
@@ -4629,7 +4722,7 @@
      "estimate": 0.9,
      "range80": [
       0.63,
-      1.28
+      1.29
      ],
      "range95": [
       0.52,
@@ -6036,8 +6129,8 @@
     "18124785923591526",
     "18504580279110919",
     "18123401570517788",
-    "18124821218065305",
-    "18123064015969315"
+    "18105747578651656",
+    "18124821218065305"
    ]
   },
   "feed": {
@@ -6098,13 +6191,13 @@
    "id": "retention",
    "name": "Viewers watching less of each Reel",
    "status": "ok",
-   "note": "median watch-through 34% (last 5) vs 32% (5 before); estimated"
+   "note": "median watch-through 33% (last 5) vs 32% (5 before); estimated"
   },
   {
    "id": "visits_to_follows",
    "name": "Profile visits turning into follows",
    "status": "not enough data",
-   "note": "Instagram gives profile visits per post only for carousels and photos; 2 so far, needs 20"
+   "note": "Instagram gives profile visits per post only for carousels and photos; 3 so far, needs 20"
   },
   {
    "id": "audience_fit",
@@ -6140,6 +6233,19 @@
    "accounts_engaged": 3,
    "complete": true,
    "at": "2026-12-13T23:55:33+00:00"
+  },
+  {
+   "day": "2026-12-14",
+   "followers": 8,
+   "media_count": 60,
+   "reach": 19,
+   "reach_follower": 3,
+   "reach_non_follower": 16,
+   "total_interactions": 3,
+   "profile_links_taps": 0,
+   "accounts_engaged": 3,
+   "complete": true,
+   "at": "2026-12-15T02:08:30+00:00"
   }
  ],
  "availability": {
@@ -6170,5 +6276,5 @@
    "audience demographics (under 100 followers)"
   ]
  },
- "updated": "2026-12-14T14:31:19+00:00"
+ "updated": "2026-12-15T02:08:30+00:00"
 }
