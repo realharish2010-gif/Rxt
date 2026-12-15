@@ -909,6 +909,10 @@ class Director:
                 tr, br, bl, tl = corners
                 d = (self._path.get(f) or (None, None, None))[2] or 3.0
                 bare = dressed = void = surf = 0
+                seen = hidden_by = 0               # rays on the subject: seen, or blocked by something near the lens
+                blockers = {}
+                g = getattr(sh.subject, "g", None)
+                mine = {g.name, *(c.name for c in g.children_recursive)} if g is not None else set()
                 layers = [0, 0, 0]
                 areas = {}
                 for r in range(rows):
@@ -924,7 +928,19 @@ class Director:
                             void += 1
                             continue
                         if ob.name in subj_objs or (ob.parent and ob.parent.name in subj_objs):
+                            seen += ob.name in mine or (ob.parent is not None and ob.parent.name in mine)
                             continue
+                        if mine and (loc - o).length < 0.75 * d:    # foreground: does it stand in front of the subject?
+                            p2 = loc + dirv * 0.01
+                            for _ in range(6):
+                                h2, l2, _n, _i, o2, _m2 = S.ray_cast(dg, p2, dirv)
+                                if not h2:
+                                    break
+                                if o2.name in mine or (o2.parent is not None and o2.parent.name in mine):
+                                    hidden_by += 1
+                                    bn = ob.name + (f" ({ob.active_material.name})" if os.environ.get("RXT_SETDEBUG") and ob.active_material else ""); blockers[bn] = blockers.get(bn, 0) + 1
+                                    break
+                                p2 = l2 + dirv * 0.01
                         key = (ob.name, idx)
                         a = areas.get(key)
                         if a is None:
@@ -950,7 +966,8 @@ class Director:
                 share = (dressed + 0.5 * surf + 0.25 * void) / tot   # open sky counts a little (an exterior needs some)
                 lay = sum(1 for k in layers if dressed and k / max(1, dressed) >= 0.06 and k >= 4)
                 rep = {"t0": sh.t0, "place": sh.place, "size": sh.size, "score": round(share, 2), "dressed": round(dressed / tot, 2),
-                       "textured": round(surf / tot, 2), "bare": round(bare / tot, 2), "void": round(void / tot, 2), "layers": lay}
+                       "textured": round(surf / tot, 2), "bare": round(bare / tot, 2), "void": round(void / tot, 2), "layers": lay,
+                       "subject_hidden": round(hidden_by / max(1, seen + hidden_by), 2)}
                 self.set_report.append(rep)
                 wide = sh.size in ("establishing", "wide", "full", "medium")
                 need = SET_NEED.get(self.style, SET_NEED["default"]) * (1 if wide else 0.6)
@@ -958,6 +975,10 @@ class Director:
                     problems.append(f"thin set in the {sh.size} shot at {sh.t0}s ({sh.place!r}): set score {share:.0%} (needs {need:.0%}): "
                                     f"{dressed / tot:.0%} of the frame is props/structure, {bare / tot:.0%} plain floor/wall, {void / tot:.0%} empty sky/void). Dress what this "
                                     f"lens sees: props and structure around the subject, a busy back wall or street, something near the lens")
+                if hidden_by > 0.12 * max(1, seen + hidden_by) and hidden_by >= 3:
+                    problems.append(f"foreground hides the subject in the {sh.size} shot at {sh.t0}s ({sh.place!r}): "
+                                    f"{hidden_by / (seen + hidden_by):.0%} of the character is behind {', '.join(sorted(blockers, key=blockers.get)[::-1][:3])} near the lens. "
+                                    f"Foreground pieces frame the subject from the edge of the frame; move them aside")
                 elif wide and lay < 2:
                     notes.append(f"flat set in the {sh.size} shot at {sh.t0}s ({sh.place!r}): its dressing sits in one depth "
                                  f"layer; add a foreground piece near the lens or detail far behind the subject")
@@ -967,7 +988,8 @@ class Director:
             self._state = None
             S.frame_set(cur)
         print(f"FILM set check in {time.time() - t0:.1f}s: " + ", ".join(
-            f"{r['t0']}s {r['score']:.0%}/{r['layers']}L" for r in self.set_report), flush=True)
+            f"{r['t0']}s {r['score']:.0%}/{r['layers']}L" + (f" hidden {r['subject_hidden']:.0%}" if r["subject_hidden"] else "")
+            for r in self.set_report), flush=True)
 
     def _textured(self, ob, idx, dg, cache={}):
         """Does the face's material vary across the surface (a texture driving its colour or bump)?"""

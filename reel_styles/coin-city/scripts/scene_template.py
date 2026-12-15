@@ -42,13 +42,12 @@ with D.place("street"):
 with D.place("rooftop"):
     city.rooftop(frames=FRAMES)
     kit.night_sky(top="05081A", mid="141B44", horizon="5A3A6A")
-    # production design: someone lives up here (dress.py): festive bulbs and a washing line over the
+    # production design: someone lives up here (dress.py): festive bulbs strung over the
     # roof, crates and a plastic stool, potted plants near the lens
     dress.overhead(-6, 6, 1.5, 3.2, "bulbs", y1=3.0, sag=0.5)
-    dress.overhead(-5, 1, -3.0, 2.1, "washing", sag=0.25)
-    dress.floor((-6, 6, -5, 2.0), "street", n=14, keep=[(0.5, 0.0, 1.4), (2.4, 0.5, 0.8)], seed=12)
+    dress.floor((-6, 6, -2.5, 2.0), "street", n=12, keep=[(0.5, 0.0, 1.4), (2.4, 0.5, 0.8)], seed=12)   # beside and behind him, not between him and the lens
     dress.near((-1.9, -4.2, 0), "plant", s=1.2)
-    dress.near((2.9, -4.2, 0), "crates", rz=0.3, s=0.75)
+    dress.near((3.7, -4.0, 0), "crates", rz=0.3, s=0.75)
     dress.flush("roof_dressing")
     kit.hero_lights(hero=(0.5, 0.0, 1.5))
     b2 = hero(loc=(0.5, 0.0, 0), rz=-0.3)

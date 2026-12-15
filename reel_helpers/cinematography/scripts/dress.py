@@ -169,9 +169,12 @@ def _crate(P, z, s, rz, rng):
 def _bag(x, y, z, rz, col, rng, s=1.0):
     """A cloth bag / sack slumped on the floor or hanging: soft body, a strap."""
     w, d, h = rng.uniform(0.28, 0.42) * s, rng.uniform(0.16, 0.24) * s, rng.uniform(0.26, 0.36) * s
-    f = _fab(col)
-    B.box((x, y, z + h / 2), (w, d, h), f, bev=0.06 * s, rot=(rng.uniform(-0.12, 0.12), rng.uniform(-0.08, 0.08), rz))
-    _cyl((x, y, z + h + 0.03 * s), 0.1 * s, 0.025 * s, f, 10, rot=(math.pi / 2, 0, rz + math.pi / 2))   # strap loop
+    f = _fab(rng.choice(["3A3A44", "5A6B4A", "6B4226", "2F4F6F", "8E2F2F", "4A4F55", col]))
+    B.box((x, y, z + h / 2), (w, d, h), f, bev=0.06 * s, rz=rz)
+    R = Matrix.Rotation(rz, 3, "Z")
+    for k in (-1, 1):                                        # two handles lying over the top
+        hx = R @ Vector((0, k * d * 0.25, 0))
+        B.box((x + hx.x, y + hx.y, z + h + 0.006 * s), (w * 0.55, 0.025 * s, 0.012 * s), f, rz=rz + k * 0.15)
 
 
 def _pick(kind, rng):

@@ -108,7 +108,9 @@ the shot's middle frame, below the caption band) and scores the set: props and s
 fully, textured, per-face coloured or mirror surfaces half, open sky a quarter, plain floors and
 blank walls nothing. A wide or medium shot needs 45% (close shots 27%; the retro studio's glossy
 stage 30%). A thin set is a FILM_CHECK FAIL naming the shot and what it sees; a set with all its
-dressing in one depth layer gets a FILM_NOTE. Fix it by dressing what that lens sees, never by
+dressing in one depth layer gets a FILM_NOTE. Dressing near the lens that hides more than 12% of
+the character is a FAIL too: foreground pieces frame the subject from the edges of the frame, and
+floor clutter goes beside and behind the character, not on the line between it and the lens. Fix it by dressing what that lens sees, never by
 moving the camera to a blank corner. The scores are in `film.json` under `"set"`.
 
 ### The opening (the first 3 seconds decide the Reel)
