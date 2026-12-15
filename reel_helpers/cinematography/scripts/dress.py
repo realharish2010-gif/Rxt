@@ -17,7 +17,7 @@ kind is one of: home, kitchen, shop, office, garage, studio, street. Every helpe
 so two Reels never get the same arrangement. Colours are muted real-world ones (gold stays special).
 Positions are metres; a wall at y faces the camera (towards -y) unless facing=1.
 """
-import inspect, math, random
+import inspect, math, random, zlib
 import bpy, bmesh
 from mathutils import Vector, Matrix, Euler
 import kit
@@ -177,6 +177,15 @@ def _bag(x, y, z, rz, col, rng, s=1.0):
         B.box((x + hx.x, y + hx.y, z + h + 0.006 * s), (w * 0.55, 0.025 * s, 0.012 * s), f, rz=rz + k * 0.15)
 
 
+def _seed(seed, *key):
+    """The caller's seed, or one derived from the call's arguments that is the same in every process
+    (str hashes change per process, and each render chunk is its own process)."""
+    return seed if seed is not None else zlib.crc32(repr(key).encode()) & 0xffff
+
+
+FOOT = 0.35        # half-size of the largest floor prop (a tyre, a crate stack): keep circles clear of it
+
+
 def _pick(kind, rng):
     return rng.choice(PALETTE.get(kind, PALETTE["home"]))
 
@@ -220,7 +229,7 @@ def _item(P, x, z, depth, kind, rng, rz, room=0.3):
 
 def shelves(loc, kind="home", w=1.2, h=1.9, d=0.36, rz=0.0, levels=None, fill=0.85, seed=None, wood=None):
     """A free-standing shelf unit filled with this place's things (rz turns it; it faces -y)."""
-    rng = random.Random(seed if seed is not None else hash((loc, kind)) & 0xffff)
+    rng = random.Random(_seed(seed, (loc, kind)))
     P = _frame(loc, rz)
     levels = levels or max(3, round(h / 0.42))
     frame_col = wood or {"garage": "4A4F55", "office": "8A8F96", "shop": "7A5A3A", "kitchen": "B8BCC0"}.get(kind, "6B4226")
@@ -270,7 +279,7 @@ def wall(x0, x1, y, kind="home", z0=0.3, z1=2.6, facing=-1, density=1.0, seed=No
             return wall(x0, x1, y, kind, z0, z1, facing, density, seed)
         finally:
             B = keep
-    rng = random.Random(seed if seed is not None else hash((x0, x1, y, kind)) & 0xffff)
+    rng = random.Random(_seed(seed, (x0, x1, y, kind)))
     off = 0.02 * facing
     W = x1 - x0
     dark = _m("2B2B2E", 0.4, 0.7)
@@ -333,12 +342,12 @@ def floor(area, kind="home", n=None, keep=(), seed=None):
     """Things on the floor: area=(x0, x1, y0, y1); keep=[(x, y, r)] spots to leave clear (the subject's
     marks and walking path). Bags, boxes, crates, slippers, buckets, a stool, a stack of newspapers..."""
     x0, x1, y0, y1 = area
-    rng = random.Random(seed if seed is not None else hash((area, kind)) & 0xffff)
+    rng = random.Random(_seed(seed, (area, kind)))
     n = n if n is not None else int((x1 - x0) * (y1 - y0) * 0.7)
     for k in range(n):
         for _ in range(10):
             x, y = rng.uniform(x0, x1), rng.uniform(y0, y1)
-            if all(math.hypot(x - a, y - b) > r for a, b, r in keep):
+            if all(math.hypot(x - a, y - b) > r + FOOT for a, b, r in keep):
                 break
         else:
             continue
@@ -380,7 +389,7 @@ def floor(area, kind="home", n=None, keep=(), seed=None):
 def overhead(x0, x1, y, z, kind="bulbs", n=None, sag=0.35, y1=None, seed=None):
     """A string across the space at height z, from (x0, y) to (x1, y1 or y): festive bulbs (real glowing
     points: lovely bokeh), bunting, cables, or washing on a line. Adds a layer above the subject."""
-    rng = random.Random(seed if seed is not None else hash((x0, x1, y, z, kind)) & 0xffff)
+    rng = random.Random(_seed(seed, (x0, x1, y, z, kind)))
     y1 = y if y1 is None else y1
     n = n or max(6, int(abs(x1 - x0) * (4 if kind == "bulbs" else 3)))
     a, b = Vector((x0, y, z)), Vector((x1, y1, z))
@@ -415,7 +424,7 @@ def backdrop(y, width=60, kind="city", x=0.0, z0=0.0, rows=3, night=True, scale=
     building blocks receding behind y, each with lit and dark windows, darker and bluer with distance;
     kind="hills" gives layered ridges instead. scale<1 makes a miniature skyline flat (a TV studio's
     painted city behind the stage: scale=0.3). Cheap: lit windows are tiny glowing quads."""
-    rng = random.Random(seed if seed is not None else hash((y, width, kind)) & 0xffff)
+    rng = random.Random(_seed(seed, (y, width, kind)))
     for r in range(rows):
         depth = y + (8 + r * 18) * scale
         fade = 1 - r / (rows + 0.5)
@@ -449,7 +458,7 @@ def backdrop(y, width=60, kind="city", x=0.0, z0=0.0, rows=3, night=True, scale=
 def near(loc, kind="plant", rz=0.0, s=1.0, seed=None):
     """A foreground piece to put between the lens and the subject for depth (it goes soft in focus):
     plant, chair (a chair back), railing, crates, curtain_edge, lamp."""
-    rng = random.Random(seed if seed is not None else hash((loc, kind)) & 0xffff)
+    rng = random.Random(_seed(seed, (loc, kind)))
     P = _frame(loc, rz)
     if kind == "plant":
         _cyl(P(0, 0, 0.22 * s), 0.2 * s, 0.44 * s, _m("A0522D", 0.8), 14, r2=0.15 * s)

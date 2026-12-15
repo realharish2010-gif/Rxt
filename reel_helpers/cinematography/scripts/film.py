@@ -889,7 +889,7 @@ class Director:
         hidden = {n: p.coll.hide_viewport for n, p in self.places.items()}
         subj_objs = set()
         for sh in self.shots:
-            g = getattr(sh.subject, "g", None)
+            g = self._subject_root(sh.subject)
             if g is not None:
                 subj_objs.add(g.name)
                 subj_objs.update(o.name for o in g.children_recursive)
@@ -911,7 +911,7 @@ class Director:
                 bare = dressed = void = surf = 0
                 seen = hidden_by = 0               # rays on the subject: seen, or blocked by something near the lens
                 blockers = {}
-                g = getattr(sh.subject, "g", None)
+                g = self._subject_root(sh.subject)
                 mine = {g.name, *(c.name for c in g.children_recursive)} if g is not None else set()
                 layers = [0, 0, 0]
                 areas = {}
@@ -990,6 +990,14 @@ class Director:
         print(f"FILM set check in {time.time() - t0:.1f}s: " + ", ".join(
             f"{r['t0']}s {r['score']:.0%}/{r['layers']}L" + (f" hidden {r['subject_hidden']:.0%}" if r["subject_hidden"] else "")
             for r in self.set_report), flush=True)
+
+    @staticmethod
+    def _subject_root(subj):
+        """The object a shot is about: a Buddy's root (.g) or a raw object; None for a point or no subject."""
+        g = getattr(subj, "g", None)
+        if g is None and isinstance(subj, bpy.types.Object):
+            g = subj
+        return g
 
     def _textured(self, ob, idx, dg, cache={}):
         """Does the face's material vary across the surface (a texture driving its colour or bump)?"""
