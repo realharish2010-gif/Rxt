@@ -52,7 +52,7 @@ def setup(frames=600, samples=16, res=(810, 1440)):
 #          start/scale: metres before haze begins / distance over which it builds
 # BLOOM    strength of the energy bloom; threshold in scene-linear light (1.0 = a white wall in
 #          full light does not bloom; lamps, neon, the sun and their reflections do)
-SURFACE = dict(bevel=0.0, rough=0.08, tone=0.08)
+SURFACE = dict(bevel=0.0, rough=0.08, tone=0.08, wear=1.0)
 ATMOS = dict(amount=0.0, start=9.0, scale=70.0)
 BLOOM = dict(strength=0.10, threshold=1.2, tint=(1.0, 0.92, 0.82))
 # Tuned per style (the style folder's name), so each keeps its own look. Aerial haze only where
@@ -62,7 +62,7 @@ PROFILES = {
     "coin-noir": dict(BLOOM=dict(strength=0.12, threshold=1.1, tint=(1.0, 0.97, 0.92))),
     "coin-city": dict(SURFACE=dict(rough=0.08, tone=0.06), ATMOS=dict(amount=0.3, start=25.0, scale=120.0),
                       BLOOM=dict(strength=0.16, threshold=1.0, tint=(1.0, 0.9, 0.95))),
-    "lowpoly-bollywood": dict(SURFACE=dict(rough=0.04, tone=0.0),
+    "lowpoly-bollywood": dict(SURFACE=dict(rough=0.04, tone=0.0, wear=0.0),
                               BLOOM=dict(strength=0.06, threshold=1.3, tint=(1.0, 0.92, 0.8))),
     "retro-tv": dict(SURFACE=dict(rough=0.06, tone=0.04), BLOOM=dict(strength=0.14, threshold=1.0, tint=(1.0, 0.9, 0.85))),
 }
@@ -131,14 +131,47 @@ def _surface(m, nt, b):
     if sv["bevel"]:
         bv = nt.nodes.new("ShaderNodeBevel"); bv.samples = 2; bv.inputs["Radius"].default_value = sv["bevel"]
         # bump chains keep working: the bevelled normal goes in at the start of the chain
-        tail = b.inputs["Normal"]
-        while True:
-            l = _socket_link(nt, tail)
-            if not l or l.from_node.type != "BUMP":
-                break
-            tail = l.from_node.inputs["Normal"]
+        tail = _chain_start(nt, b)
         if not tail.is_linked:
             L(bv.outputs["Normal"], tail)
+
+
+def _chain_start(nt, b):
+    """The Normal input at the start of a material's bump chain (where a new detail goes in)."""
+    tail = b.inputs["Normal"]
+    while True:
+        l = _socket_link(nt, tail)
+        if not l or l.from_node.type != "BUMP":
+            return tail
+        tail = l.from_node.inputs["Normal"]
+
+
+def _wear(m, nt, b):
+    """Real metal is never factory-perfect: fine directional scratches (brushed, handled) in the
+    normal and a matching streak of duller roughness, so highlights stretch and break up instead
+    of sliding over chrome. Metals only (Metallic >= 0.5); one stretched noise, ~no render cost."""
+    w = SURFACE.get("wear", 0)
+    if not w or b.inputs["Metallic"].is_linked or b.inputs["Metallic"].default_value < 0.5:
+        return
+    tail = _chain_start(nt, b)
+    if tail.is_linked:
+        return
+    L = nt.links.new
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    mp = nt.nodes.new("ShaderNodeMapping"); mp.inputs["Scale"].default_value = (3.0, 3.0, 160.0)
+    L(tc.outputs["Object"], mp.inputs["Vector"])
+    n = nt.nodes.new("ShaderNodeTexNoise"); n.inputs["Scale"].default_value = 4.0
+    n.inputs["Detail"].default_value = 1.0; L(mp.outputs["Vector"], n.inputs["Vector"])
+    bp = nt.nodes.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = 0.06 * w
+    bp.inputs["Distance"].default_value = 0.002
+    L(n.outputs["Fac"], bp.inputs["Height"]); L(bp.outputs["Normal"], tail)
+    r = b.inputs["Roughness"]
+    if not r.is_linked:
+        r0 = r.default_value
+        mr = nt.nodes.new("ShaderNodeMapRange"); mr.clamp = True
+        mr.inputs["From Min"].default_value = 0.45; mr.inputs["From Max"].default_value = 0.65
+        mr.inputs["To Min"].default_value = r0; mr.inputs["To Max"].default_value = min(1.0, r0 + 0.12 * w)
+        L(n.outputs["Fac"], mr.inputs["Value"]); L(mr.outputs["Result"], r)
 
 
 def _fog_group():
@@ -199,9 +232,9 @@ def upgrade(S):
     _profile()
     if PREMIUM:
         GUIDING = True; SURFACE["bevel"] = 0.012; S.cycles.samples = S.cycles.samples * 2
-    for k in os.environ.get("RXT_OFF", "").split(","):     # for measuring: RXT_OFF=guiding,bevel,rough,tone,atmos,bloom
+    for k in os.environ.get("RXT_OFF", "").split(","):     # for measuring: RXT_OFF=guiding,bevel,rough,tone,wear,atmos,bloom
         if k == "guiding": GUIDING = False
-        if k in ("bevel", "rough", "tone"): SURFACE[k] = 0
+        if k in ("bevel", "rough", "tone", "wear"): SURFACE[k] = 0
         if k == "atmos": ATMOS["amount"] = 0
         if k == "bloom": BLOOM["strength"] = 0
     quality(S)
@@ -212,6 +245,7 @@ def upgrade(S):
         for b in [n for n in nt.nodes if n.type == "BSDF_PRINCIPLED"]:
             if b.inputs["Emission Strength"].default_value > 2 and not b.inputs["Emission Strength"].is_linked:
                 continue                        # a lamp or a lit sign: leave it as it is
+            _wear(m, nt, b)                     # before _surface: its streaks own the roughness
             _surface(m, nt, b)
         if ATMOS["amount"] > 0:
             _fog(nt)
