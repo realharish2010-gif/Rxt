@@ -1,6 +1,6 @@
 # Analytics intelligence
 
-Updated 2026-12-15T04:08:45+00:00 UTC. Posts with numbers: 39 Reels, 21 carousels/photos. Group results are correlations, shrunk toward typical; 'low' confidence can easily be chance.
+Updated 2026-12-15T06:08:29+00:00 UTC. Posts with numbers: 39 Reels, 21 carousels/photos. Group results are correlations, shrunk toward typical; 'low' confidence can easily be chance.
 
 ## Checks
 
@@ -17,19 +17,19 @@ Updated 2026-12-15T04:08:45+00:00 UTC. Posts with numbers: 39 Reels, 21 carousel
 
 | Option | Posts | vs typical (shrunk) | 80% range | Confidence |
 |---|---|---|---|---|
-| relatable-skit | 2 | 1.28x | 0.84-1.96x | low |
+| relatable-skit | 2 | 1.28x | 0.84-1.95x | low |
 | survive-the-month | 1 | 1.12x | 0.7-1.79x | low |
 | money-mystery | 1 | 0.99x | 0.62-1.58x | low |
-| time-traveller | 1 | 0.97x | 0.6-1.55x | low |
+| time-traveller | 1 | 0.97x | 0.61-1.55x | low |
 | desi-family-drama | 2 | 0.95x | 0.63-1.45x | low |
 | how-it-works | 1 | 0.93x | 0.58-1.49x | low |
-| mini-drama | 1 | 0.9x | 0.56-1.44x | low |
+| mini-drama | 1 | 0.9x | 0.56-1.43x | low |
 | hot-take | 1 | 0.89x | 0.55-1.42x | low |
-| plot-twist | 1 | 0.88x | 0.55-1.42x | low |
+| plot-twist | 1 | 0.88x | 0.55-1.41x | low |
 | red-flag-green-flag | 1 | 0.88x | 0.55-1.4x | low |
 | big-number | 1 | 0.88x | 0.55-1.4x | low |
-| myth-busted | 1 | 0.85x | 0.53-1.37x | low |
-| scam-exposed | 1 | 0.84x | 0.52-1.34x | low |
+| myth-busted | 1 | 0.85x | 0.53-1.36x | low |
+| scam-exposed | 1 | 0.84x | 0.53-1.35x | low |
 | trailer-parody | 1 | 0.83x | 0.52-1.32x | low |
 
 ## Reels by visual style
@@ -37,9 +37,9 @@ Updated 2026-12-15T04:08:45+00:00 UTC. Posts with numbers: 39 Reels, 21 carousel
 | Option | Posts | vs typical (shrunk) | 80% range | Confidence |
 |---|---|---|---|---|
 | cinematic-real | 5 | 1.18x | 0.85-1.65x | low |
-| lowpoly-bollywood | 1 | 0.97x | 0.6-1.55x | low |
+| lowpoly-bollywood | 1 | 0.97x | 0.61-1.55x | low |
 | tiny-money-world | 1 | 0.91x | 0.57-1.45x | low |
-| coin-noir | 2 | 0.86x | 0.57-1.31x | low |
+| coin-noir | 2 | 0.87x | 0.57-1.32x | low |
 | retro-tv | 2 | 0.82x | 0.54-1.24x | low |
 | coin-city | 2 | 0.77x | 0.51-1.18x | low |
 
@@ -55,7 +55,7 @@ Updated 2026-12-15T04:08:45+00:00 UTC. Posts with numbers: 39 Reels, 21 carousel
 | Option | Posts | vs typical (shrunk) | 80% range | Confidence |
 |---|---|---|---|---|
 | morning | 3 | 1.39x | 0.95-2.04x | low |
-| evening | 11 | 1.08x | 0.84-1.38x | low |
+| evening | 11 | 1.08x | 0.84-1.39x | low |
 | midday | 12 | 0.86x | 0.68-1.1x | low |
 | extra | 1 | 0.83x | 0.52-1.32x | low |
 
@@ -71,8 +71,8 @@ Updated 2026-12-15T04:08:45+00:00 UTC. Posts with numbers: 39 Reels, 21 carousel
 | list promise | 1 | 0.92x | 0.57-1.47x | low |
 | bold claim or hot take | 4 | 0.9x | 0.63-1.28x | low |
 | mystery or open loop | 2 | 0.9x | 0.59-1.37x | low |
-| myth to bust | 1 | 0.85x | 0.53-1.37x | low |
-| challenge or dare | 2 | 0.84x | 0.55-1.29x | low |
+| myth to bust | 1 | 0.85x | 0.53-1.36x | low |
+| challenge or dare | 2 | 0.84x | 0.55-1.28x | low |
 
 ## Reels by story structure
 
@@ -80,11 +80,11 @@ Updated 2026-12-15T04:08:45+00:00 UTC. Posts with numbers: 39 Reels, 21 carousel
 |---|---|---|---|---|
 | pov scenario | 1 | 1.49x | 0.93-2.39x | low |
 | skit or dialogue | 3 | 1.16x | 0.79-1.7x | low |
-| comparison | 8 | 1.12x | 0.85-1.49x | low |
+| comparison | 8 | 1.12x | 0.84-1.49x | low |
 | mini story with a twist | 7 | 0.94x | 0.7-1.27x | low |
-| explainer | 2 | 0.9x | 0.59-1.38x | low |
-| myth vs fact | 1 | 0.85x | 0.53-1.37x | low |
-| reveal or countdown | 2 | 0.84x | 0.55-1.29x | low |
+| explainer | 2 | 0.9x | 0.59-1.37x | low |
+| myth vs fact | 1 | 0.85x | 0.53-1.36x | low |
+| reveal or countdown | 2 | 0.84x | 0.55-1.28x | low |
 | list or steps | 3 | 0.83x | 0.56-1.21x | low |
 
 ## Reels by call to action
@@ -102,12 +102,12 @@ Updated 2026-12-15T04:08:45+00:00 UTC. Posts with numbers: 39 Reels, 21 carousel
 |---|---|---|---|---|
 | investing and compounding | 7 | 1.25x | 0.93-1.68x | low |
 | family and social money | 6 | 1.17x | 0.85-1.6x | low |
-| insurance | 1 | 1.13x | 0.7-1.8x | low |
+| insurance | 1 | 1.12x | 0.7-1.8x | low |
 | budgeting | 1 | 1.12x | 0.7-1.79x | low |
-| income and salary | 1 | 0.9x | 0.56-1.44x | low |
+| income and salary | 1 | 0.9x | 0.56-1.43x | low |
 | spending habits | 4 | 0.86x | 0.6-1.22x | low |
 | emergency fund | 3 | 0.84x | 0.58-1.24x | low |
-| scams and safety | 2 | 0.83x | 0.55-1.26x | low |
+| scams and safety | 2 | 0.83x | 0.55-1.27x | low |
 | saving | 2 | 0.81x | 0.53-1.23x | low |
 
 ## Reels by objective
