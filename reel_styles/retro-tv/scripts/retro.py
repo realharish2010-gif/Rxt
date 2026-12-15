@@ -29,18 +29,19 @@ def look(scan=0.18, fringe=2, noise=0.05, osd=True):
 
     def finish(a, f):
         h, w = a.shape[:2]
+        u = h / 1440                                                    # sizes were tuned at 1440 rows; frames are now 1920
         out = a.copy()
-        k = state["fringe"]                                             # colour fringing
+        k = int(round(state["fringe"] * u))                             # colour fringing
         if k:
             out[:, k:, 0] = a[:, :-k, 0]; out[:, :-k, 2] = a[:, k:, 2]
-        rows = (np.arange(h) % 3 == 0)                                  # scanlines
+        rows = (np.arange(h) % max(3, int(round(3 * u))) == 0)          # scanlines (480 lines, whole pixels: no moire)
         out[rows, :, :3] *= 1 - state["scan"]
         rng = np.random.default_rng(500 + f)                            # tape grain
         out[..., :3] += rng.normal(0, state["noise"], (h, w, 1)).astype(np.float32)
-        band = int((f * 7) % (h + 80)) - 40                             # rolling tracking band
-        lo, hi = max(0, band), min(h, band + 18)
+        band = int((f * 7 * u) % (h + 80 * u)) - int(40 * u)            # rolling tracking band
+        lo, hi = max(0, band), min(h, band + int(18 * u))
         if hi > lo:
-            out[lo:hi, :, :3] = np.roll(out[lo:hi, :, :3], 6, axis=1) * 1.08
+            out[lo:hi, :, :3] = np.roll(out[lo:hi, :, :3], int(round(6 * u)), axis=1) * 1.08
         yy, xx = np.mgrid[0:h, 0:w]                                     # rounded CRT corners
         dx, dy = np.abs(xx / w - 0.5) * 2, np.abs(yy / h - 0.5) * 2
         edge = (dx ** 6 + dy ** 6) ** (1 / 6)

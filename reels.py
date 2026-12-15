@@ -55,6 +55,9 @@ DEFAULTS = {
     "blender_machines": 16,
     "blender_part_minutes": 75,
     "blender_render_minutes": 110,
+    # render quality for Blender styles (render.py): "standard" or "premium" (native 1080x1920 set,
+    # 2x samples, path guiding, bevelled edges: about 5x the render time, measured; Harish decides)
+    "blender_quality": "standard",
     # where Reel ideas come from: "invent" (Harish, 2026-12-06) = Claude invents an original concept
     # every time, plus sequels of winners ("bank", the old idea bank, now means the same);
     # "own" = the day's plan minus news/promo; "shared" = the day's plan as it is

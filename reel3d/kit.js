@@ -28,7 +28,7 @@ scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnviron
 const cam = new THREE.PerspectiveCamera(38, W / H, 0.1, 200);
 const hemi = new THREE.HemisphereLight(0xffffff, 0x0a3d28, 0.6); scene.add(hemi);
 const key = new THREE.DirectionalLight(0xfff3d6, 2.6); key.position.set(6, 12, 9); key.castShadow = true;
-key.shadow.mapSize.set(2048, 2048);
+key.shadow.mapSize.set(2048, 2048); key.shadow.normalBias = 0.02; key.shadow.bias = -0.0004;  // no shadow acne or peter-panning
 Object.assign(key.shadow.camera, {left: -12, right: 12, top: 14, bottom: -10, near: 1, far: 45});
 scene.add(key);
 const rim = new THREE.DirectionalLight(0x7dffc4, 1.3); rim.position.set(-8, 4, -6); scene.add(rim);
@@ -303,7 +303,10 @@ let composer = null, bloomPass = null, bokehPass = null;
 /** post({bloom: 0..1.5, threshold: .75, dof: false}) once at build time turns on the film finish.
  *  Change it per shot from frame(t) with post.bloom(v) and post.focus(distance, aperture). */
 export function post({bloom = .45, threshold = .78, radius = .5, dof = false, focus = 12, aperture = .0006, maxblur = .006} = {}) {
-  composer = new EffectComposer(renderer); composer.setPixelRatio(1); composer.setSize(W, H);
+  // the composer's own target, half-float (bloom sees real highlight energy) with 4x MSAA so edges
+  // stay anti-aliased like the plain renderer's (a default composer target has no MSAA)
+  const rt = new THREE.WebGLRenderTarget(W, H, {type: THREE.HalfFloatType, samples: 4});
+  composer = new EffectComposer(renderer, rt); composer.setPixelRatio(1); composer.setSize(W, H);
   composer.addPass(new RenderPass(scene, cam));
   if (dof) { bokehPass = new BokehPass(scene, cam, {focus, aperture, maxblur}); composer.addPass(bokehPass); }
   bloomPass = new UnrealBloomPass(new THREE.Vector2(W / 2, H / 2), bloom, radius, threshold); composer.addPass(bloomPass);

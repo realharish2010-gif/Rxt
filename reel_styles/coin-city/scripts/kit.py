@@ -167,6 +167,10 @@ def night_sky(top="070B1E", mid="1C2350", horizon="4A3A5A", strength=0.9, light=
     nt.links.new(lp.outputs["Is Camera Ray"], mix.inputs["Fac"])
     nt.links.new(lit.outputs[0], mix.inputs[1]); nt.links.new(cam_bg.outputs[0], mix.inputs[2])
     nt.links.new(mix.outputs[0], out.inputs["Surface"])
+    # aerial perspective (render.upgrade): distant things fade towards the glow near the horizon
+    hz, md = rgb(horizon), rgb(mid)
+    w["rxt_fog"] = [(hz[i] * 0.65 + md[i] * 0.35) * strength for i in range(3)]
+    w["rxt_fog_weight"] = 1.0
 
 def _light(kind, name, energy, color):
     l = bpy.data.lights.new(name, kind); l.energy = energy; l.color = color[:3] if len(color) > 3 else color
