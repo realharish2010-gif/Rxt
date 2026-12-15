@@ -72,7 +72,8 @@ Keep `"set"` too: one line naming all the places (later Reels read it so they do
 
 ### The opening (the first 3 seconds decide the Reel)
 Make it a little flashier than a calm film opening, but never cluttered: the impact comes from the
-camera, the composition, the light and a reveal, not from extra flashes, shakes, speed or
+camera, the composition, the light and a reveal, plus the toolkit's light effects (a lens streak
+and light leak as the opener lands, see Light effects), not from extra flashes, shakes, speed or
 effects. The viewer must know what the Reel is about within about a second.
 
 - **Frame 1 is already a picture**: the character (or the story's key object), the place and the
@@ -203,6 +204,17 @@ Every move has a reason. Pick the move from what the moment is doing:
     twist, on a sound hit (`impact` or `boom`). Once, at most twice, in a Reel.
   Use at most 2 to 3 flashy transitions (whip, push, smash) in a Reel; the rest are cuts.
 
+### Light effects (automatic, a bit of flash without losing clarity)
+`film.py` adds them on the set only, never on the text, and never as a white flash:
+- a **hit** (an anamorphic lens streak off the bright parts, a bloom pulse and a short colour
+  split, settling in ~0.4 s) on the opener's landing, every `smash` cut, and a smaller one on
+  `whip` and `push` cuts;
+- a soft coloured **light leak** drifting down one edge while the opener arrives.
+Add `D.flash(t)` (strength 0.5 a glint, 1 a full hit) on the reveal or the payoff beat, two or
+three a Reel at most; never on a line the viewer is still reading for the first time. Each style
+has its own colours and strength (`FLASH` in film.py); `film.Director(S, FRAMES, flash=0.5)` makes
+it calmer, `flash=0` turns it off.
+
 ### Continuity
 - **Characters never change.** Build every character with one function you call in each place,
   with the same arguments (metal, hat, shades, scale, seed), so it is identical everywhere. Only
@@ -263,6 +275,7 @@ D.finish()                          # after every character and prop is animated
   (aerials, inserts of a prop); `into` cut match whip_left whip_right dip push defocus smash;
   `open` (first shot only) rush drop rise reveal orbit snap none (default: the style's opener);
   `note` (why).
+- `D.flash(t, strength=1)`: a light hit (see Light effects) on the reveal or the payoff.
   A subject can be a Buddy, any object, or a point `(x, y, z)` with `height=`.
 - `D.frame(t)` gives the 1-based frame of a time.
 - `D.finish()` prints the shot list and `FILM_CHECK PASS` or `FAIL: ...`, and writes `film.json`.
@@ -300,8 +313,8 @@ follow them on top of this.
   game-show floor); dips and cuts, no whips. Opener `rush` (a studio crash zoom); `smash` as the
   vision mixer's hard cut on the reveal.
 - **3D Coin (web)**: the same rules in Three.js with `reel3d/cine.js` (see `reel3d/DIRECTOR.md`):
-  default opener `rush`, the same `open`, `defocus` and `smash` options and retention checks (no
-  eye light).
+  default opener `rush`, the same `open`, `defocus` and `smash` options, retention checks and
+  `D.flash(t)` (a lighter bloom, streak and leak; no eye light, no colour split).
 
 ## 4. Check it (add to the critic pass)
 Render stills from every place, frames 1, 10, 20 and 35 (the opener), and around every

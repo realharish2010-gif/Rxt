@@ -64,6 +64,19 @@ TRANSITIONS = ("cut", "match", "whip_left", "whip_right", "whip", "dip", "push",
 #   reveal  glides sideways past the foreground while focus pulls from near to the subject
 #   orbit   swings round the subject from the side into the shot's angle
 #   snap    the short snap-in and kick (0.4 s), for the loudest styles
+# Light effects (2D, on the set only, never the text): on the opener's landing, smash cuts and
+# D.flash(t) a short hit (an anamorphic lens streak off the bright parts, a bloom pulse and a
+# colour split that settle in ~0.4 s); during the opener a soft coloured light leak drifts across
+# one edge. Whip and push cuts get a smaller hit. Never a white flash: colour and glow only.
+# Per style: FLASH[style] = (amount, colour split, streak colour, leak colour); amount 0 = off.
+FLASH = {
+    "default":           (0.8, 0.6, (1.0, 0.85, 0.65), (1.0, 0.55, 0.25)),
+    "cinematic-real":    (0.8, 0.45, (1.0, 0.82, 0.6), (1.0, 0.55, 0.22)),
+    "coin-noir":         (0.6, 0.3, (0.8, 0.88, 1.0), (0.7, 0.8, 1.0)),
+    "coin-city":         (1.0, 0.8, (1.0, 0.4, 0.8), (0.25, 0.8, 1.0)),
+    "lowpoly-bollywood": (0.8, 0.3, (1.0, 0.85, 0.55), (1.0, 0.72, 0.35)),
+    "retro-tv":          (0.8, 1.0, (1.0, 0.95, 0.9), (1.0, 0.3, 0.65)),
+}
 EYELIGHT_W = 9.0     # eye light power per metre squared of distance at eyelight 1 (tuned on the samples)
 
 OPENERS = {"rush": (0.9, 0.45), "drop": (1.2, 0.0), "rise": (1.1, 0.0), "reveal": (1.1, 0.0),
@@ -161,7 +174,12 @@ class Director:
         sid = style or os.path.basename(os.path.normpath(os.environ.get("STYLE_DIR", ""))) or "default"
         self.style = sid
         self.p = dict(PERSONALITY.get(sid, PERSONALITY["default"]))
+        self.p["flash"] = FLASH.get(sid, FLASH["default"])
+        if "flash" in personality and not isinstance(personality["flash"], (tuple, list)):
+            amt = float(personality.pop("flash"))      # Director(flash=0) off, 0.5 calmer, 1.2 louder
+            self.p["flash"] = (self.p["flash"][0] * amt,) + tuple(self.p["flash"][1:])
         self.p.update(personality)
+        self.flashes = []
         self.places, self.shots, self.fx = {}, [], []
         self.base_world = self.S.world
 
@@ -215,6 +233,12 @@ class Director:
                            look=look, height=height, open=open, note=note)
         self.shots.append(sh)
         return sh
+
+    def flash(self, t, strength=1.0):
+        """A light hit at t (lens streak, bloom pulse, colour split; settles in ~0.4 s), on the set only.
+        The opener's landing and smash cuts get one already; add one for the big reveal or the payoff
+        beat, at most two or three a Reel. strength 0.5 is a glint, 1 a full hit."""
+        self.flashes.append((self.frame(t), strength))
 
     def punch(self, t, strength=1.0):
         """A short camera kick on an impact (a landing, the big reveal). Decays in ~8 frames."""
@@ -405,11 +429,13 @@ class Director:
                 for k, deg in enumerate((-30, -16, -7, -2)):
                     whip[sh.f0 + k] = s * deg
                 self.fx.append(("whip", prev.f1 - 3, sh.f0 + 3, s))
+                self.flashes.append((sh.f0, 0.5))
             elif sh.into == "push":
                 for k in range(6):
                     push[prev.f1 - 5 + k] = 0.45 * ((k + 1) / 6) ** 2.2
                     push[sh.f0 + k] = -0.3 * (1 - k / 6) ** 2
                 self.fx.append(("push", prev.f1 - 5, sh.f0 + 5, 1))
+                self.flashes.append((sh.f0, 0.5))
             elif sh.into == "dip":
                 self.fx.append(("dip", prev.f1 - 4, sh.f0 + 4, 1))
             elif sh.into == "defocus":
@@ -418,6 +444,7 @@ class Director:
                 for k in range(8):
                     push[sh.f0 + k] = 0.16 * (1 - k / 8) ** 2      # lands punched in, settles back
                 self.kicks = getattr(self, "kicks", []) + [(sh.f0, 0.6)]
+                self.flashes.append((sh.f0, 1.0))
 
         # the opener: the first shot's arrival (the style's default when the shot gives none)
         for sh in shots:
@@ -429,6 +456,16 @@ class Director:
         first.open_n = min(int(round(land * FPS)), max(0, first.f1 - first.f0 - 6))
         for sh in shots[1:]:
             sh.open = None
+        if first.open_n:     # the opener lands with a hit and a light leak drifts over the arrival
+            self.flashes.append((first.f0 + first.open_n, 1.0 if kk else 0.75))
+            self.fx.append(("leak", first.f0, first.f0 + first.open_n + 10, 1.0))
+        if self.p["flash"][0] > 0:
+            seen = {}
+            for fr, st in self.flashes:          # one hit per frame, the strongest
+                seen[fr] = max(seen.get(fr, 0), st)
+            self.fx += [("hit", fr, fr + 13, st) for fr, st in sorted(seen.items())]
+        else:
+            self.fx = [x for x in self.fx if x[0] != "leak"]
         kick = {}
         if first.open_n and kk:
             self.kicks = getattr(self, "kicks", []) + [(first.f0 + first.open_n, kk)]
@@ -700,6 +737,56 @@ class Director:
                     out = (hi - lo) / (2 * r + 1)
             return out
 
+        amt, split, streak_c, leak_c = self.p["flash"]
+        streak_c, leak_c = np.array(streak_c, np.float32), np.array(leak_c, np.float32)
+
+        def small(a):                  # quarter size (effects are soft, so cheap)
+            return a[::4, ::4, :3]
+
+        def big(q, h, w):
+            return np.repeat(np.repeat(q, 4, axis=0), 4, axis=1)[:h, :w]
+
+        def hit(a, k, st):
+            """Lens streak + bloom pulse + colour split. k: 1 at the hit, decaying."""
+            h, w = a.shape[:2]
+            q = small(a)
+            lum = q @ np.array([0.2126, 0.7152, 0.0722], np.float32)
+            hot = np.clip((lum - 0.55) / 0.45, 0, 1)[..., None] * q
+            streak = soft_axis(hot, w // 4 * 0.12, 1)                       # long horizontal streak
+            streak = soft_axis(streak, 1, 0)
+            glow = soft(hot, w // 4 * 0.03)
+            add = streak * streak_c * (2.2 * k) + glow * (0.6 * k)
+            out = a.copy()
+            out[..., :3] = 1 - (1 - out[..., :3]) * (1 - np.clip(big(add * amt * st, h, w), 0, 1))  # screen
+            px = int(round(w * 0.006 * split * st * k ** 1.5))
+            if px:
+                out[..., 0] = np.roll(out[..., 0], px, axis=1)
+                out[..., 2] = np.roll(out[..., 2], -px, axis=1)
+            return out
+
+        def leak(a, u, k):
+            """A soft coloured light leak drifting down one edge. u: 0..1 through it, k: strength."""
+            h, w = a.shape[:2]
+            qh, qw = (h + 3) // 4, (w + 3) // 4
+            y = np.linspace(0, 1, qh, dtype=np.float32)[:, None]
+            x = np.linspace(0, 1, qw, dtype=np.float32)[None, :]
+            cy = 0.85 - 0.5 * u                     # rows are bottom-up: starts high, drifts down
+            g = np.exp(-((x - 0.02) ** 2) / 0.05 - ((y - cy) ** 2) / 0.09)[..., None] * leak_c
+            out = a.copy()
+            out[..., :3] = 1 - (1 - out[..., :3]) * (1 - np.clip(big(g * 0.55 * amt * k, h, w), 0, 1))
+            return out
+
+        def soft_axis(a, r, ax):       # box blur along one axis, three passes
+            r = int(r)
+            if r < 1:
+                return a
+            out = a
+            for _ in range(3):
+                c = np.cumsum(np.pad(out, [(r + 1, r) if k == ax else (0, 0) for k in range(out.ndim)], mode="edge"), axis=ax)
+                n = out.shape[ax]
+                out = (np.take(c, np.arange(2 * r + 1, 2 * r + 1 + n), axis=ax) - np.take(c, np.arange(0, n), axis=ax)) / (2 * r + 1)
+            return out
+
         def apply(base, f):
             for kind, a, b, s in fx:
                 if not a <= f <= b:
@@ -714,6 +801,11 @@ class Director:
                     base = base.copy(); base[..., :3] *= (1 - k) ** 1.5
                 elif kind == "defocus":
                     base = soft(base, base.shape[1] * 0.012 * k ** 1.4)
+                elif kind == "hit" and amt > 0:
+                    base = hit(base, math.exp(-(f - a) / 3.2), s)
+                elif kind == "leak" and amt > 0:
+                    u = (f - a) / max(1, b - a)
+                    base = leak(base, u, math.sin(math.pi * u) ** 1.2 * s)
             return base
 
         try:

@@ -300,6 +300,11 @@ Tools (import them like world.js):
   jump, a strong angle, a `smash` or `push` cut), and the reveal gets the tightest, stillest
   framing with `smash` on the hit. This replaces piling on flashes or shake: the PR #70 limits on
   flashes and hook pacing above still apply. `D.check` fails the same retention rules as film.py.
+- **Light effects**: the director adds a hit (bloom and colour pulse plus a soft streak band) on
+  the opener's landing and smash cuts, a smaller one on whip and push cuts, and a warm light leak
+  down the left edge during the opener; `D.flash(t, strength)` adds one on the reveal (two or three
+  a Reel at most). Canvas only, never the captions, never white. `C.director({flash: .5})` calmer,
+  `flash: 0` off; `streak`/`leak` take 'r,g,b' colours.
 
 ## Watch it like a viewer (the critic pass, required)
 

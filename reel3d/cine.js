@@ -35,9 +35,12 @@ const EASE = {inout: smoother, out: u => 1 - (1 - Math.min(Math.max(u, 0), 1)) *
 const breath = (t, s, a) => new THREE.Vector3(Math.sin(t * .83 + s) * .6 + Math.sin(t * 1.91 + s * 2.3) * .3,
   Math.sin(t * .67 + s * 1.3) * .6 + Math.sin(t * 2.33 + s * .4) * .3, Math.sin(t * .71 + s * 2.9) * .6).multiplyScalar(a);
 
-export function director({handheld = .3, energy = 1, opener = 'rush'} = {}) {
-  const places = {}, shots = [];
-  let dipEl = null;
+// light effects (lighter cousin of film.py's FLASH): a hit (bloom and colour pulse plus a soft
+// anamorphic streak band) on the opener's landing, smash cuts and D.flash(t); a coloured light leak
+// down the left edge during the opener. Never a white flash. flash: 0 off, .8 default, 1 loud.
+export function director({handheld = .3, energy = 1, opener = 'rush', flash = .8, streak = '255,200,150', leak = '255,140,60'} = {}) {
+  const places = {}, shots = [], flashes = [];
+  let dipEl = null, leakEl = null, streakEl = null;
   // the kit's own lighting, restored for theme places so no earlier place's fog or light leaks in
   const base = {fog: scene.fog, key: key.intensity, hemi: hemi.intensity, ground: Wd.ground.material.color.clone()};
   const D = {
@@ -49,6 +52,8 @@ export function director({handheld = .3, energy = 1, opener = 'rush'} = {}) {
       places[name] = {g, sky, theme, fog};
       return g;
     },
+    /** A light hit at t s (the big reveal or payoff; the opener and smash cuts get one already). */
+    flash(t, strength = 1) { flashes.push([t, strength]); },
     /** One shot from t0 to t1 s. subject: an Object3D (its world box frames the shot) or [x, y, z]
      *  with opts.height. opts like film.py: size angle move amount ease yaw frame into rack roll
      *  over (ots) pos/look (exact camera) open (first shot only: rush drop rise reveal orbit snap none;
@@ -151,10 +156,32 @@ export function director({handheld = .3, energy = 1, opener = 'rush'} = {}) {
       cam.fov = pose.fov;
       if (K.post && K.post.focus) K.post.focus(pose.focus.distanceTo(c));
       // blur only the 3D canvas, never the caption layers on top of it
-      K.renderer.domElement.style.filter = blur > .5 ? `blur(${blur.toFixed(1)}px)` : '';
       if (!dipEl) { dipEl = document.createElement('div'); dipEl.style.cssText = 'position:absolute;inset:0;background:#000;pointer-events:none';
         stage.insertBefore(dipEl, K.$('vig')); }
       dipEl.style.opacity = (dip ** 1.5).toFixed(3);
+      // light effects: hits decay in ~.4 s, the leak drifts over the opener
+      let hit = 0, lk2 = 0;
+      const hits = flashes.slice();
+      if (kind && land) hits.push([s.t0 + land, OPENERS[kind][1] ? 1 : .75]);
+      for (const x of shots.slice(1)) {
+        if (x.into === 'smash') hits.push([x.t0, 1]);
+        else if (x.into === 'push' || x.into.startsWith('whip')) hits.push([x.t0, .5]);
+      }
+      for (const [ht, st] of hits) if (t >= ht && t < ht + .45) hit = Math.max(hit, st * Math.exp(-(t - ht) * 30 / 3.2));
+      if (i === 0 && kind && land) { const u = el / (land + .33); if (u < 1) lk2 = Math.sin(Math.PI * u) ** 1.2; }
+      hit *= flash; lk2 *= flash;
+      if (!leakEl) {
+        const mk = css => { const e = document.createElement('div'); e.style.cssText = 'position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;opacity:0;' + css; stage.insertBefore(e, K.$('vig')); return e; };
+        leakEl = mk(''); streakEl = mk('');
+      }
+      leakEl.style.background = `radial-gradient(ellipse 45% 30% at 0% ${(15 + 50 * Math.min(1, el / (land + .33 || 1))).toFixed(1)}%, rgba(${leak},.55), rgba(${leak},0) 70%)`;
+      leakEl.style.opacity = lk2.toFixed(3);
+      streakEl.style.background = `linear-gradient(180deg, transparent 38%, rgba(${streak},.35) 47%, rgba(${streak},.7) 50%, rgba(${streak},.35) 53%, transparent 62%)`;
+      streakEl.style.opacity = (hit * .8).toFixed(3);
+      const f = [];
+      if (blur > .5) f.push(`blur(${blur.toFixed(1)}px)`);
+      if (hit > .02) f.push(`brightness(${(1 + .3 * hit).toFixed(3)}) saturate(${(1 + .35 * hit).toFixed(3)})`);
+      K.renderer.domElement.style.filter = f.join(' ');
       return {shot: s, u, place: s.place};
     },
     /** The film check: [] when it passes, else the problems (same rules as film.py). */
