@@ -74,21 +74,22 @@ Keep `"set"` too: one line naming all the places (later Reels read it so they do
 Open with energy, like RXT's old flashy web 3D hook that kept people watching, but never
 cluttered: the viewer must know what the Reel is about within about a second.
 
-- **The hook (automatic in `film.py`)**: about 3 hits in the first ~2.5 s, ~0.9 s apart: at ~0.4 s,
-  on the opener's landing (or ~1.3 s) and ~0.9 s later. Frame 1 shows the place and the first hook
-  line; the first shot's character is not there yet and **appears in the white bang** at ~0.4 s
-  (Harish's opening; `D.hook(..., appear=False)` keeps it on screen from frame 1). Each hit punches the lens in and settles, kicks the
-  camera and gets a lens hit (streak, bloom, colour split); the first hit also gets a white bang
-  (the only one in the first 2.5 s) and a burst of gold coins past the lens, kept to the frame's
-  sides and bottom so they never cross a face or the hook text. `FILM_HOOK` prints the hit times:
-  put a `whoosh` just before and a `boom` (first) or `impact` on each in the timeline, and slam a
-  hook line in on each (`pop="slam"`), one line per hit, never two changes inside 0.5 s.
-  `D.hook(t1, t2, t3)` moves the hits onto your own beats; `D.hook()` turns it off (only for a
-  deliberately quiet, eerie opening). Per style strength is in `HOOK` in film.py;
-  `film.Director(S, FRAMES, hook=0.5)` makes it calmer.
+- **The hook (automatic in `film.py`)**, the cold open of RXT's best old Reels: frame 1 is a warm
+  white bang that fades out in ~0.4 s while gold coins rain down through the frame; the first
+  shot's character drops in from above and lands at ~0.6 s (a squash, a little bounce, a glowing
+  ring on the ground); one more hit lands on the next beat (the opener's landing, or 1.5 s). Each
+  hit punches the lens in, kicks the camera and gets a lens hit (streak, bloom, colour split); the
+  white bang is the only white flash. `FILM_HOOK` prints the hit times: put a `boom` on 0 s, a
+  `whoosh` just before and an `impact` on the landing and the next hit in the timeline, and slam a
+  hook line in on each (`pop="slam"`): the big first line on frame 1 (it reads through the bang),
+  one line per hit, never two changes inside 0.5 s. Frame the first shot for where the character
+  lands. `D.hook(t1, t2, t3)` moves the hits onto your own beats, `D.hook(..., drop=False)` keeps
+  the character standing from frame 1, `D.hook()` turns it off (only for a deliberately quiet,
+  eerie opening). Per style strength is in `HOOK` in film.py; `film.Director(S, FRAMES, hook=0.5)`
+  makes it calmer.
 
-- **Frame 1 is already a picture**: the place and the first hook line in a strong composition,
-  framed for the character who lands in it with the white bang (or the story's key object). Never open on an empty establishing shot, a black
+- **Frame 1 is the bang**: the big first hook line over the place, fading in from white; the
+  character drops into a composition already framed for it (or the story's key object). Never open on an empty establishing shot, a black
   frame or a blur.
 - **The opener** (`open=` on the first shot): in the first ~1 s the camera arrives from a striking
   position and lands on a clean, readable framing, eased out (fast start, soft landing). Every

@@ -77,20 +77,19 @@ FLASH = {
     "lowpoly-bollywood": (0.8, 0.3, (1.0, 0.85, 0.55), (1.0, 0.72, 0.35)),
     "retro-tv":          (0.8, 1.0, (1.0, 0.95, 0.9), (1.0, 0.3, 0.65)),
 }
-# The hook (the old web 3D HookFX energy, at Harish's PR #70 level): ~3 hits in the first ~2.5 s,
-# at the first frame, the opener's landing and ~0.9 s later. Each hit punches the lens in and
-# settles (~0.4 s), kicks the camera, and gets a lens hit (above); the first hit also gets one
-# white bang (Harish 2026-12-15: "in the first second a white bang a bit"; still the only one in the
-# first 2.5 s, peaking on frame 2 so frame 1 stays a clean thumbnail) and a burst of coins past the lens, kept to the
-# frame's sides so they never cross the faces or the hook text. Sounds and text slams go on the
-# same beats (FILM_HOOK prints them). Per style: (punch-in, shake, first-hit flash, coins).
+# The hook (the old web 3D cold open Harish's best Reels used): a warm white bang on frame 1 that
+# fades out in ~0.4 s while gold coins rain down through the frame; the first shot's character
+# drops in from above and lands at ~0.6 s (squash, bounce, a glowing ring); one more hit on the
+# next beat (the opener's landing or 1.5 s). Each hit punches the lens in, kicks the camera and gets
+# a lens hit (above). The white bang is the only white flash. Sounds and text slams go on the same
+# beats (FILM_HOOK prints them). Per style: (punch-in, shake, white bang, coins).
 HOOK = {
-    "default":           (0.12, 0.5, 0.7, 18),
-    "cinematic-real":    (0.10, 0.4, 0.65, 16),
-    "coin-noir":         (0.08, 0.35, 0.75, 12),   # like lightning
-    "coin-city":         (0.12, 0.6, 0.65, 0),     # kit.intro_fx already bursts coins
-    "lowpoly-bollywood": (0.10, 0.4, 0.6, 16),
-    "retro-tv":          (0.12, 0.5, 0.7, 16),
+    "default":           (0.12, 0.5, 0.92, 36),
+    "cinematic-real":    (0.10, 0.4, 0.88, 32),
+    "coin-noir":         (0.08, 0.35, 0.9, 24),
+    "coin-city":         (0.12, 0.6, 0.9, 30),
+    "lowpoly-bollywood": (0.10, 0.4, 0.88, 32),
+    "retro-tv":          (0.12, 0.5, 0.92, 32),
 }
 EYELIGHT_W = 9.0     # eye light power per metre squared of distance at eyelight 1 (tuned on the samples)
 
@@ -200,7 +199,7 @@ class Director:
         self.p.update(personality)
         self.flashes = []
         self.hook_at = None
-        self.hook_appear = True
+        self.hook_drop = True
         self.places, self.shots, self.fx = {}, [], []
         self.base_world = self.S.world
 
@@ -255,14 +254,14 @@ class Director:
         self.shots.append(sh)
         return sh
 
-    def hook(self, *times, appear=True):
-        """The opening hits, in seconds (default: 0.4, the opener's landing or 1.3, ~0.9 s later).
-        Give the times your hook lines slam in or your sound hits land, ~0.9 s apart, at most 3 in
-        2.5 s; the first is the white bang, inside the first second. appear: the first shot's
-        character is not there until the bang and appears in it (Harish's opening). D.hook() with
-        no times turns the hook off for a deliberately quiet opening."""
+    def hook(self, *times, drop=True):
+        """The opening hits, in seconds (default: 0, 0.6 and the opener's landing or 1.5). The
+        first is the white bang on frame 1 with the coin rain; the second is the first shot's
+        character landing (drop=True: it falls in from above the frame and lands with a squash
+        and a ring). Give the times your hook lines slam in or your sound hits land, at most 3 in
+        2.5 s. D.hook() with no times turns the hook off for a deliberately quiet opening."""
         self.hook_at = [float(t) for t in times]
-        self.hook_appear = appear
+        self.hook_drop = drop
 
     def flash(self, t, strength=1.0):
         """A light hit at t (lens streak, bloom pulse, colour split; settles in ~0.4 s), on the set only.
@@ -493,8 +492,10 @@ class Director:
         punch_k, shake_k, white_k, n_coins = self.p["hook"]
         if self.hook_at is None:
             land_t = (first.f0 + first.open_n - 1) / FPS
-            h2 = max(land_t, 1.3)
-            self.hook_at = [0.4, h2, h2 + 0.9] if h2 + 0.9 <= 2.7 else [0.4, h2]
+            # the old web 3D hook: a warm white bang on frame 1 fading out as coins rain through,
+            # the character drops in and lands (~0.6 s), then one more hit on the next beat
+            h3 = max(land_t, 1.5)
+            self.hook_at = [0.0, 0.6, h3] if h3 <= 2.7 else [0.0, 0.6]
         hits = sorted(self.frame(t) for t in self.hook_at if t * FPS < self.frames)
         hits = [h for i, h in enumerate(hits) if i == 0 or h - hits[i - 1] >= 12]   # never two inside ~0.4 s
         self.hook_frames = hits
@@ -507,7 +508,7 @@ class Director:
                     self.kicks = getattr(self, "kicks", []) + [(fr, shake_k)]
                 self.flashes.append((fr, 1.0 if i == 0 else 0.8))
             if hits and white_k > 0:
-                self.fx.append(("white", hits[0], hits[0] + 8, white_k))
+                self.fx.append(("white", hits[0], hits[0] + 12, white_k))
         if self.p["flash"][0] > 0:
             seen = {}
             for fr, st in self.flashes:          # one hit per frame, the strongest
@@ -600,8 +601,8 @@ class Director:
 
         if hits and n_coins:
             self._burst(hits[0], n_coins)
-        if hits and self.hook_appear and white_k > 0 and hasattr(first.subject, "g") and hits[0] > first.f0:
-            self._appear(first.subject.g, hits[0] + 1)
+        if len(hits) > 1 and self.hook_drop and hasattr(first.subject, "g") and hits[1] > first.f0 + 6:
+            self._drop(first.subject, hits[1])
         if hits:
             print("FILM_HOOK hits at " + ", ".join(f"{(h - 1) / FPS:.2f}s" for h in hits)
                   + ": put a whoosh then boom/impact on each and slam the hook lines in on them")
@@ -658,26 +659,54 @@ class Director:
         c.z = max(c.z, floor)
         return c, t, ln, near
 
-    def _appear(self, root, f):
-        """The character is not there until frame f (the white bang's peak), then appears in it.
-        Uses ray visibility, so the character's own hide_render keys (mood faces) keep working."""
-        props = ("visible_camera", "visible_shadow", "visible_diffuse", "visible_glossy",
-                 "visible_transmission", "visible_volume_scatter")
-        for o in [root] + list(root.children_recursive):
-            for fr, on in ((1, False), (f - 1, False), (f, True)):
-                for p in props:
-                    if hasattr(o, p):
-                        setattr(o, p, on)
-                        o.keyframe_insert(p, frame=fr)
-            ad = o.animation_data
-            for fc in (_fcurves(ad.action) if ad and ad.action else []):
-                if fc.data_path in props:
-                    for kp in fc.keyframe_points:
-                        kp.interpolation = "CONSTANT"
+    def _drop(self, buddy, land):
+        """The character falls in from above the frame and lands at frame `land` with a squash, a
+        little bounce and a glowing ring on the ground. Uses delta transforms, so the character's
+        own animation (walks, squashes) is untouched; added after the cameras are framed."""
+        g = buddy.g
+        if land not in self._path:
+            return
+        c, fp, d = self._path[land]
+        hgt = d * 0.95                                  # starts well above the top of the frame
+        f0 = max(1, land - 14)
+        for f in range(f0, land + 1):
+            u = (f - f0) / (land - f0)
+            g.delta_location = (0, 0, hgt * (1 - u * u))        # falls with gravity
+            g.keyframe_insert("delta_location", frame=f)
+        g.delta_location = (0, 0, hgt); g.keyframe_insert("delta_location", frame=1)
+        for k, z in enumerate((0, 0.06, 0.09, 0.06, 0.0, 0.015, 0.0)):
+            g.delta_location = (0, 0, z * hgt * 0.35); g.keyframe_insert("delta_location", frame=land + 2 * k)
+        for k, (sx, sz) in enumerate(((1, 1), (1.22, 0.72), (0.92, 1.1), (1.04, 0.97), (1, 1))):
+            g.delta_scale = (sx, sx, sz); g.keyframe_insert("delta_scale", frame=land + (0, 1, 4, 7, 10)[k])
+        g.delta_scale = (0.9, 0.9, 1.15); g.keyframe_insert("delta_scale", frame=land - 3)   # stretched as it falls
+        # the landing ring
+        self.S.frame_set(land)
+        base = g.matrix_world.translation.copy()
+        bpy.ops.mesh.primitive_torus_add(major_radius=1, minor_radius=0.025, major_segments=64, minor_segments=6,
+                                         location=(base.x, base.y, base.z + 0.03))
+        ring = bpy.context.object; ring.name = "film_land_ring"
+        for col in ring.users_collection:
+            col.objects.unlink(ring)
+        coll = bpy.data.collections.get("film_burst") or bpy.data.collections.new("film_burst")
+        if coll.name not in self.S.collection.children:
+            self.S.collection.children.link(coll)
+        coll.objects.link(ring)
+        m = bpy.data.materials.new("film_ring"); m.use_nodes = True
+        nt = m.node_tree; nt.nodes.clear()
+        em = nt.nodes.new("ShaderNodeEmission"); em.inputs[0].default_value = (1.0, 0.85, 0.55, 1)
+        em.inputs[1].default_value = 6.0
+        out = nt.nodes.new("ShaderNodeOutputMaterial"); nt.links.new(em.outputs[0], out.inputs[0])
+        ring.data.materials.append(m)
+        r = 1.1 * buddy.scale
+        for f, hide in ((1, True), (land, False), (land + 15, True)):
+            ring.hide_render = hide; ring.keyframe_insert("hide_render", frame=f)
+        for k in (0, 5, 10, 14):
+            sc = 0.25 * r + (r * 1.4 - 0.25 * r) * (1 - (1 - k / 14) ** 2)
+            ring.scale = (sc, sc, 1); ring.keyframe_insert("scale", frame=land + k)
 
     def _burst(self, f0, n, life=16):
-        """Coins bursting past the lens at the first hit, in camera space (they ride with the
-        opener's move), flying out to the frame's sides and bottom, never across the middle."""
+        """Coins raining down through the frame from the first hit (the old web 3D cold open), in
+        camera space so they ride with the opener's move; the character drops in as they clear."""
         import random
         rnd = random.Random(7)
         low = self.style == "lowpoly-bollywood"
@@ -701,10 +730,13 @@ class Director:
         for i in range(n):
             o = bpy.data.objects.new(f"film_coin{i:02d}", me)
             coll.objects.link(o)
-            side = -1 if i % 2 else 1
-            a0 = (side * rnd.uniform(0.04, 0.14), rnd.uniform(-0.28, -0.02), rnd.uniform(0.6, 0.9))   # right, up, ahead (x d)
-            a1 = (side * rnd.uniform(0.2, 0.32), rnd.uniform(-0.3, -0.1), rnd.uniform(0.04, 0.12))
-            st = f0 + rnd.randint(0, 5)
+            # coins rain down through the whole frame from the top (some close to the lens)
+            a = rnd.uniform(0.55, 1.25)                     # depth ahead, as a share of the distance
+            x = rnd.uniform(-0.27, 0.27) * a
+            a0 = (x, a * rnd.uniform(0.55, 0.8), a)          # right, up, ahead (x d)
+            a1 = (x + rnd.uniform(-0.08, 0.08), -a * rnd.uniform(0.6, 0.8), a * rnd.uniform(0.9, 1.0))
+            life = rnd.randint(14, 22)
+            st = f0 + rnd.randint(0, 8)
             spin = Vector((rnd.uniform(-14, 14), rnd.uniform(-14, 14), rnd.uniform(-4, 4)))
             for f, hide in ((1, True), (st, False), (st + life + 1, True)):
                 o.hide_render = hide; o.hide_viewport = hide
@@ -715,10 +747,10 @@ class Director:
                     continue
                 c, fp, d = self._path[f]
                 fw = (fp - c).normalized(); rt = fw.cross(UP).normalized(); up = rt.cross(fw)
-                u = 1 - (1 - k / life) ** 1.6
+                u = (k / life) ** 1.25
                 r, z, a = (x0 + (x1 - x0) * u for x0, x1 in zip(a0, a1))
                 o.location = c + (rt * r + up * z + fw * a) * d
-                o.scale = (0.05 * d,) * 3
+                o.scale = (0.042 * d,) * 3
                 o.rotation_euler = spin * (k / life)
                 o.keyframe_insert("location", frame=f); o.keyframe_insert("scale", frame=f)
                 o.keyframe_insert("rotation_euler", frame=f)
@@ -926,8 +958,9 @@ class Director:
                 elif kind == "defocus":
                     base = soft(base, base.shape[1] * 0.012 * k ** 1.4)
                 elif kind == "white":       # the hook's one white bang (at most one in the first 2.5 s)
-                    w = s * (0.35, 1.0, 0.72, 0.48, 0.3, 0.17, 0.08, 0.03, 0.0)[min(8, f - a)]
-                    base = base.copy(); base[..., :3] = 1 - (1 - base[..., :3]) * (1 - w)
+                    w = s * (1 - min(1.0, (f - a) / 12)) ** 1.6       # full on the hit, fades out in ~0.4 s
+                    base = base.copy()
+                    base[..., :3] = base[..., :3] * (1 - w) + np.array((1.0, 0.95, 0.82), np.float32) * w
                 elif kind == "hit" and amt > 0:
                     base = hit(base, math.exp(-(f - a) / 3.2), s)
                 elif kind == "leak" and amt > 0:
