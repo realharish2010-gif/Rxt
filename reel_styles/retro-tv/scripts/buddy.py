@@ -261,25 +261,69 @@ class Buddy:
         show_from(self.g, enter)
 
     # ---------- motion (all baked to keyframes) ----------
+    def _pose_at(self, f, P):
+        """Every channel of one pose span at frame f: {(object, path): value}."""
+        bob, wave, cheer, walk, point, lean, squash, hold = (P[k] for k in ("bob", "wave", "cheer", "walk", "point", "lean", "squash", "hold"))
+        ph = (f - 1) / 30 + self.seed
+        wp = self._walk_phase(f, ph) if walk else ph * 9      # walking: the step cycle follows the distance covered
+        hop = abs(math.sin(wp)) * .18 * walk if walk else abs(math.sin(ph * 3.6)) * .07 * bob
+        sq = squash or (0 if walk else math.sin(ph * 7.2) * .025 * bob)
+        rz = math.sin(ph * 1.8) * .05 * bob + lean * .3 + (math.sin(wp) * .06 if walk else 0)
+        sw = math.sin(ph * 10) * .45
+        a0 = -.2 - cheer * 2.6 + math.sin(ph * 3) * .08 + (math.sin(wp) * .5 * walk if walk else 0) - cheer * math.sin(ph * 12) * .2
+        a1 = (.2 + cheer * 2.6 + wave * (2.2 + sw) + point * 1.4 + hold * .9 - math.sin(ph * 3) * .08
+              - (math.sin(wp) * .5 * walk if walk else 0) + cheer * math.sin(ph * 12) * .2)
+        out = {(self.root, "location"): (0, 0, BODY_Z + hop),
+               (self.root, "scale"): (1 + sq * .6, 1 + sq * .6, 1 - sq),
+               (self.root, "rotation_euler"): (0, -rz, 0),
+               (self.arms[0], "rotation_euler"): (0, -a0, 0),
+               (self.arms[1], "rotation_euler"): (point * .5, -a1, 0)}
+        for i, l in enumerate(self.legs):
+            out[(l, "rotation_euler")] = (math.sin(wp + i * math.pi) * .6 * walk if walk else 0, -math.sin(ph * 7 + i * 3) * .05 * bob, 0)
+        return out
+
+    def _walk_phase(self, f, ph):
+        """Step phase locked to the ground covered by walk_to (about one step per 0.45 m at scale 1),
+        so the feet don't skate. Walking in place (no walk_to) keeps the old rhythm."""
+        walks = getattr(self, "_walks", [])
+        hit = (next((w for w in walks if w[0] <= f <= w[1]), None)            # an active walk wins
+               or next((w for w in walks if w[0] - 9 <= f <= w[1] + 10), None))  # then run-in/run-out (covers the 9-frame pose blend)
+        if hit:
+            f0, f1, a, b, d0 = hit
+            u = kit.ease(min(max((f - f0) / max(1, f1 - f0), 0.0), 1.0))
+            dist = d0 + (b - a).length * u / max(self.scale, 1e-3)   # d0: ground already covered, so steps carry on
+            return dist / 0.45 * math.pi + self.seed
+        return ph * 9
+
     def pose(self, f0, f1, bob=1.0, wave=0.0, cheer=0.0, walk=0.0, point=0.0, lean=0.0, squash=0.0, hold=0.0, step=2):
         """Procedural body language for frames f0..f1 (same as the web buddy): bob, wave (right arm),
-        cheer (both arms up), walk (legs + hop, use with walk_to), point (right arm out), lean (-1..1)."""
+        cheer (both arms up), walk (legs + hop, use with walk_to), point (right arm out), lean (-1..1).
+        A new pose eases in from the previous one over ~0.3 s (weight carries over, nothing snaps)."""
+        P = dict(bob=bob, wave=wave, cheer=cheer, walk=walk, point=point, lean=lean, squash=squash, hold=hold)
+        spans = getattr(self, "_spans", [])
+        prev = next((i for i in range(len(spans) - 1, -1, -1) if spans[i][0] < f0 <= spans[i][1] + 1), None)
+        self._spans = spans + [(f0, f1, P, prev)]
+        me = len(self._spans) - 1
         for f in list(range(f0, f1, step)) + [f1]:
-            ph = (f - 1) / 30 + self.seed
-            hop = abs(math.sin(ph * 9)) * .18 * walk if walk else abs(math.sin(ph * 3.6)) * .07 * bob
-            sq = squash or (0 if walk else math.sin(ph * 7.2) * .025 * bob)
-            kit.key(self.root, "location", f, (0, 0, BODY_Z + hop))
-            kit.key(self.root, "scale", f, (1 + sq * .6, 1 + sq * .6, 1 - sq))
-            rz = math.sin(ph * 1.8) * .05 * bob + lean * .3 + (math.sin(ph * 9) * .06 if walk else 0)
-            kit.key(self.root, "rotation_euler", f, (0, -rz, 0))
-            sw = math.sin(ph * 10) * .45
-            a0 = -.2 - cheer * 2.6 + math.sin(ph * 3) * .08 + (math.sin(ph * 9) * .5 * walk if walk else 0) - cheer * math.sin(ph * 12) * .2
-            a1 = (.2 + cheer * 2.6 + wave * (2.2 + sw) + point * 1.4 + hold * .9 - math.sin(ph * 3) * .08
-                  - (math.sin(ph * 9) * .5 * walk if walk else 0) + cheer * math.sin(ph * 12) * .2)
-            kit.key(self.arms[0], "rotation_euler", f, (0, -a0, 0))
-            kit.key(self.arms[1], "rotation_euler", f, (point * .5, -a1, 0))
-            for i, l in enumerate(self.legs):
-                kit.key(l, "rotation_euler", f, (math.sin(ph * 9 + i * math.pi) * .6 * walk if walk else 0, -math.sin(ph * 7 + i * 3) * .05 * bob, 0))
+            for (o, path), v in self._eff(f, me).items():
+                kit.key(o, path, f, v)
+
+    def _eff(self, f, i, blend=9):
+        """The pose span i really shows at frame f: its target, eased in from what the previous span
+        really showed (not that span's target), so a short pose never makes the next one snap."""
+        f0, f1, P, prev = self._spans[i]
+        cur = self._pose_at(f, P)
+        if prev is not None and f - f0 < blend:
+            w = kit.ease((f - f0) / blend)
+            old = self._eff(f, prev, blend)
+            cur = {k: tuple(o + (c - o) * w for o, c in zip(old[k], v)) for k, v in cur.items()}
+        return cur
+
+    def _squash(self, frame, keys):
+        """Squash-and-stretch on top of whatever pose() is doing (delta scale, so the two never fight)."""
+        r = self.root
+        for df, k in keys:
+            r.delta_scale = (1 / k ** 0.5, 1 / k ** 0.5, k); r.keyframe_insert("delta_scale", frame=frame + df)
 
     def drop_in(self, frame, height=7.0, length=14):
         """Falls in from above and lands with a squash on frame + length (pair with a shockwave/impact)."""
@@ -289,18 +333,23 @@ class Buddy:
             u = i / length
             kit.key(g, "location", frame + i, base + Vector((0, 0, height * (1 - u * u))))
         land = frame + length
-        for df, k in [(0, 0.55), (3, 1.18), (6, 0.92), (9, 1.04), (12, 1.0)]:
-            kit.key(self.root, "scale", land + df, (1 / k ** 0.5, 1 / k ** 0.5, k))
+        self._squash(land, [(-3, 1.12), (0, 0.55), (3, 1.18), (6, 0.92), (9, 1.04), (12, 1.0)])
         return land
 
     def hop(self, frame, height=0.9):
+        """A jump with weight: crouch before take-off, stretch on the way up, squash on landing and settle."""
         g = self.g; base = g.location.copy()
-        for df, dz in [(0, 0), (5, height), (10, 0), (13, height * 0.15), (16, 0)]:
+        for df, dz in [(0, 0), (3, 0), (8, height), (13, 0), (16, height * 0.12), (19, 0)]:
             kit.key(g, "location", frame + df, base + Vector((0, 0, dz)))
+        self._squash(frame, [(-1, 1.0), (3, 0.8), (5, 1.15), (8, 1.0), (13, 0.78), (16, 1.06), (20, 1.0)])
 
     def walk_to(self, f0, f1, xy):
-        """Slides the buddy to xy (use pose(..., walk=1) over the same frames for the gait)."""
+        """Moves the buddy to xy (use pose(..., walk=1) over the same frames for the gait: its steps
+        follow the distance, so the feet plant instead of sliding)."""
         g = self.g; a = g.location.copy(); b = Vector((xy[0], xy[1], a.z))
+        walks = getattr(self, "_walks", [])
+        d0 = (walks[-1][4] + (walks[-1][3] - walks[-1][2]).length / max(self.scale, 1e-3)) if walks else 0.0
+        self._walks = walks + [(f0, f1, a.copy(), b.copy(), d0)]
         kit.key(g, "location", f0, a)
         n = max(2, (f1 - f0) // 3)
         for i in range(1, n + 1):

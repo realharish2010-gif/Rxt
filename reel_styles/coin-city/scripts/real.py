@@ -728,14 +728,87 @@ def almirah(loc):
     B.box((x + 0.05, y - 0.29, 1.0), (0.03, 0.03, 0.18), kit.mat("C8CDD2", 0.2, 1.0))
 
 
-def plant(loc, s=1.0):
-    """A money plant in a clay pot."""
+def breeze(o, strength=0.05, speed=0.25, weight=None):
+    """Moving air (a ceiling fan, an open window, wind in a lane) through a mesh: a slow cloud
+    texture rolls past and pushes its vertices, scaled per vertex by weight(co) (0 = pinned,
+    1 = free; default: everything). Keyframed linearly, so every machine renders the same frame."""
+    if weight is not None:
+        vg = o.vertex_groups.new(name="sway")
+        for v in o.data.vertices:
+            w = max(0.0, min(1.0, weight(o.matrix_world @ v.co)))
+            if w > 0:
+                vg.add([v.index], w, "REPLACE")
+    tex = bpy.data.textures.new("breeze", "CLOUDS"); tex.noise_scale = 1.2; tex.noise_depth = 1
+    drift = kit.empty(tuple(o.location), "breeze_drift")
+    frames = bpy.context.scene.frame_end
+    for axis, k in (("X", 0.6), ("Y", 1.0)):
+        md = o.modifiers.new("breeze" + axis, "DISPLACE"); md.texture = tex; md.direction = axis
+        md.strength = strength * k; md.mid_level = 0.5
+        md.texture_coords = "OBJECT"; md.texture_coords_object = drift
+        if weight is not None:
+            md.vertex_group = vg.name
+    try:
+        o.cycles.use_deform_motion = False   # slow air needs no deformation blur (keeps the render cost down)
+    except AttributeError:
+        pass
+    x, y, z = o.location
+    drift.location = (x, y, z); drift.keyframe_insert("location", frame=1)
+    drift.location = (x + frames / 30 * speed, y + frames / 30 * speed * 0.4, z - frames / 30 * speed * 0.7)
+    drift.keyframe_insert("location", frame=frames)
+    act = drift.animation_data.action
+    try:
+        curves = list(act.fcurves)
+    except AttributeError:
+        curves = [fc for layer in act.layers for strip in layer.strips for bag in strip.channelbags for fc in bag.fcurves]
+    for fc in curves:
+        for kp in fc.keyframe_points:
+            kp.interpolation = "LINEAR"
+    return drift
+
+
+def curtain(x0, x1, y, top, bottom, col="B5523B", pleats=None, depth=0.07, air=0.05, name="curtain"):
+    """A real hanging curtain: one cloth sheet with soft pleats, gathered tight at the rod and
+    falling looser to a slightly uneven hem, swaying in the room's air (air=0 keeps it still).
+    x0..x1 is its width along X at depth y; it hangs from top to bottom (z)."""
+    W, Hh = abs(x1 - x0), top - bottom
+    pleats = pleats or max(3, round(W / 0.14))
+    nx, nz = pleats * 8, 22
+    bm = bmesh.new(); rows = []
+    for j in range(nz + 1):
+        t = j / nz                                  # 0 at the rod, 1 at the hem
+        z = top - t * Hh
+        row = []
+        for i in range(nx + 1):
+            u = i / nx
+            amp = depth * (0.75 + 0.45 * t)          # folds open up towards the hem
+            yy = y + amp * math.sin(u * pleats * 2 * math.pi) + 0.012 * math.sin(u * 37.0 + t * 3.0)
+            zz = z + (0.03 * math.sin(u * pleats * 2 * math.pi + 1.3) - 0.02 if j == nz else 0.0)
+            row.append(bm.verts.new((x0 + (x1 - x0) * u, yy, zz)))
+        rows.append(row)
+    for j in range(nz):
+        for i in range(nx):
+            f = bm.faces.new((rows[j][i], rows[j][i + 1], rows[j + 1][i + 1], rows[j + 1][i])); f.smooth = True
+    me = bpy.data.meshes.new(name); bm.to_mesh(me); bm.free()
+    o = bpy.data.objects.new(name, me); bpy.context.scene.collection.objects.link(o)
+    me.materials.append(fabric(col))
+    sol = o.modifiers.new("thick", "SOLIDIFY"); sol.thickness = 0.008
+    if air:
+        breeze(o, strength=air, speed=0.3, weight=lambda co: max(0.0, (top - co.z) / Hh) ** 1.6)
+    return o
+
+
+def plant(loc, s=1.0, air=0.0):
+    """A money plant in a clay pot. air>0: its leaves stir in moving air (a fan, a breeze)."""
     x, y, z = loc
     B.cyl((x, y, z + 0.15 * s), 0.16 * s, 0.3 * s, kit.mat("A0522D", 0.8, bump=0.4, scale=20), 16, r2=0.12 * s)
     lm = kit.mat("3F7F3A", 0.5)
+    LB = Batch() if air else B
     for k in range(18):
         a = random.uniform(0, 2 * math.pi); r = random.uniform(0.05, 0.3) * s; h = random.uniform(0.3, 0.9) * s
-        B.ball((x + math.cos(a) * r, y + math.sin(a) * r, z + h), 0.07 * s, lm, 1, squash=(1.0, 0.4, 0.8))
+        LB.ball((x + math.cos(a) * r, y + math.sin(a) * r, z + h), 0.07 * s, lm, 1, squash=(1.0, 0.4, 0.8))
+    if air:
+        for o in LB.flush("plant_leaves"):
+            breeze(o, strength=air, speed=0.35, weight=lambda co: max(0.0, (co.z - z - 0.25 * s) / (0.7 * s)))
 
 
 def rug(loc, w=2.2, d=1.6):
@@ -799,9 +872,8 @@ def room(frames=600, width=6.6, depth=6.0, height=3.1, wall="E5D3B5", floor=None
         for k in range(9):   # grill bars
             B.box((wx - 0.88 + k * 0.22, D - 0.06, 2.1), (0.02, 0.02, 0.86), kit.mat("2B2B2E", 0.4, 0.7))
         B.box((wx, D - 0.06, 2.1), (1.9, 0.02, 0.02), kit.mat("2B2B2E", 0.4, 0.7))
-        for s in (-1, 1):   # curtains with folds
-            for k in range(6):
-                B.cyl((wx + s * (1.15 + k * 0.08), D - 0.2, 1.6), 0.06, 3.0, fabric("B5523B"), 8)
+        for s in (-1, 1):   # pleated cotton curtains, stirring in the fan's air
+            curtain(wx + s * 1.05, wx + s * 1.6, D - 0.2, 3.0, 0.15, "B5523B", air=0.045 if frames > 1 else 0)
         kit.area("window_light", (wx, D - 0.4, 2.1), (0.5, 0, 0.5), 220 if dusk else 600, "F5B98A" if dusk else "DDEBFF", 1.8)
     # cut a real opening in the back wall for the window
     if window:
@@ -813,7 +885,7 @@ def room(frames=600, width=6.6, depth=6.0, height=3.1, wall="E5D3B5", floor=None
     chai_table((-1.5, 3.2, 0))
     tv_unit((2.0, D - 0.35, 0), w=1.8)
     almirah((W / 2 - 0.55, 2.2, 0))
-    plant((1.0, D - 0.4, 0))
+    plant((1.0, D - 0.4, 0), air=0.02)
     floor_lamp((-W / 2 + 0.5, D - 0.6, 0), power=lamp_power)
     chair((W / 2 - 0.9, 4.0, 0), rz=2.6)
     for k in range(int(4 * clutter)):   # slippers and a bag by the wall: lived-in
