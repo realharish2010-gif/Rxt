@@ -183,7 +183,7 @@ def _seed(seed, *key):
     return seed if seed is not None else zlib.crc32(repr(key).encode()) & 0xffff
 
 
-FOOT = 0.35        # half-size of the largest floor prop (a tyre, a crate stack): keep circles clear of it
+FOOT = 0.4         # farthest reach of any floor prop from its centre (a turned 0.55 m carton plus its 4 cm jitter)
 
 
 def _pick(kind, rng):
