@@ -151,7 +151,7 @@ const routes = {
       variable(env, "POST_YOUTUBE").catch(() => null),
     ]);
     return json({
-      slotPlan, reelStyle, crosspost: { facebook: postFacebook === "true", youtube: postYoutube === "true" },
+      slotPlan, reelStyle, crosspost: { facebook: isTrue(postFacebook), youtube: isTrue(postYoutube) },
       queue: queue ? withUsed(queue).filter((x) => !x.used).map(({ id, kind, slot, not_before, topic, trial }) => ({ id, kind, slot, not_before, topic, trial })) : [],
       alerts: alertList ? alertList.open.map(({ number, title, url, updated_at }) => ({ number, title, url, updated_at })) : null,
       schedule: config.schedule || {}, reels: config.reels || {}, brand: config.brand, handle: config.handle,
@@ -953,6 +953,11 @@ async function signIn(env, url, identity) {
 
 function redirectHome(message) {
   return new Response(null, { status: 302, headers: { Location: `/#signin-error=${encodeURIComponent(message)}` } });
+}
+
+// read a repo switch the way the bot does (crosspost.switched_on): " TRUE " counts as on
+function isTrue(v) {
+  return String(v || "").trim().toLowerCase() === "true";
 }
 
 function publicSession(s) {

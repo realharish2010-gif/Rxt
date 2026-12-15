@@ -735,7 +735,7 @@
         const keys = k === "facebook" ? "<code>FB_PAGE_ID</code> and <code>FB_PAGE_TOKEN</code>" : "<code>YT_CLIENT_ID</code>, <code>YT_CLIENT_SECRET</code> and <code>YT_REFRESH_TOKEN</code>";
         const ok = await confirmBox(enable
           ? { title: `Post Reels to ${name} too?`, body: `<p>Each new Reel goes to ${name} with the same video and caption, right after it is live on Instagram. Carousels stay on Instagram.</p><p class="muted small">It needs the GitHub secrets ${keys}. Until they are set, the bot skips ${name} and says why in the run's log; Instagram posts as usual.</p>`, ok: `Post to ${name}` }
-          : { title: `Stop posting Reels to ${name}?`, body: `<p>New Reels go to Instagram only. Reels already on ${name} stay there.</p>`, ok: "Stop" });
+          : { title: `Stop posting Reels to ${name}?`, body: `<p>New Reels will no longer go to ${name}. Reels already on ${name} stay there.</p>`, ok: "Stop" });
         if (!ok) return;
         try {
           await api("/api/crosspost", { method: "POST", body: { network: k, enabled: enable } });

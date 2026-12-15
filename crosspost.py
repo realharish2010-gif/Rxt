@@ -20,6 +20,8 @@ import json
 import os
 import pathlib
 import re
+import shutil
+import subprocess
 import time
 
 import requests
@@ -64,8 +66,11 @@ def run(post, video):
             if not video.exists():
                 raise Skip(f"{video.name} is not here (the MP4 is kept as a workflow artifact)")
             print(f"Posting the Reel to {label}", flush=True)
-            done[name] = {"id": send(post, video)}
-            print(f"Posted to {label}: {done[name]['id']}")
+            done[name] = send(post, video)
+            if done[name].get("unconfirmed"):
+                print(f"::warning::Sent to {label} ({done[name]['id']}), but {done[name]['unconfirmed']}")
+            else:
+                print(f"Posted to {label}: {done[name]['id']}")
         except Skip as e:
             done[name] = {"skipped": str(e)}
             print(f"::warning::Not posted to {label}: {e}")
@@ -90,7 +95,9 @@ def page_token(page_id):
     user = os.environ.get("IG_TOKEN", "").strip()
     if not user:
         raise Skip("the FB_PAGE_TOKEN secret is not set")
-    r = requests.get(f"{GRAPH}/{page_id}", params={"fields": "access_token", "access_token": user}, timeout=30)
+    # the token goes in a header, never the address: an error message quotes the address
+    r = requests.get(f"{GRAPH}/{page_id}", params={"fields": "access_token"},
+                     headers={"Authorization": f"Bearer {user}"}, timeout=30)
     token = r.json().get("access_token") if r.ok else None
     if not token:
         raise Skip("the FB_PAGE_TOKEN secret is not set, and the Instagram token can't post to the Page")
@@ -98,7 +105,8 @@ def page_token(page_id):
 
 
 def to_facebook(post, video):
-    """Facebook's Reels Publishing API: start, upload the bytes, finish. Returns the video id."""
+    """Facebook's Reels Publishing API: start, upload the bytes, finish. Returns {"id": video id},
+    plus "unconfirmed" when Facebook had not finished publishing it by the end of the wait."""
     page = os.environ.get("FB_PAGE_ID", "").strip()
     if not page:
         raise Skip("the FB_PAGE_ID secret is not set")
@@ -109,7 +117,8 @@ def to_facebook(post, video):
     version = GRAPH.rstrip("/").rsplit("/", 1)[-1]
     url = start.get("upload_url") or f"https://rupload.facebook.com/video-upload/{version}/{vid}"
     _fb_check(requests.post(url, headers={"Authorization": f"OAuth {token}", "offset": "0",
-                                          "file_size": str(video.stat().st_size)},
+                                          "file_size": str(video.stat().st_size),
+                                          "Content-Type": "application/octet-stream"},
                             data=video.read_bytes(), timeout=600), "uploading the video")
     _fb_check(requests.post(f"{GRAPH}/{page}/video_reels",
                             data={"upload_phase": "finish", "video_id": vid, "video_state": "PUBLISHED",
@@ -117,18 +126,18 @@ def to_facebook(post, video):
                             timeout=60), "publishing the Reel")
     for _ in range(30):  # Facebook processes the video after "finish"; usually under 2 minutes
         try:
-            st = requests.get(f"{GRAPH}/{vid}", params={"fields": "status", "access_token": token},
-                              timeout=30).json().get("status") or {}
+            st = requests.get(f"{GRAPH}/{vid}", params={"fields": "status"},
+                              headers={"Authorization": f"Bearer {token}"}, timeout=30).json().get("status") or {}
         except (requests.RequestException, ValueError):
             st = {}
-        if st.get("video_status") == "error" or (st.get("processing_phase") or {}).get("status") == "error":
-            raise RuntimeError(f"Facebook could not process the Reel: {json.dumps(st)[:300]}")
-        if (st.get("publishing_phase") or {}).get("status") == "complete" or st.get("video_status") == "ready":
-            break
+        phases = [st.get("video_status")] + [(st.get(k) or {}).get("status") for k in ("processing_phase", "publishing_phase")]
+        if "error" in phases:
+            raise RuntimeError(f"Facebook could not process or publish the Reel (video {vid}): {json.dumps(st)[:300]}")
+        if (st.get("publishing_phase") or {}).get("status") == "complete":
+            return {"id": vid}
         time.sleep(10)
-    else:
-        print("Facebook is still processing the Reel; it goes live on the Page when that finishes")
-    return vid
+    # not uploaded again: it may still go live by itself
+    return {"id": vid, "unconfirmed": "Facebook had not confirmed it was published after 5 minutes"}
 
 
 # ---------------------------------------------------------------- YouTube Shorts
@@ -175,9 +184,38 @@ def youtube_token():
     return r.json()["access_token"]
 
 
+def video_shape(video):
+    """(seconds, width, height) from ffprobe, or None when ffprobe isn't installed or can't read it."""
+    if not shutil.which("ffprobe"):
+        return None
+    try:
+        out = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
+                              "stream=width,height:format=duration", "-of", "json", str(video)],
+                             capture_output=True, text=True, timeout=60, check=True).stdout
+        info = json.loads(out)
+        st = info["streams"][0]
+        return float(info["format"]["duration"]), int(st["width"]), int(st["height"])
+    except (subprocess.SubprocessError, OSError, ValueError, KeyError, IndexError) as e:
+        print("Could not measure the video for YouTube:", e)
+        return None
+
+
+def check_short(video):
+    """A Short is vertical or square and at most 3 minutes; anything else would be a normal video."""
+    shape = video_shape(video)
+    if not shape:
+        return
+    seconds, width, height = shape
+    if seconds > 180:
+        raise Skip(f"the Reel is {seconds:.0f} seconds long, and a YouTube Short can be 3 minutes at most")
+    if width > height:
+        raise Skip(f"the Reel is wider than it is tall ({width}x{height}), so YouTube would not show it as a Short")
+
+
 def to_youtube(post, video):
     """Resumable upload with the YouTube Data API. A vertical video under 3 minutes is a Short.
-    Returns the video id."""
+    Returns {"id": video id}."""
+    check_short(video)
     token = youtube_token()
     s = settings()
     meta = {
@@ -201,4 +239,4 @@ def to_youtube(post, video):
     if (body.get("status") or {}).get("privacyStatus") not in (None, s["youtube_privacy"]):
         print(f"::warning::YouTube set this Short to {body['status']['privacyStatus']}: an API project that "
               "Google has not audited can only upload private videos")
-    return body["id"]
+    return {"id": body["id"]}

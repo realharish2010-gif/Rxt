@@ -783,14 +783,20 @@ def cross_post(post):
         return
     if not done:
         return
-    post["crossposts"] = done
-    LATEST.write_text(json.dumps(post, indent=2))
-    log = published_log()
-    for entry in reversed(log):
-        if entry.get("folder") == post.get("folder"):
-            entry["crossposts"] = done
-            break
-    PUBLISHED.write_text(json.dumps(log[-200:], indent=2))
+    try:
+        post["crossposts"] = done
+        log = published_log()
+        for entry in reversed(log):
+            if entry.get("folder") == post.get("folder"):
+                entry["crossposts"] = done
+                break
+        # whole files or nothing: these hold the Instagram post's saved state
+        for path, data in ((LATEST, post), (PUBLISHED, log[-200:])):
+            tmp = path.with_name(path.name + ".tmp")
+            tmp.write_text(json.dumps(data, indent=2))
+            tmp.replace(path)
+    except (OSError, ValueError) as e:
+        print(f"::warning::Could not save the Facebook and YouTube results with the post: {e}")
 
 
 def send_to_instagram(post, uid):
