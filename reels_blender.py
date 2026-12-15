@@ -118,6 +118,7 @@ def scene_env(folder):
     paths = [str((h["dir"] / "scripts").resolve()) for h in hs if (h["dir"] / "scripts").is_dir()]
     if env.get("PYTHONPATH"):
         paths.append(env["PYTHONPATH"])
+    env.setdefault("RXT_QUALITY", str(_settings().get("blender_quality", "standard")))
     return {**env, "STYLE_DIR": str(s["dir"].resolve()),
             "STYLE_SKILL": str((scripts if scripts.is_dir() else s["dir"]).resolve()),
             "PYTHONPATH": os.pathsep.join(paths),
@@ -229,7 +230,7 @@ def frames(scene, start, end, outdir, done=None):
         if img.size != (W, H):
             img = img.resize((W, H), Image.LANCZOS)
         part = outdir / f"{f:05d}.part"
-        img.save(part, "JPEG", quality=93)
+        img.save(part, "JPEG", quality=96, subsampling=0)   # 4:4:4: no extra colour loss before the CRF 18 encode
         part.rename(outdir / f"{f:05d}.jpg")
         path.unlink()
         made.add(f)

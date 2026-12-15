@@ -10,7 +10,7 @@ def run(main, overlay, frames, out):
         res = {"mean_luma": (float(lum.mean()), 0.10 <= lum.mean() <= 0.6),
                "blown_pct": (float((rgb.min(axis=2) > 0.97).mean() * 100), (rgb.min(axis=2) > 0.97).mean() < 0.02),
                "crushed_pct": (float((lum < 0.03).mean() * 100), (lum < 0.03).mean() < 0.5),
-               "seconds": (sec, sec <= 35)}
+               "seconds": (sec, sec <= 35 * (3 if getattr(render, "PREMIUM", False) else 1))}
         ys, xs = np.nonzero(top[..., 3] > 0.5)
         if len(ys):
             h, w = top.shape[:2]
