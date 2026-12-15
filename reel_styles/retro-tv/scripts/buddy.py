@@ -287,7 +287,7 @@ class Buddy:
         so the feet don't skate. Walking in place (no walk_to) keeps the old rhythm."""
         walks = getattr(self, "_walks", [])
         hit = (next((w for w in walks if w[0] <= f <= w[1]), None)            # an active walk wins
-               or next((w for w in walks if w[0] - 6 <= f <= w[1] + 6), None))  # then a walk's run-in/run-out
+               or next((w for w in walks if w[0] - 9 <= f <= w[1] + 10), None))  # then run-in/run-out (covers the 9-frame pose blend)
         if hit:
             f0, f1, a, b, d0 = hit
             u = kit.ease(min(max((f - f0) / max(1, f1 - f0), 0.0), 1.0))
