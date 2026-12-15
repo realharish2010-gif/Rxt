@@ -1,0 +1,145 @@
+"""Offline tests for Facebook and YouTube cross-posting (crosspost.py): no network calls.
+    python -m unittest tests.test_crosspost
+"""
+import json
+import os
+import pathlib
+import sys
+import tempfile
+import unittest
+from unittest import mock
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
+import crosspost  # noqa: E402
+
+REEL = {"format": "reel", "folder": "2026-12-15_140000", "topic": "Build an emergency fund",
+        "hook": "Your first emergency fund starts with one small step",
+        "caption": "One small step a payday adds up.\n\n#money #savings #EmergencyFund\n\nEducational content only."}
+FB_KEYS = {"POST_FACEBOOK": "true", "FB_PAGE_ID": "123", "FB_PAGE_TOKEN": "page-token"}
+YT_KEYS = {"POST_YOUTUBE": "true", "YT_CLIENT_ID": "id", "YT_CLIENT_SECRET": "secret", "YT_REFRESH_TOKEN": "refresh"}
+
+
+class Resp:
+    def __init__(self, body=None, ok=True, headers=None):
+        self._body, self.ok, self.headers = body or {}, ok, headers or {}
+        self.text = json.dumps(self._body)
+
+    def json(self):
+        return self._body
+
+
+def video_file(tmp):
+    v = pathlib.Path(tmp) / "reel.mp4"
+    v.write_bytes(b"\0" * 1000)
+    return v
+
+
+class Switches(unittest.TestCase):
+    def test_off_by_default_does_nothing(self):
+        with mock.patch.dict(os.environ, {}, clear=True), mock.patch("requests.post") as post:
+            self.assertEqual(crosspost.run(REEL, "missing.mp4"), {})
+            post.assert_not_called()
+
+    def test_carousels_stay_on_instagram(self):
+        with mock.patch.dict(os.environ, {**FB_KEYS, **YT_KEYS}, clear=True), mock.patch("requests.post") as post:
+            self.assertEqual(crosspost.run({**REEL, "format": "carousel"}, "x.mp4"), {})
+            post.assert_not_called()
+
+    def test_missing_keys_skip_cleanly(self):
+        with tempfile.TemporaryDirectory() as tmp, \
+                mock.patch.dict(os.environ, {"POST_FACEBOOK": "true", "POST_YOUTUBE": "TRUE"}, clear=True), \
+                mock.patch("requests.post") as post, mock.patch("requests.get") as get:
+            done = crosspost.run(REEL, video_file(tmp))
+        self.assertIn("FB_PAGE_ID", done["facebook"]["skipped"])
+        self.assertIn("YT_CLIENT_ID", done["youtube"]["skipped"])
+        post.assert_not_called()
+        get.assert_not_called()
+
+    def test_missing_video_skips(self):
+        with mock.patch.dict(os.environ, FB_KEYS, clear=True), mock.patch("requests.post") as post:
+            done = crosspost.run(REEL, "/nowhere/reel.mp4")
+        self.assertIn("skipped", done["facebook"])
+        post.assert_not_called()
+
+    def test_errors_never_raise_and_the_other_network_still_runs(self):
+        calls = []
+
+        def fake_post(url, **kw):
+            calls.append(url)
+            if "facebook" in url:
+                raise SystemExit("boom")  # even a SystemExit must not stop the run
+            return Resp({"error": "invalid_grant"}, ok=False)
+
+        with tempfile.TemporaryDirectory() as tmp, \
+                mock.patch.dict(os.environ, {**FB_KEYS, **YT_KEYS}, clear=True), \
+                mock.patch("requests.post", side_effect=fake_post):
+            done = crosspost.run(REEL, video_file(tmp))
+        self.assertIn("boom", done["facebook"]["error"])
+        self.assertIn("refresh token", done["youtube"]["error"])
+        self.assertTrue(any("oauth2" in c for c in calls))
+
+
+class Facebook(unittest.TestCase):
+    def test_start_upload_finish(self):
+        seen = []
+
+        def fake_post(url, data=None, headers=None, timeout=None):
+            seen.append((url, data if isinstance(data, dict) else "<bytes>", headers))
+            if url.endswith("/video_reels") and data["upload_phase"] == "start":
+                return Resp({"video_id": "v1", "upload_url": "https://rupload.facebook.com/video-upload/v27.0/v1"})
+            return Resp({"success": True})
+
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.dict(os.environ, FB_KEYS, clear=True), \
+                mock.patch("requests.post", side_effect=fake_post), \
+                mock.patch("requests.get", return_value=Resp({"status": {"video_status": "ready"}})):
+            done = crosspost.run(REEL, video_file(tmp))
+        self.assertEqual(done, {"facebook": {"id": "v1"}})
+        self.assertEqual(seen[1][2]["file_size"], "1000")
+        self.assertEqual(seen[1][2]["Authorization"], "OAuth page-token")
+        finish = seen[2][1]
+        self.assertEqual((finish["upload_phase"], finish["video_state"], finish["description"]),
+                         ("finish", "PUBLISHED", REEL["caption"]))
+
+    def test_page_token_from_instagram_token(self):
+        keys = {"POST_FACEBOOK": "true", "FB_PAGE_ID": "123", "IG_TOKEN": "user"}
+        with mock.patch.dict(os.environ, keys, clear=True), \
+                mock.patch("requests.get", return_value=Resp({"access_token": "derived"})):
+            self.assertEqual(crosspost.page_token("123"), "derived")
+        with mock.patch.dict(os.environ, keys, clear=True), \
+                mock.patch("requests.get", return_value=Resp({"error": {}}, ok=False)):
+            with self.assertRaises(crosspost.Skip):
+                crosspost.page_token("123")
+
+
+class YouTube(unittest.TestCase):
+    def test_title_description_tags(self):
+        self.assertEqual(crosspost.youtube_title(REEL), "Your first emergency fund starts with one small step #Shorts")
+        long = crosspost.youtube_title({"hook": "word " * 40 + "<b>"})
+        self.assertLessEqual(len(long), 100)
+        self.assertTrue(long.endswith(" #Shorts"))
+        self.assertNotIn("<", crosspost.youtube_description({"caption": "a <b> c"}))
+        self.assertEqual(crosspost.youtube_tags(REEL["caption"] + " #money #Shorts"), ["money", "savings", "EmergencyFund"])
+
+    def test_resumable_upload(self):
+        posts = []
+
+        def fake_post(url, params=None, headers=None, data=None, timeout=None):
+            posts.append((url, params, headers, data))
+            if "oauth2" in url:
+                return Resp({"access_token": "at"})
+            return Resp({}, headers={"Location": "https://upload.example/session"})
+
+        put = mock.Mock(return_value=Resp({"id": "yt1", "status": {"privacyStatus": "public"}}))
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.dict(os.environ, YT_KEYS, clear=True), \
+                mock.patch("requests.post", side_effect=fake_post), mock.patch("requests.put", put):
+            done = crosspost.run(REEL, video_file(tmp))
+        self.assertEqual(done, {"youtube": {"id": "yt1"}})
+        meta = json.loads(posts[1][3])
+        self.assertEqual(meta["status"], {"privacyStatus": "public", "selfDeclaredMadeForKids": False})
+        self.assertEqual(meta["snippet"]["categoryId"], "27")
+        self.assertEqual(posts[1][2]["X-Upload-Content-Length"], "1000")
+        self.assertEqual(put.call_args.args[0], "https://upload.example/session")
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -230,6 +230,14 @@ jobs:
           FORCE_PUBLISH: ${{ inputs.force }}
           TIMER: ${{ inputs.timer }}
           PYTHONUNBUFFERED: "1"  # log lines in order, so a failure shows which Instagram call it was
+          # Facebook and YouTube Shorts (crosspost.py): off unless switched on on the dashboard
+          POST_FACEBOOK: ${{ vars.POST_FACEBOOK }}
+          POST_YOUTUBE: ${{ vars.POST_YOUTUBE }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
       - name: Save posted state
         # also after a failed publish: it may have saved that Instagram blocked the slot
         if: always() && (steps.publish.outcome == 'success' || steps.publish.outcome == 'failure')

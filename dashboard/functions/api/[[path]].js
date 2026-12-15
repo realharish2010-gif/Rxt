@@ -133,7 +133,7 @@ const routes = {
 
   // Everything the home page needs in one call.
   "GET /api/overview": async ({ env }) => {
-    const [config, published, latest, autoPublish, reelModel, cal, pub, weekly, health, alertList, queue, slotPlan, reelStyle] = await Promise.all([
+    const [config, published, latest, autoPublish, reelModel, cal, pub, weekly, health, alertList, queue, slotPlan, reelStyle, postFacebook, postYoutube] = await Promise.all([
       file(env, "config.json", { json: true, fallback: {} }),
       file(env, "posts/published.json", { json: true, fallback: [] }),
       file(env, "posts/latest.json", { json: true, fallback: null }),
@@ -147,9 +147,11 @@ const routes = {
       queueAt(env).catch(() => null),
       slotPlanAt(env).catch(() => ({})),
       defaultStyle(env).catch(() => null),
+      variable(env, "POST_FACEBOOK").catch(() => null),
+      variable(env, "POST_YOUTUBE").catch(() => null),
     ]);
     return json({
-      slotPlan, reelStyle,
+      slotPlan, reelStyle, crosspost: { facebook: postFacebook === "true", youtube: postYoutube === "true" },
       queue: queue ? withUsed(queue).filter((x) => !x.used).map(({ id, kind, slot, not_before, topic, trial }) => ({ id, kind, slot, not_before, topic, trial })) : [],
       alerts: alertList ? alertList.open.map(({ number, title, url, updated_at }) => ({ number, title, url, updated_at })) : null,
       schedule: config.schedule || {}, reels: config.reels || {}, brand: config.brand, handle: config.handle,
@@ -919,6 +921,20 @@ const routes = {
     await setVariable(env, "REEL_MODEL", model);
     await record(env, session, `set Reels to ${model} first`);
     return json({ ok: true, reelModel: model });
+  },
+
+  // also post each Reel to Facebook or YouTube Shorts (crosspost.py), repo variables POST_FACEBOOK
+  // and POST_YOUTUBE; off unless switched on here (Harish, 2026-12-15)
+  "POST /api/crosspost": async ({ env, request, session }) => {
+    if (!can.admin(session)) throw new HttpError(403, "only admins can change where Reels are posted");
+    const { network, enabled } = await body(request);
+    const name = { facebook: "POST_FACEBOOK", youtube: "POST_YOUTUBE" }[network];
+    if (!name) throw new HttpError(400, "network must be facebook or youtube");
+    if (typeof enabled !== "boolean") throw new HttpError(400, "enabled must be true or false");
+    await setVariable(env, name, enabled ? "true" : "false");
+    const label = network === "facebook" ? "Facebook" : "YouTube";
+    await record(env, session, enabled ? `switched on Reels to ${label}` : `switched off Reels to ${label}`);
+    return json({ ok: true, network, enabled });
   },
 };
 

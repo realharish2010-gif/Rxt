@@ -648,6 +648,9 @@
       </div>`;
     }).join("");
     const extras = t.posts.filter((x) => !(s.slots || {})[whereSlot(x, s)]);
+    const xp = o.crosspost || { facebook: false, youtube: false };
+    const xpOn = [xp.facebook && "Facebook", xp.youtube && "YouTube Shorts"].filter(Boolean);
+    const xpText = xpOn.length ? `Each Reel also goes to ${xpOn.join(" and ")} after Instagram` : "Reels go to Instagram only";
 
     page.innerHTML = `
       <div class="page-head"><div><h1>Today, <em>at a glance</em></h1><p class="muted">${esc(o.brand || "RXT")} ${o.handle ? "· " + esc(o.handle) : ""} · times in ${tzLabel()}</p></div>
@@ -675,6 +678,10 @@
         <div class="tile ov-control"><div class="label">Reel style</div>
           <div class="value" style="margin-top:8px;font-size:20px">${o.reelStyle ? (o.reelStyle.rotate ? "Rotating" : esc(o.reelStyle.name)) : "–"}</div>
           <div class="sub" style="margin-top:6px">${o.reelStyle && o.reelStyle.rotate ? "Each Reel takes the next style in turn" : `The default look for new Reels${o.reelStyle ? ` (${o.reelStyle.engine === "web3d" ? "web 3D" : "Blender"})` : ""}`} · <a href="#/styles">${canPost() ? "Change on Styles" : "See styles"}</a></div></div>
+        <div class="tile ov-control"><div class="label">Also post Reels to</div>
+          <div style="margin-top:8px"><div class="seg" id="xpost" role="group" aria-label="Also post Reels to">
+            ${[["facebook", "Facebook"], ["youtube", "YouTube Shorts"]].map(([k, n]) => `<button data-v="${k}" aria-pressed="${xp[k]}" class="${xp[k] ? "on" : ""}" ${isAdmin() ? "" : "disabled"}>${n}</button>`).join("")}</div></div>
+          <div class="sub" style="margin-top:6px">${xpText}${isAdmin() ? "" : " · admins can change this"}</div></div>
       </div>
       ${draft ? `<div class="card" id="draft"><div class="card-head"><h2>Waiting to publish</h2><span class="badge warn">Draft</span></div>
         <div class="row" style="align-items:flex-start;gap:16px">
@@ -715,6 +722,24 @@
         try {
           await api("/api/reelmodel", { method: "POST", body: { model: b.dataset.v } });
           toast(`Reels now use ${b.dataset.v === "opus" ? "Opus" : "Sonnet"} first`);
+          bust();
+          route();
+        } catch (e) { toast(e.message, 6000); }
+      };
+    });
+    document.querySelectorAll("#xpost button").forEach((b) => {
+      b.onclick = async () => {
+        if (!isAdmin()) return;
+        const k = b.dataset.v, enable = !xp[k];
+        const name = k === "facebook" ? "Facebook" : "YouTube Shorts";
+        const keys = k === "facebook" ? "<code>FB_PAGE_ID</code> and <code>FB_PAGE_TOKEN</code>" : "<code>YT_CLIENT_ID</code>, <code>YT_CLIENT_SECRET</code> and <code>YT_REFRESH_TOKEN</code>";
+        const ok = await confirmBox(enable
+          ? { title: `Post Reels to ${name} too?`, body: `<p>Each new Reel goes to ${name} with the same video and caption, right after it is live on Instagram. Carousels stay on Instagram.</p><p class="muted small">It needs the GitHub secrets ${keys}. Until they are set, the bot skips ${name} and says why in the run's log; Instagram posts as usual.</p>`, ok: `Post to ${name}` }
+          : { title: `Stop posting Reels to ${name}?`, body: `<p>New Reels go to Instagram only. Reels already on ${name} stay there.</p>`, ok: "Stop" });
+        if (!ok) return;
+        try {
+          await api("/api/crosspost", { method: "POST", body: { network: k, enabled: enable } });
+          toast(enable ? `Reels now also go to ${name}` : `Reels no longer go to ${name}`);
           bust();
           route();
         } catch (e) { toast(e.message, 6000); }

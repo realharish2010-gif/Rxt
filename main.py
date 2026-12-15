@@ -756,6 +756,7 @@ def publish():
         if live:
             print("The post is live on Instagram even though Instagram returned this error:", msg)
             log_published(post, day, local, {"id": live}, done_today)
+            cross_post(post)
             return
         if is_block(msg):
             # Retrying every 30 minutes while Instagram is blocking the account only adds to the
@@ -767,6 +768,29 @@ def publish():
                   "The next slot tries again.")
         raise
     log_published(post, day, local, media, done_today)
+    cross_post(post)
+
+
+def cross_post(post):
+    """Also put a Reel on Facebook and YouTube when they are switched on (crosspost.py). Runs
+    only after this run put the post on Instagram and recorded it, and never stops the run.
+    (A post that an earlier run already put live is not cross-posted: that run may have done it.)"""
+    try:
+        import crosspost
+        done = crosspost.run(post, POSTS / post.get("folder", "-") / "reel.mp4")
+    except (Exception, SystemExit) as e:
+        print(f"::warning::Cross-posting to Facebook and YouTube failed: {e}")
+        return
+    if not done:
+        return
+    post["crossposts"] = done
+    LATEST.write_text(json.dumps(post, indent=2))
+    log = published_log()
+    for entry in reversed(log):
+        if entry.get("folder") == post.get("folder"):
+            entry["crossposts"] = done
+            break
+    PUBLISHED.write_text(json.dumps(log[-200:], indent=2))
 
 
 def send_to_instagram(post, uid):

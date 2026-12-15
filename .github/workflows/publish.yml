@@ -43,6 +43,14 @@ jobs:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           FORCE_PUBLISH: ${{ inputs.force }}
+          # Facebook and YouTube Shorts (crosspost.py): off unless switched on on the dashboard
+          POST_FACEBOOK: ${{ vars.POST_FACEBOOK }}
+          POST_YOUTUBE: ${{ vars.POST_YOUTUBE }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
       - name: Save posted state
         run: |
           git config user.name "carousel-bot"
