@@ -1,107 +1,108 @@
 {
-  "updated": "2026-12-16T07:10:22+00:00",
-  "candidates": 193,
+  "updated": "2026-12-16T14:09:36+00:00",
+  "candidates": 200,
   "picks": [
     {
-      "id": "sbi-raises-key-lending-rates-how-much-costlier-could-home-ca",
+      "id": "rbi-wants-to-ease-rules-for-nbfc-deposits-premature-withdraw",
       "kind": "news",
-      "headline": "SBI raises key lending rates: How much costlier could home, car loans get - CNBC TV18",
-      "source": "CNBC TV18",
-      "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNckZNbFdLdGh2RlVJbk5qSUJ0MGFlMC1USlZOSnc3MnJ1ZkpIZm5JLUcxdTFwTVk4V2VRWWFiWjhqd2hJYzlfemtBQXotX2lnZm5vWVJzM1g1RHI5Y2VNbl9BZ1loTU1kTUVUSmFqQ2M5MDhPV2ExVFhieWoxdXc2aUhQSFc0TWVLTEI0bURqUl9uVzRya3M4MUJnelNVQllNMVZWdmNERmJUazhYc0otV1ZwVmhkVVJnUFY0eHBUVE56aVpReFl3StIBzgFBVV95cUxPelZxX0RPWkZjeG1ESlh5Ui1MNWtCeE0tRFNaVGxpOW5IbVQ1QkFpeHo0TzFwN0hqT2FTa1FnajVCTHA2QlRBS3NnNmpMWjl1UXk1M192VmlyRjhvRkRtZ1NPR044ZlAta2VZMkN1RTBPQWw3MEJaVGRsZVczZlRQVXlOaXp0ZkN3STdRWmVlak5RVHM5QzJyRTZHV3NlejVManJaQ3Q3eF9kZDJZakw4WGo0X2JtSFJtSzR1elZBZ0tnblZodXR3anR0VGxvZw?oc=5",
-      "published": "2026-12-16T04:50:49+00:00",
-      "topic_area": "debt",
-      "angle": "How rising benchmark lending rates affect floating loan EMIs and tenures, and practical ways to absorb the increase in your monthly budget.",
+      "headline": "RBI Wants To Ease Rules For NBFC Deposits Premature Withdrawals: How Depositors Can Benefit - NDTV Profit",
+      "source": "NDTV Profit",
+      "link": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxQd3RYRVVFQUQ5YjVOeEpmeU5LNjlrdjJON3FSNTBTMFpyZUlCNmxCTzRIQldkbzVpRDZlczRMUUpITktPUkFPbVpmV0hVQlFXWnBvRk1XeVdjYnU2SUpVSUxmTGtjMUFfWDZValdHOEZBV0I1UDdvcmpEVzkwVzR2NXMtYjktMFZicWdwN2dDTExxaDhPSzlUcUNlRTc5LVJpV2NMVGlzeFZZSlotR2lUSXRaUlJhZDRFS2VNUkp4TDRrUzFuS2xNb29ndHJZeDhNUDlZTEFaVF9XNzTSAeMBQVVfeXFMTWJQRlpKTExTWUtNWFpqZzJVSDdnSXUzSS12VWVkSGhzeEVFZkdQZkR5N3NNTklKcFJXRE1yYjd6MzZnWDl3MXlSZHBaZDFDM0ZnN2o5dFc1WmZPN0pFMW1vbU93YXVWN2lwcVhuVTBqcnpSUXpYY0IweThpUFRYcHpfNFM1UjF1RWUxZDFycm5nV2x5RGszWFdmUXlkaWJEMzZ0eHllczVTcmtadjRHNkxERWpNQUgtYUQ1eFNSeXA5UXI4V2plRnVMaVJYU1I5ZFBmZnU0eUUxZjdOdmplUXBpQWM?oc=5",
+      "published": "2026-12-16T00:30:01+00:00",
+      "topic_area": "emergency fund",
+      "angle": "Understanding premature withdrawal rules for fixed deposits is essential for maintaining liquidity when you need your emergency savings.",
       "facts": [
-        "SBI raises key lending rates",
-        "How much costlier could home, car loans get"
+        "RBI wants to ease rules for NBFC deposits premature withdrawals",
+        "Changes aim to benefit depositors"
       ],
-      "avoid": "Do not forecast future interest rate trends, critique specific banks, or push refinancing schemes.",
+      "avoid": "Do not advise readers to move money to NBFCs or speculate on specific deposit returns.",
+      "relevance": 4,
+      "evergreen_ok": true,
+      "format": "news content"
+    },
+    {
+      "id": "can-you-quit-your-job-at-40-with-rs-3-crore-in-savings-ndtv",
+      "kind": "news",
+      "headline": "Can You Quit Your Job At 40 With Rs 3 Crore In Savings? - NDTV Profit",
+      "source": "NDTV Profit",
+      "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOdE9ZN0ROZnAxOC1yM28xRS05S1VpOXBQVkd4SFJLUHRkaGJpU2FaZkItZDRrc3VaTThDV09JUXdab2kxbXByczJsdS1tVlVJdVBmUER5bkt1WUJYOGJBLUdtWHhVT3V0ZkVENW5nblZwQjR0TVZSRmoycUlZcjNHWTlCbkkycDIzVkJUVWpZc2dfMlo3a3kzcHlPck5RQTVIaXdua01VaW54LW_SAbMBQVVfeXFMTzFEWFhwc2FOcnJwYmlMcmE3R2NVM21SS1lZS1NuelpGWXNqME14T1VZdFJzblRXckRhT2hUZEFIZGJDc2E1dmdqRU5PUVFyRVpTaHJGVHdEZWNlQlFSQ011cEhNUnBBenotMW9JUEVuY0tkSFIwYzZHblR6RmNnZVozX1hEamlkdDAyT1lQU1MtRDltT3ZuVjh0Y3NGVTMxOVBlTWYzVEtVVHFPenBySGlHeFk?oc=5",
+      "published": "2026-12-15T15:19:23+00:00",
+      "topic_area": "financial goals and planning",
+      "angle": "Deciding to retire early requires calculating your 'runway' based on inflation, lifestyle costs, and the duration of your retirement, rather than just a total savings number.",
+      "facts": [
+        "Discussion on quitting job at 40 with 3 crore in savings"
+      ],
+      "avoid": "Do not provide specific financial planning advice or suggest that 3 crore is sufficient or insufficient for any individual.",
       "relevance": 4,
       "evergreen_ok": true,
       "format": "lesson"
     },
     {
-      "id": "home-loan-emi-or-sip-where-should-you-put-an-extra-rs-10-000",
+      "id": "gen-z-is-investing-earlier-but-are-young-indians-taking-too",
       "kind": "news",
-      "headline": "Home Loan EMI Or SIP: Where Should You Put An Extra Rs 10,000 Every Month? - NDTV Profit",
-      "source": "NDTV Profit",
-      "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQX0plQjJmTXlMRnBOUnhIRmE2eWczUk1pc29XT3B2Tlg0ZXEyVE04LUxmV3A5RHUxeHRMeEtScms4SHBEbDJhYXVlVTJBdmcxaXlaWEZWYmhqWDBDR1o5eUVtVjJ3ZzhnYnpXVDVyUWFmQlZ1VV85bFR2T1hyUDNBLXBsWmN3ZUtHX2paSTk0MHVzdHNaOE95TGkwbGpaa2JBaHRUdWZOYllIeEhPSlZxeDhxMDBaUG95bUo2VEVheDlhVknSAcsBQVVfeXFMTUM5RXRJQmVRb3BvUzIteExjdjFPYzFncFEzclVsUl9Ia21OTEI1NFFpSlBYcXdWMTdyMTh3UDRjZ0dpYUJPeVMxVlhoSGFKSTdoQ0FnSDFQVjZHOW80bnp2MnhxM0MxRU5fNklPM1Y5NnVXakRqQnJoZThVNUVTbXpRUEN3bDRRbVhyNmFub1I1UVVvejlNcnIyOVVSTjItYm5Oak1SRWotb3JzQ2NqX2JKSDhlQlFPS3BIbWtIbGNVZnB1NWhjV3JjYzA?oc=5",
-      "published": "2026-12-15T09:27:13+00:00",
-      "topic_area": "debt",
-      "angle": "A simple checklist to decide whether to prepay an existing loan or build savings with your monthly surplus.",
+      "headline": "Gen Z Is Investing Earlier, But Are Young Indians Taking Too Much Risk? - NDTV",
+      "source": "NDTV",
+      "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQX0FFcjFUVlpiNzdOdGN4MjR6V2dzLTUySWpzdzJUUTlrRGFDS1NKQlNMejY5ZUMyam1hSlhOeS1rYlNaODh2OE1qSkx2TlRmYlQ0M0VOSUhSa0s2SDVBWF9TZDNRNmh5UnhLeDZRV05aUFFCVzQtWC1jQzJMLXJYcmtPd3dSaVNGelh2NUtTdzJkM2R0Q2ZjTGNSdU9Wb3BvLVhtVjJiZWxidWpvWDhremt1TUNlRWNnOHNFZXBCUFVzQmtzeC1BT0pR0gHSAUFVX3lxTE1FcHFRckxuQlBfZTJDRXZVaXR0M3pkWV82VTVsakJZNlVvSTB5bnJCTzhKLTFDSWlpakpyOGY4eXItZFloOTBBY3dMU0QyM0RNa2VpSjFZd280cVpEeUFhODB2akpJNlpzRGZsQkFxVjNJTU15WkdTR3VzbzZVM3ctZjd5eDZQQ1d6OVZOd0RYaW9rX2oxQXhQOWV6dG1aRFNSbnFfQmxRNG15M3ZhbEh4Q256aDFsQzJOOVNKTU5vSWVESHlaQzQ5aHhfSFZGTnQxQQ?oc=5",
+      "published": "2026-12-16T10:57:18+00:00",
+      "topic_area": "money habits and mindset",
+      "angle": "Investing early is a powerful habit, but it must be balanced with a clear understanding of your personal risk tolerance and time horizon.",
       "facts": [
-        "Home Loan EMI Or SIP: Where Should You Put An Extra Rs 10,000 Every Month?"
+        "Gen Z is investing earlier",
+        "Question of whether young Indians are taking too much risk"
       ],
-      "avoid": "Do not promise investment returns, declare prepayment strictly superior to investing, or name specific investment products.",
-      "relevance": 4,
-      "evergreen_ok": true,
-      "format": "lesson"
-    },
-    {
-      "id": "missed-an-emi-rbi-s-new-rules-could-change-when-you-are-labe",
-      "kind": "news",
-      "headline": "Missed An EMI? RBI’s New Rules Could Change When You Are Labelled A Wilful Defaulter - NDTV Profit",
-      "source": "NDTV Profit",
-      "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxOaVdNRWlrUFF3NlF5cG5EY1VlR1pmVUYxZF95dTk5aDlxUmhKQVRVam93angtQkpGcXNnc0tqRTg1VUo5VkdoVVNmVGx0NEpBNHY0SHNYaUkwR1VKSGkxaTQ4a0ZoTHlfYmhvSkliTjlqdEN5WUhaaXNrM2ZLZ1I3NlZEZVh6dmdlRTJ4aG5kWjQxMng4Nkc3UzRFQmM4M1VucHEyUEJGbmdOak1tNk02UDNwa08wU1AtLURKbDJfMk5mdE5jTVN2VGI1dXJicGJfMFHSAdoBQVVfeXFMUGdMMWU5WXlPZmctSkoxSGR1R0c1TjFrUXhXT2d0QnkyM3lsVEpndlA5d0ZHMWR0NmdDMzB6eE9hRU9JWGhJMXZNLWFScWM4d1JHWGFGODRYM1NDMm41VFZaNWdGc2dPRGpaazJManZnVXVuXzNiWU5wUTNUWUQ3VEx3dTNsaFE3VVprYXVLclBMZVlKc0J1Zm9RVXViMWtpandkLUl6M0RFaDBxaHRUd0FiQWJtYkFkYnhCSEdpX1IwbnE3eV9DVjgxTW5wWUNTeDRLQW5JWHNKQWc?oc=5",
-      "published": "2026-12-15T05:05:18+00:00",
-      "topic_area": "credit",
-      "angle": "What actually happens when you miss a loan payment and how proactive communication with your lender protects your credit standing.",
-      "facts": [
-        "Missed An EMI? RBI’s New Rules Could Change When You Are Labelled A Wilful Defaulter"
-      ],
-      "avoid": "Do not provide legal advice, encourage defaulting, or use alarmist language about bank penalties.",
+      "avoid": "Do not judge specific investment choices or label specific assets as 'too risky'.",
       "relevance": 4,
       "evergreen_ok": true,
       "format": "lesson"
     }
   ],
-  "general_candidates": 110,
+  "general_candidates": 96,
   "general_picks": [
     {
-      "id": "gt-doomsday-dune-3-612m-global-presales-point-to-1-1b-combi",
+      "id": "gt-avengers-doomsday-advance-booking-robert-downey-jr-and-c",
       "kind": "general",
       "format": "general trends",
-      "headline": "Blockbuster movie presales",
-      "story": "'Doomsday' & 'Dune 3' $612M+ Global Presales Point To $1.1B Combined Opening Weekend: Box Office Preview - Deadline",
-      "source": "Deadline",
-      "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQZ2hHSzdVcF9kaHM4NTZ4NHRiOVRwbi1pa0RWa2hhN3dFcnR4TlY0VVU3T3NKYkphNkhoRnBYQ0wyVzJVMk1QWFoxU0FjVFhYcEpkNG9DeWl5cDZncl9iQXliQ0Z2amdSMzR0MFI5ZGd3c0tDNTR1Q1VSYUVTdFRub3pyY1FZU1hGZDNvdnRIYw?oc=5",
-      "published": "2026-12-16T00:40:00+00:00",
+      "headline": "Avengers: Doomsday advance bookings",
+      "story": "'Avengers: Doomsday' advance booking: Robert Downey Jr and Chris Evans starrer hits Rs 250 crore in India - The Times of India",
+      "source": "The Times of India",
+      "link": "https://news.google.com/rss/articles/CBMi-AJBVV95cUxQdW9aRU50T3FYbnlRVjdOR0cyYkZtdnk4U191RTF2dnVNZHFzSGpNdmxSX0wtZUxyanRzM243dVcxTGhCa1NEb1ljTFBCOHhBSVZRNklJYWZmdElLbFQ3NjZfczQ2alJ0aHhCcm03SzVibF9TbkkxZ0NxNGtWaTg3WC1LVll3ZGJIMmpSOEJHQ0Q4Y0djWUt3cFQyeEhkY1ZQZjJtUndoTkNGYUh0Si1ma29WcjNZSEZjWE5TOWx3a1RMNXBFMWVzQnBEcmdXdlRKNFFYSFcxZDYxR0xRT2R5aXB5RTI0TnIyY0RidXh2NWhNUnpBbXpTVXRKaWpuQUx4Z3dvM2hPVlJYQUVEOXA0THduZDZ3SXV6aWdidkFQbUhhbkRXOTZ0N2IxTXY5WkFhZFlsS3ZTRmFjQzRWZzhzQndQT3c0VS1HTUFoZHpweGlvRzVrejJPMkg1SWQ3aHFvTzRjcThYY2hZNnFxT2h2b0l4X0VTdVFE?oc=5",
+      "published": "2026-12-16T00:58:00+00:00",
       "traffic": "",
-      "topic_area": "financial goals and planning",
-      "why_popular": "Massive global interest and high presale numbers for major upcoming cinematic releases are dominating headlines.",
-      "bridge": "Just like booking tickets in advance for a big release, planning your finances early helps you afford the things you love without the last-minute stress.",
-      "hook": "Don't miss the show—book your future early!",
-      "meme_format": "This or that",
+      "topic_area": "budgeting",
+      "why_popular": "The film's advance bookings have crossed Rs 250 crore in India, signaling massive fan anticipation.",
+      "bridge": "Just like saving up early for a blockbuster ticket launch, setting aside money for your future goals makes the big moments stress-free.",
+      "hook": "Got your tickets? Don't forget your budget!",
+      "meme_format": "If ... were a money habit",
       "facts": [
-        "Global presales for upcoming blockbusters exceed $612 million.",
-        "High demand for opening weekend tickets is record-breaking."
+        "Advance booking has hit Rs 250 crore in India.",
+        "Global presales for Avengers: Doomsday and Dune 3 point to a massive opening."
       ],
-      "avoid": "Do not suggest specific movies or theaters to visit.",
+      "avoid": "Do not mention specific ticket prices, cinema chains, or advise on spending money on entertainment over necessities.",
       "relevance": 5,
       "fun": 4
     },
     {
-      "id": "gt-yearender-2026-5-runway-to-reality-fashion-trends-that-ha",
+      "id": "gt-80s-reunion-khushbu-suhasini-arjun-and-ramya-krishnan-com",
       "kind": "general",
       "format": "general trends",
-      "headline": "Runway-to-reality fashion trends",
-      "story": "Yearender 2026: 5 runway-to-reality fashion trends that had everyone dressing differently - The Times of India",
+      "headline": "80s star reunions",
+      "story": "80s reunion: Khushbu, Suhasini, Arjun and Ramya Krishnan come together for nostalgic evening in Mahabalip - The Times of India",
       "source": "The Times of India",
-      "link": "https://news.google.com/rss/articles/CBMigwJBVV95cUxNTzNfaG4xb2RZakdscUlmbkgyV0hqNUZWZW1lQm03azZ4d0VwcEdFWXJLUlNCUkdLbVdlRDJCX253STYzdDdFekp6VXExVU9EXzVSeURERnBHMUswcUJhaUpZZDRLUkw2Tm4wa1lDeHFBckcwbHV2S0VQVUw2cEl2SHVvbGloQjV6ajE4QjhUMWxPeUZLdEtTejRsOENQblZLUDFoWkFIUzRwV29FSGZzNW84SzdTanBoVDlGRnBtVzhVVmVXTGd5SG5zUHlFQWRuai04TW9qclpCNXdhWHhlTjZYVXVkMHprd2pHY0xmTkVqSHR5TnNGWl9OX1BqdFU0VXdB0gGLAkFVX3lxTFBDb2pYZWdlcnROclNZUFRYY1JHSW5STEVvRVVDZnNRbEdVVTVKYTRZQ19qd3Q2QXFGczQyRW1VYXhmdmtaWWxjNUZya2FXejV0bS1qVGhLZ3dVend4bW1nd1N1SktxWVdYTnY3Tm5NclV4NDh0LXkxdDBLOVYyaHFSWGg0cXpJVldiTEVvZVJHUm1NbjNTbU5CeHdEQVI3djduWHdablQ3UUY3a2F5eDlUam0tZExjeG9Ub3RxeDJfb1diYW5NMnM2TUhGeHpUVXprWHU1UlU2QmY3bHFIN0tiRi1NcHhlVVpMS05ITmNZMnB3b010VzJITE1hT2ZHcEplNzRaOVp0R0o4Zw?oc=5",
-      "published": "2026-12-15T00:30:00+00:00",
+      "link": "https://news.google.com/rss/articles/CBMiuAJBVV95cUxPUC1PcXhndHdOM3ZMVmpyRTN4ZEhVRFNzZ0RMSHZXSS0tUUxxR1BWMHdJQ0pSU3Rha0J6MEZOMnN0NXZjMy1XRVJEdEUwSDNwUjlHN01NZ2QtOUFEMmxPT0Z5VzVHeHNSUTBKVElCX0pBdGhFLWVZQ2pIYkN6OXJEUjhicXZwZHpiR3BlWjE0bTFuOHJEYS1vN2VFSFo1MTJzci1OakVmcmttXzFuYTVjVF9MejB2RnYwYnc1eFlMN2FhcXRmY1l5MFA4YkE4VTQ1dEt1OTdpWWw1NF94RWt1SGh1cEt4UWYxWVd4dVJmMUJGOWNXYUhDaFUxTlFvSjYtdlBOdHF5N3pGS0E0U095d3VnMG1RVUh0eGNMck1ibmZUYU5WekpqZjF4Y20xZXNmZ3lyUEVvSXQ?oc=5",
+      "published": "2026-12-15T11:55:00+00:00",
       "traffic": "",
       "topic_area": "money habits and mindset",
-      "why_popular": "The year-end review of 2026 fashion trends has sparked widespread online conversation about style choices.",
-      "bridge": "Following every viral fashion trend can empty your pockets, but building a 'classic' financial wardrobe ensures you are always ready for the future.",
-      "hook": "Stop buying trends, start building a classic plan.",
+      "why_popular": "Iconic stars from the 1980s recently gathered for their 13th annual nostalgic get-together.",
+      "bridge": "Reuniting with old friends is a classic, but don't let old financial habits hold you back—review your money plan regularly to stay on track.",
+      "hook": "Are your money habits from the 80s?",
       "meme_format": "Expectation vs reality",
       "facts": [
-        "2026 saw 5 major runway-to-reality fashion trends.",
-        "Y2K aesthetic remained a defining style moment."
+        "The Class of 80s Reunion 2026 was held in Mahabalipuram.",
+        "The group has been holding these annual get-togethers for 13 years."
       ],
-      "avoid": "Do not make judgmental comments about people's personal fashion or spending choices.",
+      "avoid": "Do not mention specific actors by name or imply that financial history is permanent and cannot be changed.",
       "relevance": 4,
-      "fun": 3
+      "fun": 4
     }
   ],
   "patterns": {
@@ -332,7 +333,9 @@
     "updated": "2026-12-16T07:10:22+00:00",
     "looked_at": 150
   },
-  "errors": [],
+  "errors": [
+    "General trend feed failed (https://news.google.com/rss/search?q=viral%20trend%20OR%20meme%20OR%20trending%2): 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=viral%20trend%20OR%20meme%20OR%20trending%20reel%20India%20when%3A3d&hl=en-IN&gl=IN&ceid=IN:en"
+  ],
   "used": [
     "2-years-to-sell-a-home-inventory-pile-up-raises-warning-sign",
     "advisory-regarding-unregulated-pre-listing-premium-often-cal",
@@ -351,7 +354,8 @@
     "how-much-salary-hike-do-you-need-to-beat-inflation-in-india",
     "icici-bank-to-stop-sms-alerts-for-these-small-value-transact",
     "order-in-respect-of-mr-anil-gurjar-in-the-matter-of-unregist",
-    "rbi-issues-amendment-directions-on-suspected-money-mule-acco"
+    "rbi-issues-amendment-directions-on-suspected-money-mule-acco",
+    "sbi-raises-key-lending-rates-how-much-costlier-could-home-ca"
   ],
   "patterns_tried": "2026-12-16T07:10:08+00:00"
 }

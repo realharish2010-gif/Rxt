@@ -1811,5 +1811,40 @@
     },
     "measured_at": "2026-12-15T15:38:59+00:00",
     "age_days": 3.0
+  },
+  "18062450498569203": {
+    "media_id": "18062450498569203",
+    "posted_at": "2026-12-13T08:09:32+00:00",
+    "permalink": "https://www.instagram.com/reel/Dg4ak7EzD2g/",
+    "caption": "Who is your 'add one more item, delivery is free' friend? 👇\nDal and atta ₹349 + a ₹49 delivery fee. Chips ₹70 + noodles ₹45 + choco ₹35 = ₹150 of snacks just to dodge it. ₹150 spent to save ₹49.\nFree delivery isn't free if you buy things you didn't need. Educational only.\n#relatablemoney #moneytips #savingmoney #personalfinanceindia #rxt\n\nEducational content only. This is not personalised financial advice.",
+    "topic": "Free delivery that isn't free: padding a cart to dodge a delivery fee",
+    "template": "reel",
+    "hook": "FREE DELIVERY COST ME ₹150",
+    "folder": "2026-12-13_064143",
+    "content_type": "worked example with numbers",
+    "hook_style": "bold clear statement",
+    "topic_area": "money habits and mindset",
+    "angle": "educational",
+    "slot": "midday",
+    "post_time": "12:30",
+    "local_day": "2026-12-13",
+    "format": "reel",
+    "reel_genre": "relatable-skit",
+    "reel_visual_style": "cinematic-real",
+    "reel_style_by": "genre",
+    "reel_engine": "blender",
+    "reel_director": "claude",
+    "reel_format": "Relatable skit",
+    "metrics": {
+      "reach": 118,
+      "saved": 0,
+      "shares": 2,
+      "likes": 3,
+      "comments": 0,
+      "views": 139,
+      "ig_reels_avg_watch_time": 5208
+    },
+    "measured_at": "2026-12-16T14:09:01+00:00",
+    "age_days": 3.2
   }
 }

@@ -423,7 +423,9 @@
     "reel_visual_style": "retro-tv",
     "reel_format": "Hot take on a 90s TV debate show: bold opinion, the obvious objection, one worked-out number (a jar of coins), then agree or disagree?",
     "views_1d": 142,
-    "views_1d_age": 1.0
+    "views_1d_age": 1.0,
+    "views_7d": 146,
+    "views_7d_age": 7.2
   },
   "18123401570517788": {
     "media_id": "18123401570517788",
@@ -544,5 +546,19 @@
     "reel_format": "Money mystery stakeout: one amount, one date, three alibis, a midnight stakeout, a catch in the act",
     "views_1d": 33,
     "views_1d_age": 1.2
+  },
+  "18646743646024884": {
+    "media_id": "18646743646024884",
+    "posted_at": "2026-12-15T08:01:44+00:00",
+    "permalink": "https://www.instagram.com/reel/Dg9jR4PRO3x/",
+    "caption": "Which money movie have you lived: A) 'Gone by the 12th' or B) 'The Three Jars'? 🎬\nMade-up trailer: a ₹30,000 first salary is 30 coins of ₹1,000. With no plan, a flash sale takes it all. Split first, the common 50/30/20 rule of thumb: ₹15,000 for rent and groceries, ₹9,000 for outings and food apps, ₹6,000 saved for later. The sale can only reach the fun jar.\n50/30/20 is a general rule of thumb for",
+    "topic": "A first salary of ₹30,000 as a movie trailer: split it into three jars (50/30/20) before the Flash Sale strikes",
+    "hook": "THIS MONTH… ONE SALARY.",
+    "folder": "2026-12-15_064256",
+    "reel_genre": "trailer-parody",
+    "reel_visual_style": "coin-city",
+    "reel_format": "Movie trailer parody, before and after: no plan means gone by the 12th, the three-jar split means the sale can only reach the fun jar",
+    "views_1d": 155,
+    "views_1d_age": 1.3
   }
 }

@@ -1,42 +1,42 @@
 {
   "day": "2026-12-16",
-  "folder": "2026-12-16_071415",
-  "topic": "Managing your monthly salary like an IPL purse",
-  "template": "arches",
-  "content_type": "general trends",
+  "folder": "2026-12-16_141122",
+  "topic": "How rising lending rates affect your loan tenure and EMI",
+  "template": "spray",
+  "content_type": "simple explainer",
   "hook_style": "bold clear statement",
-  "topic_area": "budgeting",
-  "angle": "general trends",
+  "topic_area": "debt",
+  "angle": "trend-tied",
   "trend": {
-    "id": "gt-most-expensive-player-in-ipl",
-    "headline": "IPL Auction Bidding",
-    "source": "Google Trends",
-    "link": "https://trends.google.com/trending/rss?geo=IN",
-    "published": "2026-12-15T22:50:00-08:00",
-    "format": "general trends"
+    "id": "sbi-raises-key-lending-rates-how-much-costlier-could-home-ca",
+    "headline": "SBI raises key lending rates: How much costlier could home, car loans get - CNBC TV18",
+    "source": "CNBC TV18",
+    "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNckZNbFdLdGh2RlVJbk5qSUJ0MGFlMC1USlZOSnc3MnJ1ZkpIZm5JLUcxdTFwTVk4V2VRWWFiWjhqd2hJYzlfemtBQXotX2lnZm5vWVJzM1g1RHI5Y2VNbl9BZ1loTU1kTUVUSmFqQ2M5MDhPV2ExVFhieWoxdXc2aUhQSFc0TWVLTEI0bURqUl9uVzRya3M4MUJnelNVQllNMVZWdmNERmJUazhYc0otV1ZwVmhkVVJnUFY0eHBUVE56aVpReFl3StIBzgFBVV95cUxPelZxX0RPWkZjeG1ESlh5Ui1MNWtCeE0tRFNaVGxpOW5IbVQ1QkFpeHo0TzFwN0hqT2FTa1FnajVCTHA2QlRBS3NnNmpMWjl1UXk1M192VmlyRjhvRkRtZ1NPR044ZlAta2VZMkN1RTBPQWw3MEJaVGRsZVczZlRQVXlOaXp0ZkN3STdRWmVlak5RVHM5QzJyRTZHV3NlejVManJaQ3Q3eF9kZDJZakw4WGo0X2JtSFJtSzR1elZBZ0tnblZodXR3anR0VGxvZw?oc=5",
+    "published": "2026-12-16T04:50:49+00:00",
+    "format": "lesson"
   },
-  "hook": "If an IPL purse were your monthly salary",
+  "hook": "Rising interest rates change your loan quietly.",
   "format": "carousel",
   "local_day": "2026-12-16",
-  "slot": "midday",
-  "post_time": "14:00",
+  "slot": "evening",
+  "post_time": "21:00",
   "plan_reasons": {
-    "angle": "testing (overall best is trend-tied)",
+    "angle": "best overall (0.97x typical over 6 posts)",
     "content_type": "best so far (1.19x typical over 9 posts)",
     "hook_style": "best so far (1.14x typical over 7 posts)",
-    "topic_area": "from the trend: IPL Auction Bidding",
-    "template": "best so far (1.05x typical over 3 posts)"
+    "topic_area": "from the trend: SBI raises key lending rates: How much costlier could home, car loans get - CNBC",
+    "template": "testing (rotation)"
   },
-  "caption": "Managing your monthly salary is a lot like managing an IPL auction purse \ud83c\udfcf\n\nWith the IPL 2027 mini-auction coming up, teams must plan every move around a strict spending purse. Your income works best with the same mindset. Assigning clear limits to essentials, savings, and fun keeps your monthly game calm and steady \ud83d\udca1\n\nWhat is one non-negotiable expense that always tops your monthly list?\n\nSave this for later and share it with someone who needs it.\n#BudgetingBasics #PersonalFinanceIndia #MoneyManagement #FinancialHealth #SalaryDay #SmartSpending #IPLAuction\n\nEducational content only. This is not personalised financial advice.",
+  "caption": "A rate hike quietly changes how long you stay in debt. \ud83d\udcca\n\nWhen benchmark rates rise, lenders often increase your loan duration instead of your monthly deduction. This means your total interest goes up silently over time without changing your monthly debit. Reviewing your updated loan schedule helps you stay in control. Context: CNBC TV18.\n\nHave you checked your remaining loan tenure recently?\n\nSave this for later and share it with someone who needs it.\n\n#FinancialHealth #DebtManagement #HomeLoans #PersonalFinance #MoneyBasics #LoanRepayment #FinancialLiteracy\n\nEducational content only. This is not personalised financial advice.",
   "urls": [
-    "https://raw.githubusercontent.com/realharish2010-gif/Rxt/main/posts/2026-12-16_071415/slide_1.jpg",
-    "https://raw.githubusercontent.com/realharish2010-gif/Rxt/main/posts/2026-12-16_071415/slide_2.jpg",
-    "https://raw.githubusercontent.com/realharish2010-gif/Rxt/main/posts/2026-12-16_071415/slide_3.jpg",
-    "https://raw.githubusercontent.com/realharish2010-gif/Rxt/main/posts/2026-12-16_071415/slide_4.jpg",
-    "https://raw.githubusercontent.com/realharish2010-gif/Rxt/main/posts/2026-12-16_071415/slide_5.jpg",
-    "https://raw.githubusercontent.com/realharish2010-gif/Rxt/main/posts/2026-12-16_071415/slide_6.jpg",
-    "https://raw.githubusercontent.com/realharish2010-gif/Rxt/main/posts/2026-12-16_071415/slide_7.jpg"
+    "https://raw.githubusercontent.com/realharish2010-gif/Rxt/main/posts/2026-12-16_141122/slide_1.jpg",
+    "https://raw.githubusercontent.com/realharish2010-gif/Rxt/main/posts/2026-12-16_141122/slide_2.jpg",
+    "https://raw.githubusercontent.com/realharish2010-gif/Rxt/main/posts/2026-12-16_141122/slide_3.jpg",
+    "https://raw.githubusercontent.com/realharish2010-gif/Rxt/main/posts/2026-12-16_141122/slide_4.jpg",
+    "https://raw.githubusercontent.com/realharish2010-gif/Rxt/main/posts/2026-12-16_141122/slide_5.jpg",
+    "https://raw.githubusercontent.com/realharish2010-gif/Rxt/main/posts/2026-12-16_141122/slide_6.jpg",
+    "https://raw.githubusercontent.com/realharish2010-gif/Rxt/main/posts/2026-12-16_141122/slide_7.jpg"
   ],
-  "run_id": "49740889171",
-  "posted": true
+  "run_id": "49815599093",
+  "posted": false
 }
