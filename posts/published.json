@@ -1328,5 +1328,32 @@
     "forced": false,
     "run_id": "49480864357",
     "at": "2026-12-15T08:01:49+00:00"
+  },
+  {
+    "day": "2026-12-16",
+    "folder": "2026-12-16_071415",
+    "topic": "Managing your monthly salary like an IPL purse",
+    "template": "arches",
+    "hook": "If an IPL purse were your monthly salary",
+    "content_type": "general trends",
+    "hook_style": "bold clear statement",
+    "topic_area": "budgeting",
+    "angle": "general trends",
+    "trend": {
+      "id": "gt-most-expensive-player-in-ipl",
+      "headline": "IPL Auction Bidding",
+      "source": "Google Trends",
+      "link": "https://trends.google.com/trending/rss?geo=IN",
+      "published": "2026-12-15T22:50:00-08:00",
+      "format": "general trends"
+    },
+    "slot": "midday",
+    "post_time": "14:00",
+    "local_day": "2026-12-16",
+    "format": "carousel",
+    "media_id": "18032238602702762",
+    "forced": false,
+    "run_id": "49740889171",
+    "at": "2026-12-16T08:31:10+00:00"
   }
 ]
