@@ -1,13 +1,13 @@
 # Analytics intelligence
 
-Updated 2026-12-15T20:16:26+00:00 UTC. Posts with numbers: 40 Reels, 21 carousels/photos. Group results are correlations, shrunk toward typical; 'low' confidence can easily be chance.
+Updated 2026-12-16T01:08:38+00:00 UTC. Posts with numbers: 40 Reels, 21 carousels/photos. Group results are correlations, shrunk toward typical; 'low' confidence can easily be chance.
 
 ## Good engagement, poor reach
 
 - What: 2 recent Reels got at least 1.5x our usual engagement rate but at most 0.8x our usual views.
 - Likely why: Likely: the people who see them like them, but the first seconds do not stop enough non-followers, so Instagram stops testing them on new audiences.
 - Try: Keep these Reels' topics and endings; rework only the first 2 seconds (visual hook + text on frame 1).
-- Measure: Views vs typical for Reels with the reworked opening, next 6 Reels. (check on 2026-12-29)
+- Measure: Views vs typical for Reels with the reworked opening, next 6 Reels. (check on 2026-12-30)
 
 ## Checks
 
