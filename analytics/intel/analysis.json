@@ -1,9 +1,9 @@
 {
  "schema": 1,
- "updated_at": "2026-12-16T15:35:37+00:00",
+ "updated_at": "2026-12-16T16:38:40+00:00",
  "counts": {
   "reel": 40,
-  "feed": 22
+  "feed": 23
  },
  "posts": [
   {
@@ -4337,6 +4337,69 @@
    "lift": {},
    "compare_at": null,
    "score": null
+  },
+  {
+   "media_id": "18118464380611956",
+   "posted_at": "2026-12-16T15:30:34+00:00",
+   "kind": "feed",
+   "format": "carousel",
+   "source": "bot",
+   "permalink": "https://www.instagram.com/p/DhA7fMlEdEE/",
+   "hook": "Rising interest rates change your loan quietly.",
+   "topic": "How rising lending rates affect your loan tenure and EMI",
+   "cta": "Save this for later and share it with someone who needs it.",
+   "genre": null,
+   "style": null,
+   "slot": "evening",
+   "post_time": "21:00",
+   "duration_s": null,
+   "length_band": null,
+   "angle": "trend-tied",
+   "trend_format": null,
+   "test": null,
+   "idea_score": null,
+   "template": "spray",
+   "record": "partial",
+   "hook_type": "bold claim or hot take",
+   "structure": "explainer",
+   "cta_type": "save",
+   "topic_cluster": "debt and loans",
+   "objective": "educate",
+   "values": {
+    "1h": 0
+   },
+   "latest_checkpoint": "1h",
+   "latest": {
+    "reach": 0,
+    "likes": 0,
+    "comments": 0,
+    "saved": 0,
+    "shares": 0,
+    "views": 0,
+    "total_interactions": 0,
+    "profile_visits": 0,
+    "profile_activity": 0,
+    "follows": 0,
+    "reposts": 0
+   },
+   "latest_status": {
+    "reach": "measured",
+    "likes": "measured",
+    "comments": "measured",
+    "saved": "measured",
+    "shares": "measured",
+    "views": "measured",
+    "total_interactions": "measured",
+    "profile_visits": "measured",
+    "profile_activity": "measured",
+    "follows": "measured",
+    "reposts": "measured"
+   },
+   "derived": {},
+   "legacy": false,
+   "lift": {},
+   "compare_at": null,
+   "score": null
   }
  ],
  "groups": {
@@ -6695,5 +6758,5 @@
    "audience demographics (under 100 followers)"
   ]
  },
- "updated": "2026-12-16T15:35:37+00:00"
+ "updated": "2026-12-16T16:38:40+00:00"
 }
