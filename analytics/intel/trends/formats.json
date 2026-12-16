@@ -23,6 +23,15 @@
      "metric": "5.51x its account's usual likes+comments",
      "likes": 213084,
      "comments": 842
+    },
+    {
+     "kind": "observed",
+     "date": "2026-12-16T07:38:28+00:00",
+     "account": "zachking",
+     "url": "https://www.instagram.com/reel/DgAeVJVB1rC/",
+     "metric": "3.83x its account's usual likes+comments",
+     "likes": 146475,
+     "comments": 826
     }
    ],
    "stage_history": [
@@ -35,23 +44,23 @@
    "hook_pattern": "Unusual visual setup with immediate impossibility shown in motion.",
    "predicted": {
     "instagram_relevance": 7,
-    "audience_relevance": 3,
-    "shareability": 5,
-    "save_potential": 2,
-    "retention_potential": 7,
-    "brand_compatibility": 6,
-    "ease_of_adaptation": 6,
+    "audience_relevance": 4,
+    "shareability": 6,
+    "save_potential": 3,
+    "retention_potential": 8,
+    "brand_compatibility": 5,
+    "ease_of_adaptation": 4,
     "saturation": 6,
-    "fit_note": "Animation suits impossible tricks, but a money lesson is hard to link to an illusion."
+    "fit_note": "Clever animation gimmick, but hard to tether naturally to calm, actionable personal finance lessons."
    },
    "observed": {
     "popularity": 2,
-    "momentum": 9,
+    "momentum": 10,
     "freshness": 4
    },
    "stage": "emerging",
-   "score": 5.2,
-   "last_seen": "2026-12-13T06:06:48+00:00",
+   "score": 5.4,
+   "last_seen": "2026-12-16T07:38:28+00:00",
    "confidence": "medium"
   },
   "stand-up-comedy-clip": {
@@ -114,23 +123,23 @@
    "structure": "Comedian introduces premise on stage, delivers relatable observation, hits punchline followed by audience laughter.",
    "hook_pattern": "Deadpan relatable statement delivered directly on a stand-up stage.",
    "predicted": {
-    "instagram_relevance": 6,
+    "instagram_relevance": 8,
     "audience_relevance": 6,
-    "shareability": 6,
-    "save_potential": 3,
-    "retention_potential": 6,
-    "brand_compatibility": 6,
-    "ease_of_adaptation": 4,
-    "saturation": 7,
-    "fit_note": "Buddy could do a stage bit on money habits, but it depends on voice and timing."
+    "shareability": 8,
+    "save_potential": 2,
+    "retention_potential": 7,
+    "brand_compatibility": 4,
+    "ease_of_adaptation": 2,
+    "saturation": 8,
+    "fit_note": "Incompatible with 3D animation pipeline and calm educational clinic tone without live stage footage."
    },
    "observed": {
     "popularity": 2,
     "momentum": 10,
-    "freshness": 3
+    "freshness": 2
    },
    "stage": "emerging",
-   "score": 5.4,
+   "score": 5.3,
    "last_seen": "2026-12-13T06:06:48+00:00",
    "confidence": "high"
   },
@@ -176,23 +185,23 @@
    "structure": "Shows overcomplicated life hack or absurd video, cuts to silent deadpan reaction presenting the obvious simple solution.",
    "hook_pattern": "Clip of an over-engineered or absurd viral hack playing immediately.",
    "predicted": {
-    "instagram_relevance": 7,
-    "audience_relevance": 7,
+    "instagram_relevance": 8,
+    "audience_relevance": 8,
     "shareability": 7,
     "save_potential": 6,
-    "retention_potential": 7,
+    "retention_potential": 8,
     "brand_compatibility": 7,
-    "ease_of_adaptation": 7,
-    "saturation": 5,
-    "fit_note": "Buddy deadpans at an overcomplicated money hack and shows the simple fix. This is a clear lesson."
+    "ease_of_adaptation": 8,
+    "saturation": 8,
+    "fit_note": "Buddy silently reacting to absurd overcomplicated money hacks highlights simple practical steps perfectly."
    },
    "observed": {
     "popularity": 2,
     "momentum": 10,
-    "freshness": 5
+    "freshness": 2
    },
    "stage": "emerging",
-   "score": 6.5,
+   "score": 6.6,
    "last_seen": "2026-12-13T06:23:06+00:00",
    "confidence": "medium"
   },
@@ -238,7 +247,7 @@
    "structure": "Hook claiming a breakthrough capability, rapid screen demo showing workflow, CTA to comment a keyword for prompts/guide.",
    "hook_pattern": "Bold claim on video editing breakthrough paired with fast screen recording.",
    "predicted": {
-    "instagram_relevance": 6,
+    "instagram_relevance": 7,
     "audience_relevance": 3,
     "shareability": 4,
     "save_potential": 6,
@@ -246,7 +255,7 @@
     "brand_compatibility": 3,
     "ease_of_adaptation": 3,
     "saturation": 9,
-    "fit_note": "Hype-driven, relies on screen demos, off-audience and off-brand."
+    "fit_note": "Tech-focused screen workflow conflicts directly with Buddy's animated narrative style and everyday money basics."
    },
    "observed": {
     "popularity": 2,
@@ -254,7 +263,7 @@
     "freshness": 1
    },
    "stage": "emerging",
-   "score": 4.4,
+   "score": 4.5,
    "last_seen": "2026-12-13T06:06:48+00:00",
    "confidence": "medium"
   },
@@ -282,20 +291,20 @@
    "structure": "Host introduces extreme challenge and massive incentive, stages rapid escalation of tension, reveals climactic outcome.",
    "hook_pattern": "Loud, energetic premise statement with massive set piece visible.",
    "predicted": {
-    "instagram_relevance": 7,
-    "audience_relevance": 3,
+    "instagram_relevance": 8,
+    "audience_relevance": 4,
     "shareability": 6,
     "save_potential": 2,
     "retention_potential": 8,
-    "brand_compatibility": 3,
+    "brand_compatibility": 2,
     "ease_of_adaptation": 4,
-    "saturation": 7,
-    "fit_note": "Escalating tension and big prizes clash with the calm, no-hype brand."
+    "saturation": 8,
+    "fit_note": "Hype-driven MrBeast-style stakes violate the clinic's calm, trustworthy, anti-hype ethos completely."
    },
    "observed": {
     "popularity": 2,
     "momentum": 7,
-    "freshness": 3
+    "freshness": 2
    },
    "stage": "emerging",
    "score": 4.6,
@@ -326,15 +335,15 @@
    "structure": "Presents cheap item/experience, contrasts directly with absurdly expensive version, tests features of both side by side.",
    "hook_pattern": "Split-screen or rapid cut contrasting low cost vs outrageous price.",
    "predicted": {
-    "instagram_relevance": 7,
-    "audience_relevance": 6,
-    "shareability": 6,
-    "save_potential": 5,
-    "retention_potential": 7,
-    "brand_compatibility": 5,
-    "ease_of_adaptation": 6,
+    "instagram_relevance": 8,
+    "audience_relevance": 8,
+    "shareability": 7,
+    "save_potential": 7,
+    "retention_potential": 8,
+    "brand_compatibility": 7,
+    "ease_of_adaptation": 8,
     "saturation": 7,
-    "fit_note": "Cheap versus lavish suits animation and can teach value and spending, but it risks encouraging luxury."
+    "fit_note": "Buddy testing luxury vs practical budgeting choices provides clear, engaging money perspective."
    },
    "observed": {
     "popularity": 2,
@@ -342,7 +351,7 @@
     "freshness": 3
    },
    "stage": "emerging",
-   "score": 5.4,
+   "score": 6.4,
    "last_seen": "2026-12-13T06:06:48+00:00",
    "confidence": "low"
   },
@@ -379,20 +388,20 @@
    "structure": "Close-up hero shot of hardware/software feature, hands-on interaction showing animation, brief commentary on design execution.",
    "hook_pattern": "Macro crisp footage of phone screen interaction in motion.",
    "predicted": {
-    "instagram_relevance": 5,
+    "instagram_relevance": 6,
     "audience_relevance": 2,
     "shareability": 3,
     "save_potential": 3,
-    "retention_potential": 4,
-    "brand_compatibility": 4,
-    "ease_of_adaptation": 4,
-    "saturation": 6,
-    "fit_note": "Product-focused and has little connection to financial education."
+    "retention_potential": 6,
+    "brand_compatibility": 3,
+    "ease_of_adaptation": 3,
+    "saturation": 7,
+    "fit_note": "Hardware and gadget product demos are entirely irrelevant to core personal finance education."
    },
    "observed": {
     "popularity": 2,
     "momentum": 9,
-    "freshness": 4
+    "freshness": 3
    },
    "stage": "emerging",
    "score": 4.1,
@@ -423,23 +432,23 @@
    "structure": "Presents a lineup of suspects, contestants interrogate or observe them, final reveal of who is the real expert.",
    "hook_pattern": "Host points at a lineup asking viewers to spot the expert.",
    "predicted": {
-    "instagram_relevance": 6,
+    "instagram_relevance": 7,
     "audience_relevance": 5,
     "shareability": 6,
     "save_potential": 3,
-    "retention_potential": 8,
-    "brand_compatibility": 6,
-    "ease_of_adaptation": 7,
-    "saturation": 3,
-    "fit_note": "Animated coins in a lineup, guess which one has an emergency fund. It is novel and engaging."
+    "retention_potential": 7,
+    "brand_compatibility": 5,
+    "ease_of_adaptation": 4,
+    "saturation": 7,
+    "fit_note": "Complex 3D character modeling required; interrogations distract from simple, practical educational payoffs."
    },
    "observed": {
     "popularity": 2,
     "momentum": 7,
-    "freshness": 7
+    "freshness": 3
    },
    "stage": "emerging",
-   "score": 5.7,
+   "score": 5.0,
    "last_seen": "2026-12-13T06:06:48+00:00",
    "confidence": "low"
   },
@@ -467,23 +476,23 @@
    "structure": "Plays viral or cringe pop-culture clip, cuts to creator pausing and delivering a humorous roast or punchline.",
    "hook_pattern": "Hilarious or unhinged celebrity clip followed by deadpan reaction face.",
    "predicted": {
-    "instagram_relevance": 6,
-    "audience_relevance": 4,
+    "instagram_relevance": 7,
+    "audience_relevance": 5,
     "shareability": 6,
     "save_potential": 2,
-    "retention_potential": 6,
-    "brand_compatibility": 4,
-    "ease_of_adaptation": 4,
-    "saturation": 7,
-    "fit_note": "Needs viral clips of real people, and roasting conflicts with the calm, trustworthy tone."
+    "retention_potential": 7,
+    "brand_compatibility": 3,
+    "ease_of_adaptation": 5,
+    "saturation": 9,
+    "fit_note": "Snarky roasting damages the empathetic, reassuring tone needed for anxious everyday money learners."
    },
    "observed": {
     "popularity": 2,
     "momentum": 7,
-    "freshness": 3
+    "freshness": 1
    },
    "stage": "emerging",
-   "score": 4.5,
+   "score": 4.6,
    "last_seen": "2026-12-13T06:06:48+00:00",
    "confidence": "low"
   },
@@ -509,6 +518,24 @@
      "metric": "4.48x its account's usual likes+comments",
      "likes": 2508584,
      "comments": 17478
+    },
+    {
+     "kind": "observed",
+     "date": "2026-12-16T07:38:28+00:00",
+     "account": "khaby00",
+     "url": "https://www.instagram.com/reel/DceEuVnii0u/",
+     "metric": "20.11x its account's usual likes+comments",
+     "likes": 11516353,
+     "comments": 57929
+    },
+    {
+     "kind": "observed",
+     "date": "2026-12-16T07:38:28+00:00",
+     "account": "khaby00",
+     "url": "https://www.instagram.com/reel/DePXzh9CsL8/",
+     "metric": "15.38x its account's usual likes+comments",
+     "likes": 8786619,
+     "comments": 51895
     }
    ],
    "stage_history": [
@@ -521,23 +548,23 @@
    "hook_pattern": "Everyday relatable struggle depicted instantly through exaggerated body language.",
    "predicted": {
     "instagram_relevance": 8,
-    "audience_relevance": 8,
-    "shareability": 8,
-    "save_potential": 4,
-    "retention_potential": 7,
-    "brand_compatibility": 7,
+    "audience_relevance": 9,
+    "shareability": 9,
+    "save_potential": 7,
+    "retention_potential": 9,
+    "brand_compatibility": 9,
     "ease_of_adaptation": 9,
-    "saturation": 5,
-    "fit_note": "Buddy wordlessly struggles with bills or impulse buys. It is perfect for 3D animation and ends with a lesson."
+    "saturation": 7,
+    "fit_note": "Buddy silently navigating payday dread or unexpected expenses creates instant empathy and easy lessons."
    },
    "observed": {
     "popularity": 2,
-    "momentum": 9,
-    "freshness": 5
+    "momentum": 10,
+    "freshness": 3
    },
    "stage": "emerging",
-   "score": 6.7,
-   "last_seen": "2026-12-13T06:06:48+00:00",
+   "score": 7.5,
+   "last_seen": "2026-12-16T07:38:28+00:00",
    "confidence": "medium"
   },
   "business-breakdown": {
@@ -582,23 +609,23 @@
    "structure": "Contrarian hook about tech giant strategy, explains the hidden monetization model, shares takeaway on who really profits.",
    "hook_pattern": "Contrarian statement claiming a famous company is playing a completely different game.",
    "predicted": {
-    "instagram_relevance": 6,
+    "instagram_relevance": 7,
     "audience_relevance": 5,
-    "shareability": 5,
-    "save_potential": 6,
-    "retention_potential": 6,
-    "brand_compatibility": 5,
-    "ease_of_adaptation": 5,
-    "saturation": 7,
-    "fit_note": "Explaining how companies profit can teach money literacy, but contrarian hooks risk hype."
+    "shareability": 6,
+    "save_potential": 7,
+    "retention_potential": 7,
+    "brand_compatibility": 7,
+    "ease_of_adaptation": 6,
+    "saturation": 8,
+    "fit_note": "Macro corporate teardowns lack practical personal application for people needing everyday debt or budgeting help."
    },
    "observed": {
     "popularity": 2,
     "momentum": 10,
-    "freshness": 3
+    "freshness": 2
    },
    "stage": "emerging",
-   "score": 5.3,
+   "score": 5.9,
    "last_seen": "2026-12-13T06:06:48+00:00",
    "confidence": "medium"
   },
@@ -626,15 +653,15 @@
    "structure": "Rapid montage of chaotic lifestyle clips, casual banter among friends, ending on an upbeat teaser for full video.",
    "hook_pattern": "Fast-paced montage of backstage banter and chaotic behind-the-scenes moments.",
    "predicted": {
-    "instagram_relevance": 5,
-    "audience_relevance": 3,
-    "shareability": 4,
+    "instagram_relevance": 6,
+    "audience_relevance": 2,
+    "shareability": 2,
     "save_potential": 1,
-    "retention_potential": 5,
-    "brand_compatibility": 4,
-    "ease_of_adaptation": 2,
+    "retention_potential": 4,
+    "brand_compatibility": 2,
+    "ease_of_adaptation": 1,
     "saturation": 8,
-    "fit_note": "Relies on live-action lifestyle footage and friends, and has no space for a lesson."
+    "fit_note": "Requires live-action casual lifestyle footage, which is incompatible with a 3D animated mascot format."
    },
    "observed": {
     "popularity": 2,
@@ -642,7 +669,7 @@
     "freshness": 2
    },
    "stage": "emerging",
-   "score": 3.7,
+   "score": 3.0,
    "last_seen": "2026-12-13T06:06:48+00:00",
    "confidence": "low"
   },
@@ -688,23 +715,23 @@
    "structure": "Establishes chaotic institutional setting, creator plays exaggerated character encountering awkward obstacle, finishes on dramatic punchline.",
    "hook_pattern": "Aggressive character confrontation delivered directly to the camera.",
    "predicted": {
-    "instagram_relevance": 8,
-    "audience_relevance": 7,
+    "instagram_relevance": 9,
+    "audience_relevance": 9,
     "shareability": 8,
-    "save_potential": 3,
-    "retention_potential": 7,
-    "brand_compatibility": 7,
-    "ease_of_adaptation": 7,
-    "saturation": 7,
-    "fit_note": "Buddy faces an awkward money moment, like a bank queue or a surprise bill. It is relatable and animatable."
+    "save_potential": 7,
+    "retention_potential": 8,
+    "brand_compatibility": 8,
+    "ease_of_adaptation": 9,
+    "saturation": 8,
+    "fit_note": "POV relatable scenarios (e.g., checking bank app) fit Buddy's animated world seamlessly."
    },
    "observed": {
     "popularity": 4,
     "momentum": 10,
-    "freshness": 3
+    "freshness": 2
    },
    "stage": "emerging",
-   "score": 6.6,
+   "score": 7.4,
    "last_seen": "2026-12-13T06:23:06+00:00",
    "confidence": "medium"
   },
@@ -721,6 +748,24 @@
      "metric": "6.43x its account's usual likes+comments",
      "likes": 43225,
      "comments": 407
+    },
+    {
+     "kind": "observed",
+     "date": "2026-12-16T07:38:28+00:00",
+     "account": "ladbible",
+     "url": "https://www.instagram.com/reel/Dg79YM8P7BF/",
+     "metric": "19.6x its account's usual likes+comments",
+     "likes": 72754,
+     "comments": 551
+    },
+    {
+     "kind": "observed",
+     "date": "2026-12-16T07:38:28+00:00",
+     "account": "ladbible",
+     "url": "https://www.instagram.com/reel/Dg-hJaAyej0/",
+     "metric": "4.3x its account's usual likes+comments",
+     "likes": 16123,
+     "comments": 71
     }
    ],
    "stage_history": [
@@ -732,25 +777,25 @@
    "structure": "Host poses polarizing everyday question to two celebrities, guests argue their conflicting stances, comedic banter ensues.",
    "hook_pattern": "Relatable polarizing question asked to famous actors sitting opposite each other.",
    "predicted": {
-    "instagram_relevance": 5,
-    "audience_relevance": 4,
+    "instagram_relevance": 7,
+    "audience_relevance": 3,
     "shareability": 5,
     "save_potential": 2,
-    "retention_potential": 5,
-    "brand_compatibility": 3,
-    "ease_of_adaptation": 3,
-    "saturation": 6,
-    "fit_note": "Real celebrities are not possible. Mascot debaters like Saver versus Spender could work, but it is a stretch."
+    "retention_potential": 6,
+    "brand_compatibility": 2,
+    "ease_of_adaptation": 1,
+    "saturation": 8,
+    "fit_note": "Impossible without live celebrity talent; misaligns entirely with Blender 3D coin storytelling."
    },
    "observed": {
     "popularity": 2,
-    "momentum": 7,
-    "freshness": 4
+    "momentum": 10,
+    "freshness": 2
    },
    "stage": "emerging",
-   "score": 4.1,
-   "last_seen": "2026-12-13T06:06:48+00:00",
-   "confidence": "low"
+   "score": 4.2,
+   "last_seen": "2026-12-16T07:38:28+00:00",
+   "confidence": "medium"
   },
   "behind-the-scenes-reveal": {
    "id": "behind-the-scenes-reveal",
@@ -776,23 +821,23 @@
    "structure": "Shows polished final visual effect, cuts behind the camera to expose the practical rigs and crew coordination.",
    "hook_pattern": "Side-by-side clip comparing the polished illusion with raw reality.",
    "predicted": {
-    "instagram_relevance": 5,
-    "audience_relevance": 2,
-    "shareability": 3,
-    "save_potential": 2,
-    "retention_potential": 5,
-    "brand_compatibility": 6,
-    "ease_of_adaptation": 5,
-    "saturation": 4,
-    "fit_note": "A Blender breakdown is interesting but does not deliver a money lesson for the audience."
+    "instagram_relevance": 7,
+    "audience_relevance": 5,
+    "shareability": 5,
+    "save_potential": 4,
+    "retention_potential": 7,
+    "brand_compatibility": 8,
+    "ease_of_adaptation": 8,
+    "saturation": 6,
+    "fit_note": "Showing Blender rigging builds craft appreciation, but offers minimal financial guidance to viewers."
    },
    "observed": {
     "popularity": 2,
     "momentum": 7,
-    "freshness": 6
+    "freshness": 4
    },
    "stage": "emerging",
-   "score": 4.3,
+   "score": 5.7,
    "last_seen": "2026-12-13T06:06:48+00:00",
    "confidence": "low"
   },
@@ -818,6 +863,15 @@
      "metric": "3.75x its account's usual likes+comments",
      "likes": 547260,
      "comments": 4192
+    },
+    {
+     "kind": "observed",
+     "date": "2026-12-16T07:38:28+00:00",
+     "account": "filtercopy",
+     "url": "https://www.instagram.com/reel/Dg-ApHuIxNz/",
+     "metric": "13.47x its account's usual likes+comments",
+     "likes": 17240,
+     "comments": 173
     }
    ],
    "stage_history": [
@@ -829,24 +883,24 @@
    "structure": "Curated highlight scene from comedy series featuring eccentric characters, escalating verbal conflict, comedic resolution.",
    "hook_pattern": "High-energy comedic character outburst opening the scene.",
    "predicted": {
-    "instagram_relevance": 6,
-    "audience_relevance": 6,
-    "shareability": 6,
-    "save_potential": 3,
-    "retention_potential": 7,
-    "brand_compatibility": 7,
-    "ease_of_adaptation": 7,
-    "saturation": 5,
-    "fit_note": "Animated Buddy mini-episodes with quirky characters carry a lesson well, but they take effort and need dialogue."
+    "instagram_relevance": 8,
+    "audience_relevance": 9,
+    "shareability": 9,
+    "save_potential": 6,
+    "retention_potential": 9,
+    "brand_compatibility": 9,
+    "ease_of_adaptation": 9,
+    "saturation": 6,
+    "fit_note": "Perfect fit: entertaining 3D narrative with Buddy that resolves on one clear money lesson."
    },
    "observed": {
-    "popularity": 2,
-    "momentum": 9,
-    "freshness": 5
+    "popularity": 4,
+    "momentum": 10,
+    "freshness": 4
    },
    "stage": "emerging",
-   "score": 5.9,
-   "last_seen": "2026-12-13T06:06:48+00:00",
+   "score": 7.8,
+   "last_seen": "2026-12-16T07:38:28+00:00",
    "confidence": "medium"
   },
   "curated-tools-listicle": {
@@ -873,23 +927,23 @@
    "structure": "Presenter announces top tools for a future use-case, rapidly showcases items with on-screen text, offers resource link via comments.",
    "hook_pattern": "Bold future-proof statement urging viewers to save these specific AI tools.",
    "predicted": {
-    "instagram_relevance": 6,
-    "audience_relevance": 6,
-    "shareability": 5,
+    "instagram_relevance": 7,
+    "audience_relevance": 7,
+    "shareability": 6,
     "save_potential": 8,
-    "retention_potential": 5,
-    "brand_compatibility": 5,
-    "ease_of_adaptation": 6,
-    "saturation": 8,
-    "fit_note": "Money-tool lists get saved, but they risk reading as product promotion and are saturated."
+    "retention_potential": 6,
+    "brand_compatibility": 7,
+    "ease_of_adaptation": 5,
+    "saturation": 9,
+    "fit_note": "Useful for budgeting tools, but listicle presentation can feel dry inside an animation engine."
    },
    "observed": {
     "popularity": 2,
     "momentum": 7,
-    "freshness": 2
+    "freshness": 1
    },
    "stage": "emerging",
-   "score": 5.1,
+   "score": 5.5,
    "last_seen": "2026-12-13T06:06:48+00:00",
    "confidence": "low"
   },
@@ -918,23 +972,23 @@
    "editing": "Fast cuts per numbered stage, bold text overlays, same sound throughout",
    "stage_hint": "emerging",
    "predicted": {
-    "instagram_relevance": 8,
-    "audience_relevance": 8,
+    "instagram_relevance": 9,
+    "audience_relevance": 9,
     "shareability": 8,
-    "save_potential": 6,
-    "retention_potential": 8,
-    "brand_compatibility": 8,
+    "save_potential": 8,
+    "retention_potential": 9,
+    "brand_compatibility": 9,
     "ease_of_adaptation": 9,
-    "saturation": 5,
-    "fit_note": "Buddy goes through '5 stages of building an emergency fund'. Numbering hooks viewers and the payoff is a lesson."
+    "saturation": 7,
+    "fit_note": "Buddy progressing through stages of debt payoff or building an emergency fund provides high retention."
    },
    "observed": {
     "popularity": 1,
     "momentum": 7,
-    "freshness": 5
+    "freshness": 3
    },
    "stage": "emerging",
-   "score": 6.7,
+   "score": 7.0,
    "last_seen": "2026-12-13T06:23:06+00:00",
    "confidence": "low"
   },
@@ -963,23 +1017,23 @@
    "editing": "Consistent template, big text, swipe cues, music added",
    "stage_hint": "growing",
    "predicted": {
-    "instagram_relevance": 7,
+    "instagram_relevance": 8,
     "audience_relevance": 8,
-    "shareability": 6,
+    "shareability": 7,
     "save_potential": 9,
-    "retention_potential": 6,
-    "brand_compatibility": 8,
-    "ease_of_adaptation": 6,
-    "saturation": 6,
-    "fit_note": "Swipeable money tips with Buddy art. It is highly saveable, but the brief calls for animated Reels and trending audio is ruled out."
+    "retention_potential": 7,
+    "brand_compatibility": 9,
+    "ease_of_adaptation": 7,
+    "saturation": 7,
+    "fit_note": "Rendered 3D stills of Buddy explaining step-by-step money guides drive huge save numbers."
    },
    "observed": {
     "popularity": 1,
     "momentum": 7,
-    "freshness": 4
+    "freshness": 3
    },
    "stage": "emerging",
-   "score": 6.0,
+   "score": 6.4,
    "last_seen": "2026-12-13T06:23:06+00:00",
    "confidence": "low"
   },
@@ -1008,23 +1062,23 @@
    "editing": "Reel key frames become slides, or slides become on-screen text beats",
    "stage_hint": "growing",
    "predicted": {
-    "instagram_relevance": 7,
+    "instagram_relevance": 8,
     "audience_relevance": 8,
-    "shareability": 6,
-    "save_potential": 8,
-    "retention_potential": 6,
-    "brand_compatibility": 8,
+    "shareability": 8,
+    "save_potential": 9,
+    "retention_potential": 7,
+    "brand_compatibility": 9,
     "ease_of_adaptation": 8,
-    "saturation": 4,
-    "fit_note": "Turning Buddy Reels into lesson carousels reuses assets and adds saves."
+    "saturation": 6,
+    "fit_note": "Turning Buddy's animated story into a practical checklist carousel maximizes workflow efficiency and reach."
    },
    "observed": {
     "popularity": 1,
     "momentum": 7,
-    "freshness": 6
+    "freshness": 4
    },
    "stage": "emerging",
-   "score": 6.3,
+   "score": 6.7,
    "last_seen": "2026-12-13T06:23:06+00:00",
    "confidence": "low"
   },
@@ -1053,23 +1107,23 @@
    "editing": "Uniform design, one idea per slide, progress cues",
    "stage_hint": "popular",
    "predicted": {
-    "instagram_relevance": 7,
+    "instagram_relevance": 8,
     "audience_relevance": 9,
-    "shareability": 7,
+    "shareability": 8,
     "save_potential": 10,
-    "retention_potential": 5,
+    "retention_potential": 7,
     "brand_compatibility": 9,
-    "ease_of_adaptation": 6,
-    "saturation": 7,
-    "fit_note": "Checklists such as budgeting steps are highly saveable and trustworthy, but the format is not an animated Reel."
+    "ease_of_adaptation": 7,
+    "saturation": 8,
+    "fit_note": "Clear frameworks for emergency funds or debt payoff with Buddy illustrations yield massive saves."
    },
    "observed": {
     "popularity": 1,
     "momentum": 7,
-    "freshness": 3
+    "freshness": 2
    },
    "stage": "emerging",
-   "score": 6.2,
+   "score": 6.6,
    "last_seen": "2026-12-13T06:23:06+00:00",
    "confidence": "low"
   },
@@ -1099,22 +1153,22 @@
    "stage_hint": "popular",
    "predicted": {
     "instagram_relevance": 9,
-    "audience_relevance": 8,
-    "shareability": 9,
-    "save_potential": 5,
-    "retention_potential": 7,
-    "brand_compatibility": 8,
-    "ease_of_adaptation": 8,
-    "saturation": 6,
-    "fit_note": "Buddy in a 'this is so us' money moment, such as splitting bills, which people send to a friend."
+    "audience_relevance": 9,
+    "shareability": 10,
+    "save_potential": 7,
+    "retention_potential": 9,
+    "brand_compatibility": 9,
+    "ease_of_adaptation": 9,
+    "saturation": 8,
+    "fit_note": "Buddy experiencing universally shared financial slip-ups drives heavy peer-to-peer sharing and tags."
    },
    "observed": {
     "popularity": 1,
     "momentum": 7,
-    "freshness": 4
+    "freshness": 2
    },
    "stage": "emerging",
-   "score": 6.5,
+   "score": 7.1,
    "last_seen": "2026-12-13T06:23:06+00:00",
    "confidence": "low"
   },
@@ -1143,23 +1197,23 @@
    "editing": "Snap, whip or hand-cover transitions, beat-synced cuts",
    "stage_hint": "popular",
    "predicted": {
-    "instagram_relevance": 6,
+    "instagram_relevance": 7,
     "audience_relevance": 2,
-    "shareability": 4,
+    "shareability": 3,
     "save_potential": 2,
-    "retention_potential": 6,
-    "brand_compatibility": 4,
-    "ease_of_adaptation": 4,
-    "saturation": 8,
-    "fit_note": "Fashion and live-action driven. Buddy can transform, but the link to money is weak."
+    "retention_potential": 5,
+    "brand_compatibility": 2,
+    "ease_of_adaptation": 2,
+    "saturation": 9,
+    "fit_note": "Fashion and beauty tropes do not translate well to a cartoon coin talking about savings."
    },
    "observed": {
     "popularity": 1,
     "momentum": 7,
-    "freshness": 2
+    "freshness": 1
    },
    "stage": "emerging",
-   "score": 3.9,
+   "score": 3.3,
    "last_seen": "2026-12-13T06:23:06+00:00",
    "confidence": "low"
   },
@@ -1188,23 +1242,23 @@
    "editing": "Split-screen or wipe reveal, time-lapse middle",
    "stage_hint": "popular",
    "predicted": {
-    "instagram_relevance": 7,
-    "audience_relevance": 7,
-    "shareability": 6,
-    "save_potential": 6,
-    "retention_potential": 7,
-    "brand_compatibility": 6,
+    "instagram_relevance": 8,
+    "audience_relevance": 9,
+    "shareability": 7,
+    "save_potential": 8,
+    "retention_potential": 8,
+    "brand_compatibility": 9,
     "ease_of_adaptation": 8,
-    "saturation": 5,
-    "fit_note": "Messy finances versus an organized budget, shown in 3D. Avoid exaggerated results claims."
+    "saturation": 7,
+    "fit_note": "Showing Buddy stressed without budgeting vs calm with an emergency fund offers crisp visual contrast."
    },
    "observed": {
     "popularity": 1,
     "momentum": 7,
-    "freshness": 5
+    "freshness": 3
    },
    "stage": "emerging",
-   "score": 5.9,
+   "score": 6.6,
    "last_seen": "2026-12-13T06:23:06+00:00",
    "confidence": "low"
   },
@@ -1233,23 +1287,23 @@
    "editing": "Large captions, jump cuts, visual interrupt at the start",
    "stage_hint": "popular",
    "predicted": {
-    "instagram_relevance": 8,
-    "audience_relevance": 8,
-    "shareability": 6,
+    "instagram_relevance": 9,
+    "audience_relevance": 9,
+    "shareability": 7,
     "save_potential": 8,
-    "retention_potential": 7,
-    "brand_compatibility": 8,
-    "ease_of_adaptation": 8,
-    "saturation": 7,
-    "fit_note": "A clear text hook, then Buddy explains with captions. It works with sound off and carries a clear lesson."
+    "retention_potential": 9,
+    "brand_compatibility": 9,
+    "ease_of_adaptation": 9,
+    "saturation": 8,
+    "fit_note": "Essential since RXT avoids trending audio; strong on-screen typography ensures sound-off animated clarity."
    },
    "observed": {
     "popularity": 1,
     "momentum": 7,
-    "freshness": 3
+    "freshness": 2
    },
    "stage": "emerging",
-   "score": 6.2,
+   "score": 6.8,
    "last_seen": "2026-12-13T06:23:06+00:00",
    "confidence": "low"
   },
@@ -1278,24 +1332,68 @@
    "editing": "Rapid montage cuts, meme inserts, captions",
    "stage_hint": "emerging",
    "predicted": {
-    "instagram_relevance": 7,
-    "audience_relevance": 6,
-    "shareability": 7,
-    "save_potential": 3,
-    "retention_potential": 6,
-    "brand_compatibility": 6,
-    "ease_of_adaptation": 6,
-    "saturation": 6,
-    "fit_note": "A seasonal hook for holiday spending and year-end money check-ins. It is timely, but memes often use trending clips and audio."
+    "instagram_relevance": 8,
+    "audience_relevance": 8,
+    "shareability": 8,
+    "save_potential": 5,
+    "retention_potential": 7,
+    "brand_compatibility": 8,
+    "ease_of_adaptation": 8,
+    "saturation": 8,
+    "fit_note": "Buddy reviewing yearly money habits delivers timely, relatable humor coupled with calm reset tips."
    },
    "observed": {
     "popularity": 1,
     "momentum": 7,
-    "freshness": 4
+    "freshness": 2
    },
    "stage": "emerging",
-   "score": 5.3,
+   "score": 6.1,
    "last_seen": "2026-12-13T06:23:06+00:00",
+   "confidence": "low"
+  },
+  "unexpected-humor-clip": {
+   "id": "unexpected-humor-clip",
+   "name": "unexpected humor clip",
+   "first_seen": "2026-12-16T07:38:28+00:00",
+   "evidence": [
+    {
+     "kind": "observed",
+     "date": "2026-12-16T07:38:28+00:00",
+     "account": "9gag",
+     "url": "https://www.instagram.com/reel/Dg7LR_lP3ka/",
+     "metric": "5.38x its account's usual likes+comments",
+     "likes": 655010,
+     "comments": 2492
+    }
+   ],
+   "stage_history": [
+    {
+     "stage": "emerging",
+     "date": "2026-12-16T07:38:28+00:00"
+    }
+   ],
+   "structure": "Bizarre real-world interaction filmed unexpectedly, absurd escalating interaction, abrupt comic ending.",
+   "hook_pattern": "Shocking close-up of cicada landing unexpectedly.",
+   "predicted": {
+    "instagram_relevance": 7,
+    "audience_relevance": 4,
+    "shareability": 6,
+    "save_potential": 2,
+    "retention_potential": 7,
+    "brand_compatibility": 4,
+    "ease_of_adaptation": 3,
+    "saturation": 8,
+    "fit_note": "Relies on caught-on-camera real-world chaos, which cannot be organically staged in Blender."
+   },
+   "observed": {
+    "popularity": 2,
+    "momentum": 7,
+    "freshness": 2
+   },
+   "stage": "emerging",
+   "score": 4.5,
+   "last_seen": "2026-12-16T07:38:28+00:00",
    "confidence": "low"
   }
  },
@@ -1304,6 +1402,7 @@
  },
  "accounts_checked": [
   "9gag",
+  "ankurwarikoo",
   "bhuvan.bam22",
   "dhruvrathee",
   "filtercopy",
@@ -1319,8 +1418,10 @@
   "zachking",
   "zakirkhan_208"
  ],
- "researched_at": "2026-12-13T06:23:06+00:00",
- "errors": [],
+ "researched_at": "2026-12-16T07:38:28+00:00",
+ "errors": [
+  "Web research: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. ', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}]}}"
+ ],
  "factors": {
   "instagram_relevance": "predicted",
   "popularity": "observed",
@@ -1333,7 +1434,7 @@
   "freshness": "predicted",
   "ease_of_adaptation": "predicted"
  },
- "updated": "2026-12-13T06:24:30+00:00",
+ "updated": "2026-12-16T07:42:02+00:00",
  "sources_last_run": [
   {
    "url": "https://newengen.com/insights/instagram-trends/",
@@ -1373,8 +1474,8 @@
   }
  ],
  "engines": {
-  "classify": "claude",
-  "research": "claude",
-  "scoring": "claude"
+  "classify": "gemini",
+  "research": "gemini",
+  "scoring": "gemini"
  }
 }
