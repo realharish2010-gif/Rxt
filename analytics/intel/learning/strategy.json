@@ -8,11 +8,11 @@
     {
      "option": "no number in hook",
      "goal": "views",
-     "estimate": 0.74,
-     "n": 9,
+     "estimate": 0.75,
+     "n": 10,
      "confidence": "medium",
      "range80": [
-      0.55,
+      0.57,
       0.99
      ],
      "posts": [
@@ -24,7 +24,8 @@
       "18123401570517788",
       "18086366573342861",
       "18118636574276188",
-      "18660314026055060"
+      "18660314026055060",
+      "18646743646024884"
      ]
     }
    ]
@@ -66,13 +67,13 @@
   },
   {
    "lever": "structure",
-   "option": "before and after",
+   "option": "debate or opinion",
    "reels_so_far": 0
   },
   {
    "lever": "structure",
-   "option": "debate or opinion",
-   "reels_so_far": 0
+   "option": "myth vs fact",
+   "reels_so_far": 1
   },
   {
    "lever": "cta_type",
@@ -145,10 +146,10 @@
  },
  "formats": {
   "reel": {
-   "recent": 0.88,
-   "before": 0.89,
-   "change": 0.99,
-   "direction": "steady"
+   "recent": 1.1,
+   "before": 0.86,
+   "change": 1.28,
+   "direction": "improving"
   },
   "feed": {
    "recent": 0.4,
@@ -210,5 +211,5 @@
   }
  ],
  "explore_share": 0.33,
- "updated": "2026-12-16T07:44:00+00:00"
+ "updated": "2026-12-16T08:38:45+00:00"
 }

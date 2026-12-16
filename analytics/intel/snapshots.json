@@ -3185,6 +3185,37 @@
       "reels_skip_rate": "measured"
      },
      "status": "done"
+    },
+    "3d": {
+     "at": "2026-12-16T08:38:38+00:00",
+     "age_h": 72.5,
+     "metrics": {
+      "views": 138,
+      "reach": 118,
+      "likes": 3,
+      "comments": 0,
+      "saved": 0,
+      "shares": 2,
+      "ig_reels_avg_watch_time": 5243,
+      "total_interactions": 5,
+      "ig_reels_video_view_total_time": 639655,
+      "reposts": 0,
+      "reels_skip_rate": 53.7
+     },
+     "metric_status": {
+      "views": "measured",
+      "reach": "measured",
+      "likes": "measured",
+      "comments": "measured",
+      "saved": "measured",
+      "shares": "measured",
+      "ig_reels_avg_watch_time": "measured",
+      "total_interactions": "measured",
+      "ig_reels_video_view_total_time": "measured",
+      "reposts": "measured",
+      "reels_skip_rate": "measured"
+     },
+     "status": "done"
     }
    }
   },
@@ -3290,9 +3321,45 @@
       "reels_skip_rate": "measured"
      },
      "status": "done"
+    },
+    "1d": {
+     "at": "2026-12-16T08:38:36+00:00",
+     "age_h": 24.6,
+     "metrics": {
+      "views": 154,
+      "reach": 138,
+      "likes": 2,
+      "comments": 0,
+      "saved": 0,
+      "shares": 0,
+      "ig_reels_avg_watch_time": 7709,
+      "total_interactions": 2,
+      "ig_reels_video_view_total_time": 1087025,
+      "reposts": 0,
+      "reels_skip_rate": 32.1
+     },
+     "metric_status": {
+      "views": "measured",
+      "reach": "measured",
+      "likes": "measured",
+      "comments": "measured",
+      "saved": "measured",
+      "shares": "measured",
+      "ig_reels_avg_watch_time": "measured",
+      "total_interactions": "measured",
+      "ig_reels_video_view_total_time": "measured",
+      "reposts": "measured",
+      "reels_skip_rate": "measured"
+     },
+     "status": "done"
     }
    }
+  },
+  "18032238602702762": {
+   "posted_at": "2026-12-16T08:30:46+00:00",
+   "kind": "feed",
+   "checkpoints": {}
   }
  },
- "updated": "2026-12-16T07:44:00+00:00"
+ "updated": "2026-12-16T08:38:38+00:00"
 }
