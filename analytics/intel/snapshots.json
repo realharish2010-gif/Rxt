@@ -2706,6 +2706,37 @@
       "reels_skip_rate": "measured"
      },
      "status": "done"
+    },
+    "7d": {
+     "at": "2026-12-16T15:31:42+00:00",
+     "age_h": 168.0,
+     "metrics": {
+      "views": 144,
+      "reach": 117,
+      "likes": 2,
+      "comments": 0,
+      "saved": 0,
+      "shares": 0,
+      "ig_reels_avg_watch_time": 8388,
+      "total_interactions": 2,
+      "ig_reels_video_view_total_time": 1082103,
+      "reposts": 0,
+      "reels_skip_rate": 37.8
+     },
+     "metric_status": {
+      "views": "measured",
+      "reach": "measured",
+      "likes": "measured",
+      "comments": "measured",
+      "saved": "measured",
+      "shares": "measured",
+      "ig_reels_avg_watch_time": "measured",
+      "total_interactions": "measured",
+      "ig_reels_video_view_total_time": "measured",
+      "reposts": "measured",
+      "reels_skip_rate": "measured"
+     },
+     "status": "done"
     }
    }
   },
@@ -3175,6 +3206,37 @@
       "reposts": "measured"
      },
      "status": "done"
+    },
+    "3d": {
+     "at": "2026-12-16T15:31:42+00:00",
+     "age_h": 72.0,
+     "metrics": {
+      "reach": 2,
+      "likes": 1,
+      "comments": 0,
+      "saved": 0,
+      "shares": 0,
+      "views": 10,
+      "total_interactions": 1,
+      "profile_visits": 1,
+      "profile_activity": 0,
+      "follows": 0,
+      "reposts": 0
+     },
+     "metric_status": {
+      "reach": "measured",
+      "likes": "measured",
+      "comments": "measured",
+      "saved": "measured",
+      "shares": "measured",
+      "views": "measured",
+      "total_interactions": "measured",
+      "profile_visits": "measured",
+      "profile_activity": "measured",
+      "follows": "measured",
+      "reposts": "measured"
+     },
+     "status": "done"
     }
    }
   },
@@ -3422,7 +3484,12 @@
      "status": "done"
     }
    }
+  },
+  "18118464380611956": {
+   "posted_at": "2026-12-16T15:30:34+00:00",
+   "kind": "feed",
+   "checkpoints": {}
   }
  },
- "updated": "2026-12-16T14:38:17+00:00"
+ "updated": "2026-12-16T15:31:42+00:00"
 }
