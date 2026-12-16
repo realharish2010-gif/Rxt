@@ -1,9 +1,9 @@
 {
  "schema": 1,
- "updated_at": "2026-12-16T08:38:45+00:00",
+ "updated_at": "2026-12-16T09:38:31+00:00",
  "counts": {
   "reel": 40,
-  "feed": 21
+  "feed": 22
  },
  "posts": [
   {
@@ -3223,35 +3223,45 @@
    "objective": "educate",
    "values": {
     "3d": 145,
-    "1d": 142
+    "1d": 142,
+    "7d": 146
    },
-   "latest_checkpoint": "3d",
+   "latest_checkpoint": "7d",
    "latest": {
+    "views": 146,
     "reach": 118,
-    "saved": 0,
-    "shares": 0,
     "likes": 3,
     "comments": 0,
-    "views": 145,
-    "ig_reels_avg_watch_time": 7337
+    "saved": 0,
+    "shares": 0,
+    "ig_reels_avg_watch_time": 7299,
+    "total_interactions": 3,
+    "ig_reels_video_view_total_time": 927037,
+    "reposts": 0,
+    "reels_skip_rate": 54.8
    },
    "latest_status": {
+    "views": "measured",
     "reach": "measured",
-    "saved": "measured",
-    "shares": "measured",
     "likes": "measured",
     "comments": "measured",
-    "views": "measured",
-    "ig_reels_avg_watch_time": "measured"
+    "saved": "measured",
+    "shares": "measured",
+    "ig_reels_avg_watch_time": "measured",
+    "total_interactions": "measured",
+    "ig_reels_video_view_total_time": "measured",
+    "reposts": "measured",
+    "reels_skip_rate": "measured"
    },
    "derived": {
     "engagement_rate": 0.0254,
     "saves_per_1k_reach": 0.0,
     "shares_per_1k_reach": 0.0,
-    "watch_through": 0.306,
-    "views_per_viewer": 1.23
+    "watch_through": 0.304,
+    "hook_hold": 0.452,
+    "views_per_viewer": 1.24
    },
-   "legacy": true,
+   "legacy": false,
    "lift": {
     "3d": {
      "x": 0.9,
@@ -3264,9 +3274,15 @@
      "baseline": 161.0,
      "n": 20,
      "log": -0.12475170497247676
+    },
+    "7d": {
+     "x": 0.9,
+     "baseline": 162.5,
+     "n": 20,
+     "log": -0.10638040355857173
     }
    },
-   "compare_at": "3d",
+   "compare_at": "7d",
    "score": 0.9
   },
   {
@@ -4243,6 +4259,69 @@
    },
    "compare_at": "1d",
    "score": 1.1
+  },
+  {
+   "media_id": "18032238602702762",
+   "posted_at": "2026-12-16T08:30:46+00:00",
+   "kind": "feed",
+   "format": "carousel",
+   "source": "bot",
+   "permalink": "https://www.instagram.com/p/DhALcGCDkhC/",
+   "hook": "If an IPL purse were your monthly salary",
+   "topic": "Managing your monthly salary like an IPL purse",
+   "cta": "Save this for later and share it with someone who needs it.",
+   "genre": null,
+   "style": null,
+   "slot": "midday",
+   "post_time": "14:00",
+   "duration_s": null,
+   "length_band": null,
+   "angle": "general trends",
+   "trend_format": null,
+   "test": null,
+   "idea_score": null,
+   "template": "arches",
+   "record": "partial",
+   "hook_type": "relatable situation",
+   "structure": "explainer",
+   "cta_type": "share or tag a friend",
+   "topic_cluster": "budgeting",
+   "objective": "educate",
+   "values": {
+    "1h": 0
+   },
+   "latest_checkpoint": "1h",
+   "latest": {
+    "reach": 0,
+    "likes": 0,
+    "comments": 0,
+    "saved": 0,
+    "shares": 0,
+    "views": 0,
+    "total_interactions": 0,
+    "profile_visits": 0,
+    "profile_activity": 0,
+    "follows": 0,
+    "reposts": 0
+   },
+   "latest_status": {
+    "reach": "measured",
+    "likes": "measured",
+    "comments": "measured",
+    "saved": "measured",
+    "shares": "measured",
+    "views": "measured",
+    "total_interactions": "measured",
+    "profile_visits": "measured",
+    "profile_activity": "measured",
+    "follows": "measured",
+    "reposts": "measured"
+   },
+   "derived": {},
+   "legacy": false,
+   "lift": {},
+   "compare_at": null,
+   "score": null
   }
  ],
  "groups": {
@@ -6557,5 +6636,5 @@
    "audience demographics (under 100 followers)"
   ]
  },
- "updated": "2026-12-16T08:38:45+00:00"
+ "updated": "2026-12-16T09:38:31+00:00"
 }
