@@ -1355,5 +1355,32 @@
     "forced": false,
     "run_id": "49740889171",
     "at": "2026-12-16T08:31:10+00:00"
+  },
+  {
+    "day": "2026-12-16",
+    "folder": "2026-12-16_141122",
+    "topic": "How rising lending rates affect your loan tenure and EMI",
+    "template": "spray",
+    "hook": "Rising interest rates change your loan quietly.",
+    "content_type": "simple explainer",
+    "hook_style": "bold clear statement",
+    "topic_area": "debt",
+    "angle": "trend-tied",
+    "trend": {
+      "id": "sbi-raises-key-lending-rates-how-much-costlier-could-home-ca",
+      "headline": "SBI raises key lending rates: How much costlier could home, car loans get - CNBC TV18",
+      "source": "CNBC TV18",
+      "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNckZNbFdLdGh2RlVJbk5qSUJ0MGFlMC1USlZOSnc3MnJ1ZkpIZm5JLUcxdTFwTVk4V2VRWWFiWjhqd2hJYzlfemtBQXotX2lnZm5vWVJzM1g1RHI5Y2VNbl9BZ1loTU1kTUVUSmFqQ2M5MDhPV2ExVFhieWoxdXc2aUhQSFc0TWVLTEI0bURqUl9uVzRya3M4MUJnelNVQllNMVZWdmNERmJUazhYc0otV1ZwVmhkVVJnUFY0eHBUVE56aVpReFl3StIBzgFBVV95cUxPelZxX0RPWkZjeG1ESlh5Ui1MNWtCeE0tRFNaVGxpOW5IbVQ1QkFpeHo0TzFwN0hqT2FTa1FnajVCTHA2QlRBS3NnNmpMWjl1UXk1M192VmlyRjhvRkRtZ1NPR044ZlAta2VZMkN1RTBPQWw3MEJaVGRsZVczZlRQVXlOaXp0ZkN3STdRWmVlak5RVHM5QzJyRTZHV3NlejVManJaQ3Q3eF9kZDJZakw4WGo0X2JtSFJtSzR1elZBZ0tnblZodXR3anR0VGxvZw?oc=5",
+      "published": "2026-12-16T04:50:49+00:00",
+      "format": "lesson"
+    },
+    "slot": "evening",
+    "post_time": "21:00",
+    "local_day": "2026-12-16",
+    "format": "carousel",
+    "media_id": "18118464380611956",
+    "forced": false,
+    "run_id": "49815599093",
+    "at": "2026-12-16T15:30:58+00:00"
   }
 ]
