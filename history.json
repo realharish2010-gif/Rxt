@@ -1138,5 +1138,27 @@
     "reel_format": "Roast my spending as a debate/opinion: a TV court case where Buddy's purchases are the exhibits, the verdict is the opinion (keep the treat you love, cancel what you never use), then a quick glow-up",
     "slot": "evening",
     "post_time": "20:00"
+  },
+  {
+    "day": "2026-12-16",
+    "topic": "Managing your monthly salary like an IPL purse",
+    "template": "arches",
+    "content_type": "general trends",
+    "hook_style": "bold clear statement",
+    "topic_area": "budgeting",
+    "angle": "general trends",
+    "trend": {
+      "id": "gt-most-expensive-player-in-ipl",
+      "headline": "IPL Auction Bidding",
+      "source": "Google Trends",
+      "link": "https://trends.google.com/trending/rss?geo=IN",
+      "published": "2026-12-15T22:50:00-08:00",
+      "format": "general trends"
+    },
+    "hook": "If an IPL purse were your monthly salary",
+    "format": "carousel",
+    "local_day": "2026-12-16",
+    "slot": "midday",
+    "post_time": "14:00"
   }
 ]

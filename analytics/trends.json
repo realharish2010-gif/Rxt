@@ -1,145 +1,106 @@
 {
-  "updated": "2026-12-15T13:12:00+00:00",
-  "candidates": 187,
+  "updated": "2026-12-16T07:10:22+00:00",
+  "candidates": 193,
   "picks": [
     {
-      "id": "sbi-hikes-mclr-by-up-to-15-basis-points-across-tenures-will",
+      "id": "sbi-raises-key-lending-rates-how-much-costlier-could-home-ca",
       "kind": "news",
-      "headline": "SBI hikes MCLR by up to 15 basis points across tenures: Will your home loan EMI rise - CNBC TV18",
+      "headline": "SBI raises key lending rates: How much costlier could home, car loans get - CNBC TV18",
       "source": "CNBC TV18",
-      "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPSkQtSG9SamhDRUdhLUNNai1xMFB4WVpQVHJ1cENYNEg3Z1dfdVVvYmNPWUEyRnRXbFdQLXBWMmpHYlV0d3B4UTJiRFM0Snl5VGozUGxPUVFsZmVmVTRFRkxLMmVSVDVtSTdCcFpCb2tNZDFsLVlnOVFtNDJMZWtYbDVDZ0hXTGQ1Y1BacTRBYnMtdGU3cy00UmhBX0czS213WV9STHJaUDNoNFQ0NkpPNnpuSdIBuAFBVV95cUxNMElYOEFKTjVrZlZLSl9JeE93Ny1FSW1aeGxvRl90OThqaGs3RlctYU0xRWk3WXJFZ3pVZ0lkZHhGQ1NzXzJqR2pYWXdIXzdsSnZaY0pIUDJmLVRHX3FGU2dST3BsYzFDRVpqbVU5M1F2OTFwckFRbHhpSDNiVndHMXNwOVpDZjdhSFBEOE1OaGQ0MzNqQkF5X2xhT3FYRXAyRVE1RG5ocy1lNE1FU0dWYzA1c0Z1OVZt?oc=5",
-      "published": "2026-12-15T08:45:27+00:00",
+      "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNckZNbFdLdGh2RlVJbk5qSUJ0MGFlMC1USlZOSnc3MnJ1ZkpIZm5JLUcxdTFwTVk4V2VRWWFiWjhqd2hJYzlfemtBQXotX2lnZm5vWVJzM1g1RHI5Y2VNbl9BZ1loTU1kTUVUSmFqQ2M5MDhPV2ExVFhieWoxdXc2aUhQSFc0TWVLTEI0bURqUl9uVzRya3M4MUJnelNVQllNMVZWdmNERmJUazhYc0otV1ZwVmhkVVJnUFY0eHBUVE56aVpReFl3StIBzgFBVV95cUxPelZxX0RPWkZjeG1ESlh5Ui1MNWtCeE0tRFNaVGxpOW5IbVQ1QkFpeHo0TzFwN0hqT2FTa1FnajVCTHA2QlRBS3NnNmpMWjl1UXk1M192VmlyRjhvRkRtZ1NPR044ZlAta2VZMkN1RTBPQWw3MEJaVGRsZVczZlRQVXlOaXp0ZkN3STdRWmVlak5RVHM5QzJyRTZHV3NlejVManJaQ3Q3eF9kZDJZakw4WGo0X2JtSFJtSzR1elZBZ0tnblZodXR3anR0VGxvZw?oc=5",
+      "published": "2026-12-16T04:50:49+00:00",
       "topic_area": "debt",
-      "angle": "How benchmark lending rate hikes impact floating-rate loans, and practical steps to manage rising EMIs or extended loan tenures calmly.",
+      "angle": "How rising benchmark lending rates affect floating loan EMIs and tenures, and practical ways to absorb the increase in your monthly budget.",
       "facts": [
-        "SBI hikes MCLR by up to 15 basis points across tenures"
+        "SBI raises key lending rates",
+        "How much costlier could home, car loans get"
       ],
-      "avoid": "Do not forecast future interest rate trends, compare or criticize specific lenders, or push for loan refinancing.",
-      "relevance": 5,
-      "evergreen_ok": true,
-      "format": "lesson"
-    },
-    {
-      "id": "bima-sugam-goes-live-with-new-vehicle-insurance-how-the-plat",
-      "kind": "news",
-      "headline": "Bima Sugam goes live with new vehicle insurance: How the platform works - CNBC TV18",
-      "source": "CNBC TV18",
-      "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQdlpGU2xaZWNDbUthYjQ0WmlTcjVuQnhKcGdlWm9RUmFMYW1wR21scG1zMzhPT3RqTnFyYWVjT3ROWnZzai0zZHR5aFpncVRHdFpkMWFZeTFrbC1idDBNWWNDVFJNZHkyUUlnM3daZnNva3U2TnVnUHpVN0RMQUxVVUdCaFEwLVpkUmZmT2NCYUxLLUhSaGMxRGZlYW9jMGg3SVQ3TGNFVzZRN2FtQ1Y0NnZxYlRJWDVDMGJXdVFPWjZhMzlvZXAwS1dReU5CbWJFcHfSAdcBQVVfeXFMT3djWC1QNTkwYzdOalJmOVNaWE5GV2wzWFpDeUU5Ymk5czd4X0tpUDkwY3dZbXVFNVQ0ZzljbVROSTJVckg5QkZhSU54ZHBRTTFmSDBBNkwzV0tGYmRmbnZ1YjZGSzV3SHhQRVhUdmhlamJqNEg5UHFwT1RFQkE3UXY0bWNXLVVmeGRuSVFTa2ZDMGp1UUdIbURQN0VFeTY5ekxaZW5JdXBhMFM0aEtOMGRCQlB5ekprZngzbWtPSS1CUzBxdW82ZHJDUkVVQ25hMDNQdmYwUTA?oc=5",
-      "published": "2026-12-15T10:11:01+00:00",
-      "topic_area": "insurance basics",
-      "angle": "Why maintaining active vehicle insurance is essential, and how digital platforms can simplify comparing coverage and managing policy documents.",
-      "facts": [
-        "Bima Sugam goes live with new vehicle insurance"
-      ],
-      "avoid": "Do not endorse specific insurers, promise cheaper premiums, or provide legal advice on policy claims.",
+      "avoid": "Do not forecast future interest rate trends, critique specific banks, or push refinancing schemes.",
       "relevance": 4,
       "evergreen_ok": true,
       "format": "lesson"
     },
     {
-      "id": "from-saving-to-spending-on-experiences-how-india-s-gen-z-is",
+      "id": "home-loan-emi-or-sip-where-should-you-put-an-extra-rs-10-000",
       "kind": "news",
-      "headline": "From saving to spending on experiences: How India’s Gen Z is reshaping a $860 billion consumer market - Business Today",
-      "source": "Business Today",
-      "link": "https://news.google.com/rss/articles/CBMi_AFBVV95cUxQYU5OekZteFE4RG94VU10RnRObVZ6YlpVSzUwTHA3cGszb1FycTJOYTd0WHkyN0VJWjdsWmtTUXRKaWxqT09oSEttQkdScVJGUkdlc05ham9QLXBzRlF5REN5T0VydS1GTnBOYXljZ3lwb0dUenlSY2I3TWppRnI0YzJzZktlbjE1Z1JlU0pDUzVDQzF1MnhmMDV1VlY0OW13Rjkwa2hmOFZXeTMxVUViYzRsM2xVRmh0VGxkT3Iyc01LRVpxUlpjN2RySl9mbWh0RDBpV2hrUnYxNU5qaEQzTC14cFMyenV2NFhPUDBOOHptMnA1Y2pRQ1dxYXHSAYICQVVfeXFMTVV3MGVjM0M0MFRzVmNKZjU2cnVqWGg5ejNjYXBNR2ZoS3U1aWFoVUdMaExOcW5ZTUd6Y002cFgwaWhlRGs2djZ4Qnc5RFBVNVJNbEQ5UzZJUGZRUk0xSkhxX25fcFRTbndNRUU5NDRxanNjdk1IWnBLNTk5dGozOXNFTFRsMEI3aFpONHdxM29Lc2t1ZmpPTFgyTUs0d09WalVYMF9CM2hCVi1BMVI4aTRmYlZvSG8wbFI2SDFGUHdxcHVsYTZNVE5veUpheThfNkpCWFg2UWF6WnZkQjdFZHRrMXhiZDlJTWUyX0FhRUo4S2JQSGY5YnIzVGpYd25FdEhR?oc=5",
-      "published": "2026-12-14T23:30:08+00:00",
-      "topic_area": "budgeting",
-      "angle": "How to create a guilt-free spending plan for travel and lifestyle experiences while keeping foundational savings on track.",
-      "facts": [
-        "From saving to spending on experiences: How India’s Gen Z is reshaping a $860 billion consumer market"
-      ],
-      "avoid": "Do not criticize personal lifestyle spending, lecture younger demographics, or prescribe strict deprivation diets.",
-      "relevance": 4,
-      "evergreen_ok": true,
-      "format": "lesson"
-    },
-    {
-      "id": "not-invested-due-to-fear-of-taxes-man-with-rs-18-lakh-savin",
-      "kind": "news",
-      "headline": "'Not Invested Due To Fear Of Taxes’: Man With Rs 18 Lakh Savings Seeks Online Advice On Handling Finances - NDTV Profit",
+      "headline": "Home Loan EMI Or SIP: Where Should You Put An Extra Rs 10,000 Every Month? - NDTV Profit",
       "source": "NDTV Profit",
-      "link": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxNRk55UkpXQkVNUS1JZEVQZnAzdXZKelEtN2U0S0VRYmdjc0JJOWNqdlEtRlJwUVRZNUNRVWtBRjlVMHBvU0JKdE1hZHBKdFB6MmRDRWFmUTR0SUhoS0xlODd2VkNMcEJ0MkxKRlIxSmZMRWpqc3psVmxpZ1A0UE1IMHlhcTJ1Nm9TOHZGaU4wWklXZnNreXZkS1A3ZV9RTVdzVDdJZkhEdTN6eEdNeFhDbU9nLU5rU3kxeUdPVHNUVG1oOGV5QmhmTExVUC1TZFFVdThwS0d5bzh4VGNiWWxyM25yYnhaT3VTa2Vn0gHzAUFVX3lxTFBqa1BUVjJEUGgtRTNDUVRRR0tXbHpPM2kxeXhaeGlPU0JkS1VfQklUVXozYll4b2MyMnJBWGF2cl9LNGRYaUVxWXBuczViekFaZVd6elJyOXJabm1kZDI3RmNudlJ5aUlLSTZ1eEIzUkNwbk00UERnNW5DaDlHVTU5X1VZQ3RQSENwWGJyNGROT0V5WXVLUU1qZVZlRGd4bC1HbjVKcnFTbDVyN2E2dWVMQ2J3ekY1Y0ZHQWJLT2ZhcTZtLXhQY0RxU3d2bzlnY0Y4S29ZOXI5NkdTUE5LaXA1OXpCeHAwS3pJUTlDNTAyS0V3RQ?oc=5",
-      "published": "2026-12-14T09:04:40+00:00",
-      "topic_area": "money habits and mindset",
-      "angle": "Why holding excess cash out of tax confusion can quietly erode purchasing power, and how to evaluate your money based on net post-tax value.",
+      "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQX0plQjJmTXlMRnBOUnhIRmE2eWczUk1pc29XT3B2Tlg0ZXEyVE04LUxmV3A5RHUxeHRMeEtScms4SHBEbDJhYXVlVTJBdmcxaXlaWEZWYmhqWDBDR1o5eUVtVjJ3ZzhnYnpXVDVyUWFmQlZ1VV85bFR2T1hyUDNBLXBsWmN3ZUtHX2paSTk0MHVzdHNaOE95TGkwbGpaa2JBaHRUdWZOYllIeEhPSlZxeDhxMDBaUG95bUo2VEVheDlhVknSAcsBQVVfeXFMTUM5RXRJQmVRb3BvUzIteExjdjFPYzFncFEzclVsUl9Ia21OTEI1NFFpSlBYcXdWMTdyMTh3UDRjZ0dpYUJPeVMxVlhoSGFKSTdoQ0FnSDFQVjZHOW80bnp2MnhxM0MxRU5fNklPM1Y5NnVXakRqQnJoZThVNUVTbXpRUEN3bDRRbVhyNmFub1I1UVVvejlNcnIyOVVSTjItYm5Oak1SRWotb3JzQ2NqX2JKSDhlQlFPS3BIbWtIbGNVZnB1NWhjV3JjYzA?oc=5",
+      "published": "2026-12-15T09:27:13+00:00",
+      "topic_area": "debt",
+      "angle": "A simple checklist to decide whether to prepay an existing loan or build savings with your monthly surplus.",
       "facts": [
-        "'Not Invested Due To Fear Of Taxes’: Man With Rs 18 Lakh Savings Seeks Online Advice On Handling Finances"
+        "Home Loan EMI Or SIP: Where Should You Put An Extra Rs 10,000 Every Month?"
       ],
-      "avoid": "Do not provide specific tax-filing instructions, mock financial uncertainty, or recommend high-risk investment products.",
+      "avoid": "Do not promise investment returns, declare prepayment strictly superior to investing, or name specific investment products.",
+      "relevance": 4,
+      "evergreen_ok": true,
+      "format": "lesson"
+    },
+    {
+      "id": "missed-an-emi-rbi-s-new-rules-could-change-when-you-are-labe",
+      "kind": "news",
+      "headline": "Missed An EMI? RBI’s New Rules Could Change When You Are Labelled A Wilful Defaulter - NDTV Profit",
+      "source": "NDTV Profit",
+      "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxOaVdNRWlrUFF3NlF5cG5EY1VlR1pmVUYxZF95dTk5aDlxUmhKQVRVam93angtQkpGcXNnc0tqRTg1VUo5VkdoVVNmVGx0NEpBNHY0SHNYaUkwR1VKSGkxaTQ4a0ZoTHlfYmhvSkliTjlqdEN5WUhaaXNrM2ZLZ1I3NlZEZVh6dmdlRTJ4aG5kWjQxMng4Nkc3UzRFQmM4M1VucHEyUEJGbmdOak1tNk02UDNwa08wU1AtLURKbDJfMk5mdE5jTVN2VGI1dXJicGJfMFHSAdoBQVVfeXFMUGdMMWU5WXlPZmctSkoxSGR1R0c1TjFrUXhXT2d0QnkyM3lsVEpndlA5d0ZHMWR0NmdDMzB6eE9hRU9JWGhJMXZNLWFScWM4d1JHWGFGODRYM1NDMm41VFZaNWdGc2dPRGpaazJManZnVXVuXzNiWU5wUTNUWUQ3VEx3dTNsaFE3VVprYXVLclBMZVlKc0J1Zm9RVXViMWtpandkLUl6M0RFaDBxaHRUd0FiQWJtYkFkYnhCSEdpX1IwbnE3eV9DVjgxTW5wWUNTeDRLQW5JWHNKQWc?oc=5",
+      "published": "2026-12-15T05:05:18+00:00",
+      "topic_area": "credit",
+      "angle": "What actually happens when you miss a loan payment and how proactive communication with your lender protects your credit standing.",
+      "facts": [
+        "Missed An EMI? RBI’s New Rules Could Change When You Are Labelled A Wilful Defaulter"
+      ],
+      "avoid": "Do not provide legal advice, encourage defaulting, or use alarmist language about bank penalties.",
       "relevance": 4,
       "evergreen_ok": true,
       "format": "lesson"
     }
   ],
-  "general_candidates": 112,
+  "general_candidates": 110,
   "general_picks": [
     {
-      "id": "gt-avengers-doomsday-eyes-rs-150-crore-plus-opening-in-india",
+      "id": "gt-doomsday-dune-3-612m-global-presales-point-to-1-1b-combi",
       "kind": "general",
       "format": "general trends",
-      "headline": "Blockbuster movie anticipation",
-      "story": "Avengers Doomsday Eyes Rs 150 Crore-Plus Opening in India, Putting Baahubali 2's Nine-Year-Old Benchmark Under Threat - Sacnilk",
-      "source": "Sacnilk",
-      "link": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxOOUo0VXA1ZkplRkh3R1ZDZTRYSTlGUHV2NjNhNU9NLUVNYXlIRU1qUjhzaUJDbXYwMDNmcnRuV29NRXlwaU5RLVAtSkpnZGtqMDNUZ3puOXhnTkJzRFc0anRRLUxvM1ZkVENHSm1WTjF4RkJOc3RBUllRbTd4VmhTMkxSY1hJb1I5UHlULVFUUkswUmo3OXZjYTMydk04bUpnNzhnZTlzNC0tZlM5NWt4clhIVGNKZ3l0RlJ3LUE3UGJONUpMSzJQXzRqWDBKbV9rb0Nua1UwMWtBZDUw?oc=5",
-      "published": "2026-12-15T09:38:51+00:00",
+      "headline": "Blockbuster movie presales",
+      "story": "'Doomsday' & 'Dune 3' $612M+ Global Presales Point To $1.1B Combined Opening Weekend: Box Office Preview - Deadline",
+      "source": "Deadline",
+      "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQZ2hHSzdVcF9kaHM4NTZ4NHRiOVRwbi1pa0RWa2hhN3dFcnR4TlY0VVU3T3NKYkphNkhoRnBYQ0wyVzJVMk1QWFoxU0FjVFhYcEpkNG9DeWl5cDZncl9iQXliQ0Z2amdSMzR0MFI5ZGd3c0tDNTR1Q1VSYUVTdFRub3pyY1FZU1hGZDNvdnRIYw?oc=5",
+      "published": "2026-12-16T00:40:00+00:00",
       "traffic": "",
-      "topic_area": "budgeting",
-      "why_popular": "Avengers Doomsday is generating massive advance booking numbers and widespread excitement in India.",
-      "bridge": "Just like planning early for a highly anticipated movie premiere, setting aside money for your 'fun fund' each month ensures you enjoy life without breaking your budget.",
-      "hook": "Got your tickets? Don't forget your budget!",
-      "meme_format": "Expectation vs reality",
+      "topic_area": "financial goals and planning",
+      "why_popular": "Massive global interest and high presale numbers for major upcoming cinematic releases are dominating headlines.",
+      "bridge": "Just like booking tickets in advance for a big release, planning your finances early helps you afford the things you love without the last-minute stress.",
+      "hook": "Don't miss the show—book your future early!",
+      "meme_format": "This or that",
       "facts": [
-        "Avengers Doomsday is eyeing a 150 crore-plus opening in India.",
-        "Advance bookings for the movie have already crossed 200 crore."
+        "Global presales for upcoming blockbusters exceed $612 million.",
+        "High demand for opening weekend tickets is record-breaking."
       ],
-      "avoid": "Do not suggest spending beyond your means or taking loans for entertainment.",
+      "avoid": "Do not suggest specific movies or theaters to visit.",
       "relevance": 5,
       "fun": 4
     },
     {
-      "id": "gt-how-to-make-japan-trend-in-india-reels-on-instagram-turn",
+      "id": "gt-yearender-2026-5-runway-to-reality-fashion-trends-that-ha",
       "kind": "general",
       "format": "general trends",
-      "headline": "Turning local locations into cinematic reels",
-      "story": "How to make Japan trend in India reels on Instagram? Turn everyday desi locations into cinematic Japanese-style videos with viral Shounenki song - Indiatimes",
-      "source": "Indiatimes",
-      "link": "https://news.google.com/rss/articles/CBMirwJBVV95cUxQS0VFQjY2VGpOMFN6TnBHdGNWN2J2M2w1TjgxUzN1Vy04U19pdnoyVDZTQ1J1ZjRqSUMxQnhtdVIydWZyaWEzTWhtcFpFd0dCM295THNKV0hxWkNySjhIRGJNRmNBOWdzaXVtMXA2TVBXMko2Um55R3dBVnBaM3BRWE95a0NIa2ZRWjdBRXl2REwwWENFczVYNEgtR2ZVVzA5em9wXzdKcm1ELWE3c1JUQ0xnNTNPa0lsTHhZY2t3M18ySHBrcm5DdEZoU29yUF9mZjNNU29vaEt1SnhvblotNDJabWdhenNicThTaXFpQmxkN1BPMXJNRktZVFdfZjZtTENzMERXcm9OOVRpMFl4NDNvbHFaaEo2UllwSkJqWGJUNV9MakZpT1pGSUNuYXPSAbQCQVVfeXFMT0FGU0t0QkhtY1RZTnptZnVvVzR6amREUzllTHVtQkJzbThNdGtFdnpRNXd1OVc2UG1tRjBwOVRhc25kZGRJN2tkT1B5SFlvNERnZnk4WGhXUGl6ajN0QWY2WWpOTks5WUZsRzZNNF9zcWtJcjV3WWd4eHYwZEN4Z0VJdTJUYkVjOXVIZ2Z2a0VLeFRybVZ3QjhrNlRlMXBrVlN0Q3lWeVlPcWhJcjROTmhINWlJVVlMeDA1cmdnNVkzVmY0MDE3VERGUDJiaTMwdk5SWUdHWWdSb2dveldDU3JlT1pNMV9yNGFyYlJpaVMzal9ncThFcUxqR3VVa20wSVRscDBhekdqU1NrZ3BsXzZuZUJMU1hCeFZOcGlOWTJ2YXB5SV80UVh0a2VMSUJRZE1XVW8?oc=5",
-      "published": "2026-12-12T14:38:54+00:00",
+      "headline": "Runway-to-reality fashion trends",
+      "story": "Yearender 2026: 5 runway-to-reality fashion trends that had everyone dressing differently - The Times of India",
+      "source": "The Times of India",
+      "link": "https://news.google.com/rss/articles/CBMigwJBVV95cUxNTzNfaG4xb2RZakdscUlmbkgyV0hqNUZWZW1lQm03azZ4d0VwcEdFWXJLUlNCUkdLbVdlRDJCX253STYzdDdFekp6VXExVU9EXzVSeURERnBHMUswcUJhaUpZZDRLUkw2Tm4wa1lDeHFBckcwbHV2S0VQVUw2cEl2SHVvbGloQjV6ajE4QjhUMWxPeUZLdEtTejRsOENQblZLUDFoWkFIUzRwV29FSGZzNW84SzdTanBoVDlGRnBtVzhVVmVXTGd5SG5zUHlFQWRuai04TW9qclpCNXdhWHhlTjZYVXVkMHprd2pHY0xmTkVqSHR5TnNGWl9OX1BqdFU0VXdB0gGLAkFVX3lxTFBDb2pYZWdlcnROclNZUFRYY1JHSW5STEVvRVVDZnNRbEdVVTVKYTRZQ19qd3Q2QXFGczQyRW1VYXhmdmtaWWxjNUZya2FXejV0bS1qVGhLZ3dVend4bW1nd1N1SktxWVdYTnY3Tm5NclV4NDh0LXkxdDBLOVYyaHFSWGg0cXpJVldiTEVvZVJHUm1NbjNTbU5CeHdEQVI3djduWHdablQ3UUY3a2F5eDlUam0tZExjeG9Ub3RxeDJfb1diYW5NMnM2TUhGeHpUVXprWHU1UlU2QmY3bHFIN0tiRi1NcHhlVVpMS05ITmNZMnB3b010VzJITE1hT2ZHcEplNzRaOVp0R0o4Zw?oc=5",
+      "published": "2026-12-15T00:30:00+00:00",
       "traffic": "",
       "topic_area": "money habits and mindset",
-      "why_popular": "People are using a viral Japanese-style song to transform everyday desi locations into aesthetic, cinematic videos.",
-      "bridge": "Just like a new filter changes how a place looks, shifting your perspective on small savings can reveal they are actually the 'main character' of your financial journey.",
-      "hook": "Change your lens, change your bank balance.",
-      "meme_format": "Main character energy",
+      "why_popular": "The year-end review of 2026 fashion trends has sparked widespread online conversation about style choices.",
+      "bridge": "Following every viral fashion trend can empty your pockets, but building a 'classic' financial wardrobe ensures you are always ready for the future.",
+      "hook": "Stop buying trends, start building a classic plan.",
+      "meme_format": "Expectation vs reality",
       "facts": [
-        "The trend uses the viral Shounenki song.",
-        "It focuses on turning everyday desi locations into cinematic-style videos."
+        "2026 saw 5 major runway-to-reality fashion trends.",
+        "Y2K aesthetic remained a defining style moment."
       ],
-      "avoid": "Do not imply that you can become rich instantly or that money is just about appearances.",
+      "avoid": "Do not make judgmental comments about people's personal fashion or spending choices.",
       "relevance": 4,
-      "fun": 5
-    },
-    {
-      "id": "gt-aries-horoscope-today-december-15-2026-vogue-india",
-      "kind": "general",
-      "format": "general trends",
-      "headline": "Daily horoscopes",
-      "story": "Aries Horoscope Today: December 15, 2026 - Vogue India",
-      "source": "Vogue India",
-      "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE12eFBZWUNOSmF3ZkNSanJOZVhWdDEyQ3RjaUR5ZHQ1ZF9KblJYTmxEUU9zYl9xX3BKZWJsazFwUjNYMGg0YVBiUEZ1QURBSmUzTlFaemxlUC1wOWFoV01OZ0FPTEhEdEd1WmVwNTBYTHJuRDQ1M3c?oc=5",
-      "published": "2026-12-15T00:20:00+00:00",
-      "traffic": "",
-      "topic_area": "financial goals and planning",
-      "why_popular": "Horoscopes remain a consistent, widely searched topic as people look for daily guidance and insights.",
-      "bridge": "While stars might predict your day, your financial future is best written by your own consistent habits, not celestial alignment.",
-      "hook": "Your money fortune? It's in your hands.",
-      "meme_format": "If ... were a money habit",
-      "facts": [
-        "Daily horoscopes are a top search trend on December 15, 2026.",
-        "They offer insights for all 12 zodiac signs."
-      ],
-      "avoid": "Do not claim to predict future financial outcomes or provide any form of financial advice based on astrology.",
-      "relevance": 5,
       "fun": 3
     }
   ],
@@ -147,50 +108,44 @@
     "hints": {
       "content_type": [
         "simple explainer",
-        "quick rule of thumb",
         "myth vs fact"
       ],
       "hook_style": [
         "bold clear statement",
-        "surprising but true fact",
-        "number or list"
+        "direct question",
+        "relatable everyday situation"
       ],
       "topic_area": [
-        "money habits and mindset",
-        "financial goals and planning"
+        "financial goals and planning",
+        "money habits and mindset"
       ]
     },
     "counts": {
       "content_type": {
-        "simple explainer": 22,
-        "quick rule of thumb": 1,
+        "simple explainer": 23,
         "myth vs fact": 1
       },
       "hook_style": {
-        "surprising but true fact": 8,
-        "number or list": 3,
-        "bold clear statement": 11,
         "relatable everyday situation": 1,
-        "direct question": 1
+        "bold clear statement": 19,
+        "myth-busting": 1,
+        "direct question": 3
       },
       "topic_area": {
-        "money habits and mindset": 3,
-        "financial goals and planning": 1
+        "financial goals and planning": 1,
+        "money habits and mindset": 1
       }
     },
     "formats": {
-      "reel": 33,
-      "carousel": 8,
-      "single image/video": 7
+      "reel": 26,
+      "single image/video": 15,
+      "carousel": 8
     },
     "best_hours_ist": [
-      1,
-      2,
-      3,
+      7,
       8,
-      9,
-      10,
       11,
+      12,
       13,
       16,
       17,
@@ -200,64 +155,44 @@
       21
     ],
     "notes": [
-      "Direct provocative quote immediately grabs attention.",
-      "Key figures in the headline quickly establish importance.",
-      "Engaging conversational quote sparks immediate curiosity.",
-      "Urgent breaking news alert creates high-stakes interest.",
-      "Unexpected and humorous quote hooks the audience instantly.",
-      "Narrative biographical hook builds anticipation for long-form content.",
-      "Unconventional remark compels readers to seek context.",
-      "Authoritative quote immediately communicates significance."
+      "Describes a viral celebrity moment to capture immediate curiosity.",
+      "Uses a high-stakes warning to drive urgency.",
+      "Highlights a major business acquisition to create professional interest.",
+      "Summarizes a compelling professional background story.",
+      "Connects a seasonal trend to a specific financial action.",
+      "Focuses on a broader mission to build community trust.",
+      "Uses news-style alert to provide an industry update.",
+      "Highlights professional intrigue to draw viewers to a video."
     ],
     "examples": [
       {
-        "account": "economictimes",
-        "permalink": "https://www.instagram.com/reel/Dg9A260yBi8/",
-        "rel": 79.32,
-        "format": "REELS",
-        "first_line": "‘I'm popular in #India, I'll run against him’: #Modi-#Trump #banter at $500 #billion #deal signing | https://tinyl.co/5U",
-        "content_type": "simple explainer",
-        "hook_style": "surprising but true fact",
-        "topic_area": "other"
-      },
-      {
-        "account": "economictimes",
-        "permalink": "https://www.instagram.com/reel/Dg9ArWcSPBi/",
-        "rel": 15.01,
-        "format": "REELS",
-        "first_line": "#India-#US #interim trade deal: #India secures 17% #US #tariff as #trade #deal targets $500 bn | https://tinyl.co/5UPZ",
-        "content_type": "simple explainer",
-        "hook_style": "number or list",
-        "topic_area": "other"
-      },
-      {
         "account": "moneycontrolcom",
-        "permalink": "https://www.instagram.com/reel/Dg8fLeNDsat/",
-        "rel": 14.1,
+        "permalink": "https://www.instagram.com/reel/Dg_bgNgjkiP/",
+        "rel": 16.67,
         "format": "REELS",
-        "first_line": "#WATCH | \"If you’re doing a movie on the Prime Minister of India, there’s nobody to play the role of Modi.\"",
+        "first_line": "Italy’s Prime Minister Giorgia Meloni was seen smiling at her phone and appearing to type a reply as Canadian Prime Mini",
         "content_type": "simple explainer",
-        "hook_style": "surprising but true fact",
+        "hook_style": "relatable everyday situation",
         "topic_area": "other"
       },
       {
-        "account": "moneycontrolcom",
-        "permalink": "https://www.instagram.com/reel/Dg8Zh_evvj4/",
-        "rel": 12.87,
-        "format": "REELS",
-        "first_line": "#BREAKING | India - US sign Historic Trade Deal !!",
+        "account": "economictimes",
+        "permalink": "https://www.instagram.com/p/Dg_5LeVlwrp/",
+        "rel": 13.56,
+        "format": "FEED",
+        "first_line": "#LinkInBio | Sonam Wangchuk issues a warning to the Centre over Ladakh's rights | Prominent climate activist Sonam Wangc",
         "content_type": "simple explainer",
         "hook_style": "bold clear statement",
         "topic_area": "other"
       },
       {
-        "account": "moneycontrolcom",
-        "permalink": "https://www.instagram.com/reel/Dg8b_WxlXMb/",
-        "rel": 9.28,
-        "format": "REELS",
-        "first_line": "#WATCH | When I'm finished with the United States being President, I'm going to go and run against PM Modi: TRUMP ",
+        "account": "economictimes",
+        "permalink": "https://www.instagram.com/p/Dg_3wRpl0D0/",
+        "rel": 13.56,
+        "format": "FEED",
+        "first_line": "#LinkInBio | Nykaa adds a dash of star-powered glow to its expanding beauty shelf | FSN E-Commerce Ventures Limited (Nyk",
         "content_type": "simple explainer",
-        "hook_style": "surprising but true fact",
+        "hook_style": "bold clear statement",
         "topic_area": "other"
       },
       {
@@ -268,36 +203,6 @@
         "first_line": "In the latest episode of The Back Office, we sit down with vishnus.jpg, one of the earliest members of Zerodha’s tech te",
         "content_type": "simple explainer",
         "hook_style": "bold clear statement",
-        "topic_area": "money habits and mindset"
-      },
-      {
-        "account": "economictimes",
-        "permalink": "https://www.instagram.com/reel/Dg9Fn--SiGu/",
-        "rel": 5.1,
-        "format": "REELS",
-        "first_line": "'Nobody makes better carpet than Modi': #Modi-#Trump #banter over specially recreated #ballroom 🔗 https://tinyl.co/5UQU",
-        "content_type": "simple explainer",
-        "hook_style": "surprising but true fact",
-        "topic_area": "other"
-      },
-      {
-        "account": "economictimes",
-        "permalink": "https://www.instagram.com/reel/Dg9FknXyH4y/",
-        "rel": 5.07,
-        "format": "REELS",
-        "first_line": "‘A powerful deal for #India's future’: #PMModi on historic #India-#US #TradeDeal 🔗 https://tinyl.co/5UQV",
-        "content_type": "simple explainer",
-        "hook_style": "bold clear statement",
-        "topic_area": "other"
-      },
-      {
-        "account": "economictimes",
-        "permalink": "https://www.instagram.com/reel/Dg9M1O-yCcL/",
-        "rel": 4.96,
-        "format": "REELS",
-        "first_line": "'Nobody makes better carpets than #Modi': #Trump praises #India's #carpet-making skills 🔗 https://tinyl.co/5UR7",
-        "content_type": "simple explainer",
-        "hook_style": "surprising but true fact",
         "topic_area": "other"
       },
       {
@@ -306,19 +211,29 @@
         "rel": 4.86,
         "format": "FEED",
         "first_line": "This festive season, gift stocks, ETFs, or mutual funds to your loved ones.😀",
-        "content_type": "quick rule of thumb",
-        "hook_style": "relatable everyday situation",
+        "content_type": "simple explainer",
+        "hook_style": "bold clear statement",
         "topic_area": "financial goals and planning"
       },
       {
         "account": "zerodhaonline",
         "permalink": "https://www.instagram.com/p/Dft61niksaP/",
-        "rel": 4.49,
+        "rel": 4.5,
         "format": "FEED",
         "first_line": "Not just on Children’s Day but all year round, across India, we’re helping children learn about money, build financial a",
         "content_type": "simple explainer",
         "hook_style": "bold clear statement",
         "topic_area": "money habits and mindset"
+      },
+      {
+        "account": "moneycontrolcom",
+        "permalink": "https://www.instagram.com/p/Dg-D8c4h98X/",
+        "rel": 4.07,
+        "format": "FEED",
+        "first_line": "🚨 MC IPL deal scoop confirmed! TVS Motor Company on December 15 announced an investment in Times Cricket LLP, through wh",
+        "content_type": "simple explainer",
+        "hook_style": "bold clear statement",
+        "topic_area": "other"
       },
       {
         "account": "zerodhaonline",
@@ -327,54 +242,94 @@
         "format": "FEED",
         "first_line": "In the latest episode of The Back Office, we talk to Vinay about his journey, how Zerodha’s tech team works, its open-so",
         "content_type": "simple explainer",
-        "hook_style": "number or list",
+        "hook_style": "bold clear statement",
+        "topic_area": "other"
+      },
+      {
+        "account": "moneycontrolcom",
+        "permalink": "https://www.instagram.com/p/Dg-KauhhKeH/",
+        "rel": 3.83,
+        "format": "FEED",
+        "first_line": "#InPics | Italian Prime Minister Giorgia Meloni shared a selfie with Prime Minister Narendra Modi on the sidelines of th",
+        "content_type": "simple explainer",
+        "hook_style": "bold clear statement",
+        "topic_area": "other"
+      },
+      {
+        "account": "groww_official",
+        "permalink": "https://www.instagram.com/reel/DfpCn57RLCQ/",
+        "rel": 3.78,
+        "format": "REELS",
+        "first_line": "It has been a year since we became a publicly listed company.",
+        "content_type": "simple explainer",
+        "hook_style": "bold clear statement",
+        "topic_area": "other"
+      },
+      {
+        "account": "zerodhaonline",
+        "permalink": "https://www.instagram.com/p/Dfd6zhRMz3r/",
+        "rel": 3.65,
+        "format": "FEED",
+        "first_line": "",
+        "content_type": null,
+        "hook_style": null,
+        "topic_area": null
+      },
+      {
+        "account": "moneycontrolcom",
+        "permalink": "https://www.instagram.com/p/Dg-XyWYiSpA/",
+        "rel": 3.54,
+        "format": "FEED",
+        "first_line": "Former Indian Premier League (IPL) chairman Lalit Modi has said that despite acquiring British citizenship, his emotiona",
+        "content_type": "simple explainer",
+        "hook_style": "bold clear statement",
         "topic_area": "other"
       }
     ],
     "reels": [
       {
-        "account": "economictimes",
-        "permalink": "https://www.instagram.com/reel/Dg9A260yBi8/",
-        "rel": 79.32
-      },
-      {
-        "account": "economictimes",
-        "permalink": "https://www.instagram.com/reel/Dg9ArWcSPBi/",
-        "rel": 15.01
-      },
-      {
         "account": "moneycontrolcom",
-        "permalink": "https://www.instagram.com/reel/Dg8fLeNDsat/",
-        "rel": 14.1
+        "permalink": "https://www.instagram.com/reel/Dg_bgNgjkiP/",
+        "rel": 16.67
       },
       {
-        "account": "moneycontrolcom",
-        "permalink": "https://www.instagram.com/reel/Dg8Zh_evvj4/",
-        "rel": 12.87
+        "account": "groww_official",
+        "permalink": "https://www.instagram.com/reel/DfpCn57RLCQ/",
+        "rel": 3.78
       },
       {
-        "account": "moneycontrolcom",
-        "permalink": "https://www.instagram.com/reel/Dg8b_WxlXMb/",
-        "rel": 9.28
-      },
-      {
-        "account": "economictimes",
-        "permalink": "https://www.instagram.com/reel/Dg9Fn--SiGu/",
-        "rel": 5.1
+        "account": "labourlawadvisor",
+        "permalink": "https://www.instagram.com/reel/DgAdGSBtzeD/",
+        "rel": 3.41
       },
       {
         "account": "economictimes",
-        "permalink": "https://www.instagram.com/reel/Dg9FknXyH4y/",
-        "rel": 5.07
+        "permalink": "https://www.instagram.com/reel/Dg_5_FTSmjE/",
+        "rel": 3.26
+      },
+      {
+        "account": "labourlawadvisor",
+        "permalink": "https://www.instagram.com/reel/Dg7vhQ1tUvm/",
+        "rel": 3.15
       },
       {
         "account": "economictimes",
-        "permalink": "https://www.instagram.com/reel/Dg9M1O-yCcL/",
-        "rel": 4.96
+        "permalink": "https://www.instagram.com/reel/Dg_8vmFSS--/",
+        "rel": 3.0
+      },
+      {
+        "account": "labourlawadvisor",
+        "permalink": "https://www.instagram.com/reel/DgK2jqfTzXQ/",
+        "rel": 2.82
+      },
+      {
+        "account": "zerodhaonline",
+        "permalink": "https://www.instagram.com/reel/Dfo_w_UoIn7/",
+        "rel": 2.8
       }
     ],
-    "measured": 48,
-    "updated": "2026-12-15T06:42:56+00:00",
+    "measured": 49,
+    "updated": "2026-12-16T07:10:22+00:00",
     "looked_at": 150
   },
   "errors": [],
@@ -388,6 +343,7 @@
     "gt-avengers-doomsday-advance-booking-robert-downey-jr-starr",
     "gt-box-office-avengers-doomsday-already-becomes-3rd-highest",
     "gt-bride-and-groom-make-spectacular-entry-at-venue-inside-gi",
+    "gt-most-expensive-player-in-ipl",
     "gt-saif-ali-khan-s-23-year-old-sweater-has-kareena-kapoor-kh",
     "gt-stay-humble-focus-on-cricket-vaibhav-sooryavanshi-reveal",
     "gt-who-is-sujal-jaiswar-meet-the-creator-behind-instagram-s",
@@ -397,5 +353,5 @@
     "order-in-respect-of-mr-anil-gurjar-in-the-matter-of-unregist",
     "rbi-issues-amendment-directions-on-suspected-money-mule-acco"
   ],
-  "patterns_tried": "2026-12-15T06:42:09+00:00"
+  "patterns_tried": "2026-12-16T07:10:08+00:00"
 }
