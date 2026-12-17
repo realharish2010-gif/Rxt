@@ -1382,5 +1382,32 @@
     "forced": false,
     "run_id": "49815599093",
     "at": "2026-12-16T15:30:58+00:00"
+  },
+  {
+    "day": "2026-12-17",
+    "folder": "2026-12-17_065514",
+    "topic": "Adjusting your routine monthly budget for inflation",
+    "template": "arches",
+    "hook": "A static budget does not work forever",
+    "content_type": "simple explainer",
+    "hook_style": "myth-busting",
+    "topic_area": "budgeting",
+    "angle": "trend-tied",
+    "trend": {
+      "id": "how-to-factor-inflation-before-setting-a-2027-monthly-budget",
+      "headline": "How To Factor Inflation Before Setting A 2027 Monthly Budget? - NDTV Profit",
+      "source": "NDTV Profit",
+      "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNeV9helVEZUVySDh1QjVNVzFtYk9nWWxKWmZQZE1NNmtZQUNpTFFqVDBOYnZObWFObmpONkdRb2tOZG42Q3BQak9sZjYwWVF0MzR4LXBtWXZmZGNnbVVNbXJHd0laZlZVSWRqU0Zaa2VBdk5TcDZOeG1DWXJQREVOeUlfZ0FrRzB1aWwzQW9pSTBPSEF3NTNSR2xDaDNTLVFTbVFlQVEwUFJGOXlBaGF4VmhfWdIBuwFBVV95cUxNOGE1M0V6Um5MLVpubzU2czdVVE5nUDc5MTBNRGVDSU14WEVyajk5VGhweTRnVkEzTG5FSUtxYW9NNG5XZ2VWZjIwckJyTkJUdjlxc1F6WFNjc1NxTkFidW5Jd0R2X3diTFpQeWpYMzVXMDlvNHNMTHEtWUJmWjJWTEM4N3hZNVBBeEZ5a2plMEpSUnduZjBsN1RPRUhfOHY5RF94SFFqcS05SGJ1Y1A3SHdNbUtaRDFTX0gw?oc=5",
+      "published": "2026-12-16T05:37:08+00:00",
+      "format": "lesson"
+    },
+    "slot": "midday",
+    "post_time": "12:30",
+    "local_day": "2026-12-17",
+    "format": "carousel",
+    "media_id": "18132126584787201",
+    "forced": false,
+    "run_id": "49993592410",
+    "at": "2026-12-17T07:00:55+00:00"
   }
 ]
