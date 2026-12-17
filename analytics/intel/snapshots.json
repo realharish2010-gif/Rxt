@@ -3643,6 +3643,37 @@
       "reposts": "measured"
      },
      "status": "done"
+    },
+    "1d": {
+     "at": "2026-12-17T16:09:08+00:00",
+     "age_h": 24.6,
+     "metrics": {
+      "reach": 1,
+      "likes": 1,
+      "comments": 0,
+      "saved": 0,
+      "shares": 0,
+      "views": 2,
+      "total_interactions": 1,
+      "profile_visits": 0,
+      "profile_activity": 0,
+      "follows": 0,
+      "reposts": 0
+     },
+     "metric_status": {
+      "reach": "measured",
+      "likes": "measured",
+      "comments": "measured",
+      "saved": "measured",
+      "shares": "measured",
+      "views": "measured",
+      "total_interactions": "measured",
+      "profile_visits": "measured",
+      "profile_activity": "measured",
+      "follows": "measured",
+      "reposts": "measured"
+     },
+     "status": "done"
     }
    }
   },
@@ -3686,8 +3717,40 @@
   "18085539440457785": {
    "posted_at": "2026-12-17T14:30:39+00:00",
    "kind": "feed",
-   "checkpoints": {}
+   "checkpoints": {
+    "1h": {
+     "at": "2026-12-17T16:09:08+00:00",
+     "age_h": 1.6,
+     "metrics": {
+      "reach": 0,
+      "likes": 0,
+      "comments": 0,
+      "saved": 0,
+      "shares": 0,
+      "views": 1,
+      "total_interactions": 0,
+      "profile_visits": 0,
+      "profile_activity": 0,
+      "follows": 0,
+      "reposts": 0
+     },
+     "metric_status": {
+      "reach": "measured",
+      "likes": "measured",
+      "comments": "measured",
+      "saved": "measured",
+      "shares": "measured",
+      "views": "measured",
+      "total_interactions": "measured",
+      "profile_visits": "measured",
+      "profile_activity": "measured",
+      "follows": "measured",
+      "reposts": "measured"
+     },
+     "status": "done"
+    }
+   }
   }
  },
- "updated": "2026-12-17T15:08:39+00:00"
+ "updated": "2026-12-17T16:09:08+00:00"
 }
