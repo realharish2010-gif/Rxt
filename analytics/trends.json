@@ -1,7 +1,25 @@
 {
-  "updated": "2026-12-17T06:45:21+00:00",
-  "candidates": 187,
+  "updated": "2026-12-17T13:14:58+00:00",
+  "candidates": 184,
   "picks": [
+    {
+      "id": "missed-dec-15-advance-tax-deadline-here-s-how-much-penalty-c",
+      "kind": "news",
+      "headline": "Missed Dec 15 Advance Tax Deadline? Here's How Much Penalty Can Add Up Every Day - NDTV Profit",
+      "source": "NDTV Profit",
+      "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOMG54UFo4Y2oxdzd6djVNcmxzVU9yeVludnJ1VHFteWtGQmFIY3U5eGVTVF81aDJfMVVhV0Z1S3NlZVV4VjVMRGhkdlhUOTdoOXpQWmJaRXhla3lfMnhTcmxpMDJ3VHZOLVZVUm5wYUtOQzNpblhOTTEtV1FzemRaaFFRZDBTWlg5b0lJVFpyQjRRM0dLVDRZTFBNMGdHcHV4MFJsOWFuSjNVSW9FVGVVMU9Rbi1OMlVxdWhyNWhBTjg0RHFnaXE3bDJqM28?oc=5",
+      "published": "2026-12-16T16:27:50+00:00",
+      "topic_area": "money habits and mindset",
+      "angle": "Staying on top of tax deadlines is a key part of financial health to avoid unnecessary interest or penalties on your hard-earned money.",
+      "facts": [
+        "Missed Dec 15 advance tax deadline.",
+        "Penalty can add up every day."
+      ],
+      "avoid": "Do not offer tax filing advice or suggest specific tax-saving strategies.",
+      "relevance": 5,
+      "evergreen_ok": false,
+      "format": "news content"
+    },
     {
       "id": "what-is-upi-lite-no-pin-needed-for-small-transactions-but-yo",
       "kind": "news",
@@ -9,95 +27,39 @@
       "source": "NDTV Profit",
       "link": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxNYlFMb0FqdUF0T0pORG5IZnNVU2FPX2k3UDZXSW1qTmFEWjJ4cHV1TkNnSWc4SS1Ic0pVRFNTbzJ2aTdVU2hObnp6Y1JaTlcxLVUzcGRWbzBpX3g4TUxYYmNxWW1vYXJBNDNKbm1NTlNzcnNLQ2Mwa2pHM2lDNlJFUktDQnl3Wm9zYzViel9wZlVtN3JBNjVrYXl6X3ozb1pYa21td0pYaDlVMk5GcUk3Q1N2Q2R3X3dxWGktd3dXQTdxbFg2NmY1aW1VNW5Wdmk3QXVtRWVEU3Z0OFRHa1HSAeYBQVVfeXFMTmJreGlVYnhfdEVkMFNxMFhtZFloVlhzcVBqT2pnOHJ4UVNJTEpGTm9UN3NLckp3V3R6blJQZ29SNmhUa2ZDYjBtY2Z6enN5TnlCYmQyRTFQU091bHBneFJDRjh2TW9EQnBDYzZLNHhxRi1ZOURET3RSdVBTTmJvejdZM25ucnZLOGFLR1NKelViQ0EycUZjWkgtcE5ScHV0ei1vT09XRjl6ZDUxX0U2M2pUajhoczRmMnNLdnlvQTMyZzQwYXY4anJCQjhJd0Fyc1pjSjA0MDIyZmV2S0dPMllOZlhTV3c?oc=5",
       "published": "2026-12-16T09:46:12+00:00",
-      "topic_area": "budgeting",
-      "angle": "Using dedicated small-balance payment tools to separate micro-expenses from your main bank account and simplify expense tracking.",
+      "topic_area": "money habits and mindset",
+      "angle": "Convenience features like 'no-PIN' transactions are helpful, but maintaining a dedicated budget for digital wallets helps you track spending better.",
       "facts": [
-        "UPI Lite requires no PIN for small transactions"
+        "UPI Lite allows no PIN needed for small transactions."
       ],
-      "avoid": "Do not endorse specific payment apps or encourage mindless spending just because transactions are PIN-less.",
-      "relevance": 4,
-      "evergreen_ok": true,
-      "format": "lesson"
-    },
-    {
-      "id": "indians-are-buying-homes-later-median-homebuying-age-rises-t",
-      "kind": "news",
-      "headline": "Indians are buying homes later: Median homebuying age rises to 40 from 36 - Business Standard",
-      "source": "Business Standard",
-      "link": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxQcXVDalFMRUJjbXdIN3kwTkctYnI3Sk8xN1Z2STBxNjAtS0dBNno5SnBZTkduS2FuZFQzTXczRGFRd2FldkNSMzEyMlk3MzdqVDRRcFFpMDFqOE9BQVE5UnJhdTEyMUNhS0VnUWtacmJOYjZsWlB1ak56UmhQNEVtQkhwQklBRFY1ZF9YTHdEVG5ldjVDWi1YX05RSVFlY1pwRDBJOHlsSngtUjJpV3NrV0xXcExuNW1US1YzNGxlNW96cUE1M2NGME84c0lvaGVxczkwVld6N3VUTUJEWHQzNTl3TzNyUdIB6wFBVV95cUxOYzk4SkFPWTF2QlhOMzNrWEd3ZzNvLVZWbjl6QjQ1VVBWSHMwTHh0d3pUNXdSNndRaExMQjJmWG8wWTZqZzI0ZHR6ZkFkMC1ZcDdPSEVpSWhuYW5xRVgwZFJXQjBLWlBaeU1pZ3Vjc2JwUTR4RzN6U2FRWWhHUWROWWtMNHN0Q1FOSkNCN0dHRnpoSkE1M2owSHNXbW5ULWpwZGxELTBPc3BhR2F0MXlLWkxUV3AxQ2JrYzZUSVNmR0w0YTd1b19HdjZ5M3U4SWRaZXZnRWk0OHJUSzB6RlVDcWdNTHZKTFhLLS1V?oc=5",
-      "published": "2026-12-17T03:30:00+00:00",
-      "topic_area": "financial goals and planning",
-      "angle": "Why taking time to build emergency savings and a solid down payment before committing to a home loan is a healthy financial decision.",
-      "facts": [
-        "Median homebuying age rises to 40 from 36",
-        "Indians are buying homes later"
-      ],
-      "avoid": "Do not predict property prices, debate rent versus buy, or judge anyone for their chosen age of homeownership.",
-      "relevance": 4,
-      "evergreen_ok": true,
-      "format": "lesson"
-    },
-    {
-      "id": "missed-an-emi-rbi-s-new-rules-could-change-when-you-are-labe",
-      "kind": "news",
-      "headline": "Missed An EMI? RBI’s New Rules Could Change When You Are Labelled A Wilful Defaulter - NDTV Profit",
-      "source": "NDTV Profit",
-      "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxOaVdNRWlrUFF3NlF5cG5EY1VlR1pmVUYxZF95dTk5aDlxUmhKQVRVam93angtQkpGcXNnc0tqRTg1VUo5VkdoVVNmVGx0NEpBNHY0SHNYaUkwR1VKSGkxaTQ4a0ZoTHlfYmhvSkliTjlqdEN5WUhaaXNrM2ZLZ1I3NlZEZVh6dmdlRTJ4aG5kWjQxMng4Nkc3UzRFQmM4M1VucHEyUEJGbmdOak1tNk02UDNwa08wU1AtLURKbDJfMk5mdE5jTVN2VGI1dXJicGJfMFHSAdoBQVVfeXFMUGdMMWU5WXlPZmctSkoxSGR1R0c1TjFrUXhXT2d0QnkyM3lsVEpndlA5d0ZHMWR0NmdDMzB6eE9hRU9JWGhJMXZNLWFScWM4d1JHWGFGODRYM1NDMm41VFZaNWdGc2dPRGpaazJManZnVXVuXzNiWU5wUTNUWUQ3VEx3dTNsaFE3VVprYXVLclBMZVlKc0J1Zm9RVXViMWtpandkLUl6M0RFaDBxaHRUd0FiQWJtYkFkYnhCSEdpX1IwbnE3eV9DVjgxTW5wWUNTeDRLQW5JWHNKQWc?oc=5",
-      "published": "2026-12-15T05:05:18+00:00",
-      "topic_area": "debt",
-      "angle": "What practical steps to take if you are struggling with a monthly repayment to protect your credit record and manage debt calmly.",
-      "facts": [
-        "Missed an EMI concerns loan repayment and lender classification rules"
-      ],
-      "avoid": "Do not provide legal advice, use scare tactics about defaulting, or shame borrowers facing cash flow difficulties.",
+      "avoid": "Do not judge the security of specific apps or imply that using these features is unsafe.",
       "relevance": 4,
       "evergreen_ok": true,
       "format": "lesson"
     }
   ],
-  "general_candidates": 118,
+  "general_candidates": 119,
   "general_picks": [
     {
-      "id": "gt-rohit-s-179-takes-india-to-series-levelling-win-despite-l",
+      "id": "gt-avengers-doomsday-review-collection-live-updates-weakest",
       "kind": "general",
       "format": "general trends",
-      "headline": "A series-levelling big cricket innings",
-      "story": "Rohit's 179 takes India to series-levelling win despite late Wellalage fight - Cricbuzz",
-      "source": "Cricbuzz",
-      "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOZVhsajljVmgzTWQwSlFrVFJVcnl1WVRHUG14OGJJcVkxWDk2OU1TMldXN29EbzF3OU5BMUlrWDFhNmVUWDBvRkpKSWxPem51RXA5OXRWU3NFZzd4TUdxWmZ4eC1DZkExc2pXbjZKSjhRT3RGLXNGdXowa0lfejBEcU0yWjliNkE3dHJVdjhfUkFXYl82UkxaWHZUbFBnU2dsRWJQM2ZFMmxGUDk5TWwteWFZVEtZY3NKR0FPSA?oc=5",
-      "published": "2026-12-16T17:39:32+00:00",
-      "traffic": "",
-      "topic_area": "saving",
-      "why_popular": "Rohit Sharma scored 179 to lead India to a series-levelling win against Sri Lanka in the second ODI.",
-      "bridge": "A match-winning score is built ball by ball rather than swinging wildly, just like building a secure savings buffer through steady monthly contributions.",
-      "hook": "Your savings need a steady innings, not fireworks",
-      "meme_format": "If ... were a money habit",
-      "facts": [
-        "Rohit's 179 took India to a series-levelling win against Sri Lanka in the 2nd ODI."
-      ],
-      "avoid": "Do not mention fantasy sports, betting platforms, or frame savings as quick-win speculation.",
-      "relevance": 5,
-      "fun": 5
-    },
-    {
-      "id": "gt-history-made-avengers-doomsday-becomes-first-hollywood-fi",
-      "kind": "general",
-      "format": "general trends",
-      "headline": "Blockbuster advance ticket rush",
-      "story": "HISTORY MADE! Avengers: Doomsday becomes FIRST Hollywood film to cross Rs. 100 crores in Day 1 advance bookings in India - Bollywood Hungama",
-      "source": "Bollywood Hungama",
-      "link": "https://news.google.com/rss/articles/CBMikgJBVV95cUxNWEsxTE5VM2RqdXFRd0JVQnNCWUtLRENHTFVsOTYzQWR3RU5ON1N1TU9ESFM4OE1obFEzVXVTLVRKMU0wdmR6blRCTjJhdlloWWVBdUZtWXdRMHZmRUhKT2Q1ZlFyWTFoaDdrWVZqWC1pNzl0RkdGSjFaTkJlZmoyZjBLdmJ6TUdmbkZQOFVhN0l1MUlaNDdEWjByam1ucWV5OU0zY2pBMVZtamZlNDFsc01ScjVRa0tISEtkUW5oZHhTLTJJR0dxQmd4MFQtNmtnRENxWVYxamJpT0daRlFsTDBDM3dWVktTWDVLcmJ6TmUyVHU4WFhXemRjRS15ZzVVTUhKWjkzNTdWSnR6Q1I3c1lR0gGXAkFVX3lxTE13SmhldUluWTBNUHJid0JaRmZRcmRWSDZqdWNDSnhsOHBhaDJoNG5McUdDSmdwT2hsSlRKMXFldGV3NVpLaV9LS1BnRnNNcVVZekMzWUlqQ1RqZWFHMHd2N2RWeVRGTW9hd2QwUm0xOEhUeVN6Umd1NjUzQjJfdUdYTGoxVHZhNXU4ajFocEtHVXFvSXVMTk02emZVck1tcVJtTDAyc1ptYmVkWlpnRkJ3aUFHSjIwekp5bXpPX1k4a0dWbmJVSldfYnlUMkU1cDhZMGFLYlpVbVNaV2pkVFJ1a2JPOWo0N1pXb0FTaHlVaFFUa3doN0FJZVlJWlhDZWFoQ3ctU1lVd0p6Ri1VbTNJaUQ4WHJkNA?oc=5",
-      "published": "2026-12-16T14:49:57+00:00",
+      "headline": "Blockbuster superhero movie opening rush",
+      "story": "Avengers Doomsday Review, Collection LIVE Updates: Weakest Avengers film earns Rs 84.34 cr by 4 pm, reviews call it ‘desperate’ - The Indian Express",
+      "source": "The Indian Express",
+      "link": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxPQmlnQ1YwemtFTTBhaEJBQVNoZE43dGNLS05CYWlxUjd5ZWszTFRxRWRXUWZfV3pqR0Z0MlB4b2s1U0hLaHNtZnc4S3V3RzdmQVB5N2hzaHlDWkhqa1A3Rjl2ZDFoOUF5bURzdFlCb1VSSVhTVENDZzNWdTVyRWt5UHZmV0Q0UmJNUjZJa2tqUm02eTBBemJwb2dsX3g2SWhuemZzZXNta1RPV05WOGhpbTNDUDlZWXZLOHFRRmFnaDA3SVRzekFtU29HWENBLS04YUFWM1lyaTQ2MkZmVmlSaDE5SWgwdElpeDV0RGZsSQ?oc=5",
+      "published": "2026-12-17T12:50:10+00:00",
       "traffic": "",
       "topic_area": "budgeting",
-      "why_popular": "Avengers: Doomsday became the first Hollywood film to cross Rs. 100 crores in Day 1 advance bookings in India.",
-      "bridge": "Just like planning and reserving tickets early for an anticipated film, setting aside a dedicated entertainment category each month prevents last-minute spending guilt.",
-      "hook": "First-day movie craze vs your monthly budget?",
+      "why_popular": "Avengers: Doomsday earned Rs 84.34 crore by afternoon on day one despite mixed reviews.",
+      "bridge": "Excitement around major movie releases can easily lead to spontaneous overspending on premium tickets and snacks unless you set aside a monthly guilt-free fun category.",
+      "hook": "How to budget for big movie weekends guilt-free",
       "meme_format": "Expectation vs reality",
       "facts": [
-        "Avengers: Doomsday became the first Hollywood film to cross Rs. 100 crores in Day 1 advance bookings in India."
+        "Avengers: Doomsday earned Rs 84.34 crore by 4 pm on its release day.",
+        "Reviews described the film as action-packed but tough to follow."
       ],
-      "avoid": "Do not shame people for spending on entertainment or mention specific ticket booking platforms or cinemas.",
+      "avoid": "Do not criticize moviegoers for spending money or review the film itself.",
       "relevance": 5,
       "fun": 4
     },
@@ -105,43 +67,22 @@
       "id": "gt-ott-releases-this-week-call-me-bae-season-2-ramayana-exte",
       "kind": "general",
       "format": "general trends",
-      "headline": "Weekend multi-OTT release rush",
+      "headline": "Multiple weekend OTT releases arriving together",
       "story": "OTT Releases This Week: Call Me Bae Season 2, Ramayana Extended Version to Chor Nikal Ke Bhaaga 2 – 4 Hindi Releases to Watch - Dadasaheb Phalke International Film Festival | DPIFF",
       "source": "Dadasaheb Phalke International Film Festival | DPIFF",
       "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOeXgzOE56RldRRXYyQmxWWWpCZ1M1YndRUHRWaEF1QzRMR3c3U1FzbzNKMVVxWExlOF9rMk9tei1RUFZkT3BIaXpkXzJZM3IyaXZ1OGpRSUNhU1BXV21wdDNTZzR4VlBDMlJscXJ4dGVtVkpYcVkzdWJCendpOHVRNWxDU2xlWXA1bmJsc2pFaVczTE80ZGc?oc=5",
       "published": "2026-12-16T06:00:00+00:00",
       "traffic": "",
       "topic_area": "budgeting",
-      "why_popular": "A packed slate of Hindi releases and show sequels arrived across multiple streaming platforms in the same week.",
-      "bridge": "When exciting shows drop across multiple streaming apps at once, it serves as a great reminder to audit your subscriptions and cancel the ones you haven't opened all month.",
-      "hook": "Too many new shows? Check your subscriptions first",
+      "why_popular": "Several new films and extended show versions arrived across major streaming services in the same week.",
+      "bridge": "A wave of new shows on different apps is the perfect cue to audit your monthly streaming subscriptions and pause the ones you are not watching.",
+      "hook": "Are streaming subscriptions secretly draining your monthly budget?",
       "meme_format": "Things that just make sense",
       "facts": [
-        "Multiple Hindi releases including Call Me Bae Season 2 and Ramayana Extended Version released on streaming platforms."
+        "Four Hindi releases, including series and extended cuts, released on streaming services this week.",
+        "The new titles dropped across multiple platforms like Netflix and ZEE5."
       ],
-      "avoid": "Do not mention specific subscription prices or criticize particular streaming services.",
-      "relevance": 4,
-      "fun": 4
-    },
-    {
-      "id": "gt-saajan-saajan-batman-trend-how-madhuri-dixit-s-1999-song",
-      "kind": "general",
-      "format": "general trends",
-      "headline": "Nostalgic 90s track remix trend",
-      "story": "Saajan Saajan Batman Trend: How Madhuri Dixit’s 1999 Song Became Instagram’s Viral Soundtrack - Dadasaheb Phalke International Film Festival | DPIFF",
-      "source": "Dadasaheb Phalke International Film Festival | DPIFF",
-      "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9aU2M0NVgxcFh6OGx1UUtGZG5FT0g4aHhsS2FmNlp6UWdrTVdtd0xMQTVZZ2pXenJlUkIyUy1aYVlQOGRON25PLXloZjBSQ2RjVE54NWJCcU9ZSWFISGZQRHd2VmR0ckNPWlVwT1N2WHlSN3M?oc=5",
-      "published": "2026-12-16T12:28:44+00:00",
-      "traffic": "",
-      "topic_area": "money habits and mindset",
-      "why_popular": "A 1999 Bollywood track unexpectedly resurfaced as a viral audio soundtrack across Instagram reels.",
-      "bridge": "Just like classic tunes that outlive passing fads, timeless financial basics like spending less than you earn and tracking cash flow never go out of style.",
-      "hook": "Old-school classics vs shiny new money trends",
-      "meme_format": "This or that",
-      "facts": [
-        "Madhuri Dixit's 1999 song 'Saajan Saajan' became a viral Instagram soundtrack."
-      ],
-      "avoid": "Do not mock social media trends or creators, and avoid giving individual lifestyle critiques.",
+      "avoid": "Do not recommend cancelling or keeping any specific streaming platform.",
       "relevance": 4,
       "fun": 4
     },
@@ -149,21 +90,21 @@
       "id": "gt-instagram-s-chatgpt-80s-photo-trend-goes-viral-here-s-all",
       "kind": "general",
       "format": "general trends",
-      "headline": "Retro AI photo transformation trend",
+      "headline": "Viral 1980s retro photo trend",
       "story": "Instagram’s ChatGPT ’80s Photo Trend Goes Viral: Here’s All the Prompts to Try - TechJuice",
       "source": "TechJuice",
       "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBaYVBIRzRzNVlOZmttTmhFa1JnVTVFZjRXQ1ZsTFZIZ3l0b3JyTlh0dnp1cFdUV1lfVDVWU2dVNzdpUFdBQjNJOVpTTThFQ29GVlgtbDZWUjhCdUpwMEtaaFZaTnNlSm1fTWRCZTFPSGlSZW0wS0E?oc=5",
-      "published": "2026-12-14T13:19:10+00:00",
+      "published": "2026-12-15T07:03:12+00:00",
       "traffic": "",
-      "topic_area": "financial goals and planning",
-      "why_popular": "An Instagram trend where users generate 1980s-style retro portraits went viral.",
-      "bridge": "Visualizing a retro version of yourself is fun, but picturing your future self helps you set clear milestones for long-term financial security today.",
-      "hook": "Throwback photos are fun, but what about tomorrow?",
-      "meme_format": "POV: ...",
+      "topic_area": "money habits and mindset",
+      "why_popular": "Social media users are using AI photo prompts to turn modern pictures into vintage 1980s style portraits.",
+      "bridge": "Just like retro styles keep cycling back into fashion, core financial habits like living below your means and building a safety net never get outdated.",
+      "hook": "Retro trends return, and so do timeless savings habits",
+      "meme_format": "If ... were a money habit",
       "facts": [
-        "Instagram's ChatGPT 80s photo trend went viral with users sharing retro-style prompts."
+        "The ChatGPT 80s photo trend went viral on Instagram with prompt guides circulating online."
       ],
-      "avoid": "Do not endorse specific paid AI tools, software subscriptions, or commercial tech apps.",
+      "avoid": "Do not critique personal photos or endorse any paid photo generation software.",
       "relevance": 4,
       "fun": 4
     }
@@ -416,6 +357,7 @@
     "how-much-salary-hike-do-you-need-to-beat-inflation-in-india",
     "how-to-factor-inflation-before-setting-a-2027-monthly-budget",
     "icici-bank-to-stop-sms-alerts-for-these-small-value-transact",
+    "indians-know-insurance-matters-so-why-are-8-in-10-without-he",
     "order-in-respect-of-mr-anil-gurjar-in-the-matter-of-unregist",
     "rbi-issues-amendment-directions-on-suspected-money-mule-acco",
     "sbi-raises-key-lending-rates-how-much-costlier-could-home-ca"

@@ -1204,5 +1204,27 @@
     "local_day": "2026-12-17",
     "slot": "midday",
     "post_time": "12:30"
+  },
+  {
+    "day": "2026-12-17",
+    "topic": "Common health insurance mistakes that put savings at risk",
+    "template": "spray",
+    "content_type": "common mistakes to avoid",
+    "hook_style": "bold clear statement",
+    "topic_area": "insurance basics",
+    "angle": "trend-tied",
+    "trend": {
+      "id": "indians-know-insurance-matters-so-why-are-8-in-10-without-he",
+      "headline": "Indians know insurance matters. So why are 8 in 10 without health cover? - Business Standard",
+      "source": "Business Standard",
+      "link": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxNU05YendXVlZJWTI2SmxUOFZhU0puVm9HVTVBUHNUNnRWUjFIWDA4SmNSRnhVOHRqQzlkdlROLWM3NFlqTGd0QmNIdlZ5SkxNOHhES3o3bGthTk1XdWNoNXY0R1V5R2ZpaFYxaHk5TzJqc3huaVVxRDFENjJHWHNfN2ZWSzNZakZiano4TnlHbGNqSS0tdE42ay1pQWM5ZVdnVGd4VDJLNTItZ2xqbkNqbnQxMm8zT3gtX1FMZ1R0cG43c2JVNU9QdEU2aVVsSjdXQ2lTcGkzQWVCeE13b2JwSHRRZ9IB6AFBVV95cUxPNGxHeVQ4SFlTZnRETVNGOFBaRGFYeExFaVI2ZHFHb2ZfS3FHVzczMk5IZjFacXFJQkxqYWJzRmRRTnl3S3NnRmtsYy1MV1BlLTlZREx1MWJLcTJEaEVOc0x1dnVzT0owUnpnVE91YTM1X0tWMVJQT0lHZmU1SUNLU29jRXRoZFAya0l2NEYyVkNZendoU2FLSVFlTVI3MUc3WTkzSGlKeUJMSC1BdG02ZXM1aWxpN1J5UTlVV1J6R3VCUEZXU21sak1DekJXaEEtVHJIeFQxZ3NJMFJFMmREVUF1QWcwY3Ri?oc=5",
+      "published": "2026-12-17T07:16:11+00:00",
+      "format": "lesson"
+    },
+    "hook": "Health insurance protects savings, not just health.",
+    "format": "carousel",
+    "local_day": "2026-12-17",
+    "slot": "evening",
+    "post_time": "20:00"
   }
 ]

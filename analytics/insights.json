@@ -1881,5 +1881,41 @@
     },
     "measured_at": "2026-12-17T06:38:56+00:00",
     "age_days": 3.6
+  },
+  "18660314026055060": {
+    "media_id": "18660314026055060",
+    "posted_at": "2026-12-14T08:36:08+00:00",
+    "permalink": "https://www.instagram.com/reel/Dg7Cav8i7Ch/",
+    "caption": "What's quietly stealing from YOUR wallet? Tell us below 👇\nMade-up case: a ₹499 gym fee on auto-pay, forgotten, leaves your account on the 5th of every month. ₹499 × 12 months = ₹5,988 a year for a gym nobody visits. Once a month, check what is on auto-pay and cancel what you don't use.\nFollow RXT for better financial health.\n#moneymystery #autopay #financialhealth #moneytips #RXT\n\nEducational content only. This is not personalised financial advice.",
+    "topic": "Money mystery: a forgotten gym auto-pay quietly takes the same ₹499 on the 5th of every month",
+    "template": "reel",
+    "hook": "POV: your money keeps vanishing.",
+    "folder": "2026-12-14_071133",
+    "content_type": "worked example with numbers",
+    "angle": "educational",
+    "slot": "midday",
+    "post_time": "14:00",
+    "local_day": "2026-12-14",
+    "format": "reel",
+    "reel_genre": "money-mystery",
+    "reel_visual_style": "coin-noir",
+    "reel_style_by": "genre",
+    "reel_engine": "blender",
+    "reel_director": "claude",
+    "reel_format": "Money mystery stakeout: one amount, one date, three alibis, a midnight stakeout, a catch in the act",
+    "metrics": {
+      "reach": 22,
+      "saved": 0,
+      "shares": 0,
+      "likes": 3,
+      "comments": 0,
+      "views": 34,
+      "ig_reels_avg_watch_time": 8412
+    },
+    "measured_at": "2026-12-17T13:09:33+00:00",
+    "age_days": 3.2,
+    "tag_tries": 1,
+    "hook_style": "direct question",
+    "topic_area": "saving"
   }
 }
