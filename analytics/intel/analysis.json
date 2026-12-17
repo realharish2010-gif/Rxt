@@ -1,9 +1,9 @@
 {
  "schema": 1,
- "updated_at": "2026-12-17T07:02:04+00:00",
+ "updated_at": "2026-12-17T08:08:29+00:00",
  "counts": {
   "reel": 40,
-  "feed": 23
+  "feed": 24
  },
  "posts": [
   {
@@ -4407,6 +4407,69 @@
    "lift": {},
    "compare_at": null,
    "score": null
+  },
+  {
+   "media_id": "18132126584787201",
+   "posted_at": "2026-12-17T07:00:32+00:00",
+   "kind": "feed",
+   "format": "carousel",
+   "source": "bot",
+   "permalink": "https://www.instagram.com/p/DhCl6aBDR7r/",
+   "hook": "A static budget does not work forever",
+   "topic": "Adjusting your routine monthly budget for inflation",
+   "cta": "Save this for later and share it with someone who needs it.",
+   "genre": null,
+   "style": null,
+   "slot": "midday",
+   "post_time": "12:30",
+   "duration_s": null,
+   "length_band": null,
+   "angle": "trend-tied",
+   "trend_format": null,
+   "test": null,
+   "idea_score": null,
+   "template": "arches",
+   "record": "partial",
+   "hook_type": "bold claim or hot take",
+   "structure": "explainer",
+   "cta_type": "save",
+   "topic_cluster": "budgeting",
+   "objective": "educate",
+   "values": {
+    "1h": 0
+   },
+   "latest_checkpoint": "1h",
+   "latest": {
+    "reach": 0,
+    "likes": 0,
+    "comments": 0,
+    "saved": 0,
+    "shares": 0,
+    "views": 1,
+    "total_interactions": 0,
+    "profile_visits": 0,
+    "profile_activity": 0,
+    "follows": 0,
+    "reposts": 0
+   },
+   "latest_status": {
+    "reach": "measured",
+    "likes": "measured",
+    "comments": "measured",
+    "saved": "measured",
+    "shares": "measured",
+    "views": "measured",
+    "total_interactions": "measured",
+    "profile_visits": "measured",
+    "profile_activity": "measured",
+    "follows": "measured",
+    "reposts": "measured"
+   },
+   "derived": {},
+   "legacy": false,
+   "lift": {},
+   "compare_at": null,
+   "score": null
   }
  ],
  "groups": {
@@ -6777,5 +6840,5 @@
    "audience demographics (under 100 followers)"
   ]
  },
- "updated": "2026-12-17T07:02:04+00:00"
+ "updated": "2026-12-17T08:08:29+00:00"
 }
