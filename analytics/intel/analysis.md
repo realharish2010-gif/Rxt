@@ -1,6 +1,6 @@
 # Analytics intelligence
 
-Updated 2026-12-17T09:08:32+00:00 UTC. Posts with numbers: 40 Reels, 24 carousels/photos. Group results are correlations, shrunk toward typical; 'low' confidence can easily be chance.
+Updated 2026-12-17T11:04:02+00:00 UTC. Posts with numbers: 40 Reels, 24 carousels/photos. Group results are correlations, shrunk toward typical; 'low' confidence can easily be chance.
 
 ## Good engagement, poor reach
 
@@ -74,7 +74,7 @@ Updated 2026-12-17T09:08:32+00:00 UTC. Posts with numbers: 40 Reels, 24 carousel
 | question | 6 | 1.12x | 0.8-1.56x | low |
 | story cold open | 4 | 1.04x | 0.71-1.52x | low |
 | pov | 2 | 0.98x | 0.63-1.54x | low |
-| shocking number | 2 | 0.97x | 0.62-1.52x | low |
+| shocking number | 2 | 0.97x | 0.62-1.51x | low |
 | bold claim or hot take | 4 | 0.94x | 0.64-1.37x | low |
 | list promise | 1 | 0.93x | 0.57-1.54x | low |
 | mystery or open loop | 2 | 0.92x | 0.59-1.45x | low |
@@ -93,7 +93,7 @@ Updated 2026-12-17T09:08:32+00:00 UTC. Posts with numbers: 40 Reels, 24 carousel
 | reveal or countdown | 2 | 0.87x | 0.55-1.36x | low |
 | myth vs fact | 1 | 0.87x | 0.53-1.43x | low |
 | list or steps | 3 | 0.86x | 0.57-1.29x | low |
-| mini story with a twist | 8 | 0.85x | 0.62-1.14x | low |
+| mini story with a twist | 8 | 0.84x | 0.62-1.14x | low |
 
 ## Reels by call to action
 
