@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated_at": "2026-12-17T16:09:08+00:00",
+ "updated_at": "2026-12-17T17:58:10+00:00",
  "counts": {
   "reel": 40,
   "feed": 25
@@ -3586,21 +3586,22 @@
    "objective": "educate",
    "values": {
     "1d": 354,
-    "3d": 357
+    "3d": 357,
+    "7d": 358
    },
-   "latest_checkpoint": "3d",
+   "latest_checkpoint": "7d",
    "latest": {
-    "views": 357,
+    "views": 358,
     "reach": 300,
     "likes": 5,
     "comments": 0,
     "saved": 0,
     "shares": 0,
-    "ig_reels_avg_watch_time": 7639,
+    "ig_reels_avg_watch_time": 7619,
     "total_interactions": 5,
-    "ig_reels_video_view_total_time": 2360613,
+    "ig_reels_video_view_total_time": 2362044,
     "reposts": 0,
-    "reels_skip_rate": 36.6
+    "reels_skip_rate": 36.8
    },
    "latest_status": {
     "views": "measured",
@@ -3619,8 +3620,8 @@
     "engagement_rate": 0.0167,
     "saves_per_1k_reach": 0.0,
     "shares_per_1k_reach": 0.0,
-    "watch_through": 0.318,
-    "hook_hold": 0.634,
+    "watch_through": 0.317,
+    "hook_hold": 0.632,
     "views_per_viewer": 1.19
    },
    "legacy": false,
@@ -3636,9 +3637,15 @@
      "baseline": 158.0,
      "n": 20,
      "log": 0.8116287841804688
+    },
+    "7d": {
+     "x": 2.25,
+     "baseline": 158.5,
+     "n": 20,
+     "log": 0.8112784662633796
     }
    },
-   "compare_at": "3d",
+   "compare_at": "7d",
    "score": 2.25
   },
   {
@@ -4780,7 +4787,7 @@
     },
     {
      "n": 1,
-     "raw": 0.54,
+     "raw": 0.55,
      "estimate": 0.86,
      "range80": [
       0.52,
@@ -6932,5 +6939,5 @@
    "audience demographics (under 100 followers)"
   ]
  },
- "updated": "2026-12-17T16:09:08+00:00"
+ "updated": "2026-12-17T17:58:10+00:00"
 }
