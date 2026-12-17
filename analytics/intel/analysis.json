@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated_at": "2026-12-17T17:58:10+00:00",
+ "updated_at": "2026-12-17T23:42:23+00:00",
  "counts": {
   "reel": 40,
   "feed": 25
@@ -6909,6 +6909,17 @@
    "accounts_engaged": 1,
    "complete": true,
    "at": "2026-12-16T18:59:41+00:00"
+  },
+  {
+   "day": "2026-12-17",
+   "followers": 8,
+   "media_count": 65,
+   "reach": 0,
+   "total_interactions": 0,
+   "profile_links_taps": 0,
+   "accounts_engaged": 0,
+   "complete": true,
+   "at": "2026-12-17T23:42:23+00:00"
   }
  ],
  "availability": {
@@ -6939,5 +6950,5 @@
    "audience demographics (under 100 followers)"
   ]
  },
- "updated": "2026-12-17T17:58:10+00:00"
+ "updated": "2026-12-17T23:42:23+00:00"
 }
