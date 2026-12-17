@@ -1846,5 +1846,40 @@
     },
     "measured_at": "2026-12-16T14:09:01+00:00",
     "age_days": 3.2
+  },
+  "18182348896442808": {
+    "media_id": "18182348896442808",
+    "posted_at": "2026-12-13T15:30:49+00:00",
+    "permalink": "https://www.instagram.com/p/Dg5NHOrDJOg/",
+    "caption": "You don't have to skip blockbuster opening days to protect your financial health 🎟️\n\nWith advance sales setting records heading for the 150 crore mark in India, cinema hype is high. Big movie outings feel so much sweeter when funded by a dedicated, guilt-free entertainment bucket instead of unplanned credit.\n\nWhat is your go-to rule for keeping movie night snacks and tickets in check? 🍿\n\nSave this for later and share it with someone who needs it.\n\n#BudgetingBasics #SmartSpending #FinancialHealth #MoneyManagement #PersonalFinanceIndia #GuiltFreeSpending #RXTClinic\n\nEducational content only. Thi",
+    "topic": "Budgeting for blockbuster ticket rushes without guilt",
+    "template": "brutal",
+    "hook": "Expectation: Fun ruins budgets. Reality: It shouldn't.",
+    "folder": "2026-12-13_142024",
+    "content_type": "general trends",
+    "hook_style": "myth-busting",
+    "topic_area": "budgeting",
+    "angle": "general trends",
+    "trend": {
+      "id": "gt-box-office-avengers-doomsday-already-becomes-3rd-highest",
+      "headline": "Blockbuster Advance Ticket Rush",
+      "source": "IMDb",
+      "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE83SDlLellnd0otNGZDc2E0WnlfYk5NbXZBcVlvZ094eXY0SWdVTlpHdGpQM2JjeG1TZFZmTzdzSjNMMDlPbjhON0xXZnlISFhTT193cWJXeWlobExxdGV2elpR?oc=5",
+      "published": "2026-12-12T12:58:05+00:00",
+      "format": "general trends"
+    },
+    "slot": "evening",
+    "post_time": "21:00",
+    "local_day": "2026-12-13",
+    "format": "carousel",
+    "metrics": {
+      "reach": 2,
+      "saved": 0,
+      "shares": 0,
+      "likes": 1,
+      "comments": 0
+    },
+    "measured_at": "2026-12-17T06:38:56+00:00",
+    "age_days": 3.6
   }
 }

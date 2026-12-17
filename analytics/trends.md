@@ -1,62 +1,62 @@
 # Trend intelligence
 
-Updated 2026-12-16 14:09 UTC. 200 fresh headlines and search trends were read; the ones below passed the safety screen (word blocklist + a Gemini check against the brand rules).
-
-> **Notes:**
-> - General trend feed failed (https://news.google.com/rss/search?q=viral%20trend%20OR%20meme%20OR%20trending%2): 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=viral%20trend%20OR%20meme%20OR%20trending%20reel%20India%20when%3A3d&hl=en-IN&gl=IN&ceid=IN:en
+Updated 2026-12-17 06:45 UTC. 187 fresh headlines and search trends were read; the ones below passed the safety screen (word blocklist + a Gemini check against the brand rules).
 
 ## Usable timely topics
 
 | Relevance | Post type | Topic area | Angle | Story |
 |---|---|---|---|---|
-| 5/5 | lesson | debt | When interest rates on loans rise, your monthly EMI burden or the total tenure of your loan may increase. | [SBI raises key lending rates: How much costlier could home, car loans get - CNBC TV18](https://news.google.com/rss/articles/CBMiyAFBVV95cUxNckZNbFdLdGh2RlVJbk5qSUJ0MGFlMC1USlZOSnc3MnJ1ZkpIZm5JLUcxdTFwTVk4V2VRWWFiWjhqd2hJYzlfemtBQXotX2lnZm5vWVJzM1g1RHI5Y2VNbl9BZ1loTU1kTUVUSmFqQ2M5MDhPV2ExVFhieWoxdXc2aUhQSFc0TWVLTEI0bURqUl9uVzRya3M4MUJnelNVQllNMVZWdmNERmJUazhYc0otV1ZwVmhkVVJnUFY0eHBUVE56aVpReFl3StIBzgFBVV95cUxPelZxX0RPWkZjeG1ESlh5Ui1MNWtCeE0tRFNaVGxpOW5IbVQ1QkFpeHo0TzFwN0hqT2FTa1FnajVCTHA2QlRBS3NnNmpMWjl1UXk1M192VmlyRjhvRkRtZ1NPR044ZlAta2VZMkN1RTBPQWw3MEJaVGRsZVczZlRQVXlOaXp0ZkN3STdRWmVlak5RVHM5QzJyRTZHV3NlejVManJaQ3Q3eF9kZDJZakw4WGo0X2JtSFJtSzR1elZBZ0tnblZodXR3anR0VGxvZw?oc=5) |
-| 4/5 | news content | emergency fund | Understanding premature withdrawal rules for fixed deposits is essential for maintaining liquidity when you need your emergency savings. | [RBI Wants To Ease Rules For NBFC Deposits Premature Withdrawals: How Depositors Can Benefit - NDTV Profit](https://news.google.com/rss/articles/CBMi2wFBVV95cUxQd3RYRVVFQUQ5YjVOeEpmeU5LNjlrdjJON3FSNTBTMFpyZUlCNmxCTzRIQldkbzVpRDZlczRMUUpITktPUkFPbVpmV0hVQlFXWnBvRk1XeVdjYnU2SUpVSUxmTGtjMUFfWDZValdHOEZBV0I1UDdvcmpEVzkwVzR2NXMtYjktMFZicWdwN2dDTExxaDhPSzlUcUNlRTc5LVJpV2NMVGlzeFZZSlotR2lUSXRaUlJhZDRFS2VNUkp4TDRrUzFuS2xNb29ndHJZeDhNUDlZTEFaVF9XNzTSAeMBQVVfeXFMTWJQRlpKTExTWUtNWFpqZzJVSDdnSXUzSS12VWVkSGhzeEVFZkdQZkR5N3NNTklKcFJXRE1yYjd6MzZnWDl3MXlSZHBaZDFDM0ZnN2o5dFc1WmZPN0pFMW1vbU93YXVWN2lwcVhuVTBqcnpSUXpYY0IweThpUFRYcHpfNFM1UjF1RWUxZDFycm5nV2x5RGszWFdmUXlkaWJEMzZ0eHllczVTcmtadjRHNkxERWpNQUgtYUQ1eFNSeXA5UXI4V2plRnVMaVJYU1I5ZFBmZnU0eUUxZjdOdmplUXBpQWM?oc=5) |
-| 4/5 | lesson | financial goals and planning | Deciding to retire early requires calculating your 'runway' based on inflation, lifestyle costs, and the duration of your retirement, rather than just a total savings number. | [Can You Quit Your Job At 40 With Rs 3 Crore In Savings? - NDTV Profit](https://news.google.com/rss/articles/CBMiqwFBVV95cUxOdE9ZN0ROZnAxOC1yM28xRS05S1VpOXBQVkd4SFJLUHRkaGJpU2FaZkItZDRrc3VaTThDV09JUXdab2kxbXByczJsdS1tVlVJdVBmUER5bkt1WUJYOGJBLUdtWHhVT3V0ZkVENW5nblZwQjR0TVZSRmoycUlZcjNHWTlCbkkycDIzVkJUVWpZc2dfMlo3a3kzcHlPck5RQTVIaXdua01VaW54LW_SAbMBQVVfeXFMTzFEWFhwc2FOcnJwYmlMcmE3R2NVM21SS1lZS1NuelpGWXNqME14T1VZdFJzblRXckRhT2hUZEFIZGJDc2E1dmdqRU5PUVFyRVpTaHJGVHdEZWNlQlFSQ011cEhNUnBBenotMW9JUEVuY0tkSFIwYzZHblR6RmNnZVozX1hEamlkdDAyT1lQU1MtRDltT3ZuVjh0Y3NGVTMxOVBlTWYzVEtVVHFPenBySGlHeFk?oc=5) |
-| 4/5 | lesson | money habits and mindset | Investing early is a powerful habit, but it must be balanced with a clear understanding of your personal risk tolerance and time horizon. | [Gen Z Is Investing Earlier, But Are Young Indians Taking Too Much Risk? - NDTV](https://news.google.com/rss/articles/CBMiygFBVV95cUxQX0FFcjFUVlpiNzdOdGN4MjR6V2dzLTUySWpzdzJUUTlrRGFDS1NKQlNMejY5ZUMyam1hSlhOeS1rYlNaODh2OE1qSkx2TlRmYlQ0M0VOSUhSa0s2SDVBWF9TZDNRNmh5UnhLeDZRV05aUFFCVzQtWC1jQzJMLXJYcmtPd3dSaVNGelh2NUtTdzJkM2R0Q2ZjTGNSdU9Wb3BvLVhtVjJiZWxidWpvWDhremt1TUNlRWNnOHNFZXBCUFVzQmtzeC1BT0pR0gHSAUFVX3lxTE1FcHFRckxuQlBfZTJDRXZVaXR0M3pkWV82VTVsakJZNlVvSTB5bnJCTzhKLTFDSWlpakpyOGY4eXItZFloOTBBY3dMU0QyM0RNa2VpSjFZd280cVpEeUFhODB2akpJNlpzRGZsQkFxVjNJTU15WkdTR3VzbzZVM3ctZjd5eDZQQ1d6OVZOd0RYaW9rX2oxQXhQOWV6dG1aRFNSbnFfQmxRNG15M3ZhbEh4Q256aDFsQzJOOVNKTU5vSWVESHlaQzQ5aHhfSFZGTnQxQQ?oc=5) |
+| 4/5 | lesson | budgeting | How to review and adjust your routine living expenses for inflation so your upcoming monthly budget stays realistic. | [How To Factor Inflation Before Setting A 2027 Monthly Budget? - NDTV Profit](https://news.google.com/rss/articles/CBMiswFBVV95cUxNeV9helVEZUVySDh1QjVNVzFtYk9nWWxKWmZQZE1NNmtZQUNpTFFqVDBOYnZObWFObmpONkdRb2tOZG42Q3BQak9sZjYwWVF0MzR4LXBtWXZmZGNnbVVNbXJHd0laZlZVSWRqU0Zaa2VBdk5TcDZOeG1DWXJQREVOeUlfZ0FrRzB1aWwzQW9pSTBPSEF3NTNSR2xDaDNTLVFTbVFlQVEwUFJGOXlBaGF4VmhfWdIBuwFBVV95cUxNOGE1M0V6Um5MLVpubzU2czdVVE5nUDc5MTBNRGVDSU14WEVyajk5VGhweTRnVkEzTG5FSUtxYW9NNG5XZ2VWZjIwckJyTkJUdjlxc1F6WFNjc1NxTkFidW5Jd0R2X3diTFpQeWpYMzVXMDlvNHNMTHEtWUJmWjJWTEM4N3hZNVBBeEZ5a2plMEpSUnduZjBsN1RPRUhfOHY5RF94SFFqcS05SGJ1Y1A3SHdNbUtaRDFTX0gw?oc=5) |
+| 4/5 | lesson | budgeting | Using dedicated small-balance payment tools to separate micro-expenses from your main bank account and simplify expense tracking. | [What Is UPI Lite? No PIN Needed For Small Transactions, But You Must Take Note Of These Things - NDTV Profit](https://news.google.com/rss/articles/CBMi3gFBVV95cUxNYlFMb0FqdUF0T0pORG5IZnNVU2FPX2k3UDZXSW1qTmFEWjJ4cHV1TkNnSWc4SS1Ic0pVRFNTbzJ2aTdVU2hObnp6Y1JaTlcxLVUzcGRWbzBpX3g4TUxYYmNxWW1vYXJBNDNKbm1NTlNzcnNLQ2Mwa2pHM2lDNlJFUktDQnl3Wm9zYzViel9wZlVtN3JBNjVrYXl6X3ozb1pYa21td0pYaDlVMk5GcUk3Q1N2Q2R3X3dxWGktd3dXQTdxbFg2NmY1aW1VNW5Wdmk3QXVtRWVEU3Z0OFRHa1HSAeYBQVVfeXFMTmJreGlVYnhfdEVkMFNxMFhtZFloVlhzcVBqT2pnOHJ4UVNJTEpGTm9UN3NLckp3V3R6blJQZ29SNmhUa2ZDYjBtY2Z6enN5TnlCYmQyRTFQU091bHBneFJDRjh2TW9EQnBDYzZLNHhxRi1ZOURET3RSdVBTTmJvejdZM25ucnZLOGFLR1NKelViQ0EycUZjWkgtcE5ScHV0ei1vT09XRjl6ZDUxX0U2M2pUajhoczRmMnNLdnlvQTMyZzQwYXY4anJCQjhJd0Fyc1pjSjA0MDIyZmV2S0dPMllOZlhTV3c?oc=5) |
+| 4/5 | lesson | financial goals and planning | Why taking time to build emergency savings and a solid down payment before committing to a home loan is a healthy financial decision. | [Indians are buying homes later: Median homebuying age rises to 40 from 36 - Business Standard](https://news.google.com/rss/articles/CBMi5gFBVV95cUxQcXVDalFMRUJjbXdIN3kwTkctYnI3Sk8xN1Z2STBxNjAtS0dBNno5SnBZTkduS2FuZFQzTXczRGFRd2FldkNSMzEyMlk3MzdqVDRRcFFpMDFqOE9BQVE5UnJhdTEyMUNhS0VnUWtacmJOYjZsWlB1ak56UmhQNEVtQkhwQklBRFY1ZF9YTHdEVG5ldjVDWi1YX05RSVFlY1pwRDBJOHlsSngtUjJpV3NrV0xXcExuNW1US1YzNGxlNW96cUE1M2NGME84c0lvaGVxczkwVld6N3VUTUJEWHQzNTl3TzNyUdIB6wFBVV95cUxOYzk4SkFPWTF2QlhOMzNrWEd3ZzNvLVZWbjl6QjQ1VVBWSHMwTHh0d3pUNXdSNndRaExMQjJmWG8wWTZqZzI0ZHR6ZkFkMC1ZcDdPSEVpSWhuYW5xRVgwZFJXQjBLWlBaeU1pZ3Vjc2JwUTR4RzN6U2FRWWhHUWROWWtMNHN0Q1FOSkNCN0dHRnpoSkE1M2owSHNXbW5ULWpwZGxELTBPc3BhR2F0MXlLWkxUV3AxQ2JrYzZUSVNmR0w0YTd1b19HdjZ5M3U4SWRaZXZnRWk0OHJUSzB6RlVDcWdNTHZKTFhLLS1V?oc=5) |
+| 4/5 | lesson | debt | What practical steps to take if you are struggling with a monthly repayment to protect your credit record and manage debt calmly. | [Missed An EMI? RBI’s New Rules Could Change When You Are Labelled A Wilful Defaulter - NDTV Profit](https://news.google.com/rss/articles/CBMi0gFBVV95cUxOaVdNRWlrUFF3NlF5cG5EY1VlR1pmVUYxZF95dTk5aDlxUmhKQVRVam93angtQkpGcXNnc0tqRTg1VUo5VkdoVVNmVGx0NEpBNHY0SHNYaUkwR1VKSGkxaTQ4a0ZoTHlfYmhvSkliTjlqdEN5WUhaaXNrM2ZLZ1I3NlZEZVh6dmdlRTJ4aG5kWjQxMng4Nkc3UzRFQmM4M1VucHEyUEJGbmdOak1tNk02UDNwa08wU1AtLURKbDJfMk5mdE5jTVN2VGI1dXJicGJfMFHSAdoBQVVfeXFMUGdMMWU5WXlPZmctSkoxSGR1R0c1TjFrUXhXT2d0QnkyM3lsVEpndlA5d0ZHMWR0NmdDMzB6eE9hRU9JWGhJMXZNLWFScWM4d1JHWGFGODRYM1NDMm41VFZaNWdGc2dPRGpaazJManZnVXVuXzNiWU5wUTNUWUQ3VEx3dTNsaFE3VVprYXVLclBMZVlKc0J1Zm9RVXViMWtpandkLUl6M0RFaDBxaHRUd0FiQWJtYkFkYnhCSEdpX1IwbnE3eV9DVjgxTW5wWUNTeDRLQW5JWHNKQWc?oc=5) |
 
 ## General trends
 
-96 popular non-finance trends were read (Google Trends, entertainment / sport / tech news, Wikipedia most-read); these passed the stricter screen (no tragedy, crime, illness, politics, religion or gossip) and fit RXT in a fun way.
+118 popular non-finance trends were read (Google Trends, entertainment / sport / tech news, Wikipedia most-read); these passed the stricter screen (no tragedy, crime, illness, politics, religion or gossip) and fit RXT in a fun way.
 
 | Popular | Fun fit | Topic area | Trend | Link to money | Hook idea |
 |---|---|---|---|---|---|
-| 5/5 | 4/5 | budgeting | [Avengers: Doomsday advance bookings](https://news.google.com/rss/articles/CBMi-AJBVV95cUxQdW9aRU50T3FYbnlRVjdOR0cyYkZtdnk4U191RTF2dnVNZHFzSGpNdmxSX0wtZUxyanRzM243dVcxTGhCa1NEb1ljTFBCOHhBSVZRNklJYWZmdElLbFQ3NjZfczQ2alJ0aHhCcm03SzVibF9TbkkxZ0NxNGtWaTg3WC1LVll3ZGJIMmpSOEJHQ0Q4Y0djWUt3cFQyeEhkY1ZQZjJtUndoTkNGYUh0Si1ma29WcjNZSEZjWE5TOWx3a1RMNXBFMWVzQnBEcmdXdlRKNFFYSFcxZDYxR0xRT2R5aXB5RTI0TnIyY0RidXh2NWhNUnpBbXpTVXRKaWpuQUx4Z3dvM2hPVlJYQUVEOXA0THduZDZ3SXV6aWdidkFQbUhhbkRXOTZ0N2IxTXY5WkFhZFlsS3ZTRmFjQzRWZzhzQndQT3c0VS1HTUFoZHpweGlvRzVrejJPMkg1SWQ3aHFvTzRjcThYY2hZNnFxT2h2b0l4X0VTdVFE?oc=5) | Just like saving up early for a blockbuster ticket launch, setting aside money for your future goals makes the big moments stress-free. | Got your tickets? Don't forget your budget! |
-| 4/5 | 4/5 | money habits and mindset | [80s star reunions](https://news.google.com/rss/articles/CBMiuAJBVV95cUxPUC1PcXhndHdOM3ZMVmpyRTN4ZEhVRFNzZ0RMSHZXSS0tUUxxR1BWMHdJQ0pSU3Rha0J6MEZOMnN0NXZjMy1XRVJEdEUwSDNwUjlHN01NZ2QtOUFEMmxPT0Z5VzVHeHNSUTBKVElCX0pBdGhFLWVZQ2pIYkN6OXJEUjhicXZwZHpiR3BlWjE0bTFuOHJEYS1vN2VFSFo1MTJzci1OakVmcmttXzFuYTVjVF9MejB2RnYwYnc1eFlMN2FhcXRmY1l5MFA4YkE4VTQ1dEt1OTdpWWw1NF94RWt1SGh1cEt4UWYxWVd4dVJmMUJGOWNXYUhDaFUxTlFvSjYtdlBOdHF5N3pGS0E0U095d3VnMG1RVUh0eGNMck1ibmZUYU5WekpqZjF4Y20xZXNmZ3lyUEVvSXQ?oc=5) | Reuniting with old friends is a classic, but don't let old financial habits hold you back—review your money plan regularly to stay on track. | Are your money habits from the 80s? |
+| 5/5 | 5/5 | saving | [A series-levelling big cricket innings](https://news.google.com/rss/articles/CBMivAFBVV95cUxOZVhsajljVmgzTWQwSlFrVFJVcnl1WVRHUG14OGJJcVkxWDk2OU1TMldXN29EbzF3OU5BMUlrWDFhNmVUWDBvRkpKSWxPem51RXA5OXRWU3NFZzd4TUdxWmZ4eC1DZkExc2pXbjZKSjhRT3RGLXNGdXowa0lfejBEcU0yWjliNkE3dHJVdjhfUkFXYl82UkxaWHZUbFBnU2dsRWJQM2ZFMmxGUDk5TWwteWFZVEtZY3NKR0FPSA?oc=5) | A match-winning score is built ball by ball rather than swinging wildly, just like building a secure savings buffer through steady monthly contributions. | Your savings need a steady innings, not fireworks |
+| 5/5 | 4/5 | budgeting | [Blockbuster advance ticket rush](https://news.google.com/rss/articles/CBMikgJBVV95cUxNWEsxTE5VM2RqdXFRd0JVQnNCWUtLRENHTFVsOTYzQWR3RU5ON1N1TU9ESFM4OE1obFEzVXVTLVRKMU0wdmR6blRCTjJhdlloWWVBdUZtWXdRMHZmRUhKT2Q1ZlFyWTFoaDdrWVZqWC1pNzl0RkdGSjFaTkJlZmoyZjBLdmJ6TUdmbkZQOFVhN0l1MUlaNDdEWjByam1ucWV5OU0zY2pBMVZtamZlNDFsc01ScjVRa0tISEtkUW5oZHhTLTJJR0dxQmd4MFQtNmtnRENxWVYxamJpT0daRlFsTDBDM3dWVktTWDVLcmJ6TmUyVHU4WFhXemRjRS15ZzVVTUhKWjkzNTdWSnR6Q1I3c1lR0gGXAkFVX3lxTE13SmhldUluWTBNUHJid0JaRmZRcmRWSDZqdWNDSnhsOHBhaDJoNG5McUdDSmdwT2hsSlRKMXFldGV3NVpLaV9LS1BnRnNNcVVZekMzWUlqQ1RqZWFHMHd2N2RWeVRGTW9hd2QwUm0xOEhUeVN6Umd1NjUzQjJfdUdYTGoxVHZhNXU4ajFocEtHVXFvSXVMTk02emZVck1tcVJtTDAyc1ptYmVkWlpnRkJ3aUFHSjIwekp5bXpPX1k4a0dWbmJVSldfYnlUMkU1cDhZMGFLYlpVbVNaV2pkVFJ1a2JPOWo0N1pXb0FTaHlVaFFUa3doN0FJZVlJWlhDZWFoQ3ctU1lVd0p6Ri1VbTNJaUQ4WHJkNA?oc=5) | Just like planning and reserving tickets early for an anticipated film, setting aside a dedicated entertainment category each month prevents last-minute spending guilt. | First-day movie craze vs your monthly budget? |
+| 4/5 | 4/5 | budgeting | [Weekend multi-OTT release rush](https://news.google.com/rss/articles/CBMilgFBVV95cUxOeXgzOE56RldRRXYyQmxWWWpCZ1M1YndRUHRWaEF1QzRMR3c3U1FzbzNKMVVxWExlOF9rMk9tei1RUFZkT3BIaXpkXzJZM3IyaXZ1OGpRSUNhU1BXV21wdDNTZzR4VlBDMlJscXJ4dGVtVkpYcVkzdWJCendpOHVRNWxDU2xlWXA1bmJsc2pFaVczTE80ZGc?oc=5) | When exciting shows drop across multiple streaming apps at once, it serves as a great reminder to audit your subscriptions and cancel the ones you haven't opened all month. | Too many new shows? Check your subscriptions first |
+| 4/5 | 4/5 | money habits and mindset | [Nostalgic 90s track remix trend](https://news.google.com/rss/articles/CBMic0FVX3lxTE9aU2M0NVgxcFh6OGx1UUtGZG5FT0g4aHhsS2FmNlp6UWdrTVdtd0xMQTVZZ2pXenJlUkIyUy1aYVlQOGRON25PLXloZjBSQ2RjVE54NWJCcU9ZSWFISGZQRHd2VmR0ckNPWlVwT1N2WHlSN3M?oc=5) | Just like classic tunes that outlive passing fads, timeless financial basics like spending less than you earn and tracking cash flow never go out of style. | Old-school classics vs shiny new money trends |
+| 4/5 | 4/5 | financial goals and planning | [Retro AI photo transformation trend](https://news.google.com/rss/articles/CBMidkFVX3lxTFBaYVBIRzRzNVlOZmttTmhFa1JnVTVFZjRXQ1ZsTFZIZ3l0b3JyTlh0dnp1cFdUV1lfVDVWU2dVNzdpUFdBQjNJOVpTTThFQ29GVlgtbDZWUjhCdUpwMEtaaFZaTnNlSm1fTWRCZTFPSGlSZW0wS0E?oc=5) | Visualizing a retro version of yourself is fun, but picturing your future self helps you set clear milestones for long-term financial security today. | Throwback photos are fun, but what about tomorrow? |
 
 ## What is working for similar accounts
 
-From 150 public posts (5 competitor accounts), 49 are outperforming (at least 1.5x their account's median engagement).
+From 150 public posts (5 competitor accounts), 42 are outperforming (at least 1.5x their account's median engagement).
 
-- **Content type:** simple explainer (23), myth vs fact (1)
-- **Hook style:** bold clear statement (19), direct question (3), relatable everyday situation (1), myth-busting (1)
-- **Topic area:** financial goals and planning (1), money habits and mindset (1)
-- **Format:** reel (26), single image/video (15), carousel (8)
-- **Hours (IST) that show up more than once:** 7, 8, 11, 12, 13, 16, 17, 18, 19, 20, 21
+- **Content type:** simple explainer (22), common mistakes to avoid (1), checklist (1)
+- **Hook style:** bold clear statement (15), relatable everyday situation (6), common mistake (1), myth-busting (1), number or list (1)
+- **Topic area:** money habits and mindset (5), financial goals and planning (2)
+- **Format:** single image/video (11), reel (19), carousel (12)
+- **Hours (IST) that show up more than once:** 11, 13, 16, 17, 18, 19, 20, 21, 22
 
 Patterns:
-- Describes a viral celebrity moment to capture immediate curiosity.
-- Uses a high-stakes warning to drive urgency.
-- Highlights a major business acquisition to create professional interest.
-- Summarizes a compelling professional background story.
-- Connects a seasonal trend to a specific financial action.
-- Focuses on a broader mission to build community trust.
-- Uses news-style alert to provide an industry update.
-- Highlights professional intrigue to draw viewers to a video.
+- Uses urgent warnings about market conditions to grab attention
+- Standard news reporting format
+- Uses dramatic phrasing for major economic events
+- Focuses on high-stakes political news
+- Uses personal storytelling to introduce professional achievements
+- Sporting achievement summary
+- Reports on public incidents
+- Connects financial products to seasonal gift-giving
 
 | Post | Account | vs typical | Opening line |
 |---|---|---|---|
-| [REELS](https://www.instagram.com/reel/Dg_bgNgjkiP/) | moneycontrolcom | 16.67x | Italy’s Prime Minister Giorgia Meloni was seen smiling at her phone and appearing to type a reply as Canadian Prime Mini |
-| [FEED](https://www.instagram.com/p/Dg_5LeVlwrp/) | economictimes | 13.56x | #LinkInBio / Sonam Wangchuk issues a warning to the Centre over Ladakh's rights / Prominent climate activist Sonam Wangc |
-| [FEED](https://www.instagram.com/p/Dg_3wRpl0D0/) | economictimes | 13.56x | #LinkInBio / Nykaa adds a dash of star-powered glow to its expanding beauty shelf / FSN E-Commerce Ventures Limited (Nyk |
+| [FEED](https://www.instagram.com/p/DhBCa7Fjajv/) | economictimes | 22.42x | [#LinkInBio] Rich dad is back with another grim prophecy for your portfolio / Robert Kiyosaki, author of Rich Dad Poor D |
+| [FEED](https://www.instagram.com/p/DhBAyO5jep8/) | economictimes | 10.29x | [#LinkInBio] Global tunnelling expert joins Chinakuri operations as rescue teams navigate severe underground hazards / A |
+| [REELS](https://www.instagram.com/reel/DhA-B1GSatn/) | economictimes | 8.9x | #India-#EU #FTA signed after 20 years: 'Mother of all deals' opens a 2-billion market 🔗 https://tinyl.co/5UsK |
+| [REELS](https://www.instagram.com/reel/DhBHzYCyZNF/) | economictimes | 5.74x | 'He lost 28% of land…': #Trump accuses #Zelenskyy of dragging out war, demands #Ukraine elections 🔗 https://tinyl.co/5Ut |
 | [FEED](https://www.instagram.com/p/DgPvTmOiN-x/) | zerodhaonline | 5.63x | In the latest episode of The Back Office, we sit down with vishnus.jpg, one of the earliest members of Zerodha’s tech te |
+| [FEED](https://www.instagram.com/p/DhBI-n1jcT7/) | economictimes | 5.39x | [#LinkInBio] Rohit Sharma fell just short of 200, but Sri Lanka took the full brunt of the storm anyway / Rohit Sharma c |
+| [FEED](https://www.instagram.com/p/DhA96ntQaqL/) | moneycontrolcom | 4.88x | #WATCH / A cab operated by Vietnam-based electric mobility company Green SM was vandalised by a group of local cab drive |
 | [FEED](https://www.instagram.com/p/DfZJINVOFTI/) | zerodhaonline | 4.86x | This festive season, gift stocks, ETFs, or mutual funds to your loved ones.😀 |
 | [FEED](https://www.instagram.com/p/Dft61niksaP/) | zerodhaonline | 4.5x | Not just on Children’s Day but all year round, across India, we’re helping children learn about money, build financial a |
-| [FEED](https://www.instagram.com/p/Dg-D8c4h98X/) | moneycontrolcom | 4.07x | 🚨 MC IPL deal scoop confirmed! TVS Motor Company on December 15 announced an investment in Times Cricket LLP, through wh |
+| [FEED](https://www.instagram.com/p/DhA8IoJizsN/) | moneycontrolcom | 4.28x | #BREAKING / European Commission President Ursula von der Leyen invokes the Ramayana's story of building a bridge across  |
+| [REELS](https://www.instagram.com/reel/DfpCn57RLCQ/) | groww_official | 3.88x | It has been a year since we became a publicly listed company. |
 | [FEED](https://www.instagram.com/p/DfRt41uEr4D/) | zerodhaonline | 3.85x | In the latest episode of The Back Office, we talk to Vinay about his journey, how Zerodha’s tech team works, its open-so |
-| [FEED](https://www.instagram.com/p/Dg-KauhhKeH/) | moneycontrolcom | 3.83x | #InPics / Italian Prime Minister Giorgia Meloni shared a selfie with Prime Minister Narendra Modi on the sidelines of th |
-| [REELS](https://www.instagram.com/reel/DfpCn57RLCQ/) | groww_official | 3.78x | It has been a year since we became a publicly listed company. |
-| [FEED](https://www.instagram.com/p/Dfd6zhRMz3r/) | zerodhaonline | 3.65x |  |
-| [FEED](https://www.instagram.com/p/Dg-XyWYiSpA/) | moneycontrolcom | 3.54x | Former Indian Premier League (IPL) chairman Lalit Modi has said that despite acquiring British citizenship, his emotiona |
 
 The bot uses these as hints when it tests something new (see analytics/report.md); our own results always outrank them.
 
@@ -64,11 +64,11 @@ The bot uses these as hints when it tests something new (see analytics/report.md
 
 Instagram has no API for trending audio, and carousels posted through the API cannot carry music, so the bot cannot pick or add audio. To use it by hand: in the Instagram app, tracks with a small upward arrow in the Reels audio picker are trending. The Reels below are outperforming right now; open them to see which audio they use.
 
-- [moneycontrolcom](https://www.instagram.com/reel/Dg_bgNgjkiP/) (16.67x typical)
-- [groww_official](https://www.instagram.com/reel/DfpCn57RLCQ/) (3.78x typical)
-- [labourlawadvisor](https://www.instagram.com/reel/DgAdGSBtzeD/) (3.41x typical)
-- [economictimes](https://www.instagram.com/reel/Dg_5_FTSmjE/) (3.26x typical)
-- [labourlawadvisor](https://www.instagram.com/reel/Dg7vhQ1tUvm/) (3.15x typical)
-- [economictimes](https://www.instagram.com/reel/Dg_8vmFSS--/) (3.0x typical)
-- [labourlawadvisor](https://www.instagram.com/reel/DgK2jqfTzXQ/) (2.82x typical)
+- [economictimes](https://www.instagram.com/reel/DhA-B1GSatn/) (8.9x typical)
+- [economictimes](https://www.instagram.com/reel/DhBHzYCyZNF/) (5.74x typical)
+- [groww_official](https://www.instagram.com/reel/DfpCn57RLCQ/) (3.88x typical)
+- [labourlawadvisor](https://www.instagram.com/reel/DgAdGSBtzeD/) (3.38x typical)
+- [labourlawadvisor](https://www.instagram.com/reel/Dg7vhQ1tUvm/) (3.3x typical)
+- [economictimes](https://www.instagram.com/reel/DhBH63kyR9y/) (2.94x typical)
+- [labourlawadvisor](https://www.instagram.com/reel/DgK2jqfTzXQ/) (2.8x typical)
 - [zerodhaonline](https://www.instagram.com/reel/Dfo_w_UoIn7/) (2.8x typical)
