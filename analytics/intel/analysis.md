@@ -1,6 +1,6 @@
 # Analytics intelligence
 
-Updated 2026-12-18T15:07:44+00:00 UTC. Posts with numbers: 40 Reels, 26 carousels/photos. Group results are correlations, shrunk toward typical; 'low' confidence can easily be chance.
+Updated 2026-12-18T16:08:51+00:00 UTC. Posts with numbers: 40 Reels, 26 carousels/photos. Group results are correlations, shrunk toward typical; 'low' confidence can easily be chance.
 
 ## Good engagement, poor reach
 
@@ -26,8 +26,8 @@ Updated 2026-12-18T15:07:44+00:00 UTC. Posts with numbers: 40 Reels, 26 carousel
 |---|---|---|---|---|
 | relatable-skit | 2 | 1.32x | 0.85-2.07x | low |
 | survive-the-month | 1 | 1.14x | 0.69-1.88x | low |
-| time-traveller | 1 | 0.99x | 0.6-1.63x | low |
 | desi-family-drama | 2 | 0.98x | 0.63-1.53x | low |
+| time-traveller | 1 | 0.98x | 0.6-1.63x | low |
 | how-it-works | 1 | 0.95x | 0.58-1.57x | low |
 | mini-drama | 1 | 0.91x | 0.55-1.51x | low |
 | hot-take | 1 | 0.9x | 0.55-1.49x | low |
@@ -44,7 +44,7 @@ Updated 2026-12-18T15:07:44+00:00 UTC. Posts with numbers: 40 Reels, 26 carousel
 | Option | Posts | vs typical (shrunk) | 80% range | Confidence |
 |---|---|---|---|---|
 | cinematic-real | 5 | 1.24x | 0.87-1.76x | low |
-| lowpoly-bollywood | 1 | 0.99x | 0.6-1.63x | low |
+| lowpoly-bollywood | 1 | 0.98x | 0.6-1.63x | low |
 | tiny-money-world | 1 | 0.93x | 0.56-1.53x | low |
 | retro-tv | 2 | 0.84x | 0.54-1.32x | low |
 | coin-city | 3 | 0.8x | 0.53-1.2x | low |
@@ -72,7 +72,7 @@ Updated 2026-12-18T15:07:44+00:00 UTC. Posts with numbers: 40 Reels, 26 carousel
 |---|---|---|---|---|
 | relatable situation | 5 | 1.18x | 0.83-1.68x | low |
 | question | 6 | 1.12x | 0.8-1.56x | low |
-| story cold open | 4 | 1.04x | 0.72-1.53x | low |
+| story cold open | 4 | 1.04x | 0.71-1.52x | low |
 | pov | 2 | 0.98x | 0.63-1.54x | low |
 | shocking number | 2 | 0.97x | 0.62-1.52x | low |
 | bold claim or hot take | 4 | 0.94x | 0.64-1.37x | low |
@@ -100,7 +100,7 @@ Updated 2026-12-18T15:07:44+00:00 UTC. Posts with numbers: 40 Reels, 26 carousel
 | Option | Posts | vs typical (shrunk) | 80% range | Confidence |
 |---|---|---|---|---|
 | share or tag a friend | 1 | 1.58x | 0.96-2.6x | low |
-| question to comment | 18 | 1.05x | 0.84-1.31x | low |
+| question to comment | 18 | 1.05x | 0.85-1.31x | low |
 | agree or disagree | 3 | 0.84x | 0.56-1.26x | low |
 | follow | 7 | 0.83x | 0.61-1.14x | low |
 

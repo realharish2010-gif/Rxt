@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated_at": "2026-12-18T15:07:44+00:00",
+ "updated_at": "2026-12-18T16:08:51+00:00",
  "counts": {
   "reel": 40,
   "feed": 26
@@ -3768,9 +3768,10 @@
    "objective": "educate",
    "values": {
     "1d": 193,
-    "3d": 196
+    "3d": 196,
+    "7d": 196
    },
-   "latest_checkpoint": "3d",
+   "latest_checkpoint": "7d",
    "latest": {
     "views": 196,
     "reach": 156,
@@ -3818,9 +3819,15 @@
      "baseline": 154.0,
      "n": 20,
      "log": 0.2397786118187419
+    },
+    "7d": {
+     "x": 1.27,
+     "baseline": 154.5,
+     "n": 20,
+     "log": 0.23655799711869968
     }
    },
-   "compare_at": "3d",
+   "compare_at": "7d",
    "score": 1.27
   },
   {
@@ -4713,25 +4720,6 @@
      ]
     },
     {
-     "n": 1,
-     "raw": 0.94,
-     "estimate": 0.99,
-     "range80": [
-      0.6,
-      1.63
-     ],
-     "range95": [
-      0.46,
-      2.12
-     ],
-     "direction": "worse",
-     "confidence": "low",
-     "option": "time-traveller",
-     "posts": [
-      "18128578615923384"
-     ]
-    },
-    {
      "n": 2,
      "raw": 0.95,
      "estimate": 0.98,
@@ -4749,6 +4737,25 @@
      "posts": [
       "18124821218065305",
       "18124785923591526"
+     ]
+    },
+    {
+     "n": 1,
+     "raw": 0.94,
+     "estimate": 0.98,
+     "range80": [
+      0.6,
+      1.63
+     ],
+     "range95": [
+      0.46,
+      2.12
+     ],
+     "direction": "worse",
+     "confidence": "low",
+     "option": "time-traveller",
+     "posts": [
+      "18128578615923384"
      ]
     },
     {
@@ -4836,7 +4843,7 @@
       1.47
      ],
      "range95": [
-      0.41,
+      0.42,
       1.92
      ],
      "direction": "worse",
@@ -4971,7 +4978,7 @@
     {
      "n": 1,
      "raw": 0.94,
-     "estimate": 0.99,
+     "estimate": 0.98,
      "range80": [
       0.6,
       1.63
@@ -5278,8 +5285,8 @@
      "raw": 1.08,
      "estimate": 1.04,
      "range80": [
-      0.72,
-      1.53
+      0.71,
+      1.52
      ],
      "range95": [
       0.59,
@@ -5654,7 +5661,7 @@
      "raw": 1.06,
      "estimate": 1.05,
      "range80": [
-      0.84,
+      0.85,
       1.31
      ],
      "range95": [
@@ -5803,7 +5810,7 @@
     },
     {
      "n": 2,
-     "raw": 1.15,
+     "raw": 1.16,
      "estimate": 1.06,
      "range80": [
       0.68,
@@ -7075,5 +7082,5 @@
    "audience demographics (under 100 followers)"
   ]
  },
- "updated": "2026-12-18T15:07:44+00:00"
+ "updated": "2026-12-18T16:08:51+00:00"
 }
