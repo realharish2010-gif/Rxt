@@ -146,9 +146,9 @@
  },
  "formats": {
   "reel": {
-   "recent": 1.1,
+   "recent": 1.08,
    "before": 0.86,
-   "change": 1.28,
+   "change": 1.26,
    "direction": "improving"
   },
   "feed": {
@@ -211,5 +211,5 @@
   }
  ],
  "explore_share": 0.33,
- "updated": "2026-12-18T07:31:47+00:00"
+ "updated": "2026-12-18T08:38:35+00:00"
 }

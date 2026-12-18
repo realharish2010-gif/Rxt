@@ -1,6 +1,6 @@
 # Analytics intelligence
 
-Updated 2026-12-18T07:31:47+00:00 UTC. Posts with numbers: 40 Reels, 25 carousels/photos. Group results are correlations, shrunk toward typical; 'low' confidence can easily be chance.
+Updated 2026-12-18T08:38:35+00:00 UTC. Posts with numbers: 40 Reels, 26 carousels/photos. Group results are correlations, shrunk toward typical; 'low' confidence can easily be chance.
 
 ## Good engagement, poor reach
 
@@ -36,7 +36,7 @@ Updated 2026-12-18T07:31:47+00:00 UTC. Posts with numbers: 40 Reels, 25 carousel
 | big-number | 1 | 0.89x | 0.54-1.47x | low |
 | myth-busted | 1 | 0.87x | 0.53-1.43x | low |
 | scam-exposed | 1 | 0.86x | 0.52-1.42x | low |
-| trailer-parody | 2 | 0.84x | 0.54-1.31x | low |
+| trailer-parody | 2 | 0.84x | 0.53-1.31x | low |
 | money-mystery | 2 | 0.71x | 0.45-1.11x | low |
 
 ## Reels by visual style
@@ -47,7 +47,7 @@ Updated 2026-12-18T07:31:47+00:00 UTC. Posts with numbers: 40 Reels, 25 carousel
 | lowpoly-bollywood | 1 | 0.99x | 0.6-1.63x | low |
 | tiny-money-world | 1 | 0.93x | 0.56-1.53x | low |
 | retro-tv | 2 | 0.84x | 0.54-1.32x | low |
-| coin-city | 3 | 0.8x | 0.53-1.21x | low |
+| coin-city | 3 | 0.8x | 0.53-1.2x | low |
 | coin-noir | 3 | 0.68x | 0.45-1.02x | low |
 
 ## Reels by reel length
@@ -72,9 +72,9 @@ Updated 2026-12-18T07:31:47+00:00 UTC. Posts with numbers: 40 Reels, 25 carousel
 |---|---|---|---|---|
 | relatable situation | 5 | 1.18x | 0.83-1.68x | low |
 | question | 6 | 1.12x | 0.8-1.56x | low |
-| story cold open | 4 | 1.04x | 0.71-1.52x | low |
+| story cold open | 4 | 1.04x | 0.72-1.53x | low |
 | pov | 2 | 0.98x | 0.63-1.54x | low |
-| shocking number | 2 | 0.97x | 0.62-1.51x | low |
+| shocking number | 2 | 0.97x | 0.62-1.52x | low |
 | bold claim or hot take | 4 | 0.94x | 0.64-1.37x | low |
 | list promise | 1 | 0.93x | 0.57-1.54x | low |
 | mystery or open loop | 2 | 0.92x | 0.59-1.45x | low |
@@ -88,12 +88,12 @@ Updated 2026-12-18T07:31:47+00:00 UTC. Posts with numbers: 40 Reels, 25 carousel
 | pov scenario | 1 | 1.52x | 0.92-2.51x | low |
 | skit or dialogue | 3 | 1.2x | 0.8-1.81x | low |
 | comparison | 8 | 1.18x | 0.87-1.6x | low |
-| before and after | 1 | 0.95x | 0.58-1.57x | low |
-| explainer | 2 | 0.93x | 0.59-1.45x | low |
+| before and after | 1 | 0.95x | 0.57-1.56x | low |
+| explainer | 2 | 0.93x | 0.59-1.46x | low |
 | reveal or countdown | 2 | 0.87x | 0.55-1.36x | low |
 | myth vs fact | 1 | 0.87x | 0.53-1.43x | low |
 | list or steps | 3 | 0.86x | 0.57-1.29x | low |
-| mini story with a twist | 8 | 0.84x | 0.62-1.14x | low |
+| mini story with a twist | 8 | 0.85x | 0.63-1.14x | low |
 
 ## Reels by call to action
 
@@ -101,7 +101,7 @@ Updated 2026-12-18T07:31:47+00:00 UTC. Posts with numbers: 40 Reels, 25 carousel
 |---|---|---|---|---|
 | share or tag a friend | 1 | 1.58x | 0.96-2.6x | low |
 | question to comment | 18 | 1.05x | 0.84-1.31x | low |
-| agree or disagree | 3 | 0.84x | 0.56-1.27x | low |
+| agree or disagree | 3 | 0.84x | 0.56-1.26x | low |
 | follow | 7 | 0.83x | 0.61-1.14x | low |
 
 ## Reels by topic
@@ -111,9 +111,9 @@ Updated 2026-12-18T07:31:47+00:00 UTC. Posts with numbers: 40 Reels, 25 carousel
 | investing and compounding | 7 | 1.31x | 0.96-1.8x | low |
 | family and social money | 6 | 1.23x | 0.88-1.71x | low |
 | insurance | 1 | 1.15x | 0.69-1.89x | low |
-| budgeting | 2 | 1.06x | 0.68-1.67x | low |
+| budgeting | 2 | 1.06x | 0.68-1.66x | low |
 | income and salary | 1 | 0.91x | 0.55-1.51x | low |
-| emergency fund | 3 | 0.87x | 0.58-1.32x | low |
+| emergency fund | 3 | 0.88x | 0.58-1.32x | low |
 | scams and safety | 2 | 0.86x | 0.55-1.34x | low |
 | saving | 2 | 0.83x | 0.53-1.3x | low |
 | spending habits | 5 | 0.73x | 0.51-1.04x | low |
@@ -129,8 +129,8 @@ Updated 2026-12-18T07:31:47+00:00 UTC. Posts with numbers: 40 Reels, 25 carousel
 
 | Option | Posts | vs typical (shrunk) | 80% range | Confidence |
 |---|---|---|---|---|
-| educational | 27 | 1.01x | 0.85-1.22x | low |
-| trend-tied | 2 | 0.92x | 0.59-1.43x | low |
+| educational | 27 | 1.01x | 0.84-1.22x | low |
+| trend-tied | 2 | 0.92x | 0.59-1.44x | low |
 
 ## Carousels by time slot
 
