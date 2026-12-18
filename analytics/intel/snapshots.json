@@ -3977,8 +3977,40 @@
   "17986470615136525": {
    "posted_at": "2026-12-18T15:30:39+00:00",
    "kind": "feed",
-   "checkpoints": {}
+   "checkpoints": {
+    "1h": {
+     "at": "2026-12-18T18:02:39+00:00",
+     "age_h": 2.5,
+     "metrics": {
+      "reach": 0,
+      "likes": 0,
+      "comments": 0,
+      "saved": 0,
+      "shares": 0,
+      "views": 0,
+      "total_interactions": 0,
+      "profile_visits": 0,
+      "profile_activity": 0,
+      "follows": 0,
+      "reposts": 0
+     },
+     "metric_status": {
+      "reach": "measured",
+      "likes": "measured",
+      "comments": "measured",
+      "saved": "measured",
+      "shares": "measured",
+      "views": "measured",
+      "total_interactions": "measured",
+      "profile_visits": "measured",
+      "profile_activity": "measured",
+      "follows": "measured",
+      "reposts": "measured"
+     },
+     "status": "done"
+    }
+   }
   }
  },
- "updated": "2026-12-18T16:08:47+00:00"
+ "updated": "2026-12-18T18:02:39+00:00"
 }

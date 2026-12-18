@@ -1,9 +1,9 @@
 {
  "schema": 1,
- "updated_at": "2026-12-18T16:08:51+00:00",
+ "updated_at": "2026-12-18T18:02:39+00:00",
  "counts": {
   "reel": 40,
-  "feed": 26
+  "feed": 27
  },
  "posts": [
   {
@@ -4675,6 +4675,76 @@
    "lift": {},
    "compare_at": null,
    "score": null
+  },
+  {
+   "media_id": "17986470615136525",
+   "posted_at": "2026-12-18T15:30:39+00:00",
+   "kind": "feed",
+   "format": "carousel",
+   "source": "bot",
+   "permalink": "https://www.instagram.com/p/DhGFFczDCrp/",
+   "hook": "Speedy digital payments come with a trade-off",
+   "topic": "Understanding PIN-less digital payment features",
+   "cta": null,
+   "genre": null,
+   "style": null,
+   "slot": "evening",
+   "post_time": "21:00",
+   "duration_s": null,
+   "length_band": null,
+   "angle": "trend-tied",
+   "trend_format": null,
+   "test": null,
+   "idea_score": null,
+   "template": "spray",
+   "record": "partial",
+   "hook_type": "bold claim or hot take",
+   "structure": "explainer",
+   "cta_type": "save",
+   "topic_cluster": "scams and safety",
+   "objective": "educate",
+   "values": {
+    "1h": 0
+   },
+   "latest_checkpoint": "1h",
+   "latest": {
+    "reach": 0,
+    "likes": 0,
+    "comments": 0,
+    "saved": 0,
+    "shares": 0,
+    "views": 0,
+    "total_interactions": 0,
+    "profile_visits": 0,
+    "profile_activity": 0,
+    "follows": 0,
+    "reposts": 0
+   },
+   "latest_status": {
+    "reach": "measured",
+    "likes": "measured",
+    "comments": "measured",
+    "saved": "measured",
+    "shares": "measured",
+    "views": "measured",
+    "total_interactions": "measured",
+    "profile_visits": "measured",
+    "profile_activity": "measured",
+    "follows": "measured",
+    "reposts": "measured"
+   },
+   "derived": {},
+   "legacy": false,
+   "lift": {
+    "1h": {
+     "x": 1.0,
+     "baseline": 0,
+     "n": 5,
+     "log": null
+    }
+   },
+   "compare_at": null,
+   "score": null
   }
  ],
  "groups": {
@@ -7082,5 +7152,5 @@
    "audience demographics (under 100 followers)"
   ]
  },
- "updated": "2026-12-18T16:08:51+00:00"
+ "updated": "2026-12-18T18:02:39+00:00"
 }
