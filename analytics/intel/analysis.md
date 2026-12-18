@@ -1,6 +1,6 @@
 # Analytics intelligence
 
-Updated 2026-12-18T13:38:42+00:00 UTC. Posts with numbers: 40 Reels, 26 carousels/photos. Group results are correlations, shrunk toward typical; 'low' confidence can easily be chance.
+Updated 2026-12-18T14:38:30+00:00 UTC. Posts with numbers: 40 Reels, 26 carousels/photos. Group results are correlations, shrunk toward typical; 'low' confidence can easily be chance.
 
 ## Good engagement, poor reach
 
@@ -17,7 +17,7 @@ Updated 2026-12-18T13:38:42+00:00 UTC. Posts with numbers: 40 Reels, 26 carousel
 | Engaging Reels that do not spread | flagged | 2 of the last 15 Reels |
 | Strong first day that fades | ok | typical 7-day/1-day view ratio 1.02 |
 | Viewers watching less of each Reel | ok | median watch-through 33% (last 5) vs 32% (5 before); estimated |
-| Profile visits turning into follows | not enough data | Instagram gives profile visits per post only for carousels and photos; 4 so far, needs 20 |
+| Profile visits turning into follows | not enough data | Instagram gives profile visits per post only for carousels and photos; 5 so far, needs 20 |
 | Content attracting the wrong audience | unavailable | Instagram shares audience demographics only from 100 followers (now 8) |
 
 ## Reels by genre
@@ -136,72 +136,73 @@ Updated 2026-12-18T13:38:42+00:00 UTC. Posts with numbers: 40 Reels, 26 carousel
 
 | Option | Posts | vs typical (shrunk) | 80% range | Confidence |
 |---|---|---|---|---|
-| morning | 3 | 1.16x | 0.9-1.5x | low |
-| midday | 3 | 1.12x | 0.87-1.44x | low |
-| extra | 4 | 1.11x | 0.88-1.41x | low |
-| evening | 5 | 0.75x | 0.6-0.93x | medium |
+| morning | 3 | 1.15x | 0.89-1.47x | low |
+| midday | 3 | 1.11x | 0.86-1.42x | low |
+| extra | 4 | 1.1x | 0.87-1.39x | low |
+| evening | 6 | 0.79x | 0.65-0.97x | medium |
 
 ## Carousels by hook type
 
 | Option | Posts | vs typical (shrunk) | 80% range | Confidence |
 |---|---|---|---|---|
-| list promise | 2 | 1.16x | 0.88-1.53x | low |
-| challenge or dare | 1 | 1.15x | 0.84-1.57x | low |
-| mystery or open loop | 1 | 1.1x | 0.8-1.5x | low |
-| question | 4 | 1.02x | 0.8-1.29x | low |
-| myth to bust | 1 | 0.97x | 0.71-1.32x | low |
-| bold claim or hot take | 5 | 0.87x | 0.7-1.08x | low |
-| shocking number | 1 | 0.87x | 0.64-1.19x | low |
+| list promise | 2 | 1.15x | 0.87-1.51x | low |
+| challenge or dare | 1 | 1.14x | 0.84-1.55x | low |
+| mystery or open loop | 1 | 1.09x | 0.8-1.48x | low |
+| question | 4 | 1.0x | 0.8-1.27x | low |
+| myth to bust | 1 | 0.96x | 0.71-1.3x | low |
+| bold claim or hot take | 6 | 0.91x | 0.74-1.11x | low |
+| shocking number | 1 | 0.87x | 0.64-1.18x | low |
 
 ## Carousels by story structure
 
 | Option | Posts | vs typical (shrunk) | 80% range | Confidence |
 |---|---|---|---|---|
-| list or steps | 1 | 1.1x | 0.8-1.5x | low |
-| explainer | 13 | 0.99x | 0.84-1.15x | low |
-| myth vs fact | 1 | 0.97x | 0.71-1.32x | low |
+| list or steps | 1 | 1.09x | 0.8-1.48x | low |
+| explainer | 14 | 0.99x | 0.85-1.15x | low |
+| myth vs fact | 1 | 0.96x | 0.71-1.3x | low |
 
 ## Carousels by call to action
 
 | Option | Posts | vs typical (shrunk) | 80% range | Confidence |
 |---|---|---|---|---|
-| question to comment | 9 | 1.27x | 1.06-1.52x | medium |
-| save | 6 | 0.73x | 0.59-0.9x | medium |
+| question to comment | 9 | 1.25x | 1.05-1.49x | medium |
+| save | 7 | 0.77x | 0.63-0.93x | medium |
 
 ## Carousels by topic
 
 | Option | Posts | vs typical (shrunk) | 80% range | Confidence |
 |---|---|---|---|---|
-| scams and safety | 2 | 1.16x | 0.88-1.53x | low |
-| credit | 1 | 1.1x | 0.8-1.5x | low |
-| investing and compounding | 1 | 1.1x | 0.8-1.5x | low |
-| family and social money | 1 | 1.04x | 0.76-1.42x | low |
-| income and salary | 1 | 1.04x | 0.76-1.42x | low |
-| spending habits | 4 | 1.02x | 0.8-1.29x | low |
-| saving | 2 | 1.0x | 0.76-1.32x | low |
-| budgeting | 3 | 0.73x | 0.56-0.94x | low |
+| scams and safety | 2 | 1.15x | 0.87-1.51x | low |
+| credit | 1 | 1.09x | 0.8-1.48x | low |
+| investing and compounding | 1 | 1.09x | 0.8-1.48x | low |
+| insurance | 1 | 1.09x | 0.8-1.48x | low |
+| family and social money | 1 | 1.03x | 0.76-1.4x | low |
+| income and salary | 1 | 1.03x | 0.76-1.4x | low |
+| spending habits | 4 | 1.0x | 0.8-1.27x | low |
+| saving | 2 | 0.99x | 0.75-1.31x | low |
+| budgeting | 3 | 0.72x | 0.56-0.92x | low |
 
 ## Carousels by objective
 
 | Option | Posts | vs typical (shrunk) | 80% range | Confidence |
 |---|---|---|---|---|
-| educate | 15 | 1.0x | 0.86-1.16x | low |
+| educate | 16 | 1.0x | 0.87-1.15x | low |
 
 ## Carousels by content type
 
 | Option | Posts | vs typical (shrunk) | 80% range | Confidence |
 |---|---|---|---|---|
-| trend-tied | 6 | 1.13x | 0.92-1.39x | low |
-| educational | 5 | 1.09x | 0.87-1.36x | low |
-| general trends | 3 | 0.91x | 0.71-1.18x | low |
-| promotional | 1 | 0.73x | 0.54-1.0x | low |
+| trend-tied | 7 | 1.14x | 0.94-1.38x | low |
+| educational | 5 | 1.07x | 0.86-1.33x | low |
+| general trends | 3 | 0.9x | 0.7-1.16x | low |
+| promotional | 1 | 0.73x | 0.54-0.99x | low |
 
 ## Carousels by carousel template
 
 | Option | Posts | vs typical (shrunk) | 80% range | Confidence |
 |---|---|---|---|---|
-| ribbon | 2 | 1.11x | 0.84-1.47x | low |
-| brutal | 5 | 1.03x | 0.82-1.28x | low |
-| arches | 2 | 0.97x | 0.73-1.28x | low |
-| collage | 3 | 0.96x | 0.74-1.24x | low |
-| spray | 3 | 0.95x | 0.74-1.22x | low |
+| ribbon | 2 | 1.1x | 0.84-1.45x | low |
+| brutal | 5 | 1.01x | 0.81-1.26x | low |
+| spray | 4 | 1.0x | 0.79-1.25x | low |
+| arches | 2 | 0.96x | 0.73-1.26x | low |
+| collage | 3 | 0.95x | 0.74-1.22x | low |
