@@ -1248,5 +1248,27 @@
     "local_day": "2026-12-18",
     "slot": "midday",
     "post_time": "13:00"
+  },
+  {
+    "day": "2026-12-18",
+    "topic": "Understanding PIN-less digital payment features",
+    "template": "spray",
+    "content_type": "simple explainer",
+    "hook_style": "bold clear statement",
+    "topic_area": "money habits and mindset",
+    "angle": "trend-tied",
+    "trend": {
+      "id": "what-is-upi-lite-no-pin-needed-for-small-transactions-but-yo",
+      "headline": "What Is UPI Lite? No PIN Needed For Small Transactions, But You Must Take Note Of These Things - NDTV Profit",
+      "source": "NDTV Profit",
+      "link": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxNYlFMb0FqdUF0T0pORG5IZnNVU2FPX2k3UDZXSW1qTmFEWjJ4cHV1TkNnSWc4SS1Ic0pVRFNTbzJ2aTdVU2hObnp6Y1JaTlcxLVUzcGRWbzBpX3g4TUxYYmNxWW1vYXJBNDNKbm1NTlNzcnNLQ2Mwa2pHM2lDNlJFUktDQnl3Wm9zYzViel9wZlVtN3JBNjVrYXl6X3ozb1pYa21td0pYaDlVMk5GcUk3Q1N2Q2R3X3dxWGktd3dXQTdxbFg2NmY1aW1VNW5Wdmk3QXVtRWVEU3Z0OFRHa1HSAeYBQVVfeXFMTmJreGlVYnhfdEVkMFNxMFhtZFloVlhzcVBqT2pnOHJ4UVNJTEpGTm9UN3NLckp3V3R6blJQZ29SNmhUa2ZDYjBtY2Z6enN5TnlCYmQyRTFQU091bHBneFJDRjh2TW9EQnBDYzZLNHhxRi1ZOURET3RSdVBTTmJvejdZM25ucnZLOGFLR1NKelViQ0EycUZjWkgtcE5ScHV0ei1vT09XRjl6ZDUxX0U2M2pUajhoczRmMnNLdnlvQTMyZzQwYXY4anJCQjhJd0Fyc1pjSjA0MDIyZmV2S0dPMllOZlhTV3c?oc=5",
+      "published": "2026-12-16T09:46:12+00:00",
+      "format": "lesson"
+    },
+    "hook": "Speedy digital payments come with a trade-off",
+    "format": "carousel",
+    "local_day": "2026-12-18",
+    "slot": "evening",
+    "post_time": "21:00"
   }
 ]
