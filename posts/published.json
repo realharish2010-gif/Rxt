@@ -1436,5 +1436,32 @@
     "forced": false,
     "run_id": "50060079512",
     "at": "2026-12-17T14:31:03+00:00"
+  },
+  {
+    "day": "2026-12-18",
+    "folder": "2026-12-18_064146",
+    "topic": "Verifying financial advice before acting on it",
+    "template": "arches",
+    "hook": "Never act on unverified financial advice.",
+    "content_type": "simple explainer",
+    "hook_style": "bold clear statement",
+    "topic_area": "money habits and mindset",
+    "angle": "trend-tied",
+    "trend": {
+      "id": "notice-of-attachment-of-demat-account-and-mutual-fund-folio",
+      "headline": "Notice of Attachment of Demat Account and Mutual Fund Folio(s) 15934 of 2026 dated December 15, 2026 against Meenu Sharma [Defaulter] (PAN: KXYPS9957R) in the matter of Unregistered Investment Advisor",
+      "source": "SEBI",
+      "link": "https://www.sebi.gov.in/enforcement/recovery-proceedings/dec-2026/notice-of-attachment-of-demat-account-and-mutual-fund-folio-s-15934-of-2026-dated-december-15-2026-against-meenu-sharma-defaulter-pan-kxyps9957r-in-the-matter-of-unregistered-investment-advisor-_106328.html",
+      "published": null,
+      "format": "lesson"
+    },
+    "slot": "midday",
+    "post_time": "13:00",
+    "local_day": "2026-12-18",
+    "format": "carousel",
+    "media_id": "18112487339251380",
+    "forced": false,
+    "run_id": "50241504079",
+    "at": "2026-12-18T07:31:03+00:00"
   }
 ]
