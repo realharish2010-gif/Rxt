@@ -967,8 +967,9 @@ function onPage() {
   if (!document.body.classList.contains("app")) return;
   if (!init()) return;
   const name = currentPage();
-  // on the Overview, the bottle takes the place of the small emblem where there is room for it
-  mountEmblem(mountSignature(name) ? "" : name);
+  // the Overview has no 3D piece any more (Dec 19, Harish's ask): no bottle and no small emblem there
+  mountSignature(name);
+  mountEmblem(name === "overview" ? "" : name);
   if (views.has("chart") && !views.get("chart").box.isConnected) { views.get("chart").dispose(); views.delete("chart"); }
 }
 document.addEventListener("rxt:page", onPage);
