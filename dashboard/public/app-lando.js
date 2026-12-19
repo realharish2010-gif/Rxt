@@ -296,7 +296,7 @@
   document.documentElement.addEventListener("mouseleave", function () { letGo(); if (ring) ring.classList.remove("on"); });
   document.addEventListener("pointerdown", function () { if (ring) ring.classList.add("down"); }, { passive: true });
   window.addEventListener("pointerup", function () { if (ring) ring.classList.remove("down"); }, { passive: true });
-  window.addEventListener("hashchange", letGo);
+  window.addEventListener("hashchange", function () { letGo(); if (ring) ring.classList.remove("is-post", "is-press", "is-hidden"); });
 
   // ------------------------------------------------------------ 7. reading progress down the ledger margin
   var root = document.documentElement, ticking = false;

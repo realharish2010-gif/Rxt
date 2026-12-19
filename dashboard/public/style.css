@@ -2233,3 +2233,7 @@ body.app #page .post-card.tilting .thumb::after { opacity: 1; }
 /* the hero lens stays under the 3D capsule: the hero chapter no longer forms its own layer, so the lens (z 0)
    sits below the capsule (z 1) while the hero words (z 1, later in the page) stay in front of it */
 .chapter--hero { z-index: auto; }
+/* the closing chapter shows the 3D pill again: the footer card becomes a see-through gold frame (no fill, no tab),
+   and the floating orbit is gone, so nothing covers the pill and its coins behind "Take it from here" */
+.chapter--cta { background: transparent; box-shadow: inset 0 0 0 1px rgba(242, 201, 76, 0.24); }
+.chapter--cta::before, .chapter--cta::after { display: none; }
