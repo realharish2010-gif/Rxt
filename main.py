@@ -774,14 +774,21 @@ def publish():
             log_published(post, day, local, {"id": live}, done_today)
             # a caption match doesn't prove this upload is the live one, so no cross-post here
             return
-        if is_block(msg):
+        refused = post.get("format") == "reel" and reels_rejected(msg)
+        if is_block(msg) or refused:
             # Retrying every 30 minutes while Instagram is blocking the account only adds to the
             # calls it is unhappy about. slots.due() leaves this slot alone for the rest of today.
+            # Harish (2026-12-19, fix 1): the same for a Reel file Instagram refused even after it
+            # was made smaller (reels.publish), since resending that file can't work either.
             post["blocked"] = {"at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
                                "error": msg[:300]}
             LATEST.write_text(json.dumps(post, indent=2))
-            print("Instagram is blocking API activity, so this slot will not be retried today. "
-                  "The next slot tries again.")
+            if refused:
+                print("Instagram refused this Reel's video file, so this slot will not be retried today. "
+                      "The next slot makes a new post.")
+            else:
+                print("Instagram is blocking API activity, so this slot will not be retried today. "
+                      "The next slot tries again.")
         raise
     log_published(post, day, local, media, done_today)
     # Facebook and YouTube run in the workflow's next steps, after the Instagram state is saved
@@ -865,6 +872,11 @@ def send_to_instagram(post, uid):
 
 
 BLOCK_SIGNS = ("2207051", "5258005", "Action is blocked", "API access blocked", "request limit reached")
+
+
+def reels_rejected(msg):
+    import reels
+    return reels.rejected(msg)
 
 
 def is_block(msg):

@@ -339,7 +339,7 @@ def render(folder, video=None, seed=None):
         enc = subprocess.Popen(
             ["ffmpeg", "-v", "error", "-y", "-f", "image2pipe", "-c:v", "mjpeg", "-framerate", str(FPS), "-i", "-",
              "-i", str(audio), "-map", "0:v", "-map", "1:a",
-             "-c:v", "libx264", "-preset", os.environ.get("X264_PRESET", "medium"), "-crf", "18", "-pix_fmt", "yuv420p",
+             "-c:v", "libx264", "-preset", os.environ.get("X264_PRESET", "medium"), "-crf", "18", *reels3d.VIDEO_CAP, "-pix_fmt", "yuv420p",
              "-profile:v", "high", "-level", "4.1", "-r", str(FPS), "-g", str(FPS * 2),
              "-af", reels3d.loudness_filter(audio), "-c:a", "aac", "-b:a", "192k", "-ar", "48000",
              "-movflags", "+faststart", "-shortest", str(video)],

@@ -43,6 +43,11 @@ ROOT = pathlib.Path(__file__).parent
 CFG = json.loads((ROOT / "config.json").read_text())
 KIT = ROOT / "reel3d"
 W, H, FPS, SR = 1080, 1920, 30, 48000
+# Harish (2026-12-19, fix 1 of the pipeline check-up): Blender Reels came out at 120 to 390 MB
+# (27 to 89 Mbps) with plain -crf 18, and Instagram rejected 9 of 17 with ProcessingFailedError.
+# Quality stays crf 18, but the bitrate is capped well under Meta's 25 Mbps Reel limit, so a
+# 75-second Reel is at most about 115 MB. reels_blender.py uses the same cap.
+VIDEO_CAP = ["-maxrate", "12M", "-bufsize", "24M"]
 GL_ARGS = ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"]
 
 
@@ -412,7 +417,7 @@ def render(scene, video, seed=None, blur=None):
         enc = subprocess.Popen(
             ["ffmpeg", "-v", "error", "-y", "-f", "image2pipe", "-c:v", "mjpeg", "-framerate", str(FPS), "-i", "-",
              "-i", str(audio), "-map", "0:v", "-map", "1:a",
-             "-c:v", "libx264", "-preset", os.environ.get("X264_PRESET", "medium"), "-crf", "18", "-pix_fmt", "yuv420p",
+             "-c:v", "libx264", "-preset", os.environ.get("X264_PRESET", "medium"), "-crf", "18", *VIDEO_CAP, "-pix_fmt", "yuv420p",
              "-profile:v", "high", "-level", "4.1", "-r", str(FPS), "-g", str(FPS * 2),
              "-af", loudness_filter(audio), "-c:a", "aac", "-b:a", "192k", "-ar", "48000",
              "-movflags", "+faststart", "-shortest", str(video)],

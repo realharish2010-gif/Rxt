@@ -247,11 +247,54 @@ def build(history, chosen, ask, outdir, remake=None):
 TRIAL_STRATEGY = {"auto": "SS_PERFORMANCE", "manual": "MANUAL"}
 
 
+def rejected(msg):
+    """True when Instagram refused the video file itself and says sending it again won't help
+    (ProcessingFailedError, "retriable": false), as opposed to a network blip or a block."""
+    m = (msg or "").lower().replace(" ", "")
+    return "processingfailederror" in m or '"retriable":false' in m
+
+
+def shrink(video):
+    """Re-encode the Reel smaller (crf 23, at most 6 Mbps) in place. True if it worked."""
+    import subprocess
+    small = video.with_name("reel.small.mp4")
+    try:
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(video), "-map", "0:v:0", "-map", "0:a:0?",
+                        "-c:v", "libx264", "-preset", "medium", "-crf", "23", "-maxrate", "6M", "-bufsize", "12M",
+                        "-pix_fmt", "yuv420p", "-profile:v", "high", "-level", "4.1",
+                        "-c:a", "copy", "-movflags", "+faststart", str(small)],
+                       check=True, capture_output=True, timeout=900)
+    except (OSError, subprocess.SubprocessError) as e:
+        print(f"Could not make a smaller copy of the Reel: {e}", flush=True)
+        small.unlink(missing_ok=True)
+        return False
+    before, after = video.stat().st_size, small.stat().st_size
+    small.replace(video)
+    print(f"Made the Reel smaller: {before / 1e6:.0f} MB -> {after / 1e6:.0f} MB", flush=True)
+    return True
+
+
 def publish(post, graph, token, uid):
-    """Resumable upload of the local MP4 to Instagram as a Reel. Returns the media id."""
+    """Resumable upload of the local MP4 to Instagram as a Reel. Returns the media id.
+    Harish (2026-12-19, fix 1): when Instagram refuses the file and says a resend won't help, it
+    is made smaller once and sent again in the same run, instead of the next runs resending the
+    same refused file every 30 minutes."""
     video = ROOT / "posts" / post["folder"] / "reel.mp4"
     if not video.exists():
         raise SystemExit(f"{video} is missing (the MP4 is kept as a workflow artifact, not in git)")
+    try:
+        return _publish_once(post, graph, token, uid, video)
+    except SystemExit as e:
+        if not rejected(str(e.code)):
+            raise
+        print(f"Instagram refused the video file ({video.stat().st_size / 1e6:.0f} MB): {e.code}", flush=True)
+        if not shrink(video):
+            raise
+        print("Sending the smaller Reel once more", flush=True)
+        return _publish_once(post, graph, token, uid, video)
+
+
+def _publish_once(post, graph, token, uid, video):
     fields = {"media_type": "REELS", "upload_type": "resumable", "caption": post["caption"],
               "share_to_feed": "true", "thumb_offset": str(post.get("cover_ms", 1000)), "access_token": token}
     trial = TRIAL_STRATEGY.get(post.get("trial"))
