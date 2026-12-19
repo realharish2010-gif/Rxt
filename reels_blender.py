@@ -339,7 +339,7 @@ def render(folder, video=None, seed=None):
         enc = subprocess.Popen(
             ["ffmpeg", "-v", "error", "-y", "-f", "image2pipe", "-c:v", "mjpeg", "-framerate", str(FPS), "-i", "-",
              "-i", str(audio), "-map", "0:v", "-map", "1:a",
-             "-c:v", "libx264", "-preset", os.environ.get("X264_PRESET", "medium"), "-crf", "18", "-pix_fmt", "yuv420p",
+             "-c:v", "libx264", "-preset", os.environ.get("X264_PRESET", "medium"), "-crf", "18", *reels3d.VIDEO_CAP, "-pix_fmt", "yuv420p",
              "-profile:v", "high", "-level", "4.1", "-r", str(FPS), "-g", str(FPS * 2),
              "-af", reels3d.loudness_filter(audio), "-c:a", "aac", "-b:a", "192k", "-ar", "48000",
              "-movflags", "+faststart", "-shortest", str(video)],
@@ -408,8 +408,7 @@ def brief(chosen, history, remake=None, outdir=None):
     import reels3d
     import styles
     s = chosen["style"]
-    text = reels3d.brief(chosen, history, remake).replace("the look still follows DIRECTOR.md",
-                                                          "the look follows the visual style")
+    text = reels3d.brief(chosen, history, remake)
     text = text.replace(" If it is one of the Reels in reel3d/reference/, study that one closely.", "")
     others = [h for h in history if h.get("reel_visual_style") == s["id"] and h.get("topic")][-6:]
     if others:
@@ -500,7 +499,7 @@ Do not render the full video and do not change any file outside {rel}/."""
         # a Blender preview takes minutes (about 30-60 s a frame), past Claude Code's usual 2-minute command limit
         env.update(BASH_DEFAULT_TIMEOUT_MS="900000", BASH_MAX_TIMEOUT_MS="1800000")
         r = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, env=env,
-                           timeout=(minutes or s.get("claude_blender_minutes") or s.get("claude_minutes", 35)) * 60)
+                           timeout=(minutes or s.get("claude_minutes", 35)) * 60)
     except subprocess.TimeoutExpired:
         print("::warning::Claude ran out of time directing the Blender Reel")
         return None
@@ -511,6 +510,8 @@ Do not render the full video and do not change any file outside {rel}/."""
         print("Claude:", str(res.get("result", ""))[:1500])
         if res.get("is_error"):
             print("::warning::Claude Code reported an error:", res.get("subtype"))
+            import claude_limit
+            claude_limit.note(res.get("result"))
     except Exception:
         print((r.stdout or "")[-1500:], (r.stderr or "")[-1500:])
     if not (outdir / "scene.py").exists() or not (outdir / "meta.json").exists():

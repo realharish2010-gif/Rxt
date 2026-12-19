@@ -114,13 +114,39 @@ class GraphError(Exception):
         super().__init__(self.err.get("message", "Instagram API error"))
 
     @property
+    def paused(self):
+        """True when no call was made because Instagram asked us to slow down (fix 9)."""
+        return bool(self.err.get("paused"))
+
+    @property
     def permission(self):
         code = self.err.get("code")
         msg = self.err.get("message", "").lower()
         return code in (10, 190) or (isinstance(code, int) and 200 <= code < 300) or "permission" in msg
 
 
+# The weekly recap reads Instagram once a week and can't wait for a pause to end, so it sets this
+# (weekly.run); everything else respects the pause.
+IGNORE_PAUSE = False
+
+
+def instagram_paused_until():
+    """When Instagram last limited us, the intelligence layer stops calling it for 6 hours
+    (intel/collect.py, analytics/intel/freshness.json). The time that pause ends, or None."""
+    try:
+        p = json.loads((DIR / "intel" / "freshness.json").read_text())["sources"]["instagram"].get("paused_until")
+        return p if p and now() < dt.datetime.fromisoformat(p) else None
+    except Exception:
+        return None
+
+
 def graph_get(path, **params):
+    # Harish (2026-12-19, fix 9): the pause used to protect only intel; Learn, the view tracking and
+    # the competitor research kept calling Instagram while it was limiting the account
+    until = None if IGNORE_PAUSE else instagram_paused_until()
+    if until:
+        raise GraphError({"message": f"not asked: Instagram asked us to slow down, so calls wait until {until}",
+                          "paused": True})
     params["access_token"] = os.environ["IG_TOKEN"]
     r = requests.get(f"{GRAPH}/{path}", params=params, timeout=30)
     try:
@@ -156,6 +182,26 @@ def fetch_metrics(media_id):
             value = row.get("total_value", {}).get("value")
         out[row["name"]] = int(value or 0)
     return out if "reach" in out else None
+
+
+def intel_reading(media_id, checkpoint, snaps=None):
+    """The intelligence layer's reading of this post at `checkpoint` ("1d", "3d", "7d"), as
+    {metric: number} for the metrics Instagram returned, or {} when intel has none yet.
+    Harish (2026-12-19, fix 7): intel (intel/collect.py) already reads every Reel at 1 h, 1, 3, 7
+    and 28 days, so the Reel numbers here are taken from it when it has them, and Instagram is
+    only asked (as before) when it hasn't."""
+    try:
+        if snaps is None:
+            snaps = json.loads((DIR / "intel" / "snapshots.json").read_text())
+        cp = snaps["posts"][media_id]["checkpoints"][checkpoint]
+    except Exception:
+        return {}
+    status = cp.get("metric_status") or {}
+    out = {k: v for k, v in (cp.get("metrics") or {}).items()
+           if status.get(k) == "measured" and isinstance(v, (int, float))}
+    if out and isinstance(cp.get("age_h"), (int, float)):
+        out["_age_h"] = cp["age_h"]  # how old the post was when intel read it
+    return out
 
 
 def parse_time(s):
@@ -203,13 +249,23 @@ def sync(classify=None):
             meta = match_log(m, posted, log)
             if m["media_type"] == "IMAGE" and not meta:
                 continue  # a photo someone posted in the app, not one of ours
-            metrics = fetch_metrics(m["id"])
+            fmt = meta.get("format") or {"VIDEO": "reel", "IMAGE": "image"}.get(m["media_type"], "carousel")
+            known = intel_reading(m["id"], "3d") if fmt == "reel" else {}
+            if all(k in known for k in METRICS + REEL_METRICS):
+                # intel's 3-day reading of this Reel (fix 7): the same numbers, no Instagram calls
+                metrics = {k: int(known[k] or 0) for k in METRICS + REEL_METRICS}
+                if "_age_h" in known:
+                    age = dt.timedelta(hours=known["_age_h"])
+                print(f"Using the intelligence layer's 3-day reading for Reel {m['id']}")
+            else:
+                metrics = fetch_metrics(m["id"])
             if metrics is None:
                 print(f"No reach reported yet for {m['id']}, will retry next run")
                 continue
-            fmt = meta.get("format") or {"VIDEO": "reel", "IMAGE": "image"}.get(m["media_type"], "carousel")
             if fmt == "reel":
                 for extra in REEL_METRICS:
+                    if extra in metrics:
+                        continue  # already from intel's reading
                     try:
                         row = graph_get(f"{m['id']}/insights", metric=extra)["data"][0]
                         v = (row.get("values") or [{}])[0].get("value") if "values" in row else row.get("total_value", {}).get("value")
@@ -232,7 +288,9 @@ def sync(classify=None):
         except Exception as e:  # view tracking must never cost this run its carousel measurements
             print(f"::warning::Reel view tracking failed: {e}")
     except GraphError as e:
-        if any(x in str(e.err).lower() for x in ("api access blocked", "action is blocked", "5258005", "2207051")):
+        if e.paused:
+            status = f"Measuring waits: {e}"
+        elif any(x in str(e.err).lower() for x in ("api access blocked", "action is blocked", "5258005", "2207051")):
             status = ("Instagram is temporarily blocking this account's API activity (not a permissions "
                       f"problem); measuring resumes once the block lifts. Instagram said: {e}")
         elif e.permission:
@@ -254,6 +312,10 @@ def track_views(media, log):
     """Reel views at 1 and 7 days, for every Reel including our own uploads (Harish, 2026-12-02).
     Reels are judged on views; reach-based scoring stays for carousels. Two calls per Reel in all."""
     views, changed = load_views(), False
+    try:
+        snaps = json.loads((DIR / "intel" / "snapshots.json").read_text())
+    except Exception:
+        snaps = {}
     for m in media:
         if m.get("media_type") != "VIDEO":
             continue
@@ -263,9 +325,15 @@ def track_views(media, log):
         todo = [k for k, d in (("views_1d", 1), ("views_7d", 7)) if age >= d and k not in rec]
         if not todo:
             continue
+        # fix 7: intel's reading at the newest of these ages, when it has one (no Instagram call)
+        known = intel_reading(m["id"], todo[-1].split("_")[1], snaps)
+        v = known.get("views")
+        if v is not None and "_age_h" in known:
+            age = known["_age_h"] / 24
         try:
-            row = graph_get(f"{m['id']}/insights", metric="views")["data"][0]
-            v = (row.get("values") or [{}])[0].get("value") if "values" in row else row.get("total_value", {}).get("value")
+            if v is None:
+                row = graph_get(f"{m['id']}/insights", metric="views")["data"][0]
+                v = (row.get("values") or [{}])[0].get("value") if "values" in row else row.get("total_value", {}).get("value")
         except (GraphError, IndexError, KeyError) as e:
             if isinstance(e, GraphError) and e.permission:
                 raise

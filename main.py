@@ -18,6 +18,7 @@ import json
 import os
 import pathlib
 import random
+import re
 import shutil
 import subprocess
 import sys
@@ -74,12 +75,15 @@ Return ONLY JSON: {{"topic": "...", "slides": [{{"title": "...", "body": "..."}}
 
 
 def gemini_json(prompt, check=None):
-    """Ask Gemini for JSON, trying backup models if the preferred one fails."""
+    """Ask Gemini for JSON, trying backup models if the preferred one fails.
+    Harish (2026-12-19, fix 10): an answer the caller's check turns down (check returns False)
+    now counts as a failure, so the next model gets a try instead of a badly shaped answer
+    breaking the code later; and a model Google has retired (404) is dropped for the rest of the run."""
     from google import genai
 
     client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
     last_error = None
-    for model in candidate_models(client):
+    for model in list(candidate_models(client)):  # a copy: retired models are removed as we go
         try:
             r = client.models.generate_content(
                 model=model,
@@ -87,35 +91,47 @@ def gemini_json(prompt, check=None):
                 config={"response_mime_type": "application/json"},
             )
             data = json.loads(r.text)
-            if check:
-                check(data)
+            if check and check(data) is False:  # checks either assert (None) or return True/False
+                raise ValueError("the answer was not in the shape asked for")
             print("Used model:", model)
             return data
         except Exception as e:  # overloaded, retired model, bad JSON
             print(f"Model {model} failed: {e}")
             last_error = e
+            if "404" in str(e) and "NOT_FOUND" in str(e) and model in _MODELS and len(_MODELS) > 1:
+                _MODELS.remove(model)  # retired: not tried again in this run
     raise last_error
 
 
 _MODELS = []  # the model list is fetched once per run, not before every Gemini call
 
 
+def _model_version(name):
+    """(3, 8) for gemini-3.8-flash; lite models after the full one of the same version."""
+    m = re.search(r"gemini-(\d+)(?:\.(\d+))?", name)
+    major, minor = (int(m.group(1)), int(m.group(2) or 0)) if m else (0, 0)
+    return (major, minor, "lite" not in name, "preview" not in name and "exp" not in name)
+
+
 def candidate_models(client):
-    """Preferred model first, then other available Gemini flash models as backups."""
+    """Preferred model first, then other available Gemini flash models as backups, newest first
+    (fix 10: Google lists older models first, so the cap of 4 used to keep retired ones)."""
     if _MODELS:
         return _MODELS
     names = [os.environ.get("GEMINI_MODEL", "gemini-3.8-flash")]
+    found = []
     try:
         for m in client.models.list():
             n = m.name.replace("models/", "")
             can_generate = "generateContent" in (getattr(m, "supported_actions", None) or ["generateContent"])
-            if "flash" in n and can_generate and n not in names:
+            if "flash" in n and can_generate and n not in names and n not in found:
                 if not any(x in n for x in ("image", "tts", "live", "audio", "embedding")):
-                    names.append(n)
+                    found.append(n)
     except Exception as e:
         print("Could not list models:", e)
         return names  # not cached: try listing again on the next call
-    _MODELS[:] = names[:4]
+    found.sort(key=_model_version, reverse=True)
+    _MODELS[:] = (names + found)[:4]
     return _MODELS
 
 
@@ -630,6 +646,11 @@ def make_reel(history, chosen, why, slot, post_time, local, opportunity=None):
             print(f"::warning::Could not record the opportunity in meta.json ({e})")
     (outdir / "script.json").write_text(json.dumps(data, indent=2, ensure_ascii=False))
     tags = {d: chosen[d] for d in learning.DIMENSIONS}
+    if chosen.get("restyle"):
+        # Harish (2026-12-19, fix 21): a Reel remade in another style kept the carousel plan's labels
+        # (content type, topic area, hook style), mixing them into Reel learning. It is logged like
+        # every other Reel instead (the brief Claude reads is unchanged)
+        tags.update(content_type="worked example with numbers", hook_style=None, topic_area=None)
     tags.update(angle=chosen["angle"], format="reel", hook=data["scenes"][0]["say"], local_day=local)
     if chosen.get("promo_angle"):
         tags["promo_angle"] = chosen["promo_angle"]
@@ -774,14 +795,21 @@ def publish():
             log_published(post, day, local, {"id": live}, done_today)
             # a caption match doesn't prove this upload is the live one, so no cross-post here
             return
-        if is_block(msg):
+        refused = post.get("format") == "reel" and reels_rejected(msg)
+        if is_block(msg) or refused:
             # Retrying every 30 minutes while Instagram is blocking the account only adds to the
             # calls it is unhappy about. slots.due() leaves this slot alone for the rest of today.
+            # Harish (2026-12-19, fix 1): the same for a Reel file Instagram refused even after it
+            # was made smaller (reels.publish), since resending that file can't work either.
             post["blocked"] = {"at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
                                "error": msg[:300]}
             LATEST.write_text(json.dumps(post, indent=2))
-            print("Instagram is blocking API activity, so this slot will not be retried today. "
-                  "The next slot tries again.")
+            if refused:
+                print("Instagram refused this Reel's video file, so this slot will not be retried today. "
+                      "The next slot makes a new post.")
+            else:
+                print("Instagram is blocking API activity, so this slot will not be retried today. "
+                      "The next slot tries again.")
         raise
     log_published(post, day, local, media, done_today)
     # Facebook and YouTube run in the workflow's next steps, after the Instagram state is saved
@@ -865,6 +893,11 @@ def send_to_instagram(post, uid):
 
 
 BLOCK_SIGNS = ("2207051", "5258005", "Action is blocked", "API access blocked", "request limit reached")
+
+
+def reels_rejected(msg):
+    import reels
+    return reels.rejected(msg)
 
 
 def is_block(msg):
@@ -989,10 +1022,30 @@ def main(cmd):
             print("This slot's carousel already exists, skipping trends")
         elif queued_due():
             print("One of our own posts from the queue goes out in this slot, skipping trends")
+        elif reel_planned():
+            print("This slot makes a Reel, and Reels never use news or trends, so they are not refreshed now "
+                  "(if the Reel falls back to a carousel, it uses the trends saved earlier, still fresh)")
         else:
             trends.refresh(ask=gemini_json if os.environ.get("GEMINI_API_KEY") else None)
     else:
         {"generate": generate, "publish": publish, "crosspost": cross_post}[cmd]()
+
+
+def reel_planned():
+    """True when this slot is set to make a Reel and saved trends are still fresh enough for a
+    carousel fallback. Harish (2026-12-19, fix 8): the news and trends step took up to 15 minutes
+    and 2 Gemini checks in Reel slots, though Reels drop them (make_reel)."""
+    fmt = os.environ.get("FORMAT", "").strip().lower()
+    if fmt == "carousel" or not trends.current():
+        return False
+    try:
+        import claude_limit
+        if claude_limit.blocked_until() and fmt != "reel":
+            return False  # the slot will post a carousel (fix 2), so it gets fresh trends
+        return fmt == "reel" or slots.reel_slot(os.environ.get("SLOT", ""), slots.local_day())
+    except Exception as e:
+        print(f"Could not tell whether this slot makes a Reel ({e}); refreshing trends")
+        return False
 
 
 ALERTED = ("due", "generate", "publish", "weekly")  # steps that stop a run; learn/trends never do
