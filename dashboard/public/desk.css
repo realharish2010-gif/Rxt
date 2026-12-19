@@ -263,15 +263,14 @@ body.app .page-head h1.wbars-in em .bw:hover { font-stretch: 100%; transform: ro
 /* A row of numbers is one strip split by hairlines (Lando's race card), never a row of separate boxes. */
 body.app .tiles, body.app[data-route="overview"] .tiles.ov-stats, body.app[data-route="analytics"] #an-body > .tiles:first-child {
   margin: 0 0 8px; padding: 0; gap: 0; border: 0; border-top: 1px solid var(--edge-2); border-bottom: 1px solid var(--edge-2);
-  border-radius: 0; background: none; -webkit-mask: none; mask: none; overflow: visible;
+  border-radius: 0; background: none; -webkit-mask: none; mask: none; overflow: hidden;
 }
 body.app .tiles + .tiles { border-top: 0; }
 body.app #page:has(> .tiles.ov-stats) > .page-head, body.app #page:has(> #an-body > .tiles:first-child) > .page-head { margin-bottom: 26px; }
 body.app .tile, body.app[data-route="overview"] .tiles.ov-stats > .tile, body.app[data-route="analytics"] #an-body > .tiles:first-child > .tile {
-  margin: 0; padding: 22px 26px 24px; border: 0; border-right: 1px solid var(--edge); border-radius: 0; background: none; box-shadow: none;
+  margin: 0 -1px 0 0; padding: 22px 26px 24px; border: 0; border-right: 1px solid var(--edge); border-radius: 0; background: none; box-shadow: none;
   transition: background-color 0.25s var(--ease);
 }
-body.app .tile:last-child { border-right: 0; }
 body.app .tile:hover, body.app .tile.lit { background: rgba(241, 242, 234, 0.025); }
 /* the gold dash and the two-line caps label */
 body.app .tile .label {
@@ -284,15 +283,17 @@ body.app .tile .value, body.app[data-route="overview"] .tiles.ov-stats .value {
   color: var(--chalk); font-variant-numeric: tabular-nums; background: none; -webkit-background-clip: border-box; background-clip: border-box; margin-top: 16px;
 }
 body.app .tile .value { font-size: clamp(40px, 3.6vw, 58px); }
-body.app[data-route="overview"] .tiles.ov-stats .value, body.app[data-route="analytics"] #an-body > .tiles:first-child .value:not(.value-text):not(.value-badge),
-body.app #ai-body > .tiles:first-child .value:not(.value-text):not(.value-badge) {
+body.app[data-route="overview"] .tiles.ov-stats .value, body.app[data-route="analytics"] #an-body > .tiles:first-child .value:not(.value-text):not(.value-badge) {
   font-size: clamp(56px, 5.6vw, 96px);
 }
+/* Analytics has seven numbers in a row: big, but sized so neighbours never touch */
+body.app #ai-body > .tiles .value:not(.value-text):not(.value-badge) { font-size: clamp(38px, 3.2vw, 60px); white-space: nowrap; }
 body.app .tile .value .of { font: 700 13px/1 var(--sans); letter-spacing: 0.04em; text-transform: uppercase; vertical-align: 0.9em; margin-left: 6px; color: var(--muted); -webkit-text-fill-color: currentColor; }
 body.app .tile .value.key { color: var(--gold); }
 body.app .tile .value-text { font: 700 22px/1.15 var(--display); font-stretch: 75%; letter-spacing: 0; text-transform: uppercase; }
 body.app .tile .sub, body.app .tile .muted { color: var(--muted); font-size: 12.5px; }
-body.app #ai-body > .tiles { grid-template-columns: repeat(auto-fit, minmax(138px, 1fr)); }
+body.app #ai-body > .tiles { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+body.app #ai-body > .tiles > .tile { padding-left: 20px; padding-right: 20px; }
 
 /* ================================================================ 6. sections, not boxes */
 /* A card has no fill, no outline and no corners: it is a section of the page opened by a full-width hairline.
@@ -313,14 +314,14 @@ body.app .card-head h2 {
 body.app .card-head h2::before { display: block; content: ""; width: 18px; height: 3px; margin: 0; border-radius: 0; background: var(--gold); box-shadow: none; }
 body.app .card-head .muted, body.app .card-head > span, body.app .card-head a { font-size: 12.5px; }
 @media (min-width: 1100px) {
-  body.app #page .card:not(.grid > .card):not(.empty) { display: grid; grid-template-columns: minmax(180px, 22%) minmax(0, 1fr); column-gap: 48px; row-gap: 0; align-items: start; }
-  body.app #page .card:not(.grid > .card):not(.empty) > * { grid-column: 2; min-width: 0; }
-  body.app #page .card:not(.grid > .card):not(.empty) > .card-head {
+  body.app #page .card:not(.grid > .card):not(.empty):has(> .card-head) { display: grid; grid-template-columns: minmax(180px, 22%) minmax(0, 1fr); column-gap: 48px; row-gap: 0; align-items: start; }
+  body.app #page .card:not(.grid > .card):not(.empty):has(> .card-head) > * { grid-column: 2; min-width: 0; }
+  body.app #page .card:not(.grid > .card):not(.empty):has(> .card-head) > .card-head {
     grid-column: 1; grid-row: 1 / span 60; position: sticky; top: 126px;
     flex-direction: column; align-items: flex-start; justify-content: flex-start; margin: 0;
   }
-  body.app #page .card:not(.grid > .card):not(.empty) > .card-head h2 { font-size: 30px; }
-  body.app #page .card:not(.grid > .card):not(.empty) > .card-head > :not(h2) { color: var(--muted); max-width: 26ch; line-height: 1.45; }
+  body.app #page .card:not(.grid > .card):not(.empty):has(> .card-head) > .card-head h2 { font-size: 30px; }
+  body.app #page .card:not(.grid > .card):not(.empty):has(> .card-head) > .card-head > :not(h2) { color: var(--muted); max-width: 26ch; line-height: 1.45; }
 }
 /* warnings: a coloured rule and a caps title, no box */
 body.app .callout {
