@@ -182,9 +182,16 @@ body.app .page-head::before {
   mask: url("/contours.svg") center / cover no-repeat, radial-gradient(ellipse 52% 58% at 50% 46%, #000 35%, transparent 100%);
   mask-composite: intersect;
 }
-body.app .page-head::after { right: 0; bottom: 34px; color: rgba(242, 201, 76, 0.07); font-size: clamp(140px, 17vw, 280px); }
+body.app .page-head::after { right: 3%; bottom: 40px; color: rgba(242, 201, 76, 0.07); font-size: clamp(120px, 14vw, 230px); }
 body.app .page-head > .btn, body.app .page-head > div:not(:first-child):not([aria-hidden]) { position: relative; z-index: 3; }
-body.app .page-head > .ph-hands { width: min(110%, 1500px); top: 50%; }
+/* the engraved hands stay inside the page column and fade out on every side, so their edges never show */
+body.app .page-head > .ph-hands {
+  width: 100%; top: 50%;
+  -webkit-mask: linear-gradient(90deg, transparent 2%, #000 24%, #000 76%, transparent 98%), linear-gradient(180deg, transparent 0%, #000 20%, #000 80%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask: linear-gradient(90deg, transparent 2%, #000 24%, #000 76%, transparent 98%), linear-gradient(180deg, transparent 0%, #000 20%, #000 80%, transparent 100%);
+  mask-composite: intersect;
+}
 /* the page name as a giant outlined band sliding behind the title (Lando's marquee) */
 .ph-marquee { display: none; }
 body.app .page-head > .ph-marquee {
