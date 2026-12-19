@@ -344,6 +344,9 @@ def lead_minutes(slot, day=None):
         fmt = slot_choice(slot, day or local_day()).get("format", "auto")
         reel_slot = fmt == "reel" or (fmt == "auto" and slot in (r.get("slots") or []))
         if r.get("enabled") and r.get("style") == "claude3d" and reel_slot:
+            import claude_limit
+            if claude_limit.blocked_until():  # no Reel can be made, so no early start (fix 2, 2026-12-19)
+                return 0
             return int(r.get("lead_minutes", 0))
     except Exception:
         pass

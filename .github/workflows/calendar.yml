@@ -214,6 +214,7 @@ jobs:
           git config user.name "carousel-bot"
           git config user.email "carousel-bot@users.noreply.github.com"
           git add claude_usage.json 2>/dev/null || exit 0
+          git add analytics/intel/claude_limit.json 2>/dev/null || true  # Claude's usage limit, if one was hit
           git commit -m "Claude usage of a failed Reel remake" || exit 0
           for i in 1 2 3 4; do git push -q && exit 0; git pull --rebase --autostash -q || { git rebase --abort; exit 1; }; sleep 5; done
           exit 1

@@ -697,6 +697,18 @@ def week_spend(now=None):
 def pick_model():
     """Model for today's Reel under the weekly budget: the best model while there is room, the
     fallback model when the week is getting tight, None (the slot posts a carousel) when it's spent."""
+    import claude_limit
+    until = claude_limit.blocked_until()
+    if until:
+        # Harish (2026-12-19, fix 2): Claude's subscription limit is used up, so asking it would
+        # fail in a second; the slot posts a carousel without installing Blender or calling Claude.
+        # A Reel picked by hand still tries once (in case the limit was lifted early).
+        if os.environ.get("FORMAT", "").strip().lower() != "reel":
+            print(f"::warning::Claude's usage limit is used up until {until:%Y-%m-%d %H:%M} UTC; "
+                  "this slot posts a carousel instead")
+            return None
+        print(f"::notice::Claude's usage limit looked used up until {until:%Y-%m-%d %H:%M} UTC, "
+              "but this Reel was picked by hand, so it tries once")
     s = settings()
     budget = float(s.get("claude_weekly_budget_usd") or 0)
     spent = week_spend()
@@ -773,6 +785,8 @@ the final video and do not touch any other file."""
         print("Claude:", str(res.get("result", ""))[:1500])
         if res.get("is_error"):
             print("::warning::Claude Code reported an error:", res.get("subtype"))
+            import claude_limit
+            claude_limit.note(res.get("result"))
     except Exception:
         print((r.stdout or "")[-1500:], (r.stderr or "")[-1500:])
     if not (outdir / "scene.js").exists() or not (outdir / "meta.json").exists():
@@ -820,6 +834,7 @@ def build(history, chosen, ask, outdir, remake=None, director=None, scene_name="
     """Claude directs and checks -> render. Returns (script, render info, quality) or None.
     director / scene_name / renderer: the Blender styles (reels_blender.build) swap these in;
     by default the web 3D Reel (scene.js, rendered in a browser)."""
+    import claude_limit
     outdir = pathlib.Path(outdir)
     director = director or direct
     renderer = renderer or (lambda out, late: render(out / "scene.js", out / "reel.mp4", blur=1 if late else None))
@@ -848,6 +863,9 @@ def build(history, chosen, ask, outdir, remake=None, director=None, scene_name="
     start = time.time()
     for attempt, model in enumerate([first, light]):
         minutes = s.get("claude_minutes", 35)
+        if attempt and claude_limit.blocked_until():
+            print("::warning::Claude's usage limit is used up, so the second model can't try either")
+            break
         if attempt:
             # stay inside the workflow's 180-minute limit: second try only in the first 75 minutes,
             # and at most 45 minutes of directing, leaving time to render

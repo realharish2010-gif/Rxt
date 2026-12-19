@@ -511,6 +511,8 @@ Do not render the full video and do not change any file outside {rel}/."""
         print("Claude:", str(res.get("result", ""))[:1500])
         if res.get("is_error"):
             print("::warning::Claude Code reported an error:", res.get("subtype"))
+            import claude_limit
+            claude_limit.note(res.get("result"))
     except Exception:
         print((r.stdout or "")[-1500:], (r.stderr or "")[-1500:])
     if not (outdir / "scene.py").exists() or not (outdir / "meta.json").exists():

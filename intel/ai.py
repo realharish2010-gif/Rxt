@@ -37,6 +37,13 @@ def claude_ready():
     if not (os.environ.get("CLAUDE_CODE_OAUTH_TOKEN") or os.environ.get("ANTHROPIC_API_KEY")) or not shutil.which("claude"):
         return False, "Claude Code or its login is not available here"
     try:
+        import claude_limit  # Harish (2026-12-19, fix 2): Claude's subscription limit is used up
+        until = claude_limit.blocked_until()
+        if until:
+            return False, f"Claude's usage limit is used up until {until:%Y-%m-%d %H:%M} UTC"
+    except ImportError:
+        pass
+    try:
         budget = float((store.CFG.get("reels") or {}).get("claude_weekly_budget_usd") or 0)
         spent = reels_week_cost() + week_cost()
         if budget and spent >= budget:
@@ -103,6 +110,11 @@ def claude_json(prompt, step, web=False, check=None):
         raise RuntimeError(f"Claude gave no answer (exit {r.returncode}): {(r.stderr or r.stdout)[-300:]}")
     _log(res, time.time() - t0, step)
     if res.get("is_error"):
+        try:
+            import claude_limit
+            claude_limit.note(res.get("result"))
+        except ImportError:
+            pass
         raise RuntimeError(f"Claude: {res.get('subtype')} {str(res.get('result'))[:200]}")
     data = parse_json(res.get("result"))
     if data is None or (check and not check(data)):
