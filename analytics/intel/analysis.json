@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated_at": "2026-12-18T20:37:59+00:00",
+ "updated_at": "2026-12-19T01:09:29+00:00",
  "counts": {
   "reel": 40,
   "feed": 27
@@ -7043,7 +7043,7 @@
    "action": "Keep these Reels' topics and endings; rework only the first 2 seconds (visual hook + text on frame 1).",
    "measure": "Views vs typical for Reels with the reworked opening, next 6 Reels.",
    "severity": "warning",
-   "check_on": "2027-01-01",
+   "check_on": "2027-01-02",
    "basis": "correlation"
   }
  ],
@@ -7164,5 +7164,5 @@
    "audience demographics (under 100 followers)"
   ]
  },
- "updated": "2026-12-18T20:37:59+00:00"
+ "updated": "2026-12-19T01:09:29+00:00"
 }
