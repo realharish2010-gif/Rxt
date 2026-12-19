@@ -1509,5 +1509,32 @@
     "forced": false,
     "run_id": "50455359332",
     "at": "2026-12-19T07:01:06+00:00"
+  },
+  {
+    "day": "2026-12-19",
+    "folder": "2026-12-19_131435",
+    "topic": "The Debt-to-Savings Rule: Keeping Your Debt Growth Below Your Savings Rate",
+    "template": "collage",
+    "hook": "A surprising shift in how we borrow",
+    "content_type": "quick rule of thumb",
+    "hook_style": "surprising but true fact",
+    "topic_area": "debt",
+    "angle": "trend-tied",
+    "trend": {
+      "id": "indians-are-saving-more-but-borrowing-nearly-three-times-fas",
+      "headline": "Indians are saving more but borrowing nearly three times faster: 10 money habits to build in 2027 - Business Today",
+      "source": "Business Today",
+      "link": "https://news.google.com/rss/articles/CBMikwJBVV95cUxOdTRKSkRLQzZ2MmR6X0pFU0hSRlFTTGdEX3M4bm9peV95X2xCakRQamtMOFEwS3owZnc3aWVuekFsY05IM1FZeTd5aVREWmpJanZVWU0tR2VoTG9BSER6dGdLYjkxMVFpRXpwdDNDaFRnRllFTzlhLTZMWVdrTDh1Zl9KRGdLT0dPSmM3aGN4b2pVM0VocVMyUHVBUDlacjBUNEt2ZllvQTV6VVVtQmNMX3RCV19mNUdIeHR0cE5ZdzZmQWRTUUFZRks2Z08xMzBrTl9idEhWd3V3MzlXOFpvMHJvWWxUT21KajJtb1lvZVBiLVZpY3NRdGZtU2Fac0pFRUpkb2IwaTVya0FVbnFSU09fVdIB_wFBVV95cUxQZkFfSEtjbmE0bVhOSVA3Qm5MVUZOWTJmUWtoaVpIQmpEbWhhMXBMMVAtN0VseUtEd2lKSmxJN25lVldkYVhiTkdrYXNfUWJ5UkJMbGFUWmFOVl80LXkxUVgwbDhJMkFmQVhiQmg0MFBWMDhCdDFRdlFvMGlOcjJuRy1XczZvdFdXNmRmM1dpbG8wVVNyYkRXaXRfWFd5M05hQnpsenNhcnVKYnlObG5lc0xZT1psMkJjQ3lSS0gzSTBiTE1ZYnRIb3dIejE3eERhRTByUzJzeU43Mk56SExkWDJlZDVRNkdiTDhOWS1GbXh6MS1sT1p0RWM4eGlrdU0?oc=5",
+      "published": "2026-12-19T12:46:43+00:00",
+      "format": "lesson"
+    },
+    "slot": "evening",
+    "post_time": "20:00",
+    "local_day": "2026-12-19",
+    "format": "carousel",
+    "media_id": "18117820961272093",
+    "forced": false,
+    "run_id": "50491128270",
+    "at": "2026-12-19T14:31:01+00:00"
   }
 ]
