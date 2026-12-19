@@ -1,34 +1,42 @@
 {
   "day": "2026-12-19",
-  "folder": "2026-12-19_064322",
-  "topic": "Categorizing your financial goals by timeline",
-  "template": "arches",
-  "content_type": "simple explainer",
-  "hook_style": "bold clear statement",
-  "topic_area": "financial goals and planning",
-  "angle": "educational",
-  "hook": "Not all money goals are the same",
+  "folder": "2026-12-19_131435",
+  "topic": "The Debt-to-Savings Rule: Keeping Your Debt Growth Below Your Savings Rate",
+  "template": "collage",
+  "content_type": "quick rule of thumb",
+  "hook_style": "surprising but true fact",
+  "topic_area": "debt",
+  "angle": "trend-tied",
+  "trend": {
+    "id": "indians-are-saving-more-but-borrowing-nearly-three-times-fas",
+    "headline": "Indians are saving more but borrowing nearly three times faster: 10 money habits to build in 2027 - Business Today",
+    "source": "Business Today",
+    "link": "https://news.google.com/rss/articles/CBMikwJBVV95cUxOdTRKSkRLQzZ2MmR6X0pFU0hSRlFTTGdEX3M4bm9peV95X2xCakRQamtMOFEwS3owZnc3aWVuekFsY05IM1FZeTd5aVREWmpJanZVWU0tR2VoTG9BSER6dGdLYjkxMVFpRXpwdDNDaFRnRllFTzlhLTZMWVdrTDh1Zl9KRGdLT0dPSmM3aGN4b2pVM0VocVMyUHVBUDlacjBUNEt2ZllvQTV6VVVtQmNMX3RCV19mNUdIeHR0cE5ZdzZmQWRTUUFZRks2Z08xMzBrTl9idEhWd3V3MzlXOFpvMHJvWWxUT21KajJtb1lvZVBiLVZpY3NRdGZtU2Fac0pFRUpkb2IwaTVya0FVbnFSU09fVdIB_wFBVV95cUxQZkFfSEtjbmE0bVhOSVA3Qm5MVUZOWTJmUWtoaVpIQmpEbWhhMXBMMVAtN0VseUtEd2lKSmxJN25lVldkYVhiTkdrYXNfUWJ5UkJMbGFUWmFOVl80LXkxUVgwbDhJMkFmQVhiQmg0MFBWMDhCdDFRdlFvMGlOcjJuRy1XczZvdFdXNmRmM1dpbG8wVVNyYkRXaXRfWFd5M05hQnpsenNhcnVKYnlObG5lc0xZT1psMkJjQ3lSS0gzSTBiTE1ZYnRIb3dIejE3eERhRTByUzJzeU43Mk56SExkWDJlZDVRNkdiTDhOWS1GbXh6MS1sT1p0RWM4eGlrdU0?oc=5",
+    "published": "2026-12-19T12:46:43+00:00",
+    "format": "lesson"
+  },
+  "hook": "A surprising shift in how we borrow",
   "format": "carousel",
   "local_day": "2026-12-19",
-  "slot": "midday",
-  "post_time": "12:30",
+  "slot": "evening",
+  "post_time": "20:00",
   "plan_reasons": {
-    "angle": "testing (overall best is trend-tied)",
-    "content_type": "best so far (2.07x typical over 9 posts)",
-    "hook_style": "best so far (2.00x typical over 7 posts)",
-    "topic_area": "testing (working for similar accounts)",
-    "template": "best so far (1.83x typical over 3 posts)"
+    "angle": "best overall (1.85x typical over 6 posts)",
+    "content_type": "testing (working for similar accounts)",
+    "hook_style": "testing (working for similar accounts)",
+    "topic_area": "from the trend: Indians are saving more but borrowing nearly three times faster: 10 money habits",
+    "template": "testing (rotation)"
   },
-  "caption": "Sorting your goals by timeline helps you save with purpose and clarity. When you define if a goal is short, medium, or long-term, it becomes easier to decide how to manage your money. What is one goal you are currently working toward? Save this for later and share it with someone who needs it. #FinancialHealth #BudgetingTips #PersonalFinance #SavingGoals #FinancialPlanning #MoneyManagement\n\nEducational content only. This is not personalised financial advice.",
+  "caption": "Keeping your savings growing faster than your debt is essential for long-term financial health.\n\nIndians are saving more but borrowing nearly three times faster. When borrowing speeds ahead of saving, monthly payments can quietly restrict your cash flow. A simple habit is ensuring your new savings contributions always outpace new debt obligations. Context: Business Today.\n\nHow do you ensure your savings stay ahead of monthly commitments?\n\nSave this for later and share it with someone who needs it.\n\n#FinancialHealth #DebtManagement #PersonalFinanceTips #MoneyHabits #SmartSaving #BudgetingBasics #FinancialLiteracy\n\nEducational content only. This is not personalised financial advice.",
   "urls": [
-    "https://raw.githubusercontent.com/realharish2010-gif/Rxt/main/posts/2026-12-19_064322/slide_1.jpg",
-    "https://raw.githubusercontent.com/realharish2010-gif/Rxt/main/posts/2026-12-19_064322/slide_2.jpg",
-    "https://raw.githubusercontent.com/realharish2010-gif/Rxt/main/posts/2026-12-19_064322/slide_3.jpg",
-    "https://raw.githubusercontent.com/realharish2010-gif/Rxt/main/posts/2026-12-19_064322/slide_4.jpg",
-    "https://raw.githubusercontent.com/realharish2010-gif/Rxt/main/posts/2026-12-19_064322/slide_5.jpg",
-    "https://raw.githubusercontent.com/realharish2010-gif/Rxt/main/posts/2026-12-19_064322/slide_6.jpg",
-    "https://raw.githubusercontent.com/realharish2010-gif/Rxt/main/posts/2026-12-19_064322/slide_7.jpg"
+    "https://raw.githubusercontent.com/realharish2010-gif/Rxt/main/posts/2026-12-19_131435/slide_1.jpg",
+    "https://raw.githubusercontent.com/realharish2010-gif/Rxt/main/posts/2026-12-19_131435/slide_2.jpg",
+    "https://raw.githubusercontent.com/realharish2010-gif/Rxt/main/posts/2026-12-19_131435/slide_3.jpg",
+    "https://raw.githubusercontent.com/realharish2010-gif/Rxt/main/posts/2026-12-19_131435/slide_4.jpg",
+    "https://raw.githubusercontent.com/realharish2010-gif/Rxt/main/posts/2026-12-19_131435/slide_5.jpg",
+    "https://raw.githubusercontent.com/realharish2010-gif/Rxt/main/posts/2026-12-19_131435/slide_6.jpg",
+    "https://raw.githubusercontent.com/realharish2010-gif/Rxt/main/posts/2026-12-19_131435/slide_7.jpg"
   ],
-  "run_id": "50455359332",
-  "posted": true
+  "run_id": "50491128270",
+  "posted": false
 }

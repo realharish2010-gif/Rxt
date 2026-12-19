@@ -1953,5 +1953,40 @@
     "tag_tries": 1,
     "hook_style": "direct question",
     "topic_area": "budgeting"
+  },
+  "18032238602702762": {
+    "media_id": "18032238602702762",
+    "posted_at": "2026-12-16T08:30:46+00:00",
+    "permalink": "https://www.instagram.com/p/DhALcGCDkhC/",
+    "caption": "Managing your monthly salary is a lot like managing an IPL auction purse 🏏\n\nWith the IPL 2027 mini-auction coming up, teams must plan every move around a strict spending purse. Your income works best with the same mindset. Assigning clear limits to essentials, savings, and fun keeps your monthly game calm and steady 💡\n\nWhat is one non-negotiable expense that always tops your monthly list?\n\nSave this for later and share it with someone who needs it.\n#BudgetingBasics #PersonalFinanceIndia #MoneyManagement #FinancialHealth #SalaryDay #SmartSpending #IPLAuction\n\nEducational content only. This is n",
+    "topic": "Managing your monthly salary like an IPL purse",
+    "template": "arches",
+    "hook": "If an IPL purse were your monthly salary",
+    "folder": "2026-12-16_071415",
+    "content_type": "general trends",
+    "hook_style": "bold clear statement",
+    "topic_area": "budgeting",
+    "angle": "general trends",
+    "trend": {
+      "id": "gt-most-expensive-player-in-ipl",
+      "headline": "IPL Auction Bidding",
+      "source": "Google Trends",
+      "link": "https://trends.google.com/trending/rss?geo=IN",
+      "published": "2026-12-15T22:50:00-08:00",
+      "format": "general trends"
+    },
+    "slot": "midday",
+    "post_time": "14:00",
+    "local_day": "2026-12-16",
+    "format": "carousel",
+    "metrics": {
+      "reach": 1,
+      "saved": 0,
+      "shares": 0,
+      "likes": 1,
+      "comments": 0
+    },
+    "measured_at": "2026-12-19T13:08:55+00:00",
+    "age_days": 3.2
   }
 }
