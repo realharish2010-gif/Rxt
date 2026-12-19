@@ -1,42 +1,34 @@
 {
-  "day": "2026-12-18",
-  "folder": "2026-12-18_141708",
-  "topic": "Understanding PIN-less digital payment features",
-  "template": "spray",
+  "day": "2026-12-19",
+  "folder": "2026-12-19_064322",
+  "topic": "Categorizing your financial goals by timeline",
+  "template": "arches",
   "content_type": "simple explainer",
   "hook_style": "bold clear statement",
-  "topic_area": "money habits and mindset",
-  "angle": "trend-tied",
-  "trend": {
-    "id": "what-is-upi-lite-no-pin-needed-for-small-transactions-but-yo",
-    "headline": "What Is UPI Lite? No PIN Needed For Small Transactions, But You Must Take Note Of These Things - NDTV Profit",
-    "source": "NDTV Profit",
-    "link": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxNYlFMb0FqdUF0T0pORG5IZnNVU2FPX2k3UDZXSW1qTmFEWjJ4cHV1TkNnSWc4SS1Ic0pVRFNTbzJ2aTdVU2hObnp6Y1JaTlcxLVUzcGRWbzBpX3g4TUxYYmNxWW1vYXJBNDNKbm1NTlNzcnNLQ2Mwa2pHM2lDNlJFUktDQnl3Wm9zYzViel9wZlVtN3JBNjVrYXl6X3ozb1pYa21td0pYaDlVMk5GcUk3Q1N2Q2R3X3dxWGktd3dXQTdxbFg2NmY1aW1VNW5Wdmk3QXVtRWVEU3Z0OFRHa1HSAeYBQVVfeXFMTmJreGlVYnhfdEVkMFNxMFhtZFloVlhzcVBqT2pnOHJ4UVNJTEpGTm9UN3NLckp3V3R6blJQZ29SNmhUa2ZDYjBtY2Z6enN5TnlCYmQyRTFQU091bHBneFJDRjh2TW9EQnBDYzZLNHhxRi1ZOURET3RSdVBTTmJvejdZM25ucnZLOGFLR1NKelViQ0EycUZjWkgtcE5ScHV0ei1vT09XRjl6ZDUxX0U2M2pUajhoczRmMnNLdnlvQTMyZzQwYXY4anJCQjhJd0Fyc1pjSjA0MDIyZmV2S0dPMllOZlhTV3c?oc=5",
-    "published": "2026-12-16T09:46:12+00:00",
-    "format": "lesson"
-  },
-  "hook": "Speedy digital payments come with a trade-off",
+  "topic_area": "financial goals and planning",
+  "angle": "educational",
+  "hook": "Not all money goals are the same",
   "format": "carousel",
-  "local_day": "2026-12-18",
-  "slot": "evening",
-  "post_time": "21:00",
+  "local_day": "2026-12-19",
+  "slot": "midday",
+  "post_time": "12:30",
   "plan_reasons": {
-    "angle": "best overall (1.69x typical over 6 posts)",
+    "angle": "testing (overall best is trend-tied)",
     "content_type": "best so far (2.07x typical over 9 posts)",
     "hook_style": "best so far (2.00x typical over 7 posts)",
-    "topic_area": "from the trend: What Is UPI Lite? No PIN Needed For Small Transactions, But You Must Take Note O",
-    "template": "best so far (1.72x typical over 3 posts)"
+    "topic_area": "testing (working for similar accounts)",
+    "template": "best so far (1.83x typical over 3 posts)"
   },
-  "caption": "Understanding how PIN-less digital payments work helps you balance speed with security. While these features make small transactions faster, they require you to be more diligent about device protection. Only keep small amounts in these payment wallets to stay safe. Context: NDTV Profit. Do you prefer the speed of PIN-less payments or the extra security of a manual PIN entry? Save this for later and share it with someone who needs it. #FinancialHealth #DigitalPayments #MoneyHabits #FinancialLiteracy #PersonalFinance #BudgetingTips #SafeBanking\n\nEducational content only. This is not personalised financial advice.",
+  "caption": "Sorting your goals by timeline helps you save with purpose and clarity. When you define if a goal is short, medium, or long-term, it becomes easier to decide how to manage your money. What is one goal you are currently working toward? Save this for later and share it with someone who needs it. #FinancialHealth #BudgetingTips #PersonalFinance #SavingGoals #FinancialPlanning #MoneyManagement\n\nEducational content only. This is not personalised financial advice.",
   "urls": [
-    "https://raw.githubusercontent.com/realharish2010-gif/Rxt/main/posts/2026-12-18_141708/slide_1.jpg",
-    "https://raw.githubusercontent.com/realharish2010-gif/Rxt/main/posts/2026-12-18_141708/slide_2.jpg",
-    "https://raw.githubusercontent.com/realharish2010-gif/Rxt/main/posts/2026-12-18_141708/slide_3.jpg",
-    "https://raw.githubusercontent.com/realharish2010-gif/Rxt/main/posts/2026-12-18_141708/slide_4.jpg",
-    "https://raw.githubusercontent.com/realharish2010-gif/Rxt/main/posts/2026-12-18_141708/slide_5.jpg",
-    "https://raw.githubusercontent.com/realharish2010-gif/Rxt/main/posts/2026-12-18_141708/slide_6.jpg",
-    "https://raw.githubusercontent.com/realharish2010-gif/Rxt/main/posts/2026-12-18_141708/slide_7.jpg"
+    "https://raw.githubusercontent.com/realharish2010-gif/Rxt/main/posts/2026-12-19_064322/slide_1.jpg",
+    "https://raw.githubusercontent.com/realharish2010-gif/Rxt/main/posts/2026-12-19_064322/slide_2.jpg",
+    "https://raw.githubusercontent.com/realharish2010-gif/Rxt/main/posts/2026-12-19_064322/slide_3.jpg",
+    "https://raw.githubusercontent.com/realharish2010-gif/Rxt/main/posts/2026-12-19_064322/slide_4.jpg",
+    "https://raw.githubusercontent.com/realharish2010-gif/Rxt/main/posts/2026-12-19_064322/slide_5.jpg",
+    "https://raw.githubusercontent.com/realharish2010-gif/Rxt/main/posts/2026-12-19_064322/slide_6.jpg",
+    "https://raw.githubusercontent.com/realharish2010-gif/Rxt/main/posts/2026-12-19_064322/slide_7.jpg"
   ],
-  "run_id": "50311843334",
-  "posted": true
+  "run_id": "50455359332",
+  "posted": false
 }

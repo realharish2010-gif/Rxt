@@ -1270,5 +1270,19 @@
     "local_day": "2026-12-18",
     "slot": "evening",
     "post_time": "21:00"
+  },
+  {
+    "day": "2026-12-19",
+    "topic": "Categorizing your financial goals by timeline",
+    "template": "arches",
+    "content_type": "simple explainer",
+    "hook_style": "bold clear statement",
+    "topic_area": "financial goals and planning",
+    "angle": "educational",
+    "hook": "Not all money goals are the same",
+    "format": "carousel",
+    "local_day": "2026-12-19",
+    "slot": "midday",
+    "post_time": "12:30"
   }
 ]
