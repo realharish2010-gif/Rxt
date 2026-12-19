@@ -149,6 +149,7 @@ jobs:
         run: python main.py trends
         env:
           SLOT: ${{ steps.due.outputs.slot }}
+          FORMAT: ${{ (inputs.restyle != '' || inputs.opportunity != '') && 'reel' || inputs.format }}  # a Reel slot skips trends (Reels never use them)
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}

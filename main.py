@@ -1001,10 +1001,30 @@ def main(cmd):
             print("This slot's carousel already exists, skipping trends")
         elif queued_due():
             print("One of our own posts from the queue goes out in this slot, skipping trends")
+        elif reel_planned():
+            print("This slot makes a Reel, and Reels never use news or trends, so they are not refreshed now "
+                  "(if the Reel falls back to a carousel, it uses the trends saved earlier, still fresh)")
         else:
             trends.refresh(ask=gemini_json if os.environ.get("GEMINI_API_KEY") else None)
     else:
         {"generate": generate, "publish": publish, "crosspost": cross_post}[cmd]()
+
+
+def reel_planned():
+    """True when this slot is set to make a Reel and saved trends are still fresh enough for a
+    carousel fallback. Harish (2026-12-19, fix 8): the news and trends step took up to 15 minutes
+    and 2 Gemini checks in Reel slots, though Reels drop them (make_reel)."""
+    fmt = os.environ.get("FORMAT", "").strip().lower()
+    if fmt == "carousel" or not trends.current():
+        return False
+    try:
+        import claude_limit
+        if claude_limit.blocked_until() and fmt != "reel":
+            return False  # the slot will post a carousel (fix 2), so it gets fresh trends
+        return fmt == "reel" or slots.reel_slot(os.environ.get("SLOT", ""), slots.local_day())
+    except Exception as e:
+        print(f"Could not tell whether this slot makes a Reel ({e}); refreshing trends")
+        return False
 
 
 ALERTED = ("due", "generate", "publish", "weekly")  # steps that stop a run; learn/trends never do
