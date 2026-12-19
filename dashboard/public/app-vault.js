@@ -128,6 +128,18 @@
     shutter._t = setTimeout(function () { shutter.classList.remove("go"); }, 1100);
   });
 
+  // on narrower laptops the row of tabs scrolls sideways: keep the current tab in view
+  var tabRow = document.getElementById("site-nav");
+  function showActiveTab() {
+    if (!tabRow || tabRow.scrollWidth <= tabRow.clientWidth + 1) return;
+    var a = tabRow.querySelector("a.active");
+    if (!a) return;
+    var left = a.offsetLeft - (tabRow.clientWidth - a.offsetWidth) / 2;
+    tabRow.scrollTo({ left: Math.max(0, left), behavior: still() ? "auto" : "smooth" });
+  }
+  window.addEventListener("hashchange", function () { setTimeout(showActiveTab, 60); });
+  window.addEventListener("load", showActiveTab);
+
   // ------------------------------------------------------------ 4. chapter titles
   function splitWords(host) {
     var walker = document.createTreeWalker(host, NodeFilter.SHOW_TEXT, null);

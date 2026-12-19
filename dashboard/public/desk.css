@@ -278,6 +278,8 @@ body.app[data-route="overview"] .tiles.ov-stats .value, body.app[data-route="ana
 }
 body.app .tile .value .of { -webkit-text-fill-color: currentColor; color: var(--muted); }
 body.app .tile .sub, body.app .tile .muted { color: var(--muted); }
+/* Analytics shows seven numbers: keep them on one row when there is room, instead of leaving one alone */
+body.app #ai-body > .tiles { grid-template-columns: repeat(auto-fit, minmax(138px, 1fr)); }
 
 /* ================================================================ 6. cards: solid, one hairline, a quiet spotlight */
 body.app .card {
