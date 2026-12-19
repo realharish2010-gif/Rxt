@@ -18,6 +18,7 @@ import json
 import os
 import pathlib
 import random
+import re
 import shutil
 import subprocess
 import sys
@@ -74,12 +75,15 @@ Return ONLY JSON: {{"topic": "...", "slides": [{{"title": "...", "body": "..."}}
 
 
 def gemini_json(prompt, check=None):
-    """Ask Gemini for JSON, trying backup models if the preferred one fails."""
+    """Ask Gemini for JSON, trying backup models if the preferred one fails.
+    Harish (2026-12-19, fix 10): an answer the caller's check turns down (check returns False)
+    now counts as a failure, so the next model gets a try instead of a badly shaped answer
+    breaking the code later; and a model Google has retired (404) is dropped for the rest of the run."""
     from google import genai
 
     client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
     last_error = None
-    for model in candidate_models(client):
+    for model in list(candidate_models(client)):  # a copy: retired models are removed as we go
         try:
             r = client.models.generate_content(
                 model=model,
@@ -87,35 +91,47 @@ def gemini_json(prompt, check=None):
                 config={"response_mime_type": "application/json"},
             )
             data = json.loads(r.text)
-            if check:
-                check(data)
+            if check and check(data) is False:  # checks either assert (None) or return True/False
+                raise ValueError("the answer was not in the shape asked for")
             print("Used model:", model)
             return data
         except Exception as e:  # overloaded, retired model, bad JSON
             print(f"Model {model} failed: {e}")
             last_error = e
+            if "404" in str(e) and "NOT_FOUND" in str(e) and model in _MODELS and len(_MODELS) > 1:
+                _MODELS.remove(model)  # retired: not tried again in this run
     raise last_error
 
 
 _MODELS = []  # the model list is fetched once per run, not before every Gemini call
 
 
+def _model_version(name):
+    """(3, 8) for gemini-3.8-flash; lite models after the full one of the same version."""
+    m = re.search(r"gemini-(\d+)(?:\.(\d+))?", name)
+    major, minor = (int(m.group(1)), int(m.group(2) or 0)) if m else (0, 0)
+    return (major, minor, "lite" not in name, "preview" not in name and "exp" not in name)
+
+
 def candidate_models(client):
-    """Preferred model first, then other available Gemini flash models as backups."""
+    """Preferred model first, then other available Gemini flash models as backups, newest first
+    (fix 10: Google lists older models first, so the cap of 4 used to keep retired ones)."""
     if _MODELS:
         return _MODELS
     names = [os.environ.get("GEMINI_MODEL", "gemini-3.8-flash")]
+    found = []
     try:
         for m in client.models.list():
             n = m.name.replace("models/", "")
             can_generate = "generateContent" in (getattr(m, "supported_actions", None) or ["generateContent"])
-            if "flash" in n and can_generate and n not in names:
+            if "flash" in n and can_generate and n not in names and n not in found:
                 if not any(x in n for x in ("image", "tts", "live", "audio", "embedding")):
-                    names.append(n)
+                    found.append(n)
     except Exception as e:
         print("Could not list models:", e)
         return names  # not cached: try listing again on the next call
-    _MODELS[:] = names[:4]
+    found.sort(key=_model_version, reverse=True)
+    _MODELS[:] = (names + found)[:4]
     return _MODELS
 
 
