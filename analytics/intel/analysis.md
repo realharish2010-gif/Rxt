@@ -1,6 +1,6 @@
 # Analytics intelligence
 
-Updated 2026-12-19T17:31:49+00:00 UTC. Posts with numbers: 40 Reels, 29 carousels/photos. Group results are correlations, shrunk toward typical; 'low' confidence can easily be chance.
+Updated 2026-12-19T19:53:59+00:00 UTC. Posts with numbers: 40 Reels, 29 carousels/photos. Group results are correlations, shrunk toward typical; 'low' confidence can easily be chance.
 
 ## Good engagement, poor reach
 
@@ -13,7 +13,7 @@ Updated 2026-12-19T17:31:49+00:00 UTC. Posts with numbers: 40 Reels, 29 carousel
 
 | Check | Status | Note |
 |---|---|---|
-| Reach turning into followers | not enough data | needs 8 daily account readings (collected from now on) |
+| Reach turning into followers | flagged | +0 followers from 257 accounts reached in 7 days (0.0 per 1,000) |
 | Engaging Reels that do not spread | flagged | 2 of the last 15 Reels |
 | Strong first day that fades | ok | typical 7-day/1-day view ratio 1.02 |
 | Viewers watching less of each Reel | ok | median watch-through 33% (last 5) vs 32% (5 before); estimated |
