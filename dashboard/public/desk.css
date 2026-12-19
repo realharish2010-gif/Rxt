@@ -1,0 +1,513 @@
+/* RXT Marketing desk, signed-in pages, round 7: "The night desk"
+   A complete overhaul of the pages you see after signing in, built from the landonorris.com and skylrk.com study
+   (rxt-website/lando-analysis.md): a dark floating world with soft colour orbs and grain (SKYLRK), a fixed side rail
+   with numbered links and corner chrome, giant mixed-type chapter titles, declassified bar reveals, caution-tape
+   tickers, shutter transitions and a footer card (Lando). Loaded after style.css; landing page untouched.
+   Only the look changes: every element, id, class and handler is the one app.js draws. The extra pieces come from
+   app-vault.js, are aria-hidden and can't be clicked. People who ask for less motion get still versions. */
+
+/* ================================================================ 1. the world */
+html:has(body.app) { background: #050a07; }
+body.app {
+  --world: #050a07;
+  --glass: rgba(20, 31, 25, 0.78);
+  --glass-2: rgba(28, 42, 35, 0.86);
+  --rim: rgba(228, 233, 225, 0.08);
+  --rail: 252px;
+  /* back to the ink roles the components were first drawn for */
+  --bg: transparent;
+  --text: #e8ece5;
+  --text-2: #d3dad0;
+  --muted: #9aa49c;
+  --dim: #6f7b73;
+  --line: rgba(228, 233, 225, 0.09);
+  --line-2: rgba(228, 233, 225, 0.17);
+  --line-3: rgba(228, 233, 225, 0.32);
+  --surface: #131e18;
+  --surface-2: #1a2821;
+  --field: rgba(5, 10, 7, 0.55);
+  --wash: rgba(228, 233, 225, 0.025);
+  --wash-2: rgba(228, 233, 225, 0.06);
+  --wash-3: rgba(228, 233, 225, 0.1);
+  --accent: var(--gold);
+  --accent-ink: var(--ink);
+  --accent-soft: rgba(242, 201, 76, 0.1);
+  --accent-line: rgba(242, 201, 76, 0.45);
+  --good: #6fd3a4;
+  --good-bg: rgba(61, 187, 132, 0.12);
+  --warn: #f2c94c;
+  --warn-bg: rgba(242, 201, 76, 0.11);
+  --bad: #ff8f80;
+  --bad-bg: rgba(255, 143, 128, 0.1);
+  --bad-ink: #1a0603;
+  --bad-2: #ffa79b;
+  --info: #a8c8e6;
+  --info-bg: rgba(168, 200, 230, 0.1);
+  --bar: #bfc7bb;
+  --solid: var(--gold);
+  --solid-ink: var(--ink);
+  --solid-hover: var(--gold-2);
+  --solid-hover-ink: var(--ink);
+  --hue: rgba(61, 187, 132, 0.5);
+  color-scheme: dark;
+  background: transparent;
+  color: var(--text);
+}
+/* each page tints the world its own colour */
+body.app[data-route="new"], body.app[data-route="queue"] { --hue: rgba(242, 201, 76, 0.42); }
+body.app[data-route="posts"], body.app[data-route="styles"], body.app[data-route="music"] { --hue: rgba(64, 196, 186, 0.42); }
+body.app[data-route="analytics"], body.app[data-route="learning"], body.app[data-route="trends"] { --hue: rgba(242, 160, 76, 0.38); }
+body.app[data-route="runs"], body.app[data-route="alerts"], body.app[data-route="audit"] { --hue: rgba(120, 150, 230, 0.36); }
+body.app[data-route="reports"], body.app[data-route="slots"], body.app[data-route="genres"] { --hue: rgba(190, 120, 220, 0.32); }
+
+/* the orbs (SKYLRK): three soft lights drifting behind everything, leaning toward the mouse */
+.orbs { display: none; }
+body.app .orbs { display: block; position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.orbs i { position: absolute; display: block; width: 70vmax; height: 70vmax; transform: translate3d(calc(var(--ox, 0px) * var(--d, 1)), calc(var(--oy, 0px) * var(--d, 1)), 0); }
+.orbs i::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--g); animation: orb-drift 24s ease-in-out infinite alternate; transition: background 1.6s var(--ease); }
+.orbs i:nth-child(1) { --d: 1; left: -18vmax; top: -30vmax; --g: radial-gradient(closest-side, rgba(61, 187, 132, 0.34), transparent); }
+.orbs i:nth-child(2) { --d: -0.7; right: -26vmax; bottom: -34vmax; --g: radial-gradient(closest-side, rgba(242, 201, 76, 0.22), transparent); }
+.orbs i:nth-child(3) { --d: 1.6; left: 34%; top: 18%; width: 54vmax; height: 54vmax; opacity: 0.6; --g: radial-gradient(closest-side, var(--hue), transparent); }
+.orbs i:nth-child(2)::before { animation-duration: 31s; animation-direction: alternate-reverse; }
+.orbs i:nth-child(3)::before { animation-duration: 19s; }
+@keyframes orb-drift { from { transform: translate(-4%, 3%) scale(0.94); } to { transform: translate(5%, -4%) scale(1.08); } }
+body.app .contours { background: rgba(242, 201, 76, 0.05); }
+body.app .grain { opacity: 0.08; }
+
+/* ================================================================ 2. the side rail (wide screens) */
+@media (min-width: 1101px) {
+  body.app .page { padding-left: var(--rail); }
+  body.app .header {
+    position: fixed; top: 0; left: 0; bottom: 0; width: var(--rail); height: auto; z-index: 60;
+    display: flex; flex-direction: column; align-items: stretch; gap: 0;
+    padding: 26px 16px 18px; grid-template-columns: none;
+    background: linear-gradient(180deg, rgba(8, 14, 11, 0.9), rgba(5, 9, 7, 0.95));
+    -webkit-backdrop-filter: blur(18px) saturate(130%); backdrop-filter: blur(18px) saturate(130%);
+    border-right: 1px solid rgba(242, 201, 76, 0.1); border-bottom: 0; box-shadow: none !important;
+  }
+  body.app .logo { justify-self: auto; padding: 0 10px; margin-bottom: 18px; }
+  body.app .logo-mark { height: 34px; }
+  body.app #site-nav {
+    flex: 1 1 auto; min-height: 0; flex-direction: column; align-items: stretch; justify-self: auto; gap: 2px;
+    margin: 8px -4px 0; padding: 4px; overflow-y: auto; scrollbar-width: none; counter-reset: rail;
+    background: none; box-shadow: none; border-radius: 0;
+  }
+  body.app #site-nav::-webkit-scrollbar { display: none; }
+  body.app #site-nav a {
+    counter-increment: rail; flex: none; height: 40px; padding: 0 12px 0 10px; gap: 12px; justify-content: flex-start;
+    border-radius: 12px; font: 500 14.5px/1 var(--sans); color: #a3ada5;
+    transition: color 0.25s var(--ease), background-color 0.3s var(--ease), padding 0.35s var(--spring);
+  }
+  body.app #site-nav a::before {
+    content: counter(rail, decimal-leading-zero); flex: none; width: 20px;
+    font: 600 10px/1 var(--sans); letter-spacing: 0.14em; color: rgba(242, 201, 76, 0.5); transition: color 0.25s var(--ease);
+  }
+  body.app #site-nav a::after {
+    display: block; content: "→"; position: absolute; left: auto; right: 12px; top: 50%; bottom: auto; width: auto; height: auto;
+    background: none; transform: translate(-8px, -50%); opacity: 0; font-size: 14px; color: var(--gold);
+    transition: transform 0.35s var(--spring), opacity 0.25s ease;
+  }
+  body.app #site-nav a:hover:not(.active) { background: rgba(228, 233, 225, 0.05); color: var(--chalk); padding-left: 16px; }
+  body.app #site-nav a:hover:not(.active)::after { opacity: 1; transform: translate(0, -50%); }
+  body.app #site-nav a:hover::before { color: var(--gold); }
+  body.app #site-nav a.active {
+    color: var(--ink); font-weight: 650;
+    background: linear-gradient(100deg, var(--gold-2), var(--gold) 60%, #e0b43a);
+    box-shadow: 0 10px 26px -12px rgba(242, 201, 76, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  }
+  body.app #site-nav a.active::before { color: rgba(12, 20, 16, 0.55); }
+  body.app #site-nav a.active::after { content: ""; opacity: 1; right: 14px; width: 7px; height: 7px; border-radius: 50%; background: var(--ink); transform: translateY(-50%); animation: rail-dot 1.8s ease-in-out infinite; }
+  @keyframes rail-dot { 50% { transform: translateY(-50%) scale(0.5); opacity: 0.4; } }
+  body.app .nav-ink { display: none !important; }
+  body.app #site-nav .nav-count { margin-left: auto; margin-right: 18px; }
+  body.app #site-nav a.active .nav-count { background: var(--ink); color: var(--gold); margin-right: 18px; }
+  body.app .header-end { justify-self: auto; flex-direction: column; align-items: stretch; gap: 10px; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); }
+  body.app .me { flex-wrap: wrap; gap: 8px 10px; }
+  body.app .me .who { flex: 1 1 100%; }
+  body.app .me .name { max-width: none; color: var(--chalk); font-weight: 600; }
+  body.app .me .btn { flex: 1; border-radius: 999px; }
+  /* the rail's own reading-progress line, on its right edge */
+  body.app .header::after {
+    content: ""; position: absolute; top: 0; right: -1px; width: 2px; height: calc(100% * var(--sp, 0));
+    background: linear-gradient(180deg, var(--green-lift), var(--gold)); box-shadow: 0 0 14px rgba(242, 201, 76, 0.6); pointer-events: none;
+  }
+  /* the shutter only covers the page, not the rail */
+  body.app .shutter { left: var(--rail); }
+  body.app #page::before { display: none !important; }
+}
+
+/* the live clock under the logo (app-vault.js) */
+.rail-clock { display: none; }
+@media (min-width: 1101px) {
+  body.app .rail-clock {
+    display: grid; gap: 6px; margin: 4px 2px 6px; padding: 14px 14px 12px; border-radius: 16px;
+    background: linear-gradient(160deg, rgba(242, 201, 76, 0.09), rgba(61, 187, 132, 0.05)); box-shadow: inset 0 0 0 1px rgba(242, 201, 76, 0.14);
+    pointer-events: none;
+  }
+  .rc-time { display: flex; align-items: baseline; gap: 1px; font: 800 30px/1 var(--display); font-stretch: 118%; letter-spacing: -0.02em; color: var(--chalk); font-variant-numeric: tabular-nums; }
+  .rc-time .rc-d { display: inline-block; min-width: 0.62em; text-align: center; }
+  .rc-time .rc-d.flip { animation: rc-flip 0.45s var(--spring); }
+  .rc-time .rc-c { color: var(--gold); animation: rc-blink 1s steps(1) infinite; margin: 0 1px; }
+  .rc-time .rc-s { font-size: 15px; color: var(--gold); margin-left: 4px; }
+  .rc-sub { display: flex; justify-content: space-between; font: var(--caps); font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: #8f9a91; }
+  .rc-sub b { color: var(--green-lift); font-weight: 600; }
+  .rc-sub b::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-right: 6px; border-radius: 50%; background: var(--green-lift); box-shadow: 0 0 8px var(--green-lift); vertical-align: 1px; animation: rail-dot2 2s ease-in-out infinite; }
+  @keyframes rc-flip { from { transform: translateY(-40%) rotateX(80deg); opacity: 0; } to { transform: none; opacity: 1; } }
+  @keyframes rc-blink { 50% { opacity: 0.2; } }
+  @keyframes rail-dot2 { 50% { opacity: 0.35; } }
+}
+
+/* ================================================================ 3. the header on laptops (901-1100px): one glass pill */
+@media (min-width: 901px) and (max-width: 1100px) {
+  body.app .header { background: rgba(6, 11, 8, 0.86); border-bottom: 1px solid rgba(242, 201, 76, 0.1); }
+  body.app #site-nav { padding: 3px; border-radius: 999px; background: rgba(228, 233, 225, 0.05); box-shadow: inset 0 0 0 1px var(--rim); }
+  body.app #site-nav a { height: 30px; border-radius: 999px; }
+  body.app #site-nav a.active { color: var(--ink); font-weight: 600; }
+  body.app .nav-ink { top: 3px; bottom: auto; height: 30px; border-radius: 999px; background: var(--gold); box-shadow: 0 6px 18px -8px rgba(242, 201, 76, 0.7); }
+  body.app #site-nav a.active .nav-count { background: var(--ink); color: var(--gold); }
+}
+@media (max-width: 1100px) { body.app .shutter { left: 0; } }
+
+/* ================================================================ 4. the chapter title (every page head) */
+body.app #page { padding-top: 0; z-index: 2; }
+body.app .page-head {
+  position: relative; isolation: isolate; overflow: hidden; overflow: clip;
+  margin: 0 0 40px; padding: clamp(64px, 8.5vw, 128px) 0 calc(clamp(28px, 3vw, 40px) + 66px);
+  background: none; border: 0; -webkit-mask: none; mask: none;
+  align-items: flex-end; gap: 20px 32px;
+}
+/* a thin gold rule under every title that draws itself in */
+body.app .page-head > div:first-child { position: relative; z-index: 2; }
+body.app .page-head > div:first-child::before { color: var(--gold); letter-spacing: 0.26em; }
+body.app .page-head h1 {
+  font-size: clamp(58px, 8.6vw, 156px); font-stretch: 125%; font-weight: 880; line-height: 0.83; letter-spacing: -0.035em;
+  margin-bottom: 20px; max-width: 13ch; color: var(--chalk);
+  text-shadow: 0 30px 60px rgba(0, 0, 0, 0.45);
+}
+body.app .page-head h1 em { color: var(--gold); font-size: 1.06em; letter-spacing: -0.02em; text-shadow: 0 0 46px rgba(242, 201, 76, 0.35); }
+body.app .page-head p, body.app .page-head p.muted { color: #b2bbb3; font-size: 16.5px; line-height: 1.5; max-width: 54ch; }
+body.app .page-head::before { background: rgba(242, 201, 76, 0.07); inset: -10% -4%; }
+body.app .page-head::after { right: 0; bottom: 34px; color: rgba(242, 201, 76, 0.07); font-size: clamp(140px, 17vw, 280px); }
+body.app .page-head > .btn, body.app .page-head > div:not(:first-child):not([aria-hidden]) { position: relative; z-index: 3; }
+body.app .page-head > .ph-hands { width: min(110%, 1500px); top: 50%; }
+/* the page name as a giant outlined band sliding behind the title (Lando's marquee) */
+.ph-marquee { display: none; }
+body.app .page-head > .ph-marquee {
+  display: block; position: absolute; z-index: -1; left: 0; right: 0; top: 38%; transform: translateY(-50%) rotate(-3deg);
+  white-space: nowrap; pointer-events: none; user-select: none;
+  font: 900 clamp(120px, 16vw, 280px)/1 var(--display); font-stretch: 125%; text-transform: uppercase; letter-spacing: -0.04em;
+  color: transparent; -webkit-text-stroke: 1px rgba(242, 201, 76, 0.13);
+  -webkit-mask: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+.ph-marquee > span { display: inline-block; animation: ph-slide 60s linear infinite; will-change: transform; }
+@keyframes ph-slide { to { transform: translateX(-50%); } }
+/* the caution tape: a tilted gold band with the page's own numbers sliding along it */
+.ph-ticker { display: none; }
+body.app .page-head > .ph-ticker {
+  display: block; position: absolute; z-index: 2; left: -2%; right: -2%; bottom: 14px; height: 40px; overflow: hidden; pointer-events: none;
+  transform: rotate(-1.2deg); background: linear-gradient(90deg, var(--gold), var(--gold-2) 50%, var(--gold));
+  box-shadow: 0 16px 34px -16px rgba(242, 201, 76, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+body.app .page-head > .ph-ticker::before, body.app .page-head > .ph-ticker::after {
+  content: ""; position: absolute; left: 0; right: 0; height: 4px; z-index: 1;
+  background: repeating-linear-gradient(135deg, var(--ink) 0 8px, transparent 8px 16px); opacity: 0.85;
+}
+body.app .page-head > .ph-ticker::before { top: 0; }
+body.app .page-head > .ph-ticker::after { bottom: 0; }
+.tk-track { display: flex; width: max-content; height: 100%; animation: tk-slide 55s linear infinite; will-change: transform; }
+.tk-half { display: flex; align-items: center; flex: none; white-space: nowrap; }
+.tk-item { display: inline-flex; align-items: baseline; gap: 10px; padding: 0 4px; }
+.tk-l { font: 700 10px/1 var(--sans); letter-spacing: 0.2em; text-transform: uppercase; color: rgba(12, 20, 16, 0.62); }
+.tk-v { font: 850 15px/1 var(--display); font-stretch: 120%; letter-spacing: 0.01em; color: var(--ink); text-transform: uppercase; }
+.tk-dot { font-style: normal; margin: 0 22px; color: var(--green); font-size: 12px; }
+@keyframes tk-slide { to { transform: translateX(-50%); } }
+body.app .page-head:hover .tk-track { animation-duration: 110s; }
+/* the seal: a slowly turning ring of words, faster while you scroll */
+.ph-seal { display: none; }
+body.app .page-head > .ph-seal {
+  display: grid; place-items: center; position: absolute; z-index: 1; right: 6px; top: clamp(20px, 3vw, 40px);
+  width: clamp(96px, 8.4vw, 132px); aspect-ratio: 1; pointer-events: none;
+}
+.ph-seal svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; animation: seal-turn 24s linear infinite; }
+.ph-seal text { font: 600 9.6px/1 var(--sans); letter-spacing: 0.1em; fill: rgba(242, 201, 76, 0.85); }
+.ph-seal b { font: 400 clamp(30px, 2.8vw, 42px)/1 var(--script); color: var(--chalk); transform: rotate(-8deg) translateY(4px); }
+.ph-seal::before { content: ""; position: absolute; inset: 21%; border-radius: 50%; border: 1px dashed rgba(242, 201, 76, 0.4); }
+@keyframes seal-turn { to { transform: rotate(360deg); } }
+html.is-scrolling body.app .page-head > .ph-seal svg { animation-duration: 6s; }
+/* the overview says hello */
+.ph-hello { display: none; }
+body.app .page-head .ph-hello {
+  display: inline-flex; align-items: center; gap: 10px; margin: -6px 0 16px; padding: 7px 14px 7px 10px; border-radius: 999px;
+  font: 400 italic 19px/1 var(--serif); color: var(--chalk); background: rgba(228, 233, 225, 0.05); box-shadow: inset 0 0 0 1px var(--rim);
+  pointer-events: none;
+}
+.ph-hello i { font-style: normal; display: inline-block; color: var(--gold); animation: hello-spin 6s linear infinite; }
+@keyframes hello-spin { to { transform: rotate(360deg); } }
+/* the aura: a soft glow behind the title that follows the mouse */
+.ph-aura { display: none; }
+body.app .page-head > .ph-aura {
+  display: block; position: absolute; z-index: -1; pointer-events: none; left: 30%; top: 46%; width: min(80vw, 1100px); aspect-ratio: 2;
+  transform: translate3d(calc(-50% + var(--ax, 0px)), calc(-50% + var(--ay, 0px)), 0);
+}
+body.app .page-head > .ph-aura i {
+  position: absolute; inset: 0; border-radius: 50%;
+  background: radial-gradient(closest-side at 40% 50%, rgba(61, 187, 132, 0.2), transparent), radial-gradient(closest-side at 64% 56%, rgba(242, 201, 76, 0.16), transparent);
+  animation: aura 10s ease-in-out infinite alternate;
+}
+/* the Overview bottle keeps its place on the right */
+body.app #page .page-head > .sig3d { top: clamp(10px, 2vw, 30px); bottom: 70px; z-index: 1; }
+body.app .page-head .ph3d { left: -10px; }
+
+/* declassified titles (Lando): bars per word wipe away and leave the type */
+body.app .wbars .bw { position: relative; display: inline-block; color: transparent; }
+body.app .wbars.wbars-in .bw { color: inherit; transition: color 0.01s linear calc(0.5s + var(--i) * 0.07s); }
+body.app .wbars.wbars-in .bw::after { animation: bw-bar 0.85s cubic-bezier(0.7, 0, 0.2, 1) both; animation-delay: calc(0.08s + var(--i) * 0.07s); }
+body.app .page-head h1.wbars .bw::after { background: var(--gold); top: 0.06em; bottom: 0.04em; }
+body.app .page-head h1.wbars em .bw::after { background: var(--green-lift); }
+body.app .card-head h2.wbars .bw::after { background: var(--green-lift); }
+body.app .bwrap { display: inline; }
+/* hover a title word: it squeezes (Archivo is a variable font); the gold words tip over */
+body.app .page-head h1.wbars-in .bw { transition: font-stretch 0.5s var(--spring), transform 0.5s var(--spring), color 0.01s linear calc(0.5s + var(--i, 0) * 0.07s); }
+body.app .page-head h1.wbars-in .bw:hover { font-stretch: 78%; }
+body.app .page-head h1.wbars-in em .bw:hover { font-stretch: 100%; transform: rotate(-7deg) translateY(-0.04em); }
+/* card headings do a little wave when you point at them */
+body.app .card-head h2.wbars-in:hover .bw { animation: word-wave 0.6s var(--spring) both; animation-delay: calc(var(--i) * 0.05s); }
+@keyframes word-wave { 40% { transform: translateY(-5px) rotate(-2deg); } }
+
+/* ================================================================ 5. numbers: a row of floating stat slabs */
+body.app .tiles, body.app[data-route="overview"] .tiles.ov-stats, body.app[data-route="analytics"] #an-body > .tiles:first-child {
+  margin: 0 0 22px; padding: 0; gap: 12px; border: 0; border-radius: 0; background: none; -webkit-mask: none; mask: none; overflow: visible;
+}
+body.app #page:has(> .tiles.ov-stats) > .page-head, body.app #page:has(> #an-body > .tiles:first-child) > .page-head { margin-bottom: 22px; }
+body.app .tile, body.app[data-route="overview"] .tiles.ov-stats > .tile, body.app[data-route="analytics"] #an-body > .tiles:first-child > .tile {
+  margin: 0; padding: 20px 22px 18px; border: 1px solid transparent; border-radius: 20px;
+  background: linear-gradient(160deg, var(--glass-2), var(--glass)) padding-box, linear-gradient(150deg, rgba(242, 201, 76, 0.26), var(--rim) 40%, rgba(61, 187, 132, 0.2)) border-box;
+  box-shadow: 0 26px 50px -36px rgba(0, 0, 0, 0.9);
+  transition: transform 0.5s var(--spring), box-shadow 0.4s var(--ease);
+}
+body.app .tile:hover { transform: translateY(-3px); box-shadow: 0 34px 60px -34px rgba(0, 0, 0, 0.95), 0 0 0 4px rgba(242, 201, 76, 0.06); }
+body.app .tile.tilting { transform: perspective(700px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-3px); transition: transform 0.12s linear, box-shadow 0.4s var(--ease); }
+body.app .tile .label { color: #8f9a91; }
+body.app .tile .value, body.app[data-route="overview"] .tiles.ov-stats .value { color: var(--chalk); font-stretch: 122%; }
+body.app[data-route="overview"] .tiles.ov-stats .value, body.app[data-route="analytics"] #an-body > .tiles:first-child .value:not(.value-text):not(.value-badge) {
+  font-size: clamp(42px, 4.4vw, 64px); background: linear-gradient(180deg, var(--chalk) 30%, var(--gold) 140%); -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+body.app .tile .value .of { -webkit-text-fill-color: var(--muted); }
+
+/* ================================================================ 6. slabs (cards): dark glass with a gold-to-green rim */
+body.app .card {
+  padding: 28px 30px; border: 1px solid transparent; border-radius: 26px;
+  background:
+    linear-gradient(170deg, var(--glass-2), var(--glass) 70%) padding-box,
+    linear-gradient(145deg, rgba(242, 201, 76, 0.3), var(--rim) 34%, var(--rim) 66%, rgba(61, 187, 132, 0.26)) border-box;
+  box-shadow: 0 40px 80px -50px rgba(0, 0, 0, 0.95), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  transition: box-shadow 0.45s var(--ease);
+}
+body.app .card.lit, body.app .card:focus-within { box-shadow: 0 46px 90px -50px rgba(0, 0, 0, 1), 0 0 0 4px rgba(242, 201, 76, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.05); }
+body.app #page .card.lamp {
+  background:
+    radial-gradient(520px circle at var(--cx, -999px) var(--cy, -999px), rgba(242, 201, 76, 0.09), rgba(61, 187, 132, 0.04) 40%, transparent 70%) padding-box,
+    linear-gradient(170deg, var(--glass-2), var(--glass) 70%) padding-box,
+    radial-gradient(260px circle at var(--cx, -999px) var(--cy, -999px), rgba(242, 201, 76, 0.85), transparent 70%) border-box,
+    linear-gradient(145deg, rgba(242, 201, 76, 0.3), var(--rim) 34%, var(--rim) 66%, rgba(61, 187, 132, 0.26)) border-box;
+}
+/* each card is numbered like a chapter: 01, 02, 03 */
+body.app #page { counter-reset: slab; }
+body.app .card-head { counter-increment: slab; padding-bottom: 16px; margin-bottom: 22px; border-bottom: 1px solid var(--line-2); }
+body.app .card-head h2 { font-family: var(--display); font-weight: 780; font-stretch: 120%; font-size: 16px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--chalk); gap: 12px; }
+body.app .card-head h2::before {
+  content: counter(slab, decimal-leading-zero); width: auto; height: auto; background: none; box-shadow: none; border-radius: 0;
+  font: 400 italic 22px/1 var(--serif); letter-spacing: 0; text-transform: none; color: var(--gold);
+}
+body.app .card + .card { margin-top: 20px; }
+body.app .grid, body.app .stack { gap: 20px; }
+body.app .callout { border-radius: 18px; border-color: var(--line); background: var(--tint, transparent); box-shadow: inset 3px 0 0 var(--edge); }
+body.app .callout.bad { background: linear-gradient(90deg, rgba(255, 143, 128, 0.12), rgba(255, 143, 128, 0.04)); }
+body.app .callout.warn { background: linear-gradient(90deg, rgba(242, 201, 76, 0.13), rgba(242, 201, 76, 0.04)); }
+body.app .slot { border-radius: 18px; background: rgba(5, 10, 7, 0.35); border-color: var(--line); transition: transform 0.45s var(--spring), border-color 0.3s var(--ease), background-color 0.3s var(--ease); }
+body.app .slot:hover { transform: translateY(-3px); border-color: var(--line-3); }
+body.app .slot.done { background: linear-gradient(160deg, rgba(61, 187, 132, 0.16), rgba(61, 187, 132, 0.05)); border-color: rgba(61, 187, 132, 0.32); }
+body.app .slot.now { background: linear-gradient(160deg, rgba(242, 201, 76, 0.16), rgba(242, 201, 76, 0.04)); }
+body.app .slot .slot-name { color: var(--chalk); }
+body.app table:not(.q-cal) th { color: #8f9a91; border-bottom: 1px solid var(--line-2); }
+body.app tbody tr:hover { background: rgba(242, 201, 76, 0.04); }
+body.app .run { border-bottom-color: var(--line); }
+body.app #draft { border-color: rgba(242, 201, 76, 0.4); }
+body.app #draft::before { background: radial-gradient(circle at 9px 11px, var(--world) 3.5px, transparent 4px) 0 0 / 18px 22px repeat-y, var(--gold); border-right: 1px dashed rgba(242, 201, 76, 0.5); }
+body.app #draft::after { color: rgba(242, 201, 76, 0.08); }
+body.app .tiles:not(.ov-stats) { background: none; }
+body.app .empty h2 { color: var(--chalk); }
+
+/* ================================================================ 7. controls: pills that glow */
+body.app .btn { border-radius: 999px; }
+body.app .btn:not(.btn-ghost):not(.btn-danger) {
+  background: linear-gradient(180deg, var(--gold-2), var(--gold)); border-color: transparent; color: var(--ink);
+  box-shadow: 0 12px 26px -14px rgba(242, 201, 76, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+body.app .btn:not(.btn-ghost):not(.btn-danger):hover:not(:disabled) { background: linear-gradient(180deg, #fbe39a, var(--gold-2)); box-shadow: 0 16px 34px -14px rgba(242, 201, 76, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.6); }
+body.app .btn-ghost { background: rgba(228, 233, 225, 0.04); border-color: var(--line-2); color: var(--text); }
+body.app .btn-ghost:hover { background: rgba(228, 233, 225, 0.09); border-color: rgba(242, 201, 76, 0.5); }
+body.app #page .btn { transition: background 0.3s var(--ease), color 0.3s var(--ease), border-color 0.3s var(--ease), transform 0.15s var(--ease), translate 0.45s var(--spring), box-shadow 0.3s var(--ease); }
+body.app .seg { border-radius: 999px; padding: 4px; background: rgba(5, 10, 7, 0.45); border-color: var(--line-2); }
+body.app .seg button { border-radius: 999px; padding-left: 15px; padding-right: 15px; }
+body.app .seg button.on { background: linear-gradient(180deg, var(--gold-2), var(--gold)); color: var(--ink); box-shadow: 0 6px 16px -8px rgba(242, 201, 76, 0.8); }
+body.app .choice span { border-radius: 14px; background: rgba(5, 10, 7, 0.35); }
+body.app .choice input:checked + span { background: linear-gradient(160deg, rgba(242, 201, 76, 0.16), rgba(242, 201, 76, 0.05)); box-shadow: inset 0 0 0 1px var(--gold); border-color: var(--gold); }
+body.app textarea, body.app input[type="date"], body.app input[type="number"], body.app input[type="text"], body.app select { border-radius: 12px; background-color: rgba(5, 10, 7, 0.55); }
+body.app select option { background: #101914; color: var(--text); }
+body.app .switch-ui { border-radius: 999px; background: rgba(5, 10, 7, 0.6); }
+body.app .switch-ui::after { border-radius: 50%; }
+body.app .switch input:checked + .switch-ui { background: var(--green); }
+body.app .badge { border-radius: 6px; }
+body.app .tooltip { border-radius: 12px; background: var(--gold); color: var(--ink); font-weight: 600; }
+body.app .toast { border-radius: 999px; border-left: 0; background: linear-gradient(180deg, #17241d, #0d1511); box-shadow: inset 0 0 0 1px rgba(242, 201, 76, 0.4), 0 20px 50px rgba(0, 0, 0, 0.6); padding: 13px 22px; }
+body.app .modal { background: rgba(3, 6, 4, 0.7); }
+body.app .modal-box { border-radius: 28px; border: 1px solid transparent; background: linear-gradient(170deg, #17241d, #0c1410) padding-box, linear-gradient(145deg, rgba(242, 201, 76, 0.4), var(--rim) 40%, rgba(61, 187, 132, 0.3)) border-box; box-shadow: 0 50px 120px -30px rgba(0, 0, 0, 0.9); }
+body.app #page a:not(.btn) { text-decoration-color: rgba(242, 201, 76, 0.4); }
+body.app #page a:not(.btn):hover { text-decoration-color: var(--gold); color: var(--gold-2); }
+
+/* ================================================================ 8. posts: prints that tilt, shine and peel */
+body.app .post-card {
+  position: relative; padding: 8px 8px 0; border-radius: 20px; border: 1px solid transparent;
+  background: linear-gradient(170deg, var(--glass-2), var(--glass)) padding-box, linear-gradient(145deg, rgba(242, 201, 76, 0.22), var(--rim) 50%, rgba(61, 187, 132, 0.2)) border-box;
+  box-shadow: 0 30px 50px -34px rgba(0, 0, 0, 0.95);
+  transition: transform 0.5s var(--spring), box-shadow 0.5s var(--ease);
+}
+body.app .post-card .thumb { border-radius: 14px; }
+body.app .post-card:hover { transform: translateY(-6px); box-shadow: 0 40px 60px -32px rgba(0, 0, 0, 1), 0 0 0 4px rgba(242, 201, 76, 0.1); }
+body.app #page .post-grid { perspective: 1200px; }
+body.app #page .post-card.tilting { transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-6px); transition: transform 0.12s linear, box-shadow 0.5s var(--ease); }
+body.app #page .post-card .thumb::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 0.4s var(--ease);
+  background: radial-gradient(circle at var(--gx, 50%) var(--gy, 0%), rgba(255, 255, 255, 0.4), transparent 55%); mix-blend-mode: soft-light;
+}
+body.app #page .post-card.tilting .thumb::after { opacity: 1; }
+/* the corner peels back on hover, showing the gold underneath */
+body.app .post-card::after {
+  content: ""; position: absolute; z-index: 3; top: 0; right: 0; width: 0; height: 0; border-radius: 0 20px 0 10px; pointer-events: none;
+  background: linear-gradient(225deg, var(--world) 49%, rgba(0, 0, 0, 0.35) 50%, var(--gold) 52%, var(--gold-2) 100%);
+  box-shadow: -4px 4px 10px rgba(0, 0, 0, 0.35); transition: width 0.4s var(--spring), height 0.4s var(--spring);
+}
+body.app .post-card:hover::after { width: 38px; height: 38px; }
+body.app .post-card .topic { color: var(--chalk); }
+body.app .thumb .fmt.badge {
+  display: inline-flex; gap: 6px; padding: 4px 8px 3px; border-radius: 999px; cursor: default;
+  font: 600 10px/1.2 var(--sans); letter-spacing: 0.1em; color: #e4e9e1;
+}
+body.app .thumb .fmt.badge.brand { color: var(--ink); background: var(--gold); border-color: var(--gold); -webkit-backdrop-filter: none; backdrop-filter: none; }
+body.app .thumb .fmt.badge.warn { color: var(--gold); }
+
+/* ================================================================ 9. the shutter: Lando's bars sweep across when you change page */
+.shutter { display: none; }
+body.app .shutter { display: flex; position: fixed; top: 0; right: 0; bottom: 0; z-index: 120; pointer-events: none; visibility: hidden; }
+.shutter i { flex: 1; transform: scaleY(0); transform-origin: top; background: var(--ink-2); }
+.shutter i:nth-child(3n+1) { background: var(--green); }
+.shutter i:nth-child(3n+2) { background: var(--gold); }
+.shutter i:nth-child(3n) { background: #0d1611; }
+.shutter b {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); opacity: 0; white-space: nowrap;
+  font: 400 italic clamp(60px, 9vw, 150px)/1 var(--serif); letter-spacing: -0.02em; color: var(--chalk); text-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+}
+.shutter.go { visibility: visible; }
+.shutter.go i { animation: shut 0.78s cubic-bezier(0.76, 0, 0.24, 1) both; animation-delay: calc(var(--n) * 0.035s); }
+.shutter.go b { animation: shut-word 0.78s cubic-bezier(0.76, 0, 0.24, 1) both; }
+@keyframes shut {
+  0% { transform: scaleY(0); transform-origin: top; }
+  44% { transform: scaleY(1); transform-origin: top; }
+  56% { transform: scaleY(1); transform-origin: bottom; }
+  100% { transform: scaleY(0); transform-origin: bottom; }
+}
+@keyframes shut-word { 0%, 22% { opacity: 0; transform: translate(-50%, -30%); } 45%, 58% { opacity: 1; transform: translate(-50%, -50%); } 80%, 100% { opacity: 0; transform: translate(-50%, -70%); } }
+
+/* ================================================================ 10. play: cursor ring, coins */
+.cursor-ring { position: fixed; left: 0; top: 0; z-index: 390; width: 0; height: 0; pointer-events: none; display: none; }
+body.app .cursor-ring.on { display: block; }
+.cursor-ring::before {
+  content: ""; position: absolute; left: -17px; top: -17px; width: 34px; height: 34px; border-radius: 50%;
+  border: 1.5px solid rgba(242, 201, 76, 0.85); background: rgba(242, 201, 76, 0); mix-blend-mode: normal;
+  transition: transform 0.35s var(--spring), background-color 0.3s var(--ease), border-color 0.3s var(--ease), opacity 0.25s ease;
+}
+.cursor-ring span {
+  position: absolute; left: 0; top: 0; transform: translate(-50%, -50%) scale(0.4); opacity: 0;
+  font: 700 10px/1 var(--sans); letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink); transition: transform 0.35s var(--spring), opacity 0.2s ease;
+}
+.cursor-ring.is-press::before { transform: scale(1.6); background: rgba(242, 201, 76, 0.14); }
+.cursor-ring.is-post::before { transform: scale(2.5); background: var(--gold); border-color: var(--gold); }
+.cursor-ring.is-post span { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+.cursor-ring.down::before { transform: scale(0.75); }
+.cursor-ring.is-press.down::before { transform: scale(1.25); }
+.cursor-ring.is-hidden::before { opacity: 0; transform: scale(0.3); }
+/* coins that pop out of a pressed button, and rain down for the "rxt" easter egg */
+.coin-fx { position: fixed; left: 0; top: 0; z-index: 395; width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle at 34% 30%, #fff3c2 0%, #f7d877 24%, #f2c94c 48%, #b88a1c 80%, #7a5a10 100%);
+  box-shadow: inset 0 0 0 2px rgba(122, 90, 16, 0.5), 0 6px 12px rgba(0, 0, 0, 0.4);
+  display: grid; place-items: center; font: 800 12px/1 var(--display); color: rgba(110, 82, 8, 0.85);
+}
+.coin-fx.big { width: 38px; height: 38px; margin: -19px 0 0 -19px; font-size: 19px; }
+.stamp-fx { position: fixed; left: 50%; top: 46%; z-index: 396; pointer-events: none; transform: translate(-50%, -50%) rotate(-12deg);
+  font: 400 clamp(120px, 18vw, 260px)/1 var(--script); color: var(--gold); text-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+  animation: stamp 2.4s var(--spring) both;
+}
+@keyframes stamp { 0% { opacity: 0; transform: translate(-50%, -50%) rotate(-12deg) scale(2.4); } 14% { opacity: 1; transform: translate(-50%, -50%) rotate(-12deg) scale(1); } 75% { opacity: 1; } 100% { opacity: 0; transform: translate(-50%, -60%) rotate(-12deg) scale(0.96); } }
+
+/* ================================================================ 11. the closing card: gold, with the marquee and the signature */
+.app-foot { display: none; }
+body.app .app-foot { display: block; position: relative; z-index: 2; max-width: 1280px; margin: 0 auto; padding: 46px var(--gutter) 30px; }
+body.app #page { padding-bottom: 40px; }
+.app-foot-card {
+  --card: var(--gold);
+  position: relative; overflow: visible; border-radius: 30px; color: var(--ink); padding: 48px 0 26px;
+  background: linear-gradient(120deg, #f7d877, var(--gold) 45%, #e2b33a);
+  box-shadow: 0 50px 90px -50px rgba(242, 201, 76, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+.app-foot-card::before {
+  content: ""; position: absolute; left: 50%; bottom: calc(100% - 1px); width: 180px; height: 26px; transform: translateX(-50%);
+  background: #f2cc55; border-radius: 20px 20px 0 0;
+}
+.app-foot-card::after {
+  content: ""; position: absolute; left: 50%; bottom: calc(100% - 1px); width: 220px; height: 20px; transform: translateX(-50%); pointer-events: none;
+  background: radial-gradient(circle at 0 0, transparent 19.5px, #f2cc55 20px) left bottom / 20px 20px no-repeat, radial-gradient(circle at 100% 0, transparent 19.5px, #f2cc55 20px) right bottom / 20px 20px no-repeat;
+}
+.app-foot-band { overflow: hidden; white-space: nowrap; -webkit-mask: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.app-foot-track { display: inline-flex; align-items: center; gap: 0.3em; padding-right: 0.3em; font: 400 italic clamp(46px, 6.4vw, 100px)/1.05 var(--serif); letter-spacing: -0.02em; color: var(--ink); animation: foot-marquee 46s linear infinite; animation-play-state: paused; will-change: transform; }
+.app-foot-track b { font: 800 0.46em/1 var(--display); color: var(--green); }
+.app-foot-track span:nth-of-type(even) { font: 900 0.74em/1 var(--display); font-style: normal; font-stretch: 125%; text-transform: uppercase; letter-spacing: -0.02em; color: var(--green); }
+.app-foot.in .app-foot-track { animation-play-state: running; }
+@keyframes foot-marquee { to { transform: translateX(-50%); } }
+.app-foot-sign { position: absolute; z-index: 1; right: 5%; top: -0.55em; transform: rotate(-8deg); font: 400 clamp(70px, 7vw, 110px)/1 var(--script); color: var(--ink); clip-path: inset(-20% 100% -20% -5%); pointer-events: none; }
+.app-foot.seen .app-foot-sign { animation: in-write 1.6s cubic-bezier(0.45, 0, 0.2, 1) 0.3s forwards; }
+.app-foot-line { display: flex; justify-content: space-between; gap: 12px 24px; flex-wrap: wrap; margin: 26px 32px 0; padding-top: 18px; border-top: 1px solid rgba(12, 20, 16, 0.2); font: var(--caps); letter-spacing: 0.18em; text-transform: uppercase; color: rgba(12, 20, 16, 0.65); }
+.app-foot-line b { color: var(--ink); }
+
+/* ================================================================ 12. phones and tablets */
+@media (max-width: 900px) {
+  body.app .header { background: rgba(5, 10, 7, 0.86); }
+  body.app .tabbar { background: rgba(5, 10, 7, 0.9); }
+  body.app .page-head { padding-top: 40px; padding-bottom: calc(26px + 56px); margin-bottom: 26px; }
+  body.app .page-head h1 { font-size: clamp(42px, 13vw, 72px); max-width: none; }
+  body.app .page-head p { font-size: 14.5px; }
+  body.app .page-head > .ph-seal { width: 76px; top: 14px; right: 0; }
+  body.app .page-head > .ph-ticker { height: 34px; bottom: 10px; }
+  .tk-v { font-size: 13px; }
+  body.app .card { padding: 22px 18px; border-radius: 22px; }
+  body.app .app-foot { padding: 34px 12px 20px; }
+  .app-foot-card { border-radius: 22px; padding-top: 42px; }
+  .app-foot-line { margin: 20px 18px 0; justify-content: center; text-align: center; }
+  .app-foot-line span:nth-child(2) { display: none; }
+  .orbs i { width: 110vmax; height: 110vmax; }
+  .shutter b { font-size: 56px; }
+}
+@media (hover: none) { body.app .post-card:hover, body.app .tile:hover, body.app .slot:hover { transform: none; } body.app .post-card:hover::after { width: 0; height: 0; } }
+
+/* ================================================================ 13. less motion, print */
+@media (prefers-reduced-motion: reduce) {
+  .orbs i::before, .ph-marquee > span, .tk-track, .ph-seal svg, .app-foot-track, .ph-aura i, .rc-time .rc-c { animation: none !important; }
+  body.app .wbars .bw { color: inherit !important; }
+  body.app .wbars .bw::after, .shutter, .cursor-ring, .coin-fx, .stamp-fx { display: none !important; }
+  .app-foot-sign { clip-path: none; }
+  body.app .post-card:hover, body.app .tile:hover, body.app .slot:hover, body.app #page .post-card.tilting, body.app .tile.tilting { transform: none; }
+}
+@media print {
+  .orbs, .shutter, .cursor-ring, .app-foot, .ph-marquee, .ph-ticker, .ph-seal, .ph-aura, .rail-clock, .coin-fx { display: none !important; }
+  html:has(body.app), body.app { background: #fff; }
+}
