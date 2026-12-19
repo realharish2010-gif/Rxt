@@ -1490,5 +1490,24 @@
     "forced": false,
     "run_id": "50311843334",
     "at": "2026-12-18T15:31:03+00:00"
+  },
+  {
+    "day": "2026-12-19",
+    "folder": "2026-12-19_064322",
+    "topic": "Categorizing your financial goals by timeline",
+    "template": "arches",
+    "hook": "Not all money goals are the same",
+    "content_type": "simple explainer",
+    "hook_style": "bold clear statement",
+    "topic_area": "financial goals and planning",
+    "angle": "educational",
+    "slot": "midday",
+    "post_time": "12:30",
+    "local_day": "2026-12-19",
+    "format": "carousel",
+    "media_id": "18166609462500663",
+    "forced": false,
+    "run_id": "50455359332",
+    "at": "2026-12-19T07:01:06+00:00"
   }
 ]
