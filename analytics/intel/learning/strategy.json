@@ -153,9 +153,9 @@
   },
   "feed": {
    "recent": 0.6,
-   "before": 0.8,
-   "change": 0.75,
-   "direction": "declining"
+   "before": 0.4,
+   "change": 1.5,
+   "direction": "improving"
   }
  },
  "winners": [
@@ -211,5 +211,5 @@
   }
  ],
  "explore_share": 0.33,
- "updated": "2026-12-19T08:08:40+00:00"
+ "updated": "2026-12-19T09:08:52+00:00"
 }
