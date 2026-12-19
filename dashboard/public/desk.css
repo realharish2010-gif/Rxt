@@ -174,7 +174,14 @@ body.app .page-head h1 {
 }
 body.app .page-head h1 em { color: var(--gold); font-size: 1.06em; letter-spacing: -0.02em; }
 body.app .page-head p, body.app .page-head p.muted { color: #b2bbb3; font-size: 16.5px; line-height: 1.5; max-width: 54ch; }
-body.app .page-head::before { background: rgba(242, 201, 76, 0.07); inset: -10% -4%; }
+/* the engraved money lines fade out before the edges of the page column, so no edge shows */
+body.app .page-head::before {
+  background: rgba(242, 201, 76, 0.07); inset: -10% -4%;
+  -webkit-mask: url("/contours.svg") center / cover no-repeat, radial-gradient(ellipse 52% 58% at 50% 46%, #000 35%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask: url("/contours.svg") center / cover no-repeat, radial-gradient(ellipse 52% 58% at 50% 46%, #000 35%, transparent 100%);
+  mask-composite: intersect;
+}
 body.app .page-head::after { right: 0; bottom: 34px; color: rgba(242, 201, 76, 0.07); font-size: clamp(140px, 17vw, 280px); }
 body.app .page-head > .btn, body.app .page-head > div:not(:first-child):not([aria-hidden]) { position: relative; z-index: 3; }
 body.app .page-head > .ph-hands { width: min(110%, 1500px); top: 50%; }
@@ -230,19 +237,11 @@ body.app .page-head .ph-hello {
 }
 .ph-hello i { font-style: normal; display: inline-block; color: var(--gold); animation: hello-spin 6s linear infinite; }
 @keyframes hello-spin { to { transform: rotate(360deg); } }
-/* the aura: a soft glow behind the title that follows the mouse */
-.ph-aura { display: none; }
-body.app .page-head > .ph-aura {
-  display: block; position: absolute; z-index: -1; pointer-events: none; left: 30%; top: 46%; width: min(80vw, 1100px); aspect-ratio: 2;
-  transform: translate3d(calc(-50% + var(--ax, 0px)), calc(-50% + var(--ay, 0px)), 0);
-}
-body.app .page-head > .ph-aura i {
-  position: absolute; inset: 0; border-radius: 50%;
-  background: radial-gradient(closest-side at 40% 50%, rgba(61, 187, 132, 0.2), transparent), radial-gradient(closest-side at 64% 56%, rgba(242, 201, 76, 0.16), transparent);
-  animation: aura 10s ease-in-out infinite alternate;
-}
-/* the Overview bottle keeps its place on the right */
-body.app #page .page-head > .sig3d { top: clamp(10px, 2vw, 30px); bottom: 70px; z-index: 1; }
+/* no glow behind the title: it was cut off at the edges of the page column, so you could see where it started.
+   The page's own light comes from the soft orbs, which have no edges. */
+.ph-aura, body.app .page-head > .ph-aura { display: none !important; }
+/* the Overview pill bottle is retired; the title gets the full width */
+body.app #page .page-head > .sig3d, .sig3d { display: none !important; }
 body.app .page-head .ph3d { left: -10px; }
 
 /* declassified titles (Lando): bars per word wipe away and leave the type */
@@ -552,7 +551,7 @@ body.app ::-webkit-scrollbar-thumb { background: rgba(242, 201, 76, 0.35); borde
 
 /* ================================================================ 13. less motion, print */
 @media (prefers-reduced-motion: reduce) {
-  .orbs i::before, .ph-marquee > span, .tk-track, .ph-seal svg, .app-foot-track, .ph-aura i, .rc-time .rc-c { animation: none !important; }
+  .orbs i::before, .ph-marquee > span, .tk-track, .ph-seal svg, .app-foot-track, .rc-time .rc-c { animation: none !important; }
   body.app .wbars .bw { color: inherit !important; }
   body.app .wbars .bw::after, .shutter, .cursor-ring, .coin-fx, .stamp-fx { display: none !important; }
   .app-foot-sign { clip-path: none; }
