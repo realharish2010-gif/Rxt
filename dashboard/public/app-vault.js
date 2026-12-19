@@ -107,6 +107,38 @@
     a.addEventListener("mouseenter", function () { scramble(a); });
   });
 
+  // ------------------------------------------------------------ 2b. optional light mode (cream paper)
+  // A round switch in the header turns the desk light or dark. The choice is kept in this browser only
+  // (localStorage "rxt-desk-theme"); loader.js applies it before the page paints. Nothing is sent anywhere.
+  var THEME_KEY = "rxt-desk-theme";
+  var headEnd = header && header.querySelector(".header-end");
+  if (headEnd) {
+    var modeBtn = document.createElement("button");
+    modeBtn.type = "button";
+    modeBtn.className = "desk-mode app-only";
+    modeBtn.innerHTML = '<i aria-hidden="true"></i><span class="sr-only"></span>';
+    var meBox = headEnd.querySelector("#me");
+    headEnd.insertBefore(modeBtn, meBox || headEnd.firstChild);
+    var isLight = function () { return root.getAttribute("data-desk") === "light"; };
+    var labelMode = function () {
+      var text = isLight() ? "Switch to dark mode" : "Switch to light mode";
+      modeBtn.setAttribute("aria-label", text);
+      modeBtn.title = text;
+      modeBtn.setAttribute("aria-pressed", isLight() ? "true" : "false");
+      modeBtn.lastChild.textContent = text;
+    };
+    labelMode();
+    modeBtn.addEventListener("click", function () {
+      var light = !isLight();
+      root.classList.add("desk-switching");
+      if (light) root.setAttribute("data-desk", "light"); else root.removeAttribute("data-desk");
+      try { window.localStorage.setItem(THEME_KEY, light ? "light" : "dark"); } catch (e) {}
+      labelMode();
+      clearTimeout(modeBtn._t);
+      modeBtn._t = setTimeout(function () { root.classList.remove("desk-switching"); }, 600);
+    });
+  }
+
   // ------------------------------------------------------------ 3. the shutter
   var shutter = el("div", "shutter", "");
   var bars = "";
