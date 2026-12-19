@@ -114,13 +114,39 @@ class GraphError(Exception):
         super().__init__(self.err.get("message", "Instagram API error"))
 
     @property
+    def paused(self):
+        """True when no call was made because Instagram asked us to slow down (fix 9)."""
+        return bool(self.err.get("paused"))
+
+    @property
     def permission(self):
         code = self.err.get("code")
         msg = self.err.get("message", "").lower()
         return code in (10, 190) or (isinstance(code, int) and 200 <= code < 300) or "permission" in msg
 
 
+# The weekly recap reads Instagram once a week and can't wait for a pause to end, so it sets this
+# (weekly.run); everything else respects the pause.
+IGNORE_PAUSE = False
+
+
+def instagram_paused_until():
+    """When Instagram last limited us, the intelligence layer stops calling it for 6 hours
+    (intel/collect.py, analytics/intel/freshness.json). The time that pause ends, or None."""
+    try:
+        p = json.loads((DIR / "intel" / "freshness.json").read_text())["sources"]["instagram"].get("paused_until")
+        return p if p and now() < dt.datetime.fromisoformat(p) else None
+    except Exception:
+        return None
+
+
 def graph_get(path, **params):
+    # Harish (2026-12-19, fix 9): the pause used to protect only intel; Learn, the view tracking and
+    # the competitor research kept calling Instagram while it was limiting the account
+    until = None if IGNORE_PAUSE else instagram_paused_until()
+    if until:
+        raise GraphError({"message": f"not asked: Instagram asked us to slow down, so calls wait until {until}",
+                          "paused": True})
     params["access_token"] = os.environ["IG_TOKEN"]
     r = requests.get(f"{GRAPH}/{path}", params=params, timeout=30)
     try:
@@ -262,7 +288,9 @@ def sync(classify=None):
         except Exception as e:  # view tracking must never cost this run its carousel measurements
             print(f"::warning::Reel view tracking failed: {e}")
     except GraphError as e:
-        if any(x in str(e.err).lower() for x in ("api access blocked", "action is blocked", "5258005", "2207051")):
+        if e.paused:
+            status = f"Measuring waits: {e}"
+        elif any(x in str(e.err).lower() for x in ("api access blocked", "action is blocked", "5258005", "2207051")):
             status = ("Instagram is temporarily blocking this account's API activity (not a permissions "
                       f"problem); measuring resumes once the block lifts. Instagram said: {e}")
         elif e.permission:

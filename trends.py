@@ -558,6 +558,9 @@ def competitor_posts(usernames, errors, store=None):
             d = ig_get(uid, fields=f"business_discovery.username({name})"
                                    f"{{username,followers_count,media.limit(30){{{MEDIA_FIELDS}}}}}")
         except learning.GraphError as e:
+            if e.paused:  # fix 9: Instagram is limiting us, so no account is looked up now
+                errors.append(f"Competitors: {e}")
+                break
             errors.append(f"Competitor @{name}: {e}"
                           + (" (needs a business/creator account and a token with instagram_basic "
                              "+ pages_read_engagement)" if e.permission else ""))

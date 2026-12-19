@@ -405,6 +405,7 @@ def leaning():
 
 
 def run():
+    learning.IGNORE_PAUSE = True  # once a week: the recap reads its numbers even during a pause (fix 9)
     start, end = week_bounds()
     path = DIR / f"{end.isoformat()}.md"
     force = os.environ.get("FORCE", "").lower() in ("1", "true", "yes")
