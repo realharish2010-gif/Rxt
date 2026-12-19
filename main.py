@@ -646,6 +646,11 @@ def make_reel(history, chosen, why, slot, post_time, local, opportunity=None):
             print(f"::warning::Could not record the opportunity in meta.json ({e})")
     (outdir / "script.json").write_text(json.dumps(data, indent=2, ensure_ascii=False))
     tags = {d: chosen[d] for d in learning.DIMENSIONS}
+    if chosen.get("restyle"):
+        # Harish (2026-12-19, fix 21): a Reel remade in another style kept the carousel plan's labels
+        # (content type, topic area, hook style), mixing them into Reel learning. It is logged like
+        # every other Reel instead (the brief Claude reads is unchanged)
+        tags.update(content_type="worked example with numbers", hook_style=None, topic_area=None)
     tags.update(angle=chosen["angle"], format="reel", hook=data["scenes"][0]["say"], local_day=local)
     if chosen.get("promo_angle"):
         tags["promo_angle"] = chosen["promo_angle"]

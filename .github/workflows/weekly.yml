@@ -34,6 +34,7 @@ permissions:
 jobs:
   recap:
     runs-on: ubuntu-latest
+    timeout-minutes: 30  # fix 21: GitHub's default is 6 hours; Learn + the recap's Instagram reads
     steps:
       - uses: actions/checkout@v4
         with:

@@ -158,6 +158,7 @@ jobs:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          PYTHONUNBUFFERED: "1"  # log lines arrive as they happen, with real times
       - name: Refresh news, search trends and similar accounts
         if: steps.due.outputs.slot != ''
         continue-on-error: true  # never block a post if a feed or Instagram fails
@@ -169,6 +170,7 @@ jobs:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          PYTHONUNBUFFERED: "1"
       # Generate runs Blender/web scene code Claude wrote, so it gets no git credentials: the token
       # that starts the render helpers goes to a private file that main.py reads and deletes first
       - name: Hand the render helpers' token to the Reel step
@@ -193,6 +195,7 @@ jobs:
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           MUSIC_KEY: ${{ secrets.MUSIC_KEY }}  # unlocks Harish's music tracks in assets/music/ (music_library.py)
           REEL_MODEL: ${{ vars.REEL_MODEL }}  # opus or sonnet, set on the dashboard; the other is the retry
+          PYTHONUNBUFFERED: "1"
           # (the render helpers' token comes from the step above, never as an env var here)
       - name: Stop anything the Reel step left running
         if: always() && steps.due.outputs.slot != ''

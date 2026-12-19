@@ -17,6 +17,7 @@ permissions:
 jobs:
   publish:
     runs-on: ubuntu-latest
+    timeout-minutes: 75  # fix 21: GitHub's default is 6 hours; upload + processing (up to ~20 min, twice if Instagram refuses the file and it is made smaller) + Facebook/YouTube (25)
     # same line as the calendar's posting job (job level there too), so two posts never overlap
     concurrency:
       group: carousel
