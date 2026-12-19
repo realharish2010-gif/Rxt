@@ -178,11 +178,12 @@
       if (items.length >= 7) return;
       var l = t.querySelector(".label"), v = t.querySelector(".value");
       var lt = l && clean(l.textContent), vt = v && clean(v.textContent);
-      if (lt && vt && vt.length <= 24) items.push('<span class="tk-l">' + esc(lt) + '</span><span class="tk-v">' + esc(vt) + "</span>");
+      if (lt && vt && vt.length <= 24 && !/^[\u2014\u2013-]+$/.test(vt)) items.push('<span class="tk-l">' + esc(lt) + '</span><span class="tk-v">' + esc(vt) + "</span>");
     });
     if (items.length < 2) items = (NAMES[name] || NAMES.overview).map(function (x) { return '<span class="tk-v">' + esc(x) + "</span>"; });
     return items;
   }
+  var settled = typeof WeakSet === "function" ? new WeakSet() : { has: function () { return true; }, add: function () {} };
   var SEAL_TEXT = "RXT FINANCIAL HEALTH CLINIC · MARKETING DESK · ";
   function extras() {
     if (!inApp()) return;
@@ -215,6 +216,8 @@
       head.appendChild(tk);
       head.classList.add("has-ticker");
     }
+    // numbers count up when a page opens: read them again once they have settled
+    if (!settled.has(head)) { settled.add(head); setTimeout(extras, 1900); }
     if (name !== "overview" && !head.querySelector(":scope > .ph-seal")) {
       var seal = document.createElement("span");
       seal.className = "ph-seal";

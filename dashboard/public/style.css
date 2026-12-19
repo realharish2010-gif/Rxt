@@ -2061,6 +2061,7 @@ body.app .thumb .fmt.badge.warn { color: var(--gold); }
 /* --- the closing card (Lando's footer): a rounded ink card with a tab on top, a slow marquee, the signature */
 .app-foot { display: none; }
 body.app .app-foot { display: block; position: relative; z-index: 2; max-width: 1280px; margin: 0 auto; padding: 34px var(--gutter) 28px; }
+body.app #page { padding-bottom: 48px; }
 .app-foot-card {
   --card: #121c17;
   position: relative; overflow: visible; border-radius: 26px; background: var(--card); color: var(--chalk);
@@ -2083,8 +2084,8 @@ body.app .app-foot { display: block; position: relative; z-index: 2; max-width: 
 .app-foot.in .app-foot-track { animation-play-state: running; }
 @keyframes foot-marquee { to { transform: translateX(-50%); } }
 .app-foot-sign {
-  position: absolute; left: 50%; top: 4px; transform: translate(-50%, 0) rotate(-8deg);
-  font: 400 clamp(84px, 10vw, 150px)/1 var(--script); color: rgba(242, 201, 76, 0.9); text-shadow: 0 3px 0 rgba(5, 9, 7, 0.5);
+  position: absolute; z-index: 1; right: 5%; top: -0.5em; transform: rotate(-8deg);
+  font: 400 clamp(70px, 7vw, 110px)/1 var(--script); color: rgba(242, 201, 76, 0.9); text-shadow: 0 3px 0 rgba(5, 9, 7, 0.5);
   clip-path: inset(-20% 100% -20% -5%); pointer-events: none;
 }
 .app-foot.seen .app-foot-sign { animation: in-write 1.6s cubic-bezier(0.45, 0, 0.2, 1) 0.3s forwards; }
@@ -2229,3 +2230,6 @@ body.app #page .post-card.tilting .thumb::after { opacity: 1; }
 /* --- landing fixes: headings stay readable where the capsule passes behind them, and over the orbit */
 .routine-head h2, .label-copy h2 { text-shadow: 0 0 18px rgba(210, 217, 207, 0.95), 0 0 42px rgba(210, 217, 207, 0.8); }
 .chapter--cta .cta-title em { text-shadow: 0 0 22px rgba(18, 28, 23, 0.95), 0 0 46px rgba(18, 28, 23, 0.85); }
+/* the hero lens stays under the 3D capsule: the hero chapter no longer forms its own layer, so the lens (z 0)
+   sits below the capsule (z 1) while the hero words (z 1, later in the page) stay in front of it */
+.chapter--hero { z-index: auto; }
