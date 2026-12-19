@@ -245,6 +245,9 @@ def total_score(f):
     return round(num / den, 1) if den else None
 
 
+IDEAS_RETRY_HOURS = 6  # a failed Reel ideas step is retried this often (fix 13)
+
+
 def refresh(force=False):
     s = settings()
     cat = store.load(FORMATS)
@@ -252,8 +255,14 @@ def refresh(force=False):
     last = cat.get("researched_at")
     if not force and last and store.now() - dt.datetime.fromisoformat(last) < dt.timedelta(hours=s["every_hours"]):
         print(f"Trend research is fresh (last {last}); next in {s['every_hours']} h")
-        if store.load(OPPS).get("generated_for") != last:  # the ideas step failed last time: retry only that
-            opportunities(cat)
+        opp = store.load(OPPS)
+        if opp.get("generated_for") != last:  # the ideas step failed last time: retry only that
+            # Harish (2026-12-19, fix 13): at most once every 6 hours, not one AI call every hour
+            tried = opp.get("ideas_tried_at")
+            if tried and store.now() - dt.datetime.fromisoformat(tried) < dt.timedelta(hours=IDEAS_RETRY_HOURS):
+                print(f"The Reel ideas step failed at {tried}; it tries again {IDEAS_RETRY_HOURS} h after that")
+            else:
+                opportunities(cat)
         return
     from . import ai
     if not os.environ.get("GEMINI_API_KEY") and not ai.claude_ready()[0]:
@@ -392,9 +401,11 @@ Return ONLY JSON: {{"<format id>": {{"title": "...", "adaptation": "<how RXT doe
 "hooks": ["...", "...", "..."], "script": ["<on-screen line or beat>", "..."], "direction": "<visual and editing
 direction that works in any of our styles, max 40 words>", "caption": "...", "cta": "...",
 "fits_genres": ["<genre id>", "..."], "shareability_note": "<max 15 words>"}}}}"""
+    opp["ideas_tried_at"] = store.iso()  # when a failure may be retried (refresh, fix 13)
     try:
         got = gemini_json(prompt, lambda d: isinstance(d, dict), step="ideas")
     except Exception as e:
+        store.save(OPPS, opp)
         store.mark("opportunities", False, str(e))
         return
     for fid, o in (got or {}).items():
