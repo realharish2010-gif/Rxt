@@ -1,48 +1,64 @@
-/* RXT Marketing desk, signed-in pages, round 7: "The night desk"
-   A complete overhaul of the pages you see after signing in, built from the landonorris.com and skylrk.com study
-   (rxt-website/lando-analysis.md): a dark floating world with soft colour orbs and grain (SKYLRK), a fixed side rail
-   with numbered links and corner chrome, giant mixed-type chapter titles, declassified bar reveals, caution-tape
-   tickers, shutter transitions and a footer card (Lando). Loaded after style.css; landing page untouched.
+/* RXT Marketing desk, signed-in pages, round 7: "The night desk", refined
+   Built from the landonorris.com and skylrk.com study (rxt-website/lando-analysis.md), then put on a strict system
+   after a design review found the boxes read as generic. The root causes, and the rule that replaces each:
+   1. Every container was the same translucent glass with a gold-to-green gradient rim and a huge soft shadow, so
+      nothing had a level and boxes sat inside boxes of the same weight.
+      Rule: three solid surfaces (s1 card, s2 inset, s3 hover/active), one hairline border, no gradient rims.
+   2. Corners were big and the same at every level (26, 20, 18, 14, 12px), which makes everything look inflated.
+      Rule: 12px for cards, 8px for anything inside a card, 6px for small marks. Inner corners are always smaller.
+   3. Glow everywhere: gradient buttons with halos, gradient-filled numbers, gradient-tinted callouts and slots.
+      Rule: flat fills. Gold is kept for the one main action, the current tab and data that needs it.
+   4. Too many type voices inside small boxes (wide uppercase display, italic serif numbers, tracked caps).
+      Rule: card titles in plain Inter, numbers in Archivo with tabular figures; the display and serif faces stay
+      in the page titles where they have room.
+   5. Muddy contrast from see-through boxes over moving colour.
+      Rule: boxes are opaque; the orbs only show in the gaps between them.
+   The playful pieces stay: the shutter, the marquee, the tape, the seal, the clock, the coins and the "rxt" egg.
    Only the look changes: every element, id, class and handler is the one app.js draws. The extra pieces come from
    app-vault.js, are aria-hidden and can't be clicked. People who ask for less motion get still versions. */
 
-/* ================================================================ 1. the world */
-html:has(body.app) { background: #050a07; }
+/* ================================================================ 1. the system */
+html:has(body.app) { background: #0a0f0c; }
 body.app {
-  --world: #050a07;
-  --glass: rgba(20, 31, 25, 0.78);
-  --glass-2: rgba(28, 42, 35, 0.86);
-  --rim: rgba(228, 233, 225, 0.08);
-  --rail: 252px;
+  --world: #0a0f0c;
+  --s1: #111814;
+  --s2: #151d18;
+  --s3: #1c2620;
+  --edge: rgba(232, 238, 230, 0.08);
+  --edge-2: rgba(232, 238, 230, 0.13);
+  --edge-3: rgba(232, 238, 230, 0.22);
+  --r-card: 12px;
+  --r-in: 8px;
+  --r-mark: 6px;
   /* back to the ink roles the components were first drawn for */
   --bg: transparent;
   --text: #e8ece5;
-  --text-2: #d3dad0;
-  --muted: #9aa49c;
-  --dim: #6f7b73;
-  --line: rgba(228, 233, 225, 0.09);
-  --line-2: rgba(228, 233, 225, 0.17);
-  --line-3: rgba(228, 233, 225, 0.32);
-  --surface: #131e18;
-  --surface-2: #1a2821;
-  --field: rgba(5, 10, 7, 0.55);
-  --wash: rgba(228, 233, 225, 0.025);
-  --wash-2: rgba(228, 233, 225, 0.06);
-  --wash-3: rgba(228, 233, 225, 0.1);
+  --text-2: #cfd6cc;
+  --muted: #929d95;
+  --dim: #6b766e;
+  --line: var(--edge);
+  --line-2: var(--edge-2);
+  --line-3: var(--edge-3);
+  --surface: var(--s1);
+  --surface-2: var(--s2);
+  --field: #0d1310;
+  --wash: rgba(232, 238, 230, 0.025);
+  --wash-2: rgba(232, 238, 230, 0.05);
+  --wash-3: rgba(232, 238, 230, 0.08);
   --accent: var(--gold);
   --accent-ink: var(--ink);
   --accent-soft: rgba(242, 201, 76, 0.1);
   --accent-line: rgba(242, 201, 76, 0.45);
   --good: #6fd3a4;
-  --good-bg: rgba(61, 187, 132, 0.12);
+  --good-bg: rgba(61, 187, 132, 0.1);
   --warn: #f2c94c;
-  --warn-bg: rgba(242, 201, 76, 0.11);
+  --warn-bg: rgba(242, 201, 76, 0.09);
   --bad: #ff8f80;
-  --bad-bg: rgba(255, 143, 128, 0.1);
+  --bad-bg: rgba(255, 143, 128, 0.09);
   --bad-ink: #1a0603;
   --bad-2: #ffa79b;
   --info: #a8c8e6;
-  --info-bg: rgba(168, 200, 230, 0.1);
+  --info-bg: rgba(168, 200, 230, 0.09);
   --bar: #bfc7bb;
   --solid: var(--gold);
   --solid-ink: var(--ink);
@@ -53,7 +69,7 @@ body.app {
   background: transparent;
   color: var(--text);
 }
-/* each page tints the world its own colour */
+/* each page tints the world its own colour (only in the gaps, behind the boxes) */
 body.app[data-route="new"], body.app[data-route="queue"] { --hue: rgba(242, 201, 76, 0.42); }
 body.app[data-route="posts"], body.app[data-route="styles"], body.app[data-route="music"] { --hue: rgba(64, 196, 186, 0.42); }
 body.app[data-route="analytics"], body.app[data-route="learning"], body.app[data-route="trends"] { --hue: rgba(242, 160, 76, 0.38); }
@@ -62,111 +78,86 @@ body.app[data-route="reports"], body.app[data-route="slots"], body.app[data-rout
 
 /* the orbs (SKYLRK): three soft lights drifting behind everything, leaning toward the mouse */
 .orbs { display: none; }
-body.app .orbs { display: block; position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+body.app .orbs { display: block; position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; opacity: 0.55; }
 .orbs i { position: absolute; display: block; width: 70vmax; height: 70vmax; transform: translate3d(calc(var(--ox, 0px) * var(--d, 1)), calc(var(--oy, 0px) * var(--d, 1)), 0); }
 .orbs i::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--g); animation: orb-drift 24s ease-in-out infinite alternate; transition: background 1.6s var(--ease); }
-.orbs i:nth-child(1) { --d: 1; left: -18vmax; top: -30vmax; --g: radial-gradient(closest-side, rgba(61, 187, 132, 0.34), transparent); }
-.orbs i:nth-child(2) { --d: -0.7; right: -26vmax; bottom: -34vmax; --g: radial-gradient(closest-side, rgba(242, 201, 76, 0.22), transparent); }
-.orbs i:nth-child(3) { --d: 1.6; left: 34%; top: 18%; width: 54vmax; height: 54vmax; opacity: 0.6; --g: radial-gradient(closest-side, var(--hue), transparent); }
+.orbs i:nth-child(1) { --d: 1; left: -18vmax; top: -30vmax; --g: radial-gradient(closest-side, rgba(61, 187, 132, 0.3), transparent); }
+.orbs i:nth-child(2) { --d: -0.7; right: -26vmax; bottom: -34vmax; --g: radial-gradient(closest-side, rgba(242, 201, 76, 0.18), transparent); }
+.orbs i:nth-child(3) { --d: 1.6; left: 34%; top: 18%; width: 54vmax; height: 54vmax; opacity: 0.5; --g: radial-gradient(closest-side, var(--hue), transparent); }
 .orbs i:nth-child(2)::before { animation-duration: 31s; animation-direction: alternate-reverse; }
 .orbs i:nth-child(3)::before { animation-duration: 19s; }
 @keyframes orb-drift { from { transform: translate(-4%, 3%) scale(0.94); } to { transform: translate(5%, -4%) scale(1.08); } }
-body.app .contours { background: rgba(242, 201, 76, 0.05); }
-body.app .grain { opacity: 0.08; }
+body.app .contours { background: rgba(242, 201, 76, 0.04); }
+body.app .grain { opacity: 0.06; }
 
-/* ================================================================ 2. the side rail (wide screens) */
-@media (min-width: 1101px) {
-  body.app .page { padding-left: var(--rail); }
+/* ================================================================ 2. the header: a top bar and a row of tabs (laptops and up) */
+@media (min-width: 901px) {
   body.app .header {
-    position: fixed; top: 0; left: 0; bottom: 0; width: var(--rail); height: auto; z-index: 60;
-    display: flex; flex-direction: column; align-items: stretch; gap: 0;
-    padding: 26px 16px 18px; grid-template-columns: none;
-    background: linear-gradient(180deg, rgba(8, 14, 11, 0.9), rgba(5, 9, 7, 0.95));
-    -webkit-backdrop-filter: blur(18px) saturate(130%); backdrop-filter: blur(18px) saturate(130%);
-    border-right: 1px solid rgba(242, 201, 76, 0.1); border-bottom: 0; box-shadow: none !important;
+    height: auto; grid-template-columns: auto auto 1fr auto; grid-template-rows: 58px 44px; align-items: center; gap: 0 20px;
+    background: rgba(10, 15, 12, 0.9); -webkit-backdrop-filter: blur(14px) saturate(130%); backdrop-filter: blur(14px) saturate(130%);
+    border-bottom: 1px solid var(--edge); box-shadow: none !important;
   }
-  body.app .logo { justify-self: auto; padding: 0 10px; margin-bottom: 14px; }
-  body.app .logo-mark { height: 34px; }
+  body.app .logo { grid-column: 1; grid-row: 1; }
+  body.app .logo-mark { height: 28px; }
+  body.app .header-end { grid-column: 4; grid-row: 1; }
   body.app #site-nav {
-    flex: 1 1 auto; min-height: 0; flex-direction: column; align-items: stretch; justify-self: auto; gap: 2px;
-    margin: 8px -4px 0; padding: 4px; overflow-y: auto; scrollbar-width: none; counter-reset: rail;
-    background: none; box-shadow: none; border-radius: 0;
+    grid-column: 1 / -1; grid-row: 2; justify-self: stretch; align-self: stretch; align-items: stretch; gap: 2px;
+    margin: 0 calc(var(--gutter) * -1); padding: 0 var(--gutter); border-top: 1px solid var(--edge);
+    overflow-x: auto; overflow-y: hidden; scrollbar-width: none; overscroll-behavior-x: contain;
+    -webkit-mask: linear-gradient(90deg, transparent, #000 var(--gutter), #000 calc(100% - var(--gutter)), transparent);
+    mask: linear-gradient(90deg, transparent, #000 var(--gutter), #000 calc(100% - var(--gutter)), transparent);
   }
   body.app #site-nav::-webkit-scrollbar { display: none; }
   body.app #site-nav a {
-    counter-increment: rail; flex: none; height: 35px; padding: 0 12px 0 10px; gap: 12px; justify-content: flex-start;
-    border-radius: 12px; font: 500 14.5px/1 var(--sans); color: #a3ada5;
-    transition: color 0.25s var(--ease), background-color 0.3s var(--ease), padding 0.35s var(--spring);
+    flex: none; height: auto; padding: 0 12px; border-radius: 0;
+    font: 500 13.5px/1 var(--sans); letter-spacing: -0.005em; color: var(--muted);
+    transition: color 0.2s var(--ease), background-color 0.2s var(--ease);
   }
-  body.app #site-nav a::before {
-    content: counter(rail, decimal-leading-zero); flex: none; width: 20px;
-    font: 600 10px/1 var(--sans); letter-spacing: 0.14em; color: rgba(242, 201, 76, 0.5); transition: color 0.25s var(--ease);
+  body.app #site-nav a:hover { color: var(--chalk); background: rgba(232, 238, 230, 0.035); }
+  body.app #site-nav a.active { color: var(--chalk); font-weight: 600; }
+  /* the tabs fall into four groups, with a thin rule between them */
+  body.app #site-nav a[data-page="genres"], body.app #site-nav a[data-page="analytics"], body.app #site-nav a[data-page="runs"] { margin-left: 17px; }
+  body.app #site-nav a[data-page="genres"]::before, body.app #site-nav a[data-page="analytics"]::before, body.app #site-nav a[data-page="runs"]::before {
+    content: ""; position: absolute; left: -10px; top: 50%; width: 1px; height: 16px; transform: translateY(-50%); background: var(--edge-2);
   }
-  body.app #site-nav a::after {
-    display: block; content: "→"; position: absolute; left: auto; right: 12px; top: 50%; bottom: auto; width: auto; height: auto;
-    background: none; transform: translate(-8px, -50%); opacity: 0; font-size: 14px; color: var(--gold);
-    transition: transform 0.35s var(--spring), opacity 0.25s ease;
-  }
-  body.app #site-nav a:hover:not(.active) { background: rgba(228, 233, 225, 0.05); color: var(--chalk); padding-left: 16px; }
-  body.app #site-nav a:hover:not(.active)::after { opacity: 1; transform: translate(0, -50%); }
-  body.app #site-nav a:hover::before { color: var(--gold); }
-  body.app #site-nav a.active {
-    color: var(--ink); font-weight: 650;
-    background: linear-gradient(100deg, var(--gold-2), var(--gold) 60%, #e0b43a);
-    box-shadow: 0 10px 26px -12px rgba(242, 201, 76, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.5);
-  }
-  body.app #site-nav a.active::before { color: rgba(12, 20, 16, 0.55); }
-  body.app #site-nav a.active::after { content: ""; opacity: 1; right: 14px; width: 7px; height: 7px; border-radius: 50%; background: var(--ink); transform: translateY(-50%); animation: rail-dot 1.8s ease-in-out infinite; }
-  @keyframes rail-dot { 50% { transform: translateY(-50%) scale(0.5); opacity: 0.4; } }
-  body.app .nav-ink { display: none !important; }
-  body.app #site-nav .nav-count { margin-left: auto; margin-right: 18px; }
-  body.app #site-nav a.active .nav-count { background: var(--ink); color: var(--gold); margin-right: 18px; }
-  body.app .header-end { justify-self: auto; flex-direction: column; align-items: stretch; gap: 10px; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); }
-  body.app .me { flex-wrap: wrap; gap: 8px 10px; }
-  body.app .me .who { flex: 1 1 100%; }
-  body.app .me .name { max-width: none; color: var(--chalk); font-weight: 600; }
-  body.app .me .btn { flex: 1; border-radius: 999px; }
-  /* the rail's own reading-progress line, on its right edge */
+  /* the gold line under the current tab slides between tabs (motion.js) */
+  body.app .nav-ink { display: block; top: auto; bottom: 0; height: 2px; border-radius: 2px 2px 0 0; background: var(--gold); box-shadow: none; }
+  body.app #site-nav .nav-count { margin-left: 7px; }
+  /* reading progress: a thin line along the bottom of the header */
   body.app .header::after {
-    content: ""; position: absolute; top: 0; right: -1px; width: 2px; height: calc(100% * var(--sp, 0));
-    background: linear-gradient(180deg, var(--green-lift), var(--gold)); box-shadow: 0 0 14px rgba(242, 201, 76, 0.6); pointer-events: none;
+    content: ""; position: absolute; left: 0; bottom: -1px; height: 1px; width: calc(100% * var(--sp, 0));
+    background: var(--gold); opacity: 0.7; pointer-events: none;
   }
-  /* the shutter only covers the page, not the rail */
-  body.app .shutter { left: var(--rail); }
+  body.app .me { gap: 10px; }
+  body.app .me .name { color: var(--chalk); font-weight: 600; }
   body.app #page::before { display: none !important; }
 }
+@media (min-width: 901px) and (max-width: 1240px) {
+  body.app .header { grid-template-columns: auto auto 1fr auto; gap: 0 16px; }
+  body.app #site-nav a { padding: 0 10px; font-size: 13px; }
+  body.app .me .name { display: inline; }
+}
 
-/* the live clock under the logo (app-vault.js) */
+/* the live clock beside the logo (app-vault.js) */
 .rail-clock { display: none; }
-@media (min-width: 1101px) {
+@media (min-width: 901px) {
   body.app .rail-clock {
-    display: grid; gap: 7px; margin: 2px 2px 4px; padding: 12px 14px 11px; border-radius: 16px;
-    background: linear-gradient(160deg, rgba(242, 201, 76, 0.09), rgba(61, 187, 132, 0.05)); box-shadow: inset 0 0 0 1px rgba(242, 201, 76, 0.14);
+    grid-column: 2; grid-row: 1; display: flex; align-items: center; gap: 12px; padding-left: 20px; border-left: 1px solid var(--edge-2);
     pointer-events: none;
   }
-  .rc-time { display: flex; align-items: baseline; gap: 1px; font: 800 28px/1 var(--display); font-stretch: 118%; letter-spacing: -0.02em; color: var(--chalk); font-variant-numeric: tabular-nums; }
+  .rc-time { display: flex; align-items: baseline; gap: 1px; font: 700 17px/1 var(--display); font-stretch: 112%; letter-spacing: -0.01em; color: var(--chalk); font-variant-numeric: tabular-nums; }
   .rc-time .rc-d { display: inline-block; min-width: 0.62em; text-align: center; }
   .rc-time .rc-d.flip { animation: rc-flip 0.45s var(--spring); }
   .rc-time .rc-c { color: var(--gold); animation: rc-blink 1s steps(1) infinite; margin: 0 1px; }
-  .rc-time .rc-s { font-size: 15px; color: var(--gold); margin-left: 4px; }
-  .rc-sub { display: flex; flex-direction: column; align-items: flex-start; gap: 5px; white-space: nowrap; font: var(--caps); font-size: 9.5px; letter-spacing: 0.14em; text-transform: uppercase; color: #8f9a91; }
-  .rc-sub b { color: var(--green-lift); font-weight: 600; }
-  .rc-sub b::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-right: 6px; border-radius: 50%; background: var(--green-lift); box-shadow: 0 0 8px var(--green-lift); vertical-align: 1px; animation: rail-dot2 2s ease-in-out infinite; }
+  .rc-time .rc-s { font-size: 11px; color: var(--muted); margin-left: 4px; }
+  .rc-sub { display: flex; align-items: center; gap: 12px; white-space: nowrap; font: 500 12px/1 var(--sans); color: var(--muted); }
+  .rc-sub b { color: var(--green-lift); font-weight: 500; }
+  .rc-sub b::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-right: 6px; border-radius: 50%; background: var(--green-lift); vertical-align: 1px; animation: rail-dot2 2s ease-in-out infinite; }
   @keyframes rc-flip { from { transform: translateY(-40%) rotateX(80deg); opacity: 0; } to { transform: none; opacity: 1; } }
   @keyframes rc-blink { 50% { opacity: 0.2; } }
   @keyframes rail-dot2 { 50% { opacity: 0.35; } }
 }
-
-/* ================================================================ 3. the header on laptops (901-1100px): one glass pill */
-@media (min-width: 901px) and (max-width: 1100px) {
-  body.app .header { background: rgba(6, 11, 8, 0.86); border-bottom: 1px solid rgba(242, 201, 76, 0.1); }
-  body.app #site-nav { padding: 3px; border-radius: 999px; background: rgba(228, 233, 225, 0.05); box-shadow: inset 0 0 0 1px var(--rim); }
-  body.app #site-nav a { height: 30px; border-radius: 999px; }
-  body.app #site-nav a.active { color: var(--ink); font-weight: 600; }
-  body.app .nav-ink { top: 3px; bottom: auto; height: 30px; border-radius: 999px; background: var(--gold); box-shadow: 0 6px 18px -8px rgba(242, 201, 76, 0.7); }
-  body.app #site-nav a.active .nav-count { background: var(--ink); color: var(--gold); }
-}
-@media (max-width: 1100px) { body.app .shutter { left: 0; } }
+@media (min-width: 901px) and (max-width: 1100px) { .rc-sub { display: none; } }
 
 /* ================================================================ 4. the chapter title (every page head) */
 body.app #page { padding-top: 0; z-index: 2; }
@@ -182,9 +173,8 @@ body.app .page-head > div:first-child::before { color: var(--gold); letter-spaci
 body.app .page-head h1 {
   font-size: clamp(58px, 8.6vw, 156px); font-stretch: 125%; font-weight: 880; line-height: 0.83; letter-spacing: -0.035em;
   margin-bottom: 20px; max-width: 13ch; color: var(--chalk);
-  text-shadow: 0 30px 60px rgba(0, 0, 0, 0.45);
 }
-body.app .page-head h1 em { color: var(--gold); font-size: 1.06em; letter-spacing: -0.02em; text-shadow: 0 0 46px rgba(242, 201, 76, 0.35); }
+body.app .page-head h1 em { color: var(--gold); font-size: 1.06em; letter-spacing: -0.02em; }
 body.app .page-head p, body.app .page-head p.muted { color: #b2bbb3; font-size: 16.5px; line-height: 1.5; max-width: 54ch; }
 body.app .page-head::before { background: rgba(242, 201, 76, 0.07); inset: -10% -4%; }
 body.app .page-head::after { right: 0; bottom: 34px; color: rgba(242, 201, 76, 0.07); font-size: clamp(140px, 17vw, 280px); }
@@ -205,8 +195,7 @@ body.app .page-head > .ph-marquee {
 .ph-ticker { display: none; }
 body.app .page-head > .ph-ticker {
   display: block; position: absolute; z-index: 2; left: -2%; right: -2%; bottom: 14px; height: 40px; overflow: hidden; pointer-events: none;
-  transform: rotate(-1.2deg); background: linear-gradient(90deg, var(--gold), var(--gold-2) 50%, var(--gold));
-  box-shadow: 0 16px 34px -16px rgba(242, 201, 76, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  transform: rotate(-1.2deg); background: var(--gold);
 }
 body.app .page-head > .ph-ticker::before, body.app .page-head > .ph-ticker::after {
   content: ""; position: absolute; left: 0; right: 0; height: 4px; z-index: 1;
@@ -238,7 +227,7 @@ html.is-scrolling body.app .page-head > .ph-seal svg { animation-duration: 6s; }
 .ph-hello { display: none; }
 body.app .page-head .ph-hello {
   display: inline-flex; align-items: center; gap: 10px; margin: -6px 0 16px; padding: 7px 14px 7px 10px; border-radius: 999px;
-  font: 400 italic 19px/1 var(--serif); color: var(--chalk); background: rgba(228, 233, 225, 0.05); box-shadow: inset 0 0 0 1px var(--rim);
+  font: 400 italic 19px/1 var(--serif); color: var(--chalk); background: var(--s1); box-shadow: inset 0 0 0 1px var(--edge-2);
   pointer-events: none;
 }
 .ph-hello i { font-style: normal; display: inline-block; color: var(--gold); animation: hello-spin 6s linear infinite; }
@@ -270,136 +259,126 @@ body.app .bwrap { display: inline; }
 body.app .page-head h1.wbars-in .bw { transition: font-stretch 0.5s var(--spring), transform 0.5s var(--spring), color 0.01s linear calc(0.5s + var(--i, 0) * 0.07s); }
 body.app .page-head h1.wbars-in .bw:hover { font-stretch: 78%; }
 body.app .page-head h1.wbars-in em .bw:hover { font-stretch: 100%; transform: rotate(-7deg) translateY(-0.04em); }
-/* card headings do a little wave when you point at them */
-body.app .card-head h2.wbars-in:hover .bw { animation: word-wave 0.6s var(--spring) both; animation-delay: calc(var(--i) * 0.05s); }
-@keyframes word-wave { 40% { transform: translateY(-5px) rotate(-2deg); } }
 
-/* ================================================================ 5. numbers: a row of floating stat slabs */
+
+/* ================================================================ 5. numbers: a row of stat boxes */
 body.app .tiles, body.app[data-route="overview"] .tiles.ov-stats, body.app[data-route="analytics"] #an-body > .tiles:first-child {
-  margin: 0 0 22px; padding: 0; gap: 12px; border: 0; border-radius: 0; background: none; -webkit-mask: none; mask: none; overflow: visible;
+  margin: 0 0 16px; padding: 0; gap: 12px; border: 0; border-radius: 0; background: none; -webkit-mask: none; mask: none; overflow: visible;
 }
 body.app #page:has(> .tiles.ov-stats) > .page-head, body.app #page:has(> #an-body > .tiles:first-child) > .page-head { margin-bottom: 22px; }
 body.app .tile, body.app[data-route="overview"] .tiles.ov-stats > .tile, body.app[data-route="analytics"] #an-body > .tiles:first-child > .tile {
-  margin: 0; padding: 20px 22px 18px; border: 1px solid transparent; border-radius: 20px;
-  background: linear-gradient(160deg, var(--glass-2), var(--glass)) padding-box, linear-gradient(150deg, rgba(242, 201, 76, 0.26), var(--rim) 40%, rgba(61, 187, 132, 0.2)) border-box;
-  box-shadow: 0 26px 50px -36px rgba(0, 0, 0, 0.9);
-  transition: transform 0.5s var(--spring), box-shadow 0.4s var(--ease);
+  margin: 0; padding: 18px 20px; border: 1px solid var(--edge); border-radius: var(--r-card); background: var(--s1); box-shadow: none;
+  transition: border-color 0.2s var(--ease), background-color 0.2s var(--ease);
 }
-body.app .tile:hover { transform: translateY(-3px); box-shadow: 0 34px 60px -34px rgba(0, 0, 0, 0.95), 0 0 0 4px rgba(242, 201, 76, 0.06); }
-body.app .tile.tilting { transform: perspective(700px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-3px); transition: transform 0.12s linear, box-shadow 0.4s var(--ease); }
-body.app .tile .label { color: #8f9a91; }
-body.app .tile .value, body.app[data-route="overview"] .tiles.ov-stats .value { color: var(--chalk); font-stretch: 122%; }
+body.app .tile:hover { border-color: var(--edge-2); }
+body.app .tile .label { font: 500 12px/1.3 var(--sans); letter-spacing: 0; text-transform: none; color: var(--muted); }
+body.app .tile .value, body.app[data-route="overview"] .tiles.ov-stats .value { color: var(--chalk); font-stretch: 110%; font-variant-numeric: tabular-nums; }
 body.app[data-route="overview"] .tiles.ov-stats .value, body.app[data-route="analytics"] #an-body > .tiles:first-child .value:not(.value-text):not(.value-badge) {
-  font-size: clamp(42px, 4.4vw, 64px); background: linear-gradient(180deg, var(--chalk) 30%, var(--gold) 140%); -webkit-background-clip: text; background-clip: text; color: transparent;
+  font-size: clamp(34px, 3.2vw, 46px); letter-spacing: -0.02em; background: none; -webkit-background-clip: border-box; background-clip: border-box; color: var(--chalk);
 }
-body.app .tile .value .of { -webkit-text-fill-color: var(--muted); }
+body.app .tile .value .of { -webkit-text-fill-color: currentColor; color: var(--muted); }
+body.app .tile .sub, body.app .tile .muted { color: var(--muted); }
 
-/* ================================================================ 6. slabs (cards): dark glass with a gold-to-green rim */
+/* ================================================================ 6. cards: solid, one hairline, a quiet spotlight */
 body.app .card {
-  padding: 28px 30px; border: 1px solid transparent; border-radius: 26px;
-  background:
-    linear-gradient(170deg, var(--glass-2), var(--glass) 70%) padding-box,
-    linear-gradient(145deg, rgba(242, 201, 76, 0.3), var(--rim) 34%, var(--rim) 66%, rgba(61, 187, 132, 0.26)) border-box;
-  box-shadow: 0 40px 80px -50px rgba(0, 0, 0, 0.95), inset 0 1px 0 rgba(255, 255, 255, 0.04);
-  transition: box-shadow 0.45s var(--ease);
+  padding: 22px 24px; border: 1px solid var(--edge); border-radius: var(--r-card); background: var(--s1);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.35);
 }
-body.app .card.lit, body.app .card:focus-within { box-shadow: 0 46px 90px -50px rgba(0, 0, 0, 1), 0 0 0 4px rgba(242, 201, 76, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.05); }
+/* a faint light follows the pointer across the card you are on */
 body.app #page .card.lamp {
-  background:
-    radial-gradient(520px circle at var(--cx, -999px) var(--cy, -999px), rgba(242, 201, 76, 0.09), rgba(61, 187, 132, 0.04) 40%, transparent 70%) padding-box,
-    linear-gradient(170deg, var(--glass-2), var(--glass) 70%) padding-box,
-    radial-gradient(260px circle at var(--cx, -999px) var(--cy, -999px), rgba(242, 201, 76, 0.85), transparent 70%) border-box,
-    linear-gradient(145deg, rgba(242, 201, 76, 0.3), var(--rim) 34%, var(--rim) 66%, rgba(61, 187, 132, 0.26)) border-box;
+  background: radial-gradient(420px circle at var(--cx, -999px) var(--cy, -999px), rgba(242, 201, 76, 0.045), transparent 70%), var(--s1);
 }
-/* each card is numbered like a chapter: 01, 02, 03 */
-body.app #page { counter-reset: slab; }
-body.app .card-head { counter-increment: slab; padding-bottom: 16px; margin-bottom: 22px; border-bottom: 1px solid var(--line-2); }
-body.app .card-head h2 { font-family: var(--display); font-weight: 780; font-stretch: 120%; font-size: 16px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--chalk); gap: 12px; }
-body.app .card-head h2::before {
-  content: counter(slab, decimal-leading-zero); width: auto; height: auto; background: none; box-shadow: none; border-radius: 0;
-  font: 400 italic 22px/1 var(--serif); letter-spacing: 0; text-transform: none; color: var(--gold);
+body.app .card-head { padding-bottom: 14px; margin-bottom: 18px; border-bottom: 1px solid var(--edge); align-items: center; }
+body.app .card-head h2 { font: 600 15px/1.3 var(--sans); font-stretch: 100%; letter-spacing: -0.01em; text-transform: none; color: var(--chalk); gap: 10px; }
+body.app .card-head h2::before { display: none; }
+body.app .card-head .muted, body.app .card-head a { font-size: 13px; }
+body.app .card + .card { margin-top: 16px; }
+body.app .grid, body.app .stack { gap: 16px; }
+body.app .callout {
+  border-radius: var(--r-in); border: 1px solid var(--edge-2); background: var(--s2); box-shadow: inset 2px 0 0 var(--edge);
 }
-body.app .card + .card { margin-top: 20px; }
-body.app .grid, body.app .stack { gap: 20px; }
-body.app .callout { border-radius: 18px; border-color: var(--line); background: var(--tint, transparent); box-shadow: inset 3px 0 0 var(--edge); }
-body.app .callout.bad { background: linear-gradient(90deg, rgba(255, 143, 128, 0.12), rgba(255, 143, 128, 0.04)); }
-body.app .callout.warn { background: linear-gradient(90deg, rgba(242, 201, 76, 0.13), rgba(242, 201, 76, 0.04)); }
-body.app .slot { border-radius: 18px; background: rgba(5, 10, 7, 0.35); border-color: var(--line); transition: transform 0.45s var(--spring), border-color 0.3s var(--ease), background-color 0.3s var(--ease); }
-body.app .slot:hover { transform: translateY(-3px); border-color: var(--line-3); }
-body.app .slot.done { background: linear-gradient(160deg, rgba(61, 187, 132, 0.16), rgba(61, 187, 132, 0.05)); border-color: rgba(61, 187, 132, 0.32); }
-body.app .slot.now { background: linear-gradient(160deg, rgba(242, 201, 76, 0.16), rgba(242, 201, 76, 0.04)); }
-body.app .slot .slot-name { color: var(--chalk); }
-body.app table:not(.q-cal) th { color: #8f9a91; border-bottom: 1px solid var(--line-2); }
-body.app tbody tr:hover { background: rgba(242, 201, 76, 0.04); }
-body.app .run { border-bottom-color: var(--line); }
-body.app #draft { border-color: rgba(242, 201, 76, 0.4); }
+body.app .callout.bad { background: rgba(255, 143, 128, 0.07); border-color: rgba(255, 143, 128, 0.28); box-shadow: inset 2px 0 0 var(--bad); }
+body.app .callout.warn { background: rgba(242, 201, 76, 0.07); border-color: rgba(242, 201, 76, 0.26); box-shadow: inset 2px 0 0 var(--gold); }
+body.app .callout.good, body.app .callout.ok { background: rgba(61, 187, 132, 0.07); border-color: rgba(61, 187, 132, 0.26); box-shadow: inset 2px 0 0 var(--green-lift); }
+/* things inside a card sit one step in: darker, smaller corners */
+body.app .slot { border-radius: var(--r-in); background: var(--s2); border: 1px solid var(--edge); transition: border-color 0.2s var(--ease), background-color 0.2s var(--ease); }
+body.app .slot:hover { border-color: var(--edge-2); }
+body.app .slot.done { background: var(--s2); border-color: rgba(61, 187, 132, 0.34); }
+body.app .slot.now { background: var(--s2); border-color: rgba(242, 201, 76, 0.4); }
+body.app .slot.off, body.app .slot.skip { opacity: 0.7; }
+body.app .slot .slot-name { color: var(--chalk); letter-spacing: 0.04em; }
+body.app table:not(.q-cal) th { font: 500 12px/1.3 var(--sans); letter-spacing: 0; text-transform: none; color: var(--muted); border-bottom: 1px solid var(--edge-2); }
+body.app table td { font-variant-numeric: tabular-nums; }
+body.app tbody tr { transition: background-color 0.15s var(--ease); }
+body.app tbody tr:hover { background: rgba(232, 238, 230, 0.03); }
+body.app .run { border-bottom-color: var(--edge); }
+body.app #draft { border-color: rgba(242, 201, 76, 0.32); }
 body.app #draft::before { background: radial-gradient(circle at 9px 11px, var(--world) 3.5px, transparent 4px) 0 0 / 18px 22px repeat-y, var(--gold); border-right: 1px dashed rgba(242, 201, 76, 0.5); }
-body.app #draft::after { color: rgba(242, 201, 76, 0.08); }
+body.app #draft::after { color: rgba(242, 201, 76, 0.06); }
 body.app .tiles:not(.ov-stats) { background: none; }
 body.app .empty h2 { color: var(--chalk); }
 
-/* ================================================================ 7. controls: pills that glow */
-body.app .btn { border-radius: 999px; }
-body.app .btn:not(.btn-ghost):not(.btn-danger) {
-  background: linear-gradient(180deg, var(--gold-2), var(--gold)); border-color: transparent; color: var(--ink);
-  box-shadow: 0 12px 26px -14px rgba(242, 201, 76, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.5);
-}
-body.app .btn:not(.btn-ghost):not(.btn-danger):hover:not(:disabled) { background: linear-gradient(180deg, #fbe39a, var(--gold-2)); box-shadow: 0 16px 34px -14px rgba(242, 201, 76, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.6); }
-body.app .btn-ghost { background: rgba(228, 233, 225, 0.04); border-color: var(--line-2); color: var(--text); }
-body.app .btn-ghost:hover { background: rgba(228, 233, 225, 0.09); border-color: rgba(242, 201, 76, 0.5); }
-body.app #page .btn { transition: background 0.3s var(--ease), color 0.3s var(--ease), border-color 0.3s var(--ease), transform 0.15s var(--ease), translate 0.45s var(--spring), box-shadow 0.3s var(--ease); }
-body.app .seg { border-radius: 999px; padding: 4px; background: rgba(5, 10, 7, 0.45); border-color: var(--line-2); }
-body.app .seg button { border-radius: 999px; padding-left: 15px; padding-right: 15px; }
-body.app .seg button.on { background: linear-gradient(180deg, var(--gold-2), var(--gold)); color: var(--ink); box-shadow: 0 6px 16px -8px rgba(242, 201, 76, 0.8); }
-body.app .choice span { border-radius: 14px; background: rgba(5, 10, 7, 0.35); }
-body.app .choice input:checked + span { background: linear-gradient(160deg, rgba(242, 201, 76, 0.16), rgba(242, 201, 76, 0.05)); box-shadow: inset 0 0 0 1px var(--gold); border-color: var(--gold); }
-body.app textarea, body.app input[type="date"], body.app input[type="number"], body.app input[type="text"], body.app select { border-radius: 12px; background-color: rgba(5, 10, 7, 0.55); }
+/* ================================================================ 7. controls: flat and exact */
+body.app .btn { border-radius: var(--r-in); font-weight: 600; letter-spacing: -0.005em; }
+body.app .btn:not(.btn-ghost):not(.btn-danger) { background: var(--gold); border-color: var(--gold); color: var(--ink); box-shadow: none; }
+body.app .btn:not(.btn-ghost):not(.btn-danger):hover:not(:disabled) { background: var(--gold-2); border-color: var(--gold-2); box-shadow: none; }
+body.app .btn:not(.btn-ghost):not(.btn-danger):active:not(:disabled) { background: #e3b93c; }
+body.app .btn-ghost { background: transparent; border-color: var(--edge-3); color: var(--text); }
+body.app .btn-ghost:hover { background: rgba(232, 238, 230, 0.05); border-color: rgba(232, 238, 230, 0.34); }
+body.app #page .btn { transition: background-color 0.15s var(--ease), color 0.15s var(--ease), border-color 0.15s var(--ease), translate 0.45s var(--spring); }
+body.app .seg { border-radius: var(--r-in); padding: 3px; background: var(--field); border: 1px solid var(--edge-2); }
+body.app .seg button { border-radius: var(--r-mark); padding-left: 13px; padding-right: 13px; color: var(--muted); }
+body.app .seg button:hover:not(.on) { color: var(--chalk); }
+body.app .seg button.on { background: var(--s3); color: var(--chalk); box-shadow: inset 0 0 0 1px var(--edge-3), 0 1px 2px rgba(0, 0, 0, 0.4); }
+body.app .choice span { border-radius: var(--r-in); background: var(--s2); border-color: var(--edge-2); }
+body.app .choice:hover span { border-color: var(--edge-3); }
+body.app .choice input:checked + span { background: var(--s3); border-color: var(--gold); box-shadow: inset 0 0 0 1px var(--gold); }
+body.app textarea, body.app input[type="date"], body.app input[type="number"], body.app input[type="text"], body.app select { border-radius: var(--r-in); background-color: var(--field); border-color: var(--edge-2); }
+body.app textarea:focus, body.app input:focus, body.app select:focus { border-color: var(--accent-line); }
 body.app select option { background: #101914; color: var(--text); }
-body.app .switch-ui { border-radius: 999px; background: rgba(5, 10, 7, 0.6); }
+body.app .switch-ui { border-radius: 999px; background: var(--field); box-shadow: inset 0 0 0 1px var(--edge-2); }
 body.app .switch-ui::after { border-radius: 50%; }
-body.app .switch input:checked + .switch-ui { background: var(--green); }
-body.app .badge { border-radius: 6px; }
-body.app .tooltip { border-radius: 12px; background: var(--gold); color: var(--ink); font-weight: 600; }
-body.app .toast { border-radius: 999px; border-left: 0; background: linear-gradient(180deg, #17241d, #0d1511); box-shadow: inset 0 0 0 1px rgba(242, 201, 76, 0.4), 0 20px 50px rgba(0, 0, 0, 0.6); padding: 13px 22px; }
-body.app .modal { background: rgba(3, 6, 4, 0.7); }
-body.app .modal-box { border-radius: 28px; border: 1px solid transparent; background: linear-gradient(170deg, #17241d, #0c1410) padding-box, linear-gradient(145deg, rgba(242, 201, 76, 0.4), var(--rim) 40%, rgba(61, 187, 132, 0.3)) border-box; box-shadow: 0 50px 120px -30px rgba(0, 0, 0, 0.9); }
-body.app #page a:not(.btn) { text-decoration-color: rgba(242, 201, 76, 0.4); }
+body.app .switch input:checked + .switch-ui { background: var(--green-lift); box-shadow: none; }
+body.app .badge { border-radius: var(--r-mark); font-weight: 600; letter-spacing: 0.04em; }
+body.app .tooltip { border-radius: var(--r-in); background: var(--chalk); color: var(--ink); font-weight: 500; }
+body.app .toast { border-radius: var(--r-in); border: 1px solid var(--edge-2); border-left: 2px solid var(--gold); background: var(--s3); box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5); padding: 12px 18px; }
+body.app .modal { background: rgba(3, 6, 4, 0.72); }
+body.app .modal-box { border-radius: var(--r-card); border: 1px solid var(--edge-2); background: var(--s1); box-shadow: 0 30px 80px -20px rgba(0, 0, 0, 0.8); }
+body.app #page a:not(.btn) { text-decoration-color: rgba(242, 201, 76, 0.4); text-underline-offset: 3px; }
 body.app #page a:not(.btn):hover { text-decoration-color: var(--gold); color: var(--gold-2); }
 
 /* ================================================================ 8. posts: prints that tilt, shine and peel */
 body.app .post-card {
-  position: relative; padding: 8px 8px 0; border-radius: 20px; border: 1px solid transparent;
-  background: linear-gradient(170deg, var(--glass-2), var(--glass)) padding-box, linear-gradient(145deg, rgba(242, 201, 76, 0.22), var(--rim) 50%, rgba(61, 187, 132, 0.2)) border-box;
-  box-shadow: 0 30px 50px -34px rgba(0, 0, 0, 0.95);
-  transition: transform 0.5s var(--spring), box-shadow 0.5s var(--ease);
+  position: relative; padding: 6px 6px 0; border-radius: var(--r-card); border: 1px solid var(--edge); background: var(--s1); box-shadow: none;
+  transition: transform 0.45s var(--spring), border-color 0.2s var(--ease);
 }
-body.app .post-card .thumb { border-radius: 14px; }
-body.app .post-card:hover { transform: translateY(-6px); box-shadow: 0 40px 60px -32px rgba(0, 0, 0, 1), 0 0 0 4px rgba(242, 201, 76, 0.1); }
+body.app .post-card .thumb { border-radius: var(--r-in); }
+body.app .post-card:hover { transform: translateY(-3px); border-color: var(--edge-2); }
 body.app #page .post-grid { perspective: 1200px; }
-body.app #page .post-card.tilting { transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-6px); transition: transform 0.12s linear, box-shadow 0.5s var(--ease); }
+body.app #page .post-card.tilting { transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-3px); transition: transform 0.12s linear, border-color 0.2s var(--ease); }
 body.app #page .post-card .thumb::after {
   content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 0.4s var(--ease);
-  background: radial-gradient(circle at var(--gx, 50%) var(--gy, 0%), rgba(255, 255, 255, 0.4), transparent 55%); mix-blend-mode: soft-light;
+  background: radial-gradient(circle at var(--gx, 50%) var(--gy, 0%), rgba(255, 255, 255, 0.28), transparent 55%); mix-blend-mode: soft-light;
 }
 body.app #page .post-card.tilting .thumb::after { opacity: 1; }
 /* the corner peels back on hover, showing the gold underneath */
 body.app .post-card::after {
-  content: ""; position: absolute; z-index: 3; top: 0; right: 0; width: 0; height: 0; border-radius: 0 20px 0 10px; pointer-events: none;
+  content: ""; position: absolute; z-index: 3; top: -1px; right: -1px; width: 0; height: 0; border-radius: 0 var(--r-card) 0 6px; pointer-events: none;
   background: linear-gradient(225deg, var(--world) 49%, rgba(0, 0, 0, 0.35) 50%, var(--gold) 52%, var(--gold-2) 100%);
-  box-shadow: -4px 4px 10px rgba(0, 0, 0, 0.35); transition: width 0.4s var(--spring), height 0.4s var(--spring);
+  box-shadow: -3px 3px 8px rgba(0, 0, 0, 0.35); transition: width 0.35s var(--spring), height 0.35s var(--spring);
 }
-body.app .post-card:hover::after { width: 38px; height: 38px; }
+body.app .post-card:hover::after { width: 30px; height: 30px; }
 body.app .post-card .topic { color: var(--chalk); }
 body.app .thumb .fmt.badge {
-  display: inline-flex; gap: 6px; padding: 4px 8px 3px; border-radius: 999px; cursor: default;
-  font: 600 10px/1.2 var(--sans); letter-spacing: 0.1em; color: #e4e9e1;
+  display: inline-flex; gap: 6px; padding: 4px 7px 3px; border-radius: var(--r-mark); cursor: default;
+  font: 600 10px/1.2 var(--sans); letter-spacing: 0.08em; color: #e4e9e1;
 }
 body.app .thumb .fmt.badge.brand { color: var(--ink); background: var(--gold); border-color: var(--gold); -webkit-backdrop-filter: none; backdrop-filter: none; }
 body.app .thumb .fmt.badge.warn { color: var(--gold); }
 
 /* ================================================================ 9. the shutter: Lando's bars sweep across when you change page */
 .shutter { display: none; }
-body.app .shutter { display: flex; position: fixed; top: 0; right: 0; bottom: 0; z-index: 120; pointer-events: none; visibility: hidden; }
+body.app .shutter { display: flex; position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 120; pointer-events: none; visibility: hidden; }
 .shutter i { flex: 1; transform: scaleY(0); transform-origin: top; background: var(--ink-2); }
 .shutter i:nth-child(3n+1) { background: var(--green); }
 .shutter i:nth-child(3n+2) { background: var(--gold); }
@@ -456,17 +435,16 @@ body.app .app-foot { display: block; position: relative; z-index: 2; max-width: 
 body.app #page { padding-bottom: 40px; }
 .app-foot-card {
   --card: var(--gold);
-  position: relative; overflow: visible; border-radius: 30px; color: var(--ink); padding: 48px 0 26px;
-  background: linear-gradient(120deg, #f7d877, var(--gold) 45%, #e2b33a);
-  box-shadow: 0 50px 90px -50px rgba(242, 201, 76, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  position: relative; overflow: visible; border-radius: 16px; color: var(--ink); padding: 48px 0 26px;
+  background: var(--gold);
 }
 .app-foot-card::before {
   content: ""; position: absolute; left: 50%; bottom: calc(100% - 1px); width: 180px; height: 26px; transform: translateX(-50%);
-  background: #f2cc55; border-radius: 20px 20px 0 0;
+  background: var(--gold); border-radius: 14px 14px 0 0;
 }
 .app-foot-card::after {
   content: ""; position: absolute; left: 50%; bottom: calc(100% - 1px); width: 220px; height: 20px; transform: translateX(-50%); pointer-events: none;
-  background: radial-gradient(circle at 0 0, transparent 19.5px, #f2cc55 20px) left bottom / 20px 20px no-repeat, radial-gradient(circle at 100% 0, transparent 19.5px, #f2cc55 20px) right bottom / 20px 20px no-repeat;
+  background: radial-gradient(circle at 0 0, transparent 19.5px, var(--gold) 20px) left bottom / 20px 20px no-repeat, radial-gradient(circle at 100% 0, transparent 19.5px, var(--gold) 20px) right bottom / 20px 20px no-repeat;
 }
 .app-foot-band { overflow: hidden; white-space: nowrap; -webkit-mask: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
 .app-foot-track { display: inline-flex; align-items: center; gap: 0.3em; padding-right: 0.3em; font: 400 italic clamp(46px, 6.4vw, 100px)/1.05 var(--serif); letter-spacing: -0.02em; color: var(--ink); animation: foot-marquee 46s linear infinite; animation-play-state: paused; will-change: transform; }
@@ -480,15 +458,6 @@ body.app #page { padding-bottom: 40px; }
 .app-foot-line b { color: var(--ink); }
 
 
-/* short screens: the rail tightens so every link fits without scrolling */
-@media (min-width: 1101px) and (max-height: 880px) {
-  body.app #site-nav a { height: 31px; font-size: 13.5px; }
-  body.app .rail-clock { padding: 10px 12px 9px; gap: 5px; }
-  .rc-time { font-size: 24px; }
-  body.app .header { padding-top: 20px; padding-bottom: 14px; }
-  body.app .logo-mark { height: 30px; }
-}
-@media (min-width: 1101px) and (max-height: 730px) { body.app .rail-clock { display: none; } }
 
 /* little extras: the logo wiggles, loading spinners become spinning coins, a gold scrollbar */
 @media (hover: hover) { body.app .header .logo:hover .logo-mark { animation: logo-wiggle 0.6s var(--spring); } }
@@ -503,6 +472,7 @@ html:has(body.app) { scrollbar-width: thin; scrollbar-color: rgba(242, 201, 76, 
 body.app ::-webkit-scrollbar { width: 10px; height: 10px; }
 body.app ::-webkit-scrollbar-thumb { background: rgba(242, 201, 76, 0.35); border-radius: 10px; border: 3px solid transparent; background-clip: padding-box; }
 
+
 /* ================================================================ 12. phones and tablets */
 @media (max-width: 900px) {
   body.app .header { background: rgba(5, 10, 7, 0.86); }
@@ -513,9 +483,9 @@ body.app ::-webkit-scrollbar-thumb { background: rgba(242, 201, 76, 0.35); borde
   body.app .page-head > .ph-seal { width: 76px; top: 14px; right: 0; }
   body.app .page-head > .ph-ticker { height: 34px; bottom: 10px; }
   .tk-v { font-size: 13px; }
-  body.app .card { padding: 22px 18px; border-radius: 22px; }
+  body.app .card { padding: 18px 16px; }
   body.app .app-foot { padding: 34px 12px 20px; }
-  .app-foot-card { border-radius: 22px; padding-top: 42px; }
+  .app-foot-card { padding-top: 42px; }
   .app-foot-line { margin: 20px 18px 0; justify-content: center; text-align: center; }
   .app-foot-line span:nth-child(2) { display: none; }
   .orbs i { width: 110vmax; height: 110vmax; }

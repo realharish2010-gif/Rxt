@@ -2,12 +2,12 @@
    changes what any button, link, form or page does; everything it adds is aria-hidden and can't be clicked, and if
    this file fails the dashboard works exactly as before. People who ask for less motion get the still versions.
    - the world: three soft colour orbs that lean toward the mouse (SKYLRK)
-   - the rail: a live IST clock under the logo; links scramble their letters when you point at them
+   - the header: a live IST clock beside the logo; tabs scramble their letters when you point at them
    - the shutter: Lando's bars sweep across with the next page's name when you change page
    - chapter titles: a giant outlined page name sliding behind, a caution-tape ticker of the page's own numbers,
      a turning seal, a glow that follows the mouse, a hello on the Overview, and "declassified" bar reveals
-   - play: a cursor ring, magnetic buttons, a lamp that lights the card under the mouse, tilting prints and stat
-     slabs, coins that pop out of a pressed button, and a coin shower when you type "rxt"
+   - play: a cursor ring, magnetic buttons, a lamp that lights the card under the mouse, tilting prints,
+     coins that pop out of a pressed button, and a coin shower when you type "rxt"
    - the closing card: a gold footer with a sliding marquee and the RXT signature writing itself */
 (function () {
   "use strict";
@@ -17,7 +17,7 @@
   if (!page) return;
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
   var fine = window.matchMedia("(hover: hover) and (pointer: fine)");
-  var wide = window.matchMedia("(min-width: 1101px)");
+  var wide = window.matchMedia("(min-width: 901px)");
   var still = function () { return reduce.matches; };
   var inApp = function () { return body.classList.contains("app"); };
   var hasIO = "IntersectionObserver" in window;
@@ -319,13 +319,13 @@
       c.style.setProperty("--cx", (e.clientX - cr.left).toFixed(0) + "px");
       c.style.setProperty("--cy", (e.clientY - cr.top).toFixed(0) + "px");
     }
-    // prints and stat slabs tilt toward the mouse
-    var p = t && (t.closest("#page .post-card") || t.closest("#page .tile"));
+    // post prints tilt a little toward the mouse
+    var p = t && t.closest("#page .post-card");
     if (p !== tilt) { untilt(); tilt = p; }
     if (p) {
       var pr = p.getBoundingClientRect();
       var px = (e.clientX - pr.left) / pr.width - 0.5, py = (e.clientY - pr.top) / pr.height - 0.5;
-      var k = p.classList.contains("tile") ? 0.6 : 1;
+      var k = 0.6;
       p.classList.add("tilting");
       p.style.setProperty("--rx", (-py * 10 * k).toFixed(2) + "deg");
       p.style.setProperty("--ry", (px * 12 * k).toFixed(2) + "deg");
