@@ -4,7 +4,7 @@
    button, link or form does, and adds no elements. */
 (function () {
   "use strict";
-  var ORDER = ["overview", "new", "queue", "slots", "genres", "music", "styles", "posts", "analytics", "runs", "alerts", "reports", "audit"];
+  var ORDER = ["overview", "new", "queue", "slots", "genres", "music", "styles", "posts", "analytics", "learning", "trends", "runs", "alerts", "reports", "audit"];
   var body = document.body;
   var page = document.getElementById("page");
   if (!page) return;
