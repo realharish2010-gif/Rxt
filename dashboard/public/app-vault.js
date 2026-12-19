@@ -1,0 +1,425 @@
+/* app-vault.js: the signed-in pages' round 7 look, "the night desk" (desk.css). Decoration only: nothing here
+   changes what any button, link, form or page does; everything it adds is aria-hidden and can't be clicked, and if
+   this file fails the dashboard works exactly as before. People who ask for less motion get the still versions.
+   - the world: three soft colour orbs that lean toward the mouse (SKYLRK)
+   - the header: a live IST clock beside the logo; tabs scramble their letters when you point at them
+   - the shutter: Lando's bars sweep across with the next page's name when you change page
+   - chapter titles: a giant outlined page name sliding behind, a caution-tape ticker of the page's own numbers,
+     a turning seal, a glow that follows the mouse, a hello on the Overview, and "declassified" bar reveals
+   - play: a cursor ring, magnetic buttons, a lamp that lights the card under the mouse, tilting prints,
+     coins that pop out of a pressed button, and a coin shower when you type "rxt"
+   - the closing card: a gold footer with a sliding marquee and the RXT signature writing itself */
+(function () {
+  "use strict";
+  var body = document.body;
+  var root = document.documentElement;
+  var page = document.getElementById("page");
+  if (!page) return;
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var fine = window.matchMedia("(hover: hover) and (pointer: fine)");
+  var wide = window.matchMedia("(min-width: 901px)");
+  var still = function () { return reduce.matches; };
+  var inApp = function () { return body.classList.contains("app"); };
+  var hasIO = "IntersectionObserver" in window;
+  var playOn = function () { return inApp() && fine.matches && !still(); };
+  function el(tag, cls, html) {
+    var e = document.createElement(tag);
+    e.className = cls;
+    e.setAttribute("aria-hidden", "true");
+    if (html) e.innerHTML = html;
+    return e;
+  }
+  function clean(t) { return (t || "").replace(/\s+/g, " ").trim(); }
+  function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function navLabel(a) {
+    var t = "";
+    for (var c = a.firstChild; c; c = c.nextSibling) if (c.nodeType === 3) t += c.textContent;
+    return clean(t);
+  }
+  function routeOf(hash) { return (hash.replace(/^#\/?/, "").split(/[/?]/)[0]) || "overview"; }
+  function linkFor(name) { return document.querySelector('#site-nav a[data-page="' + name + '"]'); }
+
+  // ------------------------------------------------------------ 1. the world
+  var orbs = el("div", "orbs", "<i></i><i></i><i></i>");
+  body.insertBefore(orbs, body.firstChild);
+  var ox = 0, oy = 0, otx = 0, oty = 0, orbRun = false;
+  function orbFrame() {
+    ox += (otx - ox) * 0.04; oy += (oty - oy) * 0.04;
+    orbs.style.setProperty("--ox", ox.toFixed(1) + "px");
+    orbs.style.setProperty("--oy", oy.toFixed(1) + "px");
+    if (Math.abs(otx - ox) + Math.abs(oty - oy) > 0.4) requestAnimationFrame(orbFrame); else orbRun = false;
+  }
+
+  // ------------------------------------------------------------ 2. the rail: clock and scrambling links
+  var header = document.querySelector(".header");
+  var logo = header && header.querySelector(".logo");
+  var clock = null;
+  if (logo) {
+    clock = el("div", "rail-clock",
+      '<b class="rc-time"><span class="rc-d"></span><span class="rc-d"></span><span class="rc-c">:</span><span class="rc-d"></span><span class="rc-d"></span><span class="rc-s"></span></b>' +
+      '<span class="rc-sub"><span class="rc-day"></span><b>Desk open</b></span>');
+    logo.insertAdjacentElement("afterend", clock);
+  }
+  var digits = clock ? clock.querySelectorAll(".rc-d") : [];
+  var secs = clock ? clock.querySelector(".rc-s") : null;
+  var day = clock ? clock.querySelector(".rc-day") : null;
+  var fmt = null;
+  try { fmt = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Kolkata", hour: "2-digit", minute: "2-digit", second: "2-digit", weekday: "short", day: "numeric", month: "short", hour12: false }); } catch (e) { fmt = null; }
+  function tick() {
+    if (!clock || !inApp() || document.hidden || !wide.matches) return;
+    var parts = {};
+    if (fmt) fmt.formatToParts(new Date()).forEach(function (p) { parts[p.type] = p.value; });
+    else { var d = new Date(); parts = { hour: ("0" + d.getHours()).slice(-2), minute: ("0" + d.getMinutes()).slice(-2), second: ("0" + d.getSeconds()).slice(-2), weekday: "", day: d.getDate(), month: "" }; }
+    var hm = (parts.hour + parts.minute).replace(/\D/g, "");
+    for (var i = 0; i < 4 && i < digits.length; i++) {
+      var ch = hm.charAt(i);
+      if (digits[i].textContent !== ch) {
+        digits[i].textContent = ch;
+        if (!still()) { digits[i].classList.remove("flip"); void digits[i].offsetWidth; digits[i].classList.add("flip"); }
+      }
+    }
+    if (secs) secs.textContent = parts.second;
+    if (day) day.textContent = "IST · " + [parts.weekday, parts.day, parts.month].join(" ").trim();
+  }
+  tick();
+  setInterval(tick, 1000);
+
+  var GLYPHS = "RXT₹$%#@*+=/<>01";
+  function scramble(a) {
+    if (a.classList.contains("active") || a._scr || still() || !wide.matches) return;
+    var node = null;
+    for (var c = a.firstChild; c; c = c.nextSibling) if (c.nodeType === 3 && c.textContent.trim()) { node = c; break; }
+    if (!node) return;
+    var text = node.textContent, frame = 0, total = 14;
+    a._scr = true;
+    (function step() {
+      var out = "";
+      for (var i = 0; i < text.length; i++) {
+        var ch = text.charAt(i);
+        out += (ch === " " || i < (frame / total) * text.length) ? ch : GLYPHS.charAt((Math.random() * GLYPHS.length) | 0);
+      }
+      node.textContent = out;
+      if (++frame <= total) requestAnimationFrame(step);
+      else { node.textContent = text; a._scr = false; }
+    })();
+  }
+  Array.prototype.forEach.call(document.querySelectorAll("#site-nav a"), function (a) {
+    a.addEventListener("mouseenter", function () { scramble(a); });
+  });
+
+  // ------------------------------------------------------------ 3. the shutter
+  var shutter = el("div", "shutter", "");
+  var bars = "";
+  for (var s = 0; s < 7; s++) bars += '<i style="--n:' + s + '"></i>';
+  shutter.innerHTML = bars + "<b></b>";
+  body.appendChild(shutter);
+  var shutWord = shutter.querySelector("b");
+  var lastRoute = routeOf(location.hash);
+  window.addEventListener("hashchange", function () {
+    var next = routeOf(location.hash);
+    if (!inApp() || still() || next === lastRoute) { lastRoute = next; return; }
+    lastRoute = next;
+    var a = linkFor(next);
+    shutWord.textContent = a ? navLabel(a) : "";
+    shutter.classList.remove("go");
+    void shutter.offsetWidth;
+    shutter.classList.add("go");
+    clearTimeout(shutter._t);
+    shutter._t = setTimeout(function () { shutter.classList.remove("go"); }, 1100);
+  });
+
+  // on narrower laptops the row of tabs scrolls sideways: keep the current tab in view
+  var tabRow = document.getElementById("site-nav");
+  function showActiveTab() {
+    if (!tabRow || tabRow.scrollWidth <= tabRow.clientWidth + 1) return;
+    var a = tabRow.querySelector("a.active");
+    if (!a) return;
+    var left = a.offsetLeft - (tabRow.clientWidth - a.offsetWidth) / 2;
+    tabRow.scrollTo({ left: Math.max(0, left), behavior: still() ? "auto" : "smooth" });
+  }
+  window.addEventListener("hashchange", function () { setTimeout(showActiveTab, 60); });
+  window.addEventListener("load", showActiveTab);
+
+  // ------------------------------------------------------------ 4. chapter titles
+  function splitWords(host) {
+    var walker = document.createTreeWalker(host, NodeFilter.SHOW_TEXT, null);
+    var nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    var n = 0;
+    nodes.forEach(function (node) {
+      if (!node.textContent.trim()) return;
+      var frag = document.createDocumentFragment();
+      node.textContent.split(/(\s+)/).forEach(function (part) {
+        if (!part) return;
+        if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
+        var w = document.createElement("span");
+        w.className = "bw";
+        w.style.setProperty("--i", String(n++));
+        w.textContent = part;
+        frag.appendChild(w);
+      });
+      node.parentNode.replaceChild(frag, node);
+    });
+  }
+  function wipe(e) {
+    requestAnimationFrame(function () { e.classList.add("wbars-in"); });
+    setTimeout(function () { e.classList.add("wbars-in"); }, 400);
+  }
+  var cardIO = hasIO ? new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { if (e.isIntersecting) { wipe(e.target); cardIO.unobserve(e.target); } });
+  }, { rootMargin: "0px 0px -6% 0px", threshold: 0.4 }) : null;
+  function declassify() {
+    if (!inApp() || still() || !page.classList.contains("enter")) return;
+    var h1 = page.querySelector(":scope > .page-head h1");
+    if (h1 && !h1.classList.contains("wbars")) { splitWords(h1); h1.classList.add("wbars"); wipe(h1); }
+    if (!cardIO) return;
+    Array.prototype.forEach.call(page.querySelectorAll(".card-head > h2"), function (h) {
+      if (h.classList.contains("wbars")) return;
+      for (var c = h.firstChild; c; c = c.nextSibling) if (c.nodeType !== 3) return;   // plain headings only
+      var text = h.textContent;
+      if (!text.trim()) return;
+      var wrap = document.createElement("span");
+      wrap.className = "bwrap";
+      wrap.textContent = text;
+      h.textContent = "";
+      h.appendChild(wrap);
+      splitWords(wrap);
+      h.classList.add("wbars");
+      cardIO.observe(h);
+    });
+  }
+
+  var PHRASES = {
+    overview: ["Three posts a day", "Morning · Midday · Evening", "Every post measured after 3 days", "You approve, the bot posts"],
+    "new": ["Pick a slot", "Pick a format", "Claude makes it", "You give the final yes"],
+    queue: ["Your own Reels", "Your own photos", "Your own carousels", "Posted on the day you pick"],
+    slots: ["Morning", "Midday", "Evening", "At least 150 minutes apart"],
+    genres: ["Every genre is a prompt", "A brand-new Reel every time", "Story, not look"],
+    music: ["Your tracks", "The strongest part", "Softly under the voice"],
+    styles: ["How a Reel looks", "Blender", "Web 3D", "One default, many looks"],
+    posts: ["Every slide", "Every caption", "Every number"],
+    analytics: ["Shares ×5", "Saves ×3", "Comments ×2", "Reach ×1", "Likes ×1"],
+    learning: ["Leaning in", "Easing off", "Testing next"],
+    trends: ["Formats working now", "Read from Instagram", "Tried in small doses"],
+    runs: ["Content calendar", "Health check", "Every step on GitHub"],
+    alerts: ["Flagged by the bot", "Fixed by the team"],
+    reports: ["The Monday recap", "What is working", "What to try next"],
+    audit: ["Who did what", "And when", "Every action logged by name"]
+  };
+  function currentName() {
+    var a = document.querySelector("#site-nav a.active[data-page]");
+    return a ? a.getAttribute("data-page") : routeOf(location.hash);
+  }
+  function tickerItems(name) {
+    // the page's own numbers when it shows them (read from the page, never fetched), else its phrases
+    var items = [];
+    Array.prototype.forEach.call(page.querySelectorAll(".tiles > .tile"), function (t) {
+      if (items.length >= 7) return;
+      var l = t.querySelector(".label"), v = t.querySelector(".value");
+      var lt = l && clean(l.textContent), vt = v && clean(v.textContent);
+      if (lt && vt && vt.length <= 24 && !/^[\u2014\u2013-]+$/.test(vt)) items.push('<span class="tk-l">' + esc(lt) + '</span><span class="tk-v">' + esc(vt) + "</span>");
+    });
+    if (items.length < 2) items = (PHRASES[name] || PHRASES.overview).map(function (x) { return '<span class="tk-v">' + esc(x) + "</span>"; });
+    return items;
+  }
+  var settled = typeof WeakSet === "function" ? new WeakSet() : { has: function () { return true; }, add: function () {} };
+  var SEAL = "RXT FINANCIAL HEALTH CLINIC · MARKETING DESK · ";
+  function hello() {
+    var h = new Date().getHours();
+    var part = h < 5 ? "Burning the midnight oil" : h < 12 ? "Good morning" : h < 17 ? "Good afternoon" : "Good evening";
+    var n = document.querySelector(".me .name");
+    var first = n ? clean(n.textContent).split(/[\s@.]/)[0] : "";
+    return part + (first ? ", " + first : "");
+  }
+  function dressHead() {
+    if (!inApp()) return;
+    var head = page.querySelector(":scope > .page-head");
+    if (!head) return;
+    var name = currentName();
+    if (!head.querySelector(":scope > .ph-aura")) {
+      head.insertBefore(el("span", "ph-aura", "<i></i>"), head.firstChild ? head.firstChild.nextSibling : null);
+    }
+    if (!head.querySelector(":scope > .ph-marquee")) {
+      var a = linkFor(name);
+      var label = esc(a ? navLabel(a) : name);
+      var row = "";
+      for (var i = 0; i < 6; i++) row += label + " ✦ ";
+      head.appendChild(el("div", "ph-marquee", "<span>" + row + row + "</span>"));
+    }
+    var items = tickerItems(name), key = items.join("|");
+    var tk = head.querySelector(":scope > .ph-ticker");
+    if (!tk || tk.getAttribute("data-key") !== key) {
+      if (tk) tk.remove();
+      tk = el("div", "ph-ticker", "");
+      tk.setAttribute("data-key", key);
+      var run = '<span class="tk-item">' + items.join('</span><i class="tk-dot">✦</i><span class="tk-item">') + '</span><i class="tk-dot">✦</i>';
+      var line = run;
+      while (line.length < 1800) line += run;
+      tk.innerHTML = '<div class="tk-track"><div class="tk-half">' + line + '</div><div class="tk-half">' + line + "</div></div>";
+      tk.firstChild.style.animationDelay = "-" + ((Date.now() / 1000) % 55).toFixed(2) + "s";   // never jumps on refresh
+      head.appendChild(tk);
+    }
+    if (!settled.has(head)) { settled.add(head); setTimeout(dressHead, 1900); }   // numbers count up first
+    if (name !== "overview" && !head.querySelector(":scope > .ph-seal")) {
+      head.appendChild(el("span", "ph-seal",
+        '<svg viewBox="0 0 120 120"><defs><path id="ph-seal-path" d="M60 60 m-46 0 a46 46 0 1 1 92 0 a46 46 0 1 1 -92 0"/></defs>' +
+        '<text><textPath href="#ph-seal-path" textLength="288">' + SEAL + "</textPath></text></svg><b>Rx</b>"));
+    }
+    var first = head.querySelector(":scope > div:first-child");
+    if (name === "overview" && first && !first.querySelector(".ph-hello")) {
+      first.insertBefore(el("span", "ph-hello", '<i>✦</i> ' + esc(hello())), first.firstChild);
+    }
+  }
+
+  // ------------------------------------------------------------ 5. play
+  var ring = null, rx = -100, ry = -100, rtx = -100, rty = -100, ringRun = false;
+  if (fine.matches) { ring = el("div", "cursor-ring", "<span>Open</span>"); body.appendChild(ring); }
+  function ringFrame() {
+    rx += (rtx - rx) * 0.24; ry += (rty - ry) * 0.24;
+    ring.style.transform = "translate3d(" + rx.toFixed(1) + "px," + ry.toFixed(1) + "px,0)";
+    if (Math.abs(rtx - rx) + Math.abs(rty - ry) > 0.3) requestAnimationFrame(ringFrame); else ringRun = false;
+  }
+  var ax = 0, ay = 0, atx = 0, aty = 0, auraRun = false;
+  function auraFrame() {
+    ax += (atx - ax) * 0.07; ay += (aty - ay) * 0.07;
+    var a = page.querySelector(":scope > .page-head > .ph-aura");
+    if (a) { a.style.setProperty("--ax", ax.toFixed(1) + "px"); a.style.setProperty("--ay", ay.toFixed(1) + "px"); }
+    if (a && Math.abs(atx - ax) + Math.abs(aty - ay) > 0.5) requestAnimationFrame(auraFrame); else auraRun = false;
+  }
+  var magnet = null, lit = null, tilt = null;
+  function untilt() { if (tilt) { tilt.style.removeProperty("--rx"); tilt.style.removeProperty("--ry"); tilt.classList.remove("tilting"); tilt = null; } }
+  function letGo() { if (magnet) { magnet.style.translate = ""; magnet = null; } untilt(); if (lit) { lit.classList.remove("lamp"); lit = null; } }
+  document.addEventListener("pointermove", function (e) {
+    if (e.pointerType !== "mouse" || !playOn()) { if (ring) ring.classList.remove("on"); return; }
+    var t = e.target instanceof Element ? e.target : null;
+    // the world leans toward the mouse
+    otx = (e.clientX / window.innerWidth - 0.5) * 60; oty = (e.clientY / window.innerHeight - 0.5) * 50;
+    if (!orbRun) { orbRun = true; requestAnimationFrame(orbFrame); }
+    // the ring trails the mouse and grows over anything you can press
+    if (ring) {
+      rtx = e.clientX; rty = e.clientY;
+      if (!ring.classList.contains("on")) { rx = rtx; ry = rty; ring.classList.add("on"); }
+      var typing = t && t.closest("input[type=text], input[type=number], input[type=date], textarea, select, [contenteditable]");
+      var post = t && t.closest("#page .post-card");
+      var press = t && t.closest("a, button, label, .choice, summary, [role=button]");
+      ring.classList.toggle("is-hidden", !!typing);
+      ring.classList.toggle("is-post", !!post);
+      ring.classList.toggle("is-press", !!press && !post);
+      if (!ringRun) { ringRun = true; requestAnimationFrame(ringFrame); }
+    }
+    // the title glow follows the mouse near the head
+    var head = page.querySelector(":scope > .page-head");
+    if (head) {
+      var hb = head.getBoundingClientRect();
+      if (e.clientY < hb.bottom + 40) {
+        atx = (e.clientX / window.innerWidth - 0.5) * 180; aty = ((e.clientY - hb.top) / Math.max(1, hb.height) - 0.5) * 80;
+        if (!auraRun) { auraRun = true; requestAnimationFrame(auraFrame); }
+      }
+    }
+    // buttons lean toward the mouse
+    var b = t && t.closest("#page .btn:not(:disabled)");
+    if (b !== magnet) { if (magnet) magnet.style.translate = ""; magnet = b; }
+    if (b) {
+      var r = b.getBoundingClientRect();
+      b.style.translate = ((e.clientX - r.left - r.width / 2) * 0.2).toFixed(1) + "px " + ((e.clientY - r.top - r.height / 2) * 0.32).toFixed(1) + "px";
+    }
+    // a lamp lights the card under the mouse, rim and all
+    var c = t && t.closest("#page .card");
+    if (c !== lit) { if (lit) lit.classList.remove("lamp"); lit = c; if (c) c.classList.add("lamp"); }
+    if (c) {
+      var cr = c.getBoundingClientRect();
+      c.style.setProperty("--cx", (e.clientX - cr.left).toFixed(0) + "px");
+      c.style.setProperty("--cy", (e.clientY - cr.top).toFixed(0) + "px");
+    }
+    // post prints tilt a little toward the mouse
+    var p = t && t.closest("#page .post-card");
+    if (p !== tilt) { untilt(); tilt = p; }
+    if (p) {
+      var pr = p.getBoundingClientRect();
+      var px = (e.clientX - pr.left) / pr.width - 0.5, py = (e.clientY - pr.top) / pr.height - 0.5;
+      var k = 0.6;
+      p.classList.add("tilting");
+      p.style.setProperty("--rx", (-py * 10 * k).toFixed(2) + "deg");
+      p.style.setProperty("--ry", (px * 12 * k).toFixed(2) + "deg");
+      p.style.setProperty("--gx", ((px + 0.5) * 100).toFixed(0) + "%");
+      p.style.setProperty("--gy", ((py + 0.5) * 100).toFixed(0) + "%");
+    }
+  }, { passive: true });
+  root.addEventListener("mouseleave", function () { letGo(); if (ring) ring.classList.remove("on"); });
+  document.addEventListener("pointerdown", function () { if (ring) ring.classList.add("down"); }, { passive: true });
+  window.addEventListener("pointerup", function () { if (ring) ring.classList.remove("down"); }, { passive: true });
+  window.addEventListener("hashchange", function () { letGo(); if (ring) ring.classList.remove("is-post", "is-press", "is-hidden"); });
+
+  // coins: a small pop from a pressed gold button, a shower for the "rxt" easter egg
+  function coin(x, y, dx, dy, big, ms) {
+    if (typeof Element.prototype.animate !== "function") return;
+    var c = el("span", "coin-fx" + (big ? " big" : ""), "₹");
+    body.appendChild(c);
+    var spin = (Math.random() * 720 - 360) | 0;
+    var a = c.animate([
+      { transform: "translate(" + x + "px," + y + "px) rotate(0deg) scale(0.6)", opacity: 1 },
+      { transform: "translate(" + (x + dx * 0.55) + "px," + (y + dy) + "px) rotate(" + spin / 2 + "deg) scale(1)", opacity: 1, offset: 0.4 },
+      { transform: "translate(" + (x + dx) + "px," + (y + dy + 260) + "px) rotate(" + spin + "deg) scale(0.9)", opacity: 0 }
+    ], { duration: ms, easing: "cubic-bezier(0.3, 0.6, 0.5, 1)" });
+    a.onfinish = function () { c.remove(); };
+  }
+  document.addEventListener("click", function (e) {
+    if (!inApp() || still() || !(e.target instanceof Element)) return;
+    var b = e.target.closest("#page .btn:not(.btn-ghost):not(.btn-danger):not(:disabled)");
+    if (!b) return;
+    var x = e.clientX || (b.getBoundingClientRect().left + b.offsetWidth / 2);
+    var y = e.clientY || (b.getBoundingClientRect().top + b.offsetHeight / 2);
+    for (var i = 0; i < 7; i++) coin(x, y, (Math.random() - 0.5) * 220, -60 - Math.random() * 120, false, 900 + Math.random() * 400);
+  }, true);
+  var typed = "";
+  document.addEventListener("keydown", function (e) {
+    if (!inApp() || still() || e.ctrlKey || e.metaKey || e.altKey) return;
+    var t = e.target;
+    if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+    typed = (typed + (e.key || "").toLowerCase()).slice(-3);
+    if (typed !== "rxt") return;
+    typed = "";
+    for (var i = 0; i < 36; i++) {
+      (function (i) {
+        setTimeout(function () { coin(Math.random() * window.innerWidth, -40, (Math.random() - 0.5) * 120, window.innerHeight * (0.55 + Math.random() * 0.4), true, 1700 + Math.random() * 1100); }, i * 45);
+      })(i);
+    }
+    var st = el("span", "stamp-fx", "Rx");
+    body.appendChild(st);
+    setTimeout(function () { st.remove(); }, 2500);
+  });
+
+  // ------------------------------------------------------------ 6. scrolling: progress, and the seal spins faster
+  var ticking = false, stopT = 0;
+  function progress() {
+    ticking = false;
+    var max = Math.max(1, root.scrollHeight - window.innerHeight);
+    root.style.setProperty("--sp", inApp() ? Math.min(1, Math.max(0, window.scrollY / max)).toFixed(4) : "0");
+  }
+  window.addEventListener("scroll", function () {
+    if (!ticking) { ticking = true; requestAnimationFrame(progress); }
+    if (!root.classList.contains("is-scrolling")) root.classList.add("is-scrolling");
+    clearTimeout(stopT);
+    stopT = setTimeout(function () { root.classList.remove("is-scrolling"); }, 180);
+  }, { passive: true });
+  window.addEventListener("resize", progress);
+
+  // ------------------------------------------------------------ 7. the closing card
+  var foot = el("footer", "app-foot app-only", "");
+  var phrase = "<span>Plan it</span><b>✦</b><span>Make it</span><b>✦</b><span>Approve it</span><b>✦</b><span>Learn from it</span><b>✦</b>";
+  foot.innerHTML = '<div class="app-foot-card"><div class="app-foot-band"><div class="app-foot-track">' + phrase + phrase + phrase + phrase + "</div></div>" +
+    '<span class="app-foot-sign">RXT</span><div class="app-foot-line"><span><b>RXT</b> Financial Health Clinic</span><span>Three posts a day, every day</span><span>Every action logged by name</span></div></div>';
+  page.insertAdjacentElement("afterend", foot);
+  if (hasIO) {
+    new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { foot.classList.toggle("in", e.isIntersecting); if (e.isIntersecting) foot.classList.add("seen"); });
+    }, { threshold: 0.2 }).observe(foot);
+  } else foot.classList.add("in", "seen");
+
+  // ------------------------------------------------------------ wiring
+  function dress() { dressHead(); declassify(); progress(); tick(); }
+  document.addEventListener("rxt:page", dress);
+  new MutationObserver(dress).observe(page, { childList: true });
+  new MutationObserver(dress).observe(body, { attributes: true, attributeFilter: ["class"] });
+  dress();
+})();

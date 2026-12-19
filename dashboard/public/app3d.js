@@ -505,6 +505,7 @@ function shieldEmblem(v) {
 
 const SIG_MIN_W = 760;
 function sigAllowed() {
+  return false;   // Dec 19: the Overview pill bottle is retired at Harish's ask; the code stays in case it comes back
   if (innerWidth < SIG_MIN_W) return false;
   if (navigator.connection && navigator.connection.saveData) return false;
   if ((navigator.hardwareConcurrency || 8) <= 2) return false;
