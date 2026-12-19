@@ -56,12 +56,12 @@
     var heads = document.querySelectorAll("main.hero h2:not([data-words])");
     var headIO = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
-        if (e.isIntersecting) { e.target.classList.add("bars-in"); headIO.unobserve(e.target); }
+        if (e.isIntersecting) { e.target.classList.add("wbars-in"); headIO.unobserve(e.target); }
       });
     }, { rootMargin: "0px 0px -14% 0px", threshold: 0.2 });
     Array.prototype.forEach.call(heads, function (h) {
       splitWords(h);
-      h.classList.add("bars");
+      h.classList.add("wbars");
       headIO.observe(h);
     });
   }
@@ -85,13 +85,13 @@
       var b = lens.getBoundingClientRect();
       tx = e.clientX - b.left; ty = e.clientY - b.top;
       if (!inside) { inside = true; if (lr < 2) { lx = tx; ly = ty; } }
-      tr = pressed ? 240 : 150;
+      tr = pressed ? 260 : 170;
       lens.classList.add("on");
       kick();
     }, { passive: true });
     hero.addEventListener("pointerleave", function () { inside = false; tr = 0; kick(); });
-    hero.addEventListener("pointerdown", function (e) { if (e.pointerType === "mouse" && inside) { pressed = true; tr = 240; kick(); } });
-    window.addEventListener("pointerup", function () { pressed = false; if (inside) { tr = 150; kick(); } });
+    hero.addEventListener("pointerdown", function (e) { if (e.pointerType === "mouse" && inside) { pressed = true; tr = 260; kick(); } });
+    window.addEventListener("pointerup", function () { pressed = false; if (inside) { tr = 170; kick(); } });
   }
 
   // ------------------------------------------------------------ 3. the marquee band

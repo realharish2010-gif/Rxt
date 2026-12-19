@@ -1751,7 +1751,7 @@ body.landing.tone-ink .grain, body.app .grain { opacity: 0.09; mix-blend-mode: s
   transform: translate3d(var(--ax, 0px), calc(-50% + var(--ay, 0px)), 0);
   opacity: 0; transition: opacity 1.2s var(--ease);
 }
-body.landing .aura { opacity: 0.9; }
+body.landing .aura { opacity: 0.8; }
 body.landing:not([data-chapter="0"]) .aura { opacity: 0.5; }
 body.landing.tone-ink .aura { opacity: 0.62; }
 .aura i {
@@ -1769,7 +1769,7 @@ body.landing.tone-ink .aura { opacity: 0.62; }
 .hero-lens {
   position: absolute; z-index: 0; top: calc(var(--header-h) * -1); bottom: 0; left: calc(50% - 50vw); width: 100vw;
   pointer-events: none; overflow: hidden; visibility: hidden;
-  background: #e4e9e0;
+  background: #ece4c8;
   -webkit-mask: radial-gradient(circle var(--lr, 0px) at var(--lx, 50%) var(--ly, 50%), #000 0 82%, rgba(0, 0, 0, 0.6) 92%, transparent 100%);
   mask: radial-gradient(circle var(--lr, 0px) at var(--lx, 50%) var(--ly, 50%), #000 0 82%, rgba(0, 0, 0, 0.6) 92%, transparent 100%);
 }
@@ -1777,28 +1777,28 @@ body.landing.tone-ink .aura { opacity: 0.62; }
 .hero-copy, .chapter--hero .scroll-cue { z-index: 1; }
 .lens-lines, .lens-rosette { position: absolute; background: var(--green); }
 .lens-lines {
-  inset: 0; opacity: 0.55;
-  -webkit-mask: url("/contours.svg") center / 46% auto repeat; mask: url("/contours.svg") center / 46% auto repeat;
+  inset: 0; opacity: 0.9;
+  -webkit-mask: url("/contours.svg") center / 30% auto repeat; mask: url("/contours.svg") center / 30% auto repeat;
 }
 .lens-rosette {
-  right: 8vw; top: 50%; width: min(70vh, 720px); aspect-ratio: 1; transform: translateY(-50%); opacity: 0.5;
+  right: 8vw; top: 50%; width: min(70vh, 720px); aspect-ratio: 1; transform: translateY(-50%); opacity: 0.85;
   -webkit-mask: url("/rosette.svg") center / contain no-repeat; mask: url("/rosette.svg") center / contain no-repeat;
 }
-.lens-rx { position: absolute; left: 50%; top: 46%; transform: translate(-50%, -50%) rotate(-8deg); font: 400 clamp(220px, 34vw, 560px)/1 var(--script); color: rgba(6, 106, 69, 0.14); }
+.lens-rx { position: absolute; left: 50%; top: 46%; transform: translate(-50%, -50%) rotate(-8deg); font: 400 clamp(220px, 34vw, 560px)/1 var(--script); color: rgba(6, 106, 69, 0.24); }
 .lens-w { position: absolute; font: var(--caps); letter-spacing: 0.18em; text-transform: uppercase; color: var(--green); white-space: nowrap; }
 .lens-w b { font: 400 italic 30px/1 var(--serif); letter-spacing: 0; color: var(--gold-ink); margin-left: 6px; vertical-align: -4px; }
 .lens-w--1 { left: 14%; top: 28%; } .lens-w--2 { left: 58%; top: 22%; } .lens-w--3 { left: 36%; top: 64%; }
 .lens-w--4 { left: 74%; top: 58%; } .lens-w--5 { left: 8%; top: 84%; }
 
 /* --- declassified headings (Lando): solid bars per word wipe away and leave the type */
-.bars .bw { position: relative; display: inline-block; }
-body.story-on .bars .bw { color: transparent; }
-.bars .bw::after {
+.wbars .bw { position: relative; display: inline-block; }
+body.story-on .wbars .bw { color: transparent; }
+.wbars .bw::after {
   content: ""; position: absolute; left: -0.04em; right: -0.04em; top: 0.12em; bottom: 0.08em;
   background: var(--accent); transform: scaleX(0); transform-origin: left; pointer-events: none;
 }
-body.story-on .bars.bars-in .bw { color: inherit; transition: color 0.01s linear calc(0.54s + var(--i) * 0.065s); }
-body.story-on .bars.bars-in .bw::after { animation: bw-bar 0.9s cubic-bezier(0.7, 0, 0.2, 1) both; animation-delay: calc(0.12s + var(--i) * 0.065s); }
+body.story-on .wbars.wbars-in .bw { color: inherit; transition: color 0.01s linear calc(0.54s + var(--i) * 0.065s); }
+body.story-on .wbars.wbars-in .bw::after { animation: bw-bar 0.9s cubic-bezier(0.7, 0, 0.2, 1) both; animation-delay: calc(0.12s + var(--i) * 0.065s); }
 @keyframes bw-bar {
   0% { transform: scaleX(0); transform-origin: left; }
   46% { transform: scaleX(1); transform-origin: left; }
@@ -1910,6 +1910,6 @@ body.landing #site-nav a:hover::after, body.landing .step-link:hover::before { c
   .grain, .aura i { animation: none; }
   .band-sign { clip-path: none; }
   .band-row--caps .band-track { transform: translateX(-30%); }
-  .bars .bw { color: inherit !important; }
+  .wbars .bw { color: inherit !important; }
 }
 @media print { .grain, .aura, .loader, .orbit, .band, .hero-lens { display: none !important; } }
