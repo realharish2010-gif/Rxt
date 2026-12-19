@@ -44,8 +44,28 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install -q -r requirements.txt
+      # fix 11 (2026-12-19): two schedules and the timer all start this; a run that finds the
+      # recap already written stops here, before installing anything or calling Instagram
+      - name: Is this week's recap already written?
+        id: done
+        run: |
+          pip install -q requests
+          python - >> "$GITHUB_OUTPUT" <<'PY'
+          import os
+          import weekly
+          start, end = weekly.week_bounds()
+          made = (weekly.DIR / f"{end.isoformat()}.md").exists()
+          force = os.environ.get("FORCE", "").lower() in ("1", "true", "yes")
+          print("skip=" + ("true" if made and not force else "false"))
+          PY
+        env:
+          WEEK_ENDING: ${{ inputs.week_ending }}
+          FORCE: ${{ inputs.force }}
+      # the recap and Learn only need these two (no browser, image or voice libraries)
+      - run: pip install -q requests google-genai
+        if: steps.done.outputs.skip != 'true'
       - name: Measure posts that turned 3 days old
+        if: steps.done.outputs.skip != 'true'
         continue-on-error: true  # the recap still runs with live numbers
         run: python main.py learn
         env:
@@ -53,6 +73,7 @@ jobs:
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       - name: Write the recap
+        if: steps.done.outputs.skip != 'true'
         run: python main.py weekly
         env:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
@@ -63,6 +84,7 @@ jobs:
           WEEK_ENDING: ${{ inputs.week_ending }}
           FORCE: ${{ inputs.force }}
       - name: Commit the recap
+        if: steps.done.outputs.skip != 'true'
         run: |
           git config user.name "carousel-bot"
           git config user.email "carousel-bot@users.noreply.github.com"

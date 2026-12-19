@@ -126,8 +126,24 @@ jobs:
           TIMER: ${{ inputs.timer }}
           FORCE_PUBLISH: ${{ inputs.force }}
           AUTO_PUBLISH: ${{ vars.AUTO_PUBLISH }}
-      - name: Install
+      # fix 11 (2026-12-19): a retry of a post an earlier run already made only publishes it, so it
+      # skips the browser, ffmpeg, the 3D engine and Claude Code (one retry spent 13 minutes on apt)
+      - name: Is this slot's post already made (a retry)?
+        id: made
         if: steps.due.outputs.slot != ''
+        run: |
+          python - >> "$GITHUB_OUTPUT" <<'PY'
+          import main
+          print("retry=" + ("true" if main.already_made() else "false"))
+          PY
+        env:
+          SLOT: ${{ steps.due.outputs.slot }}
+          FORMAT: ${{ (inputs.restyle != '' || inputs.opportunity != '') && 'reel' || inputs.format }}
+      - name: Install (only what publishing needs, for a retry)
+        if: steps.due.outputs.slot != '' && steps.made.outputs.retry == 'true' && inputs.restyle == '' && inputs.opportunity == ''
+        run: pip install -r requirements.txt
+      - name: Install
+        if: steps.due.outputs.slot != '' && !(steps.made.outputs.retry == 'true' && inputs.restyle == '' && inputs.opportunity == '')
         run: |
           pip install -r requirements.txt
           playwright install --with-deps chromium
