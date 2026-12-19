@@ -1694,3 +1694,222 @@ ol.calls { list-style: decimal; padding-left: 18px; }
 .fmt-detail p { margin: 0; }
 .bar-fill.pred { background: repeating-linear-gradient(135deg, var(--gold-line) 0 4px, transparent 4px 7px); }
 .ev { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 6px; font-size: 12.5px; }
+
+/* ================================================================ 16. round 5: after landonorris.com and skylrk.com
+   Decoration only (loader.js, lando.js). Nothing here changes a page's layout of controls or what they do. */
+
+/* --- the loader: first visit per tab; CSS alone lifts it, so it can never block the page */
+.loader { display: none; }
+html.loader-on .loader {
+  position: fixed; inset: 0; z-index: 400; display: grid; place-items: center; pointer-events: none;
+  background: var(--green); color: var(--gold);
+  animation: loader-out 0.95s cubic-bezier(0.77, 0, 0.18, 1) 1.55s forwards;
+}
+.loader-mark { width: clamp(96px, 12vw, 148px); aspect-ratio: 1; }
+.loader-mark svg { width: 100%; height: 100%; overflow: visible; }
+.loader-mark path, .loader-mark circle { stroke: currentColor; }
+.loader-ring { stroke-width: 1.2; stroke-dasharray: 340; stroke-dashoffset: 340; opacity: 0.55; animation: draw 1.2s cubic-bezier(0.6, 0, 0.2, 1) 0.05s forwards; transform: rotate(-90deg); transform-origin: 60px 60px; }
+.loader-r { stroke-width: 8; stroke-dasharray: 200; stroke-dashoffset: 200; animation: draw 0.8s cubic-bezier(0.6, 0, 0.2, 1) 0.2s forwards; }
+.loader-x { stroke-width: 8; stroke-dasharray: 90; stroke-dashoffset: 90; animation: draw 0.5s cubic-bezier(0.6, 0, 0.2, 1) 0.85s forwards; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@property --load { syntax: "<integer>"; initial-value: 0; inherits: false; }
+.loader-count {
+  position: absolute; right: var(--gutter); bottom: clamp(20px, 4vh, 40px);
+  font: 800 clamp(48px, 7vw, 110px)/0.8 var(--display); font-stretch: 112%; letter-spacing: -0.02em; color: rgba(242, 201, 76, 0.9);
+  counter-reset: load var(--load); animation: load-count 1.35s cubic-bezier(0.5, 0, 0.3, 1) forwards;
+}
+.loader-count::after { content: counter(load, decimal-leading-zero); }
+@keyframes load-count { to { --load: 100; } }
+.loader-word {
+  position: absolute; left: 50%; bottom: clamp(24px, 5vh, 48px); transform: translateX(-50%);
+  font: var(--caps); letter-spacing: 0.22em; text-transform: uppercase; color: var(--chalk); white-space: nowrap;
+}
+@keyframes loader-out {
+  0% { clip-path: inset(0 0 0 0); }
+  100% { clip-path: inset(0 0 100% 0); visibility: hidden; }
+}
+/* while the loader plays, the hero waits behind it */
+html.loader-on body.landing .appear { animation-delay: calc(var(--d, 0.05s) + 1.7s); }
+
+/* --- grain (SKYLRK): fine film noise over every page, never in the way of a click */
+.grain {
+  position: fixed; inset: -50%; z-index: 350; pointer-events: none; opacity: 0.07;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.9 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+  animation: grain 0.9s steps(6) infinite;
+}
+body.landing.tone-ink .grain, body.app .grain { opacity: 0.09; mix-blend-mode: screen; filter: invert(1); }
+@keyframes grain {
+  0% { transform: translate(0, 0); } 20% { transform: translate(-3%, 2%); } 40% { transform: translate(2%, -4%); }
+  60% { transform: translate(-4%, -2%); } 80% { transform: translate(3%, 3%); } 100% { transform: translate(0, 0); }
+}
+
+/* --- the aura (SKYLRK): a soft glow behind the capsule that breathes, leans toward the mouse and warms with scroll */
+.aura {
+  position: fixed; z-index: 0; pointer-events: none;
+  right: -12vw; top: 50%; width: min(78vw, 1100px); aspect-ratio: 1;
+  transform: translate3d(var(--ax, 0px), calc(-50% + var(--ay, 0px)), 0);
+  opacity: 0; transition: opacity 1.2s var(--ease);
+}
+body.landing .aura { opacity: 0.9; }
+body.landing:not([data-chapter="0"]) .aura { opacity: 0.5; }
+body.landing.tone-ink .aura { opacity: 0.62; }
+.aura i {
+  position: absolute; inset: 0; border-radius: 50%;
+  background:
+    radial-gradient(circle at calc(42% + var(--warm, 0) * 10%) 46%, rgba(61, 187, 132, calc(0.55 - var(--warm, 0) * 0.25)) 0%, transparent 46%),
+    radial-gradient(circle at 62% 60%, rgba(242, 201, 76, calc(0.28 + var(--warm, 0) * 0.3)) 0%, transparent 50%),
+    radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.35) 0%, transparent 62%);
+  filter: blur(40px);
+  animation: aura 9s ease-in-out infinite alternate;
+}
+@keyframes aura { from { transform: scale(0.92) rotate(0deg); } to { transform: scale(1.06) rotate(24deg); } }
+
+/* --- the hero lens (Lando's helmet reveal): the engraved watermark under the paper */
+.hero-lens {
+  position: absolute; z-index: 0; top: calc(var(--header-h) * -1); bottom: 0; left: calc(50% - 50vw); width: 100vw;
+  pointer-events: none; overflow: hidden; visibility: hidden;
+  background: #e4e9e0;
+  -webkit-mask: radial-gradient(circle var(--lr, 0px) at var(--lx, 50%) var(--ly, 50%), #000 0 82%, rgba(0, 0, 0, 0.6) 92%, transparent 100%);
+  mask: radial-gradient(circle var(--lr, 0px) at var(--lx, 50%) var(--ly, 50%), #000 0 82%, rgba(0, 0, 0, 0.6) 92%, transparent 100%);
+}
+.hero-lens.on { visibility: visible; }
+.hero-copy, .chapter--hero .scroll-cue { z-index: 1; }
+.lens-lines, .lens-rosette { position: absolute; background: var(--green); }
+.lens-lines {
+  inset: 0; opacity: 0.55;
+  -webkit-mask: url("/contours.svg") center / 46% auto repeat; mask: url("/contours.svg") center / 46% auto repeat;
+}
+.lens-rosette {
+  right: 8vw; top: 50%; width: min(70vh, 720px); aspect-ratio: 1; transform: translateY(-50%); opacity: 0.5;
+  -webkit-mask: url("/rosette.svg") center / contain no-repeat; mask: url("/rosette.svg") center / contain no-repeat;
+}
+.lens-rx { position: absolute; left: 50%; top: 46%; transform: translate(-50%, -50%) rotate(-8deg); font: 400 clamp(220px, 34vw, 560px)/1 var(--script); color: rgba(6, 106, 69, 0.14); }
+.lens-w { position: absolute; font: var(--caps); letter-spacing: 0.18em; text-transform: uppercase; color: var(--green); white-space: nowrap; }
+.lens-w b { font: 400 italic 30px/1 var(--serif); letter-spacing: 0; color: var(--gold-ink); margin-left: 6px; vertical-align: -4px; }
+.lens-w--1 { left: 14%; top: 28%; } .lens-w--2 { left: 58%; top: 22%; } .lens-w--3 { left: 36%; top: 64%; }
+.lens-w--4 { left: 74%; top: 58%; } .lens-w--5 { left: 8%; top: 84%; }
+
+/* --- declassified headings (Lando): solid bars per word wipe away and leave the type */
+.bars .bw { position: relative; display: inline-block; }
+body.story-on .bars .bw { color: transparent; }
+.bars .bw::after {
+  content: ""; position: absolute; left: -0.04em; right: -0.04em; top: 0.12em; bottom: 0.08em;
+  background: var(--accent); transform: scaleX(0); transform-origin: left; pointer-events: none;
+}
+body.story-on .bars.bars-in .bw { color: inherit; transition: color 0.01s linear calc(0.54s + var(--i) * 0.065s); }
+body.story-on .bars.bars-in .bw::after { animation: bw-bar 0.9s cubic-bezier(0.7, 0, 0.2, 1) both; animation-delay: calc(0.12s + var(--i) * 0.065s); }
+@keyframes bw-bar {
+  0% { transform: scaleX(0); transform-origin: left; }
+  46% { transform: scaleX(1); transform-origin: left; }
+  54% { transform: scaleX(1); transform-origin: right; }
+  100% { transform: scaleX(0); transform-origin: right; }
+}
+
+/* --- mixed type (Lando): the accent words of the formula switch to the thin serif */
+.statement .w.hl { font-family: var(--serif); font-weight: 400; font-style: italic; font-stretch: 100%; letter-spacing: -0.01em; font-size: 1.12em; line-height: 0.8; }
+
+/* --- the marquee band (Lando): two giant rows that slide with scroll, a signature that writes itself */
+.band { position: relative; z-index: 3; overflow: hidden; padding: clamp(40px, 8vh, 100px) 0; pointer-events: none; }
+.band-row { overflow: hidden; white-space: nowrap; }
+.band-track { display: inline-flex; will-change: transform; }
+.band-track > span { flex: none; padding-right: 0.3em; }
+.band-row--serif { font: 400 italic clamp(64px, 10vw, 180px)/1 var(--serif); color: var(--accent); letter-spacing: -0.02em; }
+.band-row--caps {
+  font-family: var(--display); font-weight: 850; font-stretch: 125%; text-transform: uppercase;
+  font-size: clamp(56px, 9vw, 168px); line-height: 0.92; letter-spacing: -0.025em; color: var(--fg); margin-top: -0.06em;
+}
+.band-row--caps .band-track { transform: translateX(-50%); }
+.band-sign {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -46%) rotate(-9deg);
+  font: 400 clamp(120px, 18vw, 330px)/1 var(--script); color: var(--gold);
+  text-shadow: 0 3px 0 rgba(12, 20, 16, 0.25);
+  clip-path: inset(-20% 100% -20% -5%);
+}
+.band.in .band-sign { animation: in-write 1.6s cubic-bezier(0.45, 0, 0.2, 1) 0.25s forwards; }
+
+/* --- the closing chapter as Lando's footer card: a big rounded ink card with a tab on top */
+.chapter--cta {
+  --card: #16221c;
+  margin: clamp(90px, 14vh, 170px) max(var(--gutter), calc((100% - var(--maxw)) / 2 + var(--gutter))) clamp(24px, 4vh, 48px);
+  max-width: none; border-radius: 28px; background: var(--card); overflow: visible;
+  box-shadow: inset 0 0 0 1px rgba(242, 201, 76, 0.14);
+  padding-top: clamp(130px, 22vh, 240px);
+  cursor: default;
+}
+.chapter--cta::before {
+  content: ""; position: absolute; left: 50%; bottom: calc(100% - 1px); width: clamp(180px, 22vw, 300px); height: 34px;
+  transform: translateX(-50%); background: var(--card); border-radius: 24px 24px 0 0;
+  box-shadow: inset 0 1px 0 rgba(242, 201, 76, 0.14);
+}
+.chapter--cta::after {
+  content: ""; position: absolute; left: 50%; bottom: calc(100% - 1px); height: 24px;
+  width: calc(clamp(180px, 22vw, 300px) + 48px); transform: translateX(-50%);
+  background:
+    radial-gradient(circle at 0 0, transparent 23.5px, var(--card) 24px) left bottom / 24px 24px no-repeat,
+    radial-gradient(circle at 100% 0, transparent 23.5px, var(--card) 24px) right bottom / 24px 24px no-repeat;
+  pointer-events: none;
+}
+.chapter--cta .cta-title, .chapter--cta .cta-actions { position: relative; z-index: 2; }
+.chapter--cta.orbit-drag { cursor: grabbing; }
+
+/* --- the orbit (SKYLRK): tokens float round the closing title with depth blur */
+.orbit { position: absolute; z-index: 1; left: 50%; top: 52%; width: min(92%, 1180px); height: 70%; transform: translate(-50%, -50%); pointer-events: none; }
+.orb { position: absolute; left: 50%; top: 50%; display: grid; place-items: center; will-change: transform, filter, opacity; }
+.orb--coin {
+  width: 64px; height: 64px; margin: -32px 0 0 -32px; border-radius: 50%;
+  background: radial-gradient(circle at 34% 30%, #fff3c2 0%, #f7d877 22%, #f2c94c 46%, #b88a1c 78%, #7a5a10 100%);
+  box-shadow: inset 0 0 0 4px rgba(122, 90, 16, 0.45), inset 0 0 0 7px rgba(255, 243, 194, 0.35), 0 18px 30px rgba(0, 0, 0, 0.35);
+}
+.orb--coin i { font: 700 26px/1 var(--display); font-style: normal; color: rgba(110, 82, 8, 0.75); text-shadow: 0 1px 0 rgba(255, 243, 194, 0.6); }
+.orb--capsule {
+  width: 30px; height: 78px; margin: -39px 0 0 -15px; border-radius: 15px;
+  background:
+    linear-gradient(90deg, rgba(255, 255, 255, 0) 18%, rgba(255, 255, 255, 0.55) 30%, rgba(255, 255, 255, 0) 44%),
+    linear-gradient(180deg, #3dbb84 0%, #066a45 49%, #f2c94c 51%, #b88a1c 100%);
+  box-shadow: 0 16px 26px rgba(0, 0, 0, 0.35);
+}
+.orb--card {
+  width: 56px; height: 70px; margin: -35px 0 0 -28px; border-radius: 6px; background: #e4e9e0;
+  box-shadow: 0 16px 28px rgba(0, 0, 0, 0.35);
+}
+.orb--card i {
+  position: absolute; inset: 7px 7px auto; height: 30px; border-radius: 3px;
+  background: linear-gradient(135deg, #066a45, #3dbb84);
+  box-shadow: 0 38px 0 -11px rgba(12, 20, 16, 0.35), 0 47px 0 -12px rgba(12, 20, 16, 0.22);
+}
+
+/* --- hand-drawn underline (Lando's menu): landing nav and step links */
+body.landing #site-nav a::after, body.landing .step-link::before {
+  content: ""; position: absolute; left: 8px; right: 8px; bottom: 2px; height: 9px; transform: none;
+  background: var(--accent);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10' preserveAspectRatio='none'%3E%3Cpath d='M2 6.5C18 3 30 8.5 48 5.2S80 3 98 4.6' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10' preserveAspectRatio='none'%3E%3Cpath d='M2 6.5C18 3 30 8.5 48 5.2S80 3 98 4.6' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  clip-path: inset(0 100% 0 0); transition: clip-path 0.5s var(--ease);
+}
+body.landing .step-link { position: relative; }
+body.landing .step-link::before { bottom: -8px; left: 4px; right: 4px; }
+body.landing #site-nav a:hover::after, body.landing .step-link:hover::before { clip-path: inset(0 0 0 0); transform: none; }
+
+/* --- phones and touch: no lens, lighter orbit, smaller band */
+@media (max-width: 900px) {
+  .hero-lens { display: none; }
+  .aura { right: -30vw; top: calc(var(--header-h) + 18svh); width: 120vw; }
+  .chapter--cta { border-radius: 20px; margin-left: 12px; margin-right: 12px; padding-top: 120px; }
+  .chapter--cta::before { width: 150px; height: 26px; }
+  .chapter--cta::after { width: 198px; }
+  .orbit { width: 100%; height: 60%; }
+  .orb { filter: none !important; }
+  .band-sign { font-size: min(34vw, 180px); }
+}
+@media (hover: none) { .hero-lens { display: none; } }
+
+/* --- less motion: still versions of all of it */
+@media (prefers-reduced-motion: reduce) {
+  .loader, .hero-lens { display: none !important; }
+  .grain, .aura i { animation: none; }
+  .band-sign { clip-path: none; }
+  .band-row--caps .band-track { transform: translateX(-30%); }
+  .bars .bw { color: inherit !important; }
+}
+@media print { .grain, .aura, .loader, .orbit, .band, .hero-lens { display: none !important; } }

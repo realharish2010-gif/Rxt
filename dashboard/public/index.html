@@ -12,10 +12,26 @@
   <link rel="preload" href="/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="/loader.js"></script>
   <link rel="stylesheet" href="/style.css">
   <link rel="modulepreload" href="/vendor/three.module.min.js">
 </head>
 <body class="landing">
+  <!-- First visit per tab: a branded loader (CSS only; loader.js decides if it plays, it always lifts itself). -->
+  <div class="loader" aria-hidden="true">
+    <div class="loader-mark">
+      <svg viewBox="0 0 120 120" fill="none" stroke-linecap="square" stroke-linejoin="miter">
+        <circle class="loader-ring" cx="60" cy="60" r="54"/>
+        <path class="loader-r" d="M38 88 V30 H62 C74 30 80 37 80 46 C80 55 74 62 62 62 H38"/>
+        <path class="loader-x" d="M58 62 L88 94 M88 66 L62 94"/>
+      </svg>
+    </div>
+    <span class="loader-count"></span>
+    <span class="loader-word">Filling the prescription</span>
+  </div>
+  <!-- Fine film grain over every page, and a soft glow behind the capsule on the landing page (decoration). -->
+  <div class="grain" aria-hidden="true"></div>
+  <div class="aura landing-only" aria-hidden="true"><i></i></div>
   <!-- Engraved money lines behind every page (a mask, so each page tone can colour them). -->
   <div class="contours" aria-hidden="true"></div>
 
@@ -70,6 +86,17 @@
 
     <main class="hero landing-only" id="top">
       <section class="chapter chapter--hero" data-tone="paper" data-chapter="0" aria-labelledby="hero-title">
+        <!-- The lens: a circle that follows the mouse and uncovers the engraved watermark under the paper (lando.js). -->
+        <div class="hero-lens" aria-hidden="true">
+          <span class="lens-lines"></span>
+          <span class="lens-rosette"></span>
+          <span class="lens-rx">Rx</span>
+          <span class="lens-w lens-w--1">Shares <b>×5</b></span>
+          <span class="lens-w lens-w--2">Saves <b>×3</b></span>
+          <span class="lens-w lens-w--3">Comments <b>×2</b></span>
+          <span class="lens-w lens-w--4">Reach <b>×1</b></span>
+          <span class="lens-w lens-w--5">No. 001 · Measured after 3 days</span>
+        </div>
         <div class="hero-copy">
           <p class="rx-meta appear appear--soft" style="--d:0.2s" aria-label="Prescription">
             <span class="rx-mark" aria-hidden="true">Rx</span>
@@ -122,6 +149,13 @@
         </ol>
       </section>
 
+      <!-- Two giant rows that slide with scroll, and a signature that writes itself (decoration, lando.js). -->
+      <div class="band" aria-hidden="true">
+        <div class="band-row band-row--serif"><div class="band-track"><span>Plan it · Make it · Approve it · Learn from it · </span><span>Plan it · Make it · Approve it · Learn from it · </span></div></div>
+        <div class="band-row band-row--caps"><div class="band-track"><span>Three posts a day, every day · </span><span>Three posts a day, every day · </span></div></div>
+        <span class="band-sign">RXT</span>
+      </div>
+
       <section class="chapter chapter--label" id="label" data-tone="paper" data-chapter="3" aria-labelledby="label-title">
         <div class="label-copy" data-reveal>
           <p class="eyebrow"><span class="eyebrow-no">03</span> On the label</p>
@@ -160,6 +194,7 @@
       </section>
 
       <section class="chapter chapter--cta" id="start" data-tone="ink" data-chapter="5" aria-labelledby="cta-title">
+        <div class="orbit" aria-hidden="true"></div>
         <h2 class="cta-title" id="cta-title" data-reveal><span class="h-display">Take it</span> <span class="h-serif">from here.</span></h2>
         <div class="hero-actions cta-actions" data-reveal>
           <a class="btn btn-solid" href="#signin" data-signin>Sign in to the dashboard <span class="btn-arrow" aria-hidden="true">→</span></a>
@@ -236,6 +271,7 @@
   <script src="/app-story.js"></script>
   <script src="/story.js"></script>
   <script src="/handover.js"></script>
+  <script src="/lando.js"></script>
   <script type="module" src="/hero3d.js"></script>
   <script type="module" src="/app3d.js"></script>
 </body>
