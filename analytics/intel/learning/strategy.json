@@ -152,9 +152,9 @@
    "direction": "improving"
   },
   "feed": {
-   "recent": 0.4,
+   "recent": 0.6,
    "before": 0.8,
-   "change": 0.5,
+   "change": 0.75,
    "direction": "declining"
   }
  },
@@ -211,5 +211,5 @@
   }
  ],
  "explore_share": 0.33,
- "updated": "2026-12-19T07:01:57+00:00"
+ "updated": "2026-12-19T08:08:40+00:00"
 }
