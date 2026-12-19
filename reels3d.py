@@ -605,10 +605,7 @@ def brief(chosen, history, remake=None):
     else:
         lines.append(f"Content type: {chosen.get('content_type') or chosen.get('angle')}; topic area: "
                      f"{chosen.get('topic_area')}; hook style: {chosen.get('hook_style')}")
-    t = None  # Harish (2026-12-13): Reels never get news or search trends; Instagram formats come from intel/
-    if t:
-        lines.append(f"Tie it to this trend: {t.get('headline')} ({t.get('source')}, {t.get('link')}). "
-                     f"Angle: {t.get('angle') or t.get('why') or ''}")
+    # Harish (2026-12-13): Reels never get news or search trends; Instagram formats come from intel/
     if chosen.get("promo_angle"):
         import promo
         lines.append("This is a PROMOTIONAL Reel about RXT itself. " + promo.prompt_block(chosen["promo_angle"], 7).split("FORMAT:")[0]
