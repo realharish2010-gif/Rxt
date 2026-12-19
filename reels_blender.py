@@ -408,8 +408,7 @@ def brief(chosen, history, remake=None, outdir=None):
     import reels3d
     import styles
     s = chosen["style"]
-    text = reels3d.brief(chosen, history, remake).replace("the look still follows DIRECTOR.md",
-                                                          "the look follows the visual style")
+    text = reels3d.brief(chosen, history, remake)
     text = text.replace(" If it is one of the Reels in reel3d/reference/, study that one closely.", "")
     others = [h for h in history if h.get("reel_visual_style") == s["id"] and h.get("topic")][-6:]
     if others:
@@ -500,7 +499,7 @@ Do not render the full video and do not change any file outside {rel}/."""
         # a Blender preview takes minutes (about 30-60 s a frame), past Claude Code's usual 2-minute command limit
         env.update(BASH_DEFAULT_TIMEOUT_MS="900000", BASH_MAX_TIMEOUT_MS="1800000")
         r = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, env=env,
-                           timeout=(minutes or s.get("claude_blender_minutes") or s.get("claude_minutes", 35)) * 60)
+                           timeout=(minutes or s.get("claude_minutes", 35)) * 60)
     except subprocess.TimeoutExpired:
         print("::warning::Claude ran out of time directing the Blender Reel")
         return None

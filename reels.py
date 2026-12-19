@@ -29,8 +29,6 @@ DEFAULTS = {
     "slots": ["evening"],  # calendar slots that post a Reel instead of a carousel
     "remake_share": 0.5,  # share of Reels that remake a proven carousel, when one exists
     "remake_min_rel": 1.2,  # "proven" = scored at least this much better than a typical post
-    "seconds": [20, 35],  # target length
-    "language": "English",  # English, Hinglish (Roman script) or Hindi (Devanagari)
     # Claude (Claude Code on the Claude subscription) writes a brand-new 3D scene for every Reel, see
     # reels3d.py and reel3d/DIRECTOR.md. It is the only way Reels are made: Gemini never makes them.
     "style": "claude3d",
@@ -118,9 +116,6 @@ def choose_format(slot, history, day, posts):
 
 
 # ---------------------------------------------------------------- what a Reel is about
-
-DIRECTOR = ROOT / "reel3d" / "DIRECTOR.md"
-
 
 def invents(s=None):
     """True when Claude invents each Reel's concept itself (the default)."""

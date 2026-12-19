@@ -185,11 +185,6 @@ def _hz(m):
     return 440 * 2 ** ((m - 69) / 12)
 
 
-def _env(n, a, d):
-    t = np.arange(n) / SR
-    return np.minimum(t / max(a, 1e-4), 1) * np.exp(-t / d)
-
-
 def music(seconds, bpm, seed, style=None):
     """An upbeat, royalty-free loop made from scratch, locked to the scene's tempo so cuts land on
     the beat. Styles: 'bounce' (four-on-the-floor pop/house) or 'trap' (half-time 808s and hat rolls)."""
@@ -924,10 +919,6 @@ def trim_hashtags(text, keep=MAX_HASHTAGS):
         return m.group(0) if seen <= keep else ""
     out = re.sub(r"(?<!\w)#\w+", one, text)
     return "\n".join(re.sub(r"[ \t]{2,}", " ", l).rstrip() for l in out.split("\n")).strip()
-
-
-def caption(script):
-    return (trim_hashtags(script["caption"].strip()) + "\n\n" + CFG.get("caption_footer", "")).strip()
 
 
 # ---------------------------------------------------------------- CLI

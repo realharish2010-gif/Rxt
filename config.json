@@ -59,9 +59,7 @@
     "enabled": true,
     "per_day": 1,
     "slots": ["evening"],
-    "remake_share": 0.5,
-    "seconds": [20, 35],
-    "language": "English"
+    "remake_share": 0.5
   },
   "colors": {
     "bg": "#FFFFFF",
