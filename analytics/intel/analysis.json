@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated_at": "2026-12-20T13:39:30+00:00",
+ "updated_at": "2026-12-20T14:40:17+00:00",
  "counts": {
   "reel": 12,
   "feed": 3
@@ -997,11 +997,11 @@
    "idea_score": null,
    "template": null,
    "record": "partial",
-   "hook_type": null,
-   "structure": null,
-   "cta_type": null,
-   "topic_cluster": null,
-   "objective": null,
+   "hook_type": "relatable situation",
+   "structure": "explainer",
+   "cta_type": "question to comment",
+   "topic_cluster": "about RXT",
+   "objective": "educate",
    "values": {
     "1h": 17
    },
@@ -1170,5 +1170,5 @@
    "audience demographics (under 100 followers)"
   ]
  },
- "updated": "2026-12-20T13:39:30+00:00"
+ "updated": "2026-12-20T14:40:17+00:00"
 }
