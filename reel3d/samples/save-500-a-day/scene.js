@@ -92,7 +92,7 @@ export default async function (kit) {
   mk('cta', 'dark'); const ctaH = headline(L.cta, 'Just ₹500 a day.', '₹500', null, 200, 250);
   const bub = el('div', 'bubble', L.cta.dom, '<div class="av"></div><div class="tx"><b>Comment below</b>Comment 500 if you’re starting today</div>');
   bub.style.top = '1180px';
-  const pill = el('div', 'pill', L.cta.dom, 'Follow @testrxt for more'); pill.style.top = '1420px';
+  const pill = el('div', 'pill', L.cta.dom, 'Follow @rxt_a_financial_health_clinic for more'); pill.style.top = '1420px';
   pill.style.background = '#F2C94C'; pill.style.color = '#08311f'; pill.dataset.base = 'translateX(-50%)';
   const foot = el('div', 'foot', L.cta.dom, 'Educational content only. Not personalised financial advice.'); foot.style.top = '1520px';
   Object.values(L).forEach(l => l.fit());

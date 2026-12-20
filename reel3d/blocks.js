@@ -301,7 +301,7 @@ const BLOCKS = {
     const orbit = []; for (let i = 0; i < 12; i++) { const c = coin(.4); c.userData = {a: i / 12 * 7, r: 4 + rnd() * .6, y: (rnd() - .5) * 2.4, s: rnd() * 6}; b.g.add(c); orbit.push(c); }
     const head = headline(b, s.text, s.accent, s.kicker, 200, 330);
     const bub = s.prompt ? el('div', 'bubble', b.dom, `<div class="av"></div><div class="tx"><b>Comment below</b>${esc(s.prompt)}</div>`) : null;
-    const pill = el('div', 'pill', b.dom, esc(s.follow || 'Follow ' + (window.STORY_HANDLE || '@testrxt')));
+    const pill = el('div', 'pill', b.dom, esc(s.follow || 'Follow ' + (window.STORY_HANDLE || '@rxt_a_financial_health_clinic')));
     pill.style.top = s.prompt ? '1460px' : '1300px'; pill.style.background = '#F2C94C'; pill.style.color = '#08311f'; pill.dataset.base = 'translateX(-50%)';
     const foot = el('div', 'foot', b.dom, 'Educational content only. Not personalised financial advice.');
     b.need = 2.6; b.read = words(s.text, s.prompt) + 2;

@@ -1,4 +1,4 @@
-{"bpm":120,"seed":5,"handle":"@testrxt","blocks":[
+{"bpm":120,"seed":5,"handle":"@rxt_a_financial_health_clinic","blocks":[
 {"block":"hook","text":"What if you saved ₹500 every day?","accent":"₹500","mood":"thinking"},
 {"block":"whatif","question":"₹500 a day. Watch this.","accent":"₹500","daily":500,"steps":[{"label":"1 day","days":1},{"label":"1 month","days":30},{"label":"1 year","days":365},{"label":"10 years","days":3650}],"note":"Plain saving. No returns added."},
 {"block":"timeline","title":"10 years vs 20 years","accent":"20","daily":500,"left":{"label":"10 years","years":10},"right":{"label":"20 years","years":20}},

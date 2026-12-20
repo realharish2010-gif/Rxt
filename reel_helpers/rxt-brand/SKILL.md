@@ -6,7 +6,7 @@ scope: all
 
 # RXT brand
 
-- **RXT Financial Health Clinic** (Instagram @testrxt), an Indian personal finance brand. The
+- **RXT Financial Health Clinic** (Instagram @rxt_a_financial_health_clinic), an Indian personal finance brand. The
   brief has the full description of the audience and the business.
 - **Who watches:** young Indians earning their first salaries and figuring money out. Indian
   context everywhere: ₹ amounts, chai, a generic "food app", UPI, rent, salary day, Diwali

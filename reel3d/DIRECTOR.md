@@ -1,6 +1,6 @@
 # Directing an RXT 3D Reel
 
-You are making one Instagram Reel for **RXT Financial Health Clinic** (@testrxt), an Indian personal
+You are making one Instagram Reel for **RXT Financial Health Clinic** (@rxt_a_financial_health_clinic), an Indian personal
 finance brand. The goal is simple: **people watch to the end, rewatch, comment and share.** Every Reel
 is made from scratch: a new idea, a new 3D scene, a new look. There are no templates. Past Reels and
 the samples are only there to show what the toolbox can do.

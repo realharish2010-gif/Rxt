@@ -1,0 +1,70 @@
+{
+  "brand": "RXT Financial Health Clinic",
+  "handle": "@testrxt",
+  "niche": "RXT is a financial health clinic. It helps individuals build financial health through simple financial education and guidance: budgeting, saving, debt, credit, emergency funds, insurance basics, and making informed money decisions. The audience is everyday people who feel unsure about money and want clear, practical steps.",
+  "voice": "professional, trustworthy, clear, confident and approachable. Educational, never salesy. Plain language, short sentences, no jargon without a quick explanation.",
+  "rules": "Educational content only. Never promise or imply returns, never recommend specific stocks, funds, loans, or products, and never give personalised advice. Teach general principles and give one concrete, realistic example or action step per content slide. Do not use scare tactics or hype.",
+  "caption_footer": "Educational content only. This is not personalised financial advice.",
+  "cta": "Follow RXT for better financial health",
+  "slides": 7,
+  "templates": ["spray", "arches", "collage", "brutal", "ribbon"],
+  "schedule": {
+    "utc_offset": "+05:30",
+    "max_per_day": 3,
+    "min_gap_minutes": 150,
+    "max_same_type_per_day": 2,
+    "max_promotional_per_day": 1,
+    "slots": {
+      "morning": {"window": ["07:00", "10:30"], "times": ["08:30", "07:30", "09:30"]},
+      "midday": {"window": ["12:00", "15:00"], "times": ["13:00", "12:30", "14:00"]},
+      "evening": {"window": ["18:30", "22:30"], "times": ["20:00", "19:00", "21:00"]}
+    }
+  },
+  "learning": {
+    "measure_after_days": 3,
+    "explore_rate": 0.3,
+    "min_measured": 5,
+    "weights": {"reach": 1, "shares": 5, "saved": 3, "comments": 2, "likes": 1}
+  },
+  "trends": {
+    "share": 0.25,
+    "max_age_days": 3,
+    "competitors": ["groww_official", "economictimes", "moneycontrolcom", "labourlawadvisor", "zerodhaonline"]
+  },
+  "general_trends": {
+    "share": 0.25,
+    "voice": "fun, casual, playful and warm, like a friend who is good with money. Light humour and everyday Indian references, still clear, kind and accurate."
+  },
+  "promotional": {
+    "share": 0.25,
+    "cta": "",
+    "facts": [
+      "RXT is a financial health clinic for individuals.",
+      "RXT helps people build financial health through simple financial education and guidance.",
+      "RXT covers budgeting, saving, debt, credit, emergency funds, insurance basics and making informed money decisions.",
+      "RXT is for everyday people who feel unsure about money and want clear, practical steps.",
+      "RXT explains things in plain language, without jargon.",
+      "RXT does not sell or recommend specific financial products, and never promises returns."
+    ]
+  },
+  "intel": {
+    "max_calls_per_run": 40,
+    "baseline_window": 20,
+    "min_baseline": 5
+  },
+  "reels": {
+    "style": "claude3d",
+    "illustrative_returns": true,
+    "claude_weekly_budget_usd": 50,
+    "enabled": true,
+    "per_day": 1,
+    "slots": ["evening"],
+    "remake_share": 0.5
+  },
+  "colors": {
+    "bg": "#FFFFFF",
+    "accent": "#F2C94C",
+    "text": "#087A50",
+    "muted": "#333333"
+  }
+}
