@@ -1,6 +1,6 @@
 # Analytics intelligence
 
-Updated 2026-12-20T07:08:22+00:00 UTC. Posts with numbers: 40 Reels, 29 carousels/photos. Group results are correlations, shrunk toward typical; 'low' confidence can easily be chance.
+Updated 2026-12-20T08:08:20+00:00 UTC. Posts with numbers: 40 Reels, 29 carousels/photos. Group results are correlations, shrunk toward typical; 'low' confidence can easily be chance.
 
 ## Good engagement, poor reach
 
