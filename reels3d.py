@@ -43,11 +43,10 @@ ROOT = pathlib.Path(__file__).parent
 CFG = json.loads((ROOT / "config.json").read_text())
 KIT = ROOT / "reel3d"
 W, H, FPS, SR = 1080, 1920, 30, 48000
-# Harish (2026-12-19, fix 1 of the pipeline check-up): Blender Reels came out at 120 to 390 MB
-# (27 to 89 Mbps) with plain -crf 18, and Instagram rejected 9 of 17 with ProcessingFailedError.
-# Quality stays crf 18, but the bitrate is capped well under Meta's 25 Mbps Reel limit, so a
-# 75-second Reel is at most about 115 MB. reels_blender.py uses the same cap.
-VIDEO_CAP = ["-maxrate", "12M", "-bufsize", "24M"]
+# Harish (2026-12-20): no bitrate cap. Reels are made at full crf 18 quality; only a video that
+# Instagram refuses is made smaller (reels.shrink, just enough to fit), then sent once more.
+# (2026-12-19 fix 1 had capped every Reel at 12 Mbps.) reels_blender.py uses the same list.
+VIDEO_CAP = []
 GL_ARGS = ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"]
 
 
