@@ -452,7 +452,16 @@
    "hook": "💰 இன்னைக்கு ₹1 லட்சம்… 10 வருடம் கழிச்சும் அதே Value இருக்குமா?",
    "hook_from": "caption",
    "permalink": "https://www.instagram.com/reel/Dfw1sh8EhuB/",
-   "posted_at": "2026-11-15T13:01:11+00:00"
+   "posted_at": "2026-11-15T13:01:11+00:00",
+   "tag_tries": 1,
+   "tags": {
+    "hook_type": "question",
+    "structure": "explainer",
+    "cta_type": "none",
+    "topic_cluster": "investing and compounding",
+    "objective": "educate"
+   },
+   "tags_by": "gemini"
   },
   "18118208399153461": {
    "media_id": "18118208399153461",
@@ -465,7 +474,16 @@
    "hook": "💡 What if your child learned to make smarter money decisions today?",
    "hook_from": "caption",
    "permalink": "https://www.instagram.com/p/Dfwuzw6iHe1/",
-   "posted_at": "2026-11-15T12:00:29+00:00"
+   "posted_at": "2026-11-15T12:00:29+00:00",
+   "tag_tries": 1,
+   "tags": {
+    "hook_type": "question",
+    "structure": "explainer",
+    "cta_type": "none",
+    "topic_cluster": "family and social money",
+    "objective": "promote RXT"
+   },
+   "tags_by": "gemini"
   },
   "18119084438157242": {
    "media_id": "18119084438157242",
@@ -476,7 +494,16 @@
    "hook": "Every child carries a world of dreams, ideas and possibilities. ✨",
    "hook_from": "caption",
    "permalink": "https://www.instagram.com/p/DftB3qHjkkf/",
-   "posted_at": "2026-11-14T01:30:05+00:00"
+   "posted_at": "2026-11-14T01:30:05+00:00",
+   "tag_tries": 1,
+   "tags": {
+    "hook_type": "bold claim or hot take",
+    "structure": "explainer",
+    "cta_type": "none",
+    "topic_cluster": "family and social money",
+    "objective": "promote RXT"
+   },
+   "tags_by": "gemini"
   },
   "18351506401281802": {
    "media_id": "18351506401281802",
@@ -489,7 +516,16 @@
    "hook": "💰 First Salary வந்தாச்சு… அடுத்து என்ன?",
    "hook_from": "caption",
    "permalink": "https://www.instagram.com/reel/DfrsKrjlgG5/",
-   "posted_at": "2026-11-13T13:01:45+00:00"
+   "posted_at": "2026-11-13T13:01:45+00:00",
+   "tag_tries": 1,
+   "tags": {
+    "hook_type": "question",
+    "structure": "list or steps",
+    "cta_type": "none",
+    "topic_cluster": "income and salary",
+    "objective": "educate"
+   },
+   "tags_by": "gemini"
   },
   "17941673703391080": {
    "media_id": "17941673703391080",
@@ -502,7 +538,16 @@
    "hook": "“ I WANT IT RIGHT NOW! ” 😄",
    "hook_from": "caption",
    "permalink": "https://www.instagram.com/p/Dfl3rk5GgWj/",
-   "posted_at": "2026-11-11T06:46:22+00:00"
+   "posted_at": "2026-11-11T06:46:22+00:00",
+   "tag_tries": 1,
+   "tags": {
+    "hook_type": "relatable situation",
+    "structure": "explainer",
+    "cta_type": "none",
+    "topic_cluster": "family and social money",
+    "objective": "promote RXT"
+   },
+   "tags_by": "gemini"
   },
   "17939392929393139": {
    "media_id": "17939392929393139",
@@ -513,7 +558,16 @@
    "hook": "❤️ Money can be a sensitive topic in relationships. But avoiding the conversation won't solve it.",
    "hook_from": "caption",
    "permalink": "https://www.instagram.com/reel/DfZqiDBjH2t/",
-   "posted_at": "2026-11-06T13:01:04+00:00"
+   "posted_at": "2026-11-06T13:01:04+00:00",
+   "tag_tries": 1,
+   "tags": {
+    "hook_type": "bold claim or hot take",
+    "structure": "explainer",
+    "cta_type": "none",
+    "topic_cluster": "family and social money",
+    "objective": "educate"
+   },
+   "tags_by": "gemini"
   },
   "18075592160487649": {
    "media_id": "18075592160487649",
@@ -526,7 +580,16 @@
    "hook": "பல Goals இருக்கு… ஆனால் முதலில் எதுக்கு Priority கொடுக்கணும்? 🤔🎯",
    "hook_from": "caption",
    "permalink": "https://www.instagram.com/reel/DfTw7URko3G/",
-   "posted_at": "2026-11-04T06:01:27+00:00"
+   "posted_at": "2026-11-04T06:01:27+00:00",
+   "tag_tries": 1,
+   "tags": {
+    "hook_type": "question",
+    "structure": "explainer",
+    "cta_type": "none",
+    "topic_cluster": "budgeting",
+    "objective": "educate"
+   },
+   "tags_by": "gemini"
   },
   "18122208416515576": {
    "media_id": "18122208416515576",
@@ -539,7 +602,16 @@
    "hook": "Office-ல Annual Review பண்ணுறோம்… ஆனால் நம்ம Money-க்கு Annual Review பண்ணுறோமா? 🤔",
    "hook_from": "caption",
    "permalink": "https://www.instagram.com/reel/DfPQenhgntm/",
-   "posted_at": "2026-11-02T12:01:03+00:00"
+   "posted_at": "2026-11-02T12:01:03+00:00",
+   "tag_tries": 1,
+   "tags": {
+    "hook_type": "question",
+    "structure": "comparison",
+    "cta_type": "none",
+    "topic_cluster": "budgeting",
+    "objective": "educate"
+   },
+   "tags_by": "gemini"
   },
   "18145431109606705": {
    "media_id": "18145431109606705",
@@ -552,7 +624,16 @@
    "hook": "Last 30 days-ல உங்கள் பணம் எங்கே போச்சு? 🤔💸",
    "hook_from": "caption",
    "permalink": "https://www.instagram.com/reel/DfJCOkVDVbc/",
-   "posted_at": "2026-10-31T02:00:54+00:00"
+   "posted_at": "2026-10-31T02:00:54+00:00",
+   "tag_tries": 1,
+   "tags": {
+    "hook_type": "question",
+    "structure": "explainer",
+    "cta_type": "none",
+    "topic_cluster": "spending habits",
+    "objective": "educate"
+   },
+   "tags_by": "gemini"
   },
   "18220718809354755": {
    "media_id": "18220718809354755",
@@ -565,7 +646,16 @@
    "hook": "Rich-ஆ இருக்கிறது வேற… Financially Secure-ஆ இருக்கிறது வேற. 💰",
    "hook_from": "caption",
    "permalink": "https://www.instagram.com/reel/DfHvs7zgOTg/",
-   "posted_at": "2026-10-30T13:59:57+00:00"
+   "posted_at": "2026-10-30T13:59:57+00:00",
+   "tag_tries": 1,
+   "tags": {
+    "hook_type": "bold claim or hot take",
+    "structure": "comparison",
+    "cta_type": "none",
+    "topic_cluster": "saving",
+    "objective": "educate"
+   },
+   "tags_by": "gemini"
   },
   "18133728037738141": {
    "media_id": "18133728037738141",
@@ -578,7 +668,16 @@
    "hook": "🚨 Salary நின்னா… எத்தனை மாசம் உங்களால manage பண்ண முடியும்?",
    "hook_from": "caption",
    "permalink": "https://www.instagram.com/reel/DfFLPFcjKpO/",
-   "posted_at": "2026-10-29T14:02:47+00:00"
+   "posted_at": "2026-10-29T14:02:47+00:00",
+   "tag_tries": 1,
+   "tags": {
+    "hook_type": "question",
+    "structure": "explainer",
+    "cta_type": "none",
+    "topic_cluster": "emergency fund",
+    "objective": "educate"
+   },
+   "tags_by": "gemini"
   },
   "17913078420550666": {
    "media_id": "17913078420550666",
@@ -591,7 +690,16 @@
    "hook": "💰 உங்களுக்கு extra-ஆ ₹1 lakh கிடைச்சா… என்ன பண்ணுவீங்க?",
    "hook_from": "caption",
    "permalink": "https://www.instagram.com/reel/DfCmFN0CPWk/",
-   "posted_at": "2026-10-28T13:59:41+00:00"
+   "posted_at": "2026-10-28T13:59:41+00:00",
+   "tag_tries": 1,
+   "tags": {
+    "hook_type": "question",
+    "structure": "explainer",
+    "cta_type": "question to comment",
+    "topic_cluster": "budgeting",
+    "objective": "educate"
+   },
+   "tags_by": "gemini"
   },
   "18394788406161369": {
    "media_id": "18394788406161369",
@@ -604,7 +712,16 @@
    "hook": "Money பற்றி தினமும் யோசிக்கிறீங்களா? 🤔💭",
    "hook_from": "caption",
    "permalink": "https://www.instagram.com/reel/DfABN8oghAa/",
-   "posted_at": "2026-10-27T13:59:08+00:00"
+   "posted_at": "2026-10-27T13:59:08+00:00",
+   "tag_tries": 1,
+   "tags": {
+    "hook_type": "question",
+    "structure": "explainer",
+    "cta_type": "none",
+    "topic_cluster": "budgeting",
+    "objective": "educate"
+   },
+   "tags_by": "gemini"
   },
   "18074404874755598": {
    "media_id": "18074404874755598",
@@ -617,7 +734,16 @@
    "hook": "ஒரு product பிடிச்சிருக்கு… உடனே வாங்கணும் போல இருக்கா? 🛍️🤔",
    "hook_from": "caption",
    "permalink": "https://www.instagram.com/reel/De8RVnwD4QP/",
-   "posted_at": "2026-10-26T03:02:54+00:00"
+   "posted_at": "2026-10-26T03:02:54+00:00",
+   "tag_tries": 1,
+   "tags": {
+    "hook_type": "question",
+    "structure": "explainer",
+    "cta_type": "none",
+    "topic_cluster": "spending habits",
+    "objective": "educate"
+   },
+   "tags_by": "gemini"
   },
   "18096619178227413": {
    "media_id": "18096619178227413",
@@ -628,7 +754,16 @@
    "hook": "🪔 இனிய ஆயுத பூஜை நல்வாழ்த்துகள்! 🙏",
    "hook_from": "caption",
    "permalink": "https://www.instagram.com/reel/DeqFR6Rjx5y/",
-   "posted_at": "2026-10-19T01:31:06+00:00"
+   "posted_at": "2026-10-19T01:31:06+00:00",
+   "tag_tries": 1,
+   "tags": {
+    "hook_type": "relatable situation",
+    "structure": "comparison",
+    "cta_type": "none",
+    "topic_cluster": "about RXT",
+    "objective": "promote RXT"
+   },
+   "tags_by": "gemini"
   },
   "18131812861749923": {
    "media_id": "18131812861749923",
@@ -639,7 +774,16 @@
    "hook": "🌍 BEYOND INDIA: Building Your Truly Global Portfolio",
    "hook_from": "caption",
    "permalink": "https://www.instagram.com/p/DeTA7X_DeEY/",
-   "posted_at": "2026-10-10T02:30:12+00:00"
+   "posted_at": "2026-10-10T02:30:12+00:00",
+   "tag_tries": 1,
+   "tags": {
+    "hook_type": "bold claim or hot take",
+    "structure": "explainer",
+    "cta_type": "none",
+    "topic_cluster": "investing and compounding",
+    "objective": "promote RXT"
+   },
+   "tags_by": "gemini"
   },
   "18015978695956996": {
    "media_id": "18015978695956996",
@@ -652,7 +796,16 @@
    "hook": "உங்க biggest expense எது தெரியுமா? 🤔💸",
    "hook_from": "caption",
    "permalink": "https://www.instagram.com/reel/DeRvLdzCE3n/",
-   "posted_at": "2026-10-09T14:36:23+00:00"
+   "posted_at": "2026-10-09T14:36:23+00:00",
+   "tag_tries": 1,
+   "tags": {
+    "hook_type": "question",
+    "structure": "explainer",
+    "cta_type": "question to comment",
+    "topic_cluster": "spending habits",
+    "objective": "educate"
+   },
+   "tags_by": "gemini"
   },
   "17973655314144696": {
    "media_id": "17973655314144696",
@@ -665,7 +818,16 @@
    "hook": "Insurance-ஐ investment-ஆ பார்க்கிறீங்களா? 🤔",
    "hook_from": "caption",
    "permalink": "https://www.instagram.com/reel/DePC6WOkvf0/",
-   "posted_at": "2026-10-08T13:31:01+00:00"
+   "posted_at": "2026-10-08T13:31:01+00:00",
+   "tag_tries": 1,
+   "tags": {
+    "hook_type": "question",
+    "structure": "comparison",
+    "cta_type": "none",
+    "topic_cluster": "insurance",
+    "objective": "educate"
+   },
+   "tags_by": "gemini"
   },
   "17909972889481884": {
    "media_id": "17909972889481884",
@@ -676,7 +838,16 @@
    "hook": "🌍 Swipe to discover your path to global investing →",
    "hook_from": "caption",
    "permalink": "https://www.instagram.com/p/DeOZqhfDKTV/",
-   "posted_at": "2026-10-08T07:30:09+00:00"
+   "posted_at": "2026-10-08T07:30:09+00:00",
+   "tag_tries": 1,
+   "tags": {
+    "hook_type": "list promise",
+    "structure": "explainer",
+    "cta_type": "none",
+    "topic_cluster": "investing and compounding",
+    "objective": "promote RXT"
+   },
+   "tags_by": "gemini"
   },
   "18382682197238124": {
    "media_id": "18382682197238124",
@@ -689,7 +860,16 @@
    "hook": "Your portfolio is stuck in India? 🇮🇳",
    "hook_from": "caption",
    "permalink": "https://www.instagram.com/reel/DeLmDgPCiOA/",
-   "posted_at": "2026-10-07T05:21:11+00:00"
+   "posted_at": "2026-10-07T05:21:11+00:00",
+   "tag_tries": 1,
+   "tags": {
+    "hook_type": "question",
+    "structure": "explainer",
+    "cta_type": "none",
+    "topic_cluster": "investing and compounding",
+    "objective": "promote RXT"
+   },
+   "tags_by": "gemini"
   },
   "17874196062650843": {
    "media_id": "17874196062650843",
@@ -805,7 +985,20 @@
    "hook_from": "caption",
    "permalink": "https://www.instagram.com/reel/DdVNEHsAVVx/",
    "posted_at": "2026-09-16T02:23:44+00:00"
+  },
+  "18193699537410610": {
+   "media_id": "18193699537410610",
+   "source": "instagram app",
+   "record": "partial",
+   "format": "reel",
+   "caption": "ஒரு நல்ல வருடம் அமையணும்னு ஆசைப்படுறோம்… ❤️\n\nஆனா ஆசை மட்டும் போதுமா?\n\nGoal இருக்கு.\nPlan இருக்கா?\nAction எடுக்கிறோமா?\n\nபெரிய மாற்றங்கள் ஒரே நாளில் வராது. சின்ன சின்ன செயல்கள்தான் பெரிய முன்னேற்றத்துக்கான ஆரம்பம்.\n\n2027-ல் வெறும் ஆசைப்படாமல் செயல்படத் தயாரா?\n\n#NewYear2027 #GoalSetting #TakeAction #Consistency #FinancialPlanning #RxT",
+   "cta": "2027-ல் வெறும் ஆசைப்படாமல் செயல்படத் தயாரா?",
+   "cta_from": "caption",
+   "hook": "ஒரு நல்ல வருடம் அமையணும்னு ஆசைப்படுறோம்… ❤️",
+   "hook_from": "caption",
+   "permalink": "https://www.instagram.com/reel/DhK2uJKAWIX/",
+   "posted_at": "2026-12-20T12:01:40+00:00"
   }
  },
- "updated": "2026-12-20T12:05:24+00:00"
+ "updated": "2026-12-20T13:39:30+00:00"
 }

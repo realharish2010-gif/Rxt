@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "updated_at": "2026-12-20T12:05:24+00:00",
+ "updated_at": "2026-12-20T13:39:30+00:00",
  "counts": {
-  "reel": 9,
+  "reel": 12,
   "feed": 3
  },
  "posts": [
@@ -28,11 +28,11 @@
    "idea_score": null,
    "template": null,
    "record": "partial",
-   "hook_type": null,
-   "structure": null,
-   "cta_type": null,
-   "topic_cluster": null,
-   "objective": null,
+   "hook_type": "relatable situation",
+   "structure": "explainer",
+   "cta_type": "none",
+   "topic_cluster": "family and social money",
+   "objective": "promote RXT",
    "values": {
     "28d": 17
    },
@@ -98,11 +98,11 @@
    "idea_score": null,
    "template": null,
    "record": "partial",
-   "hook_type": null,
-   "structure": null,
-   "cta_type": null,
-   "topic_cluster": null,
-   "objective": null,
+   "hook_type": "question",
+   "structure": "list or steps",
+   "cta_type": "none",
+   "topic_cluster": "income and salary",
+   "objective": "educate",
    "values": {
     "28d": 35
    },
@@ -167,11 +167,11 @@
    "idea_score": null,
    "template": null,
    "record": "partial",
-   "hook_type": null,
-   "structure": null,
-   "cta_type": null,
-   "topic_cluster": null,
-   "objective": null,
+   "hook_type": "bold claim or hot take",
+   "structure": "explainer",
+   "cta_type": "none",
+   "topic_cluster": "family and social money",
+   "objective": "promote RXT",
    "values": {
     "28d": 19
    },
@@ -237,11 +237,11 @@
    "idea_score": null,
    "template": null,
    "record": "partial",
-   "hook_type": null,
-   "structure": null,
-   "cta_type": null,
-   "topic_cluster": null,
-   "objective": null,
+   "hook_type": "question",
+   "structure": "explainer",
+   "cta_type": "none",
+   "topic_cluster": "family and social money",
+   "objective": "promote RXT",
    "values": {
     "28d": 19
    },
@@ -307,11 +307,11 @@
    "idea_score": null,
    "template": null,
    "record": "partial",
-   "hook_type": null,
-   "structure": null,
-   "cta_type": null,
-   "topic_cluster": null,
-   "objective": null,
+   "hook_type": "question",
+   "structure": "explainer",
+   "cta_type": "none",
+   "topic_cluster": "investing and compounding",
+   "objective": "educate",
    "values": {
     "28d": 47
    },
@@ -700,6 +700,75 @@
    "score": null
   },
   {
+   "media_id": "17962452558270087",
+   "posted_at": "2026-12-13T12:15:25+00:00",
+   "kind": "reel",
+   "format": "reel",
+   "source": "instagram app",
+   "permalink": "https://www.instagram.com/reel/Dg42uzCkr_J/",
+   "hook": "Resolution எடுக்கும்போது இருக்கும் ஆர்வம்… சில நாட்களிலேயே எங்கே போயிடுது? 😅",
+   "topic": null,
+   "cta": "Resolution எடுக்கும்போது இருக்கும் ஆர்வம்… சில நாட்களிலேயே எங்கே போயிடுது? 😅",
+   "genre": null,
+   "style": null,
+   "slot": null,
+   "post_time": null,
+   "duration_s": null,
+   "length_band": null,
+   "angle": null,
+   "trend_format": null,
+   "test": null,
+   "idea_score": null,
+   "template": null,
+   "record": "partial",
+   "hook_type": "relatable situation",
+   "structure": "explainer",
+   "cta_type": "question to comment",
+   "topic_cluster": "spending habits",
+   "objective": "entertain",
+   "values": {
+    "7d": 137
+   },
+   "latest_checkpoint": "7d",
+   "latest": {
+    "views": 137,
+    "reach": 123,
+    "likes": 5,
+    "comments": 0,
+    "saved": 0,
+    "shares": 0,
+    "ig_reels_avg_watch_time": 2897,
+    "total_interactions": 5,
+    "ig_reels_video_view_total_time": 362226,
+    "reposts": 0,
+    "reels_skip_rate": 80.8
+   },
+   "latest_status": {
+    "views": "measured",
+    "reach": "measured",
+    "likes": "measured",
+    "comments": "measured",
+    "saved": "measured",
+    "shares": "measured",
+    "ig_reels_avg_watch_time": "measured",
+    "total_interactions": "measured",
+    "ig_reels_video_view_total_time": "measured",
+    "reposts": "measured",
+    "reels_skip_rate": "measured"
+   },
+   "derived": {
+    "engagement_rate": 0.0407,
+    "saves_per_1k_reach": 0.0,
+    "shares_per_1k_reach": 0.0,
+    "hook_hold": 0.192,
+    "views_per_viewer": 1.11
+   },
+   "legacy": false,
+   "lift": {},
+   "compare_at": null,
+   "score": null
+  },
+  {
    "media_id": "18042076049849858",
    "posted_at": "2026-12-16T12:01:43+00:00",
    "kind": "reel",
@@ -836,6 +905,144 @@
    "lift": {},
    "compare_at": null,
    "score": null
+  },
+  {
+   "media_id": "17958066093302016",
+   "posted_at": "2026-12-19T12:01:21+00:00",
+   "kind": "reel",
+   "format": "reel",
+   "source": "instagram app",
+   "permalink": "https://www.instagram.com/reel/DhIR45mD7Gz/",
+   "hook": "2027 வரப்போகுது! 🎯",
+   "topic": null,
+   "cta": "🏡 குடும்பத்தின் எதிர்காலத்தைப் பாதுகாக்கணுமா?",
+   "genre": null,
+   "style": null,
+   "slot": null,
+   "post_time": null,
+   "duration_s": null,
+   "length_band": null,
+   "angle": null,
+   "trend_format": null,
+   "test": null,
+   "idea_score": null,
+   "template": null,
+   "record": "partial",
+   "hook_type": "bold claim or hot take",
+   "structure": "list or steps",
+   "cta_type": "question to comment",
+   "topic_cluster": "budgeting",
+   "objective": "educate",
+   "values": {
+    "1d": 391
+   },
+   "latest_checkpoint": "1d",
+   "latest": {
+    "views": 391,
+    "reach": 347,
+    "likes": 13,
+    "comments": 0,
+    "saved": 4,
+    "shares": 1,
+    "ig_reels_avg_watch_time": 5090,
+    "total_interactions": 18,
+    "ig_reels_video_view_total_time": 1822330,
+    "reposts": 0,
+    "reels_skip_rate": 58.7
+   },
+   "latest_status": {
+    "views": "measured",
+    "reach": "measured",
+    "likes": "measured",
+    "comments": "measured",
+    "saved": "measured",
+    "shares": "measured",
+    "ig_reels_avg_watch_time": "measured",
+    "total_interactions": "measured",
+    "ig_reels_video_view_total_time": "measured",
+    "reposts": "measured",
+    "reels_skip_rate": "measured"
+   },
+   "derived": {
+    "engagement_rate": 0.0519,
+    "saves_per_1k_reach": 11.5,
+    "shares_per_1k_reach": 2.9,
+    "hook_hold": 0.413,
+    "views_per_viewer": 1.13
+   },
+   "legacy": false,
+   "lift": {},
+   "compare_at": null,
+   "score": null
+  },
+  {
+   "media_id": "18193699537410610",
+   "posted_at": "2026-12-20T12:01:40+00:00",
+   "kind": "reel",
+   "format": "reel",
+   "source": "instagram app",
+   "permalink": "https://www.instagram.com/reel/DhK2uJKAWIX/",
+   "hook": "ஒரு நல்ல வருடம் அமையணும்னு ஆசைப்படுறோம்… ❤️",
+   "topic": null,
+   "cta": "2027-ல் வெறும் ஆசைப்படாமல் செயல்படத் தயாரா?",
+   "genre": null,
+   "style": null,
+   "slot": null,
+   "post_time": null,
+   "duration_s": null,
+   "length_band": null,
+   "angle": null,
+   "trend_format": null,
+   "test": null,
+   "idea_score": null,
+   "template": null,
+   "record": "partial",
+   "hook_type": null,
+   "structure": null,
+   "cta_type": null,
+   "topic_cluster": null,
+   "objective": null,
+   "values": {
+    "1h": 17
+   },
+   "latest_checkpoint": "1h",
+   "latest": {
+    "views": 17,
+    "reach": 16,
+    "likes": 0,
+    "comments": 0,
+    "saved": 0,
+    "shares": 0,
+    "ig_reels_avg_watch_time": 2646,
+    "total_interactions": 0,
+    "ig_reels_video_view_total_time": 42348,
+    "reposts": 0,
+    "reels_skip_rate": 64.7
+   },
+   "latest_status": {
+    "views": "measured",
+    "reach": "measured",
+    "likes": "measured",
+    "comments": "measured",
+    "saved": "measured",
+    "shares": "measured",
+    "ig_reels_avg_watch_time": "measured",
+    "total_interactions": "measured",
+    "ig_reels_video_view_total_time": "measured",
+    "reposts": "measured",
+    "reels_skip_rate": "measured"
+   },
+   "derived": {
+    "engagement_rate": 0.0,
+    "saves_per_1k_reach": 0.0,
+    "shares_per_1k_reach": 0.0,
+    "hook_hold": 0.353,
+    "views_per_viewer": 1.06
+   },
+   "legacy": false,
+   "lift": {},
+   "compare_at": null,
+   "score": null
   }
  ],
  "groups": {
@@ -846,15 +1053,20 @@
   "reel": {
    "best": [],
    "worst": [],
-   "most_shared": [],
+   "most_shared": [
+    "17958066093302016"
+   ],
    "most_saved": [
+    "17958066093302016",
     "17919869451508465"
    ],
    "best_watch_through": [],
    "best_hook_hold": [
     "17919869451508465",
+    "17958066093302016",
     "18167500030427979",
-    "18419073613081310"
+    "18419073613081310",
+    "17962452558270087"
    ]
   },
   "feed": {
@@ -958,5 +1170,5 @@
    "audience demographics (under 100 followers)"
   ]
  },
- "updated": "2026-12-20T12:05:24+00:00"
+ "updated": "2026-12-20T13:39:30+00:00"
 }
