@@ -1,0 +1,31 @@
+00:00.437  cycles           | WARNING CUEW initialization failed: Error opening the library
+/home/runner/work/Rxt/Rxt/posts/2026-12-20_131121/scene.py:83: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m = bpy.data.materials.new(name); m.use_nodes = True
+FILM place 'bank': 213 objects, built in 1.4s
+FILM place 'bazaar': 358 objects, built in 10.6s
+FILM place 'office': 161 objects, built in 6.0s
+FILM_HOOK hits at 0.00s, 0.60s, 1.20s: put a whoosh then boom/impact on each and slam the hook lines in on them
+FILM set check in 0.7s: 0.0s 60%/2L, 2.5s 55%/2L, 4.0s 51%/2L, 5.55s 58%/1L, 7.0s 71%/1L, 8.65s 72%/1L, 11.25s 70%/1L hidden 5%, 12.35s 50%/1L, 15.2s 62%/2L, 18.4s 75%/3L hidden 1%, 20.45s 60%/2L
+FILM 11 shots, places: bank 15.2s, bazaar 3.0s, office 5.7s
+FILM    0.0-  2.5s  bank           medium       eye   dolly_in               in:cut
+FILM    2.5-  4.0s  bazaar         wide         high  crane_down+track       in:defocus
+FILM    4.0-  5.5s  bazaar         close        low   track+dolly_in         in:cut
+FILM    5.5-  7.0s  office         wide         high  dolly_in               in:defocus
+FILM    7.0-  8.7s  office         close        top   static                 in:cut
+FILM    8.7- 11.2s  office         medium       low   arc_left               in:cut
+FILM   11.2- 12.3s  bank           medium       ots   dolly_in               in:cut
+FILM   12.3- 15.2s  bank           ecu          eye   static                 in:smash
+FILM   15.2- 18.4s  bank           close        top   dolly_in               in:cut
+FILM   18.4- 20.4s  bank           medium       low   dolly_in               in:cut
+FILM   20.4- 24.0s  bank           medium       eye   static                 in:cut
+FILM_NOTE flat set in the wide shot at 5.55s ('office'): its dressing sits in one depth layer; add a foreground piece near the lens or detail far behind the subject
+FILM_NOTE flat set in the medium shot at 8.65s ('office'): its dressing sits in one depth layer; add a foreground piece near the lens or detail far behind the subject
+FILM_NOTE flat set in the medium shot at 11.25s ('bank'): its dressing sits in one depth layer; add a foreground piece near the lens or detail far behind the subject
+FILM_CHECK PASS
+01:04.563  render           | Saved: '/home/runner/work/Rxt/Rxt/posts/2026-12-20_131121/stills/_set48.exr'
+01:06.284  render           | Saved: '/home/runner/work/Rxt/Rxt/posts/2026-12-20_131121/stills/_txt48.png'
+CHECK frame 48: mean_luma=0.569, blown_pct=0.000, crushed_pct=0.311, seconds=46.760, text_top=0.123, text_bottom=0.327, text_sides=0.197  FAIL ['seconds']
+01:59.102  render           | Saved: '/home/runner/work/Rxt/Rxt/posts/2026-12-20_131121/stills/_set400.exr'
+02:00.826  render           | Saved: '/home/runner/work/Rxt/Rxt/posts/2026-12-20_131121/stills/_txt400.png'
+CHECK frame 400: mean_luma=0.623, blown_pct=0.000, crushed_pct=0.600, seconds=54.245, text_top=0.137, text_bottom=0.472, text_sides=0.098  FAIL ['mean_luma', 'seconds']
+CHECK_RESULT FAIL

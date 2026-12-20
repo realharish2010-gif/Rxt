@@ -1,0 +1,54 @@
+{
+ "voice": "en-US-AndrewMultilingualNeural",
+ "duration": 24.0,
+ "lines": [
+  {
+   "t": 0.15,
+   "say": "Never missed a card bill. Not once.",
+   "seconds": 2.01,
+   "ends": 2.16
+  },
+  {
+   "t": 2.5,
+   "say": "Last Diwali: twenty thousand of shopping, on his card.",
+   "seconds": 2.85,
+   "ends": 5.35
+  },
+  {
+   "t": 5.55,
+   "say": "Each month, he paid the minimum. One thousand.",
+   "seconds": 2.9,
+   "ends": 8.45
+  },
+  {
+   "t": 8.65,
+   "say": "Twelve months. So, eight thousand left?",
+   "seconds": 2.58,
+   "ends": 11.23
+  },
+  {
+   "t": 11.5,
+   "say": "He still owes fourteen thousand, three hundred twenty-three!",
+   "seconds": 3.35,
+   "ends": 14.85
+  },
+  {
+   "t": 15.05,
+   "say": "Six thousand three hundred twenty-three was interest.",
+   "seconds": 3.04,
+   "ends": 18.09
+  },
+  {
+   "t": 18.3,
+   "say": "Pay the full bill, not the minimum.",
+   "seconds": 1.89,
+   "ends": 20.19
+  },
+  {
+   "t": 20.35,
+   "say": "Saw it coming? Follow RXT for better financial health.",
+   "seconds": 3.47,
+   "ends": 23.82
+  }
+ ]
+}

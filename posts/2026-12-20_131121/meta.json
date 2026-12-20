@@ -1,0 +1,130 @@
+{
+  "topic": "Paying only a credit card's minimum due: never late, still in debt",
+  "format": "Plot twist",
+  "idea": "Buddy is proud he never misses a card bill: for a year he pays the ₹1,000 minimum due on ₹20,000 of Diwali shopping, walks into the bank to clear the 'last ₹8,000', and finds he still owes ₹14,323.",
+  "spine": "Buddy put ₹20,000 of Diwali shopping on his credit card, SO every month he paid the bill's ₹1,000 minimum due, never late, and felt proud. After 12 months he had paid ₹12,000, SO he walks into the bank sure only ₹8,000 is left. BUT the teller shows he still owes ₹14,323, because ₹6,323 of what he paid was interest (an assumed 36% a year, charged monthly). SO his perfect record was the problem: never late is not the same as paying it off, so pay the full bill, not the minimum. SO: did you see it coming?",
+  "hook": "Never missed a card bill. Not once.",
+  "on_screen": [
+    "NEVER MISSED",
+    "A CARD BILL.",
+    "Not once.",
+    "Last Diwali",
+    "₹20,000",
+    "of shopping on his card",
+    "Each month he paid",
+    "the 'minimum due'",
+    "₹1,000",
+    "12 months. Never late.",
+    "₹12,000 paid",
+    "So ₹8,000 left?",
+    "Still owes",
+    "₹14,323",
+    "Illustration at an assumed 36% yearly",
+    "interest, charged monthly. No new spends.",
+    "Real rates vary and aren't guaranteed.",
+    "Of the ₹12,000 he paid,",
+    "₹6,323 was interest",
+    "Pay the full bill,",
+    "not the minimum.",
+    "Saw it coming?",
+    "Follow RXT",
+    "for better financial health"
+  ],
+  "cta": "Follow RXT for better financial health",
+  "caption": "He never missed a card bill. So why does he still owe ₹14,323? Did you see the twist coming? 👇\nBuddy put ₹20,000 of Diwali shopping on his card and paid only the ₹1,000 minimum due every month. 12 months, ₹12,000 paid, never late. He still owes ₹14,323, because ₹6,323 of what he paid was interest.\nThe minimum due only keeps you from being late. Pay the full bill when you can. Illustration at an assumed 36% yearly interest, charged monthly, with no new spends. Real rates vary and aren't guaranteed. Educational only.\n#creditcard #moneytips #personalfinanceindia #financialliteracy #rxt",
+  "set": "A small neighbourhood bank branch on a weekday morning (laminate counter with a glass partition and a silver teller, file racks, queue chairs, a token stand, a sun shaft from a side window); a Diwali-night market lane (warm bulb strings and paper lanterns, cloth and steel-utensil stalls, marigold garlands, diyas); a cramped office desk by a window at golden hour (slatted sun through blinds, a monitor, files, a year planner with 12 ticks).",
+  "idea_scores": [
+    {
+      "concept": "Never missed a card bill: a year of paying only the ₹1,000 minimum due on ₹20,000 of Diwali shopping, and at the bank he still owes ₹14,323.",
+      "scores": {"past_results": 6, "audience_relevance": 9, "trend_fit": 7, "shareability": 8, "save_value": 8, "educational_value": 9, "brand_fit": 9, "growth_potential": 8},
+      "total": 64,
+      "reason": "The flip is fair and surprising: the 'good habit' (never late) is the problem. Credit is in RXT's own topic list and not covered recently. Past results: no data for credit topics; the best performer (1,204 views) was an everyday 'small win' money moment, which this mirrors."
+    },
+    {
+      "concept": "The flatmate who seems rich: new phone, new bike, weekend trips, until the twist shows five EMIs taking most of his salary.",
+      "scores": {"past_results": 4, "audience_relevance": 8, "trend_fit": 7, "shareability": 8, "save_value": 5, "educational_value": 6, "brand_fit": 7, "growth_potential": 6},
+      "total": 51,
+      "reason": "A classic 'rich one is broke' twist, but it leans on a comparison between two people (Harish asked to avoid those) and EMIs were covered recently."
+    },
+    {
+      "concept": "The 'wasted' ₹1,000 a month on health insurance that Buddy grumbles about turns out to save him in a hospital bill.",
+      "scores": {"past_results": 4, "audience_relevance": 7, "trend_fit": 6, "shareability": 6, "save_value": 6, "educational_value": 7, "brand_fit": 7, "growth_potential": 5},
+      "total": 48,
+      "reason": "Too close to the recent 'villain dabba was the hero' twist, and a hospital beat risks feeling scary."
+    }
+  ],
+  "levers": {
+    "hook_type": "proud claim that hides the twist",
+    "structure": "in medias res at the bank, rewind (Diwali, monthly payments), back to the bank for the flip, loop ending",
+    "cta_type": "follow",
+    "test": "call to action = follow (the closing line is 'Follow RXT for better financial health', after the genre's 'Saw it coming?')",
+    "opportunity": null
+  },
+  "film": {
+    "plan": {
+      "open": "The bang in a sunlit bank branch: Buddy drops in at the counter, proud and smug, the camera gliding past a queue-chair back while focus pulls to his face; 'NEVER MISSED A CARD BILL' slams in.",
+      "places": "Bank in cool morning daylight (present) -> a warm Diwali-night market lane (the rewind, where the debt starts) -> a golden-hour office desk (the monthly payments) -> back to the bank for the flip and the loop.",
+      "energy": "High hook, warm bazaar build, a calm office montage with the ticks, re-hook on the cut back into the bank at 11.25 s, peak on the smash to Buddy's face through the counter glass at 12.35 s, release on the coins sliding away, calm loop ending.",
+      "look": "Bank: Buddy's face against the glass and the teller; bazaar: Buddy's shopping bags under the bulbs; office: the phone in his glove, then the 12 ticks on the planner; twist: his shocked face, then the coins leaving his side of the counter.",
+      "end": "The last shot repeats the first framing at the counter, Buddy smug again, so 'Saw it coming?' flows back into 'Never missed a card bill'."
+    },
+    "places": [
+      {"id": "bank", "what": "a small neighbourhood bank branch on a weekday morning: a long laminate counter with a glass partition, speak-hole and slot, a silver teller coin behind it with a monitor and stamp pad, steel file racks and a steel almirah behind, blank notices, a wall clock, a ceiling fan, tube lights, a row of blue plastic queue chairs, a token stand, a water dispenser, a tired plant and a hard sun shaft from a barred side window"},
+      {"id": "bazaar", "what": "a Diwali-night market lane: strings of warm bulbs and paper lanterns across, stalls with folded cloth, stacked steel utensils and boxed gifts, marigold garlands, rangoli and diyas on a shop step, shoppers' bags, the lit windows of the old buildings above; Buddy with two shopping bags"},
+      {"id": "office", "what": "a cramped office desk by a window at golden hour: slatted sun through blinds, a monitor and keyboard, files and a cutting-chai glass, a tired plant, a pinboard and a year planner on the wall that gets 12 green ticks, the city's towers beyond the glass"}
+    ],
+    "shots": [
+      {"t": 0.0, "place": "bank", "shot": "medium eye level, reveal opener past a queue-chair back: Buddy lands at the counter, smug", "why": "hook: who, where, the proud claim"},
+      {"t": 2.5, "place": "bazaar", "shot": "defocus in; wide high crane down the bulb-lit lane onto Buddy with bags", "why": "the rewind: where the debt starts"},
+      {"t": 4.0, "place": "bazaar", "shot": "close low dolly in: Buddy grinning with his bags", "why": "he loved the spend"},
+      {"t": 5.55, "place": "office", "shot": "defocus in; wide high past the next cubicle, slow dolly in to Buddy by his sunlit desk", "why": "time passes: the monthly payment"},
+      {"t": 7.0, "place": "office", "shot": "top-down insert: the phone's green tick next to the bill with its gold-marked 'minimum due' line", "why": "the clue: only the minimum"},
+      {"t": 8.65, "place": "office", "shot": "full low arc: Buddy cheering by the planner as 12 ticks fill in", "why": "he looks like he is winning"},
+      {"t": 11.25, "place": "bank", "shot": "over Buddy's shoulder to the teller behind the glass", "why": "back to now: he came to pay the last ₹8,000 (re-hook)"},
+      {"t": 12.35, "place": "bank", "shot": "smash: ecu from the teller's side, through the glass, on Buddy's shocked face", "why": "the twist, the peak"},
+      {"t": 15.2, "place": "bank", "shot": "top-down on the counter: his 12 payment coins, 6 slide away under the glass to the bank", "why": "where his money went: interest"},
+      {"t": 18.4, "place": "bank", "shot": "medium low, Buddy turns to us, determined", "why": "the lesson"},
+      {"t": 20.45, "place": "bank", "shot": "medium eye level, the opening framing again, Buddy smug", "why": "loop back to the hook"}
+    ]
+  },
+  "timeline": {
+    "duration": 24.0,
+    "bpm": 129,
+    "music": {"track": "highlight-reel"},
+    "cover": 1.6,
+    "events": [
+      {"t": 0.0, "kind": "boom"},
+      {"t": 0.45, "kind": "whoosh", "gain": 0.6},
+      {"t": 0.6, "kind": "impact"},
+      {"t": 1.2, "kind": "impact", "gain": 0.8},
+      {"t": 2.4, "kind": "whoosh", "gain": 0.7},
+      {"t": 3.3, "kind": "cash"},
+      {"t": 5.45, "kind": "whoosh", "gain": 0.6},
+      {"t": 6.9, "kind": "ding"},
+      {"t": 8.7, "kind": "tick"},
+      {"t": 9.0, "kind": "tick"},
+      {"t": 9.3, "kind": "tick"},
+      {"t": 9.6, "kind": "pop"},
+      {"t": 10.0, "kind": "pop"},
+      {"t": 11.15, "kind": "whoosh", "gain": 0.6},
+      {"t": 11.5, "kind": "riser", "len": 0.8},
+      {"t": 12.35, "kind": "reveal"},
+      {"t": 12.35, "kind": "impact"},
+      {"t": 15.6, "kind": "clink"},
+      {"t": 16.2, "kind": "sad", "gain": 0.6},
+      {"t": 18.4, "kind": "thunk"},
+      {"t": 20.45, "kind": "ding", "gain": 0.8},
+      {"t": 21.5, "kind": "pop"}
+    ],
+    "voice": [
+      {"t": 0.15, "say": "Never missed a card bill. Not once."},
+      {"t": 2.5, "say": "Last Diwali: twenty thousand of shopping, on his card."},
+      {"t": 5.55, "say": "Each month, he paid the minimum. One thousand."},
+      {"t": 8.65, "say": "Twelve months. So, eight thousand left?"},
+      {"t": 11.5, "say": "He still owes fourteen thousand, three hundred twenty-three!"},
+      {"t": 15.05, "say": "Six thousand three hundred twenty-three was interest."},
+      {"t": 18.3, "say": "Pay the full bill, not the minimum."},
+      {"t": 20.35, "say": "Saw it coming? Follow RXT for better financial health."}
+    ]
+  }
+}

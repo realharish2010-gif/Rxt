@@ -1326,5 +1326,25 @@
     "reel_format": "Hot take on a 90s late-night TV news bulletin: the bold opinion as the headline, the obvious objection live from the street, one worked-out number on the weather forecast, then agree or disagree?",
     "slot": "midday",
     "post_time": "12:30"
+  },
+  {
+    "day": "2026-12-20",
+    "topic": "Paying only a credit card's minimum due: never late, still in debt",
+    "template": "reel",
+    "content_type": "worked example with numbers",
+    "hook_style": null,
+    "topic_area": null,
+    "angle": "educational",
+    "format": "reel",
+    "hook": "Never missed a card bill. Not once.",
+    "local_day": "2026-12-20",
+    "reel_genre": "plot-twist",
+    "reel_visual_style": "cinematic-real",
+    "reel_style_by": "genre",
+    "reel_engine": "blender",
+    "reel_director": "claude",
+    "reel_format": "Plot twist",
+    "slot": "evening",
+    "post_time": "20:00"
   }
 ]

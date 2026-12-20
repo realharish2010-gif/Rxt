@@ -1,56 +1,51 @@
 {
   "day": "2026-12-20",
-  "folder": "2026-12-20_063855",
-  "topic": "Hot take: hide half of every raise on salary day, before you get used to it",
+  "folder": "2026-12-20_131121",
+  "topic": "Paying only a credit card's minimum due: never late, still in debt",
   "template": "reel",
   "content_type": "worked example with numbers",
   "hook_style": null,
   "topic_area": null,
   "angle": "educational",
   "format": "reel",
-  "hook": "GOT A RAISE? HIDE HALF.",
+  "hook": "Never missed a card bill. Not once.",
   "local_day": "2026-12-20",
-  "reel_genre": "hot-take",
-  "reel_visual_style": "retro-tv",
+  "reel_genre": "plot-twist",
+  "reel_visual_style": "cinematic-real",
   "reel_style_by": "genre",
   "reel_engine": "blender",
   "reel_director": "claude",
-  "reel_format": "Hot take on a 90s late-night TV news bulletin: the bold opinion as the headline, the obvious objection live from the street, one worked-out number on the weather forecast, then agree or disagree?",
-  "slot": "midday",
-  "post_time": "12:30",
+  "reel_format": "Plot twist",
+  "slot": "evening",
+  "post_time": "20:00",
   "plan_reasons": {
-    "angle": "best overall (1.93x typical over 6 posts)",
-    "content_type": "testing (least tried)",
+    "angle": "testing general trends posts (25% of posts until there is data)",
+    "content_type": "testing (working for similar accounts)",
     "hook_style": "testing (working for similar accounts)",
-    "topic_area": "best so far (3.30x typical over 2 posts)",
-    "template": "best so far (1.87x typical over 3 posts)",
-    "format": "the day's plan gives the midday slot a Reel",
-    "style": "Retro 90s TV (the style set for this genre)",
-    "idea": "Claude invents a new Reel in the genre 'Hot take' (taking turns (the genre used least recently))"
+    "topic_area": "from the trend: New Year 2027 Transition Reels",
+    "template": "testing (rotation)",
+    "format": "the day's plan gives the evening slot a Reel",
+    "style": "Cinematic Real (the style set for this genre)",
+    "idea": "Claude invents a new Reel in the genre 'Plot twist' (taking turns (the genre used least recently))"
   },
-  "caption": "Got a raise? Would you hide half of it? \ud83e\udd14\nHot take: on salary day, move half of your raise to savings before you get used to it. Buddy's made-up example: a raise of \u20b96,000 more a month. \u20b93,000 a month goes to savings first, and the other \u20b93,000 a month is for dinners out. \u20b93,000 \u00d7 12 = \u20b936,000 saved in a year (plain saving, no returns). General education, not personal advice.\nAgree or disagree? Tell us in the comments, save this for your next raise, and follow RXT for better financial health.\n#RXT #FinancialHealth #SalaryDay #SavingMoney #MoneyTips\n\nEducational content only. This is not personalised financial advice.",
-  "cover_ms": 1900,
+  "caption": "He never missed a card bill. So why does he still owe ₹14,323? Did you see the twist coming? 👇\nBuddy put ₹20,000 of Diwali shopping on his card and paid only the ₹1,000 minimum due every month. 12 months, ₹12,000 paid, never late. He still owes ₹14,323, because ₹6,323 of what he paid was interest.\nThe minimum due only keeps you from being late. Pay the full bill when you can. Illustration at an assumed 36% yearly interest, charged monthly, with no new spends. Real rates vary and aren't guaranteed. Educational only.\n#creditcard #moneytips #personalfinanceindia #financialliteracy #rxt\n\nEducational content only. This is not personalised financial advice.",
+  "cover_ms": 1600,
   "render": {
     "duration": 24.0,
-    "music": "Knockout (knockout, claude, from 1:46.0) + voice (9 lines)",
-    "cover_ms": 1900,
-    "seed": 870470071,
-    "events": 49,
+    "music": "Highlight Reel (highlight-reel, claude, from 0:14.8) + voice (8 lines)",
+    "cover_ms": 1600,
+    "seed": 228325880,
+    "events": 22,
     "engine": "blender",
-    "style": "retro-tv",
+    "style": "cinematic-real",
     "director": "claude",
-    "model": "opus"
+    "model": "sonnet"
   },
   "quality": {
     "director": "claude",
-    "format": "Hot take on a 90s late-night TV news bulletin: the bold opinion as the headline, the obvious objection live from the street, one worked-out number on the weather forecast, then agree or disagree?",
-    "model": "opus"
+    "format": "Plot twist",
+    "model": "sonnet"
   },
-  "run_id": "50592103911",
-  "posted": true,
-  "crossposts": {
-    "facebook": {
-      "error": "upload failed, see the run log"
-    }
-  }
+  "run_id": "50629157984",
+  "posted": false
 }

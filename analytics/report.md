@@ -1,0 +1,51 @@
+# What works on Instagram
+
+Updated 2026-12-20 13:11 UTC. Each post is measured once, 3 days after it goes out. Score = 1x reach + 5x shares + 3x saved + 2x comments + 1x likes; "vs typical" compares it to the median of the last 30 measured posts.
+
+Measured posts: **3** (the bot starts leaning on results at 5; until then it rotates through every option to collect data)
+
+## Best performers
+
+| Post | Type | Hook | Topic area | Template | Reach | Saves | Shares | Likes | Comments | vs typical |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 2026-11-15 [💡 What if your child learned to make smarter money decisions today?](https://www.instagram.com/p/Dfwuzw6iHe1/) | simple explainer | direct question | money habits and mindset | ? | 19 | 1 | 0 | 2 | 0 | 1.26x |
+
+## Worst performers
+
+| Post | Type | Hook | Topic area | Template | Reach | Saves | Shares | Likes | Comments | vs typical |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 2026-10-08 [🌍 Swipe to discover your path to global investing →](https://www.instagram.com/p/DeOZqhfDKTV/) | simple explainer | bold clear statement | financial goals and planning | ? | 16 | 0 | 0 | 2 | 0 | 0.95x |
+
+## Format (carousel or Reel)
+
+| Option | Posts | Avg reach | vs typical |
+|---|---|---|---|
+| carousel | 3 | 17 | 1.07x |
+
+## Time slot
+
+| Option | Posts | Avg reach | vs typical |
+|---|---|---|---|
+| midday | 2 | 16 | 0.97x |
+
+## Content type
+
+| Option | Posts | Avg reach | vs typical |
+|---|---|---|---|
+| simple explainer | 3 | 17 | 1.07x |
+
+## Hook style
+
+| Option | Posts | Avg reach | vs typical |
+|---|---|---|---|
+| direct question | 1 | 19 | 1.26x |
+| relatable everyday situation | 1 | 17 | 1.00x |
+| bold clear statement | 1 | 16 | 0.95x |
+
+## Topic area
+
+| Option | Posts | Avg reach | vs typical |
+|---|---|---|---|
+| money habits and mindset | 2 | 18 | 1.13x |
+| financial goals and planning | 1 | 16 | 0.95x |
+
