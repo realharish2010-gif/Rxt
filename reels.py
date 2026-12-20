@@ -249,23 +249,32 @@ def rejected(msg):
     return "processingfailederror" in m or '"retriable":false' in m
 
 
+# Instagram's Reel limits (Meta's IG User Media reference): 300 MB file, 25 Mbps video
+FIT_BYTES = 280e6
+FIT_MAX_BPS = 20e6
+
+
 def shrink(video):
-    """Re-encode the Reel smaller (crf 23, at most 6 Mbps) in place. True if it worked."""
+    """Re-encode a refused Reel in place, only as small as it needs to be: still crf 18, with the
+    video bitrate capped so the file lands under ~280 MB and under 20 Mbps. True if it worked."""
     import subprocess
     small = video.with_name("reel.small.mp4")
     try:
+        dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0",
+                                    str(video)], check=True, capture_output=True, text=True, timeout=60).stdout.strip())
+        rate = int(max(2e6, min(FIT_MAX_BPS, FIT_BYTES * 8 / max(dur, 1) - 256e3)))
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(video), "-map", "0:v:0", "-map", "0:a:0?",
-                        "-c:v", "libx264", "-preset", "medium", "-crf", "23", "-maxrate", "6M", "-bufsize", "12M",
+                        "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-maxrate", str(rate), "-bufsize", str(rate * 2),
                         "-pix_fmt", "yuv420p", "-profile:v", "high", "-level", "4.1",
                         "-c:a", "copy", "-movflags", "+faststart", str(small)],
                        check=True, capture_output=True, timeout=900)
-    except (OSError, subprocess.SubprocessError) as e:
+    except (OSError, ValueError, subprocess.SubprocessError) as e:
         print(f"Could not make a smaller copy of the Reel: {e}", flush=True)
         small.unlink(missing_ok=True)
         return False
     before, after = video.stat().st_size, small.stat().st_size
     small.replace(video)
-    print(f"Made the Reel smaller: {before / 1e6:.0f} MB -> {after / 1e6:.0f} MB", flush=True)
+    print(f"Made the Reel smaller: {before / 1e6:.0f} MB -> {after / 1e6:.0f} MB (video capped at {rate / 1e6:.1f} Mbps)", flush=True)
     return True
 
 
