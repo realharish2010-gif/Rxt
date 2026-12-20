@@ -227,6 +227,14 @@ const routes = {
     return json(await liveNumbers(env));
   },
 
+  // Facebook Page Reels (cross-posted by crosspost.py): live numbers to look at only. Harish
+  // (2026-12-20): shown on Analytics, never fed into the bot's learning or intelligence.
+  "GET /api/facebook": async ({ env }) => {
+    if (!(env.FB_PAGE_TOKEN || env.IG_TOKEN)) return json({ enabled: false, reels: [] });
+    const published = await file(env, "posts/published.json", { json: true, fallback: [] });
+    return json(await facebookNumbers(env, Array.isArray(published) ? published : []));
+  },
+
   "GET /api/docs": async ({ env }) => {
     const files = await tree(env);
     const weekly = files.filter((f) => /^analytics\/weekly\/[^/]+\.md$/.test(f.path)).map((f) => f.path.split("/").pop()).sort().reverse();
@@ -1152,6 +1160,59 @@ async function liveNumbers(env) {
   out.fetched_at = new Date().toISOString();
   liveCache.at = Date.now();
   liveCache.value = out;
+  return out;
+}
+
+const fbCache = { at: 0, key: "", value: null };
+// Reels metrics of GET /{video-id}/video_insights (needs read_insights on the Page token)
+const FB_METRICS = ["blue_reels_play_count", "post_impressions_unique", "post_video_avg_time_watched", "post_video_social_actions", "post_video_likes_by_reaction_type"];
+async function facebookNumbers(env, published) {
+  const posts = published.filter((p) => p && p.crossposts && p.crossposts.facebook && p.crossposts.facebook.id && !p.crossposts.facebook.error)
+    .slice(-25).reverse();
+  const key = posts.map((p) => p.crossposts.facebook.id).join(",");
+  if (fbCache.value && fbCache.key === key && Date.now() - fbCache.at < 30 * 60e3) return fbCache.value;
+  const graph = env.IG_GRAPH || "https://graph.facebook.com/v27.0";
+  const token = env.FB_PAGE_TOKEN || env.IG_TOKEN;
+  const get = async (path, params) => {
+    const u = new URL(`${graph}/${path}`);
+    for (const [k, v] of Object.entries(params)) u.searchParams.set(k, v);
+    u.searchParams.set("access_token", token);
+    const r = await fetch(u);
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(d.error?.message || `Facebook ${r.status}`);
+    return d;
+  };
+  const out = { enabled: true, reels: [], errors: [] };
+  await Promise.all(posts.map(async (p) => {
+    const id = String(p.crossposts.facebook.id);
+    const row = { id, topic: p.hook || p.topic || "", posted_at: p.at || null, metrics: {}, link: null };
+    try {
+      const [ins, info] = await Promise.all([
+        get(`${id}/video_insights`, { metric: FB_METRICS.join(",") }),
+        get(id, { fields: "permalink_url" }).catch(() => ({})),
+      ]);
+      for (const m of ins.data || []) {
+        const v = (m.values || [])[0]?.value;
+        if (m.name === "post_video_social_actions" && v && typeof v === "object") {
+          row.metrics.comments = v.COMMENT || 0;
+          row.metrics.shares = v.SHARE || 0;
+        } else if (m.name === "post_video_likes_by_reaction_type" && v && typeof v === "object") {
+          row.metrics.reactions = Object.values(v).reduce((a, b) => a + (Number(b) || 0), 0);
+        } else if (typeof v === "number") {
+          row.metrics[{ blue_reels_play_count: "plays", post_impressions_unique: "reach", post_video_avg_time_watched: "avg_watch_ms" }[m.name] || m.name] = v;
+        }
+      }
+      if (info.permalink_url) row.link = info.permalink_url.startsWith("http") ? info.permalink_url : `https://www.facebook.com${info.permalink_url}`;
+    } catch (e) {
+      row.error = e.message;
+      out.errors.push(e.message);
+    }
+    out.reels.push(row);
+  }));
+  out.reels.sort((a, b) => String(b.posted_at || "").localeCompare(String(a.posted_at || "")));
+  out.errors = [...new Set(out.errors)].slice(0, 3);
+  out.fetched_at = new Date().toISOString();
+  Object.assign(fbCache, { at: Date.now(), key, value: out });
   return out;
 }
 

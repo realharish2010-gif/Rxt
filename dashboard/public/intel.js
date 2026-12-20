@@ -69,7 +69,9 @@
         <select id="ai-genre" aria-label="Genre"></select>
         <select id="ai-topic" aria-label="Topic"></select>
       </div>
-      <div id="ai-body"></div>`;
+      <div id="ai-body"></div>
+      <div class="card" id="ai-fb"><div class="card-head"><h2>Facebook Reels</h2><span class="muted small">live from the Facebook Page · to look at only, the bot does not learn from these</span></div><p class="muted small">Loading…</p></div>`;
+    facebookCard();
     if (!all.length) {
       $("#ai-body").innerHTML = '<div class="card empty"><h2>No numbers yet</h2><p>The intelligence job reads Instagram every 4 hours. The first results show up after its first run.</p></div>';
       return;
@@ -220,6 +222,34 @@
     $("#ai-topic").onchange = () => { ui.topic = $("#ai-topic").value; draw(); };
     draw();
   };
+
+  // Harish (2026-12-20): Facebook numbers on view only; kept out of intel/ and learning on purpose.
+  async function facebookCard() {
+    const box = () => $("#ai-fb");
+    let d;
+    try { d = await cached("/api/facebook", 300); } catch (e) { if (box()) box().querySelector("p").textContent = e.message; return; }
+    if (!box()) return;
+    const head = box().querySelector(".card-head").outerHTML;
+    if (!d.enabled) { box().innerHTML = head + '<p class="muted small">Needs the Page token in the dashboard settings.</p>'; return; }
+    const rows = d.reels || [];
+    if (!rows.length) { box().innerHTML = head + '<p class="muted small">No Reels on the Facebook Page yet. They show here once the bot cross-posts one.</p>'; return; }
+    const sum = (k) => rows.reduce((a, r) => a + (r.metrics[k] || 0), 0);
+    const failed = rows.filter((r) => r.error).length;
+    box().innerHTML = head + `
+      <div class="tiles">
+        <div class="tile"><div class="label">Reels</div><div class="value">${rows.length}</div><div class="sub">most recent 25</div></div>
+        <div class="tile"><div class="label">Plays</div><div class="value">${num(sum("plays"))}</div><div class="sub">total</div></div>
+        <div class="tile"><div class="label">Reached</div><div class="value">${num(sum("reach"))}</div><div class="sub">total</div></div>
+        <div class="tile"><div class="label">Reactions</div><div class="value">${num(sum("reactions"))}</div><div class="sub">${num(sum("comments"))} comments · ${num(sum("shares"))} shares</div></div>
+      </div>
+      ${failed ? `<div class="callout warn small">Facebook didn't give numbers for ${failed} Reel${failed > 1 ? "s" : ""}: ${esc((d.errors || [])[0] || "")}. The Page token may need the <code>read_insights</code> permission.</div>` : ""}
+      <div class="table-wrap"><table><thead><tr><th>Posted</th><th>Reel</th><th class="num">Plays</th><th class="num">Reached</th><th class="num">Avg watch</th><th class="num">Reactions</th><th class="num">Comments</th><th class="num">Shares</th></tr></thead><tbody>
+        ${rows.map((r) => { const m = r.metrics, link = safeLink(r.link);
+          return `<tr><td>${esc(r.posted_at ? fmtDate(r.posted_at, false) : "")}</td><td>${link ? `<a href="${esc(link)}" target="_blank" rel="noopener noreferrer">${esc(r.topic.slice(0, 70))}</a>` : esc(r.topic.slice(0, 70))}</td>
+            ${r.error ? '<td colspan="6" class="small muted">no numbers</td>' : `<td class="num">${num(m.plays)}</td><td class="num">${num(m.reach)}</td><td class="num">${m.avg_watch_ms ? num1(m.avg_watch_ms / 1000) + " s" : "–"}</td><td class="num">${num(m.reactions)}</td><td class="num">${num(m.comments)}</td><td class="num">${num(m.shares)}</td>`}</tr>`; }).join("")}
+      </tbody></table></div>
+      <p class="muted small" style="margin:10px 0 0">Updated ${esc(ago(d.fetched_at))}.</p>`;
+  }
 
   // ------------------------------------------------------------------ AI learning engine
 
