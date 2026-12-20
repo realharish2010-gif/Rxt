@@ -1,6 +1,6 @@
 # Analytics intelligence
 
-Updated 2026-12-20T08:08:20+00:00 UTC. Posts with numbers: 40 Reels, 29 carousels/photos. Group results are correlations, shrunk toward typical; 'low' confidence can easily be chance.
+Updated 2026-12-20T09:10:58+00:00 UTC. Posts with numbers: 40 Reels, 29 carousels/photos. Group results are correlations, shrunk toward typical; 'low' confidence can easily be chance.
 
 ## Good engagement, poor reach
 
@@ -24,10 +24,10 @@ Updated 2026-12-20T08:08:20+00:00 UTC. Posts with numbers: 40 Reels, 29 carousel
 
 | Option | Posts | vs typical (shrunk) | 80% range | Confidence |
 |---|---|---|---|---|
-| relatable-skit | 2 | 1.32x | 0.85-2.07x | low |
+| relatable-skit | 2 | 1.33x | 0.85-2.08x | low |
 | survive-the-month | 1 | 1.14x | 0.69-1.88x | low |
 | desi-family-drama | 2 | 0.98x | 0.63-1.53x | low |
-| time-traveller | 1 | 0.98x | 0.6-1.63x | low |
+| time-traveller | 1 | 0.98x | 0.6-1.62x | low |
 | how-it-works | 1 | 0.95x | 0.58-1.57x | low |
 | mini-drama | 1 | 0.91x | 0.55-1.51x | low |
 | hot-take | 1 | 0.9x | 0.55-1.49x | low |
@@ -43,8 +43,8 @@ Updated 2026-12-20T08:08:20+00:00 UTC. Posts with numbers: 40 Reels, 29 carousel
 
 | Option | Posts | vs typical (shrunk) | 80% range | Confidence |
 |---|---|---|---|---|
-| cinematic-real | 5 | 1.24x | 0.87-1.76x | low |
-| lowpoly-bollywood | 1 | 0.98x | 0.6-1.63x | low |
+| cinematic-real | 5 | 1.24x | 0.87-1.77x | low |
+| lowpoly-bollywood | 1 | 0.98x | 0.6-1.62x | low |
 | tiny-money-world | 1 | 0.93x | 0.56-1.53x | low |
 | retro-tv | 2 | 0.84x | 0.54-1.32x | low |
 | coin-city | 3 | 0.8x | 0.53-1.2x | low |
@@ -89,18 +89,18 @@ Updated 2026-12-20T08:08:20+00:00 UTC. Posts with numbers: 40 Reels, 29 carousel
 | skit or dialogue | 3 | 1.2x | 0.8-1.81x | low |
 | comparison | 8 | 1.18x | 0.87-1.6x | low |
 | before and after | 1 | 0.95x | 0.57-1.56x | low |
-| explainer | 2 | 0.93x | 0.59-1.46x | low |
+| explainer | 2 | 0.93x | 0.59-1.45x | low |
 | reveal or countdown | 2 | 0.87x | 0.55-1.36x | low |
 | myth vs fact | 1 | 0.87x | 0.53-1.43x | low |
 | list or steps | 3 | 0.86x | 0.57-1.29x | low |
-| mini story with a twist | 8 | 0.85x | 0.63-1.14x | low |
+| mini story with a twist | 8 | 0.85x | 0.62-1.14x | low |
 
 ## Reels by call to action
 
 | Option | Posts | vs typical (shrunk) | 80% range | Confidence |
 |---|---|---|---|---|
 | share or tag a friend | 1 | 1.58x | 0.96-2.6x | low |
-| question to comment | 18 | 1.05x | 0.85-1.31x | low |
+| question to comment | 18 | 1.05x | 0.84-1.31x | low |
 | agree or disagree | 3 | 0.84x | 0.56-1.26x | low |
 | follow | 7 | 0.83x | 0.61-1.14x | low |
 
@@ -108,7 +108,7 @@ Updated 2026-12-20T08:08:20+00:00 UTC. Posts with numbers: 40 Reels, 29 carousel
 
 | Option | Posts | vs typical (shrunk) | 80% range | Confidence |
 |---|---|---|---|---|
-| investing and compounding | 7 | 1.31x | 0.96-1.8x | low |
+| investing and compounding | 7 | 1.31x | 0.95-1.8x | low |
 | family and social money | 6 | 1.23x | 0.88-1.71x | low |
 | insurance | 1 | 1.15x | 0.69-1.89x | low |
 | budgeting | 2 | 1.06x | 0.68-1.66x | low |
@@ -122,15 +122,15 @@ Updated 2026-12-20T08:08:20+00:00 UTC. Posts with numbers: 40 Reels, 29 carousel
 
 | Option | Posts | vs typical (shrunk) | 80% range | Confidence |
 |---|---|---|---|---|
-| entertain | 5 | 1.11x | 0.78-1.58x | low |
-| educate | 24 | 0.97x | 0.8-1.18x | low |
+| entertain | 5 | 1.11x | 0.78-1.59x | low |
+| educate | 24 | 0.97x | 0.8-1.17x | low |
 
 ## Reels by content type
 
 | Option | Posts | vs typical (shrunk) | 80% range | Confidence |
 |---|---|---|---|---|
-| educational | 27 | 1.01x | 0.84-1.22x | low |
-| trend-tied | 2 | 0.92x | 0.59-1.44x | low |
+| educational | 27 | 1.01x | 0.85-1.22x | low |
+| trend-tied | 2 | 0.92x | 0.59-1.43x | low |
 
 ## Carousels by time slot
 
