@@ -1088,7 +1088,133 @@
     "objective": "educate"
    },
    "tags_by": "gemini"
+  },
+  "18242192779325969": {
+   "topic": "Paying only a credit card's minimum due: never late, still in debt",
+   "hook": "Never missed a card bill. Not once.",
+   "template": "reel",
+   "content_type": "worked example with numbers",
+   "angle": "educational",
+   "slot": "evening",
+   "post_time": "20:00",
+   "local_day": "2026-12-20",
+   "format": "reel",
+   "reel_genre": "plot-twist",
+   "reel_visual_style": "cinematic-real",
+   "reel_style_by": "genre",
+   "reel_engine": "blender",
+   "reel_director": "claude",
+   "reel_format": "Plot twist",
+   "run_id": "50629157984",
+   "forced": false,
+   "media_id": "18242192779325969",
+   "folder": "2026-12-20_131121",
+   "published_at": "2026-12-20T15:01:39+00:00",
+   "idea": "Buddy is proud he never misses a card bill: for a year he pays the ₹1,000 minimum due on ₹20,000 of Diwali shopping, walks into the bank to clear the 'last ₹8,000', and finds he still owes ₹14,323.",
+   "set": "A small neighbourhood bank branch on a weekday morning (laminate counter with a glass partition and a silver teller, file racks, queue chairs, a token stand, a sun shaft from a side window); a Diwali-night market lane (warm bulb strings and paper lanterns, cloth and steel-utensil stalls, marigold garlands, diyas); a cramped office desk by a window at golden hour (slatted sun through blinds, a monitor, files, a year planner with 12 ticks).",
+   "spine": "Buddy put ₹20,000 of Diwali shopping on his credit card, SO every month he paid the bill's ₹1,000 minimum due, never late, and felt proud. After 12 months he had paid ₹12,000, SO he walks into the bank sure only ₹8,000 is left. BUT the teller shows he still owes ₹14,323, because ₹6,323 of what he paid was interest (an assumed 36% a year, charged monthly). SO his perfect record was the problem: never late is not the same as paying it off, so pay the full bill, not the minimum. SO: did you see it coming?",
+   "on_screen": [
+    "NEVER MISSED",
+    "A CARD BILL.",
+    "Not once.",
+    "Last Diwali",
+    "₹20,000",
+    "of shopping on his card",
+    "Each month he paid",
+    "the 'minimum due'",
+    "₹1,000",
+    "12 months. Never late.",
+    "₹12,000 paid",
+    "So ₹8,000 left?",
+    "Still owes",
+    "₹14,323",
+    "Illustration at an assumed 36% yearly",
+    "interest, charged monthly. No new spends.",
+    "Real rates vary and aren't guaranteed.",
+    "Of the ₹12,000 he paid,",
+    "₹6,323 was interest",
+    "Pay the full bill,",
+    "not the minimum.",
+    "Saw it coming?",
+    "Follow RXT",
+    "for better financial health"
+   ],
+   "voiceover": [
+    "Never missed a card bill. Not once.",
+    "Last Diwali: twenty thousand of shopping, on his card.",
+    "Each month, he paid the minimum. One thousand.",
+    "Twelve months. So, eight thousand left?",
+    "He still owes fourteen thousand, three hundred twenty-three!",
+    "Six thousand three hundred twenty-three was interest.",
+    "Pay the full bill, not the minimum.",
+    "Saw it coming? Follow RXT for better financial health."
+   ],
+   "cta": "Follow RXT for better financial health",
+   "caption": "He never missed a card bill. So why does he still owe ₹14,323? Did you see the twist coming? 👇\nBuddy put ₹20,000 of Diwali shopping on his card and paid only the ₹1,000 minimum due every month. 12 months, ₹12,000 paid, never late. He still owes ₹14,323, because ₹6,323 of what he paid was interest.\nThe minimum due only keeps you from being late. Pay the full bill when you can. Illustration at an assumed 36% yearly interest, charged monthly, with no new spends. Real rates vary and aren't guaranteed. Educational only.\n#creditcard #moneytips #personalfinanceindia #financialliteracy #rxt",
+   "duration_s": 24.0,
+   "idea_scores": [
+    {
+     "concept": "Never missed a card bill: a year of paying only the ₹1,000 minimum due on ₹20,000 of Diwali shopping, and at the bank he still owes ₹14,323.",
+     "scores": {
+      "past_results": 6,
+      "audience_relevance": 9,
+      "trend_fit": 7,
+      "shareability": 8,
+      "save_value": 8,
+      "educational_value": 9,
+      "brand_fit": 9,
+      "growth_potential": 8
+     },
+     "total": 64,
+     "reason": "The flip is fair and surprising: the 'good habit' (never late) is the problem. Credit is in RXT's own topic list and not covered recently. Past results: no data for credit topics; the best performer (1,204 views) was an everyday 'small win' money moment, which this mirrors."
+    },
+    {
+     "concept": "The flatmate who seems rich: new phone, new bike, weekend trips, until the twist shows five EMIs taking most of his salary.",
+     "scores": {
+      "past_results": 4,
+      "audience_relevance": 8,
+      "trend_fit": 7,
+      "shareability": 8,
+      "save_value": 5,
+      "educational_value": 6,
+      "brand_fit": 7,
+      "growth_potential": 6
+     },
+     "total": 51,
+     "reason": "A classic 'rich one is broke' twist, but it leans on a comparison between two people (Harish asked to avoid those) and EMIs were covered recently."
+    },
+    {
+     "concept": "The 'wasted' ₹1,000 a month on health insurance that Buddy grumbles about turns out to save him in a hospital bill.",
+     "scores": {
+      "past_results": 4,
+      "audience_relevance": 7,
+      "trend_fit": 6,
+      "shareability": 6,
+      "save_value": 6,
+      "educational_value": 7,
+      "brand_fit": 7,
+      "growth_potential": 5
+     },
+     "total": 48,
+     "reason": "Too close to the recent 'villain dabba was the hero' twist, and a hospital beat risks feeling scary."
+    }
+   ],
+   "levers": {
+    "hook_type": "proud claim that hides the twist",
+    "structure": "in medias res at the bank, rewind (Diwali, monthly payments), back to the bank for the flip, loop ending",
+    "cta_type": "follow",
+    "test": "call to action = follow (the closing line is 'Follow RXT for better financial health', after the genre's 'Saw it coming?')",
+    "opportunity": null
+   },
+   "genre": "plot-twist",
+   "style": "cinematic-real",
+   "music": "highlight-reel",
+   "record": "full",
+   "target_audience": "RXT is a financial health clinic. It helps individuals build financial health through simple financial education and guidance: budgeting, saving, debt, credit, emergency funds, insurance basics, and making informed money decisions. The audience is everyday people who feel unsure about money and want",
+   "permalink": "https://www.instagram.com/reel/DhLLSO5AcbI/",
+   "posted_at": "2026-12-20T15:01:30+00:00",
+   "tag_tries": 1
   }
  },
- "updated": "2026-12-20T14:40:44+00:00"
+ "updated": "2026-12-20T15:40:36+00:00"
 }

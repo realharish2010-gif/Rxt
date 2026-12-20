@@ -2,9 +2,9 @@
  "schema": 1,
  "sources": {
   "content": {
-   "last_try": "2026-12-20T14:40:44+00:00",
-   "last_ok": "2026-12-20T14:40:44+00:00",
-   "note": "51 posts on record, 0 updated"
+   "last_try": "2026-12-20T15:38:44+00:00",
+   "last_ok": "2026-12-20T15:38:44+00:00",
+   "note": "52 posts on record, 1 updated"
   },
   "backfill": {
    "last_try": "2026-12-13T05:15:50+00:00",
@@ -12,19 +12,20 @@
    "note": "97 legacy readings added"
   },
   "analysis": {
-   "last_try": "2026-12-20T14:40:44+00:00",
-   "last_ok": "2026-12-20T14:40:44+00:00",
+   "last_try": "2026-12-20T15:40:36+00:00",
+   "last_ok": "2026-12-20T15:40:36+00:00",
    "note": "15 posts analysed, 0 findings"
   },
   "learning": {
-   "last_try": "2026-12-20T14:40:44+00:00",
-   "last_ok": "2026-12-20T14:40:44+00:00",
+   "last_try": "2026-12-20T15:40:36+00:00",
+   "last_ok": "2026-12-20T15:40:36+00:00",
    "note": "0 Reels, 0 changes"
   },
   "tagging": {
-   "last_try": "2026-12-20T14:40:17+00:00",
+   "last_try": "2026-12-20T15:40:36+00:00",
    "last_ok": "2026-12-20T14:40:17+00:00",
-   "note": "10 posts tagged"
+   "note": "10 posts tagged",
+   "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
   },
   "trends": {
    "last_try": "2026-12-19T08:12:12+00:00",
@@ -37,12 +38,12 @@
    "note": "4 open"
   },
   "instagram": {
-   "last_try": "2026-12-20T14:40:44+00:00",
-   "last_ok": "2026-12-20T14:40:44+00:00",
+   "last_try": "2026-12-20T15:38:45+00:00",
+   "last_ok": "2026-12-20T15:38:45+00:00",
    "note": "0 readings, 1 calls",
    "calls_last_run": 1,
    "paused_until": null
   }
  },
- "updated": "2026-12-20T14:40:44+00:00"
+ "updated": "2026-12-20T15:40:36+00:00"
 }
