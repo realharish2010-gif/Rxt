@@ -1221,8 +1221,9 @@
     "topic_cluster": "credit",
     "objective": "educate"
    },
-   "tags_by": "gemini"
+   "tags_by": "gemini",
+   "by_hand": null
   }
  },
- "updated": "2026-12-20T17:41:18+00:00"
+ "updated": "2026-12-20T20:10:32+00:00"
 }
