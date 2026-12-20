@@ -1558,6 +1558,11 @@
     "media_id": "18072140411794995",
     "forced": false,
     "run_id": "50592103911",
-    "at": "2026-12-20T08:09:22+00:00"
+    "at": "2026-12-20T08:09:22+00:00",
+    "crossposts": {
+      "facebook": {
+        "error": "upload failed, see the run log"
+      }
+    }
   }
 ]
