@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "version": "20261219",
+ "version": "20261220",
  "reels_used": 31,
  "levers": {
   "hook_has_number": {
@@ -211,5 +211,5 @@
   }
  ],
  "explore_share": 0.33,
- "updated": "2026-12-19T23:11:17+00:00"
+ "updated": "2026-12-20T01:08:41+00:00"
 }
