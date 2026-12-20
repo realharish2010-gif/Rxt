@@ -28,7 +28,7 @@
     "style": "Retro 90s TV (the style set for this genre)",
     "idea": "Claude invents a new Reel in the genre 'Hot take' (taking turns (the genre used least recently))"
   },
-  "caption": "Got a raise? Would you hide half of it? 🤔\nHot take: on salary day, move half of your raise to savings before you get used to it. Buddy's made-up example: a raise of ₹6,000 more a month. ₹3,000 a month goes to savings first, and the other ₹3,000 a month is for dinners out. ₹3,000 × 12 = ₹36,000 saved in a year (plain saving, no returns). General education, not personal advice.\nAgree or disagree? Tell us in the comments, save this for your next raise, and follow RXT for better financial health.\n#RXT #FinancialHealth #SalaryDay #SavingMoney #MoneyTips\n\nEducational content only. This is not personalised financial advice.",
+  "caption": "Got a raise? Would you hide half of it? \ud83e\udd14\nHot take: on salary day, move half of your raise to savings before you get used to it. Buddy's made-up example: a raise of \u20b96,000 more a month. \u20b93,000 a month goes to savings first, and the other \u20b93,000 a month is for dinners out. \u20b93,000 \u00d7 12 = \u20b936,000 saved in a year (plain saving, no returns). General education, not personal advice.\nAgree or disagree? Tell us in the comments, save this for your next raise, and follow RXT for better financial health.\n#RXT #FinancialHealth #SalaryDay #SavingMoney #MoneyTips\n\nEducational content only. This is not personalised financial advice.",
   "cover_ms": 1900,
   "render": {
     "duration": 24.0,
@@ -47,5 +47,5 @@
     "model": "opus"
   },
   "run_id": "50592103911",
-  "posted": false
+  "posted": true
 }

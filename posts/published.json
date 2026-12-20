@@ -1536,5 +1536,28 @@
     "forced": false,
     "run_id": "50491128270",
     "at": "2026-12-19T14:31:01+00:00"
+  },
+  {
+    "day": "2026-12-20",
+    "folder": "2026-12-20_063855",
+    "topic": "Hot take: hide half of every raise on salary day, before you get used to it",
+    "template": "reel",
+    "hook": "GOT A RAISE? HIDE HALF.",
+    "content_type": "worked example with numbers",
+    "angle": "educational",
+    "slot": "midday",
+    "post_time": "12:30",
+    "local_day": "2026-12-20",
+    "format": "reel",
+    "reel_genre": "hot-take",
+    "reel_visual_style": "retro-tv",
+    "reel_style_by": "genre",
+    "reel_engine": "blender",
+    "reel_director": "claude",
+    "reel_format": "Hot take on a 90s late-night TV news bulletin: the bold opinion as the headline, the obvious objection live from the street, one worked-out number on the weather forecast, then agree or disagree?",
+    "media_id": "18072140411794995",
+    "forced": false,
+    "run_id": "50592103911",
+    "at": "2026-12-20T08:09:22+00:00"
   }
 ]
