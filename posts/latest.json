@@ -28,7 +28,7 @@
     "style": "Cinematic Real (the style set for this genre)",
     "idea": "Claude invents a new Reel in the genre 'Plot twist' (taking turns (the genre used least recently))"
   },
-  "caption": "He never missed a card bill. So why does he still owe ₹14,323? Did you see the twist coming? 👇\nBuddy put ₹20,000 of Diwali shopping on his card and paid only the ₹1,000 minimum due every month. 12 months, ₹12,000 paid, never late. He still owes ₹14,323, because ₹6,323 of what he paid was interest.\nThe minimum due only keeps you from being late. Pay the full bill when you can. Illustration at an assumed 36% yearly interest, charged monthly, with no new spends. Real rates vary and aren't guaranteed. Educational only.\n#creditcard #moneytips #personalfinanceindia #financialliteracy #rxt\n\nEducational content only. This is not personalised financial advice.",
+  "caption": "He never missed a card bill. So why does he still owe \u20b914,323? Did you see the twist coming? \ud83d\udc47\nBuddy put \u20b920,000 of Diwali shopping on his card and paid only the \u20b91,000 minimum due every month. 12 months, \u20b912,000 paid, never late. He still owes \u20b914,323, because \u20b96,323 of what he paid was interest.\nThe minimum due only keeps you from being late. Pay the full bill when you can. Illustration at an assumed 36% yearly interest, charged monthly, with no new spends. Real rates vary and aren't guaranteed. Educational only.\n#creditcard #moneytips #personalfinanceindia #financialliteracy #rxt\n\nEducational content only. This is not personalised financial advice.",
   "cover_ms": 1600,
   "render": {
     "duration": 24.0,
@@ -47,5 +47,5 @@
     "model": "sonnet"
   },
   "run_id": "50629157984",
-  "posted": false
+  "posted": true
 }

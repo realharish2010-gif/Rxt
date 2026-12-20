@@ -27,5 +27,28 @@
       }
     },
     "old_account": "@testrxt"
+  },
+  {
+    "day": "2026-12-20",
+    "folder": "2026-12-20_131121",
+    "topic": "Paying only a credit card's minimum due: never late, still in debt",
+    "template": "reel",
+    "hook": "Never missed a card bill. Not once.",
+    "content_type": "worked example with numbers",
+    "angle": "educational",
+    "slot": "evening",
+    "post_time": "20:00",
+    "local_day": "2026-12-20",
+    "format": "reel",
+    "reel_genre": "plot-twist",
+    "reel_visual_style": "cinematic-real",
+    "reel_style_by": "genre",
+    "reel_engine": "blender",
+    "reel_director": "claude",
+    "reel_format": "Plot twist",
+    "media_id": "18242192779325969",
+    "forced": false,
+    "run_id": "50629157984",
+    "at": "2026-12-20T15:01:39+00:00"
   }
 ]
