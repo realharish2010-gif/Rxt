@@ -101,8 +101,8 @@ def sync(use_git=False):
     audience = store.CFG.get("audience") or store.CFG.get("niche", "")
     changed = 0
     for e in log:
-        if not isinstance(e, dict) or not (e.get("media_id") or e.get("folder")):
-            continue
+        if not isinstance(e, dict) or not (e.get("media_id") or e.get("folder")) or e.get("old_account"):
+            continue  # old_account: posted on the account we switched away from (switch_account.py)
         key = e.get("media_id") or f"folder:{e['folder']}"
         old_key = f"folder:{e['folder']}" if e.get("folder") else None
         if not e.get("media_id") and e.get("folder"):
