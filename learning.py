@@ -210,6 +210,7 @@ def parse_time(s):
 
 def match_log(media, posted, log):
     """The published.json entry for this Instagram post: by media id, else by publish time."""
+    log = [p for p in log if not p.get("old_account")]  # posts of the account we switched away from
     for p in log:
         if p.get("media_id") == media["id"]:
             return p

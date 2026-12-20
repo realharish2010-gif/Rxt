@@ -1,0 +1,54 @@
+# Switch the bot to a different Instagram account (Harish, 2026-12-20). See switch_account.py.
+# Run it AFTER the IG_TOKEN and IG_USER_ID secrets hold the new account: it checks that they do,
+# archives the old account's history to archive/<old handle>-<date>/, starts analytics and learning
+# fresh, and puts the new handle in config.json and the Reel files.
+name: Switch Instagram account
+on:
+  workflow_dispatch:
+    inputs:
+      new_handle:
+        description: "The new Instagram handle, e.g. @rxtclinic"
+        type: string
+        required: true
+      dry_run:
+        description: "Only list what would change (nothing is saved)"
+        type: boolean
+        default: false
+permissions:
+  contents: write
+jobs:
+  switch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    concurrency:
+      group: carousel  # never while a post is being made or published
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q requests
+      - name: Switch
+        run: |
+          git config user.name "carousel-bot"
+          git config user.email "carousel-bot@users.noreply.github.com"
+          if [ "$DRY_RUN" = "true" ]; then python switch_account.py "$NEW_HANDLE" --dry-run; exit 0; fi
+          # another job (e.g. analytics) may push meanwhile: start again from the newest main each try
+          for i in 1 2 3 4; do
+            git fetch -q origin "$GITHUB_REF_NAME" && git reset -q --hard FETCH_HEAD
+            python switch_account.py "$NEW_HANDLE"
+            git add -A
+            git commit -q -m "Switch Instagram account to $NEW_HANDLE (old history archived)"
+            git push -q origin "HEAD:$GITHUB_REF_NAME" && exit 0
+            echo "Push refused (main moved on), trying again"; sleep 10
+          done
+          exit 1
+        env:
+          NEW_HANDLE: ${{ inputs.new_handle }}
+          DRY_RUN: ${{ inputs.dry_run }}
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          PYTHONUNBUFFERED: "1"
