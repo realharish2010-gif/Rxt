@@ -1,0 +1,260 @@
+{
+ "style": "retro-tv",
+ "duration": 24.0,
+ "places": {
+  "desk": {
+   "seconds": 13.4,
+   "objects": 262,
+   "build_s": 1.1
+  },
+  "street": {
+   "seconds": 5.03,
+   "objects": 373,
+   "build_s": 4.2
+  },
+  "weather": {
+   "seconds": 5.57,
+   "objects": 327,
+   "build_s": 8.7
+  }
+ },
+ "shots": [
+  {
+   "t0": 0.0,
+   "t1": 2.55,
+   "place": "desk",
+   "size": "full",
+   "angle": "eye",
+   "move": "dolly_in",
+   "into": "cut",
+   "open": "rush",
+   "lens": 35,
+   "fstop": 9.1,
+   "note": "hook: the bang over the news desk, Buddy the anchor drops in behind the desk"
+  },
+  {
+   "t0": 2.55,
+   "t1": 4.8,
+   "place": "desk",
+   "size": "close",
+   "angle": "top",
+   "move": "dolly_in",
+   "into": "cut",
+   "open": null,
+   "lens": 28,
+   "fstop": 5.7,
+   "note": "second look: top-down on the desk, six coins (the raise) land one by one"
+  },
+  {
+   "t0": 4.8,
+   "t1": 7.85,
+   "place": "desk",
+   "size": "medium",
+   "angle": "high",
+   "move": "arc_left",
+   "into": "cut",
+   "open": null,
+   "lens": 45,
+   "fstop": 6.9,
+   "note": "salary day: three coins hop into the savings box beside the anchor"
+  },
+  {
+   "t0": 7.85,
+   "t1": 10.15,
+   "place": "street",
+   "size": "wide",
+   "angle": "eye",
+   "move": "crane_down",
+   "into": "dip",
+   "open": null,
+   "lens": 28,
+   "fstop": 16.0,
+   "note": "re-hook: live from the street, Silver with shopping bags objects"
+  },
+  {
+   "t0": 10.15,
+   "t1": 12.9,
+   "place": "street",
+   "size": "close",
+   "angle": "eye",
+   "move": "dolly_in",
+   "into": "cut",
+   "open": null,
+   "lens": 60,
+   "fstop": 5.7,
+   "note": "Buddy answers: the other half is for dinners out (the stall behind)"
+  },
+  {
+   "t0": 12.9,
+   "t1": 15.45,
+   "place": "weather",
+   "size": "full",
+   "angle": "eye",
+   "move": "truck_right",
+   "into": "cut",
+   "open": null,
+   "lens": 35,
+   "fstop": 9.1,
+   "note": "the weather segment: the clever argument over the forecast map"
+  },
+  {
+   "t0": 15.45,
+   "t1": 18.45,
+   "place": "weather",
+   "size": "close",
+   "angle": "low",
+   "move": "dolly_in",
+   "into": "smash",
+   "open": null,
+   "lens": 32,
+   "fstop": 5.7,
+   "note": "the peak: twelve coins stack into the year's tower"
+  },
+  {
+   "t0": 18.45,
+   "t1": 21.25,
+   "place": "desk",
+   "size": "medium",
+   "angle": "eye",
+   "move": "dolly_in",
+   "into": "dip",
+   "open": null,
+   "lens": 45,
+   "fstop": 6.9,
+   "note": "back to the desk: agree or disagree, save this"
+  },
+  {
+   "t0": 21.25,
+   "t1": 24.0,
+   "place": "desk",
+   "size": "full",
+   "angle": "eye",
+   "move": "dolly_out",
+   "into": "cut",
+   "open": null,
+   "lens": 35,
+   "fstop": 9.1,
+   "note": "release and loop: the frame-one view of the desk, the call to action"
+  }
+ ],
+ "hook": [
+  0.0,
+  0.6,
+  1.5
+ ],
+ "set": [
+  {
+   "t0": 0.0,
+   "place": "desk",
+   "size": "full",
+   "score": 0.72,
+   "dressed": 0.66,
+   "textured": 0.13,
+   "bare": 0.22,
+   "void": 0.0,
+   "layers": 2,
+   "subject_hidden": 0.0
+  },
+  {
+   "t0": 2.55,
+   "place": "desk",
+   "size": "close",
+   "score": 0.57,
+   "dressed": 0.45,
+   "textured": 0.23,
+   "bare": 0.31,
+   "void": 0.0,
+   "layers": 1,
+   "subject_hidden": null
+  },
+  {
+   "t0": 4.8,
+   "place": "desk",
+   "size": "medium",
+   "score": 0.66,
+   "dressed": 0.51,
+   "textured": 0.29,
+   "bare": 0.2,
+   "void": 0.0,
+   "layers": 2,
+   "subject_hidden": null
+  },
+  {
+   "t0": 7.85,
+   "place": "street",
+   "size": "wide",
+   "score": 0.59,
+   "dressed": 0.2,
+   "textured": 0.77,
+   "bare": 0.02,
+   "void": 0.0,
+   "layers": 2,
+   "subject_hidden": null
+  },
+  {
+   "t0": 10.15,
+   "place": "street",
+   "size": "close",
+   "score": 0.66,
+   "dressed": 0.33,
+   "textured": 0.66,
+   "bare": 0.0,
+   "void": 0.0,
+   "layers": 2,
+   "subject_hidden": 0.0
+  },
+  {
+   "t0": 12.9,
+   "place": "weather",
+   "size": "full",
+   "score": 0.55,
+   "dressed": 0.36,
+   "textured": 0.37,
+   "bare": 0.26,
+   "void": 0.0,
+   "layers": 1,
+   "subject_hidden": null
+  },
+  {
+   "t0": 15.45,
+   "place": "weather",
+   "size": "close",
+   "score": 0.69,
+   "dressed": 0.5,
+   "textured": 0.39,
+   "bare": 0.11,
+   "void": 0.0,
+   "layers": 3,
+   "subject_hidden": null
+  },
+  {
+   "t0": 18.45,
+   "place": "desk",
+   "size": "medium",
+   "score": 0.69,
+   "dressed": 0.66,
+   "textured": 0.06,
+   "bare": 0.28,
+   "void": 0.0,
+   "layers": 2,
+   "subject_hidden": 0.0
+  },
+  {
+   "t0": 21.25,
+   "place": "desk",
+   "size": "full",
+   "score": 0.73,
+   "dressed": 0.66,
+   "textured": 0.13,
+   "bare": 0.21,
+   "void": 0.0,
+   "layers": 2,
+   "subject_hidden": 0.0
+  }
+ ],
+ "check": "PASS",
+ "problems": [],
+ "notes": [
+  "flat set in the full shot at 12.9s ('weather'): its dressing sits in one depth layer; add a foreground piece near the lens or detail far behind the subject"
+ ]
+}

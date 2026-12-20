@@ -1988,5 +1988,40 @@
     },
     "measured_at": "2026-12-19T13:08:55+00:00",
     "age_days": 3.2
+  },
+  "18118464380611956": {
+    "media_id": "18118464380611956",
+    "posted_at": "2026-12-16T15:30:34+00:00",
+    "permalink": "https://www.instagram.com/p/DhA7fMlEdEE/",
+    "caption": "A rate hike quietly changes how long you stay in debt. 📊\n\nWhen benchmark rates rise, lenders often increase your loan duration instead of your monthly deduction. This means your total interest goes up silently over time without changing your monthly debit. Reviewing your updated loan schedule helps you stay in control. Context: CNBC TV18.\n\nHave you checked your remaining loan tenure recently?\n\nSave this for later and share it with someone who needs it.\n\n#FinancialHealth #DebtManagement #HomeLoans #PersonalFinance #MoneyBasics #LoanRepayment #FinancialLiteracy\n\nEducational content only. This is",
+    "topic": "How rising lending rates affect your loan tenure and EMI",
+    "template": "spray",
+    "hook": "Rising interest rates change your loan quietly.",
+    "folder": "2026-12-16_141122",
+    "content_type": "simple explainer",
+    "hook_style": "bold clear statement",
+    "topic_area": "debt",
+    "angle": "trend-tied",
+    "trend": {
+      "id": "sbi-raises-key-lending-rates-how-much-costlier-could-home-ca",
+      "headline": "SBI raises key lending rates: How much costlier could home, car loans get - CNBC TV18",
+      "source": "CNBC TV18",
+      "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNckZNbFdLdGh2RlVJbk5qSUJ0MGFlMC1USlZOSnc3MnJ1ZkpIZm5JLUcxdTFwTVk4V2VRWWFiWjhqd2hJYzlfemtBQXotX2lnZm5vWVJzM1g1RHI5Y2VNbl9BZ1loTU1kTUVUSmFqQ2M5MDhPV2ExVFhieWoxdXc2aUhQSFc0TWVLTEI0bURqUl9uVzRya3M4MUJnelNVQllNMVZWdmNERmJUazhYc0otV1ZwVmhkVVJnUFY0eHBUVE56aVpReFl3StIBzgFBVV95cUxPelZxX0RPWkZjeG1ESlh5Ui1MNWtCeE0tRFNaVGxpOW5IbVQ1QkFpeHo0TzFwN0hqT2FTa1FnajVCTHA2QlRBS3NnNmpMWjl1UXk1M192VmlyRjhvRkRtZ1NPR044ZlAta2VZMkN1RTBPQWw3MEJaVGRsZVczZlRQVXlOaXp0ZkN3STdRWmVlak5RVHM5QzJyRTZHV3NlejVManJaQ3Q3eF9kZDJZakw4WGo0X2JtSFJtSzR1elZBZ0tnblZodXR3anR0VGxvZw?oc=5",
+      "published": "2026-12-16T04:50:49+00:00",
+      "format": "lesson"
+    },
+    "slot": "evening",
+    "post_time": "21:00",
+    "local_day": "2026-12-16",
+    "format": "carousel",
+    "metrics": {
+      "reach": 1,
+      "saved": 0,
+      "shares": 0,
+      "likes": 1,
+      "comments": 0
+    },
+    "measured_at": "2026-12-20T06:38:54+00:00",
+    "age_days": 3.6
   }
 }

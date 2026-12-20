@@ -1,0 +1,62 @@
+{
+ "voice": "en-US-AndrewMultilingualNeural",
+ "duration": 24.0,
+ "lines": [
+  {
+   "t": 0.2,
+   "say": "Got a raise? Hide half.",
+   "seconds": 1.63,
+   "ends": 1.83
+  },
+  {
+   "t": 2.4,
+   "say": "Buddy's raise: six thousand more a month.",
+   "seconds": 2.08,
+   "ends": 4.48
+  },
+  {
+   "t": 4.85,
+   "say": "Salary day: three thousand to savings first.",
+   "seconds": 2.88,
+   "ends": 7.73
+  },
+  {
+   "t": 7.9,
+   "say": "But the street says... he earned it!",
+   "seconds": 1.81,
+   "ends": 9.71
+  },
+  {
+   "t": 10.1,
+   "say": "He did. The other three thousand is for dinners out.",
+   "seconds": 2.93,
+   "ends": 13.03,
+   "problem": "runs 0.00 s into the next line (fits after a small speed-up)"
+  },
+  {
+   "t": 13.15,
+   "say": "And you can't miss money you never got used to.",
+   "seconds": 1.95,
+   "ends": 15.1
+  },
+  {
+   "t": 15.5,
+   "say": "In one year: thirty-six thousand rupees!",
+   "seconds": 2.83,
+   "ends": 18.33
+  },
+  {
+   "t": 18.45,
+   "say": "Agree or disagree? Save this for your next raise.",
+   "seconds": 2.72,
+   "ends": 21.17
+  },
+  {
+   "t": 21.3,
+   "say": "Follow RXT for better financial health.",
+   "seconds": 2.64,
+   "ends": 23.94,
+   "problem": "runs 0.06 s into the end of the Reel (fits after a small speed-up)"
+  }
+ ]
+}
