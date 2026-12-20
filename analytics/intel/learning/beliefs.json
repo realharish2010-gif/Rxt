@@ -1,0 +1,14 @@
+{
+ "schema": 1,
+ "goals": {
+  "views": "views vs typical",
+  "shares": "shares per 1,000 reached",
+  "saves": "saves per 1,000 reached",
+  "watch": "watch-through (estimated)",
+  "hold": "viewers kept past 3 s (1 - skip rate)"
+ },
+ "reels_used": 0,
+ "genre_posts": {},
+ "beliefs": {},
+ "updated": "2026-12-20T12:05:24+00:00"
+}

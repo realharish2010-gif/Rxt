@@ -1,0 +1,52 @@
+{
+ "schema": 1,
+ "version": "20261220",
+ "reels_used": 0,
+ "levers": {},
+ "tests": [
+  {
+   "lever": "hook_type",
+   "option": "question",
+   "reels_so_far": 0
+  },
+  {
+   "lever": "hook_type",
+   "option": "bold claim or hot take",
+   "reels_so_far": 0
+  },
+  {
+   "lever": "structure",
+   "option": "mini story with a twist",
+   "reels_so_far": 0
+  },
+  {
+   "lever": "structure",
+   "option": "skit or dialogue",
+   "reels_so_far": 0
+  },
+  {
+   "lever": "cta_type",
+   "option": "question to comment",
+   "reels_so_far": 0
+  },
+  {
+   "lever": "cta_type",
+   "option": "follow",
+   "reels_so_far": 0
+  }
+ ],
+ "genres": {},
+ "formats": {
+  "reel": {
+   "direction": "not enough data",
+   "posts": 0
+  },
+  "feed": {
+   "direction": "not enough data",
+   "posts": 0
+  }
+ },
+ "winners": [],
+ "explore_share": 0.33,
+ "updated": "2026-12-20T12:05:24+00:00"
+}

@@ -1,0 +1,24 @@
+{
+ "schema": 1,
+ "days": {
+  "2026-12-19": {
+   "status": {
+    "reach": "measured",
+    "views": "unavailable: (#100) breakdown[0] must be one of the following values: country, city, age, gender, follow_type, media_product_type, contact_button_type",
+    "interactions": "measured",
+    "follows": "measured"
+   },
+   "followers": 306,
+   "media_count": 494,
+   "reach": 1214,
+   "reach_follower": 31,
+   "reach_non_follower": 1177,
+   "total_interactions": 46,
+   "profile_links_taps": 0,
+   "accounts_engaged": 42,
+   "complete": true,
+   "at": "2026-12-20T12:01:15+00:00"
+  }
+ },
+ "updated": "2026-12-20T12:01:15+00:00"
+}
