@@ -63,10 +63,10 @@ def head(layer, look, st, cx, m, side):
     # mane: shaggy brown tuft from under the cap down the back of the neck
     back = cx - m * 175
     pts = [(back + m * 60, hy - 60)]
-    for i in range(6):
-        y = hy - 20 + i * 52
+    for i in range(7):
+        y = hy + 40 + i * 48
         pts += [(back - m * (70 + (i % 2) * 40), y), (back - m * 10, y + 26)]
-    pts += [(back + m * 70, hy + 300), (back + m * 140, hy + 60)]
+    pts += [(back + m * 80, 690), (back + m * 140, hy + 60)]
     poly(d, pts, fill=MANE)
     # neck: long, from under the jaw into the collar
     poly(d, [(cx - m * 150, hy + 120), (cx + m * 95, hy + 200), (cx + m * 115, 705), (cx - m * 140, 705)], fill=TAN)
@@ -80,12 +80,13 @@ def head(layer, look, st, cx, m, side):
     if not side:   # the far ear, just peeking over the crown behind the cap
         poly(d, [(cx + m * 40, hy - 170), (cx + m * 120, hy - 250), (cx + m * 165, hy - 205), (cx + m * 115, hy - 130)], fill=TAN)
     # cranium, cheek, long snout, bulbous upper lip, round chin
-    ell(d, (cx - m * 20, hy), CR, CR - 10, fill=TAN)
-    ell(d, (cx + m * 80, hy + 120), 200, 130, fill=TAN)
-    ell(d, (cx + m * 260, hy + 70), 210, 135, fill=TAN)
-    ell(d, (cx + m * 395, hy + 95), 95, 110, fill=MUZZLE)          # the soft nose/upper lip
-    ell(d, (cx + m * 250, hy + 115), 150, 95, fill=MUZZLE)
-    ell(d, (cx + m * 260, hy + 205), 165, 70, fill=TAN)            # lower jaw / chin
+    ell(d, (cx - m * 20, hy), CR, CR - 10, fill=TAN_SH)            # shade on the back of the head
+    ell(d, (cx + m * 5, hy + 5), CR - 22, CR - 28, fill=TAN)
+    ell(d, (cx + m * 60, hy + 130), 200, 135, fill=TAN)
+    ell(d, (cx + m * 225, hy + 85), 190, 140, fill=TAN)
+    ell(d, (cx + m * 225, hy + 215), 165, 70, fill=TAN_SH)         # lower jaw / chin, in shade
+    ell(d, (cx + m * 225, hy + 200), 150, 55, fill=TAN)
+    ell(d, (cx + m * 300, hy + 95), 120, 125, fill=MUZZLE)         # the round light snout
     # cap: dome, band, long brim toward the snout, button
     hc = GREEN
     chord(d, (cx - m * 15, hy - 85), CR + 15, 205, 180, 360, fill=hc)
@@ -104,11 +105,11 @@ def head_details(d, look, st, cx, m, side, hy):
     if look.get("lettering", True):
         label(d, (cx + m * 20, hy - 175), "FINO", 104)
     # snout: the upper-lip curve, nostril, chin crease
-    arc(d, (cx + m * 395, hy + 95), 95, 110, -70 if m > 0 else 110, 70 if m > 0 else 250, INNER, TAN_SH)
-    nx, ny = cx + m * 420, hy + 45
+    arc(d, (cx + m * 300, hy + 95), 120, 125, -70 if m > 0 else 110, 70 if m > 0 else 250, INNER, TAN_SH)
+    nx, ny = cx + m * 390, hy + 40
     arc(d, (nx, ny), 40, 26, 200 if m > 0 else -20, 340 if m > 0 else 160, 13)
     taper(d, (nx - m * 8, ny + 4), (nx + m * 26, ny + 30), 9, 6, INK)
-    taper(d, (cx + m * 395, hy + 205), (cx + m * 400, hy + 160), INNER, INNER, INK)   # lip split
+    arc(d, (cx + m * 230, hy + 225), 90, 30, 20, 160, INNER, TAN_SH)   # chin crease
     # eyes: big near eye, smaller far eye beside the snout bridge
     eyes = "closed" if st.get("blink") else st.get("eyes", "dot")
     near, far = (cx + m * 35, hy + 28), (cx + m * 185, hy + 10)
@@ -145,9 +146,15 @@ def head_details(d, look, st, cx, m, side, hy):
         by = y - 84 - bu
         s = -1 if (x, y) == near else 1
         taper(d, (x - 58 * sc, by + 10 + s * bang * 0.7), (x + 52 * sc, by - 6 - s * bang * 0.7), 30, 20, BROW)
+    if not side:
+        bx_, by_ = cx - m * 70, hy + 160
+        ell(d, (bx_, by_), 62, 32, fill=(240, 160, 160, 220))
+        for k in range(3):
+            x0 = bx_ - 28 + k * 24
+            taper(d, (x0 + 9, by_ - 18), (x0 - 9, by_ + 16), 6, 5, INK)
     # mouth: a long smile along the lower snout, from the cheek to under the nose
     mth = st.get("mouth", "closed")
-    a, b = (cx + m * 60, hy + 150), (cx + m * 380, hy + 175)
+    a, b = (cx + m * 30, hy + 150), (cx + m * 360, hy + 170)
     mid = ((a[0] + b[0]) / 2, hy + 190)
     half = abs(b[0] - a[0]) / 2
     if mth in ("closed", "smirk"):
@@ -188,13 +195,14 @@ def polo_details(d, look, cx, side):
         taper(d, (cx + side * 20, 700), (cx + side * 20, 1245), INNER, INNER, INK)
         return
     for s in (-1, 1):   # yellow trim: sleeve bands and collar edges
-        taper(d, (cx + s * 272, 905), (cx + s * 385, 885), 30, 30, YELLOW)
+        taper(d, (cx + s * 272, 912), (cx + s * 387, 892), 26, 26, YELLOW)
+        taper(d, (cx + s * 268, 890), (cx + s * 383, 870), 12, 12, WHITE)
         taper(d, (cx + s * 270, 938), (cx + s * 390, 915), INNER, INNER, INK)
         taper(d, (cx + s * 100, 663), (cx + s * 118, 700), 16, 16, YELLOW)
         poly(d, [(cx + s * 8, 690), (cx + s * 100, 660), (cx + s * 120, 700), (cx + s * 40, 790)], outline=INK, width=INNER)
-    taper(d, (cx, 760), (cx, 900), INNER, INNER, INK)
-    for by in (800, 860):
-        ell(d, (cx + 16, by), 12, 12, fill=WHITE, outline=INK, width=5)
+    d.rectangle([S(cx - 40), S(690), S(cx + 40), S(900)], fill=GREEN_SH, outline=INK, width=int(S(INNER)))
+    for by in (750, 830):
+        ell(d, (cx, by), 15, 15, fill=WHITE, outline=INK, width=5)
     if look.get("lettering", True):
         label(d, (cx + 135, 830), "Mr.\nFINO", 62)
 
@@ -220,12 +228,22 @@ def shorts_details(d, cx, side):
         arc(d, (cx + s * 120, 1290), 70, 90, 0 if s > 0 else 90, 90 if s > 0 else 180, INNER)
 
 
+SHOE = (92, 52, 26, 255)
+
+
 def foot(d, x, y, facing=0):
+    """Rounded brown shoes, each with a white X on the toe."""
     if facing:
-        ell(d, (x + facing * 35, y - 30), 90, 34, fill=TAN_SH)
+        ell(d, (x + facing * 40, y - 36), 100, 42, fill=SHOE)
     else:
-        chord(d, (x, y - 40), 78, 48, 180, 360, fill=TAN_SH)
-        d.rectangle([S(x - 78), S(y - 48), S(x + 78), S(y - 30)], fill=TAN_SH)
+        chord(d, (x, y - 30), 95, 75, 180, 360, fill=SHOE)
+        d.rectangle([S(x - 95), S(y - 42), S(x + 95), S(y - 18)], fill=SHOE)
+
+
+def foot_marks(d, x, y, facing=0):
+    cx_, cy_ = (x + facing * 70, y - 50) if facing else (x, y - 62)
+    for sgn in (-1, 1):
+        taper(d, (cx_ - 18, cy_ - 18 * sgn), (cx_ + 18, cy_ + 18 * sgn), 9, 9, WHITE)
 
 
 # ------------------------------------------------------------------ draw
@@ -240,21 +258,25 @@ def draw(look, st):
 
     # legs (tan, outlined) and feet
     legs = new(); dl = ImageDraw.Draw(legs)
+    feet = []
     if view == "side" and gait in ("walk", "run"):
         for hip, knee, ft in _gait_legs(st):
             hip = (hip[0], 1400)
             taper(dl, hip, knee, 92, 80, TAN); taper(dl, knee, ft, 80, 70, TAN)
-            foot(dl, ft[0], ft[1] + 30, side)
+            foot(dl, ft[0], ft[1] + 30, side); feet.append((ft[0], ft[1] + 30, side))
     elif seated:
         for s in (-1, 1):
             taper(dl, (cx + s * 150, 1400), (cx + s * 180, 1520), 95, 85, TAN)
             taper(dl, (cx + s * 180, 1520), (cx + s * 180, 1740), 85, 75, TAN)
-            foot(dl, cx + s * 185, 1790)
+            foot(dl, cx + s * 185, 1790); feet.append((cx + s * 185, 1790, 0))
     else:
         for s in (-1, 1):
-            taper(dl, (cx + s * 160, 1560), (cx + s * 165, 1930), 115, 100, TAN)
-            foot(dl, cx + s * 165, FOOT)
+            taper(dl, (cx + s * 150, 1580), (cx + s * 150, 1900), 82, 74, TAN)
+            foot(dl, cx + s * 160, FOOT); feet.append((cx + s * 160, FOOT, 0))
     outlined(img, legs)
+    dfeet = ImageDraw.Draw(img)
+    for fx, fy, fc in feet:
+        foot_marks(dfeet, fx, fy, fc)
 
     # the far arm in profile
     arms_pose = st.get("arms", {})
@@ -275,7 +297,7 @@ def draw(look, st):
             arm = (sh, e, hnd, 180 - side * sw if not run else side * 60, "fist" if run else "rest")
             if k:
                 taper(df, sh, e, 80, 72, TAN_SH); taper(df, e, hnd, 72, 66, TAN_SH)
-                glove(df, hnd, arm[3], arm[4], TAN_SH, GLOVE=TAN_SH)
+                glove(df, hnd, arm[3], arm[4], YELLOW)
             else:
                 near_arm = arm
         outlined(img, far)
@@ -296,13 +318,20 @@ def draw(look, st):
     if view == "side":
         sh, e, hnd, ang, kind = near_arm
         taper(da, sh, e, 80, 72, TAN); taper(da, e, hnd, 72, 66, TAN)
-        glove(da, hnd, ang, kind, TAN, GLOVE=TAN)
+        glove(da, hnd, ang, kind, YELLOW)
     else:
-        for name, sx in (("left", -1), ("right", 1)):
+        folded = all((arms_pose.get(n) or (0, 0, 0, ""))[3] == "fist" and abs((arms_pose.get(n) or (0, (0, 0)))[1][0] - cx) < 140
+                     for n in ("left", "right"))
+        if folded:   # the mascot's arms-folded pose: one forearm straight across, fist at the far side
+            taper(da, (cx + 325, 900), (cx + 330, 1080), 96, 88, TAN)
+            taper(da, (cx - 325, 900), (cx - 330, 1130), 96, 90, TAN)
+            taper(da, (cx - 330, 1130), (cx + 280, 1110), 90, 86, TAN)
+            glove(da, (cx + 330, 1100), 95, "fist", YELLOW)
+        for name, sx in (("left", -1), ("right", 1)) if not folded else ():
             e, h, ang, kind = arms_pose.get(name) or arm_pose("rest", name)
             sh = (cx + sx * 325, 900)
             taper(da, sh, e, 96, 88, TAN)
             taper(da, e, h, 88, 80, TAN)
-            glove(da, h, ang, kind, TAN, GLOVE=TAN)
+            glove(da, h, ang, kind, YELLOW)
     outlined(img, arms)
     return img.resize((CW, CH), Image.LANCZOS)
