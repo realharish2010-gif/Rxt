@@ -65,6 +65,10 @@ PROFILES = {
     "lowpoly-bollywood": dict(SURFACE=dict(rough=0.04, tone=0.0, wear=0.0),
                               BLOOM=dict(strength=0.06, threshold=1.3, tint=(1.0, 0.92, 0.8))),
     "retro-tv": dict(SURFACE=dict(rough=0.06, tone=0.04), BLOOM=dict(strength=0.14, threshold=1.0, tint=(1.0, 0.9, 0.85))),
+    # clean painterly miniatures: soft colour variation only (no wear, grime or scratches), a
+    # medium-strong wide bloom on practicals and bright sky, aerial haze on the deep exteriors
+    "inked-cutout": dict(SURFACE=dict(rough=0.05, tone=0.05, wear=0.0), ATMOS=dict(amount=0.35, start=12.0, scale=90.0),
+                         BLOOM=dict(strength=0.2, threshold=0.95, tint=(1.0, 0.94, 0.82))),
 }
 
 
