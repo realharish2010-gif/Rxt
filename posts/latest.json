@@ -28,7 +28,7 @@
     "style": "Inked Cutout Diorama (chosen on New post)",
     "idea": "Claude invents a new Reel in the genre 'Time traveller' (chosen on New post)"
   },
-  "caption": "Cash or UPI: which one makes YOU spend more? 👇\nMr. Fino ran in from 2006 and thought Arjun was rich: he never opens a wallet. Coffee, ₹180, tap. Auto home, ₹90, tap. On the 18th: ₹312 left in his account.\nA wallet gets thin and warns you. A phone never does. So look back at your taps every Sunday.\nFollow RXT for better financial health.\n#RXT #MoneyTips #UPI #PersonalFinance #FinancialHealth\n\nEducational content only. This is not personalised financial advice.",
+  "caption": "Cash or UPI: which one makes YOU spend more? \ud83d\udc47\nMr. Fino ran in from 2006 and thought Arjun was rich: he never opens a wallet. Coffee, \u20b9180, tap. Auto home, \u20b990, tap. On the 18th: \u20b9312 left in his account.\nA wallet gets thin and warns you. A phone never does. So look back at your taps every Sunday.\nFollow RXT for better financial health.\n#RXT #MoneyTips #UPI #PersonalFinance #FinancialHealth\n\nEducational content only. This is not personalised financial advice.",
   "cover_ms": 1600,
   "render": {
     "duration": 24.0,
@@ -47,5 +47,5 @@
     "model": "sonnet"
   },
   "run_id": "50862948209",
-  "posted": false
+  "posted": true
 }
