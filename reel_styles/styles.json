@@ -3,9 +3,10 @@
   "rotate": true,
   "rotation": [
     "web-3d-coin",
-    "cinematic-real",
     "coin-city",
+    "cinematic-real",
     "coin-noir",
+    "inked-cutout",
     "retro-tv"
   ],
   "genre_styles": {
