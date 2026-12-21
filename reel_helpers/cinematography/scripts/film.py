@@ -82,6 +82,7 @@ FLASH = {
     "coin-city":         (1.0, 0.8, (1.0, 0.4, 0.8), (0.25, 0.8, 1.0)),
     "lowpoly-bollywood": (0.8, 0.3, (1.0, 0.85, 0.55), (1.0, 0.72, 0.35)),
     "retro-tv":          (0.8, 1.0, (1.0, 0.95, 0.9), (1.0, 0.3, 0.65)),
+    "inked-cutout":      (0.0, 0.0, (1.0, 0.94, 0.82), (1.0, 0.8, 0.5)),   # spec: no flashes, glitches or colour split
 }
 # The hook (the old web 3D cold open Harish's best Reels used): frame 1 is an explosion (Harish
 # 2026-12-15): a warm white bang fading out in ~0.4 s, a hard camera shake dying away over ~0.6 s, a
@@ -97,6 +98,7 @@ HOOK = {
     "coin-city":         (0.12, 0.6, 0.9, 30),
     "lowpoly-bollywood": (0.10, 0.4, 0.88, 32),
     "retro-tv":          (0.12, 0.5, 0.92, 32),
+    "inked-cutout":      (0.06, 0.0, 0.0, 0),     # no shake, no white bang, no coins: the vehicle/run opening is its hook
 }
 EYELIGHT_W = 9.0     # eye light power per metre squared of distance at eyelight 1 (tuned on the samples)
 
@@ -116,6 +118,10 @@ PERSONALITY = {
     "coin-city":         dict(lens=(18, 24, 30, 38, 50, 65), handheld=0.2, depth=0.9, energy=1.1, opener="snap", eyelight=0.8),
     "lowpoly-bollywood": dict(lens=(18, 22, 28, 35, 45, 60), handheld=0.0, depth=0.55, energy=1.0, opener="drop", eyelight=0.5),
     "retro-tv":          dict(lens=(22, 28, 35, 45, 60, 75), handheld=0.0, depth=0.35, energy=0.8, opener="rush", eyelight=0.7),
+    # perfectly stabilised, very shallow portrait-lens depth, big aggressive moves (Harish 2026-12-21);
+    # flat cutouts need no eye light
+    "inked-cutout":      dict(lens=(28, 32, 35, 45, 50, 58), handheld=0.0, depth=1.35, energy=1.3, opener="orbit", eyelight=0.0,
+                              screen_y={"establishing": 0.5, "wide": 0.5, "full": 0.5, "medium": 0.47, "close": 0.45, "ecu": 0.45}),  # captions sit low (y 0.695): subject above them
 }
 
 
@@ -358,7 +364,7 @@ class Director:
             side = "center" if sh.size in ("close", "ecu") or sh.angle == "top" else ("left" if i % 2 == 0 else "right")
         fw = fh * 9 / 16
         shift = {"left": 1, "right": -1}.get(side, 0) * fw / 6
-        sy = sh.screen_y if sh.screen_y is not None else SCREEN_Y[sh.size]
+        sy = sh.screen_y if sh.screen_y is not None else self.p.get("screen_y", SCREEN_Y)[sh.size]
         lift = (sy - 0.5) * fh * math.cos(pitch)
         aim = eye + right * shift + UP * lift
         cam = cam + right * shift + UP * lift
@@ -623,7 +629,7 @@ class Director:
 
         if hits and n_coins:
             self._burst(hits[0], n_coins)
-        if len(hits) > 1 and self.hook_drop and hasattr(first.subject, "g") and hits[1] > first.f0 + 6:
+        if len(hits) > 1 and self.hook_drop and white_k > 0 and hasattr(first.subject, "g") and hits[1] > first.f0 + 6:   # no drop-in for styles without the bang
             self._drop(first.subject, hits[1])
         if hits:
             print("FILM_HOOK hits at " + ", ".join(f"{(h - 1) / FPS:.2f}s" for h in hits)
