@@ -1,0 +1,369 @@
+{
+ "style": "inked-cutout",
+ "duration": 24.0,
+ "places": {
+  "lane": {
+   "seconds": 4.9,
+   "objects": 1305,
+   "build_s": 25.3
+  },
+  "cafe": {
+   "seconds": 2.8,
+   "objects": 185,
+   "build_s": 8.4
+  },
+  "autostand": {
+   "seconds": 3.17,
+   "objects": 790,
+   "build_s": 59.7
+  },
+  "roof": {
+   "seconds": 13.13,
+   "objects": 322,
+   "build_s": 9.4
+  }
+ },
+ "shots": [
+  {
+   "t0": 0.0,
+   "t1": 2.3,
+   "place": "lane",
+   "size": "full",
+   "angle": "eye",
+   "move": "track+arc_left",
+   "into": "cut",
+   "open": "orbit",
+   "lens": 35,
+   "fstop": 2.4,
+   "note": "run opening: Fino sprints in, the giant watch rolling after him"
+  },
+  {
+   "t0": 2.3,
+   "t1": 3.5,
+   "place": "lane",
+   "size": "medium",
+   "angle": "eye",
+   "move": "dolly_in",
+   "into": "cut",
+   "open": null,
+   "lens": 45,
+   "fstop": 1.8,
+   "note": "second look: Fino stops, gawps at the tapping street"
+  },
+  {
+   "t0": 3.5,
+   "t1": 4.9,
+   "place": "lane",
+   "size": "full",
+   "angle": "low",
+   "move": "arc_right",
+   "into": "cut",
+   "open": null,
+   "lens": 35,
+   "fstop": 2.4,
+   "note": "Arjun taps his phone at the stall, no wallet"
+  },
+  {
+   "t0": 4.9,
+   "t1": 6.4,
+   "place": "cafe",
+   "size": "wide",
+   "angle": "eye",
+   "move": "crane_down",
+   "into": "cut",
+   "open": null,
+   "lens": 26.93354690799584,
+   "fstop": 4.1,
+   "note": "new place: the caf\u00e9 counter, Arjun and the coffee"
+  },
+  {
+   "t0": 6.4,
+   "t1": 7.7,
+   "place": "cafe",
+   "size": "close",
+   "angle": "eye",
+   "move": "dolly_in",
+   "into": "cut",
+   "open": null,
+   "lens": 50,
+   "fstop": 1.5,
+   "note": "Fino behind the plant, shocked at \u20b9180"
+  },
+  {
+   "t0": 7.7,
+   "t1": 9.3,
+   "place": "autostand",
+   "size": "full",
+   "angle": "eye",
+   "move": "truck_right",
+   "into": "cut",
+   "open": null,
+   "lens": 35,
+   "fstop": 2.4,
+   "note": "new place: the auto stand at sunset, pay by tap"
+  },
+  {
+   "t0": 9.3,
+   "t1": 10.85,
+   "place": "autostand",
+   "size": "medium",
+   "angle": "eye",
+   "move": "dolly_out",
+   "into": "cut",
+   "open": null,
+   "lens": 45,
+   "fstop": 1.8,
+   "note": "the phone buzzes, he walks on, never checks"
+  },
+  {
+   "t0": 10.85,
+   "t1": 12.75,
+   "place": "roof",
+   "size": "wide",
+   "angle": "high",
+   "move": "crane_down",
+   "into": "cut",
+   "open": null,
+   "lens": 32,
+   "fstop": 4.1,
+   "note": "re-hook: night rooftop, the 18th"
+  },
+  {
+   "t0": 12.75,
+   "t1": 14.8,
+   "place": "roof",
+   "size": "close",
+   "angle": "eye",
+   "move": "dolly_in",
+   "into": "smash",
+   "open": null,
+   "lens": 50,
+   "fstop": 1.5,
+   "note": "peak: \u20b9312 left, his face"
+  },
+  {
+   "t0": 14.8,
+   "t1": 17.3,
+   "place": "roof",
+   "size": "medium",
+   "angle": "eye",
+   "move": "arc_left",
+   "into": "cut",
+   "open": null,
+   "lens": 45,
+   "fstop": 1.8,
+   "note": "Fino explains: a wallet gets thin"
+  },
+  {
+   "t0": 17.3,
+   "t1": 19.05,
+   "place": "roof",
+   "size": "close",
+   "angle": "eye",
+   "move": "dolly_in",
+   "into": "cut",
+   "open": null,
+   "lens": 50,
+   "fstop": 1.5,
+   "note": "the action step, arms folded"
+  },
+  {
+   "t0": 19.05,
+   "t1": 21.8,
+   "place": "roof",
+   "size": "full",
+   "angle": "low",
+   "move": "crane_up",
+   "into": "cut",
+   "open": null,
+   "lens": 35,
+   "fstop": 2.4,
+   "note": "the watch opens, Fino waves and vanishes"
+  },
+  {
+   "t0": 21.8,
+   "t1": 24.0,
+   "place": "roof",
+   "size": "wide",
+   "angle": "high",
+   "move": "dolly_out",
+   "into": "cut",
+   "open": null,
+   "lens": 32,
+   "fstop": 4.1,
+   "note": "release: Arjun alone, finally checking, city lights"
+  }
+ ],
+ "hook": [
+  0.0,
+  1.07,
+  2.27
+ ],
+ "set": [
+  {
+   "t0": 0.0,
+   "place": "lane",
+   "size": "full",
+   "score": 0.6,
+   "dressed": 0.19,
+   "textured": 0.81,
+   "bare": 0.0,
+   "void": 0.0,
+   "layers": 2,
+   "subject_hidden": 0.0
+  },
+  {
+   "t0": 2.3,
+   "place": "lane",
+   "size": "medium",
+   "score": 0.63,
+   "dressed": 0.26,
+   "textured": 0.74,
+   "bare": 0.0,
+   "void": 0.0,
+   "layers": 2,
+   "subject_hidden": 0.0
+  },
+  {
+   "t0": 3.5,
+   "place": "lane",
+   "size": "full",
+   "score": 0.69,
+   "dressed": 0.38,
+   "textured": 0.61,
+   "bare": 0.0,
+   "void": 0.01,
+   "layers": 2,
+   "subject_hidden": 0.0
+  },
+  {
+   "t0": 4.9,
+   "place": "cafe",
+   "size": "wide",
+   "score": 0.54,
+   "dressed": 0.09,
+   "textured": 0.91,
+   "bare": 0.01,
+   "void": 0.0,
+   "layers": 1,
+   "subject_hidden": 0.0
+  },
+  {
+   "t0": 6.4,
+   "place": "cafe",
+   "size": "close",
+   "score": 0.66,
+   "dressed": 0.32,
+   "textured": 0.67,
+   "bare": 0.0,
+   "void": 0.0,
+   "layers": 2,
+   "subject_hidden": 0.0
+  },
+  {
+   "t0": 7.7,
+   "place": "autostand",
+   "size": "full",
+   "score": 0.59,
+   "dressed": 0.19,
+   "textured": 0.8,
+   "bare": 0.01,
+   "void": 0.0,
+   "layers": 2,
+   "subject_hidden": 0.0
+  },
+  {
+   "t0": 9.3,
+   "place": "autostand",
+   "size": "medium",
+   "score": 0.63,
+   "dressed": 0.27,
+   "textured": 0.73,
+   "bare": 0.0,
+   "void": 0.0,
+   "layers": 2,
+   "subject_hidden": 0.0
+  },
+  {
+   "t0": 10.85,
+   "place": "roof",
+   "size": "wide",
+   "score": 0.54,
+   "dressed": 0.09,
+   "textured": 0.91,
+   "bare": 0.0,
+   "void": 0.0,
+   "layers": 1,
+   "subject_hidden": 0.0
+  },
+  {
+   "t0": 12.75,
+   "place": "roof",
+   "size": "close",
+   "score": 0.51,
+   "dressed": 0.01,
+   "textured": 0.99,
+   "bare": 0.0,
+   "void": 0.0,
+   "layers": 0,
+   "subject_hidden": 0.0
+  },
+  {
+   "t0": 14.8,
+   "place": "roof",
+   "size": "medium",
+   "score": 0.56,
+   "dressed": 0.13,
+   "textured": 0.87,
+   "bare": 0.0,
+   "void": 0.0,
+   "layers": 1,
+   "subject_hidden": 0.0
+  },
+  {
+   "t0": 17.3,
+   "place": "roof",
+   "size": "close",
+   "score": 0.52,
+   "dressed": 0.03,
+   "textured": 0.97,
+   "bare": 0.0,
+   "void": 0.0,
+   "layers": 1,
+   "subject_hidden": 0.0
+  },
+  {
+   "t0": 19.05,
+   "place": "roof",
+   "size": "full",
+   "score": 0.55,
+   "dressed": 0.12,
+   "textured": 0.87,
+   "bare": 0.0,
+   "void": 0.01,
+   "layers": 2,
+   "subject_hidden": 0.0
+  },
+  {
+   "t0": 21.8,
+   "place": "roof",
+   "size": "wide",
+   "score": 0.55,
+   "dressed": 0.1,
+   "textured": 0.89,
+   "bare": 0.0,
+   "void": 0.0,
+   "layers": 1,
+   "subject_hidden": 0.0
+  }
+ ],
+ "check": "PASS",
+ "problems": [],
+ "notes": [
+  "flat set in the wide shot at 4.9s ('cafe'): its dressing sits in one depth layer; add a foreground piece near the lens or detail far behind the subject",
+  "flat set in the wide shot at 10.85s ('roof'): its dressing sits in one depth layer; add a foreground piece near the lens or detail far behind the subject",
+  "flat set in the medium shot at 14.8s ('roof'): its dressing sits in one depth layer; add a foreground piece near the lens or detail far behind the subject",
+  "flat set in the wide shot at 21.8s ('roof'): its dressing sits in one depth layer; add a foreground piece near the lens or detail far behind the subject",
+  "the last shot is not in the first place: a loop ending (last shot matching the first) helps rewatches"
+ ]
+}

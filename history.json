@@ -1386,5 +1386,24 @@
     "reel_format": "Survive the month (challenge diary)",
     "slot": "evening",
     "post_time": "19:00"
+  },
+  {
+    "day": "2026-12-21",
+    "topic": "Tap payments hide how much you spend: a 2006 time traveller thinks a man who never opens a wallet must be rich",
+    "template": "reel",
+    "content_type": "worked example with numbers",
+    "hook_style": null,
+    "topic_area": null,
+    "angle": "educational",
+    "format": "reel",
+    "hook": "Fino ran in from 2006.",
+    "local_day": "2026-12-21",
+    "reel_genre": "time-traveller",
+    "reel_visual_style": "inked-cutout",
+    "reel_engine": "blender",
+    "reel_director": "claude",
+    "reel_format": "Time traveller, mini story with a twist",
+    "slot": "extra",
+    "post_time": "23:24"
   }
 ]

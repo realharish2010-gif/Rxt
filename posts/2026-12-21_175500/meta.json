@@ -1,0 +1,115 @@
+{
+  "topic": "Tap payments hide how much you spend: a 2006 time traveller thinks a man who never opens a wallet must be rich",
+  "format": "Time traveller, mini story with a twist",
+  "idea": "Mr. Fino sprints in from 2006, sees that nobody in 2026 opens a wallet and wonders if Arjun is rich, so he watches Arjun's taps (coffee ₹180, auto home ₹90) until the twist: on the 18th Arjun's account has ₹312 left. In 2006 a wallet got thin and warned you; a phone never does, so check your taps every Sunday.",
+  "spine": "Fino runs in from 2006 and sees nobody opens a wallet, SO he wonders if Arjun is rich, SO he watches Arjun pay for everything with a tap (coffee ₹180, auto home ₹90), BUT Arjun's phone buzzes after every tap and he never looks, SO on the 18th his account shows only ₹312 left, SO Fino sees the catch: in 2006 a wallet got thin and warned you, BUT a phone never does, SO check your taps every Sunday.",
+  "hook": "Fino ran in from 2006.",
+  "on_screen": [
+    "Nobody opens a wallet. Is Arjun rich?",
+    "Coffee, ₹180, tap.",
+    "Auto, ₹90, tap. He never checks.",
+    "But by the 18th, his account...",
+    "₹312 left!",
+    "A wallet gets thin. A phone never does.",
+    "So check your taps every Sunday.",
+    "Cash or UPI: where do you spend more?",
+    "Follow RXT for healthier money."
+  ],
+  "cta": "Follow RXT for healthier money.",
+  "caption": "Cash or UPI: which one makes YOU spend more? 👇\nMr. Fino ran in from 2006 and thought Arjun was rich: he never opens a wallet. Coffee, ₹180, tap. Auto home, ₹90, tap. On the 18th: ₹312 left in his account.\nA wallet gets thin and warns you. A phone never does. So look back at your taps every Sunday.\nFollow RXT for better financial health.\n#RXT #MoneyTips #UPI #PersonalFinance #FinancialHealth",
+  "idea_scores": [
+    {"concept": "A 2006 Mr. Fino thinks a man who never opens a wallet must be rich; he watches Arjun's taps (coffee ₹180, auto ₹90) until the twist: ₹312 left on the 18th. Insight: a phone never gets thin like a wallet, so check your taps every Sunday.",
+     "scores": {"past_results": 6, "audience_relevance": 9, "trend_fit": 8, "shareability": 8, "save_value": 6, "educational_value": 8, "brand_fit": 9, "growth_potential": 8},
+     "total": 62,
+     "reason": "Past results: no data for this genre; our best Reel (1204 views) was an everyday small-spend surprise, so a relatable tap habit fits. Every young Indian pays by tap; the twist is fair (clue: the phone buzzes, he never looks) and the comment question (cash or UPI?) is easy to answer. Fresh topic: tap payments hiding spending, not prices or inflation like the last time-traveller Reel."},
+    {"concept": "A 2046 Mr. Fino lands in 2026 to thank his past self for one habit (a small fixed amount moved on salary day), with a playful-guess future price and growth at an assumed 12% a year.",
+     "scores": {"past_results": 5, "audience_relevance": 7, "trend_fit": 6, "shareability": 6, "save_value": 7, "educational_value": 7, "brand_fit": 8, "growth_potential": 6},
+     "total": 52,
+     "reason": "No data for this genre. Close to the recent big-number food-app Reel and the 'hide half your raise' hot take; needs growth maths and a disclaimer, which is heavier for a comedy genre."},
+    {"concept": "A 2006 Mr. Fino is baffled that a phone is bought in 12 parts (a 'no-cost' EMI), then learns to check the total price before the monthly one.",
+     "scores": {"past_results": 5, "audience_relevance": 8, "trend_fit": 7, "shareability": 6, "save_value": 6, "educational_value": 7, "brand_fit": 7, "growth_potential": 6},
+     "total": 52,
+     "reason": "No data for this genre. Loans and EMIs were covered recently (digital personal loans, rising rates and EMIs), and 'no-cost' needs careful claims about lenders."}
+  ],
+  "levers": {
+    "hook_type": "fish-out-of-water arrival plus a question (is he rich?)",
+    "structure": "mini story with a twist",
+    "cta_type": "two-option comment question, then follow RXT",
+    "test": "use structure = mini story with a twist",
+    "opportunity": null
+  },
+  "film": {
+    "plan": {
+      "open": "frame 1: Mr. Fino mid-sprint out of a glowing ring in a sunny terracotta lane, a giant brass pocket watch rolling after him and kicking up dust: 'a time traveller just landed' reads in one second",
+      "places": "morning lane (bright, warm) -> crimson café (warm interior) -> blue auto stand at sunset (golden, long shadows) -> navy rooftop at night (cool, lit windows): one day running down to the 18th",
+      "energy": "high run opening, quick taps in three places (a new place every ~3 s), re-hook at 10.9 s with the cut to night, peak on the smash close of Arjun's face at 12.45 s, calm release as Fino vanishes and Arjun finally checks",
+      "look": "lane: Fino and the watch; café: the phone and Fino's shocked face; auto stand: the auto and the buzzing phone; rooftop: Arjun's face in phone light, then Fino and the glowing watch",
+      "end": "answers the hook (is he rich? no, the taps added up), then a wide calm night shot of Arjun alone checking his phone, smiling"
+    },
+    "places": [
+      {"id": "lane", "what": "a terracotta-and-cream old-city lane at morning: a fruit handcart with a striped awning and a pay-by-scan stand, crates, bunting and cables overhead, trees, a second row of houses behind, Fino's glowing time ring"},
+      {"id": "cafe", "what": "a small crimson-and-cream café: counter with a chrome coffee machine, cake case, stacked cups, a wordless menu board, kitchen shelves, pendant lamps and string bulbs, side window, round tables, a big plant Fino hides behind"},
+      {"id": "autostand", "what": "a royal-blue street at sunset: a detailed green-and-yellow auto-rickshaw with its driver, a second auto down the road, a blue stand roof with a bench, kerb, lanterns, cables, a second row of houses"},
+      {"id": "roof", "what": "a navy rooftop at night: parapet, the lit stair head-room door, a water tank on a stand, washing on a line, string bulbs, potted plants, a plastic chair, city blocks with lit windows and a moon; the watch returns glowing"}
+    ],
+    "shots": [
+      {"t": 0.0, "place": "lane", "shot": "full, eye level, tracking Fino's sprint with an arc, watch rolling behind (orbit opener)", "why": "hook: who, where, the time travel"},
+      {"t": 2.3, "place": "lane", "shot": "medium, dolly in on Fino gawping", "why": "second look: his reaction"},
+      {"t": 3.5, "place": "lane", "shot": "full, low, arc on Arjun tapping at the stall", "why": "who he follows, no wallet"},
+      {"t": 4.9, "place": "cafe", "shot": "wide, eye level, crane down on the counter, Fino by the plant", "why": "new place: the coffee tap"},
+      {"t": 6.4, "place": "cafe", "shot": "close, dolly in on Fino behind the plant, shocked", "why": "the price shock"},
+      {"t": 7.7, "place": "autostand", "shot": "full, eye level, truck right past Arjun, the auto and its driver at sunset", "why": "new place: the auto tap"},
+      {"t": 9.3, "place": "autostand", "shot": "medium, dolly out on Arjun waving to the driver, eyes shut, phone buzzing in his hand", "why": "the clue: he never checks"},
+      {"t": 10.85, "place": "roof", "shot": "wide, high, crane down on the night rooftop", "why": "re-hook: time jump to the 18th"},
+      {"t": 12.75, "place": "roof", "shot": "smash to close on Arjun's shocked face in phone light", "why": "peak: ₹312 left"},
+      {"t": 14.8, "place": "roof", "shot": "medium, arc on Fino explaining", "why": "the insight"},
+      {"t": 17.3, "place": "roof", "shot": "close, Fino arms folded, smug", "why": "the action step"},
+      {"t": 19.05, "place": "roof", "shot": "full, low, crane up as the watch opens and Fino vanishes", "why": "the traveller leaves; the question"},
+      {"t": 21.8, "place": "roof", "shot": "wide, high, dolly out on Arjun alone, checking", "why": "release and CTA"}
+    ]
+  },
+  "set": "run opening: Mr. Fino sprints into a terracotta old-city lane at morning with a giant brass pocket watch rolling after him; a crimson-and-cream café counter (warm interior); a royal-blue auto stand at sunset with a detailed auto-rickshaw; a navy rooftop at night with a water tank and city lights",
+  "timeline": {
+    "duration": 24.0,
+    "bpm": 120,
+    "music": {"track": "pretty-chill"},
+    "cover": 1.6,
+    "events": [
+      {"t": 0.0, "kind": "whoosh", "gain": 0.8},
+      {"t": 0.03, "kind": "boom"},
+      {"t": 0.95, "kind": "whoosh", "gain": 0.6},
+      {"t": 1.07, "kind": "impact"},
+      {"t": 2.15, "kind": "whoosh", "gain": 0.5},
+      {"t": 2.27, "kind": "impact"},
+      {"t": 3.75, "kind": "ding", "gain": 0.6},
+      {"t": 4.8, "kind": "whoosh", "gain": 0.5},
+      {"t": 6.45, "kind": "boing"},
+      {"t": 7.25, "kind": "ding", "gain": 0.7},
+      {"t": 7.6, "kind": "whoosh", "gain": 0.5},
+      {"t": 9.0, "kind": "ding", "gain": 0.7},
+      {"t": 9.9, "kind": "buzz", "gain": 0.6},
+      {"t": 10.4, "kind": "buzz", "gain": 0.6},
+      {"t": 10.75, "kind": "whoosh", "gain": 0.5},
+      {"t": 10.95, "kind": "riser", "len": 1.7},
+      {"t": 12.75, "kind": "reveal"},
+      {"t": 12.75, "kind": "impact"},
+      {"t": 13.6, "kind": "sad", "gain": 0.5},
+      {"t": 17.35, "kind": "pop"},
+      {"t": 18.95, "kind": "whoosh", "gain": 0.7},
+      {"t": 20.5, "kind": "pop"},
+      {"t": 21.8, "kind": "clink", "gain": 0.6}
+    ],
+    "voice": [
+      {"t": 0.1, "say": "Fino ran in from two thousand six."},
+      {"t": 2.4, "say": "Nobody opens a wallet. Is Arjun rich?"},
+      {"t": 4.95, "say": "Coffee, a hundred and eighty rupees, tap."},
+      {"t": 7.7, "say": "Auto, ninety, tap. He never checks."},
+      {"t": 10.85, "say": "But by the eighteenth, his account..."},
+      {"t": 12.75, "say": "Three hundred and twelve rupees left!"},
+      {"t": 14.8, "say": "A wallet gets thin. A phone never does."},
+      {"t": 17.3, "say": "So check your taps every Sunday."},
+      {"t": 19.05, "say": "Cash or UPI: where do you spend more?"},
+      {"t": 21.8, "say": "Follow R X T for healthier money."}
+    ]
+  }
+}

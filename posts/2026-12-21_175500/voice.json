@@ -1,0 +1,70 @@
+{
+ "voice": "en-US-AndrewMultilingualNeural",
+ "duration": 24.0,
+ "lines": [
+  {
+   "t": 0.1,
+   "say": "Fino ran in from two thousand six.",
+   "seconds": 2.17,
+   "ends": 2.27
+  },
+  {
+   "t": 2.4,
+   "say": "Nobody opens a wallet. Is Arjun rich?",
+   "seconds": 2.42,
+   "ends": 4.82
+  },
+  {
+   "t": 4.95,
+   "say": "Coffee, a hundred and eighty rupees, tap.",
+   "seconds": 2.66,
+   "ends": 7.61
+  },
+  {
+   "t": 7.75,
+   "say": "Auto, ninety, tap. He never checks.",
+   "seconds": 3.0,
+   "ends": 10.75,
+   "problem": "runs 0.02 s into the next line (fits after a small speed-up)"
+  },
+  {
+   "t": 10.85,
+   "say": "But by the eighteenth, his account...",
+   "seconds": 1.79,
+   "ends": 12.64,
+   "problem": "runs 0.01 s into the next line (fits after a small speed-up)"
+  },
+  {
+   "t": 12.75,
+   "say": "Three hundred and twelve rupees left!",
+   "seconds": 1.91,
+   "ends": 14.66
+  },
+  {
+   "t": 14.8,
+   "say": "A wallet gets thin. A phone never does.",
+   "seconds": 2.33,
+   "ends": 17.13,
+   "problem": "runs 0.00 s into the next line (fits after a small speed-up)"
+  },
+  {
+   "t": 17.25,
+   "say": "So check your taps every Sunday.",
+   "seconds": 1.65,
+   "ends": 18.9,
+   "problem": "runs 0.02 s into the next line (fits after a small speed-up)"
+  },
+  {
+   "t": 19.0,
+   "say": "Cash or UPI: where do you spend more?",
+   "seconds": 2.61,
+   "ends": 21.61
+  },
+  {
+   "t": 21.75,
+   "say": "Follow R X T for healthier money.",
+   "seconds": 2.13,
+   "ends": 23.88
+  }
+ ]
+}

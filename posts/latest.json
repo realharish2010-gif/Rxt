@@ -1,55 +1,51 @@
 {
   "day": "2026-12-21",
-  "folder": "2026-12-21_131137",
-  "topic": "Survive the month: keep an 'oops' line in the budget so surprises don't eat the food money",
+  "folder": "2026-12-21_175500",
+  "topic": "Tap payments hide how much you spend: a 2006 time traveller thinks a man who never opens a wallet must be rich",
   "template": "reel",
   "content_type": "worked example with numbers",
   "hook_style": null,
   "topic_area": null,
   "angle": "educational",
   "format": "reel",
-  "hook": "The smartest budget line? 'Oops.'",
+  "hook": "Fino ran in from 2006.",
   "local_day": "2026-12-21",
-  "reel_genre": "survive-the-month",
-  "reel_visual_style": "cinematic-real",
-  "reel_style_by": "genre",
+  "reel_genre": "time-traveller",
+  "reel_visual_style": "inked-cutout",
   "reel_engine": "blender",
   "reel_director": "claude",
-  "reel_format": "Survive the month (challenge diary)",
-  "slot": "evening",
-  "post_time": "19:00",
+  "reel_format": "Time traveller, mini story with a twist",
+  "slot": "extra",
+  "post_time": "23:24",
   "plan_reasons": {
-    "angle": "educational until there is data on the other types",
-    "content_type": "testing (working for similar accounts)",
+    "angle": "only type available right now (educational already used enough today)",
+    "content_type": "testing (least tried)",
     "hook_style": "testing (least tried)",
     "topic_area": "testing (working for similar accounts)",
+    "promo_angle": "testing (least tried)",
     "template": "testing (rotation)",
-    "format": "the day's plan gives the evening slot a Reel",
-    "style": "Cinematic Real (the style set for this genre)",
-    "idea": "Claude invents a new Reel in the genre 'Survive the month' (taking turns (the genre used least recently))"
+    "format": "chosen by hand",
+    "style": "Inked Cutout Diorama (chosen on New post)",
+    "idea": "Claude invents a new Reel in the genre 'Time traveller' (chosen on New post)"
   },
-  "caption": "How many days would YOU last on \u20b912,000 a month? \ud83d\udc47\nBuddy kept \u20b91,500 of his \u20b912,000 month aside as 'oops money'. His friend's \u20b9500 birthday gift and a \u20b91,000 cracked-screen repair came out of it, not out of his food money.\nOn day 24, with oops empty, his \u20b92,000 share of a weekend trip would have come from food. He said 'next month', and made it to day 30. Educational only.\n#budgeting #moneytips #personalfinanceindia #financialliteracy #rxt\n\nEducational content only. This is not personalised financial advice.",
+  "caption": "Cash or UPI: which one makes YOU spend more? 👇\nMr. Fino ran in from 2006 and thought Arjun was rich: he never opens a wallet. Coffee, ₹180, tap. Auto home, ₹90, tap. On the 18th: ₹312 left in his account.\nA wallet gets thin and warns you. A phone never does. So look back at your taps every Sunday.\nFollow RXT for better financial health.\n#RXT #MoneyTips #UPI #PersonalFinance #FinancialHealth\n\nEducational content only. This is not personalised financial advice.",
   "cover_ms": 1600,
   "render": {
-    "duration": 25.7,
-    "music": "Highlight Reel (highlight-reel, claude, from 0:14.8) + voice (8 lines)",
+    "duration": 24.0,
+    "music": "Pretty Chill (pretty-chill, claude, from 0:40.3) + voice (10 lines)",
     "cover_ms": 1600,
-    "seed": 63621886,
-    "events": 22,
+    "seed": 394517702,
+    "events": 23,
     "engine": "blender",
-    "style": "cinematic-real",
+    "style": "inked-cutout",
     "director": "claude",
-    "model": "opus"
+    "model": "sonnet"
   },
   "quality": {
     "director": "claude",
-    "format": "Survive the month (challenge diary)",
-    "model": "opus"
+    "format": "Time traveller, mini story with a twist",
+    "model": "sonnet"
   },
-  "run_id": "50807447125",
-  "posted": false,
-  "blocked": {
-    "at": "2026-12-21T14:40:23+00:00",
-    "error": "Instagram upload error: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}}"
-  }
+  "run_id": "50862948209",
+  "posted": false
 }
