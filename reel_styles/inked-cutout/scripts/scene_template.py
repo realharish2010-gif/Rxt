@@ -20,7 +20,6 @@ inked.look()
 D = film.Director(S, FRAMES)
 OPEN = inked.opening()          # "vehicle" or "run": THIS Reel's opening. Never choose it yourself.
 
-LOOK_A = dict(hair="quiff", hair_col="#46302A", outfit="jacket", outfit_col="#2C3C70", accent_col="#C42E34", tie=True)
 
 # --- PLACE 1: where the story opens (an example: a red-and-cream market lane at midday) ---
 with D.place("lane", exposure=0.0):
@@ -31,32 +30,32 @@ with D.place("lane", exposure=0.0):
         inked.tree((x, 14.5, 0))
     inked.lantern((3.4, 4.6, 0))
     inked.sign((-0.2, 8.38, 3.1)).text("[SIGN TEXT FROM META]")   # in-world text: must be in meta.json
-    ravi = inked.Cutout("ravi", (0.15, 0, 0), look=LOOK_A, time="day", seed=1)
+    fino = inked.Cutout("fino", (0.15, 0, 0), look=inked.MR_FINO, time="day", seed=1)   # Mr. Fino, the hero
     if OPEN == "vehicle":
         # the opening: he arrives in a vehicle that fits the story (here the ready roadster)
         car = inked.Roadster(paint_col="9E1B2B")
         car.skid_in(F(0.0), F(1.6), start=(-14, -2.5), stop=(0.3, -0.1), yaw0=0, yaw1=208)
-        ravi.ride(car)
-        ravi.face(1, eyes="smug", mouth="smirk")
-        ravi.gesture(F(1.7), "finger", "left")
+        fino.ride(car)
+        fino.face(1, eyes="smug", mouth="smirk")
+        fino.gesture(F(1.7), "finger", "left")
         hero = car.rig
     else:
         # the opening: he runs in, gravel flying at every step, while one dominant 3D thing pulls the
         # eye (here a huge runaway barrel rolling after him; build what the story needs)
-        ravi.base = inked.Vector((-6, -0.5, 0))
-        ravi.run(F(0.0), F(1.8), to=(0.15, 0))
-        inked.run_gravel(ravi, F(0.0), F(1.8))
-        ravi.face(1, eyes="squeeze", mouth="wide", brows=8)
-        ravi.face(F(1.9), eyes="surprised", mouth="small")
-        ravi.gesture(F(1.9), "palm", "both")
+        fino.base = inked.Vector((-6, -0.5, 0))
+        fino.run(F(0.0), F(1.8), to=(0.15, 0))
+        inked.run_gravel(fino, F(0.0), F(1.8))
+        fino.face(1, eyes="squeeze", mouth="wide", brows=8)
+        fino.face(F(1.9), eyes="surprised", mouth="small")
+        fino.gesture(F(1.9), "palm", "both")
         bx = lambda k: -12 + 10.5 * min(1, max(0, (k - 1) / F(2.5)))     # x of the barrel at frame k
         big = inked.cyl((bx(1), 2.0, 1.4), 1.4, 2.2, inked.dark_wood("7A3E22"), rot=(math.pi / 2, 0, 0))
         for k in range(F(0.0), F(2.5) + 1):
             big.location = (bx(k), 2.0, 1.4); big.rotation_euler = (math.pi / 2, -(bx(k) + 12) / 1.4, 0)
             big.keyframe_insert("location", frame=k); big.keyframe_insert("rotation_euler", frame=k)
         inked.dust(lambda f: inked.Vector((bx(f), 2.0, 0.05)), F(0.0), F(2.5), every=2, size=2.0)
-        hero = ravi
-    ravi.talk(F(2.0), F(4.0))
+        hero = fino
+    fino.talk(F(2.0), F(4.0))
 
 # --- PLACE 2: a genuinely different place and time of day ---
 # (A real Reel in this style has AT LEAST 4 places, each a different location and light; this
@@ -76,9 +75,9 @@ with D.place("home", exposure=-0.2):
 if OPEN == "vehicle":
     D.shot(0.0, 2.0, "lane", (0.3, -0.1, 0), height=2.2, size="full", angle="eye", move="dolly_in+arc_left", amount=1.6)
 else:
-    D.shot(0.0, 2.0, "lane", ravi, size="wide", angle="low", move="track+arc_left", amount=1.2, frame="right")  # room behind him for the chaser
-D.shot(2.0, 3.6, "lane", ravi, size="medium", angle="eye", move="dolly_in")
-D.shot(3.6, 5.0, "lane", ravi, size="close", angle="low", move="truck_right")
+    D.shot(0.0, 2.0, "lane", fino, size="wide", angle="low", move="track+arc_left", amount=1.2, frame="right")  # room behind him for the chaser
+D.shot(2.0, 3.6, "lane", fino, size="medium", angle="eye", move="dolly_in")
+D.shot(3.6, 5.0, "lane", fino, size="close", angle="low", move="truck_right")
 D.shot(5.0, 7.0, "home", meera, size="medium", angle="eye", move="dolly_out", amount=1.4)
 inked.ready(FRAMES)            # before D.finish(): cameras follow the cutouts
 D.finish()

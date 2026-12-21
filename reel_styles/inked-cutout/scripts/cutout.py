@@ -117,8 +117,9 @@ def head_fill(img, cx, cy, r, shade, facing=0):
 
 
 # ------------------------------------------------------------------ gloves
-def glove(d, c, ang, kind, cuff):
-    """White four-finger glove. ang: where the fingers point (deg, 0 = up). kind: rest finger palm fist."""
+def glove(d, c, ang, kind, cuff, GLOVE=GLOVE):
+    """White four-finger glove (or a hand of colour GLOVE). ang: where the fingers point (deg, 0 = up).
+    kind: rest finger palm fist."""
     x, y = c
     r = 62
     ca, sa = math.cos(math.radians(ang)), math.sin(math.radians(ang))
@@ -170,6 +171,7 @@ POSES = {
     "salute": ((-330, 760), (-190, 330), 75, "palm"),
     "hips":   ((-420, 1010), (-250, 1180), 100, "fist"),
     "hold":   ((-330, 1060), (-150, 1010), 60, "rest"),
+    "cross":  ((-300, 1060), (80, 960), 85, "fist"),     # arms folded across the chest (the mascot's pose)
 }
 
 
@@ -463,6 +465,9 @@ def _gait_legs(st):
 
 
 def draw(look, st):
+    if look.get("species") == "camel":
+        import mascot
+        return mascot.draw(look, st)
     img = new()
     view = st.get("view", "front")
     side = st.get("facing", 1) if view == "side" else 0
