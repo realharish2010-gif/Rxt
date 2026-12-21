@@ -758,7 +758,7 @@ body.app #page .page-head h1.mag em { animation: none; --mag-hot: var(--chalk); 
 .mag .mw { display: inline-block; white-space: nowrap; }
 .mag .mc {
   display: inline-block; transform-origin: 50% 68%; backface-visibility: hidden;
-  color: color-mix(in oklab, var(--mag-hot) calc(var(--mg, 0) * 72%), currentColor);
+  color: color-mix(in oklab, var(--mag-hot) calc(var(--mg, 0) * 60%), currentColor);
   transition: opacity 0.55s var(--ease) calc(var(--i, 0) * 26ms);
 }
 .mag.mag-live .mc { will-change: transform; }
