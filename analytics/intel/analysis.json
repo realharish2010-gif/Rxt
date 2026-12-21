@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "updated_at": "2026-12-21T20:42:49+00:00",
+ "updated_at": "2026-12-21T21:40:19+00:00",
  "counts": {
-  "reel": 17,
+  "reel": 18,
   "feed": 3
  },
  "posts": [
@@ -1392,6 +1392,76 @@
    "lift": {},
    "compare_at": null,
    "score": null
+  },
+  {
+   "media_id": "18120934466151321",
+   "posted_at": "2026-12-21T20:38:37+00:00",
+   "kind": "reel",
+   "format": "reel",
+   "source": "bot",
+   "permalink": "https://www.instagram.com/reel/DhOWrAZSSlI/",
+   "hook": "Fino ran in from 2006.",
+   "topic": "Tap payments hide how much you spend: a 2006 time traveller thinks a man who never opens a wallet must be rich",
+   "cta": "Follow RXT for healthier money.",
+   "genre": "time-traveller",
+   "style": "inked-cutout",
+   "slot": "extra",
+   "post_time": "23:24",
+   "duration_s": 24.0,
+   "length_band": "20-30 s",
+   "angle": "educational",
+   "trend_format": null,
+   "test": "use structure = mini story with a twist",
+   "idea_score": 62,
+   "template": null,
+   "record": "full",
+   "hook_type": "story cold open",
+   "structure": "mini story with a twist",
+   "cta_type": "follow",
+   "topic_cluster": "spending habits",
+   "objective": "educate",
+   "values": {
+    "1h": 106
+   },
+   "latest_checkpoint": "1h",
+   "latest": {
+    "views": 106,
+    "reach": 82,
+    "likes": 2,
+    "comments": 0,
+    "saved": 0,
+    "shares": 0,
+    "ig_reels_avg_watch_time": 6388,
+    "total_interactions": 2,
+    "ig_reels_video_view_total_time": 530214,
+    "reposts": 0,
+    "reels_skip_rate": 47.9
+   },
+   "latest_status": {
+    "views": "measured",
+    "reach": "measured",
+    "likes": "measured",
+    "comments": "measured",
+    "saved": "measured",
+    "shares": "measured",
+    "ig_reels_avg_watch_time": "measured",
+    "total_interactions": "measured",
+    "ig_reels_video_view_total_time": "measured",
+    "reposts": "measured",
+    "reels_skip_rate": "measured"
+   },
+   "derived": {
+    "engagement_rate": 0.0244,
+    "saves_per_1k_reach": 0.0,
+    "shares_per_1k_reach": 0.0,
+    "watch_through": 0.266,
+    "hook_hold": 0.521,
+    "views_per_viewer": 1.29
+   },
+   "legacy": false,
+   "lift": {},
+   "compare_at": null,
+   "score": null
   }
  ],
  "groups": {
@@ -1412,14 +1482,15 @@
    ],
    "best_watch_through": [
     "18082291937765050",
-    "18242192779325969"
+    "18242192779325969",
+    "18120934466151321"
    ],
    "best_hook_hold": [
     "18082291937765050",
     "17919869451508465",
+    "18120934466151321",
     "18242192779325969",
-    "17958066093302016",
-    "18167500030427979"
+    "17958066093302016"
    ]
   },
   "feed": {
@@ -1464,7 +1535,7 @@
    "id": "retention",
    "name": "Viewers watching less of each Reel",
    "status": "not enough data",
-   "note": "2 Reels with watch time and a known length, needs 10"
+   "note": "3 Reels with watch time and a known length, needs 10"
   },
   {
    "id": "visits_to_follows",
@@ -1549,5 +1620,5 @@
    "audience demographics (under 100 followers)"
   ]
  },
- "updated": "2026-12-21T20:42:49+00:00"
+ "updated": "2026-12-21T21:40:19+00:00"
 }
