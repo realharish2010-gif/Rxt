@@ -1366,5 +1366,25 @@
     "reel_format": "Red flag, green flag round on a 90s TV dating show: hidden-camera clips of one first date, each judged in the studio when the giant heart arch floods red or green",
     "slot": "midday",
     "post_time": "13:00"
+  },
+  {
+    "day": "2026-12-21",
+    "topic": "Survive the month: keep an 'oops' line in the budget so surprises don't eat the food money",
+    "template": "reel",
+    "content_type": "worked example with numbers",
+    "hook_style": null,
+    "topic_area": null,
+    "angle": "educational",
+    "format": "reel",
+    "hook": "The smartest budget line? 'Oops.'",
+    "local_day": "2026-12-21",
+    "reel_genre": "survive-the-month",
+    "reel_visual_style": "cinematic-real",
+    "reel_style_by": "genre",
+    "reel_engine": "blender",
+    "reel_director": "claude",
+    "reel_format": "Survive the month (challenge diary)",
+    "slot": "evening",
+    "post_time": "19:00"
   }
 ]

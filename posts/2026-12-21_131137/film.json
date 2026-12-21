@@ -1,0 +1,361 @@
+{
+ "style": "cinematic-real",
+ "duration": 25.7,
+ "places": {
+  "home": {
+   "seconds": 15.3,
+   "objects": 151,
+   "build_s": 0.9
+  },
+  "kiosk": {
+   "seconds": 4.13,
+   "objects": 149,
+   "build_s": 1.9
+  },
+  "chai": {
+   "seconds": 6.27,
+   "objects": 130,
+   "build_s": 4.1
+  }
+ },
+ "shots": [
+  {
+   "t0": 0.0,
+   "t1": 2.35,
+   "place": "home",
+   "size": "medium",
+   "angle": "eye",
+   "move": "dolly_in",
+   "into": "cut",
+   "open": "reveal",
+   "lens": 40,
+   "fstop": 2.4,
+   "note": "hook: the claim, Buddy by his study table"
+  },
+  {
+   "t0": 2.35,
+   "t1": 3.9,
+   "place": "home",
+   "size": "wide",
+   "angle": "high",
+   "move": "crane_down",
+   "into": "cut",
+   "open": null,
+   "lens": 17,
+   "fstop": 5.6,
+   "note": "his room, his month's money"
+  },
+  {
+   "t0": 3.9,
+   "t1": 5.3,
+   "place": "home",
+   "size": "close",
+   "angle": "high",
+   "move": "dolly_in",
+   "into": "cut",
+   "open": null,
+   "lens": 45,
+   "fstop": 2.0,
+   "note": "the oops money: three coins"
+  },
+  {
+   "t0": 5.3,
+   "t1": 6.95,
+   "place": "home",
+   "size": "full",
+   "angle": "low",
+   "move": "arc_left",
+   "into": "cut",
+   "open": null,
+   "lens": 32,
+   "fstop": 3.2,
+   "note": "day 8: the birthday gift"
+  },
+  {
+   "t0": 6.95,
+   "t1": 8.55,
+   "place": "home",
+   "size": "close",
+   "angle": "eye",
+   "move": "static",
+   "into": "cut",
+   "open": null,
+   "lens": 40,
+   "fstop": 2.0,
+   "note": "one coin goes on the gift"
+  },
+  {
+   "t0": 8.55,
+   "t1": 10.9,
+   "place": "kiosk",
+   "size": "full",
+   "angle": "eye",
+   "move": "crane_down",
+   "into": "whip_left",
+   "open": null,
+   "lens": 32,
+   "fstop": 3.2,
+   "note": "day 15: the repair kiosk at night (re-hook)"
+  },
+  {
+   "t0": 10.9,
+   "t1": 12.65,
+   "place": "kiosk",
+   "size": "close",
+   "angle": "top",
+   "move": "dolly_in",
+   "into": "cut",
+   "open": null,
+   "lens": 32,
+   "fstop": 2.0,
+   "note": "the cracked screen; the last two coins go"
+  },
+  {
+   "t0": 12.65,
+   "t1": 14.9,
+   "place": "chai",
+   "size": "full",
+   "angle": "eye",
+   "move": "truck_right",
+   "into": "defocus",
+   "open": null,
+   "lens": 28,
+   "fstop": 3.2,
+   "note": "day 24: the chai stall, the invite"
+  },
+  {
+   "t0": 14.9,
+   "t1": 16.1,
+   "place": "chai",
+   "size": "medium",
+   "angle": "ots",
+   "move": "dolly_in",
+   "into": "cut",
+   "open": null,
+   "lens": 30,
+   "fstop": 2.4,
+   "note": "Buddy's shoulder at the edge: the trip photo and its price"
+  },
+  {
+   "t0": 16.1,
+   "t1": 17.6,
+   "place": "chai",
+   "size": "ecu",
+   "angle": "eye",
+   "move": "static",
+   "into": "cut",
+   "open": null,
+   "lens": 65,
+   "fstop": 1.8,
+   "note": "peak: does he go?"
+  },
+  {
+   "t0": 17.6,
+   "t1": 18.95,
+   "place": "chai",
+   "size": "medium",
+   "angle": "low",
+   "move": "static",
+   "into": "smash",
+   "open": null,
+   "lens": 40,
+   "fstop": 2.4,
+   "note": "the choice: next month"
+  },
+  {
+   "t0": 18.95,
+   "t1": 21.35,
+   "place": "home",
+   "size": "full",
+   "angle": "low",
+   "move": "arc_left",
+   "into": "defocus",
+   "open": null,
+   "lens": 24,
+   "fstop": 3.2,
+   "note": "day 30: made it, the stand empty"
+  },
+  {
+   "t0": 21.35,
+   "t1": 25.7,
+   "place": "home",
+   "size": "medium",
+   "angle": "eye",
+   "move": "static",
+   "into": "cut",
+   "open": null,
+   "lens": 40,
+   "fstop": 2.4,
+   "note": "loop: the opening framing again"
+  }
+ ],
+ "hook": [
+  0.0,
+  0.6,
+  1.2
+ ],
+ "set": [
+  {
+   "t0": 0.0,
+   "place": "home",
+   "size": "medium",
+   "score": 0.64,
+   "dressed": 0.39,
+   "textured": 0.5,
+   "bare": 0.11,
+   "void": 0.0,
+   "layers": 2,
+   "subject_hidden": 0.0
+  },
+  {
+   "t0": 2.35,
+   "place": "home",
+   "size": "wide",
+   "score": 0.65,
+   "dressed": 0.34,
+   "textured": 0.63,
+   "bare": 0.03,
+   "void": 0.0,
+   "layers": 2,
+   "subject_hidden": 0.0
+  },
+  {
+   "t0": 3.9,
+   "place": "home",
+   "size": "close",
+   "score": 0.68,
+   "dressed": 0.6,
+   "textured": 0.15,
+   "bare": 0.24,
+   "void": 0.0,
+   "layers": 1,
+   "subject_hidden": null
+  },
+  {
+   "t0": 5.3,
+   "place": "home",
+   "size": "full",
+   "score": 0.61,
+   "dressed": 0.36,
+   "textured": 0.52,
+   "bare": 0.13,
+   "void": 0.0,
+   "layers": 2,
+   "subject_hidden": 0.0
+  },
+  {
+   "t0": 6.95,
+   "place": "home",
+   "size": "close",
+   "score": 0.69,
+   "dressed": 0.67,
+   "textured": 0.05,
+   "bare": 0.28,
+   "void": 0.0,
+   "layers": 2,
+   "subject_hidden": null
+  },
+  {
+   "t0": 8.55,
+   "place": "kiosk",
+   "size": "full",
+   "score": 0.64,
+   "dressed": 0.3,
+   "textured": 0.67,
+   "bare": 0.03,
+   "void": 0.0,
+   "layers": 1,
+   "subject_hidden": 0.0
+  },
+  {
+   "t0": 10.9,
+   "place": "kiosk",
+   "size": "close",
+   "score": 0.81,
+   "dressed": 0.66,
+   "textured": 0.29,
+   "bare": 0.05,
+   "void": 0.0,
+   "layers": 1,
+   "subject_hidden": null
+  },
+  {
+   "t0": 12.65,
+   "place": "chai",
+   "size": "full",
+   "score": 0.57,
+   "dressed": 0.14,
+   "textured": 0.86,
+   "bare": 0.0,
+   "void": 0.0,
+   "layers": 1,
+   "subject_hidden": 0.0
+  },
+  {
+   "t0": 14.9,
+   "place": "chai",
+   "size": "medium",
+   "score": 0.6,
+   "dressed": 0.2,
+   "textured": 0.79,
+   "bare": 0.0,
+   "void": 0.0,
+   "layers": 2,
+   "subject_hidden": 0.0
+  },
+  {
+   "t0": 16.1,
+   "place": "chai",
+   "size": "ecu",
+   "score": 0.5,
+   "dressed": 0.0,
+   "textured": 1.0,
+   "bare": 0.0,
+   "void": 0.0,
+   "layers": 0,
+   "subject_hidden": 0.0
+  },
+  {
+   "t0": 17.6,
+   "place": "chai",
+   "size": "medium",
+   "score": 0.69,
+   "dressed": 0.4,
+   "textured": 0.58,
+   "bare": 0.01,
+   "void": 0.01,
+   "layers": 2,
+   "subject_hidden": 0.0
+  },
+  {
+   "t0": 18.95,
+   "place": "home",
+   "size": "full",
+   "score": 0.57,
+   "dressed": 0.31,
+   "textured": 0.52,
+   "bare": 0.17,
+   "void": 0.0,
+   "layers": 3,
+   "subject_hidden": 0.0
+  },
+  {
+   "t0": 21.35,
+   "place": "home",
+   "size": "medium",
+   "score": 0.63,
+   "dressed": 0.38,
+   "textured": 0.51,
+   "bare": 0.11,
+   "void": 0.0,
+   "layers": 2,
+   "subject_hidden": 0.0
+  }
+ ],
+ "check": "PASS",
+ "problems": [],
+ "notes": [
+  "flat set in the full shot at 8.55s ('kiosk'): its dressing sits in one depth layer; add a foreground piece near the lens or detail far behind the subject",
+  "flat set in the full shot at 12.65s ('chai'): its dressing sits in one depth layer; add a foreground piece near the lens or detail far behind the subject"
+ ]
+}

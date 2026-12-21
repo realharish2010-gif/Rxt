@@ -1,56 +1,51 @@
 {
   "day": "2026-12-21",
-  "folder": "2026-12-21_064444",
-  "topic": "Red flag, green flag: a first date's money moves (checking prices, paying a date bill with grocery money, saying yes to a split)",
+  "folder": "2026-12-21_131137",
+  "topic": "Survive the month: keep an 'oops' line in the budget so surprises don't eat the food money",
   "template": "reel",
   "content_type": "worked example with numbers",
   "hook_style": null,
   "topic_area": null,
   "angle": "educational",
   "format": "reel",
-  "hook": "WOULD YOU DATE HIM?",
+  "hook": "The smartest budget line? 'Oops.'",
   "local_day": "2026-12-21",
-  "reel_genre": "red-flag-green-flag",
-  "reel_visual_style": "retro-tv",
+  "reel_genre": "survive-the-month",
+  "reel_visual_style": "cinematic-real",
   "reel_style_by": "genre",
   "reel_engine": "blender",
   "reel_director": "claude",
-  "reel_format": "Red flag, green flag round on a 90s TV dating show: hidden-camera clips of one first date, each judged in the studio when the giant heart arch floods red or green",
-  "slot": "midday",
-  "post_time": "13:00",
+  "reel_format": "Survive the month (challenge diary)",
+  "slot": "evening",
+  "post_time": "19:00",
   "plan_reasons": {
     "angle": "educational until there is data on the other types",
     "content_type": "testing (working for similar accounts)",
-    "hook_style": "testing (working for similar accounts)",
+    "hook_style": "testing (least tried)",
     "topic_area": "testing (working for similar accounts)",
     "template": "testing (rotation)",
-    "format": "the day's plan gives the midday slot a Reel",
-    "style": "Retro 90s TV (the style set for this genre)",
-    "idea": "Claude invents a new Reel in the genre 'Red flag, green flag' (taking turns (the genre used least recently))"
+    "format": "the day's plan gives the evening slot a Reel",
+    "style": "Cinematic Real (the style set for this genre)",
+    "idea": "Claude invents a new Reel in the genre 'Survive the month' (taking turns (the genre used least recently))"
   },
-  "caption": "Would you date him? Red flag or green flag? \ud83d\udea9\ud83d\udc9a\nBuddy's first date, on hidden camera: he checks the prices first (green), grabs the \u20b91,600 dinner bill for two with next week's grocery money (red), then says yes when Silver offers to split it, \u20b9800 each (green... or is it?). A made-up example, general education only.\nComment a money red flag you've seen, and follow RXT for better financial health.\n#RXT #FinancialHealth #RedFlagGreenFlag #MoneyHabits #Budgeting\n\nEducational content only. This is not personalised financial advice.",
-  "cover_ms": 1400,
+  "caption": "How many days would YOU last on ₹12,000 a month? 👇\nBuddy kept ₹1,500 of his ₹12,000 month aside as 'oops money'. His friend's ₹500 birthday gift and a ₹1,000 cracked-screen repair came out of it, not out of his food money.\nOn day 24, with oops empty, his ₹2,000 share of a weekend trip would have come from food. He said 'next month', and made it to day 30. Educational only.\n#budgeting #moneytips #personalfinanceindia #financialliteracy #rxt\n\nEducational content only. This is not personalised financial advice.",
+  "cover_ms": 1600,
   "render": {
-    "duration": 24.0,
-    "music": "Pretty Chill (pretty-chill, claude, from 0:40.3) + voice (10 lines)",
-    "cover_ms": 1400,
-    "seed": 264599574,
-    "events": 47,
+    "duration": 25.7,
+    "music": "Highlight Reel (highlight-reel, claude, from 0:14.8) + voice (8 lines)",
+    "cover_ms": 1600,
+    "seed": 63621886,
+    "events": 22,
     "engine": "blender",
-    "style": "retro-tv",
+    "style": "cinematic-real",
     "director": "claude",
     "model": "opus"
   },
   "quality": {
     "director": "claude",
-    "format": "Red flag, green flag round on a 90s TV dating show: hidden-camera clips of one first date, each judged in the studio when the giant heart arch floods red or green",
+    "format": "Survive the month (challenge diary)",
     "model": "opus"
   },
-  "run_id": "50744445803",
-  "posted": true,
-  "crossposts": {
-    "facebook": {
-      "id": "1028258863177279"
-    }
-  }
+  "run_id": "50807447125",
+  "posted": false
 }

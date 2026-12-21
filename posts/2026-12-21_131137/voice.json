@@ -1,0 +1,54 @@
+{
+ "voice": "en-US-AndrewMultilingualNeural",
+ "duration": 25.7,
+ "lines": [
+  {
+   "t": 0.15,
+   "say": "Smartest budget line? Oops.",
+   "seconds": 1.72,
+   "ends": 1.87
+  },
+  {
+   "t": 2.35,
+   "say": "Twelve thousand for the month. Fifteen hundred for oops.",
+   "seconds": 2.78,
+   "ends": 5.13
+  },
+  {
+   "t": 5.3,
+   "say": "Day eight: birthday gift. Five hundred, from oops.",
+   "seconds": 3.08,
+   "ends": 8.38
+  },
+  {
+   "t": 8.55,
+   "say": "Day fifteen: cracked screen, a thousand. Oops is empty.",
+   "seconds": 3.92,
+   "ends": 12.47
+  },
+  {
+   "t": 12.65,
+   "say": "Day twenty-four: a trip. Two thousand, from food money?",
+   "seconds": 3.47,
+   "ends": 16.12
+  },
+  {
+   "t": 17.6,
+   "say": "Next month, he says.",
+   "seconds": 1.17,
+   "ends": 18.77
+  },
+  {
+   "t": 18.95,
+   "say": "Day thirty: made it, thanks to oops.",
+   "seconds": 2.24,
+   "ends": 21.19
+  },
+  {
+   "t": 21.35,
+   "say": "How many days would you last? Follow RXT for better financial health.",
+   "seconds": 4.14,
+   "ends": 25.49
+  }
+ ]
+}

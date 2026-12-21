@@ -1,0 +1,508 @@
+{
+  "topic": "Survive the month: keep an 'oops' line in the budget so surprises don't eat the food money",
+  "scenes": [
+    {
+      "type": "hook",
+      "say": "The smartest budget line? 'Oops.'",
+      "text": "The smartest budget line? 'Oops.'"
+    },
+    {
+      "type": "statement",
+      "say": "THE SMARTEST",
+      "text": "THE SMARTEST"
+    },
+    {
+      "type": "statement",
+      "say": "BUDGET LINE?",
+      "text": "BUDGET LINE?"
+    },
+    {
+      "type": "statement",
+      "say": "'OOPS.'",
+      "text": "'OOPS.'"
+    },
+    {
+      "type": "statement",
+      "say": "₹12,000 for the month",
+      "text": "₹12,000 for the month"
+    },
+    {
+      "type": "statement",
+      "say": "food, travel, bills",
+      "text": "food, travel, bills"
+    },
+    {
+      "type": "statement",
+      "say": "Oops: ₹1,500",
+      "text": "Oops: ₹1,500"
+    },
+    {
+      "type": "statement",
+      "say": "Day 8: friend's birthday",
+      "text": "Day 8: friend's birthday"
+    },
+    {
+      "type": "statement",
+      "say": "Gift: ₹500",
+      "text": "Gift: ₹500"
+    },
+    {
+      "type": "statement",
+      "say": "Oops: ₹1,000",
+      "text": "Oops: ₹1,000"
+    },
+    {
+      "type": "statement",
+      "say": "Day 15: screen cracks",
+      "text": "Day 15: screen cracks"
+    },
+    {
+      "type": "statement",
+      "say": "Repair: ₹1,000",
+      "text": "Repair: ₹1,000"
+    },
+    {
+      "type": "statement",
+      "say": "Oops: ₹0",
+      "text": "Oops: ₹0"
+    },
+    {
+      "type": "statement",
+      "say": "Day 24: weekend trip",
+      "text": "Day 24: weekend trip"
+    },
+    {
+      "type": "statement",
+      "say": "His share: ₹2,000",
+      "text": "His share: ₹2,000"
+    },
+    {
+      "type": "statement",
+      "say": "from food money?",
+      "text": "from food money?"
+    },
+    {
+      "type": "statement",
+      "say": "Does he go?",
+      "text": "Does he go?"
+    },
+    {
+      "type": "statement",
+      "say": "'Next month.'",
+      "text": "'Next month.'"
+    },
+    {
+      "type": "statement",
+      "say": "Day 30: made it",
+      "text": "Day 30: made it"
+    },
+    {
+      "type": "statement",
+      "say": "thanks to 'oops'",
+      "text": "thanks to 'oops'"
+    },
+    {
+      "type": "statement",
+      "say": "How many days",
+      "text": "How many days"
+    },
+    {
+      "type": "statement",
+      "say": "would YOU last?",
+      "text": "would YOU last?"
+    },
+    {
+      "type": "statement",
+      "say": "Follow RXT",
+      "text": "Follow RXT"
+    },
+    {
+      "type": "statement",
+      "say": "for better financial health",
+      "text": "for better financial health"
+    },
+    {
+      "type": "cta",
+      "say": "How many days would you last? Follow RXT for better financial health",
+      "text": "How many days would you last? Follow RXT for better financial health"
+    },
+    {
+      "type": "voiceover",
+      "say": "Smartest budget line? Oops.",
+      "text": ""
+    },
+    {
+      "type": "voiceover",
+      "say": "Twelve thousand for the month. Fifteen hundred for oops.",
+      "text": ""
+    },
+    {
+      "type": "voiceover",
+      "say": "Day eight: birthday gift. Five hundred, from oops.",
+      "text": ""
+    },
+    {
+      "type": "voiceover",
+      "say": "Day fifteen: cracked screen, a thousand. Oops is empty.",
+      "text": ""
+    },
+    {
+      "type": "voiceover",
+      "say": "Day twenty-four: a trip. Two thousand, from food money?",
+      "text": ""
+    },
+    {
+      "type": "voiceover",
+      "say": "Next month, he says.",
+      "text": ""
+    },
+    {
+      "type": "voiceover",
+      "say": "Day thirty: made it, thanks to oops.",
+      "text": ""
+    },
+    {
+      "type": "voiceover",
+      "say": "How many days would you last? Follow RXT for better financial health.",
+      "text": ""
+    }
+  ],
+  "caption": "How many days would YOU last on ₹12,000 a month? 👇\nBuddy kept ₹1,500 of his ₹12,000 month aside as 'oops money'. His friend's ₹500 birthday gift and a ₹1,000 cracked-screen repair came out of it, not out of his food money.\nOn day 24, with oops empty, his ₹2,000 share of a weekend trip would have come from food. He said 'next month', and made it to day 30. Educational only.\n#budgeting #moneytips #personalfinanceindia #financialliteracy #rxt",
+  "format": "Survive the month (challenge diary)",
+  "meta": {
+    "topic": "Survive the month: keep an 'oops' line in the budget so surprises don't eat the food money",
+    "format": "Survive the month (challenge diary)",
+    "idea": "Buddy has ₹12,000 for the month and keeps ₹1,500 of it as 'oops money'. A ₹500 birthday gift and a ₹1,000 screen repair come out of it. On day 24, with oops at ₹0, a ₹2,000 trip invite would have to come from his food money. He says 'next month' and makes it to day 30.",
+    "spine": "Buddy has ₹12,000 for the month (food, travel, bills), SO on day 1 he keeps ₹1,500 of it as 'oops money'. BUT on day 8 a friend's birthday needs a ₹500 gift, SO it comes out of oops (₹1,000 left). BUT on day 15 his phone screen cracks, SO the ₹1,000 repair empties oops (₹0). BUT on day 24 friends invite him on a weekend trip, and his ₹2,000 share could only come from his food money, SO he has to choose. He says 'next month', SO on day 30 he has made it, because oops took the surprises. SO: how many days would you last?",
+    "hook": "The smartest budget line? 'Oops.'",
+    "on_screen": [
+      "THE SMARTEST",
+      "BUDGET LINE?",
+      "'OOPS.'",
+      "₹12,000 for the month",
+      "food, travel, bills",
+      "Oops: ₹1,500",
+      "Day 8: friend's birthday",
+      "Gift: ₹500",
+      "Oops: ₹1,000",
+      "Day 15: screen cracks",
+      "Repair: ₹1,000",
+      "Oops: ₹0",
+      "Day 24: weekend trip",
+      "His share: ₹2,000",
+      "from food money?",
+      "Does he go?",
+      "'Next month.'",
+      "Day 30: made it",
+      "thanks to 'oops'",
+      "How many days",
+      "would YOU last?",
+      "Follow RXT",
+      "for better financial health"
+    ],
+    "cta": "How many days would you last? Follow RXT for better financial health",
+    "caption": "How many days would YOU last on ₹12,000 a month? 👇\nBuddy kept ₹1,500 of his ₹12,000 month aside as 'oops money'. His friend's ₹500 birthday gift and a ₹1,000 cracked-screen repair came out of it, not out of his food money.\nOn day 24, with oops empty, his ₹2,000 share of a weekend trip would have come from food. He said 'next month', and made it to day 30. Educational only.\n#budgeting #moneytips #personalfinanceindia #financialliteracy #rxt",
+    "set": "A one-room chawl home at dusk (red-oxide floor, pale turquoise lime-washed walls, a wooden loft with steel trunks, a grilled window onto the opposite block, a study table with a lamp and the three 'oops' coins in a wooden stand, a fold-out bed, washing on a line); a tiny phone-repair kiosk on a street corner at night (raised counter, spare screens hanging on the back wall, magnifier lamp, rolled shutter, wet street, shuttered shops); a roadside chai stall on a bright morning (blue tarp roof, a big kettle on a stove, rows of glass tumblers, biscuit jars, a wooden bench, a neem tree, a compound wall).",
+    "idea_scores": [
+      {
+        "concept": "The smartest budget line? 'Oops.' ₹12,000 for the month, ₹1,500 kept as oops money; a birthday gift and a cracked screen use it up; on day 24 a trip invite would eat his food money; he says 'next month' and makes day 30.",
+        "scores": {
+          "past_results": 6,
+          "audience_relevance": 9,
+          "trend_fit": 7,
+          "shareability": 8,
+          "save_value": 8,
+          "educational_value": 9,
+          "brand_fit": 9,
+          "growth_potential": 8
+        },
+        "total": 64,
+        "reason": "A bold claim hook (this Reel's test) that the story then proves, with four day markers that keep the tension up and a real choice at the end. Clearly different from the last Survive-the-month (there a sale broke the budget; here a buffer saves it). Past results: no data for this genre; the best performer (1,204 views) was a relatable everyday money moment, which this is."
+      },
+      {
+        "concept": "A hostel student on a ₹6,000 month says yes to every plan (movie, birthday dinner, food-app night) and is broke by day 19; rewind, he picks one plan and lasts.",
+        "scores": {
+          "past_results": 4,
+          "audience_relevance": 8,
+          "trend_fit": 7,
+          "shareability": 7,
+          "save_value": 5,
+          "educational_value": 6,
+          "brand_fit": 7,
+          "growth_potential": 6
+        },
+        "total": 50,
+        "reason": "Relatable, but the 'rewind and fix it' shape was used in the recent trailer Reel, and the lesson (say no more) is vaguer than a concrete buffer."
+      },
+      {
+        "concept": "The month as a cricket chase: ₹15,000 is the target, every curveball is a bowler, and the buffer is the tailender who saves the match.",
+        "scores": {
+          "past_results": 4,
+          "audience_relevance": 7,
+          "trend_fit": 6,
+          "shareability": 6,
+          "save_value": 5,
+          "educational_value": 6,
+          "brand_fit": 7,
+          "growth_potential": 5
+        },
+        "total": 46,
+        "reason": "Fun framing, but a salary-as-IPL-purse topic ran recently and the sports metaphor gets in the way of the money point."
+      }
+    ],
+    "levers": {
+      "hook_type": "bold claim / hot take ('The smartest budget line? Oops.')",
+      "structure": "challenge diary: day markers 1, 8, 15, 24, 30; the oops stake drops ₹1,500 → ₹1,000 → ₹0 on each curveball; a silent 'Does he go?' beat; the payoff answers the hook; loops back to the opening framing",
+      "cta_type": "comment question (how many days would you last) + follow",
+      "test": "hook type = bold claim or hot take: the Reel opens on the claim 'The smartest budget line? Oops.'",
+      "opportunity": null
+    },
+    "film": {
+      "plan": {
+        "open": "The bang in a dusk-lit chawl room: Buddy drops in beside his study table, the camera glides past a hanging shirt on the washing line while focus pulls to his smug face; the table lamp is already on and the three gold coins catch it as 'THE SMARTEST / BUDGET LINE? / OOPS.' slam in.",
+        "places": "A one-room chawl home at dusk (warm lamp, cool window: day 1, day 8, day 30) -> a phone-repair kiosk on a street corner at night (cold tubes and a warm bulb: day 15) -> a roadside chai stall on a bright morning (hard sun through a neem tree: day 24) -> back home for the loop.",
+        "energy": "High hook; a calm build at home (wide, then the coin insert); a whip into the night kiosk at 8.55 s for the re-hook; a quiet top-down of the coins leaving; a bright release at the chai stall, tightening to an ECU on 'Does he go?' and a smash on 'Next month.'; a warm, wider celebration at home; a calm loop.",
+        "look": "Home: Buddy's face, then the three coins in their stand; kiosk: the cracked phone on the counter under the magnifier lamp; chai: the friend's phone glowing with a trip photo, then Buddy's face; end: the empty coin stand behind a cheering Buddy.",
+        "end": "The last shot repeats the first framing at the study table (medium, eye level, Buddy on the left), so 'How many days would YOU last?' flows back into 'The smartest budget line?'."
+      },
+      "places": [
+        {
+          "id": "home",
+          "what": "a one-room chawl home at dusk: red-oxide glossy floor, pale turquoise lime-washed walls with damp patches, a wooden loft overhead with steel trunks, a rolled mattress and bags, a steel almirah under it, a study table under a grilled window with a warm table lamp, a steel tumbler, a notebook, a phone and a small wooden stand holding three gold coins (the oops money), a fold-out bed with a printed sheet, washing on a line across the room, a ceiling fan, a tube light, a calendar and hooks with bags on the walls, the opposite chawl block's lit windows outside"
+        },
+        {
+          "id": "kiosk",
+          "what": "a tiny phone-repair kiosk on a street corner at night: a raised wooden kiosk with a rolled shutter, a dark counter with trays of screws and parts, a magnifier lamp, spare screens and phone cases hanging on the back wall, small parts boxes, a silver repairman coin behind the counter, a shuttered shop and a lit sweet-shop glow beside it, a wet street, a parked scooter, cables overhead"
+        },
+        {
+          "id": "chai",
+          "what": "a roadside chai stall on a bright morning: a blue tarp roof on bamboo poles, a wooden counter with a big kettle on a stove, rows of glass tumblers on a steel tray, biscuit jars, hanging snack packets, a wooden bench, a neem tree throwing dappled sun, a painted compound wall, a bicycle, an electric pole with wires; a silver friend coin in a beanie holding a phone with a trip photo"
+        }
+      ],
+      "shots": [
+        {
+          "t": 0.0,
+          "place": "home",
+          "shot": "medium eye level, reveal opener past a shirt on the washing line: Buddy lands by the study table, smug",
+          "why": "hook: who, where, the claim"
+        },
+        {
+          "t": 2.35,
+          "place": "home",
+          "shot": "wide high, slow dolly in: the whole chawl room, Buddy at the table",
+          "why": "second look: his world, his month's ₹12,000"
+        },
+        {
+          "t": 3.9,
+          "place": "home",
+          "shot": "close high insert: the three gold coins in their wooden stand by the lamp",
+          "why": "set up the oops money"
+        },
+        {
+          "t": 5.3,
+          "place": "home",
+          "shot": "full low: Buddy holding a wrapped birthday gift",
+          "why": "day 8: the first curveball"
+        },
+        {
+          "t": 6.9,
+          "place": "home",
+          "shot": "close eye-level past the coin stand, one coin lifts away, rack focus to Buddy",
+          "why": "the gift comes from oops"
+        },
+        {
+          "t": 8.55,
+          "place": "kiosk",
+          "shot": "whip in; wide crane down onto Buddy at the night kiosk counter, the repairman behind",
+          "why": "day 15: new place, re-hook"
+        },
+        {
+          "t": 10.9,
+          "place": "kiosk",
+          "shot": "close top-down on the counter: the cracked phone, two coins slide to the repairman",
+          "why": "oops goes to ₹0"
+        },
+        {
+          "t": 12.65,
+          "place": "chai",
+          "shot": "defocus in; wide eye level past the kettle: Buddy and his friend at the sunny chai stall",
+          "why": "day 24: time passes, the invite"
+        },
+        {
+          "t": 14.9,
+          "place": "chai",
+          "shot": "over Buddy's shoulder: the friend holds out the glowing trip photo",
+          "why": "the temptation and its price"
+        },
+        {
+          "t": 16.1,
+          "place": "chai",
+          "shot": "ecu Buddy's worried face, still",
+          "why": "peak: does he go?"
+        },
+        {
+          "t": 17.6,
+          "place": "chai",
+          "shot": "smash: medium low, Buddy raises a hand, determined",
+          "why": "the choice: next month"
+        },
+        {
+          "t": 18.95,
+          "place": "home",
+          "shot": "defocus in; full low arc: Buddy cheering at home, the coin stand empty",
+          "why": "day 30: made it"
+        },
+        {
+          "t": 21.35,
+          "place": "home",
+          "shot": "medium eye level, the opening framing again",
+          "why": "loop back to the hook, the question"
+        }
+      ]
+    },
+    "timeline": {
+      "duration": 25.7,
+      "bpm": 129,
+      "music": {
+        "track": "highlight-reel"
+      },
+      "cover": 1.6,
+      "events": [
+        {
+          "t": 0.0,
+          "kind": "boom"
+        },
+        {
+          "t": 0.45,
+          "kind": "whoosh",
+          "gain": 0.6
+        },
+        {
+          "t": 0.6,
+          "kind": "impact"
+        },
+        {
+          "t": 1.2,
+          "kind": "impact",
+          "gain": 0.8
+        },
+        {
+          "t": 2.35,
+          "kind": "pop",
+          "gain": 0.6
+        },
+        {
+          "t": 3.9,
+          "kind": "clink"
+        },
+        {
+          "t": 5.3,
+          "kind": "pop",
+          "gain": 0.7
+        },
+        {
+          "t": 6.9,
+          "kind": "clink"
+        },
+        {
+          "t": 8.45,
+          "kind": "whoosh",
+          "gain": 0.7
+        },
+        {
+          "t": 8.6,
+          "kind": "thunk"
+        },
+        {
+          "t": 10.9,
+          "kind": "clink"
+        },
+        {
+          "t": 11.3,
+          "kind": "sad",
+          "gain": 0.6
+        },
+        {
+          "t": 12.55,
+          "kind": "whoosh",
+          "gain": 0.5
+        },
+        {
+          "t": 12.75,
+          "kind": "ding"
+        },
+        {
+          "t": 14.1,
+          "kind": "pop",
+          "gain": 0.6
+        },
+        {
+          "t": 16.1,
+          "kind": "riser",
+          "len": 1.5
+        },
+        {
+          "t": 17.6,
+          "kind": "reveal"
+        },
+        {
+          "t": 17.6,
+          "kind": "impact"
+        },
+        {
+          "t": 18.85,
+          "kind": "whoosh",
+          "gain": 0.5
+        },
+        {
+          "t": 19.0,
+          "kind": "ding"
+        },
+        {
+          "t": 21.35,
+          "kind": "pop",
+          "gain": 0.6
+        },
+        {
+          "t": 23.0,
+          "kind": "pop",
+          "gain": 0.6
+        }
+      ],
+      "voice": [
+        {
+          "t": 0.15,
+          "say": "Smartest budget line? Oops."
+        },
+        {
+          "t": 2.35,
+          "say": "Twelve thousand for the month. Fifteen hundred for oops."
+        },
+        {
+          "t": 5.3,
+          "say": "Day eight: birthday gift. Five hundred, from oops."
+        },
+        {
+          "t": 8.55,
+          "say": "Day fifteen: cracked screen, a thousand. Oops is empty."
+        },
+        {
+          "t": 12.65,
+          "say": "Day twenty-four: a trip. Two thousand, from food money?"
+        },
+        {
+          "t": 17.6,
+          "say": "Next month, he says."
+        },
+        {
+          "t": 18.95,
+          "say": "Day thirty: made it, thanks to oops."
+        },
+        {
+          "t": 21.35,
+          "say": "How many days would you last? Follow RXT for better financial health."
+        }
+      ]
+    }
+  }
+}
