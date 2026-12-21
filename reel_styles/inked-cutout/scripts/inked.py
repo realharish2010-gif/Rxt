@@ -42,6 +42,11 @@ def lin(h):
     return tuple(kit.rgb(h.lstrip("#")))
 
 
+# the brand mascot, Mr. Fino (a camel in a green FINO cap, green polo with yellow trim, khaki cargo
+# shorts; drawn by mascot.py). He is the main character of every Reel in this style.
+MR_FINO = dict(species="camel")
+
+
 # ------------------------------------------------------------------ the opening rule
 def opening():
     """This Reel's opening, 50/50 over Reels: "vehicle" (a character arrives in a vehicle: a skid,
