@@ -46,7 +46,7 @@ def setup(frames=600, samples=16, res=(810, 1440)):
 # ---------------------------------------------------------------- quality (applied at render time)
 
 # Each style's look() may change these. Values are what the style is allowed, not a redesign:
-# SURFACE  bevel: edge radius in metres (0 = keep edges razor sharp, e.g. low-poly facets)
+# SURFACE  bevel: edge radius in metres (0 = keep edges razor sharp)
 #          rough: +- roughness variation; tone: +- brightness variation of plain colours
 # ATMOS    amount: how far distant things fade into the place's sky colour (0 = off)
 #          start/scale: metres before haze begins / distance over which it builds
@@ -62,8 +62,6 @@ PROFILES = {
     "coin-noir": dict(BLOOM=dict(strength=0.12, threshold=1.1, tint=(1.0, 0.97, 0.92))),
     "coin-city": dict(SURFACE=dict(rough=0.08, tone=0.06), ATMOS=dict(amount=0.3, start=25.0, scale=120.0),
                       BLOOM=dict(strength=0.16, threshold=1.0, tint=(1.0, 0.9, 0.95))),
-    "lowpoly-bollywood": dict(SURFACE=dict(rough=0.04, tone=0.0, wear=0.0),
-                              BLOOM=dict(strength=0.06, threshold=1.3, tint=(1.0, 0.92, 0.8))),
     "retro-tv": dict(SURFACE=dict(rough=0.06, tone=0.04), BLOOM=dict(strength=0.14, threshold=1.0, tint=(1.0, 0.9, 0.85))),
     # clean painterly miniatures: soft colour variation only (no wear, grime or scratches), a
     # medium-strong wide bloom on practicals and bright sky, aerial haze on the deep exteriors

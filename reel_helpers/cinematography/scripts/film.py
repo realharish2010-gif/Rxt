@@ -80,7 +80,6 @@ FLASH = {
     "cinematic-real":    (0.8, 0.45, (1.0, 0.82, 0.6), (1.0, 0.55, 0.22)),
     "coin-noir":         (0.6, 0.3, (0.8, 0.88, 1.0), (0.7, 0.8, 1.0)),
     "coin-city":         (1.0, 0.8, (1.0, 0.4, 0.8), (0.25, 0.8, 1.0)),
-    "lowpoly-bollywood": (0.8, 0.3, (1.0, 0.85, 0.55), (1.0, 0.72, 0.35)),
     "retro-tv":          (0.8, 1.0, (1.0, 0.95, 0.9), (1.0, 0.3, 0.65)),
     "inked-cutout":      (0.0, 0.0, (1.0, 0.94, 0.82), (1.0, 0.8, 0.5)),   # spec: no flashes, glitches or colour split
 }
@@ -96,7 +95,6 @@ HOOK = {
     "cinematic-real":    (0.10, 0.4, 0.88, 32),
     "coin-noir":         (0.08, 0.35, 0.9, 24),
     "coin-city":         (0.12, 0.6, 0.9, 30),
-    "lowpoly-bollywood": (0.10, 0.4, 0.88, 32),
     "retro-tv":          (0.12, 0.5, 0.92, 32),
     "inked-cutout":      (0.06, 0.0, 0.0, 0),     # no shake, no white bang, no coins: the vehicle/run opening is its hook
 }
@@ -116,7 +114,6 @@ PERSONALITY = {
     "cinematic-real":    dict(lens=(20, 24, 32, 40, 50, 65), handheld=0.45, depth=1.0, energy=0.9, opener="reveal", eyelight=1.0),
     "coin-noir":         dict(lens=(21, 28, 35, 45, 55, 75), handheld=0.25, depth=1.1, energy=0.8, opener="rise", eyelight=0.5),
     "coin-city":         dict(lens=(18, 24, 30, 38, 50, 65), handheld=0.2, depth=0.9, energy=1.1, opener="snap", eyelight=0.8),
-    "lowpoly-bollywood": dict(lens=(18, 22, 28, 35, 45, 60), handheld=0.0, depth=0.55, energy=1.0, opener="drop", eyelight=0.5),
     "retro-tv":          dict(lens=(22, 28, 35, 45, 60, 75), handheld=0.0, depth=0.35, energy=0.8, opener="rush", eyelight=0.7),
     # perfectly stabilised, very shallow portrait-lens depth, big aggressive moves (Harish 2026-12-21);
     # flat cutouts need no eye light
@@ -742,10 +739,9 @@ class Director:
         camera space so they ride with the opener's move; the character drops in as they clear."""
         import random
         rnd = random.Random(7)
-        low = self.style == "lowpoly-bollywood"
         me = bpy.data.meshes.get("film_coin")
         if me is None:
-            bpy.ops.mesh.primitive_cylinder_add(vertices=8 if low else 32, radius=1, depth=0.2)
+            bpy.ops.mesh.primitive_cylinder_add(vertices=32, radius=1, depth=0.2)
             tmp = bpy.context.object
             me = tmp.data; me.name = "film_coin"
             bpy.data.objects.remove(tmp, do_unlink=True)
@@ -753,10 +749,10 @@ class Director:
             b = m.node_tree.nodes.get("Principled BSDF")
             b.inputs["Base Color"].default_value = (1.0, 0.66, 0.18, 1)
             b.inputs["Metallic"].default_value = 1.0
-            b.inputs["Roughness"].default_value = 0.45 if low else 0.22
+            b.inputs["Roughness"].default_value = 0.22
             me.materials.append(m)
             for poly in me.polygons:
-                poly.use_smooth = not low
+                poly.use_smooth = True
         coll = bpy.data.collections.get("film_burst") or bpy.data.collections.new("film_burst")
         if coll.name not in self.S.collection.children:
             self.S.collection.children.link(coll)

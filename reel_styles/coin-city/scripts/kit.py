@@ -68,7 +68,7 @@ def glow(col, strength=8.0):
 
 # ---------- primitives ----------
 # Real objects have softened edges that catch a thin line of light. kit.cube and the batches give
-# every box a small chamfer automatically (geometry only, no render cost); low-poly turns it off.
+# every box a small chamfer automatically (geometry only, no render cost); set CHAMFER = False to turn it off.
 CHAMFER = True
 
 def _finish(o, m, bev=0.0, smooth=False, seg=3):
