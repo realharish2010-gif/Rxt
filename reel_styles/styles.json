@@ -10,15 +10,16 @@
   ],
   "genre_styles": {
     "desi-family-drama": "cinematic-real",
-    "relatable-skit": "cinematic-real",
+    "relatable-skit": "inked-cutout",
     "money-mystery": "coin-noir",
     "plot-twist": "cinematic-real",
     "scam-exposed": "coin-noir",
-    "trailer-parody": "coin-city",
-    "hot-take": "retro-tv",
-    "red-flag-green-flag": "retro-tv",
-    "roast-my-spending": "retro-tv",
-    "survive-the-month": "cinematic-real",
-    "big-number": "coin-city"
+    "trailer-parody": "retro-tv",
+    "hot-take": "cinematic-real",
+    "red-flag-green-flag": "inked-cutout",
+    "roast-my-spending": "inked-cutout",
+    "survive-the-month": "inked-cutout",
+    "big-number": "coin-city",
+    "time-traveller": "retro-tv"
   }
 }
