@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated_at": "2026-12-21T14:38:24+00:00",
+ "updated_at": "2026-12-21T15:39:23+00:00",
  "counts": {
   "reel": 17,
   "feed": 3
@@ -1211,21 +1211,22 @@
    "topic_cluster": "credit",
    "objective": "educate",
    "values": {
-    "1h": 127
+    "1h": 127,
+    "1d": 192
    },
-   "latest_checkpoint": "1h",
+   "latest_checkpoint": "1d",
    "latest": {
-    "views": 127,
-    "reach": 115,
-    "likes": 0,
+    "views": 192,
+    "reach": 172,
+    "likes": 2,
     "comments": 0,
     "saved": 0,
     "shares": 0,
-    "ig_reels_avg_watch_time": 6583,
-    "total_interactions": 0,
-    "ig_reels_video_view_total_time": 776865,
+    "ig_reels_avg_watch_time": 7293,
+    "total_interactions": 2,
+    "ig_reels_video_view_total_time": 1269111,
     "reposts": 0,
-    "reels_skip_rate": 44.5
+    "reels_skip_rate": 48.3
    },
    "latest_status": {
     "views": "measured",
@@ -1241,12 +1242,12 @@
     "reels_skip_rate": "measured"
    },
    "derived": {
-    "engagement_rate": 0.0,
+    "engagement_rate": 0.0116,
     "saves_per_1k_reach": 0.0,
     "shares_per_1k_reach": 0.0,
-    "watch_through": 0.274,
-    "hook_hold": 0.555,
-    "views_per_viewer": 1.1
+    "watch_through": 0.304,
+    "hook_hold": 0.517,
+    "views_per_viewer": 1.12
    },
    "legacy": false,
    "lift": {},
@@ -1535,5 +1536,5 @@
    "audience demographics (under 100 followers)"
   ]
  },
- "updated": "2026-12-21T14:38:24+00:00"
+ "updated": "2026-12-21T15:39:23+00:00"
 }
