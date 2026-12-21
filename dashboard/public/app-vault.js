@@ -5,7 +5,8 @@
    - the header: a live IST clock beside the logo; tabs scramble their letters when you point at them
    - the shutter: Lando's bars sweep across with the next page's name when you change page
    - chapter titles: a giant outlined page name sliding behind, a caution-tape ticker of the page's own numbers,
-     a turning seal, a glow that follows the mouse, a hello on the Overview, and "declassified" bar reveals
+     a turning seal, a hello on the Overview, and "declassified" bar reveals on section headings (the big
+     title's magnetic letters are in magnet.js)
    - play: a cursor ring, magnetic buttons, a lamp that lights the card under the mouse, tilting prints,
      coins that pop out of a pressed button, and a coin shower when you type "rxt"
    - the closing card: a gold footer with a sliding marquee and the RXT signature writing itself */
@@ -202,8 +203,7 @@
   }, { rootMargin: "0px 0px -6% 0px", threshold: 0.4 }) : null;
   function declassify() {
     if (!inApp() || still() || !page.classList.contains("enter")) return;
-    var h1 = page.querySelector(":scope > .page-head h1");
-    if (h1 && !h1.classList.contains("wbars")) { splitWords(h1); h1.classList.add("wbars"); wipe(h1); }
+    // the big page title has magnetic type now (magnet.js); the bar wipe stays on the section headings
     if (!cardIO) return;
     Array.prototype.forEach.call(page.querySelectorAll(".card-head > h2"), function (h) {
       if (h.classList.contains("wbars")) return;
@@ -336,6 +336,7 @@
       var press = t && t.closest("a, button, label, .choice, summary, [role=button]");
       ring.classList.toggle("is-hidden", !!typing);
       ring.classList.toggle("is-post", !!post);
+      ring.classList.toggle("is-mag", !!(t && t.closest("#page .page-head h1.mag")));
       ring.classList.toggle("is-press", !!press && !post);
       if (!ringRun) { ringRun = true; requestAnimationFrame(ringFrame); }
     }
@@ -380,7 +381,7 @@
   root.addEventListener("mouseleave", function () { letGo(); if (ring) ring.classList.remove("on"); });
   document.addEventListener("pointerdown", function () { if (ring) ring.classList.add("down"); }, { passive: true });
   window.addEventListener("pointerup", function () { if (ring) ring.classList.remove("down"); }, { passive: true });
-  window.addEventListener("hashchange", function () { letGo(); if (ring) ring.classList.remove("is-post", "is-press", "is-hidden"); });
+  window.addEventListener("hashchange", function () { letGo(); if (ring) ring.classList.remove("is-post", "is-press", "is-hidden", "is-mag"); });
 
   // coins: a small pop from a pressed gold button, a shower for the "rxt" easter egg
   function coin(x, y, dx, dy, big, ms) {
