@@ -50,109 +50,121 @@ def label(d, c, text, size, fill=WHITE, spacing=0.9):
 
 
 # ------------------------------------------------------------------ head
+HY = 330          # cranium centre y
+CR = 235          # cranium radius
+
+
 def head(layer, look, st, cx, m, side):
-    """Silhouette parts of the head (filled; the caller outlines the group). m: muzzle direction."""
+    """Silhouette parts of the head (filled; the caller outlines the group). m: muzzle direction.
+    Shapes follow the mascot art: round cranium under the cap, a long snout with a soft bulbous
+    upper lip, a round chin, big leaf ears sticking out the back, a brown mane down the neck."""
     d = ImageDraw.Draw(layer)
-    hy = 380
-    # mane tuft down the back of the head and neck
-    back = cx - m * 150
-    pts = [(back + m * 40, hy - 120)]
-    for i in range(7):
-        y = hy - 80 + i * 60
-        pts += [(back - m * (95 + (i % 2) * 35), y), (back - m * 30, y + 30)]
-    pts += [(back + m * 80, hy + 330), (back + m * 120, hy - 60)]
+    hy = HY
+    # mane: shaggy brown tuft from under the cap down the back of the neck
+    back = cx - m * 175
+    pts = [(back + m * 60, hy - 60)]
+    for i in range(6):
+        y = hy - 20 + i * 52
+        pts += [(back - m * (70 + (i % 2) * 40), y), (back - m * 10, y + 26)]
+    pts += [(back + m * 70, hy + 300), (back + m * 140, hy + 60)]
     poly(d, pts, fill=MANE)
-    # neck
-    poly(d, [(cx - 120, hy + 150), (cx + 110, hy + 150), (cx + 125, 700), (cx - 135, 700)], fill=TAN)
-    poly(d, [(cx - m * 120, hy + 150), (cx - m * 30, hy + 170), (cx - m * 50, 700), (cx - m * 135, 700)], fill=TAN_SH)
-    # ears (leaf shapes, the far one peeking over the crown)
-    ex, ey = cx - m * 205, hy - 40
-    poly(d, [(ex + m * 40, ey - 40), (ex - m * 150, ey - 95), (ex - m * 190, ey - 20), (ex - m * 120, ey + 40), (ex + m * 30, ey + 40)], fill=TAN)
-    poly(d, [(ex - m * 10, ey - 25), (ex - m * 140, ey - 70), (ex - m * 165, ey - 20), (ex - m * 110, ey + 18), (ex, ey + 20)], fill=EAR_IN)
-    if not side:
-        poly(d, [(cx + m * 60, hy - 160), (cx + m * 150, hy - 230), (cx + m * 175, hy - 175), (cx + m * 120, hy - 110)], fill=TAN)
-    # cranium + cheek + muzzle
-    ell(d, (cx - m * 15, hy), 215, 205, fill=TAN)
-    ell(d, (cx + m * 70, hy + 105), 190, 125, fill=TAN)
-    ell(d, (cx + m * 215, hy + 75), 165, 120, fill=MUZZLE)
-    ell(d, (cx + m * 120, hy + 150), 150, 75, fill=MUZZLE)
-    # cap: dome, band, brim toward the muzzle, button
+    # neck: long, from under the jaw into the collar
+    poly(d, [(cx - m * 150, hy + 120), (cx + m * 95, hy + 200), (cx + m * 115, 705), (cx - m * 140, 705)], fill=TAN)
+    poly(d, [(cx - m * 150, hy + 120), (cx - m * 70, hy + 160), (cx - m * 70, 705), (cx - m * 140, 705)], fill=TAN_SH)
+    # big ear out the back
+    ex, ey = cx - m * 210, hy - 5
+    poly(d, [(ex + m * 50, ey - 55), (ex - m * 120, ey - 110), (ex - m * 215, ey - 60), (ex - m * 200, ey + 10),
+             (ex - m * 110, ey + 55), (ex + m * 40, ey + 55)], fill=TAN)
+    poly(d, [(ex - m * 5, ey - 35), (ex - m * 120, ey - 80), (ex - m * 185, ey - 45), (ex - m * 170, ey + 5),
+             (ex - m * 100, ey + 30), (ex, ey + 30)], fill=EAR_IN)
+    if not side:   # the far ear, just peeking over the crown behind the cap
+        poly(d, [(cx + m * 40, hy - 170), (cx + m * 120, hy - 250), (cx + m * 165, hy - 205), (cx + m * 115, hy - 130)], fill=TAN)
+    # cranium, cheek, long snout, bulbous upper lip, round chin
+    ell(d, (cx - m * 20, hy), CR, CR - 10, fill=TAN)
+    ell(d, (cx + m * 80, hy + 120), 200, 130, fill=TAN)
+    ell(d, (cx + m * 260, hy + 70), 210, 135, fill=TAN)
+    ell(d, (cx + m * 395, hy + 95), 95, 110, fill=MUZZLE)          # the soft nose/upper lip
+    ell(d, (cx + m * 250, hy + 115), 150, 95, fill=MUZZLE)
+    ell(d, (cx + m * 260, hy + 205), 165, 70, fill=TAN)            # lower jaw / chin
+    # cap: dome, band, long brim toward the snout, button
     hc = GREEN
-    chord(d, (cx - m * 10, hy - 95), 228, 190, 180, 360, fill=hc)
-    d.rectangle([S(cx - 238 - m * 10), S(hy - 112), S(cx + 218 - m * 10), S(hy - 80)], fill=GREEN_SH)
+    chord(d, (cx - m * 15, hy - 85), CR + 15, 205, 180, 360, fill=hc)
+    d.rectangle([S(cx - CR - 25 - m * 15), S(hy - 102), S(cx + CR - m * 15), S(hy - 70)], fill=GREEN_SH)
     bx = cx + m * 175
-    poly(d, [(cx + m * 40, hy - 115), (bx + m * 190, hy - 135), (bx + m * 215, hy - 105), (bx + m * 150, hy - 72), (cx + m * 20, hy - 78)], fill=GREEN_SH)
-    ell(d, (cx - m * 10, hy - 285), 26, 16, fill=hc)
+    poly(d, [(cx + m * 40, hy - 105), (bx + m * 210, hy - 120), (bx + m * 240, hy - 92), (bx + m * 170, hy - 58), (cx + m * 20, hy - 66)], fill=GREEN_SH)
+    ell(d, (cx - m * 15, hy - 288), 28, 17, fill=hc)
     return hy
 
 
 def head_details(d, look, st, cx, m, side, hy):
     """Inner lines, lettering, eyes, nose and mouth, drawn over the outlined head."""
     # cap seams + lettering
-    arc(d, (cx - m * 10, hy - 95), 120, 190, 250, 290, INNER, GREEN_SH)
-    taper(d, (cx - 238 - m * 10, hy - 112), (cx + 218 - m * 10, hy - 112), INNER, INNER, INK)
+    arc(d, (cx - m * 15, hy - 85), 125, 205, 250, 290, INNER, GREEN_SH)
+    taper(d, (cx - CR - 25 - m * 15, hy - 102), (cx + CR - m * 15, hy - 102), INNER, INNER, INK)
     if look.get("lettering", True):
-        label(d, (cx + m * 30, hy - 170), "FINO", 92)
-    # muzzle seam + nostril
-    arc(d, (cx + m * 215, hy + 75), 165, 120, 120 if m > 0 else -60, 240 if m > 0 else 60, INNER, TAN_SH)
-    nx, ny = cx + m * 320, hy + 40
-    arc(d, (nx, ny), 34, 22, 200 if m > 0 else -20, 340 if m > 0 else 160, 12)
-    taper(d, (nx - m * 6, ny + 4), (nx + m * 22, ny + 26), 8, 6, INK)
-    # eyes
+        label(d, (cx + m * 20, hy - 175), "FINO", 104)
+    # snout: the upper-lip curve, nostril, chin crease
+    arc(d, (cx + m * 395, hy + 95), 95, 110, -70 if m > 0 else 110, 70 if m > 0 else 250, INNER, TAN_SH)
+    nx, ny = cx + m * 420, hy + 45
+    arc(d, (nx, ny), 40, 26, 200 if m > 0 else -20, 340 if m > 0 else 160, 13)
+    taper(d, (nx - m * 8, ny + 4), (nx + m * 26, ny + 30), 9, 6, INK)
+    taper(d, (cx + m * 395, hy + 205), (cx + m * 400, hy + 160), INNER, INNER, INK)   # lip split
+    # eyes: big near eye, smaller far eye beside the snout bridge
     eyes = "closed" if st.get("blink") else st.get("eyes", "dot")
-    near, far = (cx + m * 20, hy + 12), (cx + m * 165, hy - 5)
-    for (x, y), sc in ((near, 1.0), (far, 0.72)) if not side else (((cx + m * 80, hy + 5), 0.95),):
-        rx, ry = 58 * sc, 66
+    near, far = (cx + m * 35, hy + 28), (cx + m * 185, hy + 10)
+    pairs = ((near, 1.0), (far, 0.74)) if not side else (((cx + m * 95, hy + 22), 1.0),)
+    for (x, y), sc in pairs:
+        rx, ry = 66 * sc, 76
         if eyes in ("closed", "squeeze"):
             if eyes == "squeeze":
-                taper(d, (x - 40 * sc, y - 18), (x + 34 * sc, y), 13, 13, INK)
-                taper(d, (x - 40 * sc, y + 18), (x + 34 * sc, y), 13, 13, INK)
+                taper(d, (x - 44 * sc, y - 20), (x + 38 * sc, y), 14, 14, INK)
+                taper(d, (x - 44 * sc, y + 20), (x + 38 * sc, y), 14, 14, INK)
             else:
-                arc(d, (x, y + 4), rx * 0.8, 30, 15, 165, 13)
+                arc(d, (x, y + 6), rx * 0.85, 34, 15, 165, 14)
             continue
         if eyes == "surprised":
             rx, ry = rx * 1.12, ry * 1.12
         ell(d, (x, y), rx, ry, fill=WHITE, outline=INK, width=INNER)
-        ir = 0.62 if eyes != "surprised" else 0.42
-        look_x = m * rx * 0.18
-        ell(d, (x + look_x, y + 8), rx * ir, ry * ir, fill=IRIS)
-        ell(d, (x + look_x - 12 * sc, y - 8), 13 * sc, 13, fill=WHITE)
-        ell(d, (x + look_x + 14 * sc, y + 24), 6 * sc, 6, fill=WHITE)
-        if eyes == "smug":                                     # heavy lid
+        ir = 0.64 if eyes != "surprised" else 0.44
+        lx = m * rx * 0.2
+        ell(d, (x + lx, y + 10), rx * ir, ry * ir, fill=IRIS)
+        ell(d, (x + lx - 14 * sc, y - 8), 15 * sc, 15, fill=WHITE)
+        ell(d, (x + lx + 16 * sc, y + 28), 7 * sc, 7, fill=WHITE)
+        if eyes == "smug":
             chord(d, (x, y), rx + 3, ry + 3, 180, 360, fill=TAN)
-            taper(d, (x - rx, y), (x + rx, y), 12, 12, INK)
+            taper(d, (x - rx, y), (x + rx, y), 13, 13, INK)
         elif eyes == "sad":
-            chord(d, (x, y), rx + 3, ry + 3, 200 if x < cx + m * 90 else 180, 330 if x < cx + m * 90 else 345, fill=TAN)
-        # lash flick on the outer corner
-        ox = x - m * rx * 0.9 if (x, y) == near or side else x + m * rx * 0.9
-        o = -m if (x, y) == near or side else m
-        taper(d, (ox, y - ry * 0.45), (ox + o * 26, y - ry * 0.75), 9, 5, INK)
-    # brows
+            chord(d, (x, y), rx + 3, ry + 3, 195, 335, fill=TAN)
+        outer = -m if (x, y) != far else m          # lashes on the outer corner
+        ox = x + outer * rx * 0.9
+        taper(d, (ox, y - ry * 0.4), (ox + outer * 30, y - ry * 0.72), 10, 5, INK)
+        taper(d, (ox - outer * 6, y - ry * 0.62), (ox + outer * 14, y - ry * 0.98), 9, 4, INK)
     bang = st.get("brows", 0) or 0
     bu = st.get("brow_up", 0) or 0
-    for (x, y), sc in ((near, 1.0), (far, 0.72)) if not side else (((cx + m * 80, hy + 5), 0.95),):
-        by = y - 82 - bu
-        s = -1 if x == near[0] and not side else 1
-        taper(d, (x - 52 * sc, by + 8 + s * bang * 0.7), (x + 50 * sc, by - 6 - s * bang * 0.7), 26, 18, BROW)
-    # mouth along the muzzle
+    for (x, y), sc in pairs:
+        by = y - 84 - bu
+        s = -1 if (x, y) == near else 1
+        taper(d, (x - 58 * sc, by + 10 + s * bang * 0.7), (x + 52 * sc, by - 6 - s * bang * 0.7), 30, 20, BROW)
+    # mouth: a long smile along the lower snout, from the cheek to under the nose
     mth = st.get("mouth", "closed")
-    a, b = (cx + m * 30, hy + 150), (cx + m * 300, hy + 160)
-    mid = ((a[0] + b[0]) / 2, hy + 175)
+    a, b = (cx + m * 60, hy + 150), (cx + m * 380, hy + 175)
+    mid = ((a[0] + b[0]) / 2, hy + 190)
+    half = abs(b[0] - a[0]) / 2
     if mth in ("closed", "smirk"):
-        lift = 40 if mth == "closed" else 15
-        arc(d, (mid[0], mid[1] - lift - 10), abs(b[0] - a[0]) / 2, 55, 20, 160, 12)
-        taper(d, (a[0] - m * 6, a[1] - 8), (a[0] - m * 24, a[1] - 30), 10, 8, INK)
+        lift = 45 if mth == "closed" else 18
+        arc(d, (mid[0], mid[1] - lift - 10), half, 60, 15, 165, 13)
+        taper(d, (a[0] - m * 4, a[1] - 4), (a[0] - m * 26, a[1] - 30), 11, 8, INK)
     elif mth == "flat":
-        taper(d, (a[0] + m * 30, a[1] + 10), (b[0] - m * 20, b[1] + 5), 12, 12, INK)
+        taper(d, (a[0] + m * 40, a[1] + 20), (b[0] - m * 30, b[1] + 8), 13, 13, INK)
     elif mth == "frown":
-        arc(d, (mid[0], mid[1] + 40), abs(b[0] - a[0]) / 2.4, 40, 200, 340, 12)
+        arc(d, (mid[0], mid[1] + 40), half * 0.8, 40, 200, 340, 13)
     elif mth == "small":
-        ell(d, (mid[0] + m * 30, mid[1]), 28, 30, fill=INK)
-        ell(d, (mid[0] + m * 30, mid[1] + 12), 15, 10, fill=(214, 92, 100, 255))
-    else:   # wide open grin
-        chord(d, (mid[0], mid[1] - 20), abs(b[0] - a[0]) / 2, 70, 0, 180, fill=INK)
-        chord(d, (mid[0], mid[1] - 18), abs(b[0] - a[0]) / 2 - 22, 30, 0, 180, fill=WHITE)
-        ell(d, (mid[0] + m * 10, mid[1] + 28), 52, 18, fill=(214, 92, 100, 255))
+        ell(d, (mid[0] + m * 40, mid[1]), 30, 32, fill=INK)
+        ell(d, (mid[0] + m * 40, mid[1] + 13), 16, 10, fill=(214, 92, 100, 255))
+    else:
+        chord(d, (mid[0], mid[1] - 20), half, 78, 0, 180, fill=INK)
+        chord(d, (mid[0], mid[1] - 18), half - 24, 32, 0, 180, fill=WHITE)
+        ell(d, (mid[0] + m * 10, mid[1] + 32), 58, 20, fill=(214, 92, 100, 255))
 
 
 # ------------------------------------------------------------------ body
@@ -161,11 +173,11 @@ def polo(d, cx, side):
         poly(d, [(cx - 170, 690), (cx + 170, 690), (cx + 200, 1250), (cx - 200, 1250)], fill=GREEN)
         poly(d, [(cx - side * 170, 690), (cx - side * 60, 690), (cx - side * 80, 1250), (cx - side * 200, 1250)], fill=GREEN_SH)
         return
-    body = [(cx - 250, 760), (cx - 200, 690), (cx - 100, 668), (cx + 100, 668), (cx + 200, 690), (cx + 250, 760), (cx + 275, 1250), (cx - 275, 1250)]
+    body = [(cx - 285, 770), (cx - 230, 695), (cx - 100, 668), (cx + 100, 668), (cx + 230, 695), (cx + 285, 770), (cx + 290, 1250), (cx - 290, 1250)]
     poly(d, body, fill=GREEN)
     poly(d, [(cx + 80, 668), (cx + 200, 690), (cx + 250, 760), (cx + 275, 1250), (cx + 140, 1250), (cx + 70, 900)], fill=GREEN_SH)
     for s in (-1, 1):   # short sleeves
-        poly(d, [(cx + s * 200, 690), (cx + s * 330, 770), (cx + s * 345, 900), (cx + s * 240, 920), (cx + s * 230, 800)], fill=GREEN)
+        poly(d, [(cx + s * 225, 695), (cx + s * 365, 775), (cx + s * 390, 920), (cx + s * 270, 945), (cx + s * 260, 810)], fill=GREEN)
     # collar
     for s in (-1, 1):
         poly(d, [(cx + s * 8, 690), (cx + s * 100, 660), (cx + s * 120, 700), (cx + s * 40, 790)], fill=GREEN)
@@ -176,8 +188,8 @@ def polo_details(d, look, cx, side):
         taper(d, (cx + side * 20, 700), (cx + side * 20, 1245), INNER, INNER, INK)
         return
     for s in (-1, 1):   # yellow trim: sleeve bands and collar edges
-        taper(d, (cx + s * 245, 885), (cx + s * 342, 870), 26, 26, YELLOW)
-        taper(d, (cx + s * 240, 914), (cx + s * 345, 898), INNER, INNER, INK)
+        taper(d, (cx + s * 272, 905), (cx + s * 385, 885), 30, 30, YELLOW)
+        taper(d, (cx + s * 270, 938), (cx + s * 390, 915), INNER, INNER, INK)
         taper(d, (cx + s * 100, 663), (cx + s * 118, 700), 16, 16, YELLOW)
         poly(d, [(cx + s * 8, 690), (cx + s * 100, 660), (cx + s * 120, 700), (cx + s * 40, 790)], outline=INK, width=INNER)
     taper(d, (cx, 760), (cx, 900), INNER, INNER, INK)
@@ -191,20 +203,20 @@ def shorts(d, cx, side):
     if side:
         poly(d, [(cx - 200, 1240), (cx + 200, 1240), (cx + 215, 1480), (cx - 215, 1480)], fill=KHAKI)
         return
-    poly(d, [(cx - 275, 1240), (cx + 275, 1240), (cx + 300, 1560), (cx + 25, 1560), (cx, 1420), (cx - 25, 1560), (cx - 300, 1560)], fill=KHAKI)
-    poly(d, [(cx + 110, 1240), (cx + 275, 1240), (cx + 300, 1560), (cx + 170, 1560)], fill=KHAKI_SH)
+    poly(d, [(cx - 290, 1240), (cx + 290, 1240), (cx + 315, 1620), (cx + 25, 1620), (cx, 1440), (cx - 25, 1620), (cx - 315, 1620)], fill=KHAKI)
+    poly(d, [(cx + 120, 1240), (cx + 290, 1240), (cx + 315, 1620), (cx + 180, 1620)], fill=KHAKI_SH)
 
 
 def shorts_details(d, cx, side):
     if side:
         return
-    taper(d, (cx - 275, 1290), (cx + 275, 1290), INNER, INNER, INK)       # waistband
+    taper(d, (cx - 290, 1290), (cx + 290, 1290), INNER, INNER, INK)       # waistband
     taper(d, (cx, 1290), (cx, 1420), INNER, INNER, INK)
     for s in (-1, 1):   # cargo pockets with flaps and a button
-        x = cx + s * 210
-        d.rounded_rectangle([S(x - 70), S(1370), S(x + 70), S(1530)], radius=S(10), outline=INK, width=int(S(INNER)))
-        d.rounded_rectangle([S(x - 78), S(1350), S(x + 78), S(1405)], radius=S(8), fill=KHAKI_SH, outline=INK, width=int(S(INNER)))
-        ell(d, (x, 1380), 9, 9, fill=WHITE, outline=INK, width=4)
+        x = cx + s * 225
+        d.rounded_rectangle([S(x - 72), S(1400), S(x + 72), S(1575)], radius=S(10), outline=INK, width=int(S(INNER)))
+        d.rounded_rectangle([S(x - 80), S(1380), S(x + 80), S(1435)], radius=S(8), fill=KHAKI_SH, outline=INK, width=int(S(INNER)))
+        ell(d, (x, 1410), 9, 9, fill=WHITE, outline=INK, width=4)
         arc(d, (cx + s * 120, 1290), 70, 90, 0 if s > 0 else 90, 90 if s > 0 else 180, INNER)
 
 
@@ -240,7 +252,7 @@ def draw(look, st):
             foot(dl, cx + s * 185, 1790)
     else:
         for s in (-1, 1):
-            taper(dl, (cx + s * 150, 1500), (cx + s * 160, 1930), 100, 82, TAN)
+            taper(dl, (cx + s * 160, 1560), (cx + s * 165, 1930), 115, 100, TAN)
             foot(dl, cx + s * 165, FOOT)
     outlined(img, legs)
 
@@ -288,9 +300,9 @@ def draw(look, st):
     else:
         for name, sx in (("left", -1), ("right", 1)):
             e, h, ang, kind = arms_pose.get(name) or arm_pose("rest", name)
-            sh = (cx + sx * 290, 880)
-            taper(da, sh, e, 78, 72, TAN)
-            taper(da, e, h, 72, 66, TAN)
+            sh = (cx + sx * 325, 900)
+            taper(da, sh, e, 96, 88, TAN)
+            taper(da, e, h, 88, 80, TAN)
             glove(da, h, ang, kind, TAN, GLOVE=TAN)
     outlined(img, arms)
     return img.resize((CW, CH), Image.LANCZOS)
