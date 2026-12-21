@@ -23,10 +23,10 @@
   var ZETA = 0.62;        // damping ratio (1 = no overshoot)
   var C = 2 * ZETA * Math.sqrt(K);
   var REACH = 1.9;        // how far the pull reaches, in title font sizes
-  var PULL_X = 0.2;       // how strongly a letter leans toward the mouse, sideways (low, so letters never pile up)
+  var PULL_X = 0.12;      // how strongly a letter leans toward the mouse, sideways (low, so letters never pile up)
   var PULL_Y = 0.34;      // and up or down
   var MAX = 0.2;          // the furthest a letter may travel, in font sizes
-  var GROW = 0.07;        // how much a letter grows at full pull
+  var GROW = 0.05;        // how much a letter grows at full pull
   var TIP = 7;            // how far a letter tips toward the mouse, in degrees
 
   var cur = null;         // the title being played: { h1, text, size, chars: [...] }
@@ -139,7 +139,7 @@
           var len = Math.sqrt(tx * tx + ty * ty);
           if (len > max) { tx *= max / len; ty *= max / len; }
           // a narrow letter (an i, or the italic words) moves less sideways, so neighbours never run together
-          var side = c.w * 0.24;
+          var side = c.w * 0.16;
           if (tx > side) tx = side; else if (tx < -side) tx = -side;
           ts = 1 + GROW * f;
           tr = Math.max(-1, Math.min(1, dx / reach)) * TIP * f;
