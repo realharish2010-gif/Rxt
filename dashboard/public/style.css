@@ -1924,3 +1924,9 @@ body.landing #site-nav a:hover::after, body.landing .step-link:hover::before { c
    and the floating orbit is gone, so nothing covers the pill and its coins behind "Take it from here" */
 .chapter--cta { background: transparent; box-shadow: inset 0 0 0 1px rgba(242, 201, 76, 0.24); }
 .chapter--cta::before, .chapter--cta::after { display: none; }
+
+/* --- phones: the hero headline and its label fit the screen (both were wider than a phone and cut off) */
+@media (max-width: 900px) {
+  .hero h1 .h-display { font-size: min(17.5vw, 96px, calc((100vw - 2 * var(--gutter)) / 6.6)); }
+  .hero-copy .badge { white-space: normal; max-width: 100%; flex-wrap: wrap; line-height: 1.5; }
+}
