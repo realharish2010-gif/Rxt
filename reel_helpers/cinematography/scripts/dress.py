@@ -32,7 +32,7 @@ except ImportError:
     except ImportError:
         _style = None
 
-        class Batch:                     # plain batch (low-poly keeps crisp facets)
+        class Batch:                     # plain batch
             def __init__(self):
                 self.parts = {}
 

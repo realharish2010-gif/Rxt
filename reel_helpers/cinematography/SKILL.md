@@ -364,8 +364,6 @@ follow them on top of this.
   on a cut the check counts (a new place, a two-size jump, or a change to a low/high angle).
 - **3D Coin City**: the most energetic: sweeping crane and arc moves over the neon city, low
   angles, whip transitions between places. Opener `snap` with the coin burst; `smash` on the reveal.
-- **Low-poly World**: deeper focus, wider lenses, crane and arc moves over the landscape, no
-  handheld. Opener `drop` (a game-opening crane down onto the buddy); whips between landscapes.
 - **Retro 90s TV**: a studio camera crew: locked-off pedestal and tilt moves, deep focus, no
   handheld; places are TV sets and studio segments ("live from the street", the news desk, the
   game-show floor); dips and cuts, no whips. Opener `rush` (a studio crash zoom); `smash` as the
