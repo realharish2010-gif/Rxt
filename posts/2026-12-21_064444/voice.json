@@ -1,0 +1,70 @@
+{
+ "voice": "en-US-AndrewMultilingualNeural",
+ "duration": 24.0,
+ "lines": [
+  {
+   "t": 0.15,
+   "say": "Would you date him? Red flag, or green?",
+   "seconds": 2.22,
+   "ends": 2.37
+  },
+  {
+   "t": 2.55,
+   "say": "First date. He wants a second.",
+   "seconds": 1.75,
+   "ends": 4.3
+  },
+  {
+   "t": 4.5,
+   "say": "He checks the prices first.",
+   "seconds": 1.31,
+   "ends": 5.81
+  },
+  {
+   "t": 6.05,
+   "say": "Green flag. A plan, not cheap.",
+   "seconds": 2.29,
+   "ends": 8.34
+  },
+  {
+   "t": 8.6,
+   "say": "The bill. My treat... with next week's grocery money.",
+   "seconds": 3.02,
+   "ends": 11.62
+  },
+  {
+   "t": 12.15,
+   "say": "Red flag. That's next week's food.",
+   "seconds": 1.89,
+   "ends": 14.04
+  },
+  {
+   "t": 14.3,
+   "say": "But Silver says: let's split. Yes, he says.",
+   "seconds": 2.99,
+   "ends": 17.29,
+   "problem": "runs 0.41 s into the next line (DOES NOT FIT)"
+  },
+  {
+   "t": 17.0,
+   "say": "Green flag! Fair isn't stingy.",
+   "seconds": 2.32,
+   "ends": 19.32,
+   "problem": "runs 0.04 s into the next line (fits after a small speed-up)"
+  },
+  {
+   "t": 19.4,
+   "say": "Second date? Yes.",
+   "seconds": 1.49,
+   "ends": 20.89,
+   "problem": "runs 0.06 s into the next line (fits after a small speed-up)"
+  },
+  {
+   "t": 20.95,
+   "say": "Comment a money red flag you've seen. Follow RXT.",
+   "seconds": 3.21,
+   "ends": 24.16,
+   "problem": "runs 0.28 s into the end of the Reel (fits after a small speed-up)"
+  }
+ ]
+}

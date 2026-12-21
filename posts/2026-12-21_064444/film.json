@@ -1,0 +1,303 @@
+{
+ "style": "retro-tv",
+ "duration": 24.0,
+ "places": {
+  "show": {
+   "seconds": 12.6,
+   "objects": 291,
+   "build_s": 2.6
+  },
+  "restaurant": {
+   "seconds": 11.4,
+   "objects": 341,
+   "build_s": 4.6
+  }
+ },
+ "shots": [
+  {
+   "t0": 0.0,
+   "t1": 2.5,
+   "place": "show",
+   "size": "full",
+   "angle": "eye",
+   "move": "dolly_in",
+   "into": "cut",
+   "open": "rush",
+   "lens": 35,
+   "fstop": 9.1,
+   "note": "hook: the bang over the dating-show heart arch, Buddy drops onto the turntable"
+  },
+  {
+   "t0": 2.5,
+   "t1": 4.5,
+   "place": "restaurant",
+   "size": "wide",
+   "angle": "eye",
+   "move": "truck_right",
+   "into": "dip",
+   "open": null,
+   "lens": 24,
+   "fstop": 16.0,
+   "note": "hidden camera: the first date, past the plant"
+  },
+  {
+   "t0": 4.5,
+   "t1": 6.0,
+   "place": "restaurant",
+   "size": "close",
+   "angle": "eye",
+   "move": "dolly_in",
+   "into": "cut",
+   "open": null,
+   "lens": 60,
+   "fstop": 5.7,
+   "note": "he checks the prices first, peeking over the menu"
+  },
+  {
+   "t0": 6.0,
+   "t1": 8.5,
+   "place": "show",
+   "size": "medium",
+   "angle": "low",
+   "move": "pedestal_up",
+   "into": "cut",
+   "open": null,
+   "lens": 45,
+   "fstop": 6.9,
+   "note": "verdict 1: the heart floods green, Buddy cheers"
+  },
+  {
+   "t0": 8.5,
+   "t1": 10.5,
+   "place": "restaurant",
+   "size": "medium",
+   "angle": "high",
+   "move": "dolly_in",
+   "into": "cut",
+   "open": null,
+   "lens": 28,
+   "fstop": 6.9,
+   "note": "the bill lands; Buddy's glove slaps it: my treat"
+  },
+  {
+   "t0": 10.5,
+   "t1": 12.0,
+   "place": "restaurant",
+   "size": "close",
+   "angle": "eye",
+   "move": "dolly_in",
+   "into": "cut",
+   "open": null,
+   "lens": 60,
+   "fstop": 5.7,
+   "note": "with next week's grocery money: his face drops"
+  },
+  {
+   "t0": 12.0,
+   "t1": 14.3,
+   "place": "show",
+   "size": "wide",
+   "angle": "high",
+   "move": "crane_down",
+   "into": "smash",
+   "open": null,
+   "lens": 28,
+   "fstop": 16.0,
+   "note": "re-hook, verdict 2: the whole studio floods red"
+  },
+  {
+   "t0": 14.3,
+   "t1": 17.0,
+   "place": "restaurant",
+   "size": "medium",
+   "angle": "ots",
+   "move": "dolly_in",
+   "into": "cut",
+   "open": null,
+   "lens": 32,
+   "fstop": 6.9,
+   "note": "Silver: let's split it; two coins land on the bill"
+  },
+  {
+   "t0": 17.0,
+   "t1": 19.7,
+   "place": "show",
+   "size": "medium",
+   "angle": "low",
+   "move": "dolly_in",
+   "into": "smash",
+   "open": null,
+   "lens": 45,
+   "fstop": 6.9,
+   "note": "the peak: the arch flickers red, green... GREEN, confetti"
+  },
+  {
+   "t0": 19.7,
+   "t1": 21.4,
+   "place": "restaurant",
+   "size": "full",
+   "angle": "eye",
+   "move": "arc_left",
+   "into": "cut",
+   "open": null,
+   "lens": 28.455461410769697,
+   "fstop": 9.1,
+   "note": "second date? yes: both cheer"
+  },
+  {
+   "t0": 21.4,
+   "t1": 24.0,
+   "place": "show",
+   "size": "full",
+   "angle": "eye",
+   "move": "dolly_out",
+   "into": "cut",
+   "open": null,
+   "lens": 35,
+   "fstop": 9.1,
+   "note": "release and loop: the frame-one view, the comment ask"
+  }
+ ],
+ "hook": [
+  0.0,
+  0.6,
+  1.5
+ ],
+ "set": [
+  {
+   "t0": 0.0,
+   "place": "show",
+   "size": "full",
+   "score": 0.39,
+   "dressed": 0.19,
+   "textured": 0.4,
+   "bare": 0.41,
+   "void": 0.0,
+   "layers": 2,
+   "subject_hidden": 0.0
+  },
+  {
+   "t0": 2.5,
+   "place": "restaurant",
+   "size": "wide",
+   "score": 0.57,
+   "dressed": 0.21,
+   "textured": 0.73,
+   "bare": 0.06,
+   "void": 0.0,
+   "layers": 2,
+   "subject_hidden": null
+  },
+  {
+   "t0": 4.5,
+   "place": "restaurant",
+   "size": "close",
+   "score": 0.71,
+   "dressed": 0.5,
+   "textured": 0.44,
+   "bare": 0.07,
+   "void": 0.0,
+   "layers": 2,
+   "subject_hidden": 0.0
+  },
+  {
+   "t0": 6.0,
+   "place": "show",
+   "size": "medium",
+   "score": 0.38,
+   "dressed": 0.28,
+   "textured": 0.19,
+   "bare": 0.53,
+   "void": 0.0,
+   "layers": 2,
+   "subject_hidden": 0.0
+  },
+  {
+   "t0": 8.5,
+   "place": "restaurant",
+   "size": "medium",
+   "score": 0.65,
+   "dressed": 0.3,
+   "textured": 0.7,
+   "bare": 0.0,
+   "void": 0.0,
+   "layers": 2,
+   "subject_hidden": null
+  },
+  {
+   "t0": 10.5,
+   "place": "restaurant",
+   "size": "close",
+   "score": 0.68,
+   "dressed": 0.43,
+   "textured": 0.5,
+   "bare": 0.07,
+   "void": 0.0,
+   "layers": 2,
+   "subject_hidden": 0.0
+  },
+  {
+   "t0": 12.0,
+   "place": "show",
+   "size": "wide",
+   "score": 0.44,
+   "dressed": 0.12,
+   "textured": 0.63,
+   "bare": 0.25,
+   "void": 0.0,
+   "layers": 2,
+   "subject_hidden": 0.0
+  },
+  {
+   "t0": 14.3,
+   "place": "restaurant",
+   "size": "medium",
+   "score": 0.63,
+   "dressed": 0.41,
+   "textured": 0.43,
+   "bare": 0.16,
+   "void": 0.0,
+   "layers": 2,
+   "subject_hidden": 0.02
+  },
+  {
+   "t0": 17.0,
+   "place": "show",
+   "size": "medium",
+   "score": 0.43,
+   "dressed": 0.31,
+   "textured": 0.25,
+   "bare": 0.44,
+   "void": 0.0,
+   "layers": 2,
+   "subject_hidden": 0.0
+  },
+  {
+   "t0": 19.7,
+   "place": "restaurant",
+   "size": "full",
+   "score": 0.56,
+   "dressed": 0.27,
+   "textured": 0.58,
+   "bare": 0.15,
+   "void": 0.0,
+   "layers": 2,
+   "subject_hidden": null
+  },
+  {
+   "t0": 21.4,
+   "place": "show",
+   "size": "full",
+   "score": 0.39,
+   "dressed": 0.19,
+   "textured": 0.4,
+   "bare": 0.4,
+   "void": 0.0,
+   "layers": 2,
+   "subject_hidden": 0.0
+  }
+ ],
+ "check": "PASS",
+ "problems": [],
+ "notes": []
+}

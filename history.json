@@ -1346,5 +1346,25 @@
     "reel_format": "Plot twist",
     "slot": "evening",
     "post_time": "20:00"
+  },
+  {
+    "day": "2026-12-21",
+    "topic": "Red flag, green flag: a first date's money moves (checking prices, paying a date bill with grocery money, saying yes to a split)",
+    "template": "reel",
+    "content_type": "worked example with numbers",
+    "hook_style": null,
+    "topic_area": null,
+    "angle": "educational",
+    "format": "reel",
+    "hook": "WOULD YOU DATE HIM?",
+    "local_day": "2026-12-21",
+    "reel_genre": "red-flag-green-flag",
+    "reel_visual_style": "retro-tv",
+    "reel_style_by": "genre",
+    "reel_engine": "blender",
+    "reel_director": "claude",
+    "reel_format": "Red flag, green flag round on a 90s TV dating show: hidden-camera clips of one first date, each judged in the studio when the giant heart arch floods red or green",
+    "slot": "midday",
+    "post_time": "13:00"
   }
 ]

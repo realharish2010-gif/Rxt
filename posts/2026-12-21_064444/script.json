@@ -1,0 +1,640 @@
+{
+  "topic": "Red flag, green flag: a first date's money moves (checking prices, paying a date bill with grocery money, saying yes to a split)",
+  "scenes": [
+    {
+      "type": "hook",
+      "say": "WOULD YOU DATE HIM?",
+      "text": "WOULD YOU DATE HIM?"
+    },
+    {
+      "type": "statement",
+      "say": "RED FLAG OR GREEN?",
+      "text": "RED FLAG OR GREEN?"
+    },
+    {
+      "type": "statement",
+      "say": "HIDDEN CAMERA",
+      "text": "HIDDEN CAMERA"
+    },
+    {
+      "type": "statement",
+      "say": "BUDDY'S FIRST DATE",
+      "text": "BUDDY'S FIRST DATE"
+    },
+    {
+      "type": "statement",
+      "say": "with Silver. He wants a second.",
+      "text": "with Silver. He wants a second."
+    },
+    {
+      "type": "statement",
+      "say": "He checks the prices first",
+      "text": "He checks the prices first"
+    },
+    {
+      "type": "statement",
+      "say": "GREEN FLAG",
+      "text": "GREEN FLAG"
+    },
+    {
+      "type": "statement",
+      "say": "A plan, not cheap.",
+      "text": "A plan, not cheap."
+    },
+    {
+      "type": "statement",
+      "say": "THE BILL",
+      "text": "THE BILL"
+    },
+    {
+      "type": "statement",
+      "say": "₹1,600 dinner for two",
+      "text": "₹1,600 dinner for two"
+    },
+    {
+      "type": "statement",
+      "say": "\"My treat!\"",
+      "text": "\"My treat!\""
+    },
+    {
+      "type": "statement",
+      "say": "with next week's grocery money",
+      "text": "with next week's grocery money"
+    },
+    {
+      "type": "statement",
+      "say": "RED FLAG",
+      "text": "RED FLAG"
+    },
+    {
+      "type": "statement",
+      "say": "That was next week's food!",
+      "text": "That was next week's food!"
+    },
+    {
+      "type": "statement",
+      "say": "BUT SILVER SAYS",
+      "text": "BUT SILVER SAYS"
+    },
+    {
+      "type": "statement",
+      "say": "\"Let's split it.\"",
+      "text": "\"Let's split it.\""
+    },
+    {
+      "type": "statement",
+      "say": "₹800 each. He says yes.",
+      "text": "₹800 each. He says yes."
+    },
+    {
+      "type": "statement",
+      "say": "GREEN FLAG",
+      "text": "GREEN FLAG"
+    },
+    {
+      "type": "statement",
+      "say": "Fair isn't stingy.",
+      "text": "Fair isn't stingy."
+    },
+    {
+      "type": "statement",
+      "say": "SECOND DATE?",
+      "text": "SECOND DATE?"
+    },
+    {
+      "type": "statement",
+      "say": "YES!",
+      "text": "YES!"
+    },
+    {
+      "type": "statement",
+      "say": "Comment a money red flag",
+      "text": "Comment a money red flag"
+    },
+    {
+      "type": "statement",
+      "say": "you've seen",
+      "text": "you've seen"
+    },
+    {
+      "type": "statement",
+      "say": "Follow RXT for better",
+      "text": "Follow RXT for better"
+    },
+    {
+      "type": "statement",
+      "say": "financial health",
+      "text": "financial health"
+    },
+    {
+      "type": "cta",
+      "say": "Comment a money red flag you've seen. Follow RXT for better financial health.",
+      "text": "Comment a money red flag you've seen. Follow RXT for better financial health."
+    },
+    {
+      "type": "voiceover",
+      "say": "Would you date him? Red flag, or green?",
+      "text": ""
+    },
+    {
+      "type": "voiceover",
+      "say": "First date. He wants a second.",
+      "text": ""
+    },
+    {
+      "type": "voiceover",
+      "say": "He checks the prices first.",
+      "text": ""
+    },
+    {
+      "type": "voiceover",
+      "say": "Green flag. A plan, not cheap.",
+      "text": ""
+    },
+    {
+      "type": "voiceover",
+      "say": "The bill. My treat... with next week's grocery money.",
+      "text": ""
+    },
+    {
+      "type": "voiceover",
+      "say": "Red flag. That's next week's food.",
+      "text": ""
+    },
+    {
+      "type": "voiceover",
+      "say": "Silver says, let's split. He says yes.",
+      "text": ""
+    },
+    {
+      "type": "voiceover",
+      "say": "Green flag! Fair isn't stingy.",
+      "text": ""
+    },
+    {
+      "type": "voiceover",
+      "say": "Second date? Yes.",
+      "text": ""
+    },
+    {
+      "type": "voiceover",
+      "say": "Comment a money red flag you've seen.",
+      "text": ""
+    }
+  ],
+  "caption": "Would you date him? Red flag or green flag? 🚩💚\nBuddy's first date, on hidden camera: he checks the prices first (green), grabs the ₹1,600 dinner bill for two with next week's grocery money (red), then says yes when Silver offers to split it, ₹800 each (green... or is it?). A made-up example, general education only.\nComment a money red flag you've seen, and follow RXT for better financial health.\n#RXT #FinancialHealth #RedFlagGreenFlag #MoneyHabits #Budgeting",
+  "format": "Red flag, green flag round on a 90s TV dating show: hidden-camera clips of one first date, each judged in the studio when the giant heart arch floods red or green",
+  "meta": {
+    "topic": "Red flag, green flag: a first date's money moves (checking prices, paying a date bill with grocery money, saying yes to a split)",
+    "format": "Red flag, green flag round on a 90s TV dating show: hidden-camera clips of one first date, each judged in the studio when the giant heart arch floods red or green",
+    "idea": "WOULD YOU DATE HIM? A 90s TV dating show replays Buddy's first date with Silver on hidden camera, because he wants a second date. Three money moves, three verdicts on the studio's giant heart arch: he checks the menu prices first (GREEN: a plan, not cheap); the ₹1,600 dinner bill for two arrives and he grabs it, 'My treat!', with next week's grocery money (RED: that was next week's food); but Silver says 'Let's split it', ₹800 each, and he says yes (the arguable one: GREEN, fair isn't stingy). So: second date? Yes. Then: comment a money red flag you've seen.",
+    "spine": "Buddy is on a first date with Silver and wants a second one, SO the dating show replays the date on hidden camera and judges his money moves, BUT the first move looks cheap: he checks the prices before ordering, SO it's a GREEN flag (a plan, not cheap), BUT when the ₹1,600 dinner bill for two arrives he wants to impress her, SO he grabs it, 'My treat!', with next week's grocery money, SO it's a RED flag (that was next week's food), BUT Silver says 'Let's split it', SO he says yes and each pays ₹800, SO it's a GREEN flag, the one people argue about (fair isn't stingy), SO the answer to 'Would you date him?' is Silver's: second date? Yes, SO now the viewers comment a money red flag they've seen.",
+    "set": "A 90s TV dating show at night (a giant heart-shaped arch of bulbs that floods red or green for each verdict, a glossy black stage with a pink neon heart inlaid, a turning mirror ball, two neon flag signs, a curved staircase with bulb-lit steps, a pink glitter-star backdrop, truss, tiered audience) and a hidden-camera 'first date' in a cosy family restaurant at night (a table for two with a checked cloth, a candle, steel tumblers, menu cards and a black bill folder, booths and other tables, a framed-picture wall, pendant lamps and a ceiling fan, a cash counter with a bell, a big window onto a lit street)",
+    "hook": "WOULD YOU DATE HIM?",
+    "on_screen": [
+      "RED FLAG OR GREEN?",
+      "HIDDEN CAMERA",
+      "BUDDY'S FIRST DATE",
+      "with Silver. He wants a second.",
+      "He checks the prices first",
+      "GREEN FLAG",
+      "A plan, not cheap.",
+      "THE BILL",
+      "₹1,600 dinner for two",
+      "\"My treat!\"",
+      "with next week's grocery money",
+      "RED FLAG",
+      "That was next week's food!",
+      "BUT SILVER SAYS",
+      "\"Let's split it.\"",
+      "₹800 each. He says yes.",
+      "GREEN FLAG",
+      "Fair isn't stingy.",
+      "SECOND DATE?",
+      "YES!",
+      "Comment a money red flag",
+      "you've seen",
+      "Follow RXT for better",
+      "financial health"
+    ],
+    "cta": "Comment a money red flag you've seen. Follow RXT for better financial health.",
+    "caption": "Would you date him? Red flag or green flag? 🚩💚\nBuddy's first date, on hidden camera: he checks the prices first (green), grabs the ₹1,600 dinner bill for two with next week's grocery money (red), then says yes when Silver offers to split it, ₹800 each (green... or is it?). A made-up example, general education only.\nComment a money red flag you've seen, and follow RXT for better financial health.\n#RXT #FinancialHealth #RedFlagGreenFlag #MoneyHabits #Budgeting",
+    "calc": {
+      "note": "computed in code (scene.py asserts it): the dinner bill for two is ₹1,600; split in two it is 1,600 / 2 = ₹800 each, paid by Buddy and Silver. No other amounts. Plain money only: no interest, no growth, no returns."
+    },
+    "idea_scores": [
+      {
+        "concept": "WOULD YOU DATE HIM? A 90s TV dating show replays Buddy's first date on hidden camera: checks prices first (green), grabs the ₹1,600 bill with next week's grocery money (red), says yes when Silver offers to split, ₹800 each (green, the arguable one); second date? yes; comment a money red flag you've seen",
+        "scores": {
+          "past_results": "6 (no data for this genre; account-wide: a 'discount' relatable hook did best at 1,204 views, so everyday moments win)",
+          "audience_relevance": 9,
+          "trend_fit": 8,
+          "shareability": 9,
+          "save_value": 6,
+          "educational_value": 7,
+          "brand_fit": 8,
+          "growth_potential": 9
+        },
+        "total": 62,
+        "reason": "Dating plus money is the most commented-on corner of red-flag/green-flag content, and 'splitting the bill on a first date' is a debate every viewer has an opinion on, so the arguable verdict drives comments. The hook is a plain question (this Reel's test). It is clearly different from the flatmate Reel: a date, not a flatmate; the hero is the one being judged; a fair twist (the 'cheap' move is green, the 'generous' move is red). Lessons are light and concrete: plan before you spend, don't fund fun with needs money (groceries), fair splits protect both budgets."
+      },
+      {
+        "concept": "THE BOSS EDITION: a 90s office-quiz show judges a new boss's money habits (pays salary on the 1st, asks everyone to chip in for his own birthday cake, explains the payslip deductions)",
+        "scores": {
+          "past_results": "5 (no data)",
+          "audience_relevance": 8,
+          "trend_fit": 6,
+          "shareability": 8,
+          "save_value": 5,
+          "educational_value": 6,
+          "brand_fit": 6,
+          "growth_potential": 6
+        },
+        "total": 50,
+        "reason": "Relatable for first-jobbers, but judging bosses can read as workplace complaints rather than personal money habits, and the money lessons are thinner (the viewer can't change the boss's habits)."
+      },
+      {
+        "concept": "THE GOA TRIP TREASURER: friends planning a group trip, judging the friend who collects the money (keeps a shared sheet, pays the hotel deposit on his card for points, rounds everyone's share up)",
+        "scores": {
+          "past_results": "5 (no data)",
+          "audience_relevance": 8,
+          "trend_fit": 7,
+          "shareability": 8,
+          "save_value": 6,
+          "educational_value": 6,
+          "brand_fit": 7,
+          "growth_potential": 6
+        },
+        "total": 53,
+        "reason": "Fun and shareable, but it needs several characters and a lot of numbers to explain each share, which crowds a 23-second Reel; also close to the flatmate Reel's 'splitting with friends' theme."
+      }
+    ],
+    "levers": {
+      "hook_type": "question: 'Would you date him?' (number-free, a yes/no people answer)",
+      "structure": "red flag / green flag round: three money moves from one hidden-camera date, each with a big red or green verdict and a one-line reason, one arguable verdict, the hook answered (second date? yes), then the comment ask",
+      "cta_type": "comment (a money red flag you've seen), then follow",
+      "test": "hook type = question: the first words on screen and in the voice are 'Would you date him?'",
+      "opportunity": null
+    },
+    "film": {
+      "plan": {
+        "open": "frame 1 is the white bang over a pink dating-show studio; Buddy drops onto the turntable in front of a giant heart arch of bulbs at 0.6 s as DATE HIM? slams in, RED FLAG OR GREEN? lands on the third hit: who, where (a dating show) and the game are read in one second",
+        "places": "the dating-show studio at night (pink idle light that floods green or red with each verdict) and a warm, cosy family restaurant seen on hidden camera (amber pendants, a blue street outside the window); the Reel cuts between the date (the evidence) and the studio (the verdict), like the show's vision mixer",
+        "energy": "bang open, the second look at 2.5 s is a dip to the hidden-camera restaurant wide, build through the menu close and the first green flood, the re-hook at 12.0 s (a smash to a high wide of the whole studio flooding red), a calmer over-the-shoulder on Silver, then the peak at 17.0 s (smash to a low medium while the arch flickers red-green-red and lands GREEN, confetti), release to the second-date two-shot and the frame-one view",
+        "look": "studio: Buddy's face, then the arch colour; restaurant: the menu he peeks over, the bill folder landing between the plates, his face dropping, Silver's 'let's split' with two coins landing on the bill",
+        "end": "the last shot returns to the frame-one full shot of Buddy on the turntable under the pink heart, so the end flows back into the opening for a loop"
+      },
+      "places": [
+        {
+          "id": "show",
+          "what": "a 90s TV dating show at night: a giant heart arch (fat neon outline, a ring of bulbs, an inner neon heart) over a silver-and-pink bead curtain that floods pink, green or red with the verdict; two neon flag signs on chrome poles (idle: one red, one green); a turntable stage with a bulb ring; a pink neon heart in the glossy floor; a turning mirror ball; a bulb-lit curved staircase; a pink loveseat and a table of roses; a CRT monitor on a rolling stand replaying the date; chaser-bulb columns, glitter stars, truss, audience, studio camera"
+        },
+        {
+          "id": "restaurant",
+          "what": "the hidden-camera first date: a cosy family restaurant at night, a table for two with a red-and-white checked cloth, a candle, steel plates, katoris and tumblers, a bud vase, the menu card and the black bill folder; red booths; two other tables with chairs; terracotta tiles, wood beams, pendant lamps, a ceiling fan; a framed-picture wall; a cash counter with a bell, a sweets case and shelves; a big window with fairy lights onto a lit street (shopfronts, lamps, a parked scooter, a city beyond); a plant near the hidden camera"
+        }
+      ],
+      "shots": [
+        {
+          "t": 0.0,
+          "place": "show",
+          "shot": "full, eye level, rush opener, centred: Buddy drops onto the turntable under the heart arch",
+          "why": "hook: who, where, the game"
+        },
+        {
+          "t": 2.5,
+          "place": "restaurant",
+          "shot": "wide, eye level, slow truck right past the plant: Buddy and Silver at the table for two",
+          "why": "second look: the date on hidden camera"
+        },
+        {
+          "t": 4.5,
+          "place": "restaurant",
+          "shot": "close, eye level, slow dolly in: Buddy peeks over the menu, frowning at the prices",
+          "why": "move 1: checks the prices"
+        },
+        {
+          "t": 6.0,
+          "place": "show",
+          "shot": "medium, low angle, pedestal up: the arch floods green, Buddy cheers and hops",
+          "why": "verdict 1: green"
+        },
+        {
+          "t": 8.5,
+          "place": "restaurant",
+          "shot": "medium, high angle over the table: the bill folder lands; Buddy points and slides it to himself",
+          "why": "move 2: my treat"
+        },
+        {
+          "t": 10.5,
+          "place": "restaurant",
+          "shot": "close, eye level, slow dolly in: Buddy's face drops",
+          "why": "with next week's grocery money"
+        },
+        {
+          "t": 12.0,
+          "place": "show",
+          "shot": "wide, high angle, crane down, smash cut: the whole studio floods red, Buddy gasps",
+          "why": "re-hook, verdict 2: red"
+        },
+        {
+          "t": 14.3,
+          "place": "restaurant",
+          "shot": "medium over Buddy's shoulder on Silver, slow dolly in: she points at the bill, two coins land on it",
+          "why": "move 3: let's split, he says yes"
+        },
+        {
+          "t": 17.0,
+          "place": "show",
+          "shot": "medium, low angle, smash cut, slow dolly in: the arch flickers red, green, red and lands GREEN, confetti",
+          "why": "the peak: the arguable green"
+        },
+        {
+          "t": 19.7,
+          "place": "restaurant",
+          "shot": "full two-shot, eye level, arc left: Silver winks, both cheer",
+          "why": "second date? yes (answers the hook)"
+        },
+        {
+          "t": 21.4,
+          "place": "show",
+          "shot": "full, eye level, dolly out: the frame-one view, Buddy waves",
+          "why": "the comment ask, the follow, loop"
+        }
+      ]
+    },
+    "timeline": {
+      "duration": 24.0,
+      "bpm": 120,
+      "music": {
+        "track": "pretty-chill"
+      },
+      "cover": 1.4,
+      "events": [
+        {
+          "t": 0.0,
+          "kind": "boom"
+        },
+        {
+          "t": 0.0,
+          "kind": "whoosh",
+          "gain": 0.5
+        },
+        {
+          "t": 0.6,
+          "kind": "impact"
+        },
+        {
+          "t": 0.62,
+          "kind": "pop",
+          "gain": 0.6
+        },
+        {
+          "t": 1.5,
+          "kind": "impact",
+          "gain": 0.8
+        },
+        {
+          "t": 2.4,
+          "kind": "whoosh",
+          "gain": 0.6
+        },
+        {
+          "t": 2.55,
+          "kind": "pop",
+          "gain": 0.6
+        },
+        {
+          "t": 2.85,
+          "kind": "pop",
+          "gain": 0.4
+        },
+        {
+          "t": 4.4,
+          "kind": "tick",
+          "gain": 0.6
+        },
+        {
+          "t": 4.5,
+          "kind": "pop",
+          "gain": 0.5
+        },
+        {
+          "t": 5.9,
+          "kind": "whoosh",
+          "gain": 0.6
+        },
+        {
+          "t": 6.07,
+          "kind": "ding"
+        },
+        {
+          "t": 6.1,
+          "kind": "boing",
+          "gain": 0.5
+        },
+        {
+          "t": 6.85,
+          "kind": "pop",
+          "gain": 0.5
+        },
+        {
+          "t": 8.4,
+          "kind": "whoosh",
+          "gain": 0.5
+        },
+        {
+          "t": 8.75,
+          "kind": "thunk"
+        },
+        {
+          "t": 9.35,
+          "kind": "pop"
+        },
+        {
+          "t": 9.4,
+          "kind": "thunk",
+          "gain": 0.6
+        },
+        {
+          "t": 10.4,
+          "kind": "pop",
+          "gain": 0.5
+        },
+        {
+          "t": 10.9,
+          "kind": "scratch",
+          "gain": 0.5
+        },
+        {
+          "t": 11.85,
+          "kind": "reveal"
+        },
+        {
+          "t": 12.0,
+          "kind": "impact"
+        },
+        {
+          "t": 12.13,
+          "kind": "buzz"
+        },
+        {
+          "t": 12.95,
+          "kind": "pop",
+          "gain": 0.5
+        },
+        {
+          "t": 14.2,
+          "kind": "whoosh",
+          "gain": 0.5
+        },
+        {
+          "t": 14.35,
+          "kind": "pop",
+          "gain": 0.6
+        },
+        {
+          "t": 14.6,
+          "kind": "pop"
+        },
+        {
+          "t": 15.6,
+          "kind": "clink",
+          "gain": 0.6
+        },
+        {
+          "t": 15.85,
+          "kind": "clink",
+          "gain": 0.6
+        },
+        {
+          "t": 16.85,
+          "kind": "reveal"
+        },
+        {
+          "t": 17.0,
+          "kind": "tick",
+          "gain": 0.6
+        },
+        {
+          "t": 17.1,
+          "kind": "tick",
+          "gain": 0.6
+        },
+        {
+          "t": 17.2,
+          "kind": "tick",
+          "gain": 0.6
+        },
+        {
+          "t": 17.3,
+          "kind": "tick",
+          "gain": 0.6
+        },
+        {
+          "t": 17.37,
+          "kind": "impact"
+        },
+        {
+          "t": 17.4,
+          "kind": "ding"
+        },
+        {
+          "t": 17.5,
+          "kind": "pop",
+          "gain": 0.6
+        },
+        {
+          "t": 17.55,
+          "kind": "boing",
+          "gain": 0.5
+        },
+        {
+          "t": 18.25,
+          "kind": "pop",
+          "gain": 0.5
+        },
+        {
+          "t": 19.6,
+          "kind": "whoosh",
+          "gain": 0.5
+        },
+        {
+          "t": 19.8,
+          "kind": "pop"
+        },
+        {
+          "t": 20.55,
+          "kind": "ding"
+        },
+        {
+          "t": 20.57,
+          "kind": "cash",
+          "gain": 0.5
+        },
+        {
+          "t": 20.6,
+          "kind": "boing",
+          "gain": 0.5
+        },
+        {
+          "t": 21.3,
+          "kind": "whoosh",
+          "gain": 0.5
+        },
+        {
+          "t": 21.5,
+          "kind": "pop",
+          "gain": 0.6
+        },
+        {
+          "t": 22.4,
+          "kind": "pop",
+          "gain": 0.6
+        }
+      ],
+      "voice": [
+        {
+          "t": 0.15,
+          "say": "Would you date him? Red flag, or green?"
+        },
+        {
+          "t": 2.55,
+          "say": "First date. He wants a second."
+        },
+        {
+          "t": 4.5,
+          "say": "He checks the prices first."
+        },
+        {
+          "t": 6.05,
+          "say": "Green flag. A plan, not cheap."
+        },
+        {
+          "t": 8.6,
+          "say": "The bill. My treat... with next week's grocery money."
+        },
+        {
+          "t": 12.15,
+          "say": "Red flag. That's next week's food."
+        },
+        {
+          "t": 14.35,
+          "say": "Silver says, let's split. He says yes."
+        },
+        {
+          "t": 17.35,
+          "say": "Green flag! Fair isn't stingy."
+        },
+        {
+          "t": 19.85,
+          "say": "Second date? Yes."
+        },
+        {
+          "t": 21.5,
+          "say": "Comment a money red flag you've seen."
+        }
+      ]
+    }
+  }
+}

@@ -1,56 +1,51 @@
 {
-  "day": "2026-12-20",
-  "folder": "2026-12-20_131121",
-  "topic": "Paying only a credit card's minimum due: never late, still in debt",
+  "day": "2026-12-21",
+  "folder": "2026-12-21_064444",
+  "topic": "Red flag, green flag: a first date's money moves (checking prices, paying a date bill with grocery money, saying yes to a split)",
   "template": "reel",
   "content_type": "worked example with numbers",
   "hook_style": null,
   "topic_area": null,
   "angle": "educational",
   "format": "reel",
-  "hook": "Never missed a card bill. Not once.",
-  "local_day": "2026-12-20",
-  "reel_genre": "plot-twist",
-  "reel_visual_style": "cinematic-real",
+  "hook": "WOULD YOU DATE HIM?",
+  "local_day": "2026-12-21",
+  "reel_genre": "red-flag-green-flag",
+  "reel_visual_style": "retro-tv",
   "reel_style_by": "genre",
   "reel_engine": "blender",
   "reel_director": "claude",
-  "reel_format": "Plot twist",
-  "slot": "evening",
-  "post_time": "20:00",
+  "reel_format": "Red flag, green flag round on a 90s TV dating show: hidden-camera clips of one first date, each judged in the studio when the giant heart arch floods red or green",
+  "slot": "midday",
+  "post_time": "13:00",
   "plan_reasons": {
-    "angle": "testing general trends posts (25% of posts until there is data)",
+    "angle": "educational until there is data on the other types",
     "content_type": "testing (working for similar accounts)",
     "hook_style": "testing (working for similar accounts)",
-    "topic_area": "from the trend: New Year 2027 Transition Reels",
+    "topic_area": "testing (working for similar accounts)",
     "template": "testing (rotation)",
-    "format": "the day's plan gives the evening slot a Reel",
-    "style": "Cinematic Real (the style set for this genre)",
-    "idea": "Claude invents a new Reel in the genre 'Plot twist' (taking turns (the genre used least recently))"
+    "format": "the day's plan gives the midday slot a Reel",
+    "style": "Retro 90s TV (the style set for this genre)",
+    "idea": "Claude invents a new Reel in the genre 'Red flag, green flag' (taking turns (the genre used least recently))"
   },
-  "caption": "He never missed a card bill. So why does he still owe \u20b914,323? Did you see the twist coming? \ud83d\udc47\nBuddy put \u20b920,000 of Diwali shopping on his card and paid only the \u20b91,000 minimum due every month. 12 months, \u20b912,000 paid, never late. He still owes \u20b914,323, because \u20b96,323 of what he paid was interest.\nThe minimum due only keeps you from being late. Pay the full bill when you can. Illustration at an assumed 36% yearly interest, charged monthly, with no new spends. Real rates vary and aren't guaranteed. Educational only.\n#creditcard #moneytips #personalfinanceindia #financialliteracy #rxt\n\nEducational content only. This is not personalised financial advice.",
-  "cover_ms": 1600,
+  "caption": "Would you date him? Red flag or green flag? 🚩💚\nBuddy's first date, on hidden camera: he checks the prices first (green), grabs the ₹1,600 dinner bill for two with next week's grocery money (red), then says yes when Silver offers to split it, ₹800 each (green... or is it?). A made-up example, general education only.\nComment a money red flag you've seen, and follow RXT for better financial health.\n#RXT #FinancialHealth #RedFlagGreenFlag #MoneyHabits #Budgeting\n\nEducational content only. This is not personalised financial advice.",
+  "cover_ms": 1400,
   "render": {
     "duration": 24.0,
-    "music": "Highlight Reel (highlight-reel, claude, from 0:14.8) + voice (8 lines)",
-    "cover_ms": 1600,
-    "seed": 228325880,
-    "events": 22,
+    "music": "Pretty Chill (pretty-chill, claude, from 0:40.3) + voice (10 lines)",
+    "cover_ms": 1400,
+    "seed": 264599574,
+    "events": 47,
     "engine": "blender",
-    "style": "cinematic-real",
+    "style": "retro-tv",
     "director": "claude",
-    "model": "sonnet"
+    "model": "opus"
   },
   "quality": {
     "director": "claude",
-    "format": "Plot twist",
-    "model": "sonnet"
+    "format": "Red flag, green flag round on a 90s TV dating show: hidden-camera clips of one first date, each judged in the studio when the giant heart arch floods red or green",
+    "model": "opus"
   },
-  "run_id": "50629157984",
-  "posted": true,
-  "crossposts": {
-    "facebook": {
-      "id": "1749533266876784"
-    }
-  }
+  "run_id": "50744445803",
+  "posted": false
 }
