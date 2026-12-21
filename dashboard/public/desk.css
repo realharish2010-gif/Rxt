@@ -746,3 +746,26 @@ html[data-desk="light"] body.app .desk-mode i::after { transform: scale(0); }
   }
   body.app input[type="checkbox"], body.app input[type="radio"] { width: 22px; height: 22px; }
 }
+
+/* ================================================================ 16. magnetic type: the big title on every page
+   magnet.js splits the title into letters and puts each on a spring: near the mouse they lean toward it, grow a
+   little and warm (plain letters toward gold, gold letters toward chalk), then settle back. When a page opens the
+   letters are drawn into place one by one; on touch screens a tap gathers them toward the finger. It replaces the
+   old bar wipe and word squeeze on the title (section headings keep their bar wipe). Screen readers read a plain
+   copy of the title. Only transforms move, so nothing reflows. */
+body.app #page .page-head h1.mag { position: relative; animation: none; clip-path: none; --mag-hot: var(--gold); }
+body.app #page .page-head h1.mag em { animation: none; --mag-hot: var(--chalk); }
+.mag .mw { display: inline-block; white-space: nowrap; }
+.mag .mc {
+  display: inline-block; transform-origin: 50% 68%; backface-visibility: hidden;
+  color: color-mix(in oklab, var(--mag-hot) calc(var(--mg, 0) * 72%), currentColor);
+  transition: opacity 0.55s var(--ease) calc(var(--i, 0) * 26ms);
+}
+.mag.mag-live .mc { will-change: transform; }
+.mag.mag-pre .mc { opacity: 0; transition: none; }
+html[data-desk="light"] body.app .page-head h1.mag { --mag-hot: var(--gold-text); }
+/* the cursor ring opens up into a soft lens over the title */
+.cursor-ring.is-mag::before { transform: scale(2.4); background: rgba(242, 201, 76, 0.05); border-color: rgba(242, 201, 76, 0.42); border-width: 1px; }
+.cursor-ring.is-mag.down::before { transform: scale(1.9); }
+html[data-desk="light"] .cursor-ring.is-mag::before { background: rgba(138, 101, 16, 0.05); border-color: rgba(138, 101, 16, 0.4); }
+@media (prefers-reduced-motion: reduce) { .mag .mc { transform: none !important; opacity: 1 !important; transition: none !important; } }
