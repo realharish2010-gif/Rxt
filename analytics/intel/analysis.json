@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "updated_at": "2026-12-21T09:09:25+00:00",
+ "updated_at": "2026-12-21T13:39:05+00:00",
  "counts": {
-  "reel": 13,
+  "reel": 17,
   "feed": 3
  },
  "posts": [
@@ -769,6 +769,75 @@
    "score": null
   },
   {
+   "media_id": "18085421231388914",
+   "posted_at": "2026-12-14T10:00:59+00:00",
+   "kind": "reel",
+   "format": "reel",
+   "source": "instagram app",
+   "permalink": "https://www.instagram.com/reel/Dg7MJARAAh6/",
+   "hook": "❤️ Are You Financially Prepared for Your Parents' Future?",
+   "topic": null,
+   "cta": "Have you considered?",
+   "genre": null,
+   "style": null,
+   "slot": null,
+   "post_time": null,
+   "duration_s": null,
+   "length_band": null,
+   "angle": null,
+   "trend_format": null,
+   "test": null,
+   "idea_score": null,
+   "template": null,
+   "record": "partial",
+   "hook_type": "question",
+   "structure": "explainer",
+   "cta_type": "none",
+   "topic_cluster": "family and social money",
+   "objective": "promote RXT",
+   "values": {
+    "7d": 28
+   },
+   "latest_checkpoint": "7d",
+   "latest": {
+    "views": 28,
+    "reach": 16,
+    "likes": 3,
+    "comments": 0,
+    "saved": 0,
+    "shares": 0,
+    "ig_reels_avg_watch_time": 5656,
+    "total_interactions": 3,
+    "ig_reels_video_view_total_time": 118782,
+    "reposts": 0,
+    "reels_skip_rate": 70
+   },
+   "latest_status": {
+    "views": "measured",
+    "reach": "measured",
+    "likes": "measured",
+    "comments": "measured",
+    "saved": "measured",
+    "shares": "measured",
+    "ig_reels_avg_watch_time": "measured",
+    "total_interactions": "measured",
+    "ig_reels_video_view_total_time": "measured",
+    "reposts": "measured",
+    "reels_skip_rate": "measured"
+   },
+   "derived": {
+    "engagement_rate": 0.1875,
+    "saves_per_1k_reach": 0.0,
+    "shares_per_1k_reach": 0.0,
+    "hook_hold": 0.3,
+    "views_per_viewer": 1.75
+   },
+   "legacy": false,
+   "lift": {},
+   "compare_at": null,
+   "score": null
+  },
+  {
    "media_id": "18042076049849858",
    "posted_at": "2026-12-16T12:01:43+00:00",
    "kind": "reel",
@@ -831,6 +900,75 @@
     "shares_per_1k_reach": 0.0,
     "hook_hold": 0.2,
     "views_per_viewer": 1.2
+   },
+   "legacy": false,
+   "lift": {},
+   "compare_at": null,
+   "score": null
+  },
+  {
+   "media_id": "18005459697013229",
+   "posted_at": "2026-12-18T11:00:40+00:00",
+   "kind": "reel",
+   "format": "reel",
+   "source": "instagram app",
+   "permalink": "https://www.instagram.com/reel/DhFmJmTD2Bj/",
+   "hook": "Owning more assets doesn't always mean building more wealth.",
+   "topic": null,
+   "cta": "✔️ How much do they cost to maintain?",
+   "genre": null,
+   "style": null,
+   "slot": null,
+   "post_time": null,
+   "duration_s": null,
+   "length_band": null,
+   "angle": null,
+   "trend_format": null,
+   "test": null,
+   "idea_score": null,
+   "template": null,
+   "record": "partial",
+   "hook_type": "bold claim or hot take",
+   "structure": "explainer",
+   "cta_type": "none",
+   "topic_cluster": "investing and compounding",
+   "objective": "promote RXT",
+   "values": {
+    "3d": 31
+   },
+   "latest_checkpoint": "3d",
+   "latest": {
+    "views": 31,
+    "reach": 24,
+    "likes": 3,
+    "comments": 0,
+    "saved": 0,
+    "shares": 0,
+    "ig_reels_avg_watch_time": 5492,
+    "total_interactions": 3,
+    "ig_reels_video_view_total_time": 148288,
+    "reposts": 0,
+    "reels_skip_rate": 69.2
+   },
+   "latest_status": {
+    "views": "measured",
+    "reach": "measured",
+    "likes": "measured",
+    "comments": "measured",
+    "saved": "measured",
+    "shares": "measured",
+    "ig_reels_avg_watch_time": "measured",
+    "total_interactions": "measured",
+    "ig_reels_video_view_total_time": "measured",
+    "reposts": "measured",
+    "reels_skip_rate": "measured"
+   },
+   "derived": {
+    "engagement_rate": 0.125,
+    "saves_per_1k_reach": 0.0,
+    "shares_per_1k_reach": 0.0,
+    "hook_hold": 0.308,
+    "views_per_viewer": 1.29
    },
    "legacy": false,
    "lift": {},
@@ -1003,19 +1141,20 @@
    "topic_cluster": "about RXT",
    "objective": "educate",
    "values": {
-    "1h": 17
+    "1h": 17,
+    "1d": 156
    },
-   "latest_checkpoint": "1h",
+   "latest_checkpoint": "1d",
    "latest": {
-    "views": 17,
-    "reach": 16,
-    "likes": 0,
+    "views": 156,
+    "reach": 151,
+    "likes": 5,
     "comments": 0,
     "saved": 0,
     "shares": 0,
-    "ig_reels_avg_watch_time": 2646,
-    "total_interactions": 0,
-    "ig_reels_video_view_total_time": 42348,
+    "ig_reels_avg_watch_time": 3489,
+    "total_interactions": 5,
+    "ig_reels_video_view_total_time": 523471,
     "reposts": 0,
     "reels_skip_rate": 64.7
    },
@@ -1033,11 +1172,11 @@
     "reels_skip_rate": "measured"
    },
    "derived": {
-    "engagement_rate": 0.0,
+    "engagement_rate": 0.0331,
     "saves_per_1k_reach": 0.0,
     "shares_per_1k_reach": 0.0,
     "hook_hold": 0.353,
-    "views_per_viewer": 1.06
+    "views_per_viewer": 1.03
    },
    "legacy": false,
    "lift": {},
@@ -1113,6 +1252,145 @@
    "lift": {},
    "compare_at": null,
    "score": null
+  },
+  {
+   "media_id": "18082291937765050",
+   "posted_at": "2026-12-21T08:23:57+00:00",
+   "kind": "reel",
+   "format": "reel",
+   "source": "bot",
+   "permalink": "https://www.instagram.com/reel/DhNCmMRqIhM/",
+   "hook": "WOULD YOU DATE HIM?",
+   "topic": "Red flag, green flag: a first date's money moves (checking prices, paying a date bill with grocery money, saying yes to a split)",
+   "cta": "Comment a money red flag you've seen. Follow RXT for better financial health.",
+   "genre": "red-flag-green-flag",
+   "style": "retro-tv",
+   "slot": "midday",
+   "post_time": "13:00",
+   "duration_s": 24.0,
+   "length_band": "20-30 s",
+   "angle": "educational",
+   "trend_format": null,
+   "test": "hook type = question: the first words on screen and in the voice are 'Would you date him?'",
+   "idea_score": 62,
+   "template": null,
+   "record": "full",
+   "hook_type": null,
+   "structure": null,
+   "cta_type": null,
+   "topic_cluster": null,
+   "objective": null,
+   "values": {
+    "1h": 1038
+   },
+   "latest_checkpoint": "1h",
+   "latest": {
+    "views": 1038,
+    "reach": 842,
+    "likes": 10,
+    "comments": 0,
+    "saved": 0,
+    "shares": 4,
+    "ig_reels_avg_watch_time": 12206,
+    "total_interactions": 14,
+    "ig_reels_video_view_total_time": 10253516,
+    "reposts": 0,
+    "reels_skip_rate": 32.5
+   },
+   "latest_status": {
+    "views": "measured",
+    "reach": "measured",
+    "likes": "measured",
+    "comments": "measured",
+    "saved": "measured",
+    "shares": "measured",
+    "ig_reels_avg_watch_time": "measured",
+    "total_interactions": "measured",
+    "ig_reels_video_view_total_time": "measured",
+    "reposts": "measured",
+    "reels_skip_rate": "measured"
+   },
+   "derived": {
+    "engagement_rate": 0.0166,
+    "saves_per_1k_reach": 0.0,
+    "shares_per_1k_reach": 4.8,
+    "watch_through": 0.509,
+    "hook_hold": 0.675,
+    "views_per_viewer": 1.23
+   },
+   "legacy": false,
+   "lift": {},
+   "compare_at": null,
+   "score": null
+  },
+  {
+   "media_id": "18363263683170823",
+   "posted_at": "2026-12-21T09:01:13+00:00",
+   "kind": "reel",
+   "format": "reel",
+   "source": "instagram app",
+   "permalink": "https://www.instagram.com/reel/DhNG3KzjJ9C/",
+   "hook": "If you could restart your financial journey today, what would you do differently?",
+   "topic": null,
+   "cta": "Start planning your financial goals earlier?",
+   "genre": null,
+   "style": null,
+   "slot": null,
+   "post_time": null,
+   "duration_s": null,
+   "length_band": null,
+   "angle": null,
+   "trend_format": null,
+   "test": null,
+   "idea_score": null,
+   "template": null,
+   "record": "partial",
+   "hook_type": null,
+   "structure": null,
+   "cta_type": null,
+   "topic_cluster": null,
+   "objective": null,
+   "values": {
+    "1h": 29
+   },
+   "latest_checkpoint": "1h",
+   "latest": {
+    "views": 29,
+    "reach": 21,
+    "likes": 2,
+    "comments": 0,
+    "saved": 0,
+    "shares": 0,
+    "ig_reels_avg_watch_time": 1352,
+    "total_interactions": 2,
+    "ig_reels_video_view_total_time": 31099,
+    "reposts": 0,
+    "reels_skip_rate": 81.5
+   },
+   "latest_status": {
+    "views": "measured",
+    "reach": "measured",
+    "likes": "measured",
+    "comments": "measured",
+    "saved": "measured",
+    "shares": "measured",
+    "ig_reels_avg_watch_time": "measured",
+    "total_interactions": "measured",
+    "ig_reels_video_view_total_time": "measured",
+    "reposts": "measured",
+    "reels_skip_rate": "measured"
+   },
+   "derived": {
+    "engagement_rate": 0.0952,
+    "saves_per_1k_reach": 0.0,
+    "shares_per_1k_reach": 0.0,
+    "hook_hold": 0.185,
+    "views_per_viewer": 1.38
+   },
+   "legacy": false,
+   "lift": {},
+   "compare_at": null,
+   "score": null
   }
  ],
  "groups": {
@@ -1124,6 +1402,7 @@
    "best": [],
    "worst": [],
    "most_shared": [
+    "18082291937765050",
     "17958066093302016"
    ],
    "most_saved": [
@@ -1131,14 +1410,15 @@
     "17919869451508465"
    ],
    "best_watch_through": [
+    "18082291937765050",
     "18242192779325969"
    ],
    "best_hook_hold": [
+    "18082291937765050",
     "17919869451508465",
     "18242192779325969",
     "17958066093302016",
-    "18167500030427979",
-    "18419073613081310"
+    "18167500030427979"
    ]
   },
   "feed": {
@@ -1183,7 +1463,7 @@
    "id": "retention",
    "name": "Viewers watching less of each Reel",
    "status": "not enough data",
-   "note": "1 Reels with watch time and a known length, needs 10"
+   "note": "2 Reels with watch time and a known length, needs 10"
   },
   {
    "id": "visits_to_follows",
@@ -1255,5 +1535,5 @@
    "audience demographics (under 100 followers)"
   ]
  },
- "updated": "2026-12-21T09:09:25+00:00"
+ "updated": "2026-12-21T13:39:05+00:00"
 }
