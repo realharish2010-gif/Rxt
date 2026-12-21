@@ -1221,8 +1221,151 @@
     "topic_cluster": "credit",
     "objective": "educate"
    },
-   "tags_by": "gemini"
+   "tags_by": "gemini",
+   "by_hand": null
+  },
+  "18082291937765050": {
+   "topic": "Red flag, green flag: a first date's money moves (checking prices, paying a date bill with grocery money, saying yes to a split)",
+   "hook": "WOULD YOU DATE HIM?",
+   "template": "reel",
+   "content_type": "worked example with numbers",
+   "angle": "educational",
+   "slot": "midday",
+   "post_time": "13:00",
+   "local_day": "2026-12-21",
+   "format": "reel",
+   "reel_genre": "red-flag-green-flag",
+   "reel_visual_style": "retro-tv",
+   "reel_style_by": "genre",
+   "reel_engine": "blender",
+   "reel_director": "claude",
+   "reel_format": "Red flag, green flag round on a 90s TV dating show: hidden-camera clips of one first date, each judged in the studio when the giant heart arch floods red or green",
+   "run_id": "50744445803",
+   "forced": false,
+   "media_id": "18082291937765050",
+   "folder": "2026-12-21_064444",
+   "published_at": "2026-12-21T08:24:04+00:00",
+   "idea": "WOULD YOU DATE HIM? A 90s TV dating show replays Buddy's first date with Silver on hidden camera, because he wants a second date. Three money moves, three verdicts on the studio's giant heart arch: he checks the menu prices first (GREEN: a plan, not cheap); the ₹1,600 dinner bill for two arrives and he grabs it, 'My treat!', with next week's grocery money (RED: that was next week's food); but Silver says 'Let's split it', ₹800 each, and he says yes (the arguable one: GREEN, fair isn't stingy). So: second date? Yes. Then: comment a money red flag you've seen.",
+   "set": "A 90s TV dating show at night (a giant heart-shaped arch of bulbs that floods red or green for each verdict, a glossy black stage with a pink neon heart inlaid, a turning mirror ball, two neon flag signs, a curved staircase with bulb-lit steps, a pink glitter-star backdrop, truss, tiered audience) and a hidden-camera 'first date' in a cosy family restaurant at night (a table for two with a checked cloth, a candle, steel tumblers, menu cards and a black bill folder, booths and other tables, a framed-picture wall, pendant lamps and a ceiling fan, a cash counter with a bell, a big window onto a lit street)",
+   "spine": "Buddy is on a first date with Silver and wants a second one, SO the dating show replays the date on hidden camera and judges his money moves, BUT the first move looks cheap: he checks the prices before ordering, SO it's a GREEN flag (a plan, not cheap), BUT when the ₹1,600 dinner bill for two arrives he wants to impress her, SO he grabs it, 'My treat!', with next week's grocery money, SO it's a RED flag (that was next week's food), BUT Silver says 'Let's split it', SO he says yes and each pays ₹800, SO it's a GREEN flag, the one people argue about (fair isn't stingy), SO the answer to 'Would you date him?' is Silver's: second date? Yes, SO now the viewers comment a money red flag they've seen.",
+   "on_screen": [
+    "RED FLAG OR GREEN?",
+    "HIDDEN CAMERA",
+    "BUDDY'S FIRST DATE",
+    "with Silver. He wants a second.",
+    "He checks the prices first",
+    "GREEN FLAG",
+    "A plan, not cheap.",
+    "THE BILL",
+    "₹1,600 dinner for two",
+    "\"My treat!\"",
+    "with next week's grocery money",
+    "RED FLAG",
+    "That was next week's food!",
+    "BUT SILVER SAYS",
+    "\"Let's split it.\"",
+    "₹800 each. He says yes.",
+    "GREEN FLAG",
+    "Fair isn't stingy.",
+    "SECOND DATE?",
+    "YES!",
+    "Comment a money red flag",
+    "you've seen",
+    "Follow RXT for better",
+    "financial health"
+   ],
+   "voiceover": [
+    "Would you date him? Red flag, or green?",
+    "First date. He wants a second.",
+    "He checks the prices first.",
+    "Green flag. A plan, not cheap.",
+    "The bill. My treat... with next week's grocery money.",
+    "Red flag. That's next week's food.",
+    "But Silver says: let's split. Yes, he says.",
+    "Green flag! Fair isn't stingy.",
+    "Second date? Yes.",
+    "Comment a money red flag you've seen. Follow RXT."
+   ],
+   "cta": "Comment a money red flag you've seen. Follow RXT for better financial health.",
+   "caption": "Would you date him? Red flag or green flag? 🚩💚\nBuddy's first date, on hidden camera: he checks the prices first (green), grabs the ₹1,600 dinner bill for two with next week's grocery money (red), then says yes when Silver offers to split it, ₹800 each (green... or is it?). A made-up example, general education only.\nComment a money red flag you've seen, and follow RXT for better financial health.\n#RXT #FinancialHealth #RedFlagGreenFlag #MoneyHabits #Budgeting",
+   "duration_s": 24.0,
+   "idea_scores": [
+    {
+     "concept": "WOULD YOU DATE HIM? A 90s TV dating show replays Buddy's first date on hidden camera: checks prices first (green), grabs the ₹1,600 bill with next week's grocery money (red), says yes when Silver offers to split, ₹800 each (green, the arguable one); second date? yes; comment a money red flag you've seen",
+     "scores": {
+      "past_results": "6 (no data for this genre; account-wide: a 'discount' relatable hook did best at 1,204 views, so everyday moments win)",
+      "audience_relevance": 9,
+      "trend_fit": 8,
+      "shareability": 9,
+      "save_value": 6,
+      "educational_value": 7,
+      "brand_fit": 8,
+      "growth_potential": 9
+     },
+     "total": 62,
+     "reason": "Dating plus money is the most commented-on corner of red-flag/green-flag content, and 'splitting the bill on a first date' is a debate every viewer has an opinion on, so the arguable verdict drives comments. The hook is a plain question (this Reel's test). It is clearly different from the flatmate Reel: a date, not a flatmate; the hero is the one being judged; a fair twist (the 'cheap' move is green, the 'generous' move is red). Lessons are light and concrete: plan before you spend, don't fund fun with needs money (groceries), fair splits protect both budgets."
+    },
+    {
+     "concept": "THE BOSS EDITION: a 90s office-quiz show judges a new boss's money habits (pays salary on the 1st, asks everyone to chip in for his own birthday cake, explains the payslip deductions)",
+     "scores": {
+      "past_results": "5 (no data)",
+      "audience_relevance": 8,
+      "trend_fit": 6,
+      "shareability": 8,
+      "save_value": 5,
+      "educational_value": 6,
+      "brand_fit": 6,
+      "growth_potential": 6
+     },
+     "total": 50,
+     "reason": "Relatable for first-jobbers, but judging bosses can read as workplace complaints rather than personal money habits, and the money lessons are thinner (the viewer can't change the boss's habits)."
+    },
+    {
+     "concept": "THE GOA TRIP TREASURER: friends planning a group trip, judging the friend who collects the money (keeps a shared sheet, pays the hotel deposit on his card for points, rounds everyone's share up)",
+     "scores": {
+      "past_results": "5 (no data)",
+      "audience_relevance": 8,
+      "trend_fit": 7,
+      "shareability": 8,
+      "save_value": 6,
+      "educational_value": 6,
+      "brand_fit": 7,
+      "growth_potential": 6
+     },
+     "total": 53,
+     "reason": "Fun and shareable, but it needs several characters and a lot of numbers to explain each share, which crowds a 23-second Reel; also close to the flatmate Reel's 'splitting with friends' theme."
+    }
+   ],
+   "levers": {
+    "hook_type": "question: 'Would you date him?' (number-free, a yes/no people answer)",
+    "structure": "red flag / green flag round: three money moves from one hidden-camera date, each with a big red or green verdict and a one-line reason, one arguable verdict, the hook answered (second date? yes), then the comment ask",
+    "cta_type": "comment (a money red flag you've seen), then follow",
+    "test": "hook type = question: the first words on screen and in the voice are 'Would you date him?'",
+    "opportunity": null
+   },
+   "genre": "red-flag-green-flag",
+   "style": "retro-tv",
+   "music": "pretty-chill",
+   "record": "full",
+   "target_audience": "RXT is a financial health clinic. It helps individuals build financial health through simple financial education and guidance: budgeting, saving, debt, credit, emergency funds, insurance basics, and making informed money decisions. The audience is everyday people who feel unsure about money and want",
+   "permalink": "https://www.instagram.com/reel/DhNCmMRqIhM/",
+   "posted_at": "2026-12-21T08:23:57+00:00",
+   "tag_tries": 1
+  },
+  "18363263683170823": {
+   "media_id": "18363263683170823",
+   "source": "instagram app",
+   "record": "partial",
+   "format": "reel",
+   "caption": "If you could restart your financial journey today, what would you do differently?\n\nWould you:\n\nControl unnecessary expenses?\n\nAvoid past financial mistakes?\n\nMake more informed investment decisions?\n\nStart planning your financial goals earlier?\n\nWe cannot change our past financial decisions. But we can learn from them and make better choices moving forward.\n\nA Better Financial Future Starts with Better Decisions Today.\n\nGet your FREE Financial Health Check-up with RxT.\n\n🌐 www.RxT.app\n📲 WhatsApp: 99623 40067\n\n#FinancialPlanning #FinancialDecisions #MoneyManagement #FinancialAwareness #PersonalFinance #FinancialHealth #RxT",
+   "cta": "Start planning your financial goals earlier?",
+   "cta_from": "caption",
+   "hook": "If you could restart your financial journey today, what would you do differently?",
+   "hook_from": "caption",
+   "permalink": "https://www.instagram.com/reel/DhNG3KzjJ9C/",
+   "posted_at": "2026-12-21T09:01:13+00:00",
+   "tag_tries": 1
   }
  },
- "updated": "2026-12-21T08:08:43+00:00"
+ "updated": "2026-12-21T09:09:25+00:00"
 }
