@@ -28,7 +28,7 @@
     "style": "Retro 90s TV (the style set for this genre)",
     "idea": "Claude invents a new Reel in the genre 'Red flag, green flag' (taking turns (the genre used least recently))"
   },
-  "caption": "Would you date him? Red flag or green flag? 🚩💚\nBuddy's first date, on hidden camera: he checks the prices first (green), grabs the ₹1,600 dinner bill for two with next week's grocery money (red), then says yes when Silver offers to split it, ₹800 each (green... or is it?). A made-up example, general education only.\nComment a money red flag you've seen, and follow RXT for better financial health.\n#RXT #FinancialHealth #RedFlagGreenFlag #MoneyHabits #Budgeting\n\nEducational content only. This is not personalised financial advice.",
+  "caption": "Would you date him? Red flag or green flag? \ud83d\udea9\ud83d\udc9a\nBuddy's first date, on hidden camera: he checks the prices first (green), grabs the \u20b91,600 dinner bill for two with next week's grocery money (red), then says yes when Silver offers to split it, \u20b9800 each (green... or is it?). A made-up example, general education only.\nComment a money red flag you've seen, and follow RXT for better financial health.\n#RXT #FinancialHealth #RedFlagGreenFlag #MoneyHabits #Budgeting\n\nEducational content only. This is not personalised financial advice.",
   "cover_ms": 1400,
   "render": {
     "duration": 24.0,
@@ -47,5 +47,5 @@
     "model": "opus"
   },
   "run_id": "50744445803",
-  "posted": false
+  "posted": true
 }
