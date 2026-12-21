@@ -71,7 +71,7 @@
     h1.appendChild(sr);
     h1.classList.add("mag");
     return { h1: h1, text: text, size: 100, chars: spans.map(function (el) {
-      return { el: el, cx: 0, cy: 0, x: 0, y: 0, vx: 0, vy: 0, s: 1, vs: 0, r: 0, vr: 0, m: 0, hold: 0, shown: "" };
+      return { el: el, w: 0, cx: 0, cy: 0, x: 0, y: 0, vx: 0, vy: 0, s: 1, vs: 0, r: 0, vr: 0, m: 0, hold: 0, shown: "" };
     }) };
   }
 
@@ -82,6 +82,7 @@
     cur.chars.forEach(function (c) {
       c.cx = c.el.offsetLeft + c.el.offsetWidth / 2;
       c.cy = c.el.offsetTop + c.el.offsetHeight / 2;
+      c.w = c.el.offsetWidth;
     });
   }
 
@@ -137,6 +138,9 @@
           tx = dx * PULL_X * f; ty = dy * PULL_Y * f;
           var len = Math.sqrt(tx * tx + ty * ty);
           if (len > max) { tx *= max / len; ty *= max / len; }
+          // a narrow letter (an i, or the italic words) moves less sideways, so neighbours never run together
+          var side = c.w * 0.24;
+          if (tx > side) tx = side; else if (tx < -side) tx = -side;
           ts = 1 + GROW * f;
           tr = Math.max(-1, Math.min(1, dx / reach)) * TIP * f;
         }
