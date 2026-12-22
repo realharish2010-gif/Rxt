@@ -9,3 +9,7 @@ posts/**/stills/
 reel3d/samples/**/stills/
 posts/**/review/
 reel3d/samples/**/review/
+
+# written in the working folder by a test render
+/film.json
+/opening.json

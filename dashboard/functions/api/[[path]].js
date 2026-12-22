@@ -12,8 +12,8 @@ import {
 import { clearTrigger, markTriggered, recent, record, recentlyTriggered } from "../../lib/audit.js";
 
 // helpers every Reel needs whatever the dashboard says (the money-claims rules and the shared
-// cinematography helper; styles.REQUIRED)
-const REQUIRED_HELPERS = ["rxt-rules", "cinematography"];
+// cinematography and set library helpers; styles.REQUIRED)
+const REQUIRED_HELPERS = ["rxt-rules", "cinematography", "set-library"];
 
 const SLOTS = ["next", "morning", "midday", "evening"]; // the choices calendar.yml accepts
 const FORMATS = ["auto", "reel", "carousel"];

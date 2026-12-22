@@ -21,6 +21,7 @@ import inspect, math, random, zlib
 import bpy, bmesh
 from mathutils import Vector, Matrix, Euler
 import kit
+import setlib as L                    # scanned objects and photographed surfaces
 
 try:                                     # the style's own batch (with its chamfered edges)
     import real as _style
@@ -139,31 +140,17 @@ def _picture(rng, kind):
 
 
 def _carton(loc, size, rz, rng, col=None):
-    """A cardboard carton with a strip of packing tape over the top."""
-    x, y, z = loc; w, d, h = size
-    B.box(loc, size, _card(col or rng.choice(["A9875A", "B89668", "9C7A4E"])), rz=rz)
-    B.box((x, y, z + h / 2 + 0.002), (w * 1.002, 0.06, 0.004), _m("C8B48A", 0.35), rz=rz)
+    """A real cardboard carton, scuffed and taped."""
+    o = L.prop("cardboard_box_01", (loc[0], loc[1], loc[2] - size[2] / 2), rz + rng.choice((0, math.pi)))
+    w, d, h = L.size("cardboard_box_01")
+    o.scale = (size[0] / w, size[1] / d, size[2] / h)
 
 
 def _crate(P, z, s, rz, rng):
-    """A slatted wooden crate (posts and slats with gaps, not a solid box)."""
-    wd = _m(rng.choice(["9C7A4E", "8A6A42", "A88A5E"]), 0.8, bump=0.12)
-    w, d, h = 0.6 * s, 0.45 * s, 0.4 * s
-    for a in (-1, 1):
-        for b in (-1, 1):
-            B.box(P(a * (w / 2 - 0.02 * s), b * (d / 2 - 0.02 * s), z + h / 2), (0.04 * s, 0.04 * s, h), wd, rz=rz)
-    for k in range(3):
-        zz = z + (0.07 + k * 0.13) * s
-        for b in (-1, 1):
-            B.box(P(0, b * d / 2, zz), (w, 0.015 * s, 0.09 * s), wd, rz=rz)
-        for a in (-1, 1):
-            B.box(P(a * w / 2, 0, zz), (0.015 * s, d, 0.09 * s), wd, rz=rz)
-    B.box(P(0, 0, z + 0.01 * s), (w * 0.95, d * 0.95, 0.02 * s), wd, rz=rz)
-    if rng.random() < 0.7:                                  # something in it: produce, bottles, rags
-        c = rng.choice(["C0392B", "D17F2E", "3C8D5A", "E3C16F"])
-        for k in range(rng.randint(4, 8)):
-            _ball(P(rng.uniform(-w / 3, w / 3), rng.uniform(-d / 3, d / 3), z + h * 0.8), 0.06 * s, _m(c, 0.5), 1)
-    return h
+    """A real wooden or plastic crate, about 0.6 m wide at s=1; returns its height."""
+    mid = rng.choice(["wooden_crate_01", "wooden_crate_02", "plastic_crate_02"]); k = 0.6 * s / L.size(mid)[0]
+    L.prop(mid, P(0, 0, z), rz, k)
+    return L.size(mid)[2] * k
 
 
 def _bag(x, y, z, rz, col, rng, s=1.0):
@@ -198,33 +185,19 @@ def _frame(loc, rz):
 
 # ------------------------------------------------------------------ small things (the vocabulary)
 def _item(P, x, z, depth, kind, rng, rz, room=0.3):
-    """One thing standing on a surface at local (x, depth, z): returns its width."""
-    pick = rng.random()
-    col = _pick(kind, rng)
-    if kind in ("kitchen", "shop") and pick < 0.45:                       # jars, tins, bottles
-        r = rng.uniform(0.035, 0.07); h = rng.uniform(0.08, 0.24)
-        metal = kind == "kitchen" and rng.random() < 0.5
-        _cyl(P(x + r, depth, z + h / 2), r, h, _m("B8BCC0" if metal else col, 0.3 if metal else 0.5, 0.9 if metal else 0.0), 10)
-        _cyl(P(x + r, depth, z + h + 0.01), r * 0.9, 0.02, _m(_pick(kind, rng), 0.5), 10)
-        return 2 * r + 0.02
-    if kind in ("office", "home", "studio") and pick < 0.5:              # a row of books / files
+    """One real thing standing on a surface at local (x, depth, z): returns its width."""
+    if kind in ("office", "home", "studio") and rng.random() < 0.35:      # a row of books / files
         w = 0
-        for k in range(rng.randint(3, 8)):
-            t = rng.uniform(0.025, 0.06); h = rng.uniform(0.18, 0.3)
-            lean = rng.uniform(-0.12, 0.12) if k == 0 else 0
-            B.box(P(x + w + t / 2, depth, z + h / 2), (t, rng.uniform(0.15, 0.22), h), _m(_pick(kind, rng), 0.7), rz=rz, rot=(0, lean, rz))
-            w += t + 0.004
-        return w + 0.02
-    if kind == "garage" and pick < 0.5:                                    # paint tins, oil cans
-        r = rng.uniform(0.06, 0.1); h = rng.uniform(0.1, 0.22)
-        _cyl(P(x + r, depth, z + h / 2), r, h, _m(col, 0.45, 0.6), 12)
-        return 2 * r + 0.02
-    # a box / packet / small appliance
-    w = rng.uniform(0.1, 0.3); h = rng.uniform(0.08, min(0.3, room)); d = rng.uniform(0.12, 0.25)
-    B.box(P(x + w / 2, depth, z + h / 2), (w, d, h), _card() if rng.random() < 0.35 else _m(col, 0.75), rz=rz)
-    if rng.random() < 0.5:
-        B.box(P(x + w / 2, depth - d / 2 - 0.001, z + h * 0.6), (w * 0.7, 0.004, h * 0.3), _m("E8E2D0", 0.8), rz=rz)   # label
-    return w + rng.uniform(0.01, 0.05)
+        for k in range(rng.randint(4, 9)):
+            t = rng.uniform(0.02, 0.05); h = min(rng.uniform(0.18, 0.28), room)
+            cloth = L.surface("rough_linen", 0.35, tint=_pick(kind, rng), relief=0.6, coords="object")
+            B.box(P(x + w + t / 2, depth, z + h / 2), (t, rng.uniform(0.15, 0.2), h), cloth, rot=(0, rng.uniform(-0.1, 0.1) if k == 0 else 0, rz))
+            w += t + 0.003
+        return w + 0.03
+    mid = rng.choice(L.SHELF_FILL.get(kind, L.SHELF_FILL["shop"]))
+    w0, d0, h0 = L.size(mid); k = min(1.15, room * rng.uniform(0.7, 0.95) / h0, 0.32 / d0, 0.5 / w0)
+    L.prop(mid, P(x + w0 * k / 2, depth, z), rz + rng.uniform(-0.2, 0.2), k)
+    return w0 * k + rng.uniform(0.01, 0.05)
 
 
 def shelves(loc, kind="home", w=1.2, h=1.9, d=0.36, rz=0.0, levels=None, fill=0.85, seed=None, wood=None):
@@ -234,7 +207,7 @@ def shelves(loc, kind="home", w=1.2, h=1.9, d=0.36, rz=0.0, levels=None, fill=0.
     levels = levels or max(3, round(h / 0.42))
     frame_col = wood or {"garage": "4A4F55", "office": "8A8F96", "shop": "7A5A3A", "kitchen": "B8BCC0"}.get(kind, "6B4226")
     metal = kind in ("garage", "office", "kitchen")
-    fm = _m(frame_col, 0.4 if metal else 0.55, 0.8 if metal else 0.0)
+    fm = L.surface("green_metal_rust", 1.1, tint=frame_col, keep=0.3) if metal else L.surface("wood_table_worn", 1.2, tint=frame_col, keep=0.5)
     for s in (-1, 1):
         B.box(P(s * w / 2, 0, h / 2), (0.03, d, h), fm, rz=rz)
     B.box(P(0, d / 2 - 0.01, h / 2), (w, 0.015, h), _m("3A3530", 0.8), rz=rz)                    # back panel
@@ -292,50 +265,90 @@ def wall(x0, x1, y, kind="home", z0=0.3, z1=2.6, facing=-1, density=1.0, seed=No
         for j in range(3):
             B.box((sx - 0.08 + j * 0.08, y + off * 2.2, 1.25), (0.035, 0.01, 0.06), dark)
         B.box((sx, y + off, (1.34 + zc) / 2), (0.02, 0.025, zc - 1.34), _m("E6E1D3", 0.5))
-    n = int(W * 1.6 * density)
+    side_ = isinstance(B, _Side)                                              # where a real object hangs on this wall, and how it is turned
+    rz = (math.pi / 2 * facing) if side_ else (0.0 if facing < 0 else math.pi)
+
+    def at(x, out, z):
+        return (y + facing * out, x, z) if side_ else (x, y + facing * out, z)
     taken = []
-    for k in range(n):
-        for _ in range(8):
-            fw, fh = rng.uniform(0.2, 0.7), rng.uniform(0.18, 0.6)
-            cx, cz = rng.uniform(x0 + fw, x1 - fw), rng.uniform(z0 + 0.7, z1 - 0.4)
+
+    def spot(fw, fh, lo=z0 + 0.7, hi=z1 - 0.35):
+        for _ in range(12):
+            if x1 - x0 < fw + 0.1:
+                return None
+            cx, cz = rng.uniform(x0 + fw / 2, x1 - fw / 2), rng.uniform(lo, max(lo, hi))
             if all(abs(cx - a) > (fw + b) / 2 + 0.05 or abs(cz - c) > (fh + d) / 2 + 0.05 for a, c, b, d in taken):
-                break
-        else:
-            continue
-        taken.append((cx, cz, fw, fh))
+                taken.append((cx, cz, fw, fh)); return cx, cz
+        return None
+
+    def hang(mid, s=1.0, **kw):
+        w0, d0, h0 = L.size(mid)
+        q = spot(w0 * s, h0 * s, **kw)
+        if q:
+            L.prop(mid, at(q[0], d0 * s / 2 + 0.004, q[1] - h0 * s / 2), rz, s)
+        return q
+    if kind in ("home", "office", "kitchen", "shop") and rng.random() < 0.85:
+        hang("wall_clock" if rng.random() < 0.75 else "vintage_telephone_wall_clock", lo=z1 - 0.5, hi=z1 - 0.3)
+    if kind == "garage" or kind == "street":
+        hang(rng.choice(["power_box_01", "utility_box_02", "security_camera_01"]), lo=1.5, hi=2.0)
+        hang("industrial_wall_lamp", 1.2, lo=z1 - 0.4, hi=z1)
+        if rng.random() < 0.5:
+            hang("garden_hose_wall_mounted_01", lo=1.0, hi=1.3)
+    for k in range(max(1, int(W * 1.3 * density))):
         t = rng.random()
-        if kind in ("office", "shop", "garage", "street") and t < 0.5:     # notices, a pinboard, posters (no text)
-            B.box((cx, y + off, cz), (fw, 0.02, fh), _m(rng.choice(["C9A27A", "D9CFC0", "E8E2D0"]), 0.9))
-            for j in range(rng.randint(2, 6)):
-                pw, ph = rng.uniform(0.06, 0.18), rng.uniform(0.08, 0.2)
-                B.box((cx + rng.uniform(-fw / 2 + pw / 2, fw / 2 - pw / 2), y + off * 2, cz + rng.uniform(-fh / 2 + ph / 2, fh / 2 - ph / 2)),
-                      (pw, 0.004, ph), _m(rng.choice(["F5F1E6", "E8E2D0", "E89A9A", "9ACBE6"]), 0.8))
-        elif t < 0.75:                                                       # a framed picture / mirror (blank)
-            B.box((cx, y + off, cz), (fw + 0.05, 0.03, fh + 0.05), _m(rng.choice(["2A211B", "8A7F6A", "F4F1EA"]), 0.5))
-            if rng.random() < 0.8:                                           # a picture: a painting / family photo
-                B.box((cx, y + off * 1.6, cz), (fw * 0.97, 0.01, fh * 0.97), _m("EDE6D6", 0.8))   # the mount
-                B.box((cx, y + off * 2.0, cz), (fw * 0.82, 0.01, fh * 0.82), _picture(rng, kind))
-            else:                                                            # a mirror
-                B.box((cx, y + off * 1.8, cz), (fw, 0.01, fh), _m("B8BCC0", 0.04, 1.0))
-        elif t < 0.88:                                                       # a small wall shelf with things
-            B.box((cx, y + off * 6, cz), (fw + 0.2, 0.2, 0.025), _m("6B4226", 0.55))
-            P = _frame((cx, y + off * 6, cz + 0.013), 0.0)
-            x = -fw / 2
-            while x < fw / 2:
-                x += _item(P, x, 0, 0, kind, rng, 0.0, room=0.25)
-        else:                                                                # hooks with a bag / jacket / keys
-            for j in range(rng.randint(2, 4)):
-                hx = cx - fw / 2 + j * 0.18
-                _cyl((hx, y + off * 3, cz + 0.1), 0.012, 0.08, dark, 6, rot=(math.pi / 2, 0, 0))
-                if rng.random() < 0.7:
-                    B.box((hx, y + off * 5, cz - 0.12), (0.16, 0.06, 0.3), _fab(_pick(kind, rng)), bev=0.03, rot=(0, rng.uniform(-0.1, 0.1), 0))
-    if kind in ("home", "office", "kitchen") and rng.random() < 0.8:          # a clock and a calendar (no numbers)
-        cx = rng.uniform(x0 + 0.4, x1 - 0.4)
-        _cyl((cx, y + off, z1 - 0.15), 0.15, 0.04, _m("F5F1E6", 0.4), 20, rot=(math.pi / 2, 0, 0))
-        B.box((cx, y + off * 2.5, z1 - 0.12), (0.012, 0.005, 0.09), dark)
+        if kind in ("office", "shop", "garage", "street") and t < 0.4:     # a pinboard thick with notes and photos (no text)
+            fw, fh = rng.uniform(0.5, 0.95), rng.uniform(0.4, 0.65); q = spot(fw, fh)
+            if not q:
+                continue
+            cx, cz = q
+            B.box((cx, y + off, cz), (fw + 0.05, 0.03, fh + 0.05), L.surface("dark_wood", 0.8))
+            B.box((cx, y + off * 1.8, cz), (fw, 0.01, fh), L.surface("rough_linen", 0.5, tint="B98A5A", relief=1.4))
+            for j in range(rng.randint(6, 13)):
+                pw, ph = rng.uniform(0.07, 0.16), rng.uniform(0.09, 0.19)
+                B.box((cx + rng.uniform(-fw / 2 + pw / 2, fw / 2 - pw / 2), y + off * (2.2 + j * 0.05), cz + rng.uniform(-fh / 2 + ph / 2, fh / 2 - ph / 2)),
+                      (pw, 0.003, ph), _picture(rng, kind) if rng.random() < 0.3 else _m(rng.choice(["F5F1E6", "E8E2D0", "E8D9A0", "9ACBE6"]), 0.85), rot=(0, rng.uniform(-0.12, 0.12), 0))
+        elif t < 0.75:                                                       # real framed pictures, a mirror
+            mid = rng.choice(["hanging_picture_frame_01", "hanging_picture_frame_02", "hanging_picture_frame_03", "fancy_picture_frame_01", "fancy_picture_frame_02"]
+                             + (["ornate_mirror_01"] if kind == "home" else []))
+            hang(mid, min(1.3, rng.uniform(0.35, 0.75) / L.size(mid)[2]))
+        elif t < 0.9:                                                       # a wall shelf with things on it
+            fw = rng.uniform(0.5, 1.0); q = spot(fw, 0.4)
+            if q:
+                wood_ = L.surface("wood_table_worn", 1.2)
+                B.box((q[0], y + facing * 0.12, q[1] - 0.2), (fw, 0.22, 0.03), wood_)
+                PP = lambda a, b, c: at(q[0] + (a if rz == 0 or (side_ and facing > 0) else -a), 0.12 - b, q[1] - 0.185 + c)
+                x = -fw / 2 + 0.03
+                while x < fw / 2 - 0.12:
+                    mid = rng.choice(L.SHELF_FILL.get(kind, L.SHELF_FILL["shop"])); w0, d0, h0 = L.size(mid)
+                    k_ = min(1.0, 0.3 / h0, 0.2 / d0, 0.4 / w0)
+                    if x + w0 * k_ < fw / 2:
+                        L.prop(mid, PP(x + w0 * k_ / 2, 0, 0), rz + rng.uniform(-0.2, 0.2), k_)
+                    x += w0 * k_ + rng.uniform(0.02, 0.06)
+        else:                                                                # hooks with bags and jackets
+            q = spot(0.6, 0.5, lo=1.4, hi=1.7)
+            if q:
+                B.box((q[0], y + off, q[1] + 0.12), (0.6, 0.03, 0.07), L.surface("dark_wood", 0.8))
+                for j in range(3):
+                    _cyl((q[0] - 0.2 + j * 0.2, y + off * 3, q[1] + 0.1), 0.01, 0.08, dark, 6, rot=(math.pi / 2, 0, 0))
+                    if rng.random() < 0.75:
+                        B.box((q[0] - 0.2 + j * 0.2, y + off * 5, q[1] - 0.12), (0.17, 0.07, 0.38), _fab(_pick(kind, rng)), bev=0.03, rot=(0, rng.uniform(-0.1, 0.1), 0))
     if kind in ("garage", "street", "kitchen"):                                # exposed pipe down the wall
         px = rng.uniform(x0 + 0.2, x1 - 0.2)
-        _cyl((px, y + off * 4, (z1 + 0.05) / 2), 0.04, z1, _m("6F7579", 0.4, 0.8), 10)
+        _cyl((px, y + off * 4, (z1 + 0.05) / 2), 0.04, z1, L.surface("green_metal_rust", 0.8, tint="6F7579", keep=0.4), 10)
+
+
+FLOOR = {                                                                      # what stands about on this kind of floor
+    "home": ["wicker_basket_01", "wooden_stool_01", "potted_plant_01", "vintage_suitcase", "Ottoman_01", "brass_pot_01", "wooden_bucket_01",
+             "book_encyclopedia_set_01", "potted_plant_02", "side_table_01", "ceramic_vase_01", "football"],
+    "kitchen": ["small_lpg_tank", "wooden_bucket_01", "plastic_bottle_gallon", "wicker_basket_02", "brass_pot_01", "plastic_container",
+                "metal_stool_01", "pot_enamel_01", "plastic_crate_02", "jug_01"],
+    "office": ["metal_trash_can", "cardboard_box_01", "binder_notebook", "cardboard_box_01", "potted_plant_02", "SchoolChair_01", "book_encyclopedia_set_01"],
+    "shop": ["cardboard_box_01", "wooden_crate_01", "plastic_crate_02", "wicker_basket_02", "oil_tin", "hand_truck", "wicker_basket_01", "metal_stool_01"],
+    "garage": ["old_tyre", "metal_jerrycan", "metal_toolbox", "oil_tin", "Barrel_01", "wooden_crate_01", "metal_tool_chest", "wooden_bucket_01"],
+    "studio": ["flood_lights", "boombox", "cardboard_box_01", "bar_chair_round_01", "vintage_suitcase", "Television_01", "metal_toolbox"],
+    "street": ["wooden_crate_01", "wooden_crate_02", "plastic_crate_02", "trashbag", "Barrel_01", "cardboard_box_01", "metal_trash_can",
+               "plastic_monobloc_chair_01", "old_tyre", "planter_pot_clay", "wooden_bucket_01"],
+}
 
 
 def floor(area, kind="home", n=None, keep=(), seed=None):
@@ -343,47 +356,25 @@ def floor(area, kind="home", n=None, keep=(), seed=None):
     marks and walking path). Bags, boxes, crates, slippers, buckets, a stool, a stack of newspapers..."""
     x0, x1, y0, y1 = area
     rng = random.Random(_seed(seed, (area, kind)))
-    n = n if n is not None else int((x1 - x0) * (y1 - y0) * 0.7)
+    n = n if n is not None else int((x1 - x0) * (y1 - y0) * 0.5)
+    done = list(keep)
     for k in range(n):
-        for _ in range(10):
+        mid = rng.choice(FLOOR.get(kind, FLOOR["home"])); w, d, h = L.size(mid)
+        s = min(1.0, 0.95 / max(w, d), 1.3 / h); r = max(w, d) * s * 0.55
+        for _ in range(16):
             x, y = rng.uniform(x0, x1), rng.uniform(y0, y1)
-            if all(math.hypot(x - a, y - b) > r + FOOT for a, b, r in keep):
+            if all(math.hypot(x - a, y - b) > r + c for a, b, c in done):
                 break
         else:
             continue
-        rz = rng.uniform(-0.6, 0.6)
-        t = rng.random()
-        col = _pick(kind, rng)
-        if kind == "garage" and t < 0.3:                                   # a tyre lying flat, a tool box
-            _cyl((x, y, 0.1), 0.32, 0.2, _m("1A1A1A", 0.85), 16)
-        elif kind in ("shop", "garage", "street") and t < 0.55:            # crates / cartons, stacked
-            h = 0
-            for j in range(rng.randint(1, 3)):
-                s = rng.uniform(0.35, 0.55)
-                if rng.random() < 0.6:
-                    _carton((x + rng.uniform(-0.04, 0.04), y, h + s * 0.35), (s, s * 0.8, s * 0.7), rz + rng.uniform(-0.15, 0.15), rng)
-                    h += s * 0.7
-                else:
-                    h += _crate(_frame((x, y, 0), rz), h, s / 0.6, rz, rng)
-        elif kind in ("home", "kitchen") and t < 0.35:                      # a bucket / a steel pot / slippers
-            if rng.random() < 0.5:
-                _cyl((x, y, 0.15), 0.17, 0.3, _m(col, 0.5), 14, r2=0.14)
-            else:
-                for j in (-1, 1):
-                    B.box((x + j * 0.06, y, 0.02), (0.1, 0.26, 0.03), _m(col, 0.7), rz=rz)
-        elif t < 0.7:                                                       # a bag / a bundle / a basket
-            _bag(x, y, 0, rz, col, rng)
-        elif t < 0.85 and kind in ("home", "office", "studio"):             # a stool / a small side table
-            _cyl((x, y, 0.42), 0.18, 0.04, _m("6B4226", 0.5), 16)
-            for j in range(3):
-                a = j * 2.1
-                _cyl((x + math.cos(a) * 0.12, y + math.sin(a) * 0.12, 0.2), 0.015, 0.4, _m("2B2B2E", 0.4, 0.7), 6)
-        else:                                                               # a stack of paper / newspapers
-            h = 0
-            for j in range(rng.randint(3, 9)):
-                B.box((x + rng.uniform(-0.02, 0.02), y, h + 0.006), (0.4, 0.3, 0.012), _m(rng.choice(["E8E2D0", "D9CFC0", "CFC6B0"]), 0.9),
-                      rz=rz + rng.uniform(-0.1, 0.1))
-                h += 0.012
+        done.append((x, y, r)); rz = rng.uniform(-0.7, 0.7)
+        L.prop(mid, (x, y, 0), rz, s)
+        if mid in ("cardboard_box_01", "wooden_crate_01", "wooden_crate_02", "plastic_crate_02"):    # stacked
+            for j in range(rng.randint(0, 2)):
+                s2 = s * rng.uniform(0.85, 1.0)
+                L.prop(mid, (x + rng.uniform(-0.03, 0.03), y + rng.uniform(-0.03, 0.03), h * s * (j + 1)), rz + rng.uniform(-0.25, 0.25), s2)
+        elif kind in ("home", "office") and rng.random() < 0.3:                 # a bag left beside it
+            _bag(x + r * 0.9, y - r * 0.4, 0, rz, _pick(kind, rng), rng)
 
 
 def overhead(x0, x1, y, z, kind="bulbs", n=None, sag=0.35, y1=None, seed=None):
@@ -461,18 +452,11 @@ def near(loc, kind="plant", rz=0.0, s=1.0, seed=None):
     rng = random.Random(_seed(seed, (loc, kind)))
     P = _frame(loc, rz)
     if kind == "plant":
-        _cyl(P(0, 0, 0.22 * s), 0.2 * s, 0.44 * s, _m("A0522D", 0.8), 14, r2=0.15 * s)
-        lm = _m("3F7F3A", 0.5)
-        for k in range(26):
-            a = rng.uniform(0, 6.28); r = rng.uniform(0.0, 0.35) * s; h = rng.uniform(0.45, 1.3) * s
-            _ball(P(math.cos(a) * r, math.sin(a) * r, h), 0.1 * s, lm, 1, squash=(1.0, 0.35, 0.8))
+        L.prop(rng.choice(["pachira_aquatica_01", "potted_plant_02", "potted_plant_01"]), P(0, 0, 0), rz + rng.uniform(0, 6), h=1.25 * s)
     elif kind == "chair":
-        wm = _m("5A3A22", 0.5)
-        B.box(P(0, 0, 0.75 * s), (0.5 * s, 0.05 * s, 0.6 * s), wm, rz=rz)
-        for a in (-0.22, 0.22):
-            B.box(P(a * s, 0, 0.45 * s), (0.05 * s, 0.05 * s, 0.9 * s), wm, rz=rz)
+        L.prop(rng.choice(["painted_wooden_chair_01", "dining_chair_02"]), P(0, 0, 0), rz, h=1.0 * s)
     elif kind == "railing":
-        mm = _m("2B2B2E", 0.4, 0.7)
+        mm = L.surface("green_metal_rust", 0.9, tint="3A3A3E", keep=0.5)
         B.box(P(0, 0, 1.0 * s), (2.4 * s, 0.05, 0.05), mm, rz=rz)
         for k in range(9):
             B.box(P((-1.2 + k * 0.3) * s, 0, 0.5 * s), (0.025, 0.025, 1.0 * s), mm, rz=rz)

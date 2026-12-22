@@ -11,6 +11,7 @@ SKILL = os.environ.get("STYLE_SKILL", os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, SKILL)
 import math
 import kit, real, render, film, dress
+import setlib as L
 from buddy import Buddy
 from typography import Overlay
 
@@ -18,7 +19,7 @@ FRAMES = 600            # round(duration * 30)
 F = film.Director.frame # seconds -> frame
 kit.reset(seed=11)      # change the seed per Reel for a different layout
 S = render.setup(frames=FRAMES)
-real.look(exposure=-0.3)   # full-colour film grade: teal shadows, amber highlights, halation, grain
+real.look(exposure=0.0)   # full-colour film grade: teal shadows, amber highlights, halation, grain
 D = film.Director(S, FRAMES)
 
 
@@ -26,37 +27,27 @@ def hero(**kw):         # the same buddy in every place: same arguments every ti
     return Buddy(scale=0.62, seed=3, **kw)
 
 
-# --- PLACE 1 (a real place the story starts in; the living room is one example) ---
-with D.place("home", exposure=-0.3, bounds=((-3.2, -3.9, 0), (3.2, 5.9, 3.05))):   # stay inside the walls
-    kit.night_sky(top="1A2238", mid="3A3A55", horizon="C9875E", strength=0.4, light=0.08)
-    real.room(frames=FRAMES, tube=False, lamp_power=420)
-    real.dining_edge((1.55, 0.7, 0), rz=0.3)     # out-of-focus foreground for depth
+# --- PLACE 1 (a real place the story starts in; a furnished morning living room is one example) ---
+with D.place("home", exposure=0.0, bounds=((-3.2, -3.9, 0), (3.2, 5.8, 3.05))):   # stay inside the walls
+    real.room(frames=FRAMES, dusk=False, tube=False, lamp_power=25)   # morning: a hard sun shaft across the floor
+    real.dining_edge((2.45, -0.7, 0), rz=0.3)     # out-of-focus foreground for depth
     real.B.flush("fg")
-    # production design (dress.py): this family's things on the walls and floor, a shelf, a plant by the lens
-    dress.wall(-3.2, -0.9, 5.88, "home", seed=2)
-    dress.wall(-2.5, 4.5, 3.18, "home", facing=-1, side=True, seed=3)     # the right wall (x = 3.18, facing in)
-    dress.shelves((-3.0, 1.2, 0), "home", w=1.0, h=1.8, rz=math.pi / 2, seed=4)   # against the left wall
-    dress.floor((-2.8, 2.8, -3.0, 5.4), "home", n=10, keep=[(-0.9, 3.5, 1.1), (-1.5, 3.2, 1.0), (1.55, 0.7, 1.0)], seed=5)
-    dress.near((-2.2, -1.2, 0), "plant", s=1.1)
-    dress.flush("home_dressing")
-    real.lights(hero=(-0.9, 3.5, 0.9), power=0.5)
-    b1 = hero(loc=(-0.9, 3.5, 0), rz=0.4)
+    # the story's own things: find them in the set library (reel_helpers/set-library/SKILL.md)
+    L.prop("vintage_suitcase", (-1.55, 3.7, 0), rz=0.5)
+    L.prop("cardboard_box_01", (1.75, 3.9, 0), rz=-0.3)
+    real.lights(hero=(0.2, 2.6, 0.9), power=0.42)
+    b1 = hero(loc=(0.1, 2.6, 0), rz=0.1)
     b1.pose(1, FRAMES, bob=0.6, lean=0.2)
     b1.mood("worried", 1)
     b1.finish(FRAMES)
 
-# --- PLACE 2 (where the story moves next: a genuinely different location) ---
-with D.place("lane", exposure=-0.5, bounds=((-3.2, -6, 0), (3.2, 40, 18))):
-    kit.night_sky(top="0B1020", mid="1A2238", horizon="4A3A5A", strength=0.5, light=0.06)
-    real.alley(frames=FRAMES, depth=40, lamps=1, clutter=0.8)
-    # the lane is lived in: washing and bulbs strung across, crates by a door, the city beyond its end
-    dress.overhead(-3.2, 3.2, 6.0, 4.2, "washing", sag=0.4)
-    dress.overhead(-3.2, 3.2, 11.0, 5.0, "bulbs", y1=12.5, sag=0.6)
-    dress.floor((-3.0, 3.0, 3.5, 20), "street", n=10, keep=[(0.3, 1.5, 1.2), (-0.4, 2.6, 1.0)], seed=8)
+# --- PLACE 2 (where the story moves next: a genuinely different location, time of day and light) ---
+with D.place("lane", exposure=0.0, bounds=((-3.0, -6, 0), (3.0, 40, 18))):
+    real.alley(frames=FRAMES, day=False, lamps=2)   # after the rain, shops lit; day=True is a sunny morning lane
+    dress.overhead(-3.2, 3.2, 9.0, 5.0, "bulbs", y1=10.5, sag=0.6)
     dress.near((2.1, -1.8, 0), "crates", rz=0.3)
-    dress.backdrop(40, width=50, rows=2, seed=9)
     dress.flush("lane_dressing")
-    real.lights(hero=(0.3, 1.5, 0.9), power=0.6)
+    real.lights(hero=(0.3, 1.5, 0.9), power=0.3)
     b2 = hero(loc=(0.3, 1.5, 0), rz=-0.2)
     b2.walk_to(F(10), F(13), (-0.4, 2.6)); b2.pose(F(10), F(13), walk=1.0); b2.pose(F(13), FRAMES, bob=0.8)
     b2.mood("determined", 1)

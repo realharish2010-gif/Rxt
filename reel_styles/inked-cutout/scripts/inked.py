@@ -16,11 +16,12 @@ standing in them, detailed vehicles, and the 3D effects (tyre smoke, skid marks,
 Everything is computed from the frame number with fixed seeds (any frame renders the same on any machine).
 """
 import os, math, random, zlib, json, tempfile
-import bpy
+import bpy, bmesh
 import numpy as np
-from mathutils import Vector
+from mathutils import Vector, Matrix, Euler
 import kit, render
 import cutout as CUT
+import setlib as SL                    # scanned objects and photographed surfaces, repainted by hand for this style
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ASSETS = os.path.join(HERE, "..", "assets")
@@ -67,7 +68,7 @@ def opening():
 
 
 # ------------------------------------------------------------------ look
-def look(samples=24):
+def look(samples=20):
     """Grade (lifted blue-violet shadows, cream-gold highlights, soft vignette), bloom on practicals,
     no grain; captions with a 3 px black outline and a soft drop shadow, never graded."""
     S = bpy.context.scene
@@ -149,10 +150,16 @@ def _noise_mat(name, col, rough, metal=0.0, var=0.06, scale=3.0, coat=0.0, emit=
 
 
 def paint(col, rough=0.62):        return _noise_mat(f"paint_{col}", col, rough, var=0.065)
-def plaster(col="EEDDBB"):         return _noise_mat(f"plaster_{col}", col, 0.86, var=0.07, scale=1.2)
-def dark_wood(col="5A2A22"):       return _noise_mat(f"dwood_{col}", col, 0.68, var=0.06, scale=4)
+def plaster(col="EEDDBB"):
+    """Hand-painted plaster: soft brush patches and trowel marks in this colour."""
+    return SL.surface("beige_wall_001", 2.2, tint=col.lstrip("#"), relief=1.6, coords="object", name=f"plaster_{col}")
+def dark_wood(col="5A2A22"):
+    """Painted timber with a brushed grain."""
+    return SL.surface("wood_table_worn", 1.3, tint=col.lstrip("#"), keep=0.35, relief=1.6, coords="object", name=f"dwood_{col}")
+def stone(col="B8A592"):           return SL.surface("stone_block_wall", 1.6, tint=col.lstrip("#"), keep=0.35, relief=2.0, coords="object", name=f"stone_{col}")
+def brick(col="B5653F"):           return SL.surface("red_brick_03", 1.4, tint=col.lstrip("#"), keep=0.35, relief=2.0, coords="object", name=f"inkbrick_{col}")
 def foliage(col="5E9A3E"):         return _noise_mat(f"leaf_{col}", col, 0.65, var=0.12, scale=2.5, sss=0.15)
-def fabric(col="B5283A"):          return _noise_mat(f"fab_{col}", col, 0.58, var=0.05)
+def fabric(col="B5283A"):          return SL.surface("rough_linen", 0.7, tint=col.lstrip("#"), relief=2.0, sheen=0.5, coords="object", name=f"fab_{col}")
 def gold():                        return _noise_mat("gold", "E7BB83", 0.3, metal=1.0, var=0.03)
 def chrome():                      return _noise_mat("chrome", "ECECF2", 0.1, metal=1.0, var=0.0)
 def ceramic(col="F6F2EA"):         return _noise_mat(f"ceramic_{col}", col, 0.2, var=0.02, coat=0.5)
@@ -167,10 +174,7 @@ def skin(col="F2B8A8"):            return _noise_mat(f"skin_{col}", col, 0.5, va
 # ------------------------------------------------------------------ geometry (chunky, bevelled)
 def box(loc, size, m, rz=0.0, bevel=0.03, seg=3, rot=None):
     """A bevelled box: bevel width = bevel x its smallest side (spec: 2-4%), 2-3 segments."""
-    bpy.ops.mesh.primitive_cube_add(location=loc, rotation=rot or (0, 0, rz))
-    o = bpy.context.object
-    o.scale = (size[0] / 2, size[1] / 2, size[2] / 2)
-    bpy.ops.object.transform_apply(scale=True)
+    o = kit._new("Cube", lambda bm: bmesh.ops.create_cube(bm, size=1, matrix=Matrix.Diagonal((*size, 1)), calc_uvs=True), loc, rot or (0, 0, rz))
     md = o.modifiers.new("bev", "BEVEL"); md.width = max(0.004, bevel * min(size)); md.segments = seg
     md.limit_method = "ANGLE"
     o.data.materials.append(m)
@@ -180,19 +184,16 @@ def box(loc, size, m, rz=0.0, bevel=0.03, seg=3, rot=None):
 
 
 def ball(loc, r, m, scale=(1, 1, 1), sub=3):
-    bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=sub, radius=r, location=loc)
-    o = bpy.context.object; o.scale = scale
-    o.data.materials.append(m); bpy.ops.object.shade_smooth()
-    return o
+    o = kit._new("Icosphere", lambda bm: bmesh.ops.create_icosphere(bm, subdivisions=sub, radius=r, calc_uvs=True), loc)
+    o.scale = scale
+    return kit._finish(o, m, smooth=True)
 
 
 def cyl(loc, r, d, m, verts=32, rot=(0, 0, 0), bevel=0.25):
-    bpy.ops.mesh.primitive_cylinder_add(vertices=verts, radius=r, depth=d, location=loc, rotation=rot)
-    o = bpy.context.object
+    o = kit._new("Cylinder", lambda bm: bmesh.ops.create_cone(bm, cap_ends=True, segments=verts, radius1=r, radius2=r, depth=d, calc_uvs=True), loc, rot)
     if bevel:
         md = o.modifiers.new("bev", "BEVEL"); md.width = min(r, d) * bevel; md.segments = 3; md.limit_method = "ANGLE"
-    o.data.materials.append(m); bpy.ops.object.shade_smooth()
-    return o
+    return kit._finish(o, m, smooth=True)
 
 
 def torus(loc, R, r, m, rot=(0, 0, 0), maj=48, mn=12):
@@ -260,26 +261,39 @@ def rim(loc, target, power=220, col="FFB070", size=2.5):
 
 def ground(kind="dirt", size=200, loc=(0, 10, 0), cols=None):
     """Warm, mid-value, low-detail ground: dirt (default, #C48C59 / #9C5D40), pavement, floor, carpet."""
-    pal = {"dirt": ("A86A46", "C9935F"), "pavement": ("9C8A7C", "B8A592"), "floor": ("7A4A32", "9A6444"),
-           "carpet": ("6E2430", "8A3040"), "grass": ("5E8A3A", "79A64A")}
-    a, b = cols or pal.get(kind, pal["dirt"])
-    m = bpy.data.materials.new(f"ground_{kind}"); m.use_nodes = True
-    nt = m.node_tree; N = nt.nodes; bs = N["Principled BSDF"]
-    bs.inputs["Roughness"].default_value = 0.9
-    tc = N.new("ShaderNodeTexCoord")
-    nz = N.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 0.35; nz.inputs["Detail"].default_value = 3
-    nt.links.new(tc.outputs["Object"], nz.inputs["Vector"])
-    rp = N.new("ShaderNodeValToRGB")
-    rp.color_ramp.elements[0].color = lin(a); rp.color_ramp.elements[0].position = 0.3
-    rp.color_ramp.elements[1].color = lin(b); rp.color_ramp.elements[1].position = 0.7
-    nt.links.new(nz.outputs["Fac"], rp.inputs["Fac"]); nt.links.new(rp.outputs["Color"], bs.inputs["Base Color"])
-    nz2 = N.new("ShaderNodeTexNoise"); nz2.inputs["Scale"].default_value = 2.0
-    nt.links.new(tc.outputs["Object"], nz2.inputs["Vector"])
-    bm = N.new("ShaderNodeBump"); bm.inputs["Strength"].default_value = 0.25
-    nt.links.new(nz2.outputs["Fac"], bm.inputs["Height"]); nt.links.new(bm.outputs["Normal"], bs.inputs["Normal"])
+    pal = {"dirt": ("dirt", 3.0, "C08A58"), "pavement": ("cobblestone_floor_08", 1.5, "BFA07E"), "floor": ("herringbone_parquet", 2.2, "9A6444"),
+           "carpet": ("fabric_pattern_05", 1.6, "8A3040"), "grass": ("grass_path_2", 3.2, "79A64A"), "tiles": ("terracotta_floor_tiles", 2.0, "C27A50"),
+           "sand": ("coast_sand_01", 3.0, "E2C08A"), "bricks": ("red_brick_pavers", 2.2, "B5714C")}
+    sid, sz, col = pal.get(kind, pal["dirt"])
+    if cols:
+        col = cols[-1].lstrip("#")
+    m = SL.surface(sid, sz, tint=col, keep=0.35, relief=2.2, name=f"ground_{kind}_{col}")
     bpy.ops.mesh.primitive_plane_add(size=size, location=loc)
     g = bpy.context.object; g.name = "ground"; g.data.materials.append(m)
     return g
+
+
+def verge(area, keep=(), seed=1, flowers=True):
+    """Living edges for a place: tufts of grass, small stones, fallen leaves and wild flowers over
+    area=(x0, x1, y0, y1), leaving the keep spots [(x, y, r)] and the middle ground open."""
+    rng = random.Random(seed); x0, x1, y0, y1 = area
+    spots = []
+    for _ in range(int((x1 - x0) * (y1 - y0) * 1.1)):
+        x, y = rng.uniform(x0, x1), rng.uniform(y0, y1)
+        if all(math.hypot(x - a, y - b) > r for a, b, r in keep):
+            spots.append((x, y, rng.uniform(0.10, 0.3)))
+    for k, (x, y, r) in enumerate(spots):
+        SL.grass((x - r, x + r, y - r, y + r), density=900, h=rng.uniform(0.09, 0.2), col=rng.choice(["7DB24C", "5E9A3E", "94B052"]), seed=seed + k)
+        if flowers and rng.random() < 0.35:
+            c = paint(rng.choice(["F2C84B", "E8637A", "F6F2EA", "8E7CD8"]))
+            for _ in range(rng.randint(2, 5)):
+                ball((x + rng.uniform(-r, r), y + rng.uniform(-r, r), rng.uniform(0.12, 0.24)), 0.028, c, scale=(1, 1, 0.6), sub=2)
+    st = stone("A8968A")
+    for _ in range(len(spots) // 2 + 2):
+        x, y = rng.uniform(x0, x1), rng.uniform(y0, y1)
+        if all(math.hypot(x - a, y - b) > r for a, b, r in keep):
+            box((x, y, 0.03), (rng.uniform(.1, .3), rng.uniform(.1, .24), rng.uniform(.06, .16)), st, rz=rng.uniform(0, 3), bevel=0.35, seg=3)
+    SL.dry_leaves(area, int((x1 - x0) * (y1 - y0) * 7), seed, col="C98A3A")
 
 
 def pebbles(area=(-3.5, 3.5, -2.5, 4.0), n=160, seed=7):
@@ -312,69 +326,206 @@ def clouds(time="day", spots=((-30, 80, 30, 1.0), (10, 80, 36, 1.3), (40, 80, 26
     nt.links.new(em.outputs[0], N["Material Output"].inputs["Surface"])
     out = []
     for (cx, cy, cz, s) in spots:
-        for _ in range(7):
-            out.append(ball((cx + rng.uniform(-9, 9) * s, cy + rng.uniform(-3, 3) * s, cz + rng.uniform(-1.5, 3) * s),
-                            rng.uniform(4, 7) * s, m, scale=(1.2, 0.6, 0.8)))
+        for _ in range(30):                                   # big soft cores, then smaller billows piled on top
+            u = rng.uniform(-1, 1); lift = (1 - u * u)
+            out.append(ball((cx + u * 12 * s, cy + rng.uniform(-3, 3) * s, cz + rng.uniform(-1, 1 + 6 * lift) * s),
+                            rng.uniform(1.6, 3.2 + 2.6 * lift) * s, m, scale=(1.15, 0.6, 0.85)))
     return out
 
 
 # ------------------------------------------------------------------ set pieces
-def house(x, y, w=3.6, h=4.2, d=3.0, wall="EEDDBB", trim="722B2C", accent="B5283A", rz=0.0,
-          door=True, awning=False, awning_b="F3E7D0", night=False):
-    """A chunky stylised house front (one dominant local colour + cream), built facing -y then
-    turned by rz round its own front-centre (x, y). Windows glow warmer at night."""
+def hills(y=34.0, width=120, time="day", rows=3, seed=4):
+    """What lies beyond every exterior: soft rolling hills in rows, each paler and bluer, with painted
+    fields, hedges, little trees and tiny far houses. Never leave a bare horizon."""
+    rng = random.Random(seed); hz = TIMES[time]["haze"]
+    tones = ["7FA650", "8FAE72", "A3B79A", "B3BFB8"]
+    if time == "night":
+        tones = ["26345C", "2A3868", "2E3D74", "32427E"]
+    elif time == "sunset":
+        tones = ["A88A48", "BB9058", "CC9C70", "DBAA86"]
+    far = lambda c: _noise_mat(f"far_{c}", c, 0.8, var=0.14, scale=1.2)      # no light inside the leaves: too far to see, slow to draw
+    for r in range(rows):
+        yy = y + r * 16; m = far(tones[r]) if r else SL.surface("grass_path_2", 7.0, tint=tones[0], relief=1.0, coords="object", name=f"hill_{time}")
+        for k in range(int(width / 14) + 1):
+            cx = -width / 2 + k * 14 + rng.uniform(-4, 4); hh = rng.uniform(2.6, 5.2) * (1 + r * 0.75)
+            ball((cx, yy + rng.uniform(-3, 3), -0.6), 1.0, m, scale=(rng.uniform(10, 16), 8, hh), sub=4)
+            for _ in range(5 if r == 0 else 3):
+                u = rng.uniform(-0.75, 0.75); tx = cx + u * 11; tz = -0.6 + hh * math.sqrt(max(0.05, 1 - u * u)) - 0.25
+                c = far("5E8A3E" if time == "day" else tones[r]); s_ = rng.uniform(0.5, 1.1)
+                ball((tx, yy - 0.5, tz + s_ * 0.8), s_, c, scale=(1, 1, rng.uniform(1.0, 1.7)), sub=2)
+            if r == 0 and rng.random() < 0.6:
+                house(cx + rng.uniform(-3, 3), yy - 7.5, 2.4, 2.0, 2.0, wall="F2E6C8", detail=False, night=time == "night")
+
+
+def barrel(loc=(0, 0, 0), r=1.4, w=2.4, col="8A5230"):
+    """A big wooden barrel lying on its side along y: separate bulging staves, iron hoops with rivets, a
+    planked head and a bung. Returns its pivot (centre): keyframe location and rotation_euler.y to roll it."""
     with _Collect() as c:
-        P = plaster(wall); T = paint(trim); A = paint(accent); CR = paint("F6E9D8", 0.6)
-        G = glass_glow("FFD58A", 5.0 if night else 2.5)
+        n = 22; tones = [dark_wood(col), dark_wood("9A6238"), dark_wood("7A4628")]
+        for k in range(n):
+            a = k * math.tau / n; wd = math.tau * r / n * 0.98
+            for q in range(6):                                       # each stave in six segments along the bulge
+                t0, t1 = -0.5 + q / 6, -0.5 + (q + 1) / 6; f = lambda t: r * (1 - 0.62 * t * t)
+                rm = (f(t0) + f(t1)) / 2; sl = math.atan2(f(t1) - f(t0), w / 6)
+                box((math.cos(a) * rm, (t0 + t1) / 2 * w, math.sin(a) * rm), (0.1, w / 6 * 1.03, wd * rm / r), tones[(k * 7) % 3], bevel=0.12, seg=2, rot=(0, -a, 0) if abs(sl) < 9 else None)
+        iron = paint("3A3A44", 0.4)
+        for t in (-0.44, -0.24, 0.24, 0.44):
+            torus((0, t * w, 0), r * (1 - 0.62 * t * t) + 0.045, 0.05, iron, rot=(math.pi / 2, 0, 0), mn=8)
+            for k in range(6):
+                a = k * math.tau / 6; ball((math.cos(a) * (r * (1 - 0.62 * t * t) + 0.1), t * w, math.sin(a) * (r * (1 - 0.62 * t * t) + 0.1)), 0.03, gold(), sub=2)
+        for s in (-1, 1):
+            cyl((0, s * w * 0.43, 0), r * 0.85, 0.06, dark_wood("7A4628"), rot=(math.pi / 2, 0, 0))
+            for k in range(-3, 4):
+                hh = 2 * math.sqrt(max(0.02, (r * 0.8) ** 2 - (k * r * 0.23) ** 2)); box((k * r * 0.23, s * w * 0.45, 0), (r * 0.225, 0.06, hh), tones[k % 3], bevel=0.12, seg=2)
+    return pivot(c.objs, loc, 0)
+
+
+def _roof(w, d, h, col, kind="gable"):
+    """A roof of separate, slightly crooked clay tiles, with ridge tiles and a timber eave."""
+    rng = random.Random(int(w * 100 + h * 10)); rise = 0.62 * d / 2 + 0.25; run = d / 2 + 0.3; a = math.atan2(rise, run); ln = math.hypot(rise, run)
+    bm = bmesh.new(); cols = [paint(col, 0.7), paint(col[:4] + ("20" if col[4:] > "80" else "48"), 0.7), dark_wood("7A4630")]
+    nx, ny = max(4, int(w / 0.26)), max(4, int(ln / 0.24))
+    for side in (-1, 1):
+        for j in range(ny):
+            for i in range(nx + 1):
+                x = -w / 2 - 0.15 + (i + (0.5 if j % 2 else 0)) * (w + 0.3) / nx; t = (j + 0.5) / ny
+                if x > w / 2 + 0.2:
+                    continue
+                p = Vector((x, d / 2 + side * (run - t * run), h + t * rise + 0.05 + rng.uniform(0, 0.012)))
+                M = Matrix.LocRotScale(p, Euler(((a - 0.09) * -side, rng.uniform(-0.05, 0.05), rng.uniform(-0.03, 0.03))).to_quaternion(), Vector(((w + 0.3) / nx * 0.96, 0.33, 0.045)))
+                g = bmesh.ops.create_cube(bm, size=1, matrix=M); k = 1 if rng.random() < 0.3 else 0
+                for f in {f for v in g["verts"] for f in v.link_faces}:
+                    f.material_index = k
+    me = bpy.data.meshes.new("roof"); bm.to_mesh(me); bm.free()
+    o = bpy.data.objects.new("roof", me); bpy.context.scene.collection.objects.link(o)
+    for m in cols[:2]:
+        me.materials.append(m)
+    md = o.modifiers.new("bev", "BEVEL"); md.width = 0.012; md.segments = 2
+    for i in range(nx):
+        cyl((-w / 2 + (i + 0.5) * w / nx, d / 2, h + rise + 0.07), 0.085, w / nx * 1.06, cols[0], verts=12, rot=(0, math.pi / 2, 0), bevel=0.15)
+    box((0, -0.22, h + 0.02), (w + 0.36, 0.09, 0.12), cols[2], bevel=0.2)
+    n = max(3, int(w / 0.5))
+    for i in range(n):                                               # rafter tails
+        box((-w / 2 + (i + 0.5) * w / n, -0.12, h - 0.06), (0.09, 0.34, 0.1), cols[2], bevel=0.2)
+    for s in (-1, 1):                                                # gable ends
+        bm = bmesh.new(); v = [bm.verts.new((s * w / 2, y, z)) for y, z in ((0, h), (d, h), (d / 2, h + rise - 0.03))]; bm.faces.new(v)
+        me = bpy.data.meshes.new("gable"); bm.to_mesh(me); bm.free(); g = bpy.data.objects.new("gable", me); bpy.context.scene.collection.objects.link(g); me.materials.append(cols[2])
+    return rise
+
+
+def house(x, y, w=3.6, h=4.2, d=3.0, wall="EEDDBB", trim="722B2C", accent="B5283A", rz=0.0,
+          door=True, awning=False, awning_b="F3E7D0", night=False, detail=True):
+    """A richly made miniature house front (one dominant local colour + cream), built facing -y then
+    turned by rz round its own front-centre (x, y): painted plaster on a course of real stones, corner
+    quoins, a roof of separate crooked tiles, a chimney, panelled door with steps, windows with slatted
+    shutters, curtains and a lit room, flower boxes full of leaves and blooms, a wall lantern, a
+    drainpipe. Windows glow warmer at night. detail=False: a cheaper copy for far away."""
+    wall, trim, accent = wall.lstrip("#"), trim.lstrip("#"), accent.lstrip("#"); rng = random.Random(int(x * 37 + y * 91 + w * 13))
+    with _Collect() as c:
+        P = plaster(wall); T = dark_wood(trim); A = dark_wood(accent); CR = paint("F6E9D8", 0.6)
+        G = glass_glow("FFD58A", 5.0 if night else 1.6)
         box((0, d / 2, h / 2), (w, d, h), P, bevel=0.02)
-        box((0, -0.05, h - 0.12), (w + 0.25, 0.35, 0.24), T, bevel=0.12)
-        box((0, d / 2, h + 0.18), (w + 0.4, d + 0.4, 0.36), T, bevel=0.1)
-        box((0, -0.04, 0.25), (w + 0.05, 0.12, 0.5), T, bevel=0.1)
-        nwin = max(1, int(w // 1.6))
+        _roof(w, d, h, "B5583A" if accent != "1F3A6B" else "5A6E9A")
+        if detail:
+            tones = [stone("B8A592"), stone("A08C7C"), stone("C9B8A0")]
+            px = -w / 2
+            while px < w / 2 - 0.1:                                 # the stone course
+                bw = min(rng.uniform(0.28, 0.5), w / 2 - px)
+                box((px + bw / 2, -0.05, 0.15), (bw - 0.02, 0.16, 0.29), rng.choice(tones), bevel=0.14); px += bw
+            px = -w / 2 - 0.12
+            while px < w / 2:
+                bw = min(rng.uniform(0.28, 0.5), w / 2 + 0.05 - px)
+                box((px + bw / 2, -0.04, 0.42), (bw - 0.02, 0.13, 0.22), rng.choice(tones), bevel=0.14); px += bw
+            for s in (-1, 1):                                        # quoins up the corners
+                for k in range(int((h - 0.7) / 0.32)):
+                    box((s * (w / 2 - (0.13 if k % 2 else 0.09)), -0.03, 0.72 + k * 0.32), (0.3 if k % 2 else 0.22, 0.1, 0.28), rng.choice(tones), bevel=0.14)
+            for _ in range(3):                                       # patches where bricks show through
+                bx, bz = rng.uniform(-w / 2 + 0.6, w / 2 - 0.6), rng.uniform(1.0, h - 0.5)
+                for q in range(4):
+                    box((bx + (q % 2) * 0.2 + (0.08 if q > 1 else 0), -0.008, bz + (q // 2) * 0.09), (0.18, 0.03, 0.075), brick(), bevel=0.15, seg=2)
+            cx = rng.choice((-1, 1)) * w * 0.28
+            box((cx, d * 0.7, h + 0.95), (0.5, 0.5, 1.5), brick(), bevel=0.03); box((cx, d * 0.7, h + 1.72), (0.62, 0.62, 0.12), tones[0], bevel=0.2)
+            for s in (-0.11, 0.11):
+                cyl((cx + s, d * 0.7, h + 1.9), 0.08, 0.26, paint("B5653F"), verts=14)
+            cyl((w / 2 - 0.36, -0.1, h / 2), 0.045, h, T, verts=12, bevel=0.0)                    # drainpipe
+        else:
+            box((0, -0.04, 0.25), (w + 0.05, 0.12, 0.5), T, bevel=0.1)
+        nwin = max(1, int(w // 1.6)); wz = min(h * 0.62, h - 1.0) + 0.1
         for k in range(nwin):
-            wx = -w / 2 + (k + 0.5) * w / nwin; wz = min(h * 0.62, h - 1.0)
-            box((wx, -0.06, wz), (0.95, 0.16, 1.25), CR, bevel=0.12)
-            box((wx, -0.12, wz), (0.72, 0.06, 1.02), G, bevel=0.05)
-            box((wx, -0.16, wz), (0.06, 0.06, 1.02), CR, bevel=0.3)
-            for s in (-1, 1):
-                box((wx + s * 0.68, -0.1, wz), (0.38, 0.08, 1.2), A, bevel=0.12)
-            box((wx, -0.2, wz - 0.66), (1.1, 0.3, 0.1), CR, bevel=0.3)
+            wx = -w / 2 + (k + 0.5) * w / nwin
+            box((wx, -0.05, wz), (0.95, 0.16, 1.25), CR, bevel=0.12)
+            box((wx, -0.10, wz), (0.76, 0.08, 1.06), G, bevel=0.05)
+            for s in (-1, 1):                                        # curtains drawn back inside the glass
+                box((wx + s * 0.29, -0.142, wz + 0.02), (0.16, 0.012, 1.0), fabric("F3E7D0"), bevel=0.4)
+            box((wx, -0.16, wz), (0.05, 0.05, 1.06), CR, bevel=0.3); box((wx, -0.16, wz + 0.16), (0.76, 0.05, 0.05), CR, bevel=0.3)
+            box((wx, -0.13, wz + 0.68), (1.12, 0.22, 0.1), T, bevel=0.25)
+            for s in (-1, 1):                                        # shutters
+                box((wx + s * 0.70, -0.09, wz), (0.40, 0.05, 1.2), A, bevel=0.2)
+                if detail:
+                    for q in range(8):
+                        box((wx + s * 0.70, -0.13, wz - 0.48 + q * 0.137), (0.30, 0.02, 0.1), A, bevel=0.25, seg=2, rot=(-0.35, 0, 0))
+            box((wx, -0.24, wz - 0.72), (1.14, 0.3, 0.2), T, bevel=0.15)                         # flower box
+            if detail:
+                SL.bush((wx - 0.28, -0.27, wz - 0.62), 0.22, "5E9A3E", seed=k + 1, leaves=260); SL.bush((wx + 0.26, -0.27, wz - 0.62), 0.24, "7DB24C", seed=k + 9, leaves=260)
+                fl = paint(rng.choice(["E8637A", "F2C84B", "F6F2EA", "D8455A"]))
+                for _ in range(14):
+                    ball((wx + rng.uniform(-0.5, 0.5), -0.36 - rng.uniform(-0.1, 0.1), wz - 0.55 + rng.uniform(-0.04, 0.2)), 0.035, fl, scale=(1, 1, 0.8), sub=2)
         if door:
-            box((w * 0.2, -0.05, 1.15), (1.15, 0.14, 2.3), A, bevel=0.08)
-            box((w * 0.2, -0.03, 2.38), (1.4, 0.18, 0.18), CR, bevel=0.2)
-            cyl((w * 0.2 + 0.38, -0.16, 1.15), 0.06, 0.06, gold(), rot=(math.pi / 2, 0, 0))
+            dx = w * 0.2 if nwin < 2 else 0.0
+            box((dx, -0.06, 1.12), (1.26, 0.14, 2.24), CR, bevel=0.06); box((dx, -0.10, 1.10), (1.02, 0.12, 2.1), A, bevel=0.05)
+            for s in (-1, 1):                                        # raised panels, a small lit pane on top
+                box((dx + s * 0.24, -0.165, 0.58), (0.36, 0.03, 0.72), A, bevel=0.35); box((dx + s * 0.24, -0.165, 1.36), (0.36, 0.03, 0.62), A, bevel=0.35)
+                box((dx + s * 0.24, -0.165, 1.9), (0.34, 0.02, 0.24), G, bevel=0.2)
+            box((dx, -0.1, 2.32), (1.5, 0.3, 0.14), T, bevel=0.25); ball((dx + 0.42, -0.2, 1.0), 0.05, gold(), sub=2); torus((dx, -0.18, 1.5), 0.07, 0.014, gold(), rot=(math.pi / 2, 0, 0), maj=24)
+            box((dx, -0.32, 0.07), (1.5, 0.5, 0.14), stone("C9B8A0"), bevel=0.12); box((dx, -0.55, 0.035), (1.7, 0.5, 0.07), stone("B8A592"), bevel=0.12)
+            if detail:                                               # a wall lantern beside the door
+                lx = dx + 0.92
+                box((lx, -0.16, 1.98), (0.04, 0.24, 0.04), T, bevel=0.2); box((lx, -0.28, 1.84), (0.15, 0.15, 0.22), glass_glow("FFC870", 7.0 if night else 3.0), bevel=0.15); box((lx, -0.28, 1.98), (0.21, 0.21, 0.05), gold(), bevel=0.3)
         if awning:
-            n = 6
+            n = 8
             for k in range(n):
-                sx = -w / 2 + 0.2 + (k + 0.5) * (w - 0.4) / n
-                box((sx, -0.6, 2.75), ((w - 0.4) / n, 1.2, 0.1), fabric(accent if k % 2 == 0 else awning_b),
-                    bevel=0.3, rot=(-0.38, 0, 0))
+                sx = -w / 2 + 0.2 + (k + 0.5) * (w - 0.4) / n; f = fabric(accent if k % 2 == 0 else awning_b)
+                box((sx, -0.62, 2.68), ((w - 0.4) / n * 1.01, 1.25, 0.05), f, bevel=0.3, rot=(0.38, 0, 0))
+                box((sx, -1.2, 2.35), ((w - 0.4) / n * 0.98, 0.03, 0.26), f, bevel=0.45)          # scalloped edge
+            for s in (-1, 1):
+                cyl((s * (w / 2 - 0.25), -1.1, 1.2), 0.03, 2.3, gold(), verts=10, bevel=0.0)
     return pivot(c.objs, (x, y, 0), rz)
 
 
-def street(x0, x1, y=8.5, facing=0.0, seed=5, wall=("EEDDBB", "F2E6C8"), trim="722B2C", accent="B5283A", night=False):
-    """A row of houses from x0 to x1 along y (facing -y by default; facing=pi for the other side)."""
+def street(x0, x1, y=8.5, facing=0.0, seed=5, wall=("EEDDBB", "F2E6C8"), trim="722B2C", accent="B5283A", night=False, dressed=True):
+    """A row of houses from x0 to x1 along y (facing -y by default; facing=pi for the other side), with
+    what people keep outside their doors: pots, benches, crates, barrels, baskets, bicycles' worth of life."""
     rng = random.Random(seed)
-    x, out, k = x0, [], 0
+    x, out, k = x0, [], 0; sg = -1 if facing == 0 else 1
     while x < x1:
         w = rng.choice((3.2, 3.6, 4.0))
-        out.append(house(x + w / 2 if facing == 0 else x + w / 2, y, w, rng.uniform(3.4, 4.6), wall=wall[k % 2],
-                         trim=trim, accent=accent, rz=facing, awning=rng.random() < 0.5, night=night))
-        x += w + 0.15; k += 1
+        out.append(house(x + w / 2, y + rng.uniform(-0.15, 0.15), w, rng.uniform(3.4, 4.8), wall=wall[k % len(wall)],
+                         trim=trim, accent=accent, rz=facing, awning=rng.random() < 0.4, night=night))
+        if dressed:
+            for s in (-1, 1):
+                if rng.random() < 0.8:
+                    mid = rng.choice(["planter_box_01", "planter_pot_clay", "potted_plant_01", "potted_plant_02", "wooden_barrels_01", "wicker_basket_02", "wooden_crate_01", "painted_wooden_bench", "wooden_bucket_01", "watering_can_metal_01"])
+                    SL.prop(mid, (x + w / 2 + s * w * 0.36, y + sg * 0.62, 0), facing + rng.uniform(-0.4, 0.4), 1.15)
+        x += w + 0.12; k += 1
     return out
 
 
 def tree(loc, kind="column", col="5E9A3E", col2="7DB24C", h=4.2):
-    """Stylised clumps, not leaves: a columnar or rounded tree mass on a short trunk."""
-    x, y, z = loc
-    t = cyl((x, y, z + h * 0.36), 0.18, h * 0.72, dark_wood("6B4630"), verts=12)
-    if kind == "column":
-        a = ball((x, y, z + h), 1.0, foliage(col), scale=(1, 1, 2.0))
-        b = ball((x + 0.3, y - 0.3, z + h * 0.8), 0.8, foliage(col2), scale=(1, 1, 1.4))
-    else:
-        a = ball((x, y, z + h * 0.95), 1.4, foliage(col))
-        b = ball((x + 0.5, y - 0.4, z + h * 0.85), 0.9, foliage(col2))
-    return [t, a, b]
+    """A storybook tree in thousands of painted leaves: a columnar cypress, or a round-headed broadleaf
+    with a branching trunk."""
+    x, y, z = loc; rng = random.Random(int(x * 57 + y * 131)); near = y < 12
+    if kind != "column":
+        SL.tree(loc, h * 1.25, col.lstrip("#"), seed=rng.randrange(999), spread=0.4, leaves=7000 if near else 3200)
+        return []
+    t = cyl((x, y, z + h * 0.2), 0.13, h * 0.42, dark_wood("6B4630"), verts=12)
+    out = [t, ball((x, y, z + h * 0.82), 0.72, foliage("3E6E2C"), scale=(1, 1, 2.35))]              # a dark core, so no light leaks through
+    for c_, n, r in ((col, 3400 if near else 1500, 0.98), (col2, 1700 if near else 700, 1.04)):
+        pts = []
+        for _ in range(n):
+            u = rng.uniform(-1, 1); a = rng.uniform(0, math.tau); q = math.sqrt(1 - u * u) * (1 - 0.28 * u) * r * (1 + 0.13 * math.sin(a * 5 + u * 9))
+            pts.append((x + math.cos(a) * q * 0.86, y + math.sin(a) * q * 0.86, z + h * 0.84 + u * 1.95, math.cos(a), math.sin(a), 0.7))
+        out.append(SL._leaves(pts, c_.lstrip("#"), 0.2 if near else 0.3, rng, "cypress"))
+    return out
 
 
 def lantern(loc, col="FFC870", height=2.2, power=40):

@@ -1,6 +1,6 @@
 """The RXT coin buddy (the mascot from the hand-made Reels), rebuilt for Blender.
 
-A matte cartoon coin: 16-sided gold disc, painted face, thin ink limbs, white gloves, ink shoes.
+A cartoon coin in real materials: 16-sided gold disc, satin and handled, painted face, thin ink limbs, white gloves, ink shoes.
 Gold or silver (the rival). Optional red beanie, hex sunglasses, a held coin. Faces toward -Y.
 Do not restyle it: only pose, move, place and pick moods.
 
@@ -141,7 +141,69 @@ def _face_mat(mood, metal, blink=False):
     hs = nt.nodes.new("ShaderNodeHueSaturation"); hs.inputs["Saturation"].default_value = 1.8; hs.inputs["Value"].default_value = 0.85
     nt.links.new(tex.outputs["Color"], hs.inputs["Color"]); nt.links.new(hs.outputs["Color"], b.inputs["Base Color"])
     nt.links.new(hs.outputs["Color"], b.inputs["Emission Color"]); b.inputs["Emission Strength"].default_value = 0.08
+    # the painted face is enamel on struck metal: a satin clear coat, hairline scratches that break up
+    # the highlight, and the ring and features standing very slightly proud of the disc
+    b.inputs["Coat Weight"].default_value = 0.35; b.inputs["Coat Roughness"].default_value = 0.22
+    bw = nt.nodes.new("ShaderNodeRGBToBW"); nt.links.new(tex.outputs["Color"], bw.inputs["Color"])
+    b1 = nt.nodes.new("ShaderNodeBump"); b1.inputs["Strength"].default_value = 0.35; b1.inputs["Distance"].default_value = 0.012
+    b1.invert = True; nt.links.new(bw.outputs["Val"], b1.inputs["Height"])
+    _handled(nt, b, 0.42, 0.62, b1)
     kit.no_light_sampling(m)
+    return m
+
+def _handled(nt, b, r0, r1, under=None, scale=9.0):
+    """A coin that has been through many hands: fine criss-cross scratches and soft smudges in the
+    gloss. Adds to a Principled material; under = an earlier Bump node to build on."""
+    tc = nt.nodes.new("ShaderNodeTexCoord"); L = nt.links.new
+    n = nt.nodes.new("ShaderNodeTexNoise"); n.inputs["Scale"].default_value = 3.5; n.inputs["Detail"].default_value = 5
+    L(tc.outputs["Object"], n.inputs["Vector"])
+    mr = nt.nodes.new("ShaderNodeMapRange"); mr.inputs["From Min"].default_value = 0.35; mr.inputs["From Max"].default_value = 0.65
+    mr.inputs["To Min"].default_value = r0; mr.inputs["To Max"].default_value = r1
+    L(n.outputs["Fac"], mr.inputs["Value"]); L(mr.outputs["Result"], b.inputs["Roughness"])
+    mp = nt.nodes.new("ShaderNodeMapping"); mp.inputs["Scale"].default_value = (scale * 9, scale, scale * 1.5); mp.inputs["Rotation"].default_value = (0.3, 0.7, 0.4)
+    L(tc.outputs["Object"], mp.inputs["Vector"])
+    sc = nt.nodes.new("ShaderNodeTexNoise"); sc.inputs["Scale"].default_value = 3.0; sc.inputs["Detail"].default_value = 2
+    L(mp.outputs["Vector"], sc.inputs["Vector"])
+    bp = nt.nodes.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = 0.10; bp.inputs["Distance"].default_value = 0.01
+    L(sc.outputs["Fac"], bp.inputs["Height"])
+    if under:
+        L(under.outputs["Normal"], bp.inputs["Normal"])
+    L(bp.outputs["Normal"], b.inputs["Normal"])
+
+def _rim_mat(silver):
+    """Struck, handled gold (or silver): satin metal with scratches and duller, darker recesses."""
+    name = f"buddy_rim_{'silver' if silver else 'gold'}"
+    if name in bpy.data.materials:
+        return bpy.data.materials[name]
+    m = bpy.data.materials.new(name); m.use_nodes = True; m["rxt_up"] = 1; nt = m.node_tree; b = nt.nodes["Principled BSDF"]
+    c = kit.rgb("B4BECA" if silver else "F0A416")
+    b.inputs["Base Color"].default_value = c; b.inputs["Metallic"].default_value = 0.55
+    b.inputs["Emission Color"].default_value = c; b.inputs["Emission Strength"].default_value = 0.07
+    b.inputs["Coat Weight"].default_value = 0.25; b.inputs["Coat Roughness"].default_value = 0.15
+    _handled(nt, b, 0.24, 0.46); kit.no_light_sampling(m)
+    return m
+
+def _knit(col):
+    """Ribbed knitted wool with a fuzzy edge."""
+    name = f"buddy_knit_{col}"
+    if name in bpy.data.materials:
+        return bpy.data.materials[name]
+    m = bpy.data.materials.new(name); m.use_nodes = True; m["rxt_up"] = 1; nt = m.node_tree; L = nt.links.new; b = nt.nodes["Principled BSDF"]
+    b.inputs["Roughness"].default_value = 0.95; b.inputs["Sheen Weight"].default_value = 0.7; b.inputs["Sheen Roughness"].default_value = 0.35
+    b.inputs["Sheen Tint"].default_value = [min(1, v * 1.5 + 0.2) for v in kit.rgb(col)[:3]] + [1]
+    tc = nt.nodes.new("ShaderNodeTexCoord"); sp = nt.nodes.new("ShaderNodeSeparateXYZ"); L(tc.outputs["Object"], sp.inputs[0])
+    an = nt.nodes.new("ShaderNodeMath"); an.operation = "ARCTAN2"; L(sp.outputs["Y"], an.inputs[0]); L(sp.outputs["X"], an.inputs[1])
+    rb = nt.nodes.new("ShaderNodeMath"); rb.operation = "MULTIPLY"; rb.inputs[1].default_value = 46.0; L(an.outputs[0], rb.inputs[0])
+    zz = nt.nodes.new("ShaderNodeMath"); zz.operation = "MULTIPLY"; zz.inputs[1].default_value = 130.0; L(sp.outputs["Z"], zz.inputs[0])
+    s1 = nt.nodes.new("ShaderNodeMath"); s1.operation = "SINE"; L(rb.outputs[0], s1.inputs[0])
+    s2 = nt.nodes.new("ShaderNodeMath"); s2.operation = "SINE"; L(zz.outputs[0], s2.inputs[0])
+    ad = nt.nodes.new("ShaderNodeMath"); ad.operation = "MULTIPLY_ADD"; ad.inputs[1].default_value = 0.25; L(s2.outputs[0], ad.inputs[0]); L(s1.outputs[0], ad.inputs[2])
+    bp = nt.nodes.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = 0.7; bp.inputs["Distance"].default_value = 0.02
+    L(ad.outputs[0], bp.inputs["Height"]); L(bp.outputs["Normal"], b.inputs["Normal"])
+    mr = nt.nodes.new("ShaderNodeMapRange"); mr.inputs["From Min"].default_value = -1.4; mr.inputs["From Max"].default_value = 1.0
+    mr.inputs["To Min"].default_value = 0.68; mr.inputs["To Max"].default_value = 1.05; L(ad.outputs[0], mr.inputs["Value"])
+    v = nt.nodes.new("ShaderNodeVectorMath"); v.operation = "SCALE"; v.inputs[0].default_value = kit.rgb(col)[:3]
+    L(mr.outputs["Result"], v.inputs["Scale"]); L(v.outputs["Vector"], b.inputs["Base Color"])
     return m
 
 def _mesh(o, m, smooth=True):
@@ -154,17 +216,20 @@ class Buddy:
     def __init__(self, loc=(0, 0, 0), metal="gold", hat=None, shades=False, coin=False, scale=1.0, rz=0.0, seed=1):
         self.metal, self.seed, self.scale = metal, seed, scale
         silver = metal == "silver"
-        self.rim = kit.mat("AEB8C4" if silver else "E39A12", 0.45, 0.2, emit=0.15, sample=False)
-        ink = kit.mat("1D1410", 0.5); glove = kit.mat("FFFFFF", 0.5, emit=0.35, sample=False)
+        self.rim = _rim_mat(silver)
+        ink = kit.mat("1D1410", 0.38, coat=0.3); glove = kit.mat("FFFFFF", 0.8, emit=0.18, bump=0.12, scale=90, sample=False)
         self.g = kit.empty(loc, "buddy"); self.g.rotation_euler.z = rz; self.g.scale = (scale,) * 3
         self.root = kit.empty((0, 0, BODY_Z), "buddy_body"); self.root.parent = self.g
         def child(o, parent=None):
             o.parent = parent or self.root; return o
         bpy.ops.mesh.primitive_cylinder_add(vertices=16, radius=1.0, depth=0.34, rotation=(math.pi / 2, 0, 0))
-        child(_mesh(bpy.context.object, self.rim, smooth=False))
+        disc = child(_mesh(bpy.context.object, self.rim, smooth=False))
         bpy.ops.mesh.primitive_torus_add(major_radius=1.0, minor_radius=0.1, major_segments=16, minor_segments=6,
                                          location=(0, -0.12, 0), rotation=(math.pi / 2, 0, 0))
-        child(_mesh(bpy.context.object, self.rim, smooth=False))
+        ring = child(_mesh(bpy.context.object, self.rim, smooth=False))
+        for o in (disc, ring):                 # same 16-sided coin; its edges now catch a line of light
+            md = o.modifiers.new("edge", "BEVEL"); md.width = 0.014; md.segments = 2; md.limit_method = "ANGLE"
+            md.angle_limit = math.radians(15)
         # one face disc per mood (+ a blink face); finish() keys which one shows
         self.faces = {}
         for name in MOODS + ["blink"]:
@@ -190,14 +255,14 @@ class Buddy:
             self.legs.append(p)
         self.hat = self.shades = None
         if hat == "beanie":
-            red = kit.mat("E0322F", 0.75, bump=0.25, scale=60)
+            red = _knit("E0322F")
             h = child(kit.empty((0, 0, 0.66), "beanie")); h.scale = (1, 0.55, 0.85); h.rotation_euler.y = 0.08
-            bpy.ops.mesh.primitive_uv_sphere_add(segments=16, ring_count=8, radius=0.78)
+            bpy.ops.mesh.primitive_uv_sphere_add(segments=48, ring_count=24, radius=0.78)
             dome = child(_mesh(bpy.context.object, red), h)
             for v in dome.data.vertices:   # flatten the lower half into the cuff line
                 v.co.z = max(v.co.z, 0.0)
-            child(kit.cyl((0, 0, 0.02), 0.82, 0.26, red, 16, smooth=True), h)
-            child(kit.ball((0, 0, 0.84), 0.2, kit.mat("FFFFFF", 0.8)), h)
+            child(kit.cyl((0, 0, 0.02), 0.82, 0.26, red, 48, bev=0.05, smooth=True), h)
+            child(kit.ball((0, 0, 0.84), 0.2, _knit("F6F2EA")), h)
             self.hat = h
         if shades:
             lens = kit.mat("0E0F14", 0.06, 0.2, coat=1.0)

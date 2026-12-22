@@ -45,7 +45,7 @@ DEFAULTS = {
     "motion_blur": 3,  # sub-frames averaged per video frame (1 = off); smoother motion, slower render
     # rendering in parallel (Harish, 2026-12-02; reels3d.render, render_farm.py): this many GitHub
     # machines share the frames (1 = only the calendar run's own), each running this many browsers
-    "render_machines": 5,
+    "render_machines": 16,  # 5 until the richly built places (setlib.js) made web 3D frames slower to draw
     "render_browsers": 2,
     # Blender styles (reels_blender.py; Harish, 2026-12-07): GitHub machines sharing the frames
     # (a public repo can run 20 jobs at once), minutes one helper gets for its stretch before this

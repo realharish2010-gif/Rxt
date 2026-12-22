@@ -8,7 +8,10 @@ Both share the facade shader, neon, billboards, street lights and traffic.
 import bpy, math, random
 from mathutils import Vector
 import kit, real
+import setlib as L
 B = real.B
+
+LIB = L.HERE
 
 # ---------- materials ----------
 def facade(name, wall, lit=0.45, win_w=1.8, floor_h=3.4, warm=0.6):
@@ -23,22 +26,39 @@ def facade(name, wall, lit=0.45, win_w=1.8, floor_h=3.4, warm=0.6):
     cb = n.new("ShaderNodeCombineXYZ"); L.new(add.outputs[0], cb.inputs["X"]); L.new(sp.outputs["Z"], cb.inputs["Y"])
     br = n.new("ShaderNodeTexBrick"); br.offset = 0; br.squash = 1
     br.inputs["Scale"].default_value = 1; br.inputs["Brick Width"].default_value = win_w; br.inputs["Row Height"].default_value = floor_h
-    br.inputs["Mortar Size"].default_value = 0.75; br.inputs["Mortar Smooth"].default_value = 0.04
+    br.inputs["Mortar Size"].default_value = min(win_w, floor_h) * 0.17; br.inputs["Mortar Smooth"].default_value = 0.04
     br.inputs["Color1"].default_value = (1, 1, 1, 1); br.inputs["Color2"].default_value = (0, 0, 0, 1)
     L.new(cb.outputs[0], br.inputs["Vector"])
     ramp = n.new("ShaderNodeValToRGB"); ramp.color_ramp.interpolation = "CONSTANT"
     es = ramp.color_ramp.elements; es[0].position = 0; es[0].color = (0, 0, 0, 1)
-    es[1].position = 1 - lit * 0.5; es[1].color = kit.rgb("FFCF8A")
-    e2 = es.new(1 - lit * (0.5 - 0.5 * warm * 0.5)); e2.color = kit.rgb("DFE8FF")
+    es[1].position = 1 - lit * 0.75; es[1].color = kit.rgb("FFCF8A")
+    e2 = es.new(1 - lit * (0.75 - 0.5 * warm)); e2.color = kit.rgb("DFE8FF")
     e3 = es.new(1 - lit * 0.12); e3.color = kit.rgb("FFB060")
     L.new(br.outputs["Color"], ramp.inputs[0])
-    em = n.new("ShaderNodeEmission"); em.inputs["Strength"].default_value = 1.6; L.new(ramp.outputs["Color"], em.inputs["Color"])
+    # a room behind every lit window: brighter at the ceiling, dark furniture shapes, half-drawn blinds
+    em = n.new("ShaderNodeEmission"); L.new(ramp.outputs["Color"], em.inputs["Color"])
+    fz = n.new("ShaderNodeMath"); fz.operation = "FRACT"; dv = n.new("ShaderNodeMath"); dv.operation = "DIVIDE"; dv.inputs[1].default_value = floor_h
+    L.new(sp.outputs["Z"], dv.inputs[0]); L.new(dv.outputs[0], fz.inputs[0])
+    vo = n.new("ShaderNodeTexVoronoi"); vo.inputs["Scale"].default_value = 1.9; L.new(cb.outputs[0], vo.inputs["Vector"])
+    a1 = n.new("ShaderNodeMath"); a1.operation = "MULTIPLY_ADD"; a1.inputs[1].default_value = 2.6; a1.inputs[2].default_value = -0.25; L.new(fz.outputs[0], a1.inputs[0])
+    a2 = n.new("ShaderNodeMath"); a2.operation = "MULTIPLY"; L.new(a1.outputs[0], a2.inputs[0]); L.new(vo.outputs["Distance"], a2.inputs[1])
+    a3 = n.new("ShaderNodeMath"); a3.operation = "MULTIPLY_ADD"; a3.inputs[1].default_value = 2.6; a3.inputs[2].default_value = 0.7; a3.use_clamp = False
+    L.new(a2.outputs[0], a3.inputs[0]); L.new(a3.outputs[0], em.inputs["Strength"])
     glass = n.new("ShaderNodeBsdfGlossy"); glass.inputs["Roughness"].default_value = 0.05; glass.inputs["Color"].default_value = kit.rgb("2A3A50")
     win = n.new("ShaderNodeAddShader"); L.new(em.outputs[0], win.inputs[0]); L.new(glass.outputs[0], win.inputs[1])
-    bsdf.inputs["Base Color"].default_value = kit.rgb(wall); bsdf.inputs["Roughness"].default_value = 0.72
-    grit = n.new("ShaderNodeTexNoise"); grit.inputs["Scale"].default_value = 35; grit.inputs["Detail"].default_value = 8
-    gb = n.new("ShaderNodeBump"); gb.inputs["Strength"].default_value = 0.2
-    L.new(grit.outputs["Fac"], gb.inputs["Height"]); L.new(gb.outputs["Normal"], bsdf.inputs["Normal"])
+    # the wall itself: photographed concrete or stone, streaked by rain, standing proud of the glass
+    src = LIB / "surfaces" / ("concrete_slab_wall" if warm > 0.5 else "rough_concrete")
+    mp = n.new("ShaderNodeMapping"); mp.inputs["Scale"].default_value = (1 / 7,) * 3; L.new(tc.outputs["Object"], mp.inputs["Vector"])
+    im = n.new("ShaderNodeTexImage"); im.image = bpy.data.images.load(str(src / "col.jpg"), check_existing=True); im.projection = "BOX"; im.projection_blend = 0.2
+    L.new(mp.outputs["Vector"], im.inputs["Vector"])
+    st = n.new("ShaderNodeTexNoise"); st.inputs["Scale"].default_value = 1.0; st.inputs["Detail"].default_value = 5
+    sm = n.new("ShaderNodeMapping"); sm.inputs["Scale"].default_value = (0.9, 0.9, 0.05); L.new(tc.outputs["Object"], sm.inputs["Vector"]); L.new(sm.outputs["Vector"], st.inputs["Vector"])
+    bw = n.new("ShaderNodeRGBToBW"); L.new(im.outputs["Color"], bw.inputs["Color"])
+    k1 = n.new("ShaderNodeMath"); k1.operation = "MULTIPLY"; L.new(bw.outputs["Val"], k1.inputs[0]); L.new(st.outputs["Fac"], k1.inputs[1])
+    k2 = n.new("ShaderNodeVectorMath"); k2.operation = "SCALE"; k2.inputs[0].default_value = [v * 5.5 for v in kit.rgb(wall)[:3]]
+    L.new(k1.outputs[0], k2.inputs["Scale"]); L.new(k2.outputs["Vector"], bsdf.inputs["Base Color"]); bsdf.inputs["Roughness"].default_value = 0.72
+    gb = n.new("ShaderNodeBump"); gb.inputs["Strength"].default_value = 0.9; gb.inputs["Distance"].default_value = 0.35
+    L.new(br.outputs["Fac"], gb.inputs["Height"]); L.new(gb.outputs["Normal"], bsdf.inputs["Normal"])
     mix = n.new("ShaderNodeMixShader"); L.new(br.outputs["Fac"], mix.inputs["Fac"])
     L.new(win.outputs[0], mix.inputs[1]); L.new(bsdf.outputs[0], mix.inputs[2])
     L.new(mix.outputs[0], n["Material Output"].inputs["Surface"])
@@ -54,22 +74,7 @@ def facades():
 
 def wet_road(size=(30, 600), loc=(0, 250, 0)):
     """Asphalt with puddles: mirror-like patches that reflect every neon and headlight (path traced)."""
-    m = bpy.data.materials.new("asphalt"); m.use_nodes = True; nt = m.node_tree; n = nt.nodes; L = nt.links
-    b = n["Principled BSDF"]; tc = n.new("ShaderNodeTexCoord")
-    grain = n.new("ShaderNodeTexNoise"); grain.inputs["Scale"].default_value = 140; grain.inputs["Detail"].default_value = 8
-    L.new(tc.outputs["Object"], grain.inputs["Vector"])
-    pud = n.new("ShaderNodeTexNoise"); pud.inputs["Scale"].default_value = 0.35; pud.inputs["Detail"].default_value = 4
-    L.new(tc.outputs["Object"], pud.inputs["Vector"])
-    pm = n.new("ShaderNodeMapRange"); pm.inputs["From Min"].default_value = 0.47; pm.inputs["From Max"].default_value = 0.56
-    L.new(pud.outputs["Fac"], pm.inputs["Value"])
-    rough = n.new("ShaderNodeMapRange"); rough.inputs["To Min"].default_value = 0.015; rough.inputs["To Max"].default_value = 0.42
-    L.new(pm.outputs["Result"], rough.inputs["Value"]); L.new(rough.outputs["Result"], b.inputs["Roughness"])
-    col = n.new("ShaderNodeValToRGB"); col.color_ramp.elements[0].color = kit.rgb("07080A"); col.color_ramp.elements[1].color = kit.rgb("1C1D21")
-    L.new(grain.outputs["Fac"], col.inputs[0]); L.new(col.outputs["Color"], b.inputs["Base Color"])
-    bs = n.new("ShaderNodeMath"); bs.operation = "MULTIPLY"; bs.inputs[1].default_value = 0.3; L.new(pm.outputs["Result"], bs.inputs[0])
-    bump = n.new("ShaderNodeBump"); L.new(bs.outputs[0], bump.inputs["Strength"])
-    L.new(grain.outputs["Fac"], bump.inputs["Height"]); L.new(bump.outputs["Normal"], b.inputs["Normal"])
-    return kit.plane(loc, size, m)
+    return kit.plane(loc, size, L.surface("asphalt_02", 3.6, tint="3A3B40", keep=0.4, wet=0.95, relief=1.2))
 
 # ---------- pieces ----------
 NEON = ["neon_pink", "neon_cyan", "neon_violet", "amber", "neon_lime", "coral"]
@@ -136,17 +141,10 @@ def street_lights(xs, ys, real=4):
 
 def traffic(lanes, y_range, n, frames, speed=(7, 11)):
     """Cars with headlights / tail lights moving along the street (keyframed, linear)."""
-    body = kit.mat("1A1C22", 0.15, 0.7, coat=1.0)
-    head, tail = kit.glow("EAF2FF", 50), kit.glow("red", 25)
     for i in range(n):
         x, toward = random.choice(lanes)
-        car = kit.empty((0, 0, 0), "car")
-        parts = [kit.cube((0, 0, 0.75), (1.9, 4.4, 0.9), body, bev=0.2), kit.cube((0, 0.3, 1.45), (1.7, 2.2, 0.6), body, bev=0.2)]
-        for lx in (-0.7, 0.7):
-            parts.append(kit.ball((lx, -2.2 if toward else 2.2, 0.8), 0.17, head if toward else tail))
-            parts.append(kit.ball((lx, 2.2 if toward else -2.2, 0.8), 0.13, tail if toward else head))
-        for p in parts:
-            p.parent = car
+        car = L.car((0, 0, 0), 0.0, random.choice(L.CAR_COLOURS), random.choice(["hatch", "sedan", "sedan", "van", "taxi"]), lights="on")
+        car.rotation_euler.z = 0.0 if toward else math.pi          # the car's nose points along -y
         y0 = random.uniform(*y_range); v = (-1 if toward else 1) * random.uniform(*speed)
         for f in (1, frames):
             kit.key(car, "location", f, (x, y0 + v * (f - 1) / 30, 0))
@@ -192,12 +190,12 @@ def skyline(y0, y1, x_span, n, facs, hmin=60, hmax=180):
         x = random.uniform(-x_span, x_span); y = random.uniform(y0, y1)
         building(x, y, w, d, h, facs, side=1 if x < 0 else -1)
 
-def scooter(x, y, rz=0.0):
+def scooter(x, y, rz=0.0, z=0.0):
     """A parked scooter: body, seat, front apron, handlebar, mirror stalks and two small wheels."""
     body = kit.mat(random.choice(["8A1F24", "1F3F6B", "C9C3B5", "2B2B2E", "3F6B4A"]), 0.25, coat=1)
     tyre = kit.mat("0C0C0D", 0.8); chrome = kit.mat("D0D4DA", 0.15, 1.0)
     c, s_ = math.cos(rz), math.sin(rz)
-    P = lambda dx, dy, z: (x + dx * c - dy * s_, y + dx * s_ + dy * c, z)
+    P = lambda dx, dy, dz: (x + dx * c - dy * s_, y + dx * s_ + dy * c, z + dz)
     B.box(P(0, 0, 0.45), (0.42, 1.2, 0.32), body, rz=rz)
     B.box(P(0, -0.15, 0.68), (0.36, 0.62, 0.12), kit.mat("151515", 0.6), rz=rz)      # seat
     B.box(P(0, 0.55, 0.75), (0.38, 0.16, 0.7), body, rz=rz)                          # apron
@@ -211,55 +209,35 @@ def scooter(x, y, rz=0.0):
 
 
 def street_life(x0, sx, y0, y1, frames):
-    """Real street-level detail for the stretch the camera sees up close: shop shutters and
-    awnings, AC units and drainpipes on the walls, kerb stones, bollards, bins, a hydrant,
-    parked scooters, potted plants, a manhole with steam. Built through the batch (fast)."""
-    wall = sx * x0
-    shutter = kit.mat("6A6E73", 0.35, 0.8, bump=0.4, scale=30)
-    rib = kit.mat("3E4247", 0.4, 0.8)
-    kerb = kit.mat("8A8780", 0.7, bump=0.5, scale=12)
+    """Everything the camera sees up close along one pavement: parked cars and scooters at the kerb,
+    planters, bins, benches, crates and chairs by the shopfronts, bollards, a hydrant, cast lamp posts,
+    litter in the gutter. The fronts themselves are real (setlib.building)."""
+    kerb = L.surface("concrete_pavement", 1.6, tint="8A8780", keep=0.4, wet=0.4)
+    out = -math.pi / 2 if sx > 0 else math.pi / 2                       # facing the road
     y = y0
-    while y < y1:
-        w = random.uniform(3.2, 5.0)
-        if random.random() < 0.45:                                    # rolled-down shutter
-            B.box((wall - sx * 0.06, y + w / 2, 1.6), (0.06, w * 0.86, 3.2), shutter)
-            for k in range(26):
-                B.box((wall - sx * 0.1, y + w / 2, 0.15 + k * 0.12), (0.02, w * 0.86, 0.02), rib)
-            B.box((wall - sx * 0.25, y + w / 2, 3.35), (0.5, w * 0.9, 0.3), rib)   # shutter box
-        else:                                                         # lit shop with an awning
-            aw = kit.mat(random.choice(["7A2E2E", "2E4A6B", "6B5A2E", "2E6B4A", "4A2E6B"]), 0.7)
-            a = math.radians(18)
-            B.box((wall - sx * 0.75, y + w / 2, 3.25), (1.5, w * 0.92, 0.04), aw, rot=(0, -sx * a, 0))
-            for k in range(int(w * 1.6)):                             # scalloped fringe
-                B.box((wall - sx * 1.46, y + 0.3 + k * 0.62, 2.95), (0.02, 0.5, 0.18), aw)
-            B.box((wall - sx * 0.3, y + w / 2, 0.45), (0.6, w * 0.6, 0.9), kit.mat("3A2A1E", 0.5))   # counter / crates
-            for k in range(int(w * 2)):
-                B.box((wall - sx * 0.3, y + 0.5 + k * 0.45, 1.0), (0.3, 0.3, 0.2),
-                      kit.mat(random.choice(["C9A86A", "8A9A6A", "B5523B", "D8CFC0"]), 0.8))
-        for z in (5.2, 8.6, 12.0):                                    # AC units up the wall
-            if random.random() < 0.55:
-                real.ac_unit(wall, y + random.uniform(0.8, w - 0.8), z + random.uniform(-0.3, 0.3), sx)
-        if random.random() < 0.4:
-            real.pipe(wall, y + 0.2, sx, random.uniform(10, 16))
-        # kerb, bollards, bins, plants, scooters
-        B.box((sx * (x0 - 3.9), y + w / 2, 0.16), (0.25, w - 0.05, 0.32), kerb, bev=0.01)
-        r = random.random()
-        kx = sx * (x0 - 3.45)
-        if r < 0.3:
-            scooter(kx + sx * 0.2, y + w / 2, random.uniform(-0.4, 0.4) + math.pi / 2 * 0.15)
-        elif r < 0.45:
-            B.cyl((sx * (x0 - 0.8), y + w / 2, 0.75), 0.3, 0.9, kit.mat("2F5A3A", 0.5, 0.3), 16)   # bin
-            B.cyl((sx * (x0 - 0.8), y + w / 2, 1.22), 0.32, 0.05, kit.mat("1E3A26", 0.5, 0.3), 16)
-        elif r < 0.6:
-            B.cyl((sx * (x0 - 0.7), y + w / 2, 0.6), 0.32, 0.6, kit.mat("8A5A3A", 0.8), 12, r2=0.26)  # pot
-            B.ball((sx * (x0 - 0.7), y + w / 2, 1.2), 0.45, kit.mat("2E4A26", 0.8, bump=0.6, scale=40), 2)
-        for k in range(2):
-            B.cyl((sx * (x0 - 3.6), y + 0.6 + k * w / 2, 0.75), 0.07, 0.9, kit.mat("2A2D33", 0.4, 0.7), 10)
-        y += w
+    while y < y1:                                                         # kerb stones, one by one
+        B.box((sx * (x0 - 3.93), y + 0.5, 0.17), (0.24, 0.98, 0.35), kerb, bev=0.02); y += 1.0
+    y = max(y0, 4.0) + random.uniform(0, 2)
+    while y < y1:                                                         # along the kerb
+        r = random.random(); kx = sx * (x0 - 3.35)
+        if r < 0.36:
+            scooter(kx, y, random.uniform(-0.4, 0.4) + math.pi / 2 * 0.15, z=0.3); y += 1.7
+        elif r < 0.66 and y > 9:                                        # a parked car in the gutter lane
+            L.car((sx * (x0 - 5.05), y + 2.2, 0), 0 if sx < 0 else math.pi, random.choice(L.CAR_COLOURS), random.choice(["hatch", "sedan", "van", "taxi"])); y += 5.4
+        elif r < 0.8:
+            L.prop(random.choice(["planter_box_01", "planter_box_02"]), (kx, y, 0.3), out, 1.0); y += 2.2
+        else:
+            L.prop(random.choice(["fire_hydrant", "metal_trash_can", "utility_box_01"]), (kx, y, 0.3), out + random.uniform(-0.2, 0.2), 1.0); y += 1.8
+    y = max(y0, 1.0) + random.uniform(0, 1)
+    while y < min(y1, 40):                                              # along the shopfronts
+        mid = random.choice(L.KERB["market"] + L.KERB["homes"]); w0, d0, h0 = L.size(mid); k = min(1.0, 1.3 / h0)
+        L.prop(mid, (sx * (x0 - 0.35 - d0 * k / 2), y, 0.3), out + random.uniform(-0.4, 0.4), k); y += max(w0, d0) * k + random.uniform(0.4, 2.0)
+    for k in range(int((y1 - y0) / 3.5)):
+        B.cyl((sx * (x0 - 3.6), y0 + 1.0 + k * 3.5, 0.72), 0.07, 0.85, kit.mat("2A2D33", 0.4, 0.7), 14)
+        B.cyl((sx * (x0 - 3.6), y0 + 1.0 + k * 3.5, 1.12), 0.09, 0.07, kit.mat("C9B27A", 0.35, 0.8), 14)
+    L.dry_leaves((min(sx * (x0 - 4.4), sx * x0), max(sx * (x0 - 4.4), sx * x0), y0, 24), 160, seed=int(x0 * 7) + sx, z=0.31)
     if sx < 0:
-        B.cyl((-1.8, 10, 0.01), 0.42, 0.02, kit.mat("1A1A1C", 0.35, 0.8, bump=0.6, scale=40), 24)   # manhole
-        B.cyl((sx * (x0 - 3.7), 8.5, 0.5), 0.14, 0.7, kit.mat("A82A22", 0.3, 0.2, coat=1), 16)      # hydrant
-        B.ball((sx * (x0 - 3.7), 8.5, 0.88), 0.14, kit.mat("A82A22", 0.3, 0.2, coat=1), 2)
+        L.prop("water_manhole_cover", (-1.8, 7, 0.012 - L.size("water_manhole_cover")[2]), 0.3)
 
 
 # ---------- sets ----------
@@ -269,23 +247,55 @@ def street(frames=600, length=260, road_w=7.0, walk_w=4.0, density=1.0, cars=10,
     The stage is the zebra crossing at y 0..3."""
     facs = facades()
     wet_road((2 * road_w + 2 * walk_w + 6, length * 2.4), (0, length * 0.9, 0))
-    concrete = kit.mat("4E4F55", 0.4, bump=0.3, scale=6)
+    concrete = L.surface("concrete_pavement", 2.6, tint="6A6A6E", keep=0.4, wet=0.55)
     for sx in (-1, 1):
         kit.cube((sx * (road_w + walk_w / 2), length * 0.9, 0.15), (walk_w, length * 2.4, 0.3), concrete, bev=0.04)
-    paint = kit.mat("9A9A96", 0.45)
+    paint = L.surface("worn_asphalt", 2.2, tint="C9C7BE", keep=0.2, wet=0.5, relief=0.8)
     for i in range(-4, 5):   # zebra crossing on the stage
         kit.plane((i * 1.45, 1.2, 0.004), (0.8, 4.2), paint)
     for k in range(3, 50):   # lane dashes
         kit.plane((0, 6 + k * 6.0, 0.004), (0.14, 3.0), kit.mat("E0A82E", 0.4))
     x0 = road_w + walk_w
+    fronts = min(near, 48) if near else -14          # up to here the street wall is real fronts; towers rise behind them
+    if near:
+        for sx in (-1, 1):
+            y = -14.0
+            while y < fronts:
+                bays = random.choice((3, 4, 4, 5)); fl = random.randint(4, 7); w = bays * 3.0
+                L.building(sx * x0, y if sx < 0 else y + w, 0.3, bays, fl, math.pi / 2 if sx < 0 else -math.pi / 2,
+                           random.choice(["6A5A50", "7A5A48", "5A6068", "8A7A68", "5E4E5A"]), random.choice(["red_brick_03", "painted_brick", "stone_block_wall", "worn_plaster_wall"]),
+                           lit=0.5, depth=5.0, ground="shops", seed=random.randrange(9999), clutter=1.0 if y < 26 else 0.5)
+                for q in range(bays):                 # glowing signs and awnings over the shops (no letters)
+                    yy = y + 1.5 + q * 3.0; c = random.choice(NEON)
+                    if y > -6 and random.random() < 0.8:
+                        B.box((sx * (x0 - 0.16), yy, 3.3), (0.1, 2.5, 0.42), kit.mat("0E0F12", 0.4, 0.5))
+                        B.box((sx * (x0 - 0.23), yy, 3.3), (0.03, random.uniform(1.4, 2.2), 0.09), kit.glow(c, 11))
+                        for e in (-1, 1):
+                            B.box((sx * (x0 - 0.23), yy, 3.3 + e * 0.17), (0.02, 2.42, 0.02), kit.glow(c, 7))
+                    if y > -6 and random.random() < 0.45:
+                        aw = real.fabric(random.choice(["7A2E2E", "2E4A6B", "6B5A2E", "2E6B4A"]))
+                        B.box((sx * (x0 - 0.75), yy, 3.02), (1.4, 2.7, 0.04), aw, rot=(0, sx * math.radians(18), 0))
+                        for k in range(9):
+                            B.box((sx * (x0 - 1.42), yy - 1.2 + k * 0.3, 2.72), (0.02, 0.27, 0.2), aw)
+                if random.random() < 0.7:             # a vertical blade sign, tubes on a dark case
+                    yy = y + random.uniform(2, w - 2); hh = random.uniform(2.4, 4.0); c = random.choice(NEON)
+                    B.box((sx * (x0 - 0.75), yy, 7.0), (1.1, 0.16, hh), kit.mat("0E0F12", 0.4, 0.5))
+                    for e in (-1, 1):
+                        B.box((sx * (x0 - 0.75), yy + e * 0.1, 7.0), (0.7, 0.03, hh * 0.86), kit.glow(c, 5))
+                y += w
+        for k, (sx, y, c) in enumerate(((-1, 9, "FF5DA8"), (1, 10, "4FD8FF"), (-1, 24, "7A5CFF"), (1, 26, "FF9A3D"))):
+            kit.area(f"neon_wash{k}", (sx * (x0 - 5.5), y - 3, 10.5), (sx * x0, y + 4, 6.5), 1500, c, 4)     # the signs' colour on the brick
     shop_cols = ["C98A4A", "B0A080", "D07A30", "7A90B0", "A05A8A"]
     for sx in (-1, 1):
         y = -14.0
         while y < length:
             w = random.uniform(8, 16) / density; dep = random.uniform(10, 16)
             h = random.uniform(18, 75) * (1 + y / length)
-            bx = sx * (x0 + dep / 2)
-            building(bx, y + w / 2, dep, w, h, facs, side=sx)
+            real_front = near and y + w / 2 < fronts
+            bx = sx * (x0 + dep / 2 + (6.5 if real_front else 0))
+            building(bx, y + w / 2, dep, w, max(h, 34) if real_front else h, facs, side=sx)
+            if real_front:
+                y += w + random.uniform(0.2, 1.2); continue
             fx = sx * (x0 - 0.05)
             kit.plane((fx, y + w / 2, 2.0), (3.6, w * 0.8), kit.mat(random.choice(shop_cols), 0.5, emit=random.uniform(0.6, 1.2), sample=False),
                       rot=(0, math.radians(90), 0))
@@ -301,7 +311,7 @@ def street(frames=600, length=260, road_w=7.0, walk_w=4.0, density=1.0, cars=10,
             y += w + random.uniform(0.2, 1.2)
     if near:                                   # real detail where the camera looks
         for sx in (-1, 1):
-            street_life(x0, sx, -14, near, frames)
+            street_life(x0, sx, -14, fronts, frames)
         if wires:
             real.wires(2 * x0, near, n=7, sag=1.2)
         B.flush("street_life")
@@ -323,7 +333,7 @@ def rooftop(frames=600, density=1.0, ledge_y=2.5, streams=8):
     facs = facades()
     H = 60.0   # roof height: the stage sits at z = 0, the city below at z = -H
     B = real.Batch()                                                    # its own batch: never takes the caller's pending parts
-    roof = real.concrete("5A5B60", wet=0.55, scale=1.0)                 # weathered, with damp patches that mirror the city
+    roof = L.surface("concrete_tiles_02", 3.2, tint="5A5B60", keep=0.5, wet=0.75)                 # weathered, with damp patches that mirror the city
     kit.cube((0, -2, -0.5), (18, 14, 1.0), roof)
     kit.cube((0, -2, -H / 2 - 1), (18, 14, H - 1), facs[0])
     parapet = real.concrete("6A6A6E", wet=0.0, scale=2.0)
@@ -352,12 +362,19 @@ def rooftop(frames=600, density=1.0, ledge_y=2.5, streams=8):
         B.cyl((x, y, 0.95), 0.16, 0.06, kit.mat("6E7075", 0.35, 0.8), 14)
     for k in range(7):                                                   # a cable tray along the parapet
         B.box((-7 + k * 2.2, ledge_y + 1.95, 0.12), (2.0, 0.22, 0.04), kit.mat("4A4C50", 0.5, 0.6))
-    kit.cyl((7, 2.2, 2.2), 1.3, 3.2, kit.mat("6B4A35", 0.7, bump=0.4), 24)   # water tank
+    kit.cyl((7, 2.2, 2.2), 1.3, 3.2, L.surface("weathered_brown_planks", 1.5, tint="6B4A35", keep=0.6), 24)   # water tank
     for k in range(5):                                                   # its ribs and a ladder
         kit.cyl((7, 2.2, 0.9 + k * 0.65), 1.32, 0.05, kit.mat("4A3427", 0.6, 0.3), 24)
     for k in range(6):
         B.box((5.68, 2.2, 0.8 + k * 0.45), (0.04, 0.5, 0.03), dark)
     B.flush("roof_detail")
+    # what a real roof collects: condensers, tanks, crates, chairs, plants, a dish of tools, a ladder
+    for mid, x, y, rz, k in (("exterior_aircon_unit", -3.6, 3.9, 0.0, 1.1), ("exterior_aircon_unit", -2.5, 3.95, 0.0, 1.1), ("wooden_crate_01", 4.6, 3.6, 0.4, 1.0),
+                             ("plastic_crate_02", 5.4, 3.3, -0.3, 1.0), ("Barrel_01", -5.2, 3.6, 0.2, 1.0), ("barrel_03", 5.6, 0.9, 0.2, 1.0), ("planter_box_01", 1.9, 4.2, 0.0, 1.0),
+                             ("planter_box_02", -0.6, 4.2, 0.0, 1.0), ("plastic_monobloc_chair_01", -3.9, 1.6, 0.7, 1.0), ("outdoor_table_chair_set_01", -4.6, 0.0, 0.4, 1.0),
+                             ("potted_plant_02", 3.6, 4.1, 0.5, 1.4), ("utility_box_01", -7.6, 3.8, 0.0, 1.0)):
+        L.prop(mid, (x, y, 0), rz, k)
+    L.dry_leaves((-8, 8, -7, 4.5), 260, seed=5)
     for x in (-5, 5):
         kit.cube((x, ledge_y + 2.25, 1.6), (0.1, 0.1, 0.1), kit.glow("warm", 8))
     # the city below: a grid of blocks, streets with light trails, towers that get taller farther out

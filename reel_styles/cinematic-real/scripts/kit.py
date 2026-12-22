@@ -2,8 +2,8 @@
 
 Everything is built from a fixed seed and keyframed, so any frame renders the same on any machine.
 """
-import bpy, math, os, random
-from mathutils import Vector
+import bpy, bmesh, math, os, random
+from mathutils import Vector, Matrix
 
 FONT = os.path.join(os.path.dirname(__file__), "..", "assets", "Poppins-Black.ttf")
 PAL = dict(gold="FFC43D", gold_deep="E39A12", gold_rim="C98A1A", silver="C9D1DA", silver_deep="8D97A3",
@@ -81,10 +81,17 @@ def _finish(o, m, bev=0.0, smooth=False, seg=3):
             p.use_smooth = True
     return o
 
+def _new(name, build, loc, rot=(0, 0, 0)):
+    """A mesh object made directly, without Blender's operators: those get slower with every object in
+    the file, so a dense place took minutes to build; this takes a moment."""
+    me = bpy.data.meshes.new(name); bm = bmesh.new(); bm.loops.layers.uv.new("UVMap")
+    build(bm); bm.normal_update(); bm.to_mesh(me); bm.free()
+    o = bpy.data.objects.new(name, me); bpy.context.scene.collection.objects.link(o)
+    o.location = loc; o.rotation_euler = rot
+    return o
+
 def cube(loc, size, m, bev=0.0, rz=0.0):
-    bpy.ops.mesh.primitive_cube_add(size=1, location=loc, rotation=(0, 0, rz))
-    o = bpy.context.object; o.scale = size
-    bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
+    o = _new("Cube", lambda bm: bmesh.ops.create_cube(bm, size=1, matrix=Matrix.Diagonal((*size, 1)), calc_uvs=True), loc, (0, 0, rz))
     t = min(abs(v) for v in size)
     if not bev and CHAMFER and t >= 0.03 and m is not None:
         bev = min(0.012, t * 0.2)
@@ -93,18 +100,17 @@ def cube(loc, size, m, bev=0.0, rz=0.0):
     return _finish(o, m, bev)
 
 def cyl(loc, r, d, m, v=32, rot=(0, 0, 0), bev=0.0, smooth=False):
-    bpy.ops.mesh.primitive_cylinder_add(vertices=v, radius=r, depth=d, location=loc, rotation=rot)
-    return _finish(bpy.context.object, m, bev, smooth)
+    o = _new("Cylinder", lambda bm: bmesh.ops.create_cone(bm, cap_ends=True, segments=v, radius1=r, radius2=r, depth=d, calc_uvs=True), loc, rot)
+    return _finish(o, m, bev, smooth)
 
 def ball(loc, scale, m, seg=24):
-    bpy.ops.mesh.primitive_uv_sphere_add(segments=seg, ring_count=seg // 2, location=loc)
-    o = bpy.context.object
+    o = _new("Sphere", lambda bm: bmesh.ops.create_uvsphere(bm, u_segments=seg, v_segments=seg // 2, radius=1, calc_uvs=True), loc)
     o.scale = (scale,) * 3 if isinstance(scale, (int, float)) else scale
     return _finish(o, m, smooth=True)
 
 def plane(loc, size, m, rot=(0, 0, 0)):
-    bpy.ops.mesh.primitive_plane_add(size=1, location=loc, rotation=rot)
-    o = bpy.context.object; o.scale = (size[0], size[1], 1)
+    o = _new("Plane", lambda bm: bmesh.ops.create_grid(bm, x_segments=1, y_segments=1, size=0.5, calc_uvs=True), loc, rot)
+    o.scale = (size[0], size[1], 1)
     return _finish(o, m)
 
 def tube(pts, r, m, name="tube"):
@@ -170,7 +176,25 @@ def night_sky(top="070B1E", mid="1C2350", horizon="4A3A5A", strength=0.9, light=
     m = e.new(0.57); m.color = rgb(mid)
     nt.links.new(sep.outputs["Z"], ramp.inputs["Fac"])
     cam_bg = nt.nodes.new("ShaderNodeBackground"); cam_bg.inputs["Strength"].default_value = strength
-    nt.links.new(ramp.outputs["Color"], cam_bg.inputs["Color"])
+    # a real night sky: broken cloud lit from below by the city, thinning upwards, and faint stars between
+    flat = nt.nodes.new("ShaderNodeMapping"); flat.inputs["Scale"].default_value = (1.0, 1.0, 3.2)
+    nt.links.new(tc.outputs["Generated"], flat.inputs["Vector"])
+    cl = nt.nodes.new("ShaderNodeTexNoise"); cl.inputs["Scale"].default_value = 2.6; cl.inputs["Detail"].default_value = 8; cl.inputs["Distortion"].default_value = 0.4
+    nt.links.new(flat.outputs["Vector"], cl.inputs["Vector"])
+    cr = nt.nodes.new("ShaderNodeMapRange"); cr.inputs["From Min"].default_value = 0.46; cr.inputs["From Max"].default_value = 0.72
+    nt.links.new(cl.outputs["Fac"], cr.inputs["Value"])
+    fall = nt.nodes.new("ShaderNodeMapRange"); fall.inputs["From Min"].default_value = 0.05; fall.inputs["From Max"].default_value = 0.8
+    fall.inputs["To Min"].default_value = 0.6; fall.inputs["To Max"].default_value = 0.08; nt.links.new(sep.outputs["Z"], fall.inputs["Value"])
+    cm = nt.nodes.new("ShaderNodeMath"); cm.operation = "MULTIPLY"; nt.links.new(cr.outputs["Result"], cm.inputs[0]); nt.links.new(fall.outputs["Result"], cm.inputs[1])
+    mc = nt.nodes.new("ShaderNodeMix"); mc.data_type = "RGBA"; mc.inputs["B"].default_value = [min(1, v * 1.7 + 0.01) for v in rgb(horizon)[:3]] + [1]
+    nt.links.new(cm.outputs[0], mc.inputs["Factor"]); nt.links.new(ramp.outputs["Color"], mc.inputs["A"])
+    vs = nt.nodes.new("ShaderNodeTexVoronoi"); vs.inputs["Scale"].default_value = 90; nt.links.new(tc.outputs["Generated"], vs.inputs["Vector"])
+    sr = nt.nodes.new("ShaderNodeMapRange"); sr.inputs["From Min"].default_value = 0.07; sr.inputs["From Max"].default_value = 0.02; sr.inputs["To Max"].default_value = 0.5
+    nt.links.new(vs.outputs["Distance"], sr.inputs["Value"])
+    clear = nt.nodes.new("ShaderNodeMath"); clear.operation = "SUBTRACT"; clear.inputs[0].default_value = 1.0; clear.use_clamp = True; nt.links.new(cr.outputs["Result"], clear.inputs[1])
+    sm = nt.nodes.new("ShaderNodeMath"); sm.operation = "MULTIPLY"; nt.links.new(sr.outputs["Result"], sm.inputs[0]); nt.links.new(clear.outputs[0], sm.inputs[1])
+    ad = nt.nodes.new("ShaderNodeVectorMath"); ad.operation = "ADD"; nt.links.new(mc.outputs["Result"], ad.inputs[0]); nt.links.new(sm.outputs[0], ad.inputs[1])
+    nt.links.new(ad.outputs["Vector"], cam_bg.inputs["Color"])
     lit = nt.nodes.new("ShaderNodeBackground"); lit.inputs["Color"].default_value = rgb("2A3560"); lit.inputs["Strength"].default_value = light
     lp = nt.nodes.new("ShaderNodeLightPath"); mix = nt.nodes.new("ShaderNodeMixShader")
     nt.links.new(lp.outputs["Is Camera Ray"], mix.inputs["Fac"])

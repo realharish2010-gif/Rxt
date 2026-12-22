@@ -12,6 +12,7 @@ import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
 import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
 import {BokehPass} from 'three/addons/postprocessing/BokehPass.js';
 import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
+import {ContactShadows} from './ao.js';
 
 const W = 1080, H = 1920;
 const $ = id => document.getElementById(id);
@@ -300,14 +301,16 @@ export const showBrand = on => { $('brand').style.display = on ? '' : 'none'; };
 export function beginFrame() { fx = {flash: 0, shake: 0}; cam.fov = 38; }
 // ---- optional film finish: bloom (glow on bright gold, lights, confetti) and depth of field
 let composer = null, bloomPass = null, bokehPass = null;
-/** post({bloom: 0..1.5, threshold: .75, dof: false}) once at build time turns on the film finish.
+/** post({bloom: 0..1.5, threshold: .75, dof: false}) once at build time turns on the film finish
+ *  (ao: soft contact shadows, 0 turns them off).
  *  Change it per shot from frame(t) with post.bloom(v) and post.focus(distance, aperture). */
-export function post({bloom = .45, threshold = .78, radius = .5, dof = false, focus = 12, aperture = .0006, maxblur = .006} = {}) {
+export function post({bloom = .45, threshold = .78, radius = .5, dof = false, focus = 12, aperture = .0006, maxblur = .006, ao = .9} = {}) {
   // the composer's own target, half-float (bloom sees real highlight energy) with 4x MSAA so edges
   // stay anti-aliased like the plain renderer's (a default composer target has no MSAA)
   const rt = new THREE.WebGLRenderTarget(W, H, {type: THREE.HalfFloatType, samples: 4});
   composer = new EffectComposer(renderer, rt); composer.setPixelRatio(1); composer.setSize(W, H);
   composer.addPass(new RenderPass(scene, cam));
+  if (ao) composer.addPass(new ContactShadows(scene, cam, W / 2, H / 2, {strength: ao}));   // soft shade in corners and under objects
   if (dof) { bokehPass = new BokehPass(scene, cam, {focus, aperture, maxblur}); composer.addPass(bokehPass); }
   bloomPass = new UnrealBloomPass(new THREE.Vector2(W / 2, H / 2), bloom, radius, threshold); composer.addPass(bloomPass);
   composer.addPass(new OutputPass());

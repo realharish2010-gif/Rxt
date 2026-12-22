@@ -6,6 +6,7 @@
 // Import it from a scene:  const W = await import('/reel3d/world.js');
 // Everything is deterministic in t, like the rest of the kit.
 import * as K from './kit.js';
+import * as L from './setlib.js';
 const {THREE, scene, cam, canvasTex, shadowed, cl, ease, back, el, esc, ui, stage, floor, floorMat, hemi, key, rim} = K;
 
 // seeded random that does not disturb the kit's sequence
@@ -23,10 +24,10 @@ const std = (color, o = {}) => new THREE.MeshStandardMaterial({color, roughness:
 
 // ------------------------------------------------------------------ toon materials
 export const T = {
-  gold: std(0xF2B532, {roughness: .4, metalness: .22}), goldRim: std(0xC98A1A, {roughness: .45, metalness: .25}),
+  gold: std(0xF2B532, {roughness: .32, metalness: .55}), goldRim: std(0xD9971C, {roughness: .3, metalness: .7}),
   silver: std(0xE4E9EF, {roughness: .4, metalness: .2}), silverRim: std(0xA7B1BD, {roughness: .45, metalness: .25}),
   ink: std(0x17181c, {flatShading: false, roughness: .6}), glove: std(0xffffff, {flatShading: false}),
-  red: std(0xE5463E), white: std(0xffffff), lens: std(0x0c0c10, {roughness: .12, metalness: .7}),
+  red: L.surface('waffle_pique_cotton', {size: .5, tint: 0xE5463E, bump: 2}), white: std(0xffffff), lens: std(0x0c0c10, {roughness: .12, metalness: .7}),
   gem: std(0x1f9e63, {roughness: .25, metalness: .1, transparent: true, opacity: .9}),
   gemDark: std(0x0e5c3a, {roughness: .3}),
 };
@@ -39,6 +40,10 @@ const SKIES = {
   dusk:   {stops: ['#4a78c9', '#9fb6d8', '#f6c590'], ground: 0x3a3442, fog: 0xe9b98d, sun: 2.4, amb: 1, rim: 0xffd2a0, ui: 'dark'},
   day:    {stops: ['#5aa9f0', '#a9d6f7', '#e8f6ff'], ground: 0x7ac77f, fog: 0xd8efff, sun: 2.6, amb: 1.1, rim: 0xffffff, ui: 'dark'},
   sunset: {stops: ['#ff8a5c', '#ffb36b', '#ffe0a3'], ground: 0x5a3b3b, fog: 0xffc98f, sun: 2.4, amb: 1, rim: 0xffe0b0, ui: 'dark'},
+  // skies for the richly built places (places.js, setlib.js), where lamps and windows do the lighting:
+  street_night: {stops: ['#0b1030', '#1b2256', '#4a3560'], ground: 0x14161f, fog: 0x232048, sun: .42, amb: .28, rim: 0x86a0ff, sunCol: 0x9db4ff, ui: 'dark'},
+  lamplight: {stops: ['#1a1330', '#2a1d3c', '#3a2636'], ground: 0x1a1512, fog: 0x2a1d3c, sun: .75, amb: .42, rim: 0x8fa6ff, sunCol: 0xffd9ae, rimI: .5, ui: 'dark'},
+  indoor_day: {stops: ['#cfe4f4', '#e8f2f8', '#f4f4ee'], ground: 0x6a6258, fog: 0xe4eef4, sun: 1.7, amb: .7, rim: 0xffffff, sunCol: 0xfff0d6, rimI: .3, ui: 'dark'},
   acid:   {stops: ['#efe24a', '#e4d43a', '#d3c22a'], ground: 0xc9b82a, fog: 0xe4d43a, sun: 2.4, amb: 1.1, rim: 0xffffff, ui: 'light'},
   blush:  {stops: ['#ffd9e2', '#f7c6d3', '#efb3c4'], ground: 0xe8a9bb, fog: 0xf7c6d3, sun: 2.3, amb: 1.1, rim: 0xffffff, ui: 'light'},
 };
@@ -48,6 +53,11 @@ for (const s of Object.values(SKIES)) {
     g.fillStyle = gr; g.fillRect(0, 0, w, h);
   });
 }
+// photographed skies: they light every surface and show in every reflection; outdoors they are the view too
+const ENV = {night: ['potsdamer_platz', .55, null], dusk: ['belfast_sunset_puresky', .55, 'belfast_sunset_puresky'], day: ['kloofendal_48d_partly_cloudy_puresky', .5, 'kloofendal_48d_partly_cloudy_puresky'], sunset: ['the_sky_is_on_fire', .5, 'the_sky_is_on_fire'],
+  street_night: ['potsdamer_platz', .5, null], lamplight: ['hotel_room', .4, null], indoor_day: ['lebombo', .55, null]};
+for (const [k, [sid, i, view]] of Object.entries(ENV)) SKIES[k].photo = Object.assign(L.env(K.renderer, sid), {i, view: !!view});
+const studioEnv = scene.environment;
 const ground = new THREE.Mesh(new THREE.CircleGeometry(120, 48), std(0x0f2e1f, {flatShading: false, roughness: .95}));
 ground.rotation.x = -Math.PI / 2; ground.position.y = -.01; ground.receiveShadow = true; scene.add(ground);
 /** sky preset: studio (RXT green) | night | dusk | day | sunset | acid (pattern-interrupt yellow) | blush.
@@ -55,11 +65,15 @@ ground.rotation.x = -Math.PI / 2; ground.position.y = -.01; ground.receiveShadow
 export function sky(name, {from = null, mix = 1, fog = true, near = 30, far = 110} = {}) {
   const a = SKIES[name] || SKIES.studio, b = from ? SKIES[from] : null;
   const p = b ? mix : 1;
-  scene.background = p < .5 && b ? b.tex : a.tex;
+  const now = p < .5 && b ? b : a, ph = now.photo;
+  scene.background = ph && ph.view && ph.tex ? ph.tex : now.tex; scene.backgroundIntensity = ph && ph.view ? .85 : 1;
+  scene.environment = ph && ph.env ? ph.env : studioEnv; scene.environmentIntensity = ph ? ph.i : 1;
   const col = (x, y) => b ? new THREE.Color(y).lerp(new THREE.Color(x), p) : new THREE.Color(x);
   ground.material.color.copy(col(a.ground, b && b.ground));
   scene.fog = fog ? new THREE.Fog(col(a.fog, b && b.fog), near, far) : null;
   key.intensity = lerp(b ? b.sun : a.sun, a.sun, p); hemi.intensity = lerp(b ? b.amb : a.amb, a.amb, p);
+  key.color.copy(col(a.sunCol ?? 0xfff3d6, b && (b.sunCol ?? 0xfff3d6)));
+  rim.intensity = a.rimI ?? 1.3;
   rim.color.copy(col(a.rim, b && b.rim)); floorMat.opacity = .3;
   K.$('brand').style.color = a.ui === 'light' ? '#1b1a10' : '#fff';
   return a;
@@ -137,9 +151,9 @@ export class Buddy {
     const body = metal === 'silver' ? T.silver : T.gold, rimM = metal === 'silver' ? T.silverRim : T.goldRim;
     this.g = new THREE.Group(); this.root = new THREE.Group(); this.g.add(this.root);
     this.faceMat = new THREE.MeshStandardMaterial({roughness: .5, metalness: .05});
-    const disc = new THREE.Mesh(new THREE.CylinderGeometry(1, 1, .34, 16), [rimM, this.faceMat, body]);
+    const disc = new THREE.Mesh(new THREE.CylinderGeometry(1, 1, .34, 72), [rimM, this.faceMat, body]);
     disc.rotation.x = Math.PI / 2; this.root.add(disc);
-    const bevel = new THREE.Mesh(new THREE.TorusGeometry(1, .1, 6, 16), rimM); bevel.position.z = .12; this.root.add(bevel);
+    const bevel = new THREE.Mesh(new THREE.TorusGeometry(1, .1, 20, 72), rimM); bevel.position.z = .12; this.root.add(bevel);
     this.arms = [-1, 1].map(sd => {
       const p = new THREE.Group(); p.position.set(sd * .97, -.1, 0);
       const a = new THREE.Mesh(new THREE.CapsuleGeometry(.055, .5, 4, 8), T.ink); a.position.y = -.3; p.add(a);
@@ -154,8 +168,8 @@ export class Buddy {
     });
     if (hat === 'beanie') {
       const b = new THREE.Group();
-      const dome = new THREE.Mesh(new THREE.SphereGeometry(.78, 12, 8, 0, Math.PI * 2, 0, Math.PI / 2), T.red); b.add(dome);
-      const cuff = new THREE.Mesh(new THREE.CylinderGeometry(.82, .82, .26, 12), T.red); cuff.position.y = .02; b.add(cuff);
+      const dome = new THREE.Mesh(L.layout(new THREE.SphereGeometry(.78, 40, 20, 0, Math.PI * 2, 0, Math.PI / 2), .5), T.red); b.add(dome);
+      const cuff = new THREE.Mesh(L.layout(new THREE.CylinderGeometry(.82, .82, .26, 40), .5), T.red); cuff.position.y = .02; b.add(cuff);
       const pom = new THREE.Mesh(new THREE.IcosahedronGeometry(.2, 1), T.white); pom.position.y = .82; b.add(pom);
       b.position.set(0, .66, 0); b.scale.set(1, .85, .55); b.rotation.z = -.08; this.root.add(b); this.hat = b;
     }
@@ -197,7 +211,7 @@ export class Buddy {
 }
 
 // ------------------------------------------------------------------ low-poly coins, towers, confetti
-const tCoinGeo = new THREE.CylinderGeometry(1, 1, .2, 14);
+const tCoinGeo = new THREE.CylinderGeometry(1, 1, .2, 48);
 /** a single flat-shaded coin mesh */
 export function tcoin(s = 1, metal = 'gold') {
   const m = new THREE.Mesh(tCoinGeo, metal === 'silver' ? [T.silverRim, T.silver, T.silver] : [T.goldRim, T.gold, T.gold]);
@@ -359,26 +373,32 @@ export class HookFX {
 export class Town {
   constructor({houses = 9, seed = 4, moon = true} = {}) {
     const R = rng(seed); this.g = new THREE.Group(); this.windows = [];
-    const walls = [0x2e4d6b, 0x3c3a63, 0x2f5c55, 0x4b3f6b, 0x35506e, 0x24414f].map(c => std(c));
-    const roofs = [0x1d2b45, 0x2a2540, 0x1b3a36].map(c => std(c));
+    const walls = [0x4f7fae, 0x6d69ad, 0x4f9a8c, 0x8470b8, 0xb5705f, 0xb9944f].map((c, i) => L.surface(['beige_wall_001', 'painted_brick', 'painted_plaster_wall'][i % 3], {size: 2.6, tint: c}));
+    const roofs = [0x7a3b34, 0x4a4468, 0x35595a].map(c => L.surface('clay_roof_tiles_02', {size: 1.7, tint: c, bump: 2}));
+    const trim = L.surface('oak_veneer_01', {size: 1.4, tint: 0xe9dcc0}), wood = L.surface('dark_wood', {size: 1.2});
     const winOn = () => new THREE.MeshStandardMaterial({color: 0xffe6a0, emissive: 0xffd36b, emissiveIntensity: 1, flatShading: true});
     for (const [zRow, sc] of [[-5, 1], [-11, 1.25]]) {
       for (let i = 0; i < houses; i++) {
         const w = 2.4 + R() * 1.4, hgt = (2.6 + R() * 3) * sc, x = -14 + i * (28 / (houses - 1)) + (R() - .5) * 1.2 + (zRow === -11 ? 1.4 : 0);
         const h = new THREE.Group(); h.position.set(x, 0, zRow + (R() - .5));
-        const body = new THREE.Mesh(new THREE.BoxGeometry(w, hgt, 2.4), walls[Math.floor(R() * walls.length)]); body.position.y = hgt / 2; h.add(body);
-        const roof = new THREE.Mesh(new THREE.ConeGeometry(w * .78, 1.5 * sc, 4), roofs[Math.floor(R() * roofs.length)]);
+        L.box(h, [w, hgt, 2.4], [0, 0, 0], walls[Math.floor(R() * walls.length)], 0, .04); L.box(h, [w + .12, .34, 2.5], [0, 0, 0], L.surface('stone_block_wall', {size: 1.4})); L.box(h, [w + .2, .12, 2.6], [0, hgt - .06, 0], trim);
+        if (w > 2.9) { L.box(h, [.4, 1.2, .4], [w * .28, hgt + .5, -.3], L.surface('red_brick_03', {size: 1.3})); }
+        const roof = new THREE.Mesh(L.layout(new THREE.ConeGeometry(w * .82, 1.5 * sc, 4), 1.7), roofs[Math.floor(R() * roofs.length)]);
         roof.rotation.y = Math.PI / 4; roof.position.y = hgt + .74 * sc; roof.scale.z = .7; h.add(roof);
         const cols = w > 3 ? 2 : 1, rows = Math.max(1, Math.floor(hgt / 1.6));
         for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
           const m = winOn(); const win = new THREE.Mesh(new THREE.PlaneGeometry(.62, .72), m);
-          win.position.set(cols === 1 ? 0 : (c - .5) * w * .45, 1.1 + r * 1.5, 1.21); h.add(win);
+          const wx = cols === 1 ? 0 : (c - .5) * w * .45, wy = 1.1 + r * 1.5; win.position.set(wx, wy, 1.225); h.add(win);
+          for (const d of [-.35, .35]) L.box(h, [.08, .86, .1], [wx + d, wy - .43, 1.23], trim); L.box(h, [.9, .08, .16], [wx, wy - .46, 1.26], trim); L.box(h, [.9, .1, .14], [wx, wy + .36, 1.25], trim); L.box(h, [.04, .72, .05], [wx, wy - .36, 1.24], trim); L.box(h, [.62, .04, .05], [wx, wy, 1.24], trim);
+          for (const d of [-.56, .56]) L.box(h, [.3, .8, .05], [wx + d, wy - .4, 1.23], wood);
           this.windows.push({m, on: R() > .3, hue: R()});
         }
         shadowed(h); this.g.add(h);
       }
     }
-    const road = new THREE.Mesh(new THREE.PlaneGeometry(120, 5), std(0x26272e, {flatShading: false})); road.rotation.x = -Math.PI / 2; road.position.set(0, .005, 1.5); road.receiveShadow = true; this.g.add(road);
+    L.ground(this.g, [120, 60], [0, 27], L.surface('cobblestone_floor_08', {size: 3.4, tint: 0x6f6d85, wet: .7, bump: 1.6}), .005);
+    for (let i = -14; i <= 14; i += 4.7) if (Math.abs(i) > 3) { L.prop(this.g, 'street_lamp_01', [i, 0, -2.6], {h: 4.6}); const q = new THREE.Mesh(new THREE.SphereGeometry(.17, 12, 8), L.glow(0xffd89a, 4)); q.position.set(i, 4.4, -2.6); this.g.add(q); }
+    L.row(this.g, ['planter_box_01', 'wooden_barrels_01', 'painted_wooden_bench', 'potted_plant_02', 'wooden_crate_01'], [-14, 0, -3.2], 28, {max: 1.3, seed, gap: 1.8});
     const line = new THREE.Mesh(new THREE.PlaneGeometry(120, .12), new THREE.MeshBasicMaterial({color: 0xf2c94c})); line.rotation.x = -Math.PI / 2; line.position.set(0, .01, 3.6); this.g.add(line);
     if (moon) {
       this.moon = new THREE.Mesh(new THREE.IcosahedronGeometry(1.6, 1), new THREE.MeshBasicMaterial({color: 0xf4f1e4, fog: false})); this.moon.position.set(5, 17, -30); this.g.add(this.moon);

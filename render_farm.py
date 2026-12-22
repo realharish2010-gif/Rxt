@@ -126,7 +126,7 @@ class Farm:
     parts: {k: (start, end)} for the helpers. takeover(k, start, end) is called (once per part)
     when a helper can't deliver, so the caller renders that part itself."""
 
-    def __init__(self, scene, parts, blur, browsers, tmp, takeover, started_minutes=8, done_minutes=30, engine="web3d"):
+    def __init__(self, scene, parts, blur, browsers, tmp, takeover, started_minutes=8, done_minutes=45, engine="web3d"):
         self.scene, self.parts, self.blur, self.browsers = pathlib.Path(scene).resolve(), parts, blur, browsers
         self.engine = engine  # web3d (scene.js in a browser) or blender (scene.py, reels_blender.py)
         self.tmp, self.takeover = pathlib.Path(tmp), takeover

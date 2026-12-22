@@ -9,6 +9,7 @@ import bpy, bmesh, math, random
 import numpy as np
 from mathutils import Vector, Matrix, Euler
 import kit, render
+import setlib as L
 
 
 def look(split=1.0, warmth=1.0, halation=0.35, grain=0.018, vignette=1.0, exposure=0.0):
@@ -124,98 +125,19 @@ def _coords(nt, scale):
 
 
 def brick(col="5E524A", mortar="2A2724", scale=1.0, wet=0.35, side="x"):
-    """Real brick: staggered bricks with colour variation, recessed mortar, soot and grime that
-    gather low on the wall, and wet streaks (lower roughness) running down."""
-    name = f"brick_{col}_{mortar}_{scale}_{wet}_{side}"
-    if name in bpy.data.materials:
-        return bpy.data.materials[name]
-    m, nt, b = _nodes(name); L = nt.links.new
-    tc = nt.nodes.new("ShaderNodeTexCoord"); mp = nt.nodes.new("ShaderNodeMapping")
-    # bricks run along the wall (y) and up (z): map (y, z) to the texture's (x, y)
-    mp.inputs["Rotation"].default_value = (math.pi / 2, 0, math.pi / 2) if side == "x" else (math.pi / 2, 0, 0)
-    L(tc.outputs["Object"], mp.inputs["Vector"])
-    br = nt.nodes.new("ShaderNodeTexBrick")
-    br.inputs["Scale"].default_value = 4.2 * scale; br.inputs["Mortar Size"].default_value = 0.018
-    br.inputs["Mortar Smooth"].default_value = 0.2; br.inputs["Bias"].default_value = 0.0
-    br.inputs["Brick Width"].default_value = 0.5; br.inputs["Row Height"].default_value = 0.18
-    c = kit.rgb(col)
-    br.inputs["Color1"].default_value = c
-    br.inputs["Color2"].default_value = [v * 0.62 for v in c[:3]] + [1]
-    br.inputs["Mortar"].default_value = kit.rgb(mortar)
-    L(mp.outputs["Vector"], br.inputs["Vector"])
-    # grime: large noise, darker near the ground
-    n = nt.nodes.new("ShaderNodeTexNoise"); n.inputs["Scale"].default_value = 0.8; n.inputs["Detail"].default_value = 8
-    L(tc.outputs["Object"], n.inputs["Vector"])
-    sep = nt.nodes.new("ShaderNodeSeparateXYZ"); L(tc.outputs["Object"], sep.inputs[0])
-    low = nt.nodes.new("ShaderNodeMapRange"); low.inputs["From Min"].default_value = 0; low.inputs["From Max"].default_value = 3.5
-    low.inputs["To Min"].default_value = 0.45; low.inputs["To Max"].default_value = 1.0
-    L(sep.outputs["Z"], low.inputs["Value"])
-    mul = nt.nodes.new("ShaderNodeMix"); mul.data_type = "RGBA"; mul.blend_type = "MULTIPLY"; mul.inputs["Factor"].default_value = 1
-    L(br.outputs["Color"], mul.inputs["A"]); L(n.outputs["Color"], mul.inputs["B"])
-    mul2 = nt.nodes.new("ShaderNodeMath"); mul2.operation = "MULTIPLY"
-    hsv = nt.nodes.new("ShaderNodeHueSaturation"); L(mul.outputs["Result"], hsv.inputs["Color"])
-    L(low.outputs["Result"], hsv.inputs["Value"]); L(hsv.outputs["Color"], b.inputs["Base Color"])
-    # wet streaks: stretched noise -> roughness 0.15..0.75
-    st = nt.nodes.new("ShaderNodeTexNoise"); st.inputs["Scale"].default_value = 3; st.inputs["Detail"].default_value = 4
-    smp = nt.nodes.new("ShaderNodeMapping"); smp.inputs["Scale"].default_value = (6, 6, 0.25)
-    L(tc.outputs["Object"], smp.inputs["Vector"]); L(smp.outputs["Vector"], st.inputs["Vector"])
-    rr = nt.nodes.new("ShaderNodeMapRange"); rr.inputs["From Min"].default_value = 0.35; rr.inputs["From Max"].default_value = 0.65
-    rr.inputs["To Min"].default_value = 0.85; rr.inputs["To Max"].default_value = 0.85 - 0.7 * wet
-    L(st.outputs["Fac"], rr.inputs["Value"]); L(rr.outputs["Result"], b.inputs["Roughness"])
-    # mortar recess + rough brick faces
-    bp = nt.nodes.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = 0.6; bp.inputs["Distance"].default_value = 0.02
-    L(br.outputs["Fac"], bp.inputs["Height"])
-    bp2 = nt.nodes.new("ShaderNodeBump"); bp2.inputs["Strength"].default_value = 0.25
-    fine = nt.nodes.new("ShaderNodeTexNoise"); fine.inputs["Scale"].default_value = 60; fine.inputs["Detail"].default_value = 4
-    L(tc.outputs["Object"], fine.inputs["Vector"]); L(fine.outputs["Fac"], bp2.inputs["Height"]); L(bp2.outputs["Normal"], bp.inputs["Normal"])
-    L(bp.outputs["Normal"], b.inputs["Normal"])
-    return m
+    """Photographed brick wall recoloured to col: every brick, chip and mortar joint is real, with
+    soot gathering low on the wall; wet makes it glossier. (side and mortar are kept for old scenes.)"""
+    return L.surface("red_brick_03", 1.9 / scale, tint=col, keep=0.45, dirt=0.7, rough=-0.45 * wet, relief=1.4,
+                     name=f"brick_{col}_{scale}_{wet}")
 
 
 def wet_ground(col="17181B", puddles=0.5, cobble=True):
-    """Wet asphalt or cobbles with real puddles: a noise mask makes mirror-smooth pools between
-    rough, darker ground, with raindrop ripples (fine bump) everywhere."""
-    name = f"wetground_{col}_{puddles}_{cobble}"
-    if name in bpy.data.materials:
-        return bpy.data.materials[name]
-    m, nt, b = _nodes(name); L = nt.links.new
-    tc = nt.nodes.new("ShaderNodeTexCoord")
-    n = nt.nodes.new("ShaderNodeTexNoise"); n.inputs["Scale"].default_value = 0.35; n.inputs["Detail"].default_value = 6
-    n.inputs["Roughness"].default_value = 0.6
-    L(tc.outputs["Object"], n.inputs["Vector"])
-    mask = nt.nodes.new("ShaderNodeMapRange")
-    mask.inputs["From Min"].default_value = 0.62 - puddles * 0.2; mask.inputs["From Max"].default_value = 0.66 - puddles * 0.2
-    L(n.outputs["Fac"], mask.inputs["Value"])                  # 1 = puddle
-    rough = nt.nodes.new("ShaderNodeMapRange"); rough.inputs["To Min"].default_value = 0.42; rough.inputs["To Max"].default_value = 0.015
-    L(mask.outputs["Result"], rough.inputs["Value"]); L(rough.outputs["Result"], b.inputs["Roughness"])
-    c = kit.rgb(col)
-    base = nt.nodes.new("ShaderNodeMix"); base.data_type = "RGBA"
-    base.inputs["A"].default_value = c; base.inputs["B"].default_value = [v * 0.35 for v in c[:3]] + [1]
-    L(mask.outputs["Result"], base.inputs["Factor"])
-    height = None
-    if cobble:
-        v = nt.nodes.new("ShaderNodeTexVoronoi"); v.feature = "DISTANCE_TO_EDGE"; v.inputs["Scale"].default_value = 3.2
-        L(tc.outputs["Object"], v.inputs["Vector"])
-        cr = nt.nodes.new("ShaderNodeMapRange"); cr.inputs["From Max"].default_value = 0.08
-        L(v.outputs["Distance"], cr.inputs["Value"]); height = cr.outputs["Result"]
-        tint = nt.nodes.new("ShaderNodeTexVoronoi"); tint.inputs["Scale"].default_value = 3.2
-        L(tc.outputs["Object"], tint.inputs["Vector"])
-        tm = nt.nodes.new("ShaderNodeMix"); tm.data_type = "RGBA"; tm.blend_type = "MULTIPLY"; tm.inputs["Factor"].default_value = 0.35
-        L(base.outputs["Result"], tm.inputs["A"]); L(tint.outputs["Color"], tm.inputs["B"])
-        L(tm.outputs["Result"], b.inputs["Base Color"])
-    else:
-        L(base.outputs["Result"], b.inputs["Base Color"])
-    rip = nt.nodes.new("ShaderNodeTexVoronoi"); rip.inputs["Scale"].default_value = 40
-    L(tc.outputs["Object"], rip.inputs["Vector"])
-    bp = nt.nodes.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = 0.08; L(rip.outputs["Distance"], bp.inputs["Height"])
-    if height is not None:                      # cobble edges, flattened inside puddles
-        flat = nt.nodes.new("ShaderNodeMath"); flat.operation = "MULTIPLY"
-        inv = nt.nodes.new("ShaderNodeMath"); inv.operation = "SUBTRACT"; inv.inputs[0].default_value = 1
-        L(mask.outputs["Result"], inv.inputs[1]); L(height, flat.inputs[0]); L(inv.outputs[0], flat.inputs[1])
-        bp2 = nt.nodes.new("ShaderNodeBump"); bp2.inputs["Strength"].default_value = 0.5; bp2.inputs["Distance"].default_value = 0.03
-        L(flat.outputs[0], bp2.inputs["Height"]); L(bp2.outputs["Normal"], bp.inputs["Normal"])
-    L(bp.outputs["Normal"], b.inputs["Normal"])
-    return m
+    """Photographed cobbles or worn asphalt after rain: real stones and cracks, damp and dark, with
+    standing water in the low patches that mirrors every light."""
+    lum = sum(kit.rgb(col)[:3]) / 3
+    return L.surface("cobblestone_floor_08" if cobble else "asphalt_02", 2.6 if cobble else 3.4,
+                     tint=None if lum < 0.02 else col, keep=0.5, wet=0.35 + puddles, relief=1.3,
+                     name=f"wetground_{col}_{puddles}_{cobble}")
 
 
 def haze(size=(14, 70, 16), loc=(0, 28, 8), density=0.012, col="D9E1EA"):
@@ -331,78 +253,48 @@ def steam(loc, frames, h=3.0):
     return o
 
 
-def alley(frames=600, depth=60, width=7.0, lamps=1, blinds=True, clutter=1.0, fog=0.0, cobble=True, steam_vent=False, rake=1.5):
-    """A narrow wet alley straight ahead: real brick walls with recessed windows, fire escapes,
-    drainpipes, AC units, sagging wires, a dumpster, crates and bins, steam from a grate,
-    cobbles with mirror puddles, caged lamps with hard cones in thin haze, and rain.
+def alley(frames=600, depth=40, width=7.0, lamps=1, blinds=False, clutter=1.0, fog=0.0, cobble=True, steam_vent=False, rake=1.0,
+          day=False, wet=None, rain_=None, kind="lane", walls=None, tints=None, ground="shops", lit=None, escapes=False, sky=None, leaves=0.4):
+    """A narrow old-city lane straight ahead: real plastered, painted and brick house fronts with deep
+    windows, lit rooms, open shops and shutters, air conditioners, pipes, tangles of wire, crates,
+    barrels, pots and chairs along the walls and real cobbles underfoot.
+      day=True: a sunlit morning lane, dry, one side in light and the other in shade.
+      day=False: an evening lane after rain, warm shopfronts mirrored in puddles.
+      kind / walls / tints / ground / leaves: see setlib.lane. sky: a sky id for the light above.
     The stage is around y 0..3 between the walls."""
-    kit.plane((0, depth / 2 - 6, 0), (width * 2 + 4, depth + 12), wet_ground(cobble=cobble))
+    wet = (0.0 if day else 0.6) if wet is None else wet
+    L.sky(sky or ("kloofendal_48d_partly_cloudy_puresky" if day else "belfast_sunset_puresky"), strength=1.0 if day else 0.35,
+          light=1.1 if day else 0.2, rot=40, haze=0.5)
+    L.lane(width, -8, depth, walls=walls or ("worn_plaster_wall", "painted_brick", "yellow_plaster", "peeling_painted_wall", "damaged_plaster"),
+           tints=tints or ("D9B98C", "B9836A", "A9B8A8", "C9A9A0", "8FA6B5"), floors=(3, 4), lit=(0.05 if day else 0.4) if lit is None else lit,
+           ground=ground, paving="cobblestone_floor_08" if cobble else "worn_asphalt", tint="8A8378" if day else "5A5650", wet=wet, kind=kind, clutter=clutter,
+           keep=[(0, 1.5, 1.6)], seed=random.randrange(9999), lamps=True, leaves=leaves)
+    if day:                                          # low sun over the roofs: a hard edge of light across the lane
+        sun = bpy.data.lights.new("lane_sun", "SUN"); sun.energy = 9.0; sun.color = (1.0, 0.86, 0.66); sun.angle = 0.01
+        so = bpy.data.objects.new("lane_sun", sun); bpy.context.scene.collection.objects.link(so)
+        so.rotation_euler = (0.38, 0.30, 0)
+        rake = 0
     for sx in (-1, 1):
-        x = sx * (width / 2 + 0.5)
-        y = -8.0
-        while y < depth:
-            seg = random.uniform(6, 11); hgt = random.uniform(14, 26)
-            col = random.choice(["A07A66", "8E6A58", "B08C78", "7E604F"])   # grime darkens these
-            kit.cube((x + sx * 0.5, y + seg / 2, hgt / 2), (1.0, seg, hgt), brick(col))
-            B.box((x - sx * 0.02, y + seg / 2, hgt + 0.2), (0.4, seg, 0.4), kit.mat("4A4642", 0.8, bump=0.4))  # cornice
-            B.box((x - sx * 0.01, y + seg / 2, 0.45), (0.12, seg, 0.9), kit.mat("3A3734", 0.9, bump=0.8, scale=14))  # base course
-            near = y < depth * 0.45
-            for k in range(int(seg // 2.4)):
-                for fl in range(1, int(hgt // 3.2)):
-                    wy, wz = y + 1.3 + k * 2.4, fl * 3.2 + 0.4
-                    lit = random.random() < 0.1
-                    if near:
-                        window(x, wy, wz, sx, lit)
-                    else:
-                        B.box((x - sx * 0.01, wy, wz), (0.02, 1.0, 1.4), kit.glow("FFD49A", 4) if lit else kit.mat("0A0B0D", 0.05))
-            if random.random() < 0.6:
-                fire_escape(x, y + seg / 2, sx, range(2, int(hgt // 3.2), 1 if near else 2))
-            if random.random() < 0.7:
-                pipe(x, y + random.uniform(0.4, seg - 0.4), sx, hgt)
-            for _ in range(random.randint(0, 2)):
-                ac_unit(x, y + random.uniform(1, seg - 1), random.choice((3.2, 6.4, 9.6)) + 1.2, sx)
-            if random.random() < 0.45:               # doorway with a lit transom and steps
-                dy = y + seg / 2
-                B.box((x - sx * 0.02, dy, 1.3), (0.12, 1.3, 2.6), kit.mat("120F0D", 0.6, bump=0.3, scale=20))
-                B.box((x - sx * 0.05, dy, 2.75), (0.08, 1.5, 0.12), kit.mat("2A2826", 0.6))
-                B.box((x - sx * 0.08, dy, 2.95), (0.02, 1.2, 0.3), kit.glow("FFE2B0", 6))
-                B.box((x - sx * 0.35, dy, 0.08), (0.6, 1.6, 0.16), kit.mat("55514C", 0.85, bump=0.6, scale=20))
-            y += seg
-    can = kit.mat("2B2D31", 0.35, 0.7, bump=0.4, scale=18)
-    for i in range(int(7 * clutter)):                # bins, crates, boxes, bags
-        sx = random.choice((-1, 1)); px = sx * (width / 2 - 0.7); py = random.uniform(2, depth * 0.5)
-        r = random.random()
-        if r < 0.35:
-            B.cyl((px, py, 0.55), 0.42, 1.1, can, 20, smooth=True)
-            B.cyl((px, py, 1.12), 0.46, 0.06, can, 20, smooth=True)
-        elif r < 0.7:
-            for k in range(random.randint(1, 3)):
-                B.box((px, py + random.uniform(-0.1, 0.1), 0.42 + k * 0.82), (0.9, 0.9, 0.8),
-                         kit.mat("55524D", 0.85, bump=0.7, scale=10), bev=0.02, rz=random.uniform(-0.3, 0.3))
-        else:
-            for k in range(3):
-                kit.ball((px + random.uniform(-0.4, 0.4), py + random.uniform(-0.4, 0.4), 0.3),
-                         (0.45, 0.4, 0.32), kit.mat("0C0C0D", 0.25), 12)
-    dumpster((-(width / 2 - 1.0), random.uniform(7, 12), 0))
-    wires(width, depth, n=int(6 * clutter))
-    if steam_vent:                                   # a few seconds per frame (volume)
-        steam((width / 2 - 1.6, random.uniform(5, 9), 0), frames)
+        if escapes:
+            y = random.uniform(5, 9)
+            while y < 24:
+                fire_escape(sx * (width / 2 + 0.1), y, sx, range(2, 5)); y += random.uniform(8, 12)
+    for i in range(0 if day else lamps):             # wall lamps with warm pools
+        sx = -1 if i % 2 == 0 else 1
+        lamp_at(Vector((sx * (width / 2 - 0.2), 4 + i * 11, 4.6)), 2600)
     if rake:                                         # cold sky spill grazing down both walls: shows every brick
         for sx in (-1, 1):
             for yy in (2, 14):
-                kit.area("rake", (-sx * (width / 2 - 0.6), yy, 16), (sx * (width / 2 + 0.2), yy + 4, 2), 1800 * rake, "C9D6E6", 2.5)
-    for i in range(lamps):                           # wall lamps throwing hard cones
-        sx = -1 if i % 2 == 0 else 1
-        lamp_at(Vector((sx * (width / 2 - 0.2), 4 + i * 14, 5.2)))
+                kit.area("rake", (-sx * (width / 2 - 0.6), yy, 15), (sx * (width / 2 + 0.2), yy + 4, 2), 900 * rake, "C9D6E6", 2.5)
     if blinds:
         blind_light(Vector((width / 2 - 0.4, 0.5, 4.5)), Vector((-width / 2 - 0.2, 2.5, 2.6)))   # inside the alley, not behind the wall
-    # the far end of the alley: a lit street beyond, seen through haze
-    kit.plane((0, depth + 2, 8), (width * 3, 18), kit.glow("C9D6E6", 0.9), rot=(math.pi / 2, 0, 0))
-    lamp_at(Vector((width / 2 - 0.3, depth - 4, 6)), 3000)
+    if steam_vent:                                   # a few seconds per frame (volume)
+        steam((width / 2 - 1.6, random.uniform(5, 9), 0), frames)
     if fog:
         haze(size=(width + 2, depth - 3, 18), loc=(0, depth / 2 + 4.5, 9), density=fog)   # starts behind the stage
     B.flush("alley")
-    rain(frames)
+    if (not day) if rain_ is None else rain_:
+        rain(frames)
 
 
 def lamp_at(p, energy=4200):
@@ -482,143 +374,32 @@ def lights(hero=(0, 1.2, 1.5), power=1.0):
 # ---------------------------------------------------------------- interiors (any real place)
 
 def plaster(col="E8D9C0", rough=0.85, stain=0.35):
-    """Painted plaster wall: slight colour drift, damp stains low down, fine trowel bump."""
-    name = f"plaster_{col}_{rough}_{stain}"
-    if name in bpy.data.materials:
-        return bpy.data.materials[name]
-    m, nt, b = _nodes(name); L = nt.links.new
-    tc = nt.nodes.new("ShaderNodeNewGeometry")
-    n = nt.nodes.new("ShaderNodeTexNoise"); n.inputs["Scale"].default_value = 0.9; n.inputs["Detail"].default_value = 6
-    L(tc.outputs["Position"], n.inputs["Vector"])
-    c = kit.rgb(col)
-    ramp = nt.nodes.new("ShaderNodeValToRGB"); e = ramp.color_ramp.elements
-    e[0].position = 0.35; e[0].color = [v * (1 - 0.35 * stain) for v in c[:3]] + [1]; e[1].position = 0.65; e[1].color = c
-    L(n.outputs["Fac"], ramp.inputs["Fac"]); L(ramp.outputs["Color"], b.inputs["Base Color"])
-    b.inputs["Roughness"].default_value = rough
-    f = nt.nodes.new("ShaderNodeTexNoise"); f.inputs["Scale"].default_value = 40; f.inputs["Detail"].default_value = 3
-    L(tc.outputs["Position"], f.inputs["Vector"])
-    bp = nt.nodes.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = 0.12
-    L(f.outputs["Fac"], bp.inputs["Height"]); L(bp.outputs["Normal"], b.inputs["Normal"])
-    return m
+    """Photographed painted plaster in this colour: hairline cracks, trowel marks, patches and damp
+    low down. stain (0 to 1): how old and marked the wall is."""
+    sid = "white_plaster_02" if stain < 0.2 else "painted_plaster_wall" if stain < 0.45 else "worn_plaster_wall"
+    return L.surface(sid, 2.4, tint=col, keep=0.25, dirt=min(1, stain * 1.1), rough=rough - 0.85, name=f"plaster_{col}_{rough}_{stain}")
 
 
 def tiles(col="CFC6B8", col2="BDB2A2", grout="8C8478", size=0.6, rough=0.18):
-    """Glossy floor tiles with grout lines and a slight tone change tile to tile."""
-    name = f"tiles_{col}_{col2}_{size}"
-    if name in bpy.data.materials:
-        return bpy.data.materials[name]
-    m, nt, b = _nodes(name); L = nt.links.new
-    tc = nt.nodes.new("ShaderNodeNewGeometry")
-    br = nt.nodes.new("ShaderNodeTexBrick")
-    br.inputs["Scale"].default_value = 1.0 / size; br.inputs["Mortar Size"].default_value = 0.01
-    br.inputs["Brick Width"].default_value = 1.0; br.inputs["Row Height"].default_value = 1.0; br.offset = 0.0
-    br.inputs["Color1"].default_value = kit.rgb(col); br.inputs["Color2"].default_value = kit.rgb(col2)
-    br.inputs["Mortar"].default_value = kit.rgb(grout)
-    L(tc.outputs["Position"], br.inputs["Vector"]); L(br.outputs["Color"], b.inputs["Base Color"])
-    rr = nt.nodes.new("ShaderNodeMapRange"); rr.inputs["To Min"].default_value = rough; rr.inputs["To Max"].default_value = 0.7
-    L(br.outputs["Fac"], rr.inputs["Value"]); L(rr.outputs["Result"], b.inputs["Roughness"])
-    bp = nt.nodes.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = 0.3
-    L(br.outputs["Fac"], bp.inputs["Height"]); L(bp.outputs["Normal"], b.inputs["Normal"])
-    return m
+    """Photographed glossy floor tiles in this colour, with real grout, wear and dull walked-on paths."""
+    return L.surface("floor_tiles_06" if size > 0.35 else "square_tiled_wall", size * 4, tint=col, keep=0.4, dirt=0.0,
+                     rough=rough - 0.35, relief=0.7, name=f"tiles_{col}_{col2}_{size}")
 
 
-def wood(col="6B4226", rough=0.45):
-    """Real wood: long grain stretched along the board (wave + noise), darker late-wood lines,
-    a slightly glossier varnish on the grain and a fine pore bump."""
-    name = f"wood_{col}_{rough}"
-    if name in bpy.data.materials:
-        return bpy.data.materials[name]
-    m, nt, b = _nodes(name); L = nt.links.new
-    tc = nt.nodes.new("ShaderNodeTexCoord")
-    mp = nt.nodes.new("ShaderNodeMapping"); mp.inputs["Scale"].default_value = (1.0, 1.0, 9.0)
-    L(tc.outputs["Object"], mp.inputs["Vector"])
-    wv = nt.nodes.new("ShaderNodeTexWave"); wv.wave_type = "RINGS"; wv.rings_direction = "Z"
-    wv.inputs["Scale"].default_value = 3.2; wv.inputs["Distortion"].default_value = 6.0
-    wv.inputs["Detail"].default_value = 3.0; wv.inputs["Detail Scale"].default_value = 1.4
-    L(mp.outputs["Vector"], wv.inputs["Vector"])
-    c = kit.rgb(col)
-    ramp = nt.nodes.new("ShaderNodeValToRGB"); e = ramp.color_ramp.elements
-    e[0].position = 0.15; e[0].color = [v * 0.55 for v in c[:3]] + [1]
-    e[1].position = 0.75; e[1].color = [min(1, v * 1.15) for v in c[:3]] + [1]
-    L(wv.outputs["Fac"], ramp.inputs["Fac"]); L(ramp.outputs["Color"], b.inputs["Base Color"])
-    rr = nt.nodes.new("ShaderNodeMapRange"); rr.inputs["To Min"].default_value = rough * 0.7; rr.inputs["To Max"].default_value = min(1, rough * 1.25)
-    L(wv.outputs["Fac"], rr.inputs["Value"]); L(rr.outputs["Result"], b.inputs["Roughness"])
-    pore = nt.nodes.new("ShaderNodeTexNoise"); pore.inputs["Scale"].default_value = 90; pore.inputs["Detail"].default_value = 2
-    L(mp.outputs["Vector"], pore.inputs["Vector"])
-    bp = nt.nodes.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = 0.08
-    L(pore.outputs["Fac"], bp.inputs["Height"])
-    bp2 = nt.nodes.new("ShaderNodeBump"); bp2.inputs["Strength"].default_value = 0.06
-    L(wv.outputs["Fac"], bp2.inputs["Height"]); L(bp.outputs["Normal"], bp2.inputs["Normal"])
-    L(bp2.outputs["Normal"], b.inputs["Normal"])
-    return m
+def wood(col="6B4226", rough=0.4, scale=1.0):
+    """Photographed varnished wood in this colour: real grain, knots, scratches and rubbed edges."""
+    return L.surface("wood_table_001", 1.3 / scale, tint=col, keep=0.45, rough=rough - 0.5, relief=0.6, name=f"wood_{col}_{rough}_{scale}")
 
 
-def fabric(col="7A3B3B"):
-    """Woven cloth: a fine crossed weave bump, soft sheen at grazing angles, a little colour drift."""
-    name = f"fabric_{col}"
-    if name in bpy.data.materials:
-        return bpy.data.materials[name]
-    m, nt, b = _nodes(name); L = nt.links.new
-    tc = nt.nodes.new("ShaderNodeTexCoord")
-    b.inputs["Base Color"].default_value = kit.rgb(col); b.inputs["Roughness"].default_value = 0.92
-    b.inputs["Sheen Weight"].default_value = 0.6; b.inputs["Sheen Roughness"].default_value = 0.4
-    b.inputs["Sheen Tint"].default_value = [min(1, v * 1.6 + 0.15) for v in kit.rgb(col)[:3]] + [1]
-    w1 = nt.nodes.new("ShaderNodeTexWave"); w1.inputs["Scale"].default_value = 260; w1.bands_direction = "X"
-    w2 = nt.nodes.new("ShaderNodeTexWave"); w2.inputs["Scale"].default_value = 260; w2.bands_direction = "Y"
-    for w in (w1, w2):
-        L(tc.outputs["Object"], w.inputs["Vector"])
-    mx = nt.nodes.new("ShaderNodeMath"); mx.operation = "MULTIPLY"
-    L(w1.outputs["Fac"], mx.inputs[0]); L(w2.outputs["Fac"], mx.inputs[1])
-    n = nt.nodes.new("ShaderNodeTexNoise"); n.inputs["Scale"].default_value = 30; n.inputs["Detail"].default_value = 2
-    L(tc.outputs["Object"], n.inputs["Vector"])
-    bp = nt.nodes.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = 0.35
-    L(mx.outputs[0], bp.inputs["Height"])
-    bp2 = nt.nodes.new("ShaderNodeBump"); bp2.inputs["Strength"].default_value = 0.2
-    L(n.outputs["Fac"], bp2.inputs["Height"]); L(bp.outputs["Normal"], bp2.inputs["Normal"])
-    L(bp2.outputs["Normal"], b.inputs["Normal"])
-    return m
+def fabric(col="8A3B2E", scale=1.0):
+    """Photographed woven cloth in this colour: threads, folds of light and a soft sheen."""
+    return L.surface("rough_linen", 0.6 / scale, tint=col, keep=0.0, relief=1.3, sheen=0.5, name=f"fabric_{col}_{scale}")
 
 
 def concrete(col="5A5B60", wet=0.0, scale=1.0):
-    """Weathered cast concrete: tonal blotches and water stains, darker grime gathering in a
-    large-scale pattern, fine aggregate bump, shallow cracks, and (wet>0) glossy damp patches
-    that mirror the lights around them."""
-    name = f"concrete_{col}_{wet}_{scale}"
-    if name in bpy.data.materials:
-        return bpy.data.materials[name]
-    m, nt, b = _nodes(name); L = nt.links.new
-    tc = nt.nodes.new("ShaderNodeTexCoord")
-    c = kit.rgb(col)
-    big = nt.nodes.new("ShaderNodeTexNoise"); big.inputs["Scale"].default_value = 0.35 * scale; big.inputs["Detail"].default_value = 5
-    L(tc.outputs["Object"], big.inputs["Vector"])
-    ramp = nt.nodes.new("ShaderNodeValToRGB"); e = ramp.color_ramp.elements
-    e[0].position = 0.3; e[0].color = [v * 0.55 for v in c[:3]] + [1]
-    e[1].position = 0.7; e[1].color = [min(1, v * 1.12) for v in c[:3]] + [1]
-    L(big.outputs["Fac"], ramp.inputs["Fac"])
-    cr = nt.nodes.new("ShaderNodeTexVoronoi"); cr.feature = "DISTANCE_TO_EDGE"; cr.inputs["Scale"].default_value = 0.55 * scale
-    L(tc.outputs["Object"], cr.inputs["Vector"])
-    crack = nt.nodes.new("ShaderNodeMapRange"); crack.inputs["From Min"].default_value = 0.0; crack.inputs["From Max"].default_value = 0.012
-    crack.inputs["To Min"].default_value = 0.8; crack.inputs["To Max"].default_value = 1.0   # hairline, not crazy paving
-    L(cr.outputs["Distance"], crack.inputs["Value"])
-    mul = nt.nodes.new("ShaderNodeVectorMath"); mul.operation = "SCALE"
-    L(ramp.outputs["Color"], mul.inputs[0]); L(crack.outputs["Result"], mul.inputs["Scale"])
-    L(mul.outputs["Vector"], b.inputs["Base Color"])
-    if wet:
-        pud = nt.nodes.new("ShaderNodeTexNoise"); pud.inputs["Scale"].default_value = 0.5 * scale; pud.inputs["Detail"].default_value = 3
-        L(tc.outputs["Object"], pud.inputs["Vector"])
-        pm = nt.nodes.new("ShaderNodeMapRange"); pm.inputs["From Min"].default_value = 0.62 - wet * 0.15; pm.inputs["From Max"].default_value = 0.68 - wet * 0.15
-        pm.inputs["To Min"].default_value = 0.78; pm.inputs["To Max"].default_value = 0.04
-        L(pud.outputs["Fac"], pm.inputs["Value"]); L(pm.outputs["Result"], b.inputs["Roughness"])
-    else:
-        b.inputs["Roughness"].default_value = 0.82
-    ag = nt.nodes.new("ShaderNodeTexNoise"); ag.inputs["Scale"].default_value = 70; ag.inputs["Detail"].default_value = 3
-    L(tc.outputs["Object"], ag.inputs["Vector"])
-    bp = nt.nodes.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = 0.18
-    L(ag.outputs["Fac"], bp.inputs["Height"])
-    bp2 = nt.nodes.new("ShaderNodeBump"); bp2.inputs["Strength"].default_value = 0.15; bp2.inputs["Distance"].default_value = 0.01
-    L(crack.outputs["Result"], bp2.inputs["Height"]); L(bp.outputs["Normal"], bp2.inputs["Normal"])
-    L(bp2.outputs["Normal"], b.inputs["Normal"])
-    return m
+    """Photographed cast concrete: stains, cracks, patches and aggregate; wet>0 adds puddles that
+    mirror the lights around them."""
+    return L.surface("concrete_floor_worn_001", 3.0 / scale, tint=col, keep=0.5, wet=wet, dirt=0.3, name=f"concrete_{col}_{wet}_{scale}")
 
 
 def ceiling_fan(loc, frames, rpm=0.9):
@@ -843,67 +624,90 @@ def chair(loc, rz=0.0, col="5A3A22"):
             B.box(P(a, b2, 0.22), (0.04, 0.04, 0.45), w, rz=rz)
 
 
-def room(frames=600, width=6.6, depth=6.0, height=3.1, wall="E5D3B5", floor=None, window=True, dusk=True, clutter=1.0, tube=True, lamp_power=160):
-    """A real Indian apartment living room in the evening: plastered walls with stains and a
-    skirting line, glossy tiled floor, a barred window with curtains onto a dusk city, a ceiling
-    fan turning, a tube light, a sofa, a chai table, a TV unit, a steel almirah, a money plant,
-    a blank wall calendar and clock, switchboards and wires. The hero stands at about (0, 1.4)."""
+def room(frames=600, width=6.6, depth=6.0, height=3.1, wall="E5D3B5", floor=None, window=True, dusk=True, clutter=1.0, tube=True, lamp_power=160,
+         view=None, sofa_id="sofa_03"):
+    """A real Indian apartment living room: worn painted plaster, a real floor, a deep window with
+    grille, moving curtains and the actual city beyond it, a ceiling fan, a sofa with cushions, a table
+    laid for tea, a TV cabinet, books, brass, framed pictures, plants, slippers and wires. All furniture
+    is scanned. dusk=False is morning: a hard sun shaft falls across the floor. view: a sky id for what
+    the window shows. The hero stands at about (0, 1.4)."""
     W, D, H = width, depth, height
-    wm = plaster(wall)
-    kit.cube((0, D, H / 2), (W, 0.2, H), wm)                              # back wall
+    wm = plaster(wall, stain=0.4)
+    wx, wz, ww, wh = -0.6, 1.75, 2.0, 1.5                                   # the window opening
+    if window:                                                              # the back wall, built round a deep opening
+        for x0, x1, z0, z1 in ((-W / 2, wx - ww / 2, 0, H), (wx + ww / 2, W / 2, 0, H),
+                               (wx - ww / 2, wx + ww / 2, 0, wz - wh / 2), (wx - ww / 2, wx + ww / 2, wz + wh / 2, H)):
+            kit.cube(((x0 + x1) / 2, D + 0.05, (z0 + z1) / 2), (x1 - x0, 0.3, z1 - z0), wm)
+    else:
+        kit.cube((0, D, H / 2), (W, 0.2, H), wm)
     for s in (-1, 1):
-        kit.cube((s * W / 2, D / 2 - 2, H / 2), (0.2, D + 4, H), plaster(wall, stain=0.5))
-    kit.plane((0, D / 2 - 2, 0), (W, D + 4), floor or tiles())
-    kit.plane((0, D / 2 - 2, H), (W, D + 4), plaster("F2EADB"), rot=(math.pi, 0, 0))
-    for x0, y0, sx, sy in ((0, D - 0.11, W, 0.03), (-W / 2 + 0.11, D / 2 - 2, 0.03, D + 4), (W / 2 - 0.11, D / 2 - 2, 0.03, D + 4)):
-        B.box((x0, y0, 0.06), (sx, sy, 0.12), kit.mat("8C8478", 0.4))      # skirting
+        kit.cube((s * (W / 2 + 0.1), D / 2 - 2, H / 2), (0.2, D + 4, H), plaster(wall, stain=0.5))
+    kit.plane((0, D / 2 - 2, 0), (W, D + 4), floor or L.surface("large_floor_tiles_02", 2.4, tint="B9A58A", keep=0.6, rough=-0.12, relief=0.35))
+    kit.plane((0, D / 2 - 2, H), (W, D + 4), plaster("F2EADB", stain=0.2), rot=(math.pi, 0, 0))
+    sk = wood("5A3A26", 0.35)
+    for x0, y0, sx, sy in ((0, D - 0.12, W, 0.03), (-W / 2 + 0.015, D / 2 - 2, 0.03, D + 4), (W / 2 - 0.015, D / 2 - 2, 0.03, D + 4)):
+        B.box((x0, y0, 0.06), (sx, sy, 0.12), sk)                           # skirting
+        B.box((x0, y0, H - 0.05), (sx * 1.0 if sx > 1 else 0.06, sy if sy > 1 else 0.06, 0.1), plaster("F2EADB", stain=0.2))   # cornice
     if window:
-        wx = -0.6
-        sky = kit.glow("E8946A" if dusk else "CFE6FF", 1.1 if dusk else 3.0)
-        kit.plane((wx, D + 3, 1.7), (3.4, 2.4), sky, rot=(math.pi / 2, 0, 0))
-        for k in range(26):   # far lit windows of other buildings
-            B.box((wx + random.uniform(-1.6, 1.6), D + 2.8, random.uniform(0.9, 2.2)), (0.08, 0.01, 0.1), kit.glow("FFD08A", 3))
-        kit.cube((wx, D + 2.9, 1.0), (3.4, 0.1, 1.2), kit.mat("3A3440", 0.9))   # silhouetted buildings
-        frame = kit.mat("F4F1EA", 0.5)
-        B.box((wx, D, 1.65), (2.0, 0.3, 0.08), frame); B.box((wx, D, 2.55), (2.0, 0.3, 0.08), frame)
-        B.box((wx - 1.0, D, 2.1), (0.08, 0.3, 1.0), frame); B.box((wx + 1.0, D, 2.1), (0.08, 0.3, 1.0), frame)
-        bpy_hole = kit.cube((wx, D, 2.1), (1.92, 0.22, 0.86), kit.mat("000000", 1.0))
-        bpy_hole.hide_render = True
-        for k in range(9):   # grill bars
-            B.box((wx - 0.88 + k * 0.22, D - 0.06, 2.1), (0.02, 0.02, 0.86), kit.mat("2B2B2E", 0.4, 0.7))
-        B.box((wx, D - 0.06, 2.1), (1.9, 0.02, 0.02), kit.mat("2B2B2E", 0.4, 0.7))
-        for s in (-1, 1):   # pleated cotton curtains, stirring in the fan's air
-            curtain(wx + s * 1.05, wx + s * 1.6, D - 0.2, 3.0, 0.15, "B5523B", air=0.045 if frames > 1 else 0)
-        kit.area("window_light", (wx, D - 0.4, 2.1), (0.5, 0, 0.5), 220 if dusk else 600, "F5B98A" if dusk else "DDEBFF", 1.8)
-    # cut a real opening in the back wall for the window
-    if window:
-        wallo = [o for o in bpy.data.objects if o.type == "MESH" and abs(o.location.y - D) < 0.01 and o.dimensions.x > W - 0.1]
-        if wallo:
-            md = wallo[0].modifiers.new("win", "BOOLEAN"); md.object = bpy_hole; md.operation = "DIFFERENCE"; md.solver = "EXACT"
-    sofa((-W / 2 + 0.6, 3.4, 0), col="6E3B3B", rz=-math.pi / 2)
-    rug((-1.3, 3.2, 0))
-    chai_table((-1.5, 3.2, 0))
-    tv_unit((2.0, D - 0.35, 0), w=1.8)
-    almirah((W / 2 - 0.55, 2.2, 0))
-    plant((1.0, D - 0.4, 0), air=0.02)
-    floor_lamp((-W / 2 + 0.5, D - 0.6, 0), power=lamp_power)
-    chair((W / 2 - 0.9, 4.0, 0), rz=2.6)
-    for k in range(int(4 * clutter)):   # slippers and a bag by the wall: lived-in
-        B.box((W / 2 - 0.4, 0.4 + k * 0.28, 0.03), (0.26, 0.1, 0.05), kit.mat(random.choice(["2E5A88", "1A1A1A", "8A3B2E"]), 0.7), rz=random.uniform(-0.3, 0.3))
-    B.box((-W / 2 + 0.5, 1.4, 0.22), (0.3, 0.42, 0.44), fabric("2F4F6F"), rz=0.3)
-    # tube light, switchboard, wall calendar (blank), wall clock (no numbers), frames
-    B.box((1.6, D - 0.12, 2.65), (1.2, 0.05, 0.05), kit.glow("F4FBFF", 6))
-    B.box((1.6, D - 0.1, 2.65), (1.26, 0.04, 0.1), kit.mat("EDEDED", 0.5))
+        L.view(view or ("urban_street_04" if dusk else "wide_street_01"), (wx, D + 1.6, 1.9), (6.0, 4.2), strength=0.9 if dusk else 1.6, yaw=20)
+        fr = wood("E9E2D2", 0.5)
+        for dx in (-ww / 2, 0, ww / 2):
+            B.box((wx + dx, D + 0.02, wz), (0.07, 0.1, wh), fr)
+        for dz in (-wh / 2, wh * 0.18, wh / 2):
+            B.box((wx, D + 0.02, wz + dz), (ww, 0.1, 0.07), fr)
+        B.box((wx, D - 0.16, wz - wh / 2 - 0.03), (ww + 0.24, 0.26, 0.05), L.surface("marble_01", 1.2, rough=-0.2))   # sill
+        iron = kit.mat("232326", 0.45, 0.7)
+        for k in range(13):                                                  # grille
+            B.box((wx - ww / 2 + 0.08 + k * (ww - 0.16) / 12, D + 0.14, wz), (0.014, 0.014, wh), iron)
+        for dz in (-0.35, 0.05, 0.45):
+            B.box((wx, D + 0.14, wz + dz), (ww, 0.014, 0.014), iron)
+        B.cyl((wx, D - 0.2, wz + wh / 2 + 0.22), 0.016, ww + 1.4, kit.mat("8A6A3A", 0.3, 1.0), 10, rot=(0, math.pi / 2, 0))
+        for s in (-1, 1):                                                    # pleated curtains, stirring
+            curtain(wx + s * (ww / 2 - 0.05), wx + s * (ww / 2 + 0.55), D - 0.2, wz + wh / 2 + 0.2, 0.08, "A85A3C", air=0.045 if frames > 1 else 0)
+        L.prop("potted_plant_04", (wx - 0.55, D - 0.16, wz - wh / 2), 0.4, 1.1)
+        L.prop("brass_vase_01", (wx + 0.6, D - 0.16, wz - wh / 2), 0.0, 1.0)
+        kit.area("window_light", (wx, D - 0.35, wz + 0.1), (wx + 0.6, 0, 0.4), 200 if dusk else 330, "F5B98A" if dusk else "DDEBFF", 1.6)
+        if not dusk:                                                         # the morning sun through the grille
+            sun = bpy.data.lights.new("sun_shaft", "SPOT"); sun.energy = 26000; sun.color = (1.0, 0.80, 0.55)
+            sun.spot_size = math.radians(24); sun.spot_blend = 0.1; sun.shadow_soft_size = 0.05
+            so = bpy.data.objects.new("sun_shaft", sun); bpy.context.scene.collection.objects.link(so)
+            so.location = (wx - 3.4, D + 7.2, 6.6); kit.aim(so, (wx + 0.7, D - 2.6, 0.2))
+    # ---- furniture (all scanned)
+    sofa_ = L.prop(sofa_id, (-W / 2 + 0.62, 3.5, 0), -math.pi / 2 + math.pi, 0.95)
+    sofa_.rotation_euler.z = math.pi / 2
+    L.prop("throw_pillows_01", (-W / 2 + 0.72, 3.05, 0.48), math.pi / 2 - 0.2, 0.9)
+    rug((-1.25, 3.3, 0))
+    tb = L.prop("WoodenTable_01" if clutter < 0.5 else "CoffeeTable_01", (-1.35, 3.35, 0), math.pi / 2, 0.8)
+    L.prop("tea_set_01", L.on(tb, 0.0, 0.0), 0.3, 0.8)
+    cab = L.prop("modern_wooden_cabinet", (1.75, D - 0.42, 0), 0, 0.95)
+    L.prop("television_02", L.on(cab, -0.1, 0), 0.05, 1.25)
+    L.prop("book_encyclopedia_set_01", L.on(cab, 0.65, 0), 0.0, 0.8); L.prop("carved_wooden_elephant", L.on(cab, -0.75, -0.05), 0.4, 0.9)
+    L.prop("vintage_grandfather_clock_01", (W / 2 - 0.4, 2.0, 0), -math.pi / 2, 0.95)
+    L.prop("GothicCabinet_01", (W / 2 - 0.42, 3.6, 0), -math.pi / 2, 0.95)
+    L.prop("brass_pot_01", (W / 2 - 0.42, 3.5, L.size("GothicCabinet_01")[2] * 0.95), 0.3, 1.0)
+    L.prop("potted_plant_02", (0.62, D - 0.45, 0), 0.6, 1.25)
+    L.prop("potted_plant_01", (-W / 2 + 0.42, D - 0.45, 0), 1.9, 1.3)
+    L.prop("painted_wooden_chair_01", (W / 2 - 1.05, 4.75, 0), 2.6 + math.pi, 1.0)
+    # ---- walls: pictures, clock, switchboard, conduit
+    for mid, x, z, s in (("fancy_picture_frame_01", 1.15, 1.95, 0.8), ("hanging_picture_frame_03", 2.05, 2.1, 1.0), ("fancy_picture_frame_02", 2.75, 1.85, 0.7)):
+        L.prop(mid, (x, D - 0.13, z), 0.0, s)
+    L.prop("wall_clock", (-2.45, D - 0.13, 2.2), 0.0, 1.1)
+    for y, z in ((1.0, 1.55), (1.75, 1.75), (2.6, 1.5)):
+        L.prop("hanging_picture_frame_02" if y == 1.75 else "fancy_picture_frame_01", (-W / 2 + 0.03, y, z), math.pi / 2, 0.75)
+    B.box((0.62, D - 0.115, 1.25), (0.24, 0.03, 0.16), kit.mat("F2F0EA", 0.35))
+    for k in range(3):
+        B.box((0.55 + k * 0.07, D - 0.135, 1.25), (0.03, 0.015, 0.05), kit.mat("DAD6CC", 0.3))
+    B.box((0.62, D - 0.11, 2.2), (0.018, 0.02, 1.75), kit.mat("E6E1D3", 0.5))
+    # ---- floor: lived in
+    for k in range(int(4 * clutter)):
+        B.box((W / 2 - 0.5 - (k % 2) * 0.13, 0.5 + (k // 2) * 0.5, 0.02), (0.1, 0.26, 0.03), fabric(random.choice(["2E4A6B", "6B2E2E", "3A3A3A"])), rz=random.uniform(-0.3, 0.3))
+    if clutter > 0.4:
+        L.prop("wicker_basket_01", (W / 2 - 0.55, 1.1, 0), 0.5, 1.0); L.prop("vintage_suitcase", (-W / 2 + 0.4, 1.6, 0), 1.4, 1.0)
+        L.prop("Ottoman_01", (-0.35, 4.35, 0), 0.3, 0.75)
+    floor_lamp((-W / 2 + 0.95, D - 0.5, 0), power=lamp_power)
     if tube:
+        L.prop("mounted_fluorescent_lights", (1.6, D - 0.15, 2.75), 0, 1.2)
         kit.area("tube", (1.6, D - 0.3, 2.6), (1.0, 1.5, 0.8), 90, "DDEBFF", 1.2)
-    B.box((1.4, D - 0.1, 1.2), (0.3, 0.03, 0.2), kit.mat("F2F0EA", 0.4))
-    B.box((-0.1, D - 0.1, 1.8), (0.42, 0.02, 0.58), kit.mat("F5F1E6", 0.8))
-    B.box((-0.1, D - 0.11, 2.02), (0.42, 0.02, 0.14), kit.mat("B5523B", 0.7))
-    B.cyl((2.9, D - 0.1, 2.2), 0.18, 0.04, kit.mat("F5F1E6", 0.4), 24, rot=(math.pi / 2, 0, 0))
-    B.box((2.9, D - 0.13, 2.25), (0.015, 0.01, 0.12), kit.mat("111111", 0.5))
-    B.box((2.95, D - 0.13, 2.2), (0.1, 0.01, 0.015), kit.mat("111111", 0.5))
-    for k in range(int(3 * clutter)):
-        fx = random.uniform(-W / 2 + 0.6, -1.8)
-        B.box((fx, D - 0.1, random.uniform(2.0, 2.5)), (0.4, 0.03, 0.3), kit.mat(random.choice(["3B2A1E", "C9B27A"]), 0.5))
     B.flush("room")
     ceiling_fan((0.2, 2.8, H), frames)
+

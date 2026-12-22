@@ -73,7 +73,7 @@ class Studio:
         self.page.on("pageerror", lambda e: self.errors.append(str(e)))
         self.page.on("console", lambda m: m.type == "error" and "favicon" not in m.text and self.errors.append(m.text))
         self.page.goto(self.url)
-        self.page.wait_for_function("window.READY === true", timeout=60000)
+        self.page.wait_for_function("window.READY === true", timeout=180000)
         try:
             self.info = self.page.evaluate("boot()")
         except Exception as e:
@@ -516,7 +516,7 @@ def render_browsers():
 def render_machines():
     """This machine + helpers (only inside GitHub Actions; render_farm.py)."""
     import render_farm
-    return max(1, min(_setting("RENDER_MACHINES", "render_machines", 5), 8)) if render_farm.available() else 1
+    return max(1, min(_setting("RENDER_MACHINES", "render_machines", 16), 16)) if render_farm.available() else 1
 
 
 def render_frames(scene, start, end, blur, tmp, preroll=PREROLL):
