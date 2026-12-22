@@ -663,7 +663,9 @@
   const inUse = () => !$("#modal").hidden || !!page.querySelector("form.dirty, form.busy, audio, video, details[open], [data-hold]") || (page.contains(document.activeElement) && /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName));
   function redraw() { if (state.me) { if (inUse()) redrawLater = true; else refresh(); } }
 
+  let checks = 0;
   function check(paths, old, seq) {
+    checks++;
     document.body.classList.add("syncing");
     Promise.all(paths.map(fresh)).then(() => {
       if (seq === routeSeq && paths.some((k) => state.cache[k] && state.cache[k].text !== old[k])) redraw();
@@ -671,7 +673,7 @@
       if (seq !== routeSeq || !state.me) return;
       const saved = Math.max(0, ...paths.map((k) => (state.cache[k] && (state.cache[k].at || state.cache[k].saved)) || 0));
       toast(`${e.message}${saved ? ` This is from ${ago(new Date(saved).toISOString())}.` : ""}`, 6000, "bad");
-    }).finally(() => { if (seq === routeSeq) document.body.classList.remove("syncing"); });
+    }).finally(() => { if (!--checks) document.body.classList.remove("syncing"); });
   }
 
   // Back to a tab that was left open: bring the page up to date.

@@ -174,5 +174,5 @@
     });
   };
   if (!/^#\//.test(location.hash) && !(Q.has("landing") || window.__LAND)) history.replaceState(null, "", location.search + "#/" + (window.__R !== undefined ? window.__R : (Q.get("r") || "")));
-  if ((Q.has("landing") || window.__LAND)) GET["/api/me"] = function () { return null; };
+  if ((Q.has("landing") || window.__LAND)) { GET["/api/me"] = function () { return null; }; try { localStorage.removeItem("rxt-me"); } catch (e) {} }
 })();
