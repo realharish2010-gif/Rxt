@@ -10,7 +10,7 @@
   try { sessionStorage.removeItem("rxt-loaded"); if (q.get("noload")) sessionStorage.setItem("rxt-loaded", "1"); } catch (e) {}
   var f = document.createElement("iframe"); f.style.cssText = "position:absolute;left:" + (mode === "live" ? 0 : -3000) + "px;top:0;border:0;width:" + w + "px;height:" + h + "px";
   if (mode !== "live") f.style.left = (1440 - w) + "px";
-  document.body.appendChild(f); var t0 = performance.now(); f.src = "/" + (q.get("q") || "");
+  f.setAttribute("aria-hidden","true"); document.body.appendChild(f); var t0 = performance.now(); f.src = "/" + (q.get("q") || "");
   if (mode === "live") return;
   // film: every `gap` ms draw poster + canvas as they are, on a small frame
   var K = +(q.get("k") || 0.3), n = +(q.get("n") || 24), gap = +(q.get("gap") || 150), per = Math.floor((1440 - w - 10) / (w * K + 6)), sheet = document.createElement("canvas");
@@ -18,6 +18,8 @@
   var g = sheet.getContext("2d"); g.font = "10px monospace"; pre.style.top = sheet.height + 20 + "px"; pre.style.width = sheet.width + "px";
   while (!(f.contentWindow && f.contentWindow.location.href !== "about:blank" && f.contentDocument.querySelector(".hero-3d canvas"))) await wait(5);
   var W = f.contentWindow, D = f.contentDocument, box = D.querySelector(".hero-3d"), cv = box.querySelector("canvas"), im = box.querySelector("img");
+  var st = D.createElement("style"); st.textContent = "html{scrollbar-width:none!important}"; D.head.appendChild(st);
+  ["warn", "error"].forEach(function (m) { W.console[m] = function () { log("!" + m + " " + Array.from(arguments).map(function (x) { return x && x.stack || x; }).join(" ")); }; }); W.addEventListener("error", function (e) { log("!err " + (e.message || (e.target && e.target.src))); }, true);
   function grab(i, label) { return new Promise(function (r) { setTimeout(function () { W.requestAnimationFrame(function () {
     var x = (i % per) * (w * K + 6), y = Math.floor(i / per) * (h * K + 22) + 12, br = box.getBoundingClientRect(), ir = im.getBoundingClientRect(), io = +W.getComputedStyle(im).opacity, co = +W.getComputedStyle(cv).opacity;
     g.fillStyle = "#cfd6cb"; g.fillRect(x, y, w * K, h * K); g.save(); g.beginPath(); g.rect(x, y, w * K, h * K); g.clip();
