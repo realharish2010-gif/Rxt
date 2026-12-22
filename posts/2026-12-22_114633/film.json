@@ -1,0 +1,368 @@
+{
+ "style": "cinematic-real",
+ "duration": 24.0,
+ "places": {
+  "store": {
+   "seconds": 11.73,
+   "objects": 199,
+   "build_s": 1.3
+  },
+  "lane": {
+   "seconds": 3.0,
+   "objects": 469,
+   "build_s": 2.0
+  },
+  "court": {
+   "seconds": 4.67,
+   "objects": 181,
+   "build_s": 2.3
+  },
+  "yard": {
+   "seconds": 4.6,
+   "objects": 926,
+   "build_s": 7.4
+  }
+ },
+ "shots": [
+  {
+   "t0": 0.0,
+   "t1": 2.35,
+   "place": "store",
+   "size": "medium",
+   "angle": "eye",
+   "move": "dolly_in",
+   "into": "cut",
+   "open": "reveal",
+   "lens": 40,
+   "fstop": 5.6,
+   "note": "hook: smug beside the suitcase"
+  },
+  {
+   "t0": 2.35,
+   "t1": 4.4,
+   "place": "store",
+   "size": "close",
+   "angle": "high",
+   "move": "dolly_in",
+   "into": "cut",
+   "open": null,
+   "lens": 30,
+   "fstop": 8,
+   "note": "what is inside"
+  },
+  {
+   "t0": 4.4,
+   "t1": 6.5,
+   "place": "store",
+   "size": "full",
+   "angle": "low",
+   "move": "truck_right",
+   "into": "cut",
+   "open": null,
+   "lens": 27.42373114341904,
+   "fstop": 7.0,
+   "note": "hidden in plain sight"
+  },
+  {
+   "t0": 6.5,
+   "t1": 8.0,
+   "place": "lane",
+   "size": "wide",
+   "angle": "low",
+   "move": "dolly_in",
+   "into": "blend",
+   "open": null,
+   "lens": 26,
+   "fstop": 8.0,
+   "note": "release; the scrap cart goes the other way"
+  },
+  {
+   "t0": 8.0,
+   "t1": 9.5,
+   "place": "lane",
+   "size": "medium",
+   "angle": "eye",
+   "move": "track",
+   "into": "cut",
+   "open": null,
+   "lens": 40,
+   "fstop": 5.6,
+   "note": "zero worries; the cart rolls on behind him"
+  },
+  {
+   "t0": 9.5,
+   "t1": 10.85,
+   "place": "store",
+   "size": "wide",
+   "angle": "high",
+   "move": "crane_down",
+   "into": "defocus",
+   "open": null,
+   "lens": 21,
+   "fstop": 9,
+   "note": "re-hook: the light flickers up, it is gone"
+  },
+  {
+   "t0": 10.85,
+   "t1": 12.15,
+   "place": "store",
+   "size": "close",
+   "angle": "eye",
+   "move": "dolly_in",
+   "into": "cut",
+   "open": null,
+   "lens": 50,
+   "fstop": 4.0,
+   "note": "a thief?"
+  },
+  {
+   "t0": 12.15,
+   "t1": 13.4,
+   "place": "court",
+   "size": "full",
+   "angle": "eye",
+   "move": "arc_left",
+   "into": "blend",
+   "open": null,
+   "lens": 32,
+   "fstop": 7.0,
+   "note": "no thief"
+  },
+  {
+   "t0": 13.4,
+   "t1": 15.0,
+   "place": "court",
+   "size": "close",
+   "angle": "eye",
+   "move": "dolly_in",
+   "into": "smash",
+   "open": null,
+   "lens": 50,
+   "fstop": 4.0,
+   "note": "peak: Mom sold it"
+  },
+  {
+   "t0": 15.0,
+   "t1": 16.8,
+   "place": "court",
+   "size": "medium",
+   "angle": "high",
+   "move": "static",
+   "into": "cut",
+   "open": null,
+   "lens": 40,
+   "fstop": 5.6,
+   "note": "for eighty rupees: his face"
+  },
+  {
+   "t0": 16.8,
+   "t1": 18.55,
+   "place": "yard",
+   "size": "wide",
+   "angle": "low",
+   "move": "dolly_out",
+   "into": "blend",
+   "open": null,
+   "lens": 24,
+   "fstop": 8.0,
+   "note": "the mountain, and he has it"
+  },
+  {
+   "t0": 18.55,
+   "t1": 21.4,
+   "place": "yard",
+   "size": "medium",
+   "angle": "low",
+   "move": "arc_left",
+   "into": "cut",
+   "open": null,
+   "lens": 40,
+   "fstop": 5.6,
+   "note": "the lesson"
+  },
+  {
+   "t0": 21.4,
+   "t1": 24.0,
+   "place": "store",
+   "size": "medium",
+   "angle": "eye",
+   "move": "dolly_in",
+   "into": "defocus",
+   "open": null,
+   "lens": 40,
+   "fstop": 5.6,
+   "note": "loops to frame 1"
+  }
+ ],
+ "hook": [
+  0.0,
+  0.6,
+  1.5
+ ],
+ "set": [
+  {
+   "t0": 0.0,
+   "place": "store",
+   "size": "medium",
+   "score": 0.79,
+   "dressed": 0.59,
+   "textured": 0.4,
+   "bare": 0.0,
+   "void": 0.01,
+   "layers": 1,
+   "subject_hidden": 0.0
+  },
+  {
+   "t0": 2.35,
+   "place": "store",
+   "size": "close",
+   "score": 0.77,
+   "dressed": 0.55,
+   "textured": 0.45,
+   "bare": 0.0,
+   "void": 0.0,
+   "layers": 1,
+   "subject_hidden": null
+  },
+  {
+   "t0": 4.4,
+   "place": "store",
+   "size": "full",
+   "score": 0.73,
+   "dressed": 0.46,
+   "textured": 0.54,
+   "bare": 0.0,
+   "void": 0.0,
+   "layers": 2,
+   "subject_hidden": 0.0
+  },
+  {
+   "t0": 6.5,
+   "place": "lane",
+   "size": "wide",
+   "score": 0.72,
+   "dressed": 0.49,
+   "textured": 0.42,
+   "bare": 0.0,
+   "void": 0.09,
+   "layers": 2,
+   "subject_hidden": 0.0
+  },
+  {
+   "t0": 8.0,
+   "place": "lane",
+   "size": "medium",
+   "score": 0.77,
+   "dressed": 0.53,
+   "textured": 0.47,
+   "bare": 0.0,
+   "void": 0.0,
+   "layers": 2,
+   "subject_hidden": 0.0
+  },
+  {
+   "t0": 9.5,
+   "place": "store",
+   "size": "wide",
+   "score": 0.7,
+   "dressed": 0.41,
+   "textured": 0.59,
+   "bare": 0.0,
+   "void": 0.0,
+   "layers": 1,
+   "subject_hidden": 0.0
+  },
+  {
+   "t0": 10.85,
+   "place": "store",
+   "size": "close",
+   "score": 0.7,
+   "dressed": 0.4,
+   "textured": 0.6,
+   "bare": 0.0,
+   "void": 0.0,
+   "layers": 1,
+   "subject_hidden": 0.0
+  },
+  {
+   "t0": 12.15,
+   "place": "court",
+   "size": "full",
+   "score": 0.81,
+   "dressed": 0.62,
+   "textured": 0.38,
+   "bare": 0.0,
+   "void": 0.0,
+   "layers": 1,
+   "subject_hidden": null
+  },
+  {
+   "t0": 13.4,
+   "place": "court",
+   "size": "close",
+   "score": 0.84,
+   "dressed": 0.68,
+   "textured": 0.32,
+   "bare": 0.0,
+   "void": 0.0,
+   "layers": 2,
+   "subject_hidden": 0.0
+  },
+  {
+   "t0": 15.0,
+   "place": "court",
+   "size": "medium",
+   "score": 0.74,
+   "dressed": 0.48,
+   "textured": 0.52,
+   "bare": 0.0,
+   "void": 0.0,
+   "layers": 2,
+   "subject_hidden": 0.0
+  },
+  {
+   "t0": 16.8,
+   "place": "yard",
+   "size": "wide",
+   "score": 0.73,
+   "dressed": 0.56,
+   "textured": 0.26,
+   "bare": 0.0,
+   "void": 0.18,
+   "layers": 3,
+   "subject_hidden": 0.0
+  },
+  {
+   "t0": 18.55,
+   "place": "yard",
+   "size": "medium",
+   "score": 0.89,
+   "dressed": 0.79,
+   "textured": 0.17,
+   "bare": 0.0,
+   "void": 0.04,
+   "layers": 2,
+   "subject_hidden": 0.0
+  },
+  {
+   "t0": 21.4,
+   "place": "store",
+   "size": "medium",
+   "score": 0.79,
+   "dressed": 0.58,
+   "textured": 0.41,
+   "bare": 0.0,
+   "void": 0.01,
+   "layers": 1,
+   "subject_hidden": 0.0
+  }
+ ],
+ "check": "PASS",
+ "problems": [],
+ "notes": [
+  "flat set in the medium shot at 0.0s ('store'): its dressing sits in one depth layer; add a foreground piece near the lens or detail far behind the subject",
+  "flat set in the wide shot at 9.5s ('store'): its dressing sits in one depth layer; add a foreground piece near the lens or detail far behind the subject",
+  "flat set in the full shot at 12.15s ('court'): its dressing sits in one depth layer; add a foreground piece near the lens or detail far behind the subject",
+  "flat set in the medium shot at 21.4s ('store'): its dressing sits in one depth layer; add a foreground piece near the lens or detail far behind the subject"
+ ]
+}
