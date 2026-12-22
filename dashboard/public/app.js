@@ -645,6 +645,7 @@
       if (seq !== routeSeq) return;
       seen();
       if (!soft) page.focus({ preventScroll: true });
+      if (!intelReady) setTimeout(() => loadIntel().catch(() => {}), 2500);   // the other pages' code, once this one is up
       if (toCheck.size) check([...toCheck], old, seq);
       updateAlertCount();
     }, (e) => {

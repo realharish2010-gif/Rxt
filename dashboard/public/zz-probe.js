@@ -5,6 +5,10 @@
   addEventListener("error", function (e) { errs.push("E " + (e.message || (e.target && (e.target.src || e.target.href))) + " " + (e.filename || "").split("/").pop() + ":" + (e.lineno || "")); }, true);
   addEventListener("unhandledrejection", function (e) { errs.push("R " + (e.reason && e.reason.message || e.reason)); });
   addEventListener("securitypolicyviolation", function (e) { errs.push("CSP " + e.violatedDirective + " " + e.blockedURI); });
+  if (q.has("calm") || window.__CALM) {
+    var mm = window.matchMedia.bind(window); window.matchMedia = function (x) { return /reduced-motion: reduce/.test(x) ? { matches: true, media: x, addEventListener: function () {}, removeEventListener: function () {}, addListener: function () {} } : mm(x); };
+    var fix = function () { [].forEach.call(document.styleSheets, function (sh) { try { [].forEach.call(sh.cssRules, function (r) { if (r.media && /reduced-motion/.test(r.media.mediaText)) r.media.mediaText = /no-preference/.test(r.media.mediaText) ? "not all" : "all"; }); } catch (e) {} }); }; document.addEventListener("DOMContentLoaded", fix); addEventListener("load", fix); setTimeout(fix, 1500);
+  }
   var ce = console.error; console.error = function () { errs.push("C " + [].join.call(arguments, " ").slice(0, 160)); ce.apply(console, arguments); };
   window.__errs = errs;
   // quiet: keep the accessibility tree empty so only the picture and the result come back
