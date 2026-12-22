@@ -159,7 +159,7 @@ function start() {
     H = phone ? Math.round(Math.min(W * 0.8, 620)) : window.innerHeight;
     const dpr = Math.min(window.devicePixelRatio || 1, phone ? 2 : 1.5) * quality;
     canvas.style.height = phone ? `${H}px` : "";
-    if (!phone) { box.style.top = box.style.height = spot = ""; space = -1; }
+    if (!phone) { box.style.top = box.style.height = spot = ""; space = -1; box.classList.remove("is-away"); }
     else measure();
     if (sized === `${W}/${H}/${dpr}`) return;            // a phone's address bar coming or going changes nothing here
     sized = `${W}/${H}/${dpr}`;
@@ -194,7 +194,7 @@ function start() {
     const s = spaces[i], set = PHONE[i], moved = i !== space;
     space = i;
     const here = `${s.from.toFixed(1)}/${s.h.toFixed(1)}`;
-    if (here !== spot) { spot = here; box.style.top = `${s.from.toFixed(1)}px`; box.style.height = `${s.h.toFixed(1)}px`; }
+    if (here !== spot) { spot = here; box.style.top = `${s.from.toFixed(1)}px`; box.style.height = `${s.h.toFixed(1)}px`; box.classList.toggle("is-away", i > 0); }
     let near = Infinity;                                 // how far from the point where it changes place
     if (i) near = Math.min(near, mid - (spaces[i - 1].mid + s.mid) / 2);
     if (i < spaces.length - 1) near = Math.min(near, (spaces[i + 1].mid + s.mid) / 2 - mid);

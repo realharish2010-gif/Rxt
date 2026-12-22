@@ -1556,6 +1556,7 @@ body.app #page .sr.sr-in { opacity: 1; animation: rise-in 0.8s var(--ease) both;
   .hero-3d canvas { inset: auto; left: 0; top: 50%; transform: translateY(-50%); }
   .hero-3d-poster { width: min(78vw, 360px, calc((40svh - var(--header-h)) * 1.22)); right: 50%; top: 50%; transform: translate(50%, -50%) rotate(-12deg); transition-duration: 0.35s; }
   body.landing .hero-3d:not(.is-live) .hero-3d-poster { opacity: 1 !important; }
+  body.landing .hero-3d.is-away .hero-3d-poster { opacity: 0 !important; transition: none; }   /* the picture belongs to the first space only */
   .chapter.chapter--formula { padding-top: clamp(170px, 34vw, 300px); }
   .h-display { font-size: min(17.5vw, 96px); font-stretch: 108%; }
   .h-serif { font-size: min(8.4vw, 40px); }
@@ -1942,5 +1943,6 @@ body.landing #site-nav a:hover::after, body.landing .step-link:hover::before { c
 @media (max-width: 900px) {
   .hero h1 .h-display { font-size: min(17.5vw, 96px, calc((100vw - 2 * var(--gutter)) / 6.6)); }
   .hero-copy .badge { white-space: normal; max-width: 100%; align-items: baseline; line-height: 1.5; }
+  .routine-head h2, .label-copy h2 { text-shadow: none; }   /* nothing passes behind them here, and the light halo showed while the page was still dark */
   .loader-word { left: var(--gutter); transform: none; font-size: 10px; letter-spacing: 0.16em; }
 }
