@@ -357,8 +357,10 @@ def composite(base, top):
 
 # Optional per-style image passes (numpy, float RGBA, rows bottom-up), set by sets.py:
 # GRADE(base) runs on the set before the text goes on; FINISH(out) runs on the finished frame.
+# AIR(lin, scene, frame) adds light to the set in linear light, before the bloom (sun beams in dusty air).
 GRADE = None
 FINISH = None
+AIR = None
 # Shared passes on the set only (never the text), each fx(base, frame) -> base. The film helper
 # (reel_helpers/cinematography) puts its camera transitions (whip smear, push blur, dip) here.
 FX = []
@@ -385,6 +387,8 @@ def frame(main, overlay, f, outdir):
     _render(overlay.scene, f, b)
     prof.append(time.time())
     lin = _pixels(a)
+    if AIR:
+        lin = AIR(lin, main, f)
     lin = bloom(lin, main.view_settings.exposure)
     base = _tonemap(main, lin, tm)
     top = _pixels(b)

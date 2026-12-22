@@ -14,8 +14,39 @@ import json, os, pathlib, re, sys, urllib.request
 HERE = pathlib.Path(__file__).resolve().parent.parent
 TMP = pathlib.Path("/tmp/ph")
 API = "https://api.polyhaven.com/files/"
-TIERS = ((0.35, 7000, 256), (0.9, 12000, 512), (99, 18000, 1024))   # up to this size (m): triangles, texture px
-LEAFY = ("plant", "shrub", "fern", "pachira", "calathea", "anthurium", "weed", "dandelion", "branches")
+TIERS = ((0.35, 7000, 512), (0.9, 12000, 512), (99, 18000, 1024))   # up to this size (m): triangles, texture px
+LEAFY = ("plant", "shrub", "fern", "pachira", "calathea", "anthurium", "weed", "dandelion", "branches",
+         "periwinkle", "celandine", "nettle", "grass_")
+TREES = ("tree_small_02", "island_tree_02")                 # millions of leaves: whole leaves are taken out, never collapsed
+
+
+def thin(o, tris=220000):
+    """Takes whole leaves out of a tree until about `tris` are left, and grows the rest to keep the crown full."""
+    import numpy as np
+    me = o.data; n = len(me.vertices)
+    e = np.empty(len(me.edges) * 2, np.int32); me.edges.foreach_get("vertices", e); e = e.reshape(-1, 2)
+    lab = np.arange(n)
+    for _ in range(80):                                     # every loose piece ends up with one label
+        m = np.minimum(lab[e[:, 0]], lab[e[:, 1]]); new = lab.copy()
+        np.minimum.at(new, e[:, 0], m); np.minimum.at(new, e[:, 1], m)
+        if (new == lab).all():
+            break
+        lab = new
+    _, inv, cnt = np.unique(lab, return_inverse=True, return_counts=True)
+    leaf = cnt < 400                                        # bigger pieces are wood
+    now = sum(len(p.vertices) - 2 for p in me.polygons)
+    wood = now * cnt[~leaf].sum() / n
+    keep = min(1.0, max(0.02, (tris - wood) / max(now - wood, 1)))
+    rng = np.random.default_rng(5); stay = ~leaf | (rng.random(len(cnt)) < keep)
+    co = np.empty(n * 3, np.float32); me.vertices.foreach_get("co", co); co = co.reshape(-1, 3)
+    mid = np.stack([np.bincount(inv, co[:, a]) / cnt for a in range(3)], 1)
+    g = np.where(leaf, min(2.2, keep ** -0.42), 1.0)[inv][:, None]
+    me.vertices.foreach_set("co", (mid[inv] + (co - mid[inv]) * g).ravel().astype(np.float32))
+    import bmesh
+    bm = bmesh.new(); bm.from_mesh(me); bm.verts.ensure_lookup_table()
+    bmesh.ops.delete(bm, geom=[bm.verts[int(k)] for k in np.nonzero(~stay[inv])[0]], context="VERTS")
+    bm.to_mesh(me); bm.free()
+    print("THIN", o.name, now, "->", sum(len(p.vertices) - 2 for p in me.polygons), "wood", int(wood), "keep", round(keep, 3))
 
 
 def parts():
@@ -101,7 +132,11 @@ def models(k=0, n=1):
         _, lim, px = next(t for t in TIERS if big <= t[0])
         if any(w in i for w in LEAFY):                       # leaves are cards: they break if collapsed too far
             lim, px = 40000, 512
-        if tris > lim:
+        if i in TREES:
+            px = 1024
+            for o in obs:
+                thin(o)
+        elif tris > lim:
             for o in obs:
                 md = o.modifiers.new("d", "DECIMATE"); md.ratio = min(1.0, max(lim / tris, 0.02))
         for o in obs:
@@ -141,6 +176,8 @@ def models(k=0, n=1):
 def surfaces():
     from PIL import Image, ImageOps
     for i in ids("surfaces"):
+        if (HERE / "surfaces" / i / "col.jpg").exists():
+            continue
         d = HERE / "surfaces" / i; d.mkdir(parents=True, exist_ok=True); s = TMP / "surfaces" / i
         Image.open(s / "col.jpg").convert("RGB").save(d / "col.jpg", quality=80)
         # relief as a height map: it works with box projection, so nothing needs UVs
@@ -175,7 +212,7 @@ def catalog():
     for i, cat in ids("surfaces").items():
         im = Image.open(HERE / "surfaces" / i / "col.jpg")
         c["surfaces"][i] = {"kind": cat, "mean": [round(v / 255, 3) for v in ImageStat.Stat(im).mean]}
-    (HERE / "catalog.json").write_text(json.dumps(c, indent=0))
+    (HERE / "catalog.json").write_text(json.dumps(c))
     for i in c["models"]:
         (HERE / "models" / f"{i}.json").unlink(missing_ok=True)
 
