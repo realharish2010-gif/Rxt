@@ -362,7 +362,8 @@ def tag_missing(store, classify):
     """Posts made before tagging existed (or posted by hand) get tagged from their caption."""
     s = settings()
     todo = {k: r for k, r in store.items()
-            if (any(not r.get(d) for d in DIMENSIONS) or not r.get("hook")) and r.get("tag_answers", 0) < 2}
+            if r.get("format") != "reel"  # nothing reads these labels on Reels (intel/tags.py labels them for the Reel loop)
+            and (any(not r.get(d) for d in DIMENSIONS) or not r.get("hook")) and r.get("tag_answers", 0) < 2}
     if not todo:
         return
     options = "\n".join(f"- {d}: one of {s[key]}" for d, key in DIMENSIONS.items())

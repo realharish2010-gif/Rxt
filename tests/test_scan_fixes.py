@@ -505,5 +505,19 @@ class TrendWebRetryTest(unittest.TestCase):
             self.assertEqual(web.call_count, 2)  # it worked: back to every 3 days
 
 
+class ReelLabelsTest(unittest.TestCase):
+    """Inefficiency 2: the carousel loop no longer asks for labels on Reels, which nothing reads."""
+
+    def test_only_other_posts_are_asked_about(self):
+        ask = mock.Mock(return_value={})
+        posts = {"r1": {"format": "reel", "caption": "c"}, "c1": {"format": "carousel", "caption": "c"}}
+        learning.tag_missing(posts, ask)
+        self.assertNotIn("r1", ask.call_args[0][0])
+        self.assertIn("c1", ask.call_args[0][0])
+        ask.reset_mock()
+        learning.tag_missing({"r1": posts["r1"]}, ask)
+        ask.assert_not_called()
+
+
 if __name__ == "__main__":
     unittest.main()
