@@ -228,6 +228,17 @@ def fog_world(world, col, weight=1.0):
     world["rxt_fog_weight"] = float(weight)
 
 
+def _distance(S):
+    """Puts the depth in front of the lens (metres) in the set's fourth channel."""
+    v = S.view_layers[0]; v.use_pass_z = True; v.pass_alpha_threshold = 0.5
+    g = bpy.data.node_groups.new("rxt_distance", "CompositorNodeTree"); S.compositing_node_group = g
+    S.render.use_compositing = True; S.render.compositor_device = "CPU"
+    g.interface.new_socket("Image", in_out="OUTPUT", socket_type="NodeSocketColor")
+    r = g.nodes.new("CompositorNodeRLayers"); r.scene = S; a = g.nodes.new("CompositorNodeSetAlpha"); o = g.nodes.new("NodeGroupOutput")
+    a.inputs["Type"].default_value = "Replace Alpha"
+    g.links.new(r.outputs["Image"], a.inputs["Image"]); g.links.new(r.outputs["Depth"], a.inputs["Alpha"]); g.links.new(a.outputs[0], o.inputs[0])
+
+
 def upgrade(S):
     """Lift every material of the set once, just before the first frame renders."""
     global GUIDING
@@ -240,6 +251,12 @@ def upgrade(S):
         if k == "atmos": ATMOS["amount"] = 0
         if k == "bloom": BLOOM["strength"] = 0
     quality(S)
+    if DIST:
+        _distance(S)
+    if RIPEN:
+        for m in list(bpy.data.materials):
+            if m.use_nodes and m.node_tree:
+                RIPEN(m)
     for m in list(bpy.data.materials):
         if _skip(m):
             continue
@@ -259,8 +276,10 @@ def upgrade(S):
 
 # ---------------------------------------------------------------- image helpers
 
-def _pixels(path, raw=False):
+def _pixels(path, raw=False, packed=False):
     img = bpy.data.images.load(path)
+    if packed:                      # the fourth channel is a measurement, not transparency
+        img.alpha_mode = "CHANNEL_PACKED"
     if raw:                         # a 16-bit PNG loads as float and would be linearised: keep the stored values
         img.colorspace_settings.name = "Non-Color"
     w, h = img.size
@@ -361,6 +380,11 @@ def composite(base, top):
 GRADE = None
 FINISH = None
 AIR = None
+# TONE(lin, scene) -> the picture (0..1, display values): a style's own camera curve instead of the scene's view transform.
+# DIST: metres (e.g. 600): the set also carries its depth in front of the lens in lin[..., 3] while AIR runs (DIST = sky). RIPEN(material): a style's last touch on every material, scanned ones too, before the first frame.
+TONE = None
+DIST = 0.0
+RIPEN = None
 # Shared passes on the set only (never the text), each fx(base, frame) -> base. The film helper
 # (reel_helpers/cinematography) puts its camera transitions (whip smear, push blur, dip) here.
 FX = []
@@ -380,12 +404,18 @@ def _set(main, f, outdir):
         _render(main, f, a)
     finally:
         st.file_format = "PNG"; st.color_depth = "8"
-    lin = _pixels(a)
+    lin = _pixels(a, packed=DIST > 0)
+    if DIST:
+        lin[..., 3] = np.minimum(np.nan_to_num(lin[..., 3], nan=DIST, posinf=DIST), DIST)
     if AIR:
         lin = AIR(lin, main, f)
+    if DIST:
+        lin[..., 3] = 1.0
     lin = bloom(lin, main.view_settings.exposure)
-    base = _tonemap(main, lin, tm)
-    os.remove(a); os.remove(tm)
+    base = TONE(lin, main) if TONE else _tonemap(main, lin, tm)
+    for q in (a, tm):
+        if os.path.exists(q):
+            os.remove(q)
     return GRADE(base) if GRADE else base
 
 def frame(main, overlay, f, outdir):
