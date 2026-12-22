@@ -2759,7 +2759,7 @@
       week(plan, start && start >= day0 ? start : "");
       if (edit) {
         $("#slots-line").textContent = !start ? (changed.length ? "Now pick when it starts." : "Change a slot, then pick when it starts.")
-          : `From ${whenText(start)}: ${changed.length ? `${changed.join(", ")} change${changed.length > 1 ? "" : "s"}.` : "same as planned, nothing changes."}`;
+          : `From ${whenText(start)}: ${changed.length ? `${changed.join(", ")} change${changed.length > 1 ? "" : "s"}.` : later.length ? `replaces what was planned from ${dayLabel(later[0])}.` : "same as planned, nothing changes."}`;
         $("#slots-undo").hidden = !changed.length && !start;
       }
       return { plan, start, ok: !!start && start >= day0 };
