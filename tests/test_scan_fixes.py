@@ -18,7 +18,7 @@ import reels  # noqa: E402
 import reels3d  # noqa: E402
 import slots  # noqa: E402
 import weekly  # noqa: E402
-from intel import collect  # noqa: E402
+from intel import collect, content, store, tags  # noqa: E402
 
 REFUSED = 'Instagram upload error: {"debug_info":{"retriable":false,"type":"ProcessingFailedError"}}'
 
@@ -247,6 +247,58 @@ class AccountViewsTest(unittest.TestCase):
         self.assertIn(("views", "follow_type"), asked)
         day = next(iter(acct["days"].values()))
         self.assertEqual((day["views"], day["views_follower"], day["views_non_follower"]), (50, 5, 45))
+
+
+class TaggingTriesTest(unittest.TestCase):
+    """Bug 7: a failed AI call must not use up a post's two tries at getting its labels."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        p = mock.patch.object(store, "DIR", pathlib.Path(self.tmp.name))
+        p.start()
+        self.addCleanup(p.stop)
+        # "tag_tries": the old counter, used up by two failed calls
+        store.save(content.FILE, {"posts": {"a": {"hook": "Why?", "tag_tries": 2}}})
+        self.good = {"a": {d: opts[0] for d, opts in tags.TAXONOMY.items()}}
+
+    def post(self):
+        return store.load(content.FILE)["posts"]["a"]
+
+    def test_failed_calls_never_give_up_on_a_post(self):
+        for _ in range(3):
+            tags.run(ask=mock.Mock(side_effect=RuntimeError("503 busy")))
+        self.assertEqual(self.post().get("tag_answers", 0), 0)
+        tags.run(ask=lambda p, c: self.good)
+        self.assertEqual(self.post()["tags"], self.good["a"])
+
+    def test_useless_answers_still_stop_after_two(self):
+        ask = mock.Mock(return_value={"a": {}})
+        for _ in range(3):
+            tags.run(ask=ask)
+        self.assertEqual(ask.call_count, 2)
+
+    def test_a_failed_call_is_retried_after_six_hours_not_every_hour(self):
+        with mock.patch.dict(os.environ, {"GEMINI_API_KEY": "k"}), \
+                mock.patch.object(main, "gemini_json", side_effect=RuntimeError("503")) as ask:
+            tags.run()
+            tags.run()
+            self.assertEqual(ask.call_count, 1)
+            f = store.load("freshness.json")
+            f["sources"]["tagging"]["last_try"] = store.iso(store.now() - dt.timedelta(hours=7))
+            store.save("freshness.json", f)
+            tags.run()
+            self.assertEqual(ask.call_count, 2)
+
+    def test_the_learning_store_counts_answers_too(self):
+        posts = {"a": {"caption": "c", "tag_tries": 2}}
+        for _ in range(3):
+            learning.tag_missing(posts, mock.Mock(side_effect=RuntimeError("503")))
+        self.assertEqual(posts["a"].get("tag_answers", 0), 0)
+        ask = mock.Mock(return_value={})
+        for _ in range(3):
+            learning.tag_missing(posts, ask)
+        self.assertEqual(ask.call_count, 2)
 
 
 if __name__ == "__main__":
