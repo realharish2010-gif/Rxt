@@ -184,6 +184,8 @@ def failed_runs(start, end):
         if data is None:
             return None
         for r in data.get("workflow_runs", []):
+            if r["name"] == "Tests":  # the code checks on a pull request, not the bot's own work
+                continue
             when = dt.datetime.fromisoformat(r["created_at"].replace("Z", "+00:00")).astimezone(slots.tz())
             out.append((r["name"], when, r["html_url"]))
     return sorted(out, key=lambda x: x[1])

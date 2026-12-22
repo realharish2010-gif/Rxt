@@ -165,7 +165,7 @@ def collect_posts(db, snaps, caps, budget):
 def collect_account(acct, budget):
     """Yesterday's account numbers (India time), once a day."""
     import slots
-    day = (dt.datetime.now(slots.tz()) - dt.timedelta(days=1)).date()
+    day = (store.now().astimezone(slots.tz()) - dt.timedelta(days=1)).date()
     key = day.isoformat()
     days = acct.setdefault("days", {})
     if key in days and days[key].get("complete"):
