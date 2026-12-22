@@ -23,6 +23,17 @@
         "format": "reel",
         "type": "auto"
       }
+    },
+    "2026-12-23": {
+      "midday": {
+        "format": "reel",
+        "type": "auto"
+      },
+      "evening": {
+        "format": "reel",
+        "type": "auto",
+        "genre": "who-wins"
+      }
     }
   }
 }

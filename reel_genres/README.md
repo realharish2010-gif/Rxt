@@ -8,4 +8,8 @@ Add, edit or delete them on the dashboard's **Genres** page, or here in the repo
 the genre's id: lowercase letters, numbers and dashes. Pick a genre per Reel slot on the Slots
 page, or for one Reel on New post. "Bot decides" takes turns through all of them.
 
+"Yaaru jeyippa? (Who wins?)" (`who-wins.md`) is a series: the same two characters, Kaasu and Velli,
+return every time with their own voices (`voice.py` CAST), and it never shows investment growth
+(`genres.NO_GROWTH`).
+
 The money-claims rules (config.json "rules") and the 30-line cap always still apply.

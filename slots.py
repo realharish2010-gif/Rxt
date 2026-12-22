@@ -152,6 +152,14 @@ def day_plan(day):
     return {n: {"format": "auto", "type": "auto"} for n in slot_names()}, "the default plan"
 
 
+def planned_genres(day=None):
+    """Genres that the slot plan names for a slot, on this local day or in a change that starts later."""
+    day = day or local_day()
+    changes = day_plans().get("from") or {}
+    plans = [day_plan(day)[0]] + [_clean(v) or {} for d, v in changes.items() if isinstance(d, str) and d > day]
+    return {c["genre"] for p in plans for c in p.values() if c.get("genre")}
+
+
 def day_slots(day):
     """The slots that run on this local day, in time order."""
     return list(day_plan(day)[0])

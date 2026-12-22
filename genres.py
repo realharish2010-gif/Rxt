@@ -10,7 +10,8 @@ Each genre is one file, reel_genres/<id>.md:
 The dashboard's Genres page adds, edits and deletes them; they can also be edited in the repo.
 The Slots page (queue/days.json, "genre" per slot) and New post (GENRE) pick one for a Reel;
 "auto" cycles: the genre used least recently goes next, so every genre gets a turn before any
-repeats, and no weekly sequel breaks the cycle (Harish, 2026-12-06). With no genre files at all,
+repeats, and no weekly sequel breaks the cycle (Harish, 2026-12-06). A genre that the slot plan gives
+a slot of its own sits these turns out. With no genre files at all,
 Claude invents freely as before (and the weekly sequel of a winning Reel comes back).
 """
 import os
@@ -19,6 +20,9 @@ import re
 
 ROOT = pathlib.Path(__file__).parent
 DIR = ROOT / "reel_genres"
+# genres that never show growth at an assumed rate, whatever the "illustrative_returns" setting says
+# ("Who wins?" is loan, fee and plain-saving races only)
+NO_GROWTH = {"who-wins"}
 ID = re.compile(r"^[a-z0-9][a-z0-9-]{0,47}$")
 
 
@@ -63,11 +67,14 @@ def pick(slot, day, history):
         if wanted in all_:
             return all_[wanted], src
         print(f"::warning::Genre {wanted!r} ({src}) no longer exists; taking turns instead")
+    # a genre with a slot of its own (now or in a change still to come) leaves the turns to the others
+    own = slots.planned_genres(day)
+    turns = {k: g for k, g in all_.items() if k not in own} or all_
     last = {}
     for i, h in enumerate(history):
         if h.get("reel_genre"):
             last[h["reel_genre"]] = i
-    g = min(all_.values(), key=lambda g: (last.get(g["id"], -1), g["name"].lower()))
+    g = min(turns.values(), key=lambda g: (last.get(g["id"], -1), g["name"].lower()))
     return g, "taking turns (the genre used least recently)"
 
 

@@ -58,7 +58,13 @@ real story where each moment is **caused by** the one before it.
 - **Open a loop and pay it off late**: raise a question in the first seconds, answer it at
   60-80%. **A loop ending**: the last moment flows back into the first so the Reel replays.
 - Harish (2026-12-06): no live ₹ counters, no two-friends / same-salary comparisons and no
-  guess-the-number Reels, except in the genre "The big number" when the brief names it.
+  guess-the-number Reels, except when the brief names the genre "The big number" or "Yaaru
+  jeyippa? (Who wins?)".
+- **"Yaaru jeyippa? (Who wins?)" has its own shape** (added 2026-12-22), and where it differs from
+  this helper its brief wins: two characters who want the same thing and return every episode,
+  15 to 18 seconds, at most 12 lines of text, the sum and both choices in the first frame, a turn
+  near second 7, and the exact answer as the very last thing (no loop ending, no comment question
+  and no "Follow RXT" in the video; those go in the caption).
 - Relatable and fun beats preachy: humour, Indian everyday life, ₹ amounts.
 
 ## The opening

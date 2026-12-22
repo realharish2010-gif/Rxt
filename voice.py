@@ -1,6 +1,7 @@
 """Voiceover for Reels (Harish, 2026-12-08: "i want good voice", picked Microsoft "Andrew" from samples).
 
-Claude writes the spoken lines in meta.json timeline.voice: [{"t": seconds, "say": "words"}, ...].
+Claude writes the spoken lines in meta.json timeline.voice: [{"t": seconds, "say": "words"}, ...]
+(a returning character's own line also has "who", see CAST).
 Each line is spoken by the free Microsoft neural voice en-US-AndrewMultilingualNeural (edge-tts),
 then laid on the timeline so the narration flows: no line talks over the next one (a line that runs
 long is sped up a little, then nudged later), soft fades on every line, and the music dips gently
@@ -17,6 +18,10 @@ import tempfile
 import numpy as np
 
 VOICE = os.environ.get("REEL_VOICE", "en-US-AndrewMultilingualNeural")
+# Characters who return in every episode speak with their own fixed voice (2026-12-22: Kaasu and
+# Velli in the genre "Who wins?"). A line names one with "who"; every other line is the narrator's.
+# Harish: "no need for indian accent, keep something similar to andrew and its female version".
+CAST = {"kaasu": "en-US-BrianMultilingualNeural", "velli": "en-US-AvaMultilingualNeural"}
 RATE = "+6%"          # a touch brisker than his default, still relaxed
 GAP = .12             # least silence between two lines (s)
 MAX_SPEEDUP = 1.12    # a line that runs into the next is sped up at most this much (pitch kept)
@@ -30,9 +35,13 @@ def lines(info):
     for v in info.get("voice") or []:
         if isinstance(v, dict) and str(v.get("say", "")).strip():
             try:
-                out.append({"t": max(0., float(v.get("t", 0))), "say": str(v["say"]).strip()})
+                line = {"t": max(0., float(v.get("t", 0))), "say": str(v["say"]).strip()}
             except (TypeError, ValueError):
                 continue
+            who = str(v.get("who") or "").strip().lower()
+            if who in CAST:   # an unknown name is simply read by the narrator
+                line["who"] = who
+            out.append(line)
     return sorted(out, key=lambda v: v["t"])
 
 
@@ -45,30 +54,34 @@ def _decode(path, sr):
 CACHE = pathlib.Path(os.environ.get("RXT_VOICE_CACHE", pathlib.Path.home() / ".cache" / "rxt-voice"))
 
 
-def _speak(texts, folder=None):
-    """One MP3 per line from edge-tts (a few retries: the service sometimes drops a request).
-    Cached by voice + rate + words, so the timing check and the final render use the same take."""
+def _speak(ls):
+    """One MP3 per line of lines() from edge-tts (a few retries: the service sometimes drops a request).
+    Cached by voice + rate + words, so the timing check and the final render use the same take.
+    If a character's own voice can't be reached, the narrator reads that line instead."""
     import edge_tts
     import hashlib
     CACHE.mkdir(parents=True, exist_ok=True)
 
-    async def one(i, text):
-        p = CACHE / (hashlib.sha1(f"{VOICE}|{RATE}|{text}".encode()).hexdigest()[:16] + ".mp3")
+    async def one(text, voice):
+        p = CACHE / (hashlib.sha1(f"{voice}|{RATE}|{text}".encode()).hexdigest()[:16] + ".mp3")
         if p.exists() and p.stat().st_size > 1000:
             return p
         err = "empty audio"
         for attempt in range(4):
             try:
-                await edge_tts.Communicate(text, VOICE, rate=RATE).save(str(p))
+                await edge_tts.Communicate(text, voice, rate=RATE).save(str(p))
                 if p.exists() and p.stat().st_size > 1000:
                     return p
             except Exception as e:
                 err = repr(e)
             await asyncio.sleep(1.5 * (attempt + 1))
+        if voice != VOICE:
+            print(f"::warning::{voice} can't be reached ({err}); the narrator reads {text!r}", flush=True)
+            return await one(text, VOICE)
         raise RuntimeError(f"voice failed for {text!r}: {err}")
 
     async def go():
-        return [await one(i, t) for i, t in enumerate(texts)]
+        return [await one(v["say"], CAST.get(v.get("who"), VOICE)) for v in ls]
     return asyncio.run(go())
 
 
@@ -151,7 +164,7 @@ def narration(info, sr):
     if not ls:
         return None, None, {"voice": "none"}
     try:
-        files = _speak([v["say"] for v in ls])
+        files = _speak(ls)
         clips = [_trim(_decode(f, sr), sr) for f in files]
     except Exception as e:
         print(f"::warning::Voiceover skipped (music only): {e}", flush=True)
@@ -159,7 +172,9 @@ def narration(info, sr):
     # every line at the same loudness (RMS), so no line jumps out or drops away
     clips = [c / max(1e-4, float(np.sqrt(np.mean(c ** 2)))) * LEVEL * .25 if len(c) else c for c in clips]
     track, env, placed = place(clips, [v["t"] for v in ls], float(info["duration"]), sr)
-    return track, env, {"voice": VOICE, "lines": len(ls), "starts": placed}
+    report = {"voice": VOICE, "lines": len(ls), "starts": placed}
+    cast = {v["who"]: CAST[v["who"]] for v in ls if v.get("who")}
+    return track, env, {**report, "cast": cast} if cast else report
 
 
 def check(folder, sr=24000):
@@ -175,13 +190,13 @@ def check(folder, sr=24000):
     if not ls:
         print("meta.json timeline.voice is empty: no voiceover.")
         return []
-    files = _speak([v["say"] for v in ls])
+    files = _speak(ls)
     rows, problems = [], []
     for i, (v, f) in enumerate(zip(ls, files)):
         n = len(_trim(_decode(f, sr), sr)) / sr
         end = v["t"] + n
         nxt = ls[i + 1]["t"] if i + 1 < len(ls) else d
-        row = {"t": v["t"], "say": v["say"], "seconds": round(n, 2), "ends": round(end, 2)}
+        row = {"t": v["t"], **({"who": v["who"]} if v.get("who") else {}), "say": v["say"], "seconds": round(n, 2), "ends": round(end, 2)}
         if end + GAP > nxt:
             over = end + GAP - nxt
             fix = "fits after a small speed-up" if n / max(.1, nxt - GAP - v["t"]) <= MAX_SPEEDUP else "DOES NOT FIT"
@@ -189,7 +204,7 @@ def check(folder, sr=24000):
             if fix == "DOES NOT FIT":
                 problems.append(i)
         rows.append(row)
-        print(f"{v['t']:6.2f}-{end:6.2f}s ({n:4.2f}s)  {v['say']}" + (f"   <-- {row['problem']}" if "problem" in row else ""))
+        print(f"{v['t']:6.2f}-{end:6.2f}s ({n:4.2f}s)  {v['who'].capitalize() + ': ' if v.get('who') else ''}{v['say']}" + (f"   <-- {row['problem']}" if "problem" in row else ""))
     (folder / "voice.json").write_text(json.dumps({"voice": VOICE, "duration": d, "lines": rows}, indent=1, ensure_ascii=False))
     print(f"{len(rows)} lines, {sum(r['seconds'] for r in rows):.1f} s of speech in a {d:.1f} s Reel. "
           + ("All lines fit." if not problems else f"{len(problems)} line(s) DO NOT FIT: shorten the words, move the "
