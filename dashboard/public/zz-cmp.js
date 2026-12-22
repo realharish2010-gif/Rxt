@@ -28,7 +28,7 @@ setTimeout(async function () {
     for (var i = 0; i < R.length; i++) {
       var r = R[i]; document.getElementById("o").textContent = "running " + tag + " " + r;
       [A, B].forEach(function (f) { var d = f.contentDocument; if (!land && f.contentWindow.location.hash !== "#/" + r) f.contentWindow.location.hash = "#/" + r; });
-      await wait(1500);
+      await wait(+(q.get("t") || 2600));
       [A, B].forEach(function (f) { var d = f.contentDocument, s = d.getElementById("zz-still"); if (!s) { s = d.createElement("style"); s.id = "zz-still"; s.textContent = STILL; d.head.appendChild(s); } f.contentWindow.scrollTo(0, 0); });
       await wait(500);
       var a = list(A), b = list(B), bm = {}; b.forEach(function (x) { bm[x.key] = x; });
@@ -43,7 +43,8 @@ setTimeout(async function () {
     }
     A.remove(); B.remove();
   }
-  var ks = Object.keys(found).sort(), skip = q.get("skip") ? new RegExp(q.get("skip")) : null; if (skip) ks = ks.filter(function (k) { return !skip.test(k); });
+  var ks = Object.keys(found).sort(), skip = q.get("skip") ? new RegExp(q.get("skip")) : null; if (q.get("only")) { var only = new RegExp(q.get("only")); ks = ks.filter(function (k) { return only.test(k); }); }
+  if (skip) ks = ks.filter(function (k) { return !skip.test(k); });
   document.getElementById("o").textContent = "DONE " + ks.length + " differences\n" + ks.map(function (k) { return k + "  [" + Object.keys(found[k]).map(function (w) { var l = found[k][w].filter(function (v, i, a) { return a.indexOf(v) === i; }); return w + ":" + (l.length > 12 ? "all" : l.join(",")); }).join("; ") + "]"; }).join("\n");
   document.title = "DONE " + ks.length;
 }, 2500);

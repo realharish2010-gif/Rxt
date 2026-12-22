@@ -784,10 +784,10 @@ body.app .post-nav { gap: 8px; align-items: center; margin: 0 44px 16px 0; }
 body.app .q-forget { margin-left: 10px; font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--muted); }
 body.app .q-drop.over { border-color: var(--accent); background: var(--accent-soft); }
 body.app #weeks { gap: 8px; align-items: center; }
-body.app .sort { padding: 0; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-transform: inherit; cursor: pointer; white-space: nowrap; }
+body.app .sort { padding: 0; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-transform: inherit; text-align: inherit; cursor: pointer; white-space: inherit; }
 body.app .sort:hover { color: var(--chalk); }
-body.app th[aria-sort="descending"] .sort::after { content: " ↓"; }
-body.app th[aria-sort="ascending"] .sort::after { content: " ↑"; }
+body.app th[aria-sort="descending"] .sort::after { content: "↓"; position: absolute; margin-left: 3px; }
+body.app th[aria-sort="ascending"] .sort::after { content: "↑"; position: absolute; margin-left: 3px; }
 body.app .sort:focus-visible, body.app .linkish:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
 body.app #page:empty, body.app #page > .wait { min-height: 100vh; }   /* the closing card stays below until the page is there */
 
