@@ -1488,8 +1488,40 @@
   "17984342481135437": {
    "posted_at": "2026-12-22T13:48:39+00:00",
    "kind": "reel",
-   "checkpoints": {}
+   "checkpoints": {
+    "1h": {
+     "at": "2026-12-22T15:08:37+00:00",
+     "age_h": 1.3,
+     "metrics": {
+      "views": 145,
+      "reach": 112,
+      "likes": 6,
+      "comments": 0,
+      "saved": 0,
+      "shares": 0,
+      "ig_reels_avg_watch_time": 8742,
+      "total_interactions": 6,
+      "ig_reels_video_view_total_time": 996643,
+      "reposts": 0,
+      "reels_skip_rate": 40.9
+     },
+     "metric_status": {
+      "views": "measured",
+      "reach": "measured",
+      "likes": "measured",
+      "comments": "measured",
+      "saved": "measured",
+      "shares": "measured",
+      "ig_reels_avg_watch_time": "measured",
+      "total_interactions": "measured",
+      "ig_reels_video_view_total_time": "measured",
+      "reposts": "measured",
+      "reels_skip_rate": "measured"
+     },
+     "status": "done"
+    }
+   }
   }
  },
- "updated": "2026-12-22T14:08:56+00:00"
+ "updated": "2026-12-22T15:08:37+00:00"
 }

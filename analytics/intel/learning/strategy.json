@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "version": "20261222",
- "reels_used": 35,
+ "reels_used": 36,
  "old_account_reels": 31,
  "levers": {},
  "tests": [
@@ -61,7 +61,7 @@
    "levers": []
   },
   "plot-twist": {
-   "reels": 2,
+   "reels": 3,
    "levers": []
   },
   "red-flag-green-flag": {
@@ -152,5 +152,5 @@
   }
  ],
  "explore_share": 0.33,
- "updated": "2026-12-22T14:08:56+00:00"
+ "updated": "2026-12-22T15:08:37+00:00"
 }
