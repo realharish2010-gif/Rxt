@@ -10,7 +10,7 @@
   // quiet: keep the accessibility tree empty so only the picture and the result come back
   if (q.has("quiet")) document.addEventListener("DOMContentLoaded", function () { [].forEach.call(document.body.children, function (c) { if (c.tagName !== "SCRIPT") c.setAttribute("aria-hidden", "true"); }); });
   if (q.get("y")) addEventListener("load", function () { setTimeout(function () { scrollTo({ top: +q.get("y"), behavior: "instant" }); }, +(q.get("yt") || 3000)); });
-  if (q.get("mode")) try { localStorage.setItem("rxt-theme", q.get("mode")); } catch (e) {}
+  if (q.get("mode")) try { localStorage.setItem("rxt-desk-theme", q.get("mode")); } catch (e) {}
   if (q.get("probe") == null) { if (q.has("errs")) setInterval(function () { document.title = "errs:" + errs.length + " " + errs.join(" | ").slice(0, 300); }, 500); return; }
   var lt = [], cls = 0, lcp = 0, fcp = 0;
   var ob = function (t, f) { try { new PerformanceObserver(function (l) { l.getEntries().forEach(f); }).observe({ type: t, buffered: true }); } catch (e) {} };
@@ -19,9 +19,9 @@
   ob("largest-contentful-paint", function (e) { lcp = e.startTime; });
   ob("paint", function (e) { if (e.name === "first-contentful-paint") fcp = e.startTime; });
   var useful = 0, uncovered = 0, uiv = setInterval(function () {
-    var pg = document.getElementById("page"), app = document.getElementById("app"); if (!pg) return;
-    if (!useful && app && !app.hidden && pg.textContent.length > 300 && !/^\s*Loading/.test(pg.textContent) && !pg.querySelector(".sk-page")) useful = performance.now();
-    if (useful && !uncovered) { var h = document.elementFromPoint(innerWidth / 2, innerHeight * 0.75); if (h && app.contains(h) && !document.querySelector("body > .welcome, body > .veil, .loader:not([hidden]):not(.done)") || (h && pg.contains(h))) uncovered = performance.now(); }
+    var pg = document.getElementById("page"), app = pg; if (!pg) return;
+    if (!useful && document.body.classList.contains("app") && pg.textContent.length > 300 && !/^\s*Loading/.test(pg.textContent) && !pg.querySelector(".sk-page")) useful = performance.now();
+    if (useful && !uncovered) { var h = document.elementFromPoint(innerWidth / 2, innerHeight * 0.75); if (h && pg.contains(h)) uncovered = performance.now(); }
     if (uncovered) clearInterval(uiv);
   }, 16);
   var wait = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
@@ -60,6 +60,6 @@
     }
     if (q.has("pageweight")) out.x = 1;
     out.errs = errs.filter(function (e) { return !/WebGL/.test(e); }); out.webgl = !errs.some(function (e) { return /WebGL/.test(e); }); out.ua = [innerWidth, innerHeight, devicePixelRatio, navigator.hardwareConcurrency];
-    show(); document.title = "DONE";
+    document.body.innerHTML = ""; show(); document.title = "DONE";
   });
 })();
