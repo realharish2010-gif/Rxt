@@ -658,30 +658,8 @@ def summarise_patterns(hits, tags):
 
 # ---------------------------------------------------------------- main entry
 
-def refresh(ask=None):
-    s = settings()
-    store = load()
-    errors = []
-    used = set(store.get("used", []))
-
-    candidates = collect_candidates(s, errors)
-    picks = []
-    if ask:
-        try:
-            picks = brief(candidates, ask, used)
-        except Exception as e:
-            errors.append(f"Gemini trend screen failed: {e}")
-    else:
-        errors.append("GEMINI_API_KEY not set, so no trend passed the safety screen")
-
-    general = collect_general(errors)
-    general_picks = []
-    if ask:
-        try:
-            general_picks = brief_general(general, ask, used)
-        except Exception as e:
-            errors.append(f"Gemini general trend screen failed: {e}")
-
+def refresh_patterns(store, s, ask, errors):
+    """What works for similar accounts: asks Instagram again only when the last try is old enough."""
     patterns = store.get("patterns", {})
     # a failed or empty attempt counts too, so a blocked token is not retried on every run
     last_try = max(filter(None, [patterns.get("updated"), store.get("patterns_tried")]), default=None)
@@ -708,6 +686,44 @@ def refresh(ask=None):
             errors.append(f"Looked at {len(posts)} public posts but none had enough engagement data")
     else:
         errors.append("IG_TOKEN / IG_USER_ID not set, so no competitor research")
+    return patterns
+
+
+def refresh(ask=None, news=True):
+    """Refreshes everything, or with news=False only the similar accounts' patterns when they are due
+    (a Reel slot: Reels never use news, so it is fetched only if the slot falls back to a carousel)."""
+    s = settings()
+    store = load()
+    errors = []
+    if not news:
+        s = {**s, "patterns_every_hours": max(s["patterns_every_hours"], s["stale_after_hours"])}
+        store["patterns"] = refresh_patterns(store, s, ask, errors)
+        DIR.mkdir(exist_ok=True)
+        STORE.write_text(json.dumps(store, indent=2, ensure_ascii=False))
+        for e in errors:
+            print("::warning::" + e)
+        return
+    used = set(store.get("used", []))
+
+    candidates = collect_candidates(s, errors)
+    picks = []
+    if ask:
+        try:
+            picks = brief(candidates, ask, used)
+        except Exception as e:
+            errors.append(f"Gemini trend screen failed: {e}")
+    else:
+        errors.append("GEMINI_API_KEY not set, so no trend passed the safety screen")
+
+    general = collect_general(errors)
+    general_picks = []
+    if ask:
+        try:
+            general_picks = brief_general(general, ask, used)
+        except Exception as e:
+            errors.append(f"Gemini general trend screen failed: {e}")
+
+    patterns = refresh_patterns(store, s, ask, errors)
 
     store.update({
         "updated": now().isoformat(timespec="seconds"),

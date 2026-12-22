@@ -368,21 +368,26 @@ def generate():
         return
     # plan this post from what has worked so far (content type, hook, topic area, template)
     # and from today's safe news/search trends and what works for similar accounts
-    trend_info = trends.current()
-    if trend_info:
-        trend_info["share"] = trends.settings()["share"]
-        trend_info["general_share"] = trends.general_settings()["share"]
-    chosen, why = learning.plan(history, available_templates(), lambda: pick_template(history), trend_info,
-                                slot=slot or None, today=slots.types_today(history, local),
-                                want=slots.slot_choice(slot, local).get("type") if slot else None)
-    forced_tpl = os.environ.get("TEMPLATE", "").strip()
-    if forced_tpl:
-        chosen["template"] = pick_template(history)  # validates and returns the forced one
-    notes = (trend_info.get("patterns") or {}).get("notes") or []
+    def plan_post():
+        trend_info = trends.current()
+        if trend_info:
+            trend_info["share"] = trends.settings()["share"]
+            trend_info["general_share"] = trends.general_settings()["share"]
+        chosen, why = learning.plan(history, available_templates(), lambda: pick_template(history), trend_info,
+                                    slot=slot or None, today=slots.types_today(history, local),
+                                    want=slots.slot_choice(slot, local).get("type") if slot else None)
+        if os.environ.get("TEMPLATE", "").strip():
+            chosen["template"] = pick_template(history)  # validates and returns the forced one
+        return chosen, why, (trend_info.get("patterns") or {}).get("notes") or []
+
+    old_trends = not trends.current() and reel_planned()  # skipped by the trends step: this slot makes a Reel
+    chosen, why, notes = plan_post()
     if make_reel(history, chosen, why, slot, post_time, local, opportunity):
         return
     if restyling:   # a remake is a Reel or nothing, never an unrelated carousel
         raise SystemExit("The Reel could not be remade in the new style (Reels off, today's Reel cap, or the render failed): nothing posted")
+    if old_trends and refresh_trends_now():  # the carousel gets today's trends, as if it had been planned
+        chosen, why, notes = plan_post()
     data = write_carousel(history, chosen, notes)
 
     now = dt.datetime.now(dt.timezone.utc)
@@ -1038,21 +1043,39 @@ def main(cmd):
             print("One of our own posts from the queue goes out in this slot, skipping trends")
         elif reel_planned():
             print("This slot makes a Reel, and Reels never use news or trends, so they are not refreshed now "
-                  "(if the Reel falls back to a carousel, it uses the trends saved earlier, still fresh)")
+                  "(if the Reel falls back to a carousel, that step refreshes them when they are old)")
+            if not trends.current():
+                trends.refresh(ask=gemini_json if os.environ.get("GEMINI_API_KEY") else None, news=False)
         else:
             trends.refresh(ask=gemini_json if os.environ.get("GEMINI_API_KEY") else None)
     else:
         {"generate": generate, "publish": publish, "crosspost": cross_post}[cmd]()
 
 
+def refresh_trends_now():
+    """The trends step, for a slot whose Reel did not work out. On its own and with that step's 15
+    minutes at most, since a feed once hung for 45. True when the saved trends are fresh afterwards."""
+    print("The Reel did not work out and the saved trends are old: refreshing them for the carousel", flush=True)
+    env = {k: v for k, v in os.environ.items() if k not in ("CLAUDE_CODE_OAUTH_TOKEN", "MUSIC_KEY")}
+    try:
+        subprocess.run([sys.executable, str(ROOT / "main.py"), "trends"], cwd=ROOT, env={**env, "FORMAT": "carousel"},
+                       timeout=15 * 60)
+    except (OSError, subprocess.SubprocessError) as e:
+        print(f"::warning::Could not refresh the trends ({type(e).__name__}); the carousel goes on without them")
+    return bool(trends.current())
+
+
 def reel_planned():
-    """True when this slot is set to make a Reel and saved trends are still fresh enough for a
-    carousel fallback. Harish (2026-12-19, fix 8): the news and trends step took up to 15 minutes
-    and 2 Gemini checks in Reel slots, though Reels drop them (make_reel)."""
+    """True when this slot is set to make a Reel, which needs no news or trends. Harish (2026-12-19,
+    fix 8): the news and trends step took up to 15 minutes and 2 Gemini checks in Reel slots, though
+    Reels drop them (make_reel). When the saved ones are old, a carousel fallback refreshes them itself."""
     fmt = os.environ.get("FORMAT", "").strip().lower()
-    if fmt == "carousel" or not trends.current():
+    if fmt == "carousel":
         return False
     try:
+        import reels
+        if not trends.current() and not reels.invents():
+            return False  # only a Reel Claude invents drops the whole day's plan, trends included
         import claude_limit
         if claude_limit.blocked_until() and fmt != "reel":
             return False  # the slot will post a carousel (fix 2), so it gets fresh trends

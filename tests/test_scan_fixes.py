@@ -21,6 +21,7 @@ import reels  # noqa: E402
 import reels3d  # noqa: E402
 import reels_blender  # noqa: E402
 import slots  # noqa: E402
+import trends  # noqa: E402
 import weekly  # noqa: E402
 from intel import collect, content, store, tags, trends_ig  # noqa: E402
 
@@ -517,6 +518,68 @@ class ReelLabelsTest(unittest.TestCase):
         ask.reset_mock()
         learning.tag_missing({"r1": posts["r1"]}, ask)
         ask.assert_not_called()
+
+
+class ReelSlotTrendsTest(unittest.TestCase):
+    """Inefficiency 3: Reel slots skip the news step also when the saved trends are old; a carousel
+    fallback then refreshes them first, so it is planned exactly as before."""
+
+    class Stop(Exception):
+        pass
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        d = pathlib.Path(self.tmp.name)
+        self.store = d / "trends.json"
+        old = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=60)).isoformat()
+        self.old = {"updated": old, "picks": [{"id": "p"}], "patterns": {"updated": old, "notes": ["n"]}}
+        self.store.write_text(json.dumps(self.old))
+        for p in (mock.patch.object(trends, "STORE", self.store), mock.patch.object(trends, "DIR", d),
+                  mock.patch.dict(os.environ, {"FORMAT": "reel", "SLOT": "evening", "TEMPLATE": "", "RESTYLE": "",
+                                               "OPPORTUNITY": "", "GEMINI_API_KEY": "", "IG_TOKEN": "t", "IG_USER_ID": "u"})):
+            p.start()
+            self.addCleanup(p.stop)
+
+    def test_reel_slot_only_refreshes_the_similar_accounts(self):
+        with mock.patch.object(main, "already_made", return_value=False), mock.patch.object(main, "queued_due", return_value=None), \
+                mock.patch.object(trends, "collect_candidates") as news, mock.patch.object(trends, "competitor_posts", return_value=[]) as ig:
+            main.main("trends")
+            main.main("trends")
+        news.assert_not_called()
+        self.assertEqual(ig.call_count, 1)  # at most once in 36 hours, as when both were refreshed together
+        now = json.loads(self.store.read_text())
+        self.assertEqual((now["updated"], now["picks"]), (self.old["updated"], self.old["picks"]))
+        self.assertEqual(trends.current(), {})
+
+    def generate(self, reel_made, fmt="reel"):
+        plans = []
+
+        def fresh():
+            self.store.write_text(json.dumps({**self.old, "updated": dt.datetime.now(dt.timezone.utc).isoformat()}))
+            return True
+        nothing = mock.Mock(**{"exists.return_value": False})
+        with mock.patch.dict(os.environ, {"FORMAT": fmt}), mock.patch.object(main, "LATEST", nothing), \
+                mock.patch.object(main, "HISTORY", nothing), mock.patch.object(main, "already_made", return_value=False), \
+                mock.patch.object(main, "post_queued", return_value=False), \
+                mock.patch.object(learning, "plan", side_effect=lambda h, t, e, info, **k: (plans.append(bool(info)) or {}, {})), \
+                mock.patch.object(main, "make_reel", return_value=reel_made), \
+                mock.patch.object(main, "write_carousel", side_effect=self.Stop), \
+                mock.patch.object(main, "refresh_trends_now", side_effect=fresh) as refreshed:
+            try:
+                main.generate()
+            except self.Stop:
+                pass
+        return plans, refreshed.call_count
+
+    def test_a_reel_needs_no_refresh(self):
+        self.assertEqual(self.generate(True), ([False], 0))
+
+    def test_a_carousel_fallback_is_planned_with_fresh_trends(self):
+        self.assertEqual(self.generate(False), ([False, True], 1))
+
+    def test_a_carousel_slot_is_not_refreshed_twice(self):
+        self.assertEqual(self.generate(False, fmt="carousel"), ([False], 0))
 
 
 if __name__ == "__main__":
