@@ -13,7 +13,7 @@ and how the pipeline previews, renders and finishes them.
     "spine": "the story as beats joined by 'so' and 'but' (see the storytelling helper)",
     "hook": "the exact hook text on screen in the first second",
     "on_screen": ["every other line of text that appears on screen, in order"],
-    "cta": "the closing line", "caption": "Instagram caption",
+    "cta": "the last line: the punchline, not an ask", "caption": "Instagram caption",
     "timeline": {
       "duration": 20.0,
       "bpm": 96, "music": {"track": "tense-detective"},
@@ -64,8 +64,8 @@ and how the pipeline previews, renders and finishes them.
      - **Returning characters** speak their own lines when the genre brief says so: add
        `"who": "kaasu"` or `"who": "velli"` to the line (`voice.CAST` holds their fixed voices).
        Leave `who` out for the narrator.
-     - The last line is the call to action, spoken the way it is written on screen (or the ending
-       the genre brief asks for).
+     - The last line is the punchline ("cta" in meta.json), spoken the way it is written on screen,
+       and nothing is said after it (or the ending the genre brief asks for).
 
 2. `scene.py`: a Blender Python script that builds the whole Reel and renders frames. It films the
    Reel with `film.Director` from the cinematography helper (`import film` works in every style):

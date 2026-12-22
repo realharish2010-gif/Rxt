@@ -16,6 +16,7 @@ import json
 import os
 import pathlib
 import random
+import re
 import time
 
 import requests
@@ -63,12 +64,65 @@ DEFAULTS = {
     "sequel_every_days": 7,  # at most one sequel in this many days
     "sequel_min_x": 3.0,  # a winner has at least this many times the typical Reel's views
     "sequel_min_views": 500,  # ...and at least this many views
+    # Reel length, Harish's switch on the dashboard (repo variable REEL_LENGTH); this is what it is until set
+    "length": "long",
+    # finished Reels kept ready for a slot whose own Reel can't be made (Harish, 2026-12-22; reserve.py)
+    "reserve": 3,
+    "reserve_budget_share": .9,  # no spare is started once this much of the week's Claude budget is used
     "lead_minutes": 90,  # Reel slot runs start this early so the Reel is ready at the planned time
 }
 
 def settings():
     return {**DEFAULTS, **CFG.get("reels", {})}
 
+
+# Harish (2026-12-22): he picks the default length himself, 24 seconds or 15
+LENGTHS = {"long": {"seconds": 24, "range": "22 to 25"}, "short": {"seconds": 15, "range": "13 to 16"}}
+OWN_LENGTH = {"who-wins"}  # genres whose brief sets its own length and its own ending
+
+
+def can_make():
+    """Will Claude get to direct a Reel now (its login is here, no usage limit, budget left)?"""
+    import reels3d
+    return bool(reels3d.claude_available()) and reels3d.pick_model() is not None
+
+
+def length():
+    """"long" or "short": the dashboard's switch, else config reels.length."""
+    for v in (os.environ.get("REEL_LENGTH"), settings().get("length")):
+        v = str(v or "").strip().lower()
+        if v in LENGTHS:
+            return v
+    return "long"
+
+
+def length_block(genre_id=None):
+    if genre_id in OWN_LENGTH:
+        return "LENGTH: as the genre brief says."
+    k = length()
+    n = LENGTHS[k]
+    text = (f"LENGTH: {n['seconds']} seconds ({n['range']} s, voice and all). This wins over any other length you "
+            "read, except a length the genre brief itself sets.")
+    if k == "short":
+        text += (" At 15 seconds there is room for one situation, one turn and one punchline: the hook, two or three "
+                 "beats, the payoff. Choose a smaller story, never a longer one told faster; 3 places are enough.")
+    return text
+
+
+def ending_block(genre_id=None):
+    """Harish (2026-12-22): Reels used to end on "Follow RXT", so people left before the end and nobody
+    replayed or shared them."""
+    if genre_id in OWN_LENGTH:
+        return "ENDING: exactly as the genre brief says; \"Follow RXT\" goes in the caption only."
+    return ("ENDING: the Reel ends ON ITS PUNCHLINE: the reveal, the comeback or the twist is the last thing said and "
+            "the last thing on screen, held about 2 seconds, then it stops (the picture may flow back into the first "
+            "frame). That line is meta.json \"cta\". After it comes nothing: no \"Follow RXT\", no \"comment below\", no "
+            "lesson, no summary, on screen or spoken. The payoff has to be worth the wait: put it at the very end, not at 60%.\n"
+            "WORTH SENDING: before writing, name one real person a viewer would send this to and why (\"the friend who never "
+            "pays you back\", \"my sister, this is our dad\") and make the story land for those two. Save it in meta.json "
+            "as \"send_to\".\n"
+            "CAPTION: line 1 is a question people want to answer (about the people in the story, not about money tips). "
+            f"Then one line that says who to send it to, in our own words. Then: \"{CFG.get('cta')}\". Then the hashtags.")
 
 # ---------------------------------------------------------------- when to make a Reel
 
@@ -369,6 +423,14 @@ def _publish_once(post, graph, token, uid, video):
 def caption(data, info):
     import reels3d
     text = reels3d.trim_hashtags(data["caption"].strip())
+    if CFG.get("cta") and not re.search(r"(?i)\bfollow\s+@?rxt", text):
+        # the video ends on its punchline (Harish, 2026-12-22), so the follow line is always here,
+        # above the hashtags when they stand on lines of their own at the end
+        lines = text.split("\n")
+        at = len(lines)
+        while at and (not lines[at - 1].strip() or re.fullmatch(r"(#\w+\s*)+", lines[at - 1].strip())):
+            at -= 1
+        text = "\n".join([*lines[:at], CFG["cta"], *(["", *[x for x in lines[at:] if x.strip()]] if at < len(lines) else [])]).strip()
     srcs = sorted({b["source"] for b in info.get("broll", [])})
     if srcs:
         text += "\n\nStock footage: " + " and ".join(srcs)

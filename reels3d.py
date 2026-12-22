@@ -576,8 +576,14 @@ def brief(chosen, history, remake=None):
     import learning
     lines = [f"Brand: {CFG['brand']} ({CFG['handle']}). Audience and business: {CFG['niche']}",
              f"Voice: {CFG.get('voice', '')}",
-             f"RULES (always win): {CFG.get('rules', '')}",
-             f"Call to action to end on (in your own words): {CFG.get('cta')}"]
+             f"RULES (always win): {CFG.get('rules', '')}"]
+    if not chosen.get("restyle"):  # a remake in another style keeps its words, timing and ending
+        import reels
+        gid = (chosen.get("genre") or {}).get("id")
+        lines += [reels.length_block(gid), reels.ending_block(gid)]
+    if chosen.get("spare"):
+        lines.append("THIS REEL IS A SPARE: it may go out on any day in the next 3 weeks, so nothing in it may be tied to "
+                     "a date, season, festival, month, exam, match or anything in the news.")
     invent, sequel = chosen.get("invent"), chosen.get("sequel")
     if sequel:
         lines.append(
@@ -592,6 +598,9 @@ def brief(chosen, history, remake=None):
         lines.append("INVENT THIS REEL'S IDEA YOURSELF, inside the genre below: an original concept of your own, "
                      "from scratch. There is no idea list to pick from and nothing to copy.\n"
                      + genres.prompt_block(chosen["genre"], history))
+        if chosen.get("follow_up"):
+            from intel import hits
+            lines.append(hits.prompt_block(chosen["follow_up"]))
     elif invent:
         lines.append("INVENT THIS REEL'S IDEA YOURSELF: an original concept of your own, from scratch. There is no "
                      "idea list to pick from and nothing to copy. Make it clearly different in story, structure and "
@@ -610,6 +619,9 @@ def brief(chosen, history, remake=None):
                      "line on screen while the numbers show: 'Illustration at an assumed X% yearly return. Real "
                      "returns vary and aren't guaranteed.' Never name a product, never say it is expected or certain. "
                      "Plain-saving maths is still great; use growth only when the story needs it.")
+    if chosen.get("hook_contest"):
+        from intel import hooks
+        lines.append(hooks.prompt_block(chosen["hook_contest"]))
     if chosen.get("restyle"):  # the same Reel again in another visual style (Posts page)
         import reels_blender
         lines.append(reels_blender.restyle_block(chosen["restyle"]))
@@ -628,10 +640,10 @@ def brief(chosen, history, remake=None):
     if past:
         lines.append("Recent Reels (do something different in idea, format and look): "
                      + "; ".join(f"{h.get('topic')} [{h.get('reel_format', '?')}]" for h in past))
-    try:  # what has actually worked, from the intelligence layer's measurements (intel/), uploads included
+    try:  # what has actually worked, from the intelligence layer's measurements (intel/): the bot's own Reels only
         from intel import analyze as intel_analyze, store as intel_store
         rows = [p for p in intel_store.load(intel_analyze.FILE).get("posts", [])
-                if p.get("kind") == "reel" and (p.get("latest") or {}).get("views") is not None][-20:]
+                if p.get("kind") == "reel" and p.get("source") == "bot" and (p.get("latest") or {}).get("views") is not None][-20:]
         if len(rows) >= 3:
             rows.sort(key=lambda p: p["latest"]["views"], reverse=True)
             name = lambda p: (p.get("hook") or p.get("topic") or "")[:90]
@@ -644,7 +656,8 @@ def brief(chosen, history, remake=None):
     try:  # intelligence layer (intel/): learning + Instagram format opportunities, for every genre alike
         from intel import brief as intel_brief
         block = intel_brief.block((chosen.get("genre") or {}).get("id"), sum(h.get("format") == "reel" for h in history),
-                                 picked=chosen.get("opportunity"))  # "Make this Reel" on the Trends page
+                                 picked=chosen.get("opportunity"), hook_chosen=bool(chosen.get("hook_contest")),
+                                 follow_up=bool(chosen.get("follow_up")))  # "Make this Reel" on the Trends page
         if block:
             lines.append(block)
     except Exception as e:  # never cost a Reel its brief
@@ -722,12 +735,17 @@ def pick_model():
     return None
 
 
+def _spare():
+    """Marks a session that made a spare Reel (reserve.py)."""
+    return {"for": "spare"} if os.environ.get("RXT_SPARE") else {}
+
+
 def log_usage(res, model, seconds):
     log = usage_log()
     import datetime as dt
     log.append({"at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"), "model": model or "default",
                 "cost_usd": round(float(res.get("total_cost_usd") or 0), 3), "turns": res.get("num_turns"),
-                "seconds": round(seconds), "error": res.get("subtype") if res.get("is_error") else None})
+                "seconds": round(seconds), "error": res.get("subtype") if res.get("is_error") else None, **_spare()})
     USAGE.write_text(json.dumps(log[-200:], indent=1))
 
 
@@ -742,7 +760,7 @@ def log_timeout(model, seconds):
     rates = [r for m, r in known if m == (model or "default")] or [r for _, r in known] or [.2 / 60]
     cost = round(statistics.median(rates[-20:]) * seconds, 3)
     log.append({"at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"), "model": model or "default",
-                "cost_usd": cost, "turns": None, "seconds": round(seconds), "error": "timed_out", "estimated": True})
+                "cost_usd": cost, "turns": None, "seconds": round(seconds), "error": "timed_out", "estimated": True, **_spare()})
     USAGE.write_text(json.dumps(log[-200:], indent=1))
     print(f"Counted about ${cost:.2f} for the stopped session in the week's Claude budget")
 

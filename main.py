@@ -354,6 +354,9 @@ def generate():
         last = json.loads(LATEST.read_text())
         if not last.get("posted"):
             print(f"::warning::Replacing a carousel that was never posted: {last.get('topic')}")
+            if last.get("spare") and not (last.get("blocked") or {}).get("refused"):
+                import reserve
+                reserve.put_back(last)
             if last.get("queued"):
                 import queued
                 if (last.get("blocked") or {}).get("refused"):  # the same file would only be refused again
@@ -382,10 +385,16 @@ def generate():
 
     old_trends = not trends.current() and reel_planned()  # skipped by the trends step: this slot makes a Reel
     chosen, why, notes = plan_post()
-    if make_reel(history, chosen, why, slot, post_time, local, opportunity):
+    made = make_reel(history, chosen, why, slot, post_time, local, opportunity)
+    if made:
         return
     if restyling:   # a remake is a Reel or nothing, never an unrelated carousel
         raise SystemExit("The Reel could not be remade in the new style (Reels off, today's Reel cap, or the render failed): nothing posted")
+    if made is False:  # a Reel slot whose own Reel could not be made: a spare one goes out (Harish, 2026-12-22)
+        import reserve
+        if reserve.use(history, slot, post_time, local):
+            return
+        print("::warning::No spare Reel is ready either; posting a carousel in this slot instead")
     if old_trends and refresh_trends_now():  # the carousel gets today's trends, as if it had been planned
         chosen, why, notes = plan_post()
     data = write_carousel(history, chosen, notes)
@@ -426,7 +435,9 @@ def generate():
     HISTORY.write_text(json.dumps(history, indent=2))
 
     # keep only the newest post folders (about a week at 3 a day) so the repo stays small
-    folders = sorted(d for d in POSTS.iterdir() if d.is_dir())
+    import reserve
+    keep = reserve.folders()  # spare Reels wait longer than a week
+    folders = sorted(d for d in POSTS.iterdir() if d.is_dir() and d.name not in keep)
     for old in folders[:-21]:
         shutil.rmtree(old)
     print("Generated:", data["topic"])
@@ -509,16 +520,20 @@ def load_restyle(folder):
     return {"folder": folder, "meta": json.loads(meta.read_text())}
 
 
-def make_reel(history, chosen, why, slot, post_time, local, opportunity=None):
+def make_reel(history, chosen, why, slot, post_time, local, opportunity=None, spare=False):
     """Makes this slot's post a Reel when the calendar says so (reels.choose_format). Returns
-    False, and the slot posts a carousel instead, if Reels are off or the Reel did not pass
-    its reviews and quality check."""
+    True when it did, None when this isn't a Reel slot, and False when it is one but the Reel did not
+    pass its reviews and quality check (the slot then uses a spare Reel or posts a carousel).
+    spare: make one for the reserve instead (reserve.py): no slot, and it returns what would have been
+    saved as the latest post, {"post", "history"}, without touching latest.json or history.json."""
     import reels
+    import reserve
     posts = learning.scored(learning.measured_posts(reels=True))  # Reel vs carousel, for "bot decides" slots only
-    fmt, reason = reels.choose_format(slot, history, local, posts)
+    fmt, reason = ("reel", "a spare Reel for the reserve") if spare else reels.choose_format(slot, history, local, posts)
     print(f"Format: {fmt} ({reason})")
     if fmt != "reel":
-        return False
+        return None
+    seen = history + reserve.waiting()  # Reels made but not posted yet count as used ideas and genre turns too
     chosen, why = dict(chosen), {**why, "format": reason}
     picked = slots.slot_choice(slot, local).get("type", "auto") if slot else "auto"
     remake = None
@@ -549,10 +564,24 @@ def make_reel(history, chosen, why, slot, post_time, local, opportunity=None):
         # brand-new Reel. Once any genre exists the genres simply cycle (or follow the one picked
         # on New post / the Slots page), with no weekly sequel breaking the cycle (his call)
         try:
-            genre, genre_why = genres.pick(slot, local, history)
+            genre, genre_why = genres.pick(slot, local, seen)
         except Exception as e:  # a broken genre file must not cost the slot its Reel
             print(f"::warning::Could not pick a Reel genre ({e})")
             genre, genre_why = None, "genre pick failed"
+        # Harish (2026-12-22): a Reel past 500 views gets two new stories with the same tension within
+        # 3 days, ahead of the genre turns. A genre picked by hand or for this slot still wins, and a
+        # spare never is one (it could wait for weeks)
+        follow = None
+        if genre and not (opportunity or spare):
+            try:
+                if not genres.explicit(slot, local):
+                    from intel import hits
+                    follow = hits.follow_up(seen)
+            except Exception as e:
+                print(f"::warning::Could not check for a hit to follow up ({e})")
+        if follow:
+            genre = genres.load().get(follow["genre"]) or {k: v for k, v in genre.items() if k != "turn"}
+            genre_why = f"follow-up {follow['number']} of a hit ({follow['views']} views): {follow.get('hook')}"
         try:
             sequel = None if (genre or opportunity) else reels.pick_sequel(history)
         except Exception as e:  # bad view data must not cost the slot its Reel
@@ -561,7 +590,8 @@ def make_reel(history, chosen, why, slot, post_time, local, opportunity=None):
         # the carousel loop's plan for this slot (hook style, topic area) is dropped, not just ignored,
         # so it is not logged on the Reel either (Harish: the two loops stay fully separate)
         chosen.update(trend=None, promo_angle=None, angle="educational", content_type="worked example with numbers",
-                      hook_style=None, topic_area=None, invent=True, sequel=None, genre=None)
+                      hook_style=None, topic_area=None, invent=True, sequel=None, genre=None,
+                      follow_up=follow, spare=spare)
         if sequel:
             chosen["sequel"] = sequel
             why["idea"] = f"sequel of a winning Reel ({sequel['views']} views, typical {sequel['typical']}): {sequel.get('hook') or sequel.get('caption', '')[:80]}"
@@ -584,6 +614,8 @@ def make_reel(history, chosen, why, slot, post_time, local, opportunity=None):
             chosen["opportunity"] = opportunity
             why["idea"] += f", built on the Instagram format {opportunity.get('format')!r} picked on Trends ({opportunity['id']})"
         print("Reel idea:", why["idea"])
+        from intel import hooks
+        chosen["hook_contest"] = hooks.contest(genre, follow, opportunity, seen) if reels.can_make() else None
     else:
         remake = reels.pick_remake(history, posts)
         if remake and picked != "auto" and (remake.get("angle") or "educational") != picked:
@@ -629,16 +661,16 @@ def make_reel(history, chosen, why, slot, post_time, local, opportunity=None):
     folder = now.strftime("%Y-%m-%d_%H%M%S")
     outdir = POSTS / folder
     try:
-        made = reels.build(history, chosen, gemini_json, outdir, remake)
+        made = reels.build(seen, chosen, gemini_json, outdir, remake)
     except Exception as e:  # TTS, render or upload trouble must never cost the slot its post
-        print(f"::warning::Reel failed ({e}); posting a carousel in this slot instead")
+        print(f"::warning::Reel failed ({e})")
         made = None
     if not made:
         shutil.rmtree(outdir, ignore_errors=True)
         if chosen.get("opportunity"):
             # a Reel picked on Trends never turns into some other post; the idea stays open to try again
             raise SystemExit(f"The Reel for opportunity {chosen['opportunity']['id']} could not be made: nothing posted")
-        print("::warning::No Reel passed the checks; posting a carousel in this slot instead")
+        print("::warning::No Reel passed the checks")
         return False
     data, info, quality = made
     if chosen.get("opportunity"):
@@ -673,6 +705,19 @@ def make_reel(history, chosen, why, slot, post_time, local, opportunity=None):
         tags["sequel_of"] = chosen["sequel"]["media_id"]
     if chosen.get("genre"):
         tags["reel_genre"] = chosen["genre"]["id"]
+        if chosen["genre"].get("turn"):
+            tags["genre_turn"] = chosen["genre"]["turn"]
+    if not chosen.get("restyle"):
+        tags["reel_length"] = "own" if tags.get("reel_genre") in reels.OWN_LENGTH else reels.length()
+    if chosen.get("follow_up"):
+        tags["follow_up_of"] = chosen["follow_up"]["media_id"]
+    if chosen.get("hook_contest"):  # the judge's mark, to compare with real views later
+        won = chosen["hook_contest"]
+        used = next((x for x in [won["winner"], *won["reserves"]] if x["line"].lower() == str(tags.get("hook")).strip().lower()), None)
+        if used:
+            tags["hook_mark"] = used["mark"]
+    if spare:
+        tags["spare"] = True
     if chosen.get("opportunity"):
         tags["opportunity"] = chosen["opportunity"]["id"]
         try:  # taken off the Trends page's open list; the intel loop later credits its results to this format
@@ -697,12 +742,16 @@ def make_reel(history, chosen, why, slot, post_time, local, opportunity=None):
             shutil.rmtree(outdir / junk, ignore_errors=True)
     if slot:
         tags.update(slot=slot, post_time=post_time)
-    LATEST.write_text(json.dumps({
+    post = {
         "day": now.date().isoformat(), "folder": folder, "topic": data["topic"], "template": "reel", **tags,
         "plan_reasons": why, "caption": reels.caption(data, info), "cover_ms": info["cover_ms"],
         "render": info, "quality": quality, "run_id": os.environ.get("GITHUB_RUN_ID"), "posted": False,
-    }, indent=2, ensure_ascii=False))
-    history.append({"day": now.date().isoformat(), "topic": data["topic"], "template": "reel", **tags})
+    }
+    line = {"day": now.date().isoformat(), "topic": data["topic"], "template": "reel", **tags}
+    if spare:
+        return {"post": post, "history": line}
+    LATEST.write_text(json.dumps(post, indent=2, ensure_ascii=False))
+    history.append(line)
     HISTORY.write_text(json.dumps(history, indent=2))
     print("Generated Reel:", data["topic"])
     return True
@@ -1078,7 +1127,8 @@ def reel_planned():
             return False  # only a Reel Claude invents drops the whole day's plan, trends included
         import claude_limit
         if claude_limit.blocked_until() and fmt != "reel":
-            return False  # the slot will post a carousel (fix 2), so it gets fresh trends
+            import reserve
+            return bool(reserve.ready())  # a spare Reel goes out; without one the slot posts a carousel, with fresh trends
         return fmt == "reel" or slots.reel_slot(os.environ.get("SLOT", ""), slots.local_day())
     except Exception as e:
         print(f"Could not tell whether this slot makes a Reel ({e}); refreshing trends")

@@ -133,12 +133,14 @@ const routes = {
 
   // Everything the home page needs in one call.
   "GET /api/overview": async ({ env }) => {
-    const [config, published, latest, autoPublish, reelModel, cal, pub, weekly, health, alertList, queue, slotPlan, reelStyle, postFacebook, postYoutube] = await Promise.all([
+    const [config, published, latest, autoPublish, reelModel, reelLength, reserve, cal, pub, weekly, health, alertList, queue, slotPlan, reelStyle, postFacebook, postYoutube] = await Promise.all([
       file(env, "config.json", { json: true, fallback: {} }),
       file(env, "posts/published.json", { json: true, fallback: [] }),
       file(env, "posts/latest.json", { json: true, fallback: null }),
       variable(env, "AUTO_PUBLISH"),
       variable(env, "REEL_MODEL").catch(() => null),
+      variable(env, "REEL_LENGTH").catch(() => null),
+      file(env, "queue/reserve.json", { json: true, fallback: [] }).catch(() => []),
       runs(env, "calendar", 20),
       runs(env, "publish", 8),
       runs(env, "weekly", 4),
@@ -157,6 +159,8 @@ const routes = {
       schedule: config.schedule || {}, reels: config.reels || {}, brand: config.brand, handle: config.handle,
       published, latest: latest && slimLatest(latest), autoPublish: autoPublish === "true", autoPublishRaw: autoPublish,
       reelModel: reelModel === "sonnet" ? "sonnet" : "opus",
+      reelLength: String(reelLength || config.reels?.length || "").trim().toLowerCase() === "short" ? "short" : "long",
+      spareReels: { ready: spareReady(reserve), of: config.reels?.reserve ?? 3 },
       runs: [...cal, ...pub, ...weekly, ...health].sort((a, b) => b.created_at.localeCompare(a.created_at)),
       liveEnabled: liveEnabled(env), repo: repo(env), branch: branch(env),
     });
@@ -964,6 +968,16 @@ const routes = {
     return json({ ok: true, reelModel: model });
   },
 
+  // how long the bot's Reels are (Harish, 2026-12-22): long = 24 s, short = 15 s, repo variable REEL_LENGTH
+  "POST /api/reellength": async ({ env, request, session }) => {
+    if (!can.admin(session)) throw new HttpError(403, "only admins can change the Reel length");
+    const { length } = await body(request);
+    if (!["long", "short"].includes(length)) throw new HttpError(400, "length must be long or short");
+    await setVariable(env, "REEL_LENGTH", length);
+    await record(env, session, `set new Reels to ${length === "short" ? "15" : "24"} seconds`);
+    return json({ ok: true, reelLength: length });
+  },
+
   // also post each Reel to Facebook or YouTube Shorts (crosspost.py), repo variables POST_FACEBOOK
   // and POST_YOUTUBE; off unless switched on here (Harish, 2026-12-15)
   "POST /api/crosspost": async ({ env, request, session }) => {
@@ -996,6 +1010,11 @@ function redirectHome(message) {
   return new Response(null, { status: 302, headers: { Location: `/#signin-error=${encodeURIComponent(message)}` } });
 }
 
+// spare Reels whose video GitHub still keeps (reserve.py KEEP_DAYS)
+function spareReady(list) {
+  return (Array.isArray(list) ? list : []).filter((x) => x && Date.now() - Date.parse(x.made_at) < 25 * 864e5).length;
+}
+
 // read a repo switch the way the bot does (crosspost.switched_on): " TRUE " counts as on
 function isTrue(v) {
   return String(v || "").trim().toLowerCase() === "true";
@@ -1007,7 +1026,7 @@ function publicSession(s) {
 
 // what the bot logs with each post in posts/published.json (main.log_published: "hook" + learning.TAGS)
 const LOG_TAGS = ["hook", "content_type", "hook_style", "topic_area", "angle", "promo_angle", "trend", "slot", "post_time", "local_day",
-  "format", "remake_of", "reel_idea", "sequel_of", "reel_genre", "reel_visual_style", "reel_style_by", "restyle_of", "reel_style",
+  "format", "remake_of", "reel_idea", "sequel_of", "follow_up_of", "genre_turn", "reel_length", "hook_mark", "spare", "reel_genre", "reel_visual_style", "reel_style_by", "restyle_of", "reel_style",
   "reel_engine", "reel_director", "reel_format", "source", "trial"];
 
 function slimLatest(l) {

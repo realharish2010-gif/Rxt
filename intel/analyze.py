@@ -6,7 +6,10 @@ Writes analytics/intel/analysis.json (the dashboard reads it) and analysis.md (p
 
 Honesty rules built in:
 - Reels are compared with Reels and carousels with carousels (their numbers differ ~30x here).
-- A post is only given a "vs typical" number once 5 earlier posts of its format exist.
+- A post is only given a "vs typical" number once 5 earlier posts of its format exist. After an account
+  switch, the old account's bot Reels fill in for the missing ones (intel/past.py).
+- The bot's posts are compared with the bot's, and posts the team makes with the team's: team videos
+  used to sit in the bot's "typical" number and in its list of winners.
 - Group results are shrunk toward "typical" and carry a confidence label (stats.py); "low" means
   the pattern could easily be chance. Everything here is correlation: a choice and a result moving
   together, not proof that the choice caused it.
@@ -16,7 +19,7 @@ Honesty rules built in:
 import collections
 import datetime as dt
 
-from . import collect, content, stats, store, tags
+from . import collect, content, past, stats, store, tags
 
 FILE = "analysis.json"
 REPORT = store.DIR / "analysis.md"
@@ -77,7 +80,7 @@ def rows():
             continue
         kind = s.get("kind") or ("reel" if rec.get("format") == "reel" else "feed")
         latest = max(cps, key=ORDER.index)
-        t = rec.get("tags") or {}
+        t = {**tags.from_levers(rec.get("levers")), **(rec.get("tags") or {})}
         out.append({
             "media_id": mid, "posted_at": s.get("posted_at") or rec.get("posted_at"), "kind": kind,
             "format": rec.get("format") or ("reel" if kind == "reel" else "carousel"),
@@ -101,14 +104,19 @@ def rows():
 
 
 def add_lifts(posts):
-    """Each post vs the median of the previous N posts of its kind at the same checkpoint."""
+    """Each post vs the median of the previous N posts of its kind and maker (bot or team) at the
+    same checkpoint."""
     s = store.settings()
-    for kind in ("reel", "feed"):
-        mine = [p for p in posts if p["kind"] == kind]
+    for kind, bot in (("reel", True), ("reel", False), ("feed", True), ("feed", False)):
+        mine = [p for p in posts if p["kind"] == kind and (p["source"] == "bot") == bot]
+        before = past.reels() if kind == "reel" and bot else []
         for i, p in enumerate(mine):
             p["lift"] = {}
             for cp, v in p["values"].items():
                 prior = [q["values"].get(cp) for q in mine[:i] if q["values"].get(cp) is not None][-s["baseline_window"]:]
+                if len(prior) < s["min_baseline"] and before:  # too few here yet: the old account's Reels fill in
+                    old = [x for x in ((q.get("values") or {}).get(cp) for q in before) if x is not None]
+                    prior = (old[-(s["baseline_window"] - len(prior)):] + prior)
                 if len(prior) >= s["min_baseline"] and v is not None:
                     base = stats.median(prior)
                     p["lift"][cp] = {"x": round((v + 1) / (base + 1), 2), "baseline": base, "n": len(prior),
@@ -150,7 +158,7 @@ def group_effects(posts, kind):
 
 
 def leaders(posts, kind, k=5):
-    mine = [p for p in posts if p["kind"] == kind]
+    mine = [p for p in posts if p["kind"] == kind and p["source"] == "bot"]
     scored = [p for p in mine if p.get("score") is not None]
 
     def top(key, rev=True):
@@ -170,7 +178,7 @@ def trend_by_format(posts):
     """Is each format improving or declining? Median lift of its last 5 posts vs the 5 before."""
     out = {}
     for kind in ("reel", "feed"):
-        sc = [p["score"] for p in posts if p["kind"] == kind and p.get("score") is not None]
+        sc = [p["score"] for p in posts if p["kind"] == kind and p["source"] == "bot" and p.get("score") is not None]
         if len(sc) >= 10:
             recent, before = stats.median(sc[-5:]), stats.median(sc[-10:-5])
             out[kind] = {"recent": recent, "before": before,

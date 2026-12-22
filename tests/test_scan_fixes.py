@@ -500,10 +500,10 @@ class TrendWebRetryTest(unittest.TestCase):
             web.side_effect = None
             web.return_value = ([], [])
             trends_ig.refresh()
-            self.assertEqual(web.call_count, 2)
+            self.assertEqual(web.call_count, 3)  # the worldwide search, then the one for Tamil Nadu
             ago(13)
             trends_ig.refresh()
-            self.assertEqual(web.call_count, 2)  # it worked: back to every 3 days
+            self.assertEqual(web.call_count, 3)  # it worked: back to every 3 days
 
 
 class ReelLabelsTest(unittest.TestCase):

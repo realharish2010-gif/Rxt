@@ -43,7 +43,8 @@ class GenreTest(unittest.TestCase):
                 self.assertNotEqual(pick("evening", "2026-12-22"), "who-wins")
                 self.assertNotEqual(pick("midday", "2026-12-23"), "who-wins")
                 self.assertEqual(pick("evening", "2026-12-23"), "who-wins")
-            with mock.patch.object(slots, "day_plans", lambda: {}):  # no slot of its own: back in the turns
+            from intel import hits
+            with mock.patch.object(slots, "day_plans", lambda: {}), mock.patch.object(hits, "proven", lambda: []):  # no slot of its own: back in the turns
                 everyone_else = [{"reel_genre": g} for g in genres.load() if g != "who-wins"]
                 self.assertEqual(genres.pick("midday", "2026-12-23", everyone_else)[0]["id"], "who-wins")
 

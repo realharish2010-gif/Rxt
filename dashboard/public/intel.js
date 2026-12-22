@@ -394,7 +394,7 @@
       </div>
       <div class="card"><div class="card-head"><h2>Recommended Reel opportunities</h2><span class="muted small">AI-written from observed and reported evidence; predictions until tested on RXT</span></div>
         ${opps.length ? `<div class="opp-grid">${opps.map((o) => `<article class="opp">
-          <div class="row"><span class="badge brand">${esc(o.score ?? "–")}/10</span><span class="badge info">${esc(o.stage || "")}</span>${confBadge(o.confidence)}</div>
+          <div class="row"><span class="badge brand">${esc(o.score ?? "–")}/10</span><span class="badge info">${esc(o.stage || "")}</span>${o.local ? '<span class="badge brand">Tamil Nadu</span>' : ""}${confBadge(o.confidence)}</div>
           <h3>${esc(o.title || o.format)}</h3><p class="muted small">${esc(o.format)} · ${esc(o.why || "")}</p>
           <p>${esc(o.adaptation || "")}</p>
           <h4>Three hooks</h4><ol>${(Array.isArray(o.hooks) ? o.hooks : []).map((h) => `<li>${esc(h)}</li>`).join("")}</ol>
@@ -405,7 +405,7 @@
           ${A.canPost && A.canPost() ? `<div class="row" style="justify-content:flex-end"><button class="btn opp-make" type="button" data-id="${esc(o.id)}">Make this Reel</button></div>` : ""}</article>`).join("")}</div>` : '<p class="muted">No open ideas: every strong format was used recently (14-day cool-down) or none scored high enough.</p>'}</div>
       <div class="card"><div class="card-head"><h2>Formats by lifecycle</h2><span class="muted small">click a format for its evidence and scores</span></div>
         <div class="lanes">${STAGES.map((st) => `<div class="lane"><h3>${esc(cap(st))} <span class="muted small">${fm.filter((f) => f.stage === st).length}</span></h3>
-          ${sorted.filter((f) => f.stage === st).map((f) => `<button class="fmt" data-id="${esc(f.id)}"><b>${esc(f.name)}</b><span class="small muted">${esc(f.score ?? "–")}/10 · ${(f.evidence || []).length} evidence · ${esc(f.confidence || "low")}</span></button>`).join("") || '<p class="muted small">none</p>'}</div>`).join("")}</div>
+          ${sorted.filter((f) => f.stage === st).map((f) => `<button class="fmt" data-id="${esc(f.id)}"><b>${esc(f.name)}</b><span class="small muted">${f.local ? "Tamil Nadu · " : ""}${esc(f.score ?? "–")}/10 · ${(f.evidence || []).length} evidence · ${esc(f.confidence || "low")}</span></button>`).join("") || '<p class="muted small">none</p>'}</div>`).join("")}</div>
         <div id="tr-fmt"></div></div>
       ${used.length ? `<div class="card"><div class="card-head"><h2>Formats RXT has used</h2></div><div class="table-wrap"><table><thead><tr><th>Format</th><th>Used</th><th>Post</th></tr></thead><tbody>${used.map((o) => `<tr><td>${esc(o.format)}</td><td>${esc(fmtDate(o.used_at, false))}</td><td class="small">${esc(o.used_by || "")}</td></tr>`).join("")}</tbody></table></div></div>` : ""}
       ${(cat.sources_last_run || []).length ? `<div class="card"><div class="card-head"><h2>Web sources from the last run</h2></div><ul class="small">${cat.sources_last_run.map((x) => safeLink(x.url) ? `<li><a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${esc(x.title || x.url)}</a></li>` : "").join("")}</ul></div>` : ""}`;

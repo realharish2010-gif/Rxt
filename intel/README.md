@@ -29,6 +29,7 @@ Needs: `IG_TOKEN` with `instagram_manage_insights` and `IG_USER_ID` (already set
 
 | Output | What it holds |
 |---|---|
+| `hook_judge.json`, `hook_contests.json` | The blind hook judge's own test (can it tell our old hits from our flops?) and every hook contest (`hooks.py`) |
 | `learning/beliefs.json` | For each goal (views vs typical, shares and saves per 1,000 reached, watch-through) and each option of each lever (hook type, structure, CTA, topic, length, hook features read from the words: number, question, "you", length; style, slot): shrunk effect, 80%/95% range, Reels behind it, confidence. Account-wide and per genre, every genre alike; a genre's estimate starts from the account-wide one. |
 | `learning/strategy.json` | Lean in / ease off (only at medium or high confidence), what to test next (least-tried options), per-genre calls, winners' characteristics. Steers how a Reel is told, never which genre or style runs. |
 | `learning/decisions.jsonl` | Every strategy change with evidence (post ids), estimate, range, confidence, check-back date; check-backs 14 days later on the Reels made since ("held" / "did not hold"). |

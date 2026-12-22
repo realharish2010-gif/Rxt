@@ -4,11 +4,12 @@ news, holidays/festivals or broad search trends (Harish's rule: Reels never get 
 general-trend carousels keep their own pipeline in trends.py).
 
 Sources (permitted, public, attributed):
-  observed  public Reels of viral-format accounts across niches (Instagram Graph API Business
+  observed  public Reels of viral-format accounts across niches, big international and Indian ones plus
+            Tamil Nadu ones (Harish, 2026-12-22) (Instagram Graph API Business
             Discovery: caption, likes, comments, link; Instagram gives no views/saves for other
             accounts). A Reel counts as a hit when it beats its own account's median engagement.
   reported  Instagram's own creator guidance and published Instagram trend write-ups, found by a
-            web-grounded Gemini search; every claim keeps its source URL.
+            web search, once worldwide and once for Tamil Nadu; every claim keeps its source URL.
   ours      how RXT's own Reels did when they used a format (from analytics).
   predicted Gemini's judgement (fit, shareability, ...): always labelled as a prediction.
 Hashtag search is not used: it needs Meta's Public Content Access feature, which this app does not
@@ -19,7 +20,7 @@ Files (analytics/intel/trends/):
                       (emerging / growing / popular / saturated / declining) with history, scores
   opportunities.json  formats adapted into RXT Reel packages (3 hooks, script, direction, caption,
                       CTA, window), status new / used / expired
-Runs every 3 days (config intel.trends_every_hours); costs ~16 Instagram calls and 3 Gemini calls.
+Runs every 3 days (config intel.trends_every_hours); costs ~30 Instagram calls and 5 AI calls.
 """
 import collections
 import datetime as dt
@@ -39,9 +40,19 @@ ACCOUNTS = [
     "9gag", "ladbible", "unilad", "sarcastic_us", "ghantaa", "filtercopy", "bhuvan.bam22", "zakirkhan_208",
     "kushakapila", "zachking", "khaby00", "mrbeast", "mkbhd", "dhruvrathee", "ishansharma7390", "ankurwarikoo",
     "financewithsharan", "tanmaybhat",
+    # 2026-12-22: Indian money creators and an Indian animator (animated Reels, like ours)
+    "ca.sakchijain", "casarthakahuja", "logokuhe",
 ]
+# what goes viral in Tamil Nadu (Harish, 2026-12-22): Chennai and Tamil meme pages, Tamil comedy and a
+# Tamil money creator. Edit in config intel.trend_local_accounts. One that Instagram refuses (renamed,
+# or not a creator account) is skipped for a week at a time, and shows under errors on the Trends page.
+LOCAL_ACCOUNTS = [
+    "chennaimemes", "chennai_seigai", "tamilmemes_3", "nakkalites", "parithabangal__official", "kaathadi_club",
+    "samosa_mookka", "irjbalaji", "aravindkaasu",
+]
+MAX_AGE_DAYS = 45  # a hit posted longer ago than this says nothing about what works now
 EXCLUDE = re.compile(r"(?i)\b(news|breaking|budget 20\d\d|rbi|sebi|repo rate|election|diwali|holi|christmas|"
-                     r"new year|valentine|independence day|festival|stock tip|ipo|crypto|politic)")
+                     r"new year|pongal|deepavali|valentine|independence day|festival|stock tip|ipo|crypto|politic)")
 STAGES = ["emerging", "growing", "popular", "saturated", "declining"]
 FACTORS = {  # name: (weight, observed or predicted)
     "instagram_relevance": (1.0, "predicted"), "popularity": (1.5, "observed"), "momentum": (1.5, "observed"),
@@ -53,13 +64,47 @@ FACTORS = {  # name: (weight, observed or predicted)
 
 def settings():
     s = store.settings()
-    return {"accounts": s.get("trend_accounts", ACCOUNTS), "every_hours": s.get("trends_every_hours", 72),
+    local = s.get("trend_local_accounts", LOCAL_ACCOUNTS)
+    return {"accounts": list(dict.fromkeys([*local, *s.get("trend_accounts", ACCOUNTS)])),
+            "local": {a.lower() for a in local}, "local_opportunities": s.get("trend_local_opportunities", 2),
+            "every_hours": s.get("trends_every_hours", 72),
             "hit_at": s.get("trend_hit_at", 1.8), "cooldown_days": s.get("trend_cooldown_days", 14),
-            "opportunities": s.get("trend_opportunities", 4)}
+            "opportunities": s.get("trend_opportunities", 6)}
 
 
 def slug(name):
     return re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")[:60]
+
+
+def posted_on(url=None, timestamp=None):
+    """The day a Reel went up (UTC): from Instagram's timestamp, else from its link. The code in an
+    Instagram link holds the post's id, and the id holds the time it was made. None if unreadable."""
+    try:
+        if timestamp:
+            return dt.datetime.strptime(timestamp, "%Y-%m-%dT%H:%M:%S%z").astimezone(dt.timezone.utc)
+        code = re.search(r"instagram\.com/(?:[\w.]+/)?(?:reels?|p|tv)/([\w-]+)", url or "").group(1)[:11]
+        n = 0
+        for c in code:
+            n = n * 64 + "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_".index(c)
+        t = dt.datetime.fromtimestamp(((n >> 23) + 1314220021721) / 1000, dt.timezone.utc)
+        return t if t <= store.now() + dt.timedelta(days=1) else None
+    except (AttributeError, ValueError, OverflowError, OSError):
+        return None
+
+
+def repair_dates(fmts):
+    """Until 2026-12-22 every observed Reel was dated by the day we found it, so months-old Reels looked
+    new and every format "emerging". Puts the real day in, and keeps the day we found it as "found"."""
+    n = 0
+    for f in fmts.values():
+        for e in f.get("evidence", []):
+            if e.get("kind") == "observed" and not e.get("found"):
+                t = posted_on(e.get("url"))
+                if t:
+                    e["found"], e["date"], n = e["date"], store.iso(t), n + 1
+    if n:
+        print(f"Trends: put the real posting day on {n} Reels")
+    return n
 
 
 # ---------------------------------------------------------------- observed: viral-format accounts
@@ -75,7 +120,14 @@ def account_reels(accounts, budget, paused):
             break
         budget -= 1
         try:
-            d = learning.graph_get(uid, fields=f"business_discovery.username({name}){{username,followers_count,media.limit(25){{{fields}}}}}")
+            ask = lambda k: learning.graph_get(uid, fields=f"business_discovery.username({name}){{username,followers_count,media.limit({k}){{{fields}}}}}")
+            try:
+                d = ask(25)
+            except learning.GraphError as e:
+                if "reduce the amount of data" not in str(e).lower() or budget <= 0:
+                    raise
+                budget -= 1  # a very busy account: Instagram gives fewer of its posts at a time
+                d = ask(10)
         except learning.GraphError as e:
             errors.append(f"@{name}: {e}")
             from .collect import BLOCKED
@@ -151,6 +203,7 @@ For each Reel below (caption only; its engagement vs its own account's usual), n
 words (e.g. "POV relatable situation", "expectation vs reality", "one-take visual trick", "rating things
 1-10", "street interview", "fake movie trailer", "text-on-screen storytime", "before and after reveal").
 Reuse a known format id when it is the same format. Known formats: {json.dumps(known, ensure_ascii=False)}
+Captions may be in Tamil or Tamil written in English letters: read them as such, name the format in English.
 Skip (format null) anything that is news, politics, a holiday/festival, a giveaway or an ad.
 Reels: {json.dumps(items, ensure_ascii=False)}
 Return ONLY JSON: {{"<reel id>": {{"format_id": "<known id or null>", "format": "<name or null>",
@@ -158,16 +211,25 @@ Return ONLY JSON: {{"<reel id>": {{"format_id": "<known id or null>", "format": 
     return gemini_json(prompt, lambda d: isinstance(d, dict), step="classify") or {}
 
 
-def research_reported(catalogue):
-    names = [f["name"] for f in catalogue.values()][:40]
-    prompt = f"""Search the web for what is working on Instagram Reels RIGHT NOW (last 30 days): Reel formats,
+WORLD = """Search the web for what is working on Instagram Reels RIGHT NOW (last 30 days): Reel formats,
 structures, hook patterns, editing and transition styles, and what makes Reels get shared, saved and
-rewatched. REEL formats only (not carousel or posting strategies, not repurposing tips). Prefer Instagram's own creator guidance (@creators, the Instagram
+rewatched."""
+TAMIL_NADU = """Search the web for what is going viral on Instagram Reels in TAMIL NADU right now (last 30 days),
+in English and in Tamil (for example "Tamil viral reels", "Chennai Instagram trend", "Tamil memes trend", names of
+Tamil Reel creators): the Reel formats, skit set-ups, running jokes, dialogue patterns and everyday local
+situations (families, hostels, buses, tea shops, weddings, offices, salary day) that people in Tamil Nadu are
+sharing. Local newspapers, creator interviews and Tamil meme pages are good sources. Only what is really popular
+there, described as a format that can be reused; never a film's, song's or person's name as the format."""
+
+
+def research_reported(catalogue, local=False):
+    names = [f["name"] for f in catalogue.values()][-60:]
+    prompt = f"""{TAMIL_NADU if local else WORLD} REEL formats only (not carousel or posting strategies, not repurposing tips). Prefer Instagram's own creator guidance (@creators, the Instagram
 blog, Adam Mosseri's updates) and recent Instagram trend reports from social media publications.
 ONLY Instagram-native content formats. EXCLUDE: news, finance news, holidays/festivals/seasonal events,
 trending audio names, politics, generic internet discussion.
 Formats we already track: {names}
-Return ONLY a JSON list (max 10) of: {{"format": "<name>", "structure": "<beats, max 25 words>",
+Return ONLY a JSON list (max {6 if local else 10}) of: {{"format": "<name>", "structure": "<beats, max 25 words>",
 "why": "<why it holds attention, max 25 words>", "hook_pattern": "<max 15 words>",
 "editing": "<editing/transition style, max 15 words>", "stage_hint": "emerging|growing|popular|saturated|declining",
 "evidence": "<what the source says, max 25 words>", "source_title": "<page title>", "source_url": "<the page's https URL>"}}"""
@@ -175,7 +237,7 @@ Return ONLY a JSON list (max 10) of: {{"format": "<name>", "structure": "<beats,
     ok, why = ai.claude_ready()
     if ok:  # Claude with its own web search; every item names the page it came from
         try:
-            data = ai.claude_json(prompt, "research", web=True, check=lambda d: isinstance(d, list))
+            data = ai.claude_json(prompt, "research-local" if local else "research", web=True, check=lambda d: isinstance(d, list))
             ENGINES["research"] = "claude"
             sources, seen = [], set()
             for r in data:
@@ -202,7 +264,8 @@ def score_formats(formats):
 Account: {store.CFG.get('brand')} ({store.CFG.get('handle')}): {brand}
 Its Reels are entertainment-first 3D animated stories with a cartoon coin mascot ("Buddy"), rendered in
 Blender (no live-action filming, no real people on camera, no trending audio), with one real money lesson
-as the payoff. Factors: instagram_relevance, audience_relevance, shareability, save_potential,
+as the payoff. Its team is in Chennai and many of its posts are in Tamil, so people in Tamil Nadu are a big
+part of its audience, next to the rest of India. Factors: instagram_relevance, audience_relevance, shareability, save_potential,
 retention_potential, brand_compatibility (calm, trustworthy, no fear or hype, no misleading claims),
 ease_of_adaptation (can it be done as an animated Reel?). Also saturation 0-10 (10 = everyone is doing it).
 Formats: {json.dumps(items, ensure_ascii=False)}
@@ -221,7 +284,7 @@ def lifecycle(f):
     accounts = {e.get("account") for e in f["evidence"] if e.get("account")}
     first = dt.date.fromisoformat(seen[0]) if seen else today
     sat = (f.get("predicted") or {}).get("saturation", 5)
-    if recent == 0 and older:
+    if recent == 0 and seen:  # nothing new in 10 days: whatever it was, it is not rising now
         return "declining"
     if sat >= 8 and len(accounts) >= 3:
         return "saturated"
@@ -255,6 +318,8 @@ def refresh(force=False):
     fmts = cat.setdefault("formats", {})
     last = cat.get("researched_at")
     every = min(WEB_RETRY_HOURS, s["every_hours"]) if cat.get("web_failed") else s["every_hours"]
+    if last and not cat.get("local_since"):
+        force = True  # Tamil Nadu was never looked at yet (added 2026-12-22): do it now, not in 3 days
     if not force and last and store.now() - dt.datetime.fromisoformat(last) < dt.timedelta(hours=every):
         print(f"Trend research is fresh (last {last}); next in {every} h")
         opp = store.load(OPPS)
@@ -271,6 +336,8 @@ def refresh(force=False):
         store.mark("trends", False, "neither Claude nor GEMINI_API_KEY is available")
         return
     today, errors = store.iso(), []
+    repair_dates(fmts)
+    is_local = lambda account: (account or "").lower() in s.get("local", ())
     # observed
     hits = []
     from . import collect
@@ -280,8 +347,14 @@ def refresh(force=False):
         try:
             reels, errs = account_reels(s["accounts"], len(s["accounts"]), cat.setdefault("paused", {}))
             errors += errs
-            hits = [m for m in reels if m["rel"] >= s["hit_at"] and not EXCLUDE.search(m.get("caption") or "")]
+            for m in reels:
+                m["posted"] = posted_on(m.get("permalink"), m.get("timestamp"))
+            fresh = store.now() - dt.timedelta(days=MAX_AGE_DAYS)
+            hits = [m for m in reels if m["rel"] >= s["hit_at"] and not EXCLUDE.search(m.get("caption") or "")
+                    and (m["posted"] is None or m["posted"] >= fresh)]
             hits.sort(key=lambda m: m["rel"], reverse=True)
+            near = [m for m in hits if is_local(m["account"])][:15]  # room for local hits among the 40 looked at
+            hits = near + [m for m in hits if m not in near]
             cat["accounts_checked"] = sorted({m["account"] for m in reels})
         except learning.GraphError as e:
             errors.append(f"Instagram: {e}")
@@ -297,12 +370,20 @@ def refresh(force=False):
         f.setdefault("structure", t.get("structure"))
         f.setdefault("hook_pattern", t.get("hook_pattern"))
         if not any(e.get("url") == m.get("permalink") for e in f["evidence"]):
-            f["evidence"].append({"kind": "observed", "date": today, "account": m["account"], "url": m.get("permalink"),
+            f["evidence"].append({"kind": "observed", "date": store.iso(m["posted"]) if m.get("posted") else today, "found": today,
+                                  **({"local": True} if is_local(m["account"]) else {}),
+                                  "account": m["account"], "url": m.get("permalink"),
                                   "metric": f"{m['rel']}x its account's usual likes+comments",
                                   "likes": m.get("like_count"), "comments": m.get("comments_count")})
     # reported
     try:
         rep, sources = research_reported(fmts)
+        try:  # a second search only for Tamil Nadu; if it fails, the worldwide one still counts
+            near, more = research_reported(fmts, local=True)
+            rep += [{**r, "local": True} for r in near]
+            sources += more
+        except Exception as e:
+            errors.append(f"Tamil Nadu research: {e}")
         for r in rep:
             if not r.get("format") or EXCLUDE.search(json.dumps(r)):
                 continue
@@ -317,7 +398,7 @@ def refresh(force=False):
             src = ({"url": r["source_url"], "title": r.get("source_title")} if isinstance(r.get("source_url"), str)
                    and r["source_url"].startswith("https://") else None) or next((x for x in sources if r.get("source_title") and x.get("title") and
                         r["source_title"].lower()[:30] in x["title"].lower()), sources[0] if sources else {})
-            ev = {"kind": "reported", "date": today, "claim": r.get("evidence"),
+            ev = {"kind": "reported", "date": today, **({"local": True} if r.get("local") else {}), "claim": r.get("evidence"),
                   "source": src.get("title") or r.get("source_title"), "url": src.get("url")}
             same = next((e for e in f["evidence"] if e["kind"] == "reported" and e.get("url") == ev["url"]
                          and (e.get("claim") or "").strip().lower() == (ev["claim"] or "").strip().lower()), None)
@@ -346,6 +427,7 @@ def refresh(force=False):
         f["observed"] = {"popularity": min(10, 2 * len(obs_acc) + sum(e["kind"] == "reported" for e in f["evidence"])),
                          "momentum": max(0, min(10, 5 + 2 * (rec10 - prev10))),
                          "freshness": max(0, 10 - (f.get("predicted") or {}).get("saturation", 5))}
+        f["local"] = any(e.get("local") for e in f["evidence"])
         stage = lifecycle(f)
         if not f["stage_history"] or f["stage_history"][-1]["stage"] != stage:
             f["stage_history"].append({"stage": stage, "date": today})
@@ -354,6 +436,7 @@ def refresh(force=False):
         f["last_seen"] = max(e["date"] for e in f["evidence"])
         f["confidence"] = "high" if len(f["evidence"]) >= 5 and obs_acc else "medium" if len(f["evidence"]) >= 2 else "low"
     cat["researched_at"] = today
+    cat.setdefault("local_since", today)
     cat["errors"] = errors[-20:]
     cat["factors"] = {k: v[1] for k, v in FACTORS.items()}
     cat["engines"] = dict(ENGINES)
@@ -379,7 +462,12 @@ def opportunities(cat=None):
     pool = [f for f in cat.get("formats", {}).values() if f.get("score") and f.get("stage") not in ("declining", "saturated")
             and f["id"] not in recently and f["id"] not in open_]
     pool.sort(key=lambda f: f["score"], reverse=True)
-    pick = pool[:max(0, s["opportunities"] - len(open_))]
+    # each research round brings at least 2 fresh ideas, even while older ones wait unused (4 waiting ideas
+    # once blocked every new one for 10 days), and some of the open ones are always from Tamil Nadu
+    room = max(2, s["opportunities"] - len(open_))
+    want = max(0, s.get("local_opportunities", 2) - sum(o["status"] == "new" and bool(o.get("local")) for o in items))
+    near = [f for f in pool if f.get("local")][:min(want, room)]
+    pick = near + [f for f in pool if f not in near][:room - len(near)]
     if not pick:
         opp["generated_for"] = cat.get("researched_at")
         store.save(OPPS, opp)
@@ -390,7 +478,7 @@ def opportunities(cat=None):
     ranked = sorted(((o, e) for o, e in slots_.items() if e["n"] >= 3), key=lambda x: -x[1]["estimate"])
     best_slot = (f"{ranked[0][0]} (best so far for Reels, {ranked[0][1]['estimate']}x typical, {ranked[0][1]['confidence']} confidence)"
                  if ranked else f"{(store.CFG.get('reels', {}).get('slots') or ['evening'])[0]} (default Reel slot; not enough data to pick)")
-    fmt = {f["id"]: {k: f.get(k) for k in ("name", "structure", "why", "hook_pattern", "editing", "stage")} for f in pick}
+    fmt = {f["id"]: {k: f.get(k) for k in ("name", "structure", "why", "hook_pattern", "editing", "stage", "local")} for f in pick}
     prompt = f"""Turn each Instagram Reel format into an ORIGINAL Reel idea for {store.CFG.get('brand')} ({store.CFG.get('handle')}).
 Account: {store.CFG.get('niche')}
 Voice: {store.CFG.get('voice')}. RULES (always win): {store.CFG.get('rules')}
@@ -399,6 +487,8 @@ with one real, general money lesson as the payoff. No news, no holidays, no tren
 creator's content: use only the format's structure. Never: live rupee counters, two-friends/same-salary
 comparisons, guess-the-number. Feel native to Instagram, not like an ad.
 What our audience responds to so far: {json.dumps({k: strategy.get(k) for k in ("levers", "winners")}, ensure_ascii=False)[:1500]}
+Formats marked "local" are popular in Tamil Nadu: set those ideas in everyday Tamil Nadu life (places, food,
+family, how people talk about money there) while keeping every line in simple English.
 Our genres (say which fit): {genres}
 Formats: {json.dumps(fmt, ensure_ascii=False)}
 Return ONLY JSON: {{"<format id>": {{"title": "...", "adaptation": "<how RXT does this format, max 40 words>",
@@ -418,10 +508,14 @@ direction that works in any of our styles, max 40 words>", "caption": "...", "ct
         if fid not in fmt or not f or not o:  # only the formats we asked about, only well-formed ideas
             continue
         items.append({"id": f"{fid}-{now:%Y%m%d}", "format_id": fid, "format": f["name"], "created": store.iso(),
+                      "local": bool(f.get("local")),
                       "status": "new", "score": f["score"], "stage": f["stage"], "confidence": f.get("confidence"),
                       "why": f.get("why"), "evidence": f["evidence"][-5:], "window": best_slot,
                       **o,
                       "label": "AI-generated idea from observed/reported evidence; predicted, not yet tested on RXT"})
+    waiting = sorted((o for o in items if o["status"] == "new"), key=lambda o: o["created"])
+    for o in waiting[:max(0, len(waiting) - s["opportunities"])]:  # the oldest unused ideas make room
+        o["status"] = "expired"
     opp["items"] = items[-80:]
     if not any(o["format_id"] in fmt and o["status"] == "new" and o["id"].endswith(f"{now:%Y%m%d}") for o in items):
         store.save(OPPS, opp)  # nothing usable came back: left for the next run to retry
@@ -437,7 +531,12 @@ def for_genre(genre, k=2):
     items = [o for o in store.load(OPPS).get("items", []) if o["status"] == "new"]
     fit = [o for o in items if genre and genre in (o.get("fits_genres") or [])]
     rest = [o for o in items if not o.get("fits_genres")]  # never one meant for another genre
-    return (sorted(fit, key=lambda o: -(o.get("score") or 0)) + sorted(rest, key=lambda o: -(o.get("score") or 0)))[:k]
+    ranked = sorted(fit, key=lambda o: -(o.get("score") or 0)) + sorted(rest, key=lambda o: -(o.get("score") or 0))
+    top = ranked[:k]
+    near = next((o for o in ranked if o.get("local")), None)
+    if near and k > 1 and not any(o.get("local") for o in top):  # one of the two is from Tamil Nadu when one fits
+        top[-1] = near
+    return top
 
 
 def get_open(opp_id):
