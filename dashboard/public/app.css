@@ -848,7 +848,7 @@ html[data-desk="light"] .ring i { box-shadow: inset 0 0 0 1.5px var(--green); }
 .desk-foot > div { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 40px; max-width: var(--maxw); margin: 0 auto; padding: 40px var(--gutter); }
 .desk-foot p { font: 760 clamp(24px, 3vw, 40px)/1.02 var(--display); font-stretch: 116%; letter-spacing: -0.02em; max-width: 18ch; text-wrap: balance; }
 .desk-foot small { display: block; margin-top: 10px; font: 400 14px/1.5 var(--sans); letter-spacing: 0; color: rgba(238, 242, 234, 0.8); max-width: 48ch; text-wrap: pretty; }
-.desk-foot > div > span { font: 400 clamp(96px, 12vw, 170px)/0.7 var(--script); color: var(--gold); padding: 24px 16px 10px 10px; }
+.desk-foot > div > span { font: 400 clamp(96px, 12vw, 170px)/0.7 var(--script); color: var(--gold); padding: 24px 0.35em 10px 10px; }
 .desk-foot.seen > div > span { animation: sign 1.5s cubic-bezier(0.45, 0, 0.2, 1) both; }
 @keyframes sign { from { clip-path: inset(-30% 100% -30% -5%); } to { clip-path: inset(-30% -5% -30% -5%); } }
 
