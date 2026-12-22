@@ -1,0 +1,49 @@
+{
+ "voice": "en-US-AndrewMultilingualNeural",
+ "duration": 24.0,
+ "lines": [
+  {
+   "t": 0.15,
+   "say": "No thief will ever find this.",
+   "seconds": 1.74,
+   "ends": 1.89
+  },
+  {
+   "t": 2.35,
+   "say": "Twenty thousand rupees of emergency savings, in a broken suitcase.",
+   "seconds": 4.49,
+   "ends": 6.84,
+   "problem": "runs 0.36 s into the next line (fits after a small speed-up)"
+  },
+  {
+   "t": 6.6,
+   "say": "Next morning, off to work. Zero worries.",
+   "seconds": 2.81,
+   "ends": 9.41
+  },
+  {
+   "t": 9.65,
+   "say": "But that evening... it's gone. A thief?",
+   "seconds": 1.94,
+   "ends": 11.59
+  },
+  {
+   "t": 12.4,
+   "say": "No thief. Mom sold it, to the scrap man, for eighty rupees!",
+   "seconds": 4.11,
+   "ends": 16.51
+  },
+  {
+   "t": 16.9,
+   "say": "Found it, just in time. Savings belong in a bank account, not a hiding spot.",
+   "seconds": 4.24,
+   "ends": 21.14
+  },
+  {
+   "t": 21.55,
+   "say": "Did you see it coming?",
+   "seconds": 0.87,
+   "ends": 22.42
+  }
+ ]
+}

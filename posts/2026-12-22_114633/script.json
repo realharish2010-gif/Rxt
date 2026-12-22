@@ -1,0 +1,554 @@
+{
+  "topic": "Hiding savings at home: the 'perfect' hiding spot gets sold as scrap",
+  "scenes": [
+    {
+      "type": "hook",
+      "say": "No thief will ever find this.",
+      "text": "No thief will ever find this."
+    },
+    {
+      "type": "statement",
+      "say": "NO THIEF",
+      "text": "NO THIEF"
+    },
+    {
+      "type": "statement",
+      "say": "WILL EVER",
+      "text": "WILL EVER"
+    },
+    {
+      "type": "statement",
+      "say": "FIND THIS.",
+      "text": "FIND THIS."
+    },
+    {
+      "type": "statement",
+      "say": "₹20,000",
+      "text": "₹20,000"
+    },
+    {
+      "type": "statement",
+      "say": "his emergency savings",
+      "text": "his emergency savings"
+    },
+    {
+      "type": "statement",
+      "say": "in a broken",
+      "text": "in a broken"
+    },
+    {
+      "type": "statement",
+      "say": "suitcase",
+      "text": "suitcase"
+    },
+    {
+      "type": "statement",
+      "say": "Next morning",
+      "text": "Next morning"
+    },
+    {
+      "type": "statement",
+      "say": "Off to work.",
+      "text": "Off to work."
+    },
+    {
+      "type": "statement",
+      "say": "Zero worries.",
+      "text": "Zero worries."
+    },
+    {
+      "type": "statement",
+      "say": "That evening...",
+      "text": "That evening..."
+    },
+    {
+      "type": "statement",
+      "say": "It's gone.",
+      "text": "It's gone."
+    },
+    {
+      "type": "statement",
+      "say": "A thief?",
+      "text": "A thief?"
+    },
+    {
+      "type": "statement",
+      "say": "NO THIEF.",
+      "text": "NO THIEF."
+    },
+    {
+      "type": "statement",
+      "say": "Mom sold it",
+      "text": "Mom sold it"
+    },
+    {
+      "type": "statement",
+      "say": "to the scrap man",
+      "text": "to the scrap man"
+    },
+    {
+      "type": "statement",
+      "say": "for ₹80",
+      "text": "for ₹80"
+    },
+    {
+      "type": "statement",
+      "say": "Found it.",
+      "text": "Found it."
+    },
+    {
+      "type": "statement",
+      "say": "Just in time.",
+      "text": "Just in time."
+    },
+    {
+      "type": "statement",
+      "say": "Savings belong in",
+      "text": "Savings belong in"
+    },
+    {
+      "type": "statement",
+      "say": "a bank account,",
+      "text": "a bank account,"
+    },
+    {
+      "type": "statement",
+      "say": "not a hiding spot.",
+      "text": "not a hiding spot."
+    },
+    {
+      "type": "statement",
+      "say": "Did you see",
+      "text": "Did you see"
+    },
+    {
+      "type": "statement",
+      "say": "it coming?",
+      "text": "it coming?"
+    },
+    {
+      "type": "statement",
+      "say": "Clue: watch the lane again",
+      "text": "Clue: watch the lane again"
+    },
+    {
+      "type": "statement",
+      "say": "Follow RXT for better financial health",
+      "text": "Follow RXT for better financial health"
+    },
+    {
+      "type": "cta",
+      "say": "Did you see it coming?",
+      "text": "Did you see it coming?"
+    },
+    {
+      "type": "voiceover",
+      "say": "No thief will ever find this.",
+      "text": ""
+    },
+    {
+      "type": "voiceover",
+      "say": "Twenty thousand rupees of emergency savings, in a broken suitcase.",
+      "text": ""
+    },
+    {
+      "type": "voiceover",
+      "say": "Next morning, off to work. Zero worries.",
+      "text": ""
+    },
+    {
+      "type": "voiceover",
+      "say": "But that evening... it's gone. A thief?",
+      "text": ""
+    },
+    {
+      "type": "voiceover",
+      "say": "No thief. Mom sold it, to the scrap man, for eighty rupees!",
+      "text": ""
+    },
+    {
+      "type": "voiceover",
+      "say": "Found it, just in time. Savings belong in a bank account, not a hiding spot.",
+      "text": ""
+    },
+    {
+      "type": "voiceover",
+      "say": "Did you see it coming?",
+      "text": ""
+    }
+  ],
+  "caption": "Did you see it coming? Tell us the exact second you guessed 👇\nBuddy hid his ₹20,000 emergency savings in a broken suitcase. No thief ever found it. Mom sold the suitcase to the scrap man for ₹80.\nA hiding spot only works until someone tidies up. Savings belong in a bank account, and one person you trust should know about it. Educational only.\nFollow RXT for better financial health.\n#emergencyfund #moneytips #personalfinanceindia #financialliteracy #rxt",
+  "format": "Plot twist",
+  "meta": {
+    "topic": "Hiding savings at home: the 'perfect' hiding spot gets sold as scrap",
+    "format": "Plot twist",
+    "idea": "Buddy hides his ₹20,000 emergency savings in a broken suitcase where no thief will ever look. He is right: no thief does. Mom sells the old suitcase to the scrap man for ₹80.",
+    "spine": "Buddy wants to keep his ₹20,000 emergency savings safe from thieves, SO he hides it in a broken suitcase nobody would want. SO the next morning he walks to work without a worry (and past the scrap man's cart, going the other way). BUT that evening the suitcase is gone, SO he thinks it was a thief. BUT it was no thief: nobody knew what was inside, SO Mom sold the 'junk' to the scrap man for ₹80. SO he races to the scrapyard and finds it just in time, SO now his savings go in a bank account, not a hiding spot. SO: did you see it coming?",
+    "hook": "No thief will ever find this.",
+    "on_screen": [
+      "NO THIEF",
+      "WILL EVER",
+      "FIND THIS.",
+      "₹20,000",
+      "his emergency savings",
+      "in a broken",
+      "suitcase",
+      "Next morning",
+      "Off to work.",
+      "Zero worries.",
+      "That evening...",
+      "It's gone.",
+      "A thief?",
+      "NO THIEF.",
+      "Mom sold it",
+      "to the scrap man",
+      "for ₹80",
+      "Found it.",
+      "Just in time.",
+      "Savings belong in",
+      "a bank account,",
+      "not a hiding spot.",
+      "Did you see",
+      "it coming?",
+      "Clue: watch the lane again",
+      "Follow RXT for better financial health"
+    ],
+    "cta": "Did you see it coming?",
+    "caption": "Did you see it coming? Tell us the exact second you guessed 👇\nBuddy hid his ₹20,000 emergency savings in a broken suitcase. No thief ever found it. Mom sold the suitcase to the scrap man for ₹80.\nA hiding spot only works until someone tidies up. Savings belong in a bank account, and one person you trust should know about it. Educational only.\nFollow RXT for better financial health.\n#emergencyfund #moneytips #personalfinanceindia #financialliteracy #rxt",
+    "set": "A cramped junk store under the stairs of an old house at night (one bare bulb, stair underside, stacked newspapers, cartons, a broken chair); an old-town residential lane in hard morning sun (peeling house fronts, potted plants, wires, a loaded scrap cart); an old house's back courtyard at blue dusk (terracotta floor, a bulb over the kitchen door, washing, brass pots, plants in clay pots); a scrapyard in low golden sun (a mountain of tyres, drums, old TVs and chairs, a rusty tin-sheet fence).",
+    "idea_scores": [
+      {
+        "concept": "No thief will ever find this: ₹20,000 of emergency savings hidden in a broken suitcase at home; it vanishes, and the 'thief' is Mom, who sold the junk to the scrap man for ₹80.",
+        "scores": {
+          "past_results": 5,
+          "audience_relevance": 8,
+          "trend_fit": 7,
+          "shareability": 10,
+          "save_value": 6,
+          "educational_value": 8,
+          "brand_fit": 9,
+          "growth_potential": 9
+        },
+        "total": 62,
+        "reason": "The hook stays literally true (no thief ever finds it), so the flip is fair and funny, and the scrap cart passes him in plain sight for the rewatch. Every Indian home has a scrap man and a tidying mom, so it is easy to tag family. Past results: no data for this genre."
+      },
+      {
+        "concept": "The office 'kanjoos' everyone laughs at for carrying lunch and walking home turns out to be paying for the whole team's farewell dinner, because he plans for it.",
+        "scores": {
+          "past_results": 4,
+          "audience_relevance": 8,
+          "trend_fit": 7,
+          "shareability": 7,
+          "save_value": 6,
+          "educational_value": 7,
+          "brand_fit": 8,
+          "growth_potential": 6
+        },
+        "total": 53,
+        "reason": "Warm, but the twist is guessable and it leans on comparing people. Past results: no data."
+      },
+      {
+        "concept": "Buddy proudly guards a sealed envelope marked 'do not open' for a year; the twist is that it holds an insurance renewal notice he was meant to open.",
+        "scores": {
+          "past_results": 4,
+          "audience_relevance": 7,
+          "trend_fit": 5,
+          "shareability": 6,
+          "save_value": 7,
+          "educational_value": 7,
+          "brand_fit": 7,
+          "growth_potential": 5
+        },
+        "total": 48,
+        "reason": "A useful point (read your renewal letters), but it needs explaining and risks feeling scary. Past results: no data."
+      }
+    ],
+    "levers": {
+      "hook_type": "confident claim that stays literally true",
+      "structure": "claim, hide, planted clue (scrap cart), loss, false suspect, flip, rescue, lesson, loop",
+      "cta_type": "question to comment",
+      "test": "call to action = question to comment: the closing line, spoken and largest on screen, is 'Did you see it coming?'; the follow line is only a small unspoken label",
+      "opportunity": null
+    },
+    "film": {
+      "plan": {
+        "open": "The bang in a dark junk store under the stairs: Buddy drops in beside a battered suitcase under one bare hanging bulb, smug, as 'NO THIEF / WILL EVER / FIND THIS.' slams in. What is in the suitcase?",
+        "places": "A cramped store under the stairs at night (one warm bulb) -> the sunlit old-town lane next morning -> the dark store again, now with a gap -> the courtyard at blue dusk where Mom explains -> a scrapyard in golden sun -> the store, for the loop.",
+        "energy": "High hook, a quiet reveal of the coins, a bright release in the lane with the clue in plain sight, the re-hook at about 10 s when the bulb flickers up over an empty corner, the peak at 14 s on Mom's innocent face, a wide golden breath at the scrapyard, a calm loop.",
+        "look": "Store: Buddy's face, then the suitcase; lane: Buddy, while the cart passes behind; courtyard: Mom's face and the coin in her hand; scrapyard: Buddy small in front of the mountain, the suitcase on his head like a station porter.",
+        "end": "The last shot repeats the first framing in the store, so 'Did you see it coming?' runs back into 'No thief will ever find this.'"
+      },
+      "places": [
+        {
+          "id": "store",
+          "what": "a cramped junk store under the stairs of an old house at night: the stepped underside of the staircase overhead, flaking lime plaster over a red oxide band, one bare bulb on a wire, stacks of old newspapers tied with string, cartons, a dead TV, a tyre, a broken chair, a ladder, a broom, and the battered brown suitcase"
+        },
+        {
+          "id": "lane",
+          "what": "an old-town residential lane in hard morning sun: peeling house fronts in faded colours, doors, potted plants, stools, wires overhead, long shadows, and the scrap man pulling a wooden cart piled with old newspapers, a dead TV, a tyre and a jerrycan"
+        },
+        {
+          "id": "courtyard",
+          "what": "the back courtyard of the old house at blue dusk: terracotta tiles, a bulb over the kitchen door, washing on a line, brass pots left to dry, a wooden bench, plants in clay pots, lit windows"
+        },
+        {
+          "id": "yard",
+          "what": "a scrapyard in low golden sun: a mountain of tyres, drums, old TVs, stoves, chairs and tins, a rusty corrugated fence, dusty red ground, the scrap man's cart from the lane, trees and house backs beyond"
+        }
+      ],
+      "shots": [
+        {
+          "t": 0.0,
+          "place": "store",
+          "shot": "medium eye level, reveal opener past cartons near the lens: Buddy lands beside the suitcase, smug",
+          "why": "hook: who, where, the claim"
+        },
+        {
+          "t": 2.35,
+          "place": "store",
+          "shot": "close high insert: the open suitcase, 20 gold coins inside, the lid comes down",
+          "why": "second look: what is hidden"
+        },
+        {
+          "t": 4.4,
+          "place": "store",
+          "shot": "full low, truck right: Buddy points at the shut suitcase among the junk",
+          "why": "hidden in plain sight"
+        },
+        {
+          "t": 6.5,
+          "place": "lane",
+          "shot": "wide low: Buddy walks towards us, the scrap man pulls his cart the other way",
+          "why": "release, and the clue in plain sight"
+        },
+        {
+          "t": 8.0,
+          "place": "lane",
+          "shot": "medium track, smug then a wink, the cart rolling on behind him",
+          "why": "zero worries"
+        },
+        {
+          "t": 9.5,
+          "place": "store",
+          "shot": "wide high, crane down: the bulb flickers up, the corner is empty, a clean patch in the dust",
+          "why": "re-hook: it is gone"
+        },
+        {
+          "t": 10.85,
+          "place": "store",
+          "shot": "close: Buddy's shock",
+          "why": "the wrong suspect"
+        },
+        {
+          "t": 12.15,
+          "place": "courtyard",
+          "shot": "full: Buddy faces Mom at dusk, a coin in her hand",
+          "why": "no thief"
+        },
+        {
+          "t": 13.4,
+          "place": "courtyard",
+          "shot": "smash close on Mom's proud grin",
+          "why": "peak: the flip"
+        },
+        {
+          "t": 15.0,
+          "place": "courtyard",
+          "shot": "medium high, still camera: Buddy's jaw drops at ₹80",
+          "why": "the reaction, the price"
+        },
+        {
+          "t": 16.8,
+          "place": "yard",
+          "shot": "wide low: Buddy small under the mountain of scrap, the suitcase already on his head",
+          "why": "the rescue"
+        },
+        {
+          "t": 18.55,
+          "place": "yard",
+          "shot": "medium low, slow arc: Buddy carries the suitcase, relieved",
+          "why": "the lesson"
+        },
+        {
+          "t": 21.4,
+          "place": "store",
+          "shot": "medium eye level, the opening framing again",
+          "why": "loop and the question"
+        }
+      ]
+    },
+    "timeline": {
+      "duration": 24.0,
+      "bpm": 129,
+      "music": {
+        "track": "highlight-reel"
+      },
+      "cover": 1.8,
+      "events": [
+        {
+          "t": 0.0,
+          "kind": "boom"
+        },
+        {
+          "t": 0.5,
+          "kind": "whoosh",
+          "gain": 0.6
+        },
+        {
+          "t": 0.6,
+          "kind": "impact"
+        },
+        {
+          "t": 1.5,
+          "kind": "impact",
+          "gain": 0.9
+        },
+        {
+          "t": 2.35,
+          "kind": "clink"
+        },
+        {
+          "t": 3.15,
+          "kind": "pop",
+          "gain": 0.6
+        },
+        {
+          "t": 4.4,
+          "kind": "thunk"
+        },
+        {
+          "t": 4.75,
+          "kind": "pop",
+          "gain": 0.6
+        },
+        {
+          "t": 6.4,
+          "kind": "whoosh",
+          "gain": 0.7
+        },
+        {
+          "t": 7.25,
+          "kind": "pop",
+          "gain": 0.6
+        },
+        {
+          "t": 8.05,
+          "kind": "ding",
+          "gain": 0.6
+        },
+        {
+          "t": 9.4,
+          "kind": "whoosh",
+          "gain": 0.7
+        },
+        {
+          "t": 9.9,
+          "kind": "tick"
+        },
+        {
+          "t": 10.3,
+          "kind": "sad",
+          "gain": 0.7
+        },
+        {
+          "t": 12.05,
+          "kind": "whoosh",
+          "gain": 0.6
+        },
+        {
+          "t": 12.45,
+          "kind": "impact",
+          "gain": 0.7
+        },
+        {
+          "t": 12.5,
+          "kind": "riser",
+          "len": 0.9,
+          "gain": 0.6
+        },
+        {
+          "t": 13.4,
+          "kind": "reveal"
+        },
+        {
+          "t": 14.3,
+          "kind": "pop",
+          "gain": 0.6
+        },
+        {
+          "t": 15.1,
+          "kind": "cash"
+        },
+        {
+          "t": 16.7,
+          "kind": "whoosh",
+          "gain": 0.7
+        },
+        {
+          "t": 16.95,
+          "kind": "ding"
+        },
+        {
+          "t": 17.4,
+          "kind": "boing",
+          "gain": 0.6
+        },
+        {
+          "t": 19.1,
+          "kind": "pop",
+          "gain": 0.7
+        },
+        {
+          "t": 20.0,
+          "kind": "pop",
+          "gain": 0.6
+        },
+        {
+          "t": 21.3,
+          "kind": "whoosh",
+          "gain": 0.7
+        },
+        {
+          "t": 21.6,
+          "kind": "impact",
+          "gain": 0.6
+        },
+        {
+          "t": 22.6,
+          "kind": "tick",
+          "gain": 0.7
+        }
+      ],
+      "voice": [
+        {
+          "t": 0.15,
+          "say": "No thief will ever find this."
+        },
+        {
+          "t": 2.35,
+          "say": "Twenty thousand rupees of emergency savings, in a broken suitcase."
+        },
+        {
+          "t": 6.6,
+          "say": "Next morning, off to work. Zero worries."
+        },
+        {
+          "t": 9.65,
+          "say": "But that evening... it's gone. A thief?"
+        },
+        {
+          "t": 12.4,
+          "say": "No thief. Mom sold it, to the scrap man, for eighty rupees!"
+        },
+        {
+          "t": 16.9,
+          "say": "Found it, just in time. Savings belong in a bank account, not a hiding spot."
+        },
+        {
+          "t": 21.55,
+          "say": "Did you see it coming?"
+        }
+      ]
+    }
+  }
+}

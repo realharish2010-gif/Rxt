@@ -1425,5 +1425,24 @@
     "reel_format": "The big number, told as a skit: two friends, one 'Cab?' 'Metro!' choice, a swap at 35, one honest giant \u20b9 reveal at 60",
     "slot": "midday",
     "post_time": "14:00"
+  },
+  {
+    "day": "2026-12-22",
+    "topic": "Hiding savings at home: the 'perfect' hiding spot gets sold as scrap",
+    "template": "reel",
+    "content_type": "worked example with numbers",
+    "hook_style": null,
+    "topic_area": null,
+    "angle": "educational",
+    "format": "reel",
+    "hook": "No thief will ever find this.",
+    "local_day": "2026-12-22",
+    "reel_genre": "plot-twist",
+    "reel_visual_style": "cinematic-real",
+    "reel_engine": "blender",
+    "reel_director": "claude",
+    "reel_format": "Plot twist",
+    "slot": "evening",
+    "post_time": "19:00"
   }
 ]
