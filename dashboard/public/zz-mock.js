@@ -41,7 +41,7 @@
       var reach = Math.round((p.reel ? 620 : 260) * (0.45 + rnd() * 2.2)), m = { reach: reach, saved: Math.round(reach * (0.006 + rnd() * 0.03)), shares: Math.round(reach * (0.004 + rnd() * 0.028)), likes: Math.round(reach * (0.03 + rnd() * 0.05)), comments: Math.round(rnd() * 9) };
       if (p.reel) { m.views = Math.round(reach * (1.25 + rnd() * 0.8)); m.ig_reels_avg_watch_time = Math.round(5200 + rnd() * 5200); }
       var post = { day: day, local_day: day, folder: p.f, topic: p.t, hook: p.h, topic_area: pick(["budgeting", "credit", "saving", "scams", "insurance"]), format: p.reel ? "reel" : "carousel", template: p.reel ? "reel" : "arches",
-        angle: k % 6 === 4 ? "trend-tied" : "educational", slot: times[s][0], post_time: times[s][1], media_id: id, forced: false, at: iso(t), content_type: ["worked example with numbers", "simple explainer", "myth vs fact", "quick rule of thumb"][k % 4],
+        caption: p.t + "\n\nSave this for the next time you need it.\n#RXT #MoneyTips\n\nEducational content only. This is not personalised financial advice.", angle: k % 6 === 4 ? "trend-tied" : "educational", slot: times[s][0], post_time: times[s][1], media_id: id, forced: false, at: iso(t), content_type: ["worked example with numbers", "simple explainer", "myth vs fact", "quick rule of thumb"][k % 4],
         hook_style: ["bold clear statement", "direct question", "surprising number"][k % 3], run_id: "50" + k };
       if (p.reel) { post.reel_genre = p.g; post.reel_visual_style = p.s; }
       published.unshift(post); all.push({ p: post, m: m, t: t });
