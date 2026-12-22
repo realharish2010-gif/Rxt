@@ -71,7 +71,7 @@ def look(exposure=0.0, warmth=0.0, contrast=1.0, sat=1.08, grain=0.006, fringe=1
         return a
 
     render.GRADE, render.FINISH, render.AIR, render.TONE, render.DIST, render.RIPEN = grade, finish, _air, _tone, FAR, _ripen
-    render.MAX_SECONDS = 80
+    render.MAX_SECONDS = 90
     for k, (d, y, _) in list(film.SIZES.items()):               # a phone or a 24 mm lens in daylight: mostly sharp
         film.SIZES[k] = (d, y, {"establishing": 11.0, "wide": 8.0, "full": 7.0, "medium": 5.6, "close": 4.0}.get(k, 2.8))
     film.EYELIGHT_W = 9.0 * face              # the character takes the room's own light
@@ -116,8 +116,9 @@ def _tone(lin, S):
     q = np.clip((n - 0.9) / 7.0, 0, 1) ** 0.7; own = own * (1 - q) + _curve(n, c, a) * q              # really clipped: goes white
     out = own * 0.55 + _curve(x, c, a) * 0.45
     out = np.where(out <= 0.0031308, out * 12.92, 1.055 * np.maximum(out, 1e-6) ** (1 / 2.4) - 0.055)
-    if "--check" in sys.argv:                                   # a light meter for whoever builds the place, on the subject's half of the frame (never the sky)
-        h, w = y.shape[:2]; miss = float(S.world.get("photo_meter", -3.4)) - float(np.log2(np.maximum(y[int(h * 0.42):int(h * 0.85):4, w // 8:-(w // 8):4], 2e-4)).mean())
+    if "--check" in sys.argv:                                   # a light meter for whoever builds the place: reads what stands within 14 m, never sky or haze
+        near = CAM.get("near"); v = y[near] if near is not None and near.shape == y.shape[:2] and near.mean() > 0.05 else y
+        miss = float(S.world.get("photo_meter", -3.4)) - float(np.log2(np.maximum(v, 2e-4)).mean())
         print(f"LIGHT_CHECK exposure {S.view_settings.exposure:+.2f}: " + ("ok" if abs(miss) < 0.6 else f"too {'dark' if miss > 0 else 'bright'}, try about {S.view_settings.exposure + miss * 0.8:+.1f}"), flush=True)
     return np.dstack([np.clip(out, 0, 1), np.ones(out.shape[:2], np.float32)]).astype(np.float32)
 
@@ -316,6 +317,7 @@ def _air(lin, S, f, cols=180, deep=34):
         u, v = np.meshgrid((np.arange(w) + .5) / w, (np.arange(h) + .5) / h)
         d = (bl - eye) + (br - bl) * u[..., None] + (tl - bl) * v[..., None]; return d / np.linalg.norm(d, axis=-1, keepdims=True)
     D = rays(W, H).astype(np.float32); dist = np.where(lin[..., 3] > FAR * 0.97, FAR, lin[..., 3] / np.maximum(D @ fwd.astype(np.float32), 0.05))
+    CAM["near"] = dist < 14.0
     haze = float(wd.get("photo_haze", 0.0))
     if haze:                                                    # distance: thicker near the ground, bright towards the sun
         z0, hs = max(float(eye[2]), 0.0), 28.0; dz = D[..., 2]; far = np.where(dist > FAR * 0.97, 9000.0, dist); rise = dz * far / hs
