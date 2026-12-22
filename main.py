@@ -356,7 +356,11 @@ def generate():
             print(f"::warning::Replacing a carousel that was never posted: {last.get('topic')}")
             if last.get("queued"):
                 import queued
-                queued.put_back(last["queued"])  # our own post goes back in the queue, not lost
+                if (last.get("blocked") or {}).get("refused"):  # the same file would only be refused again
+                    queued.mark_failed(last["queued"], slots.local_day(), "Instagram refused this video file")
+                    print(f"Queued post {last['queued']!r} is not tried again: Instagram refused its video file")
+                else:
+                    queued.put_back(last["queued"])  # our own post goes back in the queue, not lost
     history = json.loads(HISTORY.read_text()) if HISTORY.exists() else []
     slot, post_time = current_slot()
     local = slots.local_day()
@@ -364,21 +368,26 @@ def generate():
         return
     # plan this post from what has worked so far (content type, hook, topic area, template)
     # and from today's safe news/search trends and what works for similar accounts
-    trend_info = trends.current()
-    if trend_info:
-        trend_info["share"] = trends.settings()["share"]
-        trend_info["general_share"] = trends.general_settings()["share"]
-    chosen, why = learning.plan(history, available_templates(), lambda: pick_template(history), trend_info,
-                                slot=slot or None, today=slots.types_today(history, local),
-                                want=slots.slot_choice(slot, local).get("type") if slot else None)
-    forced_tpl = os.environ.get("TEMPLATE", "").strip()
-    if forced_tpl:
-        chosen["template"] = pick_template(history)  # validates and returns the forced one
-    notes = (trend_info.get("patterns") or {}).get("notes") or []
+    def plan_post():
+        trend_info = trends.current()
+        if trend_info:
+            trend_info["share"] = trends.settings()["share"]
+            trend_info["general_share"] = trends.general_settings()["share"]
+        chosen, why = learning.plan(history, available_templates(), lambda: pick_template(history), trend_info,
+                                    slot=slot or None, today=slots.types_today(history, local),
+                                    want=slots.slot_choice(slot, local).get("type") if slot else None)
+        if os.environ.get("TEMPLATE", "").strip():
+            chosen["template"] = pick_template(history)  # validates and returns the forced one
+        return chosen, why, (trend_info.get("patterns") or {}).get("notes") or []
+
+    old_trends = not trends.current() and reel_planned()  # skipped by the trends step: this slot makes a Reel
+    chosen, why, notes = plan_post()
     if make_reel(history, chosen, why, slot, post_time, local, opportunity):
         return
     if restyling:   # a remake is a Reel or nothing, never an unrelated carousel
         raise SystemExit("The Reel could not be remade in the new style (Reels off, today's Reel cap, or the render failed): nothing posted")
+    if old_trends and refresh_trends_now():  # the carousel gets today's trends, as if it had been planned
+        chosen, why, notes = plan_post()
     data = write_carousel(history, chosen, notes)
 
     now = dt.datetime.now(dt.timezone.utc)
@@ -679,12 +688,12 @@ def make_reel(history, chosen, why, slot, post_time, local, opportunity=None):
         tags["restyle_of"] = chosen["restyle"]["folder"]
     if info.get("engine") == "blender":  # a Blender Reel (reels_blender.py)
         tags.update(reel_engine="blender", reel_director=info.get("director"), reel_format=(quality or {}).get("format"))
-        for junk in ("stills", "review"):
+        for junk in ("stills", "review", "test", "check"):
             shutil.rmtree(outdir / junk, ignore_errors=True)
     elif info.get("engine") == "reel3d":  # a 3D Reel: who directed it and which trend format it rode
         # reel_engine, not reel_style: reel_style marks ready-made queue posts, which learning skips
         tags.update(reel_engine="3d", reel_director=info.get("director"), reel_format=(quality or {}).get("format"))
-        for junk in ("stills", "review"):
+        for junk in ("stills", "review", "test", "check"):
             shutil.rmtree(outdir / junk, ignore_errors=True)
     if slot:
         tags.update(slot=slot, post_time=post_time)
@@ -760,12 +769,16 @@ def publish():
     local = slots.local_day()
     done_today = slots.posted_on(local)
     slot = post.get("slot")
+    # a post that goes out after midnight still counts for its own day's slot, not for today's
+    own = slots.own_day(post, local)
+    done_own = done_today if own == local else slots.posted_on(own)
     if not forced():
         why = None
-        if slot and slot in {slots.where(p)[1] for p in done_today}:
-            why = f"the {slot} slot already posted today"
-        elif len(done_today) >= slots.settings()["max_per_day"]:
-            why = f"already {len(done_today)} posts today"
+        most = max(len(done_today), len(done_own))
+        if slot and slot in {slots.where(p)[1] for p in done_own}:
+            why = f"the {slot} slot already posted {'today' if own == local else 'on ' + own}"
+        elif most >= slots.settings()["max_per_day"]:
+            why = f"already {most} posts {'today' if len(done_today) == most else 'on ' + own}"
         elif not slot and done_today:
             why = "a post already went out today and this carousel has no calendar slot"
         elif slot and post.get("local_day") != local and slots.timed_run():
@@ -776,23 +789,27 @@ def publish():
     uid = os.environ["IG_USER_ID"]
     # A post made by an earlier run is a retry. Instagram sometimes puts a post live and still
     # answers with an error, so look for it on the account before posting it a second time.
-    if post.get("run_id") != os.environ.get("GITHUB_RUN_ID"):
+    # "Re-run jobs" on GitHub keeps the run's id and raises its attempt number, so that is a retry too.
+    if post.get("run_id") != os.environ.get("GITHUB_RUN_ID") or os.environ.get("GITHUB_RUN_ATTEMPT", "1") != "1":
         live = find_live_post(uid, post["caption"])
         if live:
             print("This post is already live on Instagram (an earlier run's publish call errored "
                   "after it went up). Recording it as posted instead of posting it again.")
-            log_published(post, day, local, {"id": live}, done_today)
+            log_published(post, day, own, {"id": live}, done_today or done_own)
             return
     try:
         media = {"id": send_to_instagram(post, uid)}
-    except SystemExit as e:
-        msg = str(e.code)
+    except (SystemExit, requests.RequestException) as e:
+        # no answer from Instagram may still mean the post went up. Its own text is never shown: the
+        # address in it holds the token
+        lost = not isinstance(e, SystemExit)
+        msg = f"No answer from Instagram while publishing ({type(e).__name__})" if lost else str(e.code)
         print("Publishing failed, checking whether the post went live anyway...", flush=True)
         time.sleep(20)  # give Instagram a moment to list a post it has just made
         live = find_live_post(uid, post["caption"])
         if live:
             print("The post is live on Instagram even though Instagram returned this error:", msg)
-            log_published(post, day, local, {"id": live}, done_today)
+            log_published(post, day, own, {"id": live}, done_today or done_own)
             # a caption match doesn't prove this upload is the live one, so no cross-post here
             return
         refused = post.get("format") == "reel" and reels_rejected(msg)
@@ -802,7 +819,7 @@ def publish():
             # Harish (2026-12-19, fix 1): the same for a Reel file Instagram refused even after it
             # was made smaller (reels.publish), since resending that file can't work either.
             post["blocked"] = {"at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
-                               "error": msg[:300]}
+                               "error": msg[:300], **({"refused": True} if refused else {})}
             LATEST.write_text(json.dumps(post, indent=2))
             if refused:
                 print("Instagram refused this Reel's video file, so this slot will not be retried today. "
@@ -810,8 +827,10 @@ def publish():
             else:
                 print("Instagram is blocking API activity, so this slot will not be retried today. "
                       "The next slot tries again.")
+        if lost:
+            raise SystemExit(msg) from None
         raise
-    log_published(post, day, local, media, done_today)
+    log_published(post, day, own, media, done_today or done_own)
     # Facebook and YouTube run in the workflow's next steps, after the Instagram state is saved
     out = os.environ.get("GITHUB_OUTPUT")
     if out and post.get("format") == "reel":
@@ -1024,21 +1043,39 @@ def main(cmd):
             print("One of our own posts from the queue goes out in this slot, skipping trends")
         elif reel_planned():
             print("This slot makes a Reel, and Reels never use news or trends, so they are not refreshed now "
-                  "(if the Reel falls back to a carousel, it uses the trends saved earlier, still fresh)")
+                  "(if the Reel falls back to a carousel, that step refreshes them when they are old)")
+            if not trends.current():
+                trends.refresh(ask=gemini_json if os.environ.get("GEMINI_API_KEY") else None, news=False)
         else:
             trends.refresh(ask=gemini_json if os.environ.get("GEMINI_API_KEY") else None)
     else:
         {"generate": generate, "publish": publish, "crosspost": cross_post}[cmd]()
 
 
+def refresh_trends_now():
+    """The trends step, for a slot whose Reel did not work out. On its own and with that step's 15
+    minutes at most, since a feed once hung for 45. True when the saved trends are fresh afterwards."""
+    print("The Reel did not work out and the saved trends are old: refreshing them for the carousel", flush=True)
+    env = {k: v for k, v in os.environ.items() if k not in ("CLAUDE_CODE_OAUTH_TOKEN", "MUSIC_KEY")}
+    try:
+        subprocess.run([sys.executable, str(ROOT / "main.py"), "trends"], cwd=ROOT, env={**env, "FORMAT": "carousel"},
+                       timeout=15 * 60)
+    except (OSError, subprocess.SubprocessError) as e:
+        print(f"::warning::Could not refresh the trends ({type(e).__name__}); the carousel goes on without them")
+    return bool(trends.current())
+
+
 def reel_planned():
-    """True when this slot is set to make a Reel and saved trends are still fresh enough for a
-    carousel fallback. Harish (2026-12-19, fix 8): the news and trends step took up to 15 minutes
-    and 2 Gemini checks in Reel slots, though Reels drop them (make_reel)."""
+    """True when this slot is set to make a Reel, which needs no news or trends. Harish (2026-12-19,
+    fix 8): the news and trends step took up to 15 minutes and 2 Gemini checks in Reel slots, though
+    Reels drop them (make_reel). When the saved ones are old, a carousel fallback refreshes them itself."""
     fmt = os.environ.get("FORMAT", "").strip().lower()
-    if fmt == "carousel" or not trends.current():
+    if fmt == "carousel":
         return False
     try:
+        import reels
+        if not trends.current() and not reels.invents():
+            return False  # only a Reel Claude invents drops the whole day's plan, trends included
         import claude_limit
         if claude_limit.blocked_until() and fmt != "reel":
             return False  # the slot will post a carousel (fix 2), so it gets fresh trends

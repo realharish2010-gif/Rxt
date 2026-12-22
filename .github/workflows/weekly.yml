@@ -91,7 +91,25 @@ jobs:
           git config user.email "carousel-bot@users.noreply.github.com"
           git add analytics
           git commit -m "Weekly recap $(date -u +%F)" || exit 0
-          for i in 1 2 3; do git pull --rebase -q && git push && exit 0; sleep 15; done
+          for i in 1 2 3 4; do git push -q && exit 0; echo "Push refused (main moved on), rebasing and retrying"
+            if ! git pull --rebase -q; then
+              # same as the calendar's save step: when every clashing file is a stats file under
+              # analytics/ (Learn rewrites them too), keep main's copy and carry on. The recap itself
+              # is a new file, so it never clashes. Any other clash still stops here.
+              while [ -d .git/rebase-merge ] || [ -d .git/rebase-apply ]; do
+                bad=$(git diff --name-only --diff-filter=U)
+                if [ -z "$bad" ] || grep -qv '^analytics/' <<<"$bad"; then
+                  git rebase --abort; exit 1
+                fi
+                echo "Stats files clashed with main, keeping main's copy: $(tr '\n' ' ' <<<"$bad")"
+                while IFS= read -r f; do
+                  if git checkout --ours -- "$f" 2>/dev/null; then git add -- "$f"; else git rm -q -- "$f"; fi
+                done <<<"$bad"
+                GIT_EDITOR=true git rebase --continue >/dev/null 2>&1 || {
+                  [ -z "$(git diff --name-only --diff-filter=U)" ] && git rebase --skip >/dev/null 2>&1; } || true
+              done
+            fi
+            sleep 5; done
           exit 1
       - name: Email an alert if this run failed (opens a GitHub issue, see alerts.py)
         if: failure() || cancelled()

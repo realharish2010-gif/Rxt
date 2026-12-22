@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated_at": "2026-12-22T08:38:36+00:00",
+ "updated_at": "2026-12-22T09:40:32+00:00",
  "counts": {
   "reel": 18,
   "feed": 3
@@ -1354,21 +1354,22 @@
    "topic_cluster": null,
    "objective": null,
    "values": {
-    "1h": 29
+    "1h": 29,
+    "1d": 58
    },
-   "latest_checkpoint": "1h",
+   "latest_checkpoint": "1d",
    "latest": {
-    "views": 29,
-    "reach": 21,
-    "likes": 2,
+    "views": 58,
+    "reach": 46,
+    "likes": 3,
     "comments": 0,
     "saved": 0,
     "shares": 0,
-    "ig_reels_avg_watch_time": 1352,
-    "total_interactions": 2,
-    "ig_reels_video_view_total_time": 31099,
+    "ig_reels_avg_watch_time": 2235,
+    "total_interactions": 3,
+    "ig_reels_video_view_total_time": 118503,
     "reposts": 0,
-    "reels_skip_rate": 81.5
+    "reels_skip_rate": 90.6
    },
    "latest_status": {
     "views": "measured",
@@ -1384,16 +1385,23 @@
     "reels_skip_rate": "measured"
    },
    "derived": {
-    "engagement_rate": 0.0952,
+    "engagement_rate": 0.0652,
     "saves_per_1k_reach": 0.0,
     "shares_per_1k_reach": 0.0,
-    "hook_hold": 0.185,
-    "views_per_viewer": 1.38
+    "hook_hold": 0.094,
+    "views_per_viewer": 1.26
    },
    "legacy": false,
-   "lift": {},
-   "compare_at": null,
-   "score": null
+   "lift": {
+    "1d": {
+     "x": 0.15,
+     "baseline": 391,
+     "n": 5,
+     "log": -1.8937243958847432
+    }
+   },
+   "compare_at": "1d",
+   "score": 0.15
   },
   {
    "media_id": "18120934466151321",
@@ -1472,8 +1480,12 @@
  },
  "leaders": {
   "reel": {
-   "best": [],
-   "worst": [],
+   "best": [
+    "18363263683170823"
+   ],
+   "worst": [
+    "18363263683170823"
+   ],
    "most_shared": [
     "18082291937765050",
     "17958066093302016"
@@ -1507,7 +1519,7 @@
  "formats": {
   "reel": {
    "direction": "not enough data",
-   "posts": 0
+   "posts": 1
   },
   "feed": {
    "direction": "not enough data",
@@ -1622,5 +1634,5 @@
    "audience demographics (under 100 followers)"
   ]
  },
- "updated": "2026-12-22T08:38:36+00:00"
+ "updated": "2026-12-22T09:40:32+00:00"
 }

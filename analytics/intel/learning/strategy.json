@@ -39,14 +39,25 @@
  "formats": {
   "reel": {
    "direction": "not enough data",
-   "posts": 0
+   "posts": 1
   },
   "feed": {
    "direction": "not enough data",
    "posts": 0
   }
  },
- "winners": [],
+ "winners": [
+  {
+   "media_id": "18363263683170823",
+   "hook": "If you could restart your financial journey today, what would you do differently?",
+   "genre": null,
+   "x": 0.15,
+   "hook_type": null,
+   "structure": null,
+   "cta_type": null,
+   "length_band": null
+  }
+ ],
  "explore_share": 0.33,
- "updated": "2026-12-22T08:38:36+00:00"
+ "updated": "2026-12-22T09:40:32+00:00"
 }
