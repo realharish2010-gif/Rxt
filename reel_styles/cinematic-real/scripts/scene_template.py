@@ -19,7 +19,7 @@ FRAMES = 600            # round(duration * 30)
 F = film.Director.frame # seconds -> frame
 kit.reset(seed=11)      # change the seed per Reel for a different layout
 S = render.setup(frames=FRAMES)
-photo.look()            # a camera, not a filter: neutral picture, deep focus, light falls as it would
+photo.look(warmth=0.2)  # a camera, not a filter: true light, lens glare, a photographic tone curve, deep focus
 D = film.Director(S, FRAMES)
 
 
@@ -28,11 +28,11 @@ def hero(**kw):         # the same buddy in every place: same arguments every ti
 
 
 # --- PLACE 1 (a real place the story starts in; an old kitchen in morning sun is one example) ---
-with D.place("home", exposure=2.8, bounds=((-1.8, -2.4, 0), (1.8, 3.2, 2.7))):   # stay inside the walls
+with D.place("home", exposure=3.1, bounds=((-1.8, -2.4, 0), (1.8, 3.2, 2.7))):   # stay inside the walls
     photo.room(3.9, 3.3, 2.78, back=2.6, wall=("painted_plaster_wall", "E8E8E0"), dado=("blue_plaster_weathered", "6F9C95"),
-               floor=("terrazzo_tiles", "B9AE9C"), polish=-0.3, windows=((-1, 1.75, 1.72, 1.15, 1.15),), bars="grille")
-    photo.light("window_shafts", side=-1, az=82, el=26, sky=5, sun=0.42)      # the only light: the sun through that window
-    photo.air((0, 0.6, 1.4), (3.85, 5.2, 2.75), 0.045)
+               floor=("terrazzo_tiles", "B9AE9C"), polish=-0.3, windows=((-1, 1.45, 1.72, 1.2, 1.15), (1, -1.35, 1.25, 1.1, 2.3)), bars="grille")      # the second one, behind the camera, is an open door: soft light for the near half
+    photo.light("window_shafts", side=-1, az=73, el=24, sky=1.2)      # the sun through that window; everything else is its bounce
+    photo.air((0, 0.6, 1.4), (3.55, 5.2, 2.75), 0.045)
     # furnish it: a counter, shelves, then many small things, each at its own angle
     t = L.prop("painted_wooden_table", (-0.7, 2.75, 0), s=0.8)
     for k, (x, kind) in enumerate(((-0.7, "pot"), (-0.35, "jar"), (0.0, "jar"), (0.3, "tumbler"), (0.42, "tumbler"))):
@@ -43,7 +43,7 @@ with D.place("home", exposure=2.8, bounds=((-1.8, -2.4, 0), (1.8, 3.2, 2.7))):  
     L.prop("wooden_stool_01", (-0.55, 1.2, 0), rz=0.4); L.prop("wicker_basket_01", (-0.62, 0.05, 0), rz=0.5)
     L.prop("wall_clock", (-1.2, 3.27, 2.15)); L.prop("wooden_bucket_01", (1.35, 0.55, 0), rz=0.9, h=0.46)
     photo.cloth("heap", (1.05, 0.95, 0), "hessian_230", "A79068", s=0.75)
-    photo.bulb((0.4, 1.9, 2.3), watts=0, cord=0.45)
+    photo.bulb((0.4, 1.9, 2.3), watts=0.2, cord=0.45)
     photo.cable([(1.0, 3.26, 1.5), (0.6, 3.2, 1.0), (0.2, 3.1, 0.85)], 0.005, wob=0.012)
     photo.stains(-1.8, 1.8, 3.3, 2.2, 2.75, n=8, strength=0.3)
     photo.litter((-1.8, 1.8, -0.5, 2.6), 400)
@@ -53,8 +53,9 @@ with D.place("home", exposure=2.8, bounds=((-1.8, -2.4, 0), (1.8, 3.2, 2.7))):  
     b1.finish(FRAMES)
 
 # --- PLACE 2 (where the story moves next: a genuinely different location, time of day and light) ---
-with D.place("road", exposure=0.5):
+with D.place("road", exposure=0.1):
     photo.light("golden", side=1, az=112, el=24)
+    b2 = hero(loc=(0.3, 1.7, 0), rz=-0.1)      # before the plants: a full place is slower to add to
     way = photo.bend(turn=-15, start=9, y1=62); photo.road(way)       # it bends out of sight: nobody sees it end
     for off in (-2.05, 2.05):
         photo.road_paint([(x + off, y) for x, y in way], w=0.11)
@@ -68,8 +69,7 @@ with D.place("road", exposure=0.5):
         L.prop("electric_pole", (x, y, 0), rz=0.1 * y)
     photo.wires([(-2.7, -10, 5.9)] + [(x, y, 5.9) for x, y in posts], n=7, sag=0.55, drops=0)
     photo.litter((-2.3, 2.3, -2, 14), 500, kind="garden")
-    photo.air((0, 18, 5), (30, 48, 11), 0.0018, motes=0)
-    b2 = hero(loc=(0.3, 1.7, 0), rz=-0.1)
+    photo.air((0, 18, 5), (30, 48, 11), 0.003, motes=0)
     b2.walk_to(F(10), F(13), (-0.4, 2.6)); b2.pose(F(10), F(13), walk=1.0); b2.pose(F(13), FRAMES, bob=0.8)
     b2.mood("determined", 1)
     b2.finish(FRAMES)
