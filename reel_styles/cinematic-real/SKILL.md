@@ -1,6 +1,7 @@
 ---
 name: cinematic-real
 title: Cinematic Real
+look: Realistic
 description: Use for an RXT Reel that looks like a real photograph, in full colour: any real place (homes, offices, streets, shops, trains, countryside, day or night) with one hard natural light, dusty air, worn surfaces and everyday clutter, with the cartoon coin buddy standing in it. Fits almost any story. Built fresh in Blender per Reel.
 engine: blender
 ---
@@ -37,7 +38,7 @@ The skill gives you a look and a kit of parts. It is not a fixed scene. For each
 **The test for each still:** would you believe it is a photo with the buddy covered? If not, it is nearly always one of these: light from everywhere, a clean surface, an empty floor or wall, a straight row, or a bare horizon.
 
 ## The look
-Call `photo.look()` once, after `render.setup()`. It is a camera, not a filter: bright windows veil the dark around them, clipped lights get a faint warm halo, corners fall off a little, then white balance, a photographic tone curve (blacks stay black, gold in the sun stays gold), a little sharpening, a trace of colour fringing and fine noise. `contrast` (1 is right; 0.7 soft and hazy, 1.3 hard sun) and `warmth` are numbers. Exposure belongs to each place. Keep the look the same for the whole Reel. (`real.look()` is the older teal-and-amber film grade: don't use it unless the prompt asks for that look.)
+Call `photo.look()` once, after `render.setup()`. It is a camera, not a filter: bright windows veil the dark around them, clipped lights get a faint warm halo, corners fall off a little, then white balance, a photographic tone curve (blacks stay black, gold in the sun stays gold), a little sharpening, a trace of colour fringing and fine noise. `contrast` (1 is right; 0.7 soft and hazy, 1.3 hard sun) and `warmth` are numbers. Exposure belongs to each place. Keep the look the same for the whole Reel. (`real.look()` is the teal-and-amber film grade of this style's Cartoonised look: don't use it here.)
 
 **Build from real things.** The set library (`import setlib as L`, its SKILL.md lists every id) is where this style's realism comes from: scanned furniture and props (`L.prop`, `L.shelf`), photographed surfaces (`L.surface`), whole streets (`L.lane`), house fronts (`L.building`), finished rooms (`L.shell`), cars (`L.car`), leafy trees (`L.tree`) and real skies (`L.sky`). Start every place there, then add hand-made pieces for what it lacks.
 

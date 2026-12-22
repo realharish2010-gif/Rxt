@@ -18,11 +18,11 @@ look_of: coin-noir            # optional, on the second look only: the folder of
 ```
 
 - `styles.json` holds the default style and **Rotate** (`"rotate": true, "rotation": [ids]`). The dashboard's **Styles** page sets both.
-- **Two looks of one style.** Coin Noir, 3D Coin City, Retro 90s TV and Inked Cutout Diorama each come as **Realistic**
-  (`coin-noir`, `coin-city`, `retro-tv`, `inked-cutout`) and **Cartoonised** (the same id with `-cartoon`, `look_of:` the
-  first). They are one card on the Styles page, with a switch. `styles.json` `"looks": {"coin-city": "coin-city-cartoon"}` says
-  which one is in use (none named: the style's own folder). The default, Rotate and the styles per genre follow the switch; New
-  post, Slots and a remake can name either look.
+- **Two looks of one style.** Cinematic Real, Coin Noir, 3D Coin City, Retro 90s TV and Inked Cutout Diorama each come as
+  **Realistic** (`cinematic-real`, `coin-noir`, `coin-city`, `retro-tv`, `inked-cutout`) and **Cartoonised** (the same id with
+  `-cartoon`, `look_of:` the first). They are one card on the Styles page, with a switch. `styles.json`
+  `"looks": {"coin-city": "coin-city-cartoon"}` says which one is in use (none named: the style's own folder). The default,
+  Rotate and the styles per genre follow the switch; New post, Slots and a remake can name either look.
 - A `sample.mp4` in a style's folder is shown on its card on the dashboard. A `poster.jpg` (one frame, about 540x960) is shown on the card as a still until the clip is played.
 - A Reel's style: the one picked on **New post**, else the slot's style on **Slots**, else the next style in the rotation when Rotate is on, else the default.
 - Blender styles are made by `reels_blender.py`. How a Blender scene has to work so the pipeline
