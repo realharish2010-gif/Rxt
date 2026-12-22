@@ -18,8 +18,8 @@ look_of: coin-noir            # optional, on the second look only: the folder of
 ```
 
 - `styles.json` holds the default style and **Rotate** (`"rotate": true, "rotation": [ids]`). The dashboard's **Styles** page sets both.
-- **Two looks of one style.** Coin Noir and 3D Coin City each come as **Realistic** (`coin-noir`, `coin-city`) and
-  **Cartoonised** (`coin-noir-cartoon`, `coin-city-cartoon`, `look_of:` the first). They are one card on the Styles page,
+- **Two looks of one style.** Coin Noir, 3D Coin City and Retro 90s TV each come as **Realistic** (`coin-noir`, `coin-city`,
+  `retro-tv`) and **Cartoonised** (the same id with `-cartoon`, `look_of:` the first). They are one card on the Styles page,
   with a switch. `styles.json` `"looks": {"coin-city": "coin-city-cartoon"}` says which one is in use (none named: the style's
   own folder). The default, Rotate and the styles per genre follow the switch; New post, Slots and a remake can name either look.
 - A `sample.mp4` in a style's folder is shown on its card on the dashboard. A `poster.jpg` (one frame, about 540x960) is shown on the card as a still until the clip is played.

@@ -6,6 +6,8 @@ Only needed to ADD things: the built files are in the repo, so a Reel never down
   3. <blender python> build_library.py models [k n]   -> models/<id>.glb, decimated, small textures (part k of n)
   4. python3 build_library.py surfaces         -> surfaces/<id>/{col,hgt,rough}.jpg
   5. <blender python> build_library.py skies   -> skies/<id>.exr (half float, lossy DWAA)
+The maker's name on Television_01 and television_02 was painted out of their textures by hand: do it again if you
+rebuild those two.
 Models are one mesh with a few materials, standing on z=0, centred on x and y, facing -y, real size.
 """
 import concurrent.futures as cf

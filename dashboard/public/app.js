@@ -2419,7 +2419,7 @@
       <div class="card" style="margin-top:16px"><h2>How styles work</h2>
         <ul class="small muted genre-help">
           <li>The <b>default</b> style makes every Reel, unless a slot on <a href="#/slots">Slots</a> or one post on <a href="#/new">New post</a> picks another. It stays the default until you change it.</li>
-          <li>Coin Noir and 3D Coin City come in two looks, <b>Realistic</b> and <b>Cartoonised</b>. The one in use is what the default, Rotate and Style per genre give you. On New post, Slots and a remake you can pick either look for that Reel.</li>
+          <li>Coin Noir, 3D Coin City and Retro 90s TV come in two looks, <b>Realistic</b> and <b>Cartoonised</b>. The one in use is what the default, Rotate and Style per genre give you. On New post, Slots and a remake you can pick either look for that Reel.</li>
           <li>Turn on <b>Rotate styles</b> to make each Reel in the next ticked style instead, so the look changes every post.</li>
           <li>Under <b>Style per genre</b> you can tie a genre to one style (optional). That genre always gets it; the rest keep rotating, and the style still takes its turn for them.</li>
           <li>A style is a Claude skill: a <code>SKILL.md</code> with a name and description in its front matter, plus any scripts, fonts or images it needs. Add one from a SKILL.md, a skill folder or a .zip / .skill file. Put <code>engine: web3d</code> in the front matter only for the old browser style; everything else is Blender.</li>
