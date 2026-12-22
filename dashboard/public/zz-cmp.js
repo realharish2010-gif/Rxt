@@ -2,7 +2,7 @@
 setTimeout(async function () {
   var q = new URLSearchParams(location.search), modes = (q.get("m") || "dark").split(","), W = (q.get("w") || "1440").split(",").map(Number), R = (q.get("r") || ",new,queue,slots,genres,music,styles,posts,analytics,learning,trends,runs,alerts,reports,audit").split(","), land = q.get("land");
   var wait = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
-  document.body.innerHTML = "<pre id=o style='position:fixed;inset:0;z-index:9;margin:0;overflow:auto;background:#fff;color:#000;font:11px/1.35 monospace;white-space:pre-wrap;padding:6px'>running</pre>";
+  document.body.innerHTML = "<pre id=o style='position:fixed;inset:0;z-index:9;margin:0;overflow:auto;background:#fff;color:#000;font:9px/1.25 monospace;columns:2;white-space:pre-wrap;padding:6px'>running</pre>";
   var found = {}, add = function (k, w, r) { found[k] = found[k] || {}; (found[k][w] = found[k][w] || []).push(r || "home"); };
   var P = ["color", "backgroundColor", "backgroundImage", "fontFamily", "fontSize", "fontWeight", "lineHeight", "letterSpacing", "textTransform", "borderTopWidth", "borderTopColor", "borderBottomWidth", "borderBottomColor", "borderLeftWidth", "borderTopLeftRadius", "boxShadow", "opacity", "paddingTop", "paddingLeft", "marginTop", "marginBottom", "display", "position", "zIndex", "transform", "filter", "backdropFilter", "maskImage", "mixBlendMode", "textDecorationLine", "gridTemplateColumns", "overflowX", "textAlign", "visibility"];
   var STILL = "*,*::before,*::after{animation:none!important;transition:none!important}[data-reveal],.appear{opacity:1!important;transform:none!important}";
@@ -45,6 +45,6 @@ setTimeout(async function () {
   }
   var ks = Object.keys(found).sort(), skip = q.get("skip") ? new RegExp(q.get("skip")) : null; if (q.get("only")) { var only = new RegExp(q.get("only")); ks = ks.filter(function (k) { return only.test(k); }); }
   if (skip) ks = ks.filter(function (k) { return !skip.test(k); });
-  document.getElementById("o").textContent = "DONE " + ks.length + " differences\n" + ks.map(function (k) { return k + "  [" + Object.keys(found[k]).map(function (w) { var l = found[k][w].filter(function (v, i, a) { return a.indexOf(v) === i; }); return w + ":" + (l.length > 12 ? "all" : l.join(",")); }).join("; ") + "]"; }).join("\n");
+  ks = ks.slice(+(q.get("from") || 0)); document.getElementById("o").textContent = "DONE " + ks.length + " differences\n" + ks.map(function (k) { return k + "  [" + Object.keys(found[k]).map(function (w) { var l = found[k][w].filter(function (v, i, a) { return a.indexOf(v) === i; }); return w + ":" + (l.length > 12 ? "all" : l.join(",")); }).join("; ") + "]"; }).join("\n");
   document.title = "DONE " + ks.length;
 }, 2500);

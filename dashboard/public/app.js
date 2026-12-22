@@ -646,6 +646,7 @@
     Promise.resolve().then(() => pages[current](v)).then(() => {
       if (seq !== routeSeq) return;
       seen();
+      if (opened) document.dispatchEvent(new Event("rxt:page"));   // and again for the parts a page fills in after its first picture
       if (!soft) page.focus({ preventScroll: true });
       if (!intelReady) setTimeout(() => loadIntel().catch(() => {}), 2500);   // the other pages' code, once this one is up
       window.rxtParts?.desk3d();
