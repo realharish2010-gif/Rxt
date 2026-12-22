@@ -462,6 +462,7 @@ def direct(outdir, chosen, history, remake=None, feedback="", model="", minutes=
     helper_list = "\n".join(f"- {styles.rel(h['skill'])}: {h['description']}" for h in helpers) or "- (none)"
     restyle = bool(chosen.get("restyle"))
     prompt = f"""You are making today's Instagram Reel for RXT in Blender, in the visual style "{style['name']}".
+Make visuals look better.
 
 1. Read these helper skills. They decide what the Reel says, the rules, the brand and Blender know-how:
 {helper_list}

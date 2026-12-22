@@ -744,6 +744,7 @@ def direct(outdir, chosen, history, remake=None, feedback="", model="", minutes=
     (outdir / "brief.md").write_text(brief(chosen, history, remake) + feedback)
     rel = outdir.relative_to(ROOT.resolve()).as_posix()
     prompt = f"""You are the director of today's Instagram Reel for RXT. Read reel3d/DIRECTOR.md first and follow it.
+Make visuals look better.
 The brief for this Reel is in {rel}/brief.md.
 Write the scene to {rel}/scene.js and the post details to {rel}/meta.json, preview with
 `python reels3d.py stills {rel}/scene.js`, look at {rel}/stills/sheet.jpg (and single frames when
