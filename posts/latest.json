@@ -27,7 +27,7 @@
     "style": "Cinematic Real (chosen on New post)",
     "idea": "Claude invents a new Reel in the genre 'Plot twist' (chosen on New post)"
   },
-  "caption": "Did you see it coming? Tell us the exact second you guessed 👇\nBuddy hid his ₹20,000 emergency savings in a broken suitcase. No thief ever found it. Mom sold the suitcase to the scrap man for ₹80.\nA hiding spot only works until someone tidies up. Savings belong in a bank account, and one person you trust should know about it. Educational only.\nFollow RXT for better financial health.\n#emergencyfund #moneytips #personalfinanceindia #financialliteracy #rxt\n\nEducational content only. This is not personalised financial advice.",
+  "caption": "Did you see it coming? Tell us the exact second you guessed \ud83d\udc47\nBuddy hid his \u20b920,000 emergency savings in a broken suitcase. No thief ever found it. Mom sold the suitcase to the scrap man for \u20b980.\nA hiding spot only works until someone tidies up. Savings belong in a bank account, and one person you trust should know about it. Educational only.\nFollow RXT for better financial health.\n#emergencyfund #moneytips #personalfinanceindia #financialliteracy #rxt\n\nEducational content only. This is not personalised financial advice.",
   "cover_ms": 1800,
   "render": {
     "duration": 24.0,
@@ -46,5 +46,5 @@
     "model": "opus"
   },
   "run_id": "51049097242",
-  "posted": false
+  "posted": true
 }
