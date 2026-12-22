@@ -185,5 +185,30 @@
     "forced": true,
     "run_id": "51076935357",
     "at": "2026-12-22T16:19:14+00:00"
+  },
+  {
+    "day": "2026-12-22",
+    "folder": "2026-12-22_164931",
+    "topic": "A 2 AM shopping cart cooling off in the fridge",
+    "template": "reel",
+    "hook": "Bhaiya, why is your phone in fridge?",
+    "content_type": "worked example with numbers",
+    "angle": "educational",
+    "slot": "extra",
+    "post_time": "22:18",
+    "local_day": "2026-12-22",
+    "format": "reel",
+    "reel_length": "short",
+    "hook_mark": 71.0,
+    "ai_label": true,
+    "reel_genre": "relatable-skit",
+    "reel_visual_style": "inked-cutout",
+    "reel_engine": "blender",
+    "reel_director": "claude",
+    "reel_format": "Relatable flatmate skit: interrogation, evidence, the rule, then the flatmate gives in",
+    "media_id": "18029233541715423",
+    "forced": true,
+    "run_id": "51114136668",
+    "at": "2026-12-22T19:41:47+00:00"
   }
 ]

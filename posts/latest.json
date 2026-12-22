@@ -26,10 +26,10 @@
     "topic_area": "testing (least tried)",
     "template": "testing (rotation)",
     "format": "chosen by hand",
-    "style": "Inked Cutout Diorama · Realistic (chosen on New post)",
+    "style": "Inked Cutout Diorama \u00b7 Realistic (chosen on New post)",
     "idea": "Claude invents a new Reel in the genre 'Relatable skit' (chosen on New post)"
   },
-  "caption": "What would your flatmate say if they found your phone in the fridge? 📱❄️\nSend this to the one who shops at 2 AM.\nSave it for your next late-night cart: give it till morning.\nFollow RXT for better financial health\n#MoneyHabits #FlatmateLife #SmartSpending #RelatableReels\n\nEducational content only. This is not personalised financial advice.",
+  "caption": "What would your flatmate say if they found your phone in the fridge? \ud83d\udcf1\u2744\ufe0f\nSend this to the one who shops at 2 AM.\nSave it for your next late-night cart: give it till morning.\nFollow RXT for better financial health\n#MoneyHabits #FlatmateLife #SmartSpending #RelatableReels\n\nEducational content only. This is not personalised financial advice.",
   "cover_ms": 1600,
   "render": {
     "duration": 16.0,
@@ -48,5 +48,6 @@
     "model": "sonnet"
   },
   "run_id": "51114136668",
-  "posted": false
+  "posted": true,
+  "ai_label": true
 }
