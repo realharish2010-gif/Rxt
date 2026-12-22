@@ -173,6 +173,6 @@
       }, LAT);
     });
   };
-  if (!/^#\//.test(location.hash) && !Q.has("landing")) history.replaceState(null, "", location.search + "#/");
+  if (!/^#\//.test(location.hash) && !Q.has("landing")) history.replaceState(null, "", location.search + "#/" + (window.__R !== undefined ? window.__R : (Q.get("r") || "")));
   if (Q.has("landing")) GET["/api/me"] = function () { return null; };
 })();
