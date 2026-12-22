@@ -269,10 +269,11 @@ export default async function (kit) {
 ## Cinematography and places (required, visuals only)
 
 Film every Reel like a director of photography, following `reel_helpers/cinematography/SKILL.md`
-(read it: it is the same for every style). In short: **at least 2 genuinely different places**
-picked from the story (usually 3), a storyboarded shot list with a new shot every 2 to 4 s, a mix
+(read it: it is the same for every style). In short: **about 4 genuinely different places**
+picked from the story (3 only under 15 s), a storyboarded shot list with a new shot every 2 to 4 s, a mix
 of wide, medium and close sizes, motivated eased moves (dolly, arc, crane, track, tilt, rack
-focus), plain cuts inside a place and a whip, push, dip or match cut between places, and the same
+focus), plain cuts inside a place, an always smooth change between places (`blend`, `defocus`, `push`,
+whip or `dip`: both places are mixed for a moment, never a jump), and the same
 characters in every place. It never changes the words, numbers or timing of the story.
 
 Tools (import them like world.js):
@@ -281,7 +282,8 @@ Tools (import them like world.js):
   `D.shot(t0, t1, place, subject, {size, angle, move, into, ...})` with the same options as
   film.py (sizes establishing wide full medium close ecu; angles eye low worm high top ots; moves
   dolly_in dolly_out truck_* arc_* crane_* pedestal_* tilt_* pan_* dolly_zoom track, two with `+`;
-  into cut match whip_left whip_right dip push defocus smash; `rack`, `roll`, `yaw`, `frame`,
+  into cut match blend whip_left whip_right dip push defocus smash (into another place a cut, match
+  or smash becomes a blend); `rack`, `roll`, `yaw`, `frame`,
   `pos`/`look`; `open` on the first shot: rush drop rise reveal orbit snap none).
   Put all character posing in one `animate(t)` function (a pure function of t) and call
   `D.at(t, animate)` first thing in `frame(t)`: it poses the characters at the shot's start to frame

@@ -56,7 +56,8 @@ Read the finished `meta.json` (story, `on_screen`, `timeline.voice`) and write a
 Keep `"set"` too: one line naming all the places (later Reels read it so they don't repeat them).
 
 ### Places (the most important rule)
-- **Every Reel has at least 2 genuinely different places, usually 3** (4 for a long Reel). A
+- **Every Reel has about 4 genuinely different places** (4 is the standard, 5 for a long Reel;
+  3 only when the Reel is under 15 s). Harish's rule, for every style. A
   different place is a different location, built as its own fully realised set with its own
   layout, props, light and time-of-day logic: a bedroom and then the street outside, an office
   and then the bank counter, a kitchen and then the vegetable market. A new background colour,
@@ -65,8 +66,14 @@ Keep `"set"` too: one line naming all the places (later Reels read it so they do
   is speaking, what they are doing, where the money goes. Each line or pair of lines belongs to
   a place. Change place when the story moves (a new time, a new action, the consequence, the
   reveal), never in the middle of a sentence and never just for variety.
-- Give each place at least ~2 s on screen. Typical: 3 places for a 20 to 25 s Reel, with the
-  opening place returning at the end if the story closes the loop (it makes a loop ending easy).
+- Give each place at least ~2 s on screen. Typical: 4 places for a 20 to 25 s Reel, about 4 to 7 s
+  each, with the opening place returning at the end if the story closes the loop (it makes a loop
+  ending easy; a return is not a new place).
+- Make neighbouring places contrast: indoors then outdoors, tight then wide, day then evening. If
+  the script seems to happen in one spot, follow it: before (home), on the way (street, bus stop),
+  where it happens (shop, bank, office), after (terrace, balcony). The words never change.
+- Plan the work: write all four sets early from the set library and the style's ready pieces, two
+  of them rich (the first and the reveal) and two built only as far as their one or two shots see.
 - Every place is built to the style's full detail standard (foreground, midground, background
   and lighting), not a bare stage. Spend the detail where the camera looks.
 
@@ -253,18 +260,26 @@ Every move has a reason. Pick the move from what the moment is doing:
 - Combine at most two moves in one shot (`"dolly_in+arc_left"`).
 
 ### Transitions between shots
-- **Within a place: plain cuts** (or `match`). Most cuts in a Reel are plain cuts.
-- **Between places, pick one that fits the story** and put a `whoosh` sound event ~0.1 s before it:
-  - `cut` / `match`: a hard cut, best when shape, movement or screen position carries over
-    (the phone in her hand -> the phone on the counter; the buddy walking left -> keeps walking left).
+- **Within a place: plain cuts** (or `match`). Most cuts in a Reel are plain cuts. A `smash` (a hard
+  cut that lands punched-in with a small kick) belongs here too: the reveal or the twist, on a sound
+  hit (`impact` or `boom`). Once, at most twice, in a Reel.
+- **Between places: always smooth. The picture never jumps from one place to the next.** Both places
+  are really on screen together for a moment, mixed, while both cameras keep moving. Pick the one that
+  fits the story and put a soft `whoosh` sound event ~0.1 s before it:
+  - `blend` (what a `cut`, `match` or `smash` into another place turns into by itself): the next place
+    melts in over half a second as both cameras glide forward. The calm default.
+  - `defocus`: focus melts out and back in: a memory, a change of mood (quiet and premium).
+  - `push`: the camera moves forward into the next place, for "and then" / consequence.
   - `whip_left` / `whip_right`: a fast pan with a motion smear, for energy and "meanwhile".
-  - `push`: the camera rushes forward into the next place, for "and then" / consequence.
-  - `dip`: a short dip through black, for time passing ("a month later").
-  - `defocus`: focus melts out and back in, for a calm change of place or a memory (quiet and
-    premium; good for the realistic styles).
-  - `smash`: a hard cut that lands punched-in and settles with a small kick: the reveal or the
-    twist, on a sound hit (`impact` or `boom`). Once, at most twice, in a Reel.
-  Use at most 2 to 3 flashy transitions (whip, push, smash) in a Reel; the rest are cuts.
+  - `dip`: a soft fade through black, for time passing ("a month later").
+- **Plan the two shots as one move.** Before the change and after it, keep the camera travelling the
+  same way (a `dolly_in` into a `dolly_in`, a `truck_right` into a `whip_right`), and put something of
+  similar shape, brightness or screen position in both (the buddy on the same side of the frame, a
+  doorway into a gate). Avoid a tight face in one shot and a tight face elsewhere in the next: two
+  faces over each other look like ghosts, so leave or arrive on a wide or full shot.
+- Hold the key line or number clear of the change: nothing to read for the first time within ~0.3 s.
+- Each shot next to a change of place is at least ~1.5 s, so the blend has room.
+- Use at most 2 energetic ones (whip, push) in a Reel and do not use the same one every time.
 
 ### Light effects (automatic, a bit of flash without losing clarity)
 `film.py` adds them on the set only, never on the text, and (apart from the hook's one white bang)
@@ -335,14 +350,14 @@ D.finish()                          # after every character and prop is animated
   front view); `frame` left right center auto (subject on a third); `rack=[(t, target)]`;
   `focus=` another focus target; `roll` (dutch); `lens`, `fstop` to override; `screen_y` (where
   the eye line sits, 0.6 = a bit below the middle); `pos=` and `look=` to place the camera exactly
-  (aerials, inserts of a prop); `into` cut match whip_left whip_right dip push defocus smash;
+  (aerials, inserts of a prop); `into` cut match blend whip_left whip_right dip push defocus smash;
   `open` (first shot only) rush drop rise reveal orbit snap none (default: the style's opener);
   `note` (why).
 - `D.flash(t, strength=1)`: a light hit (see Light effects) on the reveal or the payoff.
   A subject can be a Buddy, any object, or a point `(x, y, z)` with `height=`.
 - `D.frame(t)` gives the 1-based frame of a time.
 - `D.finish()` prints the shot list and `FILM_CHECK PASS` or `FAIL: ...`, and writes `film.json`.
-  It fails on: fewer than 2 places on screen, a place under 2 s, a built place never filmed, too few
+  It fails on: fewer than 4 places on screen (3 under 15 s, 2 under 9 s), a place under 2 s, a built place never filmed, too few
   shots for the length, fewer than 3 sizes, a jump cut, a shot under 0.7 s, a static shot over 7 s,
   or a camera turning faster than ~70°/s outside a whip; and for retention: a first shot that is an
   establishing shot or holds over ~4.2 s, three shots in a row of the same size, a shot over 6.5 s,
@@ -361,18 +376,18 @@ follow them on top of this.
 
 - **Cinematic Real**: naturalistic film camera, gentle handheld breathing, shallow depth, OTS and
   eye-level coverage, slow dolly-ins, motivated practical light in every place. Opener `reveal`
-  (a glide past a real foreground object, focus pulling to the face); `defocus` and plain cuts
-  between places; one `smash` at most.
+  (a glide past a real foreground object, focus pulling to the face); `defocus` and `blend`
+  between places; one `smash` at most, inside a place.
 - **Coin Noir**: slower and more deliberate, low angles and hard shadows, long lenses, a dutch tilt
-  allowed once, dips through black between places. Opener `rise` (up out of the wet street or a
+  allowed once, `dip` through black or a slow `blend` between places. Opener `rise` (up out of the wet street or a
   shadow); re-hooks through light (a lamp clicking on, a silhouette on a wall) more than speed,
   on a cut the check counts (a new place, a two-size jump, or a change to a low/high angle).
 - **3D Coin City**: the most energetic: sweeping crane and arc moves over the neon city, low
-  angles, whip transitions between places. Opener `snap` with the coin burst; `smash` on the reveal.
+  angles, `whip`, `push` and `blend` between places. Opener `snap` with the coin burst; `smash` on the reveal.
 - **Retro 90s TV**: a studio camera crew: locked-off pedestal and tilt moves, deep focus, no
   handheld; places are TV sets and studio segments ("live from the street", the news desk, the
-  game-show floor); dips and cuts, no whips. Opener `rush` (a studio crash zoom); `smash` as the
-  vision mixer's hard cut on the reveal.
+  game-show floor); a vision mixer's `blend` and `dip` between them, no whips. Opener `rush` (a studio crash zoom); `smash` as the
+  vision mixer's hard cut on the reveal, inside one set.
 - **3D Coin (web)**: the same rules in Three.js with `reel3d/cine.js` (see `reel3d/DIRECTOR.md`):
   default opener `rush`, the same `open`, `defocus` and `smash` options, retention checks and
   `D.flash(t)` (a lighter bloom, streak and leak; no eye light, no colour split).
@@ -386,7 +401,7 @@ each, and improve anything that looks cheap, repetitive, artificial or weak:
 - Does the energy keep moving (a second look by ~3 s, a re-hook in the middle, a peak, a
   satisfying end), with no stretch that looks the same for long?
 - Does it still look like its own style, and avoid the generic AI look?
-- Are there 2+ places that a viewer would call different locations? Does each change of place
+- Are there about 4 places that a viewer would call different locations? Does each change of place
   follow the story?
 - Does the shot list mix wide, medium and close, with no two neighbouring shots alike?
 - Is every move motivated, smooth and slow enough to read the text? Is the text readable on

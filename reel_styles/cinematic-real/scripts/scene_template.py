@@ -3,8 +3,8 @@ python reels_blender.py run <folder> -- --check 1,150,330,600 --out test
 python reels_blender.py run <folder> -- --start 1 --end 40 --out frames
 python reels_blender.py shots <folder>          the shot list and the film check
 
-Two places and the shots below only show how the helpers are called. They are not default
-content: pick the places and shots from the story (reel_helpers/cinematography/SKILL.md).
+The two places and the shots below only show how the helpers are called (a real Reel has about
+4 places, so the film check of this template fails on that). They are not default content: pick the places and shots from the story (reel_helpers/cinematography/SKILL.md).
 """
 import os, sys
 SKILL = os.environ.get("STYLE_SKILL", os.path.dirname(os.path.abspath(__file__)))

@@ -71,7 +71,7 @@ with D.place("home", exposure=-0.2):
     meera.face(1, eyes="surprised", mouth="wide", brows=10, brow_up=25)
     meera.gesture(F(5.2), "mouth", "right")
 
-# --- SHOTS: hard cuts every 1-2.5 s, every shot moves; about one in four is a big reveal ---
+# --- SHOTS: hard cuts every 1-2.5 s inside a place, a smooth change into another; every shot moves; about one in four is a big reveal ---
 # The opening shot: a vehicle is framed on the spot where it stops, so it skids INTO the composition;
 # a runner is tracked ("track") so whatever chases or passes them stays in frame.
 if OPEN == "vehicle":
@@ -80,7 +80,7 @@ else:
     D.shot(0.0, 2.0, "lane", fino, size="wide", angle="low", move="track+arc_left", amount=1.2, frame="right")  # room behind him for the chaser
 D.shot(2.0, 3.6, "lane", fino, size="medium", angle="eye", move="dolly_in")
 D.shot(3.6, 5.0, "lane", fino, size="close", angle="low", move="truck_right")
-D.shot(5.0, 7.0, "home", meera, size="medium", angle="eye", move="dolly_out", amount=1.4)
+D.shot(5.0, 7.0, "home", meera, size="medium", angle="eye", move="dolly_out", amount=1.4, into="blend")
 inked.ready(FRAMES)            # before D.finish(): cameras follow the cutouts
 D.finish()
 inked.finish(D, FRAMES)         # after D.finish(): cutouts face the camera filming them

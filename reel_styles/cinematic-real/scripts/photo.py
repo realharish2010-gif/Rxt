@@ -64,6 +64,7 @@ def look(exposure=0.0, warmth=0.0, contrast="AgX - Medium High Contrast", sat=0.
         return a
 
     render.GRADE, render.FINISH, render.AIR = grade, finish, _beams
+    render.MAX_SECONDS = 80
     for k, (d, y, _) in list(film.SIZES.items()):               # a phone or a 24 mm lens in daylight: mostly sharp
         film.SIZES[k] = (d, y, {"establishing": 11.0, "wide": 8.0, "full": 7.0, "medium": 5.6, "close": 4.0}.get(k, 2.8))
     film.EYELIGHT_W = 9.0 * face              # the character takes the room's own light
@@ -161,7 +162,9 @@ def _blockers(S, dg):
            and not (o.material_slots and o.material_slots[0].material and o.material_slots[0].material.name.startswith("sl_pane"))]
     live = [o for o in obs if moves(o)]; still = [o for o in obs if not moves(o)]; key = (len(still), still[0].name if still else "")
     if key not in _STILL:
-        _STILL.clear(); _STILL[key] = _tree(still, dg)
+        while len(_STILL) > 3:                                  # a blend shows two places: keep both
+            _STILL.pop(next(iter(_STILL)))
+        _STILL[key] = _tree(still, dg)
     return [t for t in (_STILL[key], _tree(live, dg)) if t]
 
 

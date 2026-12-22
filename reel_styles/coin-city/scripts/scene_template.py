@@ -3,8 +3,8 @@ python reels_blender.py run <folder> -- --check 1,150,330,600 --out test
 python reels_blender.py run <folder> -- --start 1 --end 40 --out frames
 python reels_blender.py shots <folder>          the shot list and the film check
 
-Two places and the shots below only show how the helpers are called. They are not default
-content: pick the places and shots from the story (reel_helpers/cinematography/SKILL.md).
+The two places and the shots below only show how the helpers are called (a real Reel has about
+4 places, so the film check of this template fails on that). They are not default content: pick the places and shots from the story (reel_helpers/cinematography/SKILL.md).
 The tower, counter and confetti only show how the helpers are called; use them only when
 the story and genre ask.
 """
@@ -61,7 +61,7 @@ with D.place("rooftop"):
 D.shot(0.0, 3.0, "street", b1, size="full", angle="low", move="dolly_in", open="snap")
 D.shot(3.0, 6.0, "street", b1, size="wide", angle="high", move="crane_down", frame="left")
 D.shot(6.0, 10.0, "street", b1, size="close", move="arc_right")
-D.shot(10.0, 14.0, "rooftop", b2, size="establishing", angle="high", move="crane_down", into="whip_right")
+D.shot(10.0, 14.0, "rooftop", b2, size="establishing", angle="high", move="crane_down", into="whip_right")   # every change of place is smooth
 D.shot(14.0, 17.0, "rooftop", b2, size="medium", angle="low", move="dolly_in")
 D.shot(17.0, 20.0, "rooftop", b2, size="close", move="static", frame="center", into="smash")   # the reveal lands punched in
 D.punch(16.0)
