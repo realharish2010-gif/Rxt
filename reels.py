@@ -42,7 +42,12 @@ DEFAULTS = {
     # directs, past 100% the Reel slot posts a carousel until older runs drop out of the 7 days
     "claude_weekly_budget_usd": 50,
     "claude_max_turns": 200,
-    "claude_minutes": 60,  # time Claude gets to direct one Reel before the slot falls back
+    # Harish (2026-12-22): 3 hours to direct one Reel (60 minutes was too short for the photo-real
+    # styles). GitHub stops any job at 6 hours, so directing, a second try included, must end
+    # claude_total_minutes after it began: rendering (blender_render_minutes) and posting come after.
+    # Raising either needs timeout-minutes in calendar.yml and reserve.yml checked too.
+    "claude_minutes": 180,
+    "claude_total_minutes": 210,
     "motion_blur": 3,  # sub-frames averaged per video frame (1 = off); smoother motion, slower render
     # rendering in parallel (Harish, 2026-12-02; reels3d.render, render_farm.py): this many GitHub
     # machines share the frames (1 = only the calendar run's own), each running this many browsers
@@ -69,7 +74,7 @@ DEFAULTS = {
     # finished Reels kept ready for a slot whose own Reel can't be made (Harish, 2026-12-22; reserve.py)
     "reserve": 3,
     "reserve_budget_share": .9,  # no spare is started once this much of the week's Claude budget is used
-    "lead_minutes": 90,  # Reel slot runs start this early so the Reel is ready at the planned time
+    "lead_minutes": 180,  # Reel slot runs start this early so the Reel is ready at the planned time (90 until 2026-12-22)
 }
 
 def settings():

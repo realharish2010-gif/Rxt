@@ -7,6 +7,7 @@ on time instead, through `workflow_dispatch` with `timer=true`:
 | When (UTC) | India time | Starts |
 |---|---|---|
 | `7,37 1-4,6-9,13-16 * * *` | every 30 min, 06:37-10:07, 11:37-15:07, 18:37-22:07 | calendar.yml |
+| `7,37 0,5,10-12,23 * * *` | every 30 min, 04:37-06:07, 10:37-11:07, 15:37-18:07 (Reel slots start 3 hours early) | calendar.yml |
 | `27 17 * * *` | 22:57 daily | health.yml |
 | `17 0 * * MON` | Monday 05:47 | weekly.yml |
 
@@ -21,10 +22,15 @@ talks to Instagram and never posts by itself.
 3. **Settings → Variables and Secrets → Add**: type *Secret*, name `GITHUB_TOKEN`, value = a
    fine-grained GitHub token with **Actions: Read and write** on the Rxt repo. The dashboard's
    token already has that, so you can paste the same one.
-4. **Settings → Trigger events → Add → Cron Triggers**, and add the three expressions from the
+4. **Settings → Trigger events → Add → Cron Triggers**, and add the four expressions from the
    table above, one at a time.
 
 Or from this folder with the CLI: `npx wrangler deploy`, then `npx wrangler secret put GITHUB_TOKEN`.
+
+## Update it (when `worker.js` or the table changes)
+
+**Edit code**, replace everything with the new `worker.js`, Deploy, then add any new expression from the
+table under **Settings → Trigger events**. An expression that isn't in `worker.js` starts nothing.
 
 ## Check it works
 

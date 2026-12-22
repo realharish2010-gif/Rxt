@@ -12,6 +12,8 @@ on:
     - cron: "7,37 1-4 * * *"    # 06:37 to 10:07 IST, morning slot
     - cron: "7,37 6-9 * * *"    # 11:37 to 15:07 IST, midday slot
     - cron: "7,37 13-16 * * *"  # 18:37 to 22:07 IST, evening slot
+    # Reel slots start 3 hours before their planned time (reels.lead_minutes): 04:37 to 06:07, 10:37 to 11:07, 15:37 to 18:07 IST
+    - cron: "7,37 0,5,10-12,23 * * *"
   workflow_dispatch:
     inputs:
       slot:
@@ -99,7 +101,9 @@ jobs:
     needs: gate
     if: needs.gate.outputs.go != 'false'
     runs-on: ubuntu-latest
-    timeout-minutes: 180  # a Claude-directed 3D Reel: up to ~60 min to write (x2 if blocked) + render (~15-25 min with helper machines)
+    # GitHub's own limit is 360. A Claude-directed Reel: up to 210 min to write, second try included
+    # (reels.claude_total_minutes), up to 110 to render (usually 30-75), then posting
+    timeout-minutes: 355
     concurrency:
       group: carousel
       cancel-in-progress: false

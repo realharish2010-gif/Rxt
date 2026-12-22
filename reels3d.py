@@ -813,9 +813,28 @@ def claude_available():
     return bool(os.environ.get("CLAUDE_CODE_OAUTH_TOKEN") or os.environ.get("ANTHROPIC_API_KEY")) and shutil.which("claude")
 
 
-def direct(outdir, chosen, history, remake=None, feedback="", model="", minutes=None):
+def unfinished(outdir, scene_name):
+    """What an earlier try left in the folder that is worth continuing: the names of its files."""
+    return [n for n in (scene_name, "meta.json") if (pathlib.Path(outdir) / n).exists()]
+
+
+def continue_block(rel, scene_name, minutes):
+    """Goes in front of the second session's prompt: finish the first one's Reel, don't start over
+    (Harish, 2026-12-22)."""
+    return f"""CONTINUE AN UNFINISHED REEL. An earlier session began this Reel and stopped before it was done. Its files
+are in {rel}/: {scene_name}, meta.json, critique.md and stills/ (whichever exist). You have {minutes:.0f} minutes in
+all, so finish it and do not start over. This wins over the steps below where they differ:
+- Read what is there first and look at the latest stills. Keep the idea, story, words, places and shots.
+- Do only what is missing or broken: write the parts not written yet, then fix what the end of the brief, the
+  checks or the stills show is wrong. Do not redo parts that already work.
+- Keep {scene_name} and meta.json complete and working after every change, and stop once the checks pass.
+
+"""
+
+
+def direct(outdir, chosen, history, remake=None, feedback="", model="", minutes=None, resume=False):
     """Claude Code (with `model`) writes outdir/scene.js + meta.json, previewing and fixing it
-    itself. Returns meta or None."""
+    itself. resume = an earlier try's files are there: finish those. Returns meta or None."""
     s = settings()
     outdir = pathlib.Path(outdir).resolve()
     outdir.mkdir(parents=True, exist_ok=True)
@@ -830,6 +849,8 @@ needed), and keep fixing. Before you finish, do the critic pass in DIRECTOR.md (
 viewer"): run `python reels3d.py review {rel}/scene.js`, compare it with the reference Reels in
 reel3d/reference/, write {rel}/critique.md, and fix until every score is 8 or more. Do not render
 the final video and do not touch any other file."""
+    if resume:
+        prompt = continue_block(rel, "scene.js", minutes or s.get("claude_minutes", 35)) + prompt
     cmd = ["claude", "-p", prompt, "--output-format", "json", "--max-turns", str(s.get("claude_max_turns", 80)),
            "--permission-mode", "acceptEdits",
            "--allowedTools", "Read,Write,Edit,Glob,Grep,Bash(python reels3d.py stills:*),Bash(python3 reels3d.py stills:*),Bash(python reels3d.py review:*),Bash(python3 reels3d.py review:*),Bash(ls:*),Bash(cat:*)"]
@@ -931,7 +952,7 @@ def build(history, chosen, ask, outdir, remake=None, director=None, scene_name="
     outdir.mkdir(parents=True, exist_ok=True)
     if chosen.get("genre"):  # the music library matches tracks to the genre
         (outdir / "genre.json").write_text(json.dumps({"genre": chosen["genre"]["id"]}) + "\n")
-    feedback = ""
+    feedback, resume = "", False
     start = time.time()
     for attempt, model in enumerate([first, light]):
         minutes = s.get("claude_minutes", 35)
@@ -939,17 +960,17 @@ def build(history, chosen, ask, outdir, remake=None, director=None, scene_name="
             print("::warning::Claude's usage limit is used up, so the second model can't try either")
             break
         if attempt:
-            # stay inside the workflow's 180-minute limit: second try only in the first 75 minutes,
-            # and at most 45 minutes of directing, leaving time to render
-            if time.time() - start > 75 * 60:
+            # all directing ends claude_total_minutes after it began, so the job still has time to
+            # render and post before GitHub's 6-hour limit
+            minutes = min(minutes, s.get("claude_total_minutes", 80) - (time.time() - start) / 60)
+            if minutes < 15:
                 print("::warning::No time left for a second try")
                 break
-            minutes = min(minutes, 45)
-            print(f"::notice::Trying again with {model or 'the default model'}")
-            if (outdir / scene_name).exists():
-                feedback += (f"\n\nAn earlier attempt left {scene_name} and meta.json in the folder. Keep what is "
-                             "good, fix what is not, and make sure both files are complete.")
-        meta = director(outdir, chosen, history, remake, feedback, model=model, minutes=minutes)
+            left = unfinished(outdir, scene_name)
+            print(f"::notice::Trying again with {model or 'the default model'} for up to {minutes:.0f} minutes"
+                  + (f", continuing the unfinished Reel ({', '.join(left)})" if left else ""))
+            resume = bool(left)
+        meta = director(outdir, chosen, history, remake, feedback, model=model, minutes=minutes, resume=resume)
         if not meta:
             continue
         script = as_script(meta)
@@ -971,7 +992,7 @@ def build(history, chosen, ask, outdir, remake=None, director=None, scene_name="
                             f"update {scene_name} and meta.json:\n" + "\n".join(f"- {p}" for p in problems))
                 continue
         try:
-            late = time.time() - start > 100 * 60  # short on time: skip motion blur (3x faster render)
+            late = time.time() - start > 200 * 60  # short on time: skip motion blur (3x faster render)
             info = renderer(outdir, late)
         except Exception as e:
             print(f"::warning::The scene would not render ({e})")

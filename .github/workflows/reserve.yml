@@ -16,7 +16,7 @@ concurrency:
 jobs:
   spare:
     runs-on: ubuntu-latest
-    timeout-minutes: 180
+    timeout-minutes: 355  # as in calendar.yml
     steps:
       - uses: actions/checkout@v4
         with:
