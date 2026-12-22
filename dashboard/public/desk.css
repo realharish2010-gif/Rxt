@@ -780,6 +780,7 @@ body.app .desk-find:focus-visible { outline: 2px solid var(--gold); outline-offs
 @media (pointer: coarse) { body.app .desk-find { width: 40px; height: 40px; } }
 @media print { .desk-find { display: none !important; } }
 body.app .find-in { flex: 1 1 220px; max-width: 340px; }
+@media (min-width: 901px) { body.app .find-in { height: 38px; } }
 body.app .post-nav { gap: 8px; align-items: center; margin: 0 44px 16px 0; }
 body.app .q-forget { margin-left: 10px; font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--muted); }
 body.app .q-drop.over { border-color: var(--accent); background: var(--accent-soft); }
@@ -817,4 +818,5 @@ html[data-desk="light"] .find-list a i { color: var(--gold-text); }
   .find-list a > span, .find-list a > small { grid-column: 2; }
   .find-list a small { overflow: hidden; text-overflow: ellipsis; }
   .find-list a small:empty { display: none; }
+  .find-list a:has(small:empty) > span { grid-row: 1 / span 2; }
 }
