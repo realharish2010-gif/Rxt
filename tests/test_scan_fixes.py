@@ -16,6 +16,7 @@ import learning  # noqa: E402
 import main  # noqa: E402
 import reels  # noqa: E402
 import reels3d  # noqa: E402
+import reels_blender  # noqa: E402
 import slots  # noqa: E402
 import weekly  # noqa: E402
 from intel import collect, content, store, tags  # noqa: E402
@@ -299,6 +300,18 @@ class TaggingTriesTest(unittest.TestCase):
         for _ in range(3):
             learning.tag_missing(posts, ask)
         self.assertEqual(ask.call_count, 2)
+
+
+class SceneSecretsTest(unittest.TestCase):
+    """Bug 14: the music key stays out of the scene code's reach, like every other key."""
+
+    def test_music_key_is_hidden(self):
+        with mock.patch.object(reels_blender, "style_of", return_value={"id": "x", "dir": pathlib.Path("/none")}), \
+                mock.patch("styles.helpers_for", return_value=[]), \
+                mock.patch.dict(os.environ, {"MUSIC_KEY": "k", "KEEP_ME": "1"}):
+            env = reels_blender.scene_env("f")
+        self.assertNotIn("MUSIC_KEY", env)
+        self.assertEqual(env["KEEP_ME"], "1")
 
 
 if __name__ == "__main__":

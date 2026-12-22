@@ -99,7 +99,7 @@ def style_of(folder):
 # Scene code comes from style skills (anyone with style access can add one) and from Claude, so it
 # runs without the job's credentials: no GitHub, Claude, Gemini or Instagram tokens.
 SECRET_ENV = ("GH_TOKEN", "GITHUB_TOKEN", "CLAUDE_CODE_OAUTH_TOKEN", "ANTHROPIC_API_KEY", "GEMINI_API_KEY",
-              "IG_TOKEN", "IG_USER_ID", "PEXELS_API_KEY", "PIXABAY_API_KEY", "ACTIONS_RUNTIME_TOKEN",
+              "IG_TOKEN", "IG_USER_ID", "PEXELS_API_KEY", "PIXABAY_API_KEY", "MUSIC_KEY", "ACTIONS_RUNTIME_TOKEN",
               "ACTIONS_ID_TOKEN_REQUEST_TOKEN", "ACTIONS_ID_TOKEN_REQUEST_URL")
 
 
