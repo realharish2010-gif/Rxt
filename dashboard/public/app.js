@@ -2696,7 +2696,7 @@
         <select id="f-type" aria-label="Content type">${opt("type", "", "All content types")}${types.map((t) => opt("type", t, t)).join("")}</select>
         <select id="f-slot" aria-label="Slot">${opt("slot", "", "All slots")}${Object.keys(o.schedule.slots || {}).map((x) => opt("slot", x, x)).join("")}</select>
         <select id="f-sort" aria-label="Order">${Object.entries(SORTS).map(([k, [l]]) => opt("sort", k, l)).join("")}</select>
-        <input type="search" id="f-q" class="find-in" placeholder="Search topics and captions" aria-label="Search posts" value="${esc(ui.q)}" autocomplete="off" spellcheck="false">
+        <input type="text" enterkeyhint="search" id="f-q" class="find-in" placeholder="Search topics and captions" aria-label="Search posts" value="${esc(ui.q)}" autocomplete="off" spellcheck="false">
         <span class="muted small" id="found" role="status"></span>
       </div>
       <div class="post-grid" id="grid"></div><div id="grid-end"></div>`);
@@ -2795,7 +2795,7 @@
         ${!m.measured ? metricRows(m.live, "Live numbers") : ""}
         ${!m.measured && !m.live && !p.draft ? '<p class="muted small" style="margin-top:12px">Numbers appear here 3 days after posting, when the bot measures each post.</p>' : ""}
         ${reasons}
-        ${p.caption ? `<div class="row" style="margin-top:14px;justify-content:space-between"><h3>Caption</h3><button class="btn btn-ghost btn-sm" id="copy-cap">Copy</button></div><div class="caption">${esc(p.caption)}</div>` : ""}
+        ${p.caption ? `<div class="row" style="margin:14px 0 8px;justify-content:space-between"><h3>Caption</h3><button class="btn btn-ghost btn-sm" id="copy-cap">Copy</button></div><div class="caption">${esc(p.caption)}</div>` : ""}
         ${isReel ? `<div class="row" style="margin-top:16px"><button class="btn btn-ghost btn-sm" id="reel-download">Download Reel</button><span class="muted small">MP4, to post it on Instagram yourself${p.draft ? " (then press Mark as posted on the Overview)" : ""}</span></div>` : ""}
         ${isReel && canPost() && p.folder && /^\d{4}-\d{2}-\d{2}_\d{6}$/.test(p.folder) && !p.reel_style ? `<div class="row" style="margin-top:16px"><button class="btn btn-ghost btn-sm" id="restyle">Remake in another style</button><span class="muted small">Same story and words, new look${p.reel_visual_style ? ` (this one: ${esc(styleName(p.reel_visual_style))})` : ""}</span></div>` : ""}
         ${onPublish ? `<div class="row" style="margin-top:16px"><button class="btn" id="approve">Approve and publish</button><span class="muted small">Check every slide${isReel ? " and the Reel" : ""} and the caption first.</span></div>` : ""}
@@ -3264,7 +3264,7 @@
     const first = await api("/api/audit");
     v.show(`<div class="page-head"><div><h1>Who did <em>what</em></h1><p class="muted">Who signed in and what they did from this dashboard. Kept for a year.</p></div></div>
       <div class="filters"><select id="au-who" aria-label="Person"><option value="">Everyone</option></select>
-        <input type="search" id="au-q" class="find-in" placeholder="Search people and actions" aria-label="Search the log" autocomplete="off" spellcheck="false"></div>
+        <input type="text" enterkeyhint="search" id="au-q" class="find-in" placeholder="Search people and actions" aria-label="Search the log" autocomplete="off" spellcheck="false"></div>
       <div class="card"><div id="audit"></div><div id="more" style="margin-top:10px"></div></div>`);
     const rows = [];
     const draw = () => {
