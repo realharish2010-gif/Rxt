@@ -139,10 +139,17 @@ def to_facebook(post, video):
                                               "file_size": str(video.stat().st_size),
                                               "Content-Type": "application/octet-stream"},
                                 data=f, timeout=600), "uploading the video")
-    _fb_check(requests.post(f"{GRAPH}/{page}/video_reels",
-                            data={"upload_phase": "finish", "video_id": vid, "video_state": "PUBLISHED",
-                                  "description": post.get("caption", ""), "access_token": token},
-                            timeout=60), "publishing the Reel", vid)
+    import ai_label
+    finish = {"upload_phase": "finish", "video_id": vid, "video_state": "PUBLISHED",
+              "description": post.get("caption", ""), "access_token": token}
+    if ai_label.wanted(post):
+        finish[ai_label.FIELD] = "true"
+    r = requests.post(f"{GRAPH}/{page}/video_reels", data=finish, timeout=60)
+    if not r.ok and finish.get(ai_label.FIELD) and ai_label.refused(r.text):
+        print(f"::warning::Facebook did not take the AI label, posting without it: {r.text[:300]}")
+        finish.pop(ai_label.FIELD)
+        r = requests.post(f"{GRAPH}/{page}/video_reels", data=finish, timeout=60)
+    _fb_check(r, "publishing the Reel", vid)
     for _ in range(30):  # Facebook processes the video after "finish"; usually under 2 minutes
         try:
             st = requests.get(f"{GRAPH}/{vid}", params={"fields": "status"},

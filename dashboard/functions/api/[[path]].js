@@ -133,13 +133,14 @@ const routes = {
 
   // Everything the home page needs in one call.
   "GET /api/overview": async ({ env }) => {
-    const [config, published, latest, autoPublish, reelModel, reelLength, reserve, cal, pub, weekly, health, alertList, queue, slotPlan, reelStyle, postFacebook, postYoutube] = await Promise.all([
+    const [config, published, latest, autoPublish, reelModel, reelLength, aiLabel, reserve, cal, pub, weekly, health, alertList, queue, slotPlan, reelStyle, postFacebook, postYoutube] = await Promise.all([
       file(env, "config.json", { json: true, fallback: {} }),
       file(env, "posts/published.json", { json: true, fallback: [] }),
       file(env, "posts/latest.json", { json: true, fallback: null }),
       variable(env, "AUTO_PUBLISH"),
       variable(env, "REEL_MODEL").catch(() => null),
       variable(env, "REEL_LENGTH").catch(() => null),
+      variable(env, "AI_LABEL").catch(() => undefined), // undefined = could not read; null = never set (on)
       file(env, "queue/reserve.json", { json: true, fallback: [] }).catch(() => []),
       runs(env, "calendar", 20),
       runs(env, "publish", 8),
@@ -160,6 +161,7 @@ const routes = {
       published, latest: latest && slimLatest(latest), autoPublish: autoPublish === "true", autoPublishRaw: autoPublish,
       reelModel: reelModel === "sonnet" ? "sonnet" : "opus",
       reelLength: String(reelLength || config.reels?.length || "").trim().toLowerCase() === "short" ? "short" : "long",
+      aiLabel: { on: String(aiLabel ?? "").trim().toLowerCase() !== "false", unknown: aiLabel === undefined },
       spareReels: { ready: spareReady(reserve), of: config.reels?.reserve ?? 3 },
       runs: [...cal, ...pub, ...weekly, ...health].sort((a, b) => b.created_at.localeCompare(a.created_at)),
       liveEnabled: liveEnabled(env), repo: repo(env), branch: branch(env),
@@ -978,6 +980,16 @@ const routes = {
     return json({ ok: true, reelLength: length });
   },
 
+  // Meta's AI label on Reels with the AI voice (ai_label.py), repo variable AI_LABEL; on unless "false"
+  "POST /api/ailabel": async ({ env, request, session }) => {
+    if (!can.admin(session)) throw new HttpError(403, "only admins can change the AI label");
+    const { enabled } = await body(request);
+    if (typeof enabled !== "boolean") throw new HttpError(400, "enabled must be true or false");
+    await setVariable(env, "AI_LABEL", enabled ? "true" : "false");
+    await record(env, session, enabled ? "switched on the AI label" : "switched off the AI label");
+    return json({ ok: true, enabled });
+  },
+
   // also post each Reel to Facebook or YouTube Shorts (crosspost.py), repo variables POST_FACEBOOK
   // and POST_YOUTUBE; off unless switched on here (Harish, 2026-12-15)
   "POST /api/crosspost": async ({ env, request, session }) => {
@@ -1026,7 +1038,7 @@ function publicSession(s) {
 
 // what the bot logs with each post in posts/published.json (main.log_published: "hook" + learning.TAGS)
 const LOG_TAGS = ["hook", "content_type", "hook_style", "topic_area", "angle", "promo_angle", "trend", "slot", "post_time", "local_day",
-  "format", "remake_of", "reel_idea", "sequel_of", "follow_up_of", "genre_turn", "reel_length", "hook_mark", "spare", "reel_genre", "reel_visual_style", "reel_style_by", "restyle_of", "reel_style",
+  "format", "remake_of", "reel_idea", "sequel_of", "follow_up_of", "genre_turn", "reel_length", "hook_mark", "spare", "ai_label", "reel_genre", "reel_visual_style", "reel_style_by", "restyle_of", "reel_style",
   "reel_engine", "reel_director", "reel_format", "source", "trial"];
 
 function slimLatest(l) {
