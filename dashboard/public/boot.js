@@ -25,6 +25,12 @@
     // the 3D capsule comes last, once the page is up; its still picture stands in until then
     var net = navigator.connection;
     if ((net && net.saveData) || (navigator.deviceMemory && navigator.deviceMemory <= 2)) return;
+    // no 3D drawing on this device: keep the still picture and skip the download
+    try {
+      var gl = document.createElement("canvas").getContext("webgl2");
+      if (!gl) return;
+      var lose = gl.getExtension("WEBGL_lose_context"); if (lose) lose.loseContext();
+    } catch (e) { return; }
     var go = function () { setTimeout(function () { if (body.classList.contains("landing")) add("/hero3d.js", true); }, 350); };
     if (document.readyState === "complete") go(); else window.addEventListener("load", go, { once: true });
   };
