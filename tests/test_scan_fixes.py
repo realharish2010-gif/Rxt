@@ -14,6 +14,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
 
 import learning  # noqa: E402
 import main  # noqa: E402
+import queued  # noqa: E402
 import reels  # noqa: E402
 import reels3d  # noqa: E402
 import reels_blender  # noqa: E402
@@ -312,6 +313,37 @@ class SceneSecretsTest(unittest.TestCase):
             env = reels_blender.scene_env("f")
         self.assertNotIn("MUSIC_KEY", env)
         self.assertEqual(env["KEEP_ME"], "1")
+
+
+class QueuePruneTest(unittest.TestCase):
+    """Bug 17: a broken queue.json must never lead to waiting uploads being deleted."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        root = pathlib.Path(self.tmp.name)
+        self.queue, self.media = root / "queue" / "queue.json", root / "queue" / "media"
+        for name in ("waiting", "gone"):
+            (self.media / name).mkdir(parents=True)
+        for k, v in {"ROOT": root, "QUEUE": self.queue, "MEDIA": self.media, "USED": root / "queue" / "used.json"}.items():
+            p = mock.patch.object(queued, k, v)
+            p.start()
+            self.addCleanup(p.stop)
+
+    def left(self):
+        queued.prune("2026-12-22")
+        return sorted(d.name for d in self.media.iterdir())
+
+    def test_unreadable_list_deletes_nothing(self):
+        for text in ('[{"id": "waiting"},', "", "{}"):
+            self.queue.write_text(text)
+            self.assertEqual(self.left(), ["gone", "waiting"], text)
+        self.queue.unlink()
+        self.assertEqual(self.left(), ["gone", "waiting"])
+
+    def test_good_list_still_clears_what_is_no_longer_queued(self):
+        self.queue.write_text(json.dumps([{"id": "waiting", "kind": "reel"}]))
+        self.assertEqual(self.left(), ["waiting"])
 
 
 if __name__ == "__main__":
