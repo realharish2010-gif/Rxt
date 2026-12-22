@@ -648,7 +648,7 @@
     Promise.resolve().then(() => pages[current](v)).then(() => {
       if (seq !== routeSeq) return;
       seen();
-      if (opened) document.dispatchEvent(new Event("rxt:page"));   // and again for the parts a page fills in after its first picture
+      if (opened || page.classList.contains("below")) document.dispatchEvent(new Event("rxt:page"));   // and again for the parts a page fills in after its first picture
       if (!soft) page.focus({ preventScroll: true });
       if (!intelReady) setTimeout(() => loadIntel().catch(() => {}), 2500);   // the other pages' code, once this one is up
       window.rxtParts?.desk3d();
@@ -937,7 +937,7 @@
     return `<div class="run" data-run="${r.id}">
       ${l.badge}
       <div><div class="title">${esc(l.wf)}${l.quick ? ' <span class="muted small">no post due</span>' : ""}</div>
-      <div class="sub">${esc(fmtDate(r.created_at))} ${tzLabel()} · ${esc(l.how)}${r.status !== "completed" ? ` · ${spell((Date.now() - Date.parse(r.started_at || r.created_at)) / 60e3)} so far` : l.secs ? ` · ${Math.max(1, Math.round(l.secs / 60))} min` : ""}</div>
+      <div class="sub">${esc(fmtDate(r.created_at))} ${tzLabel()} · ${esc(l.how)}${r.status !== "completed" ? ` · ${spell((Date.now() - Date.parse(r.started_at || r.created_at)) / 60e3)}` : l.secs ? ` · ${Math.max(1, Math.round(l.secs / 60))} min` : ""}</div>
       <div class="run-steps"></div></div>
       <div class="row"><button class="btn btn-ghost btn-sm" data-steps="${r.id}" aria-expanded="${openSteps.has(String(r.id))}">Steps</button><a class="btn btn-ghost btn-sm" href="${esc(r.url)}" target="_blank" rel="noopener">GitHub</a></div>
     </div>`;
