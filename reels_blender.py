@@ -443,9 +443,9 @@ def recent_sets(style_ids, n=8, skip=None):
     return out
 
 
-def direct(outdir, chosen, history, remake=None, feedback="", model="", minutes=None):
-    """Claude Code (with `model`) writes outdir/meta.json + scene.py in the chosen style,
-    previewing and fixing it itself. Returns meta or None."""
+def direct(outdir, chosen, history, remake=None, feedback="", model="", minutes=None, resume=False):
+    """Claude Code (with `model`) writes outdir/meta.json + scene.py in the chosen style, previewing
+    and fixing it itself. resume = an earlier try's files are there: finish those. Returns meta or None."""
     import reels3d
     import styles
     s = reels3d.settings()
@@ -482,6 +482,8 @@ Make visuals look better.
    30-60 s a frame on CPU): preview a few frames at a time and leave time for the critic pass.
    Before you finish, write {rel}/critique.md (the "watch it like a viewer" pass) and fix until it passes.
 Do not render the full video and do not change any file outside {rel}/."""
+    if resume:
+        prompt = reels3d.continue_block(rel, "scene.py", minutes or s.get("claude_minutes", 35)) + prompt
     cmd = ["claude", "-p", prompt, "--output-format", "json", "--max-turns", str(s.get("claude_max_turns", 80)),
            "--permission-mode", "acceptEdits",
            "--allowedTools", "Read,Write,Edit,Glob,Grep,Bash(python reels_blender.py stills:*),Bash(python3 reels_blender.py stills:*),"

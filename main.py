@@ -1058,7 +1058,7 @@ def preview(names=None):
         print("Rendered", t, "->", out)
 
 
-def wait_for_post_time(max_minutes=150):
+def wait_for_post_time(max_minutes=240):  # more than reels.lead_minutes, or an early Reel posts at once
     """Clock-started runs that finished early (Reel slots start ahead of time) hold the post
     until its planned time, so the post goes out when the calendar said it would."""
     if not slots.timed_run():

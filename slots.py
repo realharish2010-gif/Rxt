@@ -322,11 +322,11 @@ def due(now=None, wanted=None, manual=False, force=False, auto_publish=True):
     if len(today) >= s["max_per_day"] and not force:
         return None, None, f"already {len(today)} posts today (max {s['max_per_day']})"
     last_at = last_post_at()
-    if last_at and not force:
-        gap = now - last_at
-        if gap < dt.timedelta(minutes=s["min_gap_minutes"]):
-            return None, None, (f"last post was {int(gap.total_seconds() // 60)} min ago; "
-                                f"waiting for the {s['min_gap_minutes']} min gap")
+    gap = dt.timedelta(minutes=s["min_gap_minutes"])
+    waiting_gap = (f"last post was {int((now - last_at).total_seconds() // 60)} min ago; "
+                   f"waiting for the {s['min_gap_minutes']} min gap") if last_at and not force and now - last_at < gap else ""
+    if waiting_gap and manual:  # a person's run posts as soon as it is made
+        return None, None, waiting_gap
 
     rows = [r for r in rows if not r.get("off")]
     for r in rows:
@@ -335,16 +335,22 @@ def due(now=None, wanted=None, manual=False, force=False, auto_publish=True):
         start, end = at(day, r["time"]), at(day, r["window_end"])
         lead = lead_minutes(r["slot"], day)
         if lead:  # slow posts (Claude-made Reels) start early and wait for their time before posting
-            start = max(at(day, s["slots"][r["slot"]]["window"][0]), start - dt.timedelta(minutes=lead))
+            # (before the slot's window opens too: only the post itself has to fall inside it)
+            start -= dt.timedelta(minutes=lead)
         if start <= now < end and r["slot"] == blocked:
             return None, None, (f"Instagram blocked the {blocked} post at "
                                 f"{dt.datetime.fromisoformat(last['blocked']['at']).astimezone(tz()):%H:%M}, "
                                 "so this slot is not retried today (the next slot tries again)")
         if start <= now < end:
+            # an early start posts at the planned time, so that is what the gap is counted to
+            if waiting_gap and max(now, at(day, r["time"])) - last_at < gap:
+                return None, None, waiting_gap
             late = int((now - at(day, r["time"])).total_seconds() // 60)
             return r["slot"], r["time"], (f"{r['slot']} slot planned for {r['time']} ({r['why']})"
                                           + (f", running {late} min after" if late >= 5 else "")
                                           + (f", starting {-late} min early so the Reel is ready" if late < 0 else ""))
+    if waiting_gap:
+        return None, None, waiting_gap
     if manual:  # a person pressed Run: post the next open slot early
         for r in rows:
             if r["slot"] not in done and r["slot"] not in (waiting, blocked) and now < at(day, r["window_end"]):
@@ -356,10 +362,11 @@ def due(now=None, wanted=None, manual=False, force=False, auto_publish=True):
 
 
 def lead_minutes(slot, day=None):
-    """How early a slot's run starts: Reel slots made by Claude take over an hour to direct and
-    render, so they start up to reels.lead_minutes before the planned time (never before the
-    slot's window opens) and `main.py wait` holds the post until the planned time. A Reel slot
-    is one the day's plan gives a Reel, or an "auto" slot listed in config reels.slots."""
+    """How early a slot's run starts: Reel slots made by Claude take hours to direct and render,
+    so they start reels.lead_minutes before the planned time (often before the slot's window
+    opens) and `main.py wait` holds the post until the planned time. A Reel slot is one the
+    day's plan gives a Reel, or an "auto" slot listed in config reels.slots. A slot with one of
+    our own uploads queued has nothing to make, so it starts on time."""
     try:
         import reels
         r = reels.settings()
@@ -368,6 +375,9 @@ def lead_minutes(slot, day=None):
         if r.get("enabled") and r.get("style") == "claude3d" and reel_slot:
             import claude_limit
             if claude_limit.blocked_until():  # no Reel can be made, so no early start (fix 2, 2026-12-19)
+                return 0
+            import queued
+            if queued.due(slot, day or local_day(), 0, 1):
                 return 0
             return int(r.get("lead_minutes", 0))
     except Exception:

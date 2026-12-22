@@ -24,7 +24,7 @@ import sys
 ROOT = pathlib.Path(__file__).parent
 FILE = ROOT / "queue" / "reserve.json"
 KEEP_DAYS = 25  # the artifact goes after 30
-NIGHT = (23, 4)  # a scheduled run may start one from 23:00 to 04:00 India time: it can take 3 hours
+NIGHT = (23, 4)  # a scheduled run may start one from 23:00 to 04:00 India time: it can take 5 hours
 
 
 def _now():

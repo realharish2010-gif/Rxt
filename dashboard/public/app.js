@@ -893,7 +893,7 @@
       const picked = plan[out.slot] || { format: "auto", type: "auto" };
       const autoReel = picked.format === "reel" || (picked.format === "auto" && (reelCfg.slots || []).includes(out.slot));
       if (usesOurs) { /* nothing is made, the upload is posted */ } else if (format === "reel" || (format === "auto" && autoReel)) {
-        out.notes.push("Reels take about 10 to 15 minutes to make, check and upload.");
+        out.notes.push("Reels usually take 1.5 to 2.5 hours to make, check and upload, and up to about 6 when one is hard to finish.");
         if (format === "reel") out.notes.push("You picked a Reel, so it's made even if the week's Claude budget is spent (the lighter model makes it then), and uses more of your Claude plan.");
         if (format === "auto" && picked.format === "reel") out.notes.push(`The slot plan gives the ${out.slot} slot a Reel. If Claude can't make one (weekly budget, login), it posts a carousel.`);
         if (format === "reel" && picked.format !== "reel" && reelsToday >= (reelCfg.per_day || 1)) out.warnings.push(`A Reel already went out today (the plan is ${reelCfg.per_day || 1} a day).`);
@@ -1743,6 +1743,7 @@
         if (t.done.has(slot)) out.warnings.push(`Today's ${slot} slot has already posted, so this goes out in tomorrow's ${slot} slot.`);
         else if (win && localMinutes() >= hmToMin(win.window[1])) out.warnings.push(`Today's ${slot} slot has closed, so this goes out in tomorrow's ${slot} slot.`);
         else if (win && localMinutes() >= hmToMin(win.window[0])) out.warnings.push(`Today's ${slot} slot is open now, so this may go out within the next 30 minutes.`);
+        else if (win && localMinutes() >= hmToMin(win.window[0]) - 180 && (planFor(q.slotPlan, day, q.schedule).slots[slot] || {}).format === "reel") out.warnings.push(`The bot starts Reels 3 hours early, so it may already be making today's ${slot} Reel. If it is, this goes out in tomorrow's ${slot} slot.`);
       }
       return out;
     }

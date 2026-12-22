@@ -12,6 +12,7 @@ const REPO = "realharish2010-gif/Rxt";
 // Cron expression (UTC, as in wrangler.toml) -> workflow file to start
 const JOBS = {
   "7,37 1-4,6-9,13-16 * * *": "calendar.yml", // every 30 min inside the morning, midday and evening windows
+  "7,37 0,5,10-12,23 * * *": "calendar.yml", // the hours before them: Reel slots start 3 hours early
   "27 17 * * *": "health.yml", // 22:57 India time, after the evening window closes
   "17 0 * * MON": "weekly.yml", // Monday 05:47 India time
 };
