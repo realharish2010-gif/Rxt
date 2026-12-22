@@ -54,7 +54,7 @@ body.capsule-front .hero-3d { z-index: 4; }
 }
 .hero-3d.is-live .hero-3d-poster { opacity: 0; }
 /* no 3D drawn yet and the reader has scrolled on: the still steps back */
-body:not([data-chapter="0"]) .hero-3d:not(.is-live) .hero-3d-poster { opacity: 0.18; }
+body:not([data-chapter="0"]) .hero-3d:not(.is-live) .hero-3d-poster { opacity: 0.1; }
 
 /* points of interest on the capsule (placed by hero3d.js) */
 .hotspots { position: fixed; inset: 0; z-index: 5; pointer-events: none; }
@@ -478,13 +478,11 @@ body.story-on .wbars.wbars-in .bw::after { animation: bw-bar 0.9s cubic-bezier(0
   font-size: clamp(56px, 9vw, 168px); line-height: 0.92; letter-spacing: -0.025em; color: var(--fg); margin-top: -0.06em;
 }
 .band-row--caps .band-track { transform: translateX(-50%); }
-.band-sign {
   position: absolute; left: 50%; top: 50%; transform: translate(-50%, -46%) rotate(-9deg);
   font: 400 clamp(120px, 18vw, 330px)/1 var(--script); color: var(--gold);
   text-shadow: 0 3px 0 rgba(12, 20, 16, 0.25);
   clip-path: inset(-20% 100% -20% -5%);
 }
-.band.in .band-sign { animation: in-write 1.6s cubic-bezier(0.45, 0, 0.2, 1) 0.25s forwards; }
 
 /* --- hand-drawn underline (Lando's menu): landing nav and step links */
 body.landing #site-nav a::after, body.landing .step-link::before {
@@ -502,14 +500,12 @@ body.landing #site-nav a:hover::after, body.landing .step-link:hover::before { c
 @media (max-width: 900px) {
   .hero-lens { display: none; }
   .aura { right: -30vw; top: calc(var(--header-h) + 18svh); width: 120vw; margin-top: -60vw; }
-  .band-sign { font-size: min(34vw, 180px); }
 }
 @media (hover: none) { .hero-lens { display: none; } }
 
 /* --- less motion: still versions of all of it */
 @media (prefers-reduced-motion: reduce) {
   .loader, .hero-lens { display: none !important; }
-  .band-sign { clip-path: none; }
   .band-row--caps .band-track { transform: translateX(-30%); }
   .wbars .bw { color: inherit !important; }
 }
