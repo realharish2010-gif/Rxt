@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated_at": "2026-12-22T01:08:55+00:00",
+ "updated_at": "2026-12-22T02:08:56+00:00",
  "counts": {
   "reel": 18,
   "feed": 3
@@ -1003,21 +1003,22 @@
    "topic_cluster": "investing and compounding",
    "objective": "promote RXT",
    "values": {
-    "1d": 1204
+    "1d": 1204,
+    "3d": 1211
    },
-   "latest_checkpoint": "1d",
+   "latest_checkpoint": "3d",
    "latest": {
-    "views": 1204,
-    "reach": 1098,
+    "views": 1211,
+    "reach": 1100,
     "likes": 41,
     "comments": 0,
     "saved": 2,
     "shares": 0,
-    "ig_reels_avg_watch_time": 7587,
+    "ig_reels_avg_watch_time": 7579,
     "total_interactions": 44,
-    "ig_reels_video_view_total_time": 8376867,
+    "ig_reels_video_view_total_time": 8405190,
     "reposts": 1,
-    "reels_skip_rate": 44
+    "reels_skip_rate": 44.1
    },
    "latest_status": {
     "views": "measured",
@@ -1033,10 +1034,10 @@
     "reels_skip_rate": "measured"
    },
    "derived": {
-    "engagement_rate": 0.0392,
+    "engagement_rate": 0.0391,
     "saves_per_1k_reach": 1.8,
     "shares_per_1k_reach": 0.0,
-    "hook_hold": 0.56,
+    "hook_hold": 0.559,
     "views_per_viewer": 1.1
    },
    "legacy": false,
@@ -1620,5 +1621,5 @@
    "audience demographics (under 100 followers)"
   ]
  },
- "updated": "2026-12-22T01:08:55+00:00"
+ "updated": "2026-12-22T02:08:56+00:00"
 }
