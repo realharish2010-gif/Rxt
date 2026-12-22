@@ -98,14 +98,15 @@
   var band = document.querySelector(".band");
   if (band) {
     var rows = band.querySelectorAll(".band-track");
-    var offset = 0, lastY = window.scrollY, bandRun = false, bandOn = false;
+    var offset = 0, lastY = window.scrollY, bandRun = false, bandOn = false, wide = [];
+    window.addEventListener("resize", function () { wide = []; }, { passive: true });
     var bandFrame = function () {
       if (!bandOn || !onLanding()) { bandRun = false; return; }
       var y = window.scrollY, dy = y - lastY;
       lastY = y;
       offset += 0.55 + Math.min(40, Math.abs(dy)) * 0.6;
       Array.prototype.forEach.call(rows, function (t, i) {
-        var w = t.scrollWidth / 2 || 1;
+        var w = wide[i] || (wide[i] = t.scrollWidth / 2 || 1);
         var x = offset % w;
         t.style.transform = "translate3d(" + (i % 2 ? x - w : -x).toFixed(1) + "px,0,0)";
       });
@@ -116,6 +117,7 @@
         entries.forEach(function (e) {
           bandOn = e.isIntersecting;
           if (bandOn) {
+            wide = [];
             band.classList.add("in");
             if (!still() && !bandRun) { bandRun = true; lastY = window.scrollY; requestAnimationFrame(bandFrame); }
           }
@@ -125,9 +127,62 @@
   }
 
   // ------------------------------------------------------------ 4. the aura
+  // The glow is drawn small on a canvas, blurred once there, and stretched: the same soft light as the CSS version
+  // (which stays for reduced motion), without asking the browser to blur a page-sized circle on every frame.
+  function auraPainter(host) {
+    var cv = document.createElement("canvas"), N = 96, PAD = 120, seen = "";
+    var g = cv.getContext && cv.getContext("2d");
+    if (!g || !g.createImageData) return null;
+    cv.width = cv.height = N;
+    host.appendChild(cv);
+    host.classList.add("drawn");
+    var a = new Float32Array(N * N * 4), b = new Float32Array(N * N * 4), img = g.createImageData(N, N);
+    // one blurred pass along rows, written turned, so two passes blur both ways
+    function pass(from, to, k, r) {
+      for (var y = 0; y < N; y++) for (var x = 0; x < N; x++) {
+        var c0 = 0, c1 = 0, c2 = 0, c3 = 0;
+        for (var i = -r; i <= r; i++) {
+          var q = x + i; if (q < 0 || q >= N) continue;
+          var o = (y * N + q) * 4, w = k[i + r];
+          c0 += from[o] * w; c1 += from[o + 1] * w; c2 += from[o + 2] * w; c3 += from[o + 3] * w;
+        }
+        var t = (x * N + y) * 4;
+        to[t] = c0; to[t + 1] = c1; to[t + 2] = c2; to[t + 3] = c3;
+      }
+    }
+    return function (warm) {
+      var S = host.offsetWidth; if (!S) return;
+      var step = Math.round(warm * 60) / 60, key = S + "/" + step;
+      if (key === seen) return;
+      seen = key;
+      var px = (S + PAD * 2) / N;
+      // [centre x, centre y, r, g, b, strength, where it ends], top layer first, as in style.css
+      var lights = [[0.42 + step * 0.1, 0.46, 61, 187, 132, 0.55 - step * 0.25, 0.46], [0.62, 0.6, 242, 201, 76, 0.28 + step * 0.3, 0.5], [0.5, 0.5, 255, 255, 255, 0.35, 0.62]]
+        .map(function (l) { return l.concat(Math.hypot(Math.max(l[0], 1 - l[0]), Math.max(l[1], 1 - l[1])) * l[6]); });
+      for (var y = 0; y < N; y++) for (var x = 0; x < N; x++) {
+        var u = ((x + 0.5) * px - PAD) / S, v = ((y + 0.5) * px - PAD) / S;
+        var edge = clamp((0.5 - Math.hypot(u - 0.5, v - 0.5)) * S / px + 0.5, 0, 1), left = edge, r = 0, gr = 0, bl = 0;
+        for (var n = 0; n < 3 && edge; n++) {
+          var l = lights[n], al = l[5] * Math.max(0, 1 - Math.hypot(u - l[0], v - l[1]) / l[7]) * left;
+          r += l[2] * al; gr += l[3] * al; bl += l[4] * al; left -= al;
+        }
+        var o = (y * N + x) * 4;
+        a[o] = r; a[o + 1] = gr; a[o + 2] = bl; a[o + 3] = edge - left;
+      }
+      var sd = 40 / px, rad = Math.ceil(sd * 3), k = [], sum = 0;
+      for (var i = -rad; i <= rad; i++) { var w = Math.exp(-i * i / (2 * sd * sd)); k.push(w); sum += w; }
+      k = k.map(function (z) { return z / sum; });
+      pass(a, b, k, rad); pass(b, a, k, rad);
+      for (var p = 0; p < a.length; p += 4) {
+        var f = a[p + 3];
+        img.data[p] = f ? a[p] / f : 0; img.data[p + 1] = f ? a[p + 1] / f : 0; img.data[p + 2] = f ? a[p + 2] / f : 0; img.data[p + 3] = f * 255;
+      }
+      g.putImageData(img, 0, 0);
+    };
+  }
   var aura = document.querySelector(".aura");
   if (aura && !still()) {
-    var ax = 0, ay = 0, atx = 0, aty = 0, warm = 0, auraRun = false;
+    var ax = 0, ay = 0, atx = 0, aty = 0, warm = 0, auraRun = false, paint = auraPainter(aura);
     var auraFrame = function () {
       ax = lerp(ax, atx, 0.06); ay = lerp(ay, aty, 0.06);
       var story = window.__rxtStory;
@@ -135,7 +190,7 @@
       warm = lerp(warm, w, 0.08);
       aura.style.setProperty("--ax", ax.toFixed(1) + "px");
       aura.style.setProperty("--ay", ay.toFixed(1) + "px");
-      aura.style.setProperty("--warm", warm.toFixed(3));
+      if (paint) paint(warm); else aura.style.setProperty("--warm", warm.toFixed(3));
       if (Math.abs(ax - atx) + Math.abs(ay - aty) + Math.abs(warm - w) * 100 > 0.5) requestAnimationFrame(auraFrame);
       else auraRun = false;
     };
@@ -147,6 +202,7 @@
       auraKick();
     }, { passive: true });
     window.addEventListener("scroll", auraKick, { passive: true });
+    window.addEventListener("resize", auraKick, { passive: true });
     auraKick();
   }
 

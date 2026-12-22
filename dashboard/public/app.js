@@ -536,12 +536,14 @@
   window.addEventListener("beforeunload", (e) => { if (state.me && (unsaved() || uploading())) { e.preventDefault(); e.returnValue = ""; } });
 
   let here = "", leaving = false;
-  window.addEventListener("hashchange", async () => {
+  window.addEventListener("hashchange", async (e) => {
     if (!state.me) return;
-    if (leaving) { leaving = false; return; }
+    // while a page is held back, the page-change shutter (app-vault.js) must not play either
+    if (leaving) { leaving = false; e.stopImmediatePropagation(); return; }
     if (location.hash === here) return;
     if (here && (unsaved() || uploading())) {
       const to = location.hash;
+      e.stopImmediatePropagation();
       leaving = true;
       location.hash = here;
       const up = uploading();
