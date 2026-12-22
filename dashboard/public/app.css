@@ -306,7 +306,7 @@ body.syncing.app .header::after { content: ""; position: absolute; left: 0; righ
 .page-head > .btn, .page-head > .row { position: relative; z-index: 2; }
 .page-head > .btn-ghost, .page-head > .row .btn-ghost { background: var(--note); }
 /* the engraving: rosette behind, hands in front, both still. They come together when the page opens. */
-.ph-art { position: absolute; z-index: -2; right: calc(50% - 50vw); bottom: 34px; width: min(62vw, 980px); aspect-ratio: 1100 / 389; pointer-events: none; }
+.ph-art { position: absolute; z-index: -2; right: calc(50% - 50vw); bottom: 34px; width: min(50vw, 860px); aspect-ratio: 1100 / 389; pointer-events: none; }
 .ph-rose { position: absolute; left: 51.4%; top: 49%; width: 48%; aspect-ratio: 1; translate: -50% -50%; overflow: visible; color: var(--gold); opacity: 0.5; }
 .ph-rose path { fill: none; stroke: currentColor; stroke-width: 0.55; vector-effect: non-scaling-stroke; }
 .ph-hands { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(238, 242, 234, 0) 12%, rgba(238, 242, 234, 0.88) 47%); -webkit-mask: url("/img/hands.webp") 0 0 / 100% 100% no-repeat; mask: url("/img/hands.webp") 0 0 / 100% 100% no-repeat; }

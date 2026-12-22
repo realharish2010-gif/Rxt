@@ -3257,7 +3257,7 @@
       const card = (i) => {
         const k = alertKind(i.title);
         return `<div class="card alert-card">
-          <div class="card-head"><h2>${esc(alertName(i.title))}</h2><span class="badge ${k.cls}">${esc(k.label)}</span></div>
+          <div class="card-head"><h2>${esc(cap(alertName(i.title)))}</h2><span class="badge ${k.cls}">${esc(k.label)}</span></div>
           <p class="muted small">First seen ${esc(fmtDate(i.created_at))} ${tzLabel()}${i.comments ? `, happened again ${i.comments} time${i.comments > 1 ? "s" : ""}, last ${esc(ago(i.updated_at))}` : ""}</p>
           <div class="md">${window.renderMarkdown(i.latest ? i.latest.body.replace(/^\*\*It happened again\.\*\*\s*/, "") : i.body)}</div>
           <div class="row">
@@ -3270,7 +3270,7 @@
         + tokenCard(a.tokens || {})
         + `<div class="card"><div class="card-head"><h2>Recently fixed</h2></div>${a.closed.length
           ? `<div class="table-wrap"><table><thead><tr><th>Alert</th><th>Started</th><th>Fixed</th><th></th></tr></thead><tbody>${a.closed.map((i) => `<tr>
-            <td>${esc(alertName(i.title))}</td><td class="nowrap">${esc(fmtDate(i.created_at))}</td><td class="nowrap">${esc(fmtDate(i.closed_at))}</td>
+            <td>${esc(cap(alertName(i.title)))}</td><td class="nowrap">${esc(fmtDate(i.created_at))}</td><td class="nowrap">${esc(fmtDate(i.closed_at))}</td>
             <td><a class="small" href="${esc(i.url)}" target="_blank" rel="noopener">GitHub</a></td></tr>`).join("")}</tbody></table></div>`
           : '<p class="empty">Nothing yet.</p>'}</div>`;
       box.querySelectorAll("[data-close]").forEach((b) => {

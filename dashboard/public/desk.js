@@ -62,6 +62,7 @@
   }
   window.addEventListener("resize", () => { ink.style.opacity = 0; placeInk(); });
   document.fonts?.ready?.then(() => { ink.style.opacity = 0; placeInk(); });
+  new ResizeObserver(placeInk).observe(nav.querySelector('[data-page="alerts"]'));   // the red count makes its tab wider
   document.querySelector(".tabbar")?.addEventListener("click", (e) => {
     const t = e.target.closest("a, button");
     if (!t) return;
