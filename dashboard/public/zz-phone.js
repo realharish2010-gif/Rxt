@@ -1,9 +1,9 @@
 // TEMPORARY test wrapper. ?go=<query> opens the test page itself after a pause; ?w=360,412&r=posts,queue shows frames (s = scale, m = light|dark, q = extra query).
 setTimeout(async function () {
   var q = new URLSearchParams(location.search), s = +(q.get("s") || 1), h = +(q.get("h") || 813) ;
-  if (q.get("go")) { location.replace("/zz-test?" + q.get("go")); return; }
+  if (q.get("go")) { location.replace((q.get("live") ? "/zz-live?" : "/zz-test?") + q.get("go")); return; }
   if (q.get("m")) localStorage.setItem("rxt-desk-theme", q.get("m"));
-  var html = await (await fetch("/zz-test")).text(), rs = (q.get("r") || "").split(","), ys = (q.get("y") || "0").split(","); document.body.innerHTML = ""; document.body.style.cssText += ";display:block;position:relative";
+  var html = await (await fetch(q.get("live") ? "/zz-live" : "/zz-test")).text(), rs = (q.get("r") || "").split(","), ys = (q.get("y") || "0").split(","); document.body.innerHTML = ""; document.body.style.cssText += ";display:block;position:relative";
   var x = 0;
   q.get("w").split(",").forEach(function (w, i) {
     var f = document.createElement("iframe"); f.style.cssText = "position:absolute;top:0;border:0;transform-origin:0 0;transform:scale(" + s + ");left:" + x + "px;width:" + w + "px;height:" + h + "px"; x += w * s + 8; document.body.appendChild(f);
