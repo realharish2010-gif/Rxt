@@ -142,7 +142,7 @@
     var an = null;
     setInterval(function () {
       if (document.hidden || !onLanding()) return;
-      if (!an || an.playState === "idle") an = turn.getAnimations ? turn.getAnimations()[0] : null;
+      if (!an || an.playState === "idle") an = turn.getAnimations ? turn.getAnimations().filter(function (x) { return x.animationName === "aura"; })[0] : null;
       if (!an) return;
       if (an.playState === "running") an.pause();
       an.currentTime = performance.now();
