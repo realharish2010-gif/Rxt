@@ -39,7 +39,7 @@
   }, { rootMargin: "0px 0px -8% 0px", threshold: 0.04 }) : null;
   var SR = ".card, .post-card, .slot, .run, .callout";
   function reveal() {
-    if (!io || reduce.matches || !page.classList.contains("enter")) return;
+    if (!io || reduce.matches || !/\b(enter|below)\b/.test(page.className)) return;
     var fold = window.innerHeight, below = [];
     Array.prototype.forEach.call(page.querySelectorAll(SR), function (el) {
       if (el.classList.contains("sr") || el.parentElement.closest(SR)) return;

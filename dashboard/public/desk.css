@@ -167,7 +167,7 @@ body.app .page-head h1 {
   font-size: clamp(58px, 8.6vw, 156px); font-stretch: 125%; font-weight: 880; line-height: 0.83; letter-spacing: -0.035em;
   margin-bottom: 20px; max-width: 13ch; color: var(--chalk);
 }
-body.app .page-head h1 em { color: var(--gold); font-size: 1.06em; letter-spacing: -0.02em; }
+body.app .page-head h1 em { display: inline-block; color: var(--gold); font-size: 1.06em; letter-spacing: -0.02em; }
 body.app .page-head p, body.app .page-head p.muted { color: #b2bbb3; font-size: 16.5px; line-height: 1.5; max-width: 54ch; }
 /* the engraved money lines fade out before the edges of the page column, so no edge shows */
 body.app .page-head::before {

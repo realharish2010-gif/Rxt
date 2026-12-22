@@ -252,11 +252,12 @@
     entries.forEach(function (e) { if (e.isIntersecting) { wipe(e.target); cardIO.unobserve(e.target); } });
   }, { rootMargin: "0px 0px -6% 0px", threshold: 0.4 }) : null;
   function declassify() {
-    if (!inApp() || still() || !page.classList.contains("enter")) return;
+    if (!inApp() || still() || !/\b(enter|below)\b/.test(page.className)) return;
+    var unseen = page.classList.contains("enter") ? -1e6 : window.innerHeight;
     // the big page title has magnetic type now (magnet.js); the bar wipe stays on the section headings
     if (!cardIO) return;
     Array.prototype.forEach.call(page.querySelectorAll(".card-head > h2"), function (h) {
-      if (h.classList.contains("wbars")) return;
+      if (h.classList.contains("wbars") || (unseen > 0 && h.getBoundingClientRect().top < unseen)) return;
       for (var c = h.firstChild; c; c = c.nextSibling) if (c.nodeType !== 3) return;   // plain headings only
       var text = h.textContent;
       if (!text.trim()) return;
