@@ -880,7 +880,7 @@ html[data-desk="light"] .ring i { box-shadow: inset 0 0 0 1.5px var(--green); }
   }
   .tabbar a, .tabbar button { position: relative; display: grid; justify-items: center; align-content: center; gap: 3px; border: 0; background: none; color: var(--muted); font: 600 11.5px/1 var(--sans); cursor: pointer; }
   .tabbar .active { color: var(--accent); }
-  .tab-new-btn { display: grid; place-items: center; width: 46px; height: 32px; margin-bottom: -1px; border-radius: 16px; background: var(--accent); color: var(--accent-ink); }
+  .tab-new-btn { display: grid; place-items: center; width: 46px; height: 32px; margin: -5px 0 -2px; border-radius: 16px; background: var(--accent); color: var(--accent-ink); }
   .tab-new.active { color: var(--text); }
   .tabbar .tap svg { animation: tap 0.35s var(--spring); }
   @keyframes tap { 40% { transform: scale(0.8); } }
@@ -889,7 +889,7 @@ html[data-desk="light"] .ring i { box-shadow: inset 0 0 0 1.5px var(--green); }
   .toast { bottom: calc(74px + env(safe-area-inset-bottom)); }
   .page-head { min-height: 230px; padding: 30px 0 62px; align-content: flex-end; }
   .page-head::after, .desk-foot::before { -webkit-mask-size: 900px auto; mask-size: 900px auto; }
-  .ph-art { width: 760px; max-width: none; right: calc(50% - 50vw - 60px); top: 6px; bottom: auto; opacity: 0.42; }
+  .ph-art { width: 760px; max-width: none; right: calc(50% - 50vw - 60px); top: 6px; bottom: auto; opacity: 0.27; }
   .page-head p { font-size: 15.5px; }
   #page { padding-bottom: 56px; } #page > * + * { margin-top: 36px; } #page > .page-head + * { margin-top: 28px; }
   .ph-tape { height: 32px; }
