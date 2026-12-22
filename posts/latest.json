@@ -1,21 +1,21 @@
 {
   "day": "2026-12-22",
   "folder": "2026-12-22_071014",
-  "topic": "Starting early vs starting late: 10 early years of ₹3,000 a month beside 25 later years of the same ₹3,000 a month",
+  "topic": "Starting early vs starting late: 10 early years of \u20b93,000 a month beside 25 later years of the same \u20b93,000 a month",
   "template": "reel",
   "content_type": "worked example with numbers",
   "hook_style": null,
   "topic_area": null,
   "angle": "educational",
   "format": "reel",
-  "hook": "Who’s richer at 60?",
+  "hook": "Who\u2019s richer at 60?",
   "local_day": "2026-12-22",
   "reel_genre": "big-number",
   "reel_visual_style": "coin-city",
   "reel_style_by": "genre",
   "reel_engine": "blender",
   "reel_director": "claude",
-  "reel_format": "The big number, told as a skit: two friends, one 'Cab?' 'Metro!' choice, a swap at 35, one honest giant ₹ reveal at 60",
+  "reel_format": "The big number, told as a skit: two friends, one 'Cab?' 'Metro!' choice, a swap at 35, one honest giant \u20b9 reveal at 60",
   "slot": "midday",
   "post_time": "14:00",
   "plan_reasons": {
@@ -29,7 +29,7 @@
     "style": "3D Coin City (the style set for this genre)",
     "idea": "Claude invents a new Reel in the genre 'The big number' (taking turns (the genre used least recently))"
   },
-  "caption": "Who's richer at 60: A, Isha, or B, Kabir? 🪙\nIsha skips cabs from 25 to 35 and saves ₹3,000 a month, then stops: ₹3,60,000 put in. Kabir skips cabs from 35 to 60 and saves the same ₹3,000 a month: ₹9,00,000 put in. Tell us your guess before the reveal!\nIllustration at an assumed 12% yearly return, compounded monthly. Real returns vary and aren't guaranteed, and prices rise too, so ₹1 crore at 60 will buy less than it does today.\n#RXT #MoneyBasics #SavingHabits #StartEarly #FinancialHealth\n\nEducational content only. This is not personalised financial advice.",
+  "caption": "Who's richer at 60: A, Isha, or B, Kabir? \ud83e\ude99\nIsha skips cabs from 25 to 35 and saves \u20b93,000 a month, then stops: \u20b93,60,000 put in. Kabir skips cabs from 35 to 60 and saves the same \u20b93,000 a month: \u20b99,00,000 put in. Tell us your guess before the reveal!\nIllustration at an assumed 12% yearly return, compounded monthly. Real returns vary and aren't guaranteed, and prices rise too, so \u20b91 crore at 60 will buy less than it does today.\n#RXT #MoneyBasics #SavingHabits #StartEarly #FinancialHealth\n\nEducational content only. This is not personalised financial advice.",
   "cover_ms": 1600,
   "render": {
     "duration": 24.0,
@@ -44,9 +44,9 @@
   },
   "quality": {
     "director": "claude",
-    "format": "The big number, told as a skit: two friends, one 'Cab?' 'Metro!' choice, a swap at 35, one honest giant ₹ reveal at 60",
+    "format": "The big number, told as a skit: two friends, one 'Cab?' 'Metro!' choice, a swap at 35, one honest giant \u20b9 reveal at 60",
     "model": "opus"
   },
   "run_id": "50996969985",
-  "posted": false
+  "posted": true
 }
