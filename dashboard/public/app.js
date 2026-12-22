@@ -2359,29 +2359,34 @@
   pages.styles = async function (v) {
     const d = await cached("/api/styles", 15);
     setOffset(d.schedule.utc_offset);
-    const styles = d.styles || [], helpers = d.helpers || [];
+    // a style with two looks (Realistic / Cartoonised) is one card; its looks are the folders behind it
+    const looks = d.styles || [], styles = looks.filter((x) => !x.lookOf), helpers = d.helpers || [];
+    const looksOf = (x) => looks.filter((y) => y.id === x.id || y.lookOf === x.id);
     noteStyles(styles);
     const edit = canPost();
     const plan = planFor(d.slotPlan, localDay(), d.schedule).slots;
-    const usedIn = (id) => Object.entries(plan).filter(([, v]) => v.format !== "carousel" && (v.style === id || (!v.style && id === d.default))).map(([n]) => cap(n));
+    const raw = (p) => `https://raw.githubusercontent.com/${esc(d.repo)}/${esc(d.branch)}/${esc(p)}`;
+    const usedIn = (id) => Object.entries(plan).filter(([, v]) => v.format !== "carousel" && (looks.some((y) => y.id === v.style && (y.lookOf || y.id) === id) || (!v.style && id === d.default))).map(([n]) => cap(n));
     const kb = (n) => (n > 1e6 ? `${(n / 1e6).toFixed(1)} MB` : `${Math.max(1, Math.round(n / 1e3))} KB`);
     const scopeText = (h) => (h.scope === "all" ? "All styles" : h.scope.map(styleName).join(", "));
     v.show(`
       <div class="page-head"><div><h1>Reel <em>styles</em></h1><p class="muted">How Reels look. Each style is a Claude skill with visuals only; Claude still makes every Reel from scratch. Helper skills add the story, rules, brand and Blender know-how.</p></div>
         ${isAdmin() ? '<div class="row" style="gap:8px"><button class="btn btn-ghost" data-add="helper">+ Add helper</button><button class="btn" data-add="style">+ Add style</button></div>' : ""}</div>
-      <div class="style-grid">${styles.map((x) => {
-        const used = usedIn(x.id);
-        return `<article class="card style-card ${x.id === d.default ? "is-default" : ""}">
-          <div class="style-sample${x.poster ? " has-poster" : ""}" data-sample="${esc(x.sample || "")}" data-poster="${esc(x.poster || "")}">${x.poster ? `<img class="style-poster" src="https://raw.githubusercontent.com/${esc(d.repo)}/${esc(d.branch)}/${esc(x.poster)}" alt="A frame from the ${esc(x.name)} style" loading="lazy">` : ""}${x.sample ? `<button class="style-play" aria-label="Play the sample clip">▶</button>${x.poster ? "" : '<span class="small muted">Sample clip</span>'}` : (x.poster ? "" : '<span class="small muted">No sample clip yet</span>')}</div>
+      <div class="style-grid">${styles.map((base) => {
+        const both = looksOf(base), x = both.find((y) => y.inUse) || base;
+        const used = usedIn(base.id), posts = both.reduce((n, y) => n + (y.posts || 0), 0);
+        return `<article class="card style-card ${base.id === d.default ? "is-default" : ""}">
+          <div class="style-sample${x.poster ? " has-poster" : ""}" data-sample="${esc(x.sample || "")}" data-poster="${esc(x.poster || "")}">${x.poster ? `<img class="style-poster" src="${raw(x.poster)}" alt="A frame from the ${esc(x.name)} style" loading="lazy">` : ""}${x.sample ? `<button class="style-play" aria-label="Play the sample clip">▶</button>${x.poster ? "" : '<span class="small muted">Sample clip</span>'}` : (x.poster ? "" : '<span class="small muted">No sample clip yet</span>')}</div>
           <div class="row" style="justify-content:space-between;align-items:flex-start;gap:8px">
             <h2 style="margin:0">${esc(x.name)}</h2>
-            ${x.id === d.default ? '<span class="badge good">Default</span>' : ""}</div>
-          <div class="tags"><span class="badge">${x.engine === "web3d" ? "Web 3D (old)" : "Blender"}</span>${used.length ? `<span class="genre-used">${esc(used.join(", "))} slot${used.length > 1 ? "s" : ""}</span>` : ""}${x.posts ? `<span class="badge">${x.posts} post${x.posts > 1 ? "s" : ""}</span>` : ""}</div>
+            ${base.id === d.default ? '<span class="badge good">Default</span>' : ""}</div>
+          ${both.length > 1 ? `<div class="look-picks" role="group" aria-label="Look of ${esc(base.name)}">${both.map((y) => `<button type="button" class="look-pick" data-look="${esc(y.id)}" data-look-of="${esc(base.id)}" aria-pressed="${y.inUse}" ${edit ? "" : "disabled"}>${y.poster ? `<img src="${raw(y.poster)}" alt="" loading="lazy">` : ""}<span>${esc(y.look || y.name)}<small>${y.inUse ? "In use" : edit ? "Use this" : "Off"}</small></span></button>`).join("")}</div>` : ""}
+          <div class="tags"><span class="badge">${x.engine === "web3d" ? "Web 3D (old)" : "Blender"}</span>${used.length ? `<span class="genre-used">${esc(used.join(", "))} slot${used.length > 1 ? "s" : ""}</span>` : ""}${posts ? `<span class="badge">${posts} post${posts > 1 ? "s" : ""}</span>` : ""}</div>
           <p class="small muted style-desc">${esc(x.description || "No description in its SKILL.md.")}</p>
           <p class="small muted" style="margin:0">${x.files} file${x.files > 1 ? "s" : ""} · ${kb(x.size)} · <code>reel_styles/${esc(x.id)}/</code></p>
-          ${edit ? `<div class="row" style="gap:6px;margin-top:auto">${x.id === d.default ? "" : `<button class="btn btn-sm" data-default="${esc(x.id)}">Set as default</button>`}
+          ${edit ? `<div class="row" style="gap:6px;margin-top:auto">${base.id === d.default ? "" : `<button class="btn btn-sm" data-default="${esc(base.id)}">Set as default</button>`}
             <a class="btn btn-ghost btn-sm" href="https://github.com/${esc(d.repo)}/tree/${esc(d.branch)}/reel_styles/${esc(x.id)}" target="_blank" rel="noopener noreferrer">Open in GitHub</a>
-            ${x.id === d.default ? "" : `<button class="btn btn-ghost btn-sm" data-del-style="${esc(x.id)}">Delete</button>`}</div>` : ""}
+            ${base.id === d.default ? "" : `<button class="btn btn-ghost btn-sm" data-del-style="${esc(base.id)}">Delete</button>`}</div>` : ""}
         </article>`;
       }).join("") || '<p class="empty">No styles yet.</p>'}</div>
       <div class="card" id="rotate-card" style="margin-top:16px"><div class="card-head"><h2>Rotate styles</h2>
@@ -2414,6 +2419,7 @@
       <div class="card" style="margin-top:16px"><h2>How styles work</h2>
         <ul class="small muted genre-help">
           <li>The <b>default</b> style makes every Reel, unless a slot on <a href="#/slots">Slots</a> or one post on <a href="#/new">New post</a> picks another. It stays the default until you change it.</li>
+          <li>Coin Noir and 3D Coin City come in two looks, <b>Realistic</b> and <b>Cartoonised</b>. The one in use is what the default, Rotate and Style per genre give you. On New post, Slots and a remake you can pick either look for that Reel.</li>
           <li>Turn on <b>Rotate styles</b> to make each Reel in the next ticked style instead, so the look changes every post.</li>
           <li>Under <b>Style per genre</b> you can tie a genre to one style (optional). That genre always gets it; the rest keep rotating, and the style still takes its turn for them.</li>
           <li>A style is a Claude skill: a <code>SKILL.md</code> with a name and description in its front matter, plus any scripts, fonts or images it needs. Add one from a SKILL.md, a skill folder or a .zip / .skill file. Put <code>engine: web3d</code> in the front matter only for the old browser style; everything else is Blender.</li>
@@ -2449,6 +2455,14 @@
         try { await api("/api/styles/default", { method: "POST", body: { id: x.id } }); after(`${x.name} is the default style`); } catch (e) { oops(e, 6000); b.disabled = false; }
       };
     });
+    page.querySelectorAll('[data-look][aria-pressed="false"]').forEach((b) => {
+      b.onclick = async () => {
+        const base = styles.find((y) => y.id === b.dataset.lookOf), y = looks.find((z) => z.id === b.dataset.look);
+        page.querySelectorAll("[data-look]").forEach((z) => { z.disabled = true; });
+        try { await api("/api/styles/look", { method: "POST", body: { id: base.id, look: y.id } }); after(`${base.name} Reels are now ${y.look || y.name}`); }
+        catch (e) { toast(e.message, 6000); page.querySelectorAll("[data-look]").forEach((z) => { z.disabled = false; }); }
+      };
+    });
     const rotOn = page.querySelector("#rotate-on"), rotSave = page.querySelector("#rotate-save");
     if (rotOn && rotSave) {
       const show = () => { rotSave.hidden = false; };
@@ -2475,7 +2489,7 @@
     const del = (kind, id) => async (ev) => {
       const list = kind === "style" ? styles : helpers;
       const x = list.find((y) => y.id === id);
-      if (!(await confirmBox({ title: `Delete “${x.name}”?`, body: `<p>${kind === "style" ? "Reels stop using this style. Slots set to it use the default style instead." : "Styles stop getting this helper."}</p><p class="small muted">It stays in the repo's history if you ever want it back.</p>`, ok: `Delete ${kind}`, danger: true }))) return;
+      if (!(await confirmBox({ title: `Delete “${x.name}”?`, body: `<p>${kind === "style" ? `Reels stop using this style${looksOf(x).length > 1 ? " (both its looks go)" : ""}. Slots set to it use the default style instead.` : "Styles stop getting this helper."}</p><p class="small muted">It stays in the repo's history if you ever want it back.</p>`, ok: `Delete ${kind}`, danger: true }))) return;
       ev.target.disabled = true;
       try { await api("/api/styles/delete", { method: "POST", body: { kind, id } }); after(`${cap(kind)} deleted`); } catch (e) { oops(e, 6000); ev.target.disabled = false; }
     };
@@ -2954,7 +2968,7 @@
         ${reasons}
         ${p.caption ? `<div class="row" style="margin:14px 0 8px;justify-content:space-between"><h3>Caption</h3><button class="btn btn-ghost btn-sm" id="copy-cap">Copy</button></div><div class="caption">${esc(p.caption)}</div>` : ""}
         ${isReel ? `<div class="row" style="margin-top:16px"><button class="btn btn-ghost btn-sm" id="reel-download">Download Reel</button><span class="muted small">MP4, to post it on Instagram yourself${p.draft ? " (then press Mark as posted on the Overview)" : ""}</span></div>` : ""}
-        ${isReel && canPost() && p.folder && /^\d{4}-\d{2}-\d{2}_\d{6}$/.test(p.folder) && !p.reel_style ? `<div class="row" style="margin-top:16px"><button class="btn btn-ghost btn-sm" id="restyle">Remake in another style</button><span class="muted small">Same story and words, new look${p.reel_visual_style ? ` (this one: ${esc(styleName(p.reel_visual_style))})` : ""}</span></div>` : ""}
+        ${isReel && canPost() && p.folder && /^\d{4}-\d{2}-\d{2}_\d{6}$/.test(p.folder) && !p.reel_style ? `<div class="row" style="margin-top:16px"><button class="btn btn-ghost btn-sm" id="restyle">Remake in another style</button><span class="muted small">Same story and words, new look${p.reel_visual_style ? ` (this one: ${esc(styleName(p.reel_visual_style).replace(/ · Realistic$/, ""))})` : ""}</span></div>` : ""}
         ${onPublish ? `<div class="row" style="margin-top:16px"><button class="btn" id="approve">Approve and publish</button><span class="muted small">Check every slide${isReel ? " and the Reel" : ""} and the caption first.</span></div>` : ""}
       </div></div>`, (el) => {
       const ap = el.querySelector("#approve");
@@ -3015,7 +3029,8 @@
     let d;
     try { d = await cached("/api/slots", 15); } catch (e) { oops(e, 6000); return; }
     noteStyles(d.styles);
-    const styles = (d.styles || []).filter((x) => x.id !== p.reel_visual_style);
+    // the same style stays in the list when it has another look to offer
+    const styles = (d.styles || []).filter((x) => x.id !== p.reel_visual_style || x.look);
     if (!styles.length) { toast("There is no other style yet. Add one on the Styles page."); return; }
     const slots = Object.entries(d.schedule.slots || {});
     openModal(`<h2 id="modal-title">Remake “${esc(p.topic)}” in another style</h2>

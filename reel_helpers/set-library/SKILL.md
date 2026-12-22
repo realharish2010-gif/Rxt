@@ -28,6 +28,9 @@ Already on the path in every Blender style. Units are metres, z up; the camera l
 
 **Cost.** Copies of a prop share one mesh, so repeats are nearly free. A place with 60 to 150 props renders as fast as a plain one; what costs time is many real lamps, rain, haze and glass. Put trees with 7,000 leaves near and `leaves=1500` far away.
 
+**Photo-real places: `import photo`.** Light in true proportion, real air, a real lens, lamps, neon, rain, steam, trees and roads, for the styles that look like photographs (Cinematic Real, Coin Noir and 3D Coin City in their Realistic look). Their SKILL.md says how to use it; the other styles don't.
+**New York at night: `import nyc`** (with `photo`): `nyc.avenue` a whole street of brick fronts with fire escapes and shops, `nyc.towers` a skyline of true size, `nyc.block`, `nyc.tank`, `nyc.cab`, `nyc.manhole`. Every window is an opening with a room behind it. Made for 3D Coin City (Realistic); it also works for Coin Noir and Cinematic Real when the story is set in a city like that. The rooms behind the windows are in `rooms/`.
+
 **Compose, don't pile.** Three layers in every shot: something near the lens, the subject with clean space round its face, and a deep background. Group props the way people leave them (a chair pulled out, a bag against a wall), one hero prop per place, big calm shapes behind the text. Vary `seed`, walls, tints, paving, time of day and furniture between places and between Reels; never reuse the examples as they are.
 
 ## Web 3D: `const L = await import('/reel3d/setlib.js')`
@@ -69,4 +72,4 @@ The same library for Three.js, in the style's bright colours: see `reel3d/DIRECT
 - **interior**: `lebombo`, `brown_photostudio_02`, `comfy_cafe`, `hotel_room`, `machine_shop_02`
 - **studio**: `studio_small_09`, `cinema_hall`
 
-Everything comes from Poly Haven (polyhaven.com) and is CC0: free to use, no credit needed. `scripts/build_library.py` is how it was made (not needed for a Reel; never download anything while making one).
+Everything comes from Poly Haven (polyhaven.com), except `rooms/` (the lit rooms of `nyc.py`, made from ambientCG facades), and all of it is CC0: free to use, no credit needed. `scripts/build_library.py` is how it was made (not needed for a Reel; never download anything while making one).

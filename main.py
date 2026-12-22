@@ -531,7 +531,7 @@ def make_reel(history, chosen, why, slot, post_time, local, opportunity=None):
         print(f"::warning::Could not pick a Reel style ({e})")
         style, style_why = None, "style pick failed"
     chosen["style"] = style
-    why["style"] = f"{style['name']} ({style_why})" if style else style_why
+    why["style"] = f"{style['label']} ({style_why})" if style else style_why
     print("Reel style:", why["style"])
     restyle = load_restyle(os.environ.get("RESTYLE", ""))
     if restyle:
@@ -576,7 +576,7 @@ def make_reel(history, chosen, why, slot, post_time, local, opportunity=None):
                 by_genre = False
             if by_genre:
                 chosen.update(style=style, style_by="genre")
-                why["style"] = f"{style['name']} ({style_why})"
+                why["style"] = f"{style['label']} ({style_why})"
                 print("Reel style:", why["style"])
         else:
             why["idea"] = "Claude invents an original concept"
