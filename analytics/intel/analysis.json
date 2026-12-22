@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "updated_at": "2026-12-22T09:40:32+00:00",
+ "updated_at": "2026-12-22T11:47:39+00:00",
  "counts": {
-  "reel": 18,
+  "reel": 20,
   "feed": 3
  },
  "posts": [
@@ -838,6 +838,75 @@
    "score": null
   },
   {
+   "media_id": "18117531725227936",
+   "posted_at": "2026-12-15T11:01:31+00:00",
+   "kind": "reel",
+   "format": "reel",
+   "source": "instagram app",
+   "permalink": "https://www.instagram.com/reel/Dg9325eDH3C/",
+   "hook": "Having multiple investments doesn't always mean you have a well-planned portfolio.",
+   "topic": null,
+   "cta": "Is your asset allocation right for your risk profile?",
+   "genre": null,
+   "style": null,
+   "slot": null,
+   "post_time": null,
+   "duration_s": null,
+   "length_band": null,
+   "angle": null,
+   "trend_format": null,
+   "test": null,
+   "idea_score": null,
+   "template": null,
+   "record": "partial",
+   "hook_type": "bold claim or hot take",
+   "structure": "explainer",
+   "cta_type": "none",
+   "topic_cluster": "investing and compounding",
+   "objective": "promote RXT",
+   "values": {
+    "7d": 26
+   },
+   "latest_checkpoint": "7d",
+   "latest": {
+    "views": 26,
+    "reach": 14,
+    "likes": 3,
+    "comments": 0,
+    "saved": 0,
+    "shares": 0,
+    "ig_reels_avg_watch_time": 3851,
+    "total_interactions": 3,
+    "ig_reels_video_view_total_time": 73173,
+    "reposts": 0,
+    "reels_skip_rate": 72.2
+   },
+   "latest_status": {
+    "views": "measured",
+    "reach": "measured",
+    "likes": "measured",
+    "comments": "measured",
+    "saved": "measured",
+    "shares": "measured",
+    "ig_reels_avg_watch_time": "measured",
+    "total_interactions": "measured",
+    "ig_reels_video_view_total_time": "measured",
+    "reposts": "measured",
+    "reels_skip_rate": "measured"
+   },
+   "derived": {
+    "engagement_rate": 0.2143,
+    "saves_per_1k_reach": 0.0,
+    "shares_per_1k_reach": 0.0,
+    "hook_hold": 0.278,
+    "views_per_viewer": 1.86
+   },
+   "legacy": false,
+   "lift": {},
+   "compare_at": null,
+   "score": null
+  },
+  {
    "media_id": "18042076049849858",
    "posted_at": "2026-12-16T12:01:43+00:00",
    "kind": "reel",
@@ -1472,6 +1541,83 @@
    "lift": {},
    "compare_at": null,
    "score": null
+  },
+  {
+   "media_id": "17921816763470955",
+   "posted_at": "2026-12-22T08:44:29+00:00",
+   "kind": "reel",
+   "format": "reel",
+   "source": "bot",
+   "permalink": "https://www.instagram.com/reel/DhPpvxwv4Sm/",
+   "hook": "Who’s richer at 60?",
+   "topic": "Starting early vs starting late: 10 early years of ₹3,000 a month beside 25 later years of the same ₹3,000 a month",
+   "cta": "Did you guess A or B? Follow RXT for better financial health",
+   "genre": "big-number",
+   "style": "coin-city",
+   "slot": "midday",
+   "post_time": "14:00",
+   "duration_s": 24.0,
+   "length_band": "20-30 s",
+   "angle": "educational",
+   "trend_format": null,
+   "test": "structure = skit or dialogue: the choice is played as a two-line exchange ('Cab?' 'Metro!') and a role swap at 35, and the narrator voices both friends",
+   "idea_score": 65,
+   "template": null,
+   "record": "full",
+   "hook_type": null,
+   "structure": null,
+   "cta_type": null,
+   "topic_cluster": null,
+   "objective": null,
+   "values": {
+    "1h": 220
+   },
+   "latest_checkpoint": "1h",
+   "latest": {
+    "views": 220,
+    "reach": 179,
+    "likes": 5,
+    "comments": 0,
+    "saved": 0,
+    "shares": 0,
+    "ig_reels_avg_watch_time": 9880,
+    "total_interactions": 5,
+    "ig_reels_video_view_total_time": 1788397,
+    "reposts": 0,
+    "reels_skip_rate": 36.2
+   },
+   "latest_status": {
+    "views": "measured",
+    "reach": "measured",
+    "likes": "measured",
+    "comments": "measured",
+    "saved": "measured",
+    "shares": "measured",
+    "ig_reels_avg_watch_time": "measured",
+    "total_interactions": "measured",
+    "ig_reels_video_view_total_time": "measured",
+    "reposts": "measured",
+    "reels_skip_rate": "measured"
+   },
+   "derived": {
+    "engagement_rate": 0.0279,
+    "saves_per_1k_reach": 0.0,
+    "shares_per_1k_reach": 0.0,
+    "watch_through": 0.412,
+    "hook_hold": 0.638,
+    "views_per_viewer": 1.23
+   },
+   "legacy": false,
+   "lift": {
+    "1h": {
+     "x": 2.07,
+     "baseline": 106,
+     "n": 5,
+     "log": 0.7253338670558466
+    }
+   },
+   "compare_at": null,
+   "score": null
   }
  ],
  "groups": {
@@ -1496,15 +1642,16 @@
    ],
    "best_watch_through": [
     "18082291937765050",
+    "17921816763470955",
     "18242192779325969",
     "18120934466151321"
    ],
    "best_hook_hold": [
     "18082291937765050",
+    "17921816763470955",
     "17919869451508465",
     "18120934466151321",
-    "18242192779325969",
-    "17958066093302016"
+    "18242192779325969"
    ]
   },
   "feed": {
@@ -1549,7 +1696,7 @@
    "id": "retention",
    "name": "Viewers watching less of each Reel",
    "status": "not enough data",
-   "note": "3 Reels with watch time and a known length, needs 10"
+   "note": "4 Reels with watch time and a known length, needs 10"
   },
   {
    "id": "visits_to_follows",
@@ -1634,5 +1781,5 @@
    "audience demographics (under 100 followers)"
   ]
  },
- "updated": "2026-12-22T09:40:32+00:00"
+ "updated": "2026-12-22T11:47:39+00:00"
 }

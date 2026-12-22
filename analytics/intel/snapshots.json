@@ -219,6 +219,37 @@
     "3d": {
      "status": "missed",
      "note": "no reading was taken in time"
+    },
+    "7d": {
+     "at": "2026-12-22T11:47:39+00:00",
+     "age_h": 168.8,
+     "metrics": {
+      "views": 26,
+      "reach": 14,
+      "likes": 3,
+      "comments": 0,
+      "saved": 0,
+      "shares": 0,
+      "ig_reels_avg_watch_time": 3851,
+      "total_interactions": 3,
+      "ig_reels_video_view_total_time": 73173,
+      "reposts": 0,
+      "reels_skip_rate": 72.2
+     },
+     "metric_status": {
+      "views": "measured",
+      "reach": "measured",
+      "likes": "measured",
+      "comments": "measured",
+      "saved": "measured",
+      "shares": "measured",
+      "ig_reels_avg_watch_time": "measured",
+      "total_interactions": "measured",
+      "ig_reels_video_view_total_time": "measured",
+      "reposts": "measured",
+      "reels_skip_rate": "measured"
+     },
+     "status": "done"
     }
    }
   },
@@ -1352,8 +1383,45 @@
   "17921816763470955": {
    "posted_at": "2026-12-22T08:44:29+00:00",
    "kind": "reel",
+   "checkpoints": {
+    "1h": {
+     "at": "2026-12-22T11:47:37+00:00",
+     "age_h": 3.1,
+     "metrics": {
+      "views": 220,
+      "reach": 179,
+      "likes": 5,
+      "comments": 0,
+      "saved": 0,
+      "shares": 0,
+      "ig_reels_avg_watch_time": 9880,
+      "total_interactions": 5,
+      "ig_reels_video_view_total_time": 1788397,
+      "reposts": 0,
+      "reels_skip_rate": 36.2
+     },
+     "metric_status": {
+      "views": "measured",
+      "reach": "measured",
+      "likes": "measured",
+      "comments": "measured",
+      "saved": "measured",
+      "shares": "measured",
+      "ig_reels_avg_watch_time": "measured",
+      "total_interactions": "measured",
+      "ig_reels_video_view_total_time": "measured",
+      "reposts": "measured",
+      "reels_skip_rate": "measured"
+     },
+     "status": "done"
+    }
+   }
+  },
+  "17963280165018177": {
+   "posted_at": "2026-12-22T11:00:58+00:00",
+   "kind": "reel",
    "checkpoints": {}
   }
  },
- "updated": "2026-12-22T09:39:39+00:00"
+ "updated": "2026-12-22T11:47:39+00:00"
 }

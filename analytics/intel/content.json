@@ -1221,8 +1221,7 @@
     "topic_cluster": "credit",
     "objective": "educate"
    },
-   "tags_by": "gemini",
-   "by_hand": null
+   "tags_by": "gemini"
   },
   "18082291937765050": {
    "topic": "Red flag, green flag: a first date's money moves (checking prices, paying a date bill with grocery money, saying yes to a split)",
@@ -1350,7 +1349,8 @@
    "target_audience": "RXT is a financial health clinic. It helps individuals build financial health through simple financial education and guidance: budgeting, saving, debt, credit, emergency funds, insurance basics, and making informed money decisions. The audience is everyday people who feel unsure about money and want",
    "permalink": "https://www.instagram.com/reel/DhNCmMRqIhM/",
    "posted_at": "2026-12-21T08:23:57+00:00",
-   "tag_tries": 2
+   "tag_tries": 2,
+   "by_hand": null
   },
   "18363263683170823": {
    "media_id": "18363263683170823",
@@ -1484,7 +1484,8 @@
     "topic_cluster": "spending habits",
     "objective": "educate"
    },
-   "tags_by": "gemini"
+   "tags_by": "gemini",
+   "by_hand": null
   },
   "17921816763470955": {
    "topic": "Starting early vs starting late: 10 early years of ₹3,000 a month beside 25 later years of the same ₹3,000 a month",
@@ -1615,8 +1616,22 @@
    "target_audience": "RXT is a financial health clinic. It helps individuals build financial health through simple financial education and guidance: budgeting, saving, debt, credit, emergency funds, insurance basics, and making informed money decisions. The audience is everyday people who feel unsure about money and want",
    "permalink": "https://www.instagram.com/reel/DhPpvxwv4Sm/",
    "posted_at": "2026-12-22T08:44:29+00:00",
-   "tag_tries": 1
+   "tag_tries": 1,
+   "by_hand": null
+  },
+  "17963280165018177": {
+   "media_id": "17963280165018177",
+   "source": "instagram app",
+   "record": "partial",
+   "format": "reel",
+   "caption": "Are your financial decisions based on your needs or other people's expectations?\n\nA bigger car, an expensive gadget or a luxurious lifestyle may impress others. But are these choices aligned with your financial priorities?\n\nBefore making your next big purchase, ask yourself:\n\n✔️ Do I really need it?\n✔️ Does it fit my budget?\n✔️ Will it affect my long-term financial goals?\n\nYour money should support the life you want to build, not just the image you want to show.\n\nDon't Spend to Impress. Plan to Progress.\n\nGet your FREE Financial Health Check-up with RxT.\n\n🌐 www.RxT.app\n📲 WhatsApp: 99623 40067\n\n#MoneyPsychology #FinancialDecisions #LifestyleChoices #PersonalFinance #FinancialPlanning #FinancialHealth #RxT",
+   "cta": "✔️ Will it affect my long-term financial goals?",
+   "cta_from": "caption",
+   "hook": "Are your financial decisions based on your needs or other people's expectations?",
+   "hook_from": "caption",
+   "permalink": "https://www.instagram.com/reel/DhP5XBimbQ_/",
+   "posted_at": "2026-12-22T11:00:58+00:00"
   }
  },
- "updated": "2026-12-22T09:40:32+00:00"
+ "updated": "2026-12-22T11:47:39+00:00"
 }
