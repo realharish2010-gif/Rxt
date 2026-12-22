@@ -955,6 +955,7 @@ body.app .q-free.is-new { color: var(--chalk); box-shadow: inset 0 0 0 1.5px var
 /* gold and grey on cream need a touch more edge */
 html[data-desk="light"] :is(.fn.still, .track-win.still, .track-win.open) { box-shadow: inset 0 0 0 1px rgba(138, 101, 16, 0.55); }
 html[data-desk="light"] body.app .q-free { color: #555d56; }
+html[data-desk="light"] body.app .slot.now { background: rgba(242, 201, 76, 0.12); }   /* the dark contour lines ran through the words */
 /* half-width sections keep their title on top */
 @media (min-width: 1100px) {
   body.app #page #slots-form ~ .slots-side > .card:has(> .card-head) { display: block; }
@@ -965,7 +966,7 @@ html[data-desk="light"] body.app .q-free { color: #555d56; }
 
 @media (max-width: 1240px) { .track-win { padding: 0 8px; } }
 @media (max-width: 900px) {
-  form.dirty .form-bar { bottom: calc(68px + env(safe-area-inset-bottom)); }
+  form.dirty .form-bar { bottom: calc(60px + env(safe-area-inset-bottom)); margin-inline: calc(var(--gutter) * -1); padding: 12px var(--gutter) 24px; }
 }
 @media (max-width: 640px) {
   .track { margin: 38px 0 20px; }
@@ -990,7 +991,8 @@ html[data-desk="light"] body.app .q-free { color: #555d56; }
   body.app .q-chip b { font-size: 12px; }
   body.app .q-free:is(.is-reel, .is-still, .is-auto) { padding-left: 10px; }
   .q-free small { display: none; }
-  body.app .form-bar p { flex: 1 1 120px; font-size: 13px; }
+  .form-bar p { flex: 1 0 100%; }
+  .form-bar .btn[type="submit"] { flex: 1 1 auto; }
   /* three choices sit in one row, so no empty fourth cell */
   body.app :is(#q-form, #slots-form) .choices:has(> :nth-child(3):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   body.app :is(#q-form, #slots-form) .choices:has(> :nth-child(3):last-child) span { padding: 12px 10px 13px; }
