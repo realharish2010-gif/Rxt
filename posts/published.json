@@ -165,5 +165,25 @@
         "id": "1643311670407168"
       }
     }
+  },
+  {
+    "day": "2026-12-22",
+    "folder": "2026-12-22_161754",
+    "topic": "Automating small savings habits and plain-language guidance",
+    "template": "ribbon",
+    "hook": "You do not need willpower to start saving.",
+    "content_type": "promotional",
+    "hook_style": "bold clear statement",
+    "topic_area": "saving",
+    "angle": "promotional",
+    "promo_angle": "letter from future you",
+    "slot": "extra",
+    "post_time": "19:35",
+    "local_day": "2026-12-22",
+    "format": "carousel",
+    "media_id": "18459718135126641",
+    "forced": true,
+    "run_id": "51076935357",
+    "at": "2026-12-22T16:19:14+00:00"
   }
 ]
