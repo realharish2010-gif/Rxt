@@ -22,7 +22,7 @@ import reels3d  # noqa: E402
 import reels_blender  # noqa: E402
 import slots  # noqa: E402
 import weekly  # noqa: E402
-from intel import collect, content, store, tags  # noqa: E402
+from intel import collect, content, store, tags, trends_ig  # noqa: E402
 
 REFUSED = 'Instagram upload error: {"debug_info":{"retriable":false,"type":"ProcessingFailedError"}}'
 
@@ -475,6 +475,34 @@ class AlreadyLiveTest(unittest.TestCase):
         self.assertEqual((sent, posted), (1, False))
         self.assertIn("ReadTimeout", error)
         self.assertNotIn("SECRET", error)
+
+
+class TrendWebRetryTest(unittest.TestCase):
+    """Bug 16: a failed web search is tried again after 12 hours, not counted as done for 3 days."""
+
+    def test_failed_search_is_retried_sooner_and_a_good_one_is_not(self):
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(store, "DIR", pathlib.Path(d)), \
+                mock.patch.object(trends_ig, "opportunities"), mock.patch.object(trends_ig, "score_formats", return_value={}), \
+                mock.patch.dict(os.environ, {"IG_TOKEN": "", "IG_USER_ID": "", "GEMINI_API_KEY": "k"}), \
+                mock.patch.object(trends_ig, "research_reported", side_effect=RuntimeError("no web")) as web:
+            def ago(hours):
+                cat = store.load(trends_ig.FORMATS)
+                cat["researched_at"] = store.iso(store.now() - dt.timedelta(hours=hours))
+                store.save(trends_ig.FORMATS, cat)
+                store.save(trends_ig.OPPS, {"generated_for": cat["researched_at"]})
+            trends_ig.refresh()
+            self.assertEqual(web.call_count, 1)
+            ago(11)
+            trends_ig.refresh()
+            self.assertEqual(web.call_count, 1)
+            ago(13)
+            web.side_effect = None
+            web.return_value = ([], [])
+            trends_ig.refresh()
+            self.assertEqual(web.call_count, 2)
+            ago(13)
+            trends_ig.refresh()
+            self.assertEqual(web.call_count, 2)  # it worked: back to every 3 days
 
 
 if __name__ == "__main__":
