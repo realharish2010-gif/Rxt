@@ -1,6 +1,6 @@
 # Analytics intelligence
 
-Updated 2026-12-22T15:08:37+00:00 UTC. Posts with numbers: 22 Reels, 3 carousels/photos. Group results are correlations, shrunk toward typical; 'low' confidence can easily be chance.
+Updated 2026-12-22T16:09:01+00:00 UTC. Posts with numbers: 22 Reels, 3 carousels/photos. Group results are correlations, shrunk toward typical; 'low' confidence can easily be chance.
 
 ## Checks
 
@@ -51,7 +51,7 @@ Updated 2026-12-22T15:08:37+00:00 UTC. Posts with numbers: 22 Reels, 3 carousels
 
 | Option | Posts | vs typical (shrunk) | 80% range | Confidence |
 |---|---|---|---|---|
-| list or steps | 1 | 1.24x | 0.85-1.82x | low |
+| skit or dialogue | 1 | 1.24x | 0.85-1.82x | low |
 | mini story with a twist | 1 | 0.81x | 0.55-1.18x | low |
 
 ## Reels by call to action
@@ -65,12 +65,14 @@ Updated 2026-12-22T15:08:37+00:00 UTC. Posts with numbers: 22 Reels, 3 carousels
 
 | Option | Posts | vs typical (shrunk) | 80% range | Confidence |
 |---|---|---|---|---|
+| family and social money | 1 | 1.24x | 0.85-1.82x | low |
 | credit | 1 | 0.81x | 0.55-1.18x | low |
 
 ## Reels by objective
 
 | Option | Posts | vs typical (shrunk) | 80% range | Confidence |
 |---|---|---|---|---|
+| entertain | 1 | 1.24x | 0.85-1.82x | low |
 | educate | 1 | 0.81x | 0.55-1.18x | low |
 
 ## Reels by content type

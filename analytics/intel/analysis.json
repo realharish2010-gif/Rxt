@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated_at": "2026-12-22T15:08:37+00:00",
+ "updated_at": "2026-12-22T16:09:01+00:00",
  "counts": {
   "reel": 22,
   "feed": 3
@@ -1355,10 +1355,10 @@
    "template": null,
    "record": "full",
    "hook_type": "question",
-   "structure": "list or steps",
+   "structure": "skit or dialogue",
    "cta_type": "question to comment",
-   "topic_cluster": null,
-   "objective": null,
+   "topic_cluster": "family and social money",
+   "objective": "entertain",
    "values": {
     "1h": 1038,
     "1d": 1091
@@ -1432,11 +1432,11 @@
    "idea_score": null,
    "template": null,
    "record": "partial",
-   "hook_type": null,
-   "structure": null,
-   "cta_type": null,
-   "topic_cluster": null,
-   "objective": null,
+   "hook_type": "question",
+   "structure": "explainer",
+   "cta_type": "none",
+   "topic_cluster": "about RXT",
+   "objective": "promote RXT",
    "values": {
     "1h": 29,
     "1d": 58
@@ -1573,10 +1573,10 @@
    "template": null,
    "record": "full",
    "hook_type": "question",
-   "structure": "skit or dialogue",
+   "structure": "comparison",
    "cta_type": "question to comment",
-   "topic_cluster": null,
-   "objective": null,
+   "topic_cluster": "investing and compounding",
+   "objective": "educate",
    "values": {
     "1h": 220
    },
@@ -1649,11 +1649,11 @@
    "idea_score": null,
    "template": null,
    "record": "partial",
-   "hook_type": null,
-   "structure": null,
-   "cta_type": null,
-   "topic_cluster": null,
-   "objective": null,
+   "hook_type": "question",
+   "structure": "explainer",
+   "cta_type": "none",
+   "topic_cluster": "spending habits",
+   "objective": "promote RXT",
    "values": {
     "1h": 17
    },
@@ -1718,11 +1718,11 @@
    "idea_score": 62,
    "template": null,
    "record": "full",
-   "hook_type": null,
-   "structure": null,
+   "hook_type": "mystery or open loop",
+   "structure": "mini story with a twist",
    "cta_type": "question to comment",
-   "topic_cluster": null,
-   "objective": null,
+   "topic_cluster": "emergency fund",
+   "objective": "entertain",
    "values": {
     "1h": 145
    },
@@ -1983,7 +1983,7 @@
      ],
      "direction": "better",
      "confidence": "low",
-     "option": "list or steps",
+     "option": "skit or dialogue",
      "posts": [
       "18082291937765050"
      ]
@@ -2055,6 +2055,26 @@
     {
      "n": 1,
      "weight": 1,
+     "raw": 2.38,
+     "estimate": 1.24,
+     "range80": [
+      0.85,
+      1.82
+     ],
+     "range95": [
+      0.69,
+      2.24
+     ],
+     "direction": "better",
+     "confidence": "low",
+     "option": "family and social money",
+     "posts": [
+      "18082291937765050"
+     ]
+    },
+    {
+     "n": 1,
+     "weight": 1,
      "raw": 0.42,
      "estimate": 0.81,
      "range80": [
@@ -2074,6 +2094,26 @@
     }
    ],
    "objective": [
+    {
+     "n": 1,
+     "weight": 1,
+     "raw": 2.38,
+     "estimate": 1.24,
+     "range80": [
+      0.85,
+      1.82
+     ],
+     "range95": [
+      0.69,
+      2.24
+     ],
+     "direction": "better",
+     "confidence": "low",
+     "option": "entertain",
+     "posts": [
+      "18082291937765050"
+     ]
+    },
     {
      "n": 1,
      "weight": 1,
@@ -2277,5 +2317,5 @@
    "audience demographics (under 100 followers)"
   ]
  },
- "updated": "2026-12-22T15:08:37+00:00"
+ "updated": "2026-12-22T16:09:01+00:00"
 }

@@ -1221,8 +1221,7 @@
     "topic_cluster": "credit",
     "objective": "educate"
    },
-   "tags_by": "gemini",
-   "by_hand": null
+   "tags_by": "gemini"
   },
   "18082291937765050": {
    "topic": "Red flag, green flag: a first date's money moves (checking prices, paying a date bill with grocery money, saying yes to a split)",
@@ -1350,7 +1349,17 @@
    "target_audience": "RXT is a financial health clinic. It helps individuals build financial health through simple financial education and guidance: budgeting, saving, debt, credit, emergency funds, insurance basics, and making informed money decisions. The audience is everyday people who feel unsure about money and want",
    "permalink": "https://www.instagram.com/reel/DhNCmMRqIhM/",
    "posted_at": "2026-12-21T08:23:57+00:00",
-   "tag_tries": 2
+   "tag_tries": 2,
+   "by_hand": null,
+   "tag_answers": 1,
+   "tags": {
+    "hook_type": "question",
+    "structure": "skit or dialogue",
+    "cta_type": "question to comment",
+    "topic_cluster": "family and social money",
+    "objective": "entertain"
+   },
+   "tags_by": "gemini"
   },
   "18363263683170823": {
    "media_id": "18363263683170823",
@@ -1364,7 +1373,16 @@
    "hook_from": "caption",
    "permalink": "https://www.instagram.com/reel/DhNG3KzjJ9C/",
    "posted_at": "2026-12-21T09:01:13+00:00",
-   "tag_tries": 2
+   "tag_tries": 2,
+   "tag_answers": 1,
+   "tags": {
+    "hook_type": "question",
+    "structure": "explainer",
+    "cta_type": "none",
+    "topic_cluster": "about RXT",
+    "objective": "promote RXT"
+   },
+   "tags_by": "gemini"
   },
   "18120934466151321": {
    "topic": "Tap payments hide how much you spend: a 2006 time traveller thinks a man who never opens a wallet must be rich",
@@ -1484,7 +1502,8 @@
     "topic_cluster": "spending habits",
     "objective": "educate"
    },
-   "tags_by": "gemini"
+   "tags_by": "gemini",
+   "by_hand": null
   },
   "17921816763470955": {
    "topic": "Starting early vs starting late: 10 early years of ₹3,000 a month beside 25 later years of the same ₹3,000 a month",
@@ -1615,7 +1634,17 @@
    "target_audience": "RXT is a financial health clinic. It helps individuals build financial health through simple financial education and guidance: budgeting, saving, debt, credit, emergency funds, insurance basics, and making informed money decisions. The audience is everyday people who feel unsure about money and want",
    "permalink": "https://www.instagram.com/reel/DhPpvxwv4Sm/",
    "posted_at": "2026-12-22T08:44:29+00:00",
-   "tag_tries": 1
+   "tag_tries": 1,
+   "by_hand": null,
+   "tag_answers": 1,
+   "tags": {
+    "hook_type": "question",
+    "structure": "comparison",
+    "cta_type": "question to comment",
+    "topic_cluster": "investing and compounding",
+    "objective": "educate"
+   },
+   "tags_by": "gemini"
   },
   "17963280165018177": {
    "media_id": "17963280165018177",
@@ -1628,7 +1657,16 @@
    "hook": "Are your financial decisions based on your needs or other people's expectations?",
    "hook_from": "caption",
    "permalink": "https://www.instagram.com/reel/DhP5XBimbQ_/",
-   "posted_at": "2026-12-22T11:00:58+00:00"
+   "posted_at": "2026-12-22T11:00:58+00:00",
+   "tag_answers": 1,
+   "tags": {
+    "hook_type": "question",
+    "structure": "explainer",
+    "cta_type": "none",
+    "topic_cluster": "spending habits",
+    "objective": "promote RXT"
+   },
+   "tags_by": "gemini"
   },
   "17984342481135437": {
    "topic": "Hiding savings at home: the 'perfect' hiding spot gets sold as scrap",
@@ -1754,8 +1792,16 @@
    "target_audience": "RXT is a financial health clinic. It helps individuals build financial health through simple financial education and guidance: budgeting, saving, debt, credit, emergency funds, insurance basics, and making informed money decisions. The audience is everyday people who feel unsure about money and want",
    "permalink": "https://www.instagram.com/reel/DhQMjfchqdJ/",
    "posted_at": "2026-12-22T13:48:39+00:00",
-   "by_hand": null
+   "tag_answers": 1,
+   "tags": {
+    "hook_type": "mystery or open loop",
+    "structure": "mini story with a twist",
+    "cta_type": "question to comment",
+    "topic_cluster": "emergency fund",
+    "objective": "entertain"
+   },
+   "tags_by": "gemini"
   }
  },
- "updated": "2026-12-22T15:08:37+00:00"
+ "updated": "2026-12-22T16:09:01+00:00"
 }
