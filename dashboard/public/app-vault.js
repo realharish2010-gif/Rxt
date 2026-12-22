@@ -43,6 +43,13 @@
   // ------------------------------------------------------------ 1. the world
   var orbs = el("div", "orbs", "<i></i><i></i><i></i>");
   body.insertBefore(orbs, body.firstChild);
+  // the drifting lights and the film grain step at the same moments, so the screen is redrawn once for all of them
+  function inStep() {
+    if (!orbs.getAnimations || !inApp()) return;
+    var grain = document.querySelector(".grain");
+    orbs.getAnimations({ subtree: true }).concat(grain ? grain.getAnimations() : []).forEach(function (a) { if (/^(orb-drift|grain)$/.test(a.animationName)) a.startTime = 0; });
+  }
+  setTimeout(inStep, 0);
   var ox = 0, oy = 0, otx = 0, oty = 0, orbRun = false;
   function orbFrame() {
     ox += (otx - ox) * 0.04; oy += (oty - oy) * 0.04;
@@ -437,6 +444,6 @@
   function dress() { dressHead(); declassify(); progress(); tick(); }
   document.addEventListener("rxt:page", dress);
   var wasApp = inApp();
-  new MutationObserver(function () { if (inApp() !== wasApp) { wasApp = inApp(); dress(); } }).observe(body, { attributes: true, attributeFilter: ["class"] });
+  new MutationObserver(function () { if (inApp() !== wasApp) { wasApp = inApp(); inStep(); dress(); } }).observe(body, { attributes: true, attributeFilter: ["class"] });
   dress();
 })();

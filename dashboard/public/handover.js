@@ -17,7 +17,7 @@
   if ("IntersectionObserver" in window) {
     var near = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
-        if (e.isIntersecting) { sec.classList.add("is-near"); near.disconnect(); }
+        if (e.isIntersecting && onLanding()) { sec.classList.add("is-near"); near.disconnect(); }
       });
     }, { rootMargin: "120% 0px 120% 0px" });
     near.observe(sec);
