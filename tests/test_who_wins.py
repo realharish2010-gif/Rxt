@@ -31,6 +31,22 @@ class GenreTest(unittest.TestCase):
         with mock.patch.dict(os.environ, {"GENRE": "who-wins"}):
             self.assertEqual(genres.pick(None, None, [])[0]["id"], "who-wins")
 
+    def test_a_genre_with_its_own_slot_sits_out_the_turns(self):
+        """Who wins? has the evening from the 23rd, so no slot before that, nor any midday, takes it."""
+        import slots
+        reel = {"format": "reel", "type": "auto"}
+        plan = {"from": {"2026-12-01": {"midday": reel, "evening": reel},
+                         "2026-12-23": {"midday": reel, "evening": {**reel, "genre": "who-wins"}}}}
+        pick = lambda slot, day: genres.pick(slot, day, [])[0]["id"]
+        with mock.patch.dict(os.environ, {"GENRE": "auto"}):
+            with mock.patch.object(slots, "day_plans", lambda: plan):
+                self.assertNotEqual(pick("evening", "2026-12-22"), "who-wins")
+                self.assertNotEqual(pick("midday", "2026-12-23"), "who-wins")
+                self.assertEqual(pick("evening", "2026-12-23"), "who-wins")
+            with mock.patch.object(slots, "day_plans", lambda: {}):  # no slot of its own: back in the turns
+                everyone_else = [{"reel_genre": g} for g in genres.load() if g != "who-wins"]
+                self.assertEqual(genres.pick("midday", "2026-12-23", everyone_else)[0]["id"], "who-wins")
+
     def test_its_look(self):
         self.assertEqual(json.loads((ROOT / "reel_styles" / "styles.json").read_text())["genre_styles"]["who-wins"], "cinematic-real")
         self.assertIn("cinematic-real", styles.load())
