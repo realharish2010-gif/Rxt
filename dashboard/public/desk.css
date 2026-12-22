@@ -70,31 +70,12 @@ body.app[data-route="analytics"], body.app[data-route="learning"], body.app[data
 body.app[data-route="runs"], body.app[data-route="alerts"], body.app[data-route="audit"] { --hue: rgba(120, 150, 230, 0.36); }
 body.app[data-route="reports"], body.app[data-route="slots"], body.app[data-route="genres"] { --hue: rgba(190, 120, 220, 0.32); }
 
-/* the orbs (SKYLRK): three soft lights drifting behind everything, leaning toward the mouse */
-.orbs { display: none; }
-body.app .orbs { display: block; position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; opacity: 0.55; }
-.orbs i { position: absolute; display: block; width: 70vmax; height: 70vmax; transform: translate3d(calc(var(--ox, 0px) * var(--d, 1)), calc(var(--oy, 0px) * var(--d, 1)), 0); }
-.orbs i::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--g); animation: orb-drift 24.3s steps(27) infinite alternate; transition: background 1.6s var(--ease); }
-.orbs i:nth-child(1) { --d: 1; left: -18vmax; top: -30vmax; --g: radial-gradient(closest-side, rgba(61, 187, 132, 0.3), transparent); }
-.orbs i:nth-child(2) { --d: -0.7; right: -26vmax; bottom: -34vmax; --g: radial-gradient(closest-side, rgba(242, 201, 76, 0.18), transparent); }
-.orbs i:nth-child(3) { --d: 1.6; left: 34%; top: 18%; width: 54vmax; height: 54vmax; opacity: 0.5; --g: radial-gradient(closest-side, var(--hue), transparent); }
-.orbs i:nth-child(2)::before { animation-duration: 31.5s; animation-timing-function: steps(35); animation-direction: alternate-reverse; }
-.orbs i:nth-child(3)::before { animation-duration: 18.9s; animation-timing-function: steps(21); }
-/* the same slow drift, moved half a pixel at a time, 11 times a second and in step with the grain: the whole screen is
-   redrawn 11 times a second instead of 60, and the eye can't tell */
-@keyframes orb-drift {
-  0% { transform: translate(-4.000%, 3.000%) scale(0.9400); }
-  10% { transform: translate(-3.822%, 2.862%) scale(0.9428); }
-  20% { transform: translate(-3.265%, 2.428%) scale(0.9514); }
-  30% { transform: translate(-2.313%, 1.688%) scale(0.9662); }
-  40% { transform: translate(-1.013%, 0.677%) scale(0.9865); }
-  50% { transform: translate(0.500%, -0.500%) scale(1.0100); }
-  60% { transform: translate(2.013%, -1.677%) scale(1.0335); }
-  70% { transform: translate(3.313%, -2.688%) scale(1.0538); }
-  80% { transform: translate(4.265%, -3.428%) scale(1.0686); }
-  90% { transform: translate(4.822%, -3.862%) scale(1.0772); }
-  100% { transform: translate(5.000%, -4.000%) scale(1.0800); }
-}
+/* the orbs (SKYLRK): three soft lights drifting behind everything, leaning toward the mouse. app-vault.js draws them on
+   one tiny canvas that is stretched over the screen: the same lights, without three giant see-through layers for the
+   graphics chip to hold and blend. --orb is how strong they are. */
+.orbs { display: none; --orb: 0.55; }
+body.app .orbs { display: block; position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.orbs canvas { display: block; width: 100%; height: 100%; }
 body.app .contours { background: rgba(242, 201, 76, 0.04); }
 body.app .grain { opacity: 0.06; }
 
@@ -562,7 +543,6 @@ body.app ::-webkit-scrollbar-thumb { background: rgba(242, 201, 76, 0.35); borde
   .app-foot-card { padding-top: 42px; }
   .app-foot-line { margin: 20px 18px 0; justify-content: center; text-align: center; }
   .app-foot-line span:nth-child(2) { display: none; }
-  .orbs i { width: 110vmax; height: 110vmax; }
   .shutter b { font-size: 56px; }
   body.app .slot { border-left: 0; border-top: 1px solid var(--edge-2); }
   body.app .slot:first-child { border-top: 0; }
@@ -572,7 +552,7 @@ body.app ::-webkit-scrollbar-thumb { background: rgba(242, 201, 76, 0.35); borde
 
 /* ================================================================ 13. less motion, print */
 @media (prefers-reduced-motion: reduce) {
-  .orbs i::before, .ph-marquee > span, .tk-track, .ph-seal svg, .app-foot-track, .rc-time .rc-c { animation: none !important; }
+  .ph-marquee > span, .tk-track, .ph-seal svg, .app-foot-track, .rc-time .rc-c { animation: none !important; }
   body.app .wbars .bw { color: inherit !important; }
   body.app .wbars .bw::after, .shutter, .cursor-ring, .coin-fx, .stamp-fx { display: none !important; }
   .app-foot-sign { clip-path: none; }
@@ -629,7 +609,7 @@ html[data-desk="light"] body.app[data-route="analytics"] #an-body > .tiles:first
   color-scheme: light;
   color: var(--text);
 }
-html[data-desk="light"] body.app .orbs { opacity: 0.32; }
+html[data-desk="light"] body.app .orbs { --orb: 0.32; }
 html[data-desk="light"] body.app .grain { opacity: 0.05; }
 html[data-desk="light"] body.app .contours { background: rgba(12, 20, 16, 0.05); }
 /* header and tabs */

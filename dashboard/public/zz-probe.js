@@ -20,7 +20,7 @@
   var lt = [], cls = 0, lcp = 0, fcp = 0;
   var ob = function (t, f) { try { new PerformanceObserver(function (l) { l.getEntries().forEach(f); }).observe({ type: t, buffered: true }); } catch (e) {} };
   ob("longtask", function (e) { lt.push([Math.round(e.startTime), Math.round(e.duration)]); });
-  ob("layout-shift", function (e) { if (!e.hadRecentInput) cls += e.value; });
+  var shifts = []; ob("layout-shift", function (e) { if (e.hadRecentInput) return; cls += e.value; if (e.value > 0.01) shifts.push([Math.round(e.startTime), Math.round(e.value * 1000) / 1000].concat([].map.call(e.sources || [], function (x) { var n = x.node; return n ? (n.id || n.className || n.nodeName) + " " + Math.round(x.previousRect.top) + ">" + Math.round(x.currentRect.top) : "?"; }).slice(0, 4))); });
   ob("largest-contentful-paint", function (e) { lcp = e.startTime; });
   ob("paint", function (e) { if (e.name === "first-contentful-paint") fcp = e.startTime; });
   var useful = 0, uncovered = 0, uiv = setInterval(function () {
@@ -41,6 +41,7 @@
     var by = {}; res.forEach(function (r) { var t = r.name.split("?")[0].split(".").pop(); by[t] = by[t] || [0, 0]; by[t][0]++; by[t][1] += Math.round((r.encodedBodySize || 0) / 1024); });
     out.load = { files: res.length, kb: Math.round((res.reduce(function (s, r) { return s + (r.encodedBodySize || 0); }, nav.encodedBodySize || 0)) / 1024), transferKb: Math.round(res.reduce(function (s, r) { return s + (r.transferSize || 0); }, 0) / 1024), by: by, extImgs: performance.getEntriesByType("resource").filter(function (r) { return r.name.indexOf(location.origin); }).length };
     out.t = { fcp: Math.round(fcp), lcp: Math.round(lcp), dcl: Math.round(nav.domContentLoadedEventEnd), load: Math.round(nav.loadEventEnd), useful: Math.round(useful), uncovered: Math.round(uncovered), cls: Math.round(cls * 1000) / 1000, long: lt.length, blocked: lt.reduce(function (s, x) { return s + Math.max(0, x[1] - 50); }, 0) };
+    out.shifts = shifts.slice(0, 8);
     out.dom = document.getElementsByTagName("*").length;
     out.anims = anims();
     rafs = 0; await wait(3000); out.idleRafPerSec = Math.round(rafs / 3);

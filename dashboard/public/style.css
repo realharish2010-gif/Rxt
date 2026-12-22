@@ -1737,7 +1737,7 @@ html.loader-on body.landing .appear { animation-delay: calc(var(--d, 0.05s) + 1.
   position: fixed; inset: -9vh -9vw; z-index: 350; pointer-events: none; opacity: 0.07;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.9 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
   background-size: 180px 180px;
-  animation: grain 0.9s steps(2) infinite;
+  animation: grain 0.9s steps(6) infinite;
 }
 /* on dark pages the specks are white. White laid on normally gives exactly the colours that inverting black specks and
    blending them with "screen" gave, without the browser reading back the whole screen for every frame */

@@ -41,22 +41,64 @@
   function linkFor(name) { return document.querySelector('#site-nav a[data-page="' + name + '"]'); }
 
   // ------------------------------------------------------------ 1. the world
-  var orbs = el("div", "orbs", "<i></i><i></i><i></i>");
+  // Three soft lights on a canvas about 100 pixels wide, stretched over the whole screen. They drift slowly, so 11
+  // drawings a second look the same as 60; while they lean toward the mouse they are drawn every frame.
+  var orbs = el("div", "orbs", "");
+  var sky = document.createElement("canvas"), ink = sky.getContext("2d", { alpha: false });
+  orbs.appendChild(sky);
   body.insertBefore(orbs, body.firstChild);
-  // the drifting lights and the film grain step at the same moments, so the screen is redrawn once for all of them
-  function inStep() {
-    if (!orbs.getAnimations || !inApp()) return;
-    var grain = document.querySelector(".grain");
-    orbs.getAnimations({ subtree: true }).concat(grain ? grain.getAnimations() : []).forEach(function (a) { if (/^(orb-drift|grain)$/.test(a.animationName)) a.startTime = 0; });
+  var ox = 0, oy = 0, otx = 0, oty = 0, orbRun = false, skyLook = null, skyT = 0;
+  // left/right and top/bottom in vmax (or % of the screen), size in vmax, how far it leans, seconds per drift
+  var ORBS = [
+    { x: function (w, m) { return -18 * m; }, y: function (h, m) { return -30 * m; }, size: 70, phone: 110, lean: 1, secs: 24, color: "61, 187, 132", a: 0.3 },
+    { x: function (w, m, s) { return w + 26 * m - s; }, y: function (h, m, s) { return h + 34 * m - s; }, size: 70, phone: 110, lean: -0.7, secs: 31, back: true, color: "242, 201, 76", a: 0.18 },
+    { x: function (w) { return 0.34 * w; }, y: function (h) { return 0.18 * h; }, size: 54, lean: 1.6, secs: 19, hue: true, a: 0.5 }
+  ];
+  function look() {
+    var cs = getComputedStyle(body), hue = /rgba?\(([^)]+)\)/.exec(cs.getPropertyValue("--hue")), h = hue ? hue[1].split(",") : ["61", "187", "132", "0.5"];
+    skyLook = { world: cs.getPropertyValue("--world").trim() || "#0e110f", orb: Number(getComputedStyle(orbs).getPropertyValue("--orb")) || 0.55, hue: h.slice(0, 3).join(","), hueA: Number(h[3] === undefined ? 1 : h[3]) };
   }
-  setTimeout(inStep, 0);
-  var ox = 0, oy = 0, otx = 0, oty = 0, orbRun = false;
+  function paintSky() {
+    if (!ink || !inApp()) return;
+    if (!skyLook) look();
+    var w = window.innerWidth, h = window.innerHeight, m = Math.max(w, h) / 100, k = 1 / 12;
+    var cw = Math.max(24, Math.round(w * k)), ch = Math.max(24, Math.round(h * k));
+    if (sky.width !== cw || sky.height !== ch) { sky.width = cw; sky.height = ch; }
+    ink.setTransform(1, 0, 0, 1, 0, 0);
+    ink.globalAlpha = 1;
+    ink.fillStyle = skyLook.world;
+    ink.fillRect(0, 0, cw, ch);
+    ink.setTransform(cw / w, 0, 0, ch / h, 0, 0);
+    var now = Date.now() / 1000, calm = still();
+    ORBS.forEach(function (o) {
+      var s = (!wide.matches && o.phone ? o.phone : o.size) * m, p = (now / o.secs) % 2, f = p > 1 ? 2 - p : p;
+      if (o.back) f = 1 - f;
+      f = (1 - Math.cos(Math.PI * f)) / 2;   // eases in and out
+      var scale = calm ? 1 : 0.94 + 0.14 * f, dx = calm ? 0 : (-0.04 + 0.09 * f) * s, dy = calm ? 0 : (0.03 - 0.07 * f) * s;
+      var cx = o.x(w, m, s) + s / 2 + ox * o.lean + dx, cy = o.y(h, m, s) + s / 2 + oy * o.lean + dy, r = s / 2 * scale;
+      var color = o.hue ? skyLook.hue : o.color, g = ink.createRadialGradient(cx, cy, 0, cx, cy, r);
+      g.addColorStop(0, "rgba(" + color + "," + (o.hue ? skyLook.hueA * o.a : o.a) * skyLook.orb + ")");
+      g.addColorStop(1, "rgba(" + color + ",0)");
+      ink.fillStyle = g;
+      ink.fillRect(0, 0, w, h);
+    });
+  }
+  function drift() {
+    clearTimeout(skyT);
+    if (!inApp()) return;
+    if (!document.hidden && !orbRun) paintSky();
+    if (!still()) skyT = setTimeout(drift, 90);
+  }
   function orbFrame() {
     ox += (otx - ox) * 0.04; oy += (oty - oy) * 0.04;
-    orbs.style.setProperty("--ox", ox.toFixed(1) + "px");
-    orbs.style.setProperty("--oy", oy.toFixed(1) + "px");
+    paintSky();
     if (Math.abs(otx - ox) + Math.abs(oty - oy) > 0.4) requestAnimationFrame(orbFrame); else orbRun = false;
   }
+  new MutationObserver(function () { skyLook = null; paintSky(); }).observe(body, { attributes: true, attributeFilter: ["data-route"] });
+  new MutationObserver(function () { skyLook = null; paintSky(); }).observe(root, { attributes: true, attributeFilter: ["data-desk"] });
+  window.addEventListener("resize", function () { paintSky(); });
+  if (reduce.addEventListener) reduce.addEventListener("change", drift);
+  drift();
 
   // ------------------------------------------------------------ 2. the rail: clock and scrambling links
   var header = document.querySelector(".header");
@@ -444,6 +486,6 @@
   function dress() { dressHead(); declassify(); progress(); tick(); }
   document.addEventListener("rxt:page", dress);
   var wasApp = inApp();
-  new MutationObserver(function () { if (inApp() !== wasApp) { wasApp = inApp(); inStep(); dress(); } }).observe(body, { attributes: true, attributeFilter: ["class"] });
+  new MutationObserver(function () { if (inApp() !== wasApp) { wasApp = inApp(); drift(); dress(); } }).observe(body, { attributes: true, attributeFilter: ["class"] });
   dress();
 })();
