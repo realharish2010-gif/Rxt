@@ -17,7 +17,6 @@ scope: all
   it is always the hero, always likeable, and its face shows how it feels.
 - **Brand colours** are RXT green and gold. A style may use its own palette; gold always belongs
   to coins and money.
-- **Ending:** the last line is a comment question people actually answer (a two-option choice
-  works best) or the brief's call to action, in our own words. In the genre "Yaaru jeyippa? (Who
-  wins?)" the last line is the answer, and the question and "Follow RXT" go in the caption.
+- **Ending:** the last line is the punchline or the answer, never an ask. The comment question,
+  who to send it to and "Follow RXT" go in the caption (Harish, 2026-12-22).
 - Keep the small "RXT" mark where the style puts it, unless the idea needs the space.

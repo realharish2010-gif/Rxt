@@ -13,6 +13,7 @@ Rules that keep it from over-reacting:
 - an option only moves to "lean in" or "ease off" at medium or high confidence (stats.py), so one
   viral Reel changes nothing on its own
 - genre-level beliefs start from the account-wide belief and only move away with the genre's own posts
+- Reels from the account the bot used before count as half a Reel each (intel/past.py)
 - everything is labelled correlation; a change is re-checked 14 days later against the posts made
   since, and the check result is logged
 - about a third of the guidance is always "test": under-tried options get a fair trial
@@ -25,7 +26,7 @@ import json
 import math
 import re
 
-from . import analyze, store, stats
+from . import analyze, past, store, stats
 
 BELIEFS, STRATEGY, DECISIONS = "learning/beliefs.json", "learning/strategy.json", "learning/decisions.jsonl"
 REPORTS = store.DIR / "reports"
@@ -70,15 +71,22 @@ def goal_values(posts):
 
 def build_beliefs(a):
     posts = [p for p in a["posts"] if p["kind"] == "reel" and p["source"] == "bot"]
+    old = [p for p in past.reels() if p["media_id"] not in {q["media_id"] for q in posts}]
+    # each account's Reels are measured against that account's own typical numbers
+    vals = {**goal_values(old), **goal_values(posts)}
+    posts = old + posts
+    weight = {p["media_id"]: past.weight() if p.get("old_account") else 1.0 for p in posts}
     for p in posts:
         p.update(hook_features(p.get("hook")))
-    vals = goal_values(posts)
     beliefs = {}
     for goal in GOALS:
         have = [p for p in posts if goal in vals[p["media_id"]]]
         if not have:
             continue
-        centre = sum(vals[p["media_id"]][goal] for p in have) / len(have)
+        wt = lambda ps: [weight[p["media_id"]] for p in ps]
+        if not sum(wt(have)):
+            continue
+        centre = sum(vals[p["media_id"]][goal] * weight[p["media_id"]] for p in have) / sum(wt(have))
         sd = stats.spread([vals[p["media_id"]][goal] for p in have])
         x = {p["media_id"]: vals[p["media_id"]][goal] - centre for p in have}
         g = beliefs.setdefault(goal, {"account": {}, "genres": {}})
@@ -89,7 +97,9 @@ def build_beliefs(a):
                     groups[p[dim]].append(p)
             acct = {}
             for opt, ps in groups.items():
-                e = stats.effect([x[p["media_id"]] for p in ps], sd)
+                e = stats.effect([x[p["media_id"]] for p in ps], sd, weights=wt(ps))
+                if not e:
+                    continue
                 e["posts"] = [p["media_id"] for p in ps]
                 acct[opt] = e
             if acct:
@@ -102,11 +112,13 @@ def build_beliefs(a):
                     sub[p[dim]].append(p)
                 for opt, ps in sub.items():
                     prior = math.log(acct[opt]["estimate"]) if opt in acct else 0.0
-                    e = stats.effect([x[p["media_id"]] for p in ps], sd, prior_mean=prior)
+                    e = stats.effect([x[p["media_id"]] for p in ps], sd, prior_mean=prior, weights=wt(ps))
+                    if not e:
+                        continue
                     e["posts"] = [p["media_id"] for p in ps]
                     g["genres"].setdefault(genre, {}).setdefault(dim, {})[opt] = e
     genre_counts = collections.Counter(p.get("genre") for p in posts if p.get("genre"))
-    return {"goals": GOALS, "reels_used": len(posts), "genre_posts": dict(genre_counts), "beliefs": beliefs}
+    return {"goals": GOALS, "reels_used": len(posts), "old_account_reels": len(old), "genre_posts": dict(genre_counts), "beliefs": beliefs}
 
 
 def classify(e):
@@ -135,9 +147,9 @@ def build_strategy(b, analysis):
         for opt, e in b["beliefs"].get("views", {}).get("account", {}).get(dim, {}).items():
             tested[(dim, opt)] = e["n"]
     from . import tags
-    vocab = {**tags.settings(), "length_band": [x[2] for x in analyze.LENGTH_BANDS]}
+    vocab = tags.settings()
     queue = []
-    for dim in ("hook_type", "structure", "cta_type", "length_band"):
+    for dim in ("hook_type", "structure", "cta_type"):  # length is Harish's switch (reels.length), never a test
         opts = sorted(vocab[dim], key=lambda o: tested.get((dim, o), 0))
         for o in opts[:2]:
             if dim == "cta_type" and o == "none":
@@ -153,11 +165,12 @@ def build_strategy(b, analysis):
                     best.append({"lever": dim, "option": opt, "call": c, "estimate": e["estimate"],
                                  "n": e["n"], "confidence": e["confidence"]})
         genres[genre] = {"reels": b["genre_posts"].get(genre, 0), "levers": best}
-    top = [p for p in analysis["posts"] if p["kind"] == "reel" and p.get("score") is not None]
+    top = [p for p in analysis["posts"] if p["kind"] == "reel" and p["source"] == "bot" and p.get("score") is not None]
+    top += past.reels()
     top.sort(key=lambda p: p["score"], reverse=True)
     return {
         "version": store.now().strftime("%Y%m%d"),
-        "reels_used": b["reels_used"],
+        "reels_used": b["reels_used"], "old_account_reels": b.get("old_account_reels", 0),
         "levers": levers, "tests": queue[:6], "genres": genres,
         "formats": analysis.get("formats", {}),
         "winners": [{"media_id": p["media_id"], "hook": p.get("hook"), "genre": p.get("genre"), "x": p["score"],
@@ -192,7 +205,7 @@ def log_decisions(old, new, analysis):
     by_label = {v: k for k, v in GOALS.items()}
     gid = lambda d: d.get("goal_id") or by_label.get(d.get("goal"), "views")
     done = {(d.get("of_at"), d.get("lever"), d.get("option"), gid(d)) for d in past if d["type"] == "check"}
-    reels = [p for p in analysis["posts"] if p["kind"] == "reel" and p.get("derived") is not None and p.get("latest") is not None]
+    reels = [p for p in analysis["posts"] if p["kind"] == "reel" and p["source"] == "bot" and p.get("derived") is not None and p.get("latest") is not None]
     gv = goal_values(reels)
     for d in past:
         goal = gid(d)
@@ -238,7 +251,8 @@ def report(strategy, changes, analysis):
     REPORTS.mkdir(parents=True, exist_ok=True)
     day = store.now().date().isoformat()
     L = [f"# What RXT learned (week to {day})", "",
-         f"Based on {strategy['reels_used']} bot-made Reels. Everything below is correlation unless marked as a test; "
+         f"Based on {strategy['reels_used']} bot-made Reels ({strategy.get('old_account_reels', 0)} from the old account, "
+         "each counted as half). Everything below is correlation unless marked as a test; "
          "'medium' confidence = 5+ Reels pointing the same way, 'high' = 15+. Nothing changes on one Reel.", ""]
     ch = [c for c in changes if c["type"] == "change"]
     L += ["## Strategy changes", ""]

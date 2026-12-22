@@ -22,6 +22,35 @@ TAXONOMY = {
 }
 
 
+# the words directors use for an option without naming it exactly (from meta.json "levers")
+SYNONYMS = {
+    "hook_type": {"question": ["question"], "relatable situation": ["relatable"], "mystery or open loop": ["mystery", "open loop"],
+                  "story cold open": ["cold open"], "myth to bust": ["myth"], "bold claim or hot take": ["bold claim", "hot take"],
+                  "shocking number": ["number slam", "big number"], "challenge or dare": ["challenge", "dare"]},
+    "structure": {"mini story with a twist": ["twist", "mini story"], "skit or dialogue": ["skit", "dialogue"],
+                  "comparison": ["side by side", "versus", " vs "], "reveal or countdown": ["countdown", "reveal"],
+                  "list or steps": ["round:", "list of"], "before and after": ["before/after"]},
+    "cta_type": {"share or tag a friend": ["share", "send", "tag a friend"], "question to comment": ["comment"]},
+}
+
+
+def from_levers(levers):
+    """Labels read from what the Reel's own director wrote in meta.json "levers". A stand-in until the
+    tagging answers (it is often busy): whichever option (or one of its SYNONYMS)
+    it names first; no match, no label."""
+    out = {}
+    for dim, opts in settings().items():
+        said = (levers or {}).get(dim) if isinstance(levers, dict) else None
+        if not isinstance(said, str) or not said.strip():
+            continue
+        text = f" {said.strip().lower()} "
+        words = {o: [o.lower(), *SYNONYMS.get(dim, {}).get(o, [])] for o in opts if o != "none"}
+        found = [(text.index(w), o) for o, ws in words.items() for w in ws if w in text]
+        if found:
+            out[dim] = min(found)[1]
+    return out
+
+
 RETRY_HOURS = 6  # after a failed call, wait this long before asking again (this runs every hour)
 
 
@@ -50,7 +79,17 @@ def run(ask=None):
             print(f"Tagging failed at {last['last_try']}; trying again {RETRY_HOURS} hours after that")
             return
         import main
-        ask = main.gemini_json
+
+        def ask(prompt, check):
+            try:
+                return main.gemini_json(prompt, check)
+            except Exception as e:  # Gemini is often busy: Claude labels them instead, when it has room
+                from . import ai
+                ok, why = ai.claude_ready()
+                if not ok:
+                    raise
+                print(f"Tagging: Gemini failed ({str(e)[:120]}), asking Claude")
+                return ai.claude_json(prompt, "tagging", check=check)
     keys = list(todo)[:20]
     items = {}
     for k in keys:
@@ -63,6 +102,7 @@ def run(ask=None):
 For each post id pick, from the fixed lists only:
 {lists}
 Judge from the hook (first line), the on-screen script and the caption. Use the exact option wording.
+Every caption ends with a standard "Follow RXT" line: ignore that line when you pick cta_type.
 Posts: {json.dumps(items, ensure_ascii=False)}
 Return ONLY JSON: {{"<post id>": {{{", ".join(f'"{d}": "..."' for d in tax)}}}}}"""
     try:

@@ -9,8 +9,10 @@ Each genre is one file, reel_genres/<id>.md:
 
 The dashboard's Genres page adds, edits and deletes them; they can also be edited in the repo.
 The Slots page (queue/days.json, "genre" per slot) and New post (GENRE) pick one for a Reel;
-"auto" cycles: the genre used least recently goes next, so every genre gets a turn before any
-repeats, and no weekly sequel breaks the cycle (Harish, 2026-12-06). A genre that the slot plan gives
+"auto" (Harish, 2026-12-22): about 7 of 10 turns go to genres that have done better than our typical
+Reel (intel/hits.py), the other 3 to the rest, as experiments. Inside each group the genre used least
+recently goes next, so proven genres rotate and every other genre still gets its try. Until any genre
+is proven they simply all take turns. No weekly sequel breaks this. A genre that the slot plan gives
 a slot of its own sits these turns out. With no genre files at all,
 Claude invents freely as before (and the weekly sequel of a winning Reel comes back).
 """
@@ -51,9 +53,29 @@ def load():
     return {g["id"]: g for g in sorted(out, key=lambda g: g["name"].lower())}
 
 
+PROVEN_SHARE = 0.7  # Harish, 2026-12-22; before that every genre got equal turns
+
+
+def explicit(slot, day):
+    """True when someone chose this Reel's genre (New post or the slot plan) and it still exists."""
+    import slots
+    wanted = os.environ.get("GENRE", "").strip().lower()
+    if not wanted or wanted == "auto":
+        wanted = (slots.slot_choice(slot, day).get("genre") or "auto") if slot else "auto"
+    return wanted != "auto" and wanted in load()
+
+
+def turn(history):
+    """"proven" or "experiment" for the next free turn: counted over the last 10 of them, so the mix
+    really comes out at 70/30 instead of depending on luck."""
+    past = [h["genre_turn"] for h in history if h.get("genre_turn")][-9:]
+    return "proven" if past.count("proven") < PROVEN_SHARE * (len(past) + 1) else "experiment"
+
+
 def pick(slot, day, history):
     """(genre or None, reason). New post's GENRE wins, then the slot plan's genre, then "auto":
-    the genre used least recently (never used first)."""
+    a proven genre or an experiment (turn), the one used least recently first. A free turn's genre
+    carries "turn", which is logged on the Reel."""
     import slots
     all_ = load()
     if not all_:
@@ -74,8 +96,21 @@ def pick(slot, day, history):
     for i, h in enumerate(history):
         if h.get("reel_genre"):
             last[h["reel_genre"]] = i
-    g = min(turns.values(), key=lambda g: (last.get(g["id"], -1), g["name"].lower()))
-    return g, "taking turns (the genre used least recently)"
+    try:
+        from intel import hits
+        good = [k for k in hits.proven() if k in turns]
+    except Exception as e:  # no numbers must not cost the slot its Reel
+        print(f"::warning::Could not tell which genres are proven ({e})")
+        good = []
+    group, why = list(turns), "taking turns (the genre used least recently)"
+    kind = turn(history)
+    if good and len(good) < len(turns):
+        group = good if kind == "proven" else [k for k in turns if k not in good]
+        why = ("a proven genre's turn (7 in 10)" if kind == "proven" else "an experiment's turn (3 in 10)") + ", the one used least recently"
+    else:
+        kind = None
+    g = min((turns[k] for k in group), key=lambda g: (last.get(g["id"], -1), g["name"].lower()))
+    return {**g, **({"turn": kind} if kind else {})}, why
 
 
 def prompt_block(genre, history):

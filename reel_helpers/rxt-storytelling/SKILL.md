@@ -55,8 +55,13 @@ real story where each moment is **caused by** the one before it.
 - **A character with feelings.** Build it around the coin buddy, whose mood changes with the
   story (bored, worried, shocked, smug). Contrast (a rival, a crowd, a before and after) is the
   story.
-- **Open a loop and pay it off late**: raise a question in the first seconds, answer it at
-  60-80%. **A loop ending**: the last moment flows back into the first so the Reel replays.
+- **Open a loop and pay it off at the very end**: raise a question in the first seconds, keep
+  tightening it, and answer it in the last beat. That answer is the punchline and the last line of
+  the video. Nothing is said or shown after it (Harish, 2026-12-22): no "Follow RXT", no comment
+  question, no moral. **A loop ending**: the last picture flows back into the first so it replays.
+- **Someone to send it to.** Write it for two real people, a viewer and the one person they would
+  forward it to ("this is literally us"). A story about a relationship (friends, couples, parents,
+  flatmates, bosses) gets sent; a lesson does not.
 - Harish (2026-12-06): no live ₹ counters, no two-friends / same-salary comparisons and no
   guess-the-number Reels, except when the brief names the genre "The big number" or "Yaaru
   jeyippa? (Who wins?)".
@@ -76,17 +81,20 @@ real story where each moment is **caused by** the one before it.
   beats busy (Harish, 2026-12-02: "too flashy and fast, hard to understand").
 
 ## Pacing
-- **Length 14 to 24 seconds.** Short enough to rewatch.
+- **Length: what the brief's LENGTH line says** (24 seconds or 15, Harish's switch). At 15 tell a
+  smaller story, never the same one faster.
 - After ~2.5 s, a medium pace: a new beat (a move, a reveal, a reaction) every 2 to 3 s, never
   a still gap over 3 s.
 - Every line of text stays on screen at least 2 s (about 1 s plus 0.3 s per word) before the
-  next replaces it. The payoff and the last line each hold about 2.5 to 3 s.
+  next replaces it. The payoff, which is the last line, holds about 2 to 2.5 s.
 - Text is short: about 8 words on screen at once at most.
 - Put a sound event on every visual hit (see `meta.json` "timeline" in the pipeline contract).
 
 ## The caption (`meta.json` "caption")
 Like our winners: the first line is the hook as a question people want to answer in the
-comments, then 1 to 3 short lines (the disclaimer if growth is shown), then **3 to 5 hashtags**.
+comments (about the people in the story), then 1 to 3 short lines (the disclaimer if growth is
+shown), then one line that says who to send it to, then "Follow RXT for better financial health",
+then **3 to 5 hashtags**. The asks live here, because the video ends on its punchline.
 Every ₹ amount in the caption names what it is spent on, like on screen ("₹150 on a snack every
 night × 30 = ₹4,500"), never a bare "₹150 a day".
 No step-by-step lists.

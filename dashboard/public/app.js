@@ -1125,6 +1125,11 @@
           <div class="set"><div><b>Reel model</b><p>${o.reelModel === "sonnet" ? "Sonnet first, Opus if it fails: lighter on your Claude usage." : "Opus first, Sonnet if it fails: best quality."}${locked}</p></div>
             <div class="seg" id="reel-model" role="radiogroup" aria-label="Reel model">
               ${["opus", "sonnet"].map((m) => `<button data-v="${m}" role="radio" aria-checked="${o.reelModel === m}" class="${o.reelModel === m ? "on" : ""}" ${isAdmin() ? "" : "disabled"}>${m === "opus" ? "Opus" : "Sonnet"}</button>`).join("")}</div></div>
+          <div class="set"><div><b>Reel length</b><p>${o.reelLength === "short" ? "New Reels are 15 seconds." : "New Reels are 24 seconds."} "Who wins?" keeps its own length.${locked}</p></div>
+            <div class="seg" id="reel-length" role="radiogroup" aria-label="Reel length">
+              ${[["long", "Long · 24 s"], ["short", "Short · 15 s"]].map(([k, n]) => `<button data-v="${k}" role="radio" aria-checked="${o.reelLength === k}" class="${o.reelLength === k ? "on" : ""}" ${isAdmin() ? "" : "disabled"}>${n}</button>`).join("")}</div></div>
+          ${o.spareReels && o.spareReels.of ? `<div class="set"><div><b>Spare Reels</b><p>Posted when a slot's own Reel can't be made. One is made at night while Claude has room.</p></div>
+            <div class="set-now"><b>${o.spareReels.ready} of ${o.spareReels.of} ready</b></div></div>` : ""}
           <div class="set"><div><b>Reel style</b><p>${o.reelStyle && o.reelStyle.rotate ? "Each Reel takes the next style in turn." : `The default look for new Reels${o.reelStyle ? ` (${o.reelStyle.engine === "web3d" ? "web 3D" : "Blender"})` : ""}.`}</p></div>
             <div class="set-now"><b>${o.reelStyle ? (o.reelStyle.rotate ? "Rotating" : esc(o.reelStyle.name)) : "–"}</b><a class="btn btn-ghost btn-sm" href="#/styles">${canPost() ? "Change" : "See styles"}</a></div></div>
         </div></section>
@@ -1153,6 +1158,17 @@
         try {
           await api("/api/reelmodel", { method: "POST", body: { model: b.dataset.v } });
           toast(`Reels now use ${b.dataset.v === "opus" ? "Opus" : "Sonnet"} first`);
+          bust();
+          refresh();
+        } catch (e) { oops(e, 6000); }
+      };
+    });
+    document.querySelectorAll("#reel-length button").forEach((b) => {
+      b.onclick = async () => {
+        if (!isAdmin() || b.dataset.v === o.reelLength) return;
+        try {
+          await api("/api/reellength", { method: "POST", body: { length: b.dataset.v } });
+          toast(`New Reels are now ${b.dataset.v === "short" ? "15" : "24"} seconds`);
           bust();
           refresh();
         } catch (e) { oops(e, 6000); }
@@ -1980,7 +1996,8 @@
           <div class="card"><h2>How genres work</h2>
             <ul class="small muted genre-help">
               <li>Pick a genre for each Reel slot on <a href="#/slots">Slots</a>, or for one Reel on <a href="#/new">New post</a>.</li>
-              <li><b>Bot decides</b> cycles through every genre in turn: the genre used least recently goes next, so each one gets a turn before any repeats.</li>
+              <li><b>Bot decides</b> gives about 7 of 10 turns to genres that have beaten your typical Reel and 3 to the others, as experiments. In each group the genre used least recently goes next.</li>
+              <li><b>A hit gets two follow-ups:</b> when a Reel passes 500 views, the next free turns within 3 days tell two new stories in that genre with the same tension.</li>
               <li>Write the prompt as a creative brief, not a list of topics: the kind of story, how it's built, the angle, how it ends. Claude invents a brand-new idea inside it every time and avoids repeating earlier Reels in the same genre.</li>
               <li>Leave the look out: visuals follow the Reel house style. The money-claims rules and the 30-line limit always still apply, even if a genre says otherwise.</li>
               <li>News, checklists and promotional posts stay carousels.</li>

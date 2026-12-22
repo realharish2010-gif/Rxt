@@ -73,13 +73,14 @@ small payoffs. Keep those for carousels.
   time. After about 2.5 s, ease to a medium pace, only a
   little slower, never slow: a new beat (cut, reveal, reaction) every 2 to 3 s, and
   every caption line stays readable on screen for at least 2 s (about 1 s plus 0.3 s per word)
-  before the next replaces it. The big reveal and the end card each hold about 2.5 to 3 s. Between
+  before the next replaces it. The big reveal, which is the ending, holds about 2 to 2.5 s. Between
   beats keep gentle motion (camera drift, idle bob, gems): calmer, never still.
-- **Length 14 to 24 seconds.** Short enough to rewatch. Make the last frame flow back into the first
+- **Length: what the brief's LENGTH line says** (24 seconds or 15). Make the last frame flow back into the first
   so the loop is seamless.
-- **Open a loop and pay it off late.** Raise a question early, pay it off at 60-80%.
-- **Comment bait** that people actually answer: "A or B?", "Tag the friend
-  who…", "What would you add?". **Save bait** for useful numbers: "Save this for payday".
+- **Open a loop and pay it off at the very end.** Raise a question early, answer it in the last beat.
+- **End on the punchline** (Harish, 2026-12-22). It is the last thing said and shown: no "Follow RXT",
+  no comment question, no moral after it. The asks go in the caption: a question about the people in
+  the story, one line on who to send it to, then "Follow RXT for better financial health".
 - **Relatable and fun beats preachy.** Humour, characters, Indian context (chai, Swiggy-style
   orders written as a generic "food app", UPI, rent, salary day, Diwali shopping, EMIs), ₹ amounts.
 - **Readable on a phone**: big text (headlines 90-130px, body 50px or more), max ~8 words on screen
@@ -122,8 +123,7 @@ numbers. They were **little stories with a character**. Copy the *approach*, nev
 - **Captions that tell the story in the hero's voice**, one short line at a time at the bottom,
   with ONE word highlighted: "Years 1-10: kinda **boring**." → "Then it starts **moving**…" →
   "Then it gets **ridiculous**." Tension lines like "Surely he wins… right?" before a twist.
-- **Punchline + comment bait as a choice**: "Are you partying… or stacking? Comment PARTY or
-  STACK". End on the hero's smug face so the loop restarts nicely.
+- **The punchline ends it**; the choice people answer ("PARTY or STACK?") goes in the caption. End on the hero's smug face so the loop restarts nicely.
 - **Juice on every beat**: confetti bursts on milestones (`world.Confetti`), squash on landings,
   pop-in springs on every label, speech bubbles from side characters ("bro… can I borrow ₹500?"),
   tilted tags ("EMI OVERDUE"), a sound event on every visual hit.
@@ -154,7 +154,7 @@ the growing coin stack with a live ₹ counter, the side-by-side comparison and 
 in that Reel only. The genre "Yaaru jeyippa? (Who wins?)" (`reel_genres/who-wins.md`) may use them too,
 and its brief also sets its own length, number of text lines and ending.
 
-- **An open loop**: raise a question in the first seconds and pay it off only at 60-80%.
+- **An open loop**: raise a question in the first seconds and pay it off only in the last beat.
 - **A loop ending**: the last shot flows back into the first so the Reel replays seamlessly.
 
 ### Your idea (invent it every time)
