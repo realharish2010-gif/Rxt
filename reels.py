@@ -392,7 +392,18 @@ def _publish_once(post, graph, token, uid, video):
         fields.pop("share_to_feed")
         fields["trial_params"] = json.dumps({"graduation_strategy": trial})
         print(f"Posting as a trial Reel (graduation: {trial})", flush=True)
+    import ai_label
+    post.pop("ai_label", None)
+    if ai_label.wanted(post):
+        fields[ai_label.FIELD] = "true"
     r = requests.post(f"{graph}/{uid}/media", data=fields, timeout=60)
+    if not r.ok and fields.get(ai_label.FIELD) and ai_label.refused(r.text):
+        print(f"::warning::Instagram did not take the AI label, posting without it: {r.text[:300]}")
+        fields.pop(ai_label.FIELD)
+        r = requests.post(f"{graph}/{uid}/media", data=fields, timeout=60)
+    if r.ok and fields.get(ai_label.FIELD):
+        post["ai_label"] = True  # logged with the post
+        print("AI label: on", flush=True)
     if not r.ok:
         # never quietly post a trial to followers instead: it fails here and the alert says why
         raise SystemExit(f"Instagram error{' creating the trial Reel' if trial else ''}: {r.text}")

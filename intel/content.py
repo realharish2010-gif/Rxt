@@ -21,7 +21,7 @@ FILE = "content.json"
 LOG_FIELDS = ("topic", "hook", "template", "content_type", "hook_style", "topic_area", "angle", "promo_angle",
               "slot", "post_time", "local_day", "format", "source", "reel_genre", "reel_visual_style",
               "reel_style_by", "reel_engine", "reel_director", "reel_format", "reel_idea", "sequel_of",
-              "follow_up_of", "genre_turn", "reel_length", "hook_mark", "spare",
+              "follow_up_of", "genre_turn", "reel_length", "hook_mark", "spare", "ai_label",
               "restyle_of", "remake_of", "trial", "run_id", "forced")
 
 

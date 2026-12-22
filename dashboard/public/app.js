@@ -1075,6 +1075,7 @@
       </div>`;
     }).join("");
     const extras = t.posts.filter((x) => !(s.slots || {})[whereSlot(x, s)]);
+    const ai = o.aiLabel || { on: true, unknown: true };
     const xp = o.crosspost || { facebook: false, youtube: false };
     const xpOn = [xp.facebook && "Facebook", xp.youtube && "YouTube Shorts"].filter(Boolean);
     const xpText = xp.unknown ? "Couldn't read these switches just now; reload to try again"
@@ -1128,6 +1129,9 @@
           <div class="set"><div><b>Reel length</b><p>${o.reelLength === "short" ? "New Reels are 15 seconds." : "New Reels are 24 seconds."} "Who wins?" keeps its own length.${locked}</p></div>
             <div class="seg" id="reel-length" role="radiogroup" aria-label="Reel length">
               ${[["long", "Long · 24 s"], ["short", "Short · 15 s"]].map(([k, n]) => `<button data-v="${k}" role="radio" aria-checked="${o.reelLength === k}" class="${o.reelLength === k ? "on" : ""}" ${isAdmin() ? "" : "disabled"}>${n}</button>`).join("")}</div></div>
+          <div class="set"><div><b>AI label</b><p>${ai.unknown ? "Couldn't read this switch just now; reload to try again" : ai.on ? "Reels with the AI voice carry Meta's AI label on Instagram and Facebook" : "New Reels go out without Meta's AI label"}.${locked}</p></div>
+            <div class="seg" id="ai-label" role="radiogroup" aria-label="AI label">
+              ${[[true, "On"], [false, "Off"]].map(([k, n]) => `<button data-v="${k}" role="radio" aria-checked="${!ai.unknown && ai.on === k}" class="${!ai.unknown && ai.on === k ? "on" : ""}" ${isAdmin() && !ai.unknown ? "" : "disabled"}>${n}</button>`).join("")}</div></div>
           ${o.spareReels && o.spareReels.of ? `<div class="set"><div><b>Spare Reels</b><p>Posted when a slot's own Reel can't be made. One is made at night while Claude has room.</p></div>
             <div class="set-now"><b>${o.spareReels.ready} of ${o.spareReels.of} ready</b></div></div>` : ""}
           <div class="set"><div><b>Reel style</b><p>${o.reelStyle && o.reelStyle.rotate ? "Each Reel takes the next style in turn." : `The default look for new Reels${o.reelStyle ? ` (${o.reelStyle.engine === "web3d" ? "web 3D" : "Blender"})` : ""}.`}</p></div>
@@ -1169,6 +1173,18 @@
         try {
           await api("/api/reellength", { method: "POST", body: { length: b.dataset.v } });
           toast(`New Reels are now ${b.dataset.v === "short" ? "15" : "24"} seconds`);
+          bust();
+          refresh();
+        } catch (e) { oops(e, 6000); }
+      };
+    });
+    document.querySelectorAll("#ai-label button").forEach((b) => {
+      b.onclick = async () => {
+        const enable = b.dataset.v === "true";
+        if (!isAdmin() || ai.unknown || enable === ai.on) return;
+        try {
+          await api("/api/ailabel", { method: "POST", body: { enabled: enable } });
+          toast(enable ? "New Reels carry the AI label" : "AI label is off for new Reels");
           bust();
           refresh();
         } catch (e) { oops(e, 6000); }

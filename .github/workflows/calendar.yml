@@ -286,6 +286,7 @@ jobs:
         if: steps.due.outputs.slot != '' && vars.AUTO_PUBLISH == 'true' && !inputs.test
         run: python main.py publish
         env:
+          AI_LABEL: ${{ vars.AI_LABEL }}  # Meta's AI label on narrated Reels; "false" = off (dashboard switch)
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           FORCE_PUBLISH: ${{ inputs.force }}
@@ -329,6 +330,7 @@ jobs:
         env:
           CROSSPOST_FOLDER: ${{ steps.publish.outputs.crosspost }}
           POST_FACEBOOK: ${{ vars.POST_FACEBOOK }}
+          AI_LABEL: ${{ vars.AI_LABEL }}
           POST_YOUTUBE: ${{ vars.POST_YOUTUBE }}
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
