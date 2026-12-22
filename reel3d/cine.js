@@ -1,6 +1,6 @@
 // RXT camera crew + places for the web 3D Reels: the Three.js twin of
 // reel_helpers/cinematography/scripts/film.py (read reel_helpers/cinematography/SKILL.md for the
-// rules: 2+ genuinely different places, a varied shot list, motivated moves, clean transitions).
+// rules: about 4 genuinely different places, a varied shot list, motivated moves, clean transitions).
 // Everything is a pure function of t, like the rest of the kit.
 //
 //   const C = await import('/reel3d/cine.js');
@@ -25,7 +25,10 @@ const FOV = {establishing: 50, wide: 44, full: 38, medium: 34, close: 30, ecu: 2
 export const ANGLES = {eye: 3, low: -14, worm: -30, high: 26, top: 78, ots: 6};
 export const MOVES = ['static', 'dolly_in', 'dolly_out', 'truck_left', 'truck_right', 'arc_left', 'arc_right', 'crane_up',
   'crane_down', 'pedestal_up', 'pedestal_down', 'tilt_up', 'tilt_down', 'pan_left', 'pan_right', 'dolly_zoom', 'track'];
-export const INTO = ['cut', 'match', 'whip_left', 'whip_right', 'dip', 'push', 'defocus', 'smash'];
+// between two places a cut, match or smash becomes a blend: the picture never jumps from place to place
+export const INTO = ['cut', 'match', 'blend', 'whip_left', 'whip_right', 'dip', 'push', 'defocus', 'smash'];
+// seconds either side of the change where both places show, mixed
+const MIX = {blend: .24, defocus: .2, push: .14, dip: 0};
 // how the first shot arrives: [seconds to land, kick on landing] (same as film.py OPENERS)
 export const OPENERS = {rush: [.9, .45], drop: [1.2, 0], rise: [1.1, 0], reveal: [1.1, 0], orbit: [1.1, 0], snap: [.4, .9], none: [0, 0]};
 const UP = new THREE.Vector3(0, 1, 0);
@@ -40,7 +43,7 @@ const breath = (t, s, a) => new THREE.Vector3(Math.sin(t * .83 + s) * .6 + Math.
 // down the left edge during the opener. Never a white flash. flash: 0 off, .8 default, 1 loud.
 export function director({handheld = .3, energy = 1, opener = 'rush', flash = .8, streak = '255,200,150', leak = '255,140,60'} = {}) {
   const places = {}, shots = [], flashes = [];
-  let dipEl = null, leakEl = null, streakEl = null;
+  let mixEl = null, mixG = null, dipEl = null, leakEl = null, streakEl = null;
   // the kit's own lighting, restored for theme places so no earlier place's fog or light leaks in
   const base = {fog: scene.fog, key: key.intensity, hemi: hemi.intensity, ground: Wd.ground.material.color.clone()};
   const D = {
@@ -77,7 +80,41 @@ export function director({handheld = .3, energy = 1, opener = 'rush', flash = .8
      *  at() (the shot is then framed on where the subject is now). */
     at(t, animate = null) {
       let i = shots.findIndex(s => t < s.t1); if (i < 0) i = shots.length - 1;
-      const s = shots[i];
+      const m = D.mixAt(t, i);
+      if (!mixEl) {
+        mixEl = document.createElement('canvas'); mixEl.width = K.renderer.domElement.width; mixEl.height = K.renderer.domElement.height;
+        mixEl.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0'; mixG = mixEl.getContext('2d');
+        stage.insertBefore(mixEl, K.$('vig'));
+      }
+      if (m) {          // the other place, drawn first and laid over this one by its weight
+        D._set(m.i, t, animate); K.draw();
+        mixG.drawImage(K.renderer.domElement, 0, 0, mixEl.width, mixEl.height);
+      }
+      mixEl.style.opacity = m ? m.w.toFixed(3) : 0;
+      const r = D._set(i, t, animate);
+      mixEl.style.filter = K.renderer.domElement.style.filter;
+      return r;
+    },
+    /** How shot i arrives, with cuts between places turned into blends. */
+    into(i) {
+      const s = shots[i], a = shots[i - 1];
+      return a && a.place !== s.place && ['cut', 'match', 'smash'].includes(s.into) ? 'blend' : s.into;
+    },
+    /** The blend at time t while shot i is on: {i: the other shot, w: how much of it shows}, or null. */
+    mixAt(t, i) {
+      for (const [k, o] of [[i, i - 1], [i + 1, i + 1]]) {
+        const s = shots[k], a = shots[k - 1];
+        if (!s || !a) continue;
+        const x = D.into(k);
+        if (a.place === s.place && x !== 'blend') continue;
+        const half = Math.min(MIX[x] ?? .1, (a.t1 - a.t0) / 3, (s.t1 - s.t0) / 3), dt = Math.abs(t - s.t0);
+        if (dt < half) return {i: o, w: smoother((1 - dt / half) / 2)};
+      }
+      return null;
+    },
+    /** Sets the whole picture for shot i at time t (at() picks the shot). */
+    _set(i, t, animate) {
+      const s = shots[i], into = D.into(i);
       for (const [n, p] of Object.entries(places)) p.g.visible = n === s.place;
       const p = places[s.place];
       if (D._sky !== s.place) {
@@ -99,17 +136,21 @@ export function director({handheld = .3, energy = 1, opener = 'rush', flash = .8
       // transitions
       let yaw = 0, push = 0, blur = 0, dip = 0;
       const next = shots[i + 1];
-      const intoFx = (x, dt) => {   // dt: time since that shot's start (negative = before it)
-        const k = Math.max(0, 1 - Math.abs(dt) / .14);
+      // dt: time since that shot's start (negative = before it). coming: this is the arriving shot, else the
+      // leaving one. While both show, each move simply carries on past the change.
+      const intoFx = (x, how, dt, coming) => {
+        const near = r => Math.max(0, 1 - Math.abs(dt) / r), run = r => Math.min(1.8, Math.max(0, 1 + (coming ? -dt : dt) / r));
+        const k = near(.14);
         // whip: the outgoing shot swings away, the incoming one swings in from the other side
-        if (x.into.startsWith('whip')) { yaw += (x.into === 'whip_left' ? -1 : 1) * (dt < 0 ? 1 : -1) * k * k * 32; blur = Math.max(blur, k * 24); }
-        if (x.into === 'push') { const kk = Math.max(0, 1 - Math.abs(dt) / .2); push += (dt < 0 ? .45 : -.3) * kk * kk; blur = Math.max(blur, kk * 10); }
-        if (x.into === 'dip') dip = Math.max(dip, Math.max(0, 1 - Math.abs(dt) / .14));
-        if (x.into === 'defocus') blur = Math.max(blur, Math.max(0, 1 - Math.abs(dt) / .2) ** 1.4 * 14);
-        if (x.into === 'smash' && dt >= 0 && dt < .27) push += .16 * (1 - dt / .27) ** 2;   // lands punched in, settles
+        if (how.startsWith('whip')) { yaw += (how === 'whip_left' ? -1 : 1) * (coming ? -1 : 1) * run(.14) ** 2 * 32; blur = Math.max(blur, k * 24); }
+        if (how === 'push') { const kk = near(.2); push += (coming ? -.3 : .45) * run(.2) ** 2; blur = Math.max(blur, kk * 10); }
+        if (how === 'blend') { push += (coming ? -.1 : .1) * run(.4) ** 2; blur = Math.max(blur, near(.27) ** 1.4 * 8); }   // both cameras glide forward through a soft moment
+        if (how === 'dip') dip = Math.max(dip, near(.27));
+        if (how === 'defocus') blur = Math.max(blur, near(.3) ** 1.4 * 14);
+        if (how === 'smash' && dt >= 0 && dt < .27) push += .16 * (1 - dt / .27) ** 2;   // lands punched in, settles
       };
-      if (i > 0) intoFx(s, t - s.t0);
-      if (next) intoFx(next, t - next.t0);
+      if (i > 0) intoFx(s, into, t - s.t0, true);
+      if (next) intoFx(next, D.into(i + 1), t - next.t0, false);
       const fwd = pose.look.clone().sub(pose.cam).normalize();
       const c = pose.cam.clone().addScaledVector(fwd, push * pose.d);
       // interiors: keep the moved camera inside the walls too, widening the lens to hold the framing
@@ -141,7 +182,7 @@ export function director({handheld = .3, energy = 1, opener = 'rush', flash = .8
         if (p.g.userData.bounds) clampIn(p.g.userData.bounds, c);   // inside the walls (last): the wider lens does the rush
       }
       if (kind && OPENERS[kind][1] && el >= land && el < land + .34) kickAmt = OPENERS[kind][1];
-      if (i > 0 && s.into === 'smash' && el < .34) kickAmt = .6;
+      if (into === 'smash' && el >= 0 && el < .34) kickAmt = .6;
       if (kickAmt) {    // a short decaying kick on landing (same shape as film.py's punch)
         const k = Math.round((el - (i === 0 ? land : 0)) * 30), v = .08 * kickAmt * Math.exp(-k / 3) * Math.sin(k * 2.2);
         const rt = fwd.clone().cross(UP).normalize();
@@ -164,8 +205,9 @@ export function director({handheld = .3, energy = 1, opener = 'rush', flash = .8
       const hits = flashes.slice();
       if (kind && land) hits.push([s.t0 + land, OPENERS[kind][1] ? 1 : .75]);
       for (const x of shots.slice(1)) {
-        if (x.into === 'smash') hits.push([x.t0, 1]);
-        else if (x.into === 'push' || x.into.startsWith('whip')) hits.push([x.t0, .5]);
+        const how = D.into(x.i);
+        if (how === 'smash') hits.push([x.t0, 1]);
+        else if (how === 'push' || how.startsWith('whip')) hits.push([x.t0, .5]);
       }
       for (const [ht, st] of hits) if (t >= ht && t < ht + .45) hit = Math.max(hit, st * Math.exp(-(t - ht) * 30 / 3.2));
       if (i === 0 && kind && land) { const u = el / (land + .33); if (u < 1) lk2 = Math.sin(Math.PI * u) ** 1.2; }
@@ -191,7 +233,8 @@ export function director({handheld = .3, energy = 1, opener = 'rush', flash = .8
       const dur = duration || end;
       if (duration && Math.abs(end - duration) > .1) pr.push(`the last shot ends at ${end}s but the Reel runs ${duration}s: end it at the duration`);
       shots.forEach(s => { on[s.place] = (on[s.place] || 0) + s.t1 - s.t0; });
-      if (Object.keys(on).length < 2) pr.push('only one place on screen: every Reel needs at least 2 genuinely different places');
+      const want = dur >= 15 ? 4 : dur >= 9 ? 3 : 2, got = Object.keys(on).length;
+      if (got < want) pr.push(`${got} place(s) on screen: a Reel this long needs ${want} genuinely different places`);
       for (const [n, v] of Object.entries(on)) if (v < 2) pr.push(`place ${n} is on screen only ${v.toFixed(1)}s`);
       for (const n of Object.keys(places)) if (!on[n]) pr.push(`place ${n} is built but never filmed`);
       const need = Math.max(4, Math.ceil(dur / 4.5));

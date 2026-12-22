@@ -3,8 +3,8 @@ python reels_blender.py run <folder> -- --check 1,150,330,600 --out test
 python reels_blender.py run <folder> -- --start 1 --end 40 --out frames
 python reels_blender.py shots <folder>          the shot list and the film check
 
-Two places and the shots below only show how the helpers are called. They are not default
-content: pick the places and shots from the story (reel_helpers/cinematography/SKILL.md).
+The two places and the shots below only show how the helpers are called (a real Reel has about
+4 places, so the film check of this template fails on that). They are not default content: pick the places and shots from the story (reel_helpers/cinematography/SKILL.md).
 """
 import os, sys
 SKILL = os.environ.get("STYLE_SKILL", os.path.dirname(os.path.abspath(__file__)))
@@ -68,7 +68,7 @@ D.shot(3.0, 6.5, "gameshow", b1, size="close", move="pedestal_up")
 D.shot(6.5, 10.0, "gameshow", b1, size="establishing", angle="high", move="crane_down")
 D.shot(10.0, 14.0, "newsdesk", b2, size="medium", angle="high", move="dolly_in", into="dip")
 D.shot(14.0, 17.0, "newsdesk", b2, size="close", angle="eye", move="pedestal_up", frame="center", into="smash")   # the reveal: a vision-mixer hard cut
-D.shot(17.0, 20.0, "gameshow", b1, size="wide", angle="eye", move="dolly_in", into="cut")
+D.shot(17.0, 20.0, "gameshow", b1, size="wide", angle="eye", move="dolly_in", into="blend")
 D.finish()
 
 # --- TEXT (strings come from the script given to you; these are placeholders) ---

@@ -322,8 +322,10 @@ export function endFrame(t) {
   flashEl.style.opacity = Math.min(1, fx.flash) * .6;
   const sh = fx.shake; stage.style.transform = sh ? `translate(${Math.sin(t * 90) * 14 * sh}px,${Math.cos(t * 77) * 10 * sh}px)` : '';
   grain(Math.round(t * 30));
-  composer ? composer.render() : renderer.render(scene, cam);
+  draw();
 }
+/** Draws the 3D scene as it stands (cine.js also uses it for the second picture of a blend). */
+export function draw() { cam.updateProjectionMatrix(); composer ? composer.render() : renderer.render(scene, cam); }
 /** an HTML overlay layer for one shot: {dom, fits, show(on)}; theme 'dark' = white text, 'light' = dark green text */
 export function layer(theme = 'dark') {
   const dom = el('div', 'blk ' + (theme === 'light' ? 'light' : 'dark'), ui);

@@ -24,7 +24,7 @@ and how the pipeline previews, renders and finishes them.
     }}
    ```
 
-   - `"set"`: one line naming the places you built (every Reel has at least 2). The prompt of
+   - `"set"`: one line naming the places you built (every Reel has about 4). The prompt of
      later Reels in the same style lists these, so they don't repeat a place.
    - `"film"`: the storyboard, the places and the shot list (see
      `reel_helpers/cinematography/SKILL.md`). Visual planning only: it never changes the words.
@@ -100,7 +100,8 @@ and how the pipeline previews, renders and finishes them.
   Single frames are in `<folder>/stills/`.
 - `python reels_blender.py shots <folder>` prints the shot list and the film check from the last
   run of the scene (`film.json`). Fix every FAIL. Preview a frame from every place and the frames
-  around each transition.
+  around each transition (a change of place is always smooth: both places are mixed for a few frames,
+  which take twice as long to render).
 - The command prints how long each frame took and any Python errors.
 - Do not render the full video yourself. The pipeline does that on many machines, adds the music,
   the sound effects on your `events` and the voiceover on your `voice` lines, and makes the

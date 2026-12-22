@@ -472,7 +472,7 @@ Make visuals look better.
 3. Read reel_styles/PIPELINE.md (how the scene must work), then the style skill {styles.rel(style['skill'])} and the
    files it points to in {styles.rel(style['dir'])}/. The style decides the look only; the cinematography helper
    decides how it is directed and filmed: plan the opening, the retention map, the places and shots ("film" in
-   meta.json), then build {rel}/scene.py with film.Director (a striking but clear first second, at least 2 genuinely
+   meta.json), then build {rel}/scene.py with film.Director (a striking but clear first second, about 4 genuinely
    different places, a varied shot list with a re-hook in the middle). `python reels_blender.py shots {rel}`
    shows the film check; fix every FAIL. The film helper adds the opening hook (3 hits in ~2.5 s); put the
    whoosh/boom/impact sounds and the hook-line slams on the FILM_HOOK times it prints.

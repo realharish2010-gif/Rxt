@@ -357,40 +357,60 @@ def composite(base, top):
 
 # Optional per-style image passes (numpy, float RGBA, rows bottom-up), set by sets.py:
 # GRADE(base) runs on the set before the text goes on; FINISH(out) runs on the finished frame.
+# AIR(lin, scene, frame) adds light to the set in linear light, before the bloom (sun beams in dusty air).
 GRADE = None
 FINISH = None
+AIR = None
 # Shared passes on the set only (never the text), each fx(base, frame) -> base. The film helper
 # (reel_helpers/cinematography) puts its camera transitions (whip smear, push blur, dip) here.
 FX = []
+# MIX(f) -> None, or (weight, show): on the few frames where one place blends into the next, the film
+# helper's show(True) switches to the other shot, which is rendered too and mixed in by its weight.
+MIX = None
+MAX_SECONDS = 35        # what the self-check accepts per frame (a style's look may raise it)
 
 _ready = set()
+
+def _set(main, f, outdir):
+    """The set alone at frame f, through the active shot: render, air, bloom, view transform, grade."""
+    a, tm = os.path.join(outdir, f"_set{f}.exr"), os.path.join(outdir, f"_tm{f}.png")
+    st = main.render.image_settings
+    st.file_format = "OPEN_EXR"; st.color_depth = "16"; st.exr_codec = "ZIP"; st.color_mode = "RGBA"
+    try:
+        _render(main, f, a)
+    finally:
+        st.file_format = "PNG"; st.color_depth = "8"
+    lin = _pixels(a)
+    if AIR:
+        lin = AIR(lin, main, f)
+    lin = bloom(lin, main.view_settings.exposure)
+    base = _tonemap(main, lin, tm)
+    os.remove(a); os.remove(tm)
+    return GRADE(base) if GRADE else base
 
 def frame(main, overlay, f, outdir):
     """Writes outdir/f_####.png at OUT size. Returns (seconds, set_pixels before transitions, text_pixels)."""
     t = time.time()
     if main.name not in _ready:
         upgrade(main); _ready.add(main.name)
-    a, b = os.path.join(outdir, f"_set{f}.exr"), os.path.join(outdir, f"_txt{f}.png")
-    tm = os.path.join(outdir, f"_tm{f}.png")
-    st = main.render.image_settings
-    st.file_format = "OPEN_EXR"; st.color_depth = "16"; st.exr_codec = "ZIP"; st.color_mode = "RGBA"
+    b = os.path.join(outdir, f"_txt{f}.png")
     prof = [time.time()]
-    try:
-        _render(main, f, a)
-    finally:
-        st.file_format = "PNG"; st.color_depth = "8"
+    base = _set(main, f, outdir)
+    m = MIX(f) if MIX else None
+    if m:
+        weight, show = m
+        show(True)
+        try:
+            other = _set(main, f, outdir)
+        finally:
+            show(False)
+        base = base * (1 - weight) + other * weight
     prof.append(time.time())
     ov = overlay.scene.render
     ov.resolution_x, ov.resolution_y = OUT; ov.resolution_percentage = 100
     _render(overlay.scene, f, b)
-    prof.append(time.time())
-    lin = _pixels(a)
-    lin = bloom(lin, main.view_settings.exposure)
-    base = _tonemap(main, lin, tm)
     top = _pixels(b)
     prof.append(time.time())
-    if GRADE:
-        base = GRADE(base)
     lit = base                      # the self-check measures light before transitions dim or smear it
     for fx in FX:
         base = fx(base, f)
@@ -401,10 +421,9 @@ def frame(main, overlay, f, outdir):
     _save(out, os.path.join(outdir, f"f_{f:04d}.png"))
     prof.append(time.time())
     if os.environ.get("RXT_PROFILE"):
-        print("PROFILE set %.1f text %.1f light %.1f finish %.1f" % tuple(b - a for a, b in zip(prof, prof[1:])), flush=True)
-    for p in (a, b, tm):
-        os.remove(p)
-    return time.time() - t, lit, top
+        print("PROFILE set %.1f text %.1f finish %.1f" % tuple(b - a for a, b in zip(prof, prof[1:])), flush=True)
+    os.remove(b)
+    return (time.time() - t) / (2 if m else 1), lit, top      # per picture: a blend frame draws two
 
 def cli():
     p = argparse.ArgumentParser()

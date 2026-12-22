@@ -860,6 +860,13 @@ def finish(D, frames):
         c.finish(frames)
         cams = getattr(D, "cams", None) or [bpy.context.scene.camera]
         owner = getattr(D, "owner", None)
+        if owner is not None:
+            # while two places blend, a cutout in the other place faces the camera filming that place
+            owner, mix, shots = list(owner), getattr(D, "mix", {}), D.shots
+            home = {n for n, p in D.places.items() if c.card.name in p.coll.all_objects}
+            for f, (i, _) in mix.items():
+                if f < len(owner) and shots[i].place in home and shots[owner[f]].place not in home:
+                    owner[f] = i
         for i, cam in enumerate(cams):
             con = c.card.constraints.new("LOCKED_TRACK")
             con.target = cam; con.track_axis = "TRACK_NEGATIVE_Y"; con.lock_axis = "LOCK_Z"

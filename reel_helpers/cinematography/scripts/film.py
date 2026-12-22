@@ -59,7 +59,7 @@ ANGLES = {"eye": 3.0, "low": -14.0, "worm": -30.0, "high": 26.0, "top": 78.0, "o
 MOVES = ("static", "dolly_in", "dolly_out", "truck_left", "truck_right", "arc_left", "arc_right",
          "crane_up", "crane_down", "pedestal_up", "pedestal_down", "tilt_up", "tilt_down",
          "pan_left", "pan_right", "dolly_zoom", "track")
-TRANSITIONS = ("cut", "match", "whip_left", "whip_right", "whip", "dip", "push", "defocus", "smash")
+TRANSITIONS = ("cut", "match", "blend", "whip_left", "whip_right", "whip", "dip", "push", "defocus", "smash")
 
 # Openers: how the first shot arrives (the first ~1 s of the Reel). Each starts from a striking but
 # readable camera position and lands, eased out, on the shot's own framing; the shot's own move
@@ -240,9 +240,11 @@ class Director:
         yaw: degrees round the subject from its front (0 = straight on); default alternates ±28.
         frame: where the subject sits across the frame: left, right, center, auto.
         rack: [(t, target), ...] pulls focus to target (Buddy/object/point) at time t.
-        into: how this shot is entered from the previous one: cut match whip_left whip_right dip
+        into: how this shot is entered from the previous one: cut match blend whip_left whip_right dip
         push defocus (soft focus out and in, for a calm change of place or time) smash (a hard cut
         that lands punched-in and settles with a kick: the reveal, at most once or twice).
+        Into another place it is always smooth: a cut, match or smash becomes a blend, and the others
+        mix both places too.
         pos/look: give exact camera and aim points instead of framing on a subject.
         open: how the first shot arrives (OPENERS: rush drop rise reveal orbit snap none). The first
         shot gets the style's opener when it gives none; it lands in about a second, then the
@@ -455,6 +457,25 @@ class Director:
         self.owner[0] = 0
         self.owner[self.frames + 1] = len(shots) - 1
 
+        # Between places the picture never jumps: a plain cut becomes a blend, and every other transition is
+        # mixed too. mix: frame -> (the other shot, how much of it shows). Only those frames render twice.
+        self.mix = {}
+        for i in range(1, len(shots)):
+            a, b = shots[i - 1], shots[i]
+            if a.place == b.place and b.into != "blend":
+                continue
+            if b.into in ("cut", "match", "smash"):
+                if b.into == "smash":
+                    notes.append(f"smash into another place at {b.t0}s became a blend: keep smash for cuts inside a place")
+                b.into = "blend"
+            half = {"blend": 7, "defocus": 6, "push": 4, "dip": 0}.get(b.into, 3)
+            half = min(half, (a.f1 - a.f0) // 3, (b.f1 - b.f0) // 3)
+            for k in range(half):
+                w = smoother((k + 0.5) / (2 * half))
+                self.mix[a.f1 - half + 1 + k] = (i, w)
+                self.mix[b.f0 + half - 1 - k] = (i - 1, w)
+        self._force = None
+
         whip = {}   # frame -> extra yaw degrees (camera swing) for whip transitions
         push = {}   # frame -> extra dolly as a share of the distance
         for i, sh in enumerate(shots):
@@ -475,10 +496,15 @@ class Director:
                     push[sh.f0 + k] = -0.3 * (1 - k / 6) ** 2
                 self.fx.append(("push", prev.f1 - 5, sh.f0 + 5, 1))
                 self.flashes.append((sh.f0, 0.5))
+            elif sh.into == "blend":      # both cameras glide forward through it, so it reads as one move
+                for k in range(12):
+                    push[prev.f1 - 11 + k] = 0.10 * ((k + 1) / 12) ** 2
+                    push[sh.f0 + k] = -0.10 * (1 - k / 12) ** 2
+                self.fx.append(("defocus", prev.f1 - 7, sh.f0 + 7, 0.4))     # a soft moment hides the overlap
             elif sh.into == "dip":
-                self.fx.append(("dip", prev.f1 - 4, sh.f0 + 4, 1))
+                self.fx.append(("dip", prev.f1 - 7, sh.f0 + 7, 1))
             elif sh.into == "defocus":
-                self.fx.append(("defocus", prev.f1 - 6, sh.f0 + 6, 1))
+                self.fx.append(("defocus", prev.f1 - 8, sh.f0 + 8, 1))
             elif sh.into == "smash":
                 for k in range(8):
                     push[sh.f0 + k] = 0.16 * (1 - k / 8) ** 2      # lands punched in, settles back
@@ -542,7 +568,7 @@ class Director:
             for k in range(10):
                 kick[fr + k] = kick.get(fr + k, 0) + 0.08 * st * math.exp(-k / 3) * math.sin(k * 2.2)
         self.cams = []
-        self._path = {}
+        self._path = {}; self._reach = {}      # frame -> camera; (shot, frame) -> the same, a little past both ends
         speeds = []
         for i, sh in enumerate(shots):
             camd = bpy.data.cameras.new(f"shot{i + 1:02d}")
@@ -563,7 +589,8 @@ class Director:
                 focus_pts.append((fr, self._point(tgt, fr)))
             prev_dir, prev_rot = None, None
             span = max(1, sh.f1 - sh.f0)
-            for f in range(sh.f0 - 1, sh.f1 + 2):      # one frame either side for motion blur
+            for f in range(sh.f0 - 9, sh.f1 + 10):     # a little either side: blends and motion blur
+                own = min(max(f, sh.f0), sh.f1); past = abs(f - own)      # outside its own frames a move carries on
                 u = ease((f - sh.f0) / span)
                 off = Vector()
                 if sub0 is not None:
@@ -572,12 +599,12 @@ class Director:
                 c, t, ln = self._moved(sh, cam0, aim0, lens0, d, u, off)
                 if f in lens_k:
                     ln *= 1 + lens_k[f]           # the hook's punch-in
-                if f in push:
-                    c += (t - c).normalized() * d * push[f]
+                if own in push:
+                    c += (t - c).normalized() * d * (push[own] * (1 + 0.12 * past))
                 near = None
                 if sh.open_n and f < sh.f0 + sh.open_n:
-                    c, t, ln, near = self._opener(sh, c, t, ln, d, (f - sh.f0) / sh.open_n)
-                if f in kick:
+                    c, t, ln, near = self._opener(sh, c, t, ln, d, max(0, f - sh.f0) / sh.open_n)
+                if f in kick and past < 2:
                     fw_ = (t - c).normalized(); rt_ = fw_.cross(UP).normalized()
                     sc = max(0.3, d / 9)
                     c += (rt_ * 0.6 + UP - fw_ * 1.2) * kick[f] * sc
@@ -592,8 +619,8 @@ class Director:
                 q = (t - c).to_track_quat("-Z", "Y")
                 if sh.roll:
                     q = q @ Quaternion((0, 0, 1), math.radians(sh.roll))
-                if f in whip:
-                    q = Quaternion(UP, math.radians(-whip[f])) @ q
+                if own in whip:
+                    q = Quaternion(UP, math.radians(-whip[own] * (1 + 0.5 * past))) @ q
                 if f in quake:
                     q = q @ Quaternion((0, 0, 1), math.radians(quake[f][2]))
                 rot = q.to_euler("XYZ", prev_rot) if prev_rot else q.to_euler("XYZ")
@@ -614,6 +641,7 @@ class Director:
                 if near is not None:          # the reveal opener pulls focus from near the lens to the subject
                     fdist = fdist + (min(fdist, 0.35 * d + 0.3) - fdist) * near
                 camd.dof.focus_distance = fdist
+                self._reach[i, f] = (c.copy(), fp.copy(), d)
                 if sh.f0 <= f <= sh.f1:
                     self._path[f] = (c.copy(), fp.copy(), d)
                 camd.dof.keyframe_insert("focus_distance", frame=f)
@@ -646,7 +674,7 @@ class Director:
             if scene != D.S:
                 return
             f = int(round(scene.frame_current + scene.frame_subframe))
-            D._apply(D.owner[min(max(f, 0), D.frames + 1)])
+            D._apply(D.owner[min(max(f, 0), D.frames + 1)] if D._force is None else D._force)
         handlers.append(_film_switch)
         self._apply(0)
         self._eyelight()
@@ -796,15 +824,20 @@ class Director:
         if not s:
             return
         S = self.S
-        ld = bpy.data.lights.new("film_eyelight", "AREA")
-        ld.shape = "DISK"; ld.color = (1.0, 0.93, 0.84)
-        if hasattr(ld, "use_shadow"):
-            ld.use_shadow = True
-        o = bpy.data.objects.new("film_eyelight", ld)
-        S.collection.objects.link(o)
-        for attr in ("visible_camera", "visible_glossy", "visible_transmission"):
-            if hasattr(o, attr):
-                setattr(o, attr, False)
+        # two lights taking turns, one for the even shots and one for the odd ones, so that while two shots
+        # blend each face keeps its own light and nothing dims or pops
+        lights = []
+        for n in range(2):
+            ld = bpy.data.lights.new("film_eyelight", "AREA")
+            ld.shape = "DISK"; ld.color = (1.0, 0.93, 0.84)
+            if hasattr(ld, "use_shadow"):
+                ld.use_shadow = True
+            o = bpy.data.objects.new("film_eyelight", ld)
+            S.collection.objects.link(o)
+            for attr in ("visible_camera", "visible_glossy", "visible_transmission"):
+                if hasattr(o, attr):
+                    setattr(o, attr, False)
+            lights.append(o)
         # light linking: the eye light lights only the characters the shots frame, never the place
         rec = bpy.data.collections.new("film_eyelight_receivers")
         seen = set()
@@ -823,22 +856,30 @@ class Director:
         try:
             if not rec.objects:
                 raise ValueError("no characters")
-            o.light_linking.receiver_collection = rec
+            for o in lights:
+                o.light_linking.receiver_collection = rec
         except (AttributeError, ValueError):
             # no light linking or nothing to link: no eye light at all, so it never lights the place
             bpy.data.collections.remove(rec)
-            bpy.data.objects.remove(o)
-            bpy.data.lights.remove(ld)
+            for o in lights:
+                ld = o.data
+                bpy.data.objects.remove(o)
+                bpy.data.lights.remove(ld)
             return
         prev_rot = None
+        n = len(self.shots)
         for i, sh in enumerate(self.shots):
             on = sh.size in ("medium", "close", "ecu") and hasattr(sh.subject, "g") and sh.angle != "top"
-            for f in range(sh.f0, sh.f1 + 1):
-                if f != sh.f0 and f != sh.f1 and (f - sh.f0) % 3:
+            o = lights[i % 2]; ld = o.data
+            # as far past both ends as a blend can reach (never into this light's next turn)
+            near = [min(9, (x.f1 - x.f0) // 3 + 1) for x in (self.shots[max(0, i - 1)], self.shots[min(n - 1, i + 1)])]
+            a, b = sh.f0 - near[0], sh.f1 + near[1]
+            for f in range(a, b + 1):
+                if f not in (a, b, sh.f0, sh.f1) and (f - sh.f0) % 3:
                     continue          # key every 3rd frame (and both ends); the light moves slowly
-                if f not in self._path:
+                if (i, f) not in self._reach:
                     continue
-                cam, eye, _ = self._path[f]          # the camera and where it focuses (the face)
+                cam, eye, _ = self._reach[i, f]          # the camera and where it focuses (the face)
                 to = (eye - cam)
                 dist = max(to.length, 0.3)
                 fwd = to.normalized()
@@ -854,7 +895,9 @@ class Director:
                 ld.energy = (s * EYELIGHT_W * (eye - pos).length ** 2) if on else 0.0
                 o.keyframe_insert("location", frame=f); o.keyframe_insert("rotation_euler", frame=f)
                 ld.keyframe_insert("energy", frame=f); ld.keyframe_insert("size", frame=f)
-        for idb in (ld, o):
+        self._eyelights = lights
+        self._state = None; self._apply(0)
+        for idb in [x for o in lights for x in (o.data, o)]:
             if not (idb.animation_data and idb.animation_data.action):
                 continue
             for fc in _fcurves(idb.animation_data.action):
@@ -868,6 +911,8 @@ class Director:
         sh = self.shots[i]
         S = self.S
         S.camera = self.cams[i]
+        for k, o in enumerate(getattr(self, "_eyelights", ())):
+            o.hide_render = k != i % 2
         for name, p in self.places.items():
             hide = name != sh.place
             if p.coll.hide_render != hide:
@@ -1133,7 +1178,7 @@ class Director:
                 elif kind == "dip":
                     base = base.copy(); base[..., :3] *= (1 - k) ** 1.5
                 elif kind == "defocus":
-                    base = soft(base, base.shape[1] * 0.012 * k ** 1.4)
+                    base = soft(base, base.shape[1] * 0.012 * s * k ** 1.4)
                 elif kind == "blast":       # the explosion's radial blur, gone in ~0.25 s
                     base = zoom(base, 0.09 * (1 - (f - a) / 8) ** 2)
                 elif kind == "white":       # the hook's one white bang (at most one in the first 2.5 s)
@@ -1151,6 +1196,18 @@ class Director:
             import render
         except ImportError:
             render = None
+        if render is not None and hasattr(render, "MIX"):
+            def other(f):
+                """The second picture of a blend: (how much of it shows, switch to that shot, switch back)."""
+                if f not in self.mix:
+                    return None
+                i, w = self.mix[f]
+
+                def show(on):
+                    self._force = i if on else None
+                    self._apply(i if on else self.owner[f])
+                return w, show
+            render.MIX = other
         if render is not None and hasattr(render, "FX"):
             render.FX.append(apply)
         elif render is not None:
@@ -1169,8 +1226,9 @@ class Director:
         for sh in shots:
             on[sh.place] = on.get(sh.place, 0) + (sh.f1 - sh.f0 + 1) / FPS
         used = [p for p in on if on[p] > 0]
-        if len(used) < 2:
-            problems.append("only one place on screen: every Reel needs at least 2 genuinely different places")
+        want = 4 if dur >= 15 else 3 if dur >= 9 else 2
+        if len(used) < want:
+            problems.append(f"{len(used)} place(s) on screen: a Reel this long needs {want} genuinely different places")
         for p, s in on.items():
             if s < 2.0:
                 problems.append(f"place {p!r} is on screen only {s:.1f}s (give each place at least 2 s)")
