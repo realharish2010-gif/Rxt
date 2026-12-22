@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "updated_at": "2026-12-22T11:47:39+00:00",
+ "updated_at": "2026-12-22T13:08:26+00:00",
  "counts": {
-  "reel": 20,
+  "reel": 21,
   "feed": 3
  },
  "posts": [
@@ -1142,21 +1142,22 @@
    "topic_cluster": "budgeting",
    "objective": "educate",
    "values": {
-    "1d": 391
+    "1d": 391,
+    "3d": 396
    },
-   "latest_checkpoint": "1d",
+   "latest_checkpoint": "3d",
    "latest": {
-    "views": 391,
-    "reach": 347,
-    "likes": 13,
+    "views": 396,
+    "reach": 350,
+    "likes": 14,
     "comments": 0,
     "saved": 4,
     "shares": 1,
-    "ig_reels_avg_watch_time": 5090,
-    "total_interactions": 18,
-    "ig_reels_video_view_total_time": 1822330,
+    "ig_reels_avg_watch_time": 5052,
+    "total_interactions": 19,
+    "ig_reels_video_view_total_time": 1829089,
     "reposts": 0,
-    "reels_skip_rate": 58.7
+    "reels_skip_rate": 59.1
    },
    "latest_status": {
     "views": "measured",
@@ -1172,10 +1173,10 @@
     "reels_skip_rate": "measured"
    },
    "derived": {
-    "engagement_rate": 0.0519,
-    "saves_per_1k_reach": 11.5,
+    "engagement_rate": 0.0543,
+    "saves_per_1k_reach": 11.4,
     "shares_per_1k_reach": 2.9,
-    "hook_hold": 0.413,
+    "hook_hold": 0.409,
     "views_per_viewer": 1.13
    },
    "legacy": false,
@@ -1618,6 +1619,82 @@
    },
    "compare_at": null,
    "score": null
+  },
+  {
+   "media_id": "17963280165018177",
+   "posted_at": "2026-12-22T11:00:58+00:00",
+   "kind": "reel",
+   "format": "reel",
+   "source": "instagram app",
+   "permalink": "https://www.instagram.com/reel/DhP5XBimbQ_/",
+   "hook": "Are your financial decisions based on your needs or other people's expectations?",
+   "topic": null,
+   "cta": "✔️ Will it affect my long-term financial goals?",
+   "genre": null,
+   "style": null,
+   "slot": null,
+   "post_time": null,
+   "duration_s": null,
+   "length_band": null,
+   "angle": null,
+   "trend_format": null,
+   "test": null,
+   "idea_score": null,
+   "template": null,
+   "record": "partial",
+   "hook_type": null,
+   "structure": null,
+   "cta_type": null,
+   "topic_cluster": null,
+   "objective": null,
+   "values": {
+    "1h": 17
+   },
+   "latest_checkpoint": "1h",
+   "latest": {
+    "views": 17,
+    "reach": 9,
+    "likes": 2,
+    "comments": 0,
+    "saved": 0,
+    "shares": 0,
+    "ig_reels_avg_watch_time": 2754,
+    "total_interactions": 2,
+    "ig_reels_video_view_total_time": 27541,
+    "reposts": 0,
+    "reels_skip_rate": 61.5
+   },
+   "latest_status": {
+    "views": "measured",
+    "reach": "measured",
+    "likes": "measured",
+    "comments": "measured",
+    "saved": "measured",
+    "shares": "measured",
+    "ig_reels_avg_watch_time": "measured",
+    "total_interactions": "measured",
+    "ig_reels_video_view_total_time": "measured",
+    "reposts": "measured",
+    "reels_skip_rate": "measured"
+   },
+   "derived": {
+    "engagement_rate": 0.2222,
+    "saves_per_1k_reach": 0.0,
+    "shares_per_1k_reach": 0.0,
+    "hook_hold": 0.385,
+    "views_per_viewer": 1.89
+   },
+   "legacy": false,
+   "lift": {
+    "1h": {
+     "x": 0.15,
+     "baseline": 116.5,
+     "n": 6,
+     "log": -1.876066575688049
+    }
+   },
+   "compare_at": null,
+   "score": null
   }
  ],
  "groups": {
@@ -1781,5 +1858,5 @@
    "audience demographics (under 100 followers)"
   ]
  },
- "updated": "2026-12-22T11:47:39+00:00"
+ "updated": "2026-12-22T13:08:26+00:00"
 }
