@@ -4,7 +4,8 @@
 // back to the centre for the last call. Points on it can be hovered for a short note (desktop).
 //
 // Decoration only. Without WebGL, on data-saver, on low-memory phones, or before it is ready, the still
-// picture in .hero-3d stays up instead. It draws only while the landing page shows and the tab is visible,
+// picture in .hero-3d stays up instead. On phones and tablets it is part of the page instead of floating over
+// it: it has its own space above a chapter's words, scrolls with them, and never lies on top of the text. It draws only while the landing page shows and the tab is visible,
 // and lowers its resolution if the computer can't keep up. People who ask for less motion get still frames
 // that change only when the chapter does.
 import * as THREE from "/vendor/three.module.min.js";
@@ -128,13 +129,13 @@ function start() {
     { x: 0.0, y: -0.36, size: 0.56, tilt: -90, turn: 0.15, open: 0.12, coins: 0.2, glow: 0.2, fade: 0, hold: 0.8 }, // handover: out of sight while the hands meet, then rises into the last call
     { x: 0.0, y: 0.04, size: 0.9, tilt: -90, turn: 0.15, open: 0.42, coins: 0.9, glow: 0.85, fade: 0.9 },   // last call: centred, open
   ];
+  // phones and tablets: one pose per space on the page (see "the spaces" below); x as above, size a share of the width
   const PHONE = [
-    { x: 0.0, y: 0.5, size: 0.62, tilt: -62, turn: -0.3, open: 0.08, coins: 0.0, glow: 0.0, fade: 1 },
-    { x: 0.55, y: 0.62, size: 0.44, tilt: -30, turn: 0.4, open: 1.0, coins: 0.7, glow: 0.9, fade: 0.55 },
-    { x: 0.62, y: 0.66, size: 0.34, tilt: 30, turn: 1.6, open: 0.5, coins: 0.4, glow: 0.4, fade: 0.4 },
-    { x: 0.6, y: 0.68, size: 0.3, tilt: -90, turn: 0.0, open: 0.0, coins: 0.0, glow: 0.0, fade: 0.4 },
-    { x: 0.0, y: 0.24, size: 0.36, tilt: -90, turn: 0.15, open: 0.12, coins: 0.2, glow: 0.2, fade: 0, hold: 0.8 },
-    { x: 0.0, y: 0.5, size: 0.56, tilt: -90, turn: 0.15, open: 0.42, coins: 0.8, glow: 0.8, fade: 0.8 },
+    { at: ".chapter--hero", x: 0.0, y: 0, size: 0.62, tilt: -62, turn: -0.3, open: 0.08, coins: 0.0, glow: 0.0, fade: 1 },
+    { at: ".chapter--formula", x: 0.3, y: 0, size: 0.5, tilt: -30, turn: 0.4, open: 1.0, coins: 0.7, glow: 0.9, fade: 1 },
+    { at: ".chapter--routine", x: 0.44, y: 0, size: 0.42, tilt: 30, turn: 1.6, open: 0.5, coins: 0.4, glow: 0.4, fade: 1 },
+    { at: ".chapter--label", x: 0.44, y: 0, size: 0.4, tilt: -90, turn: 0.0, open: 0.0, coins: 0.0, glow: 0.0, fade: 1 },
+    { at: ".chapter--cta", x: 0.0, y: 0, size: 0.56, tilt: -90, turn: 0.15, open: 0.42, coins: 0.5, glow: 0.8, fade: 1 },
   ];
   const KEYS = Object.keys(DESK[0]);
   const cur = { ...DESK[0] };
@@ -142,8 +143,8 @@ function start() {
   const lerp = THREE.MathUtils.lerp;
   const smooth = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 
-  function storyTarget(pos, phone) {
-    const set = phone ? PHONE : DESK;
+  function storyTarget(pos) {
+    const set = DESK;
     const i = Math.min(set.length - 1, Math.floor(pos));
     const j = Math.min(set.length - 1, i + 1);
     const f = smooth(set[i].hold ?? 0.45, 1, pos - i);   // hold each pose through most of its chapter, then move on
@@ -151,15 +152,68 @@ function start() {
   }
 
   // ---------------------------------------------------------------- framing
-  let W = 0, H = 0, quality = 1, phone = false;
+  let W = 0, H = 0, quality = 1, phone = false, sized = "";
   function frame() {
-    W = window.innerWidth; H = window.innerHeight;
-    phone = W <= 900;
-    const dpr = Math.min(window.devicePixelRatio || 1, phone ? 1.25 : 1.5) * quality;
+    phone = window.innerWidth <= 900;
+    W = phone ? document.documentElement.clientWidth : window.innerWidth;
+    H = phone ? Math.round(Math.min(W * 0.8, 620)) : window.innerHeight;
+    const dpr = Math.min(window.devicePixelRatio || 1, phone ? 2 : 1.5) * quality;
+    canvas.style.height = phone ? `${H}px` : "";
+    if (!phone) { box.style.top = box.style.height = spot = ""; space = -1; box.classList.remove("is-away"); }
+    else measure();
+    if (phone && sized === `${W}/${H}/${dpr}`) return;   // a phone's address bar coming or going changes nothing here
+    sized = `${W}/${H}/${dpr}`;
     renderer.setPixelRatio(dpr);
     renderer.setSize(W, H, false);
     camera.aspect = W / H;
     camera.updateProjectionMatrix();
+  }
+
+  // ---------------------------------------------------------------- the spaces (phones and tablets)
+  // Each is the empty stretch above a chapter's first line. The canvas moves from one to the next while the capsule is
+  // faded out, and otherwise just scrolls with the page, so it stays exactly where it belongs next to the words.
+  let spaces = [], space = -1, spot = "", lost = false;
+  const lenShare = (p, h) => Math.min(p.size, (h * 0.94) / (Math.abs(Math.cos(THREE.MathUtils.degToRad(p.tilt))) * 0.65 + 0.35) / W);
+  function measure() {
+    if (!onLanding()) return;
+    const y0 = window.scrollY;
+    spaces = PHONE.map((p, i) => {
+      const el = document.querySelector(p.at), before = i ? el.previousElementSibling : null;
+      const top = el.getBoundingClientRect().top + y0, pad = parseFloat(getComputedStyle(el).paddingTop);
+      const above = i && !p.at.endsWith("cta") && before ? parseFloat(getComputedStyle(before).paddingBottom) : 0;
+      const from = top - above + (i ? 12 : 0), to = top + pad - (i ? 12 : 0);
+      return { from, h: Math.max(60, to - from), mid: (from + to) / 2 };
+    });
+  }
+  // Which space the capsule is in, and how solid it is there. Returns false when it is off the screen.
+  function place() {
+    if (!spaces.length) return false;
+    const y = window.scrollY, vh = window.innerHeight, mid = y + vh / 2;
+    let i = 0;
+    if (!lost) spaces.forEach((s, n) => { if (Math.abs(s.mid - mid) < Math.abs(spaces[i].mid - mid)) i = n; });
+    const s = spaces[i], set = PHONE[i], moved = i !== space;
+    space = i;
+    const here = `${s.from.toFixed(1)}/${s.h.toFixed(1)}`;
+    if (here !== spot) { spot = here; box.style.top = `${s.from.toFixed(1)}px`; box.style.height = `${s.h.toFixed(1)}px`; box.classList.toggle("is-away", i > 0); }
+    let near = Infinity;                                 // how far from the point where it changes place
+    if (i) near = Math.min(near, mid - (spaces[i - 1].mid + s.mid) / 2);
+    if (i < spaces.length - 1) near = Math.min(near, (spaces[i + 1].mid + s.mid) / 2 - mid);
+    // it opens as its space comes up the screen
+    const arrive = i ? 1 - smooth(0.55, 0.95, (s.mid - y) / vh) : 1;
+    for (const k of KEYS) target[k] = set[k];
+    target.size = lenShare(set, s.h);
+    target.open *= arrive; target.coins *= arrive; target.glow *= arrive;
+    target.fade = smooth(8, 90, near);
+    if (moved && (shown || i)) Object.assign(cur, target);
+    return s.from + s.h + 80 > y && s.from - 80 < y + vh;
+  }
+  // The still picture shows the capsule open. The 3D takes over in that exact pose, then closes into its own.
+  const PICTURE = { tilt: -46, open: 1, coins: 1, glow: 0.6 };
+  let intro = 0;
+  function openLikePicture() {
+    const im = box.querySelector(".hero-3d-poster");
+    Object.assign(target, PICTURE, { size: (0.961 * im.offsetWidth) / W });
+    Object.assign(cur, target);
   }
 
   // ---------------------------------------------------------------- pointer and scroll feel
@@ -169,7 +223,7 @@ function start() {
     pointer.set((e.clientX / W) * 2 - 1, -(e.clientY / H) * 2 + 1);
   }, { passive: true });
   let lastY = window.scrollY, spinV = 0;
-  window.addEventListener("scroll", () => { const y = window.scrollY; spinV += (y - lastY) * 0.0016; lastY = y; }, { passive: true });
+  window.addEventListener("scroll", () => { const y = window.scrollY; spinV += (y - lastY) * 0.0016; if (phone) spinV = Math.min(1.2, Math.max(-1.2, spinV)); lastY = y; }, { passive: true });
 
   // ---------------------------------------------------------------- hotspots (hero only, desktop)
   const spotBox = document.querySelector(".hotspots");
@@ -210,11 +264,11 @@ function start() {
   let ink = 0;
   function pose(t, dt, still) {
     const story = window.__rxtStory;
-    storyTarget(STILL_AT !== null ? STILL_AT : still ? (story ? story.chapter : 0) : (story ? story.pos : 0), phone);
+    if (!phone) storyTarget(STILL_AT !== null ? STILL_AT : still ? (story ? story.chapter : 0) : (story ? story.pos : 0));
     const k = still ? 1 : 1 - Math.pow(0.0015, dt);     // ease towards the story's pose
     for (const key of KEYS) cur[key] = lerp(cur[key], target[key], k);
 
-    const unit = Math.min(VIEW_H, VIEW_H * camera.aspect);
+    const unit = phone ? VIEW_H * camera.aspect : Math.min(VIEW_H, VIEW_H * camera.aspect);
     const L = 2 * (BODY + R) + 0.4;                      // capsule length, closed, in world units
     const scale = (cur.size * unit) / L;
     const float = still ? 0 : Math.sin(t * 0.9) * 0.05 * scale;
@@ -264,7 +318,7 @@ function start() {
     shadow.scale.set(scale * 4.2, scale * 0.9, 1);
     shadow.material.opacity = 0.55 * (1 - ink) * (1 - cur.coins * 0.4);
 
-    canvas.style.opacity = cur.fade.toFixed(3);
+    canvas.style.opacity = (phone ? target : cur).fade.toFixed(3);
     placeSpots(!phone && !still && STILL_AT === null && (story ? story.pos : 0) < 0.55 && cur.open < 0.3);
   }
 
@@ -283,13 +337,21 @@ function start() {
     if (seen >= 120) { if (slow > 40 && quality > 0.6) { quality = quality > 0.8 ? 0.75 : 0.55; frame(); } seen = slow = 0; }
     const dt = Math.min(0.05, raw);
     t += dt;
+    if (phone) {
+      if (lost || !place()) return;                      // off the screen: nothing to draw
+      if (space === 0 && intro < 0.5) {                  // hold the picture's pose until the picture has faded
+        if (shown && document.documentElement.classList.contains("loader-done")) intro += dt;
+        openLikePicture();
+      } else intro = 1;
+    }
     pose(t, dt, false);
     render();
   }
   function still(force) {
     const story = window.__rxtStory;
-    const ch = STILL_AT !== null ? STILL_AT : story ? story.chapter : 0;
-    if (!force && ch === lastStill) return;
+    if (phone) place();
+    const ch = phone ? space : STILL_AT !== null ? STILL_AT : story ? story.chapter : 0;
+    if (!force && ch === lastStill) { if (phone) canvas.style.opacity = target.fade.toFixed(3); return; }
     lastStill = ch;
     pose(0, 0, true); render();
   }
@@ -306,10 +368,13 @@ function start() {
 
   let rt = 0;
   window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { frame(); if (!running) still(true); }, 100); });
+  // fonts arriving, a turned phone: the spaces move with the page
+  if ("ResizeObserver" in window) new ResizeObserver(() => { if (phone) measure(); }).observe(document.querySelector("main.hero"));
   document.addEventListener("visibilitychange", update);
   reduce.addEventListener?.("change", update);
   new MutationObserver(update).observe(document.body, { attributes: true, attributeFilter: ["class"] });
-  canvas.addEventListener("webglcontextlost", (e) => { e.preventDefault(); box.classList.remove("is-live"); placeSpots(false); });
+  canvas.addEventListener("webglcontextlost", (e) => { e.preventDefault(); lost = true; box.classList.remove("is-live"); placeSpots(false); if (phone) place(); });
+  canvas.addEventListener("webglcontextrestored", () => { lost = false; if (phone) shown = false; });
 
   frame();
   update();
