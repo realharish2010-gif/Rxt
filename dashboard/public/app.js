@@ -991,7 +991,7 @@
     const left = names.filter((n) => !t.done.has(n));
     const cur = left.find((n) => win(n)[0] <= now && now < win(n)[1]);
     const next = left.find((n) => now < win(n)[0]);
-    const posted = `${t.posts.length} of ${names.length} posted`;
+    const posted = `${names.length - left.length} of ${names.length} posted`;
     if (!names.length) return { line: "No slots run today", sub: "The slot plan is switched off for today, so the bot stays quiet." };
     if (made && !o.autoPublish && !t.done.has(made)) return { line: `The ${made} post is ready`, sub: `It waits for your yes. ${posted} so far.` };
     if (cur) return { line: `${cap(cur)} is open now`, sub: `The bot checks every 30 minutes until ${s.slots[cur].window[1]}, ${spell(win(cur)[1] - now)} from now. ${posted} so far.` };
@@ -1023,20 +1023,23 @@
     const s = o.schedule, names = slotOrder(s), day0 = localDay(), now = localMinutes();
     const by = {};
     (o.published || []).forEach((p) => { const k = `${whereDay(p)}|${whereSlot(p, s)}`; by[k] = by[k] || p; });
-    let due = 0, out = 0;
+    const first = (o.published || []).map(whereDay).filter(Boolean).sort()[0] || day0;   // nothing was logged before this day, so those slots are not "missed"
+    let due = 0, out = 0, blank = false;
     const cols = Array.from({ length: 14 }, (_, i) => addDays(day0, i - 13)).map((day) => {
       const plan = planFor(o.slotPlan, day, s).slots;
       const cells = names.map((n) => {
         const p = by[`${day}|${n}`], on = !!plan[n], over = day < day0 || now >= hmToMin(s.slots[n].window[1]);
-        if (p || (on && over)) { due++; if (p) out++; }
-        const kind = p ? (p.format === "reel" ? "reel" : "still") : !on ? "off" : over ? "miss" : "next";
-        const word = p ? `${cap(p.format || "carousel")}: ${p.topic}` : { off: "Slot off", miss: "Nothing went out", next: "Still to come" }[kind];
+        const before = day < first;
+        if (!before && (p || (on && over))) { due++; if (p) out++; }
+        blank = blank || before;
+        const kind = p ? (p.format === "reel" ? "reel" : "still") : before ? "none" : !on ? "off" : over ? "miss" : "next";
+        const word = p ? `${cap(p.format || "carousel")}: ${p.topic}` : { none: `No record: the log starts on ${dayLabel(first)}`, off: "Slot off", miss: "Nothing went out", next: "Still to come" }[kind];
         const label = `<b>${esc(`${weekday(day)} ${dayLabel(day)}, ${n}`)}</b><br>${esc(word)}`, said = esc(`${dayLabel(day)}, ${n}. ${word}`);
         return p ? `<button class="fn ${kind}" data-key="${esc(folderOf(p))}" data-tip="${esc(label)}" aria-label="${said}"></button>` : `<span class="fn ${kind}" role="img" aria-label="${said}" data-tip="${esc(label)}"></span>`;
       }).join("");
       return `<div class="fn-day${day === day0 ? " today" : ""}">${cells}<span>${esc(weekday(day).slice(0, 1))}<b>${Number(day.slice(8))}</b></span></div>`;
     }).join("");
-    return { html: `<div class="fn-grid" style="--rows:${names.length}"><div class="fn-names">${names.map((n) => `<span>${esc(cap(n))}</span>`).join("")}<span></span></div>${cols}</div>`, due, out };
+    return { html: `<div class="fn-grid" style="--rows:${names.length}"><div class="fn-names">${names.map((n) => `<span>${esc(cap(n))}</span>`).join("")}<span></span></div>${cols}</div>`, due, out, blank };
   }
 
   pages.overview = async function (v) {
@@ -1107,7 +1110,7 @@
       <div class="grid grid-2 ov-pair">
         <section class="card"><div class="card-head"><h2>Last 14 days</h2><span class="muted small">${two.due ? `${two.out} of ${two.due} slots went out` : ""}</span></div>
           ${two.html}
-          <p class="keys"><span><i class="fn reel"></i>Reel</span><span><i class="fn still"></i>Carousel or photo</span><span><i class="fn miss"></i>Missed</span><span><i class="fn off"></i>Slot off</span></p></section>
+          <p class="keys"><span><i class="fn reel"></i>Reel</span><span><i class="fn still"></i>Carousel or photo</span><span><i class="fn miss"></i>Missed</span><span><i class="fn off"></i>Slot off</span>${two.blank ? '<span><i class="fn none"></i>No record</span>' : ""}</p></section>
         <section class="card"><div class="card-head"><h2>Recent runs</h2><a href="#/runs" class="small">All runs</a></div><div id="recent-runs">${(o.runs || []).filter((r) => !runLabel(r).quick).slice(0, 5).map(runRow).join("") || '<p class="empty">No runs yet.</p>'}</div></section>
       </div>
       <section class="card" id="settings"><div class="card-head"><h2>How the desk runs</h2></div>
