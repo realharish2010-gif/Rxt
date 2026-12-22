@@ -784,7 +784,8 @@ def publish():
     uid = os.environ["IG_USER_ID"]
     # A post made by an earlier run is a retry. Instagram sometimes puts a post live and still
     # answers with an error, so look for it on the account before posting it a second time.
-    if post.get("run_id") != os.environ.get("GITHUB_RUN_ID"):
+    # "Re-run jobs" on GitHub keeps the run's id and raises its attempt number, so that is a retry too.
+    if post.get("run_id") != os.environ.get("GITHUB_RUN_ID") or os.environ.get("GITHUB_RUN_ATTEMPT", "1") != "1":
         live = find_live_post(uid, post["caption"])
         if live:
             print("This post is already live on Instagram (an earlier run's publish call errored "
@@ -793,8 +794,11 @@ def publish():
             return
     try:
         media = {"id": send_to_instagram(post, uid)}
-    except SystemExit as e:
-        msg = str(e.code)
+    except (SystemExit, requests.RequestException) as e:
+        # no answer from Instagram may still mean the post went up. Its own text is never shown: the
+        # address in it holds the token
+        lost = not isinstance(e, SystemExit)
+        msg = f"No answer from Instagram while publishing ({type(e).__name__})" if lost else str(e.code)
         print("Publishing failed, checking whether the post went live anyway...", flush=True)
         time.sleep(20)  # give Instagram a moment to list a post it has just made
         live = find_live_post(uid, post["caption"])
@@ -818,6 +822,8 @@ def publish():
             else:
                 print("Instagram is blocking API activity, so this slot will not be retried today. "
                       "The next slot tries again.")
+        if lost:
+            raise SystemExit(msg) from None
         raise
     log_published(post, day, own, media, done_today or done_own)
     # Facebook and YouTube run in the workflow's next steps, after the Instagram state is saved

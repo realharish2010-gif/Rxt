@@ -441,5 +441,41 @@ class NoAnswerTest(unittest.TestCase):
         self.assertNotIn("SECRET", note)
 
 
+class AlreadyLiveTest(unittest.TestCase):
+    """Bug 25: a rerun or a lost connection must not put the same post up twice."""
+
+    def publish(self, live, send, attempt="1"):
+        with tempfile.TemporaryDirectory() as d:
+            latest, log = pathlib.Path(d) / "latest.json", pathlib.Path(d) / "published.json"
+            latest.write_text(json.dumps({"posted": False, "folder": "f", "caption": "c", "topic": "t", "day": "2026-12-22",
+                                          "run_id": "7"}))
+            env = {"IG_USER_ID": "u", "FORCE_PUBLISH": "true", "PUBLISH_FOLDER": "", "GITHUB_RUN_ID": "7",
+                   "GITHUB_RUN_ATTEMPT": attempt, "GITHUB_OUTPUT": ""}
+            with mock.patch.object(main, "LATEST", latest), mock.patch.object(main, "PUBLISHED", log), \
+                    mock.patch.object(slots, "PUBLISHED", log), mock.patch.object(main, "marked_by_hand", return_value=False), \
+                    mock.patch.object(main, "find_live_post", side_effect=live), mock.patch.object(main.time, "sleep"), \
+                    mock.patch.object(main, "send_to_instagram", side_effect=send) as sent, mock.patch.dict(os.environ, env):
+                try:
+                    main.publish()
+                    error = None
+                except SystemExit as e:
+                    error = str(e.code)
+            return sent.call_count, json.loads(latest.read_text())["posted"], error
+
+    def test_rerun_finds_the_post_that_is_already_up(self):
+        self.assertEqual(self.publish(["m1"], ["m2"], attempt="2"), (0, True, None))
+
+    def test_first_attempt_does_not_look(self):
+        self.assertEqual(self.publish(AssertionError("asked"), ["m2"]), (1, True, None))
+
+    def test_lost_connection_is_checked_then_reported_without_the_token(self):
+        lost = requests.ReadTimeout("https://graph/x?access_token=SECRET")
+        self.assertEqual(self.publish(["m1"], lost), (1, True, None))
+        sent, posted, error = self.publish([None], lost)
+        self.assertEqual((sent, posted), (1, False))
+        self.assertIn("ReadTimeout", error)
+        self.assertNotIn("SECRET", error)
+
+
 if __name__ == "__main__":
     unittest.main()
