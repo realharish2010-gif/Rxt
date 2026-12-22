@@ -69,3 +69,13 @@
     document.body.innerHTML = ""; show(); document.title = "DONE";
   });
 })();
+// bench: switch pieces off one at a time on the same page and compare frame rates, several rounds
+if (/[?&]bench/.test(location.search)) addEventListener("load", function () { setTimeout(async function () {
+  var V = JSON.parse(new URLSearchParams(location.search).get("bench") || "0") || { base: "x{}", grain: ".grain{display:none!important}", orbs: ".orbs{display:none!important}", contours: ".contours{display:none!important}", ledger: "body.app .page-head::before{display:none!important}", marquee: ".ph-marquee{display:none!important}", ticker: ".ph-ticker{display:none!important}", hands: ".ph-hands{display:none!important}", header: ".header{backdrop-filter:none!important}", all: ".grain,.orbs,.contours,.ph-marquee,.ph-ticker,.ph-hands{display:none!important}body.app .page-head::before{display:none!important}" };
+  var st = document.createElement("style"); document.head.appendChild(st);
+  var fr = function (ms, sc) { return new Promise(function (r) { var n = 0, t0 = performance.now(); (function f(t) { n++; if (sc) scrollTo({ top: 1200 * Math.abs(((t - t0) % 1200) / 600 - 1), behavior: "instant" }); if (t - t0 < ms) requestAnimationFrame(f); else r(1000 * n / (t - t0)); })(t0); }); };
+  var out = {}, keys = Object.keys(V), med = function (a) { a = a.slice().sort(function (x, y) { return x - y; }); return Math.round(a[a.length >> 1]); };
+  for (var i = 0; i < 5; i++) for (var k = 0; k < keys.length; k++) { st.textContent = V[keys[k]]; await new Promise(function (r) { setTimeout(r, 120); }); scrollTo({ top: 0, behavior: "instant" }); var o = out[keys[k]] = out[keys[k]] || [[], []]; o[0].push(await fr(450)); o[1].push(await fr(450, 1)); }
+  var txt = keys.map(function (k) { return k + ": rest " + med(out[k][0]) + ", scroll " + med(out[k][1]) + "  [" + out[k][0].map(Math.round) + " | " + out[k][1].map(Math.round) + "]"; }).join("\n");
+  document.body.innerHTML = '<pre style="font:14px monospace;color:#000;background:#fff;margin:0;padding:10px">' + txt + "</pre>"; document.title = "DONE";
+}, 4500); });

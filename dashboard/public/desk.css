@@ -789,7 +789,7 @@ body.app .sort:hover { color: var(--chalk); }
 body.app th[aria-sort="descending"] .sort::after { content: " ↓"; }
 body.app th[aria-sort="ascending"] .sort::after { content: " ↑"; }
 body.app .sort:focus-visible, body.app .linkish:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
-body.app #page > .wait { min-height: 100vh; }
+body.app #page:empty, body.app #page > .wait { min-height: 100vh; }   /* the closing card stays below until the page is there */
 
 /* the search box (find.js) */
 body.app .find-box { width: min(640px, 100%); max-height: min(620px, calc(100dvh - 32px)); display: flex; flex-direction: column; overflow: hidden; align-self: start; margin-top: max(0px, 9vh); padding: 0; }
