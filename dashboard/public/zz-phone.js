@@ -1,12 +1,15 @@
-// TEMPORARY test wrapper. ?go=<query> opens the test page itself after a pause; ?w=360,412&r=posts,queue shows frames.
+// TEMPORARY test wrapper. ?go=<query> opens the test page itself after a pause; ?w=360,412&r=posts,queue shows frames (s = scale, m = light|dark, q = extra query).
 setTimeout(async function () {
-  var q = new URLSearchParams(location.search);
+  var q = new URLSearchParams(location.search), s = +(q.get("s") || 1), h = +(q.get("h") || 813) ;
   if (q.get("go")) { location.replace("/zz-test?" + q.get("go")); return; }
-  var html = await (await fetch("/zz-test")).text(), rs = (q.get("r") || "").split(","), ys = (q.get("y") || "0").split(","); document.body.innerHTML = "";
+  if (q.get("m")) localStorage.setItem("rxt-desk-theme", q.get("m"));
+  var html = await (await fetch("/zz-test")).text(), rs = (q.get("r") || "").split(","), ys = (q.get("y") || "0").split(","); document.body.innerHTML = ""; document.body.style.cssText += ";display:block;position:relative";
+  var x = 0;
   q.get("w").split(",").forEach(function (w, i) {
-    var f = document.createElement("iframe"); f.style.width = w + "px"; f.style.height = (q.get("h") || "813") + "px"; document.body.appendChild(f);
+    var f = document.createElement("iframe"); f.style.cssText = "position:absolute;top:0;border:0;transform-origin:0 0;transform:scale(" + s + ");left:" + x + "px;width:" + w + "px;height:" + h + "px"; x += w * s + 8; document.body.appendChild(f);
     var d = f.contentDocument, r = rs[i] === undefined ? rs[0] : rs[i], y = ys[i] === undefined ? ys[0] : ys[i];
-    d.open(); f.contentWindow.__R = r; f.contentWindow.__Y = +y; d.write(html); d.close();
-    setTimeout(function () { try { f.contentWindow.scrollTo({ top: +y, behavior: "instant" }); } catch (e) {} }, +(q.get("yt") || 3500));
+    d.open(); f.contentWindow.__R = r; f.contentWindow.__Y = +y; if (q.get("land")) f.contentWindow.__LAND = 1; d.write(html); d.close();
+    setTimeout(function () { try { f.contentWindow.scrollTo({ top: +y, behavior: "instant" }); if (q.get("click")) f.contentDocument.querySelector(q.get("click")).click(); } catch (e) {} }, +(q.get("yt") || 3500));
+    setInterval(function () { document.title = [].map.call(document.querySelectorAll("iframe"), function (f) { return f.contentWindow.__errs ? f.contentWindow.__errs.join("|") : "?"; }).join(" ## "); }, 700);
   });
-}, 5000);
+}, 3000);

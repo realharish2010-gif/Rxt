@@ -2988,7 +2988,7 @@
           <div class="card"><div class="card-head"><h2>Next 7 days</h2><span class="muted small">as saved</span></div><div id="slots-week"></div></div>
           ${upcoming.length ? `<div class="card"><h2>Changes coming up</h2>${upcoming.map((x) => {
             const pl = cleanPlan(d.slotPlan.from[x], s) || {};
-            return `<div class="item-head"><div><b>From ${esc(weekday(x))} ${esc(dayLabel(x))}</b><div class="muted small">${Object.keys(pl).length} slot${Object.keys(pl).length === 1 ? "" : "s"}: ${esc(Object.entries(pl).map(([n, v]) => `${cap(n)} (${planText(v, d.reels, n)})`).join(", ") || "no posts")}</div></div>
+            return `<div class="item-head"><div><b>From ${esc(weekday(x))} ${esc(dayLabel(x))}</b><div class="muted small">${Object.keys(pl).length} slot${Object.keys(pl).length === 1 ? "" : "s"}: ${esc(Object.entries(pl).map(([n, v]) => `${cap(n)} (${planText(v, d.reels, n)})`).join("; ") || "no posts")}</div></div>
               ${edit ? `<button class="btn btn-ghost btn-sm" data-cancel="${esc(x)}">Cancel</button>` : ""}</div>`;
           }).join("")}</div>` : ""}
         </aside>
@@ -3053,7 +3053,7 @@
       if (genres.length) notes.push(`Reel genres set to Bot decides cycle through your ${genres.length} genres, one after another (the one used least recently goes next). A genre picked here always wins.`);
       notes.push("Slots set to Bot decides keep learning which format and content type work best. A Reel slot posts a carousel if Claude can't make a Reel. Our own uploads in the Queue still replace the bot's post in their slot.");
       $("#slots-what").innerHTML = `<h2>What happens</h2>
-        <p>${n ? `From <b>${esc(start ? (start === day0 ? "today" : weekday(start) + " " + dayLabel(start)) : "…")}</b> on, every day: ` : ""}${n ? Object.entries(plan).map(([x, v]) => `<b>${esc(cap(x))}</b> ${esc(planText(v, d.reels, x))}`).join(", ") : "no posts."}</p>
+        <p>${n ? `From <b>${esc(start ? (start === day0 ? "today" : weekday(start) + " " + dayLabel(start)) : "…")}</b> on, every day: ` : ""}${n ? Object.entries(plan).map(([x, v]) => `<b>${esc(cap(x))}</b> ${esc(planText(v, d.reels, x))}`).join("; ") : "no posts."}</p>
         ${warns.map((w) => `<div class="callout warn">${esc(w)}</div>`).join("")}
         ${notes.length ? `<ul class="small muted notes">${notes.map((w) => `<li>${esc(w)}</li>`).join("")}</ul>` : ""}`;
       $("#slots-line") && ($("#slots-line").textContent = start ? `${plural(n, "post")} a day, from ${start === day0 ? "today" : `${weekday(start)} ${dayLabel(start)}`}` : "Pick when this starts");
