@@ -1,45 +1,98 @@
 {
  "schema": 1,
  "version": "20261222",
- "reels_used": 4,
+ "reels_used": 35,
+ "old_account_reels": 31,
  "levers": {},
  "tests": [
   {
    "lever": "hook_type",
-   "option": "question",
-   "reels_so_far": 0
+   "option": "myth to bust",
+   "reels_so_far": 1
   },
   {
    "lever": "hook_type",
-   "option": "bold claim or hot take",
+   "option": "list promise",
+   "reels_so_far": 1
+  },
+  {
+   "lever": "structure",
+   "option": "debate or opinion",
    "reels_so_far": 0
   },
   {
    "lever": "structure",
-   "option": "mini story with a twist",
-   "reels_so_far": 0
-  },
-  {
-   "lever": "structure",
-   "option": "skit or dialogue",
-   "reels_so_far": 0
+   "option": "myth vs fact",
+   "reels_so_far": 1
   },
   {
    "lever": "cta_type",
-   "option": "question to comment",
-   "reels_so_far": 0
-  },
-  {
-   "lever": "cta_type",
-   "option": "follow",
+   "option": "save",
    "reels_so_far": 0
   }
  ],
- "genres": {},
+ "genres": {
+  "big-number": {
+   "reels": 2,
+   "levers": []
+  },
+  "desi-family-drama": {
+   "reels": 2,
+   "levers": []
+  },
+  "hot-take": {
+   "reels": 1,
+   "levers": []
+  },
+  "how-it-works": {
+   "reels": 1,
+   "levers": []
+  },
+  "mini-drama": {
+   "reels": 1,
+   "levers": []
+  },
+  "money-mystery": {
+   "reels": 2,
+   "levers": []
+  },
+  "myth-busted": {
+   "reels": 1,
+   "levers": []
+  },
+  "plot-twist": {
+   "reels": 2,
+   "levers": []
+  },
+  "red-flag-green-flag": {
+   "reels": 2,
+   "levers": []
+  },
+  "relatable-skit": {
+   "reels": 2,
+   "levers": []
+  },
+  "scam-exposed": {
+   "reels": 1,
+   "levers": []
+  },
+  "survive-the-month": {
+   "reels": 1,
+   "levers": []
+  },
+  "time-traveller": {
+   "reels": 2,
+   "levers": []
+  },
+  "trailer-parody": {
+   "reels": 2,
+   "levers": []
+  }
+ },
  "formats": {
   "reel": {
    "direction": "not enough data",
-   "posts": 1
+   "posts": 2
   },
   "feed": {
    "direction": "not enough data",
@@ -48,16 +101,56 @@
  },
  "winners": [
   {
-   "media_id": "18363263683170823",
-   "hook": "If you could restart your financial journey today, what would you do differently?",
+   "media_id": "18156677518542150",
+   "hook": "₹3,000 vs ₹9,000 a month. Who wins?",
    "genre": null,
-   "x": 0.15,
-   "hook_type": null,
-   "structure": null,
-   "cta_type": null,
+   "x": 9.66,
+   "hook_type": "question",
+   "structure": "comparison",
+   "cta_type": "question to comment",
+   "length_band": null
+  },
+  {
+   "media_id": "17935801851162485",
+   "hook": "6 dishes for him. Dal for me.",
+   "genre": "relatable-skit",
+   "x": 9.01,
+   "hook_type": "relatable situation",
+   "structure": "skit or dialogue",
+   "cta_type": "share or tag a friend",
+   "length_band": "20-30 s"
+  },
+  {
+   "media_id": "18082291937765050",
+   "hook": "WOULD YOU DATE HIM?",
+   "genre": "red-flag-green-flag",
+   "x": 7.18,
+   "hook_type": "question",
+   "structure": "list or steps",
+   "cta_type": "question to comment",
+   "length_band": "20-30 s"
+  },
+  {
+   "media_id": "18171874225468938",
+   "hook": "Nobody: Me at 25:",
+   "genre": null,
+   "x": 6.68,
+   "hook_type": "pov",
+   "structure": "pov scenario",
+   "cta_type": "question to comment",
+   "length_band": null
+  },
+  {
+   "media_id": "18119915555101374",
+   "hook": "WEDDING: ₹10 LAKH vs ₹2 LAKH",
+   "genre": null,
+   "x": 3.6,
+   "hook_type": "story cold open",
+   "structure": "comparison",
+   "cta_type": "question to comment",
    "length_band": null
   }
  ],
  "explore_share": 0.33,
- "updated": "2026-12-22T13:08:26+00:00"
+ "updated": "2026-12-22T14:08:56+00:00"
 }

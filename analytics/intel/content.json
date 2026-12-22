@@ -1221,8 +1221,7 @@
     "topic_cluster": "credit",
     "objective": "educate"
    },
-   "tags_by": "gemini",
-   "by_hand": null
+   "tags_by": "gemini"
   },
   "18082291937765050": {
    "topic": "Red flag, green flag: a first date's money moves (checking prices, paying a date bill with grocery money, saying yes to a split)",
@@ -1350,7 +1349,8 @@
    "target_audience": "RXT is a financial health clinic. It helps individuals build financial health through simple financial education and guidance: budgeting, saving, debt, credit, emergency funds, insurance basics, and making informed money decisions. The audience is everyday people who feel unsure about money and want",
    "permalink": "https://www.instagram.com/reel/DhNCmMRqIhM/",
    "posted_at": "2026-12-21T08:23:57+00:00",
-   "tag_tries": 2
+   "tag_tries": 2,
+   "by_hand": null
   },
   "18363263683170823": {
    "media_id": "18363263683170823",
@@ -1484,7 +1484,8 @@
     "topic_cluster": "spending habits",
     "objective": "educate"
    },
-   "tags_by": "gemini"
+   "tags_by": "gemini",
+   "by_hand": null
   },
   "17921816763470955": {
    "topic": "Starting early vs starting late: 10 early years of ₹3,000 a month beside 25 later years of the same ₹3,000 a month",
@@ -1615,7 +1616,8 @@
    "target_audience": "RXT is a financial health clinic. It helps individuals build financial health through simple financial education and guidance: budgeting, saving, debt, credit, emergency funds, insurance basics, and making informed money decisions. The audience is everyday people who feel unsure about money and want",
    "permalink": "https://www.instagram.com/reel/DhPpvxwv4Sm/",
    "posted_at": "2026-12-22T08:44:29+00:00",
-   "tag_tries": 1
+   "tag_tries": 1,
+   "by_hand": null
   },
   "17963280165018177": {
    "media_id": "17963280165018177",
@@ -1629,7 +1631,132 @@
    "hook_from": "caption",
    "permalink": "https://www.instagram.com/reel/DhP5XBimbQ_/",
    "posted_at": "2026-12-22T11:00:58+00:00"
+  },
+  "17984342481135437": {
+   "topic": "Hiding savings at home: the 'perfect' hiding spot gets sold as scrap",
+   "hook": "No thief will ever find this.",
+   "template": "reel",
+   "content_type": "worked example with numbers",
+   "angle": "educational",
+   "slot": "evening",
+   "post_time": "19:00",
+   "local_day": "2026-12-22",
+   "format": "reel",
+   "reel_genre": "plot-twist",
+   "reel_visual_style": "cinematic-real",
+   "reel_engine": "blender",
+   "reel_director": "claude",
+   "reel_format": "Plot twist",
+   "run_id": "51049097242",
+   "forced": false,
+   "media_id": "17984342481135437",
+   "folder": "2026-12-22_114633",
+   "published_at": "2026-12-22T13:48:45+00:00",
+   "idea": "Buddy hides his ₹20,000 emergency savings in a broken suitcase where no thief will ever look. He is right: no thief does. Mom sells the old suitcase to the scrap man for ₹80.",
+   "set": "A cramped junk store under the stairs of an old house at night (one bare bulb, stair underside, stacked newspapers, cartons, a broken chair); an old-town residential lane in hard morning sun (peeling house fronts, potted plants, wires, a loaded scrap cart); an old house's back courtyard at blue dusk (terracotta floor, a bulb over the kitchen door, washing, brass pots, plants in clay pots); a scrapyard in low golden sun (a mountain of tyres, drums, old TVs and chairs, a rusty tin-sheet fence).",
+   "spine": "Buddy wants to keep his ₹20,000 emergency savings safe from thieves, SO he hides it in a broken suitcase nobody would want. SO the next morning he walks to work without a worry (and past the scrap man's cart, going the other way). BUT that evening the suitcase is gone, SO he thinks it was a thief. BUT it was no thief: nobody knew what was inside, SO Mom sold the 'junk' to the scrap man for ₹80. SO he races to the scrapyard and finds it just in time, SO now his savings go in a bank account, not a hiding spot. SO: did you see it coming?",
+   "on_screen": [
+    "NO THIEF",
+    "WILL EVER",
+    "FIND THIS.",
+    "₹20,000",
+    "his emergency savings",
+    "in a broken",
+    "suitcase",
+    "Next morning",
+    "Off to work.",
+    "Zero worries.",
+    "That evening...",
+    "It's gone.",
+    "A thief?",
+    "NO THIEF.",
+    "Mom sold it",
+    "to the scrap man",
+    "for ₹80",
+    "Found it.",
+    "Just in time.",
+    "Savings belong in",
+    "a bank account,",
+    "not a hiding spot.",
+    "Did you see",
+    "it coming?",
+    "Clue: watch the lane again",
+    "Follow RXT for better financial health"
+   ],
+   "voiceover": [
+    "No thief will ever find this.",
+    "Twenty thousand rupees of emergency savings, in a broken suitcase.",
+    "Next morning, off to work. Zero worries.",
+    "But that evening... it's gone. A thief?",
+    "No thief. Mom sold it, to the scrap man, for eighty rupees!",
+    "Found it, just in time. Savings belong in a bank account, not a hiding spot.",
+    "Did you see it coming?"
+   ],
+   "cta": "Did you see it coming?",
+   "caption": "Did you see it coming? Tell us the exact second you guessed 👇\nBuddy hid his ₹20,000 emergency savings in a broken suitcase. No thief ever found it. Mom sold the suitcase to the scrap man for ₹80.\nA hiding spot only works until someone tidies up. Savings belong in a bank account, and one person you trust should know about it. Educational only.\nFollow RXT for better financial health.\n#emergencyfund #moneytips #personalfinanceindia #financialliteracy #rxt",
+   "duration_s": 24.0,
+   "idea_scores": [
+    {
+     "concept": "No thief will ever find this: ₹20,000 of emergency savings hidden in a broken suitcase at home; it vanishes, and the 'thief' is Mom, who sold the junk to the scrap man for ₹80.",
+     "scores": {
+      "past_results": 5,
+      "audience_relevance": 8,
+      "trend_fit": 7,
+      "shareability": 10,
+      "save_value": 6,
+      "educational_value": 8,
+      "brand_fit": 9,
+      "growth_potential": 9
+     },
+     "total": 62,
+     "reason": "The hook stays literally true (no thief ever finds it), so the flip is fair and funny, and the scrap cart passes him in plain sight for the rewatch. Every Indian home has a scrap man and a tidying mom, so it is easy to tag family. Past results: no data for this genre."
+    },
+    {
+     "concept": "The office 'kanjoos' everyone laughs at for carrying lunch and walking home turns out to be paying for the whole team's farewell dinner, because he plans for it.",
+     "scores": {
+      "past_results": 4,
+      "audience_relevance": 8,
+      "trend_fit": 7,
+      "shareability": 7,
+      "save_value": 6,
+      "educational_value": 7,
+      "brand_fit": 8,
+      "growth_potential": 6
+     },
+     "total": 53,
+     "reason": "Warm, but the twist is guessable and it leans on comparing people. Past results: no data."
+    },
+    {
+     "concept": "Buddy proudly guards a sealed envelope marked 'do not open' for a year; the twist is that it holds an insurance renewal notice he was meant to open.",
+     "scores": {
+      "past_results": 4,
+      "audience_relevance": 7,
+      "trend_fit": 5,
+      "shareability": 6,
+      "save_value": 7,
+      "educational_value": 7,
+      "brand_fit": 7,
+      "growth_potential": 5
+     },
+     "total": 48,
+     "reason": "A useful point (read your renewal letters), but it needs explaining and risks feeling scary. Past results: no data."
+    }
+   ],
+   "levers": {
+    "hook_type": "confident claim that stays literally true",
+    "structure": "claim, hide, planted clue (scrap cart), loss, false suspect, flip, rescue, lesson, loop",
+    "cta_type": "question to comment",
+    "test": "call to action = question to comment: the closing line, spoken and largest on screen, is 'Did you see it coming?'; the follow line is only a small unspoken label",
+    "opportunity": null
+   },
+   "genre": "plot-twist",
+   "style": "cinematic-real",
+   "music": "highlight-reel",
+   "record": "full",
+   "target_audience": "RXT is a financial health clinic. It helps individuals build financial health through simple financial education and guidance: budgeting, saving, debt, credit, emergency funds, insurance basics, and making informed money decisions. The audience is everyday people who feel unsure about money and want",
+   "permalink": "https://www.instagram.com/reel/DhQMjfchqdJ/",
+   "posted_at": "2026-12-22T13:48:39+00:00"
   }
  },
- "updated": "2026-12-22T13:08:26+00:00"
+ "updated": "2026-12-22T14:08:56+00:00"
 }

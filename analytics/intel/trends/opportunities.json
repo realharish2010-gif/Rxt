@@ -226,8 +226,114 @@
    ],
    "shareability_note": "Validates viewer frustration with absurd productivity trends; highly saveable advice.",
    "label": "AI-generated idea from observed/reported evidence; predicted, not yet tested on RXT"
+  },
+  {
+   "id": "wrong-vs-right-word-swap-20261222",
+   "format_id": "wrong-vs-right-word-swap",
+   "format": "Wrong ❌ vs Right ✅ word-swap",
+   "created": "2026-12-22T14:13:10+00:00",
+   "local": true,
+   "status": "new",
+   "score": 6.1,
+   "stage": "emerging",
+   "confidence": "low",
+   "why": "The contrast reads instantly, and viewers wait to see why the 'wrong-looking' version is called correct.",
+   "evidence": [
+    {
+     "kind": "reported",
+     "date": "2026-12-22T14:08:56+00:00",
+     "local": true,
+     "claim": "Weak signal: a Tamil meme site lists a ❌/✅ clip as trending (about 1.4K views). Instagram-wide popularity in Tamil Nadu is unverified.",
+     "source": "Top 5 Tamil meme templates this week (5 Dec 2026) · Videsaur",
+     "url": "https://videsaur.in/blog/top-tamil-meme-templates-this-week-2026-12-05-2"
+    }
+   ],
+   "window": "midday (best so far for Reels, 1.02x typical, low confidence)",
+   "title": "Spend What's Left",
+   "adaptation": "A money saying gets one twist that sounds irresponsible. Buddy then acts out why it works: set savings aside on salary day, cover essentials, then spend what remains.",
+   "hooks": [
+    "Save what's left ❌ Spend what's left ✅",
+    "Salary, spend, save ❌ Salary, save, spend ✅",
+    "Month-end saving ❌ Salary-day saving ✅"
+   ],
+   "script": [
+    "Save what's left ❌",
+    "Spend what's left ✅",
+    "Buddy, salary day in Madurai: \"This month I will definitely save!\"",
+    "Rent. Groceries. Recharge. Evening bajji. One \"small\" online order.",
+    "Month end. Buddy opens the savings tin. A tiny echo: \"Hello?\"",
+    "Rewind to salary day.",
+    "Buddy first moves ₹1,000 of a ₹20,000 salary into a separate savings place.",
+    "Then rent, groceries, bills and dues get their share.",
+    "What remains is for spending. Yes, bajji included. 😄",
+    "Month end: the ₹1,000 is still there. Buddy hugs the tin.",
+    "Your step: pick an amount you can manage. Move it on salary day, even if it's small."
+   ],
+   "direction": "Stack the ❌ and ✅ labels in large text. Hard cut to Buddy's three-second spending blur. Use an echo inside the empty tin, then rewind visibly. End on Buddy guarding the tin while eating bajji.",
+   "caption": "Waiting to save whatever is left? Often, nothing is left. Try setting a small amount aside on salary day, after checking it still leaves enough for essentials and dues. Start with what is realistic for you. #MoneyBasics #SavingHabits #BudgetingTips",
+   "cta": "Send this to someone who says, \"I'll save at month end.\"",
+   "fits_genres": [
+    "relatable-skit",
+    "plot-twist",
+    "hot-take"
+   ],
+   "shareability_note": "Everyone knows someone whose savings plan starts at month end.",
+   "label": "AI-generated idea from observed/reported evidence; predicted, not yet tested on RXT"
+  },
+  {
+   "id": "everyday-moment-answered-by-a-comedy-dialogue-clip-20261222",
+   "format_id": "everyday-moment-answered-by-a-comedy-dialogue-clip",
+   "format": "Everyday moment answered by a comedy-dialogue clip",
+   "created": "2026-12-22T14:13:10+00:00",
+   "local": true,
+   "status": "new",
+   "score": 5.0,
+   "stage": "emerging",
+   "confidence": "low",
+   "why": "Viewers already know the delivery, so the joke lands quickly and is easy to send to the friend it describes.",
+   "evidence": [
+    {
+     "kind": "reported",
+     "date": "2026-12-22T14:08:56+00:00",
+     "local": true,
+     "claim": "Tamil meme site offers short comedy-dialogue clips for Reels. It shows supply, not reach; the caption situations are my suggested use.",
+     "source": "Videsaur — Free Tamil Meme Templates & Caption King AI Captions for Reels",
+     "url": "https://videsaur.in/"
+    }
+   ],
+   "window": "midday (best so far for Reels, 1.02x typical, low confidence)",
+   "title": "Only ₹1,500 a Month, Machan",
+   "adaptation": "A friend calls a phone EMI \"small\" at a Coimbatore tea stall. Instead of a film clip, Buddy replies with an original comedy dialogue that reveals the total cost.",
+   "hooks": [
+    "When your friend says, \"Machan, it's only ₹1,500 a month!\"",
+    "When the new phone is \"just a small EMI\":",
+    "When your friend has five \"small\" EMIs:"
+   ],
+   "script": [
+    "When your friend says, \"Machan, it's only ₹1,500 a month!\"",
+    "Friend proudly shows a shiny new phone. Buddy stops mid-sip.",
+    "Buddy: \"Only ₹1,500. For how many months, pa?\"",
+    "Friend, very softly: \"...Twelve.\"",
+    "Buddy slams down the tea glass: \"So say ₹18,000! Why are you whispering?\"",
+    "Friend: \"But the shop price was ₹15,000...\"",
+    "Buddy: \"Then ₹3,000 extra went where? For tea?\"",
+    "EMI means a fixed monthly payment. Check: monthly amount × months, plus any down payment and fees.",
+    "Friend: \"My earbuds are also only ₹500 a month.\" Buddy asks the tea master for a stronger tea.",
+    "Your step: before a new EMI, write down all your current EMIs and add them up."
+   ],
+   "direction": "Static caption over the frozen tea-stall moment. Hard cut to Buddy's exaggerated reply. Use original voices and sounds, no film clips. Punch in on \"Twelve.\" Show the sum as one clean text card.",
+   "caption": "A small monthly amount can hide a bigger total. EMI means a fixed monthly payment. Before agreeing, check the total you will pay, including fees, and whether it fits with your other payments. #EMI #DebtBasics #MoneyBasics",
+   "cta": "Tag the friend who says \"It's only a small EMI.\"",
+   "fits_genres": [
+    "relatable-skit",
+    "roast-my-spending",
+    "plot-twist"
+   ],
+   "shareability_note": "Easy to send to the friend who calls every EMI small.",
+   "label": "AI-generated idea from observed/reported evidence; predicted, not yet tested on RXT"
   }
  ],
- "generated_for": "2026-12-22T08:38:36+00:00",
- "updated": "2026-12-22T08:40:57+00:00"
+ "generated_for": "2026-12-22T14:08:56+00:00",
+ "updated": "2026-12-22T14:13:10+00:00",
+ "ideas_tried_at": "2026-12-22T14:12:54+00:00"
 }

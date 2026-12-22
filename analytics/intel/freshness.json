@@ -2,9 +2,9 @@
  "schema": 1,
  "sources": {
   "content": {
-   "last_try": "2026-12-22T13:08:25+00:00",
-   "last_ok": "2026-12-22T13:08:25+00:00",
-   "note": "57 posts on record, 3 updated"
+   "last_try": "2026-12-22T14:08:55+00:00",
+   "last_ok": "2026-12-22T14:08:55+00:00",
+   "note": "58 posts on record, 2 updated"
   },
   "backfill": {
    "last_try": "2026-12-13T05:15:50+00:00",
@@ -12,14 +12,14 @@
    "note": "97 legacy readings added"
   },
   "analysis": {
-   "last_try": "2026-12-22T13:08:26+00:00",
-   "last_ok": "2026-12-22T13:08:26+00:00",
+   "last_try": "2026-12-22T14:08:56+00:00",
+   "last_ok": "2026-12-22T14:08:56+00:00",
    "note": "24 posts analysed, 0 findings"
   },
   "learning": {
-   "last_try": "2026-12-22T13:08:26+00:00",
-   "last_ok": "2026-12-22T13:08:26+00:00",
-   "note": "4 Reels, 0 changes"
+   "last_try": "2026-12-22T14:08:56+00:00",
+   "last_ok": "2026-12-22T14:08:56+00:00",
+   "note": "35 Reels, 0 changes"
   },
   "tagging": {
    "last_try": "2026-12-22T09:40:32+00:00",
@@ -28,22 +28,22 @@
    "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
   },
   "trends": {
-   "last_try": "2026-12-22T08:40:57+00:00",
-   "last_ok": "2026-12-22T08:40:57+00:00",
-   "note": "@ladbible: Please reduce the amount of data you're asking for, then retry your request"
+   "last_try": "2026-12-22T14:12:54+00:00",
+   "last_ok": "2026-12-22T14:12:54+00:00",
+   "note": "@chennaimemes: Invalid user id; @tamilmemes_3: Invalid user id"
   },
   "opportunities": {
-   "last_try": "2026-12-13T06:09:44+00:00",
-   "last_ok": "2026-12-13T06:09:44+00:00",
-   "note": "4 open"
+   "last_try": "2026-12-22T14:13:10+00:00",
+   "last_ok": "2026-12-22T14:13:10+00:00",
+   "note": "6 open"
   },
   "instagram": {
-   "last_try": "2026-12-22T13:08:26+00:00",
-   "last_ok": "2026-12-22T13:08:26+00:00",
-   "note": "2 readings, 3 calls",
-   "calls_last_run": 3,
+   "last_try": "2026-12-22T14:08:56+00:00",
+   "last_ok": "2026-12-22T14:08:56+00:00",
+   "note": "0 readings, 1 calls",
+   "calls_last_run": 1,
    "paused_until": null
   }
  },
- "updated": "2026-12-22T13:08:26+00:00"
+ "updated": "2026-12-22T14:13:10+00:00"
 }

@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated_at": "2026-12-22T13:08:26+00:00",
+ "updated_at": "2026-12-22T14:08:56+00:00",
  "counts": {
   "reel": 21,
   "feed": 3
@@ -1321,9 +1321,16 @@
     "views_per_viewer": 1.12
    },
    "legacy": false,
-   "lift": {},
-   "compare_at": null,
-   "score": null
+   "lift": {
+    "1d": {
+     "x": 1.27,
+     "baseline": 151.0,
+     "n": 20,
+     "log": 0.2388096680586091
+    }
+   },
+   "compare_at": "1d",
+   "score": 1.27
   },
   {
    "media_id": "18082291937765050",
@@ -1347,9 +1354,9 @@
    "idea_score": 62,
    "template": null,
    "record": "full",
-   "hook_type": null,
-   "structure": null,
-   "cta_type": null,
+   "hook_type": "question",
+   "structure": "list or steps",
+   "cta_type": "question to comment",
    "topic_cluster": null,
    "objective": null,
    "values": {
@@ -1392,9 +1399,16 @@
     "views_per_viewer": 1.24
    },
    "legacy": false,
-   "lift": {},
-   "compare_at": null,
-   "score": null
+   "lift": {
+    "1d": {
+     "x": 7.18,
+     "baseline": 151.0,
+     "n": 20,
+     "log": 1.9718856354585739
+    }
+   },
+   "compare_at": "1d",
+   "score": 7.18
   },
   {
    "media_id": "18363263683170823",
@@ -1462,16 +1476,9 @@
     "views_per_viewer": 1.26
    },
    "legacy": false,
-   "lift": {
-    "1d": {
-     "x": 0.15,
-     "baseline": 391,
-     "n": 5,
-     "log": -1.8937243958847432
-    }
-   },
-   "compare_at": "1d",
-   "score": 0.15
+   "lift": {},
+   "compare_at": null,
+   "score": null
   },
   {
    "media_id": "18120934466151321",
@@ -1565,9 +1572,9 @@
    "idea_score": 65,
    "template": null,
    "record": "full",
-   "hook_type": null,
-   "structure": null,
-   "cta_type": null,
+   "hook_type": "question",
+   "structure": "skit or dialogue",
+   "cta_type": "question to comment",
    "topic_cluster": null,
    "objective": null,
    "values": {
@@ -1685,38 +1692,372 @@
     "views_per_viewer": 1.89
    },
    "legacy": false,
-   "lift": {
-    "1h": {
-     "x": 0.15,
-     "baseline": 116.5,
-     "n": 6,
-     "log": -1.876066575688049
-    }
-   },
+   "lift": {},
    "compare_at": null,
    "score": null
   }
  ],
  "groups": {
-  "reel": {},
+  "reel": {
+   "genre": [
+    {
+     "n": 1,
+     "weight": 1,
+     "raw": 2.38,
+     "estimate": 1.24,
+     "range80": [
+      0.85,
+      1.82
+     ],
+     "range95": [
+      0.69,
+      2.24
+     ],
+     "direction": "better",
+     "confidence": "low",
+     "option": "red-flag-green-flag",
+     "posts": [
+      "18082291937765050"
+     ]
+    },
+    {
+     "n": 1,
+     "weight": 1,
+     "raw": 0.42,
+     "estimate": 0.81,
+     "range80": [
+      0.55,
+      1.18
+     ],
+     "range95": [
+      0.45,
+      1.45
+     ],
+     "direction": "worse",
+     "confidence": "low",
+     "option": "plot-twist",
+     "posts": [
+      "18242192779325969"
+     ]
+    }
+   ],
+   "style": [
+    {
+     "n": 1,
+     "weight": 1,
+     "raw": 2.38,
+     "estimate": 1.24,
+     "range80": [
+      0.85,
+      1.82
+     ],
+     "range95": [
+      0.69,
+      2.24
+     ],
+     "direction": "better",
+     "confidence": "low",
+     "option": "retro-tv",
+     "posts": [
+      "18082291937765050"
+     ]
+    },
+    {
+     "n": 1,
+     "weight": 1,
+     "raw": 0.42,
+     "estimate": 0.81,
+     "range80": [
+      0.55,
+      1.18
+     ],
+     "range95": [
+      0.45,
+      1.45
+     ],
+     "direction": "worse",
+     "confidence": "low",
+     "option": "cinematic-real",
+     "posts": [
+      "18242192779325969"
+     ]
+    }
+   ],
+   "length_band": [
+    {
+     "n": 2,
+     "weight": 2,
+     "raw": 1.0,
+     "estimate": 1.0,
+     "range80": [
+      0.71,
+      1.41
+     ],
+     "range95": [
+      0.59,
+      1.69
+     ],
+     "direction": "better",
+     "confidence": "low",
+     "option": "20-30 s",
+     "posts": [
+      "18242192779325969",
+      "18082291937765050"
+     ]
+    }
+   ],
+   "slot": [
+    {
+     "n": 1,
+     "weight": 1,
+     "raw": 2.38,
+     "estimate": 1.24,
+     "range80": [
+      0.85,
+      1.82
+     ],
+     "range95": [
+      0.69,
+      2.24
+     ],
+     "direction": "better",
+     "confidence": "low",
+     "option": "midday",
+     "posts": [
+      "18082291937765050"
+     ]
+    },
+    {
+     "n": 1,
+     "weight": 1,
+     "raw": 0.42,
+     "estimate": 0.81,
+     "range80": [
+      0.55,
+      1.18
+     ],
+     "range95": [
+      0.45,
+      1.45
+     ],
+     "direction": "worse",
+     "confidence": "low",
+     "option": "evening",
+     "posts": [
+      "18242192779325969"
+     ]
+    }
+   ],
+   "hook_type": [
+    {
+     "n": 1,
+     "weight": 1,
+     "raw": 2.38,
+     "estimate": 1.24,
+     "range80": [
+      0.85,
+      1.82
+     ],
+     "range95": [
+      0.69,
+      2.24
+     ],
+     "direction": "better",
+     "confidence": "low",
+     "option": "question",
+     "posts": [
+      "18082291937765050"
+     ]
+    },
+    {
+     "n": 1,
+     "weight": 1,
+     "raw": 0.42,
+     "estimate": 0.81,
+     "range80": [
+      0.55,
+      1.18
+     ],
+     "range95": [
+      0.45,
+      1.45
+     ],
+     "direction": "worse",
+     "confidence": "low",
+     "option": "story cold open",
+     "posts": [
+      "18242192779325969"
+     ]
+    }
+   ],
+   "structure": [
+    {
+     "n": 1,
+     "weight": 1,
+     "raw": 2.38,
+     "estimate": 1.24,
+     "range80": [
+      0.85,
+      1.82
+     ],
+     "range95": [
+      0.69,
+      2.24
+     ],
+     "direction": "better",
+     "confidence": "low",
+     "option": "list or steps",
+     "posts": [
+      "18082291937765050"
+     ]
+    },
+    {
+     "n": 1,
+     "weight": 1,
+     "raw": 0.42,
+     "estimate": 0.81,
+     "range80": [
+      0.55,
+      1.18
+     ],
+     "range95": [
+      0.45,
+      1.45
+     ],
+     "direction": "worse",
+     "confidence": "low",
+     "option": "mini story with a twist",
+     "posts": [
+      "18242192779325969"
+     ]
+    }
+   ],
+   "cta_type": [
+    {
+     "n": 1,
+     "weight": 1,
+     "raw": 2.38,
+     "estimate": 1.24,
+     "range80": [
+      0.85,
+      1.82
+     ],
+     "range95": [
+      0.69,
+      2.24
+     ],
+     "direction": "better",
+     "confidence": "low",
+     "option": "question to comment",
+     "posts": [
+      "18082291937765050"
+     ]
+    },
+    {
+     "n": 1,
+     "weight": 1,
+     "raw": 0.42,
+     "estimate": 0.81,
+     "range80": [
+      0.55,
+      1.18
+     ],
+     "range95": [
+      0.45,
+      1.45
+     ],
+     "direction": "worse",
+     "confidence": "low",
+     "option": "follow",
+     "posts": [
+      "18242192779325969"
+     ]
+    }
+   ],
+   "topic_cluster": [
+    {
+     "n": 1,
+     "weight": 1,
+     "raw": 0.42,
+     "estimate": 0.81,
+     "range80": [
+      0.55,
+      1.18
+     ],
+     "range95": [
+      0.45,
+      1.45
+     ],
+     "direction": "worse",
+     "confidence": "low",
+     "option": "credit",
+     "posts": [
+      "18242192779325969"
+     ]
+    }
+   ],
+   "objective": [
+    {
+     "n": 1,
+     "weight": 1,
+     "raw": 0.42,
+     "estimate": 0.81,
+     "range80": [
+      0.55,
+      1.18
+     ],
+     "range95": [
+      0.45,
+      1.45
+     ],
+     "direction": "worse",
+     "confidence": "low",
+     "option": "educate",
+     "posts": [
+      "18242192779325969"
+     ]
+    }
+   ],
+   "angle": [
+    {
+     "n": 2,
+     "weight": 2,
+     "raw": 1.0,
+     "estimate": 1.0,
+     "range80": [
+      0.71,
+      1.41
+     ],
+     "range95": [
+      0.59,
+      1.69
+     ],
+     "direction": "better",
+     "confidence": "low",
+     "option": "educational",
+     "posts": [
+      "18242192779325969",
+      "18082291937765050"
+     ]
+    }
+   ]
+  },
   "feed": {}
  },
  "leaders": {
   "reel": {
    "best": [
-    "18363263683170823"
+    "18082291937765050",
+    "18242192779325969"
    ],
    "worst": [
-    "18363263683170823"
+    "18242192779325969",
+    "18082291937765050"
    ],
    "most_shared": [
-    "18082291937765050",
-    "17958066093302016"
+    "18082291937765050"
    ],
-   "most_saved": [
-    "17958066093302016",
-    "17919869451508465"
-   ],
+   "most_saved": [],
    "best_watch_through": [
     "18082291937765050",
     "17921816763470955",
@@ -1726,7 +2067,6 @@
    "best_hook_hold": [
     "18082291937765050",
     "17921816763470955",
-    "17919869451508465",
     "18120934466151321",
     "18242192779325969"
    ]
@@ -1743,7 +2083,7 @@
  "formats": {
   "reel": {
    "direction": "not enough data",
-   "posts": 1
+   "posts": 2
   },
   "feed": {
    "direction": "not enough data",
@@ -1761,7 +2101,7 @@
    "id": "engaged_low_reach",
    "name": "Engaging Reels that do not spread",
    "status": "not enough data",
-   "note": "0 Reels with numbers, needs 8"
+   "note": "2 Reels with numbers, needs 8"
   },
   {
    "id": "early_fade",
@@ -1858,5 +2198,5 @@
    "audience demographics (under 100 followers)"
   ]
  },
- "updated": "2026-12-22T13:08:26+00:00"
+ "updated": "2026-12-22T14:08:56+00:00"
 }

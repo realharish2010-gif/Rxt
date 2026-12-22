@@ -108,7 +108,52 @@
    "turns": 1,
    "seconds": 25,
    "error": null
+  },
+  {
+   "at": "2026-12-22T14:09:31+00:00",
+   "step": "classify",
+   "model": "sonnet",
+   "cost_usd": 0.077,
+   "turns": 1,
+   "seconds": 18,
+   "error": null
+  },
+  {
+   "at": "2026-12-22T14:11:07+00:00",
+   "step": "research",
+   "model": "sonnet",
+   "cost_usd": 0.303,
+   "turns": 18,
+   "seconds": 96,
+   "error": null
+  },
+  {
+   "at": "2026-12-22T14:12:23+00:00",
+   "step": "research-local",
+   "model": "sonnet",
+   "cost_usd": 0.33,
+   "turns": 23,
+   "seconds": 76,
+   "error": null
+  },
+  {
+   "at": "2026-12-22T14:12:54+00:00",
+   "step": "scoring",
+   "model": "sonnet",
+   "cost_usd": 0.107,
+   "turns": 1,
+   "seconds": 32,
+   "error": null
+  },
+  {
+   "at": "2026-12-22T14:13:10+00:00",
+   "step": "ideas",
+   "model": "sonnet",
+   "cost_usd": 0.053,
+   "turns": 1,
+   "seconds": 16,
+   "error": null
   }
  ],
- "updated": "2026-12-22T08:40:57+00:00"
+ "updated": "2026-12-22T14:13:10+00:00"
 }

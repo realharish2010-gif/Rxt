@@ -8,54 +8,63 @@
    "evidence": [
     {
      "kind": "observed",
-     "date": "2026-12-13T06:06:48+00:00",
+     "date": "2026-12-10T10:19:56+00:00",
      "account": "zachking",
      "url": "https://www.instagram.com/reel/Dgw7LLTNfj8/",
      "metric": "82.29x its account's usual likes+comments",
      "likes": 3186576,
-     "comments": 10832
+     "comments": 10832,
+     "found": "2026-12-13T06:06:48+00:00"
     },
     {
      "kind": "observed",
-     "date": "2026-12-13T06:06:48+00:00",
+     "date": "2026-12-08T15:53:48+00:00",
      "account": "zachking",
      "url": "https://www.instagram.com/reel/DgsXyxexfwo/",
      "metric": "5.51x its account's usual likes+comments",
      "likes": 213084,
-     "comments": 842
+     "comments": 842,
+     "found": "2026-12-13T06:06:48+00:00"
     },
     {
      "kind": "observed",
-     "date": "2026-12-16T07:38:28+00:00",
+     "date": "2026-11-21T14:44:20+00:00",
      "account": "zachking",
      "url": "https://www.instagram.com/reel/DgAeVJVB1rC/",
      "metric": "3.83x its account's usual likes+comments",
      "likes": 146475,
-     "comments": 826
+     "comments": 826,
+     "found": "2026-12-16T07:38:28+00:00"
     },
     {
      "kind": "observed",
-     "date": "2026-12-19T08:08:40+00:00",
+     "date": "2026-12-16T15:13:24+00:00",
      "account": "zachking",
      "url": "https://www.instagram.com/reel/DhA5h02h9op/",
      "metric": "4.95x its account's usual likes+comments",
      "likes": 206516,
-     "comments": 1162
+     "comments": 1162,
+     "found": "2026-12-19T08:08:40+00:00"
     },
     {
      "kind": "observed",
-     "date": "2026-12-22T08:38:36+00:00",
+     "date": "2026-12-02T14:31:54+00:00",
      "account": "zachking",
      "url": "https://www.instagram.com/reel/Dgcxpt0BzzT/",
      "metric": "4.25x its account's usual likes+comments",
      "likes": 105712,
-     "comments": 550
+     "comments": 550,
+     "found": "2026-12-22T08:38:36+00:00"
     }
    ],
    "stage_history": [
     {
      "stage": "emerging",
      "date": "2026-12-13T06:06:48+00:00"
+    },
+    {
+     "stage": "popular",
+     "date": "2026-12-22T14:08:56+00:00"
     }
    ],
    "structure": "Seemingly normal action unfolds, reality bends via clever jump-cut or set trick, creator casually continues.",
@@ -69,17 +78,18 @@
     "brand_compatibility": 6,
     "ease_of_adaptation": 7,
     "saturation": 6,
-    "fit_note": "Coin-world illusions hook viewers, but the money lesson can feel bolted on."
+    "fit_note": "Coin reality-bend can hook, but the money lesson risks feeling bolted on."
    },
    "observed": {
     "popularity": 2,
-    "momentum": 10,
+    "momentum": 1,
     "freshness": 4
    },
-   "stage": "emerging",
-   "score": 5.6,
-   "last_seen": "2026-12-22T08:38:36+00:00",
-   "confidence": "high"
+   "stage": "popular",
+   "score": 4.5,
+   "last_seen": "2026-12-16T15:13:24+00:00",
+   "confidence": "high",
+   "local": false
   },
   "stand-up-comedy-clip": {
    "id": "stand-up-comedy-clip",
@@ -88,78 +98,88 @@
    "evidence": [
     {
      "kind": "observed",
-     "date": "2026-12-13T06:06:48+00:00",
+     "date": "2026-04-13T16:20:43+00:00",
      "account": "zakirkhan_208",
      "url": "https://www.instagram.com/reel/DXFA4y6k7OT/",
      "metric": "33.56x its account's usual likes+comments",
      "likes": 1741925,
-     "comments": 3460
+     "comments": 3460,
+     "found": "2026-12-13T06:06:48+00:00"
     },
     {
      "kind": "observed",
-     "date": "2026-12-13T06:06:48+00:00",
+     "date": "2026-04-11T07:45:50+00:00",
      "account": "zakirkhan_208",
      "url": "https://www.instagram.com/reel/DW-8X6gE2RU/",
      "metric": "7.74x its account's usual likes+comments",
      "likes": 398564,
-     "comments": 1904
+     "comments": 1904,
+     "found": "2026-12-13T06:06:48+00:00"
     },
     {
      "kind": "observed",
-     "date": "2026-12-13T06:06:48+00:00",
+     "date": "2026-09-28T16:55:11+00:00",
      "account": "zakirkhan_208",
      "url": "https://www.instagram.com/reel/Dd1qYQMMUGG/",
      "metric": "7.46x its account's usual likes+comments",
      "likes": 372778,
-     "comments": 5667
+     "comments": 5667,
+     "found": "2026-12-13T06:06:48+00:00"
     },
     {
      "kind": "observed",
-     "date": "2026-12-13T06:06:48+00:00",
+     "date": "2026-05-06T18:08:34+00:00",
      "account": "zakirkhan_208",
      "url": "https://www.instagram.com/reel/DYAbg2vIiAU/",
      "metric": "5.29x its account's usual likes+comments",
      "likes": 274078,
-     "comments": 656
+     "comments": 656,
+     "found": "2026-12-13T06:06:48+00:00"
     },
     {
      "kind": "observed",
-     "date": "2026-12-13T06:06:48+00:00",
+     "date": "2026-05-09T21:09:51+00:00",
      "account": "zakirkhan_208",
      "url": "https://www.instagram.com/reel/DYIepQlyovt/",
      "metric": "4.33x its account's usual likes+comments",
      "likes": 223600,
-     "comments": 857
+     "comments": 857,
+     "found": "2026-12-13T06:06:48+00:00"
     }
    ],
    "stage_history": [
     {
      "stage": "emerging",
      "date": "2026-12-13T06:06:48+00:00"
+    },
+    {
+     "stage": "declining",
+     "date": "2026-12-22T14:08:56+00:00"
     }
    ],
    "structure": "Comedian introduces premise on stage, delivers relatable observation, hits punchline followed by audience laughter.",
    "hook_pattern": "Deadpan relatable statement delivered directly on a stand-up stage.",
    "predicted": {
-    "instagram_relevance": 6,
+    "instagram_relevance": 7,
     "audience_relevance": 5,
     "shareability": 5,
     "save_potential": 2,
-    "retention_potential": 4,
+    "retention_potential": 5,
     "brand_compatibility": 6,
-    "ease_of_adaptation": 4,
-    "saturation": 7,
-    "fit_note": "Animated Buddy stand-up relies heavily on voice acting and writing."
+    "ease_of_adaptation": 3,
+    "saturation": 8,
+    "fit_note": "Animated stand-up loses live timing and crowd energy."
    },
    "observed": {
     "popularity": 2,
-    "momentum": 10,
-    "freshness": 3
+    "momentum": 5,
+    "freshness": 2
    },
-   "stage": "emerging",
-   "score": 4.9,
-   "last_seen": "2026-12-13T06:06:48+00:00",
-   "confidence": "high"
+   "stage": "declining",
+   "score": 4.2,
+   "last_seen": "2026-09-28T16:55:11+00:00",
+   "confidence": "high",
+   "local": false
   },
   "silent-reaction-debunk": {
    "id": "silent-reaction-debunk",
@@ -168,36 +188,43 @@
    "evidence": [
     {
      "kind": "observed",
-     "date": "2026-12-13T06:06:48+00:00",
+     "date": "2026-08-25T16:32:13+00:00",
      "account": "khaby00",
      "url": "https://www.instagram.com/reel/DceEuVnii0u/",
      "metric": "20.33x its account's usual likes+comments",
      "likes": 11439576,
-     "comments": 57650
+     "comments": 57650,
+     "found": "2026-12-13T06:06:48+00:00"
     },
     {
      "kind": "observed",
-     "date": "2026-12-13T06:06:48+00:00",
+     "date": "2026-10-08T16:33:08+00:00",
      "account": "khaby00",
      "url": "https://www.instagram.com/reel/DePXzh9CsL8/",
      "metric": "15.56x its account's usual likes+comments",
      "likes": 8731895,
-     "comments": 51544
+     "comments": 51544,
+     "found": "2026-12-13T06:06:48+00:00"
     },
     {
      "kind": "observed",
-     "date": "2026-12-13T06:23:06+00:00",
+     "date": "2026-07-12T16:33:55+00:00",
      "account": "khaby00",
      "url": "https://www.instagram.com/reel/Dasx8ShCnYW/",
      "metric": "4.48x its account's usual likes+comments",
      "likes": 2508766,
-     "comments": 17478
+     "comments": 17478,
+     "found": "2026-12-13T06:23:06+00:00"
     }
    ],
    "stage_history": [
     {
      "stage": "emerging",
      "date": "2026-12-13T06:06:48+00:00"
+    },
+    {
+     "stage": "declining",
+     "date": "2026-12-22T14:08:56+00:00"
     }
    ],
    "structure": "Shows overcomplicated life hack or absurd video, cuts to silent deadpan reaction presenting the obvious simple solution.",
@@ -207,21 +234,22 @@
     "audience_relevance": 8,
     "shareability": 7,
     "save_potential": 5,
-    "retention_potential": 8,
+    "retention_potential": 7,
     "brand_compatibility": 8,
     "ease_of_adaptation": 9,
     "saturation": 6,
-    "fit_note": "Buddy deadpans at convoluted money hacks, then shows the simple fix."
+    "fit_note": "Buddy deadpans at convoluted money hacks, shows the simple fix. Language-light."
    },
    "observed": {
     "popularity": 2,
-    "momentum": 10,
+    "momentum": 5,
     "freshness": 4
    },
-   "stage": "emerging",
-   "score": 6.9,
-   "last_seen": "2026-12-13T06:23:06+00:00",
-   "confidence": "medium"
+   "stage": "declining",
+   "score": 6.2,
+   "last_seen": "2026-10-08T16:33:08+00:00",
+   "confidence": "medium",
+   "local": false
   },
   "ai-workflow-tutorial": {
    "id": "ai-workflow-tutorial",
@@ -230,36 +258,43 @@
    "evidence": [
     {
      "kind": "observed",
-     "date": "2026-12-13T06:06:48+00:00",
+     "date": "2026-11-16T15:45:06+00:00",
      "account": "ishansharma7390",
      "url": "https://www.instagram.com/reel/DfztT2moBS7/",
      "metric": "17.71x its account's usual likes+comments",
      "likes": 7943,
-     "comments": 9508
+     "comments": 9508,
+     "found": "2026-12-13T06:06:48+00:00"
     },
     {
      "kind": "observed",
-     "date": "2026-12-13T06:06:48+00:00",
+     "date": "2026-11-19T13:42:01+00:00",
      "account": "ishansharma7390",
      "url": "https://www.instagram.com/reel/Df7Nm-RIHA4/",
      "metric": "6.24x its account's usual likes+comments",
      "likes": 4969,
-     "comments": 2623
+     "comments": 2623,
+     "found": "2026-12-13T06:06:48+00:00"
     },
     {
      "kind": "observed",
-     "date": "2026-12-13T06:06:48+00:00",
+     "date": "2026-11-21T15:06:16+00:00",
      "account": "ishansharma7390",
      "url": "https://www.instagram.com/reel/DgAg10mowQx/",
      "metric": "4.22x its account's usual likes+comments",
      "likes": 3892,
-     "comments": 1602
+     "comments": 1602,
+     "found": "2026-12-13T06:06:48+00:00"
     }
    ],
    "stage_history": [
     {
      "stage": "emerging",
      "date": "2026-12-13T06:06:48+00:00"
+    },
+    {
+     "stage": "declining",
+     "date": "2026-12-22T14:08:56+00:00"
     }
    ],
    "structure": "Hook claiming a breakthrough capability, rapid screen demo showing workflow, CTA to comment a keyword for prompts/guide.",
@@ -267,23 +302,24 @@
    "predicted": {
     "instagram_relevance": 7,
     "audience_relevance": 3,
-    "shareability": 4,
+    "shareability": 3,
     "save_potential": 6,
-    "retention_potential": 5,
+    "retention_potential": 4,
     "brand_compatibility": 3,
     "ease_of_adaptation": 3,
     "saturation": 9,
-    "fit_note": "Screen demos and AI hype clash with calm animated storytelling."
+    "fit_note": "Screen demos and breakthrough claims clash with calm money storytelling."
    },
    "observed": {
     "popularity": 2,
-    "momentum": 10,
+    "momentum": 5,
     "freshness": 1
    },
-   "stage": "emerging",
-   "score": 4.5,
-   "last_seen": "2026-12-13T06:06:48+00:00",
-   "confidence": "medium"
+   "stage": "declining",
+   "score": 3.6,
+   "last_seen": "2026-11-21T15:06:16+00:00",
+   "confidence": "medium",
+   "local": false
   },
   "high-stakes-challenge": {
    "id": "high-stakes-challenge",
@@ -292,18 +328,23 @@
    "evidence": [
     {
      "kind": "observed",
-     "date": "2026-12-13T06:06:48+00:00",
+     "date": "2026-11-13T19:00:42+00:00",
      "account": "mrbeast",
      "url": "https://www.instagram.com/reel/DfsVTzKsaab/",
      "metric": "16.31x its account's usual likes+comments",
      "likes": 723361,
-     "comments": 28798
+     "comments": 28798,
+     "found": "2026-12-13T06:06:48+00:00"
     }
    ],
    "stage_history": [
     {
      "stage": "emerging",
      "date": "2026-12-13T06:06:48+00:00"
+    },
+    {
+     "stage": "declining",
+     "date": "2026-12-22T14:08:56+00:00"
     }
    ],
    "structure": "Host introduces extreme challenge and massive incentive, stages rapid escalation of tension, reveals climactic outcome.",
@@ -311,23 +352,24 @@
    "predicted": {
     "instagram_relevance": 7,
     "audience_relevance": 5,
-    "shareability": 6,
+    "shareability": 5,
     "save_potential": 3,
-    "retention_potential": 8,
-    "brand_compatibility": 4,
-    "ease_of_adaptation": 6,
+    "retention_potential": 7,
+    "brand_compatibility": 3,
+    "ease_of_adaptation": 5,
     "saturation": 7,
-    "fit_note": "Works only as a gentle savings challenge; big-incentive tension feels hypey."
+    "fit_note": "Big-prize tension feels hype-driven; a gentle savings challenge works better."
    },
    "observed": {
     "popularity": 2,
-    "momentum": 7,
+    "momentum": 5,
     "freshness": 3
    },
-   "stage": "emerging",
-   "score": 5.1,
-   "last_seen": "2026-12-13T06:06:48+00:00",
-   "confidence": "low"
+   "stage": "declining",
+   "score": 4.5,
+   "last_seen": "2026-11-13T19:00:42+00:00",
+   "confidence": "low",
+   "local": false
   },
   "extreme-price-comparison": {
    "id": "extreme-price-comparison",
@@ -336,18 +378,23 @@
    "evidence": [
     {
      "kind": "observed",
-     "date": "2026-12-13T06:06:48+00:00",
+     "date": "2026-11-23T16:05:04+00:00",
      "account": "mrbeast",
      "url": "https://www.instagram.com/reel/DgFxKIIu4wh/",
      "metric": "16.19x its account's usual likes+comments",
      "likes": 657321,
-     "comments": 48704
+     "comments": 48704,
+     "found": "2026-12-13T06:06:48+00:00"
     }
    ],
    "stage_history": [
     {
      "stage": "emerging",
      "date": "2026-12-13T06:06:48+00:00"
+    },
+    {
+     "stage": "declining",
+     "date": "2026-12-22T14:08:56+00:00"
     }
    ],
    "structure": "Presents cheap item/experience, contrasts directly with absurdly expensive version, tests features of both side by side.",
@@ -355,23 +402,24 @@
    "predicted": {
     "instagram_relevance": 7,
     "audience_relevance": 7,
-    "shareability": 7,
+    "shareability": 6,
     "save_potential": 4,
-    "retention_potential": 8,
+    "retention_potential": 7,
     "brand_compatibility": 7,
     "ease_of_adaptation": 8,
-    "saturation": 7,
-    "fit_note": "Cheap versus pricey choices can teach value and opportunity cost."
+    "saturation": 6,
+    "fit_note": "Cheap versus costly teaches value, especially EMI total cost."
    },
    "observed": {
     "popularity": 2,
-    "momentum": 7,
-    "freshness": 3
+    "momentum": 5,
+    "freshness": 4
    },
-   "stage": "emerging",
-   "score": 6.0,
-   "last_seen": "2026-12-13T06:06:48+00:00",
-   "confidence": "low"
+   "stage": "declining",
+   "score": 5.6,
+   "last_seen": "2026-11-23T16:05:04+00:00",
+   "confidence": "low",
+   "local": false
   },
   "gadget-feature-showcase": {
    "id": "gadget-feature-showcase",
@@ -380,51 +428,58 @@
    "evidence": [
     {
      "kind": "observed",
-     "date": "2026-12-13T06:06:48+00:00",
+     "date": "2026-09-09T20:23:48+00:00",
      "account": "mkbhd",
      "url": "https://www.instagram.com/reel/DdFHJkpyy58/",
      "metric": "12.56x its account's usual likes+comments",
      "likes": 1135945,
-     "comments": 13642
+     "comments": 13642,
+     "found": "2026-12-13T06:06:48+00:00"
     },
     {
      "kind": "observed",
-     "date": "2026-12-13T06:06:48+00:00",
+     "date": "2026-08-25T23:23:39+00:00",
      "account": "mkbhd",
      "url": "https://www.instagram.com/reel/DcezzvJQRen/",
      "metric": "3.79x its account's usual likes+comments",
      "likes": 348591,
-     "comments": 2300
+     "comments": 2300,
+     "found": "2026-12-13T06:06:48+00:00"
     }
    ],
    "stage_history": [
     {
      "stage": "emerging",
      "date": "2026-12-13T06:06:48+00:00"
+    },
+    {
+     "stage": "declining",
+     "date": "2026-12-22T14:08:56+00:00"
     }
    ],
    "structure": "Close-up hero shot of hardware/software feature, hands-on interaction showing animation, brief commentary on design execution.",
    "hook_pattern": "Macro crisp footage of phone screen interaction in motion.",
    "predicted": {
-    "instagram_relevance": 6,
-    "audience_relevance": 3,
-    "shareability": 3,
-    "save_potential": 3,
+    "instagram_relevance": 5,
+    "audience_relevance": 2,
+    "shareability": 2,
+    "save_potential": 2,
     "retention_potential": 4,
-    "brand_compatibility": 4,
+    "brand_compatibility": 3,
     "ease_of_adaptation": 5,
     "saturation": 7,
-    "fit_note": "No product to showcase; weak link to financial health."
+    "fit_note": "Product hero shots have little link to financial health."
    },
    "observed": {
     "popularity": 2,
-    "momentum": 9,
+    "momentum": 5,
     "freshness": 3
    },
-   "stage": "emerging",
-   "score": 4.3,
-   "last_seen": "2026-12-13T06:06:48+00:00",
-   "confidence": "medium"
+   "stage": "declining",
+   "score": 3.3,
+   "last_seen": "2026-09-09T20:23:48+00:00",
+   "confidence": "medium",
+   "local": false
   },
   "lineup-guessing-challenge": {
    "id": "lineup-guessing-challenge",
@@ -433,42 +488,48 @@
    "evidence": [
     {
      "kind": "observed",
-     "date": "2026-12-13T06:06:48+00:00",
+     "date": "2026-10-19T16:01:29+00:00",
      "account": "mrbeast",
      "url": "https://www.instagram.com/reel/Dero7QJsruR/",
      "metric": "12.04x its account's usual likes+comments",
      "likes": 495857,
-     "comments": 33850
+     "comments": 33850,
+     "found": "2026-12-13T06:06:48+00:00"
     }
    ],
    "stage_history": [
     {
      "stage": "emerging",
      "date": "2026-12-13T06:06:48+00:00"
+    },
+    {
+     "stage": "declining",
+     "date": "2026-12-22T14:08:56+00:00"
     }
    ],
    "structure": "Presents a lineup of suspects, contestants interrogate or observe them, final reveal of who is the real expert.",
    "hook_pattern": "Host points at a lineup asking viewers to spot the expert.",
    "predicted": {
-    "instagram_relevance": 6,
+    "instagram_relevance": 7,
     "audience_relevance": 6,
     "shareability": 6,
-    "save_potential": 3,
+    "save_potential": 4,
     "retention_potential": 7,
     "brand_compatibility": 7,
-    "ease_of_adaptation": 7,
+    "ease_of_adaptation": 6,
     "saturation": 4,
-    "fit_note": "\"Spot the sneaky expense\" lineup makes a playful guessing game."
+    "fit_note": "Guess the real saver or scam message among animated suspects."
    },
    "observed": {
     "popularity": 2,
-    "momentum": 7,
+    "momentum": 5,
     "freshness": 6
    },
-   "stage": "emerging",
-   "score": 5.7,
-   "last_seen": "2026-12-13T06:06:48+00:00",
-   "confidence": "low"
+   "stage": "declining",
+   "score": 5.5,
+   "last_seen": "2026-10-19T16:01:29+00:00",
+   "confidence": "low",
+   "local": false
   },
   "comedy-reaction-roast": {
    "id": "comedy-reaction-roast",
@@ -477,18 +538,23 @@
    "evidence": [
     {
      "kind": "observed",
-     "date": "2026-12-13T06:06:48+00:00",
+     "date": "2026-06-08T12:51:00+00:00",
      "account": "tanmaybhat",
      "url": "https://www.instagram.com/reel/DZU1ZzONlL0/",
      "metric": "11.75x its account's usual likes+comments",
      "likes": 309040,
-     "comments": 863
+     "comments": 863,
+     "found": "2026-12-13T06:06:48+00:00"
     }
    ],
    "stage_history": [
     {
      "stage": "emerging",
      "date": "2026-12-13T06:06:48+00:00"
+    },
+    {
+     "stage": "declining",
+     "date": "2026-12-22T14:08:56+00:00"
     }
    ],
    "structure": "Plays viral or cringe pop-culture clip, cuts to creator pausing and delivering a humorous roast or punchline.",
@@ -502,17 +568,18 @@
     "brand_compatibility": 4,
     "ease_of_adaptation": 4,
     "saturation": 8,
-    "fit_note": "Needs third-party clips; roasting risks shaming money mistakes."
+    "fit_note": "Relies on borrowed clips; roasting can feel judgmental about money."
    },
    "observed": {
     "popularity": 2,
-    "momentum": 7,
+    "momentum": 5,
     "freshness": 2
    },
-   "stage": "emerging",
-   "score": 4.6,
-   "last_seen": "2026-12-13T06:06:48+00:00",
-   "confidence": "low"
+   "stage": "declining",
+   "score": 4.3,
+   "last_seen": "2026-06-08T12:51:00+00:00",
+   "confidence": "low",
+   "local": false
   },
   "silent-relatable-skit": {
    "id": "silent-relatable-skit",
@@ -521,54 +588,63 @@
    "evidence": [
     {
      "kind": "observed",
-     "date": "2026-12-13T06:06:48+00:00",
+     "date": "2026-10-01T16:36:17+00:00",
      "account": "khaby00",
      "url": "https://www.instagram.com/reel/Dd9Wmf3CX9w/",
      "metric": "7.88x its account's usual likes+comments",
      "likes": 4451295,
-     "comments": 17251
+     "comments": 17251,
+     "found": "2026-12-13T06:06:48+00:00"
     },
     {
      "kind": "observed",
-     "date": "2026-12-13T06:06:48+00:00",
+     "date": "2026-07-12T16:33:55+00:00",
      "account": "khaby00",
      "url": "https://www.instagram.com/reel/Dasx8ShCnYW/",
      "metric": "4.48x its account's usual likes+comments",
      "likes": 2508584,
-     "comments": 17478
+     "comments": 17478,
+     "found": "2026-12-13T06:06:48+00:00"
     },
     {
      "kind": "observed",
-     "date": "2026-12-16T07:38:28+00:00",
+     "date": "2026-08-25T16:32:13+00:00",
      "account": "khaby00",
      "url": "https://www.instagram.com/reel/DceEuVnii0u/",
      "metric": "20.11x its account's usual likes+comments",
      "likes": 11516353,
-     "comments": 57929
+     "comments": 57929,
+     "found": "2026-12-16T07:38:28+00:00"
     },
     {
      "kind": "observed",
-     "date": "2026-12-16T07:38:28+00:00",
+     "date": "2026-10-08T16:33:08+00:00",
      "account": "khaby00",
      "url": "https://www.instagram.com/reel/DePXzh9CsL8/",
      "metric": "15.38x its account's usual likes+comments",
      "likes": 8786619,
-     "comments": 51895
+     "comments": 51895,
+     "found": "2026-12-16T07:38:28+00:00"
     },
     {
      "kind": "observed",
-     "date": "2026-12-22T08:38:36+00:00",
+     "date": "2026-12-19T17:27:29+00:00",
      "account": "khaby00",
      "url": "https://www.instagram.com/reel/DhI3QhMCzwi/",
      "metric": "3.59x its account's usual likes+comments",
      "likes": 2137234,
-     "comments": 10505
+     "comments": 10505,
+     "found": "2026-12-22T08:38:36+00:00"
     }
    ],
    "stage_history": [
     {
      "stage": "emerging",
      "date": "2026-12-13T06:06:48+00:00"
+    },
+    {
+     "stage": "growing",
+     "date": "2026-12-22T14:08:56+00:00"
     }
    ],
    "structure": "Sets up common relatable struggle without dialogue, exaggerates the misery with physical humor, ends on defeat.",
@@ -576,23 +652,24 @@
    "predicted": {
     "instagram_relevance": 9,
     "audience_relevance": 9,
-    "shareability": 9,
+    "shareability": 8,
     "save_potential": 4,
     "retention_potential": 8,
-    "brand_compatibility": 8,
+    "brand_compatibility": 7,
     "ease_of_adaptation": 10,
     "saturation": 6,
-    "fit_note": "Ideal for Buddy; soften the defeat ending with one practical step."
+    "fit_note": "Salary-vanishing struggles suit Buddy; end with one fix, not defeat."
    },
    "observed": {
     "popularity": 2,
-    "momentum": 10,
+    "momentum": 7,
     "freshness": 4
    },
-   "stage": "emerging",
-   "score": 7.3,
-   "last_seen": "2026-12-22T08:38:36+00:00",
-   "confidence": "high"
+   "stage": "growing",
+   "score": 6.7,
+   "last_seen": "2026-12-19T17:27:29+00:00",
+   "confidence": "high",
+   "local": false
   },
   "business-breakdown": {
    "id": "business-breakdown",
@@ -601,69 +678,98 @@
    "evidence": [
     {
      "kind": "observed",
-     "date": "2026-12-13T06:06:48+00:00",
+     "date": "2026-12-03T16:17:07+00:00",
      "account": "financewithsharan",
      "url": "https://www.instagram.com/reel/DgfifNrAP7j/",
      "metric": "7.34x its account's usual likes+comments",
      "likes": 25944,
-     "comments": 83
+     "comments": 83,
+     "found": "2026-12-13T06:06:48+00:00"
     },
     {
      "kind": "observed",
-     "date": "2026-12-13T06:06:48+00:00",
+     "date": "2026-11-11T15:00:48+00:00",
      "account": "financewithsharan",
      "url": "https://www.instagram.com/reel/DfmwQ9eMlS5/",
      "metric": "4.92x its account's usual likes+comments",
      "likes": 17172,
-     "comments": 129
+     "comments": 129,
+     "found": "2026-12-13T06:06:48+00:00"
     },
     {
      "kind": "observed",
-     "date": "2026-12-13T06:06:48+00:00",
+     "date": "2026-12-02T08:02:17+00:00",
      "account": "financewithsharan",
      "url": "https://www.instagram.com/reel/DgcFECFAxbO/",
      "metric": "3.79x its account's usual likes+comments",
      "likes": 13416,
-     "comments": 38
+     "comments": 38,
+     "found": "2026-12-13T06:06:48+00:00"
     },
     {
      "kind": "observed",
-     "date": "2026-12-22T08:38:36+00:00",
+     "date": "2026-12-21T13:00:42+00:00",
      "account": "ankurwarikoo",
      "url": "https://www.instagram.com/reel/DhNiUWEqNqo/",
      "metric": "44.24x its account's usual likes+comments",
      "likes": 70482,
-     "comments": 364
+     "comments": 364,
+     "found": "2026-12-22T08:38:36+00:00"
+    },
+    {
+     "kind": "observed",
+     "date": "2026-12-05T13:32:34+00:00",
+     "found": "2026-12-22T14:08:56+00:00",
+     "account": "casarthakahuja",
+     "url": "https://www.instagram.com/reel/DgkZHkiTZcG/",
+     "metric": "5.3x its account's usual likes+comments",
+     "likes": 42886,
+     "comments": 346
+    },
+    {
+     "kind": "observed",
+     "date": "2026-12-14T15:50:34+00:00",
+     "found": "2026-12-22T14:08:56+00:00",
+     "account": "casarthakahuja",
+     "url": "https://www.instagram.com/reel/Dg7zWrTxbWm/",
+     "metric": "3.86x its account's usual likes+comments",
+     "likes": 28572,
+     "comments": 1144
     }
    ],
    "stage_history": [
     {
      "stage": "emerging",
      "date": "2026-12-13T06:06:48+00:00"
+    },
+    {
+     "stage": "popular",
+     "date": "2026-12-22T14:08:56+00:00"
     }
    ],
    "structure": "Contrarian hook about tech giant strategy, explains the hidden monetization model, shares takeaway on who really profits.",
    "hook_pattern": "Contrarian statement claiming a famous company is playing a completely different game.",
    "predicted": {
     "instagram_relevance": 7,
-    "audience_relevance": 5,
+    "audience_relevance": 6,
     "shareability": 6,
-    "save_potential": 5,
+    "save_potential": 6,
     "retention_potential": 6,
-    "brand_compatibility": 5,
-    "ease_of_adaptation": 6,
+    "brand_compatibility": 6,
+    "ease_of_adaptation": 7,
     "saturation": 7,
-    "fit_note": "Could explain how fees or BNPL profit; avoid contrarian alarm."
+    "fit_note": "Explain how no-cost EMI or BNPL earns, without accusing anyone."
    },
    "observed": {
-    "popularity": 4,
-    "momentum": 10,
+    "popularity": 6,
+    "momentum": 5,
     "freshness": 3
    },
-   "stage": "emerging",
+   "stage": "popular",
    "score": 5.8,
-   "last_seen": "2026-12-22T08:38:36+00:00",
-   "confidence": "medium"
+   "last_seen": "2026-12-21T13:00:42+00:00",
+   "confidence": "high",
+   "local": false
   },
   "vlog-montage": {
    "id": "vlog-montage",
@@ -672,27 +778,33 @@
    "evidence": [
     {
      "kind": "observed",
-     "date": "2026-12-13T06:06:48+00:00",
+     "date": "2026-03-05T11:29:33+00:00",
      "account": "tanmaybhat",
      "url": "https://www.instagram.com/reel/DVgEkF4DLx1/",
      "metric": "6.95x its account's usual likes+comments",
      "likes": 181818,
-     "comments": 808
+     "comments": 808,
+     "found": "2026-12-13T06:06:48+00:00"
     },
     {
      "kind": "observed",
-     "date": "2026-12-22T08:38:36+00:00",
+     "date": "2026-05-09T21:09:51+00:00",
      "account": "zakirkhan_208",
      "url": "https://www.instagram.com/reel/DYIepQlyovt/",
      "metric": "4.21x its account's usual likes+comments",
      "likes": 223106,
-     "comments": 857
+     "comments": 857,
+     "found": "2026-12-22T08:38:36+00:00"
     }
    ],
    "stage_history": [
     {
      "stage": "emerging",
      "date": "2026-12-13T06:06:48+00:00"
+    },
+    {
+     "stage": "declining",
+     "date": "2026-12-22T14:08:56+00:00"
     }
    ],
    "structure": "Rapid montage of chaotic lifestyle clips, casual banter among friends, ending on an upbeat teaser for full video.",
@@ -706,17 +818,18 @@
     "brand_compatibility": 4,
     "ease_of_adaptation": 3,
     "saturation": 8,
-    "fit_note": "Depends on real-life footage and friends; poor animated fit."
+    "fit_note": "Lifestyle chaos and teasers offer no clear lesson."
    },
    "observed": {
     "popularity": 4,
-    "momentum": 9,
+    "momentum": 5,
     "freshness": 2
    },
-   "stage": "emerging",
-   "score": 4.1,
-   "last_seen": "2026-12-22T08:38:36+00:00",
-   "confidence": "medium"
+   "stage": "declining",
+   "score": 3.5,
+   "last_seen": "2026-05-09T21:09:51+00:00",
+   "confidence": "medium",
+   "local": false
   },
   "pov-relatable-sketch": {
    "id": "pov-relatable-sketch",
@@ -725,54 +838,128 @@
    "evidence": [
     {
      "kind": "observed",
-     "date": "2026-12-13T06:06:48+00:00",
+     "date": "2026-12-06T07:33:54+00:00",
      "account": "kushakapila",
      "url": "https://www.instagram.com/reel/DgmU_nGs8Mi/",
      "metric": "6.51x its account's usual likes+comments",
      "likes": 399263,
-     "comments": 4127
+     "comments": 4127,
+     "found": "2026-12-13T06:06:48+00:00"
     },
     {
      "kind": "observed",
-     "date": "2026-12-13T06:06:48+00:00",
+     "date": "2026-12-07T12:49:48+00:00",
      "account": "filtercopy",
      "url": "https://www.instagram.com/reel/Dgpd8SAMozn/",
      "metric": "5.32x its account's usual likes+comments",
      "likes": 5429,
-     "comments": 51
+     "comments": 51,
+     "found": "2026-12-13T06:06:48+00:00"
     },
     {
      "kind": "observed",
-     "date": "2026-12-13T06:23:06+00:00",
+     "date": "2026-12-08T12:15:41+00:00",
      "account": "filtercopy",
      "url": "https://www.instagram.com/reel/Dgr-1SsoRb6/",
      "metric": "4.3x its account's usual likes+comments",
      "likes": 3647,
-     "comments": 38
+     "comments": 38,
+     "found": "2026-12-13T06:23:06+00:00"
     },
     {
      "kind": "observed",
-     "date": "2026-12-19T08:08:40+00:00",
+     "date": "2026-12-15T12:17:50+00:00",
      "account": "filtercopy",
      "url": "https://www.instagram.com/reel/Dg-ApHuIxNz/",
      "metric": "18.78x its account's usual likes+comments",
      "likes": 26351,
-     "comments": 243
+     "comments": 243,
+     "found": "2026-12-19T08:08:40+00:00"
     },
     {
      "kind": "observed",
-     "date": "2026-12-19T08:08:40+00:00",
+     "date": "2026-12-18T12:12:16+00:00",
      "account": "filtercopy",
      "url": "https://www.instagram.com/reel/DhFuY8uohCa/",
      "metric": "9.41x its account's usual likes+comments",
      "likes": 13351,
-     "comments": 75
+     "comments": 75,
+     "found": "2026-12-19T08:08:40+00:00"
+    },
+    {
+     "kind": "observed",
+     "date": "2026-12-12T13:11:43+00:00",
+     "found": "2026-12-22T14:08:56+00:00",
+     "local": true,
+     "account": "samosa_mookka",
+     "url": "https://www.instagram.com/reel/Dg2YTHIpI1b/",
+     "metric": "3.9x its account's usual likes+comments",
+     "likes": 232382,
+     "comments": 1613
+    },
+    {
+     "kind": "observed",
+     "date": "2026-12-14T13:28:40+00:00",
+     "found": "2026-12-22T14:08:56+00:00",
+     "local": true,
+     "account": "samosa_mookka",
+     "url": "https://www.instagram.com/reel/Dg7j2k0Ja-V/",
+     "metric": "2.54x its account's usual likes+comments",
+     "likes": 152020,
+     "comments": 736
+    },
+    {
+     "kind": "observed",
+     "date": "2026-12-07T13:39:57+00:00",
+     "found": "2026-12-22T14:08:56+00:00",
+     "local": true,
+     "account": "samosa_mookka",
+     "url": "https://www.instagram.com/reel/DgpjceRtEEJ/",
+     "metric": "2.28x its account's usual likes+comments",
+     "likes": 136209,
+     "comments": 812
+    },
+    {
+     "kind": "observed",
+     "date": "2026-12-04T13:25:40+00:00",
+     "found": "2026-12-22T14:08:56+00:00",
+     "local": true,
+     "account": "samosa_mookka",
+     "url": "https://www.instagram.com/reel/DghzdyjtVEq/",
+     "metric": "2.0x its account's usual likes+comments",
+     "likes": 119870,
+     "comments": 639
+    },
+    {
+     "kind": "observed",
+     "date": "2026-12-15T14:45:11+00:00",
+     "found": "2026-12-22T14:08:56+00:00",
+     "local": true,
+     "account": "samosa_mookka",
+     "url": "https://www.instagram.com/reel/Dg-RX-GIQVE/",
+     "metric": "1.98x its account's usual likes+comments",
+     "likes": 118589,
+     "comments": 668
+    },
+    {
+     "kind": "observed",
+     "date": "2026-12-11T16:23:38+00:00",
+     "found": "2026-12-22T14:08:56+00:00",
+     "account": "ca.sakchijain",
+     "url": "https://www.instagram.com/reel/Dg0JdhNirxH/",
+     "metric": "28.58x its account's usual likes+comments",
+     "likes": 25173,
+     "comments": 60
     }
    ],
    "stage_history": [
     {
      "stage": "emerging",
      "date": "2026-12-13T06:06:48+00:00"
+    },
+    {
+     "stage": "popular",
+     "date": "2026-12-22T14:08:56+00:00"
     }
    ],
    "structure": "Establishes chaotic institutional setting, creator plays exaggerated character encountering awkward obstacle, finishes on dramatic punchline.",
@@ -780,23 +967,24 @@
    "predicted": {
     "instagram_relevance": 8,
     "audience_relevance": 8,
-    "shareability": 8,
-    "save_potential": 3,
+    "shareability": 7,
+    "save_potential": 4,
     "retention_potential": 7,
     "brand_compatibility": 7,
     "ease_of_adaptation": 8,
-    "saturation": 8,
-    "fit_note": "POV at checkout or bank suits Buddy; end calmly."
+    "saturation": 7,
+    "fit_note": "POV at bank, loan desk or insurance call is very relatable."
    },
    "observed": {
-    "popularity": 4,
-    "momentum": 10,
-    "freshness": 2
+    "popularity": 8,
+    "momentum": 0,
+    "freshness": 3
    },
-   "stage": "emerging",
-   "score": 6.7,
-   "last_seen": "2026-12-19T08:08:40+00:00",
-   "confidence": "high"
+   "stage": "popular",
+   "score": 5.9,
+   "last_seen": "2026-12-18T12:12:16+00:00",
+   "confidence": "high",
+   "local": true
   },
   "celebrity-debate-interview": {
    "id": "celebrity-debate-interview",
@@ -805,45 +993,53 @@
    "evidence": [
     {
      "kind": "observed",
-     "date": "2026-12-13T06:06:48+00:00",
+     "date": "2026-12-10T22:00:15+00:00",
      "account": "ladbible",
      "url": "https://www.instagram.com/reel/DgyLUf-vRC8/",
      "metric": "6.43x its account's usual likes+comments",
      "likes": 43225,
-     "comments": 407
+     "comments": 407,
+     "found": "2026-12-13T06:06:48+00:00"
     },
     {
      "kind": "observed",
-     "date": "2026-12-16T07:38:28+00:00",
+     "date": "2026-12-14T17:10:50+00:00",
      "account": "ladbible",
      "url": "https://www.instagram.com/reel/Dg79YM8P7BF/",
      "metric": "19.6x its account's usual likes+comments",
      "likes": 72754,
-     "comments": 551
+     "comments": 551,
+     "found": "2026-12-16T07:38:28+00:00"
     },
     {
      "kind": "observed",
-     "date": "2026-12-16T07:38:28+00:00",
+     "date": "2026-12-15T17:01:52+00:00",
      "account": "ladbible",
      "url": "https://www.instagram.com/reel/Dg-hJaAyej0/",
      "metric": "4.3x its account's usual likes+comments",
      "likes": 16123,
-     "comments": 71
+     "comments": 71,
+     "found": "2026-12-16T07:38:28+00:00"
     },
     {
      "kind": "observed",
-     "date": "2026-12-22T08:38:36+00:00",
+     "date": "2026-12-17T13:52:46+00:00",
      "account": "ishansharma7390",
      "url": "https://www.instagram.com/reel/DhDVGIbI6Xf/",
      "metric": "4.26x its account's usual likes+comments",
      "likes": 8236,
-     "comments": 91
+     "comments": 91,
+     "found": "2026-12-22T08:38:36+00:00"
     }
    ],
    "stage_history": [
     {
      "stage": "emerging",
      "date": "2026-12-13T06:06:48+00:00"
+    },
+    {
+     "stage": "growing",
+     "date": "2026-12-22T14:08:56+00:00"
     }
    ],
    "structure": "Host poses polarizing everyday question to two celebrities, guests argue their conflicting stances, comedic banter ensues.",
@@ -852,22 +1048,23 @@
     "instagram_relevance": 6,
     "audience_relevance": 5,
     "shareability": 5,
-    "save_potential": 2,
+    "save_potential": 3,
     "retention_potential": 5,
     "brand_compatibility": 5,
     "ease_of_adaptation": 4,
     "saturation": 6,
-    "fit_note": "Replace celebrities with characters debating save-versus-pay-debt."
+    "fit_note": "Swap celebrities for two characters debating save versus spend."
    },
    "observed": {
     "popularity": 4,
-    "momentum": 10,
+    "momentum": 9,
     "freshness": 4
    },
-   "stage": "emerging",
+   "stage": "growing",
    "score": 5.2,
-   "last_seen": "2026-12-22T08:38:36+00:00",
-   "confidence": "medium"
+   "last_seen": "2026-12-17T13:52:46+00:00",
+   "confidence": "medium",
+   "local": false
   },
   "behind-the-scenes-reveal": {
    "id": "behind-the-scenes-reveal",
@@ -876,42 +1073,48 @@
    "evidence": [
     {
      "kind": "observed",
-     "date": "2026-12-13T06:06:48+00:00",
+     "date": "2026-11-15T14:52:36+00:00",
      "account": "zachking",
      "url": "https://www.instagram.com/reel/DfxCgbBS19R/",
      "metric": "5.6x its account's usual likes+comments",
      "likes": 217736,
-     "comments": 465
+     "comments": 465,
+     "found": "2026-12-13T06:06:48+00:00"
     }
    ],
    "stage_history": [
     {
      "stage": "emerging",
      "date": "2026-12-13T06:06:48+00:00"
+    },
+    {
+     "stage": "declining",
+     "date": "2026-12-22T14:08:56+00:00"
     }
    ],
    "structure": "Shows polished final visual effect, cuts behind the camera to expose the practical rigs and crew coordination.",
    "hook_pattern": "Side-by-side clip comparing the polished illusion with raw reality.",
    "predicted": {
     "instagram_relevance": 6,
-    "audience_relevance": 3,
-    "shareability": 4,
+    "audience_relevance": 2,
+    "shareability": 3,
     "save_potential": 2,
-    "retention_potential": 6,
-    "brand_compatibility": 6,
-    "ease_of_adaptation": 6,
-    "saturation": 5,
-    "fit_note": "Blender breakdowns attract animators more than money-anxious viewers."
+    "retention_potential": 5,
+    "brand_compatibility": 5,
+    "ease_of_adaptation": 5,
+    "saturation": 6,
+    "fit_note": "Blender breakdowns attract animators more than money learners."
    },
    "observed": {
     "popularity": 2,
-    "momentum": 7,
-    "freshness": 5
+    "momentum": 5,
+    "freshness": 4
    },
-   "stage": "emerging",
-   "score": 4.7,
-   "last_seen": "2026-12-13T06:06:48+00:00",
-   "confidence": "low"
+   "stage": "declining",
+   "score": 3.9,
+   "last_seen": "2026-11-15T14:52:36+00:00",
+   "confidence": "low",
+   "local": false
   },
   "narrative-comedy-scene": {
    "id": "narrative-comedy-scene",
@@ -920,78 +1123,143 @@
    "evidence": [
     {
      "kind": "observed",
-     "date": "2026-12-13T06:06:48+00:00",
+     "date": "2026-11-25T11:25:28+00:00",
      "account": "bhuvan.bam22",
      "url": "https://www.instagram.com/reel/DgKawDBIkxV/",
      "metric": "5.25x its account's usual likes+comments",
      "likes": 766846,
-     "comments": 5322
+     "comments": 5322,
+     "found": "2026-12-13T06:06:48+00:00"
     },
     {
      "kind": "observed",
-     "date": "2026-12-13T06:06:48+00:00",
+     "date": "2026-11-21T12:14:50+00:00",
      "account": "bhuvan.bam22",
      "url": "https://www.instagram.com/reel/DgANOMmPxYJ/",
      "metric": "3.75x its account's usual likes+comments",
      "likes": 547260,
-     "comments": 4192
+     "comments": 4192,
+     "found": "2026-12-13T06:06:48+00:00"
     },
     {
      "kind": "observed",
-     "date": "2026-12-16T07:38:28+00:00",
+     "date": "2026-12-15T12:17:50+00:00",
      "account": "filtercopy",
      "url": "https://www.instagram.com/reel/Dg-ApHuIxNz/",
      "metric": "13.47x its account's usual likes+comments",
      "likes": 17240,
-     "comments": 173
+     "comments": 173,
+     "found": "2026-12-16T07:38:28+00:00"
     },
     {
      "kind": "observed",
-     "date": "2026-12-22T08:38:36+00:00",
+     "date": "2026-12-18T12:12:16+00:00",
      "account": "filtercopy",
      "url": "https://www.instagram.com/reel/DhFuY8uohCa/",
      "metric": "12.99x its account's usual likes+comments",
      "likes": 20289,
-     "comments": 105
+     "comments": 105,
+     "found": "2026-12-22T08:38:36+00:00"
     },
     {
      "kind": "observed",
-     "date": "2026-12-22T08:38:36+00:00",
+     "date": "2026-12-06T07:33:54+00:00",
      "account": "kushakapila",
      "url": "https://www.instagram.com/reel/DgmU_nGs8Mi/",
      "metric": "6.18x its account's usual likes+comments",
      "likes": 455258,
-     "comments": 4535
+     "comments": 4535,
+     "found": "2026-12-22T08:38:36+00:00"
+    },
+    {
+     "kind": "observed",
+     "date": "2026-12-06T01:30:06+00:00",
+     "found": "2026-12-22T14:08:56+00:00",
+     "local": true,
+     "account": "parithabangal__official",
+     "url": "https://www.instagram.com/reel/DglrdH2hJiV/",
+     "metric": "11.86x its account's usual likes+comments",
+     "likes": 481455,
+     "comments": 3519
+    },
+    {
+     "kind": "observed",
+     "date": "2026-12-07T01:30:07+00:00",
+     "found": "2026-12-22T14:08:56+00:00",
+     "local": true,
+     "account": "parithabangal__official",
+     "url": "https://www.instagram.com/reel/DgoQMtChOB6/",
+     "metric": "7.93x its account's usual likes+comments",
+     "likes": 325118,
+     "comments": 1362
+    },
+    {
+     "kind": "observed",
+     "date": "2026-12-19T01:51:22+00:00",
+     "found": "2026-12-22T14:08:56+00:00",
+     "local": true,
+     "account": "parithabangal__official",
+     "url": "https://www.instagram.com/reel/DhHLyhLomEn/",
+     "metric": "3.86x its account's usual likes+comments",
+     "likes": 157262,
+     "comments": 952
+    },
+    {
+     "kind": "observed",
+     "date": "2026-12-13T08:29:30+00:00",
+     "found": "2026-12-22T14:08:56+00:00",
+     "local": true,
+     "account": "parithabangal__official",
+     "url": "https://www.instagram.com/reel/Dg4pk4ihpjU/",
+     "metric": "2.72x its account's usual likes+comments",
+     "likes": 111642,
+     "comments": 459
+    },
+    {
+     "kind": "observed",
+     "date": "2026-12-11T01:30:05+00:00",
+     "found": "2026-12-22T14:08:56+00:00",
+     "local": true,
+     "account": "parithabangal__official",
+     "url": "https://www.instagram.com/reel/DgyjViphftH/",
+     "metric": "2.26x its account's usual likes+comments",
+     "likes": 92138,
+     "comments": 480
     }
    ],
    "stage_history": [
     {
      "stage": "emerging",
      "date": "2026-12-13T06:06:48+00:00"
+    },
+    {
+     "stage": "popular",
+     "date": "2026-12-22T14:08:56+00:00"
     }
    ],
    "structure": "Curated highlight scene from comedy series featuring eccentric characters, escalating verbal conflict, comedic resolution.",
    "hook_pattern": "High-energy comedic character outburst opening the scene.",
    "predicted": {
-    "instagram_relevance": 6,
-    "audience_relevance": 6,
+    "instagram_relevance": 7,
+    "audience_relevance": 7,
     "shareability": 6,
-    "save_potential": 2,
+    "save_potential": 3,
     "retention_potential": 6,
-    "brand_compatibility": 6,
+    "brand_compatibility": 7,
     "ease_of_adaptation": 7,
-    "saturation": 5,
-    "fit_note": "Recurring characters can work, but dialogue-heavy conflict slows payoff."
+    "saturation": 6,
+    "fit_note": "Family money arguments work if short and original."
    },
    "observed": {
-    "popularity": 6,
-    "momentum": 10,
-    "freshness": 5
+    "popularity": 8,
+    "momentum": 5,
+    "freshness": 4
    },
-   "stage": "emerging",
-   "score": 6.2,
-   "last_seen": "2026-12-22T08:38:36+00:00",
-   "confidence": "high"
+   "stage": "popular",
+   "score": 6.1,
+   "last_seen": "2026-12-19T01:51:22+00:00",
+   "confidence": "high",
+   "local": true
   },
   "curated-tools-listicle": {
    "id": "curated-tools-listicle",
@@ -1000,42 +1268,48 @@
    "evidence": [
     {
      "kind": "observed",
-     "date": "2026-12-13T06:06:48+00:00",
+     "date": "2026-12-03T15:18:54+00:00",
      "account": "ishansharma7390",
      "url": "https://www.instagram.com/reel/Dgfb0xDIr1F/",
      "metric": "4.61x its account's usual likes+comments",
      "likes": 4615,
-     "comments": 1626
+     "comments": 1626,
+     "found": "2026-12-13T06:06:48+00:00"
     }
    ],
    "stage_history": [
     {
      "stage": "emerging",
      "date": "2026-12-13T06:06:48+00:00"
+    },
+    {
+     "stage": "declining",
+     "date": "2026-12-22T14:08:56+00:00"
     }
    ],
    "structure": "Presenter announces top tools for a future use-case, rapidly showcases items with on-screen text, offers resource link via comments.",
    "hook_pattern": "Bold future-proof statement urging viewers to save these specific AI tools.",
    "predicted": {
     "instagram_relevance": 6,
-    "audience_relevance": 6,
-    "shareability": 5,
-    "save_potential": 8,
-    "retention_potential": 5,
+    "audience_relevance": 5,
+    "shareability": 4,
+    "save_potential": 7,
+    "retention_potential": 4,
     "brand_compatibility": 5,
     "ease_of_adaptation": 6,
-    "saturation": 8,
-    "fit_note": "Useful if tools are neutral and vetted; less story-driven."
+    "saturation": 9,
+    "fit_note": "Useful to save, but can read as product endorsement."
    },
    "observed": {
     "popularity": 2,
-    "momentum": 7,
-    "freshness": 2
+    "momentum": 3,
+    "freshness": 1
    },
-   "stage": "emerging",
-   "score": 5.1,
-   "last_seen": "2026-12-13T06:06:48+00:00",
-   "confidence": "low"
+   "stage": "declining",
+   "score": 4.1,
+   "last_seen": "2026-12-03T15:18:54+00:00",
+   "confidence": "low",
+   "local": false
   },
   "numbered-stages-storytelling-template": {
    "id": "numbered-stages-storytelling-template",
@@ -1064,13 +1338,13 @@
    "predicted": {
     "instagram_relevance": 8,
     "audience_relevance": 9,
-    "shareability": 9,
-    "save_potential": 6,
-    "retention_potential": 9,
-    "brand_compatibility": 9,
+    "shareability": 8,
+    "save_potential": 5,
+    "retention_potential": 8,
+    "brand_compatibility": 8,
     "ease_of_adaptation": 10,
     "saturation": 6,
-    "fit_note": "\"5 stages before payday\" is a natural Buddy story."
+    "fit_note": "Five stages of salary month: ideal Buddy story with payoff."
    },
    "observed": {
     "popularity": 1,
@@ -1078,9 +1352,10 @@
     "freshness": 4
    },
    "stage": "emerging",
-   "score": 7.1,
+   "score": 6.7,
    "last_seen": "2026-12-13T06:23:06+00:00",
-   "confidence": "low"
+   "confidence": "low",
+   "local": false
   },
   "carousel-with-music-reels-eligible-carousel": {
    "id": "carousel-with-music-reels-eligible-carousel",
@@ -1108,14 +1383,14 @@
    "stage_hint": "growing",
    "predicted": {
     "instagram_relevance": 8,
-    "audience_relevance": 8,
-    "shareability": 6,
+    "audience_relevance": 7,
+    "shareability": 5,
     "save_potential": 8,
     "retention_potential": 5,
     "brand_compatibility": 8,
-    "ease_of_adaptation": 6,
+    "ease_of_adaptation": 5,
     "saturation": 7,
-    "fit_note": "Rendered Buddy slides work, though it isn't an animated story."
+    "fit_note": "Good for Buddy stills and checklists, though not an animated Reel."
    },
    "observed": {
     "popularity": 1,
@@ -1123,9 +1398,10 @@
     "freshness": 3
    },
    "stage": "emerging",
-   "score": 5.8,
+   "score": 5.6,
    "last_seen": "2026-12-13T06:23:06+00:00",
-   "confidence": "low"
+   "confidence": "low",
+   "local": false
   },
   "reel-to-carousel-repurposing": {
    "id": "reel-to-carousel-repurposing",
@@ -1152,25 +1428,26 @@
    "editing": "Reel key frames become slides, or slides become on-screen text beats",
    "stage_hint": "growing",
    "predicted": {
-    "instagram_relevance": 8,
-    "audience_relevance": 8,
-    "shareability": 6,
-    "save_potential": 8,
-    "retention_potential": 6,
-    "brand_compatibility": 9,
-    "ease_of_adaptation": 8,
-    "saturation": 5,
-    "fit_note": "Efficient reuse of winning Buddy lessons as saveable slides."
+    "instagram_relevance": 7,
+    "audience_relevance": 7,
+    "shareability": 5,
+    "save_potential": 7,
+    "retention_potential": 5,
+    "brand_compatibility": 8,
+    "ease_of_adaptation": 7,
+    "saturation": 6,
+    "fit_note": "Efficient reuse of winning stories; a tactic more than a format."
    },
    "observed": {
     "popularity": 1,
     "momentum": 7,
-    "freshness": 5
+    "freshness": 4
    },
    "stage": "emerging",
-   "score": 6.4,
+   "score": 5.7,
    "last_seen": "2026-12-13T06:23:06+00:00",
-   "confidence": "low"
+   "confidence": "low",
+   "local": false
   },
   "carousel-save-and-share-strategy": {
    "id": "carousel-save-and-share-strategy",
@@ -1198,14 +1475,14 @@
    "stage_hint": "popular",
    "predicted": {
     "instagram_relevance": 8,
-    "audience_relevance": 9,
-    "shareability": 7,
-    "save_potential": 10,
+    "audience_relevance": 8,
+    "shareability": 6,
+    "save_potential": 9,
     "retention_potential": 5,
     "brand_compatibility": 9,
-    "ease_of_adaptation": 6,
+    "ease_of_adaptation": 4,
     "saturation": 8,
-    "fit_note": "Strong for budgeting and debt checklists; complements Reels."
+    "fit_note": "Excellent for budget checklists, but not an animated story."
    },
    "observed": {
     "popularity": 1,
@@ -1213,9 +1490,10 @@
     "freshness": 2
    },
    "stage": "emerging",
-   "score": 6.2,
+   "score": 5.8,
    "last_seen": "2026-12-13T06:23:06+00:00",
-   "confidence": "low"
+   "confidence": "low",
+   "local": false
   },
   "send-worthy-relatable-reel": {
    "id": "send-worthy-relatable-reel",
@@ -1246,11 +1524,11 @@
     "audience_relevance": 9,
     "shareability": 9,
     "save_potential": 4,
-    "retention_potential": 8,
+    "retention_potential": 7,
     "brand_compatibility": 8,
     "ease_of_adaptation": 9,
     "saturation": 7,
-    "fit_note": "Payday and impulse-buy moments invite sends; avoid shame."
+    "fit_note": "Friend-who-borrows moments drive sends; keep teasing kind."
    },
    "observed": {
     "popularity": 1,
@@ -1258,9 +1536,10 @@
     "freshness": 3
    },
    "stage": "emerging",
-   "score": 6.6,
+   "score": 6.5,
    "last_seen": "2026-12-13T06:23:06+00:00",
-   "confidence": "low"
+   "confidence": "low",
+   "local": false
   },
   "grwm-and-outfit-transition": {
    "id": "grwm-and-outfit-transition",
@@ -1287,15 +1566,15 @@
    "editing": "Snap, whip or hand-cover transitions, beat-synced cuts",
    "stage_hint": "popular",
    "predicted": {
-    "instagram_relevance": 6,
-    "audience_relevance": 3,
+    "instagram_relevance": 7,
+    "audience_relevance": 2,
     "shareability": 3,
     "save_potential": 2,
     "retention_potential": 5,
-    "brand_compatibility": 4,
-    "ease_of_adaptation": 4,
+    "brand_compatibility": 3,
+    "ease_of_adaptation": 5,
     "saturation": 9,
-    "fit_note": "Fashion framing feels forced for money education."
+    "fit_note": "Outfit changes have weak money connection."
    },
    "observed": {
     "popularity": 1,
@@ -1303,9 +1582,10 @@
     "freshness": 1
    },
    "stage": "emerging",
-   "score": 3.7,
+   "score": 3.6,
    "last_seen": "2026-12-13T06:23:06+00:00",
-   "confidence": "low"
+   "confidence": "low",
+   "local": false
   },
   "before-and-after-split-screen": {
    "id": "before-and-after-split-screen",
@@ -1336,21 +1616,22 @@
     "audience_relevance": 8,
     "shareability": 6,
     "save_potential": 6,
-    "retention_potential": 8,
-    "brand_compatibility": 7,
+    "retention_potential": 7,
+    "brand_compatibility": 6,
     "ease_of_adaptation": 9,
-    "saturation": 6,
-    "fit_note": "Show realistic budget progress; never imply quick transformations."
+    "saturation": 7,
+    "fit_note": "Show budget habits changing realistically; avoid overnight transformation."
    },
    "observed": {
     "popularity": 1,
     "momentum": 7,
-    "freshness": 4
+    "freshness": 3
    },
    "stage": "emerging",
-   "score": 6.2,
+   "score": 5.9,
    "last_seen": "2026-12-13T06:23:06+00:00",
-   "confidence": "low"
+   "confidence": "low",
+   "local": false
   },
   "text-first-hook-explainer-sound-off-optimized": {
    "id": "text-first-hook-explainer-sound-off-optimized",
@@ -1366,18 +1647,33 @@
     },
     {
      "kind": "observed",
-     "date": "2026-12-22T08:38:36+00:00",
+     "date": "2026-11-25T09:47:52+00:00",
      "account": "ishansharma7390",
      "url": "https://www.instagram.com/reel/DgKPlSZoF8L/",
      "metric": "3.5x its account's usual likes+comments",
      "likes": 6735,
-     "comments": 87
+     "comments": 87,
+     "found": "2026-12-22T08:38:36+00:00"
+    },
+    {
+     "kind": "observed",
+     "date": "2026-12-12T13:17:32+00:00",
+     "found": "2026-12-22T14:08:56+00:00",
+     "account": "ca.sakchijain",
+     "url": "https://www.instagram.com/reel/Dg2Y9Cai8Zh/",
+     "metric": "3.98x its account's usual likes+comments",
+     "likes": 3386,
+     "comments": 48
     }
    ],
    "stage_history": [
     {
      "stage": "emerging",
      "date": "2026-12-13T06:23:06+00:00"
+    },
+    {
+     "stage": "growing",
+     "date": "2026-12-22T14:08:56+00:00"
     }
    ],
    "structure": "A 2-3 second clear promise or surprising statement as text, then fast value delivery with captions, ending on a loopable close.",
@@ -1386,25 +1682,26 @@
    "editing": "Large captions, jump cuts, visual interrupt at the start",
    "stage_hint": "popular",
    "predicted": {
-    "instagram_relevance": 9,
-    "audience_relevance": 9,
+    "instagram_relevance": 8,
+    "audience_relevance": 8,
     "shareability": 6,
-    "save_potential": 8,
+    "save_potential": 7,
     "retention_potential": 7,
-    "brand_compatibility": 9,
+    "brand_compatibility": 8,
     "ease_of_adaptation": 9,
-    "saturation": 7,
-    "fit_note": "Clear captions plus Buddy action deliver lessons efficiently."
+    "saturation": 8,
+    "fit_note": "Clear captions suit money basics; Tamil text widens reach."
    },
    "observed": {
-    "popularity": 3,
-    "momentum": 9,
-    "freshness": 3
+    "popularity": 5,
+    "momentum": 5,
+    "freshness": 2
    },
-   "stage": "emerging",
-   "score": 7.1,
-   "last_seen": "2026-12-22T08:38:36+00:00",
-   "confidence": "medium"
+   "stage": "growing",
+   "score": 6.4,
+   "last_seen": "2026-12-13T06:23:06+00:00",
+   "confidence": "medium",
+   "local": false
   },
   "year-end-recap-and-reaction-meme": {
    "id": "year-end-recap-and-reaction-meme",
@@ -1433,13 +1730,13 @@
    "predicted": {
     "instagram_relevance": 8,
     "audience_relevance": 7,
-    "shareability": 8,
-    "save_potential": 3,
-    "retention_potential": 7,
-    "brand_compatibility": 7,
+    "shareability": 7,
+    "save_potential": 2,
+    "retention_potential": 6,
+    "brand_compatibility": 6,
     "ease_of_adaptation": 7,
     "saturation": 8,
-    "fit_note": "Timely now; use original Buddy reactions and publish before early January."
+    "fit_note": "Timely now for 2026 money recap; window closes quickly."
    },
    "observed": {
     "popularity": 1,
@@ -1447,9 +1744,10 @@
     "freshness": 2
    },
    "stage": "emerging",
-   "score": 5.7,
+   "score": 5.3,
    "last_seen": "2026-12-13T06:23:06+00:00",
-   "confidence": "low"
+   "confidence": "low",
+   "local": false
   },
   "unexpected-humor-clip": {
    "id": "unexpected-humor-clip",
@@ -1458,39 +1756,43 @@
    "evidence": [
     {
      "kind": "observed",
-     "date": "2026-12-16T07:38:28+00:00",
+     "date": "2026-12-14T09:53:04+00:00",
      "account": "9gag",
      "url": "https://www.instagram.com/reel/Dg7LR_lP3ka/",
      "metric": "5.38x its account's usual likes+comments",
      "likes": 655010,
-     "comments": 2492
+     "comments": 2492,
+     "found": "2026-12-16T07:38:28+00:00"
     },
     {
      "kind": "observed",
-     "date": "2026-12-19T08:08:40+00:00",
+     "date": "2026-12-16T10:06:16+00:00",
      "account": "9gag",
      "url": "https://www.instagram.com/reel/DhAWYYsBnwU/",
      "metric": "11.88x its account's usual likes+comments",
      "likes": 804774,
-     "comments": 922
+     "comments": 922,
+     "found": "2026-12-19T08:08:40+00:00"
     },
     {
      "kind": "observed",
-     "date": "2026-12-19T08:08:40+00:00",
+     "date": "2026-12-18T05:59:53+00:00",
      "account": "sarcastic_us",
      "url": "https://www.instagram.com/reel/DhFDxjzRUI3/",
      "metric": "5.58x its account's usual likes+comments",
      "likes": 21658,
-     "comments": 52
+     "comments": 52,
+     "found": "2026-12-19T08:08:40+00:00"
     },
     {
      "kind": "observed",
-     "date": "2026-12-19T08:08:40+00:00",
+     "date": "2026-12-18T01:04:34+00:00",
      "account": "9gag",
      "url": "https://www.instagram.com/reel/DhEh-joRNeP/",
      "metric": "4.33x its account's usual likes+comments",
      "likes": 290822,
-     "comments": 1142
+     "comments": 1142,
+     "found": "2026-12-19T08:08:40+00:00"
     }
    ],
    "stage_history": [
@@ -1502,7 +1804,7 @@
    "structure": "Bizarre real-world interaction filmed unexpectedly, absurd escalating interaction, abrupt comic ending.",
    "hook_pattern": "Shocking close-up of cicada landing unexpectedly.",
    "predicted": {
-    "instagram_relevance": 6,
+    "instagram_relevance": 7,
     "audience_relevance": 3,
     "shareability": 6,
     "save_potential": 1,
@@ -1510,7 +1812,7 @@
     "brand_compatibility": 4,
     "ease_of_adaptation": 4,
     "saturation": 7,
-    "fit_note": "Spontaneity is hard to animate; little room for a lesson."
+    "fit_note": "Depends on real-world surprise; animation loses authenticity."
    },
    "observed": {
     "popularity": 4,
@@ -1518,9 +1820,10 @@
     "freshness": 3
    },
    "stage": "emerging",
-   "score": 5.0,
-   "last_seen": "2026-12-19T08:08:40+00:00",
-   "confidence": "medium"
+   "score": 5.1,
+   "last_seen": "2026-12-18T05:59:53+00:00",
+   "confidence": "medium",
+   "local": false
   },
   "nested-photo-infinite-zoom": {
    "id": "nested-photo-infinite-zoom",
@@ -1548,24 +1851,25 @@
    "stage_hint": "growing",
    "predicted": {
     "instagram_relevance": 6,
-    "audience_relevance": 5,
+    "audience_relevance": 6,
     "shareability": 5,
     "save_potential": 3,
     "retention_potential": 8,
     "brand_compatibility": 7,
     "ease_of_adaptation": 8,
-    "saturation": 5,
-    "fit_note": "Zoom through compounding habits; looping suits Blender."
+    "saturation": 4,
+    "fit_note": "Zoom through a spending chain back to payday."
    },
    "observed": {
     "popularity": 1,
     "momentum": 7,
-    "freshness": 5
+    "freshness": 6
    },
    "stage": "emerging",
-   "score": 5.5,
+   "score": 5.7,
    "last_seen": "2026-12-22T08:38:36+00:00",
-   "confidence": "low"
+   "confidence": "low",
+   "local": false
   },
   "labeled-walk-up-what-languages-do-you-speak": {
    "id": "labeled-walk-up-what-languages-do-you-speak",
@@ -1592,25 +1896,26 @@
    "editing": "One subject per beat, label and level text, quick cuts",
    "stage_hint": "growing",
    "predicted": {
-    "instagram_relevance": 7,
-    "audience_relevance": 6,
+    "instagram_relevance": 8,
+    "audience_relevance": 7,
     "shareability": 7,
-    "save_potential": 2,
-    "retention_potential": 7,
+    "save_potential": 3,
+    "retention_potential": 8,
     "brand_compatibility": 7,
     "ease_of_adaptation": 9,
-    "saturation": 7,
-    "fit_note": "Expenses approach speaking \"Subscription\" or \"Late Fee\"; easy comedy."
+    "saturation": 6,
+    "fit_note": "Expenses walk up speaking 'EMI, fluent'; easy and playful."
    },
    "observed": {
     "popularity": 1,
     "momentum": 7,
-    "freshness": 3
+    "freshness": 4
    },
    "stage": "emerging",
-   "score": 5.6,
+   "score": 6.1,
    "last_seen": "2026-12-22T08:38:36+00:00",
-   "confidence": "low"
+   "confidence": "low",
+   "local": false
   },
   "then-and-now-pose-recreation": {
    "id": "then-and-now-pose-recreation",
@@ -1642,10 +1947,10 @@
     "shareability": 4,
     "save_potential": 2,
     "retention_potential": 5,
-    "brand_compatibility": 5,
-    "ease_of_adaptation": 5,
+    "brand_compatibility": 6,
+    "ease_of_adaptation": 6,
     "saturation": 6,
-    "fit_note": "Mascot lacks genuine history, weakening nostalgia."
+    "fit_note": "Mascot lacks real nostalgia; price then-versus-now could work."
    },
    "observed": {
     "popularity": 1,
@@ -1653,9 +1958,10 @@
     "freshness": 4
    },
    "stage": "emerging",
-   "score": 4.3,
+   "score": 4.5,
    "last_seen": "2026-12-22T08:38:36+00:00",
-   "confidence": "low"
+   "confidence": "low",
+   "local": false
   },
   "like-i-don-t-have-a-business-to-run-shadow-walk": {
    "id": "like-i-don-t-have-a-business-to-run-shadow-walk",
@@ -1683,24 +1989,25 @@
    "stage_hint": "emerging",
    "predicted": {
     "instagram_relevance": 6,
-    "audience_relevance": 4,
+    "audience_relevance": 5,
     "shareability": 5,
-    "save_potential": 2,
+    "save_potential": 1,
     "retention_potential": 4,
     "brand_compatibility": 4,
-    "ease_of_adaptation": 5,
-    "saturation": 7,
-    "fit_note": "Business-owner confession misses the audience and offers little lesson."
+    "ease_of_adaptation": 6,
+    "saturation": 6,
+    "fit_note": "Adapt as guilty spending confession; little story or lesson."
    },
    "observed": {
     "popularity": 1,
     "momentum": 7,
-    "freshness": 3
+    "freshness": 4
    },
    "stage": "emerging",
-   "score": 4.1,
+   "score": 4.3,
    "last_seen": "2026-12-22T08:38:36+00:00",
-   "confidence": "low"
+   "confidence": "low",
+   "local": false
   },
   "made-up-study-stat": {
    "id": "made-up-study-stat",
@@ -1727,25 +2034,26 @@
    "editing": "Single 5–10 second clip with text overlay",
    "stage_hint": "emerging",
    "predicted": {
-    "instagram_relevance": 6,
-    "audience_relevance": 5,
-    "shareability": 6,
-    "save_potential": 1,
+    "instagram_relevance": 7,
+    "audience_relevance": 6,
+    "shareability": 7,
+    "save_potential": 2,
     "retention_potential": 5,
     "brand_compatibility": 3,
     "ease_of_adaptation": 8,
-    "saturation": 6,
-    "fit_note": "Fake statistics risk undermining financial trust, even as jokes."
+    "saturation": 5,
+    "fit_note": "Fake statistics could mislead and erode financial trust."
    },
    "observed": {
     "popularity": 1,
     "momentum": 7,
-    "freshness": 4
+    "freshness": 5
    },
    "stage": "emerging",
-   "score": 4.6,
+   "score": 5.1,
    "last_seen": "2026-12-22T08:38:36+00:00",
-   "confidence": "low"
+   "confidence": "low",
+   "local": false
   },
   "copy-the-toy-pose-group-game": {
    "id": "copy-the-toy-pose-group-game",
@@ -1777,10 +2085,10 @@
     "shareability": 4,
     "save_potential": 1,
     "retention_potential": 5,
-    "brand_compatibility": 4,
+    "brand_compatibility": 3,
     "ease_of_adaptation": 4,
     "saturation": 5,
-    "fit_note": "Appeal depends on real people; no money lesson."
+    "fit_note": "Charm depends on real people; no money link."
    },
    "observed": {
     "popularity": 1,
@@ -1788,9 +2096,10 @@
     "freshness": 5
    },
    "stage": "emerging",
-   "score": 3.9,
+   "score": 3.8,
    "last_seen": "2026-12-22T08:38:36+00:00",
-   "confidence": "low"
+   "confidence": "low",
+   "local": false
   },
   "girls-gta-game-mission-pov": {
    "id": "girls-gta-game-mission-pov",
@@ -1817,15 +2126,15 @@
    "editing": "Handheld one-second clips, game-style overlays",
    "stage_hint": "growing",
    "predicted": {
-    "instagram_relevance": 7,
-    "audience_relevance": 6,
-    "shareability": 6,
-    "save_potential": 4,
-    "retention_potential": 8,
-    "brand_compatibility": 7,
+    "instagram_relevance": 6,
+    "audience_relevance": 5,
+    "shareability": 5,
+    "save_potential": 3,
+    "retention_potential": 7,
+    "brand_compatibility": 6,
     "ease_of_adaptation": 8,
     "saturation": 6,
-    "fit_note": "Reframe as an original \"grocery budget mission\" with neutral game styling."
+    "fit_note": "Payday mission works if original game styling and gender-neutral."
    },
    "observed": {
     "popularity": 1,
@@ -1833,9 +2142,10 @@
     "freshness": 4
    },
    "stage": "emerging",
-   "score": 5.7,
+   "score": 5.2,
    "last_seen": "2026-12-22T08:38:36+00:00",
-   "confidence": "low"
+   "confidence": "low",
+   "local": false
   },
   "genie-four-wishes-glow-up": {
    "id": "genie-four-wishes-glow-up",
@@ -1863,24 +2173,25 @@
    "stage_hint": "emerging",
    "predicted": {
     "instagram_relevance": 6,
-    "audience_relevance": 5,
+    "audience_relevance": 6,
     "shareability": 5,
-    "save_potential": 3,
+    "save_potential": 4,
     "retention_potential": 7,
-    "brand_compatibility": 4,
-    "ease_of_adaptation": 8,
-    "saturation": 6,
-    "fit_note": "Wishes imply magic fixes unless subverted with realistic steps."
+    "brand_compatibility": 5,
+    "ease_of_adaptation": 9,
+    "saturation": 4,
+    "fit_note": "Make wishes habits, not magic money, to avoid quick-fix message."
    },
    "observed": {
     "popularity": 1,
     "momentum": 7,
-    "freshness": 4
+    "freshness": 6
    },
    "stage": "emerging",
-   "score": 5.0,
+   "score": 5.5,
    "last_seen": "2026-12-22T08:38:36+00:00",
-   "confidence": "low"
+   "confidence": "low",
+   "local": false
   },
   "wearing-vs-styling": {
    "id": "wearing-vs-styling",
@@ -1907,25 +2218,26 @@
    "editing": "Beat-synced cut between matched looks",
    "stage_hint": "declining",
    "predicted": {
-    "instagram_relevance": 7,
-    "audience_relevance": 6,
-    "shareability": 5,
-    "save_potential": 6,
-    "retention_potential": 6,
-    "brand_compatibility": 7,
+    "instagram_relevance": 6,
+    "audience_relevance": 5,
+    "shareability": 4,
+    "save_potential": 4,
+    "retention_potential": 5,
+    "brand_compatibility": 6,
     "ease_of_adaptation": 7,
-    "saturation": 8,
-    "fit_note": "Adapt as \"Saving vs. saving with a plan.\""
+    "saturation": 7,
+    "fit_note": "Adapt as 'saving versus planning' with layered habits."
    },
    "observed": {
     "popularity": 1,
     "momentum": 7,
-    "freshness": 2
+    "freshness": 3
    },
    "stage": "emerging",
-   "score": 5.3,
+   "score": 4.8,
    "last_seen": "2026-12-22T08:38:36+00:00",
-   "confidence": "low"
+   "confidence": "low",
+   "local": false
   },
   "timestamped-appointment-walkthrough": {
    "id": "timestamped-appointment-walkthrough",
@@ -1953,14 +2265,14 @@
    "stage_hint": "growing",
    "predicted": {
     "instagram_relevance": 6,
-    "audience_relevance": 7,
+    "audience_relevance": 6,
     "shareability": 4,
-    "save_potential": 6,
+    "save_potential": 5,
     "retention_potential": 6,
     "brand_compatibility": 8,
     "ease_of_adaptation": 8,
     "saturation": 4,
-    "fit_note": "Buddy's money check-up can demystify clinic visits without overpromising."
+    "fit_note": "Animated clinic visit shows what guidance involves."
    },
    "observed": {
     "popularity": 1,
@@ -1968,34 +2280,647 @@
     "freshness": 6
    },
    "stage": "emerging",
-   "score": 5.8,
+   "score": 5.6,
    "last_seen": "2026-12-22T08:38:36+00:00",
+   "confidence": "low",
+   "local": false
+  },
+  "candid-real-moment-love-story": {
+   "id": "candid-real-moment-love-story",
+   "name": "candid real-moment love story",
+   "first_seen": "2026-12-22T14:08:56+00:00",
+   "evidence": [
+    {
+     "kind": "observed",
+     "date": "2026-12-22T09:15:04+00:00",
+     "found": "2026-12-22T14:08:56+00:00",
+     "account": "filtercopy",
+     "url": "https://www.instagram.com/reel/DhPtWmOs5WK/",
+     "metric": "40.88x its account's usual likes+comments",
+     "likes": 56570,
+     "comments": 166
+    }
+   ],
+   "stage_history": [
+    {
+     "stage": "emerging",
+     "date": "2026-12-22T14:08:56+00:00"
+    }
+   ],
+   "structure": "Unscripted interaction captured, couple shares genuine moment, emotional payoff",
+   "hook_pattern": "Candid moment promising a real love story",
+   "predicted": {
+    "instagram_relevance": 7,
+    "audience_relevance": 4,
+    "shareability": 5,
+    "save_potential": 1,
+    "retention_potential": 5,
+    "brand_compatibility": 4,
+    "ease_of_adaptation": 2,
+    "saturation": 7,
+    "fit_note": "Unscripted authenticity cannot be reproduced in animation."
+   },
+   "observed": {
+    "popularity": 2,
+    "momentum": 7,
+    "freshness": 3
+   },
+   "local": false,
+   "stage": "emerging",
+   "score": 4.1,
+   "last_seen": "2026-12-22T09:15:04+00:00",
+   "confidence": "low"
+  },
+  "nostalgia-montage": {
+   "id": "nostalgia-montage",
+   "name": "nostalgia montage",
+   "first_seen": "2026-12-22T14:08:56+00:00",
+   "evidence": [
+    {
+     "kind": "observed",
+     "date": "2026-12-19T12:01:54+00:00",
+     "found": "2026-12-22T14:08:56+00:00",
+     "account": "logokuhe",
+     "url": "https://www.instagram.com/reel/DhIR58Mx0ju/",
+     "metric": "7.09x its account's usual likes+comments",
+     "likes": 415181,
+     "comments": 851
+    }
+   ],
+   "stage_history": [
+    {
+     "stage": "emerging",
+     "date": "2026-12-22T14:08:56+00:00"
+    }
+   ],
+   "structure": "Nostalgic winter memories shown in sequence, question invites viewers to recall sameness",
+   "hook_pattern": "Familiar childhood image triggers memory",
+   "predicted": {
+    "instagram_relevance": 6,
+    "audience_relevance": 6,
+    "shareability": 6,
+    "save_potential": 2,
+    "retention_potential": 5,
+    "brand_compatibility": 7,
+    "ease_of_adaptation": 7,
+    "saturation": 7,
+    "fit_note": "Piggy banks and Pongal money memories could resonate."
+   },
+   "observed": {
+    "popularity": 2,
+    "momentum": 7,
+    "freshness": 3
+   },
+   "local": false,
+   "stage": "emerging",
+   "score": 5.2,
+   "last_seen": "2026-12-19T12:01:54+00:00",
+   "confidence": "low"
+  },
+  "messy-process-to-finished-payoff-over-a-speech": {
+   "id": "messy-process-to-finished-payoff-over-a-speech",
+   "name": "Messy process to finished payoff over a speech",
+   "first_seen": "2026-12-22T14:08:56+00:00",
+   "evidence": [
+    {
+     "kind": "reported",
+     "date": "2026-12-22T14:08:56+00:00",
+     "claim": "Spotted Dec 18: speech words on screen over messy work-in-progress clips, cutting to the finished result on the last line.",
+     "source": "Instagram Reels Trends This Week (December, Updated Weekly)",
+     "url": "https://chatfuel.com/blog/instagram-reels-trends"
+    }
+   ],
+   "stage_history": [
+    {
+     "stage": "emerging",
+     "date": "2026-12-22T14:08:56+00:00"
+    }
+   ],
+   "structure": "Messy work-in-progress clips under a motivational speech, words appearing in sync, hard cut to finished result on last line, brief hold",
+   "why": "Viewers stay to see whether the struggle pays off; the finished reveal rewards completion",
+   "hook_pattern": "Opening speech line on screen over visibly unfinished work",
+   "editing": "2–4 synced words at a time; 2-second final hold",
+   "stage_hint": "growing",
+   "predicted": {
+    "instagram_relevance": 6,
+    "audience_relevance": 5,
+    "shareability": 4,
+    "save_potential": 2,
+    "retention_potential": 6,
+    "brand_compatibility": 5,
+    "ease_of_adaptation": 5,
+    "saturation": 7,
+    "fit_note": "Needs an original speech; motivational tone may overpromise."
+   },
+   "observed": {
+    "popularity": 1,
+    "momentum": 7,
+    "freshness": 3
+   },
+   "local": false,
+   "stage": "emerging",
+   "score": 4.4,
+   "last_seen": "2026-12-22T14:08:56+00:00",
+   "confidence": "low"
+  },
+  "rapid-fire-finished-work-showcase": {
+   "id": "rapid-fire-finished-work-showcase",
+   "name": "Rapid-fire finished-work showcase",
+   "first_seen": "2026-12-22T14:08:56+00:00",
+   "evidence": [
+    {
+     "kind": "reported",
+     "date": "2026-12-22T14:08:56+00:00",
+     "claim": "Spotted Dec 14: finished work cut to the beat with almost no text, best piece last.",
+     "source": "Instagram Reels Trends This Week (December, Updated Weekly)",
+     "url": "https://chatfuel.com/blog/instagram-reels-trends"
+    }
+   ],
+   "stage_history": [
+    {
+     "stage": "emerging",
+     "date": "2026-12-22T14:08:56+00:00"
+    }
+   ],
+   "structure": "8–12 one-second shots of finished work, optional single 'before' between two results, strongest piece saved for last",
+   "why": "Fast visual rewards and a best-last order encourage completion and replays",
+   "hook_pattern": "No text; open straight on a striking finished piece",
+   "editing": "Hard cuts on the beat, about one second each",
+   "stage_hint": "emerging",
+   "predicted": {
+    "instagram_relevance": 6,
+    "audience_relevance": 2,
+    "shareability": 2,
+    "save_potential": 2,
+    "retention_potential": 5,
+    "brand_compatibility": 4,
+    "ease_of_adaptation": 6,
+    "saturation": 7,
+    "fit_note": "Portfolio montage does not teach money skills."
+   },
+   "observed": {
+    "popularity": 1,
+    "momentum": 7,
+    "freshness": 3
+   },
+   "local": false,
+   "stage": "emerging",
+   "score": 3.8,
+   "last_seen": "2026-12-22T14:08:56+00:00",
+   "confidence": "low"
+  },
+  "you-met-x-but-you-like-y-alter-ego-switch": {
+   "id": "you-met-x-but-you-like-y-alter-ego-switch",
+   "name": "'You met X, but you like Y' alter-ego switch",
+   "first_seen": "2026-12-22T14:08:56+00:00",
+   "evidence": [
+    {
+     "kind": "reported",
+     "date": "2026-12-22T14:08:56+00:00",
+     "claim": "Spotted Dec 15–18, mostly in Spain, as a crossover from Spanish TikTok.",
+     "source": "Instagram Reels Trends This Week (December, Updated Weekly)",
+     "url": "https://chatfuel.com/blog/instagram-reels-trends"
+    }
+   ],
+   "stage_history": [
+    {
+     "stage": "emerging",
+     "date": "2026-12-22T14:08:56+00:00"
+    }
+   ],
+   "structure": "Plain everyday version with first name caption, hard cut, dressed-up alter ego with second name caption",
+   "why": "The named alter ego sets up a contrast viewers wait to see, and is easy to send to friends",
+   "hook_pattern": "\"You met [plain name]...\" then \"But you like [alter ego]\"",
+   "editing": "Two shots, one hard cut",
+   "stage_hint": "emerging",
+   "predicted": {
+    "instagram_relevance": 7,
+    "audience_relevance": 6,
+    "shareability": 6,
+    "save_potential": 2,
+    "retention_potential": 6,
+    "brand_compatibility": 7,
+    "ease_of_adaptation": 9,
+    "saturation": 6,
+    "fit_note": "Payday Buddy versus month-end Buddy, reversed for fun."
+   },
+   "observed": {
+    "popularity": 1,
+    "momentum": 7,
+    "freshness": 4
+   },
+   "local": false,
+   "stage": "emerging",
+   "score": 5.5,
+   "last_seen": "2026-12-22T14:08:56+00:00",
+   "confidence": "low"
+  },
+  "word-ladder-challenge": {
+   "id": "word-ladder-challenge",
+   "name": "Word ladder challenge",
+   "first_seen": "2026-12-22T14:08:56+00:00",
+   "evidence": [
+    {
+     "kind": "reported",
+     "date": "2026-12-22T14:08:56+00:00",
+     "claim": "Listed as peaking: 16 Reels from 13 creators, top Reels at 2.5M, 1.1M and 969.9K views.",
+     "source": "Instagram Trends This Week (November 2026): Reels to Copy",
+     "url": "https://virlo.ai/instagram-trends"
+    }
+   ],
+   "stage_history": [
+    {
+     "stage": "emerging",
+     "date": "2026-12-22T14:08:56+00:00"
+    }
+   ],
+   "structure": "Show start and target words on whiteboard, change one letter per step, reach the target",
+   "why": "Viewers solve along, pausing and rewatching to check each step",
+   "hook_pattern": "Start word and target word shown as an unsolved puzzle",
+   "editing": "Single whiteboard setup; step-by-step reveals (suggested, not source-described)",
+   "stage_hint": "popular",
+   "predicted": {
+    "instagram_relevance": 6,
+    "audience_relevance": 5,
+    "shareability": 4,
+    "save_potential": 3,
+    "retention_potential": 7,
+    "brand_compatibility": 7,
+    "ease_of_adaptation": 8,
+    "saturation": 3,
+    "fit_note": "DEBT-to-SAFE puzzle is English-only and loses Tamil viewers."
+   },
+   "observed": {
+    "popularity": 1,
+    "momentum": 7,
+    "freshness": 7
+   },
+   "local": false,
+   "stage": "emerging",
+   "score": 5.4,
+   "last_seen": "2026-12-22T14:08:56+00:00",
+   "confidence": "low"
+  },
+  "candle-blowout-transformation": {
+   "id": "candle-blowout-transformation",
+   "name": "Candle blowout transformation",
+   "first_seen": "2026-12-22T14:08:56+00:00",
+   "evidence": [
+    {
+     "kind": "reported",
+     "date": "2026-12-22T14:08:56+00:00",
+     "claim": "Dated Nov 27: bare face and lit candle, one dramatic blow, then cut to a full glam look.",
+     "source": "Top Instagram Reels Trends to Try in 2026 (Updated Weekly)",
+     "url": "https://later.com/blog/instagram-reels-trends/"
+    }
+   ],
+   "stage_history": [
+    {
+     "stage": "emerging",
+     "date": "2026-12-22T14:08:56+00:00"
+    }
+   ],
+   "structure": "Bare face lit by candle, one breath extinguishes flame, cut to finished hair and makeup",
+   "why": "A physical trigger builds anticipation and makes the reveal replayable",
+   "hook_pattern": "Bare face in candlelight, about to blow",
+   "editing": "Cut exactly as the flame goes out",
+   "stage_hint": "growing",
+   "predicted": {
+    "instagram_relevance": 6,
+    "audience_relevance": 3,
+    "shareability": 4,
+    "save_potential": 1,
+    "retention_potential": 6,
+    "brand_compatibility": 5,
+    "ease_of_adaptation": 7,
+    "saturation": 5,
+    "fit_note": "Reveal is beauty-led; money transformation may seem magical."
+   },
+   "observed": {
+    "popularity": 1,
+    "momentum": 7,
+    "freshness": 5
+   },
+   "local": false,
+   "stage": "emerging",
+   "score": 4.5,
+   "last_seen": "2026-12-22T14:08:56+00:00",
+   "confidence": "low"
+  },
+  "beat-synced-bottle-kick-attempts": {
+   "id": "beat-synced-bottle-kick-attempts",
+   "name": "Beat-synced bottle kick attempts",
+   "first_seen": "2026-12-22T14:08:56+00:00",
+   "evidence": [
+    {
+     "kind": "reported",
+     "date": "2026-12-22T14:08:56+00:00",
+     "claim": "Spotted Nov 30: each person kicks at stacked bottles on the beat, mostly failing, ending on the winner.",
+     "source": "Instagram Reels trends: December 1–7, 2026",
+     "url": "https://chatfuel.com/blog/instagram-reels-trends-2026-12-01"
+    }
+   ],
+   "stage_history": [
+    {
+     "stage": "emerging",
+     "date": "2026-12-22T14:08:56+00:00"
+    }
+   ],
+   "structure": "Stack two bottles, each person kicks the top one on the beat, misses stay in, end on winner",
+   "why": "Uncertain outcomes and repeated fails keep viewers waiting for someone to succeed",
+   "hook_pattern": "Stacked bottles and first kicker winding up",
+   "editing": "Wide framing; attempts cut together on the beat",
+   "stage_hint": "growing",
+   "predicted": {
+    "instagram_relevance": 6,
+    "audience_relevance": 2,
+    "shareability": 4,
+    "save_potential": 1,
+    "retention_potential": 6,
+    "brand_compatibility": 4,
+    "ease_of_adaptation": 4,
+    "saturation": 5,
+    "fit_note": "Animated misses lack real uncertainty."
+   },
+   "observed": {
+    "popularity": 1,
+    "momentum": 7,
+    "freshness": 5
+   },
+   "local": false,
+   "stage": "emerging",
+   "score": 4.1,
+   "last_seen": "2026-12-22T14:08:56+00:00",
+   "confidence": "low"
+  },
+  "slow-motion-solo-to-full-group-join-in": {
+   "id": "slow-motion-solo-to-full-group-join-in",
+   "name": "Slow-motion solo to full-group join-in",
+   "first_seen": "2026-12-22T14:08:56+00:00",
+   "evidence": [
+    {
+     "kind": "reported",
+     "date": "2026-12-22T14:08:56+00:00",
+     "claim": "Spotted Dec 4: one person mouths the opening in slow motion, then the whole team joins on the chorus.",
+     "source": "Instagram Reels trends: December 1–7, 2026",
+     "url": "https://chatfuel.com/blog/instagram-reels-trends-2026-12-01"
+    }
+   ],
+   "stage_history": [
+    {
+     "stage": "emerging",
+     "date": "2026-12-22T14:08:56+00:00"
+    }
+   ],
+   "structure": "One person lip-syncs sincerely in slow motion while others keep working; everyone joins at the chorus",
+   "why": "The calm-versus-busy contrast creates intrigue, and the group join delivers a payoff",
+   "hook_pattern": "Dramatic slow-motion performance amid ordinary activity",
+   "editing": "Slow motion, circling camera, group entry on chorus",
+   "stage_hint": "growing",
+   "predicted": {
+    "instagram_relevance": 6,
+    "audience_relevance": 3,
+    "shareability": 4,
+    "save_potential": 1,
+    "retention_potential": 6,
+    "brand_compatibility": 5,
+    "ease_of_adaptation": 4,
+    "saturation": 6,
+    "fit_note": "Relies on lip-sync audio and real colleagues."
+   },
+   "observed": {
+    "popularity": 1,
+    "momentum": 7,
+    "freshness": 4
+   },
+   "local": false,
+   "stage": "emerging",
+   "score": 4.2,
+   "last_seen": "2026-12-22T14:08:56+00:00",
+   "confidence": "low"
+  },
+  "item-by-item-basket-build": {
+   "id": "item-by-item-basket-build",
+   "name": "Item-by-item basket build",
+   "first_seen": "2026-12-22T14:08:56+00:00",
+   "evidence": [
+    {
+     "kind": "reported",
+     "date": "2026-12-22T14:08:56+00:00",
+     "claim": "Spotted Nov 19: basket filled item by item, shown finished, then handed over, with prices on screen.",
+     "source": "Instagram Reels trends: December 1–7, 2026",
+     "url": "https://chatfuel.com/blog/instagram-reels-trends-2026-12-01"
+    }
+   ],
+   "stage_history": [
+    {
+     "stage": "emerging",
+     "date": "2026-12-22T14:08:56+00:00"
+    }
+   ],
+   "structure": "Fill a basket one item per beat with prices shown, overhead finished shot, handover",
+   "why": "Each addition creates a small reveal, and the priced finished bundle is worth saving",
+   "hook_pattern": "Empty basket, first item and price dropped in",
+   "editing": "One item per beat; overhead final shot",
+   "stage_hint": "emerging",
+   "predicted": {
+    "instagram_relevance": 7,
+    "audience_relevance": 8,
+    "shareability": 6,
+    "save_potential": 8,
+    "retention_potential": 7,
+    "brand_compatibility": 8,
+    "ease_of_adaptation": 9,
+    "saturation": 4,
+    "fit_note": "Build a priced monthly budget or emergency kit."
+   },
+   "observed": {
+    "popularity": 1,
+    "momentum": 7,
+    "freshness": 6
+   },
+   "local": false,
+   "stage": "emerging",
+   "score": 6.5,
+   "last_seen": "2026-12-22T14:08:56+00:00",
+   "confidence": "low"
+  },
+  "single-take-duo-choreography-at-work": {
+   "id": "single-take-duo-choreography-at-work",
+   "name": "Single-take duo choreography at work",
+   "first_seen": "2026-12-22T14:08:56+00:00",
+   "evidence": [
+    {
+     "kind": "reported",
+     "date": "2026-12-22T14:08:56+00:00",
+     "claim": "November trend: two people perform a routine in one take; associated audio reached 190,000 Reels in two weeks.",
+     "source": "Top Instagram Reels Trends Right Now (December 2026)",
+     "url": "https://napoleoncat.com/blog/instagram-reels-trends/"
+    }
+   ],
+   "stage_history": [
+    {
+     "stage": "emerging",
+     "date": "2026-12-22T14:08:56+00:00"
+    }
+   ],
+   "structure": "Two people side by side perform a short synced routine in their real work setting",
+   "why": "Synchronized movement in an unexpected, honest setting invites rewatches and sends",
+   "hook_pattern": "Two coworkers in position, starting to move in sync",
+   "editing": "One continuous take, no cuts",
+   "stage_hint": "popular",
+   "predicted": {
+    "instagram_relevance": 6,
+    "audience_relevance": 2,
+    "shareability": 4,
+    "save_potential": 1,
+    "retention_potential": 5,
+    "brand_compatibility": 4,
+    "ease_of_adaptation": 3,
+    "saturation": 7,
+    "fit_note": "Real workplace authenticity is the appeal."
+   },
+   "observed": {
+    "popularity": 1,
+    "momentum": 7,
+    "freshness": 3
+   },
+   "local": false,
+   "stage": "emerging",
+   "score": 3.7,
+   "last_seen": "2026-12-22T14:08:56+00:00",
+   "confidence": "low"
+  },
+  "wrong-vs-right-word-swap": {
+   "id": "wrong-vs-right-word-swap",
+   "name": "Wrong ❌ vs Right ✅ word-swap",
+   "first_seen": "2026-12-22T14:08:56+00:00",
+   "evidence": [
+    {
+     "kind": "reported",
+     "date": "2026-12-22T14:08:56+00:00",
+     "local": true,
+     "claim": "Weak signal: a Tamil meme site lists a ❌/✅ clip as trending (about 1.4K views). Instagram-wide popularity in Tamil Nadu is unverified.",
+     "source": "Top 5 Tamil meme templates this week (5 Dec 2026) · Videsaur",
+     "url": "https://videsaur.in/blog/top-tamil-meme-templates-this-week-2026-12-05-2"
+    }
+   ],
+   "stage_history": [
+    {
+     "stage": "emerging",
+     "date": "2026-12-22T14:08:56+00:00"
+    }
+   ],
+   "structure": "Show the common word or phrase marked ❌, swap in a twisted version marked ✅, then act out or play the punchline.",
+   "why": "The contrast reads instantly, and viewers wait to see why the 'wrong-looking' version is called correct.",
+   "hook_pattern": "\"[Usual phrase] ❌ [twisted phrase] ✅\"",
+   "editing": "Two stacked text labels, hard cut to a 3-second punchline.",
+   "stage_hint": "emerging",
+   "predicted": {
+    "instagram_relevance": 7,
+    "audience_relevance": 8,
+    "shareability": 7,
+    "save_potential": 5,
+    "retention_potential": 6,
+    "brand_compatibility": 8,
+    "ease_of_adaptation": 9,
+    "saturation": 6,
+    "fit_note": "'Spend then save ❌, save then spend ✅' works in Tamil too."
+   },
+   "observed": {
+    "popularity": 1,
+    "momentum": 7,
+    "freshness": 4
+   },
+   "local": true,
+   "stage": "emerging",
+   "score": 6.1,
+   "last_seen": "2026-12-22T14:08:56+00:00",
+   "confidence": "low"
+  },
+  "everyday-moment-answered-by-a-comedy-dialogue-clip": {
+   "id": "everyday-moment-answered-by-a-comedy-dialogue-clip",
+   "name": "Everyday moment answered by a comedy-dialogue clip",
+   "first_seen": "2026-12-22T14:08:56+00:00",
+   "evidence": [
+    {
+     "kind": "reported",
+     "date": "2026-12-22T14:08:56+00:00",
+     "local": true,
+     "claim": "Tamil meme site offers short comedy-dialogue clips for Reels. It shows supply, not reach; the caption situations are my suggested use.",
+     "source": "Videsaur — Free Tamil Meme Templates & Caption King AI Captions for Reels",
+     "url": "https://videsaur.in/"
+    }
+   ],
+   "stage_history": [
+    {
+     "stage": "emerging",
+     "date": "2026-12-22T14:08:56+00:00"
+    }
+   ],
+   "structure": "Caption an everyday situation, pause on the setup, then cut to a short Tamil comedy-dialogue clip that delivers the reply.",
+   "why": "Viewers already know the delivery, so the joke lands quickly and is easy to send to the friend it describes.",
+   "hook_pattern": "\"When [amma/friend/manager] says [line]:\"",
+   "editing": "Static caption, hard cut to a 3–12 second reaction clip.",
+   "stage_hint": "popular",
+   "predicted": {
+    "instagram_relevance": 8,
+    "audience_relevance": 8,
+    "shareability": 8,
+    "save_potential": 2,
+    "retention_potential": 6,
+    "brand_compatibility": 4,
+    "ease_of_adaptation": 3,
+    "saturation": 8,
+    "fit_note": "Strong Tamil appeal, but film clips raise rights issues; use original lines."
+   },
+   "observed": {
+    "popularity": 1,
+    "momentum": 7,
+    "freshness": 2
+   },
+   "local": true,
+   "stage": "emerging",
+   "score": 5.0,
+   "last_seen": "2026-12-22T14:08:56+00:00",
    "confidence": "low"
   }
  },
  "paused": {
   "warikoo": "2026-12-20T06:07:08+00:00",
-  "ladbible": "2026-12-29T08:38:39+00:00"
+  "ladbible": "2026-12-29T08:38:39+00:00",
+  "chennaimemes": "2026-12-29T14:08:57+00:00",
+  "tamilmemes_3": "2026-12-29T14:08:58+00:00"
  },
  "accounts_checked": [
   "9gag",
   "ankurwarikoo",
+  "aravindkaasu",
   "bhuvan.bam22",
+  "ca.sakchijain",
+  "casarthakahuja",
+  "chennai_seigai",
   "dhruvrathee",
   "filtercopy",
   "financewithsharan",
+  "irjbalaji",
   "ishansharma7390",
+  "kaathadi_club",
   "khaby00",
   "kushakapila",
+  "logokuhe",
   "mkbhd",
   "mrbeast",
+  "parithabangal__official",
+  "samosa_mookka",
   "tanmaybhat",
   "zachking",
   "zakirkhan_208"
  ],
- "researched_at": "2026-12-22T08:38:36+00:00",
+ "researched_at": "2026-12-22T14:08:56+00:00",
  "errors": [
-  "@ladbible: Please reduce the amount of data you're asking for, then retry your request"
+  "@chennaimemes: Invalid user id",
+  "@tamilmemes_3: Invalid user id"
  ],
  "factors": {
   "instagram_relevance": "predicted",
@@ -2009,28 +2934,41 @@
   "freshness": "predicted",
   "ease_of_adaptation": "predicted"
  },
- "updated": "2026-12-22T08:40:57+00:00",
+ "updated": "2026-12-22T14:12:54+00:00",
  "sources_last_run": [
-  {
-   "url": "https://newengen.com/insights/instagram-trends/",
-   "title": "Instagram Trends: December 2026 — Updated Weekly"
-  },
   {
    "url": "https://chatfuel.com/blog/instagram-reels-trends",
    "title": "Instagram Reels Trends This Week (December, Updated Weekly)"
+  },
+  {
+   "url": "https://virlo.ai/instagram-trends",
+   "title": "Instagram Trends This Week (November 2026): Reels to Copy"
+  },
+  {
+   "url": "https://later.com/blog/instagram-reels-trends/",
+   "title": "Top Instagram Reels Trends to Try in 2026 (Updated Weekly)"
   },
   {
    "url": "https://chatfuel.com/blog/instagram-reels-trends-2026-12-01",
    "title": "Instagram Reels trends: December 1–7, 2026"
   },
   {
-   "url": "https://later.com/blog/instagram-reels-trends/",
-   "title": "Top Instagram Reels Trends to Try in 2026 (Updated Weekly)"
+   "url": "https://napoleoncat.com/blog/instagram-reels-trends/",
+   "title": "Top Instagram Reels Trends Right Now (December 2026)"
+  },
+  {
+   "url": "https://videsaur.in/blog/top-tamil-meme-templates-this-week-2026-12-05-2",
+   "title": "Top 5 Tamil meme templates this week (5 Dec 2026) · Videsaur"
+  },
+  {
+   "url": "https://videsaur.in/",
+   "title": "Videsaur — Free Tamil Meme Templates & Caption King AI Captions for Reels"
   }
  ],
  "engines": {
   "classify": "claude",
   "research": "claude",
   "scoring": "claude"
- }
+ },
+ "local_since": "2026-12-22T14:08:56+00:00"
 }
