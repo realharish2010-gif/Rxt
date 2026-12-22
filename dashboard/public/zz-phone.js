@@ -18,7 +18,7 @@
   var g = sheet.getContext("2d"); g.font = "10px monospace"; pre.style.top = sheet.height + 20 + "px"; pre.style.width = sheet.width + "px";
   while (!(f.contentWindow && f.contentWindow.location.href !== "about:blank" && f.contentDocument.querySelector(".hero-3d canvas"))) await wait(5);
   var W = f.contentWindow, D = f.contentDocument, box = D.querySelector(".hero-3d"), cv = box.querySelector("canvas"), im = box.querySelector("img");
-  var st = D.createElement("style"); st.textContent = "html{scrollbar-width:none!important}"; D.head.appendChild(st);
+  var st = D.createElement("style"); st.textContent = "html{scrollbar-width:none!important}"; D.head.appendChild(st); D.documentElement.inert = true;
   ["warn", "error"].forEach(function (m) { W.console[m] = function () { log("!" + m + " " + Array.from(arguments).map(function (x) { return x && x.stack || x; }).join(" ")); }; }); W.addEventListener("error", function (e) { log("!err " + (e.message || (e.target && e.target.src))); }, true);
   function grab(i, label) { return new Promise(function (r) { setTimeout(function () { W.requestAnimationFrame(function () {
     var x = (i % per) * (w * K + 6), y = Math.floor(i / per) * (h * K + 22) + 12, br = box.getBoundingClientRect(), ir = im.getBoundingClientRect(), io = +W.getComputedStyle(im).opacity, co = +W.getComputedStyle(cv).opacity;
