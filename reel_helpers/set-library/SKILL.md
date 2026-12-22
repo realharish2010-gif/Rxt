@@ -6,7 +6,7 @@ scope: all
 
 # Set library: build places out of real things
 
-222 scanned objects, 99 photographed surfaces and 19 photographed skies live in this folder. Every style uses them **in its own colours**: `setlib` reads the style and treats them to match (full colour and worn in Cinematic Real, dulled to grey for Coin Noir so only gold keeps its colour, neon-lit in Coin City, loud in Retro TV, simplified into paint in Inked Cutout, bright in the web 3D world). So use them freely; you don't need to make them fit.
+222 scanned objects, 99 photographed surfaces and 19 photographed skies live in this folder. Every style uses them **in its own colours**: `setlib` reads the style and treats them to match (full colour and worn in Cinematic Real, dulled to grey for Coin Noir so only gold keeps its colour, neon-lit in Coin City, loud in Retro TV, as they are in Inked Cutout's Realistic look and simplified into paint in its Cartoonised one, bright in the web 3D world). So use them freely; you don't need to make them fit.
 
 **The rule: a flat plain-coloured box, wall or floor is never final.** Every surface the camera sees gets a real surface, every place is furnished with real objects, and only things the library lacks are modelled by hand (with library surfaces on them, bevelled edges and real thickness). Make visuals look better: when a shot looks empty, flat or artificial, fix the set before you render.
 
@@ -28,8 +28,10 @@ Already on the path in every Blender style. Units are metres, z up; the camera l
 
 **Cost.** Copies of a prop share one mesh, so repeats are nearly free. A place with 60 to 150 props renders as fast as a plain one; what costs time is many real lamps, rain, haze and glass. Put trees with 7,000 leaves near and `leaves=1500` far away.
 
-**Photo-real places: `import photo`.** Light in true proportion, real air, a real lens, lamps, neon, rain, steam, trees and roads, for the styles that look like photographs (Cinematic Real, and Coin Noir, 3D Coin City and Retro 90s TV in their Realistic look). Their SKILL.md says how to use it; the other styles don't.
+**Photo-real places: `import photo`.** Light in true proportion, real air, a real lens, lamps, neon, rain, steam, smoke and dust (`photo.smoke`), trees and roads, for the styles that look like photographs (Cinematic Real, and Coin Noir, 3D Coin City, Retro 90s TV and Inked Cutout Diorama in their Realistic look). Their SKILL.md says how to use it; the other styles don't.
 **New York at night: `import nyc`** (with `photo`): `nyc.avenue` a whole street of brick fronts with fire escapes and shops, `nyc.towers` a skyline of true size, `nyc.block`, `nyc.tank`, `nyc.cab`, `nyc.manhole`. Every window is an opening with a room behind it. Made for 3D Coin City (Realistic); it also works for Coin Noir and Cinematic Real when the story is set in a city like that. The rooms behind the windows are in `rooms/`.
+
+**An old town by day: `import village as V`** (with `photo`): `V.cobbles` true relief stones with puddles, `V.house` a plastered house with louvred shutters, plinth, tiled eaves and age, `V.awning` and `V.stall` in striped cloth, `V.bunting`. Made for Inked Cutout Diorama (Realistic); the other photo-real looks can use it for villages, old squares and market lanes.
 
 **Compose, don't pile.** Three layers in every shot: something near the lens, the subject with clean space round its face, and a deep background. Group props the way people leave them (a chair pulled out, a bag against a wall), one hero prop per place, big calm shapes behind the text. Vary `seed`, walls, tints, paving, time of day and furniture between places and between Reels; never reuse the examples as they are.
 

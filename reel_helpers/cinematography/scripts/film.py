@@ -115,9 +115,11 @@ PERSONALITY = {
     "coin-noir":         dict(lens=(21, 28, 35, 45, 55, 75), handheld=0.25, depth=1.1, energy=0.8, opener="rise", eyelight=0.5),
     "coin-city":         dict(lens=(18, 24, 30, 38, 50, 65), handheld=0.2, depth=0.9, energy=1.1, opener="snap", eyelight=0.8),
     "retro-tv":          dict(lens=(22, 28, 35, 45, 60, 75), handheld=0.0, depth=0.35, energy=0.8, opener="rush", eyelight=0.7),
-    # perfectly stabilised, very shallow portrait-lens depth, big aggressive moves (Harish 2026-12-21);
-    # flat cutouts need no eye light
-    "inked-cutout":      dict(lens=(28, 32, 35, 45, 50, 58), handheld=0.0, depth=1.35, energy=1.3, opener="orbit", eyelight=0.0,
+    # perfectly stabilised, big aggressive moves (Harish 2026-12-21); cutouts need no eye light. The
+    # Realistic look focuses like a real camera, the Cartoonised one like a macro lens on a miniature
+    "inked-cutout":      dict(lens=(24, 26, 28, 35, 45, 58), handheld=0.0, depth=1.0, energy=1.2, opener="orbit", eyelight=0.0,
+                              screen_y={"establishing": 0.5, "wide": 0.5, "full": 0.5, "medium": 0.47, "close": 0.45, "ecu": 0.45}),
+    "inked-cutout-cartoon": dict(lens=(28, 32, 35, 45, 50, 58), handheld=0.0, depth=1.35, energy=1.3, opener="orbit", eyelight=0.0,
                               screen_y={"establishing": 0.5, "wide": 0.5, "full": 0.5, "medium": 0.47, "close": 0.45, "ecu": 0.45}),  # captions sit low (y 0.695): subject above them
 }
 
@@ -197,7 +199,7 @@ class Director:
         self.frames = frames or self.S.frame_end
         sid = style or os.path.basename(os.path.normpath(os.environ.get("STYLE_DIR", ""))) or "default"
         self.style = sid; sid = sid.removesuffix("-cartoon")      # a style's Cartoonised look is filmed the same way
-        self.p = dict(PERSONALITY.get(sid, PERSONALITY["default"]))
+        self.p = dict(PERSONALITY.get(self.style) or PERSONALITY.get(sid, PERSONALITY["default"]))
         self.p["flash"] = FLASH.get(sid, FLASH["default"])
         if "flash" in personality and not isinstance(personality["flash"], (tuple, list)):
             amt = float(personality.pop("flash"))      # Director(flash=0) off, 0.5 calmer, 1.2 louder
@@ -578,6 +580,7 @@ class Director:
             self.cams.append(o)
             ref = sh.f0
             cam0, aim0, lens0, eye0, d = self._frame_pose(sh, i, ref)
+            low = min(self._subject(sh.subject, ref, sh.height)[0].z, 0.0) + 0.12 if sh.subject is not None else -1e9
             sub0 = self._subject(sh.subject, ref, sh.height)[0] if sh.subject is not None and "track" in sh.move else None
             fstop = sh.fstop or SIZES[sh.size][2] / max(self.p["depth"], 0.05)
             camd.dof.use_dof = True
@@ -597,6 +600,7 @@ class Director:
                     off = self._subject(sh.subject, min(max(f, sh.f0), sh.f1), sh.height)[0] - sub0
                     off.z = 0
                 c, t, ln = self._moved(sh, cam0, aim0, lens0, d, u, off)
+                c.z = max(c.z, low)                       # a dolly along a low angle must not sink into the ground
                 if f in lens_k:
                     ln *= 1 + lens_k[f]           # the hook's punch-in
                 if own in push:
