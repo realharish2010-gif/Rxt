@@ -55,15 +55,15 @@ with D.place("home", exposure=2.8, bounds=((-1.8, -2.4, 0), (1.8, 3.2, 2.7))):  
 # --- PLACE 2 (where the story moves next: a genuinely different location, time of day and light) ---
 with D.place("road", exposure=0.5):
     photo.light("golden", side=1, az=112, el=24)
-    kit.plane((0, 30, -0.02), (120, 120), L.surface("brown_mud_leaves_01", 2.4, keep=1.0))
-    kit.plane((0, 25, 0), (4.6, 80), L.surface("worn_asphalt", 1.8))
-    for x in (-2.05, 2.05):
-        photo.road_paint([(x, y) for y in range(-6, 60, 6)], w=0.11)
+    way = photo.bend(turn=-15, start=9, y1=62); photo.road(way)       # it bends out of sight: nobody sees it end
+    for off in (-2.05, 2.05):
+        photo.road_paint([(x + off, y) for x, y in way], w=0.11)
+    photo.horizon(42, clear=way)                                                 # always outdoors: trees and hills all round
     photo.cover((-6, -2.0, -2, 9), "overgrown", 30, seed=2, dry=0.35); photo.cover((2.0, 4.5, -2, 9), "meadow", 34, seed=3, dry=0.35)
     photo.cover((-7, -2.2, 9, 24), "overgrown", 7, seed=4, dry=0.4, scale=1.5); photo.cover((2.2, 7, 9, 24), "overgrown", 7, seed=5, dry=0.4, scale=1.4)
-    for k, (x, y, h) in enumerate(((-4.2, 7, 6.5), (5.2, 5, 6.2), (-6, 14, 8), (5.4, 13, 7.4), (-4.6, 22, 8), (4.8, 23, 8.5), (-9, 30, 10), (8, 34, 11), (-3.4, 42, 10), (4, 46, 11))):
+    for k, (x, y, h) in enumerate(((-4.2, 7, 6.5), (5.2, 5, 6.2), (-6, 14, 8), (5.4, 13, 7.4), (-7, 22, 8), (4.2, 23, 8.5))):
         photo.tree((x, y, 0), h, k, rz=k * 2.1)
-    posts = [(-2.9, 3.5), (-3.0, 17), (-3.1, 31), (-3.2, 45)]
+    posts = [(-2.9, 3.5), (-3.4, 17), (-6.2, 31), (-11, 45)]
     for x, y in posts:
         L.prop("electric_pole", (x, y, 0), rz=0.1 * y)
     photo.wires([(-2.7, -10, 5.9)] + [(x, y, 5.9) for x, y in posts], n=7, sag=0.55, drops=0)

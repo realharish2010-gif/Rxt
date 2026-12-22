@@ -7,6 +7,7 @@
         photo.cloth("towel", (1, 3, 1.4), "hessian_230", "C9B79A")
         photo.cable([...]); photo.wires(...); photo.stains(...); photo.litter(...)
         photo.cover((-3, 3, 0, 12), "meadow"); photo.ivy(...); photo.road_paint(...); photo.water(...)
+        photo.horizon()                                outdoors, always: nobody may see where the set ends
 
 Five things separate a photo from a render, learned from reference pictures: one strong source with
 real contrast (sun about 6 times the sky, no fill lamps), air you can see, a lens that is wide and mostly
@@ -156,7 +157,7 @@ def _blockers(S, dg):
                 return True
             o = o.parent
         return False
-    obs = [o for o in S.objects if o.type in ("MESH", "CURVE") and o.visible_shadow and _shown(o)
+    obs = [o for o in S.objects if o.type in ("MESH", "CURVE") and o.visible_shadow and _shown(o) and "photo_far" not in o
            and not (o.material_slots and o.material_slots[0].material and o.material_slots[0].material.name.startswith("sl_pane"))]
     live = [o for o in obs if moves(o)]; still = [o for o in obs if not moves(o)]; key = (len(still), still[0].name if still else "")
     if key not in _STILL:
@@ -540,7 +541,67 @@ def cover(area, mix="meadow", density=14, seed=1, keep=(), z=0.0, scale=1.0, dry
 
 def tree(loc, h=6.0, kind=0, rz=0.0):
     """A scanned broadleaf tree with its real leaves (kind 0 or 1). Copies share one mesh."""
-    return L.prop(("tree_small_02", "island_tree_02")[kind % 2], loc, rz=rz, h=h)
+    return L.prop(("tree_small_02", "island_tree_02")[kind % 2], (loc[0], loc[1], loc[2] - 0.055 * h), rz=rz, h=h)      # the scan's cut root plate goes underground
+
+
+def horizon(r=48.0, col="5E6B3A", haze="8FA3B8", seed=1, trees=46, ground=("brown_mud_leaves_01", None), centre=(0.0, 0.0), clear=()):
+    """The end of the world, hidden. Call it in EVERY open-air place: ground that runs on for 600 m, a ring of
+    real trees and undergrowth r metres away on all sides, and two wooded ridges fading into haze behind it,
+    so no shot, whichever way it looks, sees where the set stops. Let roads bend away before the ring
+    (photo.bend); keep houses and props inside it. clear: points of a road to keep free of trees."""
+    rng = random.Random(seed); cx, cy = centre
+    if ground:
+        kit.plane((cx, cy, -0.05), (1200, 1200), L.surface(ground[0], 3.2, tint=ground[1], keep=0.8))
+    at = lambda t, d: (cx + d * math.sin(t), cy + d * math.cos(t))
+    free = lambda p, w: all(math.hypot(p[0] - q[0], p[1] - q[1]) > w for q in clear)
+    for k in range(trees):
+        p = at(6.28319 * (k + rng.random() * 0.9) / trees, r + rng.uniform(0, 12))
+        if free(p, 4.2):
+            tree((*p, 0), rng.uniform(7, 12), k, rz=rng.uniform(0, 6.28))["photo_far"] = 1
+    made = [L.bush((0, 0, 0), 1.0, seed=seed + k, leaves=1100, col=col) for k in range(4)]
+    n = int(r * 6.28 / 1.9)
+    for k in range(n):
+        src = made[k % 4]; o = src if k < 4 else bpy.data.objects.new("far_bush", src.data)
+        if k >= 4:
+            bpy.context.scene.collection.objects.link(o)
+        o.location = (*at(6.28319 * (k + rng.random()) / n, r - 1.5 + rng.uniform(0, 9)), 0 if free(at(6.28319 * k / n, r), 4.6) else -9); o.rotation_euler = (0, 0, rng.uniform(0, 6.28)); g = rng.uniform(1.3, 2.7); o.scale = (g, g, g * rng.uniform(.8, 1.1)); o["photo_far"] = 1
+    a, b = np.array(kit.rgb(col)[:3]) * 0.3, np.array(kit.rgb(haze)[:3])
+    for i, (near, deep, high, mist) in enumerate(((r + 13, 70, 9, 0.05), (r + 130, 130, 30, 0.16))):      # wooded slopes: a canopy of lumpy crowns
+        n, rows = 1000, 34; vs, fs = [], []
+        for j in range(rows):
+            u = j / (rows - 1); d = near + deep * u
+            for k in range(n):
+                t = 6.28319 * (k + 0.5 * (j % 2)) / n; q = Vector((math.sin(t), math.cos(t), 0)) * d; o = Vector((seed, i * 7.7, 0)); f = 1 if i == 0 else 0.5
+                h = high * (0.75 + 0.6 * noise.noise(q * 0.012 + o)) * math.sin(u * math.pi * 0.55) + (noise.noise(q * 0.16 * f + o) * 1.8 + noise.noise(q * 0.6 * f + o) * 1.1) / f * min(1, u * 6)
+                vs.append((cx + q.x, cy + q.y, h - 0.4))
+                if i == 0 and rng.random() < 0.010 and free((cx + q.x, cy + q.y), 5):      # real trees make the wood; the slope only shows between them
+                    tree(vs[-1], rng.uniform(6, 11), k, rz=rng.uniform(0, 6.28))["photo_far"] = 1
+        for j in range(rows - 1):
+            for k in range(n):
+                w = (k + 1) % n; fs.append((j * n + k, (j + 1) * n + k, (j + 1) * n + w, j * n + w))
+        m = plain("5E6B3A", 0.95, name=f"photo_ridge_{i}_{col}_{haze}"); m["rxt_up"] = 1; c = a * (1 - mist) + b * mist; nt = m.node_tree
+        bs = nt.nodes["Principled BSDF"]; bs.inputs["Specular IOR Level"].default_value = 0.0
+        g = nt.nodes.new("ShaderNodeNewGeometry"); nz = nt.nodes.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 0.9; nz.inputs["Detail"].default_value = 6; nz.inputs["Roughness"].default_value = 0.8
+        rp = nt.nodes.new("ShaderNodeValToRGB"); rp.color_ramp.elements[0].position = 0.36; rp.color_ramp.elements[1].position = 0.66
+        rp.color_ramp.elements[0].color = (*(c * (0.3 + mist)), 1); rp.color_ramp.elements[1].color = (*(c * 1.6), 1)
+        nt.links.new(g.outputs["Position"], nz.inputs["Vector"]); nt.links.new(nz.outputs["Fac"], rp.inputs["Fac"]); nt.links.new(rp.outputs["Color"], bs.inputs["Base Color"])
+        me = bpy.data.meshes.new("ridge"); me.from_pydata(vs, [], fs); me.shade_smooth(); _obj("ridge", me, m)["photo_far"] = 1
+
+
+def bend(y0=-8.0, y1=70.0, start=16.0, turn=14.0, x=0.0, step=2.0):
+    """Points of a road that runs straight ahead and then bends out of sight: [(x, y), ...]. turn: how many
+    metres it has moved sideways by y1 (negative = to the left). Use it for road, road_paint and planting."""
+    return [(x + turn * max(0.0, (y - start) / (y1 - start)) ** 2, y) for y in np.arange(y0, y1 + step, step).tolist()]
+
+
+def road(pts, width=4.6, surface="worn_asphalt", size=1.7, z=0.0):
+    """A road or path along the points (see bend)."""
+    vs = []
+    for i, p in enumerate(pts):
+        a, b = Vector((*pts[max(0, i - 1)], 0)), Vector((*pts[min(len(pts) - 1, i + 1)], 0)); d = (b - a).normalized(); n = Vector((-d.y, d.x, 0)) * width / 2
+        vs += [tuple(Vector((*p, z)) + n), tuple(Vector((*p, z)) - n)]
+    me = bpy.data.meshes.new("road"); me.from_pydata(vs, [], [(2 * i, 2 * i + 1, 2 * i + 3, 2 * i + 2) for i in range(len(pts) - 1)])
+    return _obj("road", me, L.surface(surface, size))
 
 
 def ivy(p0, p1, up=2.6, normal=(0, -1, 0), density=420, col="3F5A2A", seed=1, reach=0.85):
