@@ -193,7 +193,7 @@
     }
     async function make(el) {
       const url = el.dataset.thumb;
-      const put = (src) => { el.removeAttribute("data-thumb"); el.src = src; shown(el); };
+      const put = (src) => { el.removeAttribute("data-thumb"); el.onerror = () => el.remove(); el.src = src; shown(el); };   // no broken-picture icons
       if (mem.has(url)) return put(mem.get(url));
       try {
         box = box || await caches.open("rxt-thumbs-v1");
@@ -201,7 +201,8 @@
         const hit = await box.match(url);
         if (hit) blob = await hit.blob();
         else {
-          const r = await fetch(url);
+          let r = await fetch(url);
+          if (r.status === 429) { await new Promise((go) => setTimeout(go, 2500)); r = await fetch(url); }   // GitHub asks for a breather now and then
           if (!r.ok) throw new Error(String(r.status));
           const full = await r.blob();
           const bmp = await createImageBitmap(full, { resizeWidth: WIDTH, resizeQuality: "medium" });
