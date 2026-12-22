@@ -151,7 +151,8 @@ Harish (2026-12-06): no live ₹ counters, no two-friends / same-salary comparis
 guess-the-number Reels. Find other ways to tell the story. **The one exception** is the genre
 "The big number" (`reel_genres/big-number.md`): when the brief names that genre, Harish allows
 the growing coin stack with a live ₹ counter, the side-by-side comparison and guess-the-number,
-in that Reel only.
+in that Reel only. The genre "Yaaru jeyippa? (Who wins?)" (`reel_genres/who-wins.md`) may use them too,
+and its brief also sets its own length, number of text lines and ending.
 
 - **An open loop**: raise a question in the first seconds and pay it off only at 60-80%.
 - **A loop ending**: the last shot flows back into the first so the Reel replays seamlessly.

@@ -864,7 +864,11 @@ def as_script(meta):
 
 
 def illustration_ok(chosen):
-    """Growth at an assumed rate is allowed in Reels (with the disclaimer), never in promotional ones."""
+    """Growth at an assumed rate is allowed in Reels (with the disclaimer), never in promotional ones
+    or in a genre that rules it out."""
+    import genres
+    if (chosen.get("genre") or {}).get("id") in genres.NO_GROWTH:
+        return False
     return bool(settings().get("illustrative_returns")) and not chosen.get("promo_angle")
 
 

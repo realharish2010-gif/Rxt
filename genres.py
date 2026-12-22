@@ -19,6 +19,9 @@ import re
 
 ROOT = pathlib.Path(__file__).parent
 DIR = ROOT / "reel_genres"
+# genres that never show growth at an assumed rate, whatever the "illustrative_returns" setting says
+# ("Who wins?" is loan, fee and plain-saving races only)
+NO_GROWTH = {"who-wins"}
 ID = re.compile(r"^[a-z0-9][a-z0-9-]{0,47}$")
 
 

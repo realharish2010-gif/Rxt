@@ -61,7 +61,11 @@ and how the pipeline previews, renders and finishes them.
        prints how long each takes and where it ends, and flags any line that runs into the next.
        Then set the on-screen text and the scene's moves to those times, and run it again after
        any change to the words. A Reel's speech is usually 60 to 80% of its duration.
-     - The last line is the call to action, spoken the way it is written on screen.
+     - **Returning characters** speak their own lines when the genre brief says so: add
+       `"who": "kaasu"` or `"who": "velli"` to the line (`voice.CAST` holds their fixed voices).
+       Leave `who` out for the narrator.
+     - The last line is the call to action, spoken the way it is written on screen (or the ending
+       the genre brief asks for).
 
 2. `scene.py`: a Blender Python script that builds the whole Reel and renders frames. It films the
    Reel with `film.Director` from the cinematography helper (`import film` works in every style):
