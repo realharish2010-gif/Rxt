@@ -1766,7 +1766,7 @@ body.landing.tone-ink .aura { opacity: 0.62; }
   filter: blur(40px);
   animation: aura 9s ease-in-out infinite alternate;
 }
-.aura canvas { position: absolute; inset: -120px; width: calc(100% + 240px); height: calc(100% + 240px); animation: aura 9s ease-in-out infinite alternate; will-change: transform; }
+.aura canvas { position: absolute; max-width: none; inset: -120px; width: calc(100% + 240px); height: calc(100% + 240px); animation: aura 9s ease-in-out infinite alternate; will-change: transform; }
 .aura.drawn i { display: none; }
 @keyframes aura { from { transform: scale(0.92) rotate(0deg); } to { transform: scale(1.06) rotate(24deg); } }
 
