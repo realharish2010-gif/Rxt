@@ -71,7 +71,7 @@ PROFILES = {
 
 
 def _profile():
-    name = os.path.basename(os.path.normpath(os.environ.get("STYLE_DIR", "")))
+    name = os.path.basename(os.path.normpath(os.environ.get("STYLE_DIR", ""))).removesuffix("-cartoon")
     for k, v in PROFILES.get(name, {}).items():
         globals()[k].update(v)
 

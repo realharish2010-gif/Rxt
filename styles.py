@@ -22,6 +22,12 @@ dashboard's Styles page sets them. A Reel's style: New post (STYLE) wins, then t
 then the style set for the Reel's genre (if any), then the next style in the rotation if Rotate is
 on, else the default. A genre's own style doesn't move the rotation along, and that style still
 takes its turn in the rotation for every other genre (Harish, 2026-12-07).
+
+A style can come in two looks (Harish, 2026-12-22: "decide if we want realism or cartoonized"). The
+second look is a folder of its own whose front matter says `look_of: <style id>` and `look: Cartoonised`
+(the first one says `look: Realistic`). styles.json's "looks": {style id: folder id} is the look in use;
+a style that isn't listed uses its own folder. The default, Rotate and the styles per genre name the
+style and follow that switch. New post and Slots name one exact look.
 """
 import json
 import os
@@ -80,9 +86,36 @@ def load():
             if s:
                 eng = s["meta"].get("engine", "blender").lower()
                 s["engine"] = eng if eng in ENGINES else "blender"
+                s["look"], s["look_of"] = s["meta"].get("look", ""), s["meta"].get("look_of", "").lower() or None
                 s["sample"] = next((p for p in (folder / "sample.mp4", folder / "assets" / "sample.mp4") if p.is_file()), None)
                 out.append(s)
-    return {s["id"]: s for s in sorted(out, key=lambda s: s["name"].lower())}
+    ids = {s["id"] for s in out if not s["look_of"]}
+    for s in out:
+        if s["look_of"] not in ids:  # its style is gone: it stands on its own
+            s["look_of"] = None
+        s["label"] = f"{s['name']} · {s['look']}" if s["look"] else s["name"]
+    return {s["id"]: s for s in sorted(out, key=lambda s: (s["name"].lower(), s["look_of"] or ""))}
+
+
+def base_id(sid, all_=None):
+    """The style a look belongs to (`coin-noir` for `coin-noir-cartoon`); any other id is its own."""
+    all_ = all_ if all_ is not None else load()
+    return (all_[sid]["look_of"] or sid) if sid in all_ else sid
+
+
+def family(sid, all_=None):
+    """Every look of this id's style, the style's own folder first."""
+    all_ = all_ if all_ is not None else load()
+    b = base_id(sid, all_)
+    return [b] + [i for i, s in all_.items() if s["look_of"] == b]
+
+
+def in_use(sid, all_=None):
+    """The look the Styles page has switched on for this id's style."""
+    all_ = all_ if all_ is not None else load()
+    b, m = base_id(sid, all_), settings().get("looks")
+    w = m.get(b) if isinstance(m, dict) else None
+    return w if w in all_ and all_[w]["look_of"] == b else b
 
 
 def helpers():
@@ -115,7 +148,7 @@ def helpers_for(style_id):
     missing = [r for r in REQUIRED if r not in {h["id"] for h in hs}]
     if missing:
         raise RuntimeError("required Reel helper missing from reel_helpers/: " + ", ".join(missing))
-    return [h for h in hs if h["scope"] == "all" or style_id in h["scope"] or h["id"] in REQUIRED]
+    return [h for h in hs if h["scope"] == "all" or {style_id, base_id(style_id)} & set(h["scope"]) or h["id"] in REQUIRED]
 
 
 def settings():
@@ -132,7 +165,8 @@ def default_id(all_=None):
 
 
 def pick(slot, day):
-    """(style, reason). New post's STYLE wins, then the slot plan's style, then the default.
+    """(style, reason). New post's STYLE wins, then the slot plan's style, then Rotate or the default
+    (which name a style and get the look that is switched on for it).
     None only if there is no style folder at all (the old Three.js Reels then run as before)."""
     import slots
     all_ = load()
@@ -150,19 +184,19 @@ def pick(slot, day):
     if settings().get("rotate"):
         nxt = next_in_rotation(all_)
         if nxt:
-            return all_[nxt], "taking turns (Rotate is on)"
-    d = default_id(all_)
-    return all_.get(d), "the default style"
+            return all_[in_use(nxt, all_)], "taking turns (Rotate is on)"
+    return all_.get(in_use(default_id(all_), all_)), "the default style"
 
 
 EXPLICIT = ("chosen on New post", "the slot plan")
 
 
 def genre_styles(all_=None):
-    """{genre id: style id} for genres that have their own style (styles that still exist only)."""
+    """{genre id: style id} for genres that have their own style (styles that still exist only), in the
+    look that is switched on."""
     all_ = all_ if all_ is not None else load()
     m = settings().get("genre_styles") or {}
-    return {str(g): s for g, s in m.items() if s in all_} if isinstance(m, dict) else {}
+    return {str(g): in_use(s, all_) for g, s in m.items() if s in all_} if isinstance(m, dict) else {}
 
 
 def for_genre(style, reason, genre_id):
@@ -180,8 +214,8 @@ def for_genre(style, reason, genre_id):
 def rotation(all_=None):
     """The styles Rotate takes turns with, in order (styles.json "rotation"; all styles if fewer than 2 are listed)."""
     all_ = all_ if all_ is not None else load()
-    ids = [i for i in settings().get("rotation") or [] if i in all_]
-    return ids if len(ids) >= 2 else list(all_)
+    ids = list(dict.fromkeys(base_id(i, all_) for i in settings().get("rotation") or [] if i in all_))
+    return ids if len(ids) >= 2 else [i for i, s in all_.items() if not s["look_of"]]
 
 
 def last_style():
@@ -202,7 +236,7 @@ def next_in_rotation(all_=None):
     order = rotation(all_)
     if not order:
         return None
-    last = last_style()
+    last = base_id(last_style(), all_)
     return order[(order.index(last) + 1) % len(order)] if last in order else order[0]
 
 
