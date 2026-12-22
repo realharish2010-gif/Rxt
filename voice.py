@@ -20,7 +20,8 @@ import numpy as np
 VOICE = os.environ.get("REEL_VOICE", "en-US-AndrewMultilingualNeural")
 # Characters who return in every episode speak with their own fixed voice (2026-12-22: Kaasu and
 # Velli in the genre "Who wins?"). A line names one with "who"; every other line is the narrator's.
-CAST = {"kaasu": "en-IN-PrabhatNeural", "velli": "en-IN-NeerjaExpressiveNeural"}
+# Harish: "no need for indian accent, keep something similar to andrew and its female version".
+CAST = {"kaasu": "en-US-BrianMultilingualNeural", "velli": "en-US-AvaMultilingualNeural"}
 RATE = "+6%"          # a touch brisker than his default, still relaxed
 GAP = .12             # least silence between two lines (s)
 MAX_SPEEDUP = 1.12    # a line that runs into the next is sped up at most this much (pitch kept)
