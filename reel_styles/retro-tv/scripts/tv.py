@@ -662,4 +662,4 @@ def news(wall="22304A", panel="8FC8FF", accent=CYAN, back=("9FC8FF", "FFE2BC", "
     for x, y, a in ((0.36, 2.5, -0.3), (0.55, 2.6, 0.5)):
         s.box((x, y, top + 0.001), (0.21, 0.29, 0.001), paper, (0, 0, a), 0)
     s.done(); microphone((0.62, 2.72, top - 0.01), 0.5); L.prop("desk_lamp_arm_01", (-1.02, 2.72, top), rz=0.7, s=0.62); L.prop("stationery_supplies", (0.95, 2.84, top), rz=0.5); photo.vessel("tumbler", (0.5, 2.42, top))
-    wash((0, 3.7, 4.45), (0, 5.6, 2.2), 45, "CFE0FF", 80); rig((0, 3.0), back, watts=120, key=330, fill=130, dress=(HOT, "BFD8FF", HOT, "BFD8FF", HOT, "BFD8FF", HOT, "BFD8FF", HOT)); studio_camera((1.45, -0.05, 0), 0.34); point((0.4, -1.7, 2.3), 6, "FFD9B0", 0.3); air(0.010)
+    wash((-0.75, 4.25, 4.45), (0, 5.6, 2.2), 45, "CFE0FF", 80); rig((0, 3.0), back, watts=120, key=330, fill=130, dress=(HOT, "BFD8FF", HOT, "BFD8FF", HOT, "BFD8FF", HOT, "BFD8FF", HOT)); studio_camera((1.45, -0.05, 0), 0.34); point((0.4, -1.7, 2.3), 6, "FFD9B0", 0.3); air(0.010)
