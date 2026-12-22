@@ -683,12 +683,12 @@ def make_reel(history, chosen, why, slot, post_time, local, opportunity=None):
         tags["restyle_of"] = chosen["restyle"]["folder"]
     if info.get("engine") == "blender":  # a Blender Reel (reels_blender.py)
         tags.update(reel_engine="blender", reel_director=info.get("director"), reel_format=(quality or {}).get("format"))
-        for junk in ("stills", "review"):
+        for junk in ("stills", "review", "test", "check"):
             shutil.rmtree(outdir / junk, ignore_errors=True)
     elif info.get("engine") == "reel3d":  # a 3D Reel: who directed it and which trend format it rode
         # reel_engine, not reel_style: reel_style marks ready-made queue posts, which learning skips
         tags.update(reel_engine="3d", reel_director=info.get("director"), reel_format=(quality or {}).get("format"))
-        for junk in ("stills", "review"):
+        for junk in ("stills", "review", "test", "check"):
             shutil.rmtree(outdir / junk, ignore_errors=True)
     if slot:
         tags.update(slot=slot, post_time=post_time)
