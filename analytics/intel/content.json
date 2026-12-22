@@ -1221,7 +1221,8 @@
     "topic_cluster": "credit",
     "objective": "educate"
    },
-   "tags_by": "gemini"
+   "tags_by": "gemini",
+   "by_hand": null
   },
   "18082291937765050": {
    "topic": "Red flag, green flag: a first date's money moves (checking prices, paying a date bill with grocery money, saying yes to a split)",
@@ -1350,7 +1351,6 @@
    "permalink": "https://www.instagram.com/reel/DhNCmMRqIhM/",
    "posted_at": "2026-12-21T08:23:57+00:00",
    "tag_tries": 2,
-   "by_hand": null,
    "tag_answers": 1,
    "tags": {
     "hook_type": "question",
@@ -1502,8 +1502,7 @@
     "topic_cluster": "spending habits",
     "objective": "educate"
    },
-   "tags_by": "gemini",
-   "by_hand": null
+   "tags_by": "gemini"
   },
   "17921816763470955": {
    "topic": "Starting early vs starting late: 10 early years of ₹3,000 a month beside 25 later years of the same ₹3,000 a month",
@@ -1635,7 +1634,6 @@
    "permalink": "https://www.instagram.com/reel/DhPpvxwv4Sm/",
    "posted_at": "2026-12-22T08:44:29+00:00",
    "tag_tries": 1,
-   "by_hand": null,
    "tag_answers": 1,
    "tags": {
     "hook_type": "question",
@@ -1800,8 +1798,44 @@
     "topic_cluster": "emergency fund",
     "objective": "entertain"
    },
+   "tags_by": "gemini",
+   "by_hand": null
+  },
+  "18459718135126641": {
+   "topic": "Automating small savings habits and plain-language guidance",
+   "hook": "You do not need willpower to start saving.",
+   "template": "ribbon",
+   "content_type": "promotional",
+   "hook_style": "bold clear statement",
+   "topic_area": "saving",
+   "angle": "promotional",
+   "promo_angle": "letter from future you",
+   "slot": "extra",
+   "post_time": "19:35",
+   "local_day": "2026-12-22",
+   "format": "carousel",
+   "run_id": "51076935357",
+   "forced": true,
+   "media_id": "18459718135126641",
+   "folder": "2026-12-22_161754",
+   "published_at": "2026-12-22T16:19:14+00:00",
+   "target_audience": "RXT is a financial health clinic. It helps individuals build financial health through simple financial education and guidance: budgeting, saving, debt, credit, emergency funds, insurance basics, and making informed money decisions. The audience is everyday people who feel unsure about money and want",
+   "record": "partial",
+   "caption": "Future you wants you to know that saving money does not require endless willpower. ✉️\n\nBuilding steady savings starts with simple habits: automating small transfers on payday, giving accounts clear purpose labels, and taking a pause before impulse buys. At RXT Financial Health Clinic, we help everyday people build financial health through plain-language education on budgeting, saving, debt, and emergency funds—without jargon or product sales.\n\nWhat is one small saving habit that has worked well for you?\n\nSave this for later and share it with someone who needs it.\n\n#FinancialHealth #PersonalFinanceIndia #MoneyHabits #SmartSaving #BudgetingTips #FinancialEducation #SaveMoney\n\nEducational content only. This is not personalised financial advice.",
+   "cta": "Save this for later and share it with someone who needs it.",
+   "cta_from": "caption",
+   "permalink": "https://www.instagram.com/p/DhQd0RjDPPz/",
+   "posted_at": "2026-12-22T16:19:09+00:00",
+   "tag_answers": 1,
+   "tags": {
+    "hook_type": "bold claim or hot take",
+    "structure": "explainer",
+    "cta_type": "save",
+    "topic_cluster": "saving",
+    "objective": "educate"
+   },
    "tags_by": "gemini"
   }
  },
- "updated": "2026-12-22T16:09:01+00:00"
+ "updated": "2026-12-22T19:28:14+00:00"
 }

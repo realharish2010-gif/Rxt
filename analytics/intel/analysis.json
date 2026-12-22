@@ -1,9 +1,9 @@
 {
  "schema": 1,
- "updated_at": "2026-12-22T16:09:01+00:00",
+ "updated_at": "2026-12-22T19:28:14+00:00",
  "counts": {
   "reel": 22,
-  "feed": 3
+  "feed": 4
  },
  "posts": [
   {
@@ -1772,6 +1772,75 @@
    },
    "compare_at": null,
    "score": null
+  },
+  {
+   "media_id": "18459718135126641",
+   "posted_at": "2026-12-22T16:19:09+00:00",
+   "kind": "feed",
+   "format": "carousel",
+   "source": "bot",
+   "permalink": "https://www.instagram.com/p/DhQd0RjDPPz/",
+   "hook": "You do not need willpower to start saving.",
+   "topic": "Automating small savings habits and plain-language guidance",
+   "cta": "Save this for later and share it with someone who needs it.",
+   "genre": null,
+   "style": null,
+   "slot": "extra",
+   "post_time": "19:35",
+   "duration_s": null,
+   "length_band": null,
+   "angle": "promotional",
+   "trend_format": null,
+   "test": null,
+   "idea_score": null,
+   "template": "ribbon",
+   "record": "partial",
+   "hook_type": "bold claim or hot take",
+   "structure": "explainer",
+   "cta_type": "save",
+   "topic_cluster": "saving",
+   "objective": "educate",
+   "values": {
+    "1h": 8
+   },
+   "latest_checkpoint": "1h",
+   "latest": {
+    "reach": 8,
+    "likes": 0,
+    "comments": 0,
+    "saved": 0,
+    "shares": 0,
+    "views": 19,
+    "total_interactions": 0,
+    "profile_visits": 0,
+    "profile_activity": 0,
+    "follows": 0,
+    "reposts": 0
+   },
+   "latest_status": {
+    "reach": "measured",
+    "likes": "measured",
+    "comments": "measured",
+    "saved": "measured",
+    "shares": "measured",
+    "views": "measured",
+    "total_interactions": "measured",
+    "profile_visits": "measured",
+    "profile_activity": "measured",
+    "follows": "measured",
+    "reposts": "measured"
+   },
+   "derived": {
+    "engagement_rate": 0.0,
+    "saves_per_1k_reach": 0.0,
+    "shares_per_1k_reach": 0.0,
+    "visit_rate": 0.0,
+    "views_per_viewer": 2.38
+   },
+   "legacy": false,
+   "lift": {},
+   "compare_at": null,
+   "score": null
   }
  ],
  "groups": {
@@ -2244,7 +2313,7 @@
    "id": "audience_fit",
    "name": "Content attracting the wrong audience",
    "status": "unavailable",
-   "note": "Instagram shares audience demographics only from 100 followers (now 311)"
+   "note": "Instagram shares audience demographics only from 100 followers (now 314)"
   }
  ],
  "findings": [],
@@ -2287,6 +2356,22 @@
    "accounts_engaged": 22,
    "complete": true,
    "at": "2026-12-21T20:40:15+00:00"
+  },
+  {
+   "day": "2026-12-22",
+   "followers": 314,
+   "media_count": 503,
+   "reach": 723,
+   "reach_follower": 33,
+   "reach_non_follower": 686,
+   "views": 929,
+   "views_follower": 137,
+   "views_non_follower": 792,
+   "total_interactions": 25,
+   "profile_links_taps": 0,
+   "accounts_engaged": 17,
+   "complete": true,
+   "at": "2026-12-22T19:27:51+00:00"
   }
  ],
  "availability": {
@@ -2317,5 +2402,5 @@
    "audience demographics (under 100 followers)"
   ]
  },
- "updated": "2026-12-22T16:09:01+00:00"
+ "updated": "2026-12-22T19:28:14+00:00"
 }
