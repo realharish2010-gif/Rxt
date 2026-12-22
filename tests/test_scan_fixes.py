@@ -1,4 +1,5 @@
 """Fixes from the whole-repo scan (2026-12-22): each class names the bug it guards."""
+import os
 import pathlib
 import sys
 import tempfile
@@ -73,11 +74,20 @@ class RefusedReelTest(unittest.TestCase):
                 pathlib.Path(cmd[-1]).write_bytes(b"s")
             return mock.Mock(stdout="30.0\n")
         for bps in reels.FIT_BPS:
-            with mock.patch("subprocess.run", side_effect=run):
+            with mock.patch("subprocess.run", side_effect=run), mock.patch.object(reels, "_have_ffmpeg", return_value=True):
                 self.assertTrue(reels.shrink(self.video, self.video, bps))
             cmd = seen[-1]
             rate, buf = (int(cmd[cmd.index(k) + 1]) for k in ("-maxrate", "-bufsize"))
             self.assertLess(rate + buf, 25e6)
+
+    def test_ffmpeg_is_installed_only_on_github(self):
+        with mock.patch("shutil.which", return_value=None), mock.patch("subprocess.run") as run:
+            with mock.patch.dict(os.environ, {"GITHUB_ACTIONS": ""}):
+                self.assertFalse(reels._have_ffmpeg())
+            run.assert_not_called()
+            with mock.patch.dict(os.environ, {"GITHUB_ACTIONS": "true"}):
+                self.assertFalse(reels._have_ffmpeg())  # still missing after the try
+            self.assertIn("ffmpeg", run.call_args[0][0])
 
 
 if __name__ == "__main__":

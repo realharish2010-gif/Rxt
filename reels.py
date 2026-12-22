@@ -257,12 +257,33 @@ FIT_BYTES = 280e6
 FIT_BPS = (16e6, 10e6)
 
 
+def _have_ffmpeg():
+    """ffmpeg, installed on the spot if this GitHub run hasn't got it. Publish runs and calendar
+    retries don't install it up front: they only need it when Instagram refuses a Reel."""
+    import shutil
+    import subprocess
+    if shutil.which("ffmpeg") and shutil.which("ffprobe"):
+        return True
+    if os.environ.get("GITHUB_ACTIONS") != "true":
+        return False
+    print("Installing ffmpeg to make the Reel smaller", flush=True)
+    try:
+        subprocess.run(["sudo", "apt-get", "update", "-q"], capture_output=True, timeout=300)
+        subprocess.run(["sudo", "apt-get", "install", "-y", "-q", "ffmpeg"], check=True, capture_output=True, timeout=600)
+    except (OSError, subprocess.SubprocessError) as e:
+        print(f"Could not install ffmpeg: {type(e).__name__}", flush=True)
+    return bool(shutil.which("ffmpeg") and shutil.which("ffprobe"))
+
+
 def shrink(video, source=None, bps=FIT_BPS[0]):
     """Re-encode a refused Reel in place, only as small as it needs to be: still crf 18, with the
     video bitrate capped at `bps` and the file under ~280 MB. `source` is the full-quality original,
     so a second, smaller copy is never made from the first one. True if it worked."""
     import subprocess
     source = source or video
+    if not _have_ffmpeg():
+        print("Could not make a smaller copy of the Reel: ffmpeg is not here", flush=True)
+        return False
     small = video.with_name("reel.small.mp4")
     try:
         dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0",
