@@ -1405,5 +1405,25 @@
     "reel_format": "Time traveller, mini story with a twist",
     "slot": "extra",
     "post_time": "23:24"
+  },
+  {
+    "day": "2026-12-22",
+    "topic": "Starting early vs starting late: 10 early years of \u20b93,000 a month beside 25 later years of the same \u20b93,000 a month",
+    "template": "reel",
+    "content_type": "worked example with numbers",
+    "hook_style": null,
+    "topic_area": null,
+    "angle": "educational",
+    "format": "reel",
+    "hook": "Who\u2019s richer at 60?",
+    "local_day": "2026-12-22",
+    "reel_genre": "big-number",
+    "reel_visual_style": "coin-city",
+    "reel_style_by": "genre",
+    "reel_engine": "blender",
+    "reel_director": "claude",
+    "reel_format": "The big number, told as a skit: two friends, one 'Cab?' 'Metro!' choice, a swap at 35, one honest giant \u20b9 reveal at 60",
+    "slot": "midday",
+    "post_time": "14:00"
   }
 ]
