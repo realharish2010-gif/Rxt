@@ -3068,7 +3068,8 @@
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
       const { plan, start, ok } = explain();
-      if (!ok || !edit) return;
+      if (!edit) return;
+      if (!ok) { toast(start ? "Choose today or a later day." : "Pick when this starts: today, tomorrow or another day."); form.querySelector(start ? "#slots-date" : 'input[name="start"]').focus(); return; }
       const n = Object.keys(plan).length;
       const yes = await confirmBox({ title: "Save these slots?", body: `<p>From <b>${esc(start === day0 ? "today" : weekday(start) + " " + dayLabel(start))}</b> on, ${n ? `${n} post${n === 1 ? "" : "s"} a day:` : "no posts."}</p>
         ${n ? `<dl class="kv">${Object.entries(plan).map(([x, v]) => `<dt>${esc(cap(x))}</dt><dd>${esc(planText(v, d.reels, x))}</dd>`).join("")}</dl>` : ""}
