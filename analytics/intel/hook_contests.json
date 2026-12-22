@@ -1,0 +1,108 @@
+{
+ "schema": 1,
+ "runs": [
+  {
+   "at": "2026-12-22T14:07:24+00:00",
+   "genre": "relatable-skit",
+   "lines": [
+    {
+     "line": "Mummy knows what you did at 2AM.",
+     "story": "A son denies everything at breakfast while Mummy calmly lists the items he ordered at night, as parcels keep ringing the doorbell, including a second air fryer.",
+     "ending": "Mummy takes his phone, moves everything into the wishlist and says, \"Sleep first. If you still want it tomorrow, then we fight.\"",
+     "mark": 72.0
+    },
+    {
+     "line": "Papa, why are you hiding from Sharmaji?",
+     "story": "A child finds Papa crouched behind the scooter while Sharmaji paces outside, and Papa whispers that he lent Sharmaji ₹2,000 and feels too awkward to ask for it back.",
+     "ending": "Papa finally sends a polite reminder with a date, and Sharmaji, reading it at the gate, shouts, \"I came to borrow more!\"",
+     "mark": 66.0
+    },
+    {
+     "line": "Dadi has a secret under the rice.",
+     "story": "Grandchildren suspect treasure when Dadi guards the rice drum, while the rest of the family is broke after a sudden repair bill.",
+     "ending": "Dadi pulls out cash kept for exactly this day and says, \"You have twelve apps and no dabba?\"",
+     "mark": 63.0
+    },
+    {
+     "line": "Sir, your son is returning money.",
+     "story": "The whole family panics when the son hands back change without being asked, suspecting fever, a girlfriend or a police case.",
+     "ending": "He explains he now notes every spend on his phone, and Dad says, \"Write this also: you still owe me ₹4,000.\"",
+     "mark": 57.0
+    },
+    {
+     "line": "Don't tell Dad the real price.",
+     "story": "A daughter and Mummy rehearse saying the new mixer cost ₹900, but Dad walks in proudly hiding shoes and claiming they also cost ₹900.",
+     "ending": "All three confess, and Mummy announces a monthly no-questions pocket amount for everyone, then asks, \"Now who bought the ₹900 fish tank?\"",
+     "mark": 52.0
+    },
+    {
+     "line": "Bhaiya, I came only for dhaniya.",
+     "story": "A husband sent to buy coriander returns with a tub, three mugs and a foot massager, defending each as a saving.",
+     "ending": "His wife hands him a written list and exact cash next time, and he comes back with everything except dhaniya.",
+     "mark": 49.0
+    },
+    {
+     "line": "Why is the fridge locked today?",
+     "story": "On the 27th, a flatmate guards the fridge like a bank vault while the others try bribes and fake tears to reach the last two eggs.",
+     "ending": "On salary day they put grocery money in a shared jar first, and the flatmate locks the jar too.",
+     "mark": 48.0
+    },
+    {
+     "line": "Your wedding. My EMI.",
+     "story": "A groom's best friend arrives in a shiny sherwani and calculates aloud that every dance step must be worth it, because he is still paying for last season's wedding outfits.",
+     "ending": "For the next invite he pulls out the same sherwani and says, \"Repeat is free, and you weren't even looking at me.\"",
+     "mark": 46.0
+    },
+    {
+     "line": "I earn ₹50,000. I own ₹12.",
+     "story": "A man interrogates suspects in his room about his missing salary, and the chai, cab and midnight biryani each act out their alibis.",
+     "ending": "Next payday he moves a fixed amount aside before anyone can touch it, and the biryani whispers, \"He's learning, call the momos.\"",
+     "mark": 44.0
+    },
+    {
+     "line": "Who invited the calculator to dinner?",
+     "story": "Friends mock Vivek for checking prices before a trip dinner, then the bill arrives and they all hide behind him.",
+     "ending": "Vivek says \"I suggest we set a budget before ordering,\" and they reply, \"Yes sir, can we have one roti, sir?\"",
+     "mark": 41.0
+    },
+    {
+     "line": "Stop! That's the emergency samosa money.",
+     "story": "Two roommates fight over a secret tin, one insisting a sale on headphones is a real emergency and the other demanding medical proof.",
+     "ending": "They write \"Job loss, health, urgent repairs\" on the tin, and someone quietly adds \"samosa\" below.",
+     "mark": 39.0
+    },
+    {
+     "line": "Your 'sale' is standing at our door.",
+     "story": "Two sisters argue as delivery boys queue up, one insisting she saved ₹8,000 by spending ₹14,000.",
+     "ending": "The other sister asks, \"Would you buy it at full price? No? Then return it,\" and then keeps the one top that fits her.",
+     "mark": 36.0
+    },
+    {
+     "line": "Beta, this shagun envelope is ours.",
+     "story": "At a wedding, Mummy recognises the envelope a relative hands over as the very one she gave them last year, complete with her own handwriting.",
+     "ending": "She checks her little notebook of shagun given and received and says, \"They removed one hundred rupees.\"",
+     "mark": 33.0
+    },
+    {
+     "line": "He's been 'just reaching' for two years.",
+     "story": "Rohit keeps promising to return ₹500 and dodges with wilder excuses each time, until Aman spots him hiding inside a chai stall.",
+     "ending": "Aman hands him the next bill and says, \"Pay this, we're even,\" and Rohit asks, \"Can you lend me for it?\"",
+     "mark": 31.0
+    },
+    {
+     "line": "She said no to free trial.",
+     "story": "Friends stare in horror as Neha refuses a free month, while one of them discovers he has been paying for a dance app since 2024.",
+     "ending": "Neha shows her phone reminder set before every trial ends, and he asks her to set one to remind him he can't dance.",
+     "mark": 29.0
+    },
+    {
+     "line": "You ordered paneer. I had water.",
+     "story": "At a bill split, the friend who ate everything cheerfully announces \"equal split\" while the water-only friend slowly loses control and recites every item from memory.",
+     "ending": "Next outing, before anyone opens the menu, the water friend says \"Separate bills, bhaiya,\" and the paneer friend suddenly orders only water.",
+     "mark": 27.0
+    }
+   ]
+  }
+ ],
+ "updated": "2026-12-22T14:07:24+00:00"
+}

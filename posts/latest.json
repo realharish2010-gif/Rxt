@@ -1,55 +1,36 @@
 {
   "day": "2026-12-22",
-  "folder": "2026-12-22_114633",
-  "topic": "Hiding savings at home: the 'perfect' hiding spot gets sold as scrap",
-  "template": "reel",
-  "content_type": "worked example with numbers",
-  "hook_style": null,
-  "topic_area": null,
-  "angle": "educational",
-  "format": "reel",
-  "hook": "No thief will ever find this.",
+  "folder": "2026-12-22_161754",
+  "topic": "Automating small savings habits and plain-language guidance",
+  "template": "ribbon",
+  "content_type": "promotional",
+  "hook_style": "bold clear statement",
+  "topic_area": "saving",
+  "angle": "promotional",
+  "promo_angle": "letter from future you",
+  "hook": "You do not need willpower to start saving.",
+  "format": "carousel",
   "local_day": "2026-12-22",
-  "reel_genre": "plot-twist",
-  "reel_visual_style": "cinematic-real",
-  "reel_engine": "blender",
-  "reel_director": "claude",
-  "reel_format": "Plot twist",
-  "slot": "evening",
-  "post_time": "19:00",
+  "slot": "extra",
+  "post_time": "19:35",
   "plan_reasons": {
-    "angle": "educational until there is data on the other types",
-    "content_type": "testing (least tried)",
-    "hook_style": "testing (least tried)",
-    "topic_area": "testing (working for similar accounts)",
-    "template": "testing (rotation)",
-    "format": "chosen by hand",
-    "style": "Cinematic Real (chosen on New post)",
-    "idea": "Claude invents a new Reel in the genre 'Plot twist' (chosen on New post)"
+    "angle": "only type available right now (educational already used enough today)",
+    "content_type": "testing (working for similar accounts)",
+    "hook_style": "testing (working for similar accounts)",
+    "topic_area": "testing (least tried)",
+    "promo_angle": "testing (least tried)",
+    "template": "testing (rotation)"
   },
-  "caption": "Did you see it coming? Tell us the exact second you guessed \ud83d\udc47\nBuddy hid his \u20b920,000 emergency savings in a broken suitcase. No thief ever found it. Mom sold the suitcase to the scrap man for \u20b980.\nA hiding spot only works until someone tidies up. Savings belong in a bank account, and one person you trust should know about it. Educational only.\nFollow RXT for better financial health.\n#emergencyfund #moneytips #personalfinanceindia #financialliteracy #rxt\n\nEducational content only. This is not personalised financial advice.",
-  "cover_ms": 1800,
-  "render": {
-    "duration": 24.0,
-    "music": "Highlight Reel (highlight-reel, claude, from 0:14.8) + voice (7 lines)",
-    "cover_ms": 1800,
-    "seed": 8156817,
-    "events": 28,
-    "engine": "blender",
-    "style": "cinematic-real",
-    "director": "claude",
-    "model": "opus"
-  },
-  "quality": {
-    "director": "claude",
-    "format": "Plot twist",
-    "model": "opus"
-  },
-  "run_id": "51049097242",
-  "posted": true,
-  "crossposts": {
-    "facebook": {
-      "id": "1643311670407168"
-    }
-  }
+  "caption": "Future you wants you to know that saving money does not require endless willpower. \u2709\ufe0f\n\nBuilding steady savings starts with simple habits: automating small transfers on payday, giving accounts clear purpose labels, and taking a pause before impulse buys. At RXT Financial Health Clinic, we help everyday people build financial health through plain-language education on budgeting, saving, debt, and emergency funds\u2014without jargon or product sales.\n\nWhat is one small saving habit that has worked well for you?\n\nSave this for later and share it with someone who needs it.\n\n#FinancialHealth #PersonalFinanceIndia #MoneyHabits #SmartSaving #BudgetingTips #FinancialEducation #SaveMoney\n\nEducational content only. This is not personalised financial advice.",
+  "urls": [
+    "https://raw.githubusercontent.com/realharish2010-gif/Rxt/main/posts/2026-12-22_161754/slide_1.jpg",
+    "https://raw.githubusercontent.com/realharish2010-gif/Rxt/main/posts/2026-12-22_161754/slide_2.jpg",
+    "https://raw.githubusercontent.com/realharish2010-gif/Rxt/main/posts/2026-12-22_161754/slide_3.jpg",
+    "https://raw.githubusercontent.com/realharish2010-gif/Rxt/main/posts/2026-12-22_161754/slide_4.jpg",
+    "https://raw.githubusercontent.com/realharish2010-gif/Rxt/main/posts/2026-12-22_161754/slide_5.jpg",
+    "https://raw.githubusercontent.com/realharish2010-gif/Rxt/main/posts/2026-12-22_161754/slide_6.jpg",
+    "https://raw.githubusercontent.com/realharish2010-gif/Rxt/main/posts/2026-12-22_161754/slide_7.jpg"
+  ],
+  "run_id": "51076935357",
+  "posted": false
 }

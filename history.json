@@ -1444,5 +1444,20 @@
     "reel_format": "Plot twist",
     "slot": "evening",
     "post_time": "19:00"
+  },
+  {
+    "day": "2026-12-22",
+    "topic": "Automating small savings habits and plain-language guidance",
+    "template": "ribbon",
+    "content_type": "promotional",
+    "hook_style": "bold clear statement",
+    "topic_area": "saving",
+    "angle": "promotional",
+    "promo_angle": "letter from future you",
+    "hook": "You do not need willpower to start saving.",
+    "format": "carousel",
+    "local_day": "2026-12-22",
+    "slot": "extra",
+    "post_time": "19:35"
   }
 ]
