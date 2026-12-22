@@ -31,7 +31,7 @@ def cobbles(area, sid="cobblestone_floor_08", size=2.4, relief=0.03, step=0.0125
     Z = Z + np.asarray(Image.fromarray(slow, "F").resize((nx, ny), Image.BICUBIC)) * 0.012
     for hx, hy, hr, hd in hollows:
         q = np.hypot((X - hx) * (1 + .25 * np.sin(Y * 5 + hx)), (Y - hy) * 1.25) / hr; Z = Z - hd * np.clip(1 - q, 0, 1) ** .7 * (q < 1)
-    e = np.clip(np.minimum.reduce([X - x0, x1 - X, Y - y0, y1 - Y]) / .8, 0, 1); e = e * e * (3 - 2 * e); Z = Z * e + (flat + .003) * (1 - e)
+    e = np.clip(np.minimum.reduce([X - x0, x1 - X, Y - y0, y1 - Y]) / .8, 0, 1); e = e * e * (3 - 2 * e); Z = Z * e + (flat + .0004) * (1 - e)
     me = bpy.data.meshes.new("cobbles"); me.vertices.add(nx * ny); me.vertices.foreach_set("co", np.stack([X, Y, Z], -1).astype(np.float32).ravel())
     k = np.arange(nx * ny).reshape(ny, nx); F = np.stack([k[:-1, :-1], k[:-1, 1:], k[1:, 1:], k[1:, :-1]], -1).reshape(-1, 4)
     me.loops.add(F.size); me.loops.foreach_set("vertex_index", F.ravel().astype(np.int32)); me.polygons.add(len(F)); me.polygons.foreach_set("loop_start", np.arange(0, F.size, 4, dtype=np.int32)); me.polygons.foreach_set("loop_total", np.full(len(F), 4, np.int32)); me.update(calc_edges=True); me.shade_smooth()

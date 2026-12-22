@@ -29,7 +29,7 @@ with D.place("square", exposure=-0.2):
     photo.light("golden", side=1, az=74, el=30, haze=0.003)                      # one sun, low from the right: long shadows, lit characters
     fino = inked.Cutout("fino", (0.2, 0.4, 0), look=inked.MR_FINO, seed=1)       # Mr. Fino, the hero (people first, plants last)
     # the ground: true cobbles where the camera is near, the same stone as a flat surface further out
-    V.cobbles((-7.5, 6.5, -3.4, 6.2), step=0.016, hollows=((1.5, -0.7, 1.1, 0.055), (-2.6, 1.9, 0.9, 0.05)), water=-0.014)
+    V.cobbles((-7.5, 6.5, -5.6, 6.2), step=0.016, hollows=((1.5, -0.7, 1.1, 0.055), (-2.6, 1.9, 0.9, 0.05)), water=-0.014)
     kit.plane((0, 6, -0.03), (44, 44), L.surface("cobblestone_floor_08", 2.4))
     photo.horizon(44, seed=5)                                                    # never a bare edge: trees and hazy hills all round
     # one dominant colour + cream: red shutters, red cloth, cream walls
@@ -55,7 +55,7 @@ with D.place("square", exposure=-0.2):
         car.skid_in(F(0.0), F(1.6), start=(-7.6, 2.2), stop=(0.2, 0.9), yaw0=0, yaw1=-32)
         fino.ride(car)
         fino.face(1, eyes="smug", mouth="smirk")
-        fino.gesture(F(1.7), "finger", "left")
+        fino.gesture(F(1.7), "wave", "left")
     else:
         # the opening: he runs in, gravel flying at every step, while one dominant 3D thing pulls the
         # eye (here a huge runaway barrel rolling after him; build what the story needs)
