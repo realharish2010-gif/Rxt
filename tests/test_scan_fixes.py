@@ -383,5 +383,30 @@ class RefusedQueuedPostTest(unittest.TestCase):
             self.assertTrue(json.loads(latest.read_text())["blocked"]["refused"])
 
 
+class WeeklyAfterSwitchTest(unittest.TestCase):
+    """Bug 20: the recap after an account switch leaves out the old account's posts and slots."""
+
+    def test_old_account_is_not_counted(self):
+        def e(day, slot, **k):
+            return {"day": day, "local_day": day, "slot": slot, "topic": k.pop("topic", "t"), "angle": "educational",
+                    "at": f"{day}T08:00:00+00:00", **k}
+        log = [e("2026-12-18", "midday", old_account="@old", topic="old post"), e("2026-12-18", "evening"),
+               e("2026-12-19", "midday")]
+        history = [{"local_day": "2026-12-01", "slot": "midday"}]
+        with tempfile.TemporaryDirectory() as d:
+            root = pathlib.Path(d)
+            (root / "history.json").write_text(json.dumps(history))
+            with mock.patch.object(weekly, "ROOT", root), mock.patch.object(weekly, "STATE", root / "state.json"), \
+                    mock.patch.object(slots, "published_log", return_value=log), \
+                    mock.patch.object(slots, "day_slots", return_value=["midday", "evening"]), \
+                    mock.patch.object(weekly, "leaning", return_value=[]), \
+                    mock.patch.object(weekly.learning, "load_store", return_value={}), \
+                    mock.patch.dict(os.environ, {"IG_TOKEN": "", "IG_USER_ID": "", "GITHUB_TOKEN": ""}):
+                _, text, week = weekly.build(dt.date(2026, 12, 14), dt.date(2026, 12, 20))
+        self.assertEqual(week["posts"], 2)
+        self.assertNotIn("old post", text)
+        self.assertIn("**3 slots had no post:** 19 Dec evening, 20 Dec midday, 20 Dec evening", text)
+
+
 if __name__ == "__main__":
     unittest.main()

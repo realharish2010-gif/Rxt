@@ -148,7 +148,7 @@ def week_posts(start, end, log, problems):
     # logged as published but not found on Instagram (no token, or deleted)
     for p in log:
         d, sl = slots.where(p)
-        if d in inweek and id(p) not in seen:
+        if d in inweek and id(p) not in seen and not p.get("old_account"):  # not on the account we switched away from
             posted = dt.datetime.fromisoformat(p["at"]) if p.get("at") else None
             posts.append({**p, "posted": posted, "local_day": d, "slot": sl, "live": None, "snap": None,
                           "angle": learning.OLD_ANGLES.get(p.get("angle"), p.get("angle")), "by_hand": False})
@@ -343,9 +343,13 @@ def build(start, end):
                         + (" and more" if len(runs) > 8 else ""))
     elif runs is None:
         notes.append("Workflow runs were not checked (no GitHub token).")
-    done = {(p["local_day"], p.get("slot")) for p in posts}
+    # after an account switch the log starts on the day of the switch: slots before it were filled on the
+    # old account, and so were the ones it posted that day
+    old = [slots.where(p) for p in log if p.get("old_account")]
+    done = {(p["local_day"], p.get("slot")) for p in posts} | set(old)
+    first = max([first_post_day(log, history), *(dt.date.fromisoformat(d) for d, _ in old if d)])
     missed = [(d, s) for d in days(start, end) for s in slots.day_slots(d)
-              if (d, s) not in done and dt.date.fromisoformat(d) >= first_post_day(log, history)
+              if (d, s) not in done and dt.date.fromisoformat(d) >= first
               and slots.at(d, slots.settings()["slots"][s]["window"][1]) < now]
     if missed:
         made = {(h.get("local_day"), h.get("slot")) for h in history}
