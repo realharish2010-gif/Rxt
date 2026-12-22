@@ -11,7 +11,7 @@
   if (q.has("quiet")) document.addEventListener("DOMContentLoaded", function () { [].forEach.call(document.body.children, function (c) { if (c.tagName !== "SCRIPT") c.setAttribute("aria-hidden", "true"); }); });
   if (q.get("y")) addEventListener("load", function () { setTimeout(function () { scrollTo({ top: +q.get("y"), behavior: "instant" }); }, +(q.get("yt") || 3000)); });
   if (q.get("mode")) try { localStorage.setItem("rxt-desk-theme", q.get("mode")); } catch (e) {}
-  if (q.get("probe") == null) { if (q.has("errs")) setInterval(function () { document.title = "errs:" + errs.length + " " + errs.join(" | ").slice(0, 300); }, 500); return; }
+  if (q.get("probe") == null) { if (q.has("errs")) setInterval(function () { document.title = "errs:" + errs.length + " " + errs.join(" | ").replace(/\s+/g, " ").slice(0, 170); }, 500); return; }
   var lt = [], cls = 0, lcp = 0, fcp = 0;
   var ob = function (t, f) { try { new PerformanceObserver(function (l) { l.getEntries().forEach(f); }).observe({ type: t, buffered: true }); } catch (e) {} };
   ob("longtask", function (e) { lt.push([Math.round(e.startTime), Math.round(e.duration)]); });

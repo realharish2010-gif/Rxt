@@ -552,6 +552,7 @@ body.landing #site-nav a:hover::after, body.landing .step-link:hover::before { c
   .chapter--hero { padding-top: calc(40svh - var(--header-h)); justify-content: flex-start; min-height: 0; padding-bottom: 56px; }
   .rx-meta { order: 3; margin: 36px 0 0; }
   .rx-meta > .rx-mark { display: none; }
+  .rx-meta > span { padding-right: 12px; margin-right: 12px; }
   .hero-copy .badge { order: 0; }
   .hero h1 { order: 1; margin-bottom: 26px; }
   .hero-foot { order: 2; }
