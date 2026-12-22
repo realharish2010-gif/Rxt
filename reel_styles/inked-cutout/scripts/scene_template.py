@@ -23,12 +23,14 @@ OPEN = inked.opening()          # "vehicle" or "run": THIS Reel's opening. Never
 
 # --- PLACE 1: where the story opens (an example: a red-and-cream market lane at midday) ---
 with D.place("lane", exposure=0.0):
-    inked.sky("day"); inked.sun("day", az=-52); inked.ground("dirt"); inked.pebbles()
-    inked.clouds("day")
-    inked.street(-12, 14, y=8.5, accent="B5283A")            # one dominant local colour + cream
+    inked.sky("day"); inked.sun("day", az=-52); inked.ground("pavement"); inked.pebbles()
+    inked.clouds("day"); inked.hills(26, time="day")          # never a bare horizon
+    inked.street(-16, 18, y=8.5, accent="B5283A")            # one dominant local colour + cream
     for x in (-6.8, -2.8, 1.1, 4.9, 8.7):
         inked.tree((x, 14.5, 0))
+    inked.tree((-3.6, 5.6, 0), "round", h=4.6)                # a leafy tree in front of the houses
     inked.lantern((3.4, 4.6, 0))
+    inked.verge((-9, 11, 5.6, 7.6), keep=[(0.3, 0, 3.0)])     # grass tufts, flowers and leaves along the house fronts
     inked.sign((-0.2, 8.38, 3.1)).text("[SIGN TEXT FROM META]")   # in-world text: must be in meta.json
     fino = inked.Cutout("fino", (0.15, 0, 0), look=inked.MR_FINO, time="day", seed=1)   # Mr. Fino, the hero
     if OPEN == "vehicle":
@@ -49,9 +51,9 @@ with D.place("lane", exposure=0.0):
         fino.face(F(1.9), eyes="surprised", mouth="small")
         fino.gesture(F(1.9), "palm", "both")
         bx = lambda k: -12 + 10.5 * min(1, max(0, (k - 1) / F(2.5)))     # x of the barrel at frame k
-        big = inked.cyl((bx(1), 2.0, 1.4), 1.4, 2.2, inked.dark_wood("7A3E22"), rot=(math.pi / 2, 0, 0))
+        big = inked.barrel((bx(1), 2.0, 1.45), 1.4, 2.4)
         for k in range(F(0.0), F(2.5) + 1):
-            big.location = (bx(k), 2.0, 1.4); big.rotation_euler = (math.pi / 2, -(bx(k) + 12) / 1.4, 0)
+            big.location = (bx(k), 2.0, 1.45); big.rotation_euler = (0, (bx(k) + 12) / 1.45, 0)
             big.keyframe_insert("location", frame=k); big.keyframe_insert("rotation_euler", frame=k)
         inked.dust(lambda f: inked.Vector((bx(f), 2.0, 0.05)), F(0.0), F(2.5), every=2, size=2.0)
         hero = fino
@@ -63,7 +65,7 @@ with D.place("lane", exposure=0.0):
 with D.place("home", exposure=-0.2):
     inked.sky("sunset"); inked.sun("sunset", az=-150); inked.ground("floor")
     inked.rim((1.5, 3.0, 2.6), (0, 0, 1.4))
-    inked.street(-8, 8, y=6, wall=("F2E6C8", "EEDDBB"), accent="1F3A6B")
+    inked.street(-10, 10, y=6, wall=("F2E6C8", "EEDDBB"), accent="1F3A6B"); inked.hills(24, time="sunset")
     meera = inked.Cutout("meera", (0.0, 0, 0), look=dict(hair="bob", hair_col="#1E1A1C", outfit="saree",
                          outfit_col="#2E6B4F", accent_col="#C9A24A", bindi=True), time="sunset", seed=2)
     meera.face(1, eyes="surprised", mouth="wide", brows=10, brow_up=25)

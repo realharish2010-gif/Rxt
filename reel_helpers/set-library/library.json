@@ -1,0 +1,134 @@
+{
+ "source": "Poly Haven (polyhaven.com), all CC0",
+ "models": {
+  "home": "Sofa_01 sofa_02 sofa_03 ArmChair_01 modern_arm_chair_01 mid_century_lounge_chair CoffeeTable_01 modern_coffee_table_01 WoodenTable_01 dining_table dining_chair_02 painted_wooden_chair_01 painted_wooden_cabinet ClassicConsole_01 drawer_cabinet old_bed_frame vintage_day_bed potted_plant_01 potted_plant_02 potted_plant_04 pachira_aquatica_01 anthurium_botany_01 Television_01 television_02 ceiling_fan hanging_picture_frame_01 hanging_picture_frame_02 hanging_picture_frame_03 fancy_picture_frame_01 fancy_picture_frame_02 standing_picture_frame_01 ornate_mirror_01 wall_clock mantel_clock_01 alarm_clock_01 desk_lamp_arm_01 modern_ceiling_lamp_01 wicker_basket_01 throw_pillows_01 book_encyclopedia_set_01 side_table_01 wooden_bookshelf_worn painted_wooden_shelves tea_set_01 brass_diya_lantern brass_pot_01 brass_vase_01 brass_vase_02 brass_goblets ceramic_vase_01 ceramic_vase_03 carved_wooden_elephant vintage_suitcase vintage_telephone_wall_clock vintage_grandfather_clock_01 Chandelier_01 Ottoman_01 Rockingchair_01 wooden_stool_01 marble_bust_01 treasure_chest round_wooden_table_01 Shelf_01 lantern_chandelier_01 rubber_duck_toy Ukulele_01",
+  "kitchen": "electric_stove pot_enamel_01 brass_pan_01 jug_01 metal_jug wooden_bowl_01 wooden_cutting_board vintage_electric_kettle plastic_thermos vintage_microwave small_lpg_tank plastic_bottle_gallon food_apple_01 food_lime_01 yellow_onion bananas food_pomegranate_01 plastic_broom wooden_bucket_01 plastic_container",
+  "office": "metal_office_desk SchoolDesk_01 SchoolChair_01 classic_laptop binder_notebook clipboard office_notepads stationery_supplies steel_frame_shelves_01 steel_frame_shelves_02 modern_wooden_cabinet mounted_fluorescent_lights metal_trash_can hanging_industrial_lamp magnifying_glass_01 round_spectacles vintage_pocket_watch standing_chalkboard_01 GothicCabinet_01",
+  "shop": "CashRegister_01 wooden_crate_01 wooden_crate_02 plastic_crate_02 cardboard_box_01 wooden_display_shelves_01 worn_metal_rack CoffeeCart_01 can_rusted oil_tin wicker_basket_02 hand_truck bar_chair_round_01 croissant football",
+  "street": "exterior_aircon_unit fire_hydrant street_lamp_01 street_lamp_02 power_box_01 utility_box_01 utility_box_02 security_camera_01 plastic_monobloc_chair_01 trashbag Barrel_01 barrel_03 concrete_road_barrier covered_car rollershutter_door rollershutter_window_01 painted_wooden_bench old_tyre water_manhole_cover planter_box_01 planter_box_02 planter_pot_clay industrial_wall_lamp industrial_wall_sconce caged_hanging_light outdoor_table_chair_set_01 wooden_ladder metal_stool_01 garden_hose_wall_mounted_01 watering_can_metal_01 Lantern_01 wooden_barrels_01 large_iron_gate electric_pole",
+  "garage": "metal_tool_chest metal_toolbox tool_cart metal_jerrycan ladder_sectioned_01 bench_vice_01",
+  "studio": "boombox cassette_player portable_cassette_player vintage_video_camera Camera_01 Megaphone_01 filmstrip_projector_8mm flood_lights projector_screen BarberShopChair_01",
+  "nature": "shrub_03 shrub_04 fern_02 rock_moss_set_01 stone_01 namaqualand_boulder_02 dry_branches_medium_01",
+  "facade": "bay_window_large bay_window_double bay_window_small bay_wall bay_door bay_crown bay_band"
+ },
+ "surfaces": {
+  "brick": "red_brick_03 brick_wall_10 worn_brick_wall painted_brick whitewashed_brick rough_plaster_brick_02",
+  "plaster": "white_plaster_02 beige_wall_001 worn_plaster_wall painted_plaster_wall yellow_plaster damaged_plaster peeling_painted_wall worn_cracked_plaster",
+  "concrete": "concrete_floor_worn_001 concrete_wall_008 brushed_concrete rough_concrete concrete_tiles_02 concrete_slab_wall",
+  "asphalt": "asphalt_02 asphalt_04 worn_asphalt",
+  "paving": "cobblestone_floor_08 concrete_pavement pavement_02 herringbone_pavement patterned_cobblestone brick_pavement_02 red_brick_pavers",
+  "tile": "floor_tiles_06 large_floor_tiles_02 terrazzo_tiles marble_01 square_tiled_wall long_white_tiles marble_tiles interior_tiles checkered_pavement_tiles terracotta_floor_tiles",
+  "wood": "wood_table_001 wood_floor_worn dark_wood wood_table_worn oak_veneer_01 herringbone_parquet weathered_brown_planks wooden_garage_door plywood black_painted_planks wood_peeling_paint_weathered",
+  "metal": "rusty_painted_metal metal_plate worn_corrugated_iron painted_metal_shutter blue_metal_plate green_metal_rust rusty_metal_02",
+  "fabric": "velour_velvet fabric_pattern_05 fabric_pattern_07 rough_linen denim_fabric dirty_carpet poly_wool_herringbone brown_leather waffle_pique_cotton",
+  "ground": "dirt gravel_floor forest_ground_04 brown_mud_leaves_01 grass_path_2 leafy_grass coast_sand_01 red_laterite_soil_stones rocky_terrain_02",
+  "roof": "clay_roof_tiles_02 grey_roof_tiles_02 corrugated_iron_02",
+  "stone": "rock_wall_08 stone_block_wall castle_brick_07 large_sandstone_blocks"
+ },
+ "skies": {
+  "day": "kloofendal_48d_partly_cloudy_puresky wide_street_01",
+  "overcast": "kloofendal_overcast_puresky",
+  "sunset": "belfast_sunset_puresky the_sky_is_on_fire urban_street_04",
+  "dawn": "kiara_1_dawn",
+  "night": "cobblestone_street_night dikhololo_night shanghai_bund potsdamer_platz modern_buildings_night",
+  "interior": "lebombo brown_photostudio_02 comfy_cafe hotel_room machine_shop_02",
+  "studio": "studio_small_09 cinema_hall"
+ },
+ "parts": {
+  "exterior_aircon_unit": [
+   "exterior_aircon_unit",
+   "_rusted$"
+  ],
+  "fire_hydrant": [
+   "fire_hydrant",
+   "_aged$"
+  ],
+  "metal_trash_can": [
+   "metal_trash_can",
+   "_rust"
+  ],
+  "rollershutter_door": [
+   "rollershutter_door",
+   "door$"
+  ],
+  "rollershutter_window_01": [
+   "rollershutter_window_01",
+   "01 ?$"
+  ],
+  "flood_lights": [
+   "flood_lights",
+   "standing_double_a_"
+  ],
+  "mounted_fluorescent_lights": [
+   "mounted_fluorescent_lights",
+   "_a$"
+  ],
+  "vintage_suitcase": [
+   "vintage_suitcase",
+   "_02_"
+  ],
+  "pachira_aquatica_01": [
+   "pachira_aquatica_01",
+   "_d$"
+  ],
+  "fern_02": [
+   "fern_02",
+   "_a$"
+  ],
+  "shrub_03": [
+   "shrub_03",
+   "_a$"
+  ],
+  "anthurium_botany_01": [
+   "anthurium_botany_01",
+   "01_a$"
+  ],
+  "wooden_barrels_01": [
+   "wooden_barrels_01",
+   "barrel01$"
+  ],
+  "stone_01": [
+   "stone_01",
+   ""
+  ],
+  "electric_pole": [
+   "modular_electricity_poles",
+   "^preset_02"
+  ],
+  "bay_window_large": [
+   "modular_urban_apartments_facade",
+   "^(wall_window|window)_centered_large_01$",
+   "bay"
+  ],
+  "bay_window_double": [
+   "modular_urban_apartments_facade",
+   "^(wall_window|window)_centered_double_02$",
+   "bay"
+  ],
+  "bay_window_small": [
+   "modular_urban_apartments_facade",
+   "^(wall_window|window)_centered_small_03$",
+   "bay"
+  ],
+  "bay_wall": [
+   "modular_urban_apartments_facade",
+   "^wall_standard_standard_01$",
+   "bay"
+  ],
+  "bay_door": [
+   "modular_urban_apartments_facade",
+   "^(wall_door|door)_centered_large_01$",
+   "bay"
+  ],
+  "bay_crown": [
+   "modular_urban_apartments_facade",
+   "^crown_standard_standard_01$",
+   "bay"
+  ],
+  "bay_band": [
+   "modular_urban_apartments_facade",
+   "^dado_standard_standard_01$",
+   "bay"
+  ]
+ }
+}

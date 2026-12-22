@@ -288,10 +288,22 @@ Tools (import them like world.js):
   the shot, then at t, and sets the camera, the visible place, the sky, the focus and the
   transition effects, so don't set the camera yourself. `D.check(duration)` returns the problems
   (log it and fix until it is empty; the last shot must end at the duration).
+- `const L = await import('/reel3d/setlib.js')`: **the set library, and the first thing to reach for
+  when you build a place.** Scanned objects, photographed surfaces, real house fronts, leafy trees and
+  real skies in this style's bright colours (ids: `reel_helpers/set-library/SKILL.md`). `L.prop(g, id,
+  [x, y, z], {ry, s, h, tint})`, `L.row(g, L.FILL.shop, [x0, y, z], w, {max})` (things along a shelf),
+  `L.surface(id, {size, tint, wet, matte})` with `L.box`, `L.cyl`, `L.ground` (they lay it out at true
+  scale; use these instead of a bare `BoxGeometry`), `L.building(g, {x, z, bays, floors, tint, shop,
+  lit})`, `L.tree`, `L.grass`, `L.light`, `L.glow`. Things load in the background and are ready before
+  frame 1. One metre is `L.U` = 1.6 units. A plain-coloured box or floor is never final.
+- `kit.post({bloom: .35, threshold: .85, dof: true, aperture: .0009})` once at the start: glow, focus
+  that follows the shot, and soft contact shadows. Use it in every Reel with places.
+- Skies for places where lamps do the lighting: `street_night`, `lamplight` (rooms in the evening),
+  `indoor_day`. Use the `sky` each builder returns; `day`, `dusk` and `sunset` show real skies outdoors.
 - `const P = await import('/reel3d/places.js')`: ready toon places to dress and extend:
   `P.bedroom`, `P.office`, `P.shop`, `P.street`, `P.park` (each fills a place group and returns
-  `{stage, sky}`; a Buddy stands at `stage` with its centre 1.45 above it). Build other places the
-  same way, and give interiors `g.userData.bounds` so the camera stays inside the walls.
+  `{stage, sky}`; a Buddy stands at `stage` with its centre 1.45 above it). `P.room`, `P.curtain` build any other
+  interior. Build other places the same way, and give interiors `g.userData.bounds` so the camera stays inside the walls.
 - `reel3d/samples/cinematic-places/scene.js` shows the pattern.
 - **Opening and retention** (the cinematography helper's "The opening" and "The retention map"):
   the first shot arrives with an opener that lands in about a second (`C.director({opener})`,

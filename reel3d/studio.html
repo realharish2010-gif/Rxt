@@ -61,6 +61,7 @@
 <script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
 <script type="module">
 import * as kit from './kit.js';
+import {settled} from './setlib.js';
 const q = new URLSearchParams(location.search);
 window.boot = async () => {
   await kit.ready();
@@ -73,6 +74,7 @@ window.boot = async () => {
     sc = await mod.default(kit);
   }
   if (!(sc && sc.duration > 0 && typeof sc.frame === 'function')) throw new Error('a scene must return {duration, frame(t)}');
+  await settled();   // every scanned prop, texture and sky the scene asked for
   window.SCENE = sc;
   return {duration: sc.duration, bpm: sc.bpm || 120, events: sc.events || [], cover: sc.cover ?? .6, cuts: sc.cuts || [], music: sc.music || null};
 };

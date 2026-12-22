@@ -71,6 +71,11 @@ Keep `"set"` too: one line naming all the places (later Reels read it so they do
   and lighting), not a bare stage. Spend the detail where the camera looks.
 
 ### Production design: build a set, not a background
+**Start from the set library** (`reel_helpers/set-library/SKILL.md`, `import setlib as L`): scanned
+objects, photographed surfaces, whole streets, rooms, house fronts, trees and skies, already in your
+style's colours. A place made of plain boxes is not finished, in any style. Give the first place the
+richer set: the hook is judged on frame 1.
+
 Before you write a place's code, design it like a film's production designer, in the storyboard's
 place entry (`"what"`) and then in code:
 1. **Who lives or works here, and what happened here today?** Pick 5 to 8 specific things that say

@@ -36,6 +36,7 @@ fast and the same on every machine.
 - `bpy.ops.wm.read_factory_settings(use_empty=True)` at the top gives a clean start.
 
 ## Looking good
+- Never model what the set library already has (`import setlib as L`): it is faster and looks real. Hand-made parts get `L.surface(...)` materials, bevels and real thickness.
 - Text that must stay sharp (numbers, captions) is best rendered as its own layer without depth
   of field or motion blur, then laid over the frame (the style may already do this for you).
 - Use AgX (`scene.view_settings.view_transform = "AgX"`) for natural highlights; check the

@@ -14,4 +14,6 @@ Its whole playbook, look and story together, is `reel3d/DIRECTOR.md`, with the t
 until the Blender styles replace it.
 
 It is filmed like every other style (`reel_helpers/cinematography/SKILL.md`): several places and a
-real shot list, with the Three.js tools `reel3d/cine.js` and `reel3d/places.js` (see DIRECTOR.md).
+real shot list, with the Three.js tools `reel3d/cine.js` and `reel3d/places.js` (see DIRECTOR.md). Places are built from the set library
+(`reel3d/setlib.js`: scanned props, photographed surfaces, house fronts, trees and real skies in this
+style's bright colours), never from plain coloured boxes.

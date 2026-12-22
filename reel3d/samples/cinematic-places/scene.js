@@ -5,15 +5,16 @@ export default async function (kit) {
   const Wd = await import('/reel3d/world.js');
   const C = await import('/reel3d/cine.js');
   const P = await import('/reel3d/places.js');
+  kit.post({bloom: .35, threshold: .85, dof: true, aperture: .0009});   // the film finish: glow, focus, contact shadows
   const D = C.director({handheld: .3, opener: 'rush'});   // the first shot arrives with a controlled crash-in
   const hero = () => new Wd.Buddy({hat: 'beanie', seed: 3});   // the same buddy in every place
   const stand = (b, [x, y, z]) => b.g.position.set(x, y + 1.45, z);   // its centre sits 1.45 above its feet
 
-  const home = D.place('home', {sky: 'night'}); const h = P.bedroom(home);
+  const home = D.place('home', {sky: 'lamplight'}); const h = P.bedroom(home);
   const b1 = hero(); stand(b1, h.stage); b1.g.rotation.y = .3; home.add(b1.g);
-  const road = D.place('street', {sky: 'night'}); const s = P.street(road);
+  const road = D.place('street', {sky: 'street_night'}); const s = P.street(road);
   const b2 = hero(); stand(b2, s.stage); road.add(b2.g);
-  const store = D.place('shop', {sky: 'dusk'}); const k = P.shop(store);
+  const store = D.place('shop', {sky: 'lamplight'}); const k = P.shop(store);
   const b3 = hero(); stand(b3, k.stage); b3.g.rotation.y = -.25; store.add(b3.g);
 
   D.shot(0, 3, 'home', b1.g, {size: 'wide', angle: 'high', move: 'dolly_in'});
