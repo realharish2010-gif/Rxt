@@ -15,6 +15,8 @@ non-followers, profile link taps, interactions. Follows/unfollows need 100+ foll
 import datetime as dt
 import os
 
+import requests
+
 import learning  # Graph API helpers and error handling, shared with the older loop
 
 from . import content, store
@@ -257,6 +259,9 @@ def run():
             note = "Instagram is limiting API calls; collection paused for 6 hours. Instagram said: " + note
         elif e.permission:
             note = "Instagram refused the request (IG_TOKEN needs instagram_manage_insights). Instagram said: " + note
+        print("::warning::" + note)
+    except requests.RequestException as e:  # no answer at all (never print it: the address holds the token)
+        ok, note = False, f"Instagram could not be reached ({type(e).__name__}); the rest waits for the next run"
         print("::warning::" + note)
     finally:  # whatever was read before a stop is kept
         store.save(FILE, snaps)

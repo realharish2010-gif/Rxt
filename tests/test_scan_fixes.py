@@ -10,6 +10,8 @@ import time
 import unittest
 from unittest import mock
 
+import requests
+
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
 
 import learning  # noqa: E402
@@ -406,6 +408,37 @@ class WeeklyAfterSwitchTest(unittest.TestCase):
         self.assertEqual(week["posts"], 2)
         self.assertNotIn("old post", text)
         self.assertIn("**3 slots had no post:** 19 Dec evening, 20 Dec midday, 20 Dec evening", text)
+
+
+class NoAnswerTest(unittest.TestCase):
+    """Bug 24: when Instagram gives no answer, the run keeps what it read and carries on, token unseen."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.dir = pathlib.Path(self.tmp.name)
+        self.error = requests.ConnectTimeout("https://graph/x?access_token=SECRET")
+        for p in (mock.patch.dict(os.environ, {"IG_USER_ID": "u", "IG_TOKEN": "SECRET"}),
+                  mock.patch.object(learning, "graph_get", side_effect=self.error),
+                  mock.patch.object(learning, "DIR", self.dir), mock.patch.object(learning, "STORE", self.dir / "posts.json"),
+                  mock.patch.object(store, "DIR", self.dir / "intel"),
+                  mock.patch.object(content, "sync", return_value={"posts": {"a": {"hook": "h"}}})):
+            p.start()
+            self.addCleanup(p.stop)
+
+    def test_learning_still_saves_and_reports(self):
+        with mock.patch.object(learning, "write_report") as report:
+            learning.sync()
+        self.assertTrue((self.dir / "posts.json").exists())
+        self.assertIn("ConnectTimeout", report.call_args[0][1])
+        self.assertNotIn("SECRET", report.call_args[0][1])
+
+    def test_collection_saves_what_it_has(self):
+        collect.run()
+        self.assertEqual(store.load(content.FILE)["posts"]["a"]["hook"], "h")
+        note = json.dumps(store.load("freshness.json"))
+        self.assertIn("ConnectTimeout", note)
+        self.assertNotIn("SECRET", note)
 
 
 if __name__ == "__main__":

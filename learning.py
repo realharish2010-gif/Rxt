@@ -301,6 +301,9 @@ def sync(classify=None):
         else:
             status = f"Instagram API error: {e}"
         print("::warning::" + status)
+    except requests.RequestException as e:  # no answer at all (never print it: the address holds the token)
+        status = f"Instagram could not be reached ({type(e).__name__}); what is missing is measured on the next run"
+        print("::warning::" + status)
 
     if classify:
         tag_missing(store, classify)
