@@ -1,15 +1,15 @@
-"""Inked Cutout Diorama kit: stylised bevelled miniature worlds, flat inked 2D cutout characters
-standing in them, detailed vehicles, and the 3D effects (tyre smoke, skid marks, gravel, dust).
+"""Inked Cutout Diorama kit, the Realistic look: a real place filmed with a real camera, and people who are printed,
+layered paper cutouts standing in it.
 
-    import inked
-    inked.look()                                    # grade, bloom, caption finish
+    import inked, photo, village as V
+    import setlib as L
+    inked.look(warmth=0.17)                         # the camera (photo.look) and the captions
     kind = inked.opening()                          # "vehicle" or "run": this Reel's opening (50/50)
-    inked.sky("day"); inked.sun("day"); inked.ground("dirt")
-    inked.house(...), inked.tree(...), inked.lantern(...), inked.sign(...).text("...")
+    ...build each place with photo / setlib / village / nyc (real things, one sun, real air)...
     c = inked.Cutout("ravi", loc, look=dict(hair="quiff", outfit="jacket", outfit_col="#2C3C70"))
     c.face(1, eyes="smug", mouth="smirk"); c.gesture(10, "finger", "left"); c.talk(10, 40)
-    c.run(1, 45, to=(4, 0)); inked.run_gravel(c, 1, 45)
-    car = inked.Roadster(paint="#9E1B2B"); car.skid_in(1, 40, start=(-9, -1), stop=(0, 0), yaw0=0, yaw1=28)
+    c.run(1, 45, to=(4, 0)); inked.run_gravel(c, 1, 45); c.hold(phone, "left")
+    car = inked.Roadster(paint_col="9E1B2B"); car.skid_in(1, 40, start=(-9, -1), stop=(0, 0), yaw0=0, yaw1=28)
     c.ride(car); ...
     inked.ready(FRAMES); D.finish(); inked.finish(D, FRAMES)   # cutouts keyed, filmed, face every camera
 
@@ -19,24 +19,15 @@ import os, math, random, zlib, json, tempfile
 import bpy, bmesh
 import numpy as np
 from mathutils import Vector, Matrix, Euler
-import kit, render
+import kit, render, photo
 import cutout as CUT
-import setlib as SL                    # scanned objects and photographed surfaces, repainted by hand for this style
+import paper
+import setlib as SL                    # scanned objects and photographed surfaces
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ASSETS = os.path.join(HERE, "..", "assets")
 SERIF = os.path.join(ASSETS, "PlayfairDisplay-ExtraBold.ttf")
 FPS = 30
-
-# times of day: key colour, key strength, key elevation, sky top, sky horizon, world strength,
-# haze, character tint, head shade
-TIMES = {
-    "day":    dict(key="FFE3B8", power=3.6, elev=48, top="4F91CC", hor="B8C8DA", world=1.0, haze="C4BABF", tint="FFF8EE", shade="day"),
-    "sunset": dict(key="FFB070", power=3.2, elev=10, top="F6BC73", hor="F9E599", world=0.9, haze="E9B98C", tint="FFD9B0", shade="day"),
-    "night":  dict(key="9FB4FF", power=0.5, elev=40, top="161D4A", hor="1B2B81", world=0.35, haze="1B2B81", tint="A8B4E0", shade="night"),
-    "interior_warm": dict(key="FFD8A0", power=2.2, elev=30, top="722B2C", hor="561B26", world=0.25, haze="561B26", tint="FFD8A0", shade="day"),
-    "interior_cool": dict(key="CFE0FF", power=2.0, elev=35, top="1D255A", hor="1D255A", world=0.3, haze="1D255A", tint="A8B4E0", shade="night"),
-}
 
 
 def lin(h):
@@ -68,36 +59,12 @@ def opening():
 
 
 # ------------------------------------------------------------------ look
-def look(samples=20):
-    """Grade (lifted blue-violet shadows, cream-gold highlights, soft vignette), bloom on practicals,
-    no grain; captions with a 3 px black outline and a soft drop shadow, never graded."""
-    S = bpy.context.scene
-    S.view_settings.view_transform = "AgX"
-    try:
-        S.view_settings.look = "AgX - Base Contrast"
-    except TypeError:
-        pass
-    c = S.cycles
-    c.samples = samples; c.adaptive_threshold = 0.02
-    c.diffuse_bounces = 2; c.glossy_bounces = 1; c.transmission_bounces = 2; c.volume_bounces = 0
-    c.sample_clamp_indirect = 5.0
-    S.render.motion_blur_shutter = 0.4
-    lift = np.array([0x3A, 0x40, 0x70], np.float32) / 255
-    gain = np.array([0xFF, 0xF4, 0xE4], np.float32) / 255
-
-    def grade(a):
-        rgb = a[..., :3]
-        lum = (rgb @ np.array([0.2126, 0.7152, 0.0722], np.float32))[..., None]
-        sh = np.clip(1 - lum * 2.2, 0, 1)
-        rgb = rgb + sh * lift * 0.16                                  # never pure black: violet-blue floor
-        hi = np.clip((lum - 0.55) / 0.45, 0, 1)
-        rgb = rgb * (1 - hi * 0.06) + hi * 0.06 * gain                # highlights roll into cream
-        h, w = rgb.shape[:2]
-        yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
-        r = np.sqrt(((xx - w / 2) / (w / 2)) ** 2 + ((yy - h / 2) / (h / 2)) ** 2) / math.sqrt(2)
-        rgb = rgb * (1 - 0.18 * np.clip((r - 0.35) / 0.65, 0, 1) ** 1.6)[..., None]
-        out = a.copy(); out[..., :3] = np.clip(rgb, 0, 1)
-        return out
+def look(warmth=0.15, contrast=1.15, samples=None, **kw):
+    """The camera of photo.look (true light, eight bounces, lens glare, a photographic tone curve), focus that stays deep,
+    and this style's captions: a 3 px black outline and a soft drop shadow, never graded."""
+    photo.look(warmth=warmth, contrast=contrast, samples=samples, face=0.0, **kw)
+    photo.CAM["meter"] = 0.8                                     # printed board and lime walls in the sun: a lighter picture than the other photo-real styles
+    render.SURFACE.update(wear=1.0)                              # real things are worn (render.py's profile for this name is the Cartoonised look's clean model)
 
     def composite(base, top):
         """Captions: 3 px black outline (in the text layer) + black drop shadow 3 px down,
@@ -112,11 +79,10 @@ def look(samples=20):
         out[..., 3] = 1
         return out
 
-    render.GRADE, render.FINISH = grade, None
     render.composite = composite
 
 
-# ------------------------------------------------------------------ materials (section 5)
+# ------------------------------------------------------------------ materials for hand-made pieces
 def _noise_mat(name, col, rough, metal=0.0, var=0.06, scale=3.0, coat=0.0, emit=None, estr=0.0,
                sss=0.0, trans=0.0):
     if name in bpy.data.materials:
@@ -161,10 +127,21 @@ def brick(col="B5653F"):           return SL.surface("red_brick_03", 1.4, tint=c
 def foliage(col="5E9A3E"):         return _noise_mat(f"leaf_{col}", col, 0.65, var=0.12, scale=2.5, sss=0.15)
 def fabric(col="B5283A"):          return SL.surface("rough_linen", 0.7, tint=col.lstrip("#"), relief=2.0, sheen=0.5, coords="object", name=f"fab_{col}")
 def gold():                        return _noise_mat("gold", "E7BB83", 0.3, metal=1.0, var=0.03)
-def chrome():                      return _noise_mat("chrome", "ECECF2", 0.1, metal=1.0, var=0.0)
+def chrome():                      return _noise_mat("chrome", "D9DADF", 0.12, metal=1.0, var=0.05)
 def ceramic(col="F6F2EA"):         return _noise_mat(f"ceramic_{col}", col, 0.2, var=0.02, coat=0.5)
 def rubber():                      return _noise_mat("rubber", "1E1B1E", 0.75, var=0.0)
-def car_paint(col):                return _noise_mat(f"carpaint_{col}", col, 0.32, metal=0.15, var=0.0, coat=1.0)
+def car_paint(col):
+    """Old enamel under clear lacquer: slightly wavy, dusty towards the ground."""
+    name = f"carpaint_{col}"
+    if name in bpy.data.materials:
+        return bpy.data.materials[name]
+    m = _noise_mat(name, col, 0.38, metal=0.1, var=0.03, scale=1.2, coat=1.0); nt = m.node_tree; N, C = nt.nodes, nt.links.new; b = N["Principled BSDF"]; b.inputs["Coat Roughness"].default_value = 0.06
+    g = N.new("ShaderNodeNewGeometry"); sp = N.new("ShaderNodeSeparateXYZ"); C(g.outputs["Position"], sp.inputs[0]); z = N.new("ShaderNodeTexNoise"); z.inputs["Scale"].default_value = 6; z.inputs["Detail"].default_value = 6; C(g.outputs["Position"], z.inputs["Vector"])
+    lo = N.new("ShaderNodeMapRange"); lo.inputs["From Min"].default_value = 0.25; lo.inputs["From Max"].default_value = 0.85; lo.inputs["To Min"].default_value = 0.75; lo.inputs["To Max"].default_value = 0.05; C(sp.outputs["Z"], lo.inputs["Value"]); mu = N.new("ShaderNodeMath"); mu.operation = "MULTIPLY"; C(lo.outputs[0], mu.inputs[0]); C(z.outputs["Fac"], mu.inputs[1])
+    old = next(l for l in nt.links if l.to_socket == b.inputs["Base Color"]).from_socket; mx = N.new("ShaderNodeMix"); mx.data_type = "RGBA"; C(mu.outputs[0], mx.inputs["Factor"]); C(old, mx.inputs["A"]); mx.inputs["B"].default_value = lin("9A8A74"); C(mx.outputs["Result"], b.inputs["Base Color"])
+    cw = N.new("ShaderNodeMath"); cw.operation = "SUBTRACT"; cw.inputs[0].default_value = 1.0; C(mu.outputs[0], cw.inputs[1]); C(cw.outputs[0], b.inputs["Coat Weight"])
+    w = N.new("ShaderNodeTexNoise"); w.inputs["Scale"].default_value = 9; w.inputs["Detail"].default_value = 2; C(g.outputs["Position"], w.inputs["Vector"]); bp = N.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = 0.12; bp.inputs["Distance"].default_value = 0.01; C(w.outputs["Fac"], bp.inputs["Height"]); C(bp.outputs[0], b.inputs["Coat Normal"])
+    return m
 def glass_glow(col="FFD58A", strength=2.5):
     return _noise_mat(f"glassglow_{col}_{strength}", col, 0.1, var=0.02, emit=col, estr=strength)
 def glass():                       return _noise_mat("glass", "DDE6EE", 0.03, var=0.0, trans=1.0)
@@ -222,141 +199,7 @@ class _Collect:
         self.objs = [o for o in bpy.data.objects if o not in self.before]
         return False
 
-
-# ------------------------------------------------------------------ world: sky, sun, ground
-def sky(time="day", top=None, horizon=None, strength=None, haze=1.0):
-    """Vertical gradient sky (section 2.7) for this place, plus its aerial-haze colour."""
-    T = TIMES[time]
-    w = bpy.data.worlds.new(f"sky_{time}"); bpy.context.scene.world = w; w.use_nodes = True
-    nt = w.node_tree; N = nt.nodes
-    tc = N.new("ShaderNodeTexCoord"); sp = N.new("ShaderNodeSeparateXYZ")
-    nt.links.new(tc.outputs["Generated"], sp.inputs[0])
-    rp = N.new("ShaderNodeValToRGB")
-    rp.color_ramp.elements[0].color = lin(horizon or T["hor"]); rp.color_ramp.elements[0].position = 0.0
-    rp.color_ramp.elements[1].color = lin(top or T["top"]); rp.color_ramp.elements[1].position = 0.55
-    nt.links.new(sp.outputs["Z"], rp.inputs["Fac"])
-    nt.links.new(rp.outputs["Color"], N["Background"].inputs["Color"])
-    N["Background"].inputs["Strength"].default_value = T["world"] if strength is None else strength
-    render.fog_world(w, lin(T["haze"]), haze)
-    return w
-
-
-def sun(time="day", az=-52.0, elev=None, power=None, angle=5.0):
-    """The key light: a soft sun (3-6 deg) from frame left or right. az: degrees round Z."""
-    T = TIMES[time]
-    e = T["elev"] if elev is None else elev
-    bpy.ops.object.light_add(type="SUN", rotation=(math.radians(90 - e), 0, math.radians(az)))
-    L = bpy.context.object.data
-    L.energy = T["power"] if power is None else power
-    L.color = lin(T["key"])[:3]; L.angle = math.radians(angle)
-    return bpy.context.object
-
-
-def rim(loc, target, power=220, col="FFB070", size=2.5):
-    bpy.ops.object.light_add(type="AREA", location=loc)
-    o = bpy.context.object; o.data.energy = power; o.data.size = size; o.data.color = lin(col)[:3]
-    o.rotation_euler = (Vector(target) - Vector(loc)).to_track_quat("-Z", "Y").to_euler()
-    return o
-
-
-def ground(kind="dirt", size=200, loc=(0, 10, 0), cols=None):
-    """Warm, mid-value, low-detail ground: dirt (default, #C48C59 / #9C5D40), pavement, floor, carpet."""
-    pal = {"dirt": ("dirt", 3.0, "C08A58"), "pavement": ("cobblestone_floor_08", 1.5, "BFA07E"), "floor": ("herringbone_parquet", 2.2, "9A6444"),
-           "carpet": ("fabric_pattern_05", 1.6, "8A3040"), "grass": ("grass_path_2", 3.2, "79A64A"), "tiles": ("terracotta_floor_tiles", 2.0, "C27A50"),
-           "sand": ("coast_sand_01", 3.0, "E2C08A"), "bricks": ("red_brick_pavers", 2.2, "B5714C")}
-    sid, sz, col = pal.get(kind, pal["dirt"])
-    if cols:
-        col = cols[-1].lstrip("#")
-    m = SL.surface(sid, sz, tint=col, keep=0.35, relief=2.2, name=f"ground_{kind}_{col}")
-    bpy.ops.mesh.primitive_plane_add(size=size, location=loc)
-    g = bpy.context.object; g.name = "ground"; g.data.materials.append(m)
-    return g
-
-
-def verge(area, keep=(), seed=1, flowers=True):
-    """Living edges for a place: tufts of grass, small stones, fallen leaves and wild flowers over
-    area=(x0, x1, y0, y1), leaving the keep spots [(x, y, r)] and the middle ground open."""
-    rng = random.Random(seed); x0, x1, y0, y1 = area
-    spots = []
-    for _ in range(int((x1 - x0) * (y1 - y0) * 1.1)):
-        x, y = rng.uniform(x0, x1), rng.uniform(y0, y1)
-        if all(math.hypot(x - a, y - b) > r for a, b, r in keep):
-            spots.append((x, y, rng.uniform(0.10, 0.3)))
-    for k, (x, y, r) in enumerate(spots):
-        SL.grass((x - r, x + r, y - r, y + r), density=900, h=rng.uniform(0.09, 0.2), col=rng.choice(["7DB24C", "5E9A3E", "94B052"]), seed=seed + k)
-        if flowers and rng.random() < 0.35:
-            c = paint(rng.choice(["F2C84B", "E8637A", "F6F2EA", "8E7CD8"]))
-            for _ in range(rng.randint(2, 5)):
-                ball((x + rng.uniform(-r, r), y + rng.uniform(-r, r), rng.uniform(0.12, 0.24)), 0.028, c, scale=(1, 1, 0.6), sub=2)
-    st = stone("A8968A")
-    for _ in range(len(spots) // 2 + 2):
-        x, y = rng.uniform(x0, x1), rng.uniform(y0, y1)
-        if all(math.hypot(x - a, y - b) > r for a, b, r in keep):
-            box((x, y, 0.03), (rng.uniform(.1, .3), rng.uniform(.1, .24), rng.uniform(.06, .16)), st, rz=rng.uniform(0, 3), bevel=0.35, seg=3)
-    SL.dry_leaves(area, int((x1 - x0) * (y1 - y0) * 7), seed, col="C98A3A")
-
-
-def pebbles(area=(-3.5, 3.5, -2.5, 4.0), n=160, seed=7):
-    """Sparse 1-3 cm dark pebbles in the sharp zone (linked copies: cheap)."""
-    rng = random.Random(seed)
-    src = ball((0, 0, -5), 0.02, _noise_mat("pebble", "4A3A34", 0.8, var=0.1), sub=2)
-    out = []
-    for _ in range(n):
-        o = kit.instance(src, (rng.uniform(area[0], area[1]), rng.uniform(area[2], area[3]), 0.004))
-        s = rng.uniform(0.5, 1.6); o.scale = (s, s * rng.uniform(0.7, 1.2), s * 0.5)
-        out.append(o)
-    return out
-
-
-def clouds(time="day", spots=((-30, 80, 30, 1.0), (10, 80, 36, 1.3), (40, 80, 26, 0.9)), seed=3):
-    """Big soft cumulus, cream on top, lavender-grey underneath (coral bands at sunset)."""
-    rng = random.Random(seed)
-    top, under = {"day": ("F6E9D8", "969CAE"), "sunset": ("FBD9B0", "D57E61"), "night": ("3A4270", "1B2050")}.get(time, ("F6E9D8", "969CAE"))
-    m = bpy.data.materials.new(f"glow_cloud_{time}"); m.use_nodes = True
-    nt = m.node_tree; N = nt.nodes
-    N.remove(N["Principled BSDF"])
-    tc = N.new("ShaderNodeTexCoord"); sp = N.new("ShaderNodeSeparateXYZ")
-    nt.links.new(tc.outputs["Generated"], sp.inputs[0])
-    rp = N.new("ShaderNodeValToRGB")
-    rp.color_ramp.elements[0].color = lin(under); rp.color_ramp.elements[0].position = 0.25
-    rp.color_ramp.elements[1].color = lin(top); rp.color_ramp.elements[1].position = 0.7
-    nt.links.new(sp.outputs["Z"], rp.inputs["Fac"])
-    em = N.new("ShaderNodeEmission"); em.inputs["Strength"].default_value = 1.0
-    nt.links.new(rp.outputs["Color"], em.inputs["Color"])
-    nt.links.new(em.outputs[0], N["Material Output"].inputs["Surface"])
-    out = []
-    for (cx, cy, cz, s) in spots:
-        for _ in range(30):                                   # big soft cores, then smaller billows piled on top
-            u = rng.uniform(-1, 1); lift = (1 - u * u)
-            out.append(ball((cx + u * 12 * s, cy + rng.uniform(-3, 3) * s, cz + rng.uniform(-1, 1 + 6 * lift) * s),
-                            rng.uniform(1.6, 3.2 + 2.6 * lift) * s, m, scale=(1.15, 0.6, 0.85)))
-    return out
-
-
 # ------------------------------------------------------------------ set pieces
-def hills(y=34.0, width=120, time="day", rows=3, seed=4):
-    """What lies beyond every exterior: soft rolling hills in rows, each paler and bluer, with painted
-    fields, hedges, little trees and tiny far houses. Never leave a bare horizon."""
-    rng = random.Random(seed); hz = TIMES[time]["haze"]
-    tones = ["7FA650", "8FAE72", "A3B79A", "B3BFB8"]
-    if time == "night":
-        tones = ["26345C", "2A3868", "2E3D74", "32427E"]
-    elif time == "sunset":
-        tones = ["A88A48", "BB9058", "CC9C70", "DBAA86"]
-    far = lambda c: _noise_mat(f"far_{c}", c, 0.8, var=0.14, scale=1.2)      # no light inside the leaves: too far to see, slow to draw
-    for r in range(rows):
-        yy = y + r * 16; m = far(tones[r]) if r else SL.surface("grass_path_2", 7.0, tint=tones[0], relief=1.0, coords="object", name=f"hill_{time}")
-        for k in range(int(width / 14) + 1):
-            cx = -width / 2 + k * 14 + rng.uniform(-4, 4); hh = rng.uniform(2.6, 5.2) * (1 + r * 0.75)
-            ball((cx, yy + rng.uniform(-3, 3), -0.6), 1.0, m, scale=(rng.uniform(10, 16), 8, hh), sub=4)
-            for _ in range(5 if r == 0 else 3):
-                u = rng.uniform(-0.75, 0.75); tx = cx + u * 11; tz = -0.6 + hh * math.sqrt(max(0.05, 1 - u * u)) - 0.25
-                c = far("5E8A3E" if time == "day" else tones[r]); s_ = rng.uniform(0.5, 1.1)
-                ball((tx, yy - 0.5, tz + s_ * 0.8), s_, c, scale=(1, 1, rng.uniform(1.0, 1.7)), sub=2)
-            if r == 0 and rng.random() < 0.6:
-                house(cx + rng.uniform(-3, 3), yy - 7.5, 2.4, 2.0, 2.0, wall="F2E6C8", detail=False, night=time == "night")
-
-
 def barrel(loc=(0, 0, 0), r=1.4, w=2.4, col="8A5230"):
     """A big wooden barrel lying on its side along y: separate bulging staves, iron hoops with rivets, a
     planked head and a bung. Returns its pivot (centre): keyframe location and rotation_euler.y to roll it."""
@@ -378,165 +221,6 @@ def barrel(loc=(0, 0, 0), r=1.4, w=2.4, col="8A5230"):
             for k in range(-3, 4):
                 hh = 2 * math.sqrt(max(0.02, (r * 0.8) ** 2 - (k * r * 0.23) ** 2)); box((k * r * 0.23, s * w * 0.45, 0), (r * 0.225, 0.06, hh), tones[k % 3], bevel=0.12, seg=2)
     return pivot(c.objs, loc, 0)
-
-
-def _roof(w, d, h, col, kind="gable"):
-    """A roof of separate, slightly crooked clay tiles, with ridge tiles and a timber eave."""
-    rng = random.Random(int(w * 100 + h * 10)); rise = 0.62 * d / 2 + 0.25; run = d / 2 + 0.3; a = math.atan2(rise, run); ln = math.hypot(rise, run)
-    bm = bmesh.new(); cols = [paint(col, 0.7), paint(col[:4] + ("20" if col[4:] > "80" else "48"), 0.7), dark_wood("7A4630")]
-    nx, ny = max(4, int(w / 0.26)), max(4, int(ln / 0.24))
-    for side in (-1, 1):
-        for j in range(ny):
-            for i in range(nx + 1):
-                x = -w / 2 - 0.15 + (i + (0.5 if j % 2 else 0)) * (w + 0.3) / nx; t = (j + 0.5) / ny
-                if x > w / 2 + 0.2:
-                    continue
-                p = Vector((x, d / 2 + side * (run - t * run), h + t * rise + 0.05 + rng.uniform(0, 0.012)))
-                M = Matrix.LocRotScale(p, Euler(((a - 0.09) * -side, rng.uniform(-0.05, 0.05), rng.uniform(-0.03, 0.03))).to_quaternion(), Vector(((w + 0.3) / nx * 0.96, 0.33, 0.045)))
-                g = bmesh.ops.create_cube(bm, size=1, matrix=M); k = 1 if rng.random() < 0.3 else 0
-                for f in {f for v in g["verts"] for f in v.link_faces}:
-                    f.material_index = k
-    me = bpy.data.meshes.new("roof"); bm.to_mesh(me); bm.free()
-    o = bpy.data.objects.new("roof", me); bpy.context.scene.collection.objects.link(o)
-    for m in cols[:2]:
-        me.materials.append(m)
-    md = o.modifiers.new("bev", "BEVEL"); md.width = 0.012; md.segments = 2
-    for i in range(nx):
-        cyl((-w / 2 + (i + 0.5) * w / nx, d / 2, h + rise + 0.07), 0.085, w / nx * 1.06, cols[0], verts=12, rot=(0, math.pi / 2, 0), bevel=0.15)
-    box((0, -0.22, h + 0.02), (w + 0.36, 0.09, 0.12), cols[2], bevel=0.2)
-    n = max(3, int(w / 0.5))
-    for i in range(n):                                               # rafter tails
-        box((-w / 2 + (i + 0.5) * w / n, -0.12, h - 0.06), (0.09, 0.34, 0.1), cols[2], bevel=0.2)
-    for s in (-1, 1):                                                # gable ends
-        bm = bmesh.new(); v = [bm.verts.new((s * w / 2, y, z)) for y, z in ((0, h), (d, h), (d / 2, h + rise - 0.03))]; bm.faces.new(v)
-        me = bpy.data.meshes.new("gable"); bm.to_mesh(me); bm.free(); g = bpy.data.objects.new("gable", me); bpy.context.scene.collection.objects.link(g); me.materials.append(cols[2])
-    return rise
-
-
-def house(x, y, w=3.6, h=4.2, d=3.0, wall="EEDDBB", trim="722B2C", accent="B5283A", rz=0.0,
-          door=True, awning=False, awning_b="F3E7D0", night=False, detail=True):
-    """A richly made miniature house front (one dominant local colour + cream), built facing -y then
-    turned by rz round its own front-centre (x, y): painted plaster on a course of real stones, corner
-    quoins, a roof of separate crooked tiles, a chimney, panelled door with steps, windows with slatted
-    shutters, curtains and a lit room, flower boxes full of leaves and blooms, a wall lantern, a
-    drainpipe. Windows glow warmer at night. detail=False: a cheaper copy for far away."""
-    wall, trim, accent = wall.lstrip("#"), trim.lstrip("#"), accent.lstrip("#"); rng = random.Random(int(x * 37 + y * 91 + w * 13))
-    with _Collect() as c:
-        P = plaster(wall); T = dark_wood(trim); A = dark_wood(accent); CR = paint("F6E9D8", 0.6)
-        G = glass_glow("FFD58A", 5.0 if night else 1.6)
-        box((0, d / 2, h / 2), (w, d, h), P, bevel=0.02)
-        _roof(w, d, h, "B5583A" if accent != "1F3A6B" else "5A6E9A")
-        if detail:
-            tones = [stone("B8A592"), stone("A08C7C"), stone("C9B8A0")]
-            px = -w / 2
-            while px < w / 2 - 0.1:                                 # the stone course
-                bw = min(rng.uniform(0.28, 0.5), w / 2 - px)
-                box((px + bw / 2, -0.05, 0.15), (bw - 0.02, 0.16, 0.29), rng.choice(tones), bevel=0.14); px += bw
-            px = -w / 2 - 0.12
-            while px < w / 2:
-                bw = min(rng.uniform(0.28, 0.5), w / 2 + 0.05 - px)
-                box((px + bw / 2, -0.04, 0.42), (bw - 0.02, 0.13, 0.22), rng.choice(tones), bevel=0.14); px += bw
-            for s in (-1, 1):                                        # quoins up the corners
-                for k in range(int((h - 0.7) / 0.32)):
-                    box((s * (w / 2 - (0.13 if k % 2 else 0.09)), -0.03, 0.72 + k * 0.32), (0.3 if k % 2 else 0.22, 0.1, 0.28), rng.choice(tones), bevel=0.14)
-            for _ in range(3):                                       # patches where bricks show through
-                bx, bz = rng.uniform(-w / 2 + 0.6, w / 2 - 0.6), rng.uniform(1.0, h - 0.5)
-                for q in range(4):
-                    box((bx + (q % 2) * 0.2 + (0.08 if q > 1 else 0), -0.008, bz + (q // 2) * 0.09), (0.18, 0.03, 0.075), brick(), bevel=0.15, seg=2)
-            cx = rng.choice((-1, 1)) * w * 0.28
-            box((cx, d * 0.7, h + 0.95), (0.5, 0.5, 1.5), brick(), bevel=0.03); box((cx, d * 0.7, h + 1.72), (0.62, 0.62, 0.12), tones[0], bevel=0.2)
-            for s in (-0.11, 0.11):
-                cyl((cx + s, d * 0.7, h + 1.9), 0.08, 0.26, paint("B5653F"), verts=14)
-            cyl((w / 2 - 0.36, -0.1, h / 2), 0.045, h, T, verts=12, bevel=0.0)                    # drainpipe
-        else:
-            box((0, -0.04, 0.25), (w + 0.05, 0.12, 0.5), T, bevel=0.1)
-        nwin = max(1, int(w // 1.6)); wz = min(h * 0.62, h - 1.0) + 0.1
-        for k in range(nwin):
-            wx = -w / 2 + (k + 0.5) * w / nwin
-            box((wx, -0.05, wz), (0.95, 0.16, 1.25), CR, bevel=0.12)
-            box((wx, -0.10, wz), (0.76, 0.08, 1.06), G, bevel=0.05)
-            for s in (-1, 1):                                        # curtains drawn back inside the glass
-                box((wx + s * 0.29, -0.142, wz + 0.02), (0.16, 0.012, 1.0), fabric("F3E7D0"), bevel=0.4)
-            box((wx, -0.16, wz), (0.05, 0.05, 1.06), CR, bevel=0.3); box((wx, -0.16, wz + 0.16), (0.76, 0.05, 0.05), CR, bevel=0.3)
-            box((wx, -0.13, wz + 0.68), (1.12, 0.22, 0.1), T, bevel=0.25)
-            for s in (-1, 1):                                        # shutters
-                box((wx + s * 0.70, -0.09, wz), (0.40, 0.05, 1.2), A, bevel=0.2)
-                if detail:
-                    for q in range(8):
-                        box((wx + s * 0.70, -0.13, wz - 0.48 + q * 0.137), (0.30, 0.02, 0.1), A, bevel=0.25, seg=2, rot=(-0.35, 0, 0))
-            box((wx, -0.24, wz - 0.72), (1.14, 0.3, 0.2), T, bevel=0.15)                         # flower box
-            if detail:
-                SL.bush((wx - 0.28, -0.27, wz - 0.62), 0.22, "5E9A3E", seed=k + 1, leaves=260); SL.bush((wx + 0.26, -0.27, wz - 0.62), 0.24, "7DB24C", seed=k + 9, leaves=260)
-                fl = paint(rng.choice(["E8637A", "F2C84B", "F6F2EA", "D8455A"]))
-                for _ in range(14):
-                    ball((wx + rng.uniform(-0.5, 0.5), -0.36 - rng.uniform(-0.1, 0.1), wz - 0.55 + rng.uniform(-0.04, 0.2)), 0.035, fl, scale=(1, 1, 0.8), sub=2)
-        if door:
-            dx = w * 0.2 if nwin < 2 else 0.0
-            box((dx, -0.06, 1.12), (1.26, 0.14, 2.24), CR, bevel=0.06); box((dx, -0.10, 1.10), (1.02, 0.12, 2.1), A, bevel=0.05)
-            for s in (-1, 1):                                        # raised panels, a small lit pane on top
-                box((dx + s * 0.24, -0.165, 0.58), (0.36, 0.03, 0.72), A, bevel=0.35); box((dx + s * 0.24, -0.165, 1.36), (0.36, 0.03, 0.62), A, bevel=0.35)
-                box((dx + s * 0.24, -0.165, 1.9), (0.34, 0.02, 0.24), G, bevel=0.2)
-            box((dx, -0.1, 2.32), (1.5, 0.3, 0.14), T, bevel=0.25); ball((dx + 0.42, -0.2, 1.0), 0.05, gold(), sub=2); torus((dx, -0.18, 1.5), 0.07, 0.014, gold(), rot=(math.pi / 2, 0, 0), maj=24)
-            box((dx, -0.32, 0.07), (1.5, 0.5, 0.14), stone("C9B8A0"), bevel=0.12); box((dx, -0.55, 0.035), (1.7, 0.5, 0.07), stone("B8A592"), bevel=0.12)
-            if detail:                                               # a wall lantern beside the door
-                lx = dx + 0.92
-                box((lx, -0.16, 1.98), (0.04, 0.24, 0.04), T, bevel=0.2); box((lx, -0.28, 1.84), (0.15, 0.15, 0.22), glass_glow("FFC870", 7.0 if night else 3.0), bevel=0.15); box((lx, -0.28, 1.98), (0.21, 0.21, 0.05), gold(), bevel=0.3)
-        if awning:
-            n = 8
-            for k in range(n):
-                sx = -w / 2 + 0.2 + (k + 0.5) * (w - 0.4) / n; f = fabric(accent if k % 2 == 0 else awning_b)
-                box((sx, -0.62, 2.68), ((w - 0.4) / n * 1.01, 1.25, 0.05), f, bevel=0.3, rot=(0.38, 0, 0))
-                box((sx, -1.2, 2.35), ((w - 0.4) / n * 0.98, 0.03, 0.26), f, bevel=0.45)          # scalloped edge
-            for s in (-1, 1):
-                cyl((s * (w / 2 - 0.25), -1.1, 1.2), 0.03, 2.3, gold(), verts=10, bevel=0.0)
-    return pivot(c.objs, (x, y, 0), rz)
-
-
-def street(x0, x1, y=8.5, facing=0.0, seed=5, wall=("EEDDBB", "F2E6C8"), trim="722B2C", accent="B5283A", night=False, dressed=True):
-    """A row of houses from x0 to x1 along y (facing -y by default; facing=pi for the other side), with
-    what people keep outside their doors: pots, benches, crates, barrels, baskets, bicycles' worth of life."""
-    rng = random.Random(seed)
-    x, out, k = x0, [], 0; sg = -1 if facing == 0 else 1
-    while x < x1:
-        w = rng.choice((3.2, 3.6, 4.0))
-        out.append(house(x + w / 2, y + rng.uniform(-0.15, 0.15), w, rng.uniform(3.4, 4.8), wall=wall[k % len(wall)],
-                         trim=trim, accent=accent, rz=facing, awning=rng.random() < 0.4, night=night))
-        if dressed:
-            for s in (-1, 1):
-                if rng.random() < 0.8:
-                    mid = rng.choice(["planter_box_01", "planter_pot_clay", "potted_plant_01", "potted_plant_02", "wooden_barrels_01", "wicker_basket_02", "wooden_crate_01", "painted_wooden_bench", "wooden_bucket_01", "watering_can_metal_01"])
-                    SL.prop(mid, (x + w / 2 + s * w * 0.36, y + sg * 0.62, 0), facing + rng.uniform(-0.4, 0.4), 1.15)
-        x += w + 0.12; k += 1
-    return out
-
-
-def tree(loc, kind="column", col="5E9A3E", col2="7DB24C", h=4.2):
-    """A storybook tree in thousands of painted leaves: a columnar cypress, or a round-headed broadleaf
-    with a branching trunk."""
-    x, y, z = loc; rng = random.Random(int(x * 57 + y * 131)); near = y < 12
-    if kind != "column":
-        SL.tree(loc, h * 1.25, col.lstrip("#"), seed=rng.randrange(999), spread=0.4, leaves=7000 if near else 3200)
-        return []
-    t = cyl((x, y, z + h * 0.2), 0.13, h * 0.42, dark_wood("6B4630"), verts=12)
-    out = [t, ball((x, y, z + h * 0.82), 0.72, foliage("3E6E2C"), scale=(1, 1, 2.35))]              # a dark core, so no light leaks through
-    for c_, n, r in ((col, 3400 if near else 1500, 0.98), (col2, 1700 if near else 700, 1.04)):
-        pts = []
-        for _ in range(n):
-            u = rng.uniform(-1, 1); a = rng.uniform(0, math.tau); q = math.sqrt(1 - u * u) * (1 - 0.28 * u) * r * (1 + 0.13 * math.sin(a * 5 + u * 9))
-            pts.append((x + math.cos(a) * q * 0.86, y + math.sin(a) * q * 0.86, z + h * 0.84 + u * 1.95, math.cos(a), math.sin(a), 0.7))
-        out.append(SL._leaves(pts, c_.lstrip("#"), 0.2 if near else 0.3, rng, "cypress"))
-    return out
-
-
-def lantern(loc, col="FFC870", height=2.2, power=40):
-    """A lantern post: a practical light that blooms (plus a small point light)."""
-    x, y, z = loc
-    p = cyl((x, y, z + height / 2), 0.05, height, dark_wood(), verts=12)
-    g = box((x, y, z + height + 0.1), (0.3, 0.3, 0.4), glass_glow(col, 6.0), bevel=0.2)
-    cap = box((x, y, z + height + 0.35), (0.4, 0.4, 0.1), gold(), bevel=0.3)
-    bpy.ops.object.light_add(type="POINT", location=(x, y, z + height + 0.1))
-    L = bpy.context.object.data; L.energy = power; L.color = lin(col)[:3]; L.shadow_soft_size = 0.2
-    return [p, g, cap, bpy.context.object]
 
 
 class Sign:
@@ -564,35 +248,6 @@ class Sign:
 
 def sign(loc, size=(1.5, 0.5), rz=0.0, field="161D4A", frame="E7BB83"):
     return Sign(loc, size, rz, field, frame)
-
-
-def shafts(origin, direction, length=4.0, radius=0.5, col="FFE2B0", strength=0.6, n=3):
-    """Fake volumetric light shafts (interiors, backlight): emissive cones fading to clear."""
-    out = []
-    d = Vector(direction).normalized()
-    for k in range(n):
-        m = bpy.data.materials.new(f"haze_shaft_{k}"); m.use_nodes = True
-        nt = m.node_tree; N = nt.nodes; N.remove(N["Principled BSDF"])
-        tc = N.new("ShaderNodeTexCoord"); sp = N.new("ShaderNodeSeparateXYZ")
-        nt.links.new(tc.outputs["Generated"], sp.inputs[0])
-        rp = N.new("ShaderNodeValToRGB")
-        rp.color_ramp.elements[0].color = (0, 0, 0, 1); rp.color_ramp.elements[1].color = (1, 1, 1, 1)
-        nt.links.new(sp.outputs["Z"], rp.inputs["Fac"])
-        em = N.new("ShaderNodeEmission"); em.inputs["Color"].default_value = lin(col)
-        em.inputs["Strength"].default_value = strength
-        tr = N.new("ShaderNodeBsdfTransparent"); mx = N.new("ShaderNodeMixShader")
-        mul = N.new("ShaderNodeMath"); mul.operation = "MULTIPLY"; mul.inputs[1].default_value = 0.25
-        nt.links.new(rp.outputs["Color"], mul.inputs[0])
-        nt.links.new(mul.outputs[0], mx.inputs[0]); nt.links.new(tr.outputs[0], mx.inputs[1]); nt.links.new(em.outputs[0], mx.inputs[2])
-        nt.links.new(mx.outputs[0], N["Material Output"].inputs["Surface"])
-        kit.no_light_sampling(m)
-        off = Vector(((k - 1) * radius * 0.8, 0, 0))
-        bpy.ops.mesh.primitive_cone_add(vertices=24, radius1=radius * 1.6, radius2=radius * 0.6, depth=length,
-                                        location=Vector(origin) + off + d * length / 2)
-        o = bpy.context.object; o.rotation_euler = d.to_track_quat("-Z", "Y").to_euler()
-        o.data.materials.append(m); o.visible_shadow = False
-        out.append(o)
-    return out
 
 
 # ------------------------------------------------------------------ paths
@@ -640,38 +295,34 @@ _CUTOUTS = []
 
 
 class Cutout:
-    """A flat inked 2D cutout character on a camera-facing plane, drawn frame by frame (front or
-    three-quarter; profile only for walking and running; turns are drawing swaps).
+    """A person as a printed, layered paper cutout that turns to face the camera, drawn frame by frame (front or
+    three-quarter; profile only for walking and running; turns are drawing swaps). It is a real thing in the place:
+    the sun lights it, the board has thickness, its layers throw shadows on each other and on the ground.
 
     look: see cutout.py (hair, hair_col, hat, outfit, outfit_col, accent_col, shoe_col, tie, glasses,
-    mustache, bindi). time: the place's light (day sunset night interior_warm interior_cool) tints it.
+    mustache, bindi). turn: how far the card is turned away from the lens (radians), so its cut edges show.
+    c.board is the card itself: parent things to it (y = -0.2 is in front of every layer), or use c.hold.
     """
-    def __init__(self, name, loc=(0, 0, 0), height=1.7, look=None, time="day", seed=1, tint=None):
-        self.name, self.height, self.seed = name, height, seed
+    def __init__(self, name, loc=(0, 0, 0), height=1.7, look=None, time=None, seed=1, turn=0.3):
+        self.name, self.height, self.seed, self.turn = name, height, seed, turn
         self.look = dict(look or {})
-        self.look.setdefault("shade", TIMES[time]["shade"])
-        px = (CUT.FOOT - CUT.TOP) * CUT.U                 # character height in image pixels
-        self.mpp = height / px
+        self.mpp = height / ((CUT.FOOT - CUT.TOP) * CUT.U)      # metres per pixel of the drawing
         self.g = kit.empty(loc, f"cut_{name}")
-        bpy.ops.mesh.primitive_plane_add(size=1, location=(0, 0, 0), rotation=(math.pi / 2, 0, 0))
-        pl = bpy.context.object; pl.name = f"cut_{name}_card"
-        pl.scale = (CUT.CW * self.mpp, CUT.CH * self.mpp, 1)
-        bpy.ops.object.transform_apply(scale=True, rotation=True)
-        foot = CUT.FOOT * CUT.U                           # px from the top of the image
-        for v in pl.data.vertices:
-            v.co.z += CUT.CH * self.mpp / 2 - (CUT.CH - foot) * self.mpp
-        pl.parent = self.g
-        self.card = pl
-        self.img = bpy.data.images.new(f"cut_{name}", 4, 4, alpha=True)
-        self.img.source = "FILE"
-        self._mat(tint or TIMES[time]["tint"])
-        self.faces, self.gest, self.talks, self.gaits, self.moves, self.sits = [], [], [], [], [], []
+        self.card = kit.empty((0, 0, 0), f"cut_{name}_card"); self.card.parent = self.g      # turns to the camera
+        self.board = kit.empty((0, 0, 0), f"cut_{name}_board"); self.board.parent = self.card
+        ph = np.random.default_rng(seed + 3).random(3) * 6.28
+        self._bend = lambda x, z: 0.078 * x * x + 0.006 * np.sin(3.1 * z + ph[0]) * np.cos(2.3 * x + ph[1]) + 0.003 * np.sin(7 * x + 5 * z + ph[2])
+        self.sheets, self._mesh, self._key = [], {}, []
+        self.faces, self.gest, self.talks, self.gaits, self.moves, self.sits, self.held = [], [], [], [], [], [], []
         self.parent, self.seat = None, None
         self.base = Vector(loc)
-        self.cache = os.path.join(tempfile.gettempdir(), "rxt_cutouts", f"{os.path.basename(os.getcwd())}_{name}_{zlib.crc32(json.dumps(self.look, sort_keys=True).encode())}")
+        self.cache = os.path.join(tempfile.gettempdir(), "rxt_cutouts", f"{os.path.basename(os.getcwd())}_{name}_{zlib.crc32(json.dumps(self.look, sort_keys=True).encode())}_p")
         os.makedirs(self.cache, exist_ok=True)
         self._shown = None
         self._keyed = False
+        for _ in range(10):
+            self._sheet()
+        self.show(1)
         _CUTOUTS.append(self)
 
     @property
@@ -679,21 +330,10 @@ class Cutout:
         """Size relative to the coin buddy (2.5 m), so the film helper frames it the same way."""
         return self.height / 2.5
 
-    def _mat(self, tint):
-        m = bpy.data.materials.new(f"face_cut_{self.name}"); m.use_nodes = True
-        nt = m.node_tree; N = nt.nodes; N.remove(N["Principled BSDF"])
-        tx = N.new("ShaderNodeTexImage"); tx.image = self.img; tx.interpolation = "Cubic"
-        mul = N.new("ShaderNodeMix"); mul.data_type = "RGBA"; mul.blend_type = "MULTIPLY"
-        mul.inputs["Factor"].default_value = 1.0; mul.inputs[7].default_value = lin(tint)
-        nt.links.new(tx.outputs["Color"], mul.inputs[6])
-        dif = N.new("ShaderNodeBsdfDiffuse"); em = N.new("ShaderNodeEmission"); em.inputs["Strength"].default_value = 1.55
-        nt.links.new(mul.outputs[2], dif.inputs["Color"]); nt.links.new(mul.outputs[2], em.inputs["Color"])
-        mx = N.new("ShaderNodeMixShader"); mx.inputs[0].default_value = 0.85     # mostly flat: no 3D shading
-        nt.links.new(dif.outputs[0], mx.inputs[1]); nt.links.new(em.outputs[0], mx.inputs[2])
-        tr = N.new("ShaderNodeBsdfTransparent"); ma = N.new("ShaderNodeMixShader")
-        nt.links.new(tx.outputs["Alpha"], ma.inputs[0]); nt.links.new(tr.outputs[0], ma.inputs[1]); nt.links.new(mx.outputs[0], ma.inputs[2])
-        nt.links.new(ma.outputs[0], N["Material Output"].inputs["Surface"])
-        self.card.data.materials.append(m)
+    def _sheet(self):
+        k = len(self.sheets); img = bpy.data.images.new(f"cut_{self.name}_{k}", 4, 4); img.source = "FILE"
+        none = bpy.data.meshes.get("cut_none") or bpy.data.meshes.new("cut_none"); o = bpy.data.objects.new(f"cut_{self.name}_sheet{k}", none); bpy.context.scene.collection.objects.link(o)
+        o.parent = self.board; o.location = (0, -k * paper.STEP, 0); self.sheets.append((o, img, paper.stock(f"paper_{self.name}_{k}", img))); self._key.append(None)
 
     # ---- acting (frames are 1-based)
     def face(self, f, eyes=None, mouth=None, brows=None, brow_up=None):
@@ -796,40 +436,64 @@ class Cutout:
         st["arms"] = arms
         return st
 
-    def picture(self, f):
-        """The drawing for frame f, cached by what it shows (frames with the same pose share one)."""
-        st = self.state(f)
-        key = zlib.crc32(json.dumps(st, sort_keys=True, default=str).encode())
-        path = os.path.join(self.cache, f"s_{key:08x}.png")
-        if not os.path.exists(path):
-            tmp = path + f".{os.getpid()}.png"
-            CUT.draw(self.look, st).save(tmp, compress_level=1)
-            os.replace(tmp, path)
-        return path
+    def _files(self, part, k):
+        """The print and the board of one sheet, worked out once per drawing (frames with the same pose share them)."""
+        name = lambda what: f"{zlib.crc32(repr(what).encode()):08x}"; png = os.path.join(self.cache, f"{part.name}_{name(part.ink)}.png"); cut = os.path.join(self.cache, f"{part.name}_{name(part.shape)}.cut.png"); mk = (part.shape, k); img = None
+        if not os.path.exists(png) or (mk not in self._mesh and not os.path.exists(cut)):
+            img = part.draw()
+            for path, im in ((png, paper.ink(img, zlib.crc32(part.name.encode()) % 997 + self.seed)), (cut, img.split()[3])):
+                tmp = f"{path}.{os.getpid()}.png"; im.save(tmp, compress_level=1); os.replace(tmp, path)
+        if mk not in self._mesh:
+            from PIL import Image
+            al = img.split()[3] if img else Image.open(cut).convert("L")
+            self._mesh[mk] = paper.mesh(f"cut_{self.name}_{part.name}", al, self.mpp, self._bend, (self.sheets[k][2], paper.core()))
+        return png, self._mesh[mk]
 
     def show(self, f):
         if self._shown == f:
             return
-        self.img.filepath = self.picture(f)
-        self.img.reload()
+        parts = paper.parts(self.look, self.state(f)); none = bpy.data.meshes["cut_none"]
+        for k, (o, img, _) in enumerate(self.sheets):
+            if k >= len(parts):
+                if o.data != none:
+                    o.data = none; self._key[k] = None
+                continue
+            png, me = self._files(parts[k], k)
+            if self._key[k] != png:
+                img.filepath = png; img.reload(); self._key[k] = png
+            if o.data != me:
+                o.data = me
         self._shown = f
 
+    def hold(self, obj, hand="left", f0=1, f1=None, offset=(0, 0, 0)):
+        """Puts a small thing (its origin where it is gripped) into a hand; it follows that hand from frame f0 to f1."""
+        obj.parent = self.board; self.held.append((obj, hand, f0, f1, Vector(offset)))
+        return obj
+
+    def hand(self, f, hand="left"):
+        """Where a hand is on the board at frame f (metres, in the board's own axes)."""
+        a = self.state(f).get("arms", {}).get(hand) or CUT.arm_pose("rest", hand); x, y = a[1]
+        return Vector(((x - CUT.CX) * CUT.U * self.mpp, -0.19, (CUT.FOOT - y) * CUT.U * self.mpp))
+
     def finish(self, frames):
-        """Keys the position (moves, idle bob 1-2% of height on a ~2 s cycle, walk/run bounce)."""
+        """Keys the position, and how the card moves: it stands still, rocks a little as card does when an arm swings
+        up, and hops from foot to foot when it walks or runs."""
         if self._keyed:
             return
         self._keyed = True
         for f in range(1, frames + 1):
-            p = self.pos(f)
-            g = self._gait_at(f)
+            g = self._gait_at(f); side = g[1] if g else 1; roll = 0.005 * math.sin(2 * math.pi * f / 83.0 + self.seed); lean = -0.017; bounce = 0.0
             if g:
-                kind, facing, f0 = g
-                cyc = 12 if kind == "run" else 18
-                bounce = abs(math.sin(math.pi * 2 * (f - f0) / cyc)) * self.height * (0.035 if kind == "run" else 0.012)
-            else:
-                bounce = math.sin(2 * math.pi * f / 60.0 + self.seed) * self.height * 0.008
-            self.g.location = p + Vector((0, 0, bounce))
-            self.g.keyframe_insert("location", frame=f)
+                kind, facing, f0 = g; cyc = 12 if kind == "run" else 18; a = 2 * math.pi * (f - f0) / cyc
+                bounce = abs(math.sin(a)) * self.height * (0.035 if kind == "run" else 0.012); roll += (0.05 if kind == "run" else 0.03) * math.sin(a) + facing * (0.09 if kind == "run" else 0.0)
+            for k in {k for k, *_ in self.gest} | {b for _, b, *_ in self.gaits}:
+                if 0 < f - k < 40:
+                    roll += 0.014 * math.exp(-(f - k) / 7) * math.sin((f - k) * 0.8)
+            self.g.location = self.pos(f) + Vector((0, 0, bounce)); self.g.keyframe_insert("location", frame=f)
+            self.board.rotation_euler = (lean, roll, self.turn * side * (0.7 if g else 1.0)); self.board.keyframe_insert("rotation_euler", frame=f)
+        for obj, hand, f0, f1, off in self.held:
+            for f in range(max(1, f0), min(frames, f1 or frames) + 1):
+                obj.location = self.hand(f, hand) + off; obj.keyframe_insert("location", frame=f)
 
     def head(self, f):
         """World point of the head centre at frame f (for sparkles, focus)."""
@@ -867,6 +531,8 @@ def finish(D, frames):
             for f, (i, _) in mix.items():
                 if f < len(owner) and shots[i].place in home and shots[owner[f]].place not in home:
                     owner[f] = i
+        if owner is not None:
+            _face_light(D, c, owner, frames)
         for i, cam in enumerate(cams):
             con = c.card.constraints.new("LOCKED_TRACK")
             con.target = cam; con.track_axis = "TRACK_NEGATIVE_Y"; con.lock_axis = "LOCK_Z"
@@ -889,6 +555,22 @@ def finish(D, frames):
     _cut_handler(bpy.context.scene)
 
 
+def _face_light(D, c, owner, frames):
+    """The card is always turned a little away from the lens: towards the sun of the place, so its front catches the light."""
+    S, sides = bpy.context.scene, {}
+    for f in range(1, frames + 1):
+        i = owner[min(f, len(owner) - 1)]
+        if i not in sides:
+            sides[i] = 1.0; w = getattr(D.places[D.shots[i].place], "world", None); sun = w.get("photo_sun") if w else None
+            if sun is not None and list(w.get("photo_sunlight", (0, 0, 0)))[0] > 0:
+                S.frame_set(f); to = D.cams[i].matrix_world.translation - c.card.matrix_world.translation; sides[i] = 1.0 if to.x * sun[1] - to.y * sun[0] >= 0 else -1.0
+        c.board.rotation_euler.z = c.turn * sides[i] * (0.7 if c._gait_at(f) else 1.0); c.board.keyframe_insert("rotation_euler", index=2, frame=f)
+    for fc in _fcurves(c.board.animation_data.action):
+        if fc.array_index == 2:
+            for kp in fc.keyframe_points:
+                kp.interpolation = "CONSTANT"
+
+
 def _fcurves(action):
     if hasattr(action, "fcurves") and action.fcurves is not None:
         try:
@@ -904,65 +586,28 @@ def _fcurves(action):
 
 
 # ------------------------------------------------------------------ 3D effects (keyframed, seeded)
-def _smoke_mat(col="F3EEE8", name="steam_smoke"):
-    key = f"{name}_{col}"
-    if key in bpy.data.materials:
-        return bpy.data.materials[key]
-    m = bpy.data.materials.new(key); m.use_nodes = True
-    b = m.node_tree.nodes["Principled BSDF"]
-    b.inputs["Base Color"].default_value = lin(col); b.inputs["Roughness"].default_value = 1.0
-    b.inputs["Subsurface Weight"].default_value = 0.6; b.inputs["Subsurface Radius"].default_value = (0.4, 0.4, 0.45)
-    b.inputs["Emission Color"].default_value = lin("F6E9D8"); b.inputs["Emission Strength"].default_value = 0.1
-    return m
-
-
 def _src(src, f):
     return Vector(src(f)) if callable(src) else Vector(src)
 
 
-def puffs(src, f0, f1, every=2, life=26, r0=0.08, r1=0.5, drift=(0.0, 0.0, 0.03), spread=0.15,
-          col="F3EEE8", seed=1, squash=0.85):
-    """Soft billowing puffs born at src (a point or a function frame -> point) every `every` frames
-    from f0 to f1; each drifts, grows from r0 to r1 and shrinks away over `life` frames."""
-    rng = random.Random(seed)
-    m = _smoke_mat(col)
-    src_mesh = ball((0, 0, -50), 1.0, m, sub=3)
-    out = []
-    for born in range(f0, f1 + 1, every):
-        o = kit.instance(src_mesh, (0, 0, -50)); out.append(o)
-        p0 = _src(src, born) + Vector((rng.uniform(-spread, spread), rng.uniform(-spread, spread), rng.uniform(0, spread)))
-        dv = Vector(drift) + Vector((rng.uniform(-0.01, 0.01), rng.uniform(-0.01, 0.01), rng.uniform(0, 0.01)))
-        for f in (born - 1, born + life + 1):
-            o.location = (0, 0, -50); o.scale = (0.001,) * 3
-            o.keyframe_insert("location", frame=f); o.keyframe_insert("scale", frame=f)
-        for a in range(0, life + 1, 2):
-            u = a / life
-            r = (r0 + (r1 - r0) * (1 - (1 - u) ** 2)) * (1 - u ** 4)
-            o.location = p0 + dv * a; o.scale = (r, r, r * squash)
-            o.keyframe_insert("location", frame=born + a); o.keyframe_insert("scale", frame=born + a)
-    return out
-
-
 def tyre_smoke(src, f0, f1, heavy=1.0, seed=2):
-    """Thick tyre-screech smoke from a sliding/spinning wheel: dense, rising, cream-grey."""
-    return puffs(src, f0, f1, every=1, life=int(30 * heavy) + 6, r0=0.12, r1=0.55 * heavy + 0.15,
-                 drift=(0.0, 0.0, 0.025), spread=0.25, col="F1ECE6", seed=seed)
+    """Thick smoke from a sliding or spinning wheel (photo.smoke): it pours out, billows and hangs in the sun."""
+    return photo.smoke(src, f0, f1, every=1, life=int(38 * heavy) + 10, r0=0.12, r1=0.75 * heavy + 0.15, rise=0.7, spread=0.2, col="ECE8E2", density=0.95, seed=seed)
 
 
 def exhaust(src, f0, f1, seed=3):
-    return puffs(src, f0, f1, every=4, life=24, r0=0.05, r1=0.3, drift=(0, 0, 0.02), spread=0.05, col="E9DCCB", seed=seed)
+    return photo.smoke(src, f0, f1, every=2, life=24, r0=0.05, r1=0.3, rise=0.4, spread=0.04, col="C9C6C2", density=0.4, seed=seed)
 
 
-def dust(src, f0, f1, every=3, seed=4, size=1.0):
-    """Sandy dust kicked up by feet or wheels (the ground's colour)."""
-    return puffs(src, f0, f1, every=every, life=20, r0=0.05 * size, r1=0.28 * size, drift=(0, 0, 0.012),
-                 spread=0.12, col="D9A574", seed=seed, squash=0.7)
+def dust(src, f0, f1, every=3, seed=4, size=1.0, col="B8A083"):
+    """Road dust kicked up by feet or wheels. col: the ground's own colour."""
+    return photo.smoke(src, f0, f1, every=every, life=int(26 * size ** .4), r0=0.06 * size, r1=0.38 * size, rise=0.3, spread=0.12 * size, col=col, density=0.55, seed=seed)
 
 
 def gravel(src, f, n=24, toward=(0, -1, 0), speed=3.0, spread=0.6, life=16, seed=5):
     """Pebbles flung from src at frame f: ballistic arcs (gravity-correct), then gone."""
     rng = random.Random(seed * 131 + f)
-    m = _noise_mat("pebble_fly", "4A3A34", 0.8, var=0.1)
+    m = _noise_mat("pebble_fly", "8A7C6C", 0.85, var=0.15)
     proto = ball((0, 0, -50), 1.0, m, sub=1)
     d = Vector(toward).normalized()
     out = []
@@ -982,25 +627,29 @@ def gravel(src, f, n=24, toward=(0, -1, 0), speed=3.0, spread=0.6, life=16, seed
     return out
 
 
-def skid_marks(points, width=0.2, seed=6, appear=None):
-    """Dark rubber tyre marks along a path on the ground. appear=(f0, f1): the marks are laid down
-    along the path between those frames (as the tyre passes); None = there from the start."""
-    m = _noise_mat("skid", "2A2024", 0.7, var=0.05)
-    P = Path(points)
-    out = []
-    n = max(4, int(P.L / 0.18))
+def _skid_mat():
+    """Rubber left on the road: dark, thin, streaky, the ground shows through."""
+    m = bpy.data.materials.get("ph_skid")
+    if m:
+        return m
+    m = bpy.data.materials.new("ph_skid"); m.use_nodes = True; m["rxt_up"] = m["ph_ripe"] = 1; nt = m.node_tree; N, C = nt.nodes, nt.links.new; b = N["Principled BSDF"]
+    b.inputs["Base Color"].default_value = lin("171412"); b.inputs["Roughness"].default_value = 0.75; g = N.new("ShaderNodeNewGeometry"); u = N.new("ShaderNodeUVMap"); sp = N.new("ShaderNodeSeparateXYZ"); C(u.outputs[0], sp.inputs[0])
+    z = N.new("ShaderNodeTexNoise"); z.inputs["Scale"].default_value = 38; z.inputs["Detail"].default_value = 5; C(g.outputs["Position"], z.inputs["Vector"])
+    e = N.new("ShaderNodeMath"); e.operation = "PINGPONG"; e.inputs[1].default_value = 0.5; C(sp.outputs["Y"], e.inputs[0]); k = N.new("ShaderNodeMapRange"); k.inputs["From Max"].default_value = 0.2; C(e.outputs[0], k.inputs["Value"])      # soft sides
+    r = N.new("ShaderNodeMapRange"); r.inputs["From Min"].default_value = 0.3; r.inputs["From Max"].default_value = 0.72; r.inputs["To Max"].default_value = 0.8; C(z.outputs["Fac"], r.inputs["Value"]); x = N.new("ShaderNodeMath"); x.operation = "MULTIPLY"; C(r.outputs[0], x.inputs[0]); C(k.outputs[0], x.inputs[1]); C(x.outputs[0], b.inputs["Alpha"])
+    return m
+
+
+def skid_marks(points, width=0.2, seed=6, appear=None, z=0.007):
+    """Dark rubber tyre marks along a path on the ground. appear=(f0, f1): the marks are laid down along the path
+    between those frames (as the tyre passes); None = there from the start. z: above the ground (cobbles need 0.02)."""
+    P = Path(points); n = max(4, int(P.L / 0.2)); out = []; q = [P.at(i / n) for i in range(n + 1)]
+    W = [width * (0.6 + 0.4 * i / n) / 2 for i in range(n + 1)]; nrm = [Vector((-math.sin(h), math.cos(h), 0)) for _, h, _ in q]
     for i in range(n):
-        u = i / (n - 1)
-        p, hd, _ = P.at(u)
-        o = box((p.x, p.y, 0.004), (0.2, width * (0.6 + 0.4 * u), 0.004), m, rz=hd, bevel=0.3, seg=1)
-        o.visible_shadow = False
+        a, b = q[i][0], q[i + 1][0]; me = bpy.data.meshes.new("skid"); me.from_pydata([(*(a - nrm[i] * W[i])[:2], z), (*(b - nrm[i + 1] * W[i + 1])[:2], z), (*(b + nrm[i + 1] * W[i + 1])[:2], z), (*(a + nrm[i] * W[i])[:2], z)], [], [(0, 1, 2, 3)])
+        me.uv_layers.new(name="uv").data.foreach_set("uv", [0, 0, 1, 0, 1, 1, 0, 1]); me.materials.append(_skid_mat()); o = bpy.data.objects.new("skid", me); bpy.context.scene.collection.objects.link(o); o.visible_shadow = False
         if appear:
-            fa = int(round(appear[0] + u * (appear[1] - appear[0])))
-            o.scale = (0, 0, 0); o.keyframe_insert("scale", frame=max(0, fa - 1))
-            o.scale = (1, 1, 1); o.keyframe_insert("scale", frame=fa)
-            for fc in _fcurves(o.animation_data.action):
-                for kp in fc.keyframe_points:
-                    kp.interpolation = "CONSTANT"
+            fa = int(round(appear[0] + i / n * (appear[1] - appear[0]))); o.hide_render = True; o.keyframe_insert("hide_render", frame=0); o.hide_render = False; o.keyframe_insert("hide_render", frame=max(1, fa))
         out.append(o)
     return out
 
@@ -1015,7 +664,7 @@ def run_gravel(c, f0, f1, seed=8):
             kind, facing, _ = c._gait_at(f) or g
             p = c.pos(f) + Vector((-facing * 0.15, 0, 0.03))
             out += gravel(p, f, n=10 if kind == "run" else 5, toward=(-facing, -0.4, 0), speed=2.2, seed=seed + f)
-            out += dust(p, f, f, every=1, seed=seed + f, size=0.9 if kind == "run" else 0.6)
+            out.append(dust(p, f, f + 3, every=1, seed=seed + f, size=1.0 if kind == "run" else 0.6))
     return out
 
 
@@ -1057,17 +706,36 @@ def sparkle(D, target, t, size=60, offset=(0.0, 0.0, 0.0)):
 
 
 # ------------------------------------------------------------------ vehicles
+def _wing(x, y, wr, m, front=True, width=0.3):
+    """A pressed-steel mudguard: a crowned sheet that follows the wheel and sweeps down into the running board."""
+    n, k = 40, 9; bm = bmesh.new(); G = []
+    for i in range(n + 1):
+        u = i / n; a = math.radians(-12 + 178 * u) if front else math.radians(192 - 178 * u); r = wr + 0.075 + 0.05 * math.sin(math.pi * u); run = max(0.0, (u - 0.72) / 0.28)
+        px = x + math.cos(a) * r - (1 if front else -1) * run ** 1.5 * 0.2; pz = wr + math.sin(a) * r; w = width * (0.72 + 0.28 * math.sin(math.pi * min(1, u * 1.15)))
+        nx, nz = math.cos(a), math.sin(a); row = []
+        for j in range(k + 1):
+            v = j / k * 2 - 1; d = 0.055 * (abs(v) ** 2.6) + (0.05 if abs(v) == 1 else 0)      # crowned, with a rolled lip
+            row.append(bm.verts.new((px - nx * d, y * 1.05 + v * w / 2, pz - nz * d)))
+        G.append(row)
+    for i in range(n):
+        for j in range(k):
+            f = bm.faces.new((G[i][j], G[i + 1][j], G[i + 1][j + 1], G[i][j + 1])); f.smooth = True
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces); me = bpy.data.meshes.new("wing"); bm.to_mesh(me); bm.free(); me.materials.append(m); o = bpy.data.objects.new("wing", me); bpy.context.scene.collection.objects.link(o)
+    s = o.modifiers.new("sheet", "SOLIDIFY"); s.thickness = 0.012; s = o.modifiers.new("fine", "SUBSURF"); s.levels = s.render_levels = 1
+    return o
+
+
 class Roadster:
     """A detailed vintage open-top roadster (two-tone paint, chrome grille with bars, bowl headlamps,
     spoked whitewall wheels, wood dash, tufted bench, spare wheel, bumpers with overriders, a
     number plate). Faces +x. Use .drive / .skid_in / .drive_off; riders sit with Cutout.ride(car)."""
     WR = 0.37
 
-    def __init__(self, paint_col="9E1B2B", cream="F1E4C8", plate="RXT", loc=(0, 0, 0), rz=0.0):
+    def __init__(self, paint_col="9E1B2B", cream="F1E4C8", plate="RXT", loc=(0, 0, 0), rz=0.0, lamps=0.7):
         self.parts, self.wheels = [], []
         P = car_paint(paint_col); C = car_paint(cream); CH = chrome(); R = rubber()
         L = _noise_mat("leather", "5A2A22", 0.5, var=0.04, coat=0.3); DK = _noise_mat("cardark", "2A2228", 0.6, var=0.0)
-        LAMP = glass_glow("FFF1C8", 6.0); TAIL = _noise_mat("tail", "C81E28", 0.2, var=0.0, emit="FF3020", estr=3.0)
+        LAMP = glass_glow("FFF1C8", lamps); TAIL = _noise_mat("tail", "C81E28", 0.2, var=0.0, emit="FF3020", estr=lamps * 0.5)
         WD = _noise_mat("dashwood", "7A3E22", 0.35, var=0.04, coat=0.6); WW = _noise_mat("whitewall", "F4F0E6", 0.6, var=0.0)
         add = self.parts.append
         WR = self.WR
@@ -1087,8 +755,7 @@ class Roadster:
         add(box((0.42, 0, 0.88), (0.35, 1.3, 0.3), C, bevel=0.3, seg=4))
         add(box((-1.55, 0, 0.72), (0.75, 1.36, 0.5), P, bevel=0.35, seg=5))
         for (x, y) in AX:
-            f_ = ball((x - 0.05, y * 1.04, WR + 0.17), 1.0, C, scale=(0.62, 0.16, 0.22), sub=4)
-            f_.rotation_euler = (0, -0.2 if x > 0 else 0.2, 0); add(f_)
+            add(_wing(x, y, WR, C, front=x > 0))
         for s in (-1, 1):
             add(box((0.03, s * 0.86, 0.3), (1.9, 0.26, 0.05), DK, bevel=0.3))
             for k in range(5):
@@ -1203,7 +870,7 @@ class Roadster:
         self.at = at
         return at
 
-    def skid_in(self, f0, f1, start, stop, yaw0=0.0, yaw1=30.0, smoke=True, marks=True, spray=True, seed=11):
+    def skid_in(self, f0, f1, start, stop, yaw0=0.0, yaw1=30.0, smoke=True, marks=True, spray=True, seed=11, ground=0.016):
         """The vehicle opening: races in from `start`, brakes hard and slides sideways to `stop`,
         its tail swinging out (heading yaw0 -> yaw1 degrees), body rolling into the slide and
         rocking back as it halts. Tyre smoke pours off the rear tyres, dark skid marks are laid
@@ -1242,7 +909,7 @@ class Roadster:
                 loc = self.wheel_point(wname)
                 pts = [tuple(self._world_at(at, f, loc))[:2] for f in range(fs, f1 + 1, max(1, (f1 - fs) // 6))]
                 if len(pts) >= 2:
-                    skid_marks(pts, width=0.18, appear=(fs, f1))
+                    skid_marks(pts, width=0.18, appear=(fs, f1), z=ground)
         if spray:
             for wname in ("front_near", "rear_near"):
                 gravel(lambda f, L=self.wheel_point(wname): self._world_at(at, f, L), f1 - 3, n=30,

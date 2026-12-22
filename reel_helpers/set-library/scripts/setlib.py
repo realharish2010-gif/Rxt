@@ -23,16 +23,19 @@ import kit
 
 HERE = pathlib.Path(__file__).resolve().parent.parent
 CAT = json.loads((HERE / "catalog.json").read_text())
-STYLE = os.path.basename(os.path.normpath(os.environ.get("STYLE_DIR", ""))).removesuffix("-cartoon")      # a style's Cartoonised look shares its treatment
+FOLDER = os.path.basename(os.path.normpath(os.environ.get("STYLE_DIR", "")))
+STYLE = FOLDER.removesuffix("-cartoon")      # a style's Cartoonised look shares its treatment, unless it has its own below
 # sat / val: colour treatment of every scan; relief: how much fine surface relief is kept;
 # painted: textures are repainted as soft brush-like patches (the handmade miniature look)
-TREAT = {
+_TREATS = {
     "cinematic-real": dict(sat=0.95, val=1.0, relief=1.0),
     "coin-noir": dict(sat=0.0, val=0.9, relief=1.15),          # only gold keeps its colour in this style
     "coin-city": dict(sat=1.1, val=1.0, relief=1.0),
     "retro-tv": dict(sat=1.25, val=1.1, relief=0.9),
-    "inked-cutout": dict(sat=1.2, val=1.12, relief=0.45, painted=True),
-}.get(STYLE, dict(sat=1.0, val=1.0, relief=1.0))
+    "inked-cutout": dict(sat=1.0, val=1.0, relief=1.0),
+    "inked-cutout-cartoon": dict(sat=1.2, val=1.12, relief=0.45, painted=True),
+}
+TREAT = _TREATS.get(FOLDER) or _TREATS.get(STYLE, dict(sat=1.0, val=1.0, relief=1.0))
 PAINTED = TREAT.get("painted", False)
 
 

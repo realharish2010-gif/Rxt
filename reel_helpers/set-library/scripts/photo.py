@@ -25,7 +25,7 @@ import setlib as L
 
 SAMPLES = 14
 FAR = 600.0            # metres: how far the distance pass reaches (the sky is beyond it)
-CAM = dict(warmth=0.0, sat=1.0, contrast=1.0, glare=0.035, halo=0.05, vignette=0.5, detail=0.5, mono=False)
+CAM = dict(warmth=0.0, sat=1.0, contrast=1.0, glare=0.035, halo=0.05, vignette=0.5, detail=0.5, mono=False, meter=0.0)      # meter: how much brighter than usual a style likes its pictures (stops), for LIGHT_CHECK
 
 
 def look(exposure=0.0, warmth=0.0, contrast=1.0, sat=1.08, grain=0.006, fringe=1.0, vignette=0.5, glare=0.035, halo=0.05, detail=0.5,
@@ -119,7 +119,7 @@ def _tone(lin, S):
     out = np.where(out <= 0.0031308, out * 12.92, 1.055 * np.maximum(out, 1e-6) ** (1 / 2.4) - 0.055)
     if "--check" in sys.argv:                                   # a light meter for whoever builds the place: reads what stands within 14 m, never sky or haze
         near = CAM.get("near"); v = y[near] if near is not None and near.shape == y.shape[:2] and near.mean() > 0.05 else y
-        miss = float(S.world.get("photo_meter", -3.4)) - float(np.log2(np.maximum(v, 2e-4)).mean())
+        miss = float(S.world.get("photo_meter", -3.4)) + CAM["meter"] - float(np.log2(np.maximum(v, 2e-4)).mean())
         print(f"LIGHT_CHECK exposure {S.view_settings.exposure:+.2f}: " + ("ok" if abs(miss) < 0.6 else f"too {'dark' if miss > 0 else 'bright'}, try about {S.view_settings.exposure + miss * 0.8:+.1f}"), flush=True)
     return np.dstack([np.clip(out, 0, 1), np.ones(out.shape[:2], np.float32)]).astype(np.float32)
 
@@ -137,7 +137,7 @@ LIGHTS = {
     "misty_morning": dict(sky="kiara_1_dawn", az=140, el=12, fill=1.4, haze=0.014),
     "overcast":      dict(sky="kloofendal_overcast_puresky", az=0, el=60, sun=0.0, fill=1.3, haze=0.004),
     "window_shafts": dict(sky="kloofendal_48d_partly_cloudy_puresky", az=70, el=34, fill=1.0, haze=0.002),
-    "late_window":   dict(sky="belfast_sunset_puresky", az=70, el=15, fill=1.1, haze=0.004),
+    "late_window":   dict(sky="belfast_sunset_puresky", az=70, el=15, fill=1.1, haze=0.0008),
     "dusk":          dict(sky="belfast_sunset_puresky", az=0, el=2, sun=0.0, fill=0.16, haze=0.004, meter=-4.2),
     "night_lamps":   dict(sky="dikhololo_night", az=0, el=40, sun=0.0, fill=0.011, haze=0.008, hue=(0.6, 0.85, 1.4), meter=-4.5),
 }
@@ -348,6 +348,53 @@ def _steam(out, dist, S, o, eye, d, hw, lamps, f, deep=26):
     out[..., :3] = out[..., :3] * (1 - k * .85) + k * amb * 1.1 + a[..., 1:] * front
 
 
+def smoke(src, f0, f1, every=2, life=30, r0=0.1, r1=0.6, rise=0.5, push=(0, 0, 0), spread=0.15, col="E9E4DC", density=1.0, seed=1):
+    """Smoke or dust that is thrown up between frames f0 and f1: a small cloud is born at src (a point, or a function
+    frame -> point) every `every` frames, swells from r0 to r1 metres, slows down, climbs (rise, metres per second),
+    thins out and is gone after `life` frames. push: the speed it starts with. Tyre smoke: density 1.2; road dust:
+    col "B79A78", density 0.5, rise 0.25; exhaust: r1=0.3, density 0.35. Drawn after the render, lit by the sun and the sky."""
+    r = random.Random(seed); o = bpy.data.objects.new("photo_smoke", None); o.empty_display_size = 0.01; bpy.context.scene.collection.objects.link(o); rows = []
+    for b in range(int(f0), int(f1) + 1, every):
+        p = Vector(src(b) if callable(src) else src); q = r.uniform(.75, 1.25)
+        rows += [b, *(p + Vector((r.uniform(-1, 1), r.uniform(-1, 1), r.uniform(0, .7))) * spread), *(Vector(push) + Vector((r.gauss(0, .35), r.gauss(0, .35), rise * r.uniform(.6, 1.4)))), r0 * q, r1 * q, life * r.uniform(.8, 1.15)]
+    o["puffs"] = rows; o["col"] = kit.rgb(col)[:3]; o["density"] = density; o["seed"] = seed
+    return o
+
+
+def _smoke(out, dist, S, lit, sun, power, eye, mw, cam, f, lamps=()):
+    """Every living puff, the far ones first: a ball of torn noise, bright towards the sun, blue-grey away from it, soft where it touches things."""
+    P = []
+    for o in _shown(S):
+        if o.name.startswith("photo_smoke"):
+            for q in np.array(o["puffs"], np.float64).reshape(-1, 10):
+                a = f - q[0]
+                if 0 <= a < q[9]:
+                    u = a / q[9]; t = (1 - math.exp(-2.6 * u)) / 2.6 * q[9] / 30; c = q[1:4] + q[4:7] * t; R = q[7] + (q[8] - q[7]) * (1 - (1 - u) ** 2.2); c[2] = max(c[2], R * .35)
+                    P.append((float(np.linalg.norm(c - eye)), c, R, o["density"] * (1 - u) ** 1.4 * min(1.0, (a + 1) / 3) * (q[7] / R * .5 + .5), np.array(o["col"], np.float32), int(o["seed"]) % 7, q[0]))
+    if not P:
+        return
+    H, W = dist.shape; M = np.array(mw.to_3x3()); k = cam.data.lens / cam.data.sensor_width * (H if H >= W else W); wd = S.world; sky = np.array(wd.get("photo_mean", (.2, .2, .2)), np.float32) * math.pi
+    for D_, c, R, dens, col, seed, born in sorted(P, key=lambda p: -p[0]):
+        v = (c - eye) @ M; z = -v[2]
+        if z < .35:
+            continue
+        cx, cy, rp = W / 2 + v[0] / z * k, H / 2 + v[1] / z * k, R / z * k; x0, x1, y0, y1 = int(max(0, cx - rp)), int(min(W, cx + rp + 1)), int(max(0, cy - rp)), int(min(H, cy + rp + 1))
+        if x1 - x0 < 2 or y1 - y0 < 2:
+            continue
+        n = int(max(1, min(rp / 26, (x1 - x0) / 3, (y1 - y0) / 3))); gx, gy = np.meshgrid(np.linspace(x0 + .5, x1 - .5, max(2, (x1 - x0) // n)), np.linspace(y0 + .5, y1 - .5, max(2, (y1 - y0) // n))); h, w = gx.shape; sx, sy = ((gx - cx) / rp).ravel(), ((gy - cy) / rp).ravel(); r2 = sx * sx + sy * sy
+        half = np.sqrt(np.maximum(1 - r2, 0)); tau = np.zeros(h * w, np.float32); shade = np.zeros(h * w, np.float32); s_ = np.array([M[:, 0] @ sun, M[:, 1] @ sun, M[:, 2] @ sun]); drift = np.array((.2, .1, .55)) * (f - born) / 30
+        for q in (-.7, -.25, .25, .7):                          # four slices through the ball
+            d = half * -q; pos = np.stack([sx, sy, d], 1); w3 = (pos @ M.T) * R; m = (c + w3) * (1.5 / max(R, .12) ** .6) - drift
+            e = _noise3(m, seed) * .52 + _noise3(m * 2.4 + 9, seed) * .3 + _noise3(m * 5.6 + 4, seed) * .18; e = np.clip((e - .34 - .3 * (r2 + d * d)) * 4.2, 0, 1) * half * dens
+            see = np.exp(-tau * 2.2) * e; tau += e; shade += see * np.clip(.5 + .5 * (pos @ s_), 0, 1) ** 1.3
+        a = 1 - np.exp(-tau * 1.7); body = shade / np.maximum(tau, 1e-4); on = float(lit.lit(np.array([c, c + sun * R * .6])).mean()) if lit is not None else 1.0
+        L_ = col * (power * (.12 + .88 * body)[:, None] * on + sky * .8) / math.pi
+        for l in list(lamps)[:5]:
+            p = np.array(l.matrix_world.translation) - c; L_ = L_ + col * np.array(l.data.color, np.float32) * min(l.data.energy / (4 * math.pi ** 2) / max(p @ p, .3), 6.0) / math.pi
+        full = _up(np.dstack([(L_ * a[:, None]).reshape(h, w, 3), a.reshape(h, w)]).astype(np.float32), x1 - x0, y1 - y0); near = render._box(np.clip((dist[y0:y1, x0:x1] - (D_ - R * .5)) / (R * .9), 0, 1)[..., None].astype(np.float32), 1, 2); full = np.clip(full, 0, None) * near
+        out[y0:y1, x0:x1, :3] = out[y0:y1, x0:x1, :3] * (1 - np.minimum(full[..., 3:], 1)) + full[..., :3]
+
+
 def _shown(S):
     """Every object in the place on screen."""
     on = {o.as_pointer(): o for c in (S.collection, *bpy.data.collections) if not c.hide_render for o in c.objects if not o.hide_render}
@@ -443,9 +490,21 @@ class _Shade:
         return (z[k] < h) * (1 - fu) * (1 - fv) + (z[k + 1] < h) * fu * (1 - fv) + (z[k + self.n] < h) * (1 - fu) * fv + (z[k + self.n + 1] < h) * fu * fv
 
 
+def _edges(z, r=3):
+    """The depth of a pixel on an edge that the lens blurs comes from one random ray, so the edge comes out speckled: take what most of its neighbours see."""
+    H, W = z.shape; near, far = z.copy(), z.copy()
+    for k in (1, 2):
+        for ax in (0, 1):
+            a, b = np.roll(near, k, ax), np.roll(near, -k, ax); c, d = np.roll(far, k, ax), np.roll(far, -k, ax); near = np.minimum(near, np.minimum(a, b)); far = np.maximum(far, np.maximum(c, d))
+    y, x = np.nonzero(far > near * 1.08 + 0.02); out = z.copy(); o = np.arange(-r, r + 1); dy, dx = (q.ravel() for q in np.meshgrid(o, o))
+    for i in range(0, len(y), 200000):
+        a, b = y[i:i + 200000], x[i:i + 200000]; v = z[np.clip(a[:, None] + dy, 0, H - 1), np.clip(b[:, None] + dx, 0, W - 1)]; m = v.shape[1] // 2; out[a, b] = np.partition(v, m, 1)[:, m]
+    return out
+
+
 def _air(lin, S, f, cols=180, deep=34):
     """Everything between the lens and the place. lin[..., 3] is the depth of each pixel in metres."""
-    H, W = lin.shape[:2]; cam = S.camera; mw = cam.matrix_world; eye = np.array(mw.translation, np.float64); wd = S.world; out = lin.copy()
+    lin = lin.copy(); lin[..., 3] = _edges(lin[..., 3]); H, W = lin.shape[:2]; cam = S.camera; mw = cam.matrix_world; eye = np.array(mw.translation, np.float64); wd = S.world; out = lin.copy()
     a = next((o for o in _shown(S) if o.name.startswith("photo_air")), None)
     sun = np.array(wd.get("photo_sun", (0, 0, 1.0))); power = np.array(wd.get("photo_sunlight", (0, 0, 0)), np.float32)
     tr, br, bl, tl = (np.array(mw @ v) for v in cam.data.view_frame(scene=S)); fwd = np.array(mw.to_3x3() @ Vector((0, 0, -1)))
@@ -468,6 +527,7 @@ def _air(lin, S, f, cols=180, deep=34):
         return out
     through()
     if not a:
+        _smoke(out, dist, S, None, sun, power, eye, mw, cam, f)
         return out
     hid = [(c, c.hide_viewport) for c in bpy.data.collections]
     for c, _ in hid:
@@ -517,6 +577,7 @@ def _air(lin, S, f, cols=180, deep=34):
         for o in _shown(S):
             if o.name.startswith("photo_steam"):
                 _steam(out, dist, S, o, eye, d, (h, w), sorted((l for l in halo), key=lambda l: (l.matrix_world.translation - o.matrix_world.translation).length)[:8], f)
+        _smoke(out, dist, S, lit, sun, power, eye, mw, cam, f, halo)
         wet = next((o for o in _shown(S) if o.name.startswith("photo_rain")), None)
         if wet:
             _rain(out, dist, wet, S, eye, mw, cam, f)
