@@ -50,7 +50,7 @@ Call `inked.look()` once, after `render.setup()`. It sets the grade: AgX base co
 This style does not choose what the Reel shows: the story, numbers and comparisons come only from the script and genre. The opening rule decides only how the first shot looks. No real brands, logos, readable signs (except words from `meta.json`), real people or landmarks; the only brand lettering on screen is Mr. Fino's own cap and shirt.
 
 ## Render settings (`render.setup`)
-- Cycles CPU, 810x1440, 30 fps, adaptive sampling, OpenImageDenoise; the pipeline upscales the set to 1080x1920 and renders captions natively at 1080x1920. `inked.look()` sets 24 samples and few bounces (the painted materials need no more). Light motion blur (shutter 0.4) on.
+- Cycles CPU, 810x1440, 30 fps, adaptive sampling, OpenImageDenoise; the pipeline upscales the set to 1080x1920 and renders captions natively at 1080x1920. `inked.look()` sets 20 samples and few bounces (the painted materials need no more). Light motion blur (shutter 0.4) on.
 - Cutout drawings are made once per pose and cached, so they cost almost nothing. Smoke, dust and gravel are keyed meshes, never simulations.
 - Aim under 40 s per frame on 4 cores. If over, cut in this order: fewer smoke puffs (`every=3`), fewer pebbles, less dressing out of shot, fewer lights, then 18 samples.
 - Keep a set under about 2,500 objects; use `kit.instance` and the batch for repeats.

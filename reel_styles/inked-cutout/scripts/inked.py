@@ -68,7 +68,7 @@ def opening():
 
 
 # ------------------------------------------------------------------ look
-def look(samples=24):
+def look(samples=20):
     """Grade (lifted blue-violet shadows, cream-gold highlights, soft vignette), bloom on practicals,
     no grain; captions with a 3 px black outline and a soft drop shadow, never graded."""
     S = bpy.context.scene
@@ -343,14 +343,15 @@ def hills(y=34.0, width=120, time="day", rows=3, seed=4):
         tones = ["26345C", "2A3868", "2E3D74", "32427E"]
     elif time == "sunset":
         tones = ["A88A48", "BB9058", "CC9C70", "DBAA86"]
+    far = lambda c: _noise_mat(f"far_{c}", c, 0.8, var=0.14, scale=1.2)      # no light inside the leaves: too far to see, slow to draw
     for r in range(rows):
-        yy = y + r * 16; m = foliage(tones[r]) if r else SL.surface("grass_path_2", 7.0, tint=tones[0], relief=1.0, coords="object", name=f"hill_{time}")
+        yy = y + r * 16; m = far(tones[r]) if r else SL.surface("grass_path_2", 7.0, tint=tones[0], relief=1.0, coords="object", name=f"hill_{time}")
         for k in range(int(width / 14) + 1):
             cx = -width / 2 + k * 14 + rng.uniform(-4, 4); hh = rng.uniform(2.6, 5.2) * (1 + r * 0.75)
             ball((cx, yy + rng.uniform(-3, 3), -0.6), 1.0, m, scale=(rng.uniform(10, 16), 8, hh), sub=4)
             for _ in range(5 if r == 0 else 3):
                 u = rng.uniform(-0.75, 0.75); tx = cx + u * 11; tz = -0.6 + hh * math.sqrt(max(0.05, 1 - u * u)) - 0.25
-                c = foliage("5E8A3E" if time == "day" else tones[r]); s_ = rng.uniform(0.5, 1.1)
+                c = far("5E8A3E" if time == "day" else tones[r]); s_ = rng.uniform(0.5, 1.1)
                 ball((tx, yy - 0.5, tz + s_ * 0.8), s_, c, scale=(1, 1, rng.uniform(1.0, 1.7)), sub=2)
             if r == 0 and rng.random() < 0.6:
                 house(cx + rng.uniform(-3, 3), yy - 7.5, 2.4, 2.0, 2.0, wall="F2E6C8", detail=False, night=time == "night")

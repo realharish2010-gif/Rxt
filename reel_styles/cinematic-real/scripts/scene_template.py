@@ -30,7 +30,7 @@ def hero(**kw):         # the same buddy in every place: same arguments every ti
 # --- PLACE 1 (a real place the story starts in; a furnished morning living room is one example) ---
 with D.place("home", exposure=0.0, bounds=((-3.2, -3.9, 0), (3.2, 5.8, 3.05))):   # stay inside the walls
     real.room(frames=FRAMES, dusk=False, tube=False, lamp_power=25)   # morning: a hard sun shaft across the floor
-    real.dining_edge((2.15, 0.5, 0), rz=0.3)     # out-of-focus foreground for depth
+    real.dining_edge((2.45, -0.7, 0), rz=0.3)     # out-of-focus foreground for depth
     real.B.flush("fg")
     # the story's own things: find them in the set library (reel_helpers/set-library/SKILL.md)
     L.prop("vintage_suitcase", (-1.55, 3.7, 0), rz=0.5)
