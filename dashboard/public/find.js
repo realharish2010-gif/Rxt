@@ -49,7 +49,7 @@
   function results(q) {
     const words = q.toLowerCase().split(/\s+/).filter(Boolean), out = [];
     const best = (list, n) => list.map((x) => ({ x, s: words.length ? score(words, x.name, x.more || "") : 1 })).filter((r) => r.s).sort((a, b) => b.s - a.s).slice(0, n).map((r) => r.x);
-    const pages = best(Object.keys(PAGES).map((k) => ({ name: A.TITLES[k], more: PAGES[k], go: k === "overview" ? "#/" : `#/${k}`, icon: A.TITLES[k].charAt(0), sub: "Page" })), words.length ? 5 : 15);
+    const pages = best(Object.keys(PAGES).map((k) => ({ name: A.TITLES[k], more: PAGES[k], go: k === "overview" ? "#/" : `#/${k}`, icon: A.TITLES[k].charAt(0), sub: "" })), words.length ? 5 : 15);
     const acts = best(actions().map(([name, go, sub, more]) => ({ name, go, sub, more, icon: "+" })), 5);
     if (!words.length) return [["Do something", acts], ["Go to", pages]];
     if (pages.length) out.push(["Pages", pages]);

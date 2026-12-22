@@ -186,7 +186,7 @@
     function next() {
       while (active < 4 && wait.length) {
         const el = wait.shift();
-        if (!el.isConnected) continue;
+        if (!el.isConnected || !el.dataset.thumb) continue;
         active++;
         make(el).finally(() => { active--; next(); });
       }
