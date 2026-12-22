@@ -15,7 +15,7 @@ setTimeout(async function () {
       win.document.documentElement.setAttribute("data-desk", modes[mi]); 
       for (var i = 0; i < R.length; i++) {
         var r = R[i]; if (win.location.hash !== "#/" + r) win.location.hash = "#/" + r; var n0 = win.__errs.length;
-        await wait(700); for (var t = 0; t < 12 && d.querySelector("#page .sk-page, #page .sk"); t++) await wait(250); await wait(350);
+        await wait(700); for (var t = 0; t < 12 && d.querySelector("#page .wait"); t++) await wait(250); await wait(350);
         win.__errs.slice(n0).forEach(function (e) { add("ERR " + e.slice(0, 130), w, r); });
         if (win.location.hash !== "#/" + r) add("ROUTE went to " + win.location.hash, w, r);
         if (d.documentElement.scrollWidth > win.innerWidth) add("PAGE WIDER " + d.documentElement.scrollWidth, w, r);
