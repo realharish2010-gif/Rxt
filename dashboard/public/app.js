@@ -487,7 +487,7 @@
       <button class="btn btn-ghost btn-sm" id="logout">Sign out</button>`;
     // The phone "More" sheet shows who is signed in and holds Sign out too.
     $("#more-me").innerHTML = `${me.picture ? `<img src="${esc(me.picture)}" alt="" referrerpolicy="no-referrer">` : `<span class="more-avatar">${esc((me.name || me.email || "?").trim().charAt(0).toUpperCase())}</span>`}
-      <span class="more-who"><b>${esc(me.name || me.email || me.github)}</b><small>${esc(cap(me.role))}${me.email && me.name ? ` · ${esc(me.email)}` : ""}</small></span>
+      <span class="more-who"><b>${esc(me.name || me.email || me.github)}</b><small>${esc(cap(me.role))}${me.email && me.name ? `, ${esc(me.email)}` : ""}</small></span>
       <button class="btn btn-ghost btn-sm" id="logout-more">Sign out</button>`;
     $("#logout").onclick = logout;
     $("#logout-more").onclick = logout;
@@ -820,7 +820,7 @@
   const STYLES = {};
   const noteStyles = (list) => { (list || []).forEach((g) => { STYLES[g.id] = g.name; }); };
   const styleName = (id) => (id && id !== "auto" ? (STYLES[id] || cap(String(id).replace(/-/g, " "))) : "");
-  // What a slot will post, in words: "Reel · Mini drama", "Bot decides" ...
+  // What a slot will post, in words: "Reel, Mini drama", "Bot decides" ...
   function planText(v, reels, name) {
     if (!v) return "Off";
     const fmt = v.format === "auto" ? ((reels?.slots || []).includes(name) && reels?.enabled !== false ? "Bot decides (usually a Reel)" : "Bot decides (usually a carousel)") : FORMAT_LABEL[v.format];
@@ -828,7 +828,7 @@
     if (v.type !== "auto" && v.format !== "reel") bits.push(TYPE_LABEL[v.type]);  // Reels: Claude invents the idea
     if (v.genre && v.format !== "carousel") bits.push(`${v.format === "auto" ? "Reel genre " : ""}${genreName(v.genre)}`);
     if (v.style && v.format !== "carousel") bits.push(`${styleName(v.style)} style`);
-    return bits.join(" · ");
+    return bits.join(", ");
   }
 
   const activeRun = (runs, wf) => (runs || []).find((r) => (!wf || r.workflow === wf) && r.status !== "completed");
@@ -925,7 +925,7 @@
     return `<div class="run" data-run="${r.id}">
       ${l.badge}
       <div class="run-main"><div class="title">${esc(l.wf)}${l.quick ? ' <span class="muted small">no post due</span>' : ""}</div>
-      <div class="sub">${esc(fmtDate(r.created_at))} · ${esc(l.how)}${runTime(r, l) ? ` · ${runTime(r, l)}` : ""}</div></div>
+      <div class="sub">${esc(fmtDate(r.created_at))}, ${esc(l.how)}${runTime(r, l) ? `, ${runTime(r, l)}` : ""}</div></div>
       <div class="row run-acts"><button class="btn btn-ghost btn-sm" data-steps="${r.id}" aria-expanded="${openSteps.has(String(r.id))}">Steps</button><a class="btn btn-ghost btn-sm" href="${esc(r.url)}" target="_blank" rel="noopener">GitHub</a></div>
       <div class="run-steps"></div>
     </div>`;
@@ -1462,7 +1462,7 @@
       ${queueThumb(x, q)}
       <div class="q-main">
         <div class="title">${esc(x.topic || x.id)}</div>
-        <div class="muted small">${esc(kindLabel(x))} · ${esc(weekday(x.not_before || ""))} ${esc(dayLabel(x.not_before))}, ${esc(cap(x.slot))} · ${esc(ANGLE_LABEL[x.angle] || cap(x.angle || "educational"))}${x.added_by ? ` · added by ${esc(x.added_by)}` : ""}</div>
+        <div class="muted small">${esc(kindLabel(x))}, ${esc(weekday(x.not_before || ""))} ${esc(dayLabel(x.not_before))}, ${esc(cap(x.slot))}, ${esc(ANGLE_LABEL[x.angle] || cap(x.angle || "educational"))}${x.added_by ? `, added by ${esc(x.added_by)}` : ""}</div>
         <div><span class="badge ${s.cls}">${esc(s.text)}</span>${s.note ? ` <span class="muted small">${esc(s.note)}</span>` : ""}</div>
       </div>
       ${open && canPost() ? `<div class="row"><button class="btn btn-ghost btn-sm" data-edit="${esc(x.id)}">Edit</button><button class="btn btn-ghost btn-sm" data-del="${esc(x.id)}">Remove</button></div>` : ""}
@@ -1516,7 +1516,7 @@
           </fieldset>
           <fieldset><legend><label for="q-caption">Caption</label></legend>
             <textarea id="q-caption" rows="6" placeholder="The words and hashtags that go under the post"></textarea>
-            <p class="small muted"><span id="q-count">0</span>${q.captionFooter ? ` · this line is added at the end: <i>${esc(q.captionFooter)}</i>` : ""}</p>
+            <p class="small muted"><span id="q-count">0</span>${q.captionFooter ? `, this line is added at the end: <i>${esc(q.captionFooter)}</i>` : ""}</p>
           </fieldset>
           <fieldset><legend>When</legend>
             <div class="row"><input type="date" id="q-day" min="${t.day}" value="${t.day}" aria-label="Day"><span class="muted small" id="q-day-note"></span></div>
@@ -1732,7 +1732,7 @@
       $("#q-trial-box").hidden = k !== "reel";
       $("#q-previews").innerHTML = picked.map((p, i) => `<div class="q-prev">
         ${/\.(mp4|mov|m4v)$/i.test(p.file.name) ? `<video src="${p.url}" muted playsinline controls preload="metadata"></video>` : `<img src="${p.url}" alt="">`}
-        <div class="q-prev-bar"><span class="small">${k === "carousel" ? `${i + 1}. ` : ""}${esc(p.file.name)} · ${mb(p.file.size)}${p.seconds ? ` · ${Math.round(p.seconds)} s` : ""}</span>
+        <div class="q-prev-bar"><span class="small">${k === "carousel" ? `${i + 1}. ` : ""}${esc(p.file.name)}, ${mb(p.file.size)}${p.seconds ? `, ${Math.round(p.seconds)} s` : ""}</span>
           <span>${k === "carousel" && i > 0 ? `<button type="button" class="btn btn-ghost btn-sm" data-left="${i}" aria-label="Move earlier">←</button>` : ""}${k === "carousel" && i < picked.length - 1 ? `<button type="button" class="btn btn-ghost btn-sm" data-right="${i}" aria-label="Move later">→</button>` : ""}<button type="button" class="btn btn-ghost btn-sm" data-rm="${i}" aria-label="Remove">×</button></span></div></div>`).join("");
       $("#q-previews").querySelectorAll("[data-rm]").forEach((b) => { b.onclick = () => { const [p] = picked.splice(Number(b.dataset.rm), 1); URL.revokeObjectURL(p.url); drawFiles(); check(); }; });
       $("#q-previews").querySelectorAll("[data-left]").forEach((b) => { b.onclick = () => { const i = Number(b.dataset.left); [picked[i - 1], picked[i]] = [picked[i], picked[i - 1]]; drawFiles(); check(); }; });
@@ -2490,7 +2490,7 @@
     const editing = query().get("edit") || "";
     const ticks = (name, on) => `<div class="scope-ticks">${genres.map((g) => `<label class="check-inline"><input type="checkbox" name="${name}" value="${esc(g.id)}" ${on.includes(g.id) ? "checked" : ""}> ${esc(g.name)}</label>`).join("")}</div>`;
     const trackRow = (t) => {
-      const meta = [t.seconds ? mmss(t.seconds) : "", t.bpm ? `${t.bpm} BPM` : "", (t.moods || []).join(", ")].filter(Boolean).join(" · ");
+      const meta = [t.seconds ? mmss(t.seconds) : "", t.bpm ? `${t.bpm} BPM` : "", (t.moods || []).join(", ")].filter(Boolean).join(", ");
       const on = t.genres || [];
       return `<article class="genre-item music-item ${t.id === editing ? "is-editing" : ""}" data-id="${esc(t.id)}">
         <div class="item-head music-head">
@@ -2663,7 +2663,7 @@
         const bpm = musicTempo(s), best = musicBest(s, 25);
         picked = { buf, ext, seconds: Math.round(s.seconds), bpm, best };
         if (bpm && !form.bpm.value) form.bpm.value = bpm;
-        info.textContent = `${mmss(s.seconds)} long${bpm ? ` · about ${bpm} BPM` : ""} · a 25 s Reel would start at ${mmss(best)}.`;
+        info.textContent = `${mmss(s.seconds)} long${bpm ? `, about ${bpm} BPM` : ""}, a 25 s Reel would start at ${mmss(best)}.`;
       } catch {
         info.textContent = "This browser can't read that file. Try an MP3 or M4A.";
         form.file.value = "";
@@ -3257,7 +3257,7 @@
         const k = alertKind(i.title);
         return `<div class="card alert-card">
           <div class="card-head"><h2>${esc(alertName(i.title))}</h2><span class="badge ${k.cls}">${esc(k.label)}</span></div>
-          <p class="muted small">First seen ${esc(fmtDate(i.created_at))} ${tzLabel()}${i.comments ? ` · happened again ${i.comments} time${i.comments > 1 ? "s" : ""}, last ${esc(ago(i.updated_at))}` : ""}</p>
+          <p class="muted small">First seen ${esc(fmtDate(i.created_at))} ${tzLabel()}${i.comments ? `, happened again ${i.comments} time${i.comments > 1 ? "s" : ""}, last ${esc(ago(i.updated_at))}` : ""}</p>
           <div class="md">${window.renderMarkdown(i.latest ? i.latest.body.replace(/^\*\*It happened again\.\*\*\s*/, "") : i.body)}</div>
           <div class="row">
             ${canPost() ? `<button class="btn btn-sm" data-close="${i.number}" data-title="${esc(alertName(i.title))}">Mark fixed</button>` : ""}
@@ -3363,16 +3363,16 @@
     const draw = () => {
       const label = (e) => {
         const det = e.details || {};
-        if (e.action === "changed the slot plan") return `Changed the slots · from ${esc(det.from)}: ${esc(det.slots)}`;
-        if (e.action === "started a post") return `Started a post · slot ${esc(det.slot)}, format ${esc(det.format)}${det.genre && det.genre !== "auto" ? `, genre ${esc(det.genre)}` : ""}${det.force ? ", post anyway" : ""}`;
-        if (/a Reel genre$/.test(e.action)) return `${esc(cap(e.action))} · ${esc(det.name || det.id || "")}`;
-        if (/Reel (style|helper)|default Reel style|helper's styles|Reel style rotation/.test(e.action)) return `${esc(cap(e.action))} · ${esc(det.name || det.id || "")}${det.scope ? ` (${esc(det.scope)})` : ""}`;
-        if (e.action === "remade a Reel in another style") return `Remade a Reel in another style · ${esc(det.restyle || "")} as ${esc(det.style || "")}`;
+        if (e.action === "changed the slot plan") return `Changed the slots, from ${esc(det.from)}: ${esc(det.slots)}`;
+        if (e.action === "started a post") return `Started a post, slot ${esc(det.slot)}, format ${esc(det.format)}${det.genre && det.genre !== "auto" ? `, genre ${esc(det.genre)}` : ""}${det.force ? ", post anyway" : ""}`;
+        if (/a Reel genre$/.test(e.action)) return `${esc(cap(e.action))}, ${esc(det.name || det.id || "")}`;
+        if (/Reel (style|helper)|default Reel style|helper's styles|Reel style rotation/.test(e.action)) return `${esc(cap(e.action))}, ${esc(det.name || det.id || "")}${det.scope ? ` (${esc(det.scope)})` : ""}`;
+        if (e.action === "remade a Reel in another style") return `Remade a Reel in another style, ${esc(det.restyle || "")} as ${esc(det.style || "")}`;
         if (e.action === "marked the draft as posted") return `Marked the draft “${esc(det.topic)}” as posted (put on Instagram by hand)`;
         if (e.action === "published the draft") return `Published the draft “${esc(det.topic)}”${det.force ? " (post anyway)" : ""}`;
         if (e.action === "ran the health check") return "Ran the health check";
-        if (e.action === "marked an alert fixed") return `Marked alert fixed · ${esc(det.title || "")}`;
-        if (e.action === "sign-in refused") return `<span class="error">Sign-in refused</span> · ${esc(det.reason || "")}`;
+        if (e.action === "marked an alert fixed") return `Marked alert fixed, ${esc(det.title || "")}`;
+        if (e.action === "sign-in refused") return `<span class="error">Sign-in refused</span>, ${esc(det.reason || "")}`;
         return esc(cap(e.action));
       };
       const words = $("#au-q").value.toLowerCase().split(/\s+/).filter(Boolean), who = $("#au-who").value;
