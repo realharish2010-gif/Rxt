@@ -22,7 +22,7 @@
     if (!box) return;
     box.remove();
     box = null;
-    document.body.classList.remove("modal-open");
+    document.body.style.overflow = "";
     document.querySelector(".page").inert = false;
     if (watcher) { const w = watcher; watcher = null; w.onclose = null; w.destroy(); }
     if (from && from.isConnected) from.focus({ preventScroll: true });
@@ -97,11 +97,11 @@
     from = document.activeElement;
     box = document.createElement("div");
     box.className = "modal";
-    box.innerHTML = `<div class="find-box" role="dialog" aria-modal="true" aria-label="Search the desk">
+    box.innerHTML = `<div class="modal-box find-box" role="dialog" aria-modal="true" aria-label="Search the desk">
       <label><input type="search" placeholder="Search posts, pages and actions" autocomplete="off" spellcheck="false" enterkeyhint="go" role="combobox" aria-expanded="true" aria-controls="find-list" aria-label="Search posts, pages and actions"></label>
       <div class="find-list" id="find-list" role="listbox" aria-label="Results"></div><span class="sr-only" role="status"></span></div>`;
     document.body.append(box);
-    document.body.classList.add("modal-open");
+    document.body.style.overflow = "hidden";
     document.querySelector(".page").inert = true;
     if ("CloseWatcher" in window) { try { watcher = new CloseWatcher(); watcher.onclose = () => { watcher = null; close(); }; } catch { watcher = null; } }
     const input = box.querySelector("input");

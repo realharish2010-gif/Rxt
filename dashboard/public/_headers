@@ -6,10 +6,12 @@
   Cross-Origin-Opener-Policy: same-origin-allow-popups
   Permissions-Policy: camera=(), microphone=(), geolocation=()
 
-# Fonts, pictures and Three.js are kept by the browser for 30 days. Give a changed file a new name.
-/fonts/*
-  Cache-Control: public, max-age=2592000, immutable
-/img/*
+# Fonts and Three.js never change: the browser keeps them for 30 days. Pictures are kept for a week.
+/*.woff2
   Cache-Control: public, max-age=2592000, immutable
 /vendor/*
   Cache-Control: public, max-age=2592000, immutable
+/*.webp
+  Cache-Control: public, max-age=604800
+/*.svg
+  Cache-Control: public, max-age=604800
