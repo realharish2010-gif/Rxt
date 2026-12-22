@@ -16,7 +16,7 @@ setTimeout(async function () {
       if (/^(SCRIPT|STYLE|OPTION|BR|SOURCE)$/.test(e.tagName) || e.closest("svg svg, .zz")) return; if (e.closest(".loader, #zz-e, .modal, #modal, .toast, .shutter, .cursor-ring")) return;
       var own = [].filter.call(e.childNodes, function (n) { return n.nodeType === 3; }).map(function (n) { return n.nodeValue.trim(); }).join(" ").replace(/\d+/g, "0").slice(0, 26), cl = (typeof e.className === "string" ? e.className : (e.getAttribute("class") || "")).trim().split(/\s+/).filter(function (c) { return c && !/^(in|on|is-|seen|mag|zz)/.test(c); }).sort().join(".");
       var sig = e.tagName.toLowerCase() + (e.id ? "#" + e.id : "") + (cl ? "." + cl : "") + (own ? " '" + own + "'" : ""), n = seen[sig] = (seen[sig] || 0) + 1, b = e.getBoundingClientRect(), pb = e.parentElement.getBoundingClientRect(), cs = win.getComputedStyle(e), o = {};
-      P.forEach(function (p) { o[p] = String(cs[p]).replace(/https?:\/\/[^/"]+/g, "").replace("/zzlive", ""); });
+      P.forEach(function (p) { o[p] = String(cs[p]).replace(/https?:\/\/[^/"]+/g, "").replace(/\/zzlive/g, ""); });
       ["::before", "::after"].forEach(function (x) { var c = win.getComputedStyle(e, x); if (c.content !== "none" && c.content !== "normal") o[x] = [c.content, c.color, c.backgroundColor, c.backgroundImage, c.width, c.height, c.opacity, c.transform, c.borderTopColor].join(" ").replace(/https?:\/\/[^/"]+/g, ""); });
       out.push({ sig: sig, key: sig + "~" + n, x: b.left - pb.left, y: b.top - pb.top, w: b.width, h: b.height, o: o, e: e });
     });
