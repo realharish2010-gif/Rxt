@@ -1193,12 +1193,11 @@ async function facebookNumbers(env, published) {
   const out = { enabled: true, reels: [], errors: [] };
   await Promise.all(posts.map(async (p) => {
     const id = String(p.crossposts.facebook.id);
-    const row = { id, topic: p.hook || p.topic || "", posted_at: p.at || null, metrics: {}, link: null };
+    const row = { id, topic: p.hook || p.topic || "", posted_at: p.at || null, metrics: {},
+      // built here, not asked for: a second call per Reel would pass Cloudflare's limit of 50 calls a request
+      link: /^\d+$/.test(id) ? `https://www.facebook.com/reel/${id}` : null };
     try {
-      const [ins, info] = await Promise.all([
-        get(`${id}/video_insights`, { metric: FB_METRICS.join(",") }),
-        get(id, { fields: "permalink_url" }).catch(() => ({})),
-      ]);
+      const ins = await get(`${id}/video_insights`, { metric: FB_METRICS.join(",") });
       for (const m of ins.data || []) {
         const v = (m.values || [])[0]?.value;
         if (m.name === "post_video_social_actions" && v && typeof v === "object") {
@@ -1210,7 +1209,6 @@ async function facebookNumbers(env, published) {
           row.metrics[{ blue_reels_play_count: "plays", post_impressions_unique: "reach", post_video_avg_time_watched: "avg_watch_ms" }[m.name] || m.name] = v;
         }
       }
-      if (info.permalink_url) row.link = info.permalink_url.startsWith("http") ? info.permalink_url : `https://www.facebook.com${info.permalink_url}`;
     } catch (e) {
       row.error = e.message;
       out.errors.push(e.message);
