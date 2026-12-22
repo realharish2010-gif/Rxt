@@ -161,7 +161,7 @@ function start() {
     canvas.style.height = phone ? `${H}px` : "";
     if (!phone) { box.style.top = box.style.height = spot = ""; space = -1; box.classList.remove("is-away"); }
     else measure();
-    if (sized === `${W}/${H}/${dpr}`) return;            // a phone's address bar coming or going changes nothing here
+    if (phone && sized === `${W}/${H}/${dpr}`) return;   // a phone's address bar coming or going changes nothing here
     sized = `${W}/${H}/${dpr}`;
     renderer.setPixelRatio(dpr);
     renderer.setSize(W, H, false);
@@ -374,7 +374,7 @@ function start() {
   reduce.addEventListener?.("change", update);
   new MutationObserver(update).observe(document.body, { attributes: true, attributeFilter: ["class"] });
   canvas.addEventListener("webglcontextlost", (e) => { e.preventDefault(); lost = true; box.classList.remove("is-live"); placeSpots(false); if (phone) place(); });
-  canvas.addEventListener("webglcontextrestored", () => { lost = false; shown = false; });
+  canvas.addEventListener("webglcontextrestored", () => { lost = false; if (phone) shown = false; });
 
   frame();
   update();
