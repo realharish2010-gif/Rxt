@@ -478,11 +478,6 @@ body.story-on .wbars.wbars-in .bw::after { animation: bw-bar 0.9s cubic-bezier(0
   font-size: clamp(56px, 9vw, 168px); line-height: 0.92; letter-spacing: -0.025em; color: var(--fg); margin-top: -0.06em;
 }
 .band-row--caps .band-track { transform: translateX(-50%); }
-  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -46%) rotate(-9deg);
-  font: 400 clamp(120px, 18vw, 330px)/1 var(--script); color: var(--gold);
-  text-shadow: 0 3px 0 rgba(12, 20, 16, 0.25);
-  clip-path: inset(-20% 100% -20% -5%);
-}
 
 /* --- hand-drawn underline (Lando's menu): landing nav and step links */
 body.landing #site-nav a::after, body.landing .step-link::before {

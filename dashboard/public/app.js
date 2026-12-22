@@ -1324,7 +1324,7 @@
             <label class="choice"><input type="radio" name="format" value="reel" ${fmt0 === "reel" ? "checked" : ""}><span>Reel<small>20–35 s video</small></span></label>
           </div></fieldset>
           ${genres.length ? `<fieldset id="genre-box"><legend>Reel genre</legend>
-            <select name="genre" class="genre-select"><option value="auto">Follow the slot plan (or take turns)</option>${genres.map((g) => `<option value="${esc(g.id)}" ${g.id === genre0 ? "selected" : ""}>${esc(g.name)}</option>`).join("")}</select>
+            <select name="genre" class="genre-select" aria-label="Reel genre"><option value="auto">Follow the slot plan (or take turns)</option>${genres.map((g) => `<option value="${esc(g.id)}" ${g.id === genre0 ? "selected" : ""}>${esc(g.name)}</option>`).join("")}</select>
             <p class="small muted">Used if this post is a Reel. Claude follows the genre's prompt and invents a brand-new Reel. <a href="#/genres">Edit genres</a></p></fieldset>` : ""}
           ${styles.length > 1 ? `<fieldset id="style-box"><legend>Reel style</legend>
             <div class="looks">

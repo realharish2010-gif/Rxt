@@ -17,6 +17,7 @@ setTimeout(async function () {
         var r = R[i]; if (win.location.hash !== "#/" + r) win.location.hash = "#/" + r; var n0 = win.__errs.length;
         await wait(700); for (var t = 0; t < 12 && d.querySelector("#page .sk-page, #page .sk"); t++) await wait(250); await wait(350);
         win.__errs.slice(n0).forEach(function (e) { add("ERR " + e.slice(0, 130), w, r); });
+        if (win.location.hash !== "#/" + r) add("ROUTE went to " + win.location.hash, w, r);
         if (d.documentElement.scrollWidth > win.innerWidth) add("PAGE WIDER " + d.documentElement.scrollWidth, w, r);
         var vw = d.documentElement.clientWidth, all = d.querySelectorAll("#page *, .header *, .tabbar *, .desk-foot *");
         for (var j = 0; j < all.length; j++) { var e = all[j], b = e.getBoundingClientRect(); if (!b.width || !b.height) continue; var cs = win.getComputedStyle(e); if (cs.visibility === "hidden" || cs.opacity === "0" || e.closest("svg") || e.closest("[aria-hidden=true]")) continue;
@@ -27,10 +28,10 @@ setTimeout(async function () {
           if (/^(INPUT|SELECT|TEXTAREA)$/.test(e.tagName) && e.type !== "hidden" && !(e.labels && e.labels.length) && !e.getAttribute("aria-label") && !e.getAttribute("aria-labelledby")) add("NO LABEL " + name(e), w, r);
           if (e.tagName === "IMG" && e.complete && !e.naturalWidth && e.getAttribute("src")) add("BROKEN IMG " + name(e), w, r);
           var own = [].some.call(e.childNodes, function (n) { return n.nodeType === 3 && n.nodeValue.trim(); });
-          if (own && !e.disabled && !e.closest("[disabled], .film, .thumb, .track, .q-chip")) { if (e.scrollWidth > e.clientWidth + 2 && cs.display !== "inline" && /visible/.test(cs.overflowX)) add("TEXT SPILLS " + name(e), w, r);
+          if (own && !e.disabled && !e.closest("[disabled], .film, .thumb, .track, .q-chip")) { if (e.scrollWidth > e.clientWidth + 2 && cs.display !== "inline" && /visible/.test(cs.overflowX)) add("TEXT SPILLS " + name(e) + " '" + e.textContent.trim().slice(0, 14) + "'", w, r);
             var fs = parseFloat(cs.fontSize); if (fs < 11) add("TINY TEXT " + fs + " " + name(e), w, r);
             var c = rgb(cs.color), bg = [0, 0, 0, 0], op = 1, img = false; for (a = e; a; a = a.parentElement) { var s2 = win.getComputedStyle(a); if (s2.backgroundImage !== "none" && a !== d.body && a.tagName !== "HTML") img = true; op *= +s2.opacity; var g = rgb(s2.backgroundColor); if (g && g[3]) { bg = bg[3] ? over(bg, g) : g; bg[3] = bg[3] === 1 || g[3] === 1 ? 1 : g[3]; if (bg[3] === 1) break; } }
-            if (c && !img && !e.closest(".page-head, .desk-foot")) { if (bg[3] < 1) bg = over(bg, modes[mi] === "light" ? [238, 233, 221, 1] : [11, 19, 16, 1]); c[3] *= op; var x = lum(over(c, bg)), y = lum(bg), k = (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05), need = fs >= 24 || (fs >= 18.6 && +cs.fontWeight >= 700) ? 3 : 4.5; if (k < need - 0.05) add("CONTRAST " + modes[mi] + " " + k.toFixed(1) + " " + name(e), w, r); } }
+            if (c && !img && !e.closest(".page-head, .desk-foot")) { if (bg[3] < 1) bg = over(bg, modes[mi] === "light" ? [238, 233, 221, 1] : [11, 19, 16, 1]); c[3] *= op; var x = lum(over(c, bg)), y = lum(bg), k = (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05), need = fs >= 24 || (fs >= 18.6 && +cs.fontWeight >= 700) ? 3 : 4.5; if (k < need - 0.05) add("CONTRAST " + modes[mi] + " " + k.toFixed(1) + " " + name(e) + " '" + e.textContent.trim().slice(0, 14) + "' " + cs.color + " on " + bg.map(Math.round).join(), w, r); } }
         }
         document.getElementById("o").textContent = "running " + w + " " + modes[mi] + " " + r;
       }
