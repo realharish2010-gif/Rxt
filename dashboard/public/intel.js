@@ -7,7 +7,6 @@
   const A = window.rxtApp;
   if (!A) return;
   const { pages, $, esc, cached, num, num1, cap, fmtDate, ago, setOffset } = A;
-  const page = A.page;
 
   const pct = (v) => (v === null || v === undefined || Number.isNaN(v) ? "–" : `${Math.round(v * 100)}%`);
   const xx = (v) => (v === null || v === undefined ? "–" : `${(Math.round(v * 100) / 100).toFixed(2)}×`);
@@ -50,15 +49,14 @@
 
   // ------------------------------------------------------------------ Analytics intelligence
 
-  pages.analytics = async function () {
-    const tok = A.routeToken();
+  pages.analytics = async function (v) {
     const d = await cached("/api/intel?part=analytics", 60);
-    if (tok !== A.routeToken()) return;  // you opened another page meanwhile
     setOffset((d.schedule || {}).utc_offset);
     const a = d.analysis || {};
     const all = a.posts || [];
-    const ui = { kind: "reel", days: "all", genre: "", topic: "", dim: "genre", open: null };
-    page.innerHTML = `
+    const kept = pages.analytics.ui || {};   // your filters stay put while you look at other pages
+    const ui = pages.analytics.ui = { kind: "reel", days: "all", genre: "", topic: "", dim: "genre", sort: "posted_at", down: true, ...kept, open: null };
+    v.show(`
       <div class="page-head"><div><h1>Analytics <em>intelligence</em></h1>
         <p class="muted">Every post against this account's own typical post, what goes with better results, and a growth check. ${esc(freshLine(d.freshness, "instagram", "Instagram read"))}.</p></div>
         <a class="btn btn-ghost btn-sm" href="#/reports?doc=intel-analysis">Full report</a></div>
@@ -70,7 +68,7 @@
         <select id="ai-topic" aria-label="Topic"></select>
       </div>
       <div id="ai-body"></div>
-      <div class="card" id="ai-fb"><div class="card-head"><h2>Facebook Reels</h2><span class="muted small">live from the Facebook Page · to look at only, the bot does not learn from these</span></div><p class="muted small">Loading…</p></div>`;
+      <div class="card" id="ai-fb"><div class="card-head"><h2>Facebook Reels</h2><span class="muted small">live from the Facebook Page · to look at only, the bot does not learn from these</span></div><p class="muted small">Loading…</p></div>`);
     facebookCard();
     if (!all.length) {
       $("#ai-body").innerHTML = '<div class="card empty"><h2>No numbers yet</h2><p>The intelligence job reads Instagram every 4 hours. The first results show up after its first run.</p></div>';
@@ -123,7 +121,7 @@
           <p class="muted small" style="margin:12px 0 0">All-time estimates: the date, genre and topic filters don't change this section. Bot-made posts only, each against our other posts. Estimates are pulled toward typical until enough posts back them, so one viral post cannot top a list on its own. Correlation, not proof: a deliberate test is what settles it.</p></div>
         <div class="card"><div class="card-head"><h2>Leaders</h2></div><div class="leaders" id="ai-leaders"></div></div>
         <div class="card" id="ai-drill" hidden></div>
-        <div class="card"><div class="card-head"><h2>Every post</h2></div><div class="table-wrap" id="ai-table"></div></div>
+        <div class="card"><div class="card-head"><h2>Every post</h2><button class="btn btn-ghost btn-sm" id="ai-csv">Download as CSV</button></div><div class="table-wrap" id="ai-table"></div></div>
         <div class="card"><div class="card-head"><h2>What Instagram gives us</h2></div><div class="avail">
           ${["measured", "estimated", "unavailable"].map((k) => `<div><h3>${kindBadge(k)}</h3><ul>${((a.availability || {})[k] || []).map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>`).join("")}</div></div>`;
       drawDots(rows);
@@ -132,13 +130,37 @@
       if (dims.length) { $("#ai-dim").value = ui.dim; $("#ai-dim").onchange = () => { ui.dim = $("#ai-dim").value; drawGroups(); }; }
       drawGroups();
       drawLeaders(rows);
-      $("#ai-table").innerHTML = `<table><thead><tr><th>Posted</th><th>Hook</th>${ui.kind === "reel" ? "<th>Genre</th><th>Style</th>" : "<th>Type</th>"}<th class="num">${cap(metric)}</th><th class="num">vs typical</th><th class="num">Shares</th><th class="num">Saves</th>${ui.kind === "reel" ? '<th class="num">Watch-through</th>' : ""}<th>At</th></tr></thead><tbody>
-        ${rows.slice().reverse().map((p) => `<tr class="click" data-id="${esc(p.media_id)}"><td>${esc(fmtDate(p.posted_at, false))}</td><td><button type="button" class="linkish" data-id="${esc(p.media_id)}">${esc((p.hook || p.topic || "Post").slice(0, 70))}</button>${p.source !== "bot" ? ` <span class="badge info">${esc(p.source)}</span>` : ""}</td>
-          ${ui.kind === "reel" ? `<td>${esc(p.genre || "")}</td><td>${esc(p.style || "")}</td>` : `<td>${esc(p.angle || "")}</td>`}
-          <td class="num">${num(p.latest[metric])}</td><td class="num">${xx(p.score)}</td><td class="num">${num(p.latest.shares)}</td><td class="num">${num(p.latest.saved)}</td>
-          ${ui.kind === "reel" ? `<td class="num">${pct(p.derived.watch_through)}</td>` : ""}<td class="small muted">${esc(p.latest_checkpoint)}</td></tr>`).join("")}</tbody></table>`;
-      document.querySelectorAll("#ai-table tr.click").forEach((tr) => { tr.onclick = () => drill(tr.dataset.id); });  // the button inside each row gives keyboard access
+      drawTable(rows, metric);
       if (ui.open && rows.some((p) => p.media_id === ui.open)) drill(ui.open);
+    };
+
+    // Every post as a table: press a column's name to sort by it.
+    const drawTable = (rows, metric) => {
+      const reel = ui.kind === "reel", m = (k) => (p) => p.latest[k];
+      const cols = [["posted_at", "Posted", (p) => p.posted_at, (p) => esc(fmtDate(p.posted_at, false))],
+        ["hook", "Hook", (p) => (p.hook || p.topic || "").toLowerCase(), (p) => `<button type="button" class="linkish" data-id="${esc(p.media_id)}">${esc((p.hook || p.topic || "Post").slice(0, 70))}</button>${p.source !== "bot" ? ` <span class="badge info">${esc(p.source)}</span>` : ""}`],
+        ...(reel ? [["genre", "Genre", (p) => p.genre, (p) => esc(p.genre || "")], ["style", "Style", (p) => p.style, (p) => esc(p.style || "")]] : [["angle", "Type", (p) => p.angle, (p) => esc(p.angle || "")]]),
+        [metric, cap(metric), m(metric), (p) => num(p.latest[metric]), 1], ["score", "vs typical", (p) => p.score, (p) => xx(p.score), 1], ["shares", "Shares", m("shares"), (p) => num(p.latest.shares), 1], ["saved", "Saves", m("saved"), (p) => num(p.latest.saved), 1],
+        ...(reel ? [["watch_through", "Watch-through", (p) => p.derived.watch_through, (p) => pct(p.derived.watch_through), 1]] : []),
+        ["age", "At", (p) => p.latest_checkpoint, (p) => `<span class="small muted">${esc(p.latest_checkpoint)}</span>`]];
+      if (!cols.some((c) => c[0] === ui.sort)) ui.sort = "posted_at";
+      const by = cols.find((c) => c[0] === ui.sort)[2];
+      const none = (x) => x === null || x === undefined || x === "" || Number.isNaN(x);
+      const sorted = rows.slice().sort((p, r) => { const a = by(p), b = by(r); if (none(a) || none(b)) return none(a) - none(b); return (a < b ? -1 : a > b ? 1 : 0) * (ui.down ? -1 : 1); });
+      $("#ai-table").innerHTML = `<table><thead><tr>${cols.map(([k, l, , , n]) => `<th class="${n ? "num" : ""}" aria-sort="${ui.sort === k ? (ui.down ? "descending" : "ascending") : "none"}"><button class="sort" data-k="${k}">${esc(l)}</button></th>`).join("")}</tr></thead><tbody>
+        ${sorted.map((p) => `<tr class="click" data-id="${esc(p.media_id)}">${cols.map(([, , , show, n]) => `<td class="${n ? "num" : ""}">${show(p)}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+      document.querySelectorAll("#ai-table .sort").forEach((b) => { b.onclick = () => { if (ui.sort === b.dataset.k) ui.down = !ui.down; else { ui.sort = b.dataset.k; ui.down = !["hook", "genre", "style", "angle"].includes(ui.sort); } drawTable(rows, metric); document.querySelector(`#ai-table .sort[data-k="${ui.sort}"]`)?.focus(); }; });
+      document.querySelectorAll("#ai-table tr.click").forEach((tr) => { tr.onclick = () => drill(tr.dataset.id); });  // the button inside each row gives keyboard access
+      $("#ai-csv").onclick = () => {
+        const q2 = (x) => { const t = none(x) ? "" : String(x); return /[",\n]|^[=+@-]/.test(t) ? `"${(/^[=+@-]/.test(t) && Number.isNaN(Number(t)) ? "'" : "") + t.replace(/"/g, '""')}"` : t; };
+        const heads = ["posted_at", "hook", "topic", "format", "genre", "style", "type", "slot", "views", "reach", "likes", "comments", "saves", "shares", "vs_typical", "watch_through", "kept_past_3s"];
+        const lines = sorted.map((p) => [p.posted_at, p.hook, p.topic, p.format, p.genre, p.style, p.angle, p.slot, p.latest.views, p.latest.reach, p.latest.likes, p.latest.comments, p.latest.saved, p.latest.shares, p.score, p.derived.watch_through, p.derived.hook_hold].map(q2).join(","));
+        const a2 = document.createElement("a");
+        a2.href = URL.createObjectURL(new Blob(["\ufeff" + [heads.join(","), ...lines].join("\r\n")], { type: "text/csv" }));
+        a2.download = `rxt-${reel ? "reels" : "carousels"}-${new Date().toISOString().slice(0, 10)}.csv`;
+        a2.click();
+        setTimeout(() => URL.revokeObjectURL(a2.href), 5000);
+      };
     };
 
     const drawDots = (rows) => {
@@ -199,7 +221,7 @@
       const link = safeLink(p.permalink || c.permalink);
       const box = $("#ai-drill");
       box.hidden = false;
-      box.innerHTML = `<div class="card-head"><h2>${esc((p.hook || p.topic || "Post").slice(0, 90))}</h2><div class="row">${link ? `<a class="btn btn-ghost btn-sm" href="${esc(link)}" target="_blank" rel="noopener noreferrer">Open on Instagram</a>` : ""}<button class="btn btn-ghost btn-sm" id="ai-close">Close</button></div></div>
+      box.innerHTML = `<div class="card-head"><h2>${esc((p.hook || p.topic || "Post").slice(0, 90))}</h2><div class="row"><button class="btn btn-ghost btn-sm" id="ai-see">See the post</button>${link ? `<a class="btn btn-ghost btn-sm" href="${esc(link)}" target="_blank" rel="noopener noreferrer">Open on Instagram</a>` : ""}<button class="btn btn-ghost btn-sm" id="ai-close">Close</button></div></div>
         <p class="muted small">${esc(fmtDate(p.posted_at))} · ${esc(p.format)}${p.genre ? " · " + esc(p.genre) : ""}${p.style ? " · " + esc(p.style) : ""}${p.duration_s ? ` · ${num1(p.duration_s)} s` : ""}${p.slot ? " · " + esc(p.slot) : ""} · record ${esc(p.record)}</p>
         <div class="table-wrap"><table><thead><tr><th>Metric</th>${cps.map((x) => `<th class="num">${x}${s[x] && s[x].age_h ? `<div class="muted small">${num1(s[x].age_h)} h</div>` : ""}</th>`).join("")}</tr></thead>
           <tbody>${metrics.map((m) => `<tr><td>${esc(m.replace(/_/g, " "))}</td>${cps.map((cp) => cell(cp, m)).join("")}</tr>`).join("")}</tbody></table></div>
@@ -212,6 +234,12 @@
             ${(c.on_screen || []).length ? `<details><summary class="small">On-screen script (${c.on_screen.length} lines)</summary><ol class="small">${c.on_screen.map((l) => `<li>${esc(l)}</li>`).join("")}</ol></details>` : ""}
             ${(c.idea_scores || []).length ? `<details open><summary class="small">Idea scores before writing ${kindBadge("predicted")}</summary><ol class="small">${c.idea_scores.map((x) => `<li><b>${esc(x.total)}</b> ${esc(x.concept || "")} <span class="muted">${esc(x.reason || "")}</span></li>`).join("")}</ol></details>` : ""}
             ${c.levers ? `<p class="small muted">Test: ${esc(c.levers.test || "–")}${c.levers.opportunity ? ` · format: ${esc(c.levers.opportunity)}` : ""}</p>` : ""}</div></div>`;
+      $("#ai-see").onclick = async () => {
+        try {
+          const files = await cached("/api/posts", 120), list = A.postList(files, d.schedule), hit = list.find((x) => x.media_id === id);
+          if (hit) A.openPost(hit, files); else A.toast("This post isn't in the Posts list", 4000);
+        } catch (e) { A.oops(e); }
+      };
       $("#ai-close").onclick = () => { box.hidden = true; ui.open = null; };
       box.scrollIntoView({ behavior: "smooth", block: "start" });
     };
@@ -220,6 +248,9 @@
     $("#ai-days").onchange = () => { ui.days = $("#ai-days").value; draw(); };
     $("#ai-genre").onchange = () => { ui.genre = $("#ai-genre").value; draw(); };
     $("#ai-topic").onchange = () => { ui.topic = $("#ai-topic").value; draw(); };
+    if (ui.days !== "all") $("#ai-days").value = ui.days;
+    if (genres.includes(ui.genre)) $("#ai-genre").value = ui.genre; else ui.genre = "";
+    if (topics.includes(ui.topic)) $("#ai-topic").value = ui.topic; else ui.topic = "";
     draw();
   };
 
@@ -253,19 +284,17 @@
 
   // ------------------------------------------------------------------ AI learning engine
 
-  pages.learning = async function () {
-    const tok = A.routeToken();
+  pages.learning = async function (v) {
     const d = await cached("/api/intel?part=learning", 60);
-    if (tok !== A.routeToken()) return;
     const s = d.strategy || {};
     const b = (d.beliefs || {}).beliefs || {};
     const goals = Object.keys(GOAL).filter((g) => b[g]);
     const ui = { goal: goals.includes("views") ? "views" : goals[0], scope: "account", lever: "hook_type" };
-    page.innerHTML = `
+    v.show(`
       <div class="page-head"><div><h1>AI <em>learning</em> engine</h1>
         <p class="muted">What the bot has learned from its own Reels, what it changed, and what it is testing next. It steers how every Reel is told, in every genre; it never picks the genre or style for you. ${esc(freshLine(d.freshness, "learning", "Updated"))}.</p></div></div>
       ${freshWarn(d.freshness, ["learning"])}
-      <div id="ln-body"></div>`;
+      <div id="ln-body"></div>`);
     if (!s.version) {
       $("#ln-body").innerHTML = '<div class="card empty"><h2>Nothing learned yet</h2><p>The learning engine runs after each analysis (every 4 hours).</p></div>';
       return;
@@ -340,19 +369,17 @@
     shareability: "Shareability", save_potential: "Save potential", retention_potential: "Retention potential", brand_compatibility: "Brand fit",
     freshness: "Not saturated (AI estimate)", ease_of_adaptation: "Easy to animate" };
 
-  pages.trends = async function () {
-    const tok = A.routeToken();
+  pages.trends = async function (v) {
     const d = await cached("/api/intel?part=trends", 60);
-    if (tok !== A.routeToken()) return;
     const cat = d.formats || {};
     const fm = Object.values(cat.formats || {}).filter((f) => (f.evidence || []).length);
     const opps = (d.opportunities || []).filter((o) => o.status === "new").sort((p, q) => (q.score || 0) - (p.score || 0));
     const used = (d.opportunities || []).filter((o) => o.status === "used");
-    page.innerHTML = `
+    v.show(`
       <div class="page-head"><div><h1>Instagram <em>trend</em> intelligence</h1>
         <p class="muted">Reel formats that are working on Instagram now, from viral accounts across niches and published Instagram trend write-ups, scored for RXT and turned into Reel ideas. Formats only: no news, holidays or search trends. ${cat.researched_at ? `Researched ${esc(ago(cat.researched_at))}` : "Not researched yet"}${(cat.accounts_checked || []).length ? ` · ${cat.accounts_checked.length} accounts read` : ""}${cat.engines && Object.keys(cat.engines).length ? ` · AI: ${esc([...new Set(Object.values(cat.engines))].map(cap).join(" + "))}` : ""}.</p></div></div>
       ${freshWarn(d.freshness, ["trends", "opportunities"])}${(cat.errors || []).length ? `<details class="small muted" style="margin-bottom:14px"><summary>${cat.errors.length} source note(s) from the last run</summary><ul>${cat.errors.map((e) => `<li>${esc(e)}</li>`).join("")}</ul></details>` : ""}
-      <div id="tr-body"></div>`;
+      <div id="tr-body"></div>`);
     if (!fm.length) {
       $("#tr-body").innerHTML = '<div class="card empty"><h2>No formats yet</h2><p>Trend research runs every 3 days inside the intelligence job. The first run happens after the update is merged.</p></div>';
       return;

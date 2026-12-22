@@ -41,15 +41,64 @@
   function linkFor(name) { return document.querySelector('#site-nav a[data-page="' + name + '"]'); }
 
   // ------------------------------------------------------------ 1. the world
-  var orbs = el("div", "orbs", "<i></i><i></i><i></i>");
+  // Three soft lights on a canvas about 100 pixels wide, stretched over the whole screen. They drift slowly, so 11
+  // drawings a second look the same as 60; while they lean toward the mouse they are drawn every frame.
+  var orbs = el("div", "orbs", "");
+  var sky = document.createElement("canvas"), ink = sky.getContext("2d", { alpha: false });
+  orbs.appendChild(sky);
   body.insertBefore(orbs, body.firstChild);
-  var ox = 0, oy = 0, otx = 0, oty = 0, orbRun = false;
+  var ox = 0, oy = 0, otx = 0, oty = 0, orbRun = false, skyLook = null, skyT = 0;
+  // left/right and top/bottom in vmax (or % of the screen), size in vmax, how far it leans, seconds per drift
+  var ORBS = [
+    { x: function (w, m) { return -18 * m; }, y: function (h, m) { return -30 * m; }, size: 70, phone: 110, lean: 1, secs: 24, color: "61, 187, 132", a: 0.3 },
+    { x: function (w, m, s) { return w + 26 * m - s; }, y: function (h, m, s) { return h + 34 * m - s; }, size: 70, phone: 110, lean: -0.7, secs: 31, back: true, color: "242, 201, 76", a: 0.18 },
+    { x: function (w) { return 0.34 * w; }, y: function (h) { return 0.18 * h; }, size: 54, lean: 1.6, secs: 19, hue: true, a: 0.5 }
+  ];
+  function look() {
+    var cs = getComputedStyle(body), hue = /rgba?\(([^)]+)\)/.exec(cs.getPropertyValue("--hue")), h = hue ? hue[1].split(",") : ["61", "187", "132", "0.5"];
+    skyLook = { world: cs.getPropertyValue("--world").trim() || "#0e110f", orb: Number(getComputedStyle(orbs).getPropertyValue("--orb")) || 0.55, hue: h.slice(0, 3).join(","), hueA: Number(h[3] === undefined ? 1 : h[3]) };
+  }
+  function paintSky() {
+    if (!ink || !inApp()) return;
+    if (!skyLook) look();
+    var w = window.innerWidth, h = window.innerHeight, m = Math.max(w, h) / 100, k = 1 / 12;
+    var cw = Math.max(24, Math.round(w * k)), ch = Math.max(24, Math.round(h * k));
+    if (sky.width !== cw || sky.height !== ch) { sky.width = cw; sky.height = ch; }
+    ink.setTransform(1, 0, 0, 1, 0, 0);
+    ink.globalAlpha = 1;
+    ink.fillStyle = skyLook.world;
+    ink.fillRect(0, 0, cw, ch);
+    ink.setTransform(cw / w, 0, 0, ch / h, 0, 0);
+    var now = Date.now() / 1000, calm = still();
+    ORBS.forEach(function (o) {
+      var s = (!wide.matches && o.phone ? o.phone : o.size) * m, p = (now / o.secs) % 2, f = p > 1 ? 2 - p : p;
+      if (o.back) f = 1 - f;
+      f = (1 - Math.cos(Math.PI * f)) / 2;   // eases in and out
+      var scale = calm ? 1 : 0.94 + 0.14 * f, dx = calm ? 0 : (-0.04 + 0.09 * f) * s, dy = calm ? 0 : (0.03 - 0.07 * f) * s;
+      var cx = o.x(w, m, s) + s / 2 + ox * o.lean + dx, cy = o.y(h, m, s) + s / 2 + oy * o.lean + dy, r = s / 2 * scale;
+      var color = o.hue ? skyLook.hue : o.color, g = ink.createRadialGradient(cx, cy, 0, cx, cy, r);
+      g.addColorStop(0, "rgba(" + color + "," + (o.hue ? skyLook.hueA * o.a : o.a) * skyLook.orb + ")");
+      g.addColorStop(1, "rgba(" + color + ",0)");
+      ink.fillStyle = g;
+      ink.fillRect(0, 0, w, h);
+    });
+  }
+  function drift() {
+    clearTimeout(skyT);
+    if (!inApp()) return;
+    if (!document.hidden && !orbRun) paintSky();
+    if (!still()) skyT = setTimeout(drift, 90);
+  }
   function orbFrame() {
     ox += (otx - ox) * 0.04; oy += (oty - oy) * 0.04;
-    orbs.style.setProperty("--ox", ox.toFixed(1) + "px");
-    orbs.style.setProperty("--oy", oy.toFixed(1) + "px");
+    paintSky();
     if (Math.abs(otx - ox) + Math.abs(oty - oy) > 0.4) requestAnimationFrame(orbFrame); else orbRun = false;
   }
+  new MutationObserver(function () { skyLook = null; paintSky(); }).observe(body, { attributes: true, attributeFilter: ["data-route"] });
+  new MutationObserver(function () { skyLook = null; paintSky(); }).observe(root, { attributes: true, attributeFilter: ["data-desk"] });
+  window.addEventListener("resize", function () { paintSky(); });
+  if (reduce.addEventListener) reduce.addEventListener("change", drift);
+  drift();
 
   // ------------------------------------------------------------ 2. the rail: clock and scrambling links
   var header = document.querySelector(".header");
@@ -138,6 +187,7 @@
       clearTimeout(modeBtn._t);
       modeBtn._t = setTimeout(function () { root.classList.remove("desk-switching"); }, 600);
     });
+    window.rxtFlipMode = function () { modeBtn.click(); };   // the search box offers it too
   }
 
   // ------------------------------------------------------------ 3. the shutter
@@ -202,11 +252,12 @@
     entries.forEach(function (e) { if (e.isIntersecting) { wipe(e.target); cardIO.unobserve(e.target); } });
   }, { rootMargin: "0px 0px -6% 0px", threshold: 0.4 }) : null;
   function declassify() {
-    if (!inApp() || still() || !page.classList.contains("enter")) return;
+    if (!inApp() || still() || !/\b(enter|below)\b/.test(page.className)) return;
+    var unseen = page.classList.contains("enter") ? -1e6 : window.innerHeight;
     // the big page title has magnetic type now (magnet.js); the bar wipe stays on the section headings
     if (!cardIO) return;
     Array.prototype.forEach.call(page.querySelectorAll(".card-head > h2"), function (h) {
-      if (h.classList.contains("wbars")) return;
+      if (h.classList.contains("wbars") || (unseen > 0 && h.getBoundingClientRect().top < unseen)) return;
       for (var c = h.firstChild; c; c = c.nextSibling) if (c.nodeType !== 3) return;   // plain headings only
       var text = h.textContent;
       if (!text.trim()) return;
@@ -268,9 +319,6 @@
     var head = page.querySelector(":scope > .page-head");
     if (!head) return;
     var name = currentName();
-    if (!head.querySelector(":scope > .ph-aura")) {
-      head.insertBefore(el("span", "ph-aura", "<i></i>"), head.firstChild ? head.firstChild.nextSibling : null);
-    }
     if (!head.querySelector(":scope > .ph-marquee")) {
       var a = linkFor(name);
       var label = esc(a ? navLabel(a) : name);
@@ -311,17 +359,16 @@
     ring.style.transform = "translate3d(" + rx.toFixed(1) + "px," + ry.toFixed(1) + "px,0)";
     if (Math.abs(rtx - rx) + Math.abs(rty - ry) > 0.3) requestAnimationFrame(ringFrame); else ringRun = false;
   }
-  var ax = 0, ay = 0, atx = 0, aty = 0, auraRun = false;
-  function auraFrame() {
-    ax += (atx - ax) * 0.07; ay += (aty - ay) * 0.07;
-    var a = page.querySelector(":scope > .page-head > .ph-aura");
-    if (a) { a.style.setProperty("--ax", ax.toFixed(1) + "px"); a.style.setProperty("--ay", ay.toFixed(1) + "px"); }
-    if (a && Math.abs(atx - ax) + Math.abs(aty - ay) > 0.5) requestAnimationFrame(auraFrame); else auraRun = false;
-  }
   var magnet = null, lit = null, tilt = null;
   function untilt() { if (tilt) { tilt.style.removeProperty("--rx"); tilt.style.removeProperty("--ry"); tilt.classList.remove("tilting"); tilt = null; } }
   function letGo() { if (magnet) { magnet.style.translate = ""; magnet = null; } untilt(); if (lit) { lit.classList.remove("lamp"); lit = null; } }
+  // mouse moves are handled once per frame at most, not for every event
+  var moved = null;
   document.addEventListener("pointermove", function (e) {
+    if (!moved) requestAnimationFrame(function () { var ev = moved; moved = null; onMove(ev); });
+    moved = e;
+  }, { passive: true });
+  function onMove(e) {
     if (e.pointerType !== "mouse" || !playOn()) { if (ring) ring.classList.remove("on"); return; }
     var t = e.target instanceof Element ? e.target : null;
     // the world leans toward the mouse
@@ -340,15 +387,6 @@
       ring.classList.toggle("is-press", !!press && !post);
       if (!ringRun) { ringRun = true; requestAnimationFrame(ringFrame); }
     }
-    // the title glow follows the mouse near the head
-    var head = page.querySelector(":scope > .page-head");
-    if (head) {
-      var hb = head.getBoundingClientRect();
-      if (e.clientY < hb.bottom + 40) {
-        atx = (e.clientX / window.innerWidth - 0.5) * 180; aty = ((e.clientY - hb.top) / Math.max(1, hb.height) - 0.5) * 80;
-        if (!auraRun) { auraRun = true; requestAnimationFrame(auraFrame); }
-      }
-    }
     // buttons lean toward the mouse
     var b = t && t.closest("#page .btn:not(:disabled)");
     if (b !== magnet) { if (magnet) magnet.style.translate = ""; magnet = b; }
@@ -359,11 +397,6 @@
     // a lamp lights the card under the mouse, rim and all
     var c = t && t.closest("#page .card");
     if (c !== lit) { if (lit) lit.classList.remove("lamp"); lit = c; if (c) c.classList.add("lamp"); }
-    if (c) {
-      var cr = c.getBoundingClientRect();
-      c.style.setProperty("--cx", (e.clientX - cr.left).toFixed(0) + "px");
-      c.style.setProperty("--cy", (e.clientY - cr.top).toFixed(0) + "px");
-    }
     // post prints tilt a little toward the mouse
     var p = t && t.closest("#page .post-card");
     if (p !== tilt) { untilt(); tilt = p; }
@@ -377,7 +410,7 @@
       p.style.setProperty("--gx", ((px + 0.5) * 100).toFixed(0) + "%");
       p.style.setProperty("--gy", ((py + 0.5) * 100).toFixed(0) + "%");
     }
-  }, { passive: true });
+  }
   root.addEventListener("mouseleave", function () { letGo(); if (ring) ring.classList.remove("on"); });
   document.addEventListener("pointerdown", function () { if (ring) ring.classList.add("down"); }, { passive: true });
   window.addEventListener("pointerup", function () { if (ring) ring.classList.remove("down"); }, { passive: true });
@@ -427,7 +460,8 @@
   function progress() {
     ticking = false;
     var max = Math.max(1, root.scrollHeight - window.innerHeight);
-    root.style.setProperty("--sp", inApp() ? Math.min(1, Math.max(0, window.scrollY / max)).toFixed(4) : "0");
+    // set on the header, which draws the line: on the whole page it made the browser restyle everything on every scroll
+    if (header) header.style.setProperty("--sp", inApp() ? Math.min(1, Math.max(0, window.scrollY / max)).toFixed(4) : "0");
   }
   window.addEventListener("scroll", function () {
     if (!ticking) { ticking = true; requestAnimationFrame(progress); }
@@ -452,7 +486,7 @@
   // ------------------------------------------------------------ wiring
   function dress() { dressHead(); declassify(); progress(); tick(); }
   document.addEventListener("rxt:page", dress);
-  new MutationObserver(dress).observe(page, { childList: true });
-  new MutationObserver(dress).observe(body, { attributes: true, attributeFilter: ["class"] });
+  var wasApp = inApp();
+  new MutationObserver(function () { if (inApp() !== wasApp) { wasApp = inApp(); drift(); dress(); } }).observe(body, { attributes: true, attributeFilter: ["class"] });
   dress();
 })();

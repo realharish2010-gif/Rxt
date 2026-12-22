@@ -106,9 +106,6 @@
     if (lit && lit !== el) lit.classList.remove("lit");
     lit = el;
     if (!el) return;
-    const r = el.getBoundingClientRect();
-    el.style.setProperty("--mx", `${x - r.left}px`);
-    el.style.setProperty("--my", `${y - r.top}px`);
     el.classList.add("lit");
   }
   document.addEventListener("pointermove", (e) => {
@@ -140,7 +137,8 @@
     if (ticking) return;
     ticking = true;
     requestAnimationFrame(() => {
-      document.body.classList.toggle("scrolled", window.scrollY > 8);
+      const on = window.scrollY > 8;
+      if (on !== document.body.classList.contains("scrolled")) document.body.classList.toggle("scrolled", on);
       ticking = false;
     });
   }, { passive: true });

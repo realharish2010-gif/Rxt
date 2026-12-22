@@ -211,7 +211,7 @@
 
   // ------------------------------------------------------------ wiring
   document.addEventListener("rxt:page", adopt);
-  new MutationObserver(adopt).observe(page, { childList: true });
-  new MutationObserver(adopt).observe(body, { attributes: true, attributeFilter: ["class"] });
+  var wasApp = inApp();
+  new MutationObserver(function () { if (inApp() !== wasApp) { wasApp = inApp(); adopt(); } }).observe(body, { attributes: true, attributeFilter: ["class"] });
   adopt();
 })();

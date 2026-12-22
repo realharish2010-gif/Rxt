@@ -25,6 +25,8 @@
       band.setAttribute("aria-hidden", "true");
       band.innerHTML = HANDS;
       head.appendChild(band);
+      lastY = -1;
+      measure();
     }
     reveal();
   }
@@ -37,22 +39,25 @@
   }, { rootMargin: "0px 0px -8% 0px", threshold: 0.04 }) : null;
   var SR = ".card, .post-card, .slot, .run, .callout";
   function reveal() {
-    if (!io || reduce.matches || !page.classList.contains("enter")) return;
-    var fold = window.innerHeight;
+    if (!io || reduce.matches || !/\b(enter|below)\b/.test(page.className)) return;
+    var fold = window.innerHeight, below = [];
     Array.prototype.forEach.call(page.querySelectorAll(SR), function (el) {
       if (el.classList.contains("sr") || el.parentElement.closest(SR)) return;
-      if (el.getBoundingClientRect().top < fold) return;
-      el.classList.add("sr");
-      io.observe(el);
+      if (el.getBoundingClientRect().top >= fold) below.push(el);
     });
+    below.forEach(function (el) { el.classList.add("sr"); io.observe(el); });   // read everything first, then change it
   }
 
   // 3. scroll: the masthead's engraving drifts a little slower than the page
-  var ticking = false;
+  var ticking = false, lastY = -1;
   function measure() {
     ticking = false;
     var y = inApp() && !reduce.matches ? Math.min(900, Math.max(0, window.scrollY || 0)) : 0;
-    root.style.setProperty("--sy", String(Math.round(y)));
+    if (y === lastY) return;
+    lastY = y;
+    // set on the engraving itself: on the whole page it made the browser restyle everything on every scroll
+    var band = page.querySelector(":scope > .page-head > .ph-hands");
+    if (band) band.style.setProperty("--sy", String(Math.round(y)));
   }
   window.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(measure); } }, { passive: true });
 
@@ -65,7 +70,7 @@
     if (!inApp() || seen() || reduce.matches) return;
     mark();
     var start = Date.now(), left = 2;
-    ["/hand-left.webp", "/hand-right.webp"].forEach(function (src) {
+    ["/hand-left-s.webp", "/hand-right-s.webp"].forEach(function (src) {
       var img = new Image();
       img.onload = img.onerror = function () { if (--left === 0 && Date.now() - start < 900) play(); };
       img.src = src;
@@ -90,10 +95,9 @@
     setTimeout(function () { end(false); }, 1650);
   }
 
-  window.addEventListener("hashchange", dress);
   document.addEventListener("rxt:page", dress);
-  new MutationObserver(dress).observe(page, { childList: true });
-  new MutationObserver(function () { dress(); welcome(); measure(); }).observe(body, { attributes: true, attributeFilter: ["class"] });
+  var wasApp = inApp();
+  new MutationObserver(function () { if (inApp() !== wasApp) { wasApp = inApp(); dress(); welcome(); measure(); } }).observe(body, { attributes: true, attributeFilter: ["class"] });
   dress();
   welcome();
   measure();

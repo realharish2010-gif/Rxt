@@ -28,7 +28,7 @@
 
   window.addEventListener("hashchange", stamp);
   document.addEventListener("rxt:page", stamp);
-  new MutationObserver(stamp).observe(page, { childList: true });
-  new MutationObserver(stamp).observe(body, { attributes: true, attributeFilter: ["class"] });
+  var app = body.classList.contains("app");
+  new MutationObserver(function () { if (body.classList.contains("app") !== app) { app = !app; stamp(); } }).observe(body, { attributes: true, attributeFilter: ["class"] });   // the desk opened or closed
   stamp();
 })();

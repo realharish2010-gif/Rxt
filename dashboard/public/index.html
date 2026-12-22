@@ -12,10 +12,10 @@
   <link rel="preload" href="/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preconnect" href="https://raw.githubusercontent.com" crossorigin>
   <script src="/loader.js"></script>
   <link rel="stylesheet" href="/style.css">
   <link rel="stylesheet" href="/desk.css">
-  <link rel="modulepreload" href="/vendor/three.module.min.js">
 </head>
 <body class="landing">
   <!-- First visit per tab: a branded loader (CSS only; loader.js decides if it plays, it always lifts itself). -->
@@ -39,7 +39,7 @@
   <!-- The 3D capsule (hero3d.js) sits behind the landing story and moves with it as you scroll.
        The picture is shown until the 3D is drawn, and stays for devices without WebGL or with less motion. -->
   <div class="hero-3d" aria-hidden="true">
-    <img class="hero-3d-poster" src="/hero-3d.webp" alt="" decoding="async">
+    <img class="hero-3d-poster" src="/hero-3d.webp" width="593" height="447" alt="" loading="lazy" decoding="async">
     <canvas></canvas>
   </div>
   <!-- Points of interest on the capsule; hero3d.js places them over the 3D and hides them when it can't draw. -->
@@ -78,6 +78,7 @@
 
       <div class="header-end">
         <a class="btn btn-solid header-cta appear appear--soft landing-only" href="#signin" data-signin style="--d:0.36s">Sign in <span class="btn-arrow" aria-hidden="true">→</span></a>
+        <button class="desk-find app-only" type="button" data-find aria-label="Search" title="Search (Ctrl K)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.6 15.6 5 5"/></svg></button>
         <div class="me app-only" id="me"></div>
         <button class="burger" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Open menu">
           <span></span><span></span><span></span>
@@ -262,19 +263,14 @@
   <div id="tooltip" class="tooltip" role="tooltip" hidden></div>
   <div id="toast" class="toast" role="status" hidden></div>
 
-    <script src="/landing.js"></script>
+  <!-- intel.js, find.js, the landing page's scripts and the 3D are fetched when they are needed (app.js, loader.js) -->
+  <script src="/landing.js"></script>
   <script src="/markdown.js"></script>
   <script src="/app.js"></script>
-  <script src="/intel.js"></script>
   <script src="/motion.js"></script>
   <script src="/app-art.js"></script>
   <script src="/app-story.js"></script>
   <script src="/app-vault.js"></script>
   <script src="/magnet.js"></script>
-  <script src="/story.js"></script>
-  <script src="/handover.js"></script>
-  <script src="/lando.js"></script>
-  <script type="module" src="/hero3d.js"></script>
-  <script type="module" src="/app3d.js"></script>
 </body>
 </html>

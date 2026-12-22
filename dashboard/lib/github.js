@@ -96,6 +96,18 @@ export async function file(env, path, { json = false, fallback = null, ttl = 45 
   }
 }
 
+// A file's text by its git blob sha. The sha names the exact contents, so an answer can be kept for good: genres and
+// styles are read many times a day and almost never change. GitHub is asked only the first time a version is seen.
+const texts = new Map();
+async function blobText(env, sha) {
+  if (!texts.has(sha)) {
+    const text = await gh(env, `/repos/${repo(env)}/git/blobs/${encodeURIComponent(sha)}`, { raw: true });
+    if (texts.size >= 400) texts.delete(texts.keys().next().value);
+    texts.set(sha, text);
+  }
+  return texts.get(sha);
+}
+
 export async function tree(env, sha) {
   const t = await gh(env, `/repos/${repo(env)}/git/trees/${encodeURIComponent(sha || branch(env))}?recursive=1`, { ttl: sha ? 0 : 60 });
   return t.tree || [];
@@ -275,7 +287,7 @@ export async function genresAt(env, sha) {
   const files = (Array.isArray(list) ? list : []).filter((f) => f.type === "file" && f.name.endsWith(".md") && GENRE_ID.test(f.name.slice(0, -3)));
   const out = await Promise.all(files.map(async (f) => {
     const id = f.name.slice(0, -3);
-    const text = await gh(env, `/repos/${repo(env)}/contents/${GENRE_DIR}/${encodeURIComponent(f.name)}?ref=${encodeURIComponent(ref)}`, { raw: true });
+    const text = await blobText(env, f.sha);
     return { ...parseGenre(text, id), sha: f.sha };
   }));
   return out.filter((g) => g.prompt).sort((a, b) => a.name.toLowerCase().localeCompare(b.name.toLowerCase()));
@@ -333,7 +345,7 @@ export async function skillsAt(env, sha) {
       ids.set(m[1], e);
     }
     const out = await Promise.all([...ids].filter(([, e]) => e.skillSha).map(async ([id, e]) => {
-      const text = await gh(env, `/repos/${repo(env)}/contents/${dir}/${id}/SKILL.md?ref=${encodeURIComponent(ref)}`, { raw: true, ttl: sha ? 0 : 60 });
+      const text = await blobText(env, e.skillSha);
       const { meta } = frontMatter(text);
       const sample = e.files.find((f) => f === "sample.mp4" || f === "assets/sample.mp4");
       const poster = ["poster.jpg", "poster.png", "assets/poster.jpg", "assets/poster.png"].find((f) => e.files.includes(f));
