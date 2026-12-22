@@ -53,7 +53,7 @@
         var calls = window.__calls.length, done = 0, t0 = performance.now(), n0 = document.getElementById("page").firstElementChild; lt.length = 0;
         location.hash = "#/" + (rs[i] === "overview" ? "" : rs[i]);
         await wait(0);
-        for (var j = 0; j < 400 && !done; j++) { await wait(8); var pg = document.getElementById("page"); if (pg.firstElementChild !== n0 && !pg.querySelector(".skel-page, .page-skel") && !/^\s*Loading/.test(pg.textContent) && pg.children.length) done = performance.now() - t0; }
+        for (var j = 0; j < 400 && !done; j++) { await wait(8); var pg = document.getElementById("page"); if (pg.firstElementChild !== n0 && !pg.querySelector(".sk-page") && !/^\s*Loading/.test(pg.textContent) && pg.children.length) done = performance.now() - t0; }
         await wait(900);
         out.routes[rs[i] + (out.routes[rs[i]] ? "(again)" : "")] = [Math.round(done), window.__calls.length - calls, lt.reduce(function (s, x) { return s + x[1]; }, 0)];
       }
