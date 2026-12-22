@@ -495,13 +495,11 @@ Do not render the full video and do not change any file outside {rel}/."""
         cmd += ["--effort", s["claude_effort"]]
     ensure_blender()  # before the clock starts on Claude
     t0 = time.time()
-    try:
-        env = {k: v for k, v in os.environ.items() if k not in ("GH_TOKEN", "GITHUB_TOKEN")}
-        # a Blender preview takes minutes (about 30-60 s a frame), past Claude Code's usual 2-minute command limit
-        env.update(BASH_DEFAULT_TIMEOUT_MS="900000", BASH_MAX_TIMEOUT_MS="1800000")
-        r = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, env=env,
-                           timeout=(minutes or s.get("claude_minutes", 35)) * 60)
-    except subprocess.TimeoutExpired:
+    env = {k: v for k, v in os.environ.items() if k not in ("GH_TOKEN", "GITHUB_TOKEN")}
+    # a Blender preview takes minutes (about 30-60 s a frame), past Claude Code's usual 2-minute command limit
+    env.update(BASH_DEFAULT_TIMEOUT_MS="900000", BASH_MAX_TIMEOUT_MS="1800000")
+    r = reels3d.run_claude(cmd, env, (minutes or s.get("claude_minutes", 35)) * 60, model)
+    if r is None:
         print("::warning::Claude ran out of time directing the Blender Reel")
         return None
     print(f"Claude directed the Blender Reel in {time.time() - t0:.0f}s (exit {r.returncode})")

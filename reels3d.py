@@ -731,6 +731,66 @@ def log_usage(res, model, seconds):
     USAGE.write_text(json.dumps(log[-200:], indent=1))
 
 
+def log_timeout(model, seconds):
+    """A session stopped at its time limit prints no cost, but it was used all the same. Counts it in
+    the weekly budget at the usual cost a minute of earlier sessions (marked as an estimate)."""
+    import datetime as dt
+    import statistics
+    log = usage_log()
+    known = [(u.get("model"), float(u["cost_usd"]) / float(u["seconds"])) for u in log
+             if float(u.get("seconds") or 0) > 300 and float(u.get("cost_usd") or 0) > 0 and not u.get("estimated")]
+    rates = [r for m, r in known if m == (model or "default")] or [r for _, r in known] or [.2 / 60]
+    cost = round(statistics.median(rates[-20:]) * seconds, 3)
+    log.append({"at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"), "model": model or "default",
+                "cost_usd": cost, "turns": None, "seconds": round(seconds), "error": "timed_out", "estimated": True})
+    USAGE.write_text(json.dumps(log[-200:], indent=1))
+    print(f"Counted about ${cost:.2f} for the stopped session in the week's Claude budget")
+
+
+CLAUDE_MARK = "RXT_CLAUDE_RUN"  # set for a Claude session and everything it starts, so leftovers can be found
+
+
+def stop_leftovers(mark):
+    """Stops what a killed Claude session left running (Blender or browser previews keep the
+    machine busy while the fallback post is made). Only processes started with this session's mark."""
+    import signal
+    want, me, stopped = f"{CLAUDE_MARK}={mark}".encode(), os.getpid(), 0
+    for _ in range(3):  # again, in case one of them started another meanwhile
+        found = []
+        for p in pathlib.Path("/proc").glob("[0-9]*"):
+            try:
+                if int(p.name) != me and want in (p / "environ").read_bytes().split(b"\0"):
+                    found.append(int(p.name))
+            except OSError:  # gone already, or not ours
+                continue
+        if not found:
+            break
+        for pid in found:
+            try:
+                os.kill(pid, signal.SIGKILL)
+                stopped += 1
+            except OSError:
+                pass
+        time.sleep(.5)
+    if stopped:
+        print(f"Stopped {stopped} program(s) the session left running")
+
+
+def run_claude(cmd, env, seconds, model):
+    """One Claude Code session with a time limit. Returns the finished process, or None when time ran out."""
+    import uuid
+    mark, t0 = uuid.uuid4().hex, time.time()
+    try:
+        return subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, env={**env, CLAUDE_MARK: mark}, timeout=seconds)
+    except subprocess.TimeoutExpired:
+        try:
+            stop_leftovers(mark)
+            log_timeout(model, time.time() - t0)
+        except Exception as e:  # never in the way of the fallback post
+            print(f"::warning::Could not tidy up after the stopped session: {e}")
+        return None
+
+
 def claude_available():
     return bool(os.environ.get("CLAUDE_CODE_OAUTH_TOKEN") or os.environ.get("ANTHROPIC_API_KEY")) and shutil.which("claude")
 
@@ -762,12 +822,10 @@ the final video and do not touch any other file."""
     if s.get("claude_effort"):
         cmd += ["--effort", s["claude_effort"]]
     t0 = time.time()
-    try:
-        # GH_TOKEN is only for the render helpers; Claude doesn't need GitHub access
-        env = {k: v for k, v in os.environ.items() if k not in ("GH_TOKEN", "GITHUB_TOKEN")}
-        r = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, env=env,
-                           timeout=(minutes or s.get("claude_minutes", 35)) * 60)
-    except subprocess.TimeoutExpired:
+    # GH_TOKEN is only for the render helpers; Claude doesn't need GitHub access
+    env = {k: v for k, v in os.environ.items() if k not in ("GH_TOKEN", "GITHUB_TOKEN")}
+    r = run_claude(cmd, env, (minutes or s.get("claude_minutes", 35)) * 60, model)
+    if r is None:
         print("::warning::Claude ran out of time directing the Reel")
         return None
     print(f"Claude directed the Reel in {time.time() - t0:.0f}s (exit {r.returncode})")
