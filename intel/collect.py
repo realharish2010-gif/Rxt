@@ -190,7 +190,7 @@ def collect_account(acct, budget):
     user = learning.graph_get(uid, fields="followers_count,media_count")
     rec["followers"] = user.get("followers_count")  # read today, stands for the end of yesterday
     rec["media_count"] = user.get("media_count")
-    for metric, brk in (("reach", "follow_type"), ("views", "follower_type")):
+    for metric, brk in (("reach", "follow_type"), ("views", "follow_type")):
         rows = ask(metric, metric=metric, breakdown=brk)
         if rows:
             res = (rows[0].get("total_value") or {})

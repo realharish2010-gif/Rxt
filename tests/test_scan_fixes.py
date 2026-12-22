@@ -12,11 +12,13 @@ from unittest import mock
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
 
+import learning  # noqa: E402
 import main  # noqa: E402
 import reels  # noqa: E402
 import reels3d  # noqa: E402
 import slots  # noqa: E402
 import weekly  # noqa: E402
+from intel import collect  # noqa: E402
 
 REFUSED = 'Instagram upload error: {"debug_info":{"retriable":false,"type":"ProcessingFailedError"}}'
 
@@ -225,6 +227,26 @@ class AfterMidnightTest(unittest.TestCase):
             after = weekly.week_posts(dt.date(2026, 12, 21), dt.date(2026, 12, 27), [late], [])
         self.assertEqual([(p["local_day"], p["slot"]) for p in week], [("2026-12-20", "evening")])
         self.assertEqual(after, [])
+
+
+class AccountViewsTest(unittest.TestCase):
+    """Bug 6: Instagram splits account views by follow_type, not follower_type."""
+
+    def test_views_are_asked_with_the_breakdown_instagram_has(self):
+        asked = []
+
+        def graph(path, **p):
+            asked.append((p.get("metric"), p.get("breakdown")))
+            if not path.endswith("/insights"):
+                return {"followers_count": 7}
+            return {"data": [{"name": p["metric"], "total_value": {"value": 50, "breakdowns": [{"results": [
+                {"dimension_values": ["FOLLOWER"], "value": 5}, {"dimension_values": ["NON_FOLLOWER"], "value": 45}]}]}}]}
+        acct = {}
+        with mock.patch.object(learning, "graph_get", side_effect=graph), mock.patch.dict(os.environ, {"IG_USER_ID": "u"}):
+            collect.collect_account(acct, collect.Budget(10))
+        self.assertIn(("views", "follow_type"), asked)
+        day = next(iter(acct["days"].values()))
+        self.assertEqual((day["views"], day["views_follower"], day["views_non_follower"]), (50, 5, 45))
 
 
 if __name__ == "__main__":
