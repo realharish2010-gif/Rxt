@@ -1,0 +1,771 @@
+/* RXT Marketing desk, signed-in pages, round 7: "The night desk", second pass ("race sheet")
+   Research: landonorris.com (home and On Track), skylrk.com, teenage.engineering, linear.app and nothing.tech, written
+   up in rxt-website/ui-research-2.md. None of them shows information as a grid of separate rounded boxes with gaps,
+   padding and a label on top; that floating-card pattern is what made our pages read as generated. They use:
+   no container at all (Lando's stats, SKYLRK's grid, Teenage Engineering's specs), one frame split by shared
+   hairlines (Lando's race card, Linear's bento), and full-bleed ruled rows (Lando's results tables).
+   So here: sections instead of cards, a ruled strip of giant condensed numbers, race-card cells for choices and
+   slots, ruled tables whose hovered row turns gold, flat gold Lando buttons, captioned prints, condensed caps tabs
+   with a hand-drawn gold stroke under the current one, and Lando's dark notched footer card.
+   The playful pieces stay: the shutter, the marquee, the tape, the seal, the clock, the coins and the "rxt" egg.
+   Only the look changes: every element, id, class and handler is the one app.js draws. The extra pieces come from
+   app-vault.js, are aria-hidden and can't be clicked. People who ask for less motion get still versions. */
+
+/* ================================================================ 1. the system */
+html:has(body.app) { background: #0e110f; }
+body.app {
+  --world: #0e110f;
+  --s1: #111814;
+  --s2: #151d18;
+  --s3: #1c2620;
+  --edge: rgba(232, 238, 230, 0.08);
+  --edge-2: rgba(232, 238, 230, 0.13);
+  --edge-3: rgba(232, 238, 230, 0.22);
+  --r-card: 12px;
+  --r-in: 8px;
+  --r-mark: 6px;
+  /* back to the ink roles the components were first drawn for */
+  --bg: transparent;
+  --text: #e8ece5;
+  --text-2: #cfd6cc;
+  --muted: #929d95;
+  --dim: #6b766e;
+  --line: var(--edge);
+  --line-2: var(--edge-2);
+  --line-3: var(--edge-3);
+  --surface: var(--s1);
+  --surface-2: var(--s2);
+  --field: #0d1310;
+  --wash: rgba(232, 238, 230, 0.025);
+  --wash-2: rgba(232, 238, 230, 0.05);
+  --wash-3: rgba(232, 238, 230, 0.08);
+  --accent: var(--gold);
+  --accent-ink: var(--ink);
+  --accent-soft: rgba(242, 201, 76, 0.1);
+  --accent-line: rgba(242, 201, 76, 0.45);
+  --good: #6fd3a4;
+  --good-bg: rgba(61, 187, 132, 0.1);
+  --warn: #f2c94c;
+  --warn-bg: rgba(242, 201, 76, 0.09);
+  --bad: #ff8f80;
+  --bad-bg: rgba(255, 143, 128, 0.09);
+  --bad-ink: #1a0603;
+  --bad-2: #ffa79b;
+  --info: #a8c8e6;
+  --info-bg: rgba(168, 200, 230, 0.09);
+  --bar: #bfc7bb;
+  --solid: var(--gold);
+  --solid-ink: var(--ink);
+  --solid-hover: var(--gold-2);
+  --solid-hover-ink: var(--ink);
+  --hue: rgba(61, 187, 132, 0.5);
+  color-scheme: dark;
+  background: transparent;
+  color: var(--text);
+}
+/* each page tints the world its own colour (only in the gaps, behind the boxes) */
+body.app[data-route="new"], body.app[data-route="queue"] { --hue: rgba(242, 201, 76, 0.42); }
+body.app[data-route="posts"], body.app[data-route="styles"], body.app[data-route="music"] { --hue: rgba(64, 196, 186, 0.42); }
+body.app[data-route="analytics"], body.app[data-route="learning"], body.app[data-route="trends"] { --hue: rgba(242, 160, 76, 0.38); }
+body.app[data-route="runs"], body.app[data-route="alerts"], body.app[data-route="audit"] { --hue: rgba(120, 150, 230, 0.36); }
+body.app[data-route="reports"], body.app[data-route="slots"], body.app[data-route="genres"] { --hue: rgba(190, 120, 220, 0.32); }
+
+/* the orbs (SKYLRK): three soft lights drifting behind everything, leaning toward the mouse */
+.orbs { display: none; }
+body.app .orbs { display: block; position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; opacity: 0.55; }
+.orbs i { position: absolute; display: block; width: 70vmax; height: 70vmax; transform: translate3d(calc(var(--ox, 0px) * var(--d, 1)), calc(var(--oy, 0px) * var(--d, 1)), 0); }
+.orbs i::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--g); animation: orb-drift 24s ease-in-out infinite alternate; transition: background 1.6s var(--ease); }
+.orbs i:nth-child(1) { --d: 1; left: -18vmax; top: -30vmax; --g: radial-gradient(closest-side, rgba(61, 187, 132, 0.3), transparent); }
+.orbs i:nth-child(2) { --d: -0.7; right: -26vmax; bottom: -34vmax; --g: radial-gradient(closest-side, rgba(242, 201, 76, 0.18), transparent); }
+.orbs i:nth-child(3) { --d: 1.6; left: 34%; top: 18%; width: 54vmax; height: 54vmax; opacity: 0.5; --g: radial-gradient(closest-side, var(--hue), transparent); }
+.orbs i:nth-child(2)::before { animation-duration: 31s; animation-direction: alternate-reverse; }
+.orbs i:nth-child(3)::before { animation-duration: 19s; }
+@keyframes orb-drift { from { transform: translate(-4%, 3%) scale(0.94); } to { transform: translate(5%, -4%) scale(1.08); } }
+body.app .contours { background: rgba(242, 201, 76, 0.04); }
+body.app .grain { opacity: 0.06; }
+
+/* ================================================================ 2. the header: a top bar and a row of tabs (laptops and up) */
+@media (min-width: 901px) {
+  body.app .header {
+    height: auto; grid-template-columns: auto auto 1fr auto; grid-template-rows: 58px 44px; align-items: center; gap: 0 20px;
+    background: rgba(10, 15, 12, 0.9); -webkit-backdrop-filter: blur(14px) saturate(130%); backdrop-filter: blur(14px) saturate(130%);
+    border-bottom: 1px solid var(--edge); box-shadow: none !important;
+  }
+  body.app .logo { grid-column: 1; grid-row: 1; }
+  body.app .logo-mark { height: 28px; }
+  body.app .header-end { grid-column: 4; grid-row: 1; }
+  body.app #site-nav {
+    grid-column: 1 / -1; grid-row: 2; justify-self: stretch; align-self: stretch; align-items: stretch; gap: 2px;
+    margin: 0 calc(var(--gutter) * -1); padding: 0 var(--gutter); border-top: 1px solid var(--edge);
+    overflow-x: auto; overflow-y: hidden; scrollbar-width: none; overscroll-behavior-x: contain;
+    -webkit-mask: linear-gradient(90deg, transparent, #000 var(--gutter), #000 calc(100% - var(--gutter)), transparent);
+    mask: linear-gradient(90deg, transparent, #000 var(--gutter), #000 calc(100% - var(--gutter)), transparent);
+  }
+  body.app #site-nav::-webkit-scrollbar { display: none; }
+  body.app #site-nav a {
+    flex: none; height: auto; padding: 0 12px; border-radius: 0;
+    font: 750 12.5px/1 var(--display); font-stretch: 80%; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted);
+    transition: color 0.2s var(--ease), background-color 0.2s var(--ease);
+  }
+  body.app #site-nav a:hover { color: var(--chalk); background: rgba(232, 238, 230, 0.035); }
+  body.app #site-nav a.active { color: var(--chalk); }
+  /* the tabs fall into four groups, with a thin rule between them */
+  body.app #site-nav a[data-page="genres"], body.app #site-nav a[data-page="analytics"], body.app #site-nav a[data-page="runs"] { margin-left: 17px; }
+  body.app #site-nav a[data-page="genres"]::before, body.app #site-nav a[data-page="analytics"]::before, body.app #site-nav a[data-page="runs"]::before {
+    content: ""; position: absolute; left: -10px; top: 50%; width: 1px; height: 16px; transform: translateY(-50%); background: var(--edge-2);
+  }
+  /* a hand-drawn gold stroke under the current tab slides between tabs (motion.js), like Lando's menu */
+  body.app .nav-ink {
+    display: block; top: auto; bottom: 5px; height: 8px; border-radius: 0; background: var(--gold); box-shadow: none;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10' preserveAspectRatio='none'%3E%3Cpath d='M3 6.5C18 3.5 30 8 46 5.2S78 2.6 97 5.4' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10' preserveAspectRatio='none'%3E%3Cpath d='M3 6.5C18 3.5 30 8 46 5.2S78 2.6 97 5.4' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  }
+  body.app #site-nav .nav-count { margin-left: 7px; }
+  /* reading progress: a thin line along the bottom of the header */
+  body.app .header::after {
+    content: ""; position: absolute; left: 0; bottom: -1px; height: 1px; width: calc(100% * var(--sp, 0));
+    background: var(--gold); opacity: 0.7; pointer-events: none;
+  }
+  body.app .me { gap: 10px; }
+  body.app .me .name { color: var(--chalk); font-weight: 600; }
+  body.app #page::before { display: none !important; }
+}
+@media (min-width: 901px) and (max-width: 1240px) {
+  body.app .header { grid-template-columns: auto auto 1fr auto; gap: 0 16px; }
+  body.app #site-nav a { padding: 0 10px; font-size: 12px; }
+  body.app .me .name { display: inline; }
+}
+
+/* the live clock beside the logo (app-vault.js) */
+.rail-clock { display: none; }
+@media (min-width: 901px) {
+  body.app .rail-clock {
+    grid-column: 2; grid-row: 1; display: flex; align-items: center; gap: 12px; padding-left: 20px; border-left: 1px solid var(--edge-2);
+    pointer-events: none;
+  }
+  .rc-time { display: flex; align-items: baseline; gap: 1px; font: 700 17px/1 var(--display); font-stretch: 112%; letter-spacing: -0.01em; color: var(--chalk); font-variant-numeric: tabular-nums; }
+  .rc-time .rc-d { display: inline-block; min-width: 0.62em; text-align: center; }
+  .rc-time .rc-d.flip { animation: rc-flip 0.45s var(--spring); }
+  .rc-time .rc-c { color: var(--gold); animation: rc-blink 1s steps(1) infinite; margin: 0 1px; }
+  .rc-time .rc-s { font-size: 11px; color: var(--muted); margin-left: 4px; }
+  .rc-sub { display: flex; align-items: center; gap: 12px; white-space: nowrap; font: 500 12px/1 var(--sans); color: var(--muted); }
+  .rc-sub b { color: var(--green-lift); font-weight: 500; }
+  .rc-sub b::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-right: 6px; border-radius: 50%; background: var(--green-lift); vertical-align: 1px; animation: rail-dot2 2s ease-in-out infinite; }
+  @keyframes rc-flip { from { transform: translateY(-40%) rotateX(80deg); opacity: 0; } to { transform: none; opacity: 1; } }
+  @keyframes rc-blink { 50% { opacity: 0.2; } }
+  @keyframes rail-dot2 { 50% { opacity: 0.35; } }
+}
+@media (min-width: 901px) and (max-width: 1100px) { .rc-sub { display: none; } }
+
+/* ================================================================ 4. the chapter title (every page head) */
+body.app #page { padding-top: 0; z-index: 2; }
+body.app .page-head {
+  position: relative; isolation: isolate; overflow: hidden; overflow: clip;
+  margin: 0 0 40px; padding: clamp(64px, 8.5vw, 128px) 0 calc(clamp(28px, 3vw, 40px) + 66px);
+  background: none; border: 0; -webkit-mask: none; mask: none;
+  align-items: flex-end; gap: 20px 32px;
+}
+/* a thin gold rule under every title that draws itself in */
+body.app .page-head > div:first-child { position: relative; z-index: 2; }
+body.app .page-head > div:first-child::before { color: var(--gold); letter-spacing: 0.26em; }
+body.app .page-head h1 {
+  font-size: clamp(58px, 8.6vw, 156px); font-stretch: 125%; font-weight: 880; line-height: 0.83; letter-spacing: -0.035em;
+  margin-bottom: 20px; max-width: 13ch; color: var(--chalk);
+}
+body.app .page-head h1 em { color: var(--gold); font-size: 1.06em; letter-spacing: -0.02em; }
+body.app .page-head p, body.app .page-head p.muted { color: #b2bbb3; font-size: 16.5px; line-height: 1.5; max-width: 54ch; }
+/* the engraved money lines fade out before the edges of the page column, so no edge shows */
+body.app .page-head::before {
+  background: rgba(242, 201, 76, 0.07); inset: -10% -4%;
+  -webkit-mask: url("/contours.svg") center / cover no-repeat, radial-gradient(ellipse 52% 58% at 50% 46%, #000 35%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask: url("/contours.svg") center / cover no-repeat, radial-gradient(ellipse 52% 58% at 50% 46%, #000 35%, transparent 100%);
+  mask-composite: intersect;
+}
+body.app .page-head::after { right: 3%; bottom: 40px; color: rgba(242, 201, 76, 0.07); font-size: clamp(120px, 14vw, 230px); }
+body.app .page-head > .btn, body.app .page-head > div:not(:first-child):not([aria-hidden]) { position: relative; z-index: 3; }
+/* the engraved hands stay inside the page column and fade out on every side, so their edges never show */
+body.app .page-head > .ph-hands {
+  width: 100%; top: 50%;
+  -webkit-mask: linear-gradient(90deg, transparent 2%, #000 24%, #000 76%, transparent 98%), linear-gradient(180deg, transparent 0%, #000 20%, #000 80%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask: linear-gradient(90deg, transparent 2%, #000 24%, #000 76%, transparent 98%), linear-gradient(180deg, transparent 0%, #000 20%, #000 80%, transparent 100%);
+  mask-composite: intersect;
+}
+/* the page name as a giant outlined band sliding behind the title (Lando's marquee) */
+.ph-marquee { display: none; }
+body.app .page-head > .ph-marquee {
+  display: block; position: absolute; z-index: -1; left: 0; right: 0; top: 38%; transform: translateY(-50%) rotate(-3deg);
+  white-space: nowrap; pointer-events: none; user-select: none;
+  font: 900 clamp(120px, 16vw, 280px)/1 var(--display); font-stretch: 125%; text-transform: uppercase; letter-spacing: -0.04em;
+  color: transparent; -webkit-text-stroke: 1px rgba(242, 201, 76, 0.2);
+  -webkit-mask: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+.ph-marquee > span { display: inline-block; animation: ph-slide 60s linear infinite; will-change: transform; }
+@keyframes ph-slide { to { transform: translateX(-50%); } }
+/* the caution tape: a tilted gold band with the page's own numbers sliding along it */
+.ph-ticker { display: none; }
+body.app .page-head > .ph-ticker {
+  display: block; position: absolute; z-index: 2; left: -2%; right: -2%; bottom: 14px; height: 40px; overflow: hidden; pointer-events: none;
+  transform: rotate(-1.2deg); background: var(--gold);
+}
+body.app .page-head > .ph-ticker::before, body.app .page-head > .ph-ticker::after {
+  content: ""; position: absolute; left: 0; right: 0; height: 4px; z-index: 1;
+  background: repeating-linear-gradient(135deg, var(--ink) 0 8px, transparent 8px 16px); opacity: 0.85;
+}
+body.app .page-head > .ph-ticker::before { top: 0; }
+body.app .page-head > .ph-ticker::after { bottom: 0; }
+.tk-track { display: flex; width: max-content; height: 100%; animation: tk-slide 55s linear infinite; will-change: transform; }
+.tk-half { display: flex; align-items: center; flex: none; white-space: nowrap; }
+.tk-item { display: inline-flex; align-items: baseline; gap: 10px; padding: 0 4px; }
+.tk-l { font: 700 10px/1 var(--sans); letter-spacing: 0.2em; text-transform: uppercase; color: rgba(12, 20, 16, 0.62); }
+.tk-v { font: 850 15px/1 var(--display); font-stretch: 120%; letter-spacing: 0.01em; color: var(--ink); text-transform: uppercase; }
+.tk-dot { font-style: normal; margin: 0 22px; color: var(--green); font-size: 12px; }
+@keyframes tk-slide { to { transform: translateX(-50%); } }
+body.app .page-head:hover .tk-track { animation-duration: 110s; }
+/* the seal: a slowly turning ring of words, faster while you scroll */
+.ph-seal { display: none; }
+body.app .page-head > .ph-seal {
+  display: grid; place-items: center; position: absolute; z-index: 1; right: 6px; top: clamp(20px, 3vw, 40px);
+  width: clamp(96px, 8.4vw, 132px); aspect-ratio: 1; pointer-events: none;
+}
+.ph-seal svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; animation: seal-turn 24s linear infinite; }
+.ph-seal text { font: 600 9.6px/1 var(--sans); letter-spacing: 0.1em; fill: rgba(242, 201, 76, 0.85); }
+.ph-seal b { font: 400 clamp(30px, 2.8vw, 42px)/1 var(--script); color: var(--chalk); transform: rotate(-8deg) translateY(4px); }
+.ph-seal::before { content: ""; position: absolute; inset: 21%; border-radius: 50%; border: 1px dashed rgba(242, 201, 76, 0.4); }
+@keyframes seal-turn { to { transform: rotate(360deg); } }
+html.is-scrolling body.app .page-head > .ph-seal svg { animation-duration: 6s; }
+/* the overview says hello */
+.ph-hello { display: none; }
+body.app .page-head .ph-hello {
+  display: inline-flex; align-items: center; gap: 10px; margin: -6px 0 16px; padding: 7px 14px 7px 10px; border-radius: 999px;
+  font: 400 italic 19px/1 var(--serif); color: var(--chalk); background: var(--s1); box-shadow: inset 0 0 0 1px var(--edge-2);
+  pointer-events: none;
+}
+.ph-hello i { font-style: normal; display: inline-block; color: var(--gold); animation: hello-spin 6s linear infinite; }
+@keyframes hello-spin { to { transform: rotate(360deg); } }
+/* no glow behind the title: it was cut off at the edges of the page column, so you could see where it started.
+   The page's own light comes from the soft orbs, which have no edges. */
+.ph-aura, body.app .page-head > .ph-aura { display: none !important; }
+/* the Overview pill bottle is retired; the title gets the full width */
+body.app #page .page-head > .sig3d, .sig3d { display: none !important; }
+body.app .page-head .ph3d { left: -10px; }
+
+/* declassified titles (Lando): bars per word wipe away and leave the type */
+body.app .wbars .bw { position: relative; display: inline-block; color: transparent; }
+body.app .wbars.wbars-in .bw { color: inherit; transition: color 0.01s linear calc(0.5s + var(--i) * 0.07s); }
+body.app .wbars.wbars-in .bw::after { animation: bw-bar 0.85s cubic-bezier(0.7, 0, 0.2, 1) both; animation-delay: calc(0.08s + var(--i) * 0.07s); }
+body.app .page-head h1.wbars .bw::after { background: var(--gold); top: 0.06em; bottom: 0.04em; }
+body.app .page-head h1.wbars em .bw::after { background: var(--green-lift); }
+body.app .card-head h2.wbars .bw::after { background: var(--green-lift); }
+body.app .bwrap { display: inline; }
+/* hover a title word: it squeezes (Archivo is a variable font); the gold words tip over */
+body.app .page-head h1.wbars-in .bw { transition: font-stretch 0.5s var(--spring), transform 0.5s var(--spring), color 0.01s linear calc(0.5s + var(--i, 0) * 0.07s); }
+body.app .page-head h1.wbars-in .bw:hover { font-stretch: 78%; }
+body.app .page-head h1.wbars-in em .bw:hover { font-stretch: 100%; transform: rotate(-7deg) translateY(-0.04em); }
+
+
+/* ================================================================ 5. numbers: Lando's career stats, on one ruled strip */
+/* A row of numbers is one strip split by hairlines (Lando's race card), never a row of separate boxes. */
+body.app .tiles, body.app[data-route="overview"] .tiles.ov-stats, body.app[data-route="analytics"] #an-body > .tiles:first-child {
+  margin: 0 0 8px; padding: 0; gap: 0; border: 0; border-top: 1px solid var(--edge-2); border-bottom: 1px solid var(--edge-2);
+  border-radius: 0; background: none; -webkit-mask: none; mask: none; overflow: hidden;
+}
+body.app .tiles + .tiles { border-top: 0; }
+body.app #page:has(> .tiles.ov-stats) > .page-head, body.app #page:has(> #an-body > .tiles:first-child) > .page-head { margin-bottom: 26px; }
+body.app .tile, body.app[data-route="overview"] .tiles.ov-stats > .tile, body.app[data-route="analytics"] #an-body > .tiles:first-child > .tile {
+  margin: 0 -1px 0 0; padding: 22px 26px 24px; border: 0; border-right: 1px solid var(--edge); border-radius: 0; background: none; box-shadow: none;
+  transition: background-color 0.25s var(--ease);
+}
+body.app .tile:hover, body.app .tile.lit { background: rgba(241, 242, 234, 0.025); }
+/* the gold dash and the two-line caps label */
+body.app .tile .label {
+  display: block; font: 650 10.5px/1.3 var(--sans); letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); max-width: 20ch;
+}
+body.app .tile .label::before { content: ""; display: block; width: 18px; height: 3px; margin-bottom: 11px; background: var(--gold); }
+/* the giant condensed figure */
+body.app .tile .value, body.app[data-route="overview"] .tiles.ov-stats .value {
+  font-family: var(--display); font-weight: 800; font-stretch: 68%; letter-spacing: -0.01em; line-height: 0.92;
+  color: var(--chalk); font-variant-numeric: tabular-nums; background: none; -webkit-background-clip: border-box; background-clip: border-box; margin-top: 16px;
+}
+body.app .tile .value { font-size: clamp(40px, 3.6vw, 58px); }
+body.app[data-route="overview"] .tiles.ov-stats .value, body.app[data-route="analytics"] #an-body > .tiles:first-child .value:not(.value-text):not(.value-badge) {
+  font-size: clamp(56px, 5.6vw, 96px);
+}
+/* Analytics has seven numbers in a row: big, but sized so neighbours never touch */
+body.app #ai-body > .tiles .value:not(.value-text):not(.value-badge) { font-size: clamp(38px, 3.2vw, 60px); white-space: nowrap; }
+body.app .tile .value .of { font: 700 13px/1 var(--sans); letter-spacing: 0.04em; text-transform: uppercase; vertical-align: 0.9em; margin-left: 6px; color: var(--muted); -webkit-text-fill-color: currentColor; }
+body.app .tile .value.key { color: var(--gold); }
+body.app .tile .value-text { font: 700 22px/1.15 var(--display); font-stretch: 75%; letter-spacing: 0; text-transform: uppercase; }
+body.app .tile .sub, body.app .tile .muted { color: var(--muted); font-size: 12.5px; }
+body.app #ai-body > .tiles { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+body.app #ai-body > .tiles > .tile { padding-left: 20px; padding-right: 20px; }
+
+/* ================================================================ 6. sections, not boxes */
+/* A card has no fill, no outline and no corners: it is a section of the page opened by a full-width hairline.
+   On wide sections the title sits in its own left column (Lando's section openers). */
+body.app .card {
+  padding: 26px 0 34px; border: 0; border-top: 1px solid var(--edge-2); border-radius: 0; background: none; box-shadow: none;
+  transition: border-color 0.3s var(--ease);
+}
+body.app #page .card.lamp { background: none; border-top-color: rgba(242, 201, 76, 0.55); }
+body.app .card + .card { margin-top: 0; }
+body.app .grid, body.app .stack { gap: 0 48px; }
+body.app .card.empty { border-top: 1px solid var(--edge-2); }
+body.app .card-head { padding: 0; margin-bottom: 20px; border: 0; align-items: flex-end; gap: 8px 16px; }
+body.app .card-head h2 {
+  flex-direction: column; align-items: flex-start; gap: 12px;
+  font: 800 24px/0.95 var(--display); font-stretch: 72%; letter-spacing: 0.005em; text-transform: uppercase; color: var(--chalk);
+}
+body.app .card-head h2::before { display: block; content: ""; width: 18px; height: 3px; margin: 0; border-radius: 0; background: var(--gold); box-shadow: none; }
+body.app .card-head .muted, body.app .card-head > span, body.app .card-head a { font-size: 12.5px; }
+@media (min-width: 1100px) {
+  body.app #page .card:not(.grid > .card):not(.empty):has(> .card-head) { display: grid; grid-template-columns: minmax(180px, 22%) minmax(0, 1fr); column-gap: 48px; row-gap: 0; align-items: start; }
+  body.app #page .card:not(.grid > .card):not(.empty):has(> .card-head) > * { grid-column: 2; min-width: 0; }
+  body.app #page .card:not(.grid > .card):not(.empty):has(> .card-head) > .card-head {
+    grid-column: 1; grid-row: 1 / span 60; position: sticky; top: 126px;
+    flex-direction: column; align-items: flex-start; justify-content: flex-start; margin: 0;
+  }
+  body.app #page .card:not(.grid > .card):not(.empty):has(> .card-head) > .card-head h2 { font-size: 30px; }
+  body.app #page .card:not(.grid > .card):not(.empty):has(> .card-head) > .card-head > :not(h2) { color: var(--muted); max-width: 26ch; line-height: 1.45; }
+}
+/* warnings: a coloured rule and a caps title, no box */
+body.app .callout {
+  border: 0; border-left: 2px solid var(--edge-3); border-radius: 0; background: none; box-shadow: none; padding: 4px 0 4px 18px;
+}
+body.app .callout strong { font: 800 16px/1.05 var(--display); font-stretch: 76%; letter-spacing: 0.01em; text-transform: uppercase; margin-bottom: 4px; }
+body.app .callout.bad { border-left-color: var(--bad); background: none; }
+body.app .callout.bad strong { color: var(--bad); }
+body.app .callout.warn { border-left-color: var(--gold); background: none; }
+body.app .callout.warn strong { color: var(--gold); }
+body.app .callout.good, body.app .callout.ok { border-left-color: var(--green-lift); background: none; }
+/* the day's slots: one frame split into cells (Lando's race card) */
+body.app .slots { gap: 0; border: 1px solid var(--edge-2); border-radius: 8px; overflow: hidden; }
+body.app .slot { border: 0; border-left: 1px solid var(--edge-2); border-radius: 0; background: none; padding: 20px 22px 22px; transition: background-color 0.25s var(--ease); }
+body.app .slot:first-child { border-left: 0; }
+body.app .slot:hover { background: rgba(241, 242, 234, 0.025); }
+body.app .slot .slot-name { font: 800 26px/1 var(--display); font-stretch: 68%; letter-spacing: 0.005em; text-transform: uppercase; color: var(--chalk); margin-bottom: 4px; }
+body.app .slot.done { background: none; box-shadow: inset 0 3px 0 var(--green-lift); }
+body.app .slot.now { background: url("contours.svg") center / 300% auto no-repeat; box-shadow: inset 0 3px 0 var(--gold); }
+body.app .slot.off { opacity: 0.5; }
+/* tables: Lando's results, ruled rows; the row under the pointer turns gold */
+body.app table:not(.q-cal) th { padding: 12px 14px 10px; font: 650 10px/1.2 var(--sans); letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); border-bottom: 1px solid var(--edge-2); }
+body.app table:not(.q-cal) td { padding: 15px 14px; border-bottom: 1px solid var(--edge); font-variant-numeric: tabular-nums; transition: background-color 0.15s var(--ease), color 0.15s var(--ease); }
+body.app table:not(.q-cal) th:first-child, body.app table:not(.q-cal) td:first-child { padding-left: 0; }
+body.app table:not(.q-cal) tbody tr:hover td { background: var(--gold); color: var(--ink); }
+body.app table:not(.q-cal) tbody tr:hover td:first-child { padding-left: 10px; }
+body.app table:not(.q-cal) tbody tr:hover td :is(.muted, small, a) { color: rgba(12, 20, 16, 0.72); }
+body.app table:not(.q-cal) tbody tr:hover .badge { color: var(--ink); border-color: rgba(12, 20, 16, 0.4); background: transparent; }
+body.app table:not(.q-cal) td:first-child { transition: background-color 0.15s var(--ease), color 0.15s var(--ease), padding 0.2s var(--ease); }
+body.app .run { border-bottom-color: var(--edge); transition: background-color 0.2s var(--ease); }
+body.app .run:hover { background: rgba(242, 201, 76, 0.05); }
+body.app #draft { border-color: rgba(242, 201, 76, 0.32); }
+body.app #draft::before { background: radial-gradient(circle at 9px 11px, var(--world) 3.5px, transparent 4px) 0 0 / 18px 22px repeat-y, var(--gold); border-right: 1px dashed rgba(242, 201, 76, 0.5); }
+body.app #draft::after { color: rgba(242, 201, 76, 0.06); }
+body.app .empty h2 { color: var(--chalk); }
+
+/* ================================================================ 7. controls: Lando's buttons and race-card choices */
+body.app .btn { border-radius: 8px; font: 750 13px/1 var(--display); font-stretch: 82%; letter-spacing: 0.04em; text-transform: uppercase; }
+body.app .btn:not(.btn-ghost):not(.btn-danger) { background: var(--gold); border-color: var(--gold); color: var(--ink); box-shadow: none; }
+body.app .btn:not(.btn-ghost):not(.btn-danger):hover:not(:disabled) { background: var(--gold-2); border-color: var(--gold-2); box-shadow: none; }
+body.app .btn:not(.btn-ghost):not(.btn-danger):active:not(:disabled) { background: #e3b93c; }
+body.app .btn-ghost { background: transparent; border-color: var(--edge-3); color: var(--chalk); }
+body.app .btn-ghost:hover { background: transparent; border-color: var(--chalk); }
+body.app #page .btn { transition: background-color 0.15s var(--ease), color 0.15s var(--ease), border-color 0.15s var(--ease), translate 0.45s var(--spring); }
+/* a two- or three-way switch: one outlined frame, the picked side filled gold */
+body.app .seg { border-radius: 8px; padding: 3px; background: none; border: 1px solid var(--edge-2); }
+body.app .seg button { border-radius: 6px; padding-left: 13px; padding-right: 13px; font: 750 12.5px/1 var(--display); font-stretch: 82%; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
+body.app .seg button:hover:not(.on) { color: var(--chalk); }
+body.app .seg button.on { background: var(--gold); color: var(--ink); box-shadow: none; }
+/* picking a slot or a format: cells of one frame, split by hairlines */
+body.app .choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(128px, 1fr)); gap: 1px; padding: 0; background: var(--edge-2); border: 1px solid var(--edge-2); border-radius: 8px; overflow: hidden; }
+body.app .choice span {
+  height: 100%; padding: 14px 16px 15px; border: 0; border-radius: 0; background: var(--world);
+  font: 800 17px/1.05 var(--display); font-stretch: 72%; letter-spacing: 0.01em; text-transform: uppercase; color: var(--chalk);
+}
+body.app .choice span small { margin-top: 5px; font: 600 10px/1.3 var(--sans); letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+body.app .choice:hover span { background: #151a17; }
+body.app .choice:active span { transform: none; }
+body.app .choice input:checked + span { background: var(--gold); color: var(--ink); box-shadow: none; }
+body.app .choice input:checked + span small { color: rgba(12, 20, 16, 0.66); }
+body.app textarea, body.app input[type="date"], body.app input[type="number"], body.app input[type="text"], body.app select { border-radius: 8px; background-color: transparent; border-color: var(--edge-2); }
+body.app textarea:focus, body.app input:focus, body.app select:focus { border-color: var(--gold); }
+body.app select option { background: #111512; color: var(--text); }
+body.app .switch-ui { border-radius: 999px; background: transparent; box-shadow: inset 0 0 0 1px var(--edge-3); }
+body.app .switch-ui::after { border-radius: 50%; }
+body.app .switch input:checked + .switch-ui { background: var(--gold); box-shadow: none; }
+body.app .badge { border-radius: 3px; font-weight: 650; letter-spacing: 0.08em; }
+body.app .tooltip { border-radius: 6px; background: var(--chalk); color: var(--ink); font-weight: 500; }
+body.app .toast { border-radius: 8px; border: 1px solid var(--edge-2); border-left: 3px solid var(--gold); background: #151a17; box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5); padding: 12px 18px; }
+body.app .modal { background: rgba(3, 6, 4, 0.75); }
+body.app .modal-box { border-radius: 10px; border: 1px solid var(--edge-2); background: #111512; box-shadow: 0 30px 80px -20px rgba(0, 0, 0, 0.8); }
+body.app #page a:not(.btn) { text-decoration-color: rgba(242, 201, 76, 0.45); text-underline-offset: 3px; }
+body.app #page a:not(.btn):hover { text-decoration-color: var(--gold); color: var(--gold-2); }
+
+/* ================================================================ 8. posts: prints on the page, captioned like Lando's collage */
+body.app .post-grid { gap: 34px 22px; }
+body.app .post-card {
+  position: relative; overflow: visible; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none;
+  transition: transform 0.45s var(--spring);
+}
+body.app .post-card .thumb { border-radius: 4px; overflow: hidden; }
+body.app .post-card:hover { transform: translateY(-4px); border-color: transparent; }
+body.app .post-card .body { padding: 14px 0 0; border-top: 0; gap: 6px; }
+body.app .post-card .body::before { content: ""; display: block; width: 16px; height: 3px; background: var(--gold); margin-bottom: 4px; }
+body.app .post-card .topic { font: 800 17px/1.02 var(--display); font-stretch: 74%; letter-spacing: 0.005em; text-transform: uppercase; color: var(--chalk); }
+body.app .post-card .meta { font: 600 10px/1.4 var(--sans); letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+body.app .post-card .nums { font-size: 12px; }
+body.app #page .post-grid { perspective: 1200px; }
+body.app #page .post-card.tilting { transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-4px); transition: transform 0.12s linear; }
+body.app #page .post-card .thumb::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 0.4s var(--ease);
+  background: radial-gradient(circle at var(--gx, 50%) var(--gy, 0%), rgba(255, 255, 255, 0.28), transparent 55%); mix-blend-mode: soft-light;
+}
+body.app #page .post-card.tilting .thumb::after { opacity: 1; }
+/* the corner of the print peels back on hover, showing the gold underneath */
+body.app .post-card::after {
+  content: ""; position: absolute; z-index: 3; top: 0; right: 0; width: 0; height: 0; border-radius: 0 4px 0 6px; pointer-events: none;
+  background: linear-gradient(225deg, var(--world) 49%, rgba(0, 0, 0, 0.35) 50%, var(--gold) 52%, var(--gold-2) 100%);
+  box-shadow: -3px 3px 8px rgba(0, 0, 0, 0.35); transition: width 0.35s var(--spring), height 0.35s var(--spring);
+}
+body.app .post-card:hover::after { width: 30px; height: 30px; }
+body.app .thumb .fmt.badge {
+  display: inline-flex; gap: 6px; padding: 4px 7px 3px; border-radius: 3px; cursor: default;
+  font: 650 10px/1.2 var(--sans); letter-spacing: 0.08em; color: #e4e9e1;
+}
+body.app .thumb .fmt.badge.brand { color: var(--ink); background: var(--gold); border-color: var(--gold); -webkit-backdrop-filter: none; backdrop-filter: none; }
+body.app .thumb .fmt.badge.warn { color: var(--gold); }
+
+/* ================================================================ 9. the shutter: Lando's bars sweep across when you change page */
+.shutter { display: none; }
+body.app .shutter { display: flex; position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 120; pointer-events: none; visibility: hidden; }
+.shutter i { flex: 1; transform: scaleY(0); transform-origin: top; background: var(--ink-2); }
+.shutter i:nth-child(3n+1) { background: var(--green); }
+.shutter i:nth-child(3n+2) { background: var(--gold); }
+.shutter i:nth-child(3n) { background: #0d1611; }
+.shutter b {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); opacity: 0; white-space: nowrap;
+  font: 400 italic clamp(60px, 9vw, 150px)/1 var(--serif); letter-spacing: -0.02em; color: var(--chalk); text-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+}
+.shutter.go { visibility: visible; }
+.shutter.go i { animation: shut 0.78s cubic-bezier(0.76, 0, 0.24, 1) both; animation-delay: calc(var(--n) * 0.035s); }
+.shutter.go b { animation: shut-word 0.78s cubic-bezier(0.76, 0, 0.24, 1) both; }
+@keyframes shut {
+  0% { transform: scaleY(0); transform-origin: top; }
+  44% { transform: scaleY(1); transform-origin: top; }
+  56% { transform: scaleY(1); transform-origin: bottom; }
+  100% { transform: scaleY(0); transform-origin: bottom; }
+}
+@keyframes shut-word { 0%, 22% { opacity: 0; transform: translate(-50%, -30%); } 45%, 58% { opacity: 1; transform: translate(-50%, -50%); } 80%, 100% { opacity: 0; transform: translate(-50%, -70%); } }
+
+/* ================================================================ 10. play: cursor ring, coins */
+.cursor-ring { position: fixed; left: 0; top: 0; z-index: 390; width: 0; height: 0; pointer-events: none; display: none; }
+body.app .cursor-ring.on { display: block; }
+.cursor-ring::before {
+  content: ""; position: absolute; left: -17px; top: -17px; width: 34px; height: 34px; border-radius: 50%;
+  border: 1.5px solid rgba(242, 201, 76, 0.85); background: rgba(242, 201, 76, 0); mix-blend-mode: normal;
+  transition: transform 0.35s var(--spring), background-color 0.3s var(--ease), border-color 0.3s var(--ease), opacity 0.25s ease;
+}
+.cursor-ring span {
+  position: absolute; left: 0; top: 0; transform: translate(-50%, -50%) scale(0.4); opacity: 0;
+  font: 700 10px/1 var(--sans); letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink); transition: transform 0.35s var(--spring), opacity 0.2s ease;
+}
+.cursor-ring.is-press::before { transform: scale(1.6); background: rgba(242, 201, 76, 0.14); }
+.cursor-ring.is-post::before { transform: scale(2.5); background: var(--gold); border-color: var(--gold); }
+.cursor-ring.is-post span { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+.cursor-ring.down::before { transform: scale(0.75); }
+.cursor-ring.is-press.down::before { transform: scale(1.25); }
+.cursor-ring.is-hidden::before { opacity: 0; transform: scale(0.3); }
+/* coins that pop out of a pressed button, and rain down for the "rxt" easter egg */
+.coin-fx { position: fixed; left: 0; top: 0; z-index: 395; width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle at 34% 30%, #fff3c2 0%, #f7d877 24%, #f2c94c 48%, #b88a1c 80%, #7a5a10 100%);
+  box-shadow: inset 0 0 0 2px rgba(122, 90, 16, 0.5), 0 6px 12px rgba(0, 0, 0, 0.4);
+  display: grid; place-items: center; font: 800 12px/1 var(--display); color: rgba(110, 82, 8, 0.85);
+}
+.coin-fx.big { width: 38px; height: 38px; margin: -19px 0 0 -19px; font-size: 19px; }
+.stamp-fx { position: fixed; left: 50%; top: 46%; z-index: 396; pointer-events: none; transform: translate(-50%, -50%) rotate(-12deg);
+  font: 400 clamp(120px, 18vw, 260px)/1 var(--script); color: var(--gold); text-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+  animation: stamp 2.4s var(--spring) both;
+}
+@keyframes stamp { 0% { opacity: 0; transform: translate(-50%, -50%) rotate(-12deg) scale(2.4); } 14% { opacity: 1; transform: translate(-50%, -50%) rotate(-12deg) scale(1); } 75% { opacity: 1; } 100% { opacity: 0; transform: translate(-50%, -60%) rotate(-12deg) scale(0.96); } }
+
+/* ================================================================ 11. the closing card: Lando's dark notched card, contour lines, gold signature */
+.app-foot { display: none; }
+body.app .app-foot { display: block; position: relative; z-index: 2; max-width: 1280px; margin: 0 auto; padding: 46px var(--gutter) 30px; }
+body.app #page { padding-bottom: 40px; }
+.app-foot-card {
+  --card: #252a1f;
+  position: relative; overflow: visible; border-radius: 16px; color: var(--chalk); padding: 48px 0 26px;
+  background: linear-gradient(rgba(37, 42, 31, 0.62), rgba(37, 42, 31, 0.62)), url("contours.svg") center / cover no-repeat, var(--card);
+}
+.app-foot-card::before {
+  content: ""; position: absolute; left: 50%; bottom: calc(100% - 1px); width: 180px; height: 26px; transform: translateX(-50%);
+  background: var(--card); border-radius: 14px 14px 0 0;
+}
+.app-foot-card::after {
+  content: ""; position: absolute; left: 50%; bottom: calc(100% - 1px); width: 220px; height: 20px; transform: translateX(-50%); pointer-events: none;
+  background: radial-gradient(circle at 0 0, transparent 19.5px, var(--card) 20px) left bottom / 20px 20px no-repeat, radial-gradient(circle at 100% 0, transparent 19.5px, var(--card) 20px) right bottom / 20px 20px no-repeat;
+}
+.app-foot-band { overflow: hidden; white-space: nowrap; -webkit-mask: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.app-foot-track { display: inline-flex; align-items: center; gap: 0.3em; padding-right: 0.3em; font: 400 italic clamp(46px, 6.4vw, 100px)/1.05 var(--serif); letter-spacing: -0.02em; color: var(--gold); animation: foot-marquee 46s linear infinite; animation-play-state: paused; will-change: transform; }
+.app-foot-track b { font: 800 0.46em/1 var(--display); color: var(--gold); }
+.app-foot-track span:nth-of-type(even) { font: 900 0.74em/1 var(--display); font-style: normal; font-stretch: 125%; text-transform: uppercase; letter-spacing: -0.02em; color: var(--chalk); }
+.app-foot.in .app-foot-track { animation-play-state: running; }
+@keyframes foot-marquee { to { transform: translateX(-50%); } }
+.app-foot-sign { position: absolute; z-index: 1; right: 5%; top: -0.55em; transform: rotate(-8deg); font: 400 clamp(70px, 7vw, 110px)/1 var(--script); color: var(--gold); clip-path: inset(-20% 100% -20% -5%); pointer-events: none; }
+.app-foot.seen .app-foot-sign { animation: in-write 1.6s cubic-bezier(0.45, 0, 0.2, 1) 0.3s forwards; }
+.app-foot-line { display: flex; justify-content: space-between; gap: 12px 24px; flex-wrap: wrap; margin: 26px 32px 0; padding-top: 18px; border-top: 1px solid var(--edge-2); font: var(--caps); letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); }
+.app-foot-line b { color: var(--chalk); }
+
+
+
+/* little extras: the logo wiggles, loading spinners become spinning coins, a gold scrollbar */
+@media (hover: hover) { body.app .header .logo:hover .logo-mark { animation: logo-wiggle 0.6s var(--spring); } }
+@keyframes logo-wiggle { 25% { transform: rotate(-6deg) scale(1.06); } 60% { transform: rotate(4deg); } }
+body.app .spinner {
+  width: 18px; height: 18px; border: 0 !important; border-radius: 50%;
+  background: radial-gradient(circle at 34% 30%, #fff3c2 0%, #f7d877 24%, #f2c94c 48%, #b88a1c 80%, #7a5a10 100%);
+  box-shadow: inset 0 0 0 2px rgba(122, 90, 16, 0.5); animation: coin-spin 0.9s linear infinite !important;
+}
+@keyframes coin-spin { 0% { transform: rotateY(0); } 100% { transform: rotateY(360deg); } }
+html:has(body.app) { scrollbar-width: thin; scrollbar-color: rgba(242, 201, 76, 0.45) transparent; }
+body.app ::-webkit-scrollbar { width: 10px; height: 10px; }
+body.app ::-webkit-scrollbar-thumb { background: rgba(242, 201, 76, 0.35); border-radius: 10px; border: 3px solid transparent; background-clip: padding-box; }
+
+
+/* ================================================================ 12. phones and tablets */
+@media (max-width: 900px) {
+  body.app .header { background: rgba(5, 10, 7, 0.86); }
+  body.app .tabbar { background: rgba(5, 10, 7, 0.9); }
+  body.app .page-head { padding-top: 40px; padding-bottom: calc(26px + 56px); margin-bottom: 26px; }
+  body.app .page-head h1 { font-size: clamp(42px, 13vw, 72px); max-width: none; }
+  body.app .page-head p { font-size: 14.5px; }
+  body.app .page-head > .ph-seal { width: 76px; top: 14px; right: 0; }
+  body.app .page-head > .ph-ticker { height: 34px; bottom: 10px; }
+  .tk-v { font-size: 13px; }
+  body.app .card { padding: 22px 0 28px; }
+  body.app .app-foot { padding: 34px 12px 20px; }
+  .app-foot-card { padding-top: 42px; }
+  .app-foot-line { margin: 20px 18px 0; justify-content: center; text-align: center; }
+  .app-foot-line span:nth-child(2) { display: none; }
+  .orbs i { width: 110vmax; height: 110vmax; }
+  .shutter b { font-size: 56px; }
+  body.app .slot { border-left: 0; border-top: 1px solid var(--edge-2); }
+  body.app .slot:first-child { border-top: 0; }
+  body.app .tile { border-bottom: 1px solid var(--edge); }
+}
+@media (hover: none) { body.app .post-card:hover, body.app .tile:hover, body.app .slot:hover { transform: none; } body.app .post-card:hover::after { width: 0; height: 0; } }
+
+/* ================================================================ 13. less motion, print */
+@media (prefers-reduced-motion: reduce) {
+  .orbs i::before, .ph-marquee > span, .tk-track, .ph-seal svg, .app-foot-track, .rc-time .rc-c { animation: none !important; }
+  body.app .wbars .bw { color: inherit !important; }
+  body.app .wbars .bw::after, .shutter, .cursor-ring, .coin-fx, .stamp-fx { display: none !important; }
+  .app-foot-sign { clip-path: none; }
+  body.app .post-card:hover, body.app .tile:hover, body.app .slot:hover, body.app #page .post-card.tilting, body.app .tile.tilting { transform: none; }
+}
+@media print {
+  .orbs, .shutter, .cursor-ring, .app-foot, .ph-marquee, .ph-ticker, .ph-seal, .ph-aura, .rail-clock, .coin-fx { display: none !important; }
+  html:has(body.app), body.app { background: #fff; }
+}
+
+/* ================================================================ 14. light mode (optional): the same desk on cream paper
+   Switched on from the round button in the header (app-vault.js); the choice is kept in this browser and set on
+   <html data-desk="light"> before the page paints (loader.js). Cream is the original RXT paper: #eee9dd.
+   Gold stays the fill for buttons, picked cells, the tape and the hovered row; for gold text on cream a deeper
+   gold is used so it stays readable. The footer card stays dark, like Lando's dark card on a light page. */
+html[data-desk="light"]:has(body.app) { background: #eee9dd; }
+html[data-desk="light"] body.app,
+html[data-desk="light"] body.app :is(.header, .page-head, .tiles.ov-stats, .tabbar, .more-box),
+html[data-desk="light"] body.app[data-route="analytics"] #an-body > .tiles:first-child {
+  --world: #eee9dd;
+  --s1: #f4f0e6;
+  --s2: #e4ddcc;
+  --s3: #d8d0bc;
+  --edge: rgba(12, 20, 16, 0.12);
+  --edge-2: rgba(12, 20, 16, 0.2);
+  --edge-3: rgba(12, 20, 16, 0.34);
+  --chalk: #0c1410;
+  --text: #0c1410;
+  --text-2: #26302a;
+  --muted: #5d655e;
+  --dim: #7a817a;
+  --line: var(--edge);
+  --line-2: var(--edge-2);
+  --line-3: var(--edge-3);
+  --surface: #f4f0e6;
+  --surface-2: #e4ddcc;
+  --field: transparent;
+  --wash: rgba(12, 20, 16, 0.025);
+  --wash-2: rgba(12, 20, 16, 0.05);
+  --wash-3: rgba(12, 20, 16, 0.08);
+  --accent-soft: rgba(242, 201, 76, 0.2);
+  --accent-line: rgba(154, 116, 19, 0.6);
+  --good: #11724a;
+  --good-bg: rgba(17, 114, 74, 0.1);
+  --warn: #8a6510;
+  --warn-bg: rgba(242, 201, 76, 0.22);
+  --bad: #b3261e;
+  --bad-bg: rgba(179, 38, 30, 0.08);
+  --bad-2: #8f1d17;
+  --info: #2c5f8a;
+  --info-bg: rgba(44, 95, 138, 0.09);
+  --bar: #3a443d;
+  --gold-text: #8a6510;
+  color-scheme: light;
+  color: var(--text);
+}
+html[data-desk="light"] body.app .orbs { opacity: 0.32; }
+html[data-desk="light"] body.app .grain { opacity: 0.05; }
+html[data-desk="light"] body.app .contours { background: rgba(12, 20, 16, 0.05); }
+/* header and tabs */
+@media (min-width: 901px) { html[data-desk="light"] body.app .header { background: rgba(238, 233, 221, 0.92); } }
+@media (max-width: 900px) {
+  html[data-desk="light"] body.app .header { background: rgba(238, 233, 221, 0.92); }
+  html[data-desk="light"] body.app .tabbar { background: rgba(238, 233, 221, 0.95); }
+}
+html[data-desk="light"] body.app #site-nav a:hover { background: rgba(12, 20, 16, 0.04); }
+html[data-desk="light"] body.app .nav-ink, html[data-desk="light"] body.app .header::after { background: var(--gold-text); }
+html[data-desk="light"] .rc-time .rc-c { color: var(--gold-text); }
+html[data-desk="light"] .rc-sub b { color: var(--good); }
+html[data-desk="light"] .rc-sub b::before { background: var(--good); }
+/* page titles */
+html[data-desk="light"] body.app .page-head h1 em,
+html[data-desk="light"] body.app .page-head > div:first-child::before { color: var(--gold-text); }
+html[data-desk="light"] body.app .page-head p, html[data-desk="light"] body.app .page-head p.muted { color: #48514a; }
+html[data-desk="light"] body.app .page-head::before { background: rgba(138, 101, 16, 0.12); }
+html[data-desk="light"] body.app .page-head::after { color: rgba(138, 101, 16, 0.09); }
+html[data-desk="light"] body.app .page-head > .ph-hands .ph-hand { background: rgba(12, 20, 16, 0.16); }
+html[data-desk="light"] body.app .page-head > .ph-marquee { -webkit-text-stroke-color: rgba(12, 20, 16, 0.12); }
+html[data-desk="light"] .ph-seal text { fill: var(--gold-text); }
+html[data-desk="light"] .ph-seal::before { border-color: rgba(138, 101, 16, 0.45); }
+html[data-desk="light"] .ph-hello i { color: var(--gold-text); }
+/* numbers, warnings, links */
+html[data-desk="light"] body.app .tile .value.key, html[data-desk="light"] body.app .callout.warn strong { color: var(--gold-text); }
+html[data-desk="light"] body.app .callout.warn { border-left-color: var(--gold-text); }
+html[data-desk="light"] body.app .callout.good, html[data-desk="light"] body.app .callout.ok { border-left-color: var(--good); }
+html[data-desk="light"] body.app #page a:not(.btn) { text-decoration-color: rgba(138, 101, 16, 0.5); }
+html[data-desk="light"] body.app #page a:not(.btn):hover { color: var(--gold-text); text-decoration-color: var(--gold-text); }
+html[data-desk="light"] body.app .tile:hover, html[data-desk="light"] body.app .tile.lit, html[data-desk="light"] body.app .slot:hover { background: rgba(12, 20, 16, 0.03); }
+html[data-desk="light"] body.app #page .card.lamp { border-top-color: var(--gold-text); }
+/* controls */
+html[data-desk="light"] body.app .choice:hover span { background: #e7e1d3; }
+html[data-desk="light"] body.app select option { background: #f4f0e6; color: #0c1410; }
+html[data-desk="light"] body.app .toast { background: #f4f0e6; box-shadow: 0 16px 40px rgba(12, 20, 16, 0.18); }
+html[data-desk="light"] body.app .modal { background: rgba(12, 20, 16, 0.4); }
+html[data-desk="light"] body.app .modal-box { background: #f4f0e6; box-shadow: 0 30px 80px -20px rgba(12, 20, 16, 0.35); }
+html[data-desk="light"] body.app .tooltip { background: var(--ink); color: #eee9dd; }
+html[data-desk="light"] body.app .btn:not(.btn-ghost):not(.btn-danger) { box-shadow: inset 0 0 0 1px rgba(12, 20, 16, 0.08); }
+html[data-desk="light"] body.app .switch input:checked + .switch-ui::after { background: var(--ink); }
+html[data-desk="light"] body.app .post-card::after { background: linear-gradient(225deg, var(--world) 49%, rgba(0, 0, 0, 0.18) 50%, var(--gold) 52%, var(--gold-2) 100%); }
+html[data-desk="light"] .cursor-ring::before { border-color: rgba(138, 101, 16, 0.85); }
+html[data-desk="light"] body.app .slot.done { box-shadow: inset 0 3px 0 var(--good); }
+html[data-desk="light"] body.app #draft::before { background: radial-gradient(circle at 9px 11px, var(--world) 3.5px, transparent 4px) 0 0 / 18px 22px repeat-y, var(--gold); }
+html[data-desk="light"] body.app { scrollbar-color: rgba(138, 101, 16, 0.45) transparent; }
+/* a soft change between the two modes (skipped for people who ask for less motion) */
+html.desk-switching body.app, html.desk-switching body.app * { transition: background-color 0.45s ease, color 0.45s ease, border-color 0.45s ease !important; }
+@media (prefers-reduced-motion: reduce) { html.desk-switching body.app, html.desk-switching body.app * { transition: none !important; } }
+
+/* the footer card stays dark in light mode, so it keeps its own light text */
+html[data-desk="light"] body.app .app-foot { --chalk: #e9ede6; --muted: #a3ada5; --edge-2: rgba(232, 238, 230, 0.16); }
+
+/* the light/dark switch in the header: a square outlined button like Lando's menu button, with a sun or a moon */
+.desk-mode { display: none; }
+body.app .desk-mode {
+  display: inline-grid; place-items: center; flex: none; width: 34px; height: 34px; padding: 0; cursor: pointer;
+  border: 1px solid var(--edge-3); border-radius: 8px; background: transparent; color: var(--chalk);
+  transition: border-color 0.2s var(--ease), background-color 0.2s var(--ease), color 0.2s var(--ease);
+}
+body.app .desk-mode:hover { border-color: var(--chalk); }
+body.app .desk-mode:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.desk-mode i { position: relative; display: block; width: 14px; height: 14px; border-radius: 50%; }
+/* dark mode shows a moon (offer: switch to light shows the sun) */
+body.app .desk-mode i { background: currentColor; box-shadow: none; transition: transform 0.4s var(--spring); }
+body.app .desk-mode i::after { content: ""; position: absolute; top: -3px; right: -4px; width: 13px; height: 13px; border-radius: 50%; background: var(--world); transition: transform 0.4s var(--spring); }
+html[data-desk="light"] body.app .desk-mode i { width: 10px; height: 10px; box-shadow: 0 -7px 0 -3.5px currentColor, 0 7px 0 -3.5px currentColor, 7px 0 0 -3.5px currentColor, -7px 0 0 -3.5px currentColor, 5px 5px 0 -3.5px currentColor, -5px -5px 0 -3.5px currentColor, 5px -5px 0 -3.5px currentColor, -5px 5px 0 -3.5px currentColor; }
+html[data-desk="light"] body.app .desk-mode i::after { transform: scale(0); }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+@media print { .desk-mode { display: none !important; } }
+
+/* ================================================================ 15. every screen: phones, tablets and touch
+   Added for phones and tablets only. Every rule here sits inside a phone/tablet width (max-width: 900px) or a
+   touch-only check (hover: none / pointer: coarse), so a computer with a mouse draws exactly what it drew before. */
+@media (max-width: 900px) {
+  /* the title block may shrink to the column: before, its longest word set its width and the title was cut off */
+  body.app .page-head > div:first-child { min-width: 0; max-width: 100%; }
+  body.app .page-head h1 { overflow-wrap: break-word; }
+  /* pages with one very long word in the title get a size that fits that word on the screen */
+  body.app[data-route="analytics"] .page-head h1 { font-size: min(clamp(42px, 13vw, 72px), calc((100vw - 2 * var(--gutter) - var(--ph-pad, 0px)) / 7.5)); }
+  body.app[data-route="trends"] .page-head h1 { font-size: min(clamp(42px, 13vw, 72px), calc((100vw - 2 * var(--gutter) - var(--ph-pad, 0px)) / 9.7)); }
+  body.app[data-route="learning"] .page-head h1 { font-size: min(clamp(42px, 13vw, 72px), calc((100vw - 2 * var(--gutter) - var(--ph-pad, 0px)) / 5.2)); }
+  /* the small 3D piece beside the title sits level with the title and no longer covers the words */
+  body.app .page-head .ph-title:has(.ph3d.is-live) { padding-left: 104px; --ph-pad: 104px; }
+  body.app .page-head .ph-title > .ph3d { left: -12px; top: 18px; width: 112px; height: 94px; transform: none; }
+  /* the turning seal moves up into the empty corner above the title */
+  body.app .page-head > .ph-seal { width: 62px; top: 0; right: 0; }
+}
+@media (max-width: 560px) {
+  /* phones: the 3D piece moves to the top corner, beside the page number, and the title gets the full width */
+  body.app .page-head .ph-title:has(.ph3d.is-live) { padding-left: 0; --ph-pad: 0px; }
+  body.app .page-head .ph-title > .ph3d { left: auto; right: -8px; top: -46px; width: 78px; height: 66px; }
+  body.app .page-head > .ph-seal { display: none; }
+  body.app .page-head h1 { font-size: clamp(40px, 13vw, 58px); }
+  /* the activity log and the fixed alerts: one stacked row each instead of a wide table */
+  body.app #audit .table-wrap > table, body.app[data-route="alerts"] .table-wrap > table { min-width: 0; }
+  body.app #audit thead, body.app[data-route="alerts"] .table-wrap thead { display: none; }
+  body.app #audit tbody tr, body.app[data-route="alerts"] .table-wrap tbody tr {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 14px; padding: 14px 0; border-bottom: 1px solid var(--edge);
+  }
+  body.app #audit tbody td, body.app[data-route="alerts"] .table-wrap tbody td { display: block; padding: 0; border: 0; white-space: normal !important; }
+  body.app #audit tbody td:nth-child(1) { grid-column: 1; grid-row: 1; font-size: 12px; color: var(--muted); }
+  body.app #audit tbody td:nth-child(2) { grid-column: 1 / -1; grid-row: 2; }
+  body.app #audit tbody td:nth-child(3) { grid-column: 1 / -1; grid-row: 3; }
+  body.app #audit tbody td:nth-child(4) { grid-column: 2; grid-row: 1; justify-self: end; }
+  body.app #audit tbody td:nth-child(4):empty { display: none; }
+  body.app[data-route="alerts"] .table-wrap tbody td:nth-child(1) { grid-column: 1; grid-row: 1; font-weight: 600; }
+  body.app[data-route="alerts"] .table-wrap tbody td:nth-child(2), body.app[data-route="alerts"] .table-wrap tbody td:nth-child(3) { grid-column: 1; font-size: 12px; color: var(--muted); }
+  body.app[data-route="alerts"] .table-wrap tbody td:nth-child(2)::before { content: "Started "; }
+  body.app[data-route="alerts"] .table-wrap tbody td:nth-child(3)::before { content: "Fixed "; }
+  body.app[data-route="alerts"] .table-wrap tbody td:nth-child(4) { grid-column: 2; grid-row: 1; }
+  /* genre and style pairs on Styles: the menu goes under the genre name */
+  body.app .genre-style-list { grid-template-columns: minmax(0, 1fr); }
+  body.app .genre-style-row { flex-wrap: wrap; }
+  body.app .genre-style-row select { width: 100%; max-width: none; }
+}
+/* touch screens: no sticky hover, and fingers get bigger targets */
+@media (hover: none) {
+  body.app table:not(.q-cal) tbody tr:hover td { background: none; color: inherit; }
+  body.app table:not(.q-cal) tbody tr:hover td:first-child { padding-left: 0; }
+  body.app table:not(.q-cal) tbody tr:hover td :is(.muted, small, a) { color: inherit; }
+}
+@media (pointer: coarse) {
+  body.app .seg button { min-height: 40px; }
+  body.app .desk-mode { width: 40px; height: 40px; }
+  body.app #page a.small, body.app #page .small > a, body.app #page .muted > a, body.app #page .card-head a:not(.btn), body.app #page p > a {
+    padding-block: 10px; margin-block: -10px;
+  }
+  body.app input[type="checkbox"], body.app input[type="radio"] { width: 22px; height: 22px; }
+}
+
+/* ================================================================ 16. magnetic type: the big title on every page
+   magnet.js splits the title into letters and puts each on a spring: near the mouse they lean toward it, grow a
+   little and warm (plain letters toward gold, gold letters toward chalk), then settle back. When a page opens the
+   letters are drawn into place one by one; on touch screens a tap gathers them toward the finger. It replaces the
+   old bar wipe and word squeeze on the title (section headings keep their bar wipe). Screen readers read a plain
+   copy of the title. Only transforms move, so nothing reflows. */
+body.app #page .page-head h1.mag { position: relative; animation: none; clip-path: none; --mag-hot: var(--gold); }
+body.app #page .page-head h1.mag em { animation: none; --mag-hot: var(--chalk); }
+.mag .mw { display: inline-block; white-space: nowrap; }
+.mag .mc {
+  display: inline-block; transform-origin: 50% 68%; backface-visibility: hidden;
+  color: color-mix(in oklab, var(--mag-hot) calc(var(--mg, 0) * 60%), currentColor);
+  transition: opacity 0.55s var(--ease) calc(var(--i, 0) * 26ms);
+}
+.mag.mag-live .mc { will-change: transform; }
+.mag.mag-pre .mc { opacity: 0; transition: none; }
+html[data-desk="light"] body.app .page-head h1.mag { --mag-hot: var(--gold-text); }
+/* the cursor ring opens up into a soft lens over the title */
+.cursor-ring.is-mag::before { transform: scale(2.4); background: rgba(242, 201, 76, 0.05); border-color: rgba(242, 201, 76, 0.42); border-width: 1px; }
+.cursor-ring.is-mag.down::before { transform: scale(1.9); }
+html[data-desk="light"] .cursor-ring.is-mag::before { background: rgba(138, 101, 16, 0.05); border-color: rgba(138, 101, 16, 0.4); }
+@media (prefers-reduced-motion: reduce) { .mag .mc { transform: none !important; opacity: 1 !important; transition: none !important; } }
