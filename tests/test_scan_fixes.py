@@ -1,4 +1,5 @@
 """Fixes from the whole-repo scan (2026-12-22): each class names the bug it guards."""
+import datetime as dt
 import json
 import os
 import pathlib
@@ -11,8 +12,11 @@ from unittest import mock
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
 
+import main  # noqa: E402
 import reels  # noqa: E402
 import reels3d  # noqa: E402
+import slots  # noqa: E402
+import weekly  # noqa: E402
 
 REFUSED = 'Instagram upload error: {"debug_info":{"retriable":false,"type":"ProcessingFailedError"}}'
 
@@ -138,6 +142,89 @@ class ClaudeTimeoutTest(unittest.TestCase):
         r = reels3d.run_claude([sys.executable, "-c", "print('hi')"], dict(os.environ), 30, "opus")
         self.assertEqual(r.stdout.strip(), "hi")
         self.assertFalse(self.usage.exists())
+
+
+class AfterMidnightTest(unittest.TestCase):
+    """Bug 5: a post that goes out after midnight counts for its own day, so today's slot still runs."""
+
+    PLAN = {"midday": {"format": "reel", "type": "auto"}, "evening": {"format": "reel", "type": "auto"}}
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        d = pathlib.Path(self.tmp.name)
+        self.log, self.latest = d / "published.json", d / "latest.json"
+        self.now = dt.datetime(2026, 12, 22, 0, 10, tzinfo=slots.tz())
+        (d / "days.json").write_text(json.dumps({"from": {"2026-12-01": self.PLAN}}))
+        for p in (mock.patch.object(main, "PUBLISHED", self.log), mock.patch.object(slots, "PUBLISHED", self.log),
+                  mock.patch.object(main, "LATEST", self.latest), mock.patch.object(slots, "LATEST", self.latest),
+                  mock.patch.object(slots, "DAYS", d / "days.json"),
+                  mock.patch.object(slots, "local_now", lambda: self.now),
+                  mock.patch.object(slots, "local_day", lambda: self.now.date().isoformat()),
+                  mock.patch.object(slots, "plan_time", lambda slot, day: ({"midday": "12:00", "evening": "19:00"}[slot], "test")),
+                  mock.patch.object(slots, "lead_minutes", lambda *a: 0),
+                  mock.patch.object(main, "marked_by_hand", return_value=False),
+                  mock.patch.object(main, "find_live_post", return_value=None),
+                  mock.patch.object(main, "send_to_instagram", return_value="m1"),
+                  mock.patch.dict(os.environ, {"IG_USER_ID": "u", "IG_TOKEN": "t", "FORCE_PUBLISH": "", "TIMER": "",
+                                               "PUBLISH_FOLDER": "", "GITHUB_EVENT_NAME": "workflow_dispatch",
+                                               "GITHUB_OUTPUT": str(d / "out")})):
+            p.start()
+            self.addCleanup(p.stop)
+
+    def entry(self, day, slot, at):
+        return {"day": day, "local_day": day, "slot": slot, "topic": "t", "media_id": slot + day, "at": at}
+
+    def draft(self, day="2026-12-21", slot="evening"):
+        self.latest.write_text(json.dumps({"posted": False, "folder": "f", "day": day, "local_day": day, "slot": slot,
+                                           "topic": "t", "caption": "c", "format": "reel"}))
+
+    def publish(self, *before):
+        self.log.write_text(json.dumps(list(before)))
+        main.publish()
+        return json.loads(self.log.read_text())[len(before):]
+
+    def test_late_evening_post_leaves_todays_evening_free(self):
+        self.draft()
+        self.assertEqual([p["local_day"] for p in self.publish()], ["2026-12-21"])
+        evening = dt.datetime(2026, 12, 22, 19, 5, tzinfo=slots.tz())
+        with mock.patch.object(slots, "last_post_at", return_value=self.now):  # the log holds this test's real clock
+            self.assertEqual(slots.due(evening)[0], "evening")
+
+    def test_yesterdays_slot_is_not_posted_twice(self):
+        self.draft()
+        self.assertEqual(self.publish(self.entry("2026-12-21", "evening", "2026-12-21T14:00:00+00:00")), [])
+
+    def test_daily_limit_counts_the_posts_own_day_and_today(self):
+        most = slots.settings()["max_per_day"]
+        for day in ("2026-12-21", "2026-12-22"):
+            self.draft()
+            full = [self.entry(day, f"x{i}", "2026-12-21T06:00:00+00:00") for i in range(most)]
+            self.assertEqual(self.publish(*full), [], day)
+            self.assertEqual(len(self.publish(*full[1:])), 1, day)
+
+    def test_older_draft_counts_for_today(self):
+        self.draft(day="2026-12-18")
+        self.assertEqual([p["local_day"] for p in self.publish()], ["2026-12-22"])
+
+    def test_gap_is_kept_after_a_post_that_counts_for_yesterday(self):
+        self.log.write_text(json.dumps([self.entry("2026-12-21", "evening", "2026-12-22T06:00:00+00:00")]))  # 11:30
+        slot, _, why = slots.due(dt.datetime(2026, 12, 22, 12, 30, tzinfo=slots.tz()))
+        self.assertIsNone(slot)
+        self.assertIn("gap", why)
+        self.assertEqual(slots.due(dt.datetime(2026, 12, 22, 14, 1, tzinfo=slots.tz()))[0], "midday")
+
+    def test_weekly_recap_puts_it_in_the_week_and_slot_it_was_made_for(self):
+        # Sunday's evening Reel, on Instagram at 00:10 on Monday
+        late = {**self.entry("2026-12-20", "evening", "2026-12-20T18:40:00+00:00"), "media_id": "m"}
+        media = [{"id": "m", "media_type": "VIDEO", "timestamp": "2026-12-20T18:40:00+0000", "caption": "c"}]
+        with mock.patch.object(weekly.learning, "graph_get", return_value={"data": media}), \
+                mock.patch.object(weekly.learning, "fetch_metrics", return_value={}), \
+                mock.patch.object(weekly.learning, "load_store", return_value={}):
+            week = weekly.week_posts(dt.date(2026, 12, 14), dt.date(2026, 12, 20), [late], [])
+            after = weekly.week_posts(dt.date(2026, 12, 21), dt.date(2026, 12, 27), [late], [])
+        self.assertEqual([(p["local_day"], p["slot"]) for p in week], [("2026-12-20", "evening")])
+        self.assertEqual(after, [])
 
 
 if __name__ == "__main__":

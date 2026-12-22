@@ -380,7 +380,7 @@ const routes = {
       const config = await fileAt(env, "config.json", head, {});
       const entry = { day: now.toISOString().slice(0, 10), folder: latest.folder || latest.day, topic: latest.topic, template: latest.template ?? null };
       for (const k of LOG_TAGS) if (latest[k]) entry[k] = latest[k];
-      Object.assign(entry, { local_day: localToday(config.schedule), media_id: null, forced: false, by_hand: true,
+      Object.assign(entry, { local_day: ownDay(latest, config.schedule), media_id: null, forced: false, by_hand: true,
         ...(latest.run_id ? { run_id: String(latest.run_id) } : {}), at: now.toISOString().replace(/\.\d+Z$/, "+00:00") });
       topic = latest.topic;
       const marked = { ...latest, posted: true, posted_by_hand: { at: entry.at, by: session.name || session.email || session.github || "" } };
@@ -1087,6 +1087,14 @@ function localToday(schedule) {
   const m = /^([+-])(\d{2}):(\d{2})$/.exec(schedule?.utc_offset || "+05:30");
   const off = m ? (m[1] === "-" ? -1 : 1) * (Number(m[2]) * 60 + Number(m[3])) : 330;
   return new Date(Date.now() + off * 60e3).toISOString().slice(0, 10);
+}
+
+// The day a draft counts for once it is posted: yesterday when it was made for a slot of yesterday
+// (put up after midnight), so it never uses up today's slot. Same rule as own_day in slots.py.
+function ownDay(post, schedule) {
+  const today = localToday(schedule);
+  const yesterday = new Date(Date.parse(today) - 864e5).toISOString().slice(0, 10);
+  return post.slot && post.local_day === yesterday ? yesterday : today;
 }
 
 // One waiting post per slot per day, so the calendar never has to choose between two of ours.

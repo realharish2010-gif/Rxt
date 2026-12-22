@@ -124,9 +124,11 @@ def week_posts(start, end, log, problems):
     for m in media:
         posted = learning.parse_time(m["timestamp"])
         day = posted.astimezone(slots.tz()).date().isoformat()
+        meta = learning.match_log(m, posted, log)
+        if meta.get("local_day"):  # the bot's post counts for its own day, also when it went out after midnight
+            day = slots.where(meta)[0]
         if day not in inweek or m.get("media_type") not in ("CAROUSEL_ALBUM", "VIDEO", "IMAGE"):
             continue
-        meta = learning.match_log(m, posted, log)
         if m.get("media_type") == "IMAGE" and not meta:
             continue  # single photos count only when the bot posted them (our own uploads)
         if meta:

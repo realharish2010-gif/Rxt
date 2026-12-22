@@ -760,12 +760,16 @@ def publish():
     local = slots.local_day()
     done_today = slots.posted_on(local)
     slot = post.get("slot")
+    # a post that goes out after midnight still counts for its own day's slot, not for today's
+    own = slots.own_day(post, local)
+    done_own = done_today if own == local else slots.posted_on(own)
     if not forced():
         why = None
-        if slot and slot in {slots.where(p)[1] for p in done_today}:
-            why = f"the {slot} slot already posted today"
-        elif len(done_today) >= slots.settings()["max_per_day"]:
-            why = f"already {len(done_today)} posts today"
+        most = max(len(done_today), len(done_own))
+        if slot and slot in {slots.where(p)[1] for p in done_own}:
+            why = f"the {slot} slot already posted {'today' if own == local else 'on ' + own}"
+        elif most >= slots.settings()["max_per_day"]:
+            why = f"already {most} posts {'today' if len(done_today) == most else 'on ' + own}"
         elif not slot and done_today:
             why = "a post already went out today and this carousel has no calendar slot"
         elif slot and post.get("local_day") != local and slots.timed_run():
@@ -781,7 +785,7 @@ def publish():
         if live:
             print("This post is already live on Instagram (an earlier run's publish call errored "
                   "after it went up). Recording it as posted instead of posting it again.")
-            log_published(post, day, local, {"id": live}, done_today)
+            log_published(post, day, own, {"id": live}, done_today or done_own)
             return
     try:
         media = {"id": send_to_instagram(post, uid)}
@@ -792,7 +796,7 @@ def publish():
         live = find_live_post(uid, post["caption"])
         if live:
             print("The post is live on Instagram even though Instagram returned this error:", msg)
-            log_published(post, day, local, {"id": live}, done_today)
+            log_published(post, day, own, {"id": live}, done_today or done_own)
             # a caption match doesn't prove this upload is the live one, so no cross-post here
             return
         refused = post.get("format") == "reel" and reels_rejected(msg)
@@ -811,7 +815,7 @@ def publish():
                 print("Instagram is blocking API activity, so this slot will not be retried today. "
                       "The next slot tries again.")
         raise
-    log_published(post, day, local, media, done_today)
+    log_published(post, day, own, media, done_today or done_own)
     # Facebook and YouTube run in the workflow's next steps, after the Instagram state is saved
     out = os.environ.get("GITHUB_OUTPUT")
     if out and post.get("format") == "reel":
