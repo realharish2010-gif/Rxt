@@ -249,22 +249,27 @@ def rejected(msg):
     return "processingfailederror" in m or '"retriable":false' in m
 
 
-# Instagram's Reel limits (Meta's IG User Media reference): 300 MB file, 25 Mbps video
+# Instagram's Reel limits (Meta's IG User Media reference): 300 MB file, 25 Mbps video at its busiest.
 FIT_BYTES = 280e6
-FIT_MAX_BPS = 20e6
+# Video rates tried in turn on a Reel Instagram refuses. The second is only used if the first copy is
+# refused too. The encoder may save up half a second of video at most (-bufsize below), so the busiest
+# second stays under 25 Mbps: the old 20 Mbps cap with a 2-second buffer let bursts pass 30.
+FIT_BPS = (16e6, 10e6)
 
 
-def shrink(video):
+def shrink(video, source=None, bps=FIT_BPS[0]):
     """Re-encode a refused Reel in place, only as small as it needs to be: still crf 18, with the
-    video bitrate capped so the file lands under ~280 MB and under 20 Mbps. True if it worked."""
+    video bitrate capped at `bps` and the file under ~280 MB. `source` is the full-quality original,
+    so a second, smaller copy is never made from the first one. True if it worked."""
     import subprocess
+    source = source or video
     small = video.with_name("reel.small.mp4")
     try:
         dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0",
-                                    str(video)], check=True, capture_output=True, text=True, timeout=60).stdout.strip())
-        rate = int(max(2e6, min(FIT_MAX_BPS, FIT_BYTES * 8 / max(dur, 1) - 256e3)))
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(video), "-map", "0:v:0", "-map", "0:a:0?",
-                        "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-maxrate", str(rate), "-bufsize", str(rate * 2),
+                                    str(source)], check=True, capture_output=True, text=True, timeout=60).stdout.strip())
+        rate = int(max(2e6, min(bps, FIT_BYTES * 8 / max(dur, 1) - 256e3)))
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(source), "-map", "0:v:0", "-map", "0:a:0?",
+                        "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-maxrate", str(rate), "-bufsize", str(rate // 2),
                         "-pix_fmt", "yuv420p", "-profile:v", "high", "-level", "4.1",
                         "-c:a", "copy", "-movflags", "+faststart", str(small)],
                        check=True, capture_output=True, timeout=900)
@@ -272,7 +277,7 @@ def shrink(video):
         print(f"Could not make a smaller copy of the Reel: {e}", flush=True)
         small.unlink(missing_ok=True)
         return False
-    before, after = video.stat().st_size, small.stat().st_size
+    before, after = source.stat().st_size, small.stat().st_size
     small.replace(video)
     print(f"Made the Reel smaller: {before / 1e6:.0f} MB -> {after / 1e6:.0f} MB (video capped at {rate / 1e6:.1f} Mbps)", flush=True)
     return True
@@ -280,22 +285,28 @@ def shrink(video):
 
 def publish(post, graph, token, uid):
     """Resumable upload of the local MP4 to Instagram as a Reel. Returns the media id.
-    Harish (2026-12-19, fix 1): when Instagram refuses the file and says a resend won't help, it
-    is made smaller once and sent again in the same run, instead of the next runs resending the
-    same refused file every 30 minutes."""
+    Reels go up at full quality (Harish, 2026-12-20). Only when Instagram refuses the file and says a
+    resend won't help is a smaller copy made and sent in the same run, and then a smaller one still."""
+    import shutil
+    import tempfile
     video = ROOT / "posts" / post["folder"] / "reel.mp4"
     if not video.exists():
         raise SystemExit(f"{video} is missing (the MP4 is kept as a workflow artifact, not in git)")
-    try:
-        return _publish_once(post, graph, token, uid, video)
-    except SystemExit as e:
-        if not rejected(str(e.code)):
-            raise
-        print(f"Instagram refused the video file ({video.stat().st_size / 1e6:.0f} MB): {e.code}", flush=True)
-        if not shrink(video):
-            raise
-        print("Sending the smaller Reel once more", flush=True)
-        return _publish_once(post, graph, token, uid, video)
+    with tempfile.TemporaryDirectory() as tmp:
+        original = None
+        for bps in (*FIT_BPS, None):
+            try:
+                return _publish_once(post, graph, token, uid, video)
+            except SystemExit as e:
+                if bps is None or not rejected(str(e.code)):
+                    raise
+                print(f"Instagram refused the video file ({video.stat().st_size / 1e6:.0f} MB): {e.code}", flush=True)
+                if original is None:
+                    original = pathlib.Path(tmp) / "original.mp4"
+                    shutil.copyfile(video, original)
+                if not shrink(video, original, bps):
+                    raise
+                print("Sending the smaller Reel", flush=True)
 
 
 def _publish_once(post, graph, token, uid, video):
