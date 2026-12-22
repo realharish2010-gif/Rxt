@@ -75,10 +75,11 @@ html[data-desk="light"]:not(:has(body.landing)) {
   --field: #f9f6ee;
   --text: #16201a;
   --text-2: #323d36;
-  --muted: #5b645c;
+  --muted: #535c54;
   --line: rgba(22, 32, 26, 0.13);
   --line-2: rgba(22, 32, 26, 0.24);
   --line-3: rgba(22, 32, 26, 0.44);
+  --badge-ink: #fff;
   --wash: rgba(22, 32, 26, 0.035);
   --wash-2: rgba(22, 32, 26, 0.075);
   --accent: #066a45;
@@ -169,11 +170,11 @@ html[data-desk="light"] .btn-danger { color: #fff; }
 @keyframes pulse { 50% { opacity: 0.3; } }
 .spinner { display: inline-block; flex: none; width: 15px; height: 15px; border-radius: 50%; border: 2px solid currentColor; border-right-color: transparent; vertical-align: -2px; animation: spin 0.75s linear infinite; }
 @keyframes spin { to { transform: rotate(1turn); } }
-.nav-count { display: inline-grid; place-items: center; min-width: 18px; height: 18px; padding: 0 5px; margin-left: 6px; border-radius: 9px; background: var(--bad); color: #210804; font: 700 11px/1 var(--sans); }
+.nav-count { display: inline-grid; place-items: center; min-width: 18px; height: 18px; padding: 0 5px; margin-left: 6px; border-radius: 9px; background: var(--bad); color: var(--badge-ink, #210804); font: 700 11px/1 var(--sans); }
 
 .seg { display: inline-flex; flex-wrap: wrap; border-radius: var(--r); background: var(--wash-2); padding: 3px; gap: 2px; }
 .seg button { min-height: 36px; padding: 0 14px; border: 0; border-radius: var(--r-s); background: none; color: var(--muted); font: 600 13.5px/1 var(--sans); cursor: pointer; white-space: nowrap; transition: background-color 0.18s, color 0.18s; }
-.seg button span { font-weight: 500; opacity: 0.7; font-variant-numeric: tabular-nums; }
+.seg button span { font-weight: 500; font-variant-numeric: tabular-nums; }
 .seg button.on { background: var(--accent); color: var(--accent-ink); }
 .seg button:disabled { cursor: default; }
 .seg button:disabled:not(.on) { opacity: 0.6; }
