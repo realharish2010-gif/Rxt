@@ -1459,5 +1459,26 @@
     "local_day": "2026-12-22",
     "slot": "extra",
     "post_time": "19:35"
+  },
+  {
+    "day": "2026-12-22",
+    "topic": "A 2 AM shopping cart cooling off in the fridge",
+    "template": "reel",
+    "content_type": "worked example with numbers",
+    "hook_style": null,
+    "topic_area": null,
+    "angle": "educational",
+    "format": "reel",
+    "hook": "Bhaiya, why is your phone in fridge?",
+    "local_day": "2026-12-22",
+    "reel_genre": "relatable-skit",
+    "reel_length": "short",
+    "hook_mark": 71.0,
+    "reel_visual_style": "inked-cutout",
+    "reel_engine": "blender",
+    "reel_director": "claude",
+    "reel_format": "Relatable flatmate skit: interrogation, evidence, the rule, then the flatmate gives in",
+    "slot": "extra",
+    "post_time": "22:18"
   }
 ]

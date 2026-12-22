@@ -1,0 +1,268 @@
+{
+ "style": "inked-cutout",
+ "duration": 16.0,
+ "places": {
+  "aangan": {
+   "seconds": 4.5,
+   "objects": 708,
+   "build_s": 3.5
+  },
+  "room": {
+   "seconds": 3.0,
+   "objects": 132,
+   "build_s": 2.4
+  },
+  "roof": {
+   "seconds": 4.5,
+   "objects": 522,
+   "build_s": 1.4
+  },
+  "balcony": {
+   "seconds": 4.0,
+   "objects": 1555,
+   "build_s": 6.1
+  }
+ },
+ "shots": [
+  {
+   "t0": 0.0,
+   "t1": 2.25,
+   "place": "aangan",
+   "size": "medium",
+   "angle": "eye",
+   "move": "dolly_in+arc_right",
+   "into": "cut",
+   "open": "none",
+   "lens": 30,
+   "fstop": 2.8,
+   "note": "hook: who, where, what"
+  },
+  {
+   "t0": 2.25,
+   "t1": 3.0,
+   "place": "aangan",
+   "size": "close",
+   "angle": "eye",
+   "move": "dolly_in",
+   "into": "cut",
+   "open": null,
+   "lens": 55,
+   "fstop": 2.0,
+   "note": "the phone, cart open"
+  },
+  {
+   "t0": 3.0,
+   "t1": 4.5,
+   "place": "aangan",
+   "size": "medium",
+   "angle": "low",
+   "move": "arc_right",
+   "into": "cut",
+   "open": null,
+   "lens": 37,
+   "fstop": 2.4,
+   "note": "he slams the door"
+  },
+  {
+   "t0": 4.5,
+   "t1": 6.0,
+   "place": "room",
+   "size": "wide",
+   "angle": "eye",
+   "move": "dolly_in",
+   "into": "whip_left",
+   "open": null,
+   "lens": 32,
+   "fstop": 3.2,
+   "note": "evidence: four pairs"
+  },
+  {
+   "t0": 6.0,
+   "t1": 7.5,
+   "place": "room",
+   "size": "close",
+   "angle": "eye",
+   "move": "arc_left",
+   "into": "cut",
+   "open": null,
+   "lens": 45,
+   "fstop": 2.4,
+   "note": "caught, shrugging"
+  },
+  {
+   "t0": 7.5,
+   "t1": 9.75,
+   "place": "roof",
+   "size": "full",
+   "angle": "low",
+   "move": "crane_down",
+   "into": "defocus",
+   "open": null,
+   "lens": 28,
+   "fstop": 4.0,
+   "note": "wide and free: the cooling off"
+  },
+  {
+   "t0": 9.75,
+   "t1": 12.0,
+   "place": "roof",
+   "size": "close",
+   "angle": "eye",
+   "move": "dolly_in",
+   "into": "cut",
+   "open": null,
+   "lens": 46,
+   "fstop": 2.2,
+   "note": "the condition"
+  },
+  {
+   "t0": 12.0,
+   "t1": 13.5,
+   "place": "balcony",
+   "size": "medium",
+   "angle": "eye",
+   "move": "arc_left",
+   "into": "dip",
+   "open": null,
+   "lens": 44,
+   "fstop": 2.8,
+   "note": "time passes: the flatmate surrenders"
+  },
+  {
+   "t0": 13.5,
+   "t1": 16.0,
+   "place": "balcony",
+   "size": "full",
+   "angle": "eye",
+   "move": "dolly_in",
+   "into": "cut",
+   "open": null,
+   "lens": 40,
+   "fstop": 3.2,
+   "note": "punchline two-shot, held"
+  }
+ ],
+ "hook": [
+  0.0,
+  0.7,
+  1.47
+ ],
+ "set": [
+  {
+   "t0": 0.0,
+   "place": "aangan",
+   "size": "medium",
+   "score": 0.82,
+   "dressed": 0.63,
+   "textured": 0.37,
+   "bare": 0.0,
+   "void": 0.0,
+   "layers": 1,
+   "subject_hidden": null
+  },
+  {
+   "t0": 2.25,
+   "place": "aangan",
+   "size": "close",
+   "score": 1.0,
+   "dressed": 1.0,
+   "textured": 0.0,
+   "bare": 0.0,
+   "void": 0.0,
+   "layers": 1,
+   "subject_hidden": null
+  },
+  {
+   "t0": 3.0,
+   "place": "aangan",
+   "size": "medium",
+   "score": 0.88,
+   "dressed": 0.77,
+   "textured": 0.23,
+   "bare": 0.0,
+   "void": 0.0,
+   "layers": 1,
+   "subject_hidden": null
+  },
+  {
+   "t0": 4.5,
+   "place": "room",
+   "size": "wide",
+   "score": 0.72,
+   "dressed": 0.44,
+   "textured": 0.56,
+   "bare": 0.0,
+   "void": 0.0,
+   "layers": 1,
+   "subject_hidden": null
+  },
+  {
+   "t0": 6.0,
+   "place": "room",
+   "size": "close",
+   "score": 0.8,
+   "dressed": 0.61,
+   "textured": 0.39,
+   "bare": 0.0,
+   "void": 0.0,
+   "layers": 1,
+   "subject_hidden": null
+  },
+  {
+   "t0": 7.5,
+   "place": "roof",
+   "size": "full",
+   "score": 0.72,
+   "dressed": 0.46,
+   "textured": 0.5,
+   "bare": 0.0,
+   "void": 0.04,
+   "layers": 2,
+   "subject_hidden": null
+  },
+  {
+   "t0": 9.75,
+   "place": "roof",
+   "size": "close",
+   "score": 0.87,
+   "dressed": 0.73,
+   "textured": 0.27,
+   "bare": 0.0,
+   "void": 0.0,
+   "layers": 2,
+   "subject_hidden": null
+  },
+  {
+   "t0": 12.0,
+   "place": "balcony",
+   "size": "medium",
+   "score": 0.86,
+   "dressed": 0.72,
+   "textured": 0.28,
+   "bare": 0.0,
+   "void": 0.0,
+   "layers": 2,
+   "subject_hidden": null
+  },
+  {
+   "t0": 13.5,
+   "place": "balcony",
+   "size": "full",
+   "score": 0.8,
+   "dressed": 0.61,
+   "textured": 0.38,
+   "bare": 0.0,
+   "void": 0.02,
+   "layers": 2,
+   "subject_hidden": null
+  }
+ ],
+ "check": "PASS",
+ "problems": [],
+ "notes": [
+  "flat set in the medium shot at 0.0s ('aangan'): its dressing sits in one depth layer; add a foreground piece near the lens or detail far behind the subject",
+  "flat set in the medium shot at 3.0s ('aangan'): its dressing sits in one depth layer; add a foreground piece near the lens or detail far behind the subject",
+  "flat set in the wide shot at 4.5s ('room'): its dressing sits in one depth layer; add a foreground piece near the lens or detail far behind the subject",
+  "the last shot is not in the first place: a loop ending (last shot matching the first) helps rewatches"
+ ]
+}

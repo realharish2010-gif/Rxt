@@ -1,0 +1,350 @@
+{
+  "topic": "A 2 AM shopping cart cooling off in the fridge",
+  "scenes": [
+    {
+      "type": "hook",
+      "say": "Bhaiya, why is your phone in fridge?",
+      "text": "Bhaiya, why is your phone in fridge?"
+    },
+    {
+      "type": "statement",
+      "say": "Bhaiya, why is your phone in fridge?",
+      "text": "Bhaiya, why is your phone in fridge?"
+    },
+    {
+      "type": "statement",
+      "say": "Shut it! My cart is in there.",
+      "text": "Shut it! My cart is in there."
+    },
+    {
+      "type": "statement",
+      "say": "₹3,000 on your fifth pair of headphones?",
+      "text": "₹3,000 on your fifth pair of headphones?"
+    },
+    {
+      "type": "statement",
+      "say": "It's cooling off. Cart can wait till morning.",
+      "text": "It's cooling off. Cart can wait till morning."
+    },
+    {
+      "type": "statement",
+      "say": "If I still want it, then we'll talk.",
+      "text": "If I still want it, then we'll talk."
+    },
+    {
+      "type": "statement",
+      "say": "Bhaiya... keep mine in fridge also.",
+      "text": "Bhaiya... keep mine in fridge also."
+    },
+    {
+      "type": "cta",
+      "say": "Bhaiya... keep mine in fridge also.",
+      "text": "Bhaiya... keep mine in fridge also."
+    },
+    {
+      "type": "voiceover",
+      "say": "Bhaiya, why is your phone in fridge?",
+      "text": ""
+    },
+    {
+      "type": "voiceover",
+      "say": "Shut it! My cart is in there.",
+      "text": ""
+    },
+    {
+      "type": "voiceover",
+      "say": "Three thousand rupees on your fifth pair of headphones?",
+      "text": ""
+    },
+    {
+      "type": "voiceover",
+      "say": "It's cooling off. Cart can wait till morning.",
+      "text": ""
+    },
+    {
+      "type": "voiceover",
+      "say": "If I still want it, then we'll talk.",
+      "text": ""
+    },
+    {
+      "type": "voiceover",
+      "say": "Bhaiya... keep mine in fridge also.",
+      "text": ""
+    }
+  ],
+  "caption": "What would your flatmate say if they found your phone in the fridge? 📱❄️\nSend this to the one who shops at 2 AM.\nSave it for your next late-night cart: give it till morning.\nFollow RXT for better financial health\n#MoneyHabits #FlatmateLife #SmartSpending #RelatableReels",
+  "format": "Relatable flatmate skit: interrogation, evidence, the rule, then the flatmate gives in",
+  "meta": {
+    "topic": "A 2 AM shopping cart cooling off in the fridge",
+    "format": "Relatable flatmate skit: interrogation, evidence, the rule, then the flatmate gives in",
+    "idea": "Mr. Fino locks his phone in the fridge so a 2 AM cart can cool off till morning, and by morning the flatmate wants in too.",
+    "spine": "Fino has a fifth pair of headphones in his cart at 2 AM, so he puts his phone in the fridge, but his flatmate finds it and asks why, so Fino skids in and slams the door, but the flatmate has seen the cart and the four pairs on the wall, so Fino says the cart can wait till morning and only then will they talk, so by morning the flatmate, with a cart of their own, asks to keep their phone in the fridge also.",
+    "hook": "Bhaiya, why is your phone in fridge?",
+    "hook_choice": "Used the chosen line word for word: it sets one clear mystery that the whole Reel answers.",
+    "on_screen": [
+      "Bhaiya, why is your phone in fridge?",
+      "Shut it! My cart is in there.",
+      "₹3,000 on your fifth pair of headphones?",
+      "It's cooling off. Cart can wait till morning.",
+      "If I still want it, then we'll talk.",
+      "Bhaiya... keep mine in fridge also."
+    ],
+    "cta": "Bhaiya... keep mine in fridge also.",
+    "send_to": "The flatmate who is still adding to cart at 2 AM: they are the one who asks, and the one who gives in.",
+    "caption": "What would your flatmate say if they found your phone in the fridge? 📱❄️\nSend this to the one who shops at 2 AM.\nSave it for your next late-night cart: give it till morning.\nFollow RXT for better financial health\n#MoneyHabits #FlatmateLife #SmartSpending #RelatableReels",
+    "set": "scooter skids into a teal courtyard kitchen with an open fridge at 2 AM; blue bedroom with four headphones on the wall; terracotta rooftop with charpoy, water tank and moon; mustard balcony with iron rail and chai on a golden morning",
+    "film": {
+      "plan": {
+        "open": "Frame 1: a flatmate points into an open fridge where a phone glows, while Mr. Fino skids in on a red scooter.",
+        "places": "Courtyard kitchen at night (the hiding place), bedroom (the evidence), rooftop under the moon (the rule), balcony in morning sun (the proof it spread).",
+        "energy": "Skid and slam up front, evidence gag, a calm rule on the roof as the re-hook, then a quiet morning and the surrender.",
+        "look": "Glowing phone, then the four headphones, then Fino's smug face, then the flatmate's phone held out.",
+        "end": "The flatmate asks to use the fridge too, which answers the hook and loops back to it."
+      },
+      "places": [
+        {
+          "id": "aangan",
+          "what": "teal-walled courtyard kitchen at 2 AM: open mint fridge, tiled eave, clock at two, washing, pots, slippers"
+        },
+        {
+          "id": "room",
+          "what": "royal-blue bedroom: four headphones on a board, parcels, day bed, desk lamp"
+        },
+        {
+          "id": "roof",
+          "what": "terracotta rooftop: charpoy, water tank, stair door, string bulbs, city lights and moon"
+        },
+        {
+          "id": "balcony",
+          "what": "mustard balcony next morning: teal iron railing, marigolds, hanging pots, chai table, old houses beyond"
+        }
+      ],
+      "shots": [
+        {
+          "t": 0.0,
+          "place": "aangan",
+          "shot": "full: fridge, flatmate, scooter skidding in",
+          "why": "hook"
+        },
+        {
+          "t": 2.25,
+          "place": "aangan",
+          "shot": "close insert on the phone's cart",
+          "why": "what is in there"
+        },
+        {
+          "t": 3.0,
+          "place": "aangan",
+          "shot": "low medium: Fino slams the door",
+          "why": "reaction"
+        },
+        {
+          "t": 4.5,
+          "place": "room",
+          "shot": "wide: four headphones, flatmate accusing",
+          "why": "evidence"
+        },
+        {
+          "t": 6.0,
+          "place": "room",
+          "shot": "close: Fino caught, shrugging",
+          "why": "comic beat"
+        },
+        {
+          "t": 7.5,
+          "place": "roof",
+          "shot": "low full under the moon: Fino explains, the flatmate listens holding their own cart",
+          "why": "re-hook, answer, plant the punchline"
+        },
+        {
+          "t": 9.75,
+          "place": "roof",
+          "shot": "close: the condition",
+          "why": "land the rule"
+        },
+        {
+          "t": 12.0,
+          "place": "balcony",
+          "shot": "medium: next morning, the flatmate with their own cart",
+          "why": "time passed, the punchline starts on its speaker"
+        },
+        {
+          "t": 13.5,
+          "place": "balcony",
+          "shot": "two-shot: the flatmate grins, Mr. Fino goes from surprised to smug",
+          "why": "punchline and reaction, held"
+        }
+      ]
+    },
+    "idea_scores": [
+      {
+        "concept": "Phone locked in the fridge so the 2 AM cart can cool off; the flatmate interrogates, then asks to keep their phone there too.",
+        "scores": {
+          "past_results": 7,
+          "audience_relevance": 9,
+          "trend_fit": 7,
+          "shareability": 9,
+          "save_value": 7,
+          "educational_value": 7,
+          "brand_fit": 9,
+          "growth_potential": 8
+        },
+        "total": 63,
+        "reason": "Relatable flatmate skit with a dialogue structure like our best Reels; a literal fridge answers the hook and the flatmate's surrender gives a send-to-a-friend ending."
+      },
+      {
+        "concept": "Fino freezes the phone; the flatmate defrosts it with a hair dryer to order food, and Fino negotiates a morning-only unlock.",
+        "scores": {
+          "past_results": 6,
+          "audience_relevance": 7,
+          "trend_fit": 6,
+          "shareability": 7,
+          "save_value": 6,
+          "educational_value": 5,
+          "brand_fit": 7,
+          "growth_potential": 6
+        },
+        "total": 50,
+        "reason": "Funny props, but the flatmate's motive is weaker and the money move gets blurred. No data on this shape."
+      },
+      {
+        "concept": "Fino's cart items come alive inside the fridge and plead their case one by one until morning.",
+        "scores": {
+          "past_results": 5,
+          "audience_relevance": 7,
+          "trend_fit": 5,
+          "shareability": 6,
+          "save_value": 6,
+          "educational_value": 6,
+          "brand_fit": 7,
+          "growth_potential": 6
+        },
+        "total": 48,
+        "reason": "Visual, but too much to set up in 15 seconds and less 'this is my friend'. No data on this shape."
+      }
+    ],
+    "levers": {
+      "hook_type": "question",
+      "structure": "skit or dialogue",
+      "cta_type": "save",
+      "topic_cluster": "spending habits",
+      "objective": "entertain",
+      "test": "Call to action = save, placed in the caption only; the video ends on its punchline.",
+      "opportunity": "pov-relatable-sketch-20261213"
+    },
+    "timeline": {
+      "duration": 16.0,
+      "bpm": 80,
+      "music": {
+        "track": "blessed"
+      },
+      "cover": 1.6,
+      "events": [
+        {
+          "t": 0.0,
+          "kind": "boom",
+          "gain": 0.8
+        },
+        {
+          "t": 0.05,
+          "kind": "whoosh"
+        },
+        {
+          "t": 0.65,
+          "kind": "whoosh",
+          "gain": 0.6
+        },
+        {
+          "t": 0.7,
+          "kind": "impact",
+          "gain": 0.5
+        },
+        {
+          "t": 1.47,
+          "kind": "impact",
+          "gain": 0.8
+        },
+        {
+          "t": 2.2,
+          "kind": "whoosh",
+          "gain": 0.6
+        },
+        {
+          "t": 2.3,
+          "kind": "buzz",
+          "gain": 0.6
+        },
+        {
+          "t": 3.4,
+          "kind": "thunk"
+        },
+        {
+          "t": 4.4,
+          "kind": "whoosh"
+        },
+        {
+          "t": 5.75,
+          "kind": "pop"
+        },
+        {
+          "t": 5.95,
+          "kind": "boing",
+          "gain": 0.7
+        },
+        {
+          "t": 7.4,
+          "kind": "whoosh"
+        },
+        {
+          "t": 9.75,
+          "kind": "pop",
+          "gain": 0.6
+        },
+        {
+          "t": 11.9,
+          "kind": "whoosh"
+        },
+        {
+          "t": 12.1,
+          "kind": "ding",
+          "gain": 0.6
+        },
+        {
+          "t": 13.5,
+          "kind": "reveal"
+        },
+        {
+          "t": 13.65,
+          "kind": "buzz",
+          "gain": 0.6
+        }
+      ],
+      "voice": [
+        {
+          "t": 0.05,
+          "say": "Bhaiya, why is your phone in fridge?"
+        },
+        {
+          "t": 2.3,
+          "say": "Shut it! My cart is in there."
+        },
+        {
+          "t": 4.5,
+          "say": "Three thousand rupees on your fifth pair of headphones?"
+        },
+        {
+          "t": 7.7,
+          "say": "It's cooling off. Cart can wait till morning."
+        },
+        {
+          "t": 10.4,
+          "say": "If I still want it, then we'll talk."
+        },
+        {
+          "t": 12.2,
+          "say": "Bhaiya... keep mine in fridge also."
+        }
+      ]
+    }
+  }
+}

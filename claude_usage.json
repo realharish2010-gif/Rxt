@@ -528,5 +528,13 @@
   "seconds": 2701,
   "error": "timed_out",
   "estimated": true
+ },
+ {
+  "at": "2026-12-22T18:51:50+00:00",
+  "model": "sonnet",
+  "cost_usd": 4.912,
+  "turns": 182,
+  "seconds": 7319,
+  "error": null
  }
 ]

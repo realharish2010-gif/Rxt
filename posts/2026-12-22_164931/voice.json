@@ -1,0 +1,42 @@
+{
+ "voice": "en-US-AndrewMultilingualNeural",
+ "duration": 16.0,
+ "lines": [
+  {
+   "t": 0.05,
+   "say": "Bhaiya, why is your phone in fridge?",
+   "seconds": 1.88,
+   "ends": 1.93
+  },
+  {
+   "t": 2.3,
+   "say": "Shut it! My cart is in there.",
+   "seconds": 1.65,
+   "ends": 3.95
+  },
+  {
+   "t": 4.5,
+   "say": "Three thousand rupees on your fifth pair of headphones?",
+   "seconds": 2.88,
+   "ends": 7.38
+  },
+  {
+   "t": 7.7,
+   "say": "It's cooling off. Cart can wait till morning.",
+   "seconds": 2.52,
+   "ends": 10.22
+  },
+  {
+   "t": 10.4,
+   "say": "If I still want it, then we'll talk.",
+   "seconds": 1.4,
+   "ends": 11.8
+  },
+  {
+   "t": 12.2,
+   "say": "Bhaiya... keep mine in fridge also.",
+   "seconds": 1.94,
+   "ends": 14.14
+  }
+ ]
+}
