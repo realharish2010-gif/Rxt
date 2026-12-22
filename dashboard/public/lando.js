@@ -134,7 +134,9 @@
     var g = cv.getContext && cv.getContext("2d");
     if (!g || !g.createImageData) return null;
     cv.width = cv.height = N;
-    host.appendChild(cv);
+    var turn = document.createElement("b");   // this one breathes and turns; the picture inside is stretched only once
+    turn.appendChild(cv);
+    host.appendChild(turn);
     host.classList.add("drawn");
     var a = new Float32Array(N * N * 4), b = new Float32Array(N * N * 4), img = g.createImageData(N, N);
     // one blurred pass along rows, written turned, so two passes blur both ways
