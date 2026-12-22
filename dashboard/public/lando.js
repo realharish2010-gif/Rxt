@@ -138,6 +138,15 @@
     turn.appendChild(cv);
     host.appendChild(turn);
     host.classList.add("drawn");
+    // it turns less than 3 degrees a second, so 15 small steps a second look the same as 60 and leave the rest of the page more room
+    var an = null;
+    setInterval(function () {
+      if (document.hidden || !onLanding()) return;
+      if (!an || an.playState === "idle") an = turn.getAnimations ? turn.getAnimations()[0] : null;
+      if (!an) return;
+      if (an.playState === "running") an.pause();
+      an.currentTime = performance.now();
+    }, 66);
     var a = new Float32Array(N * N * 4), b = new Float32Array(N * N * 4), img = g.createImageData(N, N);
     // one blurred pass along rows, written turned, so two passes blur both ways
     function pass(from, to, k, r) {
