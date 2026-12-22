@@ -25,16 +25,17 @@ import setlib as L
 
 SAMPLES = 14
 FAR = 600.0            # metres: how far the distance pass reaches (the sky is beyond it)
-CAM = dict(warmth=0.0, sat=1.0, contrast=1.0, glare=0.035, halo=0.05, vignette=0.5, detail=0.5)
+CAM = dict(warmth=0.0, sat=1.0, contrast=1.0, glare=0.035, halo=0.05, vignette=0.5, detail=0.5, mono=False)
 
 
 def look(exposure=0.0, warmth=0.0, contrast=1.0, sat=1.08, grain=0.006, fringe=1.0, vignette=0.5, glare=0.035, halo=0.05, detail=0.5,
-         samples=None, res=(810, 1440), face=0.25):
+         samples=None, res=(810, 1440), face=0.25, mono=False):
     """A camera, not a filter. Light bounces eight times, nothing glows that is not a lamp, and the picture then goes
     through what a real camera does to it, in order: light scattering inside the lens (glare: bright windows veil the
     dark around them), a warm halo round clipped highlights, fall-off to the corners, white balance (warmth -1..1),
     a photographic tone curve (contrast; rich colour, soft highlights), a little sharpening and local contrast
-    (detail), colour fringing and fine noise."""
+    (detail), colour fringing and fine noise. mono: black and white film where only gold keeps its colour, done in the
+    materials and lamps themselves, so gold also shows where it truly would: in puddles, in steel, as a glow on a wall."""
     S = bpy.context.scene; r, c = S.render, S.cycles
     r.resolution_x, r.resolution_y = res
     S.view_settings.look = "None"; S.view_settings.exposure = exposure
@@ -42,8 +43,8 @@ def look(exposure=0.0, warmth=0.0, contrast=1.0, sat=1.08, grain=0.006, fringe=1
     c.diffuse_bounces = 8; c.glossy_bounces = 5; c.max_bounces = 12; c.volume_bounces = 0
     c.sample_clamp_indirect = 12.0
     render.BLOOM.update(strength=0.0)                           # the lens does it (_lens)
-    render.SURFACE.update(tone=0.10, rough=0.12)
-    CAM.update(warmth=warmth, sat=sat, contrast=contrast, glare=glare, halo=halo, vignette=vignette, detail=detail)
+    render.SURFACE.update(tone=0.10, rough=0.12); render.ATMOS.update(amount=0.0)      # the air is worked out from true distance (_air)
+    CAM.update(warmth=warmth, sat=sat, contrast=contrast, glare=glare, halo=halo, vignette=vignette, detail=detail, mono=mono)
 
     def grade(a):
         rgb = a[..., :3]; h, w = rgb.shape[:2]
@@ -64,7 +65,7 @@ def look(exposure=0.0, warmth=0.0, contrast=1.0, sat=1.08, grain=0.006, fringe=1
 
     def finish(a, f):
         rng = np.random.default_rng(1000 + f); h, w = a.shape[:2]
-        n = rng.standard_normal((h, w, 3), np.float32) * np.array([1.0, 0.8, 1.2], np.float32) * 0.45 + rng.standard_normal((h, w, 1), np.float32)
+        n = rng.standard_normal((h, w, 3), np.float32) * np.array([1.0, 0.8, 1.2], np.float32) * (0.0 if mono else 0.45) + rng.standard_normal((h, w, 1), np.float32)
         n = (n + np.roll(n, 1, 0) + np.roll(n, 1, 1)) * 0.62      # sensor noise is a little soft, never single pixels
         lum = a[..., :3].mean(-1, keepdims=True)
         a[..., :3] = np.clip(a[..., :3] + n * grain * (0.35 + 1.3 * np.sqrt(lum)) * (1.3 - lum), 0, 1)
@@ -148,13 +149,14 @@ def _sunlight(el):
     return 15.0 * 0.72 ** (air_ ** 0.72), tuple(math.exp(-k * air_ ** 0.86) for k in (0.0, 0.045, 0.135))
 
 
-def light(kind="noon", side=1, az=None, el=None, sun=1.0, sky=1.0, sid=None, rot=None, haze=None, ground="A08E74"):
+def light(kind="noon", side=1, az=None, el=None, sun=1.0, sky=1.0, sid=None, rot=None, haze=None, ground="A08E74", glow=None):
     """The whole daylight of a place, in true proportion: one sun, and a photographed sky whose own sun has been taken
     out and which is turned so that its bright side is where the sun stands. What the camera sees of the sky is exactly
     what lights the place, so shade is blue, the sunny side is warm and everything between is bounced light.
     side = -1 puts the sun on the left. sun / sky multiply the preset; haze: see LIGHTS. Add only lamps that exist in
     the picture (photo.bulb); never a fill or a rim lamp. Indoors the sun must have a real opening to come through.
     ground: what lies in the sun outside; its light comes up through windows and warms ceilings, as in every real room.
+    glow: (colour, strength) of a city's own light in the haze low over the horizon at night (0.01 a town, 0.04 a big city).
     Returns the sun (or None)."""
     p = LIGHTS[kind]; e = math.radians(el if el is not None else p["el"]); a = math.radians((az if az is not None else p["az"]) * side)
     power, tint = _sunlight(math.degrees(e)); power *= p.get("sun", 1.0) * sun
@@ -164,11 +166,13 @@ def light(kind="noon", side=1, az=None, el=None, sun=1.0, sky=1.0, sid=None, rot
     img = bpy.data.images.load(str(L.HERE / "skies" / f"{sid or p['sky']}.exr"), check_existing=True); W, H = img.size
     px = np.empty(W * H * 4, np.float32); img.pixels.foreach_get(px); px = px.reshape(H, W, 4)[..., :3]; up_ = px[H // 2:]
     j = int(up_.reshape(-1, 3).sum(1).argmax()) % W; theirs = -((j + 0.5) / W - 0.5) * 2 * math.pi
-    top = float(np.percentile(up_.max(-1), 99.0)) * 1.5; cap = np.minimum(up_, top)
+    top = float(np.percentile(up_.max(-1), 99.0)) * 1.5; top = float(np.percentile(up_.max(-1), 45.0)) if glow else top; cap = np.minimum(up_, top)
     lat = (np.arange(H // 2) + 0.5) / (H // 2) * math.pi / 2; ring = (np.cos(lat) * np.sin(lat))[:, None, None] * (math.pi / H) * (2 * math.pi / W)
     E = float((cap * ring).sum((0, 1)) @ np.array([0.2126, 0.7152, 0.0722])); day = 2.2 * (min(1.0, 0.35 + math.sin(e)) if p.get("sun", 1.0) else 1.0)
     k = day * p["fill"] * sky / max(E, 1e-6); hue = p.get("hue", (1.0, 1.0, 1.0))
     tc = N.new("ShaderNodeTexCoord"); mp = N.new("ShaderNodeMapping"); C(tc.outputs["Generated"], mp.inputs["Vector"])
+    if glow:                                                    # a city drowns the stars (top, above) and hides the trees that stand round the photographed sky: start above them
+        lift = N.new("ShaderNodeVectorMath"); lift.operation = "MULTIPLY_ADD"; C(tc.outputs["Generated"], lift.inputs[0]); lift.inputs[1].default_value = (1, 1, .75); lift.inputs[2].default_value = (0, 0, .32); C(lift.outputs[0], mp.inputs["Vector"])
     mp.inputs["Rotation"].default_value = (0, 0, math.radians(rot) if rot is not None else theirs - math.atan2(frm.y, frm.x) if p.get("sun", 1.0) else 0.0)
     t = N.new("ShaderNodeTexEnvironment"); t.image = img; C(mp.outputs["Vector"], t.inputs["Vector"])
     mn = N.new("ShaderNodeVectorMath"); mn.operation = "MINIMUM"; mn.inputs[1].default_value = (top,) * 3; C(t.outputs["Color"], mn.inputs[0])
@@ -177,9 +181,14 @@ def light(kind="noon", side=1, az=None, el=None, sun=1.0, sky=1.0, sid=None, rot
     sc = N.new("ShaderNodeVectorMath"); sc.operation = "MULTIPLY"; sc.inputs[1].default_value = [k * q for q in hue]; C(hs.outputs[0], sc.inputs[0])
     sp = N.new("ShaderNodeSeparateXYZ"); C(tc.outputs["Generated"], sp.inputs[0]); mr = N.new("ShaderNodeMapRange"); mr.inputs["From Min"].default_value = -0.03; mr.inputs["From Max"].default_value = 0.0; C(sp.outputs["Z"], mr.inputs["Value"])
     mx = N.new("ShaderNodeMix"); mx.data_type = "VECTOR"; C(mr.outputs[0], mx.inputs["Factor"]); C(sc.outputs[0], next(q for q in mx.inputs if q.name == "B" and q.type == "VECTOR")); next(q for q in mx.inputs if q.name == "A" and q.type == "VECTOR").default_value = lit_
-    bg = N.new("ShaderNodeBackground"); C(next(q for q in mx.outputs if q.type == "VECTOR"), bg.inputs["Color"])
+    bg = N.new("ShaderNodeBackground"); top_ = next(q for q in mx.outputs if q.type == "VECTOR"); far = [float(v) * k * q for v, q in zip(cap[H // 60:H // 14].reshape(-1, 3).mean(0), hue)]
+    if glow:
+        gc = [v * glow[1] for v in kit.rgb(glow[0])[:3]]; ex = N.new("ShaderNodeMath"); ex.operation = "MULTIPLY"; ex.inputs[1].default_value = -5.0; C(sp.outputs["Z"], ex.inputs[0]); e2 = N.new("ShaderNodeMath"); e2.operation = "EXPONENT"; C(ex.outputs[0], e2.inputs[0])
+        cl = N.new("ShaderNodeMath"); cl.operation = "MINIMUM"; cl.inputs[1].default_value = 1.0; C(e2.outputs[0], cl.inputs[0]); gv = N.new("ShaderNodeVectorMath"); gv.operation = "SCALE"; gv.inputs[0].default_value = gc; C(cl.outputs[0], gv.inputs["Scale"])
+        ad = N.new("ShaderNodeVectorMath"); C(top_, ad.inputs[0]); C(gv.outputs[0], ad.inputs[1]); top_ = ad.outputs[0]; far = [a_ + b_ * 0.8 for a_, b_ in zip(far, gc)]
+    C(top_, bg.inputs["Color"])
     out = N.new("ShaderNodeOutputWorld"); C(bg.outputs[0], out.inputs["Surface"]); w.cycles.sampling_method = "MANUAL"; w.cycles.sample_map_resolution = 512
-    w["photo_hor"] = [float(v) * k * q for v, q in zip(cap[H // 60:H // 14].reshape(-1, 3).mean(0), hue)]; w["photo_mean"] = [float(v) * k * q for v, q in zip((cap * ring).sum((0, 1)) / math.pi, hue)]
+    w["photo_hor"] = far; w["photo_mean"] = [float(v) * k * q for v, q in zip((cap * ring).sum((0, 1)) / math.pi, hue)]
     w["photo_meter"] = p.get("meter", -3.4); w["photo_haze"] = float(p["haze"] if haze is None else haze); w["photo_sun"] = [*frm]; w["photo_sunlight"] = [power * v for v in tint]
     if not power:
         return None
@@ -201,6 +210,105 @@ def bulb(loc, watts=1.0, col="FFB467", r=0.03, cord=0.0):
     return p
 
 
+def lamp(loc, target, watts=25, col="FFC98A", angle=75, r=0.05, hood="cone", beam=1.0):
+    """A lamp that points somewhere: a street light, a hood over a door, a desk lamp, a torch, a shop spot. You see the
+    lamp, its pool on the ground and, in damp or dusty air (photo.air), its beam, cut by whatever stands in it. At night
+    10 to 40 watts for a street light 3 to 5 m up, 2 to 6 on a desk. angle: width of the beam in degrees.
+    hood: "cone" (an enamel shade), "box" (a street-light head), None (hidden: a source just outside the picture)."""
+    P, d = Vector(loc), (Vector(target) - Vector(loc)).normalized(); q = d.to_track_quat("-Z", "Y"); S = bpy.context.scene
+    l = bpy.data.lights.new("photo_lamp", "SPOT"); l.energy = watts; l.color = kit.rgb(col)[:3]; l.shadow_soft_size = r; l.spot_size = math.radians(angle); l.spot_blend = 0.35
+    o = bpy.data.objects.new("photo_lamp", l); o.location = P + d * 0.02; o.rotation_euler = q.to_euler(); o["beam"] = beam; S.collection.objects.link(o)
+    if hood:
+        w = max(r * 2.6, 0.09) if hood == "cone" else 0.11
+        g = kit.glow(col, min(watts, 60) / (4 * math.pi ** 2 * r * r) * 0.35); kit.no_light_sampling(g)
+        b = kit.ball(P, r * (0.9 if hood == "cone" else 0.8), g, 14); b.visible_shadow = b.visible_diffuse = False; b["photo_far"] = 1
+        bm = bmesh.new(); n = 28 if hood == "cone" else 4
+        ring = lambda rad, z: [bm.verts.new((rad * math.cos(6.28319 * (k + .5) / n), rad * math.sin(6.28319 * (k + .5) / n), z)) for k in range(n)]
+        rs = [ring(w, -0.02), ring(w * 0.62, 0.075), ring(0.028, 0.14), ring(0.02, 0.2)] if hood == "cone" else [ring(w, -0.03), ring(w * 1.02, 0.05), ring(w * 0.6, 0.09)]
+        for a_, b_ in zip(rs, rs[1:]):
+            for k in range(n):
+                bm.faces.new((a_[k], a_[(k + 1) % n], b_[(k + 1) % n], b_[k]))
+        bm.faces.new(rs[-1]); me = bpy.data.meshes.new("photo_hood"); bm.to_mesh(me); bm.free()
+        h = _obj("photo_hood", me, plain("2A2C2B", 0.45, 0.3)); h.location = P; h.rotation_euler = q.to_euler(); h["photo_far"] = 1
+    return o
+
+
+def post(x, y, h=4.6, reach=0.9, side=1, watts=60, col="FFC98A", angle=110):
+    """A street light on its own post: the arm reaches over the road towards side (1 = +x)."""
+    m = plain("3A3D3C", 0.5, 0.6)
+    cable([(x, y, 0), (x, y, h - 0.25)], 0.055, m=m, sag=0); cable([(x, y, h - 0.3), (x + side * reach * 0.35, y, h - 0.02), (x + side * reach, y, h + 0.06)], 0.032, m=m, sag=0); kit.cyl((x, y, 0.25), 0.095, 0.5, m)
+    return lamp((x + side * reach, y, h), (x + side * reach * 1.05, y, 0), watts, col, angle, r=0.09, hood="box")
+
+
+def neon(pts, col="FF3D8A", watts=8, r=0.011, out=(0, 0, 0)):
+    """A neon tube bent along pts (an outline, an arrow, a zigzag, an underline: never letters). The gas burns nearly
+    white in the glass, and the colour lives in the light it throws: on the wall, the wet ground, the damp air.
+    watts: for the whole tube; 8 to 30 at night. out: which way it faces, about 0.1 m long (away from its wall)."""
+    c = kit.rgb(col); m = kit.glow(col, 1.0); name = f"glow_neon_{col}_{watts}_{len(pts)}"
+    m = bpy.data.materials.get(name) or m.copy(); m.name = name
+    e = next(n for n in m.node_tree.nodes if n.type == "EMISSION"); e.inputs["Color"].default_value = [v * 0.72 + 0.28 for v in c[:3]] + [1]; e.inputs["Strength"].default_value = 9.0; kit.no_light_sampling(m)
+    P = [Vector(p) for p in pts]; o = cable(pts, r, m=m, sag=0); o.visible_diffuse = o.visible_shadow = False; o["photo_far"] = 1
+    L_ = sum((b - a).length for a, b in zip(P, P[1:])); n = max(1, min(4, round(L_ / 1.1))); k, run = 0, 0.0
+    for a, b in zip(P, P[1:]):
+        d = (b - a).length
+        while k < n and (k + 0.5) / n * L_ <= run + d + 1e-6:
+            l = bpy.data.lights.new("photo_neon", "POINT"); l.energy = watts / n; l.color = c[:3]; l.shadow_soft_size = 0.09
+            q = bpy.data.objects.new("photo_neon", l); q.location = a.lerp(b, ((k + 0.5) / n * L_ - run) / max(d, 1e-6)) + Vector(out); bpy.context.scene.collection.objects.link(q); k += 1
+        run += d
+    return o
+
+
+_ARC = lambda cx, cy, r, a0, a1, n=20: [(cx + r * math.cos(math.radians(a0 + (a1 - a0) * k / n)), cy + r * math.sin(math.radians(a0 + (a1 - a0) * k / n))) for k in range(n + 1)]
+SIGNS = {                                                       # drawn in a square from -1 to 1; the first line takes col, the next col2, and so on
+    "frame": [_ARC(.8, .8, .2, 0, 90, 6) + _ARC(-.8, .8, .2, 90, 180, 6) + _ARC(-.8, -.8, .2, 180, 270, 6) + _ARC(.8, -.8, .2, 270, 360, 6) + [(1, .8)]],
+    "circle": [_ARC(0, 0, 1, 90, 450, 40), _ARC(0, 0, .8, 90, 450, 36)],
+    "arrow": [[(-1, .3), (.1, .3), (.1, .75), (1, 0), (.1, -.75), (.1, -.3), (-1, -.3), (-1, .3)], [(-.8, 0), (.62, 0)]],
+    "bolt": [[(.25, 1), (-.6, -.1), (0, -.1), (-.25, -1), (.6, .15), (.02, .15), (.25, 1)]],
+    "cup": [[(-.7, .2), (-.55, -.8), (.35, -.8), (.5, .2), (-.7, .2)], _ARC(.5, -.25, .32, 75, -95, 14), [(-.35, .4), (-.45, .58), (-.25, .76), (-.35, .95)], [(.12, .4), (.02, .58), (.22, .76), (.12, .95)]],
+    "bowl": [_ARC(0, .1, .9, 180, 360, 24) + [(-.9, .1)], [(-.5, .1), (-.3, .45), (0, .2), (.3, .45), (.5, .1)], [(.15, .1), (.85, .95)], [(.3, .1), (1, .85)]],
+    "heart": [[(0, -.9), (-.85, .05)] + _ARC(-.45, .4, .5, 220, 10, 16) + _ARC(.45, .4, .5, 170, -40, 16) + [(0, -.9)]],
+    "star": [[(math.sin(math.radians(36 * k)) * (1 if k % 2 == 0 else .42), math.cos(math.radians(36 * k)) * (1 if k % 2 == 0 else .42)) for k in range(11)]],
+    "wave": [[(-1 + k / 16, .55 + .22 * math.sin(k * .8)) for k in range(33)], [(-1 + k / 16, .22 * math.sin(k * .8 + 1)) for k in range(33)], [(-1 + k / 16, -.55 + .22 * math.sin(k * .8 + 2)) for k in range(33)]],
+    "bars": [[(-.75, -1), (-.75, 1)], [(-.25, -1), (-.25, 1)], [(.25, -1), (.25, 1)], [(.75, -1), (.75, 1)]],
+    "zigzag": [[(-1, -.5), (-.6, .5), (-.2, -.5), (.2, .5), (.6, -.5), (1, .5)]],
+    "palm": [[(-.05, -1), (.02, -.4), (0, .2)], _ARC(-.5, .2, .5, 0, 130, 10), _ARC(.5, .2, .5, 180, 50, 10), [(0, .2), (-.35, .6), (-.75, .75)], [(0, .2), (.35, .6), (.75, .75)]],
+}
+
+
+def sign(kind, loc, size=(0.8, 0.8), normal=(0, -1, 0), col="FF3D8A", col2="35D6FF", watts=8, board="15151A"):
+    """A neon sign hung on a wall or sticking out of it: a dark board with drawn tubes, never letters or a known logo.
+    kind: frame, circle, arrow, bolt, cup, bowl, heart, star, wave, bars, zigzag, palm. loc: its centre. normal: where it
+    faces ((1, 0, 0) on a left wall). A blade sign over the pavement: normal=(0, -1, 0) beside the wall."""
+    n = Vector(normal).normalized(); u = Vector((0, 0, 1)).cross(n).normalized(); P = Vector(loc); w, h = size
+    if board:
+        bm = bmesh.new(); bmesh.ops.create_cube(bm, size=1, matrix=Matrix.Diagonal((w * 1.18, 0.07, h * 1.14, 1))); me = bpy.data.meshes.new("photo_board"); bm.to_mesh(me); bm.free()
+        q = _obj("photo_board", me, plain(board, 0.35, 0.2)); q.location = P - n * 0.05; q.rotation_euler = n.to_track_quat("-Y", "Z").to_euler()
+    lines = SIGNS[kind]; long = [sum(math.dist((a[0] * w, a[1] * h), (b[0] * w, b[1] * h)) for a, b in zip(l, l[1:])) for l in lines]
+    for i, l in enumerate(lines):
+        neon([P + n * 0.035 + u * (x * w / 2) + Vector((0, 0, y * h / 2)) for x, y in l], col if i % 2 == 0 else col2, max(0.3, watts * long[i] / sum(long)), r=0.009 + 0.004 * min(w, 1.5), out=n * 0.13)
+
+
+def street_lights(area, n=5000, z=0.0, seed=1):
+    """Lamps, headlights and shop fronts of the streets far below or far away: n points of light over area=(x0, x1, y0, y1)."""
+    rng = random.Random(seed)
+    for col, k, pw in (("FFB25E", .5, 3.0), ("FFF1DC", .3, 4.0), ("FF3A22", .12, 2.0), ("4FD8FF", .05, 2.0), ("FF4FA0", .05, 2.0)):
+        vs, fs = [], []
+        for _ in range(int(n * k)):
+            y = area[2] + (area[3] - area[2]) * rng.random() ** 1.6; x = rng.uniform(*area[:2])
+            if rng.random() < .75:                              # in rows, along the streets
+                x = round(x / 32) * 32 + rng.choice((-3, 3)) + rng.uniform(-.4, .4)
+            q = math.hypot(x, y) * rng.uniform(.0008, .002); c = Vector((x, y, z + rng.choice((.8, .8, 3.5, 5.5)))); a = Vector((y, -x, 0)).normalized() * q; i = len(vs)
+            vs += [c - a, c - Vector((0, 0, q)), c + a, c + Vector((0, 0, q))]; fs.append((i, i + 1, i + 2, i + 3))
+        me = bpy.data.meshes.new("photo_street"); me.from_pydata(vs, [], fs); g = kit.glow(col, pw * 1.001); kit.no_light_sampling(g); o = _obj("photo_street", me, g); o["photo_far"] = 1; o.visible_diffuse = False
+
+
+def rain(amount=1.0, wind=0.5):
+    """Falling rain, seen as in life: only where a lamp lights it or it crosses something dark. amount 0.3 a drizzle, 1 rain,
+    2 a downpour; wind: sideways slant in metres per second. Wet the ground too (wet=0.85). Drawn after the render."""
+    o = bpy.data.objects.new("photo_rain", None); o.empty_display_size = 0.01; bpy.context.scene.collection.objects.link(o); o["amount"] = amount; o["wind"] = wind
+    return o
+
+
 def air(loc, size, density=0.05, col="FFF3E2", seed=1, motes=700, drift=0.05, wisps=0.35):
     """Dusty, humid air in a box (centre, size). The sun draws beams through it, cut by window bars, leaves and the
     character; lamps get a soft glow around them; the light spreads on through the dust and lifts the shade a little; the
@@ -210,6 +318,34 @@ def air(loc, size, density=0.05, col="FFF3E2", seed=1, motes=700, drift=0.05, wi
     o = bpy.data.objects.new("photo_air", None); o.empty_display_size = 0.01; bpy.context.scene.collection.objects.link(o)
     o["box"] = [*loc, *size]; o["density"] = density; o["col"] = kit.rgb(col)[:3]; o["seed"] = seed; o["motes"] = motes; o["drift"] = drift; o["wisps"] = wisps
     return o
+
+
+def steam(loc, h=3.4, r=0.45, density=1.0, seed=1):
+    """A plume of steam rising from loc (a manhole, a vent, a kettle at h=.4, r=.05), lit by whatever lamps are near. Needs photo.air."""
+    o = bpy.data.objects.new("photo_steam", None); o.location = loc; o["h"], o["r"], o["density"], o["seed"] = h, r, density, seed; bpy.context.scene.collection.objects.link(o); return o
+
+
+def _steam(out, dist, S, o, eye, d, hw, lamps, f, deep=26):
+    """One plume: a widening, leaning column of noise that climbs, added up along each ray in front of what stands behind it."""
+    H, W = dist.shape; h, w = hw; P = np.array(o.matrix_world.translation); hh, r = o["h"], o["r"]; R = r + hh * .34; mid = P + (hh * .12, 0, hh * .5); to = mid - eye; b = d @ to; reach = math.hypot(R, hh * .5)
+    near = np.nonzero((to @ to - b * b < reach ** 2) & (b > 0))[0]
+    if not len(near):
+        return
+    t0 = np.maximum(b[near] - reach, .1); st = 2 * reach / deep; tau = np.zeros((len(near), 3), np.float32); jit = np.random.default_rng(5).random(len(near)); E = [(np.array(l.matrix_world.translation), min(l.data.energy / (4 * math.pi ** 2), 6.0) * np.array(l.data.color), np.array(l.matrix_world)[:3, :3] @ (0, 0, -1), math.cos(l.data.spot_size / 2) if l.data.type == 'SPOT' else -2) for l in lamps]; tot = np.zeros(len(near), np.float32)
+    amb = _soft(np.minimum(out[..., :3], np.percentile(out[::6, ::6, :3], 95)), W * .16)
+    for k in range(deep):
+        p = eye + d[near] * (t0 + (k + jit) * st)[:, None]; u = (p[:, 2] - P[2]) / hh; ok = np.nonzero((u > 0) & (u < 1.1))[0]
+        if not len(ok):
+            continue
+        p, u = p[ok], u[ok]; q = p - P; lean = hh * .3 * u ** 1.6; rr = np.hypot(q[:, 0] - lean, q[:, 1]) / (r + hh * .3 * u ** .8)
+        n = q * np.array((2.6, 2.6, 1.7)) / max(r, .05) * .32 - np.array((.4, 0, 1.0)) * f / 30 * 2.1; v = _noise3(n, o["seed"]) * .6 + _noise3(n * 2.3 + 7, o["seed"]) * .28 + _noise3(n * 5.1 + 3, o["seed"]) * .12
+        e = np.clip((1 - rr) * 1.5, 0, 1) * np.clip(1.1 - u, 0, 1) ** 1.3 * np.clip((v - .36) * 4.5, 0, 1.6) * o["density"] * 1.5 * st * np.clip(1 - (rr - .4), 0, 1) / max(r / .45, .1)
+        see = np.exp(-tot[ok]) * e; tot[ok] += e; L_ = np.zeros((len(ok), 3), np.float32)
+        for q0, c, ax, edge in E:
+            v = p - q0; r2 = (v * v).sum(1); on = np.clip((v @ ax / np.sqrt(r2) - edge) * 8, .04, 1); L_ += (c[None] * (on / np.maximum(r2, 1.5))[:, None]).astype(np.float32)
+        tau[ok] += see[:, None] * L_
+    a = np.zeros((h * w, 4), np.float32); a[near, 0] = 1 - np.exp(-tot); a[near, 1:] = tau * .30; a = _up(render._box(a.reshape(h, w, 4), 1, 1), W, H); front = (dist > math.sqrt(to @ to) - .25)[..., None]; k = a[..., :1] * front
+    out[..., :3] = out[..., :3] * (1 - k * .85) + k * amb * 1.1 + a[..., 1:] * front
 
 
 def _shown(S):
@@ -354,24 +490,95 @@ def _air(lin, S, f, cols=180, deep=34):
         amt, sh = (render._box(q.reshape(deep + 1, h, w).transpose(1, 2, 0), 1, 1) for q in (amt, sh))
         kz = np.clip((dist - _up(n_.reshape(h, w, 1).astype(np.float32), W, H)[..., 0]) / np.maximum(_up(L_.reshape(h, w, 1).astype(np.float32), W, H)[..., 0], 1e-3), 0, 1) * deep
         x, y = np.clip((np.arange(W) + .5) * w / W - .5, 0, w - 1.001), np.clip((np.arange(H) + .5) * h / H - .5, 0, h - 1.001); xi, yi = x.astype(int), y.astype(int); fx, fy = (x - xi)[None].astype(np.float32), (y - yi)[:, None].astype(np.float32)
-        ki = np.minimum(kz.astype(int), deep - 1); fk = (kz - ki).astype(np.float32)
-        def at(q):                                              # the sum up to each pixel's own distance, so edges stay clean
+        def at(q, kz=kz, deep=deep):                                       # the sum up to each pixel's own distance, so edges stay clean
+            ki = np.minimum(kz.astype(int), deep - 1); fk = (kz - ki).astype(np.float32)
             g = lambda yy, xx: q[yy[:, None], xx[None], ki] * (1 - fk) + q[yy[:, None], xx[None], ki + 1] * fk
             return (g(yi, xi) * (1 - fx) + g(yi, xi + 1) * fx) * (1 - fy) + (g(yi + 1, xi) * (1 - fx) + g(yi + 1, xi + 1) * fx) * fy
         veil, beam = np.clip(at(amt) * 0.4, 0, 1)[..., None], at(sh); c = D @ sun.astype(np.float32); direct = (beam * (_hg(c, 0.62) * 0.7 + _hg(c, 0.0) * 0.3))[..., None] * power * tint
         near = _soft(np.minimum(out[..., :3], np.percentile(out[::6, ::6, :3], 96)), W * 0.22)      # the light already in the room, scattered again
         keep_ = keep_ * (1 - veil); add = add * (1 - veil) + veil * near * 0.75 * tint + direct + _soft(direct, W * 0.09) * 0.25
-        for o in _shown(S):                                     # a glow in the air round every lamp
-            if o.type == "LIGHT" and o.data.type in ("POINT", "SPOT") and o.data.energy > 0:
-                to = np.array(o.matrix_world.translation) - eye; b = D @ to.astype(np.float32); g = np.sqrt(np.maximum(to @ to - b * b, 0.03 ** 2))
-                add = add + (dens * o.data.energy / (4 * math.pi) / 9.0 / g * (np.arctan((np.minimum(dist, 60) - b) / g) + np.arctan(b / g)))[..., None] * np.array(o.data.color, np.float32) * tint
+        halo = sorted((o for o in _shown(S) if o.type == "LIGHT" and o.data.type in ("POINT", "SPOT") and o.data.energy > 0 and not o.get("beam")), key=lambda o: (o.name.startswith("photo_neon"), (o.matrix_world.translation - mw.translation).length))
+        tubes = halo[min(3, sum(not o.name.startswith("photo_neon") for o in halo)):]
+        if tubes:                                               # many soft lamps: one small table over depth for all of them, read at each pixel's own distance
+            K = 36; far = 60 * (np.arange(K + 1, dtype=np.float32) / K) ** 2; q = np.zeros((3, h * w, K + 1), np.float32); d3 = d.astype(np.float32)
+            for o in tubes:
+                to = np.array(o.matrix_world.translation) - eye; b = d3 @ to.astype(np.float32); g = np.sqrt(np.maximum(to @ to - b * b, 0.05 ** 2)).astype(np.float32); v = (np.arctan((far[None] - b[:, None]) / g[:, None]) + np.arctan(b / g)[:, None]) * (o.data.energy / (4 * math.pi) / 9.0 / g)[:, None]
+                for i in range(3):
+                    q[i] += v * o.data.color[i]
+            kf = np.sqrt(np.clip(dist / 60, 0, 1)) * K
+            add = add + np.stack([at(c_.reshape(h, w, K + 1), kf, K) for c_ in q], -1) * dens * tint
+        for o in halo[:len(halo) - len(tubes)]:                 # a glow in the air round every lamp: the nearest bulbs one by one
+            to = np.array(o.matrix_world.translation) - eye; b = D @ to.astype(np.float32); g = np.sqrt(np.maximum(to @ to - b * b, 0.03 ** 2))
+            add = add + (dens * o.data.energy / (4 * math.pi) / 9.0 / g * (np.arctan((np.minimum(dist, 60) - b) / g) + np.arctan(b / g)))[..., None] * np.array(o.data.color, np.float32) * tint
+        for o in _shown(S):                                     # beams
+            if o.type == "LIGHT" and o.data.type == "SPOT" and o.get("beam") and o.data.energy > 0:
+                add = add + _beam(S, a, o, eye, D, dist, d, (h, w), at) * (dens * o["beam"] * np.array(o.data.color, np.float32) * tint)
         through()
+        for o in _shown(S):
+            if o.name.startswith("photo_steam"):
+                _steam(out, dist, S, o, eye, d, (h, w), sorted((l for l in halo), key=lambda l: (l.matrix_world.translation - o.matrix_world.translation).length)[:8], f)
+        wet = next((o for o in _shown(S) if o.name.startswith("photo_rain")), None)
+        if wet:
+            _rain(out, dist, wet, S, eye, mw, cam, f)
         if a["motes"] and lit:
             _motes(out, dist, a, lo, hi, eye, mw, cam, lit, power * tint, f)
         return out
     finally:
         for c, q in hid:
             c.hide_viewport = q
+
+
+def _spot(o):
+    """A spot lamp as numbers: place, axes, cosines of its edge, and how strongly it shines in its middle."""
+    M = np.array(o.matrix_world, np.float64)[:3, :3]; M = M / np.linalg.norm(M, axis=0); h = o.data.spot_size / 2
+    return np.array(o.matrix_world.translation), M, math.cos(h), math.cos(h * (1 - 0.8 * o.data.spot_blend)), math.tan(min(h, 1.45)), o.data.energy / (4 * math.pi ** 2)
+
+
+def _beam(S, a, o, eye, D, dist, d, hw, at, deep=40, n=300):
+    """The light one lamp's beam sends to the lens from the damp or dusty air it crosses, with the shadows cut into it."""
+    P, M, c0, c1, tn, I = _spot(o); still, live = _blockers(S, bpy.context.evaluated_depsgraph_get()); key = (o.name, id(still))
+    g1, g2 = np.meshgrid(np.linspace(-tn, tn, n), np.linspace(-tn, tn, n)); V = np.stack([g1.ravel(), g2.ravel(), -np.ones(n * n)], 1); V = (V / np.linalg.norm(V, axis=1, keepdims=True)) @ M.T
+    if key not in _SHADE:
+        _SHADE[key] = _cast([still] if still else [], P + V * 0.1, V, 1e3)
+    z = np.minimum(_SHADE[key], _cast([live], P + V * 0.1, V, 1e3)) if live else _SHADE[key]; z = z + 0.12
+    to = P - eye; b = d @ to; g = np.sqrt(np.maximum(to @ to - b * b, 0.02 ** 2)); far = np.minimum(np.percentile(dist, 99.5) + 0.5, 60.0); t0, t1 = np.arctan(-b / g), np.arctan((far - b) / g)
+    yy, xx = np.divmod(np.arange(len(d)), hw[1]); jit = (np.array((0, 5, 7, 6, 2, 4, 3, 8, 1))[yy % 3 * 3 + xx % 3] + 0.5) / 9      # nine neighbours share the steps, then are averaged: thin stripes stay clean
+    sh = np.zeros((deep + 1, len(d)), np.float32); size = 5.5 / max(min(a["box"][3:]), 1.0)
+    for k in range(deep):                                       # equal steps of angle seen from the lamp: fine near it, coarse far away
+        t = b + g * np.tan(t0 + (t1 - t0) * (k + jit) / deep); p = eye + d * t[:, None]; v = p - P; r = np.linalg.norm(v, axis=1); q = v @ M; cz = -q[:, 2] / r
+        e = np.clip((cz - c0) / max(c1 - c0, 1e-4), 0, 1); e = e * e * (3 - 2 * e); on = np.nonzero((e > 0) & (t > 0))[0]
+        if len(on):
+            w = -q[on, 2]; i = np.clip((q[on, 0] / w / tn + 1) / 2 * (n - 1), 0, n - 1.001); j = np.clip((q[on, 1] / w / tn + 1) / 2 * (n - 1), 0, n - 1.001); ii, jj = i.astype(int), j.astype(int); fi, fj = i - ii, j - jj; m = jj * n + ii; rr = r[on]
+            lit = (z[m] > rr) * (1 - fi) * (1 - fj) + (z[m + 1] > rr) * fi * (1 - fj) + (z[m + n] > rr) * (1 - fi) * fj + (z[m + n + 1] > rr) * fi * fj
+            c = -np.einsum("ij,ij->i", d[on], v[on]) / rr; ph = _hg(c, 0.55) * 0.75 + _hg(c, 0.0) * 0.25
+            e[on] *= lit * ph * np.maximum(1 + a["wisps"] * (_noise3(p[on] * size, a["seed"]) - 0.5) * 2.6, 0.2)
+            sh[k + 1, on] = e[on]
+    sh = np.cumsum(sh, 0) * ((t1 - t0) / deep).astype(np.float32); h, w = hw; sh = render._box(sh.reshape(deep + 1, h, w).transpose(1, 2, 0), 1, 1)
+    B = D @ to.astype(np.float32); G = np.sqrt(np.maximum(to @ to - B * B, 0.02 ** 2)).astype(np.float32); T0, T1 = np.arctan(-B / G), np.arctan((far - B) / G)
+    return (at(sh, np.clip((np.arctan((dist - B) / G) - T0) / np.maximum(T1 - T0, 1e-4), 0, 1) * deep) / np.maximum(G, 0.05) * I * 3.0)[..., None]
+
+
+def _rain(out, dist, wet, S, eye, mw, cam, f):
+    """Rain streaks and splashes, lit by the lamps around them."""
+    H, W = dist.shape; r = np.random.default_rng(77); n = int(2600 * wet["amount"]); size = np.array((9.0, 14.0, 9.0)); base = r.random((n, 3)) * size; t = f / 30; fast = r.uniform(6.0, 8.5, n)
+    vel = np.stack([wet["wind"] * r.uniform(.8, 1.2, n), 0.15 * r.standard_normal(n), -fast], 1); fwd = np.array(mw.to_3x3() @ Vector((0, 0, -1))); mid = eye + fwd * 6.5
+    p = (base + vel * t - (mid - size / 2)) % size + mid - size / 2; steps = 40; q = p[:, None] + vel[:, None] * np.linspace(0, 1 / 55, steps)[None, :, None]; amp = np.repeat(r.uniform(.4, 1.3, n) / steps, steps); q = q.reshape(-1, 3)
+    m = int(500 * wet["amount"]); g = np.random.default_rng(9000 + f).random((m, 3)); sp = np.stack([mid[0] + (g[:, 0] - .5) * 9, mid[1] + (g[:, 1] - .5) * 13, 0.01 + g[:, 2] ** 2 * 0.05], 1)      # splashes
+    q = np.concatenate([q, sp]); amp = np.concatenate([amp * 2.2, np.full(m, 0.35)])
+    v = (q - eye) @ np.array(mw.to_3x3()); z = -v[:, 2]; k = cam.data.lens / cam.data.sensor_width * (H if H >= W else W); u, y = W / 2 + v[:, 0] / np.maximum(z, .01) * k, H / 2 + v[:, 1] / np.maximum(z, .01) * k
+    ok = np.nonzero((z > 1.0) & (u > 3) & (u < W - 4) & (y > 3) & (y < H - 4))[0]; q, u, y, z, amp = q[ok], u[ok], y[ok], z[ok], amp[ok]; ok = dist[y.astype(int), u.astype(int)] > z; q, u, y, z, amp = q[ok], u[ok], y[ok], z[ok], amp[ok]
+    L_ = np.zeros((len(q), 3), np.float32) + np.array(S.world.get("photo_hor", (0, 0, 0)), np.float32) * 0.5; view = (q - eye) / np.linalg.norm(q - eye, axis=1, keepdims=True)
+    for o in _shown(S):
+        if o.type == "LIGHT" and o.data.type in ("POINT", "SPOT") and o.data.energy > 0:
+            P = np.array(o.matrix_world.translation); d = q - P; r2 = np.maximum((d * d).sum(1), .04); c = -(d * view).sum(1) / np.sqrt(r2); I = o.data.energy / (4 * math.pi ** 2) / r2 * (0.25 + 5.0 * np.clip(c, 0, 1) ** 6)
+            if o.data.type == "SPOT":
+                P, M, c0, c1, _, _ = _spot(o); e = np.clip((-(d @ M)[:, 2] / np.sqrt(r2) - c0) / max(c1 - c0, 1e-4), 0, 1); I = I * e
+            L_ += I[:, None].astype(np.float32) * np.array(o.data.color, np.float32)
+    s = np.clip(0.0011 * k / z, 0.45, 2.2); peak = np.minimum(0.0011 * k / z / s, 1.0) * amp * 5.0; x0, y0 = u.astype(int), y.astype(int)
+    for dy in range(-2, 3):
+        for dx in range(-2, 3):
+            g = np.exp(-((x0 + dx + .5 - u) ** 2 + (y0 + dy + .5 - y) ** 2) / (2 * s * s)) * peak
+            np.add.at(out, (y0 + dy, x0 + dx, slice(0, 3)), g[:, None].astype(np.float32) * L_)
 
 
 def _motes(out, dist, a, lo, hi, eye, mw, cam, lit, power, f):
@@ -398,6 +605,8 @@ def _ripen(m):
     """Scanned leaves let the sun through (a tree against the light glows), and nothing but a lamp gives off light."""
     if m.get("ph_ripe"):
         return
+    if CAM["mono"]:
+        _grey(m)
     m["ph_ripe"] = 1; nt = m.node_tree; N, C = nt.nodes, nt.links.new
     b = next((n for n in N if n.type == "BSDF_PRINCIPLED"), None)
     if not b:
@@ -425,6 +634,35 @@ def _ripen(m):
         C(b.outputs[0], mx.inputs[1]); C(t.outputs[0], mx.inputs[2]); C(al, cut.inputs["Fac"]); C(tr.outputs[0], cut.inputs[1]); C(mx.outputs[0], cut.inputs[2]); C(cut.outputs[0], o.inputs["Surface"])
 
 
+def _grey(m):
+    """Takes the colour out of a material, unless it is gold (the coin buddy, coins, their glow)."""
+    if not CAM.get("lamps_grey"):                               # and once, out of every lamp and sky
+        CAM["lamps_grey"] = True
+        for d in bpy.data.lights:
+            g = sum(c * k for c, k in zip(d.color, (0.2126, 0.7152, 0.0722))); d.color = (g, g, g)
+        for w in bpy.data.worlds:
+            o = next((n for n in w.node_tree.nodes if n.type == "BACKGROUND"), None) if w.use_nodes else None
+            l = next((l for l in w.node_tree.links if o and l.to_socket == o.inputs["Color"]), None)
+            if l:
+                n = w.node_tree.nodes.new("ShaderNodeRGBToBW"); w.node_tree.links.new(l.from_socket, n.inputs[0]); w.node_tree.links.new(n.outputs[0], o.inputs["Color"])
+            for k in ("photo_hor", "photo_mean", "photo_sunlight"):
+                if k in w:
+                    v = list(w[k]); g = v[0] * 0.2126 + v[1] * 0.7152 + v[2] * 0.0722; w[k] = [g, g, g]
+    if m.name.startswith(GOLD) or m.get("rxt_gold"):
+        return
+    nt = m.node_tree
+    for n in list(nt.nodes):
+        for i in n.inputs if n.type in ("BSDF_PRINCIPLED", "EMISSION", "BSDF_TRANSLUCENT", "BSDF_GLASS", "BSDF_TRANSPARENT", "BSDF_DIFFUSE", "BSDF_GLOSSY") else ():
+            if i.type != "RGBA":
+                continue
+            l = next((l for l in nt.links if l.to_socket == i), None)
+            if l:
+                b = nt.nodes.new("ShaderNodeRGBToBW"); nt.links.new(l.from_socket, b.inputs[0]); nt.links.new(b.outputs[0], i)
+            else:
+                c = i.default_value; g = c[0] * 0.2126 + c[1] * 0.7152 + c[2] * 0.0722; i.default_value = (g, g, g, c[3])
+
+
+GOLD = ("face_", "buddy_rim", "m_gold", "m_FFC43D", "film_coin", "film_ring", "rays")
 LEAFY = ("leaves", "leaf", "grass", "shrub", "plant", "fern", "nettle", "dandelion", "celandine", "periwinkle", "weed", "moss", "ivy", "flower")
 
 
@@ -504,11 +742,15 @@ def room(width=3.6, depth=3.4, height=2.9, back=2.6, wall=("worn_plaster_wall", 
             elif bars == "cross":
                 bar(c, zc, 0.045, h, T * 0.6, 0.05, fr); bar(c, zc + h * 0.12, w, 0.045, T * 0.6, 0.05, fr)
             elif bars == "slats":
-                n = int(h / 0.055)
-                for k in range(n):
-                    g = Matrix.LocRotScale(Vector((c, D + 0.05, zc - h / 2 + (k + .5) * h / n)) if side == 0 else Vector((side * (W / 2 + 0.05), c, zc - h / 2 + (k + .5) * h / n)),
-                                           Euler((-0.5, 0, 0) if side == 0 else (0, side * 0.5, 0)).to_quaternion(), Vector((w, 0.05, 0.002) if side == 0 else (0.05, w, 0.002)))
-                    bmesh.ops.create_cube(B._bm(plain("CFC7B6", 0.5)), size=1, matrix=g)
+                n = int(h / 0.058); br = random.Random(n); sm = plain("CFC7B6", 0.5)
+                for k in range(n):                              # nearly flat slats: half the light gets through, in stripes; one or two hang askew
+                    z, tilt, sag = zc - h / 2 + (k + .5) * h / n, br.gauss(0.1, 0.03), br.choice((0, 0, 0, 0, 0, 0, 0, .012, -.02)) if 2 < k < n - 3 else 0
+                    g = Matrix.LocRotScale(Vector((c, D + 0.05, z)) if side == 0 else Vector((side * (W / 2 + 0.05), c, z)),
+                                           Euler((-tilt, sag, 0) if side == 0 else (sag, side * tilt, 0)).to_quaternion(), Vector((w - .02, 0.05, 0.002) if side == 0 else (0.05, w - .02, 0.002)))
+                    bmesh.ops.create_cube(B._bm(sm), size=1, matrix=g)
+                bar(c, zc + h / 2 - 0.02, w - .01, 0.045, 0.05, 0.055, sm); bar(c, zc - h / 2 + 0.012, w - .02, 0.016, 0.05, 0.05, sm)
+                for q in (-0.36, 0.36):
+                    bar(c + q * w, zc, 0.004, h, 0.022, 0.004, sm); bar(c + q * w, zc, 0.004, h, 0.078, 0.004, sm)
             d = bpy.data.lights.new("portal", "AREA"); d.shape = "RECTANGLE"; d.size, d.size_y = w, h; d.cycles.is_portal = True      # tells the renderer where daylight enters
             o = bpy.data.objects.new("portal", d); bpy.context.scene.collection.objects.link(o)
             o.location = (c, D + T, zc) if side == 0 else (side * (W / 2 + T), c, zc)

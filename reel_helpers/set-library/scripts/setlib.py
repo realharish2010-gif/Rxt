@@ -23,7 +23,7 @@ import kit
 
 HERE = pathlib.Path(__file__).resolve().parent.parent
 CAT = json.loads((HERE / "catalog.json").read_text())
-STYLE = os.path.basename(os.path.normpath(os.environ.get("STYLE_DIR", "")))
+STYLE = os.path.basename(os.path.normpath(os.environ.get("STYLE_DIR", ""))).removesuffix("-cartoon")      # a style's Cartoonised look shares its treatment
 # sat / val: colour treatment of every scan; relief: how much fine surface relief is kept;
 # painted: textures are repainted as soft brush-like patches (the handmade miniature look)
 TREAT = {

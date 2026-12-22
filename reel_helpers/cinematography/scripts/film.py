@@ -196,7 +196,7 @@ class Director:
         self.S = scene or bpy.context.scene
         self.frames = frames or self.S.frame_end
         sid = style or os.path.basename(os.path.normpath(os.environ.get("STYLE_DIR", ""))) or "default"
-        self.style = sid
+        self.style = sid; sid = sid.removesuffix("-cartoon")      # a style's Cartoonised look is filmed the same way
         self.p = dict(PERSONALITY.get(sid, PERSONALITY["default"]))
         self.p["flash"] = FLASH.get(sid, FLASH["default"])
         if "flash" in personality and not isinstance(personality["flash"], (tuple, list)):

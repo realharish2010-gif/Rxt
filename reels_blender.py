@@ -410,18 +410,19 @@ def brief(chosen, history, remake=None, outdir=None):
     s = chosen["style"]
     text = reels3d.brief(chosen, history, remake)
     text = text.replace(" If it is one of the Reels in reel3d/reference/, study that one closely.", "")
-    others = [h for h in history if h.get("reel_visual_style") == s["id"] and h.get("topic")][-6:]
+    looks = styles.family(s["id"])  # both looks of a style share one list of places
+    others = [h for h in history if h.get("reel_visual_style") in looks and h.get("topic")][-6:]
     if others:
         text += "\nEarlier Reels in this style (vary the setting, layout and camera): " + "; ".join(h["topic"] for h in others)
-    places = recent_sets(s["id"], skip=outdir)
+    places = recent_sets(looks, skip=outdir)
     if places:
         text += ("\nPlaces used by the latest Reels in this style, newest first (never repeat the first 3; "
                  "put a one-line description of yours in meta.json as \"set\"): " + " | ".join(places))
     return text
 
 
-def recent_sets(style_id, n=8, skip=None):
-    """meta.json "set" lines of the latest Reels made in this style (newest first), leaving out
+def recent_sets(style_ids, n=8, skip=None):
+    """meta.json "set" lines of the latest Reels made in these styles (newest first), leaving out
     the folder being made now (`skip`)."""
     root = pathlib.Path(__file__).resolve().parent / "posts"
     skip = pathlib.Path(skip).resolve() if skip else None
@@ -430,7 +431,7 @@ def recent_sets(style_id, n=8, skip=None):
         if skip and d.resolve() == skip:
             continue
         try:
-            if json.loads((d / "style.json").read_text()).get("style") != style_id:
+            if json.loads((d / "style.json").read_text()).get("style") not in style_ids:
                 continue
             m = json.loads((d / "meta.json").read_text())
         except Exception:
@@ -461,7 +462,7 @@ def direct(outdir, chosen, history, remake=None, feedback="", model="", minutes=
         return None
     helper_list = "\n".join(f"- {styles.rel(h['skill'])}: {h['description']}" for h in helpers) or "- (none)"
     restyle = bool(chosen.get("restyle"))
-    prompt = f"""You are making today's Instagram Reel for RXT in Blender, in the visual style "{style['name']}".
+    prompt = f"""You are making today's Instagram Reel for RXT in Blender, in the visual style "{style['label']}".
 Make visuals look better.
 
 1. Read these helper skills. They decide what the Reel says, the rules, the brand and Blender know-how:

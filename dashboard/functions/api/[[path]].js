@@ -31,7 +31,7 @@ const MAX_UPLOAD = 98 * 1024 * 1024; // one file, base64 included; Cloudflare's 
 // {genre id: style id} from styles.json, for styles that still exist (styles.py genre_styles)
 function genreStyles(sk) {
   const m = (sk.settings && sk.settings.genre_styles) || {};
-  const ids = sk.styles.map((x) => x.id);
+  const ids = sk.styles.filter((x) => !x.lookOf).map((x) => x.id);
   return Object.fromEntries(Object.entries(typeof m === "object" ? m : {}).filter(([, v]) => ids.includes(v)));
 }
 
@@ -553,7 +553,7 @@ const routes = {
       skillsAt(env).catch(() => null),
     ]);
     return json({ slotPlan, schedule: config.schedule || {}, reels: config.reels || {}, published: published.slice(-20), today: localToday(config.schedule), genres: genres.map(({ id, name }) => ({ id, name })),
-      styles: sk ? sk.styles.map(({ id, name, engine }) => ({ id, name, engine })) : [], defaultStyle: sk ? sk.default : null, rotate: sk ? sk.rotate : false });
+      styles: sk ? sk.styles.map(({ id, label, engine, lookOf, look }) => ({ id, name: label, engine, lookOf, look })) : [], defaultStyle: sk ? sk.lookInUse(sk.default) : null, rotate: sk ? sk.rotate : false });
   },
 
   "POST /api/slots": async ({ env, request, session }) => {
@@ -782,13 +782,36 @@ const routes = {
     let name = id;
     await commit(env, async (head) => {
       const sk = await skillsAt(env, head);
-      const s = sk.styles.find((x) => x.id === id);
+      const s = sk.styles.find((x) => x.id === id && !x.lookOf);
       if (!s) throw new HttpError(404, "that style is gone; reload the page");
       name = s.name;
       return { message: `Default Reel style: ${s.name} (by ${who(session)} on the dashboard)`,
         entries: [{ path: `${STYLE_DIR}/styles.json`, content: JSON.stringify({ ...sk.settings, default: id }, null, 2) + "\n" }] };
     });
     await record(env, session, "set the default Reel style", { id, name });
+    return json({ ok: true });
+  },
+
+  // Realistic or Cartoonised (Harish, 2026-12-22): which look of a style its Reels get. The default, Rotate
+  // and the styles per genre follow it; New post, Slots and a remake can name either look.
+  "POST /api/styles/look": async ({ env, request, session }) => {
+    if (!can.post(session)) throw new HttpError(403, "your role can only view");
+    const b = await body(request);
+    const id = String(b.id || ""), look = String(b.look || "");
+    let name = id, label = look;
+    await commit(env, async (head) => {
+      const sk = await skillsAt(env, head);
+      const s = sk.styles.find((x) => x.id === id && !x.lookOf);
+      const l = sk.styles.find((x) => x.id === look && (x.id === id || x.lookOf === id));
+      if (!s || !l) throw new HttpError(404, "that look is gone; reload the page");
+      name = s.name; label = l.look || l.name;
+      const looks = { ...(sk.settings.looks || {}) };
+      if (look === id) delete looks[id];
+      else looks[id] = look;
+      return { message: `Reel style ${s.name}: ${label} look (by ${who(session)} on the dashboard)`,
+        entries: [{ path: `${STYLE_DIR}/styles.json`, content: JSON.stringify({ ...sk.settings, looks }, null, 2) + "\n" }] };
+    });
+    await record(env, session, "changed a Reel style's look", { id, name: `${name}: ${label}` });
     return json({ ok: true });
   },
 
@@ -801,7 +824,7 @@ const routes = {
     let names = [];
     await commit(env, async (head) => {
       const sk = await skillsAt(env, head);
-      const ids = sk.styles.map((x) => x.id).filter((x) => want.includes(x));
+      const ids = sk.styles.filter((x) => !x.lookOf && want.includes(x.id)).map((x) => x.id);
       if (on && ids.length < 2) throw new HttpError(400, "tick at least two styles to rotate");
       names = ids.map((x) => sk.styles.find((y) => y.id === x).name);
       return { message: `Reel styles: rotate ${on ? `on (${names.join(", ")})` : "off"} (by ${who(session)} on the dashboard)`,
@@ -827,7 +850,7 @@ const routes = {
       const map = { ...genreStyles(sk) };
       if (style === "auto") delete map[genre];
       else {
-        const st = sk.styles.find((x) => x.id === style);
+        const st = sk.styles.find((x) => x.id === style && !x.lookOf);
         if (!st) throw new HttpError(404, "that style is gone; reload the page");
         map[genre] = style; sname = st.name;
       }
@@ -911,10 +934,12 @@ const routes = {
       const sk = await skillsAt(env, head);
       const x = (kind === "helper" ? sk.helpers : sk.styles).find((y) => y.id === id);
       if (!x) throw new HttpError(404, `that ${kind} is already gone`);
+      // a style goes with both its looks
+      const gone = kind === "style" ? [id, ...sk.styles.filter((y) => y.lookOf === id).map((y) => y.id)] : [id];
       if (kind === "style" && sk.default === id) throw new HttpError(400, "this is the default style; make another style the default first");
       name = x.name;
       return { message: `Reel ${kind} deleted: ${x.name} (by ${who(session)} on the dashboard)`,
-        entries: sk.paths.filter((p) => p.startsWith(`${dir}/${id}/`)).map((p) => ({ path: p, sha: null })) };
+        entries: sk.paths.filter((p) => gone.some((g) => p.startsWith(`${dir}/${g}/`))).map((p) => ({ path: p, sha: null })) };
     });
     await record(env, session, `deleted a Reel ${kind}`, { id, name });
     return json({ ok: true });
@@ -1056,10 +1081,11 @@ function who(session) {
 async function defaultStyle(env) {
   const settings = await file(env, `${STYLE_DIR}/styles.json`, { json: true, fallback: {} });
   const id = SKILL_ID.test(String(settings.default || "")) ? settings.default : "web-3d-coin";
-  const text = await file(env, `${STYLE_DIR}/${id}/SKILL.md`, { fallback: null });
+  const look = String((settings.looks || {})[id] || "");  // its other look, if that one is switched on
+  const text = (SKILL_ID.test(look) && await file(env, `${STYLE_DIR}/${look}/SKILL.md`, { fallback: null })) || await file(env, `${STYLE_DIR}/${id}/SKILL.md`, { fallback: null });
   if (text === null) return null;
   const { meta } = frontMatter(text);
-  return { id, name: skillTitle(meta.title || meta.name, id), engine: (meta.engine || "blender").toLowerCase() === "web3d" ? "web3d" : "blender",
+  return { id, name: skillTitle(meta.title || meta.name, id) + (meta.look ? ` · ${meta.look}` : ""), engine: (meta.engine || "blender").toLowerCase() === "web3d" ? "web3d" : "blender",
     rotate: !!settings.rotate };
 }
 

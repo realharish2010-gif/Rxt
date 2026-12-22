@@ -348,12 +348,24 @@ export async function skillsAt(env, sha) {
   ]);
   styles.forEach((s) => { s.engine = (s.meta.engine || "blender").toLowerCase() === "web3d" ? "web3d" : "blender"; });
   helpers.forEach((h) => { h.scope = helperScope(h.meta); });
-  const ids = styles.map((s) => s.id);
+  // Two looks of one style (Harish, 2026-12-22: Realistic or Cartoonised): the second is a folder of its
+  // own with `look_of: <style id>` in its front matter. styles.json "looks" says which one is in use.
+  styles.forEach((s) => {
+    const of = String(s.meta.look_of || "").toLowerCase();
+    s.look = s.meta.look || "";
+    s.lookOf = of !== s.id && styles.some((x) => x.id === of && !x.meta.look_of) ? of : null;
+    s.label = s.look ? `${s.name} · ${s.look}` : s.name;
+  });
+  styles.sort((a, b) => a.name.toLowerCase().localeCompare(b.name.toLowerCase()) || String(a.lookOf || "").localeCompare(String(b.lookOf || "")));
+  const looks = settings && typeof settings.looks === "object" && settings.looks ? settings.looks : {};
+  const lookInUse = (id) => (styles.some((s) => s.id === looks[id] && s.lookOf === id) ? looks[id] : id);
+  styles.forEach((s) => { s.inUse = lookInUse(s.lookOf || s.id) === s.id; });
+  const ids = styles.filter((s) => !s.lookOf).map((s) => s.id);
   const want = settings && settings.default;
   const def = ids.includes(want) ? want : ids.includes("web-3d-coin") ? "web-3d-coin" : ids[0] || null;
   // Rotate (Harish, 2026-12-07): each Reel takes the next of these styles (styles.py next_in_rotation)
   const listed = Array.isArray(settings && settings.rotation) ? settings.rotation.filter((x) => ids.includes(x)) : [];
-  return { styles, helpers, default: def, rotate: !!(settings && settings.rotate), rotation: listed.length >= 2 ? listed : ids,
+  return { styles, helpers, default: def, rotate: !!(settings && settings.rotate), rotation: listed.length >= 2 ? listed : ids, lookInUse,
     settings: settings || {}, paths: paths.map((t) => t.path) };
 }
 
