@@ -346,5 +346,42 @@ class QueuePruneTest(unittest.TestCase):
         self.assertEqual(self.left(), ["waiting"])
 
 
+class RefusedQueuedPostTest(unittest.TestCase):
+    """Bug 18: our own queued Reel that Instagram refused is not put back to be refused again every day."""
+
+    class Stop(Exception):
+        pass
+
+    def generate_after(self, blocked):
+        with tempfile.TemporaryDirectory() as d:
+            latest = pathlib.Path(d) / "latest.json"
+            latest.write_text(json.dumps({"posted": False, "topic": "t", "queued": "q1", "slot": "midday",
+                                          "local_day": "2026-12-01", **({"blocked": blocked} if blocked else {})}))
+            history = mock.Mock()
+            history.exists.side_effect = self.Stop  # the next thing generate() does: stop there
+            with mock.patch.object(main, "LATEST", latest), mock.patch.object(main, "HISTORY", history), \
+                    mock.patch.object(queued, "mark_failed") as failed, mock.patch.object(queued, "put_back") as back:
+                self.assertRaises(self.Stop, main.generate)
+        return failed.call_count, back.call_count
+
+    def test_refused_file_is_marked_failed(self):
+        self.assertEqual(self.generate_after({"at": "x", "error": "e", "refused": True}), (1, 0))
+
+    def test_other_unposted_queued_posts_go_back_in_the_queue(self):
+        self.assertEqual(self.generate_after(None), (0, 1))
+        self.assertEqual(self.generate_after({"at": "x", "error": "Action is blocked"}), (0, 1))
+
+    def test_a_refusal_is_noted_on_the_draft(self):
+        with tempfile.TemporaryDirectory() as d:
+            latest = pathlib.Path(d) / "latest.json"
+            latest.write_text(json.dumps({"posted": False, "folder": "f", "caption": "c", "topic": "t", "format": "reel"}))
+            with mock.patch.object(main, "LATEST", latest), mock.patch.object(main, "marked_by_hand", return_value=False), \
+                    mock.patch.object(main, "find_live_post", return_value=None), mock.patch.object(main.time, "sleep"), \
+                    mock.patch.object(main, "send_to_instagram", side_effect=SystemExit(REFUSED)), \
+                    mock.patch.dict(os.environ, {"IG_USER_ID": "u", "FORCE_PUBLISH": "true", "PUBLISH_FOLDER": ""}):
+                self.assertRaises(SystemExit, main.publish)
+            self.assertTrue(json.loads(latest.read_text())["blocked"]["refused"])
+
+
 if __name__ == "__main__":
     unittest.main()

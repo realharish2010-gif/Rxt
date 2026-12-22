@@ -356,7 +356,11 @@ def generate():
             print(f"::warning::Replacing a carousel that was never posted: {last.get('topic')}")
             if last.get("queued"):
                 import queued
-                queued.put_back(last["queued"])  # our own post goes back in the queue, not lost
+                if (last.get("blocked") or {}).get("refused"):  # the same file would only be refused again
+                    queued.mark_failed(last["queued"], slots.local_day(), "Instagram refused this video file")
+                    print(f"Queued post {last['queued']!r} is not tried again: Instagram refused its video file")
+                else:
+                    queued.put_back(last["queued"])  # our own post goes back in the queue, not lost
     history = json.loads(HISTORY.read_text()) if HISTORY.exists() else []
     slot, post_time = current_slot()
     local = slots.local_day()
@@ -806,7 +810,7 @@ def publish():
             # Harish (2026-12-19, fix 1): the same for a Reel file Instagram refused even after it
             # was made smaller (reels.publish), since resending that file can't work either.
             post["blocked"] = {"at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
-                               "error": msg[:300]}
+                               "error": msg[:300], **({"refused": True} if refused else {})}
             LATEST.write_text(json.dumps(post, indent=2))
             if refused:
                 print("Instagram refused this Reel's video file, so this slot will not be retried today. "
