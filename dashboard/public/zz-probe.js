@@ -7,6 +7,10 @@
   addEventListener("securitypolicyviolation", function (e) { errs.push("CSP " + e.violatedDirective + " " + e.blockedURI); });
   var ce = console.error; console.error = function () { errs.push("C " + [].join.call(arguments, " ").slice(0, 160)); ce.apply(console, arguments); };
   window.__errs = errs;
+  // quiet: keep the accessibility tree empty so only the picture and the result come back
+  if (q.has("quiet")) document.addEventListener("DOMContentLoaded", function () { [].forEach.call(document.body.children, function (c) { if (c.tagName !== "SCRIPT") c.setAttribute("aria-hidden", "true"); }); });
+  if (q.get("y")) addEventListener("load", function () { setTimeout(function () { scrollTo({ top: +q.get("y"), behavior: "instant" }); }, +(q.get("yt") || 3000)); });
+  if (q.get("mode")) try { localStorage.setItem("rxt-theme", q.get("mode")); } catch (e) {}
   if (q.get("probe") == null) { if (q.has("errs")) setInterval(function () { document.title = "errs:" + errs.length + " " + errs.join(" | ").slice(0, 300); }, 500); return; }
   var lt = [], cls = 0, lcp = 0, fcp = 0;
   var ob = function (t, f) { try { new PerformanceObserver(function (l) { l.getEntries().forEach(f); }).observe({ type: t, buffered: true }); } catch (e) {} };
@@ -14,11 +18,11 @@
   ob("layout-shift", function (e) { if (!e.hadRecentInput) cls += e.value; });
   ob("largest-contentful-paint", function (e) { lcp = e.startTime; });
   ob("paint", function (e) { if (e.name === "first-contentful-paint") fcp = e.startTime; });
-  var useful = 0, uiv = setInterval(function () {
-    var pg = document.getElementById("page"), app = document.getElementById("app");
-    var veil = document.querySelector(".loader:not([hidden]), .welcome, .veil");
-    if (!useful && app && !app.hidden && pg && pg.querySelector("section, .grid, .draft, .stat, [data-ready]") && !/^\s*Loading/.test(pg.textContent)) useful = useful || performance.now();
-    if (useful) clearInterval(uiv);
+  var useful = 0, uncovered = 0, uiv = setInterval(function () {
+    var pg = document.getElementById("page"), app = document.getElementById("app"); if (!pg) return;
+    if (!useful && app && !app.hidden && pg.textContent.length > 300 && !/^\s*Loading/.test(pg.textContent) && !pg.querySelector(".sk-page")) useful = performance.now();
+    if (useful && !uncovered) { var h = document.elementFromPoint(innerWidth / 2, innerHeight * 0.75); if (h && app.contains(h) && !document.querySelector("body > .welcome, body > .veil, .loader:not([hidden]):not(.done)") || (h && pg.contains(h))) uncovered = performance.now(); }
+    if (uncovered) clearInterval(uiv);
   }, 16);
   var wait = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
   var frames = function (ms, each) { return new Promise(function (r) { var a = [], t0 = performance.now(), last = t0; (function f(t) { if (t > last) a.push(t - last); last = t; if (each) each(t - t0); if (t - t0 < ms) requestAnimationFrame(f); else { a.sort(function (x, y) { return x - y; }); r({ fps: Math.round(1000 * a.length / a.reduce(function (s, x) { return s + x; }, 0)), p95: Math.round(a[Math.floor(a.length * 0.95)]), max: Math.round(a[a.length - 1]) }); } })(t0); }); };
@@ -31,7 +35,7 @@
     var res = performance.getEntriesByType("resource").filter(function (r) { return r.name.indexOf(location.origin) === 0 && r.name.indexOf("/zz-") < 0; }), nav = performance.getEntriesByType("navigation")[0];
     var by = {}; res.forEach(function (r) { var t = r.name.split("?")[0].split(".").pop(); by[t] = by[t] || [0, 0]; by[t][0]++; by[t][1] += Math.round((r.encodedBodySize || 0) / 1024); });
     out.load = { files: res.length, kb: Math.round((res.reduce(function (s, r) { return s + (r.encodedBodySize || 0); }, nav.encodedBodySize || 0)) / 1024), transferKb: Math.round(res.reduce(function (s, r) { return s + (r.transferSize || 0); }, 0) / 1024), by: by, extImgs: performance.getEntriesByType("resource").filter(function (r) { return r.name.indexOf(location.origin); }).length };
-    out.t = { fcp: Math.round(fcp), lcp: Math.round(lcp), dcl: Math.round(nav.domContentLoadedEventEnd), load: Math.round(nav.loadEventEnd), useful: Math.round(useful), cls: Math.round(cls * 1000) / 1000, long: lt.length, blocked: lt.reduce(function (s, x) { return s + Math.max(0, x[1] - 50); }, 0) };
+    out.t = { fcp: Math.round(fcp), lcp: Math.round(lcp), dcl: Math.round(nav.domContentLoadedEventEnd), load: Math.round(nav.loadEventEnd), useful: Math.round(useful), uncovered: Math.round(uncovered), cls: Math.round(cls * 1000) / 1000, long: lt.length, blocked: lt.reduce(function (s, x) { return s + Math.max(0, x[1] - 50); }, 0) };
     out.dom = document.getElementsByTagName("*").length;
     out.anims = anims();
     rafs = 0; await wait(3000); out.idleRafPerSec = Math.round(rafs / 3);
@@ -54,7 +58,8 @@
         out.routes[rs[i] + (out.routes[rs[i]] ? "(again)" : "")] = [Math.round(done), window.__calls.length - calls, lt.reduce(function (s, x) { return s + x[1]; }, 0)];
       }
     }
-    out.errs = errs; out.ua = [innerWidth, innerHeight, devicePixelRatio, navigator.hardwareConcurrency];
-    show();
+    if (q.has("pageweight")) out.x = 1;
+    out.errs = errs.filter(function (e) { return !/WebGL/.test(e); }); out.webgl = !errs.some(function (e) { return /WebGL/.test(e); }); out.ua = [innerWidth, innerHeight, devicePixelRatio, navigator.hardwareConcurrency];
+    show(); document.title = "DONE";
   });
 })();
