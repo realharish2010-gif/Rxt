@@ -25,7 +25,7 @@
   }
   // three.js needs WebGL 2: without it the pages show their still pictures, so nothing is downloaded
   var gl = null;
-  function has3d() {
+  function has3d() { return true; /*zz*/
     if (gl === null) {
       try {
         var c = document.createElement("canvas").getContext("webgl2");

@@ -7,7 +7,7 @@
 // picture in .hero-3d stays up instead. It draws only while the landing page shows and the tab is visible,
 // and lowers its resolution if the computer can't keep up. People who ask for less motion get still frames
 // that change only when the chapter does.
-import * as THREE from "/vendor/three.module.min.js";
+import * as THREE from "/zz-three.js";
 
 const box = document.querySelector(".hero-3d");
 const canvas = box && box.querySelector("canvas");
