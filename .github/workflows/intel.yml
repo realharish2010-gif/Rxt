@@ -23,6 +23,8 @@ on:
 
 permissions:
   contents: write
+  issues: write  # failure alerts (alerts.py)
+  actions: read  # to name the step that failed
 
 concurrency:
   group: intel
@@ -81,3 +83,15 @@ jobs:
           git commit -q -m "Intelligence: analytics $(date -u +%F\ %H:%M)" || exit 0
           for i in 1 2 3 4; do git push -q && exit 0; echo "Push refused (main moved on), rebasing and retrying"; git pull --rebase -q || { git rebase --abort; exit 1; }; sleep 5; done
           exit 1
+      - name: Email an alert if this run failed (opens a GitHub issue, see alerts.py)
+        if: failure() || cancelled()
+        run: python3 alerts.py failed
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NOTIFY: ${{ github.repository_owner }}
+      - name: Close the alert once a run works again
+        if: success() && steps.gate.outputs.skip != 'true'
+        continue-on-error: true  # never fail a run that worked
+        run: python3 alerts.py recovered
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

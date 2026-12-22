@@ -192,6 +192,20 @@ def posted_on(day):
     return [p for p in published_log() if where(p)[0] == day]
 
 
+def own_day(post, today=None):
+    """The local day a post counts for: the day its slot belongs to when it goes out just after
+    midnight or the next morning, otherwise today. So a late evening post fills yesterday's evening
+    slot and never uses up today's. (Older drafts and posts without a slot count for today.)"""
+    today = today or local_day()
+    yesterday = (dt.date.fromisoformat(today) - dt.timedelta(days=1)).isoformat()
+    return yesterday if post.get("slot") and post.get("local_day") == yesterday else today
+
+
+def last_post_at():
+    """When anything last went out, whichever day it counts for."""
+    return max((dt.datetime.fromisoformat(p["at"]) for p in published_log() if p.get("at")), default=None)
+
+
 def latest():
     return json.loads(LATEST.read_text()) if LATEST.exists() else {}
 
@@ -299,9 +313,9 @@ def due(now=None, wanted=None, manual=False, force=False, auto_publish=True):
 
     if len(today) >= s["max_per_day"] and not force:
         return None, None, f"already {len(today)} posts today (max {s['max_per_day']})"
-    if today and not force:
-        gap = now - max(dt.datetime.fromisoformat(p["at"]) for p in today if p.get("at")) \
-            if any(p.get("at") for p in today) else dt.timedelta(days=1)
+    last_at = last_post_at()
+    if last_at and not force:
+        gap = now - last_at
         if gap < dt.timedelta(minutes=s["min_gap_minutes"]):
             return None, None, (f"last post was {int(gap.total_seconds() // 60)} min ago; "
                                 f"waiting for the {s['min_gap_minutes']} min gap")

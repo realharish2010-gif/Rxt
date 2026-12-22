@@ -15,6 +15,8 @@ non-followers, profile link taps, interactions. Follows/unfollows need 100+ foll
 import datetime as dt
 import os
 
+import requests
+
 import learning  # Graph API helpers and error handling, shared with the older loop
 
 from . import content, store
@@ -165,7 +167,7 @@ def collect_posts(db, snaps, caps, budget):
 def collect_account(acct, budget):
     """Yesterday's account numbers (India time), once a day."""
     import slots
-    day = (dt.datetime.now(slots.tz()) - dt.timedelta(days=1)).date()
+    day = (store.now().astimezone(slots.tz()) - dt.timedelta(days=1)).date()
     key = day.isoformat()
     days = acct.setdefault("days", {})
     if key in days and days[key].get("complete"):
@@ -190,7 +192,7 @@ def collect_account(acct, budget):
     user = learning.graph_get(uid, fields="followers_count,media_count")
     rec["followers"] = user.get("followers_count")  # read today, stands for the end of yesterday
     rec["media_count"] = user.get("media_count")
-    for metric, brk in (("reach", "follow_type"), ("views", "follower_type")):
+    for metric, brk in (("reach", "follow_type"), ("views", "follow_type")):
         rows = ask(metric, metric=metric, breakdown=brk)
         if rows:
             res = (rows[0].get("total_value") or {})
@@ -257,6 +259,9 @@ def run():
             note = "Instagram is limiting API calls; collection paused for 6 hours. Instagram said: " + note
         elif e.permission:
             note = "Instagram refused the request (IG_TOKEN needs instagram_manage_insights). Instagram said: " + note
+        print("::warning::" + note)
+    except requests.RequestException as e:  # no answer at all (never print it: the address holds the token)
+        ok, note = False, f"Instagram could not be reached ({type(e).__name__}); the rest waits for the next run"
         print("::warning::" + note)
     finally:  # whatever was read before a stop is kept
         store.save(FILE, snaps)

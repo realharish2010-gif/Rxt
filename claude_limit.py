@@ -25,6 +25,8 @@ FALLBACK_HOURS = 6
 MONTHS = {m: i for i, m in enumerate(
     ("jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"), 1)}
 
+OLD_ZONES = {"Asia/Calcutta": "Asia/Kolkata"}  # GitHub's machines only know the new name
+
 HIT = re.compile(r"(hit|reached) your (\w+[- ]?\w*) limit|usage limit reached", re.I)
 RESET = re.compile(r"resets\s+(?:(?P<mon>[A-Za-z]{3})[a-z]*\.?\s+(?P<day>\d{1,2}),?\s+(?:at\s+)?)?"
                    r"(?P<h>\d{1,2})(?::(?P<m>\d{2}))?\s*(?P<ap>am|pm)?\s*(?:\((?P<tz>[^)]+)\))?", re.I)
@@ -57,7 +59,7 @@ def reset_time(text, now=None):
     if name.upper() not in ("UTC", "GMT"):
         try:
             from zoneinfo import ZoneInfo
-            zone = ZoneInfo(name)
+            zone = ZoneInfo(OLD_ZONES.get(name, name))
         except Exception:
             return None
     local_now = now.astimezone(zone)

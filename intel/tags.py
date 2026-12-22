@@ -1,8 +1,10 @@
 """Tags each post's creative choices with a fixed vocabulary, so results can be grouped: hook type,
 story structure, CTA type, topic cluster and objective. Gemini reads the hook, script and caption
 (stored in content.json) and must pick from the lists below; anything else is dropped.
-Batched (up to 20 posts a call) and tried at most twice per post. Tags are labelled as AI-made.
+Batched (up to 20 posts a call) and asked at most twice per post; a call
+that fails (Gemini busy or down) is not held against the posts. Tags are labelled as AI-made.
 """
+import datetime as dt
 import json
 
 from . import content, store
@@ -20,6 +22,9 @@ TAXONOMY = {
 }
 
 
+RETRY_HOURS = 6  # after a failed call, wait this long before asking again (this runs every hour)
+
+
 def settings():
     return {**TAXONOMY, **store.CFG.get("intel", {}).get("taxonomy", {})}
 
@@ -30,7 +35,7 @@ def run(ask=None):
     posts = db.get("posts", {})
     tax = settings()
     todo = {k: r for k, r in posts.items()
-            if any(not (r.get("tags") or {}).get(d) for d in tax) and r.get("tag_tries", 0) < 2
+            if any(not (r.get("tags") or {}).get(d) for d in tax) and r.get("tag_answers", 0) < 2
             and (r.get("hook") or r.get("caption") or r.get("on_screen"))}
     if not todo:
         return
@@ -39,13 +44,17 @@ def run(ask=None):
         if not os.environ.get("GEMINI_API_KEY"):
             print("GEMINI_API_KEY not set: posts stay untagged for now")
             return
+        last = store.load("freshness.json").get("sources", {}).get("tagging", {})
+        if last.get("error") and last.get("last_try") and \
+                store.now() - dt.datetime.fromisoformat(last["last_try"]) < dt.timedelta(hours=RETRY_HOURS):
+            print(f"Tagging failed at {last['last_try']}; trying again {RETRY_HOURS} hours after that")
+            return
         import main
         ask = main.gemini_json
     keys = list(todo)[:20]
     items = {}
     for k in keys:
         r = todo[k]
-        r["tag_tries"] = r.get("tag_tries", 0) + 1
         items[k] = {"format": r.get("format"), "genre": r.get("genre"), "hook": r.get("hook"),
                     "script": (r.get("on_screen") or r.get("voiceover") or [])[:30],
                     "cta": r.get("cta"), "caption": (r.get("caption") or "")[:600]}
@@ -63,6 +72,8 @@ Return ONLY JSON: {{"<post id>": {{{", ".join(f'"{d}": "..."' for d in tax)}}}}}
         store.mark("tagging", False, str(e))
         store.save(content.FILE, db)
         return
+    for k in items:  # only an answer counts as a try
+        posts[k]["tag_answers"] = posts[k].get("tag_answers", 0) + 1
     n = 0
     for k, t in (got or {}).items():
         if k not in posts or not isinstance(t, dict):

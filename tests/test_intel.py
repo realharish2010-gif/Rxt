@@ -40,6 +40,8 @@ class FakeGraph:
                 raise learning.GraphError({"message": f"metric {bad[0]} not supported", "code": 100})
             return {"data": [{"name": m, "values": [{"value": 10}]} for m in ms]}
         if path.endswith("/insights"):
+            if p.get("breakdown") not in (None, "follow_type"):  # the only account split the bot may ask for
+                raise learning.GraphError({"message": f"breakdown {p['breakdown']} not supported", "code": 100})
             return {"data": [{"name": p["metric"].split(",")[0], "total_value": {"value": 50, "breakdowns": [
                 {"results": [{"dimension_values": ["FOLLOWER"], "value": 5}, {"dimension_values": ["NON_FOLLOWER"], "value": 45}]}]}}]}
         return {"followers_count": 7, "media_count": 60}
@@ -110,6 +112,7 @@ class IntelTest(unittest.TestCase):
         day = store.load(collect.ACCOUNT)["days"]["2026-12-12"]
         self.assertEqual(day["followers"], 7)
         self.assertEqual(day["reach_non_follower"], 45)
+        self.assertEqual(day["views_non_follower"], 45)
         self.assertIn("100+ followers", day["status"]["follows"])
 
     def test_shrinkage_and_confidence(self):

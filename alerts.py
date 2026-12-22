@@ -51,6 +51,8 @@ HINTS = {
                             "after 30 days, or the run that made it failed).",
     "Save posted state": "The post went out, but saving that fact failed. The next run might post "
                          "the same slot again; check Instagram.",
+    "Collect, tag and analyse": "Reading the Instagram numbers or rebuilding the analysis broke. Posting is not "
+                               "affected; the learning works from older numbers until a run succeeds.",
     "Write the recap": "The weekly recap could not be written (Instagram or GitHub API).",
     "Commit the recap": "The recap was written but could not be saved to the repo.",
 }

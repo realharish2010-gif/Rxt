@@ -301,6 +301,9 @@ def sync(classify=None):
         else:
             status = f"Instagram API error: {e}"
         print("::warning::" + status)
+    except requests.RequestException as e:  # no answer at all (never print it: the address holds the token)
+        status = f"Instagram could not be reached ({type(e).__name__}); what is missing is measured on the next run"
+        print("::warning::" + status)
 
     if classify:
         tag_missing(store, classify)
@@ -359,11 +362,10 @@ def tag_missing(store, classify):
     """Posts made before tagging existed (or posted by hand) get tagged from their caption."""
     s = settings()
     todo = {k: r for k, r in store.items()
-            if (any(not r.get(d) for d in DIMENSIONS) or not r.get("hook")) and r.get("tag_tries", 0) < 2}
+            if r.get("format") != "reel"  # nothing reads these labels on Reels (intel/tags.py labels them for the Reel loop)
+            and (any(not r.get(d) for d in DIMENSIONS) or not r.get("hook")) and r.get("tag_answers", 0) < 2}
     if not todo:
         return
-    for r in todo.values():
-        r["tag_tries"] = r.get("tag_tries", 0) + 1
     options = "\n".join(f"- {d}: one of {s[key]}" for d, key in DIMENSIONS.items())
     posts = {k: {"topic": r.get("topic"), "caption": r.get("caption")} for k, r in todo.items()}
     prompt = f"""Classify these Instagram carousel posts. For each post id return:
@@ -377,6 +379,8 @@ Return ONLY JSON: {{"<post id>": {{"content_type": "...", "hook_style": "...", "
     except Exception as e:
         print("Could not tag old posts:", e)
         return
+    for r in todo.values():  # only an answer counts as a try, not a call that failed
+        r["tag_answers"] = r.get("tag_answers", 0) + 1
     for k, t in (tags or {}).items():
         if k not in store or not isinstance(t, dict):
             continue
