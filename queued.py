@@ -134,6 +134,13 @@ def prune(local_day):
     that are no longer in the queue. Only touches queue/media/."""
     if not MEDIA.exists():
         return
+    try:  # an unreadable list says nothing about which files are still needed, so keep them all
+        readable = isinstance(json.loads(QUEUE.read_text()), list)
+    except (OSError, ValueError):
+        readable = False
+    if not readable:
+        print("::warning::queue/queue.json is missing or not valid, so no uploaded files are removed")
+        return
     items = {it["id"]: it for it in load() if it.get("id")}
     cutoff = (dt.date.fromisoformat(local_day) - dt.timedelta(days=KEEP_MEDIA_DAYS)).isoformat()
     for d in MEDIA.iterdir():

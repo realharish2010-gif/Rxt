@@ -8,6 +8,8 @@ posts/**/bg/
 posts/**/stills/
 reel3d/samples/**/stills/
 posts/**/review/
+posts/**/test/
+posts/**/check/
 reel3d/samples/**/review/
 
 # written in the working folder by a test render

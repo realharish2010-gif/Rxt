@@ -380,7 +380,7 @@ const routes = {
       const config = await fileAt(env, "config.json", head, {});
       const entry = { day: now.toISOString().slice(0, 10), folder: latest.folder || latest.day, topic: latest.topic, template: latest.template ?? null };
       for (const k of LOG_TAGS) if (latest[k]) entry[k] = latest[k];
-      Object.assign(entry, { local_day: localToday(config.schedule), media_id: null, forced: false, by_hand: true,
+      Object.assign(entry, { local_day: ownDay(latest, config.schedule), media_id: null, forced: false, by_hand: true,
         ...(latest.run_id ? { run_id: String(latest.run_id) } : {}), at: now.toISOString().replace(/\.\d+Z$/, "+00:00") });
       topic = latest.topic;
       const marked = { ...latest, posted: true, posted_by_hand: { at: entry.at, by: session.name || session.email || session.github || "" } };
@@ -1089,6 +1089,14 @@ function localToday(schedule) {
   return new Date(Date.now() + off * 60e3).toISOString().slice(0, 10);
 }
 
+// The day a draft counts for once it is posted: yesterday when it was made for a slot of yesterday
+// (put up after midnight), so it never uses up today's slot. Same rule as own_day in slots.py.
+function ownDay(post, schedule) {
+  const today = localToday(schedule);
+  const yesterday = new Date(Date.parse(today) - 864e5).toISOString().slice(0, 10);
+  return post.slot && post.local_day === yesterday ? yesterday : today;
+}
+
 // One waiting post per slot per day, so the calendar never has to choose between two of ours.
 function clash(q, item) {
   const other = q.items.find((x) => x.id !== item.id && !(x.used || q.used[x.id]) && x.slot === item.slot && x.not_before === item.not_before);
@@ -1185,12 +1193,11 @@ async function facebookNumbers(env, published) {
   const out = { enabled: true, reels: [], errors: [] };
   await Promise.all(posts.map(async (p) => {
     const id = String(p.crossposts.facebook.id);
-    const row = { id, topic: p.hook || p.topic || "", posted_at: p.at || null, metrics: {}, link: null };
+    const row = { id, topic: p.hook || p.topic || "", posted_at: p.at || null, metrics: {},
+      // built here, not asked for: a second call per Reel would pass Cloudflare's limit of 50 calls a request
+      link: /^\d+$/.test(id) ? `https://www.facebook.com/reel/${id}` : null };
     try {
-      const [ins, info] = await Promise.all([
-        get(`${id}/video_insights`, { metric: FB_METRICS.join(",") }),
-        get(id, { fields: "permalink_url" }).catch(() => ({})),
-      ]);
+      const ins = await get(`${id}/video_insights`, { metric: FB_METRICS.join(",") });
       for (const m of ins.data || []) {
         const v = (m.values || [])[0]?.value;
         if (m.name === "post_video_social_actions" && v && typeof v === "object") {
@@ -1202,7 +1209,6 @@ async function facebookNumbers(env, published) {
           row.metrics[{ blue_reels_play_count: "plays", post_impressions_unique: "reach", post_video_avg_time_watched: "avg_watch_ms" }[m.name] || m.name] = v;
         }
       }
-      if (info.permalink_url) row.link = info.permalink_url.startsWith("http") ? info.permalink_url : `https://www.facebook.com${info.permalink_url}`;
     } catch (e) {
       row.error = e.message;
       out.errors.push(e.message);

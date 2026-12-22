@@ -1,0 +1,25 @@
+name: Tests
+# Runs the bot's own tests on every pull request and every code change on main. Reads the code only:
+# no secrets, no Instagram, no AI calls, and nothing here can post or change the repo.
+on:
+  pull_request:
+  push:
+    branches: [main]
+    paths: ["**.py", "config.json", ".github/workflows/**"]
+permissions:
+  contents: read
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q requests numpy pillow
+      - name: Python tests
+        run: python -m unittest discover -s tests

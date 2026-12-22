@@ -245,6 +245,7 @@ def total_score(f):
     return round(num / den, 1) if den else None
 
 
+WEB_RETRY_HOURS = 12  # when the web part failed, look again this soon instead of in every_hours (3 days)
 IDEAS_RETRY_HOURS = 6  # a failed Reel ideas step is retried this often (fix 13)
 
 
@@ -253,8 +254,9 @@ def refresh(force=False):
     cat = store.load(FORMATS)
     fmts = cat.setdefault("formats", {})
     last = cat.get("researched_at")
-    if not force and last and store.now() - dt.datetime.fromisoformat(last) < dt.timedelta(hours=s["every_hours"]):
-        print(f"Trend research is fresh (last {last}); next in {s['every_hours']} h")
+    every = min(WEB_RETRY_HOURS, s["every_hours"]) if cat.get("web_failed") else s["every_hours"]
+    if not force and last and store.now() - dt.datetime.fromisoformat(last) < dt.timedelta(hours=every):
+        print(f"Trend research is fresh (last {last}); next in {every} h")
         opp = store.load(OPPS)
         if opp.get("generated_for") != last:  # the ideas step failed last time: retry only that
             # Harish (2026-12-19, fix 13): at most once every 6 hours, not one AI call every hour
@@ -324,8 +326,10 @@ def refresh(force=False):
             else:
                 f["evidence"].append(ev)
         cat["sources_last_run"] = sources[:20]
+        cat.pop("web_failed", None)
     except Exception as e:
         errors.append(f"Web research: {e}")
+        cat["web_failed"] = today
     # score + lifecycle
     live = [f for f in fmts.values() if f["evidence"]]
     pred = {}

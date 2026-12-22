@@ -99,7 +99,7 @@ def style_of(folder):
 # Scene code comes from style skills (anyone with style access can add one) and from Claude, so it
 # runs without the job's credentials: no GitHub, Claude, Gemini or Instagram tokens.
 SECRET_ENV = ("GH_TOKEN", "GITHUB_TOKEN", "CLAUDE_CODE_OAUTH_TOKEN", "ANTHROPIC_API_KEY", "GEMINI_API_KEY",
-              "IG_TOKEN", "IG_USER_ID", "PEXELS_API_KEY", "PIXABAY_API_KEY", "ACTIONS_RUNTIME_TOKEN",
+              "IG_TOKEN", "IG_USER_ID", "PEXELS_API_KEY", "PIXABAY_API_KEY", "MUSIC_KEY", "ACTIONS_RUNTIME_TOKEN",
               "ACTIONS_ID_TOKEN_REQUEST_TOKEN", "ACTIONS_ID_TOKEN_REQUEST_URL")
 
 
@@ -495,13 +495,11 @@ Do not render the full video and do not change any file outside {rel}/."""
         cmd += ["--effort", s["claude_effort"]]
     ensure_blender()  # before the clock starts on Claude
     t0 = time.time()
-    try:
-        env = {k: v for k, v in os.environ.items() if k not in ("GH_TOKEN", "GITHUB_TOKEN")}
-        # a Blender preview takes minutes (about 30-60 s a frame), past Claude Code's usual 2-minute command limit
-        env.update(BASH_DEFAULT_TIMEOUT_MS="900000", BASH_MAX_TIMEOUT_MS="1800000")
-        r = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, env=env,
-                           timeout=(minutes or s.get("claude_minutes", 35)) * 60)
-    except subprocess.TimeoutExpired:
+    env = {k: v for k, v in os.environ.items() if k not in ("GH_TOKEN", "GITHUB_TOKEN")}
+    # a Blender preview takes minutes (about 30-60 s a frame), past Claude Code's usual 2-minute command limit
+    env.update(BASH_DEFAULT_TIMEOUT_MS="900000", BASH_MAX_TIMEOUT_MS="1800000")
+    r = reels3d.run_claude(cmd, env, (minutes or s.get("claude_minutes", 35)) * 60, model)
+    if r is None:
         print("::warning::Claude ran out of time directing the Blender Reel")
         return None
     print(f"Claude directed the Blender Reel in {time.time() - t0:.0f}s (exit {r.returncode})")
