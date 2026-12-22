@@ -2691,6 +2691,9 @@
     // A slot as the bot reads it, so two plans can be compared (a Reel's content type, say, changes nothing).
     const same = (a, b) => { const key = (x) => (!x ? "off" : [x.format, x.format === "reel" ? "" : x.type, x.format === "carousel" ? "" : `${x.genre || ""}/${x.style || ""}`].join("|")); return key(a) === key(b); };
 
+    // A calendar cell: what it makes, and under it the genre, style or type if one is picked.
+    const cell = (x) => { if (!x) return "Off"; const [what, ...more] = short(x).split(" · "); return `<b>${esc(what)}</b>${more.length ? `<small>${esc(more.join(" · "))}</small>` : ""}`; };
+
     function week(plan, start) {
       let any = false;
       const rows = Array.from({ length: 14 }, (_, i) => addDays(day0, i)).map((day) => {
@@ -2700,7 +2703,7 @@
           if (gone) return `<td><span class="q-free muted">${posted.has(n) ? "Posted" : saved[n] ? "Closed" : "Off"}</span></td>`;
           const diff = !same(saved[n], next[n]);
           any = any || diff;
-          return `<td><span class="q-free is-${kindOf(next[n])}${next[n] ? "" : " q-off"}${diff ? " is-new" : ""}">${esc(next[n] ? short(next[n], n) : "Off")}</span></td>`;
+          return `<td><span class="q-free is-${kindOf(next[n])}${next[n] ? "" : " q-off"}${diff ? " is-new" : ""}">${cell(next[n])}</span></td>`;
         }).join("");
         return `<tr><th scope="row">${esc(weekday(day))} <span class="muted">${esc(day === day0 ? "today" : fmtDate(`${day}T06:30:00Z`, false))}</span></th>${cells}</tr>`;
       }).join("");
