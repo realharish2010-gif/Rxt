@@ -159,7 +159,7 @@
   window.__calls = [];
   var real = window.fetch && window.fetch.bind(window);
   window.fetch = function (url, opts) {
-    var u = new URL(String(url), location.href);
+    var u = new URL(String(url), document.baseURI);
     if (u.pathname.indexOf("/api/") < 0) return real(url, opts);
     var path = u.pathname.slice(u.pathname.indexOf("/api/")), method = (opts && opts.method) || "GET";
     window.__calls.push(method + " " + path + u.search);

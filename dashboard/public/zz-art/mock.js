@@ -159,7 +159,7 @@
   window.__calls = [];
   var real = window.fetch && window.fetch.bind(window);
   window.fetch = function (url, opts) {
-    var u = new URL(String(url), location.href);
+    var u = new URL(String(url), document.baseURI);
     if (u.pathname.indexOf("/api/") < 0) return real(url, opts);
     var path = u.pathname.slice(u.pathname.indexOf("/api/")), method = (opts && opts.method) || "GET";
     window.__calls.push(method + " " + path + u.search);
@@ -175,4 +175,5 @@
   };
   if (!/^#\//.test(location.hash) && !(Q.has("landing") || window.__LAND)) { var h0 = "#/" + (window.__R !== undefined ? window.__R : (Q.get("r") || "")); try { history.replaceState(null, "", location.search + h0); } catch (e) { location.hash = h0; } }
   if ((Q.has("landing") || window.__LAND)) { GET["/api/me"] = function () { return null; }; try { localStorage.removeItem("rxt-me"); } catch (e) {} }
+  try { localStorage.setItem("rxt-me", JSON.stringify(me)); } catch (e) {}   // open on the signed-in pages
 })();
