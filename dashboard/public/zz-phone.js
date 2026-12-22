@@ -8,6 +8,15 @@
   document.body.appendChild(pre);
   log("webgl2 " + !!gl2 + " " + (dbg ? gl2.getParameter(dbg.UNMASKED_RENDERER_WEBGL) : "") + " mem " + navigator.deviceMemory);
   try { sessionStorage.removeItem("rxt-loaded"); if (q.get("noload")) sessionStorage.setItem("rxt-loaded", "1"); } catch (e) {}
+  if (mode === "look") {   // the whole page, a screen at a time
+    try { sessionStorage.setItem("rxt-loaded", "1"); } catch (e) {}
+    var cols = Math.floor(1440 / (w + 4)), N = +(q.get("n") || cols * 3), from = +(q.get("from") || 0), fs = []; pre.remove();
+    for (var i = 0; i < N; i++) { var e = document.createElement("iframe"); e.setAttribute("inert", ""); e.style.cssText = "position:absolute;border:0;left:" + (i % cols) * (w + 4) + "px;top:" + Math.floor(i / cols) * (h + 4) + "px;width:" + w + "px;height:" + h + "px"; e.src = "/"; document.body.appendChild(e); fs.push(e); await wait(250); }
+    await wait(4000);
+    fs.forEach(function (e, i) { var D = e.contentDocument, st = D.createElement("style"); st.textContent = "html{scrollbar-width:none!important;scroll-behavior:auto!important}"; D.head.appendChild(st); D.documentElement.inert = true; });
+    for (var step = 1; step <= 6; step++) { fs.forEach(function (e, i) { e.contentWindow.scrollTo(0, (from + i) * (h - 70) * step / 6); }); await wait(350); }
+    await wait(1500); document.title = "ready"; return;
+  }
   var f = document.createElement("iframe"); f.style.cssText = "position:absolute;left:" + (mode === "live" ? 0 : -3000) + "px;top:0;border:0;width:" + w + "px;height:" + h + "px";
   if (mode !== "live") f.style.left = (1440 - w) + "px";
   f.setAttribute("aria-hidden","true"); document.body.appendChild(f); var t0 = performance.now(); f.src = "/" + (q.get("q") || "");
@@ -21,7 +30,7 @@
   var st = D.createElement("style"); st.textContent = "html{scrollbar-width:none!important}"; D.head.appendChild(st); D.documentElement.inert = true;
   ["warn", "error"].forEach(function (m) { W.console[m] = function () { log("!" + m + " " + Array.from(arguments).map(function (x) { return x && x.stack || x; }).join(" ")); }; }); W.addEventListener("error", function (e) { log("!err " + (e.message || (e.target && e.target.src))); }, true);
   function grab(i, label) { return new Promise(function (r) { setTimeout(function () { W.requestAnimationFrame(function () {
-    var x = (i % per) * (w * K + 6), y = Math.floor(i / per) * (h * K + 22) + 12, br = box.getBoundingClientRect(), ir = im.getBoundingClientRect(), io = +W.getComputedStyle(im).opacity, co = +W.getComputedStyle(cv).opacity;
+    var x = (i % per) * (w * K + 6), y = Math.floor(i / per) * (h * K + 22) + 12, br = cv.getBoundingClientRect(), ir = im.getBoundingClientRect(), io = +W.getComputedStyle(im).opacity, co = +W.getComputedStyle(cv).opacity;
     g.fillStyle = "#cfd6cb"; g.fillRect(x, y, w * K, h * K); g.save(); g.beginPath(); g.rect(x, y, w * K, h * K); g.clip();
     var H1 = D.querySelector(".hero h1").getBoundingClientRect(), text = D.querySelectorAll(".chapter h1,.chapter h2,.chapter p,.chapter li,.chapter .btn,.rx-label"); g.fillStyle = "rgba(0,0,0,.12)";
     text.forEach(function (e) { var b = e.getBoundingClientRect(); if (b.bottom > 0 && b.top < h) g.fillRect(x + b.left * K, y + b.top * K, b.width * K, b.height * K); });
