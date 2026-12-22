@@ -173,6 +173,6 @@
       }, LAT);
     });
   };
-  if (!/^#\//.test(location.hash) && !(Q.has("landing") || window.__LAND)) history.replaceState(null, "", location.search + "#/" + (window.__R !== undefined ? window.__R : (Q.get("r") || "")));
+  if (!/^#\//.test(location.hash) && !(Q.has("landing") || window.__LAND)) { var h0 = "#/" + (window.__R !== undefined ? window.__R : (Q.get("r") || "")); try { history.replaceState(null, "", location.search + h0); } catch (e) { location.hash = h0; } }
   if ((Q.has("landing") || window.__LAND)) { GET["/api/me"] = function () { return null; }; try { localStorage.removeItem("rxt-me"); } catch (e) {} }
 })();

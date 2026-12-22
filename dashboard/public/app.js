@@ -53,7 +53,7 @@
   // The activity log is left out: it names people, and it is only useful fresh.
   const KEEP = /^\/api\/(overview|posts|queue|slots|genres|music|styles|alerts|runs|docs|doc|intel|live|facebook)\b/;
   const disk = {
-    on: "caches" in window && window.isSecureContext,
+    on: (() => { try { return window.isSecureContext && !!window.caches; } catch { return false; } })(),   // a locked-down browser may refuse even to be asked
     box: null,
     open() { return (this.box = this.box || caches.open("rxt-data-v1")); },
     async get(path) {
@@ -178,7 +178,7 @@
   const thumbs = (() => {
     const WIDTH = 440, mem = new Map(), wait = [];
     let active = 0, box = null;
-    const able = "caches" in window && window.isSecureContext && "createImageBitmap" in window && "IntersectionObserver" in window;
+    const able = disk.on && "createImageBitmap" in window && "IntersectionObserver" in window;
     const io = able ? new IntersectionObserver((list) => {
       list.forEach((e) => { if (e.isIntersecting) { io.unobserve(e.target); wait.push(e.target); next(); } });
     }, { rootMargin: "500px 0px" }) : null;
