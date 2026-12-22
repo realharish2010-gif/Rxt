@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated_at": "2026-12-22T07:30:28+00:00",
+ "updated_at": "2026-12-22T08:38:36+00:00",
  "counts": {
   "reel": 18,
   "feed": 3
@@ -1283,21 +1283,22 @@
    "topic_cluster": null,
    "objective": null,
    "values": {
-    "1h": 1038
+    "1h": 1038,
+    "1d": 1091
    },
-   "latest_checkpoint": "1h",
+   "latest_checkpoint": "1d",
    "latest": {
-    "views": 1038,
-    "reach": 842,
-    "likes": 10,
+    "views": 1091,
+    "reach": 878,
+    "likes": 11,
     "comments": 0,
     "saved": 0,
     "shares": 4,
-    "ig_reels_avg_watch_time": 12206,
-    "total_interactions": 14,
-    "ig_reels_video_view_total_time": 10253516,
+    "ig_reels_avg_watch_time": 11898,
+    "total_interactions": 15,
+    "ig_reels_video_view_total_time": 10518056,
     "reposts": 0,
-    "reels_skip_rate": 32.5
+    "reels_skip_rate": 33.8
    },
    "latest_status": {
     "views": "measured",
@@ -1313,12 +1314,12 @@
     "reels_skip_rate": "measured"
    },
    "derived": {
-    "engagement_rate": 0.0166,
+    "engagement_rate": 0.0171,
     "saves_per_1k_reach": 0.0,
-    "shares_per_1k_reach": 4.8,
-    "watch_through": 0.509,
-    "hook_hold": 0.675,
-    "views_per_viewer": 1.23
+    "shares_per_1k_reach": 4.6,
+    "watch_through": 0.496,
+    "hook_hold": 0.662,
+    "views_per_viewer": 1.24
    },
    "legacy": false,
    "lift": {},
@@ -1621,5 +1622,5 @@
    "audience demographics (under 100 followers)"
   ]
  },
- "updated": "2026-12-22T07:30:28+00:00"
+ "updated": "2026-12-22T08:38:36+00:00"
 }
