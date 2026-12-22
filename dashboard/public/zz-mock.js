@@ -120,7 +120,7 @@
   var GET = {
     "/api/config": function () { return { devLogin: true }; }, "/api/me": function () { return me; },
     "/api/overview": function () { return { slotPlan: slotPlan, reelStyle: { id: state.def, name: "Cinematic Real", engine: "blender", rotate: state.rotate }, crosspost: state.xp, queue: queueItems.filter(function (x) { return !x.used; }),
-      alerts: alerts.open, schedule: schedule, reels: reels, brand: "RXT Financial Health Clinic", handle: "@rxt.sample", published: published, latest: latest, autoPublish: state.auto, reelModel: state.model, runs: runs, liveEnabled: true, repo: "sample/rxt", branch: "main" }; },
+      alerts: alerts.open, schedule: schedule, reels: reels, brand: "RXT Financial Health Clinic", handle: "@rxt.sample", published: published, latest: latest, autoPublish: state.auto, reelModel: state.model, runs: runs, liveEnabled: true, repo: "realharish2010-gif/rxt", branch: "main" }; },
     "/api/posts": function () { return { published: published, latest: latest, history: [], insights: insights, folders: folders, rawBase: RAW }; },
     "/api/live": function () { return { enabled: true, account: { followers_count: 1294 }, posts: {} }; },
     "/api/docs": function () { return { weekly: [dayAgo(1) + ".md", dayAgo(8) + ".md", dayAgo(15) + ".md"] }; },

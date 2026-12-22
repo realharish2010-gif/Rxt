@@ -1,5 +1,9 @@
 // RXT Marketing dashboard: a small single-page app with no build step.
 // All data comes from /api/*, which signs requests to GitHub on the server.
+//
+// How a page shows: a page you have opened before is drawn at once from the last answer (kept in memory and on
+// this device), then checked against the server and redrawn in place only if something changed. Saves redraw the
+// page where you are instead of reloading it. Signing out wipes everything kept on the device.
 (function () {
   "use strict";
 
@@ -14,18 +18,24 @@
   }
 
   async function api(path, opts = {}) {
-    const r = await fetch(path, {
-      method: opts.method || "GET",
-      headers: opts.body ? { "Content-Type": "application/json" } : {},
-      body: opts.body ? JSON.stringify(opts.body) : undefined,
-      credentials: "same-origin",
-    });
-    let data = null;
-    try { data = await r.json(); } catch { /* empty */ }
+    let r;
+    try {
+      r = await fetch(path, {
+        method: opts.method || "GET",
+        headers: opts.body ? { "Content-Type": "application/json" } : {},
+        body: opts.body ? JSON.stringify(opts.body) : undefined,
+        credentials: "same-origin",
+      });
+    } catch {
+      const err = new Error(navigator.onLine === false ? "You are offline. Check your connection and try again." : "Could not reach the dashboard's server. Try again in a moment.");
+      err.offline = true;
+      throw err;
+    }
+    let data = null, text = "";
+    try { text = await r.text(); data = JSON.parse(text); } catch { /* empty */ }
     if (r.status === 401 && !opts.allow401) {
       // The 12-hour session ran out: go back to the sign-in sheet and return to this page afterwards.
-      state.me = null;
-      bust();
+      signedOut();
       showSignIn("Your session ended. Please sign in again.");
       throw new Error("please sign in");
     }
@@ -35,31 +45,85 @@
       err.data = data;
       throw err;
     }
+    if (opts.keepText) return { data, text };
     return data;
+  }
+
+  // ---- answers kept between visits
+  // The activity log is left out: it names people, and it is only useful fresh.
+  const KEEP = /^\/api\/(overview|posts|queue|slots|genres|music|styles|alerts|runs|docs|doc|intel|live|facebook)\b/;
+  const disk = {
+    on: "caches" in window && window.isSecureContext,
+    box: null,
+    open() { return (this.box = this.box || caches.open("rxt-data-v1")); },
+    async get(path) {
+      if (!this.on) return null;
+      try {
+        const r = await (await this.open()).match(`/_kept${path}`);
+        if (!r) return null;
+        const text = await r.text();
+        return { data: JSON.parse(text), text, saved: Number(r.headers.get("x-saved")) || 0 };
+      } catch { return null; }
+    },
+    put(path, text) {
+      if (!this.on || !KEEP.test(path)) return;
+      this.open().then((c) => c.put(`/_kept${path}`, new Response(text, { headers: { "Content-Type": "application/json", "x-saved": String(Date.now()) } }))).catch(() => {});
+    },
+    wipe() {
+      this.box = null;
+      if (this.on) { caches.delete("rxt-data-v1").catch(() => {}); caches.delete("rxt-thumbs-v1").catch(() => {}); }
+    },
+  };
+
+  let drawing = false;           // true while a page opens: older answers are fine, they are checked right after
+  let toCheck = new Set();       // what the page drew from older answers
+  const flying = new Map();      // one request per path at a time
+
+  function fresh(path) {
+    if (flying.has(path)) return flying.get(path);
+    const p = api(path, { keepText: true }).then(({ data, text }) => {
+      if (flying.get(path) === p) { state.cache[path] = { at: Date.now(), data, text }; disk.put(path, text); }
+      return data;
+    }).finally(() => { if (flying.get(path) === p) flying.delete(path); });
+    flying.set(path, p);
+    return p;
   }
 
   async function cached(path, seconds = 30) {
-    const hit = state.cache[path];
-    if (hit && Date.now() - hit.at < seconds * 1000) return hit.data;
-    const data = await api(path);
-    state.cache[path] = { at: Date.now(), data };
-    return data;
+    let hit = state.cache[path];
+    if (!hit && drawing) {
+      const kept = await disk.get(path);
+      if (kept && !state.cache[path] && state.me) state.cache[path] = { at: 0, saved: kept.saved, data: kept.data, text: kept.text };
+      hit = state.cache[path];
+    }
+    if (hit && !hit.old) {
+      if (Date.now() - hit.at < seconds * 1000) return hit.data;
+      if (drawing) { toCheck.add(path); return hit.data; }
+    }
+    return fresh(path);
   }
 
-  function bust() { state.cache = {}; }
+  // After a save: every answer is out of date, and any request already on its way was asked too early.
+  function bust(paths) {
+    flying.clear();
+    (paths || Object.keys(state.cache)).forEach((k) => { if (state.cache[k]) state.cache[k].old = true; });
+  }
 
-  function toast(msg, ms = 3500) {
+  function toast(msg, ms = 3500, kind = "") {
     const t = $("#toast");
     t.textContent = msg;
+    t.className = `toast${kind ? " is-" + kind : ""}`;
     t.hidden = false;
     clearTimeout(toast.timer);
     toast.timer = setTimeout(() => { t.hidden = true; }, ms);
   }
+  const oops = (e, ms = 7000) => toast(e.message || String(e), ms, "bad");
 
   const nf = new Intl.NumberFormat("en-IN");
   const num = (v) => (v === null || v === undefined || Number.isNaN(v) ? "–" : nf.format(Math.round(v)));
   const num1 = (v) => (v === null || v === undefined || Number.isNaN(v) ? "–" : (Math.round(v * 10) / 10).toLocaleString("en-IN"));
   const cap = (s) => (s ? String(s).charAt(0).toUpperCase() + String(s).slice(1) : "");
+  const plural = (n, one, many = one + "s") => `${n} ${n === 1 ? one : many}`;
 
   // India time (or whatever config.schedule.utc_offset says).
   let offsetMin = 330;
@@ -91,6 +155,7 @@
     if (s < 86400) return `${Math.round(s / 3600)} h ago`;
     return `${Math.round(s / 86400)} d ago`;
   }
+  const spell = (min) => { const m = Math.max(1, Math.round(min)), h = Math.floor(m / 60); return h ? `${h} h${m % 60 ? ` ${m % 60} min` : ""}` : `${m} min`; };
   function dayLabel(day) {
     if (!day) return "";
     const today = localDay();
@@ -104,93 +169,216 @@
     state.timers.forEach(clearInterval);
     state.timers = [];
   }
+  // A repeating check that rests while the tab is in the background.
+  function every(ms, fn) { state.timers.push(setInterval(() => { if (!document.hidden) fn(); }, ms)); }
+
+  // ---------------------------------------------------------------- pictures
+  // Post pictures are full-size (1080 px, a few hundred KB each). Grids show a small copy made on this device the
+  // first time a picture is seen and kept for the next visits, so scrolling stays light on a phone.
+  const thumbs = (() => {
+    const WIDTH = 440, mem = new Map(), wait = [];
+    let active = 0, box = null;
+    const able = "caches" in window && window.isSecureContext && "createImageBitmap" in window && "IntersectionObserver" in window;
+    const io = able ? new IntersectionObserver((list) => {
+      list.forEach((e) => { if (e.isIntersecting) { io.unobserve(e.target); wait.push(e.target); next(); } });
+    }, { rootMargin: "500px 0px" }) : null;
+    const shown = (el) => { if (el.complete) el.classList.add("in"); else el.addEventListener("load", () => el.classList.add("in"), { once: true }); };
+    function next() {
+      while (active < 4 && wait.length) {
+        const el = wait.shift();
+        if (!el.isConnected) continue;
+        active++;
+        make(el).finally(() => { active--; next(); });
+      }
+    }
+    async function make(el) {
+      const url = el.dataset.thumb;
+      const put = (src) => { el.removeAttribute("data-thumb"); el.src = src; shown(el); };
+      if (mem.has(url)) return put(mem.get(url));
+      try {
+        box = box || await caches.open("rxt-thumbs-v1");
+        let blob = null;
+        const hit = await box.match(url);
+        if (hit) blob = await hit.blob();
+        else {
+          const r = await fetch(url);
+          if (!r.ok) throw new Error(String(r.status));
+          const full = await r.blob();
+          const bmp = await createImageBitmap(full, { resizeWidth: WIDTH, resizeQuality: "medium" });
+          const c = document.createElement("canvas");
+          c.width = bmp.width; c.height = bmp.height;
+          c.getContext("2d").drawImage(bmp, 0, 0);
+          bmp.close();
+          blob = await new Promise((ok, no) => c.toBlob((b) => (b ? ok(b) : no(new Error("no copy"))), "image/webp", 0.82));
+          box.put(url, new Response(blob, { headers: { "Content-Type": blob.type } })).catch(() => {});
+        }
+        const src = URL.createObjectURL(blob);
+        mem.set(url, src);
+        put(src);
+      } catch { put(url); }   // anything unusual: just show the picture itself
+    }
+    return {
+      img(url, alt = "") {
+        if (!url) return "";
+        if (mem.has(url)) return `<img class="in" src="${esc(mem.get(url))}" alt="${esc(alt)}" decoding="async">`;
+        return able ? `<img data-thumb="${esc(url)}" alt="${esc(alt)}" decoding="async">` : `<img class="in" src="${esc(url)}" alt="${esc(alt)}" loading="lazy" decoding="async">`;
+      },
+      watch(root = page) { if (io) root.querySelectorAll("img[data-thumb]").forEach((el) => io.observe(el)); },
+      clear() { mem.forEach((u) => URL.revokeObjectURL(u)); mem.clear(); box = null; },
+    };
+  })();
 
   // ---------------------------------------------------------------- tooltip
+  // Mouse: follows the pointer. Touch and keyboard: opens beside the thing you tapped or reached with Tab.
 
   const tip = $("#tooltip");
-  function showTip(html, ev) {
-    tip.innerHTML = html;
-    tip.hidden = false;
-    moveTip(ev);
+  function placeTip(x, y) {
+    const gap = 14, r = tip.getBoundingClientRect();
+    if (x + gap + r.width > window.innerWidth - 8) x = x - r.width - gap; else x += gap;
+    if (y + gap + r.height > window.innerHeight - 8) y = y - r.height - gap; else y += gap;
+    tip.style.transform = `translate(${Math.max(8, x)}px, ${Math.max(8, y)}px)`;
   }
-  function moveTip(ev) {
-    const pad = 14;
-    let x = ev.clientX + pad;
-    let y = ev.clientY + pad;
-    const r = tip.getBoundingClientRect();
-    if (x + r.width > window.innerWidth - 8) x = ev.clientX - r.width - pad;
-    if (y + r.height > window.innerHeight - 8) y = ev.clientY - r.height - pad;
-    tip.style.left = `${Math.max(8, x)}px`;
-    tip.style.top = `${Math.max(8, y)}px`;
-  }
+  function showTip(html, x, y) { tip.innerHTML = html; tip.hidden = false; placeTip(x, y); }
   function hideTip() { tip.hidden = true; }
+  const tipFor = (t) => (t instanceof Element ? t.closest("[data-tip]") : null);
   document.addEventListener("pointerover", (ev) => {
-    const el = ev.target.closest("[data-tip]");
-    if (el) showTip(el.getAttribute("data-tip"), ev);
+    const el = ev.pointerType === "mouse" && tipFor(ev.target);
+    if (el) showTip(el.getAttribute("data-tip"), ev.clientX, ev.clientY);
   });
-  document.addEventListener("pointermove", (ev) => { if (!tip.hidden) moveTip(ev); });
-  document.addEventListener("pointerout", (ev) => { if (ev.target.closest("[data-tip]")) hideTip(); });
+  document.addEventListener("pointermove", (ev) => { if (!tip.hidden && ev.pointerType === "mouse") placeTip(ev.clientX, ev.clientY); }, { passive: true });
+  document.addEventListener("pointerout", (ev) => { if (ev.pointerType === "mouse" && tipFor(ev.target)) hideTip(); });
+  const besideTip = (el) => { const r = el.getBoundingClientRect(); showTip(el.getAttribute("data-tip"), r.left + r.width / 2, r.bottom - 6); };
+  document.addEventListener("click", (ev) => {
+    if (ev.pointerType === "mouse") return;
+    const el = tipFor(ev.target);
+    if (el) besideTip(el); else hideTip();
+  });
+  document.addEventListener("focusin", (ev) => { const el = tipFor(ev.target); if (el && el.matches(":focus-visible")) besideTip(el); else if (el === null) hideTip(); });
+  window.addEventListener("scroll", () => { if (!tip.hidden) hideTip(); }, { passive: true });
 
   // ---------------------------------------------------------------- modal
 
-  let onModalClose = null;
+  let onModalClose = null, modalFrom = null, watcher = null;
   function openModal(html, onOpen, onClose) {
     if (!$("#modal").hidden) closeModal();
     onModalClose = onClose || null;
+    modalFrom = document.activeElement;
     $("#modal-body").innerHTML = html;
     $("#modal").hidden = false;
-    document.body.style.overflow = "hidden";
+    $(".modal-box").scrollTop = 0;
+    document.body.classList.add("modal-open");
+    $(".page").inert = true;   // Tab stays inside the box
+    if ("CloseWatcher" in window) {   // Android's Back closes the box instead of leaving the page
+      try { watcher = new CloseWatcher(); watcher.onclose = () => { watcher = null; closeModal(); }; } catch { watcher = null; }
+    }
     if (onOpen) onOpen($("#modal-body"));
-    $(".modal-close").focus();
+    thumbs.watch($("#modal-body"));
+    $(".modal-close").focus({ preventScroll: true });
   }
   function closeModal() {
+    if ($("#modal").hidden) return;
     const v = $("#modal-body video");
-    if (v) { v.pause(); if (v.src.startsWith("blob:")) URL.revokeObjectURL(v.src); }
+    if (v) { v.pause(); if (v.src.startsWith("blob:") && !v.dataset.keep) URL.revokeObjectURL(v.src); }
     $("#modal").hidden = true;
     $("#modal-body").innerHTML = "";
-    document.body.style.overflow = "";
+    document.body.classList.remove("modal-open");
+    $(".page").inert = false;
+    if (watcher) { const w = watcher; watcher = null; w.onclose = null; w.destroy(); }
+    if (modalFrom && modalFrom.isConnected) modalFrom.focus({ preventScroll: true });
+    modalFrom = null;
     const done = onModalClose;
     onModalClose = null;
     if (done) done();
+    if (redrawLater) setTimeout(redraw, 0);
   }
   $(".modal-close").addEventListener("click", closeModal);
-  $("#modal").addEventListener("click", (e) => { if (e.target.id === "modal") closeModal(); });
+  $("#modal").addEventListener("pointerdown", (e) => { if (e.target.id === "modal") closeModal(); });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("#modal").hidden) closeModal(); });
+  pullDown($(".modal-box"), closeModal, () => $(".modal-box").scrollTop <= 0 && window.matchMedia("(max-width: 700px)").matches);
 
-  function confirmBox({ title, body, ok = "Confirm", danger = false }) {
+  // Drag a bottom sheet down to close it.
+  function pullDown(box, close, ok) {
+    let y0 = null, dy = 0;
+    box.addEventListener("touchstart", (e) => { y0 = ok() && !e.target.closest("video, .strip, textarea, input, .caption") ? e.touches[0].clientY : null; dy = 0; }, { passive: true });
+    box.addEventListener("touchmove", (e) => {
+      if (y0 == null) return;
+      dy = e.touches[0].clientY - y0;
+      if (dy < 0) { y0 = null; dy = 0; box.style.transform = ""; return; }
+      box.style.transition = "none";
+      box.style.transform = `translateY(${dy}px)`;
+    }, { passive: true });
+    box.addEventListener("touchend", () => {
+      if (y0 == null) return;
+      box.style.transition = "";
+      box.style.transform = "";
+      if (dy > 110) close();
+      y0 = null;
+    });
+  }
+
+  function confirmBox({ title, body, ok = "Confirm", no = "Cancel", danger = false }) {
     return new Promise((resolve) => {
-      openModal(`<h2 id="modal-title">${esc(title)}</h2><div class="stack" style="gap:12px">${body}</div>
-        <div class="row" style="margin-top:18px;justify-content:flex-end">
-          <button class="btn btn-ghost" data-act="no">Cancel</button>
+      let yes = false;
+      openModal(`<h2 id="modal-title">${esc(title)}</h2><div class="stack ask">${body}</div>
+        <div class="row modal-acts">
+          <button class="btn btn-ghost" data-act="no">${esc(no)}</button>
           <button class="btn ${danger ? "btn-danger" : ""}" data-act="yes">${esc(ok)}</button></div>`, (el) => {
         el.querySelector('[data-act="no"]').onclick = () => closeModal();
-        el.querySelector('[data-act="yes"]').onclick = () => { resolve(true); closeModal(); };
-      }, () => resolve(false)); // Cancel, ×, Esc and a click outside all mean "no"
+        el.querySelector('[data-act="yes"]').onclick = () => { yes = true; closeModal(); };
+      }, () => resolve(yes)); // Cancel, ×, Esc, Back and a tap outside all mean "no"
     });
   }
 
   // ---------------------------------------------------------------- sign in
 
+  // Who was signed in last on this device (name and role only, to draw the desk at once). The server still checks
+  // every request: without a live session the first answer sends you to the sign-in sheet.
+  const ME_KEY = "rxt-me";
+  const remembered = () => { try { return JSON.parse(localStorage.getItem(ME_KEY) || "null"); } catch { return null; } };
+  function remember(me) {
+    const was = remembered();
+    if (was && (was.email || was.github) !== (me.email || me.github)) disk.wipe();
+    try { localStorage.setItem(ME_KEY, JSON.stringify(me)); } catch { /* private mode */ }
+  }
+  function signedOut() {
+    state.me = null;
+    state.cache = {};
+    flying.clear();
+    thumbs.clear();
+    disk.wipe();
+    try { localStorage.removeItem(ME_KEY); } catch { /* private mode */ }
+  }
+
   async function boot() {
-    try {
-      state.config = await api("/api/config");
-    } catch (e) {
-      state.config = {};
-    }
-    setupSignIn();
+    wireSignIn();
     const errMatch = /signin-error=([^&]+)/.exec(location.hash);
+    const known = errMatch ? null : remembered();
+    if (known) { state.me = known; startApp(); }
+    const [config, me] = await Promise.all([
+      api("/api/config").catch(() => ({})),
+      errMatch ? null : api("/api/me", { allow401: true }).catch((e) => (e.offline || e.status >= 500 ? { failed: e } : null)),
+    ]);
+    state.config = config || {};
+    setupSignIn();
     if (errMatch) {
       history.replaceState(null, "", "#top");
       showLanding();
       openSignIn(decodeURIComponent(errMatch[1]));
       return;
     }
-    try {
-      state.me = await api("/api/me", { allow401: true });
-      startApp();
-    } catch {
-      showLanding();
+    if (me && me.failed) {   // the server can't be reached: keep showing what is on the device
+      if (known) toast(`${me.failed.message} Showing what was here last time.`, 7000, "bad"); else showLanding();
+      return;
     }
+    if (!me) {
+      if (known && state.me) { signedOut(); showSignIn("Your session ended. Please sign in again."); } else if (!known) showLanding();
+      return;
+    }
+    const same = known && JSON.stringify(known) === JSON.stringify(me);
+    state.me = me;
+    remember(me);
+    if (!known) startApp();
+    else if (!same) { drawMe(); refresh(); }
   }
 
   // The landing page is the signed-out face of the site. Every link that needs data
@@ -200,11 +388,15 @@
   function showLanding() {
     clearTimers();
     closeModal();
-    document.body.classList.remove("app", "menu-open");
+    routeSeq++;
+    document.body.classList.remove("app");
     setMore(false);
+    document.documentElement.classList.remove("was-in");
     document.body.classList.add("landing");
-    document.documentElement.classList.add("landing-lock");
+    document.title = "RXT Marketing: Instagram on Autopilot";
     page.innerHTML = "";
+    lastRoute = "";
+    if (window.rxtLanding) window.rxtLanding();
     const h = location.hash;
     if (h.startsWith("#/") && h.length > 2) wanted = h;
   }
@@ -221,13 +413,9 @@
     $("#signin").hidden = true;
   }
 
-  function setupSignIn() {
-    const c = state.config || {};
-    $("#github-btn").hidden = !c.github;
-    $("#dev-btn").hidden = !c.devLogin;
-    $("#signin-setup").hidden = !!c.googleClientId || c.github || c.devLogin;
+  function wireSignIn() {
     $("#dev-btn").onclick = async () => {
-      try { state.me = await api("/api/auth/dev", { method: "POST", body: {} }); startApp(); } catch (e) { signInError(e.message); }
+      try { signedIn(await api("/api/auth/dev", { method: "POST", body: {} })); } catch (e) { signInError(e.message); }
     };
     $(".sheet-close").onclick = closeSignIn;
     $("#signin").addEventListener("click", (e) => { if (e.target.id === "signin") closeSignIn(); });
@@ -245,6 +433,14 @@
     });
   }
 
+  function setupSignIn() {
+    const c = state.config || {};
+    $("#github-btn").hidden = !c.github;
+    $("#dev-btn").hidden = !c.devLogin;
+    $("#signin-setup").hidden = !!c.googleClientId || c.github || c.devLogin;
+    if (!$("#signin").hidden) loadGoogle();
+  }
+
   function loadGoogle() {
     const c = state.config || {};
     if (!c.googleClientId || loadGoogle.loaded) return;
@@ -256,7 +452,7 @@
       google.accounts.id.initialize({ client_id: c.googleClientId, callback: onGoogle, ux_mode: "popup", auto_select: false });
       google.accounts.id.renderButton($("#google-btn"), { theme: "filled_black", size: "large", text: "signin_with", shape: "rectangular", width: 280 });
     };
-    s.onerror = () => signInError("Could not load Google sign-in. Check your connection and try again.");
+    s.onerror = () => { loadGoogle.loaded = false; signInError("Could not load Google sign-in. Check your connection and try again."); };
     document.head.appendChild(s);
   }
 
@@ -270,42 +466,50 @@
     $("#signin-error").hidden = false;
   }
 
+  function signedIn(me) {
+    state.me = me;
+    remember(me);
+    startApp();
+  }
+
   async function onGoogle(resp) {
     try {
-      state.me = await api("/api/auth/google", { method: "POST", body: { credential: resp.credential }, allow401: true });
-      startApp();
+      signedIn(await api("/api/auth/google", { method: "POST", body: { credential: resp.credential }, allow401: true }));
     } catch (e) {
       signInError(e.message);
     }
+  }
+
+  function drawMe() {
+    const me = state.me;
+    $("#me").innerHTML = `<div class="who">${me.picture ? `<img src="${esc(me.picture)}" alt="" referrerpolicy="no-referrer">` : `<span class="more-avatar">${esc((me.name || me.email || "?").trim().charAt(0).toUpperCase())}</span>`}
+      <span class="name" title="${esc(me.email || me.github)}">${esc(me.name || me.email)}<small>${esc(cap(me.role))}</small></span></div>
+      <button class="btn btn-ghost btn-sm" id="logout">Sign out</button>`;
+    // The phone "More" sheet shows who is signed in and holds Sign out too.
+    $("#more-me").innerHTML = `${me.picture ? `<img src="${esc(me.picture)}" alt="" referrerpolicy="no-referrer">` : `<span class="more-avatar">${esc((me.name || me.email || "?").trim().charAt(0).toUpperCase())}</span>`}
+      <span class="more-who"><b>${esc(me.name || me.email || me.github)}</b><small>${esc(cap(me.role))}${me.email && me.name ? ` · ${esc(me.email)}` : ""}</small></span>
+      <button class="btn btn-ghost btn-sm" id="logout-more">Sign out</button>`;
+    $("#logout").onclick = logout;
+    $("#logout-more").onclick = logout;
+  }
+
+  async function logout() {
+    setMore(false);
+    await api("/api/auth/logout", { method: "POST", body: {} }).catch(() => {});
+    if (window.google?.accounts?.id) google.accounts.id.disableAutoSelect();
+    signedOut();
+    history.replaceState(null, "", "#top");
+    showLanding();
+    window.scrollTo(0, 0);
   }
 
   function startApp() {
     closeSignIn();
     document.body.classList.remove("landing");
     document.body.classList.add("app");
-    document.documentElement.classList.remove("landing-lock");
     if (wanted) { history.replaceState(null, "", wanted); wanted = null; }
     else if (!location.hash.startsWith("#/")) history.replaceState(null, "", "#/");
-    const me = state.me;
-    $("#me").innerHTML = `<div class="who">${me.picture ? `<img src="${esc(me.picture)}" alt="" referrerpolicy="no-referrer">` : ""}
-      <span class="name" title="${esc(me.email || me.github)}">${esc(me.name || me.email)}</span></div>
-      <span class="badge ${me.role === "admin" ? "brand" : ""}">${esc(cap(me.role))}</span>
-      <button class="btn btn-ghost btn-sm" id="logout">Sign out</button>`;
-    // The phone "More" sheet shows who is signed in and holds Sign out too.
-    $("#more-me").innerHTML = `${me.picture ? `<img src="${esc(me.picture)}" alt="" referrerpolicy="no-referrer">` : `<span class="more-avatar">${esc((me.name || me.email || "?").trim().charAt(0).toUpperCase())}</span>`}
-      <span class="more-who"><b>${esc(me.name || me.email || me.github)}</b><small>${esc(cap(me.role))}${me.email && me.name ? ` · ${esc(me.email)}` : ""}</small></span>
-      <button class="btn btn-ghost btn-sm" id="logout-more">Sign out</button>`;
-    const logout = async () => {
-      setMore(false);
-      await api("/api/auth/logout", { method: "POST", body: {} }).catch(() => {});
-      if (window.google?.accounts?.id) google.accounts.id.disableAutoSelect();
-      state.me = null;
-      bust();
-      history.replaceState(null, "", "#top");
-      showLanding();
-    };
-    $("#logout").onclick = logout;
-    $("#logout-more").onclick = logout;
+    drawMe();
     route();
   }
 
@@ -315,12 +519,39 @@
   // ---------------------------------------------------------------- router
 
   const pages = {};
-  window.addEventListener("hashchange", () => { if (state.me) route(); });
+  const TITLES = { overview: "Overview", new: "New post", queue: "Queue", slots: "Slots", genres: "Genres", music: "Music", styles: "Styles", posts: "Posts", analytics: "Analytics", learning: "Learning", trends: "Trends", runs: "Runs", alerts: "Alerts", reports: "Reports", audit: "Activity" };
+
+  // ---- work you have typed is never thrown away by a redraw or a stray tap on another tab
+  const unsaved = () => page.querySelector("form[data-guard].dirty");
+  const uploading = () => !!page.querySelector("form.busy");
+  const touched = (e) => { const f = e.target.closest && e.target.closest("form"); if (f) f.classList.add("dirty"); };
+  page.addEventListener("input", touched);
+  page.addEventListener("change", touched);
+  window.addEventListener("beforeunload", (e) => { if (state.me && (unsaved() || uploading())) { e.preventDefault(); e.returnValue = ""; } });
+
+  let here = "", leaving = false;
+  window.addEventListener("hashchange", async () => {
+    if (!state.me) return;
+    if (leaving) { leaving = false; return; }
+    if (location.hash === here) return;
+    if (here && (unsaved() || uploading())) {
+      const to = location.hash;
+      leaving = true;
+      location.hash = here;
+      const up = uploading();
+      const ok = await confirmBox({ title: up ? "The upload is still running" : "Leave without saving?", body: up ? "<p>If you leave this page now, the upload stops and nothing is added.</p>" : "<p>What you changed on this page has not been saved yet.</p>", ok: up ? "Stop the upload" : "Leave", no: "Stay here", danger: true });
+      if (!ok) return;
+      page.querySelectorAll("form").forEach((f) => f.classList.remove("dirty", "busy"));
+      location.hash = to;
+      return;
+    }
+    route();
+  });
   // The logo points at the landing page's #top; once signed in it means "Overview".
   $(".logo").addEventListener("click", (e) => {
     if (!state.me) return;
     e.preventDefault();
-    if (location.hash === "#/") route(); else location.hash = "#/";
+    if (location.hash === "#/") window.scrollTo({ top: 0, behavior: "smooth" }); else location.hash = "#/";
   });
 
   // ---------------------------------------------------------------- phone navigation
@@ -346,68 +577,181 @@
   moreSheet.addEventListener("click", (e) => { if (e.target === moreSheet || e.target.closest(".more-links a")) setMore(false); });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !moreSheet.hidden) setMore(false); });
   window.matchMedia("(min-width: 901px)").addEventListener?.("change", (m) => { if (m.matches) setMore(false); });
-  // Drag the sheet down to close it.
-  (() => {
-    const box = moreSheet.querySelector(".more-box");
-    let y0 = null, dy = 0;
-    box.addEventListener("touchstart", (e) => { y0 = e.touches[0].clientY; dy = 0; box.style.transition = "none"; }, { passive: true });
-    box.addEventListener("touchmove", (e) => {
-      if (y0 == null) return;
-      dy = Math.max(0, e.touches[0].clientY - y0);
-      box.style.transform = `translateY(${dy}px)`;
-    }, { passive: true });
-    box.addEventListener("touchend", () => {
-      box.style.transition = "";
-      if (dy > 80) setMore(false); else box.style.transform = "";
-      y0 = null;
-    });
-  })();
+  pullDown(moreSheet.querySelector(".more-box"), () => setMore(false), () => moreSheet.querySelector(".more-box").scrollTop <= 0);
   const morePages = ["slots", "genres", "music", "styles", "analytics", "learning", "trends", "runs", "alerts", "reports", "audit"];
 
+  // ---------------------------------------------------------------- opening and redrawing pages
+
+  const MOVED = {};             // thrown when a page finishes loading after you already moved on
   let lastRoute = "";
-  let routeSeq = 0;  // a page that finishes loading after you moved on must not replace the new page
-  function route() {
+  let routeSeq = 0;
+  let redrawLater = false;
+  const query = () => new URLSearchParams(location.hash.split("?")[1] || "");
+  // While a page's first answer is on the way: its real name, with the outline of what is coming under it.
+  const HEADS = { overview: "Today, <em>at a glance</em>", new: "Make a <em>new post</em>", queue: "Our own <em>posts</em>", slots: "Daily <em>slots</em>", genres: "Reel <em>genres</em>", music: "Reel <em>music</em>", styles: "Reel <em>styles</em>", posts: "Every <em>post</em>", analytics: "Analytics <em>intelligence</em>", learning: "AI <em>learning</em> engine", trends: "Instagram <em>trend</em> intelligence", runs: "What the <em>bot</em> is doing", alerts: "Bot <em>alerts</em>", reports: "The bot's <em>reports</em>", audit: "Who did <em>what</em>" };
+  const skeleton = (name) => `<div class="page-head sk-head"><div><h1>${HEADS[name]}</h1><i class="sk sk-line"></i></div></div><div class="sk-page" aria-busy="true"><span class="sr-only">Loading</span><div class="sk-row"><i class="sk"></i><i class="sk"></i><i class="sk"></i><i class="sk"></i></div><i class="sk sk-block"></i><i class="sk sk-block sk-short"></i></div>`;
+
+  // Each page function gets `v`: v.show(html) puts the page up (and stops there if you moved on meanwhile),
+  // v.live() says whether this is still the page on screen.
+  function route({ soft = false } = {}) {
     const seq = ++routeSeq;
+    const name = (location.hash.replace(/^#\/?/, "").split(/[/?]/)[0]) || "overview";
+    const current = pages[name] ? name : "overview";
+    const opened = current !== lastRoute;
+    if (opened) soft = false;
+    here = location.hash;
+    redrawLater = false;
     clearTimers();
     hideTip();
-    setMore(false);
-    const name = (location.hash.replace(/^#\/?/, "").split(/[/?]/)[0]) || "overview";
-    const fn = pages[name] || pages.overview;
-    const current = pages[name] ? name : "overview";
-    document.querySelectorAll(".sidebar a, .tabbar a, .more-links a").forEach((a) => {
-      const on = a.dataset.page === current;
-      a.classList.toggle("active", on);
-      if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
-    });
-    moreBtn.classList.toggle("active", morePages.includes(current));
-    // Cards fade in when you open a page, not on the 30-second refresh of the same page.
-    page.classList.toggle("enter", current !== lastRoute);
+    if (!soft) setMore(false);
+    if (opened) {
+      document.querySelectorAll("#site-nav a, .tabbar a, .more-links a").forEach((a) => {
+        const on = a.dataset.page === current;
+        a.classList.toggle("active", on);
+        if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+      });
+      moreBtn.classList.toggle("active", morePages.includes(current));
+      document.title = `${TITLES[current]} · RXT Marketing`;
+      document.body.dataset.route = current;
+      document.dispatchEvent(new CustomEvent("rxt:route", { detail: { name: current } }));
+    }
     lastRoute = current;
-    page.innerHTML = `<div class="empty"><span class="spinner"></span> Loading…</div>`;
-    Promise.resolve(fn()).then(() => {
-      document.dispatchEvent(new Event("rxt:page"));    // app3d.js adds the page's 3D emblem
-    }, (e) => {
+    const keepY = window.scrollY;
+    let first = true, slow = 0;
+    const v = {
+      live: () => seq === routeSeq,
+      soft,
+      show(html) {
+        if (seq !== routeSeq) throw MOVED;
+        clearTimeout(slow);
+        page.classList.toggle("enter", first && opened);   // the entrance plays when you open a page, not when it redraws
+        page.innerHTML = html;
+        page.classList.remove("waiting");
+        if (first && !soft) window.scrollTo({ top: 0, behavior: "instant" });
+        else window.scrollTo({ top: keepY, behavior: "instant" });
+        first = false;
+        document.dispatchEvent(new CustomEvent("rxt:page", { detail: { name: current, opened: opened && !soft, soft } }));
+        thumbs.watch(page);
+      },
+    };
+    // Nothing flashes when the answer is already here; a slow one gets the outline of a page after a moment.
+    if (!soft && !page.querySelector(".sk-page")) slow = setTimeout(() => { if (seq === routeSeq && first) { page.innerHTML = skeleton(current); window.scrollTo({ top: 0, behavior: "instant" }); } }, 140);
+    toCheck = new Set();
+    drawing = !soft;
+    const old = {};
+    const seen = () => { drawing = false; toCheck.forEach((k) => { old[k] = state.cache[k] && state.cache[k].text; }); };
+    Promise.resolve().then(() => pages[current](v)).then(() => {
       if (seq !== routeSeq) return;
-      page.innerHTML = `<div class="callout bad"><strong>Could not load this page</strong>${esc(e.message)}</div>`;
+      seen();
+      if (!soft) page.focus({ preventScroll: true });
+      if (toCheck.size) check([...toCheck], old, seq);
+      updateAlertCount();
+    }, (e) => {
+      clearTimeout(slow);
+      if (e === MOVED || seq !== routeSeq) return;
+      seen();
+      if (soft && page.firstElementChild) { oops(e); return; }
+      page.innerHTML = `<div class="page-head"><div><h1>${HEADS[current]}</h1></div></div><div class="callout bad"><strong>This page could not load</strong><span>${esc(e.message)}</span><div class="row"><button class="btn btn-sm" id="try-again">Try again</button></div></div>`;
+      $("#try-again").onclick = () => route();
     });
-    page.focus({ preventScroll: true });
-    window.scrollTo(0, 0);
-    updateAlertCount();
   }
+
+  // Redraw the page you are on with fresh answers, without moving it.
+  function refresh() { route({ soft: true }); }
+  // Before a redraw nobody asked for: is someone in the middle of something?
+  const inUse = () => !$("#modal").hidden || !!page.querySelector("form.dirty, form.busy, audio, video, details[open], [data-hold]") || (page.contains(document.activeElement) && /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName));
+  function redraw() { if (state.me) { if (inUse()) redrawLater = true; else refresh(); } }
+
+  function check(paths, old, seq) {
+    document.body.classList.add("syncing");
+    Promise.all(paths.map(fresh)).then(() => {
+      if (seq === routeSeq && paths.some((k) => state.cache[k] && state.cache[k].text !== old[k])) redraw();
+    }, (e) => {
+      if (seq !== routeSeq || !state.me) return;
+      const saved = Math.max(0, ...paths.map((k) => (state.cache[k] && (state.cache[k].at || state.cache[k].saved)) || 0));
+      toast(`${e.message}${saved ? ` This is from ${ago(new Date(saved).toISOString())}.` : ""}`, 6000, "bad");
+    }).finally(() => { if (seq === routeSeq) document.body.classList.remove("syncing"); });
+  }
+
+  // Back to a tab that was left open: bring the page up to date.
+  let hiddenAt = 0;
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) { hiddenAt = Date.now(); return; }
+    if (state.me && hiddenAt && Date.now() - hiddenAt > 60e3) recheck();
+  });
+  function recheck() {
+    const paths = Object.keys(state.cache).filter((k) => pagePaths().includes(k));
+    if (!paths.length) return;
+    const old = Object.fromEntries(paths.map((k) => [k, state.cache[k].text]));
+    check(paths, old, routeSeq);
+  }
+  const PATHS = { overview: ["/api/overview", "/api/posts"], new: ["/api/overview"], queue: ["/api/queue"], slots: ["/api/slots"], posts: ["/api/posts"], runs: ["/api/runs"], alerts: ["/api/alerts"] };
+  const pagePaths = () => (PATHS[lastRoute] || []).filter((k) => state.cache[k]);
+
+  // Pointing at a tab (or touching it) starts its answer on the way, so the page is usually there by the tap's end.
+  const FIRST = { overview: ["/api/overview"], new: ["/api/overview", "/api/slots"], queue: ["/api/queue"], slots: ["/api/slots"], genres: ["/api/genres"], music: ["/api/music"], styles: ["/api/styles"], posts: ["/api/posts", "/api/overview"], analytics: ["/api/intel?part=analytics"], learning: ["/api/intel?part=learning"], trends: ["/api/intel?part=trends"], runs: ["/api/runs"], alerts: ["/api/alerts"], reports: ["/api/docs"] };
+  const early = (e) => {
+    const a = state.me && e.target instanceof Element && e.target.closest("a[data-page]");
+    if (!a || a.dataset.page === lastRoute) return;
+    if (INTEL.includes(a.dataset.page)) loadIntel().catch(() => {});
+    (FIRST[a.dataset.page] || []).forEach((k) => { const h = state.cache[k]; if (!h || h.old || Date.now() - h.at > 30e3) fresh(k).catch(() => {}); });
+  };
+  document.addEventListener("pointerdown", early, { passive: true });
+  let hoverT = 0;
+  document.addEventListener("pointerover", (e) => {
+    if (e.pointerType !== "mouse" || !(e.target instanceof Element) || !e.target.closest("a[data-page]")) return;
+    clearTimeout(hoverT);
+    hoverT = setTimeout(() => early(e), 90);
+  });
+
+  // Analytics, Learning and Trends live in intel.js, fetched the first time one of them is wanted.
+  const INTEL = ["analytics", "learning", "trends"];
+  let intelReady = null;
+  function loadIntel() {
+    intelReady = intelReady || new Promise((ok, no) => {
+      const s = document.createElement("script");
+      s.src = "/intel.js";
+      s.onload = ok;
+      s.onerror = () => { intelReady = null; s.remove(); no(new Error("Could not load this page's code. Check your connection and try again.")); };
+      document.head.appendChild(s);
+    });
+    return intelReady;
+  }
+  INTEL.forEach((name) => { const stub = pages[name] = async (v) => { await loadIntel(); if (pages[name] === stub) throw new Error("this page's code did not load"); return pages[name](v); }; });
 
   // The red number next to "Alerts" in the menu: open bot alerts (GitHub issues labelled bot-alert).
   function updateAlertCount() {
     cached("/api/alerts", 60).then((a) => {
+      const n = (a.open || []).length;
       ["#alert-count", "#alert-count-more"].forEach((sel) => {
         const el = $(sel);
         if (!el) return;
-        el.textContent = a.open.length;
-        el.hidden = !a.open.length;
+        el.textContent = n;
+        el.hidden = !n;
       });
       const dot = $("#more-dot");
-      if (dot) dot.hidden = !a.open.length;
+      if (dot) dot.hidden = !n;
     }).catch(() => {});
   }
+
+  // ---------------------------------------------------------------- search (Ctrl or Cmd + K, or the magnifier)
+  let findReady = null;
+  function openFind() {
+    findReady = findReady || new Promise((ok, no) => {
+      const s = document.createElement("script");
+      s.src = "/find.js";
+      s.onload = ok;
+      s.onerror = () => { findReady = null; s.remove(); no(new Error("Could not open search. Check your connection.")); };
+      document.head.appendChild(s);
+    });
+    findReady.then(() => window.rxtFind(), oops);
+  }
+  document.addEventListener("keydown", (e) => {
+    if (!state.me) return;
+    const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName || "") || e.target.isContentEditable;
+    if ((e.key.toLowerCase() === "k" && (e.ctrlKey || e.metaKey)) || (e.key === "/" && !typing && !e.ctrlKey && !e.metaKey && !e.altKey)) { e.preventDefault(); openFind(); }
+  });
+  document.querySelectorAll("[data-find]").forEach((b) => b.addEventListener("click", () => { setMore(false); openFind(); }));
 
   // ---------------------------------------------------------------- shared data logic
 
@@ -560,12 +904,6 @@
     return out;
   }
 
-  function score(m, weights) {
-    if (!m) return null;
-    const w = Object.keys(weights || {}).length ? weights : { reach: 1, shares: 5, saved: 3, comments: 2, likes: 1 };
-    return Object.entries(w).reduce((s, [k, v]) => s + v * (Number(m[k]) || 0), 0);
-  }
-
   function runLabel(r) {
     const wf = { calendar: "Content calendar", publish: "Publish", weekly: "Weekly recap", health: "Health check" }[r.workflow] || r.name;
     const secs = r.started_at && r.updated_at ? (Date.parse(r.updated_at) - Date.parse(r.started_at)) / 1000 : null;
@@ -580,29 +918,33 @@
     return { wf, badge, how, quick, secs };
   }
 
+  const runTime = (r, l) => (r.status !== "completed" ? `running for ${spell((Date.now() - Date.parse(r.started_at || r.created_at)) / 60e3)}` : l.secs ? `took ${spell(l.secs / 60)}` : "");
+  const openSteps = new Set();   // runs whose steps are open, so a redraw keeps them open
   function runRow(r) {
     const l = runLabel(r);
     return `<div class="run" data-run="${r.id}">
       ${l.badge}
-      <div><div class="title">${esc(l.wf)}${l.quick ? ' <span class="muted small">no post due</span>' : ""}</div>
-      <div class="sub">${esc(fmtDate(r.created_at))} ${tzLabel()} · ${esc(l.how)}${l.secs ? ` · ${Math.max(1, Math.round(l.secs / 60))} min` : ""}</div>
-      <div class="run-steps"></div></div>
-      <div class="row"><button class="btn btn-ghost btn-sm" data-steps="${r.id}">Steps</button><a class="btn btn-ghost btn-sm" href="${esc(r.url)}" target="_blank" rel="noopener">GitHub</a></div>
+      <div class="run-main"><div class="title">${esc(l.wf)}${l.quick ? ' <span class="muted small">no post due</span>' : ""}</div>
+      <div class="sub">${esc(fmtDate(r.created_at))} · ${esc(l.how)}${runTime(r, l) ? ` · ${runTime(r, l)}` : ""}</div></div>
+      <div class="row run-acts"><button class="btn btn-ghost btn-sm" data-steps="${r.id}" aria-expanded="${openSteps.has(String(r.id))}">Steps</button><a class="btn btn-ghost btn-sm" href="${esc(r.url)}" target="_blank" rel="noopener">GitHub</a></div>
+      <div class="run-steps"></div>
     </div>`;
   }
 
   function stepIcon(s) {
-    if (s.status !== "completed") return s.status === "in_progress" ? '<span class="spinner"></span>' : '<span class="muted">○</span>';
-    return { success: '<span style="color:var(--good)">✓</span>', skipped: '<span class="muted">–</span>', failure: '<span style="color:var(--bad)">✕</span>', cancelled: '<span class="muted">⊘</span>' }[s.conclusion] || "•";
+    if (s.status !== "completed") return s.status === "in_progress" ? '<span class="spinner"></span>' : '<i class="st"></i>';
+    return { success: '<i class="st st-ok">✓</i>', skipped: '<i class="st">–</i>', failure: '<i class="st st-bad">✕</i>', cancelled: '<i class="st">⊘</i>' }[s.conclusion] || '<i class="st">•</i>';
   }
+  const STEP_WORD = { success: "done", skipped: "skipped", failure: "failed", cancelled: "cancelled" };
+  const stepList = (jobs) => jobs.map((j) => `<ol class="steps">${j.steps.filter((s) => !/^(Set up job|Complete job|Post )/.test(s.name))
+    .map((s) => `<li class="${s.status === "in_progress" ? "now" : s.status !== "completed" ? "wait" : s.conclusion || ""}">${stepIcon(s)}<span>${esc(s.name)}</span><span class="sr-only">, ${s.status === "completed" ? STEP_WORD[s.conclusion] || s.conclusion : s.status === "in_progress" ? "running now" : "waiting"}</span></li>`).join("")}</ol>`).join("");
 
-  async function loadSteps(container, id) {
-    const box = container.querySelector(".run-steps");
-    box.innerHTML = '<span class="spinner"></span>';
+  async function loadSteps(row, id) {
+    const box = row.querySelector(".run-steps");
+    if (!box.innerHTML) box.innerHTML = '<p class="muted small"><span class="spinner"></span> Loading the steps</p>';
     try {
       const { jobs } = await api(`/api/run?id=${id}`);
-      box.innerHTML = jobs.map((j) => `<ul class="steps">${j.steps.filter((s) => !/^(Set up job|Complete job|Post )/.test(s.name))
-        .map((s) => `<li><span class="ic">${stepIcon(s)}</span><span class="${s.conclusion === "skipped" ? "muted" : ""}">${esc(s.name)}</span></li>`).join("")}</ul>`).join("") || '<p class="muted small">No steps yet.</p>';
+      if (openSteps.has(String(id))) box.innerHTML = stepList(jobs) || '<p class="muted small">No steps yet.</p>';
     } catch (e) {
       box.innerHTML = `<p class="error small">${esc(e.message)}</p>`;
     }
@@ -610,19 +952,99 @@
 
   function wireRuns(root) {
     root.querySelectorAll("[data-steps]").forEach((b) => {
+      const id = String(b.dataset.steps), row = b.closest(".run");
+      if (openSteps.has(id)) loadSteps(row, id);
       b.onclick = () => {
-        const row = b.closest(".run");
-        const box = row.querySelector(".run-steps");
-        if (box.innerHTML.trim()) { box.innerHTML = ""; return; }
-        loadSteps(row, b.dataset.steps);
+        const open = !openSteps.has(id);
+        if (open) openSteps.add(id); else openSteps.delete(id);
+        b.setAttribute("aria-expanded", open);
+        if (open) loadSteps(row, id); else row.querySelector(".run-steps").innerHTML = "";
       };
     });
   }
 
   // ---------------------------------------------------------------- Overview
 
-  pages.overview = async function () {
-    const o = await cached("/api/overview", 20);
+  // An answer that is already on this device, without asking the server.
+  async function peek(path) {
+    if (!state.cache[path]) { const k = await disk.get(path); if (k && !state.cache[path] && state.me) state.cache[path] = { at: 0, saved: k.saved, data: k.data, text: k.text }; }
+    const hit = state.cache[path];
+    return hit && !hit.old ? hit.data : null;
+  }
+  // Puts each post's cover into the [data-cover] boxes once the list of picture files is here.
+  function covers(files, root = page) {
+    root.querySelectorAll("[data-cover]").forEach((el) => {
+      const url = mediaFor({ folder: el.dataset.cover }, files)[0];
+      if (url) el.insertAdjacentHTML("afterbegin", thumbs.img(url));
+      el.removeAttribute("data-cover");
+    });
+    thumbs.watch(root);
+  }
+
+  function hello() {
+    const h = new Date().getHours(), first = String((state.me && state.me.name) || "").trim().split(/\s+/)[0];
+    return `${h < 5 ? "Still up" : h < 12 ? "Good morning" : h < 17 ? "Good afternoon" : "Good evening"}${first ? `, ${first}` : ""}`;
+  }
+
+  // Where the day stands, in one line and one sentence.
+  function dayNow(o, t, plan, draft) {
+    const s = o.schedule, now = localMinutes();
+    const names = slotOrder(s).filter((n) => plan[n]);
+    const win = (n) => s.slots[n].window.map(hmToMin);
+    const made = draft && whereDay(draft) === t.day ? draft.slot : null;
+    const left = names.filter((n) => !t.done.has(n));
+    const cur = left.find((n) => win(n)[0] <= now && now < win(n)[1]);
+    const next = left.find((n) => now < win(n)[0]);
+    const posted = `${t.posts.length} of ${names.length} posted`;
+    if (!names.length) return { line: "No slots run today", sub: "The slot plan is switched off for today, so the bot stays quiet." };
+    if (made && !o.autoPublish && !t.done.has(made)) return { line: `The ${made} post is ready`, sub: `It waits for your yes. ${posted} so far.` };
+    if (cur) return { line: `${cap(cur)} is open now`, sub: `The bot checks every 30 minutes until ${s.slots[cur].window[1]}, ${spell(win(cur)[1] - now)} from now.` };
+    if (next) return { line: `${cap(next)} opens in ${spell(win(next)[0] - now)}`, sub: `${posted}. Next up at ${s.slots[next].window[0]}: ${planText(plan[next], o.reels, next).toLowerCase().replace("reel", "Reel")}.` };
+    if (!left.length) return { line: "Today is done", sub: `${posted}. ${cap(names[0])} opens tomorrow at ${s.slots[names[0]].window[0]}.` };
+    return { line: "Today's slots have closed", sub: `${posted}, ${left.length} missed. ${cap(names[0])} opens tomorrow at ${s.slots[names[0]].window[0]}.` };
+  }
+
+  // The day as a line: each slot's window, what went out and when, and where the clock is now.
+  function dayTrack(o, t, plan) {
+    const s = o.schedule, names = slotOrder(s);
+    const starts = names.map((n) => hmToMin(s.slots[n].window[0]));
+    const from = Math.max(0, Math.floor((Math.min(...starts, 420) - 60) / 60) * 60), to = 1440;
+    const at = (m) => `${(((Math.max(from, Math.min(to, m)) - from) / (to - from)) * 100).toFixed(2)}%`;
+    const hours = [];
+    for (let h = Math.ceil(from / 180) * 180; h <= to - 60; h += 180) hours.push(h);
+    const now = localMinutes();
+    return `<div class="track" aria-hidden="true">
+      <div class="track-line"><i class="track-past" style="width:${at(now)}"></i>
+        ${names.map((n) => { const [a, b] = s.slots[n].window.map(hmToMin); return `<span class="track-win ${!plan[n] ? "off" : t.done.has(n) ? "done" : now >= b ? "gone" : now >= a ? "open" : ""}" style="left:${at(a)};width:calc(${at(b)} - ${at(a)})"><b>${esc(cap(n))}</b></span>`; }).join("")}
+        ${t.posts.filter((p) => p.at).map((p) => `<span class="track-post" style="left:${at(localMinutes(p.at))}"></span>`).join("")}
+        <span class="track-now" style="left:${at(now)}" data-from="${from}" data-to="${to}"><b>${localHM(new Date())}</b></span></div>
+      <div class="track-hours">${hours.map((h) => `<span style="left:${at(h)}">${pad(h / 60)}</span>`).join("")}</div>
+    </div>`;
+  }
+
+  // The last 14 days, slot by slot.
+  function fortnight(o) {
+    const s = o.schedule, names = slotOrder(s), day0 = localDay(), now = localMinutes();
+    const by = {};
+    (o.published || []).forEach((p) => { const k = `${whereDay(p)}|${whereSlot(p, s)}`; by[k] = by[k] || p; });
+    let due = 0, out = 0;
+    const cols = Array.from({ length: 14 }, (_, i) => addDays(day0, i - 13)).map((day) => {
+      const plan = planFor(o.slotPlan, day, s).slots;
+      const cells = names.map((n) => {
+        const p = by[`${day}|${n}`], on = !!plan[n], over = day < day0 || now >= hmToMin(s.slots[n].window[1]);
+        if (p || (on && over)) { due++; if (p) out++; }
+        const kind = p ? (p.format === "reel" ? "reel" : "still") : !on ? "off" : over ? "miss" : "next";
+        const word = p ? `${cap(p.format || "carousel")}: ${p.topic}` : { off: "Slot off", miss: "Nothing went out", next: "Still to come" }[kind];
+        const label = `<b>${esc(`${weekday(day)} ${dayLabel(day)}, ${n}`)}</b><br>${esc(word)}`;
+        return p ? `<button class="fn ${kind}" data-key="${esc(folderOf(p))}" data-tip="${esc(label)}" aria-label="${esc(`${dayLabel(day)}, ${n}. ${word}`)}"></button>` : `<span class="fn ${kind}" data-tip="${esc(label)}"></span>`;
+      }).join("");
+      return `<div class="fn-day${day === day0 ? " today" : ""}">${cells}<span>${esc(weekday(day).slice(0, 1))}<b>${Number(day.slice(8))}</b></span></div>`;
+    }).join("");
+    return { html: `<div class="fn-grid" style="--rows:${names.length}"><div class="fn-names">${names.map((n) => `<span>${esc(cap(n))}</span>`).join("")}<span></span></div>${cols}</div>`, due, out };
+  }
+
+  pages.overview = async function (v) {
+    const [o, had, live0] = [await cached("/api/overview", 20), await peek("/api/posts"), await peek("/api/live")];
     setOffset(o.schedule.utc_offset);
     const t = today(o);
     const s = o.schedule;
@@ -633,23 +1055,27 @@
     const failed = (o.runs || []).filter((r) => r.status === "completed" && r.conclusion === "failure" && Date.now() - Date.parse(r.created_at) < 2 * 86400e3);
 
     const plan = planFor(o.slotPlan, t.day, s);
-    const slotCards = Object.entries(s.slots || {}).map(([name, v]) => {
+    const slotCards = slotOrder(s).map((name) => {
+      const w = s.slots[name];
       const p = t.posts.find((x) => whereSlot(x, s) === name);
+      const hours = `${esc(w.window[0])} to ${esc(w.window[1])}`;
       if (!plan.slots[name] && !p) {
-        return `<div class="slot off"><div class="slot-name">${esc(name)} <span class="badge">Off today</span></div>
-          <div class="muted small">${esc(v.window[0])}–${esc(v.window[1])} ${tzLabel()}</div><div class="muted small">Not in the slot plan</div></div>`;
+        return `<div class="slot off"><div class="slot-main"><div class="slot-name">${esc(cap(name))}</div><div class="slot-when">${hours}</div><p>Off in the slot plan</p></div><span class="badge">Off today</span></div>`;
       }
-      const [a, b] = v.window.map(hmToMin);
+      const [a, b] = w.window.map(hmToMin);
       const open = !p && now >= a && now < b;
-      const ours = !p && now < b && queuedFor(o, name);
+      const made = !p && draft && draft.slot === name && whereDay(draft) === t.day;
+      const ours = !p && !made && now < b && queuedFor(o, name);
       const status = p ? `<span class="badge good">Posted ${p.at ? localHM(p.at) : ""}</span>`
-        : open ? '<span class="badge info">Open now</span>' : now >= b ? '<span class="badge warn">Missed</span>' : '<span class="badge">Later</span>';
-      return `<div class="slot ${p ? "done" : open ? "now" : ""}">
-        <div class="slot-name">${esc(name)} ${status}</div>
-        <div class="muted small">${esc(v.window[0])}–${esc(v.window[1])} ${tzLabel()}</div>
-        ${!p && !ours ? `<div class="small">${esc(planText(plan.slots[name], o.reels, name))}</div>` : ""}
-        ${p ? `<div class="small"><b>${esc(p.topic)}</b><br><span class="muted">${esc(cap(p.content_type || p.angle || ""))}${p.format ? " · " + esc(cap(p.format)) : ""}</span></div>` : ""}
-        ${ours ? `<div class="small"><a href="#/queue"><span class="badge brand">Ours</span> ${esc(ours.topic || "")}</a><br><span class="muted">${esc(kindLabel(ours))} from the queue</span></div>` : ""}
+        : made ? '<span class="badge warn">Ready, needs a yes</span>'
+        : open ? '<span class="badge info">Open now</span>' : now >= b ? '<span class="badge bad">Missed</span>' : '<span class="badge">Later</span>';
+      const pic = p || made ? folderOf(p || draft) : "";
+      return `<div class="slot ${p ? "done" : open || made ? "now" : ""}">
+        ${pic ? `<button class="thumb" data-cover="${esc(pic)}" data-key="${esc(pic)}" aria-label="Open the ${esc(name)} post"></button>` : `<span class="thumb thumb-none" aria-hidden="true"></span>`}
+        <div class="slot-main"><div class="slot-name">${esc(cap(name))}</div><div class="slot-when">${hours}</div>
+          <p>${p ? esc(p.topic) : made ? esc(draft.topic) : ours ? `<a href="#/queue">${esc(ours.topic || "Our own upload")}</a>` : esc(planText(plan.slots[name], o.reels, name))}</p>
+          ${p ? `<p class="muted small">${esc([cap(p.format || "carousel"), p.content_type || p.angle].filter(Boolean).join(", "))}</p>` : ours ? `<p class="muted small">Ours, from the queue: ${esc(kindLabel(ours))}</p>` : ""}</div>
+        ${status}
       </div>`;
     }).join("");
     const extras = t.posts.filter((x) => !(s.slots || {})[whereSlot(x, s)]);
@@ -657,55 +1083,76 @@
     const xpOn = [xp.facebook && "Facebook", xp.youtube && "YouTube Shorts"].filter(Boolean);
     const xpText = xp.unknown ? "Couldn't read these switches just now; reload to try again"
       : xpOn.length ? `Each Reel also goes to ${xpOn.join(" and ")} after Instagram` : "Reels go to Instagram only";
+    const locked = isAdmin() ? "" : " Admins can change this.";
+    const day = dayNow(o, t, plan.slots, draft);
+    const two = fortnight(o);
+    const planned = Math.min(s.max_per_day || 3, Object.keys(plan.slots).length);
 
-    page.innerHTML = `
-      <div class="page-head"><div><h1>Today, <em>at a glance</em></h1><p class="muted">${esc(o.brand || "RXT")} ${o.handle ? "· " + esc(o.handle) : ""} · times in ${tzLabel()}</p></div>
+    v.show(`
+      <div class="page-head"><div><h1>Today, <em>at a glance</em></h1><p class="muted">${esc(hello())}. This is ${esc(o.brand || "RXT")}${o.handle ? ` (${esc(o.handle)})` : ""} for the day, with every time in ${tzLabel()}.</p></div>
         ${canPost() ? '<a class="btn" href="#/new">New post</a>' : ""}</div>
-      ${o.alerts && o.alerts.length ? `<div class="callout bad" style="margin-bottom:16px"><strong>${o.alerts.length} open alert${o.alerts.length > 1 ? "s" : ""} from the bot</strong>
-        <span>${o.alerts.slice(0, 3).map((a) => `${esc(alertName(a.title))} <span class="muted small">(${esc(ago(a.updated_at))})</span>`).join(" · ")} · <a href="#/alerts">See alerts</a></span></div>`
-      : failed.length ? `<div class="callout bad" style="margin-bottom:16px"><strong>${failed.length} run${failed.length > 1 ? "s" : ""} failed in the last 2 days</strong><span><a href="#/runs">See Runs</a> for details.</span></div>` : ""}
-      <!-- today in numbers first, then the two settings side by side (no half-empty rows) -->
-      <div class="tiles ov-stats">
-        <div class="tile"><div class="label">Posted today</div><div class="value key">${t.posts.length} <span class="of">of ${Math.min(s.max_per_day || 3, Object.keys(plan.slots).length)}</span></div><div class="sub">${esc(dayLabel(t.day))}</div></div>
-        <div class="tile ov-last"><div class="label">Last post</div><div class="value">${lastPost ? esc(ago(lastPost.at)) : "–"}</div><div class="sub">${lastPost ? esc(lastPost.topic) : ""}</div></div>
-        <div class="tile"><div class="label">Bot right now</div><div class="value value-badge">${busy ? `<span class="badge info"><span class="dot pulse"></span>${esc(runLabel(busy).wf)}</span>` : '<span class="badge">Idle</span>'}</div><div class="sub">${busy ? "started " + esc(ago(busy.created_at)) : "checks every 30 min in each window"}</div></div>
-        <div class="tile" id="followers-tile" ${o.liveEnabled ? "" : "hidden"}><div class="label">Followers</div><div class="value" id="followers">–</div><div class="sub">live from Instagram</div></div>
-      </div>
-      <div class="tiles ov-controls">
-        <div class="tile ov-control"><div class="label">Publishing mode</div>
-          <div style="margin-top:8px"><div class="seg" id="mode" role="radiogroup" aria-label="Publishing mode">
-            <button data-v="auto" role="radio" aria-checked="${o.autoPublish}" class="${o.autoPublish ? "on" : ""}" ${isAdmin() ? "" : "disabled"}>Auto-publish</button>
-            <button data-v="manual" role="radio" aria-checked="${!o.autoPublish}" class="${o.autoPublish ? "" : "on"}" ${isAdmin() ? "" : "disabled"}>Manual approval</button></div></div>
-          <div class="sub" style="margin-top:6px">${o.autoPublish ? "Posts go to Instagram by themselves" : "Each post waits here for a preview and Publish"}${isAdmin() ? "" : " · admins can change this"}</div></div>
-        <div class="tile ov-control"><div class="label">Reel model</div>
-          <div style="margin-top:8px"><div class="seg" id="reel-model" role="radiogroup" aria-label="Reel model">
-            ${["opus", "sonnet"].map((m) => `<button data-v="${m}" role="radio" aria-checked="${o.reelModel === m}" class="${o.reelModel === m ? "on" : ""}" ${isAdmin() ? "" : "disabled"}>${m === "opus" ? "Opus" : "Sonnet"}</button>`).join("")}</div></div>
-          <div class="sub" style="margin-top:6px">${o.reelModel === "sonnet" ? "Sonnet first, Opus if it fails: lighter on your Claude usage" : "Opus first, Sonnet if it fails: best quality"}${isAdmin() ? "" : " · admins can change this"}</div></div>
-        <div class="tile ov-control"><div class="label">Reel style</div>
-          <div class="value" style="margin-top:8px;font-size:20px">${o.reelStyle ? (o.reelStyle.rotate ? "Rotating" : esc(o.reelStyle.name)) : "–"}</div>
-          <div class="sub" style="margin-top:6px">${o.reelStyle && o.reelStyle.rotate ? "Each Reel takes the next style in turn" : `The default look for new Reels${o.reelStyle ? ` (${o.reelStyle.engine === "web3d" ? "web 3D" : "Blender"})` : ""}`} · <a href="#/styles">${canPost() ? "Change on Styles" : "See styles"}</a></div></div>
-        <div class="tile ov-control"><div class="label">Also post Reels to</div>
-          <div style="margin-top:8px"><div class="seg" id="xpost" role="group" aria-label="Also post Reels to">
-            ${[["facebook", "Facebook"], ["youtube", "YouTube Shorts"]].map(([k, n]) => `<button data-v="${k}" aria-pressed="${xp[k]}" class="${xp[k] ? "on" : ""}" ${isAdmin() && !xp.unknown ? "" : "disabled"}>${n}</button>`).join("")}</div></div>
-          <div class="sub" style="margin-top:6px">${xpText}${isAdmin() ? "" : " · admins can change this"}</div></div>
-      </div>
-      ${draft ? `<div class="card" id="draft"><div class="card-head"><h2>Waiting to publish</h2><span class="badge warn">Draft</span></div>
-        <div class="row" style="align-items:flex-start;gap:16px">
-          <div style="width:120px" class="thumb" id="draft-thumb"></div>
-          <div style="flex:1;min-width:200px;gap:8px" class="stack">
-            <div><b>${esc(draft.topic)}</b><div class="muted small">${esc(cap(draft.format || "carousel"))} · ${esc(cap(draft.content_type || ""))} · made for ${esc(draft.slot || "today")} ${esc(dayLabel(draft.local_day || draft.day))}</div></div>
-            <div class="row"><button class="btn btn-sm" id="draft-view">Preview${canPost() ? " and publish" : ""}</button>${canPost() ? '<button class="btn btn-sm btn-ghost" id="draft-posted" title="You put it on Instagram yourself: the bot will not post it">Mark as posted</button>' : ""}</div>
-          </div></div></div>` : ""}
-      <div class="card"><div class="card-head"><h2>Today's calendar</h2><span class="muted small">${esc(dayLabel(t.day))} · ${Object.keys(plan.slots).length} slot${Object.keys(plan.slots).length === 1 ? "" : "s"} · <a href="#/slots">${canPost() ? "Change slots" : "Slot plan"}</a></span></div>
+      ${o.alerts && o.alerts.length ? `<a class="notice bad" href="#/alerts"><b>${plural(o.alerts.length, "open alert")}</b><span>${o.alerts.slice(0, 2).map((a) => `${esc(alertName(a.title))}, ${esc(ago(a.updated_at))}`).join("; ")}</span><i>See alerts</i></a>`
+      : failed.length ? `<a class="notice bad" href="#/runs"><b>${plural(failed.length, "run")} failed</b><span>In the last 2 days</span><i>See runs</i></a>` : ""}
+
+      ${draft ? `<section class="card draft" id="draft">
+        <button class="thumb" id="draft-thumb" data-cover="${esc(folderOf(draft))}" aria-label="Preview the draft"></button>
+        <div class="draft-main">
+          <p class="draft-flag"><span class="badge warn">Waiting to publish</span> Made for ${esc(draft.slot || "today")}, ${esc(dayLabel(draft.local_day || draft.day))}</p>
+          <h2>${esc(draft.topic)}</h2>
+          <p class="muted">${esc([cap(draft.format || "carousel"), draft.content_type, draft.reel_genre && genreName(draft.reel_genre), draft.reel_visual_style && styleName(draft.reel_visual_style)].filter(Boolean).join(", "))}</p>
+          ${draft.caption ? `<p class="draft-cap">${esc(draft.caption.split("\n").filter((x) => x.trim() && !/^#/.test(x.trim())).slice(0, 3).join(" "))}</p>` : ""}
+          <div class="row"><button class="btn" id="draft-view">Preview${canPost() ? " and publish" : ""}</button>${canPost() ? '<button class="btn btn-ghost" id="draft-posted" title="You put it on Instagram yourself: the bot will not post it">Mark as posted</button>' : ""}</div>
+        </div></section>` : ""}
+
+      <section class="card day" aria-label="Today's calendar">
+        <div class="day-head"><div><h2 id="day-line">${esc(day.line)}</h2><p id="day-sub">${esc(day.sub)}</p></div><a class="btn btn-ghost btn-sm" href="#/slots">${canPost() ? "Change slots" : "Slot plan"}</a></div>
+        ${dayTrack(o, t, plan.slots)}
         <div class="slots">${slotCards}</div>
-        ${extras.length ? `<p class="small muted" style="margin:10px 0 0">Plus ${extras.length} extra post${extras.length > 1 ? "s" : ""} made with "Post anyway".</p>` : ""}
+        ${extras.length ? `<p class="small muted">Plus ${plural(extras.length, "extra post")} made with "Post anyway".</p>` : ""}
+      </section>
+
+      <div class="tiles ov-stats">
+        <div class="tile"><div class="label">Posted today</div><div class="value key">${t.posts.length}<span class="of">of ${planned}</span></div><div class="sub">${planned - t.posts.length > 0 ? `${planned - t.posts.length} to go` : "All out"}</div></div>
+        <div class="tile ov-last"><div class="label">Last post</div><div class="value">${lastPost ? esc(ago(lastPost.at).replace(" ago", "")) : "–"}</div><div class="sub">${lastPost ? `ago: ${esc(lastPost.topic)}` : "Nothing posted yet"}</div></div>
+        <div class="tile"><div class="label">The bot right now</div><div class="value value-word">${busy ? "Working" : "Resting"}</div><div class="sub">${busy ? `<a href="#/runs?watch=${esc(busy.workflow)}&id=${esc(busy.id)}">${esc(runLabel(busy).wf)}</a>, started ${esc(ago(busy.created_at))}` : "Checks every 30 min in each window"}</div></div>
+        <div class="tile" id="followers-tile" ${o.liveEnabled ? "" : "hidden"}><div class="label">Followers</div><div class="value" id="followers">${live0 && live0.account ? num(live0.account.followers_count) : "–"}</div><div class="sub">Live from Instagram</div></div>
       </div>
-      <div class="grid grid-2" style="margin-top:16px">
-        <div class="card"><div class="card-head"><h2>Latest posts</h2><a href="#/posts" class="small">All posts</a></div><div class="post-grid compact" id="latest-posts"><div class="empty"><span class="spinner"></span></div></div></div>
-        <div class="card"><div class="card-head"><h2>Recent runs</h2><a href="#/runs" class="small">All runs</a></div><div id="recent-runs">${(o.runs || []).filter((r) => !runLabel(r).quick).slice(0, 5).map(runRow).join("") || '<p class="empty">No runs yet.</p>'}</div></div>
-      </div>`;
+
+      <section class="card"><div class="card-head"><h2>Latest posts</h2><a href="#/posts">All posts</a></div><div class="film" id="latest-posts">${Array(6).fill('<span class="post-card sk"></span>').join("")}</div></section>
+
+      <div class="grid grid-2 ov-pair">
+        <section class="card"><div class="card-head"><h2>Last 14 days</h2><span class="muted">${two.due ? `${two.out} of ${two.due} slots went out` : ""}</span></div>
+          ${two.html}
+          <p class="keys"><span><i class="fn reel"></i>Reel</span><span><i class="fn still"></i>Carousel or photo</span><span><i class="fn miss"></i>Missed</span><span><i class="fn off"></i>Slot off</span></p></section>
+        <section class="card"><div class="card-head"><h2>Recent runs</h2><a href="#/runs">All runs</a></div><div id="recent-runs">${(o.runs || []).filter((r) => !runLabel(r).quick).slice(0, 5).map(runRow).join("") || '<p class="empty">No runs yet.</p>'}</div></section>
+      </div>
+
+      <section class="card" id="settings"><div class="card-head"><h2>How the desk runs</h2></div>
+        <div class="set-list">
+          <div class="set"><div><b>Publishing</b><p class="muted small">${o.autoPublish ? "Posts go to Instagram by themselves." : "Each post waits here for a preview and Publish."}${locked}</p></div>
+            <div class="seg" id="mode" role="radiogroup" aria-label="Publishing mode">
+              <button data-v="auto" role="radio" aria-checked="${o.autoPublish}" class="${o.autoPublish ? "on" : ""}" ${isAdmin() ? "" : "disabled"}>Auto-publish</button>
+              <button data-v="manual" role="radio" aria-checked="${!o.autoPublish}" class="${o.autoPublish ? "" : "on"}" ${isAdmin() ? "" : "disabled"}>Manual approval</button></div></div>
+          <div class="set"><div><b>Also post Reels to</b><p class="muted small">${xpText}.${locked}</p></div>
+            <div class="seg" id="xpost" role="group" aria-label="Also post Reels to">
+              ${[["facebook", "Facebook"], ["youtube", "YouTube Shorts"]].map(([k, n]) => `<button data-v="${k}" aria-pressed="${!!xp[k]}" class="${xp[k] ? "on" : ""}" ${isAdmin() && !xp.unknown ? "" : "disabled"}>${n}</button>`).join("")}</div></div>
+          <div class="set"><div><b>Reel model</b><p class="muted small">${o.reelModel === "sonnet" ? "Sonnet first, Opus if it fails: lighter on your Claude usage." : "Opus first, Sonnet if it fails: best quality."}${locked}</p></div>
+            <div class="seg" id="reel-model" role="radiogroup" aria-label="Reel model">
+              ${["opus", "sonnet"].map((m) => `<button data-v="${m}" role="radio" aria-checked="${o.reelModel === m}" class="${o.reelModel === m ? "on" : ""}" ${isAdmin() ? "" : "disabled"}>${m === "opus" ? "Opus" : "Sonnet"}</button>`).join("")}</div></div>
+          <div class="set"><div><b>Reel style</b><p class="muted small">${o.reelStyle && o.reelStyle.rotate ? "Each Reel takes the next style in turn." : `The default look for new Reels${o.reelStyle ? ` (${o.reelStyle.engine === "web3d" ? "web 3D" : "Blender"})` : ""}.`}</p></div>
+            <div class="row"><b>${o.reelStyle ? (o.reelStyle.rotate ? "Rotating" : esc(o.reelStyle.name)) : "–"}</b><a class="btn btn-ghost btn-sm" href="#/styles">${canPost() ? "Change" : "See styles"}</a></div></div>
+        </div></section>`);
 
     wireRuns($("#recent-runs"));
+    // A switch moves the moment you say yes; if the save fails it goes back and says why.
+    const flip = async (group, b, call, done) => {
+      const all = [...document.querySelectorAll(`${group} button`)];
+      if (group === "#xpost") b.classList.toggle("on"); else all.forEach((x) => x.classList.toggle("on", x === b));
+      all.forEach((x) => { x.disabled = true; });
+      try { await call(); toast(done); } catch (e) { oops(e); }
+      bust(["/api/overview"]);
+      refresh();
+    };
     document.querySelectorAll("#mode button").forEach((b) => {
       b.onclick = async () => {
         const enable = b.dataset.v === "auto";
@@ -714,23 +1161,13 @@
           ? { title: "Switch to auto-publish?", body: "<p>The bot will publish each new post to Instagram as soon as it is made, up to 3 a day.</p>" + (draft ? "<p class=\"muted small\">The draft waiting now is not published by this; publish it from the Overview if you want it out.</p>" : ""), ok: "Switch to auto-publish" }
           : { title: "Switch to manual approval?", body: "<p>The bot keeps making posts on schedule, but each one waits on this Overview page. Someone previews it and presses <b>Publish</b> to send it to Instagram.</p><div class=\"callout warn\"><strong>Approve each draft before the next slot</strong>Only the newest draft can be published: when the next slot makes a new post, an unapproved draft is replaced.</div><p class=\"muted small\">This sets the AUTO_PUBLISH repository variable to false.</p>", ok: "Switch to manual approval" });
         if (!ok) return;
-        try {
-          await api("/api/autopublish", { method: "POST", body: { enabled: enable } });
-          toast(enable ? "Auto-publish is on" : "Manual approval is on");
-          bust();
-          route();
-        } catch (e) { toast(e.message, 6000); }
+        flip("#mode", b, () => api("/api/autopublish", { method: "POST", body: { enabled: enable } }), enable ? "Auto-publish is on" : "Manual approval is on");
       };
     });
     document.querySelectorAll("#reel-model button").forEach((b) => {
-      b.onclick = async () => {
+      b.onclick = () => {
         if (!isAdmin() || b.dataset.v === o.reelModel) return;
-        try {
-          await api("/api/reelmodel", { method: "POST", body: { model: b.dataset.v } });
-          toast(`Reels now use ${b.dataset.v === "opus" ? "Opus" : "Sonnet"} first`);
-          bust();
-          route();
-        } catch (e) { toast(e.message, 6000); }
+        flip("#reel-model", b, () => api("/api/reelmodel", { method: "POST", body: { model: b.dataset.v } }), `Reels now use ${b.dataset.v === "opus" ? "Opus" : "Sonnet"} first`);
       };
     });
     document.querySelectorAll("#xpost button").forEach((b) => {
@@ -743,31 +1180,50 @@
           ? { title: `Post Reels to ${name} too?`, body: `<p>Each new Reel goes to ${name} with the same video and caption, right after it is live on Instagram. Carousels stay on Instagram.</p><p class="muted small">It needs the GitHub secrets ${keys}. Until they are set, the bot skips ${name} and says why in the run's log; Instagram posts as usual.</p>`, ok: `Post to ${name}` }
           : { title: `Stop posting Reels to ${name}?`, body: `<p>New Reels will no longer go to ${name}. Reels already on ${name} stay there.</p>`, ok: "Stop" });
         if (!ok) return;
-        try {
-          await api("/api/crosspost", { method: "POST", body: { network: k, enabled: enable } });
-          toast(enable ? `Reels now also go to ${name}` : `Reels no longer go to ${name}`);
-          bust();
-          route();
-        } catch (e) { toast(e.message, 6000); }
+        flip("#xpost", b, () => api("/api/crosspost", { method: "POST", body: { network: k, enabled: enable } }), enable ? `Reels now also go to ${name}` : `Reels no longer go to ${name}`);
       };
     });
+
+    // pictures, latest posts and followers: at once when they are here already, otherwise as they arrive
+    const pictures = (files) => {
+      if (!v.live() || !$("#latest-posts")) return;
+      const list = postList(files, o.schedule);
+      covers(files);
+      const strip = $("#latest-posts"), x = strip.scrollLeft;
+      strip.innerHTML = list.slice(0, 8).map((p) => postCard(p, files, state.cache["/api/live"]?.data, true)).join("") || '<p class="empty">No posts yet.</p>';
+      strip.scrollLeft = x;
+      thumbs.watch(strip);
+      wirePostCards(strip, list.slice(0, 8), files);
+      const open = (key) => openPost(list.find((p) => folderOf(p) === key), files, { list });
+      page.querySelectorAll(".slot .thumb[data-key], .fn[data-key]").forEach((b) => { b.onclick = () => (draft && b.dataset.key === folderOf(draft) ? view() : open(b.dataset.key)); });
+      const view = () => openPost({ ...draft, draft: true }, files, { onPublish: canPost() ? () => publishDraft(o, draft) : null });
+      if (draft) $("#draft-thumb").onclick = $("#draft-view").onclick = view;
+    };
     if (draft) {
-      const files = (await cached("/api/posts", 30).catch(() => null)) || { folders: {}, rawBase: "" };
-      const imgs = mediaFor(draft, files);
-      if (!$("#draft-thumb")) return; // the person already moved to another page
-      $("#draft-thumb").innerHTML = imgs[0] ? `<img src="${esc(imgs[0])}" alt="">` : "";
-      $("#draft-thumb").onclick = $("#draft-view").onclick = () => openPost({ ...draft, draft: true }, files, canPost() ? () => publishDraft(o, draft) : null);
+      $("#draft-thumb").onclick = $("#draft-view").onclick = () => toast("One moment: the preview is still loading");
+      if ($("#draft-posted")) $("#draft-posted").onclick = () => markDraftPosted(draft);
     }
-    if (draft && $("#draft-posted")) $("#draft-posted").onclick = () => markDraftPosted(draft);
-    // latest posts + followers, after the main render
-    cached("/api/posts", 30).then((p) => {
-      const list = postList(p, o.schedule).slice(0, 3);
-      const live = state.cache["/api/live"]?.data;
-      $("#latest-posts").innerHTML = list.map((x) => postCard(x, p, live, true)).join("") || '<p class="empty">No posts yet.</p>';
-      wirePostCards($("#latest-posts"), list, p);
-    }).catch((e) => { $("#latest-posts").innerHTML = `<p class="error small">${esc(e.message)}</p>`; });
-    if (o.liveEnabled) cached("/api/live", 300).then((l) => { if (l.account) $("#followers").textContent = num(l.account.followers_count); }).catch(() => {});
-    if (busy) state.timers.push(setInterval(() => { bust(); if (location.hash.replace(/^#\/?/, "") === "" && $("#modal").hidden) route(); }, 30000));
+    if (had) pictures(had);
+    cached("/api/posts", 30).then((files) => { if (files !== had) pictures(files); }).catch((e) => {
+      if (!v.live() || had) return;
+      $("#latest-posts").innerHTML = `<p class="error small">${esc(e.message)}</p>`;
+      if (draft) $("#draft-thumb").onclick = $("#draft-view").onclick = () => openPost({ ...draft, draft: true }, { folders: {}, rawBase: "" }, { onPublish: canPost() ? () => publishDraft(o, draft) : null });
+    });
+    if (o.liveEnabled) cached("/api/live", 300).then((l) => { if (l.account && v.live() && $("#followers")) $("#followers").textContent = num(l.account.followers_count); }).catch(() => {});
+
+    // The clock on the day's line moves by itself; the page is asked for news only while the bot is working.
+    every(30000, () => {
+      const n = $(".track-now");
+      if (!n) return;
+      const m = localMinutes(), a = Number(n.dataset.from), b = Number(n.dataset.to), at = `${((Math.max(a, m) - a) / (b - a)) * 100}%`;
+      n.style.left = at;
+      n.firstElementChild.textContent = localHM(new Date());
+      $(".track-past").style.width = at;
+      const d = dayNow(o, today(o), plan.slots, draft);
+      $("#day-line").textContent = d.line;
+      $("#day-sub").textContent = d.sub;
+      if (busy) check(["/api/overview"], { "/api/overview": state.cache["/api/overview"]?.text }, routeSeq);
+    });
   };
 
   async function publishDraft(o, draft) {
@@ -794,7 +1250,7 @@
       bust();
       location.hash = `#/runs?watch=publish&since=${encodeURIComponent(res.started_at)}${res.run?.id ? "&id=" + res.run.id : ""}`;
     } catch (e) {
-      toast(e.message, 8000);
+      oops(e, 8000);
       if (e.data?.changed && e.data.latest) showNewDraft(e.data.latest);
     }
   }
@@ -802,12 +1258,12 @@
   // Overview and open the new draft's preview, with its own Publish button, for a fresh look.
   async function showNewDraft(latest) {
     bust();
-    route();
+    refresh();
     try {
       const o = await cached("/api/overview", 0);
       const draft = latest; // straight from the server's check, newer than any cached Overview
       const files = (await cached("/api/posts", 0).catch(() => null)) || { folders: {}, rawBase: "" };
-      openPost({ ...draft, draft: true }, files, canPost() ? () => publishDraft(o, draft) : null);
+      openPost({ ...draft, draft: true }, files, { onPublish: canPost() ? () => publishDraft(o, draft) : null });
     } catch { /* the Overview still shows the new draft */ }
   }
   // Harish (2026-12-08): he posted the bot's draft on Instagram himself; the bot must not post it again.
@@ -823,8 +1279,8 @@
       await api("/api/draft/posted", { method: "POST", body: { folder: draft.folder || "" } });
       toast("Marked as posted. The bot won't post it.");
       bust();
-      route();
-    } catch (e) { toast(e.message, 6000); }
+      refresh();
+    } catch (e) { oops(e); }
   }
 
   // the checkbox lives inside the confirm box, which is removed on close: remember its value
@@ -837,7 +1293,7 @@
 
   // ---------------------------------------------------------------- New post
 
-  pages.new = async function () {
+  pages.new = async function (v) {
     const [o, gd] = await Promise.all([cached("/api/overview", 15), cached("/api/slots", 15).catch(() => ({ genres: [] }))]);
     const genres = gd.genres || [];
     noteGenres(genres);
@@ -845,42 +1301,50 @@
     noteStyles(styles);
     setOffset(o.schedule.utc_offset);
     if (!canPost()) {
-      page.innerHTML = `<h1>Make a <em>new post</em></h1><div class="callout">Your role is <b>viewer</b>, so you can see everything but not make posts. Ask an admin to make you an editor.</div>`;
+      v.show(`<div class="page-head"><div><h1>Make a <em>new post</em></h1></div></div><div class="callout">Your role is <b>viewer</b>, so you can see everything but not make posts. Ask an admin to make you an editor.</div>`);
       return;
     }
     const slots = Object.entries(o.schedule.slots || {});
-    page.innerHTML = `
+    const ask = query();   // #/new?format=reel&genre=...: a genre's or a style's own "Make a Reel" link
+    const pick = (k, list, d) => (list.includes(ask.get(k)) ? ask.get(k) : d);
+    const fmt0 = pick("format", ["auto", "carousel", "reel"], "auto"), style0 = pick("style", styles.map((g) => g.id), "auto"), genre0 = pick("genre", genres.map((g) => g.id), "auto");
+    const poster = (id) => `https://raw.githubusercontent.com/${o.repo || ""}/${o.branch || "main"}/reel_styles/${encodeURIComponent(id)}/poster.jpg`;
+    v.show(`
       <div class="page-head"><div><h1>Make a <em>new post</em></h1><p class="muted">Make a post right now instead of waiting for the calendar.</p></div></div>
-      <div class="grid grid-2">
+      <div class="grid grid-side new-grid">
         <form class="card" id="new-form">
           <fieldset><legend>Slot</legend><div class="choices">
             <label class="choice"><input type="radio" name="slot" value="next" checked><span>Next open slot<small>recommended</small></span></label>
             ${slots.map(([n, v]) => `<label class="choice"><input type="radio" name="slot" value="${esc(n)}"><span>${esc(cap(n))}<small>${esc(v.window[0])}–${esc(v.window[1])}</small></span></label>`).join("")}
           </div></fieldset>
           <fieldset><legend>Format</legend><div class="choices">
-            <label class="choice"><input type="radio" name="format" value="auto" checked><span>Let the bot decide<small>follows the slot plan</small></span></label>
-            <label class="choice"><input type="radio" name="format" value="carousel"><span>Carousel<small>7 slides</small></span></label>
-            <label class="choice"><input type="radio" name="format" value="reel"><span>Reel<small>20–35 s video</small></span></label>
+            <label class="choice"><input type="radio" name="format" value="auto" ${fmt0 === "auto" ? "checked" : ""}><span>Let the bot decide<small>follows the slot plan</small></span></label>
+            <label class="choice"><input type="radio" name="format" value="carousel" ${fmt0 === "carousel" ? "checked" : ""}><span>Carousel<small>7 slides</small></span></label>
+            <label class="choice"><input type="radio" name="format" value="reel" ${fmt0 === "reel" ? "checked" : ""}><span>Reel<small>20–35 s video</small></span></label>
           </div></fieldset>
           ${genres.length ? `<fieldset id="genre-box"><legend>Reel genre</legend>
-            <select name="genre" class="genre-select"><option value="auto">Follow the slot plan (or take turns)</option>${genres.map((g) => `<option value="${esc(g.id)}">${esc(g.name)}</option>`).join("")}</select>
-            <p class="small muted" style="margin:6px 0 0">Used if this post is a Reel. Claude follows the genre's prompt and invents a brand-new Reel. <a href="#/genres">Edit genres</a></p></fieldset>` : ""}
+            <select name="genre" class="genre-select"><option value="auto">Follow the slot plan (or take turns)</option>${genres.map((g) => `<option value="${esc(g.id)}" ${g.id === genre0 ? "selected" : ""}>${esc(g.name)}</option>`).join("")}</select>
+            <p class="small muted">Used if this post is a Reel. Claude follows the genre's prompt and invents a brand-new Reel. <a href="#/genres">Edit genres</a></p></fieldset>` : ""}
           ${styles.length > 1 ? `<fieldset id="style-box"><legend>Reel style</legend>
-            <select name="style" class="genre-select"><option value="auto">Follow the slot plan (or ${gd.rotate ? "take turns: Rotate is on" : `the default${gd.defaultStyle ? `: ${esc(styleName(gd.defaultStyle))}` : ""}`})</option>${styles.map((g) => `<option value="${esc(g.id)}">${esc(g.name)}</option>`).join("")}</select>
-            <p class="small muted" style="margin:6px 0 0">How the Reel looks. Claude still makes it from scratch. <a href="#/styles">See styles</a></p></fieldset>` : ""}
+            <div class="looks">
+              <label class="look look-auto"><input type="radio" name="style" value="auto" ${style0 === "auto" ? "checked" : ""}><span><i></i><b>Automatic</b><small>${gd.rotate ? "Styles take turns" : `Default${gd.defaultStyle ? `: ${esc(styleName(gd.defaultStyle))}` : ""}`}</small></span></label>
+              ${styles.map((g) => `<label class="look"><input type="radio" name="style" value="${esc(g.id)}" ${style0 === g.id ? "checked" : ""}><span><i>${o.repo ? `<img src="${esc(poster(g.id))}" alt="" loading="lazy" decoding="async">` : ""}</i><b>${esc(g.name)}</b></span></label>`).join("")}
+            </div>
+            <p class="small muted">How the Reel looks. Automatic follows the slot plan first. <a href="#/styles">See styles</a></p></fieldset>` : ""}
           <fieldset><legend>Limits</legend>
             <label class="check"><input type="checkbox" name="force"><span><b>Post anyway</b><br><span class="muted small">Skip the bot's daily limits: ${o.schedule.max_per_day || 3} posts a day, ${o.schedule.min_gap_minutes || 150} min apart, one per slot.</span></span></label>
           </fieldset>
-          <button class="btn" type="submit" id="go">Make the post</button>
+          <div class="form-foot"><p id="go-line" class="small" aria-live="polite"></p><button class="btn" type="submit" id="go">Make the post</button></div>
         </form>
-        <div class="stack">
+        <aside class="stack side">
           <div class="card" id="prediction"></div>
           <div class="card"><h2>Today so far</h2><div id="today-mini"></div></div>
-        </div>
-      </div>`;
+        </aside>
+      </div>`);
+    page.querySelectorAll(".look img").forEach((i) => { i.onerror = () => i.remove(); });
 
     const t = today(o);
-    $("#today-mini").innerHTML = t.posts.length ? `<table><tbody>${t.posts.map((p) => `<tr><td>${p.at ? localHM(p.at) : ""}</td><td>${esc(cap(whereSlot(p, o.schedule)))}</td><td>${esc(p.topic)}</td><td>${esc(cap(p.format || "carousel"))}</td></tr>`).join("")}</tbody></table>` : '<p class="muted">Nothing posted yet today.</p>';
+    $("#today-mini").innerHTML = t.posts.length ? `<ul class="mini-list">${t.posts.map((p) => `<li><b>${p.at ? localHM(p.at) : ""}</b><span>${esc(p.topic)}<small class="muted">${esc(cap(whereSlot(p, o.schedule)))}, ${esc(p.format || "carousel")}</small></span></li>`).join("")}</ul>` : '<p class="muted">Nothing posted yet today.</p>';
 
     const form = $("#new-form");
     const read = () => ({ slot: form.slot.value, format: form.format.value, force: form.force.checked, genre: form.genre ? form.genre.value : "auto", style: form.style ? form.style.value : "auto" });
@@ -890,8 +1354,9 @@
       const p = predict(o, read());
       $("#prediction").innerHTML = `<h2>What will happen</h2>
         <div class="callout ${p.runs ? (p.publishes ? "good" : "info") : "warn"}"><strong>${p.runs ? (p.publishes ? "A new post will be made and published" : "A new post will be made, not published yet") : "Nothing will be posted"}</strong>${esc(p.why)}</div>
-        ${p.warnings.length ? `<div class="callout warn" style="margin-top:10px"><strong>Heads up</strong><ul>${p.warnings.map((w) => `<li>${esc(w)}</li>`).join("")}</ul></div>` : ""}
-        ${p.notes.length ? `<ul class="small muted" style="margin:12px 0 0;padding-left:18px">${p.notes.map((w) => `<li>${esc(w)}</li>`).join("")}</ul>` : ""}`;
+        ${p.warnings.length ? `<div class="callout warn"><strong>Heads up</strong><ul>${p.warnings.map((w) => `<li>${esc(w)}</li>`).join("")}</ul></div>` : ""}
+        ${p.notes.length ? `<ul class="small muted notes">${p.notes.map((w) => `<li>${esc(w)}</li>`).join("")}</ul>` : ""}`;
+      $("#go-line").textContent = p.why;
       $("#go").disabled = !p.runs;
       $("#go").textContent = p.runs ? (p.publishes ? "Make and publish the post" : "Make the post") : "Nothing to post";
       return p;
@@ -918,7 +1383,7 @@
         bust();
         location.hash = `#/runs?watch=calendar&since=${encodeURIComponent(res.started_at)}${res.run?.id ? "&id=" + res.run.id : ""}`;
       } catch (err) {
-        toast(err.message, 7000);
+        oops(err);
         update();
       }
     };
@@ -987,7 +1452,7 @@
     const m = queuedMedia(x)[0];
     if (!m || x.used) return `<div class="q-thumb"><span>${esc(kindLabel(x))}</span></div>`;
     if ((x.kind || "reel") === "reel") return `<button class="q-thumb" data-play="${esc(x.id)}" aria-label="Play the video"><span>▶</span></button>`;
-    return `<div class="q-thumb"><img src="${esc(q.rawBase + m)}" alt="" loading="lazy">${queuedMedia(x).length > 1 ? `<span class="q-count">${queuedMedia(x).length}</span>` : ""}</div>`;
+    return `<div class="q-thumb"><img src="${esc(q.rawBase + m)}" alt="" loading="lazy" decoding="async">${queuedMedia(x).length > 1 ? `<span class="q-count">${queuedMedia(x).length}</span>` : ""}</div>`;
   }
 
   function queueRow(x, q) {
@@ -1014,19 +1479,19 @@
       const cells = slots.map(([name, v]) => {
         const x = waiting.find((e) => e.not_before === day && e.slot === name);
         const on = planFor(q.slotPlan, day, q.schedule).slots[name];
-        if (x) return `<td><button class="q-chip ${on ? "" : "q-off"}" data-open="${esc(x.id)}" title="${esc(x.topic || "")}"><b>${esc(kindLabel(x))}</b><span>${esc(x.topic || x.id)}</span></button></td>`;
+        if (x) return `<td><button class="q-chip ${on ? "" : "q-off"}" data-open="${esc(x.id)}" title="${esc(x.topic || "")}">${(x.kind || "reel") !== "reel" && queuedMedia(x)[0] ? `<img src="${esc(q.rawBase + queuedMedia(x)[0])}" alt="" loading="lazy" decoding="async">` : ""}<b>${esc(kindLabel(x))}</b><span>${esc(x.topic || x.id)}</span></button></td>`;
         const gone = i === 0 && (t.done.has(name) || localMinutes() >= hmToMin(v.window[1]));
         if (gone) return `<td><span class="q-free muted">${t.done.has(name) ? "Posted" : on ? "Closed" : "Off"}</span></td>`;
         if (!on) return `<td><span class="q-free q-off muted" title="Off in the slot plan">Off</span></td>`;
         const label = on.format === "auto" ? "Bot post" : `Bot ${FORMAT_LABEL[on.format].toLowerCase()}`;
-        return `<td>${canPost() ? `<button class="q-free" data-pick="${day}|${esc(name)}">${esc(label)}<span>+ add ours</span></button>` : `<span class="q-free muted">${esc(label)}</span>`}</td>`;
+        return `<td>${canPost() ? `<button class="q-free" data-pick="${day}|${esc(name)}">${esc(label)}<span>Add ours</span></button>` : `<span class="q-free muted">${esc(label)}</span>`}</td>`;
       }).join("");
       rows.push(`<tr><th scope="row">${esc(weekday(day))} <span class="muted">${esc(i === 0 ? "today" : fmtDate(`${day}T06:30:00Z`, false))}</span></th>${cells}</tr>`);
     }
     return `<div class="q-cal-wrap"><table class="q-cal"><thead><tr><th></th>${slots.map(([n, v]) => `<th>${esc(cap(n))}<span class="muted small">${esc(v.window[0])}–${esc(v.window[1])}</span></th>`).join("")}</tr></thead><tbody>${rows.join("")}</tbody></table></div>`;
   }
 
-  pages.queue = async function () {
+  pages.queue = async function (v) {
     const q = await cached("/api/queue", 15);
     setOffset(q.schedule.utc_offset);
     const t = today(q);
@@ -1034,55 +1499,55 @@
     const waiting = items.filter((x) => !x.used).sort((a, b) => (a.not_before + a.slot).localeCompare(b.not_before + b.slot));
     const done = items.filter((x) => x.used).sort((a, b) => (b.used.local_day || "").localeCompare(a.used.local_day || "")).slice(0, 12);
     const slots = Object.entries(q.schedule.slots || {});
-    page.innerHTML = `
+    v.show(`
       <div class="page-head"><div><h1>Our own <em>posts</em></h1><p class="muted">Upload a Reel, a photo or a carousel and pick its day and slot. The calendar posts it then, instead of making a post itself.</p></div></div>
       <div class="grid grid-2 q-top">
-        ${canPost() ? `<form class="card" id="q-form" novalidate>
-          <h2 style="margin-bottom:14px">Add a post</h2>
+        ${canPost() ? `<form class="card" id="q-form" data-guard novalidate>
+          <div class="card-head"><h2>Add a post</h2><button type="button" class="linkish small" id="q-forget" hidden>Start over</button></div>
           <fieldset><legend>What is it?</legend><div class="choices">
             <label class="choice"><input type="radio" name="kind" value="reel" checked><span>Reel<small>one video, 3 s to 15 min</small></span></label>
             <label class="choice"><input type="radio" name="kind" value="image"><span>Photo<small>one picture</small></span></label>
             <label class="choice"><input type="radio" name="kind" value="carousel"><span>Carousel<small>2 to 10 pictures</small></span></label>
           </div></fieldset>
           <fieldset><legend id="q-files-label">Video</legend>
-            <label class="q-drop" id="q-drop"><input type="file" id="q-file"><span id="q-drop-text">Choose a video</span></label>
+            <label class="q-drop" id="q-drop"><input type="file" id="q-file"><span id="q-drop-text">Choose a video</span><small class="muted q-drop-hint">or drop it here</small></label>
             <div class="q-previews" id="q-previews"></div>
-            <p class="small muted" id="q-file-hint" style="margin-top:8px"></p>
+            <p class="small muted" id="q-file-hint"></p>
           </fieldset>
           <fieldset><legend><label for="q-caption">Caption</label></legend>
             <textarea id="q-caption" rows="6" placeholder="The words and hashtags that go under the post"></textarea>
-            <p class="small muted" style="margin-top:6px"><span id="q-count">0</span>${q.captionFooter ? ` · this line is added at the end: <i>${esc(q.captionFooter)}</i>` : ""}</p>
+            <p class="small muted"><span id="q-count">0</span>${q.captionFooter ? ` · this line is added at the end: <i>${esc(q.captionFooter)}</i>` : ""}</p>
           </fieldset>
           <fieldset><legend>When</legend>
-            <div class="row" style="gap:12px;align-items:center"><input type="date" id="q-day" min="${t.day}" value="${t.day}" aria-label="Day"><span class="muted small" id="q-day-note"></span></div>
-            <div class="choices" style="margin-top:10px">${slots.map(([n, v], i) => `<label class="choice"><input type="radio" name="slot" value="${esc(n)}" ${i === 0 ? "checked" : ""}><span>${esc(cap(n))}<small>${esc(v.window[0])}–${esc(v.window[1])}</small></span></label>`).join("")}</div>
+            <div class="row"><input type="date" id="q-day" min="${t.day}" value="${t.day}" aria-label="Day"><span class="muted small" id="q-day-note"></span></div>
+            <div class="choices">${slots.map(([n, v], i) => `<label class="choice"><input type="radio" name="slot" value="${esc(n)}" ${i === 0 ? "checked" : ""}><span>${esc(cap(n))}<small>${esc(v.window[0])}–${esc(v.window[1])}</small></span></label>`).join("")}</div>
           </fieldset>
           <fieldset><legend><label for="q-angle">Kind of post</label></legend>
             <select id="q-angle">${Object.entries(ANGLE_LABEL).map(([v, l]) => `<option value="${esc(v)}">${esc(l)}</option>`).join("")}</select>
-            <p class="small muted" style="margin-top:6px">Only used so the bot balances its own posts around it (for example, one promotional post a day).</p>
+            <p class="small muted">Only used so the bot balances its own posts around it (for example, one promotional post a day).</p>
           </fieldset>
           <fieldset id="q-cover-box"><legend><label for="q-cover">Cover frame</label></legend>
-            <div class="row" style="gap:10px;align-items:center"><input type="number" id="q-cover" min="0" step="0.5" value="1" style="width:90px"><span class="muted small">seconds into the video</span></div>
+            <div class="row"><input type="number" id="q-cover" min="0" step="0.5" value="1"><span class="muted small">seconds into the video</span></div>
           </fieldset>
           <fieldset id="q-trial-box"><legend>Trial Reel</legend>
-            <label class="check"><input type="checkbox" id="q-trial"><span>Post as a trial Reel<small class="muted" style="display:block">Instagram shows it to people who don't follow us first, so we can test it before our followers see it.</small></span></label>
-            <div class="choices" id="q-trial-how" style="margin-top:10px" hidden>
+            <label class="check"><input type="checkbox" id="q-trial"><span><b>Post as a trial Reel</b><small class="muted">Instagram shows it to people who don't follow us first, so we can test it before our followers see it.</small></span></label>
+            <div class="choices" id="q-trial-how" hidden>
               <label class="choice"><input type="radio" name="trial" value="auto" checked><span>Share if it does well<small>Instagram decides from how it does</small></span></label>
               <label class="choice"><input type="radio" name="trial" value="manual"><span>I'll decide<small>share it in the Instagram app</small></span></label>
             </div>
           </fieldset>
           <div id="q-check"></div>
           <div class="q-progress" id="q-progress" hidden><div></div><span class="small muted"></span></div>
-          <button class="btn" type="submit" id="q-go" style="margin-top:12px">Add to the queue</button>
-        </form>` : `<div class="card"><h2>Add a post</h2><div class="callout" style="margin-top:10px">Your role is <b>viewer</b>, so you can see the queue but not add to it. Ask an admin to make you an editor.</div></div>`}
+          <div class="form-foot"><button class="btn" type="submit" id="q-go">Add to the queue</button></div>
+        </form>` : `<div class="card"><h2>Add a post</h2><div class="callout">Your role is <b>viewer</b>, so you can see the queue but not add to it. Ask an admin to make you an editor.</div></div>`}
         <div class="card"><div class="card-head"><h2>Next ${QUEUE_DAYS} days</h2><span class="muted small">times in ${tzLabel()}</span></div>
           ${queueCalendar(q)}
-          <p class="small muted" style="margin-top:10px">Each slot posts one of ours if one is queued, otherwise the bot makes its post as usual. The daily limits still apply: one post per slot, ${q.schedule.max_per_day || 3} a day, ${q.schedule.min_gap_minutes || 150} min apart.</p>
+          <p class="small muted">Each slot posts one of ours if one is queued, otherwise the bot makes its post as usual. The daily limits still apply: one post per slot, ${q.schedule.max_per_day || 3} a day, ${q.schedule.min_gap_minutes || 150} min apart.</p>
         </div>
       </div>
-      <div class="card" style="margin-top:16px"><div class="card-head"><h2>Waiting</h2><span class="muted small">${waiting.length} post${waiting.length === 1 ? "" : "s"}</span></div>
+      <div class="card"><div class="card-head"><h2>Waiting</h2><span class="muted small">${waiting.length} post${waiting.length === 1 ? "" : "s"}</span></div>
         <div id="q-waiting">${waiting.map((x) => queueRow(x, q)).join("") || '<p class="empty">Nothing queued yet. Add a post and it shows up here and on the calendar.</p>'}</div></div>
-      ${done.length ? `<div class="card"><div class="card-head"><h2>Already taken</h2><a href="#/posts" class="small">See them in Posts</a></div><div>${done.map((x) => queueRow(x, q)).join("")}</div></div>` : ""}`;
+      ${done.length ? `<div class="card"><div class="card-head"><h2>Already taken</h2><a href="#/posts" class="small">See them in Posts</a></div><div>${done.map((x) => queueRow(x, q)).join("")}</div></div>` : ""}`);
 
     wireQueueList(q);
     page.querySelectorAll("[data-open]").forEach((b) => { b.onclick = () => openQueued(q, b.dataset.open); });
@@ -1102,8 +1567,8 @@
           await api("/api/queue/delete", { method: "POST", body: { id: x.id } });
           toast("Removed from the queue");
           bust();
-          route();
-        } catch (e) { toast(e.message, 7000); }
+          refresh();
+        } catch (e) { oops(e); }
       };
     });
   }
@@ -1119,7 +1584,7 @@
       <div class="detail">
         <div class="viewer">${isReel ? `<div class="frame reel" id="q-frame">${urls[0] ? '<span class="spinner"></span>' : '<span class="muted">The file was removed after posting</span>'}</div>`
           : `<div class="frame"><img src="${esc(urls[0] || "")}" alt="Picture 1" id="q-img"></div>${urls.length > 1 ? `<div class="strip">${urls.map((u, i) => `<button data-i="${i}" class="${i ? "" : "on"}" aria-label="Picture ${i + 1}"><img src="${esc(u)}" alt=""></button>`).join("")}</div>` : ""}`}</div>
-        <div class="stack" style="gap:12px">
+        <div class="stack">
           <dl class="kv"><dt>Kind</dt><dd>${esc(kindLabel(x))}</dd><dt>Day</dt><dd>${esc(weekday(x.not_before))} ${esc(dayLabel(x.not_before))}</dd><dt>Slot</dt><dd>${esc(cap(x.slot))}</dd>
             ${isReel && x.trial ? `<dt>Trial</dt><dd>Shown to non-followers first. ${esc(TRIAL_LABEL[x.trial] || "")}.</dd>` : ""}
             <dt>Status</dt><dd><span class="badge ${s.cls}">${esc(s.text)}</span></dd>${x.added_by ? `<dt>Added by</dt><dd>${esc(x.added_by)}${x.added_at ? `, ${esc(fmtDate(x.added_at))}` : ""}</dd>` : ""}</dl>
@@ -1158,17 +1623,17 @@
     const slots = Object.entries(q.schedule.slots || {});
     const t = today(q);
     openModal(`<h2 id="modal-title">Edit or move</h2>
-      <form class="stack" id="q-edit" style="gap:14px">
-        <div class="row" style="gap:12px;align-items:center"><input type="date" id="qe-day" min="${t.day}" value="${esc(x.not_before >= t.day ? x.not_before : t.day)}" aria-label="Day"></div>
+      <form class="stack" id="q-edit">
+        <div class="row"><input type="date" id="qe-day" min="${t.day}" value="${esc(x.not_before >= t.day ? x.not_before : t.day)}" aria-label="Day"></div>
         <div class="choices">${slots.map(([n, v]) => `<label class="choice"><input type="radio" name="slot" value="${esc(n)}" ${x.slot === n ? "checked" : ""}><span>${esc(cap(n))}<small>${esc(v.window[0])}–${esc(v.window[1])}</small></span></label>`).join("")}</div>
-        <label class="stack" style="gap:6px"><span>Caption</span><textarea id="qe-caption" rows="7">${esc(x.caption || "")}</textarea></label>
-        <label class="stack" style="gap:6px"><span>Kind of post</span><select id="qe-angle">${Object.entries(ANGLE_LABEL).map(([v, l]) => `<option value="${esc(v)}" ${(x.angle || "educational") === v ? "selected" : ""}>${esc(l)}</option>`).join("")}</select></label>
-        ${(x.kind || "reel") === "reel" ? `<label class="stack" style="gap:6px"><span>Trial Reel</span><select id="qe-trial">
+        <label class="field"><span>Caption</span><textarea id="qe-caption" rows="7">${esc(x.caption || "")}</textarea></label>
+        <label class="field"><span>Kind of post</span><select id="qe-angle">${Object.entries(ANGLE_LABEL).map(([v, l]) => `<option value="${esc(v)}" ${(x.angle || "educational") === v ? "selected" : ""}>${esc(l)}</option>`).join("")}</select></label>
+        ${(x.kind || "reel") === "reel" ? `<label class="field"><span>Trial Reel</span><select id="qe-trial">
           <option value="">No, a normal Reel for our followers</option>
           <option value="auto" ${x.trial === "auto" ? "selected" : ""}>Yes, shared with followers if it does well</option>
           <option value="manual" ${x.trial === "manual" ? "selected" : ""}>Yes, we decide in the Instagram app</option></select></label>` : ""}
         <p class="error small" id="qe-err" hidden></p>
-        <div class="row" style="justify-content:flex-end"><button type="button" class="btn btn-ghost" id="qe-cancel">Cancel</button><button class="btn" type="submit" id="qe-save">Save</button></div>
+        <div class="row modal-acts"><button type="button" class="btn btn-ghost" id="qe-cancel">Cancel</button><button class="btn" type="submit" id="qe-save">Save</button></div>
       </form>`, (el) => {
       el.querySelector("#qe-cancel").onclick = closeModal;
       el.querySelector("#q-edit").onsubmit = async (e) => {
@@ -1181,7 +1646,7 @@
           closeModal();
           toast("Saved");
           bust();
-          route();
+          refresh();
         } catch (err) {
           el.querySelector("#qe-err").textContent = err.message;
           el.querySelector("#qe-err").hidden = false;
@@ -1268,9 +1733,10 @@
       $("#q-previews").innerHTML = picked.map((p, i) => `<div class="q-prev">
         ${/\.(mp4|mov|m4v)$/i.test(p.file.name) ? `<video src="${p.url}" muted playsinline controls preload="metadata"></video>` : `<img src="${p.url}" alt="">`}
         <div class="q-prev-bar"><span class="small">${k === "carousel" ? `${i + 1}. ` : ""}${esc(p.file.name)} · ${mb(p.file.size)}${p.seconds ? ` · ${Math.round(p.seconds)} s` : ""}</span>
-          <span>${k === "carousel" && i > 0 ? `<button type="button" class="btn btn-ghost btn-sm" data-left="${i}" aria-label="Move earlier">←</button>` : ""}<button type="button" class="btn btn-ghost btn-sm" data-rm="${i}" aria-label="Remove">×</button></span></div></div>`).join("");
+          <span>${k === "carousel" && i > 0 ? `<button type="button" class="btn btn-ghost btn-sm" data-left="${i}" aria-label="Move earlier">←</button>` : ""}${k === "carousel" && i < picked.length - 1 ? `<button type="button" class="btn btn-ghost btn-sm" data-right="${i}" aria-label="Move later">→</button>` : ""}<button type="button" class="btn btn-ghost btn-sm" data-rm="${i}" aria-label="Remove">×</button></span></div></div>`).join("");
       $("#q-previews").querySelectorAll("[data-rm]").forEach((b) => { b.onclick = () => { const [p] = picked.splice(Number(b.dataset.rm), 1); URL.revokeObjectURL(p.url); drawFiles(); check(); }; });
-      $("#q-previews").querySelectorAll("[data-left]").forEach((b) => { b.onclick = () => { const i = Number(b.dataset.left); [picked[i - 1], picked[i]] = [picked[i], picked[i - 1]]; drawFiles(); }; });
+      $("#q-previews").querySelectorAll("[data-left]").forEach((b) => { b.onclick = () => { const i = Number(b.dataset.left); [picked[i - 1], picked[i]] = [picked[i], picked[i - 1]]; drawFiles(); check(); }; });
+      $("#q-previews").querySelectorAll("[data-right]").forEach((b) => { b.onclick = () => { const i = Number(b.dataset.right); [picked[i + 1], picked[i]] = [picked[i], picked[i + 1]]; drawFiles(); check(); }; });
     }
 
     function check() {
@@ -1278,8 +1744,8 @@
       $("#q-count").textContent = `${$("#q-caption").value.trim().length + footer} / 2200 characters`;
       const day = $("#q-day").value;
       $("#q-day-note").textContent = day ? `${weekday(day)}, ${dayLabel(day)}` : "";
-      $("#q-check").innerHTML = (p.errors.length && (picked.length || $("#q-caption").value.trim()) ? `<div class="callout bad" style="margin-top:4px"><strong>Before it can be added</strong><ul>${p.errors.map((w) => `<li>${esc(w)}</li>`).join("")}</ul></div>` : "")
-        + (p.warnings.length ? `<div class="callout warn" style="margin-top:8px"><strong>Heads up</strong><ul>${p.warnings.map((w) => `<li>${esc(w)}</li>`).join("")}</ul></div>` : "");
+      $("#q-check").innerHTML = (p.errors.length && (picked.length || $("#q-caption").value.trim()) ? `<div class="callout bad"><strong>Before it can be added</strong><ul>${p.errors.map((w) => `<li>${esc(w)}</li>`).join("")}</ul></div>` : "")
+        + (p.warnings.length ? `<div class="callout warn"><strong>Heads up</strong><ul>${p.warnings.map((w) => `<li>${esc(w)}</li>`).join("")}</ul></div>` : "");
       $("#q-go").disabled = p.errors.length > 0;
       return p;
     }
@@ -1309,8 +1775,42 @@
         if (r) r.checked = true;
         check();
         form.scrollIntoView({ behavior: "smooth", block: "start" });
+        toast(`Adding to ${weekday(day)} ${dayLabel(day)}, ${slot}`);
       };
     });
+    // The words, day and slot you were working on are kept for this tab, so a reload or a look at another page
+    // doesn't lose them (a chosen file can't be kept: browsers don't allow it).
+    const NOTE = "rxt-queue-draft";
+    const forget = () => { try { sessionStorage.removeItem(NOTE); } catch { /* private mode */ } };
+    const keep = () => { try { sessionStorage.setItem(NOTE, JSON.stringify({ kind: kind(), caption: $("#q-caption").value, day: $("#q-day").value, slot: form.slot.value, angle: $("#q-angle").value })); } catch { /* private mode */ } };
+    // start on the next slot that is really free, not one that has already gone
+    (() => {
+      const day0 = today(q), now = localMinutes();
+      for (let i = 0; i < 60; i++) {
+        const day = addDays(day0.day, i), plan = planFor(q.slotPlan, day, q.schedule).slots;
+        const free = slotOrder(q.schedule).find((n) => plan[n] && !(q.items || []).some((x) => !x.used && x.not_before === day && x.slot === n)
+          && !(i === 0 && (day0.done.has(n) || now >= hmToMin(q.schedule.slots[n].window[1]))));
+        if (free) { $("#q-day").value = day; form.slot.value = free; return; }
+      }
+    })();
+    try {
+      const n = JSON.parse(sessionStorage.getItem(NOTE) || "null");
+      if (n && n.caption && n.caption.trim()) {
+        form.kind.value = n.kind || "reel";
+        $("#q-caption").value = n.caption;
+        if (n.day >= today(q).day) $("#q-day").value = n.day;
+        if (n.slot) form.slot.value = n.slot;
+        if (n.angle) $("#q-angle").value = n.angle;
+        $("#q-forget").hidden = false;
+      }
+    } catch { /* nothing kept */ }
+    $("#q-forget").onclick = () => { forget(); form.classList.remove("dirty"); refresh(); };
+    form.addEventListener("input", keep);
+    form.addEventListener("change", keep);
+    const drop = $("#q-drop");
+    ["dragenter", "dragover"].forEach((t) => drop.addEventListener(t, () => drop.classList.add("over")));
+    ["dragleave", "drop"].forEach((t) => drop.addEventListener(t, () => drop.classList.remove("over")));
+
     drawFiles();
     $("#q-trial").onchange = () => { $("#q-trial-how").hidden = !$("#q-trial").checked; };
     const trialPick = () => (kind() === "reel" && $("#q-trial").checked ? form.trial.value : null);
@@ -1334,6 +1834,7 @@
       if (!ok) return;
       const go = $("#q-go");
       go.disabled = true;
+      form.classList.add("busy");
       form.querySelectorAll("input,textarea,select,button").forEach((x) => { x.disabled = true; });
       const bar = $("#q-progress");
       bar.hidden = false;
@@ -1353,12 +1854,16 @@
         await api("/api/queue", { method: "POST", body: { kind: k, files, caption: $("#q-caption").value, day, slot, angle: $("#q-angle").value, cover_ms: Math.round(Number($("#q-cover").value || 1) * 1000), trial: trialPick() } });
         picked.splice(0).forEach((x) => URL.revokeObjectURL(x.url));
         toast(`Queued for ${dayLabel(day)}, ${slot} slot`);
+        forget();
+        form.classList.remove("dirty", "busy");
         bust();
-        route();
+        refresh();
+        document.querySelector("#q-waiting")?.scrollIntoView({ behavior: "smooth", block: "center" });
       } catch (err) {
         bar.hidden = true;
         form.querySelectorAll("input,textarea,select,button").forEach((x) => { x.disabled = false; });
-        toast(err.message, 9000);
+        form.classList.remove("busy");
+        oops(err, 9000);
         check();
       }
     };
@@ -1382,7 +1887,7 @@
       x.onload = () => {
         let data = null;
         try { data = JSON.parse(x.responseText); } catch { /* empty */ }
-        if (x.status === 401) { state.me = null; bust(); showSignIn("Your session ended. Please sign in again."); reject(new Error("please sign in")); return; }
+        if (x.status === 401) { signedOut(); showSignIn("Your session ended. Please sign in again."); reject(new Error("please sign in")); return; }
         if (x.status >= 200 && x.status < 300 && data && data.sha) resolve(data.sha);
         else reject(new Error((data && data.error) || (x.status === 413 ? "that file is too big to upload" : `upload failed (${x.status})`)));
       };
@@ -1417,23 +1922,366 @@
     return { measured: measured && measured.metrics ? measured.metrics : null, live: l, permalink: (measured && measured.permalink) || (l && l.permalink) };
   }
 
+  // One post in a grid: the picture carries it, the words sit under it.
   function postCard(p, files, live, compact) {
     const img = mediaFor(p, files)[0];
     const m = metricsFor(p, files, live);
     const nums = m.measured || m.live;
-    return `<button class="post-card" data-key="${esc(folderOf(p))}">
-      <div class="thumb">${img ? `<img src="${esc(img)}" alt="" loading="lazy">` : ""}
-        <span class="fmt badge ${p.draft ? "warn" : "brand"}">${p.draft ? "Draft" : esc(cap(p.format || "carousel"))}</span></div>
-      <div class="body"><div class="topic">${esc(p.topic)}</div>
-        ${compact ? "" : `<div class="meta">${esc(dayLabel(whereDay(p)))}${p.slot ? " · " + esc(cap(p.slot)) : ""} · ${esc(cap(p.content_type || p.angle || ""))}</div>`}
-        ${nums && !compact ? `<div class="nums"><span><b>${num(nums.reach)}</b> reach</span><span><b>${num(nums.saved)}</b> saves</span><span><b>${num(nums.shares)}</b> shares</span></div>` : ""}
-      </div></button>`;
+    const reel = p.format === "reel";
+    return `<button class="post-card${reel ? " is-reel" : ""}" data-key="${esc(folderOf(p))}">
+      <span class="thumb">${thumbs.img(img)}
+        ${p.draft ? '<span class="fmt badge warn">Draft</span>' : reel ? '<span class="fmt fmt-reel" title="Reel"><i></i></span>' : ""}</span>
+      <span class="body"><span class="topic">${esc(p.topic)}</span>
+        <span class="meta">${esc([dayLabel(whereDay(p)), p.slot && cap(p.slot)].filter(Boolean).join(", "))}</span>
+        ${nums && !compact ? `<span class="nums"><span><b>${num(reel && nums.views ? nums.views : nums.reach)}</b> ${reel && nums.views ? "views" : "reached"}</span><span><b>${num(nums.saved)}</b> saves</span><span><b>${num(nums.shares)}</b> shares</span></span>` : ""}
+      </span></button>`;
   }
 
   function wirePostCards(root, list, files) {
     root.querySelectorAll(".post-card").forEach((el) => {
-      el.onclick = () => openPost(list.find((p) => folderOf(p) === el.dataset.key), files);
+      el.onclick = () => openPost(list.find((p) => folderOf(p) === el.dataset.key), files, { list });
     });
+  }
+
+  const SORTS = {
+    new: ["Newest first", null],
+    old: ["Oldest first", null],
+    reach: ["Most reached", (m) => m.reach],
+    views: ["Most viewed", (m) => m.views],
+    saved: ["Most saved", (m) => m.saved],
+    shares: ["Most shared", (m) => m.shares],
+  };
+
+  pages.posts = async function (v) {
+    const [files, o] = await Promise.all([cached("/api/posts", 30), cached("/api/overview", 30)]);
+    setOffset(o.schedule.utc_offset);
+    const all = postList(files, o.schedule);
+    const types = [...new Set(all.map((p) => p.content_type).filter(Boolean))].sort();
+    const fmt = (p) => p.format || "carousel";
+    const count = (f) => all.filter((p) => fmt(p) === f).length;
+    // what you filtered by lives in the address, so Back and reload bring it back
+    const q = query();
+    const ui = { format: q.get("format") || "", type: q.get("type") || "", slot: q.get("slot") || "", sort: SORTS[q.get("sort")] ? q.get("sort") : "new", q: q.get("q") || "" };
+    v.show(`
+      <div class="page-head"><div><h1>Every <em>post</em></h1><p class="muted">${plural(all.length, "post")}. Open one to see its slides or Reel, caption and numbers.</p></div></div>
+      <div class="filters">
+        <label class="search"><span class="sr-only">Search posts</span><input type="search" id="f-q" placeholder="Search topics and captions" value="${esc(ui.q)}" autocomplete="off" spellcheck="false"></label>
+        <div class="seg" id="f-format" role="group" aria-label="Format">${[["", "All", all.length], ["reel", "Reels", count("reel")], ["carousel", "Carousels", count("carousel")], ["image", "Photos", count("image")]].filter(([k, , n]) => !k || n).map(([k, l, n]) => `<button data-v="${k}" aria-pressed="${ui.format === k}" class="${ui.format === k ? "on" : ""}">${l} <span>${n}</span></button>`).join("")}</div>
+        <select id="f-type" aria-label="Content type"><option value="">All content types</option>${types.map((t) => `<option value="${esc(t)}" ${ui.type === t ? "selected" : ""}>${esc(cap(t))}</option>`).join("")}</select>
+        <select id="f-slot" aria-label="Slot"><option value="">All slots</option>${slotOrder(o.schedule).map((s) => `<option value="${esc(s)}" ${ui.slot === s ? "selected" : ""}>${esc(cap(s))}</option>`).join("")}</select>
+        <select id="f-sort" aria-label="Order">${Object.entries(SORTS).map(([k, [l]]) => `<option value="${k}" ${ui.sort === k ? "selected" : ""}>${l}</option>`).join("")}</select>
+      </div>
+      <p class="muted small found" id="found" role="status"></p>
+      <div class="post-grid" id="grid"></div><div id="grid-end"></div>`);
+    let live = state.cache["/api/live"]?.data || null, list = [], drawn = 0;
+    const STEP = 24, grid = $("#grid");
+    const numsOf = (p) => { const m = metricsFor(p, files, live); return m.measured || m.live; };
+    const more = () => {
+      if (drawn >= list.length) return;
+      const part = list.slice(drawn, drawn + STEP);
+      drawn += part.length;
+      grid.insertAdjacentHTML("beforeend", part.map((p) => postCard(p, files, live)).join(""));
+      thumbs.watch(grid);
+      wirePostCards(grid, list, files);
+    };
+    const draw = () => {
+      const words = ui.q.toLowerCase().split(/\s+/).filter(Boolean);
+      const by = SORTS[ui.sort][1];
+      list = all.filter((p) => (!ui.format || fmt(p) === ui.format) && (!ui.type || p.content_type === ui.type) && (!ui.slot || p.slot === ui.slot)
+        && (!words.length || words.every((w) => `${p.topic} ${p.hook || ""} ${p.caption || ""} ${p.reel_genre || ""} ${p.topic_area || ""}`.toLowerCase().includes(w))));
+      if (ui.sort === "old") list = list.slice().reverse();
+      else if (by) list = list.filter((p) => numsOf(p)).sort((a, b) => (by(numsOf(b)) || 0) - (by(numsOf(a)) || 0));
+      const on = ui.format || ui.type || ui.slot || words.length;
+      $("#found").innerHTML = on || by ? `${plural(list.length, "post")}${by ? " with numbers so far" : ""}${on ? ' <button class="linkish" id="f-clear">Clear filters</button>' : ""}` : "";
+      if ($("#f-clear")) $("#f-clear").onclick = () => { Object.assign(ui, { format: "", type: "", slot: "", q: "" }); $("#f-q").value = $("#f-type").value = $("#f-slot").value = ""; save(); };
+      grid.innerHTML = list.length ? "" : `<div class="empty"><h2>No posts match</h2><p>${words.length ? `Nothing mentions “${esc(ui.q)}”` : "Nothing fits these filters"}. Clear a filter to see more.</p></div>`;
+      drawn = 0;
+      more();
+    };
+    const save = () => {
+      document.querySelectorAll("#f-format button").forEach((b) => { const on = b.dataset.v === ui.format; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
+      const p = new URLSearchParams();
+      Object.entries(ui).forEach(([k, x]) => { if (x && !(k === "sort" && x === "new")) p.set(k, x); });
+      here = `#/posts${p.toString() ? `?${p}` : ""}`;
+      history.replaceState(null, "", here);
+      draw();
+    };
+    document.querySelectorAll("#f-format button").forEach((b) => { b.onclick = () => { ui.format = b.dataset.v; save(); }; });
+    [["#f-type", "type"], ["#f-slot", "slot"], ["#f-sort", "sort"]].forEach(([s, k]) => { $(s).onchange = () => { ui[k] = $(s).value; save(); }; });
+    let t = 0;
+    $("#f-q").oninput = () => { clearTimeout(t); t = setTimeout(() => { ui.q = $("#f-q") ? $("#f-q").value.trim() : ""; if (v.live()) save(); }, 160); };
+    draw();
+    new IntersectionObserver((e, io) => { if (!v.live()) io.disconnect(); else if (e.some((x) => x.isIntersecting)) more(); }, { rootMargin: "1200px 0px" }).observe($("#grid-end"));
+    if (o.liveEnabled && !live) cached("/api/live", 300).then((l) => {   // today's numbers for posts not measured yet
+      live = l;
+      if (!v.live() || !l || !l.posts) return;
+      grid.querySelectorAll(".post-card").forEach((el) => {
+        const p = list.find((x) => folderOf(x) === el.dataset.key);
+        if (p && !el.querySelector(".nums") && numsOf(p)) { el.insertAdjacentHTML("afterend", postCard(p, files, live)); el.remove(); }
+      });
+      thumbs.watch(grid);
+      wirePostCards(grid, list, files);
+    }).catch(() => {});
+  };
+
+  // One post up close. `list` is what it was opened from: arrows (and the arrow keys) step through it.
+  function openPost(p, files, { onPublish = null, list = null } = {}) {
+    if (!p) return;
+    const at0 = list ? list.indexOf(p) : -1, prev = at0 > 0 ? list[at0 - 1] : null, next = at0 >= 0 && at0 < list.length - 1 ? list[at0 + 1] : null;
+    const step = (to) => { if (to) openPost(to, files, { list }); };
+    const imgs = mediaFor(p, files);
+    const isReel = (p.format || "") === "reel";
+    const live = state.cache["/api/live"]?.data;
+    const m = metricsFor(p, files, live);
+    const metricRows = (x, label) => x ? `<h3>${label}</h3><dl class="facts">
+        ${x.views !== undefined ? `<div><dt>Views</dt><dd>${num(x.views)}</dd></div>` : ""}<div><dt>Reach</dt><dd>${num(x.reach)}</dd></div><div><dt>Saves</dt><dd>${num(x.saved)}</dd></div><div><dt>Shares</dt><dd>${num(x.shares)}</dd></div>
+        <div><dt>Likes</dt><dd>${num(x.likes)}</dd></div><div><dt>Comments</dt><dd>${num(x.comments)}</dd></div>
+        ${x.ig_reels_avg_watch_time !== undefined ? `<div><dt>Average watch</dt><dd>${num1(x.ig_reels_avg_watch_time / 1000)} s</dd></div>` : ""}</dl>` : "";
+    const reasons = p.plan_reasons ? `<details class="why"><summary>Why the bot chose this</summary><dl class="kv">${Object.entries(p.plan_reasons).map(([k, v]) => `<dt>${esc(cap(k.replace(/_/g, " ")))}</dt><dd>${esc(v)}</dd>`).join("")}</dl></details>` : "";
+    openModal(`${list && list.length > 1 ? `<div class="modal-nav"><button class="btn btn-ghost btn-sm" data-to="prev" ${prev ? "" : "disabled"}>Newer</button><span class="muted small">${at0 + 1} of ${list.length}</span><button class="btn btn-ghost btn-sm" data-to="next" ${next ? "" : "disabled"}>Older</button></div>` : ""}<div class="detail">
+      <div class="viewer">
+        <div class="frame-wrap"><div class="frame ${isReel ? "reel" : ""}" id="frame">${imgs[0] ? `<img src="${esc(imgs[0])}" alt="Slide 1">` : '<span class="muted">No preview</span>'}</div>
+          ${isReel ? `<button class="reel-play-btn" id="play" aria-label="Play the Reel (loads the video from GitHub, kept 30 days)" title="Play the Reel">▶</button>` : ""}
+          ${!isReel && imgs.length > 1 ? `<button class="nav-arrow prev" data-step="-1" aria-label="Previous slide">‹</button><button class="nav-arrow next" data-step="1" aria-label="Next slide">›</button><span class="slide-count" id="slide-count">1 / ${imgs.length}</span>` : ""}</div>
+        ${!isReel && imgs.length > 1 ? `<div class="strip">${imgs.map((u, i) => `<button data-i="${i}" class="${i ? "" : "on"}" aria-label="Slide ${i + 1}"><img src="${esc(u)}" alt=""></button>`).join("")}</div>` : ""}
+        ${isReel ? `<div class="reel-status muted small" id="reel-status"></div>` : ""}
+      </div>
+      <div class="stack">
+        <h2 id="modal-title">${esc(p.topic)}</h2>
+        <div class="tags">
+          ${p.draft ? '<span class="badge warn">Draft, not published</span>' : '<span class="badge good">Published</span>'}
+          <span class="badge brand">${esc(cap(p.format || "carousel"))}</span>
+          ${p.content_type ? `<span class="badge">${esc(p.content_type)}</span>` : ""}
+          ${p.slot ? `<span class="badge">${esc(p.slot)}</span>` : ""}
+          ${p.forced ? '<span class="badge warn">posted anyway</span>' : ""}
+          ${p.trial ? '<span class="badge info">trial Reel</span>' : ""}
+        </div>
+        <dl class="kv">
+          <dt>When</dt><dd>${p.at ? esc(fmtDate(p.at)) + " " + tzLabel() : esc(dayLabel(whereDay(p)))}</dd>
+          ${p.hook ? `<dt>Hook</dt><dd>${esc(p.hook)}</dd>` : ""}
+          ${p.hook_style ? `<dt>Hook style</dt><dd>${esc(p.hook_style)}</dd>` : ""}
+          ${p.topic_area ? `<dt>Topic area</dt><dd>${esc(p.topic_area)}</dd>` : ""}
+          ${p.template && p.template !== "reel" ? `<dt>Design</dt><dd>${esc(p.template)}</dd>` : ""}
+          ${p.trend && p.trend.headline ? `<dt>Trend</dt><dd>${p.trend.link && /^https?:/.test(p.trend.link) ? `<a href="${esc(p.trend.link)}" target="_blank" rel="noopener noreferrer">${esc(p.trend.headline)}</a>` : esc(p.trend.headline)}${p.trend.source ? ` <span class="muted">(${esc(p.trend.source)})</span>` : ""}</dd>` : ""}
+          ${m.permalink && /^https:\/\/(www\.)?instagram\.com\//.test(m.permalink) ? `<dt>Instagram</dt><dd><a href="${esc(m.permalink)}" target="_blank" rel="noopener noreferrer">Open post</a></dd>` : ""}
+        </dl>
+        ${metricRows(m.measured, "Results at 3 days")}
+        ${!m.measured ? metricRows(m.live, "Live numbers") : ""}
+        ${!m.measured && !m.live && !p.draft ? '<p class="muted small">Numbers appear here 3 days after posting, when the bot measures each post.</p>' : ""}
+        ${p.caption ? `<div class="cap-head"><h3>Caption</h3><button class="btn btn-ghost btn-sm" id="copy-cap">Copy</button></div><div class="caption">${esc(p.caption)}</div>` : ""}
+        ${reasons}
+        ${isReel ? `<div class="row"><button class="btn btn-ghost btn-sm" id="reel-download">Download Reel</button><span class="muted small">MP4, to post it on Instagram yourself${p.draft ? " (then press Mark as posted on the Overview)" : ""}</span></div>` : ""}
+        ${isReel && canPost() && p.folder && /^\d{4}-\d{2}-\d{2}_\d{6}$/.test(p.folder) && !p.reel_style ? `<div class="row"><button class="btn btn-ghost btn-sm" id="restyle">Remake in another style</button><span class="muted small">Same story and words, new look${p.reel_visual_style ? ` (this one: ${esc(styleName(p.reel_visual_style))})` : ""}</span></div>` : ""}
+        ${onPublish ? `<div class="row approve"><button class="btn" id="approve">Approve and publish</button><span class="muted small">Check every slide${isReel ? " and the Reel" : ""} and the caption first.</span></div>` : ""}
+      </div></div>`, (el) => {
+      const ap = el.querySelector("#approve");
+      if (ap) ap.onclick = () => { closeModal(); onPublish(); };
+      el.querySelectorAll("[data-to]").forEach((b) => { b.onclick = () => step(b.dataset.to === "prev" ? prev : next); });
+      const cc = el.querySelector("#copy-cap");
+      if (cc) cc.onclick = async () => {
+        try { await navigator.clipboard.writeText(p.caption); cc.textContent = "Copied"; setTimeout(() => { cc.textContent = "Copy"; }, 1800); }
+        catch { toast("Your browser didn't allow copying. Select the caption and copy it by hand.", 5000, "bad"); }
+      };
+      const dl = el.querySelector("#reel-download");
+      if (dl) dl.onclick = () => downloadReel(p, dl);
+      const rs = el.querySelector("#restyle");
+      if (rs) rs.onclick = () => restyleReel(p);
+      let at = 0;
+      imgs.slice(1).forEach((u) => { const i = new Image(); i.decoding = "async"; i.src = u; });   // the next slides are ready before you flip
+      const show = (i) => {
+        at = (i + imgs.length) % imgs.length;
+        el.querySelectorAll(".strip button").forEach((x) => x.classList.toggle("on", Number(x.dataset.i) === at));
+        el.querySelector(".strip button.on")?.scrollIntoView({ block: "nearest", inline: "nearest" });
+        el.querySelector("#frame").innerHTML = `<img src="${esc(imgs[at])}" alt="Slide ${at + 1}">`;
+        const c = el.querySelector("#slide-count");
+        if (c) c.textContent = `${at + 1} / ${imgs.length}`;
+      };
+      el.querySelectorAll(".strip button").forEach((b) => { b.onclick = () => show(Number(b.dataset.i)); });
+      el.querySelectorAll("[data-step]").forEach((b) => { b.onclick = () => show(at + Number(b.dataset.step)); });
+      // ← and → flip through the slides of a carousel, or step to the next post; a swipe does the same on a phone.
+      const slides = !isReel && imgs.length > 1;
+      const turn = (n) => { if (slides) show(at + n); else step(n < 0 ? prev : next); };
+      const keys = (e) => {
+        if (!el.contains(frame)) { document.removeEventListener("keydown", keys); return; }
+        if (/^(INPUT|TEXTAREA|SELECT|VIDEO)$/.test(e.target.tagName)) return;
+        if (e.key === "ArrowLeft") turn(-1);
+        if (e.key === "ArrowRight") turn(1);
+      };
+      const frame = el.querySelector("#frame");
+      document.addEventListener("keydown", keys);
+      let x0 = null, y0 = 0;
+      frame.addEventListener("touchstart", (e) => { x0 = e.target.closest("video") ? null : e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+      frame.addEventListener("touchend", (e) => {
+        if (x0 == null) return;
+        const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+        x0 = null;
+        if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.4) turn(dx > 0 ? -1 : 1);
+      }, { passive: true });
+      const play = el.querySelector("#play");
+      if (play) {
+        play.onclick = () => playReel(p, el);
+        // tapping the preview itself plays it too (until the video is there)
+        el.querySelector("#frame").onclick = () => { if (!play.hidden && !play.disabled) playReel(p, el); };
+      }
+    });
+  }
+
+  // "Remake in another style" (Harish, 2026-12-05): the same Reel, same words and story, made again
+  // in another visual style. A normal calendar run with RESTYLE set; it costs a full Reel of Claude usage.
+  async function restyleReel(p) {
+    let d;
+    try { d = await cached("/api/slots", 15); } catch (e) { oops(e); return; }
+    noteStyles(d.styles);
+    const styles = (d.styles || []).filter((x) => x.id !== p.reel_visual_style);
+    if (!styles.length) { toast("There is no other style yet. Add one on the Styles page."); return; }
+    const slots = Object.entries(d.schedule.slots || {});
+    openModal(`<h2 id="modal-title">Remake “${esc(p.topic)}” in another style</h2>
+      <form class="stack" id="restyle-form">
+        <p class="muted small">Claude remakes the same Reel, keeping its words, order and timing, with a new look. It is a new post in the slot you pick and uses about one Reel's worth of your Claude usage.</p>
+        <label class="field genre-field-row"><span class="small muted">Style</span><select name="style" class="genre-select">${styles.map((g) => `<option value="${esc(g.id)}">${esc(g.name)}</option>`).join("")}</select></label>
+        <label class="field genre-field-row"><span class="small muted">Slot</span><select name="slot" class="genre-select"><option value="next">Next open slot</option>${slots.map(([n, v]) => `<option value="${esc(n)}">${esc(cap(n))} (${esc(v.window[0])}–${esc(v.window[1])})</option>`).join("")}</select></label>
+        <label class="check"><input type="checkbox" name="force"><span><b>Post anyway</b><br><span class="muted small">Skip the bot's daily limits (posts a day, gap between posts, one per slot).</span></span></label>
+        <div class="row modal-acts"><button class="btn btn-ghost" type="button" data-act="no">Cancel</button><button class="btn" type="submit" id="restyle-go">Remake it</button></div>
+      </form>`, (el) => {
+      el.querySelector('[data-act="no"]').onclick = () => closeModal();
+      const f = el.querySelector("#restyle-form");
+      f.onsubmit = async (e) => {
+        e.preventDefault();
+        const btn = el.querySelector("#restyle-go");
+        btn.disabled = true;
+        btn.innerHTML = '<span class="spinner"></span> Starting…';
+        try {
+          await api("/api/trigger", { method: "POST", body: { slot: f.slot.value, format: "reel", force: f.force.checked, style: f.style.value, restyle: p.folder } });
+          closeModal();
+          bust();
+          toast(`Started: the Reel is being remade in ${styleName(f.style.value)}. Follow it on Runs.`, 6000);
+        } catch (err) {
+          oops(err);
+          btn.disabled = false;
+          btn.textContent = "Remake it";
+        }
+      };
+    });
+  }
+
+  // The Reel's MP4 as a blob URL, fetched once per post (play and download share it).
+  const reelUrls = {};
+  function reelUrl(p) {
+    const key = `${p.run_id || ""}|${p.folder || ""}`;
+    if (!reelUrls[key]) reelUrls[key] = (async () => {
+      const q = new URLSearchParams();
+      if (p.run_id) q.set("run_id", p.run_id);
+      if (p.folder) q.set("folder", p.folder);
+      const r = await fetch(`/api/reel?${q}`, { credentials: "same-origin" });
+      if (!r.ok) throw new Error((await r.json().catch(() => ({}))).error || `could not load the Reel (${r.status})`);
+      // the download can hold other posts' videos too (one old Reel sat in git from 6 Dec and went into
+      // every download, and it came first): take this post's own folder/reel.mp4, never another folder's
+      const mine = p.folder ? `${p.folder}/reel.mp4` : "";
+      const mp4 = await unzipFirst(await r.arrayBuffer(), (name) => name === mine || (/\.mp4$/i.test(name) && !name.includes("/")),
+        "this post's video is not in the download");
+      return URL.createObjectURL(new Blob([mp4], { type: "video/mp4" }));
+    })().catch((e) => { delete reelUrls[key]; throw e; });
+    return reelUrls[key];
+  }
+
+  // Harish (2026-12-08): save the Reel to post it on Instagram by hand (then "Mark as posted").
+  async function downloadReel(p, btn) {
+    const label = btn.textContent;
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spinner"></span> Downloading…';
+    try {
+      const a = document.createElement("a");
+      a.href = await reelUrl(p);
+      a.download = `rxt-reel-${(p.folder || p.run_id || "video").replace(/[^\w-]/g, "")}.mp4`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    } catch (e) { oops(e); }
+    btn.disabled = false;
+    btn.textContent = label;
+  }
+
+  async function playReel(p, el) {
+    const status = el.querySelector("#reel-status");
+    const btn = el.querySelector("#play");
+    btn.disabled = true;
+    btn.classList.add("loading");
+    btn.innerHTML = '<span class="spinner"></span>';
+    status.textContent = "Downloading the video…";
+    try {
+      const url = await reelUrl(p);
+      el.querySelector("#frame").innerHTML = `<video data-keep="1" src="${url}" controls autoplay playsinline></video>`;
+      status.textContent = "";
+      btn.hidden = true;
+    } catch (e) {
+      status.innerHTML = `<span class="error">${esc(e.message)}</span>`;
+      btn.disabled = false;
+      btn.classList.remove("loading");
+      btn.textContent = "▶";
+    }
+  }
+
+  // Every file in a zip: [{name, data}] (a skill's .zip / .skill on the Styles page).
+  async function unzipAll(buf) {
+    const v = new DataView(buf);
+    let eocd = -1;
+    for (let i = buf.byteLength - 22; i >= Math.max(0, buf.byteLength - 70000); i--) {
+      if (v.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
+    }
+    if (eocd < 0) throw new Error("that file is not a zip");
+    const count = v.getUint16(eocd + 10, true);
+    let p = v.getUint32(eocd + 16, true);
+    const out = [];
+    for (let n = 0; n < count; n++) {
+      if (v.getUint32(p, true) !== 0x02014b50) break;
+      const method = v.getUint16(p + 10, true);
+      const csize = v.getUint32(p + 20, true);
+      const nameLen = v.getUint16(p + 28, true);
+      const extraLen = v.getUint16(p + 30, true);
+      const commentLen = v.getUint16(p + 32, true);
+      const off = v.getUint32(p + 42, true);
+      const name = new TextDecoder().decode(new Uint8Array(buf, p + 46, nameLen));
+      p += 46 + nameLen + extraLen + commentLen;
+      if (name.endsWith("/")) continue;
+      const start = off + 30 + v.getUint16(off + 26, true) + v.getUint16(off + 28, true);
+      const data = new Uint8Array(buf, start, csize);
+      if (method === 0) out.push({ name, data });
+      else if (method === 8) out.push({ name, data: new Uint8Array(await new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).arrayBuffer()) });
+      else throw new Error(`${name}: unsupported zip compression`);
+    }
+    return out;
+  }
+
+  // Reads one file out of a zip (GitHub hands out artifacts as zips).
+  async function unzipFirst(buf, pattern, missing = "no video in the download") {
+    const wanted = typeof pattern === "function" ? pattern : (name) => pattern.test(name);
+    const v = new DataView(buf);
+    let eocd = -1;
+    for (let i = buf.byteLength - 22; i >= Math.max(0, buf.byteLength - 70000); i--) {
+      if (v.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
+    }
+    if (eocd < 0) throw new Error("the download is not a zip");
+    const count = v.getUint16(eocd + 10, true);
+    let p = v.getUint32(eocd + 16, true);
+    for (let n = 0; n < count; n++) {
+      if (v.getUint32(p, true) !== 0x02014b50) break;
+      const method = v.getUint16(p + 10, true);
+      const csize = v.getUint32(p + 20, true);
+      const nameLen = v.getUint16(p + 28, true);
+      const extraLen = v.getUint16(p + 30, true);
+      const commentLen = v.getUint16(p + 32, true);
+      const off = v.getUint32(p + 42, true);
+      const name = new TextDecoder().decode(new Uint8Array(buf, p + 46, nameLen));
+      p += 46 + nameLen + extraLen + commentLen;
+      if (!wanted(name)) continue;
+      const start = off + 30 + v.getUint16(off + 26, true) + v.getUint16(off + 28, true);
+      const data = new Uint8Array(buf, start, csize);
+      if (method === 0) return data;
+      if (method !== 8) throw new Error("unsupported zip compression");
+      const stream = new Blob([data]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
+      return new Uint8Array(await new Response(stream).arrayBuffer());
+    }
+    throw new Error(missing);
   }
 
   // ---------------------------------------------------------------- Reel genres
@@ -1441,8 +2289,8 @@
   // Harish's own kinds of Reel (2026-12-06). Each genre is a name and a prompt, a creative brief
   // Claude follows to invent a brand-new Reel: not a list of ideas, and nothing about the look.
   // Stored as reel_genres/<id>.md in the repo; the bot's genres.py reads them.
-  pages.genres = async function () {
-    const d = await api("/api/genres");
+  pages.genres = async function (v) {
+    const d = await cached("/api/genres", 15);
     setOffset(d.schedule.utc_offset);
     const genres = d.genres || [];
     noteGenres(genres);
@@ -1450,32 +2298,32 @@
     const day0 = localDay();
     const plan = planFor(d.slotPlan, day0, d.schedule).slots;
     const usedIn = (id) => Object.entries(plan).filter(([, v]) => v.genre === id && v.format !== "carousel").map(([n]) => cap(n));
-    const editing = new URLSearchParams(location.hash.split("?")[1] || "").get("edit") || "";
+    const editing = query().get("edit") || "";
     const cur = genres.find((g) => g.id === editing) || null;
-    page.innerHTML = `
+    v.show(`
       <div class="page-head"><div><h1>Reel <em>genres</em></h1><p class="muted">Your own kinds of Reel. Each genre is a prompt: Claude follows it and invents a brand-new Reel every time. Genres set the story and content, not the look.</p></div></div>
-      <div class="grid grid-2 genres-grid">
+      <div class="grid grid-side genres-grid">
         <div class="stack">
           <div class="card"><div class="card-head"><h2>Your genres</h2><span class="muted small">${genres.length} genre${genres.length === 1 ? "" : "s"}</span></div>
             ${genres.length ? genres.map((g) => {
               const used = usedIn(g.id);
               return `<article class="genre-item ${g.id === editing ? "is-editing" : ""}">
-                <div class="row" style="justify-content:space-between;align-items:flex-start;gap:10px">
-                  <div><b>${esc(g.name)}</b>${used.length ? ` <span class="genre-used">${esc(used.join(", "))} slot${used.length > 1 ? "s" : ""}</span>` : ""}</div>
-                  ${edit ? `<div class="row" style="gap:6px"><a class="btn btn-ghost btn-sm" href="#/genres?edit=${esc(g.id)}">Edit</a><button class="btn btn-ghost btn-sm" data-del="${esc(g.id)}">Delete</button></div>` : ""}
+                <div class="item-head">
+                  <div><h3>${esc(g.name)}</h3>${used.length ? ` <span class="genre-used">${esc(used.join(", "))} slot${used.length > 1 ? "s" : ""}</span>` : ""}</div>
+                  ${edit ? `<div class="row"><a class="btn btn-ghost btn-sm" href="#/new?format=reel&genre=${esc(g.id)}">Make a Reel</a><a class="btn btn-ghost btn-sm" href="#/genres?edit=${esc(g.id)}">Edit</a><button class="btn btn-ghost btn-sm" data-del="${esc(g.id)}">Delete</button></div>` : ""}
                 </div>
-                <p class="genre-prompt small">${esc(g.prompt)}</p>
+                <p class="genre-prompt" role="button" tabindex="0" aria-expanded="false" title="Show the whole prompt">${esc(g.prompt)}</p>
               </article>`;
             }).join("") : '<p class="empty">No genres yet, so Claude invents each Reel freely. Add your first genre.</p>'}
           </div>
         </div>
         <div class="stack">
-          ${edit ? `<form class="card" id="genre-form">
+          ${edit ? `<form class="card" id="genre-form" data-guard>
             <div class="card-head"><h2>${cur ? `Edit “${esc(cur.name)}”` : "Add a genre"}</h2>${cur ? '<a class="small" href="#/genres">Add a new one instead</a>' : ""}</div>
-            <label class="field genre-field-row"><span class="small muted">Name</span><input type="text" name="name" maxlength="60" required placeholder="e.g. Mini drama with a twist" value="${esc(cur ? cur.name : "")}"></label>
-            <label class="field genre-field-row"><span class="small muted">Prompt: what kind of Reel this is</span><textarea name="prompt" rows="11" maxlength="4000" required placeholder="Describe the kind of story, its structure, the angle and how it should end. Claude invents a new idea inside it every time.">${esc(cur ? cur.prompt : "")}</textarea>
+            <label class="field genre-field-row"><span>Name</span><input type="text" name="name" maxlength="60" required placeholder="e.g. Mini drama with a twist" value="${esc(cur ? cur.name : "")}"></label>
+            <label class="field genre-field-row"><span>Prompt: what kind of Reel this is</span><textarea name="prompt" rows="11" maxlength="4000" required placeholder="Describe the kind of story, its structure, the angle and how it should end. Claude invents a new idea inside it every time.">${esc(cur ? cur.prompt : "")}</textarea>
               <small class="muted" id="genre-count"></small></label>
-            <div class="row" style="gap:8px"><button class="btn" type="submit" id="genre-save">${cur ? "Save changes" : "Add genre"}</button>${cur ? '<a class="btn btn-ghost" href="#/genres">Cancel</a>' : ""}</div>
+            <div class="row form-foot"><button class="btn" type="submit" id="genre-save">${cur ? "Save changes" : "Add genre"}</button>${cur ? '<a class="btn btn-ghost" href="#/genres">Cancel</a>' : ""}</div>
           </form>` : '<div class="card"><div class="callout">Your role is <b>viewer</b>, so you can see the genres but not change them.</div></div>'}
           <div class="card"><h2>How genres work</h2>
             <ul class="small muted genre-help">
@@ -1487,7 +2335,7 @@
             </ul>
           </div>
         </div>
-      </div>`;
+      </div>`);
 
     page.querySelectorAll("[data-del]").forEach((b) => {
       b.onclick = async () => {
@@ -1497,26 +2345,32 @@
         b.disabled = true;
         try {
           await api("/api/genres/delete", { method: "POST", body: { id: g.id } });
-          ["/api/slots", "/api/overview"].forEach((k) => delete state.cache[k]);
+          bust();
           toast("Genre deleted");
-          if (editing === g.id) location.hash = "#/genres"; else route();
+          form0()?.classList.remove("dirty");
+          if (editing === g.id) location.hash = "#/genres"; else refresh();
         } catch (err) {
-          toast(err.message, 6000);
+          oops(err);
           b.disabled = false;
         }
       };
     });
 
-    page.querySelectorAll(".genre-prompt").forEach((el) => { el.onclick = () => el.classList.toggle("open"); });
-    const form = $("#genre-form");
+    page.querySelectorAll(".genre-prompt").forEach((el) => {
+      const flip = () => el.setAttribute("aria-expanded", el.classList.toggle("open"));
+      el.onclick = flip;
+      el.onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); flip(); } };
+    });
+    const form0 = () => $("#genre-form");
+    const form = form0();
     if (!form) return;
     const count = () => { $("#genre-count").textContent = `${form.prompt.value.trim().length} / 4,000 characters`; };
     form.prompt.addEventListener("input", count);
     count();
-    if (cur) { form.scrollIntoView({ block: "start", behavior: "smooth" }); form.name.focus({ preventScroll: true }); }
+    if (cur && !v.soft) { form.scrollIntoView({ block: "nearest", behavior: "smooth" }); setTimeout(() => { if (form.isConnected) form.elements.name.focus({ preventScroll: true }); }, 60); }
     form.onsubmit = async (e) => {
       e.preventDefault();
-      const name = form.name.value.trim(), prompt = form.prompt.value.trim();
+      const name = form.elements.name.value.trim(), prompt = form.prompt.value.trim();
       if (name.length < 2) return toast("Give the genre a name");
       if (prompt.length < 20) return toast("Write a prompt of at least a sentence or two");
       const btn = $("#genre-save");
@@ -1524,11 +2378,12 @@
       btn.innerHTML = '<span class="spinner"></span> Saving…';
       try {
         await api("/api/genres", { method: "POST", body: { id: cur ? cur.id : undefined, name, prompt } });
-        ["/api/slots", "/api/overview"].forEach((k) => delete state.cache[k]);
+        bust();
+        form.classList.remove("dirty");
         toast(cur ? "Genre saved" : "Genre added");
-        if (cur) location.hash = "#/genres"; else route();
+        if (cur) location.hash = "#/genres"; else refresh();
       } catch (err) {
-        toast(err.message, 6000);
+        oops(err);
         btn.disabled = false;
         btn.textContent = cur ? "Save changes" : "Add genre";
       }
@@ -1626,40 +2481,40 @@
     return at / 2;
   }
 
-  pages.music = async function () {
-    const d = await api("/api/music");
+  pages.music = async function (v) {
+    const d = await cached("/api/music", 15);
     const tracks = d.tracks || [], genres = d.genres || [];
     noteGenres(genres);
     const edit = canPost() && d.keySet;
     const gname = (id) => (genres.find((g) => g.id === id) || {}).name || id;
-    const editing = new URLSearchParams(location.hash.split("?")[1] || "").get("edit") || "";
+    const editing = query().get("edit") || "";
     const ticks = (name, on) => `<div class="scope-ticks">${genres.map((g) => `<label class="check-inline"><input type="checkbox" name="${name}" value="${esc(g.id)}" ${on.includes(g.id) ? "checked" : ""}> ${esc(g.name)}</label>`).join("")}</div>`;
     const trackRow = (t) => {
       const meta = [t.seconds ? mmss(t.seconds) : "", t.bpm ? `${t.bpm} BPM` : "", (t.moods || []).join(", ")].filter(Boolean).join(" · ");
       const on = t.genres || [];
       return `<article class="genre-item music-item ${t.id === editing ? "is-editing" : ""}" data-id="${esc(t.id)}">
-        <div class="row music-head" style="justify-content:space-between;align-items:flex-start;gap:10px">
-          <div class="row music-title" style="gap:10px;align-items:center;min-width:0">
-            <button class="music-play" data-play="${esc(t.id)}" aria-label="Play ${esc(t.title || t.id)}" ${d.keySet ? "" : "disabled"}>▶</button>
-            <div style="min-width:0"><b>${esc(t.title || t.id)}</b><div class="small muted">${esc(meta)}</div></div>
+        <div class="item-head music-head">
+          <div class="music-title">
+            <button class="music-play" data-play="${esc(t.id)}" aria-label="Play ${esc(t.title || t.id)}" ${d.keySet ? "" : "disabled"}><i class="ico-play"></i></button>
+            <div><h3>${esc(t.title || t.id)}</h3><div class="small muted">${esc(meta)}</div></div>
           </div>
-          ${edit ? `<div class="row music-actions" style="gap:6px"><a class="btn btn-ghost btn-sm" href="#/music?edit=${esc(t.id)}">Edit</a><button class="btn btn-ghost btn-sm" data-del="${esc(t.id)}">Delete</button></div>` : ""}
+          ${edit ? `<div class="row music-actions"><a class="btn btn-ghost btn-sm" href="#/music?edit=${esc(t.id)}">Edit</a><button class="btn btn-ghost btn-sm" data-del="${esc(t.id)}">Delete</button></div>` : ""}
         </div>
         <div class="music-genres">${on.length ? on.map((g) => `<span class="genre-used">${esc(gname(g))}</span>`).join("") : '<span class="small muted">Not used by any genre yet</span>'}</div>
         <div class="music-player" id="player-${esc(t.id)}" hidden></div>
-        ${t.id === editing && edit ? `<form class="music-edit stack" data-edit="${esc(t.id)}" style="gap:10px;margin-top:10px">
-          <label class="field genre-field-row"><span class="small muted">Name</span><input type="text" name="title" maxlength="80" value="${esc(t.title || "")}" required></label>
-          <div><span class="small muted">Plays for these genres</span>${ticks("g", on)}</div>
-          <div class="row" style="gap:10px"><label class="field genre-field-row" style="flex:2"><span class="small muted">Mood words (optional, comma between)</span><input type="text" name="moods" value="${esc((t.moods || []).join(", "))}" placeholder="e.g. dark, tense"></label>
-            <label class="field genre-field-row" style="flex:1"><span class="small muted">Tempo (BPM)</span><input type="number" name="bpm" min="40" max="220" value="${esc(t.bpm || "")}"></label></div>
-          <div class="row" style="gap:8px"><button class="btn" type="submit">Save</button><a class="btn btn-ghost" href="#/music">Cancel</a></div>
+        ${t.id === editing && edit ? `<form class="music-edit stack" data-guard data-edit="${esc(t.id)}">
+          <label class="field genre-field-row"><span>Name</span><input type="text" name="title" maxlength="80" value="${esc(t.title || "")}" required></label>
+          <div class="field"><span>Plays for these genres</span>${ticks("g", on)}</div>
+          <div class="row"><label class="field genre-field-row grow2"><span>Mood words (optional, comma between)</span><input type="text" name="moods" value="${esc((t.moods || []).join(", "))}" placeholder="e.g. dark, tense"></label>
+            <label class="field genre-field-row grow1"><span>Tempo (BPM)</span><input type="number" name="bpm" min="40" max="220" value="${esc(t.bpm || "")}"></label></div>
+          <div class="row form-foot"><button class="btn" type="submit">Save</button><a class="btn btn-ghost" href="#/music">Cancel</a></div>
         </form>` : ""}
       </article>`;
     };
-    page.innerHTML = `
+    v.show(`
       <div class="page-head"><div><h1>Reel <em>music</em></h1><p class="muted">Your own tracks. Each Reel plays a track picked for its genre, from the track's strongest part, softly under the voice. A genre with no track uses the bot's generated beat.</p></div></div>
-      ${d.keySet ? "" : `<div class="callout warn" style="margin-bottom:16px"><strong>One setup step left</strong><span>Add <code>MUSIC_KEY</code> to the website's Cloudflare settings (Workers &amp; Pages → rxt → Settings → Variables and secrets, the same value as the GitHub secret), then redeploy. Until then tracks can't be played or uploaded here.</span></div>`}
-      <div class="grid grid-2 genres-grid">
+      ${d.keySet ? "" : `<div class="callout warn"><strong>One setup step left</strong><span>Add <code>MUSIC_KEY</code> to the website's Cloudflare settings (Workers &amp; Pages → rxt → Settings → Variables and secrets, the same value as the GitHub secret), then redeploy. Until then tracks can't be played or uploaded here.</span></div>`}
+      <div class="grid grid-side genres-grid">
         <div class="stack">
           <div class="card"><div class="card-head"><h2>Your tracks</h2><span class="muted small">${tracks.length} track${tracks.length === 1 ? "" : "s"}</span></div>
             ${tracks.length ? tracks.map(trackRow).join("") : '<p class="empty">No tracks yet, so every Reel uses the generated beat. Add your first track.</p>'}
@@ -1676,33 +2531,34 @@
                   ${edit && others.length ? `<select class="genre-select music-link" data-genre="${esc(g.id)}" aria-label="Add a track to ${esc(g.name)}"><option value="">+ Add track</option>${others.map((t) => `<option value="${esc(t.id)}">${esc(t.title || t.id)}</option>`).join("")}</select>` : ""}</div>
               </div>`;
             }).join("") || '<p class="empty">No genres yet. Add them on <a href="#/genres">Genres</a>.</p>'}</div>
-            <p class="small muted" style="margin:10px 0 0">With two or more tracks in a genre, Claude picks the one that fits each story and the same track doesn't play twice in a row.</p>
+            <p class="small muted">With two or more tracks in a genre, Claude picks the one that fits each story and the same track doesn't play twice in a row.</p>
           </div>
-          ${edit ? `<form class="card" id="music-form">
+          ${edit ? `<form class="card" id="music-form" data-guard>
             <div class="card-head"><h2>Add a track</h2></div>
-            <label class="field genre-field-row"><span class="small muted">Audio file (MP3, M4A, WAV, or an MP4 with sound)</span><input type="file" name="file" accept="audio/*,.mp3,.m4a,.wav,.ogg,.aac,.flac,.mp4" required></label>
+            <label class="field genre-field-row"><span>Audio file (MP3, M4A, WAV, or an MP4 with sound)</span><input type="file" name="file" accept="audio/*,.mp3,.m4a,.wav,.ogg,.aac,.flac,.mp4" required></label>
             <p class="small muted" id="music-info" hidden></p>
-            <label class="field genre-field-row"><span class="small muted">Name</span><input type="text" name="title" maxlength="80" required placeholder="e.g. Knockout"></label>
-            <div style="margin-bottom:12px"><span class="small muted">Plays for these genres</span>${ticks("g", [])}</div>
-            <div class="row" style="gap:10px"><label class="field genre-field-row" style="flex:2"><span class="small muted">Mood words (optional, comma between)</span><input type="text" name="moods" placeholder="e.g. punchy, confident"></label>
-              <label class="field genre-field-row" style="flex:1"><span class="small muted">Tempo (BPM)</span><input type="number" name="bpm" min="40" max="220" placeholder="auto"></label></div>
-            <label class="check-inline" style="margin:4px 0 14px"><input type="checkbox" name="rights" required> I have the rights to use this track on Instagram</label>
-            <div class="row" style="gap:8px"><button class="btn" type="submit" id="music-save">Add track</button></div>
+            <label class="field genre-field-row"><span>Name</span><input type="text" name="title" maxlength="80" required placeholder="e.g. Knockout"></label>
+            <div class="field"><span>Plays for these genres</span>${ticks("g", [])}</div>
+            <div class="row"><label class="field genre-field-row grow2"><span>Mood words (optional, comma between)</span><input type="text" name="moods" placeholder="e.g. punchy, confident"></label>
+              <label class="field genre-field-row grow1"><span>Tempo (BPM)</span><input type="number" name="bpm" min="40" max="220" placeholder="auto"></label></div>
+            <label class="check-inline rights"><input type="checkbox" name="rights" required> I have the rights to use this track on Instagram</label>
+            <div class="row form-foot"><button class="btn" type="submit" id="music-save">Add track</button></div>
             <div class="q-progress" id="music-progress" hidden><div></div><span class="small muted"></span></div>
           </form>` : canPost() ? "" : '<div class="card"><div class="callout">Your role is <b>viewer</b>, so you can listen to the tracks but not change them.</div></div>'}
         </div>
-      </div>`;
+      </div>`);
 
-    const done = (msg) => { delete state.cache["/api/music"]; toast(msg); };
+    const done = (msg) => { bust(); toast(msg); };
     const save = async (t, patch) => api("/api/music/update", { method: "POST", body: { id: t.id, title: t.title || t.id, genres: t.genres || [], moods: t.moods || [], bpm: t.bpm || 0, ...patch } });
 
     // Play: fetch the locked file, unlock it here, and play it with a jump to the part Reels use.
+    const icon = (b, k) => { b.innerHTML = `<i class="ico-${k}"></i>`; };
     page.querySelectorAll("[data-play]").forEach((b) => {
       b.onclick = async () => {
         const t = tracks.find((x) => x.id === b.dataset.play);
         const box = $(`#player-${CSS.escape(t.id)}`);
-        if (!box.hidden) { box.querySelector("audio")?.pause(); box.hidden = true; b.textContent = "▶"; return; }
-        page.querySelectorAll(".music-player audio").forEach((a) => a.pause());
+        if (!box.hidden) { box.innerHTML = ""; box.hidden = true; icon(b, "play"); return; }
+        page.querySelectorAll(".music-player:not([hidden])").forEach((x) => { x.innerHTML = ""; x.hidden = true; icon(x.closest(".music-item").querySelector("[data-play]"), "play"); });
         b.disabled = true;
         b.innerHTML = '<span class="spinner"></span>';
         try {
@@ -1717,15 +2573,15 @@
           }
           const { url, best } = music.urls[t.id];
           box.innerHTML = `<audio controls preload="auto" src="${url}"></audio>
-            ${best !== null ? `<div class="row small" style="gap:8px;align-items:center"><button class="btn btn-ghost btn-sm" data-jump="${best}">Play the part Reels use (from ${mmss(best)})</button><span class="muted">for a 25 s Reel</span></div>` : ""}`;
+            ${best !== null ? `<div class="row small"><button class="btn btn-ghost btn-sm" data-jump="${best}">Play the part Reels use (from ${mmss(best)})</button><span class="muted">for a 25 s Reel</span></div>` : ""}`;
           box.hidden = false;
           const a = box.querySelector("audio");
           box.querySelector("[data-jump]")?.addEventListener("click", () => { a.currentTime = best; a.play(); });
           a.play().catch(() => {});
-          b.textContent = "■";
+          icon(b, "stop");
         } catch (err) {
-          toast(err.message, 7000);
-          b.textContent = "▶";
+          oops(err);
+          icon(b, "play");
         }
         b.disabled = false;
       };
@@ -1740,8 +2596,8 @@
         try {
           await api("/api/music/delete", { method: "POST", body: { id: t.id } });
           done("Track deleted");
-          if (editing === t.id) location.hash = "#/music"; else route();
-        } catch (err) { toast(err.message, 6000); b.disabled = false; }
+          if (editing === t.id) location.hash = "#/music"; else refresh();
+        } catch (err) { oops(err); b.disabled = false; }
       };
     });
 
@@ -1752,8 +2608,8 @@
         try {
           await save(t, { genres: (t.genres || []).filter((g) => g !== b.dataset.genre) });
           done(`${t.title || t.id} no longer plays for ${gname(b.dataset.genre)}`);
-          route();
-        } catch (err) { toast(err.message, 6000); b.disabled = false; }
+          refresh();
+        } catch (err) { oops(err); b.disabled = false; }
       };
     });
     page.querySelectorAll(".music-link").forEach((s) => {
@@ -1764,24 +2620,25 @@
         try {
           await save(t, { genres: [...(t.genres || []), s.dataset.genre] });
           done(`${t.title || t.id} now plays for ${gname(s.dataset.genre)}`);
-          route();
-        } catch (err) { toast(err.message, 6000); s.disabled = false; s.value = ""; }
+          refresh();
+        } catch (err) { oops(err); s.disabled = false; s.value = ""; }
       };
     });
 
     const moodsOf = (v) => v.split(",").map((x) => x.trim()).filter(Boolean);
     page.querySelectorAll("form[data-edit]").forEach((f) => {
       const t = tracks.find((x) => x.id === f.dataset.edit);
-      f.scrollIntoView({ block: "center", behavior: "smooth" });
+      if (!v.soft) f.scrollIntoView({ block: "center", behavior: "smooth" });
       f.onsubmit = async (e) => {
         e.preventDefault();
         const btn = f.querySelector("button[type=submit]");
         btn.disabled = true;
         try {
-          await save(t, { title: f.title.value.trim(), genres: [...f.querySelectorAll("input[name=g]:checked")].map((x) => x.value), moods: moodsOf(f.moods.value), bpm: Number(f.bpm.value) || 0 });
+          await save(t, { title: f.elements.title.value.trim(), genres: [...f.querySelectorAll("input[name=g]:checked")].map((x) => x.value), moods: moodsOf(f.moods.value), bpm: Number(f.bpm.value) || 0 });
+          f.classList.remove("dirty");
           done("Track saved");
           location.hash = "#/music";
-        } catch (err) { toast(err.message, 6000); btn.disabled = false; }
+        } catch (err) { oops(err); btn.disabled = false; }
       };
     });
 
@@ -1797,7 +2654,7 @@
       const raw = f.name.toLowerCase().split(".").pop();
       const ext = raw === "mp4" || raw === "m4v" ? "m4a" : raw;
       if (!AUDIO_TYPE[ext]) { toast("Choose an MP3, M4A, WAV, OGG, AAC, FLAC or MP4 file", 6000); form.file.value = ""; return; }
-      if (!form.title.value.trim()) form.title.value = f.name.replace(/\.[^.]+$/, "").replace(/[_-]+/g, " ").trim().slice(0, 80);
+      if (!form.elements.title.value.trim()) form.elements.title.value = f.name.replace(/\.[^.]+$/, "").replace(/[_-]+/g, " ").trim().slice(0, 80);
       info.hidden = false;
       info.innerHTML = '<span class="spinner"></span> Listening to the track…';
       const buf = await f.arrayBuffer();
@@ -1819,6 +2676,7 @@
       if (!gs.length && !(await confirmBox({ title: "No genre ticked", body: "<p>The track is saved but no Reel uses it until you tick a genre for it. Add it anyway?</p>", ok: "Add anyway" }))) return;
       const btn = $("#music-save"), bar = $("#music-progress");
       btn.disabled = true;
+      form.classList.add("busy");
       bar.hidden = false;
       const step = (p, msg) => { bar.firstElementChild.style.width = `${Math.round(p * 100)}%`; bar.lastElementChild.textContent = msg; };
       try {
@@ -1826,12 +2684,14 @@
         const locked = await musicLock(picked.buf);
         const sha = await uploadFile(new File([locked], "track.enc"), (p) => step(0.05 + p * 0.85, `Uploading… ${Math.round(p * 100)}%`));
         step(0.95, "Saving…");
-        await api("/api/music", { method: "POST", body: { sha, ext: picked.ext, title: form.title.value.trim(), genres: gs, moods: moodsOf(form.moods.value), bpm: Number(form.bpm.value) || 0, seconds: picked.seconds } });
+        await api("/api/music", { method: "POST", body: { sha, ext: picked.ext, title: form.elements.title.value.trim(), genres: gs, moods: moodsOf(form.moods.value), bpm: Number(form.bpm.value) || 0, seconds: picked.seconds } });
         step(1, "Done");
+        form.classList.remove("dirty", "busy");
         done("Track added");
-        route();
+        refresh();
       } catch (err) {
-        toast(err.message, 8000);
+        form.classList.remove("busy");
+        oops(err, 8000);
         bar.hidden = true;
         btn.disabled = false;
       }
@@ -1843,8 +2703,8 @@
   // How Reels look (Harish, 2026-12-07). Each style is a Claude skill in reel_styles/<id>/ (visuals
   // only); helper skills in reel_helpers/<id>/ (story, rules, brand, Blender tips) go with the styles
   // ticked for them. The default style makes every Reel unless Slots or New post picks another.
-  pages.styles = async function () {
-    const d = await api("/api/styles");
+  pages.styles = async function (v) {
+    const d = await cached("/api/styles", 15);
     setOffset(d.schedule.utc_offset);
     const styles = d.styles || [], helpers = d.helpers || [];
     noteStyles(styles);
@@ -1853,52 +2713,50 @@
     const usedIn = (id) => Object.entries(plan).filter(([, v]) => v.format !== "carousel" && (v.style === id || (!v.style && id === d.default))).map(([n]) => cap(n));
     const kb = (n) => (n > 1e6 ? `${(n / 1e6).toFixed(1)} MB` : `${Math.max(1, Math.round(n / 1e3))} KB`);
     const scopeText = (h) => (h.scope === "all" ? "All styles" : h.scope.map(styleName).join(", "));
-    page.innerHTML = `
+    v.show(`
       <div class="page-head"><div><h1>Reel <em>styles</em></h1><p class="muted">How Reels look. Each style is a Claude skill with visuals only; Claude still makes every Reel from scratch. Helper skills add the story, rules, brand and Blender know-how.</p></div>
-        ${isAdmin() ? '<div class="row" style="gap:8px"><button class="btn btn-ghost" data-add="helper">+ Add helper</button><button class="btn" data-add="style">+ Add style</button></div>' : ""}</div>
+        ${isAdmin() ? '<div class="row"><button class="btn btn-ghost" data-add="helper">Add helper</button><button class="btn" data-add="style">Add style</button></div>' : ""}</div>
       <div class="style-grid">${styles.map((x) => {
         const used = usedIn(x.id);
-        return `<article class="card style-card ${x.id === d.default ? "is-default" : ""}">
-          <div class="style-sample${x.poster ? " has-poster" : ""}" data-sample="${esc(x.sample || "")}" data-poster="${esc(x.poster || "")}">${x.poster ? `<img class="style-poster" src="https://raw.githubusercontent.com/${esc(d.repo)}/${esc(d.branch)}/${esc(x.poster)}" alt="A frame from the ${esc(x.name)} style" loading="lazy">` : ""}${x.sample ? `<button class="style-play" aria-label="Play the sample clip">▶</button>${x.poster ? "" : '<span class="small muted">Sample clip</span>'}` : (x.poster ? "" : '<span class="small muted">No sample clip yet</span>')}</div>
-          <div class="row" style="justify-content:space-between;align-items:flex-start;gap:8px">
-            <h2 style="margin:0">${esc(x.name)}</h2>
-            ${x.id === d.default ? '<span class="badge good">Default</span>' : ""}</div>
-          <div class="tags"><span class="badge">${x.engine === "web3d" ? "Web 3D (old)" : "Blender"}</span>${used.length ? `<span class="genre-used">${esc(used.join(", "))} slot${used.length > 1 ? "s" : ""}</span>` : ""}${x.posts ? `<span class="badge">${x.posts} post${x.posts > 1 ? "s" : ""}</span>` : ""}</div>
-          <p class="small muted style-desc">${esc(x.description || "No description in its SKILL.md.")}</p>
-          <p class="small muted" style="margin:0">${x.files} file${x.files > 1 ? "s" : ""} · ${kb(x.size)} · <code>reel_styles/${esc(x.id)}/</code></p>
-          ${edit ? `<div class="row" style="gap:6px;margin-top:auto">${x.id === d.default ? "" : `<button class="btn btn-sm" data-default="${esc(x.id)}">Set as default</button>`}
-            <a class="btn btn-ghost btn-sm" href="https://github.com/${esc(d.repo)}/tree/${esc(d.branch)}/reel_styles/${esc(x.id)}" target="_blank" rel="noopener noreferrer">Open in GitHub</a>
-            ${x.id === d.default ? "" : `<button class="btn btn-ghost btn-sm" data-del-style="${esc(x.id)}">Delete</button>`}</div>` : ""}
+        return `<article class="style-card ${x.id === d.default ? "is-default" : ""}">
+          <div class="style-sample${x.poster ? " has-poster" : ""}" data-sample="${esc(x.sample || "")}" data-poster="${esc(x.poster || "")}">${x.poster ? `<img class="style-poster" src="https://raw.githubusercontent.com/${esc(d.repo)}/${esc(d.branch)}/${esc(x.poster)}" alt="A frame from the ${esc(x.name)} style" loading="lazy" decoding="async">` : ""}${x.sample ? `<button class="style-play" aria-label="Play the ${esc(x.name)} sample clip"><i class="ico-play"></i></button>${x.poster ? "" : '<span class="small muted">Sample clip</span>'}` : (x.poster ? "" : '<span class="small muted">No sample clip yet</span>')}</div>
+          <div class="style-body">
+            <div class="item-head"><h2>${esc(x.name)}</h2>${x.id === d.default ? '<span class="badge good">Default</span>' : ""}</div>
+            <p class="style-desc">${esc(x.description || "No description in its SKILL.md.")}</p>
+            <p class="small muted">${esc([x.engine === "web3d" ? "Web 3D (old)" : "Blender", x.posts ? plural(x.posts, "post") : "no posts yet", used.length ? `${used.join(", ")} slot${used.length > 1 ? "s" : ""}` : "", `${plural(x.files, "file")}, ${kb(x.size)}`].filter(Boolean).join(", "))}</p>
+            ${edit ? `<div class="row style-acts"><a class="btn btn-sm btn-ghost" href="#/new?format=reel&style=${esc(x.id)}">Make a Reel</a>${x.id === d.default ? "" : `<button class="btn btn-ghost btn-sm" data-default="${esc(x.id)}">Set as default</button>`}
+              <a class="btn btn-ghost btn-sm" href="https://github.com/${esc(d.repo)}/tree/${esc(d.branch)}/reel_styles/${esc(x.id)}" target="_blank" rel="noopener noreferrer">GitHub</a>
+              ${x.id === d.default ? "" : `<button class="btn btn-ghost btn-sm" data-del-style="${esc(x.id)}">Delete</button>`}</div>` : ""}</div>
         </article>`;
       }).join("") || '<p class="empty">No styles yet.</p>'}</div>
-      <div class="card" id="rotate-card" style="margin-top:16px"><div class="card-head"><h2>Rotate styles</h2>
-          <label class="check-inline"><input type="checkbox" id="rotate-on" ${d.rotate ? "checked" : ""} ${edit ? "" : "disabled"}> ${d.rotate ? "On" : "Off"}</label></div>
-        <p class="small muted" style="margin:0 0 8px">When on, each Reel takes the next ticked style in turn, instead of the default. A slot or a single post that picks a style still wins.</p>
+      <div class="card" id="rotate-card"><div class="card-head"><h2>Rotate styles</h2>
+          <label class="switch"><input type="checkbox" id="rotate-on" ${d.rotate ? "checked" : ""} ${edit ? "" : "disabled"}><span class="switch-ui" aria-hidden="true"></span><span>${d.rotate ? "On" : "Off"}</span></label></div>
+        <p class="muted">When on, each Reel takes the next ticked style in turn, instead of the default. A slot or a single post that picks a style still wins.</p>
         <div class="scope-ticks">${styles.map((x) => `<label class="check-inline"><input type="checkbox" data-rot="${esc(x.id)}" ${(d.rotation || []).includes(x.id) ? "checked" : ""} ${edit ? "" : "disabled"}> ${esc(x.name)}</label>`).join("")}
           ${edit ? '<button class="btn btn-sm" id="rotate-save" hidden>Save</button>' : ""}</div>
       </div>
-      <div class="card" id="genre-style-card" style="margin-top:16px"><div class="card-head"><h2>Style per genre</h2><span class="muted small">Optional</span></div>
-        <p class="small muted" style="margin:0 0 8px">Give a genre its own style if you want. Reels in that genre always use it; every other genre keeps ${d.rotate ? "rotating through the ticked styles (this style included)" : "using the default style"}. A slot or a single post that picks a style still wins.</p>
+      <div class="card" id="genre-style-card"><div class="card-head"><h2>Style per genre</h2><span class="muted small">Optional</span></div>
+        <p class="muted">Give a genre its own style if you want. Reels in that genre always use it; every other genre keeps ${d.rotate ? "rotating through the ticked styles (this style included)" : "using the default style"}. A slot or a single post that picks a style still wins.</p>
         ${(d.genres || []).length ? `<div class="genre-style-list">${d.genres.map((g) => {
           const cur = (d.genreStyles || {})[g.id] || "auto";
           return `<label class="genre-style-row"><span>${esc(g.name)}</span>
             <select data-genre-style="${esc(g.id)}" ${edit ? "" : "disabled"}><option value="auto">${d.rotate ? "No fixed style (rotate)" : "No fixed style (default)"}</option>${styles.map((x) => `<option value="${esc(x.id)}" ${cur === x.id ? "selected" : ""}>${esc(x.name)}</option>`).join("")}</select></label>`;
         }).join("")}</div>` : '<p class="empty">No genres yet. Add them on <a href="#/genres">Genres</a>.</p>'}
       </div>
-      <div class="card" style="margin-top:16px"><div class="card-head"><h2>Helper skills</h2><span class="muted small">Added to the styles ticked for each</span></div>
+      <div class="card"><div class="card-head"><h2>Helper skills</h2><span class="muted small">Added to the styles ticked for each</span></div>
         ${helpers.map((h) => `<article class="genre-item helper-item" data-helper="${esc(h.id)}">
-          <div class="row" style="justify-content:space-between;align-items:flex-start;gap:10px">
-            <div><b>${esc(h.name)}</b> <span class="genre-used">${esc(scopeText(h))}</span><p class="small muted" style="margin:4px 0 0">${esc(h.description)}</p></div>
-            ${edit ? `<div class="row" style="gap:6px"><a class="btn btn-ghost btn-sm" href="https://github.com/${esc(d.repo)}/blob/${esc(d.branch)}/reel_helpers/${esc(h.id)}/SKILL.md" target="_blank" rel="noopener noreferrer">Open</a><button class="btn btn-ghost btn-sm" data-del-helper="${esc(h.id)}">Delete</button></div>` : ""}</div>
+          <div class="item-head">
+            <div><h3>${esc(h.name)}</h3> <span class="genre-used">${esc(scopeText(h))}</span><p class="small muted">${esc(h.description)}</p></div>
+            ${edit ? `<div class="row"><a class="btn btn-ghost btn-sm" href="https://github.com/${esc(d.repo)}/blob/${esc(d.branch)}/reel_helpers/${esc(h.id)}/SKILL.md" target="_blank" rel="noopener noreferrer">Open</a><button class="btn btn-ghost btn-sm" data-del-helper="${esc(h.id)}">Delete</button></div>` : ""}</div>
           <div class="scope-ticks">
             <label class="check-inline"><input type="checkbox" data-scope-all ${h.scope === "all" ? "checked" : ""} ${edit ? "" : "disabled"}> All styles</label>
             ${styles.filter((x) => x.engine === "blender").map((x) => `<label class="check-inline"><input type="checkbox" data-scope="${esc(x.id)}" ${h.scope === "all" || h.scope.includes(x.id) ? "checked" : ""} ${h.scope === "all" || !edit ? "disabled" : ""}> ${esc(x.name)}</label>`).join("")}
             ${edit ? '<button class="btn btn-sm" data-save-scope hidden>Save</button>' : ""}
           </div>
         </article>`).join("") || '<p class="empty">No helper skills yet.</p>'}
-        <p class="small muted" style="margin:12px 0 0">Helpers go with Blender styles. The old web 3D style keeps its own playbook (reel3d/DIRECTOR.md).</p>
+        <p class="small muted">Helpers go with Blender styles. The old web 3D style keeps its own playbook (reel3d/DIRECTOR.md).</p>
       </div>
-      <div class="card" style="margin-top:16px"><h2>How styles work</h2>
+      <div class="card"><h2>How styles work</h2>
         <ul class="small muted genre-help">
           <li>The <b>default</b> style makes every Reel, unless a slot on <a href="#/slots">Slots</a> or one post on <a href="#/new">New post</a> picks another. It stays the default until you change it.</li>
           <li>Turn on <b>Rotate styles</b> to make each Reel in the next ticked style instead, so the look changes every post.</li>
@@ -1908,7 +2766,7 @@
           <li>Add a <code>sample.mp4</code> to a style's folder to show a clip on its card, and a <code>poster.jpg</code> to show one frame on the card before it plays.</li>
           <li>On <a href="#/posts">Posts</a>, open a Reel and press <b>Remake in another style</b> to make the same Reel again with a new look.</li>
         </ul>
-      </div>`;
+      </div>`);
 
     page.querySelectorAll(".style-poster").forEach((img) => {
       img.onclick = () => img.parentElement.querySelector(".style-play")?.click();
@@ -1927,26 +2785,26 @@
         } catch (e) { box.innerHTML = `<span class="small error">${esc(e.message)}</span>`; }
       };
     });
-    const after = (msg) => { ["/api/slots", "/api/overview"].forEach((k) => delete state.cache[k]); toast(msg); route(); };
+    const after = (msg) => { bust(); toast(msg); refresh(); };
     page.querySelectorAll("[data-default]").forEach((b) => {
       b.onclick = async () => {
         const x = styles.find((y) => y.id === b.dataset.default);
         if (!(await confirmBox({ title: `Make “${x.name}” the default?`, body: `<p>Every new Reel is made in this style from now on, unless a slot or a single post picks another style.</p>${x.engine === "blender" ? '<p class="small muted">Blender Reels render on up to 16 GitHub machines and take about 25 to 40 minutes after Claude finishes.</p>' : ""}`, ok: "Make it the default" }))) return;
         b.disabled = true;
-        try { await api("/api/styles/default", { method: "POST", body: { id: x.id } }); after(`${x.name} is the default style`); } catch (e) { toast(e.message, 6000); b.disabled = false; }
+        try { await api("/api/styles/default", { method: "POST", body: { id: x.id } }); after(`${x.name} is the default style`); } catch (e) { oops(e); b.disabled = false; }
       };
     });
     const rotOn = page.querySelector("#rotate-on"), rotSave = page.querySelector("#rotate-save");
     if (rotOn && rotSave) {
       const show = () => { rotSave.hidden = false; };
-      rotOn.onchange = show;
+      rotOn.onchange = () => { show(); rotOn.parentElement.lastElementChild.textContent = rotOn.checked ? "On" : "Off"; };
       page.querySelectorAll("[data-rot]").forEach((t) => { t.onchange = show; });
       rotSave.onclick = async () => {
         const ids = [...page.querySelectorAll("[data-rot]")].filter((t) => t.checked).map((t) => t.dataset.rot);
         if (rotOn.checked && ids.length < 2) return toast("Tick at least two styles to rotate", 5000);
         rotSave.disabled = true;
         try { await api("/api/styles/rotate", { method: "POST", body: { on: rotOn.checked, ids } }); after(rotOn.checked ? "Rotate is on: each Reel takes the next style" : "Rotate is off: Reels use the default style"); }
-        catch (e) { toast(e.message, 6000); rotSave.disabled = false; }
+        catch (e) { oops(e); rotSave.disabled = false; }
       };
     }
     page.querySelectorAll("[data-genre-style]").forEach((sel) => {
@@ -1956,7 +2814,7 @@
         try {
           await api("/api/styles/genre", { method: "POST", body: { genre: g.id, style: sel.value } });
           after(sel.value === "auto" ? `${g.name} has no fixed style now` : `${g.name} Reels now use ${styleName(sel.value)}`);
-        } catch (e) { toast(e.message, 6000); sel.disabled = false; }
+        } catch (e) { oops(e); sel.disabled = false; }
       };
     });
     const del = (kind, id) => async (ev) => {
@@ -1964,7 +2822,7 @@
       const x = list.find((y) => y.id === id);
       if (!(await confirmBox({ title: `Delete “${x.name}”?`, body: `<p>${kind === "style" ? "Reels stop using this style. Slots set to it use the default style instead." : "Styles stop getting this helper."}</p><p class="small muted">It stays in the repo's history if you ever want it back.</p>`, ok: `Delete ${kind}`, danger: true }))) return;
       ev.target.disabled = true;
-      try { await api("/api/styles/delete", { method: "POST", body: { kind, id } }); after(`${cap(kind)} deleted`); } catch (e) { toast(e.message, 6000); ev.target.disabled = false; }
+      try { await api("/api/styles/delete", { method: "POST", body: { kind, id } }); after(`${cap(kind)} deleted`); } catch (e) { oops(e); ev.target.disabled = false; }
     };
     page.querySelectorAll("[data-del-style]").forEach((b) => { b.onclick = del("style", b.dataset.delStyle); });
     page.querySelectorAll("[data-del-helper]").forEach((b) => { b.onclick = del("helper", b.dataset.delHelper); });
@@ -1981,7 +2839,7 @@
         const scope = all.checked ? "all" : ticks.filter((t) => t.checked).map((t) => t.dataset.scope);
         if (scope !== "all" && !scope.length) return toast("Tick All styles or at least one style");
         save.disabled = true;
-        try { await api("/api/helpers/scope", { method: "POST", body: { id: row.dataset.helper, scope } }); after("Saved"); } catch (e) { toast(e.message, 6000); save.disabled = false; }
+        try { await api("/api/helpers/scope", { method: "POST", body: { id: row.dataset.helper, scope } }); after("Saved"); } catch (e) { oops(e); save.disabled = false; }
       };
     });
     page.querySelectorAll("[data-add]").forEach((b) => { b.onclick = () => addSkill(b.dataset.add, styles); });
@@ -1991,16 +2849,16 @@
   // here; every file but SKILL.md goes up as a blob first (the same upload as the Queue).
   function addSkill(kind, styles) {
     openModal(`<h2 id="modal-title">Add a ${kind === "style" ? "Reel style" : "helper skill"}</h2>
-      <form class="stack" id="skill-form" style="gap:12px">
+      <form class="stack" id="skill-form">
         <p class="muted small">${kind === "style" ? "A style is a Claude skill that sets only how Reels look: no story or content." : "A helper skill is added to the styles you tick, on top of their own skill."} Choose a <b>SKILL.md</b>, a <b>.zip / .skill</b> file, or a whole skill <b>folder</b>.</p>
-        <div class="row" style="gap:8px;flex-wrap:wrap">
+        <div class="row">
           <label class="btn btn-ghost btn-sm"><input type="file" id="sk-files" accept=".md,.zip,.skill" multiple hidden>Choose files</label>
           <label class="btn btn-ghost btn-sm"><input type="file" id="sk-folder" webkitdirectory multiple hidden>Choose a folder</label>
         </div>
         <div id="sk-list" class="small muted">Nothing chosen yet.</div>
         ${kind === "helper" ? `<fieldset><legend>Used by</legend><label class="check-inline"><input type="checkbox" id="sk-all" checked> All styles</label>
           ${styles.filter((x) => x.engine === "blender").map((x) => `<label class="check-inline"><input type="checkbox" data-scope="${esc(x.id)}" checked disabled> ${esc(x.name)}</label>`).join("")}</fieldset>` : ""}
-        <div class="row" style="justify-content:flex-end;gap:8px"><button class="btn btn-ghost" type="button" data-act="no">Cancel</button><button class="btn" type="submit" id="sk-go" disabled>Add ${kind}</button></div>
+        <div class="row modal-acts"><button class="btn btn-ghost" type="button" data-act="no">Cancel</button><button class="btn" type="submit" id="sk-go" disabled>Add ${kind}</button></div>
       </form>`, (el) => {
       el.querySelector('[data-act="no"]').onclick = () => closeModal();
       let picked = null, busy = false; // picked = {skill: text, files: [{path, blob}]}
@@ -2034,11 +2892,11 @@
           const scope = kind !== "helper" || !all || all.checked ? "all" : [...el.querySelectorAll("[data-scope]")].filter((t) => t.checked).map((t) => t.dataset.scope);
           const r = await api("/api/styles/add", { method: "POST", body: { kind, skill: bundle.skill, files, scope } });
           closeModal();
-          ["/api/slots", "/api/overview"].forEach((k) => delete state.cache[k]);
+          bust();
           toast(`${kind === "style" ? "Style" : "Helper"} added (${r.id})`);
-          route();
+          refresh();
         } catch (err) {
-          toast(err.message, 6000); busy = false; go.disabled = false; go.textContent = `Add ${kind}`;
+          oops(err); busy = false; go.disabled = false; go.textContent = `Add ${kind}`;
           el.querySelectorAll("#sk-files, #sk-folder").forEach((i) => { i.disabled = false; });
         }
       };
@@ -2072,7 +2930,7 @@
   // How many slots run a day and what each one posts (format and content type). Saved to
   // queue/days.json under the day it starts; it carries on to every day after that until the next
   // change. The bot reads it in slots.py (Harish, 2026-12-01).
-  pages.slots = async function () {
+  pages.slots = async function (v0) {
     const d = await cached("/api/slots", 15);
     setOffset(d.schedule.utc_offset);
     noteGenres(d.genres);
@@ -2102,19 +2960,19 @@
         </div>
         <div class="slot-edit-body">
           <div class="choices">${["auto", "reel", "carousel"].map((f) => `<label class="choice"><input type="radio" name="fmt-${esc(name)}" value="${f}" ${(v ? v.format : "auto") === f ? "checked" : ""} ${dis}><span>${esc(FORMAT_LABEL[f])}<small>${f === "auto" ? ((d.reels.slots || []).includes(name) ? "usually a Reel" : "usually a carousel") : f === "reel" ? "made by Claude" : "7 slides"}</small></span></label>`).join("")}</div>
-          <label class="field type-field" ${v && v.format === "reel" ? "hidden" : ""}><span class="small muted">Content type${v && v.format === "auto" ? " (carousels)" : ""}</span><select name="type-${esc(name)}" ${dis}>${typeOpts(v && v.format !== "reel" ? v.type : "auto")}</select></label>
-          <label class="field genre-field" ${!v || v.format !== "carousel" ? "" : "hidden"}><span class="small muted">Reel genre${v && v.format === "auto" ? " (if it's a Reel)" : ""}</span><select name="genre-${esc(name)}" ${dis || (genres.length ? "" : "disabled")}>${genreOpts(v && v.genre)}</select>
+          <label class="field type-field" ${v && v.format === "reel" ? "hidden" : ""}><span class="cap">Content type${v && v.format === "auto" ? " (carousels)" : ""}</span><select name="type-${esc(name)}" ${dis}>${typeOpts(v && v.format !== "reel" ? v.type : "auto")}</select></label>
+          <label class="field genre-field" ${!v || v.format !== "carousel" ? "" : "hidden"}><span class="cap">Reel genre${v && v.format === "auto" ? " (if it's a Reel)" : ""}</span><select name="genre-${esc(name)}" ${dis || (genres.length ? "" : "disabled")}>${genreOpts(v && v.genre)}</select>
             <small class="muted">${genres.length ? `Claude follows the genre's prompt and invents a brand-new Reel. <a href="#/genres">Edit genres</a>` : `No genres yet: Claude invents freely. <a href="#/genres">Add a genre</a>`}</small></label>
-          <label class="field style-field" ${!v || v.format !== "carousel" ? "" : "hidden"}><span class="small muted">Reel style${v && v.format === "auto" ? " (if it's a Reel)" : ""}</span><select name="style-${esc(name)}" ${dis}>${styleOpts(v && v.style)}</select>
+          <label class="field style-field" ${!v || v.format !== "carousel" ? "" : "hidden"}><span class="cap">Reel style${v && v.format === "auto" ? " (if it's a Reel)" : ""}</span><select name="style-${esc(name)}" ${dis}>${styleOpts(v && v.style)}</select>
             <small class="muted">How the Reel looks. <a href="#/styles">See styles</a></small></label>
         </div>
       </fieldset>`;
     };
     const minDay = day0;
-    page.innerHTML = `
+    v0.show(`
       <div class="page-head"><div><h1>Daily <em>slots</em></h1><p class="muted">Choose how many posts go out a day and what each slot posts. A change carries on every day after it, until you change it again.</p></div></div>
-      <div class="grid grid-2">
-        <form class="card" id="slots-form">
+      <div class="grid grid-side">
+        <form class="card" id="slots-form" data-guard>
           <div class="card-head"><h2>Slots</h2><span class="muted small" id="slots-count"></span></div>
           ${names.map(slotBox).join("")}
           <fieldset><legend>Starts</legend><div class="choices">
@@ -2123,18 +2981,18 @@
             <label class="choice"><input type="radio" name="start" value="date" ${dis}><span>Another day<small>pick below</small></span></label>
           </div>
           <input type="date" id="slots-date" class="slots-date" aria-label="Day the change starts" min="${minDay}" value="${addDays(day0, 2)}" ${dis}></fieldset>
-          ${edit ? '<button class="btn" type="submit" id="slots-save">Save slots</button>' : '<div class="callout">Your role is <b>viewer</b>, so you can see the slot plan but not change it.</div>'}
+          ${edit ? '<div class="form-foot"><p id="slots-line" class="small" aria-live="polite"></p><button class="btn" type="submit" id="slots-save">Save slots</button></div>' : '<div class="callout">Your role is <b>viewer</b>, so you can see the slot plan but not change it.</div>'}
         </form>
-        <div class="stack">
+        <aside class="stack side">
           <div class="card" id="slots-what"></div>
           <div class="card"><div class="card-head"><h2>Next 7 days</h2><span class="muted small">as saved</span></div><div id="slots-week"></div></div>
           ${upcoming.length ? `<div class="card"><h2>Changes coming up</h2>${upcoming.map((x) => {
             const pl = cleanPlan(d.slotPlan.from[x], s) || {};
-            return `<div class="row" style="justify-content:space-between;margin-top:10px"><div><b>From ${esc(weekday(x))} ${esc(dayLabel(x))}</b><div class="muted small">${Object.keys(pl).length} slot${Object.keys(pl).length === 1 ? "" : "s"}: ${esc(Object.entries(pl).map(([n, v]) => `${cap(n)} (${planText(v, d.reels, n)})`).join(", ") || "no posts")}</div></div>
+            return `<div class="item-head"><div><b>From ${esc(weekday(x))} ${esc(dayLabel(x))}</b><div class="muted small">${Object.keys(pl).length} slot${Object.keys(pl).length === 1 ? "" : "s"}: ${esc(Object.entries(pl).map(([n, v]) => `${cap(n)} (${planText(v, d.reels, n)})`).join(", ") || "no posts")}</div></div>
               ${edit ? `<button class="btn btn-ghost btn-sm" data-cancel="${esc(x)}">Cancel</button>` : ""}</div>`;
           }).join("")}</div>` : ""}
-        </div>
-      </div>`;
+        </aside>
+      </div>`);
 
     $("#slots-week").innerHTML = `<div class="q-cal-wrap"><table class="q-cal"><thead><tr><th></th>${names.map((n) => `<th>${esc(cap(n))}</th>`).join("")}</tr></thead><tbody>${
       Array.from({ length: 7 }, (_, i) => addDays(day0, i)).map((day) => {
@@ -2171,9 +3029,9 @@
         box.querySelector(".type-field").hidden = fmt === "reel";
         box.querySelector(".genre-field").hidden = fmt === "carousel";
         box.querySelector(".style-field").hidden = fmt === "carousel";
-        box.querySelector(".style-field .small").textContent = fmt === "auto" ? "Reel style (if it's a Reel)" : "Reel style";
-        box.querySelector(".type-field .small").textContent = fmt === "auto" ? "Content type (carousels)" : "Content type";
-        box.querySelector(".genre-field .small").textContent = fmt === "auto" ? "Reel genre (if it's a Reel)" : "Reel genre";
+        box.querySelector(".style-field .cap").textContent = fmt === "auto" ? "Reel style (if it's a Reel)" : "Reel style";
+        box.querySelector(".type-field .cap").textContent = fmt === "auto" ? "Content type (carousels)" : "Content type";
+        box.querySelector(".genre-field .cap").textContent = fmt === "auto" ? "Reel genre (if it's a Reel)" : "Reel genre";
       });
       const notes = [], warns = [];
       const reels = Object.values(plan).filter((v) => v.format === "reel").length;
@@ -2196,8 +3054,9 @@
       notes.push("Slots set to Bot decides keep learning which format and content type work best. A Reel slot posts a carousel if Claude can't make a Reel. Our own uploads in the Queue still replace the bot's post in their slot.");
       $("#slots-what").innerHTML = `<h2>What happens</h2>
         <p>${n ? `From <b>${esc(start ? (start === day0 ? "today" : weekday(start) + " " + dayLabel(start)) : "…")}</b> on, every day: ` : ""}${n ? Object.entries(plan).map(([x, v]) => `<b>${esc(cap(x))}</b> ${esc(planText(v, d.reels, x))}`).join(", ") : "no posts."}</p>
-        ${warns.map((w) => `<div class="callout warn" style="margin-top:10px">${esc(w)}</div>`).join("")}
-        ${notes.map((w) => `<p class="small muted" style="margin-top:10px">${esc(w)}</p>`).join("")}`;
+        ${warns.map((w) => `<div class="callout warn">${esc(w)}</div>`).join("")}
+        ${notes.length ? `<ul class="small muted notes">${notes.map((w) => `<li>${esc(w)}</li>`).join("")}</ul>` : ""}`;
+      $("#slots-line") && ($("#slots-line").textContent = start ? `${plural(n, "post")} a day, from ${start === day0 ? "today" : `${weekday(start)} ${dayLabel(start)}`}` : "Pick when this starts");
       return { plan, start, ok: !!start && start >= day0 };
     }
     form.addEventListener("change", explain);
@@ -2218,11 +3077,12 @@
       btn.disabled = true;
       try {
         await api("/api/slots", { method: "POST", body: { start, plan } });
-        ["/api/slots", "/api/overview", "/api/queue"].forEach((k) => delete state.cache[k]);
+        bust();
+        form.classList.remove("dirty");
         toast("Slots saved");
-        route();
+        refresh();
       } catch (err) {
-        toast(err.message, 6000);
+        oops(err);
         btn.disabled = false;
       }
     });
@@ -2232,320 +3092,66 @@
         if (!(await confirmBox({ title: "Cancel this change?", body: `<p>The slots planned from <b>${esc(dayLabel(x))}</b> won't start; the current slots carry on.</p>`, ok: "Cancel the change", danger: true }))) return;
         try {
           await api("/api/slots/delete", { method: "POST", body: { start: x } });
-          ["/api/slots", "/api/overview", "/api/queue"].forEach((k) => delete state.cache[k]);
-          toast("Change cancelled");
-          route();
-        } catch (err) { toast(err.message, 6000); }
-      };
-    });
-  };
-
-  pages.posts = async function () {
-    const [files, o] = await Promise.all([cached("/api/posts", 30), cached("/api/overview", 30)]);
-    setOffset(o.schedule.utc_offset);
-    const all = postList(files, o.schedule);
-    const types = [...new Set(all.map((p) => p.content_type).filter(Boolean))];
-    page.innerHTML = `
-      <div class="page-head"><div><h1>Every <em>post</em></h1><p class="muted">${all.length} post${all.length === 1 ? "" : "s"}. Click one to see its slides or Reel, caption and numbers.</p></div></div>
-      <div class="filters">
-        <select id="f-format" aria-label="Format"><option value="">All formats</option><option value="carousel">Carousels</option><option value="reel">Reels</option><option value="image">Photos</option></select>
-        <select id="f-type" aria-label="Content type"><option value="">All content types</option>${types.map((t) => `<option>${esc(t)}</option>`).join("")}</select>
-        <select id="f-slot" aria-label="Slot"><option value="">All slots</option>${Object.keys(o.schedule.slots || {}).map((s) => `<option>${esc(s)}</option>`).join("")}</select>
-        <span class="muted small" id="live-note"></span>
-      </div>
-      <div class="post-grid" id="grid"></div>`;
-    let live = state.cache["/api/live"]?.data || null;
-    const draw = () => {
-      const f = { format: $("#f-format").value, type: $("#f-type").value, slot: $("#f-slot").value };
-      const list = all.filter((p) => (!f.format || (p.format || "carousel") === f.format) && (!f.type || p.content_type === f.type) && (!f.slot || p.slot === f.slot));
-      $("#grid").innerHTML = list.map((p) => postCard(p, files, live)).join("") || '<p class="empty">No posts match.</p>';
-      wirePostCards($("#grid"), list, files);
-    };
-    ["#f-format", "#f-type", "#f-slot"].forEach((s) => $(s).addEventListener("change", draw));
-    draw();
-  };
-
-  function openPost(p, files, onPublish) {
-    if (!p) return;
-    const imgs = mediaFor(p, files);
-    const isReel = (p.format || "") === "reel";
-    const live = state.cache["/api/live"]?.data;
-    const m = metricsFor(p, files, live);
-    const metricRows = (x, label) => x ? `<h3 style="margin-top:14px">${label}</h3><dl class="kv">
-        <dt>Reach</dt><dd>${num(x.reach)}</dd><dt>Saves</dt><dd>${num(x.saved)}</dd><dt>Shares</dt><dd>${num(x.shares)}</dd>
-        <dt>Likes</dt><dd>${num(x.likes)}</dd><dt>Comments</dt><dd>${num(x.comments)}</dd>
-        ${x.views !== undefined ? `<dt>Views</dt><dd>${num(x.views)}</dd>` : ""}
-        ${x.ig_reels_avg_watch_time !== undefined ? `<dt>Avg watch</dt><dd>${num1(x.ig_reels_avg_watch_time / 1000)} s</dd>` : ""}</dl>` : "";
-    const reasons = p.plan_reasons ? `<h3 style="margin-top:14px">Why the bot chose this</h3><dl class="kv">${Object.entries(p.plan_reasons).map(([k, v]) => `<dt>${esc(cap(k.replace(/_/g, " ")))}</dt><dd>${esc(v)}</dd>`).join("")}</dl>` : "";
-    openModal(`<div class="detail">
-      <div class="viewer">
-        <div class="frame-wrap"><div class="frame ${isReel ? "reel" : ""}" id="frame">${imgs[0] ? `<img src="${esc(imgs[0])}" alt="Slide 1">` : '<span class="muted">No preview</span>'}</div>
-          ${isReel ? `<button class="reel-play-btn" id="play" aria-label="Play the Reel (loads the video from GitHub, kept 30 days)" title="Play the Reel">▶</button>` : ""}
-          ${!isReel && imgs.length > 1 ? `<button class="nav-arrow prev" data-step="-1" aria-label="Previous slide">‹</button><button class="nav-arrow next" data-step="1" aria-label="Next slide">›</button><span class="slide-count" id="slide-count">1 / ${imgs.length}</span>` : ""}</div>
-        ${!isReel && imgs.length > 1 ? `<div class="strip">${imgs.map((u, i) => `<button data-i="${i}" class="${i ? "" : "on"}" aria-label="Slide ${i + 1}"><img src="${esc(u)}" alt=""></button>`).join("")}</div>` : ""}
-        ${isReel ? `<div class="reel-status muted small" id="reel-status"></div>` : ""}
-      </div>
-      <div>
-        <h2 id="modal-title">${esc(p.topic)}</h2>
-        <div class="tags" style="margin-bottom:12px">
-          ${p.draft ? '<span class="badge warn">Draft, not published</span>' : '<span class="badge good">Published</span>'}
-          <span class="badge brand">${esc(cap(p.format || "carousel"))}</span>
-          ${p.content_type ? `<span class="badge">${esc(p.content_type)}</span>` : ""}
-          ${p.slot ? `<span class="badge">${esc(p.slot)}</span>` : ""}
-          ${p.forced ? '<span class="badge warn">posted anyway</span>' : ""}
-          ${p.trial ? '<span class="badge info">trial Reel</span>' : ""}
-        </div>
-        <dl class="kv">
-          <dt>When</dt><dd>${p.at ? esc(fmtDate(p.at)) + " " + tzLabel() : esc(dayLabel(whereDay(p)))}</dd>
-          ${p.hook ? `<dt>Hook</dt><dd>${esc(p.hook)}</dd>` : ""}
-          ${p.hook_style ? `<dt>Hook style</dt><dd>${esc(p.hook_style)}</dd>` : ""}
-          ${p.topic_area ? `<dt>Topic area</dt><dd>${esc(p.topic_area)}</dd>` : ""}
-          ${p.template && p.template !== "reel" ? `<dt>Design</dt><dd>${esc(p.template)}</dd>` : ""}
-          ${p.trend && p.trend.headline ? `<dt>Trend</dt><dd>${p.trend.link && /^https?:/.test(p.trend.link) ? `<a href="${esc(p.trend.link)}" target="_blank" rel="noopener noreferrer">${esc(p.trend.headline)}</a>` : esc(p.trend.headline)}${p.trend.source ? ` <span class="muted">(${esc(p.trend.source)})</span>` : ""}</dd>` : ""}
-          ${m.permalink && /^https:\/\/(www\.)?instagram\.com\//.test(m.permalink) ? `<dt>Instagram</dt><dd><a href="${esc(m.permalink)}" target="_blank" rel="noopener noreferrer">Open post</a></dd>` : ""}
-        </dl>
-        ${metricRows(m.measured, "Results at 3 days")}
-        ${!m.measured ? metricRows(m.live, "Live numbers") : ""}
-        ${!m.measured && !m.live && !p.draft ? '<p class="muted small" style="margin-top:12px">Numbers appear here 3 days after posting, when the bot measures each post.</p>' : ""}
-        ${reasons}
-        ${p.caption ? `<h3 style="margin-top:14px">Caption</h3><div class="caption">${esc(p.caption)}</div>` : ""}
-        ${isReel ? `<div class="row" style="margin-top:16px"><button class="btn btn-ghost btn-sm" id="reel-download">Download Reel</button><span class="muted small">MP4, to post it on Instagram yourself${p.draft ? " (then press Mark as posted on the Overview)" : ""}</span></div>` : ""}
-        ${isReel && canPost() && p.folder && /^\d{4}-\d{2}-\d{2}_\d{6}$/.test(p.folder) && !p.reel_style ? `<div class="row" style="margin-top:16px"><button class="btn btn-ghost btn-sm" id="restyle">Remake in another style</button><span class="muted small">Same story and words, new look${p.reel_visual_style ? ` (this one: ${esc(styleName(p.reel_visual_style))})` : ""}</span></div>` : ""}
-        ${onPublish ? `<div class="row" style="margin-top:16px"><button class="btn" id="approve">Approve and publish</button><span class="muted small">Check every slide${isReel ? " and the Reel" : ""} and the caption first.</span></div>` : ""}
-      </div></div>`, (el) => {
-      const ap = el.querySelector("#approve");
-      if (ap) ap.onclick = () => { closeModal(); onPublish(); };
-      const dl = el.querySelector("#reel-download");
-      if (dl) dl.onclick = () => downloadReel(p, dl);
-      const rs = el.querySelector("#restyle");
-      if (rs) rs.onclick = () => restyleReel(p);
-      let at = 0;
-      const show = (i) => {
-        at = (i + imgs.length) % imgs.length;
-        el.querySelectorAll(".strip button").forEach((x) => x.classList.toggle("on", Number(x.dataset.i) === at));
-        el.querySelector(".strip button.on")?.scrollIntoView({ block: "nearest", inline: "nearest" });
-        el.querySelector("#frame").innerHTML = `<img src="${esc(imgs[at])}" alt="Slide ${at + 1}">`;
-        const c = el.querySelector("#slide-count");
-        if (c) c.textContent = `${at + 1} / ${imgs.length}`;
-      };
-      el.querySelectorAll(".strip button").forEach((b) => { b.onclick = () => show(Number(b.dataset.i)); });
-      el.querySelectorAll("[data-step]").forEach((b) => { b.onclick = () => show(at + Number(b.dataset.step)); });
-      if (!isReel && imgs.length > 1) {
-        // ← and → flip through the slides while the post is open.
-        const keys = (e) => {
-          if ($("#modal").hidden) { document.removeEventListener("keydown", keys); return; }
-          if (e.key === "ArrowLeft") show(at - 1);
-          if (e.key === "ArrowRight") show(at + 1);
-        };
-        document.addEventListener("keydown", keys);
-      }
-      const play = el.querySelector("#play");
-      if (play) {
-        play.onclick = () => playReel(p, el);
-        // tapping the preview itself plays it too (until the video is there)
-        el.querySelector("#frame").onclick = () => { if (!play.hidden && !play.disabled) playReel(p, el); };
-      }
-    });
-  }
-
-  // "Remake in another style" (Harish, 2026-12-05): the same Reel, same words and story, made again
-  // in another visual style. A normal calendar run with RESTYLE set; it costs a full Reel of Claude usage.
-  async function restyleReel(p) {
-    let d;
-    try { d = await cached("/api/slots", 15); } catch (e) { toast(e.message, 6000); return; }
-    noteStyles(d.styles);
-    const styles = (d.styles || []).filter((x) => x.id !== p.reel_visual_style);
-    if (!styles.length) { toast("There is no other style yet. Add one on the Styles page."); return; }
-    const slots = Object.entries(d.schedule.slots || {});
-    openModal(`<h2 id="modal-title">Remake “${esc(p.topic)}” in another style</h2>
-      <form class="stack" id="restyle-form" style="gap:12px">
-        <p class="muted small">Claude remakes the same Reel, keeping its words, order and timing, with a new look. It is a new post in the slot you pick and uses about one Reel's worth of your Claude usage.</p>
-        <label class="field genre-field-row"><span class="small muted">Style</span><select name="style" class="genre-select">${styles.map((g) => `<option value="${esc(g.id)}">${esc(g.name)}</option>`).join("")}</select></label>
-        <label class="field genre-field-row"><span class="small muted">Slot</span><select name="slot" class="genre-select"><option value="next">Next open slot</option>${slots.map(([n, v]) => `<option value="${esc(n)}">${esc(cap(n))} (${esc(v.window[0])}–${esc(v.window[1])})</option>`).join("")}</select></label>
-        <label class="check"><input type="checkbox" name="force"><span><b>Post anyway</b><br><span class="muted small">Skip the bot's daily limits (posts a day, gap between posts, one per slot).</span></span></label>
-        <div class="row" style="justify-content:flex-end;gap:8px"><button class="btn btn-ghost" type="button" data-act="no">Cancel</button><button class="btn" type="submit" id="restyle-go">Remake it</button></div>
-      </form>`, (el) => {
-      el.querySelector('[data-act="no"]').onclick = () => closeModal();
-      const f = el.querySelector("#restyle-form");
-      f.onsubmit = async (e) => {
-        e.preventDefault();
-        const btn = el.querySelector("#restyle-go");
-        btn.disabled = true;
-        btn.innerHTML = '<span class="spinner"></span> Starting…';
-        try {
-          await api("/api/trigger", { method: "POST", body: { slot: f.slot.value, format: "reel", force: f.force.checked, style: f.style.value, restyle: p.folder } });
-          closeModal();
           bust();
-          toast(`Started: the Reel is being remade in ${styleName(f.style.value)}. Follow it on Runs.`, 6000);
-        } catch (err) {
-          toast(err.message, 6000);
-          btn.disabled = false;
-          btn.textContent = "Remake it";
-        }
+          toast("Change cancelled");
+          refresh();
+        } catch (err) { oops(err); }
       };
     });
-  }
+  };
 
-  // The Reel's MP4 as a blob URL, fetched once per post (play and download share it).
-  const reelUrls = {};
-  function reelUrl(p) {
-    const key = `${p.run_id || ""}|${p.folder || ""}`;
-    if (!reelUrls[key]) reelUrls[key] = (async () => {
-      const q = new URLSearchParams();
-      if (p.run_id) q.set("run_id", p.run_id);
-      if (p.folder) q.set("folder", p.folder);
-      const r = await fetch(`/api/reel?${q}`, { credentials: "same-origin" });
-      if (!r.ok) throw new Error((await r.json().catch(() => ({}))).error || `could not load the Reel (${r.status})`);
-      // the download can hold other posts' videos too (one old Reel sat in git from 6 Dec and went into
-      // every download, and it came first): take this post's own folder/reel.mp4, never another folder's
-      const mine = p.folder ? `${p.folder}/reel.mp4` : "";
-      const mp4 = await unzipFirst(await r.arrayBuffer(), (name) => name === mine || (/\.mp4$/i.test(name) && !name.includes("/")),
-        "this post's video is not in the download");
-      return URL.createObjectURL(new Blob([mp4], { type: "video/mp4" }));
-    })().catch((e) => { delete reelUrls[key]; throw e; });
-    return reelUrls[key];
-  }
-
-  // Harish (2026-12-08): save the Reel to post it on Instagram by hand (then "Mark as posted").
-  async function downloadReel(p, btn) {
-    const label = btn.textContent;
-    btn.disabled = true;
-    btn.innerHTML = '<span class="spinner"></span> Downloading…';
-    try {
-      const a = document.createElement("a");
-      a.href = await reelUrl(p);
-      a.download = `rxt-reel-${(p.folder || p.run_id || "video").replace(/[^\w-]/g, "")}.mp4`;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-    } catch (e) { toast(e.message, 6000); }
-    btn.disabled = false;
-    btn.textContent = label;
-  }
-
-  async function playReel(p, el) {
-    const status = el.querySelector("#reel-status");
-    const btn = el.querySelector("#play");
-    btn.disabled = true;
-    btn.classList.add("loading");
-    btn.innerHTML = '<span class="spinner"></span>';
-    status.textContent = "Downloading the video…";
-    try {
-      const url = await reelUrl(p);
-      el.querySelector("#frame").innerHTML = `<video src="${url}" controls autoplay playsinline></video>`;
-      status.textContent = "";
-      btn.hidden = true;
-    } catch (e) {
-      status.innerHTML = `<span class="error">${esc(e.message)}</span>`;
-      btn.disabled = false;
-      btn.classList.remove("loading");
-      btn.textContent = "▶";
-    }
-  }
-
-  // Every file in a zip: [{name, data}] (a skill's .zip / .skill on the Styles page).
-  async function unzipAll(buf) {
-    const v = new DataView(buf);
-    let eocd = -1;
-    for (let i = buf.byteLength - 22; i >= Math.max(0, buf.byteLength - 70000); i--) {
-      if (v.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
-    }
-    if (eocd < 0) throw new Error("that file is not a zip");
-    const count = v.getUint16(eocd + 10, true);
-    let p = v.getUint32(eocd + 16, true);
-    const out = [];
-    for (let n = 0; n < count; n++) {
-      if (v.getUint32(p, true) !== 0x02014b50) break;
-      const method = v.getUint16(p + 10, true);
-      const csize = v.getUint32(p + 20, true);
-      const nameLen = v.getUint16(p + 28, true);
-      const extraLen = v.getUint16(p + 30, true);
-      const commentLen = v.getUint16(p + 32, true);
-      const off = v.getUint32(p + 42, true);
-      const name = new TextDecoder().decode(new Uint8Array(buf, p + 46, nameLen));
-      p += 46 + nameLen + extraLen + commentLen;
-      if (name.endsWith("/")) continue;
-      const start = off + 30 + v.getUint16(off + 26, true) + v.getUint16(off + 28, true);
-      const data = new Uint8Array(buf, start, csize);
-      if (method === 0) out.push({ name, data });
-      else if (method === 8) out.push({ name, data: new Uint8Array(await new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).arrayBuffer()) });
-      else throw new Error(`${name}: unsupported zip compression`);
-    }
-    return out;
-  }
-
-  // Reads one file out of a zip (GitHub hands out artifacts as zips).
-  async function unzipFirst(buf, pattern, missing = "no video in the download") {
-    const wanted = typeof pattern === "function" ? pattern : (name) => pattern.test(name);
-    const v = new DataView(buf);
-    let eocd = -1;
-    for (let i = buf.byteLength - 22; i >= Math.max(0, buf.byteLength - 70000); i--) {
-      if (v.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
-    }
-    if (eocd < 0) throw new Error("the download is not a zip");
-    const count = v.getUint16(eocd + 10, true);
-    let p = v.getUint32(eocd + 16, true);
-    for (let n = 0; n < count; n++) {
-      if (v.getUint32(p, true) !== 0x02014b50) break;
-      const method = v.getUint16(p + 10, true);
-      const csize = v.getUint32(p + 20, true);
-      const nameLen = v.getUint16(p + 28, true);
-      const extraLen = v.getUint16(p + 30, true);
-      const commentLen = v.getUint16(p + 32, true);
-      const off = v.getUint32(p + 42, true);
-      const name = new TextDecoder().decode(new Uint8Array(buf, p + 46, nameLen));
-      p += 46 + nameLen + extraLen + commentLen;
-      if (!wanted(name)) continue;
-      const start = off + 30 + v.getUint16(off + 26, true) + v.getUint16(off + 28, true);
-      const data = new Uint8Array(buf, start, csize);
-      if (method === 0) return data;
-      if (method !== 8) throw new Error("unsupported zip compression");
-      const stream = new Blob([data]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
-      return new Uint8Array(await new Response(stream).arrayBuffer());
-    }
-    throw new Error(missing);
-  }
-
-  // ---------------------------------------------------------------- Analytics
-
-  // Analytics: see intel.js (Analytics intelligence, Learning and Trends pages)
+  // Analytics, Learning and Trends: see intel.js
 
   // ---------------------------------------------------------------- Runs
 
-  pages.runs = async function () {
-    const params = new URLSearchParams(location.hash.split("?")[1] || "");
+  pages.runs = async function (v) {
+    const params = query();
     const watch = params.get("watch");
     const since = params.get("since");
     let watchId = params.get("id");
-    page.innerHTML = `
-      <div class="page-head"><div><h1>What the <em>bot</em> is doing</h1><p class="muted">What the bot has been doing on GitHub Actions.</p></div>
-        <div class="row"><label class="check small"><input type="checkbox" id="show-quick"><span>Show quick checks with no post due</span></label></div></div>
+    const first = await cached("/api/runs", 8);
+    const kinds = { "": "All", posts: "Posts", checks: "Checks", failed: "Failed" };
+    const ui = pages.runs.ui = pages.runs.ui || { kind: "", quick: false };
+    v.show(`
+      <div class="page-head"><div><h1>What the <em>bot</em> is doing</h1><p class="muted">Every run on GitHub Actions, newest first. This page keeps itself up to date.</p></div></div>
       <div id="watch"></div>
-      <div class="card"><div id="run-list"><div class="empty"><span class="spinner"></span></div></div></div>`;
+      <div class="filters"><div class="seg" id="run-kind" role="group" aria-label="Kind of run">${Object.entries(kinds).map(([k, l]) => `<button data-v="${k}" class="${ui.kind === k ? "on" : ""}" aria-pressed="${ui.kind === k}">${l}</button>`).join("")}</div>
+        <label class="check-inline"><input type="checkbox" id="show-quick" ${ui.quick ? "checked" : ""}> Show quick checks with no post due</label></div>
+      <div class="card"><div id="run-list"></div></div>`);
 
-    const draw = async () => {
-      const { runs } = await api("/api/runs");
-      const showQuick = $("#show-quick")?.checked;
-      const list = runs.filter((r) => showQuick || !runLabel(r).quick);
-      $("#run-list").innerHTML = list.map(runRow).join("") || '<p class="empty">No runs yet.</p>';
+    const fits = (r) => (!ui.kind || (ui.kind === "posts" ? r.workflow === "calendar" || r.workflow === "publish" : ui.kind === "checks" ? r.workflow === "health" || r.workflow === "weekly" : r.status === "completed" && !["success", "skipped", "cancelled"].includes(r.conclusion)));
+    let shown = "";
+    const list = (runs) => {
+      const rows = runs.filter((r) => fits(r) && (ui.quick || !runLabel(r).quick));
+      let day = "";
+      const html = rows.map((r) => { const d = dayLabel(localDay(r.created_at)), head = d !== day ? `<h3 class="day-label">${esc(d)}</h3>` : ""; day = d; return head + runRow(r); }).join("")
+        || `<div class="empty"><h2>${ui.kind === "failed" ? "Nothing has failed" : "No runs here"}</h2><p>${ui.kind === "failed" ? "Every recent run finished cleanly." : "Runs show up as soon as the bot starts one."}</p></div>`;
+      if (html === shown) return;
+      shown = html;
+      $("#run-list").innerHTML = html;
       wireRuns($("#run-list"));
-      if (watch) {
-        let r = watchId ? runs.find((x) => String(x.id) === String(watchId)) : null;
-        if (!r && since) {
-          r = runs.filter((x) => x.workflow === watch && x.event === "workflow_dispatch" && !/\(timer\)/.test(x.title || "") && Date.parse(x.created_at) >= Date.parse(since) - 20e3)
-            .sort((a, b) => a.created_at.localeCompare(b.created_at))[0];
-        }
-        if (r) watchId = String(r.id);
-        await drawWatch(r);
-        return r && r.status === "completed";
-      }
-      return false;
     };
 
+    const draw = async (runs) => {
+      if (!runs) { runs = (await fresh("/api/runs")).runs; }
+      if (!v.live()) return true;
+      list(runs);
+      if (!watch) return false;
+      let r = watchId ? runs.find((x) => String(x.id) === String(watchId)) : null;
+      if (!r && since) {
+        r = runs.filter((x) => x.workflow === watch && x.event === "workflow_dispatch" && !/\(timer\)/.test(x.title || "") && Date.parse(x.created_at) >= Date.parse(since) - 20e3)
+          .sort((a, b) => a.created_at.localeCompare(b.created_at))[0];
+      }
+      if (r) watchId = String(r.id);
+      await drawWatch(r);
+      return r && r.status === "completed";
+    };
+
+    const what = watch === "publish" ? "publish" : watch === "health" ? "health check" : watch === "weekly" ? "weekly recap" : "post";
+    let told = false;
     const drawWatch = async (r) => {
-      const box = $("#watch");
       if (!r) {
-        box.innerHTML = `<div class="card" style="margin-bottom:16px"><div class="row"><span class="spinner"></span><b>Starting your ${watch === "publish" ? "publish" : watch === "health" ? "health check" : "post"}…</b></div><p class="muted small" style="margin:6px 0 0">GitHub usually picks it up within a minute.</p></div>`;
+        $("#watch").innerHTML = `<section class="card watch"><h2><span class="spinner"></span> Starting the ${what}</h2><p class="muted">GitHub usually picks it up within a minute.</p></section>`;
         return;
       }
       const l = runLabel(r);
@@ -2554,42 +3160,57 @@
       try {
         const { jobs } = await api(`/api/run?id=${r.id}`);
         flat = jobs.flatMap((j) => j.steps);
-        steps = jobs.map((j) => `<ul class="steps">${j.steps.filter((s) => !/^(Set up job|Complete job|Post )/.test(s.name)).map((s) => `<li><span class="ic">${stepIcon(s)}</span><span class="${s.conclusion === "skipped" ? "muted" : ""}">${esc(s.name)}</span></li>`).join("")}</ul>`).join("");
+        steps = stepList(jobs);
       } catch { /* steps are optional */ }
+      if (!v.live()) return;
       const done = r.status === "completed";
       const gen = flat.find((s) => s.name === "Generate");
       const pub = flat.find((s) => /^Publish/.test(s.name));
       let result = "";
       if (done && r.conclusion === "success" && watch === "health") {
-        result = `<div class="callout good" style="margin-top:12px"><strong>Check finished</strong><span><a href="#/alerts">See Alerts</a>: anything it found is listed there.</span></div>`;
+        result = `<div class="callout good"><strong>Check finished</strong><span><a href="#/alerts">See Alerts</a>: anything it found is listed there.</span></div>`;
       } else if (done && r.conclusion === "success") {
         if (watch === "calendar" && gen && gen.conclusion === "skipped") {
-          result = `<div class="callout warn" style="margin-top:12px"><strong>The bot decided not to post</strong>The slot or today's limit was already used. <a href="${esc(r.url)}" target="_blank" rel="noopener">The run's summary</a> says why. You can try again with "Post anyway".</div>`;
+          result = `<div class="callout warn"><strong>The bot decided not to post</strong>The slot or today's limit was already used. <a href="${esc(r.url)}" target="_blank" rel="noopener">The run's summary</a> says why. You can try again with "Post anyway".</div>`;
         } else if (watch === "publish" && flat.some((s) => /^Stopped: the draft changed/.test(s.name) && s.conclusion === "success")) {
-          result = `<div class="callout warn" style="margin-top:12px"><strong>Nothing was posted</strong>A newer post replaced the draft you approved before this run started. <a href="#/">Check the new draft on the Overview</a> and publish it if it looks right.</div>`;
+          result = `<div class="callout warn"><strong>Nothing was posted</strong>A newer post replaced the draft you approved before this run started. <a href="#/">Check the new draft on the Overview</a> and publish it if it looks right.</div>`;
         } else if (watch === "calendar" && pub && pub.conclusion === "skipped") {
-          result = `<div class="callout info" style="margin-top:12px"><strong>The post is made and waiting</strong>Auto-publish is paused, so it is a draft now. <a href="#/">Publish it from the Overview</a>.</div>`;
+          result = `<div class="callout info"><strong>The post is made and waiting</strong>Auto-publish is paused, so it is a draft now. <a href="#/">Publish it from the Overview</a>.</div>`;
         } else {
-          result = `<div class="callout good" style="margin-top:12px"><strong>Finished</strong><span><a href="#/posts">See it in Posts</a>. If it is not there, <a href="${esc(r.url)}" target="_blank" rel="noopener">the run's log</a> says why the bot held it back.</span></div>`;
+          result = `<div class="callout good"><strong>Finished</strong><span><a href="#/posts">See it in Posts</a>. If it is not there, <a href="${esc(r.url)}" target="_blank" rel="noopener">the run's log</a> says why the bot held it back.</span></div>`;
         }
       } else if (done) {
-        result = `<div class="callout bad" style="margin-top:12px"><strong>The run ${esc(r.conclusion || "failed")}</strong><span><a href="${esc(r.url)}" target="_blank" rel="noopener">Open it on GitHub</a> to see what went wrong.</span></div>`;
+        result = `<div class="callout bad"><strong>The run ${esc(r.conclusion || "failed")}</strong><span><a href="${esc(r.url)}" target="_blank" rel="noopener">Open it on GitHub</a> to see what went wrong.</span></div>`;
       }
-      box.innerHTML = `<div class="card" style="margin-bottom:16px"><div class="card-head"><h2>Your ${watch === "publish" ? "publish" : watch === "health" ? "health check" : "new post"}</h2>${l.badge}</div>
-        <p class="muted small" style="margin:0">${esc(l.wf)} · started ${esc(ago(r.created_at))} · <a href="${esc(r.url)}" target="_blank" rel="noopener">GitHub</a></p>${steps}${result}</div>`;
-      if (done) bust();
+      const count = flat.filter((s) => s.status === "completed").length;
+      const nowStep = flat.find((s) => s.status === "in_progress");
+      $("#watch").innerHTML = `<section class="card watch${done ? "" : " going"}"><div class="card-head"><h2>${done ? `The ${what} run` : `The ${what} is on its way`}</h2>${l.badge}</div>
+        ${!done && flat.length ? `<div class="meter" role="progressbar" aria-valuemin="0" aria-valuemax="${flat.length}" aria-valuenow="${count}" aria-label="Steps done"><i style="width:${Math.round((count / flat.length) * 100)}%"></i></div>` : ""}
+        <p class="muted small">${!done && nowStep ? `Now: ${esc(nowStep.name)}. ` : ""}${esc(l.wf)}, started ${esc(ago(r.created_at))}. <a href="${esc(r.url)}" target="_blank" rel="noopener">Open on GitHub</a></p>
+        ${result}${steps}</section>`;
+      if (done) {
+        bust(["/api/overview", "/api/posts", "/api/alerts", "/api/queue"]);
+        if (told === false && document.hidden) document.title = `${r.conclusion === "success" ? "Done" : "Failed"}: ${what} · RXT Marketing`;   // seen from another tab
+        told = true;
+      }
     };
 
-    $("#show-quick").onchange = draw;
-    const finished = await draw();
-    if (watch && !finished) {
-      const id = setInterval(async () => {
-        try { if (await draw()) clearInterval(id); } catch { /* try again next tick */ }
-      }, 8000);
-      state.timers.push(id);
-    } else if (!watch) {
-      state.timers.push(setInterval(() => draw().catch(() => {}), 30000));
-    }
+    $("#show-quick").onchange = (e) => { ui.quick = e.target.checked; draw(state.cache["/api/runs"].data.runs); };
+    document.querySelectorAll("#run-kind button").forEach((b) => {
+      b.onclick = () => {
+        ui.kind = b.dataset.v;
+        document.querySelectorAll("#run-kind button").forEach((x) => { x.classList.toggle("on", x === b); x.setAttribute("aria-pressed", x === b); });
+        list(state.cache["/api/runs"].data.runs);
+      };
+    });
+    list(first.runs);
+    let finished = await draw(first.runs);
+    if (!v.live()) return;
+    if (watch && !finished) state.timers.push(setInterval(async () => {   // keeps going in a background tab, so its title can say when it is done
+      if (finished) return;
+      try { finished = await draw(); } catch { /* try again next tick */ }
+    }, 8000));
+    else every(30000, () => draw().catch(() => {}));
   };
 
   // ---------------------------------------------------------------- Alerts
@@ -2613,42 +3234,42 @@
       : days < 14 ? `<span class="badge bad">${days} day${days === 1 ? "" : "s"} left</span>`
       : days < 45 ? `<span class="badge warn">${days} days left</span>`
       : `<span class="badge good">${days} days left</span>`;
-    return `<div class="card" style="margin-bottom:16px"><div class="card-head"><h2>Token reminders</h2><span class="muted small">emailed 14 days before expiry</span></div>
+    return `<div class="card"><div class="card-head"><h2>Token reminders</h2><span class="muted small">emailed 14 days before expiry</span></div>
       <div class="token-row"><div class="token-what"><b>Dashboard GitHub token</b><div class="muted small">Lets this site show runs, start posts and switch the publishing mode.</div></div>
         <div class="token-when">${d ? "Expires " + esc(fmtDate(d.toISOString(), false)) + " " + d.getUTCFullYear() : "Saved after the next page load"}</div>${badge}</div>
     </div>`;
   }
 
-  pages.alerts = async function () {
-    page.innerHTML = `
+  pages.alerts = async function (v) {
+    const loaded = await cached("/api/alerts", 30);
+    v.show(`
       <div class="page-head"><div><h1>Bot <em>alerts</em></h1><p class="muted">When a post, Reel or run fails, the dashboard's token is about to expire, or a slot passes without a post. Each alert is also emailed to you as a GitHub issue.</p></div>
         ${canPost() ? '<button class="btn btn-ghost" id="run-health">Run health check now</button>' : ""}</div>
-      <div id="alerts"><div class="empty"><span class="spinner"></span></div></div>`;
-    const draw = async () => {
-      const a = await cached("/api/alerts", 30);
+      <div id="alerts"></div>`);
+    const draw = (a) => {
       const box = $("#alerts");
       if (!a.enabled) {
         box.innerHTML = `<div class="callout warn"><strong>The dashboard cannot read alerts yet</strong>
-          <span>Edit the dashboard's GitHub token and set <b>Issues</b> to <b>Read and write</b> (step 1 of the setup guide in dashboard/README.md). The alert emails still reach you in the meantime.</span></div>` + `<div style="margin-top:16px">${tokenCard(a.tokens || {})}</div>`;
+          <span>Edit the dashboard's GitHub token and set <b>Issues</b> to <b>Read and write</b> (step 1 of the setup guide in dashboard/README.md). The alert emails still reach you in the meantime.</span></div>` + tokenCard(a.tokens || {});
         return;
       }
       const card = (i) => {
         const k = alertKind(i.title);
-        return `<div class="card alert-card" style="margin-bottom:16px">
+        return `<div class="card alert-card">
           <div class="card-head"><h2>${esc(alertName(i.title))}</h2><span class="badge ${k.cls}">${esc(k.label)}</span></div>
-          <p class="muted small" style="margin:0 0 10px">First seen ${esc(fmtDate(i.created_at))} ${tzLabel()}${i.comments ? ` · happened again ${i.comments} time${i.comments > 1 ? "s" : ""}, last ${esc(ago(i.updated_at))}` : ""}</p>
+          <p class="muted small">First seen ${esc(fmtDate(i.created_at))} ${tzLabel()}${i.comments ? ` · happened again ${i.comments} time${i.comments > 1 ? "s" : ""}, last ${esc(ago(i.updated_at))}` : ""}</p>
           <div class="md">${window.renderMarkdown(i.latest ? i.latest.body.replace(/^\*\*It happened again\.\*\*\s*/, "") : i.body)}</div>
-          <div class="row" style="margin-top:12px">
+          <div class="row">
             ${canPost() ? `<button class="btn btn-sm" data-close="${i.number}" data-title="${esc(alertName(i.title))}">Mark fixed</button>` : ""}
             <a class="btn btn-ghost btn-sm" href="${esc(i.url)}" target="_blank" rel="noopener">Open on GitHub</a></div>
         </div>`;
       };
       box.innerHTML = (a.open.length ? a.open.map(card).join("")
-        : `<div class="callout good" style="margin-bottom:16px"><strong>All clear</strong><span>No open alerts. The daily health check runs at about 22:57 ${tzLabel()}.</span></div>`)
+        : `<div class="callout good"><strong>All clear</strong><span>No open alerts. The daily health check runs at about 22:57 ${tzLabel()}.</span></div>`)
         + tokenCard(a.tokens || {})
         + `<div class="card"><div class="card-head"><h2>Recently fixed</h2></div>${a.closed.length
           ? `<div class="table-wrap"><table><thead><tr><th>Alert</th><th>Started</th><th>Fixed</th><th></th></tr></thead><tbody>${a.closed.map((i) => `<tr>
-            <td>${esc(alertName(i.title))}</td><td style="white-space:nowrap">${esc(fmtDate(i.created_at))}</td><td style="white-space:nowrap">${esc(fmtDate(i.closed_at))}</td>
+            <td>${esc(alertName(i.title))}</td><td class="nowrap">${esc(fmtDate(i.created_at))}</td><td class="nowrap">${esc(fmtDate(i.closed_at))}</td>
             <td><a class="small" href="${esc(i.url)}" target="_blank" rel="noopener">GitHub</a></td></tr>`).join("")}</tbody></table></div>`
           : '<p class="empty">Nothing yet.</p>'}</div>`;
       box.querySelectorAll("[data-close]").forEach((b) => {
@@ -2659,8 +3280,9 @@
             await api("/api/alerts/close", { method: "POST", body: { number: Number(b.dataset.close) } });
             toast("Alert closed");
             bust();
-            route();
-          } catch (e) { toast(e.message, 7000); }
+            refresh();
+            updateAlertCount();
+          } catch (e) { oops(e); }
         };
       });
     };
@@ -2670,63 +3292,75 @@
           const res = await api("/api/health", { method: "POST" });
           toast("Health check started. Any problem shows up here in about a minute.");
           location.hash = `#/runs?watch=health&since=${encodeURIComponent(res.started_at)}${res.run?.id ? "&id=" + res.run.id : ""}`;
-        } catch (e) { toast(e.message, 6000); }
+        } catch (e) { oops(e); }
       };
     }
-    await draw();
-    state.timers.push(setInterval(() => { delete state.cache["/api/alerts"]; draw().catch(() => {}); }, 60000));
+    draw(loaded);
+    every(60000, () => { const was = state.cache["/api/alerts"]?.text; fresh("/api/alerts").then((a) => { if (v.live() && !inUse() && state.cache["/api/alerts"]?.text !== was) draw(a); }).catch(() => {}); });
   };
 
   // ---------------------------------------------------------------- Reports
 
-  pages.reports = async function () {
-    const params = new URLSearchParams(location.hash.split("?")[1] || "");
+  pages.reports = async function (v) {
+    const params = query();
     const docs = await cached("/api/docs", 60);
     const tab = params.get("doc") || (docs.weekly.length ? "weekly/" + docs.weekly[0] : "report");
-    page.innerHTML = `
+    v.show(`
       <div class="page-head"><div><h1>The bot's <em>reports</em></h1><p class="muted">Written by the bot: the Monday recap, what is working, and today's trends.</p></div></div>
       <div class="filters">
         <div class="seg" id="doc-tabs">
           <button data-v="weekly">Weekly recap</button><button data-v="report">What works</button><button data-v="trends">Trends</button></div>
-        <select id="week" aria-label="Week" ${docs.weekly.length ? "" : "hidden"}>${docs.weekly.map((w) => `<option value="weekly/${esc(w)}">Week ending ${esc(w.replace(/\.md$/, ""))}</option>`).join("")}</select>
+        <span class="row" id="weeks" ${docs.weekly.length ? "" : "hidden"}><button class="btn btn-ghost btn-sm" id="week-older">Older</button><select id="week" aria-label="Week">${docs.weekly.map((w) => `<option value="weekly/${esc(w)}">Week ending ${esc(w.replace(/\.md$/, ""))}</option>`).join("")}</select><button class="btn btn-ghost btn-sm" id="week-newer">Newer</button></span>
       </div>
-      <div class="card md" id="doc"></div>`;
+      <div class="card md" id="doc"></div>`);
+    let turn = 0;
     const show = async (name) => {
       const kind = name.startsWith("weekly") ? "weekly" : name;
       document.querySelectorAll("#doc-tabs button").forEach((b) => b.classList.toggle("on", b.dataset.v === kind));
-      $("#week").hidden = kind !== "weekly" || !docs.weekly.length;
+      $("#weeks").hidden = kind !== "weekly" || !docs.weekly.length;
       if (kind === "weekly" && !docs.weekly.length) {
         $("#doc").innerHTML = '<div class="empty"><h2>No weekly recap yet</h2><p>The first one is written on Monday morning (about 05:47 IST) and also emailed as a GitHub issue.</p></div>';
         return;
       }
       if (kind === "weekly" && name === "weekly") name = "weekly/" + docs.weekly[0];
-      if (kind === "weekly") $("#week").value = name;
-      $("#doc").innerHTML = '<div class="empty"><span class="spinner"></span></div>';
+      if (kind === "weekly") {
+        $("#week").value = name;
+        const i = docs.weekly.indexOf(name.slice(7));
+        $("#week-newer").disabled = i <= 0;
+        $("#week-older").disabled = i < 0 || i >= docs.weekly.length - 1;
+      }
+      // the report you are reading lives in the address, so a reload or a shared link opens the same one
+      here = `#/reports?doc=${encodeURIComponent(name)}`;
+      if (location.hash !== here) history.replaceState(null, "", here);
+      const n = ++turn;
+      const path = `/api/doc?name=${encodeURIComponent(name)}`;
+      if (!state.cache[path]) $("#doc").innerHTML = '<div class="sk-page"><i class="sk sk-line"></i><i class="sk sk-line"></i><i class="sk sk-line sk-short"></i></div>';
       try {
-        const d = await cached(`/api/doc?name=${encodeURIComponent(name)}`, 60);
+        const d = await cached(path, 60);
+        if (!v.live() || n !== turn) return;
         $("#doc").innerHTML = window.renderMarkdown(d.text);
       } catch (e) {
-        $("#doc").innerHTML = `<div class="empty">${esc(e.message)}</div>`;
+        if (v.live() && n === turn) $("#doc").innerHTML = `<div class="empty">${esc(e.message)}</div>`;
       }
     };
     document.querySelectorAll("#doc-tabs button").forEach((b) => { b.onclick = () => show(b.dataset.v); });
     $("#week").onchange = () => show($("#week").value);
-    show(tab);
+    const move = (by) => { const i = docs.weekly.indexOf($("#week").value.slice(7)) + by; if (docs.weekly[i]) show(`weekly/${docs.weekly[i]}`); };
+    $("#week-newer").onclick = () => move(-1);
+    $("#week-older").onclick = () => move(1);
+    await show(tab);
   };
 
   // ---------------------------------------------------------------- Activity log
 
-  pages.audit = async function () {
-    page.innerHTML = `<div class="page-head"><div><h1>Who did <em>what</em></h1><p class="muted">Who signed in and what they did from this dashboard. Kept for a year.</p></div></div>
-      <div class="card"><div id="audit"><div class="empty"><span class="spinner"></span></div></div><div id="more" style="margin-top:10px"></div></div>`;
+  pages.audit = async function (v) {
+    const first = await api("/api/audit");
+    v.show(`<div class="page-head"><div><h1>Who did <em>what</em></h1><p class="muted">Who signed in and what they did from this dashboard. Kept for a year.</p></div></div>
+      <div class="filters"><label class="search"><span class="sr-only">Search the log</span><input type="search" id="au-q" placeholder="Search people and actions" autocomplete="off"></label>
+        <select id="au-who" aria-label="Person"><option value="">Everyone</option></select></div>
+      <div class="card"><div id="audit"></div><div id="more"></div></div>`);
     const rows = [];
-    const load = async (cursor) => {
-      const d = await api(`/api/audit${cursor ? "?cursor=" + encodeURIComponent(cursor) : ""}`);
-      if (d.disabled) {
-        $("#audit").innerHTML = '<div class="callout warn"><strong>The activity log is not switched on</strong>Bind a KV namespace called AUDIT in Cloudflare (step 5 of the setup guide).</div>';
-        return;
-      }
-      rows.push(...d.entries);
+    const draw = () => {
       const label = (e) => {
         const det = e.details || {};
         if (e.action === "changed the slot plan") return `Changed the slots · from ${esc(det.from)}: ${esc(det.slots)}`;
@@ -2741,20 +3375,43 @@
         if (e.action === "sign-in refused") return `<span class="error">Sign-in refused</span> · ${esc(det.reason || "")}`;
         return esc(cap(e.action));
       };
-      $("#audit").innerHTML = rows.length ? `<div class="table-wrap"><table><thead><tr><th>When (${tzLabel()})</th><th>Who</th><th>What</th><th></th></tr></thead><tbody>
-        ${rows.map((e) => `<tr><td style="white-space:nowrap">${esc(fmtDate(e.at))}</td><td>${esc(e.name || e.who)}<div class="muted small">${esc(e.who)}${e.role ? " · " + esc(e.role) : ""}</div></td><td>${label(e)}</td>
-          <td>${e.details?.run ? `<a class="small" href="#/runs?watch=${e.action === "published the draft" ? "publish" : e.action === "ran the health check" ? "health" : "calendar"}&id=${esc(e.details.run)}">run</a>` : ""}</td></tr>`).join("")}</tbody></table></div>` : '<p class="empty">Nothing yet.</p>';
-      $("#more").innerHTML = d.cursor ? '<button class="btn btn-ghost btn-sm">Load more</button>' : "";
-      if (d.cursor) $("#more button").onclick = () => load(d.cursor);
+      const words = $("#au-q").value.toLowerCase().split(/\s+/).filter(Boolean), who = $("#au-who").value;
+      const list = rows.filter((e) => (!who || e.who === who) && words.every((w) => `${e.name || ""} ${e.who} ${e.action} ${JSON.stringify(e.details || {})}`.toLowerCase().includes(w)));
+      let day = "";
+      $("#audit").innerHTML = list.map((e) => {
+        const d = dayLabel(localDay(e.at)), head = d !== day ? `<h3 class="day-label">${esc(d)}</h3>` : "";
+        day = d;
+        const run = e.details?.run ? `<a class="small" href="#/runs?watch=${e.action === "published the draft" ? "publish" : e.action === "ran the health check" ? "health" : "calendar"}&id=${esc(e.details.run)}">See the run</a>` : "";
+        return `${head}<div class="log"><time>${esc(localHM(e.at))}</time><div><p>${label(e)}</p><p class="muted small">${esc(e.name || e.who)}${e.name && e.who !== e.name ? `, ${esc(e.who)}` : ""}${e.role ? ` (${esc(e.role)})` : ""}</p></div>${run}</div>`;
+      }).join("") || `<div class="empty"><h2>${rows.length ? "Nothing matches" : "Nothing yet"}</h2><p>${rows.length ? "Try another word, or load older entries." : "Sign-ins and changes show up here."}</p></div>`;
     };
-    await load();
+    const take = (d) => {
+      if (d.disabled) {
+        $("#audit").innerHTML = '<div class="callout warn"><strong>The activity log is not switched on</strong>Bind a KV namespace called AUDIT in Cloudflare (step 5 of the setup guide).</div>';
+        return;
+      }
+      rows.push(...d.entries);
+      const now = $("#au-who").value, people = [...new Map(rows.map((e) => [e.who, e.name || e.who])).entries()];
+      $("#au-who").innerHTML = `<option value="">Everyone</option>${people.map(([k, n]) => `<option value="${esc(k)}">${esc(n)}</option>`).join("")}`;
+      $("#au-who").value = now;
+      draw();
+      $("#more").innerHTML = d.cursor ? '<button class="btn btn-ghost btn-sm">Load older entries</button>' : "";
+      if (d.cursor) $("#more button").onclick = async (ev) => {
+        ev.target.disabled = true;
+        try { const m = await api(`/api/audit?cursor=${encodeURIComponent(d.cursor)}`); if (v.live()) take(m); } catch (e) { oops(e); ev.target.disabled = false; }
+      };
+    };
+    $("#au-q").oninput = draw;
+    $("#au-who").onchange = draw;
+    take(first);
   };
 
-  // intel.js (Analytics intelligence, Learning, Trends pages) uses these
-  window.rxtApp = { pages, $, esc, api, cached, num, num1, cap, fmtDate, ago, setOffset, page, route, hideTip,
-    openModal, closeModal, toast, bust, noteStyles, canPost,
-    routeToken: () => routeSeq };
+  // intel.js (Analytics intelligence, Learning, Trends), find.js (search) and desk.js (motion) use these
+  window.rxtApp = { pages, $, esc, api, cached, peek, num, num1, cap, plural, fmtDate, ago, dayLabel, setOffset, page, route, refresh, hideTip,
+    openModal, closeModal, confirmBox, toast, oops, bust, noteStyles, canPost, isAdmin, thumbs, covers, query,
+    postList, folderOf, mediaFor, whereDay, openPost, publishDraft, logout, TITLES,
+    get me() { return state.me; }, get route0() { return lastRoute; } };
 
-  // Start after every script on the page has run, so intel.js has added its pages before the first route.
+  // Start after every script on the page has run.
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
 })();

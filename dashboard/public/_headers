@@ -5,3 +5,11 @@
   X-Robots-Tag: noindex, nofollow
   Cross-Origin-Opener-Policy: same-origin-allow-popups
   Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+# Fonts, pictures and Three.js are kept by the browser for 30 days. Give a changed file a new name.
+/fonts/*
+  Cache-Control: public, max-age=2592000, immutable
+/img/*
+  Cache-Control: public, max-age=2592000, immutable
+/vendor/*
+  Cache-Control: public, max-age=2592000, immutable
