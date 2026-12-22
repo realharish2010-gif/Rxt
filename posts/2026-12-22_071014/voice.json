@@ -1,0 +1,71 @@
+{
+ "voice": "en-US-AndrewMultilingualNeural",
+ "duration": 24.0,
+ "lines": [
+  {
+   "t": 0.1,
+   "say": "Who's richer at sixty?",
+   "seconds": 1.13,
+   "ends": 1.23
+  },
+  {
+   "t": 1.9,
+   "say": "Kabir takes a cab. Isha? Metro!",
+   "seconds": 2.47,
+   "ends": 4.37,
+   "problem": "runs 0.01 s into the next line (fits after a small speed-up)"
+  },
+  {
+   "t": 4.48,
+   "say": "She saves three thousand rupees a month.",
+   "seconds": 2.41,
+   "ends": 6.89,
+   "problem": "runs 0.01 s into the next line (fits after a small speed-up)"
+  },
+  {
+   "t": 7.0,
+   "say": "Kabir? I'll start later.",
+   "seconds": 1.49,
+   "ends": 8.49
+  },
+  {
+   "t": 8.63,
+   "say": "At thirty-five, they swap. He saves till sixty.",
+   "seconds": 3.08,
+   "ends": 11.71
+  },
+  {
+   "t": 11.87,
+   "say": "At an assumed twelve percent a year, comment your guess!",
+   "seconds": 2.94,
+   "ends": 14.81,
+   "problem": "runs 0.00 s into the next line (fits after a small speed-up)"
+  },
+  {
+   "t": 14.93,
+   "say": "Kabir, fifty-six lakh.",
+   "seconds": 1.6,
+   "ends": 16.53
+  },
+  {
+   "t": 16.65,
+   "say": "And Isha?",
+   "seconds": 0.62,
+   "ends": 17.27
+  },
+  {
+   "t": 18.6,
+   "say": "One crore, thirty-six lakh!",
+   "seconds": 1.69,
+   "ends": 20.29,
+   "problem": "runs 0.03 s into the next line (fits after a small speed-up)"
+  },
+  {
+   "t": 20.38,
+   "say": "She started early. Follow RXT for better financial health.",
+   "seconds": 3.59,
+   "ends": 23.97,
+   "problem": "runs 0.09 s into the end of the Reel (fits after a small speed-up)"
+  }
+ ]
+}

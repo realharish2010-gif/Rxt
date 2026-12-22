@@ -81,7 +81,34 @@
    "turns": 1,
    "seconds": 1,
    "error": "success"
+  },
+  {
+   "at": "2026-12-22T08:39:09+00:00",
+   "step": "classify",
+   "model": "sonnet",
+   "cost_usd": 0.073,
+   "turns": 1,
+   "seconds": 19,
+   "error": null
+  },
+  {
+   "at": "2026-12-22T08:40:33+00:00",
+   "step": "research",
+   "model": "sonnet",
+   "cost_usd": 0.289,
+   "turns": 16,
+   "seconds": 84,
+   "error": null
+  },
+  {
+   "at": "2026-12-22T08:40:57+00:00",
+   "step": "scoring",
+   "model": "sonnet",
+   "cost_usd": 0.086,
+   "turns": 1,
+   "seconds": 25,
+   "error": null
   }
  ],
- "updated": "2026-12-19T08:10:52+00:00"
+ "updated": "2026-12-22T08:40:57+00:00"
 }

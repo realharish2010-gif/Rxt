@@ -9,12 +9,13 @@
         photo.cover((-3, 3, 0, 12), "meadow"); photo.ivy(...); photo.road_paint(...); photo.water(...)
         photo.horizon()                                outdoors, always: nobody may see where the set ends
 
-Five things separate a photo from a render, learned from reference pictures: one strong source with
-real contrast (sun about 6 times the sky, no fill lamps), air you can see, a lens that is wide and mostly
-sharp, surfaces with stains and age, and far more small, crooked, ordinary things than feels necessary.
+What separates a photo from a render, learned from reference pictures and measured: one true source whose
+light really bounces (no fill lamps, nothing glows that is not a lamp), air between things that thickens with
+real distance, a lens that is wide, mostly sharp and scatters a little light, surfaces with stains and age, and
+far more small, crooked, ordinary things than feels necessary.
 Everything is seeded and static, so every frame and machine draws the same picture.
 """
-import math, random
+import math, random, sys
 import bpy, bmesh
 import numpy as np
 from mathutils import Vector, Matrix, Euler, noise
@@ -23,88 +24,175 @@ import kit, render, film
 import setlib as L
 
 SAMPLES = 14
+FAR = 600.0            # metres: how far the distance pass reaches (the sky is beyond it)
+CAM = dict(warmth=0.0, sat=1.0, contrast=1.0, glare=0.035, halo=0.05, vignette=0.5, detail=0.5)
 
 
-def look(exposure=0.0, warmth=0.0, contrast="AgX - Medium High Contrast", sat=0.92, grain=0.010, fringe=1.0, vignette=0.5,
-         glow=0.07, samples=None, res=(810, 1440), face=0.3):
-    """A camera, not a filter: more light bounces and samples, then only what a
-    real lens and sensor add: slight colour fringing towards the corners, a gentle falloff, a little
-    glare, fine noise that sits in the shadows. warmth -1..1 is white balance, not a colour wash."""
+def look(exposure=0.0, warmth=0.0, contrast=1.0, sat=1.08, grain=0.006, fringe=1.0, vignette=0.5, glare=0.035, halo=0.05, detail=0.5,
+         samples=None, res=(810, 1440), face=0.25):
+    """A camera, not a filter. Light bounces eight times, nothing glows that is not a lamp, and the picture then goes
+    through what a real camera does to it, in order: light scattering inside the lens (glare: bright windows veil the
+    dark around them), a warm halo round clipped highlights, fall-off to the corners, white balance (warmth -1..1),
+    a photographic tone curve (contrast; rich colour, soft highlights), a little sharpening and local contrast
+    (detail), colour fringing and fine noise."""
     S = bpy.context.scene; r, c = S.render, S.cycles
     r.resolution_x, r.resolution_y = res
-    S.view_settings.look = contrast; S.view_settings.exposure = exposure
+    S.view_settings.look = "None"; S.view_settings.exposure = exposure
     c.samples = samples or SAMPLES; c.adaptive_threshold = 0.02
-    c.diffuse_bounces = 5; c.glossy_bounces = 4; c.max_bounces = 10; c.volume_bounces = 0
-    c.sample_clamp_indirect = 6.0; c.volume_step_rate = 4.0
-    render.BLOOM.update(strength=glow, threshold=1.6, tint=(1.0, 0.95, 0.88))
+    c.diffuse_bounces = 8; c.glossy_bounces = 5; c.max_bounces = 12; c.volume_bounces = 0
+    c.sample_clamp_indirect = 12.0
+    render.BLOOM.update(strength=0.0)                           # the lens does it (_lens)
     render.SURFACE.update(tone=0.10, rough=0.12)
+    CAM.update(warmth=warmth, sat=sat, contrast=contrast, glare=glare, halo=halo, vignette=vignette, detail=detail)
 
     def grade(a):
         rgb = a[..., :3]; h, w = rgb.shape[:2]
-        lum = (rgb @ np.array([0.2126, 0.7152, 0.0722], np.float32))[..., None]
-        rgb = lum + (rgb - lum) * sat
-        rgb = rgb * np.array([1 + 0.07 * warmth, 1.0, 1 - 0.09 * warmth], np.float32)
+        if detail:                                              # what every phone and raw converter does: crisp edges, local contrast
+            y = rgb @ np.array([0.2126, 0.7152, 0.0722], np.float32)
+            fine = y - render._box(y[..., None], 1, 2)[..., 0]; mid = y - _soft(y, w * 0.022)
+            k = detail * (0.9 * np.clip(fine, -.06, .06) + 0.22 * np.clip(mid, -.25, .25) * (4 * y * (1 - y)))
+            rgb = np.clip(rgb * (1 + k / np.maximum(y, 0.04))[..., None], 0, 1)
         if fringe:                                              # red and blue focus at slightly different sizes
-            k = fringe * 0.0011
-            for ch, z in ((0, 1 + k), (2, 1 - k)):
-                yy = np.clip(((np.arange(h) - h / 2) / z + h / 2), 0, h - 1.001); xx = np.clip(((np.arange(w) - w / 2) / z + w / 2), 0, w - 1.001)
+            z = fringe * 0.0009
+            for ch, q in ((0, 1 + z), (2, 1 - z)):
+                yy = np.clip(((np.arange(h) - h / 2) / q + h / 2), 0, h - 1.001); xx = np.clip(((np.arange(w) - w / 2) / q + w / 2), 0, w - 1.001)
                 y0, x0 = yy.astype(int), xx.astype(int); fy, fx = (yy - y0)[:, None].astype(np.float32), (xx - x0)[None].astype(np.float32)
                 p = rgb[..., ch]; t = p[y0] * (1 - fy) + p[y0 + 1] * fy
                 rgb[..., ch] = t[:, x0] * (1 - fx) + t[:, x0 + 1] * fx
-        yy, xx = np.ogrid[0:h, 0:w]
-        d = ((xx / w - 0.5) ** 2 + (yy / h - 0.5) ** 2) * 2
-        out = a.copy(); out[..., :3] = np.clip(rgb * (1 - 0.34 * vignette * d[..., None]), 0, 1)
+        out = a.copy(); out[..., :3] = np.clip(rgb, 0, 1)
         return out
 
     def finish(a, f):
         rng = np.random.default_rng(1000 + f); h, w = a.shape[:2]
-        n = rng.standard_normal((h, w, 3), np.float32) * np.array([1.0, 0.8, 1.2], np.float32) * 0.6 + rng.standard_normal((h, w, 1), np.float32)
+        n = rng.standard_normal((h, w, 3), np.float32) * np.array([1.0, 0.8, 1.2], np.float32) * 0.45 + rng.standard_normal((h, w, 1), np.float32)
+        n = (n + np.roll(n, 1, 0) + np.roll(n, 1, 1)) * 0.62      # sensor noise is a little soft, never single pixels
         lum = a[..., :3].mean(-1, keepdims=True)
-        a[..., :3] = np.clip(a[..., :3] + n * grain * (1.25 - lum), 0, 1)
+        a[..., :3] = np.clip(a[..., :3] + n * grain * (0.35 + 1.3 * np.sqrt(lum)) * (1.3 - lum), 0, 1)
         return a
 
-    render.GRADE, render.FINISH, render.AIR = grade, finish, _beams
-    render.MAX_SECONDS = 80
+    render.GRADE, render.FINISH, render.AIR, render.TONE, render.DIST, render.RIPEN = grade, finish, _air, _tone, FAR, _ripen
+    render.MAX_SECONDS = 90
     for k, (d, y, _) in list(film.SIZES.items()):               # a phone or a 24 mm lens in daylight: mostly sharp
         film.SIZES[k] = (d, y, {"establishing": 11.0, "wide": 8.0, "full": 7.0, "medium": 5.6, "close": 4.0}.get(k, 2.8))
     film.EYELIGHT_W = 9.0 * face              # the character takes the room's own light
 
 
+def _soft(a, r):
+    """A wide blur of a 2D or 3-channel image, worked out at quarter size."""
+    H, W = a.shape[:2]; q = a[:H // 4 * 4, :W // 4 * 4].reshape(H // 4, 4, W // 4, 4, -1).mean((1, 3), dtype=np.float32)
+    q = render._box(q, max(1, r / 4 / 1.7)); return _up(q, W, H).reshape(a.shape)
+
+
+def _up(q, W, H):
+    return np.stack([_grow(np.ascontiguousarray(q[..., k]), W, H) for k in range(q.shape[2])], -1)
+
+
+def _lens(x):
+    """Light scattered between the glass elements and in the sensor. x: exposed linear light."""
+    h, w = x.shape[:2]; g, hl = CAM["glare"], CAM["halo"]; b = np.minimum(x, 30.0)
+    if g:
+        x = x * (1 - g) + g * (_soft(b, w * 0.006) * 0.45 + _soft(b, w * 0.03) * 0.3 + _soft(b, w * 0.16) * 0.25)
+    if hl:
+        x = x + _soft(np.clip(b - 1.2, 0, 8).mean(-1, keepdims=True), w * 0.005) * np.array([1.0, 0.38, 0.14], np.float32) * hl
+    if CAM["vignette"]:
+        yy, xx = np.ogrid[0:h, 0:w]; d = ((xx / w - 0.5) ** 2 * (w / h) ** 2 + (yy / h - 0.5) ** 2) * 2.4
+        x = x * (1 / (1 + CAM["vignette"] * d) ** 2)[..., None].astype(np.float32)
+    return x
+
+
+def _curve(x, c, a=1.0, m=0.20, l=0.36):
+    """Photographic tone curve: a toe that keeps blacks black, a straight middle, a long soft shoulder."""
+    x = np.maximum(x * 1.012 - 0.0028 * c, 0); S0 = m + (1 - m) * l / a; S1 = m + (1 - m) * l; C2 = a / (1 - S1); t = np.clip(x / m, 0, 1); w0 = 1 - t * t * (3 - 2 * t); w2 = x > S0
+    return m * t ** c * w0 + (m + a * (x - m)) * (1 - w0) * ~w2 + (1 - (1 - S1) * np.exp(-C2 * (x - S0))) * w2
+
+
+def _tone(lin, S):
+    """Scene light to a photograph: lens, exposure, white balance, curve. Colours keep their hue as they brighten
+    (gold in the sun stays gold) and only bleach when they really clip."""
+    k = CAM["warmth"]; x = _lens(np.maximum(lin[..., :3], 0) * (2.0 ** S.view_settings.exposure) * np.array([1 + 0.13 * k, 1.0, 1 - 0.17 * k], np.float32))
+    c, a = 1.0 + 0.72 * CAM["contrast"], 1.0 + 0.19 * CAM["contrast"]
+    y = (x @ np.array([0.2126, 0.7152, 0.0722], np.float32))[..., None]; x = np.maximum(y + (x - y) * CAM["sat"], 0)
+    n = np.maximum(x.max(-1, keepdims=True), 1e-6); own = _curve(n, c, a) * (x / n)                 # hue kept
+    q = np.clip((n - 0.9) / 7.0, 0, 1) ** 0.7; own = own * (1 - q) + _curve(n, c, a) * q              # really clipped: goes white
+    out = own * 0.55 + _curve(x, c, a) * 0.45
+    out = np.where(out <= 0.0031308, out * 12.92, 1.055 * np.maximum(out, 1e-6) ** (1 / 2.4) - 0.055)
+    if "--check" in sys.argv:                                   # a light meter for whoever builds the place: reads what stands within 14 m, never sky or haze
+        near = CAM.get("near"); v = y[near] if near is not None and near.shape == y.shape[:2] and near.mean() > 0.05 else y
+        miss = float(S.world.get("photo_meter", -3.4)) - float(np.log2(np.maximum(v, 2e-4)).mean())
+        print(f"LIGHT_CHECK exposure {S.view_settings.exposure:+.2f}: " + ("ok" if abs(miss) < 0.6 else f"too {'dark' if miss > 0 else 'bright'}, try about {S.view_settings.exposure + miss * 0.8:+.1f}"), flush=True)
+    return np.dstack([np.clip(out, 0, 1), np.ones(out.shape[:2], np.float32)]).astype(np.float32)
+
+
 # ---------------------------------------------------------------- light
-# az: where the sun stands, degrees clockwise from behind the camera (90 = right, 180 = facing the camera);
-# el: its height. sun / sky: strengths. size: softness of its edge (degrees). view: brightness of the visible sky.
+# az: where the sun stands, degrees clockwise from behind the camera (90 = right, 180 = facing the camera); el: its
+# height, which also sets its strength and colour, as in life. sky: how much light the sky gives next to that sun.
+# haze: how thick the air is over distance (0.001 a clear day after rain, 0.004 a warm evening, 0.012 a misty morning).
 LIGHTS = {
-    "noon":          dict(sky="kloofendal_48d_partly_cloudy_puresky", az=60, el=58, sun=9.0, light=0.55, view=0.9, col="FFF1DC", size=0.6),
-    "hard_street":   dict(sky="kloofendal_48d_partly_cloudy_puresky", az=115, el=42, sun=11.0, light=0.42, view=0.75, col="FFEBCB", size=0.6),
-    "golden":        dict(sky="kloofendal_48d_partly_cloudy_puresky", az=125, el=16, sun=13.0, light=0.6, view=0.95, col="FFCB98", size=0.8),
-    "backlit":       dict(sky="kloofendal_48d_partly_cloudy_puresky", az=158, el=20, sun=12.0, light=0.6, view=1.0, col="FFD2A4", size=0.8),
-    "overcast":      dict(sky="kloofendal_overcast_puresky", az=0, el=60, sun=0.0, light=1.1, view=1.0, col="FFFFFF", size=20),
-    "window_shafts": dict(sky="kloofendal_48d_partly_cloudy_puresky", az=70, el=34, sun=34.0, light=1.3, view=2.2, col="FFEFD8", size=0.5),
-    "late_window":   dict(sky="belfast_sunset_puresky", az=70, el=17, sun=30.0, light=1.2, view=2.0, col="FFBE82", size=0.7),
-    "night_lamps":   dict(sky="dikhololo_night", az=0, el=40, sun=0.0, light=0.35, view=0.5, col="FFFFFF", size=1),
+    "noon":          dict(sky="kloofendal_48d_partly_cloudy_puresky", az=60, el=58, fill=1.0, haze=0.0015),
+    "hard_street":   dict(sky="kloofendal_48d_partly_cloudy_puresky", az=115, el=42, fill=1.0, haze=0.002),
+    "afternoon":     dict(sky="kloofendal_48d_partly_cloudy_puresky", az=85, el=28, fill=1.0, haze=0.003),
+    "golden":        dict(sky="kloofendal_48d_partly_cloudy_puresky", az=125, el=14, fill=1.1, haze=0.005),
+    "backlit":       dict(sky="kloofendal_48d_partly_cloudy_puresky", az=155, el=18, fill=1.1, haze=0.006),
+    "misty_morning": dict(sky="kiara_1_dawn", az=140, el=12, fill=1.4, haze=0.014),
+    "overcast":      dict(sky="kloofendal_overcast_puresky", az=0, el=60, sun=0.0, fill=1.3, haze=0.004),
+    "window_shafts": dict(sky="kloofendal_48d_partly_cloudy_puresky", az=70, el=34, fill=1.0, haze=0.002),
+    "late_window":   dict(sky="belfast_sunset_puresky", az=70, el=15, fill=1.1, haze=0.004),
+    "dusk":          dict(sky="belfast_sunset_puresky", az=0, el=2, sun=0.0, fill=0.16, haze=0.004, meter=-4.2),
+    "night_lamps":   dict(sky="dikhololo_night", az=0, el=40, sun=0.0, fill=0.011, haze=0.008, hue=(0.6, 0.85, 1.4), meter=-4.5),
 }
 
 
-def light(kind="noon", side=1, az=None, el=None, sun=1.0, sky=1.0, sid=None, rot=0.0):
-    """One sun and its own sky, in photographic proportion. side = -1 puts the sun on the left. sun / sky
-    multiply the preset. Add only lamps that exist in the picture (photo.bulb); never a fill or a rim lamp:
-    the film helper already keeps the character's face readable. Indoors the sun must have a real opening
-    to come through. Returns the sun (or None)."""
-    p = LIGHTS[kind]
-    L.sky(sid or p["sky"], strength=p["view"], light=p["light"] * sky, rot=rot, haze=0.6)
-    if not p["sun"]:
-        return None
-    a, e = math.radians((az if az is not None else p["az"]) * side), math.radians(el if el is not None else p["el"])
+def _sunlight(el):
+    """Strength and colour of the sun at a height (degrees): the lower it stands, the more air dims and reddens it."""
+    air_ = 1 / (math.sin(math.radians(max(el, 0.5))) + 0.15 * (max(el, 0.5) + 3.9) ** -1.25)
+    return 15.0 * 0.72 ** (air_ ** 0.72), tuple(math.exp(-k * air_ ** 0.86) for k in (0.0, 0.045, 0.135))
+
+
+def light(kind="noon", side=1, az=None, el=None, sun=1.0, sky=1.0, sid=None, rot=None, haze=None, ground="A08E74"):
+    """The whole daylight of a place, in true proportion: one sun, and a photographed sky whose own sun has been taken
+    out and which is turned so that its bright side is where the sun stands. What the camera sees of the sky is exactly
+    what lights the place, so shade is blue, the sunny side is warm and everything between is bounced light.
+    side = -1 puts the sun on the left. sun / sky multiply the preset; haze: see LIGHTS. Add only lamps that exist in
+    the picture (photo.bulb); never a fill or a rim lamp. Indoors the sun must have a real opening to come through.
+    ground: what lies in the sun outside; its light comes up through windows and warms ceilings, as in every real room.
+    Returns the sun (or None)."""
+    p = LIGHTS[kind]; e = math.radians(el if el is not None else p["el"]); a = math.radians((az if az is not None else p["az"]) * side)
+    power, tint = _sunlight(math.degrees(e)); power *= p.get("sun", 1.0) * sun
     frm = Vector((math.sin(a) * math.cos(e), -math.cos(a) * math.cos(e), math.sin(e)))      # towards the sun
-    d = bpy.data.lights.new("photo_sun", "SUN"); d.energy = p["sun"] * sun; d.color = kit.rgb(p["col"])[:3]; d.angle = math.radians(p["size"])
-    o = bpy.data.objects.new("photo_sun", d); bpy.context.scene.collection.objects.link(o)
-    o.rotation_euler = frm.to_track_quat("Z", "Y").to_euler()
+    S = bpy.context.scene; w = bpy.data.worlds.new(f"photo_sky_{kind}"); S.world = w; w.use_nodes = True
+    nt = w.node_tree; N, C = nt.nodes, nt.links.new; N.clear()
+    img = bpy.data.images.load(str(L.HERE / "skies" / f"{sid or p['sky']}.exr"), check_existing=True); W, H = img.size
+    px = np.empty(W * H * 4, np.float32); img.pixels.foreach_get(px); px = px.reshape(H, W, 4)[..., :3]; up_ = px[H // 2:]
+    j = int(up_.reshape(-1, 3).sum(1).argmax()) % W; theirs = -((j + 0.5) / W - 0.5) * 2 * math.pi
+    top = float(np.percentile(up_.max(-1), 99.0)) * 1.5; cap = np.minimum(up_, top)
+    lat = (np.arange(H // 2) + 0.5) / (H // 2) * math.pi / 2; ring = (np.cos(lat) * np.sin(lat))[:, None, None] * (math.pi / H) * (2 * math.pi / W)
+    E = float((cap * ring).sum((0, 1)) @ np.array([0.2126, 0.7152, 0.0722])); day = 2.2 * (min(1.0, 0.35 + math.sin(e)) if p.get("sun", 1.0) else 1.0)
+    k = day * p["fill"] * sky / max(E, 1e-6); hue = p.get("hue", (1.0, 1.0, 1.0))
+    tc = N.new("ShaderNodeTexCoord"); mp = N.new("ShaderNodeMapping"); C(tc.outputs["Generated"], mp.inputs["Vector"])
+    mp.inputs["Rotation"].default_value = (0, 0, math.radians(rot) if rot is not None else theirs - math.atan2(frm.y, frm.x) if p.get("sun", 1.0) else 0.0)
+    t = N.new("ShaderNodeTexEnvironment"); t.image = img; C(mp.outputs["Vector"], t.inputs["Vector"])
+    mn = N.new("ShaderNodeVectorMath"); mn.operation = "MINIMUM"; mn.inputs[1].default_value = (top,) * 3; C(t.outputs["Color"], mn.inputs[0])
+    hs = N.new("ShaderNodeHueSaturation"); hs.inputs["Saturation"].default_value = 1.18; C(mn.outputs[0], hs.inputs["Color"])
+    lit_ = [(power * math.sin(e) * q + day * p["fill"] * sky) * 0.8 / math.pi * v for q, v in zip(tint, kit.rgb(ground)[:3])]      # sun and sky on the ground
+    sc = N.new("ShaderNodeVectorMath"); sc.operation = "MULTIPLY"; sc.inputs[1].default_value = [k * q for q in hue]; C(hs.outputs[0], sc.inputs[0])
+    sp = N.new("ShaderNodeSeparateXYZ"); C(tc.outputs["Generated"], sp.inputs[0]); mr = N.new("ShaderNodeMapRange"); mr.inputs["From Min"].default_value = -0.03; mr.inputs["From Max"].default_value = 0.0; C(sp.outputs["Z"], mr.inputs["Value"])
+    mx = N.new("ShaderNodeMix"); mx.data_type = "VECTOR"; C(mr.outputs[0], mx.inputs["Factor"]); C(sc.outputs[0], next(q for q in mx.inputs if q.name == "B" and q.type == "VECTOR")); next(q for q in mx.inputs if q.name == "A" and q.type == "VECTOR").default_value = lit_
+    bg = N.new("ShaderNodeBackground"); C(next(q for q in mx.outputs if q.type == "VECTOR"), bg.inputs["Color"])
+    out = N.new("ShaderNodeOutputWorld"); C(bg.outputs[0], out.inputs["Surface"]); w.cycles.sampling_method = "MANUAL"; w.cycles.sample_map_resolution = 512
+    w["photo_hor"] = [float(v) * k * q for v, q in zip(cap[H // 60:H // 14].reshape(-1, 3).mean(0), hue)]; w["photo_mean"] = [float(v) * k * q for v, q in zip((cap * ring).sum((0, 1)) / math.pi, hue)]
+    w["photo_meter"] = p.get("meter", -3.4); w["photo_haze"] = float(p["haze"] if haze is None else haze); w["photo_sun"] = [*frm]; w["photo_sunlight"] = [power * v for v in tint]
+    if not power:
+        return None
+    d = bpy.data.lights.new("photo_sun", "SUN"); d.energy = power; d.color = tint; d.angle = math.radians(0.55)
+    o = bpy.data.objects.new("photo_sun", d); S.collection.objects.link(o); o.rotation_euler = frm.to_track_quat("Z", "Y").to_euler()
     return o
 
 
-def bulb(loc, watts=9, col="FFB467", r=0.03, cord=0.0):
-    """A bare warm bulb that really lights the room (cord: length of the wire it hangs from)."""
-    o = kit.ball(loc, r, kit.glow(col, 60.0), 16); o.visible_shadow = False
+def bulb(loc, watts=1.0, col="FFB467", r=0.03, cord=0.0):
+    """A bare warm bulb that really lights the room (cord: length of the wire it hangs from). In daylight 0.1 to 0.3
+    watts is a bulb somebody left on; at night 3 to 6 watts lights a room and 10 to 30 a stretch of street."""
+    m = kit.glow(col, max(watts, 0.02) / (4 * math.pi ** 2 * r * r)); kit.no_light_sampling(m)
+    o = kit.ball(loc, r, m, 16); o.visible_shadow = o.visible_diffuse = False
     d = bpy.data.lights.new("photo_bulb", "POINT"); d.energy = watts; d.color = kit.rgb(col)[:3]; d.shadow_soft_size = r
     p = bpy.data.objects.new("photo_bulb", d); p.location = loc; bpy.context.scene.collection.objects.link(p)
     if cord:
@@ -113,21 +201,21 @@ def bulb(loc, watts=9, col="FFB467", r=0.03, cord=0.0):
     return p
 
 
-def air(loc, size, density=0.05, col="FFF3E2", seed=1, motes=260):
-    """Dusty, humid air in a box (centre, size): the sun draws visible beams through it, cut by window bars,
-    leaves and the character. 0.03 light haze, 0.06 clear shafts in a room, 0.002 outdoors over 40 m. The
-    beams are worked out from the sun's own shadows after the render (about 3 s a frame; a render volume
-    would cost 15 s and more). motes: specks of dust that catch the light."""
+def air(loc, size, density=0.05, col="FFF3E2", seed=1, motes=700, drift=0.05, wisps=0.35):
+    """Dusty, humid air in a box (centre, size). The sun draws beams through it, cut by window bars, leaves and the
+    character; lamps get a soft glow around them; the light spreads on through the dust and lifts the shade a little; the
+    dust hangs in slow drifting wisps (0 = even), and single specks float through the sun (motes). 0.02 a damp night
+    lane, 0.045 clear shafts in a room, 0.12 smoke or steam, 0.004 outdoors over 40 m. Haze over real distance comes from
+    photo.light(haze=). All of it is worked out after the render from the true distance of every pixel (2 to 3 s)."""
     o = bpy.data.objects.new("photo_air", None); o.empty_display_size = 0.01; bpy.context.scene.collection.objects.link(o)
-    o["box"] = [*loc, *size]; o["density"] = density; o["col"] = kit.rgb(col)[:3]
-    if motes:
-        rng = np.random.default_rng(seed); p = (rng.random((motes, 3)) - 0.5) * np.array(size) * 0.92 + np.array(loc)
-        _chips(p, 0.0013 * np.exp(rng.normal(0, 0.45, motes)), plain("FFF6E6", 0.9), rng, "motes").visible_shadow = False
+    o["box"] = [*loc, *size]; o["density"] = density; o["col"] = kit.rgb(col)[:3]; o["seed"] = seed; o["motes"] = motes; o["drift"] = drift; o["wisps"] = wisps
     return o
 
 
-def _shown(o):
-    return not o.hide_render and any(not c.hide_render for c in o.users_collection)
+def _shown(S):
+    """Every object in the place on screen."""
+    on = {o.as_pointer(): o for c in (S.collection, *bpy.data.collections) if not c.hide_render for o in c.objects if not o.hide_render}
+    return list(on.values())
 
 
 _STILL = {}
@@ -145,7 +233,8 @@ def _tree(obs, dg):
         if me and len(me.vertices) and len(me.loop_triangles) + len(me.polygons):
             me.calc_loop_triangles(); k = len(me.vertices); co = np.empty(k * 3, np.float32); me.vertices.foreach_get("co", co)
             t = np.empty(len(me.loop_triangles) * 3, np.int32); me.loop_triangles.foreach_get("vertices", t); M = np.array(o.matrix_world, np.float32)
-            vs.append(co.reshape(-1, 3) @ M[:3, :3].T + M[:3, 3]); fs.append(t.reshape(-1, 3) + n); n += k
+            t = t.reshape(-1, 3); t = t[::max(3, len(t) // 60000)] if len(t) > 100000 else t      # some of a tree's leaves shade the air just as well as all
+            u, t = np.unique(t, return_inverse=True); t = t.reshape(-1, 3); vs.append(co.reshape(-1, 3)[u] @ M[:3, :3].T + M[:3, 3]); fs.append(t + n); n += len(u)
         e.to_mesh_clear()
     return BVHTree.FromPolygons(np.concatenate(vs).tolist(), np.concatenate(fs).tolist(), all_triangles=True) if vs else None
 
@@ -158,14 +247,14 @@ def _blockers(S, dg):
                 return True
             o = o.parent
         return False
-    obs = [o for o in S.objects if o.type in ("MESH", "CURVE") and o.visible_shadow and _shown(o) and "photo_far" not in o
+    obs = [o for o in _shown(S) if o.type in ("MESH", "CURVE") and o.visible_shadow and "photo_far" not in o
            and not (o.material_slots and o.material_slots[0].material and o.material_slots[0].material.name.startswith("sl_pane"))]
-    live = [o for o in obs if moves(o)]; still = [o for o in obs if not moves(o)]; key = (len(still), still[0].name if still else "")
+    live = [o for o in obs if moves(o)]; still = [o for o in obs if not moves(o) and max(o.dimensions) > 0.3]; key = (len(still), still[0].name if still else "")
     if key not in _STILL:
         while len(_STILL) > 3:                                  # a blend shows two places: keep both
             _STILL.pop(next(iter(_STILL)))
         _STILL[key] = _tree(still, dg)
-    return [t for t in (_STILL[key], _tree(live, dg)) if t]
+    return _STILL[key], _tree(live, dg)
 
 
 def _cast(trees, O, D, far):
@@ -179,52 +268,164 @@ def _cast(trees, O, D, far):
     return out
 
 
-def _beams(lin, S, f, steps=40, grid=420, cols=216):
-    """In-scattered sunlight along every line of sight: a shadow map seen from the sun, then a march through the air box."""
-    a = next((o for o in bpy.data.objects if o.name.startswith("photo_air") and _shown(o)), None)
-    sun = next((o for o in bpy.data.objects if o.name.startswith("photo_sun") and _shown(o)), None)
+_LAT, _SHADE = {}, {}
+
+
+def _noise3(p, seed=0):
+    """Smooth value noise (0..1) at points p (n, 3); repeats every 32."""
+    g = _LAT.setdefault(seed, np.random.default_rng(seed).random((32, 32, 32), np.float32)).ravel()
+    i = np.floor(p).astype(np.int32); f = (p - i).astype(np.float32); f = f * f * (3 - 2 * f); i &= 31; j = (i + 1) & 31
+    X, Y, Z = (i[:, 0] << 10, j[:, 0] << 10), (i[:, 1] << 5, j[:, 1] << 5), (i[:, 2], j[:, 2]); fx, fy, fz = f.T
+    e = lambda y, z: g[X[0] + y + z] * (1 - fx) + g[X[1] + y + z] * fx
+    return (e(Y[0], Z[0]) * (1 - fy) + e(Y[1], Z[0]) * fy) * (1 - fz) + (e(Y[0], Z[1]) * (1 - fy) + e(Y[1], Z[1]) * fy) * fz
+
+
+def _hg(c, g):
+    return (1 - g * g) / (4 * math.pi * (1 + g * g - 2 * g * c) ** 1.5)
+
+
+class _Shade:
+    """A map of the air box seen from the sun: how far down the sun line the light gets before something stops it."""
+    def __init__(self, S, a, s, lo, hi, n=440):
+        self.s = s; e1 = np.cross(s, (0, 0, 1.0)); self.e1 = e1 / np.linalg.norm(e1); self.e2 = np.cross(s, self.e1); self.n = n
+        C = np.array([(x, y, z) for x in (lo[0], hi[0]) for y in (lo[1], hi[1]) for z in (lo[2], hi[2])]); p, q = C @ self.e1, C @ self.e2
+        self.p0, self.q0, self.dp, self.dq = p.min(), q.min(), np.ptp(p), np.ptp(q); top = (C @ s).max() + 40
+        g1, g2 = np.meshgrid(self.p0 + self.dp * np.linspace(0, 1, n), self.q0 + self.dq * np.linspace(0, 1, n))
+        O = g1.ravel()[:, None] * self.e1 + g2.ravel()[:, None] * self.e2 + s * top; D = np.broadcast_to(-s, O.shape)
+        still, live = _blockers(S, bpy.context.evaluated_depsgraph_get()); key = (a.name, id(still))
+        if key not in _SHADE:                                   # what never moves is looked at once
+            _SHADE[key] = _cast([still] if still else [], O, D, 1e4)
+        z = _SHADE[key]
+        if live:
+            z = np.minimum(z, _cast([live], O, D, 1e4))
+        self.z = (top - z).astype(np.float32)
+
+    def lit(self, p):
+        """1 in the sun, 0 in shade, soft between (four neighbours of the map)."""
+        u = np.clip((p @ self.e1 - self.p0) / self.dp * (self.n - 1), 0, self.n - 1.001); v = np.clip((p @ self.e2 - self.q0) / self.dq * (self.n - 1), 0, self.n - 1.001)
+        i, j = u.astype(np.int32), v.astype(np.int32); fu, fv = (u - i).astype(np.float32), (v - j).astype(np.float32); h = p @ self.s + 0.02; k = j * self.n + i; z = self.z
+        return (z[k] < h) * (1 - fu) * (1 - fv) + (z[k + 1] < h) * fu * (1 - fv) + (z[k + self.n] < h) * (1 - fu) * fv + (z[k + self.n + 1] < h) * fu * fv
+
+
+def _air(lin, S, f, cols=180, deep=34):
+    """Everything between the lens and the place. lin[..., 3] is the depth of each pixel in metres."""
+    H, W = lin.shape[:2]; cam = S.camera; mw = cam.matrix_world; eye = np.array(mw.translation, np.float64); wd = S.world; out = lin.copy()
+    a = next((o for o in _shown(S) if o.name.startswith("photo_air")), None)
+    sun = np.array(wd.get("photo_sun", (0, 0, 1.0))); power = np.array(wd.get("photo_sunlight", (0, 0, 0)), np.float32)
+    tr, br, bl, tl = (np.array(mw @ v) for v in cam.data.view_frame(scene=S)); fwd = np.array(mw.to_3x3() @ Vector((0, 0, -1)))
+    def rays(w, h):
+        u, v = np.meshgrid((np.arange(w) + .5) / w, (np.arange(h) + .5) / h)
+        d = (bl - eye) + (br - bl) * u[..., None] + (tl - bl) * v[..., None]; return d / np.linalg.norm(d, axis=-1, keepdims=True)
+    D = rays(W, H).astype(np.float32); dist = np.where(lin[..., 3] > FAR * 0.97, FAR, lin[..., 3] / np.maximum(D @ fwd.astype(np.float32), 0.05))
+    CAM["near"] = dist < 14.0
+    haze = float(wd.get("photo_haze", 0.0))
+    if haze:                                                    # distance: thicker near the ground, bright towards the sun
+        z0, hs = max(float(eye[2]), 0.0), 28.0; dz = D[..., 2]; far = np.where(dist > FAR * 0.97, 9000.0, dist); rise = dz * far / hs
+        path = np.where(np.abs(rise) < 1e-3, far, (1 - np.exp(-np.clip(rise, -4, 60))) * hs / np.where(np.abs(dz) < 1e-6, 1e-6, dz)) * math.exp(-z0 / hs)
+        T = np.exp(-(haze * path)[..., None] * np.array([0.90, 1.0, 1.12], np.float32)); c = D @ sun.astype(np.float32)
+        glow = np.array(wd["photo_hor"], np.float32) * 0.9 + power * 0.55 * (_hg(c, 0.72) * 0.6 + _hg(c, 0.2) * 0.4)[..., None]
+        keep_, add = T, glow * (1 - T)
+    else:
+        keep_, add = np.ones((H, W, 1), np.float32), np.zeros((H, W, 3), np.float32)
+    def through():                                              # depth has hard pixel steps and the picture does not: soften the air by a pixel
+        out[..., :3] = lin[..., :3] * render._box(keep_, 1, 1) + render._box(add, 1, 1)
+        return out
+    through()
     if not a:
-        return lin
+        return out
     hid = [(c, c.hide_viewport) for c in bpy.data.collections]
     for c, _ in hid:
         c.hide_viewport = c.hide_viewport or c.hide_render
     try:
-        dg = bpy.context.evaluated_depsgraph_get(); T = _blockers(S, dg); cam = S.camera; mw = cam.matrix_world; box = np.array(a["box"]); lo, hi = box[:3] - box[3:] / 2, box[:3] + box[3:] / 2
-        H, W = lin.shape[:2]; w, h = cols, round(cols * H / W); eye = np.array(mw.translation)
-        tr, br, bl, tl = (np.array(mw @ v) for v in cam.data.view_frame(scene=S))
-        u, v = np.meshgrid((np.arange(w) + .5) / w, (np.arange(h) + .5) / h); u, v = u.ravel()[:, None], v.ravel()[:, None]
-        d = bl + (br - bl) * u + (tl - bl) * v - eye; d /= np.linalg.norm(d, axis=1, keepdims=True)
-        far = _cast(T, np.broadcast_to(eye, d.shape), d, 200.0)
+        box = np.array(a["box"]); lo, hi = box[:3] - box[3:] / 2, box[:3] + box[3:] / 2; dens = a["density"]; tint = np.array(a["col"], np.float32); wisps = a["wisps"]
+        w, h = cols, round(cols * H / W); d = rays(w, h).reshape(-1, 3)
         with np.errstate(divide="ignore", invalid="ignore"):
             t0, t1 = (lo - eye) / d, (hi - eye) / d
-        near_, far_ = np.maximum(np.nanmax(np.minimum(t0, t1), 1), 0), np.minimum(np.nanmin(np.maximum(t0, t1), 1), far); L_ = np.maximum(far_ - near_, 0)
-        dens = a["density"]; rng = np.random.default_rng(7); acc = np.zeros(len(d), np.float32); phase = 0
-        if sun:
-            s = np.array(sun.matrix_world.to_3x3() @ Vector((0, 0, 1))); e1 = np.cross(s, (0, 0, 1.0)); e1 /= np.linalg.norm(e1); e2 = np.cross(s, e1)
-            C = np.array([(x, y, z) for x in (lo[0], hi[0]) for y in (lo[1], hi[1]) for z in (lo[2], hi[2])]); p1, p2 = C @ e1, C @ e2; top = (C @ s).max() + 40
-            g1, g2 = np.meshgrid(np.linspace(p1.min(), p1.max(), grid), np.linspace(p2.min(), p2.max(), grid))
-            O = g1.ravel()[:, None] * e1 + g2.ravel()[:, None] * e2 + s * top
-            Z = (top - _cast(T, O, np.broadcast_to(-s, O.shape), 1e4)).reshape(grid, grid)      # height along the sun line of the first blocker
-            for k in range(steps):
-                p = eye + d * (near_ + L_ * (k + rng.random(len(d))) / steps)[:, None]
-                i = np.clip(((p @ e1 - p1.min()) / np.ptp(p1) * (grid - 1) + rng.normal(0, .6, len(d))).round().astype(int), 0, grid - 1)
-                j = np.clip(((p @ e2 - p2.min()) / np.ptp(p2) * (grid - 1) + rng.normal(0, .6, len(d))).round().astype(int), 0, grid - 1)
-                acc += (p @ s > Z[j, i] - 0.02) * np.exp(-dens * (near_ + L_ * (k + .5) / steps))
-            acc *= L_ / steps; g = 0.5; c = d @ s; phase = (1 - g * g) / (4 * math.pi * (1 + g * g - 2 * g * c) ** 1.5)
-        col = np.array(a["col"], np.float32); beam = np.outer(acc * phase * dens * (sun.data.energy if sun else 0), np.array(sun.data.color) * col if sun else col).reshape(h, w, 3).astype(np.float32)
-        beam = render._box(beam, 1, 2); veil = (1 - np.exp(-dens * L_)).reshape(h, w, 1).astype(np.float32)
-        up = lambda q: np.stack([_grow(q[..., k], W, H) for k in range(q.shape[2])], -1)
-        mean = np.median(lin[::8, ::8, :3].reshape(-1, 3), 0) * 0.8; vl = up(render._box(veil, 1, 1)); out = lin.copy()
-        out[..., :3] = lin[..., :3] * (1 - vl) + vl * mean * col + up(beam)
+        n_ = np.maximum(np.nanmax(np.minimum(t0, t1), 1), 0); L_ = np.maximum(np.minimum(np.nanmin(np.maximum(t0, t1), 1), float(np.percentile(dist, 99.5)) + .5) - n_, 0)
+        lit = _Shade(S, a, sun, lo, hi) if power.max() > 0 and sun[2] > 0.01 else None; jit = np.random.default_rng(7).random(len(d)); size = 5.5 / max(box[3:].min(), 1.0)
+        go = np.array((0.7, 0.35, 0.12)) * a["drift"] * f / 30
+        amt, sh = np.zeros((deep + 1, h * w), np.float32), np.zeros((deep + 1, h * w), np.float32); tau = np.zeros(h * w, np.float32)
+        for k in range(deep):                                   # walk away from the lens, adding up what each slice of air sends back
+            p = eye + d * (n_ + L_ * (k + jit) / deep)[:, None]; r = 1.0
+            if wisps:
+                q = (p - go) * size; v = _noise3(q, a["seed"]) * 0.65 + _noise3(q * 2.7 + 5, a["seed"]) * 0.35; r = np.maximum(1 + wisps * (v - 0.5) * 4.2, 0.12)
+            st = dens * r * L_ / deep; keep = np.exp(-tau) * st; tau = tau + st; amt[k + 1] = amt[k] + keep
+            sh[k + 1] = sh[k] + (keep * lit.lit(p) if lit else 0)
+        amt, sh = (render._box(q.reshape(deep + 1, h, w).transpose(1, 2, 0), 1, 1) for q in (amt, sh))
+        kz = np.clip((dist - _up(n_.reshape(h, w, 1).astype(np.float32), W, H)[..., 0]) / np.maximum(_up(L_.reshape(h, w, 1).astype(np.float32), W, H)[..., 0], 1e-3), 0, 1) * deep
+        x, y = np.clip((np.arange(W) + .5) * w / W - .5, 0, w - 1.001), np.clip((np.arange(H) + .5) * h / H - .5, 0, h - 1.001); xi, yi = x.astype(int), y.astype(int); fx, fy = (x - xi)[None].astype(np.float32), (y - yi)[:, None].astype(np.float32)
+        ki = np.minimum(kz.astype(int), deep - 1); fk = (kz - ki).astype(np.float32)
+        def at(q):                                              # the sum up to each pixel's own distance, so edges stay clean
+            g = lambda yy, xx: q[yy[:, None], xx[None], ki] * (1 - fk) + q[yy[:, None], xx[None], ki + 1] * fk
+            return (g(yi, xi) * (1 - fx) + g(yi, xi + 1) * fx) * (1 - fy) + (g(yi + 1, xi) * (1 - fx) + g(yi + 1, xi + 1) * fx) * fy
+        veil, beam = np.clip(at(amt) * 0.4, 0, 1)[..., None], at(sh); c = D @ sun.astype(np.float32); direct = (beam * (_hg(c, 0.62) * 0.7 + _hg(c, 0.0) * 0.3))[..., None] * power * tint
+        near = _soft(np.minimum(out[..., :3], np.percentile(out[::6, ::6, :3], 96)), W * 0.22)      # the light already in the room, scattered again
+        keep_ = keep_ * (1 - veil); add = add * (1 - veil) + veil * near * 0.75 * tint + direct + _soft(direct, W * 0.09) * 0.25
+        for o in _shown(S):                                     # a glow in the air round every lamp
+            if o.type == "LIGHT" and o.data.type in ("POINT", "SPOT") and o.data.energy > 0:
+                to = np.array(o.matrix_world.translation) - eye; b = D @ to.astype(np.float32); g = np.sqrt(np.maximum(to @ to - b * b, 0.03 ** 2))
+                add = add + (dens * o.data.energy / (4 * math.pi) / 9.0 / g * (np.arctan((np.minimum(dist, 60) - b) / g) + np.arctan(b / g)))[..., None] * np.array(o.data.color, np.float32) * tint
+        through()
+        if a["motes"] and lit:
+            _motes(out, dist, a, lo, hi, eye, mw, cam, lit, power * tint, f)
         return out
     finally:
         for c, q in hid:
             c.hide_viewport = q
 
 
+def _motes(out, dist, a, lo, hi, eye, mw, cam, lit, power, f):
+    """Specks of dust that catch the sun, floating slowly; the ones close to the lens are soft and big."""
+    H, W = dist.shape; n = int(a["motes"]); r = np.random.default_rng(int(a["seed"]) + 40); base = r.random((n, 3)); ph = r.random((n, 3)) * 6.283; t = f / 30; sz = np.exp(r.normal(0, .5, n))
+    p = lo + (hi - lo) * ((base + np.array((.7, .35, -.1)) * a["drift"] * t / (hi - lo)) % 1) + np.sin(ph + t * (.3 + .5 * base)) * 0.05
+    q = (p - eye) @ np.array(mw.to_3x3()); z = -q[:, 2]; ok = z > 0.25; k = cam.data.lens / cam.data.sensor_width * (H if H >= W else W)
+    u, v = W / 2 + q[:, 0] / np.maximum(z, .01) * k, H / 2 + q[:, 1] / np.maximum(z, .01) * k; on = lit.lit(p)
+    for i in np.nonzero(ok & (on > .3) & (u > 4) & (u < W - 5) & (v > 4) & (v < H - 5))[0]:
+        x, y = int(u[i]), int(v[i])
+        if dist[y, x] < z[i]:
+            continue
+        s = 0.5 + 0.5 / z[i]; R = int(min(4, 2 * s + 1)); yy, xx = np.ogrid[-R:R + 1, -R:R + 1]; g = np.exp(-((xx + x - u[i] + .5) ** 2 + (yy + y - v[i] + .5) ** 2) / (2 * s * s))
+        out[y - R:y + R + 1, x - R:x + R + 1, :3] += (g / (s * s) * sz[i] * on[i] * 0.02 / max(z[i], .6))[..., None] * power
+
+
 def _grow(a, W, H):
     from PIL import Image
     return np.asarray(Image.fromarray(a, "F").resize((W, H), Image.BICUBIC))
+
+
+# ---------------------------------------------------------------- the last touch on every material
+def _ripen(m):
+    """Scanned leaves let the sun through (a tree against the light glows), and nothing but a lamp gives off light."""
+    if m.get("ph_ripe"):
+        return
+    m["ph_ripe"] = 1; nt = m.node_tree; N, C = nt.nodes, nt.links.new
+    b = next((n for n in N if n.type == "BSDF_PRINCIPLED"), None)
+    if not b:
+        return
+    if m.name.startswith(("face_", "buddy_")) or (b.inputs["Emission Strength"].default_value < 0.5 and not b.inputs["Emission Strength"].is_linked):
+        b.inputs["Emission Strength"].default_value = 0.0       # no surface may shine by itself: only real light shapes it
+    if m.name.startswith("sl_") and b.inputs["Base Color"].is_linked and b.inputs["Normal"].is_linked and not m.name.startswith(("sl_leaf", "sl_pane")):
+        # grit: grain finer than the photograph itself, so a surface right in front of the lens stays sharp and rough
+        g = N.new("ShaderNodeNewGeometry"); z = N.new("ShaderNodeTexNoise"); z.inputs["Scale"].default_value = 210; z.inputs["Detail"].default_value = 2.5; z.inputs["Roughness"].default_value = 0.7; C(g.outputs["Position"], z.inputs["Vector"])
+        l = next(l for l in nt.links if l.to_socket == b.inputs["Base Color"]); r_ = N.new("ShaderNodeMapRange"); r_.inputs["From Min"].default_value = 0.3; r_.inputs["From Max"].default_value = 0.7; r_.inputs["To Min"].default_value = 0.80; r_.inputs["To Max"].default_value = 1.17
+        C(z.outputs["Fac"], r_.inputs["Value"]); v = N.new("ShaderNodeVectorMath"); v.operation = "SCALE"; C(l.from_socket, v.inputs[0]); C(r_.outputs[0], v.inputs["Scale"]); C(v.outputs[0], b.inputs["Base Color"])
+        l = next(l for l in nt.links if l.to_socket == b.inputs["Normal"]); p = N.new("ShaderNodeBump"); p.inputs["Strength"].default_value = 0.35; p.inputs["Distance"].default_value = 0.0015
+        C(z.outputs["Fac"], p.inputs["Height"]); C(l.from_socket, p.inputs["Normal"]); C(p.outputs["Normal"], b.inputs["Normal"])
+    if b.inputs["Alpha"].is_linked and any(k in m.name for k in LEAFY):
+        l = next(l for l in nt.links if l.to_socket == b.inputs["Base Color"]) if b.inputs["Base Color"].is_linked else None
+        t = N.new("ShaderNodeBsdfTranslucent"); hs = N.new("ShaderNodeHueSaturation"); hs.inputs["Hue"].default_value = 0.485; hs.inputs["Saturation"].default_value = 1.25; hs.inputs["Value"].default_value = 1.5
+        if l:
+            C(l.from_socket, hs.inputs["Color"])
+        C(hs.outputs[0], t.inputs["Color"]); al = next(l for l in nt.links if l.to_socket == b.inputs["Alpha"]).from_socket
+        for q in [l for l in nt.links if l.to_socket == b.inputs["Alpha"]]:
+            nt.links.remove(q)
+        b.inputs["Alpha"].default_value = 1.0
+        mx, cut, tr = N.new("ShaderNodeMixShader"), N.new("ShaderNodeMixShader"), N.new("ShaderNodeBsdfTransparent"); mx.inputs["Fac"].default_value = 0.42
+        o = next(n for n in N if n.type == "OUTPUT_MATERIAL")
+        C(b.outputs[0], mx.inputs[1]); C(t.outputs[0], mx.inputs[2]); C(al, cut.inputs["Fac"]); C(tr.outputs[0], cut.inputs[1]); C(mx.outputs[0], cut.inputs[2]); C(cut.outputs[0], o.inputs["Surface"])
+
+
+LEAFY = ("leaves", "leaf", "grass", "shrub", "plant", "fern", "nettle", "dandelion", "celandine", "periwinkle", "weed", "moss", "ivy", "flower")
 
 
 # ---------------------------------------------------------------- helpers
@@ -395,13 +596,13 @@ def litter(area, n=220, z=0.004, seed=1, kind="floor", keep=()):
     """What nobody swept: crumbs, grit, paper bits and dry leaves, thicker along the edges of
     area=(x0, x1, y0, y1). kind: floor, street, garden."""
     rng = np.random.default_rng(seed); x0, x1, y0, y1 = area
-    cols = {"floor": ("8D8171", "5B5044", "CFC5B2"), "street": ("6E6457", "B9AF9D", "4A3B2B"), "garden": ("8A5A2C", "A9793F", "5C4526")}[kind]
+    cols = {"floor": ("7D7264", "5B5044", "9C917F"), "street": ("6E6457", "B9AF9D", "4A3B2B"), "garden": ("8A5A2C", "A9793F", "5C4526")}[kind]
     for c in cols:
         k = n // len(cols); u = rng.beta(0.55, 0.55, k) if kind != "garden" else rng.random(k)
         p = np.column_stack([x0 + (x1 - x0) * u, y0 + (y1 - y0) * rng.random(k), np.full(k, z)])
         for a, b, r in keep:
             p = p[np.hypot(p[:, 0] - a, p[:, 1] - b) > r]
-        big = {"floor": 0.004, "street": 0.009, "garden": 0.013}[kind]
+        big = {"floor": 0.0026, "street": 0.009, "garden": 0.013}[kind]
         _chips(p, big * np.exp(np.clip(rng.normal(0, 0.45, len(p)), -1, .8)), plain(c, 0.85), rng, "litter")
 
 
@@ -542,9 +743,20 @@ def cover(area, mix="meadow", density=14, seed=1, keep=(), z=0.0, scale=1.0, dry
     return made
 
 
-def tree(loc, h=6.0, kind=0, rz=0.0):
-    """A scanned broadleaf tree with its real leaves (kind 0 or 1). Copies share one mesh."""
-    return L.prop(("tree_small_02", "island_tree_02")[kind % 2], (loc[0], loc[1], loc[2] - 0.055 * h), rz=rz, h=h)      # the scan's cut root plate goes underground
+def tree(loc, h=6.0, kind=0, rz=0.0, full=2):
+    """A scanned broadleaf tree with its real leaves (kind 0 or 1). Copies share one mesh. full: how many more
+    layers of its own leaves thicken the crown (0 = a thin dry-season tree)."""
+    mid = ("tree_small_02", "island_tree_02")[kind % 2]
+    o = L.prop(mid, (loc[0], loc[1], loc[2] - 0.055 * h), rz=rz, h=h)      # the scan's cut root plate goes underground
+    if full:
+        me = bpy.data.meshes.get(mid + "_crown")
+        if not me:
+            me = o.data.copy(); me.name = mid + "_crown"; leaf = [i for i, m in enumerate(me.materials) if "leaves" in m.name]
+            bm = bmesh.new(); bm.from_mesh(me); bmesh.ops.delete(bm, geom=[q for q in bm.faces if q.material_index not in leaf], context="FACES"); bm.to_mesh(me); bm.free()
+        for k in range(full):
+            c = bpy.data.objects.new("crown", me); bpy.context.scene.collection.objects.link(c); c.location = o.location; g = o.scale[0]
+            c.rotation_euler = (0.05 - 0.09 * k, 0.04, rz + 1.9 + 1.7 * k); c.scale = (g * (1.0 - 0.1 * k), g * (1.0 - 0.1 * k), g * (1.03 - 0.05 * k)); c["photo_far"] = 1
+    return o
 
 
 def horizon(r=48.0, col="5E6B3A", haze="8FA3B8", seed=1, trees=46, ground=("brown_mud_leaves_01", None), centre=(0.0, 0.0), clear=()):
@@ -597,14 +809,14 @@ def bend(y0=-8.0, y1=70.0, start=16.0, turn=14.0, x=0.0, step=2.0):
     return [(x + turn * max(0.0, (y - start) / (y1 - start)) ** 2, y) for y in np.arange(y0, y1 + step, step).tolist()]
 
 
-def road(pts, width=4.6, surface="worn_asphalt", size=1.7, z=0.0):
-    """A road or path along the points (see bend)."""
+def road(pts, width=4.6, surface="asphalt_02", size=3.0, z=0.0, relief=0.35, tint=None):
+    """A road or path along the points (see bend): cracked grey asphalt; "worn_asphalt" (size 1.7) is rougher and browner."""
     vs = []
     for i, p in enumerate(pts):
         a, b = Vector((*pts[max(0, i - 1)], 0)), Vector((*pts[min(len(pts) - 1, i + 1)], 0)); d = (b - a).normalized(); n = Vector((-d.y, d.x, 0)) * width / 2
         vs += [tuple(Vector((*p, z)) + n), tuple(Vector((*p, z)) - n)]
     me = bpy.data.meshes.new("road"); me.from_pydata(vs, [], [(2 * i, 2 * i + 1, 2 * i + 3, 2 * i + 2) for i in range(len(pts) - 1)])
-    return _obj("road", me, L.surface(surface, size))
+    return _obj("road", me, L.surface(surface, size, relief=relief, tint=tint, keep=0.5))
 
 
 def ivy(p0, p1, up=2.6, normal=(0, -1, 0), density=420, col="3F5A2A", seed=1, reach=0.85):

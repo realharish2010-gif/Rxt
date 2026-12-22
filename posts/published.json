@@ -110,5 +110,33 @@
         "id": "1424203329587117"
       }
     }
+  },
+  {
+    "day": "2026-12-22",
+    "folder": "2026-12-22_071014",
+    "topic": "Starting early vs starting late: 10 early years of \u20b93,000 a month beside 25 later years of the same \u20b93,000 a month",
+    "template": "reel",
+    "hook": "Who\u2019s richer at 60?",
+    "content_type": "worked example with numbers",
+    "angle": "educational",
+    "slot": "midday",
+    "post_time": "14:00",
+    "local_day": "2026-12-22",
+    "format": "reel",
+    "reel_genre": "big-number",
+    "reel_visual_style": "coin-city",
+    "reel_style_by": "genre",
+    "reel_engine": "blender",
+    "reel_director": "claude",
+    "reel_format": "The big number, told as a skit: two friends, one 'Cab?' 'Metro!' choice, a swap at 35, one honest giant \u20b9 reveal at 60",
+    "media_id": "17921816763470955",
+    "forced": false,
+    "run_id": "50996969985",
+    "at": "2026-12-22T08:44:36+00:00",
+    "crossposts": {
+      "facebook": {
+        "id": "2249396929294894"
+      }
+    }
   }
 ]
