@@ -55,7 +55,7 @@
           <div class="rng-track"><span class="rng-one" style="left:${pos(1)}"></span>
             <span class="rng-bar ${dir}" style="left:${pos(r.range80[0])};width:calc(${pos(r.range80[1])} - ${pos(r.range80[0])})"></span>
             <span class="rng-dot ${dir}" style="left:${pos(r.estimate)}"></span></div>
-          <span class="val">${xx(r.estimate)} <span class="n">· ${r.n}</span> ${confBadge(r.confidence)}</span></div>`;
+          <span class="val">${xx(r.estimate)} <span class="n">${plural(r.n, "post")}</span> ${confBadge(r.confidence)}</span></div>`;
       }).join("")}</div>`;
   }
 
@@ -414,12 +414,12 @@
       <div class="card"><div class="card-head"><h2>Recommended Reel opportunities</h2><span class="muted small">AI-written from observed and reported evidence. Predictions until tested on RXT.</span></div>
         ${opps.length ? `<div class="opp-grid">${opps.map((o) => `<article class="opp">
           <div class="row"><span class="badge brand">${esc(o.score ?? "–")}/10</span><span class="badge info">${esc(o.stage || "")}</span>${confBadge(o.confidence)}</div>
-          <h3>${esc(o.title || o.format)}</h3><p class="muted small">${esc(o.format)}, ${esc(o.why || "")}</p>
+          <h3>${esc(o.title || o.format)}</h3><p class="muted small">${esc([o.format, o.why].filter(Boolean).join(", "))}</p>
           <p>${esc(o.adaptation || "")}</p>
           <h4>Three hooks</h4><ol>${(Array.isArray(o.hooks) ? o.hooks : []).map((h) => `<li>${esc(h)}</li>`).join("")}</ol>
           <details><summary class="small">Script, direction, caption</summary><ol class="small">${(Array.isArray(o.script) ? o.script : o.script ? [String(o.script)] : []).map((l) => `<li>${esc(l)}</li>`).join("")}</ol>
             <p class="small"><b>Visual and editing:</b> ${esc(o.direction || "")}</p><p class="small"><b>Caption:</b> ${esc(o.caption || "")}</p><p class="small"><b>CTA:</b> ${esc(o.cta || "")}</p></details>
-          <p class="small muted">Fits: ${(Array.isArray(o.fits_genres) ? o.fits_genres : []).map((g) => `<span class="chip">${esc(g)}</span>`).join(" ") || "any genre"}, window: ${esc(o.window || "")}</p>
+          <p class="small muted">Fits: ${(Array.isArray(o.fits_genres) ? o.fits_genres : []).map((g) => `<span class="chip">${esc(g)}</span>`).join(" ") || "any genre"}${o.window ? ` Window: ${esc(o.window)}` : ""}</p>
           <details><summary class="small">Evidence (${(o.evidence || []).length})</summary>${evidence(o.evidence)}</details>
           ${A.canPost && A.canPost() ? `<div class="row opp-act"><button class="btn opp-make" type="button" data-id="${esc(o.id)}">Make this Reel</button></div>` : ""}</article>`).join("")}</div>` : '<p class="muted">No open ideas: every strong format was used recently (14-day cool-down) or none scored high enough.</p>'}</div>
       <div class="card"><div class="card-head"><h2>Formats by lifecycle</h2><span class="muted small">Press a format for its evidence and scores</span></div>
