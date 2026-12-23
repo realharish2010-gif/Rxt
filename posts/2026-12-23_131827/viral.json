@@ -1,0 +1,78 @@
+{
+ "id": "according-to-a-study-i-just-made-up",
+ "name": "According to a study I just made up",
+ "element": "sentence shape",
+ "stage": "accelerating",
+ "hook": "People who ___ are ___ according to a study I just made up",
+ "momentum": 7.0,
+ "saturation": 3.0,
+ "study": {
+  "hook": "People who ___ are ___ according to a study I just made up",
+  "editing": "One continuous clip of 5 to 10 seconds with the text on throughout. No cuts needed. A still or gently handheld camera and an unhurried pace. The payoff happens inside the shot. The single-clip format comes from a trend roundup; the camera and pacing details are a production suggestion.",
+  "text_style": "Suggested, not verified from posts: a plain native Reels font, white with a thin shadow or black on a white box, centred in the upper-middle area, clear of faces and the bottom interface, in sentence case. I could not watch any Instagram versions or read their comment sections, so check a few in the",
+  "look": "An everyday place such as a desk, kitchen, shop counter or sofa, in ordinary daylight or room light. Medium or close framing, casual and lightly polished, like something filmed on a phone. This is an interpretation of the written descriptions, not of viewed videos.",
+  "caption_style": "Suggested, since I could not check captions across Instagram posts: short and playful, doubling down on the fake science or inviting a tag, such as 'peer reviewed by me. tag your research subject', wi",
+  "voice": "none",
+  "beats": [
+   {
+    "from": 0.0,
+    "to": 2.0,
+    "seen": "An ordinary moment already under way, with a character doing the habit named in the text. The full sentence is on screen from the first frame.",
+    "heard": "Any light background track or natural room sound; no spoken line needed",
+    "text": "People who ___ are ___ according to a study I just made up"
+   },
+   {
+    "from": 2.0,
+    "to": 5.0,
+    "seen": "The same shot continues and the character commits to the habit, acting as if the flattering claim is obviously true",
+    "heard": "Small natural sound effects from the action",
+    "text": "People who ___ are ___ according to a study I just made up"
+   },
+   {
+    "from": 5.0,
+    "to": 7.0,
+    "seen": "The moment proves the claim a bit too well: one small visual payoff, such as a proud, deadpan look to camera. Hold to the end.",
+    "heard": "One soft effect on the payoff, with no explanation or laugh line",
+    "text": "People who ___ are ___ according to a study I just made up"
+   }
+  ],
+  "seconds": 7.0,
+  "must_keep": [
+   "The sentence shape 'People who ___ are ___ according to a study I just made up', with its admission at the end",
+   "A flattering, obviously invented claim about a relatable habit",
+   "The text staying on over one ordinary moment",
+   "The moment backing up the claim a bit too well"
+  ],
+  "vary": [
+   "The habit",
+   "The flattering trait or made-up percentage",
+   "The everyday scene and the character",
+   "The visual proof at the end"
+  ],
+  "fills": [
+   "People who say 'bas 5 minute mein pahunch raha hoon' from bed are visionaries according to a study I just made up",
+   "People who keep one big plastic bag full of smaller plastic bags are 93% more prepared for life according to a study I just made up",
+   "People who ask the sabziwala for free dhaniya without blinking are born negotiators according to a study I just made up",
+   "People who cut open the toothpaste tube for one last week of paste are going to own a house someday according to a study I just made up",
+   "People who send a 4-minute voice note instead of typing are gifted podcasters according to a study I just made up",
+   "People who rehearse their order before the waiter arrives are natural-born leaders according to a study I just made up"
+  ],
+  "sources": [
+   "https://newengen.com/insights/instagram-trends/",
+   "https://socialbee.com/blog/trending-instagram-memes/",
+   "https://hashtagdailytrends.com/instagram-memes-december-2026/",
+   "https://www.tiktok.com/discover/according-to-a-study",
+   "https://www.tiktok.com/discover/mailman-urban-dictionary",
+   "https://www.tiktok.com/tag/childfreemillennial?lang=en"
+  ],
+  "sound": null,
+  "visual": {
+   "medium": "Phone video in the original; recreate as 3D animation framed like a casual phone clip",
+   "world": "One familiar everyday place with a few believable props",
+   "people": "Ordinary original characters with small, natural movements and a deadpan or quietly smug reaction",
+   "colour_light": "Natural daylight or warm room light, true-to-life colour",
+   "finish": "Sharp vertical 9:16, smooth motion, little or no effects",
+   "signature": "The fill-in sentence ending 'according to a study I just made up', on screen over an ordinary moment"
+  }
+ }
+}

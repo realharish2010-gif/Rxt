@@ -1,0 +1,66 @@
+{
+ "style": "adaptive-cinematic",
+ "duration": 7.5,
+ "places": {
+  "table": {
+   "seconds": 7.5,
+   "objects": 141,
+   "build_s": 7.4
+  }
+ },
+ "shots": [
+  {
+   "t0": 0.0,
+   "t1": 7.5,
+   "place": "table",
+   "size": "medium",
+   "angle": "eye",
+   "move": "dolly_in",
+   "into": "cut",
+   "open": "none",
+   "lens": 41,
+   "fstop": 0.8,
+   "note": "one held clip"
+  }
+ ],
+ "hook": [],
+ "fx": {
+  "hook": 0.0,
+  "hits": 0,
+  "handheld": 0.55,
+  "energy": 1.0
+ },
+ "set": [
+  {
+   "t0": 0.0,
+   "place": "table",
+   "size": "medium",
+   "score": 0.94,
+   "dressed": 0.87,
+   "textured": 0.13,
+   "bare": 0.0,
+   "void": 0.0,
+   "layers": 1,
+   "subject_hidden": null
+  }
+ ],
+ "check": "PASS",
+ "problems": [],
+ "notes": [
+  "flat set in the medium shot at 0.0s ('table'): its dressing sits in one depth layer; add a foreground piece near the lens or detail far behind the subject",
+  "every shot uses the same angle: use low or high where the story's power shifts"
+ ],
+ "look": {
+  "start": "animated",
+  "handheld": 0.55,
+  "depth": 1.0,
+  "energy": 1.0,
+  "dressed": 0.2,
+  "sat": 1.04,
+  "contrast": 0.95,
+  "dream": 0.06,
+  "vignette": 0.4,
+  "eyelight": 0.0,
+  "samples": 14
+ }
+}

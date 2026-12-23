@@ -1,0 +1,145 @@
+{
+  "topic": "dunking a biscuit in chai",
+  "scenes": [
+    {
+      "type": "hook",
+      "say": "People who never lose a biscuit",
+      "text": "People who never lose a biscuit"
+    },
+    {
+      "type": "statement",
+      "say": "in their chai are born surgeons",
+      "text": "in their chai are born surgeons"
+    },
+    {
+      "type": "statement",
+      "say": "according to a study",
+      "text": "according to a study"
+    },
+    {
+      "type": "statement",
+      "say": "I just made up",
+      "text": "I just made up"
+    },
+    {
+      "type": "cta",
+      "say": "",
+      "text": ""
+    }
+  ],
+  "caption": "Peer reviewed by my mum. Tag the surgeon in your house ☕\nFollow RXT for more.\n#accordingtoastudy #chai #chaibiscuit #relatable #desimemes",
+  "format": "Viral trend: according to a study I just made up",
+  "meta": {
+    "topic": "dunking a biscuit in chai",
+    "format": "Viral trend: according to a study I just made up",
+    "idea": "Never losing a biscuit in your chai makes you a born surgeon; mum dabs his forehead like an OT nurse.",
+    "spine": "He has a biscuit deep in his chai, so he holds it like an operation, so mum dabs his forehead, but the biscuit is going soft, so he lifts it at the last second and it survives, so he gives the camera a surgeon's look.",
+    "look": "3D animated film framed like a friend's phone clip: warm evening light at a home dining table, one held handheld shot, so the tiny habit feels like an operation.",
+    "set": "a warm Indian home dining corner at evening chai time: teal wall, window with iron grille, steel dabbas on a shelf",
+    "hook": "People who never lose a biscuit",
+    "on_screen": [
+      "in their chai are born surgeons",
+      "according to a study",
+      "I just made up"
+    ],
+    "cta": "",
+    "caption": "Peer reviewed by my mum. Tag the surgeon in your house ☕\nFollow RXT for more.\n#accordingtoastudy #chai #chaibiscuit #relatable #desimemes",
+    "viral_trend": {
+      "id": "according-to-a-study-i-just-made-up",
+      "used": "People who ___ are ___ according to a study I just made up",
+      "how": "People who never lose a biscuit in their chai are born surgeons according to a study I just made up"
+    },
+    "levers": {
+      "hook_type": "bold claim or hot take",
+      "structure": "pov scenario",
+      "cta_type": "share or tag a friend",
+      "topic_cluster": "about RXT",
+      "objective": "entertain"
+    },
+    "film": {
+      "plan": {
+        "open": "frame 1: a biscuit already half drowned in chai, a face far too focused, the whole claim on screen",
+        "places": "one dining table at evening chai time",
+        "energy": "stillness and tension, a dab at 3 s, the lift at 4.9 s, the deadpan hold",
+        "look": "the biscuit and the eyes first",
+        "end": "the sagging survivor and a proud look into the lens"
+      },
+      "places": [
+        {
+          "id": "table",
+          "what": "a home dining table by a grilled window, chai glass, steel plate of biscuits, teal wall with a shelf of steel dabbas"
+        }
+      ],
+      "shots": [
+        {
+          "t": 0.0,
+          "place": "table",
+          "shot": "medium close, held, gentle handheld push-in from across the table",
+          "why": "the trend is one clip"
+        }
+      ]
+    },
+    "timeline": {
+      "duration": 7.5,
+      "bpm": 94,
+      "music": {
+        "track": "knockout"
+      },
+      "cover": 5.9,
+      "events": [
+        {
+          "t": 0.0,
+          "kind": "pop",
+          "gain": 0.45
+        },
+        {
+          "t": 0.9,
+          "kind": "tick",
+          "gain": 0.5
+        },
+        {
+          "t": 1.6,
+          "kind": "tick",
+          "gain": 0.55
+        },
+        {
+          "t": 2.3,
+          "kind": "tick",
+          "gain": 0.6
+        },
+        {
+          "t": 3.15,
+          "kind": "pop",
+          "gain": 0.4
+        },
+        {
+          "t": 3.7,
+          "kind": "pop",
+          "gain": 0.4
+        },
+        {
+          "t": 4.0,
+          "kind": "riser",
+          "len": 0.85,
+          "gain": 0.45
+        },
+        {
+          "t": 4.85,
+          "kind": "whoosh",
+          "gain": 0.55
+        },
+        {
+          "t": 5.1,
+          "kind": "clink",
+          "gain": 0.35
+        },
+        {
+          "t": 5.45,
+          "kind": "ding",
+          "gain": 0.7
+        }
+      ],
+      "voice": []
+    }
+  }
+}
