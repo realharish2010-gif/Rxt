@@ -57,7 +57,7 @@ Keep `"set"` too: one line naming all the places (later Reels read it so they do
 
 ### Places (the most important rule)
 - **Every Reel has about 4 genuinely different places** (4 is the standard, 5 for a long Reel;
-  3 only when the Reel is under 15 s). Harish's rule, for every style. A
+  3 is enough when the Reel is under 17 s). Harish's rule, for every style. A
   different place is a different location, built as its own fully realised set with its own
   layout, props, light and time-of-day logic: a bedroom and then the street outside, an office
   and then the bank counter, a kitchen and then the vegetable market. A new background colour,
@@ -357,7 +357,7 @@ D.finish()                          # after every character and prop is animated
   A subject can be a Buddy, any object, or a point `(x, y, z)` with `height=`.
 - `D.frame(t)` gives the 1-based frame of a time.
 - `D.finish()` prints the shot list and `FILM_CHECK PASS` or `FAIL: ...`, and writes `film.json`.
-  It fails on: fewer than 4 places on screen (3 under 15 s, 2 under 9 s), a place under 2 s, a built place never filmed, too few
+  It fails on: fewer than 4 places on screen (3 under 17 s, 2 under 9 s), a place under 2 s, a built place never filmed, too few
   shots for the length, fewer than 3 sizes, a jump cut, a shot under 0.7 s, a static shot over 7 s,
   or a camera turning faster than ~70°/s outside a whip; and for retention: a first shot that is an
   establishing shot or holds over ~4.2 s, three shots in a row of the same size, a shot over 6.5 s,

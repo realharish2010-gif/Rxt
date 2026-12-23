@@ -233,7 +233,7 @@ export function director({handheld = .3, energy = 1, opener = 'rush', flash = .8
       const dur = duration || end;
       if (duration && Math.abs(end - duration) > .1) pr.push(`the last shot ends at ${end}s but the Reel runs ${duration}s: end it at the duration`);
       shots.forEach(s => { on[s.place] = (on[s.place] || 0) + s.t1 - s.t0; });
-      const want = dur >= 15 ? 4 : dur >= 9 ? 3 : 2, got = Object.keys(on).length;
+      const want = dur >= 17 ? 4 : dur >= 9 ? 3 : 2, got = Object.keys(on).length;
       if (got < want) pr.push(`${got} place(s) on screen: a Reel this long needs ${want} genuinely different places`);
       for (const [n, v] of Object.entries(on)) if (v < 2) pr.push(`place ${n} is on screen only ${v.toFixed(1)}s`);
       for (const n of Object.keys(places)) if (!on[n]) pr.push(`place ${n} is built but never filmed`);

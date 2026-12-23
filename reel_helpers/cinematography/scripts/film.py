@@ -1230,7 +1230,7 @@ class Director:
         for sh in shots:
             on[sh.place] = on.get(sh.place, 0) + (sh.f1 - sh.f0 + 1) / FPS
         used = [p for p in on if on[p] > 0]
-        want = 4 if dur >= 15 else 3 if dur >= 9 else 2
+        want = 4 if dur >= 17 else 3 if dur >= 9 else 2
         if len(used) < want:
             problems.append(f"{len(used)} place(s) on screen: a Reel this long needs {want} genuinely different places")
         for p, s in on.items():

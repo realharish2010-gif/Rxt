@@ -23,7 +23,7 @@ MIN_EACH = 4  # hits and flops needed before a test says anything
 RETEST_DAYS = 14
 LINES = 16
 MAX_WORDS = 8
-OWN_OPENING = {"who-wins"}  # genres whose brief already fixes the first frame
+OWN_OPENING = {"who-wins", "rich-for-a-night"}  # genres whose brief already fixes the first frame
 
 JUDGE_PROMPT = """You are scrolling Instagram Reels on your phone in India, bored, thumb moving. You follow none of these
 accounts and know nothing about them. Below are the opening lines of different short animated Reels: the words
