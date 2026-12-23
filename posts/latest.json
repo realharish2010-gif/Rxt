@@ -32,7 +32,7 @@
     "style": "Adaptive Cinematic (chosen on New post)",
     "idea": "recreates the viral trend 'According to a study I just made up' (chosen on New post)"
   },
-  "caption": "Peer reviewed by my mum. Tag the surgeon in your house ☕\nFollow RXT for more.\n#accordingtoastudy #chai #chaibiscuit #relatable #desimemes",
+  "caption": "Peer reviewed by my mum. Tag the surgeon in your house \u2615\nFollow RXT for more.\n#accordingtoastudy #chai #chaibiscuit #relatable #desimemes",
   "cover_ms": 5900,
   "render": {
     "duration": 7.5,
@@ -51,5 +51,5 @@
     "model": "sonnet"
   },
   "run_id": "51341199319",
-  "posted": false
+  "posted": true
 }

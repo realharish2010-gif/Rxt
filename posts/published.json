@@ -276,5 +276,31 @@
         "id": "1179217998026386"
       }
     }
+  },
+  {
+    "day": "2026-12-23",
+    "folder": "2026-12-23_131827",
+    "topic": "dunking a biscuit in chai",
+    "template": "reel",
+    "hook": "People who never lose a biscuit",
+    "content_type": "worked example with numbers",
+    "angle": "educational",
+    "slot": "extra",
+    "post_time": "18:45",
+    "local_day": "2026-12-23",
+    "format": "reel",
+    "reel_length": "own",
+    "viral_trend": "according-to-a-study-i-just-made-up",
+    "viral_element": "sentence shape",
+    "viral_kept": true,
+    "reel_genre": "viral-trend",
+    "reel_visual_style": "adaptive-cinematic",
+    "reel_engine": "blender",
+    "reel_director": "claude",
+    "reel_format": "Viral trend: according to a study I just made up",
+    "media_id": "18082481090744476",
+    "forced": true,
+    "run_id": "51341199319",
+    "at": "2026-12-23T14:18:38+00:00"
   }
 ]
