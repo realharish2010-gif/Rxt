@@ -25,6 +25,8 @@ DIR = ROOT / "reel_genres"
 # genres that never show growth at an assumed rate, whatever the "illustrative_returns" setting says
 # ("Who wins?" is loan, fee and plain-saving races only; Viral Trend makes no money claims)
 NO_GROWTH = {"who-wins", "viral-trend"}
+# genres made without a viral trend, so their own format can be judged on its own results
+NO_TREND = {"who-wins"}
 ID = re.compile(r"^[a-z0-9][a-z0-9-]{0,47}$")
 
 
