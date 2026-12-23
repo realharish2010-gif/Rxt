@@ -49,5 +49,10 @@
   },
   "run_id": "51231956474",
   "posted": true,
-  "ai_label": true
+  "ai_label": true,
+  "crossposts": {
+    "facebook": {
+      "id": "1723090449420403"
+    }
+  }
 }
