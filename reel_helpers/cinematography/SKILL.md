@@ -15,6 +15,10 @@ The style skill still decides the look: its materials, light, grade, characters 
 skill sits on top of every style. It adapts to the style (see "Per style" below) rather than
 making styles look alike.
 
+**The genre "Viral Trend" is different** (Harish, 2026-12-23): it recreates a live internet trend as it is, and its
+brief wins over everything below, the opening bang, the number of places and the shot rhythm included: use
+`film.Director(..., trend=True)`, which films the trend's own shots with real hard cuts and no added opening.
+
 ## 0. Direct it: think like a director and a retention editor
 
 You are the director, the director of photography and the editor of a premium short film that

@@ -462,6 +462,16 @@ def direct(outdir, chosen, history, remake=None, feedback="", model="", minutes=
         return None
     helper_list = "\n".join(f"- {styles.rel(h['skill'])}: {h['description']}" for h in helpers) or "- (none)"
     restyle = bool(chosen.get("restyle"))
+    filming = """plan the opening, the retention map, the places and shots ("film" in
+   meta.json), then build {rel}/scene.py with film.Director (a striking but clear first second, about 4 genuinely
+   different places, a varied shot list with a re-hook in the middle). `python reels_blender.py shots {rel}`
+   shows the film check; fix every FAIL. The film helper adds the opening hook (3 hits in ~2.5 s); put the
+   whoosh/boom/impact sounds and the hook-line slams on the FILM_HOOK times it prints.""".format(rel=rel)
+    if chosen.get("recreate"):
+        filming = f"""plan the trend's own shots, beat by beat ("film" in
+   meta.json), then build {rel}/scene.py with film.Director(..., trend=True), which films the shots as you
+   list them: no added opening, real hard cuts, one place is fine. `python reels_blender.py shots {rel}` shows
+   the film check; fix every FAIL. The brief wins over the helpers wherever they differ."""
     prompt = f"""You are making today's Instagram Reel for RXT in Blender, in the visual style "{style['label']}".
 Make visuals look better.
 
@@ -472,11 +482,7 @@ Make visuals look better.
    `python reels_blender.py voice {rel}` to hear how long each spoken line takes, and time the on-screen text to it.
 3. Read reel_styles/PIPELINE.md (how the scene must work), then the style skill {styles.rel(style['skill'])} and the
    files it points to in {styles.rel(style['dir'])}/. The style decides the look only; the cinematography helper
-   decides how it is directed and filmed: plan the opening, the retention map, the places and shots ("film" in
-   meta.json), then build {rel}/scene.py with film.Director (a striking but clear first second, about 4 genuinely
-   different places, a varied shot list with a re-hook in the middle). `python reels_blender.py shots {rel}`
-   shows the film check; fix every FAIL. The film helper adds the opening hook (3 hits in ~2.5 s); put the
-   whoosh/boom/impact sounds and the hook-line slams on the FILM_HOOK times it prints.
+   decides how it is directed and filmed: {filming}
 4. Preview with `python reels_blender.py stills {rel}`, look at {rel}/stills/sheet.jpg and single frames, and keep
    fixing. Run the style's own tools with `python reels_blender.py run {rel} -- <args>`. Blender is slow here (about
    30-60 s a frame on CPU): preview a few frames at a time and leave time for the critic pass.

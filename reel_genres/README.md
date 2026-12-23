@@ -12,4 +12,9 @@ page, or for one Reel on New post. "Bot decides" takes turns through all of them
 return every time with their own voices (`voice.py` CAST), and it never shows investment growth
 (`genres.NO_GROWTH`).
 
+"Viral Trend" (`viral-trend.md`) recreates one live internet trend as it is (`viral.py`). It takes its trends from
+the trend engine (`intel/discover.py`), looks at real examples first, and skips its turn when no trend is good
+enough. The 30-line cap, money point and house format do not apply to it. Its results next to the other genres
+are on Analytics (`intel/viral_results.py`).
+
 The money-claims rules (config.json "rules") and the 30-line cap always still apply.

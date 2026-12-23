@@ -204,10 +204,10 @@ const routes = {
     // freshness is optional metadata: if it can't be read, the page still shows its data
     const freshness = await f("freshness.json").catch(() => ({ unavailable: true }));
     if (part === "analytics") {
-      const [analysis, content, snapshots, config] = await Promise.all([
-        f("analysis.json"), f("content.json"), f("snapshots.json"), file(env, "config.json", { json: true, fallback: {} }),
+      const [analysis, content, snapshots, viral, config] = await Promise.all([
+        f("analysis.json"), f("content.json"), f("snapshots.json"), f("viral_trend.json").catch(() => ({})), file(env, "config.json", { json: true, fallback: {} }),
       ]);
-      return json({ analysis, content: content.posts || {}, snapshots: snapshots.posts || {}, freshness, schedule: config.schedule || {} });
+      return json({ analysis, content: content.posts || {}, snapshots: snapshots.posts || {}, viral, freshness, schedule: config.schedule || {} });
     }
     if (part === "learning") {
       const [strategy, beliefs, decisions, files] = await Promise.all([

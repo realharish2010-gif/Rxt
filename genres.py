@@ -23,8 +23,8 @@ import re
 ROOT = pathlib.Path(__file__).parent
 DIR = ROOT / "reel_genres"
 # genres that never show growth at an assumed rate, whatever the "illustrative_returns" setting says
-# ("Who wins?" is loan, fee and plain-saving races only)
-NO_GROWTH = {"who-wins"}
+# ("Who wins?" is loan, fee and plain-saving races only; Viral Trend makes no money claims)
+NO_GROWTH = {"who-wins", "viral-trend"}
 ID = re.compile(r"^[a-z0-9][a-z0-9-]{0,47}$")
 
 
@@ -72,12 +72,13 @@ def turn(history):
     return "proven" if past.count("proven") < PROVEN_SHARE * (len(past) + 1) else "experiment"
 
 
-def pick(slot, day, history):
+def pick(slot, day, history, skip=()):
     """(genre or None, reason). New post's GENRE wins, then the slot plan's genre, then "auto":
     a proven genre or an experiment (turn), the one used least recently first. A free turn's genre
-    carries "turn", which is logged on the Reel."""
+    carries "turn", which is logged on the Reel. skip: genres that can't make a Reel now (Viral Trend
+    without a trend worth making), even when one of them was asked for."""
     import slots
-    all_ = load()
+    all_ = {k: g for k, g in load().items() if k not in skip}
     if not all_:
         return None, "no genres yet: Claude invents freely"
     wanted = os.environ.get("GENRE", "").strip().lower()
@@ -88,7 +89,7 @@ def pick(slot, day, history):
     if wanted != "auto":
         if wanted in all_:
             return all_[wanted], src
-        print(f"::warning::Genre {wanted!r} ({src}) no longer exists; taking turns instead")
+        print(f"::warning::Genre {wanted!r} ({src}) can't be used now; taking turns instead")
     # a genre with a slot of its own (now or in a change still to come) leaves the turns to the others
     own = slots.planned_genres(day)
     turns = {k: g for k, g in all_.items() if k not in own} or all_

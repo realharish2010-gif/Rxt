@@ -1,6 +1,6 @@
 import sys
 
-from . import analyze, backfill, collect, creative, discover, learn, store, tags
+from . import analyze, backfill, collect, creative, discover, learn, store, tags, viral_results
 
 
 def main(cmd):
@@ -14,6 +14,10 @@ def main(cmd):
         tags.run()
         analyze.run()
         learn.run()
+        try:
+            viral_results.run()
+        except Exception as e:
+            print("::warning::Viral Trend results failed:", e)
         try:  # once a day by itself; a failure here never loses the analytics above
             creative.refresh()
         except Exception as e:
@@ -28,6 +32,7 @@ def main(cmd):
     elif cmd in ("analyse", "analyze"):
         analyze.run()
         learn.run()
+        viral_results.run()
     elif cmd == "trends":
         creative.refresh(force=True)
     elif cmd == "scouts":

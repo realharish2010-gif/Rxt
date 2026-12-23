@@ -208,9 +208,10 @@ class Director:
         if "hook" in personality:
             amt = float(personality.pop("hook"))       # Director(hook=0) off, 0.5 calmer
             self.p["hook"] = tuple(v * amt for v in self.p["hook"][:3]) + (int(self.p["hook"][3] * min(1, amt)),)
+        self.trend = bool(personality.pop("trend", False))  # a recreated trend (Viral Trend genre): its own cuts and shots
         self.p.update(personality)
         self.flashes = []
-        self.hook_at = None
+        self.hook_at = [] if self.trend else None  # a trend opens the way it opens: no bang, drop-in or coins
         self.hook_drop = True
         self.places, self.shots, self.fx = {}, [], []
         self.base_world = self.S.world
@@ -466,6 +467,8 @@ class Director:
             a, b = shots[i - 1], shots[i]
             if a.place == b.place and b.into != "blend":
                 continue
+            if self.trend and b.into in ("cut", "match", "smash"):
+                continue  # the trend's hard cuts stay hard
             if b.into in ("cut", "match", "smash"):
                 if b.into == "smash":
                     notes.append(f"smash into another place at {b.t0}s became a blend: keep smash for cuts inside a place")
@@ -1230,6 +1233,7 @@ class Director:
         for sh in shots:
             on[sh.place] = on.get(sh.place, 0) + (sh.f1 - sh.f0 + 1) / FPS
         used = [p for p in on if on[p] > 0]
+        technical = len(problems)  # what comes after this is our house way of filming, up to the camera speed check
         want = 4 if dur >= 17 else 3 if dur >= 9 else 2
         if len(used) < want:
             problems.append(f"{len(used)} place(s) on screen: a Reel this long needs {want} genuinely different places")
@@ -1287,6 +1291,8 @@ class Director:
             notes.append("every shot uses the same angle: use low or high where the story's power shifts")
         if shots[-1].place != f0.place:
             notes.append("the last shot is not in the first place: a loop ending (last shot matching the first) helps rewatches")
+        if self.trend:  # the trend decides about places, shot count and rhythm
+            del problems[technical:]
         fast = [(v, i) for v, i in speeds if v > 70]
         if fast:
             v, i = max(fast)

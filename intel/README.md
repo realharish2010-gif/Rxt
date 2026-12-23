@@ -90,3 +90,10 @@ with "trends" ticked redoes the research at once.
 
 Data: `trends/live.json`. Settings (config `intel`): `discover_every_hours` 24, `discover_scouts_per_round` 3,
 `discover_rest_reels` 10, `discover_max_uses` 3. Its Claude use counts toward the weekly Reel budget.
+
+## Viral Trend genre (viral.py, 2026-12-23)
+
+Recreates one live trend as it is, instead of using it as the way into a finance story. `discover.for_reel(direct=True)`
+ranks the trends, `viral.study` looks at real examples just before the Reel is made, and `viral.brief` replaces the whole
+director's brief. `trend_sound.py` lets Instagram add the trend's own recording from its library while posting
+(`trend_sound.json`: has that ever worked here?). `viral_results.py` writes `viral_trend.json`: this genre next to all others.

@@ -1,0 +1,85 @@
+{
+ "schema": 1,
+ "updated_at": "2026-12-23T11:52:21+00:00",
+ "reels": 0,
+ "measured": 0,
+ "other_reels": 4,
+ "verdict": "Too early to say: 0 of 5 Viral Trend Reels measured.",
+ "views_effect": null,
+ "metrics": [
+  {
+   "metric": "views",
+   "label": "Views",
+   "viral": null,
+   "others": 267.0,
+   "n": [
+    0,
+    4
+   ]
+  },
+  {
+   "metric": "reach",
+   "label": "Accounts reached",
+   "viral": null,
+   "others": 225.0,
+   "n": [
+    0,
+    4
+   ]
+  },
+  {
+   "metric": "hook_hold",
+   "label": "Kept past 3 seconds",
+   "viral": null,
+   "others": 0.567,
+   "n": [
+    0,
+    4
+   ]
+  },
+  {
+   "metric": "watch_through",
+   "label": "Share of the Reel watched",
+   "viral": null,
+   "others": 0.3555,
+   "n": [
+    0,
+    4
+   ]
+  },
+  {
+   "metric": "shares",
+   "label": "Shares per 1,000 reached",
+   "viral": null,
+   "others": 0.0,
+   "n": [
+    0,
+    4
+   ]
+  },
+  {
+   "metric": "saves",
+   "label": "Saves per 1,000 reached",
+   "viral": null,
+   "others": 0.0,
+   "n": [
+    0,
+    4
+   ]
+  }
+ ],
+ "follows": {
+  "viral": {
+   "days": 0,
+   "gained": 0,
+   "per_1k_reach": null
+  },
+  "others": {
+   "days": 3,
+   "gained": 8,
+   "per_1k_reach": 2.8
+  }
+ },
+ "made": [],
+ "updated": "2026-12-23T11:52:21+00:00"
+}
