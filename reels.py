@@ -40,7 +40,7 @@ DEFAULTS = {
     # pacing so the subscription lasts the week (Harish, 2026-11-30): Claude Code's own cost estimate
     # per Reel is logged to claude_usage.json; past 70% of the weekly budget the cheaper fallback model
     # directs, past 100% the Reel slot posts a carousel until older runs drop out of the 7 days
-    "claude_weekly_budget_usd": 70,  # 50 until 2026-12-23 (Harish)
+    "claude_weekly_budget_usd": 90,  # 50 until 2026-12-23, then 70 for a few hours (Harish)
     "claude_max_turns": 200,
     # Harish (2026-12-22): 3 hours to direct one Reel (60 minutes was too short for the photo-real
     # styles). GitHub stops any job at 6 hours, so directing, a second try included, must end
