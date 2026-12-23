@@ -199,7 +199,7 @@ class IntelTest(unittest.TestCase):
         def run(cmd, cwd=None, **kw):
             seen["cmd"], seen["cwd"], seen["env"] = cmd, cwd, kw["env"]
             return R()
-        with mock.patch.object(ai, "claude_ready", lambda: (True, None)), mock.patch.object(ai.subprocess, "run", run), \
+        with mock.patch.object(ai, "claude_ready", lambda **k: (True, None)), mock.patch.object(ai.subprocess, "run", run), \
                 mock.patch.dict(os.environ, {"GH_TOKEN": "secret"}):
             self.assertEqual(ai.ask_json("p", "ideas", lambda d: isinstance(d, dict)), ({"a": 1}, "claude"))
         self.assertNotIn("GH_TOKEN", seen["env"])  # no repo credentials for Claude
@@ -207,10 +207,20 @@ class IntelTest(unittest.TestCase):
         self.assertIn("Bash", seen["cmd"][seen["cmd"].index("--disallowedTools") + 1])
         self.assertAlmostEqual(ai.week_cost(), 0.12)
         import main
-        with mock.patch.object(ai, "claude_ready", lambda: (True, None)), \
+        with mock.patch.object(ai, "claude_ready", lambda **k: (True, None)), \
                 mock.patch.object(ai, "claude_json", mock.Mock(side_effect=RuntimeError("down"))), \
                 mock.patch.object(main, "gemini_json", lambda p, c=None: {"b": 2}):
             self.assertEqual(ai.ask_json("p", "ideas"), ({"b": 2}, "gemini"))
+
+    def test_research_leaves_the_reels_their_share_of_the_budget(self):
+        ready = lambda spent, **k: self.with_spent(spent, lambda: ai.claude_ready(**k)[0])
+        self.assertEqual([ready(59), ready(60), ready(60, making=True), ready(70, making=True)], [True, False, True, False])
+
+    def with_spent(self, spent, f):
+        with mock.patch.dict(store.CFG, {"reels": {"claude_weekly_budget_usd": 70}}), mock.patch.object(ai, "reels_week_cost", lambda: spent), \
+                mock.patch.object(ai, "week_cost", lambda: 0), mock.patch.object(ai.shutil, "which", lambda x: x), \
+                mock.patch.dict(sys.modules, {"claude_limit": None}), mock.patch.dict(os.environ, {"CLAUDE_CODE_OAUTH_TOKEN": "x"}):
+            return f()
 
     def test_bad_opportunity_and_idea_scores_are_dropped(self):
         g = ["hot-take"]

@@ -118,7 +118,7 @@ class HookTest(Base):
 
     def test_a_judge_that_can_tell_picks_the_line(self):
         self.lines()
-        with self.judge(True) as ask, mock.patch.object(ai, "claude_ready", lambda: (True, None)):
+        with self.judge(True) as ask, mock.patch.object(ai, "claude_ready", lambda **k: (True, None)):
             c = hooks.contest({"id": "hot-take", "name": "Hot take", "prompt": "p"})
             self.assertEqual(c["winner"]["line"], "line 5")
             self.assertEqual(ask.call_count, 4)  # two test rounds, the writer, the judge
@@ -128,12 +128,12 @@ class HookTest(Base):
 
     def test_a_judge_that_guesses_is_not_used(self):
         self.lines()
-        with self.judge(False), mock.patch.object(ai, "claude_ready", lambda: (True, None)):
+        with self.judge(False), mock.patch.object(ai, "claude_ready", lambda **k: (True, None)):
             self.assertIsNone(hooks.contest())
         self.assertEqual(store.load(hooks.JUDGE)["auc"], .5)
 
     def test_it_never_costs_a_reel(self):
-        with mock.patch.object(ai, "claude_ready", lambda: (True, None)), mock.patch.object(hooks, "trusted", side_effect=RuntimeError("x")):
+        with mock.patch.object(ai, "claude_ready", lambda **k: (True, None)), mock.patch.object(hooks, "trusted", side_effect=RuntimeError("x")):
             self.assertIsNone(hooks.contest())
         self.assertIsNone(hooks.contest({"id": "who-wins", "name": "", "prompt": ""}))
 

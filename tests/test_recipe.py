@@ -69,7 +69,7 @@ class ConceptTest(Base):
             if step == "concepts":
                 return [{"story": f"s{i}", "places": "p", "camera": "c", "look": "l", "ending": "e"} for i in range(3)]
             return {str(i): {"place": 1, "story": s, "camera": 9, "look": 1, "pull": pull, "closest": "h1"} for i, (s, pull) in enumerate(next(rounds))}
-        with mock.patch.object(ai, "claude_json", side_effect=ask) as self.ask, mock.patch.object(ai, "claude_ready", lambda: (True, None)):
+        with mock.patch.object(ai, "claude_json", side_effect=ask) as self.ask, mock.patch.object(ai, "claude_ready", lambda **k: (True, None)):
             return recipe.concept({"genre": genres.load()["hot-take"]})
 
     def test_the_best_fresh_one_wins(self):

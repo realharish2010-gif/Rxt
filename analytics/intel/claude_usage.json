@@ -432,7 +432,79 @@
    "turns": 26,
    "seconds": 85,
    "error": null
+  },
+  {
+   "at": "2026-12-23T14:09:07+00:00",
+   "step": "patterns",
+   "model": "sonnet",
+   "cost_usd": 0.098,
+   "turns": 1,
+   "seconds": 34,
+   "error": null
+  },
+  {
+   "at": "2026-12-23T14:09:23+00:00",
+   "step": "patterns",
+   "model": "sonnet",
+   "cost_usd": 0.079,
+   "turns": 1,
+   "seconds": 17,
+   "error": null
+  },
+  {
+   "at": "2026-12-23T14:09:34+00:00",
+   "step": "patterns",
+   "model": "sonnet",
+   "cost_usd": 0.07,
+   "turns": 1,
+   "seconds": 11,
+   "error": null
+  },
+  {
+   "at": "2026-12-23T14:09:50+00:00",
+   "step": "ideas",
+   "model": "sonnet",
+   "cost_usd": 0.053,
+   "turns": 1,
+   "seconds": 16,
+   "error": null
+  },
+  {
+   "at": "2026-12-23T15:13:10+00:00",
+   "step": "patterns",
+   "model": "sonnet",
+   "cost_usd": 0.096,
+   "turns": 1,
+   "seconds": 27,
+   "error": null
+  },
+  {
+   "at": "2026-12-23T15:13:20+00:00",
+   "step": "patterns",
+   "model": "sonnet",
+   "cost_usd": 0.071,
+   "turns": 1,
+   "seconds": 11,
+   "error": null
+  },
+  {
+   "at": "2026-12-23T15:14:21+00:00",
+   "step": "patterns-tidy",
+   "model": "sonnet",
+   "cost_usd": 0.147,
+   "turns": 1,
+   "seconds": 61,
+   "error": null
+  },
+  {
+   "at": "2026-12-23T15:14:38+00:00",
+   "step": "ideas",
+   "model": "sonnet",
+   "cost_usd": 0.054,
+   "turns": 1,
+   "seconds": 17,
+   "error": null
   }
  ],
- "updated": "2026-12-23T13:18:27+00:00"
+ "updated": "2026-12-23T15:14:38+00:00"
 }

@@ -43,7 +43,7 @@ class RoundTest(Base):
             line = lambda s: {"genre": "relatable-skit", "unexpected": True, "line": s, "story": "s", "turn": "t", "beats": ["b"]}
             return {"in-this-town": [line("In this town, everyone pays back except me"), line("A video about a town"),
                                      line("In this town, all save except me"), line("In this town, nobody budgets except me")]}
-        with mock.patch.object(ai, "claude_json", side_effect=ask), mock.patch.object(ai, "claude_ready", lambda: (True, None)):
+        with mock.patch.object(ai, "claude_json", side_effect=ask), mock.patch.object(ai, "claude_ready", lambda **k: (True, None)):
             return discover.refresh(force=True)
 
     def test_two_scouts_one_trend_checked_adapted_and_on_the_cards(self):
