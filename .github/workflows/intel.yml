@@ -74,9 +74,8 @@ jobs:
       - name: Collect, tag and analyse
         if: steps.gate.outputs.skip != 'true'
         run: |
-          python -m intel run
-          if [ "${{ inputs.trends }}" = "true" ]; then python -m intel trends || echo "::warning::Creative round failed"; fi
-          if [ "${{ inputs.scouts }}" = "true" ]; then python -m intel scouts || echo "::warning::Trend scouts failed"; fi
+          # a ticked round is done inside the run, so one that was due anyway is not done twice
+          python -m intel run ${{ inputs.trends && 'trends' || '' }} ${{ inputs.scouts && 'scouts' || '' }}
         env:
           # same subscription login as the Reels; its use counts toward the weekly Reel budget
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}

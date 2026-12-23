@@ -24,7 +24,7 @@ STUDY = {"alive": True, "makeable": True, "safe": True, "hook": T["hook"], "beat
 
 
 def ready(answer=None, ok=True):
-    return mock.patch.multiple(ai, claude_ready=lambda: (ok, None if ok else "no login"), claude_json=mock.Mock(return_value=answer))
+    return mock.patch.multiple(ai, claude_ready=lambda **k: (ok, None if ok else "no login"), claude_json=mock.Mock(return_value=answer))
 
 
 class PickTest(unittest.TestCase):
@@ -37,7 +37,7 @@ class PickTest(unittest.TestCase):
         other = {**T, "id": "other"}
         answers = [{**STUDY, "alive": False}, STUDY]
         with mock.patch.object(discover, "for_reel", lambda *a, **k: [T, other]), \
-                mock.patch.multiple(ai, claude_ready=lambda: (True, None), claude_json=mock.Mock(side_effect=answers)):
+                mock.patch.multiple(ai, claude_ready=lambda **k: (True, None), claude_json=mock.Mock(side_effect=answers)):
             self.assertEqual(viral.choose([])["id"], "other")
 
     def test_a_trend_that_needs_its_recording_waits_until_that_works(self):

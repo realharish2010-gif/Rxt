@@ -161,7 +161,7 @@ def concept(chosen, techniques=(), trends=()):
     """The concept to direct, or None (Claude not available, or anything went wrong). Never raises."""
     try:
         recent = recent_reels()
-        ok, why = ai.claude_ready()
+        ok, why = ai.claude_ready(making=True)
         if not ok or len(recent) < 3:
             print(f"No concept check: {why or 'too few Reels to compare with'}")
             return None

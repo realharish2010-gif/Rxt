@@ -6,6 +6,7 @@ import datetime as dt
 import json
 import os
 import pathlib
+import runpy
 import shutil
 import subprocess
 import sys
@@ -128,6 +129,29 @@ class WatchTest(Base):
         self.assertEqual((m["cuts"], m["first_cut"], m["duration"]), (2, 1.0, 4.0))
         self.assertEqual(set(watch.sheets(path, 4)), {"opening.jpg", "whole.jpg"})
 
+    def test_only_flash_lite_watches_and_a_used_up_day_is_not_asked_again(self):
+        from types import SimpleNamespace as N
+
+        from google import genai
+        asked, day_over = [], "429 RESOURCE_EXHAUSTED {'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier'}"
+
+        def answer(model, contents, config):
+            asked.append(model)
+            if model.startswith("gemini-3.8"):
+                raise RuntimeError(day_over)
+            if len(asked) == 2:
+                raise RuntimeError("503 UNAVAILABLE")
+            return N(text='{"subject": "s", "notes": []}')
+        names = ["gemini-3.8-flash", "gemini-3.5-flash-lite", "gemini-3.8-flash-lite", "gemini-3.8-flash-lite-tts", "gemini-3.5-flash"]
+        client = N(models=N(list=lambda: [N(name="models/" + n) for n in names], generate_content=answer))
+        with mock.patch.object(genai, "Client", lambda **k: client), mock.patch.dict(os.environ, {"GEMINI_API_KEY": "x"}), \
+                mock.patch.object(watch.time, "sleep"), mock.patch.object(watch, "_MODELS", []), mock.patch.dict(watch._FAILS, clear=True), \
+                mock.patch.object(watch, "_NEXT", [0.0]):
+            for _ in range(2):
+                self.assertEqual(watch.gemini("p", b"x", "video/mp4")["subject"], "s")
+        self.assertEqual(asked, ["gemini-3.8-flash-lite"] + ["gemini-3.5-flash-lite"] * 3)
+        self.assertIn("PerDay", watch.why_not(RuntimeError(day_over)))
+
     def test_only_instagram_files_are_fetched(self):
         for url in ("http://x.cdninstagram.com/a", "https://evil.com/a", "https://cdninstagram.com.evil.com/a", "file:///etc/passwd"):
             self.assertRaises(ValueError, watch.download, url, "/dev/null")
@@ -222,9 +246,9 @@ class RoundTest(Base):
                                                                    "why": "w", "how_to": "h", "any_subject": ["a", "b", "c"]}}}
 
     def run_round(self, seen=None, force=False):
-        look = lambda ms, minutes=0: {m["id"]: {"subject": "s", "seen": "video", "notes": [{"category": "storytelling", "what": "w"}]} for m in ms}
+        look = lambda ms, **k: {m["id"]: {"subject": "s", "seen": "video", "notes": [{"category": "storytelling", "what": "w"}]} for m in ms}
         with mock.patch.object(learning, "graph_get", self.graph), mock.patch.object(watch, "describe", seen or look), \
-                mock.patch.object(ai, "claude_json", self.ask), mock.patch.object(ai, "claude_ready", lambda: (True, None)), \
+                mock.patch.object(ai, "claude_json", self.ask), mock.patch.object(ai, "claude_ready", lambda **k: (True, None)), \
                 mock.patch.object(trends_ig, "opportunities"):
             creative.refresh(force)
 
@@ -251,9 +275,52 @@ class RoundTest(Base):
             self.run_round()
         self.assertEqual(sum("notes" in v for v in patterns.videos()), 27)
         self.ask = good
-        self.run_round(seen=lambda ms, minutes=0: {}, force=True)
+        self.run_round(seen=lambda ms, **k: {}, force=True)
         self.assertEqual(sum("notes" in v for v in patterns.videos()), 0)
         self.assertEqual(store.load(patterns.FILE)["patterns"][0]["hits"], 16)
+
+    def test_a_round_that_watched_little_is_repeated_in_hours(self):
+        order, note = [], {"subject": "s", "seen": "video", "notes": [{"category": "storytelling", "what": "w"}]}
+
+        def few(ms, claude_max=0, **k):
+            order.append([m["id"] for m in ms])
+            order.append(claude_max)
+            return {m["id"]: {**note, "by": "claude"} for m in ms[:6]}
+        self.run_round(seen=few)
+        self.assertEqual({v["group"] for v in patterns.videos()}, {"hit", "ordinary", "ours"})  # both kinds, even among six
+        p = store.load(panel.FILE)
+        first = order[0]
+        gone = [i for i in first[6:] if i.endswith("-hit")]
+        self.assertFalse(p["accounts"][gone[0][:-4]].get("last_read"))  # its turn comes again, and it is not counted yet
+        self.assertFalse(p["accounts"][gone[0][:-4]].get("hits"))
+        self.assertFalse(p["missed"])  # the AI was busy; the videos are not to blame
+        self.assertFalse(creative.due())
+        with mock.patch.object(store, "now", lambda: NOW + dt.timedelta(hours=5)):
+            self.assertTrue(creative.due())
+            self.run_round(seen=few)
+        self.assertEqual((order[1], order[3]), (watch.CLAUDE_MAX, 0))  # Claude helps out once a day
+        self.assertTrue(set(gone) & set(order[2]))
+
+    def test_a_video_that_never_works_is_left_alone(self):
+        bad, asked, self.names["n"] = None, [], 0
+
+        def all_but_one(ms, **k):
+            nonlocal bad
+            bad = bad or ms[0]["id"]
+            asked.append(bad in [m["id"] for m in ms])
+            return {m["id"]: {"subject": "s", "seen": "video", "notes": []} for m in ms if m["id"] != bad}
+        for i in range(5):
+            with mock.patch.object(store, "now", lambda: NOW + dt.timedelta(hours=i)):
+                self.run_round(seen=all_but_one, force=True)
+        self.assertEqual(asked, [True] * 3 + [False] * 2)
+
+    def test_a_ticked_round_is_done_once(self):
+        with mock.patch.object(sys, "argv", ["intel", "run", "trends"]), mock.patch("intel.collect.run"), mock.patch("intel.tags.run"), \
+                mock.patch("intel.analyze.run"), mock.patch("intel.learn.run"), mock.patch("intel.viral_results.run"), mock.patch("intel.camera.run"), \
+                mock.patch("intel.creative.refresh") as creative_round, mock.patch("intel.discover.refresh") as scouts:
+            runpy.run_module("intel", run_name="__main__")
+        creative_round.assert_called_once_with(force=True)
+        scouts.assert_called_once_with(force=False)
 
     def test_instagram_limiting_us_pauses_and_is_retried_in_hours(self):
         with mock.patch.object(self, "graph", side_effect=learning.GraphError({"message": "Application request limit reached", "code": 4})):

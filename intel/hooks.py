@@ -133,7 +133,7 @@ def contest(genre=None, follow=None, opportunity=None, history=(), trends=()):
     try:
         if genre and genre["id"] in OWN_OPENING:
             return None
-        ok, why = ai.claude_ready()
+        ok, why = ai.claude_ready(making=True)
         if not ok:
             print(f"No hook contest: {why}")
             return None

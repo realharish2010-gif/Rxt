@@ -110,7 +110,7 @@ def study(t):
     the engine's own notes are used then, as long as they describe the format beat by beat."""
     import trend_sound
     from intel import ai, discover, store
-    ok, why = ai.claude_ready()
+    ok, why = ai.claude_ready(making=True)
     if ok:
         try:
             known = {k: t.get(k) for k in ("name", "element", "hook", "template", "english", "mechanism", "recognised_by", "opening", "structure",

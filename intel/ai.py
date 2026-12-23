@@ -35,7 +35,12 @@ def settings():
             "minutes": s.get("claude_minutes", 10), "max_turns": s.get("claude_max_turns", 20)}
 
 
-def claude_ready():
+RESEARCH_SHARE = .85  # of the week's Claude budget: research stops here, the rest is for making Reels
+
+
+def claude_ready(making=False):
+    """(may Claude be used, why not). making=True: the answer is part of a Reel being made right now, so it may use
+    the whole week's budget; everything else is research and stops at RESEARCH_SHARE (Reels come first)."""
     if settings()["engine"] != "claude":
         return False, "config intel.ai is not 'claude'"
     if not (os.environ.get("CLAUDE_CODE_OAUTH_TOKEN") or os.environ.get("ANTHROPIC_API_KEY")) or not shutil.which("claude"):
@@ -50,8 +55,9 @@ def claude_ready():
     try:
         budget = float((store.CFG.get("reels") or {}).get("claude_weekly_budget_usd") or 0)
         spent = reels_week_cost() + week_cost()
-        if budget and spent >= budget:
-            return False, f"the week's Claude budget is spent (${spent:.2f} of ${budget:.0f}); Reels come first"
+        if budget and spent >= budget * (1 if making else RESEARCH_SHARE):
+            return False, (f"the week's Claude budget is spent (${spent:.2f} of ${budget:.0f}); Reels come first" if spent >= budget else
+                           f"${spent:.2f} of the week's ${budget:.0f} Claude budget is used; the rest is kept for making Reels")
         print(f"Claude budget: ${spent:.2f} of ${budget:.0f} used in the last 7 days (Reels + research)")
     except Exception as e:  # budget unreadable: don't block, the Reels have their own guard
         print("Claude budget check skipped:", e)

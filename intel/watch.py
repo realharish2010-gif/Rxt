@@ -4,8 +4,9 @@ Two parts, for other people's videos and for our own Reels alike:
   measure()  plain numbers from the picture: cuts, shot length, movement, light, colour. No AI.
   describe() an AI watches it and notes the creative mechanics in six categories. It is never told whether
              the video was a hit, so it can't explain success into an ordinary one.
-Gemini does the watching (free, with sound). When it is busy, Claude looks at frames instead, for at most
-CLAUDE_MAX videos a round. A video whose file Instagram doesn't give is read from its cover and caption,
+Gemini Flash-Lite does the watching (with sound, 500 videos a day free). The full Flash models get only 20
+questions a day, which carousels and tagging need, so they are never used here. When Gemini is busy, Claude looks
+at frames instead, for at most CLAUDE_MAX videos a round. A video whose file Instagram doesn't give is read from its cover and caption,
 and counts for less. No video is kept: the file is deleted as soon as it has been watched.
 """
 import concurrent.futures as cf
@@ -17,6 +18,7 @@ import re
 import shutil
 import subprocess
 import tempfile
+import threading
 import time
 import urllib.parse
 
@@ -35,6 +37,8 @@ CATEGORIES = {
 COVER_ONLY = ("attention", "storytelling", "psychology", "format")  # what a cover and a caption can show
 MAX_SECONDS, MAX_MB = 90, 80
 CLAUDE_MAX = 6
+LITE, PER_MINUTE = "gemini-3.5-flash-lite", 9  # used when Google's list can't be read; its free limit is 10 a minute
+WAITS, GIVE_UP = (0, 20, 45), 8  # seconds before each try; failed tries in a row before a model is left alone this run
 HOSTS = ("cdninstagram.com", "fbcdn.net")
 
 PROMPT = """You study short videos to learn HOW they work, for people who make completely different videos.
@@ -135,27 +139,69 @@ def clean(d, only=None):
     return {**{k: v for k, v in out.items() if v}, "notes": notes}
 
 
+_LOCK, _MODELS, _FAILS, _NEXT = threading.Lock(), [], {}, [0.0]
+
+
+def lite_models(client):
+    """Google's Flash-Lite models that can watch a video, newest first."""
+    import main
+    with _LOCK:
+        if not _MODELS:
+            try:
+                names = {(m.name or "").replace("models/", "") for m in client.models.list()}
+            except Exception as e:
+                print("Could not list Gemini's models:", str(e)[:120])
+                names = set()
+            _MODELS[:] = sorted((n for n in names if re.fullmatch(r"gemini-[\d.]+-flash-lite", n)), key=main._model_version, reverse=True)[:3] or [LITE]
+        return list(_MODELS)
+
+
+def _turn():
+    """Waits for this call's place, so all threads together stay under the calls a minute."""
+    with _LOCK:
+        at = _NEXT[0] = max(time.time(), _NEXT[0] + 60 / PER_MINUTE)
+    time.sleep(max(0, at - time.time()))
+
+
+def why_not(e):
+    """Google's refusal in short, with the name of the limit when it is one."""
+    limit = re.search(r"quotaId\W+(\w+)", str(e))
+    return f"{str(e)[:90]}{' ' + limit.group(1) if limit else ''}"
+
+
 def gemini(prompt, data, mime, fps=None):
     from google import genai
     from google.genai import types
-
-    import main
     client = genai.Client(api_key=os.environ["GEMINI_API_KEY"], http_options=types.HttpOptions(
         timeout=100_000, retry_options=types.HttpRetryOptions(attempts=1)))
     part = types.Part(inline_data=types.Blob(data=data, mime_type=mime),
                       **({"video_metadata": types.VideoMetadata(fps=fps)} if fps else {}))
-    last = None
-    for model in list(main.candidate_models(client))[:3]:
-        try:
-            r = client.models.generate_content(model=model, contents=types.Content(role="user", parts=[part, types.Part(text=prompt)]),
-                                               config=types.GenerateContentConfig(response_mime_type="application/json",
-                                                                                  media_resolution="MEDIA_RESOLUTION_LOW"))
-            d = json.loads(r.text)
-            if valid(d):
-                return d
-            last = ValueError("not the shape asked for")
-        except Exception as e:
-            last = e
+    last = RuntimeError("no Flash-Lite model is answering today")
+    for model in lite_models(client):
+        for wait in WAITS:
+            if _FAILS.get(model, 0) >= GIVE_UP:
+                break
+            time.sleep(wait)
+            _turn()
+            try:
+                r = client.models.generate_content(model=model, contents=types.Content(role="user", parts=[part, types.Part(text=prompt)]),
+                                                   config=types.GenerateContentConfig(response_mime_type="application/json",
+                                                                                      media_resolution="MEDIA_RESOLUTION_LOW"))
+                d = json.loads(r.text or "")
+                if valid(d):
+                    _FAILS[model] = 0
+                    return d
+                last = ValueError("not the shape asked for")
+            except Exception as e:
+                last = e
+                said = str(e)
+                if "PerDay" in said or "NOT_FOUND" in said:  # nothing more from this model today
+                    _FAILS[model] = GIVE_UP
+                    print(f"{model} is out for this run: {why_not(e)}")
+                elif "INVALID_ARGUMENT" in said:  # it can't read this video; asking again won't help
+                    raise
+                else:
+                    _FAILS[model] = _FAILS.get(model, 0) + 1
     raise last
 
 
@@ -193,7 +239,7 @@ def _first_look(m, folder):
             got = gemini(text(kind, cap, out.get("measured")), data, mime, fps=3 if kind == "video" else None)
             return {**out, **clean(got, COVER_ONLY if kind == "cover" else None), "seen": kind, "by": "gemini"}, None
         except Exception as e:
-            print(f"Gemini could not watch {m.get('permalink')}: {str(e)[:140]}")
+            print(f"Gemini could not watch {m.get('permalink')}: {why_not(e)}")
             if kind == "cover":
                 return None, None
             return out, {"pictures": sheets(path, out["measured"]["duration"]), "prompt": text("frames", cap, out["measured"])}
@@ -206,7 +252,7 @@ def _first_look(m, folder):
 
 
 def describe(media, minutes=14, claude_max=CLAUDE_MAX):
-    """{id: what was seen} for the videos that could be watched, in the time given."""
+    """{id: what was seen} for the videos that could be watched, in the time given. Earlier ones in the list go first."""
     if not shutil.which("ffmpeg"):
         raise RuntimeError("ffmpeg is not installed here")
     from . import ai
@@ -223,7 +269,9 @@ def describe(media, minutes=14, claude_max=CLAUDE_MAX):
                     out[jobs[j]["id"]] = got
         except cf.TimeoutError:
             print(f"::warning::Watching stopped after {minutes} minutes with {len(out)} of {len(media)} videos done")
+            _FAILS.update({m: GIVE_UP for m in _MODELS})  # threads still at it don't start another try
         pool.shutdown(wait=False, cancel_futures=True)
+    waiting.sort(key=lambda w: media.index(w[0]))
     for m, got, ask in waiting[:claude_max]:
         ok, why = ai.claude_ready()
         if not ok or time.time() > end + 240:

@@ -8,10 +8,13 @@ niche, instead of chasing what is popular. One round a day, inside the intellige
      Instagram themselves say is changing is kept as evidence
   5. every 3 days, turn patterns into Reel ideas (trends_ig.py)
 
-Costs a round: ~17 Instagram calls, ~15 Gemini calls (free) and 1-2 small Claude calls, plus at most
-watch.CLAUDE_MAX more when Gemini is busy. Every step may fail on its own without losing the others.
+Costs a round: ~17 Instagram calls, ~16 Gemini Flash-Lite calls (free) and 1-2 small Claude calls, plus at most
+watch.CLAUDE_MAX more, once a day, when Gemini is busy. A round that could watch less than half of its videos is
+due again after RETRY_HOURS, and the accounts of the missed videos are read first then. Every step may fail on
+its own without losing the others.
 """
 import datetime as dt
+import itertools
 import json
 import os
 
@@ -20,7 +23,8 @@ import learning
 from . import content, panel, patterns, store, watch
 
 ROUND_HOURS, OURS_A_ROUND = 22, 3
-RETRY_HOURS = 4  # when Instagram was limiting us or nothing could be watched
+RETRY_HOURS = 4  # when Instagram was limiting us or most videos could not be watched
+TRIES = 3  # a video that could not be watched this often is left alone
 
 
 def settings():
@@ -35,7 +39,7 @@ def _ago(when):
 
 def due(p=None):
     p = p or store.load(panel.FILE)
-    return _ago(p.get("round_at")) >= settings()["every_hours"] and _ago(p.get("tried_at")) >= RETRY_HOURS
+    return (p.get("short") or _ago(p.get("round_at")) >= settings()["every_hours"]) and _ago(p.get("tried_at")) >= RETRY_HOURS
 
 
 def ask(prompt, check, step):
@@ -43,9 +47,8 @@ def ask(prompt, check, step):
     return ai.ask_json(prompt, step, check)[0]
 
 
-def our_reels(vids, n=OURS_A_ROUND):
-    """Our newest bot Reels nobody has watched yet, with their files (one Instagram call)."""
-    known = {v["id"] for v in vids}
+def our_reels(known, n=OURS_A_ROUND):
+    """Our newest bot Reels nobody has watched yet (known: ids to leave out), with their files (one Instagram call)."""
     recs = store.load(content.FILE).get("posts", {})
     d = learning.graph_get(f"{os.environ['IG_USER_ID']}/media", limit=40,
                            fields="id,caption,media_type,media_product_type,media_url,thumbnail_url,timestamp,permalink")
@@ -107,8 +110,12 @@ def refresh(force=False):
         return ideas()
     s, errors = settings(), []
     vids, known = patterns.prune(patterns.videos()), patterns.load()
-    big = 2 if not vids else 1  # the very first round is twice the size, so there is something to compare
+    # twice the size until there are enough ordinary videos to compare the hits with
+    big = 2 if sum(v["group"] == "ordinary" for v in vids) < patterns.MIN_EACH else 1
     p["tried_at"] = store.iso()
+    read_before = {a: r.get("last_read") for a, r in p["accounts"].items()}
+    missed = p.setdefault("missed", {})  # video id: how often it could not be watched
+    skip = {v["id"] for v in vids} | {i for i, n in missed.items() if n >= TRIES}
     new, found = [], {}
     from . import collect
     if collect.paused_until():
@@ -117,7 +124,7 @@ def refresh(force=False):
         ours = []
         try:
             try:
-                ours = our_reels(vids)
+                ours = our_reels(skip)
             except learning.GraphError as e:
                 errors.append(f"Our own Reels: {e}")
             found, errs = panel.read(p, panel.choose(p, s["accounts"] * big))
@@ -126,20 +133,34 @@ def refresh(force=False):
             errors.append(f"Instagram: {e}")
             if any(b in str(e).lower() for b in collect.BLOCKED):
                 collect.pause(str(e))  # the same 6-hour pause the collector uses, so posting is not affected
-        hits, ordinary = panel.pick(found, {v["id"] for v in vids}, s["hits"] * big, s["ordinary"] * big)
+        hits, ordinary = panel.pick(found, skip, s["hits"] * big, s["ordinary"] * big)
+        # hits and ordinary ones in turn, so there is something to compare even when only a few can be watched
+        todo = [m for three in itertools.zip_longest(hits, ordinary, ours) for m in three if m]
+        backup = _ago(p.get("backup_at")) >= 20  # Claude steps in once a day, not at every retry
         try:
-            seen = watch.describe(hits + ordinary + ours, minutes=14 + 6 * (big - 1))
+            seen = watch.describe(todo, minutes=14 + 6 * (big - 1), claude_max=watch.CLAUDE_MAX if backup else 0)
         except Exception as e:
             errors.append(f"Watching: {e}")
             seen = {}
-        for m in hits + ordinary + ours:
+        if any(d.get("by") == "claude" for d in seen.values()):
+            p["backup_at"] = store.iso()
+        p["short"] = 2 * len(seen) < len(todo)
+        for m in todo:
             m["posted"] = store.iso(panel.posted(m))
-        for h in hits:
+            if m["id"] in seen:
+                missed.pop(m["id"], None)
+            else:
+                if not p["short"]:  # most others worked, so it is this video, not a busy AI
+                    missed[m["id"]] = missed.pop(m["id"], 0) + 1
+                if missed.get(m["id"], 0) < TRIES and m["account"] in p["accounts"]:
+                    p["accounts"][m["account"]]["last_read"] = read_before.get(m["account"])  # its turn comes again
+        p["missed"] = dict(list(missed.items())[-300:])
+        for h in (h for h in hits if h["id"] in seen):
             p["accounts"][h["account"]]["hits"] = p["accounts"][h["account"]].get("hits", 0) + 1
         new = (patterns.add_videos(hits, seen, "hit") + patterns.add_videos(ordinary, seen, "ordinary")
                + patterns.add_videos(ours, seen, "ours"))
         print(f"Creative round: {len(found)} accounts read, {len(hits)} hits and {len(ordinary)} ordinary picked, "
-              f"{len(new)} of {len(hits) + len(ordinary) + len(ours)} watched")
+              f"{len(new)} of {len(todo)} watched")
     pages = []
     if panel.swap_due(p) and _ago(p.get("web_tried_at")) >= 24:
         p["web_tried_at"] = store.iso()

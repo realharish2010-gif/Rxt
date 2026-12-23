@@ -10,7 +10,8 @@ def look_at_camera():
         print("::warning::Camera learning failed:", e)
 
 
-def main(cmd):
+def main(cmd, now=()):
+    """now: rounds that "run" should do even when they are not due yet (trends, scouts)."""
     if cmd == "backfill":
         backfill.run()
         tags.run()
@@ -27,12 +28,12 @@ def main(cmd):
             print("::warning::Viral Trend results failed:", e)
         look_at_camera()
         try:  # once a day by itself; a failure here never loses the analytics above
-            creative.refresh()
+            creative.refresh(force="trends" in now)
         except Exception as e:
             print("::warning::Creative intelligence failed:", e)
             store.mark("trends", False, str(e))
         try:  # once a day: what is going viral anywhere on the internet (discover.py)
-            discover.refresh()
+            discover.refresh(force="scouts" in now)
         except Exception as e:
             print("::warning::Trend scouts failed:", e)
     elif cmd == "due":  # does this run need the video tools? (intel.yml)
@@ -50,7 +51,7 @@ def main(cmd):
         analyze.run()
         learn.run(weekly=True)
     else:
-        raise SystemExit(__doc__ or "usage: python -m intel backfill|run|analyse|trends|scouts|due|report")
+        raise SystemExit(__doc__ or "usage: python -m intel backfill|run [trends] [scouts]|analyse|trends|scouts|due|report")
 
 
-main(sys.argv[1] if len(sys.argv) > 1 else "run")
+main(sys.argv[1] if len(sys.argv) > 1 else "run", sys.argv[2:])

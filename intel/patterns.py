@@ -34,6 +34,7 @@ COVER_WEIGHT = 0.5
 MEASURED = ["duration", "shot_s", "first_cut", "motion", "opening_motion", "brightness", "colour"]
 STAGE_POINTS = {"emerging": 1.5, "accelerating": 2, "mainstream": 0.5, "watching": 0, "saturated": -2, "declining": -2}
 BATCH = 12
+MIN_EACH = 8  # hits and ordinary videos needed before the two are compared
 
 
 def slug(name):
@@ -166,7 +167,7 @@ def _weight(v):
 
 def lift(h, H, o, O):
     """(share in hits / share in ordinary, low end of its 80% range). None while there is too little to compare."""
-    if O < 8 or H < 8 or h + o < 3:
+    if O < MIN_EACH or H < MIN_EACH or h + o < 3:
         return None, None
     a, b = (h + .5) / (H + 1), (o + .5) / (O + 1)
     se = math.sqrt(max(0, 1 / (h + .5) - 1 / (H + 1)) + max(0, 1 / (o + .5) - 1 / (O + 1)))
