@@ -140,6 +140,17 @@ def instagram_paused_until():
         return None
 
 
+USAGE = {}  # {"pct": how much of Instagram's hourly allowance is used}, read from its latest answer
+
+
+def note_usage(headers):
+    try:
+        u = json.loads(headers.get("x-app-usage") or "{}")
+        USAGE["pct"] = max([u.get(k) or 0 for k in ("call_count", "total_cputime", "total_time")])
+    except Exception:  # only a hint: never in the way of the answer itself
+        pass
+
+
 def graph_get(path, **params):
     # Harish (2026-12-19, fix 9): the pause used to protect only intel; Learn, the view tracking and
     # the competitor research kept calling Instagram while it was limiting the account
@@ -149,6 +160,7 @@ def graph_get(path, **params):
                           "paused": True})
     params["access_token"] = os.environ["IG_TOKEN"]
     r = requests.get(f"{GRAPH}/{path}", params=params, timeout=30)
+    note_usage(getattr(r, "headers", None) or {})
     try:
         data = r.json()
     except ValueError:

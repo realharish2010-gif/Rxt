@@ -17,7 +17,7 @@ on:
   workflow_dispatch:
     inputs:
       trends:
-        description: "Also redo the Instagram trend research now (normally every 3 days)"
+        description: "Also do a creative round now: watch new videos and write Reel ideas (normally once a day)"
         type: boolean
         default: false
       scouts:
@@ -60,16 +60,22 @@ jobs:
         if: steps.gate.outputs.skip != 'true'
         with:
           python-version: "3.12"
-      - run: pip install -q requests google-genai
+      - run: pip install -q requests google-genai numpy pillow
         if: steps.gate.outputs.skip != 'true'
-      - name: Claude Code (trend research and Reel ideas; Gemini is the backup)
+      - name: Claude Code (sorts creative patterns, web research, Reel ideas; Gemini is the backup)
         if: steps.gate.outputs.skip != 'true'
         run: npm install -g --no-audit --no-fund @anthropic-ai/claude-code || echo "::warning::Claude Code install failed; Gemini does the research"
+      - name: Video tools (only when today's creative round is due)
+        if: steps.gate.outputs.skip != 'true'
+        run: |
+          if [ "${{ inputs.trends }}" = "true" ] || [ "$(python -m intel due | tail -1)" = "true" ]; then
+            command -v ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg) || echo "::warning::ffmpeg could not be installed; no videos are watched this time"
+          fi
       - name: Collect, tag and analyse
         if: steps.gate.outputs.skip != 'true'
         run: |
           python -m intel run
-          if [ "${{ inputs.trends }}" = "true" ]; then python -m intel trends || echo "::warning::Trend research failed"; fi
+          if [ "${{ inputs.trends }}" = "true" ]; then python -m intel trends || echo "::warning::Creative round failed"; fi
           if [ "${{ inputs.scouts }}" = "true" ]; then python -m intel scouts || echo "::warning::Trend scouts failed"; fi
         env:
           # same subscription login as the Reels; its use counts toward the weekly Reel budget

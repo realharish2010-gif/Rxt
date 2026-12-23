@@ -1,6 +1,6 @@
 import sys
 
-from . import analyze, backfill, collect, discover, learn, tags, trends_ig
+from . import analyze, backfill, collect, creative, discover, learn, store, tags
 
 
 def main(cmd):
@@ -14,26 +14,29 @@ def main(cmd):
         tags.run()
         analyze.run()
         learn.run()
-        try:  # every 3 days by itself; a failure here never loses the analytics above
-            trends_ig.refresh()
+        try:  # once a day by itself; a failure here never loses the analytics above
+            creative.refresh()
         except Exception as e:
-            print("::warning::Trend research failed:", e)
+            print("::warning::Creative intelligence failed:", e)
+            store.mark("trends", False, str(e))
         try:  # once a day: what is going viral anywhere on the internet (discover.py)
             discover.refresh()
         except Exception as e:
             print("::warning::Trend scouts failed:", e)
+    elif cmd == "due":  # does this run need the video tools? (intel.yml)
+        print("true" if creative.due() else "false")
     elif cmd in ("analyse", "analyze"):
         analyze.run()
         learn.run()
     elif cmd == "trends":
-        trends_ig.refresh(force=True)
+        creative.refresh(force=True)
     elif cmd == "scouts":
         discover.refresh(force=True)
     elif cmd == "report":
         analyze.run()
         learn.run(weekly=True)
     else:
-        raise SystemExit(__doc__ or "usage: python -m intel backfill|run|analyse")
+        raise SystemExit(__doc__ or "usage: python -m intel backfill|run|analyse|trends|scouts|due|report")
 
 
 main(sys.argv[1] if len(sys.argv) > 1 else "run")

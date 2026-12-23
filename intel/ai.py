@@ -6,14 +6,16 @@ the backup: when Claude isn't set up, fails, or the week's Claude budget (config
 reels.claude_weekly_budget_usd, shared with the Reels) is spent. Tagging every new post stays on
 Gemini: it runs every 4 hours and is simple sorting, not worth the subscription.
 
-Claude here gets NO file or shell access: it runs in an empty temp folder, with only the web tools
-when a step needs them, and its answer is plain JSON that the code checks before using.
+Claude here gets NO shell access and no file of ours: it runs in an empty temp folder, with only the web
+tools when a step needs them (or, for watching a video, the pictures put in that folder), and its answer
+is plain JSON that the code checks before using.
 Costs are logged in analytics/intel/claude_usage.json and count toward the same weekly budget as
 the Reels (reels3d.week_spend reads both files).
 """
 import datetime as dt
 import json
 import os
+import pathlib
 import re
 import shutil
 import subprocess
@@ -95,17 +97,21 @@ def _log(res, seconds, step):
         store.save(USAGE, log)
 
 
-def claude_json(prompt, step, web=False, check=None):
-    """Ask Claude for JSON. Returns the parsed value, or raises so the caller can fall back."""
+def claude_json(prompt, step, web=False, check=None, pictures=None):
+    """Ask Claude for JSON. Returns the parsed value, or raises so the caller can fall back.
+    pictures: {file name: bytes} put in its empty folder; it may read those and nothing else."""
     s = settings()
     tools = "WebSearch,WebFetch" if web else ""
     cmd = ["claude", "-p", prompt + "\n\nAnswer with ONLY the JSON, no other text.", "--output-format", "json",
-           "--max-turns", str(s["max_turns"] if web else 3), "--model", s["model"]]
+           "--max-turns", str(s["max_turns"] if web else 3 + 2 * len(pictures or {})), "--model", s["model"]]
+    tools = "Read(./**)" if pictures else tools
     cmd += ["--allowedTools", tools] if tools else []
-    cmd += ["--disallowedTools", "Bash,Read,Write,Edit,Glob,Grep,NotebookEdit,Task"]
+    cmd += ["--disallowedTools", "Bash,Write,Edit,Glob,Grep,NotebookEdit,Task" + ("" if pictures else ",Read")]
     env = {k: v for k, v in os.environ.items() if k not in ("GH_TOKEN", "GITHUB_TOKEN", "IG_TOKEN", "GEMINI_API_KEY")}
     t0 = time.time()
     with tempfile.TemporaryDirectory() as empty:  # nothing of the repo in reach
+        for name, data in (pictures or {}).items():
+            (pathlib.Path(empty) / name).write_bytes(data)
         r = subprocess.run(cmd, cwd=empty, capture_output=True, text=True, env=env, timeout=s["minutes"] * 60)
     try:
         res = json.loads(r.stdout)
