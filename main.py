@@ -617,8 +617,8 @@ def make_reel(history, chosen, why, slot, post_time, local, opportunity=None, sp
         # Harish (2026-12-23): every Reel opens on a real viral hook, found anywhere on the internet by the
         # trend scouts, whatever genre the trend comes from (intel/discover.py)
         from intel import discover, hooks
-        offered = [t for t in [discover.get((opportunity or {}).get("viral_trend"))] if t]
-        if not opportunity:  # a hand-picked card on the Trends page is built on its own trend or format only
+        offered = chosen.get("viral") or [t for t in [discover.get((opportunity or {}).get("viral_trend"))] if t]
+        if not (opportunity or offered):  # a hand-picked card on the Trends page is built on its own trend or format only
             offered = discover.for_reel(seen, spare=spare)
         chosen["viral"] = offered
         print("Viral trends offered:", ", ".join(t["id"] for t in offered) or "none live")

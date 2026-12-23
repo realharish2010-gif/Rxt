@@ -93,6 +93,10 @@ class RoundTest(Base):
 
 
 class PickTest(Base):
+    def test_ranked_as_it_is(self):
+        put(trend("story", score=9, makeable=1), trend("remake", score=2, makeable=10, momentum=9))
+        self.assertEqual([discover.for_reel([], direct=d)[0]["id"] for d in (False, True)], ["story", "remake"])
+
     def test_words_must_stay(self):
         t = {"element": "phrase", "template": "In this town, ___ except me"}
         self.assertTrue(discover.keeps(t, "In this town, nobody pays rent except me"))

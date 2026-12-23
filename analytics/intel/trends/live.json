@@ -36,7 +36,7 @@
      "date": "2026-11-13",
      "claim": "The first video passed 36 million views in six days",
      "scout": "first-look",
-     "found": "2026-12-23T11:47:14+00:00"
+     "found": "2026-12-23T11:47:54+00:00"
     },
     {
      "url": "https://virlo.ai/trends/in-this-town-everybodys-easy-except-me-and",
@@ -44,7 +44,7 @@
      "date": "2026-12-22",
      "claim": "A new 'except me and my bros' version: 229 creators in 7 days, 0 the week before; busiest day 18 December",
      "scout": "first-look",
-     "found": "2026-12-23T11:47:14+00:00"
+     "found": "2026-12-23T11:47:54+00:00"
     },
     {
      "url": "https://newengen.com/insights/tiktok-trends/",
@@ -52,11 +52,11 @@
      "date": "2026-12-18",
      "claim": "'in this town, nobody is locked in except me' with the huss chant",
      "scout": "first-look",
-     "found": "2026-12-23T11:47:14+00:00"
+     "found": "2026-12-23T11:47:54+00:00"
     }
    ],
    "status": "live",
-   "first_seen": "2026-12-23T11:47:14+00:00",
+   "first_seen": "2026-12-23T11:47:54+00:00",
    "adaptations": [
     {
      "genre": "relatable-skit",
@@ -99,7 +99,7 @@
      ]
     }
    ],
-   "last_checked": "2026-12-23T11:47:14+00:00",
+   "last_checked": "2026-12-23T11:47:54+00:00",
    "reason": null,
    "why": "Everyone feels like the only one doing the right thing",
    "recognised_by": "'In this town' and 'except me'",
@@ -110,8 +110,9 @@
    "hook_strength": 9.0,
    "audience": 7.0,
    "brand": 9.0,
+   "makeable": 9.0,
    "confidence": "high",
-   "expires": "2027-01-04T11:47:14+00:00",
+   "expires": "2027-01-04T11:47:54+00:00",
    "act": "this week",
    "score": 8.1
   },
@@ -147,11 +148,11 @@
      "date": "2026-12-18",
      "claim": "Listed for the week of 18 December: 'People who ___ are ___ according to a study I just made up'",
      "scout": "first-look",
-     "found": "2026-12-23T11:47:14+00:00"
+     "found": "2026-12-23T11:47:54+00:00"
     }
    ],
    "status": "live",
-   "first_seen": "2026-12-23T11:47:14+00:00",
+   "first_seen": "2026-12-23T11:47:54+00:00",
    "adaptations": [
     {
      "genre": "roast-my-spending",
@@ -181,7 +182,7 @@
      ]
     }
    ],
-   "last_checked": "2026-12-23T11:47:14+00:00",
+   "last_checked": "2026-12-23T11:47:54+00:00",
    "reason": null,
    "why": "An easy way to tease a friend",
    "recognised_by": "'according to a study I just made up'",
@@ -192,8 +193,9 @@
    "hook_strength": 8.0,
    "audience": 8.0,
    "brand": 8.0,
+   "makeable": 9.0,
    "confidence": "low",
-   "expires": "2027-01-17T11:47:14+00:00",
+   "expires": "2027-01-17T11:47:54+00:00",
    "act": "no hurry",
    "score": 6.6
   },
@@ -230,7 +232,7 @@
      "date": "2026-12-18",
      "claim": "On-screen text: 'when my brother tries to act nonchalant but there was a time'",
      "scout": "first-look",
-     "found": "2026-12-23T11:47:14+00:00"
+     "found": "2026-12-23T11:47:54+00:00"
     },
     {
      "url": "https://trendzip.co/tiktok-trend-report/whats-trending-on-tiktok-this-week-the-december-4-creator-briefing/",
@@ -238,11 +240,11 @@
      "date": "2026-12-04",
      "claim": "Open on playing it cool, cut to old footage of going all in",
      "scout": "first-look",
-     "found": "2026-12-23T11:47:14+00:00"
+     "found": "2026-12-23T11:47:54+00:00"
     }
    ],
    "status": "live",
-   "first_seen": "2026-12-23T11:47:14+00:00",
+   "first_seen": "2026-12-23T11:47:54+00:00",
    "adaptations": [
     {
      "genre": "time-traveller",
@@ -271,7 +273,7 @@
      ]
     }
    ],
-   "last_checked": "2026-12-23T11:47:14+00:00",
+   "last_checked": "2026-12-23T11:47:54+00:00",
    "reason": null,
    "why": "Catching someone's embarrassing past",
    "recognised_by": "'tries to act nonchalant but there was a time', then the old clip",
@@ -282,8 +284,9 @@
    "hook_strength": 7.0,
    "audience": 7.0,
    "brand": 9.0,
+   "makeable": 9.0,
    "confidence": "medium",
-   "expires": "2027-01-06T11:47:14+00:00",
+   "expires": "2027-01-06T11:47:54+00:00",
    "act": "this week",
    "score": 6.8
   },
@@ -321,7 +324,7 @@
      "date": "2026-12-08",
      "claim": "Used for every problem 'from dark circles to empty answer sheets'",
      "scout": "first-look",
-     "found": "2026-12-23T11:47:14+00:00"
+     "found": "2026-12-23T11:47:54+00:00"
     },
     {
      "url": "https://www.boldsky.com/videos/who-is-arif-bhai-the-viral-grout-bhar-denge-meme-king-taking-over-the-internet-127390.html",
@@ -329,11 +332,11 @@
      "date": null,
      "claim": "A profile of the man behind the viral line",
      "scout": "first-look",
-     "found": "2026-12-23T11:47:14+00:00"
+     "found": "2026-12-23T11:47:54+00:00"
     }
    ],
    "status": "live",
-   "first_seen": "2026-12-23T11:47:14+00:00",
+   "first_seen": "2026-12-23T11:47:54+00:00",
    "adaptations": [
     {
      "genre": "trailer-parody",
@@ -364,7 +367,7 @@
      ]
     }
    ],
-   "last_checked": "2026-12-23T11:47:14+00:00",
+   "last_checked": "2026-12-23T11:47:54+00:00",
    "reason": null,
    "why": "A useless fix said with total confidence",
    "recognised_by": "the words 'grout bhar denge', said dead calm",
@@ -375,12 +378,13 @@
    "hook_strength": 7.0,
    "audience": 9.0,
    "brand": 8.0,
+   "makeable": 8.0,
    "confidence": "medium",
-   "expires": "2027-01-12T11:47:14+00:00",
+   "expires": "2027-01-12T11:47:54+00:00",
    "act": "no hurry",
    "score": 6.6
   }
  },
  "note": "First trends found and checked by hand on 2026-12-23, before the scouts' first round",
- "updated": "2026-12-23T11:47:14+00:00"
+ "updated": "2026-12-23T11:47:54+00:00"
 }
