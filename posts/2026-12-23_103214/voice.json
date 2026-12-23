@@ -1,0 +1,60 @@
+{
+ "voice": "en-US-AndrewMultilingualNeural",
+ "duration": 24.8,
+ "lines": [
+  {
+   "t": 0.15,
+   "say": "My landlord returned what?",
+   "seconds": 1.18,
+   "ends": 1.33
+  },
+  {
+   "t": 2.3,
+   "say": "Moving out. He has my thirty thousand deposit.",
+   "seconds": 2.53,
+   "ends": 4.83
+  },
+  {
+   "t": 5.15,
+   "say": "Myth: it's gone forever.",
+   "seconds": 1.49,
+   "ends": 6.64
+  },
+  {
+   "t": 6.95,
+   "say": "Fact: he saved move-in photos.",
+   "seconds": 2.08,
+   "ends": 9.03
+  },
+  {
+   "t": 9.3,
+   "say": "That crack was already there. Green flag.",
+   "seconds": 2.43,
+   "ends": 11.73
+  },
+  {
+   "t": 11.9,
+   "say": "He cuts two thousand? Cheating? Myth.",
+   "seconds": 2.62,
+   "ends": 14.52
+  },
+  {
+   "t": 14.8,
+   "say": "Nine hundred, the window I broke. Eleven hundred, my power bill.",
+   "seconds": 3.55,
+   "ends": 18.35
+  },
+  {
+   "t": 18.5,
+   "say": "Fair. Twenty-eight thousand, back!",
+   "seconds": 2.01,
+   "ends": 20.51
+  },
+  {
+   "t": 21.1,
+   "say": "Green flag: please protect this landlord like a rare bird.",
+   "seconds": 3.26,
+   "ends": 24.36
+  }
+ ]
+}

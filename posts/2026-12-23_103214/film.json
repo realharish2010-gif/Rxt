@@ -1,0 +1,344 @@
+{
+ "style": "retro-tv",
+ "duration": 24.8,
+ "places": {
+  "flat": {
+   "seconds": 5.1,
+   "objects": 259,
+   "build_s": 1.6
+  },
+  "stage": {
+   "seconds": 11.03,
+   "objects": 877,
+   "build_s": 3.8
+  },
+  "suite": {
+   "seconds": 4.93,
+   "objects": 231,
+   "build_s": 3.9
+  },
+  "nature": {
+   "seconds": 3.73,
+   "objects": 407,
+   "build_s": 6.0
+  }
+ },
+ "shots": [
+  {
+   "t0": 0.0,
+   "t1": 2.35,
+   "place": "flat",
+   "size": "medium",
+   "angle": "eye",
+   "move": "dolly_in",
+   "into": "cut",
+   "open": "rush",
+   "lens": 40,
+   "fstop": 16.0,
+   "note": "hook: who, where, the envelope"
+  },
+  {
+   "t0": 2.35,
+   "t1": 5.1,
+   "place": "flat",
+   "size": "wide",
+   "angle": "high",
+   "move": "crane_down",
+   "into": "cut",
+   "open": null,
+   "lens": 36,
+   "fstop": 22.9,
+   "note": "the whole set: crack, broken window, boxes, deposit"
+  },
+  {
+   "t0": 5.1,
+   "t1": 7.05,
+   "place": "stage",
+   "size": "medium",
+   "angle": "low",
+   "move": "dolly_in",
+   "into": "blend",
+   "open": null,
+   "lens": 40,
+   "fstop": 16.0,
+   "note": "myth 1: gone forever"
+  },
+  {
+   "t0": 7.05,
+   "t1": 9.4,
+   "place": "suite",
+   "size": "full",
+   "angle": "eye",
+   "move": "truck_right",
+   "into": "blend",
+   "open": null,
+   "lens": 36,
+   "fstop": 20.0,
+   "note": "fact: the move-in photo"
+  },
+  {
+   "t0": 9.4,
+   "t1": 10.95,
+   "place": "suite",
+   "size": "close",
+   "angle": "eye",
+   "move": "dolly_in",
+   "into": "cut",
+   "open": null,
+   "lens": 33,
+   "fstop": 11.4,
+   "note": "the crack was there on day one"
+  },
+  {
+   "t0": 10.95,
+   "t1": 12.0,
+   "place": "suite",
+   "size": "medium",
+   "angle": "eye",
+   "move": "pedestal_up",
+   "into": "cut",
+   "open": null,
+   "lens": 45,
+   "fstop": 16.0,
+   "note": "green flag: Buddy jumps"
+  },
+  {
+   "t0": 12.0,
+   "t1": 13.35,
+   "place": "stage",
+   "size": "full",
+   "angle": "eye",
+   "move": "truck_right",
+   "into": "whip",
+   "open": null,
+   "lens": 40,
+   "fstop": 20.0,
+   "note": "re-hook: he cuts money"
+  },
+  {
+   "t0": 13.35,
+   "t1": 14.95,
+   "place": "stage",
+   "size": "close",
+   "angle": "low",
+   "move": "dolly_in",
+   "into": "smash",
+   "open": null,
+   "lens": 60,
+   "fstop": 11.4,
+   "note": "cheating?"
+  },
+  {
+   "t0": 14.95,
+   "t1": 16.65,
+   "place": "stage",
+   "size": "medium",
+   "angle": "eye",
+   "move": "arc_left",
+   "into": "cut",
+   "open": null,
+   "lens": 40,
+   "fstop": 16.0,
+   "note": "exhibit: the window"
+  },
+  {
+   "t0": 16.65,
+   "t1": 18.65,
+   "place": "stage",
+   "size": "ecu",
+   "angle": "eye",
+   "move": "arc_right",
+   "into": "cut",
+   "open": null,
+   "lens": 39,
+   "fstop": 8.0,
+   "note": "exhibit: the power bill"
+  },
+  {
+   "t0": 18.65,
+   "t1": 21.05,
+   "place": "stage",
+   "size": "full",
+   "angle": "low",
+   "move": "crane_up",
+   "into": "smash",
+   "open": null,
+   "lens": 38,
+   "fstop": 20.0,
+   "note": "green: the money comes back"
+  },
+  {
+   "t0": 21.05,
+   "t1": 24.8,
+   "place": "nature",
+   "size": "full",
+   "angle": "eye",
+   "move": "dolly_out",
+   "into": "dip",
+   "open": null,
+   "lens": 39,
+   "fstop": 20.0,
+   "note": "punchline: the rare bird"
+  }
+ ],
+ "hook": [
+  0.0,
+  0.53,
+  1.0
+ ],
+ "set": [
+  {
+   "t0": 0.0,
+   "place": "flat",
+   "size": "medium",
+   "score": 0.73,
+   "dressed": 0.46,
+   "textured": 0.54,
+   "bare": 0.0,
+   "void": 0.0,
+   "layers": 2,
+   "subject_hidden": 0.0
+  },
+  {
+   "t0": 2.35,
+   "place": "flat",
+   "size": "wide",
+   "score": 0.7,
+   "dressed": 0.4,
+   "textured": 0.6,
+   "bare": 0.0,
+   "void": 0.0,
+   "layers": 1,
+   "subject_hidden": 0.0
+  },
+  {
+   "t0": 5.1,
+   "place": "stage",
+   "size": "medium",
+   "score": 0.65,
+   "dressed": 0.5,
+   "textured": 0.31,
+   "bare": 0.19,
+   "void": 0.0,
+   "layers": 2,
+   "subject_hidden": 0.0
+  },
+  {
+   "t0": 7.05,
+   "place": "suite",
+   "size": "full",
+   "score": 0.64,
+   "dressed": 0.4,
+   "textured": 0.48,
+   "bare": 0.12,
+   "void": 0.0,
+   "layers": 2,
+   "subject_hidden": 0.0
+  },
+  {
+   "t0": 9.4,
+   "place": "suite",
+   "size": "close",
+   "score": 0.53,
+   "dressed": 0.26,
+   "textured": 0.53,
+   "bare": 0.21,
+   "void": 0.0,
+   "layers": 2,
+   "subject_hidden": null
+  },
+  {
+   "t0": 10.95,
+   "place": "suite",
+   "size": "medium",
+   "score": 0.69,
+   "dressed": 0.4,
+   "textured": 0.57,
+   "bare": 0.03,
+   "void": 0.0,
+   "layers": 2,
+   "subject_hidden": 0.0
+  },
+  {
+   "t0": 12.0,
+   "place": "stage",
+   "size": "full",
+   "score": 0.71,
+   "dressed": 0.53,
+   "textured": 0.35,
+   "bare": 0.12,
+   "void": 0.0,
+   "layers": 1,
+   "subject_hidden": 0.0
+  },
+  {
+   "t0": 13.35,
+   "place": "stage",
+   "size": "close",
+   "score": 0.79,
+   "dressed": 0.79,
+   "textured": 0.0,
+   "bare": 0.21,
+   "void": 0.0,
+   "layers": 2,
+   "subject_hidden": 0.0
+  },
+  {
+   "t0": 14.95,
+   "place": "stage",
+   "size": "medium",
+   "score": 0.75,
+   "dressed": 0.65,
+   "textured": 0.2,
+   "bare": 0.15,
+   "void": 0.0,
+   "layers": 2,
+   "subject_hidden": null
+  },
+  {
+   "t0": 16.65,
+   "place": "stage",
+   "size": "ecu",
+   "score": 0.77,
+   "dressed": 0.64,
+   "textured": 0.25,
+   "bare": 0.11,
+   "void": 0.0,
+   "layers": 2,
+   "subject_hidden": null
+  },
+  {
+   "t0": 18.65,
+   "place": "stage",
+   "size": "full",
+   "score": 0.7,
+   "dressed": 0.56,
+   "textured": 0.29,
+   "bare": 0.15,
+   "void": 0.0,
+   "layers": 1,
+   "subject_hidden": 0.0
+  },
+  {
+   "t0": 21.05,
+   "place": "nature",
+   "size": "full",
+   "score": 0.59,
+   "dressed": 0.57,
+   "textured": 0.04,
+   "bare": 0.39,
+   "void": 0.0,
+   "layers": 1,
+   "subject_hidden": 0.0
+  }
+ ],
+ "check": "PASS",
+ "problems": [],
+ "notes": [
+  "flat set in the wide shot at 2.35s ('flat'): its dressing sits in one depth layer; add a foreground piece near the lens or detail far behind the subject",
+  "flat set in the full shot at 12.0s ('stage'): its dressing sits in one depth layer; add a foreground piece near the lens or detail far behind the subject",
+  "flat set in the full shot at 18.65s ('stage'): its dressing sits in one depth layer; add a foreground piece near the lens or detail far behind the subject",
+  "flat set in the full shot at 21.05s ('nature'): its dressing sits in one depth layer; add a foreground piece near the lens or detail far behind the subject",
+  "the last shot is not in the first place: a loop ending (last shot matching the first) helps rewatches"
+ ]
+}

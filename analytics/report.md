@@ -1,8 +1,6 @@
 # What works on Instagram
 
-Updated 2026-12-23 09:08 UTC. Each post is measured once, 3 days after it goes out. Score = 1x reach + 5x shares + 3x saved + 2x comments + 1x likes; "vs typical" compares it to the median of the last 30 measured posts.
-
-> **Warning:** Instagram refused the insights request. The IG_TOKEN needs the instagram_manage_insights permission (and must not be expired). Instagram said: Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.
+Updated 2026-12-23 10:31 UTC. Each post is measured once, 3 days after it goes out. Score = 1x reach + 5x shares + 3x saved + 2x comments + 1x likes; "vs typical" compares it to the median of the last 30 measured posts.
 
 Measured posts: **3** (the bot starts leaning on results at 5; until then it rotates through every option to collect data)
 

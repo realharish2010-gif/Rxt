@@ -189,7 +189,25 @@
    "turns": 1,
    "seconds": 3,
    "error": null
+  },
+  {
+   "at": "2026-12-23T10:32:12+00:00",
+   "step": "hooks",
+   "model": "sonnet",
+   "cost_usd": 0.043,
+   "turns": 1,
+   "seconds": 13,
+   "error": null
+  },
+  {
+   "at": "2026-12-23T10:32:14+00:00",
+   "step": "hook-judge",
+   "model": "sonnet",
+   "cost_usd": 0.028,
+   "turns": 1,
+   "seconds": 1,
+   "error": null
   }
  ],
- "updated": "2026-12-23T02:52:53+00:00"
+ "updated": "2026-12-23T10:32:14+00:00"
 }

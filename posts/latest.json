@@ -1,24 +1,25 @@
 {
   "day": "2026-12-23",
-  "folder": "2026-12-23_025253",
-  "topic": "Looking rich vs being rich: a broke man is mistaken for a donor for one night",
+  "folder": "2026-12-23_103214",
+  "topic": "Red flag, green flag: a landlord's deposit habits at move-out (move-in photos, a listed deduction, the rest returned)",
   "template": "reel",
   "content_type": "worked example with numbers",
   "hook_style": null,
   "topic_area": null,
   "angle": "educational",
   "format": "reel",
-  "hook": "He answered to the wrong name. Once.",
+  "hook": "MY LANDLORD RETURNED WHAT?",
   "local_day": "2026-12-23",
-  "reel_genre": "rich-for-a-night",
-  "reel_length": "short",
-  "hook_mark": 68.0,
-  "reel_visual_style": "coin-city",
+  "reel_genre": "red-flag-green-flag",
+  "reel_length": "long",
+  "hook_mark": 71.0,
+  "reel_visual_style": "retro-tv",
+  "reel_style_by": "genre",
   "reel_engine": "blender",
   "reel_director": "claude",
-  "reel_format": "Rich for a night comedy of errors that ends on a confess-or-run debate",
-  "slot": "midday",
-  "post_time": "13:00",
+  "reel_format": "Red flag, green flag myth vs fact round on a 90s TV show: a tenant's two landlord myths, each answered by a fact and a big red or green reveal",
+  "slot": "evening",
+  "post_time": "21:00",
   "plan_reasons": {
     "angle": "educational until there is data on the other types",
     "content_type": "testing (least tried)",
@@ -26,33 +27,27 @@
     "topic_area": "testing (least tried)",
     "template": "testing (rotation)",
     "format": "chosen by hand",
-    "style": "3D Coin City \u00b7 Realistic (chosen on New post)",
-    "idea": "Claude invents a new Reel in the genre 'Rich for a night' (chosen on New post)"
+    "style": "Retro 90s TV · Realistic (the style set for this genre)",
+    "idea": "Claude invents a new Reel in the genre 'Red flag, green flag' (chosen on New post)"
   },
-  "caption": "He is one word away from keeping the whole night. Would you confess, or run?\nSend this to the friend who says 'haan' before hearing the question.\nFollow RXT for better financial health\n#moneylessons #financialhealth #relatable #desifinance #rxt\n\nEducational content only. This is not personalised financial advice.",
-  "cover_ms": 1800,
+  "caption": "Has Buddy found the rarest landlord ever, or does yours do this too? 🐦\nSend this to the flatmate who already says the deposit is gone.\n₹30,000 flat deposit, minus ₹900 for a broken window and ₹1,100 for Buddy's power bill: ₹28,000 back. A made-up example. What money red flag have you seen at move-out?\nFollow RXT for better financial health\n#RXT #FinancialHealth #RedFlagGreenFlag #RentDeposit #MoneyHabits\n\nEducational content only. This is not personalised financial advice.",
+  "cover_ms": 1400,
   "render": {
-    "duration": 16.0,
-    "music": "Breathtaker (breathtaker, claude, from 0:18.5) + voice (8 lines)",
-    "cover_ms": 1800,
-    "seed": 442005443,
-    "events": 20,
+    "duration": 24.8,
+    "music": "Pretty Chill (pretty-chill, claude, from 0:40.3) + voice (9 lines)",
+    "cover_ms": 1400,
+    "seed": 987481623,
+    "events": 33,
     "engine": "blender",
-    "style": "coin-city",
+    "style": "retro-tv",
     "director": "claude",
     "model": "sonnet"
   },
   "quality": {
     "director": "claude",
-    "format": "Rich for a night comedy of errors that ends on a confess-or-run debate",
+    "format": "Red flag, green flag myth vs fact round on a 90s TV show: a tenant's two landlord myths, each answered by a fact and a big red or green reveal",
     "model": "sonnet"
   },
-  "run_id": "51231956474",
-  "posted": true,
-  "ai_label": true,
-  "crossposts": {
-    "facebook": {
-      "id": "1723090449420403"
-    }
-  }
+  "run_id": "51309892497",
+  "posted": false
 }
