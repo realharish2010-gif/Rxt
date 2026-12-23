@@ -210,6 +210,7 @@ jobs:
         run: |
           git config user.name "carousel-bot"
           git config user.email "carousel-bot@users.noreply.github.com"
+          git config merge.posts.driver "python merge_posts.py %O %A %B %P"  # "Mark as posted" pressed meanwhile
           git config --local http.https://github.com/.extraheader "AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
