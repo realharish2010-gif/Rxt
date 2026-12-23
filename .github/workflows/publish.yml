@@ -64,6 +64,7 @@ jobs:
         run: |
           git config user.name "carousel-bot"
           git config user.email "carousel-bot@users.noreply.github.com"
+          git config merge.posts.driver "python merge_posts.py %O %A %B %P"  # "Mark as posted" pressed meanwhile
           git add -A
           git commit -m "Mark posted" || true
           # must land, or the next calendar run would post this slot again
