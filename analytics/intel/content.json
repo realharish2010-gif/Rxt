@@ -1221,7 +1221,8 @@
     "topic_cluster": "credit",
     "objective": "educate"
    },
-   "tags_by": "gemini"
+   "tags_by": "gemini",
+   "by_hand": null
   },
   "18082291937765050": {
    "topic": "Red flag, green flag: a first date's money moves (checking prices, paying a date bill with grocery money, saying yes to a split)",
@@ -1358,8 +1359,7 @@
     "topic_cluster": "family and social money",
     "objective": "entertain"
    },
-   "tags_by": "gemini",
-   "by_hand": null
+   "tags_by": "gemini"
   },
   "18363263683170823": {
    "media_id": "18363263683170823",
@@ -1502,8 +1502,7 @@
     "topic_cluster": "spending habits",
     "objective": "educate"
    },
-   "tags_by": "gemini",
-   "by_hand": null
+   "tags_by": "gemini"
   },
   "17921816763470955": {
    "topic": "Starting early vs starting late: 10 early years of ₹3,000 a month beside 25 later years of the same ₹3,000 a month",
@@ -1643,8 +1642,7 @@
     "topic_cluster": "investing and compounding",
     "objective": "educate"
    },
-   "tags_by": "gemini",
-   "by_hand": null
+   "tags_by": "gemini"
   },
   "17963280165018177": {
    "media_id": "17963280165018177",
@@ -1800,7 +1798,8 @@
     "topic_cluster": "emergency fund",
     "objective": "entertain"
    },
-   "tags_by": "gemini"
+   "tags_by": "gemini",
+   "by_hand": null
   },
   "18459718135126641": {
    "topic": "Automating small savings habits and plain-language guidance",
@@ -1835,10 +1834,7 @@
     "topic_cluster": "saving",
     "objective": "educate"
    },
-   "tags_by": "gemini",
-   "by_hand": null,
-   "genre": null,
-   "style": null
+   "tags_by": "gemini"
   },
   "18029233541715423": {
    "topic": "A 2 AM shopping cart cooling off in the fridge",
@@ -1958,7 +1954,8 @@
     "topic_cluster": "spending habits",
     "objective": "entertain"
    },
-   "tags_by": "gemini"
+   "tags_by": "gemini",
+   "by_hand": null
   },
   "18123626627598390": {
    "topic": "Looking rich vs being rich: a broke man is mistaken for a donor for one night",
@@ -2092,8 +2089,31 @@
     "topic_cluster": "family and social money",
     "objective": "entertain"
    },
+   "tags_by": "gemini",
+   "by_hand": null
+  },
+  "18182106889452278": {
+   "media_id": "18182106889452278",
+   "source": "instagram app",
+   "record": "partial",
+   "format": "reel",
+   "caption": "We spend most of our lives working to earn money. But have we ever stopped to think about what we're earning it for?\n\nIs it to:\n❤️ Spend quality time with family?\n✈️ Travel and explore new places?\n📚 Learn something new?\n🌱 Enjoy experiences that make life meaningful?\n\nMoney is important. But the time, freedom and experiences it helps us create are equally valuable.\n\nDon't let earning money become the only purpose of life. Make sure your financial decisions support the life you want to live.\n\nDon't Just Earn Money. Make Time for Life.\n\nGet your FREE Financial Health Check-up with RxT.\n\n🌐 www.RxT.app\n📲 WhatsApp: 99623 40067\n\n#FinancialWellness #WorkLifeBalance #MoneyAndLife #FinancialPlanning #LifeGoals #FinancialHealth #RxT",
+   "cta": "🌱 Enjoy experiences that make life meaningful?",
+   "cta_from": "caption",
+   "hook": "We spend most of our lives working to earn money. But have we ever stopped to think about what we're earning it for?",
+   "hook_from": "caption",
+   "permalink": "https://www.instagram.com/reel/DhSeIdJFDsQ/",
+   "posted_at": "2026-12-23T11:00:45+00:00",
+   "tag_answers": 1,
+   "tags": {
+    "hook_type": "question",
+    "structure": "explainer",
+    "cta_type": "none",
+    "topic_cluster": "spending habits",
+    "objective": "promote RXT"
+   },
    "tags_by": "gemini"
   }
  },
- "updated": "2026-12-23T10:39:39+00:00"
+ "updated": "2026-12-23T11:40:38+00:00"
 }
