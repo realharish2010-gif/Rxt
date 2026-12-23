@@ -296,7 +296,7 @@
      "estimate": 1.05,
      "range80": [
       0.96,
-      1.15
+      1.14
      ],
      "range95": [
       0.91,
@@ -315,11 +315,11 @@
      "raw": 0.9,
      "estimate": 0.96,
      "range80": [
-      0.87,
+      0.88,
       1.05
      ],
      "range95": [
-      0.83,
+      0.84,
       1.1
      ],
      "direction": "worse",
@@ -340,7 +340,7 @@
      ],
      "range95": [
       0.79,
-      1.08
+      1.07
      ],
      "direction": "worse",
      "confidence": "low",
@@ -359,7 +359,7 @@
      ],
      "range95": [
       0.91,
-      1.18
+      1.17
      ],
      "direction": "better",
      "confidence": "low",
@@ -400,7 +400,7 @@
     "opens wide on the place": {
      "n": 1,
      "weight": 1.0,
-     "raw": 1.02,
+     "raw": 1.01,
      "estimate": 1.0,
      "range80": [
       0.91,
@@ -431,7 +431,7 @@
       0.91,
       1.09
      ],
-     "direction": "worse",
+     "direction": "better",
      "confidence": "low",
      "posts": [
       "18646743646024884",
@@ -456,7 +456,7 @@
      "estimate": 0.99,
      "range80": [
       0.9,
-      1.09
+      1.08
      ],
      "range95": [
       0.86,
@@ -473,7 +473,7 @@
      "n": 7,
      "weight": 6.5,
      "raw": 1.01,
-     "estimate": 1.0,
+     "estimate": 1.01,
      "range80": [
       0.94,
       1.07
@@ -502,7 +502,7 @@
      "raw": 1.0,
      "estimate": 1.0,
      "range80": [
-      0.93,
+      0.94,
       1.08
      ],
      "range95": [
@@ -566,14 +566,14 @@
      "n": 4,
      "weight": 4.0,
      "raw": 1.08,
-     "estimate": 1.05,
+     "estimate": 1.04,
      "range80": [
       0.97,
       1.13
      ],
      "range95": [
       0.93,
-      1.18
+      1.17
      ],
      "direction": "better",
      "confidence": "low",
@@ -638,11 +638,11 @@
      "estimate": 1.06,
      "range80": [
       0.98,
-      1.15
+      1.14
      ],
      "range95": [
       0.93,
-      1.2
+      1.19
      ],
      "direction": "better",
      "confidence": "low",
@@ -699,7 +699,7 @@
     "orbit": {
      "n": 1,
      "weight": 1.0,
-     "raw": 0.73,
+     "raw": 0.74,
      "estimate": 0.93,
      "range80": [
       0.5,
@@ -816,7 +816,7 @@
      "estimate": 1.1,
      "range80": [
       0.6,
-      2.03
+      2.04
      ],
      "range95": [
       0.43,
@@ -1010,7 +1010,7 @@
  },
  "calls": [],
  "measured": 10,
- "updated": "2026-12-23T15:08:06+00:00",
+ "updated": "2026-12-23T14:40:04+00:00",
  "tried": {
   "cam_opener": {
    "snap": 3,
