@@ -271,7 +271,7 @@ export default async function (kit) {
 
 Film every Reel like a director of photography, following `reel_helpers/cinematography/SKILL.md`
 (read it: it is the same for every style). In short: **about 4 genuinely different places**
-picked from the story (3 only under 15 s), a storyboarded shot list with a new shot every 2 to 4 s, a mix
+picked from the story (3 is enough under 17 s), a storyboarded shot list with a new shot every 2 to 4 s, a mix
 of wide, medium and close sizes, motivated eased moves (dolly, arc, crane, track, tilt, rack
 focus), plain cuts inside a place, an always smooth change between places (`blend`, `defocus`, `push`,
 whip or `dip`: both places are mixed for a moment, never a jump), and the same

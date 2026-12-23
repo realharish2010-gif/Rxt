@@ -155,6 +155,12 @@ class HookTest(Base):
             self.assertIsNone(hooks.contest())
         self.assertIsNone(hooks.contest({"id": "who-wins", "name": "", "prompt": ""}))
 
+    def test_rich_for_a_night_writes_its_own_opening(self):
+        """Its first contest winner ("He answered to the wrong name. Once.") hid what the story was about."""
+        with mock.patch.object(ai, "claude_ready", side_effect=AssertionError("no contest")), mock.patch("builtins.print") as said:
+            self.assertIsNone(hooks.contest(genres.load()["rich-for-a-night"]))
+        said.assert_not_called()
+
 
 class LengthAndEndingTest(Base):
     def test_the_switch(self):
