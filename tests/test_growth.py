@@ -285,7 +285,8 @@ class ReserveTest(Base):
             self.assertTrue(reserve.need(night)[0])
             self.assertFalse(reserve.need(noon)[0])
             self.assertTrue(reserve.need(noon, manual=True)[0])
-            with mock.patch.object(reels3d, "week_spend", lambda *a: 46):
+            almost = reels.settings()["claude_weekly_budget_usd"] * .92  # past the spares' 90% share, whatever the budget is
+            with mock.patch.object(reels3d, "week_spend", lambda *a: almost):
                 self.assertFalse(reserve.need(night)[0])
             with mock.patch.object(reels3d, "usage_log", lambda: [{"at": (night - dt.timedelta(hours=1)).isoformat(), "for": "spare"}]):
                 self.assertFalse(reserve.need(night)[0])
