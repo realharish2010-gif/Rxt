@@ -85,3 +85,23 @@ set up, fails, or the weekly Claude budget is spent. Costs go to `analytics/inte
 and count toward the Reels' weekly budget (`reels3d.week_spend`). Tagging stays on Gemini.
 Set `intel.ai` to anything but `"claude"` to use Gemini only. Actions > Intelligence > Run workflow
 with "trends" ticked redoes the research at once.
+
+## Viral trends from the whole internet, and their real hook in every Reel (2026-12-23)
+
+`discover.py`, a round a day (`python -m intel scouts` or the workflow's `scouts` tick forces one):
+
+1. **Scouts**: 9 research agents, each with its own part of the internet (TikTok, Instagram, Shorts, communities,
+   memes, phrases, India, the rest of the world, creative industries). 3 go out per round, side by side, those that
+   waited longest first. The watched accounts (panel.py) are one source: the opening words of their hits are leads.
+2. **Check**: another agent that did not find the trend looks for itself: real, exact wording, stage, how worn out,
+   how long it stays current. It merges doubles and re-checks live trends every 4 days. Only confirmed ones go live.
+3. **Adapt**: up to 4 ways to use each, across genres. A line that lost the recognisable words is thrown away.
+4. **Into the Reel**: `for_reel` picks up to 4 different live trends. The hook contest writes its lines on them
+   (`hooks.py`), the director gets the winner's exact words (`reels3d.brief`), and `used_in` checks the finished Reel.
+   A trend rests for 10 Reels and is used at most 3 times. Any genre may use any trend.
+5. **Learn**: results are grouped by trend, by kind of hook, and with/without one (`learn.py`: viral, viral_element,
+   viral_trend), and `learned` moves the ranking. Instagram gives no profile visits or follows per Reel, so those
+   can't be used; "completion" is average watch time against length.
+
+Data: `trends/live.json`. Settings (config `intel`): `discover_every_hours` 24, `discover_scouts_per_round` 3,
+`discover_rest_reels` 10, `discover_max_uses` 3. Its Claude use counts toward the weekly Reel budget.

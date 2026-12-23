@@ -89,6 +89,7 @@ def rows():
             "genre": rec.get("genre"), "style": rec.get("style"), "slot": rec.get("slot"),
             "post_time": rec.get("post_time"), "duration_s": rec.get("duration_s"),
             "length_band": length_band(rec.get("duration_s")), "angle": rec.get("angle"), "trend_format": rec.get("trend_format"),
+            "viral_trend": rec.get("viral_trend"), "viral_element": rec.get("viral_element"), "viral_kept": rec.get("viral_kept"),
             "test": (rec.get("levers") or {}).get("test"),
             "idea_score": idea_score(rec.get("idea_scores")),
             "template": rec.get("template") if kind == "feed" else None,
@@ -129,7 +130,7 @@ def add_lifts(posts):
 GROUPS = {"genre": "Genre", "style": "Visual style", "length_band": "Reel length", "slot": "Time slot",
           "hook_type": "Hook type", "structure": "Story structure", "cta_type": "Call to action",
           "topic_cluster": "Topic", "objective": "Objective", "angle": "Content type", "template": "Carousel template",
-          "trend_format": "Instagram format used"}
+          "trend_format": "Instagram format used", "viral_trend": "Viral trend used", "viral_element": "Kind of viral hook"}
 
 
 def group_effects(posts, kind):

@@ -183,7 +183,7 @@ class IntelTest(unittest.TestCase):
         opp = store.load(trends_ig.OPPS)["items"]
         self.assertEqual([(o["format_id"], o["patterns"]) for o in opp], [("ending-first", ["ending-first"])])
         self.assertEqual(trends_ig.for_genre("relatable-skit")[0]["format_id"], "ending-first")
-        self.assertEqual(trends_ig.for_genre("hot-take"), [])  # meant for another genre: never offered
+        self.assertEqual(len(trends_ig.for_genre("hot-take")), 1)  # genres are no fence (Harish, 2026-12-23)
         self.assertFalse(trends_ig.ideas_due(store.load(trends_ig.OPPS)))
         oid = opp[0]["id"]
         self.assertIsNone(trends_ig.mark_used("made-up-id", "m1"))

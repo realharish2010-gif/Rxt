@@ -1,0 +1,390 @@
+{
+ "schema": 1,
+ "trends": {
+  "in-this-town": {
+   "id": "in-this-town",
+   "name": "In this town",
+   "element": "phrase",
+   "hook": "In this town everybody goes out partying except me",
+   "template": "In this town, ___ except me",
+   "english": null,
+   "mechanism": "One person quietly does the thing while the whole town does the opposite; everyone thinks they are the one.",
+   "opening": "A calm voice says 'in this town' over someone alone with their task, then 'huss, huss, huss' on the beat",
+   "structure": [
+    "Say what everyone in this town does",
+    "'except me'",
+    "show me doing my thing, breathing 'huss, huss, huss'",
+    "the beat builds with the effort"
+   ],
+   "editing": "Under 15 seconds, one steady shot, then cuts on every 'huss'",
+   "look": "A lone character practising at night, simple game-like world",
+   "sound": "Spoken line, then rhythmic heavy breathing over a funk beat",
+   "platforms": [
+    "TikTok",
+    "Instagram"
+   ],
+   "origin": {
+    "country": "US",
+    "language": "English",
+    "community": "Roblox and gym jokes"
+   },
+   "stage": "mainstream",
+   "evidence": [
+    {
+     "url": "https://knowyourmeme.com/memes/huss-huss-huss-in-this-town-everybody-goes-out-partying-except-me",
+     "title": "Know Your Meme",
+     "date": "2026-11-13",
+     "claim": "The first video passed 36 million views in six days",
+     "scout": "first-look",
+     "found": "2026-12-23T11:47:54+00:00"
+    },
+    {
+     "url": "https://virlo.ai/trends/in-this-town-everybodys-easy-except-me-and",
+     "title": "Virlo trend tracker",
+     "date": "2026-12-22",
+     "claim": "A new 'except me and my bros' version: 229 creators in 7 days, 0 the week before; busiest day 18 December",
+     "scout": "first-look",
+     "found": "2026-12-23T11:47:54+00:00"
+    },
+    {
+     "url": "https://newengen.com/insights/tiktok-trends/",
+     "title": "New Engen: trends, December 2026",
+     "date": "2026-12-18",
+     "claim": "'in this town, nobody is locked in except me' with the huss chant",
+     "scout": "first-look",
+     "found": "2026-12-23T11:47:54+00:00"
+    }
+   ],
+   "status": "live",
+   "first_seen": "2026-12-23T11:47:54+00:00",
+   "adaptations": [
+    {
+     "genre": "relatable-skit",
+     "unexpected": false,
+     "line": "In this town, everyone pays you back except me",
+     "story": "A flatmate brags he is the honest one, until each person he owes walks past the door. The last one is his own mother.",
+     "turn": "The boast is the trend; the visitors are our skit",
+     "beats": [
+      "The boast to camera",
+      "First person at the door",
+      "He hides",
+      "Three more arrive",
+      "Mother holds out her hand"
+     ]
+    },
+    {
+     "genre": "money-mystery",
+     "unexpected": true,
+     "line": "In this town, everyone got paid except me",
+     "story": "A watchman finds every salary envelope but his. He follows a trail of small auto-payments through the night market and finds they took it before he woke.",
+     "turn": "A lonely line becomes a case to solve",
+     "beats": [
+      "Empty envelope",
+      "The trail",
+      "The suspects",
+      "He sees his own name on the list"
+     ]
+    },
+    {
+     "genre": "scam-exposed",
+     "unexpected": true,
+     "line": "In this town, nobody clicks the link except me",
+     "story": "A whole street stops moving as one phone buzzes with a prize. Everyone shakes their head slowly as the thumb goes down.",
+     "turn": "The town knows what the hero does not",
+     "beats": [
+      "Street freezes",
+      "The prize message",
+      "Heads shake",
+      "The thumb stops one inch away"
+     ]
+    }
+   ],
+   "last_checked": "2026-12-23T11:47:54+00:00",
+   "reason": null,
+   "why": "Everyone feels like the only one doing the right thing",
+   "recognised_by": "'In this town' and 'except me'",
+   "momentum": 8.0,
+   "saturation": 6.0,
+   "recognisable": 10.0,
+   "adaptable": 9.0,
+   "hook_strength": 9.0,
+   "audience": 7.0,
+   "brand": 9.0,
+   "makeable": 9.0,
+   "confidence": "high",
+   "expires": "2027-01-04T11:47:54+00:00",
+   "act": "this week",
+   "score": 8.1
+  },
+  "according-to-a-study-i-just-made-up": {
+   "id": "according-to-a-study-i-just-made-up",
+   "name": "According to a study I just made up",
+   "element": "sentence shape",
+   "hook": "People who ___ are ___ according to a study I just made up",
+   "template": "People who ___ are ___ according to a study I just made up",
+   "english": null,
+   "mechanism": "Sounds like science, admits it is a joke, and lets people tag the friend it describes.",
+   "opening": "An ordinary clip with the fake study typed over it",
+   "structure": [
+    "The fake study as text over an ordinary moment",
+    "the moment proves it, a bit too well"
+   ],
+   "editing": "One clip, 5 to 10 seconds, text stays on",
+   "look": "An everyday moment",
+   "sound": "No fixed sound",
+   "platforms": [
+    "Instagram"
+   ],
+   "origin": {
+    "country": "US",
+    "language": "English",
+    "community": "small businesses and creators"
+   },
+   "stage": "accelerating",
+   "evidence": [
+    {
+     "url": "https://newengen.com/insights/instagram-trends/",
+     "title": "New Engen: trends, December 2026",
+     "date": "2026-12-18",
+     "claim": "Listed for the week of 18 December: 'People who ___ are ___ according to a study I just made up'",
+     "scout": "first-look",
+     "found": "2026-12-23T11:47:54+00:00"
+    }
+   ],
+   "status": "live",
+   "first_seen": "2026-12-23T11:47:54+00:00",
+   "adaptations": [
+    {
+     "genre": "roast-my-spending",
+     "unexpected": true,
+     "line": "People who say 'last order' lie, according to a study I just made up",
+     "story": "A scientist in a lab coat presents the fake study, and the test subject keeps ordering behind the glass.",
+     "turn": "The fake study gets a real lab",
+     "beats": [
+      "The claim",
+      "Subject says last order",
+      "Doorbell",
+      "Doorbell again",
+      "The scientist orders too"
+     ]
+    },
+    {
+     "genre": "red-flag-green-flag",
+     "unexpected": false,
+     "line": "People who split bills fairly are hotter, according to a study I just made up",
+     "story": "A first date is run like an experiment, with two researchers hiding behind the menu.",
+     "turn": "The claim is tested live on a date",
+     "beats": [
+      "The claim",
+      "The bill arrives",
+      "Researchers lean in",
+      "He counts the extra naan as his"
+     ]
+    }
+   ],
+   "last_checked": "2026-12-23T11:47:54+00:00",
+   "reason": null,
+   "why": "An easy way to tease a friend",
+   "recognised_by": "'according to a study I just made up'",
+   "momentum": 7.0,
+   "saturation": 3.0,
+   "recognisable": 8.0,
+   "adaptable": 9.0,
+   "hook_strength": 8.0,
+   "audience": 8.0,
+   "brand": 8.0,
+   "makeable": 9.0,
+   "confidence": "low",
+   "expires": "2027-01-17T11:47:54+00:00",
+   "act": "no hurry",
+   "score": 6.6
+  },
+  "tries-to-act-nonchalant-but-there-was-a-time": {
+   "id": "tries-to-act-nonchalant-but-there-was-a-time",
+   "name": "Tries to act nonchalant, but there was a time",
+   "element": "sentence shape",
+   "hook": "when my brother tries to act nonchalant but there was a time",
+   "template": "when ___ tries to act nonchalant but there was a time",
+   "english": null,
+   "mechanism": "A cool present is exposed by an embarrassing past; we laugh because we have the footage too.",
+   "opening": "Someone playing it cool with the text over them",
+   "structure": [
+    "The person today, very cool",
+    "hard cut to old footage of them going all in",
+    "back to today"
+   ],
+   "editing": "Slow present, then a sudden hard cut to grainy old clips, under 12 seconds",
+   "look": "Clean present against grainy old home video",
+   "sound": "Calm, then loud on the cut",
+   "platforms": [
+    "TikTok"
+   ],
+   "origin": {
+    "country": "US",
+    "language": "English",
+    "community": "siblings and friends"
+   },
+   "stage": "accelerating",
+   "evidence": [
+    {
+     "url": "https://newengen.com/insights/tiktok-trends/",
+     "title": "New Engen: trends, December 2026",
+     "date": "2026-12-18",
+     "claim": "On-screen text: 'when my brother tries to act nonchalant but there was a time'",
+     "scout": "first-look",
+     "found": "2026-12-23T11:47:54+00:00"
+    },
+    {
+     "url": "https://trendzip.co/tiktok-trend-report/whats-trending-on-tiktok-this-week-the-december-4-creator-briefing/",
+     "title": "TrendZip creator briefing",
+     "date": "2026-12-04",
+     "claim": "Open on playing it cool, cut to old footage of going all in",
+     "scout": "first-look",
+     "found": "2026-12-23T11:47:54+00:00"
+    }
+   ],
+   "status": "live",
+   "first_seen": "2026-12-23T11:47:54+00:00",
+   "adaptations": [
+    {
+     "genre": "time-traveller",
+     "unexpected": true,
+     "line": "When Dad tries to act nonchalant but there was a time",
+     "story": "Dad lectures about waste. Cut to 1998: he spends a month's pay on one shiny jacket. He still has it, and it still doesn't fit.",
+     "turn": "The old footage is the money story",
+     "beats": [
+      "The lecture",
+      "Hard cut to 1998",
+      "The jacket",
+      "Back to now: the cupboard opens"
+     ]
+    },
+    {
+     "genre": "desi-family-drama",
+     "unexpected": false,
+     "line": "When Amma tries to act nonchalant but there was a time",
+     "story": "Amma says sales do nothing for her. Cut to the old sari sale, where she runs through the crowd like an athlete.",
+     "turn": "The past exposes the calm present",
+     "beats": [
+      "Calm Amma",
+      "The sale opens",
+      "The run",
+      "She folds the same sari today"
+     ]
+    }
+   ],
+   "last_checked": "2026-12-23T11:47:54+00:00",
+   "reason": null,
+   "why": "Catching someone's embarrassing past",
+   "recognised_by": "'tries to act nonchalant but there was a time', then the old clip",
+   "momentum": 6.0,
+   "saturation": 4.0,
+   "recognisable": 7.0,
+   "adaptable": 9.0,
+   "hook_strength": 7.0,
+   "audience": 7.0,
+   "brand": 9.0,
+   "makeable": 9.0,
+   "confidence": "medium",
+   "expires": "2027-01-06T11:47:54+00:00",
+   "act": "this week",
+   "score": 6.8
+  },
+  "grout-bhar-denge": {
+   "id": "grout-bhar-denge",
+   "name": "Grout bhar denge",
+   "element": "phrase",
+   "hook": "Grout bhar denge",
+   "template": null,
+   "english": "We'll just fill it with grout",
+   "mechanism": "A mason's one-line fix is offered for every problem in life, however big.",
+   "opening": "Someone shows a hopeless problem; a calm workman answers 'grout bhar denge'",
+   "structure": [
+    "Show a problem that is clearly too big",
+    "someone asks what now",
+    "'Grout bhar denge', completely sure of himself"
+   ],
+   "editing": "Two shots, problem then deadpan answer",
+   "look": "A building site, a tile worker",
+   "sound": "The line spoken flat and calm",
+   "platforms": [
+    "Instagram",
+    "X"
+   ],
+   "origin": {
+    "country": "India",
+    "language": "Hindi",
+    "community": "Indian meme pages"
+   },
+   "stage": "mainstream",
+   "evidence": [
+    {
+     "url": "https://www.newsgram.com/entertainment/2026/12/08/10-best-memes-of-2026",
+     "title": "NewsGram: 10 best memes of 2026",
+     "date": "2026-12-08",
+     "claim": "Used for every problem 'from dark circles to empty answer sheets'",
+     "scout": "first-look",
+     "found": "2026-12-23T11:47:54+00:00"
+    },
+    {
+     "url": "https://www.boldsky.com/videos/who-is-arif-bhai-the-viral-grout-bhar-denge-meme-king-taking-over-the-internet-127390.html",
+     "title": "Boldsky",
+     "date": null,
+     "claim": "A profile of the man behind the viral line",
+     "scout": "first-look",
+     "found": "2026-12-23T11:47:54+00:00"
+    }
+   ],
+   "status": "live",
+   "first_seen": "2026-12-23T11:47:54+00:00",
+   "adaptations": [
+    {
+     "genre": "trailer-parody",
+     "unexpected": true,
+     "line": "His savings had a hole. 'Grout bhar denge.'",
+     "story": "An epic trailer: a dam of coins cracks, heroes panic, and one calm mason arrives with a tiny trowel.",
+     "turn": "The meme's hero becomes a film hero",
+     "beats": [
+      "Dam cracks",
+      "Panic",
+      "The mason arrives",
+      "The line",
+      "He finds the real leak: old subscriptions"
+     ]
+    },
+    {
+     "genre": "plot-twist",
+     "unexpected": true,
+     "line": "Boss, salary is short. 'Grout bhar denge.'",
+     "story": "Every problem at the office gets the same calm answer, until the mason's own bill comes and nobody has the money.",
+     "turn": "The line comes back to bite",
+     "beats": [
+      "First problem",
+      "The line",
+      "Bigger problems",
+      "His bill",
+      "They say the line to him"
+     ]
+    }
+   ],
+   "last_checked": "2026-12-23T11:47:54+00:00",
+   "reason": null,
+   "why": "A useless fix said with total confidence",
+   "recognised_by": "the words 'grout bhar denge', said dead calm",
+   "momentum": 4.0,
+   "saturation": 6.0,
+   "recognisable": 9.0,
+   "adaptable": 9.0,
+   "hook_strength": 7.0,
+   "audience": 9.0,
+   "brand": 8.0,
+   "makeable": 8.0,
+   "confidence": "medium",
+   "expires": "2027-01-12T11:47:54+00:00",
+   "act": "no hurry",
+   "score": 6.6
+  }
+ },
+ "note": "First trends found and checked by hand on 2026-12-23, before the scouts' first round",
+ "updated": "2026-12-23T11:47:54+00:00"
+}

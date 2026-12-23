@@ -20,6 +20,10 @@ on:
         description: "Also do a creative round now: watch new videos and write Reel ideas (normally once a day)"
         type: boolean
         default: false
+      scouts:
+        description: "Also send the viral trend scouts out now (normally once a day)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -33,7 +37,7 @@ concurrency:
 jobs:
   collect:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60  # once a day the trend scouts search the web too (intel/discover.py)
     steps:
       - uses: actions/checkout@v4
         with:
@@ -72,6 +76,7 @@ jobs:
         run: |
           python -m intel run
           if [ "${{ inputs.trends }}" = "true" ]; then python -m intel trends || echo "::warning::Creative round failed"; fi
+          if [ "${{ inputs.scouts }}" = "true" ]; then python -m intel scouts || echo "::warning::Trend scouts failed"; fi
         env:
           # same subscription login as the Reels; its use counts toward the weekly Reel budget
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}

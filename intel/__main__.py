@@ -1,6 +1,6 @@
 import sys
 
-from . import analyze, backfill, camera, collect, creative, learn, store, tags
+from . import analyze, backfill, camera, collect, creative, discover, learn, store, tags
 
 
 def look_at_camera():
@@ -27,6 +27,10 @@ def main(cmd):
         except Exception as e:
             print("::warning::Creative intelligence failed:", e)
             store.mark("trends", False, str(e))
+        try:  # once a day: what is going viral anywhere on the internet (discover.py)
+            discover.refresh()
+        except Exception as e:
+            print("::warning::Trend scouts failed:", e)
     elif cmd == "due":  # does this run need the video tools? (intel.yml)
         print("true" if creative.due() else "false")
     elif cmd in ("analyse", "analyze"):
@@ -35,11 +39,13 @@ def main(cmd):
         look_at_camera()
     elif cmd == "trends":
         creative.refresh(force=True)
+    elif cmd == "scouts":
+        discover.refresh(force=True)
     elif cmd == "report":
         analyze.run()
         learn.run(weekly=True)
     else:
-        raise SystemExit(__doc__ or "usage: python -m intel backfill|run|analyse|trends|due|report")
+        raise SystemExit(__doc__ or "usage: python -m intel backfill|run|analyse|trends|scouts|due|report")
 
 
 main(sys.argv[1] if len(sys.argv) > 1 else "run")
