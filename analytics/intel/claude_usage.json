@@ -414,7 +414,25 @@
    "turns": 1,
    "seconds": 10,
    "error": null
+  },
+  {
+   "at": "2026-12-23T13:17:03+00:00",
+   "step": "viral-study",
+   "model": "sonnet",
+   "cost_usd": 0.296,
+   "turns": 28,
+   "seconds": 78,
+   "error": null
+  },
+  {
+   "at": "2026-12-23T13:18:27+00:00",
+   "step": "viral-study",
+   "model": "sonnet",
+   "cost_usd": 0.375,
+   "turns": 26,
+   "seconds": 85,
+   "error": null
   }
  ],
- "updated": "2026-12-23T12:57:45+00:00"
+ "updated": "2026-12-23T13:18:27+00:00"
 }
