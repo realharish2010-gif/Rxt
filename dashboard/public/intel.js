@@ -457,7 +457,7 @@
       ${ideasCard(opps)}
       <div class="card"><div class="card-head"><h2>Where the evidence comes from</h2><span class="muted small">videos studied per niche</span></div>
         <p>${Object.entries(db.coverage || {}).map(([k, n]) => `<span class="chip">${esc(k)} · ${n}</span>`).join(" ")}</p>
-        <p class="muted small" style="margin:8px 0 0">Instagram gives the video file for some accounts only. For the others the bot sees the cover and caption, and those count as half. Every 3 weeks new accounts come in and the least useful ones leave; the ones you chose always stay.</p></div>
+        <p class="muted small" style="margin:8px 0 0">Instagram gives the video file for some accounts only. For the others the bot sees the cover and caption, and those count as half. Accounts need at least 1 million followers, except the ones you chose. Every 3 weeks new trend starters come in and the least useful accounts leave.</p></div>
       ${used.length ? `<div class="card"><div class="card-head"><h2>Ideas RXT has used</h2></div><div class="table-wrap"><table><thead><tr><th>Idea</th><th>Used</th><th>Post</th></tr></thead><tbody>${used.map((o) => `<tr><td>${esc(o.format)}</td><td>${esc(fmtDate(o.used_at, false))}</td><td class="small">${esc(o.used_by || "")}</td></tr>`).join("")}</tbody></table></div></div>` : ""}`;
       const small = window.matchMedia("(max-width: 700px)").matches, SHOWN = small ? 6 : 12;
       const draw = () => {
