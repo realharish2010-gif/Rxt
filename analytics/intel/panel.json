@@ -1,0 +1,882 @@
+{
+ "schema": 1,
+ "accounts": {
+  "khaby00": {
+   "niche": "comedy",
+   "by": "start",
+   "added": "2026-12-23T12:39:56+00:00",
+   "last_read": "2026-12-23T12:53:52+00:00",
+   "reads": 2,
+   "files": 25,
+   "videos": 25,
+   "followers": 77323148,
+   "firsts": 0
+  },
+  "adamw": {
+   "niche": "comedy",
+   "by": "start",
+   "added": "2026-12-23T12:39:56+00:00",
+   "last_read": "2026-12-23T12:53:53+00:00",
+   "reads": 2,
+   "files": 23,
+   "videos": 25,
+   "followers": 12207402,
+   "hits": 1,
+   "firsts": 0
+  },
+  "celestebarber": {
+   "niche": "comedy",
+   "by": "start",
+   "added": "2026-12-23T12:39:56+00:00",
+   "last_read": "2026-12-23T12:40:07+00:00",
+   "reads": 1,
+   "files": 14,
+   "videos": 15,
+   "followers": 9397147,
+   "firsts": 0
+  },
+  "nicocapone.comedy": {
+   "niche": "comedy",
+   "by": "start",
+   "added": "2026-12-23T12:39:56+00:00",
+   "last_read": "2026-12-23T12:53:54+00:00",
+   "reads": 2,
+   "files": 23,
+   "videos": 25,
+   "followers": 13510796,
+   "firsts": 0
+  },
+  "filtercopy": {
+   "niche": "comedy",
+   "by": "start",
+   "added": "2026-12-23T12:39:56+00:00",
+   "firsts": 0,
+   "last_read": "2026-12-23T12:53:56+00:00",
+   "reads": 1,
+   "files": 21,
+   "videos": 21,
+   "followers": 5290984,
+   "hits": 1
+  },
+  "kushakapila": {
+   "niche": "comedy",
+   "by": "start",
+   "added": "2026-12-23T12:39:56+00:00",
+   "firsts": 0
+  },
+  "zakirkhan_208": {
+   "niche": "comedy",
+   "by": "start",
+   "added": "2026-12-23T12:39:56+00:00",
+   "firsts": 0
+  },
+  "bhuvan.bam22": {
+   "niche": "comedy",
+   "by": "start",
+   "added": "2026-12-23T12:39:56+00:00",
+   "firsts": 0
+  },
+  "tanmaybhat": {
+   "niche": "comedy",
+   "by": "start",
+   "added": "2026-12-23T12:39:56+00:00",
+   "firsts": 0
+  },
+  "ashishchanchlani": {
+   "niche": "comedy",
+   "by": "start",
+   "added": "2026-12-23T12:39:56+00:00",
+   "firsts": 0
+  },
+  "rjkarishma": {
+   "niche": "comedy",
+   "by": "start",
+   "added": "2026-12-23T12:39:56+00:00",
+   "firsts": 0
+  },
+  "oye_indori": {
+   "niche": "comedy",
+   "by": "start",
+   "added": "2026-12-23T12:39:56+00:00",
+   "firsts": 0
+  },
+  "the_sound_blaze": {
+   "niche": "comedy",
+   "by": "start",
+   "added": "2026-12-23T12:39:56+00:00",
+   "firsts": 0
+  },
+  "niharika_nm": {
+   "niche": "comedy",
+   "by": "start",
+   "added": "2026-12-23T12:39:56+00:00",
+   "firsts": 0
+  },
+  "9gag": {
+   "niche": "memes and viral clips",
+   "by": "start",
+   "added": "2026-12-23T12:39:56+00:00",
+   "last_read": "2026-12-23T12:40:08+00:00",
+   "reads": 1,
+   "files": 0,
+   "videos": 10,
+   "followers": 51519375,
+   "rest_until": "2027-01-02T12:40:08+00:00",
+   "firsts": 0
+  },
+  "ladbible": {
+   "niche": "memes and viral clips",
+   "by": "start",
+   "added": "2026-12-23T12:39:56+00:00",
+   "firsts": 0,
+   "last_read": "2026-12-23T12:53:57+00:00",
+   "reads": 1,
+   "files": 1,
+   "videos": 9,
+   "followers": 16464593
+  },
+  "unilad": {
+   "niche": "memes and viral clips",
+   "by": "start",
+   "added": "2026-12-23T12:39:56+00:00",
+   "firsts": 0
+  },
+  "sarcastic_us": {
+   "niche": "memes and viral clips",
+   "by": "start",
+   "added": "2026-12-23T12:39:56+00:00",
+   "firsts": 0
+  },
+  "ghantaa": {
+   "niche": "memes and viral clips",
+   "by": "start",
+   "added": "2026-12-23T12:39:56+00:00",
+   "firsts": 0
+  },
+  "zachking": {
+   "niche": "magic and tricks",
+   "by": "start",
+   "added": "2026-12-23T12:39:56+00:00",
+   "last_read": "2026-12-23T12:53:55+00:00",
+   "reads": 2,
+   "files": 25,
+   "videos": 25,
+   "followers": 31976339,
+   "hits": 2,
+   "firsts": 0
+  },
+  "youneszarou": {
+   "niche": "magic and tricks",
+   "by": "start",
+   "added": "2026-12-23T12:39:56+00:00",
+   "last_read": "2026-12-23T12:40:03+00:00",
+   "reads": 1,
+   "files": 20,
+   "videos": 25,
+   "followers": 26461484,
+   "firsts": 0
+  },
+  "juliusdein": {
+   "niche": "magic and tricks",
+   "by": "start",
+   "added": "2026-12-23T12:39:56+00:00",
+   "last_read": "2026-12-23T12:40:08+00:00",
+   "reads": 1,
+   "files": 0,
+   "videos": 25,
+   "followers": 5729386,
+   "rest_until": "2027-01-02T12:40:08+00:00",
+   "firsts": 0
+  },
+  "nick.digiovanni": {
+   "niche": "food",
+   "by": "start",
+   "added": "2026-12-23T12:39:56+00:00",
+   "last_read": "2026-12-23T12:40:09+00:00",
+   "reads": 1,
+   "files": 25,
+   "videos": 25,
+   "followers": 4664710,
+   "hits": 1,
+   "firsts": 0
+  },
+  "gordongram": {
+   "niche": "food",
+   "by": "start",
+   "added": "2026-12-23T12:39:56+00:00",
+   "firsts": 0,
+   "last_read": "2026-12-23T12:53:59+00:00",
+   "reads": 1,
+   "files": 17,
+   "videos": 19,
+   "followers": 19627840,
+   "hits": 1
+  },
+  "ranveer.brar": {
+   "niche": "food",
+   "by": "start",
+   "added": "2026-12-23T12:39:56+00:00",
+   "firsts": 0
+  },
+  "albert_cancook": {
+   "niche": "food",
+   "by": "start",
+   "added": "2026-12-23T12:39:56+00:00",
+   "firsts": 0
+  },
+  "cznburak": {
+   "niche": "food",
+   "by": "start",
+   "added": "2026-12-23T12:39:56+00:00",
+   "firsts": 0
+  },
+  "amauryguichon": {
+   "niche": "food",
+   "by": "start",
+   "added": "2026-12-23T12:39:56+00:00",
+   "firsts": 0
+  },
+  "devonrodriguezart": {
+   "niche": "art and craft",
+   "by": "start",
+   "added": "2026-12-23T12:39:56+00:00",
+   "last_read": "2026-12-23T12:40:10+00:00",
+   "reads": 1,
+   "files": 17,
+   "videos": 17,
+   "followers": 9458098,
+   "hits": 1,
+   "firsts": 0
+  },
+  "paper.crafts.in": {
+   "niche": "art and craft",
+   "by": "start",
+   "added": "2026-12-23T12:39:56+00:00",
+   "firsts": 0,
+   "last_read": "2026-12-23T12:54:00+00:00",
+   "reads": 1,
+   "files": 0,
+   "videos": 25,
+   "followers": 8120944,
+   "rest_until": "2027-01-02T12:54:00+00:00"
+  },
+  "5.min.crafts": {
+   "niche": "art and craft",
+   "by": "start",
+   "added": "2026-12-23T12:39:56+00:00",
+   "firsts": 0
+  },
+  "pixar": {
+   "niche": "animation",
+   "by": "start",
+   "added": "2026-12-23T12:39:56+00:00",
+   "last_read": "2026-12-23T12:40:11+00:00",
+   "reads": 1,
+   "files": 0,
+   "videos": 15,
+   "followers": 11849378,
+   "rest_until": "2027-01-02T12:40:11+00:00",
+   "hits": 1,
+   "firsts": 0
+  },
+  "disneyanimation": {
+   "niche": "animation",
+   "by": "start",
+   "added": "2026-12-23T12:39:56+00:00",
+   "firsts": 0,
+   "last_read": "2026-12-23T12:54:01+00:00",
+   "reads": 1,
+   "files": 0,
+   "videos": 19,
+   "followers": 6031315,
+   "rest_until": "2027-01-02T12:54:01+00:00",
+   "hits": 1
+  },
+  "logokuhe": {
+   "niche": "animation",
+   "by": "start",
+   "added": "2026-12-23T12:39:56+00:00",
+   "firsts": 0
+  },
+  "a24": {
+   "niche": "film and photography",
+   "by": "start",
+   "added": "2026-12-23T12:39:56+00:00",
+   "last_read": "2026-12-23T12:40:12+00:00",
+   "reads": 1,
+   "files": 18,
+   "videos": 18,
+   "followers": 4927193,
+   "hits": 1,
+   "firsts": 0
+  },
+  "petermckinnon": {
+   "niche": "film and photography",
+   "by": "start",
+   "added": "2026-12-23T12:39:56+00:00",
+   "firsts": 0,
+   "last_read": "2026-12-23T12:54:02+00:00",
+   "reads": 1,
+   "files": 0,
+   "videos": 17,
+   "followers": 3274933,
+   "rest_until": "2027-01-02T12:54:02+00:00",
+   "hits": 1
+  },
+  "netflix_in": {
+   "niche": "film and photography",
+   "by": "start",
+   "added": "2026-12-23T12:39:56+00:00",
+   "last_read": "2026-12-23T12:40:04+00:00",
+   "reads": 1,
+   "files": 3,
+   "videos": 15,
+   "followers": 15668147,
+   "firsts": 0
+  },
+  "natgeo": {
+   "niche": "science and nature",
+   "by": "start",
+   "added": "2026-12-23T12:39:56+00:00",
+   "last_read": "2026-12-23T12:40:13+00:00",
+   "reads": 1,
+   "files": 0,
+   "videos": 13,
+   "followers": 266992623,
+   "rest_until": "2027-01-02T12:40:13+00:00",
+   "firsts": 0
+  },
+  "nasa": {
+   "niche": "science and nature",
+   "by": "start",
+   "added": "2026-12-23T12:39:56+00:00",
+   "firsts": 0,
+   "last_read": "2026-12-23T12:54:02+00:00",
+   "reads": 1,
+   "files": 0,
+   "videos": 2,
+   "followers": 104347368,
+   "rest_until": "2027-01-22T12:54:02+00:00"
+  },
+  "bbcearth": {
+   "niche": "science and nature",
+   "by": "start",
+   "added": "2026-12-23T12:39:56+00:00",
+   "firsts": 0
+  },
+  "thedodo": {
+   "niche": "animals",
+   "by": "start",
+   "added": "2026-12-23T12:39:56+00:00",
+   "last_read": "2026-12-23T12:40:14+00:00",
+   "reads": 1,
+   "files": 1,
+   "videos": 24,
+   "followers": 12899568,
+   "hits": 1,
+   "firsts": 0
+  },
+  "juniperfoxx": {
+   "niche": "animals",
+   "by": "start",
+   "added": "2026-12-23T12:39:56+00:00",
+   "firsts": 0,
+   "last_read": "2026-12-23T12:54:03+00:00",
+   "reads": 1,
+   "files": 0,
+   "videos": 10,
+   "followers": 3715958,
+   "rest_until": "2027-01-02T12:54:03+00:00"
+  },
+  "mkbhd": {
+   "niche": "technology",
+   "by": "start",
+   "added": "2026-12-23T12:39:56+00:00",
+   "last_read": "2026-12-23T12:40:15+00:00",
+   "reads": 1,
+   "files": 16,
+   "videos": 16,
+   "followers": 5310372,
+   "firsts": 0
+  },
+  "unboxtherapy": {
+   "niche": "technology",
+   "by": "start",
+   "added": "2026-12-23T12:39:56+00:00",
+   "firsts": 0,
+   "last_read": "2026-12-23T12:54:05+00:00",
+   "reads": 1,
+   "files": 24,
+   "videos": 25,
+   "followers": 2794974,
+   "hits": 1
+  },
+  "redbull": {
+   "niche": "sport and adventure",
+   "by": "start",
+   "added": "2026-12-23T12:39:56+00:00",
+   "last_read": "2026-12-23T12:40:16+00:00",
+   "reads": 1,
+   "files": 18,
+   "videos": 25,
+   "followers": 35013624,
+   "hits": 1,
+   "firsts": 0
+  },
+  "gopro": {
+   "niche": "sport and adventure",
+   "by": "start",
+   "added": "2026-12-23T12:39:56+00:00",
+   "firsts": 0,
+   "last_read": "2026-12-23T12:54:06+00:00",
+   "reads": 1,
+   "files": 13,
+   "videos": 14,
+   "followers": 19813303,
+   "hits": 1
+  },
+  "dudeperfect": {
+   "niche": "sport and adventure",
+   "by": "start",
+   "added": "2026-12-23T12:39:56+00:00",
+   "firsts": 0
+  },
+  "433": {
+   "niche": "sport and adventure",
+   "by": "start",
+   "added": "2026-12-23T12:39:56+00:00",
+   "firsts": 0
+  },
+  "riswan_freestyle": {
+   "niche": "sport and adventure",
+   "by": "start",
+   "added": "2026-12-23T12:39:56+00:00",
+   "firsts": 0
+  },
+  "f1": {
+   "niche": "sport and adventure",
+   "by": "start",
+   "added": "2026-12-23T12:39:56+00:00",
+   "firsts": 0
+  },
+  "ashtonhall": {
+   "niche": "fitness and health",
+   "by": "start",
+   "added": "2026-12-23T12:39:56+00:00",
+   "last_read": "2026-12-23T12:40:05+00:00",
+   "reads": 1,
+   "files": 18,
+   "videos": 20,
+   "followers": 18049994,
+   "firsts": 0
+  },
+  "doctor.mike": {
+   "niche": "fitness and health",
+   "by": "start",
+   "added": "2026-12-23T12:39:56+00:00",
+   "last_read": "2026-12-23T12:40:17+00:00",
+   "reads": 1,
+   "files": 0,
+   "videos": 22,
+   "followers": 5686312,
+   "rest_until": "2027-01-02T12:40:17+00:00",
+   "hits": 1,
+   "firsts": 0
+  },
+  "gymshark": {
+   "niche": "fitness and health",
+   "by": "start",
+   "added": "2026-12-23T12:39:56+00:00",
+   "firsts": 0,
+   "last_read": "2026-12-23T12:54:07+00:00",
+   "reads": 1,
+   "files": 23,
+   "videos": 23,
+   "followers": 8873480,
+   "hits": 1
+  },
+  "hudabeauty": {
+   "niche": "beauty and fashion",
+   "by": "start",
+   "added": "2026-12-23T12:39:56+00:00",
+   "last_read": "2026-12-23T12:40:19+00:00",
+   "reads": 1,
+   "files": 4,
+   "videos": 21,
+   "followers": 56156920,
+   "firsts": 0
+  },
+  "jamescharles": {
+   "niche": "beauty and fashion",
+   "by": "start",
+   "added": "2026-12-23T12:39:56+00:00",
+   "firsts": 0,
+   "last_read": "2026-12-23T12:54:09+00:00",
+   "reads": 1,
+   "files": 0,
+   "videos": 17,
+   "followers": 18392608,
+   "rest_until": "2027-01-02T12:54:09+00:00"
+  },
+  "mikaylanogueira": {
+   "niche": "beauty and fashion",
+   "by": "start",
+   "added": "2026-12-23T12:39:56+00:00",
+   "firsts": 0
+  },
+  "komalpandeyofficial": {
+   "niche": "beauty and fashion",
+   "by": "start",
+   "added": "2026-12-23T12:39:56+00:00",
+   "firsts": 0
+  },
+  "beautifuldestinations": {
+   "niche": "travel",
+   "by": "start",
+   "added": "2026-12-23T12:39:56+00:00",
+   "last_read": "2026-12-23T12:40:21+00:00",
+   "reads": 1,
+   "files": 0,
+   "videos": 25,
+   "followers": 23901921,
+   "rest_until": "2027-01-02T12:40:21+00:00",
+   "hits": 1,
+   "firsts": 0
+  },
+  "nasdaily": {
+   "niche": "travel",
+   "by": "start",
+   "added": "2026-12-23T12:39:56+00:00",
+   "firsts": 0
+  },
+  "drewbinsky": {
+   "niche": "travel",
+   "by": "start",
+   "added": "2026-12-23T12:39:56+00:00",
+   "firsts": 0
+  },
+  "charlidamelio": {
+   "niche": "music and dance",
+   "by": "start",
+   "added": "2026-12-23T12:39:56+00:00",
+   "last_read": "2026-12-23T12:40:06+00:00",
+   "reads": 1,
+   "files": 10,
+   "videos": 10,
+   "followers": 39776900,
+   "firsts": 0
+  },
+  "bellapoarch": {
+   "niche": "music and dance",
+   "by": "start",
+   "added": "2026-12-23T12:39:56+00:00",
+   "last_read": "2026-12-23T12:40:22+00:00",
+   "reads": 1,
+   "files": 9,
+   "videos": 12,
+   "followers": 10887949,
+   "firsts": 0
+  },
+  "yashrajmukhate": {
+   "niche": "music and dance",
+   "by": "start",
+   "added": "2026-12-23T12:39:56+00:00",
+   "firsts": 0
+  },
+  "humansofny": {
+   "niche": "real people and stories",
+   "by": "start",
+   "added": "2026-12-23T12:39:56+00:00",
+   "last_read": "2026-12-23T12:40:23+00:00",
+   "reads": 1,
+   "files": 21,
+   "videos": 21,
+   "followers": 12572120,
+   "firsts": 0
+  },
+  "goodnews_movement": {
+   "niche": "real people and stories",
+   "by": "start",
+   "added": "2026-12-23T12:39:56+00:00",
+   "firsts": 0
+  },
+  "ishowspeed": {
+   "niche": "live and gaming",
+   "by": "start",
+   "added": "2026-12-23T12:39:56+00:00",
+   "last_read": "2026-12-23T12:40:24+00:00",
+   "reads": 1,
+   "files": 21,
+   "videos": 22,
+   "followers": 56540272,
+   "hits": 1,
+   "firsts": 0
+  },
+  "playstation": {
+   "niche": "live and gaming",
+   "by": "start",
+   "added": "2026-12-23T12:39:56+00:00",
+   "firsts": 0
+  },
+  "duolingo": {
+   "niche": "brands",
+   "by": "start",
+   "added": "2026-12-23T12:39:56+00:00",
+   "last_read": "2026-12-23T12:40:25+00:00",
+   "reads": 1,
+   "files": 18,
+   "videos": 19,
+   "followers": 5499604,
+   "hits": 1,
+   "firsts": 0
+  },
+  "zomato": {
+   "niche": "brands",
+   "by": "start",
+   "added": "2026-12-23T12:39:56+00:00",
+   "firsts": 0
+  },
+  "lego": {
+   "niche": "brands",
+   "by": "start",
+   "added": "2026-12-23T12:39:56+00:00",
+   "firsts": 0
+  },
+  "hydraulicpresschannel": {
+   "niche": "satisfying",
+   "by": "start",
+   "added": "2026-12-23T12:39:56+00:00",
+   "last_read": "2026-12-23T12:40:26+00:00",
+   "reads": 1,
+   "files": 23,
+   "videos": 25,
+   "followers": 2444916,
+   "hits": 1,
+   "firsts": 0
+  },
+  "archdigest": {
+   "niche": "design and architecture",
+   "by": "start",
+   "added": "2026-12-23T12:39:56+00:00",
+   "last_read": "2026-12-23T12:40:26+00:00",
+   "reads": 1,
+   "files": 0,
+   "videos": 9,
+   "followers": 11356476,
+   "rest_until": "2027-01-02T12:40:26+00:00",
+   "firsts": 0
+  },
+  "supercarblondie": {
+   "niche": "cars",
+   "by": "start",
+   "added": "2026-12-23T12:39:56+00:00",
+   "last_read": "2026-12-23T12:40:27+00:00",
+   "reads": 1,
+   "files": 0,
+   "videos": 19,
+   "followers": 17171075,
+   "rest_until": "2027-01-02T12:40:27+00:00",
+   "firsts": 0
+  },
+  "topgear": {
+   "niche": "cars",
+   "by": "start",
+   "added": "2026-12-23T12:39:56+00:00",
+   "firsts": 0
+  },
+  "ted": {
+   "niche": "learning and ideas",
+   "by": "start",
+   "added": "2026-12-23T12:39:56+00:00",
+   "last_read": "2026-12-23T12:40:29+00:00",
+   "reads": 1,
+   "files": 0,
+   "videos": 20,
+   "followers": 8587596,
+   "rest_until": "2027-01-02T12:40:29+00:00",
+   "hits": 1,
+   "firsts": 0
+  },
+  "dhruvrathee": {
+   "niche": "learning and ideas",
+   "by": "start",
+   "added": "2026-12-23T12:39:56+00:00",
+   "firsts": 0
+  },
+  "ishansharma7390": {
+   "niche": "learning and ideas",
+   "by": "start",
+   "added": "2026-12-23T12:39:56+00:00",
+   "firsts": 0
+  },
+  "mrbeast": {
+   "niche": "big spectacle",
+   "by": "start",
+   "added": "2026-12-23T12:39:56+00:00",
+   "last_read": "2026-12-23T12:40:29+00:00",
+   "reads": 1,
+   "files": 19,
+   "videos": 19,
+   "followers": 91888626,
+   "hits": 1,
+   "firsts": 0
+  },
+  "ankurwarikoo": {
+   "niche": "money",
+   "by": "start",
+   "added": "2026-12-23T12:39:56+00:00",
+   "last_read": "2026-12-23T12:40:31+00:00",
+   "reads": 1,
+   "files": 17,
+   "videos": 17,
+   "followers": 4098430,
+   "hits": 1,
+   "firsts": 0
+  },
+  "casarthakahuja": {
+   "niche": "money",
+   "by": "start",
+   "added": "2026-12-23T12:39:56+00:00",
+   "firsts": 0
+  },
+  "financewithsharan": {
+   "niche": "money",
+   "by": "start",
+   "added": "2026-12-23T12:39:56+00:00",
+   "firsts": 0
+  },
+  "ca.sakchijain": {
+   "niche": "money",
+   "by": "start",
+   "added": "2026-12-23T12:39:56+00:00",
+   "firsts": 0
+  },
+  "samosa_mookka": {
+   "niche": "tamil nadu",
+   "by": "start",
+   "added": "2026-12-23T12:39:56+00:00",
+   "firsts": 0
+  },
+  "chennai_seigai": {
+   "niche": "tamil nadu",
+   "by": "start",
+   "added": "2026-12-23T12:39:56+00:00",
+   "firsts": 0
+  },
+  "nakkalites": {
+   "niche": "tamil nadu",
+   "by": "start",
+   "added": "2026-12-23T12:39:56+00:00",
+   "firsts": 0
+  },
+  "parithabangal__official": {
+   "niche": "tamil nadu",
+   "by": "start",
+   "added": "2026-12-23T12:39:56+00:00",
+   "firsts": 0
+  },
+  "kaathadi_club": {
+   "niche": "tamil nadu",
+   "by": "start",
+   "added": "2026-12-23T12:39:56+00:00",
+   "firsts": 0
+  },
+  "irjbalaji": {
+   "niche": "tamil nadu",
+   "by": "start",
+   "added": "2026-12-23T12:39:56+00:00",
+   "firsts": 0
+  },
+  "aravindkaasu": {
+   "niche": "tamil nadu",
+   "by": "start",
+   "added": "2026-12-23T12:39:56+00:00",
+   "firsts": 0
+  },
+  "chennaimemes": {
+   "niche": "tamil nadu",
+   "by": "start",
+   "added": "2026-12-23T12:39:56+00:00",
+   "firsts": 0
+  },
+  "tamilmemes_3": {
+   "niche": "tamil nadu",
+   "by": "start",
+   "added": "2026-12-23T12:39:56+00:00",
+   "firsts": 0
+  },
+  "madangowri": {
+   "niche": "tamil nadu",
+   "by": "start",
+   "added": "2026-12-23T12:39:56+00:00",
+   "firsts": 0
+  },
+  "irfansview": {
+   "niche": "tamil nadu",
+   "by": "start",
+   "added": "2026-12-23T12:39:56+00:00",
+   "firsts": 0
+  },
+  "architecture_hunter": {
+   "niche": "architecture",
+   "by": "search",
+   "added": "2026-12-23T12:47:53+00:00"
+  },
+  "efatiheksi": {
+   "niche": "design",
+   "by": "search",
+   "added": "2026-12-23T12:47:53+00:00"
+  },
+  "hugomilgrau": {
+   "niche": "cars",
+   "by": "search",
+   "added": "2026-12-23T12:47:53+00:00"
+  },
+  "francis_bourgeois43": {
+   "niche": "vehicle enthusiasm",
+   "by": "search",
+   "added": "2026-12-23T12:47:53+00:00"
+  },
+  "ryantrahan": {
+   "niche": "big spectacle",
+   "by": "search",
+   "added": "2026-12-23T12:47:53+00:00"
+  },
+  "ashmagic": {
+   "niche": "magic",
+   "by": "search",
+   "added": "2026-12-23T12:47:53+00:00"
+  },
+  "coolman": {
+   "niche": "animation",
+   "by": "search",
+   "added": "2026-12-23T12:47:53+00:00"
+  },
+  "masoudkipanya": {
+   "niche": "animation",
+   "by": "search",
+   "added": "2026-12-23T12:47:53+00:00"
+  },
+  "r_rajesh_07": {
+   "niche": "road vlogs",
+   "by": "search",
+   "added": "2026-12-23T12:47:53+00:00"
+  },
+  "piyushnagar": {
+   "niche": "automotive",
+   "by": "search",
+   "added": "2026-12-23T12:47:53+00:00"
+  },
+  "artsy": {
+   "niche": "art",
+   "by": "search",
+   "added": "2026-12-23T12:47:53+00:00"
+  }
+ },
+ "tried_at": "2026-12-23T12:53:50+00:00",
+ "web_tried_at": "2026-12-23T12:45:12+00:00",
+ "left": [],
+ "swapped_at": "2026-12-23T12:47:53+00:00",
+ "round_at": "2026-12-23T12:57:35+00:00",
+ "updated": "2026-12-23T12:57:35+00:00"
+}

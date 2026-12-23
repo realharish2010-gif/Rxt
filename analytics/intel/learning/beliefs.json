@@ -5,7 +5,8 @@
   "shares": "shares per 1,000 reached",
   "saves": "saves per 1,000 reached",
   "watch": "watch-through (estimated)",
-  "hold": "viewers kept past 3 s (1 - skip rate)"
+  "hold": "viewers kept past 3 s (1 - skip rate)",
+  "rewatch": "views per viewer (rewatches)"
  },
  "reels_used": 38,
  "old_account_reels": 31,
@@ -1448,6 +1449,61 @@
        "17921816763470955"
       ]
      }
+    },
+    "viral": {
+     "no viral trend": {
+      "n": 35,
+      "weight": 19.5,
+      "raw": 1.0,
+      "estimate": 1.0,
+      "range80": [
+       0.79,
+       1.26
+      ],
+      "range95": [
+       0.7,
+       1.43
+      ],
+      "direction": "worse",
+      "confidence": "low",
+      "posts": [
+       "18473441830184136",
+       "17890438071690702",
+       "18109037426366104",
+       "18117301793136671",
+       "17869733247678288",
+       "18113831446924996",
+       "18156677518542150",
+       "18171874225468938",
+       "18125397485054565",
+       "17953733442357295",
+       "17984850567155798",
+       "18120435718823044",
+       "18119915555101374",
+       "18123064015969315",
+       "17916585192571777",
+       "18081834407726962",
+       "18124821218065305",
+       "17935801851162485",
+       "18045261791841866",
+       "18124682015049998",
+       "17941580016406199",
+       "18159442831535249",
+       "18123401570517788",
+       "18086366573342861",
+       "18504580279110919",
+       "18118636574276188",
+       "18128578615923384",
+       "18124785923591526",
+       "18062450498569203",
+       "18660314026055060",
+       "18646743646024884",
+       "18242192779325969",
+       "18082291937765050",
+       "18120934466151321",
+       "17921816763470955"
+      ]
+     }
     }
    },
    "genres": {
@@ -1820,6 +1876,28 @@
        "direction": "better",
        "confidence": "low",
        "posts": [
+        "17921816763470955"
+       ]
+      }
+     },
+     "viral": {
+      "no viral trend": {
+       "n": 2,
+       "weight": 1.5,
+       "raw": 1.23,
+       "estimate": 1.07,
+       "range80": [
+        0.64,
+        1.8
+       ],
+       "range95": [
+        0.48,
+        2.38
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "18118636574276188",
         "17921816763470955"
        ]
       }
@@ -2215,6 +2293,28 @@
         "18124785923591526"
        ]
       }
+     },
+     "viral": {
+      "no viral trend": {
+       "n": 2,
+       "weight": 1.0,
+       "raw": 0.98,
+       "estimate": 0.99,
+       "range80": [
+        0.57,
+        1.73
+       ],
+       "range95": [
+        0.43,
+        2.31
+       ],
+       "direction": "worse",
+       "confidence": "low",
+       "posts": [
+        "18124821218065305",
+        "18124785923591526"
+       ]
+      }
      }
     },
     "hot-take": {
@@ -2469,6 +2569,27 @@
         "18159442831535249"
        ]
       }
+     },
+     "viral": {
+      "no viral trend": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 0.7,
+       "estimate": 0.95,
+       "range80": [
+        0.53,
+        1.72
+       ],
+       "range95": [
+        0.39,
+        2.34
+       ],
+       "direction": "worse",
+       "confidence": "low",
+       "posts": [
+        "18159442831535249"
+       ]
+      }
      }
     },
     "how-it-works": {
@@ -2681,6 +2802,27 @@
         "18123064015969315"
        ]
       }
+     },
+     "viral": {
+      "no viral trend": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 0.83,
+       "estimate": 0.97,
+       "range80": [
+        0.54,
+        1.76
+       ],
+       "range95": [
+        0.4,
+        2.4
+       ],
+       "direction": "worse",
+       "confidence": "low",
+       "posts": [
+        "18123064015969315"
+       ]
+      }
      }
     },
     "mini-drama": {
@@ -2886,6 +3028,27 @@
        "range95": [
         0.36,
         2.19
+       ],
+       "direction": "worse",
+       "confidence": "low",
+       "posts": [
+        "17916585192571777"
+       ]
+      }
+     },
+     "viral": {
+      "no viral trend": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 0.73,
+       "estimate": 0.96,
+       "range80": [
+        0.53,
+        1.72
+       ],
+       "range95": [
+        0.39,
+        2.36
        ],
        "direction": "worse",
        "confidence": "low",
@@ -3267,6 +3430,28 @@
         "18660314026055060"
        ]
       }
+     },
+     "viral": {
+      "no viral trend": {
+       "n": 2,
+       "weight": 1.0,
+       "raw": 0.44,
+       "estimate": 0.82,
+       "range80": [
+        0.47,
+        1.42
+       ],
+       "range95": [
+        0.35,
+        1.9
+       ],
+       "direction": "worse",
+       "confidence": "low",
+       "posts": [
+        "18045261791841866",
+        "18660314026055060"
+       ]
+      }
      }
     },
     "myth-busted": {
@@ -3474,6 +3659,27 @@
         2.49
        ],
        "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "18081834407726962"
+       ]
+      }
+     },
+     "viral": {
+      "no viral trend": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 0.6,
+       "estimate": 0.93,
+       "range80": [
+        0.51,
+        1.68
+       ],
+       "range95": [
+        0.38,
+        2.29
+       ],
+       "direction": "worse",
        "confidence": "low",
        "posts": [
         "18081834407726962"
@@ -3791,6 +3997,28 @@
        "range95": [
         0.41,
         1.99
+       ],
+       "direction": "worse",
+       "confidence": "low",
+       "posts": [
+        "18123401570517788",
+        "18242192779325969"
+       ]
+      }
+     },
+     "viral": {
+      "no viral trend": {
+       "n": 2,
+       "weight": 1.5,
+       "raw": 0.86,
+       "estimate": 0.95,
+       "range80": [
+        0.56,
+        1.6
+       ],
+       "range95": [
+        0.43,
+        2.11
        ],
        "direction": "worse",
        "confidence": "low",
@@ -4134,6 +4362,28 @@
        "direction": "better",
        "confidence": "low",
        "posts": [
+        "18082291937765050"
+       ]
+      }
+     },
+     "viral": {
+      "no viral trend": {
+       "n": 2,
+       "weight": 1.5,
+       "raw": 2.69,
+       "estimate": 1.39,
+       "range80": [
+        0.83,
+        2.34
+       ],
+       "range95": [
+        0.63,
+        3.08
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "18086366573342861",
         "18082291937765050"
        ]
       }
@@ -4511,6 +4761,28 @@
         "18062450498569203"
        ]
       }
+     },
+     "viral": {
+      "no viral trend": {
+       "n": 2,
+       "weight": 1.0,
+       "raw": 2.14,
+       "estimate": 1.21,
+       "range80": [
+        0.7,
+        2.1
+       ],
+       "range95": [
+        0.52,
+        2.81
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "17935801851162485",
+        "18062450498569203"
+       ]
+      }
      }
     },
     "scam-exposed": {
@@ -4765,6 +5037,27 @@
         "18124682015049998"
        ]
       }
+     },
+     "viral": {
+      "no viral trend": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 0.61,
+       "estimate": 0.93,
+       "range80": [
+        0.52,
+        1.68
+       ],
+       "range95": [
+        0.38,
+        2.3
+       ],
+       "direction": "worse",
+       "confidence": "low",
+       "posts": [
+        "18124682015049998"
+       ]
+      }
      }
     },
     "survive-the-month": {
@@ -5012,6 +5305,27 @@
        "range95": [
         0.48,
         2.89
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "18504580279110919"
+       ]
+      }
+     },
+     "viral": {
+      "no viral trend": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 1.71,
+       "estimate": 1.08,
+       "range80": [
+        0.6,
+        1.95
+       ],
+       "range95": [
+        0.44,
+        2.66
        ],
        "direction": "better",
        "confidence": "low",
@@ -5351,6 +5665,28 @@
         2.26
        ],
        "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "18128578615923384",
+        "18120934466151321"
+       ]
+      }
+     },
+     "viral": {
+      "no viral trend": {
+       "n": 2,
+       "weight": 1.5,
+       "raw": 0.88,
+       "estimate": 0.96,
+       "range80": [
+        0.57,
+        1.61
+       ],
+       "range95": [
+        0.43,
+        2.12
+       ],
+       "direction": "worse",
        "confidence": "low",
        "posts": [
         "18128578615923384",
@@ -5764,6 +6100,28 @@
        "direction": "better",
        "confidence": "low",
        "posts": [
+        "18646743646024884"
+       ]
+      }
+     },
+     "viral": {
+      "no viral trend": {
+       "n": 2,
+       "weight": 1.0,
+       "raw": 0.65,
+       "estimate": 0.9,
+       "range80": [
+        0.52,
+        1.56
+       ],
+       "range95": [
+        0.39,
+        2.09
+       ],
+       "direction": "worse",
+       "confidence": "low",
+       "posts": [
+        "17941580016406199",
         "18646743646024884"
        ]
       }
@@ -7014,6 +7372,50 @@
        "17921816763470955"
       ]
      }
+    },
+    "viral": {
+     "no viral trend": {
+      "n": 24,
+      "weight": 15.5,
+      "raw": 1.0,
+      "estimate": 1.0,
+      "range80": [
+       0.86,
+       1.16
+      ],
+      "range95": [
+       0.8,
+       1.25
+      ],
+      "direction": "better",
+      "confidence": "low",
+      "posts": [
+       "18123064015969315",
+       "17916585192571777",
+       "18081834407726962",
+       "18124821218065305",
+       "17935801851162485",
+       "18045261791841866",
+       "18124682015049998",
+       "17941580016406199",
+       "18159442831535249",
+       "18123401570517788",
+       "18086366573342861",
+       "18504580279110919",
+       "18118636574276188",
+       "18128578615923384",
+       "18124785923591526",
+       "18062450498569203",
+       "18646743646024884",
+       "18242192779325969",
+       "18082291937765050",
+       "18120934466151321",
+       "17921816763470955",
+       "17984342481135437",
+       "18029233541715423",
+       "18123626627598390"
+      ]
+     }
     }
    },
    "genres": {
@@ -7386,6 +7788,28 @@
        "direction": "better",
        "confidence": "low",
        "posts": [
+        "17921816763470955"
+       ]
+      }
+     },
+     "viral": {
+      "no viral trend": {
+       "n": 2,
+       "weight": 1.5,
+       "raw": 0.86,
+       "estimate": 0.95,
+       "range80": [
+        0.7,
+        1.29
+       ],
+       "range95": [
+        0.6,
+        1.51
+       ],
+       "direction": "worse",
+       "confidence": "low",
+       "posts": [
+        "18118636574276188",
         "17921816763470955"
        ]
       }
@@ -7781,6 +8205,28 @@
         "18124785923591526"
        ]
       }
+     },
+     "viral": {
+      "no viral trend": {
+       "n": 2,
+       "weight": 1.0,
+       "raw": 0.86,
+       "estimate": 0.96,
+       "range80": [
+        0.7,
+        1.33
+       ],
+       "range95": [
+        0.59,
+        1.57
+       ],
+       "direction": "worse",
+       "confidence": "low",
+       "posts": [
+        "18124821218065305",
+        "18124785923591526"
+       ]
+      }
      }
     },
     "hot-take": {
@@ -8035,6 +8481,27 @@
         "18159442831535249"
        ]
       }
+     },
+     "viral": {
+      "no viral trend": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 0.86,
+       "estimate": 0.98,
+       "range80": [
+        0.7,
+        1.38
+       ],
+       "range95": [
+        0.58,
+        1.65
+       ],
+       "direction": "worse",
+       "confidence": "low",
+       "posts": [
+        "18159442831535249"
+       ]
+      }
      }
     },
     "how-it-works": {
@@ -8247,6 +8714,27 @@
         "18123064015969315"
        ]
       }
+     },
+     "viral": {
+      "no viral trend": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 0.86,
+       "estimate": 0.98,
+       "range80": [
+        0.7,
+        1.38
+       ],
+       "range95": [
+        0.58,
+        1.65
+       ],
+       "direction": "worse",
+       "confidence": "low",
+       "posts": [
+        "18123064015969315"
+       ]
+      }
      }
     },
     "mini-drama": {
@@ -8452,6 +8940,27 @@
        "range95": [
         0.53,
         1.49
+       ],
+       "direction": "worse",
+       "confidence": "low",
+       "posts": [
+        "17916585192571777"
+       ]
+      }
+     },
+     "viral": {
+      "no viral trend": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 0.86,
+       "estimate": 0.98,
+       "range80": [
+        0.7,
+        1.38
+       ],
+       "range95": [
+        0.58,
+        1.65
        ],
        "direction": "worse",
        "confidence": "low",
@@ -8713,6 +9222,27 @@
         "18045261791841866"
        ]
       }
+     },
+     "viral": {
+      "no viral trend": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 0.86,
+       "estimate": 0.98,
+       "range80": [
+        0.7,
+        1.38
+       ],
+       "range95": [
+        0.58,
+        1.65
+       ],
+       "direction": "worse",
+       "confidence": "low",
+       "posts": [
+        "18045261791841866"
+       ]
+      }
      }
     },
     "myth-busted": {
@@ -8920,6 +9450,27 @@
         1.89
        ],
        "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "18081834407726962"
+       ]
+      }
+     },
+     "viral": {
+      "no viral trend": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 0.86,
+       "estimate": 0.98,
+       "range80": [
+        0.7,
+        1.38
+       ],
+       "range95": [
+        0.58,
+        1.65
+       ],
+       "direction": "worse",
        "confidence": "low",
        "posts": [
         "18081834407726962"
@@ -9293,6 +9844,29 @@
         "17984342481135437"
        ]
       }
+     },
+     "viral": {
+      "no viral trend": {
+       "n": 3,
+       "weight": 2.5,
+       "raw": 0.86,
+       "estimate": 0.93,
+       "range80": [
+        0.71,
+        1.23
+       ],
+       "range95": [
+        0.62,
+        1.42
+       ],
+       "direction": "worse",
+       "confidence": "low",
+       "posts": [
+        "18123401570517788",
+        "18242192779325969",
+        "17984342481135437"
+       ]
+      }
      }
     },
     "red-flag-green-flag": {
@@ -9628,6 +10202,28 @@
        "direction": "better",
        "confidence": "low",
        "posts": [
+        "18082291937765050"
+       ]
+      }
+     },
+     "viral": {
+      "no viral trend": {
+       "n": 2,
+       "weight": 1.5,
+       "raw": 1.91,
+       "estimate": 1.24,
+       "range80": [
+        0.92,
+        1.68
+       ],
+       "range95": [
+        0.78,
+        1.97
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "18086366573342861",
         "18082291937765050"
        ]
       }
@@ -10125,6 +10721,29 @@
         "18062450498569203"
        ]
       }
+     },
+     "viral": {
+      "no viral trend": {
+       "n": 3,
+       "weight": 2.0,
+       "raw": 1.51,
+       "estimate": 1.18,
+       "range80": [
+        0.89,
+        1.57
+       ],
+       "range95": [
+        0.76,
+        1.82
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "17935801851162485",
+        "18062450498569203",
+        "18029233541715423"
+       ]
+      }
      }
     },
     "rich-for-a-night": {
@@ -10372,6 +10991,27 @@
        "range95": [
         0.54,
         1.44
+       ],
+       "direction": "worse",
+       "confidence": "low",
+       "posts": [
+        "18123626627598390"
+       ]
+      }
+     },
+     "viral": {
+      "no viral trend": {
+       "n": 1,
+       "weight": 1.0,
+       "raw": 0.86,
+       "estimate": 0.96,
+       "range80": [
+        0.7,
+        1.33
+       ],
+       "range95": [
+        0.59,
+        1.57
        ],
        "direction": "worse",
        "confidence": "low",
@@ -10633,6 +11273,27 @@
         "18124682015049998"
        ]
       }
+     },
+     "viral": {
+      "no viral trend": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 0.86,
+       "estimate": 0.98,
+       "range80": [
+        0.7,
+        1.38
+       ],
+       "range95": [
+        0.58,
+        1.65
+       ],
+       "direction": "worse",
+       "confidence": "low",
+       "posts": [
+        "18124682015049998"
+       ]
+      }
      }
     },
     "survive-the-month": {
@@ -10882,6 +11543,27 @@
         1.89
        ],
        "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "18504580279110919"
+       ]
+      }
+     },
+     "viral": {
+      "no viral trend": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 0.86,
+       "estimate": 0.98,
+       "range80": [
+        0.7,
+        1.38
+       ],
+       "range95": [
+        0.58,
+        1.65
+       ],
+       "direction": "worse",
        "confidence": "low",
        "posts": [
         "18504580279110919"
@@ -11219,6 +11901,28 @@
         1.67
        ],
        "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "18128578615923384",
+        "18120934466151321"
+       ]
+      }
+     },
+     "viral": {
+      "no viral trend": {
+       "n": 2,
+       "weight": 1.5,
+       "raw": 0.86,
+       "estimate": 0.95,
+       "range80": [
+        0.7,
+        1.29
+       ],
+       "range95": [
+        0.6,
+        1.51
+       ],
+       "direction": "worse",
        "confidence": "low",
        "posts": [
         "18128578615923384",
@@ -11632,6 +12336,28 @@
        "direction": "better",
        "confidence": "low",
        "posts": [
+        "18646743646024884"
+       ]
+      }
+     },
+     "viral": {
+      "no viral trend": {
+       "n": 2,
+       "weight": 1.0,
+       "raw": 0.86,
+       "estimate": 0.96,
+       "range80": [
+        0.7,
+        1.33
+       ],
+       "range95": [
+        0.59,
+        1.57
+       ],
+       "direction": "worse",
+       "confidence": "low",
+       "posts": [
+        "17941580016406199",
         "18646743646024884"
        ]
       }
@@ -12882,6 +13608,50 @@
        "17921816763470955"
       ]
      }
+    },
+    "viral": {
+     "no viral trend": {
+      "n": 24,
+      "weight": 15.5,
+      "raw": 1.0,
+      "estimate": 1.0,
+      "range80": [
+       0.88,
+       1.14
+      ],
+      "range95": [
+       0.82,
+       1.22
+      ],
+      "direction": "worse",
+      "confidence": "low",
+      "posts": [
+       "18123064015969315",
+       "17916585192571777",
+       "18081834407726962",
+       "18124821218065305",
+       "17935801851162485",
+       "18045261791841866",
+       "18124682015049998",
+       "17941580016406199",
+       "18159442831535249",
+       "18123401570517788",
+       "18086366573342861",
+       "18504580279110919",
+       "18118636574276188",
+       "18128578615923384",
+       "18124785923591526",
+       "18062450498569203",
+       "18646743646024884",
+       "18242192779325969",
+       "18082291937765050",
+       "18120934466151321",
+       "17921816763470955",
+       "17984342481135437",
+       "18029233541715423",
+       "18123626627598390"
+      ]
+     }
     }
    },
    "genres": {
@@ -13254,6 +14024,28 @@
        "direction": "worse",
        "confidence": "low",
        "posts": [
+        "17921816763470955"
+       ]
+      }
+     },
+     "viral": {
+      "no viral trend": {
+       "n": 2,
+       "weight": 1.5,
+       "raw": 0.91,
+       "estimate": 0.97,
+       "range80": [
+        0.75,
+        1.26
+       ],
+       "range95": [
+        0.65,
+        1.44
+       ],
+       "direction": "worse",
+       "confidence": "low",
+       "posts": [
+        "18118636574276188",
         "17921816763470955"
        ]
       }
@@ -13649,6 +14441,28 @@
         "18124785923591526"
        ]
       }
+     },
+     "viral": {
+      "no viral trend": {
+       "n": 2,
+       "weight": 1.0,
+       "raw": 0.91,
+       "estimate": 0.98,
+       "range80": [
+        0.74,
+        1.29
+       ],
+       "range95": [
+        0.64,
+        1.49
+       ],
+       "direction": "worse",
+       "confidence": "low",
+       "posts": [
+        "18124821218065305",
+        "18124785923591526"
+       ]
+      }
      }
     },
     "hot-take": {
@@ -13903,6 +14717,27 @@
         "18159442831535249"
        ]
       }
+     },
+     "viral": {
+      "no viral trend": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 0.91,
+       "estimate": 0.99,
+       "range80": [
+        0.73,
+        1.32
+       ],
+       "range95": [
+        0.63,
+        1.55
+       ],
+       "direction": "worse",
+       "confidence": "low",
+       "posts": [
+        "18159442831535249"
+       ]
+      }
      }
     },
     "how-it-works": {
@@ -14115,6 +14950,27 @@
         "18123064015969315"
        ]
       }
+     },
+     "viral": {
+      "no viral trend": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 0.91,
+       "estimate": 0.99,
+       "range80": [
+        0.73,
+        1.32
+       ],
+       "range95": [
+        0.63,
+        1.55
+       ],
+       "direction": "worse",
+       "confidence": "low",
+       "posts": [
+        "18123064015969315"
+       ]
+      }
      }
     },
     "mini-drama": {
@@ -14322,6 +15178,27 @@
         1.61
        ],
        "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "17916585192571777"
+       ]
+      }
+     },
+     "viral": {
+      "no viral trend": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 0.91,
+       "estimate": 0.99,
+       "range80": [
+        0.73,
+        1.32
+       ],
+       "range95": [
+        0.63,
+        1.55
+       ],
+       "direction": "worse",
        "confidence": "low",
        "posts": [
         "17916585192571777"
@@ -14581,6 +15458,27 @@
         "18045261791841866"
        ]
       }
+     },
+     "viral": {
+      "no viral trend": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 3.26,
+       "estimate": 1.18,
+       "range80": [
+        0.88,
+        1.59
+       ],
+       "range95": [
+        0.75,
+        1.86
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "18045261791841866"
+       ]
+      }
      }
     },
     "myth-busted": {
@@ -14786,6 +15684,27 @@
        "range95": [
         0.6,
         1.47
+       ],
+       "direction": "worse",
+       "confidence": "low",
+       "posts": [
+        "18081834407726962"
+       ]
+      }
+     },
+     "viral": {
+      "no viral trend": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 0.91,
+       "estimate": 0.99,
+       "range80": [
+        0.73,
+        1.32
+       ],
+       "range95": [
+        0.63,
+        1.55
        ],
        "direction": "worse",
        "confidence": "low",
@@ -15161,6 +16080,29 @@
         "17984342481135437"
        ]
       }
+     },
+     "viral": {
+      "no viral trend": {
+       "n": 3,
+       "weight": 2.5,
+       "raw": 0.91,
+       "estimate": 0.96,
+       "range80": [
+        0.76,
+        1.21
+       ],
+       "range95": [
+        0.67,
+        1.37
+       ],
+       "direction": "worse",
+       "confidence": "low",
+       "posts": [
+        "18123401570517788",
+        "18242192779325969",
+        "17984342481135437"
+       ]
+      }
      }
     },
     "red-flag-green-flag": {
@@ -15496,6 +16438,28 @@
        "direction": "worse",
        "confidence": "low",
        "posts": [
+        "18082291937765050"
+       ]
+      }
+     },
+     "viral": {
+      "no viral trend": {
+       "n": 2,
+       "weight": 1.5,
+       "raw": 0.91,
+       "estimate": 0.97,
+       "range80": [
+        0.75,
+        1.26
+       ],
+       "range95": [
+        0.65,
+        1.44
+       ],
+       "direction": "worse",
+       "confidence": "low",
+       "posts": [
+        "18086366573342861",
         "18082291937765050"
        ]
       }
@@ -15993,6 +16957,29 @@
         "18062450498569203"
        ]
       }
+     },
+     "viral": {
+      "no viral trend": {
+       "n": 3,
+       "weight": 2.0,
+       "raw": 0.91,
+       "estimate": 0.96,
+       "range80": [
+        0.75,
+        1.23
+       ],
+       "range95": [
+        0.66,
+        1.4
+       ],
+       "direction": "worse",
+       "confidence": "low",
+       "posts": [
+        "17935801851162485",
+        "18062450498569203",
+        "18029233541715423"
+       ]
+      }
      }
     },
     "rich-for-a-night": {
@@ -16242,6 +17229,27 @@
         1.54
        ],
        "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "18123626627598390"
+       ]
+      }
+     },
+     "viral": {
+      "no viral trend": {
+       "n": 1,
+       "weight": 1.0,
+       "raw": 0.91,
+       "estimate": 0.98,
+       "range80": [
+        0.74,
+        1.29
+       ],
+       "range95": [
+        0.64,
+        1.49
+       ],
+       "direction": "worse",
        "confidence": "low",
        "posts": [
         "18123626627598390"
@@ -16501,6 +17509,27 @@
         "18124682015049998"
        ]
       }
+     },
+     "viral": {
+      "no viral trend": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 0.91,
+       "estimate": 0.99,
+       "range80": [
+        0.73,
+        1.32
+       ],
+       "range95": [
+        0.63,
+        1.55
+       ],
+       "direction": "worse",
+       "confidence": "low",
+       "posts": [
+        "18124682015049998"
+       ]
+      }
      }
     },
     "survive-the-month": {
@@ -16748,6 +17777,27 @@
        "range95": [
         0.6,
         1.47
+       ],
+       "direction": "worse",
+       "confidence": "low",
+       "posts": [
+        "18504580279110919"
+       ]
+      }
+     },
+     "viral": {
+      "no viral trend": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 0.91,
+       "estimate": 0.99,
+       "range80": [
+        0.73,
+        1.32
+       ],
+       "range95": [
+        0.63,
+        1.55
        ],
        "direction": "worse",
        "confidence": "low",
@@ -17085,6 +18135,28 @@
        "range95": [
         0.62,
         1.38
+       ],
+       "direction": "worse",
+       "confidence": "low",
+       "posts": [
+        "18128578615923384",
+        "18120934466151321"
+       ]
+      }
+     },
+     "viral": {
+      "no viral trend": {
+       "n": 2,
+       "weight": 1.5,
+       "raw": 0.91,
+       "estimate": 0.97,
+       "range80": [
+        0.75,
+        1.26
+       ],
+       "range95": [
+        0.65,
+        1.44
        ],
        "direction": "worse",
        "confidence": "low",
@@ -17500,6 +18572,28 @@
        "direction": "worse",
        "confidence": "low",
        "posts": [
+        "18646743646024884"
+       ]
+      }
+     },
+     "viral": {
+      "no viral trend": {
+       "n": 2,
+       "weight": 1.0,
+       "raw": 2.22,
+       "estimate": 1.22,
+       "range80": [
+        0.93,
+        1.61
+       ],
+       "range95": [
+        0.8,
+        1.86
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "17941580016406199",
         "18646743646024884"
        ]
       }
@@ -18648,6 +19742,47 @@
        "18123626627598390"
       ]
      }
+    },
+    "viral": {
+     "no viral trend": {
+      "n": 21,
+      "weight": 14.0,
+      "raw": 1.0,
+      "estimate": 1.0,
+      "range80": [
+       0.94,
+       1.07
+      ],
+      "range95": [
+       0.9,
+       1.11
+      ],
+      "direction": "better",
+      "confidence": "low",
+      "posts": [
+       "18124821218065305",
+       "17935801851162485",
+       "18045261791841866",
+       "18124682015049998",
+       "17941580016406199",
+       "18159442831535249",
+       "18123401570517788",
+       "18086366573342861",
+       "18504580279110919",
+       "18118636574276188",
+       "18128578615923384",
+       "18124785923591526",
+       "18062450498569203",
+       "18646743646024884",
+       "18242192779325969",
+       "18082291937765050",
+       "18120934466151321",
+       "17921816763470955",
+       "17984342481135437",
+       "18029233541715423",
+       "18123626627598390"
+      ]
+     }
     }
    },
    "genres": {
@@ -19020,6 +20155,28 @@
        "direction": "better",
        "confidence": "low",
        "posts": [
+        "17921816763470955"
+       ]
+      }
+     },
+     "viral": {
+      "no viral trend": {
+       "n": 2,
+       "weight": 1.5,
+       "raw": 1.01,
+       "estimate": 1.0,
+       "range80": [
+        0.88,
+        1.14
+       ],
+       "range95": [
+        0.82,
+        1.22
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "18118636574276188",
         "17921816763470955"
        ]
       }
@@ -19415,6 +20572,28 @@
         "18124785923591526"
        ]
       }
+     },
+     "viral": {
+      "no viral trend": {
+       "n": 2,
+       "weight": 1.0,
+       "raw": 1.15,
+       "estimate": 1.04,
+       "range80": [
+        0.9,
+        1.19
+       ],
+       "range95": [
+        0.84,
+        1.28
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "18124821218065305",
+        "18124785923591526"
+       ]
+      }
      }
     },
     "hot-take": {
@@ -19669,6 +20848,27 @@
         "18159442831535249"
        ]
       }
+     },
+     "viral": {
+      "no viral trend": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 0.95,
+       "estimate": 0.99,
+       "range80": [
+        0.86,
+        1.15
+       ],
+       "range95": [
+        0.79,
+        1.24
+       ],
+       "direction": "worse",
+       "confidence": "low",
+       "posts": [
+        "18159442831535249"
+       ]
+      }
      }
     },
     "money-mystery": {
@@ -19916,6 +21116,27 @@
        "range95": [
         0.8,
         1.26
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "18045261791841866"
+       ]
+      }
+     },
+     "viral": {
+      "no viral trend": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 1.18,
+       "estimate": 1.02,
+       "range80": [
+        0.88,
+        1.19
+       ],
+       "range95": [
+        0.82,
+        1.28
        ],
        "direction": "better",
        "confidence": "low",
@@ -20291,6 +21512,29 @@
         "17984342481135437"
        ]
       }
+     },
+     "viral": {
+      "no viral trend": {
+       "n": 3,
+       "weight": 2.5,
+       "raw": 0.97,
+       "estimate": 0.98,
+       "range80": [
+        0.88,
+        1.11
+       ],
+       "range95": [
+        0.82,
+        1.18
+       ],
+       "direction": "worse",
+       "confidence": "low",
+       "posts": [
+        "18123401570517788",
+        "18242192779325969",
+        "17984342481135437"
+       ]
+      }
      }
     },
     "red-flag-green-flag": {
@@ -20626,6 +21870,28 @@
        "direction": "better",
        "confidence": "low",
        "posts": [
+        "18082291937765050"
+       ]
+      }
+     },
+     "viral": {
+      "no viral trend": {
+       "n": 2,
+       "weight": 1.5,
+       "raw": 1.23,
+       "estimate": 1.07,
+       "range80": [
+        0.94,
+        1.22
+       ],
+       "range95": [
+        0.88,
+        1.31
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "18086366573342861",
         "18082291937765050"
        ]
       }
@@ -21123,6 +22389,29 @@
         "18062450498569203"
        ]
       }
+     },
+     "viral": {
+      "no viral trend": {
+       "n": 3,
+       "weight": 2.0,
+       "raw": 1.01,
+       "estimate": 1.0,
+       "range80": [
+        0.89,
+        1.14
+       ],
+       "range95": [
+        0.83,
+        1.21
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "17935801851162485",
+        "18062450498569203",
+        "18029233541715423"
+       ]
+      }
      }
     },
     "rich-for-a-night": {
@@ -21370,6 +22659,27 @@
        "range95": [
         0.83,
         1.27
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "18123626627598390"
+       ]
+      }
+     },
+     "viral": {
+      "no viral trend": {
+       "n": 1,
+       "weight": 1.0,
+       "raw": 1.2,
+       "estimate": 1.05,
+       "range80": [
+        0.91,
+        1.2
+       ],
+       "range95": [
+        0.85,
+        1.29
        ],
        "direction": "better",
        "confidence": "low",
@@ -21631,6 +22941,27 @@
         "18124682015049998"
        ]
       }
+     },
+     "viral": {
+      "no viral trend": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 0.78,
+       "estimate": 0.96,
+       "range80": [
+        0.83,
+        1.12
+       ],
+       "range95": [
+        0.77,
+        1.21
+       ],
+       "direction": "worse",
+       "confidence": "low",
+       "posts": [
+        "18124682015049998"
+       ]
+      }
      }
     },
     "survive-the-month": {
@@ -21880,6 +23211,27 @@
         1.28
        ],
        "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "18504580279110919"
+       ]
+      }
+     },
+     "viral": {
+      "no viral trend": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 0.98,
+       "estimate": 1.0,
+       "range80": [
+        0.86,
+        1.16
+       ],
+       "range95": [
+        0.8,
+        1.25
+       ],
+       "direction": "worse",
        "confidence": "low",
        "posts": [
         "18504580279110919"
@@ -22215,6 +23567,28 @@
        "range95": [
         0.8,
         1.19
+       ],
+       "direction": "worse",
+       "confidence": "low",
+       "posts": [
+        "18128578615923384",
+        "18120934466151321"
+       ]
+      }
+     },
+     "viral": {
+      "no viral trend": {
+       "n": 2,
+       "weight": 1.5,
+       "raw": 0.88,
+       "estimate": 0.96,
+       "range80": [
+        0.84,
+        1.09
+       ],
+       "range95": [
+        0.78,
+        1.17
        ],
        "direction": "worse",
        "confidence": "low",
@@ -22630,6 +24004,28 @@
        "direction": "better",
        "confidence": "low",
        "posts": [
+        "18646743646024884"
+       ]
+      }
+     },
+     "viral": {
+      "no viral trend": {
+       "n": 2,
+       "weight": 1.0,
+       "raw": 0.74,
+       "estimate": 0.93,
+       "range80": [
+        0.81,
+        1.07
+       ],
+       "range95": [
+        0.75,
+        1.15
+       ],
+       "direction": "worse",
+       "confidence": "low",
+       "posts": [
+        "17941580016406199",
         "18646743646024884"
        ]
       }
@@ -23880,6 +25276,50 @@
        "17921816763470955"
       ]
      }
+    },
+    "viral": {
+     "no viral trend": {
+      "n": 24,
+      "weight": 15.5,
+      "raw": 1.0,
+      "estimate": 1.0,
+      "range80": [
+       0.96,
+       1.04
+      ],
+      "range95": [
+       0.94,
+       1.07
+      ],
+      "direction": "better",
+      "confidence": "low",
+      "posts": [
+       "18123064015969315",
+       "17916585192571777",
+       "18081834407726962",
+       "18124821218065305",
+       "17935801851162485",
+       "18045261791841866",
+       "18124682015049998",
+       "17941580016406199",
+       "18159442831535249",
+       "18123401570517788",
+       "18086366573342861",
+       "18504580279110919",
+       "18118636574276188",
+       "18128578615923384",
+       "18124785923591526",
+       "18062450498569203",
+       "18646743646024884",
+       "18242192779325969",
+       "18082291937765050",
+       "18120934466151321",
+       "17921816763470955",
+       "17984342481135437",
+       "18029233541715423",
+       "18123626627598390"
+      ]
+     }
     }
    },
    "genres": {
@@ -24252,6 +25692,28 @@
        "direction": "better",
        "confidence": "low",
        "posts": [
+        "17921816763470955"
+       ]
+      }
+     },
+     "viral": {
+      "no viral trend": {
+       "n": 2,
+       "weight": 1.5,
+       "raw": 1.03,
+       "estimate": 1.01,
+       "range80": [
+        0.92,
+        1.1
+       ],
+       "range95": [
+        0.88,
+        1.16
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "18118636574276188",
         "17921816763470955"
        ]
       }
@@ -24647,6 +26109,28 @@
         "18124785923591526"
        ]
       }
+     },
+     "viral": {
+      "no viral trend": {
+       "n": 2,
+       "weight": 1.0,
+       "raw": 1.16,
+       "estimate": 1.04,
+       "range80": [
+        0.95,
+        1.14
+       ],
+       "range95": [
+        0.9,
+        1.2
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "18124821218065305",
+        "18124785923591526"
+       ]
+      }
      }
     },
     "hot-take": {
@@ -24901,6 +26385,27 @@
         "18159442831535249"
        ]
       }
+     },
+     "viral": {
+      "no viral trend": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 0.85,
+       "estimate": 0.98,
+       "range80": [
+        0.88,
+        1.08
+       ],
+       "range95": [
+        0.84,
+        1.14
+       ],
+       "direction": "worse",
+       "confidence": "low",
+       "posts": [
+        "18159442831535249"
+       ]
+      }
      }
     },
     "how-it-works": {
@@ -25113,6 +26618,27 @@
         "18123064015969315"
        ]
       }
+     },
+     "viral": {
+      "no viral trend": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 1.05,
+       "estimate": 1.01,
+       "range80": [
+        0.91,
+        1.11
+       ],
+       "range95": [
+        0.86,
+        1.17
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "18123064015969315"
+       ]
+      }
      }
     },
     "mini-drama": {
@@ -25307,6 +26833,27 @@
      },
      "hook_length": {
       "hook 6-9 words": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 0.94,
+       "estimate": 0.99,
+       "range80": [
+        0.9,
+        1.1
+       ],
+       "range95": [
+        0.85,
+        1.16
+       ],
+       "direction": "worse",
+       "confidence": "low",
+       "posts": [
+        "17916585192571777"
+       ]
+      }
+     },
+     "viral": {
+      "no viral trend": {
        "n": 1,
        "weight": 0.5,
        "raw": 0.94,
@@ -25579,6 +27126,27 @@
         "18045261791841866"
        ]
       }
+     },
+     "viral": {
+      "no viral trend": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 1.05,
+       "estimate": 1.01,
+       "range80": [
+        0.91,
+        1.11
+       ],
+       "range95": [
+        0.86,
+        1.17
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "18045261791841866"
+       ]
+      }
      }
     },
     "myth-busted": {
@@ -25784,6 +27352,27 @@
        "range95": [
         0.84,
         1.14
+       ],
+       "direction": "worse",
+       "confidence": "low",
+       "posts": [
+        "18081834407726962"
+       ]
+      }
+     },
+     "viral": {
+      "no viral trend": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 0.93,
+       "estimate": 0.99,
+       "range80": [
+        0.9,
+        1.09
+       ],
+       "range95": [
+        0.85,
+        1.15
        ],
        "direction": "worse",
        "confidence": "low",
@@ -26159,6 +27748,29 @@
         "17984342481135437"
        ]
       }
+     },
+     "viral": {
+      "no viral trend": {
+       "n": 3,
+       "weight": 2.5,
+       "raw": 0.98,
+       "estimate": 0.99,
+       "range80": [
+        0.92,
+        1.07
+       ],
+       "range95": [
+        0.88,
+        1.12
+       ],
+       "direction": "worse",
+       "confidence": "low",
+       "posts": [
+        "18123401570517788",
+        "18242192779325969",
+        "17984342481135437"
+       ]
+      }
      }
     },
     "red-flag-green-flag": {
@@ -26494,6 +28106,28 @@
        "direction": "better",
        "confidence": "low",
        "posts": [
+        "18082291937765050"
+       ]
+      }
+     },
+     "viral": {
+      "no viral trend": {
+       "n": 2,
+       "weight": 1.5,
+       "raw": 1.08,
+       "estimate": 1.03,
+       "range80": [
+        0.94,
+        1.12
+       ],
+       "range95": [
+        0.9,
+        1.17
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "18086366573342861",
         "18082291937765050"
        ]
       }
@@ -26991,6 +28625,29 @@
         "18062450498569203"
        ]
       }
+     },
+     "viral": {
+      "no viral trend": {
+       "n": 3,
+       "weight": 2.0,
+       "raw": 1.09,
+       "estimate": 1.03,
+       "range80": [
+        0.95,
+        1.12
+       ],
+       "range95": [
+        0.91,
+        1.18
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "17935801851162485",
+        "18062450498569203",
+        "18029233541715423"
+       ]
+      }
      }
     },
     "rich-for-a-night": {
@@ -27227,6 +28884,27 @@
      },
      "hook_length": {
       "hook 6-9 words": {
+       "n": 1,
+       "weight": 1.0,
+       "raw": 1.01,
+       "estimate": 1.0,
+       "range80": [
+        0.91,
+        1.1
+       ],
+       "range95": [
+        0.87,
+        1.16
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "18123626627598390"
+       ]
+      }
+     },
+     "viral": {
+      "no viral trend": {
        "n": 1,
        "weight": 1.0,
        "raw": 1.01,
@@ -27499,6 +29177,27 @@
         "18124682015049998"
        ]
       }
+     },
+     "viral": {
+      "no viral trend": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 0.9,
+       "estimate": 0.99,
+       "range80": [
+        0.89,
+        1.09
+       ],
+       "range95": [
+        0.85,
+        1.15
+       ],
+       "direction": "worse",
+       "confidence": "low",
+       "posts": [
+        "18124682015049998"
+       ]
+      }
      }
     },
     "survive-the-month": {
@@ -27746,6 +29445,27 @@
        "range95": [
         0.87,
         1.18
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "18504580279110919"
+       ]
+      }
+     },
+     "viral": {
+      "no viral trend": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 1.16,
+       "estimate": 1.02,
+       "range80": [
+        0.92,
+        1.13
+       ],
+       "range95": [
+        0.88,
+        1.19
        ],
        "direction": "better",
        "confidence": "low",
@@ -28083,6 +29803,28 @@
        "range95": [
         0.81,
         1.06
+       ],
+       "direction": "worse",
+       "confidence": "low",
+       "posts": [
+        "18128578615923384",
+        "18120934466151321"
+       ]
+      }
+     },
+     "viral": {
+      "no viral trend": {
+       "n": 2,
+       "weight": 1.5,
+       "raw": 0.81,
+       "estimate": 0.93,
+       "range80": [
+        0.85,
+        1.02
+       ],
+       "range95": [
+        0.81,
+        1.07
        ],
        "direction": "worse",
        "confidence": "low",
@@ -28501,10 +30243,6268 @@
         "18646743646024884"
        ]
       }
+     },
+     "viral": {
+      "no viral trend": {
+       "n": 2,
+       "weight": 1.0,
+       "raw": 0.95,
+       "estimate": 0.99,
+       "range80": [
+        0.9,
+        1.08
+       ],
+       "range95": [
+        0.85,
+        1.14
+       ],
+       "direction": "worse",
+       "confidence": "low",
+       "posts": [
+        "17941580016406199",
+        "18646743646024884"
+       ]
+      }
+     }
+    }
+   }
+  },
+  "rewatch": {
+   "account": {
+    "hook_type": {
+     "question": {
+      "n": 6,
+      "weight": 4.5,
+      "raw": 0.98,
+      "estimate": 0.99,
+      "range80": [
+       0.97,
+       1.01
+      ],
+      "range95": [
+       0.96,
+       1.02
+      ],
+      "direction": "worse",
+      "confidence": "low",
+      "posts": [
+       "18123064015969315",
+       "18124682015049998",
+       "18086366573342861",
+       "18082291937765050",
+       "17921816763470955",
+       "18029233541715423"
+      ]
+     },
+     "story cold open": {
+      "n": 5,
+      "weight": 4.0,
+      "raw": 0.99,
+      "estimate": 0.99,
+      "range80": [
+       0.97,
+       1.02
+      ],
+      "range95": [
+       0.96,
+       1.03
+      ],
+      "direction": "worse",
+      "confidence": "low",
+      "posts": [
+       "17916585192571777",
+       "18128578615923384",
+       "18242192779325969",
+       "18120934466151321",
+       "18123626627598390"
+      ]
+     },
+     "myth to bust": {
+      "n": 1,
+      "weight": 0.5,
+      "raw": 0.94,
+      "estimate": 0.99,
+      "range80": [
+       0.96,
+       1.02
+      ],
+      "range95": [
+       0.94,
+       1.04
+      ],
+      "direction": "worse",
+      "confidence": "low",
+      "posts": [
+       "18081834407726962"
+      ]
+     },
+     "relatable situation": {
+      "n": 4,
+      "weight": 2.0,
+      "raw": 1.01,
+      "estimate": 1.0,
+      "range80": [
+       0.98,
+       1.03
+      ],
+      "range95": [
+       0.96,
+       1.05
+      ],
+      "direction": "better",
+      "confidence": "low",
+      "posts": [
+       "18124821218065305",
+       "17935801851162485",
+       "18124785923591526",
+       "18646743646024884"
+      ]
+     },
+     "mystery or open loop": {
+      "n": 3,
+      "weight": 2.0,
+      "raw": 1.05,
+      "estimate": 1.02,
+      "range80": [
+       0.99,
+       1.05
+      ],
+      "range95": [
+       0.98,
+       1.06
+      ],
+      "direction": "better",
+      "confidence": "low",
+      "posts": [
+       "18045261791841866",
+       "18123401570517788",
+       "17984342481135437"
+      ]
+     },
+     "shocking number": {
+      "n": 2,
+      "weight": 1.0,
+      "raw": 0.99,
+      "estimate": 1.0,
+      "range80": [
+       0.97,
+       1.03
+      ],
+      "range95": [
+       0.95,
+       1.05
+      ],
+      "direction": "worse",
+      "confidence": "low",
+      "posts": [
+       "17941580016406199",
+       "18504580279110919"
+      ]
+     },
+     "bold claim or hot take": {
+      "n": 2,
+      "weight": 1.0,
+      "raw": 1.02,
+      "estimate": 1.01,
+      "range80": [
+       0.97,
+       1.04
+      ],
+      "range95": [
+       0.96,
+       1.05
+      ],
+      "direction": "better",
+      "confidence": "low",
+      "posts": [
+       "18159442831535249",
+       "18062450498569203"
+      ]
+     },
+     "challenge or dare": {
+      "n": 1,
+      "weight": 0.5,
+      "raw": 1.04,
+      "estimate": 1.01,
+      "range80": [
+       0.97,
+       1.04
+      ],
+      "range95": [
+       0.96,
+       1.06
+      ],
+      "direction": "better",
+      "confidence": "low",
+      "posts": [
+       "18118636574276188"
+      ]
+     }
+    },
+    "structure": {
+     "explainer": {
+      "n": 1,
+      "weight": 0.5,
+      "raw": 1.01,
+      "estimate": 1.0,
+      "range80": [
+       0.97,
+       1.03
+      ],
+      "range95": [
+       0.95,
+       1.05
+      ],
+      "direction": "better",
+      "confidence": "low",
+      "posts": [
+       "18123064015969315"
+      ]
+     },
+     "mini story with a twist": {
+      "n": 10,
+      "weight": 7.0,
+      "raw": 1.0,
+      "estimate": 1.0,
+      "range80": [
+       0.98,
+       1.02
+      ],
+      "range95": [
+       0.97,
+       1.03
+      ],
+      "direction": "better",
+      "confidence": "low",
+      "posts": [
+       "17916585192571777",
+       "18045261791841866",
+       "18124682015049998",
+       "18123401570517788",
+       "18504580279110919",
+       "18124785923591526",
+       "18242192779325969",
+       "18120934466151321",
+       "17984342481135437",
+       "18123626627598390"
+      ]
+     },
+     "myth vs fact": {
+      "n": 1,
+      "weight": 0.5,
+      "raw": 0.94,
+      "estimate": 0.99,
+      "range80": [
+       0.96,
+       1.02
+      ],
+      "range95": [
+       0.94,
+       1.04
+      ],
+      "direction": "worse",
+      "confidence": "low",
+      "posts": [
+       "18081834407726962"
+      ]
+     },
+     "skit or dialogue": {
+      "n": 5,
+      "weight": 3.5,
+      "raw": 0.99,
+      "estimate": 0.99,
+      "range80": [
+       0.97,
+       1.02
+      ],
+      "range95": [
+       0.96,
+       1.03
+      ],
+      "direction": "worse",
+      "confidence": "low",
+      "posts": [
+       "18124821218065305",
+       "17935801851162485",
+       "18062450498569203",
+       "18082291937765050",
+       "18029233541715423"
+      ]
+     },
+     "comparison": {
+      "n": 4,
+      "weight": 2.5,
+      "raw": 1.02,
+      "estimate": 1.01,
+      "range80": [
+       0.98,
+       1.04
+      ],
+      "range95": [
+       0.97,
+       1.05
+      ],
+      "direction": "better",
+      "confidence": "low",
+      "posts": [
+       "17941580016406199",
+       "18159442831535249",
+       "18128578615923384",
+       "17921816763470955"
+      ]
+     },
+     "list or steps": {
+      "n": 1,
+      "weight": 0.5,
+      "raw": 1.05,
+      "estimate": 1.01,
+      "range80": [
+       0.97,
+       1.04
+      ],
+      "range95": [
+       0.96,
+       1.06
+      ],
+      "direction": "better",
+      "confidence": "low",
+      "posts": [
+       "18086366573342861"
+      ]
+     },
+     "reveal or countdown": {
+      "n": 1,
+      "weight": 0.5,
+      "raw": 1.04,
+      "estimate": 1.01,
+      "range80": [
+       0.97,
+       1.04
+      ],
+      "range95": [
+       0.96,
+       1.06
+      ],
+      "direction": "better",
+      "confidence": "low",
+      "posts": [
+       "18118636574276188"
+      ]
+     },
+     "before and after": {
+      "n": 1,
+      "weight": 0.5,
+      "raw": 0.95,
+      "estimate": 0.99,
+      "range80": [
+       0.96,
+       1.03
+      ],
+      "range95": [
+       0.94,
+       1.04
+      ],
+      "direction": "worse",
+      "confidence": "low",
+      "posts": [
+       "18646743646024884"
+      ]
+     }
+    },
+    "cta_type": {
+     "question to comment": {
+      "n": 9,
+      "weight": 6.0,
+      "raw": 1.01,
+      "estimate": 1.01,
+      "range80": [
+       0.98,
+       1.03
+      ],
+      "range95": [
+       0.97,
+       1.04
+      ],
+      "direction": "better",
+      "confidence": "low",
+      "posts": [
+       "18123064015969315",
+       "17916585192571777",
+       "18081834407726962",
+       "18124821218065305",
+       "18124682015049998",
+       "18504580279110919",
+       "18082291937765050",
+       "17921816763470955",
+       "17984342481135437"
+      ]
+     },
+     "share or tag a friend": {
+      "n": 3,
+      "weight": 2.5,
+      "raw": 0.97,
+      "estimate": 0.99,
+      "range80": [
+       0.96,
+       1.01
+      ],
+      "range95": [
+       0.95,
+       1.03
+      ],
+      "direction": "worse",
+      "confidence": "low",
+      "posts": [
+       "17935801851162485",
+       "18029233541715423",
+       "18123626627598390"
+      ]
+     },
+     "follow": {
+      "n": 9,
+      "weight": 5.5,
+      "raw": 1.0,
+      "estimate": 1.0,
+      "range80": [
+       0.98,
+       1.02
+      ],
+      "range95": [
+       0.97,
+       1.03
+      ],
+      "direction": "better",
+      "confidence": "low",
+      "posts": [
+       "18045261791841866",
+       "17941580016406199",
+       "18086366573342861",
+       "18118636574276188",
+       "18128578615923384",
+       "18124785923591526",
+       "18062450498569203",
+       "18242192779325969",
+       "18120934466151321"
+      ]
+     },
+     "agree or disagree": {
+      "n": 3,
+      "weight": 1.5,
+      "raw": 1.01,
+      "estimate": 1.0,
+      "range80": [
+       0.97,
+       1.03
+      ],
+      "range95": [
+       0.96,
+       1.05
+      ],
+      "direction": "better",
+      "confidence": "low",
+      "posts": [
+       "18159442831535249",
+       "18123401570517788",
+       "18646743646024884"
+      ]
+     }
+    },
+    "topic_cluster": {
+     "spending habits": {
+      "n": 5,
+      "weight": 3.5,
+      "raw": 0.98,
+      "estimate": 0.99,
+      "range80": [
+       0.97,
+       1.01
+      ],
+      "range95": [
+       0.95,
+       1.03
+      ],
+      "direction": "worse",
+      "confidence": "low",
+      "posts": [
+       "18123064015969315",
+       "18045261791841866",
+       "18062450498569203",
+       "18120934466151321",
+       "18029233541715423"
+      ]
+     },
+     "income and salary": {
+      "n": 1,
+      "weight": 0.5,
+      "raw": 0.96,
+      "estimate": 0.99,
+      "range80": [
+       0.96,
+       1.03
+      ],
+      "range95": [
+       0.94,
+       1.05
+      ],
+      "direction": "worse",
+      "confidence": "low",
+      "posts": [
+       "17916585192571777"
+      ]
+     },
+     "investing and compounding": {
+      "n": 4,
+      "weight": 2.5,
+      "raw": 1.01,
+      "estimate": 1.0,
+      "range80": [
+       0.98,
+       1.03
+      ],
+      "range95": [
+       0.96,
+       1.05
+      ],
+      "direction": "better",
+      "confidence": "low",
+      "posts": [
+       "18081834407726962",
+       "18118636574276188",
+       "18128578615923384",
+       "17921816763470955"
+      ]
+     },
+     "family and social money": {
+      "n": 7,
+      "weight": 4.5,
+      "raw": 1.03,
+      "estimate": 1.02,
+      "range80": [
+       1.0,
+       1.04
+      ],
+      "range95": [
+       0.98,
+       1.05
+      ],
+      "direction": "better",
+      "confidence": "low",
+      "posts": [
+       "18124821218065305",
+       "17935801851162485",
+       "18159442831535249",
+       "18086366573342861",
+       "18124785923591526",
+       "18082291937765050",
+       "18123626627598390"
+      ]
+     },
+     "scams and safety": {
+      "n": 1,
+      "weight": 0.5,
+      "raw": 0.97,
+      "estimate": 1.0,
+      "range80": [
+       0.96,
+       1.03
+      ],
+      "range95": [
+       0.95,
+       1.05
+      ],
+      "direction": "worse",
+      "confidence": "low",
+      "posts": [
+       "18124682015049998"
+      ]
+     },
+     "saving": {
+      "n": 1,
+      "weight": 0.5,
+      "raw": 0.98,
+      "estimate": 1.0,
+      "range80": [
+       0.96,
+       1.03
+      ],
+      "range95": [
+       0.95,
+       1.05
+      ],
+      "direction": "worse",
+      "confidence": "low",
+      "posts": [
+       "17941580016406199"
+      ]
+     },
+     "emergency fund": {
+      "n": 2,
+      "weight": 1.5,
+      "raw": 1.04,
+      "estimate": 1.01,
+      "range80": [
+       0.99,
+       1.04
+      ],
+      "range95": [
+       0.97,
+       1.06
+      ],
+      "direction": "better",
+      "confidence": "low",
+      "posts": [
+       "18123401570517788",
+       "17984342481135437"
+      ]
+     },
+     "budgeting": {
+      "n": 2,
+      "weight": 1.0,
+      "raw": 0.98,
+      "estimate": 0.99,
+      "range80": [
+       0.96,
+       1.03
+      ],
+      "range95": [
+       0.95,
+       1.04
+      ],
+      "direction": "worse",
+      "confidence": "low",
+      "posts": [
+       "18504580279110919",
+       "18646743646024884"
+      ]
+     },
+     "credit": {
+      "n": 1,
+      "weight": 1.0,
+      "raw": 0.92,
+      "estimate": 0.98,
+      "range80": [
+       0.95,
+       1.01
+      ],
+      "range95": [
+       0.93,
+       1.03
+      ],
+      "direction": "worse",
+      "confidence": "low",
+      "posts": [
+       "18242192779325969"
+      ]
+     }
+    },
+    "objective": {
+     "educate": {
+      "n": 15,
+      "weight": 9.0,
+      "raw": 0.99,
+      "estimate": 1.0,
+      "range80": [
+       0.98,
+       1.01
+      ],
+      "range95": [
+       0.97,
+       1.02
+      ],
+      "direction": "worse",
+      "confidence": "low",
+      "posts": [
+       "18123064015969315",
+       "17916585192571777",
+       "18081834407726962",
+       "18045261791841866",
+       "18124682015049998",
+       "17941580016406199",
+       "18159442831535249",
+       "18123401570517788",
+       "18504580279110919",
+       "18118636574276188",
+       "18128578615923384",
+       "18646743646024884",
+       "18242192779325969",
+       "18120934466151321",
+       "17921816763470955"
+      ]
+     },
+     "entertain": {
+      "n": 9,
+      "weight": 6.5,
+      "raw": 1.01,
+      "estimate": 1.01,
+      "range80": [
+       0.99,
+       1.03
+      ],
+      "range95": [
+       0.98,
+       1.04
+      ],
+      "direction": "better",
+      "confidence": "low",
+      "posts": [
+       "18124821218065305",
+       "17935801851162485",
+       "18086366573342861",
+       "18124785923591526",
+       "18062450498569203",
+       "18082291937765050",
+       "17984342481135437",
+       "18029233541715423",
+       "18123626627598390"
+      ]
+     }
+    },
+    "length_band": {
+     "20-30 s": {
+      "n": 18,
+      "weight": 11.5,
+      "raw": 1.01,
+      "estimate": 1.01,
+      "range80": [
+       0.99,
+       1.03
+      ],
+      "range95": [
+       0.98,
+       1.03
+      ],
+      "direction": "better",
+      "confidence": "low",
+      "posts": [
+       "18124821218065305",
+       "17935801851162485",
+       "18045261791841866",
+       "18124682015049998",
+       "17941580016406199",
+       "18159442831535249",
+       "18123401570517788",
+       "18086366573342861",
+       "18504580279110919",
+       "18118636574276188",
+       "18128578615923384",
+       "18124785923591526",
+       "18646743646024884",
+       "18242192779325969",
+       "18082291937765050",
+       "18120934466151321",
+       "17921816763470955",
+       "17984342481135437"
+      ]
+     },
+     "under 20 s": {
+      "n": 3,
+      "weight": 2.5,
+      "raw": 0.97,
+      "estimate": 0.99,
+      "range80": [
+       0.96,
+       1.01
+      ],
+      "range95": [
+       0.95,
+       1.03
+      ],
+      "direction": "worse",
+      "confidence": "low",
+      "posts": [
+       "18062450498569203",
+       "18029233541715423",
+       "18123626627598390"
+      ]
+     }
+    },
+    "style": {
+     "tiny-money-world": {
+      "n": 1,
+      "weight": 0.5,
+      "raw": 1.1,
+      "estimate": 1.01,
+      "range80": [
+       0.98,
+       1.05
+      ],
+      "range95": [
+       0.96,
+       1.07
+      ],
+      "direction": "better",
+      "confidence": "low",
+      "posts": [
+       "18124821218065305"
+      ]
+     },
+     "cinematic-real": {
+      "n": 7,
+      "weight": 4.5,
+      "raw": 0.99,
+      "estimate": 1.0,
+      "range80": [
+       0.97,
+       1.02
+      ],
+      "range95": [
+       0.96,
+       1.03
+      ],
+      "direction": "worse",
+      "confidence": "low",
+      "posts": [
+       "17935801851162485",
+       "18123401570517788",
+       "18504580279110919",
+       "18124785923591526",
+       "18062450498569203",
+       "18242192779325969",
+       "17984342481135437"
+      ]
+     },
+     "coin-noir": {
+      "n": 2,
+      "weight": 1.0,
+      "raw": 1.02,
+      "estimate": 1.0,
+      "range80": [
+       0.97,
+       1.04
+      ],
+      "range95": [
+       0.96,
+       1.05
+      ],
+      "direction": "better",
+      "confidence": "low",
+      "posts": [
+       "18045261791841866",
+       "18124682015049998"
+      ]
+     },
+     "coin-city": {
+      "n": 5,
+      "weight": 3.5,
+      "raw": 1.0,
+      "estimate": 1.0,
+      "range80": [
+       0.98,
+       1.03
+      ],
+      "range95": [
+       0.97,
+       1.04
+      ],
+      "direction": "better",
+      "confidence": "low",
+      "posts": [
+       "17941580016406199",
+       "18118636574276188",
+       "18646743646024884",
+       "17921816763470955",
+       "18123626627598390"
+      ]
+     },
+     "retro-tv": {
+      "n": 3,
+      "weight": 2.0,
+      "raw": 1.03,
+      "estimate": 1.01,
+      "range80": [
+       0.98,
+       1.04
+      ],
+      "range95": [
+       0.97,
+       1.06
+      ],
+      "direction": "better",
+      "confidence": "low",
+      "posts": [
+       "18159442831535249",
+       "18086366573342861",
+       "18082291937765050"
+      ]
+     },
+     "lowpoly-bollywood": {
+      "n": 1,
+      "weight": 0.5,
+      "raw": 1.06,
+      "estimate": 1.01,
+      "range80": [
+       0.98,
+       1.04
+      ],
+      "range95": [
+       0.96,
+       1.06
+      ],
+      "direction": "better",
+      "confidence": "low",
+      "posts": [
+       "18128578615923384"
+      ]
+     },
+     "inked-cutout": {
+      "n": 2,
+      "weight": 2.0,
+      "raw": 0.95,
+      "estimate": 0.98,
+      "range80": [
+       0.95,
+       1.01
+      ],
+      "range95": [
+       0.94,
+       1.02
+      ],
+      "direction": "worse",
+      "confidence": "low",
+      "posts": [
+       "18120934466151321",
+       "18029233541715423"
+      ]
+     }
+    },
+    "slot": {
+     "midday": {
+      "n": 12,
+      "weight": 7.5,
+      "raw": 1.01,
+      "estimate": 1.01,
+      "range80": [
+       0.99,
+       1.03
+      ],
+      "range95": [
+       0.98,
+       1.04
+      ],
+      "direction": "better",
+      "confidence": "low",
+      "posts": [
+       "18123064015969315",
+       "18081834407726962",
+       "18045261791841866",
+       "18159442831535249",
+       "18086366573342861",
+       "18118636574276188",
+       "18124785923591526",
+       "18062450498569203",
+       "18646743646024884",
+       "18082291937765050",
+       "17921816763470955",
+       "18123626627598390"
+      ]
+     },
+     "evening": {
+      "n": 8,
+      "weight": 5.0,
+      "raw": 1.0,
+      "estimate": 1.0,
+      "range80": [
+       0.98,
+       1.03
+      ],
+      "range95": [
+       0.97,
+       1.04
+      ],
+      "direction": "better",
+      "confidence": "low",
+      "posts": [
+       "17916585192571777",
+       "18124821218065305",
+       "18124682015049998",
+       "18123401570517788",
+       "18504580279110919",
+       "18128578615923384",
+       "18242192779325969",
+       "17984342481135437"
+      ]
+     },
+     "morning": {
+      "n": 1,
+      "weight": 0.5,
+      "raw": 1.01,
+      "estimate": 1.0,
+      "range80": [
+       0.97,
+       1.04
+      ],
+      "range95": [
+       0.95,
+       1.05
+      ],
+      "direction": "better",
+      "confidence": "low",
+      "posts": [
+       "17935801851162485"
+      ]
+     },
+     "extra": {
+      "n": 3,
+      "weight": 2.5,
+      "raw": 0.96,
+      "estimate": 0.98,
+      "range80": [
+       0.96,
+       1.01
+      ],
+      "range95": [
+       0.94,
+       1.02
+      ],
+      "direction": "worse",
+      "confidence": "low",
+      "posts": [
+       "17941580016406199",
+       "18120934466151321",
+       "18029233541715423"
+      ]
+     }
+    },
+    "hook_has_number": {
+     "number in hook": {
+      "n": 12,
+      "weight": 7.0,
+      "raw": 1.0,
+      "estimate": 1.0,
+      "range80": [
+       0.98,
+       1.02
+      ],
+      "range95": [
+       0.97,
+       1.03
+      ],
+      "direction": "better",
+      "confidence": "low",
+      "posts": [
+       "18123064015969315",
+       "17916585192571777",
+       "18081834407726962",
+       "17935801851162485",
+       "18045261791841866",
+       "17941580016406199",
+       "18504580279110919",
+       "18128578615923384",
+       "18124785923591526",
+       "18062450498569203",
+       "18120934466151321",
+       "17921816763470955"
+      ]
+     },
+     "no number in hook": {
+      "n": 12,
+      "weight": 8.5,
+      "raw": 1.0,
+      "estimate": 1.0,
+      "range80": [
+       0.98,
+       1.02
+      ],
+      "range95": [
+       0.97,
+       1.03
+      ],
+      "direction": "worse",
+      "confidence": "low",
+      "posts": [
+       "18124821218065305",
+       "18124682015049998",
+       "18159442831535249",
+       "18123401570517788",
+       "18086366573342861",
+       "18118636574276188",
+       "18646743646024884",
+       "18242192779325969",
+       "18082291937765050",
+       "17984342481135437",
+       "18029233541715423",
+       "18123626627598390"
+      ]
+     }
+    },
+    "hook_is_question": {
+     "question hook": {
+      "n": 9,
+      "weight": 6.0,
+      "raw": 1.0,
+      "estimate": 1.0,
+      "range80": [
+       0.98,
+       1.02
+      ],
+      "range95": [
+       0.97,
+       1.03
+      ],
+      "direction": "worse",
+      "confidence": "low",
+      "posts": [
+       "18123064015969315",
+       "18124821218065305",
+       "18045261791841866",
+       "18124682015049998",
+       "17941580016406199",
+       "18086366573342861",
+       "18082291937765050",
+       "17921816763470955",
+       "18029233541715423"
+      ]
+     },
+     "statement hook": {
+      "n": 15,
+      "weight": 9.5,
+      "raw": 1.0,
+      "estimate": 1.0,
+      "range80": [
+       0.98,
+       1.02
+      ],
+      "range95": [
+       0.97,
+       1.03
+      ],
+      "direction": "better",
+      "confidence": "low",
+      "posts": [
+       "17916585192571777",
+       "18081834407726962",
+       "17935801851162485",
+       "18159442831535249",
+       "18123401570517788",
+       "18504580279110919",
+       "18118636574276188",
+       "18128578615923384",
+       "18124785923591526",
+       "18062450498569203",
+       "18646743646024884",
+       "18242192779325969",
+       "18120934466151321",
+       "17984342481135437",
+       "18123626627598390"
+      ]
+     }
+    },
+    "hook_says_you": {
+     "speaks to 'you'": {
+      "n": 4,
+      "weight": 3.0,
+      "raw": 0.98,
+      "estimate": 0.99,
+      "range80": [
+       0.96,
+       1.01
+      ],
+      "range95": [
+       0.95,
+       1.03
+      ],
+      "direction": "worse",
+      "confidence": "low",
+      "posts": [
+       "18123064015969315",
+       "18159442831535249",
+       "18082291937765050",
+       "18029233541715423"
+      ]
+     },
+     "no 'you'": {
+      "n": 20,
+      "weight": 12.5,
+      "raw": 1.01,
+      "estimate": 1.0,
+      "range80": [
+       0.99,
+       1.02
+      ],
+      "range95": [
+       0.98,
+       1.03
+      ],
+      "direction": "better",
+      "confidence": "low",
+      "posts": [
+       "17916585192571777",
+       "18081834407726962",
+       "18124821218065305",
+       "17935801851162485",
+       "18045261791841866",
+       "18124682015049998",
+       "17941580016406199",
+       "18123401570517788",
+       "18086366573342861",
+       "18504580279110919",
+       "18118636574276188",
+       "18128578615923384",
+       "18124785923591526",
+       "18062450498569203",
+       "18646743646024884",
+       "18242192779325969",
+       "18120934466151321",
+       "17921816763470955",
+       "17984342481135437",
+       "18123626627598390"
+      ]
+     }
+    },
+    "hook_length": {
+     "hook 6-9 words": {
+      "n": 15,
+      "weight": 9.5,
+      "raw": 1.0,
+      "estimate": 1.0,
+      "range80": [
+       0.98,
+       1.01
+      ],
+      "range95": [
+       0.97,
+       1.02
+      ],
+      "direction": "worse",
+      "confidence": "low",
+      "posts": [
+       "18123064015969315",
+       "17916585192571777",
+       "17935801851162485",
+       "18045261791841866",
+       "18124682015049998",
+       "17941580016406199",
+       "18159442831535249",
+       "18123401570517788",
+       "18086366573342861",
+       "18118636574276188",
+       "18124785923591526",
+       "18242192779325969",
+       "17984342481135437",
+       "18029233541715423",
+       "18123626627598390"
+      ]
+     },
+     "hook 1-5 words": {
+      "n": 9,
+      "weight": 6.0,
+      "raw": 1.01,
+      "estimate": 1.0,
+      "range80": [
+       0.98,
+       1.03
+      ],
+      "range95": [
+       0.97,
+       1.04
+      ],
+      "direction": "better",
+      "confidence": "low",
+      "posts": [
+       "18081834407726962",
+       "18124821218065305",
+       "18504580279110919",
+       "18128578615923384",
+       "18062450498569203",
+       "18646743646024884",
+       "18082291937765050",
+       "18120934466151321",
+       "17921816763470955"
+      ]
+     }
+    },
+    "viral": {
+     "no viral trend": {
+      "n": 24,
+      "weight": 15.5,
+      "raw": 1.0,
+      "estimate": 1.0,
+      "range80": [
+       0.99,
+       1.01
+      ],
+      "range95": [
+       0.98,
+       1.02
+      ],
+      "direction": "worse",
+      "confidence": "low",
+      "posts": [
+       "18123064015969315",
+       "17916585192571777",
+       "18081834407726962",
+       "18124821218065305",
+       "17935801851162485",
+       "18045261791841866",
+       "18124682015049998",
+       "17941580016406199",
+       "18159442831535249",
+       "18123401570517788",
+       "18086366573342861",
+       "18504580279110919",
+       "18118636574276188",
+       "18128578615923384",
+       "18124785923591526",
+       "18062450498569203",
+       "18646743646024884",
+       "18242192779325969",
+       "18082291937765050",
+       "18120934466151321",
+       "17921816763470955",
+       "17984342481135437",
+       "18029233541715423",
+       "18123626627598390"
+      ]
+     }
+    }
+   },
+   "genres": {
+    "big-number": {
+     "hook_type": {
+      "challenge or dare": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 1.04,
+       "estimate": 1.01,
+       "range80": [
+        0.98,
+        1.05
+       ],
+       "range95": [
+        0.96,
+        1.07
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "18118636574276188"
+       ]
+      },
+      "question": {
+       "n": 1,
+       "weight": 1.0,
+       "raw": 1.0,
+       "estimate": 0.99,
+       "range80": [
+        0.96,
+        1.02
+       ],
+       "range95": [
+        0.95,
+        1.04
+       ],
+       "direction": "worse",
+       "confidence": "low",
+       "posts": [
+        "17921816763470955"
+       ]
+      }
+     },
+     "structure": {
+      "reveal or countdown": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 1.04,
+       "estimate": 1.01,
+       "range80": [
+        0.98,
+        1.05
+       ],
+       "range95": [
+        0.96,
+        1.07
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "18118636574276188"
+       ]
+      },
+      "comparison": {
+       "n": 1,
+       "weight": 1.0,
+       "raw": 1.0,
+       "estimate": 1.01,
+       "range80": [
+        0.98,
+        1.04
+       ],
+       "range95": [
+        0.96,
+        1.06
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "17921816763470955"
+       ]
+      }
+     },
+     "cta_type": {
+      "follow": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 1.04,
+       "estimate": 1.01,
+       "range80": [
+        0.97,
+        1.04
+       ],
+       "range95": [
+        0.96,
+        1.06
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "18118636574276188"
+       ]
+      },
+      "question to comment": {
+       "n": 1,
+       "weight": 1.0,
+       "raw": 1.0,
+       "estimate": 1.01,
+       "range80": [
+        0.98,
+        1.04
+       ],
+       "range95": [
+        0.96,
+        1.06
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "17921816763470955"
+       ]
+      }
+     },
+     "topic_cluster": {
+      "investing and compounding": {
+       "n": 2,
+       "weight": 1.5,
+       "raw": 1.01,
+       "estimate": 1.0,
+       "range80": [
+        0.98,
+        1.03
+       ],
+       "range95": [
+        0.96,
+        1.05
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "18118636574276188",
+        "17921816763470955"
+       ]
+      }
+     },
+     "objective": {
+      "educate": {
+       "n": 2,
+       "weight": 1.5,
+       "raw": 1.01,
+       "estimate": 1.0,
+       "range80": [
+        0.98,
+        1.03
+       ],
+       "range95": [
+        0.96,
+        1.05
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "18118636574276188",
+        "17921816763470955"
+       ]
+      }
+     },
+     "length_band": {
+      "20-30 s": {
+       "n": 2,
+       "weight": 1.5,
+       "raw": 1.01,
+       "estimate": 1.01,
+       "range80": [
+        0.98,
+        1.04
+       ],
+       "range95": [
+        0.97,
+        1.06
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "18118636574276188",
+        "17921816763470955"
+       ]
+      }
+     },
+     "style": {
+      "coin-city": {
+       "n": 2,
+       "weight": 1.5,
+       "raw": 1.01,
+       "estimate": 1.0,
+       "range80": [
+        0.98,
+        1.03
+       ],
+       "range95": [
+        0.96,
+        1.05
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "18118636574276188",
+        "17921816763470955"
+       ]
+      }
+     },
+     "slot": {
+      "midday": {
+       "n": 2,
+       "weight": 1.5,
+       "raw": 1.01,
+       "estimate": 1.01,
+       "range80": [
+        0.98,
+        1.04
+       ],
+       "range95": [
+        0.97,
+        1.06
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "18118636574276188",
+        "17921816763470955"
+       ]
+      }
+     },
+     "hook_has_number": {
+      "no number in hook": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 1.04,
+       "estimate": 1.01,
+       "range80": [
+        0.97,
+        1.04
+       ],
+       "range95": [
+        0.96,
+        1.06
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "18118636574276188"
+       ]
+      },
+      "number in hook": {
+       "n": 1,
+       "weight": 1.0,
+       "raw": 1.0,
+       "estimate": 1.0,
+       "range80": [
+        0.97,
+        1.03
+       ],
+       "range95": [
+        0.95,
+        1.05
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "17921816763470955"
+       ]
+      }
+     },
+     "hook_is_question": {
+      "statement hook": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 1.04,
+       "estimate": 1.01,
+       "range80": [
+        0.97,
+        1.04
+       ],
+       "range95": [
+        0.96,
+        1.06
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "18118636574276188"
+       ]
+      },
+      "question hook": {
+       "n": 1,
+       "weight": 1.0,
+       "raw": 1.0,
+       "estimate": 1.0,
+       "range80": [
+        0.97,
+        1.03
+       ],
+       "range95": [
+        0.95,
+        1.05
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "17921816763470955"
+       ]
+      }
+     },
+     "hook_says_you": {
+      "no 'you'": {
+       "n": 2,
+       "weight": 1.5,
+       "raw": 1.01,
+       "estimate": 1.0,
+       "range80": [
+        0.98,
+        1.03
+       ],
+       "range95": [
+        0.96,
+        1.05
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "18118636574276188",
+        "17921816763470955"
+       ]
+      }
+     },
+     "hook_length": {
+      "hook 6-9 words": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 1.04,
+       "estimate": 1.01,
+       "range80": [
+        0.97,
+        1.04
+       ],
+       "range95": [
+        0.96,
+        1.06
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "18118636574276188"
+       ]
+      },
+      "hook 1-5 words": {
+       "n": 1,
+       "weight": 1.0,
+       "raw": 1.0,
+       "estimate": 1.0,
+       "range80": [
+        0.97,
+        1.03
+       ],
+       "range95": [
+        0.95,
+        1.05
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "17921816763470955"
+       ]
+      }
+     },
+     "viral": {
+      "no viral trend": {
+       "n": 2,
+       "weight": 1.5,
+       "raw": 1.01,
+       "estimate": 1.0,
+       "range80": [
+        0.98,
+        1.03
+       ],
+       "range95": [
+        0.96,
+        1.05
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "18118636574276188",
+        "17921816763470955"
+       ]
+      }
+     }
+    },
+    "desi-family-drama": {
+     "hook_type": {
+      "relatable situation": {
+       "n": 2,
+       "weight": 1.0,
+       "raw": 1.04,
+       "estimate": 1.01,
+       "range80": [
+        0.98,
+        1.04
+       ],
+       "range95": [
+        0.96,
+        1.06
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "18124821218065305",
+        "18124785923591526"
+       ]
+      }
+     },
+     "structure": {
+      "skit or dialogue": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 1.1,
+       "estimate": 1.01,
+       "range80": [
+        0.97,
+        1.04
+       ],
+       "range95": [
+        0.96,
+        1.06
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "18124821218065305"
+       ]
+      },
+      "mini story with a twist": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 0.98,
+       "estimate": 1.0,
+       "range80": [
+        0.96,
+        1.03
+       ],
+       "range95": [
+        0.95,
+        1.05
+       ],
+       "direction": "worse",
+       "confidence": "low",
+       "posts": [
+        "18124785923591526"
+       ]
+      }
+     },
+     "cta_type": {
+      "question to comment": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 1.1,
+       "estimate": 1.02,
+       "range80": [
+        0.99,
+        1.06
+       ],
+       "range95": [
+        0.97,
+        1.08
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "18124821218065305"
+       ]
+      },
+      "follow": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 0.98,
+       "estimate": 1.0,
+       "range80": [
+        0.96,
+        1.03
+       ],
+       "range95": [
+        0.95,
+        1.05
+       ],
+       "direction": "worse",
+       "confidence": "low",
+       "posts": [
+        "18124785923591526"
+       ]
+      }
+     },
+     "topic_cluster": {
+      "family and social money": {
+       "n": 2,
+       "weight": 1.0,
+       "raw": 1.04,
+       "estimate": 1.02,
+       "range80": [
+        0.99,
+        1.06
+       ],
+       "range95": [
+        0.98,
+        1.07
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "18124821218065305",
+        "18124785923591526"
+       ]
+      }
+     },
+     "objective": {
+      "entertain": {
+       "n": 2,
+       "weight": 1.0,
+       "raw": 1.04,
+       "estimate": 1.02,
+       "range80": [
+        0.99,
+        1.05
+       ],
+       "range95": [
+        0.97,
+        1.07
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "18124821218065305",
+        "18124785923591526"
+       ]
+      }
+     },
+     "length_band": {
+      "20-30 s": {
+       "n": 2,
+       "weight": 1.0,
+       "raw": 1.04,
+       "estimate": 1.02,
+       "range80": [
+        0.99,
+        1.05
+       ],
+       "range95": [
+        0.97,
+        1.07
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "18124821218065305",
+        "18124785923591526"
+       ]
+      }
+     },
+     "style": {
+      "tiny-money-world": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 1.1,
+       "estimate": 1.02,
+       "range80": [
+        0.99,
+        1.06
+       ],
+       "range95": [
+        0.97,
+        1.08
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "18124821218065305"
+       ]
+      },
+      "cinematic-real": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 0.98,
+       "estimate": 1.0,
+       "range80": [
+        0.96,
+        1.03
+       ],
+       "range95": [
+        0.95,
+        1.05
+       ],
+       "direction": "worse",
+       "confidence": "low",
+       "posts": [
+        "18124785923591526"
+       ]
+      }
+     },
+     "slot": {
+      "evening": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 1.1,
+       "estimate": 1.01,
+       "range80": [
+        0.98,
+        1.05
+       ],
+       "range95": [
+        0.96,
+        1.07
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "18124821218065305"
+       ]
+      },
+      "midday": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 0.98,
+       "estimate": 1.01,
+       "range80": [
+        0.97,
+        1.04
+       ],
+       "range95": [
+        0.96,
+        1.06
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "18124785923591526"
+       ]
+      }
+     },
+     "hook_has_number": {
+      "no number in hook": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 1.1,
+       "estimate": 1.01,
+       "range80": [
+        0.98,
+        1.05
+       ],
+       "range95": [
+        0.96,
+        1.07
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "18124821218065305"
+       ]
+      },
+      "number in hook": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 0.98,
+       "estimate": 1.0,
+       "range80": [
+        0.96,
+        1.03
+       ],
+       "range95": [
+        0.95,
+        1.05
+       ],
+       "direction": "worse",
+       "confidence": "low",
+       "posts": [
+        "18124785923591526"
+       ]
+      }
+     },
+     "hook_is_question": {
+      "question hook": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 1.1,
+       "estimate": 1.01,
+       "range80": [
+        0.98,
+        1.05
+       ],
+       "range95": [
+        0.96,
+        1.07
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "18124821218065305"
+       ]
+      },
+      "statement hook": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 0.98,
+       "estimate": 1.0,
+       "range80": [
+        0.96,
+        1.03
+       ],
+       "range95": [
+        0.95,
+        1.05
+       ],
+       "direction": "worse",
+       "confidence": "low",
+       "posts": [
+        "18124785923591526"
+       ]
+      }
+     },
+     "hook_says_you": {
+      "no 'you'": {
+       "n": 2,
+       "weight": 1.0,
+       "raw": 1.04,
+       "estimate": 1.01,
+       "range80": [
+        0.98,
+        1.04
+       ],
+       "range95": [
+        0.96,
+        1.06
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "18124821218065305",
+        "18124785923591526"
+       ]
+      }
+     },
+     "hook_length": {
+      "hook 1-5 words": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 1.1,
+       "estimate": 1.01,
+       "range80": [
+        0.98,
+        1.05
+       ],
+       "range95": [
+        0.96,
+        1.07
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "18124821218065305"
+       ]
+      },
+      "hook 6-9 words": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 0.98,
+       "estimate": 1.0,
+       "range80": [
+        0.96,
+        1.03
+       ],
+       "range95": [
+        0.95,
+        1.05
+       ],
+       "direction": "worse",
+       "confidence": "low",
+       "posts": [
+        "18124785923591526"
+       ]
+      }
+     },
+     "viral": {
+      "no viral trend": {
+       "n": 2,
+       "weight": 1.0,
+       "raw": 1.04,
+       "estimate": 1.01,
+       "range80": [
+        0.98,
+        1.04
+       ],
+       "range95": [
+        0.96,
+        1.06
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "18124821218065305",
+        "18124785923591526"
+       ]
+      }
+     }
+    },
+    "hot-take": {
+     "hook_type": {
+      "bold claim or hot take": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 1.05,
+       "estimate": 1.02,
+       "range80": [
+        0.98,
+        1.05
+       ],
+       "range95": [
+        0.96,
+        1.07
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "18159442831535249"
+       ]
+      }
+     },
+     "structure": {
+      "comparison": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 1.05,
+       "estimate": 1.02,
+       "range80": [
+        0.98,
+        1.05
+       ],
+       "range95": [
+        0.96,
+        1.07
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "18159442831535249"
+       ]
+      }
+     },
+     "cta_type": {
+      "agree or disagree": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 1.05,
+       "estimate": 1.01,
+       "range80": [
+        0.97,
+        1.04
+       ],
+       "range95": [
+        0.96,
+        1.06
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "18159442831535249"
+       ]
+      }
+     },
+     "topic_cluster": {
+      "family and social money": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 1.05,
+       "estimate": 1.02,
+       "range80": [
+        0.99,
+        1.06
+       ],
+       "range95": [
+        0.97,
+        1.08
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "18159442831535249"
+       ]
+      }
+     },
+     "objective": {
+      "educate": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 1.05,
+       "estimate": 1.01,
+       "range80": [
+        0.97,
+        1.04
+       ],
+       "range95": [
+        0.96,
+        1.06
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "18159442831535249"
+       ]
+      }
+     },
+     "length_band": {
+      "20-30 s": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 1.05,
+       "estimate": 1.02,
+       "range80": [
+        0.98,
+        1.05
+       ],
+       "range95": [
+        0.96,
+        1.07
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "18159442831535249"
+       ]
+      }
+     },
+     "style": {
+      "retro-tv": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 1.05,
+       "estimate": 1.02,
+       "range80": [
+        0.98,
+        1.05
+       ],
+       "range95": [
+        0.96,
+        1.07
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "18159442831535249"
+       ]
+      }
+     },
+     "slot": {
+      "midday": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 1.05,
+       "estimate": 1.02,
+       "range80": [
+        0.98,
+        1.05
+       ],
+       "range95": [
+        0.96,
+        1.07
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "18159442831535249"
+       ]
+      }
+     },
+     "hook_has_number": {
+      "no number in hook": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 1.05,
+       "estimate": 1.01,
+       "range80": [
+        0.97,
+        1.04
+       ],
+       "range95": [
+        0.96,
+        1.06
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "18159442831535249"
+       ]
+      }
+     },
+     "hook_is_question": {
+      "statement hook": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 1.05,
+       "estimate": 1.01,
+       "range80": [
+        0.97,
+        1.04
+       ],
+       "range95": [
+        0.96,
+        1.06
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "18159442831535249"
+       ]
+      }
+     },
+     "hook_says_you": {
+      "speaks to 'you'": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 1.05,
+       "estimate": 1.0,
+       "range80": [
+        0.97,
+        1.03
+       ],
+       "range95": [
+        0.95,
+        1.05
+       ],
+       "direction": "worse",
+       "confidence": "low",
+       "posts": [
+        "18159442831535249"
+       ]
+      }
+     },
+     "hook_length": {
+      "hook 6-9 words": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 1.05,
+       "estimate": 1.01,
+       "range80": [
+        0.97,
+        1.04
+       ],
+       "range95": [
+        0.96,
+        1.06
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "18159442831535249"
+       ]
+      }
+     },
+     "viral": {
+      "no viral trend": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 1.05,
+       "estimate": 1.01,
+       "range80": [
+        0.97,
+        1.04
+       ],
+       "range95": [
+        0.96,
+        1.06
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "18159442831535249"
+       ]
+      }
+     }
+    },
+    "how-it-works": {
+     "hook_type": {
+      "question": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 1.01,
+       "estimate": 0.99,
+       "range80": [
+        0.96,
+        1.03
+       ],
+       "range95": [
+        0.94,
+        1.04
+       ],
+       "direction": "worse",
+       "confidence": "low",
+       "posts": [
+        "18123064015969315"
+       ]
+      }
+     },
+     "structure": {
+      "explainer": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 1.01,
+       "estimate": 1.0,
+       "range80": [
+        0.97,
+        1.03
+       ],
+       "range95": [
+        0.95,
+        1.05
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "18123064015969315"
+       ]
+      }
+     },
+     "cta_type": {
+      "question to comment": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 1.01,
+       "estimate": 1.01,
+       "range80": [
+        0.98,
+        1.04
+       ],
+       "range95": [
+        0.96,
+        1.06
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "18123064015969315"
+       ]
+      }
+     },
+     "topic_cluster": {
+      "spending habits": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 1.01,
+       "estimate": 0.99,
+       "range80": [
+        0.96,
+        1.03
+       ],
+       "range95": [
+        0.94,
+        1.04
+       ],
+       "direction": "worse",
+       "confidence": "low",
+       "posts": [
+        "18123064015969315"
+       ]
+      }
+     },
+     "objective": {
+      "educate": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 1.01,
+       "estimate": 1.0,
+       "range80": [
+        0.97,
+        1.03
+       ],
+       "range95": [
+        0.95,
+        1.05
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "18123064015969315"
+       ]
+      }
+     },
+     "slot": {
+      "midday": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 1.01,
+       "estimate": 1.01,
+       "range80": [
+        0.98,
+        1.04
+       ],
+       "range95": [
+        0.96,
+        1.06
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "18123064015969315"
+       ]
+      }
+     },
+     "hook_has_number": {
+      "number in hook": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 1.01,
+       "estimate": 1.0,
+       "range80": [
+        0.97,
+        1.03
+       ],
+       "range95": [
+        0.95,
+        1.05
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "18123064015969315"
+       ]
+      }
+     },
+     "hook_is_question": {
+      "question hook": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 1.01,
+       "estimate": 1.0,
+       "range80": [
+        0.97,
+        1.03
+       ],
+       "range95": [
+        0.95,
+        1.05
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "18123064015969315"
+       ]
+      }
+     },
+     "hook_says_you": {
+      "speaks to 'you'": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 1.01,
+       "estimate": 0.99,
+       "range80": [
+        0.96,
+        1.03
+       ],
+       "range95": [
+        0.94,
+        1.04
+       ],
+       "direction": "worse",
+       "confidence": "low",
+       "posts": [
+        "18123064015969315"
+       ]
+      }
+     },
+     "hook_length": {
+      "hook 6-9 words": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 1.01,
+       "estimate": 1.0,
+       "range80": [
+        0.97,
+        1.03
+       ],
+       "range95": [
+        0.95,
+        1.05
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "18123064015969315"
+       ]
+      }
+     },
+     "viral": {
+      "no viral trend": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 1.01,
+       "estimate": 1.0,
+       "range80": [
+        0.97,
+        1.03
+       ],
+       "range95": [
+        0.95,
+        1.05
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "18123064015969315"
+       ]
+      }
+     }
+    },
+    "mini-drama": {
+     "hook_type": {
+      "story cold open": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 0.96,
+       "estimate": 0.99,
+       "range80": [
+        0.95,
+        1.02
+       ],
+       "range95": [
+        0.94,
+        1.04
+       ],
+       "direction": "worse",
+       "confidence": "low",
+       "posts": [
+        "17916585192571777"
+       ]
+      }
+     },
+     "structure": {
+      "mini story with a twist": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 0.96,
+       "estimate": 0.99,
+       "range80": [
+        0.96,
+        1.03
+       ],
+       "range95": [
+        0.94,
+        1.05
+       ],
+       "direction": "worse",
+       "confidence": "low",
+       "posts": [
+        "17916585192571777"
+       ]
+      }
+     },
+     "cta_type": {
+      "question to comment": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 0.96,
+       "estimate": 1.0,
+       "range80": [
+        0.97,
+        1.04
+       ],
+       "range95": [
+        0.95,
+        1.05
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "17916585192571777"
+       ]
+      }
+     },
+     "topic_cluster": {
+      "income and salary": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 0.96,
+       "estimate": 0.99,
+       "range80": [
+        0.95,
+        1.02
+       ],
+       "range95": [
+        0.94,
+        1.04
+       ],
+       "direction": "worse",
+       "confidence": "low",
+       "posts": [
+        "17916585192571777"
+       ]
+      }
+     },
+     "objective": {
+      "educate": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 0.96,
+       "estimate": 0.99,
+       "range80": [
+        0.96,
+        1.03
+       ],
+       "range95": [
+        0.94,
+        1.05
+       ],
+       "direction": "worse",
+       "confidence": "low",
+       "posts": [
+        "17916585192571777"
+       ]
+      }
+     },
+     "slot": {
+      "evening": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 0.96,
+       "estimate": 0.99,
+       "range80": [
+        0.96,
+        1.03
+       ],
+       "range95": [
+        0.94,
+        1.05
+       ],
+       "direction": "worse",
+       "confidence": "low",
+       "posts": [
+        "17916585192571777"
+       ]
+      }
+     },
+     "hook_has_number": {
+      "number in hook": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 0.96,
+       "estimate": 0.99,
+       "range80": [
+        0.96,
+        1.03
+       ],
+       "range95": [
+        0.94,
+        1.05
+       ],
+       "direction": "worse",
+       "confidence": "low",
+       "posts": [
+        "17916585192571777"
+       ]
+      }
+     },
+     "hook_is_question": {
+      "statement hook": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 0.96,
+       "estimate": 0.99,
+       "range80": [
+        0.96,
+        1.03
+       ],
+       "range95": [
+        0.94,
+        1.05
+       ],
+       "direction": "worse",
+       "confidence": "low",
+       "posts": [
+        "17916585192571777"
+       ]
+      }
+     },
+     "hook_says_you": {
+      "no 'you'": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 0.96,
+       "estimate": 0.99,
+       "range80": [
+        0.96,
+        1.03
+       ],
+       "range95": [
+        0.94,
+        1.05
+       ],
+       "direction": "worse",
+       "confidence": "low",
+       "posts": [
+        "17916585192571777"
+       ]
+      }
+     },
+     "hook_length": {
+      "hook 6-9 words": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 0.96,
+       "estimate": 0.99,
+       "range80": [
+        0.96,
+        1.03
+       ],
+       "range95": [
+        0.94,
+        1.05
+       ],
+       "direction": "worse",
+       "confidence": "low",
+       "posts": [
+        "17916585192571777"
+       ]
+      }
+     },
+     "viral": {
+      "no viral trend": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 0.96,
+       "estimate": 0.99,
+       "range80": [
+        0.96,
+        1.03
+       ],
+       "range95": [
+        0.94,
+        1.05
+       ],
+       "direction": "worse",
+       "confidence": "low",
+       "posts": [
+        "17916585192571777"
+       ]
+      }
+     }
+    },
+    "money-mystery": {
+     "hook_type": {
+      "mystery or open loop": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 1.06,
+       "estimate": 1.03,
+       "range80": [
+        0.99,
+        1.06
+       ],
+       "range95": [
+        0.98,
+        1.08
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "18045261791841866"
+       ]
+      }
+     },
+     "structure": {
+      "mini story with a twist": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 1.06,
+       "estimate": 1.01,
+       "range80": [
+        0.98,
+        1.04
+       ],
+       "range95": [
+        0.96,
+        1.06
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "18045261791841866"
+       ]
+      }
+     },
+     "cta_type": {
+      "follow": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 1.06,
+       "estimate": 1.01,
+       "range80": [
+        0.98,
+        1.04
+       ],
+       "range95": [
+        0.96,
+        1.06
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "18045261791841866"
+       ]
+      }
+     },
+     "topic_cluster": {
+      "spending habits": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 1.06,
+       "estimate": 1.0,
+       "range80": [
+        0.97,
+        1.03
+       ],
+       "range95": [
+        0.95,
+        1.05
+       ],
+       "direction": "worse",
+       "confidence": "low",
+       "posts": [
+        "18045261791841866"
+       ]
+      }
+     },
+     "objective": {
+      "educate": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 1.06,
+       "estimate": 1.01,
+       "range80": [
+        0.98,
+        1.04
+       ],
+       "range95": [
+        0.96,
+        1.06
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "18045261791841866"
+       ]
+      }
+     },
+     "length_band": {
+      "20-30 s": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 1.06,
+       "estimate": 1.02,
+       "range80": [
+        0.98,
+        1.05
+       ],
+       "range95": [
+        0.97,
+        1.07
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "18045261791841866"
+       ]
+      }
+     },
+     "style": {
+      "coin-noir": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 1.06,
+       "estimate": 1.01,
+       "range80": [
+        0.98,
+        1.04
+       ],
+       "range95": [
+        0.96,
+        1.06
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "18045261791841866"
+       ]
+      }
+     },
+     "slot": {
+      "midday": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 1.06,
+       "estimate": 1.02,
+       "range80": [
+        0.98,
+        1.05
+       ],
+       "range95": [
+        0.97,
+        1.07
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "18045261791841866"
+       ]
+      }
+     },
+     "hook_has_number": {
+      "number in hook": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 1.06,
+       "estimate": 1.01,
+       "range80": [
+        0.98,
+        1.04
+       ],
+       "range95": [
+        0.96,
+        1.06
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "18045261791841866"
+       ]
+      }
+     },
+     "hook_is_question": {
+      "question hook": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 1.06,
+       "estimate": 1.01,
+       "range80": [
+        0.98,
+        1.04
+       ],
+       "range95": [
+        0.96,
+        1.06
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "18045261791841866"
+       ]
+      }
+     },
+     "hook_says_you": {
+      "no 'you'": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 1.06,
+       "estimate": 1.01,
+       "range80": [
+        0.98,
+        1.04
+       ],
+       "range95": [
+        0.96,
+        1.06
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "18045261791841866"
+       ]
+      }
+     },
+     "hook_length": {
+      "hook 6-9 words": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 1.06,
+       "estimate": 1.01,
+       "range80": [
+        0.98,
+        1.04
+       ],
+       "range95": [
+        0.96,
+        1.06
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "18045261791841866"
+       ]
+      }
+     },
+     "viral": {
+      "no viral trend": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 1.06,
+       "estimate": 1.01,
+       "range80": [
+        0.98,
+        1.04
+       ],
+       "range95": [
+        0.96,
+        1.06
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "18045261791841866"
+       ]
+      }
+     }
+    },
+    "myth-busted": {
+     "hook_type": {
+      "myth to bust": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 0.94,
+       "estimate": 0.98,
+       "range80": [
+        0.95,
+        1.02
+       ],
+       "range95": [
+        0.93,
+        1.03
+       ],
+       "direction": "worse",
+       "confidence": "low",
+       "posts": [
+        "18081834407726962"
+       ]
+      }
+     },
+     "structure": {
+      "myth vs fact": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 0.94,
+       "estimate": 0.98,
+       "range80": [
+        0.95,
+        1.02
+       ],
+       "range95": [
+        0.93,
+        1.03
+       ],
+       "direction": "worse",
+       "confidence": "low",
+       "posts": [
+        "18081834407726962"
+       ]
+      }
+     },
+     "cta_type": {
+      "question to comment": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 0.94,
+       "estimate": 1.0,
+       "range80": [
+        0.97,
+        1.03
+       ],
+       "range95": [
+        0.95,
+        1.05
+       ],
+       "direction": "worse",
+       "confidence": "low",
+       "posts": [
+        "18081834407726962"
+       ]
+      }
+     },
+     "topic_cluster": {
+      "investing and compounding": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 0.94,
+       "estimate": 0.99,
+       "range80": [
+        0.96,
+        1.02
+       ],
+       "range95": [
+        0.94,
+        1.04
+       ],
+       "direction": "worse",
+       "confidence": "low",
+       "posts": [
+        "18081834407726962"
+       ]
+      }
+     },
+     "objective": {
+      "educate": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 0.94,
+       "estimate": 0.99,
+       "range80": [
+        0.96,
+        1.02
+       ],
+       "range95": [
+        0.94,
+        1.04
+       ],
+       "direction": "worse",
+       "confidence": "low",
+       "posts": [
+        "18081834407726962"
+       ]
+      }
+     },
+     "slot": {
+      "midday": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 0.94,
+       "estimate": 1.0,
+       "range80": [
+        0.97,
+        1.03
+       ],
+       "range95": [
+        0.95,
+        1.05
+       ],
+       "direction": "worse",
+       "confidence": "low",
+       "posts": [
+        "18081834407726962"
+       ]
+      }
+     },
+     "hook_has_number": {
+      "number in hook": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 0.94,
+       "estimate": 0.99,
+       "range80": [
+        0.96,
+        1.02
+       ],
+       "range95": [
+        0.94,
+        1.04
+       ],
+       "direction": "worse",
+       "confidence": "low",
+       "posts": [
+        "18081834407726962"
+       ]
+      }
+     },
+     "hook_is_question": {
+      "statement hook": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 0.94,
+       "estimate": 0.99,
+       "range80": [
+        0.96,
+        1.02
+       ],
+       "range95": [
+        0.94,
+        1.04
+       ],
+       "direction": "worse",
+       "confidence": "low",
+       "posts": [
+        "18081834407726962"
+       ]
+      }
+     },
+     "hook_says_you": {
+      "no 'you'": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 0.94,
+       "estimate": 0.99,
+       "range80": [
+        0.96,
+        1.02
+       ],
+       "range95": [
+        0.94,
+        1.04
+       ],
+       "direction": "worse",
+       "confidence": "low",
+       "posts": [
+        "18081834407726962"
+       ]
+      }
+     },
+     "hook_length": {
+      "hook 1-5 words": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 0.94,
+       "estimate": 0.99,
+       "range80": [
+        0.96,
+        1.02
+       ],
+       "range95": [
+        0.94,
+        1.04
+       ],
+       "direction": "worse",
+       "confidence": "low",
+       "posts": [
+        "18081834407726962"
+       ]
+      }
+     },
+     "viral": {
+      "no viral trend": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 0.94,
+       "estimate": 0.99,
+       "range80": [
+        0.96,
+        1.02
+       ],
+       "range95": [
+        0.94,
+        1.04
+       ],
+       "direction": "worse",
+       "confidence": "low",
+       "posts": [
+        "18081834407726962"
+       ]
+      }
+     }
+    },
+    "plot-twist": {
+     "hook_type": {
+      "mystery or open loop": {
+       "n": 2,
+       "weight": 1.5,
+       "raw": 1.04,
+       "estimate": 1.03,
+       "range80": [
+        1.0,
+        1.06
+       ],
+       "range95": [
+        0.98,
+        1.08
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "18123401570517788",
+        "17984342481135437"
+       ]
+      },
+      "story cold open": {
+       "n": 1,
+       "weight": 1.0,
+       "raw": 0.92,
+       "estimate": 0.97,
+       "range80": [
+        0.94,
+        1.0
+       ],
+       "range95": [
+        0.93,
+        1.02
+       ],
+       "direction": "worse",
+       "confidence": "low",
+       "posts": [
+        "18242192779325969"
+       ]
+      }
+     },
+     "structure": {
+      "mini story with a twist": {
+       "n": 3,
+       "weight": 2.5,
+       "raw": 0.99,
+       "estimate": 1.0,
+       "range80": [
+        0.97,
+        1.02
+       ],
+       "range95": [
+        0.96,
+        1.04
+       ],
+       "direction": "worse",
+       "confidence": "low",
+       "posts": [
+        "18123401570517788",
+        "18242192779325969",
+        "17984342481135437"
+       ]
+      }
+     },
+     "cta_type": {
+      "agree or disagree": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 1.04,
+       "estimate": 1.01,
+       "range80": [
+        0.97,
+        1.04
+       ],
+       "range95": [
+        0.96,
+        1.06
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "18123401570517788"
+       ]
+      },
+      "follow": {
+       "n": 1,
+       "weight": 1.0,
+       "raw": 0.92,
+       "estimate": 0.98,
+       "range80": [
+        0.95,
+        1.01
+       ],
+       "range95": [
+        0.93,
+        1.03
+       ],
+       "direction": "worse",
+       "confidence": "low",
+       "posts": [
+        "18242192779325969"
+       ]
+      },
+      "question to comment": {
+       "n": 1,
+       "weight": 1.0,
+       "raw": 1.05,
+       "estimate": 1.02,
+       "range80": [
+        0.99,
+        1.05
+       ],
+       "range95": [
+        0.97,
+        1.07
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "17984342481135437"
+       ]
+      }
+     },
+     "topic_cluster": {
+      "emergency fund": {
+       "n": 2,
+       "weight": 1.5,
+       "raw": 1.04,
+       "estimate": 1.02,
+       "range80": [
+        0.99,
+        1.05
+       ],
+       "range95": [
+        0.98,
+        1.07
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "18123401570517788",
+        "17984342481135437"
+       ]
+      },
+      "credit": {
+       "n": 1,
+       "weight": 1.0,
+       "raw": 0.92,
+       "estimate": 0.96,
+       "range80": [
+        0.93,
+        0.99
+       ],
+       "range95": [
+        0.92,
+        1.01
+       ],
+       "direction": "worse",
+       "confidence": "low",
+       "posts": [
+        "18242192779325969"
+       ]
+      }
+     },
+     "objective": {
+      "educate": {
+       "n": 2,
+       "weight": 1.5,
+       "raw": 0.95,
+       "estimate": 0.98,
+       "range80": [
+        0.96,
+        1.01
+       ],
+       "range95": [
+        0.94,
+        1.03
+       ],
+       "direction": "worse",
+       "confidence": "low",
+       "posts": [
+        "18123401570517788",
+        "18242192779325969"
+       ]
+      },
+      "entertain": {
+       "n": 1,
+       "weight": 1.0,
+       "raw": 1.05,
+       "estimate": 1.02,
+       "range80": [
+        0.99,
+        1.05
+       ],
+       "range95": [
+        0.97,
+        1.07
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "17984342481135437"
+       ]
+      }
+     },
+     "length_band": {
+      "20-30 s": {
+       "n": 3,
+       "weight": 2.5,
+       "raw": 0.99,
+       "estimate": 1.0,
+       "range80": [
+        0.98,
+        1.03
+       ],
+       "range95": [
+        0.96,
+        1.04
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "18123401570517788",
+        "18242192779325969",
+        "17984342481135437"
+       ]
+      }
+     },
+     "style": {
+      "cinematic-real": {
+       "n": 3,
+       "weight": 2.5,
+       "raw": 0.99,
+       "estimate": 1.0,
+       "range80": [
+        0.97,
+        1.02
+       ],
+       "range95": [
+        0.96,
+        1.04
+       ],
+       "direction": "worse",
+       "confidence": "low",
+       "posts": [
+        "18123401570517788",
+        "18242192779325969",
+        "17984342481135437"
+       ]
+      }
+     },
+     "slot": {
+      "evening": {
+       "n": 3,
+       "weight": 2.5,
+       "raw": 0.99,
+       "estimate": 1.0,
+       "range80": [
+        0.97,
+        1.02
+       ],
+       "range95": [
+        0.96,
+        1.04
+       ],
+       "direction": "worse",
+       "confidence": "low",
+       "posts": [
+        "18123401570517788",
+        "18242192779325969",
+        "17984342481135437"
+       ]
+      }
+     },
+     "hook_has_number": {
+      "no number in hook": {
+       "n": 3,
+       "weight": 2.5,
+       "raw": 0.99,
+       "estimate": 1.0,
+       "range80": [
+        0.97,
+        1.02
+       ],
+       "range95": [
+        0.96,
+        1.04
+       ],
+       "direction": "worse",
+       "confidence": "low",
+       "posts": [
+        "18123401570517788",
+        "18242192779325969",
+        "17984342481135437"
+       ]
+      }
+     },
+     "hook_is_question": {
+      "statement hook": {
+       "n": 3,
+       "weight": 2.5,
+       "raw": 0.99,
+       "estimate": 1.0,
+       "range80": [
+        0.97,
+        1.02
+       ],
+       "range95": [
+        0.96,
+        1.04
+       ],
+       "direction": "worse",
+       "confidence": "low",
+       "posts": [
+        "18123401570517788",
+        "18242192779325969",
+        "17984342481135437"
+       ]
+      }
+     },
+     "hook_says_you": {
+      "no 'you'": {
+       "n": 3,
+       "weight": 2.5,
+       "raw": 0.99,
+       "estimate": 1.0,
+       "range80": [
+        0.97,
+        1.02
+       ],
+       "range95": [
+        0.96,
+        1.04
+       ],
+       "direction": "worse",
+       "confidence": "low",
+       "posts": [
+        "18123401570517788",
+        "18242192779325969",
+        "17984342481135437"
+       ]
+      }
+     },
+     "hook_length": {
+      "hook 6-9 words": {
+       "n": 3,
+       "weight": 2.5,
+       "raw": 0.99,
+       "estimate": 1.0,
+       "range80": [
+        0.97,
+        1.02
+       ],
+       "range95": [
+        0.96,
+        1.04
+       ],
+       "direction": "worse",
+       "confidence": "low",
+       "posts": [
+        "18123401570517788",
+        "18242192779325969",
+        "17984342481135437"
+       ]
+      }
+     },
+     "viral": {
+      "no viral trend": {
+       "n": 3,
+       "weight": 2.5,
+       "raw": 0.99,
+       "estimate": 1.0,
+       "range80": [
+        0.97,
+        1.02
+       ],
+       "range95": [
+        0.96,
+        1.04
+       ],
+       "direction": "worse",
+       "confidence": "low",
+       "posts": [
+        "18123401570517788",
+        "18242192779325969",
+        "17984342481135437"
+       ]
+      }
+     }
+    },
+    "red-flag-green-flag": {
+     "hook_type": {
+      "question": {
+       "n": 2,
+       "weight": 1.5,
+       "raw": 1.02,
+       "estimate": 1.0,
+       "range80": [
+        0.97,
+        1.03
+       ],
+       "range95": [
+        0.96,
+        1.05
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "18086366573342861",
+        "18082291937765050"
+       ]
+      }
+     },
+     "structure": {
+      "list or steps": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 1.05,
+       "estimate": 1.02,
+       "range80": [
+        0.98,
+        1.05
+       ],
+       "range95": [
+        0.97,
+        1.07
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "18086366573342861"
+       ]
+      },
+      "skit or dialogue": {
+       "n": 1,
+       "weight": 1.0,
+       "raw": 1.01,
+       "estimate": 0.99,
+       "range80": [
+        0.96,
+        1.03
+       ],
+       "range95": [
+        0.95,
+        1.04
+       ],
+       "direction": "worse",
+       "confidence": "low",
+       "posts": [
+        "18082291937765050"
+       ]
+      }
+     },
+     "cta_type": {
+      "follow": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 1.05,
+       "estimate": 1.01,
+       "range80": [
+        0.97,
+        1.04
+       ],
+       "range95": [
+        0.96,
+        1.06
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "18086366573342861"
+       ]
+      },
+      "question to comment": {
+       "n": 1,
+       "weight": 1.0,
+       "raw": 1.01,
+       "estimate": 1.01,
+       "range80": [
+        0.98,
+        1.04
+       ],
+       "range95": [
+        0.96,
+        1.06
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "18082291937765050"
+       ]
+      }
+     },
+     "topic_cluster": {
+      "family and social money": {
+       "n": 2,
+       "weight": 1.5,
+       "raw": 1.02,
+       "estimate": 1.02,
+       "range80": [
+        0.99,
+        1.05
+       ],
+       "range95": [
+        0.98,
+        1.07
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "18086366573342861",
+        "18082291937765050"
+       ]
+      }
+     },
+     "objective": {
+      "entertain": {
+       "n": 2,
+       "weight": 1.5,
+       "raw": 1.02,
+       "estimate": 1.01,
+       "range80": [
+        0.99,
+        1.04
+       ],
+       "range95": [
+        0.97,
+        1.06
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "18086366573342861",
+        "18082291937765050"
+       ]
+      }
+     },
+     "length_band": {
+      "20-30 s": {
+       "n": 2,
+       "weight": 1.5,
+       "raw": 1.02,
+       "estimate": 1.01,
+       "range80": [
+        0.99,
+        1.04
+       ],
+       "range95": [
+        0.97,
+        1.06
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "18086366573342861",
+        "18082291937765050"
+       ]
+      }
+     },
+     "style": {
+      "retro-tv": {
+       "n": 2,
+       "weight": 1.5,
+       "raw": 1.02,
+       "estimate": 1.01,
+       "range80": [
+        0.99,
+        1.04
+       ],
+       "range95": [
+        0.97,
+        1.06
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "18086366573342861",
+        "18082291937765050"
+       ]
+      }
+     },
+     "slot": {
+      "midday": {
+       "n": 2,
+       "weight": 1.5,
+       "raw": 1.02,
+       "estimate": 1.01,
+       "range80": [
+        0.99,
+        1.04
+       ],
+       "range95": [
+        0.97,
+        1.06
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "18086366573342861",
+        "18082291937765050"
+       ]
+      }
+     },
+     "hook_has_number": {
+      "no number in hook": {
+       "n": 2,
+       "weight": 1.5,
+       "raw": 1.02,
+       "estimate": 1.01,
+       "range80": [
+        0.98,
+        1.04
+       ],
+       "range95": [
+        0.96,
+        1.05
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "18086366573342861",
+        "18082291937765050"
+       ]
+      }
+     },
+     "hook_is_question": {
+      "question hook": {
+       "n": 2,
+       "weight": 1.5,
+       "raw": 1.02,
+       "estimate": 1.01,
+       "range80": [
+        0.98,
+        1.04
+       ],
+       "range95": [
+        0.96,
+        1.05
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "18086366573342861",
+        "18082291937765050"
+       ]
+      }
+     },
+     "hook_says_you": {
+      "no 'you'": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 1.05,
+       "estimate": 1.01,
+       "range80": [
+        0.97,
+        1.04
+       ],
+       "range95": [
+        0.96,
+        1.06
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "18086366573342861"
+       ]
+      },
+      "speaks to 'you'": {
+       "n": 1,
+       "weight": 1.0,
+       "raw": 1.01,
+       "estimate": 0.99,
+       "range80": [
+        0.96,
+        1.03
+       ],
+       "range95": [
+        0.95,
+        1.04
+       ],
+       "direction": "worse",
+       "confidence": "low",
+       "posts": [
+        "18082291937765050"
+       ]
+      }
+     },
+     "hook_length": {
+      "hook 6-9 words": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 1.05,
+       "estimate": 1.01,
+       "range80": [
+        0.97,
+        1.04
+       ],
+       "range95": [
+        0.96,
+        1.06
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "18086366573342861"
+       ]
+      },
+      "hook 1-5 words": {
+       "n": 1,
+       "weight": 1.0,
+       "raw": 1.01,
+       "estimate": 1.0,
+       "range80": [
+        0.97,
+        1.03
+       ],
+       "range95": [
+        0.96,
+        1.05
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "18082291937765050"
+       ]
+      }
+     },
+     "viral": {
+      "no viral trend": {
+       "n": 2,
+       "weight": 1.5,
+       "raw": 1.02,
+       "estimate": 1.01,
+       "range80": [
+        0.98,
+        1.04
+       ],
+       "range95": [
+        0.96,
+        1.05
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "18086366573342861",
+        "18082291937765050"
+       ]
+      }
+     }
+    },
+    "relatable-skit": {
+     "hook_type": {
+      "relatable situation": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 1.01,
+       "estimate": 1.0,
+       "range80": [
+        0.97,
+        1.04
+       ],
+       "range95": [
+        0.95,
+        1.05
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "17935801851162485"
+       ]
+      },
+      "bold claim or hot take": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 1.0,
+       "estimate": 1.01,
+       "range80": [
+        0.98,
+        1.04
+       ],
+       "range95": [
+        0.96,
+        1.06
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "18062450498569203"
+       ]
+      },
+      "question": {
+       "n": 1,
+       "weight": 1.0,
+       "raw": 0.9,
+       "estimate": 0.97,
+       "range80": [
+        0.94,
+        1.0
+       ],
+       "range95": [
+        0.92,
+        1.01
+       ],
+       "direction": "worse",
+       "confidence": "low",
+       "posts": [
+        "18029233541715423"
+       ]
+      }
+     },
+     "structure": {
+      "skit or dialogue": {
+       "n": 3,
+       "weight": 2.0,
+       "raw": 0.95,
+       "estimate": 0.97,
+       "range80": [
+        0.95,
+        1.0
+       ],
+       "range95": [
+        0.93,
+        1.02
+       ],
+       "direction": "worse",
+       "confidence": "low",
+       "posts": [
+        "17935801851162485",
+        "18062450498569203",
+        "18029233541715423"
+       ]
+      }
+     },
+     "cta_type": {
+      "share or tag a friend": {
+       "n": 2,
+       "weight": 1.5,
+       "raw": 0.94,
+       "estimate": 0.97,
+       "range80": [
+        0.94,
+        1.0
+       ],
+       "range95": [
+        0.93,
+        1.02
+       ],
+       "direction": "worse",
+       "confidence": "low",
+       "posts": [
+        "17935801851162485",
+        "18029233541715423"
+       ]
+      },
+      "follow": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 1.0,
+       "estimate": 1.0,
+       "range80": [
+        0.97,
+        1.03
+       ],
+       "range95": [
+        0.95,
+        1.05
+       ],
+       "direction": "worse",
+       "confidence": "low",
+       "posts": [
+        "18062450498569203"
+       ]
+      }
+     },
+     "topic_cluster": {
+      "family and social money": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 1.01,
+       "estimate": 1.02,
+       "range80": [
+        0.99,
+        1.05
+       ],
+       "range95": [
+        0.97,
+        1.07
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "17935801851162485"
+       ]
+      },
+      "spending habits": {
+       "n": 2,
+       "weight": 1.5,
+       "raw": 0.93,
+       "estimate": 0.97,
+       "range80": [
+        0.94,
+        1.0
+       ],
+       "range95": [
+        0.93,
+        1.01
+       ],
+       "direction": "worse",
+       "confidence": "low",
+       "posts": [
+        "18062450498569203",
+        "18029233541715423"
+       ]
+      }
+     },
+     "objective": {
+      "entertain": {
+       "n": 3,
+       "weight": 2.0,
+       "raw": 0.95,
+       "estimate": 0.99,
+       "range80": [
+        0.96,
+        1.01
+       ],
+       "range95": [
+        0.94,
+        1.03
+       ],
+       "direction": "worse",
+       "confidence": "low",
+       "posts": [
+        "17935801851162485",
+        "18062450498569203",
+        "18029233541715423"
+       ]
+      }
+     },
+     "length_band": {
+      "20-30 s": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 1.01,
+       "estimate": 1.01,
+       "range80": [
+        0.98,
+        1.04
+       ],
+       "range95": [
+        0.96,
+        1.06
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "17935801851162485"
+       ]
+      },
+      "under 20 s": {
+       "n": 2,
+       "weight": 1.5,
+       "raw": 0.93,
+       "estimate": 0.97,
+       "range80": [
+        0.94,
+        1.0
+       ],
+       "range95": [
+        0.93,
+        1.01
+       ],
+       "direction": "worse",
+       "confidence": "low",
+       "posts": [
+        "18062450498569203",
+        "18029233541715423"
+       ]
+      }
+     },
+     "style": {
+      "cinematic-real": {
+       "n": 2,
+       "weight": 1.0,
+       "raw": 1.01,
+       "estimate": 1.0,
+       "range80": [
+        0.97,
+        1.03
+       ],
+       "range95": [
+        0.95,
+        1.05
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "17935801851162485",
+        "18062450498569203"
+       ]
+      },
+      "inked-cutout": {
+       "n": 1,
+       "weight": 1.0,
+       "raw": 0.9,
+       "estimate": 0.96,
+       "range80": [
+        0.93,
+        0.99
+       ],
+       "range95": [
+        0.91,
+        1.01
+       ],
+       "direction": "worse",
+       "confidence": "low",
+       "posts": [
+        "18029233541715423"
+       ]
+      }
+     },
+     "slot": {
+      "morning": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 1.01,
+       "estimate": 1.0,
+       "range80": [
+        0.97,
+        1.04
+       ],
+       "range95": [
+        0.95,
+        1.05
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "17935801851162485"
+       ]
+      },
+      "midday": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 1.0,
+       "estimate": 1.01,
+       "range80": [
+        0.98,
+        1.04
+       ],
+       "range95": [
+        0.96,
+        1.06
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "18062450498569203"
+       ]
+      },
+      "extra": {
+       "n": 1,
+       "weight": 1.0,
+       "raw": 0.9,
+       "estimate": 0.96,
+       "range80": [
+        0.93,
+        0.99
+       ],
+       "range95": [
+        0.91,
+        1.01
+       ],
+       "direction": "worse",
+       "confidence": "low",
+       "posts": [
+        "18029233541715423"
+       ]
+      }
+     },
+     "hook_has_number": {
+      "number in hook": {
+       "n": 2,
+       "weight": 1.0,
+       "raw": 1.01,
+       "estimate": 1.0,
+       "range80": [
+        0.97,
+        1.03
+       ],
+       "range95": [
+        0.95,
+        1.05
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "17935801851162485",
+        "18062450498569203"
+       ]
+      },
+      "no number in hook": {
+       "n": 1,
+       "weight": 1.0,
+       "raw": 0.9,
+       "estimate": 0.97,
+       "range80": [
+        0.94,
+        1.0
+       ],
+       "range95": [
+        0.93,
+        1.02
+       ],
+       "direction": "worse",
+       "confidence": "low",
+       "posts": [
+        "18029233541715423"
+       ]
+      }
+     },
+     "hook_is_question": {
+      "statement hook": {
+       "n": 2,
+       "weight": 1.0,
+       "raw": 1.01,
+       "estimate": 1.0,
+       "range80": [
+        0.97,
+        1.03
+       ],
+       "range95": [
+        0.95,
+        1.05
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "17935801851162485",
+        "18062450498569203"
+       ]
+      },
+      "question hook": {
+       "n": 1,
+       "weight": 1.0,
+       "raw": 0.9,
+       "estimate": 0.97,
+       "range80": [
+        0.94,
+        1.0
+       ],
+       "range95": [
+        0.93,
+        1.02
+       ],
+       "direction": "worse",
+       "confidence": "low",
+       "posts": [
+        "18029233541715423"
+       ]
+      }
+     },
+     "hook_says_you": {
+      "no 'you'": {
+       "n": 2,
+       "weight": 1.0,
+       "raw": 1.01,
+       "estimate": 1.0,
+       "range80": [
+        0.97,
+        1.03
+       ],
+       "range95": [
+        0.95,
+        1.05
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "17935801851162485",
+        "18062450498569203"
+       ]
+      },
+      "speaks to 'you'": {
+       "n": 1,
+       "weight": 1.0,
+       "raw": 0.9,
+       "estimate": 0.97,
+       "range80": [
+        0.94,
+        1.0
+       ],
+       "range95": [
+        0.92,
+        1.01
+       ],
+       "direction": "worse",
+       "confidence": "low",
+       "posts": [
+        "18029233541715423"
+       ]
+      }
+     },
+     "hook_length": {
+      "hook 6-9 words": {
+       "n": 2,
+       "weight": 1.5,
+       "raw": 0.94,
+       "estimate": 0.98,
+       "range80": [
+        0.95,
+        1.01
+       ],
+       "range95": [
+        0.94,
+        1.02
+       ],
+       "direction": "worse",
+       "confidence": "low",
+       "posts": [
+        "17935801851162485",
+        "18029233541715423"
+       ]
+      },
+      "hook 1-5 words": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 1.0,
+       "estimate": 1.0,
+       "range80": [
+        0.97,
+        1.03
+       ],
+       "range95": [
+        0.95,
+        1.05
+       ],
+       "direction": "worse",
+       "confidence": "low",
+       "posts": [
+        "18062450498569203"
+       ]
+      }
+     },
+     "viral": {
+      "no viral trend": {
+       "n": 3,
+       "weight": 2.0,
+       "raw": 0.95,
+       "estimate": 0.98,
+       "range80": [
+        0.95,
+        1.01
+       ],
+       "range95": [
+        0.94,
+        1.02
+       ],
+       "direction": "worse",
+       "confidence": "low",
+       "posts": [
+        "17935801851162485",
+        "18062450498569203",
+        "18029233541715423"
+       ]
+      }
+     }
+    },
+    "rich-for-a-night": {
+     "hook_type": {
+      "story cold open": {
+       "n": 1,
+       "weight": 1.0,
+       "raw": 1.03,
+       "estimate": 1.0,
+       "range80": [
+        0.97,
+        1.03
+       ],
+       "range95": [
+        0.95,
+        1.05
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "18123626627598390"
+       ]
+      }
+     },
+     "structure": {
+      "mini story with a twist": {
+       "n": 1,
+       "weight": 1.0,
+       "raw": 1.03,
+       "estimate": 1.01,
+       "range80": [
+        0.98,
+        1.04
+       ],
+       "range95": [
+        0.96,
+        1.06
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "18123626627598390"
+       ]
+      }
+     },
+     "cta_type": {
+      "share or tag a friend": {
+       "n": 1,
+       "weight": 1.0,
+       "raw": 1.03,
+       "estimate": 1.0,
+       "range80": [
+        0.97,
+        1.03
+       ],
+       "range95": [
+        0.95,
+        1.05
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "18123626627598390"
+       ]
+      }
+     },
+     "topic_cluster": {
+      "family and social money": {
+       "n": 1,
+       "weight": 1.0,
+       "raw": 1.03,
+       "estimate": 1.02,
+       "range80": [
+        0.99,
+        1.06
+       ],
+       "range95": [
+        0.98,
+        1.07
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "18123626627598390"
+       ]
+      }
+     },
+     "objective": {
+      "entertain": {
+       "n": 1,
+       "weight": 1.0,
+       "raw": 1.03,
+       "estimate": 1.02,
+       "range80": [
+        0.98,
+        1.05
+       ],
+       "range95": [
+        0.97,
+        1.07
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "18123626627598390"
+       ]
+      }
+     },
+     "length_band": {
+      "under 20 s": {
+       "n": 1,
+       "weight": 1.0,
+       "raw": 1.03,
+       "estimate": 1.0,
+       "range80": [
+        0.97,
+        1.03
+       ],
+       "range95": [
+        0.95,
+        1.05
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "18123626627598390"
+       ]
+      }
+     },
+     "style": {
+      "coin-city": {
+       "n": 1,
+       "weight": 1.0,
+       "raw": 1.03,
+       "estimate": 1.01,
+       "range80": [
+        0.98,
+        1.04
+       ],
+       "range95": [
+        0.96,
+        1.06
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "18123626627598390"
+       ]
+      }
+     },
+     "slot": {
+      "midday": {
+       "n": 1,
+       "weight": 1.0,
+       "raw": 1.03,
+       "estimate": 1.02,
+       "range80": [
+        0.98,
+        1.05
+       ],
+       "range95": [
+        0.97,
+        1.07
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "18123626627598390"
+       ]
+      }
+     },
+     "hook_has_number": {
+      "no number in hook": {
+       "n": 1,
+       "weight": 1.0,
+       "raw": 1.03,
+       "estimate": 1.01,
+       "range80": [
+        0.98,
+        1.04
+       ],
+       "range95": [
+        0.96,
+        1.06
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "18123626627598390"
+       ]
+      }
+     },
+     "hook_is_question": {
+      "statement hook": {
+       "n": 1,
+       "weight": 1.0,
+       "raw": 1.03,
+       "estimate": 1.01,
+       "range80": [
+        0.98,
+        1.04
+       ],
+       "range95": [
+        0.96,
+        1.06
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "18123626627598390"
+       ]
+      }
+     },
+     "hook_says_you": {
+      "no 'you'": {
+       "n": 1,
+       "weight": 1.0,
+       "raw": 1.03,
+       "estimate": 1.01,
+       "range80": [
+        0.98,
+        1.04
+       ],
+       "range95": [
+        0.96,
+        1.06
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "18123626627598390"
+       ]
+      }
+     },
+     "hook_length": {
+      "hook 6-9 words": {
+       "n": 1,
+       "weight": 1.0,
+       "raw": 1.03,
+       "estimate": 1.01,
+       "range80": [
+        0.98,
+        1.04
+       ],
+       "range95": [
+        0.96,
+        1.06
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "18123626627598390"
+       ]
+      }
+     },
+     "viral": {
+      "no viral trend": {
+       "n": 1,
+       "weight": 1.0,
+       "raw": 1.03,
+       "estimate": 1.01,
+       "range80": [
+        0.98,
+        1.04
+       ],
+       "range95": [
+        0.96,
+        1.06
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "18123626627598390"
+       ]
+      }
+     }
+    },
+    "scam-exposed": {
+     "hook_type": {
+      "question": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 0.97,
+       "estimate": 0.99,
+       "range80": [
+        0.96,
+        1.02
+       ],
+       "range95": [
+        0.94,
+        1.04
+       ],
+       "direction": "worse",
+       "confidence": "low",
+       "posts": [
+        "18124682015049998"
+       ]
+      }
+     },
+     "structure": {
+      "mini story with a twist": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 0.97,
+       "estimate": 1.0,
+       "range80": [
+        0.96,
+        1.03
+       ],
+       "range95": [
+        0.95,
+        1.05
+       ],
+       "direction": "worse",
+       "confidence": "low",
+       "posts": [
+        "18124682015049998"
+       ]
+      }
+     },
+     "cta_type": {
+      "question to comment": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 0.97,
+       "estimate": 1.0,
+       "range80": [
+        0.97,
+        1.04
+       ],
+       "range95": [
+        0.95,
+        1.06
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "18124682015049998"
+       ]
+      }
+     },
+     "topic_cluster": {
+      "scams and safety": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 0.97,
+       "estimate": 1.0,
+       "range80": [
+        0.96,
+        1.03
+       ],
+       "range95": [
+        0.95,
+        1.05
+       ],
+       "direction": "worse",
+       "confidence": "low",
+       "posts": [
+        "18124682015049998"
+       ]
+      }
+     },
+     "objective": {
+      "educate": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 0.97,
+       "estimate": 1.0,
+       "range80": [
+        0.96,
+        1.03
+       ],
+       "range95": [
+        0.95,
+        1.05
+       ],
+       "direction": "worse",
+       "confidence": "low",
+       "posts": [
+        "18124682015049998"
+       ]
+      }
+     },
+     "length_band": {
+      "20-30 s": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 0.97,
+       "estimate": 1.0,
+       "range80": [
+        0.97,
+        1.04
+       ],
+       "range95": [
+        0.95,
+        1.06
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "18124682015049998"
+       ]
+      }
+     },
+     "style": {
+      "coin-noir": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 0.97,
+       "estimate": 1.0,
+       "range80": [
+        0.96,
+        1.03
+       ],
+       "range95": [
+        0.95,
+        1.05
+       ],
+       "direction": "worse",
+       "confidence": "low",
+       "posts": [
+        "18124682015049998"
+       ]
+      }
+     },
+     "slot": {
+      "evening": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 0.97,
+       "estimate": 1.0,
+       "range80": [
+        0.96,
+        1.03
+       ],
+       "range95": [
+        0.95,
+        1.05
+       ],
+       "direction": "worse",
+       "confidence": "low",
+       "posts": [
+        "18124682015049998"
+       ]
+      }
+     },
+     "hook_has_number": {
+      "no number in hook": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 0.97,
+       "estimate": 1.0,
+       "range80": [
+        0.96,
+        1.03
+       ],
+       "range95": [
+        0.95,
+        1.05
+       ],
+       "direction": "worse",
+       "confidence": "low",
+       "posts": [
+        "18124682015049998"
+       ]
+      }
+     },
+     "hook_is_question": {
+      "question hook": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 0.97,
+       "estimate": 1.0,
+       "range80": [
+        0.96,
+        1.03
+       ],
+       "range95": [
+        0.95,
+        1.05
+       ],
+       "direction": "worse",
+       "confidence": "low",
+       "posts": [
+        "18124682015049998"
+       ]
+      }
+     },
+     "hook_says_you": {
+      "no 'you'": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 0.97,
+       "estimate": 1.0,
+       "range80": [
+        0.96,
+        1.03
+       ],
+       "range95": [
+        0.95,
+        1.05
+       ],
+       "direction": "worse",
+       "confidence": "low",
+       "posts": [
+        "18124682015049998"
+       ]
+      }
+     },
+     "hook_length": {
+      "hook 6-9 words": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 0.97,
+       "estimate": 1.0,
+       "range80": [
+        0.96,
+        1.03
+       ],
+       "range95": [
+        0.95,
+        1.05
+       ],
+       "direction": "worse",
+       "confidence": "low",
+       "posts": [
+        "18124682015049998"
+       ]
+      }
+     },
+     "viral": {
+      "no viral trend": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 0.97,
+       "estimate": 1.0,
+       "range80": [
+        0.96,
+        1.03
+       ],
+       "range95": [
+        0.95,
+        1.05
+       ],
+       "direction": "worse",
+       "confidence": "low",
+       "posts": [
+        "18124682015049998"
+       ]
+      }
+     }
+    },
+    "survive-the-month": {
+     "hook_type": {
+      "shocking number": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 1.01,
+       "estimate": 1.0,
+       "range80": [
+        0.97,
+        1.03
+       ],
+       "range95": [
+        0.95,
+        1.05
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "18504580279110919"
+       ]
+      }
+     },
+     "structure": {
+      "mini story with a twist": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 1.01,
+       "estimate": 1.0,
+       "range80": [
+        0.97,
+        1.03
+       ],
+       "range95": [
+        0.95,
+        1.05
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "18504580279110919"
+       ]
+      }
+     },
+     "cta_type": {
+      "question to comment": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 1.01,
+       "estimate": 1.01,
+       "range80": [
+        0.98,
+        1.04
+       ],
+       "range95": [
+        0.96,
+        1.06
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "18504580279110919"
+       ]
+      }
+     },
+     "topic_cluster": {
+      "budgeting": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 1.01,
+       "estimate": 0.99,
+       "range80": [
+        0.96,
+        1.03
+       ],
+       "range95": [
+        0.94,
+        1.04
+       ],
+       "direction": "worse",
+       "confidence": "low",
+       "posts": [
+        "18504580279110919"
+       ]
+      }
+     },
+     "objective": {
+      "educate": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 1.01,
+       "estimate": 1.0,
+       "range80": [
+        0.97,
+        1.03
+       ],
+       "range95": [
+        0.95,
+        1.05
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "18504580279110919"
+       ]
+      }
+     },
+     "length_band": {
+      "20-30 s": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 1.01,
+       "estimate": 1.01,
+       "range80": [
+        0.98,
+        1.04
+       ],
+       "range95": [
+        0.96,
+        1.06
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "18504580279110919"
+       ]
+      }
+     },
+     "style": {
+      "cinematic-real": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 1.01,
+       "estimate": 1.0,
+       "range80": [
+        0.97,
+        1.03
+       ],
+       "range95": [
+        0.95,
+        1.05
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "18504580279110919"
+       ]
+      }
+     },
+     "slot": {
+      "evening": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 1.01,
+       "estimate": 1.0,
+       "range80": [
+        0.97,
+        1.03
+       ],
+       "range95": [
+        0.95,
+        1.05
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "18504580279110919"
+       ]
+      }
+     },
+     "hook_has_number": {
+      "number in hook": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 1.01,
+       "estimate": 1.0,
+       "range80": [
+        0.97,
+        1.03
+       ],
+       "range95": [
+        0.95,
+        1.05
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "18504580279110919"
+       ]
+      }
+     },
+     "hook_is_question": {
+      "statement hook": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 1.01,
+       "estimate": 1.0,
+       "range80": [
+        0.97,
+        1.03
+       ],
+       "range95": [
+        0.95,
+        1.05
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "18504580279110919"
+       ]
+      }
+     },
+     "hook_says_you": {
+      "no 'you'": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 1.01,
+       "estimate": 1.0,
+       "range80": [
+        0.97,
+        1.03
+       ],
+       "range95": [
+        0.95,
+        1.05
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "18504580279110919"
+       ]
+      }
+     },
+     "hook_length": {
+      "hook 1-5 words": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 1.01,
+       "estimate": 1.0,
+       "range80": [
+        0.97,
+        1.03
+       ],
+       "range95": [
+        0.95,
+        1.05
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "18504580279110919"
+       ]
+      }
+     },
+     "viral": {
+      "no viral trend": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 1.01,
+       "estimate": 1.0,
+       "range80": [
+        0.97,
+        1.03
+       ],
+       "range95": [
+        0.95,
+        1.05
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "18504580279110919"
+       ]
+      }
+     }
+    },
+    "time-traveller": {
+     "hook_type": {
+      "story cold open": {
+       "n": 2,
+       "weight": 1.5,
+       "raw": 1.03,
+       "estimate": 1.0,
+       "range80": [
+        0.97,
+        1.03
+       ],
+       "range95": [
+        0.96,
+        1.05
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "18128578615923384",
+        "18120934466151321"
+       ]
+      }
+     },
+     "structure": {
+      "comparison": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 1.06,
+       "estimate": 1.02,
+       "range80": [
+        0.98,
+        1.05
+       ],
+       "range95": [
+        0.97,
+        1.07
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "18128578615923384"
+       ]
+      },
+      "mini story with a twist": {
+       "n": 1,
+       "weight": 1.0,
+       "raw": 1.01,
+       "estimate": 1.0,
+       "range80": [
+        0.97,
+        1.03
+       ],
+       "range95": [
+        0.96,
+        1.05
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "18120934466151321"
+       ]
+      }
+     },
+     "cta_type": {
+      "follow": {
+       "n": 2,
+       "weight": 1.5,
+       "raw": 1.03,
+       "estimate": 1.01,
+       "range80": [
+        0.98,
+        1.04
+       ],
+       "range95": [
+        0.96,
+        1.06
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "18128578615923384",
+        "18120934466151321"
+       ]
+      }
+     },
+     "topic_cluster": {
+      "investing and compounding": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 1.06,
+       "estimate": 1.01,
+       "range80": [
+        0.98,
+        1.04
+       ],
+       "range95": [
+        0.96,
+        1.06
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "18128578615923384"
+       ]
+      },
+      "spending habits": {
+       "n": 1,
+       "weight": 1.0,
+       "raw": 1.01,
+       "estimate": 0.99,
+       "range80": [
+        0.96,
+        1.03
+       ],
+       "range95": [
+        0.95,
+        1.04
+       ],
+       "direction": "worse",
+       "confidence": "low",
+       "posts": [
+        "18120934466151321"
+       ]
+      }
+     },
+     "objective": {
+      "educate": {
+       "n": 2,
+       "weight": 1.5,
+       "raw": 1.03,
+       "estimate": 1.01,
+       "range80": [
+        0.98,
+        1.04
+       ],
+       "range95": [
+        0.96,
+        1.06
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "18128578615923384",
+        "18120934466151321"
+       ]
+      }
+     },
+     "length_band": {
+      "20-30 s": {
+       "n": 2,
+       "weight": 1.5,
+       "raw": 1.03,
+       "estimate": 1.02,
+       "range80": [
+        0.99,
+        1.05
+       ],
+       "range95": [
+        0.97,
+        1.06
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "18128578615923384",
+        "18120934466151321"
+       ]
+      }
+     },
+     "style": {
+      "lowpoly-bollywood": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 1.06,
+       "estimate": 1.02,
+       "range80": [
+        0.98,
+        1.05
+       ],
+       "range95": [
+        0.97,
+        1.07
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "18128578615923384"
+       ]
+      },
+      "inked-cutout": {
+       "n": 1,
+       "weight": 1.0,
+       "raw": 1.01,
+       "estimate": 0.99,
+       "range80": [
+        0.96,
+        1.02
+       ],
+       "range95": [
+        0.94,
+        1.04
+       ],
+       "direction": "worse",
+       "confidence": "low",
+       "posts": [
+        "18120934466151321"
+       ]
+      }
+     },
+     "slot": {
+      "evening": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 1.06,
+       "estimate": 1.01,
+       "range80": [
+        0.98,
+        1.04
+       ],
+       "range95": [
+        0.96,
+        1.06
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "18128578615923384"
+       ]
+      },
+      "extra": {
+       "n": 1,
+       "weight": 1.0,
+       "raw": 1.01,
+       "estimate": 0.99,
+       "range80": [
+        0.96,
+        1.02
+       ],
+       "range95": [
+        0.94,
+        1.04
+       ],
+       "direction": "worse",
+       "confidence": "low",
+       "posts": [
+        "18120934466151321"
+       ]
+      }
+     },
+     "hook_has_number": {
+      "number in hook": {
+       "n": 2,
+       "weight": 1.5,
+       "raw": 1.03,
+       "estimate": 1.01,
+       "range80": [
+        0.98,
+        1.04
+       ],
+       "range95": [
+        0.96,
+        1.06
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "18128578615923384",
+        "18120934466151321"
+       ]
+      }
+     },
+     "hook_is_question": {
+      "statement hook": {
+       "n": 2,
+       "weight": 1.5,
+       "raw": 1.03,
+       "estimate": 1.01,
+       "range80": [
+        0.98,
+        1.04
+       ],
+       "range95": [
+        0.96,
+        1.06
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "18128578615923384",
+        "18120934466151321"
+       ]
+      }
+     },
+     "hook_says_you": {
+      "no 'you'": {
+       "n": 2,
+       "weight": 1.5,
+       "raw": 1.03,
+       "estimate": 1.01,
+       "range80": [
+        0.98,
+        1.04
+       ],
+       "range95": [
+        0.96,
+        1.06
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "18128578615923384",
+        "18120934466151321"
+       ]
+      }
+     },
+     "hook_length": {
+      "hook 1-5 words": {
+       "n": 2,
+       "weight": 1.5,
+       "raw": 1.03,
+       "estimate": 1.01,
+       "range80": [
+        0.98,
+        1.04
+       ],
+       "range95": [
+        0.96,
+        1.06
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "18128578615923384",
+        "18120934466151321"
+       ]
+      }
+     },
+     "viral": {
+      "no viral trend": {
+       "n": 2,
+       "weight": 1.5,
+       "raw": 1.03,
+       "estimate": 1.01,
+       "range80": [
+        0.98,
+        1.04
+       ],
+       "range95": [
+        0.96,
+        1.06
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "18128578615923384",
+        "18120934466151321"
+       ]
+      }
+     }
+    },
+    "trailer-parody": {
+     "hook_type": {
+      "shocking number": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 0.98,
+       "estimate": 1.0,
+       "range80": [
+        0.96,
+        1.03
+       ],
+       "range95": [
+        0.95,
+        1.05
+       ],
+       "direction": "worse",
+       "confidence": "low",
+       "posts": [
+        "17941580016406199"
+       ]
+      },
+      "relatable situation": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 0.95,
+       "estimate": 0.99,
+       "range80": [
+        0.96,
+        1.03
+       ],
+       "range95": [
+        0.94,
+        1.04
+       ],
+       "direction": "worse",
+       "confidence": "low",
+       "posts": [
+        "18646743646024884"
+       ]
+      }
+     },
+     "structure": {
+      "comparison": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 0.98,
+       "estimate": 1.01,
+       "range80": [
+        0.97,
+        1.04
+       ],
+       "range95": [
+        0.96,
+        1.06
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "17941580016406199"
+       ]
+      },
+      "before and after": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 0.95,
+       "estimate": 0.98,
+       "range80": [
+        0.95,
+        1.02
+       ],
+       "range95": [
+        0.94,
+        1.04
+       ],
+       "direction": "worse",
+       "confidence": "low",
+       "posts": [
+        "18646743646024884"
+       ]
+      }
+     },
+     "cta_type": {
+      "follow": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 0.98,
+       "estimate": 1.0,
+       "range80": [
+        0.96,
+        1.03
+       ],
+       "range95": [
+        0.95,
+        1.05
+       ],
+       "direction": "worse",
+       "confidence": "low",
+       "posts": [
+        "17941580016406199"
+       ]
+      },
+      "agree or disagree": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 0.95,
+       "estimate": 0.99,
+       "range80": [
+        0.96,
+        1.03
+       ],
+       "range95": [
+        0.94,
+        1.04
+       ],
+       "direction": "worse",
+       "confidence": "low",
+       "posts": [
+        "18646743646024884"
+       ]
+      }
+     },
+     "topic_cluster": {
+      "saving": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 0.98,
+       "estimate": 1.0,
+       "range80": [
+        0.96,
+        1.03
+       ],
+       "range95": [
+        0.95,
+        1.05
+       ],
+       "direction": "worse",
+       "confidence": "low",
+       "posts": [
+        "17941580016406199"
+       ]
+      },
+      "budgeting": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 0.95,
+       "estimate": 0.98,
+       "range80": [
+        0.95,
+        1.02
+       ],
+       "range95": [
+        0.94,
+        1.04
+       ],
+       "direction": "worse",
+       "confidence": "low",
+       "posts": [
+        "18646743646024884"
+       ]
+      }
+     },
+     "objective": {
+      "educate": {
+       "n": 2,
+       "weight": 1.0,
+       "raw": 0.96,
+       "estimate": 0.99,
+       "range80": [
+        0.96,
+        1.02
+       ],
+       "range95": [
+        0.94,
+        1.04
+       ],
+       "direction": "worse",
+       "confidence": "low",
+       "posts": [
+        "17941580016406199",
+        "18646743646024884"
+       ]
+      }
+     },
+     "length_band": {
+      "20-30 s": {
+       "n": 2,
+       "weight": 1.0,
+       "raw": 0.96,
+       "estimate": 1.0,
+       "range80": [
+        0.97,
+        1.03
+       ],
+       "range95": [
+        0.95,
+        1.05
+       ],
+       "direction": "worse",
+       "confidence": "low",
+       "posts": [
+        "17941580016406199",
+        "18646743646024884"
+       ]
+      }
+     },
+     "style": {
+      "coin-city": {
+       "n": 2,
+       "weight": 1.0,
+       "raw": 0.96,
+       "estimate": 0.99,
+       "range80": [
+        0.96,
+        1.02
+       ],
+       "range95": [
+        0.94,
+        1.04
+       ],
+       "direction": "worse",
+       "confidence": "low",
+       "posts": [
+        "17941580016406199",
+        "18646743646024884"
+       ]
+      }
+     },
+     "slot": {
+      "extra": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 0.98,
+       "estimate": 0.98,
+       "range80": [
+        0.95,
+        1.01
+       ],
+       "range95": [
+        0.93,
+        1.03
+       ],
+       "direction": "worse",
+       "confidence": "low",
+       "posts": [
+        "17941580016406199"
+       ]
+      },
+      "midday": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 0.95,
+       "estimate": 1.0,
+       "range80": [
+        0.97,
+        1.03
+       ],
+       "range95": [
+        0.95,
+        1.05
+       ],
+       "direction": "better",
+       "confidence": "low",
+       "posts": [
+        "18646743646024884"
+       ]
+      }
+     },
+     "hook_has_number": {
+      "number in hook": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 0.98,
+       "estimate": 1.0,
+       "range80": [
+        0.96,
+        1.03
+       ],
+       "range95": [
+        0.95,
+        1.05
+       ],
+       "direction": "worse",
+       "confidence": "low",
+       "posts": [
+        "17941580016406199"
+       ]
+      },
+      "no number in hook": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 0.95,
+       "estimate": 0.99,
+       "range80": [
+        0.96,
+        1.03
+       ],
+       "range95": [
+        0.94,
+        1.04
+       ],
+       "direction": "worse",
+       "confidence": "low",
+       "posts": [
+        "18646743646024884"
+       ]
+      }
+     },
+     "hook_is_question": {
+      "question hook": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 0.98,
+       "estimate": 1.0,
+       "range80": [
+        0.96,
+        1.03
+       ],
+       "range95": [
+        0.95,
+        1.05
+       ],
+       "direction": "worse",
+       "confidence": "low",
+       "posts": [
+        "17941580016406199"
+       ]
+      },
+      "statement hook": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 0.95,
+       "estimate": 0.99,
+       "range80": [
+        0.96,
+        1.03
+       ],
+       "range95": [
+        0.94,
+        1.04
+       ],
+       "direction": "worse",
+       "confidence": "low",
+       "posts": [
+        "18646743646024884"
+       ]
+      }
+     },
+     "hook_says_you": {
+      "no 'you'": {
+       "n": 2,
+       "weight": 1.0,
+       "raw": 0.96,
+       "estimate": 0.99,
+       "range80": [
+        0.96,
+        1.02
+       ],
+       "range95": [
+        0.94,
+        1.04
+       ],
+       "direction": "worse",
+       "confidence": "low",
+       "posts": [
+        "17941580016406199",
+        "18646743646024884"
+       ]
+      }
+     },
+     "hook_length": {
+      "hook 6-9 words": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 0.98,
+       "estimate": 1.0,
+       "range80": [
+        0.96,
+        1.03
+       ],
+       "range95": [
+        0.95,
+        1.05
+       ],
+       "direction": "worse",
+       "confidence": "low",
+       "posts": [
+        "17941580016406199"
+       ]
+      },
+      "hook 1-5 words": {
+       "n": 1,
+       "weight": 0.5,
+       "raw": 0.95,
+       "estimate": 0.99,
+       "range80": [
+        0.96,
+        1.03
+       ],
+       "range95": [
+        0.94,
+        1.04
+       ],
+       "direction": "worse",
+       "confidence": "low",
+       "posts": [
+        "18646743646024884"
+       ]
+      }
+     },
+     "viral": {
+      "no viral trend": {
+       "n": 2,
+       "weight": 1.0,
+       "raw": 0.96,
+       "estimate": 0.99,
+       "range80": [
+        0.96,
+        1.02
+       ],
+       "range95": [
+        0.94,
+        1.04
+       ],
+       "direction": "worse",
+       "confidence": "low",
+       "posts": [
+        "17941580016406199",
+        "18646743646024884"
+       ]
+      }
      }
     }
    }
   }
  },
- "updated": "2026-12-23T11:41:17+00:00"
+ "updated": "2026-12-23T12:39:56+00:00"
 }

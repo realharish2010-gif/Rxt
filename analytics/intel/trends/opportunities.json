@@ -65,7 +65,7 @@
    "format_id": "narrative-comedy-scene",
    "format": "narrative comedy scene",
    "created": "2026-12-13T06:09:44+00:00",
-   "status": "new",
+   "status": "expired",
    "score": 7.4,
    "stage": "emerging",
    "confidence": "medium",
@@ -122,7 +122,7 @@
    "format_id": "silent-relatable-skit",
    "format": "silent relatable skit",
    "created": "2026-12-13T06:09:44+00:00",
-   "status": "new",
+   "status": "expired",
    "score": 7.3,
    "stage": "emerging",
    "confidence": "medium",
@@ -178,7 +178,7 @@
    "format_id": "silent-reaction-debunk",
    "format": "silent reaction debunk",
    "created": "2026-12-13T06:09:44+00:00",
-   "status": "new",
+   "status": "expired",
    "score": 7.1,
    "stage": "emerging",
    "confidence": "medium",
@@ -235,7 +235,7 @@
    "format": "Wrong ❌ vs Right ✅ word-swap",
    "created": "2026-12-22T14:13:10+00:00",
    "local": true,
-   "status": "new",
+   "status": "expired",
    "score": 6.1,
    "stage": "emerging",
    "confidence": "low",
@@ -288,7 +288,7 @@
    "format": "Everyday moment answered by a comedy-dialogue clip",
    "created": "2026-12-22T14:13:10+00:00",
    "local": true,
-   "status": "new",
+   "status": "expired",
    "score": 5.0,
    "stage": "emerging",
    "confidence": "low",
@@ -333,9 +333,605 @@
    ],
    "shareability_note": "Easy to send to the friend who calls every EMI small.",
    "label": "AI-generated idea from observed/reported evidence; predicted, not yet tested on RXT"
+  },
+  {
+   "id": "trivial-act-staged-as-epic-drama-20261223",
+   "format_id": "trivial-act-staged-as-epic-drama",
+   "format": "Trivial act staged as epic drama",
+   "patterns": [
+    "trivial-act-staged-as-epic-drama"
+   ],
+   "created": "2026-12-23T12:49:09+00:00",
+   "local": false,
+   "status": "expired",
+   "score": 4.7,
+   "stage": "watching",
+   "confidence": "low",
+   "why": "The mismatch between stakes and staging is funny.",
+   "evidence": [
+    {
+     "kind": "watched",
+     "date": "2026-12-10T10:21:38+00:00",
+     "account": "zachking",
+     "niche": "magic and tricks",
+     "url": "https://www.instagram.com/reel/Dgw7LLTNfj8/",
+     "rel": 50.75,
+     "views": 69384183,
+     "note": "The creative contrast between extreme cave exploration and everyday living room furniture.",
+     "opening_words": "I'll find the remote"
+    },
+    {
+     "kind": "watched",
+     "date": "2026-11-25T21:16:06+00:00",
+     "account": "duolingo",
+     "niche": "brands",
+     "url": "https://www.instagram.com/reel/DgLeP2ch2Op/",
+     "rel": 14.3,
+     "views": 7509408,
+     "note": "A mundane lesson phrase is staged like a showdown, so viewers stay to see how far the drama goes.",
+     "opening_words": "You should order a drink before asking questions"
+    }
+   ],
+   "window": "midday (best so far for Reels, 1.05x typical, low confidence)",
+   "title": "The Last Line of the Bill",
+   "adaptation": "Buddy opening a credit card bill becomes a solemn samurai duel. The enemy is the small, friendly-looking \"Minimum Due\". The payoff explains how it differs from \"Total Due\".",
+   "hooks": [
+    "He has trained years for this. Opening the bill.",
+    "One bill. Two numbers. Choose wisely.",
+    "The small number looks so friendly..."
+   ],
+   "script": [
+    "Dawn. A silent dojo. One sealed envelope.",
+    "Buddy bows to the envelope. The envelope does not bow back.",
+    "Slow motion: paper tears. A single petal falls.",
+    "Two warriors rise: TOTAL DUE ₹8,000 and MINIMUM DUE ₹400.",
+    "Minimum Due, sweetly: \"Just pay me. Relax.\"",
+    "Buddy narrows his eyes. \"And the other ₹7,600?\"",
+    "Minimum Due: \"...It stays. Interest is charged on it.\"",
+    "Interest means the extra cost of money you still owe.",
+    "Buddy's move: pay the Total Due, in full, before the due date.",
+    "Can't pay it all? Pay as much as you can, never below the minimum. Pause new card spends.",
+    "Buddy sets one reminder, 3 days before the due date. Bows. Exits."
+   ],
+   "direction": "Play it completely straight. Paper-screen dojo, long shadows, extreme eye close-ups, drifting petals, original drum hits. One slow-motion envelope tear. Bill figures appear as giant brush-painted banners. 25-30 seconds.",
+   "caption": "Minimum Due keeps you from a late fee. It does not clear your bill. The unpaid amount usually attracts interest. Check both numbers, and plan for the Total Due.",
+   "cta": "Did you know the difference before your first card bill? Tell us in the comments.",
+   "fits_genres": [
+    "trailer-parody",
+    "relatable-skit"
+   ],
+   "shareability_note": "Send it to the friend who just got their first card.",
+   "label": "AI-written idea from patterns counted in real videos; predicted, not yet tested on RXT"
+  },
+  {
+   "id": "real-time-uncut-take-links-the-change-20261223",
+   "format_id": "real-time-uncut-take-links-the-change",
+   "format": "Real-time uncut take links the change",
+   "patterns": [
+    "real-time-uncut-take-links-the-change"
+   ],
+   "created": "2026-12-23T12:49:09+00:00",
+   "local": false,
+   "status": "expired",
+   "score": 4.7,
+   "stage": "watching",
+   "confidence": "low",
+   "why": "Feels genuine and immediate, so the change hits harder.",
+   "evidence": [
+    {
+     "kind": "watched",
+     "date": "2026-12-14T17:31:47+00:00",
+     "account": "mrbeast",
+     "niche": "big spectacle",
+     "url": "https://www.instagram.com/reel/Dg7_lbrtqw7/",
+     "rel": 6.73,
+     "views": 64231882,
+     "note": "A frozen, open-mouthed stare hides its cause, so viewers wait to see it; the crowd reveal answers it."
+    },
+    {
+     "kind": "watched",
+     "date": "2026-12-19T13:00:04+00:00",
+     "account": "redbull",
+     "niche": "sport and adventure",
+     "url": "https://www.instagram.com/reel/DhIYwH4Bw5v/",
+     "rel": 3.29,
+     "views": 11646172,
+     "note": "The dizzying height promises a drop, and the long preparation keeps postponing it, so viewers wait to see it happen."
+    }
+   ],
+   "window": "midday (best so far for Reels, 1.05x typical, low confidence)",
+   "title": "Flat Tyre, Full Calm",
+   "adaptation": "One unbroken shot: a rainy evening, a flat scooter tyre, Buddy's face dropping. A whip pan reveals a small tin marked \"Just In Case\", turning panic into calm.",
+   "hooks": [
+    "Rain. Late. And then: pssssss.",
+    "Watch Buddy's face. Then watch what's behind him.",
+    "Bad timing has a backup plan."
+   ],
+   "script": [
+    "Buddy hums on a scooter through light rain.",
+    "Pssssss. The tyre goes flat. The humming stops.",
+    "Buddy stares into the camera. Long, wet silence.",
+    "\"Month end. Of course.\"",
+    "Whip pan, no cut: a tin labelled JUST IN CASE.",
+    "Inside: ₹500 saved each month, for 4 months. ₹2,000.",
+    "Repair bill: ₹800. Buddy pays. ₹1,200 stays.",
+    "This is an emergency fund: money kept only for surprise, necessary costs.",
+    "Your step: pick an amount you can manage, even ₹500. Move it on payday.",
+    "Keep it separate from spending money, but easy to reach.",
+    "First goal: one month of essential costs. Then build further.",
+    "Buddy refills the tin next payday. Humming returns."
+   ],
+   "direction": "One continuous camera move. Slow, rainy stillness, then a fast whip pan and warm light on the tin. Real-time sound: rain, hiss, coins. Text sits on shop shutters and puddle reflections.",
+   "caption": "Surprises don't check your salary date. A small, separate emergency fund gives you room to breathe. Start with an amount you can repeat every month, and refill it after you use it.",
+   "cta": "What was your last surprise expense? Share it in the comments.",
+   "fits_genres": [
+    "plot-twist",
+    "relatable-skit",
+    "survive-the-month"
+   ],
+   "shareability_note": "Everyone has had a badly timed repair.",
+   "label": "AI-written idea from patterns counted in real videos; predicted, not yet tested on RXT"
+  },
+  {
+   "id": "calm-mundane-goal-over-extreme-action-20261223",
+   "format_id": "calm-mundane-goal-over-extreme-action",
+   "format": "Calm mundane goal over extreme action",
+   "patterns": [
+    "calm-mundane-goal-over-extreme-action"
+   ],
+   "created": "2026-12-23T12:49:09+00:00",
+   "local": false,
+   "status": "expired",
+   "score": 4.5,
+   "stage": "watching",
+   "confidence": "low",
+   "why": "The gap between purpose and method demands explanation.",
+   "evidence": [
+    {
+     "kind": "watched",
+     "date": "2026-12-10T10:21:38+00:00",
+     "account": "zachking",
+     "niche": "magic and tricks",
+     "url": "https://www.instagram.com/reel/Dgw7LLTNfj8/",
+     "rel": 50.75,
+     "views": 69384183,
+     "note": "The creative contrast between extreme cave exploration and everyday living room furniture.",
+     "opening_words": "I'll find the remote"
+    }
+   ],
+   "window": "midday (best so far for Reels, 1.05x typical, low confidence)",
+   "title": "Just Checking Something",
+   "adaptation": "Buddy calmly pilots a tiny submarine into the deepest ocean trench, just to find where last month's money went. The answer was in the bank statement all along.",
+   "hooks": [
+    "\"I just want to know where my salary went.\"",
+    "Why is Buddy 10,000 metres underwater?",
+    "He checked everywhere. Except one place."
+   ],
+   "script": [
+    "Buddy, sipping chai, in a diving helmet: \"Just checking something.\"",
+    "He drops into the sea. Down. Down. Very down.",
+    "A giant squid asks, \"Lost treasure?\" Buddy: \"Lost salary.\"",
+    "He searches a shipwreck. Finds one old sock.",
+    "He opens a huge treasure chest. Inside: his bank statement.",
+    "12 food orders × ₹250 = ₹3,000. Buddy blinks.",
+    "\"I remember... two of these.\"",
+    "Step 1: open the last 30 days of bank, UPI and card records.",
+    "Step 2: mark each spend as Need, Want or Saving.",
+    "Step 3: pick one Want to limit. Example: 8 food orders, not 12.",
+    "Squid, quietly opening its own statement: \"Oh no.\""
+   ],
+   "direction": "Deadpan calm against huge deep-sea spectacle. Soft bioluminescent colours, slow descent, Buddy never raises his voice. Statement entries float up as bubbles. End on the squid's wide eyes.",
+   "caption": "No need to dive deep. Your last 30 days of records can show where your money goes. Sort each spend into Need, Want or Saving. Then change just one thing.",
+   "cta": "Which spend surprises you most: food, shopping or subscriptions? Comment below.",
+   "fits_genres": [
+    "money-mystery",
+    "roast-my-spending",
+    "relatable-skit"
+   ],
+   "shareability_note": "Tag the friend whose salary \"just disappears\".",
+   "label": "AI-written idea from patterns counted in real videos; predicted, not yet tested on RXT"
+  },
+  {
+   "id": "tiny-viewpoint-turns-objects-into-landscapes-20261223",
+   "format_id": "tiny-viewpoint-turns-objects-into-landscapes",
+   "format": "Tiny viewpoint turns objects into landscapes",
+   "patterns": [
+    "tiny-viewpoint-turns-objects-into-landscapes"
+   ],
+   "created": "2026-12-23T12:49:09+00:00",
+   "local": false,
+   "status": "new",
+   "score": 4.5,
+   "stage": "watching",
+   "confidence": "low",
+   "why": "Familiar things become strange and invite exploration.",
+   "evidence": [
+    {
+     "kind": "watched",
+     "date": "2026-12-10T10:21:38+00:00",
+     "account": "zachking",
+     "niche": "magic and tricks",
+     "url": "https://www.instagram.com/reel/Dgw7LLTNfj8/",
+     "rel": 50.75,
+     "views": 69384183,
+     "note": "The creative contrast between extreme cave exploration and everyday living room furniture.",
+     "opening_words": "I'll find the remote"
+    }
+   ],
+   "window": "midday (best so far for Reels, 1.05x typical, low confidence)",
+   "title": "Expedition: Fine Print",
+   "adaptation": "Ant-sized Buddy explores a health insurance policy as wild terrain. A frozen lake, a dark cave and a toll bridge become three terms to check before buying any policy.",
+   "hooks": [
+    "Nobody has explored page 7. Until now.",
+    "Your policy has a cave. Do you know what's inside?",
+    "Tiny explorer. Giant fine print."
+   ],
+   "script": [
+    "Buddy rappels off a stapler onto a vast paper desert.",
+    "Words tower like rocks. A sign reads: POLICY, PAGE 7.",
+    "Frozen lake: WAITING PERIOD. Some claims can't be made until a set time passes.",
+    "Check: how long do you wait for an illness you already have?",
+    "Dark cave: EXCLUSIONS. These are things the policy will not pay for.",
+    "Check: read this list before you buy, not at the hospital.",
+    "Toll bridge: CO-PAY. This is your share of the bill.",
+    "Example: 10% co-pay on a ₹50,000 approved claim means you pay ₹5,000.",
+    "Buddy plants a flag: \"Ask before you sign.\"",
+    "Already have a policy? Find these three terms today."
+   ],
+   "direction": "Macro adventure look: paper fibres as dunes, ink letters as cliffs, a coffee ring as a crater. Low camera, shallow focus, sense of wonder. Each term gets its own landmark and colour.",
+   "caption": "Insurance fine print feels huge. Start with three terms: waiting period, exclusions and co-pay. If something is unclear, ask for a simple written explanation before you buy. Policy terms differ, so read yours.",
+   "cta": "Which term was new to you: waiting period, exclusions or co-pay?",
+   "fits_genres": [
+    "money-mystery",
+    "plot-twist"
+   ],
+   "shareability_note": "A handy save before buying or renewing health cover.",
+   "label": "AI-written idea from patterns counted in real videos; predicted, not yet tested on RXT"
+  },
+  {
+   "id": "lalala-pipipi-20261223",
+   "format_id": "lalala-pipipi",
+   "format": "Lalala Pipipi",
+   "viral_trend": "lalala-pipipi",
+   "created": "2026-12-23T12:53:50+00:00",
+   "status": "new",
+   "local": false,
+   "score": 6.8,
+   "stage": "accelerating",
+   "confidence": "high",
+   "why": "Three abrupt mood swings are silly, instantly readable, and easy to redraw with any character.",
+   "evidence": [
+    {
+     "kind": "reported",
+     "date": "2026-12-23T12:51:41+00:00",
+     "claim": "81 creators in 7 days, up from 1; 35.5M total views.",
+     "source": "Lalala Pipipi Animation Trend",
+     "url": "https://virlo.ai/trends/lalala-pipipi-animation"
+    },
+    {
+     "kind": "reported",
+     "date": "2026-12-23T12:51:41+00:00",
+     "claim": "Traces remix to 30 November; describes three mood shifts, animation and live-action versions.",
+     "source": "Lalala Pipipi Trend: Meme Origin, Versions & Examples",
+     "url": "https://viralaivideo.io/trends/lalala-pipipi-trend"
+    },
+    {
+     "kind": "reported",
+     "date": "2026-12-23T12:51:11+00:00",
+     "claim": "Green-lawn three-mood format; real-person versions became common around December 17–18.",
+     "source": "What Is the Lalala Pipipi Trend on TikTok?",
+     "url": "https://on4t.com/blog/what-is-the-lalala-pipipi-trend-on-tiktok-how-to-do-the-three-mood-video"
+    },
+    {
+     "kind": "reported",
+     "date": "2026-12-23T12:53:14+00:00",
+     "claim": "A creator's animation using the remix.",
+     "source": "Lalala Pipipi Remix #teto #animation #vocaloid",
+     "url": "https://www.tiktok.com/@nomedeveloper/video/7710929249917472022"
+    },
+    {
+     "kind": "reported",
+     "date": "2026-12-23T12:53:14+00:00",
+     "claim": "Template site offering an AI version of the format.",
+     "source": "Lalala Pipipi AI Trend: Anime Lawn Singing Edit",
+     "url": "https://www.media.io/ai/explore/zone/lalala-pipipi-ai-trend"
+    }
+   ],
+   "window": "use no hurry; feels current until 2027-01-10",
+   "title": "Lalala Pipipi",
+   "adaptation": "A grandma, seen from above, rages at a text saying her account is blocked, pleads with the caller, then beams when told a refund is coming if she enters her PIN. Her parrot, who has heard this one before, drops the phone into the dal.",
+   "hooks": [
+    "Lalala Pipipi",
+    "Lalala Pipipi",
+    "Lalala Pipipi"
+   ],
+   "script": [
+    "Top view: grandma stomps as the scat starts",
+    "Angry: 'Account blocked?!' flashes",
+    "Pleading: she begs the caller, hands folded",
+    "Delighted: 'Refund! Just enter PIN'",
+    "Parrot dunks phone in dal",
+    "Text: 'PIN sends money. Never needed to receive.'",
+    "Grandma cycles all three moods at the parrot"
+   ],
+   "direction": "A character seen from steeply above, bursting into an angry pose as the sped-up scat singing starts.",
+   "caption": null,
+   "cta": null,
+   "fits_genres": [
+    "scam-exposed",
+    "desi-family-drama",
+    "survive-the-month",
+    "plot-twist"
+   ],
+   "shareability_note": null,
+   "label": "AI-generated idea on a viral trend found by the trend scouts; not yet tested on RXT"
+  },
+  {
+   "id": "where-did-all-your-money-go-20261223",
+   "format_id": "where-did-all-your-money-go",
+   "format": "Where did all your money go?",
+   "viral_trend": "where-did-all-your-money-go",
+   "created": "2026-12-23T12:53:50+00:00",
+   "status": "new",
+   "local": false,
+   "score": 6.4,
+   "stage": "accelerating",
+   "confidence": "medium",
+   "why": "People recognise their own spending and watch each tap reveal the next purchase.",
+   "evidence": [
+    {
+     "kind": "reported",
+     "date": "2026-12-23T12:51:06+00:00",
+     "claim": "Audio on about 11,000 Reels, up from 9,000 a week earlier.",
+     "source": "Instagram Reels Trends This Week (Chatfuel)",
+     "url": "https://chatfuel.com/blog/instagram-reels-trends"
+    },
+    {
+     "kind": "reported",
+     "date": "2026-12-23T12:51:06+00:00",
+     "claim": "Opens with the question, then card taps product after product; 8K Reels.",
+     "source": "Instagram Trends: December 2026 (New Engen)",
+     "url": "https://newengen.com/insights/instagram-trends/"
+    },
+    {
+     "kind": "reported",
+     "date": "2026-12-23T12:53:14+00:00",
+     "claim": "Lists the card-tap answer to the question, using ricothebullyrescue's original audio.",
+     "source": "13 Trending Sounds on Instagram in December 2026",
+     "url": "https://buffer.com/resources/trending-audio-instagram/"
+    }
+   ],
+   "window": "use this week; feels current until 2027-01-01",
+   "title": "Where did all your money go?",
+   "adaptation": "A detective makes the suspects, all of them tiny purchases, line up and taps a card on each one. The culprit is a sleepy free trial that has been charging quietly for months.",
+   "hooks": [
+    "Where did all your money go?",
+    "Where did all your money go?",
+    "Where did all your money go?"
+   ],
+   "script": [
+    "Question over a dark interrogation room",
+    "Tap: a samosa confesses",
+    "Tap: a cab shrugs",
+    "Tap: a phone case sweats",
+    "Tap: 'Free trial' wakes up, still charging",
+    "Text: 'Check your statement for repeat charges monthly.'",
+    "Detective taps cuffs: chime, another fee"
+   ],
+   "direction": "On-screen question \"Where did all your money go?\" as the card-tap chimes begin.",
+   "caption": null,
+   "cta": null,
+   "fits_genres": [
+    "money-mystery",
+    "time-traveller",
+    "desi-family-drama",
+    "trailer-parody"
+   ],
+   "shareability_note": null,
+   "label": "AI-generated idea on a viral trend found by the trend scouts; not yet tested on RXT"
+  },
+  {
+   "id": "define-aura-20261223",
+   "format_id": "define-aura",
+   "format": "Define aura",
+   "viral_trend": "define-aura",
+   "created": "2026-12-23T12:53:50+00:00",
+   "status": "new",
+   "local": false,
+   "score": 6.2,
+   "stage": "mainstream",
+   "confidence": "high",
+   "why": "Viewers enjoy judging who has presence, and argue for their own pick in comments.",
+   "evidence": [
+    {
+     "kind": "reported",
+     "date": "2026-12-23T12:51:41+00:00",
+     "claim": "About 8 creators a day in week of 21 December, peaking at 16 on 22 December.",
+     "source": "TikTok Trends This Week",
+     "url": "https://virlo.ai/trends"
+    },
+    {
+     "kind": "reported",
+     "date": "2026-12-23T12:51:11+00:00",
+     "claim": "Week of Dec 21: 23 creator posts versus 17, up 35%.",
+     "source": "Trending on TikTok This Week",
+     "url": "https://virlo.ai/trending-on-tiktok-this-week"
+    },
+    {
+     "kind": "reported",
+     "date": "2026-12-23T12:53:14+00:00",
+     "claim": "Independent creator using the caption on a cartoon edit.",
+     "source": "DEFINE AURA #cartoonedits #aurafarming",
+     "url": "https://www.tiktok.com/@rajaeditspro/video/7674302827987995926"
+    },
+    {
+     "kind": "reported",
+     "date": "2026-12-23T12:53:14+00:00",
+     "claim": "Another creator using the same caption on an anime edit.",
+     "source": "Define Aura #sungjinwoo #sololeveling #anime #edit",
+     "url": "https://www.tiktok.com/@shadow__edits5/video/7626777582704348430"
+    },
+    {
+     "kind": "reported",
+     "date": "2026-12-23T12:53:14+00:00",
+     "claim": "Describes the format as dating from mid-to-late 2024, with no single creator.",
+     "source": "Define Aura",
+     "url": "https://www.memereference.com/meme-database/define-aura"
+    }
+   ],
+   "window": "use this week; feels current until 2027-01-06",
+   "title": "Define aura:",
+   "adaptation": "An auntie gets a video call from a fake officer demanding money, keeps peeling peas, and hangs up without a word. The scammer's fake backdrop falls down behind him.",
+   "hooks": [
+    "Define aura:",
+    "Define aura:",
+    "Define aura:"
+   ],
+   "script": [
+    "'Define aura:' over auntie peeling peas",
+    "Fake officer shouts 'Pay now!'",
+    "She raises one eyebrow",
+    "Click: call ended",
+    "She dials the official number she looked up",
+    "Text: 'Urgent demand? Hang up. Verify yourself.'"
+   ],
+   "direction": "Text \"Define aura:\" over a person, character or scene looking confident or powerful.",
+   "caption": null,
+   "cta": null,
+   "fits_genres": [
+    "scam-exposed",
+    "survive-the-month",
+    "red-flag-green-flag",
+    "who-wins"
+   ],
+   "shareability_note": null,
+   "label": "AI-generated idea on a viral trend found by the trend scouts; not yet tested on RXT"
+  },
+  {
+   "id": "oversized-odd-objects-in-ordinary-places-20261223",
+   "format_id": "oversized-odd-objects-in-ordinary-places",
+   "format": "Oversized odd objects in ordinary places",
+   "patterns": [
+    "oversized-odd-objects-in-ordinary-places"
+   ],
+   "created": "2026-12-23T12:57:45+00:00",
+   "local": false,
+   "status": "new",
+   "score": 4.7,
+   "stage": "watching",
+   "confidence": "low",
+   "why": "The puzzle of what they are keeps people watching.",
+   "evidence": [
+    {
+     "kind": "watched",
+     "date": "2026-11-22T14:00:05+00:00",
+     "account": "nick.digiovanni",
+     "niche": "food",
+     "url": "https://www.instagram.com/reel/DgC-EFchtBM/",
+     "rel": 12.26,
+     "views": 5278195,
+     "note": "Quick transformations each pay off within seconds, and the flag row shows more places are still coming."
+    },
+    {
+     "kind": "watched",
+     "date": "2026-12-08T15:56:30+00:00",
+     "account": "zachking",
+     "niche": "magic and tricks",
+     "url": "https://www.instagram.com/reel/DgsXyxexfwo/",
+     "rel": 10.16,
+     "views": 13886770,
+     "note": "A small chain reaction keeps growing in scale, so viewers stay to see how big and destructive it gets."
+    }
+   ],
+   "window": "midday (best so far for Reels, 1.05x typical, low confidence)",
+   "title": "The Purple Blobs on Our Street",
+   "adaptation": "Giant purple blobs appear on a quiet lane. Buddy investigates and finds each is a small, forgotten expense that grew over a year. Payoff: small repeat spends add up, so check them monthly.",
+   "hooks": [
+    "What is sitting outside my house?",
+    "Nobody ordered these. So why are they here?",
+    "This purple thing grows every time I ignore it."
+   ],
+   "script": [
+    "A quiet morning. A purple blob as big as an auto blocks the gate.",
+    "Buddy: \"Who parked this here?\"",
+    "He pokes it. A tag drops out: \"Unused app. ₹199 every month.\"",
+    "A bigger blob wobbles: \"Delivery fees. ₹40, again and again.\"",
+    "Buddy does the maths: ₹199 × 12 = ₹2,388 a year.",
+    "He cancels the unused app. Pop. That blob shrinks to a marble.",
+    "Lesson: A small repeat spend is a yearly spend.",
+    "Your step: Open last month's statement. Circle every repeat charge.",
+    "Keep what you use. Cancel what you don't."
+   ],
+   "direction": "Soft morning light, calm ordinary street, glossy purple blobs with slow jelly wobble. Hold the mystery for four seconds. Low wide angles for scale, then a satisfying pop and shrink. Quiet, curious mood.",
+   "caption": "Small charges are easy to miss. Multiply a monthly one by 12 to see its real size. Then decide if it is worth it to you. Educational content only.",
+   "cta": "Which repeat charge would be your purple blob? Tell us in the comments.",
+   "fits_genres": [
+    "money-mystery",
+    "relatable-skit"
+   ],
+   "shareability_note": "Send it to the friend who forgets subscriptions.",
+   "label": "AI-written idea from patterns counted in real videos; predicted, not yet tested on RXT"
+  },
+  {
+   "id": "one-unbroken-shot-sustains-an-impossible-space-20261223",
+   "format_id": "one-unbroken-shot-sustains-an-impossible-space",
+   "format": "One unbroken shot sustains an impossible space",
+   "patterns": [
+    "one-unbroken-shot-sustains-an-impossible-space"
+   ],
+   "created": "2026-12-23T12:57:45+00:00",
+   "local": false,
+   "status": "new",
+   "score": 4.5,
+   "stage": "watching",
+   "confidence": "low",
+   "why": "No cuts means nothing breaks belief or immersion.",
+   "evidence": [
+    {
+     "kind": "watched",
+     "date": "2026-12-10T10:21:38+00:00",
+     "account": "zachking",
+     "niche": "magic and tricks",
+     "url": "https://www.instagram.com/reel/Dgw7LLTNfj8/",
+     "rel": 50.75,
+     "views": 69384183,
+     "note": "The creative contrast between extreme cave exploration and everyday living room furniture.",
+     "opening_words": "I'll find the remote"
+    }
+   ],
+   "window": "midday (best so far for Reels, 1.05x typical, low confidence)",
+   "title": "The Tunnel Under the Sofa",
+   "adaptation": "Buddy crawls after a rolling button under the sofa into endless connected tunnels, one per surprise expense. One continuous shot ends in a cosy room: the emergency fund. Payoff: start small, keep it separate.",
+   "hooks": [
+    "I only went under the sofa for a button.",
+    "Every tunnel here is a bill nobody planned.",
+    "How deep does \"I'll manage somehow\" go?"
+   ],
+   "script": [
+    "Buddy ducks under the sofa after a button. The floor keeps going.",
+    "Tunnel one: a cracked phone screen blocks the way. \"Not this month!\"",
+    "Tunnel two: a leaking tap floods the path. Buddy paddles.",
+    "Tunnel three: a giant tooth. \"Dentist. Of course.\"",
+    "Each tunnel loops into the next. No exit in sight.",
+    "A warm light. A small room with a jar marked \"Emergency Fund\".",
+    "Lesson: Surprise costs will come. A cushion helps you meet them.",
+    "Example: ₹500 a month becomes ₹6,000 saved in a year.",
+    "Your step: Pick an amount you can manage. Keep it apart from spending money.",
+    "Many people build towards 3 to 6 months of basic expenses. Start with one."
+   ],
+   "direction": "One continuous follow camera with no visible cuts. Tunnels made of household fabric, pipes and cardboard. Each turn changes colour and texture. Playful adventure, tight and dim, opening into a warm, still ending.",
+   "caption": "An emergency fund is money kept aside for surprise costs, like repairs or a medical visit. You don't need a big start. A steady one counts. Educational content only.",
+   "cta": "What was your last surprise expense? Share it in the comments.",
+   "fits_genres": [
+    "plot-twist",
+    "survive-the-month"
+   ],
+   "shareability_note": "Tag someone whose month always has one surprise bill.",
+   "label": "AI-written idea from patterns counted in real videos; predicted, not yet tested on RXT"
   }
  ],
  "generated_for": "2026-12-22T14:08:56+00:00",
- "updated": "2026-12-22T23:08:40+00:00",
- "ideas_tried_at": "2026-12-22T14:12:54+00:00"
+ "updated": "2026-12-23T12:57:45+00:00",
+ "ideas_tried_at": "2026-12-23T12:57:35+00:00",
+ "generated_at": "2026-12-23T12:57:45+00:00"
 }

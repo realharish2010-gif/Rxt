@@ -207,7 +207,214 @@
    "turns": 1,
    "seconds": 1,
    "error": null
+  },
+  {
+   "at": "2026-12-23T12:44:25+00:00",
+   "step": "watch",
+   "model": "sonnet",
+   "cost_usd": 0.055,
+   "turns": 3,
+   "seconds": 10,
+   "error": null
+  },
+  {
+   "at": "2026-12-23T12:44:33+00:00",
+   "step": "watch",
+   "model": "sonnet",
+   "cost_usd": 0.053,
+   "turns": 3,
+   "seconds": 8,
+   "error": null
+  },
+  {
+   "at": "2026-12-23T12:44:42+00:00",
+   "step": "watch",
+   "model": "sonnet",
+   "cost_usd": 0.055,
+   "turns": 3,
+   "seconds": 10,
+   "error": null
+  },
+  {
+   "at": "2026-12-23T12:44:53+00:00",
+   "step": "watch",
+   "model": "sonnet",
+   "cost_usd": 0.056,
+   "turns": 3,
+   "seconds": 11,
+   "error": null
+  },
+  {
+   "at": "2026-12-23T12:45:03+00:00",
+   "step": "watch",
+   "model": "sonnet",
+   "cost_usd": 0.055,
+   "turns": 3,
+   "seconds": 10,
+   "error": null
+  },
+  {
+   "at": "2026-12-23T12:45:12+00:00",
+   "step": "watch",
+   "model": "sonnet",
+   "cost_usd": 0.055,
+   "turns": 3,
+   "seconds": 9,
+   "error": null
+  },
+  {
+   "at": "2026-12-23T12:47:53+00:00",
+   "step": "creative-web",
+   "model": "sonnet",
+   "cost_usd": 0.914,
+   "turns": 56,
+   "seconds": 162,
+   "error": null
+  },
+  {
+   "at": "2026-12-23T12:48:37+00:00",
+   "step": "patterns",
+   "model": "sonnet",
+   "cost_usd": 0.108,
+   "turns": 1,
+   "seconds": 43,
+   "error": null
+  },
+  {
+   "at": "2026-12-23T12:48:42+00:00",
+   "step": "patterns",
+   "model": "sonnet",
+   "cost_usd": 0.042,
+   "turns": 1,
+   "seconds": 5,
+   "error": null
+  },
+  {
+   "at": "2026-12-23T12:49:09+00:00",
+   "step": "ideas",
+   "model": "sonnet",
+   "cost_usd": 0.071,
+   "turns": 1,
+   "seconds": 27,
+   "error": null
+  },
+  {
+   "at": "2026-12-23T12:51:06+00:00",
+   "step": "scout-instagram",
+   "model": "sonnet",
+   "cost_usd": 0.539,
+   "turns": 40,
+   "seconds": 117,
+   "error": null
+  },
+  {
+   "at": "2026-12-23T12:51:11+00:00",
+   "step": "scout-shorts",
+   "model": "sonnet",
+   "cost_usd": 0.607,
+   "turns": 42,
+   "seconds": 121,
+   "error": null
+  },
+  {
+   "at": "2026-12-23T12:51:41+00:00",
+   "step": "scout-tiktok",
+   "model": "sonnet",
+   "cost_usd": 0.691,
+   "turns": 50,
+   "seconds": 151,
+   "error": null
+  },
+  {
+   "at": "2026-12-23T12:53:14+00:00",
+   "step": "trend-check",
+   "model": "sonnet",
+   "cost_usd": 0.53,
+   "turns": 39,
+   "seconds": 93,
+   "error": null
+  },
+  {
+   "at": "2026-12-23T12:53:50+00:00",
+   "step": "trend-ideas",
+   "model": "sonnet",
+   "cost_usd": 0.081,
+   "turns": 1,
+   "seconds": 36,
+   "error": null
+  },
+  {
+   "at": "2026-12-23T12:56:04+00:00",
+   "step": "watch",
+   "model": "sonnet",
+   "cost_usd": 0.053,
+   "turns": 3,
+   "seconds": 8,
+   "error": null
+  },
+  {
+   "at": "2026-12-23T12:56:12+00:00",
+   "step": "watch",
+   "model": "sonnet",
+   "cost_usd": 0.054,
+   "turns": 3,
+   "seconds": 8,
+   "error": null
+  },
+  {
+   "at": "2026-12-23T12:56:21+00:00",
+   "step": "watch",
+   "model": "sonnet",
+   "cost_usd": 0.055,
+   "turns": 3,
+   "seconds": 9,
+   "error": null
+  },
+  {
+   "at": "2026-12-23T12:56:29+00:00",
+   "step": "watch",
+   "model": "sonnet",
+   "cost_usd": 0.054,
+   "turns": 3,
+   "seconds": 8,
+   "error": null
+  },
+  {
+   "at": "2026-12-23T12:56:38+00:00",
+   "step": "watch",
+   "model": "sonnet",
+   "cost_usd": 0.055,
+   "turns": 3,
+   "seconds": 9,
+   "error": null
+  },
+  {
+   "at": "2026-12-23T12:56:48+00:00",
+   "step": "watch",
+   "model": "sonnet",
+   "cost_usd": 0.056,
+   "turns": 3,
+   "seconds": 10,
+   "error": null
+  },
+  {
+   "at": "2026-12-23T12:57:35+00:00",
+   "step": "patterns",
+   "model": "sonnet",
+   "cost_usd": 0.119,
+   "turns": 1,
+   "seconds": 47,
+   "error": null
+  },
+  {
+   "at": "2026-12-23T12:57:45+00:00",
+   "step": "ideas",
+   "model": "sonnet",
+   "cost_usd": 0.045,
+   "turns": 1,
+   "seconds": 10,
+   "error": null
   }
  ],
- "updated": "2026-12-23T10:32:14+00:00"
+ "updated": "2026-12-23T12:57:45+00:00"
 }

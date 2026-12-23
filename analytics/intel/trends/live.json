@@ -383,8 +383,1098 @@
    "expires": "2027-01-12T11:47:54+00:00",
    "act": "no hurry",
    "score": 6.6
+  },
+  "i-got-two-boyfriends-lip-sync": {
+   "id": "i-got-two-boyfriends-lip-sync",
+   "name": "I got two boyfriends lip-sync",
+   "element": "sound",
+   "hook": "I got two boyfriends. They know about each other. They call each other bro, so they hang around.",
+   "template": null,
+   "english": null,
+   "mechanism": "A scandalous-sounding first line turns into an innocent, absurd twist. Creators recast who the \"boyfriends\" are through on-screen text.",
+   "opening": "Creator faces camera and mouths \"I got two boyfriends\", with text framing their own situation.",
+   "structure": [
+    "Text sets up the creator's situation",
+    "Lip-sync: \"I got two boyfriends\"",
+    "\"They know about each other\"",
+    "Twist: \"They call each other bro, so they hang around\""
+   ],
+   "editing": "Lip-sync with on-screen context text, played as satire or as real. Length and cut pattern not documented.",
+   "look": "Varies: the creator's own appearance and setting.",
+   "sound": "Original spoken audio, lip-synced; the mouth follows each line.",
+   "platforms": [
+    "TikTok",
+    "Instagram",
+    "Instagram Reels"
+   ],
+   "origin": {
+    "country": "Not established",
+    "language": "English",
+    "community": "Lip-sync and relationship-joke creators"
+   },
+   "stage": "accelerating",
+   "evidence": [
+    {
+     "url": "https://virlo.ai/trends/i-got-two-boyfriends-lip-sync",
+     "title": "I Got Two Boyfriends Lip-sync Trend",
+     "date": "2026-12-23",
+     "claim": "Quotes the audio; 137 creators in 7 days, none the week before; 6.9M total views.",
+     "scout": "tiktok",
+     "found": "2026-12-23T12:51:41+00:00"
+    },
+    {
+     "url": "https://virlo.ai/trends",
+     "title": "TikTok Trends This Week",
+     "date": "2026-12-23",
+     "claim": "Marked Fresh; about 18 creators a day in the week of 21 December, top of that list.",
+     "scout": "tiktok",
+     "found": "2026-12-23T12:51:41+00:00"
+    },
+    {
+     "url": "https://virlo.ai/trending-on-tiktok-this-week",
+     "title": "Trending on TikTok This Week",
+     "date": "2026-12-23",
+     "claim": "Week of Dec 21: 54 creator posts versus 10, up 440%.",
+     "scout": "shorts",
+     "found": "2026-12-23T12:51:11+00:00"
+    }
+   ],
+   "status": "rejected",
+   "first_seen": "2026-12-23T12:51:41+00:00",
+   "adaptations": [],
+   "last_checked": "2026-12-23T12:53:14+00:00",
+   "reason": "Copying shown only on the scout's tracker; no independent copies found. Two-partner joke is a poor fit for a money brand.",
+   "why": "A scandalous opening turns absurd, and creators recast the two boyfriends with their own on-screen text.",
+   "recognised_by": "The exact 'two boyfriends… call each other bro' line, lip-synced."
+  },
+  "he-has-no-idea-i-m-wearing-17-products": {
+   "id": "he-has-no-idea-i-m-wearing-17-products",
+   "name": "He has no idea I'm wearing 17 products",
+   "element": "sound",
+   "hook": "You're wearing 17 products",
+   "template": "He has no idea I'm wearing ___ products",
+   "english": null,
+   "mechanism": "Lets viewers in on a secret a partner misses: the \"natural\" face takes enormous work. Creators show off or mock their own routine.",
+   "opening": "Bare or half-primed face close to camera as the narration about the unaware boyfriend starts.",
+   "structure": [
+    "Start bare-faced or mid-primer",
+    "Cut to a fast makeup routine",
+    "Mime each product in time with the narration",
+    "Stress the \"17 products\" line",
+    "End on a forehead kiss or deadpan close-up of the finished face"
+   ],
+   "editing": "Jump cuts, accelerated routine, selfie close-up, products timed to narration. Captions such as \"more like 45 products\" or \"my worst nightmare actually\".",
+   "look": "Bedroom get-ready setup, brushes and makeup; the originating thumbnail shows leopard-print pyjamas.",
+   "sound": "Original narration about a boyfriend not knowing; each gesture follows the spoken words.",
+   "platforms": [
+    "TikTok",
+    "Instagram"
+   ],
+   "origin": {
+    "country": "Not established",
+    "language": "English",
+    "community": "Beauty and get-ready-with-me creators"
+   },
+   "stage": "accelerating",
+   "evidence": [
+    {
+     "url": "https://virlo.ai/trends/he-has-no-idea-im-wearing-17-products",
+     "title": "He Has No Idea I'm Wearing 17 Products",
+     "date": "2026-12-23",
+     "claim": "Quotes \"You're wearing 17 products\"; 88 creators in 7 days, up from 6; 16M views.",
+     "scout": "tiktok",
+     "found": "2026-12-23T12:51:41+00:00"
+    },
+    {
+     "url": "https://meme.com/memes/he-has-no-idea-im-wearing-17-products",
+     "title": "He Has No Idea I'm Wearing 17 Products: TikTok Trend",
+     "date": null,
+     "claim": "Originating 9 December post by @_0081500; describes beats and lists example captions.",
+     "scout": "tiktok",
+     "found": "2026-12-23T12:51:41+00:00"
+    }
+   ],
+   "status": "rejected",
+   "first_seen": "2026-12-23T12:51:41+00:00",
+   "adaptations": [],
+   "last_checked": "2026-12-23T12:53:14+00:00",
+   "reason": "Only the scout's two sources support it, and no full transcript was found.",
+   "why": "Viewers share the secret that a 'natural' look takes a lot of work.",
+   "recognised_by": "The '17 products' line over a full makeup routine."
+  },
+  "define-aura": {
+   "id": "define-aura",
+   "name": "Define aura",
+   "element": "sentence shape",
+   "hook": "Define aura",
+   "template": "Define aura: ___",
+   "english": null,
+   "mechanism": "Poses a question and answers it with one striking image, inviting viewers to agree or argue about who really has presence.",
+   "opening": "Text \"Define aura:\" over a person, character or scene looking confident or powerful.",
+   "structure": [
+    "Show the \"Define aura:\" text",
+    "Name or reveal the subject",
+    "Play footage or a photo of the subject looking powerful",
+    "Let the music carry the moment"
+   ],
+   "editing": "Short edit of video or a still photo with large on-screen text. Exact length not documented.",
+   "look": "Characters, athletes or ordinary scenes that read as confident or imposing.",
+   "sound": "\"Baadshah O Baadshah\" (from the film Baadshah), per Virlo; the footage plays as a hype edit over it.",
+   "platforms": [
+    "TikTok",
+    "Instagram",
+    "Instagram Reels"
+   ],
+   "origin": {
+    "country": "Not established",
+    "language": "English",
+    "community": "Fan editors and sports accounts"
+   },
+   "stage": "mainstream",
+   "evidence": [
+    {
+     "url": "https://virlo.ai/trends/define-aura",
+     "title": "Define Aura Trend",
+     "date": "2026-12-23",
+     "claim": "\"Define aura:\" text format; 55 posts in 7 days, up from 28; 39.9M views.",
+     "scout": "tiktok",
+     "found": "2026-12-23T12:51:41+00:00"
+    },
+    {
+     "url": "https://virlo.ai/trends",
+     "title": "TikTok Trends This Week",
+     "date": "2026-12-23",
+     "claim": "About 8 creators a day in week of 21 December, peaking at 16 on 22 December.",
+     "scout": "tiktok",
+     "found": "2026-12-23T12:51:41+00:00"
+    },
+    {
+     "url": "https://virlo.ai/trending-on-tiktok-this-week",
+     "title": "Trending on TikTok This Week",
+     "date": "2026-12-23",
+     "claim": "Week of Dec 21: 23 creator posts versus 17, up 35%.",
+     "scout": "shorts",
+     "found": "2026-12-23T12:51:11+00:00"
+    },
+    {
+     "url": "https://www.tiktok.com/@rajaeditspro/video/7674302827987995926",
+     "title": "DEFINE AURA #cartoonedits #aurafarming",
+     "date": null,
+     "claim": "Independent creator using the caption on a cartoon edit.",
+     "scout": "check",
+     "found": "2026-12-23T12:53:14+00:00"
+    },
+    {
+     "url": "https://www.tiktok.com/@shadow__edits5/video/7626777582704348430",
+     "title": "Define Aura #sungjinwoo #sololeveling #anime #edit",
+     "date": null,
+     "claim": "Another creator using the same caption on an anime edit.",
+     "scout": "check",
+     "found": "2026-12-23T12:53:14+00:00"
+    },
+    {
+     "url": "https://www.memereference.com/meme-database/define-aura",
+     "title": "Define Aura",
+     "date": null,
+     "claim": "Describes the format as dating from mid-to-late 2024, with no single creator.",
+     "scout": "check",
+     "found": "2026-12-23T12:53:14+00:00"
+    }
+   ],
+   "status": "live",
+   "first_seen": "2026-12-23T12:51:41+00:00",
+   "adaptations": [
+    {
+     "genre": "scam-exposed",
+     "unexpected": true,
+     "line": "Define aura:",
+     "story": "An auntie gets a video call from a fake officer demanding money, keeps peeling peas, and hangs up without a word. The scammer's fake backdrop falls down behind him.",
+     "turn": "Aura is total calm against a scammer's manufactured urgency.",
+     "beats": [
+      "'Define aura:' over auntie peeling peas",
+      "Fake officer shouts 'Pay now!'",
+      "She raises one eyebrow",
+      "Click: call ended",
+      "She dials the official number she looked up",
+      "Text: 'Urgent demand? Hang up. Verify yourself.'"
+     ]
+    },
+    {
+     "genre": "survive-the-month",
+     "unexpected": true,
+     "line": "Define aura:",
+     "story": "On the 29th, everyone in the office is hiding from the chai bill while one intern calmly pays for their own cup. The secret is a small note in their pocket showing what is left per day.",
+     "turn": "Aura is being unbothered on the 29th.",
+     "beats": [
+      "'Define aura:' as intern sips in slow motion",
+      "Date stamp: 29th",
+      "Colleagues hide under desks",
+      "Intern pays, wind in hair",
+      "Note reveals: money left ÷ days left",
+      "Text: 'Know your daily limit.'"
+     ]
+    },
+    {
+     "genre": "red-flag-green-flag",
+     "unexpected": false,
+     "line": "Define aura:",
+     "story": "At a dinner table of show-offs waving shiny cards, one friend says, 'Not in my budget, let's do chai at mine.' Green flags bloom around them and the others quietly follow.",
+     "turn": "The most powerful moment is a confident no.",
+     "beats": [
+      "'Define aura:' over one raised palm",
+      "Friends flash cards: red flags",
+      "Friend: 'Not in my budget.'",
+      "Silence, then a green flag unfurls",
+      "'Chai at mine?' Everyone follows",
+      "Text: 'Saying no is a money skill.'"
+     ]
+    },
+    {
+     "genre": "who-wins",
+     "unexpected": true,
+     "line": "Define aura:",
+     "story": "A lion, a peacock and a tortoise compete for aura as a storm hits the jungle. The roar and the feathers get soaked, while the tortoise opens a dry shell stocked with months of supplies.",
+     "turn": "An aura contest decided by who is ready for trouble.",
+     "beats": [
+      "'Define aura:' over posing lion",
+      "Peacock fans feathers",
+      "Storm: work stops for everyone",
+      "Lion and peacock panic",
+      "Tortoise reclines in stocked shell",
+      "Text: 'Aim for 3 to 6 months of expenses.'",
+      "Lion asks to move in"
+     ]
+    }
+   ],
+   "last_checked": "2026-12-23T12:53:14+00:00",
+   "reason": "Long-running caption since 2024, with a reported December bump. The current wave rests on the tracker.",
+   "why": "Viewers enjoy judging who has presence, and argue for their own pick in comments.",
+   "recognised_by": "The 'Define aura' caption over one striking, confident moment.",
+   "momentum": 6.0,
+   "saturation": 7.0,
+   "recognisable": 7.0,
+   "adaptable": 7.0,
+   "hook_strength": 6.0,
+   "audience": 8.0,
+   "brand": 7.0,
+   "makeable": 7.0,
+   "confidence": "high",
+   "expires": "2027-01-06T12:53:14+00:00",
+   "act": "this week",
+   "score": 6.2
+  },
+  "lalala-pipipi": {
+   "id": "lalala-pipipi",
+   "name": "Lalala Pipipi",
+   "element": "visual",
+   "hook": "Lalala Pipipi",
+   "template": null,
+   "english": null,
+   "mechanism": "Abrupt mood swings from angry to pleading to delighted, acted by one character, are silly, instantly readable and easy to put any face into.",
+   "opening": "A character seen from steeply above, bursting into an angry pose as the sped-up scat singing starts.",
+   "structure": [
+    "Angry or heated burst",
+    "Sudden drop to sad pleading",
+    "Bright grin on the upbeat chorus"
+   ],
+   "editing": "Template or tween animation from one photo, or live-action; high camera angle, abrupt pose changes, three-emoji mood bar. One template runs 17 seconds, vertical.",
+   "look": "Cartoon version: sunlit green meadow and comic icons. Live version: warm-lit indoor doorway, exaggerated posture.",
+   "sound": "Electronic remix by @kphk1005 of a scat vocal tracing to Yorushika's \"Matasaburo\"; poses switch with the music.",
+   "platforms": [
+    "TikTok",
+    "Instagram",
+    "CapCut",
+    "Instagram Reels"
+   ],
+   "origin": {
+    "country": "Not established (audio lineage runs through Japan and China)",
+    "language": "Wordless scat",
+    "community": "Animators, CapCut template users, meme accounts"
+   },
+   "stage": "accelerating",
+   "evidence": [
+    {
+     "url": "https://virlo.ai/trends/lalala-pipipi-animation",
+     "title": "Lalala Pipipi Animation Trend",
+     "date": "2026-12-23",
+     "claim": "81 creators in 7 days, up from 1; 35.5M total views.",
+     "scout": "tiktok",
+     "found": "2026-12-23T12:51:41+00:00"
+    },
+    {
+     "url": "https://viralaivideo.io/trends/lalala-pipipi-trend",
+     "title": "Lalala Pipipi Trend: Meme Origin, Versions & Examples",
+     "date": null,
+     "claim": "Traces remix to 30 November; describes three mood shifts, animation and live-action versions.",
+     "scout": "tiktok",
+     "found": "2026-12-23T12:51:41+00:00"
+    },
+    {
+     "url": "https://on4t.com/blog/what-is-the-lalala-pipipi-trend-on-tiktok-how-to-do-the-three-mood-video",
+     "title": "What Is the Lalala Pipipi Trend on TikTok?",
+     "date": null,
+     "claim": "Green-lawn three-mood format; real-person versions became common around December 17–18.",
+     "scout": "shorts",
+     "found": "2026-12-23T12:51:11+00:00"
+    },
+    {
+     "url": "https://www.tiktok.com/@nomedeveloper/video/7710929249917472022",
+     "title": "Lalala Pipipi Remix #teto #animation #vocaloid",
+     "date": null,
+     "claim": "A creator's animation using the remix.",
+     "scout": "check",
+     "found": "2026-12-23T12:53:14+00:00"
+    },
+    {
+     "url": "https://www.media.io/ai/explore/zone/lalala-pipipi-ai-trend",
+     "title": "Lalala Pipipi AI Trend: Anime Lawn Singing Edit",
+     "date": null,
+     "claim": "Template site offering an AI version of the format.",
+     "scout": "check",
+     "found": "2026-12-23T12:53:14+00:00"
+    }
+   ],
+   "status": "live",
+   "first_seen": "2026-12-23T12:51:41+00:00",
+   "adaptations": [
+    {
+     "genre": "scam-exposed",
+     "unexpected": true,
+     "line": "Lalala Pipipi",
+     "story": "A grandma, seen from above, rages at a text saying her account is blocked, pleads with the caller, then beams when told a refund is coming if she enters her PIN. Her parrot, who has heard this one before, drops the phone into the dal.",
+     "turn": "Each mood swing is a scammer's lever: anger, fear, then delight.",
+     "beats": [
+      "Top view: grandma stomps as the scat starts",
+      "Angry: 'Account blocked?!' flashes",
+      "Pleading: she begs the caller, hands folded",
+      "Delighted: 'Refund! Just enter PIN'",
+      "Parrot dunks phone in dal",
+      "Text: 'PIN sends money. Never needed to receive.'",
+      "Grandma cycles all three moods at the parrot"
+     ]
+    },
+    {
+     "genre": "desi-family-drama",
+     "unexpected": true,
+     "line": "Lalala Pipipi",
+     "story": "A dad finds the AC running, then pleads with it as he imagines the bill, then dances when he remembers he set money aside for summer bills. The family watches from the ceiling fan's point of view.",
+     "turn": "The third swing is earned by a summer-bill fund.",
+     "beats": [
+      "Fan's view: dad points furiously at AC",
+      "Angry: 'Who left this ON?'",
+      "Pleading: on knees before the electricity meter",
+      "Delighted: opens jar labelled 'Summer bills'",
+      "Text: 'Big seasonal bill? Save a little monthly.'",
+      "Dad switches on a second fan, strutting"
+     ]
+    },
+    {
+     "genre": "survive-the-month",
+     "unexpected": false,
+     "line": "Lalala Pipipi",
+     "story": "A tiny office worker on a giant calendar attacks the 24th, begs it to be the 1st, then finds an envelope marked 'Week 4' and parties. The calendar squares light up as the worker hops across them.",
+     "turn": "Three moods map the month's end, rescued by weekly splitting.",
+     "beats": [
+      "Top view: worker on calendar, day 24",
+      "Angry: kicks the date",
+      "Pleading: hugs the distant 1st",
+      "Delighted: finds 'Week 4' envelope",
+      "Text: 'Split spending money into four weeks on payday.'",
+      "Worker moonwalks into day 25"
+     ]
+    },
+    {
+     "genre": "plot-twist",
+     "unexpected": true,
+     "line": "Lalala Pipipi",
+     "story": "A cat rages at a vet bill, pleads with its owner's empty wallet, then purrs wildly when the owner taps a jar. The twist is that the cat is the patient and also the one who knocked the old jar over.",
+     "turn": "Mood swings belong to a pet facing its own emergency bill.",
+     "beats": [
+      "Top view: cat in a cone, furious",
+      "Angry: swats the vet bill",
+      "Pleading: huge eyes at the empty wallet",
+      "Delighted: owner reveals emergency jar",
+      "Text: 'Emergency fund: start with one month's expenses.'",
+      "Cat eyes the jar, paw raised to push"
+     ]
+    }
+   ],
+   "last_checked": "2026-12-23T12:53:14+00:00",
+   "reason": "Several sources show animated and live-action copies. It depends heavily on the specific remix audio.",
+   "why": "Three abrupt mood swings are silly, instantly readable, and easy to redraw with any character.",
+   "recognised_by": "The sped-up 'Lalala Pipipi' audio with three sharp mood changes.",
+   "momentum": 8.0,
+   "saturation": 3.0,
+   "recognisable": 6.0,
+   "adaptable": 5.0,
+   "hook_strength": 8.0,
+   "audience": 7.0,
+   "brand": 6.0,
+   "makeable": 6.0,
+   "confidence": "high",
+   "expires": "2027-01-10T12:53:14+00:00",
+   "act": "no hurry",
+   "score": 6.8
+  },
+  "doomsday-you-like-that-not-really": {
+   "id": "doomsday-you-like-that-not-really",
+   "name": "Doomsday. You like that? Not really.",
+   "element": "sound",
+   "hook": "Doomsday. Doomsday. You like that? Not really.",
+   "template": null,
+   "english": null,
+   "mechanism": "One side's excitement meets flat indifference. Creators use on-screen text to tease their own niche obsession that others don't share.",
+   "opening": "Deadpan face, text naming an obsession, and a voice saying \"Doomsday. Doomsday.\"",
+   "structure": [
+    "Text names the obsession or situation",
+    "Lip-sync \"Doomsday. Doomsday.\"",
+    "\"You like that?\"",
+    "Flat \"Not really.\""
+   ],
+   "editing": "Single selfie take, usually under 15 seconds; on-screen text carries the joke, no other visual gag.",
+   "look": "Creator alone at camera with a flat expression.",
+   "sound": "Robert Downey Jr. interview audio, lip-synced with matching deadpan delivery.",
+   "platforms": [
+    "TikTok",
+    "Instagram"
+   ],
+   "origin": {
+    "country": "United States origin, used internationally",
+    "language": "English",
+    "community": "Fandom accounts, celebrities, general creators"
+   },
+   "stage": "mainstream",
+   "evidence": [
+    {
+     "url": "https://virlo.ai/trends/doomsday-movie-interview-meme",
+     "title": "Doomsday Movie Interview Meme",
+     "date": "2026-12-23",
+     "claim": "Rising: 456 creators in 7 days, up from 203; 219.9M views.",
+     "scout": "tiktok",
+     "found": "2026-12-23T12:51:41+00:00"
+    },
+    {
+     "url": "https://virlo.ai/trends",
+     "title": "TikTok Trends This Week",
+     "date": "2026-12-23",
+     "claim": "Daily creators peaked at 210 on 15 December, only 20 on 21 December; may be cooling.",
+     "scout": "tiktok",
+     "found": "2026-12-23T12:51:41+00:00"
+    },
+    {
+     "url": "https://meme.com/memes/doomsday-movie-interview-meme",
+     "title": "Doomsday Movie Interview Meme",
+     "date": null,
+     "claim": "First posts 9 December; deadpan lip-sync, mostly under 15 seconds, with example captions.",
+     "scout": "tiktok",
+     "found": "2026-12-23T12:51:41+00:00"
+    },
+    {
+     "url": "https://gsmglobalnews.com/article/d20261218-paltrow1.html",
+     "title": "Gwyneth Paltrow Said 'Not Really' — TikTok Has Used the Clip More Than 40,000 Times",
+     "date": "2026-12-18",
+     "claim": "Reports over 40,000 TikTok uses of the sound by December 17.",
+     "scout": "check",
+     "found": "2026-12-23T12:53:14+00:00"
+    },
+    {
+     "url": "https://www.comicsands.com/rdj-paltrow-doomsday-title",
+     "title": "Paltrow Bluntly Poo-Pooing The Title Of 'Avengers: Doomsday' Sparks Memes",
+     "date": null,
+     "claim": "Independent coverage of the clip spawning memes.",
+     "scout": "check",
+     "found": "2026-12-23T12:53:14+00:00"
+    }
+   ],
+   "status": "merged",
+   "first_seen": "2026-12-23T12:51:41+00:00",
+   "adaptations": [],
+   "merged_into": "doomsday-movie-interview-meme"
+  },
+  "unicorn-toothpaste-glow-effect": {
+   "id": "unicorn-toothpaste-glow-effect",
+   "name": "Unicorn toothpaste glow effect",
+   "element": "visual",
+   "hook": "Unicorn toothpaste glow",
+   "template": null,
+   "english": null,
+   "mechanism": "A sudden pastel glow from the mouth turns an ordinary selfie or reaction into a magical, ridiculous moment that is easy to repeat.",
+   "opening": "Selfie face with a glow filter; swirls of pastel pink, blue and mint as high-pitched singing plays.",
+   "structure": [
+    "Selfie or reaction shot",
+    "Lip-sync the high-pitched singing",
+    "Glowing pastel swirl comes from the mouth",
+    "Caption gives the context, such as a test result"
+   ],
+   "editing": "Single selfie shot with glow filter; captions such as \"rate my singing\". Length not documented.",
+   "look": "Close-up face, swirled pastel pinks, blues and mint greens.",
+   "sound": "Original sound \"オリジナル楽曲 - ボブ🎧洋楽紹介\", a woman singing high; the mouth glow follows the singing.",
+   "platforms": [
+    "TikTok",
+    "Instagram"
+   ],
+   "origin": {
+    "country": "Not established",
+    "language": "Not established",
+    "community": "Selfie and reaction creators"
+   },
+   "stage": "accelerating",
+   "evidence": [
+    {
+     "url": "https://virlo.ai/trends/unicorn-toothpaste-glow-effect",
+     "title": "Unicorn Toothpaste Glow Effect Trend",
+     "date": "2026-12-23",
+     "claim": "165 creators in 7 days, up from 57; 82.1M total views.",
+     "scout": "tiktok",
+     "found": "2026-12-23T12:51:41+00:00"
+    },
+    {
+     "url": "https://meme.com/memes/unicorn-toothpaste-glow-effect",
+     "title": "Unicorn Toothpaste Glow Effect: TikTok Pastel Filter 2026",
+     "date": null,
+     "claim": "Names the sound; examples from 13 to 15 December reaching 2.7M to 8.4M plays.",
+     "scout": "tiktok",
+     "found": "2026-12-23T12:51:41+00:00"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=x94q5JJQOI0",
+     "title": "Unicorn Toothpaste Glow Explained: Up 319% This Week",
+     "date": null,
+     "claim": "A trend explainer citing creator counts; not itself a copy of the trend.",
+     "scout": "check",
+     "found": "2026-12-23T12:53:14+00:00"
+    }
+   ],
+   "status": "rejected",
+   "first_seen": "2026-12-23T12:51:41+00:00",
+   "adaptations": [],
+   "last_checked": "2026-12-23T12:53:14+00:00",
+   "reason": "No independent copies found; the scout's sources disagree on the audio and the effect's look.",
+   "why": "A sudden pastel mouth glow makes an ordinary lip-sync look absurdly magical.",
+   "recognised_by": "The in-app glowing mouth filter with its paired sung audio."
+  },
+  "doomsday-movie-interview-meme": {
+   "id": "doomsday-movie-interview-meme",
+   "name": "Doomsday movie interview meme",
+   "element": "sound",
+   "hook": "Doomsday. You like that? Not really.",
+   "template": "Caption names your obsession ___; audio: \"Doomsday. You like that?\" \"Not really.\"",
+   "english": null,
+   "mechanism": "One person's excitement meets a flat rejection. Anyone can recast it as their own niche obsession that nobody else cares about.",
+   "opening": "Lip-sync or acted exchange starts on \"Doomsday\", with text or caption naming the thing the poster is excited about.",
+   "structure": [
+    "Set up who is excited and about what",
+    "Excited side says \"Doomsday\"",
+    "Asks \"You like that?\"",
+    "Unimpressed side answers \"Not really.\""
+   ],
+   "editing": "Short single exchange so the flat reply lands as the punchline. Original audio kept; only the text context changes. Exact length not stated.",
+   "look": "Creator alone playing both parts, or with a partner.",
+   "sound": "Interview audio of Robert Downey Jr. and Gwyneth Paltrow from The Goop Guide podcast; creators lip-sync it.",
+   "platforms": [
+    "TikTok",
+    "Instagram Reels",
+    "Instagram"
+   ],
+   "origin": {
+    "country": "US",
+    "language": "English",
+    "community": "General creators, fandoms, celebrities such as Joe Jonas and"
+   },
+   "stage": "mainstream",
+   "evidence": [
+    {
+     "url": "https://virlo.ai/trends/doomsday-movie-interview-meme",
+     "title": "Doomsday movie interview meme trend (Virlo)",
+     "date": "2026-12-23",
+     "claim": "456 creators in last 7 days, up from 203; TikTok and Instagram.",
+     "scout": "instagram",
+     "found": "2026-12-23T12:51:06+00:00"
+    },
+    {
+     "url": "https://virlo.ai/trends",
+     "title": "TikTok Trends This Week (Virlo)",
+     "date": "2026-12-23",
+     "claim": "Daily posting peaked at 210 on December 15; partial current week is much lower.",
+     "scout": "instagram",
+     "found": "2026-12-23T12:51:06+00:00"
+    },
+    {
+     "url": "https://baltimorechronicle.com/other/what-does-doomsday-you-like-that-mean-the-viral-tiktok-meme-explained/",
+     "title": "Doomsday, You Like That? Viral TikTok Meme Explained",
+     "date": null,
+     "claim": "Quotes the Downey and Paltrow lines; one excited person, one unimpressed.",
+     "scout": "instagram",
+     "found": "2026-12-23T12:51:06+00:00"
+    },
+    {
+     "url": "https://meme.com/memes/doomsday-movie-interview-meme",
+     "title": "Doomsday Movie Interview Meme",
+     "date": null,
+     "claim": "First posts 9 December; deadpan lip-sync, mostly under 15 seconds, with example captions.",
+     "scout": "tiktok",
+     "found": "2026-12-23T12:51:41+00:00"
+    },
+    {
+     "url": "https://gsmglobalnews.com/article/d20261218-paltrow1.html",
+     "title": "Gwyneth Paltrow Said 'Not Really' — TikTok Has Used the Clip More Than 40,000 Times",
+     "date": "2026-12-18",
+     "claim": "Reports over 40,000 TikTok uses of the sound by December 17.",
+     "scout": "check",
+     "found": "2026-12-23T12:53:14+00:00"
+    },
+    {
+     "url": "https://www.comicsands.com/rdj-paltrow-doomsday-title",
+     "title": "Paltrow Bluntly Poo-Pooing The Title Of 'Avengers: Doomsday' Sparks Memes",
+     "date": null,
+     "claim": "Independent coverage of the clip spawning memes.",
+     "scout": "check",
+     "found": "2026-12-23T12:53:14+00:00"
+    },
+    {
+     "url": "https://x.com/W4NDAS/status/2131467798430052441",
+     "title": "percy on X: 'i can't stop saying doomsday. you like that?'",
+     "date": null,
+     "claim": "An ordinary user quoting the line.",
+     "scout": "check",
+     "found": "2026-12-23T12:53:14+00:00"
+    }
+   ],
+   "status": "live",
+   "first_seen": "2026-12-23T12:51:41+00:00",
+   "adaptations": [],
+   "confidence": "high",
+   "last_checked": "2026-12-23T12:53:14+00:00",
+   "reason": "Widely copied since the December 9 podcast. Daily posting on the tracker is down from its peak.",
+   "why": "People mock their own unshared enthusiasm using a famous, deadpan rejection.",
+   "recognised_by": "The 'You like that?' / 'Not really.' exchange.",
+   "momentum": 5.0,
+   "saturation": 7.0,
+   "recognisable": 8.0,
+   "adaptable": 5.0,
+   "hook_strength": 7.0,
+   "audience": 6.0,
+   "brand": 6.0,
+   "makeable": 4.0,
+   "expires": "2027-01-02T12:53:14+00:00",
+   "act": "this week",
+   "score": 5.8
+  },
+  "you-re-wearing-17-products": {
+   "id": "you-re-wearing-17-products",
+   "name": "You're wearing 17 products",
+   "element": "sound",
+   "hook": "You're wearing 17 products",
+   "template": "He has no idea I'm wearing ___ products",
+   "english": null,
+   "mechanism": "Viewers are in on a secret the partner misses. The exact number invites comments correcting it with their own count.",
+   "opening": "Creator starts lip-syncing a narration about an oblivious boyfriend while beginning a full makeup routine.",
+   "structure": [
+    "Narration: partner has no idea",
+    "Creator mimes or applies each product in time",
+    "Exaggerates the \"17 products\" step",
+    "Ends on forehead kiss or close-up of finished face"
+   ],
+   "editing": "GRWM style, actions timed to the narration, finish on a close-up or kiss. Length not stated.",
+   "look": "Creator with makeup products, sometimes a partner for the forehead kiss.",
+   "sound": "Original sound by @_0081500, lip-synced; each product step follows the narration.",
+   "platforms": [
+    "TikTok",
+    "Instagram Reels"
+   ],
+   "origin": {
+    "country": "unknown",
+    "language": "English",
+    "community": "Makeup and GRWM creators"
+   },
+   "stage": "accelerating",
+   "evidence": [
+    {
+     "url": "https://virlo.ai/trends/he-has-no-idea-im-wearing-17-products",
+     "title": "He has no idea I'm wearing 17 products (Virlo)",
+     "date": "2026-12-23",
+     "claim": "88 posts in last 7 days, up from 6; 16M total views.",
+     "scout": "instagram",
+     "found": "2026-12-23T12:51:06+00:00"
+    },
+    {
+     "url": "https://meme.com/memes/he-has-no-idea-im-wearing-17-products",
+     "title": "He Has No Idea I'm Wearing 17 Products: TikTok Trend",
+     "date": "2026-12-16",
+     "claim": "Originating video posted December 9; a commenter-style caption: \"more like 45 products\".",
+     "scout": "instagram",
+     "found": "2026-12-23T12:51:06+00:00"
+    }
+   ],
+   "status": "rejected",
+   "first_seen": "2026-12-23T12:51:41+00:00",
+   "adaptations": [],
+   "last_checked": "2026-12-23T12:53:14+00:00",
+   "reason": "Same trend as the other 17-products item; no independent confirmation found.",
+   "why": "The partner misses the effort, and the exact number invites people to compare counts.",
+   "recognised_by": "The '17 products' line over a full makeup routine."
+  },
+  "in-my-hood-everybody-crying-over-they-ex": {
+   "id": "in-my-hood-everybody-crying-over-they-ex",
+   "name": "In my hood everybody crying over they ex",
+   "element": "sentence shape",
+   "hook": "In my hood everybody crying over they ex",
+   "template": "In my hood everybody ___",
+   "english": "Where I'm from everyone is crying over their ex (except me).",
+   "mechanism": "Sets the poster apart from everyone around them, a small brag that viewers tag friends on. A sibling of the known \"In this town\" format.",
+   "opening": "Creator lip-syncs the line about everyone in the neighbourhood crying over exes.",
+   "structure": [
+    "Lip-sync the line about everyone else",
+    "Creator shows they are unbothered",
+    "Viewer reads the contrast as the joke"
+   ],
+   "editing": "Lip-sync to camera. Cuts and length not stated on the pages read.",
+   "look": "Not stated on the pages read.",
+   "sound": "Original TikTok sound posted by tess7270l47, lip-synced.",
+   "platforms": [
+    "TikTok",
+    "Instagram Reels"
+   ],
+   "origin": {
+    "country": "US",
+    "language": "English",
+    "community": "General lip-sync creators (e.g. @dianajha__, @alencarzaofici"
+   },
+   "stage": "accelerating",
+   "evidence": [
+    {
+     "url": "https://virlo.ai/trends/in-my-hood-everybody-crying-over-they-ex",
+     "title": "In My Hood Everybody Crying Over They Ex trend (Virlo)",
+     "date": "2026-12-23",
+     "claim": "35 creators in last 7 days, up from 6; 24.8M total views.",
+     "scout": "instagram",
+     "found": "2026-12-23T12:51:06+00:00"
+    }
+   ],
+   "status": "unchecked",
+   "first_seen": "2026-12-23T12:51:41+00:00",
+   "adaptations": []
+  },
+  "where-did-all-your-money-go": {
+   "id": "where-did-all-your-money-go",
+   "name": "Where did all your money go?",
+   "element": "story setup",
+   "hook": "Where did all your money go?",
+   "template": "\"Where did all your money go?\" then tap a card on ___, ___, ___",
+   "english": null,
+   "mechanism": "The question is answered visually, one item per beat. Viewers recognise their own spending and watch to see each next item.",
+   "opening": "On-screen question \"Where did all your money go?\" as the card-tap chimes begin.",
+   "structure": [
+    "Question appears on screen",
+    "Card taps the first item on a beat",
+    "Taps item after item in time with the chimes",
+    "The pile of items is the answer"
+   ],
+   "editing": "One tap or cut per beat, close on card and product, about 8 to 12 seconds.",
+   "look": "Plant shops, makeup collections, home goods, boutiques; a bank card and lined-up products.",
+   "sound": "Original audio by ricothebullyrescue: payment beeps turned into a festive tune; each tap lands on a chime.",
+   "platforms": [
+    "Instagram Reels"
+   ],
+   "origin": {
+    "country": "US",
+    "language": "English",
+    "community": "Small shops, hobby and makeup creators, pet accounts"
+   },
+   "stage": "accelerating",
+   "evidence": [
+    {
+     "url": "https://chatfuel.com/blog/instagram-reels-trends",
+     "title": "Instagram Reels Trends This Week (Chatfuel)",
+     "date": "2026-12-22",
+     "claim": "Audio on about 11,000 Reels, up from 9,000 a week earlier.",
+     "scout": "instagram",
+     "found": "2026-12-23T12:51:06+00:00"
+    },
+    {
+     "url": "https://newengen.com/insights/instagram-trends/",
+     "title": "Instagram Trends: December 2026 (New Engen)",
+     "date": "2026-12-18",
+     "claim": "Opens with the question, then card taps product after product; 8K Reels.",
+     "scout": "instagram",
+     "found": "2026-12-23T12:51:06+00:00"
+    },
+    {
+     "url": "https://buffer.com/resources/trending-audio-instagram/",
+     "title": "13 Trending Sounds on Instagram in December 2026",
+     "date": "2026-12-17",
+     "claim": "Lists the card-tap answer to the question, using ricothebullyrescue's original audio.",
+     "scout": "check",
+     "found": "2026-12-23T12:53:14+00:00"
+    }
+   ],
+   "status": "live",
+   "first_seen": "2026-12-23T12:51:41+00:00",
+   "adaptations": [
+    {
+     "genre": "money-mystery",
+     "unexpected": true,
+     "line": "Where did all your money go?",
+     "story": "A detective makes the suspects, all of them tiny purchases, line up and taps a card on each one. The culprit is a sleepy free trial that has been charging quietly for months.",
+     "turn": "The taps become a police line-up, one suspect per chime.",
+     "beats": [
+      "Question over a dark interrogation room",
+      "Tap: a samosa confesses",
+      "Tap: a cab shrugs",
+      "Tap: a phone case sweats",
+      "Tap: 'Free trial' wakes up, still charging",
+      "Text: 'Check your statement for repeat charges monthly.'",
+      "Detective taps cuffs: chime, another fee"
+     ]
+    },
+    {
+     "genre": "time-traveller",
+     "unexpected": true,
+     "line": "Where did all your money go?",
+     "story": "A person from next year grabs today's self and taps a card on each future purchase before it happens. Today's self blocks the last tap and moves that money to savings first.",
+     "turn": "Taps preview next month, so one can still be changed.",
+     "beats": [
+      "Future self asks the question",
+      "Tap: third pair of identical shoes",
+      "Tap: gym shoes, gym never visited",
+      "Tap: air fryer, used as shelf",
+      "Today's self catches the card mid-air",
+      "Tap on piggy bank: 'Save first, on payday'",
+      "Future self's torn shirt turns crisp"
+     ]
+    },
+    {
+     "genre": "desi-family-drama",
+     "unexpected": true,
+     "line": "Where did all your money go?",
+     "story": "A mother asks her grown child, who taps a card on coffee, delivery and sneakers while she gasps. Then the child asks her back, and she taps on three wedding gifts, a relative's loan and a steel dabba set.",
+     "turn": "The question boomerangs from child to mother.",
+     "beats": [
+      "Mum asks, rolling pin in hand",
+      "Child taps: coffee, delivery, sneakers",
+      "Child: 'And yours?'",
+      "Mum taps: gift, gift, cousin's loan",
+      "Tap: fortieth steel dabba",
+      "Both sit down with one notebook",
+      "Text: 'Write it down for one month. Everyone.'"
+     ]
+    },
+    {
+     "genre": "trailer-parody",
+     "unexpected": true,
+     "line": "Where did all your money go?",
+     "story": "An epic disaster trailer shows a hero tapping a card on ever more dramatic things as drums match each chime. The final villain is a huge yearly insurance premium that everyone knew was coming.",
+     "turn": "Each tap is a trailer cut; the villain is predictable.",
+     "beats": [
+      "Question in giant stone letters",
+      "Tap: brunch explodes",
+      "Tap: sale jacket in slow motion",
+      "Tap: concert seat, lightning",
+      "Shadow rises: 'Yearly premium'",
+      "Text: 'Divide yearly bills by 12. Save monthly.'",
+      "Tiny title: 'He had the date all along'"
+     ]
+    }
+   ],
+   "last_checked": "2026-12-23T12:53:14+00:00",
+   "reason": "Buffer confirms it independently. The festive beep audio dates it around Christmas and cannot simply be reused.",
+   "why": "People recognise their own spending and watch each tap reveal the next purchase.",
+   "recognised_by": "The on-screen question, then a card tap on each item in rhythm.",
+   "momentum": 7.0,
+   "saturation": 5.0,
+   "recognisable": 6.0,
+   "adaptable": 7.0,
+   "hook_strength": 7.0,
+   "audience": 7.0,
+   "brand": 9.0,
+   "makeable": 5.0,
+   "confidence": "medium",
+   "expires": "2027-01-01T12:53:14+00:00",
+   "act": "this week",
+   "score": 6.4
+  },
+  "new-cartoon-crush-unlocked-saberspark": {
+   "id": "new-cartoon-crush-unlocked-saberspark",
+   "name": "New Cartoon Crush Unlocked! (Saberspark)",
+   "element": "phrase",
+   "hook": "New cartoon crush unlocked!",
+   "template": null,
+   "english": null,
+   "mechanism": "A YouTuber's excited catchphrase, now mostly repeated ironically to mock them or oddball characters; viewers recognise the pile-on. Adapting it risks joining that mockery.",
+   "opening": "The excited line \"New cartoon crush unlocked!\" over an animated character or a wide-eyed Saberspark screencap.",
+   "structure": [
+    "Excited catchphrase plays or is reenacted",
+    "A character is revealed, often an unlikely one",
+    "Ironic versions add the AI Saberspark raised-fist image"
+   ],
+   "editing": "Short audio overlay on a still or clip, or a to-camera reenactment. Length not documented.",
+   "look": "Cartoon characters, Saberspark screencap, uncanny 3D AI avatar with raised fist.",
+   "sound": "Saberspark's original line from a February 2024 Short, sometimes with \"Oh my God, who is she?\"",
+   "platforms": [
+    "YouTube Shorts",
+    "TikTok",
+    "Reddit"
+   ],
+   "origin": {
+    "country": "US",
+    "language": "English",
+    "community": "Animation fans and meme posters"
+   },
+   "stage": "emerging",
+   "evidence": [
+    {
+     "url": "https://meme.com/memes/new-cartoon-crush-unlocked",
+     "title": "New Cartoon Crush Unlocked!: Saberspark's Viral Catchphrase",
+     "date": "2026-12-17",
+     "claim": "Audio resurfaced mid-December across platforms, mostly mocking Saberspark; no usage counts given.",
+     "scout": "shorts",
+     "found": "2026-12-23T12:51:11+00:00"
+    },
+    {
+     "url": "https://knowyourmeme.com/memes/new-cartoon-crush-unlocked",
+     "title": "New Cartoon Crush Unlocked!",
+     "date": null,
+     "claim": "Search summary: catchphrase from Saberspark's 2024 video spreading December 2026.",
+     "scout": "shorts",
+     "found": "2026-12-23T12:51:11+00:00"
+    },
+    {
+     "url": "https://sg.news.yahoo.com/why-everyone-making-fun-youtuber-220816988.html",
+     "title": "Why Is Everyone Making Fun Of The YouTuber Saberspark?",
+     "date": null,
+     "claim": "Reports the memes are used to mock Saberspark.",
+     "scout": "check",
+     "found": "2026-12-23T12:53:14+00:00"
+    }
+   ],
+   "status": "rejected",
+   "first_seen": "2026-12-23T12:51:41+00:00",
+   "adaptations": [],
+   "last_checked": "2026-12-23T12:53:14+00:00",
+   "reason": "Mainly used to mock a real, identifiable creator; unsuitable for a brand.",
+   "why": "People join in mocking a YouTuber's excited delivery and an uncanny AI render of their avatar.",
+   "recognised_by": "Saberspark's shouted line or the AI raised-fist image."
+  },
+  "copy-the-monkey-challenge": {
+   "id": "copy-the-monkey-challenge",
+   "name": "Copy the Monkey challenge",
+   "element": "visual",
+   "hook": null,
+   "template": null,
+   "english": null,
+   "mechanism": "The toy lands at random, so viewers wait to see the absurd pose and who copies it worst. Any group can replay it.",
+   "opening": "A group stands ready as someone tosses a stuffed monkey into the air.",
+   "structure": [
+    "Group gathers",
+    "One person tosses the stuffed toy",
+    "Toy lands in a random position",
+    "Everyone drops into the same pose and freezes"
+   ],
+   "editing": "Toss, landing, then the group's poses. Cuts and length not documented.",
+   "look": "Stuffed monkey, friends, family or coworkers, floor space.",
+   "sound": "Lou Bega, \"Mambo No. 5\".",
+   "platforms": [
+    "TikTok",
+    "Instagram Reels"
+   ],
+   "origin": {
+    "country": "not stated",
+    "language": "none",
+    "community": "Friend groups, families, workplaces"
+   },
+   "stage": "mainstream",
+   "evidence": [
+    {
+     "url": "https://newengen.com/insights/tiktok-trends/",
+     "title": "TikTok Trends: December 2026",
+     "date": "2026-12-18",
+     "claim": "Lists toss-and-copy-the-pose challenge to \"Mambo No. 5\".",
+     "scout": "shorts",
+     "found": "2026-12-23T12:51:11+00:00"
+    },
+    {
+     "url": "https://newengen.com/insights/instagram-trends/",
+     "title": "Instagram Trends: December 2026",
+     "date": "2026-12-18",
+     "claim": "Lists the same challenge as a current Instagram trend.",
+     "scout": "shorts",
+     "found": "2026-12-23T12:51:11+00:00"
+    }
+   ],
+   "status": "unchecked",
+   "first_seen": "2026-12-23T12:51:41+00:00",
+   "adaptations": []
+  },
+  "nobody-is-locked-in-except-me-huss-huss-huss-spin-off": {
+   "id": "nobody-is-locked-in-except-me-huss-huss-huss-spin-off",
+   "name": "Nobody is locked in except me (Huss Huss Huss spin-off)",
+   "element": "sentence shape",
+   "hook": "In this town, nobody is locked in except me",
+   "template": "In this town, nobody is ___ except me",
+   "english": null,
+   "mechanism": "Flips the known party line into a self-flattering contrast: everyone slacks while the poster, or their pet, grinds to the chant.",
+   "opening": "\"In this town, nobody is locked in except me\" with the \"huss, huss, huss\" chant.",
+   "structure": [
+    "Line sets up the town that isn't focused",
+    "Cut to the poster or pet working intensely",
+    "Chant continues as the effort repeats"
+   ],
+   "editing": "Text or voice line, then clips of studying, lifting or working timed to the chant. Length not documented.",
+   "look": "Gym, late-night desk, work shift, pets; original was a Roblox-style animation.",
+   "sound": "Narrated line and \"huss, huss, huss\" chant; movements follow the chant.",
+   "platforms": [
+    "TikTok",
+    "Instagram Reels"
+   ],
+   "origin": {
+    "country": "not stated",
+    "language": "English",
+    "community": "Students, gym-goers, workers, pet owners"
+   },
+   "stage": "mainstream",
+   "evidence": [
+    {
+     "url": "https://newengen.com/insights/tiktok-trends/",
+     "title": "TikTok Trends: December 2026",
+     "date": "2026-12-18",
+     "claim": "Lists \"In this town, nobody is locked in except me\" as a December trend.",
+     "scout": "shorts",
+     "found": "2026-12-23T12:51:11+00:00"
+    },
+    {
+     "url": "https://huss-huss-huss.com/in-this-town-meme",
+     "title": "In This Town Meme: \"Nobody Is Locked In, Except Me\"",
+     "date": null,
+     "claim": "Search summary: spin-off of a November 13 Roblox-style video.",
+     "scout": "shorts",
+     "found": "2026-12-23T12:51:11+00:00"
+    }
+   ],
+   "status": "unchecked",
+   "first_seen": "2026-12-23T12:51:41+00:00",
+   "adaptations": []
   }
  },
  "note": "First trends found and checked by hand on 2026-12-23, before the scouts' first round",
- "updated": "2026-12-23T11:47:54+00:00"
+ "updated": "2026-12-23T12:53:50+00:00",
+ "tried_at": "2026-12-23T12:49:09+00:00",
+ "scouts": {
+  "tiktok": {
+   "last_try": "2026-12-23T12:49:09+00:00",
+   "last_ok": "2026-12-23T12:51:41+00:00",
+   "found": 6
+  },
+  "instagram": {
+   "last_try": "2026-12-23T12:51:41+00:00",
+   "last_ok": "2026-12-23T12:51:41+00:00",
+   "found": 6
+  },
+  "shorts": {
+   "last_try": "2026-12-23T12:51:41+00:00",
+   "last_ok": "2026-12-23T12:51:41+00:00",
+   "found": 6
+  }
+ },
+ "failed": false,
+ "errors": []
 }
