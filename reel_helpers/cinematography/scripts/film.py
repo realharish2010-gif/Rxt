@@ -532,7 +532,7 @@ class Director:
             sh.open_n = 0
         first = shots[0]
         if first.open is None:
-            first.open = self.p.get("opener", "rush")
+            first.open = "none" if self.trend else self.p.get("opener", "rush")   # a trend gets no arrival it does not have
         land, kk = OPENERS.get(first.open, (0, 0))
         first.open_n = min(int(round(land * FPS)), max(0, first.f1 - first.f0 - 6))
         for sh in shots[1:]:

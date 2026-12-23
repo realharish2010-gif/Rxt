@@ -1,0 +1,3 @@
+Poppins (Poppins-Black.ttf), Inter (inter.ttf), Anton (anton.ttf), Press Start 2P (press-start-2p.ttf): SIL Open Font License 1.1.
+Luckiest Guy (luckiest-guy.ttf), Permanent Marker (permanent-marker.ttf), Special Elite (special-elite.ttf): Apache License 2.0.
+Files from the Fontsource packages (fontsource.org), converted to TrueType, Latin characters only.

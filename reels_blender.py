@@ -411,6 +411,8 @@ def brief(chosen, history, remake=None, outdir=None):
     s = chosen["style"]
     text = reels3d.brief(chosen, history, remake)
     text = text.replace(" If it is one of the Reels in reel3d/reference/, study that one closely.", "")
+    if chosen.get("recreate"):
+        return text  # a recreated trend sets its own look and places: earlier Reels neither lead nor limit it
     looks = styles.family(s["id"])  # both looks of a style share one list of places
     others = [h for h in history if h.get("reel_visual_style") in looks and h.get("topic")][-6:]
     if others:

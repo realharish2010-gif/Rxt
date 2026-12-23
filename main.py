@@ -622,11 +622,6 @@ def make_reel(history, chosen, why, slot, post_time, local, opportunity=None, sp
                 chosen.update(style=style, style_by="genre")
                 why["style"] = f"{style['label']} ({style_why})"
                 print("Reel style:", why["style"])
-            elif trend and not str(style_why).startswith(styles.EXPLICIT) and viral.style_for(trend):
-                style, style_why = viral.style_for(trend), "closest to how the trend looks"
-                chosen.update(style=style, style_by="genre")
-                why["style"] = f"{style['label']} ({style_why})"
-                print("Reel style:", why["style"])
             if trend:
                 why["idea"] = f"recreates the viral trend {trend['name']!r} ({genre_why})"
         else:
