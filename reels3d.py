@@ -419,6 +419,12 @@ def render(scene, video, seed=None, blur=None):
         cover_t = min(float(info.get("cover", .6)), d - .1)
         frames = int(round(d * FPS))
         errors = list(st.errors)
+        try:  # the shot list (reel3d/cine.js), so camera and effects learning covers web 3D Reels too
+            film = st.page.evaluate("globalThis.RXT_FILM ? globalThis.RXT_FILM() : null")
+            if film:
+                pathlib.Path(scene).with_name("film.json").write_text(json.dumps(film, indent=1))
+        except Exception as e:
+            print(f"::warning::no camera record for this Reel: {e}")
     # Harish (2026-12-02): rendering took 70 of a 100-minute run, so the frames are now made in
     # parallel: several browsers on this machine, plus helper machines (render_farm.py) for the
     # later part of the Reel. Every piece starts PREROLL frames early (thrown away) so it matches
@@ -634,6 +640,11 @@ def brief(chosen, history, remake=None):
             lines.append(tune)
     except Exception as e:
         print(f"::warning::music library: {e}")
+    try:  # Harish (2026-12-23): every Reel decides its own camera and effects and learns from the results; never the art or quality
+        from intel import camera
+        lines.append(camera.block((chosen.get("style") or {}).get("id") or "web-3d-coin", sum(h.get("format") == "reel" for h in history)))
+    except Exception as e:  # never cost a Reel its brief
+        print(f"::warning::camera learning unavailable: {e}")
     if chosen.get("restyle"):  # same story again: no "pick something fresh" lists
         return "\n".join(lines)
     past = [h for h in history if h.get("format") == "reel"][-12:]
@@ -878,6 +889,8 @@ the final video and do not touch any other file."""
             claude_limit.note(res.get("result"))
     except Exception:
         print((r.stdout or "")[-1500:], (r.stderr or "")[-1500:])
+    import reels_blender
+    reels_blender.keep_art()
     if not (outdir / "scene.js").exists() or not (outdir / "meta.json").exists():
         print("::warning::Claude did not finish the scene")
         return None

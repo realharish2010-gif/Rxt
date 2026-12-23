@@ -284,6 +284,24 @@
 
   // ------------------------------------------------------------------ AI learning engine
 
+  // camera and effects (intel/camera.py): what the bot tried, how it did, never the art or the quality
+  const CAM = { cam_opener: ["How the camera arrives", "hold"], cam_first_size: ["First framing", "hold"], cam_first_cut: ["First cut", "hold"],
+    cam_pace: ["Cutting pace", "watch"], cam_move: ["Main camera move", "watch"], cam_angle: ["Camera angles", "watch"], cam_cuts: ["Kind of cuts", "watch"],
+    cam_hits: ["Light hits and kicks", "watch"], cam_hook: ["Opening explosion", "hold"] };
+  function cameraCard(c) {
+    const reels = Object.keys(c.reels || {}).length, tried = c.tried || {}, b = c.beliefs || {};
+    if (!reels) return "";
+    const cell = (goal, dim, o) => { const e = ((b[goal] || {})[dim] || {})[o]; return e ? `${xx(e.estimate)}${e.confidence === "low" ? '<span class="muted small"> early</span>' : ` ${confBadge(e.confidence)}`}` : '<span class="muted">–</span>'; };
+    const rows = Object.entries(CAM).flatMap(([dim, [label, goal]]) => Object.entries(tried[dim] || {}).sort((p, q) => q[1] - p[1])
+      .map(([o, n], i) => `<tr><td>${i ? "" : `<b>${esc(label)}</b>`}</td><td>${esc(cap(o))}</td><td class="num">${num(n)}</td><td class="num">${cell(goal, dim, o)}</td><td class="num">${cell("views", dim, o)}</td></tr>`));
+    const calls = c.calls || [];
+    return `<div class="card" id="ln-cam"><div class="card-head"><h2>Camera and effects</h2><span class="muted small">${reels} Reels on record, ${num(c.measured || 0)} with results</span></div>
+      <p class="muted">The bot chooses the camera and effects of every Reel and tries one new choice each time. The art style and the picture quality are locked.
+        ${calls.length ? `Acting on: ${calls.map((x) => `<b>${esc((CAM[x.lever] || [x.lever])[0])}: ${esc(x.option)}</b> (${esc(x.call)}, ${xx(x.estimate)})`).join(", ")}.` : "No choice is proven yet, so it varies them on purpose."}</p>
+      <div class="table-wrap"><table><thead><tr><th>Choice</th><th>Tried</th><th class="num">Reels</th><th class="num">Kept or watched</th><th class="num">Views</th></tr></thead><tbody>${rows.join("")}</tbody></table></div>
+      <p class="muted small" style="margin:10px 0 0">1.0× is our typical Reel. The opening choices are judged on viewers kept past 3 seconds, the others on how much of the Reel is watched. Early means too few Reels to trust.</p></div>`;
+  }
+
   pages.learning = async function (v) {
     const d = await cached("/api/intel?part=learning", 60);
     const s = d.strategy || {};
@@ -315,6 +333,7 @@
         <div class="card"><div class="card-head"><h2>Easing off</h2></div>${ease.length ? `<ul class="calls">${ease.map((x) => `<li><b>${esc(LEVER[x.dim] || x.dim)}: ${esc(x.option)}</b><span>${esc(GOAL[x.goal])} ${xx(x.estimate)} · ${x.n} Reels</span>${confBadge(x.confidence)}</li>`).join("")}</ul>` : '<p class="muted">Nothing yet.</p>'}</div>
         <div class="card"><div class="card-head"><h2>Testing next</h2></div><ol class="calls">${(s.tests || []).map((t) => `<li><b>${esc(LEVER[t.lever] || t.lever)}: ${esc(t.option)}</b><span>${t.reels_so_far} Reels so far</span></li>`).join("") || '<li class="muted">Nothing queued</li>'}</ol></div>
       </div>
+      ${cameraCard(d.camera || {})}
       <div class="card"><div class="card-head"><h2>Beliefs</h2><div class="row">
           <div class="seg" id="ln-goal">${Object.keys(GOAL).filter((g) => b[g]).map((g) => `<button data-v="${g}">${esc(GOAL[g])}</button>`).join("")}</div>
           <select id="ln-scope" aria-label="Scope"></select><select id="ln-lever" aria-label="Lever"></select></div></div>

@@ -6,7 +6,7 @@ niche, instead of chasing what is popular. One round a day, inside the intellige
   3. sort what was seen into the pattern database and count everything again (patterns.py)
   4. every 3 weeks a web search brings new accounts in, the least useful ones leave, and what creators and
      Instagram themselves say is changing is kept as evidence
-  5. every 3 days, turn patterns into Reel ideas (mix.py once it exists, else trends_ig.py)
+  5. every 3 days, turn patterns into Reel ideas (trends_ig.py)
 
 Costs a round: ~17 Instagram calls, ~15 Gemini calls (free) and 1-2 small Claude calls, plus at most
 watch.CLAUDE_MAX more when Gemini is busy. Every step may fail on its own without losing the others.
@@ -174,10 +174,5 @@ def refresh(force=False):
 
 def ideas(force=False):
     from . import trends_ig
-    try:
-        from . import mix  # combines patterns, checks variety, learns from our own results
-    except ImportError:
-        if force or trends_ig.ideas_due(store.load(trends_ig.OPPS)):
-            trends_ig.opportunities()
-        return
-    mix.refresh(force)
+    if force or trends_ig.ideas_due(store.load(trends_ig.OPPS)):
+        trends_ig.opportunities()
