@@ -14,7 +14,7 @@ return every time with their own voices (`voice.py` CAST), and it never shows in
 
 "Viral Trend" (`viral-trend.md`) recreates one live internet trend as it is (`viral.py`). It takes its trends from
 the trend engine (`intel/discover.py`), looks at real examples first, and skips its turn when no trend is good
-enough. The 30-line cap, money point and house format do not apply to it. Its results next to the other genres
+enough. The 30-line cap, money point and house format do not apply to it: every Reel has one light money mention, not necessarily in the opening (Harish, 2026-12-23). Its results next to the other genres
 are on Analytics (`intel/viral_results.py`).
 
 The money-claims rules (config.json "rules") and the 30-line cap always still apply.
