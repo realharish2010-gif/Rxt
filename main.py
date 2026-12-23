@@ -754,14 +754,17 @@ def make_reel(history, chosen, why, slot, post_time, local, opportunity=None, sp
         if used:
             tags["hook_mark"] = used["mark"]
     if chosen.get("viral"):
+        meta = {}
         try:
             from intel import discover
             mp = outdir / "meta.json"
-            tags.update(discover.used_in(json.loads(mp.read_text()) if mp.exists() else {}, chosen["viral"]))
+            meta = json.loads(mp.read_text()) if mp.exists() else {}
+            tags.update(discover.used_in(meta, chosen["viral"]))
         except Exception as e:
             print(f"::warning::Could not read which viral trend the Reel used ({e})")
         if not tags.get("viral_trend"):
-            print("::warning::This Reel was made without a viral trend")
+            v = meta.get("viral_trend") if isinstance(meta, dict) else None
+            print("::warning::This Reel was made without a viral trend:", str(v.get("how") if isinstance(v, dict) else "no reason given")[:300])
         elif not tags.get("viral_kept"):
             print(f"::warning::The words of the trend {tags['viral_trend']!r} are not in the Reel's opening lines")
     if chosen.get("patterns"):

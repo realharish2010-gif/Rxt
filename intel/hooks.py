@@ -164,6 +164,6 @@ def prompt_block(c):
     return (f"THE OPENING LINE IS CHOSEN: {w['line']!r}. It beat {c['of'] - 1} others in front of a judge who saw only the lines. "
             f"Use it word for word as the hook (screen and voice). The story it was written for: {w['story']} Ending: {w['ending']} "
             "Keep that story or improve it, but the Reel must pay off exactly what this line makes people wonder, "
-            "and all your idea concepts must open with it. Only if it would break a RULE or cannot fit the genre, use "
+            "and all your idea concepts must open with it. Only if it would break a RULE or be really bad in this genre, use "
             "one of these instead: " + " / ".join(repr(x["line"]) + (f" (viral trend {x['trend']})" if x.get("trend") else "") for x in c["reserves"])
             + ". Say in meta.json \"hook_choice\" which one you used and why.")
