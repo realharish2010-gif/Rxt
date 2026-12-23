@@ -1,14 +1,17 @@
-"""Whose videos the creative intelligence learns from: a wide, changing panel of public Instagram accounts
-in unrelated niches, so that no niche, trend or look can take it over (Harish, 2026-12-23).
+"""Whose videos the creative intelligence learns from: a wide, changing panel of very popular public
+Instagram accounts in unrelated niches, so that no niche, trend or look can take it over (Harish, 2026-12-23).
 
 Instagram gives us (Business Discovery) each account's latest posts with views, likes, comments, caption and
 cover, and the video file unless the owner turned downloads off or the sound is licensed.
 
-  - every round reads the accounts not read for longest, one niche after the other
+  - every round reads the accounts not read for longest, one niche after the other; a quarter of the turns
+    go to STARTERS, whose own videos became formats that everybody copies
+  - an account under MIN_FOLLOWERS is not used
   - a HIT did at least HIT_AT times its own account's usual views; an ORDINARY video is a normal one of an
     account that also had a hit. Comparing the two shows what hits do differently, whatever they are about
   - every SWAP_DAYS a web search brings in new accounts for the thinnest niches and for niches we don't
-    have yet, and the accounts that taught us least leave. The ones Harish already had (WATCHED) always stay
+    have yet, and the accounts that taught us least leave: few hits, and
+    never first with a pattern that others then used too. The ones Harish already had (WATCHED) always stay
 
 panel.json: {"accounts": {handle: {niche, by, added, last_read, reads, hits, files, rest_until, error}}}
 """
@@ -22,32 +25,37 @@ import learning
 from . import store
 
 FILE = "panel.json"
-START = {  # checked live on 2026-12-23 unless new; a handle Instagram refuses rests and later leaves by itself
-    "comedy": ["khaby00", "adamw", "celestebarber", "filtercopy", "kushakapila", "zakirkhan_208", "bhuvan.bam22", "tanmaybhat"],
+START = {  # sizes checked live or on ranking pages on 2026-12-23; read() checks them again on every visit
+    "comedy": ["khaby00", "adamw", "celestebarber", "nicocapone.comedy", "filtercopy", "kushakapila", "zakirkhan_208",
+               "bhuvan.bam22", "tanmaybhat", "ashishchanchlani", "rjkarishma", "oye_indori", "the_sound_blaze", "niharika_nm"],
     "memes and viral clips": ["9gag", "ladbible", "unilad", "sarcastic_us", "ghantaa"],
-    "magic and tricks": ["zachking", "juliusdein", "chrisramsay52"],
-    "food": ["nick.digiovanni", "gordongram", "ranveer.brar", "albert_cancook", "itsqcp", "owen.han"],
-    "art and craft": ["devonrodriguezart", "laurakampf", "floriangadsby"],
-    "animation": ["kevinbparry", "logokuhe", "blender.official", "pixar"],
-    "film and photography": ["a24", "samkolder", "petermckinnon", "jordi.koalitic", "brandonwoelfel"],
-    "science and nature": ["cleoabram", "physicsfun", "astro_alexandra", "natgeo", "bbcearth"],
-    "animals": ["thedodo", "girlwithdogs", "juniperfoxx"],
+    "magic and tricks": ["zachking", "youneszarou", "juliusdein"],
+    "food": ["nick.digiovanni", "gordongram", "ranveer.brar", "albert_cancook", "cznburak", "amauryguichon"],
+    "art and craft": ["devonrodriguezart", "paper.crafts.in", "5.min.crafts"],
+    "animation": ["pixar", "disneyanimation", "logokuhe"],
+    "film and photography": ["a24", "petermckinnon", "netflix_in"],
+    "science and nature": ["natgeo", "nasa", "bbcearth"],
+    "animals": ["thedodo", "juniperfoxx"],
     "technology": ["mkbhd", "unboxtherapy"],
-    "sport and adventure": ["redbull", "gopro", "dudeperfect", "433"],
-    "fitness and health": ["doctor.mike", "gymshark", "thefitnesschef_"],
-    "beauty and fashion": ["hudabeauty", "mikaylanogueira", "wisdm", "komalpandeyofficial"],
-    "travel": ["beautifuldestinations", "drewbinsky", "nasdaily"],
-    "music and dance": ["yashrajmukhate", "teamnaach", "kylehanagami"],
-    "real people and stories": ["humansofny", "subwaytakes"],
-    "brands": ["duolingo", "zomato", "ryanair", "netflix_in", "lego", "ikea"],
-    "satisfying": ["hydraulicpresschannel", "epicgardening"],
+    "sport and adventure": ["redbull", "gopro", "dudeperfect", "433", "riswan_freestyle", "f1"],
+    "fitness and health": ["ashtonhall", "doctor.mike", "gymshark"],
+    "beauty and fashion": ["hudabeauty", "jamescharles", "mikaylanogueira", "komalpandeyofficial"],
+    "travel": ["beautifuldestinations", "nasdaily", "drewbinsky"],
+    "music and dance": ["charlidamelio", "bellapoarch", "yashrajmukhate"],
+    "real people and stories": ["humansofny", "goodnews_movement"],
+    "live and gaming": ["ishowspeed", "playstation"],
+    "brands": ["duolingo", "zomato", "lego"],
+    "satisfying": ["hydraulicpresschannel"],
     "design and architecture": ["archdigest"],
     "cars": ["supercarblondie", "topgear"],
-    "games": ["playstation"],
     "learning and ideas": ["ted", "dhruvrathee", "ishansharma7390"],
     "big spectacle": ["mrbeast"],
     "money": ["ankurwarikoo", "casarthakahuja", "financewithsharan", "ca.sakchijain"],
 }
+# accounts whose own videos became formats that millions copy: a quarter of every round is for these (Harish, 2026-12-23)
+STARTERS = ["khaby00", "zachking", "mrbeast", "ishowspeed", "ashtonhall", "charlidamelio", "bellapoarch", "youneszarou",
+            "adamw", "nicocapone.comedy", "duolingo", "netflix_in"]
+MIN_FOLLOWERS = 1_000_000  # Harish, 2026-12-23: really popular accounts only. Not asked of LOCAL, WATCHED or config ones
 # what goes viral in Tamil Nadu (Harish, 2026-12-22): read like any other account, and marked local
 LOCAL = ["samosa_mookka", "chennai_seigai", "nakkalites", "parithabangal__official", "kaathadi_club", "irjbalaji",
          "aravindkaasu", "chennaimemes", "tamilmemes_3", "madangowri", "irfansview"]
@@ -82,12 +90,18 @@ def load():
     return p
 
 
+def kept():
+    """Accounts that never leave and may be small: Harish's own picks."""
+    return {a.lower() for a in settings()["extra"] + settings()["local"] + WATCHED}
+
+
 def is_local(account):
     return (account or "").lower() in {a.lower() for a in settings()["local"]}
 
 
 def choose(p, n, now=None):
-    """The next accounts to read: niches take turns, longest unread first. Resting ones wait."""
+    """The next accounts to read: trend starters get a quarter of the turns, then niches take turns, longest
+    unread first. Resting ones wait."""
     now = now or store.now()
     ready = {}
     for a, r in p["accounts"].items():
@@ -97,7 +111,9 @@ def choose(p, n, now=None):
     unread = lambda a: p["accounts"][a].get("last_read") or ""
     for xs in ready.values():
         xs.sort(key=unread)
-    out = []
+    out = sorted((a for xs in ready.values() for a in xs if a in STARTERS or p["accounts"][a].get("starter")), key=unread)[:n // 4]
+    for a in out:
+        ready[p["accounts"][a]["niche"]].remove(a)
     while len(out) < n and any(ready.values()):
         for niche in sorted((k for k, xs in ready.items() if xs), key=lambda k: unread(ready[k][0])):
             if len(out) < n:
@@ -160,6 +176,10 @@ def read(p, names):
                    followers=d.get("business_discovery", {}).get("followers_count"))
         for k in ("error", "refused", "rest_until"):
             rec.pop(k, None)
+        if (rec["followers"] or 0) < MIN_FOLLOWERS and a not in kept():
+            rec.update(error=f"only {rec['followers'] or 0:,} followers", refused=2)  # leaves at the next swap
+            rec["rest_until"] = store.iso(store.now() + dt.timedelta(days=NO_FILES_REST))
+            continue
         if len(media) < 5:
             rec["rest_until"] = store.iso(store.now() + dt.timedelta(days=NO_FILES_REST))
             continue
@@ -216,17 +236,33 @@ def thin(p, n=6):
     return sorted((k for k in count if k not in ("tamil nadu", "chosen by hand")), key=count.get)[:n]
 
 
-def swap(p, suggested):
+def firsts(vids):
+    """{account: patterns it had first that at least 2 other accounts then used}: who starts things."""
+    seen = {}
+    for v in sorted((v for v in vids if v.get("group") == "hit"), key=lambda v: v["posted"]):
+        for pid in v.get("patterns", []):
+            seen.setdefault(pid, [])
+            if v["account"] not in seen[pid]:
+                seen[pid].append(v["account"])
+    out = {}
+    for xs in seen.values():
+        if len(xs) >= 3:
+            out[xs[0]] = out.get(xs[0], 0) + 1
+    return out
+
+
+def swap(p, suggested, vids=()):
     """Takes in suggested [{"handle", "niche"}] and lets the least useful ones go. Returns (new, left)."""
-    acc, new = p["accounts"], []
-    keep = {a.lower() for a in settings()["extra"] + settings()["local"] + WATCHED}
+    acc, new, keep, first = p["accounts"], [], kept(), firsts(vids)
+    for a, r in acc.items():
+        r["firsts"] = first.get(a, 0)
     for x in suggested or []:
         h = str((x or {}).get("handle") or "").strip().lstrip("@").lower() if isinstance(x, dict) else ""
         niche = str((x or {}).get("niche") or "").strip().lower()[:40] if isinstance(x, dict) else ""
         if HANDLE.match(h) and niche and h not in acc and h not in p.get("left", []) and len(new) < 15:
-            acc[h] = {"niche": niche, "by": "search", "added": store.iso()}
+            acc[h] = {"niche": niche, "by": "search", "added": store.iso(), **({"starter": True} if x.get("starter") is True else {})}
             new.append(h)
-    worth = lambda r: (r.get("hits", 0) + 0.5) / (r.get("reads", 0) + 1)
+    worth = lambda r: (r.get("hits", 0) + 2 * r.get("firsts", 0) + 0.5) / (r.get("reads", 0) + 1)
     weak = sorted((a for a, r in acc.items() if a not in keep and a not in new
                    and (r.get("refused", 0) >= 2 or r.get("reads", 0) >= 3)),
                   key=lambda a: (acc[a].get("refused", 0) < 2, worth(acc[a])))

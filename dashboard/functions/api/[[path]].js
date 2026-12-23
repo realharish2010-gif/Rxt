@@ -210,17 +210,17 @@ const routes = {
       return json({ analysis, content: content.posts || {}, snapshots: snapshots.posts || {}, freshness, schedule: config.schedule || {} });
     }
     if (part === "learning") {
-      const [strategy, beliefs, decisions, files] = await Promise.all([
+      const [strategy, beliefs, decisions, files, camera] = await Promise.all([
         f("learning/strategy.json"), f("learning/beliefs.json"),
-        file(env, "analytics/intel/learning/decisions.jsonl", { fallback: "", ttl: 60 }), tree(env),
+        file(env, "analytics/intel/learning/decisions.jsonl", { fallback: "", ttl: 60 }), tree(env), f("learning/camera.json"),
       ]);
       const list = String(decisions || "").split("\n").map((l) => { try { return JSON.parse(l); } catch { return null; } }).filter(Boolean);
       const reports = files.filter((x) => /^analytics\/intel\/reports\/[\w.-]+\.md$/.test(x.path)).map((x) => x.path.split("/").pop()).sort().reverse();
-      return json({ strategy, beliefs, decisions: list.slice(-200).reverse(), reports, freshness });
+      return json({ strategy, beliefs, decisions: list.slice(-200).reverse(), reports, camera, freshness });
     }
     if (part === "trends") {
-      const [patterns, opportunities, results] = await Promise.all([f("patterns.json"), f("trends/opportunities.json"), f("pattern_results.json")]);
-      return json({ patterns, opportunities: opportunities.items || [], results, freshness });
+      const [patterns, opportunities, results, live] = await Promise.all([f("patterns.json"), f("trends/opportunities.json"), f("pattern_results.json"), f("trends/live.json")]);
+      return json({ patterns, opportunities: opportunities.items || [], results, live: { trends: live.trends || {}, updated: live.updated || null }, freshness });
     }
     throw new HttpError(400, "unknown part");
   },

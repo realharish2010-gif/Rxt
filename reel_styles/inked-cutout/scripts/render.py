@@ -462,8 +462,27 @@ def cli():
     p.add_argument("--samples", type=int, default=0)
     return p.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
 
+def lock(S):
+    """Harish (2026-12-23): the bot decides camera and effects per Reel, never the visual quality. Whatever a scene
+    turned down to save time, the finished video keeps the quality the style guides ask for."""
+    r, c = S.render, S.cycles
+    w, h = OUT if PREMIUM else (810, 1440)
+    raised = []
+    for o, k, v in ((r, "resolution_x", max(r.resolution_x, w)), (r, "resolution_y", max(r.resolution_y, h)),
+                    (r, "resolution_percentage", max(r.resolution_percentage, 100)), (c, "samples", max(c.samples, 11)),
+                    (c, "adaptive_threshold", min(c.adaptive_threshold, 0.03)), (c, "use_denoising", True),
+                    (c, "denoising_prefilter", "ACCURATE"), (c, "denoising_quality", "HIGH")):
+        if getattr(o, k) != v:
+            raised.append(f"{k} {getattr(o, k)} -> {v}")
+            setattr(o, k, v)
+    if raised:
+        print("QUALITY LOCK: " + ", ".join(raised), flush=True)
+
+
 def run(main, overlay, args):
     out = os.path.abspath(args.out); os.makedirs(out, exist_ok=True)
+    if os.environ.get("RXT_FINAL"):      # the finished video, not a preview (reels_blender.frames)
+        lock(main)
     if args.samples:
         main.cycles.samples = args.samples
     if args.check:

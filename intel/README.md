@@ -42,15 +42,30 @@ inside the intelligence job (`python -m intel trends` forces one, `python -m int
 
 | Step | File | What it does |
 |---|---|---|
-| Panel | `panel.py` -> `panel.json` | About 95 public accounts in 25 unrelated niches plus Tamil Nadu ones, read in turns (16 a round, one niche after the other). Business Discovery gives views, likes, comments, caption and cover for all of them, and the video file for about half (not when downloads are off or the sound is licensed). A hit did 2x its own account's usual views, with likes to match; an ordinary video comes from the same account. Reading stops at 55% of Instagram's hourly allowance. Every 3 weeks a web search brings new accounts and the least useful leave; the accounts Harish already had always stay. |
+| Panel | `panel.py` -> `panel.json` | About 90 very popular public accounts (1 million followers or more, checked on every read) in 25 unrelated niches plus Tamil Nadu ones, read in turns: 16 a round, a quarter of them trend starters, the rest one niche after the other. Business Discovery gives views, likes, comments, caption and cover for all of them, and the video file for about half (not when downloads are off or the sound is licensed). A hit did 2x its own account's usual views, with likes to match; an ordinary video comes from the same account. Reading stops at 55% of Instagram's hourly allowance. Every 3 weeks a web search brings new accounts of 2 million or more that started a trend, and the least useful leave (few hits, never first with a pattern others then used); the accounts Harish already had always stay. |
 | Watching | `watch.py` | Measures the picture (cuts, shot length, movement, light, colour) with ffmpeg and lets Gemini watch it with sound. The AI isn't told which videos were hits. Gemini busy: Claude looks at frames, at most 6 a round. No file: cover and caption only, counted as half. Files are deleted at once. Up to 3 of our own Reels a round are watched the same way. |
 | Patterns | `patterns.py` -> `videos.json`, `patterns.json` | AI sorts the notes into subject-free techniques in six categories (attention, storytelling, editing, visual, psychology, format). Everything else is counted: lift (share in hits / share in ordinary videos), stage by posting date (watching, emerging, accelerating, mainstream, saturated, declining), confidence (never above low from one niche), evidence with links and dates. Videos older than 120 days drop out. |
-| Ideas | `trends_ig.py` -> `trends/opportunities.json` | Every 3 days, the strongest patterns become ideas in RXT's voice (3 hooks, script, direction, caption, CTA, genres). `intel/mix.py`, once it exists, takes this step over. |
+| Ideas | `trends_ig.py` -> `trends/opportunities.json` | Every 3 days, the strongest patterns become ideas in RXT's voice (3 hooks, script, direction, caption, CTA, genres). |
 
 Config `intel`: `creative_accounts`, `creative_hits`, `creative_ordinary`, `creative_every_hours`,
 `trend_hit_at`, `trend_accounts` (more accounts, always kept), `trend_local_accounts`.
 `trends/formats.json` is the old format catalogue, kept for the record; nothing reads it.
 Tests: `python -m unittest tests.test_creative`.
+
+## Camera and effects (2026-12-23)
+
+`camera.py` -> `learning/camera.json`, after every analysis, no AI and no Instagram calls. Every Reel leaves a
+`film.json` (shots, moves, cuts, effects). Its choices are sorted into nine questions (opener, first framing, first
+cut, pace, main move, angles, cuts, hits, opening explosion) and compared on our own results: opening choices on
+viewers kept past 3 s, the rest on watch-through, all on views. `block()` goes into EVERY Reel's brief, remakes
+included: what worked, our habits to break, proven editing and camera patterns from other people's hits, and one
+camera test per Reel. The director is free with camera and effects, and never with art or quality:
+
+- the brief lists what is locked;
+- `render.lock` (every style's `render.py`) holds the finished video to full size, 11 samples or more and the best denoiser;
+- `reels_blender.keep_art` puts back any shared style file a Reel changed.
+
+Tests: `python -m unittest tests.test_camera`. Learning page > Camera and effects shows the results.
 
 ## Stage 6: connected to every Reel (done)
 
