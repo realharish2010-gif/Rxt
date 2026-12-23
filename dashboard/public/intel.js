@@ -379,16 +379,16 @@
     const rows = MEASURES.filter(([k]) => m[k] && typeof m[k].hit === "number" && typeof m[k].ordinary === "number");
     if (!rows.length) return "";
     const v = (x, u) => (typeof x === "number" ? `${num1(x)}${u}` : "–");
-    return `<div class="card"><div class="card-head"><h2>What hits do differently</h2><span class="muted small">measured from the picture itself, middle value of each group</span></div>
-      <div class="table-wrap"><table><thead><tr><th>Measured</th><th class="num">Hits</th><th class="num">Ordinary videos</th><th class="num">Our Reels</th></tr></thead>
+    return `<div class="card"><div class="card-head"><h2>What hits do differently</h2><span class="muted small">hits, ordinary videos and our own Reels, measured from the picture itself (middle value of each)</span></div>
+      <div class="table-wrap"><table><thead><tr><th>Measured</th><th class="num">Hits</th><th class="num">Ordinary</th><th class="num">Ours</th></tr></thead>
       <tbody>${rows.map(([k, l, u]) => `<tr><td>${esc(l)}</td><td class="num"><b>${v(m[k].hit, u)}</b></td><td class="num">${v(m[k].ordinary, u)}</td><td class="num">${v(m[k].ours, u)}</td></tr>`).join("")}</tbody></table></div></div>`;
   }
 
   function ideasCard(opps) {
-    return `<div class="card"><div class="card-head"><h2>Reel ideas</h2><span class="muted small">written by AI from the patterns below; predictions until tested on RXT</span></div>
+    return `<div class="card"><div class="card-head"><h2>Reel ideas</h2><span class="muted small">written by AI from the patterns above; predictions until tested on RXT</span></div>
         ${opps.length ? `<div class="opp-grid">${opps.map((o) => `<article class="opp">
           <div class="row"><span class="badge brand">${esc(o.score ?? "–")}/10</span><span class="badge info">${esc(o.stage || "")}</span>${o.local ? '<span class="badge brand">Tamil Nadu</span>' : ""}${patConf(o.confidence)}</div>
-          <h3>${esc(o.title || o.format)}</h3><p class="muted small">${esc(o.format)} · ${esc(o.why || "")}</p>
+          <h3>${esc(o.title || o.format)}</h3><p class="muted small">${esc([o.format, o.why].filter(Boolean).join(" · "))}</p>
           <p>${esc(o.adaptation || "")}</p>
           <h4>Three hooks</h4><ol>${(Array.isArray(o.hooks) ? o.hooks : []).map((h) => `<li>${esc(h)}</li>`).join("")}</ol>
           <details><summary class="small">Script, direction, caption</summary><ol class="small">${(Array.isArray(o.script) ? o.script : o.script ? [String(o.script)] : []).map((l) => `<li>${esc(l)}</li>`).join("")}</ol>
@@ -396,6 +396,20 @@
           <p class="small muted">Fits: ${(Array.isArray(o.fits_genres) ? o.fits_genres : []).map((g) => `<span class="chip">${esc(g)}</span>`).join(" ") || "any genre"} · window: ${esc(o.window || "")}</p>
           <details><summary class="small">Evidence (${(o.evidence || []).length})</summary>${evidence(o.evidence)}</details>
           ${A.canPost && A.canPost() ? `<div class="row" style="justify-content:flex-end"><button class="btn opp-make" type="button" data-id="${esc(o.id)}">Make this Reel</button></div>` : ""}</article>`).join("")}</div>` : '<p class="muted">No open ideas right now. New ones are written every 3 days.</p>'}</div>`;
+  }
+
+  // Viral trends found across the internet (intel/discover.py): the recognisable part, word for word
+  function viralCard(live) {
+    const list = Object.values((live || {}).trends || {}).filter((x) => x && x.status === "live").sort((p, q) => (q.score || 0) - (p.score || 0));
+    if (!list.length) return "";
+    const one = (x) => `<article class="opp"><div class="row"><span class="badge brand">${esc(x.score ?? "–")}/10</span>${stageBadge(x.stage)}<span class="small muted">${esc([(x.platforms || []).join(", "), (x.origin || {}).country].filter(Boolean).join(" · "))}</span></div>
+          <h3>${esc(x.name)}</h3>${x.hook ? `<p>“${esc(x.hook)}”</p>` : ""}${x.english ? `<p class="muted small">In English: ${esc(x.english)}</p>` : ""}
+          <p class="muted small">${esc(x.mechanism || x.why || "")}</p>
+          ${(x.adaptations || []).length ? `<details><summary class="small">How RXT could use it (${x.adaptations.length})</summary><ul class="small">${x.adaptations.map((a) => `<li><b>${esc(a.line || "")}</b> <span class="muted">${esc(cap(String(a.genre || "").replace(/-/g, " ")))}${a.unexpected ? ", unexpected mix" : ""}</span><br>${esc(a.story || "")}</li>`).join("")}</ul></details>` : ""}
+          <details><summary class="small">Evidence (${(x.evidence || []).length})</summary>${evidence((x.evidence || []).map((e) => ({ kind: "reported", date: e.date, claim: e.claim, source: e.title, url: e.url })))}</details></article>`;
+    return `<div class="card"><div class="card-head"><h2>Viral right now</h2><span class="muted small">hooks and memes from across the internet, checked ${esc(live.updated ? ago(live.updated) : "")}</span></div>
+      <div class="opp-grid">${list.slice(0, 6).map(one).join("")}</div>
+      ${list.length > 6 ? `<details style="margin-top:12px"><summary>Show ${list.length - 6} more</summary><div class="opp-grid" style="margin-top:12px">${list.slice(6).map(one).join("")}</div></details>` : ""}</div>`;
   }
 
   function patternDetail(p, all, mine) {
@@ -426,7 +440,7 @@
       ${freshWarn(d.freshness, ["trends", "opportunities"])}${(db.errors || []).length ? `<details class="small muted" style="margin-bottom:14px"><summary>${db.errors.length} note(s) from the last round</summary><ul>${db.errors.map((e) => `<li>${esc(e)}</li>`).join("")}</ul></details>` : ""}
       <div id="tr-body"></div>`);
     if (!pats.length) {
-      $("#tr-body").innerHTML = `<div class="card empty"><h2>No patterns yet</h2><p>The first round runs with the next intelligence job, then once a day.</p></div>${opps.length ? ideasCard(opps) : ""}`;
+      $("#tr-body").innerHTML = `<div class="card empty"><h2>No patterns yet</h2><p>The first round runs with the next intelligence job, then once a day.</p></div>${viralCard(d.live)}${opps.length ? ideasCard(opps) : ""}`;
     } else {
       $("#tr-body").innerHTML = `
       <div class="tiles">
@@ -439,12 +453,13 @@
         <div class="filters"><div class="seg pat-cats" id="tr-cats">${[["all", "All"], ...Object.entries(CATS)].map(([k, l]) => `<button type="button" data-v="${k}">${l}</button>`).join("")}</div></div>
         <div id="tr-list"></div></div>
       ${measuredCard(db.measured || {})}
+      ${viralCard(d.live)}
       ${ideasCard(opps)}
       <div class="card"><div class="card-head"><h2>Where the evidence comes from</h2><span class="muted small">videos studied per niche</span></div>
         <p>${Object.entries(db.coverage || {}).map(([k, n]) => `<span class="chip">${esc(k)} · ${n}</span>`).join(" ")}</p>
         <p class="muted small" style="margin:8px 0 0">Instagram gives the video file for some accounts only. For the others the bot sees the cover and caption, and those count as half. Every 3 weeks new accounts come in and the least useful ones leave; the ones you chose always stay.</p></div>
       ${used.length ? `<div class="card"><div class="card-head"><h2>Ideas RXT has used</h2></div><div class="table-wrap"><table><thead><tr><th>Idea</th><th>Used</th><th>Post</th></tr></thead><tbody>${used.map((o) => `<tr><td>${esc(o.format)}</td><td>${esc(fmtDate(o.used_at, false))}</td><td class="small">${esc(o.used_by || "")}</td></tr>`).join("")}</tbody></table></div></div>` : ""}`;
-      const SHOWN = 12;
+      const small = window.matchMedia("(max-width: 700px)").matches, SHOWN = small ? 6 : 12;
       const draw = () => {
         document.querySelectorAll("#tr-cats button").forEach((x) => { x.classList.toggle("on", x.dataset.v === ui.cat); x.setAttribute("aria-pressed", String(x.dataset.v === ui.cat)); });
         const rows = pats.filter((p) => (ui.cat === "all" || p.category === ui.cat) && (ui.stage === "all" || p.stage === ui.stage));
@@ -461,7 +476,7 @@
           document.querySelectorAll("#tr-list .fmt").forEach((x) => { x.classList.toggle("on", x.dataset.id === ui.open); x.setAttribute("aria-expanded", String(x.dataset.id === ui.open)); });
           const p = pats.find((x) => x.id === ui.open);
           $("#tr-fmt").innerHTML = p ? patternDetail(p, pats, results[p.id]) : "";
-          if (p) $("#tr-fmt").scrollIntoView({ behavior: "smooth", block: "nearest" });
+          if (p) $("#tr-fmt").scrollIntoView({ behavior: "smooth", block: small ? "start" : "nearest" });
         }; });
       };
       document.querySelectorAll("#tr-cats button").forEach((x) => { x.onclick = () => { ui.cat = x.dataset.v; ui.more = false; ui.open = null; draw(); }; });
