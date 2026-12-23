@@ -20,7 +20,7 @@ T = {"id": "study-i-made-up", "name": "A study I just made up", "element": "sent
      "evidence": [{"url": "https://example.com/a"}], "momentum": 7, "saturation": 3, "recognisable": 8, "makeable": 9, "brand": 8}
 SOUND = {"kind": "music", "title": "Night Drive", "artist": "Some Band", "bpm": 100, "role": "cut on the drop", "needed": False}
 STUDY = {"alive": True, "makeable": True, "safe": True, "hook": T["hook"], "beats": [{"from": 0, "to": 3, "seen": "a kitchen", "text": "People who ___"}],
-         "seconds": 8, "voice": "none", "sound": SOUND, "must_keep": ["the wording"], "vary": "the blank", "fills": ["nap"], "style": "cinematic-real", "sources": []}
+         "seconds": 8, "voice": "none", "sound": SOUND, "must_keep": ["the wording"], "vary": "the blank", "fills": ["nap"], "visual": {"medium": "phone video"}, "sources": []}
 
 
 def ready(answer=None, ok=True):
