@@ -1221,7 +1221,8 @@
     "topic_cluster": "credit",
     "objective": "educate"
    },
-   "tags_by": "gemini"
+   "tags_by": "gemini",
+   "by_hand": null
   },
   "18082291937765050": {
    "topic": "Red flag, green flag: a first date's money moves (checking prices, paying a date bill with grocery money, saying yes to a split)",
@@ -1358,8 +1359,7 @@
     "topic_cluster": "family and social money",
     "objective": "entertain"
    },
-   "tags_by": "gemini",
-   "by_hand": null
+   "tags_by": "gemini"
   },
   "18363263683170823": {
    "media_id": "18363263683170823",
@@ -1502,8 +1502,7 @@
     "topic_cluster": "spending habits",
     "objective": "educate"
    },
-   "tags_by": "gemini",
-   "by_hand": null
+   "tags_by": "gemini"
   },
   "17921816763470955": {
    "topic": "Starting early vs starting late: 10 early years of ₹3,000 a month beside 25 later years of the same ₹3,000 a month",
@@ -1643,8 +1642,7 @@
     "topic_cluster": "investing and compounding",
     "objective": "educate"
    },
-   "tags_by": "gemini",
-   "by_hand": null
+   "tags_by": "gemini"
   },
   "17963280165018177": {
    "media_id": "17963280165018177",
@@ -1800,7 +1798,8 @@
     "topic_cluster": "emergency fund",
     "objective": "entertain"
    },
-   "tags_by": "gemini"
+   "tags_by": "gemini",
+   "by_hand": null
   },
   "18459718135126641": {
    "topic": "Automating small savings habits and plain-language guidance",
@@ -1835,10 +1834,7 @@
     "topic_cluster": "saving",
     "objective": "educate"
    },
-   "tags_by": "gemini",
-   "by_hand": null,
-   "genre": null,
-   "style": null
+   "tags_by": "gemini"
   },
   "18029233541715423": {
    "topic": "A 2 AM shopping cart cooling off in the fridge",
@@ -1958,7 +1954,8 @@
     "topic_cluster": "spending habits",
     "objective": "entertain"
    },
-   "tags_by": "gemini"
+   "tags_by": "gemini",
+   "by_hand": null
   },
   "18123626627598390": {
    "topic": "Looking rich vs being rich: a broke man is mistaken for a donor for one night",
@@ -2092,7 +2089,8 @@
     "topic_cluster": "family and social money",
     "objective": "entertain"
    },
-   "tags_by": "gemini"
+   "tags_by": "gemini",
+   "by_hand": null
   },
   "18182106889452278": {
    "media_id": "18182106889452278",
@@ -2256,9 +2254,68 @@
     "topic_cluster": "spending habits",
     "objective": "educate"
    },
-   "tags_by": "gemini",
-   "by_hand": null
+   "tags_by": "gemini"
+  },
+  "18082481090744476": {
+   "topic": "dunking a biscuit in chai",
+   "hook": "People who never lose a biscuit",
+   "template": "reel",
+   "content_type": "worked example with numbers",
+   "angle": "educational",
+   "slot": "extra",
+   "post_time": "18:45",
+   "local_day": "2026-12-23",
+   "format": "reel",
+   "reel_genre": "viral-trend",
+   "reel_visual_style": "adaptive-cinematic",
+   "reel_engine": "blender",
+   "reel_director": "claude",
+   "reel_format": "Viral trend: according to a study I just made up",
+   "reel_length": "own",
+   "viral_trend": "according-to-a-study-i-just-made-up",
+   "viral_element": "sentence shape",
+   "viral_kept": true,
+   "run_id": "51341199319",
+   "forced": true,
+   "media_id": "18082481090744476",
+   "folder": "2026-12-23_131827",
+   "published_at": "2026-12-23T14:18:38+00:00",
+   "idea": "Never losing a biscuit in your chai makes you a born surgeon; mum dabs his forehead like an OT nurse.",
+   "set": "a warm Indian home dining corner at evening chai time: teal wall, window with iron grille, steel dabbas on a shelf",
+   "spine": "He has a biscuit deep in his chai, so he holds it like an operation, so mum dabs his forehead, but the biscuit is going soft, so he lifts it at the last second and it survives, so he gives the camera a surgeon's look.",
+   "on_screen": [
+    "in their chai are born surgeons",
+    "according to a study",
+    "I just made up"
+   ],
+   "caption": "Peer reviewed by my mum. Tag the surgeon in your house ☕\nFollow RXT for more.\n#accordingtoastudy #chai #chaibiscuit #relatable #desimemes",
+   "duration_s": 7.5,
+   "levers": {
+    "hook_type": "bold claim or hot take",
+    "structure": "pov scenario",
+    "cta_type": "share or tag a friend",
+    "topic_cluster": "about RXT",
+    "objective": "entertain"
+   },
+   "genre": "viral-trend",
+   "style": "adaptive-cinematic",
+   "music": "knockout",
+   "record": "full",
+   "target_audience": "RXT is a financial health clinic. It helps individuals build financial health through simple financial education and guidance: budgeting, saving, debt, credit, emergency funds, insurance basics, and making informed money decisions. The audience is everyday people who feel unsure about money and want",
+   "cta": "Follow RXT for more.",
+   "cta_from": "caption",
+   "permalink": "https://www.instagram.com/reel/DhS0xOdMyKQ/",
+   "posted_at": "2026-12-23T14:18:33+00:00",
+   "tag_answers": 1,
+   "tags": {
+    "hook_type": "relatable situation",
+    "structure": "mini story with a twist",
+    "cta_type": "share or tag a friend",
+    "topic_cluster": "family and social money",
+    "objective": "entertain"
+   },
+   "tags_by": "gemini"
   }
  },
- "updated": "2026-12-23T13:37:16+00:00"
+ "updated": "2026-12-23T14:40:04+00:00"
 }

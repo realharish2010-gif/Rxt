@@ -1,9 +1,9 @@
 {
  "schema": 1,
- "updated_at": "2026-12-23T13:37:16+00:00",
+ "updated_at": "2026-12-23T14:40:04+00:00",
  "reels": 0,
  "measured": 0,
- "other_reels": 4,
+ "other_reels": 5,
  "verdict": "Too early to say: 0 of 5 Viral Trend Reels measured.",
  "views_effect": null,
  "metrics": [
@@ -11,40 +11,40 @@
    "metric": "views",
    "label": "Views",
    "viral": null,
-   "others": 267.0,
+   "others": 192,
    "n": [
     0,
-    4
+    5
    ]
   },
   {
    "metric": "reach",
    "label": "Accounts reached",
    "viral": null,
-   "others": 225.0,
+   "others": 172,
    "n": [
     0,
-    4
+    5
    ]
   },
   {
    "metric": "hook_hold",
    "label": "Kept past 3 seconds",
    "viral": null,
-   "others": 0.567,
+   "others": 0.534,
    "n": [
     0,
-    4
+    5
    ]
   },
   {
    "metric": "watch_through",
    "label": "Share of the Reel watched",
    "viral": null,
-   "others": 0.3555,
+   "others": 0.339,
    "n": [
     0,
-    4
+    5
    ]
   },
   {
@@ -54,7 +54,7 @@
    "others": 0.0,
    "n": [
     0,
-    4
+    5
    ]
   },
   {
@@ -64,7 +64,7 @@
    "others": 0.0,
    "n": [
     0,
-    4
+    5
    ]
   }
  ],
@@ -81,5 +81,5 @@
   }
  },
  "made": [],
- "updated": "2026-12-23T13:37:16+00:00"
+ "updated": "2026-12-23T14:40:04+00:00"
 }
