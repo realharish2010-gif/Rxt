@@ -540,7 +540,7 @@
    ],
    "created": "2026-12-23T12:49:09+00:00",
    "local": false,
-   "status": "new",
+   "status": "expired",
    "score": 4.5,
    "stage": "watching",
    "confidence": "low",
@@ -594,7 +594,7 @@
    "format": "Lalala Pipipi",
    "viral_trend": "lalala-pipipi",
    "created": "2026-12-23T12:53:50+00:00",
-   "status": "new",
+   "status": "expired",
    "local": false,
    "score": 6.8,
    "stage": "accelerating",
@@ -928,10 +928,160 @@
    ],
    "shareability_note": "Tag someone whose month always has one surprise bill.",
    "label": "AI-written idea from patterns counted in real videos; predicted, not yet tested on RXT"
+  },
+  {
+   "id": "real-time-uncut-take-links-the-change-20261223",
+   "format_id": "real-time-uncut-take-links-the-change",
+   "format": "Real-time uncut take links the change",
+   "patterns": [
+    "real-time-uncut-take-links-the-change"
+   ],
+   "created": "2026-12-23T14:09:50+00:00",
+   "local": false,
+   "status": "new",
+   "score": 10,
+   "stage": "accelerating",
+   "confidence": "medium",
+   "why": "Feels genuine and immediate, so the change hits harder.",
+   "evidence": [
+    {
+     "kind": "watched",
+     "date": "2026-12-08T15:56:30+00:00",
+     "account": "zachking",
+     "niche": "magic and tricks",
+     "url": "https://www.instagram.com/reel/DgsXyxexfwo/",
+     "rel": 10.16,
+     "views": 13886770,
+     "note": "A small chain reaction keeps growing in scale, so viewers stay to see how big and destructive it gets."
+    },
+    {
+     "kind": "watched",
+     "date": "2026-12-14T17:31:47+00:00",
+     "account": "mrbeast",
+     "niche": "big spectacle",
+     "url": "https://www.instagram.com/reel/Dg7_lbrtqw7/",
+     "rel": 6.73,
+     "views": 64231882,
+     "note": "A frozen, open-mouthed stare hides its cause, so viewers wait to see it; the crowd reveal answers it."
+    },
+    {
+     "kind": "watched",
+     "date": "2026-12-20T15:15:05+00:00",
+     "account": "gopro",
+     "niche": "sport and adventure",
+     "url": "https://www.instagram.com/reel/DhLM_0iBGIf/",
+     "rel": 5.76,
+     "views": 4453790,
+     "note": "The viewer sits in the performer's seat, and a second, bigger challenge looms right after the first is survived."
+    },
+    {
+     "kind": "watched",
+     "date": "2026-12-19T13:00:04+00:00",
+     "account": "redbull",
+     "niche": "sport and adventure",
+     "url": "https://www.instagram.com/reel/DhIYwH4Bw5v/",
+     "rel": 3.29,
+     "views": 11646172,
+     "note": "The dizzying height promises a drop, and the long preparation keeps postponing it, so viewers wait to see it happen."
+    }
+   ],
+   "window": "midday (best so far for Reels, 1.06x typical, low confidence)",
+   "title": "The Little Snowball",
+   "adaptation": "One unbroken shot follows Buddy's tiny \"minimum due\" snowball from a sleepy mountaintop into a fast, growing roll, showing how leftover card debt can build.",
+   "hooks": [
+    "\"I'll just pay the minimum.\"",
+    "It was such a small snowball.",
+    "Buddy thought the bill was handled."
+   ],
+   "script": [
+    "Quiet snowy peak. Buddy sips cocoa beside a tiny snowball labelled \"Card bill\".",
+    "Buddy: \"Minimum paid. Done!\" He gives it a gentle pat.",
+    "The snowball starts to roll. Text: \"The minimum is only a small part of your bill.\"",
+    "It grows. Text: \"Interest, the extra cost of borrowing, is charged on unpaid money.\"",
+    "Buddy sprints beside it. Text: \"New spends on the card can make it bigger.\"",
+    "Buddy plants a signpost marked \"Pay in full\". The snowball slows and stops.",
+    "Text: \"Can't pay it all? Pay as much above the minimum as you can, and pause new card spends.\"",
+    "Buddy, buried to the chin: \"Checking my statement. Now.\""
+   ],
+   "direction": "One continuous camera move: still close-up, slow drift, then a fast downhill chase. No cuts. Soft cocoa-warm light against blue snow. Original music speeds up with the roll, then stops.",
+   "caption": "Paying the minimum keeps your account from being marked as missed, if paid on time. It does not clear your bill. Interest can still apply to the rest. Today's step: open your card statement and find the \"total due\" and \"minimum due\".",
+   "cta": "Send this to someone who thinks \"minimum paid\" means \"all paid\".",
+   "fits_genres": [
+    "plot-twist",
+    "relatable-skit"
+   ],
+   "shareability_note": "A common misunderstanding, shown as one funny, fast chase.",
+   "label": "AI-written idea from patterns counted in real videos; predicted, not yet tested on RXT"
+  },
+  {
+   "id": "trivial-act-staged-as-epic-drama-20261223",
+   "format_id": "trivial-act-staged-as-epic-drama",
+   "format": "Trivial act staged as epic drama",
+   "patterns": [
+    "trivial-act-staged-as-epic-drama"
+   ],
+   "created": "2026-12-23T14:09:50+00:00",
+   "local": false,
+   "status": "new",
+   "score": 4.7,
+   "stage": "watching",
+   "confidence": "low",
+   "why": "The mismatch between stakes and staging is funny.",
+   "evidence": [
+    {
+     "kind": "watched",
+     "date": "2026-12-10T10:21:38+00:00",
+     "account": "zachking",
+     "niche": "magic and tricks",
+     "url": "https://www.instagram.com/reel/Dgw7LLTNfj8/",
+     "rel": 50.75,
+     "views": 69384183,
+     "note": "The creative contrast between extreme cave exploration and everyday living room furniture.",
+     "opening_words": "I'll find the remote"
+    },
+    {
+     "kind": "watched",
+     "date": "2026-11-25T21:16:06+00:00",
+     "account": "duolingo",
+     "niche": "brands",
+     "url": "https://www.instagram.com/reel/DgLeP2ch2Op/",
+     "rel": 14.3,
+     "views": 7509408,
+     "note": "A mundane lesson phrase is staged like a showdown, so viewers stay to see how far the drama goes.",
+     "opening_words": "You should order a drink before asking questions"
+    }
+   ],
+   "window": "midday (best so far for Reels, 1.06x typical, low confidence)",
+   "title": "High Noon at Midnight",
+   "adaptation": "Closing a shopping app becomes a solemn western duel between Buddy and a smooth-talking cart, teaching the 24-hour pause before unplanned purchases.",
+   "hooks": [
+    "One thumb. One cart. One choice.",
+    "It's 11:58 PM. The cart is waiting.",
+    "Nobody has ever closed an app this bravely."
+   ],
+   "script": [
+    "A bedsheet desert under phone light. Buddy faces a shopping cart in a tiny cowboy hat.",
+    "Cart: \"You need this banana-shaped lamp.\"",
+    "Buddy, squinting: \"I didn't need it five minutes ago.\"",
+    "Extreme close-ups: Buddy's eyes. The \"Buy\" button. A rolling lint ball.",
+    "Text: \"Unplanned buy? Wait 24 hours.\"",
+    "Slow motion: Buddy draws... and taps \"Close app\". The cart gasps.",
+    "Text: \"Tomorrow, ask: Do I need it? Is it in my budget? What will I give up for it?\"",
+    "Next morning. Buddy: \"What lamp?\""
+   ],
+   "direction": "Play it completely straight: wide standoff framing, long silences, slow-motion thumb, dusty orange grade inside a dark bedroom. Original whistle-and-drum score. Hard cut to plain, bright morning.",
+   "caption": "Not every want needs an answer tonight. Try this: put unplanned buys on a \"wait list\" for 24 hours. Then check your budget and decide with a fresh mind. Buying it later is fine if it fits your plan.",
+   "cta": "What is sitting in your cart right now? Tell us in the comments.",
+   "fits_genres": [
+    "relatable-skit",
+    "trailer-parody"
+   ],
+   "shareability_note": "Everyone knows a midnight cart. Easy to tag that friend.",
+   "label": "AI-written idea from patterns counted in real videos; predicted, not yet tested on RXT"
   }
  ],
  "generated_for": "2026-12-22T14:08:56+00:00",
- "updated": "2026-12-23T12:57:45+00:00",
- "ideas_tried_at": "2026-12-23T12:57:35+00:00",
- "generated_at": "2026-12-23T12:57:45+00:00"
+ "updated": "2026-12-23T14:09:50+00:00",
+ "ideas_tried_at": "2026-12-23T14:09:34+00:00",
+ "generated_at": "2026-12-23T14:09:50+00:00"
 }
