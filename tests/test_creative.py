@@ -131,8 +131,6 @@ class WatchTest(Base):
 
     def test_only_flash_lite_watches_and_a_used_up_day_is_not_asked_again(self):
         from types import SimpleNamespace as N
-
-        from google import genai
         asked, day_over = [], "429 RESOURCE_EXHAUSTED {'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier'}"
 
         def answer(model, contents, config):
@@ -144,7 +142,8 @@ class WatchTest(Base):
             return N(text='{"subject": "s", "notes": []}')
         names = ["gemini-3.8-flash", "gemini-3.5-flash-lite", "gemini-3.8-flash-lite", "gemini-3.8-flash-lite-tts", "gemini-3.5-flash"]
         client = N(models=N(list=lambda: [N(name="models/" + n) for n in names], generate_content=answer))
-        with mock.patch.object(genai, "Client", lambda **k: client), mock.patch.dict(os.environ, {"GEMINI_API_KEY": "x"}), \
+        genai = mock.MagicMock(Client=lambda **k: client)  # Google's library is not installed where the tests run
+        with mock.patch.dict(sys.modules, {"google": N(genai=genai), "google.genai": genai}), mock.patch.dict(os.environ, {"GEMINI_API_KEY": "x"}), \
                 mock.patch.object(watch.time, "sleep"), mock.patch.object(watch, "_MODELS", []), mock.patch.dict(watch._FAILS, clear=True), \
                 mock.patch.object(watch, "_NEXT", [0.0]):
             for _ in range(2):
