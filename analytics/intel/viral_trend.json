@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated_at": "2026-12-23T16:39:15+00:00",
+ "updated_at": "2026-12-23T19:09:03+00:00",
  "reels": 1,
  "measured": 0,
  "other_reels": 5,
@@ -70,9 +70,9 @@
  ],
  "follows": {
   "viral": {
-   "days": 0,
-   "gained": 0,
-   "per_1k_reach": null
+   "days": 1,
+   "gained": 2,
+   "per_1k_reach": 1.1
   },
   "others": {
    "days": 3,
@@ -91,5 +91,5 @@
    "score": null
   }
  ],
- "updated": "2026-12-23T16:39:15+00:00"
+ "updated": "2026-12-23T19:09:03+00:00"
 }

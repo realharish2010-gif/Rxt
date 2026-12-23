@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated_at": "2026-12-23T16:39:15+00:00",
+ "updated_at": "2026-12-23T19:09:03+00:00",
  "counts": {
   "reel": 28,
   "feed": 4
@@ -3129,7 +3129,7 @@
    "id": "audience_fit",
    "name": "Content attracting the wrong audience",
    "status": "unavailable",
-   "note": "Instagram shares audience demographics only from 100 followers (now 314)"
+   "note": "Instagram shares audience demographics only from 100 followers (now 316)"
   }
  ],
  "findings": [],
@@ -3188,6 +3188,22 @@
    "accounts_engaged": 17,
    "complete": true,
    "at": "2026-12-22T19:27:51+00:00"
+  },
+  {
+   "day": "2026-12-23",
+   "followers": 316,
+   "media_count": 508,
+   "reach": 1842,
+   "reach_follower": 35,
+   "reach_non_follower": 1811,
+   "views": 2350,
+   "views_follower": 115,
+   "views_non_follower": 2235,
+   "total_interactions": 35,
+   "profile_links_taps": 0,
+   "accounts_engaged": 28,
+   "complete": true,
+   "at": "2026-12-23T19:09:03+00:00"
   }
  ],
  "availability": {
@@ -3218,5 +3234,5 @@
    "audience demographics (under 100 followers)"
   ]
  },
- "updated": "2026-12-23T16:39:15+00:00"
+ "updated": "2026-12-23T19:09:03+00:00"
 }
