@@ -55,7 +55,7 @@
   "reels": {
     "style": "claude3d",
     "illustrative_returns": true,
-    "claude_weekly_budget_usd": 50,
+    "claude_weekly_budget_usd": 70,
     "enabled": true,
     "per_day": 1,
     "slots": ["evening"],
