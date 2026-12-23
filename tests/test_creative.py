@@ -216,6 +216,31 @@ class PatternsTest(Base):
         self.assertEqual(set(known), {"known-one", "other", "ending-shown-first"})  # a twin joined, a named creator refused
         self.assertEqual(patterns.videos()[0]["patterns"], ["known-one"])
 
+    def test_only_videos_watched_the_same_way_are_compared(self):
+        vids = ([video(f"f{i}", "hit", ["x"], f"a{i}", "n", 3, seen="frames") for i in range(9)] + [video(f"h{i}", "hit", [], f"b{i}", "n", 3) for i in range(8)]
+                + [video(f"o{i}", "ordinary", ["x"] if i < 3 else [], f"b{i}", "n", 3) for i in range(8)])
+        x = patterns.rebuild({"x": pat("x")}, vids, NOW)["patterns"][0]
+        self.assertEqual(x["hits"], 9)
+        self.assertLess(x["lift"], 1)  # the frames' longer notes don't make it look like a hit technique
+
+    def test_narrow_patterns_are_joined_and_old_names_still_count(self):
+        known = {f"p{i}": pat(f"p{i}", "attention" if i < 30 else "visual") for i in range(40)}
+        known["p1"].update(merged=["p-older"], reported=[{"url": "https://a", "date": NOW.isoformat()}])
+        vids = [video(i, "hit", [f"p{i}"], f"a{i}", "n", 3) for i in range(40)]
+        self.assertTrue(patterns.too_fine(known, vids))
+        self.assertFalse(patterns.too_fine(known, vids + vids))
+        group = lambda name, *ids, **k: {"category": "attention", "members": list(ids), "name": name, "mechanic": "m", "why": "w", "how_to": "h",
+                                         "any_subject": ["a", "b", "c"], **k}
+        answer = {"groups": [group("Something unexplained comes first", "p0", "p1", "p2", "p35", "nope"), group("Too late", "p2", "p3"),
+                             group("The a7 opening", "p4", "p5"), group("Alone", "p6"), "junk"]}
+        self.assertTrue(patterns.tidy(known, vids, lambda *a: answer))
+        i = "something-unexplained-comes-first"
+        self.assertEqual([v["patterns"] for v in vids[:6]], [[i], [i], [i], ["p3"], ["p4"], ["p5"]])
+        self.assertEqual((len(known), known[i]["merged"], len(known[i]["reported"])), (38, ["p-older", "p0", "p1", "p2"], 1))
+        self.assertEqual(patterns.current(known)["p-older"], i)
+        self.assertFalse(patterns.tidy(known, vids, mock.Mock(side_effect=RuntimeError("busy"))))
+        self.assertEqual(len(known), 38)
+
     def test_a_failed_answer_keeps_the_notes(self):
         v = [{**video("v1", "hit", [], "a", "n", 3), "notes": [{"category": "visual", "what": "w"}]}]
         self.assertFalse(patterns.name(v, {}, mock.Mock(side_effect=RuntimeError("busy"))))

@@ -33,9 +33,10 @@ AXES = ("place", "story", "camera", "look")
 def used_by_post():
     """{media id: [pattern ids]}: what was seen when our Reel was watched (watch.py), else what its director declared."""
     known = patterns.load()
+    now = patterns.current(known)
     out = {k: r["patterns"] for k, r in store.load(content.FILE).get("posts", {}).items() if isinstance(r.get("patterns"), list)}
     out.update({v["id"]: v["patterns"] for v in patterns.videos() if v.get("group") == "ours" and v.get("patterns")})
-    return {k: [p for p in ids if known.get(p, {}).get("category") in CATEGORIES] for k, ids in out.items()}
+    return {k: [p for p in dict.fromkeys(now.get(p, p) for p in ids) if known.get(p, {}).get("category") in CATEGORIES] for k, ids in out.items()}
 
 
 GOALS = {"attention": "hold", "storytelling": "watch", "psychology": "shares", "format": "watch"}
@@ -69,7 +70,8 @@ def results(analysis=None):
 
 def choose(history=(), k=2, rng=random):
     """[pattern] for the next Reel, or [] while the database has nothing worth using."""
-    done, reels = store.load(RESULTS), [h for h in history if h.get("format") == "reel"]
+    now = patterns.current(patterns.load())
+    done, reels = store.load(RESULTS), [{**h, "patterns": [now.get(p, p) for p in h.get("patterns") or []]} for h in history if h.get("format") == "reel"]
     resting = {p for h in reels[-REST:] for p in h.get("patterns") or []}
     pool = [p for p in patterns.load().values() if p.get("category") in CATEGORIES and p["stage"] not in ("declining", "saturated")
             and p["id"] not in resting and (p.get("hits") or 0) >= 2 and (p.get("lift") is None or p["lift"] >= 1)

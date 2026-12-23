@@ -177,6 +177,9 @@ def refresh(force=False):
     # merge() may have changed older videos on disk: keep its version of those, and ours of the new ones
     fresh = {v["id"]: v for v in vids if v["id"] in {n["id"] for n in waiting}}
     vids = [fresh.get(v["id"], v) for v in patterns.videos()]
+    if patterns.too_fine(known, vids) and _ago(p.get("tidied_at")) >= 24 * patterns.TIDY_DAYS:
+        p["tidied_at"] = store.iso()
+        patterns.tidy(known, vids, ask)
     store.save(patterns.VIDEOS, {"videos": vids})
     db = patterns.rebuild(known, vids)
     if new:
