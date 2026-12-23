@@ -2093,7 +2093,29 @@
     "objective": "entertain"
    },
    "tags_by": "gemini"
+  },
+  "18182106889452278": {
+   "media_id": "18182106889452278",
+   "source": "instagram app",
+   "record": "partial",
+   "format": "reel",
+   "caption": "We spend most of our lives working to earn money. But have we ever stopped to think about what we're earning it for?\n\nIs it to:\n❤️ Spend quality time with family?\n✈️ Travel and explore new places?\n📚 Learn something new?\n🌱 Enjoy experiences that make life meaningful?\n\nMoney is important. But the time, freedom and experiences it helps us create are equally valuable.\n\nDon't let earning money become the only purpose of life. Make sure your financial decisions support the life you want to live.\n\nDon't Just Earn Money. Make Time for Life.\n\nGet your FREE Financial Health Check-up with RxT.\n\n🌐 www.RxT.app\n📲 WhatsApp: 99623 40067\n\n#FinancialWellness #WorkLifeBalance #MoneyAndLife #FinancialPlanning #LifeGoals #FinancialHealth #RxT",
+   "cta": "🌱 Enjoy experiences that make life meaningful?",
+   "cta_from": "caption",
+   "hook": "We spend most of our lives working to earn money. But have we ever stopped to think about what we're earning it for?",
+   "hook_from": "caption",
+   "permalink": "https://www.instagram.com/reel/DhSeIdJFDsQ/",
+   "posted_at": "2026-12-23T11:00:45+00:00",
+   "tag_answers": 1,
+   "tags": {
+    "hook_type": "question",
+    "structure": "explainer",
+    "cta_type": "none",
+    "topic_cluster": "spending habits",
+    "objective": "promote RXT"
+   },
+   "tags_by": "gemini"
   }
  },
- "updated": "2026-12-23T10:39:39+00:00"
+ "updated": "2026-12-23T11:41:17+00:00"
 }
