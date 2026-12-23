@@ -125,12 +125,13 @@ def scene_env(folder):
             "PYTHONDONTWRITEBYTECODE": "1"}
 
 
-def run_scene(folder, args, timeout=None, quiet=False):
-    """Runs folder/scene.py with Blender's Python and `args` after `--`. Returns its output."""
+def run_scene(folder, args, timeout=None, quiet=False, final=False):
+    """Runs folder/scene.py with Blender's Python and `args` after `--`. Returns its output.
+    final: these are frames of the finished video, so render.lock holds them to the style's quality."""
     folder = pathlib.Path(folder).resolve()
     py = ensure_blender()
     cmd = [py, str(folder / "scene.py"), "--", *[str(a) for a in args]]
-    p = subprocess.Popen(cmd, cwd=folder, env=scene_env(folder), stdout=subprocess.PIPE,
+    p = subprocess.Popen(cmd, cwd=folder, env={**scene_env(folder), **({"RXT_FINAL": "1"} if final else {})}, stdout=subprocess.PIPE,
                          stderr=subprocess.STDOUT, text=True, bufsize=1)
     _ACTIVE.add(p)
     try:
@@ -249,7 +250,7 @@ def frames(scene, start, end, outdir, done=None):
     w = threading.Thread(target=watch, daemon=True)
     w.start()
     try:
-        run_scene(scene.parent, ["--start", start + 1, "--end", end, "--out", raw], quiet=True)
+        run_scene(scene.parent, ["--start", start + 1, "--end", end, "--out", raw], quiet=True, final=True)
     finally:
         stop.set()
         w.join()
@@ -443,6 +444,19 @@ def recent_sets(style_ids, n=8, skip=None):
     return out
 
 
+def keep_art(paths=("reel_styles", "reel_helpers", "reel3d")):
+    """Harish (2026-12-23): a Reel may change its camera and effects, never the art. The shared style files
+    belong to every Reel, so on the bot's own machine any change a Reel made to them is undone."""
+    if not os.environ.get("GITHUB_ACTIONS"):
+        return []  # someone may be working on a style here
+    changed = subprocess.run(["git", "diff", "--name-only", "--", *paths], cwd=ROOT, capture_output=True, text=True).stdout.split("\n")
+    changed = [c for c in changed if c and "/samples/" not in c]
+    if changed:
+        print("::warning::the Reel changed shared style files; put back: " + ", ".join(changed[:8]))
+        subprocess.run(["git", "checkout", "--", *changed], cwd=ROOT, check=False)
+    return changed
+
+
 def direct(outdir, chosen, history, remake=None, feedback="", model="", minutes=None, resume=False):
     """Claude Code (with `model`) writes outdir/meta.json + scene.py in the chosen style, previewing
     and fixing it itself. resume = an earlier try's files are there: finish those. Returns meta or None."""
@@ -472,7 +486,8 @@ Make visuals look better.
    `python reels_blender.py voice {rel}` to hear how long each spoken line takes, and time the on-screen text to it.
 3. Read reel_styles/PIPELINE.md (how the scene must work), then the style skill {styles.rel(style['skill'])} and the
    files it points to in {styles.rel(style['dir'])}/. The style decides the look only; the cinematography helper
-   decides how it is directed and filmed: plan the opening, the retention map, the places and shots ("film" in
+   decides how it is directed and filmed, and the brief's CAMERA AND EFFECTS part says what is yours to choose, what has
+   worked and this Reel's camera test (the art and the render quality never change): plan the opening, the retention map, the places and shots ("film" in
    meta.json), then build {rel}/scene.py with film.Director (a striking but clear first second, about 4 genuinely
    different places, a varied shot list with a re-hook in the middle). `python reels_blender.py shots {rel}`
    shows the film check; fix every FAIL. The film helper adds the opening hook (3 hits in ~2.5 s); put the
@@ -516,6 +531,7 @@ Do not render the full video and do not change any file outside {rel}/."""
             claude_limit.note(res.get("result"))
     except Exception:
         print((r.stdout or "")[-1500:], (r.stderr or "")[-1500:])
+    keep_art()
     if not (outdir / "scene.py").exists() or not (outdir / "meta.json").exists():
         print("::warning::Claude did not finish the Blender scene")
         return None

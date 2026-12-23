@@ -23,8 +23,10 @@ fast and the same on every machine.
   instead of copying meshes.
 - Fog, rain, smoke and other volumes are the slowest things to render. Fake depth with depth of
   field, lighting and colour instead.
-- If over budget, in order: motion blur off, fewer samples, lower resolution (never below
-  720x1280). Change it for the whole Reel, never per machine.
+- If over budget, make the scene cheaper, never the picture worse: remove what no shot sees, then glass,
+  volumes and extra lamps, then subdivision. The finished video always renders at the style's own quality
+  (`render.lock`: full size, at least 11 samples, the best denoiser), so lowering those only slows it down
+  later. A `--fast` switch for your own previews is fine.
 
 ## Stable and identical on every machine
 - Everything is a function of the frame number: keyframes, drivers or `frame_change_pre`

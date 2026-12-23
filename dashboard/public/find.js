@@ -7,7 +7,7 @@
   const { esc, cap, plural } = A;
   const PAGES = {
     overview: "today calendar draft publish switches home", new: "make create post carousel reel", queue: "upload our own reel photo schedule", slots: "plan times formats a day", genres: "reel prompts stories", music: "tracks songs beats",
-    styles: "looks visual skills helpers", posts: "published slides captions numbers", analytics: "views reach shares growth", learning: "what the bot learned tests", trends: "instagram formats ideas opportunities", runs: "github actions steps bot", alerts: "problems failures token", reports: "weekly recap what works", audit: "activity log who did what",
+    styles: "looks visual skills helpers", posts: "published slides captions numbers", analytics: "views reach shares growth", learning: "what the bot learned tests", trends: "creative patterns instagram ideas opportunities hooks", runs: "github actions steps bot", alerts: "problems failures token", reports: "weekly recap what works", audit: "activity log who did what",
   };
   const actions = () => [
     A.canPost() && ["Make a Reel", "#/new?format=reel", "New post, set to a Reel", "reel create"],

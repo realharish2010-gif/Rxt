@@ -35,30 +35,49 @@ Needs: `IG_TOKEN` with `instagram_manage_insights` and `IG_USER_ID` (already set
 | `learning/decisions.jsonl` | Every strategy change with evidence (post ids), estimate, range, confidence, check-back date; check-backs 14 days later on the Reels made since ("held" / "did not hold"). |
 | `reports/learning-<date>.md` | Weekly (Mondays) and whenever the strategy changes. `python -m intel report` writes one now. |
 
-## Stage 5: Instagram trend intelligence (done)
+## Stage 5: creative pattern engine (rebuilt 2026-12-23)
 
-`trends_ig.py`, every 3 days (inside the 4-hourly job; `python -m intel trends` forces it):
-viral-format Reels of 18 public accounts across niches (Business Discovery; hits = 1.8x their
-own account's usual likes+comments), grouped into named formats by Gemini; Instagram trend
-write-ups found by a web-grounded Gemini search (sources kept); news, holidays, politics and
-broad trends filtered out. Each format: structure, why it works, hook pattern, evidence (observed
-/ reported, dated, linked), lifecycle stage with history, 10 factor scores marked observed or
-predicted, confidence. The best formats not used in the last 14 days become opportunities
-(3 hooks, script, direction, caption, CTA, fitting genres, window). Accounts are in
-config `intel.trend_accounts` (default list in the code). Hashtag search stays off: Meta's
-Public Content Access feature is required and this app does not have it.
+Learns HOW successful short videos work, in any niche, instead of listing popular formats. One round a day
+inside the intelligence job (`python -m intel trends` forces one, `python -m intel due` says if one is due):
+
+| Step | File | What it does |
+|---|---|---|
+| Panel | `panel.py` -> `panel.json` | About 90 very popular public accounts (1 million followers or more, checked on every read) in 25 unrelated niches plus Tamil Nadu ones, read in turns: 16 a round, a quarter of them trend starters, the rest one niche after the other. Business Discovery gives views, likes, comments, caption and cover for all of them, and the video file for about half (not when downloads are off or the sound is licensed). A hit did 2x its own account's usual views, with likes to match; an ordinary video comes from the same account. Reading stops at 55% of Instagram's hourly allowance. Every 3 weeks a web search brings new accounts of 2 million or more that started a trend, and the least useful leave (few hits, never first with a pattern others then used); the accounts Harish already had always stay. |
+| Watching | `watch.py` | Measures the picture (cuts, shot length, movement, light, colour) with ffmpeg and lets Gemini watch it with sound. The AI isn't told which videos were hits. Gemini busy: Claude looks at frames, at most 6 a round. No file: cover and caption only, counted as half. Files are deleted at once. Up to 3 of our own Reels a round are watched the same way. |
+| Patterns | `patterns.py` -> `videos.json`, `patterns.json` | AI sorts the notes into subject-free techniques in six categories (attention, storytelling, editing, visual, psychology, format). Everything else is counted: lift (share in hits / share in ordinary videos), stage by posting date (watching, emerging, accelerating, mainstream, saturated, declining), confidence (never above low from one niche), evidence with links and dates. Videos older than 120 days drop out. |
+| Ideas | `trends_ig.py` -> `trends/opportunities.json` | Every 3 days, the strongest patterns become ideas in RXT's voice (3 hooks, script, direction, caption, CTA, genres). |
+
+Config `intel`: `creative_accounts`, `creative_hits`, `creative_ordinary`, `creative_every_hours`,
+`trend_hit_at`, `trend_accounts` (more accounts, always kept), `trend_local_accounts`.
+`trends/formats.json` is the old format catalogue, kept for the record; nothing reads it.
+Tests: `python -m unittest tests.test_creative`.
+
+## Camera and effects (2026-12-23)
+
+`camera.py` -> `learning/camera.json`, after every analysis, no AI and no Instagram calls. Every Reel leaves a
+`film.json` (shots, moves, cuts, effects). Its choices are sorted into nine questions (opener, first framing, first
+cut, pace, main move, angles, cuts, hits, opening explosion) and compared on our own results: opening choices on
+viewers kept past 3 s, the rest on watch-through, all on views. `block()` goes into EVERY Reel's brief, remakes
+included: what worked, our habits to break, proven editing and camera patterns from other people's hits, and one
+camera test per Reel. The director is free with camera and effects, and never with art or quality:
+
+- the brief lists what is locked;
+- `render.lock` (every style's `render.py`) holds the finished video to full size, 11 samples or more and the best denoiser;
+- `reels_blender.keep_art` puts back any shared style file a Reel changed.
+
+Tests: `python -m unittest tests.test_camera`. Learning page > Camera and effects shows the results.
 
 ## Stage 6: connected to every Reel (done)
 
 `brief.py` adds one block to every Reel brief (all genres, all styles): account-wide and
-genre learning, one deliberate test, up to 2 fitting format opportunities, and the idea-scoring
+genre learning, one deliberate test, up to 2 fitting ideas from the pattern engine, and the idea-scoring
 step (3 concepts scored on 8 criteria, saved in meta.json as `idea_scores` and `levers`).
 The content database picks these up, marks the opportunity used, and analysis groups results by
 format used and test. Reels never get news or search trends (main.py, reels3d.py); carousels
 keep their news and general-trend types.
 
 ## Which AI (2026-12-13)
-Trend research (with Claude's own web search), format scoring and the Reel ideas run on **Claude**
+Sorting creative patterns, the web search for new accounts and the Reel ideas run on **Claude**
 (Claude Code headless, same `CLAUDE_CODE_OAUTH_TOKEN` as the Reels, model `intel.claude_model`,
 default sonnet), see `intel/ai.py`. Claude gets no file or shell access: an empty temp folder, web
 tools only for research, JSON answers checked by code. **Gemini is the backup** when Claude isn't

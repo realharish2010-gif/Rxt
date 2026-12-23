@@ -283,7 +283,7 @@
     posts: ["Every slide", "Every caption", "Every number"],
     analytics: ["Shares ×5", "Saves ×3", "Comments ×2", "Reach ×1", "Likes ×1"],
     learning: ["Leaning in", "Easing off", "Testing next"],
-    trends: ["Formats working now", "Read from Instagram", "Tried in small doses"],
+    trends: ["How hits work", "Any niche", "Watched, not guessed"],
     runs: ["Content calendar", "Health check", "Every step on GitHub"],
     alerts: ["Flagged by the bot", "Fixed by the team"],
     reports: ["The Monday recap", "What is working", "What to try next"],

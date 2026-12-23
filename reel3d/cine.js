@@ -268,6 +268,12 @@ export function director({handheld = .3, energy = 1, opener = 'rush', flash = .8
     },
   };
 
+  // what was filmed, for film.json: the bot learns from it which camera and effects help (intel/camera.py)
+  globalThis.RXT_FILM = () => ({style: 'web-3d-coin', duration: shots.length ? shots[shots.length - 1].t1 : 0,
+    shots: shots.map((s, i) => ({t0: s.t0, t1: s.t1, place: s.place, size: s.size, angle: s.angle, move: s.move, into: s.into,
+      open: i ? null : s.open || opener, note: s.note})),
+    fx: {hits: flashes.length, handheld, energy}});
+
   function subjectAt(x, height) {
     if (Array.isArray(x)) return {p: new THREE.Vector3(...x), h: height || 1, front: null};
     x.updateWorldMatrix(true, true);
