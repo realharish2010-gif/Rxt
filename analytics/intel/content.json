@@ -1221,8 +1221,7 @@
     "topic_cluster": "credit",
     "objective": "educate"
    },
-   "tags_by": "gemini",
-   "by_hand": null
+   "tags_by": "gemini"
   },
   "18082291937765050": {
    "topic": "Red flag, green flag: a first date's money moves (checking prices, paying a date bill with grocery money, saying yes to a split)",
@@ -1359,7 +1358,8 @@
     "topic_cluster": "family and social money",
     "objective": "entertain"
    },
-   "tags_by": "gemini"
+   "tags_by": "gemini",
+   "by_hand": null
   },
   "18363263683170823": {
    "media_id": "18363263683170823",
@@ -1502,7 +1502,8 @@
     "topic_cluster": "spending habits",
     "objective": "educate"
    },
-   "tags_by": "gemini"
+   "tags_by": "gemini",
+   "by_hand": null
   },
   "17921816763470955": {
    "topic": "Starting early vs starting late: 10 early years of ₹3,000 a month beside 25 later years of the same ₹3,000 a month",
@@ -1642,7 +1643,8 @@
     "topic_cluster": "investing and compounding",
     "objective": "educate"
    },
-   "tags_by": "gemini"
+   "tags_by": "gemini",
+   "by_hand": null
   },
   "17963280165018177": {
    "media_id": "17963280165018177",
@@ -1798,8 +1800,7 @@
     "topic_cluster": "emergency fund",
     "objective": "entertain"
    },
-   "tags_by": "gemini",
-   "by_hand": null
+   "tags_by": "gemini"
   },
   "18459718135126641": {
    "topic": "Automating small savings habits and plain-language guidance",
@@ -1834,7 +1835,10 @@
     "topic_cluster": "saving",
     "objective": "educate"
    },
-   "tags_by": "gemini"
+   "tags_by": "gemini",
+   "by_hand": null,
+   "genre": null,
+   "style": null
   },
   "18029233541715423": {
    "topic": "A 2 AM shopping cart cooling off in the fridge",
@@ -1954,9 +1958,142 @@
     "topic_cluster": "spending habits",
     "objective": "entertain"
    },
-   "tags_by": "gemini",
-   "by_hand": null
+   "tags_by": "gemini"
+  },
+  "18123626627598390": {
+   "topic": "Looking rich vs being rich: a broke man is mistaken for a donor for one night",
+   "hook": "He answered to the wrong name. Once.",
+   "template": "reel",
+   "content_type": "worked example with numbers",
+   "angle": "educational",
+   "slot": "midday",
+   "post_time": "13:00",
+   "local_day": "2026-12-23",
+   "format": "reel",
+   "reel_genre": "rich-for-a-night",
+   "reel_visual_style": "coin-city",
+   "reel_engine": "blender",
+   "reel_director": "claude",
+   "reel_format": "Rich for a night comedy of errors that ends on a confess-or-run debate",
+   "reel_length": "short",
+   "hook_mark": 68.0,
+   "ai_label": true,
+   "run_id": "51231956474",
+   "forced": false,
+   "media_id": "18123626627598390",
+   "folder": "2026-12-23_025253",
+   "published_at": "2026-12-23T09:50:52+00:00",
+   "idea": "A man with only his bus fare says 'haan' to 'Mr. Mehta?', gets a car, a dinner and a gala, is called to pledge for a school, and tells the truth; the quiet man with the water jug is the real Mehta.",
+   "set": "A rain-wet bus stop with a glass shelter across from neon shop fronts and a long black car with its door open; the car's cream leather back seat with city lights sliding past the windows; a plum-walled hotel suite with a window on the skyline, a clothed dinner table and a chandelier; a red-velvet charity gala hall with a neon heart, candle tables, a microphone and an open door to the wet night",
+   "spine": "A broke man waits in the rain for a bus, so when a warm car calls 'Mr. Mehta?' he says haan, so he gets a warm seat and a hot dinner with a kind man pouring his water, but Mehta is a donor, so the gala asks for his ₹3,00,000 school pledge, so he has to run or confess, but he wants to be honest, so he confesses and offers to teach on Saturdays, so the man with the water jug, the real Mehta, says he believes that pledge.",
+   "on_screen": [
+    "He answered to",
+    "the wrong name. Once.",
+    "Has: ₹40 bus fare",
+    "They see: a rich man",
+    "\"Mr. Mehta?\"",
+    "\"Haan!\"",
+    "A warm seat.",
+    "A hot dinner.",
+    "A kind water man.",
+    "\"Your school pledge,",
+    "₹3,00,000",
+    "Mr. Mehta?\"",
+    "Run?",
+    "keep the night",
+    "Confess?",
+    "lose it all",
+    "\"I'm not Mehta.",
+    "I can teach Saturdays.\"",
+    "\"That pledge I believe,\"",
+    "says the real Mehta."
+   ],
+   "voiceover": [
+    "He answered to the wrong name. Once.",
+    "Mister Mehta? Haan!",
+    "A warm seat.",
+    "A hot dinner.",
+    "A kind water man.",
+    "Your three lakh school pledge, Mister Mehta?",
+    "I'm not Mehta. I can teach Saturdays.",
+    "That pledge I believe, says the real Mehta."
+   ],
+   "cta": "\"That pledge I believe,\" says the real Mehta.",
+   "caption": "He is one word away from keeping the whole night. Would you confess, or run?\nSend this to the friend who says 'haan' before hearing the question.\nFollow RXT for better financial health\n#moneylessons #financialhealth #relatable #desifinance #rxt",
+   "duration_s": 16.0,
+   "idea_scores": [
+    {
+     "concept": "He answered to the wrong name. Once. A man waiting at a bus stop says haan to 'Mr. Mehta', rides to a dinner and a gala, is asked to pledge ₹3,00,000, confesses, and the real Mehta is the man pouring his water.",
+     "scores": {
+      "past_results": 6,
+      "audience_relevance": 8,
+      "trend_fit": 7,
+      "shareability": 8,
+      "save_value": 4,
+      "educational_value": 6,
+      "brand_fit": 8,
+      "growth_potential": 8
+     },
+     "total": 55,
+     "reason": "Skit with a choice to argue about, a fair twist planted on screen, and the looking-rich point with no lecture. Past results for this genre: no data; skit and question endings are among our better shapes."
+    },
+    {
+     "concept": "He answered to the wrong name. Once. A man takes the reserved seat at a wedding dinner as the groom's rich uncle and is asked to pay the band.",
+     "scores": {
+      "past_results": 6,
+      "audience_relevance": 8,
+      "trend_fit": 6,
+      "shareability": 7,
+      "save_value": 4,
+      "educational_value": 5,
+      "brand_fit": 7,
+      "growth_potential": 7
+     },
+     "total": 50,
+     "reason": "Very Indian and funny, but needs a crowd of characters and more places than 16 seconds holds. Past results: no data."
+    },
+    {
+     "concept": "He answered to the wrong name. Once. A broke man is taken to an art auction as a collector and wins a painting by scratching his nose.",
+     "scores": {
+      "past_results": 5,
+      "audience_relevance": 6,
+      "trend_fit": 6,
+      "shareability": 7,
+      "save_value": 3,
+      "educational_value": 4,
+      "brand_fit": 6,
+      "growth_potential": 6
+     },
+     "total": 43,
+     "reason": "Clear visual comedy, but auctions are far from our viewers' lives and the confession has less to argue about. Past results: no data."
+    }
+   ],
+   "levers": {
+    "hook_type": "story cold open",
+    "structure": "debate or opinion",
+    "cta_type": "question to comment",
+    "topic_cluster": "family and social money",
+    "objective": "entertain",
+    "test": "structure = debate or opinion: the corner puts 'Run? keep the night' beside 'Confess? lose it all' and the caption asks viewers to pick a side. The genre still needs a story, so the debate is the story's turning point rather than the whole Reel.",
+    "opportunity": null
+   },
+   "genre": "rich-for-a-night",
+   "style": "coin-city",
+   "music": "breathtaker",
+   "record": "full",
+   "target_audience": "RXT is a financial health clinic. It helps individuals build financial health through simple financial education and guidance: budgeting, saving, debt, credit, emergency funds, insurance basics, and making informed money decisions. The audience is everyday people who feel unsure about money and want",
+   "permalink": "https://www.instagram.com/reel/DhSWHpMp4ej/",
+   "posted_at": "2026-12-23T09:50:43+00:00",
+   "tag_answers": 1,
+   "tags": {
+    "hook_type": "story cold open",
+    "structure": "mini story with a twist",
+    "cta_type": "share or tag a friend",
+    "topic_cluster": "family and social money",
+    "objective": "entertain"
+   },
+   "tags_by": "gemini"
   }
  },
- "updated": "2026-12-23T09:38:45+00:00"
+ "updated": "2026-12-23T10:39:39+00:00"
 }
