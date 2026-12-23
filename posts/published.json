@@ -245,5 +245,31 @@
         "id": "1723090449420403"
       }
     }
+  },
+  {
+    "day": "2026-12-23",
+    "folder": "2026-12-23_103214",
+    "topic": "Red flag, green flag: a landlord's deposit habits at move-out (move-in photos, a listed deduction, the rest returned)",
+    "template": "reel",
+    "hook": "MY LANDLORD RETURNED WHAT?",
+    "content_type": "worked example with numbers",
+    "angle": "educational",
+    "slot": "evening",
+    "post_time": "21:00",
+    "local_day": "2026-12-23",
+    "format": "reel",
+    "reel_length": "long",
+    "hook_mark": 71.0,
+    "ai_label": true,
+    "reel_genre": "red-flag-green-flag",
+    "reel_visual_style": "retro-tv",
+    "reel_style_by": "genre",
+    "reel_engine": "blender",
+    "reel_director": "claude",
+    "reel_format": "Red flag, green flag myth vs fact round on a 90s TV show: a tenant's two landlord myths, each answered by a fact and a big red or green reveal",
+    "media_id": "18034406255871892",
+    "forced": true,
+    "run_id": "51309892497",
+    "at": "2026-12-23T12:28:57+00:00"
   }
 ]

@@ -27,10 +27,10 @@
     "topic_area": "testing (least tried)",
     "template": "testing (rotation)",
     "format": "chosen by hand",
-    "style": "Retro 90s TV · Realistic (the style set for this genre)",
+    "style": "Retro 90s TV \u00b7 Realistic (the style set for this genre)",
     "idea": "Claude invents a new Reel in the genre 'Red flag, green flag' (chosen on New post)"
   },
-  "caption": "Has Buddy found the rarest landlord ever, or does yours do this too? 🐦\nSend this to the flatmate who already says the deposit is gone.\n₹30,000 flat deposit, minus ₹900 for a broken window and ₹1,100 for Buddy's power bill: ₹28,000 back. A made-up example. What money red flag have you seen at move-out?\nFollow RXT for better financial health\n#RXT #FinancialHealth #RedFlagGreenFlag #RentDeposit #MoneyHabits\n\nEducational content only. This is not personalised financial advice.",
+  "caption": "Has Buddy found the rarest landlord ever, or does yours do this too? \ud83d\udc26\nSend this to the flatmate who already says the deposit is gone.\n\u20b930,000 flat deposit, minus \u20b9900 for a broken window and \u20b91,100 for Buddy's power bill: \u20b928,000 back. A made-up example. What money red flag have you seen at move-out?\nFollow RXT for better financial health\n#RXT #FinancialHealth #RedFlagGreenFlag #RentDeposit #MoneyHabits\n\nEducational content only. This is not personalised financial advice.",
   "cover_ms": 1400,
   "render": {
     "duration": 24.8,
@@ -49,5 +49,6 @@
     "model": "sonnet"
   },
   "run_id": "51309892497",
-  "posted": false
+  "posted": true,
+  "ai_label": true
 }
