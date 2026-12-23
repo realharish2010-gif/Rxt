@@ -9,7 +9,8 @@ How a pattern is judged, by arithmetic:
   lift        its share of the hits / its share of the ordinary videos of the same accounts. 2 = twice as common
               in hits. Around 1 = everybody does it, it makes no difference
   confidence  high needs 8 hits, 5 accounts, 4 niches and a lift that is above 1 even at the low end of its
-              range; medium 4 hits, 3 accounts, 3 niches. One niche alone never gets past low
+              range; medium 4 hits, 3 accounts, 3 niches and a lift of 1 or more. One niche alone never gets past
+              low, and nothing does before there are enough ordinary videos to compare with
   stage       from the days the videos were POSTED, as a share of what we watched from then:
               watching (too little to say), emerging, accelerating, mainstream, saturated (common in ordinary
               videos too, so it no longer helps), declining
@@ -218,7 +219,7 @@ def rebuild(known, vids, now=None):
         has = lambda vs: size([v for v in vs if p["id"] in v.get("patterns", [])])
         st = stage(has(recent), size(recent), has(before), size(before), len(niches), len(accounts), h, x, o / O if O else 0)
         conf = ("high" if h >= 8 and len(accounts) >= 5 and len(niches) >= 4 and (low or 0) > 1 else
-                "medium" if h >= 4 and len(accounts) >= 3 and len(niches) >= 3 and (x is None or x >= 1) else "low")
+                "medium" if h >= 4 and len(accounts) >= 3 and len(niches) >= 3 and (x or 0) >= 1 else "low")
         together = collections.Counter(q for v in hits + mine["ordinary"] for q in v["patterns"] if q != p["id"])
         days = sorted(v["posted"] for v in hits + mine["ordinary"]) or sorted(r["date"] for r in reported)
         history = p.get("stage_history", [])

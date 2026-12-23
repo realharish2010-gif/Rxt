@@ -6,8 +6,8 @@ Two parts, for other people's videos and for our own Reels alike:
              the video was a hit, so it can't explain success into an ordinary one.
 Gemini Flash-Lite does the watching (with sound, 500 videos a day free). The full Flash models get only 20
 questions a day, which carousels and tagging need, so they are never used here. When Gemini is busy, Claude looks
-at frames instead, for at most CLAUDE_MAX videos a round. A video whose file Instagram doesn't give is read from its cover and caption,
-and counts for less. No video is kept: the file is deleted as soon as it has been watched.
+at frames instead, for at most CLAUDE_MAX videos a round. A video whose file Instagram doesn't give is read from
+its cover and caption, and counts for less. No video is kept: the file is deleted as soon as it has been watched.
 """
 import concurrent.futures as cf
 import io
