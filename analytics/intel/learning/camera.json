@@ -296,7 +296,7 @@
      "estimate": 1.05,
      "range80": [
       0.96,
-      1.14
+      1.15
      ],
      "range95": [
       0.91,
@@ -319,7 +319,7 @@
       1.05
      ],
      "range95": [
-      0.84,
+      0.83,
       1.1
      ],
      "direction": "worse",
@@ -340,7 +340,7 @@
      ],
      "range95": [
       0.79,
-      1.07
+      1.08
      ],
      "direction": "worse",
      "confidence": "low",
@@ -359,7 +359,7 @@
      ],
      "range95": [
       0.91,
-      1.17
+      1.18
      ],
      "direction": "better",
      "confidence": "low",
@@ -400,7 +400,7 @@
     "opens wide on the place": {
      "n": 1,
      "weight": 1.0,
-     "raw": 1.01,
+     "raw": 1.02,
      "estimate": 1.0,
      "range80": [
       0.91,
@@ -456,7 +456,7 @@
      "estimate": 0.99,
      "range80": [
       0.9,
-      1.08
+      1.09
      ],
      "range95": [
       0.86,
@@ -473,7 +473,7 @@
      "n": 7,
      "weight": 6.5,
      "raw": 1.01,
-     "estimate": 1.01,
+     "estimate": 1.0,
      "range80": [
       0.94,
       1.07
@@ -502,7 +502,7 @@
      "raw": 1.0,
      "estimate": 1.0,
      "range80": [
-      0.94,
+      0.93,
       1.08
      ],
      "range95": [
@@ -566,14 +566,14 @@
      "n": 4,
      "weight": 4.0,
      "raw": 1.08,
-     "estimate": 1.04,
+     "estimate": 1.05,
      "range80": [
       0.97,
       1.13
      ],
      "range95": [
       0.93,
-      1.17
+      1.18
      ],
      "direction": "better",
      "confidence": "low",
@@ -638,11 +638,11 @@
      "estimate": 1.06,
      "range80": [
       0.98,
-      1.14
+      1.15
      ],
      "range95": [
       0.93,
-      1.19
+      1.2
      ],
      "direction": "better",
      "confidence": "low",
@@ -686,8 +686,8 @@
       1.58
      ],
      "range95": [
-      0.39,
-      2.11
+      0.4,
+      2.12
      ],
      "direction": "worse",
      "confidence": "low",
@@ -699,7 +699,7 @@
     "orbit": {
      "n": 1,
      "weight": 1.0,
-     "raw": 0.74,
+     "raw": 0.73,
      "estimate": 0.93,
      "range80": [
       0.5,
@@ -707,7 +707,7 @@
      ],
      "range95": [
       0.36,
-      2.37
+      2.36
      ],
      "direction": "worse",
      "confidence": "low",
@@ -816,11 +816,11 @@
      "estimate": 1.1,
      "range80": [
       0.6,
-      2.04
+      2.03
      ],
      "range95": [
       0.43,
-      2.82
+      2.81
      ],
      "direction": "better",
      "confidence": "low",
@@ -902,7 +902,7 @@
     "a third to half from low, high or top": {
      "n": 2,
      "weight": 2.0,
-     "raw": 1.86,
+     "raw": 1.85,
      "estimate": 1.28,
      "range80": [
       0.74,
@@ -1010,7 +1010,7 @@
  },
  "calls": [],
  "measured": 10,
- "updated": "2026-12-23T14:40:04+00:00",
+ "updated": "2026-12-23T15:38:57+00:00",
  "tried": {
   "cam_opener": {
    "snap": 3,

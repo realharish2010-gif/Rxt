@@ -1,9 +1,35 @@
 {
  "schema": 1,
  "version": "20261223",
- "reels_used": 39,
+ "reels_used": 40,
  "old_account_reels": 31,
- "levers": {},
+ "levers": {
+  "topic_cluster": {
+   "lean in": [
+    {
+     "option": "family and social money",
+     "goal": "watch",
+     "estimate": 1.15,
+     "n": 8,
+     "confidence": "medium",
+     "range80": [
+      1.04,
+      1.28
+     ],
+     "posts": [
+      "18124821218065305",
+      "17935801851162485",
+      "18159442831535249",
+      "18086366573342861",
+      "18124785923591526",
+      "18082291937765050",
+      "18123626627598390",
+      "18082481090744476"
+     ]
+    }
+   ]
+  }
+ },
  "tests": [
   {
    "lever": "hook_type",
@@ -152,5 +178,5 @@
   }
  ],
  "explore_share": 0.33,
- "updated": "2026-12-23T14:40:04+00:00"
+ "updated": "2026-12-23T15:38:57+00:00"
 }
