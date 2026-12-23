@@ -668,6 +668,9 @@ def brief(chosen, history, remake=None):
             lines.append(discover.prompt_block(chosen["viral"], won.get("trend"), (chosen.get("genre") or {}).get("id") in hooks.OWN_OPENING))
         except Exception as e:  # never cost a Reel its brief
             print(f"::warning::viral trend block unavailable: {e}")
+    if chosen.get("patterns") or chosen.get("concept"):  # story techniques and the checked concept (intel/recipe.py)
+        from intel import recipe
+        lines += [x for x in (recipe.prompt_block(chosen.get("patterns")), chosen.get("concept") and recipe.concept_block(chosen["concept"])) if x]
     if chosen.get("restyle"):  # the same Reel again in another visual style (Posts page)
         import reels_blender
         lines.append(reels_blender.restyle_block(chosen["restyle"]))

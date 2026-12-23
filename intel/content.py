@@ -21,7 +21,7 @@ FILE = "content.json"
 LOG_FIELDS = ("topic", "hook", "template", "content_type", "hook_style", "topic_area", "angle", "promo_angle",
               "slot", "post_time", "local_day", "format", "source", "reel_genre", "reel_visual_style",
               "reel_style_by", "reel_engine", "reel_director", "reel_format", "reel_idea", "sequel_of",
-              "follow_up_of", "genre_turn", "reel_length", "hook_mark", "viral_trend", "viral_element", "viral_kept", "spare", "ai_label",
+              "follow_up_of", "genre_turn", "reel_length", "hook_mark", "viral_trend", "viral_element", "viral_kept", "patterns", "spare", "ai_label",
               "restyle_of", "remake_of", "trial", "run_id", "forced")
 
 
@@ -66,6 +66,7 @@ def read_folder(folder, use_git=False):
         "set": meta.get("set"), "spine": meta.get("spine"), "hook": meta.get("hook"),
         "on_screen": meta.get("on_screen") if isinstance(meta.get("on_screen"), list) else None,
         "voiceover": [ln.get("say") for ln in voice.get("lines", []) if isinstance(ln, dict) and ln.get("say")] or None,
+        "camera": meta["camera"][:300] if isinstance(meta.get("camera"), str) else None,
         "cta": meta.get("cta"), "caption": meta.get("caption"),
         "duration_s": voice.get("duration") or timeline.get("duration"),
         # from the intelligence brief (intel/brief.py): the 3 scored concepts and the levers used
