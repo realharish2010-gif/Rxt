@@ -107,6 +107,7 @@ def refresh(force=False):
         return ideas()
     s, errors = settings(), []
     vids, known = patterns.prune(patterns.videos()), patterns.load()
+    big = 2 if not vids else 1  # the very first round is twice the size, so there is something to compare
     p["tried_at"] = store.iso()
     new, found = [], {}
     from . import collect
@@ -119,15 +120,15 @@ def refresh(force=False):
                 ours = our_reels(vids)
             except learning.GraphError as e:
                 errors.append(f"Our own Reels: {e}")
-            found, errs = panel.read(p, panel.choose(p, s["accounts"]))
+            found, errs = panel.read(p, panel.choose(p, s["accounts"] * big))
             errors += errs
         except learning.GraphError as e:
             errors.append(f"Instagram: {e}")
             if any(b in str(e).lower() for b in collect.BLOCKED):
                 collect.pause(str(e))  # the same 6-hour pause the collector uses, so posting is not affected
-        hits, ordinary = panel.pick(found, {v["id"] for v in vids}, s["hits"], s["ordinary"])
+        hits, ordinary = panel.pick(found, {v["id"] for v in vids}, s["hits"] * big, s["ordinary"] * big)
         try:
-            seen = watch.describe(hits + ordinary + ours)
+            seen = watch.describe(hits + ordinary + ours, minutes=14 + 6 * (big - 1))
         except Exception as e:
             errors.append(f"Watching: {e}")
             seen = {}

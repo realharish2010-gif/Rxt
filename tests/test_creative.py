@@ -209,7 +209,7 @@ class RoundTest(Base):
                                                                    "why": "w", "how_to": "h", "any_subject": ["a", "b", "c"]}}}
 
     def run_round(self, seen=None, force=False):
-        look = lambda ms: {m["id"]: {"subject": "s", "seen": "video", "notes": [{"category": "storytelling", "what": "w"}]} for m in ms}
+        look = lambda ms, minutes=0: {m["id"]: {"subject": "s", "seen": "video", "notes": [{"category": "storytelling", "what": "w"}]} for m in ms}
         with mock.patch.object(learning, "graph_get", self.graph), mock.patch.object(watch, "describe", seen or look), \
                 mock.patch.object(ai, "claude_json", self.ask), mock.patch.object(ai, "claude_ready", lambda: (True, None)), \
                 mock.patch.object(trends_ig, "opportunities"):
@@ -224,7 +224,7 @@ class RoundTest(Base):
         self.assertFalse(any("notes" in v for v in vids))
         self.assertEqual([p["id"] for p in db["patterns"]], ["ending-shown-first"])
         p = db["patterns"][0]
-        self.assertEqual((p["hits"], p["ordinary"], p["ours"], len(p["niches"])), (8, 5, 1, 8))
+        self.assertEqual((p["hits"], p["ordinary"], p["ours"], len(p["niches"])), (16, 10, 1, 16))  # the first round is twice the size
         self.assertIn("reported", {e["kind"] for e in p["evidence"]})
         self.assertIn("fresh.maker", store.load(panel.FILE)["accounts"])
         self.assertFalse(creative.due())
@@ -236,11 +236,11 @@ class RoundTest(Base):
         good, self.ask = self.ask, mock.Mock(side_effect=RuntimeError("busy"))
         with mock.patch.object(ai, "ask_json", side_effect=RuntimeError("busy")):
             self.run_round()
-        self.assertEqual(sum("notes" in v for v in patterns.videos()), 14)
+        self.assertEqual(sum("notes" in v for v in patterns.videos()), 27)
         self.ask = good
-        self.run_round(seen=lambda ms: {}, force=True)
+        self.run_round(seen=lambda ms, minutes=0: {}, force=True)
         self.assertEqual(sum("notes" in v for v in patterns.videos()), 0)
-        self.assertEqual(store.load(patterns.FILE)["patterns"][0]["hits"], 8)
+        self.assertEqual(store.load(patterns.FILE)["patterns"][0]["hits"], 16)
 
     def test_instagram_limiting_us_pauses_and_is_retried_in_hours(self):
         with mock.patch.object(self, "graph", side_effect=learning.GraphError({"message": "Application request limit reached", "code": 4})):
