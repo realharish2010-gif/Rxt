@@ -112,3 +112,10 @@ Recreates one live trend as it is, instead of using it as the way into a finance
 ranks the trends, `viral.study` looks at real examples just before the Reel is made, and `viral.brief` replaces the whole
 director's brief. `trend_sound.py` lets Instagram add the trend's own recording from its library while posting
 (`trend_sound.json`: has that ever worked here?). `viral_results.py` writes `viral_trend.json`: this genre next to all others.
+
+## Story techniques and the check that an idea is new (2026-12-23)
+
+`recipe.py`: two story techniques from `patterns.json` go into each Reel (not camera or effects, see `camera.py`), about
+3 in 10 Reels try one we have hardly used. Before directing starts, one Claude writes 3 concepts and another compares
+them with our last 12 Reels in place, story, camera and look; repeats are turned down (`variety.json`). How each
+technique did on our own Reels is in `pattern_results.json` and decides how often it is used.

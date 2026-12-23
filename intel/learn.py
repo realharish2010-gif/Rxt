@@ -297,6 +297,11 @@ def run(weekly=None):
     old = store.load(STRATEGY)
     new = build_strategy(b, analysis)
     changes = log_decisions(old, new, analysis)
+    try:  # how each story technique did for us (recipe.choose reads it for the next Reel)
+        from . import recipe
+        recipe.results(analysis)
+    except Exception as e:
+        print("::warning::Story technique results failed:", e)
     store.save(BELIEFS, b)
     store.save(STRATEGY, new)
     if weekly is None:

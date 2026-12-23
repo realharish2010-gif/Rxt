@@ -645,6 +645,14 @@ def make_reel(history, chosen, why, slot, post_time, local, opportunity=None, sp
         print("Viral trends offered:", ", ".join(t["id"] for t in offered) or "none live")
         # a recreated trend brings its own opening
         chosen["hook_contest"] = hooks.contest(genre, follow, opportunity, seen, offered) if reels.can_make() and not trend else None
+        if not trend:  # a recreated trend is told as it is (its own brief)
+            from intel import recipe
+            try:
+                chosen["patterns"] = recipe.choose(seen)
+            except Exception as e:
+                print(f"::warning::Could not choose story techniques ({e})")
+            if reels.can_make() and not (follow or sequel or opportunity):
+                chosen["concept"] = recipe.concept(chosen, chosen.get("patterns") or [], offered)
     else:
         remake = reels.pick_remake(history, posts)
         if remake and picked != "auto" and (remake.get("angle") or "educational") != picked:
@@ -756,6 +764,13 @@ def make_reel(history, chosen, why, slot, post_time, local, opportunity=None, sp
             print("::warning::This Reel was made without a viral trend")
         elif not tags.get("viral_kept"):
             print(f"::warning::The words of the trend {tags['viral_trend']!r} are not in the Reel's opening lines")
+    if chosen.get("patterns"):
+        try:
+            from intel import recipe
+            mp = outdir / "meta.json"
+            tags.update(recipe.used_in(json.loads(mp.read_text()) if mp.exists() else {}, chosen["patterns"]))
+        except Exception as e:
+            print(f"::warning::Could not read which story techniques the Reel used ({e})")
     if spare:
         tags["spare"] = True
     if chosen.get("opportunity"):
