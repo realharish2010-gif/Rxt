@@ -3,16 +3,16 @@ import json, os, statistics, time, datetime as dt, requests
 G = "https://graph.facebook.com/v21.0"
 import learning
 G = learning.GRAPH
-NEW = """adamw celestebarber gordongram nick.digiovanni albert_cancook ranveer.brar yourfoodlab devonrodriguezart 5.min.crafts
-pixar disneyanimation blender.official thedodo natgeo veritasium nasa kurz_gesagt unboxtherapy redbull f1 433 chennaiipl
-thebodycoach hudabeauty komalpandeyofficial beautifuldestinations lonelyplanet a24 studiobinder petermckinnon samkolder juliusdein
-hydraulicpresschannel archdigest ikea topgear supercarblondie playstation duolingo ted bbcearth humansofny humansofbombay ryanair
-zomato netflix_in lego gopro teamnaach doctor.mike vox""".split()
+NEW = """juniperfoxx tuckerbudzyn girlwithdogs laurakampf evanandkatelyn hankgreen physicsfun cleoabram markrober kevinbparry pes_film extraweg beeple_crap
+dudeperfect willsmith gymshark thefitnesschef_ wisdm nikkietutorials mikaylanogueira drewbinsky nasdaily karaandnate kylehanagami charlieputh jacobcollier
+epicgardening jordi.koalitic brandonwoelfel ninja corporatenatalie subwaytakes itsqcp owen.han joshuaweissman thatdudecancook chrisramsay52
+aiyyoshraddha yashrajmukhate funcho_official ashishchanchlani viraj_ghelani saloniagaur madangowri irfansview vjsiddhuvlogs
+historyphotographed astro_alexandra floriangadsby jonthepotter donalskehan natgeowild jamescharles thelabrantfam mostlysane beerbiceps""".split()
 F = "id,caption,media_type,media_product_type,like_count,comments_count,view_count,timestamp,permalink,media_url,thumbnail_url"
 sample = None
-for n in NEW + ["zachking", "khaby00", "filtercopy", "samosa_mookka"]:
+for n in NEW:
     r = requests.get(f"{G}/{os.environ['IG_USER_ID']}", params={"access_token": os.environ["IG_TOKEN"],
-        "fields": f"business_discovery.username({n}){{username,followers_count,media.limit(25){{{F}}}}}"}, timeout=40)
+        "fields": f"business_discovery.username({n}){{username,followers_count,media.limit(12){{{F}}}}}"}, timeout=40)
     use = {k: v for k, v in r.headers.items() if "usage" in k.lower()}
     d = r.json()
     if "error" in d:
@@ -32,10 +32,10 @@ for n in NEW + ["zachking", "khaby00", "filtercopy", "samosa_mookka"]:
             for e in ([j] if "call_count" in j else [y for z in j.values() for y in z]):
                 pct = max(pct, e.get("call_count", 0), e.get("total_cputime", 0), e.get("total_time", 0))
     except Exception as e: print("usage?", use)
-    if pct >= 50: print("STOP at usage", use); break
+    if pct >= 45: print("STOP at usage", use); break
     time.sleep(1)
 print("usage", use)
-if sample:
+if False:
     b = requests.get(sample["media_url"], timeout=60).content
     print("sample", sample["permalink"], len(b) / 1e6, "MB")
     open("/tmp/a.mp4", "wb").write(b)
