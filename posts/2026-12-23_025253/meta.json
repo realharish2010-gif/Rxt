@@ -1,0 +1,126 @@
+{
+ "topic": "Looking rich vs being rich: a broke man is mistaken for a donor for one night",
+ "format": "Rich for a night comedy of errors that ends on a confess-or-run debate",
+ "idea": "A man with only his bus fare says 'haan' to 'Mr. Mehta?', gets a car, a dinner and a gala, is called to pledge for a school, and tells the truth; the quiet man with the water jug is the real Mehta.",
+ "spine": "A broke man waits in the rain for a bus, so when a warm car calls 'Mr. Mehta?' he says haan, so he gets a warm seat and a hot dinner with a kind man pouring his water, but Mehta is a donor, so the gala asks for his ₹3,00,000 school pledge, so he has to run or confess, but he wants to be honest, so he confesses and offers to teach on Saturdays, so the man with the water jug, the real Mehta, says he believes that pledge.",
+ "hook": "He answered to the wrong name. Once.",
+ "hook_choice": "The chosen line, word for word. The story it came with fits the genre and rules; only the first place changed from a railway platform to a rain-wet bus stop, because a recent Reel already used a metro platform, and the gallery stop was cut to fit 16 seconds.",
+ "send_to": "The friend who says 'haan' before hearing the question, and then has to live with whatever they agreed to.",
+ "on_screen": [
+  "He answered to",
+  "the wrong name. Once.",
+  "Has: ₹40 bus fare",
+  "They see: a rich man",
+  "\"Mr. Mehta?\"",
+  "\"Haan!\"",
+  "A warm seat.",
+  "A hot dinner.",
+  "A kind water man.",
+  "\"Your school pledge,",
+  "₹3,00,000",
+  "Mr. Mehta?\"",
+  "Run?",
+  "keep the night",
+  "Confess?",
+  "lose it all",
+  "\"I'm not Mehta.",
+  "I can teach Saturdays.\"",
+  "\"That pledge I believe,\"",
+  "says the real Mehta."
+ ],
+ "cta": "\"That pledge I believe,\" says the real Mehta.",
+ "caption": "He is one word away from keeping the whole night. Would you confess, or run?\nSend this to the friend who says 'haan' before hearing the question.\nFollow RXT for better financial health\n#moneylessons #financialhealth #relatable #desifinance #rxt",
+ "set": "A rain-wet bus stop with a glass shelter across from neon shop fronts and a long black car with its door open; the car's cream leather back seat with city lights sliding past the windows; a plum-walled hotel suite with a window on the skyline, a clothed dinner table and a chandelier; a red-velvet charity gala hall with a neon heart, candle tables, a microphone and an open door to the wet night",
+ "levers": {
+  "hook_type": "story cold open",
+  "structure": "debate or opinion",
+  "cta_type": "question to comment",
+  "topic_cluster": "family and social money",
+  "objective": "entertain",
+  "test": "structure = debate or opinion: the corner puts 'Run? keep the night' beside 'Confess? lose it all' and the caption asks viewers to pick a side. The genre still needs a story, so the debate is the story's turning point rather than the whole Reel.",
+  "opportunity": null
+ },
+ "idea_scores": [
+  {
+   "concept": "He answered to the wrong name. Once. A man waiting at a bus stop says haan to 'Mr. Mehta', rides to a dinner and a gala, is asked to pledge ₹3,00,000, confesses, and the real Mehta is the man pouring his water.",
+   "scores": {"past_results": 6, "audience_relevance": 8, "trend_fit": 7, "shareability": 8, "save_value": 4, "educational_value": 6, "brand_fit": 8, "growth_potential": 8},
+   "total": 55,
+   "reason": "Skit with a choice to argue about, a fair twist planted on screen, and the looking-rich point with no lecture. Past results for this genre: no data; skit and question endings are among our better shapes."
+  },
+  {
+   "concept": "He answered to the wrong name. Once. A man takes the reserved seat at a wedding dinner as the groom's rich uncle and is asked to pay the band.",
+   "scores": {"past_results": 6, "audience_relevance": 8, "trend_fit": 6, "shareability": 7, "save_value": 4, "educational_value": 5, "brand_fit": 7, "growth_potential": 7},
+   "total": 50,
+   "reason": "Very Indian and funny, but needs a crowd of characters and more places than 16 seconds holds. Past results: no data."
+  },
+  {
+   "concept": "He answered to the wrong name. Once. A broke man is taken to an art auction as a collector and wins a painting by scratching his nose.",
+   "scores": {"past_results": 5, "audience_relevance": 6, "trend_fit": 6, "shareability": 7, "save_value": 3, "educational_value": 4, "brand_fit": 6, "growth_potential": 6},
+   "total": 43,
+   "reason": "Clear visual comedy, but auctions are far from our viewers' lives and the confession has less to argue about. Past results: no data."
+  }
+ ],
+ "film": {
+  "plan": {
+   "open": "Rain, neon, a long black car with its door glowing open, and a small cold coin who drops in front of it under the hook.",
+   "places": "Bus stop (cold, wet), car back seat (tan, warm), hotel suite (plum and teal, candle-lit), gala hall (red and gold, one spotlight).",
+   "energy": "Bang on frame 1, a rest in the warm seat and dinner, a whip into the gala as the re-hook, stillness on run-or-confess, a smash onto the real Mehta.",
+   "look": "First the open door; then his face in comfort; then the water jug; then the spotlight and the amount; last the man with the jug.",
+   "end": "A still close-up of the silver man with the jug: the owner of the wrong name."
+  },
+  "places": [
+   {"id": "bus", "what": "a rain-wet bus stop at night: glass shelter, bench, cardboard boxes, puddles, neon shop fronts across the road, a long black car with its rear door open"},
+   {"id": "car", "what": "the car's back seat: channel-stitched tan leather, wood trim, a little bar, amber roof strips, city lights sliding past three windows"},
+   {"id": "suite", "what": "a hotel suite: mauve walls, teal velvet curtains, a tall window on the skyline, a clothed round table with dinner and candles, a chandelier; the quiet man pours water"},
+   {"id": "gala", "what": "a charity gala hall: red velvet, gilt pilasters, a neon heart, chandeliers, candle-lit guest tables, a microphone, one spotlight, an open door to the wet night"}
+  ],
+  "shots": [
+   {"t": 0.0, "place": "bus", "shot": "low wide, snap opener, coin drops in before the open car door", "why": "hook: who, where, what is waiting"},
+   {"t": 2.25, "place": "bus", "shot": "medium, he says haan and walks to the door", "why": "the mix-up happens"},
+   {"t": 3.6, "place": "car", "shot": "push in; medium on the leather seat, he melts into it", "why": "the small thing he wanted"},
+   {"t": 5.6, "place": "suite", "shot": "full two-shot at the table, the jug pouring", "why": "treated better; plants the clue"},
+   {"t": 7.75, "place": "gala", "shot": "whip in; low wide, spotlight, crane down", "why": "re-hook: the bill arrives"},
+   {"t": 9.55, "place": "gala", "shot": "close on his face, slow dolly in", "why": "run or confess"},
+   {"t": 11.25, "place": "gala", "shot": "low medium, slow arc", "why": "he stands a little taller and tells the truth"},
+   {"t": 13.55, "place": "gala", "shot": "smash to a close-up of the silver man with the jug", "why": "the answer"}
+  ]
+ },
+ "timeline": {
+  "duration": 16.0,
+  "bpm": 104,
+  "music": {"track": "breathtaker"},
+  "cover": 1.8,
+  "events": [
+   {"t": 0.0, "kind": "boom"},
+   {"t": 0.5, "kind": "whoosh", "gain": 0.7},
+   {"t": 0.6, "kind": "impact"},
+   {"t": 1.5, "kind": "impact", "gain": 0.7},
+   {"t": 2.3, "kind": "ding", "gain": 0.6},
+   {"t": 2.9, "kind": "pop"},
+   {"t": 3.5, "kind": "whoosh"},
+   {"t": 4.25, "kind": "thunk", "gain": 0.4},
+   {"t": 5.5, "kind": "whoosh", "gain": 0.5},
+   {"t": 6.6, "kind": "clink", "gain": 0.6},
+   {"t": 7.65, "kind": "whoosh"},
+   {"t": 8.15, "kind": "impact"},
+   {"t": 9.55, "kind": "tick"},
+   {"t": 9.85, "kind": "tick"},
+   {"t": 10.65, "kind": "tick"},
+   {"t": 11.25, "kind": "thunk", "gain": 0.5},
+   {"t": 12.4, "kind": "riser", "len": 1.1, "gain": 0.6},
+   {"t": 13.5, "kind": "reveal"},
+   {"t": 13.55, "kind": "boom"},
+   {"t": 14.2, "kind": "ding", "gain": 0.7}
+  ],
+  "voice": [
+   {"t": 0.1, "say": "He answered to the wrong name. Once."},
+   {"t": 2.3, "say": "Mister Mehta? Haan!"},
+   {"t": 3.75, "say": "A warm seat."},
+   {"t": 5.5, "say": "A hot dinner."},
+   {"t": 6.4, "say": "A kind water man."},
+   {"t": 7.8, "say": "Your three lakh school pledge, Mister Mehta?"},
+   {"t": 11.1, "say": "I'm not Mehta. I can teach Saturdays."},
+   {"t": 13.48, "say": "That pledge I believe, says the real Mehta."}
+  ]
+ }
+}

@@ -1,0 +1,240 @@
+{
+ "style": "coin-city",
+ "duration": 16.0,
+ "places": {
+  "bus": {
+   "seconds": 3.6,
+   "objects": 199,
+   "build_s": 1.9
+  },
+  "car": {
+   "seconds": 2.0,
+   "objects": 260,
+   "build_s": 1.2
+  },
+  "suite": {
+   "seconds": 2.13,
+   "objects": 135,
+   "build_s": 5.5
+  },
+  "gala": {
+   "seconds": 8.27,
+   "objects": 207,
+   "build_s": 3.9
+  }
+ },
+ "shots": [
+  {
+   "t0": 0.0,
+   "t1": 2.25,
+   "place": "bus",
+   "size": "wide",
+   "angle": "low",
+   "move": "dolly_in",
+   "into": "cut",
+   "open": "snap",
+   "lens": 32,
+   "fstop": 8.9,
+   "note": "hook: a broke man in the rain and a waiting car"
+  },
+  {
+   "t0": 2.25,
+   "t1": 3.6,
+   "place": "bus",
+   "size": "medium",
+   "angle": "eye",
+   "move": "arc_left",
+   "into": "cut",
+   "open": null,
+   "lens": 36,
+   "fstop": 6.2,
+   "note": "he says haan and heads for the door"
+  },
+  {
+   "t0": 3.6,
+   "t1": 5.6,
+   "place": "car",
+   "size": "medium",
+   "angle": "eye",
+   "move": "dolly_in",
+   "into": "push",
+   "open": null,
+   "lens": 26,
+   "fstop": 6.2,
+   "note": "the warm seat he wanted"
+  },
+  {
+   "t0": 5.6,
+   "t1": 7.75,
+   "place": "suite",
+   "size": "full",
+   "angle": "eye",
+   "move": "dolly_in",
+   "into": "whip_right",
+   "open": null,
+   "lens": 26.5,
+   "fstop": 7.8,
+   "note": "dinner, and the man pouring water (the clue)"
+  },
+  {
+   "t0": 7.75,
+   "t1": 9.55,
+   "place": "gala",
+   "size": "wide",
+   "angle": "low",
+   "move": "crane_down",
+   "into": "whip_left",
+   "open": null,
+   "lens": 30,
+   "fstop": 8.9,
+   "note": "the whole hall turns to him"
+  },
+  {
+   "t0": 9.55,
+   "t1": 11.25,
+   "place": "gala",
+   "size": "close",
+   "angle": "eye",
+   "move": "dolly_in",
+   "into": "cut",
+   "open": null,
+   "lens": 38,
+   "fstop": 4.4,
+   "note": "run (the open door) or confess"
+  },
+  {
+   "t0": 11.25,
+   "t1": 13.55,
+   "place": "gala",
+   "size": "medium",
+   "angle": "low",
+   "move": "arc_right",
+   "into": "cut",
+   "open": null,
+   "lens": 36,
+   "fstop": 6.2,
+   "note": "he tells the truth"
+  },
+  {
+   "t0": 13.55,
+   "t1": 16.0,
+   "place": "gala",
+   "size": "close",
+   "angle": "eye",
+   "move": "dolly_in",
+   "into": "smash",
+   "open": null,
+   "lens": 40,
+   "fstop": 4.4,
+   "note": "the real Mehta, the jug still in his hand"
+  }
+ ],
+ "hook": [
+  0.0,
+  0.6,
+  1.5
+ ],
+ "set": [
+  {
+   "t0": 0.0,
+   "place": "bus",
+   "size": "wide",
+   "score": 0.67,
+   "dressed": 0.39,
+   "textured": 0.56,
+   "bare": 0.05,
+   "void": 0.0,
+   "layers": 2,
+   "subject_hidden": 0.0
+  },
+  {
+   "t0": 2.25,
+   "place": "bus",
+   "size": "medium",
+   "score": 0.67,
+   "dressed": 0.41,
+   "textured": 0.52,
+   "bare": 0.07,
+   "void": 0.0,
+   "layers": 2,
+   "subject_hidden": 0.05
+  },
+  {
+   "t0": 3.6,
+   "place": "car",
+   "size": "medium",
+   "score": 0.84,
+   "dressed": 0.71,
+   "textured": 0.25,
+   "bare": 0.0,
+   "void": 0.04,
+   "layers": 2,
+   "subject_hidden": 0.0
+  },
+  {
+   "t0": 5.6,
+   "place": "suite",
+   "size": "full",
+   "score": 0.79,
+   "dressed": 0.63,
+   "textured": 0.32,
+   "bare": 0.05,
+   "void": 0.0,
+   "layers": 2,
+   "subject_hidden": 0.0
+  },
+  {
+   "t0": 7.75,
+   "place": "gala",
+   "size": "wide",
+   "score": 0.75,
+   "dressed": 0.49,
+   "textured": 0.51,
+   "bare": 0.0,
+   "void": 0.0,
+   "layers": 2,
+   "subject_hidden": 0.0
+  },
+  {
+   "t0": 9.55,
+   "place": "gala",
+   "size": "close",
+   "score": 0.72,
+   "dressed": 0.44,
+   "textured": 0.56,
+   "bare": 0.0,
+   "void": 0.0,
+   "layers": 2,
+   "subject_hidden": 0.0
+  },
+  {
+   "t0": 11.25,
+   "place": "gala",
+   "size": "medium",
+   "score": 0.82,
+   "dressed": 0.65,
+   "textured": 0.35,
+   "bare": 0.0,
+   "void": 0.0,
+   "layers": 2,
+   "subject_hidden": 0.0
+  },
+  {
+   "t0": 13.55,
+   "place": "gala",
+   "size": "close",
+   "score": 0.87,
+   "dressed": 0.75,
+   "textured": 0.25,
+   "bare": 0.0,
+   "void": 0.0,
+   "layers": 2,
+   "subject_hidden": 0.0
+  }
+ ],
+ "check": "PASS",
+ "problems": [],
+ "notes": [
+  "the last shot is not in the first place: a loop ending (last shot matching the first) helps rewatches"
+ ]
+}

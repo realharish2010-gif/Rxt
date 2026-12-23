@@ -1480,5 +1480,26 @@
     "reel_format": "Relatable flatmate skit: interrogation, evidence, the rule, then the flatmate gives in",
     "slot": "extra",
     "post_time": "22:18"
+  },
+  {
+    "day": "2026-12-23",
+    "topic": "Looking rich vs being rich: a broke man is mistaken for a donor for one night",
+    "template": "reel",
+    "content_type": "worked example with numbers",
+    "hook_style": null,
+    "topic_area": null,
+    "angle": "educational",
+    "format": "reel",
+    "hook": "He answered to the wrong name. Once.",
+    "local_day": "2026-12-23",
+    "reel_genre": "rich-for-a-night",
+    "reel_length": "short",
+    "hook_mark": 68.0,
+    "reel_visual_style": "coin-city",
+    "reel_engine": "blender",
+    "reel_director": "claude",
+    "reel_format": "Rich for a night comedy of errors that ends on a confess-or-run debate",
+    "slot": "midday",
+    "post_time": "13:00"
   }
 ]

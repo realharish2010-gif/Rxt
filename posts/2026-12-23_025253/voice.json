@@ -1,0 +1,55 @@
+{
+ "voice": "en-US-AndrewMultilingualNeural",
+ "duration": 16.0,
+ "lines": [
+  {
+   "t": 0.1,
+   "say": "He answered to the wrong name. Once.",
+   "seconds": 1.99,
+   "ends": 2.09
+  },
+  {
+   "t": 2.3,
+   "say": "Mister Mehta? Haan!",
+   "seconds": 1.22,
+   "ends": 3.52
+  },
+  {
+   "t": 3.75,
+   "say": "A warm seat.",
+   "seconds": 0.72,
+   "ends": 4.47
+  },
+  {
+   "t": 5.5,
+   "say": "A hot dinner.",
+   "seconds": 0.74,
+   "ends": 6.24
+  },
+  {
+   "t": 6.4,
+   "say": "A kind water man.",
+   "seconds": 0.93,
+   "ends": 7.33
+  },
+  {
+   "t": 7.8,
+   "say": "Your three lakh school pledge, Mister Mehta?",
+   "seconds": 2.61,
+   "ends": 10.41
+  },
+  {
+   "t": 11.1,
+   "say": "I'm not Mehta. I can teach Saturdays.",
+   "seconds": 2.16,
+   "ends": 13.26
+  },
+  {
+   "t": 13.48,
+   "say": "That pledge I believe, says the real Mehta.",
+   "seconds": 2.41,
+   "ends": 15.89,
+   "problem": "runs 0.01 s into the end of the Reel (fits after a small speed-up)"
+  }
+ ]
+}

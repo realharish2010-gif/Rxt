@@ -1,58 +1,52 @@
 {
-  "day": "2026-12-22",
-  "folder": "2026-12-22_164931",
-  "topic": "A 2 AM shopping cart cooling off in the fridge",
+  "day": "2026-12-23",
+  "folder": "2026-12-23_025253",
+  "topic": "Looking rich vs being rich: a broke man is mistaken for a donor for one night",
   "template": "reel",
   "content_type": "worked example with numbers",
   "hook_style": null,
   "topic_area": null,
   "angle": "educational",
   "format": "reel",
-  "hook": "Bhaiya, why is your phone in fridge?",
-  "local_day": "2026-12-22",
-  "reel_genre": "relatable-skit",
+  "hook": "He answered to the wrong name. Once.",
+  "local_day": "2026-12-23",
+  "reel_genre": "rich-for-a-night",
   "reel_length": "short",
-  "hook_mark": 71.0,
-  "reel_visual_style": "inked-cutout",
+  "hook_mark": 68.0,
+  "reel_visual_style": "coin-city",
   "reel_engine": "blender",
   "reel_director": "claude",
-  "reel_format": "Relatable flatmate skit: interrogation, evidence, the rule, then the flatmate gives in",
-  "slot": "extra",
-  "post_time": "22:18",
+  "reel_format": "Rich for a night comedy of errors that ends on a confess-or-run debate",
+  "slot": "midday",
+  "post_time": "13:00",
   "plan_reasons": {
-    "angle": "every type hit its daily cap (educational, promotional already used enough today)",
+    "angle": "educational until there is data on the other types",
     "content_type": "testing (least tried)",
     "hook_style": "testing (least tried)",
     "topic_area": "testing (least tried)",
     "template": "testing (rotation)",
     "format": "chosen by hand",
-    "style": "Inked Cutout Diorama \u00b7 Realistic (chosen on New post)",
-    "idea": "Claude invents a new Reel in the genre 'Relatable skit' (chosen on New post)"
+    "style": "3D Coin City · Realistic (chosen on New post)",
+    "idea": "Claude invents a new Reel in the genre 'Rich for a night' (chosen on New post)"
   },
-  "caption": "What would your flatmate say if they found your phone in the fridge? \ud83d\udcf1\u2744\ufe0f\nSend this to the one who shops at 2 AM.\nSave it for your next late-night cart: give it till morning.\nFollow RXT for better financial health\n#MoneyHabits #FlatmateLife #SmartSpending #RelatableReels\n\nEducational content only. This is not personalised financial advice.",
-  "cover_ms": 1600,
+  "caption": "He is one word away from keeping the whole night. Would you confess, or run?\nSend this to the friend who says 'haan' before hearing the question.\nFollow RXT for better financial health\n#moneylessons #financialhealth #relatable #desifinance #rxt\n\nEducational content only. This is not personalised financial advice.",
+  "cover_ms": 1800,
   "render": {
     "duration": 16.0,
-    "music": "Blessed (blessed, claude, from 1:24.9) + voice (6 lines)",
-    "cover_ms": 1600,
-    "seed": 741917041,
-    "events": 17,
+    "music": "Breathtaker (breathtaker, claude, from 0:18.5) + voice (8 lines)",
+    "cover_ms": 1800,
+    "seed": 442005443,
+    "events": 20,
     "engine": "blender",
-    "style": "inked-cutout",
+    "style": "coin-city",
     "director": "claude",
     "model": "sonnet"
   },
   "quality": {
     "director": "claude",
-    "format": "Relatable flatmate skit: interrogation, evidence, the rule, then the flatmate gives in",
+    "format": "Rich for a night comedy of errors that ends on a confess-or-run debate",
     "model": "sonnet"
   },
-  "run_id": "51114136668",
-  "posted": true,
-  "ai_label": true,
-  "crossposts": {
-    "facebook": {
-      "id": "1186802180464138"
-    }
-  }
+  "run_id": "51231956474",
+  "posted": false
 }
