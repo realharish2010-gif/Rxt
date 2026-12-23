@@ -1696,6 +1696,7 @@ ol.calls { list-style: decimal; padding-left: 18px; }
 .pat-grid .fmt { align-content: start; } .pat-grid .fmt b { font-size: 14.5px; }
 .pat-cats { flex-wrap: wrap; max-width: 100%; }
 .fmt:hover, .fmt.on { border-color: var(--accent); background: var(--accent-soft); }
+#tr-fmt { scroll-margin-top: 90px; }
 .fmt-detail { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line); display: grid; gap: 6px; font-size: 13px; }
 .fmt-detail p { margin: 0; }
 .bar-fill.pred { background: repeating-linear-gradient(135deg, var(--gold-line) 0 4px, transparent 4px 7px); }

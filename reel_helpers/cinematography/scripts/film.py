@@ -211,6 +211,7 @@ class Director:
         self.trend = bool(personality.pop("trend", False))  # a recreated trend (Viral Trend genre): its own cuts and shots
         self.p.update(personality)
         self.flashes = []
+        self.extra_hits = 0          # D.flash and D.punch calls, for film.json
         self.hook_at = [] if self.trend else None  # a trend opens the way it opens: no bang, drop-in or coins
         self.hook_drop = True
         self.places, self.shots, self.fx = {}, [], []
@@ -283,10 +284,20 @@ class Director:
         The opener's landing and smash cuts get one already; add one for the big reveal or the payoff
         beat, at most two or three a Reel. strength 0.5 is a glint, 1 a full hit."""
         self.flashes.append((self.frame(t), strength))
+        self.extra_hits += 1
 
     def punch(self, t, strength=1.0):
         """A short camera kick on an impact (a landing, the big reveal). Decays in ~8 frames."""
         self.kicks = getattr(self, "kicks", []) + [(self.frame(t), strength)]
+        self.extra_hits += 1
+
+    def _effects(self):
+        """The effects of this Reel, for film.json: intel/camera.py learns from them which ones help."""
+        sid = self.style.removesuffix("-cartoon")
+        normal = [v for v in HOOK.get(sid, HOOK["default"])[:3]]
+        used = [v / n for v, n in zip(self.p["hook"][:3], normal) if n]
+        return {"hook": 0.0 if self.hook_at == [] else round(sum(used) / len(used), 2) if used else 0.0,
+                "hits": self.extra_hits, "handheld": self.p.get("handheld"), "energy": self.p.get("energy")}
 
     def cam_at(self, t):
         """World position of the filming camera at time t (after finish())."""
@@ -1305,6 +1316,7 @@ class Director:
                            "move": s.move, "into": s.into, "open": s.open, "lens": s.lens_used, "fstop": s.fstop_used,
                            "note": s.note} for s in shots],
                 "hook": [round((h - 1) / FPS, 2) for h in getattr(self, "hook_frames", [])],
+                "fx": self._effects(),
                 "set": getattr(self, "set_report", []),
                 "check": "PASS" if not problems else "FAIL", "problems": problems, "notes": notes}
         try:

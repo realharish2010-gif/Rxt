@@ -6,7 +6,7 @@ niche, instead of chasing what is popular. One round a day, inside the intellige
   3. sort what was seen into the pattern database and count everything again (patterns.py)
   4. every 3 weeks a web search brings new accounts in, the least useful ones leave, and what creators and
      Instagram themselves say is changing is kept as evidence
-  5. every 3 days, turn patterns into Reel ideas (mix.py once it exists, else trends_ig.py)
+  5. every 3 days, turn patterns into Reel ideas (trends_ig.py)
 
 Costs a round: ~17 Instagram calls, ~15 Gemini calls (free) and 1-2 small Claude calls, plus at most
 watch.CLAUDE_MAX more when Gemini is busy. Every step may fail on its own without losing the others.
@@ -58,16 +58,17 @@ WEB = """Search the web for how short videos on Instagram are CHANGING right now
 telling, cutting, filming and ending a video that work across subjects, and what Instagram itself (@creators, its blog,
 Adam Mosseri) says makes people watch to the end, share and rewatch. Not trending topics, songs, memes, holidays,
 news or named challenges: the technique underneath them.
-Also find 12 public Instagram creators or brands (business or creator accounts, worldwide, Indian ones included)
-whose Reels are known for original creative craft and often do far better than usual: 2 for each of these thin
-niches: {thin}; the rest from 3 niches missing from this list: {have}. Only accounts whose exact handle you saw on a page.
+Also find 12 very popular public Instagram creators or brands (business or creator accounts, at least 2 million
+followers there, worldwide, Indian ones included) that START trends: in the last 6 months one of their own videos
+became a format, opening or joke that many others copied. Up to 2 for each of these thin niches: {thin}; the rest
+from anywhere. Not ones we have: {have}. Only accounts whose exact handle and size you saw on a page.
 Return ONLY JSON: {{"changes": [{{"category": "attention|storytelling|editing|visual|psychology|format",
 "what": "<the technique, free of any subject, max 20 words>", "claim": "<what the source says, max 25 words>",
 "source_title": "<page title>", "source_url": "<https address>"}}]  (max 8),
-"accounts": [{{"handle": "...", "niche": "<1-3 words>"}}]}}"""
+"accounts": [{{"handle": "...", "niche": "<1-3 words>", "starter": <true if you saw proof that others copied it>}}]}}"""
 
 
-def web(p, errors):
+def web(p, errors, vids=()):
     """New accounts for the panel, and what people say is changing: returned as pseudo-videos whose notes
     get named like the rest."""
     from . import ai
@@ -75,10 +76,9 @@ def web(p, errors):
     if not ok:
         errors.append(f"Web research waits: {why}")
         return []
-    niches = sorted({r["niche"] for r in p["accounts"].values()})
-    got = ai.claude_json(WEB.format(thin=", ".join(panel.thin(p)), have=", ".join(niches)), "creative-web", web=True,
+    got = ai.claude_json(WEB.format(thin=", ".join(panel.thin(p)), have=", ".join(sorted(p["accounts"]))), "creative-web", web=True,
                          check=lambda d: isinstance(d, dict) and isinstance(d.get("changes"), list))
-    new, left = panel.swap(p, got.get("accounts") if isinstance(got.get("accounts"), list) else [])
+    new, left = panel.swap(p, got.get("accounts") if isinstance(got.get("accounts"), list) else [], vids)
     print(f"Panel: {len(new)} new accounts, {len(left)} left")
     out = []
     for i, x in enumerate(got["changes"][:8]):
@@ -144,7 +144,7 @@ def refresh(force=False):
     if panel.swap_due(p) and _ago(p.get("web_tried_at")) >= 24:
         p["web_tried_at"] = store.iso()
         try:
-            pages = web(p, errors)
+            pages = web(p, errors, vids)
         except Exception as e:
             errors.append(f"Web research: {e}")
     vids += new
@@ -174,10 +174,5 @@ def refresh(force=False):
 
 def ideas(force=False):
     from . import trends_ig
-    try:
-        from . import mix  # combines patterns, checks variety, learns from our own results
-    except ImportError:
-        if force or trends_ig.ideas_due(store.load(trends_ig.OPPS)):
-            trends_ig.opportunities()
-        return
-    mix.refresh(force)
+    if force or trends_ig.ideas_due(store.load(trends_ig.OPPS)):
+        trends_ig.opportunities()

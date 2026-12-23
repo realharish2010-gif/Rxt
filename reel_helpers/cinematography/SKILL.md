@@ -15,6 +15,12 @@ The style skill still decides the look: its materials, light, grade, characters 
 skill sits on top of every style. It adapts to the style (see "Per style" below) rather than
 making styles look alike.
 
+**Camera and effects are yours, art and quality are not** (Harish, 2026-12-23). The brief's CAMERA AND EFFECTS
+part tells you what worked on our own Reels, what we keep repeating and this Reel's one camera test. Everything
+below is the craft and the defaults: a different opener, pace, move or effect that suits this story better is
+welcome. Never change a style's look, light, colours, materials, characters or render settings to get an effect.
+What you film is read back from `film.json` and compared with the views, so do the test for real.
+
 **The genre "Viral Trend" is different** (Harish, 2026-12-23): it recreates a live internet trend as it is, and its
 brief wins over everything below, the opening bang, the number of places and the shot rhythm included: use
 `film.Director(..., trend=True)`, which films the trend's own shots with real hard cuts and no added opening.

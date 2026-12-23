@@ -54,7 +54,8 @@ class PanelTest(Base):
     def test_niches_take_turns_and_harish_accounts_stay(self):
         p = panel.load()
         first = panel.choose(p, 16)
-        self.assertEqual(len({p["accounts"][a]["niche"] for a in first}), 16)
+        self.assertTrue(set(first[:4]) <= set(panel.STARTERS))  # a quarter for those who start trends
+        self.assertGreaterEqual(len({p["accounts"][a]["niche"] for a in first}), 12)
         for a in first:
             p["accounts"][a]["last_read"] = store.iso()
         self.assertFalse(set(first) & set(panel.choose(p, 16)))
@@ -90,11 +91,23 @@ class PanelTest(Base):
     def test_reading_stops_before_the_allowance_posting_needs(self):
         def graph(path, **p):
             learning.USAGE["pct"] = 60
-            return {"business_discovery": {"media": {"data": [media(i, 100) for i in range(6)]}}}
+            return {"business_discovery": {"followers_count": 9_000_000, "media": {"data": [media(i, 100) for i in range(6)]}}}
         p = panel.load()
         with mock.patch.object(learning, "graph_get", graph):
             found, errors = panel.read(p, ["zachking", "khaby00"])
         self.assertEqual((list(found), len(errors)), (["zachking"], 1))
+
+    def test_only_really_popular_accounts_are_used(self):
+        graph = lambda path, **k: {"business_discovery": {"followers_count": 400_000, "media": {"data": [media(i, 100) for i in range(6)]}}}
+        p = panel.load()
+        with mock.patch.object(learning, "graph_get", graph):
+            found, _ = panel.read(p, ["pixar", "logokuhe", "nakkalites"])
+        self.assertEqual(set(found), {"logokuhe", "nakkalites"})  # Harish's own picks may be small
+        self.assertIn("pixar", panel.swap(p, [])[1])
+
+    def test_who_was_first_with_a_pattern(self):
+        vids = [video(i, "hit", ["x"], a, "n", d) for i, (a, d) in enumerate([("late", 3), ("starter", 20), ("mid", 9)])]
+        self.assertEqual(panel.firsts(vids + [video("o", "hit", ["y"], "alone", "n", 30)]), {"starter": 1})
 
     def test_a_refused_account_rests_but_a_limit_stops_everything(self):
         p = panel.load()
@@ -197,7 +210,7 @@ class RoundTest(Base):
         if path.endswith("/media"):
             return {"data": [media("mine", 50), media("team", 50)]}
         a = p["fields"].split("(")[1].split(")")[0]
-        return {"business_discovery": {"followers_count": 5, "media": {"data": [media(f"{a}{i}", 100) for i in range(6)] + [media(f"{a}-hit", 900)]}}}
+        return {"business_discovery": {"followers_count": 5_000_000, "media": {"data": [media(f"{a}{i}", 100) for i in range(6)] + [media(f"{a}-hit", 900)]}}}
 
     def ask(self, prompt, step, web=False, check=None, pictures=None):
         self.names[step] = self.names.get(step, 0) + 1
