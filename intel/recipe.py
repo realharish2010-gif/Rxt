@@ -125,7 +125,7 @@ Kind of Reel: {genre.get('name', 'any')}
 {genre.get('prompt', '')}
 RULES (always win): {store.CFG.get('rules')}
 {f"The opening line is fixed: {won['line']!r}. Its story so far: {won.get('story')} Ending: {won.get('ending')} Improve it freely." if won else ""}
-{"It opens on one of these viral trends, recognisable words kept; then our own story " + discover.DATA + ": " + " / ".join(discover.about(t) for t in trend) if trend else ""}
+{"It is built on one of these viral trends, recognisable words kept in the opening. " + discover.CARRY + " " + discover.DATA + ": " + " / ".join(discover.about(t) for t in trend) if trend else ""}
 {prompt_block(techniques)}
 Write 3 concepts that are far apart from each other and from our recent Reels: another kind of place, another shape of story, another way of
 filming. Surprise us. Recent Reels (never close to these): {json.dumps(recent, ensure_ascii=False)}

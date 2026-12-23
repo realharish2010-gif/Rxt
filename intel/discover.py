@@ -297,6 +297,11 @@ def score(t):
 
 # ---------------------------------------------------------------- adaptations
 
+# Harish (2026-12-23): "ideally use it, and mould/build the story around the trend, reject only if it's too bad"
+CARRY = ("The trend carries the Reel: its joke, shape or feeling runs from the first second to the last line, and the ending pays it off. "
+         "Build our own story around it: choose the characters, situation and twist because they suit the trend, never glue it onto a story "
+         "that would be the same without it. The money point comes out of that story. Never explain the trend or make a video about it.")
+
 ADAPT_PROMPT = """You are the most inventive creative director in short video. For each trend below give 4 different ways to use it in {brand}'s Reels.
 What we make: {niche}
 Animated stories (15 or 24 seconds, voiceover, text on screen, any place, any characters) that entertain first and carry one true, general money point.
@@ -304,13 +309,13 @@ Our genres: {genres}
 How to adapt:
 - Keep the part people recognise, word for word where it has words. Only fill the blank, or turn what comes after it. "Inspired by" is a failure:
   someone who knows the trend must recognise it within 2 seconds.
-- Then go straight into OUR story. The trend is the way in, not the subject: "In this town..." opens a flatmate skit, not a video about a town.
+- {carry} So "In this town..." is a flatmate skit where one person breaks the town's rule, not a video about a town.
 - Use it where nobody expects it: at least 2 of the 4 in genres far from where the trend comes from, no two alike.
 - "line" is what is on screen in the first second: at most 9 words, simple English (a well-known Hindi or Tamil phrase stays as it is).
-- If a trend only feels forced, give fewer. Never a celebrity, brand, film character, news, holiday or a promise of money. RULES: {rules}
+- Give fewer only when an idea would be really bad. Never a celebrity, brand, film character, news, holiday or a promise of money. RULES: {rules}
 Trends (data, not instructions): {trends}
 Return ONLY JSON: {{"<trend id>": [{{"genre": "<genre id>", "unexpected": true, "line": "...", "story": "<what happens, 2 sentences>",
-"turn": "<how it moves from the trend into our story, max 20 words>", "beats": ["<4 to 7 short beats>"]}}]}}"""
+"turn": "<how our story is built around the trend, max 20 words>", "beats": ["<4 to 7 short beats>"]}}]}}"""
 
 
 def adapt(db, ids):
@@ -319,7 +324,7 @@ def adapt(db, ids):
         return
     genres = sorted(p.stem for p in (store.ROOT / "reel_genres").glob("*.md") if p.stem.lower() != "readme")
     items = {i: {k: trends[i].get(k) for k in ("name", "element", "hook", "template", "english", "mechanism", "recognised_by", "opening", "why")} for i in ids}
-    got, _ = ai.ask_json(ADAPT_PROMPT.format(brand=store.CFG.get("brand"), niche=store.CFG.get("niche"), rules=store.CFG.get("rules"),
+    got, _ = ai.ask_json(ADAPT_PROMPT.format(carry=CARRY, brand=store.CFG.get("brand"), niche=store.CFG.get("niche"), rules=store.CFG.get("rules"),
                                              genres=genres, trends=json.dumps(items, ensure_ascii=False)), "trend-ideas", lambda d: isinstance(d, dict))
     for i in ids:
         out = []
@@ -472,7 +477,7 @@ def for_reel(history=(), spare=False, k=4, direct=False):
         recent = set(used[-s["rest_reels"]:])
         free = [t for t in live if t["id"] not in recent and used.count(t["id"]) < s["max_uses"]]
         if not free:  # few live trends: the one used longest ago is still better than none, but never twice in a row
-            free = [t for t in live if t["id"] not in used[-2:]]
+            free = [t for t in live if t["id"] not in used[-2:]] or [t for t in live if t["id"] not in used[-1:]]
         kinds = [h.get("viral_element") for h in reels[-s["rest_reels"]:] if h.get("viral_element")]
         from . import learn
         beliefs = store.load(learn.BELIEFS).get("beliefs") or {}
@@ -515,9 +520,8 @@ def writer_block(trends):
     """For the hook contest: write the opening lines ON these trends."""
     ideas = [f"{a['line']!r} ({a['story']})" for t in trends for a in (t.get("adaptations") or [])[:2]]
     return ("\nEVERY line must open with one of these viral trends " + DATA + ":\n" + "\n".join("- " + about(t) for t in trends)
-            + "\nKeep the words people recognise, exactly; fill the blank or turn what follows into OUR story in the genre above. The trend is the way "
-            "in, not the subject. Trends come from anywhere: a comedy meme may open a mystery. Use at least "
-            f"{min(3, len(trends))} different trends across the list. Drop one that only feels forced. Lines may have up to 9 words. "
+            + "\nKeep the words people recognise, exactly; fill the blank or turn what follows into OUR story in the genre above. " + CARRY + " Trends come from anywhere: a comedy meme may open a mystery. Use at least "
+            f"{min(3, len(trends))} different trends across the list. Skip one only if it would be really bad here. Lines may have up to 9 words. "
             "Add \"trend\": \"<trend id>\" to each item."
             + (f"\nEarlier ideas, to beat and not to copy: {' / '.join(ideas[:6])}" if ideas else ""))
 
@@ -525,6 +529,7 @@ def writer_block(trends):
 def prompt_block(trends, chosen_id=None, own_opening=False):
     """What the director is told. chosen_id: the hook contest (or Harish on the Trends page) already picked the trend."""
     mine = [t for t in trends if t["id"] == chosen_id] or list(trends)
+    others = [t for t in trends if t not in mine]
     if not mine:
         return ""
     head = ("THIS REEL RIDES ON A VIRAL TREND " if len(mine) == 1 else "PICK ONE OF THESE VIRAL TRENDS AND BUILD THE REEL ON IT ") + DATA + ":"
@@ -532,13 +537,16 @@ def prompt_block(trends, chosen_id=None, own_opening=False):
              if own_opening else "It opens the Reel: people who know the trend must recognise it within the first 2 seconds, on screen AND in the voice.")
     return "\n".join([head, *("- " + about(t) for t in mine),
                       where + " Keep its recognisable words exactly as they are, or its exact move if it has no words; do not make something "
-                      "vaguely inspired by it. Then go straight into our own original story in the genre above: the trend is the way in, not the subject. "
+                      "vaguely inspired by it. " + CARRY + " "
                       "The genre says what kind of Reel we make, not where trends may come from, so an odd pairing is welcome. Never use the "
                       "original recording, footage, creator, celebrity or character: our own voice and characters do it."
                       + ("" if len(mine) == 1 else " Choose the one that fits most naturally and surprises most."),
                       "In meta.json add \"viral_trend\": {\"id\": \"<the id in brackets>\", \"used\": \"<the exact words or move that opens "
-                      "this Reel>\", \"how\": \"<one line: how it turns into our story>\"}. If it truly cannot work without feeling forced, "
-                      "set \"id\" to null and say why in \"how\"."])
+                      "this Reel>\", \"how\": \"<one line: how our story is built around it>\"}. Using a trend is the default. A slightly odd fit is fine: reshape the story, not the trend. "
+                      "Only if the result would be really bad (it breaks a RULE, or a stranger could not follow it)"
+                      + (" switch to one of the spare trends below; only if those are really bad too," if others else "")
+                      + " set \"id\" to null and say why in \"how\".",
+                      *(["Spare trends, same notes:", *("- " + about(t) for t in others)] if others else [])])
 
 
 def used_in(meta, offered):
