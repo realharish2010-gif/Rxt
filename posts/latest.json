@@ -26,7 +26,7 @@
     "topic_area": "testing (least tried)",
     "template": "testing (rotation)",
     "format": "chosen by hand",
-    "style": "3D Coin City · Realistic (chosen on New post)",
+    "style": "3D Coin City \u00b7 Realistic (chosen on New post)",
     "idea": "Claude invents a new Reel in the genre 'Rich for a night' (chosen on New post)"
   },
   "caption": "He is one word away from keeping the whole night. Would you confess, or run?\nSend this to the friend who says 'haan' before hearing the question.\nFollow RXT for better financial health\n#moneylessons #financialhealth #relatable #desifinance #rxt\n\nEducational content only. This is not personalised financial advice.",
@@ -48,5 +48,6 @@
     "model": "sonnet"
   },
   "run_id": "51231956474",
-  "posted": false
+  "posted": true,
+  "ai_label": true
 }

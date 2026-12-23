@@ -215,5 +215,30 @@
         "id": "1186802180464138"
       }
     }
+  },
+  {
+    "day": "2026-12-23",
+    "folder": "2026-12-23_025253",
+    "topic": "Looking rich vs being rich: a broke man is mistaken for a donor for one night",
+    "template": "reel",
+    "hook": "He answered to the wrong name. Once.",
+    "content_type": "worked example with numbers",
+    "angle": "educational",
+    "slot": "midday",
+    "post_time": "13:00",
+    "local_day": "2026-12-23",
+    "format": "reel",
+    "reel_length": "short",
+    "hook_mark": 68.0,
+    "ai_label": true,
+    "reel_genre": "rich-for-a-night",
+    "reel_visual_style": "coin-city",
+    "reel_engine": "blender",
+    "reel_director": "claude",
+    "reel_format": "Rich for a night comedy of errors that ends on a confess-or-run debate",
+    "media_id": "18123626627598390",
+    "forced": false,
+    "run_id": "51231956474",
+    "at": "2026-12-23T09:50:52+00:00"
   }
 ]
