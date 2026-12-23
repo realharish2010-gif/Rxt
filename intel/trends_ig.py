@@ -530,7 +530,8 @@ def for_genre(genre, k=2):
     """Open opportunities that fit a genre (all genres can use format-agnostic ones)."""
     items = [o for o in store.load(OPPS).get("items", []) if o["status"] == "new"]
     fit = [o for o in items if genre and genre in (o.get("fits_genres") or [])]
-    rest = [o for o in items if not o.get("fits_genres")]  # never one meant for another genre
+    # Harish (2026-12-23): genres are no fence, so ideas first meant for another genre come last but do come
+    rest = [o for o in items if o not in fit]
     ranked = sorted(fit, key=lambda o: -(o.get("score") or 0)) + sorted(rest, key=lambda o: -(o.get("score") or 0))
     top = ranked[:k]
     near = next((o for o in ranked if o.get("local")), None)

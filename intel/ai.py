@@ -18,11 +18,13 @@ import re
 import shutil
 import subprocess
 import tempfile
+import threading
 import time
 
 from . import store
 
 USAGE = "claude_usage.json"
+_LOCK = threading.Lock()  # the trend scouts ask side by side (discover.py)
 
 
 def settings():
@@ -83,13 +85,14 @@ def parse_json(text):
 
 
 def _log(res, seconds, step):
-    log = store.load(USAGE, {"runs": []})
-    log.setdefault("runs", []).append({
-        "at": store.iso(), "step": step, "model": settings()["model"],
-        "cost_usd": round(float(res.get("total_cost_usd") or 0), 3), "turns": res.get("num_turns"),
-        "seconds": round(seconds), "error": res.get("subtype") if res.get("is_error") else None})
-    log["runs"] = log["runs"][-200:]
-    store.save(USAGE, log)
+    with _LOCK:
+        log = store.load(USAGE, {"runs": []})
+        log.setdefault("runs", []).append({
+            "at": store.iso(), "step": step, "model": settings()["model"],
+            "cost_usd": round(float(res.get("total_cost_usd") or 0), 3), "turns": res.get("num_turns"),
+            "seconds": round(seconds), "error": res.get("subtype") if res.get("is_error") else None})
+        log["runs"] = log["runs"][-200:]
+        store.save(USAGE, log)
 
 
 def claude_json(prompt, step, web=False, check=None):

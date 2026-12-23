@@ -622,6 +622,13 @@ def brief(chosen, history, remake=None):
     if chosen.get("hook_contest"):
         from intel import hooks
         lines.append(hooks.prompt_block(chosen["hook_contest"]))
+    if chosen.get("viral"):  # Harish (2026-12-23): the actual viral hook, not a vague idea of it
+        try:
+            from intel import discover, hooks
+            won = (chosen.get("hook_contest") or {}).get("winner") or {}
+            lines.append(discover.prompt_block(chosen["viral"], won.get("trend"), (chosen.get("genre") or {}).get("id") in hooks.OWN_OPENING))
+        except Exception as e:  # never cost a Reel its brief
+            print(f"::warning::viral trend block unavailable: {e}")
     if chosen.get("restyle"):  # the same Reel again in another visual style (Posts page)
         import reels_blender
         lines.append(reels_blender.restyle_block(chosen["restyle"]))
@@ -657,7 +664,7 @@ def brief(chosen, history, remake=None):
         from intel import brief as intel_brief
         block = intel_brief.block((chosen.get("genre") or {}).get("id"), sum(h.get("format") == "reel" for h in history),
                                  picked=chosen.get("opportunity"), hook_chosen=bool(chosen.get("hook_contest")),
-                                 follow_up=bool(chosen.get("follow_up")))  # "Make this Reel" on the Trends page
+                                 follow_up=bool(chosen.get("follow_up")), viral=bool(chosen.get("viral")))  # "Make this Reel" on the Trends page
         if block:
             lines.append(block)
     except Exception as e:  # never cost a Reel its brief

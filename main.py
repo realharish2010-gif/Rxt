@@ -614,8 +614,15 @@ def make_reel(history, chosen, why, slot, post_time, local, opportunity=None, sp
             chosen["opportunity"] = opportunity
             why["idea"] += f", built on the Instagram format {opportunity.get('format')!r} picked on Trends ({opportunity['id']})"
         print("Reel idea:", why["idea"])
-        from intel import hooks
-        chosen["hook_contest"] = hooks.contest(genre, follow, opportunity, seen) if reels.can_make() else None
+        # Harish (2026-12-23): every Reel opens on a real viral hook, found anywhere on the internet by the
+        # trend scouts, whatever genre the trend comes from (intel/discover.py)
+        from intel import discover, hooks
+        offered = [t for t in [discover.get((opportunity or {}).get("viral_trend"))] if t]
+        if not opportunity:  # a hand-picked card on the Trends page is built on its own trend or format only
+            offered = discover.for_reel(seen, spare=spare)
+        chosen["viral"] = offered
+        print("Viral trends offered:", ", ".join(t["id"] for t in offered) or "none live")
+        chosen["hook_contest"] = hooks.contest(genre, follow, opportunity, seen, offered) if reels.can_make() else None
     else:
         remake = reels.pick_remake(history, posts)
         if remake and picked != "auto" and (remake.get("angle") or "educational") != picked:
@@ -716,6 +723,17 @@ def make_reel(history, chosen, why, slot, post_time, local, opportunity=None, sp
         used = next((x for x in [won["winner"], *won["reserves"]] if x["line"].lower() == str(tags.get("hook")).strip().lower()), None)
         if used:
             tags["hook_mark"] = used["mark"]
+    if chosen.get("viral"):
+        try:
+            from intel import discover
+            mp = outdir / "meta.json"
+            tags.update(discover.used_in(json.loads(mp.read_text()) if mp.exists() else {}, chosen["viral"]))
+        except Exception as e:
+            print(f"::warning::Could not read which viral trend the Reel used ({e})")
+        if not tags.get("viral_trend"):
+            print("::warning::This Reel was made without a viral trend")
+        elif not tags.get("viral_kept"):
+            print(f"::warning::The words of the trend {tags['viral_trend']!r} are not in the Reel's opening lines")
     if spare:
         tags["spare"] = True
     if chosen.get("opportunity"):

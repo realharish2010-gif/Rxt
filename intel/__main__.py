@@ -1,6 +1,6 @@
 import sys
 
-from . import analyze, backfill, collect, learn, tags, trends_ig
+from . import analyze, backfill, collect, discover, learn, tags, trends_ig
 
 
 def main(cmd):
@@ -18,11 +18,17 @@ def main(cmd):
             trends_ig.refresh()
         except Exception as e:
             print("::warning::Trend research failed:", e)
+        try:  # once a day: what is going viral anywhere on the internet (discover.py)
+            discover.refresh()
+        except Exception as e:
+            print("::warning::Trend scouts failed:", e)
     elif cmd in ("analyse", "analyze"):
         analyze.run()
         learn.run()
     elif cmd == "trends":
         trends_ig.refresh(force=True)
+    elif cmd == "scouts":
+        discover.refresh(force=True)
     elif cmd == "report":
         analyze.run()
         learn.run(weekly=True)

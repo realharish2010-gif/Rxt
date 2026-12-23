@@ -1038,7 +1038,7 @@ function publicSession(s) {
 
 // what the bot logs with each post in posts/published.json (main.log_published: "hook" + learning.TAGS)
 const LOG_TAGS = ["hook", "content_type", "hook_style", "topic_area", "angle", "promo_angle", "trend", "slot", "post_time", "local_day",
-  "format", "remake_of", "reel_idea", "sequel_of", "follow_up_of", "genre_turn", "reel_length", "hook_mark", "spare", "ai_label", "reel_genre", "reel_visual_style", "reel_style_by", "restyle_of", "reel_style",
+  "format", "remake_of", "reel_idea", "sequel_of", "follow_up_of", "genre_turn", "reel_length", "hook_mark", "viral_trend", "viral_element", "viral_kept", "spare", "ai_label", "reel_genre", "reel_visual_style", "reel_style_by", "restyle_of", "reel_style",
   "reel_engine", "reel_director", "reel_format", "source", "trial"];
 
 function slimLatest(l) {

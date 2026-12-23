@@ -31,11 +31,13 @@ from . import analyze, past, store, stats
 BELIEFS, STRATEGY, DECISIONS = "learning/beliefs.json", "learning/strategy.json", "learning/decisions.jsonl"
 REPORTS = store.DIR / "reports"
 DIMS = ["hook_type", "structure", "cta_type", "topic_cluster", "objective", "length_band", "style", "slot",
-        "hook_has_number", "hook_is_question", "hook_says_you", "hook_length"]
+        "hook_has_number", "hook_is_question", "hook_says_you", "hook_length",
+        "viral", "viral_element", "viral_trend"]  # viral_*: read by discover.learned to rank live trends
 LEVER_DIMS = ["hook_type", "structure", "cta_type", "topic_cluster", "length_band", "hook_has_number",
               "hook_is_question", "hook_says_you", "hook_length"]  # what the strategy may steer
 GOALS = {"views": "views vs typical", "shares": "shares per 1,000 reached", "saves": "saves per 1,000 reached",
-         "watch": "watch-through (estimated)", "hold": "viewers kept past 3 s (1 - skip rate)"}
+         "watch": "watch-through (estimated)", "hold": "viewers kept past 3 s (1 - skip rate)",
+         "rewatch": "views per viewer (rewatches)"}
 LEAN, EASE = 1.15, 0.87  # estimate thresholds (x typical) for lean in / ease off
 
 
@@ -56,12 +58,12 @@ def goal_values(posts):
     """Per post, one log-lift per goal, each relative to the account's own median for that goal."""
     out = {}
     med = {g: stats.median([p["derived"].get(k) for p in posts]) for g, k in
-           (("shares", "shares_per_1k_reach"), ("saves", "saves_per_1k_reach"), ("watch", "watch_through"), ("hold", "hook_hold"))}
+           (("shares", "shares_per_1k_reach"), ("saves", "saves_per_1k_reach"), ("watch", "watch_through"), ("hold", "hook_hold"), ("rewatch", "views_per_viewer"))}
     for p in posts:
         v = {}
         if p.get("compare_at"):
             v["views"] = p["lift"][p["compare_at"]]["log"]
-        for g, k, pad in (("shares", "shares_per_1k_reach", 2.0), ("saves", "saves_per_1k_reach", 2.0), ("watch", "watch_through", 0.05), ("hold", "hook_hold", 0.05)):
+        for g, k, pad in (("shares", "shares_per_1k_reach", 2.0), ("saves", "saves_per_1k_reach", 2.0), ("watch", "watch_through", 0.05), ("hold", "hook_hold", 0.05), ("rewatch", "views_per_viewer", 0.05)):
             x = p["derived"].get(k)
             if x is not None and med[g] is not None and (p["latest"].get("reach") or 0) >= 30:
                 v[g] = math.log((x + pad) / (med[g] + pad))  # padded: one share on a tiny reach is not a 10x signal
@@ -78,6 +80,7 @@ def build_beliefs(a):
     weight = {p["media_id"]: past.weight() if p.get("old_account") else 1.0 for p in posts}
     for p in posts:
         p.update(hook_features(p.get("hook")))
+        p["viral"] = "opens on a viral trend" if p.get("viral_trend") else "no viral trend"
     beliefs = {}
     for goal in GOALS:
         have = [p for p in posts if goal in vals[p["media_id"]]]
@@ -243,7 +246,7 @@ def read_decisions():
 LABEL = {"hook_type": "Hook type", "structure": "Structure", "cta_type": "Call to action", "topic_cluster": "Topic",
          "length_band": "Length", "hook_has_number": "Number in the hook", "hook_is_question": "Question hook",
          "hook_says_you": "Hook says 'you'", "hook_length": "Hook length", "objective": "Objective",
-         "style": "Visual style", "slot": "Time slot"}
+         "style": "Visual style", "viral": "Viral hook", "viral_element": "Kind of viral hook", "viral_trend": "Viral trend", "slot": "Time slot"}
 
 
 def report(strategy, changes, analysis):

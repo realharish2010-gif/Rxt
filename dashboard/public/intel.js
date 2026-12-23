@@ -17,8 +17,8 @@
   const kindBadge = (k) => `<span class="src src-${k}" data-tip="${esc({ measured: "Instagram reported this number", estimated: "Worked out by the bot from measured numbers", unavailable: "Instagram does not offer this", predicted: "AI judgement, not observed", observed: "Seen in real Instagram data", reported: "Stated by a published source" }[k] || k)}">${esc(k)}</span>`;
   const LEVER = { hook_type: "Hook type", structure: "Structure", cta_type: "Call to action", topic_cluster: "Topic", length_band: "Reel length",
     hook_has_number: "Number in the hook", hook_is_question: "Question hook", hook_says_you: "Hook says “you”", hook_length: "Hook length",
-    objective: "Objective", style: "Visual style", slot: "Time slot", genre: "Genre", angle: "Content type", template: "Carousel template", trend_format: "Instagram format used" };
-  const GOAL = { views: "Views vs typical", shares: "Shares per 1,000 reached", saves: "Saves per 1,000 reached", watch: "Watch-through (estimated)", hold: "Kept past 3 s" };
+    objective: "Objective", style: "Visual style", slot: "Time slot", genre: "Genre", angle: "Content type", template: "Carousel template", trend_format: "Instagram format used", viral: "Viral hook", viral_element: "Kind of viral hook", viral_trend: "Viral trend" };
+  const GOAL = { views: "Views vs typical", shares: "Shares per 1,000 reached", saves: "Saves per 1,000 reached", watch: "Watch-through (estimated)", hold: "Kept past 3 s", rewatch: "Views per viewer (rewatches)" };
 
   function freshLine(fr, key, label) {
     const s = (fr.sources || {})[key];
