@@ -1,9 +1,14 @@
 name: Spare Reel
 # Keeps up to 3 finished Reels ready (reserve.py; Harish, 2026-12-22), so a Reel slot whose own Reel
-# can't be made still posts a Reel. At most one a night, between 00:30 and 04:00 India time, when no slot
+# can't be made still posts a Reel. At most one a night, between 22:57 and 04:00 India time, when no slot
 # is due, and only while the week's Claude budget has room. It never posts anything.
-# Several start times because GitHub often skips scheduled runs; the first step ends the extra ones.
+# It starts right after the daily health check, which the Cloudflare timer runs on time at 22:57 India time.
+# GitHub's own schedule is only the backup: on its first night it ran once, at 05:20, too late to make one.
+# The first step ends the extra runs.
 on:
+  workflow_run:
+    workflows: ["Daily health check"]
+    types: [completed]
   schedule:
     - cron: "17,47 19-21 * * *"
   workflow_dispatch: {}

@@ -290,6 +290,8 @@ class ReserveTest(Base):
                 mock.patch.object(reels3d, "usage_log", lambda: []):
             self.assertTrue(reserve.need(night)[0])
             self.assertFalse(reserve.need(noon)[0])
+            after_health = NOW.replace(hour=17, minute=28)  # 22:58 India time, right after the daily health check
+            self.assertTrue(reserve.need(after_health)[0])
             self.assertTrue(reserve.need(noon, manual=True)[0])
             almost = reels.settings()["claude_weekly_budget_usd"] * .92  # past the spares' 90% share, whatever the budget is
             with mock.patch.object(reels3d, "week_spend", lambda *a: almost):
