@@ -178,20 +178,21 @@ class SoundTest(unittest.TestCase):
         self.assertEqual(self.publish(live_fails=True)[1], [("up", True), ("live",)])
 
     def test_soundtrack_without_music(self):
-        import subprocess
+        """The mix handed on for Instagram has the effect in it and no music (no ffmpeg needed: CI has none)."""
+        import music_library
         import numpy as np
-        with tempfile.TemporaryDirectory() as d:
+        info = {"duration": 6, "bpm": 100, "events": [{"t": 1, "kind": "boom"}], "voice": []}
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(reels3d, "no_music") as made, \
+                mock.patch.object(music_library, "bed", lambda *a: (np.ones(6 * reels3d.SR) * .2, "x")):
             out = pathlib.Path(d) / "mix.wav"
+            reels3d.soundtrack(info, 1, out)
+            made.assert_not_called()  # no trend sound: nothing extra is made
             (out.parent / "viral.json").write_text(json.dumps({"study": {"sound": SOUND}}))
-            info = {"duration": 6, "bpm": 100, "events": [{"t": 1, "kind": "boom"}], "voice": []}
-            import music_library
-            with mock.patch.object(music_library, "bed", lambda *a: (np.ones(6 * reels3d.SR) * .2, "x")):
-                reels3d.soundtrack(info, 1, out)
-            clean = out.with_name(trend_sound.CLEAN)
-            self.assertTrue(clean.exists())
-            raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(clean), "-f", "f32le", "-ac", "1", "-"], capture_output=True).stdout
-            x = np.frombuffer(raw, np.float32)
-            self.assertLess(np.abs(x[-48000:]).mean(), .02)  # no music left after the one effect
+            reels3d.soundtrack(info, 1, out)
+        mix, folder = made.call_args[0]
+        self.assertEqual(folder, out.parent)
+        self.assertGreater(np.abs(mix[reels3d.SR:2 * reels3d.SR]).max(), .1)
+        self.assertLess(np.abs(mix[-reels3d.SR:]).mean(), .02)
 
 
 class ResultsTest(unittest.TestCase):
