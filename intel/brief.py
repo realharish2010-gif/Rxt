@@ -8,6 +8,8 @@ It only steers HOW the Reel is told. The genre prompt, the chosen visual style a
 rules always win, and it never names a past Reel's idea, characters or names to reuse.
 Short on purpose (~500 tokens) so it costs little on every Reel.
 """
+import genres
+
 from . import learn, store, tags, trends_ig
 
 RUBRIC = ["past results of similar choices", "audience relevance", "trend fit", "shareability", "save value",
@@ -60,7 +62,8 @@ def block(genre_id=None, n_made=None, picked=None, hook_chosen=False, follow_up=
                      f"{learn.LABEL.get(t['lever'], t['lever']).lower()}{' (in the caption, never in the video)' if t['lever'] == 'cta_type' else ''} = {t['option']} ({t['reels_so_far']} Reels tried so far), "
                      "unless it truly cannot fit the genre; then say why in meta.json.")
     # viral: the Reel already rides on a live viral trend (discover.prompt_block), so no second format competes with it
-    opps = [] if picked or viral else trends_ig.for_genre(genre_id, 2)
+    # genres.NO_TREND: a genre that is judged on its own format gets no borrowed one either
+    opps = [] if picked or viral or genre_id in genres.NO_TREND else trends_ig.for_genre(genre_id, 2)
     if picked:
         lines.append(f"THIS REEL IS BUILT ON A HAND-PICKED INSTAGRAM FORMAT ([{picked['id']}], picked on the dashboard). "
                      "Make it in this format, told inside the genre above and in the chosen visual style; the RULES "

@@ -48,6 +48,13 @@ class GenreTest(unittest.TestCase):
                 everyone_else = [{"reel_genre": g} for g in genres.load() if g != "who-wins"]
                 self.assertEqual(genres.pick("midday", "2026-12-23", everyone_else)[0]["id"], "who-wins")
 
+    def test_it_rides_on_no_viral_trend_unless_one_is_picked_by_hand(self):
+        self.assertEqual(genres.NO_TREND, {"who-wins"})
+        brief = reels3d.brief({"invent": True, "genre": self.genre, "viral": []}, [])
+        self.assertIn("Kaasu", brief)
+        self.assertNotIn("VIRAL TREND", brief)
+        self.assertNotIn("FORMAT OPPORTUNITIES", brief)
+
     def test_its_look(self):
         self.assertEqual(json.loads((ROOT / "reel_styles" / "styles.json").read_text())["genre_styles"]["who-wins"], "cinematic-real")
         self.assertIn("cinematic-real", styles.load())
