@@ -219,8 +219,8 @@ const routes = {
       return json({ strategy, beliefs, decisions: list.slice(-200).reverse(), reports, freshness });
     }
     if (part === "trends") {
-      const [formats, opportunities] = await Promise.all([f("trends/formats.json"), f("trends/opportunities.json")]);
-      return json({ formats, opportunities: opportunities.items || [], freshness });
+      const [patterns, opportunities, results] = await Promise.all([f("patterns.json"), f("trends/opportunities.json"), f("pattern_results.json")]);
+      return json({ patterns, opportunities: opportunities.items || [], results, freshness });
     }
     throw new HttpError(400, "unknown part");
   },

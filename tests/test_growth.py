@@ -89,31 +89,13 @@ class LearningTest(Base):
 
 
 class TrendsTest(Base):
-    def test_the_day_is_in_the_link(self):
-        self.assertEqual(trends_ig.posted_on("https://www.instagram.com/reel/DXFA4y6k7OT/").date().isoformat(), "2026-04-13")
-        self.assertIsNone(trends_ig.posted_on("https://example.com/x"))
-        self.assertEqual(trends_ig.posted_on(None, "2026-12-01T10:00:00+0000").day, 1)
-
-    def test_old_finds_get_their_real_date_once(self):
-        f = {"x": {"evidence": [{"kind": "observed", "date": "2026-12-13T00:00:00+00:00", "url": "https://www.instagram.com/reel/DXFA4y6k7OT/"},
-                                {"kind": "reported", "date": "2026-12-13T00:00:00+00:00"}]}}
-        self.assertEqual(trends_ig.repair_dates(f), 1)
-        self.assertEqual(f["x"]["evidence"][0]["date"][:10], "2026-04-13")
-        self.assertEqual(trends_ig.repair_dates(f), 0)
-        self.assertEqual(trends_ig.lifecycle({"evidence": f["x"]["evidence"][:1]}), "declining")
-
-    def test_both_kinds_of_accounts_are_read(self):
-        s = trends_ig.settings()
-        self.assertTrue({"mrbeast", "khaby00", "chennaimemes", "nakkalites"} <= set(s["accounts"]))
-        self.assertEqual(len(s["accounts"]), len(set(s["accounts"])))
-
     def test_new_ideas_come_even_with_old_ones_waiting_and_some_are_local(self):
         items = [{"id": f"o{i}", "format_id": f"o{i}", "status": "new", "score": 9, "created": (NOW - dt.timedelta(days=5, hours=i)).isoformat()} for i in range(6)]
         store.save(trends_ig.OPPS, {"items": items})
-        fm = {f"f{i}": {"id": f"f{i}", "name": f"F{i}", "score": 9 - i, "stage": "growing", "evidence": [], "local": i > 2} for i in range(5)}
+        fm = {f"f{i}": {"id": f"f{i}", "name": f"F{i}", "score": 9 - i, "stage": "emerging", "category": "visual", "evidence": [], "local": i > 2} for i in range(5)}
         idea = {"title": "T", "hooks": ["a", "b", "c"], "script": ["x"], "fits_genres": []}
         with mock.patch.object(trends_ig, "gemini_json", side_effect=lambda p, *a, **k: {f: idea for f in fm}):
-            trends_ig.opportunities({"formats": fm, "researched_at": "x"})
+            trends_ig.opportunities(list(fm.values()))
         got = store.load(trends_ig.OPPS)["items"]
         new = [o for o in got if o["status"] == "new"]
         self.assertEqual(len(new), 6)
