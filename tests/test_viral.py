@@ -124,6 +124,14 @@ class MakeTest(unittest.TestCase):
         _, choose, _ = self.make({**T, "study": {}}, opportunity={"id": "o", "viral_trend": T["id"], "format": "x"})
         self.assertEqual(choose.call_args[0][1], T["id"])
 
+    def test_a_light_money_touch_in_the_fill_only(self):
+        prompt = genres.load()["viral-trend"]["prompt"]
+        self.assertIn("A LIGHT MONEY TOUCH", prompt)
+        self.assertIn("lives ONLY in our fill", prompt)
+        self.assertNotIn("not a finance video", prompt)
+        self.assertIn("everyday money", viral.STUDY_PROMPT)
+        self.assertIn("{", viral.STUDY_PROMPT.format(today="2026-12-23", trend="{}"))
+
     def test_caption_footer_only_with_money(self):
         self.assertFalse(viral.footer("People who nap are geniuses"))
         self.assertTrue(viral.footer("my salary on the 3rd"))
