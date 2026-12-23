@@ -5,23 +5,23 @@
    "niche": "comedy",
    "by": "start",
    "added": "2026-12-23T12:39:56+00:00",
-   "last_read": "2026-12-23T12:53:52+00:00",
-   "reads": 2,
+   "last_read": "2026-12-23T15:08:10+00:00",
+   "reads": 3,
    "files": 25,
    "videos": 25,
-   "followers": 77323148,
+   "followers": 77321821,
    "firsts": 0
   },
   "adamw": {
    "niche": "comedy",
    "by": "start",
    "added": "2026-12-23T12:39:56+00:00",
-   "last_read": "2026-12-23T12:53:53+00:00",
-   "reads": 2,
+   "last_read": "2026-12-23T15:08:12+00:00",
+   "reads": 3,
    "files": 23,
    "videos": 25,
-   "followers": 12207402,
-   "hits": 1,
+   "followers": 12206720,
+   "hits": 2,
    "firsts": 0
   },
   "celestebarber": {
@@ -39,11 +39,11 @@
    "niche": "comedy",
    "by": "start",
    "added": "2026-12-23T12:39:56+00:00",
-   "last_read": "2026-12-23T12:53:54+00:00",
-   "reads": 2,
+   "last_read": "2026-12-23T15:08:13+00:00",
+   "reads": 3,
    "files": 23,
    "videos": 25,
-   "followers": 13510796,
+   "followers": 13510817,
    "firsts": 0
   },
   "filtercopy": {
@@ -74,7 +74,12 @@
    "niche": "comedy",
    "by": "start",
    "added": "2026-12-23T12:39:56+00:00",
-   "firsts": 0
+   "firsts": 0,
+   "last_read": "2026-12-23T15:08:16+00:00",
+   "reads": 1,
+   "files": 13,
+   "videos": 14,
+   "followers": 7955121
   },
   "bhuvan.bam22": {
    "niche": "comedy",
@@ -157,7 +162,12 @@
    "niche": "memes and viral clips",
    "by": "start",
    "added": "2026-12-23T12:39:56+00:00",
-   "firsts": 0
+   "firsts": 0,
+   "last_read": "2026-12-23T15:08:17+00:00",
+   "reads": 1,
+   "files": 1,
+   "videos": 5,
+   "followers": 12973152
   },
   "ghantaa": {
    "niche": "memes and viral clips",
@@ -169,12 +179,12 @@
    "niche": "magic and tricks",
    "by": "start",
    "added": "2026-12-23T12:39:56+00:00",
-   "last_read": "2026-12-23T12:53:55+00:00",
-   "reads": 2,
+   "last_read": "2026-12-23T15:08:15+00:00",
+   "reads": 3,
    "files": 25,
    "videos": 25,
-   "followers": 31976339,
-   "hits": 2,
+   "followers": 31974467,
+   "hits": 3,
    "firsts": 0
   },
   "youneszarou": {
@@ -241,7 +251,14 @@
    "niche": "food",
    "by": "start",
    "added": "2026-12-23T12:39:56+00:00",
-   "firsts": 0
+   "firsts": 0,
+   "last_read": "2026-12-23T15:08:19+00:00",
+   "reads": 1,
+   "files": 0,
+   "videos": 25,
+   "followers": 3478451,
+   "rest_until": "2027-01-02T15:08:19+00:00",
+   "hits": 1
   },
   "cznburak": {
    "niche": "food",
@@ -490,7 +507,13 @@
    "niche": "sport and adventure",
    "by": "start",
    "added": "2026-12-23T12:39:56+00:00",
-   "firsts": 0
+   "firsts": 0,
+   "last_read": "2026-12-23T15:08:20+00:00",
+   "reads": 1,
+   "files": 0,
+   "videos": 6,
+   "followers": 79443294,
+   "rest_until": "2027-01-02T15:08:20+00:00"
   },
   "riswan_freestyle": {
    "niche": "sport and adventure",
@@ -577,7 +600,13 @@
    "niche": "beauty and fashion",
    "by": "start",
    "added": "2026-12-23T12:39:56+00:00",
-   "firsts": 0
+   "firsts": 0,
+   "last_read": "2026-12-23T15:08:21+00:00",
+   "reads": 1,
+   "files": 0,
+   "videos": 11,
+   "followers": 2064961,
+   "rest_until": "2027-01-02T15:08:21+00:00"
   },
   "beautifuldestinations": {
    "niche": "travel",
@@ -607,7 +636,13 @@
    "niche": "travel",
    "by": "start",
    "added": "2026-12-23T12:39:56+00:00",
-   "firsts": 0
+   "firsts": 0,
+   "last_read": "2026-12-23T15:08:23+00:00",
+   "reads": 1,
+   "files": 17,
+   "videos": 22,
+   "followers": 1521513,
+   "hits": 1
   },
   "charlidamelio": {
    "niche": "music and dance",
@@ -716,7 +751,14 @@
    "niche": "brands",
    "by": "start",
    "added": "2026-12-23T12:39:56+00:00",
-   "firsts": 0
+   "firsts": 0,
+   "last_read": "2026-12-23T15:08:24+00:00",
+   "reads": 1,
+   "files": 0,
+   "videos": 17,
+   "followers": 14233398,
+   "rest_until": "2027-01-02T15:08:24+00:00",
+   "hits": 1
   },
   "hydraulicpresschannel": {
    "niche": "satisfying",
@@ -795,7 +837,13 @@
    "niche": "learning and ideas",
    "by": "start",
    "added": "2026-12-23T12:39:56+00:00",
-   "firsts": 0
+   "firsts": 0,
+   "last_read": "2026-12-23T15:08:25+00:00",
+   "reads": 1,
+   "files": 20,
+   "videos": 24,
+   "followers": 1259803,
+   "hits": 1
   },
   "mrbeast": {
    "niche": "big spectacle",
@@ -837,7 +885,13 @@
    "niche": "money",
    "by": "start",
    "added": "2026-12-23T12:39:56+00:00",
-   "firsts": 0
+   "firsts": 0,
+   "last_read": "2026-12-23T15:08:27+00:00",
+   "reads": 1,
+   "files": 24,
+   "videos": 25,
+   "followers": 2925710,
+   "hits": 1
   },
   "ca.sakchijain": {
    "niche": "money",
@@ -861,7 +915,13 @@
    "niche": "tamil nadu",
    "by": "start",
    "added": "2026-12-23T12:39:56+00:00",
-   "firsts": 0
+   "firsts": 0,
+   "last_read": "2026-12-23T15:08:28+00:00",
+   "reads": 1,
+   "files": 0,
+   "videos": 17,
+   "followers": 765154,
+   "rest_until": "2027-01-02T15:08:28+00:00"
   },
   "nakkalites": {
    "niche": "tamil nadu",
@@ -942,7 +1002,13 @@
   "hugomilgrau": {
    "niche": "cars",
    "by": "search",
-   "added": "2026-12-23T12:47:53+00:00"
+   "added": "2026-12-23T12:47:53+00:00",
+   "last_read": "2026-12-23T15:08:29+00:00",
+   "reads": 1,
+   "files": 16,
+   "videos": 21,
+   "followers": 4128377,
+   "hits": 1
   },
   "francis_bourgeois43": {
    "niche": "vehicle enthusiasm",
@@ -979,7 +1045,11 @@
   "coolman": {
    "niche": "animation",
    "by": "search",
-   "added": "2026-12-23T12:47:53+00:00"
+   "added": "2026-12-23T12:47:53+00:00",
+   "error": "Invalid user id",
+   "refused": 1,
+   "last_read": "2026-12-23T15:08:19+00:00",
+   "rest_until": "2026-12-30T15:08:19+00:00"
   },
   "masoudkipanya": {
    "niche": "animation",
@@ -1012,12 +1082,13 @@
    "added": "2026-12-23T12:47:53+00:00"
   }
  },
- "tried_at": "2026-12-23T14:01:36+00:00",
+ "tried_at": "2026-12-23T15:08:06+00:00",
  "web_tried_at": "2026-12-23T12:45:12+00:00",
  "left": [],
  "swapped_at": "2026-12-23T12:47:53+00:00",
- "round_at": "2026-12-23T14:09:34+00:00",
- "updated": "2026-12-23T14:09:34+00:00",
+ "round_at": "2026-12-23T15:14:21+00:00",
+ "updated": "2026-12-23T15:14:21+00:00",
  "missed": {},
- "short": false
+ "short": false,
+ "tidied_at": "2026-12-23T15:13:20+00:00"
 }

@@ -540,7 +540,7 @@
    ],
    "created": "2026-12-23T12:49:09+00:00",
    "local": false,
-   "status": "new",
+   "status": "expired",
    "score": 4.5,
    "stage": "watching",
    "confidence": "low",
@@ -594,7 +594,7 @@
    "format": "Lalala Pipipi",
    "viral_trend": "lalala-pipipi",
    "created": "2026-12-23T12:53:50+00:00",
-   "status": "new",
+   "status": "expired",
    "local": false,
    "score": 6.8,
    "stage": "accelerating",
@@ -928,10 +928,198 @@
    ],
    "shareability_note": "Tag someone whose month always has one surprise bill.",
    "label": "AI-written idea from patterns counted in real videos; predicted, not yet tested on RXT"
+  },
+  {
+   "id": "one-unbroken-take-carries-the-change-20261223",
+   "format_id": "one-unbroken-take-carries-the-change",
+   "format": "One unbroken take carries the change",
+   "patterns": [
+    "one-unbroken-take-carries-the-change"
+   ],
+   "created": "2026-12-23T15:14:38+00:00",
+   "local": false,
+   "status": "new",
+   "score": 6.4,
+   "stage": "accelerating",
+   "confidence": "low",
+   "why": "No cut means no escape point, and the change or space feels real.",
+   "evidence": [
+    {
+     "kind": "watched",
+     "date": "2026-12-10T10:21:38+00:00",
+     "account": "zachking",
+     "niche": "magic and tricks",
+     "url": "https://www.instagram.com/reel/Dgw7LLTNfj8/",
+     "rel": 50.75,
+     "views": 69384183,
+     "note": "The creative contrast between extreme cave exploration and everyday living room furniture.",
+     "opening_words": "I'll find the remote"
+    },
+    {
+     "kind": "watched",
+     "date": "2026-12-08T15:56:30+00:00",
+     "account": "zachking",
+     "niche": "magic and tricks",
+     "url": "https://www.instagram.com/reel/DgsXyxexfwo/",
+     "rel": 10.16,
+     "views": 13886770,
+     "note": "A small chain reaction keeps growing in scale, so viewers stay to see how big and destructive it gets."
+    },
+    {
+     "kind": "watched",
+     "date": "2026-12-14T17:31:47+00:00",
+     "account": "mrbeast",
+     "niche": "big spectacle",
+     "url": "https://www.instagram.com/reel/Dg7_lbrtqw7/",
+     "rel": 6.73,
+     "views": 64231882,
+     "note": "A frozen, open-mouthed stare hides its cause, so viewers wait to see it; the crowd reveal answers it."
+    },
+    {
+     "kind": "watched",
+     "date": "2026-12-20T15:15:05+00:00",
+     "account": "gopro",
+     "niche": "sport and adventure",
+     "url": "https://www.instagram.com/reel/DhLM_0iBGIf/",
+     "rel": 5.76,
+     "views": 4453790,
+     "note": "The viewer sits in the performer's seat, and a second, bigger challenge looms right after the first is survived."
+    },
+    {
+     "kind": "watched",
+     "date": "2026-12-19T13:00:04+00:00",
+     "account": "redbull",
+     "niche": "sport and adventure",
+     "url": "https://www.instagram.com/reel/DhIYwH4Bw5v/",
+     "rel": 3.29,
+     "views": 11646172,
+     "note": "The dizzying height promises a drop, and the long preparation keeps postponing it, so viewers wait to see it happen."
+    }
+   ],
+   "window": "midday (best so far for Reels, 1.06x typical, low confidence)",
+   "title": "The Marble Run Inside the Wall",
+   "adaptation": "One continuous shot follows Buddy through a kitchen-wall marble run. Spending gates catch every coin before savings. Buddy moves the savings gate to the top, and the same ride ends differently.",
+   "hooks": [
+    "Why does my savings jar stay empty?",
+    "Savings is last in line. That's the problem.",
+    "Follow one salary through the wall."
+   ],
+   "script": [
+    "Hook: Why does my savings jar stay empty?",
+    "₹25,000 salary coins pour into a wooden marble run. Buddy rides along.",
+    "First gate: Rent, ₹9,000.",
+    "Second gate: Food, ₹7,000.",
+    "Third gate: Bills, ₹4,000.",
+    "Fourth gate: Everything else, ₹5,000.",
+    "Buddy reaches the savings jar. Nothing left. Just a tiny echo.",
+    "Buddy climbs back up, dragging the jar's gate. The camera follows.",
+    "New first gate: Savings, ₹2,000.",
+    "Coins run again. 'Everything else' now gets ₹3,000. The jar fills first.",
+    "Lesson: Save first, then spend what is left.",
+    "Action step: Set an automatic transfer for payday. Start with an amount you can manage."
+   ],
+   "direction": "Warm wooden marble run with tactile clicks. One smooth downward camera move, then a climb back up without cutting. Each gate has a big, clear label. Original playful percussion timed to the coins.",
+   "caption": "Saving what is left often means saving nothing. Try flipping the order: save first, then spend. ₹2,000 is only an example. Pick an amount that still covers your needs.",
+   "cta": "Which gate takes the most in your month? Tell us in the comments.",
+   "fits_genres": [
+    "money-mystery",
+    "plot-twist"
+   ],
+   "shareability_note": "A satisfying ride people can send to a payday spender.",
+   "label": "AI-written idea from patterns counted in real videos; predicted, not yet tested on RXT"
+  },
+  {
+   "id": "scale-is-made-strangely-wrong-20261223",
+   "format_id": "scale-is-made-strangely-wrong",
+   "format": "Scale is made strangely wrong",
+   "patterns": [
+    "scale-is-made-strangely-wrong"
+   ],
+   "created": "2026-12-23T15:14:38+00:00",
+   "local": false,
+   "status": "new",
+   "score": 4.9,
+   "stage": "watching",
+   "confidence": "low",
+   "why": "Wrong scale makes familiar surroundings new and worth inspecting.",
+   "evidence": [
+    {
+     "kind": "watched",
+     "date": "2026-12-10T10:21:38+00:00",
+     "account": "zachking",
+     "niche": "magic and tricks",
+     "url": "https://www.instagram.com/reel/Dgw7LLTNfj8/",
+     "rel": 50.75,
+     "views": 69384183,
+     "note": "The creative contrast between extreme cave exploration and everyday living room furniture.",
+     "opening_words": "I'll find the remote"
+    },
+    {
+     "kind": "watched",
+     "date": "2026-11-22T14:00:05+00:00",
+     "account": "nick.digiovanni",
+     "niche": "food",
+     "url": "https://www.instagram.com/reel/DgC-EFchtBM/",
+     "rel": 12.26,
+     "views": 5278195,
+     "note": "Quick transformations each pay off within seconds, and the flag row shows more places are still coming."
+    },
+    {
+     "kind": "watched",
+     "date": "2026-12-08T15:56:30+00:00",
+     "account": "zachking",
+     "niche": "magic and tricks",
+     "url": "https://www.instagram.com/reel/DgsXyxexfwo/",
+     "rel": 10.16,
+     "views": 13886770,
+     "note": "A small chain reaction keeps growing in scale, so viewers stay to see how big and destructive it gets."
+    },
+    {
+     "kind": "watched",
+     "date": "2026-12-22T00:02:16+00:00",
+     "account": "mrbeast",
+     "niche": "big spectacle",
+     "url": "https://www.instagram.com/reel/DhOtn_0u2Gh/",
+     "rel": 3.31,
+     "views": 31609726,
+     "note": "The absurdity and scale of the giant prop falling creates instant curiosity and visual surprise.",
+     "opening_words": "Go"
+    }
+   ],
+   "window": "midday (best so far for Reels, 1.06x typical, low confidence)",
+   "title": "Expedition Across the Loan Paper",
+   "adaptation": "Ant-sized Buddy treks across a loan paper as wide as a desert. A huge, friendly-looking EMI (monthly payment) sign hides the bigger landmark behind it: the total repayment.",
+   "hooks": [
+    "The small monthly payment is hiding something.",
+    "Buddy shrank. The fine print didn't.",
+    "Read this before you say yes to EMI."
+   ],
+   "script": [
+    "Hook: The small monthly payment is hiding something.",
+    "Tiny Buddy stands on a giant loan paper. A pen lies across it like a fallen tree.",
+    "A bright sign towers ahead: 'Only ₹4,600 a month!'",
+    "EMI means the fixed amount you pay every month.",
+    "Buddy climbs the sign. Behind it: '× 12 months'.",
+    "Example: ₹4,600 × 12 = ₹55,200.",
+    "Buddy trips over a small-print boulder: 'Processing fee ₹1,000', paid separately.",
+    "Total paid: ₹56,200.",
+    "The amount borrowed appears as a shadow: ₹50,000.",
+    "Extra cost of borrowing: ₹6,200.",
+    "Action step: Before signing, ask for the interest rate, all fees and total repayment. Write them down."
+   ],
+   "direction": "Paper dunes, towering letters, an ink lake and long desk-lamp shadows. Start low behind Buddy, then rise slowly to reveal the total. Quiet adventure mood with wind, paper crinkles and soft original strings.",
+   "caption": "A monthly payment can look small while the full cost is much bigger. Check the interest rate, every fee and the total you will repay. Numbers shown are only an example.",
+   "cta": "Save this for the next time you see an EMI offer.",
+   "fits_genres": [
+    "money-mystery",
+    "plot-twist"
+   ],
+   "shareability_note": "Useful to send someone before they sign up for EMI.",
+   "label": "AI-written idea from patterns counted in real videos; predicted, not yet tested on RXT"
   }
  ],
  "generated_for": "2026-12-22T14:08:56+00:00",
- "updated": "2026-12-23T12:57:45+00:00",
- "ideas_tried_at": "2026-12-23T12:57:35+00:00",
- "generated_at": "2026-12-23T12:57:45+00:00"
+ "updated": "2026-12-23T15:14:38+00:00",
+ "ideas_tried_at": "2026-12-23T15:14:21+00:00",
+ "generated_at": "2026-12-23T15:14:38+00:00"
 }
