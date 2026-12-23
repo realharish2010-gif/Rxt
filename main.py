@@ -572,7 +572,21 @@ def make_reel(history, chosen, why, slot, post_time, local, opportunity=None, sp
         # 3 days, ahead of the genre turns. A genre picked by hand or for this slot still wins, and a
         # spare never is one (it could wait for weeks)
         follow = None
-        if genre and not (opportunity or spare):
+        import viral
+        trend = None
+        if genre and genre["id"] == viral.ID:
+            # Harish (2026-12-23): this genre recreates a live trend as it is. A spare can wait for weeks, so
+            # it never is one, and without a trend worth making the turn goes to another genre
+            if not spare and reels.can_make() and not (opportunity and not opportunity.get("viral_trend")):
+                trend = viral.choose(seen, (opportunity or {}).get("viral_trend"))
+            if not trend:
+                try:
+                    genre, genre_why = genres.pick(slot, local, seen, skip={viral.ID})
+                    genre_why += "; no trend was worth recreating for Viral Trend"
+                except Exception as e:
+                    print(f"::warning::Could not pick a Reel genre ({e})")
+                    genre = None
+        if genre and not (opportunity or spare or trend):
             try:
                 if not genres.explicit(slot, local):
                     from intel import hits
@@ -591,7 +605,7 @@ def make_reel(history, chosen, why, slot, post_time, local, opportunity=None, sp
         # so it is not logged on the Reel either (Harish: the two loops stay fully separate)
         chosen.update(trend=None, promo_angle=None, angle="educational", content_type="worked example with numbers",
                       hook_style=None, topic_area=None, invent=True, sequel=None, genre=None,
-                      follow_up=follow, spare=spare)
+                      follow_up=follow, spare=spare, recreate=trend, viral=[trend] if trend else None)
         if sequel:
             chosen["sequel"] = sequel
             why["idea"] = f"sequel of a winning Reel ({sequel['views']} views, typical {sequel['typical']}): {sequel.get('hook') or sequel.get('caption', '')[:80]}"
@@ -608,6 +622,13 @@ def make_reel(history, chosen, why, slot, post_time, local, opportunity=None, sp
                 chosen.update(style=style, style_by="genre")
                 why["style"] = f"{style['label']} ({style_why})"
                 print("Reel style:", why["style"])
+            elif trend and not str(style_why).startswith(styles.EXPLICIT) and viral.style_for(trend):
+                style, style_why = viral.style_for(trend), "closest to how the trend looks"
+                chosen.update(style=style, style_by="genre")
+                why["style"] = f"{style['label']} ({style_why})"
+                print("Reel style:", why["style"])
+            if trend:
+                why["idea"] = f"recreates the viral trend {trend['name']!r} ({genre_why})"
         else:
             why["idea"] = "Claude invents an original concept"
         if opportunity:
@@ -622,7 +643,8 @@ def make_reel(history, chosen, why, slot, post_time, local, opportunity=None, sp
             offered = discover.for_reel(seen, spare=spare)
         chosen["viral"] = offered
         print("Viral trends offered:", ", ".join(t["id"] for t in offered) or "none live")
-        chosen["hook_contest"] = hooks.contest(genre, follow, opportunity, seen, offered) if reels.can_make() else None
+        # a recreated trend brings its own opening
+        chosen["hook_contest"] = hooks.contest(genre, follow, opportunity, seen, offered) if reels.can_make() and not trend else None
     else:
         remake = reels.pick_remake(history, posts)
         if remake and picked != "auto" and (remake.get("angle") or "educational") != picked:
@@ -760,9 +782,16 @@ def make_reel(history, chosen, why, slot, post_time, local, opportunity=None, sp
             shutil.rmtree(outdir / junk, ignore_errors=True)
     if slot:
         tags.update(slot=slot, post_time=post_time)
+    footer = True
+    if chosen.get("recreate"):
+        import viral
+        footer = viral.footer(json.dumps({k: data.get(k) for k in ("scenes", "caption")}, ensure_ascii=False))
+        sound = (chosen["recreate"].get("study") or {}).get("sound")
+        if sound and (outdir / "no_music.m4a").exists():
+            tags["trend_sound"] = sound  # trend_sound.py adds the real recording on Instagram
     post = {
         "day": now.date().isoformat(), "folder": folder, "topic": data["topic"], "template": "reel", **tags,
-        "plan_reasons": why, "caption": reels.caption(data, info), "cover_ms": info["cover_ms"],
+        "plan_reasons": why, "caption": reels.caption(data, info, footer), "cover_ms": info["cover_ms"],
         "render": info, "quality": quality, "run_id": os.environ.get("GITHUB_RUN_ID"), "posted": False,
     }
     line = {"day": now.date().isoformat(), "topic": data["topic"], "template": "reel", **tags}

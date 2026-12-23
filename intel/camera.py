@@ -118,7 +118,8 @@ def _folders():
 def learn_from(db, analysis):
     """Effect of each option on our own results, and the calls that are sure enough to act on."""
     where, reels = _folders(), db.get("reels", {})
-    new = [p for p in analysis.get("posts", []) if p.get("kind") == "reel" and p.get("source") == "bot"]
+    new = [p for p in analysis.get("posts", []) if p.get("kind") == "reel" and p.get("source") == "bot"
+           and p.get("genre") != "viral-trend"]  # its camera is the trend's, not our choice
     old = [p for p in past.reels() if p["media_id"] not in {q["media_id"] for q in new}]
     vals = {**learn.goal_values(old), **learn.goal_values(new)}  # each account against its own typical numbers
     rows = [(reels[where[p["media_id"]]]["choices"], vals[p["media_id"]], past.weight() if p.get("old_account") else 1.0, p["media_id"])

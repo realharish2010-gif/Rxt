@@ -21,6 +21,10 @@ below is the craft and the defaults: a different opener, pace, move or effect th
 welcome. Never change a style's look, light, colours, materials, characters or render settings to get an effect.
 What you film is read back from `film.json` and compared with the views, so do the test for real.
 
+**The genre "Viral Trend" is different** (Harish, 2026-12-23): it recreates a live internet trend as it is, and its
+brief wins over everything below, the opening bang, the number of places and the shot rhythm included: use
+`film.Director(..., trend=True)`, which films the trend's own shots with real hard cuts and no added opening.
+
 ## 0. Direct it: think like a director and a retention editor
 
 You are the director, the director of photography and the editor of a premium short film that

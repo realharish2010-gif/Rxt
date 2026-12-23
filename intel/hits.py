@@ -64,7 +64,8 @@ def follow_up(history, now=None):
         if h.get("follow_up_of"):
             made[h["follow_up_of"]] = made.get(h["follow_up_of"], 0) + 1
     since = now - dt.timedelta(days=s["follow_up_days"] + 1)
-    hits = [p for p in _posts() if views(p) >= s["hit_views"] and made.get(p["media_id"], 0) < s["follow_ups"]
+    # a hit in Viral Trend is followed by the next trend, not by the same one again
+    hits = [p for p in _posts() if p.get("genre") != "viral-trend" and views(p) >= s["hit_views"] and made.get(p["media_id"], 0) < s["follow_ups"]
             and p.get("posted_at") and dt.datetime.fromisoformat(p["posted_at"]) >= since]
     if not hits:
         return None

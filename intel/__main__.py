@@ -1,6 +1,6 @@
 import sys
 
-from . import analyze, backfill, camera, collect, creative, discover, learn, store, tags
+from . import analyze, backfill, camera, collect, creative, discover, learn, store, tags, viral_results
 
 
 def look_at_camera():
@@ -21,6 +21,10 @@ def main(cmd):
         tags.run()
         analyze.run()
         learn.run()
+        try:
+            viral_results.run()
+        except Exception as e:
+            print("::warning::Viral Trend results failed:", e)
         look_at_camera()
         try:  # once a day by itself; a failure here never loses the analytics above
             creative.refresh()
@@ -36,6 +40,7 @@ def main(cmd):
     elif cmd in ("analyse", "analyze"):
         analyze.run()
         learn.run()
+        viral_results.run()
         look_at_camera()
     elif cmd == "trends":
         creative.refresh(force=True)

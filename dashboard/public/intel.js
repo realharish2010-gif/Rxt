@@ -49,6 +49,21 @@
 
   // ------------------------------------------------------------------ Analytics intelligence
 
+  // The Viral Trend genre on its own, next to all other genres (intel/viral_results.py).
+  function viralCard(x) {
+    if (!x || !x.metrics) return "";
+    const pct = ["hook_hold", "watch_through"];
+    const show = (m, n) => (n == null ? "–" : pct.includes(m) ? `${Math.round(n * 100)}%` : num(Math.round(n * 10) / 10));
+    const f = x.follows || {}, per = (g) => (g && g.per_1k_reach != null ? num(g.per_1k_reach) : "–");
+    return `<div class="card" id="ai-viral"><div class="card-head"><h2>Viral Trend genre</h2><span class="muted small">${num(x.reels)} made · middle value of each group</span></div>
+      <p>${esc(x.verdict)}</p>
+      <table style="min-width:0;width:100%"><thead><tr><th></th><th>Viral Trend</th><th>Others</th></tr></thead><tbody>
+        ${x.metrics.map((r) => `<tr><td>${esc(r.label)}</td><td><b>${show(r.metric, r.viral)}</b></td><td>${show(r.metric, r.others)}</td></tr>`).join("")}
+        <tr><td>New followers per 1,000 (estimated)</td><td><b>${per(f.viral)}</b></td><td>${per(f.others)}</td></tr></tbody></table>
+      ${(x.made || []).length ? `<details style="margin-top:12px"><summary>Trends we joined (${x.made.length})</summary><ul class="small" style="padding-left:18px">${x.made.map((m) => `<li>${/^https:\/\//.test(m.permalink || "") ? `<a href="${esc(m.permalink)}" target="_blank" rel="noopener">${esc(m.hook || m.trend || "Reel")}</a>` : esc(m.hook || m.trend || "Reel")} · ${esc(cap(String(m.trend || "").replace(/-/g, " ")))} · ${num(m.views)} views</li>`).join("")}</ul></details>` : ""}
+      <p class="muted small" style="margin:12px 0 0">Instagram gives no follower count per Reel, so that line compares days with a Viral Trend Reel to days without one. The genre gets no extra turns: like every genre, it earns them with views.</p></div>`;
+  }
+
   pages.analytics = async function (v) {
     const d = await cached("/api/intel?part=analytics", 60);
     setOffset((d.schedule || {}).utc_offset);
@@ -68,6 +83,7 @@
         <select id="ai-topic" aria-label="Topic"></select>
       </div>
       <div id="ai-body"></div>
+      ${viralCard(d.viral)}
       <div class="card" id="ai-fb"><div class="card-head"><h2>Facebook Reels</h2><span class="muted small">live from the Facebook Page · to look at only, the bot does not learn from these</span></div><p class="muted small">Loading…</p></div>`);
     facebookCard();
     if (!all.length) {

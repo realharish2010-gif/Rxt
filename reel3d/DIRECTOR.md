@@ -11,6 +11,9 @@ Your brief (topic area, trend, past Reels to avoid repeating) is in `brief.md` i
 Those are the Reels the owner loved. They are the quality bar: yours must be at least that
 lively, with a different idea.
 
+**The genre "Viral Trend" is different** (Harish, 2026-12-23): it recreates a live internet trend as it is, and its
+brief wins over everything below, house style and ending included. Only the scene contract and the limits it names still hold.
+
 ## What you deliver
 
 In your output folder (the path is in your prompt):

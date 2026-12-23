@@ -10,6 +10,9 @@ The goal: **people watch to the end, rewatch, comment and share.** Our account i
 Instagram shows each Reel to ~100-200 strangers first and only pushes the ones they finish,
 replay and share. This skill is about what the Reel says and when. The style decides the look.
 
+**The genre "Viral Trend" is different** (Harish, 2026-12-23): it recreates a live internet trend as it is, and its
+brief wins over everything below, story, ₹, length, text and ending rules included.
+
 ## A story that makes sense (Harish, 2026-12-07: "bad story, I don't understand it, it feels random")
 The look is great; what loses people is a story whose beats don't connect. Every Reel must be a
 real story where each moment is **caused by** the one before it.

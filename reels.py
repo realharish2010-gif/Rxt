@@ -83,7 +83,7 @@ def settings():
 
 # Harish (2026-12-22): he picks the default length himself, 24 seconds or 15
 LENGTHS = {"long": {"seconds": 24, "range": "22 to 25"}, "short": {"seconds": 15, "range": "13 to 16"}}
-OWN_LENGTH = {"who-wins"}  # genres whose brief sets its own length and its own ending
+OWN_LENGTH = {"who-wins", "viral-trend"}  # genres whose brief sets its own length and its own ending
 
 
 def can_make():
@@ -243,7 +243,7 @@ ILLUSTRATION_OK = ("- an illustration of growth at a clearly labelled ASSUMED ye
                    "names a product, or the disclaimer is missing.\n")
 
 
-def review_script(data, ask, allow_illustration=False):
+def review_script(data, ask, allow_illustration=False, note=""):
     """A strict editor pass on every Reel. Only real problems (a broken Rule, a wrong or made-up
     fact) block it; style notes go back to the writer for the next draft but never cost the
     slot its Reel. Returns (ok, blocking problems, style notes)."""
@@ -272,7 +272,7 @@ These are all FINE and must never be blocking:
   viewers to comment, pick a side, guess, save or follow
 - a general action step or rule of thumb ("automate it on salary day", "keep an emergency fund")
 - hook length: it is checked in code (this hook has {hook_words} spoken words, the limit is 8)
-{ILLUSTRATION_OK if allow_illustration else ""}Script: {json.dumps(data, ensure_ascii=False)}
+{ILLUSTRATION_OK if allow_illustration else ""}{note}Script: {json.dumps(data, ensure_ascii=False)}
 Return ONLY JSON: {{"blocking": ["..."], "notes": ["..."]}}"""
     r = ask(prompt, lambda d: isinstance(d.get("blocking"), list))
     blocking = [str(x) for x in r.get("blocking", [])][:6]
@@ -373,6 +373,9 @@ def publish(post, graph, token, uid):
     if not video.exists():
         raise SystemExit(f"{video} is missing (the MP4 is kept as a workflow artifact, not in git)")
     with tempfile.TemporaryDirectory() as tmp:
+        cid = _with_trend_sound(post, graph, token, uid, video, tmp)
+        if cid:
+            return _go_live(cid, graph, token, uid)
         original = None
         for bps in (*FIT_BPS, None):
             try:
@@ -389,9 +392,34 @@ def publish(post, graph, token, uid):
                 print("Sending the smaller Reel", flush=True)
 
 
+def _with_trend_sound(post, graph, token, uid, video, tmp):
+    """The container of a Viral Trend Reel with the trend's own recording on it (trend_sound.py), ready to
+    go live, or None: then the Reel is posted as it was rendered. Nothing is public yet at this point."""
+    import trend_sound
+    got = trend_sound.attach(post, graph, token, uid, video, tmp)
+    if not got:
+        return None
+    try:
+        cid = _container(post, graph, token, uid, *got)
+    except (SystemExit, requests.RequestException) as e:
+        why = str(e.code) if isinstance(e, SystemExit) else type(e).__name__  # a request error's text holds the token
+        print(f"::warning::Instagram did not take the trend's sound, posting with our own music: {why[:300]}")
+        trend_sound.note(False, why)
+        return None
+    trend_sound.note(True)
+    post["trend_sound"]["on_instagram"] = True
+    print(f"Trend sound: {post['trend_sound']['title']!r} from Instagram's library", flush=True)
+    return cid
+
+
 def _publish_once(post, graph, token, uid, video):
+    return _go_live(_container(post, graph, token, uid, video), graph, token, uid)
+
+
+def _container(post, graph, token, uid, video, extra=None):
+    """Uploads the video and waits until Instagram has processed it. Returns the container's id."""
     fields = {"media_type": "REELS", "upload_type": "resumable", "caption": post["caption"],
-              "share_to_feed": "true", "thumb_offset": str(post.get("cover_ms", 1000)), "access_token": token}
+              "share_to_feed": "true", "thumb_offset": str(post.get("cover_ms", 1000)), "access_token": token, **(extra or {})}
     trial = TRIAL_STRATEGY.get(post.get("trial"))
     if trial:  # shown to non-followers first; Meta's trial example sends no share_to_feed
         fields.pop("share_to_feed")
@@ -430,13 +458,17 @@ def _publish_once(post, graph, token, uid, video):
         time.sleep(10)
     else:
         raise SystemExit("Instagram is still processing the Reel after 10 minutes")
+    return cid
+
+
+def _go_live(cid, graph, token, uid):
     r = requests.post(f"{graph}/{uid}/media_publish", data={"creation_id": cid, "access_token": token}, timeout=60)
     if not r.ok:
         raise SystemExit(f"Instagram error: {r.text}")
     return r.json().get("id")
 
 
-def caption(data, info):
+def caption(data, info, footer=True):
     import reels3d
     text = reels3d.trim_hashtags(data["caption"].strip())
     if CFG.get("cta") and not re.search(r"(?i)\bfollow\s+@?rxt", text):
@@ -450,4 +482,4 @@ def caption(data, info):
     srcs = sorted({b["source"] for b in info.get("broll", [])})
     if srcs:
         text += "\n\nStock footage: " + " and ".join(srcs)
-    return (text + "\n\n" + CFG.get("caption_footer", "")).strip()
+    return (text + "\n\n" + (CFG.get("caption_footer", "") if footer else "")).strip()

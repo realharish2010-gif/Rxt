@@ -362,12 +362,42 @@ def soundtrack(info, seed, out):
         if peak > .97:
             mix = mix * (.97 / peak)
         name = f"{name} + voice ({report['lines']} lines)"
-    stereo = np.stack([mix, mix], 1)
+    write_wav(mix, out)
+    if trend_has_sound(pathlib.Path(out).parent):  # Instagram adds the trend's recording itself (trend_sound.py)
+        clean = np.tanh(fx * 1.1) * .9
+        if said is not None:
+            clean = clean * (1 - env * (1 - voice.DUCK)) + said
+        no_music(clean * min(1, .97 / max(1e-6, float(np.abs(clean).max()))), pathlib.Path(out).parent)
+    return name
+
+
+def write_wav(mix, out):
     import wave
     with wave.open(str(out), "wb") as w:
         w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR)
-        w.writeframes((np.clip(stereo, -1, 1) * 32767).astype("<i2").tobytes())
-    return name
+        w.writeframes((np.clip(np.stack([mix, mix], 1), -1, 1) * 32767).astype("<i2").tobytes())
+
+
+def trend_has_sound(folder):
+    try:
+        return bool((json.loads((folder / "viral.json").read_text()).get("study") or {}).get("sound"))
+    except (OSError, ValueError, AttributeError):
+        return False
+
+
+def no_music(mix, folder):
+    """The voice and sound effects alone, small enough to keep in git with the Reel."""
+    import trend_sound
+    wav = folder / "clean.wav"
+    write_wav(mix, wav)
+    try:
+        level = ["-af", loudness_filter(wav)] if float(np.abs(mix).max()) > .01 else []  # silence has no loudness
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(wav), *level, "-c:a", "aac", "-b:a", "160k", "-ar", "48000",
+                        str(folder / trend_sound.CLEAN)], check=True)
+    except Exception as e:  # the Reel then simply keeps our own music
+        print(f"::warning::No version without music ({e})")
+    finally:
+        wav.unlink(missing_ok=True)
 
 
 def loudness_filter(wav, target=-16):
@@ -579,6 +609,9 @@ def settings():
 
 def brief(chosen, history, remake=None):
     """What this Reel should be about, from the same planning as every other post."""
+    if chosen.get("recreate"):  # the Viral Trend genre: the trend is the brief
+        import viral
+        return viral.brief(chosen, history)
     import learning
     lines = [f"Brand: {CFG['brand']} ({CFG['handle']}). Audience and business: {CFG['niche']}",
              f"Voice: {CFG.get('voice', '')}",
@@ -937,7 +970,11 @@ def compliance(script, chosen, ask):
     Claude hadn't even used. Carousels still get it."""
     import reels
     import promo
-    ok, problems, notes = reels.review_script(script, ask, allow_illustration=illustration_ok(chosen))
+    note = ""
+    if chosen.get("recreate"):
+        import viral
+        note = viral.CHECK_NOTE
+    ok, problems, notes = reels.review_script(script, ask, allow_illustration=illustration_ok(chosen), note=note)
     if ok and chosen.get("promo_angle"):
         ok, problems = promo.check(reels.as_carousel(script), ask)
     return ok, problems, notes
@@ -972,6 +1009,9 @@ def build(history, chosen, ask, outdir, remake=None, director=None, scene_name="
     outdir.mkdir(parents=True, exist_ok=True)
     if chosen.get("genre"):  # the music library matches tracks to the genre
         (outdir / "genre.json").write_text(json.dumps({"genre": chosen["genre"]["id"]}) + "\n")
+    if chosen.get("recreate"):
+        import viral
+        viral.record(chosen, outdir)
     feedback, resume = "", False
     start = time.time()
     for attempt, model in enumerate([first, light]):
