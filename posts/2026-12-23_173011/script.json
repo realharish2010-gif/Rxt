@@ -1,0 +1,542 @@
+{
+  "topic": "Survive the month in a submarine: Dadi charges weekly rent that turns into an emergency fund",
+  "scenes": [
+    {
+      "type": "hook",
+      "say": "Why is Dadi charging him rent?",
+      "text": "Why is Dadi charging him rent?"
+    },
+    {
+      "type": "statement",
+      "say": "Why is Dadi charging him rent?",
+      "text": "Why is Dadi charging him rent?"
+    },
+    {
+      "type": "statement",
+      "say": "₹8,000 for one month.",
+      "text": "₹8,000 for one month."
+    },
+    {
+      "type": "statement",
+      "say": "Week one: ₹3,000 on take-out.",
+      "text": "Week one: ₹3,000 on take-out."
+    },
+    {
+      "type": "statement",
+      "say": "So Dadi charges ₹500 bunk rent, weekly.",
+      "text": "So Dadi charges ₹500 bunk rent, weekly."
+    },
+    {
+      "type": "statement",
+      "say": "On MY money?!",
+      "text": "On MY money?!"
+    },
+    {
+      "type": "statement",
+      "say": "Day 12: shoe sale. Skipped.",
+      "text": "Day 12: shoe sale. Skipped."
+    },
+    {
+      "type": "statement",
+      "say": "Day 18: birthday. He baked.",
+      "text": "Day 18: birthday. He baked."
+    },
+    {
+      "type": "statement",
+      "say": "Day 24: cracked phone. Repaired.",
+      "text": "Day 24: cracked phone. Repaired."
+    },
+    {
+      "type": "statement",
+      "say": "Day 29: ₹2,000 burst pipe. Broke!",
+      "text": "Day 29: ₹2,000 burst pipe. Broke!"
+    },
+    {
+      "type": "statement",
+      "say": "Rent saved: ₹500 × 4 weeks = ₹2,000.",
+      "text": "Rent saved: ₹500 × 4 weeks = ₹2,000."
+    },
+    {
+      "type": "statement",
+      "say": "Your emergency money. You're welcome.",
+      "text": "Your emergency money. You're welcome."
+    },
+    {
+      "type": "statement",
+      "say": "Hug charge: ₹50.",
+      "text": "Hug charge: ₹50."
+    },
+    {
+      "type": "cta",
+      "say": "Hug charge: ₹50.",
+      "text": "Hug charge: ₹50."
+    },
+    {
+      "type": "voiceover",
+      "say": "Why is Dadi charging him rent?",
+      "text": ""
+    },
+    {
+      "type": "voiceover",
+      "say": "He had eight thousand for a month.",
+      "text": ""
+    },
+    {
+      "type": "voiceover",
+      "say": "Week one: three thousand on take-out.",
+      "text": ""
+    },
+    {
+      "type": "voiceover",
+      "say": "So Dadi charges bunk rent: five hundred a week.",
+      "text": ""
+    },
+    {
+      "type": "voiceover",
+      "say": "On MY money?!",
+      "text": ""
+    },
+    {
+      "type": "voiceover",
+      "say": "Shoe sale? Skipped.",
+      "text": ""
+    },
+    {
+      "type": "voiceover",
+      "say": "Birthday? He baked.",
+      "text": ""
+    },
+    {
+      "type": "voiceover",
+      "say": "Cracked phone? Repaired.",
+      "text": ""
+    },
+    {
+      "type": "voiceover",
+      "say": "Day twenty-nine: a pipe bursts. He's broke!",
+      "text": ""
+    },
+    {
+      "type": "voiceover",
+      "say": "But Dadi saved all his rent.",
+      "text": ""
+    },
+    {
+      "type": "voiceover",
+      "say": "Your emergency money. You're welcome.",
+      "text": ""
+    },
+    {
+      "type": "voiceover",
+      "say": "Hug charge: fifty.",
+      "text": ""
+    }
+  ],
+  "caption": "Is Dadi unfair, or the only reason he made it? 🤔 And how many days would you last?\nSend this to the friend who is broke by week two.\nFollow RXT for better financial health\n#SurviveTheMonth #MoneyHabits #EmergencyFund #Budgeting #DadiKnows",
+  "format": "Survive the month challenge told as a family debate: is Dadi's rent unfair?",
+  "meta": {
+    "topic": "Survive the month in a submarine: Dadi charges weekly rent that turns into an emergency fund",
+    "format": "Survive the month challenge told as a family debate: is Dadi's rent unfair?",
+    "idea": "Mr. Fino blows week one aboard a tiny submarine, so Dadi takes over and charges weekly rent that secretly becomes the emergency money.",
+    "spine": "Fino has ₹8,000 for the month, but ₹3,000 goes on take-out in week one, so Dadi takes over and charges ₹500 bunk rent every week, but Fino argues it is his own money, so to last he skips a shoe sale, bakes a cake and repairs his phone, but on day 29 a pipe bursts and he has nothing left, so Dadi opens the rent hatch with the ₹2,000 she collected, so Fino hugs Dadi, but the hug costs ₹50.",
+    "hook": "Why is Dadi charging him rent?",
+    "hook_choice": "Used the chosen line word for word: it sets one mystery that the rent hatch answers.",
+    "on_screen": [
+      "Why is Dadi charging him rent?",
+      "₹8,000 for one month.",
+      "Week one: ₹3,000 on take-out.",
+      "So Dadi charges ₹500 bunk rent, weekly.",
+      "On MY money?!",
+      "Day 12: shoe sale. Skipped.",
+      "Day 18: birthday. He baked.",
+      "Day 24: cracked phone. Repaired.",
+      "Day 29: ₹2,000 burst pipe. Broke!",
+      "Rent saved: ₹500 × 4 weeks = ₹2,000.",
+      "Your emergency money. You're welcome.",
+      "Hug charge: ₹50."
+    ],
+    "cta": "Hug charge: ₹50.",
+    "send_to": "The friend who is broke by week two, and whoever in their family quietly saves money for them.",
+    "caption": "Is Dadi unfair, or the only reason he made it? 🤔 And how many days would you last?\nSend this to the friend who is broke by week two.\nFollow RXT for better financial health\n#SurviveTheMonth #MoneyHabits #EmergencyFund #Budgeting #DadiKnows",
+    "set": "vehicle opening: a crimson submarine surfaces and skids across a peach-dawn sea; a teal riveted bunk cabin with portholes and take-out boxes; a brass periscope control room with a big round viewport; a red-alarm flooding engine room",
+    "camera": "A spray-throwing submarine skid, a first cut at 1.4 s to Dadi's open palm, low wides through brass rooms, slow close pushes on small choices, a top-down phone and a red-alarm flood.",
+    "patterns": [
+      "opening-pairs-things-that-don-t-belong",
+      "trivial-act-staged-as-epic-drama"
+    ],
+    "film": {
+      "plan": {
+        "open": "Frame 1: a crimson submarine bursts out of the dawn sea, a camel in the tower and his granny with her palm out.",
+        "places": "Dawn sea (arrival and payoff), teal bunk cabin (the blown week and the rent), brass control room (the curveballs), red engine room (the flood).",
+        "energy": "Skid and palm up front, a comic cabin, tense curveballs as the re-hook, the flood as the peak, warm sunrise release.",
+        "look": "Dadi's palm, the take-out boxes, each temptation, the burst pipe, the coin stacks.",
+        "end": "Dadi's palm is out again, like the first shot, so it loops."
+      },
+      "places": [
+        {
+          "id": "sea",
+          "what": "open teal sea at peach sunrise: detailed crimson submarine with brass portholes, conning tower, rails, spray and wake, far rocks"
+        },
+        {
+          "id": "cabin",
+          "what": "curved teal submarine bunk cabin: riveted ribs, brass pipes, portholes with fish, bunk, stacked take-out boxes, hanging lamp"
+        },
+        {
+          "id": "control",
+          "what": "brass control room: periscope column, round viewport onto deep water, sonar screen, gauges, wheel valves, chart table"
+        },
+        {
+          "id": "engine",
+          "what": "engine room: engine block, fat pipes, red alarm beacon, burst pipe spraying, water rising over the floor"
+        }
+      ],
+      "shots": [
+        {
+          "t": 0.0,
+          "place": "sea",
+          "shot": "full: the submarine surfaces and skids in",
+          "why": "hook"
+        },
+        {
+          "t": 1.4,
+          "place": "sea",
+          "shot": "medium, low: Dadi's open palm and Fino's surprise",
+          "why": "who and what"
+        },
+        {
+          "t": 2.65,
+          "place": "sea",
+          "shot": "close: the envelope of money",
+          "why": "the budget"
+        },
+        {
+          "t": 4.15,
+          "place": "cabin",
+          "shot": "wide: take-out boxes pile up round Fino",
+          "why": "the blown week"
+        },
+        {
+          "t": 6.55,
+          "place": "cabin",
+          "shot": "medium: Dadi marches in, coins hop into her tin",
+          "why": "the rule"
+        },
+        {
+          "t": 9.1,
+          "place": "cabin",
+          "shot": "close, low: Fino's outrage",
+          "why": "the debate"
+        },
+        {
+          "t": 10.75,
+          "place": "control",
+          "shot": "full: a sale torpedo passes the viewport",
+          "why": "re-hook"
+        },
+        {
+          "t": 12.5,
+          "place": "control",
+          "shot": "close, high: the home-made cake",
+          "why": "second choice"
+        },
+        {
+          "t": 14.25,
+          "place": "control",
+          "shot": "top-down: the phone gets repaired",
+          "why": "third choice"
+        },
+        {
+          "t": 15.95,
+          "place": "engine",
+          "shot": "wide, low: the pipe bursts",
+          "why": "the peak"
+        },
+        {
+          "t": 17.55,
+          "place": "engine",
+          "shot": "close: empty wallet",
+          "why": "lowest point"
+        },
+        {
+          "t": 19.05,
+          "place": "sea",
+          "shot": "medium, high: the rent hatch opens on coin stacks",
+          "why": "the reveal"
+        },
+        {
+          "t": 20.95,
+          "place": "sea",
+          "shot": "full: the hug",
+          "why": "release"
+        },
+        {
+          "t": 23.15,
+          "place": "sea",
+          "shot": "medium, low: the hug charge",
+          "why": "punchline and loop"
+        }
+      ],
+      "choices": {
+        "test": "done: the first cut is at 1.4 s",
+        "why": "Treat a tiny family money fight like a submarine war film."
+      }
+    },
+    "idea_scores": [
+      {
+        "concept": "Dadi charges weekly bunk rent aboard a tiny submarine after week one sinks the budget; on day 29 the rent comes back as emergency money.",
+        "scores": {
+          "past_results": 7,
+          "audience_relevance": 9,
+          "trend_fit": 6,
+          "shareability": 8,
+          "save_value": 8,
+          "educational_value": 8,
+          "brand_fit": 9,
+          "growth_potential": 8
+        },
+        "total": 63,
+        "reason": "Family money topic (our best so far), a question hook, a skit with dialogue and a real twist that teaches paying yourself an emergency fund."
+      },
+      {
+        "concept": "Dadi runs the submarine galley like a shop and bills him for every second roti until he plans his food money.",
+        "scores": {
+          "past_results": 6,
+          "audience_relevance": 7,
+          "trend_fit": 5,
+          "shareability": 7,
+          "save_value": 5,
+          "educational_value": 5,
+          "brand_fit": 7,
+          "growth_potential": 6
+        },
+        "total": 48,
+        "reason": "Funny bills but no payoff that changes anything. No data on this shape."
+      },
+      {
+        "concept": "He locks his money in the torpedo tube with a weekly release, and Dadi keeps trying to fire it.",
+        "scores": {
+          "past_results": 5,
+          "audience_relevance": 6,
+          "trend_fit": 5,
+          "shareability": 6,
+          "save_value": 6,
+          "educational_value": 6,
+          "brand_fit": 6,
+          "growth_potential": 5
+        },
+        "total": 45,
+        "reason": "Visual, but close to our hiding-savings Reel and weak on family feeling. No data on this shape."
+      }
+    ],
+    "levers": {
+      "hook_type": "question",
+      "structure": "debate or opinion",
+      "cta_type": "question to comment",
+      "topic_cluster": "family and social money",
+      "objective": "entertain",
+      "test": "Structure = debate or opinion: Fino argues the rent is unfair, the story settles it and the caption asks viewers to judge Dadi.",
+      "opportunity": null
+    },
+    "timeline": {
+      "duration": 25.0,
+      "bpm": 129,
+      "music": {
+        "track": "highlight-reel"
+      },
+      "cover": 1.1,
+      "events": [
+        {
+          "t": 0.0,
+          "kind": "boom",
+          "gain": 0.9
+        },
+        {
+          "t": 0.5,
+          "kind": "whoosh",
+          "gain": 0.7
+        },
+        {
+          "t": 1.13,
+          "kind": "impact"
+        },
+        {
+          "t": 1.3,
+          "kind": "whoosh",
+          "gain": 0.6
+        },
+        {
+          "t": 2.6,
+          "kind": "clink"
+        },
+        {
+          "t": 4.05,
+          "kind": "whoosh"
+        },
+        {
+          "t": 4.5,
+          "kind": "thunk",
+          "gain": 0.6
+        },
+        {
+          "t": 4.85,
+          "kind": "thunk",
+          "gain": 0.6
+        },
+        {
+          "t": 5.3,
+          "kind": "thunk",
+          "gain": 0.7
+        },
+        {
+          "t": 6.45,
+          "kind": "pop"
+        },
+        {
+          "t": 7.55,
+          "kind": "clink",
+          "gain": 0.7
+        },
+        {
+          "t": 7.95,
+          "kind": "clink",
+          "gain": 0.7
+        },
+        {
+          "t": 8.4,
+          "kind": "cash"
+        },
+        {
+          "t": 9.1,
+          "kind": "boing"
+        },
+        {
+          "t": 10.65,
+          "kind": "whoosh"
+        },
+        {
+          "t": 11.75,
+          "kind": "buzz",
+          "gain": 0.6
+        },
+        {
+          "t": 12.45,
+          "kind": "ding"
+        },
+        {
+          "t": 14.2,
+          "kind": "tick"
+        },
+        {
+          "t": 15.1,
+          "kind": "ding"
+        },
+        {
+          "t": 15.4,
+          "kind": "riser",
+          "len": 0.55,
+          "gain": 0.7
+        },
+        {
+          "t": 15.95,
+          "kind": "boom"
+        },
+        {
+          "t": 16.3,
+          "kind": "buzz",
+          "gain": 0.6
+        },
+        {
+          "t": 17.5,
+          "kind": "sad"
+        },
+        {
+          "t": 18.95,
+          "kind": "whoosh"
+        },
+        {
+          "t": 19.15,
+          "kind": "thunk"
+        },
+        {
+          "t": 19.6,
+          "kind": "reveal"
+        },
+        {
+          "t": 19.8,
+          "kind": "clink"
+        },
+        {
+          "t": 20.15,
+          "kind": "clink"
+        },
+        {
+          "t": 21.0,
+          "kind": "ding",
+          "gain": 0.6
+        },
+        {
+          "t": 22.1,
+          "kind": "pop"
+        },
+        {
+          "t": 23.15,
+          "kind": "boing"
+        },
+        {
+          "t": 23.6,
+          "kind": "cash"
+        }
+      ],
+      "voice": [
+        {
+          "t": 0.05,
+          "say": "Why is Dadi charging him rent?"
+        },
+        {
+          "t": 2.1,
+          "say": "He had eight thousand for a month."
+        },
+        {
+          "t": 4.15,
+          "say": "Week one: three thousand on take-out."
+        },
+        {
+          "t": 6.4,
+          "say": "So Dadi charges bunk rent: five hundred a week."
+        },
+        {
+          "t": 9.45,
+          "say": "On MY money?!"
+        },
+        {
+          "t": 10.75,
+          "say": "Shoe sale? Skipped."
+        },
+        {
+          "t": 12.55,
+          "say": "Birthday? He baked."
+        },
+        {
+          "t": 14.25,
+          "say": "Cracked phone? Repaired."
+        },
+        {
+          "t": 15.95,
+          "say": "Day twenty-nine: a pipe bursts. He's broke!"
+        },
+        {
+          "t": 19.05,
+          "say": "But Dadi saved all his rent."
+        },
+        {
+          "t": 21.0,
+          "say": "Your emergency money. You're welcome."
+        },
+        {
+          "t": 23.2,
+          "say": "Hug charge: fifty."
+        }
+      ]
+    }
+  }
+}

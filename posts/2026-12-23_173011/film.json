@@ -1,0 +1,405 @@
+{
+ "style": "inked-cutout",
+ "duration": 25.0,
+ "places": {
+  "sea": {
+   "seconds": 4.17,
+   "objects": 1165,
+   "build_s": 1.0
+  },
+  "cabin": {
+   "seconds": 6.57,
+   "objects": 577,
+   "build_s": 1.9
+  },
+  "control": {
+   "seconds": 5.2,
+   "objects": 525,
+   "build_s": 2.3
+  },
+  "engine": {
+   "seconds": 3.13,
+   "objects": 764,
+   "build_s": 2.0
+  },
+  "dawn": {
+   "seconds": 5.93,
+   "objects": 695,
+   "build_s": 0.7
+  }
+ },
+ "shots": [
+  {
+   "t0": 0.0,
+   "t1": 1.4,
+   "place": "sea",
+   "size": "full",
+   "angle": "eye",
+   "move": "dolly_in+arc_left",
+   "into": "cut",
+   "open": "none",
+   "lens": 34,
+   "fstop": 7.0,
+   "note": "hook"
+  },
+  {
+   "t0": 1.4,
+   "t1": 2.65,
+   "place": "sea",
+   "size": "medium",
+   "angle": "low",
+   "move": "dolly_in",
+   "into": "cut",
+   "open": null,
+   "lens": 40,
+   "fstop": 5.6,
+   "note": "palm"
+  },
+  {
+   "t0": 2.65,
+   "t1": 4.15,
+   "place": "sea",
+   "size": "close",
+   "angle": "eye",
+   "move": "arc_right",
+   "into": "cut",
+   "open": null,
+   "lens": 55,
+   "fstop": 4.0,
+   "note": "the money"
+  },
+  {
+   "t0": 4.15,
+   "t1": 6.55,
+   "place": "cabin",
+   "size": "wide",
+   "angle": "eye",
+   "move": "dolly_in+arc_right",
+   "into": "blend",
+   "open": null,
+   "lens": 29,
+   "fstop": 8.0,
+   "note": "take-out"
+  },
+  {
+   "t0": 6.55,
+   "t1": 9.1,
+   "place": "cabin",
+   "size": "medium",
+   "angle": "eye",
+   "move": "truck_right",
+   "into": "cut",
+   "open": null,
+   "lens": 33,
+   "fstop": 5.6,
+   "note": "rent"
+  },
+  {
+   "t0": 9.1,
+   "t1": 10.75,
+   "place": "cabin",
+   "size": "close",
+   "angle": "low",
+   "move": "dolly_in",
+   "into": "cut",
+   "open": null,
+   "lens": 45,
+   "fstop": 4.0,
+   "note": "my money"
+  },
+  {
+   "t0": 10.75,
+   "t1": 12.5,
+   "place": "control",
+   "size": "full",
+   "angle": "eye",
+   "move": "dolly_in",
+   "into": "whip_left",
+   "open": null,
+   "lens": 32,
+   "fstop": 7.0,
+   "note": "sale"
+  },
+  {
+   "t0": 12.5,
+   "t1": 14.25,
+   "place": "control",
+   "size": "close",
+   "angle": "high",
+   "move": "arc_left",
+   "into": "cut",
+   "open": null,
+   "lens": 41,
+   "fstop": 4.0,
+   "note": "cake"
+  },
+  {
+   "t0": 14.25,
+   "t1": 15.95,
+   "place": "control",
+   "size": "ecu",
+   "angle": "top",
+   "move": "dolly_in",
+   "into": "cut",
+   "open": null,
+   "lens": 44,
+   "fstop": 2.8,
+   "note": "phone"
+  },
+  {
+   "t0": 15.95,
+   "t1": 17.55,
+   "place": "engine",
+   "size": "wide",
+   "angle": "low",
+   "move": "dolly_in+arc_left",
+   "into": "push",
+   "open": null,
+   "lens": 28,
+   "fstop": 8.0,
+   "note": "burst"
+  },
+  {
+   "t0": 17.55,
+   "t1": 19.05,
+   "place": "engine",
+   "size": "close",
+   "angle": "eye",
+   "move": "dolly_in",
+   "into": "cut",
+   "open": null,
+   "lens": 43,
+   "fstop": 4.0,
+   "note": "broke"
+  },
+  {
+   "t0": 19.05,
+   "t1": 20.95,
+   "place": "dawn",
+   "size": "medium",
+   "angle": "high",
+   "move": "dolly_in",
+   "into": "blend",
+   "open": null,
+   "lens": 40,
+   "fstop": 5.6,
+   "note": "rent hatch"
+  },
+  {
+   "t0": 20.95,
+   "t1": 23.15,
+   "place": "dawn",
+   "size": "full",
+   "angle": "eye",
+   "move": "arc_right",
+   "into": "cut",
+   "open": null,
+   "lens": 36,
+   "fstop": 7.0,
+   "note": "emergency money"
+  },
+  {
+   "t0": 23.15,
+   "t1": 25.0,
+   "place": "dawn",
+   "size": "medium",
+   "angle": "low",
+   "move": "dolly_in",
+   "into": "cut",
+   "open": null,
+   "lens": 39,
+   "fstop": 5.6,
+   "note": "hug charge"
+  }
+ ],
+ "hook": [
+  0.0,
+  1.13
+ ],
+ "fx": {
+  "hook": 1.0,
+  "hits": 1,
+  "handheld": 0.0,
+  "energy": 1.2
+ },
+ "set": [
+  {
+   "t0": 0.0,
+   "place": "sea",
+   "size": "full",
+   "score": 0.7,
+   "dressed": 0.45,
+   "textured": 0.43,
+   "bare": 0.0,
+   "void": 0.12,
+   "layers": 1,
+   "subject_hidden": null
+  },
+  {
+   "t0": 1.4,
+   "place": "sea",
+   "size": "medium",
+   "score": 0.76,
+   "dressed": 0.64,
+   "textured": 0.12,
+   "bare": 0.0,
+   "void": 0.23,
+   "layers": 1,
+   "subject_hidden": null
+  },
+  {
+   "t0": 2.65,
+   "place": "sea",
+   "size": "close",
+   "score": 0.85,
+   "dressed": 0.71,
+   "textured": 0.25,
+   "bare": 0.0,
+   "void": 0.03,
+   "layers": 1,
+   "subject_hidden": null
+  },
+  {
+   "t0": 4.15,
+   "place": "cabin",
+   "size": "wide",
+   "score": 0.75,
+   "dressed": 0.5,
+   "textured": 0.5,
+   "bare": 0.0,
+   "void": 0.0,
+   "layers": 2,
+   "subject_hidden": null
+  },
+  {
+   "t0": 6.55,
+   "place": "cabin",
+   "size": "medium",
+   "score": 0.85,
+   "dressed": 0.69,
+   "textured": 0.31,
+   "bare": 0.0,
+   "void": 0.0,
+   "layers": 2,
+   "subject_hidden": null
+  },
+  {
+   "t0": 9.1,
+   "place": "cabin",
+   "size": "close",
+   "score": 0.96,
+   "dressed": 0.91,
+   "textured": 0.09,
+   "bare": 0.0,
+   "void": 0.0,
+   "layers": 2,
+   "subject_hidden": null
+  },
+  {
+   "t0": 10.75,
+   "place": "control",
+   "size": "full",
+   "score": 0.74,
+   "dressed": 0.49,
+   "textured": 0.51,
+   "bare": 0.0,
+   "void": 0.0,
+   "layers": 2,
+   "subject_hidden": null
+  },
+  {
+   "t0": 12.5,
+   "place": "control",
+   "size": "close",
+   "score": 0.8,
+   "dressed": 0.6,
+   "textured": 0.4,
+   "bare": 0.0,
+   "void": 0.0,
+   "layers": 2,
+   "subject_hidden": null
+  },
+  {
+   "t0": 14.25,
+   "place": "control",
+   "size": "ecu",
+   "score": 0.85,
+   "dressed": 0.7,
+   "textured": 0.3,
+   "bare": 0.0,
+   "void": 0.0,
+   "layers": 1,
+   "subject_hidden": null
+  },
+  {
+   "t0": 15.95,
+   "place": "engine",
+   "size": "wide",
+   "score": 0.79,
+   "dressed": 0.57,
+   "textured": 0.43,
+   "bare": 0.0,
+   "void": 0.0,
+   "layers": 2,
+   "subject_hidden": null
+  },
+  {
+   "t0": 17.55,
+   "place": "engine",
+   "size": "close",
+   "score": 0.8,
+   "dressed": 0.6,
+   "textured": 0.4,
+   "bare": 0.0,
+   "void": 0.0,
+   "layers": 2,
+   "subject_hidden": null
+  },
+  {
+   "t0": 19.05,
+   "place": "dawn",
+   "size": "medium",
+   "score": 0.92,
+   "dressed": 0.85,
+   "textured": 0.15,
+   "bare": 0.0,
+   "void": 0.0,
+   "layers": 1,
+   "subject_hidden": null
+  },
+  {
+   "t0": 20.95,
+   "place": "dawn",
+   "size": "full",
+   "score": 0.83,
+   "dressed": 0.72,
+   "textured": 0.17,
+   "bare": 0.0,
+   "void": 0.11,
+   "layers": 1,
+   "subject_hidden": null
+  },
+  {
+   "t0": 23.15,
+   "place": "dawn",
+   "size": "medium",
+   "score": 0.8,
+   "dressed": 0.71,
+   "textured": 0.09,
+   "bare": 0.0,
+   "void": 0.2,
+   "layers": 1,
+   "subject_hidden": null
+  }
+ ],
+ "check": "PASS",
+ "problems": [],
+ "notes": [
+  "flat set in the full shot at 0.0s ('sea'): its dressing sits in one depth layer; add a foreground piece near the lens or detail far behind the subject",
+  "flat set in the medium shot at 1.4s ('sea'): its dressing sits in one depth layer; add a foreground piece near the lens or detail far behind the subject",
+  "flat set in the medium shot at 19.05s ('dawn'): its dressing sits in one depth layer; add a foreground piece near the lens or detail far behind the subject",
+  "flat set in the full shot at 20.95s ('dawn'): its dressing sits in one depth layer; add a foreground piece near the lens or detail far behind the subject",
+  "flat set in the medium shot at 23.15s ('dawn'): its dressing sits in one depth layer; add a foreground piece near the lens or detail far behind the subject",
+  "the last shot is not in the first place: a loop ending (last shot matching the first) helps rewatches"
+ ]
+}

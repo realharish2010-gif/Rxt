@@ -1,0 +1,82 @@
+{
+ "voice": "en-US-AndrewMultilingualNeural",
+ "duration": 25.0,
+ "lines": [
+  {
+   "t": 0.05,
+   "say": "Why is Dadi charging him rent?",
+   "seconds": 1.49,
+   "ends": 1.54
+  },
+  {
+   "t": 2.1,
+   "say": "He had eight thousand for a month.",
+   "seconds": 1.62,
+   "ends": 3.72
+  },
+  {
+   "t": 4.15,
+   "say": "Week one: three thousand on take-out.",
+   "seconds": 2.22,
+   "ends": 6.37,
+   "problem": "runs 0.09 s into the next line (fits after a small speed-up)"
+  },
+  {
+   "t": 6.4,
+   "say": "So Dadi charges bunk rent: five hundred a week.",
+   "seconds": 2.88,
+   "ends": 9.28
+  },
+  {
+   "t": 9.45,
+   "say": "On MY money?!",
+   "seconds": 0.76,
+   "ends": 10.21
+  },
+  {
+   "t": 10.75,
+   "say": "Shoe sale? Skipped.",
+   "seconds": 1.47,
+   "ends": 12.22
+  },
+  {
+   "t": 12.55,
+   "say": "Birthday? He baked.",
+   "seconds": 1.34,
+   "ends": 13.89
+  },
+  {
+   "t": 14.25,
+   "say": "Cracked phone? Repaired.",
+   "seconds": 1.4,
+   "ends": 15.65
+  },
+  {
+   "t": 15.95,
+   "say": "Day twenty-nine: a pipe bursts. He's broke!",
+   "seconds": 3.02,
+   "ends": 18.97,
+   "problem": "runs 0.04 s into the next line (fits after a small speed-up)"
+  },
+  {
+   "t": 19.05,
+   "say": "But Dadi saved all his rent.",
+   "seconds": 1.84,
+   "ends": 20.89,
+   "problem": "runs 0.01 s into the next line (fits after a small speed-up)"
+  },
+  {
+   "t": 21.0,
+   "say": "Your emergency money. You're welcome.",
+   "seconds": 2.11,
+   "ends": 23.11,
+   "problem": "runs 0.03 s into the next line (fits after a small speed-up)"
+  },
+  {
+   "t": 23.2,
+   "say": "Hug charge: fifty.",
+   "seconds": 1.44,
+   "ends": 24.64
+  }
+ ]
+}
