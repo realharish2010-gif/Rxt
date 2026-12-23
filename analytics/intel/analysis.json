@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "updated_at": "2026-12-23T12:39:56+00:00",
+ "updated_at": "2026-12-23T13:37:16+00:00",
  "counts": {
-  "reel": 26,
+  "reel": 27,
   "feed": 4
  },
  "posts": [
@@ -2255,6 +2255,86 @@
    "lift": {},
    "compare_at": null,
    "score": null
+  },
+  {
+   "media_id": "18034406255871892",
+   "posted_at": "2026-12-23T12:28:46+00:00",
+   "kind": "reel",
+   "format": "reel",
+   "source": "bot",
+   "permalink": "https://www.instagram.com/reel/DhSoNSouYEG/",
+   "hook": "MY LANDLORD RETURNED WHAT?",
+   "topic": "Red flag, green flag: a landlord's deposit habits at move-out (move-in photos, a listed deduction, the rest returned)",
+   "cta": "Green flag: please protect this landlord like a rare bird.",
+   "genre": "red-flag-green-flag",
+   "style": "retro-tv",
+   "slot": "evening",
+   "post_time": "21:00",
+   "duration_s": 24.8,
+   "length_band": "20-30 s",
+   "angle": "educational",
+   "trend_format": null,
+   "viral_trend": null,
+   "viral_element": null,
+   "viral_kept": null,
+   "test": "structure = myth vs fact: two landlord myths ('the deposit is gone', 'any cut is cheating'), each answered by a fact and a flag verdict",
+   "idea_score": 66,
+   "template": null,
+   "record": "full",
+   "hook_type": "question",
+   "structure": "myth vs fact",
+   "cta_type": "share or tag a friend",
+   "topic_cluster": "spending habits",
+   "objective": "educate",
+   "values": {
+    "1h": 149
+   },
+   "latest_checkpoint": "1h",
+   "latest": {
+    "views": 149,
+    "reach": 94,
+    "likes": 5,
+    "comments": 0,
+    "saved": 0,
+    "shares": 0,
+    "ig_reels_avg_watch_time": 10620,
+    "total_interactions": 5,
+    "ig_reels_video_view_total_time": 1030225,
+    "reposts": 0,
+    "reels_skip_rate": 33.3
+   },
+   "latest_status": {
+    "views": "measured",
+    "reach": "measured",
+    "likes": "measured",
+    "comments": "measured",
+    "saved": "measured",
+    "shares": "measured",
+    "ig_reels_avg_watch_time": "measured",
+    "total_interactions": "measured",
+    "ig_reels_video_view_total_time": "measured",
+    "reposts": "measured",
+    "reels_skip_rate": "measured"
+   },
+   "derived": {
+    "engagement_rate": 0.0532,
+    "saves_per_1k_reach": 0.0,
+    "shares_per_1k_reach": 0.0,
+    "watch_through": 0.428,
+    "hook_hold": 0.667,
+    "views_per_viewer": 1.59
+   },
+   "legacy": false,
+   "lift": {
+    "1h": {
+     "x": 1.03,
+     "baseline": 145,
+     "n": 7,
+     "log": 0.02702867238791942
+    }
+   },
+   "compare_at": null,
+   "score": null
   }
  ],
  "groups": {
@@ -2837,16 +2917,16 @@
    "best_watch_through": [
     "18082291937765050",
     "18123626627598390",
+    "18034406255871892",
     "17921816763470955",
-    "17984342481135437",
-    "18029233541715423"
+    "17984342481135437"
    ],
    "best_hook_hold": [
     "18029233541715423",
+    "18034406255871892",
     "18082291937765050",
     "17921816763470955",
-    "18123626627598390",
-    "17984342481135437"
+    "18123626627598390"
    ]
   },
   "feed": {
@@ -2891,7 +2971,7 @@
    "id": "retention",
    "name": "Viewers watching less of each Reel",
    "status": "not enough data",
-   "note": "7 Reels with watch time and a known length, needs 10"
+   "note": "8 Reels with watch time and a known length, needs 10"
   },
   {
    "id": "visits_to_follows",
@@ -2992,5 +3072,5 @@
    "audience demographics (under 100 followers)"
   ]
  },
- "updated": "2026-12-23T12:39:56+00:00"
+ "updated": "2026-12-23T13:37:16+00:00"
 }

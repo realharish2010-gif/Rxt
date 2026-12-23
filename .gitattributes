@@ -1,0 +1,4 @@
+# Both the dashboard ("Mark as posted") and a running bot can change these at the same time.
+# The workflows that push them set up this driver (merge_posts.py); anywhere else git merges as usual.
+posts/latest.json merge=posts
+posts/published.json merge=posts
