@@ -306,7 +306,109 @@
      "mark": 24.0
     }
    ]
+  },
+  {
+   "at": "2026-12-23T10:32:14+00:00",
+   "genre": "red-flag-green-flag",
+   "lines": [
+    {
+     "line": "My landlord returned WHAT?",
+     "story": "A tenant moving out expects a fight, but the landlord brings photos from move-in day, a clear list of deductions and the remaining deposit.",
+     "ending": "Green flag: please protect this landlord like a rare bird.",
+     "mark": 71.0
+    },
+    {
+     "line": "He paid the whole bill. Red flag.",
+     "story": "A friend grandly grabs every restaurant bill, gets cheered, then quietly brings up each treat whenever he wants a favour.",
+     "ending": "Red flag: the dinner was free, the reminders are lifetime.",
+     "mark": 67.0
+    },
+    {
+     "line": "This fridge has two locks. Why?",
+     "story": "Flatmates who split everything strictly down to separate shelves are judged against a chill pair who never write anything down and now remember totals very differently.",
+     "ending": "Red flag goes to the chill pair: 'adjust kar lenge' has now entered its third year.",
+     "mark": 63.0
+    },
+    {
+     "line": "Who sends a ₹7 payment request?",
+     "story": "A friend sends tiny payment requests for chai and auto change, but turns out to pay their own share just as exactly and on time.",
+     "ending": "Green flag: annoying, yes, but you have never once had to chase them for ₹700.",
+     "mark": 59.0
+    },
+    {
+     "line": "She has ₹2 lakh. Won't lend ₹2,000.",
+     "story": "A friend calls her stingy for refusing a loan from her emergency fund, though she offers to help him sort out the actual problem.",
+     "ending": "Green flag: it is an emergency fund, and your concert ticket is not an emergency.",
+     "mark": 56.0
+    },
+    {
+     "line": "She asked my salary on date one.",
+     "story": "A first date goes silent when she asks what he earns, then she shares her own salary and rent before he can faint.",
+     "ending": "Green flag: she showed hers first, and he is still hiding behind the menu.",
+     "mark": 49.0
+    },
+    {
+     "line": "Don't tell Mummy what this cost.",
+     "story": "A husband sneaks in new gadgets and tells everyone a smaller price, until his partner finds the bill inside the box.",
+     "ending": "Red flag: the headphones have noise cancellation, sadly the bill does not.",
+     "mark": 44.0
+    },
+    {
+     "line": "You opened my parcel?!",
+     "story": "Two flatmates fight over a parcel and then over a shopper who fills carts at midnight but waits a day before paying, usually deleting everything.",
+     "ending": "Green flag: 14 items in the cart, zero in the house.",
+     "mark": 41.0
+    },
+    {
+     "line": "Your best friend 'forgot' the wallet. Again.",
+     "story": "A friend performs a full pocket-patting drama at every counter, with a replay judge counting each performance.",
+     "ending": "Red flag: the wallet has memory loss only near bills.",
+     "mark": 38.0
+    },
+    {
+     "line": "My flatmate labels every single egg.",
+     "story": "A flatmate writes names and prices on eggs, milk and even the dhaniya, while the other flatmate glares and the verdict meter swings before moving on to more money habits.",
+     "ending": "Green flag: nobody has fought about money here since the Great Paneer War.",
+     "mark": 34.0
+    },
+    {
+     "line": "She checks prices. He's offended.",
+     "story": "A couple argues at a cafe after she reads the price column first, then orders exactly what she wants without worrying when the bill lands.",
+     "ending": "Green flag: the only person at the table not doing maths in panic.",
+     "mark": 31.0
+    },
+    {
+     "line": "He's 30. Papa handles his money.",
+     "story": "A grown man calls his father before every purchase, including socks, and cannot say where his own salary sits.",
+     "ending": "Red flag: Papa is not included in the wedding package, or is he?",
+     "mark": 28.0
+    },
+    {
+     "line": "They fight about money every Sunday.",
+     "story": "Neighbours hear a couple arguing weekly and assume the worst, until the door opens on a snack-filled money check-in with a fierce debate over the pizza budget.",
+     "ending": "Green flag: the only secret between them is who ate the last slice.",
+     "mark": 22.0
+    },
+    {
+     "line": "The office treat that nobody wanted.",
+     "story": "A newly promoted colleague is pushed to throw a party, names a simple budget of samosas and chai, and survives the office's dramatic disappointment.",
+     "ending": "Green flag: promotion received, salary not yet donated.",
+     "mark": 19.0
+    },
+    {
+     "line": "He said no to his own friends.",
+     "story": "A group plans a Goa trip and one friend says it is not in his budget this month, causing outrage until he offers a date he can actually afford.",
+     "ending": "Green flag: he is the only one whose Goa plan has a date.",
+     "mark": 17.0
+    },
+    {
+     "line": "Boss says, 'We're like family here.'",
+     "story": "A boss hands out warm speeches and samosas while an employee asks, again and again, when salary and reimbursements will arrive.",
+     "ending": "Red flag: family also never returns your money.",
+     "mark": 15.0
+    }
+   ]
   }
  ],
- "updated": "2026-12-23T02:52:53+00:00"
+ "updated": "2026-12-23T10:32:14+00:00"
 }

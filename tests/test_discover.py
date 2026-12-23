@@ -114,6 +114,7 @@ class PickTest(Base):
         put(trend("a"), trend("b"))
         used = [{"format": "reel", "viral_trend": x} for x in ("a", "b", "b")]
         self.assertEqual([t["id"] for t in discover.for_reel(used)], ["a"])
+        self.assertEqual([t["id"] for t in discover.for_reel(used[:2])], ["a"])  # both used lately: the older one again
 
     def test_our_results_move_the_ranking(self):
         put(trend("pop", score=8), trend("ours", score=7))
@@ -145,7 +146,9 @@ class IntoTheReelTest(Base):
         g = genres.load()["money-mystery"]
         text = reels3d.brief({"invent": True, "genre": g, "viral": ts, "hook_contest": {"winner": win, "reserves": [], "of": 5}}, [])
         self.assertIn("EXACT WORDS B", text)
-        self.assertNotIn("EXACT WORDS A", text)
+        self.assertLess(text.index("EXACT WORDS B"), text.index("Spare trends"))  # the winner first, the other only as a spare
+        self.assertGreater(text.index("EXACT WORDS A"), text.index("Spare trends"))
+        self.assertIn(discover.CARRY, text)
         self.assertNotIn("OPPORTUNITIES", brief.block("money-mystery", 1, viral=True))
         both = reels3d.brief({"invent": True, "genre": genres.load()["who-wins"], "viral": ts}, [])
         self.assertIn("PICK ONE", both)
