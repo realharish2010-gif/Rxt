@@ -98,6 +98,10 @@
    "reels": 3,
    "levers": []
   },
+  "rich-for-a-night": {
+   "reels": 1,
+   "levers": []
+  },
   "scam-exposed": {
    "reels": 1,
    "levers": []
@@ -118,7 +122,7 @@
  "formats": {
   "reel": {
    "direction": "not enough data",
-   "posts": 6
+   "posts": 7
   },
   "feed": {
    "direction": "not enough data",
@@ -178,5 +182,5 @@
   }
  ],
  "explore_share": 0.33,
- "updated": "2026-12-24T09:39:34+00:00"
+ "updated": "2026-12-24T10:38:47+00:00"
 }
