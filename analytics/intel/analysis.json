@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated_at": "2026-12-24T10:38:46+00:00",
+ "updated_at": "2026-12-24T11:41:53+00:00",
  "counts": {
   "reel": 29,
   "feed": 5
@@ -2332,21 +2332,22 @@
    "topic_cluster": "spending habits",
    "objective": "promote RXT",
    "values": {
-    "1h": 8
+    "1h": 8,
+    "1d": 28
    },
-   "latest_checkpoint": "1h",
+   "latest_checkpoint": "1d",
    "latest": {
-    "views": 8,
-    "reach": 5,
-    "likes": 1,
+    "views": 28,
+    "reach": 26,
+    "likes": 4,
     "comments": 0,
     "saved": 0,
     "shares": 0,
-    "ig_reels_avg_watch_time": 2426,
-    "total_interactions": 1,
-    "ig_reels_video_view_total_time": 12132,
+    "ig_reels_avg_watch_time": 2408,
+    "total_interactions": 4,
+    "ig_reels_video_view_total_time": 62620,
     "reposts": 0,
-    "reels_skip_rate": 66.7
+    "reels_skip_rate": 73.1
    },
    "latest_status": {
     "views": "measured",
@@ -2362,16 +2363,23 @@
     "reels_skip_rate": "measured"
    },
    "derived": {
-    "engagement_rate": 0.2,
+    "engagement_rate": 0.1538,
     "saves_per_1k_reach": 0.0,
     "shares_per_1k_reach": 0.0,
-    "hook_hold": 0.333,
-    "views_per_viewer": 1.6
+    "hook_hold": 0.269,
+    "views_per_viewer": 1.08
    },
    "legacy": false,
-   "lift": {},
-   "compare_at": null,
-   "score": null
+   "lift": {
+    "1d": {
+     "x": 0.18,
+     "baseline": 156,
+     "n": 5,
+     "log": -1.688949975361834
+    }
+   },
+   "compare_at": "1d",
+   "score": 0.18
   },
   {
    "media_id": "18034406255871892",
@@ -3535,5 +3543,5 @@
    "audience demographics (under 100 followers)"
   ]
  },
- "updated": "2026-12-24T10:38:46+00:00"
+ "updated": "2026-12-24T11:41:53+00:00"
 }
