@@ -9,7 +9,7 @@
     {
      "option": "family and social money",
      "goal": "watch",
-     "estimate": 1.15,
+     "estimate": 1.16,
      "n": 8,
      "confidence": "medium",
      "range80": [
@@ -48,7 +48,7 @@
   },
   {
    "lever": "structure",
-   "option": "myth vs fact",
+   "option": "before and after",
    "reels_so_far": 1
   },
   {
@@ -122,7 +122,7 @@
  "formats": {
   "reel": {
    "direction": "not enough data",
-   "posts": 7
+   "posts": 8
   },
   "feed": {
    "direction": "not enough data",
@@ -182,5 +182,5 @@
   }
  ],
  "explore_share": 0.33,
- "updated": "2026-12-24T11:41:53+00:00"
+ "updated": "2026-12-24T12:38:24+00:00"
 }
