@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "version": "20261224",
- "reels_used": 41,
+ "reels_used": 42,
  "old_account_reels": 31,
  "levers": {
   "topic_cluster": {
@@ -208,5 +208,5 @@
   }
  ],
  "explore_share": 0.33,
- "updated": "2026-12-24T14:35:57+00:00"
+ "updated": "2026-12-24T15:39:07+00:00"
 }

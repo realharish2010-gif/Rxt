@@ -408,7 +408,7 @@
       1.05
      ],
      "range95": [
-      0.87,
+      0.86,
       1.09
      ],
      "direction": "worse",
@@ -425,7 +425,7 @@
      "estimate": 0.93,
      "range80": [
       0.86,
-      1.01
+      1.02
      ],
      "range95": [
       0.82,
@@ -440,7 +440,7 @@
     "snap": {
      "n": 3,
      "weight": 2.5,
-     "raw": 1.09,
+     "raw": 1.1,
      "estimate": 1.04,
      "range80": [
       0.97,
@@ -448,7 +448,7 @@
      ],
      "range95": [
       0.93,
-      1.16
+      1.17
      ],
      "direction": "better",
      "confidence": "low",
@@ -638,7 +638,7 @@
      ],
      "range95": [
       0.93,
-      1.12
+      1.13
      ],
      "direction": "better",
      "confidence": "low",
@@ -662,7 +662,7 @@
      ],
      "range95": [
       0.85,
-      1.13
+      1.12
      ],
      "direction": "worse",
      "confidence": "low",
@@ -673,11 +673,11 @@
     "an even mix of moves": {
      "n": 3,
      "weight": 3.0,
-     "raw": 0.98,
+     "raw": 0.97,
      "estimate": 0.99,
      "range80": [
       0.92,
-      1.07
+      1.06
      ],
      "range95": [
       0.88,
@@ -718,7 +718,7 @@
      "raw": 1.03,
      "estimate": 1.02,
      "range80": [
-      0.96,
+      0.95,
       1.09
      ],
      "range95": [
@@ -738,8 +738,8 @@
     "more than half from low, high or top": {
      "n": 4,
      "weight": 3.5,
-     "raw": 0.95,
-     "estimate": 0.97,
+     "raw": 0.96,
+     "estimate": 0.98,
      "range80": [
       0.91,
       1.05
@@ -770,7 +770,7 @@
      ],
      "range95": [
       0.85,
-      1.13
+      1.12
      ],
      "direction": "worse",
      "confidence": "low",
@@ -807,7 +807,7 @@
      "raw": 1.09,
      "estimate": 1.05,
      "range80": [
-      0.97,
+      0.98,
       1.13
      ],
      "range95": [
@@ -836,7 +836,7 @@
      ],
      "range95": [
       0.85,
-      1.13
+      1.12
      ],
      "direction": "worse",
      "confidence": "low",
@@ -1238,8 +1238,8 @@
   }
  },
  "calls": [],
- "measured": 11,
- "updated": "2026-12-24T14:35:57+00:00",
+ "measured": 12,
+ "updated": "2026-12-24T15:39:07+00:00",
  "tried": {
   "cam_opener": {
    "snap": 4,

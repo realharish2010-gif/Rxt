@@ -1,6 +1,6 @@
 # Analytics intelligence
 
-Updated 2026-12-24T14:35:57+00:00 UTC. Posts with numbers: 31 Reels, 5 carousels/photos. Group results are correlations, shrunk toward typical; 'low' confidence can easily be chance.
+Updated 2026-12-24T15:39:07+00:00 UTC. Posts with numbers: 32 Reels, 5 carousels/photos. Group results are correlations, shrunk toward typical; 'low' confidence can easily be chance.
 
 ## Checks
 
@@ -9,7 +9,7 @@ Updated 2026-12-24T14:35:57+00:00 UTC. Posts with numbers: 31 Reels, 5 carousels
 | Reach turning into followers | not enough data | needs 8 daily account readings (collected from now on) |
 | Engaging Reels that do not spread | ok | 0 of the last 9 Reels |
 | Strong first day that fades | not enough data | 0 Reels with 1- and 7-day views, needs 6 |
-| Viewers watching less of each Reel | ok | median watch-through 40% (last 5) vs 34% (5 before); estimated |
+| Viewers watching less of each Reel | ok | median watch-through 44% (last 5) vs 37% (5 before); estimated |
 | Profile visits turning into follows | not enough data | Instagram gives profile visits per post only for carousels and photos; 4 so far, needs 20 |
 | Content attracting the wrong audience | unavailable | Instagram shares audience demographics only from 100 followers (now 316) |
 

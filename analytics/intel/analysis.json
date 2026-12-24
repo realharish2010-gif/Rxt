@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "updated_at": "2026-12-24T14:35:57+00:00",
+ "updated_at": "2026-12-24T15:39:07+00:00",
  "counts": {
-  "reel": 31,
+  "reel": 32,
   "feed": 5
  },
  "posts": [
@@ -2785,6 +2785,86 @@
    "lift": {},
    "compare_at": null,
    "score": null
+  },
+  {
+   "media_id": "17920896303502490",
+   "posted_at": "2026-12-24T14:30:31+00:00",
+   "kind": "reel",
+   "format": "reel",
+   "source": "bot",
+   "permalink": "https://www.instagram.com/reel/DhVa7wJMIlB/",
+   "hook": "One coin wastes ₹4,500",
+   "topic": "A pool's monthly fee against its yearly pass, when swimming stops with the monsoon",
+   "cta": "Kaasu wins: ₹4,500 less to swim",
+   "genre": "who-wins",
+   "style": "cinematic-real",
+   "slot": "evening",
+   "post_time": "20:00",
+   "duration_s": 17.3,
+   "length_band": "under 20 s",
+   "angle": "educational",
+   "trend_format": null,
+   "viral_trend": null,
+   "viral_element": null,
+   "viral_kept": null,
+   "test": "Structure = myth vs fact: Velli states the myth on screen (yearly is cheaper) and the race checks it, ending on the fact in rupees; no lesson line is added, as the genre asks.",
+   "idea_score": 59,
+   "template": null,
+   "record": "full",
+   "hook_type": "mystery or open loop",
+   "structure": "comparison",
+   "cta_type": "question to comment",
+   "topic_cluster": "spending habits",
+   "objective": "educate",
+   "values": {
+    "1h": 41
+   },
+   "latest_checkpoint": "1h",
+   "latest": {
+    "views": 41,
+    "reach": 22,
+    "likes": 1,
+    "comments": 0,
+    "saved": 0,
+    "shares": 0,
+    "ig_reels_avg_watch_time": 9399,
+    "total_interactions": 1,
+    "ig_reels_video_view_total_time": 197395,
+    "reposts": 0,
+    "reels_skip_rate": 19.4
+   },
+   "latest_status": {
+    "views": "measured",
+    "reach": "measured",
+    "likes": "measured",
+    "comments": "measured",
+    "saved": "measured",
+    "shares": "measured",
+    "ig_reels_avg_watch_time": "measured",
+    "total_interactions": "measured",
+    "ig_reels_video_view_total_time": "measured",
+    "reposts": "measured",
+    "reels_skip_rate": "measured"
+   },
+   "derived": {
+    "engagement_rate": 0.0455,
+    "saves_per_1k_reach": 0.0,
+    "shares_per_1k_reach": 0.0,
+    "watch_through": 0.543,
+    "hook_hold": 0.806,
+    "views_per_viewer": 1.86
+   },
+   "legacy": false,
+   "lift": {
+    "1h": {
+     "x": 0.26,
+     "baseline": 157.5,
+     "n": 10,
+     "log": -1.328084975033967
+    }
+   },
+   "compare_at": null,
+   "score": null
   }
  ],
  "groups": {
@@ -3731,7 +3811,7 @@
    "id": "retention",
    "name": "Viewers watching less of each Reel",
    "status": "ok",
-   "note": "median watch-through 40% (last 5) vs 34% (5 before); estimated"
+   "note": "median watch-through 44% (last 5) vs 37% (5 before); estimated"
   },
   {
    "id": "visits_to_follows",
@@ -3848,5 +3928,5 @@
    "audience demographics (under 100 followers)"
   ]
  },
- "updated": "2026-12-24T14:35:57+00:00"
+ "updated": "2026-12-24T15:39:07+00:00"
 }
