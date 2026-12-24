@@ -1,66 +1,56 @@
 {
   "day": "2026-12-24",
-  "folder": "2026-12-24_040927",
-  "topic": "Red flag, green flag: secret savings out of a couple's joint account (Mummy's emergency fund vs Papa's bike)",
+  "folder": "2026-12-24_113921",
+  "topic": "A pool's monthly fee against its yearly pass, when swimming stops with the monsoon",
   "template": "reel",
   "content_type": "worked example with numbers",
   "hook_style": null,
   "topic_area": null,
   "angle": "educational",
   "format": "reel",
-  "hook": "Lalala Pipipi! Papa found the joint account.",
+  "hook": "One coin wastes ₹4,500",
   "local_day": "2026-12-24",
-  "reel_genre": "red-flag-green-flag",
-  "reel_length": "long",
-  "follow_up_of": "18082291937765050",
-  "hook_mark": 67.0,
-  "viral_trend": "lalala-pipipi",
-  "viral_element": "visual",
-  "viral_kept": true,
+  "reel_genre": "who-wins",
+  "reel_length": "own",
   "patterns": [
-    "chapter-icon-row-shows-progress"
+    "open-with-a-bold-claim",
+    "main-payoff-held-back-until-late"
   ],
-  "reel_visual_style": "retro-tv",
+  "reel_visual_style": "cinematic-real",
   "reel_style_by": "genre",
   "reel_engine": "blender",
   "reel_director": "claude",
-  "reel_format": "Red flag, green flag round as a family mini-story on 90s TV sets, carried by the Lalala Pipipi three-mood swing",
-  "slot": "midday",
-  "post_time": "12:30",
+  "reel_format": "Yaaru jeyippa? (Who wins?): a pool race, Kaasu pays monthly, Velli pays the year",
+  "slot": "evening",
+  "post_time": "20:00",
   "plan_reasons": {
-    "angle": "testing promotional posts (25% of posts until there is data)",
+    "angle": "educational until there is data on the other types",
     "content_type": "testing (least tried)",
     "hook_style": "testing (least tried)",
     "topic_area": "testing (least tried)",
-    "promo_angle": "testing (least tried)",
     "template": "testing (rotation)",
-    "format": "the day's plan gives the midday slot a Reel",
-    "style": "Retro 90s TV \u00b7 Realistic (the style set for this genre)",
-    "idea": "Claude invents a new Reel in the genre 'Red flag, green flag' (follow-up 1 of a hit (1091 views): WOULD YOU DATE HIM?)"
+    "format": "the day's plan gives the evening slot a Reel",
+    "style": "Cinematic Real · Realistic (the style set for this genre)",
+    "idea": "Claude invents a new Reel in the genre 'Yaaru jeyippa? (Who wins?)' (the slot plan's genre for the evening slot)"
   },
-  "caption": "Was Mummy wrong to hide it from Papa? \ud83d\udc40 And what money red flag have you seen at home?\nSend this to whoever in your family would spend the emergency fund on a bike.\n\u20b93,000 Mummy took out of their joint account every month for emergencies \u00d7 12 = \u20b936,000. A made-up example.\nFollow RXT for better financial health\n#RXT #FinancialHealth #RedFlagGreenFlag #EmergencyFund #FamilyMoney\n\nEducational content only. This is not personalised financial advice.",
-  "cover_ms": 1600,
+  "caption": "Team Kaasu or Team Velli? 🏊\nSame pool: Kaasu paid ₹1,500 a month and stopped after May, so ₹1,500 × 5 = ₹7,500.\nVelli paid ₹12,000 for the year and swam the same 5 months: ₹4,500 more, or ₹2,400 a swimming month.\nThe yearly pass wins only past 8 months (₹1,500 × 8 = ₹12,000). Example prices; refunds, extra fees and price changes are left out.\nFollow RXT for the next race.\n#RXT #YaaruJeyippa #MoneyTips #SpendingHabits\n\nEducational content only. This is not personalised financial advice.",
+  "cover_ms": 2300,
   "render": {
-    "duration": 24.8,
-    "music": "Pretty Chill (pretty-chill, claude, from 0:40.3) + voice (9 lines)",
-    "cover_ms": 1600,
-    "seed": 515798258,
-    "events": 38,
+    "duration": 17.3,
+    "music": "Blessed (blessed, claude, from 1:20.8) + voice (6 lines)",
+    "cover_ms": 2300,
+    "seed": 301760238,
+    "events": 21,
     "engine": "blender",
-    "style": "retro-tv",
+    "style": "cinematic-real",
     "director": "claude",
     "model": "sonnet"
   },
   "quality": {
     "director": "claude",
-    "format": "Red flag, green flag round as a family mini-story on 90s TV sets, carried by the Lalala Pipipi three-mood swing",
+    "format": "Yaaru jeyippa? (Who wins?): a pool race, Kaasu pays monthly, Velli pays the year",
     "model": "sonnet"
   },
-  "run_id": "51506327256",
-  "posted": true,
-  "crossposts": {
-    "facebook": {
-      "id": "1693699582548995"
-    }
-  }
+  "run_id": "51576932177",
+  "posted": false
 }

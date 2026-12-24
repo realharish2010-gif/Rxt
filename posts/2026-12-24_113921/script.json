@@ -1,0 +1,385 @@
+{
+  "topic": "A pool's monthly fee against its yearly pass, when swimming stops with the monsoon",
+  "scenes": [
+    {
+      "type": "hook",
+      "say": "One coin wastes ₹4,500",
+      "text": "One coin wastes ₹4,500"
+    },
+    {
+      "type": "statement",
+      "say": "₹12,000 each to swim",
+      "text": "₹12,000 each to swim"
+    },
+    {
+      "type": "statement",
+      "say": "Kaasu: ₹1,500 a month",
+      "text": "Kaasu: ₹1,500 a month"
+    },
+    {
+      "type": "statement",
+      "say": "Velli: ₹12,000 a year",
+      "text": "Velli: ₹12,000 a year"
+    },
+    {
+      "type": "statement",
+      "say": "Which coin? Pick one!",
+      "text": "Which coin? Pick one!"
+    },
+    {
+      "type": "statement",
+      "say": "Velli: Yearly is cheaper!",
+      "text": "Velli: Yearly is cheaper!"
+    },
+    {
+      "type": "statement",
+      "say": "Kaasu paid ₹1,500 ₹3,000 ₹4,500 ₹6,000 ₹7,500",
+      "text": "Kaasu paid ₹1,500 ₹3,000 ₹4,500 ₹6,000 ₹7,500"
+    },
+    {
+      "type": "statement",
+      "say": "Velli paid ₹12,000",
+      "text": "Velli paid ₹12,000"
+    },
+    {
+      "type": "statement",
+      "say": "After May: monsoon",
+      "text": "After May: monsoon"
+    },
+    {
+      "type": "statement",
+      "say": "Both stop swimming",
+      "text": "Both stop swimming"
+    },
+    {
+      "type": "statement",
+      "say": "Velli's real price: ₹2,400 a month",
+      "text": "Velli's real price: ₹2,400 a month"
+    },
+    {
+      "type": "cta",
+      "say": "Kaasu wins: ₹4,500 less to swim",
+      "text": "Kaasu wins: ₹4,500 less to swim"
+    },
+    {
+      "type": "voiceover",
+      "say": "One coin wastes four thousand five hundred rupees.",
+      "text": ""
+    },
+    {
+      "type": "voiceover",
+      "say": "Yearly is cheaper!",
+      "text": ""
+    },
+    {
+      "type": "voiceover",
+      "say": "Fifteen hundred a month, then.",
+      "text": ""
+    },
+    {
+      "type": "voiceover",
+      "say": "But after May, monsoon. Both stop swimming.",
+      "text": ""
+    },
+    {
+      "type": "voiceover",
+      "say": "Velli's real price? Twenty-four hundred a month.",
+      "text": ""
+    },
+    {
+      "type": "voiceover",
+      "say": "Kaasu wins: four thousand five hundred less!",
+      "text": ""
+    }
+  ],
+  "caption": "Team Kaasu or Team Velli? 🏊\nSame pool: Kaasu paid ₹1,500 a month and stopped after May, so ₹1,500 × 5 = ₹7,500.\nVelli paid ₹12,000 for the year and swam the same 5 months: ₹4,500 more, or ₹2,400 a swimming month.\nThe yearly pass wins only past 8 months (₹1,500 × 8 = ₹12,000). Example prices; refunds, extra fees and price changes are left out.\nFollow RXT for the next race.\n#RXT #YaaruJeyippa #MoneyTips #SpendingHabits",
+  "format": "Yaaru jeyippa? (Who wins?): a pool race, Kaasu pays monthly, Velli pays the year",
+  "meta": {
+    "topic": "A pool's monthly fee against its yearly pass, when swimming stops with the monsoon",
+    "format": "Yaaru jeyippa? (Who wins?): a pool race, Kaasu pays monthly, Velli pays the year",
+    "idea": "Same pool: Kaasu pays ₹1,500 a month, Velli ₹12,000 for the year, and both stop swimming after May, so Velli's cheaper-looking pass costs ₹4,500 more.",
+    "spine": "Kaasu and Velli both want to swim and each has ₹12,000, so Velli pays the whole year while Kaasu pays month by month; so Velli boasts that yearly is cheaper while Kaasu's payments climb, BUT after May the monsoon comes, so both stop swimming, so Kaasu stops paying at ₹7,500, BUT Velli's ₹12,000 is already gone, so Velli paid ₹2,400 for each month swum, so Kaasu wins: ₹4,500 less for the same swimming.",
+    "hook": "One coin wastes ₹4,500",
+    "on_screen": [
+      "₹12,000 each to swim",
+      "Kaasu: ₹1,500 a month",
+      "Velli: ₹12,000 a year",
+      "Which coin? Pick one!",
+      "Velli: Yearly is cheaper!",
+      "Kaasu paid ₹1,500 ₹3,000 ₹4,500 ₹6,000 ₹7,500",
+      "Velli paid ₹12,000",
+      "After May: monsoon",
+      "Both stop swimming",
+      "Velli's real price: ₹2,400 a month"
+    ],
+    "cta": "Kaasu wins: ₹4,500 less to swim",
+    "caption": "Team Kaasu or Team Velli? 🏊\nSame pool: Kaasu paid ₹1,500 a month and stopped after May, so ₹1,500 × 5 = ₹7,500.\nVelli paid ₹12,000 for the year and swam the same 5 months: ₹4,500 more, or ₹2,400 a swimming month.\nThe yearly pass wins only past 8 months (₹1,500 × 8 = ₹12,000). Example prices; refunds, extra fees and price changes are left out.\nFollow RXT for the next race.\n#RXT #YaaruJeyippa #MoneyTips #SpendingHabits",
+    "patterns": [
+      "open-with-a-bold-claim",
+      "main-payoff-held-back-until-late"
+    ],
+    "camera": "Low from the pool water with a gentle crane down to open, a rising race shot at the diving boards, and one dive under the monsoon water that surfaces on Velli before the answer.",
+    "set": "A sunny public swimming pool with floats and red-white lane ropes; the deep-end diving boards with stepped stands; a tiled changing room with blue lockers and a wall calendar, rain at the window; the same kind of pool empty in the monsoon, seen from under the water.",
+    "idea_scores": [
+      {
+        "concept": "Pool fee: Kaasu pays ₹1,500 monthly, Velli ₹12,000 yearly; the monsoon ends swimming after May.",
+        "scores": {
+          "past_results": 6,
+          "audience_relevance": 8,
+          "trend_fit": 6,
+          "shareability": 8,
+          "save_value": 7,
+          "educational_value": 8,
+          "brand_fit": 9,
+          "growth_potential": 7
+        },
+        "total": 59,
+        "reason": "Yearly-plan traps are everyday (pool, gym, apps); both choices sound sensible and the pictures (stacks, a sunk pass, monsoon) tell it without sound. No data on this genre yet."
+      },
+      {
+        "concept": "Dance class: Velli buys a 30-class card for ₹6,000, Kaasu pays ₹300 at the door; a sprained ankle stops both after 12 classes.",
+        "scores": {
+          "past_results": 5,
+          "audience_relevance": 6,
+          "trend_fit": 5,
+          "shareability": 6,
+          "save_value": 6,
+          "educational_value": 7,
+          "brand_fit": 8,
+          "growth_potential": 5
+        },
+        "total": 48,
+        "reason": "Same lesson with a narrower audience and an injury that feels forced rather than seasonal. No data."
+      },
+      {
+        "concept": "Tiffin service: Kaasu pays ₹100 a meal, Velli ₹2,600 for the month; a surprise trip home leaves half the meals uneaten.",
+        "scores": {
+          "past_results": 5,
+          "audience_relevance": 8,
+          "trend_fit": 4,
+          "shareability": 6,
+          "save_value": 6,
+          "educational_value": 7,
+          "brand_fit": 8,
+          "growth_potential": 5
+        },
+        "total": 49,
+        "reason": "Very relatable for flatmates, but the trip comes out of nowhere and the picture is mostly boxes. No data."
+      }
+    ],
+    "levers": {
+      "hook_type": "bold claim or hot take",
+      "structure": "myth vs fact",
+      "cta_type": "question to comment",
+      "topic_cluster": "spending habits",
+      "objective": "entertain",
+      "test": "Structure = myth vs fact: Velli states the myth on screen (yearly is cheaper) and the race checks it, ending on the fact in rupees; no lesson line is added, as the genre asks.",
+      "opportunity": null
+    },
+    "film": {
+      "plan": {
+        "open": "Both coins bobbing in bright turquoise water with their two prices above them; the camera snaps in and cranes gently down.",
+        "places": "Sunny pool (the choice), diving boards (the race), changing room (May ends), monsoon pool (the result).",
+        "energy": "Bright hook, a quick race, a rainy turn, a quiet dive as the re-hook, then the answer.",
+        "look": "First the two faces and prices, then the stacks, the calendar ticks, the sunk pass, Kaasu's three coins.",
+        "end": "Kaasu under an umbrella with three gold discs (the ₹4,500 never spent) beside them, Velli in the rain, the exact answer on screen."
+      },
+      "places": [
+        {
+          "id": "pool",
+          "what": "a public pool at noon: swim floats, lane ropes, tiled changing block with lifebuoys, diving tower, parasols, loungers, towels, bunting, trees"
+        },
+        {
+          "id": "boards",
+          "what": "the deep end: two blue springboards with coin stacks, stepped stands with red and yellow seats, diving tower, lamp posts, a clock"
+        },
+        {
+          "id": "changing",
+          "what": "a tiled changing room: blue lockers, plank bench, towels, floats on hooks, broom and bucket, a tube light, a ticked wall calendar, rain at the window"
+        },
+        {
+          "id": "monsoon",
+          "what": "the pool in heavy rain: grey-green water with leaves and ripples, folded parasols, a toppled chair, a sunk year pass"
+        }
+      ],
+      "shots": [
+        {
+          "t": 0.0,
+          "place": "pool",
+          "shot": "wide, eye level from the water, snap in and crane down",
+          "why": "hook: both coins, both choices"
+        },
+        {
+          "t": 3.4,
+          "place": "pool",
+          "shot": "close on Velli, slow arc",
+          "why": "Velli boasts and lifts the pass"
+        },
+        {
+          "t": 5.5,
+          "place": "boards",
+          "shot": "full, low, rising; whip in",
+          "why": "the race: stacks and counters"
+        },
+        {
+          "t": 7.7,
+          "place": "changing",
+          "shot": "wide, sideways truck; dip through black (time passes)",
+          "why": "May ends, rain starts"
+        },
+        {
+          "t": 9.5,
+          "place": "changing",
+          "shot": "close on the calendar, small rise",
+          "why": "five ticks, then only rain"
+        },
+        {
+          "t": 11.2,
+          "place": "monsoon",
+          "shot": "medium, from under the water, surfacing on Velli",
+          "why": "re-hook: the unused pass and its real price"
+        },
+        {
+          "t": 13.9,
+          "place": "monsoon",
+          "shot": "full, eye level, slow pull back",
+          "why": "the answer"
+        }
+      ],
+      "choices": {
+        "test": "done: the opening bang is far softer than the style's normal (about a third or less: a small punch-in and shake, a faint flash, no radial blur, no coin rain, no drop-in), so both coins and prices read in frame 1",
+        "why": "A quiet split-second bang keeps both prices readable, and the one dive under the water is saved for the price reveal."
+      }
+    },
+    "timeline": {
+      "duration": 17.3,
+      "bpm": 80,
+      "music": {
+        "track": "blessed"
+      },
+      "cover": 2.3,
+      "events": [
+        {
+          "t": 0.0,
+          "kind": "boom",
+          "gain": 0.55
+        },
+        {
+          "t": 0.6,
+          "kind": "impact",
+          "gain": 0.5
+        },
+        {
+          "t": 1.5,
+          "kind": "pop"
+        },
+        {
+          "t": 3.3,
+          "kind": "whoosh",
+          "gain": 0.6
+        },
+        {
+          "t": 3.45,
+          "kind": "ding"
+        },
+        {
+          "t": 5.4,
+          "kind": "whoosh"
+        },
+        {
+          "t": 5.6,
+          "kind": "cash"
+        },
+        {
+          "t": 5.85,
+          "kind": "clink"
+        },
+        {
+          "t": 6.1,
+          "kind": "clink"
+        },
+        {
+          "t": 6.35,
+          "kind": "clink"
+        },
+        {
+          "t": 6.6,
+          "kind": "clink"
+        },
+        {
+          "t": 7.45,
+          "kind": "whoosh",
+          "gain": 0.6
+        },
+        {
+          "t": 8.0,
+          "kind": "thunk"
+        },
+        {
+          "t": 9.2,
+          "kind": "buzz",
+          "gain": 0.4
+        },
+        {
+          "t": 9.9,
+          "kind": "riser",
+          "len": 1.2,
+          "gain": 0.6
+        },
+        {
+          "t": 11.1,
+          "kind": "whoosh"
+        },
+        {
+          "t": 11.3,
+          "kind": "reveal"
+        },
+        {
+          "t": 13.1,
+          "kind": "sad",
+          "gain": 0.7
+        },
+        {
+          "t": 13.8,
+          "kind": "whoosh"
+        },
+        {
+          "t": 14.05,
+          "kind": "impact"
+        },
+        {
+          "t": 14.5,
+          "kind": "cash"
+        }
+      ],
+      "voice": [
+        {
+          "t": 0.1,
+          "say": "One coin wastes four thousand five hundred rupees."
+        },
+        {
+          "t": 3.5,
+          "who": "velli",
+          "say": "Yearly is cheaper!"
+        },
+        {
+          "t": 5.6,
+          "who": "kaasu",
+          "say": "Fifteen hundred a month, then."
+        },
+        {
+          "t": 7.8,
+          "say": "But after May, monsoon. Both stop swimming."
+        },
+        {
+          "t": 11.3,
+          "say": "Velli's real price? Twenty-four hundred a month."
+        },
+        {
+          "t": 14.05,
+          "say": "Kaasu wins: four thousand five hundred less!"
+        }
+      ]
+    }
+  }
+}

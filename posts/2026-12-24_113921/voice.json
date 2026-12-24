@@ -1,0 +1,44 @@
+{
+ "voice": "en-US-AndrewMultilingualNeural",
+ "duration": 17.3,
+ "lines": [
+  {
+   "t": 0.1,
+   "say": "One coin wastes four thousand five hundred rupees.",
+   "seconds": 3.04,
+   "ends": 3.14
+  },
+  {
+   "t": 3.5,
+   "who": "velli",
+   "say": "Yearly is cheaper!",
+   "seconds": 1.31,
+   "ends": 4.81
+  },
+  {
+   "t": 5.6,
+   "who": "kaasu",
+   "say": "Fifteen hundred a month, then.",
+   "seconds": 1.89,
+   "ends": 7.49
+  },
+  {
+   "t": 7.8,
+   "say": "But after May, monsoon. Both stop swimming.",
+   "seconds": 2.61,
+   "ends": 10.41
+  },
+  {
+   "t": 11.3,
+   "say": "Velli's real price? Twenty-four hundred a month.",
+   "seconds": 2.53,
+   "ends": 13.83
+  },
+  {
+   "t": 14.05,
+   "say": "Kaasu wins: four thousand five hundred less!",
+   "seconds": 3.11,
+   "ends": 17.16
+  }
+ ]
+}

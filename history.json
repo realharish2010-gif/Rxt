@@ -1575,5 +1575,30 @@
     "reel_format": "Red flag, green flag round as a family mini-story on 90s TV sets, carried by the Lalala Pipipi three-mood swing",
     "slot": "midday",
     "post_time": "12:30"
+  },
+  {
+    "day": "2026-12-24",
+    "topic": "A pool's monthly fee against its yearly pass, when swimming stops with the monsoon",
+    "template": "reel",
+    "content_type": "worked example with numbers",
+    "hook_style": null,
+    "topic_area": null,
+    "angle": "educational",
+    "format": "reel",
+    "hook": "One coin wastes \u20b94,500",
+    "local_day": "2026-12-24",
+    "reel_genre": "who-wins",
+    "reel_length": "own",
+    "patterns": [
+      "open-with-a-bold-claim",
+      "main-payoff-held-back-until-late"
+    ],
+    "reel_visual_style": "cinematic-real",
+    "reel_style_by": "genre",
+    "reel_engine": "blender",
+    "reel_director": "claude",
+    "reel_format": "Yaaru jeyippa? (Who wins?): a pool race, Kaasu pays monthly, Velli pays the year",
+    "slot": "evening",
+    "post_time": "20:00"
   }
 ]

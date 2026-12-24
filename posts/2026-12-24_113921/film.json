@@ -1,0 +1,222 @@
+{
+ "style": "cinematic-real",
+ "duration": 17.3,
+ "places": {
+  "pool": {
+   "seconds": 5.5,
+   "objects": 1601,
+   "build_s": 3.4
+  },
+  "boards": {
+   "seconds": 2.2,
+   "objects": 1598,
+   "build_s": 10.5
+  },
+  "changing": {
+   "seconds": 3.5,
+   "objects": 319,
+   "build_s": 19.5
+  },
+  "monsoon": {
+   "seconds": 6.1,
+   "objects": 1681,
+   "build_s": 56.3
+  }
+ },
+ "shots": [
+  {
+   "t0": 0.0,
+   "t1": 3.4,
+   "place": "pool",
+   "size": "wide",
+   "angle": "eye",
+   "move": "crane_down",
+   "into": "cut",
+   "open": "snap",
+   "lens": 32,
+   "fstop": 5.6,
+   "note": "hook: both coins and both choices"
+  },
+  {
+   "t0": 3.4,
+   "t1": 5.5,
+   "place": "pool",
+   "size": "close",
+   "angle": "eye",
+   "move": "arc_left",
+   "into": "cut",
+   "open": null,
+   "lens": 38,
+   "fstop": 2.8,
+   "note": "Velli boasts, pass held up"
+  },
+  {
+   "t0": 5.5,
+   "t1": 7.7,
+   "place": "boards",
+   "size": "full",
+   "angle": "low",
+   "move": "pedestal_up",
+   "into": "whip_right",
+   "open": null,
+   "lens": 32,
+   "fstop": 5.6,
+   "note": "the race: two stacks climb"
+  },
+  {
+   "t0": 7.7,
+   "t1": 9.5,
+   "place": "changing",
+   "size": "wide",
+   "angle": "eye",
+   "move": "truck_left",
+   "into": "dip",
+   "open": null,
+   "lens": 26,
+   "fstop": 4.0,
+   "note": "May ends: rain at the window"
+  },
+  {
+   "t0": 9.5,
+   "t1": 11.2,
+   "place": "changing",
+   "size": "close",
+   "angle": "eye",
+   "move": "crane_up",
+   "into": "cut",
+   "open": null,
+   "lens": 38,
+   "fstop": 3.2,
+   "note": "the calendar: five ticks, then rain"
+  },
+  {
+   "t0": 11.2,
+   "t1": 13.9,
+   "place": "monsoon",
+   "size": "medium",
+   "angle": "high",
+   "move": "static",
+   "into": "defocus",
+   "open": null,
+   "lens": 32,
+   "fstop": 4.0,
+   "note": "under water to the surface: the unused pass, then Velli"
+  },
+  {
+   "t0": 13.9,
+   "t1": 17.3,
+   "place": "monsoon",
+   "size": "full",
+   "angle": "eye",
+   "move": "dolly_out",
+   "into": "cut",
+   "open": null,
+   "lens": 32,
+   "fstop": 4.0,
+   "note": "the answer: Kaasu dry with what was saved"
+  }
+ ],
+ "hook": [
+  0.0,
+  0.6,
+  1.5
+ ],
+ "fx": {
+  "hook": 0.36,
+  "hits": 0,
+  "handheld": 0.45,
+  "energy": 0.9
+ },
+ "set": [
+  {
+   "t0": 0.0,
+   "place": "pool",
+   "size": "wide",
+   "score": 0.65,
+   "dressed": 0.34,
+   "textured": 0.59,
+   "bare": 0.0,
+   "void": 0.06,
+   "layers": 1,
+   "subject_hidden": 0.0
+  },
+  {
+   "t0": 3.4,
+   "place": "pool",
+   "size": "close",
+   "score": 0.72,
+   "dressed": 0.46,
+   "textured": 0.52,
+   "bare": 0.0,
+   "void": 0.03,
+   "layers": 2,
+   "subject_hidden": 0.0
+  },
+  {
+   "t0": 5.5,
+   "place": "boards",
+   "size": "full",
+   "score": 0.67,
+   "dressed": 0.43,
+   "textured": 0.4,
+   "bare": 0.0,
+   "void": 0.17,
+   "layers": 2,
+   "subject_hidden": 0.0
+  },
+  {
+   "t0": 7.7,
+   "place": "changing",
+   "size": "wide",
+   "score": 0.66,
+   "dressed": 0.34,
+   "textured": 0.64,
+   "bare": 0.02,
+   "void": 0.0,
+   "layers": 2,
+   "subject_hidden": 0.0
+  },
+  {
+   "t0": 9.5,
+   "place": "changing",
+   "size": "close",
+   "score": 0.72,
+   "dressed": 0.57,
+   "textured": 0.3,
+   "bare": 0.13,
+   "void": 0.0,
+   "layers": 1,
+   "subject_hidden": null
+  },
+  {
+   "t0": 11.2,
+   "place": "monsoon",
+   "size": "medium",
+   "score": 0.54,
+   "dressed": 0.08,
+   "textured": 0.92,
+   "bare": 0.0,
+   "void": 0.0,
+   "layers": 2,
+   "subject_hidden": 0.0
+  },
+  {
+   "t0": 13.9,
+   "place": "monsoon",
+   "size": "full",
+   "score": 0.65,
+   "dressed": 0.32,
+   "textured": 0.64,
+   "bare": 0.0,
+   "void": 0.04,
+   "layers": 2,
+   "subject_hidden": 0.0
+  }
+ ],
+ "check": "PASS",
+ "problems": [],
+ "notes": [
+  "flat set in the wide shot at 0.0s ('pool'): its dressing sits in one depth layer; add a foreground piece near the lens or detail far behind the subject",
+  "the last shot is not in the first place: a loop ending (last shot matching the first) helps rewatches"
+ ]
+}

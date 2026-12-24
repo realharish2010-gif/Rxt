@@ -1,0 +1,59 @@
+{
+ "schema": 1,
+ "checks": [
+  {
+   "at": "2026-12-24T11:39:21+00:00",
+   "genre": "who-wins",
+   "turned_down": 0,
+   "concepts": [
+    {
+     "story": "\"One coin loses ₹4,500 today.\" Same pool: Kaasu pays ₹1,500 monthly, Velli ₹12,000 yearly, so Velli gloats as Kaasu's payments climb. But after May both quit swimming, so Kaasu's counter stops at ₹7,500 while Velli's pass floats away, already paid.",
+     "places": "sunny public swimming pool; two diving boards with ₹ counters; changing-room wall calendar; empty monsoon poolside",
+     "camera": "Waterline camera, half above, half below; dives under for the May turn, surfaces for the answer.",
+     "look": "Hard summer turquoise and white tiles, red lane ropes, turning grey-green when monsoon arrives.",
+     "ending": "Kaasu wins: ₹4,500 less paid, for the same five months of swimming.",
+     "close": {
+      "place": 1,
+      "story": 4,
+      "camera": 1,
+      "look": 2
+     },
+     "pull": 6,
+     "closest": "Who’s richer at 60?"
+    },
+    {
+     "story": "\"One of us is ₹9,500 behind by December.\" Kaasu drops ₹100 daily; Velli pours ₹3,000 each salary day, so Velli's tank leaps ahead. But three salary days get swallowed by a wedding, a phone and a trip, so Kaasu's drip creeps level, then passes.",
+     "places": "terrace with two glass water tanks of coins; wedding lane below; phone shop shutter; terrace on New Year's Eve",
+     "camera": "Locked side-on cutaway of both tanks; months sweep past behind as the levels rise.",
+     "look": "Flat paper-craft, hot yellow noon cycling through monsoon blue to a December evening of fairy lights.",
+     "ending": "Kaasu wins: ₹36,500 against ₹27,000. Velli skipped just three months.",
+     "close": {
+      "place": 2,
+      "story": 5,
+      "camera": 2,
+      "look": 3
+     },
+     "pull": 5,
+     "closest": "Who’s richer at 60?"
+    },
+    {
+     "story": "\"Velli will be free years before Kaasu.\" Same ₹30 lakh loan: Kaasu pays only the EMI, Velli adds ₹3,000, so viewers guess 1, 2 or 4 years. But both toy trains look neck and neck, until Velli's carriages, each a year of EMIs, start uncoupling.",
+     "places": "miniature hill-railway station; looping viaduct over tea gardens; long dark tunnel; summit station marked FREE",
+     "camera": "Tilt-shift chase beside both trains, blackout in the tunnel, then crane up to reveal the gap.",
+     "look": "Misty dawn greens, red and blue toy trains, warm gold sunlight bursting out at the summit. Label: Example rate: 8.5% a year, 20 years.",
+     "ending": "Velli wins: free 4 years 5 months sooner.",
+     "close": {
+      "place": 1,
+      "story": 4,
+      "camera": 1,
+      "look": 2
+     },
+     "pull": 6,
+     "closest": "Who’s richer at 60?"
+    }
+   ],
+   "chosen": 0
+  }
+ ],
+ "updated": "2026-12-24T11:39:21+00:00"
+}
