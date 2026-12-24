@@ -20,12 +20,26 @@ import queued  # noqa: E402
 import reels  # noqa: E402
 import reels3d  # noqa: E402
 import reels_blender  # noqa: E402
+import reserve  # noqa: E402
 import slots  # noqa: E402
 import trends  # noqa: E402
 import weekly  # noqa: E402
 from intel import collect, content, store, tags  # noqa: E402
 
 REFUSED = 'Instagram upload error: {"debug_info":{"retriable":false,"type":"ProcessingFailedError"}}'
+
+
+class GeminiModels(unittest.TestCase):
+    def test_flash_lite_is_the_last_backup(self):
+        names = ["gemini-3.5-flash-lite", "gemini-3.5-flash", "gemini-3.6-flash", "gemini-3.7-flash", "gemini-3.8-flash", "gemini-3.8-flash-lite-tts",
+                 "gemini-3.4-flash", "gemini-3.1-flash-lite"]
+        client = mock.Mock()
+        client.models.list.return_value = [mock.Mock(supported_actions=["generateContent"]) for _ in names]
+        for m, n in zip(client.models.list.return_value, names):
+            m.name = "models/" + n
+        with mock.patch.object(main, "_MODELS", []), mock.patch.dict(os.environ, {"GEMINI_MODEL": "gemini-3.8-flash"}):
+            got = main.candidate_models(client)
+        self.assertEqual(got, ["gemini-3.8-flash", "gemini-3.7-flash", "gemini-3.6-flash", "gemini-3.5-flash", "gemini-3.5-flash-lite"])
 
 
 class RefusedReelTest(unittest.TestCase):
@@ -508,6 +522,7 @@ class ReelSlotTrendsTest(unittest.TestCase):
         self.old = {"updated": old, "picks": [{"id": "p"}], "patterns": {"updated": old, "notes": ["n"]}}
         self.store.write_text(json.dumps(self.old))
         for p in (mock.patch.object(trends, "STORE", self.store), mock.patch.object(trends, "DIR", d),
+                  mock.patch.object(reserve, "FILE", d / "reserve.json"),  # never the real spare Reels
                   mock.patch.dict(os.environ, {"FORMAT": "reel", "SLOT": "evening", "TEMPLATE": "", "RESTYLE": "",
                                                "OPPORTUNITY": "", "GEMINI_API_KEY": "", "IG_TOKEN": "t", "IG_USER_ID": "u"})):
             p.start()
