@@ -1,0 +1,60 @@
+{
+ "voice": "en-US-AndrewMultilingualNeural",
+ "duration": 24.8,
+ "lines": [
+  {
+   "t": 0.05,
+   "say": "Lalala, pipipi! Papa found the joint account.",
+   "seconds": 2.58,
+   "ends": 2.63
+  },
+  {
+   "t": 2.95,
+   "say": "Mummy takes out three thousand rupees. Every month!",
+   "seconds": 3.17,
+   "ends": 6.12
+  },
+  {
+   "t": 6.45,
+   "say": "Please... tell Papa why?",
+   "seconds": 1.55,
+   "ends": 8.0
+  },
+  {
+   "t": 8.8,
+   "say": "She opens the steel almirah.",
+   "seconds": 1.48,
+   "ends": 10.28
+  },
+  {
+   "t": 10.85,
+   "say": "Thirty-six thousand rupees, for emergencies!",
+   "seconds": 3.1,
+   "ends": 13.95
+  },
+  {
+   "t": 14.2,
+   "say": "Lalala! Papa's dancing!",
+   "seconds": 1.75,
+   "ends": 15.95
+  },
+  {
+   "t": 16.45,
+   "say": "Why hide it? If Papa knew, it'd be a bike.",
+   "seconds": 2.57,
+   "ends": 19.02
+  },
+  {
+   "t": 19.55,
+   "say": "Mummy: green flag.",
+   "seconds": 1.33,
+   "ends": 20.88
+  },
+  {
+   "t": 21.45,
+   "say": "Papa's bike brochure: very, very red.",
+   "seconds": 2.67,
+   "ends": 24.12
+  }
+ ]
+}

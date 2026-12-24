@@ -1059,5 +1059,38 @@
     },
     "measured_at": "2026-12-23T13:15:45+00:00",
     "age_days": 3.0
+  },
+  "18242192779325969": {
+    "media_id": "18242192779325969",
+    "posted_at": "2026-12-20T15:01:30+00:00",
+    "permalink": "https://www.instagram.com/reel/DhLLSO5AcbI/",
+    "caption": "He never missed a card bill. So why does he still owe ₹14,323? Did you see the twist coming? 👇\nBuddy put ₹20,000 of Diwali shopping on his card and paid only the ₹1,000 minimum due every month. 12 months, ₹12,000 paid, never late. He still owes ₹14,323, because ₹6,323 of what he paid was interest.\nThe minimum due only keeps you from being late. Pay the full bill when you can. Illustration at an assumed 36% yearly interest, charged monthly, with no new spends. Real rates vary and aren't guaranteed. Educational only.\n#creditcard #moneytips #personalfinanceindia #financialliteracy #rxt\n\nEducation",
+    "topic": "Paying only a credit card's minimum due: never late, still in debt",
+    "template": "reel",
+    "hook": "Never missed a card bill. Not once.",
+    "folder": "2026-12-20_131121",
+    "content_type": "worked example with numbers",
+    "angle": "educational",
+    "slot": "evening",
+    "post_time": "20:00",
+    "local_day": "2026-12-20",
+    "format": "reel",
+    "reel_genre": "plot-twist",
+    "reel_visual_style": "cinematic-real",
+    "reel_style_by": "genre",
+    "reel_engine": "blender",
+    "reel_director": "claude",
+    "reel_format": "Plot twist",
+    "metrics": {
+      "reach": 175,
+      "saved": 0,
+      "shares": 0,
+      "likes": 2,
+      "comments": 0,
+      "views": 197,
+      "ig_reels_avg_watch_time": 7184
+    },
+    "measured_at": "2026-12-24T04:09:00+00:00",
+    "age_days": 3.0
   }
 }

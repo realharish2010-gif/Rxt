@@ -510,7 +510,125 @@
      "mark": 17.0
     }
    ]
+  },
+  {
+   "at": "2026-12-24T04:09:27+00:00",
+   "genre": "red-flag-green-flag",
+   "lines": [
+    {
+     "line": "Lalala Pipipi! Papa found the joint account.",
+     "trend": "lalala-pipipi",
+     "story": "Papa rages at Mummy's secret withdrawals, pleads for an explanation, then dances when the steel almirah reveals an emergency fund, though the flags disagree about the secrecy.",
+     "ending": "Mummy: GREEN. Papa's new bike brochure: very, very RED.",
+     "mark": 67.0
+    },
+    {
+     "line": "Where did all your money go, Nani?",
+     "trend": "where-did-all-your-money-go",
+     "story": "Grandson Dev suspects Nani is being fooled as she taps through seeds, a sewing machine and tuition for the maid's daughter, while his own taps are all midnight snacks.",
+     "ending": "Nani: GREEN, 'She had a plan.' Dev: RED, 'He had nachos.'",
+     "mark": 63.0
+    },
+    {
+     "line": "In this town, everyone lends Vicky money except me.",
+     "trend": "in-this-town",
+     "story": "Neighbours queue to hand cash to charming Vicky while stingy-looking Farida asks 'Return date?', and the giant flags judge his sweet promises against her little notebook.",
+     "ending": "Farida gets GREEN: 'Only friend Vicky ever repaid.'",
+     "mark": 55.0
+    },
+    {
+     "line": "Lalala Pipipi: the boss wants to 'adjust'.",
+     "trend": "lalala-pipipi",
+     "story": "A tailor's helper swings from rage to pleading to joy as the boss delays wages, offers sweets instead, then pays in full with a written slip for the next date.",
+     "ending": "Written slip: GREEN; sweets as salary: 'RED, even if it's kaju katli.'",
+     "mark": 52.0
+    },
+    {
+     "line": "In this town, everyone says 'next time' except me.",
+     "trend": "in-this-town",
+     "story": "At a chai stall, Meher is the only one in her friend group who ever pays, while a hidden-camera jury flags the 'next time' friend RED, the silent UPI-request sender GREEN, and Meher herself for always grabbing the bill.",
+     "ending": "Meher: RED FLAG, because 'you trained them'.",
+     "mark": 48.0
+    },
+    {
+     "line": "Lalala Pipipi: who ate my half of rent?",
+     "trend": "lalala-pipipi",
+     "story": "Seen from above, flatmate Zoya rages at a short rent jar, pleads with Kabir, then beams when he shows he moved the money to a separate rent account without telling anyone.",
+     "ending": "Kabir: GREEN for the account, RED for the silence.",
+     "mark": 46.0
+    },
+    {
+     "line": "'Grout bhar denge,' he said. It's ₹40,000 short.",
+     "trend": "grout-bhar-denge",
+     "story": "Wedding planner Bunty answers every budget gap with a calm trowel while the couple's friend, who keeps saying no to extras, is booed as a mood killer.",
+     "ending": "The mood killer gets GREEN; Bunty grouts the flag to hide his RED.",
+     "mark": 44.0
+    },
+    {
+     "line": "'Grout bhar denge,' said the groom about debt.",
+     "trend": "grout-bhar-denge",
+     "story": "At a rishta meeting, a calm mason-turned-groom offers to grout every problem, from a leaking tap to an unpaid card bill he mentions far too casually.",
+     "ending": "RED FLAG: 'Grout fills gaps, not minimum dues.'",
+     "mark": 37.0
+    },
+    {
+     "line": "In this town, nobody discusses salary except me.",
+     "trend": "in-this-town",
+     "story": "Loud Pinky announces her pay at the bus stop and the town gasps, until a quiet colleague learns from it that they've been underpaid and asks for a raise.",
+     "ending": "Pinky: GREEN FLAG, 'Loud, but she got you a raise.'",
+     "mark": 33.0
+    },
+    {
+     "line": "In this town, everyone upgraded phones except me.",
+     "trend": "in-this-town",
+     "story": "Arjun's cracked phone gets him mocked at a sangeet, until flags reveal the shiny phones' EMI reminders all ringing in time with the dhol, and Arjun quietly paying for his sister's course.",
+     "ending": "Arjun gets GREEN for money and RED for that screen: 'Bro, tape isn't a plan.'",
+     "mark": 29.0
+    },
+    {
+     "line": "Where did all your money go? Shaadi season.",
+     "trend": "where-did-all-your-money-go",
+     "story": "Cousin Ritu taps through five outfits for five functions, then cousin Sameer repeats one kurta with three different dupattas borrowed from aunties.",
+     "ending": "Sameer: GREEN for budget, RED because 'Mummy wants that dupatta back'.",
+     "mark": 27.0
+    },
+    {
+     "line": "'Grout bhar denge.' My flatmate, about everything.",
+     "trend": "grout-bhar-denge",
+     "story": "Flatmate Jaggu calmly trowels over a broken geyser, a wall crack and the empty bill jar, then surprises everyone by fixing the geyser himself for the cost of one part.",
+     "ending": "GREEN for the geyser, RED for grouting the electricity bill shut.",
+     "mark": 24.0
+    },
+    {
+     "line": "Where did all your money go? Flatmate meeting.",
+     "trend": "where-did-all-your-money-go",
+     "story": "Three flatmates tap through fairy lights, a second air fryer and late-night biryani, while the fourth, who labels their own milk, is put on trial for being boring.",
+     "ending": "The milk labeller gets GREEN: 'Annoying. Never once short on rent.'",
+     "mark": 22.0
+    },
+    {
+     "line": "Lalala Pipipi: she checked the price. Twice!",
+     "trend": "lalala-pipipi",
+     "story": "Imran is furious that his best friend checks every price at the food court, begs her to hurry, then melts when her savings on snacks turn out to be for his birthday cake.",
+     "ending": "GREEN FLAG: 'Slow orderer. Fast friend.'",
+     "mark": 18.0
+    },
+    {
+     "line": "Where did all your money go? Ask Jaan.",
+     "trend": "where-did-all-your-money-go",
+     "story": "A card taps for teddy, cab, cake and surprise flowers as Tanvi shows her boyfriend where her salary went, and each gift gets a flag until the last tap is his 'small loan' from March.",
+     "ending": "Jaan: RED FLAG, 'Romantic. Also a subscription.'",
+     "mark": 16.0
+    },
+    {
+     "line": "Where did all your money go, boss?",
+     "trend": "where-did-all-your-money-go",
+     "story": "An office waiting for late salaries watches the boss tap a card on a gold nameplate, a lobby fountain and a team pizza 'to say sorry'.",
+     "ending": "The pizza gets the biggest RED: 'You can't pay rent in oregano.'",
+     "mark": 14.0
+    }
+   ]
   }
  ],
- "updated": "2026-12-23T10:32:14+00:00"
+ "updated": "2026-12-24T04:09:27+00:00"
 }

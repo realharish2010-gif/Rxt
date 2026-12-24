@@ -1546,5 +1546,34 @@
     "reel_format": "Viral trend: according to a study I just made up",
     "slot": "extra",
     "post_time": "18:45"
+  },
+  {
+    "day": "2026-12-24",
+    "topic": "Red flag, green flag: secret savings out of a couple's joint account (Mummy's emergency fund vs Papa's bike)",
+    "template": "reel",
+    "content_type": "worked example with numbers",
+    "hook_style": null,
+    "topic_area": null,
+    "angle": "educational",
+    "format": "reel",
+    "hook": "Lalala Pipipi! Papa found the joint account.",
+    "local_day": "2026-12-24",
+    "reel_genre": "red-flag-green-flag",
+    "reel_length": "long",
+    "follow_up_of": "18082291937765050",
+    "hook_mark": 67.0,
+    "viral_trend": "lalala-pipipi",
+    "viral_element": "visual",
+    "viral_kept": true,
+    "patterns": [
+      "chapter-icon-row-shows-progress"
+    ],
+    "reel_visual_style": "retro-tv",
+    "reel_style_by": "genre",
+    "reel_engine": "blender",
+    "reel_director": "claude",
+    "reel_format": "Red flag, green flag round as a family mini-story on 90s TV sets, carried by the Lalala Pipipi three-mood swing",
+    "slot": "midday",
+    "post_time": "12:30"
   }
 ]
