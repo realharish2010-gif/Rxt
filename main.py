@@ -132,6 +132,9 @@ def candidate_models(client):
         return names  # not cached: try listing again on the next call
     found.sort(key=_model_version, reverse=True)
     _MODELS[:] = (names + found)[:4]
+    # each full Flash model answers only 20 free questions a day, Flash-Lite 500: with it as the last backup the
+    # rules check, carousels and tags still get an answer when the others are used up or busy (2026-12-24)
+    _MODELS.extend([n for n in found if re.fullmatch(r"gemini-[\d.]+-flash-lite", n) and n not in _MODELS][:1])
     return _MODELS
 
 
