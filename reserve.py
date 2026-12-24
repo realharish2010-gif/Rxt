@@ -173,7 +173,8 @@ def make():
 
 
 # files the run adds lines to, next to the Reel itself: {path: key of the list (None = the file is the list)}
-LOGS = {"claude_usage.json": None, "analytics/intel/claude_usage.json": "runs", "analytics/intel/hook_contests.json": "runs"}
+LOGS = {"claude_usage.json": None, "analytics/intel/claude_usage.json": "runs", "analytics/intel/hook_contests.json": "runs",
+        "analytics/intel/variety.json": "checks"}
 STATES = ("analytics/intel/hook_judge.json", "analytics/intel/claude_limit.json")  # the newer whole file wins
 
 

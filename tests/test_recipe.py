@@ -98,3 +98,20 @@ class ConceptTest(Base):
             ok, seen = MakeReelTest.run_it(self)
         self.assertEqual(seen["concept"], c)
         self.assertEqual(json.loads(self.hist.read_text())[-1]["patterns"], ["a"])
+
+
+class RulesCheckTest(Base):
+    def test_claude_checks_the_rules_when_gemini_cannot(self):
+        def down(prompt, check=None):
+            raise RuntimeError("429 quota")
+        shape = lambda d: isinstance(d.get("blocking"), list)
+        with mock.patch.object(ai, "claude_ready", lambda making=False: (True, None)), \
+                mock.patch.object(ai, "claude_json", return_value={"blocking": ["promises money"]}) as claude:
+            self.assertEqual(reels3d.backed_up(down)("p", shape), {"blocking": ["promises money"]})
+            self.assertEqual(reels3d.backed_up(lambda p, c=None: {"blocking": []})("p", shape), {"blocking": []})
+            self.assertEqual(claude.call_count, 1)
+            claude.return_value = {"x": 1}
+            with self.assertRaises(ValueError):
+                reels3d.backed_up(down)("p", shape)
+        with mock.patch.object(ai, "claude_ready", lambda making=False: (False, "spent")), self.assertRaises(RuntimeError):
+            reels3d.backed_up(down)("p", shape)

@@ -983,6 +983,25 @@ def compliance(script, chosen, ask):
     return ok, problems, notes
 
 
+def backed_up(ask):
+    """ask (Gemini), with Claude behind it: on 2026-12-24 Gemini's daily quota was used up and a Reel went out
+    without its rules check."""
+    def both(prompt, check=None):
+        try:
+            return ask(prompt, check)
+        except Exception as e:
+            print(f"::warning::Gemini could not do the rules check ({str(e)[:120]}); Claude does it")
+            from intel import ai
+            ok, why = ai.claude_ready(making=True)
+            if not ok:
+                raise RuntimeError(f"{str(e)[:200]}; no Claude either: {why}")
+            data = ai.claude_json(prompt, "rules-check")
+            if check and check(data) is False:  # checks either assert or return True/False (main.gemini_json)
+                raise ValueError("the answer was not in the shape asked for")
+            return data
+    return both
+
+
 def build(history, chosen, ask, outdir, remake=None, director=None, scene_name="scene.js", renderer=None):
     """Claude directs and checks -> render. Returns (script, render info, quality) or None.
     director / scene_name / renderer: the Blender styles (reels_blender.build) swap these in;
@@ -1039,7 +1058,7 @@ def build(history, chosen, ask, outdir, remake=None, director=None, scene_name="
         script = as_script(meta)
         if os.environ.get("GEMINI_API_KEY"):
             try:
-                ok, problems, notes = compliance(script, chosen, ask)
+                ok, problems, notes = compliance(script, chosen, backed_up(ask))
             except Exception as e:
                 # Harish (2026-12-01): Gemini being down or out of quota says nothing about the
                 # Reel, so it still goes out. Promotional Reels stay blocked: their claims about
