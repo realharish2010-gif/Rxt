@@ -10,16 +10,6 @@
   "confidence": "low",
   "verdict": "still testing"
  },
- "opening-line-speaks-straight-to-you": {
-  "reels": 2,
-  "estimate": 1.05,
-  "range80": [
-   0.7,
-   1.59
-  ],
-  "confidence": "low",
-  "verdict": "still testing"
- },
  "sudden-mishap-just-as-things-settle": {
   "reels": 1,
   "estimate": 0.97,
@@ -40,6 +30,16 @@
   "confidence": "low",
   "verdict": "still testing"
  },
+ "opening-line-speaks-straight-to-you": {
+  "reels": 2,
+  "estimate": 1.05,
+  "range80": [
+   0.7,
+   1.59
+  ],
+  "confidence": "low",
+  "verdict": "still testing"
+ },
  "two-ways-of-living-side-by-side": {
   "reels": 1,
   "estimate": 1.08,
@@ -50,5 +50,5 @@
   "confidence": "low",
   "verdict": "still testing"
  },
- "updated": "2026-12-24T00:09:03+00:00"
+ "updated": "2026-12-24T00:30:29+00:00"
 }
