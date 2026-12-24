@@ -13,11 +13,15 @@
     "one-unbroken-shot-sustains-an-impossible-space",
     "real-time-uncut-take-links-the-change"
    ],
-   "stage": "accelerating",
+   "stage": "watching",
    "stage_history": [
     {
      "stage": "accelerating",
      "date": "2026-12-23T15:14:21+00:00"
+    },
+    {
+     "stage": "watching",
+     "date": "2026-12-24T13:43:10+00:00"
     }
    ],
    "confidence": "low",
@@ -100,100 +104,6 @@
      "rel": 3.29,
      "views": 11646172,
      "note": "The dizzying height promises a drop, and the long preparation keeps postponing it, so viewers wait to see it happen."
-    }
-   ],
-   "score": 6.4
-  },
-  {
-   "id": "scale-is-made-strangely-wrong",
-   "category": "visual",
-   "name": "Scale is made strangely wrong",
-   "mechanic": "Objects are shown hugely oversized, or the viewpoint is shrunk so ordinary things become vast.",
-   "why": "Wrong scale makes familiar surroundings new and worth inspecting.",
-   "how_to": "Drop the hero to insect size, or let one everyday item tower over the street.",
-   "added": "2026-12-23T12:48:37+00:00",
-   "merged": [
-    "oversized-odd-objects-in-ordinary-places",
-    "tiny-viewpoint-turns-objects-into-landscapes"
-   ],
-   "stage": "watching",
-   "stage_history": [
-    {
-     "stage": "watching",
-     "date": "2026-12-23T15:14:21+00:00"
-    }
-   ],
-   "confidence": "low",
-   "hits": 4.0,
-   "ordinary": 0,
-   "lift": null,
-   "lift_low": null,
-   "accounts": 3,
-   "niches": [
-    "big spectacle",
-    "food",
-    "magic and tricks"
-   ],
-   "local": false,
-   "often_with": {
-    "one-unbroken-take-carries-the-change": 2,
-    "opening-pairs-things-that-don-t-belong": 1,
-    "trivial-act-staged-as-epic-drama": 1,
-    "sudden-mishap-just-as-things-settle": 1,
-    "first-impression-proves-completely-wrong": 1,
-    "chapter-icon-row-shows-progress": 1,
-    "show-the-stages-from-raw-to-finished": 1,
-    "watch-something-slowly-become-something-else": 1,
-    "coming-action-laid-out-from-start": 1,
-    "each-step-escalates-the-last": 1,
-    "careless-act-where-safety-matters-most": 1,
-    "total-calm-in-the-middle-of-chaos": 1
-   },
-   "first_seen": "2026-11-22T14:00:05+00:00",
-   "last_seen": "2026-12-22T00:02:16+00:00",
-   "ours": 0,
-   "evidence": [
-    {
-     "kind": "watched",
-     "date": "2026-12-10T10:21:38+00:00",
-     "account": "zachking",
-     "niche": "magic and tricks",
-     "url": "https://www.instagram.com/reel/Dgw7LLTNfj8/",
-     "rel": 50.75,
-     "views": 69384183,
-     "note": "The creative contrast between extreme cave exploration and everyday living room furniture.",
-     "opening_words": "I'll find the remote"
-    },
-    {
-     "kind": "watched",
-     "date": "2026-11-22T14:00:05+00:00",
-     "account": "nick.digiovanni",
-     "niche": "food",
-     "url": "https://www.instagram.com/reel/DgC-EFchtBM/",
-     "rel": 12.26,
-     "views": 5278195,
-     "note": "Quick transformations each pay off within seconds, and the flag row shows more places are still coming."
-    },
-    {
-     "kind": "watched",
-     "date": "2026-12-08T15:56:30+00:00",
-     "account": "zachking",
-     "niche": "magic and tricks",
-     "url": "https://www.instagram.com/reel/DgsXyxexfwo/",
-     "rel": 10.16,
-     "views": 13886770,
-     "note": "A small chain reaction keeps growing in scale, so viewers stay to see how big and destructive it gets."
-    },
-    {
-     "kind": "watched",
-     "date": "2026-12-22T00:02:16+00:00",
-     "account": "mrbeast",
-     "niche": "big spectacle",
-     "url": "https://www.instagram.com/reel/DhOtn_0u2Gh/",
-     "rel": 3.31,
-     "views": 31609726,
-     "note": "The absurdity and scale of the giant prop falling creates instant curiosity and visual surprise.",
-     "opening_words": "Go"
     }
    ],
    "score": 4.9
@@ -3623,6 +3533,104 @@
    "score": 4.3
   },
   {
+   "id": "scale-is-made-strangely-wrong",
+   "category": "visual",
+   "name": "Scale is made strangely wrong",
+   "mechanic": "Objects are shown hugely oversized, or the viewpoint is shrunk so ordinary things become vast.",
+   "why": "Wrong scale makes familiar surroundings new and worth inspecting.",
+   "how_to": "Drop the hero to insect size, or let one everyday item tower over the street.",
+   "added": "2026-12-23T12:48:37+00:00",
+   "merged": [
+    "oversized-odd-objects-in-ordinary-places",
+    "tiny-viewpoint-turns-objects-into-landscapes"
+   ],
+   "stage": "declining",
+   "stage_history": [
+    {
+     "stage": "watching",
+     "date": "2026-12-23T15:14:21+00:00"
+    },
+    {
+     "stage": "declining",
+     "date": "2026-12-24T13:43:10+00:00"
+    }
+   ],
+   "confidence": "low",
+   "hits": 4.0,
+   "ordinary": 0,
+   "lift": null,
+   "lift_low": null,
+   "accounts": 3,
+   "niches": [
+    "big spectacle",
+    "food",
+    "magic and tricks"
+   ],
+   "local": false,
+   "often_with": {
+    "one-unbroken-take-carries-the-change": 2,
+    "opening-pairs-things-that-don-t-belong": 1,
+    "trivial-act-staged-as-epic-drama": 1,
+    "sudden-mishap-just-as-things-settle": 1,
+    "first-impression-proves-completely-wrong": 1,
+    "chapter-icon-row-shows-progress": 1,
+    "show-the-stages-from-raw-to-finished": 1,
+    "watch-something-slowly-become-something-else": 1,
+    "coming-action-laid-out-from-start": 1,
+    "each-step-escalates-the-last": 1,
+    "careless-act-where-safety-matters-most": 1,
+    "total-calm-in-the-middle-of-chaos": 1
+   },
+   "first_seen": "2026-11-22T14:00:05+00:00",
+   "last_seen": "2026-12-22T00:02:16+00:00",
+   "ours": 0,
+   "evidence": [
+    {
+     "kind": "watched",
+     "date": "2026-12-10T10:21:38+00:00",
+     "account": "zachking",
+     "niche": "magic and tricks",
+     "url": "https://www.instagram.com/reel/Dgw7LLTNfj8/",
+     "rel": 50.75,
+     "views": 69384183,
+     "note": "The creative contrast between extreme cave exploration and everyday living room furniture.",
+     "opening_words": "I'll find the remote"
+    },
+    {
+     "kind": "watched",
+     "date": "2026-11-22T14:00:05+00:00",
+     "account": "nick.digiovanni",
+     "niche": "food",
+     "url": "https://www.instagram.com/reel/DgC-EFchtBM/",
+     "rel": 12.26,
+     "views": 5278195,
+     "note": "Quick transformations each pay off within seconds, and the flag row shows more places are still coming."
+    },
+    {
+     "kind": "watched",
+     "date": "2026-12-08T15:56:30+00:00",
+     "account": "zachking",
+     "niche": "magic and tricks",
+     "url": "https://www.instagram.com/reel/DgsXyxexfwo/",
+     "rel": 10.16,
+     "views": 13886770,
+     "note": "A small chain reaction keeps growing in scale, so viewers stay to see how big and destructive it gets."
+    },
+    {
+     "kind": "watched",
+     "date": "2026-12-22T00:02:16+00:00",
+     "account": "mrbeast",
+     "niche": "big spectacle",
+     "url": "https://www.instagram.com/reel/DhOtn_0u2Gh/",
+     "rel": 3.31,
+     "views": 31609726,
+     "note": "The absurdity and scale of the giant prop falling creates instant curiosity and visual surprise.",
+     "opening_words": "Go"
+    }
+   ],
+   "score": 3.4
+  },
+  {
    "id": "doubter-or-rival-is-visibly-won-over",
    "category": "psychology",
    "name": "Doubter or rival is visibly won over",
@@ -3840,13 +3848,13 @@
  ],
  "measured": {
   "duration": {
-   "hit": 36.7,
-   "ordinary": 56.5,
-   "ours": 20.0
+   "hit": 35.05,
+   "ordinary": 55.8,
+   "ours": 24.0
   },
   "shot_s": {
-   "hit": 2.92,
-   "ordinary": 3.65,
+   "hit": 3.02,
+   "ordinary": 4.65,
    "ours": 2.4
   },
   "first_cut": {
@@ -3855,65 +3863,65 @@
    "ours": 2.25
   },
   "motion": {
-   "hit": 2.97,
-   "ordinary": 3.4,
-   "ours": 2.48
+   "hit": 2.59,
+   "ordinary": 2.97,
+   "ours": 2.4
   },
   "opening_motion": {
-   "hit": 2.41,
-   "ordinary": 2.67,
-   "ours": 5.58
+   "hit": 2.08,
+   "ordinary": 2.37,
+   "ours": 5.71
   },
   "brightness": {
-   "hit": 43,
-   "ordinary": 40.0,
-   "ours": 35.0
+   "hit": 42.0,
+   "ordinary": 40,
+   "ours": 33
   },
   "colour": {
-   "hit": 32,
-   "ordinary": 32.5,
-   "ours": 53.5
+   "hit": 32.0,
+   "ordinary": 32,
+   "ours": 53
   }
  },
  "coverage": {
-  "magic and tricks": 6,
-  "food": 6,
-  "money": 4,
-  "sport and adventure": 4,
-  "comedy": 4,
+  "magic and tricks": 8,
+  "food": 8,
+  "sport and adventure": 6,
+  "comedy": 6,
+  "money": 5,
+  "animation": 4,
   "brands": 3,
   "big spectacle": 3,
+  "art and craft": 3,
   "cars": 3,
-  "art and craft": 2,
   "magic": 2,
-  "animation": 2,
   "design": 2,
   "architecture": 2,
+  "film and photography": 2,
   "travel": 2,
   "learning and ideas": 2,
   "satisfying": 1,
   "fitness and health": 1,
   "technology": 1,
   "live and gaming": 1,
-  "music and dance": 1,
-  "film and photography": 1
+  "music and dance": 1
  },
  "totals": {
-  "hits": 37,
-  "ordinary": 16,
-  "ours": 6,
-  "watched": 49
+  "hits": 45,
+  "ordinary": 21,
+  "ours": 9,
+  "watched": 61
  },
- "round_at": "2026-12-23T15:14:21+00:00",
+ "round_at": "2026-12-24T13:43:10+00:00",
  "swapped_at": "2026-12-23T12:47:53+00:00",
  "errors": [
-  "@coolman: Invalid user id"
+  "Sorting the notes into patterns failed; they wait for the next round"
  ],
  "panel": {
   "accounts": 104,
   "niches": 32,
-  "read": 78,
-  "with_files": 52
+  "read": 86,
+  "with_files": 58
  },
- "updated": "2026-12-23T15:14:21+00:00"
+ "updated": "2026-12-24T13:43:10+00:00"
 }

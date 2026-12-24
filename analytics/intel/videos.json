@@ -2006,7 +2006,854 @@
     "two-ways-of-living-side-by-side",
     "counterintuitive-result-overturns-the-obvious-bet"
    ]
+  },
+  {
+   "id": "17972580693192607",
+   "group": "hit",
+   "account": "youneszarou",
+   "niche": "magic and tricks",
+   "url": "https://www.instagram.com/reel/DgZ93gzxjn9/",
+   "posted": "2026-12-01T12:22:23+00:00",
+   "watched_at": "2026-12-24T13:42:23+00:00",
+   "rel": 13.07,
+   "views": 67668331,
+   "subject": "funny dog cleans a dirty plate",
+   "environment": "inside a dishwasher",
+   "look": "fisheye lens, bright home kitchen, comedic angle",
+   "camera": "static camera from inside the dishwasher looking out",
+   "story": "dishwasher door closes, water turns on, a small dog opens the dishwasher and licks the dirty plate clean.",
+   "ending": "the dog licks the last peas off the plate inside the dishwasher.",
+   "why": "unexpected perspective from inside a dishwasher combined with the surprise appearance of a pet.",
+   "measured": {
+    "duration": 16.0,
+    "cuts": 0,
+    "shot_s": 16.0,
+    "first_cut": null,
+    "motion": 1.43,
+    "opening_motion": 0.55,
+    "brightness": 30,
+    "colour": 27
+   },
+   "seen": "video",
+   "by": "gemini",
+   "notes": [
+    {
+     "category": "attention",
+     "what": "POV from inside a closed dishwasher looking out",
+     "effect": "creates instant curiosity about what is happening",
+     "at": 0.0
+    },
+    {
+     "category": "storytelling",
+     "what": "unexpected animal appears inside an appliance after water starts",
+     "effect": "delightful surprise payoff for the viewer",
+     "at": 7.0
+    }
+   ],
+   "patterns": []
+  },
+  {
+   "id": "18101434274127905",
+   "group": "hit",
+   "account": "cznburak",
+   "niche": "food",
+   "url": "https://www.instagram.com/reel/DguW3F-R-7u/",
+   "posted": "2026-12-09T10:25:06+00:00",
+   "watched_at": "2026-12-24T13:42:23+00:00",
+   "rel": 6.52,
+   "views": 8127771,
+   "subject": "chef serving pilaf from a large pot",
+   "environment": "spacious commercial kitchen with large cauldron",
+   "look": "bright indoor lighting with traditional attire",
+   "camera": "static wide shot centered on the cauldron",
+   "story": "chef serves pilaf onto a plate, then dramatically dumps it back into the cauldron",
+   "ending": "plate is emptied back into the pot with dramatic music",
+   "why": "unexpected reversal of a normal action creates bewilderment and amusement",
+   "measured": {
+    "duration": 15.2,
+    "cuts": 0,
+    "shot_s": 15.17,
+    "first_cut": null,
+    "motion": 0.73,
+    "opening_motion": 0.93,
+    "brightness": 30,
+    "colour": 30
+   },
+   "seen": "video",
+   "by": "gemini",
+   "notes": [
+    {
+     "category": "attention",
+     "what": "large cauldron with steaming food immediately fills the lower half of the frame",
+     "effect": "draws viewers in with a large feast",
+     "at": 0.0
+    },
+    {
+     "category": "storytelling",
+     "what": "building up a careful serving motion only to completely reverse it suddenly",
+     "effect": "creates an abrupt surprise twist",
+     "at": 11.5
+    },
+    {
+     "category": "editing",
+     "what": "uninterrupted static wide shot maintaining full view of the action",
+     "effect": "keeps focus on the comedic timing",
+     "at": 7.0
+    }
+   ],
+   "patterns": []
+  },
+  {
+   "id": "18348370621261476",
+   "group": "hit",
+   "account": "masoudkipanya",
+   "niche": "animation",
+   "url": "https://www.instagram.com/reel/Df5LRApucjR/",
+   "posted": "2026-11-18T18:45:56+00:00",
+   "watched_at": "2026-12-24T13:42:23+00:00",
+   "rel": 5.19,
+   "views": 946888,
+   "subject": "promotional video for air conditioning installation",
+   "environment": "a brightly lit, modern, indoor room",
+   "look": "home-style, casual, well-lit, direct gaze at camera",
+   "camera": "a static, close-up, head-and-shoulders shot",
+   "story": "a presenter directly addresses the audience, explains a technical problem, offers a brand-specific solution, lists benefits, and provides contact details",
+   "ending": "a clear call-to-action screen with logo and phone numbers",
+   "why": "the presenter's direct, confident tone establishes immediate expertise and authority in his field",
+   "measured": {
+    "duration": 76.8,
+    "cuts": 1,
+    "shot_s": 38.42,
+    "first_cut": 75.67,
+    "motion": 1.66,
+    "opening_motion": 1.61,
+    "brightness": 59,
+    "colour": 17
+   },
+   "seen": "video",
+   "by": "gemini",
+   "notes": [
+    {
+     "category": "attention",
+     "what": "presenter speaks directly to the camera with a confident, slightly informal tone",
+     "effect": "creates an immediate sense of personal connection and authority",
+     "at": 0.0
+    },
+    {
+     "category": "storytelling",
+     "what": "the video pivots from highlighting a problem to presenting a branded, reliable solution",
+     "effect": "builds trust in the service being offered",
+     "at": 10.0
+    },
+    {
+     "category": "editing",
+     "what": "a simple, static shot that is only interrupted by a clear, informative overlay",
+     "effect": "keeps the viewer focused solely on the presenter's message",
+     "at": 41.0
+    },
+    {
+     "category": "visual",
+     "what": "a minimalist, clean, graphic-driven final slide provides essential contact information",
+     "effect": "makes it easy for the viewer to take action",
+     "at": 110.0
+    }
+   ],
+   "patterns": []
+  },
+  {
+   "id": "18156343498521891",
+   "group": "hit",
+   "account": "riswan_freestyle",
+   "niche": "sport and adventure",
+   "url": "https://www.instagram.com/reel/DhI5R-rzUIR/",
+   "posted": "2026-12-19T17:49:18+00:00",
+   "watched_at": "2026-12-24T13:42:23+00:00",
+   "rel": 4.58,
+   "views": 2422601,
+   "subject": "Talented street performer showcasing football skills live",
+   "environment": "An outdoor evening festival stage with large screens",
+   "look": "Warm stage lighting against a dark night sky",
+   "camera": "Dynamic close-ups and wide shots tracking performance action",
+   "story": "Artist arrives, interacts with crowd, takes selfies, then performs advanced football tricks on stage, culminating in a group wave.",
+   "ending": "Performer stands on stage holding a football, waving at the cheering crowd.",
+   "why": "The smooth transition from casual crowd interaction to jaw-dropping athletic skills keeps viewers hooked.",
+   "measured": {
+    "duration": 29.1,
+    "cuts": 11,
+    "shot_s": 2.42,
+    "first_cut": 1.33,
+    "motion": 4.39,
+    "opening_motion": 2.16,
+    "brightness": 34,
+    "colour": 37
+   },
+   "seen": "video",
+   "by": "gemini",
+   "notes": [
+    {
+     "category": "attention",
+     "what": "Quick sequence of establishing shots builds immediate character and scene context",
+     "effect": "Sets up the narrative context right away.",
+     "at": 0.0
+    },
+    {
+     "category": "editing",
+     "what": "Fast cuts on the beat during the football trick sequence match the music",
+     "effect": "Amplifies the energy and rhythm of the performance.",
+     "at": 11.0
+    }
+   ],
+   "patterns": []
+  },
+  {
+   "id": "18160912171518403",
+   "group": "hit",
+   "account": "bhuvan.bam22",
+   "niche": "comedy",
+   "url": "https://www.instagram.com/reel/DgANOMmPxYJ/",
+   "posted": "2026-11-21T12:18:34+00:00",
+   "watched_at": "2026-12-24T13:42:23+00:00",
+   "rel": 2.93,
+   "views": 10452942,
+   "opening_words": "mere papa na",
+   "subject": "a man flirts awkwardly with a woman",
+   "environment": "outdoors near trees",
+   "look": "cinematic lighting, warm color grading, traditional clothing",
+   "camera": "close-up shots, quick cuts, hand-held camera movements",
+   "story": "a man approaches a woman standing by a tree, tries flirting, she ignores him initially, he persists, she eventually smiles",
+   "ending": "she looks surprised as he leans in close",
+   "why": "the comedic awkwardness and relatable romantic tension keep viewers engaged until the punchline",
+   "measured": {
+    "duration": 33.4,
+    "cuts": 18,
+    "shot_s": 1.76,
+    "first_cut": 3.67,
+    "motion": 2.07,
+    "opening_motion": 0.99,
+    "brightness": 29,
+    "colour": 41
+   },
+   "seen": "video",
+   "by": "gemini",
+   "notes": [
+    {
+     "category": "attention",
+     "what": "bold text on screen highlights the humor immediately",
+     "effect": "grabs attention before the viewer understands the context",
+     "at": 0.0
+    },
+    {
+     "category": "editing",
+     "what": "rapid cutting between characters builds comedic tension",
+     "effect": "accelerates pacing and highlights awkward reactions",
+     "at": 4.0
+    },
+    {
+     "category": "storytelling",
+     "what": "starts with rejection and builds toward mutual interest",
+     "effect": "creates a satisfying narrative arc within seconds",
+     "at": 18.0
+    },
+    {
+     "category": "psychology",
+     "what": "humor derived from failed yet persistent flirting attempts",
+     "effect": "triggers amusement and empathy in viewers",
+     "at": 25.0
+    }
+   ],
+   "patterns": []
+  },
+  {
+   "id": "18086212859372646",
+   "group": "hit",
+   "account": "a24",
+   "niche": "film and photography",
+   "url": "https://www.instagram.com/reel/Dg-3-9aNfDn/",
+   "posted": "2026-12-15T20:22:22+00:00",
+   "watched_at": "2026-12-24T13:42:23+00:00",
+   "rel": 2.81,
+   "views": 1559188,
+   "opening_words": "Born in America",
+   "subject": "Father and son play piano together.",
+   "environment": "Dimly lit home interior at night.",
+   "look": "Cinematic dark mood with warm lamp lighting.",
+   "camera": "Static wide shot capturing the entire scene.",
+   "story": "A man and boy practice piano together at night, gradually expanding into a broader home scene as they play.",
+   "ending": "Pulls back to reveal the exterior of the building with lit windows at night.",
+   "why": "The intimate atmosphere and emotional song create a heartwarming scene that draws viewers in.",
+   "measured": {
+    "duration": 59.6,
+    "cuts": 0,
+    "shot_s": 59.58,
+    "first_cut": null,
+    "motion": 0.36,
+    "opening_motion": 0.73,
+    "brightness": 11,
+    "colour": 38
+   },
+   "seen": "video",
+   "by": "gemini",
+   "notes": [
+    {
+     "category": "attention",
+     "what": "Starts with direct singing into the camera in a dark room.",
+     "effect": "Instantly hooks viewer with emotional intensity.",
+     "at": 0.0
+    },
+    {
+     "category": "editing",
+     "what": "Single unbroken take for the entire performance.",
+     "effect": "Builds authentic sense of real-time connection.",
+     "at": null
+    },
+    {
+     "category": "visual",
+     "what": "Gradual widening of perspective revealing the wider home context.",
+     "effect": "Enhances emotional depth by showing cozy family life.",
+     "at": 41.0
+    },
+    {
+     "category": "format",
+     "what": "Musical performance combined with storytelling elements.",
+     "effect": "Engages viewers through emotional song delivery.",
+     "at": null
+    }
+   ],
+   "patterns": []
+  },
+  {
+   "id": "18196244614404044",
+   "group": "hit",
+   "account": "devonrodriguezart",
+   "niche": "art and craft",
+   "url": "https://www.instagram.com/reel/DhDOHeEBzhr/",
+   "posted": "2026-12-17T12:54:36+00:00",
+   "watched_at": "2026-12-24T13:42:23+00:00",
+   "rel": 2.0,
+   "views": 632639,
+   "opening_words": "WHOA. NO WAY.",
+   "subject": "street artist draws a tattooed man's portrait",
+   "environment": "city street sidewalk during sunset",
+   "look": "warm natural lighting with cinematic street style",
+   "camera": "close up framing with smooth handheld movement",
+   "story": "artist compliments man's tattoos, offers portrait, they sit down, man shares life dreams and tattoo stories, painting finishes",
+   "ending": "man talks about his tattoo artist while looking at the completed sketch.",
+   "why": "contrasts extreme facial tattoos with vulnerable human vulnerability and kindness.",
+   "measured": {
+    "duration": 90.0,
+    "cuts": 30,
+    "shot_s": 2.9,
+    "first_cut": 1.25,
+    "motion": 2.55,
+    "opening_motion": 4.76,
+    "brightness": 39,
+    "colour": 35
+   },
+   "seen": "video",
+   "by": "gemini",
+   "notes": [
+    {
+     "category": "attention",
+     "what": "opens with strong surprise reaction to a striking appearance",
+     "effect": "grabs attention instantly.",
+     "at": 0.0
+    },
+    {
+     "category": "editing",
+     "what": "rapid cuts between speaking and drawing hands",
+     "effect": "maintains visual momentum.",
+     "at": 17.6
+    },
+    {
+     "category": "storytelling",
+     "what": "gradually shifts from surface appearance to deep personal dreams",
+     "effect": "builds emotional depth.",
+     "at": 18.0
+    },
+    {
+     "category": "psychology",
+     "what": "humorous misunderstanding about tattoo pain",
+     "effect": "elicits warm laughter.",
+     "at": 1.0
+    }
+   ],
+   "patterns": []
+  },
+  {
+   "id": "18051531323823771",
+   "group": "hit",
+   "account": "ca.sakchijain",
+   "niche": "money",
+   "url": "https://www.instagram.com/reel/Dg0JdhNirxH/",
+   "posted": "2026-12-11T16:23:38+00:00",
+   "watched_at": "2026-12-24T13:42:23+00:00",
+   "rel": 18.94,
+   "views": 1665227,
+   "opening_words": "What's it like dating a CA?",
+   "subject": "Dating someone in a specific profession",
+   "environment": "Outdoor building facade under a cloudy sky",
+   "look": "Bright natural daylight with casual, warm skin tones",
+   "camera": "Low angle selfie shot pointing upwards",
+   "story": "A person asks a question about their partner, then shifts responsibility to the partner to answer.",
+   "ending": "Leaves the question open for the partner to explain.",
+   "why": "The text overlay sets up a relatable curiosity gap about dating someone with a demanding career.",
+   "seen": "cover",
+   "by": "gemini",
+   "notes": [
+    {
+     "category": "attention",
+     "what": "A direct question printed on screen about a common curiosity.",
+     "effect": "Makes viewers stop to find the answer.",
+     "at": 0.0
+    },
+    {
+     "category": "format",
+     "what": "Extreme low angle selfie looking up at the subjects.",
+     "effect": "Creates a dynamic, casual, and slightly humorous perspective.",
+     "at": 0.0
+    }
+   ],
+   "patterns": []
+  },
+  {
+   "id": "18129558349909904",
+   "group": "ordinary",
+   "account": "youneszarou",
+   "niche": "magic and tricks",
+   "url": "https://www.instagram.com/reel/DgyMm1ZRlNy/",
+   "posted": "2026-12-10T22:13:46+00:00",
+   "watched_at": "2026-12-24T13:42:23+00:00",
+   "rel": 0.62,
+   "views": 2503004,
+   "opening_words": "One Astaghfirullah with each jump. Watch what 100 can do.",
+   "subject": "playing a lava jump mobile game filter",
+   "environment": "dark fantasy cave with glowing lava floor",
+   "look": "dark video game graphics with superimposed facecam overlay",
+   "camera": "first-person view moving forward with rhythmic jumping motion",
+   "story": "player jumps across stone platforms over lava, saying a phrase with each jump while a counter increases",
+   "ending": "player continues jumping rhythmically across floating platforms over lava",
+   "why": "satisfying rhythm and visual progression combined with a repeating spiritual phrase create mesmerizing, hypnotic viewing",
+   "measured": {
+    "duration": 90.0,
+    "cuts": 0,
+    "shot_s": 90.0,
+    "first_cut": null,
+    "motion": 3.1,
+    "opening_motion": 1.0,
+    "brightness": 18,
+    "colour": 32
+   },
+   "seen": "video",
+   "by": "gemini",
+   "notes": [
+    {
+     "category": "attention",
+     "what": "combining a gameplay obstacle course over lava with a spiritual recitation challenge",
+     "effect": "creates instant visual contrast and curiosity",
+     "at": 0.0
+    },
+    {
+     "category": "format",
+     "what": "overlaying a person's face reacting while playing a first-person mobile game filter",
+     "effect": "adds personal connection and interactivity to gameplay footage",
+     "at": 0.0
+    }
+   ],
+   "patterns": []
+  },
+  {
+   "id": "18123966965473685",
+   "group": "ordinary",
+   "account": "cznburak",
+   "niche": "food",
+   "url": "https://www.instagram.com/reel/DgsICNdohgg/",
+   "posted": "2026-12-08T13:39:23+00:00",
+   "watched_at": "2026-12-24T13:42:23+00:00",
+   "rel": 1.0,
+   "views": 1247466,
+   "subject": "two men preparing a giant roll together",
+   "environment": "professional kitchen with red counter and metal backsplash",
+   "look": "bright indoor lighting, vibrant colours, casual clothing with aprons",
+   "camera": "steady vertical shot from chest level, framing both subjects",
+   "story": "a chef and a guest stand behind a giant roll, the chef changes clothes to reveal a ronaldo jersey, both celebrate",
+   "ending": "the chef turns around in his ronaldo jersey while the guest reacts with excitement",
+   "why": "the surprise of the clothing reveal and energetic reactions keep viewers entertained until the end",
+   "measured": {
+    "duration": 13.8,
+    "cuts": 0,
+    "shot_s": 13.83,
+    "first_cut": null,
+    "motion": 2.42,
+    "opening_motion": 2.07,
+    "brightness": 40,
+    "colour": 42
+   },
+   "seen": "video",
+   "by": "gemini",
+   "notes": [
+    {
+     "category": "attention",
+     "what": "a celebrity guest is featured prominently in the opening frame",
+     "effect": "draws fans of the internet personality immediately",
+     "at": 0.0
+    },
+    {
+     "category": "storytelling",
+     "what": "building tension through clothing reveal and iconic celebratory pose",
+     "effect": "increases engagement through pop culture references",
+     "at": 8.0
+    }
+   ],
+   "patterns": []
+  },
+  {
+   "id": "18275234980307235",
+   "group": "ordinary",
+   "account": "masoudkipanya",
+   "niche": "animation",
+   "url": "https://www.instagram.com/reel/DgjWnPTInzx/",
+   "posted": "2026-12-05T03:55:50+00:00",
+   "watched_at": "2026-12-24T13:42:23+00:00",
+   "rel": 1.0,
+   "views": 182569,
+   "opening_words": "Countries with the Most People in Extreme Poverty (1981-2026)",
+   "subject": "ranking of countries by population in extreme poverty",
+   "environment": "clean white background with a bar chart and watermark",
+   "look": "clear data visualization with flags and animated bars",
+   "camera": "fixed wide shot showing a vertical bar chart",
+   "story": "countries race up and down in rankings as population numbers change year by year over decades",
+   "ending": "the chart pauses on 2004 with India and China at the top",
+   "why": "dynamic real-time bar race creates suspense about which country will rise or fall",
+   "measured": {
+    "duration": 90.0,
+    "cuts": 0,
+    "shot_s": 90.0,
+    "first_cut": null,
+    "motion": 0.17,
+    "opening_motion": 0.15,
+    "brightness": 60,
+    "colour": 8
+   },
+   "seen": "video",
+   "by": "gemini",
+   "notes": [
+    {
+     "category": "attention",
+     "what": "a clear title and high contrast starting numbers grab viewer attention instantly",
+     "effect": "creates instant curiosity about rankings",
+     "at": 0.0
+    },
+    {
+     "category": "storytelling",
+     "what": "continual shifting of positions creates suspense and narrative tension",
+     "effect": "keeps viewers engaged to see the outcome",
+     "at": 25.0
+    },
+    {
+     "category": "editing",
+     "what": "smooth continuous animation of bars moving up and down with year counter",
+     "effect": "maintains high pace and visual engagement",
+     "at": 45.0
+    },
+    {
+     "category": "format",
+     "what": "bar chart race presenting statistical data over time dynamically",
+     "effect": "turns dry statistics into an engaging race",
+     "at": 10.0
+    }
+   ],
+   "patterns": []
+  },
+  {
+   "id": "18143082406726259",
+   "group": "ordinary",
+   "account": "riswan_freestyle",
+   "niche": "sport and adventure",
+   "url": "https://www.instagram.com/reel/DhDYKpXT6O5/",
+   "posted": "2026-12-17T14:24:12+00:00",
+   "watched_at": "2026-12-24T13:42:23+00:00",
+   "rel": 0.68,
+   "views": 361447,
+   "opening_words": "This is a golden chance for you",
+   "subject": "A young man announcing an iPhone giveaway",
+   "environment": "An office interior with a branded circular logo on a metallic wall",
+   "look": "Clean, bright, casual indoor lighting with a cool color palette",
+   "camera": "Static medium shot with the speaker centered in the frame",
+   "story": "The presenter shows an iPhone box, explains the three simple giveaway steps, and announces the result date.",
+   "ending": "He encourages the viewer not to miss the opportunity while holding the box.",
+   "why": "The promise of getting an expensive iPhone for free naturally hooks viewers who want to participate.",
+   "measured": {
+    "duration": 20.3,
+    "cuts": 0,
+    "shot_s": 20.33,
+    "first_cut": null,
+    "motion": 0.88,
+    "opening_motion": 1.07,
+    "brightness": 63,
+    "colour": 17
+   },
+   "seen": "video",
+   "by": "gemini",
+   "notes": [
+    {
+     "category": "attention",
+     "what": "The presenter holds up a high-end smartphone box right at the beginning",
+     "effect": "Instantly signals the giveaway prize to viewers",
+     "at": 0.0
+    },
+    {
+     "category": "storytelling",
+     "what": "Numbered steps are listed clearly for entering the giveaway",
+     "effect": "Provides actionable instructions for engagement",
+     "at": 5.0
+    }
+   ],
+   "patterns": []
+  },
+  {
+   "id": "17961792606015116",
+   "group": "ordinary",
+   "account": "bhuvan.bam22",
+   "niche": "comedy",
+   "url": "https://www.instagram.com/reel/Df7aZsVI3Cs/",
+   "posted": "2026-11-19T15:36:08+00:00",
+   "watched_at": "2026-12-24T13:42:23+00:00",
+   "rel": 1.18,
+   "views": 4221579,
+   "opening_words": "Did you invest our 11-crore lottery money in the right place, Janki?",
+   "subject": "Missing lottery money leads to chaotic comedy investigation",
+   "environment": "An indoor room with framed pictures and home decor",
+   "look": "Cinematic lighting with warm tones and saturated colors",
+   "camera": "Dynamic cuts mixing close-ups and wide action shots",
+   "story": "A husband confronts his wife about lost lottery investment, discovering it was gambled away, leading to chaotic comedic situations.",
+   "ending": "Title card reveals Dhindora 2 streaming only on Netflix on 20 November.",
+   "why": "Fast-paced comedy and escalating ridiculous situations keep viewers hooked to see how the money mystery resolves.",
+   "measured": {
+    "duration": 30.0,
+    "cuts": 19,
+    "shot_s": 1.5,
+    "first_cut": 2.75,
+    "motion": 2.97,
+    "opening_motion": 2.01,
+    "brightness": 29,
+    "colour": 39
+   },
+   "seen": "video",
+   "by": "gemini",
+   "notes": [
+    {
+     "category": "attention",
+     "what": "Starts with a dramatic framing of a newspaper clipping about lottery winnings.",
+     "effect": "Piques curiosity about the lottery backstory instantly.",
+     "at": 0.0
+    },
+    {
+     "category": "storytelling",
+     "what": "Quick sequence of contrasting glamorous flashbacks with disastrous financial confessions.",
+     "effect": "Builds comedic tension and highlights the scale of the loss.",
+     "at": 17.5
+    },
+    {
+     "category": "editing",
+     "what": "Rapid-fire cuts synchronized with rhythmic upbeat music beats.",
+     "effect": "Maintains high energy and fast pacing throughout the trailer.",
+     "at": 15.5
+    },
+    {
+     "category": "visual",
+     "what": "Bright festival colors contrasting with dark comedic confrontation scenes.",
+     "effect": "Enhances the chaotic and vibrant mood of the narrative.",
+     "at": 16.0
+    },
+    {
+     "category": "psychology",
+     "what": "Humorous exaggeration of marital financial arguments and absurd reactions.",
+     "effect": "Elicits laughter and makes the characters instantly relatable.",
+     "at": 8.5
+    },
+    {
+     "category": "format",
+     "what": "Teaser trailer structure combining recap tone with brand new sequel footage.",
+     "effect": "Creates hype and announces the release date effectively.",
+     "at": 11.5
+    }
+   ],
+   "patterns": []
+  },
+  {
+   "id": "18013703502061450",
+   "group": "ours",
+   "account": "ours",
+   "niche": "ours",
+   "url": "https://www.instagram.com/reel/DhUnnQUur9f/",
+   "posted": "2026-12-24T07:02:04+00:00",
+   "watched_at": "2026-12-24T13:42:23+00:00",
+   "rel": null,
+   "views": null,
+   "opening_words": "LALALA PIPI! Papa found the joint account.",
+   "subject": "couple's secret savings for emergencies",
+   "environment": "stop-motion stage set up like home",
+   "look": "stop-motion animation, bright contrasting colors, playful lighting",
+   "camera": "close-ups, tracking shots, quick cuts matching music rhythm",
+   "story": "husband discovers missing money, wife explains it is emergency savings, husband is relieved, then wife reveals husband's secret bike dream is expensive.",
+   "ending": "husband realizes his own bike desire is the red flag.",
+   "why": "humorous stop-motion characters and relatable relationship financial secrets spark curiosity about who is right.",
+   "measured": {
+    "duration": 24.8,
+    "cuts": 9,
+    "shot_s": 2.48,
+    "first_cut": 2.92,
+    "motion": 2.65,
+    "opening_motion": 7.05,
+    "brightness": 28,
+    "colour": 65
+   },
+   "seen": "video",
+   "by": "gemini",
+   "notes": [
+    {
+     "category": "attention",
+     "what": "fast-paced stop-motion with bright colors and funny characters speaking directly to the viewer.",
+     "effect": "grabs attention instantly and prevents scrolling.",
+     "at": 0.0
+    },
+    {
+     "category": "storytelling",
+     "what": "escalating revelation from suspected theft to justified savings, then a twist showing hypocrisy.",
+     "effect": "creates surprise and comedic turn of events.",
+     "at": 9.0
+    },
+    {
+     "category": "editing",
+     "what": "quick cuts synchronized with music beats and rhythm of dialogue.",
+     "effect": "maintains high engagement and lively pacing.",
+     "at": 1.0
+    },
+    {
+     "category": "psychology",
+     "what": "domestic financial secrets and playful marital banter that couples recognize.",
+     "effect": "makes viewers smile and share with family members.",
+     "at": 16.0
+    }
+   ],
+   "patterns": []
+  },
+  {
+   "id": "18120934466151321",
+   "group": "ours",
+   "account": "ours",
+   "niche": "ours",
+   "url": "https://www.instagram.com/reel/DhOWrAZSSlI/",
+   "posted": "2026-12-21T20:38:37+00:00",
+   "watched_at": "2026-12-24T13:42:23+00:00",
+   "rel": null,
+   "views": null,
+   "opening_words": "Fino ran in from 2006.",
+   "subject": "Why digital payments make you overspend",
+   "environment": "A cartoon village street and rooftop",
+   "look": "Bright 3D animation with stylized clay-like characters",
+   "camera": "Dynamic moving camera following character actions",
+   "story": "A character observes a friend spending effortlessly via UPI, marveling at his wealth, until his bank balance is revealed to be almost empty.",
+   "ending": "A call to action asking viewers to choose between cash and UPI for spending.",
+   "why": "It addresses a relatable financial habit through engaging cartoon storytelling and surprising realizations about digital money.",
+   "measured": {
+    "duration": 24.0,
+    "cuts": 13,
+    "shot_s": 1.71,
+    "first_cut": 2.33,
+    "motion": 1.59,
+    "opening_motion": 5.43,
+    "brightness": 30,
+    "colour": 46
+   },
+   "seen": "video",
+   "by": "gemini",
+   "notes": [
+    {
+     "category": "attention",
+     "what": "A giant clock rolls into frame with a character running alongside it",
+     "effect": "Creates instant visual curiosity and stops scrolling",
+     "at": 0.0
+    },
+    {
+     "category": "editing",
+     "what": "Sound effects synchronize perfectly with character taps and actions",
+     "effect": "Adds rhythm and comedic timing to the scene",
+     "at": 5.0
+    },
+    {
+     "category": "storytelling",
+     "what": "The illusion of wealth is contrasted with the shocking low balance reveal",
+     "effect": "Delivers a sudden plot twist and punchline",
+     "at": 12.0
+    },
+    {
+     "category": "format",
+     "what": "Financial advice delivered through animated sketch comedy",
+     "effect": "Makes a boring topic entertaining and easy to digest",
+     "at": null
+    }
+   ],
+   "patterns": []
+  },
+  {
+   "id": "18082291937765050",
+   "group": "ours",
+   "account": "ours",
+   "niche": "ours",
+   "url": "https://www.instagram.com/reel/DhNCmMRqIhM/",
+   "posted": "2026-12-21T08:23:57+00:00",
+   "watched_at": "2026-12-24T13:42:23+00:00",
+   "rel": null,
+   "views": null,
+   "opening_words": "WOULD YOU DATE HIM? RED FLAG OR GREEN FLAG?",
+   "subject": "Dating scenarios evaluated with red and green flags",
+   "environment": "Game show stage and restaurant dining room",
+   "look": "Charming 3D animation with vibrant pink and red tones",
+   "camera": "Dynamic cuts between stage host and hidden camera scenes",
+   "story": "Host introduces dilemma, date checks prices, pays with grocery money, then agrees to split bill, leading to second date",
+   "ending": "Host asks viewers to comment money red flags and follow for financial health",
+   "why": "Rapid-fire judgments on relatable dating dilemmas keep viewers guessing about red versus green flags",
+   "measured": {
+    "duration": 24.0,
+    "cuts": 11,
+    "shot_s": 2.0,
+    "first_cut": 1.5,
+    "motion": 2.1,
+    "opening_motion": 6.05,
+    "brightness": 33,
+    "colour": 46
+   },
+   "seen": "video",
+   "by": "gemini",
+   "notes": [
+    {
+     "category": "attention",
+     "what": "Direct question on screen paired with lively animated character stops the scroll immediately",
+     "effect": "Instantly engages the viewer with a relatable dilemma",
+     "at": 0.0
+    },
+    {
+     "category": "storytelling",
+     "what": "Alternating between judgment stage and hidden camera creates suspense over the outcome",
+     "effect": "Builds curiosity about how the date will unfold",
+     "at": 2.6
+    },
+    {
+     "category": "editing",
+     "what": "Fast cuts every two seconds maintain high energy and prevent viewer drop-off",
+     "effect": "Keeps the viewer hooked with rapid pacing",
+     "at": 5.0
+    },
+    {
+     "category": "psychology",
+     "what": "Shifting moral judgements from green flag to red flag subverts expectations",
+     "effect": "Surprises the viewer and sparks debate",
+     "at": 10.0
+    }
+   ],
+   "patterns": []
   }
  ],
- "updated": "2026-12-23T15:14:21+00:00"
+ "updated": "2026-12-24T13:43:10+00:00"
 }
