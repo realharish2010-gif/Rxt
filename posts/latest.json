@@ -35,10 +35,10 @@
     "promo_angle": "testing (least tried)",
     "template": "testing (rotation)",
     "format": "the day's plan gives the midday slot a Reel",
-    "style": "Retro 90s TV · Realistic (the style set for this genre)",
+    "style": "Retro 90s TV \u00b7 Realistic (the style set for this genre)",
     "idea": "Claude invents a new Reel in the genre 'Red flag, green flag' (follow-up 1 of a hit (1091 views): WOULD YOU DATE HIM?)"
   },
-  "caption": "Was Mummy wrong to hide it from Papa? 👀 And what money red flag have you seen at home?\nSend this to whoever in your family would spend the emergency fund on a bike.\n₹3,000 Mummy took out of their joint account every month for emergencies × 12 = ₹36,000. A made-up example.\nFollow RXT for better financial health\n#RXT #FinancialHealth #RedFlagGreenFlag #EmergencyFund #FamilyMoney\n\nEducational content only. This is not personalised financial advice.",
+  "caption": "Was Mummy wrong to hide it from Papa? \ud83d\udc40 And what money red flag have you seen at home?\nSend this to whoever in your family would spend the emergency fund on a bike.\n\u20b93,000 Mummy took out of their joint account every month for emergencies \u00d7 12 = \u20b936,000. A made-up example.\nFollow RXT for better financial health\n#RXT #FinancialHealth #RedFlagGreenFlag #EmergencyFund #FamilyMoney\n\nEducational content only. This is not personalised financial advice.",
   "cover_ms": 1600,
   "render": {
     "duration": 24.8,
@@ -57,5 +57,5 @@
     "model": "sonnet"
   },
   "run_id": "51506327256",
-  "posted": false
+  "posted": true
 }
