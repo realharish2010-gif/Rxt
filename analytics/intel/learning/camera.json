@@ -366,7 +366,7 @@
      "estimate": 1.03,
      "range80": [
       0.96,
-      1.11
+      1.12
      ],
      "range95": [
       0.92,
@@ -409,7 +409,7 @@
      ],
      "range95": [
       0.86,
-      1.09
+      1.1
      ],
      "direction": "worse",
      "confidence": "low",
@@ -421,10 +421,10 @@
     "orbit": {
      "n": 1,
      "weight": 1.0,
-     "raw": 0.76,
+     "raw": 0.75,
      "estimate": 0.93,
      "range80": [
-      0.86,
+      0.85,
       1.02
      ],
      "range95": [
@@ -497,7 +497,7 @@
       1.1
      ],
      "range95": [
-      0.89,
+      0.88,
       1.15
      ],
      "direction": "better",
@@ -676,7 +676,7 @@
      "raw": 0.97,
      "estimate": 0.99,
      "range80": [
-      0.92,
+      0.91,
       1.06
      ],
      "range95": [
@@ -804,7 +804,7 @@
     "three or more hard hits": {
      "n": 4,
      "weight": 3.5,
-     "raw": 1.09,
+     "raw": 1.1,
      "estimate": 1.05,
      "range80": [
       0.98,
@@ -851,7 +851,7 @@
     "rush": {
      "n": 2,
      "weight": 2.0,
-     "raw": 2.0,
+     "raw": 2.01,
      "estimate": 1.32,
      "range80": [
       0.83,
@@ -1092,7 +1092,7 @@
      ],
      "range95": [
       0.53,
-      1.96
+      1.95
      ],
      "direction": "better",
      "confidence": "low",
@@ -1115,7 +1115,7 @@
      ],
      "range95": [
       0.4,
-      1.97
+      1.98
      ],
      "direction": "worse",
      "confidence": "low",
@@ -1149,7 +1149,7 @@
      "n": 5,
      "weight": 4.0,
      "raw": 0.87,
-     "estimate": 0.92,
+     "estimate": 0.93,
      "range80": [
       0.62,
       1.37
@@ -1222,7 +1222,7 @@
       1.48
      ],
      "range95": [
-      0.52,
+      0.53,
       1.84
      ],
      "direction": "worse",
@@ -1239,7 +1239,7 @@
  },
  "calls": [],
  "measured": 12,
- "updated": "2026-12-24T18:56:33+00:00",
+ "updated": "2026-12-24T23:08:50+00:00",
  "tried": {
   "cam_opener": {
    "snap": 4,

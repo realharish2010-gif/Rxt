@@ -1,16 +1,6 @@
 {
  "schema": 1,
- "open-on-an-unexplained-or-hidden-thing": {
-  "reels": 1,
-  "estimate": 0.99,
-  "range80": [
-   0.58,
-   1.69
-  ],
-  "confidence": "low",
-  "verdict": "still testing"
- },
- "information-performed-by-characters": {
+ "sudden-mishap-just-as-things-settle": {
   "reels": 1,
   "estimate": 0.99,
   "range80": [
@@ -20,22 +10,12 @@
   "confidence": "low",
   "verdict": "still testing"
  },
- "opening-line-speaks-straight-to-you": {
-  "reels": 2,
-  "estimate": 1.31,
-  "range80": [
-   0.81,
-   2.12
-  ],
-  "confidence": "low",
-  "verdict": "still testing"
- },
- "chapter-icon-row-shows-progress": {
+ "open-on-an-unexplained-or-hidden-thing": {
   "reels": 1,
-  "estimate": 0.97,
+  "estimate": 0.99,
   "range80": [
-   0.57,
-   1.65
+   0.58,
+   1.7
   ],
   "confidence": "low",
   "verdict": "still testing"
@@ -50,7 +30,7 @@
   "confidence": "low",
   "verdict": "still testing"
  },
- "sudden-mishap-just-as-things-settle": {
+ "information-performed-by-characters": {
   "reels": 1,
   "estimate": 0.99,
   "range80": [
@@ -60,5 +40,25 @@
   "confidence": "low",
   "verdict": "still testing"
  },
- "updated": "2026-12-24T18:56:33+00:00"
+ "chapter-icon-row-shows-progress": {
+  "reels": 1,
+  "estimate": 0.97,
+  "range80": [
+   0.57,
+   1.65
+  ],
+  "confidence": "low",
+  "verdict": "still testing"
+ },
+ "opening-line-speaks-straight-to-you": {
+  "reels": 2,
+  "estimate": 1.31,
+  "range80": [
+   0.81,
+   2.12
+  ],
+  "confidence": "low",
+  "verdict": "still testing"
+ },
+ "updated": "2026-12-24T23:08:50+00:00"
 }

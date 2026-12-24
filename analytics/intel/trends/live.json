@@ -1456,8 +1456,8 @@
   }
  },
  "note": "First trends found and checked by hand on 2026-12-23, before the scouts' first round",
- "updated": "2026-12-24T13:44:25+00:00",
- "tried_at": "2026-12-24T13:43:10+00:00",
+ "updated": "2026-12-24T23:09:14+00:00",
+ "tried_at": "2026-12-24T23:08:51+00:00",
  "scouts": {
   "tiktok": {
    "last_try": "2026-12-23T12:49:09+00:00",
@@ -1485,13 +1485,25 @@
   "phrases": {
    "last_try": "2026-12-24T13:43:11+00:00",
    "error": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.g"
+  },
+  "india": {
+   "last_try": "2026-12-24T23:08:51+00:00",
+   "error": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.g"
+  },
+  "world": {
+   "last_try": "2026-12-24T23:08:52+00:00",
+   "error": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.g"
+  },
+  "craft": {
+   "last_try": "2026-12-24T23:08:52+00:00",
+   "error": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.g"
   }
  },
  "failed": true,
  "errors": [
-  "communities scout: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.g",
-  "memes scout: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.g",
-  "phrases scout: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.g",
+  "india scout: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.g",
+  "world scout: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.g",
+  "craft scout: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.g",
   "check: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.g"
  ]
 }

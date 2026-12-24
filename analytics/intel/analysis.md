@@ -1,6 +1,6 @@
 # Analytics intelligence
 
-Updated 2026-12-24T18:56:33+00:00 UTC. Posts with numbers: 32 Reels, 5 carousels/photos. Group results are correlations, shrunk toward typical; 'low' confidence can easily be chance.
+Updated 2026-12-24T23:08:50+00:00 UTC. Posts with numbers: 32 Reels, 5 carousels/photos. Group results are correlations, shrunk toward typical; 'low' confidence can easily be chance.
 
 ## Checks
 
@@ -17,7 +17,7 @@ Updated 2026-12-24T18:56:33+00:00 UTC. Posts with numbers: 32 Reels, 5 carousels
 
 | Option | Posts | vs typical (shrunk) | 80% range | Confidence |
 |---|---|---|---|---|
-| viral-trend | 1 | 1.48x | 0.87-2.52x | low |
+| viral-trend | 1 | 1.48x | 0.87-2.53x | low |
 | red-flag-green-flag | 2 | 1.16x | 0.72-1.87x | low |
 | big-number | 1 | 1.06x | 0.62-1.81x | low |
 | time-traveller | 1 | 0.89x | 0.52-1.52x | low |
@@ -29,11 +29,11 @@ Updated 2026-12-24T18:56:33+00:00 UTC. Posts with numbers: 32 Reels, 5 carousels
 
 | Option | Posts | vs typical (shrunk) | 80% range | Confidence |
 |---|---|---|---|---|
-| adaptive-cinematic | 1 | 1.48x | 0.87-2.52x | low |
+| adaptive-cinematic | 1 | 1.48x | 0.87-2.53x | low |
 | retro-tv | 2 | 1.16x | 0.72-1.87x | low |
 | coin-city | 2 | 0.94x | 0.58-1.51x | low |
 | cinematic-real | 2 | 0.86x | 0.53-1.39x | low |
-| inked-cutout | 2 | 0.78x | 0.48-1.26x | low |
+| inked-cutout | 2 | 0.78x | 0.48-1.25x | low |
 
 ## Reels by reel length
 
@@ -54,7 +54,7 @@ Updated 2026-12-24T18:56:33+00:00 UTC. Posts with numbers: 32 Reels, 5 carousels
 
 | Option | Posts | vs typical (shrunk) | 80% range | Confidence |
 |---|---|---|---|---|
-| relatable situation | 1 | 1.48x | 0.87-2.52x | low |
+| relatable situation | 1 | 1.48x | 0.87-2.53x | low |
 | question | 4 | 1.03x | 0.69-1.54x | low |
 | mystery or open loop | 1 | 0.9x | 0.53-1.54x | low |
 | story cold open | 3 | 0.8x | 0.52-1.24x | low |
@@ -63,7 +63,7 @@ Updated 2026-12-24T18:56:33+00:00 UTC. Posts with numbers: 32 Reels, 5 carousels
 
 | Option | Posts | vs typical (shrunk) | 80% range | Confidence |
 |---|---|---|---|---|
-| skit or dialogue | 2 | 1.12x | 0.7-1.81x | low |
+| skit or dialogue | 2 | 1.13x | 0.7-1.81x | low |
 | comparison | 1 | 1.06x | 0.62-1.81x | low |
 | mini story with a twist | 5 | 0.98x | 0.67-1.42x | low |
 | myth vs fact | 1 | 0.85x | 0.5-1.46x | low |
@@ -91,7 +91,7 @@ Updated 2026-12-24T18:56:33+00:00 UTC. Posts with numbers: 32 Reels, 5 carousels
 | Option | Posts | vs typical (shrunk) | 80% range | Confidence |
 |---|---|---|---|---|
 | entertain | 5 | 1.16x | 0.79-1.69x | low |
-| educate | 4 | 0.84x | 0.56-1.27x | low |
+| educate | 4 | 0.84x | 0.56-1.26x | low |
 
 ## Reels by content type
 
@@ -109,10 +109,10 @@ Updated 2026-12-24T18:56:33+00:00 UTC. Posts with numbers: 32 Reels, 5 carousels
 
 | Option | Posts | vs typical (shrunk) | 80% range | Confidence |
 |---|---|---|---|---|
-| according-to-a-study-i-just-made-up | 1 | 1.48x | 0.87-2.52x | low |
+| according-to-a-study-i-just-made-up | 1 | 1.48x | 0.87-2.53x | low |
 
 ## Reels by kind of viral hook
 
 | Option | Posts | vs typical (shrunk) | 80% range | Confidence |
 |---|---|---|---|---|
-| sentence shape | 1 | 1.48x | 0.87-2.52x | low |
+| sentence shape | 1 | 1.48x | 0.87-2.53x | low |
