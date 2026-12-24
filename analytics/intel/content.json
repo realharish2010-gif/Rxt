@@ -1221,8 +1221,7 @@
     "topic_cluster": "credit",
     "objective": "educate"
    },
-   "tags_by": "gemini",
-   "by_hand": null
+   "tags_by": "gemini"
   },
   "18082291937765050": {
    "topic": "Red flag, green flag: a first date's money moves (checking prices, paying a date bill with grocery money, saying yes to a split)",
@@ -1359,7 +1358,8 @@
     "topic_cluster": "family and social money",
     "objective": "entertain"
    },
-   "tags_by": "gemini"
+   "tags_by": "gemini",
+   "by_hand": null
   },
   "18363263683170823": {
    "media_id": "18363263683170823",
@@ -1502,7 +1502,8 @@
     "topic_cluster": "spending habits",
     "objective": "educate"
    },
-   "tags_by": "gemini"
+   "tags_by": "gemini",
+   "by_hand": null
   },
   "17921816763470955": {
    "topic": "Starting early vs starting late: 10 early years of ₹3,000 a month beside 25 later years of the same ₹3,000 a month",
@@ -1642,7 +1643,8 @@
     "topic_cluster": "investing and compounding",
     "objective": "educate"
    },
-   "tags_by": "gemini"
+   "tags_by": "gemini",
+   "by_hand": null
   },
   "17963280165018177": {
    "media_id": "17963280165018177",
@@ -1798,8 +1800,7 @@
     "topic_cluster": "emergency fund",
     "objective": "entertain"
    },
-   "tags_by": "gemini",
-   "by_hand": null
+   "tags_by": "gemini"
   },
   "18459718135126641": {
    "topic": "Automating small savings habits and plain-language guidance",
@@ -1834,7 +1835,10 @@
     "topic_cluster": "saving",
     "objective": "educate"
    },
-   "tags_by": "gemini"
+   "tags_by": "gemini",
+   "by_hand": null,
+   "genre": null,
+   "style": null
   },
   "18029233541715423": {
    "topic": "A 2 AM shopping cart cooling off in the fridge",
@@ -1954,8 +1958,7 @@
     "topic_cluster": "spending habits",
     "objective": "entertain"
    },
-   "tags_by": "gemini",
-   "by_hand": null
+   "tags_by": "gemini"
   },
   "18123626627598390": {
    "topic": "Looking rich vs being rich: a broke man is mistaken for a donor for one night",
@@ -2089,8 +2092,7 @@
     "topic_cluster": "family and social money",
     "objective": "entertain"
    },
-   "tags_by": "gemini",
-   "by_hand": null
+   "tags_by": "gemini"
   },
   "18182106889452278": {
    "media_id": "18182106889452278",
@@ -2254,7 +2256,8 @@
     "topic_cluster": "spending habits",
     "objective": "educate"
    },
-   "tags_by": "gemini"
+   "tags_by": "gemini",
+   "by_hand": null
   },
   "18082481090744476": {
    "topic": "dunking a biscuit in chai",
@@ -2314,8 +2317,155 @@
     "topic_cluster": "family and social money",
     "objective": "entertain"
    },
+   "tags_by": "gemini",
+   "by_hand": null
+  },
+  "18013703502061450": {
+   "topic": "Red flag, green flag: secret savings out of a couple's joint account (Mummy's emergency fund vs Papa's bike)",
+   "hook": "Lalala Pipipi! Papa found the joint account.",
+   "template": "reel",
+   "content_type": "worked example with numbers",
+   "angle": "educational",
+   "slot": "midday",
+   "post_time": "12:30",
+   "local_day": "2026-12-24",
+   "format": "reel",
+   "reel_genre": "red-flag-green-flag",
+   "reel_visual_style": "retro-tv",
+   "reel_style_by": "genre",
+   "reel_engine": "blender",
+   "reel_director": "claude",
+   "reel_format": "Red flag, green flag round as a family mini-story on 90s TV sets, carried by the Lalala Pipipi three-mood swing",
+   "follow_up_of": "18082291937765050",
+   "reel_length": "long",
+   "hook_mark": 67.0,
+   "viral_trend": "lalala-pipipi",
+   "viral_element": "visual",
+   "viral_kept": true,
+   "patterns": [
+    "chapter-icon-row-shows-progress"
+   ],
+   "run_id": "51506327256",
+   "forced": false,
+   "media_id": "18013703502061450",
+   "folder": "2026-12-24_040927",
+   "published_at": "2026-12-24T07:02:09+00:00",
+   "idea": "Papa finds money leaving the joint account every month, rages, begs, then dances when the steel almirah opens on an emergency fund; Mummy gets a green flag for hiding it, Papa's bike brochure gets a very red one.",
+   "set": "A 90s TV bank passbook counter (brass teller grill, passbook printer, queue ropes, teal lacquer wall with a big clock), a family kitchen set (steel plate rack, mint tiles, chai on the stove, barred window, fridge), a bedroom set with a big steel almirah that swings open on folded saris and bundles of notes (bed, night window, mirror ball), and a verdict studio with a giant red-to-green flag meter, two waving silk flags and two lit podiums",
+   "spine": "Papa finds ₹3,000 leaving the joint account every month, SO he bursts into a rage, BUT it is Mummy taking it out and she only smiles, SO he begs her to tell him why, SO she opens the steel almirah on ₹36,000 saved for emergencies, SO Papa dances, BUT she hid it from him, because if Papa had known it would have become a bike, SO Mummy gets a green flag, BUT Papa is already holding a new bike brochure, SO he gets a very, very red one.",
+   "on_screen": [
+    "LALALA PIPIPI!",
+    "Papa found the",
+    "joint account.",
+    "Mummy takes out",
+    "₹3,000",
+    "every month!",
+    "Please...",
+    "tell Papa why?",
+    "She opens the",
+    "steel almirah.",
+    "₹36,000",
+    "for emergencies!",
+    "₹3,000 × 12 months",
+    "LALALA!",
+    "Papa's dancing!",
+    "Why hide it?",
+    "If Papa knew,",
+    "it'd be a bike.",
+    "Mummy:",
+    "GREEN FLAG",
+    "Papa's bike",
+    "brochure:",
+    "very, very",
+    "RED."
+   ],
+   "voiceover": [
+    "Lalala, pipipi! Papa found the joint account.",
+    "Mummy takes out three thousand rupees. Every month!",
+    "Please... tell Papa why?",
+    "She opens the steel almirah.",
+    "Thirty-six thousand rupees, for emergencies!",
+    "Lalala! Papa's dancing!",
+    "Why hide it? If Papa knew, it'd be a bike.",
+    "Mummy: green flag.",
+    "Papa's bike brochure: very, very red."
+   ],
+   "cta": "Papa's bike brochure: very, very RED.",
+   "caption": "Was Mummy wrong to hide it from Papa? 👀 And what money red flag have you seen at home?\nSend this to whoever in your family would spend the emergency fund on a bike.\n₹3,000 Mummy took out of their joint account every month for emergencies × 12 = ₹36,000. A made-up example.\nFollow RXT for better financial health\n#RXT #FinancialHealth #RedFlagGreenFlag #EmergencyFund #FamilyMoney",
+   "duration_s": 24.8,
+   "idea_scores": [
+    {
+     "concept": "Lalala Pipipi! Papa found the joint account: rage, begging and a dance, the almirah shows Mummy's secret emergency fund, Mummy GREEN, Papa's bike brochure very RED",
+     "scores": {
+      "past_results": 7,
+      "audience_relevance": 9,
+      "trend_fit": 9,
+      "shareability": 9,
+      "save_value": 6,
+      "educational_value": 7,
+      "brand_fit": 9,
+      "growth_potential": 9
+     },
+     "total": 65,
+     "reason": "Family money is our strongest topic (1.15x watch-through), the three moods are the trend itself, and 'hiding savings from your partner' is an argument people will want to have in the comments."
+    },
+    {
+     "concept": "Lalala Pipipi! Papa found the joint account: every debit he rages at turns out to be his own, from the forgotten subscription to the bike accessories",
+     "scores": {
+      "past_results": 6,
+      "audience_relevance": 8,
+      "trend_fit": 7,
+      "shareability": 7,
+      "save_value": 6,
+      "educational_value": 6,
+      "brand_fit": 7,
+      "growth_potential": 7
+     },
+     "total": 54,
+     "reason": "A funny reversal, but the flags all land on one person, so there is little to argue about."
+    },
+    {
+     "concept": "Lalala Pipipi! Papa found the joint account: a game-show round where each entry gets a flag and Mummy buzzes in with the reason",
+     "scores": {
+      "past_results": 5,
+      "audience_relevance": 7,
+      "trend_fit": 6,
+      "shareability": 6,
+      "save_value": 6,
+      "educational_value": 7,
+      "brand_fit": 7,
+      "growth_potential": 6
+     },
+     "total": 50,
+     "reason": "Closest to past flag Reels and feels like a list, not a story."
+    }
+   ],
+   "levers": {
+    "hook_type": "mystery or open loop",
+    "structure": "mini story with a twist",
+    "cta_type": "question to comment",
+    "topic_cluster": "family and social money",
+    "objective": "entertain",
+    "test": "kind of cuts = soft cuts and blends only (done)",
+    "opportunity": null
+   },
+   "genre": "red-flag-green-flag",
+   "style": "retro-tv",
+   "music": "pretty-chill",
+   "record": "full",
+   "target_audience": "RXT is a financial health clinic. It helps individuals build financial health through simple financial education and guidance: budgeting, saving, debt, credit, emergency funds, insurance basics, and making informed money decisions. The audience is everyday people who feel unsure about money and want",
+   "permalink": "https://www.instagram.com/reel/DhUnnQUur9f/",
+   "posted_at": "2026-12-24T07:02:04+00:00",
+   "tag_answers": 1,
+   "tags": {
+    "hook_type": "story cold open",
+    "structure": "mini story with a twist",
+    "cta_type": "question to comment",
+    "topic_cluster": "emergency fund",
+    "objective": "educate"
+   },
    "tags_by": "gemini"
   }
  },
- "updated": "2026-12-24T06:38:31+00:00"
+ "updated": "2026-12-24T07:39:19+00:00"
 }
