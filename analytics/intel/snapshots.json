@@ -684,6 +684,37 @@
     "7d": {
      "status": "missed",
      "note": "no reading was taken in time"
+    },
+    "28d": {
+     "at": "2026-12-24T05:38:16+00:00",
+     "age_h": 672.9,
+     "metrics": {
+      "reach": 22,
+      "likes": 3,
+      "comments": 0,
+      "saved": 0,
+      "shares": 0,
+      "views": 52,
+      "total_interactions": 3,
+      "profile_visits": 0,
+      "profile_activity": 0,
+      "follows": 0,
+      "reposts": 0
+     },
+     "metric_status": {
+      "reach": "measured",
+      "likes": "measured",
+      "comments": "measured",
+      "saved": "measured",
+      "shares": "measured",
+      "views": "measured",
+      "total_interactions": "measured",
+      "profile_visits": "measured",
+      "profile_activity": "measured",
+      "follows": "measured",
+      "reposts": "measured"
+     },
+     "status": "done"
     }
    }
   },
@@ -2055,5 +2086,5 @@
    }
   }
  },
- "updated": "2026-12-24T04:38:31+00:00"
+ "updated": "2026-12-24T05:38:16+00:00"
 }

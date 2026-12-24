@@ -1,9 +1,9 @@
 {
  "schema": 1,
- "updated_at": "2026-12-24T04:38:31+00:00",
+ "updated_at": "2026-12-24T05:38:16+00:00",
  "counts": {
   "reel": 28,
-  "feed": 4
+  "feed": 5
  },
  "posts": [
   {
@@ -661,6 +661,78 @@
      "log": 0.0
     }
    },
+   "compare_at": null,
+   "score": null
+  },
+  {
+   "media_id": "18081562487441799",
+   "posted_at": "2026-11-26T04:47:15+00:00",
+   "kind": "feed",
+   "format": "image",
+   "source": "instagram app",
+   "permalink": "https://www.instagram.com/p/DgMR-L-hUW_/",
+   "hook": "🎉 A Birthday Special from RxT – A Financial Health Clinic!",
+   "topic": null,
+   "cta": "What if you could take the first step towards better financial health for just ₹299?",
+   "genre": null,
+   "style": null,
+   "slot": null,
+   "post_time": null,
+   "duration_s": null,
+   "length_band": null,
+   "angle": null,
+   "trend_format": null,
+   "viral_trend": null,
+   "viral_element": null,
+   "viral_kept": null,
+   "test": null,
+   "idea_score": null,
+   "template": null,
+   "record": "partial",
+   "hook_type": "bold claim or hot take",
+   "structure": "explainer",
+   "cta_type": "none",
+   "topic_cluster": "about RXT",
+   "objective": "promote RXT",
+   "values": {
+    "28d": 22
+   },
+   "latest_checkpoint": "28d",
+   "latest": {
+    "reach": 22,
+    "likes": 3,
+    "comments": 0,
+    "saved": 0,
+    "shares": 0,
+    "views": 52,
+    "total_interactions": 3,
+    "profile_visits": 0,
+    "profile_activity": 0,
+    "follows": 0,
+    "reposts": 0
+   },
+   "latest_status": {
+    "reach": "measured",
+    "likes": "measured",
+    "comments": "measured",
+    "saved": "measured",
+    "shares": "measured",
+    "views": "measured",
+    "total_interactions": "measured",
+    "profile_visits": "measured",
+    "profile_activity": "measured",
+    "follows": "measured",
+    "reposts": "measured"
+   },
+   "derived": {
+    "engagement_rate": 0.1364,
+    "saves_per_1k_reach": 0.0,
+    "shares_per_1k_reach": 0.0,
+    "visit_rate": 0.0,
+    "views_per_viewer": 2.36
+   },
+   "legacy": false,
+   "lift": {},
    "compare_at": null,
    "score": null
   },
@@ -3330,5 +3402,5 @@
    "audience demographics (under 100 followers)"
   ]
  },
- "updated": "2026-12-24T04:38:31+00:00"
+ "updated": "2026-12-24T05:38:16+00:00"
 }

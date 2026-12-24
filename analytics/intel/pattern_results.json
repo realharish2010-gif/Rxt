@@ -1,31 +1,11 @@
 {
  "schema": 1,
- "information-performed-by-characters": {
-  "reels": 1,
-  "estimate": 0.97,
+ "opening-line-speaks-straight-to-you": {
+  "reels": 2,
+  "estimate": 1.05,
   "range80": [
-   0.61,
-   1.55
-  ],
-  "confidence": "low",
-  "verdict": "still testing"
- },
- "two-ways-of-living-side-by-side": {
-  "reels": 1,
-  "estimate": 1.08,
-  "range80": [
-   0.68,
-   1.71
-  ],
-  "confidence": "low",
-  "verdict": "still testing"
- },
- "open-on-an-unexplained-or-hidden-thing": {
-  "reels": 1,
-  "estimate": 0.98,
-  "range80": [
-   0.62,
-   1.56
+   0.7,
+   1.59
   ],
   "confidence": "low",
   "verdict": "still testing"
@@ -40,15 +20,35 @@
   "confidence": "low",
   "verdict": "still testing"
  },
- "opening-line-speaks-straight-to-you": {
-  "reels": 2,
-  "estimate": 1.05,
+ "open-on-an-unexplained-or-hidden-thing": {
+  "reels": 1,
+  "estimate": 0.98,
   "range80": [
-   0.7,
-   1.59
+   0.62,
+   1.56
   ],
   "confidence": "low",
   "verdict": "still testing"
  },
- "updated": "2026-12-24T04:38:31+00:00"
+ "two-ways-of-living-side-by-side": {
+  "reels": 1,
+  "estimate": 1.08,
+  "range80": [
+   0.68,
+   1.71
+  ],
+  "confidence": "low",
+  "verdict": "still testing"
+ },
+ "information-performed-by-characters": {
+  "reels": 1,
+  "estimate": 0.97,
+  "range80": [
+   0.61,
+   1.55
+  ],
+  "confidence": "low",
+  "verdict": "still testing"
+ },
+ "updated": "2026-12-24T05:38:16+00:00"
 }
