@@ -10,32 +10,12 @@
   "confidence": "low",
   "verdict": "still testing"
  },
- "information-performed-by-characters": {
-  "reels": 1,
-  "estimate": 0.98,
-  "range80": [
-   0.62,
-   1.55
-  ],
-  "confidence": "low",
-  "verdict": "still testing"
- },
  "opening-line-speaks-straight-to-you": {
   "reels": 2,
   "estimate": 1.06,
   "range80": [
    0.71,
    1.6
-  ],
-  "confidence": "low",
-  "verdict": "still testing"
- },
- "chapter-icon-row-shows-progress": {
-  "reels": 1,
-  "estimate": 0.96,
-  "range80": [
-   0.61,
-   1.53
   ],
   "confidence": "low",
   "verdict": "still testing"
@@ -50,6 +30,16 @@
   "confidence": "low",
   "verdict": "still testing"
  },
+ "information-performed-by-characters": {
+  "reels": 1,
+  "estimate": 0.98,
+  "range80": [
+   0.62,
+   1.55
+  ],
+  "confidence": "low",
+  "verdict": "still testing"
+ },
  "sudden-mishap-just-as-things-settle": {
   "reels": 1,
   "estimate": 0.98,
@@ -60,5 +50,15 @@
   "confidence": "low",
   "verdict": "still testing"
  },
- "updated": "2026-12-24T08:39:10+00:00"
+ "chapter-icon-row-shows-progress": {
+  "reels": 1,
+  "estimate": 0.96,
+  "range80": [
+   0.61,
+   1.53
+  ],
+  "confidence": "low",
+  "verdict": "still testing"
+ },
+ "updated": "2026-12-24T09:39:34+00:00"
 }
