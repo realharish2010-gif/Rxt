@@ -344,5 +344,33 @@
         "id": "1693699582548995"
       }
     }
+  },
+  {
+    "day": "2026-12-24",
+    "folder": "2026-12-24_113921",
+    "topic": "A pool's monthly fee against its yearly pass, when swimming stops with the monsoon",
+    "template": "reel",
+    "hook": "One coin wastes \u20b94,500",
+    "content_type": "worked example with numbers",
+    "angle": "educational",
+    "slot": "evening",
+    "post_time": "20:00",
+    "local_day": "2026-12-24",
+    "format": "reel",
+    "reel_length": "own",
+    "patterns": [
+      "open-with-a-bold-claim",
+      "main-payoff-held-back-until-late"
+    ],
+    "reel_genre": "who-wins",
+    "reel_visual_style": "cinematic-real",
+    "reel_style_by": "genre",
+    "reel_engine": "blender",
+    "reel_director": "claude",
+    "reel_format": "Yaaru jeyippa? (Who wins?): a pool race, Kaasu pays monthly, Velli pays the year",
+    "media_id": "17920896303502490",
+    "forced": false,
+    "run_id": "51576932177",
+    "at": "2026-12-24T14:30:38+00:00"
   }
 ]

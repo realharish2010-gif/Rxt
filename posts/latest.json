@@ -8,7 +8,7 @@
   "topic_area": null,
   "angle": "educational",
   "format": "reel",
-  "hook": "One coin wastes ₹4,500",
+  "hook": "One coin wastes \u20b94,500",
   "local_day": "2026-12-24",
   "reel_genre": "who-wins",
   "reel_length": "own",
@@ -30,10 +30,10 @@
     "topic_area": "testing (least tried)",
     "template": "testing (rotation)",
     "format": "the day's plan gives the evening slot a Reel",
-    "style": "Cinematic Real · Realistic (the style set for this genre)",
+    "style": "Cinematic Real \u00b7 Realistic (the style set for this genre)",
     "idea": "Claude invents a new Reel in the genre 'Yaaru jeyippa? (Who wins?)' (the slot plan's genre for the evening slot)"
   },
-  "caption": "Team Kaasu or Team Velli? 🏊\nSame pool: Kaasu paid ₹1,500 a month and stopped after May, so ₹1,500 × 5 = ₹7,500.\nVelli paid ₹12,000 for the year and swam the same 5 months: ₹4,500 more, or ₹2,400 a swimming month.\nThe yearly pass wins only past 8 months (₹1,500 × 8 = ₹12,000). Example prices; refunds, extra fees and price changes are left out.\nFollow RXT for the next race.\n#RXT #YaaruJeyippa #MoneyTips #SpendingHabits\n\nEducational content only. This is not personalised financial advice.",
+  "caption": "Team Kaasu or Team Velli? \ud83c\udfca\nSame pool: Kaasu paid \u20b91,500 a month and stopped after May, so \u20b91,500 \u00d7 5 = \u20b97,500.\nVelli paid \u20b912,000 for the year and swam the same 5 months: \u20b94,500 more, or \u20b92,400 a swimming month.\nThe yearly pass wins only past 8 months (\u20b91,500 \u00d7 8 = \u20b912,000). Example prices; refunds, extra fees and price changes are left out.\nFollow RXT for the next race.\n#RXT #YaaruJeyippa #MoneyTips #SpendingHabits\n\nEducational content only. This is not personalised financial advice.",
   "cover_ms": 2300,
   "render": {
     "duration": 17.3,
@@ -52,5 +52,5 @@
     "model": "sonnet"
   },
   "run_id": "51576932177",
-  "posted": false
+  "posted": true
 }
