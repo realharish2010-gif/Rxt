@@ -1221,7 +1221,8 @@
     "topic_cluster": "credit",
     "objective": "educate"
    },
-   "tags_by": "gemini"
+   "tags_by": "gemini",
+   "by_hand": null
   },
   "18082291937765050": {
    "topic": "Red flag, green flag: a first date's money moves (checking prices, paying a date bill with grocery money, saying yes to a split)",
@@ -1358,8 +1359,7 @@
     "topic_cluster": "family and social money",
     "objective": "entertain"
    },
-   "tags_by": "gemini",
-   "by_hand": null
+   "tags_by": "gemini"
   },
   "18363263683170823": {
    "media_id": "18363263683170823",
@@ -1502,8 +1502,7 @@
     "topic_cluster": "spending habits",
     "objective": "educate"
    },
-   "tags_by": "gemini",
-   "by_hand": null
+   "tags_by": "gemini"
   },
   "17921816763470955": {
    "topic": "Starting early vs starting late: 10 early years of ₹3,000 a month beside 25 later years of the same ₹3,000 a month",
@@ -1643,8 +1642,7 @@
     "topic_cluster": "investing and compounding",
     "objective": "educate"
    },
-   "tags_by": "gemini",
-   "by_hand": null
+   "tags_by": "gemini"
   },
   "17963280165018177": {
    "media_id": "17963280165018177",
@@ -1800,7 +1798,8 @@
     "topic_cluster": "emergency fund",
     "objective": "entertain"
    },
-   "tags_by": "gemini"
+   "tags_by": "gemini",
+   "by_hand": null
   },
   "18459718135126641": {
    "topic": "Automating small savings habits and plain-language guidance",
@@ -1835,10 +1834,7 @@
     "topic_cluster": "saving",
     "objective": "educate"
    },
-   "tags_by": "gemini",
-   "by_hand": null,
-   "genre": null,
-   "style": null
+   "tags_by": "gemini"
   },
   "18029233541715423": {
    "topic": "A 2 AM shopping cart cooling off in the fridge",
@@ -1958,7 +1954,8 @@
     "topic_cluster": "spending habits",
     "objective": "entertain"
    },
-   "tags_by": "gemini"
+   "tags_by": "gemini",
+   "by_hand": null
   },
   "18123626627598390": {
    "topic": "Looking rich vs being rich: a broke man is mistaken for a donor for one night",
@@ -2092,7 +2089,8 @@
     "topic_cluster": "family and social money",
     "objective": "entertain"
    },
-   "tags_by": "gemini"
+   "tags_by": "gemini",
+   "by_hand": null
   },
   "18182106889452278": {
    "media_id": "18182106889452278",
@@ -2256,8 +2254,7 @@
     "topic_cluster": "spending habits",
     "objective": "educate"
    },
-   "tags_by": "gemini",
-   "by_hand": null
+   "tags_by": "gemini"
   },
   "18082481090744476": {
    "topic": "dunking a biscuit in chai",
@@ -2317,8 +2314,7 @@
     "topic_cluster": "family and social money",
     "objective": "entertain"
    },
-   "tags_by": "gemini",
-   "by_hand": null
+   "tags_by": "gemini"
   },
   "18013703502061450": {
    "topic": "Red flag, green flag: secret savings out of a couple's joint account (Mummy's emergency fund vs Papa's bike)",
@@ -2464,7 +2460,8 @@
     "topic_cluster": "emergency fund",
     "objective": "educate"
    },
-   "tags_by": "gemini"
+   "tags_by": "gemini",
+   "by_hand": null
   },
   "18115024229310451": {
    "media_id": "18115024229310451",
@@ -2473,7 +2470,133 @@
    "format": "reel",
    "permalink": "https://www.instagram.com/reel/DhVDAiZjiwT/",
    "posted_at": "2026-12-24T11:01:30+00:00"
+  },
+  "17920896303502490": {
+   "topic": "A pool's monthly fee against its yearly pass, when swimming stops with the monsoon",
+   "hook": "One coin wastes ₹4,500",
+   "template": "reel",
+   "content_type": "worked example with numbers",
+   "angle": "educational",
+   "slot": "evening",
+   "post_time": "20:00",
+   "local_day": "2026-12-24",
+   "format": "reel",
+   "reel_genre": "who-wins",
+   "reel_visual_style": "cinematic-real",
+   "reel_style_by": "genre",
+   "reel_engine": "blender",
+   "reel_director": "claude",
+   "reel_format": "Yaaru jeyippa? (Who wins?): a pool race, Kaasu pays monthly, Velli pays the year",
+   "reel_length": "own",
+   "patterns": [
+    "open-with-a-bold-claim",
+    "main-payoff-held-back-until-late"
+   ],
+   "run_id": "51576932177",
+   "forced": false,
+   "media_id": "17920896303502490",
+   "folder": "2026-12-24_113921",
+   "published_at": "2026-12-24T14:30:38+00:00",
+   "idea": "Same pool: Kaasu pays ₹1,500 a month, Velli ₹12,000 for the year, and both stop swimming after May, so Velli's cheaper-looking pass costs ₹4,500 more.",
+   "set": "A sunny public swimming pool with floats and red-white lane ropes; the deep-end diving boards with stepped stands; a tiled changing room with blue lockers and a wall calendar, rain at the window; the same kind of pool empty in the monsoon, seen from under the water.",
+   "spine": "Kaasu and Velli both want to swim and each has ₹12,000, so Velli pays the whole year while Kaasu pays month by month; so Velli boasts that yearly is cheaper while Kaasu's payments climb, BUT after May the monsoon comes, so both stop swimming, so Kaasu stops paying at ₹7,500, BUT Velli's ₹12,000 is already gone, so Velli paid ₹2,400 for each month swum, so Kaasu wins: ₹4,500 less for the same swimming.",
+   "on_screen": [
+    "₹12,000 each to swim",
+    "Kaasu: ₹1,500 a month",
+    "Velli: ₹12,000 a year",
+    "Which coin? Pick one!",
+    "Velli: Yearly is cheaper!",
+    "Kaasu paid ₹1,500 ₹3,000 ₹4,500 ₹6,000 ₹7,500",
+    "Velli paid ₹12,000",
+    "After May: monsoon",
+    "Both stop swimming",
+    "Velli's real price: ₹2,400 a month"
+   ],
+   "voiceover": [
+    "One coin wastes four thousand five hundred rupees.",
+    "Yearly is cheaper!",
+    "Fifteen hundred a month, then.",
+    "But after May, monsoon. Both stop swimming.",
+    "Velli's real price? Twenty-four hundred a month.",
+    "Kaasu wins: four thousand five hundred less!"
+   ],
+   "camera": "Low from the pool water with a gentle crane down to open, a rising race shot at the diving boards, and one dive under the monsoon water that surfaces on Velli before the answer.",
+   "cta": "Kaasu wins: ₹4,500 less to swim",
+   "caption": "Team Kaasu or Team Velli? 🏊\nSame pool: Kaasu paid ₹1,500 a month and stopped after May, so ₹1,500 × 5 = ₹7,500.\nVelli paid ₹12,000 for the year and swam the same 5 months: ₹4,500 more, or ₹2,400 a swimming month.\nThe yearly pass wins only past 8 months (₹1,500 × 8 = ₹12,000). Example prices; refunds, extra fees and price changes are left out.\nFollow RXT for the next race.\n#RXT #YaaruJeyippa #MoneyTips #SpendingHabits",
+   "duration_s": 17.3,
+   "idea_scores": [
+    {
+     "concept": "Pool fee: Kaasu pays ₹1,500 monthly, Velli ₹12,000 yearly; the monsoon ends swimming after May.",
+     "scores": {
+      "past_results": 6,
+      "audience_relevance": 8,
+      "trend_fit": 6,
+      "shareability": 8,
+      "save_value": 7,
+      "educational_value": 8,
+      "brand_fit": 9,
+      "growth_potential": 7
+     },
+     "total": 59,
+     "reason": "Yearly-plan traps are everyday (pool, gym, apps); both choices sound sensible and the pictures (stacks, a sunk pass, monsoon) tell it without sound. No data on this genre yet."
+    },
+    {
+     "concept": "Dance class: Velli buys a 30-class card for ₹6,000, Kaasu pays ₹300 at the door; a sprained ankle stops both after 12 classes.",
+     "scores": {
+      "past_results": 5,
+      "audience_relevance": 6,
+      "trend_fit": 5,
+      "shareability": 6,
+      "save_value": 6,
+      "educational_value": 7,
+      "brand_fit": 8,
+      "growth_potential": 5
+     },
+     "total": 48,
+     "reason": "Same lesson with a narrower audience and an injury that feels forced rather than seasonal. No data."
+    },
+    {
+     "concept": "Tiffin service: Kaasu pays ₹100 a meal, Velli ₹2,600 for the month; a surprise trip home leaves half the meals uneaten.",
+     "scores": {
+      "past_results": 5,
+      "audience_relevance": 8,
+      "trend_fit": 4,
+      "shareability": 6,
+      "save_value": 6,
+      "educational_value": 7,
+      "brand_fit": 8,
+      "growth_potential": 5
+     },
+     "total": 49,
+     "reason": "Very relatable for flatmates, but the trip comes out of nowhere and the picture is mostly boxes. No data."
+    }
+   ],
+   "levers": {
+    "hook_type": "bold claim or hot take",
+    "structure": "myth vs fact",
+    "cta_type": "question to comment",
+    "topic_cluster": "spending habits",
+    "objective": "entertain",
+    "test": "Structure = myth vs fact: Velli states the myth on screen (yearly is cheaper) and the race checks it, ending on the fact in rupees; no lesson line is added, as the genre asks.",
+    "opportunity": null
+   },
+   "genre": "who-wins",
+   "style": "cinematic-real",
+   "music": "blessed",
+   "record": "full",
+   "target_audience": "RXT is a financial health clinic. It helps individuals build financial health through simple financial education and guidance: budgeting, saving, debt, credit, emergency funds, insurance basics, and making informed money decisions. The audience is everyday people who feel unsure about money and want",
+   "permalink": "https://www.instagram.com/reel/DhVa7wJMIlB/",
+   "posted_at": "2026-12-24T14:30:31+00:00",
+   "tag_answers": 1,
+   "tags": {
+    "hook_type": "mystery or open loop",
+    "structure": "comparison",
+    "cta_type": "question to comment",
+    "topic_cluster": "spending habits",
+    "objective": "educate"
+   },
+   "tags_by": "gemini"
   }
  },
- "updated": "2026-12-24T13:38:47+00:00"
+ "updated": "2026-12-24T14:35:57+00:00"
 }

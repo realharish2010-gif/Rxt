@@ -1,69 +1,84 @@
 {
  "schema": 1,
- "updated_at": "2026-12-24T13:38:47+00:00",
+ "updated_at": "2026-12-24T14:35:57+00:00",
  "reels": 1,
- "measured": 0,
+ "measured": 1,
  "other_reels": 8,
- "verdict": "Too early to say: 0 of 5 Viral Trend Reels measured.",
- "views_effect": null,
+ "verdict": "Too early to say: 1 of 5 Viral Trend Reels measured.",
+ "views_effect": {
+  "n": 1,
+  "weight": 1,
+  "raw": 7.42,
+  "estimate": 1.65,
+  "range80": [
+   0.97,
+   2.82
+  ],
+  "range95": [
+   0.73,
+   3.74
+  ],
+  "direction": "better",
+  "confidence": "low"
+ },
  "metrics": [
   {
    "metric": "views",
    "label": "Views",
-   "viral": null,
+   "viral": 1609,
    "others": 188.0,
    "n": [
-    0,
+    1,
     8
    ]
   },
   {
    "metric": "reach",
    "label": "Accounts reached",
-   "viral": null,
+   "viral": 1133,
    "others": 144.5,
    "n": [
-    0,
+    1,
     8
    ]
   },
   {
    "metric": "hook_hold",
    "label": "Kept past 3 seconds",
-   "viral": null,
+   "viral": 0.565,
    "others": 0.5774999999999999,
    "n": [
-    0,
+    1,
     8
    ]
   },
   {
    "metric": "watch_through",
    "label": "Share of the Reel watched",
-   "viral": null,
+   "viral": 0.674,
    "others": 0.382,
    "n": [
-    0,
+    1,
     8
    ]
   },
   {
    "metric": "shares",
    "label": "Shares per 1,000 reached",
-   "viral": null,
+   "viral": 0.0,
    "others": 0.0,
    "n": [
-    0,
+    1,
     8
    ]
   },
   {
    "metric": "saves",
    "label": "Saves per 1,000 reached",
-   "viral": null,
+   "viral": 0.0,
    "others": 0.0,
    "n": [
-    0,
+    1,
     8
    ]
   }
@@ -87,9 +102,9 @@
    "permalink": "https://www.instagram.com/reel/DhS0xOdMyKQ/",
    "hook": "People who never lose a biscuit",
    "trend": "according-to-a-study-i-just-made-up",
-   "views": 195,
-   "score": null
+   "views": 1609,
+   "score": 8.52
   }
  ],
- "updated": "2026-12-24T13:38:47+00:00"
+ "updated": "2026-12-24T14:35:57+00:00"
 }

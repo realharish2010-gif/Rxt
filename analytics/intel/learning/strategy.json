@@ -8,13 +8,35 @@
    "lean in": [
     {
      "option": "family and social money",
+     "goal": "views",
+     "estimate": 1.59,
+     "n": 9,
+     "confidence": "medium",
+     "range80": [
+      1.1,
+      2.3
+     ],
+     "posts": [
+      "18119915555101374",
+      "18124821218065305",
+      "17935801851162485",
+      "18159442831535249",
+      "18086366573342861",
+      "18124785923591526",
+      "18082291937765050",
+      "18123626627598390",
+      "18082481090744476"
+     ]
+    },
+    {
+     "option": "family and social money",
      "goal": "watch",
-     "estimate": 1.16,
+     "estimate": 1.15,
      "n": 8,
      "confidence": "medium",
      "range80": [
       1.04,
-      1.28
+      1.27
      ],
      "posts": [
       "18124821218065305",
@@ -117,12 +139,16 @@
   "trailer-parody": {
    "reels": 2,
    "levers": []
+  },
+  "viral-trend": {
+   "reels": 1,
+   "levers": []
   }
  },
  "formats": {
   "reel": {
    "direction": "not enough data",
-   "posts": 8
+   "posts": 9
   },
   "feed": {
    "direction": "not enough data",
@@ -151,6 +177,16 @@
    "length_band": "20-30 s"
   },
   {
+   "media_id": "18082481090744476",
+   "hook": "People who never lose a biscuit",
+   "genre": "viral-trend",
+   "x": 8.52,
+   "hook_type": "relatable situation",
+   "structure": "mini story with a twist",
+   "cta_type": "share or tag a friend",
+   "length_band": "under 20 s"
+  },
+  {
    "media_id": "18082291937765050",
    "hook": "WOULD YOU DATE HIM?",
    "genre": "red-flag-green-flag",
@@ -169,18 +205,8 @@
    "structure": "pov scenario",
    "cta_type": "question to comment",
    "length_band": null
-  },
-  {
-   "media_id": "18119915555101374",
-   "hook": "WEDDING: ₹10 LAKH vs ₹2 LAKH",
-   "genre": null,
-   "x": 3.6,
-   "hook_type": "story cold open",
-   "structure": "comparison",
-   "cta_type": "question to comment",
-   "length_band": null
   }
  ],
  "explore_share": 0.33,
- "updated": "2026-12-24T13:38:47+00:00"
+ "updated": "2026-12-24T14:35:57+00:00"
 }
