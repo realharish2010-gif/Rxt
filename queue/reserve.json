@@ -1,1 +1,82 @@
-[]
+[
+  {
+    "id": "2026-12-23_173011",
+    "made_at": "2026-12-23T20:08:18+00:00",
+    "post": {
+      "day": "2026-12-23",
+      "folder": "2026-12-23_173011",
+      "topic": "Survive the month in a submarine: Dadi charges weekly rent that turns into an emergency fund",
+      "template": "reel",
+      "content_type": "worked example with numbers",
+      "hook_style": null,
+      "topic_area": null,
+      "angle": "educational",
+      "format": "reel",
+      "hook": "Why is Dadi charging him rent?",
+      "reel_genre": "survive-the-month",
+      "genre_turn": "proven",
+      "reel_length": "long",
+      "hook_mark": 62.0,
+      "patterns": [
+        "opening-pairs-things-that-don-t-belong",
+        "trivial-act-staged-as-epic-drama"
+      ],
+      "spare": true,
+      "reel_visual_style": "inked-cutout",
+      "reel_style_by": "genre",
+      "reel_engine": "blender",
+      "reel_director": "claude",
+      "reel_format": "Survive the month challenge told as a family debate: is Dadi's rent unfair?",
+      "plan_reasons": {
+        "format": "a spare Reel for the reserve",
+        "style": "Inked Cutout Diorama · Realistic (the style set for this genre)",
+        "idea": "Claude invents a new Reel in the genre 'Survive the month' (a proven genre's turn (7 in 10), the one used least recently)"
+      },
+      "caption": "Is Dadi unfair, or the only reason he made it? 🤔 And how many days would you last?\nSend this to the friend who is broke by week two.\nFollow RXT for better financial health\n#SurviveTheMonth #MoneyHabits #EmergencyFund #Budgeting #DadiKnows\n\nEducational content only. This is not personalised financial advice.",
+      "cover_ms": 1100,
+      "render": {
+        "duration": 25.0,
+        "music": "Highlight Reel (highlight-reel, claude, from 0:14.8) + voice (12 lines)",
+        "cover_ms": 1100,
+        "seed": 740442620,
+        "events": 32,
+        "engine": "blender",
+        "style": "inked-cutout",
+        "director": "claude",
+        "model": "sonnet"
+      },
+      "quality": {
+        "director": "claude",
+        "format": "Survive the month challenge told as a family debate: is Dadi's rent unfair?",
+        "model": "sonnet"
+      },
+      "run_id": "51394512739",
+      "posted": false
+    },
+    "history": {
+      "day": "2026-12-23",
+      "topic": "Survive the month in a submarine: Dadi charges weekly rent that turns into an emergency fund",
+      "template": "reel",
+      "content_type": "worked example with numbers",
+      "hook_style": null,
+      "topic_area": null,
+      "angle": "educational",
+      "format": "reel",
+      "hook": "Why is Dadi charging him rent?",
+      "reel_genre": "survive-the-month",
+      "genre_turn": "proven",
+      "reel_length": "long",
+      "hook_mark": 62.0,
+      "patterns": [
+        "opening-pairs-things-that-don-t-belong",
+        "trivial-act-staged-as-epic-drama"
+      ],
+      "spare": true,
+      "reel_visual_style": "inked-cutout",
+      "reel_style_by": "genre",
+      "reel_engine": "blender",
+      "reel_director": "claude",
+      "reel_format": "Survive the month challenge told as a family debate: is Dadi's rent unfair?"
+    }
+  }
+]
