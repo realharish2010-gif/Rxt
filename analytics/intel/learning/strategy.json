@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "version": "20261224",
- "reels_used": 40,
+ "reels_used": 41,
  "old_account_reels": 31,
  "levers": {
   "topic_cluster": {
@@ -13,8 +13,8 @@
      "n": 8,
      "confidence": "medium",
      "range80": [
-      1.03,
-      1.27
+      1.04,
+      1.28
      ],
      "posts": [
       "18124821218065305",
@@ -91,7 +91,7 @@
    "levers": []
   },
   "red-flag-green-flag": {
-   "reels": 3,
+   "reels": 4,
    "levers": []
   },
   "relatable-skit": {
@@ -150,7 +150,7 @@
    "media_id": "18082291937765050",
    "hook": "WOULD YOU DATE HIM?",
    "genre": "red-flag-green-flag",
-   "x": 7.18,
+   "x": 7.09,
    "hook_type": "question",
    "structure": "skit or dialogue",
    "cta_type": "question to comment",
@@ -178,5 +178,5 @@
   }
  ],
  "explore_share": 0.33,
- "updated": "2026-12-24T07:39:19+00:00"
+ "updated": "2026-12-24T08:39:10+00:00"
 }

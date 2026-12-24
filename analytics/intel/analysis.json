@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "updated_at": "2026-12-24T07:39:19+00:00",
+ "updated_at": "2026-12-24T08:39:10+00:00",
  "counts": {
-  "reel": 28,
+  "reel": 29,
   "feed": 5
  },
  "posts": [
@@ -1588,21 +1588,22 @@
    "objective": "entertain",
    "values": {
     "1h": 1038,
-    "1d": 1091
+    "1d": 1091,
+    "3d": 1095
    },
-   "latest_checkpoint": "1d",
+   "latest_checkpoint": "3d",
    "latest": {
-    "views": 1091,
+    "views": 1095,
     "reach": 878,
     "likes": 11,
     "comments": 0,
     "saved": 0,
     "shares": 4,
-    "ig_reels_avg_watch_time": 11898,
+    "ig_reels_avg_watch_time": 11864,
     "total_interactions": 15,
-    "ig_reels_video_view_total_time": 10518056,
+    "ig_reels_video_view_total_time": 10524083,
     "reposts": 0,
-    "reels_skip_rate": 33.8
+    "reels_skip_rate": 34
    },
    "latest_status": {
     "views": "measured",
@@ -1621,9 +1622,9 @@
     "engagement_rate": 0.0171,
     "saves_per_1k_reach": 0.0,
     "shares_per_1k_reach": 4.6,
-    "watch_through": 0.496,
-    "hook_hold": 0.662,
-    "views_per_viewer": 1.24
+    "watch_through": 0.494,
+    "hook_hold": 0.66,
+    "views_per_viewer": 1.25
    },
    "legacy": false,
    "lift": {
@@ -1632,10 +1633,16 @@
      "baseline": 151.0,
      "n": 20,
      "log": 1.9718856354585739
+    },
+    "3d": {
+     "x": 7.09,
+     "baseline": 153.5,
+     "n": 20,
+     "log": 1.9592283711701608
     }
    },
-   "compare_at": "1d",
-   "score": 7.18
+   "compare_at": "3d",
+   "score": 7.09
   },
   {
    "media_id": "18363263683170823",
@@ -2510,6 +2517,86 @@
    },
    "compare_at": null,
    "score": null
+  },
+  {
+   "media_id": "18013703502061450",
+   "posted_at": "2026-12-24T07:02:04+00:00",
+   "kind": "reel",
+   "format": "reel",
+   "source": "bot",
+   "permalink": "https://www.instagram.com/reel/DhUnnQUur9f/",
+   "hook": "Lalala Pipipi! Papa found the joint account.",
+   "topic": "Red flag, green flag: secret savings out of a couple's joint account (Mummy's emergency fund vs Papa's bike)",
+   "cta": "Papa's bike brochure: very, very RED.",
+   "genre": "red-flag-green-flag",
+   "style": "retro-tv",
+   "slot": "midday",
+   "post_time": "12:30",
+   "duration_s": 24.8,
+   "length_band": "20-30 s",
+   "angle": "educational",
+   "trend_format": null,
+   "viral_trend": "lalala-pipipi",
+   "viral_element": "visual",
+   "viral_kept": true,
+   "test": "kind of cuts = soft cuts and blends only (done)",
+   "idea_score": 65,
+   "template": null,
+   "record": "full",
+   "hook_type": "story cold open",
+   "structure": "mini story with a twist",
+   "cta_type": "question to comment",
+   "topic_cluster": "emergency fund",
+   "objective": "educate",
+   "values": {
+    "1h": 166
+   },
+   "latest_checkpoint": "1h",
+   "latest": {
+    "views": 166,
+    "reach": 134,
+    "likes": 2,
+    "comments": 0,
+    "saved": 1,
+    "shares": 0,
+    "ig_reels_avg_watch_time": 8126,
+    "total_interactions": 3,
+    "ig_reels_video_view_total_time": 1080829,
+    "reposts": 0,
+    "reels_skip_rate": 47.8
+   },
+   "latest_status": {
+    "views": "measured",
+    "reach": "measured",
+    "likes": "measured",
+    "comments": "measured",
+    "saved": "measured",
+    "shares": "measured",
+    "ig_reels_avg_watch_time": "measured",
+    "total_interactions": "measured",
+    "ig_reels_video_view_total_time": "measured",
+    "reposts": "measured",
+    "reels_skip_rate": "measured"
+   },
+   "derived": {
+    "engagement_rate": 0.0224,
+    "saves_per_1k_reach": 7.5,
+    "shares_per_1k_reach": 0.0,
+    "watch_through": 0.328,
+    "hook_hold": 0.522,
+    "views_per_viewer": 1.24
+   },
+   "legacy": false,
+   "lift": {
+    "1h": {
+     "x": 1.11,
+     "baseline": 149,
+     "n": 9,
+     "log": 0.10735851832049932
+    }
+   },
+   "compare_at": null,
+   "score": null
   }
  ],
  "groups": {
@@ -2518,15 +2605,15 @@
     {
      "n": 1,
      "weight": 1,
-     "raw": 4.29,
+     "raw": 4.25,
      "estimate": 1.44,
      "range80": [
       0.91,
-      2.28
+      2.27
      ],
      "range95": [
       0.71,
-      2.91
+      2.89
      ],
      "direction": "better",
      "confidence": "low",
@@ -2546,7 +2633,7 @@
      ],
      "range95": [
       0.53,
-      2.18
+      2.17
      ],
      "direction": "better",
      "confidence": "low",
@@ -2562,7 +2649,7 @@
      "estimate": 0.91,
      "range80": [
       0.57,
-      1.44
+      1.43
      ],
      "range95": [
       0.45,
@@ -2581,12 +2668,12 @@
      "raw": 0.73,
      "estimate": 0.88,
      "range80": [
-      0.58,
+      0.59,
       1.33
      ],
      "range95": [
       0.47,
-      1.66
+      1.65
      ],
      "direction": "worse",
      "confidence": "low",
@@ -2602,7 +2689,7 @@
      "raw": 0.48,
      "estimate": 0.83,
      "range80": [
-      0.52,
+      0.53,
       1.32
      ],
      "range95": [
@@ -2621,15 +2708,15 @@
     {
      "n": 1,
      "weight": 1,
-     "raw": 4.29,
+     "raw": 4.25,
      "estimate": 1.44,
      "range80": [
       0.91,
-      2.28
+      2.27
      ],
      "range95": [
       0.71,
-      2.91
+      2.89
      ],
      "direction": "better",
      "confidence": "low",
@@ -2649,7 +2736,7 @@
      ],
      "range95": [
       0.53,
-      2.18
+      2.17
      ],
      "direction": "better",
      "confidence": "low",
@@ -2664,12 +2751,12 @@
      "raw": 0.73,
      "estimate": 0.88,
      "range80": [
-      0.58,
+      0.59,
       1.33
      ],
      "range95": [
       0.47,
-      1.66
+      1.65
      ],
      "direction": "worse",
      "confidence": "low",
@@ -2689,8 +2776,8 @@
       1.2
      ],
      "range95": [
-      0.42,
-      1.5
+      0.43,
+      1.49
      ],
      "direction": "worse",
      "confidence": "low",
@@ -2732,7 +2819,7 @@
      "raw": 0.48,
      "estimate": 0.83,
      "range80": [
-      0.52,
+      0.53,
       1.32
      ],
      "range95": [
@@ -2751,15 +2838,15 @@
     {
      "n": 2,
      "weight": 2,
-     "raw": 2.41,
+     "raw": 2.4,
      "estimate": 1.42,
      "range80": [
       0.94,
-      2.15
+      2.14
      ],
      "range95": [
       0.76,
-      2.67
+      2.66
      ],
      "direction": "better",
      "confidence": "low",
@@ -2775,12 +2862,12 @@
      "raw": 0.73,
      "estimate": 0.88,
      "range80": [
-      0.58,
+      0.59,
       1.33
      ],
      "range95": [
       0.47,
-      1.66
+      1.65
      ],
      "direction": "worse",
      "confidence": "low",
@@ -2800,8 +2887,8 @@
       1.2
      ],
      "range95": [
-      0.42,
-      1.5
+      0.43,
+      1.49
      ],
      "direction": "worse",
      "confidence": "low",
@@ -2816,15 +2903,15 @@
     {
      "n": 3,
      "weight": 3,
-     "raw": 1.41,
-     "estimate": 1.19,
+     "raw": 1.4,
+     "estimate": 1.18,
      "range80": [
       0.81,
-      1.73
+      1.72
      ],
      "range95": [
       0.67,
-      2.11
+      2.1
      ],
      "direction": "better",
      "confidence": "low",
@@ -2839,14 +2926,14 @@
      "n": 1,
      "weight": 1,
      "raw": 0.7,
-     "estimate": 0.91,
+     "estimate": 0.92,
      "range80": [
       0.58,
       1.45
      ],
      "range95": [
       0.45,
-      1.85
+      1.84
      ],
      "direction": "worse",
      "confidence": "low",
@@ -2866,7 +2953,7 @@
      ],
      "range95": [
       0.47,
-      1.65
+      1.64
      ],
      "direction": "worse",
      "confidence": "low",
@@ -2881,15 +2968,15 @@
     {
      "n": 2,
      "weight": 2,
-     "raw": 1.44,
-     "estimate": 1.16,
+     "raw": 1.43,
+     "estimate": 1.15,
      "range80": [
-      0.76,
-      1.75
+      0.77,
+      1.74
      ],
      "range95": [
-      0.61,
-      2.17
+      0.62,
+      2.16
      ],
      "direction": "better",
      "confidence": "low",
@@ -2910,7 +2997,7 @@
      ],
      "range95": [
       0.53,
-      2.18
+      2.17
      ],
      "direction": "better",
      "confidence": "low",
@@ -2929,7 +3016,7 @@
       1.23
      ],
      "range95": [
-      0.47,
+      0.48,
       1.5
      ],
      "direction": "worse",
@@ -2950,11 +3037,11 @@
      "estimate": 1.26,
      "range80": [
       0.87,
-      1.84
+      1.83
      ],
      "range95": [
       0.71,
-      2.25
+      2.24
      ],
      "direction": "better",
      "confidence": "low",
@@ -2976,7 +3063,7 @@
      ],
      "range95": [
       0.47,
-      1.65
+      1.64
      ],
      "direction": "worse",
      "confidence": "low",
@@ -2992,7 +3079,7 @@
      "raw": 0.48,
      "estimate": 0.83,
      "range80": [
-      0.52,
+      0.53,
       1.32
      ],
      "range95": [
@@ -3011,15 +3098,15 @@
     {
      "n": 1,
      "weight": 1,
-     "raw": 4.29,
+     "raw": 4.25,
      "estimate": 1.44,
      "range80": [
       0.91,
-      2.28
+      2.27
      ],
      "range95": [
       0.71,
-      2.91
+      2.89
      ],
      "direction": "better",
      "confidence": "low",
@@ -3039,7 +3126,7 @@
      ],
      "range95": [
       0.53,
-      2.18
+      2.17
      ],
      "direction": "better",
      "confidence": "low",
@@ -3072,14 +3159,14 @@
      "n": 1,
      "weight": 1,
      "raw": 0.7,
-     "estimate": 0.91,
+     "estimate": 0.92,
      "range80": [
       0.58,
       1.45
      ],
      "range95": [
       0.45,
-      1.85
+      1.84
      ],
      "direction": "worse",
      "confidence": "low",
@@ -3098,8 +3185,8 @@
       1.2
      ],
      "range95": [
-      0.42,
-      1.5
+      0.43,
+      1.49
      ],
      "direction": "worse",
      "confidence": "low",
@@ -3118,11 +3205,11 @@
      "estimate": 1.06,
      "range80": [
       0.73,
-      1.55
+      1.54
      ],
      "range95": [
       0.6,
-      1.89
+      1.88
      ],
      "direction": "better",
      "confidence": "low",
@@ -3167,10 +3254,10 @@
       1.36
      ],
      "range95": [
-      0.62,
+      0.63,
       1.6
      ],
-     "direction": "worse",
+     "direction": "better",
      "confidence": "low",
      "option": "educational",
      "posts": [
@@ -3190,7 +3277,7 @@
      "raw": 0.48,
      "estimate": 0.83,
      "range80": [
-      0.52,
+      0.53,
       1.32
      ],
      "range95": [
@@ -3227,7 +3314,9 @@
    "most_shared": [
     "18082291937765050"
    ],
-   "most_saved": [],
+   "most_saved": [
+    "18013703502061450"
+   ],
    "best_watch_through": [
     "18082481090744476",
     "18082291937765050",
@@ -3284,8 +3373,8 @@
   {
    "id": "retention",
    "name": "Viewers watching less of each Reel",
-   "status": "not enough data",
-   "note": "9 Reels with watch time and a known length, needs 10"
+   "status": "ok",
+   "note": "median watch-through 43% (last 5) vs 34% (5 before); estimated"
   },
   {
    "id": "visits_to_follows",
@@ -3402,5 +3491,5 @@
    "audience demographics (under 100 followers)"
   ]
  },
- "updated": "2026-12-24T07:39:19+00:00"
+ "updated": "2026-12-24T08:39:10+00:00"
 }
