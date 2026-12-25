@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "version": "20261225",
- "reels_used": 43,
+ "reels_used": 44,
  "old_account_reels": 31,
  "levers": {
   "topic_cluster": {
@@ -9,36 +9,15 @@
     {
      "option": "family and social money",
      "goal": "views",
-     "estimate": 1.6,
+     "estimate": 1.61,
      "n": 9,
      "confidence": "medium",
      "range80": [
-      1.11,
+      1.12,
       2.31
      ],
      "posts": [
       "18119915555101374",
-      "18124821218065305",
-      "17935801851162485",
-      "18159442831535249",
-      "18086366573342861",
-      "18124785923591526",
-      "18082291937765050",
-      "18123626627598390",
-      "18082481090744476"
-     ]
-    },
-    {
-     "option": "family and social money",
-     "goal": "watch",
-     "estimate": 1.15,
-     "n": 8,
-     "confidence": "medium",
-     "range80": [
-      1.04,
-      1.27
-     ],
-     "posts": [
       "18124821218065305",
       "17935801851162485",
       "18159442831535249",
@@ -143,13 +122,17 @@
   "viral-trend": {
    "reels": 1,
    "levers": []
+  },
+  "who-wins": {
+   "reels": 2,
+   "levers": []
   }
  },
  "formats": {
   "reel": {
-   "recent": 0.98,
-   "before": 1.28,
-   "change": 0.77,
+   "recent": 1.02,
+   "before": 1.2,
+   "change": 0.85,
    "direction": "declining"
   },
   "feed": {
@@ -210,5 +193,5 @@
   }
  ],
  "explore_share": 0.33,
- "updated": "2026-12-25T14:11:43+00:00"
+ "updated": "2026-12-25T15:09:02+00:00"
 }
