@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated_at": "2026-12-25T13:08:30+00:00",
+ "updated_at": "2026-12-25T14:11:43+00:00",
  "reels": 1,
  "measured": 1,
  "other_reels": 9,
@@ -16,7 +16,7 @@
   ],
   "range95": [
    0.75,
-   3.68
+   3.67
   ],
   "direction": "better",
   "confidence": "low"
@@ -106,5 +106,5 @@
    "score": 8.52
   }
  ],
- "updated": "2026-12-25T13:08:30+00:00"
+ "updated": "2026-12-25T14:11:43+00:00"
 }
