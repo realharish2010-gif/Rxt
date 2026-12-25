@@ -30,7 +30,7 @@ need it, and only for a Reel that uses the place. Every other run of the bot nev
    right), `view` (the bearings the lens axis may take) or `edge` (the bearings the picture's edges may show), `cam` (the box
    the lens may move in) and `room` (how far a character may walk from the mark). `behind` lists soft lights behind the lens
    that only the Reel's own characters see: `[x, y, z, width, height, red, green, blue, brightness]`. Gold needs something to
-   mirror.
+   reflect. In a sunny place `own_glare` (about 0.3) holds the sun back on the Reel's own things, or it washes out the coin's face.
    Try every spot with the buddy before you list it, with a wide and a longer lens and at the ends of its range.
 4. `python ready_places.py publish photorealism/<place> <data folder> <place>-1.bin` with `MUSIC_KEY` set. It locks the folder, puts it
    on the data branch in a commit of its own and writes the `data` line of `place.json`. A new version is `<place>-2.bin`: a Reel that

@@ -39,7 +39,7 @@ class World(places.World):
         self.suns = {o.name[4:].split(".")[0]: o for o in self.parts["front"].objects if o.type == "LIGHT"}      # sun_day, sun_morning
         for o in self.suns.values():
             o.data.specular_factor = .45                 # or its glare would hide the coin's face
-        for w in self.skies:                         # polished gold would mirror the wide glow around the sun and turn pale:
+        for w in self.skies:                         # gold would reflect the wide glow around the sun and turn pale:
             nt = w.node_tree                         # what mirrors sees less of the sky than what is lit by it
             bg = next(n for n in nt.nodes if n.type == "BACKGROUND")
             path, less = nt.nodes.new("ShaderNodeLightPath"), nt.nodes.new("ShaderNodeMath")

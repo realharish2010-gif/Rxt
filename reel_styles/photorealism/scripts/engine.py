@@ -99,9 +99,7 @@ class Raw:
             bpy.ops.render.render(write_still=True, scene=S.name)
             files.append((p if os.path.exists(p) else p[:-4], y0, y1))
         r.use_border = False
-        self.layers[f] = dev.load(files)
-        if "own_glare" in self.world.info:
-            dev.calm(self.layers[f], self.world.info["own_glare"])
+        self.layers[f] = dev.load(files, self.world.info.get("own_glare"))
         for p, _, _ in files:
             os.remove(p)
         self.seconds += time.time() - t

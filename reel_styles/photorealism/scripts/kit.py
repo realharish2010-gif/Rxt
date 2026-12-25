@@ -292,8 +292,8 @@ def intro(rig, hero, f0=1, length=12):
 
 # ---------- money props and effects ----------
 def coin(loc, r=0.5, rot=(0, 0, 0), metal="gold"):
-    m = mat("gold" if metal == "gold" else "silver", 0.2, 1.0, coat=0.5)
-    rim = mat("gold_rim" if metal == "gold" else "silver_deep", 0.3, 1.0)
+    m = mat("gold" if metal == "gold" else "silver", 0.36, 1.0)          # satin, like the buddy
+    rim = mat("gold_rim" if metal == "gold" else "silver_deep", 0.4, 1.0)
     c = cyl(loc, r, r * 0.22, m, 48, rot, bev=r * 0.05, smooth=True)
     bpy.ops.mesh.primitive_torus_add(major_radius=r * 0.84, minor_radius=r * 0.045, major_segments=40, minor_segments=6,
                                      location=(0, 0, r * 0.11))

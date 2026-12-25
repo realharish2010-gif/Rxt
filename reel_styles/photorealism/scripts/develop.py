@@ -102,10 +102,11 @@ def clean(light, albedo, normal, keep=0.12, quality=5):
 
 # ---------------------------------------------------------------- reading a raw frame
 
-def load(files):
+def load(files, glare=None):
     """One raw frame. files: [(path, first row, end row)]: level bands of the same picture, each with its own number
     of samples. Returns its layers: d matte light, g reflections, e glowing things and sky, a surface colour,
-    N facing, z depth, v motion, i object index, r roughness, A cover (alpha)."""
+    N facing, z depth, v motion, i object index, r roughness, A cover (alpha).
+    glare: how bright a light may look in the Reel's own things (object index 2), see calm()."""
     q = {}
     for path, y0, y1 in files:
         for part in OpenEXR.File(str(path)).parts:
@@ -124,25 +125,40 @@ def load(files):
     one = lambda k, v: np.nan_to_num(np.asarray(q[k], np.float32)) if k in q else np.full((h, w), v, np.float32)
     n = np.nan_to_num(np.asarray(noisy[..., :3], np.float32))
     e = rgb("Emission" if "Emission" in q else "Emit") + rgb("Environment")
-    g = np.minimum((rgb("Glossy Direct") + rgb("Glossy Indirect")) * rgb("Glossy Color"), np.maximum(n - e, 0))
+    c = rgb("Glossy Color")
+    g = np.minimum((rgb("Glossy Direct") + rgb("Glossy Indirect")) * c, np.maximum(n - e, 0))
+    d = np.maximum(n - e - g, 0)
+    index = one("Object Index.X", 0)
+    if glare:
+        g = calm(g, c, index > 1.5, glare)
     v = np.nan_to_num(np.stack([q["Vector." + k] for k in "XYZW"], -1).astype(np.float32))
     v[np.abs(v) > 5000] = 0                              # Blender's mark for "no idea how this moves"
     alpha = np.asarray(noisy[..., 3], np.float32) if noisy.shape[-1] > 3 else np.ones((h, w), np.float32)
-    return dict(d=np.maximum(n - e - g, 0), g=g, e=e, a=rgb("Denoising Albedo"), A=np.clip(np.nan_to_num(alpha), 0, 1),
+    return dict(d=d, g=g, e=e, a=rgb("Denoising Albedo"), A=np.clip(np.nan_to_num(alpha), 0, 1),
                 N=np.nan_to_num(np.stack([q["Denoising Normal." + k] for k in "XYZ"], -1).astype(np.float32)),
-                z=np.asarray(q["Depth.Z"], np.float32), i=one("Object Index.X", 0), r=one("Denoising Roughness.X", 1),
+                z=np.asarray(q["Depth.Z"], np.float32), i=index, r=one("Denoising Roughness.X", 1),
                 v=v)
 
 
-def calm(q, knee, shine=(1.0, .82, .50)):
-    """Holds back reflections on the Reel's own things (object index 2) above `knee`: polished gold that turns towards the sun
-    shines in pale gold instead of burning out white, and the face on it stays readable."""
-    own = q["i"] > 1.5
-    g = q["g"][own]
-    b = np.maximum(g.max(-1, keepdims=True), 1e-6)
-    over = np.log1p(np.maximum(b / knee - 1, 0) * 2)
-    w = np.clip(over / 4, 0, .8)
-    q["g"][own] = np.where(b > knee, (g / b * (1 - w) + np.array(shine, np.float32) * w) * knee * (1 + .5 * over), g)
+def calm(g, colour, own, glare, grow=.12, rich=1.15, soft=.016):
+    """Holds back reflections `g` of a strong light (the sun) in the Reel's own things (mask `own`), which reflect in `colour`:
+    satin gold that turns towards the sun gets a richer gold instead of burning out white, and the face on it stays
+    readable. The light is turned down over whole areas (`soft`, a share of the picture's height), so that scratches,
+    smudges and the milled edge stay as clear as they were."""
+    m = own.astype(np.float32)
+    strength = colour.max(-1)
+    b, size = np.maximum(g.max(-1), 1e-6), (0, 0)
+    blur = lambda x: cv2.GaussianBlur(x, size, soft * len(g))
+    around = np.maximum(blur(b * m) / np.maximum(blur(m), 1e-3), 1e-6)
+    knee = glare * np.clip(blur(strength * m) / np.maximum(blur(m), 1e-3), .25, 1)
+    over = np.log1p(np.maximum(around / knee - 1, 0) * 2)
+    down = np.where(around > knee, knee * (1 + grow * over) / around, 1)
+    v = b * down
+    v = np.where(v > 1.5 * knee, 1.5 * knee * (1 + .35 * np.log(np.maximum(v / (1.5 * knee), 1))), v)     # single glints
+    w = np.clip(over / 4, 0, .8)[..., None]
+    shine = (colour / np.maximum(strength, 1e-6)[..., None]) ** rich
+    out = (g / b[..., None] * (1 - w) + shine * w) * v[..., None]
+    return np.where(own[..., None], out, g).astype(np.float32)
 
 
 # ---------------------------------------------------------------- borrowing from the neighbours

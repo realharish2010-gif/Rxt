@@ -13,7 +13,7 @@ render_minutes: 150
 
 This is a visual style only. The text, numbers, order and timing come from the script you were given. Never invent or change them.
 
-Footage somebody shot in a real place, with the coin buddy really standing there: struck gold, hard enamel eyes, cotton gloves, rubber arms, leather shoes. Everything around it is as real as the medium allows, because it was not made for this Reel: the places were built once, over days, from survey data and scanned plants, stone and people. **You choose spots in them, put the characters in, and direct the camera. You never build a place, a sky, a ground or a light here.** This overrides what other helpers say about building sets.
+Footage somebody shot in a real place, with the coin buddy really standing there: struck satin gold (never mirror-shiny), hard enamel eyes, cotton gloves, rubber arms, leather shoes. Everything around it is as real as the medium allows, because it was not made for this Reel: the places were built once, over days, from survey data and scanned plants, stone and people. **You choose spots in them, put the characters in, and direct the camera. You never build a place, a sky, a ground or a light here.** This overrides what other helpers say about building sets.
 
 ## Start
 Copy `example/scene.py` (a complete small Reel) to your `scene.py` and change it. Everything you need is in it. Do not import `render`, `photo`, `real` or `dress` in a scene of this style, and never change render settings.
