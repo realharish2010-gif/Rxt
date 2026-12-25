@@ -1,0 +1,273 @@
+"""The nightly places made from photos (photo_places.py, photo_measure.py; Harish, 2026-12-25). No network, no Blender."""
+import json
+import pathlib
+import random
+import sys
+import tempfile
+import unittest
+from unittest import mock
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+import photo_places as pp
+import ready_places
+
+try:
+    import cv2
+    import numba  # noqa: F401  (photoview.py)
+    import numpy as np
+    import OpenEXR
+    import photo_measure as pm
+except ImportError:
+    cv2 = None
+
+
+def photo(name="Old Street", category="Streets & Town/Streets", tags=(), size=16384, likes=5, **more):
+    return {"name": name, "category": category, "tags": list(tags), "description": "", "max_resolution": [size, size // 2], "download_count": likes, **more}
+
+
+class Choosing(unittest.TestCase):
+    def test_only_fitting_photos(self):
+        self.assertTrue(pp.fits(photo()))
+        self.assertTrue(pp.fits(photo("Piazza San Marco Warm")))                    # "war" only as a word of its own
+        for bad in (photo("St Anne Chapel"), photo(tags=["cemetery"]), photo("Old Pub"), photo(category="Studio & Lighting/Softbox"), photo(size=8192),
+                    photo(category="Interiors/Religious Buildings"), photo("War Museum"), photo("Photo Studio 3"), photo("Hospital Room")):
+            self.assertFalse(pp.fits(bad), bad)
+
+    def test_it_never_tries_a_photo_twice_and_mixes_the_kinds(self):
+        photos = {f"street_{n}": photo() for n in range(30)} | {f"hall_{n}": photo(category="Interiors/Halls") for n in range(30)}
+        tried, have, rng = set(), {}, random.Random(1)
+        for _ in range(60):
+            p = pp.pick(photos, tried, have, rng)
+            self.assertNotIn(p, tried)
+            tried.add(p)
+            have[p] = {"kind": photos[p]["category"].split("/")[0]}
+            if len(have) == 20:
+                kinds = [v["kind"] for v in have.values()]
+                self.assertGreater(kinds.count("Interiors"), 4)
+                self.assertGreater(kinds.count("Streets & Town"), kinds.count("Interiors") - 2)
+        self.assertIsNone(pp.pick(photos, tried, have, rng))
+
+
+class Judging(unittest.TestCase):
+    def answer(self, **spots):
+        base = {"real": 9, "faults": [], "people": False, "brands": False, "sensitive": False, "about": "a row of old houses"}
+        return {"title": "Old street", "mood": "soft morning light", "spots": {k: {**base, **v} for k, v in spots.items()}}
+
+    def test_only_spots_without_problems_are_kept(self):
+        good, bad = pp.verdict(self.answer(a={}, b={"faults": ["floating"]}, c={"people": True}, d={"brands": True}, e={"real": 6}, f={"faults": ["dull"]},
+                                           g={"sensitive": True}, h={"faults": ["Bent"]}))
+        self.assertEqual(sorted(good), ["a", "f"])
+        self.assertEqual(sorted(bad), ["b", "c", "d", "e", "g", "h"])
+
+    def test_an_answer_has_every_spot(self):
+        self.assertTrue(pp.answered(self.answer(a={}, b={}), ["a", "b"]))
+        self.assertFalse(pp.answered(self.answer(a={}), ["a", "b"]))
+        self.assertFalse(pp.answered(self.answer(a={"people": "no"}), ["a"]))
+        self.assertFalse(pp.answered({"title": "x"}, ["a"]))
+
+    def test_the_question_names_every_picture_and_its_json_shape_is_valid(self):
+        text = pp.prompt({"a": b"", "b": b""}, "a street in Rome")
+        self.assertIn("a.jpg is spot a, b.jpg is spot b", text)
+        shape = json.loads(text[text.rindex("Return ONLY JSON: ") + 18:])
+        self.assertEqual(list(shape["spots"]), ["a", "b"])
+
+    def test_spots_get_short_names(self):
+        self.assertEqual(pp._names(["old stone bridge, trees behind", "a wide bridge", "the", "row of colourful houses"]), ["bridge", "bridge2", "spot", "houses"])
+
+
+class Night(unittest.TestCase):
+    """The night's order of things, with the making itself replaced."""
+
+    def setUp(self):
+        self.dir = tempfile.TemporaryDirectory()
+        self.addCleanup(self.dir.cleanup)
+        places = pathlib.Path(self.dir.name) / "photorealism" / "places"
+        places.mkdir(parents=True)
+        self.photos = {f"street_{n}": photo() for n in range(40)}
+        self.sent = []
+        for target, name, value in ((pp, "PLACES", places), (pp, "NIGHTS", places / "nights.json"), (ready_places, "STYLES", pathlib.Path(self.dir.name)),
+                                    (pp, "_get", lambda url: mock.Mock(json=lambda: self.photos)),
+                                    (ready_places, "publish", lambda *a: self.sent.append(a))):
+            p = mock.patch.object(target, name, value)
+            p.start()
+            self.addCleanup(p.stop)
+
+    def place(self, pid):
+        pp.save(pid, {"title": pid, "about": "soft light", "kind": "Streets & Town", "made": "2026-12-25", "photo": {"eye": 1.5}, "data": {},
+                      "spots": {"houses": {"about": "old houses", "mark": [0, 2], "az": 0, "room": 1.3}}})
+        return pid, {}
+
+    def test_a_photo_that_makes_no_place_is_followed_by_the_next(self):
+        said = iter([pp.NotUsable("no free ground"), ValueError("odd file"), None])
+
+        def make(photo_, *a):
+            e = next(said)
+            if e:
+                raise e
+            return self.place(photo_)
+        with mock.patch.object(pp, "make", make):
+            got = pp.night()
+        log = pp.nights()
+        self.assertEqual([n.get("why") for n in log], ["no free ground", "error: ValueError: odd file", None])
+        self.assertEqual((log[-1]["place"], len(self.sent)), (got, 1))
+        self.assertIn(f"`{got}/houses` old houses", (pp.PLACES / "MENU.md").read_text())
+        self.assertIn("already", pp.needed())
+        with mock.patch.object(pp, "make", lambda *a: self.fail("one place a night")):
+            self.assertIsNone(pp.night())
+
+    def test_a_night_without_a_good_photo_ends(self):
+        def make(*a):
+            raise pp.NotUsable("no free ground")
+        with mock.patch.object(pp, "make", make):
+            self.assertIsNone(pp.night())
+            self.assertIsNone(pp.night())                                 # the backup run tries as many again
+            self.assertEqual(len(pp.nights()), 2 * pp.TRIES)
+            self.assertIn("none made a good place", pp.needed())
+        self.assertEqual(len({n["photo"] for n in pp.nights()}), 2 * pp.TRIES)
+
+    def test_when_everything_breaks_the_run_fails(self):
+        with mock.patch.object(pp, "make", mock.Mock(side_effect=OSError("no internet"))), self.assertRaises(OSError):
+            pp.night()
+
+    def test_a_place_without_its_data_is_not_listed(self):
+        with mock.patch.object(pp, "make", lambda p, *a: self.place(p)), mock.patch.object(ready_places, "publish", mock.Mock(side_effect=RuntimeError("push"))), \
+                self.assertRaises(RuntimeError):
+            pp.night()
+        self.assertEqual(pp.made(), {})
+
+    def test_it_stops_at_the_limit(self):
+        with mock.patch.object(pp, "MOST", 1):
+            self.assertEqual(pp.needed(), "")
+            self.place("one_street")
+            self.assertIn("limit", pp.needed())
+
+    def test_a_certain_photo_can_be_asked_for(self):
+        with mock.patch.object(pp, "make", lambda p, *a: self.place(p)):
+            self.assertEqual(pp.night("street_7"), "street_7")
+        with self.assertRaises(SystemExit):
+            pp.night("no_such_photo")
+
+
+@unittest.skipUnless(cv2, "needs opencv, numba and OpenEXR (reel_styles/photorealism/scripts/requirements.txt)")
+class Measuring(unittest.TestCase):
+    """A room of known size: what the networks would measure in it must become that room again."""
+
+    EYE, HALF, UP = 1.5, (3.0, 5.0), 2.4                                  # the lens 1.5 m high; walls 3 and 5 m away; ceiling 2.4 m above the lens
+
+    @classmethod
+    def setUpClass(cls):
+        w, h = 4096, 2048
+        a = ((np.arange(w) + .5) / w * 2 * np.pi - np.pi)[None]
+        e = pm.elevation(h)[:, None]
+        d = np.stack([np.sin(a) * np.cos(e), np.cos(a) * np.cos(e), np.sin(e) * np.ones_like(a)], -1)
+        near = np.maximum.reduce([np.abs(d[..., 0]) / cls.HALF[0], np.abs(d[..., 1]) / cls.HALF[1], d[..., 2] / cls.UP, -d[..., 2] / cls.EYE])
+        cls.true, rng = near.astype(np.float32), np.random.default_rng(3)
+        wobble = cv2.GaussianBlur(rng.normal(size=(h, w)).astype(np.float32), (0, 0), 30)
+        cls.shape = pm.world((near * np.exp(.04 * wobble / wobble.std())).astype(np.float32), cls.EYE, say=lambda *a: None)
+
+    def test_the_room_comes_out_as_it_is(self):
+        off = np.abs(np.log(self.shape["inv"] / self.true))
+        self.assertLess(np.median(off), .02)
+        self.assertLess(np.percentile(off, 95), .08)
+
+    def test_walls_are_straight(self):
+        w, a = self.shape["wall"], (np.arange(4096) + .5) / 4096 * 2 * np.pi - np.pi
+        x, y = np.sin(a) / w, np.cos(a) / w
+        side = np.abs(np.degrees(a) - 90) < 25                            # the wall 3 m to the right
+        self.assertLess(np.ptp(x[side]), .12)
+        self.assertAlmostEqual(float(np.median(x[side])), 3.0, delta=.15)
+        self.assertAlmostEqual(float(np.median(y[np.abs(np.degrees(a)) < 20])), 5.0, delta=.25)
+
+    def test_there_is_room_for_a_character_and_the_camera(self):
+        s = np.full((2048, 4096, 3), .2, np.float32) * (1 + .3 * np.random.default_rng(1).random((2048, 4096, 1), np.float32))
+        found = pm.views(self.shape, s, {"eye": self.EYE})
+        self.assertGreaterEqual(len(found), 2)
+        for v in found:
+            (x0, y0, _), (x1, y1, _) = v["cam"]
+            self.assertTrue(x0 < 0 < x1 and y0 < 0 < y1 < v["away"])
+
+    def test_nobody_stands_where_the_ground_drops(self):
+        e, h = np.degrees(pm.elevation(2048))[:, None], 1.5
+        deep = self.true.copy()
+        a = (np.arange(4096) + .5) / 4096 * 360 - 180
+        pit = (e < -20) & (e > -40) & (np.abs(a) < 40)                    # a ditch 1.8 to 4 m ahead, half a metre deep
+        deep[pit] = (deep * h / (h + .5))[pit]
+        shape = pm.world(deep, h, say=lambda *a: None)
+        s = np.full((2048, 4096, 3), .2, np.float32)
+        s[::7, ::5] = .3
+        there = [v["az"] for v in pm.views(shape, s, {"eye": h})]
+        self.assertTrue(there)
+        self.assertTrue(all(abs(b) > 40 for b in there), there)
+
+    def test_a_post_stays_upright_and_slides_over_the_wall(self):
+        import photoview
+        e, a = pm.elevation(2048)[:, None], ((np.arange(4096) + .5) / 4096 * 2 * np.pi - np.pi)[None]
+        post = (np.abs(a - np.radians(-8)) < np.radians(2.2)) & (np.cos(e) / 2.5 > self.true) & (e > -np.arctan(self.EYE / 2.5))       # 2.5 m away, from the ground to the ceiling
+        shape = pm.world(np.where(post, np.cos(e) / 2.5, self.true).astype(np.float32), self.EYE, say=lambda *a: None)
+        middle, r = int((-8 + 180) / 360 * 4096), pm.row(-10, 2048)
+        self.assertAlmostEqual(float(np.cos(e[r, 0]) / shape["near"][r, middle]), 2.5, delta=.15)
+        self.assertAlmostEqual(float(np.cos(e[r, 0]) / shape["inv"][r, middle]), 5 / np.cos(np.radians(8)), delta=.3)       # behind it the wall goes on
+        im = np.where(post[..., None], np.float16([.9, 0, 0]), np.float16([.2, .2, .2])).astype(np.float16)
+        light = np.nan_to_num(np.arange(65536, dtype=np.uint16).view(np.float16).astype(np.float32), posinf=0, neginf=0)
+        M = np.eye(4)
+        M[:3, 0], M[:3, 1], M[:3, 2], M[:3, 3] = (1, 0, 0), (0, 0, 1), (0, -1, 0), (.5, -.6, 1.2)
+        _, seen = photoview.shot(M, 300., 0., 400, 225, self.EYE, np.ascontiguousarray(im).view(np.uint16), light, shape, 1)
+        red = seen[..., 0] - seen[..., 1] > .4
+        x = np.array([np.nonzero(row)[0].mean() if row.any() else np.nan for row in red[60:300]])
+        self.assertGreater(np.isfinite(x).mean(), .95)
+        self.assertLess(np.nanpercentile(np.abs(x - np.nanmedian(x)), 95), 2)                 # straight from top to bottom
+        there = np.array([2.5 * np.sin(np.radians(-8)) - .5, 2.5 * np.cos(np.radians(-8)) + .6])
+        self.assertAlmostEqual(float(np.nanmedian(x)), 112 + 300 * there[0] / there[1], delta=3)
+        self.assertLess(red.mean(), 1.6 * 300 * .19 / there[1] / 225)                         # and no wider: nothing is smeared beside it
+
+    def test_a_photo_without_any_ground(self):
+        e = pm.elevation(2048)[:, None]
+        with self.assertRaises(pm.NoGround):                              # a well: walls all round, 1 m away
+            pm.world(np.repeat(np.cos(e), 4096, 1).astype(np.float32), 1.5, say=lambda *a: None)
+
+    def test_from_the_tripod_the_view_is_the_photo(self):
+        import photoview
+        rng = np.random.default_rng(5)
+        im = cv2.resize(rng.random((32, 64, 3)).astype(np.float32), (2048, 1024), interpolation=cv2.INTER_CUBIC).clip(0)
+        with tempfile.TemporaryDirectory() as d:
+            d = pathlib.Path(d)
+            pp.store(im.copy(), {"k": 1.0, "soft": im, "shape": {**self.shape, "inv": self.true}, "block": {"near": .6}}, d)
+            v = photoview.View(d, {"eye": self.EYE, "near": .6})
+        M = np.eye(4)
+        M[:3, 0], M[:3, 1], M[:3, 2], M[2, 3] = (1, 0, 0), (0, 0, 1), (0, -1, 0), self.EYE
+        cam = mock.Mock(M=M, f=300., sh=0.)
+        z, seen = v.shot(cam, 320, 180, 1)
+        self.assertAlmostEqual(float(z[160, 90]), 5.0, delta=.05)
+        want = pm.look(im, 0, 0, 2 * np.degrees(np.arctan(90 / 300)), 180, 320)
+        self.assertLess(float(np.abs(seen - want).mean()), .01)
+
+
+@unittest.skipUnless(cv2, "needs opencv")
+class Light(unittest.TestCase):
+    def shot(self, coin, around=90):
+        im = np.full((960, 1620, 3), around, np.uint8)
+        cv2.circle(im, (810, 620), 200, tuple(int(255 * c) for c in coin[::-1]), -1)
+        return cv2.imencode(".jpg", im)[1].tobytes()
+
+    def test_the_coin_is_brought_to_the_approved_gold(self):
+        place = {"look": {"ev": 0.0}, "photo": {}, "spots": {"a": {}, "b": {}}}
+        self.assertTrue(pp.balance(place, {"a": self.shot((.4, .3, .05)), "b": self.shot(pp.GOLD)}))
+        self.assertGreater(min(place["spots"]["a"]["gold"]), 1.5)         # too dark: more light
+        for v in place["spots"]["b"]["gold"][:2]:
+            self.assertAlmostEqual(v, 1 / 2 ** (place["look"]["ev"]), delta=.15)          # right already: only the exposure is taken back
+
+    def test_a_shot_without_the_coin_says_nothing(self):
+        self.assertIsNone(pp.gold(self.shot((.3, .3, .3))))
+
+
+class TheWorkflow(unittest.TestCase):
+    def test_it_follows_the_health_check_and_saves_after_a_failure(self):
+        text = (ROOT / ".github" / "workflows" / "places.yml").read_text()
+        for part in ('workflows: ["Daily health check"]', "photo_places.py need", 'photo_places.py night "$PHOTO"', "!cancelled()", "alerts.py failed", "MUSIC_KEY"):
+            self.assertIn(part, text)
+        self.assertNotIn("${{ inputs.photo }}\"", text)                  # only ever handed over as a variable, never pasted into a command
+
+
+if __name__ == "__main__":
+    unittest.main()

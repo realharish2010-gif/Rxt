@@ -43,6 +43,9 @@ def world(wid):
     if not (d / "place.json").exists():
         raise SystemExit(f"no ready-made place {wid!r}: there are {', '.join(catalog())}")
     if not (d / "world.py").exists():
+        if "photo" in json.loads((d / "place.json").read_text()):
+            import photoplace                 # made by the machine from a 360-degree photo (photo_places.py)
+            return photoplace.World(wid)
         return World(wid)
     spec = importlib.util.spec_from_file_location("place_" + wid, d / "world.py")
     m = importlib.util.module_from_spec(spec)
@@ -59,6 +62,16 @@ def bearing(v):
 def turned(az, near):
     """The same bearing written close to `near` (350 and -10 are one direction)."""
     return near + (az - near + 180) % 360 - 180
+
+
+def _out(v, turn):
+    c, s = math.cos(turn), math.sin(turn)
+    return Vector((v[0] * c + v[1] * s, v[1] * c - v[0] * s, v[2] if len(v) > 2 else 0.0))
+
+
+def _into(v, turn):
+    c, s = math.cos(turn), math.sin(turn)
+    return Vector((v[0] * c - v[1] * s, v[0] * s + v[1] * c, v[2]))
 
 
 class World:
@@ -78,13 +91,15 @@ class World:
     # place.json are written in them.
     def out(self, v):
         """A point in the place's own axes -> Blender's world."""
-        c, s = math.cos(self.turn), math.sin(self.turn)
-        return Vector((v[0] * c + v[1] * s, v[1] * c - v[0] * s, v[2] if len(v) > 2 else 0.0))
+        return _out(v, self.turn)
 
     def into(self, v):
         """Blender's world -> the place's own axes."""
-        c, s = math.cos(self.turn), math.sin(self.turn)
-        return Vector((v[0] * c - v[1] * s, v[0] * s + v[1] * c, v[2]))
+        return _into(v, self.turn)
+
+    def box_turn(self, spot):
+        """The bearing (radians) along which a spot's camera box ("cam") lies."""
+        return self.turn
 
     # ------------------------------------------------------------- loading
     def load(self, S):
@@ -187,8 +202,16 @@ class Spot(film.Place):
             raise SystemExit(f"{w.id} has no spot {spot!r}: {', '.join(w.spots)}")
         self.spot, self.world3d, self.ev = w.spots[spot], w, ev + w.spots[spot].get("ev", 0.0)
         self.mark = w.out(self.spot["mark"])
+        self.turn = w.box_turn(self.spot)
         super().__init__(D, name, 0.0, self.spot["cam"])
         self.actors = []
+
+    def out(self, v):
+        """A point in the axes of the spot's camera box -> Blender's world."""
+        return _out(v, self.turn)
+
+    def into(self, v):
+        return _into(v, self.turn)
 
     def __exit__(self, *exc):
         super().__exit__(*exc)
@@ -351,8 +374,8 @@ class Director(film.Director):
             w.show(w is now)
 
     def _clamp(self, sh, v):
-        w = self.places[sh.place].world3d
-        return w.out(super()._clamp(sh, w.into(v)))
+        p = self.places[sh.place]
+        return p.out(super()._clamp(sh, p.into(v)))
 
     def _frame_pose(self, sh, i, f):
         """Keeps the lens axis inside the angles the place holds up in: the camera swings round its subject instead."""
@@ -404,7 +427,7 @@ class Director(film.Director):
                 az = turned(bearing(-M.col[2].xyz), (lo + hi) / 2)
                 seen.append(az)
                 beyond = max(beyond, lo - az, az - hi)
-                v = p.world3d.into(M.translation)
+                v = p.into(M.translation)
                 outside |= any(v[k] < a[k] - .3 or v[k] > b[k] + .3 for k in range(3))
             held = getattr(sh, "held", 0.0)
             if held > 9:

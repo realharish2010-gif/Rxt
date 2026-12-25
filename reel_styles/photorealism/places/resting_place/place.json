@@ -1,0 +1,65 @@
+{
+ "title": "Lakeside meadow with log cabins",
+ "about": "summer afternoon, sun and white clouds",
+ "kind": "Coast & Water",
+ "made": "2026-12-25",
+ "source": {
+  "photo": "resting_place",
+  "from": "Poly Haven (CC0)",
+  "page": "https://polyhaven.com/a/resting_place",
+  "by": ["Sergej Majboroda"]
+ },
+ "photo": {
+  "sink": 0.045,
+  "eye": 1.631,
+  "near": 1.59818,
+  "ground": [0.0569, 0.0692, 0.0225],
+  "lit": [0.04772, 0.0586, 0.01937],
+  "when": "afternoon",
+  "sun": {
+   "az": 36.17,
+   "el": 40.21,
+   "angle": 0.53,
+   "strength": 1.6845,
+   "colour": [1.0, 0.8483, 0.652]
+  }
+ },
+ "data": {},
+ "samples": [8, 8],
+ "work": 0.3,
+ "transparent": true,
+ "own_glare": 0.3,
+ "behind": [
+  [-5, 12, 5.2, 6, 5, 1, 0.92, 0.8, 0.5],
+  [7.5, 11, 4.2, 4, 6, 1, 0.8, 0.64, 0.4],
+  [0, 14, 1.6, 26, 1.0, 1, 0.88, 0.7, 0.4],
+  [0, 15, 6.0, 28, 12, 1, 0.85, 0.65, 0.1]
+ ],
+ "cycles": {
+  "max_bounces": 6,
+  "diffuse_bounces": 3,
+  "glossy_bounces": 3,
+  "transmission_bounces": 4,
+  "transparent_max_bounces": 8,
+  "volume_bounces": 0,
+  "use_light_tree": false,
+  "sample_clamp_indirect": 6.0,
+  "sample_clamp_direct": 0.0,
+  "blur_glossy": 0.4,
+  "caustics_reflective": false,
+  "caustics_refractive": false
+ },
+ "look": {
+  "keep": 0.2,
+  "bloom": 0.03,
+  "vignette": 0.16,
+  "grain": 0.0075,
+  "scale": 0.555,
+  "ev": 0.25
+ },
+ "spots": {
+  "lake": {"about": "lake with a tree and a small picnic roof", "mark": [2.889, -0.253], "az": 95, "view": [77, 113], "cam": [[-0.75, -1.9, 0.3], [0.75, 2.0, 2.1]], "room": 1.3, "gold": [1.06, 0.83, 0.7]},
+  "huts": {"about": "picnic huts and a tree by the meadow", "mark": [2.376, -1.663], "az": 125, "view": [107, 143], "cam": [[-0.75, -1.9, 0.3], [0.75, 2.0, 2.1]], "room": 1.3, "gold": [1.0, 0.81, 0.69]},
+  "cabins": {"about": "log cabins with green roofs under big clouds", "mark": [-0.751, -2.801], "az": -165, "view": [-183, -147], "cam": [[-0.75, -1.9, 0.3], [0.75, 2.0, 2.1]], "room": 1.3, "gold": [0.97, 0.83, 0.7]}
+ }
+}

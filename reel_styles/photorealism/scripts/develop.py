@@ -134,6 +134,8 @@ def load(files, glare=None):
     v = np.nan_to_num(np.stack([q["Vector." + k] for k in "XYZW"], -1).astype(np.float32))
     v[np.abs(v) > 5000] = 0                              # Blender's mark for "no idea how this moves"
     alpha = np.asarray(noisy[..., 3], np.float32) if noisy.shape[-1] > 3 else np.ones((h, w), np.float32)
+    if "ground.X" in q:                                  # a photographed place: which part of every point is plain ground
+        alpha = np.dstack([alpha, one("ground.X", 0)])
     return dict(d=d, g=g, e=e, a=rgb("Denoising Albedo"), A=np.clip(np.nan_to_num(alpha), 0, 1),
                 N=np.nan_to_num(np.stack([q["Denoising Normal." + k] for k in "XYZ"], -1).astype(np.float32)),
                 z=np.asarray(q["Depth.Z"], np.float32), i=index, r=one("Denoising Roughness.X", 1),

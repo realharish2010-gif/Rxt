@@ -1,0 +1,99 @@
+name: New place
+# Every night one new place for the Photorealism style (Harish, 2026-12-25), made by photo_places.py from a real 360-degree photo
+# that is free for any use: measured, filmed with the coin buddy, looked at by an AI, and kept only if it looks real.
+# It starts with the daily health check, which the Cloudflare timer runs on time at 22:57 India time, and is done before the
+# spare Reel (reserve.yml) needs its render helpers. GitHub's own schedule is only the backup; the first step ends the extra runs.
+# It never touches a post. By hand: Run workflow, with a photo's id from polyhaven.com/hdris to get that very place.
+on:
+  push:  # TEST ONLY, comes out again before this is merged
+    branches: ["claude/project-thread-sihqnn"]
+    paths: [".github/workflows/places.yml"]
+  workflow_run:
+    workflows: ["Daily health check"]
+    types: [completed]
+  schedule:
+    - cron: "27,57 18-20 * * *"
+  workflow_dispatch:
+    inputs:
+      photo:
+        description: "Make a place from this Poly Haven photo (its id, e.g. piazza_san_marco). Empty: the machine picks one."
+        default: ""
+permissions:
+  contents: write
+  issues: write  # failure alerts (alerts.py)
+  actions: read  # to name the step that failed
+concurrency:
+  group: places
+  cancel-in-progress: false
+jobs:
+  place:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}  # branch tip
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          # 3.13 is for Blender's Python module (reels_blender.py); 3.12, listed last, stays the default
+          python-version: |
+            3.13
+            3.12
+      - name: Is there a place to make tonight?
+        id: need
+        run: |
+          pip install -q -r requirements.txt
+          if [ -n "$PHOTO" ]; then echo "need=true" >> "$GITHUB_OUTPUT"; else python photo_places.py need >> "$GITHUB_OUTPUT"; fi
+        env:
+          PHOTO: ${{ inputs.photo }}
+      - name: Install
+        if: steps.need.outputs.need == 'true'
+        run: |
+          pip install -q onnxruntime==1.29.0 -r reel_styles/photorealism/scripts/requirements.txt
+          python reels_blender.py setup
+          npm install -g --no-audit --no-fund @anthropic-ai/claude-code || echo "::warning::Claude Code install failed; Gemini judges the test shots"
+      - name: Make a new place
+        if: steps.need.outputs.need == 'true'
+        run: |
+          git config user.name "carousel-bot"
+          git config user.email "carousel-bot@users.noreply.github.com"
+          python photo_places.py night "$PHOTO"
+        env:
+          PHOTO: ${{ inputs.photo }}
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          MUSIC_KEY: ${{ secrets.MUSIC_KEY }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}  # the pictures go to the branch places-data (ready_places.py)
+          PYTHONUNBUFFERED: "1"
+      - name: Save the place
+        # also after a failed step: a photo that was tried is not tried again
+        if: ${{ !cancelled() && steps.need.outputs.need == 'true' }}
+        run: |
+          git config user.name "carousel-bot"
+          git config user.email "carousel-bot@users.noreply.github.com"
+          git config --local http.https://github.com/.extraheader "AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          push() { for i in 1 2 3 4 5; do git push -q && return 0; echo "Push refused (main moved on), rebasing and retrying"; git pull --rebase -q || { git rebase --abort; return 1; }; sleep 5; done; return 1; }
+          git add reel_styles/photorealism/places
+          git diff --cached --quiet || git commit -q -m "New place for Photorealism $(TZ=Asia/Kolkata date +%F)"
+          git stash -q 2>/dev/null || true  # what Claude used is saved after the place, so that it can never stop it
+          push
+          git stash pop -q 2>/dev/null || true
+          git add analytics/intel
+          git diff --cached --quiet && exit 0
+          git commit -q -m "New place: what Claude used"
+          push || echo "::warning::could not save what Claude used"
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Email an alert if this run failed (opens a GitHub issue, see alerts.py)
+        if: failure() || cancelled()
+        run: python3 alerts.py failed
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NOTIFY: ${{ github.repository_owner }}
+      - name: Close the alert once a run works again
+        if: success() && steps.need.outputs.need == 'true'
+        continue-on-error: true  # never fail a run that worked
+        run: python3 alerts.py recovered
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

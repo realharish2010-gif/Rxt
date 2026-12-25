@@ -1160,8 +1160,8 @@ class Director:
             out[..., :3] = 1 - (1 - out[..., :3]) * (1 - np.clip(big(add * amt * st, h, w), 0, 1))  # screen
             px = int(round(w * 0.006 * split * st * k ** 1.5))
             if px:
-                out[..., 0] = np.roll(out[..., 0], px, axis=1)
-                out[..., 2] = np.roll(out[..., 2], -px, axis=1)
+                out[:, px:, 0], out[:, :px, 0] = out[:, :-px, 0].copy(), out[:, :1, 0].copy()          # the frame's edge stays its own
+                out[:, :-px, 2], out[:, -px:, 2] = out[:, px:, 2].copy(), out[:, -1:, 2].copy()
             return out
 
         def leak(a, u, k):

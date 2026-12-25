@@ -53,6 +53,9 @@ HINTS = {
                          "the same slot again; check Instagram.",
     "Collect, tag and analyse": "Reading the Instagram numbers or rebuilding the analysis broke. Posting is not "
                                "affected; the learning works from older numbers until a run succeeds.",
+    "Make a new place": "The nightly new place for the Photorealism style could not be made (usually Poly Haven or Hugging Face "
+                        "not answering). Posting and Reels are not affected; it tries again the next night.",
+    "Save the place": "The new place for the Photorealism style was made but could not be saved. Nothing else is affected.",
     "Write the recap": "The weekly recap could not be written (Instagram or GitHub API).",
     "Commit the recap": "The recap was written but could not be saved to the repo.",
 }

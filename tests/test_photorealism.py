@@ -67,8 +67,8 @@ class TheStyle(unittest.TestCase):
 class ThePlaces(unittest.TestCase):
     def test_every_place_is_complete(self):
         places = ready_places.catalog(STYLE)
-        self.assertEqual(sorted(places), ["mountains", "times_square"])
-        table = (DIR / "SKILL.md").read_text()
+        self.assertEqual(sorted(k for k, p in places.items() if "photo" not in p), ["mountains", "times_square"])
+        table = (DIR / "SKILL.md").read_text() + (DIR / "places" / "MENU.md").read_text()          # built by hand; made from photos
         for pid, p in places.items():
             d = p["data"]
             self.assertRegex(d["sha256"], r"^[0-9a-f]{64}$")

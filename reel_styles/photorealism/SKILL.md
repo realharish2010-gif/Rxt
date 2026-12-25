@@ -1,7 +1,7 @@
 ---
 name: photorealism
 title: Photorealism
-description: Use for an RXT Reel that should pass for real footage. It is filmed in ready-made places that were built once in extreme detail (Times Square on a rainy evening, a mountain trail above a huge forested valley), with the coin buddy in real gold, enamel and cotton. The only style with ready-made places; places are chosen, never built.
+description: Use for an RXT Reel that should pass for real footage. It is filmed in ready-made places: two that were built once in extreme detail (Times Square on a rainy evening, a mountain trail above a huge forested valley) and a growing list made from real 360-degree photos (streets, squares, halls, countryside; one new place a night), with the coin buddy in real gold, enamel and cotton. The only style with ready-made places; places are chosen, never built.
 engine: blender
 stills: together
 machines: 18
@@ -13,7 +13,7 @@ render_minutes: 150
 
 This is a visual style only. The text, numbers, order and timing come from the script you were given. Never invent or change them.
 
-Footage somebody shot in a real place, with the coin buddy really standing there: struck satin gold (never mirror-shiny), hard enamel eyes, cotton gloves, rubber arms, leather shoes. Everything around it is as real as the medium allows, because it was not made for this Reel: the places were built once, over days, from survey data and scanned plants, stone and people. **You choose spots in them, put the characters in, and direct the camera. You never build a place, a sky, a ground or a light here.** This overrides what other helpers say about building sets.
+Footage somebody shot in a real place, with the coin buddy really standing there: struck satin gold (never mirror-shiny), hard enamel eyes, cotton gloves, rubber arms, leather shoes. Everything around it is as real as the medium allows, because it was not made for this Reel: two places were built once, over days, from survey data and scanned plants, stone and people, all others are real photos of real spots, taken all round. **You choose spots in them, put the characters in, and direct the camera. You never build a place, a sky, a ground or a light here.** This overrides what other helpers say about building sets.
 
 ## Start
 Copy `example/scene.py` (a complete small Reel) to your `scene.py` and change it. Everything you need is in it. Do not import `render`, `photo`, `real` or `dress` in a scene of this style, and never change render settings.
@@ -32,7 +32,9 @@ engine.run(D, ov)
 ```
 
 ## The places
-`example/spots.jpg` shows every spot. A spot is a mark on the ground, the direction it is filmed in and the room around it. Every spot counts as one place in the shot list; a Reel uses about 4, from one ready-made place or both. The jump from the city to the mountains is the strongest cut this style has: save it for the story's turn.
+A spot is a mark on the ground, the direction it is filmed in and the room around it. Every spot counts as one place in the shot list; a Reel uses about 4 spots, from two to four different places that fit the story. A jump from one world to a very different one (a street to a mountain, a grand hall to a desert road) is the strongest cut this style has: save it for the story's turn. There are two kinds of places:
+
+**Built places**, for the big moments: people walk, screens play, clouds drift, and the camera has more room. `example/spots.jpg` shows every spot.
 
 | Spot | What it shows | Free radius |
 |---|---|---|
@@ -47,6 +49,13 @@ engine.run(D, ov)
 | `mountains/firs` | beside the fir trees, the big rock wall behind | 2 m |
 | `mountains/trail_morning`, `mountains/meadow_morning`, `mountains/firs_morning` | the same three in low, warm morning sun | the same |
 
+**Places made from photos**: read `places/MENU.md`, the list with all of them (newest first), and look at `places/<place>/spots.jpg` before you choose. Take the place the story is about; between two that fit, take the one no earlier Reel used. What is different there:
+- The photo is one moment: nothing in it moves. Give the shot life with the buddy and the camera, and keep shots there under about 4 seconds.
+- The camera may move a step or two around the tripod's spot, no further (it is held there by itself). `dolly_in`, `truck_left/right` and a small `arc` look best; no `crane_up`, no `track`.
+- Characters and props stand on the open ground around the mark and cast their shadow there. Nothing of the photo can cover them: never put them behind a table, a tree or a car, on steps or on furniture.
+- A Reel can be filmed in them alone. A frame there is drawn in a quarter of the time Times Square needs.
+
+For all of them:
 - Write a spot out in full in `scene.py` (`"times_square/crossing"`, never put together from parts): the render machines read it there and fetch only the places a Reel uses.
 - Three spots of one place that look the same way are one place to the viewer. Mix them: `crossing` and `shops` look different, `crossing` and `west` less so.
 - The light, the weather and the people belong to the place. `D.place(..., ev=0.2)` opens the lens a little (at most 0.3 either way); nothing else about the light is yours to set.
@@ -81,7 +90,7 @@ Filmed with the cinematography helper (`film.Director`; read its SKILL.md for sh
 Text stays between y = 0.12 and 0.62. Split lines longer than about 12 characters into stacked calls about 0.08 apart. At most 4 elements on screen, never over the buddy's face. The screens of Times Square are bright: check that every line reads there.
 
 ## How a frame is made, and what it costs
-Every raw frame is drawn at 1080x1920 with only a few light samples, and every point then borrows what its neighbours in time saw of the same spot; the shutter, depth of field, air, lens, film curve and grain follow. You don't set any of this. A frame takes about a minute on 4 cores in Times Square and half of that in the mountains; where two places blend, both are drawn. A 25 s Reel takes 40 to 65 minutes on 18 machines.
+Every raw frame is drawn at 1080x1920 with only a few light samples, and every point then borrows what its neighbours in time saw of the same spot; the shutter, depth of field, air, lens, film curve and grain follow. In a place made from a photo only the characters and their shadow are drawn; the photo itself follows the camera, because the machine knows how far away everything in it is. You don't set any of this. A frame takes about a minute on 4 cores in Times Square, half of that in the mountains and a quarter of it in a place made from a photo; where two places blend, both are drawn. A 25 s Reel takes 40 to 65 minutes on 18 machines.
 - `python reels_blender.py run <folder> -- --plan` runs the film check alone in a few seconds; nothing is loaded. Get it to PASS before you draw anything.
 - `python reels_blender.py stills <folder> 1 60 200 330` draws quick half-size previews of all frames in one go (loading a place takes about 20 s, a preview 10 to 25 s). Previews have no motion blur and a little more noise than the finished frames.
 - `python reels_blender.py run <folder> -- --check 1,150,300 --out test` adds PASS/FAIL numbers for exposure and text.
