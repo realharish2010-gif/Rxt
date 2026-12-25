@@ -2,6 +2,7 @@
 import json
 import os
 import pathlib
+import re
 import shutil
 import subprocess
 import sys
@@ -27,6 +28,14 @@ class TheStyle(unittest.TestCase):
         set_ = json.loads((ROOT / "reel_styles" / "styles.json").read_text())
         self.assertNotEqual(set_.get("default"), STYLE)
         self.assertNotIn(STYLE, set_.get("rotation", []))
+
+    def test_the_buddy_is_satin_gold(self):
+        """Harish: "buddy, too shiny". The coin's metal scatters what it reflects, it is no mirror."""
+        code = (DIR / "scripts" / "buddy.py").read_text()
+        rough = re.findall(r"_handled_metal\(nt, b, SILVER if .*? else GOLD, (\.\d+), (\.\d+),", code)
+        self.assertEqual(len(rough), 2)                       # the face and the edge
+        for low, high in rough:
+            self.assertTrue(.25 <= float(low) < float(high), rough)
 
     def test_it_has_the_film_helpers_settings(self):
         text = (ROOT / "reel_helpers" / "cinematography" / "scripts" / "film.py").read_text()
