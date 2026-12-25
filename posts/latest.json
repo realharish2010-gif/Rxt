@@ -50,5 +50,10 @@
   "posted": true,
   "local_day": "2026-12-25",
   "slot": "midday",
-  "post_time": "14:00"
+  "post_time": "14:00",
+  "crossposts": {
+    "facebook": {
+      "id": "3717298875111322"
+    }
+  }
 }
