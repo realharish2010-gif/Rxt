@@ -40,6 +40,7 @@ NETS = {   # file -> (address, pinned to one version; its sha256)
 LUMA = np.array([.2126, .7152, .0722], np.float32)
 MAP = (2048, 4096)                 # rows and columns of the map of distances (11 a degree)
 SUN = 200.0                        # the photo's brightest points are held at this many times middle grey's light
+RELIEF = .35                       # networks see the ends of a thing too far away, as if everything were round: that much of it is kept
 
 
 # ---------------------------------------------------------------- looking into the photo
@@ -301,7 +302,7 @@ def _layer(mask, inv, hides, behind, soft=5, reach=40):
     return {"near": near, "rim": rim, "aside": aside.astype(np.float32)}
 
 
-def _depths(own, inv, seen_from):
+def _depths(own, inv, seen_from, plane):
     """One over the level distance of things, cleaned: at their rims the networks measure something between them and what is behind,
     so it is taken from further inside. A post is upright, so all of it is as far away as its foot; a lamp that hangs is far
     away as a whole."""
@@ -330,8 +331,97 @@ def _depths(own, inv, seen_from):
             at_ = m & foot[:, None]
             if at_.sum() > 20:
                 inv[m] = np.median(inv[at_])
+    # a trunk or post that grows out of something wide (a lawn that rises, a hedge): the same, down to where it meets the ground
+    slim = own & ~(_round(own.astype(np.uint8), 200, lambda y: cv2.morphologyEx(y, cv2.MORPH_OPEN, np.ones((3 * h // 180, 6 * w // 360), np.uint8))) > 0)
+    n, lab, box, _ = cv2.connectedComponentsWithStats(_twice(slim))
+    for i in range(1, n):
+        x, y, wide, high, area = box[i]
+        end = y + high - 1
+        if x >= w or high < 10 * h / 180 or up[y] < 6 or up[end] > 6 or area / high < 3:
+            continue
+        m = lab[y:end + 1] == i
+        m = m[:, :w] | m[:, w:]
+        low = m[-(4 * h // 180):]
+        if not low.any() or not own[min(end + 2, h - 1)][low.any(0)].any():
+            continue                                                      # it stands or hangs by itself: done above
+        far = float(np.median(inv[end + 1 - len(low):end + 1][low]))
+        inv[y:end + 1][m] = far
+        cols = np.nonzero(m[-max(1, h // 360):].any(0))[0]
+        for r in range(end + 1, h):
+            if plane[r, 0] >= far:
+                break
+            inv[r, cols] = np.where(own[r, cols], far, inv[r, cols])
     k = lambda y: _round(y.astype(np.float32), 40, lambda z: cv2.GaussianBlur(z, (0, 0), 2))
     return np.where(own, k(inv) / np.maximum(k(own), 1e-3), 0).astype(np.float32)
+
+
+def _mean(own, x, g=8):
+    """How far away each thing is as a whole: x (log of one over the distance), averaged over about 5 degrees, without mixing things
+    that are nearer or further away."""
+    small = np.where(own, x, -20)[g // 2::g, g // 2::g].astype(np.float32)
+    on = small > -19
+    less = np.where(on, _round(small, 12, lambda y: cv2.bilateralFilter(np.ascontiguousarray(y), 19, .15, 6)) - small, 0)
+    big = lambda y: _round(y.astype(np.float32), 4, lambda z: cv2.resize(z, None, fx=g, fy=g, interpolation=cv2.INTER_LINEAR)[:, (g - 1) * 4:-(g - 1) * 4])
+    return np.where(own, x + big(less) / np.maximum(big(on), 1e-3), x).astype(np.float32)
+
+
+def _faces(own, inv, e, dirs, g=8, close=.035, tries=120):
+    """Things with flat sides get truly flat ones: networks round the corners of a house, and it would bulge when the camera moves.
+    One over the distance of a flat side is a plain sum over the direction, p x + q y + r z, so the largest patches that fit one are
+    taken out one after the other. Everything else (bushes, people-sized things) keeps what was measured. inv: one over the level distance."""
+    h, w = own.shape
+    q = np.where(own, inv * np.cos(e), 0).astype(np.float32)
+    d, v, left = dirs[g // 2::g, g // 2::g], q[g // 2::g, g // 2::g], own[g // 2::g, g // 2::g].copy()
+    solid = np.cos(e[g // 2::g]) * (180 / h * g) ** 2                     # square degrees of a cell
+    fit = lambda m: np.linalg.lstsq(d[m] / v[m][:, None], np.ones(int(m.sum())), rcond=None)[0].astype(np.float32)      # errors count by their share
+
+    def patch(p, at_):
+        """What lies on the plane p, all in one piece with the cell at_."""
+        n, lab = cv2.connectedComponents(_twice((np.abs(d @ p - v) < close * v) & left), connectivity=4)
+        k = lab[at_]
+        return (lab[:, :w // g] == k) | (lab[:, w // g:] == k) if k else np.zeros_like(left)
+    rng, parts = np.random.default_rng(1), []
+    while len(parts) < 24:
+        r, c = np.nonzero(left)
+        if len(r) < 40:
+            break
+        best = (0, None, None)
+        for t in rng.integers(0, len(r), tries):
+            m = np.zeros_like(left)
+            m[max(0, r[t] - 3):r[t] + 4, np.arange(c[t] - 3, c[t] + 4) % (w // g)] = True
+            m &= left
+            if m.sum() < 25:
+                continue
+            on = patch(fit(m), (r[t], c[t]))
+            size = float((on * solid).sum())
+            if size > best[0]:
+                best = (size, on, (r[t], c[t]))
+        if best[0] < 20:                                                  # square degrees
+            break
+        on = best[1]
+        for _ in range(3):
+            more = patch(fit(on), best[2])
+            if more.sum() < on.sum():
+                break
+            on = more
+        parts.append((fit(on), on))
+        left &= ~on
+    if not parts:
+        return inv
+    miss, which = np.full((h, w), close * 1.6, np.float32), np.zeros((h, w), np.uint8)
+    for n, (p, on) in enumerate(parts, 1):
+        there = cv2.resize(_round(on.astype(np.uint8), 4, lambda y: cv2.dilate(y, np.ones((3, 3), np.uint8))), (w, h), interpolation=cv2.INTER_NEAREST) > 0
+        off = np.where(there & own, np.abs(dirs @ p / np.maximum(q, 1e-6) - 1), 9)
+        which, miss = np.where(off < miss, n, which).astype(np.uint8), np.minimum(off, miss)
+    which = np.where(own, _round(which, 40, lambda y: cv2.medianBlur(y, 9)), 0)
+    soft = lambda x: _round(x.astype(np.float32), 40, lambda y: cv2.GaussianBlur(y, (0, 0), 4))
+    much = soft(own & (which == 0))
+    out = much * q
+    for n, (p, on) in enumerate(parts, 1):
+        k = soft(which == n)
+        out += k * (dirs @ p)
+        much += k
+    return np.where(own, out / np.maximum(much, 1e-6) / np.cos(e), 0).astype(np.float32)
 
 
 def _beside(hides, soft):
@@ -480,10 +570,9 @@ def world(inv, eye, say=print):
     seen, true = np.array(seen, np.float32), np.array(true)
     seen = np.minimum.accumulate(cv2.GaussianBlur(seen[None], (0, 0), 1.5, borderType=cv2.BORDER_REPLICATE)[0] - 1e-4 * np.arange(len(seen)))
     more = float(np.clip(np.polyfit(seen[-14:], true[-14:], 1)[0], 1, 2.4))
-    x = np.log(np.maximum(ih, 1e-5))
-    y = np.interp(x, seen[::-1], true[::-1])
-    y = np.where(x < seen[-1], true[-1] + more * (x - seen[-1]), np.where(x > seen[0], true[0] + x - seen[0], y))
-    ih = np.where(inv > 0, np.exp(y), 0).astype(np.float32)
+    truly = lambda x: np.where(x < seen[-1], true[-1] + more * (x - seen[-1]), np.where(x > seen[0], true[0] + x - seen[0], np.interp(x, seen[::-1], true[::-1])))
+    told = np.log(np.maximum(ih, 1e-5)).astype(np.float32)
+    ih = np.where(inv > 0, np.exp(truly(told)), 0).astype(np.float32)
     inv = (ih * np.cos(e)).astype(np.float32)
     say(f"what is measured {math.exp(-seen[-1]):.0f} m away is {math.exp(-true[-1]):.0f} m away")
     # the ground: everything below the horizon up to the first thing that stands higher on it than a hand
@@ -528,8 +617,8 @@ def world(inv, eye, say=print):
     wide = cv2.morphologyEx(np.concatenate([wall] * 3)[None], cv2.MORPH_OPEN, np.ones((1, k), np.uint8))[0][w0:2 * w0]
     wall = np.where(wall > 1.2 * wide, wide, wall)
     straight_, walls, jumps = straight(wall, foot)
-    told = _blur1(np.log(straight_ / wall).clip(-.5, .5), 60)            # what is about as far away as the wall is put right with it
-    right_ = lambda y: (y * np.exp(told[None] * np.clip(1 - np.log(np.maximum(y, 1e-6) / wall[None]) / math.log(2), 0, 1))).astype(np.float32)
+    off_ = _blur1(np.log(straight_ / wall).clip(-.5, .5), 60)            # what is about as far away as the wall is put right with it
+    right_ = lambda y, wall=wall: (y * np.exp(off_[None] * np.clip(1 - np.log(np.maximum(y, 1e-6) / wall[None]) / math.log(2), 0, 1))).astype(np.float32)
     wall, ih, whole = straight_, right_(ih), right_(whole)
     # indoors the ceiling is level, too
     high = np.where(air | (e < np.radians(50)) | (e > np.radians(76)), np.nan, np.tan(e) / np.maximum(ih, 1e-6))[row(75, h0):row(50, h0):4, ::8]
@@ -554,7 +643,9 @@ def world(inv, eye, say=print):
     hit[0] = False
     hit = hit[lab]
     own = _round((hit[:, :w0] | hit[:, w0:]).astype(np.float32), 40, lambda y: cv2.GaussianBlur(cv2.morphologyEx(y, cv2.MORPH_CLOSE, ell(5)), (0, 0), 2)) > .45
-    front = _depths(own, whole, seen_from=e)
+    mean = _mean(own, told)
+    front = right_(np.where(own, np.exp(truly(mean) + RELIEF * (told - mean)), 0))
+    front = _faces(own, _depths(own, front, e, plane), e, dirs)
     # what hardly stands out stays where it was; between that and a thing on its own (a lawn that rises) there is no step
     soft = lambda x, lo, hi: np.clip((x - lo) / (hi - lo), 0, 1) ** 2 * (3 - 2 * np.clip((x - lo) / (hi - lo), 0, 1))
     more = np.where(own, (front - base) * np.cos(e), 0).astype(np.float32)
