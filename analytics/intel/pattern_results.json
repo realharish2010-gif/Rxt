@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "sudden-mishap-just-as-things-settle": {
+ "information-performed-by-characters": {
   "reels": 1,
   "estimate": 0.99,
   "range80": [
@@ -30,7 +30,17 @@
   "confidence": "low",
   "verdict": "still testing"
  },
- "information-performed-by-characters": {
+ "opening-line-speaks-straight-to-you": {
+  "reels": 2,
+  "estimate": 1.31,
+  "range80": [
+   0.81,
+   2.12
+  ],
+  "confidence": "low",
+  "verdict": "still testing"
+ },
+ "sudden-mishap-just-as-things-settle": {
   "reels": 1,
   "estimate": 0.99,
   "range80": [
@@ -50,15 +60,5 @@
   "confidence": "low",
   "verdict": "still testing"
  },
- "opening-line-speaks-straight-to-you": {
-  "reels": 2,
-  "estimate": 1.31,
-  "range80": [
-   0.81,
-   2.12
-  ],
-  "confidence": "low",
-  "verdict": "still testing"
- },
- "updated": "2026-12-24T23:08:50+00:00"
+ "updated": "2026-12-25T00:08:37+00:00"
 }
