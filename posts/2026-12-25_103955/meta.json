@@ -1,0 +1,122 @@
+{
+  "topic": "A fixed ₹5,000 a month against saving one rupee more every day for a year",
+  "format": "Yaaru jeyippa? (Who wins?): a gullak race across a potter's year",
+  "idea": "Velli saves ₹5,000 a month while Kaasu hides ₹1, then ₹2, then ₹3 under a cloth, and Kaasu's little coins overtake by 31 December.",
+  "spine": "Kaasu and Velli each earn ₹30,000 and want the fuller gullak by 31 December, so Velli saves ₹5,000 a month but Kaasu slips in ₹1, then ₹2, then ₹3 under a cloth, so by 30 June Velli is far ahead, BUT Kaasu's daily coin keeps growing, so in December alone Kaasu saves ₹10,850, so when the gullaks are cracked open Kaasu has ₹66,795 and wins by ₹6,795.",
+  "hook": "Same ₹30,000 salary",
+  "on_screen": [
+    "Kaasu saves ₹1, ₹2, ₹3… day by day",
+    "Velli saves ₹5,000 a month",
+    "Who wins by 31 Dec?",
+    "30 June",
+    "Kaasu ₹16,471",
+    "Velli ₹30,000",
+    "December alone, Kaasu saves ₹10,850",
+    "31 December",
+    "Velli ₹60,000",
+    "Kaasu ₹66,795",
+    "Kaasu wins by ₹6,795!"
+  ],
+  "cta": "Kaasu wins by ₹6,795!",
+  "caption": "Team Kaasu or Team Velli? 🪙\nSame ₹30,000 salary. Velli put ₹5,000 a month in a gullak: ₹60,000 in the year.\nKaasu put ₹1 on day 1, ₹2 on day 2, up to ₹365 on day 365: ₹66,795, so ₹6,795 more.\nThe catch: Kaasu's December alone takes ₹10,850. Plain saving, no interest.\nSave this before you pick your January plan. Follow RXT for the next race.\n#RXT #YaaruJeyippa #SavingMoney #SavingsChallenge",
+  "patterns": ["open-on-an-unexplained-or-hidden-thing", "show-the-stages-from-raw-to-finished"],
+  "camera": "Rises from the wet clay to open, looks down on the two spinning wheels, whips to the drying racks, pushes into the night kiln low on Kaasu as the cloth flies off, and closes in on the hammer before the answer.",
+  "set": "A potter's yard at sunrise with two spinning wheels and a tiled mud wall; bamboo drying racks of raw pots at noon; a glowing brick kiln at night with stacked firewood; a festival courtyard with marigold garlands, rangoli and two painted gullaks.",
+  "idea_scores": [
+    {
+      "concept": "Gullak race: Velli saves ₹5,000 a month, Kaasu ₹1 more every day; Kaasu wins by ₹6,795 after a year, told as two clay pots being made.",
+      "scores": {"past_results": 6, "audience_relevance": 9, "trend_fit": 8, "shareability": 8, "save_value": 9, "educational_value": 8, "brand_fit": 9, "growth_potential": 8},
+      "total": 65,
+      "reason": "Both choices sound sensible, the winner surprises, the sum is exact and the plan is something to save for January. No data for this genre; family and social money topics have done best so far."
+    },
+    {
+      "concept": "Weekend jar: Kaasu saves ₹200 every day of the week, Velli ₹1,500 every Sunday, and the pots fill on a potter's shelf.",
+      "scores": {"past_results": 5, "audience_relevance": 7, "trend_fit": 6, "shareability": 6, "save_value": 6, "educational_value": 6, "brand_fit": 9, "growth_potential": 5},
+      "total": 50,
+      "reason": "Clear but the gap is small and easy to work out, so there is little surprise. No data."
+    },
+    {
+      "concept": "Skipped months: Kaasu saves ₹200 a day, Velli ₹6,000 on salary day but skips the festival months.",
+      "scores": {"past_results": 5, "audience_relevance": 8, "trend_fit": 6, "shareability": 7, "save_value": 6, "educational_value": 7, "brand_fit": 9, "growth_potential": 6},
+      "total": 54,
+      "reason": "Relatable, but who wins is easy to guess once the skips are said. No data."
+    }
+  ],
+  "levers": {
+    "hook_type": "question",
+    "structure": "comparison",
+    "cta_type": "save",
+    "topic_cluster": "saving",
+    "objective": "educate",
+    "test": "Call to action = save: the caption asks viewers to save it before picking a January plan; nothing is asked in the video.",
+    "opportunity": null
+  },
+  "film": {
+    "plan": {
+      "open": "The camera rises from the wet clay: two wheels, one pot open and one hidden under an indigo cloth, both choices on screen.",
+      "places": "Wheels at sunrise (January), drying racks at noon (June), kiln at night (December), festival courtyard (31 December).",
+      "energy": "Hook, a look from above, a whip to June, a low push into the night as the cloth flies, coins racing, the hammer, the answer.",
+      "look": "The hidden pot, then the two piles of coins, always Kaasu left and Velli right, every coin standing for the same money.",
+      "end": "Both pots broken, Kaasu's pile taller and Kaasu hopping, the exact answer on screen."
+    },
+    "places": [
+      {"id": "wheels", "what": "a potter's yard at sunrise: two spoked wheels, wet clay, an indigo cloth, shelves of pots, tiled mud wall, teal doorframe, trees"},
+      {"id": "racks", "what": "the drying yard at noon: bamboo racks of raw pots, washing on a line, trees, a plank with two piles of coins"},
+      {"id": "kiln", "what": "night: a domed brick kiln with fire in its arch, sparks, smoke, stacked firewood, bulbs, a lantern"},
+      {"id": "courtyard", "what": "a festival morning: whitewashed house, teal door, marigold garlands, bunting, rangoli, diyas, painted gullaks, a mallet"}
+    ],
+    "shots": [
+      {"t": 0.0, "place": "wheels", "shot": "medium, eye level, rise opener", "why": "hook: both choices and the hidden pot"},
+      {"t": 2.9, "place": "wheels", "shot": "full, from above, slow arc", "why": "coins drop; the question"},
+      {"t": 5.1, "place": "racks", "shot": "medium, small crane up, whip in", "why": "30 June: Velli far ahead"},
+      {"t": 7.5, "place": "kiln", "shot": "close, low angle on Kaasu, push in from the racks", "why": "re-hook: the cloth comes off"},
+      {"t": 9.65, "place": "kiln", "shot": "wide, crane up", "why": "the piles race in December"},
+      {"t": 12.9, "place": "courtyard", "shot": "close, high, push on the gullaks, in through a focus pull", "why": "the hammer cracks both"},
+      {"t": 14.15, "place": "courtyard", "shot": "medium, slow pull back", "why": "the answer"}
+    ],
+    "choices": {"test": "done: the camera arrives with a gentle rise from near the clay; the opening bang is softened, with no coin rain, blur or drop-in, so both coins and both choices are clear in frame 1", "why": "Everything is framed as a left and right race so it reads without sound, and the night kiln is saved for the turn."}
+  },
+  "timeline": {
+    "duration": 17.8,
+    "bpm": 104,
+    "music": {"track": "breathtaker"},
+    "cover": 1.7,
+    "events": [
+      {"t": 0.0, "kind": "boom", "gain": 0.6},
+      {"t": 0.45, "kind": "whoosh", "gain": 0.35},
+      {"t": 0.6, "kind": "impact", "gain": 0.45},
+      {"t": 0.8, "kind": "cash"},
+      {"t": 1.35, "kind": "whoosh", "gain": 0.35},
+      {"t": 1.5, "kind": "impact", "gain": 0.4},
+      {"t": 2.3, "kind": "clink", "gain": 0.6},
+      {"t": 2.95, "kind": "pop"},
+      {"t": 3.7, "kind": "cash", "gain": 0.6},
+      {"t": 5.0, "kind": "whoosh"},
+      {"t": 5.45, "kind": "clink"},
+      {"t": 5.85, "kind": "cash"},
+      {"t": 6.7, "kind": "riser", "len": 0.8, "gain": 0.5},
+      {"t": 7.4, "kind": "whoosh"},
+      {"t": 8.1, "kind": "reveal"},
+      {"t": 10.0, "kind": "impact", "gain": 0.6},
+      {"t": 10.35, "kind": "clink"},
+      {"t": 10.75, "kind": "clink"},
+      {"t": 11.15, "kind": "clink"},
+      {"t": 11.55, "kind": "clink"},
+      {"t": 11.95, "kind": "ding"},
+      {"t": 12.8, "kind": "whoosh", "gain": 0.6},
+      {"t": 13.25, "kind": "thunk"},
+      {"t": 13.3, "kind": "cash"},
+      {"t": 13.68, "kind": "thunk"},
+      {"t": 13.73, "kind": "cash"},
+      {"t": 14.2, "kind": "boom", "gain": 0.6}
+    ],
+    "voice": [
+      {"t": 0.1, "who": "velli", "say": "Five thousand a month!"},
+      {"t": 1.45, "who": "kaasu", "say": "One rupee, then two..."},
+      {"t": 3.2, "say": "Who wins?"},
+      {"t": 5.3, "say": "By June, Velli is miles ahead."},
+      {"t": 7.55, "say": "But in December alone, Kaasu saves ten thousand, eight hundred and fifty."},
+      {"t": 14.15, "say": "Kaasu wins, by six thousand, seven hundred and ninety-five!"}
+    ]
+  }
+}

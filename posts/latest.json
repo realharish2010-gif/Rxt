@@ -1,59 +1,57 @@
 {
   "day": "2026-12-25",
-  "folder": "2026-12-23_173011",
-  "topic": "Survive the month in a submarine: Dadi charges weekly rent that turns into an emergency fund",
+  "folder": "2026-12-25_103955",
+  "topic": "A fixed ₹5,000 a month against saving one rupee more every day for a year",
   "template": "reel",
   "content_type": "worked example with numbers",
   "hook_style": null,
   "topic_area": null,
   "angle": "educational",
   "format": "reel",
-  "hook": "Why is Dadi charging him rent?",
-  "reel_genre": "survive-the-month",
-  "genre_turn": "proven",
-  "reel_length": "long",
-  "hook_mark": 62.0,
+  "hook": "Same ₹30,000 salary",
+  "local_day": "2026-12-25",
+  "reel_genre": "who-wins",
+  "reel_length": "own",
   "patterns": [
-    "opening-pairs-things-that-don-t-belong",
-    "trivial-act-staged-as-epic-drama"
+    "open-on-an-unexplained-or-hidden-thing",
+    "show-the-stages-from-raw-to-finished"
   ],
-  "spare": true,
-  "reel_visual_style": "inked-cutout",
+  "reel_visual_style": "cinematic-real",
   "reel_style_by": "genre",
   "reel_engine": "blender",
   "reel_director": "claude",
-  "reel_format": "Survive the month challenge told as a family debate: is Dadi's rent unfair?",
+  "reel_format": "Yaaru jeyippa? (Who wins?): a gullak race across a potter's year",
+  "slot": "evening",
+  "post_time": "19:00",
   "plan_reasons": {
-    "format": "a spare Reel made on 2026-12-23, because this slot's own Reel could not be made",
-    "style": "Inked Cutout Diorama \u00b7 Realistic (the style set for this genre)",
-    "idea": "Claude invents a new Reel in the genre 'Survive the month' (a proven genre's turn (7 in 10), the one used least recently)"
+    "angle": "testing promotional posts (25% of posts until there is data)",
+    "content_type": "testing (least tried)",
+    "hook_style": "testing (least tried)",
+    "topic_area": "testing (least tried)",
+    "promo_angle": "testing (least tried)",
+    "template": "testing (rotation)",
+    "format": "the day's plan gives the evening slot a Reel",
+    "style": "Cinematic Real · Realistic (the style set for this genre)",
+    "idea": "Claude invents a new Reel in the genre 'Yaaru jeyippa? (Who wins?)' (the slot plan's genre for the evening slot)"
   },
-  "caption": "Is Dadi unfair, or the only reason he made it? \ud83e\udd14 And how many days would you last?\nSend this to the friend who is broke by week two.\nFollow RXT for better financial health\n#SurviveTheMonth #MoneyHabits #EmergencyFund #Budgeting #DadiKnows\n\nEducational content only. This is not personalised financial advice.",
-  "cover_ms": 1100,
+  "caption": "Team Kaasu or Team Velli? 🪙\nSame ₹30,000 salary. Velli put ₹5,000 a month in a gullak: ₹60,000 in the year.\nKaasu put ₹1 on day 1, ₹2 on day 2, up to ₹365 on day 365: ₹66,795, so ₹6,795 more.\nThe catch: Kaasu's December alone takes ₹10,850. Plain saving, no interest.\nSave this before you pick your January plan. Follow RXT for the next race.\n#RXT #YaaruJeyippa #SavingMoney #SavingsChallenge\n\nEducational content only. This is not personalised financial advice.",
+  "cover_ms": 1700,
   "render": {
-    "duration": 25.0,
-    "music": "Highlight Reel (highlight-reel, claude, from 0:14.8) + voice (12 lines)",
-    "cover_ms": 1100,
-    "seed": 740442620,
-    "events": 32,
+    "duration": 17.8,
+    "music": "Breathtaker (breathtaker, claude, from 0:35.0) + voice (6 lines)",
+    "cover_ms": 1700,
+    "seed": 888885137,
+    "events": 27,
     "engine": "blender",
-    "style": "inked-cutout",
+    "style": "cinematic-real",
     "director": "claude",
     "model": "sonnet"
   },
   "quality": {
     "director": "claude",
-    "format": "Survive the month challenge told as a family debate: is Dadi's rent unfair?",
+    "format": "Yaaru jeyippa? (Who wins?): a gullak race across a potter's year",
     "model": "sonnet"
   },
-  "run_id": "51394512739",
-  "posted": true,
-  "local_day": "2026-12-25",
-  "slot": "midday",
-  "post_time": "14:00",
-  "crossposts": {
-    "facebook": {
-      "id": "3717298875111322"
-    }
-  }
+  "run_id": "51771686080",
+  "posted": false
 }

@@ -1175,5 +1175,38 @@
     },
     "measured_at": "2026-12-25T05:38:49+00:00",
     "age_days": 3.1
+  },
+  "17921816763470955": {
+    "media_id": "17921816763470955",
+    "posted_at": "2026-12-22T08:44:29+00:00",
+    "permalink": "https://www.instagram.com/reel/DhPpvxwv4Sm/",
+    "caption": "Who's richer at 60: A, Isha, or B, Kabir? 🪙\nIsha skips cabs from 25 to 35 and saves ₹3,000 a month, then stops: ₹3,60,000 put in. Kabir skips cabs from 35 to 60 and saves the same ₹3,000 a month: ₹9,00,000 put in. Tell us your guess before the reveal!\nIllustration at an assumed 12% yearly return, compounded monthly. Real returns vary and aren't guaranteed, and prices rise too, so ₹1 crore at 60 will buy less than it does today.\n#RXT #MoneyBasics #SavingHabits #StartEarly #FinancialHealth\n\nEducational content only. This is not personalised financial advice.",
+    "topic": "Starting early vs starting late: 10 early years of ₹3,000 a month beside 25 later years of the same ₹3,000 a month",
+    "template": "reel",
+    "hook": "Who’s richer at 60?",
+    "folder": "2026-12-22_071014",
+    "content_type": "worked example with numbers",
+    "angle": "educational",
+    "slot": "midday",
+    "post_time": "14:00",
+    "local_day": "2026-12-22",
+    "format": "reel",
+    "reel_genre": "big-number",
+    "reel_visual_style": "coin-city",
+    "reel_style_by": "genre",
+    "reel_engine": "blender",
+    "reel_director": "claude",
+    "reel_format": "The big number, told as a skit: two friends, one 'Cab?' 'Metro!' choice, a swap at 35, one honest giant ₹ reveal at 60",
+    "metrics": {
+      "reach": 281,
+      "saved": 0,
+      "shares": 0,
+      "likes": 10,
+      "comments": 0,
+      "views": 347,
+      "ig_reels_avg_watch_time": 9676
+    },
+    "measured_at": "2026-12-25T10:39:21+00:00",
+    "age_days": 3.0
   }
 }

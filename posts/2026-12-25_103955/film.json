@@ -1,0 +1,222 @@
+{
+ "style": "cinematic-real",
+ "duration": 17.8,
+ "places": {
+  "wheels": {
+   "seconds": 5.1,
+   "objects": 207,
+   "build_s": 2.0
+  },
+  "racks": {
+   "seconds": 2.4,
+   "objects": 252,
+   "build_s": 1.1
+  },
+  "kiln": {
+   "seconds": 5.4,
+   "objects": 371,
+   "build_s": 1.9
+  },
+  "courtyard": {
+   "seconds": 4.9,
+   "objects": 385,
+   "build_s": 3.6
+  }
+ },
+ "shots": [
+  {
+   "t0": 0.0,
+   "t1": 2.9,
+   "place": "wheels",
+   "size": "medium",
+   "angle": "eye",
+   "move": "truck_right",
+   "into": "cut",
+   "open": "rise",
+   "lens": 31,
+   "fstop": 5.6,
+   "note": "hook: two wheels, both choices"
+  },
+  {
+   "t0": 2.9,
+   "t1": 5.1,
+   "place": "wheels",
+   "size": "full",
+   "angle": "high",
+   "move": "arc_left",
+   "into": "cut",
+   "open": null,
+   "lens": 35,
+   "fstop": 7.0,
+   "note": "from above: coins drop into two wheels; pick a side"
+  },
+  {
+   "t0": 5.1,
+   "t1": 7.5,
+   "place": "racks",
+   "size": "medium",
+   "angle": "eye",
+   "move": "crane_up",
+   "into": "whip_right",
+   "open": null,
+   "lens": 32,
+   "fstop": 5.6,
+   "note": "30 June: two piles, Velli far ahead"
+  },
+  {
+   "t0": 7.5,
+   "t1": 9.65,
+   "place": "kiln",
+   "size": "close",
+   "angle": "low",
+   "move": "arc_right",
+   "into": "push",
+   "open": null,
+   "lens": 31,
+   "fstop": 4.0,
+   "note": "re-hook: the cloth comes off"
+  },
+  {
+   "t0": 9.65,
+   "t1": 12.9,
+   "place": "kiln",
+   "size": "wide",
+   "angle": "eye",
+   "move": "crane_up",
+   "into": "cut",
+   "open": null,
+   "lens": 32,
+   "fstop": 8.0,
+   "note": "December: the piles race"
+  },
+  {
+   "t0": 12.9,
+   "t1": 14.15,
+   "place": "courtyard",
+   "size": "close",
+   "angle": "high",
+   "move": "dolly_in",
+   "into": "defocus",
+   "open": null,
+   "lens": 35,
+   "fstop": 4.0,
+   "note": "the hammer: both gullaks crack"
+  },
+  {
+   "t0": 14.15,
+   "t1": 17.8,
+   "place": "courtyard",
+   "size": "medium",
+   "angle": "eye",
+   "move": "dolly_out",
+   "into": "cut",
+   "open": null,
+   "lens": 32,
+   "fstop": 5.6,
+   "note": "the answer: Kaasu's pile is taller"
+  }
+ ],
+ "hook": [
+  0.0,
+  0.6,
+  1.5
+ ],
+ "fx": {
+  "hook": 0.27,
+  "hits": 2,
+  "handheld": 0.45,
+  "energy": 0.9
+ },
+ "set": [
+  {
+   "t0": 0.0,
+   "place": "wheels",
+   "size": "medium",
+   "score": 0.71,
+   "dressed": 0.43,
+   "textured": 0.54,
+   "bare": 0.0,
+   "void": 0.03,
+   "layers": 2,
+   "subject_hidden": 0.0
+  },
+  {
+   "t0": 2.9,
+   "place": "wheels",
+   "size": "full",
+   "score": 0.69,
+   "dressed": 0.38,
+   "textured": 0.62,
+   "bare": 0.0,
+   "void": 0.0,
+   "layers": 1,
+   "subject_hidden": 0.0
+  },
+  {
+   "t0": 5.1,
+   "place": "racks",
+   "size": "medium",
+   "score": 0.75,
+   "dressed": 0.51,
+   "textured": 0.46,
+   "bare": 0.0,
+   "void": 0.02,
+   "layers": 2,
+   "subject_hidden": 0.0
+  },
+  {
+   "t0": 7.5,
+   "place": "kiln",
+   "size": "close",
+   "score": 0.66,
+   "dressed": 0.39,
+   "textured": 0.46,
+   "bare": 0.01,
+   "void": 0.14,
+   "layers": 2,
+   "subject_hidden": 0.0
+  },
+  {
+   "t0": 9.65,
+   "place": "kiln",
+   "size": "wide",
+   "score": 0.68,
+   "dressed": 0.4,
+   "textured": 0.5,
+   "bare": 0.01,
+   "void": 0.09,
+   "layers": 2,
+   "subject_hidden": 0.0
+  },
+  {
+   "t0": 12.9,
+   "place": "courtyard",
+   "size": "close",
+   "score": 0.73,
+   "dressed": 0.46,
+   "textured": 0.54,
+   "bare": 0.0,
+   "void": 0.0,
+   "layers": 2,
+   "subject_hidden": 0.0
+  },
+  {
+   "t0": 14.15,
+   "place": "courtyard",
+   "size": "medium",
+   "score": 0.76,
+   "dressed": 0.52,
+   "textured": 0.48,
+   "bare": 0.0,
+   "void": 0.0,
+   "layers": 2,
+   "subject_hidden": 0.0
+  }
+ ],
+ "check": "PASS",
+ "problems": [],
+ "notes": [
+  "flat set in the full shot at 2.9s ('wheels'): its dressing sits in one depth layer; add a foreground piece near the lens or detail far behind the subject",
+  "the last shot is not in the first place: a loop ending (last shot matching the first) helps rewatches"
+ ]
+}

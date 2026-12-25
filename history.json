@@ -1628,5 +1628,30 @@
     "local_day": "2026-12-25",
     "slot": "midday",
     "post_time": "14:00"
+  },
+  {
+    "day": "2026-12-25",
+    "topic": "A fixed \u20b95,000 a month against saving one rupee more every day for a year",
+    "template": "reel",
+    "content_type": "worked example with numbers",
+    "hook_style": null,
+    "topic_area": null,
+    "angle": "educational",
+    "format": "reel",
+    "hook": "Same \u20b930,000 salary",
+    "local_day": "2026-12-25",
+    "reel_genre": "who-wins",
+    "reel_length": "own",
+    "patterns": [
+      "open-on-an-unexplained-or-hidden-thing",
+      "show-the-stages-from-raw-to-finished"
+    ],
+    "reel_visual_style": "cinematic-real",
+    "reel_style_by": "genre",
+    "reel_engine": "blender",
+    "reel_director": "claude",
+    "reel_format": "Yaaru jeyippa? (Who wins?): a gullak race across a potter's year",
+    "slot": "evening",
+    "post_time": "19:00"
   }
 ]

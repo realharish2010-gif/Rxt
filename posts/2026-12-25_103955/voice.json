@@ -1,0 +1,46 @@
+{
+ "voice": "en-US-AndrewMultilingualNeural",
+ "duration": 17.8,
+ "lines": [
+  {
+   "t": 0.1,
+   "who": "velli",
+   "say": "Five thousand a month!",
+   "seconds": 1.25,
+   "ends": 1.35,
+   "problem": "runs 0.02 s into the next line (fits after a small speed-up)"
+  },
+  {
+   "t": 1.45,
+   "who": "kaasu",
+   "say": "One rupee, then two...",
+   "seconds": 1.73,
+   "ends": 3.18,
+   "problem": "runs 0.10 s into the next line (fits after a small speed-up)"
+  },
+  {
+   "t": 3.2,
+   "say": "Who wins?",
+   "seconds": 0.64,
+   "ends": 3.84
+  },
+  {
+   "t": 5.3,
+   "say": "By June, Velli is miles ahead.",
+   "seconds": 2.04,
+   "ends": 7.34
+  },
+  {
+   "t": 7.55,
+   "say": "But in December alone, Kaasu saves ten thousand, eight hundred and fifty.",
+   "seconds": 4.31,
+   "ends": 11.86
+  },
+  {
+   "t": 14.15,
+   "say": "Kaasu wins, by six thousand, seven hundred and ninety-five!",
+   "seconds": 3.38,
+   "ends": 17.53
+  }
+ ]
+}

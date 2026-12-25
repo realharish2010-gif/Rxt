@@ -53,7 +53,60 @@
     }
    ],
    "chosen": 0
+  },
+  {
+   "at": "2026-12-25T10:39:55+00:00",
+   "genre": "who-wins",
+   "turned_down": 0,
+   "concepts": [
+    {
+     "story": "₹1 today, ₹2 tomorrow, ₹3 next: Kaasu slips coins under a cloth, hiding something, but Velli drops a solid ₹5,000 every salary day, so Velli races ahead all year while clay pots go from lump to wheel to kiln, but Kaasu's daily amount keeps climbing, so in December Kaasu overtakes.",
+     "places": "potter's yard with a spinning wheel; drying racks of raw pots; glowing brick kiln; festival-morning courtyard where both pots are cracked open",
+     "camera": "Top-down on two wheels, macro coin drops, orbit as pots rise, one hammer-crack push-in for the count.",
+     "look": "Handmade claymation: wet terracotta, indigo shadows, marigold kiln glow, dawn to dusk as the year passes.",
+     "ending": "365 days: Kaasu ₹66,795, Velli ₹60,000. Kaasu wins by ₹6,795.",
+     "close": {
+      "place": 1,
+      "story": 4,
+      "camera": 3,
+      "look": 2
+     },
+     "pull": 6,
+     "closest": "Who’s richer at 60?"
+    },
+    {
+     "story": "Same ₹50 lakh home loan: Velli pays ₹10,000 extra from month one, but Kaasu only unwraps a tiny snowball, promising to raise the EMI 5% every year, so Velli storms uphill while the snowball crawls, but it swells from pebble to boulder, so Kaasu rolls past to the summit flag first.",
+     "places": "snowy foothill start gate; pine slope with year markers; narrow rope bridge; windy summit with a loan flag",
+     "camera": "Side-scrolling climb, then a downhill-facing chase ahead of the growing snowball, ending in a summit crane up.",
+     "look": "Layered paper cut-out mountains, crisp blue snow, pink alpenglow, red and yellow scarves, sunrise to sunset.",
+     "ending": "Free first: Kaasu, in 12 years 3 months. Velli: 12 years 11 months.",
+     "close": {
+      "place": 1,
+      "story": 4,
+      "camera": 3,
+      "look": 3
+     },
+     "pull": 6,
+     "closest": "Who’s richer at 60?"
+    },
+    {
+     "story": "Same ₹50 lakh home loan: Kaasu guards a huge tarp-covered crate, saying it will crush the race, but Velli just adds ₹3,000 monthly, one plank at a time, so planks become ribs, then a boat; in year 10 Kaasu unveils ₹6 lakh and surges, but Velli's boat still docks first.",
+     "places": "night shipyard with a tarp-covered crate; slipway where the hulls grow; lantern-lit river channel; far lighthouse jetty marked LOAN-FREE",
+     "camera": "Slow circle around the crate, time-lapse along the hulls, then water-level tracking beside both boats.",
+     "look": "Painterly moonlit teal river, warm orange lanterns, wet wood, fireworks-free quiet dawn at the finish.",
+     "ending": "Velli is free first: 17 years 1 month. Kaasu: 17 years 7 months.",
+     "close": {
+      "place": 2,
+      "story": 4,
+      "camera": 3,
+      "look": 3
+     },
+     "pull": 5,
+     "closest": "Who’s richer at 60?"
+    }
+   ],
+   "chosen": 0
   }
  ],
- "updated": "2026-12-24T11:39:21+00:00"
+ "updated": "2026-12-25T10:39:55+00:00"
 }
