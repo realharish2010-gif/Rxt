@@ -1,41 +1,11 @@
 {
  "schema": 1,
- "open-on-an-unexplained-or-hidden-thing": {
-  "reels": 1,
-  "estimate": 1.0,
-  "range80": [
-   0.59,
-   1.67
-  ],
-  "confidence": "low",
-  "verdict": "still testing"
- },
  "opening-pairs-things-that-don-t-belong": {
   "reels": 1,
   "estimate": 1.06,
   "range80": [
    0.63,
    1.78
-  ],
-  "confidence": "low",
-  "verdict": "still testing"
- },
- "two-ways-of-living-side-by-side": {
-  "reels": 1,
-  "estimate": 1.1,
-  "range80": [
-   0.65,
-   1.85
-  ],
-  "confidence": "low",
-  "verdict": "still testing"
- },
- "opening-line-speaks-straight-to-you": {
-  "reels": 2,
-  "estimate": 1.31,
-  "range80": [
-   0.83,
-   2.09
   ],
   "confidence": "low",
   "verdict": "still testing"
@@ -50,9 +20,39 @@
   "confidence": "low",
   "verdict": "still testing"
  },
+ "opening-line-speaks-straight-to-you": {
+  "reels": 2,
+  "estimate": 1.31,
+  "range80": [
+   0.83,
+   2.09
+  ],
+  "confidence": "low",
+  "verdict": "still testing"
+ },
  "sudden-mishap-just-as-things-settle": {
   "reels": 1,
   "estimate": 0.99,
+  "range80": [
+   0.59,
+   1.67
+  ],
+  "confidence": "low",
+  "verdict": "still testing"
+ },
+ "trivial-act-staged-as-epic-drama": {
+  "reels": 1,
+  "estimate": 1.0,
+  "range80": [
+   0.59,
+   1.68
+  ],
+  "confidence": "low",
+  "verdict": "still testing"
+ },
+ "open-on-an-unexplained-or-hidden-thing": {
+  "reels": 1,
+  "estimate": 1.0,
   "range80": [
    0.59,
    1.67
@@ -70,15 +70,15 @@
   "confidence": "low",
   "verdict": "still testing"
  },
- "trivial-act-staged-as-epic-drama": {
+ "two-ways-of-living-side-by-side": {
   "reels": 1,
-  "estimate": 1.0,
+  "estimate": 1.1,
   "range80": [
-   0.59,
-   1.68
+   0.65,
+   1.85
   ],
   "confidence": "low",
   "verdict": "still testing"
  },
- "updated": "2026-12-25T09:38:54+00:00"
+ "updated": "2026-12-25T11:08:36+00:00"
 }
