@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "version": "20261225",
- "reels_used": 42,
+ "reels_used": 43,
  "old_account_reels": 31,
  "levers": {
   "topic_cluster": {
@@ -36,7 +36,7 @@
      "confidence": "medium",
      "range80": [
       1.04,
-      1.28
+      1.27
      ],
      "posts": [
       "18124821218065305",
@@ -129,7 +129,7 @@
    "levers": []
   },
   "survive-the-month": {
-   "reels": 1,
+   "reels": 2,
    "levers": []
   },
   "time-traveller": {
@@ -210,5 +210,5 @@
   }
  ],
  "explore_share": 0.33,
- "updated": "2026-12-25T08:36:52+00:00"
+ "updated": "2026-12-25T09:38:54+00:00"
 }

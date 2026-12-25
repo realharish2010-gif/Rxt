@@ -1786,6 +1786,37 @@
       "reels_skip_rate": "measured"
      },
      "status": "done"
+    },
+    "3d": {
+     "at": "2026-12-25T09:38:54+00:00",
+     "age_h": 72.9,
+     "metrics": {
+      "views": 347,
+      "reach": 281,
+      "likes": 10,
+      "comments": 0,
+      "saved": 0,
+      "shares": 0,
+      "ig_reels_avg_watch_time": 9676,
+      "total_interactions": 10,
+      "ig_reels_video_view_total_time": 2825627,
+      "reposts": 0,
+      "reels_skip_rate": 39.2
+     },
+     "metric_status": {
+      "views": "measured",
+      "reach": "measured",
+      "likes": "measured",
+      "comments": "measured",
+      "saved": "measured",
+      "shares": "measured",
+      "ig_reels_avg_watch_time": "measured",
+      "total_interactions": "measured",
+      "ig_reels_video_view_total_time": "measured",
+      "reposts": "measured",
+      "reels_skip_rate": "measured"
+     },
+     "status": "done"
     }
    }
   },
@@ -2515,8 +2546,40 @@
   "18361950514264147": {
    "posted_at": "2026-12-25T08:30:41+00:00",
    "kind": "reel",
-   "checkpoints": {}
+   "checkpoints": {
+    "1h": {
+     "at": "2026-12-25T09:38:53+00:00",
+     "age_h": 1.1,
+     "metrics": {
+      "views": 149,
+      "reach": 103,
+      "likes": 2,
+      "comments": 0,
+      "saved": 0,
+      "shares": 0,
+      "ig_reels_avg_watch_time": 9281,
+      "total_interactions": 2,
+      "ig_reels_video_view_total_time": 918858,
+      "reposts": 0,
+      "reels_skip_rate": 27.4
+     },
+     "metric_status": {
+      "views": "measured",
+      "reach": "measured",
+      "likes": "measured",
+      "comments": "measured",
+      "saved": "measured",
+      "shares": "measured",
+      "ig_reels_avg_watch_time": "measured",
+      "total_interactions": "measured",
+      "ig_reels_video_view_total_time": "measured",
+      "reposts": "measured",
+      "reels_skip_rate": "measured"
+     },
+     "status": "done"
+    }
+   }
   }
  },
- "updated": "2026-12-25T08:32:16+00:00"
+ "updated": "2026-12-25T09:38:54+00:00"
 }
