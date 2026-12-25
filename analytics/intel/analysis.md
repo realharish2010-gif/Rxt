@@ -1,6 +1,6 @@
 # Analytics intelligence
 
-Updated 2026-12-25T18:43:40+00:00 UTC. Posts with numbers: 34 Reels, 6 carousels/photos. Group results are correlations, shrunk toward typical; 'low' confidence can easily be chance.
+Updated 2026-12-25T21:22:59+00:00 UTC. Posts with numbers: 34 Reels, 6 carousels/photos. Group results are correlations, shrunk toward typical; 'low' confidence can easily be chance.
 
 ## Checks
 
@@ -18,12 +18,12 @@ Updated 2026-12-25T18:43:40+00:00 UTC. Posts with numbers: 34 Reels, 6 carousels
 | Option | Posts | vs typical (shrunk) | 80% range | Confidence |
 |---|---|---|---|---|
 | viral-trend | 1 | 1.51x | 0.92-2.49x | low |
-| big-number | 1 | 1.08x | 0.66-1.79x | low |
+| big-number | 1 | 1.08x | 0.66-1.78x | low |
 | red-flag-green-flag | 3 | 1.07x | 0.71-1.61x | low |
 | who-wins | 1 | 0.93x | 0.56-1.53x | low |
 | time-traveller | 1 | 0.91x | 0.55-1.5x | low |
 | plot-twist | 2 | 0.9x | 0.57-1.4x | low |
-| rich-for-a-night | 1 | 0.89x | 0.54-1.47x | low |
+| rich-for-a-night | 1 | 0.89x | 0.54-1.46x | low |
 | relatable-skit | 1 | 0.84x | 0.51-1.38x | low |
 
 ## Reels by visual style
@@ -40,14 +40,14 @@ Updated 2026-12-25T18:43:40+00:00 UTC. Posts with numbers: 34 Reels, 6 carousels
 
 | Option | Posts | vs typical (shrunk) | 80% range | Confidence |
 |---|---|---|---|---|
-| under 20 s | 4 | 1.03x | 0.7-1.49x | low |
+| under 20 s | 4 | 1.03x | 0.7-1.5x | low |
 | 20-30 s | 7 | 0.98x | 0.72-1.35x | low |
 
 ## Reels by time slot
 
 | Option | Posts | vs typical (shrunk) | 80% range | Confidence |
 |---|---|---|---|---|
-| midday | 4 | 1.13x | 0.77-1.64x | low |
+| midday | 4 | 1.12x | 0.77-1.64x | low |
 | extra | 3 | 1.1x | 0.73-1.65x | low |
 | evening | 4 | 0.82x | 0.56-1.19x | low |
 
@@ -82,7 +82,7 @@ Updated 2026-12-25T18:43:40+00:00 UTC. Posts with numbers: 34 Reels, 6 carousels
 | Option | Posts | vs typical (shrunk) | 80% range | Confidence |
 |---|---|---|---|---|
 | family and social money | 3 | 1.56x | 1.04-2.34x | low |
-| investing and compounding | 1 | 1.08x | 0.66-1.79x | low |
+| investing and compounding | 1 | 1.08x | 0.66-1.78x | low |
 | credit | 1 | 0.94x | 0.57-1.55x | low |
 | emergency fund | 2 | 0.85x | 0.54-1.33x | low |
 | spending habits | 4 | 0.76x | 0.52-1.11x | low |

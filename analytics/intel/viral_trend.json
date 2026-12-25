@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated_at": "2026-12-25T18:43:40+00:00",
+ "updated_at": "2026-12-25T21:22:59+00:00",
  "reels": 1,
  "measured": 1,
  "other_reels": 10,
@@ -56,7 +56,7 @@
    "metric": "watch_through",
    "label": "Share of the Reel watched",
    "viral": 0.674,
-   "others": 0.3595,
+   "others": 0.3645,
    "n": [
     1,
     10
@@ -106,5 +106,5 @@
    "score": 8.52
   }
  ],
- "updated": "2026-12-25T18:43:40+00:00"
+ "updated": "2026-12-25T21:22:59+00:00"
 }
