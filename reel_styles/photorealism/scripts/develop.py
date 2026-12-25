@@ -130,8 +130,7 @@ def load(files, glare=None):
     d = np.maximum(n - e - g, 0)
     index = one("Object Index.X", 0)
     if glare:
-        own = index > 1.5
-        g[own] = calm(g[own], c[own], glare)
+        g = calm(g, c, index > 1.5, glare)
     v = np.nan_to_num(np.stack([q["Vector." + k] for k in "XYZW"], -1).astype(np.float32))
     v[np.abs(v) > 5000] = 0                              # Blender's mark for "no idea how this moves"
     alpha = np.asarray(noisy[..., 3], np.float32) if noisy.shape[-1] > 3 else np.ones((h, w), np.float32)
@@ -141,15 +140,25 @@ def load(files, glare=None):
                 v=v)
 
 
-def calm(g, colour, glare, grow=.1, rich=1.1):
-    """Holds back reflections `g` of a strong light (the sun) in surfaces that reflect in `colour`: satin gold that turns
-    towards the sun gets a richer gold instead of burning out white, and the face on it stays readable."""
-    strength = colour.max(-1, keepdims=True)
-    b, knee = np.maximum(g.max(-1, keepdims=True), 1e-6), glare * np.clip(strength, .25, 1)
-    over = np.log1p(np.maximum(b / knee - 1, 0) * 2)
-    w = np.clip(over / 4, 0, .8)
-    shine = (colour / np.maximum(strength, 1e-6)) ** rich
-    return np.where(b > knee, (g / b * (1 - w) + shine * w) * knee * (1 + grow * over), g).astype(np.float32)
+def calm(g, colour, own, glare, grow=.12, rich=1.15, soft=.016):
+    """Holds back reflections `g` of a strong light (the sun) in the Reel's own things (mask `own`), which reflect in `colour`:
+    satin gold that turns towards the sun gets a richer gold instead of burning out white, and the face on it stays
+    readable. The light is turned down over whole areas (`soft`, a share of the picture's height), so that scratches,
+    smudges and the milled edge stay as clear as they were."""
+    m = own.astype(np.float32)
+    strength = colour.max(-1)
+    b, size = np.maximum(g.max(-1), 1e-6), (0, 0)
+    blur = lambda x: cv2.GaussianBlur(x, size, soft * len(g))
+    around = np.maximum(blur(b * m) / np.maximum(blur(m), 1e-3), 1e-6)
+    knee = glare * np.clip(blur(strength * m) / np.maximum(blur(m), 1e-3), .25, 1)
+    over = np.log1p(np.maximum(around / knee - 1, 0) * 2)
+    down = np.where(around > knee, knee * (1 + grow * over) / around, 1)
+    v = b * down
+    v = np.where(v > 1.5 * knee, 1.5 * knee * (1 + .35 * np.log(np.maximum(v / (1.5 * knee), 1))), v)     # single glints
+    w = np.clip(over / 4, 0, .8)[..., None]
+    shine = (colour / np.maximum(strength, 1e-6)[..., None]) ** rich
+    out = (g / b[..., None] * (1 - w) + shine * w) * v[..., None]
+    return np.where(own[..., None], out, g).astype(np.float32)
 
 
 # ---------------------------------------------------------------- borrowing from the neighbours
