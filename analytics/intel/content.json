@@ -1221,7 +1221,8 @@
     "topic_cluster": "credit",
     "objective": "educate"
    },
-   "tags_by": "gemini"
+   "tags_by": "gemini",
+   "by_hand": null
   },
   "18082291937765050": {
    "topic": "Red flag, green flag: a first date's money moves (checking prices, paying a date bill with grocery money, saying yes to a split)",
@@ -1358,8 +1359,7 @@
     "topic_cluster": "family and social money",
     "objective": "entertain"
    },
-   "tags_by": "gemini",
-   "by_hand": null
+   "tags_by": "gemini"
   },
   "18363263683170823": {
    "media_id": "18363263683170823",
@@ -1502,8 +1502,7 @@
     "topic_cluster": "spending habits",
     "objective": "educate"
    },
-   "tags_by": "gemini",
-   "by_hand": null
+   "tags_by": "gemini"
   },
   "17921816763470955": {
    "topic": "Starting early vs starting late: 10 early years of ₹3,000 a month beside 25 later years of the same ₹3,000 a month",
@@ -1643,8 +1642,7 @@
     "topic_cluster": "investing and compounding",
     "objective": "educate"
    },
-   "tags_by": "gemini",
-   "by_hand": null
+   "tags_by": "gemini"
   },
   "17963280165018177": {
    "media_id": "17963280165018177",
@@ -1800,7 +1798,8 @@
     "topic_cluster": "emergency fund",
     "objective": "entertain"
    },
-   "tags_by": "gemini"
+   "tags_by": "gemini",
+   "by_hand": null
   },
   "18459718135126641": {
    "topic": "Automating small savings habits and plain-language guidance",
@@ -1835,10 +1834,7 @@
     "topic_cluster": "saving",
     "objective": "educate"
    },
-   "tags_by": "gemini",
-   "by_hand": null,
-   "genre": null,
-   "style": null
+   "tags_by": "gemini"
   },
   "18029233541715423": {
    "topic": "A 2 AM shopping cart cooling off in the fridge",
@@ -1958,7 +1954,8 @@
     "topic_cluster": "spending habits",
     "objective": "entertain"
    },
-   "tags_by": "gemini"
+   "tags_by": "gemini",
+   "by_hand": null
   },
   "18123626627598390": {
    "topic": "Looking rich vs being rich: a broke man is mistaken for a donor for one night",
@@ -2092,7 +2089,8 @@
     "topic_cluster": "family and social money",
     "objective": "entertain"
    },
-   "tags_by": "gemini"
+   "tags_by": "gemini",
+   "by_hand": null
   },
   "18182106889452278": {
    "media_id": "18182106889452278",
@@ -2256,8 +2254,7 @@
     "topic_cluster": "spending habits",
     "objective": "educate"
    },
-   "tags_by": "gemini",
-   "by_hand": null
+   "tags_by": "gemini"
   },
   "18082481090744476": {
    "topic": "dunking a biscuit in chai",
@@ -2317,8 +2314,7 @@
     "topic_cluster": "family and social money",
     "objective": "entertain"
    },
-   "tags_by": "gemini",
-   "by_hand": null
+   "tags_by": "gemini"
   },
   "18013703502061450": {
    "topic": "Red flag, green flag: secret savings out of a couple's joint account (Mummy's emergency fund vs Papa's bike)",
@@ -2464,7 +2460,8 @@
     "topic_cluster": "emergency fund",
     "objective": "educate"
    },
-   "tags_by": "gemini"
+   "tags_by": "gemini",
+   "by_hand": null
   },
   "18115024229310451": {
    "media_id": "18115024229310451",
@@ -2598,8 +2595,7 @@
     "topic_cluster": "spending habits",
     "objective": "educate"
    },
-   "tags_by": "gemini",
-   "by_hand": null
+   "tags_by": "gemini"
   },
   "17909534214433581": {
    "media_id": "17909534214433581",
@@ -2620,7 +2616,144 @@
     "objective": "promote RXT"
    },
    "tags_by": "gemini"
+  },
+  "18361950514264147": {
+   "topic": "Survive the month in a submarine: Dadi charges weekly rent that turns into an emergency fund",
+   "hook": "Why is Dadi charging him rent?",
+   "template": "reel",
+   "content_type": "worked example with numbers",
+   "angle": "educational",
+   "slot": "midday",
+   "post_time": "14:00",
+   "local_day": "2026-12-25",
+   "format": "reel",
+   "reel_genre": "survive-the-month",
+   "reel_visual_style": "inked-cutout",
+   "reel_style_by": "genre",
+   "reel_engine": "blender",
+   "reel_director": "claude",
+   "reel_format": "Survive the month challenge told as a family debate: is Dadi's rent unfair?",
+   "genre_turn": "proven",
+   "reel_length": "long",
+   "hook_mark": 62.0,
+   "patterns": [
+    "opening-pairs-things-that-don-t-belong",
+    "trivial-act-staged-as-epic-drama"
+   ],
+   "spare": true,
+   "run_id": "51394512739",
+   "forced": false,
+   "media_id": "18361950514264147",
+   "folder": "2026-12-23_173011",
+   "published_at": "2026-12-25T08:30:47+00:00",
+   "idea": "Mr. Fino blows week one aboard a tiny submarine, so Dadi takes over and charges weekly rent that secretly becomes the emergency money.",
+   "set": "vehicle opening: a crimson submarine surfaces and skids across a peach-dawn sea; a teal riveted bunk cabin with portholes and take-out boxes; a brass periscope control room with a big round viewport; a red-alarm flooding engine room",
+   "spine": "Fino has ₹8,000 for the month, but ₹3,000 goes on take-out in week one, so Dadi takes over and charges ₹500 bunk rent every week, but Fino argues it is his own money, so to last he skips a shoe sale, bakes a cake and repairs his phone, but on day 29 a pipe bursts and he has nothing left, so Dadi opens the rent hatch with the ₹2,000 she collected, so Fino hugs Dadi, but the hug costs ₹50.",
+   "on_screen": [
+    "Why is Dadi charging him rent?",
+    "₹8,000 for one month.",
+    "Week one: ₹3,000 on take-out.",
+    "So Dadi charges ₹500 bunk rent, weekly.",
+    "On MY money?!",
+    "Day 12: shoe sale. Skipped.",
+    "Day 18: birthday. He baked.",
+    "Day 24: cracked phone. Repaired.",
+    "Day 29: ₹2,000 burst pipe. Broke!",
+    "Rent saved: ₹500 × 4 weeks = ₹2,000.",
+    "Your emergency money. You're welcome.",
+    "Hug charge: ₹50."
+   ],
+   "voiceover": [
+    "Why is Dadi charging him rent?",
+    "He had eight thousand for a month.",
+    "Week one: three thousand on take-out.",
+    "So Dadi charges bunk rent: five hundred a week.",
+    "On MY money?!",
+    "Shoe sale? Skipped.",
+    "Birthday? He baked.",
+    "Cracked phone? Repaired.",
+    "Day twenty-nine: a pipe bursts. He's broke!",
+    "But Dadi saved all his rent.",
+    "Your emergency money. You're welcome.",
+    "Hug charge: fifty."
+   ],
+   "camera": "A spray-throwing submarine skid, a first cut at 1.4 s to Dadi's open palm, low wides through brass rooms, slow close pushes on small choices, a top-down phone and a red-alarm flood.",
+   "cta": "Hug charge: ₹50.",
+   "caption": "Is Dadi unfair, or the only reason he made it? 🤔 And how many days would you last?\nSend this to the friend who is broke by week two.\nFollow RXT for better financial health\n#SurviveTheMonth #MoneyHabits #EmergencyFund #Budgeting #DadiKnows",
+   "duration_s": 25.0,
+   "idea_scores": [
+    {
+     "concept": "Dadi charges weekly bunk rent aboard a tiny submarine after week one sinks the budget; on day 29 the rent comes back as emergency money.",
+     "scores": {
+      "past_results": 7,
+      "audience_relevance": 9,
+      "trend_fit": 6,
+      "shareability": 8,
+      "save_value": 8,
+      "educational_value": 8,
+      "brand_fit": 9,
+      "growth_potential": 8
+     },
+     "total": 63,
+     "reason": "Family money topic (our best so far), a question hook, a skit with dialogue and a real twist that teaches paying yourself an emergency fund."
+    },
+    {
+     "concept": "Dadi runs the submarine galley like a shop and bills him for every second roti until he plans his food money.",
+     "scores": {
+      "past_results": 6,
+      "audience_relevance": 7,
+      "trend_fit": 5,
+      "shareability": 7,
+      "save_value": 5,
+      "educational_value": 5,
+      "brand_fit": 7,
+      "growth_potential": 6
+     },
+     "total": 48,
+     "reason": "Funny bills but no payoff that changes anything. No data on this shape."
+    },
+    {
+     "concept": "He locks his money in the torpedo tube with a weekly release, and Dadi keeps trying to fire it.",
+     "scores": {
+      "past_results": 5,
+      "audience_relevance": 6,
+      "trend_fit": 5,
+      "shareability": 6,
+      "save_value": 6,
+      "educational_value": 6,
+      "brand_fit": 6,
+      "growth_potential": 5
+     },
+     "total": 45,
+     "reason": "Visual, but close to our hiding-savings Reel and weak on family feeling. No data on this shape."
+    }
+   ],
+   "levers": {
+    "hook_type": "question",
+    "structure": "debate or opinion",
+    "cta_type": "question to comment",
+    "topic_cluster": "family and social money",
+    "objective": "entertain",
+    "test": "Structure = debate or opinion: Fino argues the rent is unfair, the story settles it and the caption asks viewers to judge Dadi.",
+    "opportunity": null
+   },
+   "genre": "survive-the-month",
+   "style": "inked-cutout",
+   "music": "highlight-reel",
+   "record": "full",
+   "target_audience": "RXT is a financial health clinic. It helps individuals build financial health through simple financial education and guidance: budgeting, saving, debt, credit, emergency funds, insurance basics, and making informed money decisions. The audience is everyday people who feel unsure about money and want",
+   "permalink": "https://www.instagram.com/reel/DhXWh8-pMdV/",
+   "posted_at": "2026-12-25T08:30:41+00:00",
+   "tag_answers": 1,
+   "tags": {
+    "hook_type": "question",
+    "structure": "mini story with a twist",
+    "cta_type": "share or tag a friend",
+    "topic_cluster": "emergency fund",
+    "objective": "educate"
+   },
+   "tags_by": "gemini"
   }
  },
- "updated": "2026-12-25T07:37:50+00:00"
+ "updated": "2026-12-25T08:36:52+00:00"
 }
