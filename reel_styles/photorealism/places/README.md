@@ -5,7 +5,7 @@ Only the Photorealism style has these (Harish, 2026-12-25). Every other style bu
 | Place | Spots | Data |
 |---|---|---|
 | `times_square` | crossing, west, shops, corner, island, above | about 480 MB |
-| `mountains` | trail, meadow, firs, each also `_morning` | about 420 MB |
+| `mountains` | trail, meadow, firs, each also `_morning` | about 470 MB |
 
 A place is a folder here:
 

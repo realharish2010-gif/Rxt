@@ -14,6 +14,7 @@ import develop as dev
 import places
 
 FPS = 30.0
+HERBS = ("p_grass", "p_meadow", "p_fern", "p_bilberry", "p_heath")
 
 
 class World(places.World):
@@ -46,6 +47,27 @@ class World(places.World):
             less.inputs[1].default_value, less.inputs[2].default_value = self.info["mirror_sky"] - 1, 1.0
             nt.links.new(path.outputs["Is Glossy Ray"], less.inputs[0])
             nt.links.new(less.outputs[0], bg.inputs["Strength"])
+        self.tread()
+
+    def tread(self):
+        """Low grass around every mark and from there towards the lens, as if people had stopped there often: legs and feet show."""
+        marks = {(*self.out(s["mark"])[:2], s["az"]) for s in self.info["spots"].values()}        # the same by day and in the morning
+        for o in self.parts["front"].objects:
+            if not o.name.startswith(HERBS):
+                continue
+            me = o.data
+            at, size = np.empty(3 * len(me.vertices), np.float32), np.empty(3 * len(me.vertices), np.float32)
+            me.vertices.foreach_get("co", at)
+            me.attributes["scl"].data.foreach_get("vector", size)
+            at, size = at.reshape(-1, 3), size.reshape(-1, 3)
+            for x, y, az in marks:
+                az, p = np.radians(az), at[:, :2] - np.array((x, y), np.float32)
+                on, side = p @ [np.sin(az), np.cos(az)], p @ [np.cos(az), -np.sin(az)]
+                d = np.hypot(side / .85, np.where(on < 0, on / 1.6, on / .5))
+                t = np.clip((d - .25) / .75, 0, 1)
+                size *= (.2 + .8 * t * t * (3 - 2 * t))[:, None]
+            me.attributes["scl"].data.foreach_set("vector", size.ravel())
+            me.update()
 
     def sky_of(self, spot):
         return next(w for w in self.skies if w.name.startswith("mt_sky_" + spot.spot["light"]))

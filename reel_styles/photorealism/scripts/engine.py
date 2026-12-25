@@ -92,7 +92,8 @@ class Raw:
         for n, (y0, y1, spp) in enumerate(self.world.bands(cam, h, draft=self.scale < 1)):
             c.samples, c.seed = spp, f * 11 + 3 + n
             r.use_border, r.use_crop_to_border = (y0, y1) != (0, h), False
-            r.border_min_x, r.border_max_x, r.border_min_y, r.border_max_y = 0.0, 1.0, 1 - y1 / h, 1 - y0 / h
+            r.border_min_x, r.border_max_x = 0.0, 1.0        # two rows more than needed: rounding must not leave a gap between bands
+            r.border_min_y, r.border_max_y = max(0.0, 1 - (y1 + 2) / h), min(1.0, 1 - (y0 - 2) / h)
             p = os.path.join(self.tmp, f"r{self.i}_{f}_{n}.exr")
             r.filepath = p
             bpy.ops.render.render(write_still=True, scene=S.name)

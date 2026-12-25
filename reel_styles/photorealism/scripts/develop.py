@@ -125,11 +125,13 @@ def load(files):
     n = np.nan_to_num(np.asarray(noisy[..., :3], np.float32))
     e = rgb("Emission" if "Emission" in q else "Emit") + rgb("Environment")
     g = np.minimum((rgb("Glossy Direct") + rgb("Glossy Indirect")) * rgb("Glossy Color"), np.maximum(n - e, 0))
+    v = np.nan_to_num(np.stack([q["Vector." + k] for k in "XYZW"], -1).astype(np.float32))
+    v[np.abs(v) > 5000] = 0                              # Blender's mark for "no idea how this moves"
     alpha = np.asarray(noisy[..., 3], np.float32) if noisy.shape[-1] > 3 else np.ones((h, w), np.float32)
     return dict(d=np.maximum(n - e - g, 0), g=g, e=e, a=rgb("Denoising Albedo"), A=np.clip(np.nan_to_num(alpha), 0, 1),
                 N=np.nan_to_num(np.stack([q["Denoising Normal." + k] for k in "XYZ"], -1).astype(np.float32)),
                 z=np.asarray(q["Depth.Z"], np.float32), i=one("Object Index.X", 0), r=one("Denoising Roughness.X", 1),
-                v=np.nan_to_num(np.stack([q["Vector." + k] for k in "XYZW"], -1).astype(np.float32)))
+                v=v)
 
 
 # ---------------------------------------------------------------- borrowing from the neighbours

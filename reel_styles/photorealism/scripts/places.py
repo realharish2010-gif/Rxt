@@ -306,6 +306,14 @@ class Director(film.Director):
         p = self.places[name] = Spot(self, name, self.worlds[wid], sp, ev)
         return p
 
+    def shot(self, t0, t1, place, *args, **kw):
+        """film.Director.shot. A place whose picture ends somewhere ("edge") can't be swept past: a whip there becomes a blend."""
+        ends = [p for p in {place, *(s.place for s in self.shots[-1:])} if p in self.places and "edge" in self.places[p].spot]
+        if ends and str(kw.get("into", "")).startswith("whip"):
+            print(f"NOTE no whip beside {ends[0]!r}, its picture ends there: blended instead", flush=True)
+            kw["into"] = "blend"
+        return super().shot(t0, t1, place, *args, **kw)
+
     def finish(self):
         super().finish()
         extra = bpy.data.collections.get("film_burst")               # the opening's coins and ring

@@ -62,7 +62,7 @@ Filmed with the cinematography helper (`film.Director`; read its SKILL.md for sh
 - **The lens stays where the place was built to be seen from.** Each spot is filmed within a range of directions. `yaw` between -12 and 12 is always fine (leave it out for the helper's own choice); if a shot would look past the edge the camera swings back by itself, and the film check names a shot that still does.
 - Looks best: 24 to 36 mm, eye level or a little lower, `medium`, `full` and `wide`. `close` works for a reaction. Skip `top` and `ecu`. `establishing` with `angle="high"` from `times_square/above`.
 - Moves like a careful operator: `dolly_in`, `truck_left/right`, slow `arc`, one `crane_up` as a reveal. Never `dolly_zoom`. Hand-held breathing is added.
-- Between two places use `into="blend"` (the default) or `"whip"`; inside one place a hard cut to another size.
+- Between two places use `into="blend"` (the default); between two spots of Times Square also `"whip"` (in and out of the mountains it becomes a blend by itself). Inside one spot a hard cut to another size.
 - Focus is on the character; what is far goes softly out of focus with longer lenses.
 
 **Opening.** The film helper adds the hook every RXT Reel has by itself (white bang on frame 1, a hard shake, gold coins bursting out, the buddy falling in and landing at 0.6 s in a ring of light, a warm flare). Open in the busiest spot the story allows.
