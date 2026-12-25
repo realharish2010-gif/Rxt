@@ -19,6 +19,9 @@ look_of: coin-noir            # optional, on the second look only: the folder of
 
 - **Adaptive Cinematic** (`adaptive-cinematic`; Harish, 2026-12-23) has no look of its own: it chooses one per Reel from the trend (block game,
   drawn, photo-real, doodle, ...) and is the style of the Viral Trend genre. Its look engine is `scripts/adapt.py`.
+- **Photorealism** (`photorealism`; Harish, 2026-12-25) is the only style that films in **ready-made places**, built once in extreme
+  detail: Times Square and a mountain valley so far. Every other style builds new places for each Reel. How a place is stored,
+  fetched and added: `photorealism/places/README.md` and `ready_places.py`.
 - `styles.json` holds the default style and **Rotate** (`"rotate": true, "rotation": [ids]`). The dashboard's **Styles** page sets both.
 - **Two looks of one style.** Cinematic Real, Coin Noir, 3D Coin City, Retro 90s TV and Inked Cutout Diorama each come as
   **Realistic** (`cinematic-real`, `coin-noir`, `coin-city`, `retro-tv`, `inked-cutout`) and **Cartoonised** (the same id with

@@ -1,0 +1,31 @@
+{
+ "title": "Mountain valley in the Alps (Val Calanca, Switzerland)",
+ "about": "A stony trail on the edge of a huge forested valley, from laser survey data: lichen-covered boulders, grass, bilberry and firs close by, rock walls and 790,000 trees behind, clouds drifting. In clear daylight or in low, warm morning light.",
+ "prefix": "mt_",
+ "credit": "Mountain scenery: © swisstopo",
+ "data": {"commit": "70c5b6d745d683787e2152c06afa6da589886990", "file": "mountains-1.bin", "sha256": "eda2f4bca72faae7dac5c9fdfdb776db359131787222b706d3a42ba72c8a40ba", "bytes": 468623392},
+ "samples": [4, 4],
+ "transparent": true,
+ "mirror_sky": 0.15,
+ "behind": [
+  [-5, 12, 5.2, 6, 5, 1, 0.9, 0.74, 0.286],
+  [7.5, 11, 4.2, 4, 6, 1, 0.74, 0.56, 0.242],
+  [0, 14, 1.6, 26, 1.0, 1, 0.84, 0.6, 0.22],
+  [0, 15, 6.0, 28, 12, 1, 0.8, 0.55, 0.061]
+ ],
+ "cycles": {"max_bounces": 6, "diffuse_bounces": 4, "glossy_bounces": 3, "transmission_bounces": 4, "transparent_max_bounces": 24, "volume_bounces": 0, "use_light_tree": false, "sample_clamp_indirect": 6.0, "sample_clamp_direct": 0.0, "blur_glossy": 0.4, "caustics_reflective": false, "caustics_refractive": false},
+ "look": {"keep": 0.2, "bloom": 0.03, "vignette": 0.16, "grain": 0.0075, "scale": 0.555},
+ "lights": {
+  "day": {"ev": 1.05, "wb": [1.025, 1.0, 0.965]},
+  "morning": {"ev": 1.0, "wb": [1.02, 1.0, 0.97]}
+ },
+ "spots": {
+  "trail": {"about": "on the trail at the edge, the whole valley behind", "light": "day", "mark": [5.0, 6.2], "az": 346, "edge": [311, 381], "cam": [[2.3, -3.0, 8.75], [9.0, 5.3, 11.8]], "room": 2.2},
+  "meadow": {"about": "where the trail meets the boulders and the grass, looking along the valley", "light": "day", "mark": [3.3, 5.2], "az": 354, "edge": [311, 381], "cam": [[1.9, -3.0, 8.75], [8.0, 4.4, 11.5]], "room": 1.4},
+  "firs": {"about": "beside the fir trees, the big rock wall behind", "light": "day", "mark": [8.4, 7.6], "az": 338, "edge": [311, 381], "cam": [[4.0, -3.0, 8.75], [12.5, 6.8, 11.8]], "room": 2.0},
+  "trail_morning": {"about": "on the trail at the edge, the whole valley behind, in low warm morning sun", "light": "morning", "mark": [5.0, 6.2], "az": 346, "edge": [311, 381], "cam": [[2.3, -3.0, 8.75], [9.0, 5.3, 11.8]], "room": 2.2},
+  "meadow_morning": {"about": "where the trail meets the boulders and the grass, looking along the valley, in low warm morning sun", "light": "morning", "mark": [3.3, 5.2], "az": 354, "edge": [311, 381], "cam": [[1.9, -3.0, 8.75], [8.0, 4.4, 11.5]], "room": 1.4},
+  "firs_morning": {"about": "beside the fir trees, the big rock wall behind, in low warm morning sun", "light": "morning", "mark": [8.4, 7.6], "az": 338, "edge": [311, 381], "cam": [[4.0, -3.0, 8.75], [12.5, 6.8, 11.8]], "room": 2.0}
+ },
+ "turn": 346
+}

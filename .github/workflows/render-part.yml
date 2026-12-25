@@ -38,7 +38,7 @@ permissions:
 jobs:
   render:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 110
     steps:
       - uses: actions/checkout@v4
         with:
@@ -61,6 +61,14 @@ jobs:
         run: |
           pip install -q numpy pillow requests
           python reels_blender.py setup
+      - name: Fetch ready-made places
+        # only for a style that films in them (ready_places.py). A step of its own, so that the scene code below never
+        # sees the key; it reads scene.py, it doesn't run it
+        if: inputs.engine == 'blender'
+        run: python ready_places.py fetch "$SCENE"
+        env:
+          SCENE: ${{ inputs.scene }}
+          MUSIC_KEY: ${{ secrets.MUSIC_KEY }}
       - name: Render frames (Blender)
         if: inputs.engine == 'blender'
         run: python reels_blender.py frames "$SCENE" "$START" "$END" frames

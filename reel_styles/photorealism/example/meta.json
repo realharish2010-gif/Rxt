@@ -1,0 +1,19 @@
+{
+ "topic": "Payday in the city, and the one place without a shop",
+ "format": "short joke",
+ "idea": "Payday lands in Times Square, every screen wants the money, so the buddy leaves for a mountain with nothing to buy",
+ "spine": "It is payday, but every screen wants the money, so the buddy leaves, and finds a place with nothing to buy",
+ "hook": "PAYDAY!",
+ "on_screen": ["EVERY SCREEN", "WANTS IT", "ALL OF IT", "SO I LEFT", "NOTHING TO BUY"],
+ "cta": "UP HERE",
+ "caption": "Where do you go when everything wants your salary?",
+ "set": "Times Square crossing, its shoe shops and the avenue from above; a mountain trail and the firs beside it in morning sun",
+ "timeline": {
+  "duration": 12.0,
+  "bpm": 100,
+  "music": {"style": "bounce"},
+  "cover": 1.2,
+  "events": [{"t": 0, "kind": "impact"}, {"t": 0.6, "kind": "cash"}, {"t": 2.1, "kind": "whoosh"}, {"t": 2.5, "kind": "pop"}, {"t": 2.9, "kind": "pop"},
+             {"t": 4.5, "kind": "pop"}, {"t": 5.2, "kind": "riser", "len": 0.9}, {"t": 6.2, "kind": "reveal"}, {"t": 9.8, "kind": "ding"}]
+ }
+}
