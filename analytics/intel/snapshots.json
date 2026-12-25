@@ -2367,6 +2367,37 @@
       "reels_skip_rate": "measured"
      },
      "status": "done"
+    },
+    "1d": {
+     "at": "2026-12-25T07:37:50+00:00",
+     "age_h": 24.6,
+     "metrics": {
+      "views": 189,
+      "reach": 150,
+      "likes": 3,
+      "comments": 0,
+      "saved": 2,
+      "shares": 0,
+      "ig_reels_avg_watch_time": 7934,
+      "total_interactions": 5,
+      "ig_reels_video_view_total_time": 1174362,
+      "reposts": 0,
+      "reels_skip_rate": 51.4
+     },
+     "metric_status": {
+      "views": "measured",
+      "reach": "measured",
+      "likes": "measured",
+      "comments": "measured",
+      "saved": "measured",
+      "shares": "measured",
+      "ig_reels_avg_watch_time": "measured",
+      "total_interactions": "measured",
+      "ig_reels_video_view_total_time": "measured",
+      "reposts": "measured",
+      "reels_skip_rate": "measured"
+     },
+     "status": "done"
     }
    }
   },
@@ -2482,5 +2513,5 @@
    }
   }
  },
- "updated": "2026-12-25T06:34:24+00:00"
+ "updated": "2026-12-25T07:37:50+00:00"
 }
