@@ -134,6 +134,17 @@ def load(files):
                 v=v)
 
 
+def calm(q, knee, shine=(1.0, .82, .50)):
+    """Holds back reflections on the Reel's own things (object index 2) above `knee`: polished gold that turns towards the sun
+    shines in pale gold instead of burning out white, and the face on it stays readable."""
+    own = q["i"] > 1.5
+    g = q["g"][own]
+    b = np.maximum(g.max(-1, keepdims=True), 1e-6)
+    over = np.log1p(np.maximum(b / knee - 1, 0) * 2)
+    w = np.clip(over / 4, 0, .8)
+    q["g"][own] = np.where(b > knee, (g / b * (1 - w) + np.array(shine, np.float32) * w) * knee * (1 + .5 * over), g)
+
+
 # ---------------------------------------------------------------- borrowing from the neighbours
 
 @nb.njit(fastmath=True, cache=True)
