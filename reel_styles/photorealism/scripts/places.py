@@ -320,6 +320,23 @@ class Director(film.Director):
         for coll in [p.coll for p in self.places.values()] + ([extra] if extra else []):
             for o in coll.all_objects:
                 o.pass_index = 2                                     # develop.share: things that move by the Reel's story
+        self._work()
+
+    def _work(self):
+        """Adds to film.json how long each frame takes compared with the others, so that the render machines get equal
+        shares: where two places mix both are drawn, and some places are quicker than others ("work" in place.json)."""
+        runs = []
+        for f in range(1, self.frames + 1):
+            w = sum(self.places[self.shots[i].place].world3d.info.get("work", 1.0) for i in {self.owner[f], *self.mix.get(f, ())[:1]})
+            if runs and runs[-1][1] == w:
+                runs[-1][0] += 1
+            else:
+                runs.append([1, w])
+        p = pathlib.Path("film.json")                                # written by film.Director.finish just now
+        try:
+            p.write_text(json.dumps({**json.loads(p.read_text()), "work": runs}, indent=1))
+        except (OSError, ValueError):
+            pass
 
     def _apply(self, i):
         if self._state == i:

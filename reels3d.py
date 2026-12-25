@@ -24,6 +24,7 @@ Commands (run from the repo root):
 """
 import functools
 import http.server
+import itertools
 import json
 import os
 import pathlib
@@ -524,13 +525,18 @@ def render(scene, video, seed=None, blur=None):
 PREROLL = 15  # frames rendered and thrown away before each piece (Chromium keeps a little state between frames)
 
 
-def split(n, k, lead=1.0):
-    """[0, n) into k contiguous (start, end) pieces; the first is `lead` times the size of the others."""
+def split(n, k, lead=1.0, work=None):
+    """[0, n) into k contiguous (start, end) pieces; the first is `lead` times the size of the others.
+    work: how long each frame takes compared with the others (all the same if not given); every piece then gets
+    the same amount of work instead of the same number of frames."""
     k = max(1, min(k, n))
     w = [lead] + [1.0] * (k - 1)
     cuts = [0]
     for i in range(1, k):
         cuts.append(int(round(n * sum(w[:i]) / sum(w))))
+    if work:
+        done = [0.0, *itertools.accumulate(work)]
+        cuts = [min(range(n + 1), key=lambda f: abs(done[f] - done[n] * sum(w[:i]) / sum(w))) for i in range(k)]
     cuts.append(n)
     return [(a, b) for a, b in zip(cuts, cuts[1:]) if b > a]
 

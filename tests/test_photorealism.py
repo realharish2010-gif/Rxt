@@ -12,6 +12,7 @@ from unittest import mock
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 import ready_places
+import reels3d
 import reels_blender
 import styles
 
@@ -200,7 +201,27 @@ class TheMachines(unittest.TestCase):
     def test_time_for_a_part_fits_the_machine(self):
         text = (ROOT / ".github" / "workflows" / "render-part.yml").read_text()
         limit = int(text.split("timeout-minutes:")[1].split()[0])
-        self.assertGreater(limit, int(styles.load()[STYLE]["meta"]["part_minutes"]))
+        meta = styles.load()[STYLE]["meta"]
+        self.assertGreater(limit, int(meta["part_minutes"]))
+        self.assertGreater(int(meta["render_minutes"]), int(meta["part_minutes"]))
+
+    def test_machines_get_equal_shares_of_work(self):
+        work = [1.0] * 300 + [2.0] * 14 + [0.5] * 286           # the city, two places mixing, the mountains
+        parts = reels3d.split(600, 10, work=work)
+        self.assertEqual((parts[0][0], parts[-1][1]), (0, 600))
+        self.assertTrue(all(a[1] == b[0] for a, b in zip(parts, parts[1:])))
+        loads = [sum(work[a:b]) for a, b in parts]
+        self.assertLess(max(loads) - min(loads), 3)
+
+    def test_work_is_read_from_the_film_check(self):
+        with tempfile.TemporaryDirectory() as d:
+            f = pathlib.Path(d) / "film.json"
+            self.assertIsNone(reels_blender.frame_work(d, 5))    # no film check
+            f.write_text(json.dumps({"check": "PASS"}))
+            self.assertIsNone(reels_blender.frame_work(d, 5))    # another style: frames are shared out by number
+            f.write_text(json.dumps({"work": [[3, 1.0], [2, 0.5]]}))
+            self.assertEqual(reels_blender.frame_work(d, 5), [1, 1, 1, 0.5, 0.5])
+            self.assertIsNone(reels_blender.frame_work(d, 6))    # the Reel's length changed since
 
 
 if __name__ == "__main__":

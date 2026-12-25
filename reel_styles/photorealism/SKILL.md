@@ -4,7 +4,9 @@ title: Photorealism
 description: Use for an RXT Reel that should pass for real footage. It is filmed in ready-made places that were built once in extreme detail (Times Square on a rainy evening, a mountain trail above a huge forested valley), with the coin buddy in real gold, enamel and cotton. The only style with ready-made places; places are chosen, never built.
 engine: blender
 stills: together
-part_minutes: 95
+machines: 18
+part_minutes: 115
+render_minutes: 150
 ---
 
 # Photorealism
@@ -79,7 +81,7 @@ Filmed with the cinematography helper (`film.Director`; read its SKILL.md for sh
 Text stays between y = 0.12 and 0.62. Split lines longer than about 12 characters into stacked calls about 0.08 apart. At most 4 elements on screen, never over the buddy's face. The screens of Times Square are bright: check that every line reads there.
 
 ## How a frame is made, and what it costs
-Every raw frame is drawn at 1080x1920 with only a few light samples, and every point then borrows what its neighbours in time saw of the same spot; the shutter, depth of field, air, lens, film curve and grain follow. You don't set any of this. It costs about a minute a frame on 4 cores, so a 25 s Reel takes about an hour on 16 machines.
+Every raw frame is drawn at 1080x1920 with only a few light samples, and every point then borrows what its neighbours in time saw of the same spot; the shutter, depth of field, air, lens, film curve and grain follow. You don't set any of this. A frame takes about a minute on 4 cores in Times Square and half of that in the mountains; where two places blend, both are drawn. A 25 s Reel takes 40 to 65 minutes on 18 machines.
 - `python reels_blender.py run <folder> -- --plan` runs the film check alone in a few seconds; nothing is loaded. Get it to PASS before you draw anything.
 - `python reels_blender.py stills <folder> 1 60 200 330` draws quick half-size previews of all frames in one go (loading a place takes about 20 s, a preview 10 to 25 s). Previews have no motion blur and a little more noise than the finished frames.
 - `python reels_blender.py run <folder> -- --check 1,150,300 --out test` adds PASS/FAIL numbers for exposure and text.

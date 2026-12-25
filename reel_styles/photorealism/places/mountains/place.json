@@ -5,6 +5,7 @@
  "credit": "Mountain scenery: © swisstopo",
  "data": {"commit": "70c5b6d745d683787e2152c06afa6da589886990", "file": "mountains-1.bin", "sha256": "eda2f4bca72faae7dac5c9fdfdb776db359131787222b706d3a42ba72c8a40ba", "bytes": 468623392},
  "samples": [4, 4],
+ "work": 0.5,
  "transparent": true,
  "mirror_sky": 0.15, "own_glare": 0.6,
  "behind": [
