@@ -1,0 +1,228 @@
+"""The Photorealism style and its ready-made places (Harish, 2026-12-25). No Blender and no network needed."""
+import json
+import os
+import pathlib
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+from unittest import mock
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+import ready_places
+import reels3d
+import reels_blender
+import styles
+
+STYLE = "photorealism"
+DIR = ROOT / "reel_styles" / STYLE
+
+
+class TheStyle(unittest.TestCase):
+    def test_it_can_be_picked_and_is_used_only_then(self):
+        s = styles.load()[STYLE]
+        self.assertEqual((s["engine"], s["look_of"]), ("blender", None))
+        set_ = json.loads((ROOT / "reel_styles" / "styles.json").read_text())
+        self.assertNotEqual(set_.get("default"), STYLE)
+        self.assertNotIn(STYLE, set_.get("rotation", []))
+
+    def test_it_has_the_film_helpers_settings(self):
+        text = (ROOT / "reel_helpers" / "cinematography" / "scripts" / "film.py").read_text()
+        self.assertEqual(text.count('"photorealism":'), 3)   # flash, hook, personality
+
+    def test_the_example_is_a_valid_reel(self):
+        ex = DIR / "example"
+        self.assertEqual(reels_blender.text_check(ex), [])
+        scene = (ex / "scene.py").read_text()
+        self.assertIn(f"FRAMES = {reels_blender.frame_count(ex)} ", scene)
+        self.assertEqual(ready_places.named(ex / "scene.py", ready_places.catalog(STYLE)), ["times_square", "mountains"])
+
+    def test_previews_share_one_start(self):
+        with tempfile.TemporaryDirectory() as d:
+            d = pathlib.Path(d)
+            (d / "style.json").write_text(json.dumps({"style": STYLE}))
+            calls = []
+
+            def run(folder, args, **kw):
+                calls.append(args)
+                from PIL import Image
+                for f in str(args[1]).split(","):
+                    Image.new("RGB", (54, 96)).save(pathlib.Path(args[3]) / f"f_{int(f):04d}.png")
+            with mock.patch.object(reels_blender, "run_scene", run):
+                reels_blender.stills(d, [3, 40, 90])
+            self.assertEqual([c[:2] for c in calls], [["--frames", "3,40,90"]])
+
+
+class ThePlaces(unittest.TestCase):
+    def test_every_place_is_complete(self):
+        places = ready_places.catalog(STYLE)
+        self.assertEqual(sorted(places), ["mountains", "times_square"])
+        table = (DIR / "SKILL.md").read_text()
+        for pid, p in places.items():
+            d = p["data"]
+            self.assertRegex(d["sha256"], r"^[0-9a-f]{64}$")
+            self.assertRegex(d["commit"], r"^[0-9a-f]{40}$")
+            self.assertTrue(d["file"].startswith(pid) and d["bytes"] > 1e6)
+            for name, s in p["spots"].items():
+                self.assertIn(f"`{pid}/{name}`", table)
+                self.assertTrue("view" in s or "edge" in s, name)
+                lo, hi = s.get("view") or s["edge"]
+                self.assertTrue(lo < s["az"] < hi, name)
+                (x0, y0, z0), (x1, y1, z1) = s["cam"]
+                self.assertTrue(x0 < x1 and y0 < y1 and z0 < z1, name)
+                if "light" in s:
+                    self.assertIn(s["light"], p["lights"])
+
+    def test_no_place_data_in_git(self):
+        big = [f for f in DIR.rglob("*") if f.is_file() and (f.suffix in (".blend", ".bin", ".exr", ".npy") or f.stat().st_size > 12e6)]
+        self.assertEqual(big, [])
+
+    def test_only_named_places_are_fetched(self):
+        with tempfile.TemporaryDirectory() as d:
+            f = pathlib.Path(d) / "scene.py"
+            places = {"times_square": {}, "mountains": {}}
+            f.write_text('D.place("a", "times_square/crossing")\nx = "the mountains are far"\n')
+            self.assertEqual(ready_places.named(f, places), ["times_square"])
+            f.write_text('for n in ("trail", "firs"):\n    D.place(n, "mountains/" + n)\n')
+            self.assertEqual(ready_places.named(f, places), [])      # put together at run time: not visible, so ...
+            self.assertIn('"times_square/crossing"', (DIR / "SKILL.md").read_text())   # ... the guide shows it written out
+
+    def test_other_styles_need_nothing(self):
+        self.assertEqual(ready_places.for_scene("cinematic-real", DIR / "example" / "scene.py"), [])
+        self.assertEqual((ready_places.usable("coin-city"), ready_places.credits("coin-city", DIR / "example" / "scene.py")), ("", ""))
+
+    def test_the_source_is_named(self):
+        self.assertIn("swisstopo", ready_places.credits(STYLE, DIR / "example" / "scene.py"))
+
+
+@unittest.skipUnless(shutil.which("openssl") and shutil.which("git"), "openssl and git are needed")
+class LockAndFetch(unittest.TestCase):
+    """Locks a place, puts its parts into a commit of a stand-in for GitHub and fetches it from there."""
+
+    def git(self, *a):
+        return subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@t", "-C", str(self.repo), *a], check=True, capture_output=True, text=True).stdout.strip()
+
+    def setUp(self):
+        self.tmp = pathlib.Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, self.tmp, True)
+        data = self.tmp / "data"
+        (data / "day").mkdir(parents=True)
+        (data / "place.blend").write_bytes(os.urandom(200_000))
+        (data / "day" / "keys.json").write_text("{}")
+        self.repo = self.tmp / "github" / "me" / "reels.git"
+        self.repo.mkdir(parents=True)
+        self.data, self.info = data, {"title": "Test", "spots": {}}
+        env = {"MUSIC_KEY": "a test key", "RXT_PLACES": str(self.tmp / "home"), "GITHUB_REPOSITORY": "me/reels", "GIT_CONFIG_COUNT": "1",
+               "GIT_CONFIG_KEY_0": f"url.file://{self.tmp}/github/.insteadOf", "GIT_CONFIG_VALUE_0": "https://github.com/"}
+        for p in (mock.patch.dict(os.environ, env), mock.patch.object(ready_places, "PART", 60_000), mock.patch.object(ready_places.time, "sleep"),
+                  mock.patch.object(ready_places, "catalog", lambda style: {"cave": self.info})):
+            p.start()
+            self.addCleanup(p.stop)
+        self.git("init", "-q")
+        self.git("config", "uploadpack.allowAnySHA1InWant", "true")
+        self.info["data"] = ready_places.pack("any", "cave", data, "cave-1.bin", self.repo)
+        self.git("add", "-A")
+        self.git("commit", "-qm", "cave-1")
+        self.info["data"]["commit"] = self.git("rev-parse", "HEAD")
+
+    def test_round_trip(self):
+        self.assertEqual(sorted(f.name for f in self.repo.glob("cave*")), [f"cave-1.bin.0{i}" for i in range(4)])
+        self.assertNotIn((self.data / "place.blend").read_bytes()[:64], b"".join(f.read_bytes() for f in sorted(self.repo.glob("cave*"))))
+        self.assertFalse(ready_places.here("cave", self.info))
+        folder = ready_places.fetch("any", "cave")
+        for f in ("place.blend", "day/keys.json"):
+            self.assertEqual((folder / f).read_bytes(), (self.data / f).read_bytes())
+        self.assertEqual([p.name for p in folder.parent.iterdir() if p.name.startswith(".")], [])     # nothing left lying around
+        with mock.patch.object(ready_places, "_download", side_effect=AssertionError):
+            ready_places.fetch("any", "cave")                      # it stays on the machine
+        self.info["data"] = {**self.info["data"], "sha256": "0" * 64}
+        self.assertFalse(ready_places.here("cave", self.info))     # a newer version is fetched again
+        with self.assertRaisesRegex(RuntimeError, "not the file"):
+            ready_places.fetch("any", "cave")
+        self.assertTrue((folder / "place.blend").exists())         # and a broken download leaves the old one alone
+
+    def test_the_wrong_key_says_so(self):
+        with mock.patch.dict(os.environ, {"MUSIC_KEY": "another key"}):
+            with self.assertRaisesRegex(RuntimeError, "MUSIC_KEY"):
+                ready_places.fetch("any", "cave")
+        with mock.patch.dict(os.environ):
+            del os.environ["MUSIC_KEY"]
+            self.assertIn("MUSIC_KEY", ready_places.usable("any"))
+        self.assertEqual(ready_places.usable("any"), "")
+
+    def test_a_missing_part_or_commit_says_so(self):
+        self.git("rm", "-q", "cave-1.bin.01")
+        self.git("commit", "-qm", "broken")
+        self.info["data"]["commit"] = self.git("rev-parse", "HEAD")
+        self.assertIn("not complete", ready_places.usable("any"))
+        self.info["data"]["commit"] = "1" * 40
+        self.assertIn("could not download cave-1.bin", ready_places.usable("any"))
+
+
+    def test_publish_keeps_older_versions(self):
+        """What a person does to add a place: one command locks it, puts it on the data branch and names it in place.json."""
+        here = self.tmp / "repo"
+        (here / "reel_styles" / "any" / "places" / "cave").mkdir(parents=True)
+        place = here / "reel_styles" / "any" / "places" / "cave" / "place.json"
+        place.write_text('{\n "title": "Test",\n "data": {},\n "spots": {}\n}\n')
+        for a in (["init", "-q"], ["config", "user.name", "Someone"], ["config", "user.email", "s@example.com"],
+                  ["remote", "add", "origin", "https://github.com/me/reels.git"]):
+            subprocess.run(["git", "-C", str(here), *a], check=True, capture_output=True)
+        with mock.patch.object(ready_places, "ROOT", here), mock.patch.object(ready_places, "STYLES", here / "reel_styles"):
+            one = ready_places.publish("any", "cave", self.data, "cave-1.bin")
+            (self.data / "place.blend").write_bytes(b"the second version")
+            two = ready_places.publish("any", "cave", self.data, "cave-2.bin")
+        self.assertEqual(json.loads(place.read_text()), {"title": "Test", "data": two, "spots": {}})
+        self.assertEqual(self.git("log", "--format=%H", "places-data").split(), [two["commit"], one["commit"]])
+        self.assertEqual(self.git("ls-tree", "--name-only", "places-data").split(), ["cave-2.bin.00"])      # one place a commit
+        for data, size in ((two, 18), (one, 200_000)):
+            self.info["data"] = data
+            self.assertEqual((ready_places.fetch("any", "cave") / "place.blend").stat().st_size, size)
+
+
+class TheMachines(unittest.TestCase):
+    def test_the_key_never_meets_scene_code(self):
+        text = (ROOT / ".github" / "workflows" / "render-part.yml").read_text()
+        steps = text.split("\n      - ")[1:]
+        keyed = [s for s in steps if "MUSIC_KEY" in s]
+        self.assertEqual(len(keyed), 1)
+        self.assertIn("ready_places.py fetch", keyed[0])
+        self.assertNotIn("frames", keyed[0].split("run:")[1].split("\n")[0])
+        order = [i for i, s in enumerate(steps) if "ready_places.py fetch" in s or "reels_blender.py frames" in s]
+        self.assertIn("ready_places.py fetch", steps[order[0]])
+        self.assertIn("MUSIC_KEY", reels_blender.SECRET_ENV)     # and on the calendar run a scene never sees it either
+
+    def test_packages_are_pinned(self):
+        lines = (DIR / "scripts" / "requirements.txt").read_text().split()
+        self.assertTrue(lines and all("==" in x for x in lines))
+
+    def test_time_for_a_part_fits_the_machine(self):
+        text = (ROOT / ".github" / "workflows" / "render-part.yml").read_text()
+        limit = int(text.split("timeout-minutes:")[1].split()[0])
+        meta = styles.load()[STYLE]["meta"]
+        self.assertGreater(limit, int(meta["part_minutes"]))
+        self.assertGreater(int(meta["render_minutes"]), int(meta["part_minutes"]))
+
+    def test_machines_get_equal_shares_of_work(self):
+        work = [1.0] * 300 + [2.0] * 14 + [0.5] * 286           # the city, two places mixing, the mountains
+        parts = reels3d.split(600, 10, work=work)
+        self.assertEqual((parts[0][0], parts[-1][1]), (0, 600))
+        self.assertTrue(all(a[1] == b[0] for a, b in zip(parts, parts[1:])))
+        loads = [sum(work[a:b]) for a, b in parts]
+        self.assertLess(max(loads) - min(loads), 3)
+
+    def test_work_is_read_from_the_film_check(self):
+        with tempfile.TemporaryDirectory() as d:
+            f = pathlib.Path(d) / "film.json"
+            self.assertIsNone(reels_blender.frame_work(d, 5))    # no film check
+            f.write_text(json.dumps({"check": "PASS"}))
+            self.assertIsNone(reels_blender.frame_work(d, 5))    # another style: frames are shared out by number
+            f.write_text(json.dumps({"work": [[3, 1.0], [2, 0.5]]}))
+            self.assertEqual(reels_blender.frame_work(d, 5), [1, 1, 1, 0.5, 0.5])
+            self.assertIsNone(reels_blender.frame_work(d, 6))    # the Reel's length changed since
+
+
+if __name__ == "__main__":
+    unittest.main()

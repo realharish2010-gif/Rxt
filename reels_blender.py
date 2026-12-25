@@ -16,6 +16,8 @@ How a Reel is made when its style's engine is "blender":
 
 Blender runs as the `bpy` Python module (pip, Blender 5.3) in its own Python 3.13 environment,
 so every machine has exactly the same Blender. ensure_blender() sets it up when it's missing.
+A style may need more: Python packages (its scripts/requirements.txt) and ready-made places
+(its places/ folder, ready_places.py). equip() brings both, on every machine.
 
 Commands (from the repo root):
   python reels_blender.py stills <folder> [frame ...]        preview frames + stills/sheet.jpg
@@ -85,6 +87,36 @@ def ensure_blender():
     return str(py)
 
 
+def extra_packages(style, py):
+    """Installs the packages in a style's scripts/requirements.txt (lines of name==version) next to Blender,
+    when this machine does not have them yet."""
+    f = style["dir"] / "scripts" / "requirements.txt"
+    if not f.is_file():
+        return
+    want = [ln.split("#")[0].strip() for ln in f.read_text().splitlines()]
+    want = [w for w in want if w]
+    code = ("import sys, importlib.metadata as m\n"
+            "for w in sys.argv[1:]:\n"
+            "    n, v = w.split('==')\n"
+            "    assert m.version(n) == v\n")
+    if subprocess.run([py, "-c", code, *want], capture_output=True).returncode == 0:
+        return
+    t0 = time.time()
+    subprocess.run([py, "-m", "pip", "install", "-q", "--disable-pip-version-check", *want], check=True)
+    print(f"Extra packages for {style['name']} ready ({time.time() - t0:.0f}s)", flush=True)
+
+
+def equip(folder, py):
+    """What this Reel needs beyond Blender: its style's packages and the ready-made places its scene names."""
+    folder = pathlib.Path(folder)
+    if not (folder / "style.json").is_file():
+        return
+    import ready_places
+    style = style_of(folder)
+    extra_packages(style, py)
+    ready_places.for_scene(style["id"], folder / "scene.py")
+
+
 def style_of(folder):
     """The style a Reel's folder is made in (style.json, written before Claude starts)."""
     import styles
@@ -130,6 +162,7 @@ def run_scene(folder, args, timeout=None, quiet=False, final=False):
     final: these are frames of the finished video, so render.lock holds them to the style's quality."""
     folder = pathlib.Path(folder).resolve()
     py = ensure_blender()
+    equip(folder, py)
     cmd = [py, str(folder / "scene.py"), "--", *[str(a) for a in args]]
     p = subprocess.Popen(cmd, cwd=folder, env={**scene_env(folder), **({"RXT_FINAL": "1"} if final else {})}, stdout=subprocess.PIPE,
                          stderr=subprocess.STDOUT, text=True, bufsize=1)
@@ -192,10 +225,15 @@ def stills(folder, frames=None):
         print(f"(no usable timeline in meta.json yet: {e}; previewing as a 20 s Reel)")
     if not frames:
         frames = sorted({max(1, min(n, round(1 + (n - 1) * k / 5))) for k in range(6)})
-    for f in frames:
+    if style_of(folder)["meta"].get("stills") == "together":   # loading its place takes longer than a preview: one start for all
         t0 = time.time()
-        run_scene(folder, ["--start", f, "--end", f, "--out", out], quiet=True)
-        print(f"frame {f} (t={(f - 1) / FPS:.2f}s) rendered in {time.time() - t0:.0f}s: {out / f'f_{f:04d}.png'}", flush=True)
+        run_scene(folder, ["--frames", ",".join(map(str, frames)), "--out", out], quiet=True)
+        print(f"{len(frames)} frames rendered in {time.time() - t0:.0f}s: {out}/", flush=True)
+    else:
+        for f in frames:
+            t0 = time.time()
+            run_scene(folder, ["--start", f, "--end", f, "--out", out], quiet=True)
+            print(f"frame {f} (t={(f - 1) / FPS:.2f}s) rendered in {time.time() - t0:.0f}s: {out / f'f_{f:04d}.png'}", flush=True)
     files = [out / f"f_{f:04d}.png" for f in frames]
     missing = [p.name for p in files if not p.exists()]
     if missing:
@@ -280,14 +318,25 @@ def _settings():
         return {}
 
 
-def render_machines():
+def render_machines(style=None):
     """This machine + helpers. 16 by default: GitHub lets a public repo run 20 jobs at once."""
     import render_farm
     try:
-        n = int(os.environ.get("BLENDER_MACHINES") or _settings().get("blender_machines", 16))
+        n = int(os.environ.get("BLENDER_MACHINES") or (style or {}).get("machines") or _settings().get("blender_machines", 16))
     except Exception:
         n = 16
     return max(1, min(n, 18)) if render_farm.available() else 1
+
+
+def frame_work(folder, n):
+    """How long every frame takes compared with the others, if the style's engine says so (film.json "work": how many
+    frames, how long each, and so on). None for the other styles: their frames are shared out by number."""
+    try:
+        runs = json.loads((pathlib.Path(folder) / "film.json").read_text())["work"]
+        work = [float(w) for k, w in runs for _ in range(int(k))]
+    except (OSError, ValueError, KeyError, TypeError):
+        return None
+    return work if len(work) == n and min(work) > 0 else None
 
 
 def render(folder, video=None, seed=None):
@@ -306,8 +355,10 @@ def render(folder, video=None, seed=None):
     track = reels3d.soundtrack(info, seed, audio)
     cover_f = min(n - 1, int(round(info["cover"] * FPS)))
     tmp = pathlib.Path(tempfile.mkdtemp(prefix="blender-frames-"))
-    machines = render_machines() if n >= 120 else 1
-    parts = reels3d.split(n, machines, lead=1.15)  # this machine has Blender ready; helpers need ~3 min to set up
+    look = style_of(folder)["meta"]
+    machines = render_machines(look) if n >= 120 else 1
+    work = frame_work(folder, n)
+    parts = reels3d.split(n, machines, lead=1.05 if work else 1.15, work=work)  # this machine has Blender ready; helpers need ~3 min to set up
     jobs, errors = queue.Queue(), []
 
     def worker():  # this machine renders one stretch at a time (Blender already uses every core)
@@ -328,7 +379,7 @@ def render(folder, video=None, seed=None):
     try:
         if len(parts) > 1:
             import render_farm
-            mins = int(_settings().get("blender_part_minutes", 75))
+            mins = int(look.get("part_minutes") or _settings().get("blender_part_minutes", 75))
             farm = render_farm.Farm(folder / "scene.py", dict(enumerate(parts[1:], 1)), 1, 1, tmp,
                                     lambda k, a, b: jobs.put((a, b)), started_minutes=12, done_minutes=mins,
                                     engine="blender")
@@ -345,7 +396,7 @@ def render(folder, video=None, seed=None):
              "-af", reels3d.loudness_filter(audio), "-c:a", "aac", "-b:a", "192k", "-ar", "48000",
              "-movflags", "+faststart", "-shortest", str(video)],
             stdin=subprocess.PIPE, stderr=subprocess.PIPE)
-        limit = float(_settings().get("blender_render_minutes", 110)) * 60
+        limit = float(look.get("render_minutes") or _settings().get("blender_render_minutes", 110)) * 60
         for f in range(n):
             fp = tmp / f"{f:05d}.jpg"
             while not fp.exists():
@@ -419,7 +470,10 @@ def brief(chosen, history, remake=None, outdir=None):
         text += "\nEarlier Reels in this style (vary the setting, layout and camera): " + "; ".join(h["topic"] for h in others)
     places = recent_sets(looks, skip=outdir)
     if places:
-        text += ("\nPlaces used by the latest Reels in this style, newest first (never repeat the first 3; "
+        import ready_places
+        rule = ("choose other spots than the first 2 wherever the story allows" if ready_places.catalog(s["id"])
+                else "never repeat the first 3")
+        text += (f"\nPlaces used by the latest Reels in this style, newest first ({rule}; "
                  "put a one-line description of yours in meta.json as \"set\"): " + " | ".join(places))
     return text
 
@@ -522,6 +576,11 @@ Do not render the full video and do not change any file outside {rel}/."""
     if s.get("claude_effort"):
         cmd += ["--effort", s["claude_effort"]]
     ensure_blender()  # before the clock starts on Claude
+    import ready_places
+    missing = ready_places.usable(style["id"])
+    if missing:
+        print(f"::warning::the ready-made places of {style['name']} can't be used: {missing}; no Blender Reel")
+        return None
     t0 = time.time()
     env = {k: v for k, v in os.environ.items() if k not in ("GH_TOKEN", "GITHUB_TOKEN")}
     # a Blender preview takes minutes (about 30-60 s a frame), past Claude Code's usual 2-minute command limit
@@ -558,6 +617,10 @@ Do not render the full video and do not change any file outside {rel}/."""
         # the publish step matches captions on their first 150 characters: an identical start would
         # let it mistake the earlier post for this one
         meta["caption"] = "Same story, new look. " + meta["caption"].lstrip()
+        (outdir / "meta.json").write_text(json.dumps(meta, indent=2, ensure_ascii=False))
+    credit = ready_places.credits(style["id"], outdir / "scene.py")
+    if credit and credit not in meta["caption"]:   # a ready-made place whose data asks for its source to be named
+        meta["caption"] = meta["caption"].rstrip() + "\n\n" + credit
         (outdir / "meta.json").write_text(json.dumps(meta, indent=2, ensure_ascii=False))
     film = film_check(outdir)
     if film:

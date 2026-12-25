@@ -388,6 +388,9 @@ follow them on top of this.
   eye-level coverage, slow dolly-ins, motivated practical light in every place. Opener `reveal`
   (a glide past a real foreground object, focus pulling to the face); `defocus` and `blend`
   between places; one `smash` at most, inside a place.
+- **Photorealism**: a careful documentary operator in a real place: 24 to 36 mm, eye level, `dolly_in`, `truck` and slow
+  arcs, light handheld breathing. Its places are ready-made (its SKILL.md lists the spots): choose them, never build. Opener
+  `rush`; `blend` between places, one `whip` at most.
 - **Coin Noir**: slower and more deliberate, low angles and hard shadows, long lenses, a dutch tilt
   allowed once, `dip` through black or a slow `blend` between places. Opener `rise` (up out of the wet street or a
   shadow); re-hooks through light (a lamp clicking on, a silhouette on a wall) more than speed,

@@ -1,0 +1,26 @@
+{
+ "title": "Times Square, New York",
+ "about": "The crossing of Broadway and 7th Avenue on a rainy evening: real buildings from survey data, invented adverts that play on the screens, yellow cabs waiting at the light, a wet road that mirrors it all, and people who really walk.",
+ "prefix": "ts_",
+ "data": {"commit": "d8a6cbcbf555be8d120e2491d68cd1152cfc9d34", "file": "times_square-1.bin", "sha256": "c489ed411771cb81f52f671d84639e8de8ce64d4d4b729f6ffffd5f1618ff81f", "bytes": 479436832},
+ "samples": [4, 6],
+ "cycles": {"max_bounces": 7, "diffuse_bounces": 3, "glossy_bounces": 5, "transmission_bounces": 6, "transparent_max_bounces": 14, "volume_bounces": 1,
+            "use_light_tree": true, "sample_clamp_indirect": 6.0, "sample_clamp_direct": 0.0, "blur_glossy": 0.4, "caustics_reflective": true, "caustics_refractive": false},
+ "look": {"road": 0.22, "keep": 0.12, "ev": -0.05, "bloom": 0.025, "vignette": 0.2, "grain": 0.008, "scale": 0.555,
+          "mist": {"thick": 0.0011, "amb": 0.8}, "steam": {"pos": [5.0, 45.5, 2.95]}},
+ "dark_behind": [19, 90, 40, 0.3, 0.23, 0.17],
+ "behind": [
+  [-4.5, 12, 6.5, 7, 7, 1, 0.92, 0.8, 1.68],
+  [8, 10, 4.0, 3, 7, 1, 0.7, 0.55, 1.6],
+  [1, 14, 1.2, 24, 1.2, 1, 0.84, 0.6, 1.2],
+  [0, 15, 4.0, 26, 12, 1, 0.8, 0.55, 0.24]
+ ],
+ "spots": {
+  "crossing": {"about": "in the middle of the road, the whole canyon of screens behind", "mark": [0.2, 13.5], "az": 4, "view": [-34, 36], "cam": [[-4.5, 2.5, 0.25], [6.0, 13.0, 3.4]], "room": 3.0},
+  "west": {"about": "the same road looking left, at the tall screens on the west side", "mark": [-1.5, 14.0], "az": -24, "view": [-38, -8], "cam": [[-3.0, 3.5, 0.25], [7.0, 13.0, 3.4]], "room": 2.5},
+  "shops": {"about": "looking right, at the bright shop fronts and shoe screens", "mark": [3.5, 14.0], "az": 26, "view": [8, 40], "cam": [[-6.0, 3.5, 0.25], [4.0, 13.0, 3.4]], "room": 2.5},
+  "corner": {"about": "the corner of West 45th Street, close to the waiting crowd", "mark": [7.8, 19.0], "az": -14, "view": [-28, 6], "cam": [[4.0, 7.0, 0.25], [11.0, 18.0, 3.2]], "room": 1.5},
+  "island": {"about": "the traffic island under the Broadway street signs", "mark": [-10.5, 20.0], "az": -4, "view": [-18, 14], "cam": [[-14.0, 9.0, 0.25], [-6.5, 19.0, 3.2]], "room": 1.2},
+  "above": {"about": "high over the avenue, for a wide view down on the crossing", "mark": [0.2, 17.0], "az": 4, "view": [-20, 24], "cam": [[-5.0, 1.0, 2.0], [6.0, 15.0, 13.0]], "room": 3.0}
+ }
+}
