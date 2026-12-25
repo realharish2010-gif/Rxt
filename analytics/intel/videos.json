@@ -2036,21 +2036,9 @@
    },
    "seen": "video",
    "by": "gemini",
-   "notes": [
-    {
-     "category": "attention",
-     "what": "POV from inside a closed dishwasher looking out",
-     "effect": "creates instant curiosity about what is happening",
-     "at": 0.0
-    },
-    {
-     "category": "storytelling",
-     "what": "unexpected animal appears inside an appliance after water starts",
-     "effect": "delightful surprise payoff for the viewer",
-     "at": 7.0
-    }
-   ],
-   "patterns": []
+   "patterns": [
+    "open-on-an-unexplained-or-hidden-thing"
+   ]
   },
   {
    "id": "18101434274127905",
@@ -2081,26 +2069,6 @@
    },
    "seen": "video",
    "by": "gemini",
-   "notes": [
-    {
-     "category": "attention",
-     "what": "large cauldron with steaming food immediately fills the lower half of the frame",
-     "effect": "draws viewers in with a large feast",
-     "at": 0.0
-    },
-    {
-     "category": "storytelling",
-     "what": "building up a careful serving motion only to completely reverse it suddenly",
-     "effect": "creates an abrupt surprise twist",
-     "at": 11.5
-    },
-    {
-     "category": "editing",
-     "what": "uninterrupted static wide shot maintaining full view of the action",
-     "effect": "keeps focus on the comedic timing",
-     "at": 7.0
-    }
-   ],
    "patterns": []
   },
   {
@@ -2132,33 +2100,9 @@
    },
    "seen": "video",
    "by": "gemini",
-   "notes": [
-    {
-     "category": "attention",
-     "what": "presenter speaks directly to the camera with a confident, slightly informal tone",
-     "effect": "creates an immediate sense of personal connection and authority",
-     "at": 0.0
-    },
-    {
-     "category": "storytelling",
-     "what": "the video pivots from highlighting a problem to presenting a branded, reliable solution",
-     "effect": "builds trust in the service being offered",
-     "at": 10.0
-    },
-    {
-     "category": "editing",
-     "what": "a simple, static shot that is only interrupted by a clear, informative overlay",
-     "effect": "keeps the viewer focused solely on the presenter's message",
-     "at": 41.0
-    },
-    {
-     "category": "visual",
-     "what": "a minimalist, clean, graphic-driven final slide provides essential contact information",
-     "effect": "makes it easy for the viewer to take action",
-     "at": 110.0
-    }
-   ],
-   "patterns": []
+   "patterns": [
+    "opening-line-speaks-straight-to-you"
+   ]
   },
   {
    "id": "18156343498521891",
@@ -2189,21 +2133,9 @@
    },
    "seen": "video",
    "by": "gemini",
-   "notes": [
-    {
-     "category": "attention",
-     "what": "Quick sequence of establishing shots builds immediate character and scene context",
-     "effect": "Sets up the narrative context right away.",
-     "at": 0.0
-    },
-    {
-     "category": "editing",
-     "what": "Fast cuts on the beat during the football trick sequence match the music",
-     "effect": "Amplifies the energy and rhythm of the performance.",
-     "at": 11.0
-    }
-   ],
-   "patterns": []
+   "patterns": [
+    "action-and-cuts-locked-to-music"
+   ]
   },
   {
    "id": "18160912171518403",
@@ -2235,32 +2167,6 @@
    },
    "seen": "video",
    "by": "gemini",
-   "notes": [
-    {
-     "category": "attention",
-     "what": "bold text on screen highlights the humor immediately",
-     "effect": "grabs attention before the viewer understands the context",
-     "at": 0.0
-    },
-    {
-     "category": "editing",
-     "what": "rapid cutting between characters builds comedic tension",
-     "effect": "accelerates pacing and highlights awkward reactions",
-     "at": 4.0
-    },
-    {
-     "category": "storytelling",
-     "what": "starts with rejection and builds toward mutual interest",
-     "effect": "creates a satisfying narrative arc within seconds",
-     "at": 18.0
-    },
-    {
-     "category": "psychology",
-     "what": "humor derived from failed yet persistent flirting attempts",
-     "effect": "triggers amusement and empathy in viewers",
-     "at": 25.0
-    }
-   ],
    "patterns": []
   },
   {
@@ -2293,33 +2199,9 @@
    },
    "seen": "video",
    "by": "gemini",
-   "notes": [
-    {
-     "category": "attention",
-     "what": "Starts with direct singing into the camera in a dark room.",
-     "effect": "Instantly hooks viewer with emotional intensity.",
-     "at": 0.0
-    },
-    {
-     "category": "editing",
-     "what": "Single unbroken take for the entire performance.",
-     "effect": "Builds authentic sense of real-time connection.",
-     "at": null
-    },
-    {
-     "category": "visual",
-     "what": "Gradual widening of perspective revealing the wider home context.",
-     "effect": "Enhances emotional depth by showing cozy family life.",
-     "at": 41.0
-    },
-    {
-     "category": "format",
-     "what": "Musical performance combined with storytelling elements.",
-     "effect": "Engages viewers through emotional song delivery.",
-     "at": null
-    }
-   ],
-   "patterns": []
+   "patterns": [
+    "one-unbroken-take-carries-the-change"
+   ]
   },
   {
    "id": "18196244614404044",
@@ -2351,33 +2233,9 @@
    },
    "seen": "video",
    "by": "gemini",
-   "notes": [
-    {
-     "category": "attention",
-     "what": "opens with strong surprise reaction to a striking appearance",
-     "effect": "grabs attention instantly.",
-     "at": 0.0
-    },
-    {
-     "category": "editing",
-     "what": "rapid cuts between speaking and drawing hands",
-     "effect": "maintains visual momentum.",
-     "at": 17.6
-    },
-    {
-     "category": "storytelling",
-     "what": "gradually shifts from surface appearance to deep personal dreams",
-     "effect": "builds emotional depth.",
-     "at": 18.0
-    },
-    {
-     "category": "psychology",
-     "what": "humorous misunderstanding about tattoo pain",
-     "effect": "elicits warm laughter.",
-     "at": 1.0
-    }
-   ],
-   "patterns": []
+   "patterns": [
+    "drop-into-an-exchange-already-happening"
+   ]
   },
   {
    "id": "18051531323823771",
@@ -2399,21 +2257,9 @@
    "why": "The text overlay sets up a relatable curiosity gap about dating someone with a demanding career.",
    "seen": "cover",
    "by": "gemini",
-   "notes": [
-    {
-     "category": "attention",
-     "what": "A direct question printed on screen about a common curiosity.",
-     "effect": "Makes viewers stop to find the answer.",
-     "at": 0.0
-    },
-    {
-     "category": "format",
-     "what": "Extreme low angle selfie looking up at the subjects.",
-     "effect": "Creates a dynamic, casual, and slightly humorous perspective.",
-     "at": 0.0
-    }
-   ],
-   "patterns": []
+   "patterns": [
+    "open-with-a-bold-claim"
+   ]
   },
   {
    "id": "18129558349909904",
@@ -2445,21 +2291,9 @@
    },
    "seen": "video",
    "by": "gemini",
-   "notes": [
-    {
-     "category": "attention",
-     "what": "combining a gameplay obstacle course over lava with a spiritual recitation challenge",
-     "effect": "creates instant visual contrast and curiosity",
-     "at": 0.0
-    },
-    {
-     "category": "format",
-     "what": "overlaying a person's face reacting while playing a first-person mobile game filter",
-     "effect": "adds personal connection and interactivity to gameplay footage",
-     "at": 0.0
-    }
-   ],
-   "patterns": []
+   "patterns": [
+    "opening-pairs-things-that-don-t-belong"
+   ]
   },
   {
    "id": "18123966965473685",
@@ -2490,20 +2324,6 @@
    },
    "seen": "video",
    "by": "gemini",
-   "notes": [
-    {
-     "category": "attention",
-     "what": "a celebrity guest is featured prominently in the opening frame",
-     "effect": "draws fans of the internet personality immediately",
-     "at": 0.0
-    },
-    {
-     "category": "storytelling",
-     "what": "building tension through clothing reveal and iconic celebratory pose",
-     "effect": "increases engagement through pop culture references",
-     "at": 8.0
-    }
-   ],
    "patterns": []
   },
   {
@@ -2536,33 +2356,9 @@
    },
    "seen": "video",
    "by": "gemini",
-   "notes": [
-    {
-     "category": "attention",
-     "what": "a clear title and high contrast starting numbers grab viewer attention instantly",
-     "effect": "creates instant curiosity about rankings",
-     "at": 0.0
-    },
-    {
-     "category": "storytelling",
-     "what": "continual shifting of positions creates suspense and narrative tension",
-     "effect": "keeps viewers engaged to see the outcome",
-     "at": 25.0
-    },
-    {
-     "category": "editing",
-     "what": "smooth continuous animation of bars moving up and down with year counter",
-     "effect": "maintains high pace and visual engagement",
-     "at": 45.0
-    },
-    {
-     "category": "format",
-     "what": "bar chart race presenting statistical data over time dynamically",
-     "effect": "turns dry statistics into an engaging race",
-     "at": 10.0
-    }
-   ],
-   "patterns": []
+   "patterns": [
+    "data-race-animates-changing-ranks"
+   ]
   },
   {
    "id": "18143082406726259",
@@ -2594,20 +2390,6 @@
    },
    "seen": "video",
    "by": "gemini",
-   "notes": [
-    {
-     "category": "attention",
-     "what": "The presenter holds up a high-end smartphone box right at the beginning",
-     "effect": "Instantly signals the giveaway prize to viewers",
-     "at": 0.0
-    },
-    {
-     "category": "storytelling",
-     "what": "Numbered steps are listed clearly for entering the giveaway",
-     "effect": "Provides actionable instructions for engagement",
-     "at": 5.0
-    }
-   ],
    "patterns": []
   },
   {
@@ -2640,45 +2422,9 @@
    },
    "seen": "video",
    "by": "gemini",
-   "notes": [
-    {
-     "category": "attention",
-     "what": "Starts with a dramatic framing of a newspaper clipping about lottery winnings.",
-     "effect": "Piques curiosity about the lottery backstory instantly.",
-     "at": 0.0
-    },
-    {
-     "category": "storytelling",
-     "what": "Quick sequence of contrasting glamorous flashbacks with disastrous financial confessions.",
-     "effect": "Builds comedic tension and highlights the scale of the loss.",
-     "at": 17.5
-    },
-    {
-     "category": "editing",
-     "what": "Rapid-fire cuts synchronized with rhythmic upbeat music beats.",
-     "effect": "Maintains high energy and fast pacing throughout the trailer.",
-     "at": 15.5
-    },
-    {
-     "category": "visual",
-     "what": "Bright festival colors contrasting with dark comedic confrontation scenes.",
-     "effect": "Enhances the chaotic and vibrant mood of the narrative.",
-     "at": 16.0
-    },
-    {
-     "category": "psychology",
-     "what": "Humorous exaggeration of marital financial arguments and absurd reactions.",
-     "effect": "Elicits laughter and makes the characters instantly relatable.",
-     "at": 8.5
-    },
-    {
-     "category": "format",
-     "what": "Teaser trailer structure combining recap tone with brand new sequel footage.",
-     "effect": "Creates hype and announces the release date effectively.",
-     "at": 11.5
-    }
-   ],
-   "patterns": []
+   "patterns": [
+    "action-and-cuts-locked-to-music"
+   ]
   },
   {
    "id": "18013703502061450",
@@ -2710,33 +2456,11 @@
    },
    "seen": "video",
    "by": "gemini",
-   "notes": [
-    {
-     "category": "attention",
-     "what": "fast-paced stop-motion with bright colors and funny characters speaking directly to the viewer.",
-     "effect": "grabs attention instantly and prevents scrolling.",
-     "at": 0.0
-    },
-    {
-     "category": "storytelling",
-     "what": "escalating revelation from suspected theft to justified savings, then a twist showing hypocrisy.",
-     "effect": "creates surprise and comedic turn of events.",
-     "at": 9.0
-    },
-    {
-     "category": "editing",
-     "what": "quick cuts synchronized with music beats and rhythm of dialogue.",
-     "effect": "maintains high engagement and lively pacing.",
-     "at": 1.0
-    },
-    {
-     "category": "psychology",
-     "what": "domestic financial secrets and playful marital banter that couples recognize.",
-     "effect": "makes viewers smile and share with family members.",
-     "at": 16.0
-    }
-   ],
-   "patterns": []
+   "patterns": [
+    "opening-line-speaks-straight-to-you",
+    "action-and-cuts-locked-to-music",
+    "uncannily-specific-moment-viewers-recognise"
+   ]
   },
   {
    "id": "18120934466151321",
@@ -2768,33 +2492,10 @@
    },
    "seen": "video",
    "by": "gemini",
-   "notes": [
-    {
-     "category": "attention",
-     "what": "A giant clock rolls into frame with a character running alongside it",
-     "effect": "Creates instant visual curiosity and stops scrolling",
-     "at": 0.0
-    },
-    {
-     "category": "editing",
-     "what": "Sound effects synchronize perfectly with character taps and actions",
-     "effect": "Adds rhythm and comedic timing to the scene",
-     "at": 5.0
-    },
-    {
-     "category": "storytelling",
-     "what": "The illusion of wealth is contrasted with the shocking low balance reveal",
-     "effect": "Delivers a sudden plot twist and punchline",
-     "at": 12.0
-    },
-    {
-     "category": "format",
-     "what": "Financial advice delivered through animated sketch comedy",
-     "effect": "Makes a boring topic entertaining and easy to digest",
-     "at": null
-    }
-   ],
-   "patterns": []
+   "patterns": [
+    "action-and-cuts-locked-to-music",
+    "information-performed-by-characters"
+   ]
   },
   {
    "id": "18082291937765050",
@@ -2826,34 +2527,557 @@
    },
    "seen": "video",
    "by": "gemini",
-   "notes": [
-    {
-     "category": "attention",
-     "what": "Direct question on screen paired with lively animated character stops the scroll immediately",
-     "effect": "Instantly engages the viewer with a relatable dilemma",
-     "at": 0.0
-    },
-    {
-     "category": "storytelling",
-     "what": "Alternating between judgment stage and hidden camera creates suspense over the outcome",
-     "effect": "Builds curiosity about how the date will unfold",
-     "at": 2.6
-    },
-    {
-     "category": "editing",
-     "what": "Fast cuts every two seconds maintain high energy and prevent viewer drop-off",
-     "effect": "Keeps the viewer hooked with rapid pacing",
-     "at": 5.0
-    },
-    {
-     "category": "psychology",
-     "what": "Shifting moral judgements from green flag to red flag subverts expectations",
-     "effect": "Surprises the viewer and sparks debate",
-     "at": 10.0
-    }
-   ],
+   "patterns": [
+    "opening-line-speaks-straight-to-you",
+    "secret-work-intercut-with-unaware-subject",
+    "lead-viewer-to-judge-then-turn-it"
+   ]
+  },
+  {
+   "id": "17997800931096058",
+   "group": "hit",
+   "account": "gymshark",
+   "niche": "fitness and health",
+   "url": "https://www.instagram.com/reel/DhTXeTghpcs/",
+   "posted": "2026-12-23T19:22:28+00:00",
+   "watched_at": "2026-12-25T12:10:34+00:00",
+   "rel": 59.4,
+   "views": 1783974,
+   "subject": "gym equipment and healthy lifestyle montage",
+   "environment": "various modern gym spaces",
+   "look": "black and white, high contrast, moody lighting",
+   "camera": "fast paced cuts of close-up action shots",
+   "story": "rapid succession of workout equipment and gym atmosphere shots building momentum quickly.",
+   "ending": "final close up of weight racks with lingering on screen year text.",
+   "why": "fast rhythm and stylish black and white aesthetics create strong motivation and aesthetic appeal.",
+   "measured": {
+    "duration": 5.2,
+    "cuts": 4,
+    "shot_s": 1.03,
+    "first_cut": 1.33,
+    "motion": 11.46,
+    "opening_motion": 10.23,
+    "brightness": 26,
+    "colour": 22
+   },
+   "seen": "video",
+   "by": "gemini",
+   "patterns": [
+    "action-and-cuts-locked-to-music"
+   ]
+  },
+  {
+   "id": "18138038635776471",
+   "group": "hit",
+   "account": "duolingo",
+   "niche": "brands",
+   "url": "https://www.instagram.com/reel/DgasIDGBQ22/",
+   "posted": "2026-12-01T19:08:00+00:00",
+   "watched_at": "2026-12-25T12:10:34+00:00",
+   "rel": 6.44,
+   "views": 4375907,
+   "opening_words": "You are procrastinators",
+   "subject": "word origins explained via comedy and animation",
+   "environment": "an art gallery room with a wooden floor",
+   "look": "bright digital animation over live-action video backgrounds",
+   "camera": "medium shots with rapid cuts between characters",
+   "story": "character defines a word, parrot duolingo figure corrects with a fake etymology, then another fake definition is presented",
+   "ending": "a cartoon character sitting on a sandwich in the dark",
+   "why": "the rapid pacing, humorous fake facts, and recognizable animated characters create instant engagement",
+   "measured": {
+    "duration": 15.1,
+    "cuts": 11,
+    "shot_s": 1.26,
+    "first_cut": 2.08,
+    "motion": 0.95,
+    "opening_motion": 0.82,
+    "brightness": 49,
+    "colour": 35
+   },
+   "seen": "video",
+   "by": "gemini",
+   "patterns": [
+    "opening-line-speaks-straight-to-you"
+   ]
+  },
+  {
+   "id": "17973101709227090",
+   "group": "hit",
+   "account": "mrbeast",
+   "niche": "big spectacle",
+   "url": "https://www.instagram.com/reel/DgQ999Mi7Xm/",
+   "posted": "2026-11-28T00:29:49+00:00",
+   "watched_at": "2026-12-25T12:10:34+00:00",
+   "rel": 3.88,
+   "views": 20202806,
+   "opening_words": "Check this out, guys, I'm giving away 100 cars for free.",
+   "subject": "announcing a massive giveaway of 100 cars",
+   "environment": "large warehouse filled with 100 cars",
+   "look": "bright indoor lighting, colorful neon highlights",
+   "camera": "handheld selfie camera filming speaker closely",
+   "story": "Host announces a massive giveaway, shows the warehouse filled with cars, explains simple instructions and date, pans to show the cars.",
+   "ending": "host points to the camera repeating the time and date of the event.",
+   "why": "the sight of 100 cars inside a warehouse and the promise of free luxury items creates immediate curiosity and excitement.",
+   "measured": {
+    "duration": 27.6,
+    "cuts": 2,
+    "shot_s": 9.19,
+    "first_cut": 18.42,
+    "motion": 6.7,
+    "opening_motion": 9.68,
+    "brightness": 43,
+    "colour": 27
+   },
+   "seen": "video",
+   "by": "gemini",
+   "patterns": [
+    "opening-line-speaks-straight-to-you"
+   ]
+  },
+  {
+   "id": "18120730370094766",
+   "group": "hit",
+   "account": "unboxtherapy",
+   "niche": "technology",
+   "url": "https://www.instagram.com/reel/DgK8WeUBavK/",
+   "posted": "2026-11-25T16:23:17+00:00",
+   "watched_at": "2026-12-25T12:10:34+00:00",
+   "rel": 3.06,
+   "views": 594659,
+   "opening_words": "We're checking out the world's biggest color ePaper art frame",
+   "subject": "unboxing and demonstrating giant digital e-paper poster",
+   "environment": "futuristic neon-lit gallery room",
+   "look": "sleek minimalist presentation with vibrant purple and white lighting",
+   "camera": "steady shots combined with close-up product demonstrations",
+   "story": "A man unboxes a giant poster frame, showcases its paper-like e-ink display, demonstrates wireless control via app, and highlights various art pieces.",
+   "ending": "The user demonstrates uploading personal photos through the companion app to display on the digital poster.",
+   "why": "satisfying transitions and high-tech novelty of paper-like digital displays keep viewers engaged",
+   "measured": {
+    "duration": 90.0,
+    "cuts": 29,
+    "shot_s": 3.0,
+    "first_cut": 9.25,
+    "motion": 1.49,
+    "opening_motion": 0.4,
+    "brightness": 64,
+    "colour": 25
+   },
+   "seen": "video",
+   "by": "gemini",
    "patterns": []
+  },
+  {
+   "id": "18198202324404202",
+   "group": "hit",
+   "account": "ankurwarikoo",
+   "niche": "money",
+   "url": "https://www.instagram.com/reel/DhHqxNQKAPu/",
+   "posted": "2026-12-19T06:19:52+00:00",
+   "watched_at": "2026-12-25T12:10:34+00:00",
+   "rel": 3.01,
+   "views": 353764,
+   "opening_words": "3 rules",
+   "subject": "Couples travel rules and vacation planning tips",
+   "environment": "Living room with bookshelves in the background",
+   "look": "Natural indoor lighting with warm tones and illustrated overlays",
+   "camera": "Static smartphone camera shot facing two people talking",
+   "story": "Introduce first rule about solo or friend travel. Explain second rule about annual trips without kids. Reveal third rule about spending priorities.",
+   "ending": "Prompting viewers to share their own travel rules.",
+   "why": "Clear rules for couples combined with charming handwritten animations create curiosity and easy takeaways for travellers.",
+   "measured": {
+    "duration": 49.2,
+    "cuts": 2,
+    "shot_s": 16.39,
+    "first_cut": 20.83,
+    "motion": 1.77,
+    "opening_motion": 1.18,
+    "brightness": 47,
+    "colour": 29
+   },
+   "seen": "video",
+   "by": "gemini",
+   "patterns": [
+    "uncannily-specific-moment-viewers-recognise"
+   ]
+  },
+  {
+   "id": "18030997043699453",
+   "group": "hit",
+   "account": "ishowspeed",
+   "niche": "live and gaming",
+   "url": "https://www.instagram.com/reel/DgDdOyuSV1S/",
+   "posted": "2026-11-22T18:36:44+00:00",
+   "watched_at": "2026-12-25T12:10:34+00:00",
+   "rel": 2.37,
+   "views": 98372254,
+   "opening_words": "Let's see if I'm faster than Usain Bolt.",
+   "subject": "Racing Usain Bolt in a sprint",
+   "environment": "An outdoor running track",
+   "look": "Natural daylight, neutral colours, realistic sports documentary style",
+   "camera": "Handheld smartphone footage tracking runners closely",
+   "story": "The runner challenges Usain Bolt, runs the sprint, checks the timer, fails to beat the record, and reacts emotionally.",
+   "ending": "The runner poses, shows the final time, and asks viewers to subscribe.",
+   "why": "The bold claim to outrun a legendary athlete creates immediate curiosity about the outcome.",
+   "measured": {
+    "duration": 36.4,
+    "cuts": 9,
+    "shot_s": 3.64,
+    "first_cut": 2.42,
+    "motion": 3.73,
+    "opening_motion": 3.46,
+    "brightness": 60,
+    "colour": 29
+   },
+   "seen": "video",
+   "by": "gemini",
+   "patterns": [
+    "visible-count-leads-to-the-answer",
+    "trivial-act-staged-as-epic-drama"
+   ]
+  },
+  {
+   "id": "18019323542982353",
+   "group": "hit",
+   "account": "hydraulicpresschannel",
+   "niche": "satisfying",
+   "url": "https://www.instagram.com/reel/Df2T1xSBH5z/",
+   "posted": "2026-11-17T16:00:16+00:00",
+   "watched_at": "2026-12-25T12:10:34+00:00",
+   "rel": 2.18,
+   "views": 297394,
+   "opening_words": "Cutting compilation",
+   "subject": "hydraulic press cutting different items in half",
+   "environment": "industrial workshop with heavy machinery",
+   "look": "brightly lit, sharp close-up shots with vivid colours",
+   "camera": "static, centered close-up framing each object under the press",
+   "story": "a blade lowers onto stacked compact discs, then onto a stack of plates, and finally splits a bowling ball",
+   "ending": "the bowling ball splits cleanly in two halves and falls apart",
+   "why": "viewers stay for the satisfying and destructive action of the hydraulic press on various objects",
+   "measured": {
+    "duration": 16.0,
+    "cuts": 3,
+    "shot_s": 4.0,
+    "first_cut": 4.33,
+    "motion": 2.88,
+    "opening_motion": 4.63,
+    "brightness": 39,
+    "colour": 43
+   },
+   "seen": "video",
+   "by": "gemini",
+   "patterns": [
+    "action-and-cuts-locked-to-music",
+    "each-repeat-fails-or-reacts-differently"
+   ]
+  },
+  {
+   "id": "18149825131584682",
+   "group": "hit",
+   "account": "amauryguichon",
+   "niche": "food",
+   "url": "https://www.instagram.com/reel/DgFulPdO-G0/",
+   "posted": "2026-11-23T15:52:40+00:00",
+   "watched_at": "2026-12-25T12:10:34+00:00",
+   "rel": 2.15,
+   "views": 14806357,
+   "subject": "chef builds life size kitchen range out of chocolate",
+   "environment": "modern kitchen studio with wooden slat wall",
+   "look": "bright, clean, professional kitchen lighting with warm tones",
+   "camera": "static medium shots with close-ups of detailed handwork",
+   "story": "chef starts assembling small chocolate burner parts, builds exterior structure, layers chocolate panels, adds burners and knobs, finishes with baked bread.",
+   "ending": "chef holds baked bread next to the fully functional chocolate range.",
+   "why": "viewers are fascinated by the incredible scale and detail of constructing complex functional appliances entirely out of chocolate.",
+   "measured": {
+    "duration": 60.1,
+    "cuts": 43,
+    "shot_s": 1.37,
+    "first_cut": 0.42,
+    "motion": 6.5,
+    "opening_motion": 5.03,
+    "brightness": 53,
+    "colour": 23
+   },
+   "seen": "video",
+   "by": "gemini",
+   "patterns": [
+    "opening-pairs-things-that-don-t-belong",
+    "show-the-stages-from-raw-to-finished"
+   ]
+  },
+  {
+   "id": "18137766052702512",
+   "group": "ordinary",
+   "account": "gymshark",
+   "niche": "fitness and health",
+   "url": "https://www.instagram.com/reel/DhOFs6XBJYA/",
+   "posted": "2026-12-21T18:10:46+00:00",
+   "watched_at": "2026-12-25T12:10:34+00:00",
+   "rel": 0.67,
+   "views": 48541,
+   "opening_words": "Why never to judge a book by its cover",
+   "subject": "woman lifting heavy weight on pull-up bar",
+   "environment": "modern fitness gym with pull-up racks",
+   "look": "natural indoor lighting, dark and professional gym aesthetic",
+   "camera": "static vertical camera tracking people interacting",
+   "story": "Man doing heavy pullups, woman asks to join, man goes heavier, woman takes his belt, woman lifts easily, man reacts with shock and respect.",
+   "ending": "A handshake and mutual respect between the athletes.",
+   "why": "The contrast between expected strength and actual performance creates instant curiosity.",
+   "measured": {
+    "duration": 30.2,
+    "cuts": 19,
+    "shot_s": 1.51,
+    "first_cut": 1.67,
+    "motion": 1.16,
+    "opening_motion": 1.07,
+    "brightness": 31,
+    "colour": 16
+   },
+   "seen": "video",
+   "by": "gemini",
+   "patterns": []
+  },
+  {
+   "id": "18138488791741462",
+   "group": "ordinary",
+   "account": "duolingo",
+   "niche": "brands",
+   "url": "https://www.instagram.com/reel/DgQIjg3xQ-F/",
+   "posted": "2026-11-27T16:42:38+00:00",
+   "watched_at": "2026-12-25T12:10:34+00:00",
+   "rel": 0.78,
+   "views": 527029,
+   "subject": "Duolingo mascot is saved by a giant man",
+   "environment": "dark chess board with giant chess pieces",
+   "look": "2D animation, dynamic expressions, high-contrast emotional shifts",
+   "camera": "zooms, cuts synced to audio hits, sudden framing changes",
+   "story": "small mascot is cornered by giant chess pieces, cries for help, a huge man appears from above, captures it like a chess piece and poses triumphantly",
+   "ending": "the big man holds up the small mascot inside a chess piece capsule",
+   "why": "the dramatic emotional shift from pure terror to a bizarre rescue creates high engagement and surprise",
+   "measured": {
+    "duration": 11.7,
+    "cuts": 6,
+    "shot_s": 1.67,
+    "first_cut": 1.67,
+    "motion": 2.48,
+    "opening_motion": 0.46,
+    "brightness": 42,
+    "colour": 40
+   },
+   "seen": "video",
+   "by": "gemini",
+   "patterns": [
+    "action-and-cuts-locked-to-music",
+    "plain-look-snaps-to-spectacular"
+   ]
+  },
+  {
+   "id": "18492981400113775",
+   "group": "ordinary",
+   "account": "mrbeast",
+   "niche": "big spectacle",
+   "url": "https://www.instagram.com/reel/DhOQDH_uxvW/",
+   "posted": "2026-12-21T19:44:00+00:00",
+   "watched_at": "2026-12-25T12:10:34+00:00",
+   "rel": 0.69,
+   "views": 3601546,
+   "opening_words": "Guess the flag",
+   "subject": "guessing flags before giant balloons pop on heads",
+   "environment": "green park with trees in background",
+   "look": "bright daylight, casual clothing, simple outdoor setting",
+   "camera": "static medium shot, head-on view",
+   "story": "two people guess country flags shown on screen, if wrong, huge balloon above pops, dropping powder and water on their heads",
+   "ending": "one player gets soaked and startled by surprise popping balloons",
+   "why": "tension builds as viewers wonder who will guess wrong and get drenched next",
+   "measured": {
+    "duration": 53.7,
+    "cuts": 28,
+    "shot_s": 1.85,
+    "first_cut": 3.75,
+    "motion": 1.93,
+    "opening_motion": 2.04,
+    "brightness": 40,
+    "colour": 46
+   },
+   "seen": "video",
+   "by": "gemini",
+   "patterns": [
+    "coming-action-laid-out-from-start",
+    "each-step-escalates-the-last"
+   ]
+  },
+  {
+   "id": "18210560302373838",
+   "group": "ordinary",
+   "account": "unboxtherapy",
+   "niche": "technology",
+   "url": "https://www.instagram.com/reel/DgF53G5OTCp/",
+   "posted": "2026-11-23T17:23:40+00:00",
+   "watched_at": "2026-12-25T12:10:34+00:00",
+   "rel": 0.61,
+   "views": 117984,
+   "opening_words": "We have a brand new brand name in the pocket gimbal vlog camera space, Extra",
+   "subject": "product review of a camera",
+   "environment": "bright studio with purple lighting",
+   "look": "high key studio lighting with saturated purple accent lights",
+   "camera": "static studio tripod shot with insert shots and split screens",
+   "story": "speaker introduces new product, compares specs with popular alternative, shows side by side video tests, demonstrates features.",
+   "ending": "speaker reviews comparative test footage on laptop screen showing closeups of a statue",
+   "why": "viewer wants to know if the new camera is better than the popular alternative before buying",
+   "measured": {
+    "duration": 90.0,
+    "cuts": 27,
+    "shot_s": 3.21,
+    "first_cut": 0.92,
+    "motion": 2.03,
+    "opening_motion": 2.53,
+    "brightness": 63,
+    "colour": 19
+   },
+   "seen": "video",
+   "by": "gemini",
+   "patterns": [
+    "open-with-a-bold-claim"
+   ]
+  },
+  {
+   "id": "18656660122013677",
+   "group": "ordinary",
+   "account": "ankurwarikoo",
+   "niche": "money",
+   "url": "https://www.instagram.com/reel/DhR8I93KSWv/",
+   "posted": "2026-12-23T06:04:33+00:00",
+   "watched_at": "2026-12-25T12:10:34+00:00",
+   "rel": 1.0,
+   "views": 117606,
+   "opening_words": "A national appeal",
+   "subject": "a proposal to lie about gift prices",
+   "environment": "a fake newsroom with wood paneling and curtains",
+   "look": "grey and dark blue tones, vintage television broadcast style",
+   "camera": "steady medium shot, static framing behind a wooden desk",
+   "story": "a speaker proposes a mandatory discount rate for parents, illustrates a hilarious argument, and asks the audience for their rate",
+   "ending": "the speaker asks viewers for their preferred discount percentage",
+   "why": "relatable family dynamics and clever humor make viewers curious about the suggested solution",
+   "measured": {
+    "duration": 57.8,
+    "cuts": 2,
+    "shot_s": 19.28,
+    "first_cut": 0.17,
+    "motion": 0.62,
+    "opening_motion": 0.55,
+    "brightness": 22,
+    "colour": 31
+   },
+   "seen": "video",
+   "by": "gemini",
+   "patterns": [
+    "uncannily-specific-moment-viewers-recognise"
+   ]
+  },
+  {
+   "id": "18361950514264147",
+   "group": "ours",
+   "account": "ours",
+   "niche": "ours",
+   "url": "https://www.instagram.com/reel/DhXWh8-pMdV/",
+   "posted": "2026-12-25T08:30:41+00:00",
+   "watched_at": "2026-12-25T12:10:34+00:00",
+   "rel": null,
+   "views": null,
+   "opening_words": "Why is Dadi charging him rent?",
+   "subject": "why a young person needs emergency savings",
+   "environment": "submarine deck floating on the sea",
+   "look": "animated animal characters in a 3d rendered world",
+   "camera": "medium shots and close-ups tracking the characters",
+   "story": "a character is charged rent by an elder, spends money on food and repairs, but the saved rent covers emergencies at the end.",
+   "ending": "dadi charges a hug fee after giving back the savings.",
+   "why": "relatable money struggles combined with playful animated characters make viewers curious about financial management.",
+   "measured": {
+    "duration": 25.0,
+    "cuts": 12,
+    "shot_s": 1.92,
+    "first_cut": 1.42,
+    "motion": 2.16,
+    "opening_motion": 2.78,
+    "brightness": 33,
+    "colour": 54
+   },
+   "seen": "video",
+   "by": "gemini",
+   "patterns": [
+    "opening-line-speaks-straight-to-you",
+    "show-the-stages-from-raw-to-finished",
+    "uncannily-specific-moment-viewers-recognise",
+    "action-and-cuts-locked-to-music"
+   ]
+  },
+  {
+   "id": "17920896303502490",
+   "group": "ours",
+   "account": "ours",
+   "niche": "ours",
+   "url": "https://www.instagram.com/reel/DhVa7wJMIlB/",
+   "posted": "2026-12-24T14:30:31+00:00",
+   "watched_at": "2026-12-25T12:10:34+00:00",
+   "rel": null,
+   "views": null,
+   "opening_words": "₹12,000 each to swim One coin wastes ₹4,500",
+   "subject": "comparing monthly versus yearly swimming pool pass",
+   "environment": "swimming pool outdoors and indoor locker room",
+   "look": "bright 3D animated video game style with vivid colors",
+   "camera": "static frames shifting between wide shots and closeups",
+   "story": "two coin characters compare monthly and yearly pool passes, stop swimming after five months due to monsoon, realizing the monthly option was cheaper",
+   "ending": "gold coin under umbrella wins with sad silver coin standing nearby",
+   "why": "presents a relatable financial dilemma with cute animated characters and a clear mathematical twist",
+   "measured": {
+    "duration": 17.3,
+    "cuts": 4,
+    "shot_s": 3.47,
+    "first_cut": 3.42,
+    "motion": 2.76,
+    "opening_motion": 3.09,
+    "brightness": 47,
+    "colour": 35
+   },
+   "seen": "video",
+   "by": "gemini",
+   "patterns": [
+    "open-with-a-bold-claim"
+   ]
+  },
+  {
+   "id": "18242192779325969",
+   "group": "ours",
+   "account": "ours",
+   "niche": "ours",
+   "url": "https://www.instagram.com/reel/DhLLSO5AcbI/",
+   "posted": "2026-12-20T15:01:30+00:00",
+   "watched_at": "2026-12-25T12:10:34+00:00",
+   "rel": null,
+   "views": null,
+   "opening_words": "Never missed a card bill. Not once.",
+   "subject": "credit card debt minimum payment trap",
+   "environment": "bank counter and street animation",
+   "look": "3d cartoon animation, bright warm lighting",
+   "camera": "dynamic tracking shots, smooth character movement",
+   "story": "character pays minimum amount every month for a year, thinks they are debt free, discovers massive accumulated interest remaining.",
+   "ending": "gives financial advice to pay full bill and follows for health.",
+   "why": "relatable money mistake revealed through unexpected math, keeping viewers hooked to see how paying regularly leads to more debt.",
+   "measured": {
+    "duration": 24.0,
+    "cuts": 10,
+    "shot_s": 2.18,
+    "first_cut": 2.5,
+    "motion": 1.32,
+    "opening_motion": 5.24,
+    "brightness": 46,
+    "colour": 38
+   },
+   "seen": "video",
+   "by": "gemini",
+   "patterns": [
+    "open-with-a-bold-claim"
+   ]
   }
  ],
- "updated": "2026-12-24T13:43:10+00:00"
+ "updated": "2026-12-25T12:14:58+00:00"
 }

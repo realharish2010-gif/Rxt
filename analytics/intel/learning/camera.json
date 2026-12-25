@@ -354,6 +354,29 @@
     "static": 1,
     "dolly_out": 1
    }
+  },
+  "2026-12-25_103955": {
+   "style": "cinematic-real",
+   "choices": {
+    "cam_first_size": "opens on the body",
+    "cam_first_cut": "first cut after 2.6 s",
+    "cam_opener": "rise",
+    "cam_pace": "slow: a shot every 2.4 s or more",
+    "cam_move": "an even mix of moves",
+    "cam_angle": "a third to half from low, high or top",
+    "cam_cuts": "one or two hard hits (whip, push or smash)",
+    "cam_hits": "one or two",
+    "cam_hook": "softer than the style's normal"
+   },
+   "shots": 7,
+   "moves": {
+    "crane_up": 2,
+    "truck_right": 1,
+    "arc_left": 1,
+    "arc_right": 1,
+    "dolly_in": 1,
+    "dolly_out": 1
+   }
   }
  },
  "beliefs": {
@@ -1386,52 +1409,53 @@
  },
  "calls": [],
  "measured": 13,
- "updated": "2026-12-25T11:08:36+00:00",
+ "updated": "2026-12-25T12:08:07+00:00",
  "tried": {
   "cam_opener": {
    "snap": 4,
    "rush": 4,
    "reveal": 3,
    "orbit": 1,
-   "drop": 1
+   "drop": 1,
+   "rise": 1
   },
   "cam_first_size": {
    "opens wide on the place": 3,
-   "opens on the body": 14
+   "opens on the body": 15
   },
   "cam_first_cut": {
    "first cut at 1.6 to 2.6 s": 14,
    "first cut before 1.6 s": 1,
-   "first cut after 2.6 s": 2
+   "first cut after 2.6 s": 3
   },
   "cam_pace": {
    "steady: a shot every 1.8 to 2.4 s": 11,
-   "slow: a shot every 2.4 s or more": 3,
+   "slow: a shot every 2.4 s or more": 4,
    "fast: a shot every 1.8 s or less": 3
   },
   "cam_move": {
    "push-ins": 11,
-   "an even mix of moves": 5,
+   "an even mix of moves": 6,
    "crane and tilt moves": 1
   },
   "cam_angle": {
    "more than half from low, high or top": 6,
    "mostly eye level": 3,
-   "a third to half from low, high or top": 8
+   "a third to half from low, high or top": 9
   },
   "cam_cuts": {
    "soft cuts and blends only": 3,
    "three or more hard hits": 4,
-   "one or two hard hits (whip, push or smash)": 10
+   "one or two hard hits (whip, push or smash)": 11
   },
   "cam_hits": {
-   "one or two": 1,
+   "one or two": 2,
    "three or more": 1,
    "none": 1
   },
   "cam_hook": {
    "the style's normal": 2,
-   "softer than the style's normal": 1
+   "softer than the style's normal": 2
   }
  }
 }
