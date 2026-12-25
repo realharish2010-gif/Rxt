@@ -1600,5 +1600,33 @@
     "reel_format": "Yaaru jeyippa? (Who wins?): a pool race, Kaasu pays monthly, Velli pays the year",
     "slot": "evening",
     "post_time": "20:00"
+  },
+  {
+    "day": "2026-12-25",
+    "topic": "Survive the month in a submarine: Dadi charges weekly rent that turns into an emergency fund",
+    "template": "reel",
+    "content_type": "worked example with numbers",
+    "hook_style": null,
+    "topic_area": null,
+    "angle": "educational",
+    "format": "reel",
+    "hook": "Why is Dadi charging him rent?",
+    "reel_genre": "survive-the-month",
+    "genre_turn": "proven",
+    "reel_length": "long",
+    "hook_mark": 62.0,
+    "patterns": [
+      "opening-pairs-things-that-don-t-belong",
+      "trivial-act-staged-as-epic-drama"
+    ],
+    "spare": true,
+    "reel_visual_style": "inked-cutout",
+    "reel_style_by": "genre",
+    "reel_engine": "blender",
+    "reel_director": "claude",
+    "reel_format": "Survive the month challenge told as a family debate: is Dadi's rent unfair?",
+    "local_day": "2026-12-25",
+    "slot": "midday",
+    "post_time": "14:00"
   }
 ]

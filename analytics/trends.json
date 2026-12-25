@@ -8,230 +8,230 @@
     "hints": {
       "content_type": [
         "simple explainer",
-        "worked example with numbers",
-        "myth vs fact"
+        "quick rule of thumb"
       ],
       "hook_style": [
         "bold clear statement",
         "surprising but true fact",
-        "number or list"
+        "relatable everyday situation"
       ],
       "topic_area": [
         "money habits and mindset",
         "financial goals and planning",
-        "budgeting"
+        "debt"
       ]
     },
     "counts": {
       "content_type": {
-        "simple explainer": 21,
-        "worked example with numbers": 2,
-        "myth vs fact": 1
+        "simple explainer": 23,
+        "quick rule of thumb": 1
       },
       "hook_style": {
+        "surprising but true fact": 4,
         "bold clear statement": 15,
-        "surprising but true fact": 6,
-        "relatable everyday situation": 1,
-        "number or list": 2
+        "relatable everyday situation": 2,
+        "number or list": 2,
+        "direct question": 1
       },
       "topic_area": {
-        "money habits and mindset": 2,
-        "financial goals and planning": 1,
-        "budgeting": 1
+        "debt": 1,
+        "financial goals and planning": 2,
+        "money habits and mindset": 3
       }
     },
     "formats": {
-      "single image/video": 18,
-      "carousel": 11,
-      "reel": 18
+      "reel": 22,
+      "single image/video": 12,
+      "carousel": 7
     },
     "best_hours_ist": [
-      7,
       8,
-      9,
       13,
+      14,
       16,
       17,
+      18,
       19,
       20,
-      21
+      21,
+      22
     ],
     "notes": [
-      "Clear headline style framing unexpected news or inspection outcome",
-      "High-impact quote with impressive percentage statistic to grab attention",
-      "Direct news announcement highlighting key leadership transition event",
-      "Storytelling introduction showcasing personal journey and behind the scenes",
-      "Intriguing hook leading into surprising industry news and updates",
-      "Emotional human interest story featuring heroic public recognition",
-      "Milestone announcement expressing gratitude and customer appreciation",
-      "Seasonal occasion frame tied directly to a clear call to action"
+      "Descriptive news headline driving visual curiosity about an unexpected event",
+      "Urgent official announcement highlighting security actions and consumer impact",
+      "Stat-driven record-breaking achievement hook creating instant sports excitement",
+      "Sensory news headline establishing location and immediate event severity",
+      "Dramatic physical protest paired with huge monetary cost metric",
+      "Bold policy clarification opening followed by nuanced diplomatic context",
+      "Heroic return narrative capturing high tension and emotional payoff",
+      "Action-oriented leadership headline promising widespread financial relief for consumers"
     ],
     "examples": [
       {
-        "account": "economictimes",
-        "permalink": "https://www.instagram.com/p/DhMeNlAjaMZ/",
-        "rel": 6.51,
+        "account": "moneycontrolcom",
+        "permalink": "https://www.instagram.com/reel/DhWzFx0vxIa/",
+        "rel": 10.39,
+        "format": "REELS",
+        "first_line": "#WATCH | A winter playdate turned into an unexpected adventure for a group of Siberian tiger cubs at Luanchuan Bamboo Se",
+        "content_type": "simple explainer",
+        "hook_style": "surprising but true fact",
+        "topic_area": "other"
+      },
+      {
+        "account": "moneycontrolcom",
+        "permalink": "https://www.instagram.com/p/DhVpuOVNRHy/",
+        "rel": 8.51,
         "format": "FEED",
-        "first_line": "#LinkInBio | Food safety checks put Bengaluru outlets on the spot | Four food establishments were temporarily ordered to",
+        "first_line": "State-owned Bank of India on Thursday temporarily suspended several digital banking services as a precautionary security",
         "content_type": "simple explainer",
         "hook_style": "bold clear statement",
         "topic_area": "other"
       },
       {
         "account": "moneycontrolcom",
-        "permalink": "https://www.instagram.com/p/DhLPkSgs5DB/",
-        "rel": 6.12,
+        "permalink": "https://www.instagram.com/p/DhVicQpNpnw/",
+        "rel": 7.61,
         "format": "FEED",
-        "first_line": "#NewsAlert | 🚨“We have signed trade pacts with economies accounting for 45% of the world's economy in the last few days,",
+        "first_line": "Ishan Kishan has become the highest run-scorer in a calendar year in T20I cricket, moving past Mohammad Rizwan's tally o",
         "content_type": "simple explainer",
         "hook_style": "surprising but true fact",
         "topic_area": "other"
       },
       {
         "account": "economictimes",
-        "permalink": "https://www.instagram.com/p/DhLQMQ3DUad/",
-        "rel": 6.03,
+        "permalink": "https://www.instagram.com/p/DhVqdp-jVy7/",
+        "rel": 7.52,
         "format": "FEED",
-        "first_line": "#LinkInBio | India passes the BRICS chairship to China for 2027 | BRICS sees a new leader at its helm, with India on Sun",
+        "first_line": "[#LinkInBio] The ground shook in Himachal's Kangra on Thursday night | An earthquake of magnitude 4.8 struck Himachal Pr",
         "content_type": "simple explainer",
         "hook_style": "bold clear statement",
         "topic_area": "other"
+      },
+      {
+        "account": "economictimes",
+        "permalink": "https://www.instagram.com/reel/DhVahvayOQs/",
+        "rel": 6.79,
+        "format": "REELS",
+        "first_line": "#Bank of #Korea union members shave heads to #protest proposed relocation from #Seoul, at estimated cost of $750 million",
+        "content_type": "simple explainer",
+        "hook_style": "surprising but true fact",
+        "topic_area": "other"
+      },
+      {
+        "account": "economictimes",
+        "permalink": "https://www.instagram.com/p/DhVogZjDSfN/",
+        "rel": 6.36,
+        "format": "FEED",
+        "first_line": "[#LinkInBio] Students abroad can't be legally forced to send money home, but embassies will send gentle reminders | Exte",
+        "content_type": "simple explainer",
+        "hook_style": "surprising but true fact",
+        "topic_area": "other"
+      },
+      {
+        "account": "moneycontrolcom",
+        "permalink": "https://www.instagram.com/reel/DhVf7AmDF2D/",
+        "rel": 5.97,
+        "format": "REELS",
+        "first_line": "#Watch | Mumbai | Flydubai pilot Captain Smit Machchhar returns home nearly three months after foiling a mid-air cockpit",
+        "content_type": "simple explainer",
+        "hook_style": "bold clear statement",
+        "topic_area": "other"
+      },
+      {
+        "account": "economictimes",
+        "permalink": "https://www.instagram.com/p/DhVhXv4DfJe/",
+        "rel": 5.01,
+        "format": "FEED",
+        "first_line": "[#LinkInBio] Yogi Adityanath hits the settle-it-once button on UP's electricity bills | UP chief minister Yogi Adityanat",
+        "content_type": "simple explainer",
+        "hook_style": "bold clear statement",
+        "topic_area": "debt"
       },
       {
         "account": "zerodhaonline",
         "permalink": "https://www.instagram.com/p/DgPvTmOiN-x/",
-        "rel": 5.24,
+        "rel": 4.63,
         "format": "FEED",
         "first_line": "In the latest episode of The Back Office, we sit down with vishnus.jpg, one of the earliest members of Zerodha’s tech te",
         "content_type": "simple explainer",
         "hook_style": "relatable everyday situation",
-        "topic_area": "other"
-      },
-      {
-        "account": "economictimes",
-        "permalink": "https://www.instagram.com/p/DhMaFexDTIR/",
-        "rel": 5.04,
-        "format": "FEED",
-        "first_line": "#LinkInBio | AI agents took their own relationship status seriously | Artificial intelligence giant OpenAI announced sus",
-        "content_type": "simple explainer",
-        "hook_style": "surprising but true fact",
-        "topic_area": "other"
-      },
-      {
-        "account": "moneycontrolcom",
-        "permalink": "https://www.instagram.com/p/DhLKGFms5aO/",
-        "rel": 4.76,
-        "format": "FEED",
-        "first_line": "#INPICS | Indian pilot Captain Smit Machchhar, recovering from the Dubai plane incident, makes his first public visit to",
-        "content_type": "simple explainer",
-        "hook_style": "bold clear statement",
-        "topic_area": "other"
-      },
-      {
-        "account": "groww_official",
-        "permalink": "https://www.instagram.com/reel/DfpCn57RLCQ/",
-        "rel": 4.54,
-        "format": "REELS",
-        "first_line": "It has been a year since we became a publicly listed company.",
-        "content_type": "simple explainer",
-        "hook_style": "bold clear statement",
-        "topic_area": "money habits and mindset"
-      },
-      {
-        "account": "zerodhaonline",
-        "permalink": "https://www.instagram.com/p/DfZJINVOFTI/",
-        "rel": 4.53,
-        "format": "FEED",
-        "first_line": "This festive season, gift stocks, ETFs, or mutual funds to your loved ones.😀",
-        "content_type": "simple explainer",
-        "hook_style": "bold clear statement",
         "topic_area": "financial goals and planning"
       },
       {
         "account": "moneycontrolcom",
-        "permalink": "https://www.instagram.com/p/DhMWiMUlZ_n/",
+        "permalink": "https://www.instagram.com/reel/DhW2GprCL5i/",
+        "rel": 4.6,
+        "format": "REELS",
+        "first_line": "#WATCH | Former West Bengal Chief Minister Mamata Banerjee joined carol singers and artists in singing Christmas songs d",
+        "content_type": "simple explainer",
+        "hook_style": "bold clear statement",
+        "topic_area": "other"
+      },
+      {
+        "account": "labourlawadvisor",
+        "permalink": "https://www.instagram.com/reel/Dg7vhQ1tUvm/",
         "rel": 4.44,
-        "format": "FEED",
-        "first_line": "#TopQuotes | Prime Minister Narendra Modi addressed the BJP National Executive meeting on December 20, outlining the par",
+        "format": "REELS",
+        "first_line": "Dark Reality of Diagnostic Industry",
         "content_type": "simple explainer",
         "hook_style": "bold clear statement",
         "topic_area": "other"
       },
       {
         "account": "moneycontrolcom",
-        "permalink": "https://www.instagram.com/p/DhMigNalJW4/",
-        "rel": 4.35,
-        "format": "FEED",
-        "first_line": "Lok Sabha Leader of Opposition and Congress MP Rahul Gandhi criticised men who hold women responsible for violence infli",
+        "permalink": "https://www.instagram.com/reel/DhVNcuAmSvF/",
+        "rel": 4.25,
+        "format": "REELS",
+        "first_line": "#Watch | Kolkata | TMC chief and former West Bengal Chief Minister Mamata Banerjee attends a Christmas celebration in Ka",
         "content_type": "simple explainer",
         "hook_style": "bold clear statement",
-        "topic_area": "other"
-      },
-      {
-        "account": "zerodhaonline",
-        "permalink": "https://www.instagram.com/p/Dft61niksaP/",
-        "rel": 4.19,
-        "format": "FEED",
-        "first_line": "Not just on Children’s Day but all year round, across India, we’re helping children learn about money, build financial a",
-        "content_type": "simple explainer",
-        "hook_style": "bold clear statement",
-        "topic_area": "money habits and mindset"
-      },
-      {
-        "account": "economictimes",
-        "permalink": "https://www.instagram.com/p/DhLCMyYyT1C/",
-        "rel": 4.15,
-        "format": "FEED",
-        "first_line": "#LinkInBio | Central government employees could see a 10-20% salary hike under the 8th Pay Commission | The 8th Pay Comm",
-        "content_type": "worked example with numbers",
-        "hook_style": "surprising but true fact",
         "topic_area": "other"
       }
     ],
     "reels": [
       {
-        "account": "groww_official",
-        "permalink": "https://www.instagram.com/reel/DfpCn57RLCQ/",
-        "rel": 4.54
+        "account": "moneycontrolcom",
+        "permalink": "https://www.instagram.com/reel/DhWzFx0vxIa/",
+        "rel": 10.39
+      },
+      {
+        "account": "economictimes",
+        "permalink": "https://www.instagram.com/reel/DhVahvayOQs/",
+        "rel": 6.79
+      },
+      {
+        "account": "moneycontrolcom",
+        "permalink": "https://www.instagram.com/reel/DhVf7AmDF2D/",
+        "rel": 5.97
+      },
+      {
+        "account": "moneycontrolcom",
+        "permalink": "https://www.instagram.com/reel/DhW2GprCL5i/",
+        "rel": 4.6
       },
       {
         "account": "labourlawadvisor",
         "permalink": "https://www.instagram.com/reel/Dg7vhQ1tUvm/",
-        "rel": 3.8
+        "rel": 4.44
       },
       {
         "account": "moneycontrolcom",
-        "permalink": "https://www.instagram.com/reel/DhMduwLiRb_/",
-        "rel": 3.39
+        "permalink": "https://www.instagram.com/reel/DhVNcuAmSvF/",
+        "rel": 4.25
       },
       {
         "account": "labourlawadvisor",
         "permalink": "https://www.instagram.com/reel/DhIgFzAt53N/",
-        "rel": 3.15
+        "rel": 3.9
       },
       {
-        "account": "economictimes",
-        "permalink": "https://www.instagram.com/reel/DhMmXKCSHDS/",
-        "rel": 2.71
-      },
-      {
-        "account": "labourlawadvisor",
-        "permalink": "https://www.instagram.com/reel/DgK2jqfTzXQ/",
-        "rel": 2.7
-      },
-      {
-        "account": "zerodhaonline",
-        "permalink": "https://www.instagram.com/reel/Dfo_w_UoIn7/",
-        "rel": 2.61
-      },
-      {
-        "account": "labourlawadvisor",
-        "permalink": "https://www.instagram.com/reel/DgaZUKdTim8/",
-        "rel": 2.6
+        "account": "moneycontrolcom",
+        "permalink": "https://www.instagram.com/reel/DhVbOqFiYIL/",
+        "rel": 3.7
       }
     ],
-    "measured": 47,
-    "updated": "2026-12-21T06:44:43+00:00",
+    "measured": 41,
+    "updated": "2026-12-25T05:39:37+00:00",
     "looked_at": 150
   },
   "errors": [
@@ -264,5 +264,5 @@
     "sbi-raises-key-lending-rates-how-much-costlier-could-home-ca",
     "what-is-upi-lite-no-pin-needed-for-small-transactions-but-yo"
   ],
-  "patterns_tried": "2026-12-23T02:52:20+00:00"
+  "patterns_tried": "2026-12-25T05:38:49+00:00"
 }

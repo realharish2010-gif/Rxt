@@ -1143,5 +1143,37 @@
     },
     "measured_at": "2026-12-24T11:38:56+00:00",
     "age_days": 3.0
+  },
+  "18120934466151321": {
+    "media_id": "18120934466151321",
+    "posted_at": "2026-12-21T20:38:37+00:00",
+    "permalink": "https://www.instagram.com/reel/DhOWrAZSSlI/",
+    "caption": "Cash or UPI: which one makes YOU spend more? 👇\nMr. Fino ran in from 2006 and thought Arjun was rich: he never opens a wallet. Coffee, ₹180, tap. Auto home, ₹90, tap. On the 18th: ₹312 left in his account.\nA wallet gets thin and warns you. A phone never does. So look back at your taps every Sunday.\nFollow RXT for better financial health.\n#RXT #MoneyTips #UPI #PersonalFinance #FinancialHealth\n\nEducational content only. This is not personalised financial advice.",
+    "topic": "Tap payments hide how much you spend: a 2006 time traveller thinks a man who never opens a wallet must be rich",
+    "template": "reel",
+    "hook": "Fino ran in from 2006.",
+    "folder": "2026-12-21_175500",
+    "content_type": "worked example with numbers",
+    "angle": "educational",
+    "slot": "extra",
+    "post_time": "23:24",
+    "local_day": "2026-12-22",
+    "format": "reel",
+    "reel_genre": "time-traveller",
+    "reel_visual_style": "inked-cutout",
+    "reel_engine": "blender",
+    "reel_director": "claude",
+    "reel_format": "Time traveller, mini story with a twist",
+    "metrics": {
+      "reach": 137,
+      "saved": 0,
+      "shares": 0,
+      "likes": 5,
+      "comments": 0,
+      "views": 172,
+      "ig_reels_avg_watch_time": 6694
+    },
+    "measured_at": "2026-12-25T05:38:49+00:00",
+    "age_days": 3.1
   }
 }

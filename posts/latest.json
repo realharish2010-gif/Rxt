@@ -1,61 +1,54 @@
 {
-  "day": "2026-12-24",
-  "folder": "2026-12-24_113921",
-  "topic": "A pool's monthly fee against its yearly pass, when swimming stops with the monsoon",
+  "day": "2026-12-25",
+  "folder": "2026-12-23_173011",
+  "topic": "Survive the month in a submarine: Dadi charges weekly rent that turns into an emergency fund",
   "template": "reel",
   "content_type": "worked example with numbers",
   "hook_style": null,
   "topic_area": null,
   "angle": "educational",
   "format": "reel",
-  "hook": "One coin wastes \u20b94,500",
-  "local_day": "2026-12-24",
-  "reel_genre": "who-wins",
-  "reel_length": "own",
+  "hook": "Why is Dadi charging him rent?",
+  "reel_genre": "survive-the-month",
+  "genre_turn": "proven",
+  "reel_length": "long",
+  "hook_mark": 62.0,
   "patterns": [
-    "open-with-a-bold-claim",
-    "main-payoff-held-back-until-late"
+    "opening-pairs-things-that-don-t-belong",
+    "trivial-act-staged-as-epic-drama"
   ],
-  "reel_visual_style": "cinematic-real",
+  "spare": true,
+  "reel_visual_style": "inked-cutout",
   "reel_style_by": "genre",
   "reel_engine": "blender",
   "reel_director": "claude",
-  "reel_format": "Yaaru jeyippa? (Who wins?): a pool race, Kaasu pays monthly, Velli pays the year",
-  "slot": "evening",
-  "post_time": "20:00",
+  "reel_format": "Survive the month challenge told as a family debate: is Dadi's rent unfair?",
   "plan_reasons": {
-    "angle": "educational until there is data on the other types",
-    "content_type": "testing (least tried)",
-    "hook_style": "testing (least tried)",
-    "topic_area": "testing (least tried)",
-    "template": "testing (rotation)",
-    "format": "the day's plan gives the evening slot a Reel",
-    "style": "Cinematic Real \u00b7 Realistic (the style set for this genre)",
-    "idea": "Claude invents a new Reel in the genre 'Yaaru jeyippa? (Who wins?)' (the slot plan's genre for the evening slot)"
+    "format": "a spare Reel made on 2026-12-23, because this slot's own Reel could not be made",
+    "style": "Inked Cutout Diorama · Realistic (the style set for this genre)",
+    "idea": "Claude invents a new Reel in the genre 'Survive the month' (a proven genre's turn (7 in 10), the one used least recently)"
   },
-  "caption": "Team Kaasu or Team Velli? \ud83c\udfca\nSame pool: Kaasu paid \u20b91,500 a month and stopped after May, so \u20b91,500 \u00d7 5 = \u20b97,500.\nVelli paid \u20b912,000 for the year and swam the same 5 months: \u20b94,500 more, or \u20b92,400 a swimming month.\nThe yearly pass wins only past 8 months (\u20b91,500 \u00d7 8 = \u20b912,000). Example prices; refunds, extra fees and price changes are left out.\nFollow RXT for the next race.\n#RXT #YaaruJeyippa #MoneyTips #SpendingHabits\n\nEducational content only. This is not personalised financial advice.",
-  "cover_ms": 2300,
+  "caption": "Is Dadi unfair, or the only reason he made it? 🤔 And how many days would you last?\nSend this to the friend who is broke by week two.\nFollow RXT for better financial health\n#SurviveTheMonth #MoneyHabits #EmergencyFund #Budgeting #DadiKnows\n\nEducational content only. This is not personalised financial advice.",
+  "cover_ms": 1100,
   "render": {
-    "duration": 17.3,
-    "music": "Blessed (blessed, claude, from 1:20.8) + voice (6 lines)",
-    "cover_ms": 2300,
-    "seed": 301760238,
-    "events": 21,
+    "duration": 25.0,
+    "music": "Highlight Reel (highlight-reel, claude, from 0:14.8) + voice (12 lines)",
+    "cover_ms": 1100,
+    "seed": 740442620,
+    "events": 32,
     "engine": "blender",
-    "style": "cinematic-real",
+    "style": "inked-cutout",
     "director": "claude",
     "model": "sonnet"
   },
   "quality": {
     "director": "claude",
-    "format": "Yaaru jeyippa? (Who wins?): a pool race, Kaasu pays monthly, Velli pays the year",
+    "format": "Survive the month challenge told as a family debate: is Dadi's rent unfair?",
     "model": "sonnet"
   },
-  "run_id": "51576932177",
-  "posted": true,
-  "crossposts": {
-    "facebook": {
-      "id": "1206135938413811"
-    }
-  }
+  "run_id": "51394512739",
+  "posted": false,
+  "local_day": "2026-12-25",
+  "slot": "midday",
+  "post_time": "14:00"
 }

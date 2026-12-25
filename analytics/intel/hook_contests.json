@@ -628,7 +628,125 @@
      "mark": 14.0
     }
    ]
+  },
+  {
+   "at": "2026-12-25T05:40:07+00:00",
+   "genre": "red-flag-green-flag",
+   "lines": [
+    {
+     "line": "'Grout bhar denge.' The landlord kept ₹8,000.",
+     "trend": "grout-bhar-denge",
+     "story": "A landlord deducts ₹8,000 from a deposit for one tiny crack, and tenant Ayesha calmly produces her move-in photo showing the same crack.",
+     "ending": "Landlord: RED. Ayesha: GREEN. The crack: senior resident.",
+     "mark": 63.0
+    },
+    {
+     "line": "Where did all your money go, best man?",
+     "trend": "where-did-all-your-money-go",
+     "story": "Kabir taps through sherwani, gift, cab and dance teacher for his friend's wedding, and the verdict turns surprising when he admits he never told the groom he couldn't afford it.",
+     "ending": "RED: 'A real friend can hear \"I'll skip the sherwani.\"'",
+     "mark": 52.0
+    },
+    {
+     "line": "Where did all your money go, Miss Careful?",
+     "trend": "where-did-all-your-money-go",
+     "story": "Ritu, famous for checking every price, taps a card on rent, medicine for Nani, a small emergency fund and one absurdly fancy mango.",
+     "ending": "GREEN, mango included: 'Planned joy is still planned.'",
+     "mark": 48.0
+    },
+    {
+     "line": "'Grout bhar denge,' she said, seeing his bills.",
+     "trend": "grout-bhar-denge",
+     "story": "Pooja's partner Nikhil drops a pile of unopened bills, and her calm answer sounds like denial until she pulls out chai, a pen and two chairs to open them together.",
+     "ending": "GREEN: 'She can't fill the gap. She can sit in it.'",
+     "mark": 46.0
+    },
+    {
+     "line": "In this town, everyone hides their salary except me",
+     "trend": "in-this-town",
+     "story": "Tarun announces his salary to the barber, the milkman and a passing goat, while his quiet colleague Neha shares hers only with a teammate to check they are both paid fairly.",
+     "ending": "Neha: GREEN. Tarun: RED, because even the goat now wants a loan.",
+     "mark": 44.0
+    },
+    {
+     "line": "In this town, everyone lends Pappu money except me",
+     "trend": "in-this-town",
+     "story": "Neighbours call Farida heartless for refusing Pappu a fourth loan while he still owes three, until the verdict board reveals she offered to sit with him and list his dues instead.",
+     "ending": "Farida gets a huge GREEN: 'Said no to the cash, not to Pappu.'",
+     "mark": 41.0
+    },
+    {
+     "line": "Where did all your money go? She answered.",
+     "trend": "where-did-all-your-money-go",
+     "story": "Asked by her new business partner, chai stall owner Meena taps through milk, sugar, gas and a suspicious ₹50 a day that turns out to be her own wage, written down honestly.",
+     "ending": "GREEN: 'Even the boss goes in the book.'",
+     "mark": 38.0
+    },
+    {
+     "line": "'Grout bhar denge.' He borrowed ₹500. Again.",
+     "trend": "grout-bhar-denge",
+     "story": "Debu patches every forgotten loan with a calm promise and a dab of grout, so his friend Rafiq patches Debu's lunch request the exact same way.",
+     "ending": "Debu: RED. Rafiq: 'Lunch? Grout bhar denge.'",
+     "mark": 36.0
+    },
+    {
+     "line": "Where did all your money go, generous Vikram?",
+     "trend": "where-did-all-your-money-go",
+     "story": "Vikram taps through everyone's dinners, everyone's tickets and everyone's birthday cakes, then asks his friends to cover his own electricity bill.",
+     "ending": "RED: 'He treated the whole group. Now group treats him.'",
+     "mark": 34.0
+    },
+    {
+     "line": "In this town, everyone says 'my treat' except me",
+     "trend": "in-this-town",
+     "story": "At a chaat street where everyone fights to pay, Ketki quietly pays only her ₹60, and a giant scoreboard judges her against the loudest treater, Monty, who is paying with money he borrowed from her.",
+     "ending": "Ketki: GREEN. Monty's generosity: RED, and technically hers.",
+     "mark": 31.0
+    },
+    {
+     "line": "In this town, everyone claps for Boss except me",
+     "trend": "in-this-town",
+     "story": "The office cheers a boss who brings ₹300 of samosas on salary day, while Imran asks why salaries are twelve days late.",
+     "ending": "Boss: RED. 'Samosa is not a salary.'",
+     "mark": 29.0
+    },
+    {
+     "line": "In this town, everyone says yes except me",
+     "trend": "in-this-town",
+     "story": "Friends plan a ₹6,000 weekend trip and Sana says, 'I can't afford it this month,' earning gasps while the others quietly check their empty wallets.",
+     "ending": "GREEN: within a minute, five people whisper, 'Same.'",
+     "mark": 27.0
+    },
+    {
+     "line": "In this town, everyone forgets ₹20 except me",
+     "trend": "in-this-town",
+     "story": "Lalita chases friends for every ₹20 with a ledger and a loudspeaker, but the ledger shows she also writes down every ₹20 she owes and pays it first.",
+     "ending": "GREEN: 'Scary. But fair in both directions.'",
+     "mark": 25.0
+    },
+    {
+     "line": "'Grout bhar denge,' says the groom. Budget: cracked.",
+     "trend": "grout-bhar-denge",
+     "story": "Each time the wedding spending crosses the plan, calm mason-groom Harish trowels over it, until bride Mitali opens the list and asks which three things they can drop.",
+     "ending": "Mitali: GREEN. Harish: RED, now grouting the calculator.",
+     "mark": 23.0
+    },
+    {
+     "line": "'Grout bhar denge': Papa's plan for everything.",
+     "trend": "grout-bhar-denge",
+     "story": "Papa repairs the bucket, the chappal and the chair with grout to avoid spending, earning green flags until he reaches the leaking gas pipe and Mummy calls a proper mechanic.",
+     "ending": "Papa: RED. 'Save on chappals, never on safety.'",
+     "mark": 21.0
+    },
+    {
+     "line": "In this town, everyone buys new phones except me",
+     "trend": "in-this-town",
+     "story": "Jignesh proudly keeps a cracked phone and earns a green flag, until we see he borrows everyone else's for calls, photos and hotspot.",
+     "ending": "RED: 'Your savings are running on our battery.'",
+     "mark": 18.0
+    }
+   ]
   }
  ],
- "updated": "2026-12-24T04:09:27+00:00"
+ "updated": "2026-12-25T05:40:07+00:00"
 }
