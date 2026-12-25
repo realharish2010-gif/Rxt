@@ -27,7 +27,7 @@ from mathutils import Quaternion, Vector
 
 import develop as dev
 import film
-from buddy import Buddy
+from buddy import GOLD, Buddy
 
 HERE = pathlib.Path(__file__).resolve().parent.parent / "places"
 DATA = pathlib.Path(os.environ.get("RXT_PLACES") or pathlib.Path.home() / ".cache" / "rxt-places")
@@ -320,6 +320,10 @@ class Director(film.Director):
         for coll in [p.coll for p in self.places.values()] + ([extra] if extra else []):
             for o in coll.all_objects:
                 o.pass_index = 2                                     # develop.share: things that move by the Reel's story
+        coin = bpy.data.materials.get("film_coin_gold")              # those coins are of the buddy's satin gold
+        if coin:
+            b = coin.node_tree.nodes["Principled BSDF"]
+            b.inputs["Base Color"].default_value, b.inputs["Roughness"].default_value = (*GOLD, 1), .36
         self._work()
 
     def _work(self):

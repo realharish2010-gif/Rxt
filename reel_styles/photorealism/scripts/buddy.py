@@ -1,7 +1,7 @@
 """The RXT coin buddy (the mascot from the hand-made Reels), rebuilt for Blender: here as a thing you could touch.
 
 The same 16-sided coin, face and moods as everywhere, made of what it would be made of in the street: struck and handled
-gold that mirrors the place it stands in, a face of hard enamel set into the metal, limbs of black rubber, white cotton
+satin gold (Harish, 2026-12-25: not shiny), a face of hard enamel set into the metal, limbs of black rubber, white cotton
 gloves with a cuff and stitching, leather shoes with a rubber sole.
 Gold or silver (the rival). Optional red beanie, hex sunglasses, a held coin. Faces toward -Y.
 Do not restyle it: only pose, move, place and pick moods.
@@ -129,7 +129,8 @@ def _paint(mood, metal, blink):
     set_in = np.clip((np.abs(rgb - col).max(-1) - 6) / 30, 0, 1)          # 1 = enamel, 0 = bare gold
     yy, xx = np.mgrid[0:W, 0:W] / S
     rr = np.hypot(xx - 256, yy - 256)
-    set_in = np.where(rr > 217, 0, set_in)                                # the painted ring is struck metal, a step up
+    set_in = np.where(rr > 204, 0, set_in)                                # the painted ring is struck metal, and the edge is a step up
+    set_in = np.where(np.abs(rgb - np.array(lidc[:3])).max(-1) < 4, 0, set_in)                   # so are the eyelids
     ring = np.clip((rr - 219) / 3, 0, 1)
     flat = np.where((set_in > .5)[..., None], rgb, 255.0)
     height = np.clip(.5 + .5 * ring - .3 * set_in, 0, 1)
@@ -137,7 +138,7 @@ def _paint(mood, metal, blink):
 
 _FACE_DIR = os.path.join(tempfile.gettempdir(), "real_faces")
 
-GOLD, SILVER = (1.0, 0.66, 0.215), (0.90, 0.91, 0.93)
+GOLD, SILVER = (1.0, 0.64, 0.10), (0.90, 0.91, 0.93)
 
 
 def _new_mat(name):
@@ -226,11 +227,11 @@ def _face_mat(mood, metal, blink=False):
     tex.image, hgt.image = bpy.data.images.load(path + ".png"), bpy.data.images.load(path + "_h.png")
     tex.image.alpha_mode, hgt.image.colorspace_settings.name = "CHANNEL_PACKED", "Non-Color"
     relief = _bump(nt, hgt.outputs["Color"], .022, 1.0, _dome(nt))
-    gold = _handled_metal(nt, b, SILVER if metal == "silver" else GOLD, .14, .20, relief)
+    gold = _handled_metal(nt, b, SILVER if metal == "silver" else GOLD, .33, .42, relief)
     L(gold, b.inputs["Base Color"])
     e = nt.nodes.new("ShaderNodeBsdfPrincipled")                                       # hard enamel: glassy, a little uneven
     L(tex.outputs["Color"], e.inputs["Base Color"])
-    e.inputs["Roughness"].default_value, e.inputs["Coat Weight"].default_value, e.inputs["Coat Roughness"].default_value = .42, .8, .07
+    e.inputs["Roughness"].default_value, e.inputs["Coat Weight"].default_value, e.inputs["Coat Roughness"].default_value = .45, .35, .22
     L(_bump(nt, _noise(nt, 11.0, 2, _stretch(nt, (1, 1, 1))), .004, .4, relief), e.inputs["Coat Normal"])
     mix = nt.nodes.new("ShaderNodeMixShader")
     L(tex.outputs["Alpha"], mix.inputs[0])
@@ -259,7 +260,7 @@ def _rim_mat(silver):
         elif y is not None:
             L(y, q.inputs[1])
         ops.append(q)
-    L(_handled_metal(nt, b, SILVER if silver else GOLD, .16, .30, _bump(nt, ops[-1].outputs[0], .006, .55)), b.inputs["Base Color"])
+    L(_handled_metal(nt, b, SILVER if silver else GOLD, .29, .41, _bump(nt, ops[-1].outputs[0], .006, .55)), b.inputs["Base Color"])
     return m
 
 
