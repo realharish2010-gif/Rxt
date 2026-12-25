@@ -1,0 +1,65 @@
+{
+ "title": "alpine forest and frozen lake",
+ "about": "bright midday sun, crisp winter light, clear blue sky",
+ "kind": "Mountains & Hills",
+ "made": "2026-12-25",
+ "source": {
+  "photo": "lago_disola",
+  "from": "Poly Haven (CC0)",
+  "page": "https://polyhaven.com/a/lago_disola",
+  "by": ["Andreas Mischok"]
+ },
+ "photo": {
+  "eye": 2.2,
+  "near": 2.156,
+  "ground": [0.1974, 0.1762, 0.1382],
+  "lit": [0.34507, 0.2753, 0.20622],
+  "when": "midday",
+  "sun": {
+   "az": 35.9,
+   "el": 49.97,
+   "angle": 0.53,
+   "strength": 6.2101,
+   "colour": [1.0, 0.8198, 0.6838]
+  }
+ },
+ "data": {"commit": "91bfa3023fb2c7998e3d575c4ee69aa016214dd3", "file": "lago_disola-1.bin", "sha256": "668499067b069969de13d01a1d768a3c925e7b8b4ed83bdf7dc3e2dd0e9d33b9", "bytes": 43520032},
+ "samples": [8, 8],
+ "work": 0.3,
+ "transparent": true,
+ "own_glare": 0.3,
+ "behind": [
+  [-5, 12, 5.2, 6, 5, 1, 0.92, 0.8, 0.5],
+  [7.5, 11, 4.2, 4, 6, 1, 0.8, 0.64, 0.4],
+  [0, 14, 1.6, 26, 1.0, 1, 0.88, 0.7, 0.4],
+  [0, 15, 6.0, 28, 12, 1, 0.85, 0.65, 0.1]
+ ],
+ "cycles": {
+  "max_bounces": 6,
+  "diffuse_bounces": 3,
+  "glossy_bounces": 3,
+  "transmission_bounces": 4,
+  "transparent_max_bounces": 8,
+  "volume_bounces": 0,
+  "use_light_tree": false,
+  "sample_clamp_indirect": 6.0,
+  "sample_clamp_direct": 0.0,
+  "blur_glossy": 0.4,
+  "caustics_reflective": false,
+  "caustics_refractive": false
+ },
+ "look": {
+  "keep": 0.2,
+  "bloom": 0.03,
+  "vignette": 0.16,
+  "grain": 0.0075,
+  "scale": 0.555,
+  "ev": 0.24
+ },
+ "spots": {
+  "path": {"about": "rocky path with tall pine trees", "mark": [-2.291, -0.2], "az": -95, "view": [-113, -77], "cam": [[-0.75, -1.9, 0.3], [0.2, 1.4, 2.1]], "room": 0.7, "gold": [1.01, 0.87, 0.74]},
+  "ground": {"about": "rocky ground in front of dense forest", "mark": [-2.13, 1.491], "az": -55, "view": [-73, -37], "cam": [[-0.35, -1.9, 0.3], [0.35, 1.7, 2.1]], "room": 0.7, "gold": [1.15, 0.98, 0.83]},
+  "lake": {"about": "frozen lake with snowy mountain backdrop", "mark": [1.992, -1.15], "az": 120, "view": [102, 138], "cam": [[-0.75, -1.9, 0.3], [0.75, 1.4, 2.1]], "room": 0.7, "gold": [1.42, 1.34, 1.14]},
+  "shoreline": {"about": "icy shoreline and snowy mountain peak", "mark": [2.9, 0.0], "az": 90, "view": [72, 108], "cam": [[-0.75, -1.9, 0.3], [0.75, 2.0, 2.1]], "room": 0.7, "gold": [1.29, 1.17, 1.0]}
+ }
+}
