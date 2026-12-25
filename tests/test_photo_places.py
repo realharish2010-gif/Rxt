@@ -221,6 +221,30 @@ class Measuring(unittest.TestCase):
         self.assertAlmostEqual(float(np.nanmedian(x)), 112 + 300 * there[0] / there[1], delta=3)
         self.assertLess(red.mean(), 1.6 * 300 * .19 / there[1] / 225)                         # and no wider: nothing is smeared beside it
 
+    def test_everything_a_camera_can_see_stays_sharp(self):
+        import photoview
+        rng = np.random.default_rng(6)
+        im = cv2.resize(rng.random((128, 256, 3)).astype(np.float32), (4096, 2048), interpolation=cv2.INTER_CUBIC).clip(.02)
+        spots = {"a": {"az": 40, "view": [22, 58], "cam": [[-.75, -1.9, .3], [.75, 2.0, 2.1]]}}
+        info, seen = {"eye": self.EYE, "near": round(float(.98 / self.shape["inv"].max()), 5)}, {}
+        with tempfile.TemporaryDirectory() as d:
+            d = pathlib.Path(d)
+            pp.store(im.copy(), {"k": 1.0, "soft": im, "shape": self.shape, "block": info}, d)
+            for when in ("before", "after"):
+                v = photoview.View(d, info)
+                for n, (x, y, z, turn) in enumerate(((-.75, -1.9, .4, 18), (.75, -1.9, 2.0, -18), (.7, 1.9, .5, 18))):
+                    a, look = np.radians(40), np.radians(40 + turn)
+                    M = np.eye(4)
+                    M[:3, 0], M[:3, 1], M[:3, 2] = (np.cos(look), -np.sin(look), 0), (0, 0, 1), (-np.sin(look), -np.cos(look), 0)
+                    M[:3, 3] = (x * np.cos(a) + y * np.sin(a), y * np.cos(a) - x * np.sin(a), z)
+                    seen[when, n] = v.shot(mock.Mock(M=M, f=22 / 36 * 320, sh=0.), 320, 180, 1)[1]
+                if when == "before":
+                    size = (d / "photo.exr").stat().st_size
+                    pp.trim(d, {"photo": info, "spots": spots})
+                    self.assertLess((d / "photo.exr").stat().st_size, .8 * size)
+        for n in range(3):
+            self.assertLess(float(np.percentile(np.abs(seen["before", n] - seen["after", n]), 99.5)), .03, n)
+
     def test_a_photo_without_any_ground(self):
         e = pm.elevation(2048)[:, None]
         with self.assertRaises(pm.NoGround):                              # a well: walls all round, 1 m away

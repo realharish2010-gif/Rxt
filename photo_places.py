@@ -188,21 +188,50 @@ def store(photo, found, folder):
     photoview.pack(folder, found["shape"], found["block"]["near"])
 
 
-def trim(folder, spots, reach=42):
-    """Directions no spot looks in are blurred away: they need no detail, and the file gets a third smaller."""
+def in_sight(shape, spots, half=27, rows=256):
+    """1 for every direction of a photo that some camera of these spots may see, a small picture. A camera that steps back from the
+    tripod sees ground that lies behind it, so what counts is where things really are. half: degrees from a frame's middle to its side."""
+    import cv2
+    import numpy as np
+
+    import photo_measure as pm
+    g = shape["inv"].shape[0] // rows
+    e = pm.elevation(rows)[:, None]
+    a = (np.arange(2 * rows) + .5) / rows * np.pi - np.pi
+    seen = np.zeros((rows, 2 * rows), bool)
+    for far in (shape["inv"][g // 2::g, g // 2::g], shape["near"][g // 2::g, g // 2::g]):
+        level = np.cos(e) / np.maximum(far, 1e-4)
+        for s in spots.values():
+            az, turn = math.radians(s["az"]), s["view"][1] - s["az"]
+            side, ahead = level * np.sin(a - az), level * np.cos(a - az)
+            (x0, y0, _), (x1, y1, _) = s["cam"]
+            for x in (x0, x1):
+                for y in (y0, (y0 + y1) / 2, y1):
+                    seen |= (np.abs(np.degrees(np.arctan2(side - x, ahead - y))) < half + turn) & (far > 0)
+    wide = np.concatenate([seen[:, -8:], seen, seen[:, :8]], 1).astype(np.float32)
+    return cv2.GaussianBlur(cv2.dilate(wide, np.ones((9, 9), np.uint8)), (0, 0), 1.2)[:, 8:-8]
+
+
+def trim(folder, place):
+    """Directions no camera can look in are blurred away: they need no detail, and the file gets smaller."""
     import cv2
     import numpy as np
     import OpenEXR
+
+    import photo_measure  # noqa: F401 (finds photoview)
+    import photoview
     path = pathlib.Path(folder) / "photo.exr"
-    im = np.asarray(OpenEXR.File(str(path)).channels()["RGB"].pixels, np.float32)
-    w = im.shape[1]
-    az = (np.arange(w) + .5) / w * 360 - 180
-    away = np.min([np.abs((az - s["az"] + 180) % 360 - 180) for s in spots.values()], 0)
-    keep = np.clip((reach + 4 - away) / 4, 0, 1).astype(np.float32)[None, :, None]
-    if keep.min() > 0:
+    keep = in_sight(photoview.unpack(folder, place["photo"]["near"]), place["spots"])
+    if keep.min() > .5:
         return
-    small = cv2.GaussianBlur(cv2.resize(im, (w // 32, im.shape[0] // 32), interpolation=cv2.INTER_AREA), (0, 0), 2)
-    _exr(path, im * keep + cv2.resize(small, (w, im.shape[0]), interpolation=cv2.INTER_LINEAR) * (1 - keep), 200)
+    im = np.asarray(OpenEXR.File(str(path)).channels()["RGB"].pixels, np.float32)
+    h, w = im.shape[:2]
+    small = cv2.GaussianBlur(cv2.resize(im, (w // 32, h // 32), interpolation=cv2.INTER_AREA), (0, 0), 2)
+    big = lambda x: cv2.resize(np.concatenate([x[:, -1:], x, x[:, :1]], 1), None, fx=w // x.shape[1], fy=h // x.shape[0], interpolation=cv2.INTER_LINEAR)[:, w // x.shape[1]:-(w // x.shape[1])]
+    share = big(keep)[..., None]
+    im *= share
+    im += big(small) * (1 - share)
+    _exr(path, im, 200)
 
 
 def card(photo, info, block, views):
@@ -448,7 +477,7 @@ def make(photo, info, work, judge=ask, say=print):
         place["spots"] = {n: {**place["spots"][s], "about": good[s]} for n, s in zip(_names([good[s] for s in keep]), keep)}
         if sum(said["spots"][s].get("soft") is True for s in keep) * 2 > len(keep):
             place["photo"]["sink"] = SINK                                 # it is one ground all around
-        trim(data, place["spots"])
+        trim(data, place)
         save(pid, place)
         _sheet([shots[s] for s in keep], PLACES / pid / "spots.jpg")
         say(f"{place['title']}: {len(keep)} spots, judged by {who}, {time.time() - t:.0f} s")
