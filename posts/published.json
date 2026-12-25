@@ -413,5 +413,33 @@
         "id": "3717298875111322"
       }
     }
+  },
+  {
+    "day": "2026-12-25",
+    "folder": "2026-12-25_103955",
+    "topic": "A fixed \u20b95,000 a month against saving one rupee more every day for a year",
+    "template": "reel",
+    "hook": "Same \u20b930,000 salary",
+    "content_type": "worked example with numbers",
+    "angle": "educational",
+    "slot": "evening",
+    "post_time": "19:00",
+    "local_day": "2026-12-25",
+    "format": "reel",
+    "reel_length": "own",
+    "patterns": [
+      "open-on-an-unexplained-or-hidden-thing",
+      "show-the-stages-from-raw-to-finished"
+    ],
+    "reel_genre": "who-wins",
+    "reel_visual_style": "cinematic-real",
+    "reel_style_by": "genre",
+    "reel_engine": "blender",
+    "reel_director": "claude",
+    "reel_format": "Yaaru jeyippa? (Who wins?): a gullak race across a potter's year",
+    "media_id": "18117185186281353",
+    "forced": false,
+    "run_id": "51771686080",
+    "at": "2026-12-25T13:30:38+00:00"
   }
 ]

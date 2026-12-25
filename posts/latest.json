@@ -1,14 +1,14 @@
 {
   "day": "2026-12-25",
   "folder": "2026-12-25_103955",
-  "topic": "A fixed ₹5,000 a month against saving one rupee more every day for a year",
+  "topic": "A fixed \u20b95,000 a month against saving one rupee more every day for a year",
   "template": "reel",
   "content_type": "worked example with numbers",
   "hook_style": null,
   "topic_area": null,
   "angle": "educational",
   "format": "reel",
-  "hook": "Same ₹30,000 salary",
+  "hook": "Same \u20b930,000 salary",
   "local_day": "2026-12-25",
   "reel_genre": "who-wins",
   "reel_length": "own",
@@ -31,10 +31,10 @@
     "promo_angle": "testing (least tried)",
     "template": "testing (rotation)",
     "format": "the day's plan gives the evening slot a Reel",
-    "style": "Cinematic Real · Realistic (the style set for this genre)",
+    "style": "Cinematic Real \u00b7 Realistic (the style set for this genre)",
     "idea": "Claude invents a new Reel in the genre 'Yaaru jeyippa? (Who wins?)' (the slot plan's genre for the evening slot)"
   },
-  "caption": "Team Kaasu or Team Velli? 🪙\nSame ₹30,000 salary. Velli put ₹5,000 a month in a gullak: ₹60,000 in the year.\nKaasu put ₹1 on day 1, ₹2 on day 2, up to ₹365 on day 365: ₹66,795, so ₹6,795 more.\nThe catch: Kaasu's December alone takes ₹10,850. Plain saving, no interest.\nSave this before you pick your January plan. Follow RXT for the next race.\n#RXT #YaaruJeyippa #SavingMoney #SavingsChallenge\n\nEducational content only. This is not personalised financial advice.",
+  "caption": "Team Kaasu or Team Velli? \ud83e\ude99\nSame \u20b930,000 salary. Velli put \u20b95,000 a month in a gullak: \u20b960,000 in the year.\nKaasu put \u20b91 on day 1, \u20b92 on day 2, up to \u20b9365 on day 365: \u20b966,795, so \u20b96,795 more.\nThe catch: Kaasu's December alone takes \u20b910,850. Plain saving, no interest.\nSave this before you pick your January plan. Follow RXT for the next race.\n#RXT #YaaruJeyippa #SavingMoney #SavingsChallenge\n\nEducational content only. This is not personalised financial advice.",
   "cover_ms": 1700,
   "render": {
     "duration": 17.8,
@@ -53,5 +53,5 @@
     "model": "sonnet"
   },
   "run_id": "51771686080",
-  "posted": false
+  "posted": true
 }
