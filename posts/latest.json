@@ -25,10 +25,10 @@
   "reel_format": "Survive the month challenge told as a family debate: is Dadi's rent unfair?",
   "plan_reasons": {
     "format": "a spare Reel made on 2026-12-23, because this slot's own Reel could not be made",
-    "style": "Inked Cutout Diorama · Realistic (the style set for this genre)",
+    "style": "Inked Cutout Diorama \u00b7 Realistic (the style set for this genre)",
     "idea": "Claude invents a new Reel in the genre 'Survive the month' (a proven genre's turn (7 in 10), the one used least recently)"
   },
-  "caption": "Is Dadi unfair, or the only reason he made it? 🤔 And how many days would you last?\nSend this to the friend who is broke by week two.\nFollow RXT for better financial health\n#SurviveTheMonth #MoneyHabits #EmergencyFund #Budgeting #DadiKnows\n\nEducational content only. This is not personalised financial advice.",
+  "caption": "Is Dadi unfair, or the only reason he made it? \ud83e\udd14 And how many days would you last?\nSend this to the friend who is broke by week two.\nFollow RXT for better financial health\n#SurviveTheMonth #MoneyHabits #EmergencyFund #Budgeting #DadiKnows\n\nEducational content only. This is not personalised financial advice.",
   "cover_ms": 1100,
   "render": {
     "duration": 25.0,
@@ -47,7 +47,7 @@
     "model": "sonnet"
   },
   "run_id": "51394512739",
-  "posted": false,
+  "posted": true,
   "local_day": "2026-12-25",
   "slot": "midday",
   "post_time": "14:00"

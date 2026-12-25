@@ -377,5 +377,36 @@
         "id": "1206135938413811"
       }
     }
+  },
+  {
+    "day": "2026-12-25",
+    "folder": "2026-12-23_173011",
+    "topic": "Survive the month in a submarine: Dadi charges weekly rent that turns into an emergency fund",
+    "template": "reel",
+    "hook": "Why is Dadi charging him rent?",
+    "content_type": "worked example with numbers",
+    "angle": "educational",
+    "slot": "midday",
+    "post_time": "14:00",
+    "local_day": "2026-12-25",
+    "format": "reel",
+    "genre_turn": "proven",
+    "reel_length": "long",
+    "hook_mark": 62.0,
+    "patterns": [
+      "opening-pairs-things-that-don-t-belong",
+      "trivial-act-staged-as-epic-drama"
+    ],
+    "spare": true,
+    "reel_genre": "survive-the-month",
+    "reel_visual_style": "inked-cutout",
+    "reel_style_by": "genre",
+    "reel_engine": "blender",
+    "reel_director": "claude",
+    "reel_format": "Survive the month challenge told as a family debate: is Dadi's rent unfair?",
+    "media_id": "18361950514264147",
+    "forced": false,
+    "run_id": "51394512739",
+    "at": "2026-12-25T08:30:47+00:00"
   }
 ]
