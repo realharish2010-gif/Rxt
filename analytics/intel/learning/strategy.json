@@ -13,8 +13,8 @@
      "n": 9,
      "confidence": "medium",
      "range80": [
-      1.12,
-      2.31
+      1.13,
+      2.3
      ],
      "posts": [
       "18119915555101374",
@@ -130,10 +130,10 @@
  },
  "formats": {
   "reel": {
-   "recent": 1.02,
-   "before": 1.2,
-   "change": 0.85,
-   "direction": "declining"
+   "recent": 1.15,
+   "before": 1.12,
+   "change": 1.03,
+   "direction": "steady"
   },
   "feed": {
    "direction": "not enough data",
@@ -193,5 +193,5 @@
   }
  ],
  "explore_share": 0.33,
- "updated": "2026-12-26T08:13:37+00:00"
+ "updated": "2026-12-26T09:09:06+00:00"
 }
