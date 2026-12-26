@@ -1,55 +1,5 @@
 {
  "schema": 1,
- "opening-line-speaks-straight-to-you": {
-  "reels": 5,
-  "estimate": 1.32,
-  "range80": [
-   0.94,
-   1.85
-  ],
-  "confidence": "low",
-  "verdict": "still testing"
- },
- "lead-viewer-to-judge-then-turn-it": {
-  "reels": 1,
-  "estimate": 1.45,
-  "range80": [
-   0.9,
-   2.35
-  ],
-  "confidence": "low",
-  "verdict": "still testing"
- },
- "uncannily-specific-moment-viewers-recognise": {
-  "reels": 2,
-  "estimate": 0.98,
-  "range80": [
-   0.64,
-   1.51
-  ],
-  "confidence": "low",
-  "verdict": "still testing"
- },
- "sudden-mishap-just-as-things-settle": {
-  "reels": 1,
-  "estimate": 0.99,
-  "range80": [
-   0.61,
-   1.61
-  ],
-  "confidence": "low",
-  "verdict": "still testing"
- },
- "secret-work-intercut-with-unaware-subject": {
-  "reels": 1,
-  "estimate": 1.29,
-  "range80": [
-   0.8,
-   2.09
-  ],
-  "confidence": "low",
-  "verdict": "still testing"
- },
  "two-ways-of-living-side-by-side": {
   "reels": 1,
   "estimate": 1.09,
@@ -64,18 +14,18 @@
   "reels": 2,
   "estimate": 1.07,
   "range80": [
-   0.69,
+   0.7,
    1.64
   ],
   "confidence": "low",
   "verdict": "still testing"
  },
- "show-the-stages-from-raw-to-finished": {
+ "uncannily-specific-moment-viewers-recognise": {
   "reels": 2,
-  "estimate": 1.07,
+  "estimate": 0.98,
   "range80": [
-   0.7,
-   1.65
+   0.64,
+   1.51
   ],
   "confidence": "low",
   "verdict": "still testing"
@@ -100,5 +50,55 @@
   "confidence": "low",
   "verdict": "still testing"
  },
- "updated": "2026-12-26T12:08:48+00:00"
+ "lead-viewer-to-judge-then-turn-it": {
+  "reels": 1,
+  "estimate": 1.45,
+  "range80": [
+   0.9,
+   2.35
+  ],
+  "confidence": "low",
+  "verdict": "still testing"
+ },
+ "secret-work-intercut-with-unaware-subject": {
+  "reels": 1,
+  "estimate": 1.29,
+  "range80": [
+   0.8,
+   2.09
+  ],
+  "confidence": "low",
+  "verdict": "still testing"
+ },
+ "opening-line-speaks-straight-to-you": {
+  "reels": 5,
+  "estimate": 1.32,
+  "range80": [
+   0.94,
+   1.86
+  ],
+  "confidence": "low",
+  "verdict": "still testing"
+ },
+ "show-the-stages-from-raw-to-finished": {
+  "reels": 2,
+  "estimate": 1.07,
+  "range80": [
+   0.7,
+   1.65
+  ],
+  "confidence": "low",
+  "verdict": "still testing"
+ },
+ "sudden-mishap-just-as-things-settle": {
+  "reels": 1,
+  "estimate": 0.99,
+  "range80": [
+   0.61,
+   1.61
+  ],
+  "confidence": "low",
+  "verdict": "still testing"
+ },
+ "updated": "2026-12-26T13:08:37+00:00"
 }

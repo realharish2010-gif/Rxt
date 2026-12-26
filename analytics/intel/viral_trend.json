@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated_at": "2026-12-26T12:08:48+00:00",
+ "updated_at": "2026-12-26T13:08:37+00:00",
  "reels": 1,
  "measured": 1,
  "other_reels": 11,
@@ -46,7 +46,7 @@
    "metric": "hook_hold",
    "label": "Kept past 3 seconds",
    "viral": 0.565,
-   "others": 0.569,
+   "others": 0.557,
    "n": [
     1,
     11
@@ -106,5 +106,5 @@
    "score": 8.52
   }
  ],
- "updated": "2026-12-26T12:08:48+00:00"
+ "updated": "2026-12-26T13:08:37+00:00"
 }
