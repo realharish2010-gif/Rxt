@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated_at": "2026-12-26T09:09:06+00:00",
+ "updated_at": "2026-12-26T10:08:45+00:00",
  "reels": 1,
  "measured": 1,
  "other_reels": 11,
@@ -26,7 +26,7 @@
    "metric": "views",
    "label": "Views",
    "viral": 1609,
-   "others": 192,
+   "others": 197,
    "n": [
     1,
     11
@@ -36,7 +36,7 @@
    "metric": "reach",
    "label": "Accounts reached",
    "viral": 1133,
-   "others": 150,
+   "others": 152,
    "n": [
     1,
     11
@@ -106,5 +106,5 @@
    "score": 8.52
   }
  ],
- "updated": "2026-12-26T09:09:06+00:00"
+ "updated": "2026-12-26T10:08:45+00:00"
 }

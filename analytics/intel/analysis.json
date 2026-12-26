@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated_at": "2026-12-26T09:09:05+00:00",
+ "updated_at": "2026-12-26T10:08:45+00:00",
  "counts": {
   "reel": 34,
   "feed": 7
@@ -2378,21 +2378,22 @@
    "objective": "entertain",
    "values": {
     "1h": 169,
-    "1d": 192
+    "1d": 192,
+    "3d": 198
    },
-   "latest_checkpoint": "1d",
+   "latest_checkpoint": "3d",
    "latest": {
-    "views": 192,
-    "reach": 150,
+    "views": 198,
+    "reach": 152,
     "likes": 5,
     "comments": 0,
     "saved": 0,
     "shares": 0,
-    "ig_reels_avg_watch_time": 7025,
+    "ig_reels_avg_watch_time": 6953,
     "total_interactions": 5,
-    "ig_reels_video_view_total_time": 1067933,
+    "ig_reels_video_view_total_time": 1084729,
     "reposts": 0,
-    "reels_skip_rate": 41.4
+    "reels_skip_rate": 42.3
    },
    "latest_status": {
     "views": "measured",
@@ -2408,12 +2409,12 @@
     "reels_skip_rate": "measured"
    },
    "derived": {
-    "engagement_rate": 0.0333,
+    "engagement_rate": 0.0329,
     "saves_per_1k_reach": 0.0,
     "shares_per_1k_reach": 0.0,
-    "watch_through": 0.439,
-    "hook_hold": 0.586,
-    "views_per_viewer": 1.28
+    "watch_through": 0.435,
+    "hook_hold": 0.577,
+    "views_per_viewer": 1.3
    },
    "legacy": false,
    "lift": {
@@ -2428,10 +2429,16 @@
      "baseline": 188.0,
      "n": 6,
      "log": 0.020943173845243173
+    },
+    "3d": {
+     "x": 1.03,
+     "baseline": 193.0,
+     "n": 6,
+     "log": 0.025446665661164176
     }
    },
-   "compare_at": "1d",
-   "score": 1.02
+   "compare_at": "3d",
+   "score": 1.03
   },
   {
    "media_id": "18182106889452278",
@@ -3370,7 +3377,7 @@
      ],
      "range95": [
       0.44,
-      1.93
+      1.92
      ],
      "direction": "worse",
      "confidence": "low",
@@ -3430,7 +3437,7 @@
       1.37
      ],
      "range95": [
-      0.4,
+      0.41,
       1.76
      ],
      "direction": "worse",
@@ -3508,7 +3515,7 @@
     {
      "n": 3,
      "weight": 3,
-     "raw": 0.78,
+     "raw": 0.77,
      "estimate": 0.88,
      "range80": [
       0.59,
@@ -3749,7 +3756,7 @@
       1.17
      ],
      "range95": [
-      0.46,
+      0.47,
       1.41
      ],
      "direction": "worse",
@@ -3865,7 +3872,7 @@
      ],
      "range95": [
       0.66,
-      1.87
+      1.86
      ],
      "direction": "better",
      "confidence": "low",
@@ -4129,7 +4136,7 @@
       1.37
      ],
      "range95": [
-      0.4,
+      0.41,
       1.76
      ],
      "direction": "worse",
@@ -4457,5 +4464,5 @@
    "audience demographics (under 100 followers)"
   ]
  },
- "updated": "2026-12-26T09:09:05+00:00"
+ "updated": "2026-12-26T10:08:45+00:00"
 }
