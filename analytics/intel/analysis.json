@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated_at": "2026-12-26T01:09:01+00:00",
+ "updated_at": "2026-12-26T02:08:45+00:00",
  "counts": {
   "reel": 34,
   "feed": 6
@@ -1367,21 +1367,22 @@
    "objective": "promote RXT",
    "values": {
     "1d": 1204,
-    "3d": 1211
+    "3d": 1211,
+    "7d": 1217
    },
-   "latest_checkpoint": "3d",
+   "latest_checkpoint": "7d",
    "latest": {
-    "views": 1211,
-    "reach": 1100,
+    "views": 1217,
+    "reach": 1102,
     "likes": 41,
     "comments": 0,
     "saved": 2,
     "shares": 0,
-    "ig_reels_avg_watch_time": 7579,
+    "ig_reels_avg_watch_time": 7590,
     "total_interactions": 44,
-    "ig_reels_video_view_total_time": 8405190,
+    "ig_reels_video_view_total_time": 8455924,
     "reposts": 1,
-    "reels_skip_rate": 44.1
+    "reels_skip_rate": 44.2
    },
    "latest_status": {
     "views": "measured",
@@ -1397,16 +1398,23 @@
     "reels_skip_rate": "measured"
    },
    "derived": {
-    "engagement_rate": 0.0391,
+    "engagement_rate": 0.039,
     "saves_per_1k_reach": 1.8,
     "shares_per_1k_reach": 0.0,
-    "hook_hold": 0.559,
+    "hook_hold": 0.558,
     "views_per_viewer": 1.1
    },
    "legacy": false,
-   "lift": {},
-   "compare_at": null,
-   "score": null
+   "lift": {
+    "7d": {
+     "x": 42.0,
+     "baseline": 28,
+     "n": 7,
+     "log": 3.7376696182833684
+    }
+   },
+   "compare_at": "7d",
+   "score": 42.0
   },
   {
    "media_id": "17958066093302016",
@@ -2964,17 +2972,18 @@
    "topic_cluster": "about RXT",
    "objective": "promote RXT",
    "values": {
-    "1h": 3
+    "1h": 3,
+    "1d": 15
    },
-   "latest_checkpoint": "1h",
+   "latest_checkpoint": "1d",
    "latest": {
-    "reach": 3,
-    "likes": 0,
+    "reach": 15,
+    "likes": 2,
     "comments": 0,
     "saved": 0,
     "shares": 0,
-    "views": 5,
-    "total_interactions": 0,
+    "views": 28,
+    "total_interactions": 2,
     "profile_visits": 0,
     "profile_activity": 0,
     "follows": 0,
@@ -2994,11 +3003,11 @@
     "reposts": "measured"
    },
    "derived": {
-    "engagement_rate": 0.0,
+    "engagement_rate": 0.1333,
     "saves_per_1k_reach": 0.0,
     "shares_per_1k_reach": 0.0,
     "visit_rate": 0.0,
-    "views_per_viewer": 1.67
+    "views_per_viewer": 1.87
    },
    "legacy": false,
    "lift": {},
@@ -4340,5 +4349,5 @@
    "audience demographics (under 100 followers)"
   ]
  },
- "updated": "2026-12-26T01:09:01+00:00"
+ "updated": "2026-12-26T02:08:45+00:00"
 }
