@@ -1653,5 +1653,20 @@
     "reel_format": "Yaaru jeyippa? (Who wins?): a gullak race across a potter's year",
     "slot": "evening",
     "post_time": "19:00"
+  },
+  {
+    "day": "2026-12-26",
+    "topic": "Busting myths about seeking money guidance",
+    "template": "spray",
+    "content_type": "promotional",
+    "hook_style": "common mistake",
+    "topic_area": "money habits and mindset",
+    "angle": "promotional",
+    "promo_angle": "myths about getting money help",
+    "hook": "Waiting until you're wealthy to get money help",
+    "format": "carousel",
+    "local_day": "2026-12-26",
+    "slot": "midday",
+    "post_time": "13:00"
   }
 ]

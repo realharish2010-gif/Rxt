@@ -1,9 +1,125 @@
 {
-  "updated": "2026-12-21T06:44:43+00:00",
-  "candidates": 185,
-  "picks": [],
-  "general_candidates": 118,
-  "general_picks": [],
+  "updated": "2026-12-26T04:40:47+00:00",
+  "candidates": 178,
+  "picks": [
+    {
+      "id": "cautionary-notice-to-public-regarding-unregulated-platforms",
+      "kind": "official",
+      "headline": "Cautionary Notice to Public regarding unregulated platforms offering fractional ownerships in real estate",
+      "source": "SEBI",
+      "link": "https://www.sebi.gov.in/media-and-notifications/press-releases/dec-2026/cautionary-notice-to-public-regarding-unregulated-platforms-offering-fractional-ownerships-in-real-estate_106391.html",
+      "published": null,
+      "topic_area": "financial goals and planning",
+      "angle": "Why checking regulatory registration is crucial before committing money to alternative investment schemes.",
+      "facts": [
+        "Cautionary Notice to Public regarding unregulated platforms offering fractional ownerships in real estate"
+      ],
+      "avoid": "Do not name, accuse, or review specific real estate platforms or give real estate investment advice.",
+      "relevance": 5,
+      "evergreen_ok": true,
+      "format": "news content"
+    },
+    {
+      "id": "tenant-home-insurance-purchases-surge-128-percent-in-2026-sa",
+      "kind": "news",
+      "headline": "Tenant Home Insurance Purchases Surge 128 Percent in 2026, Says Policybazaar - CNBC TV18",
+      "source": "CNBC TV18",
+      "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOanlqU2YzNGE1WXA4VDl6Nkw1aUU0N1p6RlVCTzZkalotSEJmbkIxN3Z5aVdndExpanFiS3lsNzBZTllDRjVoaTYxM3ZRNWpkSGZJN2VzaDM5NnkxTDduZDBSZnhtVVI2VTMtTXNSS2gwOWpXcmctb1BacExmVU9ycXNxTXdUR05yNlZzeE44YjI4TzVObFhDQTRiaUpuc0h4czVGdFV0aC0tanhNbkhfNjc4MjdDTmxxVEHSAb8BQVVfeXFMTUZEZnYtbXc4LXpQMkMwZDZDS3ZnazBOWkF0M2c0QmhRblJQdHNqM0dxTW1rOTEzNWlGeTZKOGVIbWphSW9lNjM4TERWVS11TnpvOXhpandNcWphdDR4T1p0V2Vfc2FuZzY4SEgtMERtR2gtZzFwcGhsZ2ViMXZyZXAyZ0dqaTFjZXNlcHVTUWs2S2NhSXVBZlRWQk5lM3hHMlB6VFJWT0dQWWRueHdZemdsYUtHaWJKX0ZreV9BZVk?oc=5",
+      "published": "2026-12-25T03:54:25+00:00",
+      "topic_area": "insurance basics",
+      "angle": "How tenant insurance works to protect personal belongings independently of a landlord's structure policy.",
+      "facts": [
+        "Tenant Home Insurance Purchases Surge 128 Percent in 2026, Says Policybazaar"
+      ],
+      "avoid": "Do not promote Policybazaar or any insurer, and do not tell individuals which coverage amounts to buy.",
+      "relevance": 4,
+      "evergreen_ok": true,
+      "format": "lesson"
+    },
+    {
+      "id": "gold-loans-surge-digital-credit-expands-how-india-borrowed-i",
+      "kind": "news",
+      "headline": "Gold loans surge, digital credit expands: How India borrowed in 2026 - CNBC TV18",
+      "source": "CNBC TV18",
+      "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPTFU1RUpLUEhQYnhONDNqdmpQWWNQTENwbDFRa051WWZlLUxidXBFUmtVMk1ZLUR1Q0hqQTM0eWp2RUQxeDM4YTctQU9mc1c5YS1LZFFLOWh3XzY0M3lJNmcwVnJ2MXVNczZLNE44dFpNSGxmRG5ULXM2TGZ2NjNJTWd3YUI3NVpVZTZWOS0zNTRiODNBRHF2WHY1eHJrbDJkVmRkbURLTjJhNEw1NnQzTnNJZWRBdWx3SDFLX1Q4WTjSAcYBQVVfeXFMTjdDRjIyeTdHamMzX3J4cERmSmNfTklBZE5GdlFtVW5neFB4cjAwZGtXYmhia1JCUU9XQXRRWEFqbHdBWGQzcng0Y1p6eG5CUTBlZ3J1VWdScUhFMzlUVWFYV19KWWk4Z3JZQ0dheFU4Q1h5REQ4NG45SlJFMGhYOXFlUlQ3bkp0TTRac2g5ajl5WExKTlk4MWhvRGR2cHU2ZFFzRjlDTFM3Q2FUelhYOFhFX09jejhweWgtMTU5Q3BxMFpub05R?oc=5",
+      "published": "2026-12-24T12:25:16+00:00",
+      "topic_area": "debt",
+      "angle": "What to know about pledging personal assets for short-term credit and how to plan repayments safely.",
+      "facts": [
+        "Gold loans surge, digital credit expands: How India borrowed in 2026"
+      ],
+      "avoid": "Do not predict gold prices, endorse specific loan apps, or encourage taking on new debt.",
+      "relevance": 4,
+      "evergreen_ok": true,
+      "format": "lesson"
+    },
+    {
+      "id": "rs-73-000-salary-rs-1-12-crore-family-wealth-28-year-old-mum",
+      "kind": "news",
+      "headline": "Rs 73,000 Salary, Rs 1.12 Crore Family Wealth: 28-Year-Old Mumbai Man Asks If He’s Falling Behind - NDTV Profit",
+      "source": "NDTV Profit",
+      "link": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxOMUItNDUtaGxPX1JRR2NLNUdaMjh6Wm1JSXFQZUFlc0djNGRWNUhzc1AtMm9OT09SbmJtdlFNZFVZaTR6dUY2ZkgwV1VTR1c2a1RCWUhTZ3JabjNFc3A5SGY0RFlRN3REQTIxbDBpQXRSS3NVSVdhR3R1cExPdjE3b1FSRE1KbHY4cFB0UmR5dFVzQUxYVTNXdDhybHNuaEZMcVVSME1Wci1BYlJ4blBmWFhwY2lsOXFVRzRPMkNlTndkMWk4eGhCc29jZ29sdTR4X1hoWXFHc0x0U0pZdUhBaE5R0gHqAUFVX3lxTFBtbWkxcUhrZ1BPNHJxY0pQcGFQb2VYVUpRdjRLT0JfU090VTdPQlByN01VQUtBTklJYTRKT3dwYXprMGlhS1ZfZjc5d19WYWtySUNfMDhpRHRDMEh5Slk1U1g2dm5Kd0ZMYXNkUUJ6M2FCRlI3YlY5X3kycHJkS3ZKTndtbTlFdVJqLWhCa1lsU19yNkhudHRBSE5NcDZIdlZFOEV2RW15eGZuNkV1emt6OV9GcHg3TjlsZHdqOUY4TXlHcmd6ZG5HbkJVd3B0dUthbFJYaFBjN3Bhb1pleGxWNDRRSlg3Rmk0QQ?oc=5",
+      "published": "2026-12-24T10:24:05+00:00",
+      "topic_area": "money habits and mindset",
+      "angle": "Why tracking progress against your personal living costs and goals is healthier than comparing net worth to others.",
+      "facts": [
+        "Rs 73,000 Salary, Rs 1.12 Crore Family Wealth: 28-Year-Old Mumbai Man Asks If He’s Falling Behind"
+      ],
+      "avoid": "Do not comment on the specific individual's finances, promote comparison, or suggest target wealth numbers.",
+      "relevance": 4,
+      "evergreen_ok": true,
+      "format": "lesson"
+    }
+  ],
+  "general_candidates": 107,
+  "general_picks": [
+    {
+      "id": "gt-year-ender-2026-from-korean-buns-to-japanese-cheesecakes",
+      "kind": "general",
+      "format": "general trends",
+      "headline": "Viral Global Desserts Trend",
+      "story": "Year Ender 2026: From Korean Buns To Japanese Cheesecakes, Global Desserts India Loved - Herzindagi",
+      "source": "Herzindagi",
+      "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPNDI2MUVBZ25QSGtPVEZyajB5Rk40WWhkQ3g2TmlvbW5TSkhBSGVSR2VOdWZYYXFDb2hTNGNuekJUbWpRTktoMC1yRWkwdnhkdS0wV2RiSUx3cWRSQmN5cHoxSHBNdGVTMElpN255OUN4YVB3ekJCTXBmdU9YZWJ1LXE4N0NTd0VCMEtsWjY0aDRFdUE4N256RGVkSUlzS2FGR0k4QlBMLVQyUUxNejkyMnVLTjVZYzczZk8yck4xZ1UtczhtSFBwS0ItUjQyQdIB1AFBVV95cUxNSkptRVlsZ2xMU0xQWFVWaEh3dG9id2tWSVFDOVRPYURTTFJSNHBPaXVoZDdLMTFXT2Q1a2trMGtob3FHZEgxRHNZbWhVYnpQWXp6SVZpZlM4bUtVN1JBS1E1c1ZRXy1fODM3bU54LVhfdFVmWGlhV1lhcE0zSkFsWEs0QUVtcDUybkYtQnM5RnRzaTBLMHNQVTJKdWw0UnRDZ1FGNWVna2wydFlEVjRLUmdaMkNCdDl5MjJJaVlQTUg2LUx4LWRUQklIY0U0ZG13MVVYWg?oc=5",
+      "published": "2026-12-24T11:44:02+00:00",
+      "traffic": "",
+      "topic_area": "budgeting",
+      "why_popular": "Global desserts like Korean buns and Japanese cheesecakes became major culinary hits across Indian cities this year.",
+      "bridge": "Enjoying trending food treats is great, but creating a dedicated guilt-free spend category in your monthly budget keeps your cravings intact without overspending.",
+      "hook": "How to try viral food trends without breaking budget",
+      "meme_format": "Expectation vs reality",
+      "facts": [
+        "Global desserts like Korean buns and Japanese cheesecakes gained popular foodie followings in India.",
+        "Viral food items saw strong engagement across Indian city foodies."
+      ],
+      "avoid": "Do not recommend specific cafes, bakeries, food apps, or give dietary advice.",
+      "relevance": 4,
+      "fun": 5
+    },
+    {
+      "id": "gt-",
+      "kind": "general",
+      "format": "general trends",
+      "headline": "India T20 Cricket Series Victory",
+      "story": "શ્રીલંકા રાષ્ટ્રીય ક્રિકેટ ટીમ",
+      "source": "Google Trends",
+      "link": "https://trends.google.com/trending/rss?geo=IN",
+      "published": "2026-12-25T20:20:00-08:00",
+      "traffic": "100+",
+      "topic_area": "saving",
+      "why_popular": "India built an unassailable 2-0 lead in the T20 series against Sri Lanka through consistent team performances.",
+      "bridge": "Just like building a comfortable series lead with consistent match play, growing your savings works best with steady monthly contributions rather than relying on one big stroke of luck.",
+      "hook": "Why steady saving beats waiting for one big hit",
+      "meme_format": "If ... were a money habit",
+      "facts": [
+        "India took a 2-0 lead in the T20 series against Sri Lanka.",
+        "The team secured victory through consistent performances across matches."
+      ],
+      "avoid": "Do not use real player names, and strictly avoid any mention of betting, fantasy sports, or stock market trading.",
+      "relevance": 5,
+      "fun": 4
+    }
+  ],
   "patterns": {
     "hints": {
       "content_type": [
@@ -235,8 +351,8 @@
     "looked_at": 150
   },
   "errors": [
-    "Gemini trend screen failed: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
-    "Gemini general trend screen failed: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    "Feed failed (https://pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3): not well-formed (invalid token): line 8, column 766",
+    "IG_TOKEN / IG_USER_ID not set, so no competitor research"
   ],
   "used": [
     "2-years-to-sell-a-home-inventory-pile-up-raises-warning-sign",

@@ -1,62 +1,36 @@
 {
-  "day": "2026-12-25",
-  "folder": "2026-12-25_103955",
-  "topic": "A fixed \u20b95,000 a month against saving one rupee more every day for a year",
-  "template": "reel",
-  "content_type": "worked example with numbers",
-  "hook_style": null,
-  "topic_area": null,
-  "angle": "educational",
-  "format": "reel",
-  "hook": "Same \u20b930,000 salary",
-  "local_day": "2026-12-25",
-  "reel_genre": "who-wins",
-  "reel_length": "own",
-  "patterns": [
-    "open-on-an-unexplained-or-hidden-thing",
-    "show-the-stages-from-raw-to-finished"
-  ],
-  "reel_visual_style": "cinematic-real",
-  "reel_style_by": "genre",
-  "reel_engine": "blender",
-  "reel_director": "claude",
-  "reel_format": "Yaaru jeyippa? (Who wins?): a gullak race across a potter's year",
-  "slot": "evening",
-  "post_time": "19:00",
+  "day": "2026-12-26",
+  "folder": "2026-12-26_044222",
+  "topic": "Busting myths about seeking money guidance",
+  "template": "spray",
+  "content_type": "promotional",
+  "hook_style": "common mistake",
+  "topic_area": "money habits and mindset",
+  "angle": "promotional",
+  "promo_angle": "myths about getting money help",
+  "hook": "Waiting until you're wealthy to get money help",
+  "format": "carousel",
+  "local_day": "2026-12-26",
+  "slot": "midday",
+  "post_time": "13:00",
   "plan_reasons": {
     "angle": "testing promotional posts (25% of posts until there is data)",
-    "content_type": "testing (least tried)",
+    "content_type": "testing (working for similar accounts)",
     "hook_style": "testing (least tried)",
-    "topic_area": "testing (least tried)",
+    "topic_area": "testing (working for similar accounts)",
     "promo_angle": "testing (least tried)",
-    "template": "testing (rotation)",
-    "format": "the day's plan gives the evening slot a Reel",
-    "style": "Cinematic Real \u00b7 Realistic (the style set for this genre)",
-    "idea": "Claude invents a new Reel in the genre 'Yaaru jeyippa? (Who wins?)' (the slot plan's genre for the evening slot)"
+    "template": "testing (rotation)"
   },
-  "caption": "Team Kaasu or Team Velli? \ud83e\ude99\nSame \u20b930,000 salary. Velli put \u20b95,000 a month in a gullak: \u20b960,000 in the year.\nKaasu put \u20b91 on day 1, \u20b92 on day 2, up to \u20b9365 on day 365: \u20b966,795, so \u20b96,795 more.\nThe catch: Kaasu's December alone takes \u20b910,850. Plain saving, no interest.\nSave this before you pick your January plan. Follow RXT for the next race.\n#RXT #YaaruJeyippa #SavingMoney #SavingsChallenge\n\nEducational content only. This is not personalised financial advice.",
-  "cover_ms": 1700,
-  "render": {
-    "duration": 17.8,
-    "music": "Breathtaker (breathtaker, claude, from 0:35.0) + voice (6 lines)",
-    "cover_ms": 1700,
-    "seed": 888885137,
-    "events": 27,
-    "engine": "blender",
-    "style": "cinematic-real",
-    "director": "claude",
-    "model": "sonnet"
-  },
-  "quality": {
-    "director": "claude",
-    "format": "Yaaru jeyippa? (Who wins?): a gullak race across a potter's year",
-    "model": "sonnet"
-  },
-  "run_id": "51771686080",
-  "posted": true,
-  "crossposts": {
-    "facebook": {
-      "id": "1561991235754882"
-    }
-  }
+  "caption": "Waiting until your bank balance looks impressive to seek money guidance is a common trap. \ud83d\udca1\n\nYou do not need a massive salary or complicated spreadsheets to build solid financial health. At RXT Financial Health Clinic, we provide simple education and guidance for everyday people who want clear, practical steps. We cover the essentials like budgeting, saving, debt, credit, emergency funds, and insurance basics\u2014explained in plain language, without jargon or selling financial products.\n\nWhat is one money topic you wish was explained more simply?\n\nSave this for later and share it with someone who needs it.\n#FinancialHealth #MoneyMindset #BudgetingBasics #PersonalFinanceIndia #MoneyHabits #FinancialLiteracy #LearnMoney\n\nEducational content only. This is not personalised financial advice.",
+  "urls": [
+    "https://raw.githubusercontent.com/realharish2010-gif/Rxt/main/posts/2026-12-26_044222/slide_1.jpg",
+    "https://raw.githubusercontent.com/realharish2010-gif/Rxt/main/posts/2026-12-26_044222/slide_2.jpg",
+    "https://raw.githubusercontent.com/realharish2010-gif/Rxt/main/posts/2026-12-26_044222/slide_3.jpg",
+    "https://raw.githubusercontent.com/realharish2010-gif/Rxt/main/posts/2026-12-26_044222/slide_4.jpg",
+    "https://raw.githubusercontent.com/realharish2010-gif/Rxt/main/posts/2026-12-26_044222/slide_5.jpg",
+    "https://raw.githubusercontent.com/realharish2010-gif/Rxt/main/posts/2026-12-26_044222/slide_6.jpg",
+    "https://raw.githubusercontent.com/realharish2010-gif/Rxt/main/posts/2026-12-26_044222/slide_7.jpg"
+  ],
+  "run_id": "51897758695",
+  "posted": false
 }
