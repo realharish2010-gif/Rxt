@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "updated_at": "2026-12-26T11:12:43+00:00",
+ "updated_at": "2026-12-26T12:08:48+00:00",
  "counts": {
-  "reel": 34,
+  "reel": 35,
   "feed": 7
  },
  "posts": [
@@ -1448,21 +1448,22 @@
    "objective": "educate",
    "values": {
     "1d": 391,
-    "3d": 396
+    "3d": 396,
+    "7d": 397
    },
-   "latest_checkpoint": "3d",
+   "latest_checkpoint": "7d",
    "latest": {
-    "views": 396,
+    "views": 397,
     "reach": 350,
     "likes": 14,
     "comments": 0,
     "saved": 4,
     "shares": 1,
-    "ig_reels_avg_watch_time": 5052,
+    "ig_reels_avg_watch_time": 5041,
     "total_interactions": 19,
-    "ig_reels_video_view_total_time": 1829089,
+    "ig_reels_video_view_total_time": 1830141,
     "reposts": 0,
-    "reels_skip_rate": 59.1
+    "reels_skip_rate": 59.2
    },
    "latest_status": {
     "views": "measured",
@@ -1481,13 +1482,20 @@
     "engagement_rate": 0.0543,
     "saves_per_1k_reach": 11.4,
     "shares_per_1k_reach": 2.9,
-    "hook_hold": 0.409,
+    "hook_hold": 0.408,
     "views_per_viewer": 1.13
    },
    "legacy": false,
-   "lift": {},
-   "compare_at": null,
-   "score": null
+   "lift": {
+    "7d": {
+     "x": 13.72,
+     "baseline": 28.0,
+     "n": 8,
+     "log": 2.6191561752979635
+    }
+   },
+   "compare_at": "7d",
+   "score": 13.72
   },
   {
    "media_id": "18193699537410610",
@@ -3266,6 +3274,85 @@
    "lift": {},
    "compare_at": null,
    "score": null
+  },
+  {
+   "media_id": "18004957404044266",
+   "posted_at": "2026-12-26T10:30:41+00:00",
+   "kind": "reel",
+   "format": "reel",
+   "source": "instagram app",
+   "permalink": "https://www.instagram.com/reel/DhaJEMIAY__/",
+   "hook": "We always make sure our family's needs are taken care of. But what about our own needs?",
+   "topic": null,
+   "cta": "We always make sure our family's needs are taken care of. But what about our own needs?",
+   "genre": null,
+   "style": null,
+   "slot": null,
+   "post_time": null,
+   "duration_s": null,
+   "length_band": null,
+   "angle": null,
+   "trend_format": null,
+   "viral_trend": null,
+   "viral_element": null,
+   "viral_kept": null,
+   "test": null,
+   "idea_score": null,
+   "template": null,
+   "record": "partial",
+   "hook_type": "question",
+   "structure": "explainer",
+   "cta_type": "none",
+   "topic_cluster": "family and social money",
+   "objective": "promote RXT",
+   "values": {
+    "1h": 16
+   },
+   "latest_checkpoint": "1h",
+   "latest": {
+    "views": 16,
+    "reach": 8,
+    "likes": 3,
+    "comments": 0,
+    "saved": 0,
+    "shares": 0,
+    "ig_reels_avg_watch_time": 9863,
+    "total_interactions": 3,
+    "ig_reels_video_view_total_time": 88772,
+    "reposts": 0,
+    "reels_skip_rate": 25
+   },
+   "latest_status": {
+    "views": "measured",
+    "reach": "measured",
+    "likes": "measured",
+    "comments": "measured",
+    "saved": "measured",
+    "shares": "measured",
+    "ig_reels_avg_watch_time": "measured",
+    "total_interactions": "measured",
+    "ig_reels_video_view_total_time": "measured",
+    "reposts": "measured",
+    "reels_skip_rate": "measured"
+   },
+   "derived": {
+    "engagement_rate": 0.375,
+    "saves_per_1k_reach": 0.0,
+    "shares_per_1k_reach": 0.0,
+    "hook_hold": 0.75,
+    "views_per_viewer": 2.0
+   },
+   "legacy": false,
+   "lift": {
+    "1h": {
+     "x": 0.94,
+     "baseline": 17,
+     "n": 5,
+     "log": -0.05715841383994864
+    }
+   },
+   "compare_at": null,
+   "score": null
   }
  ],
  "groups": {
@@ -4471,5 +4558,5 @@
    "audience demographics (under 100 followers)"
   ]
  },
- "updated": "2026-12-26T11:12:43+00:00"
+ "updated": "2026-12-26T12:08:48+00:00"
 }
