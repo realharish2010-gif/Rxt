@@ -2,9 +2,9 @@
  "schema": 1,
  "sources": {
   "content": {
-   "last_try": "2026-12-26T10:08:43+00:00",
-   "last_ok": "2026-12-26T10:08:43+00:00",
-   "note": "71 posts on record, 9 updated"
+   "last_try": "2026-12-26T11:09:10+00:00",
+   "last_ok": "2026-12-26T11:09:10+00:00",
+   "note": "71 posts on record, 6 updated"
   },
   "backfill": {
    "last_try": "2026-12-13T05:15:50+00:00",
@@ -12,24 +12,24 @@
    "note": "97 legacy readings added"
   },
   "analysis": {
-   "last_try": "2026-12-26T10:08:45+00:00",
-   "last_ok": "2026-12-26T10:08:45+00:00",
+   "last_try": "2026-12-26T11:12:43+00:00",
+   "last_ok": "2026-12-26T11:12:43+00:00",
    "note": "41 posts analysed, 0 findings"
   },
   "learning": {
-   "last_try": "2026-12-26T10:08:45+00:00",
-   "last_ok": "2026-12-26T10:08:45+00:00",
+   "last_try": "2026-12-26T11:12:43+00:00",
+   "last_ok": "2026-12-26T11:12:43+00:00",
    "note": "44 Reels, 0 changes"
   },
   "tagging": {
-   "last_try": "2026-12-26T08:13:37+00:00",
-   "last_ok": "2026-12-26T08:13:37+00:00",
+   "last_try": "2026-12-26T11:12:43+00:00",
+   "last_ok": "2026-12-26T11:12:43+00:00",
    "note": "1 posts tagged"
   },
   "trends": {
-   "last_try": "2026-12-25T12:14:58+00:00",
-   "last_ok": "2026-12-25T12:14:58+00:00",
-   "note": "71 patterns from 53 hits and 26 ordinary videos"
+   "last_try": "2026-12-26T11:23:10+00:00",
+   "last_ok": "2026-12-26T11:23:10+00:00",
+   "note": "74 patterns from 61 hits and 31 ordinary videos"
   },
   "opportunities": {
    "last_try": "2026-12-23T12:57:45+00:00",
@@ -37,8 +37,8 @@
    "note": "6 open"
   },
   "instagram": {
-   "last_try": "2026-12-26T10:08:45+00:00",
-   "last_ok": "2026-12-26T10:08:45+00:00",
+   "last_try": "2026-12-26T11:09:11+00:00",
+   "last_ok": "2026-12-26T11:09:11+00:00",
    "note": "1 readings, 2 calls",
    "calls_last_run": 2,
    "paused_until": null
@@ -50,5 +50,5 @@
    "error": "communities scout: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.g; memes scout: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You ex"
   }
  },
- "updated": "2026-12-26T10:08:45+00:00"
+ "updated": "2026-12-26T11:23:10+00:00"
 }
