@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated_at": "2026-12-26T17:39:13+00:00",
+ "updated_at": "2026-12-26T20:12:25+00:00",
  "counts": {
   "reel": 35,
   "feed": 8
@@ -4531,8 +4531,8 @@
   {
    "id": "reach_to_follow",
    "name": "Reach turning into followers",
-   "status": "not enough data",
-   "note": "needs 8 daily account readings (collected from now on)"
+   "status": "flagged",
+   "note": "+13 followers from 7857 accounts reached in 7 days (1.7 per 1,000)"
   },
   {
    "id": "engaged_low_reach",
@@ -4562,10 +4562,36 @@
    "id": "audience_fit",
    "name": "Content attracting the wrong audience",
    "status": "unavailable",
-   "note": "Instagram shares audience demographics only from 100 followers (now 318)"
+   "note": "Instagram shares audience demographics only from 100 followers (now 319)"
   }
  ],
- "findings": [],
+ "findings": [
+  {
+   "id": "reach_to_follow",
+   "title": "People watch, but few follow",
+   "what": "7857 accounts were reached in the last 7 days and followers changed by +13.",
+   "evidence": {
+    "reach_7d": 7857,
+    "followers_gained": 13,
+    "per_1k": 1.65,
+    "days": [
+     "2026-12-20",
+     "2026-12-21",
+     "2026-12-22",
+     "2026-12-23",
+     "2026-12-24",
+     "2026-12-25",
+     "2026-12-26"
+    ]
+   },
+   "why": "Likely: Reels are enjoyable on their own but do not show what else the account offers, so there is no reason to follow for more (estimated: Instagram gives no per-Reel follows).",
+   "action": "Test an ending that promises a series ('part 2 tomorrow') or names what following gets, on half the Reels for 2 weeks.",
+   "measure": "Followers gained per 1,000 accounts reached, test Reels vs the rest, 14 days.",
+   "severity": "warning",
+   "check_on": "2027-01-09",
+   "basis": "correlation"
+  }
+ ],
  "account": [
   {
    "day": "2026-12-19",
@@ -4669,6 +4695,22 @@
    "accounts_engaged": 27,
    "complete": true,
    "at": "2026-12-25T18:43:40+00:00"
+  },
+  {
+   "day": "2026-12-26",
+   "followers": 319,
+   "media_count": 517,
+   "reach": 783,
+   "reach_follower": 34,
+   "reach_non_follower": 753,
+   "views": 958,
+   "views_follower": 102,
+   "views_non_follower": 856,
+   "total_interactions": 17,
+   "profile_links_taps": 0,
+   "accounts_engaged": 13,
+   "complete": true,
+   "at": "2026-12-26T20:12:25+00:00"
   }
  ],
  "availability": {
@@ -4699,5 +4741,5 @@
    "audience demographics (under 100 followers)"
   ]
  },
- "updated": "2026-12-26T17:39:13+00:00"
+ "updated": "2026-12-26T20:12:25+00:00"
 }
