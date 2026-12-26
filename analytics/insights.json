@@ -1410,5 +1410,41 @@
     },
     "measured_at": "2026-12-26T12:38:55+00:00",
     "age_days": 3.0
+  },
+  "18082481090744476": {
+    "media_id": "18082481090744476",
+    "posted_at": "2026-12-23T14:18:33+00:00",
+    "permalink": "https://www.instagram.com/reel/DhS0xOdMyKQ/",
+    "caption": "Peer reviewed by my mum. Tag the surgeon in your house ☕\nFollow RXT for more.\n#accordingtoastudy #chai #chaibiscuit #relatable #desimemes",
+    "topic": "dunking a biscuit in chai",
+    "template": "reel",
+    "hook": "People who never lose a biscuit",
+    "folder": "2026-12-23_131827",
+    "content_type": "worked example with numbers",
+    "angle": "educational",
+    "slot": "extra",
+    "post_time": "18:45",
+    "local_day": "2026-12-23",
+    "format": "reel",
+    "reel_length": "own",
+    "viral_trend": "according-to-a-study-i-just-made-up",
+    "viral_element": "sentence shape",
+    "viral_kept": true,
+    "reel_genre": "viral-trend",
+    "reel_visual_style": "adaptive-cinematic",
+    "reel_engine": "blender",
+    "reel_director": "claude",
+    "reel_format": "Viral trend: according to a study I just made up",
+    "metrics": {
+      "reach": 1141,
+      "saved": 0,
+      "shares": 0,
+      "likes": 12,
+      "comments": 0,
+      "views": 1623,
+      "ig_reels_avg_watch_time": 5065
+    },
+    "measured_at": "2026-12-26T15:38:38+00:00",
+    "age_days": 3.0
   }
 }
