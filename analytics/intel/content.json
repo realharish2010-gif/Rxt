@@ -1221,7 +1221,8 @@
     "topic_cluster": "credit",
     "objective": "educate"
    },
-   "tags_by": "gemini"
+   "tags_by": "gemini",
+   "by_hand": null
   },
   "18082291937765050": {
    "topic": "Red flag, green flag: a first date's money moves (checking prices, paying a date bill with grocery money, saying yes to a split)",
@@ -1358,8 +1359,7 @@
     "topic_cluster": "family and social money",
     "objective": "entertain"
    },
-   "tags_by": "gemini",
-   "by_hand": null
+   "tags_by": "gemini"
   },
   "18363263683170823": {
    "media_id": "18363263683170823",
@@ -1502,8 +1502,7 @@
     "topic_cluster": "spending habits",
     "objective": "educate"
    },
-   "tags_by": "gemini",
-   "by_hand": null
+   "tags_by": "gemini"
   },
   "17921816763470955": {
    "topic": "Starting early vs starting late: 10 early years of ₹3,000 a month beside 25 later years of the same ₹3,000 a month",
@@ -1643,8 +1642,7 @@
     "topic_cluster": "investing and compounding",
     "objective": "educate"
    },
-   "tags_by": "gemini",
-   "by_hand": null
+   "tags_by": "gemini"
   },
   "17963280165018177": {
    "media_id": "17963280165018177",
@@ -1800,7 +1798,8 @@
     "topic_cluster": "emergency fund",
     "objective": "entertain"
    },
-   "tags_by": "gemini"
+   "tags_by": "gemini",
+   "by_hand": null
   },
   "18459718135126641": {
    "topic": "Automating small savings habits and plain-language guidance",
@@ -1835,10 +1834,7 @@
     "topic_cluster": "saving",
     "objective": "educate"
    },
-   "tags_by": "gemini",
-   "by_hand": null,
-   "genre": null,
-   "style": null
+   "tags_by": "gemini"
   },
   "18029233541715423": {
    "topic": "A 2 AM shopping cart cooling off in the fridge",
@@ -1958,7 +1954,8 @@
     "topic_cluster": "spending habits",
     "objective": "entertain"
    },
-   "tags_by": "gemini"
+   "tags_by": "gemini",
+   "by_hand": null
   },
   "18123626627598390": {
    "topic": "Looking rich vs being rich: a broke man is mistaken for a donor for one night",
@@ -2092,7 +2089,8 @@
     "topic_cluster": "family and social money",
     "objective": "entertain"
    },
-   "tags_by": "gemini"
+   "tags_by": "gemini",
+   "by_hand": null
   },
   "18182106889452278": {
    "media_id": "18182106889452278",
@@ -2256,8 +2254,7 @@
     "topic_cluster": "spending habits",
     "objective": "educate"
    },
-   "tags_by": "gemini",
-   "by_hand": null
+   "tags_by": "gemini"
   },
   "18082481090744476": {
    "topic": "dunking a biscuit in chai",
@@ -2317,8 +2314,7 @@
     "topic_cluster": "family and social money",
     "objective": "entertain"
    },
-   "tags_by": "gemini",
-   "by_hand": null
+   "tags_by": "gemini"
   },
   "18013703502061450": {
    "topic": "Red flag, green flag: secret savings out of a couple's joint account (Mummy's emergency fund vs Papa's bike)",
@@ -2464,7 +2460,8 @@
     "topic_cluster": "emergency fund",
     "objective": "educate"
    },
-   "tags_by": "gemini"
+   "tags_by": "gemini",
+   "by_hand": null
   },
   "18115024229310451": {
    "media_id": "18115024229310451",
@@ -2598,8 +2595,7 @@
     "topic_cluster": "spending habits",
     "objective": "educate"
    },
-   "tags_by": "gemini",
-   "by_hand": null
+   "tags_by": "gemini"
   },
   "17909534214433581": {
    "media_id": "17909534214433581",
@@ -2756,8 +2752,7 @@
     "topic_cluster": "emergency fund",
     "objective": "educate"
    },
-   "tags_by": "gemini",
-   "by_hand": null
+   "tags_by": "gemini"
   },
   "18117185186281353": {
    "topic": "A fixed ₹5,000 a month against saving one rupee more every day for a year",
@@ -2884,7 +2879,8 @@
     "topic_cluster": "saving",
     "objective": "educate"
    },
-   "tags_by": "gemini"
+   "tags_by": "gemini",
+   "by_hand": null
   },
   "17999349665847150": {
    "topic": "Busting myths about seeking money guidance",
@@ -2919,10 +2915,7 @@
     "topic_cluster": "about RXT",
     "objective": "promote RXT"
    },
-   "tags_by": "gemini",
-   "by_hand": null,
-   "genre": null,
-   "style": null
+   "tags_by": "gemini"
   },
   "18004957404044266": {
    "media_id": "18004957404044266",
@@ -2947,5 +2940,5 @@
    "tags_by": "gemini"
   }
  },
- "updated": "2026-12-26T13:08:37+00:00"
+ "updated": "2026-12-26T14:08:47+00:00"
 }

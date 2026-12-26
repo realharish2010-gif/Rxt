@@ -9,12 +9,12 @@
     {
      "option": "family and social money",
      "goal": "views",
-     "estimate": 1.61,
+     "estimate": 1.55,
      "n": 9,
      "confidence": "medium",
      "range80": [
-      1.13,
-      2.31
+      1.07,
+      2.24
      ],
      "posts": [
       "18119915555101374",
@@ -55,7 +55,7 @@
   {
    "lever": "cta_type",
    "option": "save",
-   "reels_so_far": 0
+   "reels_so_far": 1
   }
  ],
  "genres": {
@@ -130,10 +130,10 @@
  },
  "formats": {
   "reel": {
-   "recent": 1.15,
-   "before": 1.12,
-   "change": 1.03,
-   "direction": "steady"
+   "recent": 1.2,
+   "before": 1.03,
+   "change": 1.17,
+   "direction": "improving"
   },
   "feed": {
    "direction": "not enough data",
@@ -172,6 +172,16 @@
    "length_band": "under 20 s"
   },
   {
+   "media_id": "18117185186281353",
+   "hook": "Same ₹30,000 salary",
+   "genre": "who-wins",
+   "x": 7.95,
+   "hook_type": "relatable situation",
+   "structure": "comparison",
+   "cta_type": "save",
+   "length_band": "under 20 s"
+  },
+  {
    "media_id": "18082291937765050",
    "hook": "WOULD YOU DATE HIM?",
    "genre": "red-flag-green-flag",
@@ -180,18 +190,8 @@
    "structure": "skit or dialogue",
    "cta_type": "question to comment",
    "length_band": "20-30 s"
-  },
-  {
-   "media_id": "18171874225468938",
-   "hook": "Nobody: Me at 25:",
-   "genre": null,
-   "x": 6.68,
-   "hook_type": "pov",
-   "structure": "pov scenario",
-   "cta_type": "question to comment",
-   "length_band": null
   }
  ],
  "explore_share": 0.33,
- "updated": "2026-12-26T13:08:37+00:00"
+ "updated": "2026-12-26T14:08:47+00:00"
 }

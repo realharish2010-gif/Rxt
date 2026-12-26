@@ -2,9 +2,9 @@
  "schema": 1,
  "sources": {
   "content": {
-   "last_try": "2026-12-26T13:08:34+00:00",
-   "last_ok": "2026-12-26T13:08:34+00:00",
-   "note": "72 posts on record, 6 updated"
+   "last_try": "2026-12-26T14:08:45+00:00",
+   "last_ok": "2026-12-26T14:08:45+00:00",
+   "note": "72 posts on record, 9 updated"
   },
   "backfill": {
    "last_try": "2026-12-13T05:15:50+00:00",
@@ -12,13 +12,13 @@
    "note": "97 legacy readings added"
   },
   "analysis": {
-   "last_try": "2026-12-26T13:08:37+00:00",
-   "last_ok": "2026-12-26T13:08:37+00:00",
+   "last_try": "2026-12-26T14:08:47+00:00",
+   "last_ok": "2026-12-26T14:08:47+00:00",
    "note": "42 posts analysed, 0 findings"
   },
   "learning": {
-   "last_try": "2026-12-26T13:08:37+00:00",
-   "last_ok": "2026-12-26T13:08:37+00:00",
+   "last_try": "2026-12-26T14:08:47+00:00",
+   "last_ok": "2026-12-26T14:08:47+00:00",
    "note": "44 Reels, 0 changes"
   },
   "tagging": {
@@ -37,8 +37,8 @@
    "note": "6 open"
   },
   "instagram": {
-   "last_try": "2026-12-26T13:08:37+00:00",
-   "last_ok": "2026-12-26T13:08:37+00:00",
+   "last_try": "2026-12-26T14:08:47+00:00",
+   "last_ok": "2026-12-26T14:08:47+00:00",
    "note": "1 readings, 2 calls",
    "calls_last_run": 2,
    "paused_until": null
@@ -50,5 +50,5 @@
    "error": "communities scout: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.g; memes scout: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You ex"
   }
  },
- "updated": "2026-12-26T13:08:37+00:00"
+ "updated": "2026-12-26T14:08:47+00:00"
 }
