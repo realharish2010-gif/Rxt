@@ -1,51 +1,11 @@
 {
  "schema": 1,
- "uncannily-specific-moment-viewers-recognise": {
-  "reels": 2,
-  "estimate": 0.98,
-  "range80": [
-   0.63,
-   1.53
-  ],
-  "confidence": "low",
-  "verdict": "still testing"
- },
- "information-performed-by-characters": {
-  "reels": 2,
-  "estimate": 0.96,
-  "range80": [
-   0.62,
-   1.5
-  ],
-  "confidence": "low",
-  "verdict": "still testing"
- },
- "open-on-an-unexplained-or-hidden-thing": {
+ "show-the-stages-from-raw-to-finished": {
   "reels": 2,
   "estimate": 1.07,
   "range80": [
-   0.68,
-   1.66
-  ],
-  "confidence": "low",
-  "verdict": "still testing"
- },
- "open-with-a-bold-claim": {
-  "reels": 2,
-  "estimate": 0.98,
-  "range80": [
-   0.63,
-   1.53
-  ],
-  "confidence": "low",
-  "verdict": "still testing"
- },
- "sudden-mishap-just-as-things-settle": {
-  "reels": 1,
-  "estimate": 0.99,
-  "range80": [
-   0.6,
-   1.63
+   0.69,
+   1.67
   ],
   "confidence": "low",
   "verdict": "still testing"
@@ -60,12 +20,12 @@
   "confidence": "low",
   "verdict": "still testing"
  },
- "secret-work-intercut-with-unaware-subject": {
+ "sudden-mishap-just-as-things-settle": {
   "reels": 1,
-  "estimate": 1.29,
+  "estimate": 0.99,
   "range80": [
-   0.78,
-   2.12
+   0.6,
+   1.63
   ],
   "confidence": "low",
   "verdict": "still testing"
@@ -80,12 +40,12 @@
   "confidence": "low",
   "verdict": "still testing"
  },
- "show-the-stages-from-raw-to-finished": {
+ "information-performed-by-characters": {
   "reels": 2,
-  "estimate": 1.07,
+  "estimate": 0.96,
   "range80": [
-   0.69,
-   1.67
+   0.62,
+   1.5
   ],
   "confidence": "low",
   "verdict": "still testing"
@@ -100,5 +60,45 @@
   "confidence": "low",
   "verdict": "still testing"
  },
- "updated": "2026-12-25T23:08:40+00:00"
+ "open-on-an-unexplained-or-hidden-thing": {
+  "reels": 2,
+  "estimate": 1.07,
+  "range80": [
+   0.68,
+   1.66
+  ],
+  "confidence": "low",
+  "verdict": "still testing"
+ },
+ "uncannily-specific-moment-viewers-recognise": {
+  "reels": 2,
+  "estimate": 0.98,
+  "range80": [
+   0.63,
+   1.53
+  ],
+  "confidence": "low",
+  "verdict": "still testing"
+ },
+ "open-with-a-bold-claim": {
+  "reels": 2,
+  "estimate": 0.98,
+  "range80": [
+   0.63,
+   1.53
+  ],
+  "confidence": "low",
+  "verdict": "still testing"
+ },
+ "secret-work-intercut-with-unaware-subject": {
+  "reels": 1,
+  "estimate": 1.29,
+  "range80": [
+   0.78,
+   2.12
+  ],
+  "confidence": "low",
+  "verdict": "still testing"
+ },
+ "updated": "2026-12-26T00:08:56+00:00"
 }
