@@ -1,91 +1,11 @@
 {
  "schema": 1,
- "sudden-mishap-just-as-things-settle": {
-  "reels": 1,
-  "estimate": 0.99,
-  "range80": [
-   0.58,
-   1.69
-  ],
-  "confidence": "low",
-  "verdict": "still testing"
- },
- "uncannily-specific-moment-viewers-recognise": {
-  "reels": 2,
-  "estimate": 0.98,
-  "range80": [
-   0.6,
-   1.58
-  ],
-  "confidence": "low",
-  "verdict": "still testing"
- },
  "open-with-a-bold-claim": {
   "reels": 2,
   "estimate": 0.98,
   "range80": [
    0.61,
    1.58
-  ],
-  "confidence": "low",
-  "verdict": "still testing"
- },
- "opening-line-speaks-straight-to-you": {
-  "reels": 5,
-  "estimate": 1.31,
-  "range80": [
-   0.9,
-   1.91
-  ],
-  "confidence": "low",
-  "verdict": "still testing"
- },
- "open-on-an-unexplained-or-hidden-thing": {
-  "reels": 2,
-  "estimate": 1.23,
-  "range80": [
-   0.76,
-   1.98
-  ],
-  "confidence": "low",
-  "verdict": "still testing"
- },
- "lead-viewer-to-judge-then-turn-it": {
-  "reels": 1,
-  "estimate": 1.45,
-  "range80": [
-   0.85,
-   2.48
-  ],
-  "confidence": "low",
-  "verdict": "still testing"
- },
- "information-performed-by-characters": {
-  "reels": 2,
-  "estimate": 0.96,
-  "range80": [
-   0.59,
-   1.55
-  ],
-  "confidence": "low",
-  "verdict": "still testing"
- },
- "show-the-stages-from-raw-to-finished": {
-  "reels": 2,
-  "estimate": 1.26,
-  "range80": [
-   0.78,
-   2.04
-  ],
-  "confidence": "low",
-  "verdict": "still testing"
- },
- "two-ways-of-living-side-by-side": {
-  "reels": 1,
-  "estimate": 1.09,
-  "range80": [
-   0.64,
-   1.86
   ],
   "confidence": "low",
   "verdict": "still testing"
@@ -100,5 +20,85 @@
   "confidence": "low",
   "verdict": "still testing"
  },
- "updated": "2026-12-26T14:58:48+00:00"
+ "show-the-stages-from-raw-to-finished": {
+  "reels": 2,
+  "estimate": 1.26,
+  "range80": [
+   0.78,
+   2.04
+  ],
+  "confidence": "low",
+  "verdict": "still testing"
+ },
+ "sudden-mishap-just-as-things-settle": {
+  "reels": 1,
+  "estimate": 0.99,
+  "range80": [
+   0.58,
+   1.69
+  ],
+  "confidence": "low",
+  "verdict": "still testing"
+ },
+ "information-performed-by-characters": {
+  "reels": 2,
+  "estimate": 0.96,
+  "range80": [
+   0.59,
+   1.55
+  ],
+  "confidence": "low",
+  "verdict": "still testing"
+ },
+ "open-on-an-unexplained-or-hidden-thing": {
+  "reels": 2,
+  "estimate": 1.23,
+  "range80": [
+   0.76,
+   1.98
+  ],
+  "confidence": "low",
+  "verdict": "still testing"
+ },
+ "opening-line-speaks-straight-to-you": {
+  "reels": 5,
+  "estimate": 1.31,
+  "range80": [
+   0.9,
+   1.91
+  ],
+  "confidence": "low",
+  "verdict": "still testing"
+ },
+ "uncannily-specific-moment-viewers-recognise": {
+  "reels": 2,
+  "estimate": 0.98,
+  "range80": [
+   0.6,
+   1.58
+  ],
+  "confidence": "low",
+  "verdict": "still testing"
+ },
+ "two-ways-of-living-side-by-side": {
+  "reels": 1,
+  "estimate": 1.09,
+  "range80": [
+   0.64,
+   1.86
+  ],
+  "confidence": "low",
+  "verdict": "still testing"
+ },
+ "lead-viewer-to-judge-then-turn-it": {
+  "reels": 1,
+  "estimate": 1.45,
+  "range80": [
+   0.85,
+   2.48
+  ],
+  "confidence": "low",
+  "verdict": "still testing"
+ },
+ "updated": "2026-12-26T16:09:21+00:00"
 }

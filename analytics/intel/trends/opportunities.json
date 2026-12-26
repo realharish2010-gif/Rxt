@@ -672,7 +672,7 @@
    "format": "Where did all your money go?",
    "viral_trend": "where-did-all-your-money-go",
    "created": "2026-12-23T12:53:50+00:00",
-   "status": "new",
+   "status": "expired",
    "local": false,
    "score": 6.4,
    "stage": "accelerating",
@@ -1116,10 +1116,105 @@
    ],
    "shareability_note": "Useful to send someone before they sign up for EMI.",
    "label": "AI-written idea from patterns counted in real videos; predicted, not yet tested on RXT"
+  },
+  {
+   "id": "action-and-cuts-locked-to-music-20261226",
+   "format_id": "action-and-cuts-locked-to-music",
+   "format": "Action and cuts locked to music",
+   "patterns": [
+    "action-and-cuts-locked-to-music"
+   ],
+   "created": "2026-12-26T16:09:50+00:00",
+   "local": false,
+   "status": "new",
+   "score": 8.9,
+   "stage": "mainstream",
+   "confidence": "medium",
+   "why": "Predictable sync is satisfying and makes viewers anticipate the next hit.",
+   "evidence": [
+    {
+     "kind": "watched",
+     "date": "2026-12-23T19:22:28+00:00",
+     "account": "gymshark",
+     "niche": "fitness and health",
+     "url": "https://www.instagram.com/reel/DhTXeTghpcs/",
+     "rel": 59.4,
+     "views": 1783974,
+     "note": "fast rhythm and stylish black and white aesthetics create strong motivation and aesthetic appeal."
+    },
+    {
+     "kind": "watched",
+     "date": "2026-12-03T05:08:55+00:00",
+     "account": "zomato",
+     "niche": "brands",
+     "url": "https://www.instagram.com/reel/DgeV0RkAF8U/",
+     "rel": 11.99,
+     "views": 21965494,
+     "note": "Curiosity about how a person with a disability manages intense delivery and sports keeps viewers engaged.",
+     "opening_words": "How long will you take to reach?"
+    },
+    {
+     "kind": "watched",
+     "date": "2026-12-18T14:00:06+00:00",
+     "account": "nick.digiovanni",
+     "niche": "food",
+     "url": "https://www.instagram.com/reel/DhF6xrtBdB0/",
+     "rel": 5.23,
+     "views": 2266174,
+     "note": "Humorous interaction between Santa and a chef, high-speed baking process, and the suspense of the naughty list.",
+     "opening_words": "Give me your cookie recipe."
+    },
+    {
+     "kind": "watched",
+     "date": "2026-12-19T17:49:18+00:00",
+     "account": "riswan_freestyle",
+     "niche": "sport and adventure",
+     "url": "https://www.instagram.com/reel/DhI5R-rzUIR/",
+     "rel": 4.58,
+     "views": 2422601,
+     "note": "The smooth transition from casual crowd interaction to jaw-dropping athletic skills keeps viewers hooked."
+    },
+    {
+     "kind": "watched",
+     "date": "2026-12-07T12:16:54+00:00",
+     "account": "yashrajmukhate",
+     "niche": "music and dance",
+     "url": "https://www.instagram.com/reel/DgpZ55fMD6x/",
+     "rel": 2.58,
+     "views": 3956671,
+     "note": "The contrast between serious dramatic soap opera acting and a bouncy electronic beat creates instant curiosity and humour.",
+     "opening_words": "Gen-Z Garba!"
+    }
+   ],
+   "window": "extra (best so far for Reels, 1.11x typical, low confidence)",
+   "title": "The Family Dinner Expense Bounce",
+   "adaptation": "Buddy snaps fingers and drops receipts onto a desk in sync with rhythmic beats, turning monthly spending sorting into a punchy visual sequence.",
+   "hooks": [
+    "Every time your phone dings with a family group transfer...",
+    "Rhythmically organizing your monthly budget before rent drops.",
+    "When social plans try to steal your emergency fund."
+   ],
+   "script": [
+    "Beat 1: Buddy drops grocery bill on desk.",
+    "Beat 2: Buddy slides dining out receipt into 'wants' bin.",
+    "Beat 3: Utility bill pops straight into 'needs' folder.",
+    "Beat 4: Buddy high-fives a piggy bank as savings land first.",
+    "Rule: Track expenses weekly so social dinners do not break monthly rent."
+   ],
+   "direction": "Fast 3D cuts locked to a percussive beat. Buddy bounces dynamically on every snare hit as budget categories fill up cleanly.",
+   "caption": "Sorting expenses does not have to feel chaotic. When you group your spending into needs, wants, and savings at the start of the week, unexpected family dinners will not derail your monthly health.",
+   "cta": "Save this Reel to try weekly expense sorting!",
+   "fits_genres": [
+    "survive-the-month",
+    "relatable-skit",
+    "roast-my-spending"
+   ],
+   "shareability_note": "Relatable beat timing makes people tag friends who overspend on weekend outings.",
+   "label": "AI-written idea from patterns counted in real videos; predicted, not yet tested on RXT"
   }
  ],
  "generated_for": "2026-12-22T14:08:56+00:00",
- "updated": "2026-12-26T15:05:36+00:00",
- "ideas_tried_at": "2026-12-23T15:14:21+00:00",
- "generated_at": "2026-12-23T15:14:38+00:00"
+ "updated": "2026-12-26T16:09:50+00:00",
+ "ideas_tried_at": "2026-12-26T16:09:21+00:00",
+ "generated_at": "2026-12-26T16:09:50+00:00"
 }

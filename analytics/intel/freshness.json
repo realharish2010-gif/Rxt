@@ -2,9 +2,9 @@
  "schema": 1,
  "sources": {
   "content": {
-   "last_try": "2026-12-26T14:58:48+00:00",
-   "last_ok": "2026-12-26T14:58:48+00:00",
-   "note": "72 posts on record, 6 updated"
+   "last_try": "2026-12-26T16:08:55+00:00",
+   "last_ok": "2026-12-26T16:08:55+00:00",
+   "note": "73 posts on record, 10 updated"
   },
   "backfill": {
    "last_try": "2026-12-13T05:15:50+00:00",
@@ -12,18 +12,18 @@
    "note": "97 legacy readings added"
   },
   "analysis": {
-   "last_try": "2026-12-26T14:58:48+00:00",
-   "last_ok": "2026-12-26T14:58:48+00:00",
+   "last_try": "2026-12-26T16:09:21+00:00",
+   "last_ok": "2026-12-26T16:09:21+00:00",
    "note": "42 posts analysed, 0 findings"
   },
   "learning": {
-   "last_try": "2026-12-26T14:58:48+00:00",
-   "last_ok": "2026-12-26T14:58:48+00:00",
+   "last_try": "2026-12-26T16:09:21+00:00",
+   "last_ok": "2026-12-26T16:09:21+00:00",
    "note": "44 Reels, 0 changes"
   },
   "tagging": {
-   "last_try": "2026-12-26T11:12:43+00:00",
-   "last_ok": "2026-12-26T11:12:43+00:00",
+   "last_try": "2026-12-26T16:09:21+00:00",
+   "last_ok": "2026-12-26T16:09:21+00:00",
    "note": "1 posts tagged"
   },
   "trends": {
@@ -32,15 +32,15 @@
    "note": "74 patterns from 61 hits and 31 ordinary videos"
   },
   "opportunities": {
-   "last_try": "2026-12-23T12:57:45+00:00",
-   "last_ok": "2026-12-23T12:57:45+00:00",
+   "last_try": "2026-12-26T16:09:50+00:00",
+   "last_ok": "2026-12-26T16:09:50+00:00",
    "note": "6 open"
   },
   "instagram": {
-   "last_try": "2026-12-26T14:58:48+00:00",
-   "last_ok": "2026-12-26T14:58:48+00:00",
-   "note": "1 readings, 2 calls",
-   "calls_last_run": 2,
+   "last_try": "2026-12-26T16:08:56+00:00",
+   "last_ok": "2026-12-26T16:08:56+00:00",
+   "note": "0 readings, 1 calls",
+   "calls_last_run": 1,
    "paused_until": null
   },
   "trend_scouts": {
@@ -50,5 +50,5 @@
    "error": "india scout: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.g; world scout: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded"
   }
  },
- "updated": "2026-12-26T15:05:36+00:00"
+ "updated": "2026-12-26T16:09:50+00:00"
 }

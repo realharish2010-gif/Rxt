@@ -1221,7 +1221,8 @@
     "topic_cluster": "credit",
     "objective": "educate"
    },
-   "tags_by": "gemini"
+   "tags_by": "gemini",
+   "by_hand": null
   },
   "18082291937765050": {
    "topic": "Red flag, green flag: a first date's money moves (checking prices, paying a date bill with grocery money, saying yes to a split)",
@@ -1358,8 +1359,7 @@
     "topic_cluster": "family and social money",
     "objective": "entertain"
    },
-   "tags_by": "gemini",
-   "by_hand": null
+   "tags_by": "gemini"
   },
   "18363263683170823": {
    "media_id": "18363263683170823",
@@ -1502,8 +1502,7 @@
     "topic_cluster": "spending habits",
     "objective": "educate"
    },
-   "tags_by": "gemini",
-   "by_hand": null
+   "tags_by": "gemini"
   },
   "17921816763470955": {
    "topic": "Starting early vs starting late: 10 early years of ₹3,000 a month beside 25 later years of the same ₹3,000 a month",
@@ -1643,8 +1642,7 @@
     "topic_cluster": "investing and compounding",
     "objective": "educate"
    },
-   "tags_by": "gemini",
-   "by_hand": null
+   "tags_by": "gemini"
   },
   "17963280165018177": {
    "media_id": "17963280165018177",
@@ -1800,7 +1798,8 @@
     "topic_cluster": "emergency fund",
     "objective": "entertain"
    },
-   "tags_by": "gemini"
+   "tags_by": "gemini",
+   "by_hand": null
   },
   "18459718135126641": {
    "topic": "Automating small savings habits and plain-language guidance",
@@ -1835,10 +1834,7 @@
     "topic_cluster": "saving",
     "objective": "educate"
    },
-   "tags_by": "gemini",
-   "by_hand": null,
-   "genre": null,
-   "style": null
+   "tags_by": "gemini"
   },
   "18029233541715423": {
    "topic": "A 2 AM shopping cart cooling off in the fridge",
@@ -1958,7 +1954,8 @@
     "topic_cluster": "spending habits",
     "objective": "entertain"
    },
-   "tags_by": "gemini"
+   "tags_by": "gemini",
+   "by_hand": null
   },
   "18123626627598390": {
    "topic": "Looking rich vs being rich: a broke man is mistaken for a donor for one night",
@@ -2092,7 +2089,8 @@
     "topic_cluster": "family and social money",
     "objective": "entertain"
    },
-   "tags_by": "gemini"
+   "tags_by": "gemini",
+   "by_hand": null
   },
   "18182106889452278": {
    "media_id": "18182106889452278",
@@ -2256,8 +2254,7 @@
     "topic_cluster": "spending habits",
     "objective": "educate"
    },
-   "tags_by": "gemini",
-   "by_hand": null
+   "tags_by": "gemini"
   },
   "18082481090744476": {
    "topic": "dunking a biscuit in chai",
@@ -2317,8 +2314,7 @@
     "topic_cluster": "family and social money",
     "objective": "entertain"
    },
-   "tags_by": "gemini",
-   "by_hand": null
+   "tags_by": "gemini"
   },
   "18013703502061450": {
    "topic": "Red flag, green flag: secret savings out of a couple's joint account (Mummy's emergency fund vs Papa's bike)",
@@ -2464,7 +2460,8 @@
     "topic_cluster": "emergency fund",
     "objective": "educate"
    },
-   "tags_by": "gemini"
+   "tags_by": "gemini",
+   "by_hand": null
   },
   "18115024229310451": {
    "media_id": "18115024229310451",
@@ -2598,8 +2595,7 @@
     "topic_cluster": "spending habits",
     "objective": "educate"
    },
-   "tags_by": "gemini",
-   "by_hand": null
+   "tags_by": "gemini"
   },
   "17909534214433581": {
    "media_id": "17909534214433581",
@@ -2756,8 +2752,7 @@
     "topic_cluster": "emergency fund",
     "objective": "educate"
    },
-   "tags_by": "gemini",
-   "by_hand": null
+   "tags_by": "gemini"
   },
   "18117185186281353": {
    "topic": "A fixed ₹5,000 a month against saving one rupee more every day for a year",
@@ -2884,7 +2879,8 @@
     "topic_cluster": "saving",
     "objective": "educate"
    },
-   "tags_by": "gemini"
+   "tags_by": "gemini",
+   "by_hand": null
   },
   "17999349665847150": {
    "topic": "Busting myths about seeking money guidance",
@@ -2919,10 +2915,7 @@
     "topic_cluster": "about RXT",
     "objective": "promote RXT"
    },
-   "tags_by": "gemini",
-   "by_hand": null,
-   "genre": null,
-   "style": null
+   "tags_by": "gemini"
   },
   "18004957404044266": {
    "media_id": "18004957404044266",
@@ -2945,7 +2938,47 @@
     "objective": "promote RXT"
    },
    "tags_by": "gemini"
+  },
+  "18063783587563810": {
+   "topic": "Budgeting for viral food trends without breaking monthly savings",
+   "hook": "Expectation vs Reality: Buying Every Viral Dessert",
+   "template": "brutal",
+   "content_type": "general trends",
+   "hook_style": "common mistake",
+   "topic_area": "budgeting",
+   "angle": "general trends",
+   "slot": "evening",
+   "post_time": "21:00",
+   "local_day": "2026-12-26",
+   "format": "carousel",
+   "run_id": "51948775523",
+   "forced": false,
+   "media_id": "18063783587563810",
+   "folder": "2026-12-26_125042",
+   "published_at": "2026-12-26T15:39:27+00:00",
+   "trend": {
+    "id": "gt-year-ender-2026-from-korean-buns-to-japanese-cheesecakes",
+    "headline": "Viral Global Desserts Trend",
+    "source": "Herzindagi",
+    "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPNDI2MUVBZ25QSGtPVEZyajB5Rk40WWhkQ3g2TmlvbW5TSkhBSGVSR2VOdWZYYXFDb2hTNGNuekJUbWpRTktoMC1yRWkwdnhkdS0wV2RiSUx3cWRSQmN5cHoxSHBNdGVTMElpN255OUN4YVB3ekJCTXBmdU9YZWJ1LXE4N0NTd0VCMEtsWjY0aDRFdUE4N256RGVkSUlzS2FGR0k4QlBMLVQyUUxNejkyMnVLTjVZYzczZk8yck4xZ1UtczhtSFBwS0ItUjQyQdIB1AFBVV95cUxNSkptRVlsZ2xMU0xQWFVWaEh3dG9id2tWSVFDOVRPYURTTFJSNHBPaXVoZDdLMTFXT2Q1a2trMGtob3FHZEgxRHNZbWhVYnpQWXp6SVZpZlM4bUtVN1JBS1E1c1ZRXy1fODM3bU54LVhfdFVmWGlhV1lhcE0zSkFsWEs0QUVtcDUybkYtQnM5RnRzaTBLMHNQVTJKdWw0UnRDZ1FGNWVna2wydFlEVjRLUmdaMkNCdDl5MjJJaVlQTUg2LUx4LWRUQklIY0U0ZG13MVVYWg?oc=5"
+   },
+   "target_audience": "RXT is a financial health clinic. It helps individuals build financial health through simple financial education and guidance: budgeting, saving, debt, credit, emergency funds, insurance basics, and making informed money decisions. The audience is everyday people who feel unsure about money and want",
+   "record": "partial",
+   "caption": "Want to try viral desserts without busting your monthly budget? 🍰\n\nGlobal treats like Korean buns and Japanese cheesecakes are super fun to try, but frequent impulse orders can catch your monthly wallet off guard. Setting up a dedicated guilt-free spending limit keeps your cravings satisfied while your savings stay safe. 💡\n\nWhat viral food trend have you tried recently?\n\nSave this for later and share it with someone who needs it.\n\n#FinancialHealth #BudgetingTips #MoneyManagement #SmartSpending #FinancialEducation #Budgeting #PersonalFinance\n\nEducational content only. This is not personalised financial advice.",
+   "cta": "Save this for later and share it with someone who needs it.",
+   "cta_from": "caption",
+   "permalink": "https://www.instagram.com/p/Dhasb3LJVwB/",
+   "posted_at": "2026-12-26T15:39:23+00:00",
+   "tag_answers": 1,
+   "tags": {
+    "hook_type": "relatable situation",
+    "structure": "comparison",
+    "cta_type": "save",
+    "topic_cluster": "budgeting",
+    "objective": "educate"
+   },
+   "tags_by": "gemini"
   }
  },
- "updated": "2026-12-26T14:58:48+00:00"
+ "updated": "2026-12-26T16:09:21+00:00"
 }
