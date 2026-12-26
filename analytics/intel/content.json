@@ -1221,7 +1221,8 @@
     "topic_cluster": "credit",
     "objective": "educate"
    },
-   "tags_by": "gemini"
+   "tags_by": "gemini",
+   "by_hand": null
   },
   "18082291937765050": {
    "topic": "Red flag, green flag: a first date's money moves (checking prices, paying a date bill with grocery money, saying yes to a split)",
@@ -1358,8 +1359,7 @@
     "topic_cluster": "family and social money",
     "objective": "entertain"
    },
-   "tags_by": "gemini",
-   "by_hand": null
+   "tags_by": "gemini"
   },
   "18363263683170823": {
    "media_id": "18363263683170823",
@@ -1502,8 +1502,7 @@
     "topic_cluster": "spending habits",
     "objective": "educate"
    },
-   "tags_by": "gemini",
-   "by_hand": null
+   "tags_by": "gemini"
   },
   "17921816763470955": {
    "topic": "Starting early vs starting late: 10 early years of ₹3,000 a month beside 25 later years of the same ₹3,000 a month",
@@ -1643,8 +1642,7 @@
     "topic_cluster": "investing and compounding",
     "objective": "educate"
    },
-   "tags_by": "gemini",
-   "by_hand": null
+   "tags_by": "gemini"
   },
   "17963280165018177": {
    "media_id": "17963280165018177",
@@ -1800,7 +1798,8 @@
     "topic_cluster": "emergency fund",
     "objective": "entertain"
    },
-   "tags_by": "gemini"
+   "tags_by": "gemini",
+   "by_hand": null
   },
   "18459718135126641": {
    "topic": "Automating small savings habits and plain-language guidance",
@@ -1835,10 +1834,7 @@
     "topic_cluster": "saving",
     "objective": "educate"
    },
-   "tags_by": "gemini",
-   "by_hand": null,
-   "genre": null,
-   "style": null
+   "tags_by": "gemini"
   },
   "18029233541715423": {
    "topic": "A 2 AM shopping cart cooling off in the fridge",
@@ -1958,7 +1954,8 @@
     "topic_cluster": "spending habits",
     "objective": "entertain"
    },
-   "tags_by": "gemini"
+   "tags_by": "gemini",
+   "by_hand": null
   },
   "18123626627598390": {
    "topic": "Looking rich vs being rich: a broke man is mistaken for a donor for one night",
@@ -2092,7 +2089,8 @@
     "topic_cluster": "family and social money",
     "objective": "entertain"
    },
-   "tags_by": "gemini"
+   "tags_by": "gemini",
+   "by_hand": null
   },
   "18182106889452278": {
    "media_id": "18182106889452278",
@@ -2256,8 +2254,7 @@
     "topic_cluster": "spending habits",
     "objective": "educate"
    },
-   "tags_by": "gemini",
-   "by_hand": null
+   "tags_by": "gemini"
   },
   "18082481090744476": {
    "topic": "dunking a biscuit in chai",
@@ -2317,8 +2314,7 @@
     "topic_cluster": "family and social money",
     "objective": "entertain"
    },
-   "tags_by": "gemini",
-   "by_hand": null
+   "tags_by": "gemini"
   },
   "18013703502061450": {
    "topic": "Red flag, green flag: secret savings out of a couple's joint account (Mummy's emergency fund vs Papa's bike)",
@@ -2464,7 +2460,8 @@
     "topic_cluster": "emergency fund",
     "objective": "educate"
    },
-   "tags_by": "gemini"
+   "tags_by": "gemini",
+   "by_hand": null
   },
   "18115024229310451": {
    "media_id": "18115024229310451",
@@ -2598,8 +2595,7 @@
     "topic_cluster": "spending habits",
     "objective": "educate"
    },
-   "tags_by": "gemini",
-   "by_hand": null
+   "tags_by": "gemini"
   },
   "17909534214433581": {
    "media_id": "17909534214433581",
@@ -2756,8 +2752,7 @@
     "topic_cluster": "emergency fund",
     "objective": "educate"
    },
-   "tags_by": "gemini",
-   "by_hand": null
+   "tags_by": "gemini"
   },
   "18117185186281353": {
    "topic": "A fixed ₹5,000 a month against saving one rupee more every day for a year",
@@ -2884,8 +2879,44 @@
     "topic_cluster": "saving",
     "objective": "educate"
    },
+   "tags_by": "gemini",
+   "by_hand": null
+  },
+  "17999349665847150": {
+   "topic": "Busting myths about seeking money guidance",
+   "hook": "Waiting until you're wealthy to get money help",
+   "template": "spray",
+   "content_type": "promotional",
+   "hook_style": "common mistake",
+   "topic_area": "money habits and mindset",
+   "angle": "promotional",
+   "promo_angle": "myths about getting money help",
+   "slot": "midday",
+   "post_time": "13:00",
+   "local_day": "2026-12-26",
+   "format": "carousel",
+   "run_id": "51897758695",
+   "forced": false,
+   "media_id": "17999349665847150",
+   "folder": "2026-12-26_044222",
+   "published_at": "2026-12-26T07:30:46+00:00",
+   "target_audience": "RXT is a financial health clinic. It helps individuals build financial health through simple financial education and guidance: budgeting, saving, debt, credit, emergency funds, insurance basics, and making informed money decisions. The audience is everyday people who feel unsure about money and want",
+   "record": "partial",
+   "caption": "Waiting until your bank balance looks impressive to seek money guidance is a common trap. 💡\n\nYou do not need a massive salary or complicated spreadsheets to build solid financial health. At RXT Financial Health Clinic, we provide simple education and guidance for everyday people who want clear, practical steps. We cover the essentials like budgeting, saving, debt, credit, emergency funds, and insurance basics—explained in plain language, without jargon or selling financial products.\n\nWhat is one money topic you wish was explained more simply?\n\nSave this for later and share it with someone who needs it.\n#FinancialHealth #MoneyMindset #BudgetingBasics #PersonalFinanceIndia #MoneyHabits #FinancialLiteracy #LearnMoney\n\nEducational content only. This is not personalised financial advice.",
+   "cta": "Save this for later and share it with someone who needs it.",
+   "cta_from": "caption",
+   "permalink": "https://www.instagram.com/p/DhZ0gnLGlw6/",
+   "posted_at": "2026-12-26T07:30:42+00:00",
+   "tag_answers": 1,
+   "tags": {
+    "hook_type": "relatable situation",
+    "structure": "explainer",
+    "cta_type": "save",
+    "topic_cluster": "about RXT",
+    "objective": "promote RXT"
+   },
    "tags_by": "gemini"
   }
  },
- "updated": "2026-12-26T07:08:53+00:00"
+ "updated": "2026-12-26T08:13:37+00:00"
 }
