@@ -466,5 +466,32 @@
     "forced": false,
     "run_id": "51897758695",
     "at": "2026-12-26T07:30:46+00:00"
+  },
+  {
+    "day": "2026-12-26",
+    "folder": "2026-12-26_125042",
+    "topic": "Budgeting for viral food trends without breaking monthly savings",
+    "template": "brutal",
+    "hook": "Expectation vs Reality: Buying Every Viral Dessert",
+    "content_type": "general trends",
+    "hook_style": "common mistake",
+    "topic_area": "budgeting",
+    "angle": "general trends",
+    "trend": {
+      "id": "gt-year-ender-2026-from-korean-buns-to-japanese-cheesecakes",
+      "headline": "Viral Global Desserts Trend",
+      "source": "Herzindagi",
+      "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPNDI2MUVBZ25QSGtPVEZyajB5Rk40WWhkQ3g2TmlvbW5TSkhBSGVSR2VOdWZYYXFDb2hTNGNuekJUbWpRTktoMC1yRWkwdnhkdS0wV2RiSUx3cWRSQmN5cHoxSHBNdGVTMElpN255OUN4YVB3ekJCTXBmdU9YZWJ1LXE4N0NTd0VCMEtsWjY0aDRFdUE4N256RGVkSUlzS2FGR0k4QlBMLVQyUUxNejkyMnVLTjVZYzczZk8yck4xZ1UtczhtSFBwS0ItUjQyQdIB1AFBVV95cUxNSkptRVlsZ2xMU0xQWFVWaEh3dG9id2tWSVFDOVRPYURTTFJSNHBPaXVoZDdLMTFXT2Q1a2trMGtob3FHZEgxRHNZbWhVYnpQWXp6SVZpZlM4bUtVN1JBS1E1c1ZRXy1fODM3bU54LVhfdFVmWGlhV1lhcE0zSkFsWEs0QUVtcDUybkYtQnM5RnRzaTBLMHNQVTJKdWw0UnRDZ1FGNWVna2wydFlEVjRLUmdaMkNCdDl5MjJJaVlQTUg2LUx4LWRUQklIY0U0ZG13MVVYWg?oc=5",
+      "published": "2026-12-24T11:44:02+00:00",
+      "format": "general trends"
+    },
+    "slot": "evening",
+    "post_time": "21:00",
+    "local_day": "2026-12-26",
+    "format": "carousel",
+    "media_id": "18063783587563810",
+    "forced": false,
+    "run_id": "51948775523",
+    "at": "2026-12-26T15:39:27+00:00"
   }
 ]
