@@ -555,5 +555,25 @@
         "id": "1181784747786163"
       }
     }
+  },
+  {
+    "day": "2026-12-27",
+    "folder": "2026-12-27_205700",
+    "topic": "Everyday signs you need a financial health checkup",
+    "template": "brutal",
+    "hook": "Money confusion is not a personal failure.",
+    "content_type": "promotional",
+    "hook_style": "bold clear statement",
+    "topic_area": "money habits and mindset",
+    "angle": "promotional",
+    "promo_angle": "is this you?",
+    "slot": "midday",
+    "post_time": "13:00",
+    "local_day": "2026-12-28",
+    "format": "carousel",
+    "media_id": "18123477977099313",
+    "forced": false,
+    "run_id": "52159845132",
+    "at": "2026-12-27T21:02:12+00:00"
   }
 ]
