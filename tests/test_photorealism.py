@@ -22,12 +22,10 @@ DIR = ROOT / "reel_styles" / STYLE
 
 
 class TheStyle(unittest.TestCase):
-    def test_it_can_be_picked_and_is_used_only_then(self):
+    def test_it_can_be_picked(self):
+        # whether it is the default or in Rotate is Harish's switch on the dashboard (on since 2026-12-27), so not tested
         s = styles.load()[STYLE]
         self.assertEqual((s["engine"], s["look_of"]), ("blender", None))
-        set_ = json.loads((ROOT / "reel_styles" / "styles.json").read_text())
-        self.assertNotEqual(set_.get("default"), STYLE)
-        self.assertNotIn(STYLE, set_.get("rotation", []))
 
     def test_the_buddy_is_satin_gold(self):
         """Harish: "buddy, too shiny". The coin's metal scatters what it reflects, it is no mirror."""
