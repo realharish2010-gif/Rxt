@@ -406,8 +406,10 @@ Look closely at every picture and be strict: these videos must pass for real foo
  to doors, cars, chairs; it is 1.55 m tall), "dark" (hard to see), "bright" (mostly white), "blurry" (the place is soft like a small
  picture made big), "light" (the coin is lit quite differently from the place), "blocked" (something in front hides the coin),
  "frozen" (big waves, splashing water, moving traffic or people that would have to move), "dull" (nothing to look at)
-"people": true if a person can be recognised, or people stand close by
-"brands": true if the name or logo of a real company, or a number plate, can be read
+"people": true if there is any person in the place, also small, far away, from behind or only as a dark shape (look along railings, benches
+ and pavements)
+"brands": true if the name or logo of a real company (also far away on a building, on goods in a shelf, or in another language), or a number
+ plate, can be read
 "soft": true if the character stands on grass, sand, snow or leaves
 "sensitive": true if it is a place of worship, a grave or memorial, a hospital, a prison, a military place, or anything sad or adult
 "about": what is seen behind the coin, for the director, at most 10 words
