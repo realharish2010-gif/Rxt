@@ -251,7 +251,47 @@ def distances(s, nets, fov=80, n=1036, say=print):
         inv[(q <= q.min() + .04 * span) & (d[..., 2] / ln > .17)] = 0
         inv[inv < 1 / 250] = 0
         lay(yaw, 38, (inv / ln).astype(np.float32), .5)
-    return np.where(den < 1e-3, 0, num / den).astype(np.float32), eye
+    return _posts(np.where(den < 1e-3, 0, num / den).astype(np.float32), s, nets), eye
+
+
+def _posts(inv, s, nets, fov=30, n=714, pitch=-4):
+    """Along the horizon once more from close up: thin things that stand there (bollards, the feet of lamp posts) come out blurred or
+    not at all in a wide look. Whatever is upright and clearly nearer than what is right beside it goes into the map. A mast against
+    the sky that the wide look left where the houses are stays there: its thin arms would not come along."""
+    h0, w0 = inv.shape
+    new, half, tall = np.zeros_like(inv), 12, 2 * h0 // 180
+    e = elevation(h0)[row(pitch + half, h0):row(pitch - half, h0), None]
+    for yaw in range(0, 360, 2 * half):
+        q = nets.nearer(tone(look(s, yaw, pitch, fov, n)))
+        d = rays(yaw, pitch, fov, n, n)
+        ln = np.linalg.norm(d, axis=-1)
+        known = cv2.remap(inv, *at(d, w0, h0), cv2.INTER_LINEAR, borderMode=cv2.BORDER_WRAP) * ln
+        k, b = _line(q, known, known > 0)
+        if k <= 0:
+            continue
+        z = (np.maximum(k * q + b, 0) / ln).astype(np.float32)
+        around = cv2.morphologyEx(z, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (39, 39)))          # 1.6 degrees
+        z = cv2.dilate(np.where(z > 1.18 * around + .003, z, 0), np.ones((3, 3), np.uint8))
+        cols = np.arange(int((yaw - half + 180) / 360 * w0), int((yaw + half + 180) / 360 * w0))
+        a = (cols + .5) / w0 * 2 * np.pi - np.pi
+        c = np.stack([np.sin(a) * np.cos(e), np.cos(a) * np.cos(e), np.sin(e) * np.ones_like(a)], -1) @ axes(yaw, pitch)
+        f = n / 2 / math.tan(math.radians(fov) / 2)
+        x = cv2.remap(z, (c[..., 0] / -c[..., 2] * f + n / 2 - .5).astype(np.float32), (c[..., 1] / c[..., 2] * f + n / 2 - .5).astype(np.float32), cv2.INTER_LINEAR)
+        up = cv2.morphologyEx((x > 0).astype(np.uint8), cv2.MORPH_OPEN, np.ones((tall, 1), np.uint8))
+        here = np.ix_(np.arange(len(e)) + row(pitch + half, h0), cols % w0)
+        new[here] = x * up
+    ell = lambda k: cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (k, k))
+    known = inv > 1.15 * _round(inv, 40, lambda y: cv2.morphologyEx(y, cv2.MORPH_OPEN, ell(19)))
+    n, lab, box, _ = cv2.connectedComponentsWithStats(_twice(new > 0))
+    for i in range(1, n):
+        x, y, wide, high, area = box[i]
+        if x >= w0:
+            continue
+        m = lab[y:y + high] == i
+        m = m[:, :w0] | m[:, w0:]
+        if y < row(3, h0) and known[y:y + high][m].mean() < .3:
+            new[y:y + high][m] = 0
+    return np.maximum(inv, new)
 
 
 def _round(x, m, fn):
@@ -435,6 +475,15 @@ def _depths(own, inv, seen_from, plane):
                 if plane[r, 0] >= far:
                     break
                 inv[r, cols] = np.where(own[r, cols], far, inv[r, cols])
+    # and a short one, a bollard, is as far away as a whole
+    slim = own & ~done & ~(_round(own.astype(np.uint8), 200, lambda y: cv2.morphologyEx(y, cv2.MORPH_OPEN, np.ones((1, 2 * w // 360), np.uint8))) > 0)
+    n, lab, box, _ = cv2.connectedComponentsWithStats(_twice(slim))
+    for i in range(1, n):
+        x, y, wide, high, area = box[i]
+        if x < w and high > 1.5 * h / 180 and high > 2.5 * area / high:
+            m = lab[y:y + high] == i
+            m = m[:, :w] | m[:, w:]
+            inv[y:y + high][m] = np.median(inv[y:y + high][m])
     k = lambda y: _round(y.astype(np.float32), 40, lambda z: cv2.GaussianBlur(z, (0, 0), 2))
     return np.where(own, k(inv) / np.maximum(k(own), 1e-3), 0).astype(np.float32)
 
@@ -744,6 +793,8 @@ def world(inv, eye, say=print):
     sky = (inv < 1 / 300) & (e > np.radians(1))
     over = np.where(sky | (e < np.radians(-48)), 0, whole / base)
     seed = cv2.morphologyEx(((over > 1.3) & (more > .025)).astype(np.uint8), cv2.MORPH_OPEN, ell(7))
+    post = (over > 1.3) & (more > .012) & (e > np.radians(-20)) & (e < np.radians(12))      # thin ones, where they are tall
+    seed |= cv2.morphologyEx(post.astype(np.uint8), cv2.MORPH_OPEN, np.ones((2 * h0 // 180, 3), np.uint8))
     n, lab = cv2.connectedComponents(_twice((over > np.where(e < np.radians(-2), 1.22, 1.12)) & (more > .012)))
     hit = np.zeros(n, bool)
     hit[np.unique(lab[_twice(seed) > 0])] = True

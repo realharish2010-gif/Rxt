@@ -16,7 +16,7 @@
   "lit": [0.12011, 0.08082, 0.07846],
   "when": "morning"
  },
- "data": {"commit": "4bb12819fa4a0e6a7606aef58fd286f018891b24", "file": "potsdamer_platz-1.bin", "sha256": "f8baa13b3aeb4b7201214b8ae89e05bcc7852ad2a71bf65bfa81b44b2d677ff4", "bytes": 24227872},
+ "data": {"commit": "de3b879d7ae7a65e5a90f6d1e60ffd79fab9950e", "file": "potsdamer_platz-2.bin", "sha256": "1ed0e4ec8f71aafda8ef177db9722e7b74f3779f9f89833b2ad8f38adc56952b", "bytes": 24371232},
  "samples": [8, 8],
  "work": 0.3,
  "transparent": true,
@@ -50,7 +50,6 @@
   "ev": 0.22
  },
  "spots": {
-  "avenue": {"about": "wide avenue with office blocks and a red path", "mark": [1.864, 2.222], "az": 40, "view": [22, 58], "cam": [[-0.75, -1.9, 0.3], [0.75, 2.0, 2.1]], "room": 0.7, "gold": [0.97, 0.8, 0.68]},
-  "street": {"about": "curved glass tower across the street", "mark": [2.889, 0.253], "az": 85, "view": [67, 103], "cam": [[-0.75, -1.9, 0.3], [0.75, 2.0, 2.1]], "room": 1.3, "gold": [0.96, 0.8, 0.68]}
+  "avenue": {"about": "wide avenue with office blocks and a red path", "mark": [1.864, 2.222], "az": 40, "view": [22, 58], "cam": [[-0.75, -1.9, 0.3], [0.75, 2.0, 2.1]], "room": 0.7, "gold": [0.97, 0.8, 0.68]}
  }
 }

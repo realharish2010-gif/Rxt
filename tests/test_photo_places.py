@@ -221,6 +221,22 @@ class Measuring(unittest.TestCase):
         self.assertAlmostEqual(float(np.nanmedian(x)), 112 + 300 * there[0] / there[1], delta=3)
         self.assertLess(red.mean(), 1.6 * 300 * .19 / there[1] / 225)                         # and no wider: nothing is smeared beside it
 
+    def test_a_closer_look_finds_thin_posts(self):
+        e, a = pm.elevation(2048)[:, None], ((np.arange(4096) + .5) / 4096 * 2 * np.pi - np.pi)[None]
+        plane = np.maximum(-np.sin(e), 0) / self.EYE
+        square = np.maximum(plane, np.cos(e) / 40).astype(np.float32) * np.ones_like(a, np.float32)                 # houses 40 m away all around
+        post = (np.abs(a - np.radians(20)) < np.radians(.3)) & (np.cos(e) / 8 > plane) & (e < -np.arctan(.5 / 8))      # 8 m away, 1 m high, 8 cm wide
+
+        class Nets:                                                                                                # the "photo" shows how near everything is
+            def nearer(self, im):
+                return im[..., 0] * np.linalg.norm(pm.rays(0, 0, 30, len(im), len(im)), axis=-1) * 3 + .2
+        with mock.patch.object(pm, "tone", lambda x: x):
+            found = pm._posts(square, np.repeat(np.where(post, np.cos(e) / 8, square)[..., None], 3, 2).astype(np.float32), Nets())
+        self.assertGreater((found > 1.15 * square)[post & (e > np.radians(-8))].mean(), .8)
+        self.assertLess((found > 1.05 * square)[cv2.dilate(post.astype(np.uint8), np.ones((9, 9))) == 0].mean(), 1e-5)      # and nothing else
+        shape, r = pm.world(found, self.EYE, say=lambda *a: None), pm.row(-5, 2048)
+        self.assertAlmostEqual(float(np.cos(e[r, 0]) / shape["near"][r, int((20 + 180) / 360 * 4096)]), 8, delta=.6)
+
     def test_the_corner_of_a_house_is_a_wall_and_a_tree_is_not(self):
         az = (np.arange(4096) + .5) / 4096 * 360 - 180
         house = np.sin(np.radians(45 - np.minimum(np.abs(az - 10), 25))) / np.sin(np.radians(45)) / 20         # its corner 20 m away, its sides go off at 45 degrees
