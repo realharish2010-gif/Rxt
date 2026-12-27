@@ -28,13 +28,19 @@
       "cinematic-real",
       "coin-noir"
     ],
-    "scam-exposed": "coin-noir",
+    "scam-exposed": [
+      "coin-noir",
+      "photorealism"
+    ],
     "trailer-parody": [
       "retro-tv",
       "cinematic-real",
       "coin-noir"
     ],
-    "hot-take": "cinematic-real",
+    "hot-take": [
+      "cinematic-real",
+      "photorealism"
+    ],
     "red-flag-green-flag": [
       "retro-tv",
       "inked-cutout"
@@ -47,10 +53,14 @@
       "inked-cutout",
       "coin-city"
     ],
-    "big-number": "coin-city",
+    "big-number": [
+      "coin-city",
+      "photorealism"
+    ],
     "time-traveller": [
       "inked-cutout",
-      "retro-tv"
+      "retro-tv",
+      "photorealism"
     ],
     "who-wins": [
       "cinematic-real",
