@@ -391,6 +391,15 @@ class Measuring(unittest.TestCase):
         for n in range(3):
             self.assertLess(float(np.percentile(np.abs(seen["before", n] - seen["after", n]), 99.5)), .03, n)
 
+    def test_a_photo_of_an_odd_size_can_be_trimmed(self):
+        ends = np.zeros((16, 32), np.float32)
+        ends[:, :8] = ends[:, -8:] = 1                                    # what lies behind: at both ends of the picture
+        for h, w in ((512, 1024), (515, 1031)):                           # one library photo is 16500 wide, not 16384
+            big = pp._bigger(ends, h, w)
+            self.assertEqual(big.shape, (h, w))
+            self.assertAlmostEqual(float(np.abs(big[:, 0] - big[:, -1]).max()), 0, places=3)
+            self.assertEqual((big[h // 2, w // 8], big[h // 2, w // 2]), (1, 0))
+
     def test_a_photo_without_any_ground(self):
         e = pm.elevation(2048)[:, None]
         with self.assertRaises(pm.NoGround):                              # a well: walls all round, 1 m away

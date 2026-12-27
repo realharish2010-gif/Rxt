@@ -1,0 +1,55 @@
+{
+ "title": "Warm timber restaurant",
+ "about": "warm, rustic, quiet daylight",
+ "type": "restaurant",
+ "dark": false,
+ "made": "2026-12-27",
+ "source": {
+  "photo": "warm_restaurant",
+  "from": "Poly Haven (CC0)",
+  "page": "https://polyhaven.com/a/warm_restaurant",
+  "by": ["Greg Zaal", "Jarod Guest"]
+ },
+ "photo": {
+  "eye": 1.262,
+  "near": 0.92656,
+  "ground": [0.6908, 0.535, 0.4441],
+  "lit": [0.19639, 0.10737, 0.07661]
+ },
+ "data": {"commit": "cbb0caecb973c4b0b9ab25384310ed70aeeddf25", "file": "warm_restaurant-1.bin", "sha256": "e552bd038e451b68b2f7c65c2de0df4afd7a2ead0ea03e373aa845e5c7386462", "bytes": 33433632},
+ "samples": [8, 8],
+ "work": 0.3,
+ "transparent": true,
+ "own_glare": 0.3,
+ "behind": [
+  [-5, 12, 5.2, 6, 5, 1, 0.92, 0.8, 0.5],
+  [7.5, 11, 4.2, 4, 6, 1, 0.8, 0.64, 0.4],
+  [0, 14, 1.6, 26, 1.0, 1, 0.88, 0.7, 0.4],
+  [0, 15, 6.0, 28, 12, 1, 0.85, 0.65, 0.1]
+ ],
+ "cycles": {
+  "max_bounces": 6,
+  "diffuse_bounces": 3,
+  "glossy_bounces": 3,
+  "transmission_bounces": 4,
+  "transparent_max_bounces": 8,
+  "volume_bounces": 0,
+  "use_light_tree": false,
+  "sample_clamp_indirect": 6.0,
+  "sample_clamp_direct": 0.0,
+  "blur_glossy": 0.4,
+  "caustics_reflective": false,
+  "caustics_refractive": false
+ },
+ "look": {
+  "keep": 0.2,
+  "bloom": 0.03,
+  "vignette": 0.16,
+  "grain": 0.0075,
+  "scale": 0.555,
+  "ev": 1.2
+ },
+ "spots": {
+  "roof": {"about": "timber roof, white brick arches, wicker chairs", "mark": [-2.856, 0.504], "az": -80, "view": [-92, -68], "cam": [[-0.12, -0.25, 0.96], [0.22, 0.5, 1.46]], "room": 0.4, "gold": [0.59, 0.6, 0.51]}
+ }
+}

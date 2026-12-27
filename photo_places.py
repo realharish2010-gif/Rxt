@@ -265,6 +265,15 @@ def in_sight(shape, spots, half=27, rows=256):
     return cv2.GaussianBlur(cv2.dilate(wide, np.ones((9, 9), np.uint8)), (0, 0), 1.2)[:, 8:-8]
 
 
+def _bigger(x, h, w):
+    """A small picture of all around made h x w points big, without a seam where its left and right ends meet."""
+    import cv2
+    import numpy as np
+    more = -(-w // x.shape[1])                                            # not every photo is a multiple of it wide
+    wide = cv2.resize(np.concatenate([x[:, -1:], x, x[:, :1]], 1), (w + 2 * more, h), interpolation=cv2.INTER_LINEAR)
+    return wide[:, more:more + w]
+
+
 def trim(folder, place):
     """Directions no camera can look in are blurred away: they need no detail, and the file gets smaller."""
     import cv2
@@ -280,10 +289,9 @@ def trim(folder, place):
     im = np.asarray(OpenEXR.File(str(path)).channels()["RGB"].pixels, np.float32)
     h, w = im.shape[:2]
     small = cv2.GaussianBlur(cv2.resize(im, (w // 32, h // 32), interpolation=cv2.INTER_AREA), (0, 0), 2)
-    big = lambda x: cv2.resize(np.concatenate([x[:, -1:], x, x[:, :1]], 1), None, fx=w // x.shape[1], fy=h // x.shape[0], interpolation=cv2.INTER_LINEAR)[:, w // x.shape[1]:-(w // x.shape[1])]
-    share = big(keep)[..., None]
+    share = _bigger(keep, h, w)[..., None]
     im *= share
-    im += big(small) * (1 - share)
+    im += _bigger(small, h, w) * (1 - share)
     _exr(path, im, 200)
 
 
@@ -291,9 +299,9 @@ def card(photo, info, block, views):
     """place.json of a new place."""
     spots = {}
     for n, v in enumerate(views):
-        a, d = math.radians(v["az"]), v["away"]
+        a, d, aside = math.radians(v["az"]), v["away"], 12 if v["room"] <= .4 else 16         # a bit more than standing_room() looked aside
         spots["abcdefgh"[n]] = {
-            "about": "", "mark": [round(d * math.sin(a), 3), round(d * math.cos(a), 3)], "az": v["az"], "view": [v["az"] - 18, v["az"] + 18],
+            "about": "", "mark": [round(d * math.sin(a), 3), round(d * math.cos(a), 3)], "az": v["az"], "view": [v["az"] - aside, v["az"] + aside],
             "cam": v["cam"], "room": v["room"]}
     return {
         "title": info.get("name", photo), "about": "", "type": type_of(photo, info), "dark": dark(photo, info), "made": dt.datetime.now(IST).date().isoformat(),
@@ -648,7 +656,8 @@ def menu():
     have = sorted(made().items(), key=lambda kv: (kv[1].get("made", ""), kv[0]), reverse=True)
     lines = ["# Places made from photos", "",
              "The machine makes new ones every night from real 360-degree photos (photo_places.py writes this list, newest place first).",
-             "Before you choose a spot look at it: `<place>/spots.jpg` shows a place's spots from left to right.", "",
+             "Before you choose a spot look at it: `<place>/spots.jpg` shows a place's spots from left to right.",
+             "A free radius of 0.4 m is a room full of furniture: the character stands there, and the camera hardly moves.", "",
              "| Place | Type of place | Light | Spots: what is seen behind the character | Free radius |", "|---|---|---|---|---|"]
     for pid, p in have:
         spots = "; ".join(f"`{pid}/{s}` {v['about']}" for s, v in p["spots"].items())

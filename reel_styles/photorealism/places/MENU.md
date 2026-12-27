@@ -2,6 +2,7 @@
 
 The machine makes new ones every night from real 360-degree photos (photo_places.py writes this list, newest place first).
 Before you choose a spot look at it: `<place>/spots.jpg` shows a place's spots from left to right.
+A free radius of 0.4 m is a room full of furniture: the character stands there, and the camera hardly moves.
 
 | Place | Type of place | Light | Spots: what is seen behind the character | Free radius |
 |---|---|---|---|---|

@@ -506,6 +506,26 @@ def _depths(own, inv, seen_from, plane):
     return np.where(own, k(inv) / np.maximum(k(own), 1e-3), 0).astype(np.float32)
 
 
+def _relief(own, whole, base, e, wide=15, clear=5):
+    """Big things below a ceiling (chandeliers, beams, ducts) become a relief of it. Nobody can tell where they end: cut out they
+    would come apart, and near the lens at that. wide: at least so many degrees; clear: they end so many degrees above the horizon.
+    Returns what still stands or hangs on its own, and one over the distance of what is behind that."""
+    h, w = own.shape
+    n, lab, box, _ = cv2.connectedComponentsWithStats(_twice(own))
+    up = np.degrees(e[:, 0])
+    hangs = np.zeros(n, bool)
+    for i in range(1, n):
+        _, y, across, high, _ = box[i]
+        hangs[i] = up[y + high - 1] > clear and across * math.cos(math.radians(up[y + high // 2])) > wide * w / 360
+    if not hangs.any():
+        return own, base
+    part = hangs[lab][:, :w] | hangs[lab][:, w:]
+    soft = lambda x: _round(x.astype(np.float32), 80, lambda y: cv2.GaussianBlur(y, (0, 0), 16))
+    shape = np.exp(soft(np.log(np.maximum(np.where(part, whole, base), 1e-5))))
+    near_ = np.clip(soft(_round(part.astype(np.uint8), 80, lambda y: cv2.dilate(y, np.ones((49, 49), np.uint8)))) * 1.6 - .3, 0, 1)
+    return own & ~part, (base * (1 - near_) + shape * near_).astype(np.float32)
+
+
 def _upright(own, gaps, inv, plane, least=.12, half=20):
     """Railings and fences, which are things with many small gaps, stand upright and straight on the ground: all of a column is as far
     away as the line their posts stand on. What was measured there wavers between the bars and what is behind them. inv: one over the
@@ -870,6 +890,8 @@ def world(inv, eye, say=print):
     if own.any():
         _, c, r = _nearest(bars)
         told = np.where(own & ~bars, told[r.astype(int), c.astype(int) % w0], told)
+    if roof:
+        own, base = _relief(own, whole, base, e)
     mean = _mean(own, told)
     front = right_(np.where(own, np.exp(truly(mean) + RELIEF * (told - mean)), 0))
     front = _upright(own, own & ~bars, front, plane)
@@ -934,20 +956,22 @@ def world(inv, eye, say=print):
 # ---------------------------------------------------------------- where to film
 
 def _filmed(x, y, z, az, turn, lens, H):
-    """A camera x metres to the right of the tripod, y along bearing az and z above the ground, that looks along az + turn:
-    (its matrix, focal length in pixels, width, the ray through every pixel, how much each looks up)."""
+    """A camera x metres to the right of the tripod, y along bearing az and z above the ground, that looks along az + turn, framed like
+    a Reel (the horizon below the middle, lots of ceiling or sky above the character): (its matrix, focal length in pixels, how far
+    the picture is shifted up, its width, the ray through every pixel, how much each looks up)."""
     W, f, a, look = H * 9 // 16, lens / 36 * H, math.radians(az), math.radians(az + turn)
     right, ahead, up = np.array([math.cos(look), -math.sin(look), 0.]), np.array([math.sin(look), math.cos(look), 0.]), np.array([0., 0., 1.])
     M = np.eye(4)
     M[:3, 0], M[:3, 1], M[:3, 2], M[:3, 3] = right, up, -ahead, (x * math.cos(a) + y * math.sin(a), y * math.cos(a) - x * math.sin(a), z)
-    u, v = np.meshgrid((np.arange(W) + .5 - W / 2) / f, -(np.arange(H) + .5 - H / 2) / f)
-    return M, f, W, u[..., None] * right + v[..., None] * up + ahead, v
+    s = .15 * H
+    u, v = np.meshgrid((np.arange(W) + .5 - W / 2) / f, (H / 2 + s - np.arange(H) - .5) / f)
+    return M, f, s, W, u[..., None] * right + v[..., None] * up + ahead, v
 
 
 def pulled(shape, eye, x, y, z, az, turn=0.0, lens=22.0, H=128):
     """The share of a frame that is pulled into streaks because the camera sees what the tripod only saw edge-on or not at all."""
     import photoview
-    M, f, W, rays_, v = _filmed(x, y, z, az, turn, lens, H)
+    M, f, s, W, rays_, v = _filmed(x, y, z, az, turn, lens, H)
 
     def least(d):
         """How far the direction moves from one point to the next, at least."""
@@ -961,13 +985,13 @@ def pulled(shape, eye, x, y, z, az, turn=0.0, lens=22.0, H=128):
         deep = deep.astype(np.float64)[..., None]
         on_ground = (z + deep[1:, 1:, 0] * v[1:, 1:]) < .04               # only made bigger there, and out of focus that near
         return even / least(M[:3, 3] - (0, 0, eye) + deep * rays_) > np.where(on_ground, 12, 4)
-    deep = photoview.reach(M, f, 0., H, W, eye, shape["inv"])
+    deep = photoview.reach(M, f, s, H, W, eye, shape["inv"])
     bad = torn(deep)
     if shape["near"].any():
         d = M[:3, 3] - (0, 0, eye) + deep[..., None] * rays_
         c, r = at(d, MAP[1], MAP[0])                                      # more than a narrow strip that is only mirrored looks wrong, too
         bad |= (np.abs(cv2.remap(shape["aside"], c, r, cv2.INTER_NEAREST, borderMode=cv2.BORDER_WRAP)).max(-1) > MIRRORED * MAP[1] / 360)[1:, 1:]
-        zt, cover = photoview.things(M, f, 0., H, W, eye, shape["near"], shape["rim"][..., None], shape["least"])
+        zt, cover = photoview.things(M, f, s, H, W, eye, shape["near"], shape["rim"][..., None], shape["least"])
         on = cover > .5
         whole = on[1:, 1:] & on[1:, :-1] & on[:-1, 1:]
         bad = np.where(on[1:, 1:], whole & torn(np.maximum(zt, .1)), bad)
@@ -978,10 +1002,10 @@ def shredded(shape, eye, x, y, z, az, turn=0.0, lens=22.0, H=192):
     """The share of a frame that lies in shreds: where from one point to the next the photo is taken now from here and now from there.
     (Railings, gratings and twigs whose distance was measured half right. The judge does not always see it.)"""
     import photoview
-    M, f, W, rays_, _ = _filmed(x, y, z, az, turn, lens, H)
-    deep = photoview.reach(M, f, 0., H, W, eye, shape["inv"]).astype(np.float64)
+    M, f, s, W, rays_, _ = _filmed(x, y, z, az, turn, lens, H)
+    deep = photoview.reach(M, f, s, H, W, eye, shape["inv"]).astype(np.float64)
     if shape["near"].any():
-        zt, cover = photoview.things(M, f, 0., H, W, eye, shape["near"], shape["rim"][..., None], shape["least"])
+        zt, cover = photoview.things(M, f, s, H, W, eye, shape["near"], shape["rim"][..., None], shape["least"])
         deep = np.where(cover > .5, np.maximum(zt, .1), deep)
     d = M[:3, 3] - (0, 0, eye) + deep[..., None] * rays_
     d /= np.linalg.norm(d, axis=-1, keepdims=True)
@@ -995,11 +1019,14 @@ def standing_room(shape, eye, az, away, tight=False):
     """Where the camera may be for a spot: [[left, back, low], [right, front, high]] in metres from the tripod, seen the way it looks.
     None if there is hardly any room. tight: a room full of furniture, where the camera stays near the tripod (what a step aside
     would show there, no photo knows)."""
-    turn, least, most, asides = (8, .3, .01, (.35, .22, .12)) if tight else (12, .7, .006, (.75, .55, .35, .2))
+    turn, least, most, asides = (10, .3, .01, (.35, .22, .12)) if tight else (14, .7, .006, (.75, .55, .35, .2))
     near_, far_ = min(away - 1.2, .5), away - 1.2                         # how far forward
     ways = [(z, y) for z in ((.8, 1.5), (.8, 1.2), (eye - .2, eye + .1)) for y in ((.7, near_), (.45, near_), (.25, near_), (.25, .25))] if tight else \
         [(z, (back, far_)) for z in ((.6, 2.0), (.6, 1.4)) for back in (1.9, 1.5, 1.1, .7)]                       # under beams it has to stay low
-    clean = lambda *v: pulled(shape, eye, *v[:3], az, v[3]) <= most and shredded(shape, eye, *v[:3], az, v[3]) <= SHREDS
+    clean = lambda *v, k=1: pulled(shape, eye, *v[:3], az, v[3]) <= k * most and shredded(shape, eye, *v[:3], az, v[3]) <= k * SHREDS
+    (low, high), (back, front) = ways[-1]                                 # where even the smallest room looks bad there is no need to try them all
+    if not all(clean(s * asides[-1], y, z, 0, k=2) for s in (-1, 1) for y, z in ((-back, low), (-back, high), (front, min(high, 1.2)))):
+        return None
     for (low, high), (back, front) in ways:
         side = {}
         for s in (-1, 1):
