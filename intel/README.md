@@ -91,7 +91,7 @@ with "trends" ticked redoes the research at once.
 
 ## Viral trends from the whole internet, and their real hook in every Reel (2026-12-23)
 
-`discover.py`, a round a day (`python -m intel scouts` or the workflow's `scouts` tick forces one):
+`discover.py`, a round every 3 days (`python -m intel scouts` or the workflow's `scouts` tick forces one):
 
 1. **Scouts**: 9 research agents, each with its own part of the internet (TikTok, Instagram, Shorts, communities,
    memes, phrases, India, the rest of the world, creative industries). 3 go out per round, side by side, those that
@@ -108,8 +108,10 @@ with "trends" ticked redoes the research at once.
    viral_trend), and `learned` moves the ranking. Instagram gives no profile visits or follows per Reel, so those
    can't be used; "completion" is average watch time against length.
 
-Data: `trends/live.json`. Settings (config `intel`): `discover_every_hours` 24, `discover_scouts_per_round` 3,
-`discover_rest_reels` 10, `discover_max_uses` 3. Its Claude use counts toward the weekly Reel budget.
+Data: `trends/live.json`. Settings (config `intel`): `discover_every_hours` 72, `discover_scouts_per_round` 3,
+`discover_rest_reels` 10, `discover_max_uses` 3. Its Claude use counts toward the weekly Reel budget,
+but has its own part of it (`scout_budget_usd`, $6 a week, `ai.scout_pot`): nothing else may spend that part, so the search
+still runs when Reels and other research have used the rest (Harish, 2026-12-27).
 
 ## Viral Trend genre (viral.py, 2026-12-23)
 
