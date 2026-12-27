@@ -44,6 +44,7 @@ inside the intelligence job (`python -m intel trends` forces one, `python -m int
 |---|---|---|
 | Panel | `panel.py` -> `panel.json` | About 90 very popular public accounts (1 million followers or more, checked on every read) in 25 unrelated niches plus Tamil Nadu ones, read in turns: 16 a round, a quarter of them trend starters, the rest one niche after the other. Business Discovery gives views, likes, comments, caption and cover for all of them, and the video file for about half (not when downloads are off or the sound is licensed). A hit did 2x its own account's usual views, with likes to match; an ordinary video comes from the same account. Reading stops at 55% of Instagram's hourly allowance. Every 3 weeks a web search brings new accounts of 2 million or more that started a trend, and the least useful leave (few hits, never first with a pattern others then used); the accounts Harish already had always stay. |
 | Watching | `watch.py` | Measures the picture (cuts, shot length, movement, light, colour) with ffmpeg and lets Gemini Flash-Lite watch it with sound (500 videos a day free; the full Flash models only allow 20 questions a day, which carousels and tagging need). The AI isn't told which videos were hits. Gemini busy: Claude looks at frames, at most 6 a day. Hits and ordinary videos take turns, so even a short round can compare. A round that watched less than half is due again 4 hours later, starting with the accounts it missed; a video that fails 3 times is left alone. No file: cover and caption only, counted as half. Files are deleted at once. Up to 3 of our own Reels a round are watched the same way. |
+| Camera movement | `movement.py` | No AI: follows points in the picture (OpenCV) and sorts each shot into push-in, pull-back, sideways, up or down, still or shaky. Gemini gets the result with the video, and it is kept under `measured.camera`. Checked 2026-12-27 on 14 of our own Reels against their shot lists: 117 of 140 shots right (84%; its limits were tuned on some of the same Reels). Most misses are very slow push-ins called still, or crane moves called a push-in or pull-back. "Shaky" was only checked with shake added to our shots. |
 | Patterns | `patterns.py` -> `videos.json`, `patterns.json` | AI sorts the notes into subject-free techniques in six categories (attention, storytelling, editing, visual, psychology, format). When most of the library was seen in one video only, entries that work for the same reason are joined (every 5 days at most), so their videos count together. Everything else is counted: lift (share in hits / share in ordinary videos, only among videos watched in full), stage by posting date (watching, emerging, accelerating, mainstream, saturated, declining), confidence (never above low from one niche), evidence with links and dates. Videos older than 120 days drop out. |
 | Ideas | `trends_ig.py` -> `trends/opportunities.json` | Every 3 days, the strongest patterns become ideas in RXT's voice (3 hooks, script, direction, caption, CTA, genres). |
 
@@ -90,7 +91,7 @@ with "trends" ticked redoes the research at once.
 
 ## Viral trends from the whole internet, and their real hook in every Reel (2026-12-23)
 
-`discover.py`, a round a day (`python -m intel scouts` or the workflow's `scouts` tick forces one):
+`discover.py`, a round every 3 days (`python -m intel scouts` or the workflow's `scouts` tick forces one):
 
 1. **Scouts**: 9 research agents, each with its own part of the internet (TikTok, Instagram, Shorts, communities,
    memes, phrases, India, the rest of the world, creative industries). 3 go out per round, side by side, those that
@@ -107,8 +108,10 @@ with "trends" ticked redoes the research at once.
    viral_trend), and `learned` moves the ranking. Instagram gives no profile visits or follows per Reel, so those
    can't be used; "completion" is average watch time against length.
 
-Data: `trends/live.json`. Settings (config `intel`): `discover_every_hours` 24, `discover_scouts_per_round` 3,
-`discover_rest_reels` 10, `discover_max_uses` 3. Its Claude use counts toward the weekly Reel budget.
+Data: `trends/live.json`. Settings (config `intel`): `discover_every_hours` 72, `discover_scouts_per_round` 3,
+`discover_rest_reels` 10, `discover_max_uses` 3. Its Claude use counts toward the weekly Reel budget,
+but has its own part of it (`scout_budget_usd`, $6 a week, `ai.scout_pot`): nothing else may spend that part, so the search
+still runs when Reels and other research have used the rest (Harish, 2026-12-27).
 
 ## Viral Trend genre (viral.py, 2026-12-23)
 

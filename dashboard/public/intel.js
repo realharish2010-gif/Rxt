@@ -407,7 +407,7 @@
     declining: ["bad", "A much smaller share of hits than before"] };
   const stageBadge = (x) => `<span class="badge ${(STAGE[x] || [""])[0]}" data-tip="${esc((STAGE[x] || ["", x])[1])}">${esc(x || "watching")}</span>`;
   const patConf = (c) => `<span class="badge ${CONF[c] || "warn"}" data-tip="${esc(c === "high" ? "8+ hits from 5+ accounts in 4+ niches, and clearly rarer in ordinary videos" : c === "medium" ? "4+ hits from 3+ accounts in 3+ niches" : "Seen too rarely, or in too few niches")}">${esc(c || "low")} confidence</span>`;
-  const MEASURES = [["shot_s", "Average shot", " s"], ["first_cut", "First cut at", " s"], ["opening_motion", "Movement in the first 2 seconds", ""], ["motion", "Movement overall", ""],
+  const MEASURES = [["shot_s", "Average shot", " s"], ["first_cut", "First cut at", " s"], ["opening_motion", "Movement in the first 2 seconds", ""], ["motion", "Movement overall", ""], ["camera_moving", "Time the camera is moving", "%"],
     ["duration", "Length", " s"], ["brightness", "Brightness", "%"], ["colour", "Colour strength", "%"]];
 
   function measuredCard(m) {

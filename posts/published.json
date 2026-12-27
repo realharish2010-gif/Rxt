@@ -493,5 +493,32 @@
     "forced": false,
     "run_id": "51948775523",
     "at": "2026-12-26T15:39:27+00:00"
+  },
+  {
+    "day": "2026-12-27",
+    "folder": "2026-12-27_104138",
+    "topic": "Measuring financial progress against personal goals instead of peer comparison",
+    "template": "collage",
+    "hook": "Comparing Net Worth is Ruining Your Financial Peace",
+    "content_type": "simple explainer",
+    "hook_style": "bold clear statement",
+    "topic_area": "money habits and mindset",
+    "angle": "trend-tied",
+    "trend": {
+      "id": "rs-73-000-salary-rs-1-12-crore-family-wealth-28-year-old-mum",
+      "headline": "Rs 73,000 Salary, Rs 1.12 Crore Family Wealth: 28-Year-Old Mumbai Man Asks If He\u2019s Falling Behind - NDTV Profit",
+      "source": "NDTV Profit",
+      "link": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxOMUItNDUtaGxPX1JRR2NLNUdaMjh6Wm1JSXFQZUFlc0djNGRWNUhzc1AtMm9OT09SbmJtdlFNZFVZaTR6dUY2ZkgwV1VTR1c2a1RCWUhTZ3JabjNFc3A5SGY0RFlRN3REQTIxbDBpQXRSS3NVSVdhR3R1cExPdjE3b1FSRE1KbHY4cFB0UmR5dFVzQUxYVTNXdDhybHNuaEZMcVVSME1Wci1BYlJ4blBmWFhwY2lsOXFVRzRPMkNlTndkMWk4eGhCc29jZ29sdTR4X1hoWXFHc0x0U0pZdUhBaE5R0gHqAUFVX3lxTFBtbWkxcUhrZ1BPNHJxY0pQcGFQb2VYVUpRdjRLT0JfU090VTdPQlByN01VQUtBTklJYTRKT3dwYXprMGlhS1ZfZjc5d19WYWtySUNfMDhpRHRDMEh5Slk1U1g2dm5Kd0ZMYXNkUUJ6M2FCRlI3YlY5X3kycHJkS3ZKTndtbTlFdVJqLWhCa1lsU19yNkhudHRBSE5NcDZIdlZFOEV2RW15eGZuNkV1emt6OV9GcHg3TjlsZHdqOUY4TXlHcmd6ZG5HbkJVd3B0dUthbFJYaFBjN3Bhb1pleGxWNDRRSlg3Rmk0QQ?oc=5",
+      "published": "2026-12-24T10:24:05+00:00",
+      "format": "lesson"
+    },
+    "slot": "evening",
+    "post_time": "19:00",
+    "local_day": "2026-12-27",
+    "format": "carousel",
+    "media_id": "18045441725894670",
+    "forced": false,
+    "run_id": "52096013788",
+    "at": "2026-12-27T13:30:41+00:00"
   }
 ]

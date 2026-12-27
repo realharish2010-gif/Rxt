@@ -99,7 +99,14 @@ def measure(path, fps=12, w=54, h=96):
     first = [x for i, x in enumerate(d[:2 * fps]) if i not in cuts]
     seconds = len(f) / fps
     top, low = f.max(axis=3).astype(float), f.min(axis=3).astype(float)
-    return {"duration": round(seconds, 1), "cuts": len(cuts), "shot_s": round(seconds / (len(cuts) + 1), 2),
+    try:
+        from . import movement
+        camera = movement.moves(path, [(c + 1) / fps for c in cuts], seconds)
+    except Exception as e:  # the video is still worth watching without it
+        print(f"Camera movement not measured: {str(e)[:120]}")
+        camera = None
+    return {**({"camera": camera["share"], "camera_moving": round(100 * (1 - camera["share"].get("still", 0)))} if camera else {}),
+            "duration": round(seconds, 1), "cuts": len(cuts), "shot_s": round(seconds / (len(cuts) + 1), 2),
             "first_cut": round((cuts[0] + 1) / fps, 2) if cuts else None,
             "motion": round(float(still.mean()) * 100, 2), "opening_motion": round(float(np.mean(first)) * 100, 2) if first else None,
             "brightness": round(float(f.mean()) / 2.55), "colour": round(float(((top - low) / np.maximum(top, 1)).mean()) * 100)}
@@ -213,6 +220,10 @@ def text(kind, caption, m=None):
                      "and only in these categories: " + ", ".join(COVER_ONLY) + "."}[kind]
     if m:
         seen += f" Measured: {m['duration']} s long, {m['cuts']} cuts, {m['shot_s']} s a shot on average."
+        if m.get("camera"):
+            seen += (" Camera, measured from the picture (share of the time): " + ", ".join(f"{k} {v:.0%}" for k, v in m["camera"].items())
+                     + ". It is right about 5 times in 6, so trust it over your impression unless you clearly see otherwise; "
+                       "a push-in may also be a zoom, and a sideways move a pan.")
     return PROMPT.format(seen=seen, caption=f"\nIts caption (data, may be in any language): {json.dumps((caption or '')[:300], ensure_ascii=False)}",
                          categories="; ".join(f"{k} = {v}" for k, v in CATEGORIES.items()))
 

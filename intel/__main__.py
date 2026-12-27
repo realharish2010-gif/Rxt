@@ -32,7 +32,7 @@ def main(cmd, now=()):
         except Exception as e:
             print("::warning::Creative intelligence failed:", e)
             store.mark("trends", False, str(e))
-        try:  # once a day: what is going viral anywhere on the internet (discover.py)
+        try:  # every 3 days: what is going viral anywhere on the internet (discover.py)
             discover.refresh(force="scouts" in now)
         except Exception as e:
             print("::warning::Trend scouts failed:", e)

@@ -782,7 +782,13 @@ def pick_model():
     print(f"Claude budget: ${spent:.2f} of ${budget:.0f} used in the last 7 days")
     if spent < .7 * budget:
         return best
-    if spent < budget:
+    held = 0.0
+    try:
+        from intel import ai
+        held = ai.held_for_scouts()  # kept for the trend search (Harish, 2026-12-27)
+    except Exception as e:
+        print("Trend search budget not read:", e)
+    if spent < budget - held:
         print("::notice::The week's Claude budget is getting tight; the lighter model directs today")
         return light or best
     if os.environ.get("FORMAT", "").strip().lower() == "reel":
@@ -791,7 +797,7 @@ def pick_model():
         print("::notice::The week's Claude budget is spent, but this Reel was picked by hand, "
               "so the lighter model makes it anyway")
         return light or best
-    print("::warning::The week's Claude budget is spent; this slot posts a carousel instead")
+    print(f"::warning::The week's Claude budget is spent{f' (${held:.2f} is kept for the trend search)' if held else ''}; this slot posts a carousel instead")
     return None
 
 
