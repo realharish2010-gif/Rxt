@@ -6,9 +6,13 @@ A free radius of 0.4 m is a room full of furniture: the character stands there, 
 
 | Place | Type of place | Light | Spots: what is seen behind the character | Free radius |
 |---|---|---|---|---|
+| Warm timber restaurant | restaurants & cafés, indoors | warm, rustic, quiet daylight | `warm_restaurant/roof` timber roof, white brick arches, wicker chairs | 0.4 m |
 | Shanghai Bund | banks & finance districts | night: Nighttime, clear sky, illuminated historic buildings and warm promenade lighting. | `shanghai_bund/building` Historic building with distinctive green pyramid roof. | 1.3 m |
 | Airport terminal hall | airports & hangars, indoors | Daytime, soft natural light with warm interior lights | `rostock_laage_airport/hall` Open airport hall with check-in desks; `rostock_laage_airport/parts` Exhibited aircraft parts and arrivals sign | 1.3 m |
 | Frozen lake in the Alps | mountains & hills, outdoors | clear spring day, snow on the lake, sunny | `lago_disola/slope` fir trees on a rocky slope; `lago_disola/forest` dark forest with dry grass; `lago_disola/mountains` frozen lake below wooded mountains; `lago_disola/lake` snowy peaks across the frozen lake | 0.7 m |
+| Home decor shop | shops, indoors | elegant, bright, lived-in | `decor_shop/wall` dark metal wall, old suitcase, glass flower lamp | 0.4 m |
+| Cosy cafe with brick walls | restaurants & cafés, indoors | daytime, soft white lamps, grey and brick walls | `comfy_cafe/corner` cafe corner with framed bird prints, a small table and blue chairs | 0.4 m |
+| Cinema lobby with palms | cinemas & theatres, indoors | evening, blue neon light and white ceiling lamps | `cinema_lobby/foyer` long foyer with palms, blue curtains and green benches; `cinema_lobby/corner` waiting corner with green benches and tall palms | 0.7 m |
 | Autumn field | fields & farms, outdoors | Bright clear morning sun over green autumn field | `autumn_field/field` Green autumn field under clear blue sky; `autumn_field/field2` Green autumn field under clear blue sky; `autumn_field/field3` Green autumn field with low horizon; `autumn_field/field4` Green autumn field with distant tree line | 0.7 m |
 | Lakeside meadow with log cabins | lakes & rivers, outdoors | summer afternoon, sun and white clouds | `resting_place/lake` lake with a tree and a small picnic roof; `resting_place/huts` picnic huts and a tree by the meadow; `resting_place/cabins` log cabins with green roofs under big clouds | 1.3 m |
 | Potsdamer Platz, Berlin | city streets & squares, outdoors | grey autumn day, soft light, quiet | `potsdamer_platz/avenue` wide avenue with office blocks and a red path | 0.7 m |

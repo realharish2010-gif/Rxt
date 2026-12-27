@@ -16,7 +16,7 @@
   "ground": [0.3185, 0.3184, 0.2873],
   "lit": [0.13633, 0.1106, 0.0853]
  },
- "data": {},
+ "data": {"commit": "8271222f4a713ad402b25a013ad493fcea7785a0", "file": "decor_shop-1.bin", "sha256": "4daafe153eac3923e9ca4e1e0f944593a22f931b02afb0c19122e7ccfe67c4ea", "bytes": 23859232},
  "samples": [8, 8],
  "work": 0.3,
  "transparent": true,

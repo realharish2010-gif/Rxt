@@ -7,5 +7,9 @@
 {"night": "2026-12-27", "photo": "rostock_laage_airport", "type": "airport", "place": "rostock_laage_airport"},
 {"night": "2026-12-27", "photo": "canary_wharf", "type": "finance", "why": "Gemini saw problems: a: bent, torn, looks 5 of 10 real; b: bent, torn, looks 5 of 10 real; c: bent, torn, looks 4 of 10 real; d: bent, torn, looks 4 of 10 real; e: torn, looks 5 of 10 real; f: bent, torn, looks 5 of 10 real"},
 {"night": "2026-12-27", "photo": "shanghai_bund", "type": "finance", "place": "shanghai_bund"},
-{"night": "2026-12-27", "photo": "bank_vault", "type": "finance", "why": "Gemini saw problems: a: bent, torn, looks 5 of 10 real; b: bent, torn, looks 5 of 10 real; c: bent, torn, looks 5 of 10 real; d: torn, looks 6 of 10 real; e: torn, looks 6 of 10 real; f: torn, looks 6 of 10 real"}
+{"night": "2026-12-27", "photo": "bank_vault", "type": "finance", "why": "Gemini saw problems: a: bent, torn, looks 5 of 10 real; b: bent, torn, looks 5 of 10 real; c: bent, torn, looks 5 of 10 real; d: torn, looks 6 of 10 real; e: torn, looks 6 of 10 real; f: torn, looks 6 of 10 real"},
+{"night": "2026-12-27", "photo": "cinema_lobby", "type": "cinema", "place": "cinema_lobby"},
+{"night": "2026-12-27", "photo": "comfy_cafe", "type": "restaurant", "place": "comfy_cafe"},
+{"night": "2026-12-27", "photo": "decor_shop", "type": "shop", "place": "decor_shop"},
+{"night": "2026-12-27", "photo": "warm_restaurant", "type": "restaurant", "place": "warm_restaurant"}
 ]}
