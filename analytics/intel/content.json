@@ -1221,8 +1221,7 @@
     "topic_cluster": "credit",
     "objective": "educate"
    },
-   "tags_by": "gemini",
-   "by_hand": null
+   "tags_by": "gemini"
   },
   "18082291937765050": {
    "topic": "Red flag, green flag: a first date's money moves (checking prices, paying a date bill with grocery money, saying yes to a split)",
@@ -1359,7 +1358,8 @@
     "topic_cluster": "family and social money",
     "objective": "entertain"
    },
-   "tags_by": "gemini"
+   "tags_by": "gemini",
+   "by_hand": null
   },
   "18363263683170823": {
    "media_id": "18363263683170823",
@@ -1502,7 +1502,8 @@
     "topic_cluster": "spending habits",
     "objective": "educate"
    },
-   "tags_by": "gemini"
+   "tags_by": "gemini",
+   "by_hand": null
   },
   "17921816763470955": {
    "topic": "Starting early vs starting late: 10 early years of ₹3,000 a month beside 25 later years of the same ₹3,000 a month",
@@ -1642,7 +1643,8 @@
     "topic_cluster": "investing and compounding",
     "objective": "educate"
    },
-   "tags_by": "gemini"
+   "tags_by": "gemini",
+   "by_hand": null
   },
   "17963280165018177": {
    "media_id": "17963280165018177",
@@ -1798,8 +1800,7 @@
     "topic_cluster": "emergency fund",
     "objective": "entertain"
    },
-   "tags_by": "gemini",
-   "by_hand": null
+   "tags_by": "gemini"
   },
   "18459718135126641": {
    "topic": "Automating small savings habits and plain-language guidance",
@@ -1834,7 +1835,10 @@
     "topic_cluster": "saving",
     "objective": "educate"
    },
-   "tags_by": "gemini"
+   "tags_by": "gemini",
+   "by_hand": null,
+   "genre": null,
+   "style": null
   },
   "18029233541715423": {
    "topic": "A 2 AM shopping cart cooling off in the fridge",
@@ -1954,8 +1958,7 @@
     "topic_cluster": "spending habits",
     "objective": "entertain"
    },
-   "tags_by": "gemini",
-   "by_hand": null
+   "tags_by": "gemini"
   },
   "18123626627598390": {
    "topic": "Looking rich vs being rich: a broke man is mistaken for a donor for one night",
@@ -2089,8 +2092,7 @@
     "topic_cluster": "family and social money",
     "objective": "entertain"
    },
-   "tags_by": "gemini",
-   "by_hand": null
+   "tags_by": "gemini"
   },
   "18182106889452278": {
    "media_id": "18182106889452278",
@@ -2254,7 +2256,8 @@
     "topic_cluster": "spending habits",
     "objective": "educate"
    },
-   "tags_by": "gemini"
+   "tags_by": "gemini",
+   "by_hand": null
   },
   "18082481090744476": {
    "topic": "dunking a biscuit in chai",
@@ -2314,7 +2317,8 @@
     "topic_cluster": "family and social money",
     "objective": "entertain"
    },
-   "tags_by": "gemini"
+   "tags_by": "gemini",
+   "by_hand": null
   },
   "18013703502061450": {
    "topic": "Red flag, green flag: secret savings out of a couple's joint account (Mummy's emergency fund vs Papa's bike)",
@@ -2460,8 +2464,7 @@
     "topic_cluster": "emergency fund",
     "objective": "educate"
    },
-   "tags_by": "gemini",
-   "by_hand": null
+   "tags_by": "gemini"
   },
   "18115024229310451": {
    "media_id": "18115024229310451",
@@ -2595,7 +2598,8 @@
     "topic_cluster": "spending habits",
     "objective": "educate"
    },
-   "tags_by": "gemini"
+   "tags_by": "gemini",
+   "by_hand": null
   },
   "17909534214433581": {
    "media_id": "17909534214433581",
@@ -2752,7 +2756,8 @@
     "topic_cluster": "emergency fund",
     "objective": "educate"
    },
-   "tags_by": "gemini"
+   "tags_by": "gemini",
+   "by_hand": null
   },
   "18117185186281353": {
    "topic": "A fixed ₹5,000 a month against saving one rupee more every day for a year",
@@ -2879,8 +2884,7 @@
     "topic_cluster": "saving",
     "objective": "educate"
    },
-   "tags_by": "gemini",
-   "by_hand": null
+   "tags_by": "gemini"
   },
   "17999349665847150": {
    "topic": "Busting myths about seeking money guidance",
@@ -2915,7 +2919,10 @@
     "topic_cluster": "about RXT",
     "objective": "promote RXT"
    },
-   "tags_by": "gemini"
+   "tags_by": "gemini",
+   "by_hand": null,
+   "genre": null,
+   "style": null
   },
   "18004957404044266": {
    "media_id": "18004957404044266",
@@ -2977,8 +2984,51 @@
     "topic_cluster": "budgeting",
     "objective": "educate"
    },
+   "tags_by": "gemini",
+   "by_hand": null,
+   "genre": null,
+   "style": null
+  },
+  "18045441725894670": {
+   "topic": "Measuring financial progress against personal goals instead of peer comparison",
+   "hook": "Comparing Net Worth is Ruining Your Financial Peace",
+   "template": "collage",
+   "content_type": "simple explainer",
+   "hook_style": "bold clear statement",
+   "topic_area": "money habits and mindset",
+   "angle": "trend-tied",
+   "slot": "evening",
+   "post_time": "19:00",
+   "local_day": "2026-12-27",
+   "format": "carousel",
+   "run_id": "52096013788",
+   "forced": false,
+   "media_id": "18045441725894670",
+   "folder": "2026-12-27_104138",
+   "published_at": "2026-12-27T13:30:41+00:00",
+   "trend": {
+    "id": "rs-73-000-salary-rs-1-12-crore-family-wealth-28-year-old-mum",
+    "headline": "Rs 73,000 Salary, Rs 1.12 Crore Family Wealth: 28-Year-Old Mumbai Man Asks If He’s Falling Behind - NDTV Profit",
+    "source": "NDTV Profit",
+    "link": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxOMUItNDUtaGxPX1JRR2NLNUdaMjh6Wm1JSXFQZUFlc0djNGRWNUhzc1AtMm9OT09SbmJtdlFNZFVZaTR6dUY2ZkgwV1VTR1c2a1RCWUhTZ3JabjNFc3A5SGY0RFlRN3REQTIxbDBpQXRSS3NVSVdhR3R1cExPdjE3b1FSRE1KbHY4cFB0UmR5dFVzQUxYVTNXdDhybHNuaEZMcVVSME1Wci1BYlJ4blBmWFhwY2lsOXFVRzRPMkNlTndkMWk4eGhCc29jZ29sdTR4X1hoWXFHc0x0U0pZdUhBaE5R0gHqAUFVX3lxTFBtbWkxcUhrZ1BPNHJxY0pQcGFQb2VYVUpRdjRLT0JfU090VTdPQlByN01VQUtBTklJYTRKT3dwYXprMGlhS1ZfZjc5d19WYWtySUNfMDhpRHRDMEh5Slk1U1g2dm5Kd0ZMYXNkUUJ6M2FCRlI3YlY5X3kycHJkS3ZKTndtbTlFdVJqLWhCa1lsU19yNkhudHRBSE5NcDZIdlZFOEV2RW15eGZuNkV1emt6OV9GcHg3TjlsZHdqOUY4TXlHcmd6ZG5HbkJVd3B0dUthbFJYaFBjN3Bhb1pleGxWNDRRSlg3Rmk0QQ?oc=5"
+   },
+   "target_audience": "RXT is a financial health clinic. It helps individuals build financial health through simple financial education and guidance: budgeting, saving, debt, credit, emergency funds, insurance basics, and making informed money decisions. The audience is everyday people who feel unsure about money and want",
+   "record": "partial",
+   "caption": "Net worth headlines can make anyone feel like they are falling behind. Real financial health is never about matching someone else's numbers. It is about building a steady system that covers your personal living costs and future goals calmly. Context: NDTV Profit\n\nHow do you measure your own financial progress each year?\n\nSave this for later and share it with someone who needs it.\n\n#FinancialHealth #MoneyMindset #BudgetingBasics #PersonalFinance #FinancialEducation #MoneyHabits #SmartMoney\n\nEducational content only. This is not personalised financial advice.",
+   "cta": "Save this for later and share it with someone who needs it.",
+   "cta_from": "caption",
+   "permalink": "https://www.instagram.com/p/DhdCgMUiYp1/",
+   "posted_at": "2026-12-27T13:30:37+00:00",
+   "tag_answers": 1,
+   "tags": {
+    "hook_type": "bold claim or hot take",
+    "structure": "explainer",
+    "cta_type": "save",
+    "topic_cluster": "spending habits",
+    "objective": "educate"
+   },
    "tags_by": "gemini"
   }
  },
- "updated": "2026-12-27T13:03:21+00:00"
+ "updated": "2026-12-27T14:12:05+00:00"
 }
