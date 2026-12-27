@@ -1,62 +1,42 @@
 {
-  "day": "2026-12-25",
-  "folder": "2026-12-25_103955",
-  "topic": "A fixed \u20b95,000 a month against saving one rupee more every day for a year",
-  "template": "reel",
-  "content_type": "worked example with numbers",
-  "hook_style": null,
-  "topic_area": null,
-  "angle": "educational",
-  "format": "reel",
-  "hook": "Same \u20b930,000 salary",
-  "local_day": "2026-12-25",
-  "reel_genre": "who-wins",
-  "reel_length": "own",
-  "patterns": [
-    "open-on-an-unexplained-or-hidden-thing",
-    "show-the-stages-from-raw-to-finished"
-  ],
-  "reel_visual_style": "cinematic-real",
-  "reel_style_by": "genre",
-  "reel_engine": "blender",
-  "reel_director": "claude",
-  "reel_format": "Yaaru jeyippa? (Who wins?): a gullak race across a potter's year",
+  "day": "2026-12-27",
+  "folder": "2026-12-27_104138",
+  "topic": "Measuring financial progress against personal goals instead of peer comparison",
+  "template": "collage",
+  "content_type": "simple explainer",
+  "hook_style": "bold clear statement",
+  "topic_area": "money habits and mindset",
+  "angle": "trend-tied",
+  "trend": {
+    "id": "rs-73-000-salary-rs-1-12-crore-family-wealth-28-year-old-mum",
+    "headline": "Rs 73,000 Salary, Rs 1.12 Crore Family Wealth: 28-Year-Old Mumbai Man Asks If He\u2019s Falling Behind - NDTV Profit",
+    "source": "NDTV Profit",
+    "link": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxOMUItNDUtaGxPX1JRR2NLNUdaMjh6Wm1JSXFQZUFlc0djNGRWNUhzc1AtMm9OT09SbmJtdlFNZFVZaTR6dUY2ZkgwV1VTR1c2a1RCWUhTZ3JabjNFc3A5SGY0RFlRN3REQTIxbDBpQXRSS3NVSVdhR3R1cExPdjE3b1FSRE1KbHY4cFB0UmR5dFVzQUxYVTNXdDhybHNuaEZMcVVSME1Wci1BYlJ4blBmWFhwY2lsOXFVRzRPMkNlTndkMWk4eGhCc29jZ29sdTR4X1hoWXFHc0x0U0pZdUhBaE5R0gHqAUFVX3lxTFBtbWkxcUhrZ1BPNHJxY0pQcGFQb2VYVUpRdjRLT0JfU090VTdPQlByN01VQUtBTklJYTRKT3dwYXprMGlhS1ZfZjc5d19WYWtySUNfMDhpRHRDMEh5Slk1U1g2dm5Kd0ZMYXNkUUJ6M2FCRlI3YlY5X3kycHJkS3ZKTndtbTlFdVJqLWhCa1lsU19yNkhudHRBSE5NcDZIdlZFOEV2RW15eGZuNkV1emt6OV9GcHg3TjlsZHdqOUY4TXlHcmd6ZG5HbkJVd3B0dUthbFJYaFBjN3Bhb1pleGxWNDRRSlg3Rmk0QQ?oc=5",
+    "published": "2026-12-24T10:24:05+00:00",
+    "format": "lesson"
+  },
+  "hook": "Comparing Net Worth is Ruining Your Financial Peace",
+  "format": "carousel",
+  "local_day": "2026-12-27",
   "slot": "evening",
   "post_time": "19:00",
   "plan_reasons": {
-    "angle": "testing promotional posts (25% of posts until there is data)",
-    "content_type": "testing (least tried)",
-    "hook_style": "testing (least tried)",
-    "topic_area": "testing (least tried)",
-    "promo_angle": "testing (least tried)",
-    "template": "testing (rotation)",
-    "format": "the day's plan gives the evening slot a Reel",
-    "style": "Cinematic Real \u00b7 Realistic (the style set for this genre)",
-    "idea": "Claude invents a new Reel in the genre 'Yaaru jeyippa? (Who wins?)' (the slot plan's genre for the evening slot)"
+    "angle": "testing trend-tied posts (25% of posts until there is data)",
+    "content_type": "testing (working for similar accounts)",
+    "hook_style": "testing (working for similar accounts)",
+    "topic_area": "from the trend: Rs 73,000 Salary, Rs 1.12 Crore Family Wealth: 28-Year-Old Mumbai Man Asks If He",
+    "template": "testing (rotation)"
   },
-  "caption": "Team Kaasu or Team Velli? \ud83e\ude99\nSame \u20b930,000 salary. Velli put \u20b95,000 a month in a gullak: \u20b960,000 in the year.\nKaasu put \u20b91 on day 1, \u20b92 on day 2, up to \u20b9365 on day 365: \u20b966,795, so \u20b96,795 more.\nThe catch: Kaasu's December alone takes \u20b910,850. Plain saving, no interest.\nSave this before you pick your January plan. Follow RXT for the next race.\n#RXT #YaaruJeyippa #SavingMoney #SavingsChallenge\n\nEducational content only. This is not personalised financial advice.",
-  "cover_ms": 1700,
-  "render": {
-    "duration": 17.8,
-    "music": "Breathtaker (breathtaker, claude, from 0:35.0) + voice (6 lines)",
-    "cover_ms": 1700,
-    "seed": 888885137,
-    "events": 27,
-    "engine": "blender",
-    "style": "cinematic-real",
-    "director": "claude",
-    "model": "sonnet"
-  },
-  "quality": {
-    "director": "claude",
-    "format": "Yaaru jeyippa? (Who wins?): a gullak race across a potter's year",
-    "model": "sonnet"
-  },
-  "run_id": "51771686080",
-  "posted": true,
-  "crossposts": {
-    "facebook": {
-      "id": "1561991235754882"
-    }
-  }
+  "caption": "Net worth headlines can make anyone feel like they are falling behind. Real financial health is never about matching someone else's numbers. It is about building a steady system that covers your personal living costs and future goals calmly. Context: NDTV Profit\n\nHow do you measure your own financial progress each year?\n\nSave this for later and share it with someone who needs it.\n\n#FinancialHealth #MoneyMindset #BudgetingBasics #PersonalFinance #FinancialEducation #MoneyHabits #SmartMoney\n\nEducational content only. This is not personalised financial advice.",
+  "urls": [
+    "https://raw.githubusercontent.com/realharish2010-gif/Rxt/main/posts/2026-12-27_104138/slide_1.jpg",
+    "https://raw.githubusercontent.com/realharish2010-gif/Rxt/main/posts/2026-12-27_104138/slide_2.jpg",
+    "https://raw.githubusercontent.com/realharish2010-gif/Rxt/main/posts/2026-12-27_104138/slide_3.jpg",
+    "https://raw.githubusercontent.com/realharish2010-gif/Rxt/main/posts/2026-12-27_104138/slide_4.jpg",
+    "https://raw.githubusercontent.com/realharish2010-gif/Rxt/main/posts/2026-12-27_104138/slide_5.jpg",
+    "https://raw.githubusercontent.com/realharish2010-gif/Rxt/main/posts/2026-12-27_104138/slide_6.jpg",
+    "https://raw.githubusercontent.com/realharish2010-gif/Rxt/main/posts/2026-12-27_104138/slide_7.jpg"
+  ],
+  "run_id": "52096013788",
+  "posted": false
 }

@@ -74,14 +74,26 @@ Return ONLY JSON: {{"topic": "...", "slides": [{{"title": "...", "body": "..."}}
     return gemini_json(prompt, check)
 
 
+# On 2026-12-27 Gemini never answered and the midday run hung until GitHub's 6-hour limit: Google's
+# library waits forever unless it is told otherwise. A normal answer takes 5-40 seconds.
+GEMINI_TIMEOUT = 180  # seconds one request may stay silent before the next model is asked
+GEMINI_GIVE_UP = 20 * 60  # seconds after which a carousel draft gets no further round of tries
+
+
+def gemini_client():
+    from google import genai
+
+    return genai.Client(api_key=os.environ["GEMINI_API_KEY"],
+                        http_options={"timeout": GEMINI_TIMEOUT * 1000})  # the library counts in milliseconds
+
+
 def gemini_json(prompt, check=None):
     """Ask Gemini for JSON, trying backup models if the preferred one fails.
     Harish (2026-12-19, fix 10): an answer the caller's check turns down (check returns False)
     now counts as a failure, so the next model gets a try instead of a badly shaped answer
-    breaking the code later; and a model Google has retired (404) is dropped for the rest of the run."""
-    from google import genai
-
-    client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
+    breaking the code later; and a model Google has retired (404) is dropped for the rest of the run.
+    A model that stays silent for GEMINI_TIMEOUT counts as a failure too."""
+    client = gemini_client()
     last_error = None
     for model in list(candidate_models(client)):  # a copy: retired models are removed as we go
         try:
@@ -249,13 +261,16 @@ def write_carousel(history, chosen, notes):
                           + "\n".join(f"- {n}" for n in notes[:5]))
         voice = (promo.settings()["voice"] if promo_angle
                  else trends.general_settings().get("voice") if general else None)
-        data = None
+        data, began = None, time.monotonic()
         for attempt in range(6):
             try:
                 data = ask_gemini([h["topic"] for h in history], learnings, voice)
                 break
             except Exception as e:  # bad JSON, rate limit, wrong slide count
                 print(f"Gemini attempt {attempt + 1} failed: {e}")
+                if time.monotonic() - began > GEMINI_GIVE_UP:  # silent, not just busy: fail now, so the alert goes out
+                    print("::warning::Gemini is not answering; giving up on this run")
+                    break
                 time.sleep(30 * (attempt + 1))
         if data is None:
             sys.exit("Could not generate a carousel")

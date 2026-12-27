@@ -1,9 +1,9 @@
 {
  "schema": 1,
- "updated_at": "2026-12-25T14:11:43+00:00",
+ "updated_at": "2026-12-27T12:08:44+00:00",
  "counts": {
-  "reel": 33,
-  "feed": 6
+  "reel": 35,
+  "feed": 8
  },
  "posts": [
   {
@@ -1367,21 +1367,22 @@
    "objective": "promote RXT",
    "values": {
     "1d": 1204,
-    "3d": 1211
+    "3d": 1211,
+    "7d": 1217
    },
-   "latest_checkpoint": "3d",
+   "latest_checkpoint": "7d",
    "latest": {
-    "views": 1211,
-    "reach": 1100,
+    "views": 1217,
+    "reach": 1102,
     "likes": 41,
     "comments": 0,
     "saved": 2,
     "shares": 0,
-    "ig_reels_avg_watch_time": 7579,
+    "ig_reels_avg_watch_time": 7590,
     "total_interactions": 44,
-    "ig_reels_video_view_total_time": 8405190,
+    "ig_reels_video_view_total_time": 8455924,
     "reposts": 1,
-    "reels_skip_rate": 44.1
+    "reels_skip_rate": 44.2
    },
    "latest_status": {
     "views": "measured",
@@ -1397,16 +1398,23 @@
     "reels_skip_rate": "measured"
    },
    "derived": {
-    "engagement_rate": 0.0391,
+    "engagement_rate": 0.039,
     "saves_per_1k_reach": 1.8,
     "shares_per_1k_reach": 0.0,
-    "hook_hold": 0.559,
+    "hook_hold": 0.558,
     "views_per_viewer": 1.1
    },
    "legacy": false,
-   "lift": {},
-   "compare_at": null,
-   "score": null
+   "lift": {
+    "7d": {
+     "x": 42.0,
+     "baseline": 28,
+     "n": 7,
+     "log": 3.7376696182833684
+    }
+   },
+   "compare_at": "7d",
+   "score": 42.0
   },
   {
    "media_id": "17958066093302016",
@@ -1440,21 +1448,22 @@
    "objective": "educate",
    "values": {
     "1d": 391,
-    "3d": 396
+    "3d": 396,
+    "7d": 397
    },
-   "latest_checkpoint": "3d",
+   "latest_checkpoint": "7d",
    "latest": {
-    "views": 396,
+    "views": 397,
     "reach": 350,
     "likes": 14,
     "comments": 0,
     "saved": 4,
     "shares": 1,
-    "ig_reels_avg_watch_time": 5052,
+    "ig_reels_avg_watch_time": 5041,
     "total_interactions": 19,
-    "ig_reels_video_view_total_time": 1829089,
+    "ig_reels_video_view_total_time": 1830141,
     "reposts": 0,
-    "reels_skip_rate": 59.1
+    "reels_skip_rate": 59.2
    },
    "latest_status": {
     "views": "measured",
@@ -1473,13 +1482,20 @@
     "engagement_rate": 0.0543,
     "saves_per_1k_reach": 11.4,
     "shares_per_1k_reach": 2.9,
-    "hook_hold": 0.409,
+    "hook_hold": 0.408,
     "views_per_viewer": 1.13
    },
    "legacy": false,
-   "lift": {},
-   "compare_at": null,
-   "score": null
+   "lift": {
+    "7d": {
+     "x": 13.72,
+     "baseline": 28.0,
+     "n": 8,
+     "log": 2.6191561752979635
+    }
+   },
+   "compare_at": "7d",
+   "score": 13.72
   },
   {
    "media_id": "18193699537410610",
@@ -1514,9 +1530,10 @@
    "values": {
     "1h": 17,
     "1d": 156,
-    "3d": 161
+    "3d": 161,
+    "7d": 161
    },
-   "latest_checkpoint": "3d",
+   "latest_checkpoint": "7d",
    "latest": {
     "views": 161,
     "reach": 152,
@@ -1551,9 +1568,16 @@
     "views_per_viewer": 1.06
    },
    "legacy": false,
-   "lift": {},
-   "compare_at": null,
-   "score": null
+   "lift": {
+    "7d": {
+     "x": 5.59,
+     "baseline": 28,
+     "n": 9,
+     "log": 1.7203005052459102
+    }
+   },
+   "compare_at": "7d",
+   "score": 5.59
   },
   {
    "media_id": "18242192779325969",
@@ -2201,16 +2225,17 @@
    "objective": "educate",
    "values": {
     "1h": 8,
-    "1d": 13
+    "1d": 13,
+    "3d": 14
    },
-   "latest_checkpoint": "1d",
+   "latest_checkpoint": "3d",
    "latest": {
-    "reach": 13,
+    "reach": 14,
     "likes": 2,
     "comments": 0,
     "saved": 0,
     "shares": 0,
-    "views": 39,
+    "views": 41,
     "total_interactions": 2,
     "profile_visits": 1,
     "profile_activity": 0,
@@ -2231,12 +2256,12 @@
     "reposts": "measured"
    },
    "derived": {
-    "engagement_rate": 0.1538,
+    "engagement_rate": 0.1429,
     "saves_per_1k_reach": 0.0,
     "shares_per_1k_reach": 0.0,
-    "visit_rate": 0.0769,
+    "visit_rate": 0.0714,
     "visit_to_follow": 0.0,
-    "views_per_viewer": 3.0
+    "views_per_viewer": 2.93
    },
    "legacy": false,
    "lift": {},
@@ -2275,21 +2300,22 @@
    "objective": "entertain",
    "values": {
     "1h": 113,
-    "1d": 154
+    "1d": 154,
+    "3d": 159
    },
-   "latest_checkpoint": "1d",
+   "latest_checkpoint": "3d",
    "latest": {
-    "views": 154,
-    "reach": 126,
-    "likes": 5,
+    "views": 159,
+    "reach": 130,
+    "likes": 7,
     "comments": 0,
     "saved": 0,
     "shares": 0,
-    "ig_reels_avg_watch_time": 5892,
-    "total_interactions": 6,
-    "ig_reels_video_view_total_time": 760084,
+    "ig_reels_avg_watch_time": 6043,
+    "total_interactions": 8,
+    "ig_reels_video_view_total_time": 803788,
     "reposts": 1,
-    "reels_skip_rate": 37.2
+    "reels_skip_rate": 36.8
    },
    "latest_status": {
     "views": "measured",
@@ -2305,11 +2331,11 @@
     "reels_skip_rate": "measured"
    },
    "derived": {
-    "engagement_rate": 0.0397,
+    "engagement_rate": 0.0538,
     "saves_per_1k_reach": 0.0,
     "shares_per_1k_reach": 0.0,
-    "watch_through": 0.368,
-    "hook_hold": 0.628,
+    "watch_through": 0.378,
+    "hook_hold": 0.632,
     "views_per_viewer": 1.22
    },
    "legacy": false,
@@ -2325,10 +2351,16 @@
      "baseline": 192,
      "n": 5,
      "log": -0.21926507198563897
+    },
+    "3d": {
+     "x": 0.81,
+     "baseline": 197,
+     "n": 5,
+     "log": -0.21309321546070834
     }
    },
-   "compare_at": "1d",
-   "score": 0.8
+   "compare_at": "3d",
+   "score": 0.81
   },
   {
    "media_id": "18123626627598390",
@@ -2362,21 +2394,22 @@
    "objective": "entertain",
    "values": {
     "1h": 169,
-    "1d": 192
+    "1d": 192,
+    "3d": 198
    },
-   "latest_checkpoint": "1d",
+   "latest_checkpoint": "3d",
    "latest": {
-    "views": 192,
-    "reach": 150,
+    "views": 198,
+    "reach": 152,
     "likes": 5,
     "comments": 0,
     "saved": 0,
     "shares": 0,
-    "ig_reels_avg_watch_time": 7025,
+    "ig_reels_avg_watch_time": 6953,
     "total_interactions": 5,
-    "ig_reels_video_view_total_time": 1067933,
+    "ig_reels_video_view_total_time": 1084729,
     "reposts": 0,
-    "reels_skip_rate": 41.4
+    "reels_skip_rate": 42.3
    },
    "latest_status": {
     "views": "measured",
@@ -2392,12 +2425,12 @@
     "reels_skip_rate": "measured"
    },
    "derived": {
-    "engagement_rate": 0.0333,
+    "engagement_rate": 0.0329,
     "saves_per_1k_reach": 0.0,
     "shares_per_1k_reach": 0.0,
-    "watch_through": 0.439,
-    "hook_hold": 0.586,
-    "views_per_viewer": 1.28
+    "watch_through": 0.435,
+    "hook_hold": 0.577,
+    "views_per_viewer": 1.3
    },
    "legacy": false,
    "lift": {
@@ -2412,10 +2445,16 @@
      "baseline": 188.0,
      "n": 6,
      "log": 0.020943173845243173
+    },
+    "3d": {
+     "x": 1.03,
+     "baseline": 193.0,
+     "n": 6,
+     "log": 0.025446665661164176
     }
    },
-   "compare_at": "1d",
-   "score": 1.02
+   "compare_at": "3d",
+   "score": 1.03
   },
   {
    "media_id": "18182106889452278",
@@ -2449,21 +2488,22 @@
    "objective": "promote RXT",
    "values": {
     "1h": 8,
-    "1d": 28
+    "1d": 28,
+    "3d": 31
    },
-   "latest_checkpoint": "1d",
+   "latest_checkpoint": "3d",
    "latest": {
-    "views": 28,
-    "reach": 26,
+    "views": 31,
+    "reach": 27,
     "likes": 4,
     "comments": 0,
     "saved": 0,
     "shares": 0,
-    "ig_reels_avg_watch_time": 2408,
+    "ig_reels_avg_watch_time": 2307,
     "total_interactions": 4,
-    "ig_reels_video_view_total_time": 62620,
+    "ig_reels_video_view_total_time": 66930,
     "reposts": 0,
-    "reels_skip_rate": 73.1
+    "reels_skip_rate": 75.9
    },
    "latest_status": {
     "views": "measured",
@@ -2479,11 +2519,11 @@
     "reels_skip_rate": "measured"
    },
    "derived": {
-    "engagement_rate": 0.1538,
+    "engagement_rate": 0.1481,
     "saves_per_1k_reach": 0.0,
     "shares_per_1k_reach": 0.0,
-    "hook_hold": 0.269,
-    "views_per_viewer": 1.08
+    "hook_hold": 0.241,
+    "views_per_viewer": 1.15
    },
    "legacy": false,
    "lift": {
@@ -2492,10 +2532,16 @@
      "baseline": 156,
      "n": 5,
      "log": -1.688949975361834
+    },
+    "3d": {
+     "x": 0.52,
+     "baseline": 61,
+     "n": 7,
+     "log": -0.661398482245365
     }
    },
-   "compare_at": "1d",
-   "score": 0.18
+   "compare_at": "3d",
+   "score": 0.52
   },
   {
    "media_id": "18034406255871892",
@@ -2529,21 +2575,22 @@
    "objective": "educate",
    "values": {
     "1h": 149,
-    "1d": 181
+    "1d": 181,
+    "3d": 186
    },
-   "latest_checkpoint": "1d",
+   "latest_checkpoint": "3d",
    "latest": {
-    "views": 181,
-    "reach": 130,
+    "views": 186,
+    "reach": 131,
     "likes": 7,
     "comments": 0,
     "saved": 0,
     "shares": 0,
-    "ig_reels_avg_watch_time": 9830,
+    "ig_reels_avg_watch_time": 9691,
     "total_interactions": 7,
-    "ig_reels_video_view_total_time": 1346793,
+    "ig_reels_video_view_total_time": 1356748,
     "reposts": 0,
-    "reels_skip_rate": 43.1
+    "reels_skip_rate": 44.3
    },
    "latest_status": {
     "views": "measured",
@@ -2559,12 +2606,12 @@
     "reels_skip_rate": "measured"
    },
    "derived": {
-    "engagement_rate": 0.0538,
+    "engagement_rate": 0.0534,
     "saves_per_1k_reach": 0.0,
     "shares_per_1k_reach": 0.0,
-    "watch_through": 0.396,
-    "hook_hold": 0.569,
-    "views_per_viewer": 1.39
+    "watch_through": 0.391,
+    "hook_hold": 0.557,
+    "views_per_viewer": 1.42
    },
    "legacy": false,
    "lift": {
@@ -2579,9 +2626,15 @@
      "baseline": 192,
      "n": 7,
      "log": -0.05868350182809018
+    },
+    "3d": {
+     "x": 0.94,
+     "baseline": 197,
+     "n": 7,
+     "log": -0.05715841383994864
     }
    },
-   "compare_at": "1d",
+   "compare_at": "3d",
    "score": 0.94
   },
   {
@@ -2616,19 +2669,20 @@
    "objective": "entertain",
    "values": {
     "1h": 195,
-    "1d": 1609
+    "1d": 1609,
+    "3d": 1623
    },
-   "latest_checkpoint": "1d",
+   "latest_checkpoint": "3d",
    "latest": {
-    "views": 1609,
-    "reach": 1133,
+    "views": 1623,
+    "reach": 1141,
     "likes": 12,
     "comments": 0,
     "saved": 0,
     "shares": 0,
-    "ig_reels_avg_watch_time": 5053,
+    "ig_reels_avg_watch_time": 5065,
     "total_interactions": 12,
-    "ig_reels_video_view_total_time": 5765884,
+    "ig_reels_video_view_total_time": 5819978,
     "reposts": 0,
     "reels_skip_rate": 43.5
    },
@@ -2646,10 +2700,10 @@
     "reels_skip_rate": "measured"
    },
    "derived": {
-    "engagement_rate": 0.0106,
+    "engagement_rate": 0.0105,
     "saves_per_1k_reach": 0.0,
     "shares_per_1k_reach": 0.0,
-    "watch_through": 0.674,
+    "watch_through": 0.675,
     "hook_hold": 0.565,
     "views_per_viewer": 1.42
    },
@@ -2666,10 +2720,16 @@
      "baseline": 188.0,
      "n": 8,
      "log": 2.1422424429188665
+    },
+    "3d": {
+     "x": 8.37,
+     "baseline": 193.0,
+     "n": 8,
+     "log": 2.124789361658295
     }
    },
-   "compare_at": "1d",
-   "score": 8.52
+   "compare_at": "3d",
+   "score": 8.37
   },
   {
    "media_id": "18013703502061450",
@@ -2703,21 +2763,22 @@
    "objective": "educate",
    "values": {
     "1h": 166,
-    "1d": 189
+    "1d": 189,
+    "3d": 193
    },
-   "latest_checkpoint": "1d",
+   "latest_checkpoint": "3d",
    "latest": {
-    "views": 189,
-    "reach": 150,
-    "likes": 3,
+    "views": 193,
+    "reach": 152,
+    "likes": 4,
     "comments": 0,
     "saved": 2,
     "shares": 0,
-    "ig_reels_avg_watch_time": 7934,
-    "total_interactions": 5,
-    "ig_reels_video_view_total_time": 1174362,
+    "ig_reels_avg_watch_time": 7819,
+    "total_interactions": 6,
+    "ig_reels_video_view_total_time": 1180811,
     "reposts": 0,
-    "reels_skip_rate": 51.4
+    "reels_skip_rate": 52.3
    },
    "latest_status": {
     "views": "measured",
@@ -2733,12 +2794,12 @@
     "reels_skip_rate": "measured"
    },
    "derived": {
-    "engagement_rate": 0.0333,
-    "saves_per_1k_reach": 13.3,
+    "engagement_rate": 0.0395,
+    "saves_per_1k_reach": 13.2,
     "shares_per_1k_reach": 0.0,
-    "watch_through": 0.32,
-    "hook_hold": 0.486,
-    "views_per_viewer": 1.26
+    "watch_through": 0.315,
+    "hook_hold": 0.477,
+    "views_per_viewer": 1.27
    },
    "legacy": false,
    "lift": {
@@ -2753,9 +2814,15 @@
      "baseline": 192,
      "n": 9,
      "log": -0.015666116744399463
+    },
+    "3d": {
+     "x": 0.98,
+     "baseline": 197,
+     "n": 9,
+     "log": -0.020408871631207123
     }
    },
-   "compare_at": "1d",
+   "compare_at": "3d",
    "score": 0.98
   },
   {
@@ -2790,21 +2857,22 @@
    "objective": null,
    "values": {
     "1h": 7,
-    "1d": 53
+    "1d": 53,
+    "3d": 56
    },
-   "latest_checkpoint": "1d",
+   "latest_checkpoint": "3d",
    "latest": {
-    "views": 53,
-    "reach": 40,
+    "views": 56,
+    "reach": 42,
     "likes": 2,
     "comments": 0,
     "saved": 0,
     "shares": 0,
-    "ig_reels_avg_watch_time": 2132,
+    "ig_reels_avg_watch_time": 2079,
     "total_interactions": 2,
-    "ig_reels_video_view_total_time": 91677,
+    "ig_reels_video_view_total_time": 95675,
     "reposts": 0,
-    "reels_skip_rate": 81.4
+    "reels_skip_rate": 82.6
    },
    "latest_status": {
     "views": "measured",
@@ -2820,11 +2888,11 @@
     "reels_skip_rate": "measured"
    },
    "derived": {
-    "engagement_rate": 0.05,
+    "engagement_rate": 0.0476,
     "saves_per_1k_reach": 0.0,
     "shares_per_1k_reach": 0.0,
-    "hook_hold": 0.186,
-    "views_per_viewer": 1.32
+    "hook_hold": 0.174,
+    "views_per_viewer": 1.33
    },
    "legacy": false,
    "lift": {
@@ -2833,10 +2901,16 @@
      "baseline": 107.0,
      "n": 6,
      "log": -0.6931471805599453
+    },
+    "3d": {
+     "x": 0.93,
+     "baseline": 60.5,
+     "n": 8,
+     "log": -0.07598590697792199
     }
    },
-   "compare_at": "1d",
-   "score": 0.5
+   "compare_at": "3d",
+   "score": 0.93
   },
   {
    "media_id": "17920896303502490",
@@ -2869,21 +2943,22 @@
    "topic_cluster": "spending habits",
    "objective": "educate",
    "values": {
-    "1h": 41
+    "1h": 41,
+    "1d": 229
    },
-   "latest_checkpoint": "1h",
+   "latest_checkpoint": "1d",
    "latest": {
-    "views": 41,
-    "reach": 22,
-    "likes": 1,
+    "views": 229,
+    "reach": 185,
+    "likes": 3,
     "comments": 0,
     "saved": 0,
     "shares": 0,
-    "ig_reels_avg_watch_time": 9399,
-    "total_interactions": 1,
-    "ig_reels_video_view_total_time": 197395,
+    "ig_reels_avg_watch_time": 6066,
+    "total_interactions": 3,
+    "ig_reels_video_view_total_time": 1128349,
     "reposts": 0,
-    "reels_skip_rate": 19.4
+    "reels_skip_rate": 54.1
    },
    "latest_status": {
     "views": "measured",
@@ -2899,12 +2974,12 @@
     "reels_skip_rate": "measured"
    },
    "derived": {
-    "engagement_rate": 0.0455,
+    "engagement_rate": 0.0162,
     "saves_per_1k_reach": 0.0,
     "shares_per_1k_reach": 0.0,
-    "watch_through": 0.543,
-    "hook_hold": 0.806,
-    "views_per_viewer": 1.86
+    "watch_through": 0.351,
+    "hook_hold": 0.459,
+    "views_per_viewer": 1.24
    },
    "legacy": false,
    "lift": {
@@ -2913,10 +2988,16 @@
      "baseline": 157.5,
      "n": 10,
      "log": -1.328084975033967
+    },
+    "1d": {
+     "x": 1.2,
+     "baseline": 190.5,
+     "n": 10,
+     "log": 0.1831915003024947
     }
    },
-   "compare_at": null,
-   "score": null
+   "compare_at": "1d",
+   "score": 1.2
   },
   {
    "media_id": "17909534214433581",
@@ -2949,17 +3030,18 @@
    "topic_cluster": "about RXT",
    "objective": "promote RXT",
    "values": {
-    "1h": 3
+    "1h": 3,
+    "1d": 15
    },
-   "latest_checkpoint": "1h",
+   "latest_checkpoint": "1d",
    "latest": {
-    "reach": 3,
-    "likes": 0,
+    "reach": 15,
+    "likes": 2,
     "comments": 0,
     "saved": 0,
     "shares": 0,
-    "views": 5,
-    "total_interactions": 0,
+    "views": 28,
+    "total_interactions": 2,
     "profile_visits": 0,
     "profile_activity": 0,
     "follows": 0,
@@ -2979,11 +3061,11 @@
     "reposts": "measured"
    },
    "derived": {
-    "engagement_rate": 0.0,
+    "engagement_rate": 0.1333,
     "saves_per_1k_reach": 0.0,
     "shares_per_1k_reach": 0.0,
     "visit_rate": 0.0,
-    "views_per_viewer": 1.67
+    "views_per_viewer": 1.87
    },
    "legacy": false,
    "lift": {},
@@ -3021,21 +3103,22 @@
    "topic_cluster": "emergency fund",
    "objective": "educate",
    "values": {
-    "1h": 149
+    "1h": 149,
+    "1d": 220
    },
-   "latest_checkpoint": "1h",
+   "latest_checkpoint": "1d",
    "latest": {
-    "views": 149,
-    "reach": 103,
-    "likes": 2,
+    "views": 220,
+    "reach": 183,
+    "likes": 6,
     "comments": 0,
     "saved": 0,
     "shares": 0,
-    "ig_reels_avg_watch_time": 9281,
-    "total_interactions": 2,
-    "ig_reels_video_view_total_time": 918858,
+    "ig_reels_avg_watch_time": 9541,
+    "total_interactions": 6,
+    "ig_reels_video_view_total_time": 1726966,
     "reposts": 0,
-    "reels_skip_rate": 27.4
+    "reels_skip_rate": 34.8
    },
    "latest_status": {
     "views": "measured",
@@ -3051,12 +3134,12 @@
     "reels_skip_rate": "measured"
    },
    "derived": {
-    "engagement_rate": 0.0194,
+    "engagement_rate": 0.0328,
     "saves_per_1k_reach": 0.0,
     "shares_per_1k_reach": 0.0,
-    "watch_through": 0.371,
-    "hook_hold": 0.726,
-    "views_per_viewer": 1.45
+    "watch_through": 0.382,
+    "hook_hold": 0.652,
+    "views_per_viewer": 1.2
    },
    "legacy": false,
    "lift": {
@@ -3065,8 +3148,332 @@
      "baseline": 149,
      "n": 11,
      "log": 0.0
+    },
+    "1d": {
+     "x": 1.15,
+     "baseline": 192,
+     "n": 11,
+     "log": 0.13547251261286733
     }
    },
+   "compare_at": "1d",
+   "score": 1.15
+  },
+  {
+   "media_id": "18117185186281353",
+   "posted_at": "2026-12-25T13:30:31+00:00",
+   "kind": "reel",
+   "format": "reel",
+   "source": "bot",
+   "permalink": "https://www.instagram.com/reel/DhX43LbN221/",
+   "hook": "Same ₹30,000 salary",
+   "topic": "A fixed ₹5,000 a month against saving one rupee more every day for a year",
+   "cta": "Kaasu wins by ₹6,795!",
+   "genre": "who-wins",
+   "style": "cinematic-real",
+   "slot": "evening",
+   "post_time": "19:00",
+   "duration_s": 17.8,
+   "length_band": "under 20 s",
+   "angle": "educational",
+   "trend_format": null,
+   "viral_trend": null,
+   "viral_element": null,
+   "viral_kept": null,
+   "test": "Call to action = save: the caption asks viewers to save it before picking a January plan; nothing is asked in the video.",
+   "idea_score": 65,
+   "template": null,
+   "record": "full",
+   "hook_type": "relatable situation",
+   "structure": "comparison",
+   "cta_type": "save",
+   "topic_cluster": "saving",
+   "objective": "educate",
+   "values": {
+    "1h": 229,
+    "1d": 1534
+   },
+   "latest_checkpoint": "1d",
+   "latest": {
+    "views": 1534,
+    "reach": 1058,
+    "likes": 19,
+    "comments": 0,
+    "saved": 0,
+    "shares": 0,
+    "ig_reels_avg_watch_time": 11355,
+    "total_interactions": 19,
+    "ig_reels_video_view_total_time": 12150586,
+    "reposts": 0,
+    "reels_skip_rate": 30
+   },
+   "latest_status": {
+    "views": "measured",
+    "reach": "measured",
+    "likes": "measured",
+    "comments": "measured",
+    "saved": "measured",
+    "shares": "measured",
+    "ig_reels_avg_watch_time": "measured",
+    "total_interactions": "measured",
+    "ig_reels_video_view_total_time": "measured",
+    "reposts": "measured",
+    "reels_skip_rate": "measured"
+   },
+   "derived": {
+    "engagement_rate": 0.018,
+    "saves_per_1k_reach": 0.0,
+    "shares_per_1k_reach": 0.0,
+    "watch_through": 0.638,
+    "hook_hold": 0.7,
+    "views_per_viewer": 1.45
+   },
+   "legacy": false,
+   "lift": {
+    "1h": {
+     "x": 1.53,
+     "baseline": 149.0,
+     "n": 12,
+     "log": 0.42744401482693967
+    },
+    "1d": {
+     "x": 7.95,
+     "baseline": 192.0,
+     "n": 12,
+     "log": 2.0735954711164117
+    }
+   },
+   "compare_at": "1d",
+   "score": 7.95
+  },
+  {
+   "media_id": "17999349665847150",
+   "posted_at": "2026-12-26T07:30:42+00:00",
+   "kind": "feed",
+   "format": "carousel",
+   "source": "bot",
+   "permalink": "https://www.instagram.com/p/DhZ0gnLGlw6/",
+   "hook": "Waiting until you're wealthy to get money help",
+   "topic": "Busting myths about seeking money guidance",
+   "cta": "Save this for later and share it with someone who needs it.",
+   "genre": null,
+   "style": null,
+   "slot": "midday",
+   "post_time": "13:00",
+   "duration_s": null,
+   "length_band": null,
+   "angle": "promotional",
+   "trend_format": null,
+   "viral_trend": null,
+   "viral_element": null,
+   "viral_kept": null,
+   "test": null,
+   "idea_score": null,
+   "template": "spray",
+   "record": "partial",
+   "hook_type": "relatable situation",
+   "structure": "explainer",
+   "cta_type": "save",
+   "topic_cluster": "about RXT",
+   "objective": "promote RXT",
+   "values": {
+    "1h": 2,
+    "1d": 8
+   },
+   "latest_checkpoint": "1d",
+   "latest": {
+    "reach": 8,
+    "likes": 0,
+    "comments": 0,
+    "saved": 1,
+    "shares": 0,
+    "views": 19,
+    "total_interactions": 1,
+    "profile_visits": 0,
+    "profile_activity": 0,
+    "follows": 0,
+    "reposts": 0
+   },
+   "latest_status": {
+    "reach": "measured",
+    "likes": "measured",
+    "comments": "measured",
+    "saved": "measured",
+    "shares": "measured",
+    "views": "measured",
+    "total_interactions": "measured",
+    "profile_visits": "measured",
+    "profile_activity": "measured",
+    "follows": "measured",
+    "reposts": "measured"
+   },
+   "derived": {
+    "engagement_rate": 0.125,
+    "saves_per_1k_reach": 125.0,
+    "shares_per_1k_reach": 0.0,
+    "visit_rate": 0.0,
+    "views_per_viewer": 2.38
+   },
+   "legacy": false,
+   "lift": {},
+   "compare_at": null,
+   "score": null
+  },
+  {
+   "media_id": "18004957404044266",
+   "posted_at": "2026-12-26T10:30:41+00:00",
+   "kind": "reel",
+   "format": "reel",
+   "source": "instagram app",
+   "permalink": "https://www.instagram.com/reel/DhaJEMIAY__/",
+   "hook": "We always make sure our family's needs are taken care of. But what about our own needs?",
+   "topic": null,
+   "cta": "We always make sure our family's needs are taken care of. But what about our own needs?",
+   "genre": null,
+   "style": null,
+   "slot": null,
+   "post_time": null,
+   "duration_s": null,
+   "length_band": null,
+   "angle": null,
+   "trend_format": null,
+   "viral_trend": null,
+   "viral_element": null,
+   "viral_kept": null,
+   "test": null,
+   "idea_score": null,
+   "template": null,
+   "record": "partial",
+   "hook_type": "question",
+   "structure": "explainer",
+   "cta_type": "none",
+   "topic_cluster": "family and social money",
+   "objective": "promote RXT",
+   "values": {
+    "1h": 16,
+    "1d": 92
+   },
+   "latest_checkpoint": "1d",
+   "latest": {
+    "views": 92,
+    "reach": 71,
+    "likes": 5,
+    "comments": 0,
+    "saved": 0,
+    "shares": 0,
+    "ig_reels_avg_watch_time": 4780,
+    "total_interactions": 5,
+    "ig_reels_video_view_total_time": 353747,
+    "reposts": 0,
+    "reels_skip_rate": 72.6
+   },
+   "latest_status": {
+    "views": "measured",
+    "reach": "measured",
+    "likes": "measured",
+    "comments": "measured",
+    "saved": "measured",
+    "shares": "measured",
+    "ig_reels_avg_watch_time": "measured",
+    "total_interactions": "measured",
+    "ig_reels_video_view_total_time": "measured",
+    "reposts": "measured",
+    "reels_skip_rate": "measured"
+   },
+   "derived": {
+    "engagement_rate": 0.0704,
+    "saves_per_1k_reach": 0.0,
+    "shares_per_1k_reach": 0.0,
+    "hook_hold": 0.274,
+    "views_per_viewer": 1.3
+   },
+   "legacy": false,
+   "lift": {
+    "1h": {
+     "x": 0.94,
+     "baseline": 17,
+     "n": 5,
+     "log": -0.05715841383994864
+    },
+    "1d": {
+     "x": 1.58,
+     "baseline": 58,
+     "n": 7,
+     "log": 0.4550620492475365
+    }
+   },
+   "compare_at": "1d",
+   "score": 1.58
+  },
+  {
+   "media_id": "18063783587563810",
+   "posted_at": "2026-12-26T15:39:23+00:00",
+   "kind": "feed",
+   "format": "carousel",
+   "source": "bot",
+   "permalink": "https://www.instagram.com/p/Dhasb3LJVwB/",
+   "hook": "Expectation vs Reality: Buying Every Viral Dessert",
+   "topic": "Budgeting for viral food trends without breaking monthly savings",
+   "cta": "Save this for later and share it with someone who needs it.",
+   "genre": null,
+   "style": null,
+   "slot": "evening",
+   "post_time": "21:00",
+   "duration_s": null,
+   "length_band": null,
+   "angle": "general trends",
+   "trend_format": null,
+   "viral_trend": null,
+   "viral_element": null,
+   "viral_kept": null,
+   "test": null,
+   "idea_score": null,
+   "template": "brutal",
+   "record": "partial",
+   "hook_type": "relatable situation",
+   "structure": "comparison",
+   "cta_type": "save",
+   "topic_cluster": "budgeting",
+   "objective": "educate",
+   "values": {
+    "1h": 3
+   },
+   "latest_checkpoint": "1h",
+   "latest": {
+    "reach": 3,
+    "likes": 0,
+    "comments": 0,
+    "saved": 0,
+    "shares": 0,
+    "views": 10,
+    "total_interactions": 0,
+    "profile_visits": 0,
+    "profile_activity": 0,
+    "follows": 0,
+    "reposts": 0
+   },
+   "latest_status": {
+    "reach": "measured",
+    "likes": "measured",
+    "comments": "measured",
+    "saved": "measured",
+    "shares": "measured",
+    "views": "measured",
+    "total_interactions": "measured",
+    "profile_visits": "measured",
+    "profile_activity": "measured",
+    "follows": "measured",
+    "reposts": "measured"
+   },
+   "derived": {
+    "engagement_rate": 0.0,
+    "saves_per_1k_reach": 0.0,
+    "shares_per_1k_reach": 0.0,
+    "visit_rate": 0.0,
+    "views_per_viewer": 3.33
+   },
+   "legacy": false,
+   "lift": {},
    "compare_at": null,
    "score": null
   }
@@ -3077,15 +3484,15 @@
     {
      "n": 1,
      "weight": 1,
-     "raw": 5.07,
-     "estimate": 1.5,
+     "raw": 4.68,
+     "estimate": 1.47,
      "range80": [
-      0.89,
+      0.86,
       2.52
      ],
      "range95": [
-      0.68,
-      3.32
+      0.65,
+      3.34
      ],
      "direction": "better",
      "confidence": "low",
@@ -3095,17 +3502,38 @@
      ]
     },
     {
+     "n": 2,
+     "weight": 2,
+     "raw": 1.73,
+     "estimate": 1.24,
+     "range80": [
+      0.77,
+      2.01
+     ],
+     "range95": [
+      0.6,
+      2.59
+     ],
+     "direction": "better",
+     "confidence": "low",
+     "option": "who-wins",
+     "posts": [
+      "17920896303502490",
+      "18117185186281353"
+     ]
+    },
+    {
      "n": 1,
      "weight": 1,
-     "raw": 1.34,
-     "estimate": 1.08,
+     "raw": 1.26,
+     "estimate": 1.06,
      "range80": [
-      0.64,
+      0.62,
       1.81
      ],
      "range95": [
-      0.49,
-      2.38
+      0.47,
+      2.41
      ],
      "direction": "better",
      "confidence": "low",
@@ -3117,15 +3545,15 @@
     {
      "n": 3,
      "weight": 3,
-     "raw": 1.12,
-     "estimate": 1.06,
+     "raw": 1.05,
+     "estimate": 1.02,
      "range80": [
-      0.69,
-      1.61
+      0.66,
+      1.59
      ],
      "range95": [
-      0.55,
-      2.02
+      0.52,
+      2.0
      ],
      "direction": "better",
      "confidence": "low",
@@ -3139,15 +3567,15 @@
     {
      "n": 1,
      "weight": 1,
-     "raw": 0.67,
-     "estimate": 0.9,
+     "raw": 0.63,
+     "estimate": 0.89,
      "range80": [
-      0.54,
+      0.52,
       1.52
      ],
      "range95": [
-      0.41,
-      2.0
+      0.39,
+      2.02
      ],
      "direction": "worse",
      "confidence": "low",
@@ -3157,16 +3585,56 @@
      ]
     },
     {
-     "n": 2,
-     "weight": 2,
-     "raw": 0.74,
+     "n": 1,
+     "weight": 1,
+     "raw": 0.64,
      "estimate": 0.89,
      "range80": [
-      0.56,
-      1.41
+      0.52,
+      1.53
      ],
      "range95": [
-      0.44,
+      0.39,
+      2.03
+     ],
+     "direction": "worse",
+     "confidence": "low",
+     "option": "survive-the-month",
+     "posts": [
+      "18361950514264147"
+     ]
+    },
+    {
+     "n": 1,
+     "weight": 1,
+     "raw": 0.57,
+     "estimate": 0.87,
+     "range80": [
+      0.51,
+      1.49
+     ],
+     "range95": [
+      0.38,
+      1.98
+     ],
+     "direction": "worse",
+     "confidence": "low",
+     "option": "rich-for-a-night",
+     "posts": [
+      "18123626627598390"
+     ]
+    },
+    {
+     "n": 2,
+     "weight": 2,
+     "raw": 0.69,
+     "estimate": 0.86,
+     "range80": [
+      0.53,
+      1.4
+     ],
+     "range95": [
+      0.41,
       1.8
      ],
      "direction": "worse",
@@ -3180,35 +3648,15 @@
     {
      "n": 1,
      "weight": 1,
-     "raw": 0.61,
-     "estimate": 0.88,
+     "raw": 0.45,
+     "estimate": 0.82,
      "range80": [
-      0.53,
-      1.48
-     ],
-     "range95": [
-      0.4,
-      1.95
-     ],
-     "direction": "worse",
-     "confidence": "low",
-     "option": "rich-for-a-night",
-     "posts": [
-      "18123626627598390"
-     ]
-    },
-    {
-     "n": 1,
-     "weight": 1,
-     "raw": 0.48,
-     "estimate": 0.83,
-     "range80": [
-      0.49,
+      0.48,
       1.4
      ],
      "range95": [
-      0.38,
-      1.84
+      0.36,
+      1.86
      ],
      "direction": "worse",
      "confidence": "low",
@@ -3222,15 +3670,15 @@
     {
      "n": 1,
      "weight": 1,
-     "raw": 5.07,
-     "estimate": 1.5,
+     "raw": 4.68,
+     "estimate": 1.47,
      "range80": [
-      0.89,
+      0.86,
       2.52
      ],
      "range95": [
-      0.68,
-      3.32
+      0.65,
+      3.34
      ],
      "direction": "better",
      "confidence": "low",
@@ -3240,17 +3688,40 @@
      ]
     },
     {
-     "n": 3,
-     "weight": 3,
-     "raw": 1.12,
-     "estimate": 1.06,
+     "n": 4,
+     "weight": 4,
+     "raw": 1.09,
+     "estimate": 1.05,
      "range80": [
-      0.69,
-      1.61
+      0.7,
+      1.58
      ],
      "range95": [
-      0.55,
-      2.02
+      0.57,
+      1.96
+     ],
+     "direction": "better",
+     "confidence": "low",
+     "option": "cinematic-real",
+     "posts": [
+      "18242192779325969",
+      "17984342481135437",
+      "17920896303502490",
+      "18117185186281353"
+     ]
+    },
+    {
+     "n": 3,
+     "weight": 3,
+     "raw": 1.05,
+     "estimate": 1.02,
+     "range80": [
+      0.66,
+      1.59
+     ],
+     "range95": [
+      0.52,
+      2.0
      ],
      "direction": "better",
      "confidence": "low",
@@ -3264,14 +3735,14 @@
     {
      "n": 2,
      "weight": 2,
-     "raw": 0.9,
-     "estimate": 0.96,
+     "raw": 0.85,
+     "estimate": 0.94,
      "range80": [
-      0.6,
-      1.53
+      0.58,
+      1.51
      ],
      "range95": [
-      0.47,
+      0.45,
       1.95
      ],
      "direction": "worse",
@@ -3283,61 +3754,41 @@
      ]
     },
     {
-     "n": 2,
-     "weight": 2,
-     "raw": 0.74,
-     "estimate": 0.89,
+     "n": 3,
+     "weight": 3,
+     "raw": 0.57,
+     "estimate": 0.75,
      "range80": [
-      0.56,
-      1.41
+      0.49,
+      1.17
      ],
      "range95": [
-      0.44,
-      1.8
-     ],
-     "direction": "worse",
-     "confidence": "low",
-     "option": "cinematic-real",
-     "posts": [
-      "18242192779325969",
-      "17984342481135437"
-     ]
-    },
-    {
-     "n": 2,
-     "weight": 2,
-     "raw": 0.56,
-     "estimate": 0.8,
-     "range80": [
-      0.5,
-      1.27
-     ],
-     "range95": [
-      0.39,
-      1.62
+      0.38,
+      1.47
      ],
      "direction": "worse",
      "confidence": "low",
      "option": "inked-cutout",
      "posts": [
       "18120934466151321",
-      "18029233541715423"
+      "18029233541715423",
+      "18361950514264147"
      ]
     }
    ],
    "length_band": [
     {
-     "n": 3,
-     "weight": 3,
-     "raw": 1.14,
-     "estimate": 1.07,
+     "n": 5,
+     "weight": 5,
+     "raw": 1.29,
+     "estimate": 1.17,
      "range80": [
-      0.7,
-      1.63
+      0.8,
+      1.72
      ],
      "range95": [
-      0.56,
-      2.04
+      0.66,
+      2.1
      ],
      "direction": "better",
      "confidence": "low",
@@ -3345,21 +3796,23 @@
      "posts": [
       "18029233541715423",
       "18123626627598390",
-      "18082481090744476"
+      "18082481090744476",
+      "17920896303502490",
+      "18117185186281353"
      ]
     },
     {
-     "n": 7,
-     "weight": 7,
-     "raw": 0.95,
-     "estimate": 0.96,
+     "n": 8,
+     "weight": 8,
+     "raw": 0.85,
+     "estimate": 0.89,
      "range80": [
-      0.69,
-      1.34
+      0.64,
+      1.23
      ],
      "range95": [
-      0.58,
-      1.59
+      0.54,
+      1.46
      ],
      "direction": "worse",
      "confidence": "low",
@@ -3371,46 +3824,24 @@
       "17921816763470955",
       "17984342481135437",
       "18034406255871892",
-      "18013703502061450"
+      "18013703502061450",
+      "18361950514264147"
      ]
     }
    ],
    "slot": [
     {
-     "n": 4,
-     "weight": 4,
-     "raw": 1.19,
-     "estimate": 1.11,
-     "range80": [
-      0.75,
-      1.64
-     ],
-     "range95": [
-      0.61,
-      2.01
-     ],
-     "direction": "better",
-     "confidence": "low",
-     "option": "midday",
-     "posts": [
-      "18082291937765050",
-      "17921816763470955",
-      "18123626627598390",
-      "18013703502061450"
-     ]
-    },
-    {
      "n": 3,
      "weight": 3,
-     "raw": 1.17,
-     "estimate": 1.08,
+     "raw": 1.1,
+     "estimate": 1.05,
      "range80": [
-      0.71,
-      1.66
+      0.68,
+      1.62
      ],
      "range95": [
-      0.57,
-      2.07
+      0.54,
+      2.05
      ],
      "direction": "better",
      "confidence": "low",
@@ -3422,17 +3853,41 @@
      ]
     },
     {
-     "n": 3,
-     "weight": 3,
-     "raw": 0.67,
-     "estimate": 0.82,
+     "n": 5,
+     "weight": 5,
+     "raw": 1.0,
+     "estimate": 1.0,
      "range80": [
-      0.54,
-      1.25
+      0.68,
+      1.46
      ],
      "range95": [
-      0.43,
-      1.57
+      0.56,
+      1.79
+     ],
+     "direction": "better",
+     "confidence": "low",
+     "option": "midday",
+     "posts": [
+      "18082291937765050",
+      "17921816763470955",
+      "18123626627598390",
+      "18013703502061450",
+      "18361950514264147"
+     ]
+    },
+    {
+     "n": 5,
+     "weight": 5,
+     "raw": 0.95,
+     "estimate": 0.97,
+     "range80": [
+      0.66,
+      1.41
+     ],
+     "range95": [
+      0.54,
+      1.73
      ],
      "direction": "worse",
      "confidence": "low",
@@ -3440,86 +3895,91 @@
      "posts": [
       "18242192779325969",
       "17984342481135437",
-      "18034406255871892"
+      "18034406255871892",
+      "17920896303502490",
+      "18117185186281353"
      ]
     }
    ],
    "hook_type": [
     {
-     "n": 1,
-     "weight": 1,
-     "raw": 5.07,
-     "estimate": 1.5,
+     "n": 2,
+     "weight": 2,
+     "raw": 4.56,
+     "estimate": 1.83,
      "range80": [
-      0.89,
-      2.52
+      1.14,
+      2.97
      ],
      "range95": [
-      0.68,
-      3.32
+      0.88,
+      3.82
      ],
      "direction": "better",
      "confidence": "low",
      "option": "relatable situation",
      "posts": [
-      "18082481090744476"
+      "18082481090744476",
+      "18117185186281353"
      ]
     },
     {
-     "n": 4,
-     "weight": 4,
-     "raw": 1.11,
-     "estimate": 1.06,
+     "n": 5,
+     "weight": 5,
+     "raw": 0.95,
+     "estimate": 0.97,
      "range80": [
-      0.72,
-      1.57
+      0.66,
+      1.41
      ],
      "range95": [
-      0.58,
-      1.93
+      0.54,
+      1.73
      ],
-     "direction": "better",
+     "direction": "worse",
      "confidence": "low",
      "option": "question",
      "posts": [
       "18082291937765050",
       "17921816763470955",
       "18029233541715423",
-      "18034406255871892"
+      "18034406255871892",
+      "18361950514264147"
      ]
     },
     {
-     "n": 1,
-     "weight": 1,
-     "raw": 0.71,
-     "estimate": 0.92,
+     "n": 2,
+     "weight": 2,
+     "raw": 0.67,
+     "estimate": 0.85,
      "range80": [
-      0.55,
-      1.54
+      0.53,
+      1.38
      ],
      "range95": [
-      0.42,
-      2.03
+      0.41,
+      1.78
      ],
      "direction": "worse",
      "confidence": "low",
      "option": "mystery or open loop",
      "posts": [
-      "17984342481135437"
+      "17984342481135437",
+      "17920896303502490"
      ]
     },
     {
      "n": 4,
      "weight": 4,
-     "raw": 0.65,
-     "estimate": 0.78,
+     "raw": 0.61,
+     "estimate": 0.76,
      "range80": [
-      0.53,
-      1.16
+      0.5,
+      1.13
      ],
      "range95": [
-      0.43,
-      1.43
+      0.41,
+      1.41
      ],
      "direction": "worse",
      "confidence": "low",
@@ -3534,16 +3994,38 @@
    ],
    "structure": [
     {
-     "n": 2,
-     "weight": 2,
-     "raw": 1.42,
-     "estimate": 1.15,
+     "n": 3,
+     "weight": 3,
+     "raw": 1.55,
+     "estimate": 1.25,
      "range80": [
-      0.72,
-      1.83
+      0.8,
+      1.93
      ],
      "range95": [
-      0.57,
+      0.64,
+      2.44
+     ],
+     "direction": "better",
+     "confidence": "low",
+     "option": "comparison",
+     "posts": [
+      "17921816763470955",
+      "17920896303502490",
+      "18117185186281353"
+     ]
+    },
+    {
+     "n": 2,
+     "weight": 2,
+     "raw": 1.34,
+     "estimate": 1.12,
+     "range80": [
+      0.7,
+      1.82
+     ],
+     "range95": [
+      0.54,
       2.34
      ],
      "direction": "better",
@@ -3555,37 +4037,17 @@
      ]
     },
     {
-     "n": 1,
-     "weight": 1,
-     "raw": 1.34,
-     "estimate": 1.08,
+     "n": 7,
+     "weight": 7,
+     "raw": 0.83,
+     "estimate": 0.88,
      "range80": [
-      0.64,
-      1.81
+      0.63,
+      1.24
      ],
      "range95": [
-      0.49,
-      2.38
-     ],
-     "direction": "better",
-     "confidence": "low",
-     "option": "comparison",
-     "posts": [
-      "17921816763470955"
-     ]
-    },
-    {
-     "n": 6,
-     "weight": 6,
-     "raw": 0.93,
-     "estimate": 0.95,
-     "range80": [
-      0.68,
-      1.35
-     ],
-     "range95": [
-      0.56,
-      1.62
+      0.52,
+      1.48
      ],
      "direction": "worse",
      "confidence": "low",
@@ -3596,21 +4058,22 @@
       "17984342481135437",
       "18123626627598390",
       "18082481090744476",
-      "18013703502061450"
+      "18013703502061450",
+      "18361950514264147"
      ]
     },
     {
      "n": 1,
      "weight": 1,
-     "raw": 0.56,
-     "estimate": 0.87,
+     "raw": 0.53,
+     "estimate": 0.85,
      "range80": [
-      0.52,
-      1.45
+      0.5,
+      1.46
      ],
      "range95": [
-      0.39,
-      1.91
+      0.38,
+      1.94
      ],
      "direction": "worse",
      "confidence": "low",
@@ -3622,17 +4085,37 @@
    ],
    "cta_type": [
     {
-     "n": 4,
-     "weight": 4,
-     "raw": 1.24,
-     "estimate": 1.13,
+     "n": 1,
+     "weight": 1,
+     "raw": 4.44,
+     "estimate": 1.45,
      "range80": [
-      0.76,
-      1.67
+      0.85,
+      2.48
      ],
      "range95": [
-      0.62,
-      2.06
+      0.64,
+      3.3
+     ],
+     "direction": "better",
+     "confidence": "low",
+     "option": "save",
+     "posts": [
+      "18117185186281353"
+     ]
+    },
+    {
+     "n": 5,
+     "weight": 5,
+     "raw": 1.04,
+     "estimate": 1.03,
+     "range80": [
+      0.7,
+      1.5
+     ],
+     "range95": [
+      0.57,
+      1.83
      ],
      "direction": "better",
      "confidence": "low",
@@ -3641,21 +4124,22 @@
       "18082291937765050",
       "17921816763470955",
       "17984342481135437",
-      "18013703502061450"
+      "18013703502061450",
+      "17920896303502490"
      ]
     },
     {
-     "n": 4,
-     "weight": 4,
-     "raw": 0.95,
-     "estimate": 0.97,
+     "n": 5,
+     "weight": 5,
+     "raw": 0.84,
+     "estimate": 0.89,
      "range80": [
-      0.66,
-      1.44
+      0.61,
+      1.31
      ],
      "range95": [
-      0.53,
-      1.77
+      0.5,
+      1.6
      ],
      "direction": "worse",
      "confidence": "low",
@@ -3664,21 +4148,22 @@
       "18029233541715423",
       "18123626627598390",
       "18034406255871892",
-      "18082481090744476"
+      "18082481090744476",
+      "18361950514264147"
      ]
     },
     {
      "n": 2,
      "weight": 2,
-     "raw": 0.71,
-     "estimate": 0.87,
+     "raw": 0.67,
+     "estimate": 0.85,
      "range80": [
-      0.55,
-      1.39
+      0.53,
+      1.38
      ],
      "range95": [
-      0.43,
-      1.78
+      0.41,
+      1.77
      ],
      "direction": "worse",
      "confidence": "low",
@@ -3693,15 +4178,15 @@
     {
      "n": 3,
      "weight": 3,
-     "raw": 2.35,
-     "estimate": 1.53,
+     "raw": 2.2,
+     "estimate": 1.48,
      "range80": [
-      1.0,
-      2.34
+      0.96,
+      2.3
      ],
      "range95": [
-      0.8,
-      2.93
+      0.76,
+      2.9
      ],
      "direction": "better",
      "confidence": "low",
@@ -3715,15 +4200,35 @@
     {
      "n": 1,
      "weight": 1,
-     "raw": 1.34,
-     "estimate": 1.08,
+     "raw": 4.44,
+     "estimate": 1.45,
      "range80": [
+      0.85,
+      2.48
+     ],
+     "range95": [
       0.64,
+      3.3
+     ],
+     "direction": "better",
+     "confidence": "low",
+     "option": "saving",
+     "posts": [
+      "18117185186281353"
+     ]
+    },
+    {
+     "n": 1,
+     "weight": 1,
+     "raw": 1.26,
+     "estimate": 1.06,
+     "range80": [
+      0.62,
       1.81
      ],
      "range95": [
-      0.49,
-      2.38
+      0.47,
+      2.41
      ],
      "direction": "better",
      "confidence": "low",
@@ -3735,15 +4240,15 @@
     {
      "n": 1,
      "weight": 1,
-     "raw": 0.76,
-     "estimate": 0.93,
+     "raw": 0.72,
+     "estimate": 0.92,
      "range80": [
-      0.56,
+      0.54,
       1.57
      ],
      "range95": [
-      0.42,
-      2.07
+      0.4,
+      2.09
      ],
      "direction": "worse",
      "confidence": "low",
@@ -3753,38 +4258,39 @@
      ]
     },
     {
-     "n": 2,
-     "weight": 2,
-     "raw": 0.65,
-     "estimate": 0.84,
+     "n": 3,
+     "weight": 3,
+     "raw": 0.62,
+     "estimate": 0.79,
      "range80": [
-      0.53,
-      1.34
+      0.51,
+      1.22
      ],
      "range95": [
-      0.41,
-      1.71
+      0.4,
+      1.54
      ],
      "direction": "worse",
      "confidence": "low",
      "option": "emergency fund",
      "posts": [
       "17984342481135437",
-      "18013703502061450"
+      "18013703502061450",
+      "18361950514264147"
      ]
     },
     {
-     "n": 3,
-     "weight": 3,
+     "n": 4,
+     "weight": 4,
      "raw": 0.56,
-     "estimate": 0.75,
+     "estimate": 0.72,
      "range80": [
-      0.49,
-      1.15
+      0.48,
+      1.08
      ],
      "range95": [
       0.39,
-      1.44
+      1.34
      ],
      "direction": "worse",
      "confidence": "low",
@@ -3792,7 +4298,8 @@
      "posts": [
       "18120934466151321",
       "18029233541715423",
-      "18034406255871892"
+      "18034406255871892",
+      "17920896303502490"
      ]
     }
    ],
@@ -3800,15 +4307,15 @@
     {
      "n": 5,
      "weight": 5,
-     "raw": 1.35,
-     "estimate": 1.21,
+     "raw": 1.26,
+     "estimate": 1.16,
      "range80": [
-      0.83,
-      1.74
+      0.79,
+      1.69
      ],
      "range95": [
-      0.69,
-      2.11
+      0.65,
+      2.07
      ],
      "direction": "better",
      "confidence": "low",
@@ -3822,17 +4329,17 @@
      ]
     },
     {
-     "n": 5,
-     "weight": 5,
-     "raw": 0.74,
-     "estimate": 0.83,
+     "n": 8,
+     "weight": 8,
+     "raw": 0.86,
+     "estimate": 0.9,
      "range80": [
-      0.57,
-      1.2
+      0.65,
+      1.24
      ],
      "range95": [
-      0.47,
-      1.45
+      0.55,
+      1.48
      ],
      "direction": "worse",
      "confidence": "low",
@@ -3842,25 +4349,28 @@
       "18120934466151321",
       "17921816763470955",
       "18034406255871892",
-      "18013703502061450"
+      "18013703502061450",
+      "17920896303502490",
+      "18361950514264147",
+      "18117185186281353"
      ]
     }
    ],
    "angle": [
     {
-     "n": 10,
-     "weight": 10,
+     "n": 13,
+     "weight": 13,
      "raw": 1.0,
      "estimate": 1.0,
      "range80": [
-      0.75,
-      1.33
+      0.76,
+      1.31
      ],
      "range95": [
-      0.64,
-      1.55
+      0.66,
+      1.51
      ],
-     "direction": "worse",
+     "direction": "better",
      "confidence": "low",
      "option": "educational",
      "posts": [
@@ -3873,7 +4383,10 @@
       "18123626627598390",
       "18034406255871892",
       "18082481090744476",
-      "18013703502061450"
+      "18013703502061450",
+      "17920896303502490",
+      "18361950514264147",
+      "18117185186281353"
      ]
     }
    ],
@@ -3881,15 +4394,15 @@
     {
      "n": 1,
      "weight": 1,
-     "raw": 0.48,
-     "estimate": 0.83,
+     "raw": 0.45,
+     "estimate": 0.82,
      "range80": [
-      0.49,
+      0.48,
       1.4
      ],
      "range95": [
-      0.38,
-      1.84
+      0.36,
+      1.86
      ],
      "direction": "worse",
      "confidence": "low",
@@ -3903,15 +4416,15 @@
     {
      "n": 1,
      "weight": 1,
-     "raw": 5.07,
-     "estimate": 1.5,
+     "raw": 4.68,
+     "estimate": 1.47,
      "range80": [
-      0.89,
+      0.86,
       2.52
      ],
      "range95": [
-      0.68,
-      3.32
+      0.65,
+      3.34
      ],
      "direction": "better",
      "confidence": "low",
@@ -3923,15 +4436,15 @@
     {
      "n": 1,
      "weight": 1,
-     "raw": 0.59,
-     "estimate": 0.88,
+     "raw": 0.55,
+     "estimate": 0.86,
      "range80": [
-      0.52,
+      0.5,
       1.47
      ],
      "range95": [
-      0.4,
-      1.94
+      0.38,
+      1.95
      ],
      "direction": "worse",
      "confidence": "low",
@@ -3945,15 +4458,15 @@
     {
      "n": 1,
      "weight": 1,
-     "raw": 5.07,
-     "estimate": 1.5,
+     "raw": 4.68,
+     "estimate": 1.47,
      "range80": [
-      0.89,
+      0.86,
       2.52
      ],
      "range95": [
-      0.68,
-      3.32
+      0.65,
+      3.34
      ],
      "direction": "better",
      "confidence": "low",
@@ -3965,15 +4478,15 @@
     {
      "n": 1,
      "weight": 1,
-     "raw": 0.59,
-     "estimate": 0.88,
+     "raw": 0.55,
+     "estimate": 0.86,
      "range80": [
-      0.52,
+      0.5,
       1.47
      ],
      "range95": [
-      0.4,
-      1.94
+      0.38,
+      1.95
      ],
      "direction": "worse",
      "confidence": "low",
@@ -3990,10 +4503,10 @@
   "reel": {
    "best": [
     "18082481090744476",
+    "18117185186281353",
     "18082291937765050",
     "17921816763470955",
-    "18242192779325969",
-    "17984342481135437"
+    "18242192779325969"
    ],
    "worst": [
     "18029233541715423",
@@ -4010,17 +4523,17 @@
    ],
    "best_watch_through": [
     "18082481090744476",
+    "18117185186281353",
     "18082291937765050",
     "18123626627598390",
-    "17921816763470955",
-    "18034406255871892"
+    "17921816763470955"
    ],
    "best_hook_hold": [
-    "18361950514264147",
+    "18117185186281353",
     "18082291937765050",
+    "18361950514264147",
     "18029233541715423",
-    "17921816763470955",
-    "18123626627598390"
+    "17921816763470955"
    ]
   },
   "feed": {
@@ -4034,10 +4547,10 @@
  },
  "formats": {
   "reel": {
-   "recent": 0.98,
-   "before": 1.28,
-   "change": 0.77,
-   "direction": "declining"
+   "recent": 1.2,
+   "before": 1.03,
+   "change": 1.17,
+   "direction": "improving"
   },
   "feed": {
    "direction": "not enough data",
@@ -4048,14 +4561,14 @@
   {
    "id": "reach_to_follow",
    "name": "Reach turning into followers",
-   "status": "not enough data",
-   "note": "needs 8 daily account readings (collected from now on)"
+   "status": "flagged",
+   "note": "+13 followers from 7857 accounts reached in 7 days (1.7 per 1,000)"
   },
   {
    "id": "engaged_low_reach",
    "name": "Engaging Reels that do not spread",
    "status": "ok",
-   "note": "0 of the last 10 Reels"
+   "note": "0 of the last 13 Reels"
   },
   {
    "id": "early_fade",
@@ -4067,7 +4580,7 @@
    "id": "retention",
    "name": "Viewers watching less of each Reel",
    "status": "ok",
-   "note": "median watch-through 40% (last 5) vs 37% (5 before); estimated"
+   "note": "median watch-through 38% (last 5) vs 39% (5 before); estimated"
   },
   {
    "id": "visits_to_follows",
@@ -4079,10 +4592,36 @@
    "id": "audience_fit",
    "name": "Content attracting the wrong audience",
    "status": "unavailable",
-   "note": "Instagram shares audience demographics only from 100 followers (now 316)"
+   "note": "Instagram shares audience demographics only from 100 followers (now 319)"
   }
  ],
- "findings": [],
+ "findings": [
+  {
+   "id": "reach_to_follow",
+   "title": "People watch, but few follow",
+   "what": "7857 accounts were reached in the last 7 days and followers changed by +13.",
+   "evidence": {
+    "reach_7d": 7857,
+    "followers_gained": 13,
+    "per_1k": 1.65,
+    "days": [
+     "2026-12-20",
+     "2026-12-21",
+     "2026-12-22",
+     "2026-12-23",
+     "2026-12-24",
+     "2026-12-25",
+     "2026-12-26"
+    ]
+   },
+   "why": "Likely: Reels are enjoyable on their own but do not show what else the account offers, so there is no reason to follow for more (estimated: Instagram gives no per-Reel follows).",
+   "action": "Test an ending that promises a series ('part 2 tomorrow') or names what following gets, on half the Reels for 2 weeks.",
+   "measure": "Followers gained per 1,000 accounts reached, test Reels vs the rest, 14 days.",
+   "severity": "warning",
+   "check_on": "2027-01-10",
+   "basis": "correlation"
+  }
+ ],
  "account": [
   {
    "day": "2026-12-19",
@@ -4170,6 +4709,38 @@
    "accounts_engaged": 13,
    "complete": true,
    "at": "2026-12-24T18:56:33+00:00"
+  },
+  {
+   "day": "2026-12-25",
+   "followers": 318,
+   "media_count": 514,
+   "reach": 1432,
+   "reach_follower": 23,
+   "reach_non_follower": 1404,
+   "views": 1973,
+   "views_follower": 67,
+   "views_non_follower": 1906,
+   "total_interactions": 30,
+   "profile_links_taps": 0,
+   "accounts_engaged": 27,
+   "complete": true,
+   "at": "2026-12-25T18:43:40+00:00"
+  },
+  {
+   "day": "2026-12-26",
+   "followers": 319,
+   "media_count": 517,
+   "reach": 783,
+   "reach_follower": 34,
+   "reach_non_follower": 753,
+   "views": 958,
+   "views_follower": 102,
+   "views_non_follower": 856,
+   "total_interactions": 17,
+   "profile_links_taps": 0,
+   "accounts_engaged": 13,
+   "complete": true,
+   "at": "2026-12-26T20:12:25+00:00"
   }
  ],
  "availability": {
@@ -4200,5 +4771,5 @@
    "audience demographics (under 100 followers)"
   ]
  },
- "updated": "2026-12-25T14:11:43+00:00"
+ "updated": "2026-12-27T12:08:44+00:00"
 }
