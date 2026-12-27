@@ -89,6 +89,8 @@ class Judging(unittest.TestCase):
                                            g={"sensitive": True}, h={"faults": ["Bent"]}))
         self.assertEqual(sorted(good), ["a", "f"])
         self.assertEqual(sorted(bad), ["b", "c", "d", "e", "g", "h"])
+        good, bad = pp.verdict(self.answer(a={"sensitive": True}, b={"sensitive": True, "faults": ["torn"]}), asked=True)      # a photo somebody chose
+        self.assertEqual((sorted(good), bad), (["a"], {"b": "torn"}))
 
     def test_an_answer_has_every_spot(self):
         self.assertTrue(pp.answered(self.answer(a={}, b={}), ["a", "b"]))
@@ -193,8 +195,9 @@ class Night(unittest.TestCase):
             self.assertEqual(pp.night("street_7"), "street_7")
             self.assertEqual(pp.night("street_8, sea_1,street_9"), "street_9")       # or several, one after the other
             self.assertEqual(set(pp.made()), {"street_7", "street_8", "street_9", "sea_1"})
-        with self.assertRaises(SystemExit):
-            pp.night("no_such_photo")
+        for wrong in ("no_such_photo", "street_7"):                       # the other one is a place already
+            with self.assertRaises(SystemExit):
+                pp.night(wrong)
 
 
 @unittest.skipUnless(cv2, "needs opencv, numba and OpenEXR (reel_styles/photorealism/scripts/requirements.txt)")
@@ -247,6 +250,29 @@ class Measuring(unittest.TestCase):
         there = [v["az"] for v in pm.views(shape, s, {"eye": h})]
         self.assertTrue(there)
         self.assertTrue(all(abs(b) > 40 for b in there), there)
+
+    def test_a_bend_in_the_measured_floor_is_no_step(self):
+        e, a = pm.elevation(2048)[:, None], ((np.arange(4096) + .5) / 4096 * 2 * np.pi - np.pi)[None]
+        higher = self.EYE / (self.EYE - .22)                              # 22 cm
+        bent = (np.abs(np.degrees(e) + 35) < 3.5) & (np.degrees(a) > -40) & (np.degrees(a) < 100)      # equally far away all along
+        floor = lambda deep: pm.world(deep.astype(np.float32), self.EYE, say=lambda *a: None)["level"]
+        self.assertGreater(floor(np.where(bent, self.true * higher, self.true))[bent].mean(), .95)
+        y = np.cos(a) * self.EYE / np.maximum(np.tan(-e), 1e-3)           # a real step, 2 to 2.4 m ahead
+        step = (y > 2) & (y < 2.4) & (np.abs(a) < np.radians(50)) & (e < 0)
+        self.assertLess(floor(np.where(step, self.true * higher, self.true))[step].mean(), .3)
+
+    def test_a_railing_stays_in_one_piece(self):
+        e, a = pm.elevation(2048)[:, None], ((np.arange(4096) + .5) / 4096 * 2 * np.pi - np.pi)[None]
+        true = np.maximum(np.maximum(np.abs(np.sin(a)), np.abs(np.cos(a))) * np.cos(e) / 40, -np.sin(e) / self.EYE)      # walls 40 m away
+        far = 4 / np.maximum(np.cos(a), 1e-3)                             # the railing stands 4 m ahead: bars every 18 cm, posts every 1.6 m
+        x, z = far * np.sin(a), self.EYE + far * np.tan(e)
+        bars = (np.abs((z - .15) % .18 - .09) > .06) & (z > .1) | (np.abs((x + .8) % 1.6 - .8) > .74)
+        there = bars & (z > 0) & (z < 1.15) & (np.abs(a) < np.radians(60))
+        shape = pm.world(np.where(there, np.cos(e) / far, true).astype(np.float32), self.EYE, say=lambda *a: None)
+        for x, y, z, turn in ((-.7, -1.5, .8, 8), (.7, .8, 1.3, -8)):
+            self.assertLess(pm.shredded(shape, self.EYE, x, y, z, 0, turn), .8 * pm.SHREDS)
+        r, c = pm.row(-15, 2048), np.abs(np.degrees(a[0])) < 40
+        self.assertLess(np.abs(np.log(np.cos(e[r, 0]) / np.maximum(shape["near"][r], 1e-6) / far[0]))[c].max(), .1)
 
     def test_a_post_stays_upright_and_slides_over_the_wall(self):
         import photoview

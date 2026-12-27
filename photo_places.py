@@ -468,11 +468,11 @@ def _gemini(text, pictures, check):
     raise last
 
 
-def verdict(d):
-    """({spot: its description} of the spots that pass, {spot: why not} of the others)."""
+def verdict(d, asked=False):
+    """({spot: its description} of the spots that pass, {spot: why not} of the others). asked: see make()."""
     good, bad = {}, {}
     for s, v in d["spots"].items():
-        why = sorted(SPOIL & {str(f).lower().strip() for f in v["faults"]}) + [k for k in ("people", "brands", "sensitive") if v[k]]
+        why = sorted(SPOIL & {str(f).lower().strip() for f in v["faults"]}) + [k for k in ("people", "brands", "sensitive") if v[k] and not (asked and k == "sensitive")]
         if float(v["real"]) < 7:
             why.append(f"looks {float(v['real']):g} of 10 real")
         if why:
@@ -488,10 +488,11 @@ class NotUsable(Exception):
     """This photo makes no place. The reason is for the log."""
 
 
-def make(photo, info, work, judge=ask, say=print):
-    """One photo -> a finished place: its folder in places/, its data in the places cache. Raises NotUsable with the reason."""
+def make(photo, info, work, judge=ask, say=print, asked=False):
+    """One photo -> a finished place: its folder in places/, its data in the places cache. Raises NotUsable with the reason.
+    asked: somebody chose this photo by hand. Then one good spot is enough, and nobody else decides whether it is a fitting place."""
     import photo_measure as pm
-    work, pid, t = pathlib.Path(work), photo.lower(), time.time()
+    work, pid, t, fewest = pathlib.Path(work), photo.lower(), time.time(), 1 if asked else FEWEST
     say(f"--- {info.get('name', photo)} ({info['category']})")
     small = read(download(photo, work, "4k"))
     if small.shape[:2] != (2048, 4096):
@@ -502,8 +503,8 @@ def make(photo, info, work, judge=ask, say=print):
         raise NotUsable(str(e))
     views = pm.views(found["shape"], found["s"], found["block"], most=SPOTS + 2)
     say(f"measured after {time.time() - t:.0f} s: {len(views)} spots, bearings {', '.join(str(v['az']) for v in views)}")
-    if len(views) < FEWEST:
-        raise NotUsable("no free, level ground and room for the camera in at least two directions")
+    if len(views) < fewest:
+        raise NotUsable(f"no free, level ground and room for the camera in {'any direction' if asked else 'at least two directions'}")
     data = rp.home() / pid
     shutil.rmtree(data, ignore_errors=True)
     try:
@@ -518,10 +519,10 @@ def make(photo, info, work, judge=ask, say=print):
             save(pid, place)
             shots = test_shots(pid, place["spots"], work / "test")
         said, who = judge(prompt(shots, info.get("description") or info.get("name", photo)), shots)
-        good, bad = verdict(said)
+        good, bad = verdict(said, asked)
         for s, v in bad.items():
             say(f"  spot {s} is out: {v}")
-        if len(good) < FEWEST:
+        if len(good) < fewest:
             raise NotUsable(f"{who} saw problems: " + "; ".join(f"{s}: {v}" for s, v in bad.items())[:300])
         dull = {s for s in good if "dull" in said["spots"][s]["faults"]}
         keep = sorted(good, key=lambda s: (s in dull, -float(said["spots"][s]["real"])))[:SPOTS]
@@ -601,6 +602,8 @@ def night(photo=None, judge=ask):
     for k in asked:
         if k not in photos:
             raise SystemExit(f"Poly Haven has no 360-degree photo called {k!r}")
+        if k.lower() in made():
+            raise SystemExit(f"{k} is a place already (to make it anew: python photo_places.py remove {k.lower()})")
     rng, done, broke = random.Random(f"{tonight()} {len(log)}"), None, []
     for n in range(len(asked) or TRIES):
         have = made()
@@ -613,7 +616,7 @@ def night(photo=None, judge=ask):
         entry = {"night": tonight(), "photo": this, "type": type_of(this, photos[this])}
         with tempfile.TemporaryDirectory(prefix="place-") as work:
             try:
-                pid = make(this, photos[this], work, judge)[0]
+                pid = make(this, photos[this], work, judge, print, bool(asked))[0]
                 try:
                     rp.publish(STYLE, pid, rp.home() / pid, f"{pid}-1.bin")
                 except BaseException:
