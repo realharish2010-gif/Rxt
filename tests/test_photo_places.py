@@ -238,6 +238,18 @@ class Measuring(unittest.TestCase):
             (x0, y0, _), (x1, y1, _) = v["cam"]
             self.assertTrue(x0 < 0 < x1 and y0 < 0 < y1 < v["away"])
 
+    def test_in_a_full_room_the_camera_stays_near_the_tripod(self):
+        e, a = pm.elevation(2048)[:, None], ((np.arange(4096) + .5) / 4096 * 2 * np.pi - np.pi)[None]
+        far = self.EYE / np.maximum(np.tan(-e), 1e-3)
+        aisle = (np.abs(far * np.sin(a)) < .66) & (far * np.cos(a) > -.5) & (far * np.cos(a) < 3) & (e < 0)       # 1.3 m wide between the tables
+        s = np.full((2048, 4096, 3), .2, np.float32)
+        s[::7, ::5] = .3
+        found = pm.views({**self.shape, "level": aisle}, s, {"eye": self.EYE})
+        self.assertEqual([v["room"] for v in found], [.4])
+        (x0, y0, z0), (x1, y1, z1) = found[0]["cam"]
+        self.assertLess(abs(found[0]["az"]), 15)
+        self.assertTrue(-.4 < x0 < 0 < x1 < .4 and -.8 < y0 < 0 < y1 < .6 and .6 < z0 < z1 < 1.8, found)
+
     def test_nobody_stands_where_the_ground_drops(self):
         e, h = np.degrees(pm.elevation(2048))[:, None], 1.5
         deep = self.true.copy()

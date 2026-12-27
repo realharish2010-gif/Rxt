@@ -492,7 +492,8 @@ def make(photo, info, work, judge=ask, say=print, asked=False):
     """One photo -> a finished place: its folder in places/, its data in the places cache. Raises NotUsable with the reason.
     asked: somebody chose this photo by hand. Then one good spot is enough, and nobody else decides whether it is a fitting place."""
     import photo_measure as pm
-    work, pid, t, fewest = pathlib.Path(work), photo.lower(), time.time(), 1 if asked else FEWEST
+    work, pid, t = pathlib.Path(work), photo.lower(), time.time()
+    fewest = 1 if asked or TYPES.get(type_of(photo, info), (0, 0))[1] else FEWEST        # in a room there is often only one good direction
     say(f"--- {info.get('name', photo)} ({info['category']})")
     small = read(download(photo, work, "4k"))
     if small.shape[:2] != (2048, 4096):

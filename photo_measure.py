@@ -995,21 +995,24 @@ def standing_room(shape, eye, az, away, tight=False):
     """Where the camera may be for a spot: [[left, back, low], [right, front, high]] in metres from the tripod, seen the way it looks.
     None if there is hardly any room. tight: a room full of furniture, where the camera stays near the tripod (what a step aside
     would show there, no photo knows)."""
-    turn, front, least, most = (8, min(away - 1.2, .5), .3, .01) if tight else (12, away - 1.2, .7, .006)
-    for low, high in ((.8, 1.5), (.8, 1.2)) if tight else ((.6, 2.0), (.6, 1.4)):      # under beams it has to stay low
-        for back in (.7, .45, .25) if tight else (1.9, 1.5, 1.1, .7):
-            side = {}
-            for s in (-1, 1):
-                for x in (.35, .22, .12) if tight else (.75, .55, .35, .2):
-                    views_ = [(s * x, -back, z, t) for z in (low, high) for t in (-turn, turn)] + [(s * x, front, min(high, 1.2), t) for t in (-turn, turn)]
-                    if all(pulled(shape, eye, *v[:3], az, v[3]) <= most and shredded(shape, eye, *v[:3], az, v[3]) <= SHREDS for v in views_):
-                        side[s] = x
-                        break
-                else:
+    turn, least, most, asides = (8, .3, .01, (.35, .22, .12)) if tight else (12, .7, .006, (.75, .55, .35, .2))
+    near_, far_ = min(away - 1.2, .5), away - 1.2                         # how far forward
+    ways = [(z, y) for z in ((.8, 1.5), (.8, 1.2), (eye - .2, eye + .1)) for y in ((.7, near_), (.45, near_), (.25, near_), (.25, .25))] if tight else \
+        [(z, (back, far_)) for z in ((.6, 2.0), (.6, 1.4)) for back in (1.9, 1.5, 1.1, .7)]                       # under beams it has to stay low
+    clean = lambda *v: pulled(shape, eye, *v[:3], az, v[3]) <= most and shredded(shape, eye, *v[:3], az, v[3]) <= SHREDS
+    for (low, high), (back, front) in ways:
+        side = {}
+        for s in (-1, 1):
+            for x in asides:
+                if all(clean(s * x, y, z, t) for y, z in ((-back, low), (-back, high), (front, min(high, 1.2))) for t in (-turn, turn)):
+                    side[s] = x
                     break
-            if len(side) == 2 and side[-1] + side[1] >= least:
-                more, up = (0, .1) if tight else (.3, .3 if low < .7 else .1)
-                return [[-side[-1], -back, round(low - up, 2)], [side[1], round(front + more, 2), round(high + .1, 2)]]
+            else:
+                break
+        if len(side) == 2 and side[-1] + side[1] >= least:
+            if tight:
+                return [[-side[-1], -back, round(low - .1, 2)], [side[1], round(front, 2), round(high + .1, 2)]]
+            return [[-side[-1], -back, .3], [side[1], round(front + .3, 2), round(high + .1, 2)]]
     return None
 
 
