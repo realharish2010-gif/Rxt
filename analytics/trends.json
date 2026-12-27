@@ -52,23 +52,6 @@
       "relevance": 4,
       "evergreen_ok": true,
       "format": "lesson"
-    },
-    {
-      "id": "rs-73-000-salary-rs-1-12-crore-family-wealth-28-year-old-mum",
-      "kind": "news",
-      "headline": "Rs 73,000 Salary, Rs 1.12 Crore Family Wealth: 28-Year-Old Mumbai Man Asks If He’s Falling Behind - NDTV Profit",
-      "source": "NDTV Profit",
-      "link": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxOMUItNDUtaGxPX1JRR2NLNUdaMjh6Wm1JSXFQZUFlc0djNGRWNUhzc1AtMm9OT09SbmJtdlFNZFVZaTR6dUY2ZkgwV1VTR1c2a1RCWUhTZ3JabjNFc3A5SGY0RFlRN3REQTIxbDBpQXRSS3NVSVdhR3R1cExPdjE3b1FSRE1KbHY4cFB0UmR5dFVzQUxYVTNXdDhybHNuaEZMcVVSME1Wci1BYlJ4blBmWFhwY2lsOXFVRzRPMkNlTndkMWk4eGhCc29jZ29sdTR4X1hoWXFHc0x0U0pZdUhBaE5R0gHqAUFVX3lxTFBtbWkxcUhrZ1BPNHJxY0pQcGFQb2VYVUpRdjRLT0JfU090VTdPQlByN01VQUtBTklJYTRKT3dwYXprMGlhS1ZfZjc5d19WYWtySUNfMDhpRHRDMEh5Slk1U1g2dm5Kd0ZMYXNkUUJ6M2FCRlI3YlY5X3kycHJkS3ZKTndtbTlFdVJqLWhCa1lsU19yNkhudHRBSE5NcDZIdlZFOEV2RW15eGZuNkV1emt6OV9GcHg3TjlsZHdqOUY4TXlHcmd6ZG5HbkJVd3B0dUthbFJYaFBjN3Bhb1pleGxWNDRRSlg3Rmk0QQ?oc=5",
-      "published": "2026-12-24T10:24:05+00:00",
-      "topic_area": "money habits and mindset",
-      "angle": "Why tracking progress against your personal living costs and goals is healthier than comparing net worth to others.",
-      "facts": [
-        "Rs 73,000 Salary, Rs 1.12 Crore Family Wealth: 28-Year-Old Mumbai Man Asks If He’s Falling Behind"
-      ],
-      "avoid": "Do not comment on the specific individual's finances, promote comparison, or suggest target wealth numbers.",
-      "relevance": 4,
-      "evergreen_ok": true,
-      "format": "lesson"
     }
   ],
   "general_candidates": 107,
@@ -355,6 +338,7 @@
     "notice-of-attachment-of-demat-account-and-mutual-fund-folio",
     "order-in-respect-of-mr-anil-gurjar-in-the-matter-of-unregist",
     "rbi-issues-amendment-directions-on-suspected-money-mule-acco",
+    "rs-73-000-salary-rs-1-12-crore-family-wealth-28-year-old-mum",
     "sbi-raises-key-lending-rates-how-much-costlier-could-home-ca",
     "what-is-upi-lite-no-pin-needed-for-small-transactions-but-yo"
   ],
