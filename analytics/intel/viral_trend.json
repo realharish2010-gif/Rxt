@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated_at": "2026-12-27T14:12:05+00:00",
+ "updated_at": "2026-12-27T15:08:52+00:00",
  "reels": 1,
  "measured": 1,
  "other_reels": 12,
@@ -16,7 +16,7 @@
   ],
   "range95": [
    0.72,
-   3.71
+   3.72
   ],
   "direction": "better",
   "confidence": "low"
@@ -26,7 +26,7 @@
    "metric": "views",
    "label": "Views",
    "viral": 1623,
-   "others": 197.5,
+   "others": 199.0,
    "n": [
     1,
     12
@@ -36,7 +36,7 @@
    "metric": "reach",
    "label": "Accounts reached",
    "viral": 1141,
-   "others": 163.5,
+   "others": 164.5,
    "n": [
     1,
     12
@@ -106,5 +106,5 @@
    "score": 8.37
   }
  ],
- "updated": "2026-12-27T14:12:05+00:00"
+ "updated": "2026-12-27T15:08:52+00:00"
 }
