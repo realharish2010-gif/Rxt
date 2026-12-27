@@ -1,6 +1,6 @@
 # Places made from photos
 
-The machine makes one a night from a real 360-degree photo (photo_places.py writes this list, newest place first).
+The machine makes new ones every night from real 360-degree photos (photo_places.py writes this list, newest place first).
 Before you choose a spot look at it: `<place>/spots.jpg` shows a place's spots from left to right.
 
 | Place | Type of place | Light | Spots: what is seen behind the character | Free radius |

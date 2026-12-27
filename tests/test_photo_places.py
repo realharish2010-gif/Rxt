@@ -116,7 +116,7 @@ class Night(unittest.TestCase):
         places.mkdir(parents=True)
         self.photos = {f"{name}_{n}": photo(category=c) for n in range(20) for name, c in (
             ("street", "Streets & Town/Streets"), ("sea", "Coast & Water/Beaches"), ("park", "Parks & Gardens/Parks"), ("hill", "Mountains & Hills/Valleys"),
-            ("wood", "Forest & Woodland/Forest"), ("lake", "Coast & Water/Rivers & Lakes"))}
+            ("wood", "Forest & Woodland/Forest"), ("lake", "Coast & Water/Rivers & Lakes"), ("sand", "Desert & Arid/Dunes"), ("farm", "Fields & Countryside/Farmland"))}
         self.sent = []
         for target, name, value in ((pp, "PLACES", places), (pp, "NIGHTS", places / "nights.json"), (ready_places, "STYLES", pathlib.Path(self.dir.name)),
                                     (pp, "_get", lambda url: mock.Mock(json=lambda: self.photos)),
@@ -126,7 +126,8 @@ class Night(unittest.TestCase):
             self.addCleanup(p.stop)
 
     def place(self, pid):
-        pp.save(pid, {"title": pid, "about": "soft light", "type": "street", "made": "2026-12-25", "photo": {"eye": 1.5}, "data": {},
+        pp.save(pid, {"title": pid, "about": "soft light", "type": pp.type_of(pid, self.photos.get(pid, photo())), "made": pp.tonight(), "source": {"photo": pid},
+                      "photo": {"eye": 1.5}, "data": {},
                       "spots": {"houses": {"about": "old houses", "mark": [0, 2], "az": 0, "room": 1.3}}})
         return pid, {}
 
@@ -138,15 +139,26 @@ class Night(unittest.TestCase):
             if e:
                 raise e
             return self.place(photo_)
-        with mock.patch.object(pp, "make", make):
+        with mock.patch.object(pp, "make", make), mock.patch.object(pp, "FIRST", 1):
             got = pp.night()
-        log = pp.nights()
-        self.assertEqual([n.get("why") for n in log], ["no free ground", "error: ValueError: odd file", None])
-        self.assertEqual((log[-1]["place"], len(self.sent)), (got, 1))
-        self.assertIn(f"`{got}/houses` old houses", (pp.PLACES / "MENU.md").read_text())
-        self.assertIn("already", pp.needed())
-        with mock.patch.object(pp, "make", lambda *a: self.fail("one place a night")):
-            self.assertIsNone(pp.night())
+            log = pp.nights()
+            self.assertEqual([n.get("why") for n in log], ["no free ground", "error: ValueError: odd file", None])
+            self.assertEqual((log[-1]["place"], len(self.sent)), (got, 1))
+            self.assertIn(f"`{got}/houses` old houses", (pp.PLACES / "MENU.md").read_text())
+            self.assertIn("already", pp.needed())
+            with mock.patch.object(pp, "make", lambda *a: self.fail("one place a night")):
+                self.assertIsNone(pp.night())
+
+    def test_more_places_a_night_until_every_type_has_one(self):
+        made = []
+        with mock.patch.object(pp, "make", lambda p, *a: self.place(p)):
+            for day in range(1, 6):
+                with mock.patch.object(pp, "tonight", lambda: f"2027-01-{day:02d}"):
+                    pp.night()
+                    made.append(len(pp.made()) - sum(made))
+                    self.assertIn("already", pp.needed())
+        self.assertEqual(made, [3, 3, 2, 1, 1])                           # eight types
+        self.assertEqual(len({p["type"] for p in pp.made().values()}), 8)
 
     def test_a_night_without_a_good_photo_ends(self):
         def make(*a):

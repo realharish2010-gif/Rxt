@@ -1,4 +1,5 @@
-"""Every night the machine makes one new place for the Photorealism style (Harish, 2026-12-25).
+"""Every night the machine makes a new place for the Photorealism style (Harish, 2026-12-25),
+three of them until every type of place has one.
 
 A place starts from ONE real 360-degree photo: somebody stood there with a tripod and photographed everything around in
 the full range of its light. Poly Haven gives about 900 such photos away for any use (CC0). The night job
@@ -43,7 +44,8 @@ PLACES = ROOT / "reel_styles" / STYLE / "places"
 NIGHTS = PLACES / "nights.json"
 API = "https://api.polyhaven.com/"
 AGENT = {"User-Agent": "photo-places-builder/1.0"}
-TRIES = 8                          # photos a run; a second run the same night tries as many again
+TRIES = 12                         # photos a run; a second run the same night tries as many again
+FIRST = 3                          # places a night until every type of place has one, then one a night (Harish, 2026-12-27)
 LONGEST = 75 * 60                  # seconds after which a run starts no other photo
 MOST = 80                          # places made from photos: about 3.5 GB of data, more would make the repo too heavy for GitHub
 SPOTS, FEWEST = 4, 2               # spots a place gets at most, and needs at least
@@ -568,13 +570,21 @@ def tonight():
     return (dt.datetime.now(IST) - dt.timedelta(hours=12)).date().isoformat()
 
 
-def needed():
+def goal(photos):
+    """How many places tonight: more than one as long as a type of place has none yet, though there are photos of it."""
+    have = made().values()
+    tried = {n["photo"] for n in nights()} | {p["source"]["photo"] for p in have}
+    return FIRST if {type_of(k, v) for k, v in photos.items() if k not in tried and fits(k, v)} - {p.get("type") for p in have} else 1
+
+
+def needed(photos=None):
     """Is there still a place to make tonight? Returns the reason if not, or ""."""
     log = [n for n in nights() if n["night"] == tonight()]
-    if any(n.get("place") for n in log):
-        return "tonight's place is there already"
+    done = sum(1 for n in log if n.get("place"))
+    if done >= FIRST or done and done >= goal(photos or _get(API + "assets?t=hdris").json()):
+        return "tonight's place is there already" if done == 1 else f"tonight's {done} places are there already"
     if len(log) >= 2 * TRIES:
-        return f"{len(log)} photos were tried tonight, none made a good place"
+        return f"{len(log)} photos were tried tonight, {done or 'none'} made a good place"
     if len(made()) >= MOST:
         return f"there are {len(made())} places from photos, the limit (MOST in photo_places.py): remove some to get new ones"
     return ""
@@ -619,7 +629,7 @@ def night(photo=None, judge=ask):
                 print(f"::warning::{this}: {entry['why']}", flush=True)
         log = [n for n in log if n["photo"] != this] + [entry]
         NIGHTS.write_text("{\"photos\": [\n" + ",\n".join(json.dumps(n, ensure_ascii=False) for n in log) + "\n]}\n")
-        if done and not asked or time.time() - t > LONGEST:
+        if not asked and needed(photos) or time.time() - t > LONGEST:
             break
     menu()
     if broke and not done:
@@ -633,7 +643,7 @@ def menu():
     """places/MENU.md: every place from a photo in one line, newest first."""
     have = sorted(made().items(), key=lambda kv: (kv[1].get("made", ""), kv[0]), reverse=True)
     lines = ["# Places made from photos", "",
-             "The machine makes one a night from a real 360-degree photo (photo_places.py writes this list, newest place first).",
+             "The machine makes new ones every night from real 360-degree photos (photo_places.py writes this list, newest place first).",
              "Before you choose a spot look at it: `<place>/spots.jpg` shows a place's spots from left to right.", "",
              "| Place | Type of place | Light | Spots: what is seen behind the character | Free radius |", "|---|---|---|---|---|"]
     for pid, p in have:
