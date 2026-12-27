@@ -8,6 +8,7 @@ A free radius of 0.4 m is a room full of furniture: the character stands there, 
 |---|---|---|---|---|
 | Warm timber restaurant | restaurants & cafés, indoors | warm, rustic, quiet daylight | `warm_restaurant/roof` timber roof, white brick arches, wicker chairs | 0.4 m |
 | Shanghai Bund | banks & finance districts | night: Nighttime, clear sky, illuminated historic buildings and warm promenade lighting. | `shanghai_bund/building` Historic building with distinctive green pyramid roof. | 1.3 m |
+| Cruise Ship Shore Excursions Desk | malls & markets, indoors | Bright indoor retail area with warm spotlights. | `royal_esplanade/counter` Shore excursions reception counter and seating area; `royal_esplanade/atrium` Cruise ship atrium with stairs and counter | 0.7 m |
 | Airport terminal hall | airports & hangars, indoors | Daytime, soft natural light with warm interior lights | `rostock_laage_airport/hall` Open airport hall with check-in desks; `rostock_laage_airport/parts` Exhibited aircraft parts and arrivals sign | 1.3 m |
 | Frozen lake in the Alps | mountains & hills, outdoors | clear spring day, snow on the lake, sunny | `lago_disola/slope` fir trees on a rocky slope; `lago_disola/forest` dark forest with dry grass; `lago_disola/mountains` frozen lake below wooded mountains; `lago_disola/lake` snowy peaks across the frozen lake | 0.7 m |
 | Home decor shop | shops, indoors | elegant, bright, lived-in | `decor_shop/wall` dark metal wall, old suitcase, glass flower lamp | 0.4 m |

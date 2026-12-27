@@ -1,9 +1,9 @@
 {
  "schema": 1,
- "updated_at": "2026-12-27T14:12:05+00:00",
+ "updated_at": "2026-12-27T15:27:42+00:00",
  "counts": {
   "reel": 35,
-  "feed": 8
+  "feed": 9
  },
  "posts": [
   {
@@ -1612,21 +1612,22 @@
    "values": {
     "1h": 127,
     "1d": 192,
-    "3d": 197
+    "3d": 197,
+    "7d": 200
    },
-   "latest_checkpoint": "3d",
+   "latest_checkpoint": "7d",
    "latest": {
-    "views": 197,
-    "reach": 175,
-    "likes": 2,
+    "views": 200,
+    "reach": 177,
+    "likes": 3,
     "comments": 0,
     "saved": 0,
     "shares": 0,
-    "ig_reels_avg_watch_time": 7184,
-    "total_interactions": 2,
-    "ig_reels_video_view_total_time": 1286085,
+    "ig_reels_avg_watch_time": 7123,
+    "total_interactions": 3,
+    "ig_reels_video_view_total_time": 1296482,
     "reposts": 0,
-    "reels_skip_rate": 49.2
+    "reels_skip_rate": 48.9
    },
    "latest_status": {
     "views": "measured",
@@ -1642,11 +1643,11 @@
     "reels_skip_rate": "measured"
    },
    "derived": {
-    "engagement_rate": 0.0114,
+    "engagement_rate": 0.0169,
     "saves_per_1k_reach": 0.0,
     "shares_per_1k_reach": 0.0,
-    "watch_through": 0.299,
-    "hook_hold": 0.508,
+    "watch_through": 0.297,
+    "hook_hold": 0.511,
     "views_per_viewer": 1.13
    },
    "legacy": false,
@@ -1662,10 +1663,16 @@
      "baseline": 153.5,
      "n": 20,
      "log": 0.24807293435673516
+    },
+    "7d": {
+     "x": 1.26,
+     "baseline": 158.5,
+     "n": 20,
+     "log": 0.23126098583417642
     }
    },
-   "compare_at": "3d",
-   "score": 1.28
+   "compare_at": "7d",
+   "score": 1.26
   },
   {
    "media_id": "18082291937765050",
@@ -2944,21 +2951,22 @@
    "objective": "educate",
    "values": {
     "1h": 41,
-    "1d": 229
+    "1d": 229,
+    "3d": 235
    },
-   "latest_checkpoint": "1d",
+   "latest_checkpoint": "3d",
    "latest": {
-    "views": 229,
-    "reach": 185,
-    "likes": 3,
+    "views": 235,
+    "reach": 188,
+    "likes": 5,
     "comments": 0,
     "saved": 0,
     "shares": 0,
-    "ig_reels_avg_watch_time": 6066,
-    "total_interactions": 3,
-    "ig_reels_video_view_total_time": 1128349,
+    "ig_reels_avg_watch_time": 6041,
+    "total_interactions": 5,
+    "ig_reels_video_view_total_time": 1159968,
     "reposts": 0,
-    "reels_skip_rate": 54.1
+    "reels_skip_rate": 53.9
    },
    "latest_status": {
     "views": "measured",
@@ -2974,12 +2982,12 @@
     "reels_skip_rate": "measured"
    },
    "derived": {
-    "engagement_rate": 0.0162,
+    "engagement_rate": 0.0266,
     "saves_per_1k_reach": 0.0,
     "shares_per_1k_reach": 0.0,
-    "watch_through": 0.351,
-    "hook_hold": 0.459,
-    "views_per_viewer": 1.24
+    "watch_through": 0.349,
+    "hook_hold": 0.461,
+    "views_per_viewer": 1.25
    },
    "legacy": false,
    "lift": {
@@ -2994,9 +3002,15 @@
      "baseline": 190.5,
      "n": 10,
      "log": 0.1831915003024947
+    },
+    "3d": {
+     "x": 1.2,
+     "baseline": 195.0,
+     "n": 10,
+     "log": 0.18571714579509285
     }
    },
-   "compare_at": "1d",
+   "compare_at": "3d",
    "score": 1.2
   },
   {
@@ -3476,6 +3490,78 @@
    "lift": {},
    "compare_at": null,
    "score": null
+  },
+  {
+   "media_id": "18045441725894670",
+   "posted_at": "2026-12-27T13:30:37+00:00",
+   "kind": "feed",
+   "format": "carousel",
+   "source": "bot",
+   "permalink": "https://www.instagram.com/p/DhdCgMUiYp1/",
+   "hook": "Comparing Net Worth is Ruining Your Financial Peace",
+   "topic": "Measuring financial progress against personal goals instead of peer comparison",
+   "cta": "Save this for later and share it with someone who needs it.",
+   "genre": null,
+   "style": null,
+   "slot": "evening",
+   "post_time": "19:00",
+   "duration_s": null,
+   "length_band": null,
+   "angle": "trend-tied",
+   "trend_format": null,
+   "viral_trend": null,
+   "viral_element": null,
+   "viral_kept": null,
+   "test": null,
+   "idea_score": null,
+   "template": "collage",
+   "record": "partial",
+   "hook_type": "bold claim or hot take",
+   "structure": "explainer",
+   "cta_type": "save",
+   "topic_cluster": "spending habits",
+   "objective": "educate",
+   "values": {
+    "1h": 4
+   },
+   "latest_checkpoint": "1h",
+   "latest": {
+    "reach": 4,
+    "likes": 0,
+    "comments": 0,
+    "saved": 0,
+    "shares": 0,
+    "views": 9,
+    "total_interactions": 0,
+    "profile_visits": 0,
+    "profile_activity": 0,
+    "follows": 0,
+    "reposts": 0
+   },
+   "latest_status": {
+    "reach": "measured",
+    "likes": "measured",
+    "comments": "measured",
+    "saved": "measured",
+    "shares": "measured",
+    "views": "measured",
+    "total_interactions": "measured",
+    "profile_visits": "measured",
+    "profile_activity": "measured",
+    "follows": "measured",
+    "reposts": "measured"
+   },
+   "derived": {
+    "engagement_rate": 0.0,
+    "saves_per_1k_reach": 0.0,
+    "shares_per_1k_reach": 0.0,
+    "visit_rate": 0.0,
+    "views_per_viewer": 2.25
+   },
+   "legacy": false,
+   "lift": {},
+   "compare_at": null,
+   "score": null
   }
  ],
  "groups": {
@@ -3505,14 +3591,14 @@
      "n": 2,
      "weight": 2,
      "raw": 1.73,
-     "estimate": 1.24,
+     "estimate": 1.25,
      "range80": [
       0.77,
       2.01
      ],
      "range95": [
       0.6,
-      2.59
+      2.6
      ],
      "direction": "better",
      "confidence": "low",
@@ -3631,11 +3717,11 @@
      "estimate": 0.86,
      "range80": [
       0.53,
-      1.4
+      1.39
      ],
      "range95": [
       0.41,
-      1.8
+      1.79
      ],
      "direction": "worse",
      "confidence": "low",
@@ -3697,7 +3783,7 @@
       1.58
      ],
      "range95": [
-      0.57,
+      0.56,
       1.96
      ],
      "direction": "better",
@@ -3781,7 +3867,7 @@
      "n": 5,
      "weight": 5,
      "raw": 1.29,
-     "estimate": 1.17,
+     "estimate": 1.18,
      "range80": [
       0.8,
       1.72
@@ -3879,15 +3965,15 @@
     {
      "n": 5,
      "weight": 5,
-     "raw": 0.95,
-     "estimate": 0.97,
+     "raw": 0.94,
+     "estimate": 0.96,
      "range80": [
       0.66,
       1.41
      ],
      "range95": [
       0.54,
-      1.73
+      1.72
      ],
      "direction": "worse",
      "confidence": "low",
@@ -3906,14 +3992,14 @@
      "n": 2,
      "weight": 2,
      "raw": 4.56,
-     "estimate": 1.83,
+     "estimate": 1.84,
      "range80": [
       1.14,
       2.97
      ],
      "range95": [
       0.88,
-      3.82
+      3.83
      ],
      "direction": "better",
      "confidence": "low",
@@ -3972,14 +4058,14 @@
      "n": 4,
      "weight": 4,
      "raw": 0.61,
-     "estimate": 0.76,
+     "estimate": 0.75,
      "range80": [
       0.5,
       1.13
      ],
      "range95": [
       0.41,
-      1.41
+      1.4
      ],
      "direction": "worse",
      "confidence": "low",
@@ -3996,7 +4082,7 @@
     {
      "n": 3,
      "weight": 3,
-     "raw": 1.55,
+     "raw": 1.56,
      "estimate": 1.25,
      "range80": [
       0.8,
@@ -4087,7 +4173,7 @@
     {
      "n": 1,
      "weight": 1,
-     "raw": 4.44,
+     "raw": 4.45,
      "estimate": 1.45,
      "range80": [
       0.85,
@@ -4115,7 +4201,7 @@
      ],
      "range95": [
       0.57,
-      1.83
+      1.84
      ],
      "direction": "better",
      "confidence": "low",
@@ -4155,11 +4241,11 @@
     {
      "n": 2,
      "weight": 2,
-     "raw": 0.67,
+     "raw": 0.66,
      "estimate": 0.85,
      "range80": [
       0.53,
-      1.38
+      1.37
      ],
      "range95": [
       0.41,
@@ -4200,7 +4286,7 @@
     {
      "n": 1,
      "weight": 1,
-     "raw": 4.44,
+     "raw": 4.45,
      "estimate": 1.45,
      "range80": [
       0.85,
@@ -4240,7 +4326,7 @@
     {
      "n": 1,
      "weight": 1,
-     "raw": 0.72,
+     "raw": 0.7,
      "estimate": 0.92,
      "range80": [
       0.54,
@@ -4248,7 +4334,7 @@
      ],
      "range95": [
       0.4,
-      2.09
+      2.08
      ],
      "direction": "worse",
      "confidence": "low",
@@ -4339,7 +4425,7 @@
      ],
      "range95": [
       0.55,
-      1.48
+      1.47
      ],
      "direction": "worse",
      "confidence": "low",
@@ -4370,7 +4456,7 @@
       0.66,
       1.51
      ],
-     "direction": "better",
+     "direction": "worse",
      "confidence": "low",
      "option": "educational",
      "posts": [
@@ -4444,7 +4530,7 @@
      ],
      "range95": [
       0.38,
-      1.95
+      1.96
      ],
      "direction": "worse",
      "confidence": "low",
@@ -4486,7 +4572,7 @@
      ],
      "range95": [
       0.38,
-      1.95
+      1.96
      ],
      "direction": "worse",
      "confidence": "low",
@@ -4574,7 +4660,7 @@
    "id": "early_fade",
    "name": "Strong first day that fades",
    "status": "not enough data",
-   "note": "0 Reels with 1- and 7-day views, needs 6"
+   "note": "1 Reels with 1- and 7-day views, needs 6"
   },
   {
    "id": "retention",
@@ -4771,5 +4857,5 @@
    "audience demographics (under 100 followers)"
   ]
  },
- "updated": "2026-12-27T14:12:05+00:00"
+ "updated": "2026-12-27T15:27:42+00:00"
 }

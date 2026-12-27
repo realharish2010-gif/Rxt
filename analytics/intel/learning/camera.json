@@ -650,11 +650,11 @@
      "estimate": 1.0,
      "range80": [
       0.92,
-      1.09
+      1.08
      ],
      "range95": [
       0.88,
-      1.14
+      1.13
      ],
      "direction": "worse",
      "confidence": "low",
@@ -671,7 +671,7 @@
      "n": 3,
      "weight": 3.0,
      "raw": 1.01,
-     "estimate": 1.0,
+     "estimate": 1.01,
      "range80": [
       0.91,
       1.11
@@ -695,7 +695,7 @@
      "estimate": 0.96,
      "range80": [
       0.89,
-      1.03
+      1.04
      ],
      "range95": [
       0.86,
@@ -808,7 +808,7 @@
     "mostly eye level": {
      "n": 2,
      "weight": 2.0,
-     "raw": 0.96,
+     "raw": 0.95,
      "estimate": 0.98,
      "range80": [
       0.88,
@@ -922,7 +922,7 @@
     "three or more hard hits": {
      "n": 4,
      "weight": 3.5,
-     "raw": 1.04,
+     "raw": 1.05,
      "estimate": 1.02,
      "range80": [
       0.93,
@@ -1008,7 +1008,7 @@
     "rush": {
      "n": 2,
      "weight": 2.0,
-     "raw": 1.8,
+     "raw": 1.81,
      "estimate": 1.27,
      "range80": [
       0.78,
@@ -1035,7 +1035,7 @@
       1.57
      ],
      "range95": [
-      0.39,
+      0.4,
       2.09
      ],
      "direction": "worse",
@@ -1047,7 +1047,7 @@
     "rise": {
      "n": 1,
      "weight": 1.0,
-     "raw": 5.54,
+     "raw": 5.55,
      "estimate": 1.53,
      "range80": [
       0.89,
@@ -1070,11 +1070,11 @@
      "estimate": 0.94,
      "range80": [
       0.58,
-      1.54
+      1.53
      ],
      "range95": [
       0.45,
-      1.99
+      1.98
      ],
      "direction": "worse",
      "confidence": "low",
@@ -1089,7 +1089,7 @@
      "raw": 0.78,
      "estimate": 0.94,
      "range80": [
-      0.54,
+      0.55,
       1.62
      ],
      "range95": [
@@ -1162,7 +1162,7 @@
      "estimate": 0.77,
      "range80": [
       0.48,
-      1.22
+      1.23
      ],
      "range95": [
       0.38,
@@ -1236,7 +1236,7 @@
      ],
      "range95": [
       0.61,
-      2.39
+      2.4
      ],
      "direction": "better",
      "confidence": "low",
@@ -1299,15 +1299,15 @@
     "slow: a shot every 2.4 s or more": {
      "n": 2,
      "weight": 2.0,
-     "raw": 2.15,
+     "raw": 2.16,
      "estimate": 1.36,
      "range80": [
-      0.83,
-      2.21
+      0.84,
+      2.22
      ],
      "range95": [
-      0.64,
-      2.86
+      0.65,
+      2.87
      ],
      "direction": "better",
      "confidence": "low",
@@ -1325,7 +1325,7 @@
      "estimate": 0.91,
      "range80": [
       0.64,
-      1.29
+      1.28
      ],
      "range95": [
       0.54,
@@ -1354,7 +1354,7 @@
       1.57
      ],
      "range95": [
-      0.39,
+      0.4,
       2.09
      ],
      "direction": "worse",
@@ -1370,7 +1370,7 @@
      "estimate": 1.18,
      "range80": [
       0.8,
-      1.73
+      1.74
      ],
      "range95": [
       0.65,
@@ -1399,7 +1399,7 @@
      ],
      "range95": [
       0.41,
-      1.81
+      1.82
      ],
      "direction": "worse",
      "confidence": "low",
@@ -1489,7 +1489,7 @@
      ],
      "range95": [
       0.71,
-      1.95
+      1.94
      ],
      "direction": "better",
      "confidence": "low",
@@ -1534,7 +1534,7 @@
      "raw": 0.84,
      "estimate": 0.96,
      "range80": [
-      0.55,
+      0.56,
       1.65
      ],
      "range95": [
@@ -1550,7 +1550,7 @@
     "one or two": {
      "n": 2,
      "weight": 2.0,
-     "raw": 2.1,
+     "raw": 2.11,
      "estimate": 1.35,
      "range80": [
       0.83,
@@ -1577,7 +1577,7 @@
       1.57
      ],
      "range95": [
-      0.39,
+      0.4,
       2.09
      ],
      "direction": "worse",
@@ -1591,15 +1591,15 @@
     "softer than the style's normal": {
      "n": 2,
      "weight": 2.0,
-     "raw": 2.15,
+     "raw": 2.16,
      "estimate": 1.36,
      "range80": [
-      0.83,
-      2.21
+      0.84,
+      2.22
      ],
      "range95": [
-      0.64,
-      2.86
+      0.65,
+      2.87
      ],
      "direction": "better",
      "confidence": "low",
@@ -1633,7 +1633,7 @@
  },
  "calls": [],
  "measured": 14,
- "updated": "2026-12-27T14:12:05+00:00",
+ "updated": "2026-12-27T15:27:42+00:00",
  "tried": {
   "cam_opener": {
    "snap": 4,
