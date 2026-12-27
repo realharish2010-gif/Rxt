@@ -51,6 +51,6 @@
  },
  "spots": {
   "foyer": {"about": "long foyer with palms, blue curtains and green benches", "mark": [0.992, 2.725], "az": 20, "view": [4, 36], "cam": [[-0.75, -0.7, 0.3], [0.2, 2.0, 2.1]], "room": 0.7, "gold": [1.75, 1.52, 1.29]},
-  "corner": {"about": "waiting corner with green benches and tall palms", "mark": [1.226, -2.628], "az": 155, "view": [139, 171], "cam": [[-0.75, -1.9, 0.3], [0.35, 2.0, 2.1]], "room": 0.7, "gold": [1.75, 1.44, 1.22]}
+  "corner": {"about": "waiting corner with green benches and tall palms", "mark": [1.226, -2.628], "az": 155, "view": [139, 171], "cam": [[-0.4, -1.9, 0.4], [0.35, 1.1, 2.0]], "room": 0.7, "gold": [1.75, 1.44, 1.22]}
  }
 }

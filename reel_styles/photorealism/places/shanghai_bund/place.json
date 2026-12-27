@@ -24,7 +24,7 @@
    "colour": [0.6048, 0.8465, 1.0]
   }
  },
- "data": {"commit": "a90b1f2eb3a5148050fb4af8c999b6436d206e62", "file": "shanghai_bund-3.bin", "sha256": "2bb6fe52ed6cf0c76cfbf69a4d1750eff620b06c14fa9c2af4b951a9e67b2fed", "bytes": 20705312},
+ "data": {"commit": "5818b2f2d2af2a14f8fae7ed0d29e56f281b6b06", "file": "shanghai_bund-4.bin", "sha256": "9e17bbdb73b32773aa4521887712ce8a5447bc9cc6a5246bd04378fcaf33ba36", "bytes": 20705312},
  "samples": [8, 8],
  "work": 0.3,
  "transparent": true,
