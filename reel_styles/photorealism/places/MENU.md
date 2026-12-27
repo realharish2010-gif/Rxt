@@ -5,6 +5,7 @@ Before you choose a spot look at it: `<place>/spots.jpg` shows a place's spots f
 
 | Place | Kind, light | Spots: what is seen behind the character | Free radius |
 |---|---|---|---|
+| Cruise Ship Shore Excursions Desk | interiors: Bright indoor retail area with warm spotlights. | `royal_esplanade/counter` Shore excursions reception counter and seating area; `royal_esplanade/atrium` Cruise ship atrium with stairs and counter | 0.7 m |
 | Airport terminal hall | interiors: Daytime, soft natural light with warm interior lights | `rostock_laage_airport/hall` Open airport hall with check-in desks; `rostock_laage_airport/parts` Exhibited aircraft parts and arrivals sign | 1.3 m |
 | Frozen lake in the Alps | mountains & hills: clear spring day, snow on the lake, sunny | `lago_disola/slope` fir trees on a rocky slope; `lago_disola/forest` dark forest with dry grass; `lago_disola/mountains` frozen lake below wooded mountains; `lago_disola/lake` snowy peaks across the frozen lake | 0.7 m |
 | Autumn field | fields & countryside: Bright clear morning sun over green autumn field | `autumn_field/field` Green autumn field under clear blue sky; `autumn_field/field2` Green autumn field under clear blue sky; `autumn_field/field3` Green autumn field with low horizon; `autumn_field/field4` Green autumn field with distant tree line | 0.7 m |
