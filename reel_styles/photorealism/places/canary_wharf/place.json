@@ -17,7 +17,7 @@
   "lit": [0.25092, 0.24274, 0.24191],
   "when": "afternoon"
  },
- "data": {"commit": "1d719d3047ca3cbf72e4443d20d60974c6ffc46b", "file": "canary_wharf-2.bin", "sha256": "3223db7184405584de72e95abf585e09c125a12fec7bb4abc39c0d8d7de2fd2e", "bytes": 35328032},
+ "data": {"commit": "278659c225eba14f67be410eed92d57cc8cb234b", "file": "canary_wharf-3.bin", "sha256": "385e48195106701b50ce9ab8cf003fe5f12171b610f14c2ecbb61d85d4526593", "bytes": 34621472},
  "samples": [8, 8],
  "work": 0.3,
  "transparent": true,
