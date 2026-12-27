@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "version": "20261227",
- "reels_used": 44,
+ "reels_used": 45,
  "old_account_reels": 31,
  "levers": {
   "topic_cluster": {
@@ -104,7 +104,7 @@
    "levers": []
   },
   "scam-exposed": {
-   "reels": 1,
+   "reels": 2,
    "levers": []
   },
   "survive-the-month": {
@@ -193,5 +193,5 @@
   }
  ],
  "explore_share": 0.33,
- "updated": "2026-12-27T19:22:01+00:00"
+ "updated": "2026-12-27T20:47:04+00:00"
 }

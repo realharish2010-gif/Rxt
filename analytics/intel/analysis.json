@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "updated_at": "2026-12-27T19:22:01+00:00",
+ "updated_at": "2026-12-27T20:47:04+00:00",
  "counts": {
-  "reel": 35,
+  "reel": 36,
   "feed": 9
  },
  "posts": [
@@ -3564,6 +3564,86 @@
    "lift": {},
    "compare_at": null,
    "score": null
+  },
+  {
+   "media_id": "18131504680905356",
+   "posted_at": "2026-12-27T19:19:45+00:00",
+   "kind": "reel",
+   "format": "reel",
+   "source": "bot",
+   "permalink": "https://www.instagram.com/reel/Dhdqaf8qv2I/",
+   "hook": "IN THIS TOWN, everyone knows the secret except me",
+   "topic": "Scam exposed: a secret double-money plan where each 'profit' is the next person's deposit",
+   "cta": "YOU PACKED EARLY.",
+   "genre": "scam-exposed",
+   "style": "photorealism",
+   "slot": "extra",
+   "post_time": "22:41",
+   "duration_s": 25.0,
+   "length_band": "20-30 s",
+   "angle": "educational",
+   "trend_format": null,
+   "viral_trend": "in-this-town",
+   "viral_element": "phrase",
+   "viral_kept": true,
+   "test": "structure = before and after: the same threaded box, BEFORE on Uncle's stool and AFTER as Aunty's profit",
+   "idea_score": 65,
+   "template": null,
+   "record": "full",
+   "hook_type": "mystery or open loop",
+   "structure": "mini story with a twist",
+   "cta_type": "question to comment",
+   "topic_cluster": "scams and safety",
+   "objective": "educate",
+   "values": {
+    "1h": 164
+   },
+   "latest_checkpoint": "1h",
+   "latest": {
+    "views": 164,
+    "reach": 132,
+    "likes": 2,
+    "comments": 0,
+    "saved": 0,
+    "shares": 0,
+    "ig_reels_avg_watch_time": 9155,
+    "total_interactions": 2,
+    "ig_reels_video_view_total_time": 1217699,
+    "reposts": 0,
+    "reels_skip_rate": 34.3
+   },
+   "latest_status": {
+    "views": "measured",
+    "reach": "measured",
+    "likes": "measured",
+    "comments": "measured",
+    "saved": "measured",
+    "shares": "measured",
+    "ig_reels_avg_watch_time": "measured",
+    "total_interactions": "measured",
+    "ig_reels_video_view_total_time": "measured",
+    "reposts": "measured",
+    "reels_skip_rate": "measured"
+   },
+   "derived": {
+    "engagement_rate": 0.0152,
+    "saves_per_1k_reach": 0.0,
+    "shares_per_1k_reach": 0.0,
+    "watch_through": 0.366,
+    "hook_hold": 0.657,
+    "views_per_viewer": 1.24
+   },
+   "legacy": false,
+   "lift": {
+    "1h": {
+     "x": 1.1,
+     "baseline": 149,
+     "n": 13,
+     "log": 0.09531017980432493
+    }
+   },
+   "compare_at": null,
+   "score": null
   }
  ],
  "groups": {
@@ -4619,9 +4699,9 @@
    "best_hook_hold": [
     "18117185186281353",
     "18082291937765050",
+    "18131504680905356",
     "18361950514264147",
-    "18029233541715423",
-    "17921816763470955"
+    "18029233541715423"
    ]
   },
   "feed": {
@@ -4668,7 +4748,7 @@
    "id": "retention",
    "name": "Viewers watching less of each Reel",
    "status": "ok",
-   "note": "median watch-through 38% (last 5) vs 39% (5 before); estimated"
+   "note": "median watch-through 37% (last 5) vs 39% (5 before); estimated"
   },
   {
    "id": "visits_to_follows",
@@ -4875,5 +4955,5 @@
    "audience demographics (under 100 followers)"
   ]
  },
- "updated": "2026-12-27T19:22:01+00:00"
+ "updated": "2026-12-27T20:47:04+00:00"
 }
