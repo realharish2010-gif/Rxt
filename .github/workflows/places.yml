@@ -15,15 +15,44 @@ on:
       photo:
         description: "Make places from these Poly Haven photos (their ids, commas between them, e.g. bank_vault,cinema_hall). Empty: the machine picks one."
         default: ""
+      look:
+        description: "temporary: only measure these photos (a JSON list)"
+        default: ""
 permissions:
   contents: write
   issues: write  # failure alerts (alerts.py)
   actions: read  # to name the step that failed
 concurrency:
-  group: places-${{ github.ref_name }}  # a try-out on a branch does not wait for the nightly one
+  group: places-${{ github.ref_name }}${{ inputs.look && '-look' || '' }}  # a try-out on a branch does not wait for the nightly one
   cancel-in-progress: false
 jobs:
+  look:
+    if: ${{ inputs.look }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        photo: ${{ fromJSON(inputs.look || '["none"]') }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q onnxruntime==1.29.0 -r reel_styles/photorealism/scripts/requirements.txt
+      - run: python tests/look_tmp.py "$PHOTO"
+        env:
+          PHOTO: ${{ matrix.photo }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: look-${{ matrix.photo }}
+          path: look_*.npz
+          retention-days: 2
   place:
+    if: ${{ !inputs.look }}
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
