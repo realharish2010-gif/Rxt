@@ -35,7 +35,7 @@
     "style": "Photorealism (chosen on New post)",
     "idea": "Claude invents a new Reel in the genre 'Scam exposed' (chosen on New post)"
   },
-  "caption": "Everyone in Kavya's town was in on the secret. What's the weirdest 'double your money' message YOU have ever got?\nSend this to the relative who keeps forwarding 'guaranteed' schemes.\nFollow RXT for better financial health\n#ScamAlert #MoneySafety #PersonalFinanceIndia #FinancialLiteracy\n\nMountain scenery: © swisstopo\n\nEducational content only. This is not personalised financial advice.",
+  "caption": "Everyone in Kavya's town was in on the secret. What's the weirdest 'double your money' message YOU have ever got?\nSend this to the relative who keeps forwarding 'guaranteed' schemes.\nFollow RXT for better financial health\n#ScamAlert #MoneySafety #PersonalFinanceIndia #FinancialLiteracy\n\nMountain scenery: \u00a9 swisstopo\n\nEducational content only. This is not personalised financial advice.",
   "cover_ms": 2933,
   "render": {
     "duration": 25.0,
@@ -54,5 +54,5 @@
     "model": "sonnet"
   },
   "run_id": "52143023159",
-  "posted": false
+  "posted": true
 }
