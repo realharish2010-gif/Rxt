@@ -1,4 +1,5 @@
 """The Viral Trend genre: picking a trend, the brief, the trend's sound, and its separate results."""
+import inspect
 import json
 import os
 import pathlib
@@ -131,6 +132,13 @@ class MakeTest(unittest.TestCase):
         self.assertNotIn("not a finance video", prompt)
         self.assertIn("everyday money", viral.STUDY_PROMPT)
         self.assertIn("{", viral.STUDY_PROMPT.format(today="2026-12-23", trend="{}"))
+
+    def test_the_first_two_seconds_move(self):
+        prompt = genres.load()["viral-trend"]["prompt"]
+        self.assertIn("MOVING FROM THE FIRST FRAME", prompt)
+        self.assertIn("Only when the trend's joke IS standing still", prompt)
+        self.assertLess(len(prompt), 4000)
+        self.assertIn("frames 1, 15, 30, 45 and 60", inspect.getsource(viral.brief))
 
     def test_caption_footer_only_with_money(self):
         self.assertFalse(viral.footer("People who nap are geniuses"))

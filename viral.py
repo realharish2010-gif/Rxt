@@ -229,7 +229,7 @@ def brief(chosen, history):
         "META.JSON: the usual fields. \"hook\" is the first words seen or heard, \"on_screen\" every other line of text, \"cta\" the last line (\"\" if it ends without words), \"idea\" our fill in one line, "
         f"\"viral_trend\": {{\"id\": \"{t['id']}\", \"used\": \"<the opening, exactly>\", \"how\": \"<our fill>\"}}, and \"levers\": one option for each, copied exactly: {levers}.",
         "THE TEST before you finish: put your stills next to the checklist. Would a fan name the trend from the first 2 seconds? Is every beat there, at its time, in its order? "
-        "Is anything there that the trend does not have? Would someone send it to a friend, even one who does not care about money? Is there one light money mention, that a viewer notices and that does not feel added on? Fix until all five are right. This replaces the story test and its scores.",
+        "Is anything there that the trend does not have? Would someone send it to a friend, even one who does not care about money? Is there one light money mention, that a viewer notices and that does not feel added on? Do the first 2 seconds move? Render frames 1, 15, 30, 45 and 60 and put them side by side: the pose or place of the main person or thing must be plainly different between them at phone size. If they look like the same picture, start the action earlier or make it bigger (unless being still is the trend's joke). Fix until all six are right. This replaces the story test and its scores.",
     ]
     try:
         import music_library
