@@ -346,15 +346,32 @@ def _layer(mask, inv, hides, behind, air, soft=5, reach=40):
     jumps = np.minimum(np.abs(np.diff(aside[..., 0], axis=0, prepend=0)), 9) * hole
     wide_ = lambda y: _round(y.astype(np.float32), 60, lambda z: cv2.GaussianBlur(z, (0, 0), 14))
     leaves = hole & (wide_(jumps) > UNEVEN * wide_(hole))
-    deep, c, r = _nearest(~hidden & (hides == 0))
-    k = 1 + np.minimum(1, reach / np.maximum(deep, 1e-3))
     x, y = np.meshgrid(np.arange(w), np.arange(h))
-    any_way = np.stack([(c - x) * k, (r - y) * k], -1).astype(np.float32) * hidden[..., None]
-    there = hidden[np.clip(y + any_way[..., 1], 0, h - 1).astype(int), (x + any_way[..., 0]).astype(int) % w]  # another thing: only to its edge
-    any_way = np.where(there[..., None], np.stack([c - x, r - y], -1), any_way)
-    aside = np.where(leaves[..., None], any_way, aside).astype(np.float32)
+    in_ = lambda m, to: m[np.clip(y + to[..., 1], 0, h - 1).astype(int), (x + to[..., 0]).astype(int) % w]
+
+    def any_way(good, bad):
+        deep, c, r = _nearest(good)
+        k = 1 + np.minimum(1, reach / np.maximum(deep, 1e-3))
+        to = np.stack([(c - x) * k, (r - y) * k], -1).astype(np.float32) * hidden[..., None]
+        return np.where(in_(bad, to)[..., None], np.stack([c - x, r - y], -1), to)              # another thing: only to its edge
+    good = ~hidden & (hides == 0)
+    aside = np.where(leaves[..., None], any_way(good, hidden), aside).astype(np.float32)
+    # behind a bush the land goes on: no sky below the line where the sky ends to its left and right, that would be a white hole
+    sky = _round(air.astype(np.uint8), 40, lambda z: cv2.dilate(z, np.ones((5, 5), np.uint8))) > 0
+    hole = hidden & (y > _skyline(air, mask)[None] + 1) & in_(sky, aside)
+    if hole.any():
+        aside = np.where(hole[..., None], any_way(good & ~sky, hidden | sky), aside).astype(np.float32)
     aside[..., 0] += hides
     return {"near": near, "rim": rim, "aside": aside}
+
+
+def _skyline(air, mask, clear=8):
+    """The last row of the sky in every column. Where something stands before it: as it goes on from the one side to the other."""
+    h, w = air.shape
+    last = np.where(air & ~mask, np.arange(h)[:, None], -1).max(0)
+    under = np.minimum(last[None] + 1 + np.arange(clear)[:, None], h - 1)
+    seen = np.nonzero((last > 0) & ~mask[under, np.arange(w)].any(0))[0]
+    return np.interp(np.arange(w), seen, last[seen], period=w) if len(seen) else np.full(w, h, np.float32)
 
 
 def _level(across, behind, most=1.7):
