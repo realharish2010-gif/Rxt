@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated_at": "2026-12-27T11:08:27+00:00",
+ "updated_at": "2026-12-27T12:08:44+00:00",
  "counts": {
   "reel": 35,
   "feed": 8
@@ -1530,9 +1530,10 @@
    "values": {
     "1h": 17,
     "1d": 156,
-    "3d": 161
+    "3d": 161,
+    "7d": 161
    },
-   "latest_checkpoint": "3d",
+   "latest_checkpoint": "7d",
    "latest": {
     "views": 161,
     "reach": 152,
@@ -1567,9 +1568,16 @@
     "views_per_viewer": 1.06
    },
    "legacy": false,
-   "lift": {},
-   "compare_at": null,
-   "score": null
+   "lift": {
+    "7d": {
+     "x": 5.59,
+     "baseline": 28,
+     "n": 9,
+     "log": 1.7203005052459102
+    }
+   },
+   "compare_at": "7d",
+   "score": 5.59
   },
   {
    "media_id": "18242192779325969",
@@ -4763,5 +4771,5 @@
    "audience demographics (under 100 followers)"
   ]
  },
- "updated": "2026-12-27T11:08:27+00:00"
+ "updated": "2026-12-27T12:08:44+00:00"
 }
