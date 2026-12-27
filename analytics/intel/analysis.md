@@ -1,13 +1,13 @@
 # Analytics intelligence
 
-Updated 2026-12-26T23:45:55+00:00 UTC. Posts with numbers: 35 Reels, 8 carousels/photos. Group results are correlations, shrunk toward typical; 'low' confidence can easily be chance.
+Updated 2026-12-27T00:38:51+00:00 UTC. Posts with numbers: 35 Reels, 8 carousels/photos. Group results are correlations, shrunk toward typical; 'low' confidence can easily be chance.
 
 ## People watch, but few follow
 
 - What: 7857 accounts were reached in the last 7 days and followers changed by +13.
 - Likely why: Likely: Reels are enjoyable on their own but do not show what else the account offers, so there is no reason to follow for more (estimated: Instagram gives no per-Reel follows).
 - Try: Test an ending that promises a series ('part 2 tomorrow') or names what following gets, on half the Reels for 2 weeks.
-- Measure: Followers gained per 1,000 accounts reached, test Reels vs the rest, 14 days. (check on 2027-01-09)
+- Measure: Followers gained per 1,000 accounts reached, test Reels vs the rest, 14 days. (check on 2027-01-10)
 
 ## Checks
 
