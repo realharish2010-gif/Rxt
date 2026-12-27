@@ -55,7 +55,7 @@ GOAL_WEIGHTS = {"hold": .3, "views": .25, "watch": .2, "shares": .1, "saves": .1
 
 def settings():
     s = store.settings()
-    return {"every_hours": s.get("discover_every_hours", 24), "scouts": s.get("discover_scouts_per_round", 3),
+    return {"every_hours": s.get("discover_every_hours", 72), "scouts": s.get("discover_scouts_per_round", 3),
             "check_max": s.get("discover_check_max", 10), "adapt_max": s.get("discover_adapt_max", 6),
             "rest_reels": s.get("discover_rest_reels", 10), "max_uses": s.get("discover_max_uses", 3),
             "retry_hours": s.get("discover_retry_hours", 6)}
@@ -132,10 +132,10 @@ def grounded(prompt):
     raise last or RuntimeError("no Gemini model available")
 
 
-def ask_web(prompt, step):
-    """Claude with web search; Gemini's grounded search as the backup."""
+def ask_web(prompt, step, ready=None):
+    """Claude with web search; Gemini's grounded search as the backup. ready: the round's claude_ready() answer."""
     good = lambda d: isinstance(d, (list, dict))
-    ok, why = ai.claude_ready()
+    ok, why = ready or ai.claude_ready(scouts=True)
     if ok:
         return ai.claude_json(prompt, step, web=True, check=good)
     print(f"{step}: using Gemini search ({why})")
@@ -177,12 +177,12 @@ def openings():
     return [str(v["opening_words"])[:100] for v in vids[:25]]
 
 
-def scout(name, known):
+def scout(name, known, ready=None):
     lines = openings() if name in ("instagram", "india") else []
     leads = f"Opening words of Reels that just did far better than usual (data; is anyone copying one of them?): {json.dumps(lines, ensure_ascii=False)}\n" if lines else ""
     prompt = SCOUT_PROMPT.format(beat=SCOUTS[name], today=store.now().date().isoformat(), known=json.dumps(known, ensure_ascii=False), leads=leads,
                                  elements="|".join(ELEMENTS), stages="|".join(STAGES))
-    got = ask_web(prompt, f"scout-{name}")
+    got = ask_web(prompt, f"scout-{name}", ready)
     return [x for x in (clean_find(i, name) for i in (got if isinstance(got, list) else [])) if x][:6]
 
 
@@ -245,7 +245,7 @@ def confidence(t):
     return "high" if len(sites) >= 3 and (len(scouts) >= 2 or len(t.get("platforms") or []) >= 2) else "medium" if len(sites) >= 2 else "low"
 
 
-def check(db, ids):
+def check(db, ids, ready=None):
     """The independent check. Only trends it confirms ever reach a Reel."""
     trends = db["trends"]
     if not ids:
@@ -254,7 +254,7 @@ def check(db, ids):
              | {"pages": [e["url"] for e in trends[i]["evidence"]][:3]} for i in ids}
     known = {k: t.get("template") or t.get("hook") or t["name"] for k, t in trends.items() if t["status"] == "live" and k not in ids}
     got = ask_web(CHECK_PROMPT.format(today=store.now().date().isoformat(), items=json.dumps(items, ensure_ascii=False),
-                                      known=json.dumps(known, ensure_ascii=False)), "trend-check")
+                                      known=json.dumps(known, ensure_ascii=False)), "trend-check", ready)
     for i in ids:
         r = got.get(i) if isinstance(got, dict) else None
         if not isinstance(r, dict):
@@ -318,14 +318,15 @@ Return ONLY JSON: {{"<trend id>": [{{"genre": "<genre id>", "unexpected": true, 
 "turn": "<how our story is built around the trend, max 20 words>", "beats": ["<4 to 7 short beats>"]}}]}}"""
 
 
-def adapt(db, ids):
+def adapt(db, ids, ready=None):
     trends = db["trends"]
     if not ids:
         return
     genres = sorted(p.stem for p in (store.ROOT / "reel_genres").glob("*.md") if p.stem.lower() != "readme")
     items = {i: {k: trends[i].get(k) for k in ("name", "element", "hook", "template", "english", "mechanism", "recognised_by", "opening", "why")} for i in ids}
     got, _ = ai.ask_json(ADAPT_PROMPT.format(carry=CARRY, brand=store.CFG.get("brand"), niche=store.CFG.get("niche"), rules=store.CFG.get("rules"),
-                                             genres=genres, trends=json.dumps(items, ensure_ascii=False)), "trend-ideas", lambda d: isinstance(d, dict))
+                                             genres=genres, trends=json.dumps(items, ensure_ascii=False)), "trend-ideas", lambda d: isinstance(d, dict),
+                         ready or ai.claude_ready(scouts=True))
     for i in ids:
         out = []
         for a in got.get(i) if isinstance(got.get(i), list) else []:
@@ -382,7 +383,7 @@ def to_opportunities(db, ids):
 # ---------------------------------------------------------------- one round
 
 def refresh(force=False):
-    """One round of research, once a day by default. Each part may fail without losing the others."""
+    """One round of research, every 3 days by default (Harish, 2026-12-27; about $2.50 a round). Each part may fail without losing the others."""
     s, db = settings(), store.load(FILE)
     wait = s["retry_hours"] if db.get("failed") else s["every_hours"]
     if not force and _age(db.get("tried_at")) < dt.timedelta(hours=wait):
@@ -393,9 +394,10 @@ def refresh(force=False):
     for t in trends.values():
         if t["status"] == "live" and (t.get("expires") or "") < store.iso():
             t["status"] = "expired"
+    ready = ai.claude_ready(scouts=True)  # decided once: a round that has started is also checked and turned into ideas
     names, known = next_scouts(db, s["scouts"]), _known(trends)
     with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
-        jobs = {n: pool.submit(scout, n, known) for n in names}
+        jobs = {n: pool.submit(scout, n, known, ready) for n in names}
         for n, job in jobs.items():
             rec = db.setdefault("scouts", {}).setdefault(n, {})
             rec["last_try"] = store.iso()
@@ -417,14 +419,14 @@ def refresh(force=False):
                  key=lambda k: trends[k]["last_checked"])
     todo = (todo[:max(1, s["check_max"] - min(2, len(old)))] + old)[:s["check_max"]]
     try:
-        check(db, todo)
+        check(db, todo, ready)
     except Exception as e:
         errors.append(f"check: {str(e)[:200]}")
         db["failed"] = True
     store.save(FILE, db)
     fresh = sorted((k for k, t in trends.items() if t["status"] == "live" and not t.get("adaptations")), key=lambda k: -trends[k]["score"])[:s["adapt_max"]]
     try:
-        adapt(db, fresh)
+        adapt(db, fresh, ready)
         to_opportunities(db, fresh)
     except Exception as e:
         errors.append(f"ideas: {str(e)[:200]}")

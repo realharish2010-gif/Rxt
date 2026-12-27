@@ -32,15 +32,31 @@ _LOCK = threading.Lock()  # the trend scouts ask side by side (discover.py)
 def settings():
     s = store.settings()
     return {"engine": s.get("ai", "claude"), "model": s.get("claude_model", "sonnet"),
-            "minutes": s.get("claude_minutes", 10), "max_turns": s.get("claude_max_turns", 20)}
+            "minutes": s.get("claude_minutes", 10), "max_turns": s.get("claude_max_turns", 20),
+            "scout_budget": float(s.get("scout_budget_usd", 6))}
 
 
 RESEARCH_SHARE = .85  # of the week's Claude budget: research stops here, the rest is for making Reels
+SCOUT_STEPS = ("scout-", "trend-check", "trend-ideas")  # one round of the trend search (discover.py)
 
 
-def claude_ready(making=False):
+def scout_pot():
+    """Dollars of the week's budget only the trend search may use (Harish, 2026-12-27: Reels and other research
+    had used the whole budget, so no search had worked for four days). A round starts while less than this was
+    spent on searching in the last 7 days, and always runs to its end. 0 = no money kept aside."""
+    s = settings()
+    return s["scout_budget"] if s["engine"] == "claude" else 0.0
+
+
+def held_for_scouts(now=None):
+    """The part of that pot not used yet: nothing else may spend it."""
+    return max(0.0, scout_pot() - week_cost(now, SCOUT_STEPS))
+
+
+def claude_ready(making=False, scouts=False):
     """(may Claude be used, why not). making=True: the answer is part of a Reel being made right now, so it may use
-    the whole week's budget; everything else is research and stops at RESEARCH_SHARE (Reels come first)."""
+    the week's budget, less what is kept for the trend search; everything else is research and stops at RESEARCH_SHARE
+    (Reels come first). scouts=True: a round of the trend search, which has its own pot (scout_pot)."""
     if settings()["engine"] != "claude":
         return False, "config intel.ai is not 'claude'"
     if not (os.environ.get("CLAUDE_CODE_OAUTH_TOKEN") or os.environ.get("ANTHROPIC_API_KEY")) or not shutil.which("claude"):
@@ -54,7 +70,15 @@ def claude_ready(making=False):
         pass
     try:
         budget = float((store.CFG.get("reels") or {}).get("claude_weekly_budget_usd") or 0)
+        pot = scout_pot()
+        if scouts and budget and pot:
+            used = week_cost(steps=SCOUT_STEPS)
+            print(f"Trend search budget: ${used:.2f} of ${pot:.0f} used in the last 7 days")
+            return (True, None) if used < pot else (False, f"the week's ${pot:.0f} for the trend search is spent")
         spent = reels_week_cost() + week_cost()
+        held = held_for_scouts()
+        if budget and making and budget - held <= spent < budget:
+            return False, f"${spent:.2f} of the week's ${budget:.0f} Claude budget is used and ${held:.2f} is kept for the trend search"
         if budget and spent >= budget * (1 if making else RESEARCH_SHARE):
             return False, (f"the week's Claude budget is spent (${spent:.2f} of ${budget:.0f}); Reels come first" if spent >= budget else
                            f"${spent:.2f} of the week's ${budget:.0f} Claude budget is used; the rest is kept for making Reels")
@@ -138,9 +162,9 @@ def claude_json(prompt, step, web=False, check=None, pictures=None):
     return data
 
 
-def ask_json(prompt, step, check=None):
-    """Claude first, Gemini if Claude can't. Returns (data, engine)."""
-    ok, why = claude_ready()
+def ask_json(prompt, step, check=None, ready=None):
+    """Claude first, Gemini if Claude can't. Returns (data, engine). ready: a claude_ready() answer the caller already has."""
+    ok, why = ready or claude_ready()
     if ok:
         try:
             return claude_json(prompt, step, check=check), "claude"
@@ -152,11 +176,14 @@ def ask_json(prompt, step, check=None):
     return main.gemini_json(prompt, check), "gemini"
 
 
-def week_cost(now=None):
+def week_cost(now=None, steps=None):
+    """Cost of this layer's Claude use in the last 7 days. steps: only steps starting with one of these."""
     now = now or store.now()
     total = 0.0
     for u in store.load(USAGE, {"runs": []}).get("runs", []):
         try:
+            if steps and not str(u.get("step")).startswith(steps):
+                continue
             if now - dt.datetime.fromisoformat(u["at"]) < dt.timedelta(days=7):
                 total += float(u.get("cost_usd") or 0)
         except Exception:

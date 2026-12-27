@@ -79,11 +79,18 @@ class RoundTest(Base):
         self.assertEqual((db["trends"]["in-this-town"]["status"], db["failed"]), ("unchecked", True))
         self.assertEqual(self.go({})["trends"]["in-this-town"]["status"], "live")
 
-    def test_scouts_take_turns_and_rounds_are_daily(self):
+    def test_scouts_take_turns_and_rounds_are_three_days_apart(self):
         first = set(self.go({})["scouts"])
-        with mock.patch.object(store, "now", lambda: NOW + dt.timedelta(hours=1)):
+        with mock.patch.object(store, "now", lambda: NOW + dt.timedelta(hours=71)):
             self.assertEqual(set(discover.refresh()["scouts"]), first)
             self.assertFalse(first & set(discover.next_scouts(store.load(discover.FILE), 3)))
+
+    def test_a_started_round_is_finished_on_claude(self):
+        asked = mock.Mock(side_effect=[(True, None)] + [(False, "spent")] * 9)  # the pot runs out during the scouts
+        with mock.patch.object(ai, "claude_ready", asked), mock.patch.object(ai, "claude_json", mock.Mock(return_value=[])) as claude:
+            put(trend("old", status="unchecked"))
+            discover.refresh(force=True)
+        self.assertIn("trend-check", [c.args[1] for c in claude.call_args_list])
 
     def test_merged_into_a_known_one(self):
         put(trend("old", hook="old words"))

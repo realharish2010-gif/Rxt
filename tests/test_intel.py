@@ -216,9 +216,30 @@ class IntelTest(unittest.TestCase):
         ready = lambda spent, **k: self.with_spent(spent, lambda: ai.claude_ready(**k)[0])
         self.assertEqual([ready(59), ready(60), ready(60, making=True), ready(70, making=True)], [True, False, True, False])
 
-    def with_spent(self, spent, f):
+    def test_the_trend_search_has_its_own_part_of_the_budget(self):
+        log = lambda *runs: store.save(ai.USAGE, {"runs": [{"at": store.iso(), "step": s, "cost_usd": c} for s, c in runs]})
+        ready = lambda spent, **k: self.with_spent(spent, lambda: ai.claude_ready(**k)[0], week_cost=ai.week_cost)
+        log()
+        self.assertTrue(ready(75, scouts=True))  # the rest of the budget is gone: the search still goes out
+        self.assertEqual([ready(63.9, making=True), ready(64.1, making=True)], [True, False])  # $6 of the $70 is kept for it
+        log(("scout-tiktok", 2), ("trend-check", 1), ("patterns", 1))
+        self.assertAlmostEqual(ai.held_for_scouts(), 3)
+        log(("scout-tiktok", 5), ("trend-ideas", 1))
+        self.assertFalse(ready(0, scouts=True))
+        self.assertTrue(ready(63.9, making=True))  # used up, so nothing more is held back
+
+    def test_reels_leave_the_trend_search_its_part(self):
+        import claude_limit
+        import reels3d
+        with mock.patch.object(claude_limit, "blocked_until", lambda *a: None), mock.patch.dict(os.environ, {"FORMAT": ""}), \
+                mock.patch.object(reels3d, "settings", lambda: {"claude_weekly_budget_usd": 90, "claude_model": "opus", "claude_fallback_model": "sonnet"}):
+            for spent, model in ((50, "opus"), (83, "sonnet"), (85, None)):
+                with mock.patch.object(reels3d, "week_spend", lambda *a: spent):
+                    self.assertEqual(reels3d.pick_model(), model)
+
+    def with_spent(self, spent, f, week_cost=lambda *a, **k: 0):
         with mock.patch.dict(store.CFG, {"reels": {"claude_weekly_budget_usd": 70}}), mock.patch.object(ai, "reels_week_cost", lambda: spent), \
-                mock.patch.object(ai, "week_cost", lambda: 0), mock.patch.object(ai.shutil, "which", lambda x: x), \
+                mock.patch.object(ai, "week_cost", week_cost), mock.patch.object(ai.shutil, "which", lambda x: x), \
                 mock.patch.dict(sys.modules, {"claude_limit": None}), mock.patch.dict(os.environ, {"CLAUDE_CODE_OAUTH_TOKEN": "x"}):
             return f()
 
