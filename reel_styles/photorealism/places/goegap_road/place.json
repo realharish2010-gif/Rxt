@@ -1,7 +1,8 @@
 {
  "title": "Desert road between rocky hills",
  "about": "clear evening, low golden sun, long shadows",
- "kind": "Desert & Arid",
+ "type": "desert",
+ "dark": false,
  "made": "2026-12-25",
  "source": {
   "photo": "goegap_road",

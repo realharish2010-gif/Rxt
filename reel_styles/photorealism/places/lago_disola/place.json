@@ -1,7 +1,8 @@
 {
  "title": "Frozen lake in the Alps",
  "about": "clear spring day, snow on the lake, sunny",
- "kind": "Mountains & Hills",
+ "type": "mountain",
+ "dark": false,
  "made": "2026-12-27",
  "source": {
   "photo": "lago_disola",

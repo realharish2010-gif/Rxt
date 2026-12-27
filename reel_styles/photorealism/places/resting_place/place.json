@@ -1,7 +1,8 @@
 {
  "title": "Lakeside meadow with log cabins",
  "about": "summer afternoon, sun and white clouds",
- "kind": "Coast & Water",
+ "type": "lake",
+ "dark": false,
  "made": "2026-12-25",
  "source": {
   "photo": "resting_place",

@@ -1,7 +1,8 @@
 {
  "title": "Old ballroom with a painted ceiling",
  "about": "soft daylight through tall windows, warm wood, worn gold",
- "kind": "Abandoned & Ruins",
+ "type": "hall",
+ "dark": false,
  "made": "2026-12-25",
  "source": {
   "photo": "mirrored_hall",

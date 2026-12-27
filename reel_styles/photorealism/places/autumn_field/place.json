@@ -1,7 +1,8 @@
 {
  "title": "Autumn field",
  "about": "Bright clear morning sun over green autumn field",
- "kind": "Fields & Countryside",
+ "type": "field",
+ "dark": false,
  "made": "2026-12-27",
  "source": {
   "photo": "autumn_field",

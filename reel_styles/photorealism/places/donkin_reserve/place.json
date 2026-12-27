@@ -1,7 +1,8 @@
 {
  "title": "City square at night with a mosaic floor",
  "about": "night, wet ground, bright street lamps, dark clouds",
- "kind": "Parks & Gardens",
+ "type": "park",
+ "dark": true,
  "made": "2026-12-25",
  "source": {
   "photo": "donkin_reserve",

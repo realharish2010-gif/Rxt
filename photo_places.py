@@ -3,7 +3,8 @@
 A place starts from ONE real 360-degree photo: somebody stood there with a tripod and photographed everything around in
 the full range of its light. Poly Haven gives about 900 such photos away for any use (CC0). The night job
 (.github/workflows/places.yml)
-  1. picks a photo that has not been tried yet, of a kind there are few places of so far;
+  1. picks a photo that has not been tried yet, of the type of place whose turn it is (TYPES: malls, streets, cinemas, beaches...),
+     about every fourth one taken at night;
   2. measures how far away everything in it is and where the ground lies (photo_measure.py), and finds the directions
      worth filming in;
   3. films the coin buddy there from several camera positions, as a Reel would;
@@ -13,7 +14,7 @@ the full range of its light. Poly Haven gives about 900 such photos away for any
 If a photo fails it tries the next one, up to TRIES in a run. No AI ever paints or changes a picture here, and Claude is
 asked at most for one look at the test shots of each photo.
 
-  python photo_places.py night [photo id]       what the workflow runs: tonight's place, unless it is there already (or a certain one)
+  python photo_places.py night [photo ids]      what the workflow runs: tonight's place, unless it is there already (or certain ones: a,b,c)
   python photo_places.py need                   is there a place to make tonight?
   python photo_places.py make <photo id>        makes and checks one place on this machine, publishes nothing
   python photo_places.py menu                   writes the list of places the Reel's director reads (places/MENU.md)
@@ -51,13 +52,44 @@ GOLD = (.66, .47, .08)             # the coin's face in a finished frame, as Har
 SINK = .045                        # metres shoes sink into grass, sand or snow
 IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
 
-# How many places of each kind there should be, compared with the others
-KINDS = {"Streets & Town": 3, "Interiors": 2, "Mountains & Hills": 2, "Fields & Countryside": 1.5, "Parks & Gardens": 1.5,
-         "Forest & Woodland": 1.5, "Coast & Water": 1.5, "Abandoned & Ruins": 1, "Desert & Arid": 1, "Industrial": 1}
+# The types of places, in the order the machine goes through them: another one every night, indoors and outdoors in turn (Harish chose
+# the list on 2026-12-27). Of each: its name, is it indoors (None: some are), and which of the library's own categories belong to it.
+TYPES = {
+    "finance": ("banks & finance districts", None, None),                 # a mixed bag, see OWN
+    "mall": ("malls & markets", True, r"/Malls & Markets"),
+    "street": ("city streets & squares", False, r"^Streets & Town/(?!Bridges|Rooftops|Parking|.*/(Race|Rural|Coastal|Amphi))"),
+    "restaurant": ("restaurants & cafés", True, r"/Dining & Hospitality/(?!Bars)|/Canteens & Cafeterias"),
+    "beach": ("beaches & harbours", False, r"^Coast & Water/(?!Rivers)|/Coastal Roads"),
+    "cinema": ("cinemas & theatres", True, r"/Theatres & Cinemas|/Concert & Music Halls|/Arenas & Stadiums"),
+    "park": ("parks & gardens", False, r"^Parks & Gardens/(?!Playgrounds|Parks/Cemeteries)"),
+    "airport": ("airports & hangars", True, r"/Aircraft Hangars|/Helipads"),
+    "mountain": ("mountains & hills", False, r"^Mountains & Hills"),
+    "shop": ("shops", True, r"/Shops & Stores"),
+    "forest": ("forests", False, r"^Forest & Woodland"),
+    "station": ("train & metro stations", True, r"/Transit Stations"),
+    "rooftop": ("rooftops, bridges & tunnels", False, r"^Streets & Town/(Bridges|Rooftops|Parking/(Rooftop|Surface))"),
+    "gym": ("gyms & sports halls", True, r"^Interiors/Sports"),
+    "lake": ("lakes & rivers", False, r"^Coast & Water/Rivers"),
+    "home": ("homes & hotel rooms", True, r"^Interiors/Residential/(?!Bathrooms)"),
+    "field": ("fields & farms", False, r"^Fields & Countryside|/Rural Roads$"),
+    "museum": ("museums & aquariums", True, r"^Interiors/Cultural & Civic/(?!Theatres)"),
+    "desert": ("deserts", False, r"^Desert"),
+    "office": ("offices & lobbies", True, r"/Offices|/Lobbies & Foyers|/Bare-Shell"),
+    "track": ("race tracks & sports grounds", False, r"/Race Tracks|/Playgrounds|/Amphitheatres"),
+    "hall": ("halls & ballrooms", True, r"/Ballrooms|/Exhibition|/School & Assembly|/Arcades & Colon"),
+    "ruin": ("abandoned places", None, r"^Abandoned|^Industrial/(?!.*Warehouse Interiors)"),
+    "workshop": ("workshops, garages & warehouses", True, r"^Interiors/Workshops|/Warehouse Interiors|/Parking Garages|/Underground Garages"),
+}
+OWN = {"bank_vault": "finance", "canary_wharf": "finance", "shanghai_bund": "finance", "rostock_laage_airport": "airport",
+       "aircraft_workshop_01": "airport", "hanger_exterior_cloudy": "airport", "cinema_lobby": "cinema", "wooden_lounge": "restaurant", "warm_reception_dinner": "restaurant", "stadium_exterior": "track",
+       "mirrored_hall": "hall"}   # photos the library files elsewhere
+NEVER = {"blender_institute", "yaris_interior_garage"}         # full of people, the inside of a car
+EACH = 3                           # photos of one type that may fail in a night before it is the next type's turn
+DARK = 4                           # one place in so many is there at night or in the evening
 # Never: places where a cartoon coin would be disrespectful, things RXT doesn't show, and photos that are no place at all
 NOT_IN = re.compile(r"\b(church|chapel|cathedral|abbey|mosque|temple|synagogue|shrine|altar|monastery|monk|cemetery|graves?|graveyard|tombs?|crypt|"
                     r"memorial|war|military|army|bunker|weapons?|guns?|prison|jail|morgue|hospital|asylum|clinic|surgery|surgical|slaughter\w*|butcher|"
-                    r"casino|gambling|betting|pub|brewery|winery|wine|whisky|beer|alcohol|tobacco|cigars?|smoking|toilets?|bathroom|urinals?|shower|"
+                    r"casino|gambling|betting|pub|saloon|brewery|winery|wine|whisky|beer|alcohol|tobacco|cigars?|smoking|toilets?|bathroom|urinals?|shower|"
                     r"crowds?|studio|green ?screen|softbox(es)?|moon|lunar|underwater|floodlit studio|garbage|landfill|corpse|crime)\b", re.I)
 
 
@@ -88,26 +120,43 @@ def made():
     return {k: v for k, v in rp.catalog(STYLE).items() if "photo" in v}
 
 
-def fits(photo):
-    """Could this photo become a place? (Its card in Poly Haven's list.)"""
-    kind = (photo.get("category") or "").split("/")
+def type_of(name, photo):
+    """The type of place (TYPES) a photo shows, from its card in Poly Haven's list; None if it shows no place."""
+    kind = photo.get("category") or ""
+    return OWN.get(name) or next((t for t, (_, _, belongs) in TYPES.items() if belongs and re.search(belongs, kind)), None)
+
+
+def fits(name, photo):
+    """Could this photo become a place?"""
     words = " ".join([photo.get("name", ""), photo.get("description", ""), photo.get("category", ""), *photo.get("tags", [])])
-    return kind[0] in KINDS and "Religious" not in words and not NOT_IN.search(words) and max(photo.get("max_resolution") or [0]) >= 16384
+    return bool(name not in NEVER and type_of(name, photo) and "Religious" not in words and not NOT_IN.search(words)
+                and max(photo.get("max_resolution") or [0]) >= 16384 and rp.ID.match(name.lower()))
 
 
-def pick(photos, tried, have, rng):
-    """The next photo to try: of the kind there are too few places of, liked by other people, never one that was tried."""
-    left = {k: v for k, v in photos.items() if k not in tried and rp.ID.match(k.lower()) and fits(v)}
+def dark(name, photo):
+    """Was it taken at night or in the evening?"""
+    return (photo.get("attributes") or {}).get("time_of_day") in ("night", "dusk") or "night" in re.split(r"[_\d]+", name.lower())
+
+
+def pick(photos, tried, have, rng, skip=()):
+    """The next photo to try: of the type of place that waited longest for its turn, liked by other people, never one that was tried.
+    skip: the types that had their chances tonight."""
+    left = {}
+    for k, v in photos.items():
+        if k not in tried and type_of(k, v) not in skip and fits(k, v):
+            left.setdefault(type_of(k, v), []).append(k)
     if not left:
         return None
-    kind = lambda v: v["category"].split("/")[0]
-    count = {k: 0 for k in KINDS}
+    last = {}
     for p in have.values():
-        count[p.get("kind")] = count.get(p.get("kind"), 0) + 1
-    there = sorted({kind(v) for v in left.values()})
-    least = min((count[k] + .5) / KINDS[k] for k in there)
-    chosen = rng.choice([k for k in there if (count[k] + .5) / KINDS[k] <= least * 1.35])
-    names = sorted(k for k, v in left.items() if kind(v) == chosen)
+        last[p.get("type")] = max(last.get(p.get("type"), ""), p.get("made", ""))
+    order = list(TYPES)
+    names = sorted(left[min(left, key=lambda t: (last.get(t, ""), order.index(t)))])
+    at_night = [k for k in names if dark(k, photos[k])]
+    if at_night and sum(p.get("dark", False) for p in have.values()) * DARK <= len(have):
+        names = at_night
+    else:
+        names = [k for k in names if k not in at_night] or names
     return rng.choices(names, [math.sqrt(1 + (photos[k].get("download_count") or 0)) for k in names])[0]
 
 
@@ -243,7 +292,7 @@ def card(photo, info, block, views):
             "about": "", "mark": [round(d * math.sin(a), 3), round(d * math.cos(a), 3)], "az": v["az"], "view": [v["az"] - 18, v["az"] + 18],
             "cam": v["cam"], "room": v["room"]}
     return {
-        "title": info.get("name", photo), "about": "", "kind": info["category"].split("/")[0], "made": dt.datetime.now(IST).date().isoformat(),
+        "title": info.get("name", photo), "about": "", "type": type_of(photo, info), "dark": dark(photo, info), "made": dt.datetime.now(IST).date().isoformat(),
         "source": {"photo": photo, "from": "Poly Haven (CC0)", "page": f"https://polyhaven.com/a/{photo}", "by": sorted(info.get("authors") or {})},
         "photo": block, "data": {}, "samples": [8, 8], "work": .3, "transparent": True, "own_glare": .3,
         "behind": [[-5, 12, 5.2, 6, 5, 1, .92, .8, .5], [7.5, 11, 4.2, 4, 6, 1, .8, .64, .4], [0, 14, 1.6, 26, 1.0, 1, .88, .7, .4],
@@ -530,22 +579,26 @@ def needed():
 
 
 def night(photo=None, judge=ask):
-    """Tonight's place, or a place from one certain photo. Returns its id, or None."""
-    why = "" if photo else needed()
+    """Tonight's place, or places from certain photos (their names, commas between them). Returns the last new place's id, or None."""
+    asked = [k for k in re.split(r"[\s,]+", photo or "") if k]
+    why = "" if asked else needed()
     if why:
         print(f"Nothing to do: {why}")
         return None
     log, photos, t = nights(), _get(API + "assets?t=hdris").json(), time.time()
-    if photo and photo not in photos:
-        raise SystemExit(f"Poly Haven has no 360-degree photo called {photo!r}")
+    for k in asked:
+        if k not in photos:
+            raise SystemExit(f"Poly Haven has no 360-degree photo called {k!r}")
     rng, done, broke = random.Random(f"{tonight()} {len(log)}"), None, []
-    for _ in range(1 if photo else TRIES):
+    for n in range(len(asked) or TRIES):
         have = made()
-        this = photo or pick(photos, {n["photo"] for n in log} | {p["source"]["photo"] for p in have.values()}, have, rng)
+        failed = [e.get("type") for e in log if e["night"] == tonight() and not e.get("place")]
+        this = asked[n] if asked else pick(photos, {e["photo"] for e in log} | {p["source"]["photo"] for p in have.values()}, have, rng,
+                                           {t for t in failed if failed.count(t) >= EACH})
         if not this:
             print("::warning::Every photo that could become a place has been tried.")
             break
-        entry = {"night": tonight(), "photo": this}
+        entry = {"night": tonight(), "photo": this, "type": type_of(this, photos[this])}
         with tempfile.TemporaryDirectory(prefix="place-") as work:
             try:
                 pid = make(this, photos[this], work, judge)[0]
@@ -564,7 +617,7 @@ def night(photo=None, judge=ask):
                 print(f"::warning::{this}: {entry['why']}", flush=True)
         log = [n for n in log if n["photo"] != this] + [entry]
         NIGHTS.write_text("{\"photos\": [\n" + ",\n".join(json.dumps(n, ensure_ascii=False) for n in log) + "\n]}\n")
-        if done or time.time() - t > LONGEST:
+        if done and not asked or time.time() - t > LONGEST:
             break
     menu()
     if broke and not done:
@@ -580,10 +633,12 @@ def menu():
     lines = ["# Places made from photos", "",
              "The machine makes one a night from a real 360-degree photo (photo_places.py writes this list, newest place first).",
              "Before you choose a spot look at it: `<place>/spots.jpg` shows a place's spots from left to right.", "",
-             "| Place | Kind, light | Spots: what is seen behind the character | Free radius |", "|---|---|---|---|"]
+             "| Place | Type of place | Light | Spots: what is seen behind the character | Free radius |", "|---|---|---|---|---|"]
     for pid, p in have:
         spots = "; ".join(f"`{pid}/{s}` {v['about']}" for s, v in p["spots"].items())
-        lines.append(f"| {p['title']} | {p['kind'].lower()}: {p['about']} | {spots} | {min(v['room'] for v in p['spots'].values()):g} m |")
+        name, indoors, _ = TYPES.get(p.get("type"), ("other places", None, None))
+        lines.append(f"| {p['title']} | {name}{', indoors' if indoors else '' if indoors is None else ', outdoors'} | {'night: ' if p.get('dark') else ''}{p['about']} | {spots} | "
+                     f"{min(v['room'] for v in p['spots'].values()):g} m |")
     (PLACES / "MENU.md").write_text("\n".join(lines) + "\n")
     return len(have)
 

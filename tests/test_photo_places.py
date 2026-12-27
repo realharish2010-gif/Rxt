@@ -28,25 +28,50 @@ def photo(name="Old Street", category="Streets & Town/Streets", tags=(), size=16
 
 class Choosing(unittest.TestCase):
     def test_only_fitting_photos(self):
-        self.assertTrue(pp.fits(photo()))
-        self.assertTrue(pp.fits(photo("Piazza San Marco Warm")))                    # "war" only as a word of its own
+        fits = lambda p, name="old_street": pp.fits(name, p)
+        self.assertTrue(fits(photo()))
+        self.assertTrue(fits(photo("Piazza San Marco Warm")))                       # "war" only as a word of its own
         for bad in (photo("St Anne Chapel"), photo(tags=["cemetery"]), photo("Old Pub"), photo(category="Studio & Lighting/Softbox"), photo(size=8192),
-                    photo(category="Interiors/Religious Buildings"), photo("War Museum"), photo("Photo Studio 3"), photo("Hospital Room")):
-            self.assertFalse(pp.fits(bad), bad)
+                    photo(category="Interiors/Religious Buildings"), photo("War Museum"), photo("Photo Studio 3"), photo("Hospital Room"), photo(category="Pure Skies")):
+            self.assertFalse(fits(bad), bad)
+        self.assertFalse(fits(photo(category="Interiors/Retail & Commercial/Offices"), "blender_institute"))        # full of people
 
-    def test_it_never_tries_a_photo_twice_and_mixes_the_kinds(self):
-        photos = {f"street_{n}": photo() for n in range(30)} | {f"hall_{n}": photo(category="Interiors/Halls") for n in range(30)}
-        tried, have, rng = set(), {}, random.Random(1)
-        for _ in range(60):
+    def test_every_photo_has_the_type_a_viewer_would_give_it(self):
+        for name, category, want in (
+                ("some_mall", "Interiors/Retail & Commercial/Malls & Markets", "mall"), ("a_shop", "Interiors/Retail & Commercial/Shops & Stores", "shop"),
+                ("a_room", "Interiors/Dining & Hospitality/Restaurants", "restaurant"), ("a_bar", "Interiors/Dining & Hospitality/Bars & Pubs", None),
+                ("a_hall", "Interiors/Cultural & Civic/Theatres & Cinemas", "cinema"), ("fish", "Interiors/Cultural & Civic/Aquariums", "museum"),
+                ("a_hangar", "Industrial/Factories & Warehouses/Aircraft Hangars", "airport"), ("store_hall", "Industrial/Factories & Warehouses/Warehouse Interiors", "workshop"),
+                ("a_yard", "Industrial/Yards & Terminals", "ruin"), ("raceway", "Streets & Town/Streets & Alleys/Race Tracks", "track"),
+                ("a_road", "Streets & Town/Streets & Alleys/City Streets", "street"), ("the_shore", "Coast & Water/Rivers & Lakes/Lakeshores", "lake"),
+                ("the_sea", "Coast & Water/Beaches/Sandy Beaches", "beach"), ("graves", "Parks & Gardens/Parks/Cemeteries", None), ("a_sky", "Pure Skies", None),
+                ("rostock_laage_airport", "Interiors/Halls & Venues/Transit Stations", "airport"), ("bank_vault", "Interiors/Workshops & Garages/Industrial Workshops", "finance")):
+            self.assertEqual(pp.type_of(name, photo(category=category)), want, name)
+        self.assertEqual(sum(1 for _, indoors, _ in pp.TYPES.values() if indoors), 12)
+
+    def test_the_types_take_turns_and_no_photo_is_tried_twice(self):
+        photos = {f"{t}_{n}": photo(category=c) for n in range(4) for t, c in (
+            ("mall", "Interiors/Retail & Commercial/Malls & Markets"), ("road", "Streets & Town/Streets & Alleys/City Streets"), ("sea", "Coast & Water/Beaches/Sandy Beaches"))}
+        tried, have, rng, got = set(), {}, random.Random(1), []
+        for day in range(12):
             p = pp.pick(photos, tried, have, rng)
             self.assertNotIn(p, tried)
             tried.add(p)
-            have[p] = {"kind": photos[p]["category"].split("/")[0]}
-            if len(have) == 20:
-                kinds = [v["kind"] for v in have.values()]
-                self.assertGreater(kinds.count("Interiors"), 4)
-                self.assertGreater(kinds.count("Streets & Town"), kinds.count("Interiors") - 2)
+            have[p] = {"type": pp.type_of(p, photos[p]), "made": f"2027-01-{day + 1:02d}"}
+            got.append(p.split("_")[0])
+        self.assertEqual(got, ["mall", "road", "sea"] * 4)
         self.assertIsNone(pp.pick(photos, tried, have, rng))
+        self.assertEqual(pp.type_of(pp.pick(photos, set(), {}, rng, {"mall"}), photos["road_0"]), "street")
+
+    def test_about_every_fourth_place_is_there_at_night(self):
+        photos = {f"road_{n}": photo() for n in range(40)} | {f"road_night_{n}": photo() for n in range(9)}
+        photos |= {f"square_{n}": photo(attributes={"time_of_day": "dusk"}) for n in range(9)}
+        tried, have, rng = set(), {}, random.Random(2)
+        for day in range(24):
+            p = pp.pick(photos, tried, have, rng)
+            tried.add(p)
+            have[p] = {"type": "street", "dark": pp.dark(p, photos[p]), "made": f"2027-01-{day + 1:02d}"}
+        self.assertEqual(sum(v["dark"] for v in have.values()), 6)
 
 
 class Judging(unittest.TestCase):
@@ -84,7 +109,9 @@ class Night(unittest.TestCase):
         self.addCleanup(self.dir.cleanup)
         places = pathlib.Path(self.dir.name) / "photorealism" / "places"
         places.mkdir(parents=True)
-        self.photos = {f"street_{n}": photo() for n in range(40)}
+        self.photos = {f"{name}_{n}": photo(category=c) for n in range(20) for name, c in (
+            ("street", "Streets & Town/Streets"), ("sea", "Coast & Water/Beaches"), ("park", "Parks & Gardens/Parks"), ("hill", "Mountains & Hills/Valleys"),
+            ("wood", "Forest & Woodland/Forest"), ("lake", "Coast & Water/Rivers & Lakes"))}
         self.sent = []
         for target, name, value in ((pp, "PLACES", places), (pp, "NIGHTS", places / "nights.json"), (ready_places, "STYLES", pathlib.Path(self.dir.name)),
                                     (pp, "_get", lambda url: mock.Mock(json=lambda: self.photos)),
@@ -94,7 +121,7 @@ class Night(unittest.TestCase):
             self.addCleanup(p.stop)
 
     def place(self, pid):
-        pp.save(pid, {"title": pid, "about": "soft light", "kind": "Streets & Town", "made": "2026-12-25", "photo": {"eye": 1.5}, "data": {},
+        pp.save(pid, {"title": pid, "about": "soft light", "type": "street", "made": "2026-12-25", "photo": {"eye": 1.5}, "data": {},
                       "spots": {"houses": {"about": "old houses", "mark": [0, 2], "az": 0, "room": 1.3}}})
         return pid, {}
 
@@ -124,6 +151,7 @@ class Night(unittest.TestCase):
             self.assertIsNone(pp.night())                                 # the backup run tries as many again
             self.assertEqual(len(pp.nights()), 2 * pp.TRIES)
             self.assertIn("none made a good place", pp.needed())
+            self.assertEqual([n["type"] for n in pp.nights()], [t for t in ("street", "beach", "park", "mountain", "forest", "lake") for _ in range(pp.EACH)][:2 * pp.TRIES])
         self.assertEqual(len({n["photo"] for n in pp.nights()}), 2 * pp.TRIES)
 
     def test_when_everything_breaks_the_run_fails(self):
@@ -145,6 +173,8 @@ class Night(unittest.TestCase):
     def test_a_certain_photo_can_be_asked_for(self):
         with mock.patch.object(pp, "make", lambda p, *a: self.place(p)):
             self.assertEqual(pp.night("street_7"), "street_7")
+            self.assertEqual(pp.night("street_8, sea_1,street_9"), "street_9")       # or several, one after the other
+            self.assertEqual(set(pp.made()), {"street_7", "street_8", "street_9", "sea_1"})
         with self.assertRaises(SystemExit):
             pp.night("no_such_photo")
 
@@ -255,6 +285,21 @@ class Measuring(unittest.TestCase):
         for r, c in ((720, 2405), (850, 2415), (990, 2425)):
             self.assertAlmostEqual(float(high(r + rows[r, c], c - 60)), float(high(r, c)), delta=.03)
         self.assertFalse(rows[:600].any())
+
+    def test_no_sky_shows_below_the_skyline_behind_a_bush(self):
+        h, w = 1024, 2048
+        y, x = np.mgrid[:h, :w].astype(np.float32)
+        leaves = cv2.GaussianBlur(np.random.default_rng(5).normal(size=(h, w)).astype(np.float32), (0, 0), 3)
+        land = pm.row(1, h)                                               # hills a degree high all around, a bush of four degrees before them
+        bush = ((x - 950) / 60) ** 2 + ((y - land - 8) / 34) ** 2 + .35 * leaves / leaves.std() < 1
+        bush = cv2.morphologyEx(bush.astype(np.uint8), cv2.MORPH_OPEN, np.ones((3, 3), np.uint8)) > 0
+        air = (y < land) & ~bush
+        far = np.maximum(np.full((h, w), 1 / 250, np.float32), np.maximum(-np.tan(pm.elevation(h)), 0)[:, None] / 1.6).astype(np.float32)
+        aside = pm._layer(bush, np.where(bush, 1 / 12, 0).astype(np.float32), np.zeros((h, w), np.float32), far, air)["aside"]
+        behind = bush & (y > land + 2)
+        self.assertGreater(behind.sum(), 2000)
+        r, c = np.clip(y + aside[..., 1], 0, h - 1).astype(int), (x + aside[..., 0]).astype(int) % w
+        self.assertFalse((air | bush)[r, c][behind].any())                # there the land goes on, neither sky nor the bush itself
 
     def test_nothing_is_looked_up_between_two_sides(self):
         import photoview

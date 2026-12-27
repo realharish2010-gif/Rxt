@@ -234,6 +234,23 @@ class LockAndFetch(unittest.TestCase):
             self.info["data"] = data
             self.assertEqual((ready_places.fetch("any", "cave") / "place.blend").stat().st_size, size)
 
+    def test_two_places_can_be_stored_at_the_same_moment(self):
+        here, real, other = self.tmp / "repo", ready_places._git, []
+        (here / "reel_styles" / "any" / "places" / "cave").mkdir(parents=True)
+        (here / "reel_styles" / "any" / "places" / "cave" / "place.json").write_text('{\n "data": {}\n}\n')
+        for a in (["init", "-q"], ["config", "user.name", "Someone"], ["config", "user.email", "s@example.com"],
+                  ["remote", "add", "origin", "https://github.com/me/reels.git"]):
+            subprocess.run(["git", "-C", str(here), *a], check=True, capture_output=True)
+
+        def git(folder, *a, **kw):
+            if "push" in a and not other:                                 # another machine is a moment faster
+                other.append(self.git("commit-tree", "HEAD^{tree}", "-m", "another place"))
+                self.git("update-ref", "refs/heads/places-data", other[0])
+            return real(folder, *a, **kw)
+        with mock.patch.object(ready_places, "ROOT", here), mock.patch.object(ready_places, "STYLES", here / "reel_styles"), mock.patch.object(ready_places, "_git", git):
+            mine = ready_places.publish("any", "cave", self.data, "cave-2.bin")
+        self.assertEqual(self.git("log", "--format=%H", "places-data").split(), [mine["commit"], other[0]])
+
 
 class TheMachines(unittest.TestCase):
     def test_the_key_never_meets_scene_code(self):

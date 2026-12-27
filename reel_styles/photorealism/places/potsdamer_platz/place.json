@@ -1,7 +1,8 @@
 {
  "title": "Potsdamer Platz, Berlin",
  "about": "grey autumn day, soft light, quiet",
- "kind": "Streets & Town",
+ "type": "street",
+ "dark": false,
  "made": "2026-12-25",
  "source": {
   "photo": "potsdamer_platz",
