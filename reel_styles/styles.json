@@ -12,20 +12,54 @@
     "retro-tv"
   ],
   "genre_styles": {
-    "desi-family-drama": "cinematic-real",
-    "relatable-skit": "inked-cutout",
-    "money-mystery": "coin-noir",
-    "plot-twist": "cinematic-real",
+    "desi-family-drama": [
+      "cinematic-real",
+      "inked-cutout"
+    ],
+    "relatable-skit": [
+      "inked-cutout",
+      "cinematic-real"
+    ],
+    "money-mystery": [
+      "coin-noir",
+      "cinematic-real"
+    ],
+    "plot-twist": [
+      "cinematic-real",
+      "coin-noir"
+    ],
     "scam-exposed": "coin-noir",
-    "trailer-parody": "retro-tv",
+    "trailer-parody": [
+      "retro-tv",
+      "cinematic-real",
+      "coin-noir"
+    ],
     "hot-take": "cinematic-real",
-    "red-flag-green-flag": "retro-tv",
-    "roast-my-spending": "inked-cutout",
-    "survive-the-month": "inked-cutout",
+    "red-flag-green-flag": [
+      "retro-tv",
+      "inked-cutout"
+    ],
+    "roast-my-spending": [
+      "inked-cutout",
+      "retro-tv"
+    ],
+    "survive-the-month": [
+      "inked-cutout",
+      "coin-city"
+    ],
     "big-number": "coin-city",
-    "time-traveller": "inked-cutout",
-    "who-wins": "cinematic-real",
-    "rich-for-a-night": "coin-city",
+    "time-traveller": [
+      "inked-cutout",
+      "retro-tv"
+    ],
+    "who-wins": [
+      "cinematic-real",
+      "retro-tv"
+    ],
+    "rich-for-a-night": [
+      "coin-city",
+      "photorealism"
+    ],
     "viral-trend": "adaptive-cinematic"
   },
   "looks": {}
