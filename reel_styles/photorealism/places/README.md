@@ -12,6 +12,8 @@ places of finance...: `TYPES` in `photo_places.py`), and about every fourth plac
 why most of them are no place to film in. How that works: `photo_places.py` (picks, films, judges, saves), `photo_measure.py` (how far
 away everything is) and `../scripts/photoplace.py` (filming there). It is the workflow "New place"; run it by hand with photos' ids from
 polyhaven.com/hdris (commas between them) to get those very places, and `python photo_places.py remove <place>` takes one out again.
+As long as a type of place has none yet, it adds three a night. Rooms full of furniture get tight spots (free radius .4 in `MENU.md`),
+where the camera hardly moves.
 
 A place is a folder here:
 
