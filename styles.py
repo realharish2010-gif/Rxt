@@ -17,11 +17,13 @@ Helper skills live in reel_helpers/<id>/SKILL.md, with a `scope` in the front ma
 storytelling, the money-claims rules, the brand, Blender know-how.
 
 reel_styles/styles.json holds the default style ({"default": "<id>"}) and Rotate ("rotate": true,
-"rotation": [ids]) and optional styles per genre ("genre_styles": {genre id: style id}); the
+"rotation": [ids]) and optional styles per genre ("genre_styles": {genre id: style id, or a
+list of style ids that the genre shuffles between}); the
 dashboard's Styles page sets them. A Reel's style: New post (STYLE) wins, then the slot plan's style,
 then the style set for the Reel's genre (if any), then the next style in the rotation if Rotate is
 on, else the default. A genre's own style doesn't move the rotation along, and that style still
-takes its turn in the rotation for every other genre (Harish, 2026-12-07).
+takes its turn in the rotation for every other genre (Harish, 2026-12-07). A genre with several styles
+shuffles: a random one of them each time, never one it used just before (Harish, 2026-12-27).
 
 A style can come in two looks (Harish, 2026-12-22: "decide if we want realism or cartoonized"). The
 second look is a folder of its own whose front matter says `look_of: <style id>` and `look: Cartoonised`
@@ -32,6 +34,7 @@ style and follow that switch. New post and Slots name one exact look.
 import json
 import os
 import pathlib
+import random
 import re
 
 ROOT = pathlib.Path(__file__).parent
@@ -192,23 +195,49 @@ EXPLICIT = ("chosen on New post", "the slot plan")
 
 
 def genre_styles(all_=None):
-    """{genre id: style id} for genres that have their own style (styles that still exist only), in the
-    look that is switched on."""
+    """{genre id: [style ids]} for genres that have their own styles (styles that still exist only), in
+    the look that is switched on. styles.json holds one id, or a list when the genre shuffles."""
     all_ = all_ if all_ is not None else load()
     m = settings().get("genre_styles") or {}
-    return {str(g): in_use(s, all_) for g, s in m.items() if s in all_} if isinstance(m, dict) else {}
+    out = {}
+    for g, v in m.items() if isinstance(m, dict) else ():
+        ids = [in_use(s, all_) for s in (v if isinstance(v, list) else [v]) if isinstance(s, str) and s in all_]
+        if ids:
+            out[str(g)] = list(dict.fromkeys(ids))
+    return out
+
+
+def shuffle(ids, genre_id, all_=None):
+    """One of a genre's styles at random, leaving out the ones its latest Reels had (half of them, so two
+    styles take turns and a longer list stays both mixed and even)."""
+    if len(ids) < 2:
+        return ids[0]
+    all_ = all_ if all_ is not None else load()
+    try:
+        hist = json.loads((ROOT / "history.json").read_text())
+    except Exception:
+        hist = []
+    by_base = {base_id(i, all_): i for i in ids}
+    recent = []
+    for h in reversed(hist):
+        b = base_id(h.get("reel_visual_style"), all_) if h.get("reel_genre") == genre_id else None
+        if b in by_base and b not in recent:
+            recent.append(b)
+    resting = recent[:len(by_base) // 2]
+    return random.choice([i for b, i in by_base.items() if b not in resting])
 
 
 def for_genre(style, reason, genre_id):
-    """(style, reason, by_genre). The Reel's genre has its own style (optional, Styles page): it
-    replaces a rotated or default pick. A style picked on New post or for the slot still wins."""
+    """(style, reason, by_genre). The Reel's genre has its own style, or several it shuffles between
+    (optional, Styles page): it replaces a rotated or default pick. A style picked on New post or for the slot still wins."""
     if not genre_id or str(reason).startswith(EXPLICIT):
         return style, reason, False
     all_ = load()
-    sid = genre_styles(all_).get(genre_id)
-    if not sid:
+    ids = genre_styles(all_).get(genre_id)
+    if not ids:
         return style, reason, False
-    return all_[sid], "the style set for this genre", True
+    why = "the style set for this genre" if len(ids) == 1 else f"shuffled from this genre's {len(ids)} styles"
+    return all_[shuffle(ids, genre_id, all_)], why, True
 
 
 def rotation(all_=None):

@@ -31,7 +31,7 @@ class Adaptive(unittest.TestCase):
         self.skill = (DIR / "SKILL.md").read_text()
 
     def test_it_can_be_the_viral_genres_style(self):
-        mock.patch.object(styles, "genre_styles", lambda all_=None: {viral.ID: "adaptive-cinematic"}).start()     # the live link is Harish's to change on the dashboard
+        mock.patch.object(styles, "genre_styles", lambda all_=None: {viral.ID: ["adaptive-cinematic"]}).start()     # the live link is Harish's to change on the dashboard
         self.addCleanup(mock.patch.stopall)
         s, why, by_genre = styles.for_genre(styles.load()["cinematic-real"], "the default style", viral.ID)
         self.assertEqual((s["id"], s["engine"], by_genre), ("adaptive-cinematic", "blender", True))
