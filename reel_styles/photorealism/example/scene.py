@@ -36,7 +36,7 @@ with D.place("avenue", "times_square/above") as at:
     b3.finish(FRAMES)
 
 with D.place("trail", "mountains/trail_morning") as at:
-    b4 = at.buddy(right=1.5, away=-0.2, turn=40)
+    b4 = at.buddy(right=1.5, away=-0.2, turn=-40)
     at.walk(b4, F(5.6), F(8.2), right=-0.3, away=0.2)
     b4.pose(F(5.6), F(8.2), walk=1.0)
     b4.pose(F(8.2), FRAMES, bob=0.8)

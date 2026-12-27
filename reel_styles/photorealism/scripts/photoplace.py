@@ -32,6 +32,8 @@ from photoview import View
 HERE = pathlib.Path(__file__).resolve().parent
 BARE = 14.0                                  # metres of plain ground around the tripod that catch shadows
 SOFT = 1.3                                   # under a grey sky or lamps a true shadow is so faint that feet seem to hover: deepened
+DEEP, PALE = 1.1, .6                         # in the sun: a high one's shadow, and a low one's. Low light catches the grains of a road, not its flat,
+#                                              so there a true shadow is paler and less blue than on a smooth plane (measured on goegap_road's own shadows)
 SOLE = -0.012                                # soles press into real ground: standing exactly on it they seem to float
 
 
@@ -117,6 +119,16 @@ class World(places.World):
         o.rotation_euler = Vector((math.sin(az) * math.cos(el), math.cos(az) * math.cos(el), math.sin(el))).to_track_quat("Z", "Y").to_euler()
         self.coll.objects.link(o)
 
+    def _depth(self):
+        """How dark shadows are against those on the plain ground (a power)."""
+        s = self.photo.get("sun")
+        if not s:
+            return SOFT
+        whole = self.photo["lit"][0] * math.pi / max(self.photo["ground"][0], 1e-4)              # all light on the ground, in red: the sky has little of it
+        share = s["strength"] * s["colour"][0] * math.sin(math.radians(s["el"])) / max(whole, 1e-6)
+        low, strong = min(max((25 - s["el"]) / 19, 0), 1), min(max((share - .3) / .4, 0), 1)
+        return DEEP - (DEEP - PALE) * low * strong
+
     def _touch(self, cam, z, front, wide=.022, dark=.42):
         """The thin dark line where a sole meets the ground: finer than the light samples of a frame can tell."""
         H, W = z.shape
@@ -158,7 +170,7 @@ class World(places.World):
         blur = lambda x: cv2.GaussianBlur(x.astype(np.float32), (0, 0), 2.2 * scale + .4)
         count = blur(bare)[..., None]
         drawn = np.where(bare, near / plain, np.where(count > .01, blur(np.where(bare, near / plain, 0)) / np.maximum(count, .01), np.where(only, near / plain, 1)))
-        shade = np.where(drawn < 1, np.maximum(drawn, 0) ** (1.1 if self.photo.get("sun") else SOFT), drawn)
+        shade = np.where(drawn < 1, np.maximum(drawn, 0) ** self._depth(), drawn)
         shade = 1 + (shade - 1) * self._lies(cam, H, W)
         shade = shade * self._touch(cam, q["z"], gone[..., 0] < .5)
         zb, B = self.view.shot(cam, H, W, 2 if scale == 1 else 1)

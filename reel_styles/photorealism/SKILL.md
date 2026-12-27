@@ -64,7 +64,7 @@ For all of them:
 
 ## Characters and things
 - `at.buddy(right=0, away=0, turn=0, **options)`: metres to the right of the mark and further away, as the lens sees it; `turn` in degrees away from the lens. Options and moods as in every style: `metal="silver"` for a rival, `hat="beanie"`, `shades=True`, `coin=True`; `b.mood(name, frame)`, `b.pose(...)`, `b.hop`, `b.drop_in(frame)`, `b.shades_on(frame)`. The buddy is 1.55 m tall, like a person. Give it the same arguments in every place, so it is one character.
-- Walking: `at.walk(b, f0, f1, right, away)` keeps its feet on the ground, with `b.pose(f0, f1, walk=1)` for the legs. Each spot has a free radius (the table); beyond it there are people, kerbs or plants, and the check says so.
+- Walking: `at.walk(b, f0, f1, right, away)` keeps its feet on the ground and turns the buddy to where it walks, with `b.pose(f0, f1, walk=1)` for the legs. Each spot has a free radius (the table); beyond it there are people, kerbs or plants, and the check says so.
 - Two characters: 1.5 to 2 m apart, never both on the mark.
 - Things the story needs: scanned props from the set library (`import setlib as L; L.prop("wooden_crate_01", at.at(0.9, 0.3))`, then turn them with `rz=at.facing(20)`). `at.at(right, away, up)` is a point on that ground. One or two things a place, true to size. No boxes, coin towers or signs made of plain shapes: they would look like toys here. A thing that has to be hand-made uses the coin's materials (`buddy._rim_mat(False)` is the gold).
 
