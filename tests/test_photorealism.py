@@ -1,5 +1,7 @@
 """The Photorealism style and its ready-made places (Harish, 2026-12-25). No Blender and no network needed."""
+import importlib.util
 import json
+import math
 import os
 import pathlib
 import re
@@ -7,6 +9,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import types
 import unittest
 from unittest import mock
 
@@ -65,8 +68,8 @@ class TheStyle(unittest.TestCase):
 class ThePlaces(unittest.TestCase):
     def test_every_place_is_complete(self):
         places = ready_places.catalog(STYLE)
-        self.assertEqual(sorted(places), ["mountains", "times_square"])
-        table = (DIR / "SKILL.md").read_text()
+        self.assertEqual(sorted(k for k, p in places.items() if "photo" not in p), ["mountains", "times_square"])
+        table = (DIR / "SKILL.md").read_text() + (DIR / "places" / "MENU.md").read_text()          # built by hand; made from photos
         for pid, p in places.items():
             d = p["data"]
             self.assertRegex(d["sha256"], r"^[0-9a-f]{64}$")
@@ -105,6 +108,49 @@ class ThePlaces(unittest.TestCase):
 
 
 @unittest.skipUnless(shutil.which("openssl") and shutil.which("git"), "openssl and git are needed")
+class TheScripts(unittest.TestCase):
+    """Two rules of the scripts that run inside Blender, tried with Blender left out."""
+
+    def load(self, name):
+        out = {m: mock.MagicMock() for m in ("bpy", "mathutils", "cv2", "develop", "kit", "buddy", "backdrop", "photoview")}
+        out["film"] = types.SimpleNamespace(Place=object, Director=object, _fcurves=lambda action: ())
+        if name != "places":
+            out["places"] = types.SimpleNamespace(World=object)
+        spec = importlib.util.spec_from_file_location(f"photorealism_{name}", DIR / "scripts" / f"{name}.py")
+        module = importlib.util.module_from_spec(spec)
+        with mock.patch.dict(sys.modules, out):
+            spec.loader.exec_module(module)
+        return module
+
+    def test_the_buddy_looks_where_it_walks(self):
+        places = self.load("places")
+
+        def turns(turn, right, away, az=40):
+            spot = places.Spot.__new__(places.Spot)
+            spot.spot = {"az": az}
+            g = types.SimpleNamespace(animation_data=None, rotation_euler=types.SimpleNamespace(z=spot.facing(turn)))
+            places.kit.key.reset_mock()
+            spot._heads(types.SimpleNamespace(g=g), 100, 160, types.SimpleNamespace(x=right, y=away))
+            return [round(math.degrees(call.args[3][2]) + az) for call in places.kit.key.call_args_list]
+        self.assertEqual(turns(0, -1.3, 0), [0, -35, -35, 0])         # to the left: it turns there, and to the lens again
+        self.assertEqual(turns(40, -1.3, 0), [40, -40, -40, 40])      # placed the wrong way round
+        self.assertEqual(turns(40, 1.3, .2), [])                      # it looks there already
+        self.assertEqual(turns(0, .2, 1.5), [])                       # straight away from the lens
+
+    def test_a_low_sun_draws_a_paler_shadow(self):
+        photoplace = self.load("photoplace")
+
+        def depth(**photo):
+            w = photoplace.World.__new__(photoplace.World)
+            w.photo = photo
+            return w._depth()
+        low = depth(lit=[.071, .065, .055], ground=[.132, .14, .124], sun={"el": 6.2, "strength": 11.0, "colour": [1, .59, .22]})
+        high = depth(lit=[.249, .179, .112], ground=[.096, .085, .056], sun={"el": 32.7, "strength": 13.3, "colour": [1, .76, .66]})
+        self.assertAlmostEqual(low, photoplace.PALE, delta=.02)
+        self.assertEqual(high, photoplace.DEEP)
+        self.assertEqual(depth(lit=[.1, .1, .1], ground=[.2, .2, .2], sun=None), photoplace.SOFT)
+
+
 class LockAndFetch(unittest.TestCase):
     """Locks a place, puts its parts into a commit of a stand-in for GitHub and fetches it from there."""
 

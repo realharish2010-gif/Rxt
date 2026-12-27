@@ -7,10 +7,16 @@ Only the Photorealism style has these (Harish, 2026-12-25). Every other style bu
 | `times_square` | crossing, west, shops, corner, island, above | about 480 MB |
 | `mountains` | trail, meadow, firs, each also `_morning` | about 470 MB |
 
+Every night the machine adds one made from a real 360-degree photo; `MENU.md` lists them, `nights.json` says which photos were tried and
+why most of them are no place to film in. How that works: `photo_places.py` (picks, films, judges, saves), `photo_measure.py` (how far
+away everything is) and `../scripts/photoplace.py` (filming there). It is the workflow "New place"; run it by hand with a photo's id from
+polyhaven.com/hdris to get that very place, and `python photo_places.py remove <place>` takes one out again.
+
 A place is a folder here:
 
 - `place.json`: what it is (`title`, `about`), its `spots`, its light and look, and `data`, the locked file with the 3D
   models and pictures.
+- `spots.jpg` (places from photos): the buddy at every spot.
 - `world.py` (optional): a `World(places.World)` with what this place needs beyond the basics: people, steam, a far view.
 - small files it needs for planning (`mountains/ground.json`: the height of the trail).
 
@@ -19,7 +25,7 @@ archive, locked with the `MUSIC_KEY` secret (the same one that locks the music) 
 branch `places-data`. `place.json` names that commit. `ready_places.py` in the repo root fetches and unlocks it on the machines that
 need it, and only for a Reel that uses the place. Every other run of the bot never loads that branch. Never merge it into main.
 
-## Adding a place
+## Building a place by hand
 
 1. Build it in Blender, in metres, z up, looking along +Y. One collection per part, named with a prefix (`ts_city`, `ts_cars`,
    ...), the sky as a World, at most 2048-pixel pictures, everything packed into `place.blend` (compressed). Aim for under
@@ -39,6 +45,8 @@ need it, and only for a Reel that uses the place. Every other run of the bot nev
 
 ## Where the places come from
 
+- Places from photos: the photos are Poly Haven's (CC0, free for any use); `source` in `place.json` names the photo and who took it. Two small
+  networks measure distances in them (Depth Anything V2 small, Apache-2.0; Metric3D ViT-small, BSD-2-Clause). No AI paints anything.
 - Times Square: the shapes, heights and positions of the buildings are New York City's open 3D building model (NYC DoITT);
   street furniture, cars and people are free models (Poly Haven, BlenderKit, MakeHuman). All adverts, shops and number plates
   are invented.

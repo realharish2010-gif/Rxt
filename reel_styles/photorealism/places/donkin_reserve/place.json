@@ -1,0 +1,63 @@
+{
+ "title": "City square at night with a mosaic floor",
+ "about": "night, wet ground, bright street lamps, dark clouds",
+ "kind": "Parks & Gardens",
+ "made": "2026-12-25",
+ "source": {
+  "photo": "donkin_reserve",
+  "from": "Poly Haven (CC0)",
+  "page": "https://polyhaven.com/a/donkin_reserve",
+  "by": ["Jenelle van Heerden"]
+ },
+ "photo": {
+  "eye": 1.511,
+  "near": 1.48095,
+  "ground": [0.373, 0.3222, 0.2159],
+  "lit": [0.07639, 0.06746, 0.04284],
+  "when": "night",
+  "sun": {
+   "az": 31.86,
+   "el": 14.46,
+   "angle": 0.53,
+   "strength": 1.0069,
+   "colour": [0.7337, 0.7613, 1.0]
+  }
+ },
+ "data": {"commit": "688bbbd0707e3e5b704fd494a7cea57e28875a2e", "file": "donkin_reserve-2.bin", "sha256": "f0562e7afe035581366b3d12710993f009e6b4b46940d0f4777f8be9a3ec4a60", "bytes": 35153952},
+ "samples": [8, 8],
+ "work": 0.3,
+ "transparent": true,
+ "own_glare": 0.3,
+ "behind": [
+  [-5, 12, 5.2, 6, 5, 1, 0.92, 0.8, 0.5],
+  [7.5, 11, 4.2, 4, 6, 1, 0.8, 0.64, 0.4],
+  [0, 14, 1.6, 26, 1.0, 1, 0.88, 0.7, 0.4],
+  [0, 15, 6.0, 28, 12, 1, 0.85, 0.65, 0.1]
+ ],
+ "cycles": {
+  "max_bounces": 6,
+  "diffuse_bounces": 3,
+  "glossy_bounces": 3,
+  "transmission_bounces": 4,
+  "transparent_max_bounces": 8,
+  "volume_bounces": 0,
+  "use_light_tree": false,
+  "sample_clamp_indirect": 6.0,
+  "sample_clamp_direct": 0.0,
+  "blur_glossy": 0.4,
+  "caustics_reflective": false,
+  "caustics_refractive": false
+ },
+ "look": {
+  "keep": 0.2,
+  "bloom": 0.03,
+  "vignette": 0.16,
+  "grain": 0.0075,
+  "scale": 0.555,
+  "ev": 0.74
+ },
+ "spots": {
+  "school": {"about": "lit-up old school with a tower", "mark": [2.511, 1.45], "az": 60, "view": [42, 78], "cam": [[-0.75, -1.9, 0.3], [0.75, 2.0, 2.1]], "room": 1.3, "gold": [1.34, 1.39, 1.18]},
+  "lawn": {"about": "street lamps over a green lawn", "mark": [0.751, 2.801], "az": 15, "view": [-3, 33], "cam": [[-0.75, -1.9, 0.3], [0.75, 2.0, 2.1]], "room": 0.7, "gold": [1.26, 1.29, 1.1]}
+ }
+}

@@ -116,18 +116,23 @@ def _git(folder, *args, **kw):
     return subprocess.run(["git", "-C", str(folder), *args], check=True, capture_output=True, **kw).stdout
 
 
+def _auth():
+    """git options that let a GitHub machine into the repo with its token."""
+    token = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN")
+    if not token or not os.environ.get("GITHUB_ACTIONS"):
+        return []
+    return ["-c", "http.extraheader=Authorization: Basic " + base64.b64encode(f"x-access-token:{token}".encode()).decode()]
+
+
 def _download(data, folder, tries=4):
     """Brings the one commit that holds a locked place into `folder` (a bare repo). Returns a function that yields its bytes."""
     repo = os.environ.get("GITHUB_REPOSITORY") or "realharish2010-gif/rxt"
     if not re.fullmatch(r"[0-9a-f]{40}", data["commit"]):
         raise RuntimeError("place.json names no commit")
     _git(folder, "init", "-q", "--bare")
-    token, auth = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN"), []
-    if token and os.environ.get("GITHUB_ACTIONS"):       # only needed if the repo ever becomes private
-        auth = ["-c", "http.extraheader=Authorization: Basic " + base64.b64encode(f"x-access-token:{token}".encode()).decode()]
     for n in range(tries):
         try:
-            _git(folder, *auth, "fetch", "-q", "--depth", "1", f"https://github.com/{repo}.git", data["commit"], timeout=900)
+            _git(folder, *_auth(), "fetch", "-q", "--depth", "1", f"https://github.com/{repo}.git", data["commit"], timeout=900)
             break
         except (subprocess.CalledProcessError, subprocess.TimeoutExpired) as e:
             if n == tries - 1:
@@ -302,9 +307,9 @@ def publish(style, pid, folder, name, branch=BRANCH):
         data = pack(style, pid, folder, name, t / "parts")
         _git(t, "init", "-q", "--bare", "git")
         repo, tree = t / "git", ""
-        tip = _git(repo, "ls-remote", remote, f"refs/heads/{branch}").decode().split()[:1]
+        tip = _git(repo, *_auth(), "ls-remote", remote, f"refs/heads/{branch}").decode().split()[:1]
         if tip:
-            _git(repo, "fetch", "-q", "--depth", "1", "--filter=blob:none", remote, tip[0])
+            _git(repo, *_auth(), "fetch", "-q", "--depth", "1", "--filter=blob:none", remote, tip[0])
         for f in sorted((t / "parts").iterdir()):
             tree += f"100644 blob {_git(repo, 'hash-object', '-w', '--', str(f)).decode().strip()}\t{f.name}\n"
             f.unlink()
@@ -312,7 +317,7 @@ def publish(style, pid, folder, name, branch=BRANCH):
         parent = [x for p in tip for x in ("-p", p)]
         data["commit"] = _git(repo, "-c", f"user.name={who[0]}", "-c", f"user.email={who[1]}", "commit-tree", tree, *parent,
                               "-m", f"{style}: {name}").decode().strip()
-        _git(repo, "push", "-q", remote, f"{data['commit']}:refs/heads/{branch}")
+        _git(repo, *_auth(), "push", "-q", remote, f"{data['commit']}:refs/heads/{branch}")
     f = STYLES / style / "places" / pid / "place.json"
     text, n = re.subn(r'"data": \{[^{}]*\}', lambda m: '"data": ' + json.dumps(data), f.read_text(), count=1)
     if n:

@@ -27,6 +27,7 @@ from mathutils import Quaternion, Vector
 
 import develop as dev
 import film
+import kit
 from buddy import GOLD, Buddy
 
 HERE = pathlib.Path(__file__).resolve().parent.parent / "places"
@@ -43,6 +44,9 @@ def world(wid):
     if not (d / "place.json").exists():
         raise SystemExit(f"no ready-made place {wid!r}: there are {', '.join(catalog())}")
     if not (d / "world.py").exists():
+        if "photo" in json.loads((d / "place.json").read_text()):
+            import photoplace                 # made by the machine from a 360-degree photo (photo_places.py)
+            return photoplace.World(wid)
         return World(wid)
     spec = importlib.util.spec_from_file_location("place_" + wid, d / "world.py")
     m = importlib.util.module_from_spec(spec)
@@ -59,6 +63,16 @@ def bearing(v):
 def turned(az, near):
     """The same bearing written close to `near` (350 and -10 are one direction)."""
     return near + (az - near + 180) % 360 - 180
+
+
+def _out(v, turn):
+    c, s = math.cos(turn), math.sin(turn)
+    return Vector((v[0] * c + v[1] * s, v[1] * c - v[0] * s, v[2] if len(v) > 2 else 0.0))
+
+
+def _into(v, turn):
+    c, s = math.cos(turn), math.sin(turn)
+    return Vector((v[0] * c - v[1] * s, v[0] * s + v[1] * c, v[2]))
 
 
 class World:
@@ -78,13 +92,15 @@ class World:
     # place.json are written in them.
     def out(self, v):
         """A point in the place's own axes -> Blender's world."""
-        c, s = math.cos(self.turn), math.sin(self.turn)
-        return Vector((v[0] * c + v[1] * s, v[1] * c - v[0] * s, v[2] if len(v) > 2 else 0.0))
+        return _out(v, self.turn)
 
     def into(self, v):
         """Blender's world -> the place's own axes."""
-        c, s = math.cos(self.turn), math.sin(self.turn)
-        return Vector((v[0] * c - v[1] * s, v[0] * s + v[1] * c, v[2]))
+        return _into(v, self.turn)
+
+    def box_turn(self, spot):
+        """The bearing (radians) along which a spot's camera box ("cam") lies."""
+        return self.turn
 
     # ------------------------------------------------------------- loading
     def load(self, S):
@@ -187,8 +203,16 @@ class Spot(film.Place):
             raise SystemExit(f"{w.id} has no spot {spot!r}: {', '.join(w.spots)}")
         self.spot, self.world3d, self.ev = w.spots[spot], w, ev + w.spots[spot].get("ev", 0.0)
         self.mark = w.out(self.spot["mark"])
+        self.turn = w.box_turn(self.spot)
         super().__init__(D, name, 0.0, self.spot["cam"])
         self.actors = []
+
+    def out(self, v):
+        """A point in the axes of the spot's camera box -> Blender's world."""
+        return _out(v, self.turn)
+
+    def into(self, v):
+        return _into(v, self.turn)
 
     def __exit__(self, *exc):
         super().__exit__(*exc)
@@ -275,8 +299,10 @@ class Spot(film.Place):
         return b
 
     def walk(self, b, f0, f1, right, away):
-        """Walks a buddy to a point given like at(), feet on the ground all the way (pose it with walk=1 yourself)."""
+        """Walks a buddy to a point given like at(), feet on the ground all the way (pose it with walk=1 yourself).
+        Going sideways it turns to where it goes, its face still to the lens, and back again when it is there."""
         a, e = b.g.location.copy(), self.at(right, away)
+        self._heads(b, f0, f1, _into(e - a, math.radians(self.spot["az"])))
         b.walk_to(f0, f1, (e.x, e.y))
         for fc in film._fcurves(b.g.animation_data.action):
             if fc.data_path == "location" and fc.array_index == 2:
@@ -287,6 +313,21 @@ class Spot(film.Place):
                         kp.co.y = self.height(a.x + (e.x - a.x) * u, a.y + (e.y - a.y) * u)
                 fc.update()
         b.g.location.z = e.z
+
+    def _heads(self, b, f0, f1, way, least=35, most=60):
+        """Turns the buddy the way it walks (`way`: to the right, away from the lens). Without it, it would slide along sideways."""
+        if abs(way.x) < .5 * abs(way.y) or abs(way.x) < .15:
+            return                                              # to the lens or away from it: as it was placed
+        z = lambda f: next((c.evaluate(f) for c in (film._fcurves(b.g.animation_data.action) if b.g.animation_data and b.g.animation_data.action else ())
+                            if c.data_path == "rotation_euler" and c.array_index == 2), b.g.rotation_euler.z)
+        was = z(f0)
+        turn = (math.degrees(was - self.facing()) + 180) % 360 - 180          # degrees away from the lens, to its right
+        side = math.copysign(1, way.x)
+        if least <= turn * side <= 110:
+            return                                              # it looks that way already
+        now = was + math.radians(side * min(max(abs(turn), least), most) - turn)
+        for f, rz in ((f0 - 5, was), (f0 + 3, now), (f1 - 3, now), (f1 + 6, was)):
+            kit.key(b.g, "rotation_euler", f, (0, 0, rz))
 
 
 class Director(film.Director):
@@ -351,8 +392,8 @@ class Director(film.Director):
             w.show(w is now)
 
     def _clamp(self, sh, v):
-        w = self.places[sh.place].world3d
-        return w.out(super()._clamp(sh, w.into(v)))
+        p = self.places[sh.place]
+        return p.out(super()._clamp(sh, p.into(v)))
 
     def _frame_pose(self, sh, i, f):
         """Keeps the lens axis inside the angles the place holds up in: the camera swings round its subject instead."""
@@ -395,16 +436,20 @@ class Director(film.Director):
         self.set_report = []
         for i, sh in enumerate(self.shots):
             p = self.places[sh.place]
-            beyond, outside, seen = 0.0, False, []
+            beyond, outside, seen, gone = 0.0, False, [], []
             a, b = p.spot["cam"]
             for f in range(sh.f0, sh.f1 + 1, 5):
+                who = self._point(sh.subject, f)
                 self.S.frame_set(f)
                 M = self.cams[i].matrix_world
+                if who is not None:
+                    v = M.inverted() @ who
+                    gone.append(v.z >= 0 or abs(v.x / v.z) * self.cams[i].data.lens / 20.25 > .3)      # .5 is the edge of the picture (upright: 20.25 mm wide)
                 lo, hi = p.view(self.cams[i].data.lens)
                 az = turned(bearing(-M.col[2].xyz), (lo + hi) / 2)
                 seen.append(az)
                 beyond = max(beyond, lo - az, az - hi)
-                v = p.world3d.into(M.translation)
+                v = p.into(M.translation)
                 outside |= any(v[k] < a[k] - .3 or v[k] > b[k] + .3 for k in range(3))
             held = getattr(sh, "held", 0.0)
             if held > 9:
@@ -413,6 +458,9 @@ class Director(film.Director):
             if beyond > 1:
                 problems.append(f"the shot at {sh.t0}s looks {beyond:.0f} degrees past what {sh.place!r} is built for "
                                 f"(bearings {min(seen):.0f} to {max(seen):.0f}): change yaw=, use a longer lens or a smaller move")
+            if sum(gone) > len(gone) / 3:
+                problems.append(f"the subject of the shot at {sh.t0}s is at the edge of the picture or outside it for {sum(gone) / len(gone):.0%} of the shot: "
+                                f"follow it (a track move), let it walk less far, or change yaw=")
             if outside:
                 problems.append(f"the camera of the shot at {sh.t0}s leaves the part of {sh.place!r} that is built for it")
         for name, p in self.places.items():

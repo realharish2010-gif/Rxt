@@ -471,7 +471,7 @@ def brief(chosen, history, remake=None, outdir=None):
     places = recent_sets(looks, skip=outdir)
     if places:
         import ready_places
-        rule = ("choose other spots than the first 2 wherever the story allows" if ready_places.catalog(s["id"])
+        rule = ("film in other places wherever the story allows" if ready_places.catalog(s["id"])
                 else "never repeat the first 3")
         text += (f"\nPlaces used by the latest Reels in this style, newest first ({rule}; "
                  "put a one-line description of yours in meta.json as \"set\"): " + " | ".join(places))
