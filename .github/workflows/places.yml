@@ -42,7 +42,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install -q onnxruntime==1.29.0 -r reel_styles/photorealism/scripts/requirements.txt
+      - run: pip install -q requests onnxruntime==1.29.0 -r reel_styles/photorealism/scripts/requirements.txt
       - run: python tests/look_tmp.py "$PHOTO"
         env:
           PHOTO: ${{ matrix.photo }}
