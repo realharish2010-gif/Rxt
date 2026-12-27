@@ -1,6 +1,6 @@
 # Analytics intelligence
 
-Updated 2026-12-27T05:59:46+00:00 UTC. Posts with numbers: 35 Reels, 8 carousels/photos. Group results are correlations, shrunk toward typical; 'low' confidence can easily be chance.
+Updated 2026-12-27T07:05:22+00:00 UTC. Posts with numbers: 35 Reels, 8 carousels/photos. Group results are correlations, shrunk toward typical; 'low' confidence can easily be chance.
 
 ## People watch, but few follow
 
@@ -24,21 +24,21 @@ Updated 2026-12-27T05:59:46+00:00 UTC. Posts with numbers: 35 Reels, 8 carousels
 
 | Option | Posts | vs typical (shrunk) | 80% range | Confidence |
 |---|---|---|---|---|
-| viral-trend | 1 | 1.47x | 0.86-2.51x | low |
+| viral-trend | 1 | 1.47x | 0.86-2.52x | low |
 | who-wins | 2 | 1.24x | 0.77-2.01x | low |
 | big-number | 1 | 1.06x | 0.62-1.81x | low |
 | red-flag-green-flag | 3 | 1.02x | 0.66-1.59x | low |
 | time-traveller | 1 | 0.89x | 0.52-1.52x | low |
 | survive-the-month | 1 | 0.89x | 0.52-1.53x | low |
 | rich-for-a-night | 1 | 0.87x | 0.51-1.49x | low |
-| plot-twist | 2 | 0.86x | 0.53-1.39x | low |
+| plot-twist | 2 | 0.86x | 0.53-1.4x | low |
 | relatable-skit | 1 | 0.82x | 0.48-1.4x | low |
 
 ## Reels by visual style
 
 | Option | Posts | vs typical (shrunk) | 80% range | Confidence |
 |---|---|---|---|---|
-| adaptive-cinematic | 1 | 1.47x | 0.86-2.51x | low |
+| adaptive-cinematic | 1 | 1.47x | 0.86-2.52x | low |
 | cinematic-real | 4 | 1.05x | 0.7-1.58x | low |
 | retro-tv | 3 | 1.02x | 0.66-1.59x | low |
 | coin-city | 2 | 0.94x | 0.58-1.51x | low |
@@ -63,7 +63,7 @@ Updated 2026-12-27T05:59:46+00:00 UTC. Posts with numbers: 35 Reels, 8 carousels
 
 | Option | Posts | vs typical (shrunk) | 80% range | Confidence |
 |---|---|---|---|---|
-| relatable situation | 2 | 1.83x | 1.14-2.96x | low |
+| relatable situation | 2 | 1.83x | 1.14-2.97x | low |
 | question | 5 | 0.97x | 0.66-1.41x | low |
 | mystery or open loop | 2 | 0.85x | 0.53-1.38x | low |
 | story cold open | 4 | 0.76x | 0.5-1.13x | low |
@@ -120,12 +120,12 @@ Updated 2026-12-27T05:59:46+00:00 UTC. Posts with numbers: 35 Reels, 8 carousels
 
 | Option | Posts | vs typical (shrunk) | 80% range | Confidence |
 |---|---|---|---|---|
-| according-to-a-study-i-just-made-up | 1 | 1.47x | 0.86-2.51x | low |
+| according-to-a-study-i-just-made-up | 1 | 1.47x | 0.86-2.52x | low |
 | lalala-pipipi | 1 | 0.86x | 0.5-1.47x | low |
 
 ## Reels by kind of viral hook
 
 | Option | Posts | vs typical (shrunk) | 80% range | Confidence |
 |---|---|---|---|---|
-| sentence shape | 1 | 1.47x | 0.86-2.51x | low |
+| sentence shape | 1 | 1.47x | 0.86-2.52x | low |
 | visual | 1 | 0.86x | 0.5-1.47x | low |
