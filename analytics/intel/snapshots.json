@@ -3438,6 +3438,37 @@
       "reposts": "measured"
      },
      "status": "done"
+    },
+    "1d": {
+     "at": "2026-12-27T16:39:10+00:00",
+     "age_h": 25.0,
+     "metrics": {
+      "reach": 10,
+      "likes": 1,
+      "comments": 0,
+      "saved": 0,
+      "shares": 0,
+      "views": 28,
+      "total_interactions": 1,
+      "profile_visits": 1,
+      "profile_activity": 0,
+      "follows": 0,
+      "reposts": 0
+     },
+     "metric_status": {
+      "reach": "measured",
+      "likes": "measured",
+      "comments": "measured",
+      "saved": "measured",
+      "shares": "measured",
+      "views": "measured",
+      "total_interactions": "measured",
+      "profile_visits": "measured",
+      "profile_activity": "measured",
+      "follows": "measured",
+      "reposts": "measured"
+     },
+     "status": "done"
     }
    }
   },
@@ -3479,5 +3510,5 @@
    }
   }
  },
- "updated": "2026-12-27T15:27:41+00:00"
+ "updated": "2026-12-27T16:39:10+00:00"
 }

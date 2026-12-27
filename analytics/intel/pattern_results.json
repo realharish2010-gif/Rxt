@@ -1,16 +1,16 @@
 {
  "schema": 1,
- "secret-work-intercut-with-unaware-subject": {
-  "reels": 1,
-  "estimate": 1.29,
+ "open-on-an-unexplained-or-hidden-thing": {
+  "reels": 2,
+  "estimate": 1.23,
   "range80": [
-   0.75,
-   2.2
+   0.76,
+   1.98
   ],
   "confidence": "low",
   "verdict": "still testing"
  },
- "uncannily-specific-moment-viewers-recognise": {
+ "open-with-a-bold-claim": {
   "reels": 2,
   "estimate": 0.98,
   "range80": [
@@ -30,42 +30,12 @@
   "confidence": "low",
   "verdict": "still testing"
  },
- "open-on-an-unexplained-or-hidden-thing": {
-  "reels": 2,
-  "estimate": 1.23,
-  "range80": [
-   0.76,
-   1.98
-  ],
-  "confidence": "low",
-  "verdict": "still testing"
- },
- "two-ways-of-living-side-by-side": {
+ "secret-work-intercut-with-unaware-subject": {
   "reels": 1,
-  "estimate": 1.09,
+  "estimate": 1.29,
   "range80": [
-   0.64,
-   1.86
-  ],
-  "confidence": "low",
-  "verdict": "still testing"
- },
- "opening-line-speaks-straight-to-you": {
-  "reels": 5,
-  "estimate": 1.31,
-  "range80": [
-   0.89,
-   1.91
-  ],
-  "confidence": "low",
-  "verdict": "still testing"
- },
- "sudden-mishap-just-as-things-settle": {
-  "reels": 1,
-  "estimate": 0.99,
-  "range80": [
-   0.58,
-   1.69
+   0.75,
+   2.2
   ],
   "confidence": "low",
   "verdict": "still testing"
@@ -80,12 +50,12 @@
   "confidence": "low",
   "verdict": "still testing"
  },
- "open-with-a-bold-claim": {
-  "reels": 2,
-  "estimate": 0.98,
+ "sudden-mishap-just-as-things-settle": {
+  "reels": 1,
+  "estimate": 0.99,
   "range80": [
-   0.6,
-   1.58
+   0.58,
+   1.69
   ],
   "confidence": "low",
   "verdict": "still testing"
@@ -100,5 +70,35 @@
   "confidence": "low",
   "verdict": "still testing"
  },
- "updated": "2026-12-27T15:27:42+00:00"
+ "opening-line-speaks-straight-to-you": {
+  "reels": 5,
+  "estimate": 1.31,
+  "range80": [
+   0.89,
+   1.91
+  ],
+  "confidence": "low",
+  "verdict": "still testing"
+ },
+ "uncannily-specific-moment-viewers-recognise": {
+  "reels": 2,
+  "estimate": 0.98,
+  "range80": [
+   0.6,
+   1.58
+  ],
+  "confidence": "low",
+  "verdict": "still testing"
+ },
+ "two-ways-of-living-side-by-side": {
+  "reels": 1,
+  "estimate": 1.09,
+  "range80": [
+   0.64,
+   1.86
+  ],
+  "confidence": "low",
+  "verdict": "still testing"
+ },
+ "updated": "2026-12-27T16:39:10+00:00"
 }

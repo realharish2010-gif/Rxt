@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated_at": "2026-12-27T15:27:42+00:00",
+ "updated_at": "2026-12-27T16:39:10+00:00",
  "counts": {
   "reel": 35,
   "feed": 9
@@ -3450,18 +3450,19 @@
    "topic_cluster": "budgeting",
    "objective": "educate",
    "values": {
-    "1h": 3
+    "1h": 3,
+    "1d": 10
    },
-   "latest_checkpoint": "1h",
+   "latest_checkpoint": "1d",
    "latest": {
-    "reach": 3,
-    "likes": 0,
+    "reach": 10,
+    "likes": 1,
     "comments": 0,
     "saved": 0,
     "shares": 0,
-    "views": 10,
-    "total_interactions": 0,
-    "profile_visits": 0,
+    "views": 28,
+    "total_interactions": 1,
+    "profile_visits": 1,
     "profile_activity": 0,
     "follows": 0,
     "reposts": 0
@@ -3480,11 +3481,12 @@
     "reposts": "measured"
    },
    "derived": {
-    "engagement_rate": 0.0,
+    "engagement_rate": 0.1,
     "saves_per_1k_reach": 0.0,
     "shares_per_1k_reach": 0.0,
-    "visit_rate": 0.0,
-    "views_per_viewer": 3.33
+    "visit_rate": 0.1,
+    "visit_to_follow": 0.0,
+    "views_per_viewer": 2.8
    },
    "legacy": false,
    "lift": {},
@@ -4672,7 +4674,7 @@
    "id": "visits_to_follows",
    "name": "Profile visits turning into follows",
    "status": "not enough data",
-   "note": "Instagram gives profile visits per post only for carousels and photos; 4 so far, needs 20"
+   "note": "Instagram gives profile visits per post only for carousels and photos; 5 so far, needs 20"
   },
   {
    "id": "audience_fit",
@@ -4857,5 +4859,5 @@
    "audience demographics (under 100 followers)"
   ]
  },
- "updated": "2026-12-27T15:27:42+00:00"
+ "updated": "2026-12-27T16:39:10+00:00"
 }
