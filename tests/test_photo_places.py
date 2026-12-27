@@ -156,7 +156,7 @@ class Night(unittest.TestCase):
             self.assertIsNone(pp.night())                                 # the backup run tries as many again
             self.assertEqual(len(pp.nights()), 2 * pp.TRIES)
             self.assertIn("none made a good place", pp.needed())
-types = [n["type"] for n in pp.nights()]
+            types = [n["type"] for n in pp.nights()]
             self.assertLessEqual(max(map(types.count, types)), pp.EACH)   # after some bad photos of one type it is another one's turn
         self.assertEqual(len({n["photo"] for n in pp.nights()}), 2 * pp.TRIES)
 
