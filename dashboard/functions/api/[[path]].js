@@ -28,11 +28,13 @@ const VIDEO_EXT = ["mp4", "mov", "m4v"];
 const IMAGE_EXT = ["jpg", "jpeg", "png", "webp"];
 const MAX_UPLOAD = 98 * 1024 * 1024; // one file, base64 included; Cloudflare's free plan takes 100 MB per request
 
-// {genre id: style id} from styles.json, for styles that still exist (styles.py genre_styles)
+// {genre id: [style ids]} from styles.json, for styles that still exist (styles.py genre_styles). The file
+// holds one id, or a list when the genre shuffles between several.
 function genreStyles(sk) {
   const m = (sk.settings && sk.settings.genre_styles) || {};
   const ids = sk.styles.filter((x) => !x.lookOf).map((x) => x.id);
-  return Object.fromEntries(Object.entries(typeof m === "object" ? m : {}).filter(([, v]) => ids.includes(v)));
+  return Object.fromEntries(Object.entries(typeof m === "object" ? m : {})
+    .map(([g, v]) => [g, ids.filter((x) => (Array.isArray(v) ? v : [v]).includes(x))]).filter(([, v]) => v.length));
 }
 
 function json(data, status = 200, headers = {}) {
@@ -840,30 +842,31 @@ const routes = {
     return json({ ok: true });
   },
 
-  // A style for one genre (optional; Harish, 2026-12-07): Reels in that genre use it, unless a slot or
+  // Styles for one genre (optional; Harish, 2026-12-07): Reels in that genre use it, or shuffle between
+  // them when there are several (Harish, 2026-12-27), unless a slot or
   // a single post picks a style. Other genres keep rotating (or the default), that style included.
   "POST /api/styles/genre": async ({ env, request, session }) => {
     if (!can.post(session)) throw new HttpError(403, "your role can only view");
     const b = await body(request);
-    const genre = String(b.genre || ""), style = String(b.style || "auto");
+    const genre = String(b.genre || "");
+    if (!Array.isArray(b.styles)) throw new HttpError(400, "reload the page and try again");
+    const want = [...new Set(b.styles.map(String))];
     if (!GENRE_ID.test(genre)) throw new HttpError(400, "bad genre id");
-    let gname = genre, sname = "";
+    let gname = genre, names = "";
     await commit(env, async (head) => {
       const [sk, genres] = await Promise.all([skillsAt(env, head), genresAt(env, head)]);
       const g = genres.find((x) => x.id === genre);
       if (!g) throw new HttpError(404, "that genre is gone; reload the page");
       gname = g.name;
-      const map = { ...genreStyles(sk) };
-      if (style === "auto") delete map[genre];
-      else {
-        const st = sk.styles.find((x) => x.id === style && !x.lookOf);
-        if (!st) throw new HttpError(404, "that style is gone; reload the page");
-        map[genre] = style; sname = st.name;
-      }
-      return { message: `Reel style for the genre ${g.name}: ${sname || "none (rotate or default)"} (by ${who(session)} on the dashboard)`,
+      const picked = sk.styles.filter((x) => !x.lookOf && want.includes(x.id));
+      if (picked.length !== want.length) throw new HttpError(404, "one of those styles is gone; reload the page");
+      names = picked.map((x) => x.name).join(", ");
+      const all = { ...genreStyles(sk), [genre]: picked.map((x) => x.id) };
+      const map = Object.fromEntries(Object.entries(all).filter(([, v]) => v.length).map(([k, v]) => [k, v.length > 1 ? v : v[0]]));
+      return { message: `Reel ${picked.length > 1 ? "styles" : "style"} for the genre ${g.name}: ${names || "none (rotate or default)"} (by ${who(session)} on the dashboard)`,
         entries: [{ path: `${STYLE_DIR}/styles.json`, content: JSON.stringify({ ...sk.settings, genre_styles: map }, null, 2) + "\n" }] };
     });
-    await record(env, session, "set a Reel genre's style", { name: `${gname}: ${sname || "none"}` });
+    await record(env, session, "set a Reel genre's style", { name: `${gname}: ${names || "none"}` });
     return json({ ok: true });
   },
 

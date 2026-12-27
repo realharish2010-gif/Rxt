@@ -1,5 +1,4 @@
 """The "Yaaru jeyippa? (Who wins?)" genre: its prompt, look, voices and the no-growth rule."""
-import json
 import os
 import re
 import sys
@@ -56,7 +55,7 @@ class GenreTest(unittest.TestCase):
         self.assertNotIn("FORMAT OPPORTUNITIES", brief)
 
     def test_its_look(self):
-        self.assertEqual(json.loads((ROOT / "reel_styles" / "styles.json").read_text())["genre_styles"]["who-wins"], "cinematic-real")
+        self.assertTrue(styles.genre_styles().get("who-wins"))   # which styles is Harish's to change on the dashboard
         self.assertIn("cinematic-real", styles.load())
 
     def test_the_brief_names_the_cast_and_the_storytelling_helper_allows_it(self):

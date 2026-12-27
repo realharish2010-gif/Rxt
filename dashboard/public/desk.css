@@ -721,10 +721,8 @@ html[data-desk="light"] body.app .desk-mode i::after { transform: scale(0); }
   body.app[data-route="alerts"] .table-wrap tbody td:nth-child(2)::before { content: "Started "; }
   body.app[data-route="alerts"] .table-wrap tbody td:nth-child(3)::before { content: "Fixed "; }
   body.app[data-route="alerts"] .table-wrap tbody td:nth-child(4) { grid-column: 2; grid-row: 1; }
-  /* genre and style pairs on Styles: the menu goes under the genre name */
+  /* a genre's styles on Styles: one genre per line */
   body.app .genre-style-list { grid-template-columns: minmax(0, 1fr); }
-  body.app .genre-style-row { flex-wrap: wrap; }
-  body.app .genre-style-row select { width: 100%; max-width: none; }
 }
 /* touch screens: no sticky hover, and fingers get bigger targets */
 @media (hover: none) {

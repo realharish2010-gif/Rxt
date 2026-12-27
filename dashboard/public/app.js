@@ -2429,12 +2429,15 @@
         <div class="scope-ticks">${styles.map((x) => `<label class="check-inline"><input type="checkbox" data-rot="${esc(x.id)}" ${(d.rotation || []).includes(x.id) ? "checked" : ""} ${edit ? "" : "disabled"}> ${esc(x.name)}</label>`).join("")}
           ${edit ? '<button class="btn btn-sm" id="rotate-save" hidden>Save</button>' : ""}</div>
       </div>
-      <div class="card" id="genre-style-card" style="margin-top:16px"><div class="card-head"><h2>Style per genre</h2><span class="muted small">Optional</span></div>
-        <p class="small muted" style="margin:0 0 8px">Give a genre its own style if you want. Reels in that genre always use it; every other genre keeps ${d.rotate ? "rotating through the ticked styles (this style included)" : "using the default style"}. A slot or a single post that picks a style still wins.</p>
+      <div class="card" id="genre-style-card" style="margin-top:16px"><div class="card-head"><h2>Styles per genre</h2><span class="muted small">Optional</span></div>
+        <p class="small muted" style="margin:0 0 8px">Open a genre and tick its styles. One style: its Reels always use it. Two or more: its Reels shuffle between them, never the same one twice in a row. None: it ${d.rotate ? "rotates through the ticked styles above" : "uses the default style"}. A slot or a single post that picks a style still wins.</p>
         ${(d.genres || []).length ? `<div class="genre-style-list">${d.genres.map((g) => {
-          const cur = (d.genreStyles || {})[g.id] || "auto";
-          return `<label class="genre-style-row"><span>${esc(g.name)}</span>
-            <select data-genre-style="${esc(g.id)}" ${edit ? "" : "disabled"}><option value="auto">${d.rotate ? "No fixed style (rotate)" : "No fixed style (default)"}</option>${styles.map((x) => `<option value="${esc(x.id)}" ${cur === x.id ? "selected" : ""}>${esc(x.name)}</option>`).join("")}</select></label>`;
+          const cur = (d.genreStyles || {})[g.id] || [];
+          return `<details class="genre-style-row" data-genre-style="${esc(g.id)}">
+            <summary><span class="genre-style-name">${esc(g.name)}</span><span class="genre-style-now">${cur.length ? `${cur.length > 1 ? "<b>Shuffle</b> " : ""}${esc(cur.map(styleName).join(", "))}` : d.rotate ? "Rotate" : "Default style"}</span></summary>
+            <div class="scope-ticks">${styles.map((x) => `<label class="check-inline"><input type="checkbox" value="${esc(x.id)}" ${cur.includes(x.id) ? "checked" : ""} ${edit ? "" : "disabled"}> ${esc(x.name)}</label>`).join("")}</div>
+            ${edit ? '<div class="genre-style-save" hidden><span class="small muted"></span><button class="btn btn-sm">Save</button></div>' : ""}
+          </details>`;
         }).join("")}</div>` : '<p class="empty">No genres yet. Add them on <a href="#/genres">Genres</a>.</p>'}
       </div>
       <div class="card" style="margin-top:16px"><div class="card-head"><h2>Helper skills</h2><span class="muted small">Added to the styles ticked for each</span></div>
@@ -2453,9 +2456,9 @@
       <div class="card" style="margin-top:16px"><h2>How styles work</h2>
         <ul class="small muted genre-help">
           <li>The <b>default</b> style makes every Reel, unless a slot on <a href="#/slots">Slots</a> or one post on <a href="#/new">New post</a> picks another. It stays the default until you change it.</li>
-          <li>Cinematic Real, Coin Noir, 3D Coin City, Retro 90s TV and Inked Cutout Diorama come in two looks, <b>Realistic</b> and <b>Cartoonised</b>. The one in use is what the default, Rotate and Style per genre give you. On New post, Slots and a remake you can pick either look for that Reel.</li>
+          <li>Cinematic Real, Coin Noir, 3D Coin City, Retro 90s TV and Inked Cutout Diorama come in two looks, <b>Realistic</b> and <b>Cartoonised</b>. The one in use is what the default, Rotate and Styles per genre give you. On New post, Slots and a remake you can pick either look for that Reel.</li>
           <li>Turn on <b>Rotate styles</b> to make each Reel in the next ticked style instead, so the look changes every post.</li>
-          <li>Under <b>Style per genre</b> you can tie a genre to one style (optional). That genre always gets it; the rest keep rotating, and the style still takes its turn for them.</li>
+          <li>Under <b>Styles per genre</b> you can give a genre one style, or several to shuffle between (optional). Genres with none keep rotating, and these styles still take their turn for them.</li>
           <li>A style is a Claude skill: a <code>SKILL.md</code> with a name and description in its front matter, plus any scripts, fonts or images it needs. Add one from a SKILL.md, a skill folder or a .zip / .skill file. Put <code>engine: web3d</code> in the front matter only for the old browser style; everything else is Blender.</li>
           <li>Styles hold <b>visuals only</b>. Story, wording and the money rules live in the helper skills, so every style follows them.</li>
           <li>Add a <code>sample.mp4</code> to a style's folder to show a clip on its card, and a <code>poster.jpg</code> to show one frame on the card before it plays.</li>
@@ -2510,14 +2513,26 @@
         catch (e) { oops(e, 6000); rotSave.disabled = false; }
       };
     }
-    page.querySelectorAll("[data-genre-style]").forEach((sel) => {
-      sel.onchange = async () => {
-        const g = (d.genres || []).find((x) => x.id === sel.dataset.genreStyle);
-        sel.disabled = true;
+    page.querySelectorAll("[data-genre-style]").forEach((row) => {
+      const g = (d.genres || []).find((x) => x.id === row.dataset.genreStyle);
+      const ticks = [...row.querySelectorAll("input")], bar = row.querySelector(".genre-style-save");
+      if (!bar) return;
+      const btn = bar.querySelector("button");
+      const picked = () => ticks.filter((t) => t.checked).map((t) => t.value);
+      const says = (n) => (n > 1 ? `Shuffles between ${n} styles` : n ? "Always this style" : d.rotate ? "No fixed style (rotate)" : "No fixed style (default)");
+      ticks.forEach((t) => {
+        t.onchange = () => {
+          bar.hidden = ticks.every((x) => x.checked === x.defaultChecked);
+          bar.firstElementChild.textContent = says(picked().length);
+        };
+      });
+      btn.onclick = async () => {
+        const ids = picked();
+        btn.disabled = true;
         try {
-          await api("/api/styles/genre", { method: "POST", body: { genre: g.id, style: sel.value } });
-          after(sel.value === "auto" ? `${g.name} has no fixed style now` : `${g.name} Reels now use ${styleName(sel.value)}`);
-        } catch (e) { oops(e, 6000); sel.disabled = false; }
+          await api("/api/styles/genre", { method: "POST", body: { genre: g.id, styles: ids } });
+          after(ids.length > 1 ? `${g.name} Reels now shuffle between ${ids.length} styles` : ids.length ? `${g.name} Reels now use ${styleName(ids[0])}` : `${g.name} has no fixed style now`);
+        } catch (e) { oops(e, 6000); btn.disabled = false; }
       };
     });
     const del = (kind, id) => async (ev) => {
