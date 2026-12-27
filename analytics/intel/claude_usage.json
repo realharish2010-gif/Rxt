@@ -621,7 +621,43 @@
    "turns": 1,
    "seconds": 1,
    "error": "success"
+  },
+  {
+   "at": "2026-12-27T17:13:47+00:00",
+   "step": "hooks",
+   "model": "sonnet",
+   "cost_usd": 0.069,
+   "turns": 1,
+   "seconds": 27,
+   "error": null
+  },
+  {
+   "at": "2026-12-27T17:13:49+00:00",
+   "step": "hook-judge",
+   "model": "sonnet",
+   "cost_usd": 0.028,
+   "turns": 1,
+   "seconds": 2,
+   "error": null
+  },
+  {
+   "at": "2026-12-27T17:14:11+00:00",
+   "step": "concepts",
+   "model": "sonnet",
+   "cost_usd": 0.067,
+   "turns": 1,
+   "seconds": 22,
+   "error": null
+  },
+  {
+   "at": "2026-12-27T17:14:13+00:00",
+   "step": "concept-check",
+   "model": "sonnet",
+   "cost_usd": 0.044,
+   "turns": 1,
+   "seconds": 2,
+   "error": null
   }
  ],
- "updated": "2026-12-27T10:38:39+00:00"
+ "updated": "2026-12-27T17:14:13+00:00"
 }

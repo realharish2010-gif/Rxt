@@ -1,42 +1,58 @@
 {
   "day": "2026-12-27",
-  "folder": "2026-12-27_104138",
-  "topic": "Measuring financial progress against personal goals instead of peer comparison",
-  "template": "collage",
-  "content_type": "simple explainer",
-  "hook_style": "bold clear statement",
-  "topic_area": "money habits and mindset",
-  "angle": "trend-tied",
-  "trend": {
-    "id": "rs-73-000-salary-rs-1-12-crore-family-wealth-28-year-old-mum",
-    "headline": "Rs 73,000 Salary, Rs 1.12 Crore Family Wealth: 28-Year-Old Mumbai Man Asks If He\u2019s Falling Behind - NDTV Profit",
-    "source": "NDTV Profit",
-    "link": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxOMUItNDUtaGxPX1JRR2NLNUdaMjh6Wm1JSXFQZUFlc0djNGRWNUhzc1AtMm9OT09SbmJtdlFNZFVZaTR6dUY2ZkgwV1VTR1c2a1RCWUhTZ3JabjNFc3A5SGY0RFlRN3REQTIxbDBpQXRSS3NVSVdhR3R1cExPdjE3b1FSRE1KbHY4cFB0UmR5dFVzQUxYVTNXdDhybHNuaEZMcVVSME1Wci1BYlJ4blBmWFhwY2lsOXFVRzRPMkNlTndkMWk4eGhCc29jZ29sdTR4X1hoWXFHc0x0U0pZdUhBaE5R0gHqAUFVX3lxTFBtbWkxcUhrZ1BPNHJxY0pQcGFQb2VYVUpRdjRLT0JfU090VTdPQlByN01VQUtBTklJYTRKT3dwYXprMGlhS1ZfZjc5d19WYWtySUNfMDhpRHRDMEh5Slk1U1g2dm5Kd0ZMYXNkUUJ6M2FCRlI3YlY5X3kycHJkS3ZKTndtbTlFdVJqLWhCa1lsU19yNkhudHRBSE5NcDZIdlZFOEV2RW15eGZuNkV1emt6OV9GcHg3TjlsZHdqOUY4TXlHcmd6ZG5HbkJVd3B0dUthbFJYaFBjN3Bhb1pleGxWNDRRSlg3Rmk0QQ?oc=5",
-    "published": "2026-12-24T10:24:05+00:00",
-    "format": "lesson"
-  },
-  "hook": "Comparing Net Worth is Ruining Your Financial Peace",
-  "format": "carousel",
+  "folder": "2026-12-27_171413",
+  "topic": "Scam exposed: a secret double-money plan where each 'profit' is the next person's deposit",
+  "template": "reel",
+  "content_type": "worked example with numbers",
+  "hook_style": null,
+  "topic_area": null,
+  "angle": "educational",
+  "format": "reel",
+  "hook": "IN THIS TOWN, everyone knows the secret except me",
   "local_day": "2026-12-27",
-  "slot": "evening",
-  "post_time": "19:00",
-  "plan_reasons": {
-    "angle": "testing trend-tied posts (25% of posts until there is data)",
-    "content_type": "testing (working for similar accounts)",
-    "hook_style": "testing (working for similar accounts)",
-    "topic_area": "from the trend: Rs 73,000 Salary, Rs 1.12 Crore Family Wealth: 28-Year-Old Mumbai Man Asks If He",
-    "template": "testing (rotation)"
-  },
-  "caption": "Net worth headlines can make anyone feel like they are falling behind. Real financial health is never about matching someone else's numbers. It is about building a steady system that covers your personal living costs and future goals calmly. Context: NDTV Profit\n\nHow do you measure your own financial progress each year?\n\nSave this for later and share it with someone who needs it.\n\n#FinancialHealth #MoneyMindset #BudgetingBasics #PersonalFinance #FinancialEducation #MoneyHabits #SmartMoney\n\nEducational content only. This is not personalised financial advice.",
-  "urls": [
-    "https://raw.githubusercontent.com/realharish2010-gif/Rxt/main/posts/2026-12-27_104138/slide_1.jpg",
-    "https://raw.githubusercontent.com/realharish2010-gif/Rxt/main/posts/2026-12-27_104138/slide_2.jpg",
-    "https://raw.githubusercontent.com/realharish2010-gif/Rxt/main/posts/2026-12-27_104138/slide_3.jpg",
-    "https://raw.githubusercontent.com/realharish2010-gif/Rxt/main/posts/2026-12-27_104138/slide_4.jpg",
-    "https://raw.githubusercontent.com/realharish2010-gif/Rxt/main/posts/2026-12-27_104138/slide_5.jpg",
-    "https://raw.githubusercontent.com/realharish2010-gif/Rxt/main/posts/2026-12-27_104138/slide_6.jpg",
-    "https://raw.githubusercontent.com/realharish2010-gif/Rxt/main/posts/2026-12-27_104138/slide_7.jpg"
+  "reel_genre": "scam-exposed",
+  "reel_length": "long",
+  "hook_mark": 58.0,
+  "viral_trend": "in-this-town",
+  "viral_element": "phrase",
+  "viral_kept": true,
+  "patterns": [
+    "chapter-icon-row-shows-progress"
   ],
-  "run_id": "52096013788",
-  "posted": true
+  "reel_visual_style": "photorealism",
+  "reel_engine": "blender",
+  "reel_director": "claude",
+  "reel_format": "Scam exposed, before and after",
+  "slot": "extra",
+  "post_time": "22:41",
+  "plan_reasons": {
+    "angle": "educational until there is data on the other types",
+    "content_type": "testing (least tried)",
+    "hook_style": "testing (least tried)",
+    "topic_area": "testing (least tried)",
+    "template": "testing (rotation)",
+    "format": "chosen by hand",
+    "style": "Photorealism (chosen on New post)",
+    "idea": "Claude invents a new Reel in the genre 'Scam exposed' (chosen on New post)"
+  },
+  "caption": "Everyone in Kavya's town was in on the secret. What's the weirdest 'double your money' message YOU have ever got?\nSend this to the relative who keeps forwarding 'guaranteed' schemes.\nFollow RXT for better financial health\n#ScamAlert #MoneySafety #PersonalFinanceIndia #FinancialLiteracy\n\nMountain scenery: © swisstopo\n\nEducational content only. This is not personalised financial advice.",
+  "cover_ms": 2933,
+  "render": {
+    "duration": 25.0,
+    "music": "Breathtaker (breathtaker, claude, from 0:18.5) + voice (10 lines)",
+    "cover_ms": 2933,
+    "seed": 962650442,
+    "events": 33,
+    "engine": "blender",
+    "style": "photorealism",
+    "director": "claude",
+    "model": "sonnet"
+  },
+  "quality": {
+    "director": "claude",
+    "format": "Scam exposed, before and after",
+    "model": "sonnet"
+  },
+  "run_id": "52143023159",
+  "posted": false
 }

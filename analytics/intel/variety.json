@@ -106,7 +106,60 @@
     }
    ],
    "chosen": 0
+  },
+  {
+   "at": "2026-12-27T17:14:13+00:00",
+   "genre": "scam-exposed",
+   "turned_down": 0,
+   "concepts": [
+    {
+     "story": "Kavya faces you: 'In this town, everyone knows the secret except me.' Huss, huss, huss, she alone hauls tiffins uphill, but hears 'guaranteed double' clinking inside. So she ties red thread on Uncle's cash box and follows it, but it reappears as Aunty's 'profit'. So she calls the police before accepting the organiser's VIP invitation.",
+     "places": "Steep stepped hill lane; rooftop tiffin kitchen; temple-bell landing; organiser's attic at the summit",
+     "camera": "One unbroken vertical climb beside Kavya; four dimmed tiffin icons light at each landing.",
+     "look": "Crisp winter morning climbing into amber dusk; handmade clay miniature, marigold yellow and brick red.",
+     "ending": "He reveals his packed suitcase. A constable lifts a tiffin lid: 'In this town, everyone packed lunch. You packed early.'",
+     "close": {
+      "place": 2,
+      "story": 3,
+      "camera": 2,
+      "look": 3
+     },
+     "pull": 6,
+     "closest": "He answered to the wrong name. Once."
+    },
+    {
+     "story": "'In this town, everyone knows the secret except me. Ever been left out?' Kavya asks, stitching alone, huss, huss, huss. But neighbours brag their money doubled, so she chalks each payment across the square. Soon every 'payout' arrow starts at a newer neighbour's deposit, and the newest arrow points at her. So she invites the police.",
+     "places": "Tailor's balcony; huge chequered town square; kite-crowded rooftops; organiser's blue door",
+     "camera": "Strictly top-down like a board game, pulling higher until chalk arrows form a giant hungry snake.",
+     "look": "Flat bright noon, paper-cut shapes, chalk white on indigo and coral; long shadows by evening.",
+     "ending": "Organiser tiptoes off with his suitcase along the chalk arrows, which now lead straight into the police van. 'In this town, everyone goes in circles. Except my arrows.'",
+     "close": {
+      "place": 2,
+      "story": 3,
+      "camera": 3,
+      "look": 4
+     },
+     "pull": 5,
+     "closest": "Why is Dadi charging him rent?"
+    },
+    {
+     "story": "Kavya whispers to you, 'In this town, everyone knows the secret except me.' Huss, huss, huss, she rows ice blocks alone while boats swap envelopes promising 'double, guaranteed, tell nobody'. But one damp envelope keeps returning with new names. So she follows it boat to boat, finds newcomers paying old members, and signals the river police.",
+     "places": "Misty floating vegetable market; lantern ferry; stilt-house post office; organiser's houseboat",
+     "camera": "Water-level glide from boat to boat, never touching land; four boat icons light in turn.",
+     "look": "Blue pre-dawn mist, warm lanterns, soft watercolour reflections; sunrise breaks at the reveal.",
+     "ending": "'Final secret,' he whispers, hugging his packed suitcase and leaping into a getaway boat. Its rower turns around in a police cap. Kavya: 'Everyone knew his secret. Except him, mine.'",
+     "close": {
+      "place": 2,
+      "story": 3,
+      "camera": 3,
+      "look": 3
+     },
+     "pull": 6,
+     "closest": "He answered to the wrong name. Once."
+    }
+   ],
+   "chosen": 0
   }
  ],
- "updated": "2026-12-25T10:39:55+00:00"
+ "updated": "2026-12-27T17:14:13+00:00"
 }
