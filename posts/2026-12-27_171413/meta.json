@@ -1,0 +1,409 @@
+{
+  "topic": "Scam exposed: a secret double-money plan where each 'profit' is the next person's deposit",
+  "format": "Scam exposed, before and after",
+  "idea": "Kavya, the only one left out of her town's secret double-money plan, ties a red thread on Uncle's money and watches it come back as Aunty's 'profit'",
+  "spine": "Everyone in town knows the secret except Kavya, so she keeps hauling tiffins alone, but one tiffin clinks with coins and 'guaranteed double', so she ties a red thread on the money Uncle pays into the plan, but the same thread turns up on Aunty's 'profit', so Kavya knows the profit is just Uncle's money and calls the police, so when the plan's boss shows his VIP secret, a packed suitcase, the constable is already there with a lunch box",
+  "hook": "IN THIS TOWN, everyone knows the secret except me",
+  "hook_choice": "Used the chosen line word for word, 'In this town, everyone knows the secret except me': it carries the viral trend's words and the story pays off the secret.",
+  "on_screen": [
+    "IN THIS TOWN,",
+    "EVERYONE KNOWS",
+    "THE SECRET",
+    "EXCEPT ME",
+    "HUSS",
+    "HUSS",
+    "HUSS",
+    "ONE TIFFIN CLINKS…",
+    "“GUARANTEED DOUBLE!”",
+    "RED FLAG 1",
+    "UNCLE PAYS ₹10,000",
+    "INTO “THE PLAN”",
+    "BEFORE: I TIE A THREAD",
+    "NEXT DAY",
+    "AUNTY'S “PROFIT”",
+    "AFTER: SAME THREAD!",
+    "HER PROFIT =",
+    "UNCLE'S MONEY",
+    "RED FLAG 2",
+    "I CALL THE POLICE",
+    "THE PLAN’S BOSS",
+    "VIP SECRET:",
+    "A PACKED SUITCASE",
+    "IN THIS TOWN,",
+    "EVERYONE PACKS LUNCH.",
+    "YOU PACKED EARLY."
+  ],
+  "cta": "YOU PACKED EARLY.",
+  "caption": "Everyone in Kavya's town was in on the secret. What's the weirdest 'double your money' message YOU have ever got?\nSend this to the relative who keeps forwarding 'guaranteed' schemes.\nFollow RXT for better financial health\n#ScamAlert #MoneySafety #PersonalFinanceIndia #FinancialLiteracy\n\nMountain scenery: © swisstopo",
+  "send_to": "the relative in the family WhatsApp group who keeps saying everyone is already in on a 'double your money' plan",
+  "viral_trend": {
+    "id": "in-this-town",
+    "used": "'In this town, everyone knows the secret except me' on screen and in the voice in the first seconds, then 'huss, huss, huss' on the beat",
+    "how": "Kavya alone hauls tiffins while the town whispers; being the only one outside the plan is what lets her see it, and the payoff line reuses 'In this town'."
+  },
+  "patterns": [
+    "chapter-icon-row-shows-progress"
+  ],
+  "camera": "Keeps pulling back (she sees more than the town does): one move across four places, two matching top-down-ish inserts of the red-threaded box as before and after",
+  "set": "A stony hill trail in morning sun; log cabins on a meadow; St Mark's clock-tower square in soft early light; a park path under dark pines against the low sun",
+  "idea_scores": [
+    {
+      "concept": "Red thread: Kavya, left out of the secret double-money plan, marks Uncle's money and sees it come back as Aunty's 'profit'",
+      "scores": {
+        "past_results": 6,
+        "audience_relevance": 9,
+        "trend_fit": 9,
+        "shareability": 8,
+        "save_value": 7,
+        "educational_value": 9,
+        "brand_fit": 9,
+        "growth_potential": 8
+      },
+      "total": 65,
+      "reason": "One visible object proves the scam without any maths; family and social money is the best measured topic (1.55x, medium confidence)."
+    },
+    {
+      "concept": "Seat number: everyone in town holds a numbered 'double money' token, and Kavya notices payouts only happen when a new number joins",
+      "scores": {
+        "past_results": 5,
+        "audience_relevance": 8,
+        "trend_fit": 8,
+        "shareability": 7,
+        "save_value": 7,
+        "educational_value": 9,
+        "brand_fit": 8,
+        "growth_potential": 7
+      },
+      "total": 59,
+      "reason": "Clear rule of the scam, but tokens and numbers are harder to read at a glance than a red thread."
+    },
+    {
+      "concept": "Group chat: Kavya is added last to the secret group and finds every 'received, thank you' screenshot is the same one",
+      "scores": {
+        "past_results": 5,
+        "audience_relevance": 9,
+        "trend_fit": 6,
+        "shareability": 8,
+        "save_value": 6,
+        "educational_value": 7,
+        "brand_fit": 8,
+        "growth_potential": 7
+      },
+      "total": 56,
+      "reason": "Very relatable, but screens full of text are weak pictures and lose the trend's lone worker."
+    }
+  ],
+  "levers": {
+    "hook_type": "mystery or open loop",
+    "structure": "before and after",
+    "cta_type": "question to comment",
+    "topic_cluster": "scams and safety",
+    "objective": "entertain",
+    "test": "structure = before and after: the same threaded box, BEFORE on Uncle's stool and AFTER as Aunty's profit",
+    "opportunity": null
+  },
+  "film": {
+    "plan": {
+      "open": "A white bang, Kavya drops onto the hill trail with two tiffins while two coins whisper behind",
+      "places": "Hill trail (her round), hill cabins (Uncle pays), clock-tower square (Aunty crows), park at low sun (the organiser leaves)",
+      "energy": "Fast hook, huss walk, clink surprise, calm deposit, smash on the same thread, suitcase reveal, still punchline",
+      "look": "Kavya's deadpan face, coins in the tiffin, the red thread, the suitcase, the lunch box",
+      "end": "Constable's line calls back 'In this town' and the organiser freezes"
+    },
+    "places": [
+      {
+        "id": "hill",
+        "what": "stony mountain trail in morning sun, firs and a valley, steel tiffins, a crate, two whispering coins"
+      },
+      {
+        "id": "uncle",
+        "what": "meadow with log cabins, a wooden stool with a steel cash box full of coins"
+      },
+      {
+        "id": "aunty",
+        "what": "St Mark's clock-tower square, café chairs, the same box on the same stool"
+      },
+      {
+        "id": "sunset",
+        "what": "park path under dark pines against the low sun, suitcase, constable's lunch box"
+      }
+    ],
+    "shots": [
+      {
+        "t": 0.0,
+        "place": "hill",
+        "shot": "medium, rush opener and drop-in, pull back",
+        "why": "hook: alone with her tiffins"
+      },
+      {
+        "t": 1.73,
+        "place": "hill",
+        "shot": "full, the two whisperers",
+        "why": "the ones who know"
+      },
+      {
+        "t": 2.75,
+        "place": "hill",
+        "shot": "close low on Kavya, pull back",
+        "why": "except me"
+      },
+      {
+        "t": 3.95,
+        "place": "hill",
+        "shot": "full low, tracking pull back",
+        "why": "huss: hauling up"
+      },
+      {
+        "t": 5.95,
+        "place": "hill",
+        "shot": "medium high on the tiffin, pull back",
+        "why": "coins, not lunch"
+      },
+      {
+        "t": 8.8,
+        "place": "uncle",
+        "shot": "full two-shot, pull back",
+        "why": "Uncle pays, thread tied"
+      },
+      {
+        "t": 10.4,
+        "place": "uncle",
+        "shot": "close insert on the box",
+        "why": "BEFORE"
+      },
+      {
+        "t": 11.85,
+        "place": "aunty",
+        "shot": "medium low on Aunty, pull back",
+        "why": "next day, her profit"
+      },
+      {
+        "t": 13.7,
+        "place": "aunty",
+        "shot": "same insert, smash",
+        "why": "AFTER: same thread (re-hook)"
+      },
+      {
+        "t": 15.15,
+        "place": "aunty",
+        "shot": "full two-shot, pull back and truck",
+        "why": "her profit is his money"
+      },
+      {
+        "t": 16.75,
+        "place": "sunset",
+        "shot": "medium on Kavya with phone, small arc",
+        "why": "police first"
+      },
+      {
+        "t": 18.1,
+        "place": "sunset",
+        "shot": "full, organiser and suitcase, pull back",
+        "why": "the VIP secret"
+      },
+      {
+        "t": 20.95,
+        "place": "sunset",
+        "shot": "full low, constable and organiser, long pull back",
+        "why": "punchline"
+      }
+    ],
+    "choices": {
+      "test": "done: pull-backs are the main move in most shots",
+      "why": "Every pull-back shows a bit more of the picture, the way Kavya sees more than the town does, and two identical inserts make the before and after readable without words."
+    }
+  },
+  "timeline": {
+    "duration": 25.0,
+    "bpm": 104,
+    "music": {
+      "track": "breathtaker"
+    },
+    "cover": 2.95,
+    "events": [
+      {
+        "t": 0.0,
+        "kind": "boom"
+      },
+      {
+        "t": 0.45,
+        "kind": "whoosh"
+      },
+      {
+        "t": 0.6,
+        "kind": "impact"
+      },
+      {
+        "t": 1.73,
+        "kind": "impact",
+        "gain": 0.7
+      },
+      {
+        "t": 2.75,
+        "kind": "thunk"
+      },
+      {
+        "t": 3.97,
+        "kind": "thunk",
+        "gain": 0.6
+      },
+      {
+        "t": 4.55,
+        "kind": "thunk",
+        "gain": 0.6
+      },
+      {
+        "t": 5.13,
+        "kind": "thunk",
+        "gain": 0.6
+      },
+      {
+        "t": 6.2,
+        "kind": "clink"
+      },
+      {
+        "t": 6.55,
+        "kind": "clink"
+      },
+      {
+        "t": 7.25,
+        "kind": "cash"
+      },
+      {
+        "t": 7.45,
+        "kind": "buzz",
+        "gain": 0.6
+      },
+      {
+        "t": 8.7,
+        "kind": "whoosh"
+      },
+      {
+        "t": 8.85,
+        "kind": "pop"
+      },
+      {
+        "t": 9.45,
+        "kind": "tick"
+      },
+      {
+        "t": 10.4,
+        "kind": "pop"
+      },
+      {
+        "t": 11.75,
+        "kind": "whoosh"
+      },
+      {
+        "t": 12.3,
+        "kind": "cash"
+      },
+      {
+        "t": 12.85,
+        "kind": "riser",
+        "len": 0.85
+      },
+      {
+        "t": 13.72,
+        "kind": "reveal"
+      },
+      {
+        "t": 13.73,
+        "kind": "impact"
+      },
+      {
+        "t": 15.18,
+        "kind": "thunk"
+      },
+      {
+        "t": 15.4,
+        "kind": "buzz",
+        "gain": 0.6
+      },
+      {
+        "t": 16.65,
+        "kind": "whoosh"
+      },
+      {
+        "t": 16.85,
+        "kind": "ding"
+      },
+      {
+        "t": 18.15,
+        "kind": "pop"
+      },
+      {
+        "t": 18.3,
+        "kind": "riser",
+        "len": 0.7
+      },
+      {
+        "t": 19.0,
+        "kind": "thunk"
+      },
+      {
+        "t": 20.85,
+        "kind": "whoosh"
+      },
+      {
+        "t": 20.95,
+        "kind": "boom",
+        "gain": 0.7
+      },
+      {
+        "t": 22.35,
+        "kind": "clink"
+      },
+      {
+        "t": 22.7,
+        "kind": "reveal"
+      },
+      {
+        "t": 22.72,
+        "kind": "impact"
+      }
+    ],
+    "voice": [
+      {
+        "t": 0.0,
+        "say": "In this town, everyone knows the secret... except me."
+      },
+      {
+        "t": 3.95,
+        "say": "Huss. Huss. Huss."
+      },
+      {
+        "t": 5.95,
+        "say": "Then one clinked: guaranteed double!"
+      },
+      {
+        "t": 8.8,
+        "say": "So I tied red thread on Uncle's ten thousand rupees."
+      },
+      {
+        "t": 11.85,
+        "say": "Next day, Aunty showed her profit..."
+      },
+      {
+        "t": 13.7,
+        "say": "Same red thread!"
+      },
+      {
+        "t": 15.2,
+        "say": "Her profit was Uncle's money."
+      },
+      {
+        "t": 16.95,
+        "say": "So I called the police."
+      },
+      {
+        "t": 18.15,
+        "say": "The VIP secret? A packed suitcase."
+      },
+      {
+        "t": 20.95,
+        "say": "In this town, everyone packs lunch. You packed early."
+      }
+    ]
+  }
+}

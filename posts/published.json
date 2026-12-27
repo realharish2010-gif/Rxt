@@ -520,5 +520,40 @@
     "forced": false,
     "run_id": "52096013788",
     "at": "2026-12-27T13:30:41+00:00"
+  },
+  {
+    "day": "2026-12-27",
+    "folder": "2026-12-27_171413",
+    "topic": "Scam exposed: a secret double-money plan where each 'profit' is the next person's deposit",
+    "template": "reel",
+    "hook": "IN THIS TOWN, everyone knows the secret except me",
+    "content_type": "worked example with numbers",
+    "angle": "educational",
+    "slot": "extra",
+    "post_time": "22:41",
+    "local_day": "2026-12-27",
+    "format": "reel",
+    "reel_length": "long",
+    "hook_mark": 58.0,
+    "viral_trend": "in-this-town",
+    "viral_element": "phrase",
+    "viral_kept": true,
+    "patterns": [
+      "chapter-icon-row-shows-progress"
+    ],
+    "reel_genre": "scam-exposed",
+    "reel_visual_style": "photorealism",
+    "reel_engine": "blender",
+    "reel_director": "claude",
+    "reel_format": "Scam exposed, before and after",
+    "media_id": "18131504680905356",
+    "forced": true,
+    "run_id": "52143023159",
+    "at": "2026-12-27T19:19:51+00:00",
+    "crossposts": {
+      "facebook": {
+        "id": "1181784747786163"
+      }
+    }
   }
 ]

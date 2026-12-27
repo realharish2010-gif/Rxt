@@ -1712,5 +1712,32 @@
     "local_day": "2026-12-27",
     "slot": "evening",
     "post_time": "19:00"
+  },
+  {
+    "day": "2026-12-27",
+    "topic": "Scam exposed: a secret double-money plan where each 'profit' is the next person's deposit",
+    "template": "reel",
+    "content_type": "worked example with numbers",
+    "hook_style": null,
+    "topic_area": null,
+    "angle": "educational",
+    "format": "reel",
+    "hook": "IN THIS TOWN, everyone knows the secret except me",
+    "local_day": "2026-12-27",
+    "reel_genre": "scam-exposed",
+    "reel_length": "long",
+    "hook_mark": 58.0,
+    "viral_trend": "in-this-town",
+    "viral_element": "phrase",
+    "viral_kept": true,
+    "patterns": [
+      "chapter-icon-row-shows-progress"
+    ],
+    "reel_visual_style": "photorealism",
+    "reel_engine": "blender",
+    "reel_director": "claude",
+    "reel_format": "Scam exposed, before and after",
+    "slot": "extra",
+    "post_time": "22:41"
   }
 ]

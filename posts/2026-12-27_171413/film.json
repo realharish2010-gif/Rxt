@@ -1,0 +1,232 @@
+{
+ "style": "photorealism",
+ "duration": 25.0,
+ "places": {
+  "hill": {
+   "seconds": 8.8,
+   "objects": 276,
+   "build_s": 1.8
+  },
+  "uncle": {
+   "seconds": 3.07,
+   "objects": 122,
+   "build_s": 1.4
+  },
+  "aunty": {
+   "seconds": 4.87,
+   "objects": 123,
+   "build_s": 1.7
+  },
+  "sunset": {
+   "seconds": 8.27,
+   "objects": 166,
+   "build_s": 3.5
+  }
+ },
+ "shots": [
+  {
+   "t0": 0.0,
+   "t1": 1.73,
+   "place": "hill",
+   "size": "medium",
+   "angle": "eye",
+   "move": "dolly_out",
+   "into": "cut",
+   "open": "rush",
+   "lens": 36,
+   "fstop": 4.0,
+   "note": "hook: alone with her tiffins while two coins whisper behind"
+  },
+  {
+   "t0": 1.73,
+   "t1": 2.75,
+   "place": "hill",
+   "size": "full",
+   "angle": "eye",
+   "move": "static",
+   "into": "cut",
+   "open": null,
+   "lens": 30,
+   "fstop": 5.3,
+   "note": "the two who know"
+  },
+  {
+   "t0": 2.75,
+   "t1": 3.95,
+   "place": "hill",
+   "size": "close",
+   "angle": "low",
+   "move": "dolly_out",
+   "into": "cut",
+   "open": null,
+   "lens": 45,
+   "fstop": 3.3,
+   "note": "except me: deadpan"
+  },
+  {
+   "t0": 3.95,
+   "t1": 5.95,
+   "place": "hill",
+   "size": "full",
+   "angle": "low",
+   "move": "track+dolly_out",
+   "into": "cut",
+   "open": null,
+   "lens": 30,
+   "fstop": 5.3,
+   "note": "huss: hauling up the trail"
+  },
+  {
+   "t0": 5.95,
+   "t1": 8.8,
+   "place": "hill",
+   "size": "medium",
+   "angle": "high",
+   "move": "dolly_out",
+   "into": "cut",
+   "open": null,
+   "lens": 40,
+   "fstop": 2.8,
+   "note": "the clink: coins, not lunch"
+  },
+  {
+   "t0": 8.8,
+   "t1": 10.4,
+   "place": "uncle",
+   "size": "full",
+   "angle": "eye",
+   "move": "dolly_out",
+   "into": "dip",
+   "open": null,
+   "lens": 30,
+   "fstop": 5.3,
+   "note": "Uncle pays in; she ties the thread"
+  },
+  {
+   "t0": 10.4,
+   "t1": 11.85,
+   "place": "uncle",
+   "size": "close",
+   "angle": "high",
+   "move": "static",
+   "into": "cut",
+   "open": null,
+   "lens": 45,
+   "fstop": 2.8,
+   "note": "BEFORE: the thread on Uncle's box"
+  },
+  {
+   "t0": 11.85,
+   "t1": 13.7,
+   "place": "aunty",
+   "size": "medium",
+   "angle": "low",
+   "move": "dolly_out",
+   "into": "dip",
+   "open": null,
+   "lens": 34.956753523396316,
+   "fstop": 4.0,
+   "note": "next day: Aunty crowing"
+  },
+  {
+   "t0": 13.7,
+   "t1": 15.15,
+   "place": "aunty",
+   "size": "close",
+   "angle": "high",
+   "move": "static",
+   "into": "smash",
+   "open": null,
+   "lens": 45,
+   "fstop": 2.8,
+   "note": "AFTER: the same thread"
+  },
+  {
+   "t0": 15.15,
+   "t1": 16.75,
+   "place": "aunty",
+   "size": "full",
+   "angle": "eye",
+   "move": "dolly_out+truck_left",
+   "into": "cut",
+   "open": null,
+   "lens": 30,
+   "fstop": 5.3,
+   "note": "her profit is his money"
+  },
+  {
+   "t0": 16.75,
+   "t1": 18.1,
+   "place": "sunset",
+   "size": "medium",
+   "angle": "eye",
+   "move": "arc_right",
+   "into": "blend",
+   "open": null,
+   "lens": 36,
+   "fstop": 4.0,
+   "note": "she calls first"
+  },
+  {
+   "t0": 18.1,
+   "t1": 20.95,
+   "place": "sunset",
+   "size": "full",
+   "angle": "eye",
+   "move": "dolly_out",
+   "into": "cut",
+   "open": null,
+   "lens": 30,
+   "fstop": 5.3,
+   "note": "VIP secret: the packed suitcase"
+  },
+  {
+   "t0": 20.95,
+   "t1": 25.0,
+   "place": "sunset",
+   "size": "full",
+   "angle": "low",
+   "move": "dolly_out",
+   "into": "smash",
+   "open": null,
+   "lens": 29.14068810221767,
+   "fstop": 5.3,
+   "note": "the constable and the lunch box"
+  }
+ ],
+ "hook": [
+  0.0,
+  0.6,
+  1.73
+ ],
+ "fx": {
+  "hook": 1.0,
+  "hits": 2,
+  "handheld": 0.6,
+  "energy": 0.8
+ },
+ "set": [],
+ "check": "PASS",
+ "problems": [],
+ "notes": [
+  "the last shot is not in the first place: a loop ending (last shot matching the first) helps rewatches"
+ ],
+ "work": [
+  [
+   264,
+   0.5
+  ],
+  [
+   231,
+   0.3
+  ],
+  [
+   14,
+   0.6
+  ],
+  [
+   241,
+   0.3
+  ]
+ ]
+}

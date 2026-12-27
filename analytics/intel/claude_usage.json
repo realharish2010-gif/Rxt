@@ -621,7 +621,88 @@
    "turns": 1,
    "seconds": 1,
    "error": "success"
+  },
+  {
+   "at": "2026-12-27T17:13:47+00:00",
+   "step": "hooks",
+   "model": "sonnet",
+   "cost_usd": 0.069,
+   "turns": 1,
+   "seconds": 27,
+   "error": null
+  },
+  {
+   "at": "2026-12-27T17:13:49+00:00",
+   "step": "hook-judge",
+   "model": "sonnet",
+   "cost_usd": 0.028,
+   "turns": 1,
+   "seconds": 2,
+   "error": null
+  },
+  {
+   "at": "2026-12-27T17:14:11+00:00",
+   "step": "concepts",
+   "model": "sonnet",
+   "cost_usd": 0.067,
+   "turns": 1,
+   "seconds": 22,
+   "error": null
+  },
+  {
+   "at": "2026-12-27T17:14:13+00:00",
+   "step": "concept-check",
+   "model": "sonnet",
+   "cost_usd": 0.044,
+   "turns": 1,
+   "seconds": 2,
+   "error": null
+  },
+  {
+   "at": "2026-12-27T19:23:56+00:00",
+   "step": "scout-tiktok",
+   "model": "sonnet",
+   "cost_usd": 0.566,
+   "turns": 44,
+   "seconds": 115,
+   "error": null
+  },
+  {
+   "at": "2026-12-27T19:24:19+00:00",
+   "step": "scout-shorts",
+   "model": "sonnet",
+   "cost_usd": 0.663,
+   "turns": 50,
+   "seconds": 137,
+   "error": null
+  },
+  {
+   "at": "2026-12-27T19:24:28+00:00",
+   "step": "scout-instagram",
+   "model": "sonnet",
+   "cost_usd": 0.609,
+   "turns": 47,
+   "seconds": 147,
+   "error": null
+  },
+  {
+   "at": "2026-12-27T19:26:16+00:00",
+   "step": "trend-check",
+   "model": "sonnet",
+   "cost_usd": 0.573,
+   "turns": 39,
+   "seconds": 108,
+   "error": null
+  },
+  {
+   "at": "2026-12-27T19:27:06+00:00",
+   "step": "trend-ideas",
+   "model": "sonnet",
+   "cost_usd": 0.104,
+   "turns": 1,
+   "seconds": 50,
+   "error": null
   }
  ],
- "updated": "2026-12-27T10:38:39+00:00"
+ "updated": "2026-12-27T19:27:06+00:00"
 }

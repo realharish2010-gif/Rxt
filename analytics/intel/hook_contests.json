@@ -746,7 +746,125 @@
      "mark": 18.0
     }
    ]
+  },
+  {
+   "at": "2026-12-27T17:13:49+00:00",
+   "genre": "scam-exposed",
+   "lines": [
+    {
+     "line": "In this town, everyone knows the secret except me",
+     "trend": "in-this-town",
+     "story": "Everyone whispers about a 'secret double-money plan' and shuts Kavya out, so she follows the whispers and finds each person's payout is just the next person's deposit.",
+     "ending": "The organiser lets her in on the final secret, his packed suitcase, and she has already called the police.",
+     "mark": 58.0
+    },
+    {
+     "line": "In this town, everyone types their PIN except me",
+     "trend": "in-this-town",
+     "story": "A buyer sends collect requests to every stall as 'advance payment', and the whole market happily types PINs while an old flower seller reads the word 'Pay' on her screen.",
+     "ending": "She sends him a garland with a note: 'PIN is for paying, beta, not receiving.'",
+     "mark": 55.0
+    },
+    {
+     "line": "Where did all your money go, lottery winner?",
+     "trend": "where-did-all-your-money-go",
+     "story": "Card taps reveal registration fee, tax fee, courier fee and 'release fee' for a prize that keeps moving one payment away, until Sunita notices a real win never asks her to pay first.",
+     "ending": "On the last call she asks the scammer to pay her 'listening fee' first.",
+     "mark": 50.0
+    },
+    {
+     "line": "Scammer wants the OTP. Mason says, 'Grout bhar denge.'",
+     "trend": "grout-bhar-denge",
+     "story": "A caller gets more and more desperate for the OTP while the mason answers every threat with the same calm line and keeps tiling.",
+     "ending": "The caller breaks down about his own cracked bathroom, and the mason asks for his address, for the police and the grout.",
+     "mark": 47.0
+    },
+    {
+     "line": "In this town, everyone won a car except me",
+     "trend": "in-this-town",
+     "story": "Neighbours queue to pay a 'delivery tax' on prize cars while Pinku, the only one without a winning call, watches until his phone finally rings and he asks them to cut the tax from the prize.",
+     "ending": "The caller hangs up, and Pinku says, 'In this town, everyone got a car except everyone.'",
+     "mark": 42.0
+    },
+    {
+     "line": "Bride's father asks for proof. 'Grout bhar denge.'",
+     "trend": "grout-bhar-denge",
+     "story": "A smooth groom-to-be with a 'foreign job' needs urgent money before the wedding and patches every hole in his story with a new excuse, until the family's mason spots his 'London' video has their own water tank behind it.",
+     "ending": "The groom runs, and the mason looks at the hole he left in the gate: 'grout bhar denge.'",
+     "mark": 39.0
+    },
+    {
+     "line": "Where did all your money go, business guru?",
+     "trend": "where-did-all-your-money-go",
+     "story": "A flashy 'mentor' is cornered at a reunion as card taps show his rented car, rented suit and rented office, all paid for by friends' joining fees.",
+     "ending": "His last tap declines, and he asks the friend he was recruiting for auto fare.",
+     "mark": 36.0
+    },
+    {
+     "line": "'Sir, payment done! See screenshot.' Grout bhar denge.",
+     "trend": "grout-bhar-denge",
+     "story": "A customer flashes a payment screenshot and rushes to take twenty bags of cement, but the mason checks his own account and finds nothing arrived.",
+     "ending": "He offers to seal the gap between the screenshot and the bank balance: 'grout bhar denge.'",
+     "mark": 34.0
+    },
+    {
+     "line": "In this town, everyone got the job except me",
+     "trend": "in-this-town",
+     "story": "Every youngster flaunts an offer letter that needed a 'security deposit', while Imran, rejected for refusing to pay, notices all the letters have the same joining desk number.",
+     "ending": "They all report on Monday to the same desk, which is a sugarcane juice stall.",
+     "mark": 31.0
+    },
+    {
+     "line": "In this town, everyone paid ₹10 except me",
+     "trend": "in-this-town",
+     "story": "A link asks each resident for just ₹10 to release a parcel and then takes their card details, but Dolly stops because she never ordered anything.",
+     "ending": "The parcel finally reaches her neighbour, and it is empty except for a thank-you note from 'customs'.",
+     "mark": 29.0
+    },
+    {
+     "line": "In this town, nobody's KYC expired except me",
+     "trend": "in-this-town",
+     "story": "Meena panics over a 'KYC expires tonight' message and goes door to door, finds nobody else got it today, then spots the strange link and personal number behind it.",
+     "ending": "She checks with her bank directly, and next morning the whole town gets the same message and lines up at her door.",
+     "mark": 27.0
+    },
+    {
+     "line": "'Sir, your account has a leak.' Grout bhar denge.",
+     "trend": "grout-bhar-denge",
+     "story": "A fake bank officer tells a mason to install a screen-sharing app to fix the 'leak', and the mason calmly asks why a bank needs to watch his phone.",
+     "ending": "He holds the trowel to the camera and says the only leak is on this call: 'grout bhar denge.'",
+     "mark": 25.0
+    },
+    {
+     "line": "In this town, everyone's a CEO except me",
+     "trend": "in-this-town",
+     "story": "A friend's 'business opportunity' turns the barber, milkman and priest into CEOs who must each pay to join and recruit two more, until Raju asks what anyone actually sells.",
+     "ending": "The only customer in town turns out to be Raju, and he says no.",
+     "mark": 22.0
+    },
+    {
+     "line": "'You're just jealous of my plan!' Grout bhar denge.",
+     "trend": "grout-bhar-denge",
+     "story": "A man defends his guaranteed double-money scheme against his wife while their mason listens and asks who pays the 'guarantee' when new members stop coming.",
+     "ending": "The husband has no answer, and the mason says that crack is too big even for grout.",
+     "mark": 20.0
+    },
+    {
+     "line": "Where did all your money go, new employee?",
+     "trend": "where-did-all-your-money-go",
+     "story": "A fresher taps for ID card, uniform, training and laptop deposit at a job that has no interview, then sees the 'HR manager' using a free email address.",
+     "ending": "He sends HR an invoice for 'candidate deposit' and gets blocked, his first official work experience.",
+     "mark": 18.0
+    },
+    {
+     "line": "Tries to act nonchalant, but there was a time",
+     "trend": "tries-to-act-nonchalant-but-there-was-a-time",
+     "story": "Mausaji coolly lectures the family that only fools fall for prize calls, then the old video shows him dancing with a 'processing fee' receipt and buying sweets for a lottery that never came.",
+     "ending": "His phone buzzes 'You have won!' and the whole family dives for it before he can.",
+     "mark": 15.0
+    }
+   ]
   }
  ],
- "updated": "2026-12-25T05:40:07+00:00"
+ "updated": "2026-12-27T17:13:49+00:00"
 }

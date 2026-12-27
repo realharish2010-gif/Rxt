@@ -1221,7 +1221,8 @@
     "topic_cluster": "credit",
     "objective": "educate"
    },
-   "tags_by": "gemini"
+   "tags_by": "gemini",
+   "by_hand": null
   },
   "18082291937765050": {
    "topic": "Red flag, green flag: a first date's money moves (checking prices, paying a date bill with grocery money, saying yes to a split)",
@@ -1358,8 +1359,7 @@
     "topic_cluster": "family and social money",
     "objective": "entertain"
    },
-   "tags_by": "gemini",
-   "by_hand": null
+   "tags_by": "gemini"
   },
   "18363263683170823": {
    "media_id": "18363263683170823",
@@ -1502,8 +1502,7 @@
     "topic_cluster": "spending habits",
     "objective": "educate"
    },
-   "tags_by": "gemini",
-   "by_hand": null
+   "tags_by": "gemini"
   },
   "17921816763470955": {
    "topic": "Starting early vs starting late: 10 early years of ₹3,000 a month beside 25 later years of the same ₹3,000 a month",
@@ -1643,8 +1642,7 @@
     "topic_cluster": "investing and compounding",
     "objective": "educate"
    },
-   "tags_by": "gemini",
-   "by_hand": null
+   "tags_by": "gemini"
   },
   "17963280165018177": {
    "media_id": "17963280165018177",
@@ -1800,7 +1798,8 @@
     "topic_cluster": "emergency fund",
     "objective": "entertain"
    },
-   "tags_by": "gemini"
+   "tags_by": "gemini",
+   "by_hand": null
   },
   "18459718135126641": {
    "topic": "Automating small savings habits and plain-language guidance",
@@ -1835,10 +1834,7 @@
     "topic_cluster": "saving",
     "objective": "educate"
    },
-   "tags_by": "gemini",
-   "by_hand": null,
-   "genre": null,
-   "style": null
+   "tags_by": "gemini"
   },
   "18029233541715423": {
    "topic": "A 2 AM shopping cart cooling off in the fridge",
@@ -1958,7 +1954,8 @@
     "topic_cluster": "spending habits",
     "objective": "entertain"
    },
-   "tags_by": "gemini"
+   "tags_by": "gemini",
+   "by_hand": null
   },
   "18123626627598390": {
    "topic": "Looking rich vs being rich: a broke man is mistaken for a donor for one night",
@@ -2092,7 +2089,8 @@
     "topic_cluster": "family and social money",
     "objective": "entertain"
    },
-   "tags_by": "gemini"
+   "tags_by": "gemini",
+   "by_hand": null
   },
   "18182106889452278": {
    "media_id": "18182106889452278",
@@ -2256,8 +2254,7 @@
     "topic_cluster": "spending habits",
     "objective": "educate"
    },
-   "tags_by": "gemini",
-   "by_hand": null
+   "tags_by": "gemini"
   },
   "18082481090744476": {
    "topic": "dunking a biscuit in chai",
@@ -2317,8 +2314,7 @@
     "topic_cluster": "family and social money",
     "objective": "entertain"
    },
-   "tags_by": "gemini",
-   "by_hand": null
+   "tags_by": "gemini"
   },
   "18013703502061450": {
    "topic": "Red flag, green flag: secret savings out of a couple's joint account (Mummy's emergency fund vs Papa's bike)",
@@ -2464,7 +2460,8 @@
     "topic_cluster": "emergency fund",
     "objective": "educate"
    },
-   "tags_by": "gemini"
+   "tags_by": "gemini",
+   "by_hand": null
   },
   "18115024229310451": {
    "media_id": "18115024229310451",
@@ -2598,8 +2595,7 @@
     "topic_cluster": "spending habits",
     "objective": "educate"
    },
-   "tags_by": "gemini",
-   "by_hand": null
+   "tags_by": "gemini"
   },
   "17909534214433581": {
    "media_id": "17909534214433581",
@@ -2756,8 +2752,7 @@
     "topic_cluster": "emergency fund",
     "objective": "educate"
    },
-   "tags_by": "gemini",
-   "by_hand": null
+   "tags_by": "gemini"
   },
   "18117185186281353": {
    "topic": "A fixed ₹5,000 a month against saving one rupee more every day for a year",
@@ -2884,7 +2879,8 @@
     "topic_cluster": "saving",
     "objective": "educate"
    },
-   "tags_by": "gemini"
+   "tags_by": "gemini",
+   "by_hand": null
   },
   "17999349665847150": {
    "topic": "Busting myths about seeking money guidance",
@@ -2919,10 +2915,7 @@
     "topic_cluster": "about RXT",
     "objective": "promote RXT"
    },
-   "tags_by": "gemini",
-   "by_hand": null,
-   "genre": null,
-   "style": null
+   "tags_by": "gemini"
   },
   "18004957404044266": {
    "media_id": "18004957404044266",
@@ -2984,10 +2977,7 @@
     "topic_cluster": "budgeting",
     "objective": "educate"
    },
-   "tags_by": "gemini",
-   "by_hand": null,
-   "genre": null,
-   "style": null
+   "tags_by": "gemini"
   },
   "18045441725894670": {
    "topic": "Measuring financial progress against personal goals instead of peer comparison",
@@ -3027,8 +3017,159 @@
     "topic_cluster": "spending habits",
     "objective": "educate"
    },
+   "tags_by": "gemini",
+   "by_hand": null,
+   "genre": null,
+   "style": null
+  },
+  "18131504680905356": {
+   "topic": "Scam exposed: a secret double-money plan where each 'profit' is the next person's deposit",
+   "hook": "IN THIS TOWN, everyone knows the secret except me",
+   "template": "reel",
+   "content_type": "worked example with numbers",
+   "angle": "educational",
+   "slot": "extra",
+   "post_time": "22:41",
+   "local_day": "2026-12-27",
+   "format": "reel",
+   "reel_genre": "scam-exposed",
+   "reel_visual_style": "photorealism",
+   "reel_engine": "blender",
+   "reel_director": "claude",
+   "reel_format": "Scam exposed, before and after",
+   "reel_length": "long",
+   "hook_mark": 58.0,
+   "viral_trend": "in-this-town",
+   "viral_element": "phrase",
+   "viral_kept": true,
+   "patterns": [
+    "chapter-icon-row-shows-progress"
+   ],
+   "run_id": "52143023159",
+   "forced": true,
+   "media_id": "18131504680905356",
+   "folder": "2026-12-27_171413",
+   "published_at": "2026-12-27T19:19:51+00:00",
+   "idea": "Kavya, the only one left out of her town's secret double-money plan, ties a red thread on Uncle's money and watches it come back as Aunty's 'profit'",
+   "set": "A stony hill trail in morning sun; log cabins on a meadow; St Mark's clock-tower square in soft early light; a park path under dark pines against the low sun",
+   "spine": "Everyone in town knows the secret except Kavya, so she keeps hauling tiffins alone, but one tiffin clinks with coins and 'guaranteed double', so she ties a red thread on the money Uncle pays into the plan, but the same thread turns up on Aunty's 'profit', so Kavya knows the profit is just Uncle's money and calls the police, so when the plan's boss shows his VIP secret, a packed suitcase, the constable is already there with a lunch box",
+   "on_screen": [
+    "IN THIS TOWN,",
+    "EVERYONE KNOWS",
+    "THE SECRET",
+    "EXCEPT ME",
+    "HUSS",
+    "HUSS",
+    "HUSS",
+    "ONE TIFFIN CLINKS…",
+    "“GUARANTEED DOUBLE!”",
+    "RED FLAG 1",
+    "UNCLE PAYS ₹10,000",
+    "INTO “THE PLAN”",
+    "BEFORE: I TIE A THREAD",
+    "NEXT DAY",
+    "AUNTY'S “PROFIT”",
+    "AFTER: SAME THREAD!",
+    "HER PROFIT =",
+    "UNCLE'S MONEY",
+    "RED FLAG 2",
+    "I CALL THE POLICE",
+    "THE PLAN’S BOSS",
+    "VIP SECRET:",
+    "A PACKED SUITCASE",
+    "IN THIS TOWN,",
+    "EVERYONE PACKS LUNCH.",
+    "YOU PACKED EARLY."
+   ],
+   "voiceover": [
+    "In this town, everyone knows the secret... except me.",
+    "Huss. Huss. Huss.",
+    "Then one clinked: guaranteed double!",
+    "So I tied red thread on Uncle's ten thousand rupees.",
+    "Next day, Aunty showed her profit...",
+    "Same red thread!",
+    "Her profit was Uncle's money.",
+    "So I called the police.",
+    "The VIP secret? A packed suitcase.",
+    "In this town, everyone packs lunch. You packed early."
+   ],
+   "camera": "Keeps pulling back (she sees more than the town does): one move across four places, two matching top-down-ish inserts of the red-threaded box as before and after",
+   "cta": "YOU PACKED EARLY.",
+   "caption": "Everyone in Kavya's town was in on the secret. What's the weirdest 'double your money' message YOU have ever got?\nSend this to the relative who keeps forwarding 'guaranteed' schemes.\nFollow RXT for better financial health\n#ScamAlert #MoneySafety #PersonalFinanceIndia #FinancialLiteracy\n\nMountain scenery: © swisstopo",
+   "duration_s": 25.0,
+   "idea_scores": [
+    {
+     "concept": "Red thread: Kavya, left out of the secret double-money plan, marks Uncle's money and sees it come back as Aunty's 'profit'",
+     "scores": {
+      "past_results": 6,
+      "audience_relevance": 9,
+      "trend_fit": 9,
+      "shareability": 8,
+      "save_value": 7,
+      "educational_value": 9,
+      "brand_fit": 9,
+      "growth_potential": 8
+     },
+     "total": 65,
+     "reason": "One visible object proves the scam without any maths; family and social money is the best measured topic (1.55x, medium confidence)."
+    },
+    {
+     "concept": "Seat number: everyone in town holds a numbered 'double money' token, and Kavya notices payouts only happen when a new number joins",
+     "scores": {
+      "past_results": 5,
+      "audience_relevance": 8,
+      "trend_fit": 8,
+      "shareability": 7,
+      "save_value": 7,
+      "educational_value": 9,
+      "brand_fit": 8,
+      "growth_potential": 7
+     },
+     "total": 59,
+     "reason": "Clear rule of the scam, but tokens and numbers are harder to read at a glance than a red thread."
+    },
+    {
+     "concept": "Group chat: Kavya is added last to the secret group and finds every 'received, thank you' screenshot is the same one",
+     "scores": {
+      "past_results": 5,
+      "audience_relevance": 9,
+      "trend_fit": 6,
+      "shareability": 8,
+      "save_value": 6,
+      "educational_value": 7,
+      "brand_fit": 8,
+      "growth_potential": 7
+     },
+     "total": 56,
+     "reason": "Very relatable, but screens full of text are weak pictures and lose the trend's lone worker."
+    }
+   ],
+   "levers": {
+    "hook_type": "mystery or open loop",
+    "structure": "before and after",
+    "cta_type": "question to comment",
+    "topic_cluster": "scams and safety",
+    "objective": "entertain",
+    "test": "structure = before and after: the same threaded box, BEFORE on Uncle's stool and AFTER as Aunty's profit",
+    "opportunity": null
+   },
+   "genre": "scam-exposed",
+   "style": "photorealism",
+   "music": "breathtaker",
+   "record": "full",
+   "target_audience": "RXT is a financial health clinic. It helps individuals build financial health through simple financial education and guidance: budgeting, saving, debt, credit, emergency funds, insurance basics, and making informed money decisions. The audience is everyday people who feel unsure about money and want",
+   "permalink": "https://www.instagram.com/reel/Dhdqaf8qv2I/",
+   "posted_at": "2026-12-27T19:19:45+00:00",
+   "tag_answers": 1,
+   "tags": {
+    "hook_type": "mystery or open loop",
+    "structure": "mini story with a twist",
+    "cta_type": "question to comment",
+    "topic_cluster": "scams and safety",
+    "objective": "educate"
+   },
    "tags_by": "gemini"
   }
  },
- "updated": "2026-12-27T18:00:42+00:00"
+ "updated": "2026-12-27T19:22:01+00:00"
 }

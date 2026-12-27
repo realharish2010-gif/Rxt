@@ -1,10 +1,10 @@
 # Analytics intelligence
 
-Updated 2026-12-27T18:00:42+00:00 UTC. Posts with numbers: 35 Reels, 9 carousels/photos. Group results are correlations, shrunk toward typical; 'low' confidence can easily be chance.
+Updated 2026-12-27T19:22:01+00:00 UTC. Posts with numbers: 35 Reels, 9 carousels/photos. Group results are correlations, shrunk toward typical; 'low' confidence can easily be chance.
 
 ## People watch, but few follow
 
-- What: 7857 accounts were reached in the last 7 days and followers changed by +13.
+- What: 7809 accounts were reached in the last 7 days and followers changed by +14.
 - Likely why: Likely: Reels are enjoyable on their own but do not show what else the account offers, so there is no reason to follow for more (estimated: Instagram gives no per-Reel follows).
 - Try: Test an ending that promises a series ('part 2 tomorrow') or names what following gets, on half the Reels for 2 weeks.
 - Measure: Followers gained per 1,000 accounts reached, test Reels vs the rest, 14 days. (check on 2027-01-10)
@@ -13,12 +13,12 @@ Updated 2026-12-27T18:00:42+00:00 UTC. Posts with numbers: 35 Reels, 9 carousels
 
 | Check | Status | Note |
 |---|---|---|
-| Reach turning into followers | flagged | +13 followers from 7857 accounts reached in 7 days (1.7 per 1,000) |
+| Reach turning into followers | flagged | +14 followers from 7809 accounts reached in 7 days (1.8 per 1,000) |
 | Engaging Reels that do not spread | ok | 0 of the last 13 Reels |
 | Strong first day that fades | not enough data | 1 Reels with 1- and 7-day views, needs 6 |
 | Viewers watching less of each Reel | ok | median watch-through 38% (last 5) vs 39% (5 before); estimated |
 | Profile visits turning into follows | not enough data | Instagram gives profile visits per post only for carousels and photos; 5 so far, needs 20 |
-| Content attracting the wrong audience | unavailable | Instagram shares audience demographics only from 100 followers (now 319) |
+| Content attracting the wrong audience | unavailable | Instagram shares audience demographics only from 100 followers (now 321) |
 
 ## Reels by genre
 

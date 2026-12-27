@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated_at": "2026-12-27T18:00:42+00:00",
+ "updated_at": "2026-12-27T19:22:01+00:00",
  "counts": {
   "reel": 35,
   "feed": 9
@@ -4650,7 +4650,7 @@
    "id": "reach_to_follow",
    "name": "Reach turning into followers",
    "status": "flagged",
-   "note": "+13 followers from 7857 accounts reached in 7 days (1.7 per 1,000)"
+   "note": "+14 followers from 7809 accounts reached in 7 days (1.8 per 1,000)"
   },
   {
    "id": "engaged_low_reach",
@@ -4680,26 +4680,26 @@
    "id": "audience_fit",
    "name": "Content attracting the wrong audience",
    "status": "unavailable",
-   "note": "Instagram shares audience demographics only from 100 followers (now 319)"
+   "note": "Instagram shares audience demographics only from 100 followers (now 321)"
   }
  ],
  "findings": [
   {
    "id": "reach_to_follow",
    "title": "People watch, but few follow",
-   "what": "7857 accounts were reached in the last 7 days and followers changed by +13.",
+   "what": "7809 accounts were reached in the last 7 days and followers changed by +14.",
    "evidence": {
-    "reach_7d": 7857,
-    "followers_gained": 13,
-    "per_1k": 1.65,
+    "reach_7d": 7809,
+    "followers_gained": 14,
+    "per_1k": 1.79,
     "days": [
-     "2026-12-20",
      "2026-12-21",
      "2026-12-22",
      "2026-12-23",
      "2026-12-24",
      "2026-12-25",
-     "2026-12-26"
+     "2026-12-26",
+     "2026-12-27"
     ]
    },
    "why": "Likely: Reels are enjoyable on their own but do not show what else the account offers, so there is no reason to follow for more (estimated: Instagram gives no per-Reel follows).",
@@ -4829,6 +4829,22 @@
    "accounts_engaged": 13,
    "complete": true,
    "at": "2026-12-26T20:12:25+00:00"
+  },
+  {
+   "day": "2026-12-27",
+   "followers": 321,
+   "media_count": 519,
+   "reach": 678,
+   "reach_follower": 19,
+   "reach_non_follower": 661,
+   "views": 814,
+   "views_follower": 72,
+   "views_non_follower": 742,
+   "total_interactions": 9,
+   "profile_links_taps": 0,
+   "accounts_engaged": 9,
+   "complete": true,
+   "at": "2026-12-27T19:21:12+00:00"
   }
  ],
  "availability": {
@@ -4859,5 +4875,5 @@
    "audience demographics (under 100 followers)"
   ]
  },
- "updated": "2026-12-27T18:00:42+00:00"
+ "updated": "2026-12-27T19:22:01+00:00"
 }

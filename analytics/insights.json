@@ -1488,5 +1488,61 @@
     },
     "measured_at": "2026-12-27T10:38:37+00:00",
     "age_days": 3.0
+  },
+  "17920896303502490": {
+    "media_id": "17920896303502490",
+    "posted_at": "2026-12-24T14:30:31+00:00",
+    "permalink": "https://www.instagram.com/reel/DhVa7wJMIlB/",
+    "caption": "Team Kaasu or Team Velli? 🏊\nSame pool: Kaasu paid ₹1,500 a month and stopped after May, so ₹1,500 × 5 = ₹7,500.\nVelli paid ₹12,000 for the year and swam the same 5 months: ₹4,500 more, or ₹2,400 a swimming month.\nThe yearly pass wins only past 8 months (₹1,500 × 8 = ₹12,000). Example prices; refunds, extra fees and price changes are left out.\nFollow RXT for the next race.\n#RXT #YaaruJeyippa #MoneyTips #SpendingHabits\n\nEducational content only. This is not personalised financial advice.",
+    "topic": "A pool's monthly fee against its yearly pass, when swimming stops with the monsoon",
+    "template": "reel",
+    "hook": "One coin wastes ₹4,500",
+    "folder": "2026-12-24_113921",
+    "content_type": "worked example with numbers",
+    "angle": "educational",
+    "slot": "evening",
+    "post_time": "20:00",
+    "local_day": "2026-12-24",
+    "format": "reel",
+    "reel_length": "own",
+    "patterns": [
+      "open-with-a-bold-claim",
+      "main-payoff-held-back-until-late"
+    ],
+    "reel_genre": "who-wins",
+    "reel_visual_style": "cinematic-real",
+    "reel_style_by": "genre",
+    "reel_engine": "blender",
+    "reel_director": "claude",
+    "reel_format": "Yaaru jeyippa? (Who wins?): a pool race, Kaasu pays monthly, Velli pays the year",
+    "metrics": {
+      "reach": 188,
+      "saved": 0,
+      "shares": 0,
+      "likes": 5,
+      "comments": 0,
+      "views": 235,
+      "ig_reels_avg_watch_time": 6041
+    },
+    "measured_at": "2026-12-27T17:12:37+00:00",
+    "age_days": 3.0
+  },
+  "18115024229310451": {
+    "media_id": "18115024229310451",
+    "posted_at": "2026-12-24T11:01:30+00:00",
+    "permalink": "https://www.instagram.com/reel/DhVDAiZjiwT/",
+    "caption": "",
+    "format": "reel",
+    "metrics": {
+      "reach": 42,
+      "saved": 0,
+      "shares": 0,
+      "likes": 2,
+      "comments": 0,
+      "views": 56,
+      "ig_reels_avg_watch_time": 2079
+    },
+    "measured_at": "2026-12-27T17:12:37+00:00",
+    "age_days": 3.0
   }
 }
