@@ -59,9 +59,14 @@ class Choosing(unittest.TestCase):
             tried.add(p)
             have[p] = {"type": pp.type_of(p, photos[p]), "made": f"2027-01-{day + 1:02d}"}
             got.append(p.split("_")[0])
-        self.assertEqual(got, ["mall", "road", "sea"] * 4)
+        for n in range(4):
+            self.assertEqual(sorted(got[3 * n:3 * n + 3]), ["mall", "road", "sea"])                     # each once a round
+        self.assertTrue(all(a != b for a, b in zip(got, got[1:])), got)                                 # never the same twice in a row
+        self.assertNotEqual(got[:3] * 4, got)                                                           # and every round is shuffled anew
         self.assertIsNone(pp.pick(photos, tried, have, rng))
-        self.assertEqual(pp.type_of(pp.pick(photos, set(), {}, rng, {"mall"}), photos["road_0"]), "street")
+        self.assertEqual({pp.pick(photos, set(), {}, rng, {"mall", "beach"}).split("_")[0] for _ in range(9)}, {"road"})
+        after = {"x": {"type": "street", "made": "2027-01-01"}, "y": {"type": "mall", "made": "2026-12-31"}, "z": {"type": "beach", "made": "2026-12-30"}}
+        self.assertEqual({pp.pick(photos, set(), after, rng).split("_")[0] for _ in range(9)}, {"mall"})    # after a street something indoors
 
     def test_about_every_fourth_place_is_there_at_night(self):
         photos = {f"road_{n}": photo() for n in range(40)} | {f"road_night_{n}": photo() for n in range(9)}
@@ -151,7 +156,8 @@ class Night(unittest.TestCase):
             self.assertIsNone(pp.night())                                 # the backup run tries as many again
             self.assertEqual(len(pp.nights()), 2 * pp.TRIES)
             self.assertIn("none made a good place", pp.needed())
-            self.assertEqual([n["type"] for n in pp.nights()], [t for t in ("street", "beach", "park", "mountain", "forest", "lake") for _ in range(pp.EACH)][:2 * pp.TRIES])
+types = [n["type"] for n in pp.nights()]
+            self.assertLessEqual(max(map(types.count, types)), pp.EACH)   # after some bad photos of one type it is another one's turn
         self.assertEqual(len({n["photo"] for n in pp.nights()}), 2 * pp.TRIES)
 
     def test_when_everything_breaks_the_run_fails(self):

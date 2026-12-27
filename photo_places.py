@@ -3,7 +3,7 @@
 A place starts from ONE real 360-degree photo: somebody stood there with a tripod and photographed everything around in
 the full range of its light. Poly Haven gives about 900 such photos away for any use (CC0). The night job
 (.github/workflows/places.yml)
-  1. picks a photo that has not been tried yet, of the type of place whose turn it is (TYPES: malls, streets, cinemas, beaches...),
+  1. picks a photo that has not been tried yet, of the type of place whose turn it is (TYPES, shuffled: malls, streets, cinemas...),
      about every fourth one taken at night;
   2. measures how far away everything in it is and where the ground lies (photo_measure.py), and finds the directions
      worth filming in;
@@ -52,8 +52,8 @@ GOLD = (.66, .47, .08)             # the coin's face in a finished frame, as Har
 SINK = .045                        # metres shoes sink into grass, sand or snow
 IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
 
-# The types of places, in the order the machine goes through them: another one every night, indoors and outdoors in turn (Harish chose
-# the list on 2026-12-27). Of each: its name, is it indoors (None: some are), and which of the library's own categories belong to it.
+# The types of places: another one every night, shuffled (Harish chose the list on 2026-12-27). Of each: its name, is it indoors
+# (None: some are), and which of the photo library's own categories belong to it.
 TYPES = {
     "finance": ("banks & finance districts", None, None),                 # a mixed bag, see OWN
     "mall": ("malls & markets", True, r"/Malls & Markets"),
@@ -139,19 +139,21 @@ def dark(name, photo):
 
 
 def pick(photos, tried, have, rng, skip=()):
-    """The next photo to try: of the type of place that waited longest for its turn, liked by other people, never one that was tried.
-    skip: the types that had their chances tonight."""
+    """The next photo to try. The types of places are shuffled like cards: each has its turn once a round, never the same one twice in
+    a row, and it goes back and forth between indoors and outdoors while it can. Of the type drawn a photo many people like, never one
+    that was tried. skip: the types that had their chances tonight."""
     left = {}
     for k, v in photos.items():
         if k not in tried and type_of(k, v) not in skip and fits(k, v):
             left.setdefault(type_of(k, v), []).append(k)
     if not left:
         return None
-    last = {}
-    for p in have.values():
-        last[p.get("type")] = max(last.get(p.get("type"), ""), p.get("made", ""))
-    order = list(TYPES)
-    names = sorted(left[min(left, key=lambda t: (last.get(t, ""), order.index(t)))])
+    types = [p.get("type") for p in sorted(have.values(), key=lambda p: p.get("made", ""))]
+    turn = [t for t in left if types.count(t) == min(map(types.count, left))]
+    if types and types[-1] in TYPES:
+        for good in (lambda t: t != types[-1], lambda t: TYPES[t][1] != TYPES[types[-1]][1]):
+            turn = [t for t in turn if good(t)] or turn
+    names = sorted(left[rng.choice(sorted(turn))])
     at_night = [k for k in names if dark(k, photos[k])]
     if at_night and sum(p.get("dark", False) for p in have.values()) * DARK <= len(have):
         names = at_night
