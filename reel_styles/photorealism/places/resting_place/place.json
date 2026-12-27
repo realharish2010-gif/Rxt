@@ -24,7 +24,7 @@
    "colour": [1.0, 0.8483, 0.652]
   }
  },
- "data": {},
+ "data": {"commit": "927e10d6fe0f668221cbe52c95088f12e55ef8ea", "file": "resting_place-2.bin", "sha256": "7e99cad33e44ccae98f2f4a33969472852d7e3381182f7dc2926024cd973a0d4", "bytes": 29061152},
  "samples": [8, 8],
  "work": 0.3,
  "transparent": true,

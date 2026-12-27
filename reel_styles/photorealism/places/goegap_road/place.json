@@ -23,7 +23,7 @@
    "colour": [1.0, 0.5887, 0.2215]
   }
  },
- "data": {},
+ "data": {"commit": "d66b6e6105f1f8b56e12f2864fc90482829cf6d3", "file": "goegap_road-2.bin", "sha256": "972a1cdef2ddd21dc213f6634fc7b940f02922a982027d8ad88b02965d3f86df", "bytes": 43909152},
  "samples": [8, 8],
  "work": 0.3,
  "transparent": true,

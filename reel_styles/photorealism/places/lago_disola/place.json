@@ -1,8 +1,8 @@
 {
- "title": "Alpine forest and frozen lake",
- "about": "bright midday sun, crisp winter light, clear blue sky",
+ "title": "Frozen lake in the Alps",
+ "about": "clear spring day, snow on the lake, sunny",
  "kind": "Mountains & Hills",
- "made": "2026-12-25",
+ "made": "2026-12-27",
  "source": {
   "photo": "lago_disola",
   "from": "Poly Haven (CC0)",
@@ -23,7 +23,7 @@
    "colour": [1.0, 0.8198, 0.6838]
   }
  },
- "data": {"commit": "91bfa3023fb2c7998e3d575c4ee69aa016214dd3", "file": "lago_disola-1.bin", "sha256": "668499067b069969de13d01a1d768a3c925e7b8b4ed83bdf7dc3e2dd0e9d33b9", "bytes": 43520032},
+ "data": {"commit": "f96f367d6bdd869d8814342936a21ccfae3235cb", "file": "lago_disola-3.bin", "sha256": "df48a34612fa935ff05ecbd43e79fa0eec452b24011a4eabc68a1881ee9cb736", "bytes": 53084192},
  "samples": [8, 8],
  "work": 0.3,
  "transparent": true,
@@ -54,12 +54,12 @@
   "vignette": 0.16,
   "grain": 0.0075,
   "scale": 0.555,
-  "ev": 0.24
+  "ev": 0.25
  },
  "spots": {
-  "path": {"about": "rocky path with tall pine trees", "mark": [-2.291, -0.2], "az": -95, "view": [-113, -77], "cam": [[-0.75, -1.9, 0.3], [0.2, 1.4, 2.1]], "room": 0.7, "gold": [1.01, 0.87, 0.74]},
-  "ground": {"about": "rocky ground in front of dense forest", "mark": [-2.13, 1.491], "az": -55, "view": [-73, -37], "cam": [[-0.35, -1.9, 0.3], [0.35, 1.7, 2.1]], "room": 0.7, "gold": [1.15, 0.98, 0.83]},
-  "lake": {"about": "frozen lake with snowy mountain backdrop", "mark": [1.992, -1.15], "az": 120, "view": [102, 138], "cam": [[-0.75, -1.9, 0.3], [0.75, 1.4, 2.1]], "room": 0.7, "gold": [1.42, 1.34, 1.14]},
-  "shoreline": {"about": "icy shoreline and snowy mountain peak", "mark": [2.9, 0.0], "az": 90, "view": [72, 108], "cam": [[-0.75, -1.9, 0.3], [0.75, 2.0, 2.1]], "room": 0.7, "gold": [1.29, 1.17, 1.0]}
+  "slope": {"about": "fir trees on a rocky slope", "mark": [-2.291, -0.2], "az": -95, "view": [-113, -77], "cam": [[-0.75, -1.9, 0.3], [0.2, 1.4, 2.1]], "room": 0.7, "gold": [1.01, 0.87, 0.74]},
+  "forest": {"about": "dark forest with dry grass", "mark": [-2.13, 1.491], "az": -55, "view": [-73, -37], "cam": [[-0.35, -1.9, 0.3], [0.75, 1.7, 2.1]], "room": 0.7, "gold": [1.15, 0.97, 0.83]},
+  "mountains": {"about": "frozen lake below wooded mountains", "mark": [1.992, -1.15], "az": 120, "view": [102, 138], "cam": [[-0.75, -1.9, 0.3], [0.75, 1.4, 2.1]], "room": 0.7, "gold": [1.41, 1.33, 1.13]},
+  "lake": {"about": "snowy peaks across the frozen lake", "mark": [2.9, 0.0], "az": 90, "view": [72, 108], "cam": [[-0.75, -1.9, 0.3], [0.75, 2.0, 2.1]], "room": 0.7, "gold": [1.28, 1.16, 0.99]}
  }
 }

@@ -71,6 +71,25 @@ def _read(X, Y, Z, pic, c):
     return (pic[iv, i0, c] * (1 - fu) + pic[iv, i1, c] * fu) * (1 - fv) + (pic[iv + 1, i0, c] * (1 - fu) + pic[iv + 1, i1, c] * fu) * fv
 
 
+@nb.njit(fastmath=True, cache=True, inline="always")
+def _elsewhere(X, Y, Z, pic, most=6.):
+    """How far aside (columns, rows) to look for what is behind a thing. Where one point looks to the one side and the next one to the
+    other, there is nothing in between: a mean of the two would run over everything that lies there, a thin bright line in the frame."""
+    h, w = pic.shape[:2]
+    u = (math.atan2(X, Y) / (2 * math.pi) + .5) * w - .5
+    v = min(max((.5 - math.asin(Z / math.sqrt(X * X + Y * Y + Z * Z)) / math.pi) * h - .5, 0.), h - 1.001)
+    iu, iv = math.floor(u), int(v)
+    fu, fv = u - iu, v - iv
+    i0, i1 = int(iu) % w, int(iu + 1) % w
+    a, b, c, d = pic[iv, i0], pic[iv, i1], pic[iv + 1, i0], pic[iv + 1, i1]
+    for k in (0, 1):
+        if max(a[k], b[k], c[k], d[k]) - min(a[k], b[k], c[k], d[k]) > most:
+            one = (d if fu > .5 else c) if fv > .5 else (b if fu > .5 else a)
+            return one[0], one[1]
+    g, i, j, m = (1 - fu) * (1 - fv), fu * (1 - fv), (1 - fu) * fv, fu * fv
+    return a[0] * g + b[0] * i + c[0] * j + d[0] * m, a[1] * g + b[1] * i + c[1] * j + d[1] * m
+
+
 @nb.njit(**PAR)
 def things(MT, fT, sT, H, W, eye, near, rim, least, n=56, first=.8):
     """What stands in front of the walls: (how far it is behind every pixel, how much of the pixel it covers). A ray meets it where
@@ -131,8 +150,9 @@ def _look(MT, fT, sT, Z, eye, im, light, sub, aside):
                 u = (math.atan2(X, Y) / (2 * math.pi) + .5) * w - .5
                 v = (.5 - math.asin(V / math.sqrt(X * X + Y * Y + V * V)) / math.pi) * h - .5
                 if aside.shape[0] > 1:
-                    u += _read(X, Y, V, aside, 0) * big
-                    v += _read(X, Y, V, aside, 1) * big
+                    du, dv = _elsewhere(X, Y, V, aside)
+                    u += du * big
+                    v += dv * big
                 v = min(max(v, 1.), h - 2.001)
                 iu, iv = int(math.floor(u)), int(v)
                 cx, cy = _cubic(u - iu), _cubic(v - iv)

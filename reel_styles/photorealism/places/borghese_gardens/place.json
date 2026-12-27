@@ -23,7 +23,7 @@
    "colour": [1.0, 0.7566, 0.6595]
   }
  },
- "data": {},
+ "data": {"commit": "d43aad2cbb0c45b106bfc7ded207fdbc853d11d5", "file": "borghese_gardens-2.bin", "sha256": "7dca55060473f5e35382efc8a0b4aece457751d500e6ad357783ef58ec60d48d", "bytes": 75827232},
  "samples": [8, 8],
  "work": 0.3,
  "transparent": true,

@@ -15,7 +15,7 @@
   "ground": [0.2868, 0.2242, 0.1911],
   "lit": [0.10624, 0.07919, 0.06793]
  },
- "data": {},
+ "data": {"commit": "b9208b195fc4cc092ef5923594ca7c98fed3d4a9", "file": "mirrored_hall-2.bin", "sha256": "76849b7b00e48602cec5d56bdf72d9ca0739e684ab11196dad44eaf433f081e2", "bytes": 51968032},
  "samples": [8, 8],
  "work": 0.3,
  "transparent": true,

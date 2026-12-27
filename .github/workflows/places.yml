@@ -5,9 +5,6 @@ name: New place
 # spare Reel (reserve.yml) needs its render helpers. GitHub's own schedule is only the backup; the first step ends the extra runs.
 # It never touches a post. By hand: Run workflow, with a photo's id from polyhaven.com/hdris to get that very place.
 on:
-  push:  # TEST ONLY, comes out again before this is merged
-    branches: ["claude/project-thread-sihqnn"]
-    paths: [".github/workflows/places.yml"]
   workflow_run:
     workflows: ["Daily health check"]
     types: [completed]

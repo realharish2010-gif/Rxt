@@ -40,6 +40,8 @@ NETS = {   # file -> (address, pinned to one version; its sha256)
 LUMA = np.array([.2126, .7152, .0722], np.float32)
 MAP = (2048, 4096)                 # rows and columns of the map of distances (11 a degree)
 SUN = 200.0                        # the photo's brightest points are held at this many times middle grey's light
+MIRRORED = 8                       # degrees: what comes into sight behind things is mirrored from beside them; from further aside than that it looks wrong
+UNEVEN = .8                        # columns: how much what is put behind things may jump from row to row
 RELIEF = .35                       # networks see the ends of a thing too far away, as if everything were round: that much of it is kept
 
 
@@ -296,9 +298,40 @@ def _layer(mask, inv, hides, behind, air, soft=5, reach=40):
     # small gaps, between a post and the lamps on it, go with it, and the outline is made plain: what is put there looks calmer
     k = (4 * h // 180 | 1, w * 13 // 3600 | 1)
     hole = _round(hidden.astype(np.float32), 60, lambda y: cv2.GaussianBlur(cv2.morphologyEx(y, cv2.MORPH_CLOSE, np.ones(k, np.uint8)), (0, 0), 6)) > .5
+    hole = (hole & ~free & ~moves_along) | hidden
     aside = np.zeros((h, w, 2), np.float32)
-    aside[..., 0] = _across((hole & ~free & ~moves_along) | hidden, (hides != 0) | air) + hides
+    aside[..., 0] = _across(hole, (hides != 0) | air)
+    aside[..., 1] = _level(aside[..., 0], behind)
+    # that is right for posts before a house; around leaves every row would look somewhere else: there to the nearest edge, whichever way
+    jumps = np.minimum(np.abs(np.diff(aside[..., 0], axis=0, prepend=0)), 9) * hole
+    wide_ = lambda y: _round(y.astype(np.float32), 60, lambda z: cv2.GaussianBlur(z, (0, 0), 14))
+    leaves = hole & (wide_(jumps) > UNEVEN * wide_(hole))
+    deep, c, r = _nearest(~hidden & (hides == 0))
+    k = 1 + np.minimum(1, reach / np.maximum(deep, 1e-3))
+    x, y = np.meshgrid(np.arange(w), np.arange(h))
+    any_way = np.stack([(c - x) * k, (r - y) * k], -1).astype(np.float32) * hidden[..., None]
+    there = hidden[np.clip(y + any_way[..., 1], 0, h - 1).astype(int), (x + any_way[..., 0]).astype(int) % w]  # another thing: only to its edge
+    any_way = np.where(there[..., None], np.stack([c - x, r - y], -1), any_way)
+    aside = np.where(leaves[..., None], any_way, aside).astype(np.float32)
+    aside[..., 0] += hides
     return {"near": near, "rim": rim, "aside": aside}
+
+
+def _level(across, behind, most=1.7):
+    """How many rows up or down the photo shows the same height on a wall that many columns aside: so the floors of a house and its
+    rows of windows go on straight, however slanted they are in the photo. The ground and the sky need none of that."""
+    h, w = across.shape
+    y, x = np.nonzero(across)
+    e = elevation(h).ravel()
+    flat = behind / np.cos(e)[:, None].astype(np.float32)                 # one over the level distance
+    here, to, r = flat[y, x], (x + across[y, x]).astype(int) % w, y
+    for _ in range(3):
+        k = flat[r, to] / np.maximum(here, 1e-6)
+        k = np.where((here > 1 / 400) & (k < most) & (k > 1 / most), k, 1)
+        r = np.clip(np.rint((.5 - np.arctan(np.tan(e[y]) * k) / np.pi) * h - .5), 0, h - 1).astype(int)
+    rows = np.zeros((h, w), np.float32)
+    rows[y, x] = r - y
+    return rows
 
 
 def _across(hole, never, least=34):
@@ -343,7 +376,8 @@ def _depths(own, inv, seen_from, plane):
     _, c, r = _nearest(inside | thin)
     inv = inv[r.astype(int), c.astype(int) % w] * own
     n, lab, box, _ = cv2.connectedComponentsWithStats(_twice(own))
-    lab, up, done = lab[:, :w], np.degrees(seen_from[:, 0]), np.zeros_like(own)
+    lab, up, done, was = lab[:, :w], np.degrees(seen_from[:, 0]), np.zeros_like(own), inv
+    inv = inv.copy()
     foot = (up > -9) & (up < 5)
     for i in range(1, n):
         x, y, wide, high, area = box[i]
@@ -374,17 +408,28 @@ def _depths(own, inv, seen_from, plane):
             far = float(np.median(inv[end + 1 - len(low):end + 1][low]))
             inv[y:end + 1][m] = far
             done[y:end + 1] |= m
-            # with everything that is part of it higher up: a crown, lamps
-            top, side = max(0, y - 40 * h // 180), 20 * w // 360
-            at_ = slice(top, max(top + 1, end - 2 * h // 180))
+            # with everything that is part of it higher up (lamps, a crown), however far away that was measured; further aside than 8 degrees less and less
+            top, side = max(0, y - 40 * h // 180), 16 * w // 360
             cols = np.arange(x - side, x + wide + side) % w
-            like = own[at_][:, cols] & (np.abs(np.log(np.maximum(inv[at_][:, cols], 1e-6) / far)) < .25)
-            n_, lab_ = cv2.connectedComponents(like.astype(np.uint8), connectivity=4)
-            whole = np.bincount(lab_[m[:, cols][:max(0, at_.stop - y)].nonzero()[0] + y - top, m[:, cols][:max(0, at_.stop - y)].nonzero()[1]], minlength=n_) > 0
-            whole[0] = False
-            rr, cc = np.nonzero(whole[lab_])
-            inv[rr + top, cols[cc]] = far
+            part = np.ascontiguousarray(np.log(np.maximum(was[top:end - 2 * h // 180][:, cols], 1e-6)).astype(np.float32))
+            wall = np.ones((part.shape[0] + 2, part.shape[1] + 2), np.uint8)
+            wall[1:-1, 1:-1] = ~own[top:end - 2 * h // 180][:, cols] | (np.abs(part - np.log(far)) > .6)
+            for r, c in np.argwhere(m[:, cols][:max(0, end - 2 * h // 180 - y)])[::40]:
+                if not wall[r + y - top + 1, c + 1]:
+                    cv2.floodFill(part, wall, (int(c), int(r + y - top)), 0, .06, .06, 4 | cv2.FLOODFILL_MASK_ONLY | 2 << 8)
+            rr, cc = np.nonzero(wall[1:-1, 1:-1] == 2)
+            near = np.clip(2 - np.maximum(side - cc, cc - side - wide + 1) / (8 * w / 360), 0, 1)
+            near = near * near * (3 - 2 * near)
+            inv[rr + top, cols[cc]] = np.exp(part[rr, cc] * (1 - near) + np.log(far) * near)
             done[rr + top, cols[cc]] = True
+            # and with small things beside it, which the networks saw elsewhere: lamps, signs
+            n_, lab_, box_, _ = cv2.connectedComponentsWithStats((own[top:end][:, cols] & ~done[top:end][:, cols]).astype(np.uint8))
+            for j in range(1, n_):
+                left, _, wide_, high_, _ = box_[j]
+                if max(wide_ * h, high_ * h) < 8 * h * h / 180 and max(side - left - wide_, left - side - wide) < 5 * w / 360:
+                    rr, cc = np.nonzero(lab_ == j)
+                    inv[rr + top, cols[cc]] = far
+                    done[rr + top, cols[cc]] = True
             cols = np.nonzero(m[-max(1, h // 360):].any(0))[0]
             for r in range(end + 1, h):
                 if plane[r, 0] >= far:
@@ -402,6 +447,32 @@ def _mean(own, x, g=8):
     less = np.where(on, _round(small, 12, lambda y: cv2.bilateralFilter(np.ascontiguousarray(y), 19, .15, 6)) - small, 0)
     big = lambda y: _round(y.astype(np.float32), 4, lambda z: cv2.resize(z, None, fx=g, fy=g, interpolation=cv2.INTER_LINEAR)[:, (g - 1) * 4:-(g - 1) * 4])
     return np.where(own, x + big(less) / np.maximum(big(on), 1e-3), x).astype(np.float32)
+
+
+def _without_posts(wall, narrow=25, most=.2):
+    """One over the distance of every column's wall, without what is narrow (degrees) and stands in front of it: a tree, a pillar, a
+    kiosk. The corner of a house comes towards the camera, too, but not in one jump: a stretch that goes on steadily (at most that much
+    nearer, as a share, per degree) from where there surely is a wall belongs to it. Behind a post the wall goes on from its one side
+    to the other; where the two sides are different walls, the further one does."""
+    w = len(wall)
+    wide = cv2.morphologyEx(np.concatenate([wall] * 3)[None], cv2.MORPH_OPEN, np.ones((1, int(narrow * w / 360) | 1), np.uint8))[0][w:2 * w]
+    sure = wall <= 1.2 * wide
+    t = np.log(wall)
+    calm = np.abs(np.roll(t, -3) - np.roll(t, 3)) < most * 6 * 360 / w
+    for way in (1, -1):
+        go = np.concatenate([sure, sure])[::way]
+        on = np.concatenate([calm, calm])[::way]
+        start = np.maximum.accumulate(np.where(go, np.arange(2 * w), -1))
+        off = np.maximum.accumulate(np.where(on | go, -1, np.arange(2 * w)))
+        reach = ((start >= 0) & (off < start))[::way]
+        sure = sure | (reach[w:] if way > 0 else reach[:w])
+    out, at_ = np.where(sure, wall, wide), np.nonzero(sure)[0]
+    for i, j in zip(at_, np.append(at_[1:], at_[:1] + w)):
+        if j - i > 1:
+            side = [float(np.median(wall[c % w][sure[c % w]])) for c in (np.arange(i - 9, i + 1), np.arange(j, j + 10))]
+            if max(side) < 1.6 * min(side):
+                out[np.arange(i + 1, j) % w] = np.interp(np.arange(i + 1, j), [i, j], side)
+    return out
 
 
 def _faces(own, inv, e, dirs, g=8, close=.035, tries=120):
@@ -651,10 +722,7 @@ def world(inv, eye, say=print):
     srt, many = np.sort(np.where(use, ih, np.inf)[:h0 // 2], 0), use.sum(0)
     wall = srt[np.minimum(many // 2, h0 // 2 - 1), np.arange(w0)]
     wall = np.where((many > 8) & np.isfinite(wall), np.maximum(wall, 1 / 300), 1 / 300).astype(np.float32)
-    # something narrow in front (a tree, a pillar, a kiosk) is no wall
-    k = int(25 * w0 / 360) | 1
-    wide = cv2.morphologyEx(np.concatenate([wall] * 3)[None], cv2.MORPH_OPEN, np.ones((1, k), np.uint8))[0][w0:2 * w0]
-    wall = np.where(wall > 1.2 * wide, wide, wall)
+    wall = _without_posts(wall)
     straight_, walls, jumps = straight(wall, foot)
     off_ = _blur1(np.log(straight_ / wall).clip(-.5, .5), 60)            # what is about as far away as the wall is put right with it
     right_ = lambda y, wall=wall: (y * np.exp(off_[None] * np.clip(1 - np.log(np.maximum(y, 1e-6) / wall[None]) / math.log(2), 0, 1))).astype(np.float32)
@@ -772,7 +840,7 @@ def pulled(shape, eye, x, y, z, az, turn=0.0, lens=22.0, H=128):
     if shape["near"].any():
         d = M[:3, 3] - (0, 0, eye) + deep[..., None] * rays_
         c, r = at(d, MAP[1], MAP[0])                                      # more than a narrow strip that is only mirrored looks wrong, too
-        bad |= (np.abs(cv2.remap(shape["aside"], c, r, cv2.INTER_NEAREST, borderMode=cv2.BORDER_WRAP)).max(-1) > 5 * MAP[1] / 360)[1:, 1:]
+        bad |= (np.abs(cv2.remap(shape["aside"], c, r, cv2.INTER_NEAREST, borderMode=cv2.BORDER_WRAP)).max(-1) > MIRRORED * MAP[1] / 360)[1:, 1:]
         zt, cover = photoview.things(M, f, 0., H, W, eye, shape["near"], shape["rim"][..., None], shape["least"])
         on = cover > .5
         whole = on[1:, 1:] & on[1:, :-1] & on[:-1, 1:]

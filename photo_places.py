@@ -44,7 +44,7 @@ API = "https://api.polyhaven.com/"
 AGENT = {"User-Agent": "photo-places-builder/1.0"}
 TRIES = 8                          # photos a run; a second run the same night tries as many again
 LONGEST = 75 * 60                  # seconds after which a run starts no other photo
-MOST = 100                         # places made from photos: about 4 GB of data, more would make the repo too heavy for GitHub
+MOST = 80                          # places made from photos: about 3.5 GB of data, more would make the repo too heavy for GitHub
 SPOTS, FEWEST = 4, 2               # spots a place gets at most, and needs at least
 LIGHT = {"day": .37, "dusk": .30, "night": .22}      # how bright a finished frame is on average, without its brightest fifth
 GOLD = (.66, .47, .08)             # the coin's face in a finished frame, as Harish approved it (satin gold)
@@ -473,7 +473,8 @@ def make(photo, info, work, judge=ask, say=print):
         dull = {s for s in good if "dull" in said["spots"][s]["faults"]}
         keep = sorted(good, key=lambda s: (s in dull, -float(said["spots"][s]["real"])))[:SPOTS]
         keep = [s for s in keep if s not in dull] if len(good) - len(dull) >= FEWEST else keep
-        place["title"], place["about"] = said["title"].strip()[:60], said["mood"].strip()[:90]
+        title = said["title"].strip()[:60]
+        place["title"], place["about"] = title[:1].upper() + title[1:], said["mood"].strip()[:90]
         place["spots"] = {n: {**place["spots"][s], "about": good[s]} for n, s in zip(_names([good[s] for s in keep]), keep)}
         if sum(said["spots"][s].get("soft") is True for s in keep) * 2 > len(keep):
             place["photo"]["sink"] = SINK                                 # it is one ground all around

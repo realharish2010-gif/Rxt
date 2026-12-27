@@ -23,7 +23,7 @@
    "colour": [0.7337, 0.7613, 1.0]
   }
  },
- "data": {},
+ "data": {"commit": "688bbbd0707e3e5b704fd494a7cea57e28875a2e", "file": "donkin_reserve-2.bin", "sha256": "f0562e7afe035581366b3d12710993f009e6b4b46940d0f4777f8be9a3ec4a60", "bytes": 35153952},
  "samples": [8, 8],
  "work": 0.3,
  "transparent": true,
@@ -59,7 +59,6 @@
  "spots": {
   "school": {"about": "lit-up old school with a tower", "mark": [2.511, 1.45], "az": 60, "view": [42, 78], "cam": [[-0.75, -1.9, 0.3], [0.75, 2.0, 2.1]], "room": 1.3, "gold": [1.34, 1.39, 1.18]},
   "lawn": {"about": "street lamps over a green lawn", "mark": [0.751, 2.801], "az": 15, "view": [-3, 33], "cam": [[-0.75, -1.9, 0.3], [0.75, 2.0, 2.1]], "room": 0.7, "gold": [1.26, 1.29, 1.1]},
-  "harbour": {"about": "terrace above the harbour", "mark": [-0.0, -2.6], "az": -180, "view": [-198, -162], "cam": [[-0.75, -1.9, 0.3], [0.75, 1.7, 2.1]], "room": 0.7, "gold": [0.84, 0.73, 0.62]},
-  "hill": {"about": "city lights below the hill", "mark": [-2.051, -2.051], "az": -135, "view": [-153, -117], "cam": [[-0.75, -1.9, 0.3], [0.75, 2.0, 2.1]], "room": 0.7, "gold": [0.91, 0.78, 0.67]}
+  "harbour": {"about": "terrace above the harbour", "mark": [-0.0, -2.6], "az": -180, "view": [-198, -162], "cam": [[-0.75, -1.9, 0.3], [0.75, 1.7, 2.1]], "room": 0.7, "gold": [0.84, 0.73, 0.62]}
  }
 }

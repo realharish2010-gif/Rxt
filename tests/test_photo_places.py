@@ -221,6 +221,35 @@ class Measuring(unittest.TestCase):
         self.assertAlmostEqual(float(np.nanmedian(x)), 112 + 300 * there[0] / there[1], delta=3)
         self.assertLess(red.mean(), 1.6 * 300 * .19 / there[1] / 225)                         # and no wider: nothing is smeared beside it
 
+    def test_the_corner_of_a_house_is_a_wall_and_a_tree_is_not(self):
+        az = (np.arange(4096) + .5) / 4096 * 360 - 180
+        house = np.sin(np.radians(45 - np.minimum(np.abs(az - 10), 25))) / np.sin(np.radians(45)) / 20         # its corner 20 m away, its sides go off at 45 degrees
+        true = np.where(np.abs(az - 10) < 25, house, 1 / 60).astype(np.float32)
+        seen = np.where(np.abs(az - 18) < 1.5, 1 / 8, np.where(np.abs(az - 100) < 4, 1 / 15, true)).astype(np.float32)         # a post before it, a tree elsewhere
+        off = np.abs(np.log(pm._without_posts(seen) / true))[np.abs(np.abs(az - 10) - 25) > .6]
+        self.assertLess(off.max(), .03)
+
+    def test_the_floors_of_a_house_go_on_straight_behind_a_post(self):
+        az, e = (np.arange(4096) + .5) / 4096 * 2 * np.pi - np.pi, pm.elevation(2048)
+        level = np.maximum(.6 * np.sin(az) + .8 * np.cos(az), .01) / 12    # one over the distance of a long wall
+        across = np.zeros((2048, 4096), np.float32)
+        across[700:1000, 2400:2430] = -60
+        rows = pm._level(across, (level[None] * np.cos(e)[:, None]).astype(np.float32))
+        high = lambda r, c: np.tan(np.pi / 2 - (r + .5) / 2048 * np.pi) / level[c]
+        for r, c in ((720, 2405), (850, 2415), (990, 2425)):
+            self.assertAlmostEqual(float(high(r + rows[r, c], c - 60)), float(high(r, c)), delta=.03)
+        self.assertFalse(rows[:600].any())
+
+    def test_nothing_is_looked_up_between_two_sides(self):
+        import photoview
+        pic = np.zeros((64, 128, 2), np.float32)
+        pic[:, 64:, 0] = 50                                               # left of the middle nothing is moved, right of it 50 columns
+        pic[..., 1] = np.arange(64)[:, None]
+        for x in np.linspace(-.04, .04, 9):
+            found = photoview._elsewhere(float(x), 1., .01, pic)[0]
+            self.assertIn(round(float(found), 3), (0., 50.))
+        self.assertAlmostEqual(photoview._elsewhere(1., 1., np.tan(np.radians(11.25)) * 2 ** .5, pic)[1], 27.5, delta=.01)    # and evenly where it changes evenly
+
     def test_everything_a_camera_can_see_stays_sharp(self):
         import photoview
         rng = np.random.default_rng(6)

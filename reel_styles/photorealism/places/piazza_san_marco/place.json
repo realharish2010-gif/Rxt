@@ -16,7 +16,7 @@
   "lit": [0.09637, 0.08933, 0.0918],
   "when": "sunrise"
  },
- "data": {},
+ "data": {"commit": "8697df999cbdf498ab911b95b7bcc54effa42f20", "file": "piazza_san_marco-2.bin", "sha256": "74438751335c27ebdedb4917a9ceca69cb9b0b458050baab68e50af2fe7ce1ba", "bytes": 30044192},
  "samples": [8, 8],
  "work": 0.3,
  "transparent": true,
