@@ -1,7 +1,8 @@
 {
  "title": "Cruise Ship Shore Excursions Desk",
  "about": "Bright indoor retail area with warm spotlights.",
- "kind": "Interiors",
+ "type": "mall",
+ "dark": false,
  "made": "2026-12-27",
  "source": {
   "photo": "royal_esplanade",

@@ -1,7 +1,8 @@
 {
  "title": "Autumn field",
  "about": "Bright clear morning sun over green autumn field",
- "kind": "Fields & Countryside",
+ "type": "field",
+ "dark": false,
  "made": "2026-12-27",
  "source": {
   "photo": "autumn_field",
@@ -24,7 +25,7 @@
   },
   "sink": 0.045
  },
- "data": {"commit": "193200bdf660558bdf14d863268fef7f2067facc", "file": "autumn_field-1.bin", "sha256": "3276b9a954b03e04080e81c4fa67d1757eaed34fbedee3bd929157e612f746a4", "bytes": 33474592},
+ "data": {"commit": "23d9037339524080807849ac6960eaa29e1f31b5", "file": "autumn_field-2.bin", "sha256": "e244de590986584ffe9c418d608b9d2545ae928f9cd1bcd04546213ff7a87269", "bytes": 33474592},
  "samples": [8, 8],
  "work": 0.3,
  "transparent": true,

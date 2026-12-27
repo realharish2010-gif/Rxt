@@ -1,0 +1,55 @@
+{
+ "title": "Home decor shop",
+ "about": "elegant, bright, lived-in",
+ "type": "shop",
+ "dark": false,
+ "made": "2026-12-27",
+ "source": {
+  "photo": "decor_shop",
+  "from": "Poly Haven (CC0)",
+  "page": "https://polyhaven.com/a/decor_shop",
+  "by": ["Sergej Majboroda"]
+ },
+ "photo": {
+  "eye": 1.341,
+  "near": 0.7591,
+  "ground": [0.3185, 0.3184, 0.2873],
+  "lit": [0.13633, 0.1106, 0.0853]
+ },
+ "data": {"commit": "8271222f4a713ad402b25a013ad493fcea7785a0", "file": "decor_shop-1.bin", "sha256": "4daafe153eac3923e9ca4e1e0f944593a22f931b02afb0c19122e7ccfe67c4ea", "bytes": 23859232},
+ "samples": [8, 8],
+ "work": 0.3,
+ "transparent": true,
+ "own_glare": 0.3,
+ "behind": [
+  [-5, 12, 5.2, 6, 5, 1, 0.92, 0.8, 0.5],
+  [7.5, 11, 4.2, 4, 6, 1, 0.8, 0.64, 0.4],
+  [0, 14, 1.6, 26, 1.0, 1, 0.88, 0.7, 0.4],
+  [0, 15, 6.0, 28, 12, 1, 0.85, 0.65, 0.1]
+ ],
+ "cycles": {
+  "max_bounces": 6,
+  "diffuse_bounces": 3,
+  "glossy_bounces": 3,
+  "transmission_bounces": 4,
+  "transparent_max_bounces": 8,
+  "volume_bounces": 0,
+  "use_light_tree": false,
+  "sample_clamp_indirect": 6.0,
+  "sample_clamp_direct": 0.0,
+  "blur_glossy": 0.4,
+  "caustics_reflective": false,
+  "caustics_refractive": false
+ },
+ "look": {
+  "keep": 0.2,
+  "bloom": 0.03,
+  "vignette": 0.16,
+  "grain": 0.0075,
+  "scale": 0.555,
+  "ev": 0.0
+ },
+ "spots": {
+  "wall": {"about": "dark metal wall, old suitcase, glass flower lamp", "mark": [1.286, 1.532], "az": 40, "view": [28, 52], "cam": [[-0.35, -0.7, 0.7], [0.12, 0.5, 1.3]], "room": 0.4, "gold": [1.24, 1.33, 1.13]}
+ }
+}

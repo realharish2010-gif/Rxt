@@ -1,7 +1,8 @@
 {
  "title": "St Mark's Square, Venice",
  "about": "early morning, soft light after rain, nobody there",
- "kind": "Streets & Town",
+ "type": "street",
+ "dark": false,
  "made": "2026-12-25",
  "source": {
   "photo": "piazza_san_marco",

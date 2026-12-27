@@ -1,7 +1,8 @@
 {
  "title": "Park in Rome with umbrella pines",
  "about": "bright autumn afternoon, long shadows",
- "kind": "Parks & Gardens",
+ "type": "park",
+ "dark": false,
  "made": "2026-12-25",
  "source": {
   "photo": "borghese_gardens",

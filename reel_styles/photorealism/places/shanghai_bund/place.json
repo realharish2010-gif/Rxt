@@ -1,0 +1,63 @@
+{
+ "title": "Shanghai Bund at night",
+ "about": "grand, glowing old bank buildings, calm night",
+ "type": "finance",
+ "dark": true,
+ "made": "2026-12-27",
+ "source": {
+  "photo": "shanghai_bund",
+  "from": "Poly Haven (CC0)",
+  "page": "https://polyhaven.com/a/shanghai_bund",
+  "by": ["Greg Zaal"]
+ },
+ "photo": {
+  "eye": 1.481,
+  "near": 1.45185,
+  "ground": [0.0734, 0.0584, 0.0519],
+  "lit": [0.03912, 0.02141, 0.01367],
+  "when": "night",
+  "sun": {
+   "az": -146.38,
+   "el": 15.34,
+   "angle": 0.53,
+   "strength": 1.4832,
+   "colour": [0.6048, 0.8465, 1.0]
+  }
+ },
+ "data": {"commit": "a90b1f2eb3a5148050fb4af8c999b6436d206e62", "file": "shanghai_bund-3.bin", "sha256": "2bb6fe52ed6cf0c76cfbf69a4d1750eff620b06c14fa9c2af4b951a9e67b2fed", "bytes": 20705312},
+ "samples": [8, 8],
+ "work": 0.3,
+ "transparent": true,
+ "own_glare": 0.3,
+ "behind": [
+  [-5, 12, 5.2, 6, 5, 1, 0.92, 0.8, 0.5],
+  [7.5, 11, 4.2, 4, 6, 1, 0.8, 0.64, 0.4],
+  [0, 14, 1.6, 26, 1.0, 1, 0.88, 0.7, 0.4],
+  [0, 15, 6.0, 28, 12, 1, 0.85, 0.65, 0.1]
+ ],
+ "cycles": {
+  "max_bounces": 6,
+  "diffuse_bounces": 3,
+  "glossy_bounces": 3,
+  "transmission_bounces": 4,
+  "transparent_max_bounces": 8,
+  "volume_bounces": 0,
+  "use_light_tree": false,
+  "sample_clamp_indirect": 6.0,
+  "sample_clamp_direct": 0.0,
+  "blur_glossy": 0.4,
+  "caustics_reflective": false,
+  "caustics_refractive": false
+ },
+ "look": {
+  "keep": 0.2,
+  "bloom": 0.03,
+  "vignette": 0.16,
+  "grain": 0.0075,
+  "scale": 0.555,
+  "ev": -0.25
+ },
+ "spots": {
+  "towers": {"about": "golden lit bank towers, green pyramid roof", "mark": [-0.504, -2.856], "az": -170, "view": [-178, -158], "cam": [[-0.35, -0.7, 0.7], [0.35, 0.5, 1.6]], "room": 0.4, "gold": [2.3, 2.05, 1.74]}
+ }
+}

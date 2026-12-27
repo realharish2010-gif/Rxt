@@ -7,10 +7,13 @@ Only the Photorealism style has these (Harish, 2026-12-25). Every other style bu
 | `times_square` | crossing, west, shops, corner, island, above | about 480 MB |
 | `mountains` | trail, meadow, firs, each also `_morning` | about 470 MB |
 
-Every night the machine adds one made from a real 360-degree photo; `MENU.md` lists them, `nights.json` says which photos were tried and
+Every night the machine adds one made from a real 360-degree photo. 24 types of places take turns (malls, streets, cinemas, beaches,
+places of finance...: `TYPES` in `photo_places.py`), and about every fourth place is there at night. `MENU.md` lists them, `nights.json` says which photos were tried and
 why most of them are no place to film in. How that works: `photo_places.py` (picks, films, judges, saves), `photo_measure.py` (how far
-away everything is) and `../scripts/photoplace.py` (filming there). It is the workflow "New place"; run it by hand with a photo's id from
-polyhaven.com/hdris to get that very place, and `python photo_places.py remove <place>` takes one out again.
+away everything is) and `../scripts/photoplace.py` (filming there). It is the workflow "New place"; run it by hand with photos' ids from
+polyhaven.com/hdris (commas between them) to get those very places, and `python photo_places.py remove <place>` takes one out again.
+As long as a type of place has none yet, it adds three a night. Rooms full of furniture get tight spots (free radius .4 in `MENU.md`),
+where the camera hardly moves.
 
 A place is a folder here:
 

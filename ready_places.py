@@ -307,17 +307,24 @@ def publish(style, pid, folder, name, branch=BRANCH):
         data = pack(style, pid, folder, name, t / "parts")
         _git(t, "init", "-q", "--bare", "git")
         repo, tree = t / "git", ""
-        tip = _git(repo, *_auth(), "ls-remote", remote, f"refs/heads/{branch}").decode().split()[:1]
-        if tip:
-            _git(repo, *_auth(), "fetch", "-q", "--depth", "1", "--filter=blob:none", remote, tip[0])
         for f in sorted((t / "parts").iterdir()):
             tree += f"100644 blob {_git(repo, 'hash-object', '-w', '--', str(f)).decode().strip()}\t{f.name}\n"
             f.unlink()
         tree = _git(repo, "mktree", input=tree.encode()).decode().strip()
-        parent = [x for p in tip for x in ("-p", p)]
-        data["commit"] = _git(repo, "-c", f"user.name={who[0]}", "-c", f"user.email={who[1]}", "commit-tree", tree, *parent,
-                              "-m", f"{style}: {name}").decode().strip()
-        _git(repo, *_auth(), "push", "-q", remote, f"{data['commit']}:refs/heads/{branch}")
+        for again in (5, 10, 20, 0):
+            tip = _git(repo, *_auth(), "ls-remote", remote, f"refs/heads/{branch}").decode().split()[:1]
+            if tip:
+                _git(repo, *_auth(), "fetch", "-q", "--depth", "1", "--filter=blob:none", remote, tip[0])
+            parent = [x for p in tip for x in ("-p", p)]
+            data["commit"] = _git(repo, "-c", f"user.name={who[0]}", "-c", f"user.email={who[1]}", "commit-tree", tree, *parent,
+                                  "-m", f"{style}: {name}").decode().strip()
+            try:
+                _git(repo, *_auth(), "push", "-q", remote, f"{data['commit']}:refs/heads/{branch}")
+                break
+            except subprocess.CalledProcessError:                         # another place was stored in the meantime: behind that one
+                if not again:
+                    raise
+                time.sleep(again)
     f = STYLES / style / "places" / pid / "place.json"
     text, n = re.subn(r'"data": \{[^{}]*\}', lambda m: '"data": ' + json.dumps(data), f.read_text(), count=1)
     if n:

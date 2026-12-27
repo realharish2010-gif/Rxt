@@ -1,7 +1,8 @@
 {
  "title": "Airport terminal hall",
  "about": "Daytime, soft natural light with warm interior lights",
- "kind": "Interiors",
+ "type": "airport",
+ "dark": false,
  "made": "2026-12-27",
  "source": {
   "photo": "rostock_laage_airport",

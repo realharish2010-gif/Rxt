@@ -42,6 +42,7 @@ MAP = (2048, 4096)                 # rows and columns of the map of distances (1
 SUN = 200.0                        # the photo's brightest points are held at this many times middle grey's light
 MIRRORED = 8                       # degrees: what comes into sight behind things is mirrored from beside them; from further aside than that it looks wrong
 UNEVEN = .8                        # columns: how much what is put behind things may jump from row to row
+SHREDS = .08                       # at most that share of a picture may lie in shreds: clean places have .00 to .07 (trees), torn railings .10 to .15
 RELIEF = .35                       # networks see the ends of a thing too far away, as if everything were round: that much of it is kept
 
 
@@ -346,15 +347,32 @@ def _layer(mask, inv, hides, behind, air, soft=5, reach=40):
     jumps = np.minimum(np.abs(np.diff(aside[..., 0], axis=0, prepend=0)), 9) * hole
     wide_ = lambda y: _round(y.astype(np.float32), 60, lambda z: cv2.GaussianBlur(z, (0, 0), 14))
     leaves = hole & (wide_(jumps) > UNEVEN * wide_(hole))
-    deep, c, r = _nearest(~hidden & (hides == 0))
-    k = 1 + np.minimum(1, reach / np.maximum(deep, 1e-3))
     x, y = np.meshgrid(np.arange(w), np.arange(h))
-    any_way = np.stack([(c - x) * k, (r - y) * k], -1).astype(np.float32) * hidden[..., None]
-    there = hidden[np.clip(y + any_way[..., 1], 0, h - 1).astype(int), (x + any_way[..., 0]).astype(int) % w]  # another thing: only to its edge
-    any_way = np.where(there[..., None], np.stack([c - x, r - y], -1), any_way)
-    aside = np.where(leaves[..., None], any_way, aside).astype(np.float32)
+    in_ = lambda m, to: m[np.clip(y + to[..., 1], 0, h - 1).astype(int), (x + to[..., 0]).astype(int) % w]
+
+    def any_way(good, bad):
+        deep, c, r = _nearest(good)
+        k = 1 + np.minimum(1, reach / np.maximum(deep, 1e-3))
+        to = np.stack([(c - x) * k, (r - y) * k], -1).astype(np.float32) * hidden[..., None]
+        return np.where(in_(bad, to)[..., None], np.stack([c - x, r - y], -1), to)              # another thing: only to its edge
+    good = ~hidden & (hides == 0)
+    aside = np.where(leaves[..., None], any_way(good, hidden), aside).astype(np.float32)
+    # behind a bush the land goes on: no sky below the line where the sky ends to its left and right, that would be a white hole
+    sky = _round(air.astype(np.uint8), 40, lambda z: cv2.dilate(z, np.ones((5, 5), np.uint8))) > 0
+    hole = hidden & (y > _skyline(air, mask)[None] + 1) & in_(sky, aside)
+    if hole.any():
+        aside = np.where(hole[..., None], any_way(good & ~sky, hidden | sky), aside).astype(np.float32)
     aside[..., 0] += hides
     return {"near": near, "rim": rim, "aside": aside}
+
+
+def _skyline(air, mask, clear=8):
+    """The last row of the sky in every column. Where something stands before it: as it goes on from the one side to the other."""
+    h, w = air.shape
+    last = np.where(air & ~mask, np.arange(h)[:, None], -1).max(0)
+    under = np.minimum(last[None] + 1 + np.arange(clear)[:, None], h - 1)
+    seen = np.nonzero((last > 0) & ~mask[under, np.arange(w)].any(0))[0]
+    return np.interp(np.arange(w), seen, last[seen], period=w) if len(seen) else np.full(w, h, np.float32)
 
 
 def _level(across, behind, most=1.7):
@@ -486,6 +504,59 @@ def _depths(own, inv, seen_from, plane):
             inv[y:y + high][m] = np.median(inv[y:y + high][m])
     k = lambda y: _round(y.astype(np.float32), 40, lambda z: cv2.GaussianBlur(z, (0, 0), 2))
     return np.where(own, k(inv) / np.maximum(k(own), 1e-3), 0).astype(np.float32)
+
+
+def _relief(own, whole, base, e, wide=15, clear=5):
+    """Big things below a ceiling (chandeliers, beams, ducts) become a relief of it. Nobody can tell where they end: cut out they
+    would come apart, and near the lens at that. wide: at least so many degrees; clear: they end so many degrees above the horizon.
+    Returns what still stands or hangs on its own, and one over the distance of what is behind that."""
+    h, w = own.shape
+    n, lab, box, _ = cv2.connectedComponentsWithStats(_twice(own))
+    up = np.degrees(e[:, 0])
+    hangs = np.zeros(n, bool)
+    for i in range(1, n):
+        _, y, across, high, _ = box[i]
+        hangs[i] = up[y + high - 1] > clear and across * math.cos(math.radians(up[y + high // 2])) > wide * w / 360
+    if not hangs.any():
+        return own, base
+    part = hangs[lab][:, :w] | hangs[lab][:, w:]
+    soft = lambda x: _round(x.astype(np.float32), 80, lambda y: cv2.GaussianBlur(y, (0, 0), 16))
+    shape = np.exp(soft(np.log(np.maximum(np.where(part, whole, base), 1e-5))))
+    near_ = np.clip(soft(_round(part.astype(np.uint8), 80, lambda y: cv2.dilate(y, np.ones((49, 49), np.uint8)))) * 1.6 - .3, 0, 1)
+    return own & ~part, (base * (1 - near_) + shape * near_).astype(np.float32)
+
+
+def _upright(own, gaps, inv, plane, least=.12, half=20):
+    """Railings and fences, which are things with many small gaps, stand upright and straight on the ground: all of a column is as far
+    away as the line their posts stand on. What was measured there wavers between the bars and what is behind them. inv: one over the
+    level distance. half: that line is found from this many degrees to the left and right."""
+    h, w = own.shape
+    wide = lambda y: _round(y.astype(np.float32), 60, lambda z: cv2.GaussianBlur(z, (0, 0), 24))
+    lattice = (own & (wide(gaps) > least * wide(own))).astype(np.uint8)
+    lattice = own & (_round(lattice, 60, lambda y: cv2.morphologyEx(y, cv2.MORPH_CLOSE, np.ones((5, 10 * w // 360), np.uint8))) > 0)      # the posts, too
+    ends = own & ~np.concatenate([own[1:], np.zeros((1, w), bool)])       # the lowest row of a thing
+    foot, below = np.zeros((h, w), np.float32), np.zeros(w, np.float32)
+    for r in range(h - 1, -1, -1):
+        below = np.where(ends[r], plane[min(r + 1, h - 1)], np.where(own[r], below, 0))
+        foot[r] = below
+    stands = lattice & (foot > 1 / 60) & (np.abs(np.log(np.maximum(inv, 1e-6) / np.maximum(foot, 1e-6))) < .7)
+    n, k = 512, half * 512 // 360                                         # in steps of 0.7 degrees
+    share = lambda x: x.reshape(h, n, -1).swapaxes(0, 1).reshape(n, -1)
+    column = np.array([np.median(f[on]) if on.sum() > 100 else 0 for f, on in zip(share(foot), share(stands))])
+    near_, line = np.arange(-k, k + 1), np.zeros(n, np.float32)
+    for c in np.flatnonzero(column):
+        v = column[(c + near_) % n]
+        on = (near_ > max(near_[(v == 0) & (near_ < 0)], default=-n)) & (near_ < min(near_[(v == 0) & (near_ > 0)], default=n))      # as far as this railing goes
+        straight_, much = np.stack([np.sin(near_ * 2 * np.pi / n), np.cos(near_ * 2 * np.pi / n)], 1)[on], np.ones(on.sum())
+        for _ in range(8):                                                # between two posts the lowest bar hangs in the air: the nearest feet count
+            fit = np.linalg.lstsq(straight_ * much[:, None], v[on] * much, rcond=None)[0]
+            much = np.where(v[on] > .98 * (straight_ @ fit), 1, .1)
+        line[c] = fit[1]
+    line = np.repeat(line, w // n)[None]
+    solid = stands & ~gaps & (line > 0)
+    if solid.any():                                                       # things are cut off a bit above their foot, where they stand out from the ground
+        line = line * np.clip(np.median((inv / np.maximum(line, 1e-6))[solid]), 1, 1.25)
+    return np.where(stands & (np.abs(np.log(np.maximum(line, 1e-6) / np.maximum(inv, 1e-6))) < .7), line, inv).astype(np.float32)
 
 
 def _mean(own, x, g=8):
@@ -745,8 +816,16 @@ def world(inv, eye, say=print):
     np.maximum.at(tall, lab[h0 // 2:].ravel(), high[h0 // 2:].ravel())
     tall[0] = 0
     low, things = things > 0, tall[lab] > .4                              # a leaf, a kerb or a low plant lies on the ground
-    low |= (high < -.3) & (e < np.radians(-12)) & (e > np.radians(-48))   # steps down, a ditch
     rows = np.arange(h0)[:, None] * np.ones((1, w0), int)
+    # what lies equally far away over a wide stretch is a bend in the measured floor: a kerb and a step are straight, a carpet ends
+    n, lab, box, _ = cv2.connectedComponentsWithStats((low & ~things).astype(np.uint8))
+    for k in np.flatnonzero(box[1:, cv2.CC_STAT_WIDTH] > w0 / 6) + 1:
+        strip = lab == k
+        many = strip.sum(0)
+        middle = (rows * strip).sum(0)[many > 0] / many[many > 0]
+        if np.ptp(np.percentile(middle, (10, 90))) < 3 * h0 / 180:
+            low[strip] = False
+    low |= (high < -.3) & (e < np.radians(-12)) & (e > np.radians(-48))   # steps down, a ditch
     stop = np.maximum(np.where(things, rows, 0).max(0) + 1, row(-.6, h0))
     below = lambda r: np.tan(np.radians(np.maximum((r - h0 / 2) * 180 / h0, .2)))
     foot = below(stop) / (eye - .16)                                      # one over the distance of what stands there
@@ -771,6 +850,10 @@ def world(inv, eye, say=print):
     srt, many = np.sort(np.where(use, ih, np.inf)[:h0 // 2], 0), use.sum(0)
     wall = srt[np.minimum(many // 2, h0 // 2 - 1), np.arange(w0)]
     wall = np.where((many > 8) & np.isfinite(wall), np.maximum(wall, 1 / 300), 1 / 300).astype(np.float32)
+    # above a low wall something further away may show: that is the wall then, and the low one stands before it
+    beyond = ~air & (e < np.radians(45)) & (e > np.radians(.3)) & (ih < wall[None] / 2)
+    srt, many = np.sort(np.where(beyond, ih, np.inf)[:h0 // 2], 0), beyond.sum(0)
+    wall = np.where(many > 5 * h0 // 180, np.maximum(srt[np.minimum(many // 2, h0 // 2 - 1), np.arange(w0)], 1 / 300), wall).astype(np.float32)
     wall = _without_posts(wall)
     straight_, walls, jumps = straight(wall, foot)
     off_ = _blur1(np.log(straight_ / wall).clip(-.5, .5), 60)            # what is about as far away as the wall is put right with it
@@ -801,8 +884,17 @@ def world(inv, eye, say=print):
     hit[0] = False
     hit = hit[lab]
     own = _round((hit[:, :w0] | hit[:, w0:]).astype(np.float32), 40, lambda y: cv2.GaussianBlur(cv2.morphologyEx(y, cv2.MORPH_CLOSE, ell(5)), (0, 0), 2)) > .45
+    # a railing, a fence: what shows between its bars goes along with them, else both tear into shreds when the camera moves
+    bars = own
+    own = _round(own.astype(np.uint8), 40, lambda y: cv2.morphologyEx(y, cv2.MORPH_CLOSE, ell(4 * h0 // 180 | 1))) > 0
+    if own.any():
+        _, c, r = _nearest(bars)
+        told = np.where(own & ~bars, told[r.astype(int), c.astype(int) % w0], told)
+    if roof:
+        own, base = _relief(own, whole, base, e)
     mean = _mean(own, told)
     front = right_(np.where(own, np.exp(truly(mean) + RELIEF * (told - mean)), 0))
+    front = _upright(own, own & ~bars, front, plane)
     front = _faces(own, _depths(own, front, e, plane), e, dirs)
     # what hardly stands out stays where it was; between that and a thing on its own (a lawn that rises) there is no step
     soft = lambda x, lo, hi: np.clip((x - lo) / (hi - lo), 0, 1) ** 2 * (3 - 2 * np.clip((x - lo) / (hi - lo), 0, 1))
@@ -863,16 +955,23 @@ def world(inv, eye, say=print):
 
 # ---------------------------------------------------------------- where to film
 
-def pulled(shape, eye, x, y, z, az, turn=0.0, lens=22.0, H=128):
-    """The share of a frame that is pulled into streaks because the camera sees what the tripod only saw edge-on or not at all.
-    The camera stands x metres to the right of the tripod, y along bearing az and z above the ground, and looks along az + turn."""
-    import photoview
+def _filmed(x, y, z, az, turn, lens, H):
+    """A camera x metres to the right of the tripod, y along bearing az and z above the ground, that looks along az + turn, framed like
+    a Reel (the horizon below the middle, lots of ceiling or sky above the character): (its matrix, focal length in pixels, how far
+    the picture is shifted up, its width, the ray through every pixel, how much each looks up)."""
     W, f, a, look = H * 9 // 16, lens / 36 * H, math.radians(az), math.radians(az + turn)
     right, ahead, up = np.array([math.cos(look), -math.sin(look), 0.]), np.array([math.sin(look), math.cos(look), 0.]), np.array([0., 0., 1.])
     M = np.eye(4)
     M[:3, 0], M[:3, 1], M[:3, 2], M[:3, 3] = right, up, -ahead, (x * math.cos(a) + y * math.sin(a), y * math.cos(a) - x * math.sin(a), z)
-    u, v = np.meshgrid((np.arange(W) + .5 - W / 2) / f, -(np.arange(H) + .5 - H / 2) / f)
-    rays_ = u[..., None] * right + v[..., None] * up + ahead
+    s = .15 * H
+    u, v = np.meshgrid((np.arange(W) + .5 - W / 2) / f, (H / 2 + s - np.arange(H) - .5) / f)
+    return M, f, s, W, u[..., None] * right + v[..., None] * up + ahead, v
+
+
+def pulled(shape, eye, x, y, z, az, turn=0.0, lens=22.0, H=128):
+    """The share of a frame that is pulled into streaks because the camera sees what the tripod only saw edge-on or not at all."""
+    import photoview
+    M, f, s, W, rays_, v = _filmed(x, y, z, az, turn, lens, H)
 
     def least(d):
         """How far the direction moves from one point to the next, at least."""
@@ -886,34 +985,61 @@ def pulled(shape, eye, x, y, z, az, turn=0.0, lens=22.0, H=128):
         deep = deep.astype(np.float64)[..., None]
         on_ground = (z + deep[1:, 1:, 0] * v[1:, 1:]) < .04               # only made bigger there, and out of focus that near
         return even / least(M[:3, 3] - (0, 0, eye) + deep * rays_) > np.where(on_ground, 12, 4)
-    deep = photoview.reach(M, f, 0., H, W, eye, shape["inv"])
+    deep = photoview.reach(M, f, s, H, W, eye, shape["inv"])
     bad = torn(deep)
     if shape["near"].any():
         d = M[:3, 3] - (0, 0, eye) + deep[..., None] * rays_
         c, r = at(d, MAP[1], MAP[0])                                      # more than a narrow strip that is only mirrored looks wrong, too
         bad |= (np.abs(cv2.remap(shape["aside"], c, r, cv2.INTER_NEAREST, borderMode=cv2.BORDER_WRAP)).max(-1) > MIRRORED * MAP[1] / 360)[1:, 1:]
-        zt, cover = photoview.things(M, f, 0., H, W, eye, shape["near"], shape["rim"][..., None], shape["least"])
+        zt, cover = photoview.things(M, f, s, H, W, eye, shape["near"], shape["rim"][..., None], shape["least"])
         on = cover > .5
         whole = on[1:, 1:] & on[1:, :-1] & on[:-1, 1:]
         bad = np.where(on[1:, 1:], whole & torn(np.maximum(zt, .1)), bad)
     return float((cv2.blur(bad.astype(np.float32), (5, 5)) > .6).mean())  # single leaves and twigs don't matter
 
 
-def standing_room(shape, eye, az, away, most=.006):
+def shredded(shape, eye, x, y, z, az, turn=0.0, lens=22.0, H=192):
+    """The share of a frame that lies in shreds: where from one point to the next the photo is taken now from here and now from there.
+    (Railings, gratings and twigs whose distance was measured half right. The judge does not always see it.)"""
+    import photoview
+    M, f, s, W, rays_, _ = _filmed(x, y, z, az, turn, lens, H)
+    deep = photoview.reach(M, f, s, H, W, eye, shape["inv"]).astype(np.float64)
+    if shape["near"].any():
+        zt, cover = photoview.things(M, f, s, H, W, eye, shape["near"], shape["rim"][..., None], shape["least"])
+        deep = np.where(cover > .5, np.maximum(zt, .1), deep)
+    d = M[:3, 3] - (0, 0, eye) + deep[..., None] * rays_
+    d /= np.linalg.norm(d, axis=-1, keepdims=True)
+    bend = np.zeros((H, W))
+    bend[:, 1:-1] = np.linalg.norm(d[:, 2:] - 2 * d[:, 1:-1] + d[:, :-2], axis=-1)
+    bend[1:-1] = np.maximum(bend[1:-1], np.linalg.norm(d[2:] - 2 * d[1:-1] + d[:-2], axis=-1))
+    return float((cv2.blur((bend * f > .4).astype(np.float32), (13, 13)) > .35).mean())         # an outline is one line, shreds are many
+
+
+def standing_room(shape, eye, az, away, tight=False):
     """Where the camera may be for a spot: [[left, back, low], [right, front, high]] in metres from the tripod, seen the way it looks.
-    None if there is hardly any room."""
-    for back in (1.9, 1.5, 1.1, .7):
+    None if there is hardly any room. tight: a room full of furniture, where the camera stays near the tripod (what a step aside
+    would show there, no photo knows)."""
+    turn, least, most, asides = (10, .3, .01, (.35, .22, .12)) if tight else (14, .7, .006, (.75, .55, .35, .2))
+    near_, far_ = min(away - 1.2, .5), away - 1.2                         # how far forward
+    ways = [(z, y) for z in ((.8, 1.5), (.8, 1.2), (eye - .2, eye + .1)) for y in ((.7, near_), (.45, near_), (.25, near_), (.25, .25))] if tight else \
+        [(z, (back, far_)) for z in ((.6, 2.0), (.6, 1.4)) for back in (1.9, 1.5, 1.1, .7)]                       # under beams it has to stay low
+    clean = lambda *v, k=1: pulled(shape, eye, *v[:3], az, v[3]) <= k * most and shredded(shape, eye, *v[:3], az, v[3]) <= k * SHREDS
+    (low, high), (back, front) = ways[-1]                                 # where even the smallest room looks bad there is no need to try them all
+    if not all(clean(s * asides[-1], y, z, 0, k=2) for s in (-1, 1) for y, z in ((-back, low), (-back, high), (front, min(high, 1.2)))):
+        return None
+    for (low, high), (back, front) in ways:
         side = {}
         for s in (-1, 1):
-            for x in (.75, .55, .35, .2):
-                views_ = [(s * x, -back, z, t) for z in (.6, 2.0) for t in (-12, 12)] + [(s * x, away - 1.2, 1.2, t) for t in (-12, 12)]
-                if all(pulled(shape, eye, *v[:3], az, v[3]) <= most for v in views_):
+            for x in asides:
+                if all(clean(s * x, y, z, t) for y, z in ((-back, low), (-back, high), (front, min(high, 1.2))) for t in (-turn, turn)):
                     side[s] = x
                     break
             else:
                 break
-        if len(side) == 2 and side[-1] + side[1] >= .7:
-            return [[-side[-1], -back, .3], [side[1], round(away - .9, 2), 2.1]]
+        if len(side) == 2 and side[-1] + side[1] >= least:
+            if tight:
+                return [[-side[-1], -back, round(low - .1, 2)], [side[1], round(front, 2), round(high + .1, 2)]]
+            return [[-side[-1], -back, .3], [side[1], round(front + .3, 2), round(high + .1, 2)]]
     return None
 
 
@@ -936,10 +1062,14 @@ def views(shape, s, block, most=8, apart=30):
         u, v = at(p, w, h)
         return float(np.median(cv2.remap(lum, u, v, cv2.INTER_LINEAR, borderMode=cv2.BORDER_WRAP)))
 
-    def free(az, away, side):
-        """Is the ground free from the camera to behind a character, `side` metres to the left and right?"""
+    def free(az, away, side, lane=None):
+        """Is the ground free from the camera to behind a character, `side` metres to the left and right? lane: only there around it,
+        and this much from the camera to there."""
         a = math.radians(az)
         x, y = np.meshgrid(np.linspace(-side, side, 25), np.linspace(1.1, away + side + .1, 40))
+        if lane:
+            here = (np.hypot(x, y - away) < side) | ((np.abs(x) < lane) & (y < away))
+            x, y = x[here], y[here]
         p = np.stack([y * math.sin(a) + x * math.cos(a), y * math.cos(a) - x * math.sin(a), np.full_like(x, -eye)], -1)
         u, v = at(p, w0, h0)
         g = cv2.remap(shape["level"].astype(np.float32), u, v, cv2.INTER_NEAREST, borderMode=cv2.BORDER_WRAP)
@@ -949,6 +1079,8 @@ def views(shape, s, block, most=8, apart=30):
     out = []
     for az in range(-180, 180, 5):
         away = next((d for d in (2.9, 2.6, 2.3) if free(az, d, .8)), None)
+        tight = not away                                                  # an aisle, a shop: room to stand and not to walk
+        away = away or next((d for d in (2.9, 2.6, 2.3, 2.0, 1.8) if free(az, d, .62, .4)), None)
         rough = float(np.median(shape["rough"][cols(az, 12, w0)]))
         if not away or rough > .1:
             continue
@@ -962,12 +1094,16 @@ def views(shape, s, block, most=8, apart=30):
         if block.get("sun"):
             side = abs((az - block["sun"]["az"] + 180) % 360 - 180)       # into the sun the character's face is in its own shade
             score -= .9 * max(0., 1 - side / 60) * (block["sun"]["el"] < 45)
-        out.append({"az": az, "away": round(away, 2), "room": 1.3 if free(az, away, 1.4) else .7, "score": round(score, 2),
+        out.append({"az": az, "away": round(away, 2), "room": .4 if tight else 1.3 if free(az, away, 1.4) else .7, "score": round(score, 2),
                     "why": {"rough": round(rough, 3), "light": round(light, 2), "detail": round(detail, 3)}})
     best = []
-    for v in sorted(out, key=lambda v: -v["score"]):
-        if len(best) < most and all(abs((v["az"] - b["az"] + 180) % 360 - 180) >= apart for b in best):
-            v["cam"] = standing_room(shape, eye, v["az"], v["away"])
-            if v["cam"]:
-                best.append(v)
+    for tight in (False, True):                                           # tight spots only where there are hardly any others
+        for v in sorted(out, key=lambda v: -v["score"]):
+            if len(best) < (4 if tight else most) and all(abs((v["az"] - b["az"] + 180) % 360 - 180) >= apart for b in best):
+                v["cam"] = standing_room(shape, eye, v["az"], v["away"], tight) if tight or v["room"] > .4 else None
+                if v["cam"]:
+                    v["room"] = .4 if tight else v["room"]
+                    best.append(v)
+        if len(best) >= 2:
+            break
     return best
