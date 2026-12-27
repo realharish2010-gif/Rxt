@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-26T04:40:47+00:00",
-  "candidates": 178,
+  "updated": "2026-12-27T20:53:48+00:00",
+  "candidates": 184,
   "picks": [
     {
       "id": "cautionary-notice-to-public-regarding-unregulated-platforms",
@@ -9,74 +9,114 @@
       "source": "SEBI",
       "link": "https://www.sebi.gov.in/media-and-notifications/press-releases/dec-2026/cautionary-notice-to-public-regarding-unregulated-platforms-offering-fractional-ownerships-in-real-estate_106391.html",
       "published": null,
-      "topic_area": "financial goals and planning",
-      "angle": "Why checking regulatory registration is crucial before committing money to alternative investment schemes.",
+      "topic_area": "money habits and mindset",
+      "angle": "Why verifying regulatory registration matters before putting money into unconventional or fractional asset platforms.",
       "facts": [
         "Cautionary Notice to Public regarding unregulated platforms offering fractional ownerships in real estate"
       ],
-      "avoid": "Do not name, accuse, or review specific real estate platforms or give real estate investment advice.",
-      "relevance": 5,
+      "avoid": "Do not mention specific platform names, do not hype real estate returns, and do not give personal investment advice.",
+      "relevance": 4,
       "evergreen_ok": true,
       "format": "news content"
     },
     {
-      "id": "tenant-home-insurance-purchases-surge-128-percent-in-2026-sa",
+      "id": "cyber-threats-hit-indian-banks-what-happened-and-how-safe-is",
       "kind": "news",
-      "headline": "Tenant Home Insurance Purchases Surge 128 Percent in 2026, Says Policybazaar - CNBC TV18",
+      "headline": "Cyber threats hit Indian banks: What happened and how safe is your money - CNBC TV18",
       "source": "CNBC TV18",
-      "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOanlqU2YzNGE1WXA4VDl6Nkw1aUU0N1p6RlVCTzZkalotSEJmbkIxN3Z5aVdndExpanFiS3lsNzBZTllDRjVoaTYxM3ZRNWpkSGZJN2VzaDM5NnkxTDduZDBSZnhtVVI2VTMtTXNSS2gwOWpXcmctb1BacExmVU9ycXNxTXdUR05yNlZzeE44YjI4TzVObFhDQTRiaUpuc0h4czVGdFV0aC0tanhNbkhfNjc4MjdDTmxxVEHSAb8BQVVfeXFMTUZEZnYtbXc4LXpQMkMwZDZDS3ZnazBOWkF0M2c0QmhRblJQdHNqM0dxTW1rOTEzNWlGeTZKOGVIbWphSW9lNjM4TERWVS11TnpvOXhpandNcWphdDR4T1p0V2Vfc2FuZzY4SEgtMERtR2gtZzFwcGhsZ2ViMXZyZXAyZ0dqaTFjZXNlcHVTUWs2S2NhSXVBZlRWQk5lM3hHMlB6VFJWT0dQWWRueHdZemdsYUtHaWJKX0ZreV9BZVk?oc=5",
-      "published": "2026-12-25T03:54:25+00:00",
-      "topic_area": "insurance basics",
-      "angle": "How tenant insurance works to protect personal belongings independently of a landlord's structure policy.",
+      "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPYkhYWmVWcTJWajluQ181V1A2azJvZTM1Z0d2UTNMNDcyNWZ4TjVqMkhLVVlPQjd2dU9DMzhhLUN1dlRJWG1YNHlCNzlUQ3VmVDh2RnhZTlVPaURtN29qTlJLX3RTR2FHTERUSm1fZzhnZ1dMRVlxSUtnaWF5Mk83Zm5KMElYSEUxdVRQVGExU2Z2TjBDVXpJN0lTY3hwSndHV1YtRzRmQWZLNHA0WW5WanJmQm0yXzJXZ1dPM3RWVdIBxAFBVV95cUxOS2UxWUJJMDJ5alhiX242cHZmMG9WbTFYU09TOE00a3VhUi1oUFI0Q3pmVDBYM0FmeTRvSzB0U3V6aGZvV1BLYm9wSTkyY2ZmUWlNTk5qazF1UURFM3hOOVdPUGRZdWV4ZldlSDBLTWRjc0I2RHJad0dlNi1rZ1JtSUF1a0dyV2dxdmtya2hIU3pMQ0ZTZmpCcllial9PN1hiR1REMzhfNjJteGlEbzZGNzV4blZ0UHpoM3lxWjc4NmI4RVot?oc=5",
+      "published": "2026-12-25T06:17:59+00:00",
+      "topic_area": "emergency fund",
+      "angle": "Practical digital hygiene steps everyday depositors can take to protect their bank accounts and emergency savings from cyber risks.",
       "facts": [
-        "Tenant Home Insurance Purchases Surge 128 Percent in 2026, Says Policybazaar"
+        "Cyber threats hit Indian banks: What happened and how safe is your money"
       ],
-      "avoid": "Do not promote Policybazaar or any insurer, and do not tell individuals which coverage amounts to buy.",
+      "avoid": "Do not cause panic about banking safety, do not name or criticise specific banks, and do not endorse commercial security software.",
       "relevance": 4,
       "evergreen_ok": true,
       "format": "lesson"
     },
     {
-      "id": "gold-loans-surge-digital-credit-expands-how-india-borrowed-i",
+      "id": "special-fds-banks-offer-up-to-7-90-interest-on-333-777-day-d",
       "kind": "news",
-      "headline": "Gold loans surge, digital credit expands: How India borrowed in 2026 - CNBC TV18",
-      "source": "CNBC TV18",
-      "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPTFU1RUpLUEhQYnhONDNqdmpQWWNQTENwbDFRa051WWZlLUxidXBFUmtVMk1ZLUR1Q0hqQTM0eWp2RUQxeDM4YTctQU9mc1c5YS1LZFFLOWh3XzY0M3lJNmcwVnJ2MXVNczZLNE44dFpNSGxmRG5ULXM2TGZ2NjNJTWd3YUI3NVpVZTZWOS0zNTRiODNBRHF2WHY1eHJrbDJkVmRkbURLTjJhNEw1NnQzTnNJZWRBdWx3SDFLX1Q4WTjSAcYBQVVfeXFMTjdDRjIyeTdHamMzX3J4cERmSmNfTklBZE5GdlFtVW5neFB4cjAwZGtXYmhia1JCUU9XQXRRWEFqbHdBWGQzcng0Y1p6eG5CUTBlZ3J1VWdScUhFMzlUVWFYV19KWWk4Z3JZQ0dheFU4Q1h5REQ4NG45SlJFMGhYOXFlUlQ3bkp0TTRac2g5ajl5WExKTlk4MWhvRGR2cHU2ZFFzRjlDTFM3Q2FUelhYOFhFX09jejhweWgtMTU5Q3BxMFpub05R?oc=5",
-      "published": "2026-12-24T12:25:16+00:00",
-      "topic_area": "debt",
-      "angle": "What to know about pledging personal assets for short-term credit and how to plan repayments safely.",
+      "headline": "Special FDs: Banks offer up to 7.90% interest on 333-777-day deposits - Business Standard",
+      "source": "Business Standard",
+      "link": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxPd0F3Y1JGU1hiLWd6cjZpNzRvdzM3SnRodm8yemswcEdwNTJqMGZtX3N0d2pRN09qdTBUOWNNTW43ZWtxOW9LbU9COHh1Uk8wNWhlZEZxclFEOUlYY2JSX0l2U1VaQXZ5WGpIVVdSTE1YUFA4SHA5TlNXVlRKYmNtcEpPbS1yYnp4QkE1Z1VvMkN2SWplVnVFbE00ZjE3SHYyYVA3QzJ2c2lobWRsbk5uYU1kX2dNLWNaOGQ0R1kzaGp4cXR6eU9sWUJNVUFhS2Fjd0p0MDIzVFViNmNFckZV0gHkAUFVX3lxTFBsSExoOEVRRl9mY1ROY0JhdlNFcGwtTjRUbjB0QVVFV0lSaG91aHludmFHaWFUQXFmYlAzdWR4emp5Y3AzRi1Md05EX0ExZ3hxSXFQcXhvTjlmMWV1OTFxUVFJMlhnNDEwbXJ3QkoxMUpLMDh5U25Mel8tSUFYS1VDN1BMLTMzMXBjMWdnSUEwLVdpOU1KeGdPaV9sMmpFVkxUS2JwazNUNHhsOVBrT0pzLXBINFZaQVlFNW1MU0UwblhxaXBjdjl3eUNTeHN1Uk1IY1JPaGp4M3Rvbmx5UkZwamVXbA?oc=5",
+      "published": "2026-12-25T07:07:03+00:00",
+      "topic_area": "saving",
+      "angle": "How to align fixed-tenure deposit offers with your short-term savings timelines without compromising liquidity.",
       "facts": [
-        "Gold loans surge, digital credit expands: How India borrowed in 2026"
+        "Special FDs: Banks offer up to 7.90% interest on 333-777-day deposits"
       ],
-      "avoid": "Do not predict gold prices, endorse specific loan apps, or encourage taking on new debt.",
+      "avoid": "Do not recommend specific banks, promise guaranteed wealth growth, or encourage locking emergency money into rigid tenures.",
       "relevance": 4,
+      "evergreen_ok": true,
+      "format": "lesson"
+    },
+    {
+      "id": "india-s-2026-travel-trends-comfort-flexibility-and-insurance",
+      "kind": "news",
+      "headline": "India's 2026 travel trends: Comfort, flexibility and insurance matter more - Business Standard",
+      "source": "Business Standard",
+      "link": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxNMDhoRGxsQi1GUmV1REV4T2kwanNUcTAxelNPTkFxakY2STZGeVdjQXc4dWNrZDJWOTJxUnlKXzRaekRxTVJqY3FCZ1hxUXBEZkhRY2NScTlZUXpWMzQ3bVBWRktLTnEyQmJ5UEY4OUQxNHFsSnlwVUl5Zm5VekVZZ0JzQ3RYLWxKdVNSbDBENmtwbW1BTnVaQVh6bS13UkhjYTh1TFJ6bmNLZHZRZVpvTzBmVDRjY01sTUhySjc1NmFjOWxPbVBfOHdWZVRUN3BaN09PZnRqZVVYakNSNDdkOWJueUEwQdIB6wFBVV95cUxNcEtFSFY1eFItYUxtdXZTU2ZNeXRQeDIydmQ3SE0tSDhQOS1ia1dYLVg2MktDbnQ0WHlNRzFCZFM1QXNIOEJ5YUozT0l1X0VuVEhSa2ZhdGVtWnd6cEJzb1RWQk13RnN4elhFTDA0RW56dWd4LThIS1pOQmhhcnRDWWUtZG1IZDM3MzBYTURHRkM3RzdHMVU0dDY4aXVIU3Vab19KRVc5WFM4bVFpLWNTQmtSWk1EWFhhUUVoSnNMT1pDUDJrdUo3TkVFb1I4bXhhTE5jYmpWa1pfT0pfY1ZMTGFPdlh2eVhEWFI4?oc=5",
+      "published": "2026-12-25T10:22:30+00:00",
+      "topic_area": "insurance basics",
+      "angle": "Why planning for basic insurance coverage during travel protects your regular savings and emergency fund from unexpected expenses.",
+      "facts": [
+        "India's 2026 travel trends: Comfort, flexibility and insurance matter more"
+      ],
+      "avoid": "Do not recommend specific insurance providers, do not encourage discretionary lifestyle spending, and do not provide bespoke policy advice.",
+      "relevance": 3,
       "evergreen_ok": true,
       "format": "lesson"
     }
   ],
-  "general_candidates": 107,
+  "general_candidates": 120,
   "general_picks": [
     {
-      "id": "gt-",
+      "id": "gt-king-box-office-day-4-advance-booking-prediction-114-hous",
       "kind": "general",
       "format": "general trends",
-      "headline": "India T20 Cricket Series Victory",
-      "story": "શ્રીલંકા રાષ્ટ્રીય ક્રિકેટ ટીમ",
-      "source": "Google Trends",
-      "link": "https://trends.google.com/trending/rss?geo=IN",
-      "published": "2026-12-25T20:20:00-08:00",
-      "traffic": "100+",
-      "topic_area": "saving",
-      "why_popular": "India built an unassailable 2-0 lead in the T20 series against Sri Lanka through consistent team performances.",
-      "bridge": "Just like building a comfortable series lead with consistent match play, growing your savings works best with steady monthly contributions rather than relying on one big stroke of luck.",
-      "hook": "Why steady saving beats waiting for one big hit",
-      "meme_format": "If ... were a money habit",
+      "headline": "Blockbuster Advance Booking Rush",
+      "story": "King Box Office Day 4 Advance Booking & Prediction: 114 Houseful Shows, Shah Rukh Khan’s 1st Sunday Is Only 12.75 Crore Away From Top 10 Weekends! - IMDb",
+      "source": "IMDb",
+      "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9VMXVFeUp4WUhsQ2Z6eko2MDBzOFM2NEpMTGVwaVhYTFljVHNCd3YtRWtzalFtYUdMQkJZWHRWOHR6MnVnMFc3NnhPcGlHaVo1QXZNMWZIcDJzTHpxSEFzaXljek93d1k?oc=5",
+      "published": "2026-12-27T09:37:55+00:00",
+      "traffic": "",
+      "topic_area": "budgeting",
+      "why_popular": "A major movie recorded 114 houseful shows during its weekend advance bookings.",
+      "bridge": "Spontaneous weekend cinema outings are fun when you set aside a dedicated entertainment fund so you can splurge guilt-free.",
+      "hook": "Booking houseful weekend shows without busting your budget",
+      "meme_format": "Expectation vs reality",
       "facts": [
-        "India took a 2-0 lead in the T20 series against Sri Lanka.",
-        "The team secured victory through consistent performances across matches."
+        "The film recorded 114 houseful shows during advance bookings.",
+        "Heavy weekend ticket demand drove the film close to top-tier box office records."
       ],
-      "avoid": "Do not use real player names, and strictly avoid any mention of betting, fantasy sports, or stock market trading.",
-      "relevance": 5,
+      "avoid": "Do not name specific actors, review the movie, or recommend ticket booking platforms or cashback cards.",
+      "relevance": 4,
+      "fun": 4
+    },
+    {
+      "id": "gt-live-cricket-score-schedule-latest-news-stats-videos-cric",
+      "kind": "general",
+      "format": "general trends",
+      "headline": "T20 Cricket Series Clean Sweep",
+      "story": "Live Cricket Score, Schedule, Latest News, Stats & Videos - Cricbuzz",
+      "source": "Cricbuzz",
+      "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNUGJOaXVPeW5HSy1OYmlvMkRGQWU3M2ExRHNSNlRselVfTE1PMlZ5Uk9UYnVyMHNVMk5OS1pjVkx3dnZveEZXaHd4anN4LWFzdTJ5Q2VDYzFmTGQ0S2xuVXlIVkdjX0FjQmYzMmxMenJuSHNBUzdfcElGUHVicDFuSmZlWXNDWkpiRHNlR1B6ckF6Rzk4eGNVWEJJWQ?oc=5",
+      "published": "2026-12-27T17:07:39+00:00",
+      "traffic": "",
+      "topic_area": "emergency fund",
+      "why_popular": "India survived a late-innings scare to win by 17 runs and complete a 3-0 series sweep.",
+      "bridge": "Just like keeping a solid defensive buffer to survive a late-match comeback, an emergency fund keeps sudden end-of-month surprises from rattling your finances.",
+      "hook": "Surviving unexpected late-month expenses like a thriller match",
+      "meme_format": "POV: ...",
+      "facts": [
+        "India survived a late scare to win by 17 runs.",
+        "The victory sealed a 3-0 series sweep against Sri Lanka."
+      ],
+      "avoid": "Do not mention sports betting, fantasy leagues, gambling, or personalized advice.",
+      "relevance": 4,
       "fun": 4
     }
   ],
@@ -307,10 +347,7 @@
     "updated": "2026-12-27T17:13:20+00:00",
     "looked_at": 150
   },
-  "errors": [
-    "Feed failed (https://pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3): not well-formed (invalid token): line 8, column 766",
-    "IG_TOKEN / IG_USER_ID not set, so no competitor research"
-  ],
+  "errors": [],
   "used": [
     "2-years-to-sell-a-home-inventory-pile-up-raises-warning-sign",
     "advisory-regarding-unregulated-pre-listing-premium-often-cal",

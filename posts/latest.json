@@ -1,63 +1,36 @@
 {
   "day": "2026-12-27",
-  "folder": "2026-12-27_171413",
-  "topic": "Scam exposed: a secret double-money plan where each 'profit' is the next person's deposit",
-  "template": "reel",
-  "content_type": "worked example with numbers",
-  "hook_style": null,
-  "topic_area": null,
-  "angle": "educational",
-  "format": "reel",
-  "hook": "IN THIS TOWN, everyone knows the secret except me",
-  "local_day": "2026-12-27",
-  "reel_genre": "scam-exposed",
-  "reel_length": "long",
-  "hook_mark": 58.0,
-  "viral_trend": "in-this-town",
-  "viral_element": "phrase",
-  "viral_kept": true,
-  "patterns": [
-    "chapter-icon-row-shows-progress"
-  ],
-  "reel_visual_style": "photorealism",
-  "reel_engine": "blender",
-  "reel_director": "claude",
-  "reel_format": "Scam exposed, before and after",
-  "slot": "extra",
-  "post_time": "22:41",
+  "folder": "2026-12-27_205700",
+  "topic": "Everyday signs you need a financial health checkup",
+  "template": "brutal",
+  "content_type": "promotional",
+  "hook_style": "bold clear statement",
+  "topic_area": "money habits and mindset",
+  "angle": "promotional",
+  "promo_angle": "is this you?",
+  "hook": "Money confusion is not a personal failure.",
+  "format": "carousel",
+  "local_day": "2026-12-28",
+  "slot": "midday",
+  "post_time": "13:00",
   "plan_reasons": {
-    "angle": "educational until there is data on the other types",
-    "content_type": "testing (least tried)",
-    "hook_style": "testing (least tried)",
-    "topic_area": "testing (least tried)",
-    "template": "testing (rotation)",
-    "format": "chosen by hand",
-    "style": "Photorealism (chosen on New post)",
-    "idea": "Claude invents a new Reel in the genre 'Scam exposed' (chosen on New post)"
+    "angle": "testing promotional posts (25% of posts until there is data)",
+    "content_type": "testing (working for similar accounts)",
+    "hook_style": "testing (working for similar accounts)",
+    "topic_area": "testing (working for similar accounts)",
+    "promo_angle": "testing (least tried)",
+    "template": "testing (rotation)"
   },
-  "caption": "Everyone in Kavya's town was in on the secret. What's the weirdest 'double your money' message YOU have ever got?\nSend this to the relative who keeps forwarding 'guaranteed' schemes.\nFollow RXT for better financial health\n#ScamAlert #MoneySafety #PersonalFinanceIndia #FinancialLiteracy\n\nMountain scenery: \u00a9 swisstopo\n\nEducational content only. This is not personalised financial advice.",
-  "cover_ms": 2933,
-  "render": {
-    "duration": 25.0,
-    "music": "Breathtaker (breathtaker, claude, from 0:18.5) + voice (10 lines)",
-    "cover_ms": 2933,
-    "seed": 962650442,
-    "events": 33,
-    "engine": "blender",
-    "style": "photorealism",
-    "director": "claude",
-    "model": "sonnet"
-  },
-  "quality": {
-    "director": "claude",
-    "format": "Scam exposed, before and after",
-    "model": "sonnet"
-  },
-  "run_id": "52143023159",
-  "posted": true,
-  "crossposts": {
-    "facebook": {
-      "id": "1181784747786163"
-    }
-  }
+  "caption": "Money confusion isn't a lack of discipline\u2014it's usually just a lack of plain-language guidance. \ud83c\udf31\n\nAt RXT Financial Health Clinic, we help everyday individuals build financial health through clear education on budgeting, saving, debt, and credit basics. We explain money concepts simply, without selling financial products or using confusing jargon.\n\nWhich everyday money habit would you like to make simpler this month?\n\nSave this for later and share it with someone who needs it.\n\n#FinancialHealth #MoneyMindset #BudgetingBasics #PersonalFinanceIndia #FinancialLiteracy #MoneyHabits #EmergencyFund\n\nEducational content only. This is not personalised financial advice.",
+  "urls": [
+    "https://raw.githubusercontent.com/realharish2010-gif/Rxt/main/posts/2026-12-27_205700/slide_1.jpg",
+    "https://raw.githubusercontent.com/realharish2010-gif/Rxt/main/posts/2026-12-27_205700/slide_2.jpg",
+    "https://raw.githubusercontent.com/realharish2010-gif/Rxt/main/posts/2026-12-27_205700/slide_3.jpg",
+    "https://raw.githubusercontent.com/realharish2010-gif/Rxt/main/posts/2026-12-27_205700/slide_4.jpg",
+    "https://raw.githubusercontent.com/realharish2010-gif/Rxt/main/posts/2026-12-27_205700/slide_5.jpg",
+    "https://raw.githubusercontent.com/realharish2010-gif/Rxt/main/posts/2026-12-27_205700/slide_6.jpg",
+    "https://raw.githubusercontent.com/realharish2010-gif/Rxt/main/posts/2026-12-27_205700/slide_7.jpg"
+  ],
+  "run_id": "52159845132",
+  "posted": false
 }
