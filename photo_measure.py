@@ -278,7 +278,7 @@ def _nearest(m, most=64):
     return far[:, most:-most], at_[..., 0], at_[..., 1]
 
 
-def _layer(mask, inv, hides, behind, soft=5, reach=40):
+def _layer(mask, inv, hides, behind, air, soft=5, reach=40):
     """What photoview.py needs to draw things in front of the rest: near (one over their distance, continued around them so that a
     ray finds their edge), rim (1 on them, fading out right around them), aside (how far aside of it, in columns and rows, the
     photo shows something that may be behind them)."""
@@ -290,16 +290,42 @@ def _layer(mask, inv, hides, behind, soft=5, reach=40):
     near = np.where(far < reach, inv[r.astype(int), c.astype(int) % w], 0).astype(np.float32)
     rim = np.clip((soft - far) / (soft - 2), 0, 1).astype(np.float32)
     rim = rim * rim * (3 - 2 * rim)
-    hidden = (far < soft) & (hides == 0) & ~_beside(hides, soft)
-    deep, c, r = _nearest(~hidden & (hides == 0))
-    hidden &= np.abs(near - behind) > .0012                               # the sky moves along with what stands before it
-    k = 1 + np.minimum(1, reach / np.maximum(deep, 1e-3))
-    x, y = np.meshgrid(np.arange(w), np.arange(h))
-    aside = np.stack([(c - x) * k, (r - y) * k], -1).astype(np.float32) * hidden[..., None]
-    there = hidden[np.clip(y + aside[..., 1], 0, h - 1).astype(int), (x + aside[..., 0]).astype(int) % w]       # another thing: only to its edge
-    aside = np.where(there[..., None], np.stack([c - x, r - y], -1), aside)
-    aside[..., 0] += hides
-    return {"near": near, "rim": rim, "aside": aside.astype(np.float32)}
+    free = (hides != 0) | _beside(hides, soft)
+    moves_along = (near > 0) & (np.abs(near - behind) <= .0012)           # as the sky does with what stands before it
+    hidden = (far < soft) & ~free & ~moves_along
+    # small gaps, between a post and the lamps on it, go with it, and the outline is made plain: what is put there looks calmer
+    k = (4 * h // 180 | 1, w * 13 // 3600 | 1)
+    hole = _round(hidden.astype(np.float32), 60, lambda y: cv2.GaussianBlur(cv2.morphologyEx(y, cv2.MORPH_CLOSE, np.ones(k, np.uint8)), (0, 0), 6)) > .5
+    aside = np.zeros((h, w, 2), np.float32)
+    aside[..., 0] = _across((hole & ~free & ~moves_along) | hidden, (hides != 0) | air) + hides
+    return {"near": near, "rim": rim, "aside": aside}
+
+
+def _across(hole, never, least=34):
+    """For every point of the holes: how many columns aside the photo goes on, as if a mirror stood upright at the hole's nearer edge.
+    never: what must not be taken either. least: a stretch between two holes narrower than that is no good."""
+    h, w = hole.shape
+    p = w // 4
+    wrap = lambda y: np.concatenate([y[:, -p:], y, y[:, :p]], 1)
+    good = ~wrap(hole | never)
+    n = good.shape[1]
+    x = np.broadcast_to(np.arange(n, dtype=np.int32), good.shape)
+    last = lambda m: np.maximum.accumulate(np.where(m, x, -1), 1)
+    # of every point: the last good column to the left, and how many good ones there are before that
+    left, stop = last(good), last(~good)
+    run_l = np.take_along_axis(left - stop, np.maximum(left, 0), 1)
+    right, stop = (n - 1 - last(m[:, ::-1])[:, ::-1] for m in (good, ~good))
+    run_r = np.take_along_axis(stop - right, np.minimum(right, n - 1), 1)
+    a, b = x - left, right - x                                            # steps to either side
+    a = np.where((left < 0) | (run_l < least), 10 ** 6, a)
+    b = np.where((right >= n) | (run_r < least), 10 ** 6, b)
+    use_l = a <= b
+    step, run = np.where(use_l, a, b) - 1, np.maximum(np.where(use_l, run_l, run_r) - 1, 1)
+    back = step % (2 * run)
+    back = np.where(back > run, 2 * run - back, back)                     # there and back again within the good stretch
+    to = np.where(use_l, left - back, right + back)
+    move = np.where((np.minimum(a, b) < 10 ** 6) & ~good, to - x, 0)
+    return (move[:, p:-p] * hole).astype(np.float32)
 
 
 def _depths(own, inv, seen_from, plane):
@@ -317,7 +343,7 @@ def _depths(own, inv, seen_from, plane):
     _, c, r = _nearest(inside | thin)
     inv = inv[r.astype(int), c.astype(int) % w] * own
     n, lab, box, _ = cv2.connectedComponentsWithStats(_twice(own))
-    lab, up = lab[:, :w], np.degrees(seen_from[:, 0])
+    lab, up, done = lab[:, :w], np.degrees(seen_from[:, 0]), np.zeros_like(own)
     foot = (up > -9) & (up < 5)
     for i in range(1, n):
         x, y, wide, high, area = box[i]
@@ -327,30 +353,43 @@ def _depths(own, inv, seen_from, plane):
         m = lab == i
         if hangs and m.any():
             inv[m] = np.median(inv[m])
+            done |= m
         elif m.any() and np.median(m[up > 0].sum(1)[m[up > 0].any(1)]) < 6 * w / 360:
             at_ = m & foot[:, None]
             if at_.sum() > 20:
                 inv[m] = np.median(inv[at_])
-    # a trunk or post that grows out of something wide (a lawn that rises, a hedge): the same, down to where it meets the ground
-    slim = own & ~(_round(own.astype(np.uint8), 200, lambda y: cv2.morphologyEx(y, cv2.MORPH_OPEN, np.ones((3 * h // 180, 6 * w // 360), np.uint8))) > 0)
-    n, lab, box, _ = cv2.connectedComponentsWithStats(_twice(slim))
-    for i in range(1, n):
-        x, y, wide, high, area = box[i]
-        end = y + high - 1
-        if x >= w or high < 10 * h / 180 or up[y] < 6 or up[end] > 6 or area / high < 3:
-            continue
-        m = lab[y:end + 1] == i
-        m = m[:, :w] | m[:, w:]
-        low = m[-(4 * h // 180):]
-        if not low.any() or not own[min(end + 2, h - 1)][low.any(0)].any():
-            continue                                                      # it stands or hangs by itself: done above
-        far = float(np.median(inv[end + 1 - len(low):end + 1][low]))
-        inv[y:end + 1][m] = far
-        cols = np.nonzero(m[-max(1, h // 360):].any(0))[0]
-        for r in range(end + 1, h):
-            if plane[r, 0] >= far:
-                break
-            inv[r, cols] = np.where(own[r, cols], far, inv[r, cols])
+                done |= m
+    # a trunk or post that grows out of something wide (a lawn that rises, a hedge, a fence): the same, down to where it meets the ground
+    for tall in (3 * h // 180, 1):
+        slim = own & ~done & ~(_round(own.astype(np.uint8), 200, lambda y: cv2.morphologyEx(y, cv2.MORPH_OPEN, np.ones((tall, 6 * w // 360), np.uint8))) > 0)
+        n, lab, box, _ = cv2.connectedComponentsWithStats(_twice(slim))
+        for i in range(1, n):
+            x, y, wide, high, area = box[i]
+            end = y + high - 1
+            if x >= w or wide > 12 * w / 360 or high < 10 * h / 180 or up[y] < 6 or up[end] > 6 or area / high < 3:
+                continue
+            m = lab[y:end + 1] == i
+            m = m[:, :w] | m[:, w:]
+            low = m[-(4 * h // 180):]
+            far = float(np.median(inv[end + 1 - len(low):end + 1][low]))
+            inv[y:end + 1][m] = far
+            done[y:end + 1] |= m
+            # with everything that is part of it higher up: a crown, lamps
+            top, side = max(0, y - 40 * h // 180), 20 * w // 360
+            at_ = slice(top, max(top + 1, end - 2 * h // 180))
+            cols = np.arange(x - side, x + wide + side) % w
+            like = own[at_][:, cols] & (np.abs(np.log(np.maximum(inv[at_][:, cols], 1e-6) / far)) < .25)
+            n_, lab_ = cv2.connectedComponents(like.astype(np.uint8), connectivity=4)
+            whole = np.bincount(lab_[m[:, cols][:max(0, at_.stop - y)].nonzero()[0] + y - top, m[:, cols][:max(0, at_.stop - y)].nonzero()[1]], minlength=n_) > 0
+            whole[0] = False
+            rr, cc = np.nonzero(whole[lab_])
+            inv[rr + top, cols[cc]] = far
+            done[rr + top, cols[cc]] = True
+            cols = np.nonzero(m[-max(1, h // 360):].any(0))[0]
+            for r in range(end + 1, h):
+                if plane[r, 0] >= far:
+                    break
+                inv[r, cols] = np.where(own[r, cols], far, inv[r, cols])
     k = lambda y: _round(y.astype(np.float32), 40, lambda z: cv2.GaussianBlur(z, (0, 0), 2))
     return np.where(own, k(inv) / np.maximum(k(own), 1e-3), 0).astype(np.float32)
 
@@ -692,7 +731,7 @@ def world(inv, eye, say=print):
     ih = np.where(ground, plane, _round(ih, 40, lambda z: cv2.GaussianBlur(z, (0, 0), 1.2)))
     ih = np.where(e < 0, np.maximum(ih, plane), ih)                       # nothing is below the ground
     far = (np.maximum(ih, 1 / 3000) * np.cos(e)).astype(np.float32)
-    layer = _layer(mask, front * np.cos(e), hides, far)
+    layer = _layer(mask, front * np.cos(e), hides, far, airy)
     ground &= ~(cv2.dilate(mask.astype(np.uint8), ell(7)) > 0)
     lumps = np.where(ground, np.clip(off, -.5, .5), 0).astype(np.float32)   # how uneven the ground is where characters stand, 1.5 to 6 m away
     lumps -= _round(lumps, 200, lambda y: cv2.GaussianBlur(y, (0, 0), 40))
