@@ -3,6 +3,7 @@ AI are faked, files go to a temp folder, a tiny video is made with ffmpeg when i
     python -m unittest tests.test_creative
 """
 import datetime as dt
+import importlib.util
 import json
 import os
 import pathlib
@@ -16,7 +17,7 @@ from unittest import mock
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
 import learning  # noqa: E402
-from intel import ai, collect, content, creative, panel, patterns, store, trends_ig, watch  # noqa: E402
+from intel import ai, collect, content, creative, movement, panel, patterns, store, trends_ig, watch  # noqa: E402
 
 NOW = dt.datetime(2026, 12, 23, 12, 0, tzinfo=dt.timezone.utc)
 day = lambda n: (NOW - dt.timedelta(days=n)).strftime("%Y-%m-%dT%H:%M:%S+0000")
@@ -128,6 +129,41 @@ class WatchTest(Base):
         m = watch.measure(path)
         self.assertEqual((m["cuts"], m["first_cut"], m["duration"]), (2, 1.0, 4.0))
         self.assertEqual(set(watch.sheets(path, 4)), {"opening.jpg", "whole.jpg"})
+
+    @unittest.skipUnless(shutil.which("ffmpeg") and importlib.util.find_spec("cv2"), "needs ffmpeg and OpenCV")
+    def test_camera_moves_are_told_apart(self):
+        import cv2
+        import numpy as np
+        rng = np.random.default_rng(3)
+        wall = cv2.GaussianBlur(cv2.resize(rng.integers(0, 256, (240, 160), np.uint8), (640, 960), interpolation=cv2.INTER_NEAREST), (0, 0), 1.5)
+        hand = np.cumsum(rng.normal(0, 2, (24, 2)), axis=0)
+
+        def film(at):  # at(i) = (zoom, right, down) of frame i; a caption that never moves lies on top
+            out = []
+            for i in range(24):
+                z, x, y = at(i)
+                g = cv2.warpAffine(wall, np.float32([[z, 0, 135 - 320 * z + x], [0, z, 240 - 480 * z + y]]), (270, 480))
+                cv2.putText(g, "RXT", (60, 400), cv2.FONT_HERSHEY_SIMPLEX, 2, 255, 6)
+                out.append(g)
+            return np.array(out)
+        for want, at in (("push-in", lambda i: (1 + .01 * i, 0, 0)), ("pull-back", lambda i: (1.3 - .01 * i, 0, 0)),
+                         ("sideways", lambda i: (1, -2 * i, 0)), ("up or down", lambda i: (1, 0, 2 * i)),
+                         ("still", lambda i: (1, 0, 0)), ("shaky", lambda i: (1, *hand[i]))):
+            self.assertEqual(movement.shot_move(film(at)), want)
+        talking = film(lambda i: (1, 0, 0))  # somebody who sways in front of a set that stands still
+        for i, g in enumerate(talking):
+            g[150:400, 60 + 2 * i:190 + 2 * i] = wall[300:550, 200:330]
+        self.assertEqual(movement.shot_move(talking), "still")
+        self.assertIsNone(movement.shot_move(np.zeros((24, 480, 270), np.uint8)))  # nothing to follow: no guess
+
+    def test_a_video_is_still_measured_when_the_camera_check_fails(self):
+        self.assertNotIn("Camera, measured", watch.text("video", "c", {"duration": 4, "cuts": 0, "shot_s": 4}))
+        self.assertIn("push-in 80%, still 20%", watch.text("video", "c", {"duration": 4, "cuts": 0, "shot_s": 4, "camera": {"push-in": .8, "still": .2}}))
+        if shutil.which("ffmpeg"):
+            path = pathlib.Path(self.tmp.name) / "v.mp4"
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "color=red:s=90x160:d=2:r=24", str(path)], check=True)
+            with mock.patch.object(movement, "moves", side_effect=ImportError("no cv2")):
+                self.assertEqual(watch.measure(path)["duration"], 2.0)
 
     def test_only_flash_lite_watches_and_a_used_up_day_is_not_asked_again(self):
         from types import SimpleNamespace as N
