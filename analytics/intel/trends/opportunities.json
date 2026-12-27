@@ -1211,10 +1211,150 @@
    ],
    "shareability_note": "Relatable beat timing makes people tag friends who overspend on weekend outings.",
    "label": "AI-written idea from patterns counted in real videos; predicted, not yet tested on RXT"
+  },
+  {
+   "id": "gojo-hollow-purple-imaginary-mass-on-pets-20261227",
+   "format_id": "gojo-hollow-purple-imaginary-mass-on-pets",
+   "format": "Gojo Hollow Purple (\"imaginary mass\") on pets",
+   "viral_trend": "gojo-hollow-purple-imaginary-mass-on-pets",
+   "created": "2026-12-27T19:27:06+00:00",
+   "status": "new",
+   "local": false,
+   "score": 7.4,
+   "stage": "accelerating",
+   "confidence": "high",
+   "why": "An epic anime attack meets a totally unbothered pet, and the finger-tracking effect is easy to copy.",
+   "evidence": [
+    {
+     "kind": "reported",
+     "date": "2026-12-27T19:23:56+00:00",
+     "claim": "403 posts in last 7 days, up from 2; 177.8M total views.",
+     "source": "Gojo Hollow Purple imaginary mass",
+     "url": "https://virlo.ai/trends/gojo-hollow-purple-imaginary-mass"
+    },
+    {
+     "kind": "reported",
+     "date": "2026-12-27T19:23:56+00:00",
+     "claim": "Mostly aimed at unbothered pets; daily posting peaked Dec 22 and slowed after Dec 23.",
+     "source": "What is the Gojo filter",
+     "url": "https://trendrundown.com/x/what-is-the-gojo-filter"
+    },
+    {
+     "kind": "reported",
+     "date": "2026-12-27T19:23:56+00:00",
+     "claim": "Caption gives the speech word for word.",
+     "source": "hollow purple animation (older video, wording source)",
+     "url": "https://www.tiktok.com/@sqarv/video/7615236010380725526"
+    },
+    {
+     "kind": "reported",
+     "date": "2026-12-27T19:26:16+00:00",
+     "claim": "402 creators in the last 7 days; busiest day 121 on December 22.",
+     "source": "TikTok Trends This Week (December 2026)",
+     "url": "https://virlo.ai/trends"
+    },
+    {
+     "kind": "reported",
+     "date": "2026-12-27T19:26:16+00:00",
+     "claim": "People recite the imaginary mass lines and aim a purple orb at sleeping pets.",
+     "source": "What are the new memes this week? (Dec. 20–26, 2026)",
+     "url": "https://trendrundown.com/x/new-memes-this-week"
+    }
+   ],
+   "window": "use this week; feels current until 2027-01-10",
+   "title": "Imaginary technique: Purple.",
+   "adaptation": "A daughter merges a blue 'budget chart' orb and a red 'lecture' orb and blasts Papa to make him start an emergency fund. Papa keeps sipping chai, until a burst geyser does what her attack could not.",
+   "hooks": [
+    "Imaginary technique: Purple.",
+    "Imaginary technique: Purple.",
+    "Imaginary technique: Purple."
+   ],
+   "script": [
+    "Fingers glow blue and red: 'Take the amplified and the reversal'",
+    "Orbs merge: 'Imaginary technique: Purple'",
+    "Purple fills the room; Papa asks for more sugar",
+    "Geyser bursts; Papa stares at the repair bill",
+    "Daughter slides him a jar labelled 'Emergency fund, start small'",
+    "Papa drops in the first note, still sipping"
+   ],
+   "direction": "A hand raises fingers lit blue and red while Gojo's speech is heard or lip-synced.",
+   "caption": null,
+   "cta": null,
+   "fits_genres": [
+    "desi-family-drama",
+    "scam-exposed",
+    "roast-my-spending",
+    "time-traveller"
+   ],
+   "shareability_note": null,
+   "label": "AI-generated idea on a viral trend found by the trend scouts; not yet tested on RXT"
+  },
+  {
+   "id": "not-right-now-honey-i-don-t-like-how-i-look-in-this-photo-20261227",
+   "format_id": "not-right-now-honey-i-don-t-like-how-i-look-in-this-photo",
+   "format": "Not right now honey (I don't like how I look in this photo)",
+   "viral_trend": "not-right-now-honey-i-don-t-like-how-i-look-in-this-photo",
+   "created": "2026-12-27T19:27:06+00:00",
+   "status": "new",
+   "local": false,
+   "score": 7.4,
+   "stage": "accelerating",
+   "confidence": "high",
+   "why": "A vain complaint collides with the bigger picture, and couples or friends can drop in their own names.",
+   "evidence": [
+    {
+     "kind": "reported",
+     "date": "2026-12-27T19:24:28+00:00",
+     "claim": "249 creators posted in the last 7 days, up from 7 the week before.",
+     "source": "I Don't Like How I Look in This Photo Trend (Dec 2026)",
+     "url": "https://virlo.ai/trends/i-dont-like-how-i-look-in-this"
+    },
+    {
+     "kind": "reported",
+     "date": "2026-12-27T19:24:28+00:00",
+     "claim": "Lists 'Not right now honey' with the on-screen text 'I don't think I look great in this photo'.",
+     "source": "Top Instagram Reels Trends to Try in 2026",
+     "url": "https://later.com/blog/instagram-reels-trends/"
+    },
+    {
+     "kind": "reported",
+     "date": "2026-12-27T19:24:28+00:00",
+     "claim": "Examples read 'Not right now Dalton', 'Ian, please not right now', 'Armin pls, not rn honey'.",
+     "source": "Not Right Now Couple Photo Trend",
+     "url": "https://www.trendsbymasterhooks.com/trends/not-right-now-couple-photo-trend"
+    }
+   ],
+   "window": "use no hurry; feels current until 2027-01-14",
+   "title": "I don't think I look great in this photo",
+   "adaptation": "A tight crop shows Rohan fretting over his double chin in a selfie. The zoom out reveals his wife holding the bill for the new phone that took it, with 24 instalments circled: 'Rohan, please not right now.'",
+   "hooks": [
+    "I don't think I look great in this photo",
+    "I don't think I look great in this photo",
+    "I don't think I look great in this photo"
+   ],
+   "script": [
+    "Tight crop: Rohan's chin, his complaint",
+    "He asks to retake it",
+    "Zoom out: wife with a long instalment sheet",
+    "'Rohan, please not right now'",
+    "Sheet unrolls: '24 months, total cost'",
+    "Text: 'Check the total, not just the monthly amount'"
+   ],
+   "direction": "A tight crop of one person, with on-screen text complaining about how they look in the photo.",
+   "caption": null,
+   "cta": null,
+   "fits_genres": [
+    "money-mystery",
+    "survive-the-month",
+    "red-flag-green-flag",
+    "plot-twist"
+   ],
+   "shareability_note": null,
+   "label": "AI-generated idea on a viral trend found by the trend scouts; not yet tested on RXT"
   }
  ],
  "generated_for": "2026-12-22T14:08:56+00:00",
- "updated": "2026-12-27T12:11:11+00:00",
+ "updated": "2026-12-27T19:27:06+00:00",
  "ideas_tried_at": "2026-12-26T16:09:21+00:00",
  "generated_at": "2026-12-26T16:09:50+00:00"
 }

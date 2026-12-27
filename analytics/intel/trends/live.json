@@ -5,7 +5,7 @@
    "id": "in-this-town",
    "name": "In this town",
    "element": "phrase",
-   "hook": "In this town everybody goes out partying except me",
+   "hook": "In this town, everybody goes out partying except me",
    "template": "In this town, ___ except me",
    "english": null,
    "mechanism": "One person quietly does the thing while the whole town does the opposite; everyone thinks they are the one.",
@@ -28,7 +28,7 @@
     "language": "English",
     "community": "Roblox and gym jokes"
    },
-   "stage": "mainstream",
+   "stage": "declining",
    "evidence": [
     {
      "url": "https://knowyourmeme.com/memes/huss-huss-huss-in-this-town-everybody-goes-out-partying-except-me",
@@ -53,9 +53,25 @@
      "claim": "'in this town, nobody is locked in except me' with the huss chant",
      "scout": "first-look",
      "found": "2026-12-23T11:47:54+00:00"
+    },
+    {
+     "url": "https://virlo.ai/trends/in-this-town-everybody-goes-out-partying-except",
+     "title": "In This Town Everybody Goes Out Partying Trend",
+     "date": "2026-12-27",
+     "claim": "Archived; 4 creators in the last 7 days, down from 13.",
+     "scout": "check",
+     "found": "2026-12-27T19:26:16+00:00"
+    },
+    {
+     "url": "https://growthcurve.co/huss-huss-huss-in-this-town-meme",
+     "title": "Huss Huss Huss and the TikTok copycat that took week two",
+     "date": null,
+     "claim": "Reports wide copying after the original video.",
+     "scout": "check",
+     "found": "2026-12-27T19:26:16+00:00"
     }
    ],
-   "status": "live",
+   "status": "expired",
    "first_seen": "2026-12-23T11:47:54+00:00",
    "adaptations": [
     {
@@ -99,22 +115,22 @@
      ]
     }
    ],
-   "last_checked": "2026-12-23T11:47:54+00:00",
-   "reason": null,
-   "why": "Everyone feels like the only one doing the right thing",
-   "recognised_by": "'In this town' and 'except me'",
-   "momentum": 8.0,
-   "saturation": 6.0,
-   "recognisable": 10.0,
-   "adaptable": 9.0,
-   "hook_strength": 9.0,
+   "last_checked": "2026-12-27T19:26:16+00:00",
+   "reason": "Started mid-November, spread to big sports clubs, and Virlo now shows very few new creators.",
+   "why": "People cast themselves as the lone grinder while everyone else does the opposite.",
+   "recognised_by": "'In this town... except me' with the heavy 'huss huss huss' effort sounds.",
+   "momentum": 2.0,
+   "saturation": 8.0,
+   "recognisable": 8.0,
+   "adaptable": 7.0,
+   "hook_strength": 5.0,
    "audience": 7.0,
-   "brand": 9.0,
-   "makeable": 9.0,
+   "brand": 6.0,
+   "makeable": 5.0,
    "confidence": "high",
-   "expires": "2027-01-04T11:47:54+00:00",
-   "act": "this week",
-   "score": 8.1
+   "expires": "2027-01-01T19:26:16+00:00",
+   "act": "now",
+   "score": 5.1
   },
   "according-to-a-study-i-just-made-up": {
    "id": "according-to-a-study-i-just-made-up",
@@ -151,7 +167,7 @@
      "found": "2026-12-23T11:47:54+00:00"
     }
    ],
-   "status": "live",
+   "status": "rejected",
    "first_seen": "2026-12-23T11:47:54+00:00",
    "adaptations": [
     {
@@ -182,10 +198,10 @@
      ]
     }
    ],
-   "last_checked": "2026-12-23T11:47:54+00:00",
-   "reason": null,
-   "why": "An easy way to tease a friend",
-   "recognised_by": "'according to a study I just made up'",
+   "last_checked": "2026-12-27T19:26:16+00:00",
+   "reason": "Found no current creator copies, only a marketing roundup. Fake statistics also need care for a money brand.",
+   "why": "An obviously fake statistic flatters or teases someone, inviting viewers to tag them.",
+   "recognised_by": "The closing admission 'according to a study I just made up'.",
    "momentum": 7.0,
    "saturation": 3.0,
    "recognisable": 8.0,
@@ -1453,29 +1469,1217 @@
    "status": "unchecked",
    "first_seen": "2026-12-23T12:51:41+00:00",
    "adaptations": []
+  },
+  "gojo-hollow-purple-imaginary-mass-on-pets": {
+   "id": "gojo-hollow-purple-imaginary-mass-on-pets",
+   "name": "Gojo Hollow Purple (\"imaginary mass\") on pets",
+   "element": "visual",
+   "hook": "Take the amplified and the reversal, then smash together those two different expressions of infinity to create imaginary mass. Imaginary technique: Purple.",
+   "template": null,
+   "english": null,
+   "mechanism": "An epic anime attack is aimed at someone who doesn't care, so the anticlimax is the joke. The finger-tracking effect makes it easy to copy.",
+   "opening": "A hand raises fingers lit blue and red while Gojo's speech is heard or lip-synced.",
+   "structure": [
+    "Target shown, often a sleeping cat or dog",
+    "One finger glows blue, the other red",
+    "Creator recites or lip-syncs the speech",
+    "Fingers join into a purple orb",
+    "Orb is aimed at the target",
+    "Pet doesn't react"
+   ],
+   "editing": "TikTok finger-tracking filter, person or pet in frame; some use AI versions made from one photo. Typical length not stated by sources.",
+   "look": "Home, couch, sleeping cat or dog (or a friend or sibling); glowing blue, red and purple orbs.",
+   "sound": "Gojo Satoru's technique speech from Jujutsu Kaisen; the finger moves and orb follow its lines.",
+   "platforms": [
+    "TikTok",
+    "Instagram Reels"
+   ],
+   "origin": {
+    "country": "Global",
+    "language": "English",
+    "community": "Pet owners, anime fans"
+   },
+   "stage": "accelerating",
+   "evidence": [
+    {
+     "url": "https://virlo.ai/trends/gojo-hollow-purple-imaginary-mass",
+     "title": "Gojo Hollow Purple imaginary mass",
+     "date": "2026-12-27",
+     "claim": "403 posts in last 7 days, up from 2; 177.8M total views.",
+     "scout": "tiktok",
+     "found": "2026-12-27T19:23:56+00:00"
+    },
+    {
+     "url": "https://trendrundown.com/x/what-is-the-gojo-filter",
+     "title": "What is the Gojo filter",
+     "date": null,
+     "claim": "Mostly aimed at unbothered pets; daily posting peaked Dec 22 and slowed after Dec 23.",
+     "scout": "tiktok",
+     "found": "2026-12-27T19:23:56+00:00"
+    },
+    {
+     "url": "https://www.tiktok.com/@sqarv/video/7615236010380725526",
+     "title": "hollow purple animation (older video, wording source)",
+     "date": null,
+     "claim": "Caption gives the speech word for word.",
+     "scout": "tiktok",
+     "found": "2026-12-27T19:23:56+00:00"
+    },
+    {
+     "url": "https://virlo.ai/trends",
+     "title": "TikTok Trends This Week (December 2026)",
+     "date": "2026-12-27",
+     "claim": "402 creators in the last 7 days; busiest day 121 on December 22.",
+     "scout": "check",
+     "found": "2026-12-27T19:26:16+00:00"
+    },
+    {
+     "url": "https://trendrundown.com/x/new-memes-this-week",
+     "title": "What are the new memes this week? (Dec. 20–26, 2026)",
+     "date": null,
+     "claim": "People recite the imaginary mass lines and aim a purple orb at sleeping pets.",
+     "scout": "check",
+     "found": "2026-12-27T19:26:16+00:00"
+    }
+   ],
+   "status": "live",
+   "first_seen": "2026-12-27T19:24:28+00:00",
+   "adaptations": [
+    {
+     "genre": "desi-family-drama",
+     "unexpected": true,
+     "line": "Imaginary technique: Purple.",
+     "story": "A daughter merges a blue 'budget chart' orb and a red 'lecture' orb and blasts Papa to make him start an emergency fund. Papa keeps sipping chai, until a burst geyser does what her attack could not.",
+     "turn": "The epic blast is a money lecture; unbothered Papa is the target until real life hits.",
+     "beats": [
+      "Fingers glow blue and red: 'Take the amplified and the reversal'",
+      "Orbs merge: 'Imaginary technique: Purple'",
+      "Purple fills the room; Papa asks for more sugar",
+      "Geyser bursts; Papa stares at the repair bill",
+      "Daughter slides him a jar labelled 'Emergency fund, start small'",
+      "Papa drops in the first note, still sipping"
+     ]
+    },
+    {
+     "genre": "scam-exposed",
+     "unexpected": true,
+     "line": "Imaginary technique: Purple.",
+     "story": "A scammer charges a purple blast of fake urgency, 'Share your OTP or your account closes today', at an old aunty shelling peas. She does not even look up, says she will call the bank on its official number, and the blast fizzles.",
+     "turn": "The scammer's ultimate attack is urgency; calm verification makes it the anticlimax.",
+     "beats": [
+      "Scammer's fingers glow: blue 'fear', red 'hurry'",
+      "Orbs merge with full anime speech",
+      "'Share OTP NOW' blast hits aunty",
+      "She keeps shelling peas",
+      "'I will call my bank myself.'",
+      "Blast shrinks to a grape; text: 'Never share your OTP'"
+     ]
+    },
+    {
+     "genre": "roast-my-spending",
+     "unexpected": true,
+     "line": "Imaginary technique: Purple.",
+     "story": "A man's own wallet unleashes its ultimate roast, merging 'late-night orders' and 'forgotten subscriptions' into one purple blast. He scrolls on unbothered, until the wallet just shows him the monthly total.",
+     "turn": "The attack misses him completely; one plain number lands harder than any technique.",
+     "beats": [
+      "Wallet raises glowing fingers",
+      "Blue orb: food at 1 a.m.; red orb: unused subscriptions",
+      "Purple blast; man yawns and keeps scrolling",
+      "Wallet quietly shows '₹4,800 this month'",
+      "Man drops the phone, knocked flat",
+      "Text: 'Check last month's statement. Cancel one unused thing.'"
+     ]
+    },
+    {
+     "genre": "time-traveller",
+     "unexpected": false,
+     "line": "Imaginary technique: Purple.",
+     "story": "A warrior from the future arrives to stop his past self paying only the minimum due, and fires everything he has. Past self has headphones on, so the warrior gives up and simply sticks a note on the card bill.",
+     "turn": "World-ending attack to stop one minimum payment, ignored; a sticky note wins.",
+     "beats": [
+      "Portal opens; future self raises glowing fingers",
+      "Full technique speech, orbs merge",
+      "Past self nods along to music, taps 'Pay minimum'",
+      "Blast rattles the room; no reaction",
+      "Note slapped on screen: 'Interest runs on the unpaid amount'",
+      "Past self: 'Oh.' Taps 'Pay full'"
+     ]
+    }
+   ],
+   "last_checked": "2026-12-27T19:26:16+00:00",
+   "reason": "Fast current rise. Gojo is someone else's character, so an ad needs an original caster and care with quoted dialogue.",
+   "why": "An epic anime attack meets a totally unbothered pet, and the finger-tracking effect is easy to copy.",
+   "recognised_by": "Hand gestures merging blue and red orbs into a purple blast aimed at an unbothered target.",
+   "momentum": 9.0,
+   "saturation": 4.0,
+   "recognisable": 8.0,
+   "adaptable": 7.0,
+   "hook_strength": 8.0,
+   "audience": 8.0,
+   "brand": 4.0,
+   "makeable": 6.0,
+   "confidence": "high",
+   "expires": "2027-01-10T19:26:16+00:00",
+   "act": "this week",
+   "score": 7.4
+  },
+  "in-my-hood-everybody-got-a-baby-but-not-me": {
+   "id": "in-my-hood-everybody-got-a-baby-but-not-me",
+   "name": "In my hood everybody got a baby but not me",
+   "element": "sentence shape",
+   "hook": "In my hood everybody got a baby but not me",
+   "template": "In my hood everybody got ___ but not me",
+   "english": null,
+   "mechanism": "Turns being the odd one out into a brag. Viewers compare themselves with their own circle and repost with their situation.",
+   "opening": "Creator faces the camera and lip-syncs \"Errybody got a baby\" straight away.",
+   "structure": [
+    "Set up that everyone around you has a baby",
+    "Lip-sync the line",
+    "Land on \"but not me\"",
+    "Show off being child-free or a flat stomach"
+   ],
+   "editing": "Short lip-sync to one original sound. Cuts, on-screen text and length not verified.",
+   "look": "Creator alone in their own location; some versions use animation. Details vary.",
+   "sound": "Original sound, earliest documented upload by @hqin1119az0; lips follow the spoken line, which includes a swear word.",
+   "platforms": [
+    "TikTok"
+   ],
+   "origin": {
+    "country": "United States",
+    "language": "English",
+    "community": "Child-free young adults, mostly lip-sync creators"
+   },
+   "stage": "accelerating",
+   "evidence": [
+    {
+     "url": "https://virlo.ai/trends/in-my-hood-everybody-got-a-baby-but",
+     "title": "In my hood everybody got a baby but not me",
+     "date": "2026-12-27",
+     "claim": "310 posts in last 7 days, none the week before; 25.2M total views.",
+     "scout": "tiktok",
+     "found": "2026-12-27T19:23:56+00:00"
+    },
+    {
+     "url": "https://meme.com/memes/in-my-hood-everybody-got-a-baby-but-not-me",
+     "title": "In My Hood Everybody Got a Baby But Not Me",
+     "date": null,
+     "claim": "Earliest documented post Dec 17; a Dec 23 video passed 2.3M plays.",
+     "scout": "tiktok",
+     "found": "2026-12-27T19:23:56+00:00"
+    },
+    {
+     "url": "https://virlo.ai/trends",
+     "title": "TikTok Trends This Week (December 2026)",
+     "date": "2026-12-27",
+     "claim": "About 45 creators a day this week, busiest 84 on December 22.",
+     "scout": "check",
+     "found": "2026-12-27T19:26:16+00:00"
+    }
+   ],
+   "status": "live",
+   "first_seen": "2026-12-27T19:24:28+00:00",
+   "adaptations": [
+    {
+     "genre": "trailer-parody",
+     "unexpected": true,
+     "line": "In my hood everybody got EMIs but not me",
+     "story": "A trailer shows neighbours fleeing due dates like monsters while one woman strolls past eating a guava. Her secret power is that she waits and saves before buying non-essentials.",
+     "turn": "Being the odd one out becomes a swaggering action-hero brag.",
+     "beats": [
+      "Hero struts, lip-syncs the line",
+      "Neighbours dodge giant calendar dates",
+      "'THIS SUMMER: ONE WOMAN'",
+      "She sees a shiny sofa, pauses",
+      "She drops coins into 'sofa' jar",
+      "She naps through the due-date apocalypse"
+     ]
+    },
+    {
+     "genre": "time-traveller",
+     "unexpected": true,
+     "line": "In my hood everybody got panic but not me",
+     "story": "A man brags while the whole lane panics over a sudden flood-damaged ground floor. A rewind shows him boringly moving a small sum aside every payday while neighbours laughed.",
+     "turn": "The brag comes first; rewinding reveals what earned it.",
+     "beats": [
+      "He lip-syncs in ankle-deep water",
+      "Neighbours scramble to borrow",
+      "Rewind effect",
+      "Past: neighbours mock his tiny jar",
+      "Payday, coin in; payday, coin in",
+      "Return: he sings from a dry stool, jar in hand"
+     ]
+    },
+    {
+     "genre": "rich-for-a-night",
+     "unexpected": true,
+     "line": "In my hood everybody got gold but not me",
+     "story": "At a party where everyone flaunts rented shine, one man proudly wears a paper crown. At midnight the rentals are collected with bills, and he walks home with his savings untouched.",
+     "turn": "His brag flips the flex: the only one not paying to look rich.",
+     "beats": [
+      "Paper crown strut, lip-sync",
+      "Friends glitter in chains and cars",
+      "Midnight: collectors arrive",
+      "Bills unroll down the street",
+      "He pats his untouched savings",
+      "Text: 'Looking rich and being secure differ'"
+     ]
+    },
+    {
+     "genre": "relatable-skit",
+     "unexpected": false,
+     "line": "In my hood everybody got dues but not me",
+     "story": "A flatmate dances past friends sweating over card statements. When asked the trick, they show one autopay reminder set for the full amount, then check the balance covers it.",
+     "turn": "The proud odd-one-out dance ends by revealing one simple habit.",
+     "beats": [
+      "Lip-sync straight to camera",
+      "Friends bury faces in statements",
+      "'How?!'",
+      "Phone shows 'Autopay: full amount'",
+      "Checks account balance first",
+      "Friends join as backup dancers: '...but not us, soon'"
+     ]
+    }
+   ],
+   "last_checked": "2026-12-27T19:26:16+00:00",
+   "reason": "Many creators copy it, but the audio is profane, dismissive of parenthood and US slang-heavy.",
+   "why": "Turns being the odd one out into a brag that people apply to their own circle.",
+   "recognised_by": "The sung-style line ending 'but not me' over a proud show-off.",
+   "momentum": 7.0,
+   "saturation": 4.0,
+   "recognisable": 6.0,
+   "adaptable": 7.0,
+   "hook_strength": 7.0,
+   "audience": 5.0,
+   "brand": 3.0,
+   "makeable": 5.0,
+   "confidence": "medium",
+   "expires": "2027-01-08T19:26:16+00:00",
+   "act": "this week",
+   "score": 5.8
+  },
+  "if-y-all-ain-t-matching-y-all-ain-t-together": {
+   "id": "if-y-all-ain-t-matching-y-all-ain-t-together",
+   "name": "If y'all ain't matching, y'all ain't together",
+   "element": "phrase",
+   "hook": "Where I'm from, if y'all ain't matching, y'all ain't together",
+   "template": "Where I'm from, if y'all ain't ___, y'all ain't together",
+   "english": null,
+   "mechanism": "A playful rule that judges couples and friends. It lets matching pairs show off and prompts viewers to tag their partner or best friend.",
+   "opening": "Two people in matching outfits lip-sync \"Where I'm from...\"",
+   "structure": [
+    "Pair appears in matching clothes, often pajamas",
+    "They lip-sync the rule",
+    "Outfits are shown as proof"
+   ],
+   "editing": "Short lip-sync, two or more people in frame. Cuts and length not verified. The blank in the template is a suggested adaptation.",
+   "look": "Couple or best friends in matching outfits, often Christmas pajamas, at home or elsewhere.",
+   "sound": "Original spoken audio, not a released song; both people mouth it.",
+   "platforms": [
+    "TikTok",
+    "Instagram Reels"
+   ],
+   "origin": {
+    "country": "United States",
+    "language": "English",
+    "community": "Couples and best friends"
+   },
+   "stage": "accelerating",
+   "evidence": [
+    {
+     "url": "https://virlo.ai/trends/if-yall-aint-matching-yall-aint-together",
+     "title": "If Y'all Ain't Matching Y'all Ain't Together",
+     "date": "2026-12-27",
+     "claim": "204 posts in last 7 days, up from 4; 46.5M total views.",
+     "scout": "tiktok",
+     "found": "2026-12-27T19:23:56+00:00"
+    }
+   ],
+   "status": "unchecked",
+   "first_seen": "2026-12-27T19:24:28+00:00",
+   "adaptations": []
+  },
+  "don-t-put-too-much-weight-on-it-ai-roof-remakes": {
+   "id": "don-t-put-too-much-weight-on-it-ai-roof-remakes",
+   "name": "Don't put too much weight on it (AI roof remakes)",
+   "element": "meme",
+   "hook": "Don't put too much weight on it",
+   "template": null,
+   "english": null,
+   "mechanism": "Useless calm advice to someone panicking. Swapping in your own pet or yourself makes an old viral rant personal and new.",
+   "opening": "A pet or person clings to a slate roof, ranting, while a friend below calmly advises.",
+   "structure": [
+    "Subject stuck on the roof",
+    "Friend says \"Don't put too much weight on it\"",
+    "Subject shouts back that there is nowhere else to put it",
+    "Arm-waving rant continues"
+   ],
+   "editing": "AI video swaps the subject into the old phone clip, keeping voices and movements; about 13 seconds per one template site.",
+   "look": "Scottish slate roof, gutter, shaky phone footage; dog, cat, toy or the poster replaces the man.",
+   "sound": "Original audio of the early-2010s clip, with strong swearing; the swapped character's gestures follow it.",
+   "platforms": [
+    "TikTok"
+   ],
+   "origin": {
+    "country": "United Kingdom origin, global remakes",
+    "language": "English (Scottish)",
+    "community": "Pet owners, AI-template users"
+   },
+   "stage": "accelerating",
+   "evidence": [
+    {
+     "url": "https://trendrundown.com/x/what-is-the-dont-put-too-much-weight-on-it-meme",
+     "title": "Don't put too much weight on it meme",
+     "date": "2026-12-26",
+     "claim": "AI versions spread around Dec 15; two trackers listed it as new Dec 26.",
+     "scout": "tiktok",
+     "found": "2026-12-27T19:23:56+00:00"
+    },
+    {
+     "url": "https://remakethetrend.com/trends/dont-put-too-much-weight-on-it-ai-trend/",
+     "title": "Don't Put Too Much Weight on It AI Trend",
+     "date": null,
+     "claim": "Remakes put your dog on the roof, shouting back.",
+     "scout": "tiktok",
+     "found": "2026-12-27T19:23:56+00:00"
+    },
+    {
+     "url": "https://trendrundown.com/x/new-memes-this-week",
+     "title": "What are the new memes this week? (Dec. 20–26, 2026)",
+     "date": null,
+     "claim": "The clip returned mid-December as AI remakes with dogs, cats and toys.",
+     "scout": "check",
+     "found": "2026-12-27T19:26:16+00:00"
+    }
+   ],
+   "status": "live",
+   "first_seen": "2026-12-27T19:24:28+00:00",
+   "adaptations": [],
+   "last_checked": "2026-12-27T19:26:16+00:00",
+   "reason": "Real AI remakes, but it leans on a real man's swearing rant and thick Scottish accent.",
+   "why": "Calm, useless advice triggers a furious rant, and putting your pet on the roof makes it personal.",
+   "recognised_by": "Someone stranded on a roof snapping back at calm advice about their weight.",
+   "momentum": 7.0,
+   "saturation": 4.0,
+   "recognisable": 5.0,
+   "adaptable": 6.0,
+   "hook_strength": 6.0,
+   "audience": 4.0,
+   "brand": 4.0,
+   "makeable": 4.0,
+   "confidence": "medium",
+   "expires": "2027-01-08T19:26:16+00:00",
+   "act": "this week",
+   "score": 5.4
+  },
+  "to-me-my-x-men": {
+   "id": "to-me-my-x-men",
+   "name": "To me, my X-Men",
+   "element": "sentence shape",
+   "hook": "To me, my X-Men",
+   "template": "To me, my ___",
+   "english": null,
+   "mechanism": "A heroic rally cry applied to an ordinary crew, such as pets or coworkers. One swapped word makes it yours.",
+   "opening": "Someone calls \"To me, my...\" or it appears as text as the crew starts arriving.",
+   "structure": [
+    "Call the line with your group's name",
+    "Group walks or runs in, often in slow motion",
+    "Everyone assembles like a superhero team"
+   ],
+   "editing": "Slow motion, or AI and CapCut templates placing your group in the trailer's smoky shot. Length not stated.",
+   "look": "Friends, pets, family or a sports team emerging from haze or rushing into a room.",
+   "sound": "The Cyclops line from the Avengers: Doomsday trailer, or the creator shouting it.",
+   "platforms": [
+    "TikTok"
+   ],
+   "origin": {
+    "country": "Global",
+    "language": "English",
+    "community": "Marvel fans, pet owners, friend groups, teams"
+   },
+   "stage": "mainstream",
+   "evidence": [
+    {
+     "url": "https://trendrundown.com/x/what-does-to-me-my-x-men-mean",
+     "title": "What does 'To me, my X-Men' mean",
+     "date": null,
+     "claim": "Captions like \"To me, my X-Cats\"; searches jumped again Dec 26. No post counts.",
+     "scout": "tiktok",
+     "found": "2026-12-27T19:23:56+00:00"
+    },
+    {
+     "url": "https://trendrundown.com/x/new-memes-this-week",
+     "title": "New memes this week (Dec 21–27)",
+     "date": null,
+     "claim": "Trailer battle cry became a fill-in-the-blank joke, e.g. \"to me, my night shift.\"",
+     "scout": "tiktok",
+     "found": "2026-12-27T19:23:56+00:00"
+    }
+   ],
+   "status": "live",
+   "first_seen": "2026-12-27T19:24:28+00:00",
+   "adaptations": [],
+   "last_checked": "2026-12-27T19:26:16+00:00",
+   "reason": "Not emerging: main wave was late November, with a film-release bump. Marvel property.",
+   "why": "A heroic rally cry makes summoning pets, friends or coworkers feel absurdly epic.",
+   "recognised_by": "The 'To me, my ___' call followed by the crew arriving in slow motion.",
+   "momentum": 6.0,
+   "saturation": 6.0,
+   "recognisable": 7.0,
+   "adaptable": 7.0,
+   "hook_strength": 7.0,
+   "audience": 6.0,
+   "brand": 4.0,
+   "makeable": 6.0,
+   "confidence": "low",
+   "expires": "2027-01-08T19:26:16+00:00",
+   "act": "this week",
+   "score": 5.1
+  },
+  "not-right-now-honey-i-don-t-like-how-i-look-in-this-photo": {
+   "id": "not-right-now-honey-i-don-t-like-how-i-look-in-this-photo",
+   "name": "Not right now honey (I don't like how I look in this photo)",
+   "element": "visual",
+   "hook": "I don't think I look great in this photo",
+   "template": "___, please not right now",
+   "english": null,
+   "mechanism": "A cropped photo invites reassurance, then the full frame shows the partner looking great while the speaker was only judging themselves. Couples and friends swap in names.",
+   "opening": "A tight crop of one person, with on-screen text complaining about how they look in the photo.",
+   "structure": [
+    "Cropped shot of one person with the complaint",
+    "Beat hits and the frame widens",
+    "The partner or friend is revealed looking great",
+    "Reply text such as 'Not right now Dalton' or 'Ian, please not right now'",
+    "Comments echo 'not rn ___'"
+   ],
+   "editing": "Photo or short video, one beat-synced zoom-out or cut, two text lines. Length not reported.",
+   "look": "The creators' own couple or friend photos: wedding shots, beach, brick wall, good outfits.",
+   "sound": "Original audio; the reveal lands on the beat.",
+   "platforms": [
+    "TikTok",
+    "Instagram Reels"
+   ],
+   "origin": {
+    "country": "US",
+    "language": "English",
+    "community": "Couples, newlyweds, best friends"
+   },
+   "stage": "accelerating",
+   "evidence": [
+    {
+     "url": "https://virlo.ai/trends/i-dont-like-how-i-look-in-this",
+     "title": "I Don't Like How I Look in This Photo Trend (Dec 2026)",
+     "date": "2026-12-27",
+     "claim": "249 creators posted in the last 7 days, up from 7 the week before.",
+     "scout": "instagram",
+     "found": "2026-12-27T19:24:28+00:00"
+    },
+    {
+     "url": "https://later.com/blog/instagram-reels-trends/",
+     "title": "Top Instagram Reels Trends to Try in 2026",
+     "date": "2026-12-25",
+     "claim": "Lists 'Not right now honey' with the on-screen text 'I don't think I look great in this photo'.",
+     "scout": "instagram",
+     "found": "2026-12-27T19:24:28+00:00"
+    },
+    {
+     "url": "https://www.trendsbymasterhooks.com/trends/not-right-now-couple-photo-trend",
+     "title": "Not Right Now Couple Photo Trend",
+     "date": null,
+     "claim": "Examples read 'Not right now Dalton', 'Ian, please not right now', 'Armin pls, not rn honey'.",
+     "scout": "instagram",
+     "found": "2026-12-27T19:24:28+00:00"
+    }
+   ],
+   "status": "live",
+   "first_seen": "2026-12-27T19:24:28+00:00",
+   "adaptations": [
+    {
+     "genre": "money-mystery",
+     "unexpected": true,
+     "line": "I don't think I look great in this photo",
+     "story": "A tight crop shows Rohan fretting over his double chin in a selfie. The zoom out reveals his wife holding the bill for the new phone that took it, with 24 instalments circled: 'Rohan, please not right now.'",
+     "turn": "His vanity is the crop; the unpaid bill is the bigger picture.",
+     "beats": [
+      "Tight crop: Rohan's chin, his complaint",
+      "He asks to retake it",
+      "Zoom out: wife with a long instalment sheet",
+      "'Rohan, please not right now'",
+      "Sheet unrolls: '24 months, total cost'",
+      "Text: 'Check the total, not just the monthly amount'"
+     ]
+    },
+    {
+     "genre": "survive-the-month",
+     "unexpected": true,
+     "line": "I don't think I look great in this photo",
+     "story": "On day 29, one flatmate complains his hair looks flat in a photo. The full frame shows his flatmate proudly eating a real meal from a day-one grocery budget, while he holds plain bread.",
+     "turn": "He judges his hair; the frame shows who planned the month.",
+     "beats": [
+      "Crop: flat hair, 'Day 29' tiny in corner",
+      "He sighs and zooms on his fringe",
+      "Zoom out: flatmate glowing beside full plate",
+      "His own hand holds one bread slice",
+      "'Kabir, please not right now'",
+      "Text: 'Set food money aside on payday'"
+     ]
+    },
+    {
+     "genre": "red-flag-green-flag",
+     "unexpected": true,
+     "line": "I don't think I look great in this photo",
+     "story": "Neha dislikes her smile in a café photo. Zoom out shows her partner looking radiant, holding up their first joint bill-split note, while Neha is busy retaking selfies and hiding her own unpaid card bill behind the menu.",
+     "turn": "The full frame exposes the green flag beside her and the red flag she hides.",
+     "beats": [
+      "Crop: Neha's awkward smile",
+      "Zoom out: partner glowing, green flag overhead",
+      "Partner holds 'Let's talk money on Sunday?'",
+      "Neha's menu hides a bill, red flag overhead",
+      "'Neha, please not right now'",
+      "Text: 'Pick a calm day to talk money'"
+     ]
+    },
+    {
+     "genre": "plot-twist",
+     "unexpected": false,
+     "line": "I don't think I look great in this photo",
+     "story": "Dadi grumbles that she looks tired in a hospital-room photo. The full frame shows Dada beaming because he is holding the health insurance papers they sorted out long before, with the claim approved.",
+     "turn": "Her small worry sits inside a frame where the big worry is handled.",
+     "beats": [
+      "Crop: Dadi frowning at her own face",
+      "'My hair, look at it'",
+      "Zoom out: hospital bed, Dada grinning with a file",
+      "'Kamla, please not right now'",
+      "Stamp on file: 'Claim approved'",
+      "Text: 'Read your policy before you need it'"
+     ]
+    }
+   ],
+   "last_checked": "2026-12-27T19:26:16+00:00",
+   "reason": "Several creators' versions found, and Virlo shows a sharp weekly jump. Wording of the reply varies.",
+   "why": "A vain complaint collides with the bigger picture, and couples or friends can drop in their own names.",
+   "recognised_by": "Cropped photo with the complaint, then zoom out to the '___, please not right now' reply.",
+   "momentum": 8.0,
+   "saturation": 4.0,
+   "recognisable": 7.0,
+   "adaptable": 8.0,
+   "hook_strength": 7.0,
+   "audience": 8.0,
+   "brand": 8.0,
+   "makeable": 8.0,
+   "confidence": "high",
+   "expires": "2027-01-14T19:26:16+00:00",
+   "act": "no hurry",
+   "score": 7.4
+  },
+  "i-want-a-hamburger-please-sir": {
+   "id": "i-want-a-hamburger-please-sir",
+   "name": "I want a hamburger, please sir",
+   "element": "meme",
+   "hook": "I want a hamburger, please sir... a hamburger and soda",
+   "template": null,
+   "english": null,
+   "mechanism": "A misheard chopped-movie sample becomes a tiny, polite begging scene. Casting your pet or favorite character in it is easy, especially with a template.",
+   "opening": "A pet or cartoon character at a fast-food counter pleads in a chopped voice: 'I want a hamburger'.",
+   "structure": [
+    "Character begs for a hamburger",
+    "Cut to the same character behind the register in a cashier cap",
+    "Character gets the burger",
+    "Then asks for soda too"
+   ],
+   "editing": "Animation or two-photo CapCut template; cuts between customer and cashier; audio about 9 seconds.",
+   "look": "Fast-food counter, pets, cartoon characters, cutouts, a cashier cap.",
+   "sound": "Pogo's 'Forget' (chopped Disney dialogue); mouths and cuts follow the syllables.",
+   "platforms": [
+    "TikTok",
+    "X",
+    "Instagram Reels"
+   ],
+   "origin": {
+    "country": "Global",
+    "language": "English",
+    "community": "Animators, pet owners, VTuber and fan artists, brands"
+   },
+   "stage": "saturated",
+   "evidence": [
+    {
+     "url": "https://songseek.com/meme/i-want-a-hamburger-please-sir",
+     "title": "I Want a Hamburger Please Sir Meme: Meaning & Original Song",
+     "date": "2026-12-17",
+     "claim": "Template sound used in about 70,400 videos; Duolingo posted a version December 15.",
+     "scout": "instagram",
+     "found": "2026-12-27T19:24:28+00:00"
+    },
+    {
+     "url": "https://memestand.com/meme/i-want-a-hamburger-animation-meme/",
+     "title": "'I Want a Hamburger' Animation Meme Explained",
+     "date": null,
+     "claim": "Quotes the words; at least six more accounts posted versions in 48 hours before December 14.",
+     "scout": "instagram",
+     "found": "2026-12-27T19:24:28+00:00"
+    },
+    {
+     "url": "https://www.tiktok.com/@operagxofficial/video/7719311699341331734",
+     "title": "I want a hamburger — please sir a hamburger animation",
+     "date": null,
+     "claim": "A brand account posted its own version.",
+     "scout": "check",
+     "found": "2026-12-27T19:26:16+00:00"
+    },
+    {
+     "url": "https://www.tiktok.com/@memescreens/video/7718691746888043784",
+     "title": "I Want a Hamburger CapCut template post",
+     "date": null,
+     "claim": "A customizable template is circulating.",
+     "scout": "check",
+     "found": "2026-12-27T19:26:16+00:00"
+    }
+   ],
+   "status": "live",
+   "first_seen": "2026-12-27T19:24:28+00:00",
+   "adaptations": [],
+   "last_checked": "2026-12-27T19:26:16+00:00",
+   "reason": "Brands and one-photo templates are already in; it has run since late November. Original audio samples Pogo.",
+   "why": "A tiny, polite begging scene that works with any pet or favourite character.",
+   "recognised_by": "A small character politely begging at a counter for 'a hamburger... and soda'.",
+   "momentum": 4.0,
+   "saturation": 7.0,
+   "recognisable": 8.0,
+   "adaptable": 6.0,
+   "hook_strength": 7.0,
+   "audience": 7.0,
+   "brand": 6.0,
+   "makeable": 6.0,
+   "confidence": "high",
+   "expires": "2027-01-04T19:26:16+00:00",
+   "act": "this week",
+   "score": 5.9
+  },
+  "what-s-it-like-being-married-to-a": {
+   "id": "what-s-it-like-being-married-to-a",
+   "name": "What's it like being married to a ___?",
+   "element": "sentence shape",
+   "hook": "What's it like being married to a ___?",
+   "template": "What's it like being married to a ___? How should I know? Ask him.",
+   "english": null,
+   "mechanism": "The viewer assumes the person shown is the spouse of someone impressive, then learns they hold the title themselves. A brag delivered as a correction.",
+   "opening": "On-screen question 'What's it like being married to a surgeon?' over the creator, usually a woman.",
+   "structure": [
+    "Question text names a job",
+    "Viewer assumes the creator is the spouse",
+    "Answer: 'How should I know? Ask him.'",
+    "Reveal that the creator is the one with that job"
+   ],
+   "editing": "Text-led question and answer over one or two shots, timed to the song. Length not reported.",
+   "look": "Creator in their own work setting or outfit; husband or partner as the one to ask.",
+   "sound": "Kevin Gates, 'Don't Know What to Call It'.",
+   "platforms": [
+    "Instagram Reels",
+    "TikTok"
+   ],
+   "origin": {
+    "country": "US",
+    "language": "English",
+    "community": "Working women, business owners, professionals"
+   },
+   "stage": "accelerating",
+   "evidence": [
+    {
+     "url": "https://later.com/blog/instagram-reels-trends/",
+     "title": "Top Instagram Reels Trends to Try in 2026",
+     "date": "2026-12-25",
+     "claim": "Gives the question and answer text and the Kevin Gates audio.",
+     "scout": "instagram",
+     "found": "2026-12-27T19:24:28+00:00"
+    },
+    {
+     "url": "https://newengen.com/insights/instagram-trends/",
+     "title": "Instagram Trends: December 2026",
+     "date": "2026-12-25",
+     "claim": "Lists the format with the variant answer 'I wouldn't know... ask him'.",
+     "scout": "instagram",
+     "found": "2026-12-27T19:24:28+00:00"
+    }
+   ],
+   "status": "rejected",
+   "first_seen": "2026-12-27T19:24:28+00:00",
+   "adaptations": [],
+   "last_checked": "2026-12-27T19:26:16+00:00",
+   "reason": "Only two marketing roundups, both the scout's sources; I found no actual creator copies.",
+   "why": "Viewers assume the person shown is the partner, then learn they hold the impressive title themselves.",
+   "recognised_by": "The question, then 'How should I know? Ask him.'"
+  },
+  "if-you-don-t-fail-you-re-not-even-trying": {
+   "id": "if-you-don-t-fail-you-re-not-even-trying",
+   "name": "If you don't fail, you're not even trying",
+   "element": "story setup",
+   "hook": "If you don't fail, you're not even trying",
+   "template": null,
+   "english": null,
+   "mechanism": "Opening on botched attempts under a speech creates doubt about the outcome; the finished piece on the last line pays it off. Makers reuse their failure footage.",
+   "opening": "A clip of work going wrong while a speech starts, its words appearing a few at a time.",
+   "structure": [
+    "Speech begins over a mistake",
+    "Five or six clips of work going wrong or half done",
+    "Words appear in short bursts in time with the voice",
+    "Cut to the finished result on the last line"
+   ],
+   "editing": "Montage of 5 to 6 clips, word-by-word captions, final reveal cut on the closing line.",
+   "look": "Workshop, engine rebuild, gym or studio; the creator's own unfinished and finished work.",
+   "sound": "Motivational speech, 'original audio by carrchamp'; the reveal follows its last line.",
+   "platforms": [
+    "Instagram Reels"
+   ],
+   "origin": {
+    "country": "US",
+    "language": "English",
+    "community": "Makers, mechanics, founders, trainers"
+   },
+   "stage": "accelerating",
+   "evidence": [
+    {
+     "url": "https://chatfuel.com/blog/instagram-reels-trends",
+     "title": "Instagram Reels Trends This Week",
+     "date": null,
+     "claim": "December 15–21: about 11,000 Reels on the audio; example engine rebuild has 315K views.",
+     "scout": "instagram",
+     "found": "2026-12-27T19:24:28+00:00"
+    },
+    {
+     "url": "https://later.com/blog/instagram-reels-trends/",
+     "title": "Top Instagram Reels Trends to Try in 2026",
+     "date": "2026-12-18",
+     "claim": "Lists 'If you don't fail...' as a montage of working toward a goal.",
+     "scout": "instagram",
+     "found": "2026-12-27T19:24:28+00:00"
+    }
+   ],
+   "status": "unchecked",
+   "first_seen": "2026-12-27T19:24:28+00:00",
+   "adaptations": []
+  },
+  "t-conociste-a-sof-a-pero-te-gusta-estrella": {
+   "id": "t-conociste-a-sof-a-pero-te-gusta-estrella",
+   "name": "Tú conociste a Sofía, pero te gusta Estrella",
+   "element": "sentence shape",
+   "hook": "Tú conociste a Sofía / Pero te gusta Estrella",
+   "template": "Tú conociste a ___ / Pero te gusta ___",
+   "english": "You met Sofía, but you like Estrella",
+   "mechanism": "Two names stand for two sides of one person, everyday and dressed up. The first line sets up a hard-cut glow-up.",
+   "opening": "The everyday version of the creator, with the text 'Tú conociste a Sofía'.",
+   "structure": [
+    "Plain everyday self with the first line",
+    "One hard cut",
+    "Dressed-up self with 'Pero te gusta Estrella'"
+   ],
+   "editing": "Two shots, one hard cut on the song, one text line per shot. Length not reported.",
+   "look": "Same person twice: casual, then styled for a night out.",
+   "sound": "Line from Ozuna featuring De La Rose, 'Malas Ideas'; the cut falls between the two names.",
+   "platforms": [
+    "TikTok",
+    "Instagram Reels"
+   ],
+   "origin": {
+    "country": "Spain",
+    "language": "Spanish",
+    "community": "Young women, style and glow-up creators"
+   },
+   "stage": "accelerating",
+   "evidence": [
+    {
+     "url": "https://chatfuel.com/blog/instagram-reels-trends",
+     "title": "Instagram Reels Trends This Week",
+     "date": null,
+     "claim": "Spotted December 15–18, mostly Spain; about 140,900 TikTok videos; example 1.7M views.",
+     "scout": "instagram",
+     "found": "2026-12-27T19:24:28+00:00"
+    },
+    {
+     "url": "https://www.curatorcontacts.com/playlist/tu-conociste-a-sofia-pero-te-gusta-estrella-pa-que-punetas-6371gVWxmqAjpoaPD3OPzx",
+     "title": "Tu Conociste A Sofia Pero Te Gusta Estrella... (Malas Ideas) - Ozuna",
+     "date": null,
+     "claim": "Ties the line to Ozuna's 'Malas Ideas'.",
+     "scout": "instagram",
+     "found": "2026-12-27T19:24:28+00:00"
+    }
+   ],
+   "status": "unchecked",
+   "first_seen": "2026-12-27T19:24:28+00:00",
+   "adaptations": []
+  },
+  "gojo-hollow-purple-imaginary-mass": {
+   "id": "gojo-hollow-purple-imaginary-mass",
+   "name": "Gojo Hollow Purple (imaginary mass)",
+   "element": "sound",
+   "hook": "to create imaginary mass. Imaginary technique: Hollow Purple",
+   "template": null,
+   "english": null,
+   "mechanism": "A solemn anime power speech builds to a purple blast, turning an ordinary target into a boss-fight payoff. Anyone can swap in a pet or friend.",
+   "opening": "Gojo's voice starts explaining the technique while the creator faces the camera or target, with blue and red energy about to merge.",
+   "structure": [
+    "Gojo speech begins",
+    "Blue and red orbs or gestures appear",
+    "Hands bring the two together",
+    "Purple sphere forms",
+    "Blast or action hits the pet, friend or scene"
+   ],
+   "editing": "Audio-timed filter or effect, with the purple payoff on the technique name. Length varies.",
+   "look": "Everyday places; creator, pet or unsuspecting friend; blue, red and purple energy effects.",
+   "sound": "Gojo Satoru's Jujutsu Kaisen Hollow Purple speech, reportedly the English dub; the effect follows the words.",
+   "platforms": [
+    "TikTok",
+    "Instagram Reels"
+   ],
+   "origin": {
+    "country": "US",
+    "language": "English",
+    "community": "Anime fans, pet owners, friend groups"
+   },
+   "stage": "accelerating",
+   "evidence": [
+    {
+     "url": "https://virlo.ai/trends/gojo-hollow-purple-imaginary-mass",
+     "title": "The Gojo Hollow Purple Imaginary Mass Trend on TikTok",
+     "date": "2026-12-27",
+     "claim": "403 creators in seven days, up from 2; top example 19.2M views.",
+     "scout": "shorts",
+     "found": "2026-12-27T19:24:19+00:00"
+    },
+    {
+     "url": "https://www.tiktok.com/@wildchildshiii/video/7636193687126428942",
+     "title": "TikTok post quoting the Hollow Purple speech",
+     "date": null,
+     "claim": "Search result title quotes the speech's words; post date not confirmed.",
+     "scout": "shorts",
+     "found": "2026-12-27T19:24:19+00:00"
+    }
+   ],
+   "status": "unchecked",
+   "first_seen": "2026-12-27T19:24:28+00:00",
+   "adaptations": []
+  },
+  "errybody-got-a-baby-but-not-me": {
+   "id": "errybody-got-a-baby-but-not-me",
+   "name": "Errybody got a baby but not me",
+   "element": "sentence shape",
+   "hook": "Errybody got a baby but not me",
+   "template": "Errybody got a ___ but not me",
+   "english": "Everybody has a baby except me",
+   "mechanism": "Turns being left out of a life milestone into a brag or joke. Viewers place themselves on one side and copy it.",
+   "opening": "The line plays as the creator, or a cartoon stand-in, appears with minimal caption text.",
+   "structure": [
+    "Audio says everybody got one",
+    "Twist: but not me",
+    "Creator celebrates or shows why they're glad",
+    "Variants use cartoon skits or live-stream reactions"
+   ],
+   "editing": "Short lip-sync or cartoon POV skit; minimal captions, the audio carries the joke.",
+   "look": "Creators at home or out, animated storytime characters, chaotic family scenes; some show off a flat stomach.",
+   "sound": "A viral spoken or sung line, lip-synced, with exaggerated acting.",
+   "platforms": [
+    "TikTok",
+    "Instagram Reels"
+   ],
+   "origin": {
+    "country": "US",
+    "language": "English",
+    "community": "Child-free young adults, cartoon skit and storytime creators"
+   },
+   "stage": "accelerating",
+   "evidence": [
+    {
+     "url": "https://virlo.ai/trends/in-my-hood-everybody-got-a-baby-but",
+     "title": "In My Hood Everybody Got a Baby but Not Me Trend",
+     "date": "2026-12-27",
+     "claim": "310 creators in seven days, none the week before; 25.2M views.",
+     "scout": "shorts",
+     "found": "2026-12-27T19:24:19+00:00"
+    },
+    {
+     "url": "https://meme.com/memes/in-my-hood-everybody-got-a-baby-but-not-me",
+     "title": "In My Hood Everybody Got a Baby But Not Me",
+     "date": "2026-12-27",
+     "claim": "Earliest documented post December 17; catchphrase 'Errybody got a baby but not me.'",
+     "scout": "shorts",
+     "found": "2026-12-27T19:24:19+00:00"
+    }
+   ],
+   "status": "unchecked",
+   "first_seen": "2026-12-27T19:24:28+00:00",
+   "adaptations": []
+  },
+  "silent-food-challenge": {
+   "id": "silent-food-challenge",
+   "name": "Silent food challenge",
+   "element": "story setup",
+   "hook": null,
+   "template": null,
+   "english": null,
+   "mechanism": "A noise limit makes every crunch or wrapper rustle suspenseful. Viewers wait for the failure and friends' reactions.",
+   "opening": "A crunchy or packaged snack sits by a microphone or noise meter while someone tries to handle it silently.",
+   "structure": [
+    "Show the snack and noise meter",
+    "Start opening or biting very slowly",
+    "Friends watch as the noise rises",
+    "A crunch or rustle breaks the silence",
+    "Friends react"
+   ],
+   "editing": "Tension held in near silence, with the meter or microphone visible. Length not reported.",
+   "look": "Friends around crunchy or packaged snacks, a decibel meter or microphone.",
+   "sound": "Tiny crunches and wrapper noise, then reactions; original sound by khaled.alshar3.",
+   "platforms": [
+    "TikTok",
+    "Instagram Reels"
+   ],
+   "origin": {
+    "country": "unknown",
+    "language": "unknown",
+    "community": "Friend groups and food creators"
+   },
+   "stage": "emerging",
+   "evidence": [
+    {
+     "url": "https://virlo.ai/trends/silent-food-challenge",
+     "title": "Silent food challenge",
+     "date": "2026-12-27",
+     "claim": "29 creators in seven days, none the week before; 47.1M total views.",
+     "scout": "shorts",
+     "found": "2026-12-27T19:24:19+00:00"
+    },
+    {
+     "url": "https://virlo.ai/instagram-trends",
+     "title": "Instagram Trends This Week",
+     "date": "2026-12-27",
+     "claim": "Marked new on Reels; top example 7.7M views.",
+     "scout": "shorts",
+     "found": "2026-12-27T19:24:19+00:00"
+    }
+   ],
+   "status": "unchecked",
+   "first_seen": "2026-12-27T19:24:28+00:00",
+   "adaptations": []
+  },
+  "i-m-with-you-slow-motion": {
+   "id": "i-m-with-you-slow-motion",
+   "name": "I'm With You slow motion",
+   "element": "edit",
+   "hook": "I'm with you",
+   "template": null,
+   "english": null,
+   "mechanism": "A deadly serious music-video moment amid ordinary chaos creates a funny contrast, and only a phone and bystanders are needed.",
+   "opening": "Creator stands or walks, singing earnestly in slow motion as the camera drifts around them while life goes on.",
+   "structure": [
+    "Avril Lavigne's song starts",
+    "Creator lip-syncs with a serious face",
+    "Camera circles in slow motion",
+    "Noise or chaos around them carries on",
+    "Some versions have everyone join the chorus"
+   ],
+   "editing": "Slow motion, circling handheld camera, dreamy music-video look. Little or no on-screen hook.",
+   "look": "Public places, breakfast table, workplace or amusement ride; bystanders, kids or pets.",
+   "sound": "Avril Lavigne's 'I'm With You'; creator mouths the lyrics while movement is slowed.",
+   "platforms": [
+    "TikTok",
+    "Instagram Reels"
+   ],
+   "origin": {
+    "country": "Brazil origin, spread to US and Canada",
+    "language": "English",
+    "community": "Parents, coworkers, general creators, celebrities"
+   },
+   "stage": "mainstream",
+   "evidence": [
+    {
+     "url": "https://virlo.ai/trends/avril-lavigne-im-with-you-slow-motion",
+     "title": "Avril Lavigne I'm With You Slow Motion Trend",
+     "date": "2026-12-27",
+     "claim": "169 creators in seven days, up from 142; labelled peaking.",
+     "scout": "shorts",
+     "found": "2026-12-27T19:24:19+00:00"
+    },
+    {
+     "url": "https://chatfuel.com/blog/instagram-reels-trends-2026-12-01",
+     "title": "Instagram Reels trends: December 1–7, 2026",
+     "date": "2026-12-01",
+     "claim": "One person lip-syncs in slow motion while others keep working.",
+     "scout": "shorts",
+     "found": "2026-12-27T19:24:19+00:00"
+    }
+   ],
+   "status": "unchecked",
+   "first_seen": "2026-12-27T19:24:28+00:00",
+   "adaptations": []
+  },
+  "kung-fu-fighting-bottle-stack-bottle-kick": {
+   "id": "kung-fu-fighting-bottle-stack-bottle-kick",
+   "name": "Kung Fu Fighting bottle stack / bottle kick",
+   "element": "story setup",
+   "hook": "Everybody was kung fu fighting",
+   "template": null,
+   "english": null,
+   "mechanism": "Each turn raises the risk of failure, and the kung fu pose adds a gag. Friends can repeat it with bottles.",
+   "opening": "Bottles stand stacked on a table as the song starts and the first person walks in on the beat.",
+   "structure": [
+    "Show the bottle stack",
+    "Player enters on the beat",
+    "Player adds a bottle or takes one kick, depending on version",
+    "Exit or finish with a kung fu pose",
+    "Stack falls or winner is revealed"
+   ],
+   "editing": "One continuous take, beat-timed turns, fixed view of the stack. Length not reported.",
+   "look": "Table, water bottles, family, friends or coworkers taking turns.",
+   "sound": "'Kung Fu Fighting'; entries and moves hit the beat.",
+   "platforms": [
+    "TikTok",
+    "Instagram Reels"
+   ],
+   "origin": {
+    "country": "US",
+    "language": "English",
+    "community": "Families, friend groups, work teams"
+   },
+   "stage": "mainstream",
+   "evidence": [
+    {
+     "url": "https://www.trendsbymasterhooks.com/articles/kung-fu-fighting-water-bottle-challenge",
+     "title": "Water Bottle Kicking Challenge: The Kung Fu Fighting Trend",
+     "date": "2026-12-12",
+     "claim": "Two stacked bottles kicked in one take; 6.8M views across 5 videos.",
+     "scout": "shorts",
+     "found": "2026-12-27T19:24:19+00:00"
+    },
+    {
+     "url": "https://newengen.com/insights/tiktok-trends/",
+     "title": "TikTok Trends: December 2026",
+     "date": "2026-12-25",
+     "claim": "Lists tag-team bottle tower challenge with a kung fu pose each turn.",
+     "scout": "shorts",
+     "found": "2026-12-27T19:24:19+00:00"
+    },
+    {
+     "url": "https://chatfuel.com/blog/instagram-reels-trends-2026-12-01",
+     "title": "Instagram Reels trends: December 1–7, 2026",
+     "date": "2026-12-01",
+     "claim": "One kick each at a bottle stack; clip ends on the winner.",
+     "scout": "shorts",
+     "found": "2026-12-27T19:24:19+00:00"
+    },
+    {
+     "url": "https://www.tiktok.com/@sheerluxe/video/7714028739394309398",
+     "title": "Maybe the bottles were a bit too high (Kung Fu Challenge, SheerLuxe)",
+     "date": null,
+     "claim": "A media brand posted its own attempt.",
+     "scout": "check",
+     "found": "2026-12-27T19:26:16+00:00"
+    },
+    {
+     "url": "https://www.tiktok.com/@twobrokechicks_/video/7715340402236116225",
+     "title": "#waterbottlechallenge #trend",
+     "date": null,
+     "claim": "Another creator's copy of the bottle challenge.",
+     "scout": "check",
+     "found": "2026-12-27T19:26:16+00:00"
+    }
+   ],
+   "status": "live",
+   "first_seen": "2026-12-27T19:24:28+00:00",
+   "adaptations": [
+    {
+     "genre": "survive-the-month",
+     "unexpected": true,
+     "line": "Everybody was kung fu fighting",
+     "story": "Bottles labelled rent, food and travel stand stacked as salary week begins, and each friend kicks off the top 'extra' bottle on the beat. The clumsy one kicks the bottom bottle, labelled rent, and everything falls, so they restack with rent placed first.",
+     "turn": "Each kick is a spend; hitting the base topples the month.",
+     "beats": [
+      "Labelled stack on table, song starts",
+      "First friend kicks 'eating out' cleanly",
+      "Second kicks 'shopping' with a pose",
+      "Third wobbles, hits 'rent'",
+      "Tower crashes, record scratch",
+      "Restack: needs at bottom, wants on top"
+     ]
+    },
+    {
+     "genre": "who-wins",
+     "unexpected": true,
+     "line": "Everybody was kung fu fighting",
+     "story": "A flashy fighter and a quiet grandma compete, each with a stack; a surprise 'phone repair' bottle flies in mid-kick. His stack collapses, while hers stands on a wide base of emergency-fund bottles.",
+     "turn": "The bottle-kick contest is decided by whose stack survives a surprise hit.",
+     "beats": [
+      "Two stacks, beat drops",
+      "He does spinning kicks, huge pose",
+      "She adds one bottle to her base each turn",
+      "Surprise 'repair' bottle flies in",
+      "His tower falls; hers barely shakes",
+      "Grandma bows: 'Base first. Little every month.'"
+     ]
+    },
+    {
+     "genre": "red-flag-green-flag",
+     "unexpected": true,
+     "line": "Everybody was kung fu fighting",
+     "story": "Friends walk in on the beat and kick bottles tagged with money habits, with a flag popping up after each hit. The last one keeps adding new loan bottles to the stack to pay the old ones and gets buried.",
+     "turn": "Every kick judges a habit, and the final miss is the biggest red flag.",
+     "beats": [
+      "Kick 'pays full bill': green flag",
+      "Kick 'saves on payday': green flag",
+      "Kick 'checks credit report': green flag",
+      "Last friend stacks 'new loan' on 'old loan'",
+      "He kicks; whole tower buries him",
+      "Red flag pokes out: 'List debts before borrowing more'"
+     ]
+    },
+    {
+     "genre": "desi-family-drama",
+     "unexpected": false,
+     "line": "Everybody was kung fu fighting",
+     "story": "At a wedding planning table, every relative adds a bottle of 'just one more thing' and then kicks dramatically. Mummy, holding the budget list, calmly removes the extras before the tower can fall on Papa.",
+     "turn": "Relatives keep raising the stack; the kick risk is the wedding budget.",
+     "beats": [
+      "Stack labelled 'Wedding budget'",
+      "Uncle adds 'fireworks', kicks a pose",
+      "Bua adds 'second band'",
+      "Tower leans toward sweating Papa",
+      "Mummy slides out extras without kicking",
+      "Text: 'Fix the total first, then choose'"
+     ]
+    }
+   ],
+   "last_checked": "2026-12-27T19:26:16+00:00",
+   "reason": "Celebrities and businesses have joined. It depends on a licensed song and a real physical attempt.",
+   "why": "Viewers wait to see whether the kick lands, and the mostly failed attempts reward rewatching.",
+   "recognised_by": "Stacked water bottles kicked on the beat of 'Kung Fu Fighting'.",
+   "momentum": 5.0,
+   "saturation": 6.0,
+   "recognisable": 8.0,
+   "adaptable": 4.0,
+   "hook_strength": 7.0,
+   "audience": 7.0,
+   "brand": 6.0,
+   "makeable": 2.0,
+   "confidence": "high",
+   "expires": "2027-01-06T19:26:16+00:00",
+   "act": "this week",
+   "score": 5.9
   }
  },
  "note": "First trends found and checked by hand on 2026-12-23, before the scouts' first round",
- "updated": "2026-12-27T12:11:11+00:00",
- "tried_at": "2026-12-27T12:08:44+00:00",
+ "updated": "2026-12-27T19:27:06+00:00",
+ "tried_at": "2026-12-27T19:22:01+00:00",
  "scouts": {
   "tiktok": {
-   "last_try": "2026-12-26T23:08:53+00:00",
-   "last_ok": "2026-12-23T12:51:41+00:00",
-   "found": 6,
-   "error": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.g"
+   "last_try": "2026-12-27T19:22:02+00:00",
+   "last_ok": "2026-12-27T19:23:56+00:00",
+   "found": 5
   },
   "instagram": {
-   "last_try": "2026-12-26T23:08:54+00:00",
-   "last_ok": "2026-12-23T12:51:41+00:00",
-   "found": 6,
-   "error": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.g"
+   "last_try": "2026-12-27T19:23:56+00:00",
+   "last_ok": "2026-12-27T19:24:28+00:00",
+   "found": 6
   },
   "shorts": {
-   "last_try": "2026-12-26T23:08:54+00:00",
-   "last_ok": "2026-12-23T12:51:41+00:00",
-   "found": 6,
-   "error": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.g"
+   "last_try": "2026-12-27T19:24:28+00:00",
+   "last_ok": "2026-12-27T19:24:28+00:00",
+   "found": 6
   },
   "communities": {
    "last_try": "2026-12-27T05:38:18+00:00",
@@ -1502,11 +2706,6 @@
    "error": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.g"
   }
  },
- "failed": true,
- "errors": [
-  "india scout: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.g",
-  "world scout: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.g",
-  "craft scout: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.g",
-  "check: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.g"
- ]
+ "failed": false,
+ "errors": []
 }
