@@ -3,5 +3,6 @@
 {"night": "2026-12-25", "photo": "aircraft_workshop_01", "type": "airport", "why": "no free, level ground and room for the camera in at least two directions"},
 {"night": "2026-12-25", "photo": "misty_pines", "type": "forest", "why": "no free, level ground and room for the camera in at least two directions"},
 {"night": "2026-12-25", "photo": "lago_disola", "type": "mountain", "place": "lago_disola"},
-{"night": "2026-12-27", "photo": "autumn_field", "type": "field", "place": "autumn_field"}
+{"night": "2026-12-27", "photo": "autumn_field", "type": "field", "place": "autumn_field"},
+{"night": "2026-12-27", "photo": "rostock_laage_airport", "type": "airport", "place": "rostock_laage_airport"}
 ]}
