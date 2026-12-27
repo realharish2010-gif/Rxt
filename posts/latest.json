@@ -54,5 +54,10 @@
     "model": "sonnet"
   },
   "run_id": "52143023159",
-  "posted": true
+  "posted": true,
+  "crossposts": {
+    "facebook": {
+      "id": "1181784747786163"
+    }
+  }
 }
