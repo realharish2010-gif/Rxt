@@ -195,7 +195,7 @@
           var v = clamp(lo + c.b.x * 44, 62, 125); c.w = wide(c.ch, v) * size; c.x = x; x += c.w;
           c.hop.step(dt);
           var late = calm ? 1 : clamp(up * (1 + row.length * 0.09) - i * 0.09, -0.2, 1.25);   // they stand up one after another
-          var off = tall ? 0 : Math.pow(Math.abs((c.x + c.w / 2) / W0 - 0.52) * 2, 2.2) * size * -0.24;
+          var side = (c.x + c.w / 2) / W0 - 0.5, off = tall ? 0 : Math.pow(Math.abs(side) * 2, 2.2) * size * (side < 0 ? -0.07 : -0.16);
           var y = ri * lead + off + (1 - late) * size * 1.15 - c.hop.x * size * 0.3 - c.b.x * size * 0.045 + (calm ? 0 : Math.sin(t * 0.9 + i * 0.7) * size * 0.006);
           var vv = Math.round(v * 2) / 2, wg = Math.round(clamp(820 + c.b.x * 80, 700, 900) / 5) * 5, key = vv + "," + wg;
           if (key !== c.key) { c.key = key; c.el.style.fontVariationSettings = '"wdth" ' + vv + ', "wght" ' + wg; }
@@ -288,6 +288,7 @@
     stage.addEventListener("selectstart", function (e) { e.preventDefault(); });
 
     // --- sizes
+    function put(k, v) { stage.style.setProperty(k, v); }
     function fit() {
       w = stage.clientWidth; h = stage.clientHeight;
       var was = tall; tall = w <= h; squat = tall && h < 740 && w < 600; stage.classList.toggle("short", squat);
@@ -298,10 +299,16 @@
       if (tall) size = Math.min(W0 / 1.9, h * 0.2); else { "AUTOPILOT".split("").forEach(function (ch) { sum += wide(ch, 80); }); size = Math.min(W0 / sum, h * 0.46); }
       stage.style.setProperty("--ws", size.toFixed(1) + "px");
       words.forEach(function (U) { U.fit(); });
-      wordTop = tall ? (squat ? 111 : h * 0.165) : h * 0.29 + (h * 0.46 - size) * 0.35;
-      stage.style.setProperty("--wt", wordTop.toFixed(0) + "px");
-      stage.style.setProperty("--ha", tall ? (squat ? "61px" : "9%") : "13.5%");
-      stage.style.setProperty("--hx", tall ? "9vw" : "5vw"); stage.style.setProperty("--hy", tall ? Math.round(wordTop + words[0].size * (squat ? 1.36 : 1.43)) + "px" : Math.round(h * 0.135 + Math.min(104, Math.max(34, w * 0.054)) * 0.82) + "px");
+      if (tall) {
+        wordTop = squat ? 111 : h * 0.165;
+        put("--ha", squat ? "61px" : "9%"); put("--hx", "9vw"); put("--hy", Math.round(wordTop + words[0].size * (squat ? 1.36 : 1.43)) + "px");
+      } else {
+        // sideways: the first line sits on the letters, the letters stand on the hills, and the handwriting runs across their feet
+        var z = words[0].size, line = Math.min(128, Math.max(34, Math.min(w * 0.054, h * 0.094))), caps = Math.max(94 + line, h * 0.485 - z * 0.69);
+        wordTop = caps - z * 0.13;
+        put("--hs", line.toFixed(1) + "px"); put("--ha", (caps - line * 1.04).toFixed(0) + "px"); put("--hx", "7vw"); put("--hy", (caps + z * 0.69 - Math.min(158, Math.max(58, w * 0.084)) * 0.62).toFixed(0) + "px");
+      }
+      put("--wt", wordTop.toFixed(0) + "px");
       top0 = sec.getBoundingClientRect().top + window.scrollY; span = Math.max(1, sec.offsetHeight - h);
       var a = road(0), pts = [];
       for (var i = 0; i <= 24; i++) { a = road(i / 24); pts.push(a[0].toFixed(0) + " " + a[1].toFixed(0)); }
@@ -330,11 +337,11 @@
       var x0 = pen.x, y0 = pen.y, x1 = tail[0], y1 = tail[1], dx = x1 - x0;
       if (dx < 20) return;
       g.save(); g.lineCap = "round";
-      var gr = g.createLinearGradient(x0, 0, x1, 0); gr.addColorStop(0, (night > 0.5 || stage.getAttribute("data-light") === "evening" ? "rgba(255,214,103," : "rgba(6,72,48,") + k + ")"); gr.addColorStop(0.45, "rgba(255,206,90," + k + ")"); gr.addColorStop(1, "rgba(255,240,190," + k + ")");
-      [[5, 0.25], [2.4, 1]].forEach(function (q) {
-        g.lineWidth = q[0]; g.globalAlpha = q[1]; g.strokeStyle = gr; g.beginPath();
+      var gr = g.createLinearGradient(x0, 0, x1, 0); gr.addColorStop(0, "rgba(255,224,138," + k + ")"); gr.addColorStop(0.45, "rgba(255,206,90," + k + ")"); gr.addColorStop(1, "rgba(255,240,190," + k + ")");
+      [[2.6, 0.85, "rgba(6,64,44," + k + ")", 2], [5, 0.25, gr, 0], [2.4, 1, gr, 0]].forEach(function (q) {   // its shadow, its glow, itself
+        g.lineWidth = q[0]; g.globalAlpha = q[1]; g.strokeStyle = q[2]; g.beginPath();
         for (var i = 0; i <= 40; i++) {
-          var s = i / 40, e = Math.sin(s * Math.PI), wob = Math.sin(s * 9 - t * 2.2) * 9 * e, lx2 = x0 + dx * s + Math.sin(s * Math.PI * 2 + 2.6) * dx * 0.07 * e, ly2 = mix(y0, y1, smooth(s)) + e * h * 0.05 + wob;
+          var s = i / 40, e = Math.sin(s * Math.PI), wob = Math.sin(s * 9 - t * 2.2) * 9 * e, lx2 = x0 + dx * s + Math.sin(s * Math.PI * 2 + 2.6) * dx * 0.07 * e, ly2 = mix(y0, y1, smooth(s)) + e * h * 0.05 + wob + q[3];
           if (i) g.lineTo(lx2, ly2); else g.moveTo(lx2, ly2);
         }
         g.stroke();
