@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "updated_at": "2026-12-28T12:09:45+00:00",
+ "updated_at": "2026-12-28T13:09:20+00:00",
  "counts": {
-  "reel": 38,
+  "reel": 39,
   "feed": 10
  },
  "posts": [
@@ -3945,6 +3945,86 @@
    },
    "compare_at": null,
    "score": null
+  },
+  {
+   "media_id": "18145617466757217",
+   "posted_at": "2026-12-28T12:01:36+00:00",
+   "kind": "reel",
+   "format": "reel",
+   "source": "instagram app",
+   "permalink": "https://www.instagram.com/reel/DhfdEf-AJ0p/",
+   "hook": "2027-ல் வெறும் Resolutions மட்டும் வேண்டாம். அதைச் செயல்படுத்த ஒரு தெளிவான திட்டமும் வேண்டும்! 🎯",
+   "topic": null,
+   "cta": "உங்களுடைய Financial Goals-க்கு சரியான Direction கொடுக்கத் தயாரா?",
+   "genre": null,
+   "style": null,
+   "slot": null,
+   "post_time": null,
+   "duration_s": null,
+   "length_band": null,
+   "angle": null,
+   "trend_format": null,
+   "viral_trend": null,
+   "viral_element": null,
+   "viral_kept": null,
+   "opening": null,
+   "test": null,
+   "idea_score": null,
+   "template": null,
+   "record": "partial",
+   "hook_type": "bold claim or hot take",
+   "structure": "explainer",
+   "cta_type": "none",
+   "topic_cluster": "about RXT",
+   "objective": "promote RXT",
+   "values": {
+    "1h": 5
+   },
+   "latest_checkpoint": "1h",
+   "latest": {
+    "views": 5,
+    "reach": 4,
+    "likes": 0,
+    "comments": 0,
+    "saved": 0,
+    "shares": 0,
+    "ig_reels_avg_watch_time": 1935,
+    "total_interactions": 0,
+    "ig_reels_video_view_total_time": 7742,
+    "reposts": 0,
+    "reels_skip_rate": 100
+   },
+   "latest_status": {
+    "views": "measured",
+    "reach": "measured",
+    "likes": "measured",
+    "comments": "measured",
+    "saved": "measured",
+    "shares": "measured",
+    "ig_reels_avg_watch_time": "measured",
+    "total_interactions": "measured",
+    "ig_reels_video_view_total_time": "measured",
+    "reposts": "measured",
+    "reels_skip_rate": "measured"
+   },
+   "derived": {
+    "engagement_rate": 0.0,
+    "saves_per_1k_reach": 0.0,
+    "shares_per_1k_reach": 0.0,
+    "hook_hold": 0.0,
+    "views_per_viewer": 1.25
+   },
+   "legacy": false,
+   "lift": {
+    "1h": {
+     "x": 0.35,
+     "baseline": 16,
+     "n": 7,
+     "log": -1.041453874828161
+    }
+   },
+   "compare_at": null,
+   "score": null
   }
  ],
  "groups": {
@@ -5256,5 +5336,5 @@
    "audience demographics (under 100 followers)"
   ]
  },
- "updated": "2026-12-28T12:09:45+00:00"
+ "updated": "2026-12-28T13:09:20+00:00"
 }
