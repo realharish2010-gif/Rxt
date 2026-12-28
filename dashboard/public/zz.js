@@ -91,7 +91,7 @@
       tall: async function () { f.style.height = D.documentElement.scrollHeight + "px"; await wait(500); },
       size: function () { log("doc " + D.documentElement.scrollWidth + "x" + D.documentElement.scrollHeight + " of " + W.innerWidth); },
       wide: function () {
-        var o = $$("body *").filter(function (e) { var b = e.getBoundingClientRect(); return b.width && b.right > W.innerWidth + 1 && !e.closest("[aria-hidden=true]") && W.getComputedStyle(e).position !== "fixed"; }).slice(0, 6);
+        var o = $$("body *").filter(function (e) { var b = e.getBoundingClientRect(); return b.width && b.right > W.innerWidth + 1 && !e.closest("body [aria-hidden=true]") && W.getComputedStyle(e).position !== "fixed"; }).slice(0, 6);
         log(o.length ? "past the edge: " + o.map(function (e) { return name(e) + " " + Math.round(e.getBoundingClientRect().right); }).join(" | ") : "nothing past the edge, doc " + D.documentElement.scrollWidth + " of " + W.innerWidth);
       },
       box: function (sel) { $$(sel).slice(0, 8).forEach(function (e) { var b = e.getBoundingClientRect(); log(name(e) + " " + [b.left, b.top, b.width, b.height].map(Math.round).join(",")); }); },

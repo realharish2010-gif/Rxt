@@ -3,12 +3,14 @@
 // - someone who is already signed in on this device goes straight to the desk: the landing page doesn't flash past
 //   and its scripts and 3D aren't downloaded (the server still checks every request)
 // - the branded loader plays on the landing page, once per tab, never for people who ask for less motion
-// - window.rxtParts fetches the heavier pieces (landing page scripts, the 3D) only when they are about to be seen
+// - window.rxtParts fetches the heavier pieces (landing page scripts, the coin chart's 3D) only when they are about to be seen
 (function () {
   var d = document.documentElement, known = false, done = {};
   try { if (window.localStorage.getItem("rxt-desk-theme") === "light") d.setAttribute("data-desk", "light"); } catch (e) {}
   try { known = !!window.localStorage.getItem("rxt-me") && !/signin-error=/.test(location.hash); } catch (e) {}
   if (known) d.classList.add("was-in");
+  // the light it is in India now, so the first picture painted is the right one (world.js knows the rest)
+  try { var h = (Date.now() / 36e5 + 5.5) % 24; d.setAttribute("data-light", h < 5.8 || h >= 19.3 ? "night" : h < 10.8 ? "morning" : h < 16.5 ? "midday" : "evening"); } catch (e) {}
   try {
     var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (known || still || window.sessionStorage.getItem("rxt-loaded")) d.classList.add("no-loader");
@@ -40,13 +42,12 @@
     var go = function () { setTimeout(function () { if (window.requestIdleCallback) requestIdleCallback(fn, { timeout: 1500 }); else fn(); }, ms); };
     if (document.readyState === "complete") go(); else window.addEventListener("load", go, { once: true });
   }
-  var LANDING = ["/story.js", "/handover.js", "/lando.js", "/reels.js"];
+  var LANDING = ["/story.js", "/handover.js", "/voyage.js", "/reels.js"];
   window.rxtParts = {
     landing: function () {
       if (done.landing) return;
       done.landing = true;
       LANDING.forEach(function (src) { add(src); });
-      later(function () { if (document.body.classList.contains("landing") && has3d()) add("/hero3d.js", true); }, 60);
     },
     desk3d: function () { later(function () { if (document.body.classList.contains("app") && has3d()) add("/app3d.js", true); }, 500); },
   };

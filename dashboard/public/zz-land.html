@@ -18,6 +18,7 @@
   <link rel="stylesheet" href="/desk.css">
   <link rel="stylesheet" href="/dose.css">
   <link rel="stylesheet" href="/reels.css">
+  <link rel="stylesheet" href="/voyage.css">
 </head>
 <body class="landing">
   <!-- First visit per tab: a branded loader (CSS only; loader.js decides if it plays, it always lifts itself). -->
@@ -32,24 +33,10 @@
     <span class="loader-count"></span>
     <span class="loader-word">Filling the prescription</span>
   </div>
-  <!-- Fine film grain over every page, and a soft glow behind the capsule on the landing page (decoration). -->
+  <!-- Fine film grain over every page (decoration). -->
   <div class="grain" aria-hidden="true"></div>
-  <div class="aura landing-only" aria-hidden="true"><i></i></div>
   <!-- Engraved money lines behind every page (a mask, so each page tone can colour them). -->
   <div class="contours" aria-hidden="true"></div>
-
-  <!-- The 3D capsule (hero3d.js) sits behind the landing story and moves with it as you scroll.
-       The picture is shown until the 3D is drawn, and stays for devices without WebGL or with less motion. -->
-  <div class="hero-3d" aria-hidden="true">
-    <img class="hero-3d-poster" src="/hero-3d.webp" width="593" height="447" alt="" loading="lazy" decoding="async">
-    <canvas></canvas>
-  </div>
-  <!-- Points of interest on the capsule; hero3d.js places them over the 3D and hides them when it can't draw. -->
-  <div class="hotspots landing-only" hidden>
-    <button type="button" class="hotspot" data-spot="green" aria-describedby="spot-green"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-card" id="spot-green" role="tooltip"><b>The emerald half</b>The plan: slots, formats and genres, set from the dashboard.</span></button>
-    <button type="button" class="hotspot" data-spot="gold" aria-describedby="spot-gold"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-card" id="spot-gold" role="tooltip"><b>The gold half</b>The results: every post measured three days after it goes out.</span></button>
-    <button type="button" class="hotspot" data-spot="seam" aria-describedby="spot-seam"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-card" id="spot-seam" role="tooltip"><b>The seam</b>You. Preview, approve or step in before anything goes live.</span></button>
-  </div>
 
   <div class="page">
     <div class="menu-backdrop" aria-hidden="true"></div>
@@ -89,31 +76,44 @@
     </header>
 
     <main class="hero landing-only" id="top">
+      <!-- The flight (voyage.js): the scene stays still while you scroll and the day goes round, from the light it is in
+           India now to tonight. Everything marked aria-hidden is scenery. -->
       <section class="chapter chapter--hero" data-tone="paper" data-chapter="0" aria-labelledby="hero-title">
-        <!-- The lens: a circle that follows the mouse and uncovers the engraved watermark under the paper (lando.js). -->
-        <div class="hero-lens" aria-hidden="true">
-          <span class="lens-lines"></span>
-          <span class="lens-rosette"></span>
-          <span class="lens-rx">Rx</span>
-          <span class="lens-w lens-w--1">Shares <b>×5</b></span>
-          <span class="lens-w lens-w--2">Saves <b>×3</b></span>
-          <span class="lens-w lens-w--3">Comments <b>×2</b></span>
-          <span class="lens-w lens-w--4">Reach <b>×1</b></span>
-          <span class="lens-w lens-w--5">No. 001 · Measured after 3 days</span>
-        </div>
-        <div class="hero-copy">
-          <p class="rx-meta appear appear--soft" style="--d:0.2s" aria-label="Prescription">
-            <span class="rx-mark" aria-hidden="true">Rx</span>
-            <span><small>Dose</small>3 posts a day</span>
-            <span><small>Slots</small>Morning · Midday · Evening</span>
-            <span class="rx-meta-tz"><small>Clock</small>IST</span>
-          </p>
-          <span class="badge appear appear--soft" style="--d:0.28s">RXT Financial Health Clinic · Marketing desk</span>
+        <div class="stage">
+          <div class="sky" aria-hidden="true"><i data-l="morning"></i><i data-l="midday"></i><i data-l="evening"></i><i data-l="night"></i></div>
+          <canvas class="sky-stars" aria-hidden="true"></canvas>
+          <div class="sky-rays" aria-hidden="true"></div>
+          <svg class="arc" aria-hidden="true"><path/></svg>
+          <div class="sun">
+            <img class="sun-day" src="/world/sun.webp" width="420" height="420" alt="" draggable="false"><img class="sun-moon" src="/world/moon.webp" width="420" height="420" alt="" draggable="false" loading="lazy">
+            <input type="range" min="5" max="21.5" step="0.25" aria-label="Time of day over the scene">
+            <span class="sun-hint" aria-hidden="true">Roll me through the day</span>
+          </div>
+          <div class="cloud cloud--1" aria-hidden="true"><img src="/world/cloud-1.webp" width="900" height="460" alt="" decoding="async"></div>
+          <div class="cloud cloud--2" aria-hidden="true"><img src="/world/cloud-2.webp" width="900" height="460" alt="" decoding="async"></div>
+          <div class="land land--back" aria-hidden="true"><i data-l="morning"></i><i data-l="midday"></i><i data-l="evening"></i><i data-l="night"></i></div>
           <h1 id="hero-title">
-            <span class="headline-line h-serif"><span class="appear appear--mask" style="--d:0.36s">RXT's Instagram, on</span></span>
-            <span class="headline-line h-display"><span class="appear appear--mask" style="--d:0.48s">Autopilot</span></span>
-            <span class="h-script appear appear--write" style="--d:1.05s">with you in charge</span>
+            <span class="badge appear appear--soft" style="--d:0.3s">RXT Financial Health Clinic, marketing desk</span>
+            <span class="h-above appear appear--soft" style="--d:0.4s">RXT's Instagram, on</span>
+            <span class="words"><span class="word" data-word="Autopilot">Autopilot</span></span>
+            <span class="h-script">with you in charge</span>
           </h1>
+          <div class="land land--mid" aria-hidden="true"><i data-l="morning"></i><i data-l="midday"></i><i data-l="evening"></i><i data-l="night"></i></div>
+          <div class="cloud cloud--3" aria-hidden="true"><img src="/world/cloud-3.webp" width="900" height="460" alt="" decoding="async"></div>
+          <canvas class="fx" aria-hidden="true"></canvas>
+          <canvas class="ship" aria-hidden="true"></canvas>
+          <div class="land land--front" aria-hidden="true"><i data-l="morning"></i><i data-l="midday"></i><i data-l="evening"></i><i data-l="night"></i></div>
+          <div class="drops" aria-hidden="true"></div>
+          <button class="ship-grab" type="button" aria-label="Open the capsule"></button>
+          <!-- Three notes on the airship; voyage.js keeps them on it -->
+          <div class="hotspots">
+            <button type="button" class="hotspot" data-spot="green" aria-describedby="spot-green"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-card" id="spot-green" role="tooltip"><b>The emerald half</b>The plan: slots, formats and genres, set from the dashboard.</span></button>
+            <button type="button" class="hotspot" data-spot="gold" aria-describedby="spot-gold"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-card" id="spot-gold" role="tooltip"><b>The gold half</b>The results: every post measured three days after it goes out.</span></button>
+            <button type="button" class="hotspot" data-spot="seam" aria-describedby="spot-seam"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-card" id="spot-seam" role="tooltip"><b>The seam</b>You. Preview, approve or step in before anything goes live.</span></button>
+          </div>
+          <!-- The spyglass: hold the scene and it shows the other half of the day, with the scoring weights as stars -->
+          <div class="lens" aria-hidden="true"><div class="lens-in"></div></div>
+          <div class="lens-ring" aria-hidden="true"></div>
           <div class="hero-foot">
             <p class="lede appear appear--soft" style="--d:0.7s">Plan, make and post three times a day. Preview every slide, approve what goes live, and see what works by type, slot and format.</p>
             <div class="hero-actions">
@@ -121,8 +121,13 @@
               <a class="btn btn-ghost appear appear--btn" href="#/analytics" style="--d:0.92s">See what's working</a>
             </div>
           </div>
+          <div class="dash" aria-label="Prescription">
+            <span class="dash-dose"><span class="rx-mark" aria-hidden="true">Rx</span><span><small>Dose</small> 3 posts a day</span></span>
+            <span class="dash-slots"><small>Slots</small><b data-slot="morning">Morning</b><b data-slot="midday">Midday</b><b data-slot="evening">Evening</b></span>
+            <span class="dash-clock"><small>Clock</small><b>IST</b></span>
+            <a class="scroll-cue" href="#reels"><span>The full prescription</span><i aria-hidden="true"></i></a>
+          </div>
         </div>
-        <a class="scroll-cue appear appear--soft" href="#reels" style="--d:1.3s"><span>The full prescription</span><i aria-hidden="true"></i></a>
       </section>
 
       <!-- Featured Reels: a dark sheet with the Reels on it. reels.js builds the shelf from reels/reels.json. -->
@@ -285,6 +290,7 @@
 
   <!-- intel.js, find.js, the landing page's scripts and the 3D are fetched when they are needed (app.js, loader.js) -->
   <script src="/landing.js"></script>
+  <script src="/world.js"></script>
   <script src="/markdown.js"></script>
   <script src="/dose-capsule.js"></script>
   <script src="/dose.js"></script>
