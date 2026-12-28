@@ -178,8 +178,8 @@ body.app #page .card .filters { margin: 0 0 20px; padding: 0; }
   background: radial-gradient(60vmax 60vmax at 50% 46%, rgba(255, 224, 138, 0.3), transparent 70%), repeating-conic-gradient(from 0deg at 50% 46%, rgba(255, 236, 178, 0.075) 0 6deg, transparent 6deg 12deg), rgba(4, 22, 16, 0.86) !important;
 }
 html[data-desk="light"] body.app .modal { background: radial-gradient(60vmax 60vmax at 50% 46%, rgba(255, 236, 170, 0.55), transparent 70%), repeating-conic-gradient(from 0deg at 50% 46%, rgba(255, 255, 255, 0.12) 0 6deg, transparent 6deg 12deg), rgba(20, 76, 62, 0.8) !important; }
-.modal::before, .sheet::before { content: ""; width: 150px; height: 121px; margin: 0 0 -40px; background: url("/world/buddy-happy.webp") center / contain no-repeat; animation: peek 0.7s cubic-bezier(0.2, 1.7, 0.4, 1) 0.16s both; pointer-events: none; }
-.modal:has(.btn-danger)::before { background-image: url("/world/buddy-wow.webp"); } .modal:has(.find-box)::before { background-image: url("/world/buddy-think.webp"); height: 134px; }
+.modal::before, .sheet::before { content: ""; width: 150px; height: 121px; margin: 0 0 -40px; background: url("/world/buddy-happy.webp?1") center / contain no-repeat; animation: peek 0.7s cubic-bezier(0.2, 1.7, 0.4, 1) 0.16s both; pointer-events: none; }
+.modal:has(.btn-danger)::before { background-image: url("/world/buddy-wow.webp?1"); } .modal:has(.find-box)::before { background-image: url("/world/buddy-think.webp?1"); height: 134px; }
 @keyframes peek { from { transform: translateY(96px); } }
 body.app .modal-box, body.app .find-box { z-index: 1; max-height: calc(100dvh - 130px); border-radius: 30px; background: linear-gradient(180deg, var(--sheet), var(--world) 190px); }
 html[data-desk="light"] body.app .modal-box { background: linear-gradient(180deg, #fffaf0, #f6eedb 190px); box-shadow: 0 0 0 2px var(--gild), 0 0 0 9px rgba(255, 255, 255, 0.3), 0 40px 90px -20px rgba(8, 40, 30, 0.7); }
@@ -194,15 +194,15 @@ body.app .find-box input { padding: 30px 34px 26px; font: 860 clamp(24px, 3.3vw,
 .find-list a { grid-template-columns: 62px minmax(0, 1fr) auto; gap: 18px; padding: 7px 34px; } .find-list a i { width: 62px; height: 54px; border-radius: 12px; font-size: 22px; }
 .find-list a b { font: 800 19px/1.2 var(--display); font-stretch: 82%; } .find-list a.on { background: linear-gradient(180deg, #ffe08a, #f0bd45); } .find-list a small { font-size: 14px; }
 .find-list a[href^="#/"]:not([href*="?"]) i { font-size: 0; background: var(--isle, none) center / 118% no-repeat; }
-.find-list a[href="#/overview"] { --isle: url("/world/ship-00.webp"); } .find-list a[href="#/new"] { --isle: url("/world/isle-new.webp?2"); } .find-list a[href="#/queue"] { --isle: url("/world/isle-queue.webp?2"); } .find-list a[href="#/slots"] { --isle: url("/world/isle-plan.webp?2"); } .find-list a[href="#/genres"] { --isle: url("/world/isle-genres.webp?2"); }
+.find-list a[href="#/"] { --isle: url("/world/ship-00.webp"); background-size: 90%; } .find-list a[href="#/new"] { --isle: url("/world/isle-new.webp?2"); } .find-list a[href="#/queue"] { --isle: url("/world/isle-queue.webp?2"); } .find-list a[href="#/slots"] { --isle: url("/world/isle-plan.webp?2"); } .find-list a[href="#/genres"] { --isle: url("/world/isle-genres.webp?2"); }
 .find-list a[href="#/music"] { --isle: url("/world/isle-music.webp?2"); } .find-list a[href="#/styles"] { --isle: url("/world/isle-make.webp?2"); } .find-list a[href="#/posts"] { --isle: url("/world/isle-posts.webp?2"); } .find-list a[href="#/analytics"] { --isle: url("/world/isle-learn.webp?2"); } .find-list a[href="#/learning"] { --isle: url("/world/isle-learning.webp?2"); }
 .find-list a[href="#/trends"] { --isle: url("/world/isle-trends.webp?2"); } .find-list a[href="#/runs"] { --isle: url("/world/isle-runs.webp?2"); } .find-list a[href="#/alerts"] { --isle: url("/world/isle-alerts.webp?2"); } .find-list a[href="#/reports"] { --isle: url("/world/isle-reports.webp?2"); } .find-list a[href="#/audit"] { --isle: url("/world/isle-audit.webp?2"); }
 
 /* a message is a ticket the buddy hands over */
-body.app .toast { padding: 15px 26px 15px 78px; font: 700 15.5px/1.35 var(--sans); } body.app .toast::before { content: ""; position: absolute; left: 14px; bottom: 4px; width: 58px; height: 50px; background: url("/world/buddy-happy.webp") center / contain no-repeat; } body.app .toast.bad::before { background-image: url("/world/buddy-wow.webp"); }
+body.app .toast { padding: 15px 26px 15px 78px; font: 700 15.5px/1.35 var(--sans); } body.app .toast::before { content: ""; position: absolute; left: 14px; bottom: 4px; width: 58px; height: 50px; background: url("/world/buddy-happy.webp?1") center / contain no-repeat; } body.app .toast.bad::before { background-image: url("/world/buddy-wow.webp?1"); }
 
 /* nothing here yet: the buddy says so. While a page loads, a coin turns. */
-body.app #page .empty:not(:has(.spinner))::before { content: ""; display: block; width: 168px; height: 150px; margin: 0 auto 6px; background: url("/world/buddy-think.webp") center / contain no-repeat; } body.app #page p.empty:not(:has(.spinner))::before { width: 118px; height: 106px; }
+body.app #page .empty:not(:has(.spinner))::before { content: ""; display: block; width: 168px; height: 150px; margin: 0 auto 6px; background: url("/world/buddy-think.webp?1") center / contain no-repeat; } body.app #page p.empty:not(:has(.spinner))::before { width: 118px; height: 106px; }
 body.app #page .empty h2 { font: 860 clamp(34px, 4vw, 64px)/0.92 var(--display); font-stretch: 76%; text-transform: uppercase; color: var(--chalk); } body.app #page .empty p, body.app #page p.empty { font-size: 16.5px; }
 body.app #page > .empty .spinner { width: 92px; height: 92px; }
 
@@ -214,3 +214,4 @@ body.app #page > .empty .spinner { width: 92px; height: 92px; }
   .modal::before, .sheet::before { width: 112px; height: 90px; margin-bottom: -28px; } .modal:has(.find-box)::before { width: 104px; height: 93px; } body.app .modal-box, body.app .find-box { max-height: calc(100dvh - 104px); border-radius: 24px; }
   body.app .find-box input { padding: 24px 22px 20px; } .find-list h3 { margin-inline: 22px; } .find-list a { grid-template-columns: 52px minmax(0, 1fr); padding: 6px 22px; } .find-list a i { width: 52px; height: 48px; } .sheet-box { padding: 48px 24px 34px; }
 }
+body.app .btn-danger, html[data-desk="light"] body.app .btn-danger { background: linear-gradient(180deg, #e0523f, #b3281b); color: #fff8ea; box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.35), 0 10px 18px -10px rgba(0, 0, 0, 0.65); }
