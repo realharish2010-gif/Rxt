@@ -243,178 +243,7 @@ body.landing .btn-ghost { color: var(--fg); border-color: var(--fg-line-2); }
 body.landing .btn-ghost:hover { background: transparent; border-color: var(--fg); }
 .header .header-cta { height: 40px; padding: 0 16px; font-size: 13.5px; }
 
-/* ================================================================ 6. landing chapters */
-body.landing .page { z-index: auto; }
-main.hero { display: block; position: relative; }
-.chapter { position: relative; z-index: 3; max-width: var(--maxw); margin: 0 auto; padding: clamp(96px, 16vh, 200px) var(--gutter); }
-
-.eyebrow { display: flex; align-items: center; gap: 12px; font: var(--caps); letter-spacing: 0.18em; text-transform: uppercase; color: var(--fg-muted); margin-bottom: 28px; }
-.eyebrow-no { font: 400 15px/1 var(--serif); font-style: italic; letter-spacing: 0; color: var(--accent); }
-.eyebrow::after { content: ""; flex: 0 0 56px; height: 1px; background: var(--fg-line-2); }
-.note { font: 400 clamp(19px, 1.6vw, 24px)/1.35 var(--serif); color: var(--fg); max-width: 34ch; }
-
-/* --- 01 the formula (ink) */
-.chapter--formula { padding-top: clamp(120px, 22vh, 260px); }
-.statement {
-  font-family: var(--display); font-weight: 820; font-stretch: 112%;
-  font-size: clamp(40px, 7.2vw, 132px); line-height: 0.92; letter-spacing: -0.02em; text-transform: uppercase;
-  max-width: 13ch; color: var(--fg);
-}
-.statement .w { display: inline-block; opacity: var(--wo, 1); transition: opacity 0.35s linear; }
-.statement .w.hl { color: var(--accent); }
-.formula-foot { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 48px; margin-top: clamp(56px, 10vh, 120px); align-items: end; }
-.weights { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-top: 1px solid var(--fg-line-2); }
-.weights > div { padding: 14px 14px 0 0; border-right: 1px solid var(--fg-line); }
-.weights > div + div { padding-left: 14px; }
-.weights > div:last-child { border-right: 0; }
-.weights dt { font: var(--caps); font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--fg-muted); }
-.weights dd { font: 800 clamp(30px, 3.4vw, 54px)/1 var(--display); font-stretch: 112%; margin-top: 10px; color: var(--fg); }
-.weights > div:first-child dd { color: var(--accent); }
-
-/* --- 02 the routine (paper) */
-.chapter--routine { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 48px; }
-.routine-head { grid-column: 1 / -1; }
-.routine-head h2, .label-copy h2 {
-  font: 400 clamp(44px, 6vw, 104px)/0.95 var(--serif); letter-spacing: -0.02em; max-width: 12ch;
-}
-.routine-head h2 em, .label-copy h2 em { font-style: italic; color: var(--accent); }
-.steps-list { grid-column: 2; list-style: none; counter-reset: none; border-top: 1px solid var(--fg-line-2); }
-.steps-list li {
-  position: relative; display: grid; grid-template-columns: 84px minmax(0, 1fr) auto; grid-template-rows: auto auto; gap: 4px 20px; align-items: baseline;
-  padding: 26px 0 28px; border-bottom: 1px solid var(--fg-line);
-}
-.step-no { grid-row: 1 / 3; font: 400 italic 56px/0.9 var(--serif); color: var(--accent); }
-.steps-list h3 { font: 820 clamp(28px, 2.6vw, 42px)/1 var(--display); font-stretch: 118%; text-transform: uppercase; letter-spacing: -0.01em; }
-.steps-list p { grid-column: 2; color: var(--fg-muted); max-width: 46ch; }
-.step-link {
-  grid-column: 3; grid-row: 1; align-self: center; font: var(--caps); letter-spacing: 0.14em; text-transform: uppercase;
-  padding: 9px 12px; border: 1px solid var(--fg-line-2); border-radius: 2px; transition: background-color 0.3s var(--ease), color 0.3s var(--ease), border-color 0.3s var(--ease);
-}
-.step-link::after { content: " ↗"; }
-.step-link:hover { background: var(--fg); color: var(--bg); border-color: var(--fg); }
-.steps-list li::before {
-  content: ""; position: absolute; left: 0; bottom: -1px; height: 1px; width: 100%; background: var(--fg);
-  transform: scaleX(0); transform-origin: left; transition: transform 0.9s var(--ease);
-}
-.steps-list li:hover::before { transform: scaleX(1); }
-
-/* --- 03 on the label (paper): the prescription label */
-.chapter--label { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(40px, 6vw, 96px); align-items: center; }
-.label-copy .note { margin-top: 26px; color: var(--fg-muted); }
-.rx-label {
-  position: relative; justify-self: end; width: min(100%, 520px);
-  background: #e6ebe3; color: var(--ink); padding: 26px 28px 24px;
-  border: 1px solid rgba(13, 22, 17, 0.2); border-radius: 2px;
-  transform: rotate(-2.2deg);
-  box-shadow: 0 1px 0 rgba(13, 22, 17, 0.05), 0 40px 60px -30px rgba(13, 22, 17, 0.35);
-}
-/* the perforated tear-off edge */
-.rx-label::before {
-  content: ""; position: absolute; left: 0; right: 0; top: -6px; height: 12px;
-  background: radial-gradient(circle at 6px 6px, var(--bg) 3.2px, transparent 3.6px) 0 0 / 14px 12px repeat-x;
-}
-.rx-label-head { display: flex; align-items: center; gap: 14px; padding-bottom: 14px; border-bottom: 2px solid var(--ink); font: var(--caps); letter-spacing: 0.16em; text-transform: uppercase; }
-.rx-label-head .rx-mark { color: var(--green); border-right-color: rgba(13, 22, 17, 0.2); font-size: 38px; padding-right: 14px; margin-right: 0; }
-.rx-label-no { margin-left: auto; font-family: var(--serif); font-style: italic; font-size: 15px; letter-spacing: 0; text-transform: none; font-weight: 400; }
-.rx-label dl > div { display: grid; grid-template-columns: 96px 1fr; gap: 12px; padding: 11px 0; border-bottom: 1px dashed rgba(13, 22, 17, 0.22); }
-.rx-label dt { font: var(--caps); font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: #5c625a; padding-top: 3px; }
-.rx-label dd { font: 500 15px/1.35 var(--sans); }
-.rx-label-sign { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-top: 18px; }
-.rx-signature { font: 400 52px/0.8 var(--script); color: var(--green); padding: 0 18px 4px 4px; border-bottom: 1px solid var(--ink); }
-.rx-label-sign small { font-size: 11px; color: #5c625a; max-width: 26ch; text-align: right; line-height: 1.4; }
-
-/* --- 04 the handover (ink): two engraved hands drift together as you scroll and meet in a gold spark.
-   handover.js sets --t (how far the hands have come), --s (the spark), --p (scroll through the chapter)
-   and --mx/--my (a slight tilt toward the pointer). Without it, the hands simply rest together. */
-.chapter.chapter--handover {
-  max-width: none; padding: 0; height: 280vh;
-  --t: 1; --s: 1; --p: 1; --mx: 0; --my: 0; --cy: 58%;
-}
-.handover-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
-.handover-copy {
-  position: absolute; z-index: 2; left: var(--gutter); right: var(--gutter);
-  top: calc(var(--header-h) + clamp(16px, 5vh, 56px)); text-align: center;
-}
-.handover-copy .eyebrow { justify-content: center; margin-bottom: 18px; }
-.handover-copy .eyebrow::before { content: ""; flex: 0 0 56px; height: 1px; background: var(--fg-line-2); }
-.handover-copy h2 { font: 400 clamp(40px, 5.4vw, 92px)/0.95 var(--serif); letter-spacing: -0.02em; color: var(--fg); }
-.handover-copy h2 em { font-style: italic; color: var(--accent); }
-.handover-note {
-  position: absolute; z-index: 2; left: var(--gutter); bottom: clamp(24px, 7vh, 80px);
-  max-width: 30ch; color: var(--fg-muted);
-  opacity: calc(0.12 + 0.88 * var(--s)); transform: translateY(calc((1 - var(--s)) * 18px));
-}
-.handover-art { position: absolute; inset: 0; pointer-events: none; }
-.handover-rosette {
-  position: absolute; left: 50%; top: var(--cy); width: min(80vmin, 760px); height: auto; max-width: none;
-  transform: translate(-50%, -50%) rotate(calc(var(--p) * 48deg)) scale(calc(0.7 + 0.3 * var(--p)));
-  opacity: calc(0.1 + 0.32 * var(--s));
-}
-/* the hands sit on one band, placed so that the point where the fingers meet is the band's pivot */
-.handover-hands {
-  position: absolute; left: 50%; top: var(--cy);
-  width: min(135vw, 1600px); aspect-ratio: 736 / 260;
-  transform-origin: 51.36% 50.8%;
-  transform: translate(-51.36%, -50.8%) perspective(1400px) rotateX(calc(var(--my) * -5deg)) rotateY(calc(var(--mx) * 7deg));
-  -webkit-mask: linear-gradient(90deg, transparent 3%, #000 24%, #000 80%, transparent 98%);
-  mask: linear-gradient(90deg, transparent 3%, #000 24%, #000 80%, transparent 98%);
-}
-.hand { position: absolute; display: block; visibility: hidden; background: var(--chalk); will-change: transform; }
-.hand::after { content: ""; position: absolute; inset: 0; opacity: calc(var(--s) * 0.95); }
-.chapter--handover.is-near .hand { visibility: visible; }
-.chapter--handover.is-near .hand--left {
-  -webkit-mask: url("/hand-left.webp") center / 100% 100% no-repeat;
-  mask: url("/hand-left.webp") center / 100% 100% no-repeat;
-}
-.chapter--handover.is-near .hand--right {
-  -webkit-mask: url("/hand-right.webp") center / 100% 100% no-repeat;
-  mask: url("/hand-right.webp") center / 100% 100% no-repeat;
-}
-.hand--left {
-  left: 0; top: 3.08%; width: 51.36%; height: 70.4%; transform-origin: 100% 62%;
-  transform: perspective(1200px)
-    translate3d(calc((1 - var(--t)) * -34% + var(--t) * 1.1%), calc((1 - var(--t)) * 7%), calc((1 - var(--t)) * -220px))
-    rotateY(calc((1 - var(--t)) * 26deg)) rotateZ(calc((1 - var(--t)) * 5deg));
-}
-.hand--left::after { background: linear-gradient(90deg, transparent 56%, var(--gold) 94%); }
-.hand--right {
-  left: 51.36%; top: 25%; width: 48.64%; height: 72.7%; transform-origin: 0% 32%;
-  transform: perspective(1200px)
-    translate3d(calc((1 - var(--t)) * 34% - var(--t) * 1.1%), calc((1 - var(--t)) * -7%), calc((1 - var(--t)) * -220px))
-    rotateY(calc((1 - var(--t)) * -26deg)) rotateZ(calc((1 - var(--t)) * -5deg));
-}
-.hand--right::after { background: linear-gradient(270deg, transparent 50%, var(--gold) 92%); }
-/* the spark where the fingers meet: a glow, a glint and, the moment they touch, a ring */
-.handover-spark { position: absolute; left: 51.36%; top: 50.8%; width: 0; height: 0; }
-.handover-spark::before, .handover-spark::after, .handover-spark i { content: ""; position: absolute; display: block; }
-.handover-spark::before {
-  left: -110px; top: -110px; width: 220px; height: 220px; border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 246, 214, 0.95) 0 5%, rgba(242, 201, 76, 0.6) 14%, rgba(242, 201, 76, 0.14) 40%, transparent 68%);
-  opacity: var(--s); transform: scale(calc(0.15 + 0.85 * var(--s)));
-}
-.handover-spark::after {
-  left: -240px; top: -1px; width: 480px; height: 2px;
-  background: linear-gradient(90deg, transparent, rgba(255, 236, 170, 0.9) 50%, transparent);
-  opacity: var(--s); transform: scaleX(var(--s));
-}
-.handover-spark i { left: -40px; top: -40px; width: 80px; height: 80px; border-radius: 50%; border: 1px solid var(--gold); opacity: 0; }
-.chapter--handover.is-met .handover-spark i { animation: handover-ring 1.8s var(--ease) both; }
-@keyframes handover-ring { from { opacity: 0.9; transform: scale(0.3); } to { opacity: 0; transform: scale(5); } }
-/* --- 05 take it from here (ink) */
-.chapter--cta { text-align: center; padding-top: clamp(160px, 30vh, 320px); padding-bottom: clamp(80px, 14vh, 160px); }
-.cta-title { display: flex; flex-direction: column; align-items: center; color: var(--fg); }
-.cta-title .h-display { font-size: clamp(64px, 13vw, 240px); }
-.cta-title .h-serif { font-style: italic; font-size: clamp(40px, 6vw, 110px); margin-top: -0.12em; color: var(--accent); }
-.cta-actions { justify-content: center; margin-top: 44px; }
-
-/* --- colophon */
-.stats {
-  position: relative; z-index: 3; max-width: var(--maxw); margin: 0 auto;
-  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 24px;
-  padding: 22px var(--gutter); padding-bottom: max(22px, env(safe-area-inset-bottom));
-  border-top: 1px solid var(--fg-line); font: var(--caps); font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--fg-muted);
-}
-.stat b { color: var(--fg); font-weight: 700; }
+/* ================================================================ 6. the landing page: voyage.css */
 
 /* ================================================================ 7. entrance and reveal */
 .appear { animation: 1s var(--ease) both; animation-delay: var(--d, 0.05s); }
@@ -432,11 +261,6 @@ main.hero { display: block; position: relative; }
 /* chapters reveal as they arrive (story.js adds .story-on, so without it everything simply shows) */
 body.story-on [data-reveal] { opacity: 0; transform: translateY(28px); transition: opacity 1s var(--ease), transform 1.2s var(--ease); }
 body.story-on [data-reveal].in { opacity: 1; transform: none; }
-body.story-on .rx-label[data-reveal] { transform: translateY(40px) rotate(2deg); }
-body.story-on .rx-label[data-reveal].in { transform: rotate(-2.2deg); }
-body.story-on .steps-list li:nth-child(2) { transition-delay: 0.08s; }
-body.story-on .steps-list li:nth-child(3) { transition-delay: 0.16s; }
-body.story-on .steps-list li:nth-child(4) { transition-delay: 0.24s; }
 
 /* ================================================================ 8. sign-in and pop-ups */
 .sheet, .modal {
@@ -1412,14 +1236,7 @@ body.app #page .sr.sr-in { opacity: 1; animation: rise-in 0.8s var(--ease) both;
   body.app .me .badge { display: none; }
 }
 
-/* --- tablets and phones: the landing story restacks */
-@media (max-width: 1000px) {
-  .chapter--routine { grid-template-columns: 1fr; }
-  .steps-list { grid-column: 1; }
-  .chapter--label { grid-template-columns: 1fr; }
-  .rx-label { justify-self: center; }
-  .formula-foot { grid-template-columns: 1fr; gap: 36px; }
-}
+/* --- tablets and phones */
 @media (max-width: 900px) {
   :root { --header-h: 60px; }
   .logo-mark { height: 26px; }
@@ -1443,25 +1260,6 @@ body.app #page .sr.sr-in { opacity: 1; animation: rise-in 0.8s var(--ease) both;
   .q-cal tbody th { width: 58px; font-size: 12px; }
   .q-cal thead th .small { display: none; }
   .q-free, .q-chip { min-height: 40px; padding: 5px 6px; font-size: 11.5px; }
-
-  /* landing on phones */
-  .chapter { padding-top: 96px; padding-bottom: 96px; }
-  .statement { font-size: min(11vw, 64px); }
-  .weights { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 18px; }
-  .weights > div:nth-child(3) { border-right: 0; }
-  .weights > div:nth-child(4) { padding-left: 0; }
-  .steps-list li { grid-template-columns: 56px minmax(0, 1fr); }
-  .step-no { font-size: 40px; }
-  .step-link { grid-column: 2; grid-row: 3; justify-self: start; margin-top: 10px; }
-  .rx-label { transform: rotate(-1.4deg); padding: 22px 20px 20px; }
-  body.story-on .rx-label[data-reveal].in { transform: rotate(-1.4deg); }
-  .rx-label dl > div { grid-template-columns: 78px 1fr; }
-  .rx-label-sign { flex-direction: column; align-items: flex-start; }
-  .rx-label-sign small { text-align: left; }
-  .cta-title .h-display { font-size: min(19vw, 110px); }
-  .chapter.chapter--handover { height: 220vh; --cy: 54%; }
-  .handover-hands { width: 190vw; }
-  .handover-note { left: var(--gutter); right: var(--gutter); max-width: none; font-size: 18px; }
 }
 @media (max-width: 560px) {
   .tile.wide { grid-column: 1 / -1; }
@@ -1498,9 +1296,6 @@ body.app #page .sr.sr-in { opacity: 1; animation: rise-in 0.8s var(--ease) both;
   *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; animation-delay: 0s !important; transition-duration: 0.001ms !important; }
   .appear { opacity: 1; transform: none; clip-path: none; filter: none; }
   body.story-on [data-reveal] { opacity: 1; transform: none; }
-  .statement .w { opacity: 1 !important; }
-  .chapter.chapter--handover { height: auto; }
-  .handover-stage { position: relative; }
   .toast { transform: translateX(-50%) !important; }
 }
 
@@ -1644,53 +1439,6 @@ body.story-on .wbars.wbars-in .bw::after { animation: bw-bar 0.9s cubic-bezier(0
   100% { transform: scaleX(0); transform-origin: right; }
 }
 
-/* --- mixed type (Lando): the accent words of the formula switch to the thin serif */
-.statement .w.hl { font-family: var(--serif); font-weight: 400; font-style: italic; font-stretch: 100%; letter-spacing: -0.01em; font-size: 1.12em; line-height: 0.8; }
-
-/* --- the marquee band (Lando): two giant rows that slide with scroll, a signature that writes itself */
-.band { position: relative; z-index: 3; overflow: hidden; padding: clamp(40px, 8vh, 100px) 0; pointer-events: none; }
-.band-row { overflow: hidden; white-space: nowrap; }
-.band-track { display: inline-flex; will-change: transform; }
-.band-track > span { flex: none; padding-right: 0.3em; }
-.band-row--serif { font: 400 italic clamp(64px, 10vw, 180px)/1 var(--serif); color: var(--accent); letter-spacing: -0.02em; }
-.band-row--caps {
-  font-family: var(--display); font-weight: 850; font-stretch: 125%; text-transform: uppercase;
-  font-size: clamp(56px, 9vw, 168px); line-height: 0.92; letter-spacing: -0.025em; color: var(--fg); margin-top: -0.06em;
-}
-.band-row--caps .band-track { transform: translateX(-50%); }
-.band-sign {
-  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -46%) rotate(-9deg);
-  font: 400 clamp(120px, 18vw, 330px)/1 var(--script); color: var(--gold);
-  text-shadow: 0 3px 0 rgba(12, 20, 16, 0.25);
-  clip-path: inset(-20% 100% -20% -5%);
-}
-.band.in .band-sign { animation: in-write 1.6s cubic-bezier(0.45, 0, 0.2, 1) 0.25s forwards; }
-
-/* --- the closing chapter as Lando's footer card: a big rounded ink card with a tab on top */
-.chapter--cta {
-  --card: #16221c;
-  margin: clamp(90px, 14vh, 170px) max(var(--gutter), calc((100% - var(--maxw)) / 2 + var(--gutter))) clamp(24px, 4vh, 48px);
-  max-width: none; border-radius: 28px; background: var(--card); overflow: visible;
-  box-shadow: inset 0 0 0 1px rgba(242, 201, 76, 0.14);
-  padding-top: clamp(130px, 22vh, 240px);
-  cursor: default;
-}
-.chapter--cta::before {
-  content: ""; position: absolute; left: 50%; bottom: calc(100% - 1px); width: clamp(180px, 22vw, 300px); height: 34px;
-  transform: translateX(-50%); background: var(--card); border-radius: 24px 24px 0 0;
-  box-shadow: inset 0 1px 0 rgba(242, 201, 76, 0.14);
-}
-.chapter--cta::after {
-  content: ""; position: absolute; left: 50%; bottom: calc(100% - 1px); height: 24px;
-  width: calc(clamp(180px, 22vw, 300px) + 48px); transform: translateX(-50%);
-  background:
-    radial-gradient(circle at 0 0, transparent 23.5px, var(--card) 24px) left bottom / 24px 24px no-repeat,
-    radial-gradient(circle at 100% 0, transparent 23.5px, var(--card) 24px) right bottom / 24px 24px no-repeat;
-  pointer-events: none;
-}
-.chapter--cta .cta-title, .chapter--cta .cta-actions { position: relative; z-index: 2; }
-.chapter--cta.orbit-drag { cursor: grabbing; }
-
 /* --- hand-drawn underline (Lando's menu): landing nav and step links */
 body.landing #site-nav a::after, body.landing .step-link::before {
   content: ""; position: absolute; left: 8px; right: 8px; bottom: 2px; height: 9px; transform: none;
@@ -1703,20 +1451,10 @@ body.landing .step-link { position: relative; }
 body.landing .step-link::before { bottom: -8px; left: 4px; right: 4px; }
 body.landing #site-nav a:hover::after, body.landing .step-link:hover::before { clip-path: inset(0 0 0 0); transform: none; }
 
-/* --- phones and touch: no lens, lighter orbit, smaller band */
-@media (max-width: 900px) {
-  .chapter--cta { border-radius: 20px; margin-left: 12px; margin-right: 12px; padding-top: clamp(170px, 30vw, 260px); }
-  .chapter--cta::before { width: 150px; height: 26px; }
-  .chapter--cta::after { width: 198px; }
-  .band-sign { font-size: min(34vw, 180px); }
-}
-
 /* --- less motion: still versions of all of it */
 @media (prefers-reduced-motion: reduce) {
   .loader { display: none !important; }
   .grain { animation: none; }
-  .band-sign { clip-path: none; }
-  .band-row--caps .band-track { transform: translateX(-30%); }
   .wbars .bw { color: inherit !important; }
 }
 @media print { .grain, .loader, .band { display: none !important; } }
