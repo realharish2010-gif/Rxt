@@ -151,6 +151,14 @@ window.ZZ_TOUCH = function (S, T) {
       var b = $$(".tabbar button, .tabbar a").pop(); b.click(); await wait(800); var m = $(".more-box");
       ok("More sheet", !!m && m.offsetHeight > 100, m ? $$("a, button", m).length + " links" : "");
     },
+    emblem: async function () {
+      // what app3d.js puts on a computer with a graphics card, as a plain drawing, to see where it lands
+      var h = $("#page .page-head"), t = h && h.firstElementChild; if (!t || $(".ph3d", h)) return;
+      var b = D.createElement("div"), c = D.createElement("canvas"); b.className = "ph3d"; t.classList.add("ph-title"); t.prepend(b); b.appendChild(c); c.width = c.height = 210;
+      var g = c.getContext("2d"), G = g.createRadialGradient(80, 60, 8, 105, 105, 100); G.addColorStop(0, "#fff3c4"); G.addColorStop(.4, "#f0c050"); G.addColorStop(1, "#7a5208");
+      g.fillStyle = G; g.beginPath(); g.arc(105, 105, 98, 0, 7); g.fill(); g.fillStyle = "#0b6e45"; g.fillRect(90, 50, 30, 110); g.fillRect(50, 90, 110, 30); b.classList.add("is-live"); await wait(1000);
+      var r = b.getBoundingClientRect(); ok("emblem place", r.width === 0 || r.width === r.height, Math.round(r.width) + "x" + Math.round(r.height) + " at " + Math.round(r.left) + "," + Math.round(r.top));
+    },
     name: async function () { var f = await see(".app-foot .sign, .app-foot canvas", 700); ok("foot", !!f, f ? f.className : ""); },
   };
   S.play = P;

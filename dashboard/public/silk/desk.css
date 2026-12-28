@@ -348,7 +348,7 @@ html.lite body.app .ph-hand { transform: translate3d(0, -50%, 0); }
   .ov-pair > .card:first-child { display: flex; flex-direction: column; } .ov-pair .fn-grid { flex: 1; } .ov-pair :is(.fn-names, .fn-day) { grid-template-rows: repeat(var(--rows), minmax(74px, 1fr)) auto; }
   .ov-pair .fn-grid .fn::after { width: min(92%, 62px); height: 38px; --sc: 5px; } .ov-pair .fn-names span { font-size: 26px; }
 }
-@media (max-width: 700px) { .ph-hello { font-size: 32px; margin-bottom: 4px; } body.app .page-head > .row { gap: 8px; } html.strip-on body.app[data-route="styles"] { --band: 162vw; } body.app[data-route="styles"] .page-head > .row { flex-direction: column; align-items: flex-start; } body.app .page-head > .row .btn { --h: 46px; } }
+@media (max-width: 700px) { .ph-hello { font-size: 32px; margin-bottom: 4px; } body.app .page-head > .row { gap: 8px; } html.strip-on body.app[data-route="styles"] { --band: 162vw; } html.strip-on body.app[data-route="alerts"] { --band: 153vw; } body.app[data-route="styles"] .page-head > .row { flex-direction: column; align-items: flex-start; } body.app .page-head > .row .btn { --h: 46px; } }
 /* Overview: the draft gets a poster and a headline, the budget's words stand together */
 body.app #page > .dose { grid-template-rows: repeat(6, auto) 1fr; } .dose-foot { align-self: start; } .ov-pair { align-items: stretch !important; }
 .ov-pair :is(.fn-names, .fn-day) > span:last-child { height: 50px; }
@@ -376,5 +376,12 @@ body.app #page { max-width: 2040px; }
 .choice > input:checked + span::before { filter: brightness(.78); } .choice > input:checked + span small { color: #ffeeb8; text-shadow: 0 0 9px rgba(0, 20, 12, .95), 0 1px 3px rgba(0, 20, 12, .9); }
 /* Learning: the measure to judge by sits under its heading, and every column starts at its edge */
 body.app .calls { margin: 0; padding-left: 0; list-style: none; } body.app .card-head:has(.seg) { flex-wrap: wrap; } body.app .card-head:has(.seg) > .row { flex: 1 1 100%; }
+/* each page's own small 3D emblem (app3d.js) turns inside the seal, in place of the Rx. Phones keep the pill instead */
+.ph3d, .sig3d { display: none; }
+@media (min-width: 1181px) { .ph-seal { width: 158px; bottom: 66px; } .ph-seal b { font-size: 50px; } }
+@media (min-width: 701px) { html:not(.lite) .ph3d { position: absolute; z-index: 3; right: 21px; bottom: 95px; display: block; width: 82px; height: 82px; pointer-events: none; opacity: 0; transition: opacity .9s; } .ph3d canvas { position: absolute; inset: 0; width: 100%; height: 100%; } html:not(.lite) .ph3d.is-live { opacity: 1; } .page-head:has(.ph3d.is-live) .ph-seal b { opacity: 0; } .ph-seal b { transition: opacity .6s; }
+  body.app:is([data-route="queue"], [data-route="music"], [data-route="posts"], [data-route="reports"]) .ph3d { right: auto; left: 21px; } }
+@media (min-width: 1181px) { html:not(.lite) .ph3d { right: 27px; bottom: 93px; width: 104px; height: 104px; } body.app:is([data-route="queue"], [data-route="music"], [data-route="posts"], [data-route="reports"]) .ph3d { left: 27px; } }
+@media (max-width: 900px) { html:not(.lite) .ph3d { display: none; } }
 /* the scooped corners are cut to each piece's own size (--sc) */
 .badge, .chip, .seg, #xpost button, .switch-ui, .choice > span, .form-bar::after, .fn-grid .fn::after, .keys .fn, body.app .modal-box, .toast, body.app .find-list a, .q-drop, .q-chip, .music-chip, .look-pick, .cursor-ring.is-post, body.app .tabbar::before, .tab-ink, .more-box, .ov-pair .fn-grid .fn::after { --scoop: radial-gradient(circle var(--sc, 14px) at 0 0, #0000 97%, #000) 0 0 / 51% 51% no-repeat, radial-gradient(circle var(--sc, 14px) at 100% 0, #0000 97%, #000) 100% 0 / 51% 51% no-repeat, radial-gradient(circle var(--sc, 14px) at 0 100%, #0000 97%, #000) 0 100% / 51% 51% no-repeat, radial-gradient(circle var(--sc, 14px) at 100% 100%, #0000 97%, #000) 100% 100% / 51% 51% no-repeat; }
