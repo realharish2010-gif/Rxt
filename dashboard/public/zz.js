@@ -114,7 +114,8 @@
     if (x + w > wide + 1) { x = 0; y += row; row = 0; }
     jobs.push([q, x, y]); x += w + 6; row = Math.max(row, h + +(Q.get("G") || 14));
   });
-  await wait(2200);   // the browser tool describes the page as it opens: let it see an empty one
+  var hello = document.createElement("p"); hello.textContent = "loading"; hello.style.cssText = "position:fixed;right:0;top:0;font:8px a"; document.body.append(hello);
+  await wait(4200); hello.remove();   // the browser tool describes the page as it opens: let it see an empty one
   if (Q.get("one")) { for (var j of jobs) await run.apply(null, j); } else await Promise.all(jobs.map(function (j) { return run.apply(null, j); }));
   document.title = "ready";
   var r = document.createElement("i"); r.textContent = "zz-ready"; r.style.cssText = "position:fixed;right:0;bottom:0;font:8px/1 a;background:#fff;z-index:9"; document.body.append(r);

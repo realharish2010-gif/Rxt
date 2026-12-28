@@ -189,7 +189,7 @@
           var v = clamp(lo + c.b.x * 44, 62, 125); c.w = wide(c.ch, v) * size; c.x = x; x += c.w;
           c.hop.step(dt);
           var late = calm ? 1 : clamp(up * (1 + row.length * 0.09) - i * 0.09, -0.2, 1.25);   // they stand up one after another
-          var off = tall ? 0 : Math.pow(Math.abs((c.x + c.w / 2) / W0 - 0.52) * 2, 2.2) * size * -0.2;
+          var off = tall ? 0 : Math.pow(Math.abs((c.x + c.w / 2) / W0 - 0.52) * 2, 2.2) * size * -0.24;
           var y = ri * lead + off + (1 - late) * size * 1.15 - c.hop.x * size * 0.3 - c.b.x * size * 0.045 + (calm ? 0 : Math.sin(t * 0.9 + i * 0.7) * size * 0.006);
           var vv = Math.round(v * 2) / 2, wg = Math.round(clamp(820 + c.b.x * 80, 700, 900) / 5) * 5, key = vv + "," + wg;
           if (key !== c.key) { c.key = key; c.el.style.fontVariationSettings = '"wdth" ' + vv + ', "wght" ' + wg; }
@@ -212,7 +212,7 @@
     var grab = $(".ship-grab"), spotBox = $(".hotspots", stage), spots = $$(".hotspot", stage), fxc = $(".fx"), fx = W.canvas(fxc, 1.25);
     var sx = W.spring(-0.4, 9, 0.9), sy = W.spring(0.3, 9, 0.85), yaw = W.spring(-20, 22, 0.8), tilt = W.spring(0, 26, 0.6), scl = W.spring(1, 14, 1), open = W.spring(0, 60, 0.62), gust = 0;
     // where it flies while the day goes round: [scroll, x, y, size, yaw]
-    var WIDE = [[0, 0.73, 0.33, 1, -24], [0.13, 0.86, 0.22, 0.7, -8], [0.3, 0.27, 0.3, 0.78, -52], [0.5, 0.74, 0.25, 0.86, -18], [0.72, 0.26, 0.27, 0.74, -50], [0.9, 0.7, 0.3, 0.9, -20], [1, 0.84, 0.1, 0.8, -6]];
+    var WIDE = [[0, 0.765, 0.235, 0.9, -24], [0.13, 0.86, 0.22, 0.7, -8], [0.3, 0.27, 0.3, 0.78, -52], [0.5, 0.74, 0.25, 0.86, -18], [0.72, 0.26, 0.27, 0.74, -50], [0.9, 0.7, 0.3, 0.9, -20], [1, 0.84, 0.1, 0.8, -6]];
     var TALL = [[0, 0.5, 0.56, 1, -26], [0.13, 0.6, 0.3, 0.72, -10], [0.3, 0.36, 0.42, 0.7, -48], [0.5, 0.64, 0.4, 0.74, -18], [0.72, 0.36, 0.42, 0.7, -48], [0.9, 0.58, 0.42, 0.86, -20], [1, 0.7, 0.2, 0.8, -8]];
     function fly(v) {
       var K = tall ? TALL : WIDE, i = 0;
@@ -234,7 +234,7 @@
 
     // --- clouds
     var clouds = $$(".cloud", stage).map(function (el, i) { return { el: el, i: i }; });
-    var CW = [[0.34, 0.12, 0.2, 130, -30], [0.24, 0.3, 0.35, 95, -70], [0.5, 0.42, 0.9, 70, -20]], CT = [[0.7, 0.16, 0.2, 90, -20], [0.5, 0.36, 0.35, 70, -48], [0.95, 0.5, 0.9, 56, -12]];
+    var CW = [[0.3, 0.1, 0.2, 240, -96], [0.24, 0.27, 0.35, 170, -146], [0.4, 0.47, 0.9, 130, -14]], CT = [[0.7, 0.16, 0.2, 170, -70], [0.5, 0.36, 0.35, 130, -98], [0.95, 0.5, 0.9, 100, -14]];
 
     // --- a Reel for each slot, on its own parachute
     var DROPS = [{ id: "chai", from: 0.2 }, { id: "date", from: 0.42 }, { id: "pool", from: 0.64 }], AIM = [[0.335, 0.8, -4], [0.5, 0.86, 2], [0.665, 0.8, 5]], AIMT = [[0.19, 0.78, -5], [0.5, 0.83, 2], [0.81, 0.78, 5]], drops = [];
@@ -290,7 +290,7 @@
       var W0 = box.clientWidth, sum = 0;
       if (tall) size = Math.min(W0 / 1.95, h * 0.21); else { "AUTOPILOT".split("").forEach(function (ch) { sum += wide(ch, 80); }); size = Math.min(W0 / sum, h * 0.46); }
       stage.style.setProperty("--ws", size.toFixed(1) + "px");
-      wordTop = tall ? h * 0.135 : h * 0.295 + (h * 0.46 - size) * 0.35;
+      wordTop = tall ? h * 0.135 : h * 0.29 + (h * 0.46 - size) * 0.35;
       stage.style.setProperty("--wt", wordTop.toFixed(0) + "px");
       stage.style.setProperty("--ha", tall ? "9.4%" : "13.5%");
       stage.style.setProperty("--hx", tall ? "9vw" : "5vw"); stage.style.setProperty("--hy", tall ? Math.round(h * 0.135 + size * 1.52) + "px" : Math.round(h * 0.135 + Math.min(104, Math.max(34, w * 0.054)) * 0.82) + "px");
@@ -322,7 +322,7 @@
       var x0 = pen.x, y0 = pen.y, x1 = tail[0], y1 = tail[1], dx = x1 - x0;
       if (dx < 20) return;
       g.save(); g.lineCap = "round";
-      var gr = g.createLinearGradient(x0, 0, x1, 0); gr.addColorStop(0, "rgba(255,214,103," + k + ")"); gr.addColorStop(1, "rgba(255,240,190," + k + ")");
+      var gr = g.createLinearGradient(x0, 0, x1, 0); gr.addColorStop(0, (night > 0.5 || stage.getAttribute("data-light") === "evening" ? "rgba(255,214,103," : "rgba(6,72,48,") + k + ")"); gr.addColorStop(0.45, "rgba(255,206,90," + k + ")"); gr.addColorStop(1, "rgba(255,240,190," + k + ")");
       [[5, 0.25], [2.4, 1]].forEach(function (q) {
         g.lineWidth = q[0]; g.globalAlpha = q[1]; g.strokeStyle = gr; g.beginPath();
         for (var i = 0; i <= 40; i++) {
@@ -359,7 +359,7 @@
       px.to = over ? mx : 0.5; py.to = over ? my : 0.5; px.step(dt); py.step(dt);
       var ax = (px.x - 0.5), ay = (py.x - 0.5), low = 1 - rise, push = smooth(ramp(p, 0, 0.16)), end = ramp(p, 0.9, 1);
       lands.back.style.transform = "translate3d(" + (-ax * w * 0.008).toFixed(1) + "px," + (low * h * 0.2 + push * h * 0.02).toFixed(1) + "px,0)";
-      lands.mid.style.transform = "translate3d(" + (-ax * w * 0.02).toFixed(1) + "px," + (low * h * 0.42 - ay * h * 0.008 + push * h * 0.035 + (tall ? 0 : h * 0.035)).toFixed(1) + "px,0) scale(" + (1 + push * 0.04).toFixed(4) + ")";
+      lands.mid.style.transform = "translate3d(" + (-ax * w * 0.02).toFixed(1) + "px," + (low * h * 0.42 - ay * h * 0.008 + push * h * 0.035 + (tall ? 0 : h * 0.05)).toFixed(1) + "px,0) scale(" + (1 + push * 0.04).toFixed(4) + ")";
       lands.front.style.transform = "translate3d(" + (-ax * w * 0.045).toFixed(1) + "px," + (low * h * 0.62 - ay * h * 0.022 + push * h * 0.07).toFixed(1) + "px,0) scale(" + (1.02 + push * 0.1).toFixed(4) + ")";
       clouds.forEach(function (c) { c.el.style.transform = "translate3d(" + (-ax * w * 0.05 * c.d).toFixed(1) + "px," + (c.y - p * h * 0.35 * c.d + low * -h * 0.1).toFixed(1) + "px,0)"; });
 
