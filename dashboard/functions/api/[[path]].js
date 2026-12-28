@@ -139,7 +139,7 @@ const routes = {
 
   // Everything the home page needs in one call.
   "GET /api/overview": async ({ env }) => {
-    const [config, published, latest, autoPublish, reelModel, reelLength, aiLabel, reserve, cal, pub, weekly, health, alertList, queue, slotPlan, reelStyle, postFacebook, postYoutube, budgetSet, reelUse, intelUse] = await Promise.all([
+    const [config, published, latest, autoPublish, reelModel, reelLength, aiLabel, reserve, cal, pub, weekly, health, alertList, queue, slotPlan, reelStyle, postFacebook, postYoutube, budgetSet, reelUse, intelUse, rejected] = await Promise.all([
       file(env, "config.json", { json: true, fallback: {} }),
       file(env, "posts/published.json", { json: true, fallback: [] }),
       file(env, "posts/latest.json", { json: true, fallback: null }),
@@ -161,6 +161,7 @@ const routes = {
       variable(env, "CLAUDE_WEEKLY_BUDGET").catch(() => undefined), // undefined = could not read; null = never set
       file(env, "claude_usage.json", { json: true, fallback: [] }).catch(() => null),
       file(env, "analytics/intel/claude_usage.json", { json: true, fallback: {} }).catch(() => null),
+      file(env, REJECTED, { json: true, fallback: [] }).catch(() => []),
     ]);
     return json({
       slotPlan, reelStyle, crosspost: { facebook: isTrue(postFacebook), youtube: isTrue(postYoutube), unknown: postFacebook === undefined || postYoutube === undefined },
@@ -172,6 +173,7 @@ const routes = {
       reelLength: String(reelLength || config.reels?.length || "").trim().toLowerCase() === "short" ? "short" : "long",
       aiLabel: { on: String(aiLabel ?? "").trim().toLowerCase() !== "false", unknown: aiLabel === undefined },
       claudeBudget: claudeBudget(config, budgetSet, reelUse, intelUse),
+      rejectedReels: rejectedList(rejected).filter((x) => x.video).length,
       spareReels: { ready: spareReady(reserve), of: config.reels?.reserve ?? 3 },
       runs: [...cal, ...pub, ...weekly, ...health].sort((a, b) => b.created_at.localeCompare(a.created_at)),
       liveEnabled: liveEnabled(env), repo: repo(env), branch: branch(env),
@@ -179,13 +181,16 @@ const routes = {
   },
 
   "GET /api/posts": async ({ env }) => {
-    const [published, latest, history, insights, files] = await Promise.all([
+    const [published, latest, history, insights, files, rejected, making] = await Promise.all([
       file(env, "posts/published.json", { json: true, fallback: [] }),
       file(env, "posts/latest.json", { json: true, fallback: null }),
       file(env, "history.json", { json: true, fallback: [] }),
       file(env, "analytics/insights.json", { json: true, fallback: {} }),
       tree(env),
+      file(env, REJECTED, { json: true, fallback: [] }).catch(() => []),
+      runs(env, "rejected", 10).catch(() => []),
     ]);
+    const busy = making.filter((r) => r.status !== "completed").map((r) => r.title || "").join(" ");
     const folders = {};
     for (const f of files) {
       const m = /^posts\/([^/]+)\/([^/]+)$/.exec(f.path);
@@ -193,6 +198,11 @@ const routes = {
     }
     return json({
       published, latest: latest && slimLatest(latest), history: history.slice(-200), insights, folders,
+      rejected: rejectedList(rejected).map((x) => ({
+        ...slimLatest(x.post), folder: x.id, run_id: x.video ? String(x.video.run_id) : null,
+        rejected: { at: x.at, by: x.by, problems: x.problems || [], video: !!x.video, failed: x.failed || null, making: !x.video && busy.includes(x.id),
+          until: new Date(Date.parse(x.video ? x.video.at : x.at) + REJECTED_DAYS * 864e5).toISOString() },
+      })).reverse(),
       rawBase: `https://raw.githubusercontent.com/${repo(env)}/${branch(env)}/`,
     });
   },
@@ -377,6 +387,48 @@ const routes = {
       throw e;
     }
     await record(env, session, "published the draft", { topic: latest.topic, slot: latest.slot || "", folder, force: b.force === true, run: run?.id ? String(run.id) : "" });
+    return json({ ok: true, run, started_at: new Date().toISOString() });
+  },
+
+  // Rejected Reels (rejected.py; Harish, 2026-12-28): publish one after watching it, make its video, or
+  // take it off the list.
+  "POST /api/rejected": async ({ env, request, session }) => {
+    if (!can.post(session)) throw new HttpError(403, "your role can only view");
+    const b = await body(request);
+    const id = String(b.id || "");
+    const items = rejectedList(await file(env, REJECTED, { json: true, fallback: [], ttl: 0 }));
+    const item = items.find((x) => x.id === id);
+    if (!item) throw new HttpError(409, "that Reel is not on the list any more; reload the page");
+    if (b.do === "remove") {
+      await commit(env, async (head) => {
+        const now = await fileAt(env, REJECTED, head, []);
+        return { message: `Rejected Reel removed: ${id} (by ${session.name || session.email || session.github} on the dashboard)`,
+          entries: [{ path: REJECTED, content: JSON.stringify(now.filter((x) => x.id !== id), null, 2) + "\n" }] };
+      });
+      await record(env, session, "removed a rejected Reel", { topic: item.post.topic, folder: id });
+      return json({ ok: true });
+    }
+    if (b.do !== "publish" && b.do !== "video") throw new HttpError(400, "unknown action");
+    const publish = b.do === "publish";
+    if (publish) {
+      if (!item.video) throw new HttpError(409, "this Reel has no video yet");
+      const latest = await file(env, "posts/latest.json", { json: true, ttl: 0 });
+      if (latest && !latest.posted && !latest.blocked?.refused) {
+        throw new HttpError(409, `another post is waiting to be published ("${latest.topic}"). Publish it or mark it as posted on the Overview first`);
+      }
+    } else if (item.video) throw new HttpError(409, "this Reel's video is already there; reload the page");
+    const lock = publish ? "publish" : `rejected-${id}`;
+    if (await recentlyTriggered(env, lock)) throw new HttpError(409, "this was started less than 90 seconds ago");
+    await markTriggered(env, lock, 90);
+    let run;
+    try {
+      run = publish ? await dispatch(env, "publish", { rejected: id }) : await dispatch(env, "rejected", { folder: id });
+    } catch (e) {
+      await clearTrigger(env, lock);
+      throw e;
+    }
+    await record(env, session, publish ? "published a rejected Reel" : "started a rejected Reel's video",
+      { topic: item.post.topic, folder: id, run: run?.id ? String(run.id) : "" });
     return json({ ok: true, run, started_at: new Date().toISOString() });
   },
 
@@ -1074,6 +1126,13 @@ function publicSession(s) {
 const LOG_TAGS = ["hook", "content_type", "hook_style", "topic_area", "angle", "promo_angle", "trend", "slot", "post_time", "local_day",
   "format", "remake_of", "reel_idea", "sequel_of", "follow_up_of", "genre_turn", "reel_length", "hook_mark", "viral_trend", "viral_element", "viral_kept", "patterns", "spare", "ai_label", "reel_genre", "reel_visual_style", "reel_style_by", "restyle_of", "reel_style",
   "reel_engine", "reel_director", "reel_format", "source", "trial"];
+
+// Reels the bot or Instagram turned down (rejected.py: the same file, days and id shape)
+const REJECTED = "queue/rejected.json", REJECTED_DAYS = 28;
+function rejectedList(v) {
+  return (Array.isArray(v) ? v : []).filter((x) => x && x.post && /^\d{4}-\d{2}-\d{2}_\d{6}$/.test(x.id || "")
+    && Date.now() - Date.parse((x.video || x).at) < REJECTED_DAYS * 864e5);
+}
 
 function slimLatest(l) {
   const { render, ...rest } = l; // the Reel render timeline is large and not needed

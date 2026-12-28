@@ -223,6 +223,14 @@ jobs:
           path: posts/*/reel.mp4
           if-no-files-found: ignore
           retention-days: 30
+      # a finished Reel the bot would not post is kept to watch on the dashboard (rejected.py). Also after a
+      # failed Generate: a picked trend or a remake stops there. On main before the next step's commit
+      - name: Keep a rejected Reel to look at
+        if: always() && steps.due.outputs.slot != '' && !inputs.test
+        continue-on-error: true
+        run: python rejected.py save
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: Commit slides
         if: steps.due.outputs.slot != '' && !inputs.test
         run: |

@@ -10,6 +10,10 @@ on:
         description: "The draft's posts/ folder: publish only if posts/latest.json is still this draft (empty = whatever is latest)"
         type: string
         default: ""
+      rejected:
+        description: "Publish this rejected Reel instead (its posts/ folder, from the dashboard's Posts page)"
+        type: string
+        default: ""
 permissions:
   contents: write
   actions: read  # to fetch a Reel's video from the run that made it
@@ -30,12 +34,17 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install requests
+      - name: Take the rejected Reel someone chose to publish
+        if: inputs.rejected != ''
+        run: python rejected.py use "$REJECTED"
+        env:
+          REJECTED: ${{ inputs.rejected }}
       - name: Is the latest post a Reel?
         id: latest
         run: |
           python -c "import json, os; p = json.load(open('posts/latest.json')); want = os.environ.get('PUBLISH_FOLDER', ''); same = not want or p.get('folder') == want; print('run_id=' + (p.get('run_id') or '') if p.get('format') == 'reel' and same else 'run_id=')" >> "$GITHUB_OUTPUT"
         env:
-          PUBLISH_FOLDER: ${{ inputs.folder }}
+          PUBLISH_FOLDER: ${{ inputs.rejected || inputs.folder }}
       - name: Fetch the Reel video
         if: steps.latest.outputs.run_id != ''
         uses: actions/download-artifact@v4
@@ -51,8 +60,8 @@ jobs:
           AI_LABEL: ${{ vars.AI_LABEL }}  # Meta's AI label on narrated Reels; "false" = off (dashboard switch)
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
-          FORCE_PUBLISH: ${{ inputs.force }}
-          PUBLISH_FOLDER: ${{ inputs.folder }}  # the exact draft approved on the dashboard
+          FORCE_PUBLISH: ${{ inputs.force || inputs.rejected != '' }}  # a rejected Reel is always picked by a person
+          PUBLISH_FOLDER: ${{ inputs.rejected || inputs.folder }}  # the exact draft approved on the dashboard
       # the dashboard's Runs page looks for this step's name to say nothing was posted
       - name: "Stopped: the draft changed, nothing was posted"
         if: steps.publish.outputs.draft_changed != ''

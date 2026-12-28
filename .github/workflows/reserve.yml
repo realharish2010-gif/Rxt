@@ -86,3 +86,11 @@ jobs:
           python reserve.py save
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      # a finished Reel the bot would not post is kept to watch on the dashboard (rejected.py). After the step
+      # above, which sets up push access
+      - name: Keep a rejected Reel to look at
+        if: always() && steps.need.outputs.need == 'true'
+        continue-on-error: true
+        run: python rejected.py save
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

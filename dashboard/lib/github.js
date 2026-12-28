@@ -113,7 +113,7 @@ export async function tree(env, sha) {
   return t.tree || [];
 }
 
-export const WORKFLOWS = { calendar: "calendar.yml", publish: "publish.yml", weekly: "weekly.yml", health: "health.yml" };
+export const WORKFLOWS = { calendar: "calendar.yml", publish: "publish.yml", weekly: "weekly.yml", health: "health.yml", rejected: "rejected.yml" };
 
 export async function runs(env, workflow, perPage = 15) {
   const r = await gh(env, `/repos/${repo(env)}/actions/workflows/${WORKFLOWS[workflow]}/runs?per_page=${perPage}`, { ttl: 15 });
