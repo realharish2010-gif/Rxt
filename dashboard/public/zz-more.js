@@ -150,8 +150,8 @@ window.ZZ_TOUCH = function (S, T) {
       var c = await see(".tide", 1500), a = c.toDataURL().length;
       await pull(c, .2, .4, c.clientWidth * .5, 0, 500); await wait(100);
       var b = c.toDataURL().length, r = c.getBoundingClientRect(), hit = null, x, y;
-      for (x = 10; x < r.width && !hit; x += 14) for (y = 20; y < r.height - 40 && !hit; y += 16) {
-        ev("pointermove", r.left + x, r.top + y, "touch", c, true);
+      for (x = 10; x < r.width && !hit; x += 26) for (y = 20; y < r.height - 40 && !hit; y += 24) {
+        ev("pointermove", r.left + x, r.top + y, "touch", c, true); await raf(); await raf();
         if ($("button.fmt.is-lit") || c.style.cursor === "pointer") hit = [x, y];
       }
       if (hit) { ev("pointerdown", r.left + hit[0], r.top + hit[1], "touch", c); ev("pointerup", r.left + hit[0], r.top + hit[1], "touch", c); c.click(); await wait(1200); }
