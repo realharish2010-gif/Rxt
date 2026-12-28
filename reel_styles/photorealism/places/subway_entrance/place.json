@@ -16,7 +16,7 @@
   "ground": [0.1764, 0.1615, 0.1382],
   "lit": [0.11502, 0.08575, 0.03543]
  },
- "data": {"commit": "ab2e5ba5cb194cbdd452bb4a6426ac8febafc0bc", "file": "subway_entrance-1.bin", "sha256": "518fe65320e822919ce7f818ba7c0affa1d5deb57a599fa65b1c7a5efc426233", "bytes": 40048672},
+ "data": {"commit": "a6bf7a28b3065aedc6142f446986b162f09a74d0", "file": "subway_entrance-2.bin", "sha256": "00946f2cd0ac5216b12e74b8e4477b46375d45edd803837d4a866c4b3cb84f2d", "bytes": 40120352},
  "samples": [8, 8],
  "work": 0.3,
  "transparent": true,
@@ -50,6 +50,6 @@
   "ev": 0.78
  },
  "spots": {
-  "boards": {"about": "Lit map boards and ticket machine on tiled wall", "mark": [-1.864, -2.222], "az": -140, "view": [-156, -124], "cam": [[-0.75, -1.9, 0.3], [0.75, 2.0, 2.1]], "room": 1.3, "gold": [0.7, 0.72, 0.61]}
+  "boards": {"about": "Lit map boards and ticket machine on tiled wall", "mark": [-1.864, -2.222], "az": -140, "view": [-150, -124], "cam": [[-0.75, -1.9, 0.3], [0.75, 2.0, 2.1]], "room": 1.3, "gold": [0.7, 0.72, 0.61]}
  }
 }
