@@ -223,5 +223,5 @@ body.app #page > .empty .spinner { width: 92px; height: 92px; }
 body.app .btn-danger, html[data-desk="light"] body.app .btn-danger { background: linear-gradient(180deg, #e0523f, #b3281b); color: #fff8ea; box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.35), 0 10px 18px -10px rgba(0, 0, 0, 0.65); }
 @media (min-width: 901px) { body.app .post-grid:not(.compact) > .post-card:first-child .topic { font: 860 34px/0.96 var(--display); font-stretch: 78%; letter-spacing: -0.01em; } }
 /* very wide screens: the pages use the room */
-@media (min-width: 1500px) { body.app #page, body.app .app-foot { max-width: min(1700px, 86vw); } }
+@media (min-width: 1500px) { body.app #page { max-width: min(1700px, 86vw); } }
 body.app .tiles .value:not(.value-text) { white-space: nowrap; }
