@@ -26,14 +26,14 @@ html[data-desk="light"] .dose:not([data-state="room"]) .dose-dial { filter: brig
 
 /* the head: its name, the three stops and the sound switch */
 .dose-head { grid-column: 1 / -1; display: grid; grid-template-columns: auto minmax(0, 660px) auto; justify-content: space-between; align-items: start; gap: 14px 40px; }
-body.app .dose h2 { display: grid; gap: 12px; margin: 0; font: 800 24px/0.95 var(--display); font-stretch: 72%; letter-spacing: 0.005em; text-transform: uppercase; color: inherit; }
+body.app .dose h2 { display: grid; gap: 12px; margin: 0; font: 400 24px/1 var(--display); letter-spacing: -0.018em; color: inherit; }
 .dose h2::before { content: ""; width: 18px; height: 3px; background: var(--gold); }
 .dose-stops { display: flex; gap: 8px; }
 .dose-stop { flex: 1 1 0; min-width: 0; display: grid; gap: 3px; padding: 0 0 4px; border: 0; background: none; color: var(--soft); font: 500 13px/1.3 var(--sans); text-align: left; cursor: pointer; transition: color 0.3s var(--ease); }
 .dose-stop i { position: relative; height: 4px; margin-bottom: 9px; border-radius: 2px; overflow: hidden; background: color-mix(in srgb, var(--on) 22%, transparent); transition: scale 0.35s var(--spring); transform-origin: 50% 100%; }
 .dose-stop i::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--on); transform: scaleX(var(--done, 0)); transform-origin: 0 50%; }
 .dose-stop b { font: 750 14px/1.2 var(--sans); color: inherit; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.dose-stop small { font-size: 13px; font-variant-numeric: tabular-nums; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dose-stop small { font-size: 13px; font-variant-numeric: lining-nums tabular-nums; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .dose-stop[aria-current] { color: var(--on); }
 .dose-stop:disabled { cursor: default; }
 .dose-stop.far { opacity: 0.72; }
@@ -54,15 +54,15 @@ body.app .dose h2 { display: grid; gap: 12px; margin: 0; font: 800 24px/0.95 var
 .dose-say { align-self: center; min-width: 0; padding: 26px 0 18px; }
 .dose-sum { margin: 0; }
 .dose-sum output { display: flex; align-items: baseline; gap: 14px; font: 500 17px/1 var(--sans); color: var(--soft); }
-.dose-sum output > b { font: 800 clamp(108px, 13.4vw, 190px)/0.8 var(--display); font-stretch: 64%; letter-spacing: -0.02em; color: var(--on); font-variant-numeric: tabular-nums; }
-.dose-num { display: inline-flex; font: 800 clamp(108px, 13.4vw, 190px)/0.8 var(--display); font-stretch: 64%; letter-spacing: -0.02em; color: var(--on); font-variant-numeric: tabular-nums; }
+.dose-sum output > b { font: 400 clamp(108px, 13.4vw, 190px)/1 var(--display); letter-spacing: -0.018em; color: var(--on); font-variant-numeric: lining-nums tabular-nums; }
+.dose-num { display: inline-flex; font: 400 clamp(108px, 13.4vw, 190px)/1 var(--display); letter-spacing: -0.018em; color: var(--on); font-variant-numeric: lining-nums tabular-nums; }
 .dose-num > i { font-style: normal; }
 .dose-num > span { display: block; width: calc(1ch - 0.02em); height: 0.8em; overflow: hidden; overflow: clip; overflow-clip-margin: 0.03em; transition: width 0.45s var(--spring), opacity 0.2s; }
 .dose-num > span > span { display: block; white-space: pre; line-height: 1em; margin-top: -0.1em; transition: transform 0.55s cubic-bezier(0.22, 1.25, 0.36, 1); }
 .dose-num > .off { width: 0; opacity: 0; }
-.dose-line { display: grid; margin: 24px 0 0; overflow: hidden; overflow: clip; font: 800 clamp(30px, 3.5vw, 50px)/0.98 var(--display); font-stretch: 72%; text-transform: uppercase; text-wrap: balance; }
+.dose-line { display: grid; margin: 24px 0 0; overflow: hidden; overflow: clip; font: 400 clamp(30px, 3.5vw, 50px)/1 var(--display); text-wrap: balance; }
 .dose-line > span { grid-area: 1 / 1; }
-body.app .dose #budget-note { margin: 12px 0 0; max-width: 56ch; min-height: 3em; font-size: 15px; line-height: 1.5; color: var(--soft); font-variant-numeric: tabular-nums; text-wrap: pretty; }
+body.app .dose #budget-note { margin: 12px 0 0; max-width: 56ch; min-height: 3em; font-size: 15px; line-height: 1.5; color: var(--soft); font-variant-numeric: lining-nums tabular-nums; text-wrap: pretty; }
 
 /* posts of the kind this budget pays for; they fly out of the cap and back into it */
 .dose-posts { position: relative; align-self: stretch; min-height: 300px; transform-style: preserve-3d; }
@@ -108,7 +108,7 @@ body.app .dose-set.on .dose-post {
 .dose.live.locked .dose-rig { cursor: default; }
 
 /* the scale and what to do next */
-.dose-scale { grid-column: 1 / -1; display: flex; justify-content: space-between; position: relative; height: 20px; font: 500 13px/20px var(--sans); color: var(--soft); font-variant-numeric: tabular-nums; }
+.dose-scale { grid-column: 1 / -1; display: flex; justify-content: space-between; position: relative; height: 20px; font: 500 13px/20px var(--sans); color: var(--soft); font-variant-numeric: lining-nums tabular-nums; }
 .dose.live .dose-scale span { position: absolute; top: 0; left: calc(var(--x) * 1px); translate: -50% 0; white-space: nowrap; }
 .dose.live .dose-scale .edge:last-child { translate: -100% 0; }
 .dose-used { color: var(--on); }
@@ -122,7 +122,7 @@ body.app .dose-set.on .dose-post {
 .dose-foot .row[hidden] { display: none; }
 .dose-foot .row:not([hidden]) { animation: dose-ask 0.45s var(--spring) both; }
 @keyframes dose-ask { from { opacity: 0; transform: translateY(10px) scale(0.96); } }
-body.app .dose .btn { min-height: 44px; padding-inline: 20px; font-variant-numeric: tabular-nums; }
+body.app .dose .btn { min-height: 44px; padding-inline: 20px; font-variant-numeric: lining-nums tabular-nums; }
 body.app .dose .btn-ghost { border-color: color-mix(in srgb, var(--on) 40%, transparent); color: var(--on); }
 body.app .dose .btn-ghost:hover { border-color: var(--on); }
 
