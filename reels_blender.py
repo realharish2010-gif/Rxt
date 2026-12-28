@@ -25,6 +25,7 @@ Commands (from the repo root):
   python reels_blender.py render <folder> [out.mp4]          the finished video (tests)
   python reels_blender.py voice <folder>                     speak timeline.voice, print each line's length
   python reels_blender.py shots <folder>                     the shot list + film check (film.json)
+  python reels_blender.py text <folder>                      is all on-screen text in meta.json? (the pipeline's check)
   python reels_blender.py frames <scene.py> <start> <end> <dir>   frames only (a helper machine)
   python reels_blender.py setup                              install Blender's Python module
 """
@@ -560,6 +561,8 @@ Make visuals look better.
    fixing. Run the style's own tools with `python reels_blender.py run {rel} -- <args>`. Blender is slow here (about
    30-60 s a frame on CPU): preview a few frames at a time and leave time for the critic pass.
    Before you finish, write {rel}/critique.md (the "watch it like a viewer" pass) and fix until it passes.
+   Last of all, after your final change, run `python reels_blender.py text {rel}` and fix until it prints
+   TEXT_CHECK PASS: a Reel that fails it is not posted.
 Do not render the full video and do not change any file outside {rel}/."""
     if resume:
         prompt = reels3d.continue_block(rel, "scene.py", minutes or s.get("claude_minutes", 35)) + prompt
@@ -568,7 +571,8 @@ Do not render the full video and do not change any file outside {rel}/."""
            "--allowedTools", "Read,Write,Edit,Glob,Grep,Bash(python reels_blender.py stills:*),Bash(python3 reels_blender.py stills:*),"
                              "Bash(python reels_blender.py run:*),Bash(python3 reels_blender.py run:*),"
                              "Bash(python reels_blender.py voice:*),Bash(python3 reels_blender.py voice:*),"
-                             "Bash(python reels_blender.py shots:*),Bash(python3 reels_blender.py shots:*),Bash(ls:*),Bash(cat:*)"]
+                             "Bash(python reels_blender.py shots:*),Bash(python3 reels_blender.py shots:*),"
+                             "Bash(python reels_blender.py text:*),Bash(python3 reels_blender.py text:*),Bash(ls:*),Bash(cat:*)"]
     if model:
         cmd += ["--model", model]
         if s.get("claude_fallback_model") and s["claude_fallback_model"] != model:
@@ -628,9 +632,7 @@ Do not render the full video and do not change any file outside {rel}/."""
         print("::warning::film check: " + film)
     bad = text_check(outdir)
     if bad:
-        print("::warning::scene.py shows text that is not in meta.json (so the claims check never saw it): "
-              + "; ".join(bad[:6]))
-        return None
+        raise reels3d.Rejected(text_problems(bad, outdir.relative_to(ROOT.resolve()).as_posix()))
     return meta
 
 
@@ -715,6 +717,30 @@ def text_check(folder):
     return bad
 
 
+def text_problems(bad, rel):
+    """What Claude is told when text_check fails."""
+    return ("On-screen text in scene.py that the money-claims check can't see (it only reads meta.json):\n"
+            + "\n".join(f"- {b}" for b in bad)
+            + "\nWrite the words themselves inside every `.text(...)` call (and the numbers in `.counter(...)`): no variable, "
+              "f-string, loop or helper function that passes them on. The same words must be in meta.json, word for word. "
+              f"`python reels_blender.py text {rel}` must print TEXT_CHECK PASS.")
+
+
+def text_cli(folder):
+    """Prints the text check, so Claude can fix it before it finishes."""
+    folder = pathlib.Path(folder)
+    missing = [n for n in ("scene.py", "meta.json") if not (folder / n).exists()]
+    if missing:
+        print(f"TEXT_CHECK FAIL\nnot written yet: {', '.join(missing)}")
+        return
+    try:
+        bad = text_check(folder)
+    except ValueError as e:
+        print(f"TEXT_CHECK FAIL\nmeta.json is not valid JSON: {e}")
+        return
+    print("TEXT_CHECK FAIL\n" + text_problems(bad, folder.as_posix()) if bad else "TEXT_CHECK PASS")
+
+
 def build(history, chosen, ask, outdir, remake=None):
     """Same steps as the web 3D Reels (model choice, retry, compliance), in Blender."""
     import reels3d
@@ -742,6 +768,8 @@ def main(argv):
         render(rest[0], rest[1] if len(rest) > 1 else None)
     elif cmd == "shots":
         shots(rest[0])
+    elif cmd == "text":
+        text_cli(rest[0])
     elif cmd == "voice":
         import voice
         voice.check(rest[0])
