@@ -10,5 +10,20 @@
       "unknown": 7,
       "educational": 2
     }
+  },
+  "2026-12-27": {
+    "posts": 22,
+    "reach": 5009,
+    "saves": 3,
+    "shares": 4,
+    "account_reach": 9911,
+    "followers": 321,
+    "mix": {
+      "educational": 13,
+      "unknown": 5,
+      "promotional": 2,
+      "general trends": 1,
+      "trend-tied": 1
+    }
   }
 }
