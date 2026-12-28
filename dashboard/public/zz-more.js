@@ -66,6 +66,91 @@ window.ZZ_TOUCH = function (S, T) {
     seg: async function () { for (var id of ["mode", "reel-model", "reel-length", "ai-label"]) { var s = $("#" + id); if (!s) continue; await see(s, 500); var bs = $$("button", s), on = bs.findIndex(function (b) { return b.classList.contains("on"); }), bead = $(".seg-bead", s), t0 = bead.style.transform, to = on ? 0 : bs.length - 1, dx = bs[to].offsetLeft - bs[on].offsetLeft, b = bs[on].getBoundingClientRect(), q = s.getBoundingClientRect(); var r = await pull(s, (b.left + b.width / 2 - q.left) / q.width, .5, dx, 0, 350, async function () { return bead.style.transform; }); await wait(900); var m = $("#modal"), up = m && !m.hidden, now = $$("#" + id + " button").findIndex(function (b) { return b.classList.contains("on"); }); ok("switch " + id, r.out !== t0, t0 + " > " + r.out + (up ? ", asks first: " + m.textContent.trim().slice(0, 50) : ", now on " + now)); if (up) { var x = $(".modal-close, #modal [aria-label=Close]"); if (x) x.click(); await wait(500); } } },
     xpost: async function () { var s = await see("#xpost", 500), b = $$("button", s)[1], a = b.className; b.click(); await wait(900); ok("also post to", true, a + " > " + ($$("#xpost button")[1] || {}).className); },
     head: async function () { W.scrollTo(0, 0); await wait(900); var h = $(".w-band .cap-hit"); if (!h) { T.log("no phone pill here"); return; } var r = await pull(h, .5, .5, 40, 20, 200, async function () { return $(".w-band .cap").style.transform; }); await wait(900); var back = $(".w-band .cap").style.transform; h.dispatchEvent(new W.Event("x")); var b = h.getBoundingClientRect(); ev("pointerdown", b.left + b.width / 2, b.top + b.height / 2, "touch", h); ev("pointerup", b.left + b.width / 2, b.top + b.height / 2, "touch", h); await wait(1100); ok("the pill can be pulled and opened", /translate/.test(r.out) && !back && $(".w-band .cap").classList.contains("is-open"), r.out); },
+    hues: async function () {
+      var c = await see(".hues", 1600), d = function () { return c.toDataURL().length + "/" + c.width; }, a = d();
+      await pull(c, .08, .4, c.clientWidth * .8, 0, 700);
+      var b = d(); await wait(500);
+      ok("colour swatches sway", a !== b, a + " > " + b + " > " + d() + ", " + $$(".hues").length + " of " + $$(".style-card").length + " styles");
+    },
+    sew: async function () {
+      var g = await see("#ai-dots .chart-svg", 1500), t = $(".sew-say"), a = t ? t.textContent : "";
+      if (!t) { ok("sewn chart", false, "no thread"); return; }
+      var r = await pull(g, .95, .5, -g.getBoundingClientRect().width * .7, 0, 700, async function () { await wait(700); return t.textContent; });
+      await wait(2600);
+      ok("sewn chart", r.out !== a, a.slice(0, 40) + " > " + r.out.slice(0, 40) + " > " + t.textContent.slice(0, 40));
+    },
+    beads: async function () {
+      var k = await see(".rng-track", 900), d = $(".rng-dot", k);
+      var r = await pull(k, .5, .5, 70, 14, 300, async function () { return d.style.transform; });
+      await wait(120); var m = d.style.transform; await wait(4200);
+      ok("beads spring back", !!r.out && !d.style.transform, r.out + " > " + m + " > [" + d.style.transform + "], " + $$(".rng-track.is-strung").length + " strung");
+    },
+    tide: async function () {
+      var c = await see(".tide", 1500), a = c.toDataURL().length;
+      await pull(c, .2, .4, c.clientWidth * .5, 0, 500); await wait(100);
+      var b = c.toDataURL().length, r = c.getBoundingClientRect(), hit = null, x, y;
+      for (x = 10; x < r.width && !hit; x += 14) for (y = 20; y < r.height - 40 && !hit; y += 16) {
+        ev("pointermove", r.left + x, r.top + y, "touch", c, true);
+        if ($("button.fmt.is-lit") || c.style.cursor === "pointer") hit = [x, y];
+      }
+      if (hit) { ev("pointerdown", r.left + hit[0], r.top + hit[1], "touch", c); ev("pointerup", r.left + hit[0], r.top + hit[1], "touch", c); c.click(); await wait(1200); }
+      ok("the tide moves", a !== b);
+      ok("a float opens its pattern", !!hit && !!$('button.fmt[aria-expanded="true"]'), hit + " " + (($('button.fmt[aria-expanded="true"] b') || {}).textContent || "none open"));
+    },
+    rail: async function () {
+      var b = await see(".rail-pill", 700), n = $$(".run").length, h = function () { return ($(".run.is-heard .title") || {}).textContent; }, a = h(), t0 = b.style.transform;
+      var r = await pull(b, .5, .5, 0, 300, 500, async function () { return h(); });
+      await wait(1500);
+      var c = h(), seen = {}, i; await see(b, 300); b = $(".rail-pill"); var q = b.getBoundingClientRect();
+      ev("pointerdown", q.left + 20, q.top + 15, "touch", b); ev("pointerup", q.left + 20, q.top + 15, "touch", b);
+      for (i = 0; i < 60; i++) { await wait(60); $$(".run").forEach(function (e, k) { if (e.classList.contains("is-heard")) seen[k] = 1; }); }
+      ok("the pill rides the rail", t0 !== b.style.transform && !!c, a + " > " + r.out + " > " + c);
+      ok("pressed, it plays the list", Object.keys(seen).length > n * .5, Object.keys(seen).length + " of " + n + " runs answered");
+    },
+    seals: async function () {
+      var c = await see(".seal", 600), n = c.dataset.n, a = c.style.rotate, q = c.getBoundingClientRect();
+      ev("pointerdown", q.left + 20, q.top + 20, "touch", c); ev("pointerup", q.left + 20, q.top + 20, "touch", c); await wait(700);
+      ok("a person's seals turn", c.style.rotate !== a, n + ": " + $$(".seal").filter(function (s) { return s.dataset.n === n && s.style.rotate; }).length + " turned of " + $$(".seal").length);
+    },
+    strings: async function () {
+      var c = await see(".music-str", 900), a = c.toDataURL().length;
+      await pull(c, .5, .02, 6, c.clientHeight * .95, 260);
+      ok("tracks can be plucked", a !== c.toDataURL().length, $$(".music-str").length + " tracks");
+    },
+    prompt: async function () {
+      var p = await see(".genre-prompt", 600), h = p.clientHeight; p.click(); await wait(900);
+      var b = p.clientHeight; p.click(); await wait(700);
+      ok("a prompt unrolls", b > h || p.scrollHeight <= h + 2, h + " > " + b + " > " + p.clientHeight + " (full " + p.scrollHeight + ")");
+    },
+    wire: async function () {
+      var c = await see(".wire", 900), a = c.toDataURL().length, i = $$(".choice").filter(function (x) { return !$("input", x).checked; })[0];
+      i.click(); await wait(180); var b = c.toDataURL().length; await wait(900);
+      ok("the thread follows your choice", a !== b && $("input", i).checked, i.textContent.trim().slice(0, 30));
+    },
+    loom: async function () {
+      var f = await see("button.q-free", 900);
+      if (!f) { ok("queue loom", false, "no free place"); return; }
+      f.click(); await wait(700);
+      ok("a free day can be picked", !!$(".q-free.is-picked"), f.getAttribute("aria-label") || f.textContent.trim());
+    },
+    loupe: async function () {
+      var p = await see(".post-card .thumb", 1500), r = p.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+      var te = function (n, dx) {
+        var o, end = n === "touchend";
+        try { var q = new W.Touch({ identifier: 1, target: p, clientX: x + dx, clientY: y }); o = new W.TouchEvent(n, { bubbles: true, cancelable: true, touches: end ? [] : [q], changedTouches: [q] }); }
+        catch (e) { o = new W.Event(n, { bubbles: true, cancelable: true }); o.touches = end ? [] : [{ clientX: x + dx, clientY: y }]; }
+        p.dispatchEvent(o);
+      };
+      te("touchstart", 0); await wait(600); te("touchmove", 30); await wait(200);
+      var on = !!$(".lens.on"); te("touchend", 30); await wait(300);
+      ok("hold a print for the loupe", on && !$(".lens.on"), on ? "came up and went" : "did not come");
+    },
+    fuse: async function () { await see(".fuse", 900); ok("fuse burns", !!$(".fuse"), $$(".fuse").length + ""); },
+    readt: async function () { await see(".doc-cv", 900); ok("thread beside the report", !!$(".doc-cv")); },
+    more: async function () {
+      var b = $$(".tabbar button, .tabbar a").pop(); b.click(); await wait(800); var m = $(".more-box");
+      ok("More sheet", !!m && m.offsetHeight > 100, m ? $$("a, button", m).length + " links" : "");
+    },
     name: async function () { var f = await see(".app-foot .sign, .app-foot canvas", 700); ok("foot", !!f, f ? f.className : ""); },
   };
   S.play = P;
