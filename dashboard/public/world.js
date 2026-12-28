@@ -66,7 +66,7 @@
     function frame(now) {
       id = 0;
       if (!seen || held || document.hidden) return;
-      var dt = Math.min(0.05, (now - last) / 1000 || 0.016);
+      var dt = clamp((now - last) / 1000 || 0.016, 0.001, 0.05);   // a frame can be stamped a little before the wake-up
       last = now;
       if (fn(dt, now / 1000) === false) return;
       id = requestAnimationFrame(frame);
@@ -79,7 +79,7 @@
   W.spring = function (x, k, z) {
     var c = 2 * (z === undefined ? 1 : z) * Math.sqrt(k), s = { x: x, v: 0, to: x };
     s.step = function (dt) {
-      for (var n = Math.ceil(dt / 0.012), h = dt / n; n--;) { s.v += (k * (s.to - s.x) - c * s.v) * h; s.x += s.v * h; }
+      for (var n = Math.max(1, Math.ceil(dt / 0.012)), h = dt / n; n-- > 0;) { s.v += (k * (s.to - s.x) - c * s.v) * h; s.x += s.v * h; }
       return s.x;
     };
     s.still = function (e) { return Math.abs(s.to - s.x) < e && Math.abs(s.v) < e * 4; };
