@@ -1,0 +1,57 @@
+{
+  "topic": "Not right now honey photo trend: Mummy and the shagun envelope",
+  "format": "viral trend: tight crop with a complaint, then the full photo and the named reply",
+  "idea": "Mummy hates how she looks; the full wedding photo shows you looking stunning while she checks Sharma ji's ₹101 shagun envelope",
+  "look": "One frozen phone photo rendered as a film-quality 3D animation at an evening wedding, because the trend is a still photo and the brief asks for a 3D render that behaves like one",
+  "hook": "I don't like how I look in this photo",
+  "on_screen": [
+    "Mummy, please not right now",
+    "From Sharma ji",
+    "₹101"
+  ],
+  "cta": "Mummy, please not right now",
+  "caption": "Mummy was busy judging Sharma ji's ₹101 shagun 😭 Send this to the mum who checks every envelope.\nFollow RXT for more.\n#notrightnow #desimom #shaadiseason #shagun #relatable",
+  "set": "an evening wedding stage with marigold strings, fairy lights, cream drapes, a red carpet and brass lamps",
+  "viral_trend": {
+    "id": "not-right-now-honey-i-don-t-like-how-i-look-in-this-photo",
+    "used": "I don't like how I look in this photo",
+    "how": "Mummy's crop, then the full photo: her daughter looks stunning and Mummy is checking how much Sharma ji put in the shagun envelope"
+  },
+  "levers": {
+    "hook_type": "relatable situation",
+    "structure": "reveal or countdown",
+    "cta_type": "share or tag a friend",
+    "topic_cluster": "family and social money",
+    "objective": "entertain"
+  },
+  "film": {
+    "plan": {
+      "open": "a tight, soft crop of Mummy squinting over her reading glasses with the complaint",
+      "places": "one frozen photo at an evening wedding, as the trend has one picture",
+      "energy": "still, then one snap zoom out on the beat",
+      "look": "Mummy's face first; then the daughter's outfit, then the envelope",
+      "end": "the full photo holds, where the trend ends"
+    },
+    "places": [
+      {"id": "wedding", "what": "an evening wedding stage: marigold strings, fairy lights, cream drapes, red carpet, brass lamps and urns"}
+    ],
+    "shots": [
+      {"t": 0.0, "place": "wedding", "shot": "tight crop on Mummy's face", "why": "the complaint"},
+      {"t": 2.79, "place": "wedding", "shot": "the full photo, both of them", "why": "the reveal"}
+    ]
+  },
+  "timeline": {
+    "duration": 6.0,
+    "bpm": 129,
+    "music": {"track": "highlight-reel"},
+    "cover": 0.6,
+    "events": [
+      {"t": 1.6, "kind": "riser", "len": 1.15, "gain": 0.7},
+      {"t": 2.69, "kind": "whoosh"},
+      {"t": 2.79, "kind": "reveal"},
+      {"t": 2.81, "kind": "impact", "gain": 0.6},
+      {"t": 3.26, "kind": "ding", "gain": 0.35}
+    ],
+    "voice": []
+  }
+}

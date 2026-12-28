@@ -1,0 +1,85 @@
+{
+ "id": "not-right-now-honey-i-don-t-like-how-i-look-in-this-photo",
+ "name": "Not right now honey (I don't like how I look in this photo)",
+ "element": "visual",
+ "stage": "accelerating",
+ "hook": "I don't think I look great in this photo",
+ "momentum": 8.0,
+ "saturation": 4.0,
+ "study": {
+  "hook": "I don't like how I look in this photo",
+  "editing": "Two views of the same single picture: the crop, then the full frame. There is one beat-synced cut or quick zoom-out and no other transitions. The photo itself stays frozen, with no acting or lip-sync. It is often posted as a two-slide photo post, so for Reels, build it as a short video.",
+  "text_style": "Plain native TikTok or Instagram text, usually a clean sans in white with a light outline or shadow. One short line per view, kept small and away from faces. The reply appears only with the reveal.",
+  "look": "A real-feeling personal photo from a wedding, beach, brick wall or night out, in natural or event light. The poster's outfit and pose are clearly at their best. The crop looks a bit soft and accidental, and the full frame looks like a keeper. It is polished as a photo but plain as an edit.",
+  "caption_style": "Short and casual, often a teasing line to or about the named person with an emoji or two. The joke stays in the on-screen text, and comments echo 'not rn ___' or praise the one who looks great. This c",
+  "voice": "none",
+  "beats": [
+   {
+    "from": 0.0,
+    "to": 3.0,
+    "seen": "A tight crop of ___, the one complaining, caught looking ordinary or slightly off. A sliver of the other person's hair or shoulder can peek in at the edge. It reads like a normal photo.",
+    "heard": "Music starts, building to the reveal. No speech.",
+    "text": "I don't like how I look in this photo"
+   },
+   {
+    "from": 3.0,
+    "to": 4.0,
+    "seen": "On the beat, a hard cut or fast zoom-out to the full photo. The other person, who is posting, is revealed looking fantastic.",
+    "heard": "The beat hits exactly on the reveal. An added camera or whoosh effect is optional.",
+    "text": "___, please not right now"
+   },
+   {
+    "from": 4.0,
+    "to": 6.0,
+    "seen": "The full photo holds still so viewers can take in how good the poster looks and check ___ again.",
+    "heard": "Music carries on to the end.",
+    "text": "___, please not right now"
+   }
+  ],
+  "seconds": 6,
+  "must_keep": [
+   "Open on a tight crop of one person with their complaint about how they look",
+   "One sudden reveal of the same photo in full, on the beat",
+   "The other person looks undeniably great in the full frame, so the complaint is obviously badly timed",
+   "The deadpan named reply: '___, please not right now' (or 'not rn ___')"
+  ],
+  "vary": [
+   "The name in the reply",
+   "The couple or friends in the photo",
+   "The occasion, outfits and location",
+   "The reply wording: 'please not right now', 'pls not rn', 'not rn honey' or a local-language version"
+  ],
+  "fills": [
+   "Rohan, please not right now: the crop is Rohan mid-bite of a gulab jamun at a wedding, and the full photo shows you in flawless ethnic wear with perfect hair. Later money joke: Rohan still hasn't sent",
+   "Sneha, please not right now: the crop is Sneha with auto-ride hair all over her face, and the full photo shows you looking like a shampoo ad in the same auto. Later money joke: she was busy bargaining",
+   "Mummy, please not right now: the crop is Mummy mid-blink giving instructions, and the full photo shows you finally looking great in a family picture. Later money joke: your outfit was a 70% off sale f",
+   "Kabir, please not right now: the crop is Kabir with pani puri stuffed in his cheek, and the full photo shows you posing like it's a magazine shoot at the stall. Later money joke: he owes this round be",
+   "Priya, please not right now: the crop is Priya drenched and frowning in the monsoon, and the full photo shows you completely dry and glowing under the only umbrella. Later money joke: you bought the u",
+   "Aditya, please not right now: the crop is Aditya half asleep at the office party, and the full photo shows you having your best hair day of the year. Later money joke: it's payday, so nothing is ruini"
+  ],
+  "sources": [
+   "https://virlo.ai/trends/i-dont-like-how-i-look-in-this",
+   "https://www.makeviral.ai/templates/i-dont-like-how-i-look-in-this-photo-ai-trend",
+   "https://later.com/blog/instagram-reels-trends/",
+   "https://www.trendsbymasterhooks.com/trends/not-right-now-couple-photo-trend",
+   "https://www.threads.com/@wickdconfections/post/DhMHdcEnfVc/let-me-explain-this-trend-cuz-i-can-already-see-its-going-wrong-its-a-trend-its/",
+   "https://tokchart.com/sounds/erikmaycon-original-sound-maycondiadia-songs_7225917421738117894"
+  ],
+  "sound": {
+   "kind": "music",
+   "title": "original sound (remix of La Bouche's \"Be My Lover\"), used by the biggest TikTok posts; Instagram posts also use other or",
+   "artist": "maycondiadia_songs (Erikmaycon)",
+   "bpm": null,
+   "role": "The crop and complaint sit on the lead-in, and the full photo lands on the beat. An original track with a clear drop can do the same job, since the remix is someone else's copyrighted music.",
+   "needed": false
+  },
+  "visual": {
+   "medium": "Still personal photos, shown as a photo post or short video. For this remake, a 3D-animated render that behaves like one frozen phone photo.",
+   "world": "Everyday or occasion places such as wedding venues, beaches, brick walls and streets, with a believable, detailed background.",
+   "people": "Couples or best friends in good outfits. One looks fantastic and posed, the other is the one complaining. They do not move.",
+   "colour_light": "Natural daylight, golden hour or warm event light. Some posts are black and white.",
+   "finish": "Ordinary phone or event-photo sharpness, slightly softer in the enlarged crop. No outlines or effects. Freeze, snap to wide, freeze.",
+   "signature": "A tight crop of one person with the complaint, opening out to show the other looking spectacular above or beside the '___, please not right now' reply."
+  }
+ }
+}
