@@ -171,8 +171,9 @@ body.landing .hero-actions .btn-ghost:hover { background: #fff6de; color: #0b2a1
 @media (max-aspect-ratio: 1/1) {
   .land { width: max(104%, 62vh); width: max(104%, 62svh); margin-left: calc(max(104%, 62vh) / -2); margin-left: calc(max(104%, 62svh) / -2); aspect-ratio: 1 / 1.45; bottom: min(-1px, calc(90svh - 151vw)); }
   .stage { --script-ink: #ffe08a; } .stage .h-script { text-shadow: 0 2px 0 #06402c, 0 0 18px rgba(4, 58, 40, 0.8); }
-  .ship { --shw: min(88vw, 620px); } .ship-grab { --shw: min(88vw, 620px); }
-  .h-above { font-size: min(10.2vw, 84px); left: 0; right: 0; text-align: center; }
+  .ship { --shw: min(84vw, 620px); z-index: 2; } .ship-grab { --shw: min(84vw, 620px); }
+  .stage .fx, .stage .hotspots, .stage .h-script, .stage .drop, .stage .hero-foot, .stage .dash, .stage .ship-grab { z-index: 3; }
+  .h-above { font-size: min(9.6vw, 80px); left: 0; right: 0; text-align: center; }
   .h-script { font-size: min(17vw, 130px); }
   .stage .badge { left: 0; right: 0; justify-content: center; text-align: center; font-size: 11.5px; }
   .words { left: 3.5vw; right: 3.5vw; }
@@ -426,7 +427,7 @@ footer.stats { position: relative; z-index: 4; display: flex; flex-wrap: wrap; j
 
   /* the journey is a swipe here */
   .chapter--routine { height: auto; }
-  .trip { position: relative; height: auto; min-height: 0; padding: 40px 0 70px; }
+  .trip { position: relative; height: auto; min-height: 0; padding: 84px 0 calc(var(--edge) + 30px); }
   .trip-track { position: relative; display: block; transform: none !important; height: auto; }
   .routine-head { width: auto; padding: 0 var(--gutter); }
   .routine-head h2 { font-size: min(20vw, 170px); }
@@ -441,14 +442,14 @@ footer.stats { position: relative; z-index: 4; display: flex; flex-wrap: wrap; j
   .step-tag, .steps-list li:nth-child(even) .step-tag { position: relative; left: auto; right: auto; bottom: auto; width: min(100%, 460px); }
   .trip-ship { width: min(44vw, 330px); }
 
-  .band { height: min(92vw, 60svh); min-height: 380px; }
-  .band-sign { font-size: min(38vw, 250px); left: 40vw; }
+  .band { height: min(140vw, 78svh); min-height: 470px; }
+  .band-sign { font-size: min(34vw, 230px); left: 36vw; bottom: calc(var(--edge) * 0.9); }
 
-  .chapter--label { flex-direction: column; padding-bottom: 56px; background: #0b3a2a; }
+  .chapter--label { flex-direction: column; padding-bottom: calc(var(--edge) + 40px); background: linear-gradient(180deg, #2e160b, #452110 40%, #1c0d06); }
   .desk { position: relative; order: 2; inset: auto; width: 100%; height: min(104vw, 74svh); margin-top: 26px; }
   .desk picture, .desk-lit { left: 0; transform: translate(0, -50%); height: 100%; width: auto; }
   .desk-lit { transform: none; top: 0; }
-  .label-copy { width: auto; order: 1; padding: 70px var(--gutter) 0; }
+  .label-copy { width: auto; order: 1; padding: 84px var(--gutter) 0; }
   .label-copy h2 { font-size: min(17.5vw, 150px); }
   .label-copy .note { position: static; width: auto; display: block; font-size: 19px; margin-top: 18px; max-width: 34ch; }
   .rx-label { order: 3; width: min(calc(100% - 28px), 560px); margin: -64px auto 0; transform: rotate(-1.2deg); padding: 26px 24px 24px; }
