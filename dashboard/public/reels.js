@@ -62,6 +62,7 @@
       const pic = make("picture", "reel-poster");
       pic.innerHTML = `<source type="image/avif"><img width="1080" height="1920" alt="" draggable="false" decoding="async">`;
       frame.append(pic, glare, shade);
+      frame.style.backgroundImage = `url("${r.light}")`;                 // its own colours until the cover is in
       card.append(frame);
       let pop = null;
       if (r.pop) {
@@ -258,6 +259,7 @@
   // ---------------------------------------------------------------- going somewhere
   function go(to, by) {
     goal = Math.round(to);
+    if (near > 1) [goal, goal + 1, goal - 1].forEach((i) => dress(i));   // so the covers are there when it arrives
     if (by) speak = true;
     leave();
     kick();
