@@ -226,4 +226,5 @@ body.app .btn-danger, html[data-desk="light"] body.app .btn-danger { background:
 @media (min-width: 1500px) { body.app #page { max-width: min(1700px, 86vw); } }
 body.app .tiles .value:not(.value-text) { white-space: nowrap; }
 /* the title lets a press through, so it never blocks the posts hanging in the sky behind it (magnet.js listens on the whole page) */
-body.app[data-route="overview"] .page-head h1 { pointer-events: none; }
+body.app[data-route="overview"] .page-head, body.app[data-route="overview"] .page-head * { pointer-events: none; }
+body.app[data-route="overview"] .page-head :is(a, button, summary, input, label, select, .fl-drop, .fl-drop *), body.app[data-route="overview"] .page-head :is(a, button) * { pointer-events: auto; }
