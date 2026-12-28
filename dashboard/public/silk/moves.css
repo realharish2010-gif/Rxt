@@ -43,8 +43,8 @@ html.lite .motes { position: absolute; inset: 0; height: auto; overflow: clip; }
   html.lite.moves #cta-title .fx-l { transform: scaleX(.02); } html.lite.moves #cta-title.is-out .fx-l { transform: none; transition: transform .9s cubic-bezier(.2, 1.25, .3, 1); }
   html.lite.moves .gear { transition-duration: .5s, .1s; } html.lite .press-ready #desk .rx-paper { clip-path: none; opacity: 0; translate: 0 40px; } html.lite .press-ready #desk.is-printed .rx-paper { opacity: 1; translate: none; clip-path: none; transition: opacity .5s, translate .9s var(--out); } html.lite .loupe-view .rx-paper { opacity: 1 !important; translate: none !important; } html.lite .roller { display: none; }
   @supports (animation-timeline: scroll()) {
-    html.lite .open :is(.o-pre, .o-post, .o-foot) { animation: linear both; animation-timeline: scroll(root block); animation-range: 0 90vh; } html.lite .open .o-pre { animation-name: part-a; } html.lite .open .o-post { animation-name: part-b; } html.lite .open .o-foot { animation-name: part-c; }
-    @keyframes part-a { to { transform: translate3d(-34vw, 11vh, 0) rotate(-5deg); } } @keyframes part-b { to { transform: translate3d(42vw, -7vh, 0) rotate(4deg); } } @keyframes part-c { to { transform: translate3d(0, 8vh, 0); } }
+    html.lite .open :is(.o-pre, .o-post) { animation: linear both; animation-timeline: scroll(root block); animation-range: 0 90vh; } html.lite .open .o-pre { animation-name: part-a; } html.lite .open .o-post { animation-name: part-b; }
+    @keyframes part-a { to { transform: translate3d(-34vw, 11vh, 0) rotate(-5deg); } } @keyframes part-b { to { transform: translate3d(42vw, -7vh, 0) rotate(4deg); } }
     html.lite .hand-stage h2 :is(.hand, .fx) { animation: linear both; animation-timeline: --hand; animation-range: contain -12% contain 52%; } html.lite .hand-stage h2 .hand { animation-name: in-l; } html.lite .hand-stage h2 .fx { animation-name: in-r; } @keyframes in-l { from { transform: translate3d(-26vw, 0, 0); } } @keyframes in-r { from { transform: translate3d(34vw, 0, 0); } }
   }
 }

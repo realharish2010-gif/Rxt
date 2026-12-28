@@ -26,7 +26,7 @@
   window.RXTReel = function (host, o) {
     var ps = [], box = D.createElement("div"); box.className = "gr"; box.setAttribute("aria-hidden", "true");
     for (var i = o.from || 0; i < (o.to || o.at.length - 1); i++) (function (i) {
-      var el = D.createElement("div"), im = D.createElement("img"), p = { el: el, i: i, src: o.src + i, ver: o.ver || "", much: 0 }; el.className = "gr-p"; el._p = p; im.alt = ""; im.decoding = i ? "async" : "sync"; im.loading = i < 2 ? "eager" : "lazy"; if (!i) im.fetchPriority = "high"; im.src = p.src + ".avif" + p.ver; el.appendChild(im); box.appendChild(el); ps.push(p); all.push(p);
+      var el = D.createElement("div"), im = D.createElement("img"), p = { el: el, i: i, src: o.src + i, ver: o.ver || "", much: 0 }; el.className = "gr-p"; el._p = p; im.alt = ""; im.onerror = function () { im.style.display = "none"; }; im.decoding = i ? "async" : "sync"; im.loading = i < 2 ? "eager" : "lazy"; if (!i) im.fetchPriority = "high"; im.src = p.src + ".avif" + p.ver; el.appendChild(im); box.appendChild(el); ps.push(p); all.push(p);
     })(i);
     host.insertBefore(box, host.firstChild); var api = { el: box, first: ps[0].el.firstChild };
     /* puts every piece where its part of the page is now; pieces overlap by a hair so no line shows between them */

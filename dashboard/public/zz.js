@@ -98,6 +98,7 @@ var ZZ_ROOTS = []; (function () { var a = Element.prototype.attachShadow; Elemen
         var show = function (o) { return Object.keys(o).map(function (k) { return [o[k] / N, k]; }).sort(function (a, b) { return b[0] - a[0]; }).slice(0, 12).map(function (v) { return v[0].toFixed(3) + "  " + v[1]; }).join("\n"); }; log("callbacks\n" + show(W.__who)); log("pieces\n" + show(T));
       },
       gone: function () { f.remove(); },
+      css: function (sel, prop) { $$(sel).slice(0, 4).forEach(function (e) { log(name(e) + ' ' + prop + ' ' + W.getComputedStyle(e).getPropertyValue(prop)); }); },
       off: function () { [].slice.call(arguments).forEach(function (n) { var c = { fx: ".fx i{font-variation-settings:normal!important}", mask: "*{mask:none!important;-webkit-mask:none!important}", blend: "*{mix-blend-mode:normal!important}", filter: "*{filter:none!important;backdrop-filter:none!important}", anim: "*{animation:none!important}", world: "#world{display:none!important}", canvas: "canvas{display:none!important}", shadow: "*{box-shadow:none!important;text-shadow:none!important}", say: ".say{display:none!important}", motes: ".motes{display:none!important}" }[n], st = D.createElement("style"); st.textContent = c || n; D.head.append(st); }); },
       fps: async function (n, ms) { W.__busy = 0; W.__n = 0; var r = await frames(+ms || 1500); log(n + " " + JSON.stringify(r) + " script " + (W.__busy / Math.max(1, W.__n)).toFixed(1) + " ms a frame"); },
       click: function (sel) { if ($(sel)) $(sel).click(); else log("no " + sel); },
