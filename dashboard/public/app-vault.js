@@ -1,9 +1,11 @@
 /* app-vault.js: the signed-in pages' round 7 look, "the night desk" (desk.css). Decoration only: nothing here
    changes what any button, link, form or page does; everything it adds is aria-hidden and can't be clicked, and if
    this file fails the dashboard works exactly as before. People who ask for less motion get the still versions.
+   - the world: three soft colour orbs that lean toward the mouse (SKYLRK)
    - the header: a live IST clock beside the logo; tabs scramble their letters when you point at them
-   - the shutter: bars sweep across with the next page's name and island when you change page
-   - page titles: a gold ribbon of the page's own numbers, a turning foil seal, a hello on the Overview, and "declassified" bar reveals on section headings (the big
+   - the shutter: Lando's bars sweep across with the next page's name when you change page
+   - chapter titles: a giant outlined page name sliding behind, a caution-tape ticker of the page's own numbers,
+     a turning seal, a hello on the Overview, and "declassified" bar reveals on section headings (the big
      title's magnetic letters are in magnet.js)
    - play: a cursor ring, magnetic buttons, a lamp that lights the card under the mouse, tilting prints,
      coins that pop out of a pressed button, and a coin shower when you type "rxt"
@@ -37,6 +39,66 @@
   }
   function routeOf(hash) { return (hash.replace(/^#\/?/, "").split(/[/?]/)[0]) || "overview"; }
   function linkFor(name) { return document.querySelector('#site-nav a[data-page="' + name + '"]'); }
+
+  // ------------------------------------------------------------ 1. the world
+  // Three soft lights on a canvas about 100 pixels wide, stretched over the whole screen. They drift slowly, so 11
+  // drawings a second look the same as 60; while they lean toward the mouse they are drawn every frame.
+  var orbs = el("div", "orbs", "");
+  var sky = document.createElement("canvas"), ink = sky.getContext("2d", { alpha: false });
+  orbs.appendChild(sky);
+  body.insertBefore(orbs, body.firstChild);
+  var ox = 0, oy = 0, otx = 0, oty = 0, orbRun = false, skyLook = null, skyT = 0;
+  // left/right and top/bottom in vmax (or % of the screen), size in vmax, how far it leans, seconds per drift
+  var ORBS = [
+    { x: function (w, m) { return -18 * m; }, y: function (h, m) { return -30 * m; }, size: 70, phone: 110, lean: 1, secs: 24, color: "61, 187, 132", a: 0.3 },
+    { x: function (w, m, s) { return w + 26 * m - s; }, y: function (h, m, s) { return h + 34 * m - s; }, size: 70, phone: 110, lean: -0.7, secs: 31, back: true, color: "242, 201, 76", a: 0.18 },
+    { x: function (w) { return 0.34 * w; }, y: function (h) { return 0.18 * h; }, size: 54, lean: 1.6, secs: 19, hue: true, a: 0.5 }
+  ];
+  function look() {
+    var cs = getComputedStyle(body), hue = /rgba?\(([^)]+)\)/.exec(cs.getPropertyValue("--hue")), h = hue ? hue[1].split(",") : ["61", "187", "132", "0.5"];
+    skyLook = { world: cs.getPropertyValue("--world").trim() || "#0e110f", orb: Number(getComputedStyle(orbs).getPropertyValue("--orb")) || 0.55, hue: h.slice(0, 3).join(","), hueA: Number(h[3] === undefined ? 1 : h[3]) };
+  }
+  function paintSky() {
+    if (!ink || !inApp()) return;
+    if (!skyLook) look();
+    var w = window.innerWidth, h = window.innerHeight, m = Math.max(w, h) / 100, k = 1 / 12;
+    var cw = Math.max(24, Math.round(w * k)), ch = Math.max(24, Math.round(h * k));
+    if (sky.width !== cw || sky.height !== ch) { sky.width = cw; sky.height = ch; }
+    ink.setTransform(1, 0, 0, 1, 0, 0);
+    ink.globalAlpha = 1;
+    ink.fillStyle = skyLook.world;
+    ink.fillRect(0, 0, cw, ch);
+    ink.setTransform(cw / w, 0, 0, ch / h, 0, 0);
+    var now = Date.now() / 1000, calm = still();
+    ORBS.forEach(function (o) {
+      var s = (!wide.matches && o.phone ? o.phone : o.size) * m, p = (now / o.secs) % 2, f = p > 1 ? 2 - p : p;
+      if (o.back) f = 1 - f;
+      f = (1 - Math.cos(Math.PI * f)) / 2;   // eases in and out
+      var scale = calm ? 1 : 0.94 + 0.14 * f, dx = calm ? 0 : (-0.04 + 0.09 * f) * s, dy = calm ? 0 : (0.03 - 0.07 * f) * s;
+      var cx = o.x(w, m, s) + s / 2 + ox * o.lean + dx, cy = o.y(h, m, s) + s / 2 + oy * o.lean + dy, r = s / 2 * scale;
+      var color = o.hue ? skyLook.hue : o.color, g = ink.createRadialGradient(cx, cy, 0, cx, cy, r);
+      g.addColorStop(0, "rgba(" + color + "," + (o.hue ? skyLook.hueA * o.a : o.a) * skyLook.orb + ")");
+      g.addColorStop(1, "rgba(" + color + ",0)");
+      ink.fillStyle = g;
+      ink.fillRect(0, 0, w, h);
+    });
+  }
+  function drift() {
+    clearTimeout(skyT);
+    if (!inApp()) return;
+    if (!document.hidden && !orbRun) paintSky();
+    if (!still()) skyT = setTimeout(drift, 90);
+  }
+  function orbFrame() {
+    ox += (otx - ox) * 0.04; oy += (oty - oy) * 0.04;
+    paintSky();
+    if (Math.abs(otx - ox) + Math.abs(oty - oy) > 0.4) requestAnimationFrame(orbFrame); else orbRun = false;
+  }
+  new MutationObserver(function () { skyLook = null; paintSky(); }).observe(body, { attributes: true, attributeFilter: ["data-route"] });
+  new MutationObserver(function () { skyLook = null; paintSky(); }).observe(root, { attributes: true, attributeFilter: ["data-desk"] });
+  window.addEventListener("resize", function () { paintSky(); });
+  if (reduce.addEventListener) reduce.addEventListener("change", drift);
+  drift();
 
   // ------------------------------------------------------------ 2. the rail: clock and scrambling links
   var header = document.querySelector(".header");
@@ -132,9 +194,9 @@
   var shutter = el("div", "shutter", "");
   var bars = "";
   for (var s = 0; s < 7; s++) bars += '<i style="--n:' + s + '"></i>';
-  shutter.innerHTML = bars + "<img alt='' width='420' height='420'><b></b>";
+  shutter.innerHTML = bars + "<b></b>";
   body.appendChild(shutter);
-  var shutWord = shutter.querySelector("b"), shutIsle = shutter.querySelector("img");
+  var shutWord = shutter.querySelector("b");
   var lastRoute = routeOf(location.hash);
   window.addEventListener("hashchange", function () {
     var next = routeOf(location.hash);
@@ -142,9 +204,6 @@
     lastRoute = next;
     var a = linkFor(next);
     shutWord.textContent = a ? navLabel(a) : "";
-    var isle = window.rxtIsle ? window.rxtIsle(next) : "";
-    shutIsle.style.display = isle ? "" : "none";
-    if (isle && shutIsle.getAttribute("src") !== isle) shutIsle.src = isle;
     shutter.classList.remove("go");
     void shutter.offsetWidth;
     shutter.classList.add("go");
@@ -260,6 +319,13 @@
     var head = page.querySelector(":scope > .page-head");
     if (!head) return;
     var name = currentName();
+    if (!head.querySelector(":scope > .ph-marquee")) {
+      var a = linkFor(name);
+      var label = esc(a ? navLabel(a) : name);
+      var row = "";
+      for (var i = 0; i < 6; i++) row += label + " ✦ ";
+      head.appendChild(el("div", "ph-marquee", "<span>" + row + row + "</span>"));
+    }
     var items = tickerItems(name), key = items.join("|");
     var tk = head.querySelector(":scope > .ph-ticker");
     if (!tk || tk.getAttribute("data-key") !== key) {
@@ -279,7 +345,7 @@
         '<svg viewBox="0 0 120 120"><defs><path id="ph-seal-path" d="M60 60 m-46 0 a46 46 0 1 1 92 0 a46 46 0 1 1 -92 0"/></defs>' +
         '<text><textPath href="#ph-seal-path" textLength="288">' + SEAL + "</textPath></text></svg><b>Rx</b>"));
     }
-    var first = head.querySelector(":scope > div:not([aria-hidden])");
+    var first = head.querySelector(":scope > div:first-child");
     if (name === "overview" && first && !first.querySelector(".ph-hello")) {
       first.insertBefore(el("span", "ph-hello", '<i>✦</i> ' + esc(hello())), first.firstChild);
     }
@@ -305,6 +371,9 @@
   function onMove(e) {
     if (e.pointerType !== "mouse" || !playOn()) { if (ring) ring.classList.remove("on"); return; }
     var t = e.target instanceof Element ? e.target : null;
+    // the world leans toward the mouse
+    otx = (e.clientX / window.innerWidth - 0.5) * 60; oty = (e.clientY / window.innerHeight - 0.5) * 50;
+    if (!orbRun) { orbRun = true; requestAnimationFrame(orbFrame); }
     // the ring trails the mouse and grows over anything you can press
     if (ring) {
       rtx = e.clientX; rty = e.clientY;
@@ -347,8 +416,7 @@
   window.addEventListener("pointerup", function () { if (ring) ring.classList.remove("down"); }, { passive: true });
   window.addEventListener("hashchange", function () { letGo(); if (ring) ring.classList.remove("is-post", "is-press", "is-hidden", "is-mag"); });
 
-  // coins: a small pop from a pressed gold button (and from an island you click), a shower for the "rxt" easter egg
-  window.rxtCoins = function (x, y, n) { for (var i = 0; i < n; i++) coin(x, y, (Math.random() - 0.5) * 260, -80 - Math.random() * 150, i % 3 === 0, 950 + Math.random() * 450); };
+  // coins: a small pop from a pressed gold button, a shower for the "rxt" easter egg
   function coin(x, y, dx, dy, big, ms) {
     if (typeof Element.prototype.animate !== "function") return;
     var c = el("span", "coin-fx" + (big ? " big" : ""), "₹");
@@ -406,7 +474,7 @@
   // ------------------------------------------------------------ 7. the closing card
   var foot = el("footer", "app-foot app-only", "");
   var phrase = "<span>Plan it</span><b>✦</b><span>Make it</span><b>✦</b><span>Approve it</span><b>✦</b><span>Learn from it</span><b>✦</b>";
-  foot.innerHTML = '<div class="app-foot-card"><img class="foot-ship" src="/world/ship-08.webp?9" width="560" height="426" alt="" loading="lazy" decoding="async"><div class="app-foot-band"><div class="app-foot-track">' + phrase + phrase + phrase + phrase + "</div></div>" +
+  foot.innerHTML = '<div class="app-foot-card"><div class="app-foot-band"><div class="app-foot-track">' + phrase + phrase + phrase + phrase + "</div></div>" +
     '<span class="app-foot-sign">RXT</span><div class="app-foot-line"><span><b>RXT</b> Financial Health Clinic</span><span>Three posts a day, every day</span><span>Every action logged by name</span></div></div>';
   page.insertAdjacentElement("afterend", foot);
   if (hasIO) {
@@ -419,6 +487,6 @@
   function dress() { dressHead(); declassify(); progress(); tick(); }
   document.addEventListener("rxt:page", dress);
   var wasApp = inApp();
-  new MutationObserver(function () { if (inApp() !== wasApp) { wasApp = inApp(); dress(); } }).observe(body, { attributes: true, attributeFilter: ["class"] });
+  new MutationObserver(function () { if (inApp() !== wasApp) { wasApp = inApp(); drift(); dress(); } }).observe(body, { attributes: true, attributeFilter: ["class"] });
   dress();
 })();

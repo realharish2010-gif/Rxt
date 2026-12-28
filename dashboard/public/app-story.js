@@ -19,13 +19,12 @@
   function dress() {
     if (!inApp()) return;
     var head = page.querySelector(":scope > .page-head");
-    var air = head && (head.querySelector(".ph-air") || head);   // the sky behind the title (isles.js)
-    if (head && !air.querySelector(":scope > .ph-hands")) {
+    if (head && !head.querySelector(":scope > .ph-hands")) {
       var band = document.createElement("span");
       band.className = "ph-hands";
       band.setAttribute("aria-hidden", "true");
       band.innerHTML = HANDS;
-      air.appendChild(band);
+      head.appendChild(band);
       lastY = -1;
       measure();
     }
@@ -57,7 +56,7 @@
     if (y === lastY) return;
     lastY = y;
     // set on the engraving itself: on the whole page it made the browser restyle everything on every scroll
-    var band = page.querySelector(":scope > .page-head .ph-hands");
+    var band = page.querySelector(":scope > .page-head > .ph-hands");
     if (band) band.style.setProperty("--sy", String(Math.round(y)));
   }
   window.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(measure); } }, { passive: true });
