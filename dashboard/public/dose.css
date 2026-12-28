@@ -1,0 +1,162 @@
+/* dose.css: "Weekly Claude budget" on the Overview, the capsule you fill (dose.js, dose-capsule.js).
+   One wide band of colour across the page, no box: its colour is what the budget means right now.
+     spent  the week's use is all of it: cold bronze     tight  Sonnet makes the Reels: pine     room  the picked model: emerald
+   Without its script, or when a browser forces its own colours, the plain slider underneath is shown and works the same. */
+
+.dose {
+  --ground: #0c3527; --on: #e9f2ea; --soft: #a9c6b6;
+  position: relative; isolation: isolate; overflow: hidden; overflow: clip;
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 400px); column-gap: 40px;
+  margin: 40px calc(50% - 50vw) 44px; padding: 40px calc(50vw - 50%) 34px;
+  background: var(--ground); color: var(--on); transition: color 0.4s var(--ease);
+}
+.dose[data-state="spent"] { --ground: #1f1a11; --on: #efe8d8; --soft: #b9ae98; }
+.dose[data-state="room"] { --ground: #075b3d; --on: #f4f8ee; --soft: #c2decd; }
+html[data-desk="light"] .dose { --ground: #b9cfb8; --on: #0c2217; --soft: #34503f; }
+html[data-desk="light"] .dose[data-state="spent"] { --ground: #d6cab0; --on: #1f1a11; --soft: #574d39; }
+html[data-desk="light"] .dose[data-state="room"] { --ground: #0a6a48; --on: #f4f8ee; --soft: #cbe5d6; }
+.dose.is-flooding { background: var(--was); }
+
+/* the world behind it: floods of colour (dose.js adds them) and an engraved dial that turns with the cap */
+.dose-world { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.dose-world i { position: absolute; inset: 0; }
+.dose-dial { position: absolute; z-index: 1; right: max(-180px, calc(50vw - 760px)); top: 50%; width: 760px; height: 760px; margin-top: -440px; background: url("/rosette.svg") center / contain no-repeat; opacity: 0.17; }
+html[data-desk="light"] .dose:not([data-state="room"]) .dose-dial { filter: brightness(0.42); opacity: 0.2; }
+.dose-ring { position: absolute; z-index: 2; border: 2px solid var(--gold); border-radius: 50%; }
+
+/* the head: its name, the three stops and the sound switch */
+.dose-head { grid-column: 1 / -1; display: grid; grid-template-columns: auto minmax(0, 660px) auto; justify-content: space-between; align-items: end; gap: 14px 40px; }
+body.app .dose h2 { display: grid; gap: 12px; margin: 0; font: 800 24px/0.95 var(--display); font-stretch: 72%; letter-spacing: 0.005em; text-transform: uppercase; color: inherit; }
+.dose h2::before { content: ""; width: 18px; height: 3px; background: var(--gold); }
+.dose-stops { display: flex; gap: 8px; }
+.dose-stop { flex: 1 1 0; min-width: 0; display: grid; gap: 3px; padding: 0 0 4px; border: 0; background: none; color: var(--soft); font: 500 13px/1.3 var(--sans); text-align: left; cursor: pointer; transition: color 0.3s var(--ease); }
+.dose-stop i { position: relative; height: 4px; margin-bottom: 9px; border-radius: 2px; overflow: hidden; background: color-mix(in srgb, var(--on) 22%, transparent); transition: scale 0.35s var(--spring); transform-origin: 50% 100%; }
+.dose-stop i::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--on); transform: scaleX(var(--done, 0)); transform-origin: 0 50%; }
+.dose-stop b { font: 750 14px/1.2 var(--sans); color: inherit; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dose-stop small { font-size: 13px; font-variant-numeric: tabular-nums; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dose-stop[aria-current] { color: var(--on); }
+.dose-stop:disabled { cursor: default; opacity: 0.72; }
+.dose-stop:disabled i { background: repeating-linear-gradient(90deg, color-mix(in srgb, var(--on) 34%, transparent) 0 4px, transparent 4px 8px); }
+@media (hover: hover) { .dose-stop:not(:disabled):hover { color: var(--on); } .dose-stop:not(:disabled):hover i { scale: 1 1.75; } }
+.dose-stop:active:not(:disabled) i { scale: 0.97 1; }
+.dose :is(.dose-stop, .dose-sound, .btn, .dose-post):focus-visible { outline: 2px solid var(--on); outline-offset: 4px; border-radius: 4px; }
+.dose-sound { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 2px; border: 0; background: none; color: var(--soft); font: 500 13px/1 var(--sans); cursor: pointer; white-space: nowrap; }
+.dose-sound:hover { color: var(--on); }
+.dose-sound svg { width: 20px; height: 20px; }
+.dose-sound path { transition: opacity 0.2s, stroke-dashoffset 0.35s var(--ease); }
+.dose-sound .w { stroke-dasharray: 20; stroke-dashoffset: 20; opacity: 0; }
+.dose-sound[aria-pressed="true"] { color: var(--on); }
+.dose-sound[aria-pressed="true"] .w { stroke-dashoffset: 0; opacity: 1; }
+.dose-sound[aria-pressed="true"] .x { opacity: 0; }
+
+/* what it says */
+.dose-say { align-self: center; min-width: 0; padding: 26px 0 18px; }
+.dose-sum { margin: 0; }
+.dose-sum output { display: flex; align-items: baseline; gap: 14px; font: 500 17px/1 var(--sans); color: var(--soft); }
+.dose-sum output > b { font: 800 clamp(108px, 13.4vw, 190px)/0.8 var(--display); font-stretch: 64%; letter-spacing: -0.02em; color: var(--on); font-variant-numeric: tabular-nums; }
+.dose-num { display: inline-flex; font: 800 clamp(108px, 13.4vw, 190px)/0.8 var(--display); font-stretch: 64%; letter-spacing: -0.02em; color: var(--on); font-variant-numeric: tabular-nums; }
+.dose-num > i { font-style: normal; }
+.dose-num > span { display: block; width: 0.5em; height: 0.8em; overflow: hidden; overflow: clip; overflow-clip-margin: 0.03em; transition: width 0.45s var(--spring), opacity 0.2s; }
+.dose-num > span > span { display: block; white-space: pre; line-height: 1em; margin-top: -0.1em; transition: transform 0.55s cubic-bezier(0.22, 1.25, 0.36, 1); }
+.dose-num > .off { width: 0; opacity: 0; }
+.dose-line { display: grid; margin: 24px 0 0; overflow: hidden; overflow: clip; font: 800 clamp(30px, 3.5vw, 50px)/0.98 var(--display); font-stretch: 72%; text-transform: uppercase; text-wrap: balance; }
+.dose-line > span { grid-area: 1 / 1; }
+body.app .dose #budget-note { margin: 12px 0 0; max-width: 56ch; min-height: 3em; font-size: 15px; line-height: 1.5; color: var(--soft); font-variant-numeric: tabular-nums; }
+
+/* posts of the kind this budget pays for; they fly out of the cap and back into it */
+.dose-posts { position: relative; align-self: stretch; min-height: 300px; transform-style: preserve-3d; }
+.dose-set { position: absolute; inset: 0; pointer-events: none; }
+body.app .dose-post {
+  position: absolute; left: 50%; top: 50%; width: 152px; height: 254px; margin: -127px 0 0 -76px; padding: 0; border: 0; border-radius: 9px; overflow: hidden;
+  background: color-mix(in srgb, var(--ground) 78%, #000); box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14), 0 18px 34px -12px rgba(0, 12, 7, 0.62); cursor: pointer; pointer-events: none; opacity: 0; visibility: hidden;
+  transform: translate3d(var(--fx, -40px), var(--fy, 220px), 0) rotate(-40deg) scale(0.08);
+  transition: transform 0.42s cubic-bezier(0.5, 0, 0.85, 0.35), opacity 0.16s linear 0.26s, visibility 0s linear 0.42s;
+}
+.dose-post img { width: 100%; height: 100%; object-fit: cover; display: block; }
+body.app .dose-post.still { height: 190px; margin-top: -95px; }
+.dose-post:nth-child(1) { --x: -108px; --y: 10px; --r: -9deg; }
+.dose-post:nth-child(2) { --x: 0px; --y: -8px; --r: 1.5deg; }
+.dose-post:nth-child(3) { --x: 108px; --y: 14px; --r: 10deg; }
+.dose[data-state="spent"] .dose-post:nth-child(1) { --y: 26px; --r: -13deg; }
+.dose[data-state="spent"] .dose-post:nth-child(3) { --y: -14px; --r: 6deg; }
+.dose[data-state="tight"] .dose-post:nth-child(2) { --y: 6px; --r: -3deg; }
+.dose[data-state="tight"] .dose-post:nth-child(3) { --y: -10px; --r: 5deg; }
+body.app .dose-set.on .dose-post {
+  opacity: 1; visibility: visible; pointer-events: auto; transform: translate3d(var(--x), var(--y), 0) rotate(var(--r));
+  transition: transform 0.85s cubic-bezier(0.18, 1.32, 0.36, 1), opacity 0.12s linear, visibility 0s;
+}
+.dose-set.on .dose-post:nth-child(2) { transition-delay: 0.05s; } .dose-set.on .dose-post:nth-child(3) { transition-delay: 0.1s; }
+.dose-set.on.in .dose-post { transition-duration: 0.45s, 0.12s, 0s; transition-delay: 0s; }
+@media (hover: hover) { body.app .dose-set.on .dose-post:hover { z-index: 2; transform: translate3d(var(--x), calc(var(--y) - 14px), 0) rotate(calc(var(--r) * 0.35)) scale(1.05); } }
+
+/* the capsule */
+.dose-rig { grid-column: 1 / -1; position: relative; margin: 0 calc(var(--pad, 0px) * -1); touch-action: pan-y; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+.dose-rig canvas { display: none; width: 100%; pointer-events: none; }
+.dose input[type="range"] { -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 44px; margin: 0; padding: 0; border: 0; background: none; cursor: pointer; touch-action: pan-y; }
+.dose input[type="range"]::-webkit-slider-runnable-track { height: 8px; border-radius: 4px; background: linear-gradient(var(--gold), var(--gold)) 0 / var(--at, 0%) 100% no-repeat color-mix(in srgb, var(--on) 22%, transparent); }
+.dose input[type="range"]::-moz-range-track { height: 8px; border-radius: 4px; background: linear-gradient(var(--gold), var(--gold)) 0 / var(--at, 0%) 100% no-repeat color-mix(in srgb, var(--on) 22%, transparent); }
+.dose input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 26px; height: 26px; margin-top: -9px; border: 0; border-radius: 50%; background: var(--gold); }
+.dose input[type="range"]::-moz-range-thumb { width: 26px; height: 26px; border: 0; border-radius: 50%; background: var(--gold); }
+.dose input[type="range"]:focus-visible { outline: 2px solid var(--on); outline-offset: 2px; }
+.dose input[type="range"]:disabled { cursor: default; opacity: 0.6; }
+.dose.live .dose-rig canvas { display: block; }
+.dose.live input[type="range"] { position: absolute; inset: 0; height: 100%; opacity: 0; pointer-events: none; }
+.dose.live .dose-rig { cursor: pointer; }
+.dose.live .dose-rig.on-cap { cursor: grab; }
+.dose.live .dose-rig.held { cursor: grabbing; }
+.dose.live.locked .dose-rig { cursor: default; }
+
+/* the scale and what to do next */
+.dose-scale { grid-column: 1 / -1; display: flex; justify-content: space-between; position: relative; height: 20px; font: 500 13px/20px var(--sans); color: var(--soft); font-variant-numeric: tabular-nums; }
+.dose.live .dose-scale span { position: absolute; top: 0; left: calc(var(--x) * 1px); translate: -50% 0; white-space: nowrap; }
+.dose.live .dose-scale .edge { translate: -100% 0; }
+.dose-used { color: var(--on); }
+.dose-used::before { content: ""; position: absolute; left: 50%; bottom: 100%; margin: 0 0 -1px -4px; border: solid transparent; border-width: 0 4px 6px; border-bottom-color: currentColor; }
+.dose:not(.live) .dose-used { display: none; }
+.dose-foot { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 12px 24px; min-height: 44px; margin-top: 14px; }
+.dose-foot p { margin: 0; font-size: 14px; color: var(--soft); }
+.dose-foot .row { flex-wrap: nowrap; gap: 10px; margin-left: auto; }
+.dose-foot .row[hidden] { display: none; }
+.dose-foot .row:not([hidden]) { animation: dose-ask 0.45s var(--spring) both; }
+@keyframes dose-ask { from { opacity: 0; transform: translateY(10px) scale(0.96); } }
+body.app .dose .btn { min-height: 44px; padding-inline: 20px; font-variant-numeric: tabular-nums; }
+body.app .dose .btn-ghost { border-color: color-mix(in srgb, var(--on) 40%, transparent); color: var(--on); }
+body.app .dose .btn-ghost:hover { border-color: var(--on); }
+
+@media (max-width: 1100px) {
+  .dose { grid-template-columns: minmax(0, 1fr) minmax(0, 330px); column-gap: 24px; }
+  .dose-head { grid-template-columns: minmax(0, 1fr) auto; }
+  .dose-stops { grid-column: 1 / -1; grid-row: 2; }
+  body.app .dose-post { width: 128px; height: 214px; margin: -107px 0 0 -64px; }
+  body.app .dose-post.still { height: 160px; margin-top: -80px; }
+  .dose-post:nth-child(1) { --x: -88px; } .dose-post:nth-child(3) { --x: 88px; }
+}
+@media (max-width: 640px) {
+  .dose { grid-template-columns: minmax(0, 1fr); margin-block: 30px 34px; padding-block: 26px 22px; }
+  .dose-head { gap: 16px; align-items: center; }
+  .dose-stops { gap: 6px; }
+  .dose-stop b { font-size: 13px; } .dose-stop small { font-size: 12px; }
+  .dose-say { padding: 24px 0 14px; }
+  .dose-sum output { flex-direction: column; align-items: flex-start; gap: 12px; font-size: 15px; }
+  .dose-line { margin-top: 18px; font-size: 32px; min-height: 1.96em; align-content: end; }
+  body.app .dose #budget-note { font-size: 14px; min-height: 4.5em; }
+  .dose-posts { position: absolute; right: 18px; top: 128px; width: 150px; height: 142px; min-height: 0; }
+  body.app .dose-post { width: 78px; height: 130px; margin: -65px 0 0 -39px; border-radius: 6px; }
+  body.app .dose-post.still { height: 98px; margin-top: -49px; }
+  .dose-post:nth-child(1) { --x: -44px; --y: 4px; } .dose-post:nth-child(2) { --x: 2px; --y: -4px; } .dose-post:nth-child(3) { --x: 47px; --y: 6px; }
+  .dose-dial { width: 520px; height: 520px; margin-top: -380px; right: -220px; }
+  .dose-foot { margin-top: 10px; }
+  .dose-foot .row { flex: 1; } .dose-foot .row .btn { flex: 1; } .dose-foot .row #budget-save { flex: 2; }
+  .dose-foot p:has(+ .row:not([hidden])) { display: none; }
+  .dose-sound span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .dose-sound { width: 40px; justify-content: center; margin-right: -8px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dose, .dose *, .dose *::before { transition: none !important; animation: none !important; }
+}
+/* a browser that swaps in its own colours can't recolour the drawing: show the plain slider instead */
+@media (forced-colors: active) {
+  .dose.live .dose-rig canvas { display: none; }
+  .dose.live input[type="range"] { position: static; height: 44px; opacity: 1; pointer-events: auto; -webkit-appearance: auto; appearance: auto; }
+}
