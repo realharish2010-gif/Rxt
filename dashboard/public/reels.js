@@ -112,12 +112,12 @@
   // ---------------------------------------------------------------- sizes
   let W = 0, w = 0, gap = 0, room = 0, side = false, aside = 0;
   function size() {
-    const css = getComputedStyle(root), px = (n) => parseFloat(css.getPropertyValue(n)) || 0;
+    const css = getComputedStyle(root), gaps = getComputedStyle(rail);
     side = css.getPropertyValue("--side").trim() === "1";
     W = reels[0].card.offsetWidth;
-    w = W * (px("--small") || 0.84);
+    w = W * (parseFloat(css.getPropertyValue("--small")) || 0.84);
     reels.forEach((r) => { r.sink = ((r.drop || 0) / 100) * r.card.offsetHeight; });   // how far down the character comes, once out
-    gap = px("--gap"); aside = px("--aside");
+    gap = parseFloat(gaps.columnGap) || 0; aside = parseFloat(gaps.rowGap) || 0;
     room = side ? aside + reels[0].info.offsetWidth : 0;                  // what the shelf opens for the words
     draw();
   }

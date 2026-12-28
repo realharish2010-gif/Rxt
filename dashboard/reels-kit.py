@@ -51,12 +51,11 @@ def cover(still, name):
 
 def light(im):
     """The room's light: the cover melted down to a few hundred bytes, and one clear colour from it for the small words."""
-    s = im.resize((60, 107), Image.LANCZOS)
-    wide = Image.new("RGB", (96, 60))
-    wide.paste(s.crop((0, 24, 60, 84)).resize((96, 60), Image.LANCZOS))
-    a = np.asarray(wide.filter(ImageFilter.GaussianBlur(11))).astype(float)
-    grey = a.mean(2, keepdims=True)
-    a = np.clip(grey + (a - grey) * 1.35, 0, 255)            # a touch more colour: the dark sheet takes some away
+    wide = im.crop((0, CH // 5, CW, CH * 9 // 10)).resize((96, 60), Image.LANCZOS)
+    a = np.asarray(wide.filter(ImageFilter.GaussianBlur(9))).astype(float)
+    grey = a @ [.3, .59, .11]
+    a = grey[..., None] + (a - grey[..., None]) * 1.9          # more colour: the dark sheet takes some away
+    a = np.clip(a * 118 / max(40, a.mean()), 0, 255)           # and every Reel lights the room about as brightly
     b = io.BytesIO(); Image.fromarray(a.astype("u1")).save(b, "webp", quality=72, method=6)
     px = np.asarray(im.resize((54, 96))).reshape(-1, 3) / 255
     hsv = np.array([colorsys.rgb_to_hsv(*p) for p in px])
