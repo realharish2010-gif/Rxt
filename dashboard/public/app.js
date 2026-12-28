@@ -918,7 +918,7 @@
   }
 
   function runLabel(r) {
-    const wf = { calendar: "Content calendar", publish: "Publish", weekly: "Weekly recap", health: "Health check" }[r.workflow] || r.name;
+    const wf = { calendar: "Content calendar", publish: "Publish", weekly: "Weekly recap", health: "Health check", rejected: "Rejected Reel video" }[r.workflow] || r.name;
     const secs = r.started_at && r.updated_at ? (Date.parse(r.updated_at) - Date.parse(r.started_at)) / 1000 : null;
     const timed = r.event === "schedule" || /\(timer\)/.test(r.title || ""); // timer = Cloudflare timer (timer/)
     const quick = r.workflow === "calendar" && timed && r.status === "completed" && r.conclusion === "success" && secs !== null && secs < 100;
@@ -1168,6 +1168,7 @@
       ${o.alerts && o.alerts.length ? `<div class="callout bad" style="margin-bottom:16px"><strong>${o.alerts.length} open alert${o.alerts.length > 1 ? "s" : ""} from the bot</strong>
         <span>${o.alerts.slice(0, 3).map((a) => `${esc(alertName(a.title))} <span class="muted small">(${esc(ago(a.updated_at))})</span>`).join(" · ")} · <a href="#/alerts">See alerts</a></span></div>`
       : failed.length ? `<div class="callout bad" style="margin-bottom:16px"><strong>${failed.length} run${failed.length > 1 ? "s" : ""} failed in the last 2 days</strong><span><a href="#/runs">See Runs</a> for details.</span></div>` : ""}
+      ${o.rejectedReels ? `<div class="callout" style="margin-bottom:16px"><strong>${plural(o.rejectedReels, "rejected Reel")} to look at</strong><span>Finished, but not posted. <a href="#/posts">Watch on Posts</a> and publish by hand if you like ${o.rejectedReels > 1 ? "one" : "it"}.</span></div>` : ""}
       <div class="tiles ov-stats">
         <div class="tile"><div class="label">Posted today</div><div class="value key">${t.posts.length} <span class="of">of ${Math.min(s.max_per_day || 3, Object.keys(plan.slots).length)}</span></div><div class="sub">${esc(dayLabel(t.day))}</div></div>
         <div class="tile ov-last"><div class="label">Last post</div><div class="value">${lastPost ? esc(ago(lastPost.at)) : "–"}</div><div class="sub">${lastPost ? esc(lastPost.topic) : ""}</div></div>
@@ -2033,15 +2034,23 @@
     return { measured: measured && measured.metrics ? measured.metrics : null, live: l, permalink: (measured && measured.permalink) || (l && l.permalink) };
   }
 
+  // Why a Reel is on the rejected list (rejected.py "by"): short, and what it means for the person deciding.
+  const REJECTED_BY = {
+    text: ["Words not checked", "The bot could not read some on-screen words, so they were never checked for risky money claims. Read every word in the video yourself before you publish it."],
+    rules: ["Broke a content rule", "The money-claims check found a problem. Publish it only if you disagree with what it found."],
+    instagram: ["Refused by Instagram", "Instagram would not take the video file. Publishing tries again, with a smaller copy if it is refused. You can also download it and post it from the Instagram app."],
+    unposted: ["Never went out", "The Reel was finished, but something stopped it before it was posted."],
+  };
+
   function postCard(p, files, live, compact) {
     const img = mediaFor(p, files)[0];
     const m = metricsFor(p, files, live);
     const nums = m.measured || m.live;
     return `<button class="post-card" data-key="${esc(folderOf(p))}">
       <div class="thumb">${thumbs.img(img)}
-        <span class="fmt badge ${p.draft ? "warn" : "brand"}">${p.draft ? "Draft" : esc(cap(p.format || "carousel"))}</span></div>
+        <span class="fmt badge ${p.draft || p.rejected ? "warn" : "brand"}">${p.rejected ? (p.rejected.video ? "Rejected" : p.rejected.making ? "Making video" : "No video yet") : p.draft ? "Draft" : esc(cap(p.format || "carousel"))}</span></div>
       <div class="body"><div class="topic">${esc(p.topic)}</div>
-        ${compact ? "" : `<div class="meta">${esc(dayLabel(whereDay(p)))}${p.slot ? " · " + esc(cap(p.slot)) : ""} · ${esc(cap(p.content_type || p.angle || ""))}</div>`}
+        ${p.rejected ? `<div class="meta">${esc(dayLabel(whereDay(p)))} · ${esc(REJECTED_BY[p.rejected.by]?.[0] || "Turned down")}</div>` : compact ? "" : `<div class="meta">${esc(dayLabel(whereDay(p)))}${p.slot ? " · " + esc(cap(p.slot)) : ""} · ${esc(cap(p.content_type || p.angle || ""))}</div>`}
         ${nums && !compact ? `<div class="nums"><span><b>${num(nums.reach)}</b> reach</span><span><b>${num(nums.saved)}</b> saves</span><span><b>${num(nums.shares)}</b> shares</span></div>` : ""}
       </div></button>`;
   }
@@ -2994,6 +3003,9 @@
     const opt = (k, x, l) => `<option value="${esc(x)}" ${ui[k] === x ? "selected" : ""}>${esc(l)}</option>`;
     v.show(`
       <div class="page-head"><div><h1>Every <em>post</em></h1><p class="muted">${all.length} post${all.length === 1 ? "" : "s"}. Click one to see its slides or Reel, caption and numbers.</p></div></div>
+      ${(files.rejected || []).length ? `<section class="card" id="rejected"><div class="card-head"><h2>Rejected Reels</h2><span class="muted small">never posted by themselves</span></div>
+        <p class="muted small" style="margin:0 0 16px">The bot finished these but a check or Instagram turned them down. Watch one, read why, and publish it by hand if you still want it.</p>
+        <div class="post-grid compact" id="rejected-grid">${files.rejected.map((p) => postCard(p, files, null)).join("")}</div></section>` : ""}
       <div class="filters">
         <select id="f-format" aria-label="Format">${[["", "All formats"], ["carousel", "Carousels"], ["reel", "Reels"], ["image", "Photos"]].map(([k, l]) => opt("format", k, l)).join("")}</select>
         <select id="f-type" aria-label="Content type">${opt("type", "", "All content types")}${types.map((t) => opt("type", t, t)).join("")}</select>
@@ -3005,6 +3017,7 @@
       <div class="post-grid" id="grid"></div><div id="grid-end"></div>`);
     let live = state.cache["/api/live"]?.data || null, list = [], drawn = 0;
     const STEP = 24, grid = $("#grid");
+    if ($("#rejected-grid")) wirePostCards($("#rejected-grid"), files.rejected, files);
     const numsOf = (p) => { const m = metricsFor(p, files, live); return m.measured || m.live; };
     const more = () => {
       if (drawn >= list.length) return;
@@ -3070,7 +3083,7 @@
     openModal(`${at0 >= 0 && list.length > 1 ? `<div class="row post-nav"><button class="btn btn-ghost btn-sm" data-to="prev" ${prev ? "" : "disabled"}>Newer</button><button class="btn btn-ghost btn-sm" data-to="next" ${next ? "" : "disabled"}>Older</button><span class="muted small">${at0 + 1} of ${list.length}</span></div>` : ""}<div class="detail">
       <div class="viewer">
         <div class="frame-wrap"><div class="frame ${isReel ? "reel" : ""}" id="frame">${imgs[0] ? `<img src="${esc(imgs[0])}" alt="Slide 1">` : '<span class="muted">No preview</span>'}</div>
-          ${isReel ? `<button class="reel-play-btn" id="play" aria-label="Play the Reel (loads the video from GitHub, kept 30 days)" title="Play the Reel">▶</button>` : ""}
+          ${isReel && (!p.rejected || p.rejected.video) ? `<button class="reel-play-btn" id="play" aria-label="Play the Reel (loads the video from GitHub, kept 30 days)" title="Play the Reel">▶</button>` : ""}
           ${!isReel && imgs.length > 1 ? `<button class="nav-arrow prev" data-step="-1" aria-label="Previous slide">‹</button><button class="nav-arrow next" data-step="1" aria-label="Next slide">›</button><span class="slide-count" id="slide-count">1 / ${imgs.length}</span>` : ""}</div>
         ${!isReel && imgs.length > 1 ? `<div class="strip">${imgs.map((u, i) => `<button data-i="${i}" class="${i ? "" : "on"}" aria-label="Slide ${i + 1}"><img src="${esc(u)}" alt=""></button>`).join("")}</div>` : ""}
         ${isReel ? `<div class="reel-status muted small" id="reel-status"></div>` : ""}
@@ -3078,13 +3091,16 @@
       <div>
         <h2 id="modal-title">${esc(p.topic)}</h2>
         <div class="tags" style="margin-bottom:12px">
-          ${p.draft ? '<span class="badge warn">Draft, not published</span>' : '<span class="badge good">Published</span>'}
+          ${p.rejected ? '<span class="badge warn">Rejected, not published</span>' : p.draft ? '<span class="badge warn">Draft, not published</span>' : '<span class="badge good">Published</span>'}
           <span class="badge brand">${esc(cap(p.format || "carousel"))}</span>
           ${p.content_type ? `<span class="badge">${esc(p.content_type)}</span>` : ""}
           ${p.slot ? `<span class="badge">${esc(p.slot)}</span>` : ""}
           ${p.forced ? '<span class="badge warn">posted anyway</span>' : ""}
           ${p.trial ? '<span class="badge info">trial Reel</span>' : ""}
         </div>
+        ${p.rejected ? `<div class="callout warn" style="margin-bottom:12px"><strong>${esc(REJECTED_BY[p.rejected.by]?.[0] || "Turned down")}</strong><span>${esc(REJECTED_BY[p.rejected.by]?.[1] || "")}</span>
+          ${p.rejected.problems.length ? `<details style="margin-top:8px"><summary class="small">What was reported</summary><ul class="small" style="margin:6px 0 0;padding-left:18px;overflow-wrap:anywhere">${p.rejected.problems.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></details>` : ""}</div>
+          <p class="muted small" style="margin:0 0 12px">${p.rejected.video ? `Kept until ${esc(fmtDate(p.rejected.until, false))}.` : p.rejected.making ? "Its video is being made now. That usually takes 30 to 75 minutes." : p.rejected.failed ? `Its video could not be made: ${esc(p.rejected.failed)}` : "Its video has not been made yet."}</p>` : ""}
         <dl class="kv">
           <dt>When</dt><dd>${p.at ? esc(fmtDate(p.at)) + " " + tzLabel() : esc(dayLabel(whereDay(p)))}</dd>
           ${p.hook ? `<dt>Hook</dt><dd>${esc(p.hook)}</dd>` : ""}
@@ -3096,11 +3112,12 @@
         </dl>
         ${metricRows(m.measured, "Results at 3 days")}
         ${!m.measured ? metricRows(m.live, "Live numbers") : ""}
-        ${!m.measured && !m.live && !p.draft ? '<p class="muted small" style="margin-top:12px">Numbers appear here 3 days after posting, when the bot measures each post.</p>' : ""}
+        ${!m.measured && !m.live && !p.draft && !p.rejected ? '<p class="muted small" style="margin-top:12px">Numbers appear here 3 days after posting, when the bot measures each post.</p>' : ""}
         ${reasons}
         ${p.caption ? `<div class="row" style="margin:14px 0 8px;justify-content:space-between"><h3>Caption</h3><button class="btn btn-ghost btn-sm" id="copy-cap">Copy</button></div><div class="caption">${esc(p.caption)}</div>` : ""}
-        ${isReel ? `<div class="row" style="margin-top:16px"><button class="btn btn-ghost btn-sm" id="reel-download">Download Reel</button><span class="muted small">MP4, to post it on Instagram yourself${p.draft ? " (then press Mark as posted on the Overview)" : ""}</span></div>` : ""}
-        ${isReel && canPost() && p.folder && /^\d{4}-\d{2}-\d{2}_\d{6}$/.test(p.folder) && !p.reel_style ? `<div class="row" style="margin-top:16px"><button class="btn btn-ghost btn-sm" id="restyle">Remake in another style</button><span class="muted small">Same story and words, new look${p.reel_visual_style ? ` (this one: ${esc(styleName(p.reel_visual_style).replace(/ · Realistic$/, ""))})` : ""}</span></div>` : ""}
+        ${isReel && (!p.rejected || p.rejected.video) ? `<div class="row" style="margin-top:16px"><button class="btn btn-ghost btn-sm" id="reel-download">Download Reel</button><span class="muted small">MP4, to post it on Instagram yourself${p.draft ? " (then press Mark as posted on the Overview)" : ""}</span></div>` : ""}
+        ${p.rejected && canPost() ? `<div class="row" style="margin-top:16px">${p.rejected.video ? '<button class="btn" data-rej="publish">Publish this Reel</button>' : p.rejected.making ? "" : `<button class="btn" data-rej="video">${p.rejected.failed ? "Try the video again" : "Make the video"}</button>`}<button class="btn btn-ghost btn-sm" data-rej="remove">Remove from the list</button></div>` : ""}
+        ${isReel && !p.rejected && canPost() && p.folder && /^\d{4}-\d{2}-\d{2}_\d{6}$/.test(p.folder) && !p.reel_style ? `<div class="row" style="margin-top:16px"><button class="btn btn-ghost btn-sm" id="restyle">Remake in another style</button><span class="muted small">Same story and words, new look${p.reel_visual_style ? ` (this one: ${esc(styleName(p.reel_visual_style).replace(/ · Realistic$/, ""))})` : ""}</span></div>` : ""}
         ${onPublish ? `<div class="row" style="margin-top:16px"><button class="btn" id="approve">Approve and publish</button><span class="muted small">Check every slide${isReel ? " and the Reel" : ""} and the caption first.</span></div>` : ""}
       </div></div>`, (el) => {
       const ap = el.querySelector("#approve");
@@ -3113,6 +3130,7 @@
       };
       const dl = el.querySelector("#reel-download");
       if (dl) dl.onclick = () => downloadReel(p, dl);
+      el.querySelectorAll("[data-rej]").forEach((b) => { b.onclick = () => rejectedDo(p, b.dataset.rej); });
       const rs = el.querySelector("#restyle");
       if (rs) rs.onclick = () => restyleReel(p);
       let at = 0;
@@ -3153,6 +3171,27 @@
         el.querySelector("#frame").onclick = () => { if (!play.hidden && !play.disabled) playReel(p, el); };
       }
     });
+  }
+
+  // A rejected Reel (Harish, 2026-12-28): publish it by hand, make its video, or take it off the list.
+  async function rejectedDo(p, what) {
+    const ask = {
+      publish: { title: "Publish this rejected Reel?", ok: "Publish to Instagram", body: `<p><b>${esc(p.topic)}</b> will go to Instagram now, as an extra post.</p><div class="callout warn">${esc(REJECTED_BY[p.rejected.by]?.[1] || "")}</div>` },
+      remove: { title: "Remove this Reel?", ok: "Remove", danger: true, body: `<p><b>${esc(p.topic)}</b> leaves the list. Download it first if you may want it later.</p>` },
+    }[what];
+    if (ask && !(await confirmBox(ask))) return;
+    try {
+      const res = await api("/api/rejected", { method: "POST", body: { id: p.folder, do: what } });
+      closeModal();
+      bust();
+      if (what === "publish") {
+        toast("Publishing started. It takes a few minutes.");
+        location.hash = `#/runs?watch=publish&since=${encodeURIComponent(res.started_at)}${res.run?.id ? "&id=" + res.run.id : ""}`;
+        return;
+      }
+      toast(what === "remove" ? "Removed from the list." : "Making the video. It usually takes 30 to 75 minutes, then you can watch it here.", 6000);
+      refresh();
+    } catch (e) { oops(e, 8000); }
   }
 
   // "Remake in another style" (Harish, 2026-12-05): the same Reel, same words and story, made again

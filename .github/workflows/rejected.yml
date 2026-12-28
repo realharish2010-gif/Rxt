@@ -1,0 +1,69 @@
+name: Rejected Reel video
+run-name: "Rejected Reel video ${{ inputs.folder }}"
+# Makes the video of a Reel the bot turned down, so a person can watch it on the dashboard's Posts page and
+# decide (rejected.py; Harish, 2026-12-28). It uses no Claude and never posts anything. The run that turned
+# the Reel down starts it; "Make the video" on the dashboard does too.
+on:
+  workflow_dispatch:
+    inputs:
+      folder:
+        description: "The rejected Reel's posts/ folder"
+        type: string
+        required: true
+permissions:
+  contents: write
+  actions: write  # to start the render helpers (render-part.yml)
+concurrency:
+  group: rejected-${{ inputs.folder }}
+  cancel-in-progress: false
+jobs:
+  video:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+          persist-credentials: false  # as in calendar.yml: no push access while Claude-written scene code runs
+      - uses: actions/setup-python@v5
+        with:
+          python-version: |
+            3.13
+            3.12
+      - name: Install
+        run: |
+          pip install -q -r requirements.txt
+          playwright install --with-deps chromium
+          command -v ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
+          (cd reel3d && npm ci --no-audit --no-fund)
+      - name: Hand the render helpers' token to the render
+        run: python reel_guard.py hand-over
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Make the video
+        run: python rejected.py render "$FOLDER"
+        env:
+          FOLDER: ${{ inputs.folder }}
+          MUSIC_KEY: ${{ secrets.MUSIC_KEY }}
+          PYTHONUNBUFFERED: "1"
+      - name: Stop anything the render left running
+        if: always()
+        run: python reel_guard.py reap
+      - name: Keep the video
+        id: video
+        uses: actions/upload-artifact@v4
+        with:
+          name: reel-${{ github.run_id }}
+          path: posts/*/reel.mp4
+          if-no-files-found: error
+          retention-days: 30
+      - name: Show it on the dashboard
+        # also after a failed render, so the dashboard says why; never when the video could not be kept
+        if: always() && steps.video.outcome != 'failure'
+        run: |
+          git config user.name "carousel-bot"
+          git config user.email "carousel-bot@users.noreply.github.com"
+          git config --local http.https://github.com/.extraheader "AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          python rejected.py save
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

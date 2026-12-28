@@ -375,6 +375,9 @@ def generate():
             if last.get("spare") and not (last.get("blocked") or {}).get("refused"):
                 import reserve
                 reserve.put_back(last)
+            else:
+                import rejected
+                rejected.keep_draft(last)  # a finished Reel stays watchable (Harish, 2026-12-28)
             if last.get("queued"):
                 import queued
                 if (last.get("blocked") or {}).get("refused"):  # the same file would only be refused again
@@ -453,8 +456,9 @@ def generate():
     HISTORY.write_text(json.dumps(history, indent=2))
 
     # keep only the newest post folders (about a week at 3 a day) so the repo stays small
+    import rejected
     import reserve
-    keep = reserve.folders()  # spare Reels wait longer than a week
+    keep = reserve.folders() | rejected.folders()  # spare and rejected Reels wait longer than a week
     folders = sorted(d for d in POSTS.iterdir() if d.is_dir() and d.name not in keep)
     for old in folders[:-21]:
         shutil.rmtree(old)
@@ -716,13 +720,16 @@ def make_reel(history, chosen, why, slot, post_time, local, opportunity=None, sp
     except Exception as e:  # TTS, render or upload trouble must never cost the slot its post
         print(f"::warning::Reel failed ({e})")
         made = None
+    import rejected
     if not made:
+        rejected.keep(folder, chosen, local)  # one a check turned down can still be watched and published by hand
         shutil.rmtree(outdir, ignore_errors=True)
         if chosen.get("opportunity"):
             # a Reel picked on Trends never turns into some other post; the idea stays open to try again
             raise SystemExit(f"The Reel for opportunity {chosen['opportunity']['id']} could not be made: nothing posted")
         print("::warning::No Reel passed the checks")
         return False
+    rejected.forget(folder)
     data, info, quality = made
     if chosen.get("opportunity"):
         # the hand-picked idea is the Reel's opportunity, whatever the director wrote, so the intel

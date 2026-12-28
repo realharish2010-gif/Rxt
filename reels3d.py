@@ -1024,6 +1024,7 @@ def build(history, chosen, ask, outdir, remake=None, director=None, scene_name="
     director / scene_name / renderer: the Blender styles (reels_blender.build) swap these in;
     by default the web 3D Reel (scene.js, rendered in a browser)."""
     import claude_limit
+    import rejected
     outdir = pathlib.Path(outdir)
     director = director or direct
     renderer = renderer or (lambda out, late: render(out / "scene.js", out / "reel.mp4", blur=1 if late else None))
@@ -1074,6 +1075,7 @@ def build(history, chosen, ask, outdir, remake=None, director=None, scene_name="
         except Rejected as e:
             # Harish (2026-12-28): the second try must know why the first was turned down
             print(f"::warning::The Reel was turned down: {str(e)[:600]}".replace("\n", " "))
+            rejected.hold(outdir, scene_name, "text", [l[2:] for l in str(e).split("\n") if l.startswith("- ")])
             feedback = f"\n\nYOUR LAST VERSION WAS TURNED DOWN by the pipeline's check. Fix all of this first:\n{e}"
             continue
         if not meta:
@@ -1093,6 +1095,7 @@ def build(history, chosen, ask, outdir, remake=None, director=None, scene_name="
                     ok, problems, notes = True, [], []
             if not ok:
                 print("Compliance check blocked the Reel:", problems)
+                rejected.hold(outdir, scene_name, "rules", problems)
                 feedback = ("\n\nYOUR LAST VERSION WAS BLOCKED by the compliance check. Fix all of these and "
                             f"update {scene_name} and meta.json:\n" + "\n".join(f"- {p}" for p in problems))
                 continue
