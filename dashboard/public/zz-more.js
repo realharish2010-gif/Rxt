@@ -3,6 +3,7 @@ window.ZZ_MORE = function (S, T) {
   S.pt = function (fx, fy, ms) { return T.move(T.W.innerWidth * fx, T.W.innerHeight * fy, +ms || 300); };
   S.press = async function (fx, fy) { var x = T.W.innerWidth * fx, y = T.W.innerHeight * fy; await T.move(x, y, 200); T.ev("pointerdown", x, y, "mouse"); };
   // is every control really on top where it shows? scrolls through the page and asks the browser what is at each one's middle
+  S.hour = async function (v) { var r = T.$$(".sun input")[0]; r.value = v; r.dispatchEvent(new T.W.Event("input", { bubbles: true })); await T.wait(3500); };
   S.hit = async function () {
     var dim = function (e) { var o = 1; while (e && e !== T.D.body) { o *= +T.W.getComputedStyle(e).opacity; e = e.parentElement; } return o < 0.15; };
     var W = T.W, D = T.D, bad = [], n = 0, H = W.innerHeight, seen = new Set();
