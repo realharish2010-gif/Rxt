@@ -51,7 +51,7 @@
   (function flight() {
     var sec = $(".chapter--hero"), stage = $(".stage");
     if (!sec || !stage) return;
-    var w = 0, h = 0, tall = false, top0 = 0, span = 1, p = 0;
+    var w = 0, h = 0, tall = false, squat = false, top0 = 0, span = 1, p = 0;
     var mx = 0.5, my = 0.45, over = false;                  // the pointer over the scene, 0..1
     var hourNow = W.sky.hour(), hour = W.spring(hourNow, 26, 1), rolled = null;   // rolled: the hour you put the sun at
     var born = 0, wait = root.classList.contains("loader-on") ? 1.75 : 0.15;
@@ -220,10 +220,11 @@
     // where it flies while the day goes round: [scroll, x, y, size, yaw]
     var WIDE = [[0, 0.765, 0.235, 0.9, -24], [0.13, 0.86, 0.22, 0.7, -8], [0.3, 0.25, 0.2, 0.74, -52], [0.5, 0.75, 0.19, 0.8, -18], [0.72, 0.28, 0.19, 0.72, -50], [0.92, 0.7, 0.26, 0.86, -20], [1, 0.84, 0.12, 0.8, -6]];
     var TALL = [[0, 0.52, 0.552, 0.8, -26], [0.13, 0.6, 0.3, 0.72, -10], [0.3, 0.36, 0.42, 0.7, -48], [0.5, 0.64, 0.4, 0.74, -18], [0.72, 0.36, 0.42, 0.7, -48], [0.9, 0.58, 0.42, 0.86, -20], [1, 0.7, 0.2, 0.8, -8]];
+    var SHORT = [0, 0.5, 0.592, 0.6, -26];               // on a short phone it starts lower and smaller, clear of the words
     function fly(v) {
       var K = tall ? TALL : WIDE, i = 0;
       while (i < K.length - 2 && v > K[i + 1][0]) i++;
-      var a = K[i], b = K[i + 1], t = smooth((v - a[0]) / (b[0] - a[0]));
+      var a = !i && squat ? SHORT : K[i], b = K[i + 1], t = smooth((v - a[0]) / (b[0] - a[0]));
       return [1, 2, 3, 4].map(function (n) { return mix(a[n], b[n], t); });
     }
     var opened = false, coinsOut = 0, shipW = 1;
@@ -289,7 +290,7 @@
     // --- sizes
     function fit() {
       w = stage.clientWidth; h = stage.clientHeight;
-      var was = tall; tall = w <= h;
+      var was = tall; tall = w <= h; squat = tall && h < 740 && w < 600; stage.classList.toggle("short", squat);
       if (was !== tall) { have = {}; asked = {}; last.key = ""; warmed = false; lensLight = ""; }
       if (!words.length || was !== tall) buildWords();
       // the words are as tall as the line allows: the first one sets the size, the others stretch to match
@@ -297,10 +298,10 @@
       if (tall) size = Math.min(W0 / 1.9, h * 0.2); else { "AUTOPILOT".split("").forEach(function (ch) { sum += wide(ch, 80); }); size = Math.min(W0 / sum, h * 0.46); }
       stage.style.setProperty("--ws", size.toFixed(1) + "px");
       words.forEach(function (U) { U.fit(); });
-      wordTop = tall ? h * 0.165 : h * 0.29 + (h * 0.46 - size) * 0.35;
+      wordTop = tall ? (squat ? 101 : h * 0.165) : h * 0.29 + (h * 0.46 - size) * 0.35;
       stage.style.setProperty("--wt", wordTop.toFixed(0) + "px");
-      stage.style.setProperty("--ha", tall ? "9%" : "13.5%");
-      stage.style.setProperty("--hx", tall ? "9vw" : "5vw"); stage.style.setProperty("--hy", tall ? Math.round(h * 0.165 + words[0].size * 1.43) + "px" : Math.round(h * 0.135 + Math.min(104, Math.max(34, w * 0.054)) * 0.82) + "px");
+      stage.style.setProperty("--ha", tall ? (squat ? "61px" : "9%") : "13.5%");
+      stage.style.setProperty("--hx", tall ? "9vw" : "5vw"); stage.style.setProperty("--hy", tall ? Math.round(wordTop + words[0].size * (squat ? 1.36 : 1.43)) + "px" : Math.round(h * 0.135 + Math.min(104, Math.max(34, w * 0.054)) * 0.82) + "px");
       top0 = sec.getBoundingClientRect().top + window.scrollY; span = Math.max(1, sec.offsetHeight - h);
       var a = road(0), pts = [];
       for (var i = 0; i <= 24; i++) { a = road(i / 24); pts.push(a[0].toFixed(0) + " " + a[1].toFixed(0)); }

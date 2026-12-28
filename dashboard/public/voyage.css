@@ -148,7 +148,7 @@ body.landing .hero-actions .btn-ghost:hover { background: #fff6de; color: #0b2a1
 .dash small { font: 400 17px/1 var(--serif); font-style: italic; color: #bfd7c5; }
 .dash-slots b { position: relative; font-weight: 600; padding: 8px 13px; border-radius: 99px; color: #cfe0d2; transition: background-color 0.3s, color 0.3s; }
 .dash-slots b.now { background: var(--gild); color: #1a2a12; }
-.dash-clock b { font: 800 20px/1 var(--display); font-stretch: 100%; font-variant-numeric: tabular-nums; letter-spacing: 0; min-width: 5.2ch; }
+.dash-clock b { white-space: nowrap; font: 800 20px/1 var(--display); font-stretch: 100%; font-variant-numeric: tabular-nums; letter-spacing: 0; min-width: 5.2ch; }
 .scroll-cue { position: absolute; right: 0; top: 0; bottom: 0; }
 .dash .scroll-cue { position: static; color: #ffd667; }
 .scroll-cue i { position: relative; width: 22px; height: 34px; border-radius: 99px; border: 2px solid currentColor; }
@@ -190,6 +190,9 @@ body.landing .hero-actions .btn-ghost:hover { background: #fff6de; color: #0b2a1
   body.landing .hero-foot .hero-actions .btn { width: 100%; height: 52px; }
   .hero-foot .hero-actions { gap: 9px; }
   .hotspot-card { width: 210px; font-size: 13.5px; }
+  /* a short phone (or one with its address bar showing): everything keeps its place, a size smaller */
+  .stage.short { --dash: 52px; } .stage.short .badge { display: none; } .stage.short .h-above { font-size: 8.6vw; } .stage.short .h-script { font-size: 15vw; }
+  body.landing .stage.short .hero-actions .btn { height: 46px; } body.landing .stage.short .hero-actions .btn + .btn { height: 38px; font-size: 14px; } .stage.short .hero-actions { gap: 7px; } .stage.short .hero-foot { bottom: calc(var(--dash) + 10px); } .stage.short .lede { font-size: 3.7vw; line-height: 1.36; margin-bottom: 10px; }
 }
 @media (max-height: 640px) and (min-aspect-ratio: 1/1) { .hero-foot::before { content: ""; position: absolute; z-index: -1; inset: -46px -22% -60px; background: radial-gradient(closest-side, rgba(2, 44, 29, 0.72), rgba(2, 44, 29, 0.4) 55%, transparent); }
 .hero-foot .lede { display: none; } }
