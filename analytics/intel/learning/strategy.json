@@ -9,11 +9,11 @@
     {
      "option": "family and social money",
      "goal": "views",
-     "estimate": 1.54,
+     "estimate": 1.55,
      "n": 9,
      "confidence": "medium",
      "range80": [
-      1.06,
+      1.07,
       2.23
      ],
      "posts": [
@@ -62,7 +62,7 @@
      "confidence": "medium",
      "range80": [
       1.13,
-      1.46
+      1.47
      ],
      "posts": [
       "18124821218065305",
@@ -85,7 +85,7 @@
      "n": 7,
      "confidence": "medium",
      "range80": [
-      1.03,
+      1.04,
       1.32
      ],
      "posts": [
@@ -248,10 +248,10 @@
  },
  "formats": {
   "reel": {
-   "recent": 1.2,
+   "recent": 1.18,
    "before": 1.03,
-   "change": 1.17,
-   "direction": "improving"
+   "change": 1.15,
+   "direction": "steady"
   },
   "feed": {
    "direction": "not enough data",
@@ -311,5 +311,5 @@
   }
  ],
  "explore_share": 0.33,
- "updated": "2026-12-28T19:14:21+00:00"
+ "updated": "2026-12-28T23:09:12+00:00"
 }
