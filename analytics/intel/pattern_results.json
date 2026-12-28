@@ -1,21 +1,11 @@
 {
  "schema": 1,
- "uncannily-specific-moment-viewers-recognise": {
-  "reels": 2,
-  "estimate": 0.98,
+ "information-performed-by-characters": {
+  "reels": 4,
+  "estimate": 1.11,
   "range80": [
-   0.61,
-   1.57
-  ],
-  "confidence": "low",
-  "verdict": "still testing"
- },
- "open-on-an-unexplained-or-hidden-thing": {
-  "reels": 2,
-  "estimate": 1.22,
-  "range80": [
-   0.76,
-   1.96
+   0.75,
+   1.66
   ],
   "confidence": "low",
   "verdict": "still testing"
@@ -30,62 +20,12 @@
   "confidence": "low",
   "verdict": "still testing"
  },
- "information-performed-by-characters": {
-  "reels": 4,
-  "estimate": 1.11,
-  "range80": [
-   0.75,
-   1.66
-  ],
-  "confidence": "low",
-  "verdict": "still testing"
- },
- "secret-work-intercut-with-unaware-subject": {
-  "reels": 1,
-  "estimate": 1.28,
-  "range80": [
-   0.75,
-   2.17
-  ],
-  "confidence": "low",
-  "verdict": "still testing"
- },
- "two-ways-of-living-side-by-side": {
-  "reels": 1,
-  "estimate": 1.09,
-  "range80": [
-   0.64,
-   1.85
-  ],
-  "confidence": "low",
-  "verdict": "still testing"
- },
- "lead-viewer-to-judge-then-turn-it": {
-  "reels": 1,
-  "estimate": 1.44,
-  "range80": [
-   0.85,
-   2.45
-  ],
-  "confidence": "low",
-  "verdict": "still testing"
- },
- "open-with-a-bold-claim": {
+ "uncannily-specific-moment-viewers-recognise": {
   "reels": 2,
-  "estimate": 0.97,
+  "estimate": 0.98,
   "range80": [
    0.61,
    1.57
-  ],
-  "confidence": "low",
-  "verdict": "still testing"
- },
- "show-the-stages-from-raw-to-finished": {
-  "reels": 2,
-  "estimate": 1.26,
-  "range80": [
-   0.78,
-   2.03
   ],
   "confidence": "low",
   "verdict": "still testing"
@@ -100,5 +40,65 @@
   "confidence": "low",
   "verdict": "still testing"
  },
- "updated": "2026-12-28T14:08:31+00:00"
+ "lead-viewer-to-judge-then-turn-it": {
+  "reels": 1,
+  "estimate": 1.44,
+  "range80": [
+   0.85,
+   2.45
+  ],
+  "confidence": "low",
+  "verdict": "still testing"
+ },
+ "open-on-an-unexplained-or-hidden-thing": {
+  "reels": 2,
+  "estimate": 1.22,
+  "range80": [
+   0.76,
+   1.96
+  ],
+  "confidence": "low",
+  "verdict": "still testing"
+ },
+ "show-the-stages-from-raw-to-finished": {
+  "reels": 2,
+  "estimate": 1.26,
+  "range80": [
+   0.78,
+   2.03
+  ],
+  "confidence": "low",
+  "verdict": "still testing"
+ },
+ "two-ways-of-living-side-by-side": {
+  "reels": 1,
+  "estimate": 1.09,
+  "range80": [
+   0.64,
+   1.85
+  ],
+  "confidence": "low",
+  "verdict": "still testing"
+ },
+ "secret-work-intercut-with-unaware-subject": {
+  "reels": 1,
+  "estimate": 1.28,
+  "range80": [
+   0.75,
+   2.17
+  ],
+  "confidence": "low",
+  "verdict": "still testing"
+ },
+ "open-with-a-bold-claim": {
+  "reels": 2,
+  "estimate": 0.97,
+  "range80": [
+   0.61,
+   1.57
+  ],
+  "confidence": "low",
+  "verdict": "still testing"
+ },
+ "updated": "2026-12-28T15:09:22+00:00"
 }
