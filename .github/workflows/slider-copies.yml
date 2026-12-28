@@ -38,7 +38,7 @@ jobs:
             # the silent preview: starts on the cover's own frame and melts back into it, so it repeats without a jump
             if [ "$len" = all ]; then a="trim=start=$at"; b="trim=end=$at"; fade=0.25; off=$(ffprobe -v error -select_streams v -show_entries stream=duration -of csv=p=0 "$src" | awk -v t=$at '{print $1-t-0.25}')
             else a="trim=$at:$(awk "BEGIN{print $at+$len}")"; b="trim=$(awk "BEGIN{print $at-0.5}"):$at"; fade=0.5; off=$(awk "BEGIN{print $len-0.5}"); fi
-            ffmpeg -v error -y -i "$src" -filter_complex "[0:v]scale=720:1280:flags=lanczos,format=yuv420p,fps=30,split[p][q];[p]$a,setpts=PTS-STARTPTS,settb=1/30[a];[q]$b,setpts=PTS-STARTPTS,settb=1/30[b];[a][b]xfade=duration=$fade:offset=$off[v]" \
+            ffmpeg -v error -y -i "$src" -filter_complex "[0:v]scale=720:1280:flags=lanczos,format=yuv420p,fps=30,split[p][q];[p]$a,setpts=PTS-STARTPTS,settb=1/30[a];[q]$b,setpts=PTS-STARTPTS,settb=1/30[b];[a][b]xfade=duration=$fade:offset=$off,format=yuv420p[v]" \
               -map "[v]" -an -c:v libx264 -preset slow -profile:v high -crf 27 -maxrate 1600k -bufsize 3200k -g 120 -movflags +faststart -map_metadata -1 "$out/$name-loop.mp4" < /dev/null
             wait
             rm -rf "/tmp/$name"
