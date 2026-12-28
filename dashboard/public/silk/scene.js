@@ -166,7 +166,7 @@
     late.addEventListener("click", function (e) { if (held) { held = false; e.stopPropagation(); e.preventDefault(); } }, true);
     late.addEventListener("dragstart", function (e) { e.preventDefault(); });
     K.live(cv, function (b, t, dt) {
-      (hung || []).forEach(function (q) { if (typeof q.to === "number") ease(q.r, q.to, 160, dt); else K.spring(q.r, 0, 46, dt, .13); if (Math.abs(q.r[0] - q.w) > .02) { q.w = q.r[0]; q.c.style.setProperty("--lean", q.w.toFixed(2) + "deg"); } });
+      (hung || []).forEach(function (q) { if (typeof q.to === "number") ease(q.r, q.to, 160, dt); else K.spring(q.r, 0, 46, dt, .13); q.r[0] = clamp(q.r[0], -13, 13); if (Math.abs(q.r[0] - q.w) > .02) { q.w = q.r[0]; q.c.style.setProperty("--lean", q.w.toFixed(2) + "deg"); } });
       var g = b.g, r = cv.getBoundingClientRect(), C = T.pal(); (hung || []).forEach(function (q, i) {
         if (!q.k || !q.c.isConnected) return; var a = q.k.getBoundingClientRect(), z = q.c.getBoundingClientRect(), x0 = a.left - r.left + a.width / 2, y0 = a.top - r.top + a.height / 2, x1 = z.left - r.left + z.width / 2, y1 = z.top - r.top + 4; if (x1 < -80 || x1 > b.w + 80) return; K.spring(q.s, 0, 60, dt, .16); ease(q.h, q.on ? 1 : 0, 60, dt);
         for (var j = 0; j < 3; j++) { var o = (j - 1) * 2.4, w = Math.sin(t * .8 + i + j) * 2 + q.s[0] * (1 + j * .3); g.beginPath(); g.moveTo(x0, y0); g.bezierCurveTo(x0 + o, y0 + (y1 - y0) * .55 + w, x1 + o * 2, y0 + (y1 - y0) * .35 + w * 2, x1 + o * 3, y1); g.strokeStyle = q.h[0] > .5 || j === 1 ? C.rare : C.line2; g.globalAlpha = j === 1 ? .95 : .35 + .5 * q.h[0]; g.lineWidth = j === 1 ? 1.2 + q.h[0] : .9; g.stroke(); } g.globalAlpha = 1;

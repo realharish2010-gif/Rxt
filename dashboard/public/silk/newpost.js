@@ -80,7 +80,7 @@
     function say() {
       var f = form.format.value, s = form.slot.value, g = w.genre && w.genre.at() ? w.genre.value().b : "", st = w.style && w.style.at() ? w.style.value().b : "", stills = f === "carousel";
       var when = " for the " + (s === "next" ? "next open" : s) + " slot", t = f === "reel" ? "A " + (g ? g + " " : "") + "Reel" + when + (st ? ", in " + st : "") : stills ? "A carousel" + when : "Whatever the plan says" + when + (g || st ? ", and if it is a Reel, " + (g || "one") + (st ? " in " + st : "") : "");
-      ["genre", "style"].forEach(function (k) { if (w[k]) w[k].set.classList.toggle("is-shut", stills); }); Object.keys(w).forEach(function (k) { w[k].sync(); });
+      ["genre", "style"].forEach(function (k) { if (w[k]) { w[k].set.classList.toggle("is-shut", stills); w[k].set.inert = stills; } }); Object.keys(w).forEach(function (k) { w[k].sync(); });
       if (t === was) return; was = t; line._said = null; line.textContent = t; S.letters(line); if (small.matches) fit(); else S.two(line); line.classList.remove("is-set"); void line.offsetWidth; line.classList.add("is-set");
     }
     var place = function () { box.style.setProperty("--np-top", form.offsetTop + "px"); };   /* on a phone the line can run to four rows: the picture follows the rolls */
