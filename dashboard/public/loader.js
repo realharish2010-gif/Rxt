@@ -42,7 +42,7 @@
     var go = function () { setTimeout(function () { if (window.requestIdleCallback) requestIdleCallback(fn, { timeout: 1500 }); else fn(); }, ms); };
     if (document.readyState === "complete") go(); else window.addEventListener("load", go, { once: true });
   }
-  var LANDING = ["/silk/land.js?38", "/silk/moves.js?38", "/reels.js?38"];
+  var LANDING = ["/silk/land.js?39", "/silk/moves.js?39", "/reels.js?39"];
   window.rxtParts = {
     landing: function () {
       if (done.landing) return;
