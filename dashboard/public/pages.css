@@ -116,6 +116,12 @@ body.app .style-card h2 { font: 860 27px/0.95 var(--display); font-stretch: 76%;
 .timeline { gap: 0; } .timeline li { position: relative; grid-template-columns: 96px 1fr; padding: 0 0 26px 38px; border-left: 3px solid var(--gild); margin-left: 13px; font-size: 15px; } .timeline li:last-child { padding-bottom: 0; }
 .timeline li::before { content: ""; position: absolute; left: -15px; top: -3px; width: 27px; height: 27px; border-radius: 50%; background: radial-gradient(circle at 36% 30%, #fff, #ffe08a 45%, #e0a431); box-shadow: 0 0 22px rgba(255, 214, 100, 0.75), 0 0 0 4px var(--paper, var(--world)); } .timeline .when { font-size: 14px; }
 
+/* Analytics: a stack of coins for every post (isles.js) */
+.chart-svg.has-stacks circle.pt { fill: transparent !important; stroke: none; } .chart-svg .stk { transform-box: fill-box; transform-origin: 50% 100%; animation: stack-up 0.9s cubic-bezier(0.2, 1.5, 0.4, 1) backwards; animation-delay: calc(0.15s + var(--i) * 28ms); transition: transform 0.35s cubic-bezier(0.2, 1.8, 0.4, 1), filter 0.2s; }
+.stk path { fill: url(#ck-g); stroke: #6b430a; stroke-width: 0.7; } .stk ellipse { fill: #ffd76e; stroke: #fff0bd; stroke-width: 0.8; } .stk .in { fill: #f0b83c; stroke: #a8701a; } .stk.down path { fill: url(#ck-s); stroke: #3e4c45; } .stk.down ellipse { fill: #dbe5dd; stroke: #fff; } .stk.down .in { fill: #b7c5bb; stroke: #6f8177; }
+.stk.on { transform: scaleY(1.05) scaleX(1.12); filter: brightness(1.12) drop-shadow(0 0 10px rgba(255, 214, 100, 0.6)); } @keyframes stack-up { from { transform: scaleY(0); } }
+.chart-svg.has-stacks .grid-line.one { stroke: var(--gild); stroke-width: 2; stroke-dasharray: 2 7; stroke-linecap: round; }
+
 /* ---------------------------------------------------------------- Trends: storyboards pinned to the wall, star cards for the patterns */
 .opp-grid { gap: 40px 34px; padding-top: 14px; grid-template-columns: repeat(auto-fill, minmax(min(330px, 100%), 1fr)); }
 .opp { position: relative; padding: 36px 26px 26px; gap: 12px; border: 0; border-radius: 4px; box-shadow: 0 26px 28px -20px rgba(0, 0, 0, 0.75); transform: rotate(-0.8deg); transition: transform 0.45s cubic-bezier(0.2, 1.5, 0.4, 1); }

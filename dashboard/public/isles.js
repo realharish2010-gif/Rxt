@@ -3,6 +3,7 @@
      - every page is an island: its own colour, sky and hills, and the little place the airship is visiting
      - Overview is the flight itself: the light it is in India now, the airship at this hour of the day, and today's
        posts hanging at their slots
+     - on Analytics every post is a stack of coins, as tall as it did against the typical post
      - "2 of 3" gets lamps, tabs show their island when you point at them, the closing card gets its hills
    It runs before app-story.js and app-vault.js, which put the hands, the tape and the seal into the same scene. */
 (function () {
@@ -180,6 +181,34 @@
     F.sig = sig; F.drops.innerHTML = html; F.seat();
     if (window.rxtThumbs) window.rxtThumbs(F.drops);                      // small copies of the covers, made by app.js
   }
+
+  // ------------------------------------------------------------ Analytics: every post is a stack of coins
+  // intel.js draws one dot per post; the dots stay (they carry the words and the click), and a stack grows up to each.
+  function stacks() {
+    var svg = page.querySelector("#ai-dots .chart-svg"); if (!svg || svg.querySelector(".stk")) return;
+    var pts = Array.prototype.slice.call(svg.querySelectorAll("circle.pt")), lines = svg.querySelectorAll(".grid-line"); if (!pts.length || !lines.length) return;
+    var num = function (n, a) { return +n.getAttribute(a); }, xs = pts.map(function (p) { return num(p, "cx"); }), base = num(lines[0], "y1") + 4, gap = 60;
+    xs.slice().sort(function (a, b) { return a - b; }).forEach(function (x, i, l) { if (i && x - l[i - 1] > 3) gap = Math.min(gap, x - l[i - 1]); });
+    var r = clamp(gap * 0.46, 6, 17), ry = r * 0.36, th = Math.max(3.4, r * 0.34), g = document.createElementNS(NS, "g"), out = "";
+    g.setAttribute("class", "stks");
+    pts.map(function (p, i) { return i; }).sort(function (a, b) { return num(pts[b], "cy") - num(pts[a], "cy"); }).reverse().forEach(function (i) {   // tall ones stand behind
+      var x = clamp(xs[i], 46 + r, num(lines[0], "x2") - r), y = num(pts[i], "cy"), n = Math.max(1, Math.round((base - y) / th)), c = "";
+      for (var k = 0; k <= n; k++) {
+        var cy = base - k * th, dx = Math.sin(i * 7.3 + k * 2.1) * r * 0.05;
+        c += '<path d="M' + (x - r + dx).toFixed(1) + " " + (cy - th).toFixed(1) + "v" + th.toFixed(1) + "a" + r.toFixed(1) + " " + ry.toFixed(1) + " 0 0 0 " + (2 * r).toFixed(1) + " 0v-" + th.toFixed(1) + 'z"/>';
+        if (k === n) c += '<ellipse cx="' + (x + dx).toFixed(1) + '" cy="' + (cy - th).toFixed(1) + '" rx="' + r.toFixed(1) + '" ry="' + ry.toFixed(1) + '"/><ellipse class="in" cx="' + (x + dx).toFixed(1) + '" cy="' + (cy - th).toFixed(1) + '" rx="' + (r * 0.7).toFixed(1) + '" ry="' + (ry * 0.7).toFixed(1) + '"/>';
+      }
+      out += '<g class="stk ' + (pts[i].classList.contains("up") ? "up" : "down") + '" style="--i:' + i + '" data-i="' + i + '">' + c + "</g>";
+    });
+    g.innerHTML = '<defs><linearGradient id="ck-g"><stop offset="0" stop-color="#8a5a10"/><stop offset=".3" stop-color="#ffdf82"/><stop offset=".62" stop-color="#dc9d2a"/><stop offset="1" stop-color="#7d4d0c"/></linearGradient><linearGradient id="ck-s"><stop offset="0" stop-color="#55655c"/><stop offset=".3" stop-color="#dfe8e1"/><stop offset=".62" stop-color="#98a89e"/><stop offset="1" stop-color="#4b5a52"/></linearGradient></defs>' + out;
+    svg.insertBefore(g, pts[0]); svg.classList.add("has-stacks");
+    pts.forEach(function (p, i) {
+      var s = g.querySelector('[data-i="' + i + '"]');
+      p.setAttribute("cx", clamp(xs[i], 46 + r, num(lines[0], "x2") - r)); p.setAttribute("cy", num(p, "cy") - th / 2); p.setAttribute("r", Math.max(r, 11));
+      p.addEventListener("pointerenter", function () { s.classList.add("on"); }); p.addEventListener("pointerleave", function () { s.classList.remove("on"); });
+    });
+  }
+  new MutationObserver(function (l) { if (routeNow() === "analytics" && l.some(function (m) { return m.addedNodes.length && !(m.target.closest && m.target.closest("svg")); })) stacks(); }).observe(page, { childList: true, subtree: true });
 
   // ------------------------------------------------------------ small things
   // "2 of 3" as lamps: little capsules, the done ones lit

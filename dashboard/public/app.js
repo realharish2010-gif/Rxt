@@ -653,7 +653,6 @@
       if (opened || page.classList.contains("below")) document.dispatchEvent(new Event("rxt:page"));   // and again for the parts a page fills in after its first picture
       if (!soft) page.focus({ preventScroll: true });
       if (!intelReady) setTimeout(() => loadIntel().catch(() => {}), 2500);   // the other pages' code, once this one is up
-      window.rxtParts?.desk3d();
       if (toCheck.size) check([...toCheck], old, seq);
       updateAlertCount();
     }, (e) => {
