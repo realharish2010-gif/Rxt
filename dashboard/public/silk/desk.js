@@ -260,7 +260,7 @@
   }
 
   /* ================================================================ 11. looking again after every redraw */
-  function dress() { if (!inApp()) return; [masthead, segs, dayLine, looms, strip, wires, threadForm, music, papers, stagger].forEach(safe); K.ready.then(function () { safe(headings); safe(figures); safe(rest); }); }
+  function dress() { if (!inApp()) return; [masthead, segs, dayLine, looms, strip, wires, threadForm, music, papers, stagger].forEach(safe); if (window.RXTToys) window.RXTToys.dress(route, page); K.ready.then(function () { safe(headings); safe(figures); safe(rest); }); }
   var late = 0; new MutationObserver(function (l) { if (late || !l.some(function (r) { return [].some.call(r.addedNodes, function (n) { return n.nodeType === 1 && n.getAttribute("aria-hidden") !== "true"; }); })) return; late = setTimeout(function () { late = 0; dress(); }, 50); }).observe(page, { childList: true, subtree: true });
   doc.addEventListener("rxt:page", function () { var n = named(location.hash); if (n !== route) setRoute(n); else if (body.getAttribute("data-route") !== n) setRoute(n); dress(); safe(arrive); scrolled(); });
   var was = false; function open() { var is = inApp(); if (is === was) return; was = is; if (is) { W = window.innerWidth; H = window.innerHeight; setRoute(named(location.hash)); ground(); time(); if (inkA) inkA(); if (inkB) inkB(); welcome(); dress(); } else body.removeAttribute("data-route"); }
