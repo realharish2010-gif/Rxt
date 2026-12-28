@@ -79,6 +79,8 @@
       ["genre", "style"].forEach(function (k) { if (w[k]) w[k].set.classList.toggle("is-shut", stills); }); Object.keys(w).forEach(function (k) { w[k].sync(); });
       if (t === was) return; was = t; line._said = null; line.textContent = t; S.letters(line); if (!small.matches) S.two(line); line.classList.remove("is-set"); void line.offsetWidth; line.classList.add("is-set");
     }
+    var place = function () { box.style.setProperty("--np-top", form.offsetTop + "px"); };   /* on a phone the line can run to four rows: the picture follows the rolls */
+    if ("ResizeObserver" in window) { var ro = new ResizeObserver(place); ro.observe(line); if (head) ro.observe(head); } place();
     form.addEventListener("change", say); if (limit) limit.addEventListener("change", function () { form.dispatchEvent(new Event("change")); }); say();
     go.addEventListener("pointerdown", function () { if (!go.disabled) { F.tick(1.4); F.buzz(12); F.pluck(98, .8); } });
     small.addEventListener("change", function () { if (form.isConnected) Object.keys(w).forEach(function (k) { w[k].draw(); }); });

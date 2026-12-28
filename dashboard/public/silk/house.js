@@ -121,7 +121,7 @@
         var b = at() || bs[0], m = $("#modal"), up = m && !m.hidden; if (up) box = true; if (want && (want === b || t > wait || box && !up)) want = null; var g = want || b;
         if (first) { first = false; x[0] = beads[id] ? beads[id][0] : g.offsetLeft; w[0] = beads[id] ? beads[id][1] : g.offsetWidth; }
         if (!(held && held.go)) { ease(x, g.offsetLeft, 210, still() ? 1 : dt); ease(w, g.offsetWidth, 210, still() ? 1 : dt); if (was && was !== g) { tick(1.2); buzz(8); } was = g; }
-        beads[id] = [x[0], w[0]]; bead.style.transform = "translate3d(" + x[0].toFixed(1) + "px,0,0)"; bead.style.width = w[0].toFixed(1) + "px"; bead.style.setProperty("--bx", (40 - x[0] * .12).toFixed(1) + "%"); return !!held || Math.abs(x[1]) > .5 || Math.abs(x[0] - g.offsetLeft) > .4 || !!want;
+        beads[id] = [x[0], w[0]]; bead.style.transform = "translate3d(" + x[0].toFixed(1) + "px,0,0)"; bead.style.width = w[0].toFixed(1) + "px"; bead.style.setProperty("--by", (g.offsetTop + g.offsetHeight) + "px"); bead.style.setProperty("--bx", (40 - x[0] * .12).toFixed(1) + "%"); return !!held || Math.abs(x[1]) > .5 || Math.abs(x[0] - g.offsetLeft) > .4 || !!want;
       }, seg);
     });
   }
