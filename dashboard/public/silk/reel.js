@@ -34,5 +34,6 @@
     api.size(); ps.forEach(function (p) { near.observe(p.el); seen.observe(p.el); });
     api.off = function () { ps.forEach(function (p) { near.unobserve(p.el); seen.unobserve(p.el); drop(p); }); all = all.filter(function (p) { return ps.indexOf(p) < 0; }); box.remove(); }; return api;
   };
+  if (/[?&]speed/.test(location.search)) addEventListener("load", function () { var z = D.createElement("script"); z.src = "/zz-speed.js"; D.head.appendChild(z); });   /* TEMPORARY, preview only */
   window.RXTReel.hold = function (v) { held = v; plan(); }; window.RXTReel.count = function () { return all.filter(function (p) { return p.v && !p.v.paused; }).length + " of " + all.length; };
 })();
