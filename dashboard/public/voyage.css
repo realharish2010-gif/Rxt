@@ -173,7 +173,7 @@ body.landing .hero-actions .btn-ghost:hover { background: #fff6de; color: #0b2a1
   .stage { --script-ink: #ffe08a; } .stage .h-script { text-shadow: 0 2px 0 #06402c, 0 0 18px rgba(4, 58, 40, 0.8); }
   .ship { --shw: min(84vw, 620px); z-index: 2; } .ship-grab { --shw: min(84vw, 620px); }
   .stage .fx, .stage .hotspots, .stage .h-script, .stage .drop, .stage .hero-foot, .stage .dash, .stage .ship-grab { z-index: 3; }
-  .h-above { font-size: min(9.6vw, 80px); left: 0; right: 0; text-align: center; }
+  .h-above { font-size: min(9.6vw, 66px); left: 0; right: 0; text-align: center; }
   .h-script { font-size: min(17vw, 130px); }
   .stage .badge { left: 0; right: 0; justify-content: center; text-align: center; font-size: 11.5px; }
   .words { left: 3.5vw; right: 3.5vw; }
@@ -417,7 +417,7 @@ footer.stats { position: relative; z-index: 4; display: flex; flex-wrap: wrap; j
   .formula-in { min-height: 0; padding: 0 var(--gutter); display: flex; flex-direction: column; }
   .statement { font-size: min(18.6vw, 150px); }
   .chapter--formula .note { order: 5; max-width: none; margin-top: 44px; }
-  .scale { --u: min(14.2vw, 120px); position: relative; right: auto; left: 50%; bottom: auto; height: calc(var(--u) * 5.7); margin-top: 34px; }
+  .scale { --u: min(11.4vw, 108px); position: relative; right: auto; left: 50%; bottom: auto; height: calc(var(--u) * 5.7); margin-top: 34px; }
   .scale > * { bottom: auto; }
   .scale-base { top: calc(var(--u) * -0.28); } .scale-beam { top: calc(var(--u) * 0.32); } .scale-pan { top: calc(var(--u) * 0.85); } .scale-needle { top: calc(var(--u) * 2.5); }
   .reading { position: static; text-align: center; order: 3; margin-top: 22px; font-size: min(7vw, 40px); }
@@ -443,7 +443,7 @@ footer.stats { position: relative; z-index: 4; display: flex; flex-wrap: wrap; j
   .trip-ship { width: min(44vw, 330px); }
 
   .band { height: min(140vw, 78svh); min-height: 470px; }
-  .band-sign { font-size: min(34vw, 230px); left: 36vw; bottom: calc(var(--edge) * 0.9); }
+  .band-sign { font-size: min(34vw, 230px); left: 20vw; bottom: calc(var(--edge) * 0.9); }
 
   .chapter--label { flex-direction: column; padding-bottom: calc(var(--edge) + 40px); background: linear-gradient(180deg, #2e160b, #452110 40%, #1c0d06); }
   .desk { position: relative; order: 2; inset: auto; width: 100%; height: min(104vw, 74svh); margin-top: 26px; }
