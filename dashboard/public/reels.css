@@ -185,3 +185,4 @@
 
 @media (prefers-reduced-motion: reduce) { .is-waiting .is-now .reel-frame::before { animation: none; } }
 @media print { .reels { display: none; } }
+@media (max-width: 380px) { .reels .reel-does { gap: 8px 10px; } .reels .reel-link { font-size: 20px; } }
