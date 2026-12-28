@@ -17,7 +17,7 @@
 
   /* ------------------------------------------------------------ the light: one lamp, every slab */
   part(function () {
-    var slabs = $$(".slab", top).filter(function (s) { return $(".torch", s); }).map(function (s) { return { el: s, lamp: $(".torch", s), inn: $(".torch-in", s), w: 0, h: 0, d: 0, lit: false }; });
+    var slabs = $$(".slab", top).filter(function (s) { return $(".torch", s); }).map(function (s) { return { el: s, torch: $(".torch", s), inn: $(".torch-in", s), w: 0, h: 0, d: 0, lit: false }; });
     var L = { x: [0, 0], y: [0, 0], s: [1, 0], hold: false };
     sizes.push(function () { slabs.forEach(function (s) { s.w = s.el.offsetWidth; s.h = s.el.offsetHeight; s.d = s.torch.offsetWidth; s.inn.style.setProperty("--sw", s.w + "px"); s.inn.style.setProperty("--sh", s.h + "px"); }); if (!L.x[0]) { L.x[0] = W * .74; L.y[0] = H * .5; } });
     jobs.push(function (t, dt) {
