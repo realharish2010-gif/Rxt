@@ -398,5 +398,9 @@ body.app .calls { margin: 0; padding-left: 0; list-style: none; } body.app .card
 /* the save bar follows you only once something has changed, as it did before */
 form:not(.dirty) .form-bar { position: relative; bottom: auto; }
 .line-cv ~ .keys, .day ~ .keys, .track ~ .keys { margin-top: 34px; }
+/* the fuse and the reading thread answer a hand: pull the spark, pull the bead */
+.fuse { touch-action: pan-y; cursor: grab; } .fuse:active, .doc-cv:active { cursor: grabbing; }
+#doc > .doc-rail { position: absolute; left: 0; top: 0; bottom: 0; width: min(13vw, 220px); max-width: none; margin: 0; } .doc-cv { position: sticky; top: 132px; display: block; width: 100% !important; height: min(100%, 68vh) !important; pointer-events: auto; cursor: grab; touch-action: none; }
+@media (max-width: 900px) { #doc > .doc-rail { position: sticky; z-index: 4; top: 60px; bottom: auto; width: auto; height: 66px; margin: 0 calc(var(--g) * -1) 18px; background: linear-gradient(var(--bg) 62%, transparent); } .doc-cv { display: block !important; position: static; height: 66px !important; touch-action: pan-y; } }
 /* the scooped corners are cut to each piece's own size (--sc) */
 .badge, .chip, .seg, #xpost button, .switch-ui, .choice > span, .form-bar::after, .fn-grid .fn::after, .keys .fn, body.app .modal-box, .toast, body.app .find-list a, .q-drop, .q-chip, .music-chip, .look-pick, .cursor-ring.is-post, body.app .tabbar::before, .tab-ink, .more-box, .ov-pair .fn-grid .fn::after { --scoop: radial-gradient(circle var(--sc, 14px) at 0 0, #0000 97%, #000) 0 0 / 51% 51% no-repeat, radial-gradient(circle var(--sc, 14px) at 100% 0, #0000 97%, #000) 100% 0 / 51% 51% no-repeat, radial-gradient(circle var(--sc, 14px) at 0 100%, #0000 97%, #000) 0 100% / 51% 51% no-repeat, radial-gradient(circle var(--sc, 14px) at 100% 100%, #0000 97%, #000) 100% 100% / 51% 51% no-repeat; }

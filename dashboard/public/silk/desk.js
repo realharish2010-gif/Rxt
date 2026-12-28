@@ -218,8 +218,14 @@
   }
   /* 8i. alerts: a fuse for the days a key has left; reports: a thread that closes as you read */
   function papers() {
-    $$(".token-row", page).forEach(function (r) { if ($(".fuse", r)) return; var b = $(".badge", r), m = b && /(\d+) day/.exec(b.textContent), c = make("canvas", "fuse"); r.appendChild(c); T.fuse(c, m ? clamp(+m[1] / 120, .02, 1) : b && /Expired/.test(b.textContent) ? .02 : 1); });
-    var d = $("#doc", page); if (d && !$(".doc-cv", d) && d.children.length > 2) { var c = make("canvas", "doc-cv"); d.appendChild(c); T.read(c, function () { var r = d.getBoundingClientRect(); return clamp((H * .62 - r.top) / Math.max(1, r.height), 0, 1); }); }
+    $$(".token-row", page).forEach(function (r) { if ($(".fuse", r)) return; var b = $(".badge", r), m = b && /(\d+) day/.exec(b.textContent), c = make("canvas", "fuse"); r.appendChild(c); T.fuse(c, m ? clamp(+m[1] / 120, .02, 1) : b && /Expired/.test(b.textContent) ? .02 : 1, function (k, u) { if (k === "strike") { pluck(82, .9); buzz([7, 30, 4]); } else if (k === "run") { tick(.5 + u * .5); buzz(3); } else { pluck(110 + 90 * u, .5); buzz(5); } }); });
+    var d = $("#doc", page); if (d && !$(".doc-cv", d) && d.children.length > 2) {
+      var c = make("canvas", "doc-cv"), rail = make("div", "doc-rail"), was = -1; rail.appendChild(c); d.insertBefore(rail, d.firstChild);
+      T.read(c, function () { var r = d.getBoundingClientRect(); return clamp((H * .62 - r.top) / Math.max(1, r.height), 0, 1); }, function (u) {
+        var r = d.getBoundingClientRect(), n = 0; window.scrollTo({ top: window.scrollY + r.top + u * r.height - H * .62, behavior: "instant" });
+        $$("h1, h2, h3", d).forEach(function (e) { if (e.offsetTop <= u * r.height) n++; }); if (n !== was) { if (was >= 0) { tick(.9); buzz(5); } was = n; }   /* a click at every heading you pass */
+      });
+    }
   }
   /* 8j. bars and columns grow in turn */
   function stagger() { $$(".bars", page).forEach(function (b) { $$(".bar-fill", b).forEach(function (e, i) { e.style.setProperty("--i", i); }); }); $$(".chart-svg", page).forEach(function (s) { $$(".col", s).forEach(function (e, i) { e.style.setProperty("--i", Math.min(i, 40)); }); }); }

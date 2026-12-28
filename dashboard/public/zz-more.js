@@ -55,10 +55,26 @@ window.ZZ_TOUCH = function (S, T) {
   async function see(e, off) { if (typeof e === "string") e = $(e); if (!e) return null; e.scrollIntoView({ block: "center", behavior: "instant" }); await wait(off || 700); return e; }
   function ok(n, v, more) { T.log((v ? "ok   " : "FAIL ") + n + (more ? "  " + more : "")); }
   async function pull(e, fx, fy, dx, dy, ms, hold) { var b = e.getBoundingClientRect(), x = b.left + b.width * fx, y = b.top + b.height * fy, el = D.elementFromPoint(x, y) || e, n = Math.max(3, Math.round((ms || 300) / 16)), out; ev("pointerdown", x, y, "touch", el); for (var i = 1; i <= n; i++) { ev("pointermove", x + dx * i / n, y + dy * i / n, "touch", el, true); await raf(); } if (hold) out = await hold(); ev("pointerup", x + dx, y + dy, "touch", el); return { el: el.className || el.tagName, out: out }; }
+  var mute = false, ev0 = ev, buzzes = 0; ev = function () { if (!mute) return ev0.apply(null, arguments); };
+  try { Object.defineProperty(W.navigator, "vibrate", { configurable: true, value: function () { buzzes++; return true; } }); } catch (e) {}
+  function shot(c) { var k = D.createElement("canvas"), g; k.width = 160; k.height = 60; g = k.getContext("2d", { willReadFrequently: true }); g.drawImage(c, 0, 0, 160, 60); return g.getImageData(0, 0, 160, 60).data; }
+  function gap(a, b) { var n = 0; for (var i = 0; i < a.length; i++) n += Math.abs(a[i] - b[i]); return n / a.length; }
+  async function proof(name, sel, act, quiet) {
+    var c = await see(sel, 1500), idle = 0, a, i; if (!c) { ok(name, false, "not on the page"); return; }
+    mute = true; buzzes = 0; for (i = 0; i < 3; i++) { a = shot(c); await act(c, true); idle = Math.max(idle, gap(a, shot(c))); } var still = buzzes;
+    mute = false; buzzes = 0; a = shot(c); await act(c, false); var real = gap(a, shot(c));
+    ok(name, real > idle * 1.5 && (quiet || (buzzes > 0 && still === 0)), "moved " + real.toFixed(2) + " touched, " + idle.toFixed(2) + " untouched; buzzed " + buzzes + " touched, " + still + " untouched");
+  }
+  async function held(name, sel, fx, fy, dx, dy, stays) {
+    var c = await see(sel, 1500); if (!c || !c.clientWidth) { ok(name, false, "not on the page"); return; } if (!c.at) { ok(name, false, "does not say where it is"); return; }
+    var go = function () { return pull(c, fx, fy, c.clientWidth * dx, c.clientHeight * dy, 500, async function () { await wait(500); return c.at(); }); };
+    var a = c.at(); mute = true; var m = (await go()).out; mute = false; var r = (await go()).out; await wait(3200); var z = c.at();
+    ok(name, Math.abs(r - a) > .15 && Math.abs(m - a) < .03 && (stays || Math.abs(z - a) < .05), "stood at " + a.toFixed(2) + ", muted " + m.toFixed(2) + ", held at " + r.toFixed(2) + ", after " + z.toFixed(2));
+  }
   S.play = { };
+  S.dry = async function (what) { for (var k of (what || "").split("+")) { mute = true; T.log("muted, should fail:"); try { await P[k](); } catch (e) { T.log("FAIL " + k + " " + e.message); } mute = false; } };
   S.touch = async function (what) { for (var k of (what || "").split("+")) { if (!P[k]) { T.log("no " + k); continue; } try { await P[k](); } catch (e) { T.log("FAIL " + k + " " + e.message); } } };
   var P = {
-    slot: async function () { var c = await see(".line-cv", 1200), t = $(".line-t"), a = t ? t.textContent : "", sw = ""; var r = await pull(c, .06, .5, c.clientWidth * .5, 0, 500, async function () { await wait(200); return (t ? t.textContent : "") + " / " + ($(".line-say") || {}).textContent; }); await wait(2600); ok("slot time slider", !t || r.out.split(" /")[0] !== a, a + " > " + r.out + " > " + (t ? t.textContent : "") + " on " + r.el); },
     budget: async function () { var c = await see(".dose-rig canvas", 1400), i = $("#budget-range"), a = +i.value, u = (a - i.min) / (i.max - i.min); var r = await pull(c, .04 + u * .92, .5, c.clientWidth * .28, 0, 600), b = +i.value, ask = !$("#budget-ask").hidden; await wait(700); var line = $(".dose-line").textContent.trim(); $("#budget-undo").click(); await wait(900); ok("budget slider", b !== a && ask && +i.value === a, a + " > " + b + ", " + line + ", save " + (ask ? "shown" : "hidden") + ", undo > " + i.value); },
     figure: async function () { var v = await see(".tile .value.has-fig", 1800), said = v.dataset.said; var r = await pull(v, .3, .5, 0, -90, 260, async function () { return v.classList.contains("is-held") + " " + $(".fx", v).textContent; }); await wait(200); var mid = $(".fx", v).textContent; await wait(3200); ok("figures spin back", !v.classList.contains("is-held") && /^true/.test(r.out), said + " > " + r.out + " > " + mid + " > " + $(".fx", v).textContent); },
     days: async function () { var g = await see(".fn-grid", 1600), f = $$(".fn.none, .fn.off, .fn.miss, .fn.next", g)[0]; $$(".is-struck", g).forEach(function (e) { e.classList.remove("is-struck"); }); var b = f.getBoundingClientRect(); ev("pointerdown", b.left + b.width / 2, b.top + b.height / 2, "touch", f); ev("pointerup", b.left + b.width / 2, b.top + b.height / 2, "touch", f); await wait(300); var n1 = $$(".is-struck", g).length; await wait(900); ok("wave over 14 days", $$(".is-struck", g).length > 20 && n1 < $$(".is-struck", g).length, n1 + " after .3 s, " + $$(".is-struck", g).length + " after 1.2 s"); var p = $("button.fn", g); p.click(); await wait(900); var m = $("#modal"); ok("a day opens its post", m && !m.hidden, m ? m.textContent.trim().slice(0, 40) : ""); var x = $(".modal-close, #modal [aria-label=Close]"); if (x) x.click(); await wait(500); },
@@ -66,12 +82,6 @@ window.ZZ_TOUCH = function (S, T) {
     seg: async function () { for (var id of ["mode", "reel-model", "reel-length", "ai-label"]) { var s = $("#" + id); if (!s) continue; await see(s, 500); var bs = $$("button", s), on = bs.findIndex(function (b) { return b.classList.contains("on"); }), bead = $(".seg-bead", s), t0 = bead.style.transform, to = on ? 0 : bs.length - 1, dx = bs[to].offsetLeft - bs[on].offsetLeft, b = bs[on].getBoundingClientRect(), q = s.getBoundingClientRect(); var r = await pull(s, (b.left + b.width / 2 - q.left) / q.width, .5, dx, 0, 350, async function () { return bead.style.transform; }); await wait(900); var m = $("#modal"), up = m && !m.hidden, now = $$("#" + id + " button").findIndex(function (b) { return b.classList.contains("on"); }); ok("switch " + id, r.out !== t0, t0 + " > " + r.out + (up ? ", asks first: " + m.textContent.trim().slice(0, 50) : ", now on " + now)); if (up) { var x = $(".modal-close, #modal [aria-label=Close]"); if (x) x.click(); await wait(500); } } },
     xpost: async function () { var s = await see("#xpost", 500), b = $$("button", s)[1], a = b.className; b.click(); await wait(900); ok("also post to", true, a + " > " + ($$("#xpost button")[1] || {}).className); },
     head: async function () { W.scrollTo(0, 0); await wait(900); var h = $(".w-band .cap-hit"); if (!h) { T.log("no phone pill here"); return; } var r = await pull(h, .5, .5, 40, 20, 200, async function () { return $(".w-band .cap").style.transform; }); await wait(900); var back = $(".w-band .cap").style.transform; h.dispatchEvent(new W.Event("x")); var b = h.getBoundingClientRect(); ev("pointerdown", b.left + b.width / 2, b.top + b.height / 2, "touch", h); ev("pointerup", b.left + b.width / 2, b.top + b.height / 2, "touch", h); await wait(1100); ok("the pill can be pulled and opened", /translate/.test(r.out) && !back && $(".w-band .cap").classList.contains("is-open"), r.out); },
-    hues: async function () {
-      var c = await see(".hues", 1600), d = function () { return c.toDataURL().length + "/" + c.width; }, a = d();
-      await pull(c, .08, .4, c.clientWidth * .8, 0, 700);
-      var b = d(); await wait(500);
-      ok("colour swatches sway", a !== b, a + " > " + b + " > " + d() + ", " + $$(".hues").length + " of " + $$(".style-card").length + " styles");
-    },
     sew: async function () {
       var g = await see("#ai-dots .chart-svg", 1500), t = $(".sew-say"), a = t ? t.textContent : "";
       if (!t) { ok("sewn chart", false, "no thread"); return; }
@@ -94,7 +104,6 @@ window.ZZ_TOUCH = function (S, T) {
         if ($("button.fmt.is-lit") || c.style.cursor === "pointer") hit = [x, y];
       }
       if (hit) { ev("pointerdown", r.left + hit[0], r.top + hit[1], "touch", c); ev("pointerup", r.left + hit[0], r.top + hit[1], "touch", c); c.click(); await wait(1200); }
-      ok("the tide moves", a !== b);
       ok("a float opens its pattern", !!hit && !!$('button.fmt[aria-expanded="true"]'), hit + " " + (($('button.fmt[aria-expanded="true"] b') || {}).textContent || "none open"));
     },
     rail: async function () {
@@ -112,20 +121,10 @@ window.ZZ_TOUCH = function (S, T) {
       ev("pointerdown", q.left + 20, q.top + 20, "touch", c); ev("pointerup", q.left + 20, q.top + 20, "touch", c); await wait(700);
       ok("a person's seals turn", c.style.rotate !== a, n + ": " + $$(".seal").filter(function (s) { return s.dataset.n === n && s.style.rotate; }).length + " turned of " + $$(".seal").length);
     },
-    strings: async function () {
-      var c = await see(".music-str", 900), a = c.toDataURL().length;
-      await pull(c, .5, .02, 6, c.clientHeight * .95, 260);
-      ok("tracks can be plucked", a !== c.toDataURL().length, $$(".music-str").length + " tracks");
-    },
     prompt: async function () {
       var p = await see(".genre-prompt", 600), h = p.clientHeight; p.click(); await wait(900);
       var b = p.clientHeight; p.click(); await wait(700);
       ok("a prompt unrolls", b > h || p.scrollHeight <= h + 2, h + " > " + b + " > " + p.clientHeight + " (full " + p.scrollHeight + ")");
-    },
-    wire: async function () {
-      var c = await see(".wire", 900), a = c.toDataURL().length, i = $$(".choice").filter(function (x) { return !$("input", x).checked; })[0];
-      i.click(); await wait(180); var b = c.toDataURL().length; await wait(900);
-      ok("the thread follows your choice", a !== b && $("input", i).checked, i.textContent.trim().slice(0, 30));
     },
     loom: async function () {
       var f = await see("button.q-free", 900);
@@ -145,8 +144,6 @@ window.ZZ_TOUCH = function (S, T) {
       var on = !!$(".lens.on"); te("touchend", 30); await wait(300);
       ok("hold a print for the loupe", on && !$(".lens.on"), on ? "came up and went" : "did not come");
     },
-    fuse: async function () { await see(".fuse", 900); ok("fuse burns", !!$(".fuse"), $$(".fuse").length + ""); },
-    readt: async function () { await see(".doc-cv", 900); ok("thread beside the report", !!$(".doc-cv")); },
     more: async function () {
       var b = $$(".tabbar button, .tabbar a").pop(); b.click(); await wait(800); var m = $(".more-box");
       ok("More sheet", !!m && m.offsetHeight > 100, m ? $$("a, button", m).length + " links" : "");
@@ -158,6 +155,25 @@ window.ZZ_TOUCH = function (S, T) {
       var g = c.getContext("2d"), G = g.createRadialGradient(80, 60, 8, 105, 105, 100); G.addColorStop(0, "#fff3c4"); G.addColorStop(.4, "#f0c050"); G.addColorStop(1, "#7a5208");
       g.fillStyle = G; g.beginPath(); g.arc(105, 105, 98, 0, 7); g.fill(); g.fillStyle = "#0b6e45"; g.fillRect(90, 50, 30, 110); g.fillRect(50, 90, 110, 30); b.classList.add("is-live"); await wait(1000);
       var r = b.getBoundingClientRect(); ok("emblem place", r.width === 0 || r.width === r.height, Math.round(r.width) + "x" + Math.round(r.height) + " at " + Math.round(r.left) + "," + Math.round(r.top));
+    },
+    // ---- each of these runs twice: once with the touches muted (the control), once for real. Only a difference the finger made counts.
+    slot: async function () { await held("slot time slider", ".line-cv", .1, .5, .55, 0); },
+    fuse: async function () { await held("the spark can be pulled", ".fuse", .3, .5, .5, 0); },
+    readt: async function () {
+      var c = await see(".doc-cv", 1200), flat = c && c.clientWidth > c.clientHeight, y0 = W.scrollY;
+      if (!c || !c.clientWidth) { ok("reading thread", false, "not on the page"); return; }
+      await held("reading thread", ".doc-cv", flat ? .15 : .5, flat ? .5 : .15, flat ? .6 : 0, flat ? 0 : .6, true);
+      ok("it turns the page", Math.abs(W.scrollY - y0) > 20, Math.round(y0) + " > " + Math.round(W.scrollY));
+    },
+    hues: async function () { await proof("colour swatches answer a finger", ".hues", function (c) { return pull(c, .08, .4, c.clientWidth * .8, 0, 600); }); },
+    strings: async function () { await proof("tracks can be plucked", ".music-str", function (c) { return pull(c, .5, .02, 6, c.clientHeight * .95, 260); }); },
+    water: async function () { await proof("the tide answers a finger", ".tide", function (c) { return pull(c, .2, .4, c.clientWidth * .5, 0, 400); }); },
+    wire: async function () {
+      await proof("the thread follows your choice", ".wire", async function (c, muted) {
+        var i = $$(".choice").filter(function (x) { return !$("input", x).checked; })[0];
+        if (!muted) i.click();
+        await wait(420);
+      }, true);
     },
     name: async function () { var f = await see(".app-foot .sign, .app-foot canvas", 700); ok("foot", !!f, f ? f.className : ""); },
   };

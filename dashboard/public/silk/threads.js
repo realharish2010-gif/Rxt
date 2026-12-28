@@ -33,7 +33,7 @@
   function day(cv, o) {
     var u = [0, 0], aim = null, rest = 0, hot = [0, 0]; o.say = o.say || function () {}; var A = o.from === undefined ? F0 : o.from, B = o.to || F1, X = function (v) { return (v - A) / (B - A); };
     var at = function (x) { var r = cv.getBoundingClientRect(); aim = clamp((x - r.left) / r.width, 0, 1); rest = performance.now() + 1700; cv.wake(); };
-    K.drag(cv, { start: function (x) { at(x); hot[1] = 6; }, move: function (a, b, x) { at(x); } }); cv.addEventListener("pointermove", function (e) { if (e.pointerType === "mouse") at(e.clientX); });
+    cv.at = function () { return u[0]; }; K.drag(cv, { start: function (x) { at(x); hot[1] = 6; }, move: function (a, b, x) { at(x); } }); cv.addEventListener("pointermove", function (e) { if (e.pointerType === "mouse") at(e.clientX); });
     K.live(cv, function (b, t, dt) {
       var g = b.g, w = b.w, sm = w < 640, foot = sm ? 58 : 78, H = b.h - foot, cy = H * .5, p = pal(), now = o.now(), idle = now === null ? .5 : clamp(X(now), 0, 1), to = aim !== null && performance.now() < rest ? aim : idle; if (to !== aim) aim = null; spring(u, to, 60, dt, .9); spring(hot, 0, 30, dt, .5); var x0 = u[0], m = A + x0 * (B - A), S = o.slots();
       function pinch(x) { for (var i = 0, a = 0; i < S.length; i++) if (!S[i].off) a += Math.exp(-Math.pow((x - (X(S[i].from) + X(S[i].to)) / 2) / ((X(S[i].to) - X(S[i].from)) * .475), 4)); return Math.min(1, a); }
@@ -103,12 +103,35 @@
   }
 
   /* a fuse: the days a key has left. Silk for what is left, burnt thread for what has gone, a spark where they meet */
-  function fuse(cv, left) {
-    var p = [1, 0]; K.live(cv, function (b, t, dt) { spring(p, left, 6, dt, 1); var g = b.g, w = b.w, h = b.h, C = pal(), a = clamp(p[0], .02, 1); function f(u, k) { return h / 2 + (k - .5) * h * .46 + Math.sin(u * 7 + t * .5) * 5 + Math.sin(u * 19 - t + k * 5) * 1.6; } open(g, w, 12, f, a, 1, t, { alpha: .5 }); cloth(g, w, f, 0, a, t, { folds: 1.9 }); if (left < .999) { var x = a * w, y = f(a, .5), r = h * (.34 + .06 * Math.sin(t * 9)), q = g.createRadialGradient(x, y, 0, x, y, r); q.addColorStop(0, "rgba(255,246,210,1)"); q.addColorStop(.25, "rgba(255,196,64,.85)"); q.addColorStop(1, "rgba(255,160,30,0)"); g.fillStyle = q; g.fillRect(x - r, y - r, r * 2, r * 2); g.strokeStyle = "#ffdf8a"; for (var i = 0; i < 7; i++) { var z = (t * 1.7 + i * .37) % 1, an = i * 2.4 + Math.floor(t * 1.7 + i * .37) * 1.3; g.globalAlpha = 1 - z; g.beginPath(); g.moveTo(x + Math.cos(an) * z * h * .5, y + Math.sin(an) * z * h * .4 + z * z * 12); g.lineTo(x + Math.cos(an) * (z + .12) * h * .5, y + Math.sin(an) * (z + .12) * h * .4 + z * z * 12); g.stroke(); } g.globalAlpha = 1; } });
+  function fuse(cv, left, on) {
+    var p = [1, 0], aim = null, S = [], last = 0; on = on || function () {}; cv.at = function () { return p[0]; };
+    function at(x) { var r = cv.getBoundingClientRect(); return clamp((x - r.left) / r.width, .02, 1); }
+    function spit(n, v) { for (var i = 0; i < n; i++) S.push({ u: p[0], a: Math.random() * TAU, v: v * (.35 + Math.random()), t: 0, l: .45 + Math.random() * .7 }); if (S.length > 110) S.splice(0, S.length - 110); cv.wake(); }
+    /* take hold of the spark and pull it along; let go and it burns home to the days that are really left */
+    K.drag(cv, { start: function (x) { aim = last = at(x); spit(26, 150); on("strike", aim); }, move: function (a, b, x) { aim = at(x); if (Math.abs(aim - last) > .035) { last = aim; spit(4, 90); on("run", aim); } }, end: function () { aim = null; spit(18, 120); on("home", left); } });
+    K.live(cv, function (b, t, dt) {
+      spring(p, aim === null ? left : aim, aim === null ? 7 : 150, dt, 1); var g = b.g, w = b.w, h = b.h, C = pal(), a = clamp(p[0], .02, 1), lit = left < .999 || aim !== null || p[0] < .995, go = Math.min(1, Math.abs(p[1]) * 2);
+      function f(u, k) { return h / 2 + (k - .5) * h * .46 + Math.sin(u * 7 + t * .5) * 5 + Math.sin(u * 19 - t + k * 5) * 1.6 + (aim === null ? 0 : (k - .5) * h * .22 * Math.exp(-Math.pow((u - a) * 11, 2))); }
+      open(g, w, 12, f, a, 1, t, { alpha: .5 }); cloth(g, w, f, 0, a, t, { folds: 1.9 }); if (!lit && !S.length) return;
+      var x = a * w, y = f(a, .5), r = h * (.34 + .06 * Math.sin(t * 9) + .2 * go), q = g.createRadialGradient(x, y, 0, x, y, r); q.addColorStop(0, "rgba(255,246,210,1)"); q.addColorStop(.25, "rgba(255,196,64,.85)"); q.addColorStop(1, "rgba(255,160,30,0)"); if (lit) { g.fillStyle = q; g.fillRect(x - r, y - r, r * 2, r * 2); } g.strokeStyle = "#ffdf8a"; g.lineWidth = 1.2;
+      if (lit) for (var i = 0; i < 7; i++) { var z = (t * 1.7 + i * .37) % 1, an = i * 2.4 + Math.floor(t * 1.7 + i * .37) * 1.3; g.globalAlpha = 1 - z; g.beginPath(); g.moveTo(x + Math.cos(an) * z * h * .5, y + Math.sin(an) * z * h * .4 + z * z * 12); g.lineTo(x + Math.cos(an) * (z + .12) * h * .5, y + Math.sin(an) * (z + .12) * h * .4 + z * z * 12); g.stroke(); }
+      if (aim === null && go > .12 && Math.random() < go * .8) spit(1, 80);
+      S = S.filter(function (s) { s.t += dt; if (s.t > s.l) return false; var e = s.t, X = s.u * w + Math.cos(s.a) * s.v * e, Y = f(s.u, .5) + Math.sin(s.a) * s.v * .6 * e + 130 * e * e; g.globalAlpha = 1 - e / s.l; g.beginPath(); g.moveTo(X, Y); g.lineTo(X + Math.cos(s.a) * s.v * .045, Y + (Math.sin(s.a) * s.v * .6 + 260 * e) * .045); g.stroke(); return true; }); g.globalAlpha = 1;
+    });
   }
 
   /* a page of a report: the thread at its side closes into silk as far as you have read */
-  function read(cv, how) { var p = [0, 0]; K.live(cv, function (b, t, dt) { spring(p, how(), 40, dt, .8); var g = b.g, w = b.w, h = b.h; g.save(); g.translate(w / 2, 0); g.rotate(Math.PI / 2); g.translate(0, -w / 2 + w / 2); function f(u, k) { var y = u * h; return -(k - .5) * w * (.46 + .22 * Math.sin(y * .006 + t * .3)) - Math.sin(y * .008 + t * .4) * w * .10; } open(g, h, 14, f, clamp(p[0], 0, 1), 1, t, { alpha: .7 }); cloth(g, h, f, 0, clamp(p[0], 0, 1), t, { folds: 1.7 }); sprite(g, "bead", clamp(p[0], .01, .99) * h, 0, 56, 28, 14, "rgba(243,190,60,.6)"); g.restore(); }); }
+  function read(cv, how, go) {
+    var p = [0, 0], aim = null; cv.at = function () { return p[0]; };
+    /* it stands on the left of the page, and lies along the top on a phone; pull its bead and you read on */
+    function to(x, y) { var r = cv.getBoundingClientRect(); aim = clamp(r.width > r.height ? (x - r.left) / r.width : (y - r.top) / r.height, 0, 1); if (go) go(aim); }
+    K.drag(cv, { start: to, move: function (a, b, x, y) { to(x, y); }, end: function () { aim = null; } });
+    K.live(cv, function (b, t, dt) {
+      spring(p, aim === null ? how() : aim, aim === null ? 40 : 190, dt, .8); var g = b.g, flat = b.w > b.h, w = flat ? b.h : b.w, h = flat ? b.w : b.h, z = clamp(p[0], 0, 1), pull = aim === null ? 1 : 1.35; g.save(); if (!flat) { g.translate(w / 2, 0); g.rotate(Math.PI / 2); } else g.translate(0, w / 2);
+      function f(u, k) { var y = u * h; return -(k - .5) * w * (.46 + .22 * Math.sin(y * .006 + t * .3)) * (1 + (pull - 1) * Math.exp(-Math.pow((u - z) * 9, 2))) - Math.sin(y * .008 + t * .4) * w * .10; }
+      open(g, h, 14, f, z, 1, t, { alpha: .7 }); cloth(g, h, f, 0, z, t, { folds: 1.7 }); sprite(g, "bead", clamp(z * h, 30, h - 30), 0, 56 * pull, 28 * pull, 14, "rgba(243,190,60,.6)"); g.restore();
+    });
+  }
 
   window.RXTThreads = { cable: cable, day: day, daySay: daySay, budget: budget, loom: loom, comb: comb, strings: strings, wire: wire, fuse: fuse, read: read, cloth: cloth, open: open, pal: pal, hm: hm };
 })();
