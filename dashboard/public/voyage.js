@@ -194,7 +194,7 @@
         row.forEach(function (c, i) {
           var v = clamp(lo + c.b.x * 44, 62, 125); c.w = wide(c.ch, v) * size; c.x = x; x += c.w;
           c.hop.step(dt);
-          var late = calm ? 1 : clamp(up * (1 + row.length * 0.09) - i * 0.09, -0.2, 1.25);   // they stand up one after another
+          var late = clamp(up * (1 + row.length * 0.09) - i * 0.09, -0.2, 1.25);   // they stand up one after another
           var side = (c.x + c.w / 2) / W0 - 0.5, off = tall ? 0 : Math.pow(Math.abs(side) * 2, 2.2) * size * (side < 0 ? -0.07 : -0.16);
           var y = ri * lead + off + (1 - late) * size * 1.15 - c.hop.x * size * 0.3 - c.b.x * size * 0.045 + (calm ? 0 : Math.sin(t * 0.9 + i * 0.7) * size * 0.006);
           var vv = Math.round(v * 2) / 2, wg = Math.round(clamp(820 + c.b.x * 80, 700, 900) / 5) * 5, key = vv + "," + wg;
