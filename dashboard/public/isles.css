@@ -191,7 +191,7 @@ html[data-desk="light"] .ph-flight[data-light="night"] .ph-stars { display: bloc
 .fl-drop small { display: block; margin: 4px -20px 0; font: 600 12.5px/1.2 var(--sans); text-shadow: 0 1px 2px #06281c, 0 0 10px rgba(2, 24, 16, 0.9); }
 body.app[data-route="overview"] .page-head { --ph-ink: #fff3d8; --ph-em: #ffd25e; --ph-soft: #fff6de; --ph-drop: #06382a; }
 body.app[data-route="overview"] .page-head h1 em { color: #ffe08a; text-shadow: 0 0.025em 0 #06382a, 0 0.04em 0.16em rgba(3, 40, 28, 0.55); }
-body.app[data-route="overview"] .page-head p.muted { text-shadow: 0 1px 2px rgba(3, 40, 28, 0.85), 0 0 14px rgba(3, 40, 28, 0.6); }
+body.app[data-route="overview"] .page-head p.muted { font-weight: 600; text-shadow: 0 1px 1px rgba(3, 40, 28, 0.95), 0 0 6px rgba(3, 40, 28, 0.75), 0 0 18px rgba(3, 40, 28, 0.7); }
 body.app[data-route="overview"] .page-head > .ph-world + div::before { display: none; }
 html[data-desk="light"] body.app[data-route="overview"] .page-head .ph-hello { color: #06402c; }
 body.app .page-head .ph-hello { position: relative; display: inline-flex; align-items: center; gap: 10px; margin: 0 0 14px; padding: 0; border-radius: 0; background: none; box-shadow: none; font: 400 clamp(36px, 3.4vw, 58px)/1 var(--script); color: var(--ph-em); transform: rotate(-3deg); }
@@ -236,7 +236,7 @@ body.app .tiles::before { content: ""; position: absolute; z-index: -1; left: 50
 html body.app #page .tiles { --chalk: #fff6e0; --text: #fff6e0; --text-2: #fff6e0; --good: #6fe0ab; --info: #bfe0ff; --bad: #ffa79b; --info-bg: rgba(191, 224, 255, 0.14); --gold-text: #ffd25e; --muted: rgba(255, 244, 214, 0.74); --edge: rgba(255, 236, 190, 0.2); color: #fff6e0; }
 body.app .tile, body.app[data-route="overview"] .tiles.ov-stats > .tile, body.app[data-route="analytics"] #an-body > .tiles:first-child > .tile { padding: 28px 26px 30px; border-right: 0; background: none; }
 body.app .tile + .tile { box-shadow: inset 2px 0 0 -0.5px rgba(255, 236, 190, 0.18); }
-body.app .tile:first-child { padding-left: 0; }
+html body.app #page .tiles > .tile:first-child { padding-left: 0; }
 html body.app .tile:hover, html body.app .tile.lit { background: radial-gradient(70% 90% at 40% 60%, rgba(255, 236, 190, 0.1), transparent); }
 body.app .tile .label { max-width: none; font: 400 italic 20px/1.1 var(--serif); letter-spacing: 0; text-transform: none; color: #ffdf8c; }
 body.app .tile .label::before { content: none; }
@@ -396,7 +396,7 @@ body.app .app-foot { max-width: none; margin: 0; padding: 90px 0 0; }
   body.app[data-route="overview"] .page-head { min-height: 640px; justify-content: flex-start; padding: 26px 0 300px; }
   .ph-flight .land { width: 1000px; margin-left: -470px; bottom: -40px; }
   .fl-drop small { margin: 3px -26px 0; font-size: 12px; }
-  body.app .tile:first-child { padding-left: 16px; } body.app .tile, body.app[data-route="overview"] .tiles.ov-stats > .tile { padding: 20px 16px 22px; }
+  body.app .tile, body.app[data-route="overview"] .tiles.ov-stats > .tile { padding: 20px 16px 22px; }
   body.app .day .slot { grid-template-columns: 84px minmax(0, 1fr); padding: 18px 16px 20px; min-height: 240px; border-radius: 36px; } body.app .day .slot .thumb { width: 84px; }
   .track-win { padding: 0 10px; } .track-now::before { width: 52px; height: 40px; margin-left: -26px; }
 }
