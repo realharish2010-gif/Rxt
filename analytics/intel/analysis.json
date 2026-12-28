@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "updated_at": "2026-12-28T06:58:28+00:00",
+ "updated_at": "2026-12-28T07:59:58+00:00",
  "counts": {
-  "reel": 36,
+  "reel": 37,
   "feed": 10
  },
  "posts": [
@@ -3763,6 +3763,87 @@
    "lift": {},
    "compare_at": null,
    "score": null
+  },
+  {
+   "media_id": "18471801973191883",
+   "posted_at": "2026-12-28T06:20:55+00:00",
+   "kind": "reel",
+   "format": "reel",
+   "source": "bot",
+   "permalink": "https://www.instagram.com/reel/Dhe2FjFMsox/",
+   "hook": "I don't like how I look in this photo",
+   "topic": "Not right now honey photo trend: Mummy and the shagun envelope",
+   "cta": "Mummy, please not right now",
+   "genre": "viral-trend",
+   "style": "adaptive-cinematic",
+   "slot": "evening",
+   "post_time": "19:00",
+   "duration_s": 6.0,
+   "length_band": "under 20 s",
+   "angle": "educational",
+   "trend_format": null,
+   "viral_trend": "not-right-now-honey-i-don-t-like-how-i-look-in-this-photo",
+   "viral_element": "visual",
+   "viral_kept": true,
+   "opening": null,
+   "test": null,
+   "idea_score": null,
+   "template": null,
+   "record": "full",
+   "hook_type": "relatable situation",
+   "structure": "skit or dialogue",
+   "cta_type": "share or tag a friend",
+   "topic_cluster": "family and social money",
+   "objective": "entertain",
+   "values": {
+    "1h": 249
+   },
+   "latest_checkpoint": "1h",
+   "latest": {
+    "views": 249,
+    "reach": 129,
+    "likes": 0,
+    "comments": 0,
+    "saved": 0,
+    "shares": 0,
+    "ig_reels_avg_watch_time": 6533,
+    "total_interactions": 0,
+    "ig_reels_video_view_total_time": 921290,
+    "reposts": 0,
+    "reels_skip_rate": 36.8
+   },
+   "latest_status": {
+    "views": "measured",
+    "reach": "measured",
+    "likes": "measured",
+    "comments": "measured",
+    "saved": "measured",
+    "shares": "measured",
+    "ig_reels_avg_watch_time": "measured",
+    "total_interactions": "measured",
+    "ig_reels_video_view_total_time": "measured",
+    "reposts": "measured",
+    "reels_skip_rate": "measured"
+   },
+   "derived": {
+    "engagement_rate": 0.0,
+    "saves_per_1k_reach": 0.0,
+    "shares_per_1k_reach": 0.0,
+    "watch_through": 1.089,
+    "hook_hold": 0.632,
+    "views_per_viewer": 1.93
+   },
+   "legacy": false,
+   "lift": {
+    "1h": {
+     "x": 1.59,
+     "baseline": 156.5,
+     "n": 14,
+     "log": 0.4620354595965586
+    }
+   },
+   "compare_at": null,
+   "score": null
   }
  ],
  "groups": {
@@ -4809,11 +4890,11 @@
     "18013703502061450"
    ],
    "best_watch_through": [
+    "18471801973191883",
     "18082481090744476",
     "18117185186281353",
     "18082291937765050",
-    "18123626627598390",
-    "17921816763470955"
+    "18123626627598390"
    ],
    "best_hook_hold": [
     "18117185186281353",
@@ -4867,7 +4948,7 @@
    "id": "retention",
    "name": "Viewers watching less of each Reel",
    "status": "ok",
-   "note": "median watch-through 37% (last 5) vs 39% (5 before); estimated"
+   "note": "median watch-through 38% (last 5) vs 39% (5 before); estimated"
   },
   {
    "id": "visits_to_follows",
@@ -5074,5 +5155,5 @@
    "audience demographics (under 100 followers)"
   ]
  },
- "updated": "2026-12-28T06:58:28+00:00"
+ "updated": "2026-12-28T07:59:58+00:00"
 }
