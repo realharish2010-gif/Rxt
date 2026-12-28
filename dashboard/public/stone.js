@@ -86,7 +86,7 @@
       pic(small ? "/stone/cap/s/p29.avif?1" : "/stone/cap-open.avif?1").then(function (m) { open = m; last = ""; }).catch(function () {});
     }
     sizes.push(function () { B = board(cv, Math.min(2, 1677 / Math.max(1, cv.offsetWidth))); last = ""; });
-    if (base.complete) setTimeout(load, 500); else base.addEventListener("load", function () { setTimeout(load, 300); });
+    if (!(navigator.connection && navigator.connection.saveData)) { if (base.complete) setTimeout(load, 500); else base.addEventListener("load", function () { setTimeout(load, 300); }); }   // on a data saver they wait for the first touch
     btn.addEventListener("click", function (e) { if (e.detail && btn.dataset.moved) return; load(); user = user ? 0 : 1; btn.setAttribute("aria-pressed", String(!!user)); cap.classList.add("was-used"); buzz(12); });
     drag(btn, {
       start: function (s) { load(); var r = cap.getBoundingClientRect(); s.side = ((s.x - r.left - r.width * .52) * AX.x + (s.y - r.top - r.height * .5) * AX.y) > 0 ? 1 : -1; s.w = r.width; held = s; btn.dataset.moved = ""; cap.classList.add("is-held"); a[1] = 0; },

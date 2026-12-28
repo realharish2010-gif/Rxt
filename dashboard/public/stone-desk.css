@@ -2,6 +2,7 @@
    compositions; the components themselves are in style.css and desk.css. What it moves is in stone-desk.js. */
 
 /* ================================================================ 1. the ground: near-black green, a slab at the head of every page */
+html:has(body.app), body.app { overflow-x: clip; }
 html:has(body.app) { background: #03130d; scrollbar-color: rgba(230, 203, 147, .4) transparent; }
 body.app {
   --world: #03130d; --s1: #06201690; --s2: #0a2a1f; --s3: #113a2b;
@@ -58,7 +59,7 @@ body.app .page-head > .ph-hands .ph-hand { background: linear-gradient(90deg, #8
 body.app .page-head > .ph-hands .ph-hand--r { background: linear-gradient(270deg, #8a6a33, #e6cb93 60%, #fff0c9); }
 body.app .page-head > .ph-hands .ph-hand::after { content: none; }
 html[data-desk="light"] body.app .page-head > .ph-hands .ph-hand { background: #7d5c17; opacity: .5; }
-body.app .page-head > .ph-marquee { transform: translateY(-50%); top: 40%; z-index: -2; width: 100vw; left: 50%; margin-left: -50vw; font: 300 clamp(190px, 25vw, 420px)/1 var(--display); letter-spacing: -.05em; text-transform: none; -webkit-text-stroke: 1px rgba(230, 203, 147, .16); -webkit-mask: none; mask: none; }
+body.app .page-head > .ph-marquee { overflow: clip; transform: translateY(-50%); top: 40%; z-index: -2; width: 100vw; left: 50%; margin-left: -50vw; font: 300 clamp(190px, 25vw, 420px)/1 var(--display); letter-spacing: -.05em; text-transform: none; -webkit-text-stroke: 1px rgba(230, 203, 147, .16); -webkit-mask: none; mask: none; }
 html[data-desk="light"] body.app .page-head > .ph-marquee { -webkit-text-stroke-color: rgba(125, 92, 23, .17); }
 .ph-seal text { font: 480 9.4px/1 var(--sans); letter-spacing: .4px; fill: var(--gold-text); }
 .ph-seal::before { border: 1px solid var(--edge-3); }
