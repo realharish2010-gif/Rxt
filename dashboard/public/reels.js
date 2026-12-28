@@ -98,15 +98,22 @@
     size();
   }
 
-  // Pictures come in when the shelf is near: the middle one first, then the ones beside it.
-  function dress(i) {
+  // Pictures come in only as the shelf gets near: first the one in the middle, then the covers beside it, and once the
+  // shelf is still, what the next swipe needs.
+  let near = 0;                                                          // 1: a screen away · 2: about to be seen
+  function stock(still) {
+    if (near) dress(now, true);
+    if (near > 1) (still && !thrifty() ? [1, -1, 2, -2] : [1, -1]).forEach((d) => dress(now + d, still && d * d === 1));
+  }
+  function dress(i, character) {
     const r = reels[mod(i, N)];
-    if (r.ready) return;
-    r.ready = true;
-    const im = r.pic.querySelector("img");
-    im.addEventListener("load", () => r.card.classList.add("has-pic"), { once: true });
-    r.pic.querySelector("source").srcset = r.at + ".avif"; im.src = r.at + ".webp";
-    if (r.pop) r.pop.src = r.at + "-pop.webp";
+    if (!r.ready) {
+      r.ready = true;
+      const im = r.pic.querySelector("img");
+      im.addEventListener("load", () => r.card.classList.add("has-pic"), { once: true });
+      r.pic.querySelector("source").srcset = r.at + ".avif"; im.src = r.at + ".webp";
+    }
+    if (character && r.pop && !r.pop.src) r.pop.src = r.at + "-pop.webp";
   }
 
   // ---------------------------------------------------------------- sizes
@@ -241,7 +248,7 @@
       if (on) r.dot.setAttribute("aria-current", "true"); else r.dot.removeAttribute("aria-current");
       r.dot.tabIndex = on ? 0 : -1;
     });
-    dress(now); dress(now + 1); dress(now - 1);
+    stock();
     if (hand && hand.live && navigator.vibrate) { try { navigator.vibrate(4); } catch (e) {} }
   }
 
@@ -262,7 +269,7 @@
     x = goal = mod(goal, N); v = 0;
     if (film.on && film.i !== now) stop();
     stepTo = film.on ? 0 : 1;
-    if (!thrifty()) { dress(now + 2); dress(now - 2); }
+    stock(true);
     if (speak) { speak = false; write(said, `Reel ${now + 1} of ${N}: ${reels[now].title}. ${reels[now].line}`); }
     stir();
     kick();
@@ -348,7 +355,7 @@
     }, { passive: true });
     rail.addEventListener("pointerleave", () => level());
 
-    new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) dress(now), dress(now + 1), dress(now - 1); }, { rootMargin: "120% 0px" }).observe(root);
+    [["120%", 1], ["40%", 2]].forEach(([far, n]) => new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting) && near < n) { near = n; stock(); } }, { rootMargin: far + " 0px" }).observe(root));
     new IntersectionObserver((es) => {
       inView = es[es.length - 1].isIntersecting;
       root.classList.toggle("in-view", inView);
