@@ -92,6 +92,8 @@ html[data-light="evening"] i[data-l="evening"], html[data-light="night"] i[data-
 /* the airship */
 .ship { left: 0; top: 0; width: var(--shw, 46vw); aspect-ratio: 1 / 0.76; opacity: 0; transition: opacity 0.4s; pointer-events: none; will-change: transform; }
 .ship.on { opacity: 1; }
+.stage[data-light="night"] .ship { filter: brightness(0.82) saturate(1.05); }
+.stage[data-light="evening"] .ship { filter: brightness(0.96) sepia(0.12); }
 .fx { inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .ship-grab { left: 0; top: 0; width: calc(var(--shw, 46vw) * 0.6); aspect-ratio: 1 / 0.52; margin: calc(var(--shw, 46vw) * -0.17) 0 0 calc(var(--shw, 46vw) * -0.3); border: 0; background: none; border-radius: 50%; cursor: pointer; }
 .ship-grab:focus-visible { outline: 3px solid #fff; }
