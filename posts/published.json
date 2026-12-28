@@ -575,5 +575,32 @@
     "forced": false,
     "run_id": "52159845132",
     "at": "2026-12-27T21:02:12+00:00"
+  },
+  {
+    "day": "2026-12-28",
+    "folder": "2026-12-28_052604",
+    "topic": "Not right now honey photo trend: Mummy and the shagun envelope",
+    "template": "reel",
+    "hook": "I don't like how I look in this photo",
+    "content_type": "worked example with numbers",
+    "angle": "educational",
+    "slot": "evening",
+    "post_time": "19:00",
+    "local_day": "2026-12-28",
+    "format": "reel",
+    "reel_length": "own",
+    "viral_trend": "not-right-now-honey-i-don-t-like-how-i-look-in-this-photo",
+    "viral_element": "visual",
+    "viral_kept": true,
+    "reel_genre": "viral-trend",
+    "reel_visual_style": "adaptive-cinematic",
+    "reel_style_by": "genre",
+    "reel_engine": "blender",
+    "reel_director": "claude",
+    "reel_format": "viral trend: tight crop with a complaint, then the full photo and the named reply",
+    "media_id": "18471801973191883",
+    "forced": true,
+    "run_id": "52230948190",
+    "at": "2026-12-28T06:21:02+00:00"
   }
 ]
