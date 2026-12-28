@@ -79,7 +79,7 @@
     var cap = new Capsule(count), wheels = null, line = $(".dose-line"), dial = $(".dose-dial"), world = $(".dose-world"), posts = $(".dose-posts"), scale = $(".dose-scale");
     var stops = Array.prototype.map.call(box.querySelectorAll(".dose-stop:not(:disabled)"), function (b) { return { el: b, bar: b.querySelector("i"), from: place(Number(b.dataset.from)), to: place(Number(b.dataset.to)) }; });
     var again = !o.intro && before, now = { value: Number(range.value), state: box.dataset.state || "", changed: false };
-    var pad = 24, dpr = 1, geo = null, raf = 0, last = 0, hold = null, waiting = null, tilt = [0, 0], tiltTo = [0, 0], moods = { spent: 0, tight: 1, room: 2 };
+    var pad = 24, dpr = 1, geo = null, raf = 0, last = 0, hold = null, held = false, waiting = null, tilt = [0, 0], tiltTo = [0, 0], moods = { spent: 0, tight: 1, room: 2 };
     var still = function () { return calm.matches; };
 
     cap.locked = !!o.locked;
@@ -345,13 +345,13 @@
     return {
       set: set,
       // waiting for the answer: the cap draws back, ready to strike
-      saving: function () { if (!still()) { cap.pop(0.62); wake(); } },
+      saving: function () { held = box.contains(document.activeElement); if (!still()) { cap.pop(0.62); wake(); } },
       // saved: it slams shut and the amount is pressed into it. Resolves once it has been seen.
       seal: function (value) {
         return new Promise(function (done) {
           var i = place(value);
           cap.word = "RXT " + value;
-          before = { value: value, focus: box.contains(document.activeElement) };
+          before = { value: value, focus: held };
           if (still()) { cap.gapTo = 0; cap.printTo = 1; now.changed = false; cap.settle(); frame(0); return setTimeout(done, 350); }
           cap.onImpact = function (hard) { if (!hard) return; cap.onImpact = null; cap.printTo = 1; now.changed = false; sound.seal(i); ringOut(); };
           setTimeout(function () { cap.shut(true); wake(); }, 170);

@@ -3,7 +3,7 @@
 // RXT's own posts; every number, date and name is made up. Changes last until you reload; nothing is sent.
 (function () {
   "use strict";
-  var Q = new URLSearchParams(location.search), LAT = Number(Q.get("lat") || window.__MOCK_LAT || 140);
+  var Q = new URLSearchParams(window.__Q || location.search), LAT = Number(Q.get("lat") || window.__MOCK_LAT || 140);
   var RAW = "https://raw.githubusercontent.com/realharish2010-gif/rxt/claude/rxt-dashboard-upgrade-83a879/";
   ["localStorage", "sessionStorage"].forEach(function (name) {
     try { window[name].getItem("x"); } catch (e) {

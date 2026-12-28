@@ -3,7 +3,7 @@
 //   ?play=fps           drag to and fro for 4 s, print frame times      ?play=check   press everything, list what misbehaves
 //   ?play=seal&t=120    drag, save, freeze t ms after the slam          ?play=idle    just scroll to it
 (function () {
-  var q = new URLSearchParams(location.search), play = q.get("play");
+  var q = new URLSearchParams(window.__Q || location.search), play = q.get("play");
   if (!play) return;
   var veil = document.createElement("style"); veil.textContent = ".page, .page * { visibility: hidden !important }"; document.head.appendChild(veil);   // keeps the test browser's text copy of the page short
   var $ = function (s) { return document.querySelector(s); }, wait = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
@@ -25,7 +25,7 @@
   window.addEventListener("load", async function () {
     await till(function () { return box() && $(".dose-post img.in"); }, 9000);
     await wait(500);
-    box().scrollIntoView({ block: "start", behavior: "instant" });
+    window.scrollTo({ top: box().getBoundingClientRect().top + scrollY - parseFloat(getComputedStyle(box()).scrollMarginTop), behavior: "instant" });
     veil.remove();
     await wait(play === "intro" ? 0 : 1700);
     var to = Number(q.get("to") || 105), t = Number(q.get("t") || 300);
@@ -76,7 +76,7 @@
       // sound
       var s = $(".dose-sound"); ok("sound starts off", s && s.getAttribute("aria-pressed") === "false"); s.click(); ok("sound switch", s.getAttribute("aria-pressed") === "true"); s.click();
       // save
-      posts.length = 0; $("#budget-save").click(); ok("Save can't be pressed twice", $("#budget-save").disabled); await till(function () { return posts.length; }, 2000); ok("saves once with the amount", posts.length === 1 && /claudebudget \{"usd":85\}/.test(posts[0]), posts.join(" | "));
+      posts.length = 0; $("#budget-save").focus(); $("#budget-save").click(); ok("Save can't be pressed twice", $("#budget-save").disabled); await till(function () { return posts.length; }, 2000); ok("saves once with the amount", posts.length === 1 && /claudebudget \{"usd":85\}/.test(posts[0]), posts.join(" | "));
       await wait(3200); r = $("#budget-range"); ok("redrawn with the saved amount", +r.value === 85 && $("#budget-ask").hidden && !box().hasAttribute("data-hold")); ok("settings row shows it", /\$85/.test($("#budget-go").parentNode.textContent)); ok("the capsule is on after the redraw", box().classList.contains("live")); ok("focus came back", document.activeElement === r, document.activeElement.tagName);
       ok("no sideways scroll", document.documentElement.scrollWidth <= innerWidth && document.body.scrollWidth <= innerWidth + 1, document.documentElement.scrollWidth + " of " + innerWidth);
       print((bad ? bad + " FAILED" : "all " + log.length + " passed") + " at " + innerWidth + "\n" + log.join("\n"));
