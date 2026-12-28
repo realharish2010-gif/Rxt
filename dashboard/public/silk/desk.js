@@ -43,7 +43,7 @@
   function alarm() { return route === "alerts" && !!$(".alert-card", page); }
   function mood() { var b = route === "overview" && $("#budget", page); if (!b) return ""; var r = b.getBoundingClientRect(); return r.top < H * .7 && r.bottom > H * .3 ? b.dataset.state : ""; }
   opts = { flow: flow, texts: {} }; HD.names.forEach(function (n) { opts.texts[n] = function (w) { return HD.lines(n, w, tall()); }; });
-  function ground() { if (!inApp() || !window.RXTWorld) return; if (window.rxtGround) { world = window.rxtGround; if (world.use) world.use(opts); } else world = window.rxtGround = window.RXTWorld($("#world"), opts); }
+  function ground() { if (!inApp() || !window.RXTWorld || document.documentElement.classList.contains("lite")) return; if (window.rxtGround) { world = window.rxtGround; if (world.use) world.use(opts); } else world = window.rxtGround = window.RXTWorld($("#world"), opts); }
   function rest() { calm = $$(".page-head p, .ph-hello", page).map(function (e) { var r = e.getBoundingClientRect(); return [r.left - 20, r.top + window.scrollY - 14, r.width + 40, r.height + 28]; }).slice(0, 3); }
   var ys = Y, yt = 0; job(function (t, dt) { var y = window.scrollY; V = lerp(V, (y - ys) / Math.max(.008, dt), 1 - Math.exp(-14 * dt)); ys = y; Y = y; return Math.abs(V) > 8; });
 

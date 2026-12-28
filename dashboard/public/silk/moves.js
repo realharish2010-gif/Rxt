@@ -18,11 +18,11 @@
   /* endless movement runs only in the section you are in */
   part(function () { [$("#open"), $(".say", top), $("#desk")].forEach(function (e) { if (e) new IntersectionObserver(function (es) { e.classList.toggle("is-here", es[0].isIntersecting); }).observe(e); }); });
 
-  /* ---- the opening lets go: its two written lines slide off opposite ways along the silk */
-  part(function () { var box = $("#open"), was = -1; jobs.push(function () { var p = Math.round(clamp(G.Y / G.H, 0, 1.1) * 400) / 400; if (p === was) return; was = p; box.style.setProperty("--off", p); }); });
+  /* ---- the opening lets go: its two written lines slide off opposite ways along the silk (on a phone the browser does it: moves.css) */
+  if (!G.lite) part(function () { var box = $("#open"), was = -1; jobs.push(function () { var p = Math.round(clamp(G.Y / G.H, 0, 1.1) * 400) / 400; if (p === was) return; was = p; box.style.setProperty("--off", p); }); });
 
   /* ---- MEASURED. is cut by hand: hollow letters fill with engraved line behind a burin */
-  part(function () {
+  if (!G.lite) part(function () {
     var h = $(".say .ln-2", top); if (!h) return; var tip = make("burin"), ls = [], from = 0, at = -1, sp = []; for (var i = 0; i < 9; i++) { var s = make("burin-chip"); s.style.setProperty("--a", (i * 40 + 12) + "deg"); s.style.setProperty("--n", i); tip.appendChild(s); }
     K.ready.then(function () { ls = $$(".fx-l > i", h); ls.forEach(function (l) { l.classList.add("uncut"); }); h.appendChild(tip); });
     once(h, function () { from = performance.now() + 250; }, .5);
@@ -33,7 +33,7 @@
   part(function () {
     var h = $("#routine-title"), dial = $("#dial"), last = 0, idle = 0; if (!h || !dial) return; K.ready.then(function () { $$(".fx-l", h).forEach(function (l, n) { $$("i", l).forEach(function (c, i) { c.style.setProperty("--n", i + n * 6); c.classList.add("gear"); }); }); });
     once(h, function () { h.classList.add("is-geared"); }, .4);
-    jobs.push(function (t) { if (!h._fx || !seen(h)) return; var a = G.ground.dial || 0, d = Math.abs(a - last); last = a; if (d > .05) idle = t; var on = t - idle < 260; h._fx.lock = on; if (on) h._fx.forEach(function (l, i) { l.go((((-a / 180 + i * .5) % 1) + 1) % 1, 78); l.by = 1; }); });
+    if (!G.lite) jobs.push(function (t) { if (!h._fx || !seen(h)) return; var a = G.ground.dial || 0, d = Math.abs(a - last); last = a; if (d > .05) idle = t; var on = t - idle < 260; h._fx.lock = on; if (on) h._fx.forEach(function (l, i) { l.go((((-a / 180 + i * .5) % 1) + 1) % 1, 78); l.by = 1; }); });
   });
 
   /* ---- house rules: stamped letters, and a certificate fresh off the press */
@@ -44,7 +44,7 @@
 
   /* ---- the last words pull out of a thread */
   part(function () {
-    var h = $("#cta-title"), s = [0, 0], on = false, ls; if (!h) return; K.ready.then(function () { if (!h._fx) return; ls = h._fx; ls.lock = true; });
+    var h = $("#cta-title"), s = [0, 0], on = false, ls; if (!h) return; if (G.lite) { once(h, function () { h.classList.add("is-out"); }, .35); return; } K.ready.then(function () { if (!h._fx) return; ls = h._fx; ls.lock = true; });
     once(h, function () { on = true; }, .35);
     jobs.push(function (t, dt) { if (!ls || s[0] > .999 && Math.abs(s[1]) < .01) { if (ls && ls.lock && on) ls.lock = false; return; } if (!seen(h)) return; if (on) K.spring(s, 1, 60, dt, .78); h.style.setProperty("--pull", clamp(s[0], .02, 1.2).toFixed(4)); });
   });
@@ -56,7 +56,13 @@
 
   /* ---- five coins from inside the pill. They keep to the edges of the page, turn with your scrolling, get out of the way of your
      hand, and at the end fly together into the coin */
-  part(function () {
+  if (G.lite) part(function () {
+    /* on a phone three of them lie at the edge of the page, clear of the words, and spin when you tap them */
+    var box = make("motes"), page = $(".page"), at = [["#reels", 0, 1, 46], ["#routine", -30, 0, 40], ["#label", -26, 1, 50]], cs = at.map(function (a) { var e = make("mote", "<b><i></i></b>"); e.style.setProperty("--z", a[3] + "px"); box.appendChild(e); e.addEventListener("click", function () { F.buzz(8); F.tick(1); e.classList.add("is-hit"); e.animate({ transform: ["none", "translate3d(0,-64px,0) rotate(" + (a[2] ? -26 : 26) + "deg)", "none"] }, { duration: 620, easing: "cubic-bezier(.3, 0, .4, 1)" }).onfinish = function () { e.classList.remove("is-hit"); }; }); return e; });
+    page.insertBefore(box, $("#world").nextSibling); var see = new IntersectionObserver(function (es) { es.forEach(function (x) { x.target.classList.toggle("is-seen", x.isIntersecting); }); }); cs.forEach(function (e) { see.observe(e); });
+    sizes.push(function () { cs.forEach(function (e, i) { var a = at[i], q = $(a[0], top); e.style.top = Math.round(q.getBoundingClientRect().top + window.scrollY + a[1]) + "px"; e.style.left = a[2] ? G.W - a[3] * .56 + "px" : -a[3] * .44 + "px"; }); });
+  });
+  else part(function () {
     var N = G.W < 861 ? 3 : 5, POOL = [[.030, .24], [.968, .34], [.052, .82], [.945, .80], [.500, .070], [.690, .955], [.300, .960], [.985, .58], [.014, .54]], SIZE = [58, 40, 70, 32, 48], coin = $("#coin"), box = make("motes"), all = [], home = 0, blast = 0, wasOpen = false;
     $(".page").insertBefore(box, $("#world").nextSibling);
     for (var i = 0; i < N; i++) { var e = make("mote", "<i></i>"); box.appendChild(e); all.push({ el: e, pic: e.firstChild, x: [0, 0], y: [0, 0], s: [0, 0], a: i * 7, va: 0, d: .55 + .13 * i, size: SIZE[i], out: false, f: -1 }); }

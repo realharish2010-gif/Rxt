@@ -33,3 +33,18 @@
 /* loose coins and a loose thread: over the silk, under the words */
 .motes, .stray { position: fixed; z-index: 0; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; overflow: hidden; } .motes { overflow: clip; } body:not(.landing) :is(.motes, .stray) { display: none; }
 .mote { position: absolute; left: 0; top: 0; width: 96px; height: 96px; overflow: hidden; will-change: transform; } .mote i { position: absolute; inset: 0; background: url(/silk/coins.webp?10) 0 0 / 3000% 100% no-repeat; } .mote::before { content: ""; position: absolute; inset: 16% 4% -6%; border-radius: 50%; background: radial-gradient(closest-side, rgba(0, 10, 5, .55), transparent); }
+
+/* ---- on a phone: the same movements, each run by the browser itself (transforms and fading only) */
+html.lite :is(.o-pre, .o-post, .o-foot, .hand-stage h2 .hand, .hand-stage h2 .fx) { translate: none !important; rotate: none !important; } html.lite .o-foot { opacity: 1 !important; }
+.motes > .mote b, .motes > .mote b i { display: block; }
+html.lite .motes { position: absolute; inset: 0; height: auto; overflow: clip; } html.lite .mote { width: var(--z); height: var(--z); will-change: auto; pointer-events: auto; } html.lite .mote::before { inset: 20% 6% -8%; } html.lite .mote b { position: absolute; inset: 0; overflow: hidden; } html.lite .mote b i { position: absolute; left: 0; top: 0; right: auto; bottom: auto; width: 3000%; height: 100%; background: url(/silk/coins.webp?10) 0 0 / 100% 100% no-repeat; }
+@media (prefers-reduced-motion: no-preference) {
+  html.lite .mote b i { animation: spin-coin 9s steps(30) infinite paused; } html.lite .mote.is-seen b i { animation-play-state: running; } html.lite .mote.is-hit b i { animation-duration: .5s; } @keyframes spin-coin { to { transform: translate3d(-100%, 0, 0); } }
+  html.lite.moves #cta-title .fx-l { transform: scaleX(.02); } html.lite.moves #cta-title.is-out .fx-l { transform: none; transition: transform .9s cubic-bezier(.2, 1.25, .3, 1); }
+  html.lite.moves .gear { transition-duration: .5s, .1s; } html.lite .press-ready #desk .rx-paper { clip-path: none; opacity: 0; translate: 0 40px; } html.lite .press-ready #desk.is-printed .rx-paper { opacity: 1; translate: none; clip-path: none; transition: opacity .5s, translate .9s var(--out); } html.lite .loupe-view .rx-paper { opacity: 1 !important; translate: none !important; } html.lite .roller { display: none; }
+  @supports (animation-timeline: scroll()) {
+    html.lite .open :is(.o-pre, .o-post, .o-foot) { animation: linear both; animation-timeline: scroll(root block); animation-range: 0 90vh; } html.lite .open .o-pre { animation-name: part-a; } html.lite .open .o-post { animation-name: part-b; } html.lite .open .o-foot { animation-name: part-c; }
+    @keyframes part-a { to { transform: translate3d(-34vw, 11vh, 0) rotate(-5deg); } } @keyframes part-b { to { transform: translate3d(42vw, -7vh, 0) rotate(4deg); } } @keyframes part-c { to { transform: translate3d(0, 8vh, 0); } }
+    html.lite .hand-stage h2 :is(.hand, .fx) { animation: linear both; animation-timeline: --hand; animation-range: contain -12% contain 52%; } html.lite .hand-stage h2 .hand { animation-name: in-l; } html.lite .hand-stage h2 .fx { animation-name: in-r; } @keyframes in-l { from { transform: translate3d(-26vw, 0, 0); } } @keyframes in-r { from { transform: translate3d(34vw, 0, 0); } }
+  }
+}

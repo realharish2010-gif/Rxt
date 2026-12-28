@@ -9,6 +9,8 @@
   try { if (window.localStorage.getItem("rxt-desk-theme") === "light") d.setAttribute("data-desk", "light"); } catch (e) {}
   try { known = !!window.localStorage.getItem("rxt-me") && !/signin-error=/.test(location.hash); } catch (e) {}
   if (known) d.classList.add("was-in");
+  // a phone: the silk comes as ready-made loops (silk/reel.js) and nothing is worked out while you scroll
+  try { if (window.matchMedia("(pointer: coarse)").matches && Math.min(window.innerWidth, (window.screen && screen.width) || 9999) < 700) d.classList.add("lite"); } catch (e) {}
   try {
     var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (known || still || window.sessionStorage.getItem("rxt-loaded")) d.classList.add("no-loader");
@@ -40,7 +42,7 @@
     var go = function () { setTimeout(function () { if (window.requestIdleCallback) requestIdleCallback(fn, { timeout: 1500 }); else fn(); }, ms); };
     if (document.readyState === "complete") go(); else window.addEventListener("load", go, { once: true });
   }
-  var LANDING = ["/silk/land.js?14", "/silk/moves.js?14", "/reels.js?14"];
+  var LANDING = ["/silk/land.js?15", "/silk/moves.js?15", "/reels.js?15"];
   window.rxtParts = {
     landing: function () {
       if (done.landing) return;
