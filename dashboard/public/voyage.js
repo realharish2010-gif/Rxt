@@ -114,10 +114,10 @@
       var hh = ((hr % 24) + 24) % 24, day = hh >= 5 && hh < 20, t = day ? (hh - 5) / 15 : ((hh - 20 + 24) % 24) / 9, q = road(mix(0.04, 0.96, t));
       var sink = Math.pow(Math.abs(t - 0.5) * 2, 6) * 0.16 * h;       // it slips behind the hills at both ends
       sunX = q[0]; sunY = q[1] + sink;
-      sun.style.transform = "translate3d(" + sunX.toFixed(1) + "px," + sunY.toFixed(1) + "px,0) rotate(" + ((hh - 12) * 24).toFixed(1) + "deg)";
+      sun.style.transform = "translate3d(" + sunX.toFixed(1) + "px," + sunY.toFixed(1) + "px,0)"; sun.style.setProperty("--roll", ((hh - 12) * 24).toFixed(1) + "deg");
       stage.style.setProperty("--sunny", day ? 1 : 0);
       rays.style.setProperty("--sx", (sunX / w * 100).toFixed(1) + "%"); rays.style.setProperty("--sy", (sunY / h * 100).toFixed(1) + "%");
-      rays.style.opacity = day ? 0.5 : 0.1;
+      rays.style.opacity = day ? 0.34 : 0.06;
       if (range !== document.activeElement) range.value = clamp(hh, 5, 21.5);
     }
     W.drag(sun, {
@@ -189,7 +189,8 @@
           var v = clamp(lo + c.b.x * 44, 62, 125); c.w = wide(c.ch, v) * size; c.x = x; x += c.w;
           c.hop.step(dt);
           var late = calm ? 1 : clamp(up * (1 + row.length * 0.09) - i * 0.09, -0.2, 1.25);   // they stand up one after another
-          var y = ri * lead + (1 - late) * size * 1.15 - c.hop.x * size * 0.3 - c.b.x * size * 0.045 + (calm ? 0 : Math.sin(t * 0.9 + i * 0.7) * size * 0.006);
+          var off = tall ? 0 : Math.pow(Math.abs((c.x + c.w / 2) / W0 - 0.52) * 2, 2.2) * size * -0.2;
+          var y = ri * lead + off + (1 - late) * size * 1.15 - c.hop.x * size * 0.3 - c.b.x * size * 0.045 + (calm ? 0 : Math.sin(t * 0.9 + i * 0.7) * size * 0.006);
           var vv = Math.round(v * 2) / 2, wg = Math.round(clamp(820 + c.b.x * 80, 700, 900) / 5) * 5, key = vv + "," + wg;
           if (key !== c.key) { c.key = key; c.el.style.fontVariationSettings = '"wdth" ' + vv + ', "wght" ' + wg; }
           c.el.style.transform = "translate3d(" + c.x.toFixed(1) + "px," + y.toFixed(1) + "px,0) rotate(" + ((1 - late) * (i % 2 ? 9 : -9) + c.hop.v * 0.6).toFixed(2) + "deg)" + (stretch !== 1 ? " scaleY(" + stretch + ")" : "");
@@ -358,7 +359,7 @@
       px.to = over ? mx : 0.5; py.to = over ? my : 0.5; px.step(dt); py.step(dt);
       var ax = (px.x - 0.5), ay = (py.x - 0.5), low = 1 - rise, push = smooth(ramp(p, 0, 0.16)), end = ramp(p, 0.9, 1);
       lands.back.style.transform = "translate3d(" + (-ax * w * 0.008).toFixed(1) + "px," + (low * h * 0.2 + push * h * 0.02).toFixed(1) + "px,0)";
-      lands.mid.style.transform = "translate3d(" + (-ax * w * 0.02).toFixed(1) + "px," + (low * h * 0.42 - ay * h * 0.008 + push * h * 0.035).toFixed(1) + "px,0) scale(" + (1 + push * 0.04).toFixed(4) + ")";
+      lands.mid.style.transform = "translate3d(" + (-ax * w * 0.02).toFixed(1) + "px," + (low * h * 0.42 - ay * h * 0.008 + push * h * 0.035 + (tall ? 0 : h * 0.035)).toFixed(1) + "px,0) scale(" + (1 + push * 0.04).toFixed(4) + ")";
       lands.front.style.transform = "translate3d(" + (-ax * w * 0.045).toFixed(1) + "px," + (low * h * 0.62 - ay * h * 0.022 + push * h * 0.07).toFixed(1) + "px,0) scale(" + (1.02 + push * 0.1).toFixed(4) + ")";
       clouds.forEach(function (c) { c.el.style.transform = "translate3d(" + (-ax * w * 0.05 * c.d).toFixed(1) + "px," + (c.y - p * h * 0.35 * c.d + low * -h * 0.1).toFixed(1) + "px,0)"; });
 

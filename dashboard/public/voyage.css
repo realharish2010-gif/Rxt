@@ -35,7 +35,8 @@ main.hero { display: block; position: relative; }
 html[data-light="morning"] i[data-l="morning"], html[data-light="midday"] i[data-l="midday"],
 html[data-light="evening"] i[data-l="evening"], html[data-light="night"] i[data-l="night"] { opacity: 1; }
 .sky-rays { inset: -30% -10%; opacity: var(--rays, 0.5); mix-blend-mode: soft-light;
-  background: repeating-conic-gradient(from 0deg at var(--sx, 70%) var(--sy, 40%), rgba(255, 255, 255, 0.85) 0 4deg, rgba(255, 255, 255, 0) 4deg 11deg); }
+  background: repeating-conic-gradient(from 0deg at var(--sx, 70%) var(--sy, 40%), rgba(255, 255, 255, 0.85) 0 4deg, rgba(255, 255, 255, 0) 4deg 11deg);
+  -webkit-mask: radial-gradient(circle at var(--sx, 70%) var(--sy, 40%), #000 8%, transparent 62%); mask: radial-gradient(circle at var(--sx, 70%) var(--sy, 40%), #000 8%, transparent 62%); }
 .sky-stars { inset: 0; width: 100%; height: 70%; opacity: 0; }
 
 /* the sun is a coin you can roll through the day; at night it is a silver one */
@@ -43,7 +44,7 @@ html[data-light="evening"] i[data-l="evening"], html[data-light="night"] i[data-
 .sun:active { cursor: grabbing; }
 .sun::before { content: ""; position: absolute; inset: -130%; border-radius: 50%; background: radial-gradient(circle, rgba(255, 244, 200, 0.95) 0 16%, rgba(255, 221, 130, 0.5) 27%, rgba(255, 200, 110, 0.16) 46%, transparent 66%); opacity: var(--sunny, 1); pointer-events: none; }
 .sun::after { content: ""; position: absolute; inset: -110%; border-radius: 50%; background: radial-gradient(circle, rgba(214, 238, 255, 0.6) 0 19%, rgba(150, 205, 235, 0.2) 36%, transparent 60%); opacity: calc(1 - var(--sunny, 1)); pointer-events: none; }
-.sun img { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; user-select: none; -webkit-user-drag: none; }
+.sun img { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; transform: rotate(var(--roll, 0deg)); user-select: none; -webkit-user-drag: none; }
 .sun .sun-moon { opacity: calc(1 - var(--sunny, 1)); }
 .sun .sun-day { opacity: var(--sunny, 1); }
 .sun input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; pointer-events: none; }
@@ -71,7 +72,7 @@ html[data-light="evening"] i[data-l="evening"], html[data-light="night"] i[data-
 .h-above { position: absolute; left: max(var(--gutter), 3.4vw); top: var(--ha, 13%); font: 400 clamp(34px, 5.4vw, 104px)/1 var(--serif); letter-spacing: -0.015em; color: var(--sky-ink, #0b2a1f); white-space: nowrap; }
 .h-script { position: absolute; left: var(--hx, 6vw); top: var(--hy, 26%); font: 400 clamp(58px, 8.4vw, 158px)/1 var(--script); color: #ffd667; white-space: nowrap; transform: rotate(-5deg); transform-origin: left bottom; text-shadow: 0 1px 0 rgba(120, 72, 0, 0.55), 0 3px 10px rgba(60, 40, 0, 0.18); }
 .stage[data-light="evening"], .stage[data-light="night"] { --sky-ink: #fff6e2; }
-.badge { position: absolute; left: max(var(--gutter), 3.6vw); top: calc(var(--ha, 13%) - 26px); font: 600 12.5px/1 var(--sans); color: var(--sky-ink, #0b2a1f); opacity: 0.86; }
+.stage .badge { border: 0; padding: 0; background: none; text-transform: none; letter-spacing: 0; position: absolute; left: max(var(--gutter), 3.6vw); top: calc(var(--ha, 13%) - 26px); font: 600 12.5px/1 var(--sans); color: var(--sky-ink, #0b2a1f); opacity: 0.86; }
 
 /* the airship */
 .ship { left: 0; top: 0; width: var(--shw, 46vw); aspect-ratio: 1 / 0.76; opacity: 0; transition: opacity 0.4s; pointer-events: none; will-change: transform; }
@@ -154,7 +155,7 @@ body.landing .hero-actions .btn-ghost:hover { background: #fff6de; color: #0b2a1
   .ship { --shw: min(88vw, 620px); } .ship-grab { --shw: min(88vw, 620px); }
   .h-above { font-size: min(10.2vw, 84px); left: 0; right: 0; text-align: center; }
   .h-script { font-size: min(17vw, 130px); }
-  .badge { left: 0; right: 0; text-align: center; font-size: 11.5px; }
+  .stage .badge { left: 0; right: 0; justify-content: center; text-align: center; font-size: 11.5px; }
   .words { left: 3.5vw; right: 3.5vw; }
   .sun { width: clamp(70px, 19vw, 130px); margin: calc(clamp(70px, 19vw, 130px) / -2) 0 0 calc(clamp(70px, 19vw, 130px) / -2); }
   .drop { width: clamp(84px, 23vw, 160px); margin-left: calc(clamp(84px, 23vw, 160px) / -2); }

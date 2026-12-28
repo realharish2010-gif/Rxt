@@ -19,6 +19,7 @@
   var clamp = W.clamp, mix = W.mix, smooth = W.smooth;
 
   // ------------------------------------------------------------ pictures
+  var V = "?3";                                            // these are cached for a week: raise it when a picture changes
   var avif = null;                                         // null until known; webp is the safe answer
   W.avif = new Promise(function (ok) {
     var i = new Image();
@@ -33,7 +34,7 @@
         i.decoding = "async";
         i.onload = function () { (i.decode ? i.decode() : Promise.resolve()).then(function () { done(i); }, function () { done(i); }); };
         i.onerror = no;
-        i.src = "/world/" + name + (ok ? ".avif" : ".webp");
+        i.src = "/world/" + name + (ok ? ".avif" : ".webp") + V;
       });
     });
   };
@@ -116,7 +117,7 @@
 
   // ------------------------------------------------------------ coins
   var sheet = null, FR = 24;
-  function coinSheet() { return sheet || (sheet = W.picture("coins").then(function (i) { sheet.img = i; return i; })); }
+  function coinSheet() { return sheet || (sheet = W.picture("coins").then(function (i) { sheet.img = i; return i; }, function () {})); }
   W.coins = function () {
     coinSheet();
     var all = [];
@@ -162,7 +163,7 @@
     function load() {
       if (asked) return; asked = true;
       var first = Math.round((S.yaw - Y0) / YS);
-      fetch("/world/ship.json").then(function (r) { return r.json(); }).then(function (j) { map = j; });
+      fetch("/world/ship.json" + V).then(function (r) { return r.json(); }).then(function (j) { map = j; }, function () {});
       W.picture("ship-" + pad(first)).then(function (i) {
         pics[first] = i; S.ready = true; cv.classList.add("on"); if (o.ready) o.ready();
         if (o.one) return;
