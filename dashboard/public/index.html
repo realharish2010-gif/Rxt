@@ -17,6 +17,7 @@
   <link rel="stylesheet" href="/style.css">
   <link rel="stylesheet" href="/desk.css">
   <link rel="stylesheet" href="/dose.css">
+  <link rel="stylesheet" href="/reels.css">
 </head>
 <body class="landing">
   <!-- First visit per tab: a branded loader (CSS only; loader.js decides if it plays, it always lifts itself). -->
@@ -121,7 +122,25 @@
             </div>
           </div>
         </div>
-        <a class="scroll-cue appear appear--soft" href="#formula" style="--d:1.3s"><span>The full prescription</span><i aria-hidden="true"></i></a>
+        <a class="scroll-cue appear appear--soft" href="#reels" style="--d:1.3s"><span>The full prescription</span><i aria-hidden="true"></i></a>
+      </section>
+
+      <!-- Featured Reels: a dark sheet with the Reels on it. reels.js builds the shelf from reels/reels.json. -->
+      <section class="reels" id="reels" data-tone="ink" aria-labelledby="reels-title" aria-roledescription="carousel">
+        <div class="reels-light" aria-hidden="true"></div>
+        <div class="reels-head" data-reveal>
+          <h2 id="reels-title">Fresh from <em>the feed</em></h2>
+          <p>Seven Reels made and posted by the desk. None runs past 25 seconds.</p>
+        </div>
+        <div class="reels-shelf">
+        <ul class="reels-rail"><li class="reels-hush" role="presentation" aria-hidden="true"></li></ul>
+        <div class="reels-nav">
+          <button type="button" class="reels-prev" aria-label="Previous Reel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 5.5-6.5 6.5 6.5 6.5"/></svg></button>
+          <div class="reels-dots" role="group" aria-label="Choose a Reel"></div>
+          <button type="button" class="reels-next" aria-label="Next Reel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.5 5.5 6.5 6.5-6.5 6.5"/></svg></button>
+        </div>
+        </div>
+        <p class="reels-said sr-only" aria-live="polite"></p>
       </section>
 
       <section class="chapter chapter--formula" id="formula" data-tone="ink" data-chapter="1" aria-labelledby="formula-title">

@@ -178,7 +178,8 @@ function start() {
     if (!onLanding()) return;
     const y0 = window.scrollY;
     spaces = PHONE.map((p, i) => {
-      const el = document.querySelector(p.at), before = i ? el.previousElementSibling : null;
+      const el = document.querySelector(p.at), next = i ? el.previousElementSibling : null;
+      const before = next && next.id === "reels" ? null : next;            // the Reels keep their own room (reels.css gives the formula this one's)
       const top = el.getBoundingClientRect().top + y0, pad = parseFloat(getComputedStyle(el).paddingTop);
       const above = i && !p.at.endsWith("cta") && before ? parseFloat(getComputedStyle(before).paddingBottom) : 0;
       const from = top - above + (i ? 12 : 0), to = top + pad - (i ? 12 : 0);
@@ -343,7 +344,7 @@ function start() {
         if (shown && document.documentElement.classList.contains("loader-done")) intro += dt;
         openLikePicture();
       } else intro = 1;
-    }
+    } else if (document.body.classList.contains("is-covered")) return;   // the Reels cover the whole screen: nothing to draw
     pose(t, dt, false);
     render();
   }
