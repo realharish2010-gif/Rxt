@@ -85,7 +85,7 @@ html[data-light="evening"] i[data-l="evening"], html[data-light="night"] i[data-
 .stage[data-light="evening"] { --wc: #fff0cf; --wd: #5b2a57; }
 .stage[data-light="night"] { --wc: #ffe9a8; --wd: #06242e; }
 .h-above { position: absolute; left: max(var(--gutter), 3.4vw); top: var(--ha, 13%); font: 400 var(--hs, clamp(34px, 5.4vw, 104px))/1 var(--serif); letter-spacing: -0.015em; color: var(--sky-ink, #0b2a1f); white-space: nowrap; }
-.h-script { position: absolute; left: var(--hx, 6vw); top: var(--hy, 26%); font: 400 clamp(58px, 8.4vw, 158px)/1 var(--script); color: var(--script-ink, #ffe08a); text-shadow: 0 2px 0 #06402c, 0 0 18px rgba(4, 58, 40, 0.8); white-space: nowrap; z-index: 1; transform: rotate(-5deg); transform-origin: left bottom; }
+.h-script { position: absolute; left: var(--hx, 6vw); top: var(--hy, 26%); font: 400 clamp(58px, 8.4vw, 158px)/1 var(--script); color: var(--script-ink, #ffe08a); --sc: #06402c; text-shadow: 0.02em 0 0 var(--sc), -0.02em 0 0 var(--sc), 0 0.02em 0 var(--sc), 0 -0.02em 0 var(--sc), 0.015em 0.015em 0 var(--sc), -0.015em 0.015em 0 var(--sc), 0.015em -0.015em 0 var(--sc), -0.015em -0.015em 0 var(--sc), 0.01em 0.045em 0 var(--sc), 0 0.04em 0.14em rgba(4, 58, 40, 0.75); white-space: nowrap; z-index: 1; transform: rotate(-5deg); transform-origin: left bottom; }
 .stage[data-light="evening"], .stage[data-light="night"] { --sky-ink: #fff6e2; --script-ink: #ffd667; }
 .stage .badge { border: 0; padding: 0; background: none; text-transform: none; letter-spacing: 0; position: absolute; left: max(var(--gutter), 3.6vw); top: calc(var(--ha, 13%) - 26px); font: 600 12.5px/1 var(--sans); color: var(--sky-ink, #0b2a1f); opacity: 0.86; }
 

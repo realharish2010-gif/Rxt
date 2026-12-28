@@ -306,7 +306,7 @@
         // sideways: the first line sits on the letters, the letters stand on the hills, and the handwriting runs across their feet
         var z = words[0].size, line = Math.min(128, Math.max(34, Math.min(w * 0.054, h * 0.094))), caps = Math.max(94 + line, h * 0.485 - z * 0.69);
         wordTop = caps + z * 0.14;
-        put("--hs", line.toFixed(1) + "px"); put("--ha", (caps - line * 1.04).toFixed(0) + "px"); put("--hx", "7vw"); put("--hy", (caps + z * 0.69 - Math.min(158, Math.max(58, w * 0.084)) * 0.62).toFixed(0) + "px");
+        put("--hs", line.toFixed(1) + "px"); put("--ha", (caps - line * 1.04).toFixed(0) + "px"); put("--hx", "7vw"); put("--hy", (caps + z * 0.69 - Math.min(158, Math.max(58, w * 0.084)) * 0.52).toFixed(0) + "px");
       }
       put("--wt", wordTop.toFixed(0) + "px");
       top0 = sec.getBoundingClientRect().top + window.scrollY; span = Math.max(1, sec.offsetHeight - h);
