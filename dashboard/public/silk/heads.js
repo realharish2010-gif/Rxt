@@ -1,6 +1,6 @@
 /* the masthead of every signed-in page, and the way its silk lies and moves. On each page one length of silk hangs from the top with the
    title cast in it; as you scroll it is drawn up, a narrow selvage keeps you company down one side, and at the foot the silk rises
-   again with the pill on it. Every page has its own fold, its own side and its own way of breathing (IDLE).
+   again with a light over it. The pill lies in the masthead and scrolls away with it: it never travels. Every page has its own fold, its own side and its own way of breathing (IDLE).
    Pictures of the same scenes, for browsers without WebGL, are in /silk/heads/ and /silk/day/heads/. */
 (function () {
   "use strict";
@@ -34,14 +34,14 @@
   }
   /* where the pill lies in the masthead, in pixels of the page */
   function pill(n, w, hh) { var h = H[n] || H.overview, p = narrow(w, hh) ? h[5] : h[4]; return { x: w / 2 + w / 2 * p[0], y: (1 - p[1]) * hh / 2, r: p[2] * hh / 2, a: p[3] }; }
-  /* m: w, h (screen), Y (scrolled), t, band (height of the masthead), foot (where the foot begins), pillFoot [x, y, r], alarm, play, day */
+  /* m: w, h (screen), Y (scrolled), t, band (height of the masthead), foot (where the foot begins), lampFoot [x, y, r], alarm, play, day */
   function flow(n, m) {
     var h = H[n] || H.overview, sd = SIDE[n] || SIDE.overview, U = 2 / m.h, a = m.w / m.h, thin = narrow(m.w, m.band), P = pill(n, m.w, m.band), k = smooth((m.Y - m.band * .30) / (m.band * .75)), s = sd[0];
     var o = { hem: 1 - (m.band * (thin ? .70 : .72) - m.Y) * U, tilt: thin ? .10 : h[4][0] > 0 ? .16 : -.16, turn: h[2] + k * .5 * s, half: (thin ? .06 : .135) * sd[1], side: 0, wave: sd[2], many: sd[3], flow: 0, alarm: m.alarm, play: m.play }; if (IDLE[n]) IDLE[n](m.t, o);
     var top = o.hem > 1 + a * Math.abs(o.tilt) + .5, end = 1 - (m.foot + m.h * .10 - m.Y) * U, low = end < -1.6, foot = top && m.Y > m.band;
     var A = foot ? [1.571 - .07 * s, end - 3.4, 3.4, .10, 1.4] : [1.571 + o.tilt, o.hem + 3.4, 3.4, .06, 1.3], B = [.05 * s, s * (a + (thin ? .045 : -.02) + (1 - k) * .95) + o.side, o.half, o.wave, o.many];
-    var up = m.Y > P.y + P.r * 2.4, q = up ? m.pillFoot : [P.x, P.y, P.r], a0 = up ? 2.86 : P.a;
-    return { rib: A.concat(B), soft: thin ? .20 : .28, turn: o.turn, floor: k * -.16 + .40, level: 1, pill: [(q[0] - m.w / 2) * U, 1 - (q[1] - m.Y) * U, q[2] * U, a0, .24], open: h[6] && !up ? .9 : 0, shift: m.Y * .55 + o.flow, lit: .22, foot: foot, up: up, idle: top && low };
+    var up = m.Y > P.y + P.r * 2.4, q = up ? m.lampFoot : [P.x, P.y, P.r], at = [(q[0] - m.w / 2) * U, 1 - (q[1] - m.Y) * U, q[2] * U, up ? 2.86 : P.a, .24];
+    return { rib: A.concat(B), soft: thin ? .20 : .28, turn: o.turn, floor: k * -.16 + .40, level: 1, lamp: at, pill: up ? [at[0], at[1], 0, 0, .24] : at, open: h[6] && !up ? .9 : 0, shift: m.Y * .55 + o.flow, lit: .22, foot: foot, up: up, idle: top && low };
   }
   window.RXTHeads = { names: Object.keys(H), has: function (n) { return !!H[n]; }, lines: lines, pill: pill, flow: flow, narrow: narrow, still: function (n, tall, day) { return "/silk/" + (day ? "day/" : "") + "heads/" + (H[n] ? n : "overview") + (tall ? "-tall" : "-wide") + ".webp?9"; } };
 })();
