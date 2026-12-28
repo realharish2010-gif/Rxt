@@ -26,10 +26,10 @@ body.app #page #prediction .callout { padding: 6px 0 4px 42px; } body.app #page 
 body.app #page .card > h2 { font: 800 32px/0.95 var(--display); font-stretch: 72%; text-transform: uppercase; color: var(--chalk); margin: 0 0 16px; }
 body.app #new-form #go, body.app #q-form #q-go { min-height: 66px; padding: 18px 44px; font-size: 19px; }
 /* slots in a picker show their hour of the day */
-body.app .choice:has(input[value="morning"], input[value="midday"], input[value="evening"]) span { position: relative; padding-top: 58px; }
-body.app .choice:has(input[value="morning"], input[value="midday"], input[value="evening"]) span::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 44px; background: url("/world/sun.webp") 18px 26px / 30px no-repeat, linear-gradient(180deg, #6db9cd, #ffd6a2); }
-body.app .choice:has(input[value="midday"]) span::before { background: url("/world/sun.webp") 18px 7px / 30px no-repeat, linear-gradient(180deg, #2f96c4, #a6dfe2) !important; }
-body.app .choice:has(input[value="evening"]) span::before { background: url("/world/moon.webp") 18px 8px / 28px no-repeat, linear-gradient(180deg, #2a2658, #e2815f) !important; }
+body.app .choices .choice:has(input[value="morning"], input[value="midday"], input[value="evening"]) span { position: relative; padding-top: 58px; }
+body.app .choices .choice:has(input[value="morning"], input[value="midday"], input[value="evening"]) span::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 44px; background: url("/world/sun.webp") 18px 26px / 30px no-repeat, linear-gradient(180deg, #6db9cd, #ffd6a2); }
+body.app .choices .choice:has(input[value="midday"]) span::before { background: url("/world/sun.webp") 18px 7px / 30px no-repeat, linear-gradient(180deg, #2f96c4, #a6dfe2) !important; }
+body.app .choices .choice:has(input[value="evening"]) span::before { background: url("/world/moon.webp") 18px 8px / 28px no-repeat, linear-gradient(180deg, #2a2658, #e2815f) !important; }
 .today-mini, #today-mini { font-size: 15px; }
 
 /* ---------------------------------------------------------------- Queue: a film gate to drop into, a belt that carries what waits */
@@ -164,8 +164,9 @@ body.app #page .card .filters { margin: 0 0 20px; padding: 0; }
   body.app #page .alert-card { padding: 88px 20px 26px; }
 }
 @media (max-width: 560px) {
+  html body.app #page .tiles:not(.ov-stats) { grid-template-columns: 1fr 1fr; } html body.app #page .tiles:not(.ov-stats) > .tile { padding: 20px 14px 22px 0; box-shadow: none; }
   body.app #page #doc { width: auto; margin-inline: -6px; } .opp { padding-inline: 20px; }
-  body.app .choice:has(input[value="morning"], input[value="midday"], input[value="evening"]) span { padding-inline: 12px; }
+  body.app .choices .choice:has(input[value="morning"], input[value="midday"], input[value="evening"]) span { padding-inline: 12px; }
   body.app #slots-form .slot-edit { margin-inline: -8px; padding-inline: 14px; } body.app #slots-form .slot-edit-head { margin-inline: -14px; }
 }
 @media (hover: none) { .genres-grid .genre-item:hover, .q-row:hover, .opp:hover { transform: none; } }
@@ -183,6 +184,7 @@ html[data-desk="light"] body.app .modal { background: radial-gradient(60vmax 60v
 body.app .modal-box, body.app .find-box { z-index: 1; max-height: calc(100dvh - 130px); border-radius: 30px; background: linear-gradient(180deg, var(--sheet), var(--world) 190px); }
 html[data-desk="light"] body.app .modal-box { background: linear-gradient(180deg, #fffaf0, #f6eedb 190px); box-shadow: 0 0 0 2px var(--gild), 0 0 0 9px rgba(255, 255, 255, 0.3), 0 40px 90px -20px rgba(8, 40, 30, 0.7); }
 body.app .modal-box h2 { font: 860 clamp(32px, 3.4vw, 50px)/0.92 var(--display); font-stretch: 76%; letter-spacing: -0.01em; text-transform: uppercase; color: var(--chalk); }
+body.app .modal-box:has(.post-detail, .post-nav) h2 { font-size: clamp(26px, 2.5vw, 38px); line-height: 0.98; }
 body.app .modal-close { top: 16px; right: 16px; width: 44px; height: 44px; border-radius: 50%; background: var(--gold-foil); color: #3d2705; box-shadow: inset 0 0 0 2px rgba(120, 78, 10, 0.28), 0 8px 14px -6px rgba(0, 0, 0, 0.6); transition: transform 0.5s cubic-bezier(0.2, 1.8, 0.4, 1); } body.app .modal-close:is(:hover, :focus-visible) { transform: rotate(90deg); color: #3d2705; background: var(--gold-foil); }
 
 /* search: say it big; every page answers with its island */
