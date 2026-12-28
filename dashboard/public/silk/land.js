@@ -15,36 +15,44 @@
   function part(fn) { try { fn(); } catch (e) { if (window.console) console.warn("land:", e); } }
   function seen(el) { var r = el.getBoundingClientRect(); return r.bottom > -80 && r.top < H + 80 && r.width ? r : null; }
 
-  /* ------------------------------------------------------------ the opening: AUTOPILOT in glass, a pill that lights the silk */
+  /* ------------------------------------------------------------ the ground under it all: AUTOPILOT in glass, then one length of silk and one
+     pill that go down the page with you (silk/world.js draws them, silk/path.js says where) */
+  var ground = { api: null, tip: null, pill: null };
   part(function () {
-    var box = $("#open"), L = window.RXTLetters, notes = $("#capsule"), btn = $(".cap-open", notes), secret = $(".o-weights", box), world = null, said = 0; if (!box) return;
+    var box = $("#open"), host = $("#world"), L = window.RXTLetters, notes = $("#capsule"), btn = $(".cap-open", notes), secret = $(".o-weights", box), world = null, path = null, said = 0, docks = { dial: $(".dial-knob"), slide: $("#slide") }; if (!box) return;
     function tallish(w, h) { return w < 861 || w / h < .86; }
-    function set(w, h) {   // the same sums as the stills (stone-kit/posters.py), so the picture and the live scene agree
+    function set(w, h) {   // the same sums as the stills, so the picture and the live scene agree
       if (tallish(w, h)) { var g = 18, c = Math.min(w * .44, h * .215), y = 110; return { t: true, g: g, c: c, y0: y, y1: y + c * 2.075, lines: [{ t: "AUTO", x: g, y: y + c, s: c / L.CAP, w: w - 2 * g }, { t: "PILOT", x: g, y: y + c * 2.075, s: c / L.CAP, w: w - 2 * g }] }; }
       var G = clamp(w * .031, 18, 60), C = Math.min(w * .247, h * .40), Y0 = 112 + Math.max(18, h * .026); return { t: false, g: G, c: C, y0: Y0, y1: Y0 + C, lines: [{ t: "AUTOPILOT", x: G, y: Y0 + C, s: C / L.CAP, w: w - 2 * G }] };
     }
-    var opts = {
-      seed: 9, open: 0, edge: function (w, h) { return [-.62, .30, h / 13.2, .12]; },
-      lines: function (w, h) { return set(w, h).lines; },
-      pill: function (w, h) { var p = set(w, h), a = w / h, e = 1 - p.y1 / h * 2; return p.t ? { x: .03, y: e + .06, R: Math.min(.15, a * .32), a: .40 } : { x: a * .47, y: e - .28, R: .265, a: .36 }; },
+    function hero(w, h) { var p = set(w, h), a = w / h, e = 1 - p.y1 / h * 2; return p.t ? { x: .03, y: e + .06, R: Math.min(.15, a * .32), a: .40 } : { x: a * .47, y: e - .28, R: .265, a: .36 }; }
+    function live() { return world && world.live; }
+    function dock(n, k) { for (var i in docks) { var v = i === n ? k.toFixed(2) : "0"; if (docks[i] && docks[i]._k !== v) { docks[i]._k = v; docks[i].style.setProperty("--home", v); } } }
+    var M = { W: 1, H: 1, end: 1, tip: null, box: {} }, opts = {
+      texts: { hero: function (w, h) { return set(w, h).lines; } },
+      flow: function (w, h) { if (!path) return null; var y = window.scrollY, f; M.tip = ground.tip; f = path(y, w, h, V); f.text = y < H * 1.25 ? "hero" : null; f.ty = -y; if (live()) dock(f.dock && f.dock[0], f.dock ? f.dock[1] : 0); ground.f = f; return f; },
       onopen: function (o) { btn.setAttribute("aria-pressed", String(o)); tick(1.6); pluck(o ? 294 : 196, .5); }
     };
-    function live() { return world && world.live; }
     sizes.push(function () {
-      var w = box.offsetWidth, cv = $(".w-gl", box), h = cv.offsetHeight, p = set(w, h), y0 = p.y0, y1 = p.y1;
+      var w = box.offsetWidth, r = host.getBoundingClientRect(), h = live() ? r.height : box.offsetHeight, p = set(w, h), y0 = p.y0, y1 = p.y1;
       if (!live()) { var im = $(".w-pic img", box), t = /tall/.test(im.currentSrc), k = t ? im.offsetWidth / 390 : im.offsetWidth / 1440; if (t) { y0 = 110 * k; y1 = 466 * k; } else { y0 = 135.4 * k; y1 = 491 * k; } }
       box.style.setProperty("--y0", y0.toFixed(1) + "px"); box.style.setProperty("--y1", y1.toFixed(1) + "px"); said = live() ? 1 : 0;
+      M.W = r.width; M.H = r.height; M.end = root.scrollHeight - H; M.box = {};
+      [["reels", "#reels"], ["formula", "#formula"], ["strings", "#strings"], ["routine", "#routine"], ["dial", "#dial"], ["band", "#band"], ["label", "#label"], ["paper", ".rx-paper"], ["handover", "#handover"], ["start", "#start"], ["cap", "#slide"]].forEach(function (d) { var e = $(d[1], top), q; if (!e) return; q = e.getBoundingClientRect(); if (d[0] === "cap") { var c = $(".slide-cap", e); q = { left: q.left + c.offsetLeft, top: q.top + c.offsetTop, width: c.offsetWidth, height: c.offsetHeight }; } M.box[d[0]] = [q.left, q.top + Y, q.width, q.height]; });
+      if (window.RXTPath) path = window.RXTPath(M, hero); window.__rxtM = M;
     });
-    if (L && window.RXTWorld) world = window.RXTWorld(box, opts);
+    if (L && window.RXTWorld && host) { world = window.rxtGround; if (world) world.use(opts); else world = window.rxtGround = window.RXTWorld(host, opts); ground.api = world; }
+    if (world && world.use) { var here = true; new MutationObserver(function () { var on = body.classList.contains("landing"); if (on && !here) world.use(opts); here = on; }).observe(body, { attributes: true, attributeFilter: ["class"] }); }
     btn.addEventListener("click", function () { if (live()) world.toggle(); });
     var dots = $$(".note-dot", notes).map(function (d) { return { el: d, k: { gold: -1, seam: 0, green: 1 }[d.dataset.spot] }; });
     dots.forEach(function (d) { d.el.addEventListener("click", function (e) { e.stopPropagation(); var was = d.el.classList.contains("open"); dots.forEach(function (q) { q.el.classList.remove("open"); }); d.el.classList.toggle("open", !was); buzz(6); }); });
     doc.addEventListener("click", function () { dots.forEach(function (q) { q.el.classList.remove("open"); }); });
     jobs.push(function (t) {
+      var S = live() && world.S.now; if (S) { var c0 = world.px(S[0], S[1]); ground.pill = { x: c0[0], y: c0[1], r: S[2] * M.H / 2, a: S[3], open: Math.max(0, world.S.open[0]) }; }
       var r = seen(box); if (!r) return; if (live() && !said) sizes[0]();
-      var cv = $(".w-gl", box), w = cv.offsetWidth, h = cv.offsetHeight, S = live() && world.S.now, p = opts.pill(w, h), k = S || [p.x, p.y, p.R, p.a], o = live() ? Math.max(0, world.S.open[0]) : 0;
-      if (!live()) { var im = $(".w-pic img", box), iw = im.offsetWidth, tl = /tall/.test(im.currentSrc), ih = tl ? iw * 844 / 390 : iw * .625, q = opts.pill(tl ? 390 : 1440, tl ? 844 : 900); k = [q.x, q.y, q.R, q.a]; h = ih; }
-      var X = w / 2 + k[0] * h / 2, Q = (1 - k[1]) * h / 2, c = Math.cos(k[3]) * k[2] * h / 2, s = Math.sin(k[3]) * k[2] * h / 2; notes.style.transform = "translate3d(" + X.toFixed(1) + "px," + Q.toFixed(1) + "px,0)";
+      var h = M.H, w = M.W, p = hero(w, h), k = S || [p.x, p.y, p.R, p.a], o = live() ? Math.max(0, world.S.open[0]) : 0, X, Q;
+      if (!live()) { var im = $(".w-pic img", box), iw = im.offsetWidth, tl = /tall/.test(im.currentSrc), ih = tl ? iw * 844 / 390 : iw * .625, q = hero(tl ? 390 : 1440, tl ? 844 : 900); k = [q.x, q.y, q.R, q.a]; h = ih; X = w / 2 + k[0] * h / 2; Q = (1 - k[1]) * h / 2; ground.pill = { x: X, y: Q + r.top, r: k[2] * h / 2, a: k[3], open: 0 }; } else { X = ground.pill.x; Q = ground.pill.y - r.top; }
+      var c = Math.cos(k[3]) * k[2] * h / 2, s = Math.sin(k[3]) * k[2] * h / 2; notes.style.transform = "translate3d(" + X.toFixed(1) + "px," + Q.toFixed(1) + "px,0)"; notes.style.opacity = clamp(1.4 - Y / H * 3.4, 0, 1); notes.style.visibility = Y > H * .42 ? "hidden" : "";
       dots.forEach(function (d) { var f = d.k * (1.45 + o * 1.25); d.el.style.transform = "translate(" + (c * f).toFixed(1) + "px," + (-s * f).toFixed(1) + "px)"; });
       if (fine && mouse.on) { secret.classList.add("on"); secret.style.setProperty("--mx", (mouse.x - r.left).toFixed(0) + "px"); secret.style.setProperty("--my", (mouse.y - r.top).toFixed(0) + "px"); } else secret.classList.remove("on");
     });
@@ -52,7 +60,7 @@
 
   /* ------------------------------------------------------------ the ground: engraving that turns gold where your light passes */
   part(function () {
-    if (!fine || still()) return; var g = doc.createElement("div"), i = doc.createElement("i"), page = $(".page"), x = [0, 0], y = [0, 0], was = ""; g.className = "glint landing-only"; g.setAttribute("aria-hidden", "true"); g.appendChild(i); page.insertBefore(g, page.firstChild); var R = 310;
+    if (!fine || still() || ground.api && ground.api.use) return; var g = doc.createElement("div"), i = doc.createElement("i"), page = $(".page"), x = [0, 0], y = [0, 0], was = ""; g.className = "glint landing-only"; g.setAttribute("aria-hidden", "true"); g.appendChild(i); page.insertBefore(g, page.firstChild); var R = 310;
     jobs.push(function (t, dt) { var on = mouse.on && t - mouse.t < 5000; g.classList.toggle("on", on); if (!on) return; ease(x, mouse.x, 60, dt); ease(y, mouse.y, 60, dt); var key = x[0].toFixed(1) + "|" + y[0].toFixed(1) + "|" + Y; if (key === was) return; was = key; g.style.transform = "translate3d(" + x[0].toFixed(1) + "px," + y[0].toFixed(1) + "px,0)";
       var ox = (W - 1600) / 2 - (x[0] - R), oy = -Y - (y[0] - R), m = function (v, n) { return ((v % n) - n) % n; }; i.style.transform = "translate3d(" + m(ox, 1600).toFixed(1) + "px," + m(oy, 1430).toFixed(1) + "px,0)"; });
   });
@@ -101,7 +109,7 @@
       var r = seen(box); if (!r || !B) return;
       if (!first && r.top < H * .5) { first = true; if (!still()) { var keep = sum; S.forEach(function (s, i) { setTimeout(function () { s.p = .72; s.amp = 15; s.t0 = performance.now(); s.glow = .7; dirty = 3; }, i * 110); }); sum = keep; } }
       ease(shown, sum, 60, dt); var n = String(Math.round(shown[0])); if (out.textContent !== n) out.textContent = n;
-      var busy = S.some(function (s) { return s.held || (s.amp && t - s.t0 < 3600); }); if (!busy && dirty <= 0) return; dirty--;
+      var breath = still() ? 0 : clamp(1.3 + Math.abs(V) * .006, 0, 11), busy = breath || S.some(function (s) { return s.held || (s.amp && t - s.t0 < 3600); }); if (!busy && dirty <= 0) return; dirty--;
       var g = B.g, w = B.w, lx = mouse.x - r.left; g.clearRect(0, 0, w, B.h);
       S.forEach(function (s, i) {
         var pts = [], T = (t - s.t0) / 1000, live = s.amp && T < 3.6 && !still(), hz = [5.2, 6.4, 7.6, 9.4, 10.8][i];
@@ -109,6 +117,7 @@
           var u = x / w, y = 0;
           if (s.held) { var p = clamp(s.x / w, .03, .97); y = s.d * (u < p ? u / p : (1 - u) / (1 - p)); }
           else if (live) for (var h = 1; h <= 7; h++) y += s.amp * 2 / (h * h * Math.PI * Math.PI * s.p * (1 - s.p)) * Math.sin(h * Math.PI * s.p) * Math.sin(h * Math.PI * u) * Math.cos(2 * Math.PI * hz * h * T) * Math.exp(-(1.25 + .55 * h) * T);
+          if (!s.held) y += Math.sin(u * Math.PI) * breath * (Math.sin(t * .0011 + i * 1.7 + u * 5) + .5 * Math.sin(t * .0023 - i + u * 11)) * (1.5 - i * .16);
           pts.push([x, s.y + y]);
         }
         var th = [13, 8.4, 5.6, 2.6, 1.7][i], gl = g.createLinearGradient(0, 0, w, 0), c = clamp(lx / w, .02, .98);
@@ -158,7 +167,7 @@
       if (Math.abs(A[0] - goal) < .02 && Math.abs(A[1]) < .1 && !held) { A[0] = goal; A[1] = 0; }
       var n = Math.round(A[0] / 15); if (n !== notch) { notch = n; if (held || Math.abs(A[1]) > 20) { tick(n % 6 ? .7 : 1.5); if (mine) buzz(n % 6 ? 3 : 9); } }
       show(((Math.round(-A[0] / 90) % 4) + 4) % 4);
-      if (last !== A[0]) { last = A[0]; plate.style.transform = "rotate(" + A[0].toFixed(3) + "deg)"; }
+      ground.dial = A[0]; if (last !== A[0]) { last = A[0]; plate.style.transform = "rotate(" + A[0].toFixed(3) + "deg)"; }
     });
   });
 
@@ -209,12 +218,12 @@
     jobs.push(function (t, dt) {
       var r = seen(sec); if (!r || !B) return;
       var span = Math.max(1, sec.offsetHeight - H), p = still() ? 1 : clamp(-r.top / span + .12, 0, 1.12), k = smooth(clamp(p / .66, 0, 1));
-      if (Math.abs(k - t_) > .0004) { t_ = k; hands.style.setProperty("--t", k.toFixed(4)); }
+      if (Math.abs(k - t_) > .0004) { t_ = k; stage.style.setProperty("--t", k.toFixed(4)); }
       if (met !== (k > .975)) { met = !met; sec.classList.toggle("is-met", met); if (met) { hot = 1; pluck(147, .6); setTimeout(function () { pluck(220, .5); }, 90); buzz(18); } }
       hot *= Math.exp(-1.1 * dt);
       if (mouse.on) pair.forEach(function (h) { var q = h.getBoundingClientRect(), x = Math.round((mouse.x - q.left) / 8) * 8, y = Math.round((mouse.y - q.top) / 8) * 8, key = x + "," + y; if (h._k !== key) { h._k = key; h.lastElementChild.style.setProperty("--hx", x + "px"); h.lastElementChild.style.setProperty("--hy", y + "px"); } });
       /* the thread */
-      var T = tips(), cx = (T.ax + T.bx) / 2, cy = (T.ay + T.by) / 2, sr = cv.getBoundingClientRect(), mx = mouse.x - sr.left - cx, my = mouse.y - sr.top - cy, d = Math.hypot(mx, my), can = met && mouse.on && !still();
+      var T = tips(), cx = (T.ax + T.bx) / 2, cy = (T.ay + T.by) / 2, sr = cv.getBoundingClientRect(), mx = mouse.x - sr.left - cx, my = mouse.y - sr.top - cy; ground.tip = [sr.left + cx + pull.x[0], sr.top + cy + pull.y[0]]; var d = Math.hypot(mx, my), can = met && mouse.on && !still();
       if (pull.on) { if (!can || d > Math.min(W * .3, 330)) { pull.on = false; pull.let = t; pull.ax = pull.x[0]; pull.ay = pull.y[0]; hot = 1; pluck(262 - Math.min(110, d * .3), .9); buzz(12); } }
       else if (can && d < 70 && t - pull.let > 350) { pull.on = true; tick(1); }
       if (pull.on) { ease(pull.x, mx, 260, dt); ease(pull.y, my, 260, dt); }
@@ -249,13 +258,14 @@
       if (fly || !ok) return; var face = Math.random() < .5 ? 0 : 15, turns = Math.round(3 + power * 4), from = ((Math.round(at) % N) + N) % N, dur = still() ? .01 : .95 + power * .55;
       fly = { t0: performance.now(), dur: dur, from: from, go: turns * N + ((face - from + N) % N), h: Math.min(H * .5, 190 + power * 260), h0: lift[0], face: face }; say.style.opacity = 0; pluck(880, .35); buzz(10);
     }
+    ground.coinIn = function () { if (fly || !ok || held) return; fly = { t0: performance.now(), dur: 1.25, from: ((Math.round(at) % N) + N) % N, go: 3 * N + ((0 - ((Math.round(at) % N) + N) % N + N) % N), h: Math.min(H * .22, 150), h0: 0, face: 0, quiet: true }; box.classList.add("is-whole"); };
     btn.addEventListener("click", function (e) { if (!e.detail) flip(.5); });
     drag(btn, { start: function () { if (fly) return false; held = true; load(); }, move: function (s) { lift[0] = clamp((s.y0 - s.y) * .7, -26, H * .3); lift[1] = 0; }, end: function (s) { held = false; flip(s.far < 8 ? .45 : clamp(-s.vy / 2200, .12, 1)); } });
     jobs.push(function (t, dt) {
       var r = seen(box); if (!r || !B || !F[0]) return;
       if (fly) {
         var k = (t - fly.t0) / 1000 / fly.dur;
-        if (k >= 1) { at = fly.face; lift[0] = 0; lift[1] = 0; wob = 1; tw = t; var good = fly.face === 0; run = good ? run + 1 : 0; if (run > best) { best = run; try { sessionStorage.setItem("rxt-coin", best); } catch (e) {} } fly = null; tick(2); pluck(660, .5); buzz([16, 40, 6]);
+        if (k >= 1) { at = fly.face; lift[0] = 0; lift[1] = 0; wob = 1; tw = t; if (fly.quiet) { fly = null; tick(2); buzz(12); return; } var good = fly.face === 0; run = good ? run + 1 : 0; if (run > best) { best = run; try { sessionStorage.setItem("rxt-coin", best); } catch (e) {} } fly = null; tick(2); pluck(660, .5); buzz([16, 40, 6]);
           say.firstElementChild.textContent = good ? (run > 1 ? "Post. That's " + run + " in a row" + (best > run ? ", and your best is " + best : ", your best run") + "." : "Post. Flick it again for a run.") : (best > 1 ? "Wait. Your best run is " + best + "." : "Wait. Flick it again."); say.style.opacity = 1; }
         else { at = fly.from + fly.go * k; lift[0] = fly.h0 * (1 - k) + 4 * fly.h * k * (1 - k); }
       } else if (!held) ease(lift, 0, 90, dt);
@@ -303,6 +313,9 @@
     });
     $$('a[href^="#"]', top).forEach(function (a) { if (a.hasAttribute("data-signin") || a.hash.indexOf("#/") === 0 || !a.hash) return; a.addEventListener("click", function (e) { var el = doc.getElementById(a.hash.slice(1)); if (!el) return; e.preventDefault(); el.scrollIntoView({ behavior: still() ? "auto" : "smooth" }); }); });
   });
+
+  /* what moves.js needs from here */
+  window.rxtLand = { F: F, jobs: jobs, sizes: sizes, mouse: mouse, ground: ground, seen: seen, part: part, get W() { return W; }, get H() { return H; }, get Y() { return Y; }, get V() { return V; } };
 
   /* ------------------------------------------------------------ the loop */
   function measure() { if (!body.classList.contains("landing")) return; W = window.innerWidth; H = window.innerHeight; Y = window.scrollY; sizes.forEach(function (f) { try { f(); } catch (e) {} }); }

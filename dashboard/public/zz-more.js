@@ -20,6 +20,9 @@ window.ZZ_MORE = function (S, T) {
     }
     T.log(n + " controls checked, " + bad.length + " covered" + (bad.length ? ": " + bad.slice(0, 5).join(" | ") : ""));
   };
+  S.dump = function () { var m = T.W.__rxtM; T.log("M" + JSON.stringify({ W: Math.round(m.W), H: Math.round(m.H), end: Math.round(m.end), tip: m.tip, box: m.box }, function (k, v) { return typeof v === "number" ? Math.round(v) : v; }) + " Y" + Math.round(T.W.scrollY)); };
+  // a frame of the live ground, drawn elsewhere, put where the canvas would be (this browser has no WebGL)
+  S.gl = async function (n) { var w = T.$("#world"), im = new T.W.Image(); im.src = "/zz-gl/" + n; im.style.cssText = "position:absolute;inset:0;width:100%;height:100%"; await im.decode(); w.appendChild(im); w.classList.add("w-live"); T.D.documentElement.classList.add("world-on"); await T.wait(700); };
   S.shift = function (n) { T.log((n || "layout shift") + " " + ((T.W.__cls || 0).toFixed ? (T.W.__cls || 0).toFixed(4) : 0) + " | " + (T.W.__src || []).join(" | ")); };
   try { T.W.__cls = 0; new T.W.PerformanceObserver(function (l) { l.getEntries().forEach(function (e) { if (!e.hadRecentInput) { T.W.__cls += e.value; if (e.value > 0.01) (T.W.__src = T.W.__src || []).push(e.value.toFixed(3) + "@" + Math.round(e.startTime) + " " + (e.sources || []).slice(0, 3).map(function (q) { return q.node ? (q.node.className && q.node.className.split ? "." + q.node.className.split(" ")[0] : q.node.nodeName) + " " + Math.round(q.previousRect.top) + ">" + Math.round(q.currentRect.top) + "h" + Math.round(q.currentRect.height) : "?"; }).join("; ")); } }); }).observe({ type: "layout-shift", buffered: true }); } catch (e) {}
 };
