@@ -18,7 +18,7 @@
     var f = document.createElement("iframe"); f.setAttribute("aria-hidden", "true"); f.tabIndex = -1;
     f.style.cssText = "left:" + X + "px;top:" + Y + "px;width:" + w + "px;height:" + h + "px;transform:scale(" + z + ")";
     document.body.append(f, pre);
-    var html = await (await fetch("/zz-" + (q.p || "land"))).text(), W = f.contentWindow, D = f.contentDocument;
+    var html = (await (await fetch("/zz-" + (q.p || "land"))).text()).replace("<html lang=\"en\">", "<html lang=\"en\" aria-hidden=\"true\">"), W = f.contentWindow, D = f.contentDocument;
     D.open();
     W.__Q = q.q ? "?" + q.q.replace(/,/g, "&") : "?x=1";
     if (q.h) W.location.hash = q.h;
