@@ -82,6 +82,7 @@ jobs:
         env:
           # same subscription login as the Reels; its use counts toward the weekly Reel budget
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          CLAUDE_WEEKLY_BUDGET: ${{ vars.CLAUDE_WEEKLY_BUDGET }}  # dollars in 7 days, the slider on the dashboard (claude_budget.py)
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}

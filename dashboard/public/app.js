@@ -1042,6 +1042,44 @@
     return { html: `<div class="fn-grid" style="--rows:${names.length}"><div class="fn-names">${names.map((n) => `<span>${esc(cap(n))}</span>`).join("")}<span></span></div>${cols}</div>`, due, out, blank };
   }
 
+  // What a weekly budget of `usd` means today; the same steps as reels3d.pick_model in the bot.
+  function budgetNote(b, usd) {
+    if (b.unknown) return "Couldn't read the budget just now; reload to try again.";
+    const locked = isAdmin() ? "" : " Admins can change this.";
+    if (b.used === null) return `The most the bot may use in any 7 days.${locked}`;
+    const then = b.used < 0.7 * usd ? "There is room, so Reels get the model picked above."
+      : b.used < usd - b.held ? "It is getting tight, so Sonnet makes the Reels."
+      : "That is all of it, so Reel slots post a spare Reel or a carousel until older use drops out.";
+    return `$${b.used.toFixed(2)} used in the last 7 days. ${then}${locked}`;
+  }
+
+  function wireBudget(b) {
+    const range = $("#budget-range"), ask = $("#budget-ask"), box = $("#budget"), out = $("#budget output b");
+    const draw = () => {
+      const usd = Number(range.value), changed = usd !== b.usd;
+      out.textContent = `$${usd}`;
+      range.setAttribute("aria-valuetext", `$${usd} a week`);
+      range.style.setProperty("--at", `${((usd - b.min) / (b.max - b.min)) * 100}%`);
+      ask.hidden = !changed;
+      box.toggleAttribute("data-hold", changed);   // an unsaved choice is not redrawn away
+      const note = budgetNote(b, usd);
+      if ($("#budget-note").textContent !== note) $("#budget-note").textContent = note;
+    };
+    range.oninput = draw;
+    $("#budget-undo").onclick = () => { range.value = b.usd; draw(); range.focus(); };
+    $("#budget-save").onclick = async () => {
+      const usd = Number(range.value), save = $("#budget-save");
+      save.disabled = range.disabled = true;
+      try {
+        await api("/api/claudebudget", { method: "POST", body: { usd } });
+        toast(`The weekly Claude budget is now $${usd}`);
+        bust();
+        refresh();
+      } catch (e) { save.disabled = range.disabled = false; oops(e, 6000); }
+    };
+    draw();
+  }
+
   pages.overview = async function (v) {
     const o = await cached("/api/overview", 20), had = await peek("/api/posts"), live0 = await peek("/api/live");
     setOffset(o.schedule.utc_offset);
@@ -1081,6 +1119,7 @@
     const xpText = xp.unknown ? "Couldn't read these switches just now; reload to try again"
       : xpOn.length ? `Each Reel also goes to ${xpOn.join(" and ")} after Instagram` : "Reels go to Instagram only";
     const locked = isAdmin() ? "" : " Admins can change this.";
+    const bud = o.claudeBudget;
     const day = dayNow(o, t, plan.slots, draft), two = fortnight(o);
 
     v.show(`
@@ -1132,6 +1171,12 @@
           <div class="set"><div><b>AI label</b><p>${ai.unknown ? "Couldn't read this switch just now; reload to try again" : ai.on ? "Reels with the AI voice carry Meta's AI label on Instagram and Facebook" : "New Reels go out without Meta's AI label"}.${locked}</p></div>
             <div class="seg" id="ai-label" role="radiogroup" aria-label="AI label">
               ${[[true, "On"], [false, "Off"]].map(([k, n]) => `<button data-v="${k}" role="radio" aria-checked="${!ai.unknown && ai.on === k}" class="${!ai.unknown && ai.on === k ? "on" : ""}" ${isAdmin() && !ai.unknown ? "" : "disabled"}>${n}</button>`).join("")}</div></div>
+          ${bud ? `<div class="set"><div><b>Weekly Claude budget</b><p id="budget-note" aria-live="polite">${budgetNote(bud, bud.usd)}</p></div>
+            <div class="budget" id="budget">
+              <div class="budget-now"><output for="budget-range"><b>$${bud.usd}</b> a week</output>
+                <span class="row" id="budget-ask" hidden><button class="btn btn-ghost btn-sm" id="budget-undo">Undo</button><button class="btn btn-sm" id="budget-save">Save</button></span></div>
+              <input type="range" id="budget-range" min="${bud.min}" max="${bud.max}" step="${bud.step}" value="${bud.usd}" aria-label="Weekly Claude budget in dollars" aria-valuetext="$${bud.usd} a week" ${isAdmin() && !bud.unknown ? "" : "disabled"}>
+              <div class="budget-ends" aria-hidden="true"><span>$${bud.min}</span><span>$${bud.max}</span></div></div></div>` : ""}
           ${o.spareReels && o.spareReels.of ? `<div class="set"><div><b>Spare Reels</b><p>Posted when a slot's own Reel can't be made. One is made at night while Claude has room.</p></div>
             <div class="set-now"><b>${o.spareReels.ready} of ${o.spareReels.of} ready</b></div></div>` : ""}
           <div class="set"><div><b>Reel style</b><p>${o.reelStyle && o.reelStyle.rotate ? "Each Reel takes the next style in turn." : `The default look for new Reels${o.reelStyle ? ` (${o.reelStyle.engine === "web3d" ? "web 3D" : "Blender"})` : ""}.`}</p></div>
@@ -1178,6 +1223,7 @@
         } catch (e) { oops(e, 6000); }
       };
     });
+    if (bud) wireBudget(bud);
     document.querySelectorAll("#ai-label button").forEach((b) => {
       b.onclick = async () => {
         const enable = b.dataset.v === "true";

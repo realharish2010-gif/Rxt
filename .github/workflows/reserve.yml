@@ -39,6 +39,7 @@ jobs:
           python reserve.py need
         env:
           MANUAL: ${{ github.event_name == 'workflow_dispatch' }}
+          CLAUDE_WEEKLY_BUDGET: ${{ vars.CLAUDE_WEEKLY_BUDGET }}  # dollars in 7 days, the slider on the dashboard (claude_budget.py)
       - name: Install
         if: steps.need.outputs.need == 'true'
         run: |
@@ -60,6 +61,7 @@ jobs:
           MUSIC_KEY: ${{ secrets.MUSIC_KEY }}
           REEL_MODEL: ${{ vars.REEL_MODEL }}
           REEL_LENGTH: ${{ vars.REEL_LENGTH }}
+          CLAUDE_WEEKLY_BUDGET: ${{ vars.CLAUDE_WEEKLY_BUDGET }}  # dollars in 7 days, the slider on the dashboard (claude_budget.py)
           PYTHONUNBUFFERED: "1"
       - name: Stop anything the Reel step left running
         if: always() && steps.need.outputs.need == 'true'
