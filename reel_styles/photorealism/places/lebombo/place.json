@@ -16,7 +16,7 @@
   "ground": [0.7754, 0.5973, 0.3791],
   "lit": [0.17327, 0.11343, 0.06242]
  },
- "data": {"commit": "01be0605c3d696810686e281113dfc475a3595b6", "file": "lebombo-1.bin", "sha256": "9666e2974c3178eba424eb42ce860841b93f036157f0b82859add43604a4f6e3", "bytes": 18462752},
+ "data": {"commit": "761c979f20020ee0af684debd04df75fd8052570", "file": "lebombo-2.bin", "sha256": "2e458d214848f23cb171c7b0a9378e0bc8d1da84d6a4277ed68f7353e2216e64", "bytes": 18493472},
  "samples": [8, 8],
  "work": 0.3,
  "transparent": true,
@@ -50,6 +50,6 @@
   "ev": 0.0
  },
  "spots": {
-  "wall": {"about": "sunlit wall, curtained window, lamps, striped floor shadows", "mark": [1.474, -1.032], "az": 125, "view": [113, 137], "cam": [[-0.35, -0.7, 0.7], [0.35, 0.5, 1.6]], "room": 0.4, "gold": [1.42, 1.56, 1.32]}
+  "wall": {"about": "sunlit wall, curtained window, lamps, striped floor shadows", "mark": [1.474, -1.032], "az": 125, "view": [113, 137], "cam": [[-0.35, -0.7, 0.6], [0.7, 0.6, 1.8]], "room": 0.4, "gold": [1.42, 1.56, 1.32]}
  }
 }
