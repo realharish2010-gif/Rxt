@@ -142,7 +142,7 @@
             <dt>Evidence</dt><dd class="small">${esc(JSON.stringify(f.evidence))}</dd></dl></div>`).join("") : '<p class="muted">No problems flagged right now.</p>'}
           <div class="table-wrap" style="margin-top:12px"><table><thead><tr><th>Check</th><th>Status</th><th>Note</th></tr></thead><tbody>
             ${(a.checks || []).map((c) => `<tr><td>${esc(c.name)}</td><td><span class="badge ${{ ok: "good", flagged: "warn", unavailable: "info" }[c.status] || "info"}">${esc(c.status)}</span></td><td class="small">${esc(c.note)}</td></tr>`).join("")}</tbody></table></div></div>
-        <div class="card"><div class="card-head"><h2>Each ${ui.kind === "reel" ? "Reel" : "post"} vs our typical</h2><span class="muted small">dot = one post, compared with the median of our previous 20 at the same age; click for details</span></div>
+        <div class="card"><div class="card-head"><h2>Each ${ui.kind === "reel" ? "Reel" : "post"} vs our typical</h2><span class="muted small">each stack is one post, compared with the median of our previous 20 at the same age; click for details</span></div>
           <div id="ai-dots"></div></div>
         <div class="card"><div class="card-head"><h2>What goes with better results</h2>
           <select id="ai-dim" aria-label="Group by">${Object.keys((a.groups || {})[ui.kind] || {}).map((k) => `<option value="${k}">${esc(LEVER[k] || k)}</option>`).join("")}</select></div>
