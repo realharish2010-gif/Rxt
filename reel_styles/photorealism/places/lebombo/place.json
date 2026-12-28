@@ -1,0 +1,55 @@
+{
+ "title": "Empty house living room",
+ "about": "soft daylight indoors, warm wall lamps, dim corners",
+ "type": "home",
+ "dark": false,
+ "made": "2026-12-28",
+ "source": {
+  "photo": "lebombo",
+  "from": "Poly Haven (CC0)",
+  "page": "https://polyhaven.com/a/lebombo",
+  "by": ["Greg Zaal"]
+ },
+ "photo": {
+  "eye": 1.344,
+  "near": 1.31716,
+  "ground": [0.7754, 0.5973, 0.3791],
+  "lit": [0.17327, 0.11343, 0.06242]
+ },
+ "data": {"commit": "01be0605c3d696810686e281113dfc475a3595b6", "file": "lebombo-1.bin", "sha256": "9666e2974c3178eba424eb42ce860841b93f036157f0b82859add43604a4f6e3", "bytes": 18462752},
+ "samples": [8, 8],
+ "work": 0.3,
+ "transparent": true,
+ "own_glare": 0.3,
+ "behind": [
+  [-5, 12, 5.2, 6, 5, 1, 0.92, 0.8, 0.5],
+  [7.5, 11, 4.2, 4, 6, 1, 0.8, 0.64, 0.4],
+  [0, 14, 1.6, 26, 1.0, 1, 0.88, 0.7, 0.4],
+  [0, 15, 6.0, 28, 12, 1, 0.85, 0.65, 0.1]
+ ],
+ "cycles": {
+  "max_bounces": 6,
+  "diffuse_bounces": 3,
+  "glossy_bounces": 3,
+  "transmission_bounces": 4,
+  "transparent_max_bounces": 8,
+  "volume_bounces": 0,
+  "use_light_tree": false,
+  "sample_clamp_indirect": 6.0,
+  "sample_clamp_direct": 0.0,
+  "blur_glossy": 0.4,
+  "caustics_reflective": false,
+  "caustics_refractive": false
+ },
+ "look": {
+  "keep": 0.2,
+  "bloom": 0.03,
+  "vignette": 0.16,
+  "grain": 0.0075,
+  "scale": 0.555,
+  "ev": 0.0
+ },
+ "spots": {
+  "wall": {"about": "sunlit wall, curtained window, lamps, striped floor shadows", "mark": [1.474, -1.032], "az": 125, "view": [113, 137], "cam": [[-0.35, -0.7, 0.7], [0.35, 0.5, 1.6]], "room": 0.4, "gold": [1.42, 1.56, 1.32]}
+ }
+}

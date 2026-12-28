@@ -6,6 +6,9 @@ A free radius of 0.4 m is a room full of furniture: the character stands there, 
 
 | Place | Type of place | Light | Spots: what is seen behind the character | Free radius |
 |---|---|---|---|---|
+| Underground station passage | train & metro stations, indoors | Indoors, cool daylight from skylight, warm fluorescent lamps | `subway_entrance/boards` Lit map boards and ticket machine on tiled wall | 1.3 m |
+| Empty football stadium | race tracks & sports grounds, outdoors | Early morning, low warm sun, clear sky | `stadium_01/yellow` Yellow and blue seats under a steel roof; `stadium_01/yellow2` Yellow and orange stands, roof corner, pitch; `stadium_01/corner` Curved corner with red and yellow seating; `stadium_01/stands` Orange stands with tunnel entrances under dark roof | 1.3 m |
+| Empty house living room | homes & hotel rooms, indoors | soft daylight indoors, warm wall lamps, dim corners | `lebombo/wall` sunlit wall, curtained window, lamps, striped floor shadows | 0.4 m |
 | Warm timber restaurant | restaurants & cafés, indoors | warm, rustic, quiet daylight | `warm_restaurant/roof` timber roof, white brick arches, wicker chairs | 0.4 m |
 | Shanghai Bund at night | banks & finance districts | night: grand, glowing old bank buildings, calm night | `shanghai_bund/towers` golden lit bank towers, green pyramid roof | 0.4 m |
 | Cruise Ship Shore Excursions Desk | malls & markets, indoors | Bright indoor retail area with warm spotlights. | `royal_esplanade/counter` Shore excursions reception counter and seating area; `royal_esplanade/atrium` Cruise ship atrium with stairs and counter | 0.7 m |
