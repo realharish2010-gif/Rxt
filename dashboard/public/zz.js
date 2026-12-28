@@ -54,6 +54,9 @@ async function run(q, X, Y) {
     if (k === "press") { var pb = $(a[1]); pb ? pb.click() : log("no " + a[1]); }
     if (k === "focus") { var fb = $(a[1]); fb.focus(); }
     if (k === "break") { $(".reel-film").src = "/reels/video/none.mp4"; }
+    if (k === "off") { D.querySelectorAll(a[1].replace(/\+/g, " ")).forEach(function (q) { q.style.setProperty("display", "none", "important"); }); log("off " + a[1]); }
+    if (k === "nomask") { var ns = D.createElement("style"); ns.textContent = ".reels-light,.reels::before{-webkit-mask:none!important;mask:none!important}"; D.head.append(ns); log("nomask"); }
+    if (k === "noshadow") { var n2 = D.createElement("style"); n2.textContent = ".reel-card{box-shadow:none!important}"; D.head.append(n2); log("noshadow"); }
     if (k === "say") { var v = $(".reel-film"), l = $(".reel-loop"); log([a[1] || i, "now " + now(), "class " + root.className, "loop " + (l ? (l.paused ? "paused" : "playing") + " " + l.currentTime.toFixed(2) + (l.classList.contains("on") ? " shown" : "") : "-"), "film " + (v ? (v.paused ? "paused" : "playing") + " " + v.currentTime.toFixed(2) + (v.muted ? " muted" : "") + (v.classList.contains("on") ? " shown" : "") : "-"), "btn " + D.querySelectorAll(".reel-watch")[now()].textContent, "said " + $(".reels-said").textContent.slice(0, 40), "docW " + D.documentElement.scrollWidth + "/" + W.innerWidth].join(" | ")); }
   }
 }
