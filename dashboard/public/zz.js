@@ -35,7 +35,7 @@
     W.addEventListener("unhandledrejection", function (e) { log("!promise " + ((e.reason && e.reason.message) || e.reason)); });
     D.write(html); D.close();
     await till(function () { return D.readyState === "complete"; }, 12000);
-    var st = D.createElement("style"); st.textContent = "html{scrollbar-width:none!important;scroll-behavior:auto!important}"; D.head.append(st);
+    D.body.setAttribute("aria-hidden", "true"); var st = D.createElement("style"); st.textContent = "html{scrollbar-width:none!important;scroll-behavior:auto!important}"; D.head.append(st);
     if (q.p === "app") await till(function () { return D.body.classList.contains("app") && !D.querySelector("#page .wait") && D.querySelector("#page").textContent.length > 100; }, 9000);
     await wait(+(q.wait || 1400));
 

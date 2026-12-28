@@ -197,7 +197,7 @@
 
   /* ------------------------------------------------------------ the formula: five strings, each as thick as its weight */
   part(function () {
-    var box = $("#strings"), cv = $("canvas", box), rows = $$(".weights > div", box), out = $("#score .score-n"), say = $("#score .score-t"); if (!box) return;
+    var box = $("#strings"), cv = $("canvas", box), rows = $$(".wts > div", box), out = $("#score .score-n"), say = $("#score .score-t"); if (!box) return;
     var WT = [5, 3, 2, 1, 1], HZ = [98, 147, 196, 294, 392], NAME = ["share", "save", "comment", "reach", "like"], S = WT.map(function (w, i) { return { w: w, y: 0, held: false, x: 0, d: 0, amp: 0, t0: 0, p: .5, glow: 0 }; }), B = null, prev = null, sum = 0, count = [0, 0, 0, 0, 0], shown = [0, 0], dirty = 3, first = false;
     sizes.push(function () { B = board(cv, 2); S.forEach(function (s, i) { s.y = B.h / 5 * (i + 1) - 14; }); dirty = 3; });
     function ring(i, x, d, t) {
@@ -243,7 +243,7 @@
 
   /* ------------------------------------------------------------ the routine: a dial with a click every fifteen degrees */
   part(function () {
-    var dial = $("#dial"), plate = $(".dial-plate", dial), sheen = $(".dial-sheen", dial), items = $$(".steps li", top); if (!dial) return;
+    var dial = $("#dial"), plate = $(".dial-plate", dial), sheen = $(".dial-sheen", dial), items = $$(".turns li", top); if (!dial) return;
     var A = [0, 0], goal = 0, mine = false, held = false, step = 0, notch = 0, last = null;
     function name(i) { return $(".step-t", items[i]).textContent; }
     function show(i) { if (i === step) return; step = i; items.forEach(function (li, k) { li.classList.toggle("is-on", k === i); $(".step-t", li).setAttribute("aria-expanded", String(k === i)); }); dial.setAttribute("aria-valuenow", i + 1); dial.setAttribute("aria-valuetext", name(i)); }
