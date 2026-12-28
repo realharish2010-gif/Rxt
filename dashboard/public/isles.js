@@ -97,7 +97,7 @@
     var w = el("div", "ph-world ph-flight");
     w.innerHTML = '<div class="fl-sky"></div><i class="ph-rays"></i><i class="ph-stars"></i><div class="ph-air"></div><img class="fl-sun" alt="" width="200" height="200">' +
       '<img class="ph-puff ph-puff--a" src="/world/puff-1.webp" width="700" height="420" alt="" decoding="async"><div class="land land--back"><i></i></div><img class="ph-puff ph-puff--b" src="/world/puff-3.webp" width="700" height="420" alt="" decoding="async">' +
-      '<div class="land land--mid"><i></i></div><canvas class="fl-arc"></canvas><div class="fl-drops"></div><canvas class="fl-ship"></canvas><div class="land land--front"><i></i></div>';
+      '<div class="land land--mid"><i></i></div><div class="land land--front"><i></i></div><canvas class="fl-arc"></canvas><div class="fl-drops"></div><canvas class="fl-ship"></canvas>';
     var q = function (s) { return w.querySelector(s); };
     var sun = q(".fl-sun"), arc = q(".fl-arc"), drops = q(".fl-drops"), shipEl = q(".fl-ship"), ship = W.ship(shipEl), now = "", size = "", x = W.spring(0, 7, 0.95), y = W.spring(0, 7, 0.95), mxs = W.spring(0, 10, 1), ac = W.canvas(arc, 1.5);
     F = { el: w, sig: "", geo: null };
@@ -120,7 +120,7 @@
       if (!W0 || key === size && F.geo) return;
       size = key;
       var small = W0 <= 900;
-      F.geo = small ? { w: W0, h: H, x0: W0 * 0.13, x1: W0 * 0.87, y: H - 176, up: 26, s: clamp(W0 * 0.4, 140, 230) } : { w: W0, h: H, x0: W0 * 0.5, x1: W0 * 0.95, y: H * 0.5, up: H * 0.24, s: clamp(W0 * 0.2, 220, 330) };
+      F.geo = small ? { w: W0, h: H, x0: W0 * 0.13, x1: W0 * 0.87, y: H - 232, up: 30, s: clamp(W0 * 0.4, 140, 230) } : { w: W0, h: H, x0: W0 * 0.5, x1: W0 * 0.95, y: H * 0.5, up: H * 0.24, s: clamp(W0 * 0.2, 220, 330) };
       shipEl.style.width = F.geo.s + "px"; ship.fit();
       w.style.setProperty("--dw", (small ? 50 : clamp(W0 * 0.062, 66, 104)) + "px");
       var g = ac.g; ac.fit(); ac.clear();
@@ -173,10 +173,12 @@
       if (ampm && ampm.length === 2) { a = a % 12 + (/p/i.test(ampm[0]) ? 12 : 0); z = z % 12 + (/p/i.test(ampm[1]) ? 12 : 0); }
       var state = s.classList.contains("done") ? "done" : s.classList.contains("now") ? "now" : s.classList.contains("off") ? "off" : "later";
       var esc = function (t) { return t.replace(/[&<>"]/g, ""); };
-      return '<button type="button" tabindex="-1" class="fl-drop ' + state + '" data-slot="' + esc(s.getAttribute("data-slot")) + '" data-h="' + ((a + z) / 2).toFixed(2) + '"><i></i><span class="fl-card">' + (img && img.src ? '<img alt="" src="' + img.src.replace(/"/g, "") + '">' : "") + "</span><b>" + esc(s.getAttribute("data-slot")) + "</b><small>" + esc(b ? b.textContent.trim() : "") + "</small></button>";
+      return '<button type="button" tabindex="-1" class="fl-drop ' + state + '" data-slot="' + esc(s.getAttribute("data-slot")) + '" data-h="' + ((a + z) / 2).toFixed(2) + '"><i></i><span class="fl-card">' + (img ? '<img alt="" ' + (img.dataset.thumb ? 'data-thumb="' + img.dataset.thumb : 'src="' + img.src).replace(/[<>]/g, "") + '">' : "") + "</span><b>" + esc(s.getAttribute("data-slot")) + "</b><small>" + esc(b ? b.textContent.trim() : "") + "</small></button>";
     }).join("");
-    if (html === F.sig) return;
-    F.sig = html; F.drops.innerHTML = html; F.seat();
+    var sig = html.replace(/<img[^>]*>/g, "<img>");                       // the same pictures again are no reason to hang them again
+    if (sig === F.sig) return;
+    F.sig = sig; F.drops.innerHTML = html; F.seat();
+    if (window.rxtThumbs) window.rxtThumbs(F.drops);                      // small copies of the covers, made by app.js
   }
 
   // ------------------------------------------------------------ small things

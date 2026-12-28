@@ -229,6 +229,8 @@
     };
   })();
 
+  window.rxtThumbs = (el) => thumbs.watch(el);   // the Overview's flight (isles.js) hangs the same covers
+
   // ---------------------------------------------------------------- tooltip
   // Mouse: follows the pointer. Touch and keyboard: opens beside the thing you tapped or reached with Tab.
 

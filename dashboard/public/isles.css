@@ -50,7 +50,7 @@ html[data-desk="light"] body.app {
 }
 html[data-desk="light"]:has(body.app) { background: #f1ebdd; }
 body.app { background: var(--world); overflow-x: clip; }
-body.app .orbs { display: none; }
+body.app .page { overflow-x: clip; }
 
 /* ================================================================ 2. the header: an enamel plate with a gilded lower edge */
 body.app .header { box-shadow: none !important; }
@@ -376,6 +376,8 @@ body.app .app-foot { max-width: none; margin: 0; padding: 90px 0 0; }
   body.app .page-head > .ph-ticker { height: 40px; bottom: 24px; }
   body.app #page .card:not(:is(.grid, .stack, .style-grid, .modal) .card, .alert-card, .empty), body.app #page > :is(.grid, .style-grid), body.app #page > div > .grid { padding: 44px 0 66px; }
   body.app .tile { border-bottom: 0; }
+  .tab-new-btn { border: 0 !important; border-radius: 50% !important; background: var(--gold-foil) !important; box-shadow: inset 0 0 0 2px rgba(120, 78, 10, 0.35), inset 0 0 0 5px rgba(255, 246, 210, 0.45), 0 0 0 5px #0a2c21, 0 0 0 6.5px var(--gild), 0 12px 20px -6px rgba(0, 0, 0, 0.6) !important; }
+  html[data-desk="light"] .tab-new-btn { box-shadow: inset 0 0 0 2px rgba(120, 78, 10, 0.35), inset 0 0 0 5px rgba(255, 246, 210, 0.45), 0 0 0 5px #fbf4e4, 0 0 0 6.5px var(--gild), 0 12px 20px -6px rgba(80, 50, 0, 0.4) !important; }
   .foot-ship { width: 170px; top: -84px; right: 2vw; }
   .app-foot-line { margin: 26px var(--gutter) 0; padding-bottom: 6px; } .app-foot-sign { left: auto; right: 22px; bottom: 58px; font-size: 64px; }
   .more-links a { grid-template-columns: auto auto 1fr auto; } .more-isle { width: 54px; height: 54px; margin: -6px 0 -6px -4px; }
