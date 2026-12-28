@@ -13,7 +13,7 @@
     try {
       if (!q.loader) sessionStorage.setItem("rxt-loaded", "1");
       if (!q.welcome) sessionStorage.setItem("rxt-welcome", "1");
-      localStorage.setItem("rxt-desk-theme", q.t === "light" ? "light" : "dark");
+      localStorage.setItem("rxt-desk-theme", q.t === "light" ? "light" : "dark"); if (q.p === "land") localStorage.removeItem("rxt-me");
     } catch (e) {}
     var f = document.createElement("iframe"); f.setAttribute("aria-hidden", "true"); f.tabIndex = -1;
     f.style.cssText = "left:" + X + "px;top:" + Y + "px;width:" + w + "px;height:" + h + "px;transform:scale(" + z + ")";
