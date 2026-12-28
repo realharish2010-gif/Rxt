@@ -71,12 +71,12 @@
         Object.assign(pop.style, { left: p.x + "%", top: p.y + "%", width: p.w + "%", height: p.h + "%", transformOrigin: `${p.ox}% ${p.oy}%` });
         if (p.inside) { frame.insertBefore(pop, glare); } else card.append(pop);
       }
-      const watch = make("button", "reel-watch", `<span class="reel-watch-ic">${ICON.play}</span><span class="reel-watch-tx">Watch</span><span class="reel-watch-t">${clock(r.seconds)}</span>`);
+      const watch = make("button", "reel-watch btn", `<span class="reel-watch-ic">${ICON.play}</span><span class="reel-watch-tx">Watch</span><span class="reel-watch-t">${clock(r.seconds)}</span>`);
       watch.type = "button";
 
       const info = make("div", "reel-info"), n = r.numbers || {}, num = (v) => Number(v).toLocaleString("en-IN");
       const kind = make("p", "reel-kind"), title = make("h3", "reel-title"), line = make("p", "reel-line"), does = make("div", "reel-does");
-      kind.textContent = r.kind; title.textContent = r.title; line.textContent = r.line;
+      kind.textContent = r.kind; title.textContent = r.title; if (window.RXTKit && RXTKit.cw) RXTKit.cw(title); line.textContent = r.line;
       does.append(watch);
       if (/^https:\/\/www\.instagram\.com\//.test(r.link || "")) {
         const go = make("a", "reel-link", "<span>Instagram</span>"); go.href = r.link; go.target = "_blank"; go.rel = "noopener noreferrer";
