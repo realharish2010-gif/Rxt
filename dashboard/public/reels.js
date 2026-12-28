@@ -396,7 +396,7 @@
   function meet() {
     root.classList.add("is-met");
     if (calm.matches) return arrive();
-    x = -0.85; v = 0; goal = 0; kick();
+    x = -0.45; v = 0; goal = 0; kick();
   }
 
   // ---------------------------------------------------------------- the picture starts to move, silently

@@ -1,12 +1,13 @@
-// TEMPORARY test page: the landing page in a frame of any size, with a list of things to do to the slider.
-(async function () {
-  var q = new URLSearchParams(location.search), w = +(q.get("w") || 1440), h = +(q.get("h") || 900), todo = (q.get("do") || "top").split(","), z = +(q.get("z") || 1);
+// TEMPORARY test page: the landing page in frames of any size, each with a list of things to do to the slider.
+// ?a=w=1440&h=900&do=...  (url-encoded), b=, c=, d= ... placed in rows
+async function run(q, X, Y) {
+  var w = +(q.get("w") || 1440), h = +(q.get("h") || 900), todo = (q.get("do") || "top").split(","), z = +(q.get("z") || 1);
   var wait = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
   var pre = document.createElement("pre"), log = function (s) { pre.textContent += s + "\n"; };
-  if (q.get("side")) { pre.style.left = w * z + 8 + "px"; pre.style.top = 0; pre.style.width = "560px"; } else pre.style.top = h * z + 4 + "px";
+  pre.style.left = X + "px"; pre.style.top = Y + h * z + 2 + "px"; pre.style.width = w * z + "px";
   try { sessionStorage.setItem("rxt-loaded", "1"); } catch (e) {}
-  var f = document.createElement("iframe"); f.width = w; f.height = h; f.style.cssText = "width:" + w + "px;height:" + h + "px;transform-origin:0 0;transform:scale(" + z + ")"; f.allow = "autoplay"; f.setAttribute("aria-hidden", "true");
-  document.body.append(f, pre); f.src = q.get("src") || "/?zz";
+  var f = document.createElement("iframe"); f.width = w; f.height = h; f.style.cssText = "width:" + w + "px;height:" + h + "px;position:absolute;left:" + X + "px;top:" + Y + "px;transform-origin:0 0;transform:scale(" + z + ")"; f.allow = "autoplay"; f.setAttribute("aria-hidden", "true");
+  document.body.append(f, pre); f.src = "/?zz";
   while (!(f.contentWindow && f.contentWindow.location.href !== "about:blank" && f.contentDocument.querySelector(".reels.is-built"))) await wait(30);
   var W = f.contentWindow, D = f.contentDocument, $ = function (s) { return D.querySelector(s); };
   ["warn", "error"].forEach(function (m) { var o = W.console[m]; W.console[m] = function () { log("!" + m + " " + [].map.call(arguments, function (x) { return x && x.message || x; }).join(" ")); o.apply(W.console, arguments); }; });
@@ -41,5 +42,16 @@
     if (k === "fps") { var r = await frames(+(a[2] || 1500)); log("fps " + a[1] + " " + JSON.stringify(r)); }
     if (k === "say") { var v = $(".reel-film"), l = $(".reel-loop"); log([a[1] || i, "now " + now(), "class " + root.className, "loop " + (l ? (l.paused ? "paused" : "playing") + " " + l.currentTime.toFixed(2) + (l.classList.contains("on") ? " shown" : "") : "-"), "film " + (v ? (v.paused ? "paused" : "playing") + " " + v.currentTime.toFixed(2) + (v.muted ? " muted" : "") + (v.classList.contains("on") ? " shown" : "") : "-"), "btn " + D.querySelectorAll(".reel-watch")[now()].textContent, "said " + $(".reels-said").textContent.slice(0, 40), "docW " + D.documentElement.scrollWidth + "/" + W.innerWidth].join(" | ")); }
   }
-  document.title = "ready";
+}
+
+(async function () {
+  await new Promise(function (r) { setTimeout(r, 1500); });
+  var top = new URLSearchParams(location.search), x = 0, y = 0, row = 0, all = [], W = +(top.get("W") || 1900);
+  "abcdefgh".split("").forEach(function (k) {
+    if (!top.get(k)) return;
+    var q = new URLSearchParams(top.get(k).replace(/;/g, "&")), z = +(q.get("z") || 1), w = (q.get("w") || 1440) * z, h = (q.get("h") || 900) * z;
+    if (x + w > W) { x = 0; y += row; row = 0; }
+    all.push(run(q, x, y)); x += w + 8; row = Math.max(row, h + 34);
+  });
+  await Promise.all(all); document.title = "ready";
 })();

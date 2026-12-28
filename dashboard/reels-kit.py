@@ -49,9 +49,10 @@ def cover(still, name):
     return im
 
 
-def light(im):
-    """The room's light: the cover melted down to a few hundred bytes, and one clear colour from it for the small words."""
-    wide = im.crop((0, CH // 5, CW, CH * 9 // 10)).resize((96, 60), Image.LANCZOS)
+def light(im, top=20, bottom=90):
+    """The room's light: the cover melted down to a few hundred bytes, and one clear colour from it for the small words.
+    top and bottom (in %) say which stripe of the cover it comes from: the sky, the water, the wall."""
+    wide = im.crop((0, CH * top // 100, CW, CH * bottom // 100)).resize((96, 60), Image.LANCZOS)
     a = np.asarray(wide.filter(ImageFilter.GaussianBlur(9))).astype(float)
     grey = a @ [.3, .59, .11]
     a = grey[..., None] + (a - grey[..., None]) * 1.65         # more colour: the dark sheet takes some away
@@ -92,6 +93,7 @@ def main():
     p.add_argument("reel"); p.add_argument("--id", required=True); p.add_argument("--at", type=float, default=1.5)
     p.add_argument("--loop", type=float, default=3.4, help="seconds of silent preview")
     for k in ("kind", "title", "line", "link"): p.add_argument("--" + k, default="")
+    p.add_argument("--light", type=int, nargs=2, default=(20, 90), metavar=("TOP", "BOTTOM"), help="the stripe of the cover that lights the room, in %%")
     p.add_argument("--cut"); p.add_argument("--inside", action="store_true", help="the character runs off the picture's edge")
     p.add_argument("--save-cover")
     a = p.parse_args()
@@ -101,7 +103,7 @@ def main():
     im = cover(Image.open(still), a.id); still.unlink()
     if a.save_cover: im.save(a.save_cover)
     videos(a.reel, a.id, a.at, a.loop)
-    glow, tint = light(im)
+    glow, tint = light(im, *a.light)
     d = dict(id=a.id, kind=a.kind, title=a.title, line=a.line, seconds=round(seconds(a.reel), 1), numbers=dict(views=0, likes=0, when="in three days"),
              link=a.link, loop=True, tint=tint)
     if a.cut: d.update(pop=pop(Image.open(a.cut), a.id, a.inside), grow=.09, lift=6)
