@@ -150,7 +150,7 @@
       if (still() || !world) return;
       var s = seam(), far = Math.hypot(Math.max(s.x, s.w - s.x), Math.max(s.y, s.h - s.y)) + 20, at = " at " + s.x.toFixed(0) + "px " + s.y.toFixed(0) + "px)", ground = getComputedStyle(box).getPropertyValue("--ground").trim();
       box.style.setProperty("--was", was); box.classList.add("is-flooding");
-      [["var(--gold)", 0], [ground, 55]].forEach(function (x, i) {
+      [["var(--gold)", 0], [ground, 28]].forEach(function (x, i) {
         var w = make("i", "");
         w.style.background = x[0];
         world.insertBefore(w, dial);

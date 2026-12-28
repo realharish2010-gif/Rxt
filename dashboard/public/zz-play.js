@@ -5,7 +5,7 @@
 (function () {
   var q = new URLSearchParams(location.search), play = q.get("play");
   if (!play) return;
-  document.querySelector(".page").setAttribute("aria-hidden", "true");   // keeps the test browser's text copy of the page short
+  var veil = document.createElement("style"); veil.textContent = ".page, .page * { visibility: hidden !important }"; document.head.appendChild(veil);   // keeps the test browser's text copy of the page short
   var $ = function (s) { return document.querySelector(s); }, wait = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
   var till = async function (fn, ms) { for (var t = 0; t < (ms || 5000); t += 40) { try { var x = fn(); if (x) return x; } catch (e) {} await wait(40); } return null; };
   if (q.has("fresh")) { try { localStorage.removeItem("rxt-dose-tried"); localStorage.removeItem("rxt-dose-sound"); } catch (e) {} }
@@ -26,7 +26,8 @@
     await till(function () { return box() && $(".dose-post img.in"); }, 9000);
     await wait(500);
     box().scrollIntoView({ block: "start", behavior: "instant" });
-    await wait(play === "intro" ? 0 : 1900);
+    veil.remove();
+    await wait(play === "intro" ? 0 : 1700);
     var to = Number(q.get("to") || 105), t = Number(q.get("t") || 300);
     if (play === "hold") await drag(to, 450, true);
     if (play === "fling") { await drag(to, 200, true); freeze(0); }
