@@ -5,7 +5,7 @@
   var pre = document.createElement("pre"), log = function (s) { pre.textContent += s + "\n"; };
   if (q.get("side")) { pre.style.left = w * z + 8 + "px"; pre.style.top = 0; pre.style.width = "560px"; } else pre.style.top = h * z + 4 + "px";
   try { sessionStorage.setItem("rxt-loaded", "1"); } catch (e) {}
-  var f = document.createElement("iframe"); f.width = w; f.height = h; f.style.cssText = "width:" + w + "px;height:" + h + "px;transform-origin:0 0;transform:scale(" + z + ")"; f.allow = "autoplay";
+  var f = document.createElement("iframe"); f.width = w; f.height = h; f.style.cssText = "width:" + w + "px;height:" + h + "px;transform-origin:0 0;transform:scale(" + z + ")"; f.allow = "autoplay"; f.setAttribute("aria-hidden", "true");
   document.body.append(f, pre); f.src = q.get("src") || "/?zz";
   while (!(f.contentWindow && f.contentWindow.location.href !== "about:blank" && f.contentDocument.querySelector(".reels.is-built"))) await wait(30);
   var W = f.contentWindow, D = f.contentDocument, $ = function (s) { return D.querySelector(s); };

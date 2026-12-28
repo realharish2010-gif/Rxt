@@ -54,8 +54,8 @@ def light(im):
     wide = im.crop((0, CH // 5, CW, CH * 9 // 10)).resize((96, 60), Image.LANCZOS)
     a = np.asarray(wide.filter(ImageFilter.GaussianBlur(9))).astype(float)
     grey = a @ [.3, .59, .11]
-    a = grey[..., None] + (a - grey[..., None]) * 1.9          # more colour: the dark sheet takes some away
-    a = np.clip(a * 118 / max(40, a.mean()), 0, 255)           # and every Reel lights the room about as brightly
+    a = grey[..., None] + (a - grey[..., None]) * 1.65         # more colour: the dark sheet takes some away
+    a = np.clip(a * 100 / max(40, a.mean()), 0, 255)           # and every Reel lights the room about as brightly
     b = io.BytesIO(); Image.fromarray(a.astype("u1")).save(b, "webp", quality=72, method=6)
     px = np.asarray(im.resize((54, 96))).reshape(-1, 3) / 255
     hsv = np.array([colorsys.rgb_to_hsv(*p) for p in px])
