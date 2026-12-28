@@ -358,7 +358,7 @@
       // the scene leans with the pointer, and the camera moves in as you scroll
       px.to = over ? mx : 0.5; py.to = over ? my : 0.5; px.step(dt); py.step(dt);
       var ax = (px.x - 0.5), ay = (py.x - 0.5), low = 1 - rise, push = smooth(ramp(p, 0, 0.16)), end = ramp(p, 0.9, 1);
-      lands.back.style.transform = "translate3d(" + (-ax * w * 0.008).toFixed(1) + "px," + (low * h * 0.2 + push * h * 0.02).toFixed(1) + "px,0)";
+      lands.back.style.transform = "translate3d(" + (-ax * w * 0.008).toFixed(1) + "px," + (low * h * 0.2 + push * h * 0.02 + (tall ? 0 : h * 0.028)).toFixed(1) + "px,0)";
       lands.mid.style.transform = "translate3d(" + (-ax * w * 0.02).toFixed(1) + "px," + (low * h * 0.42 - ay * h * 0.008 + push * h * 0.035 + (tall ? 0 : h * 0.05)).toFixed(1) + "px,0) scale(" + (1 + push * 0.04).toFixed(4) + ")";
       lands.front.style.transform = "translate3d(" + (-ax * w * 0.045).toFixed(1) + "px," + (low * h * 0.62 - ay * h * 0.022 + push * h * 0.07).toFixed(1) + "px,0) scale(" + (1.02 + push * 0.1).toFixed(4) + ")";
       clouds.forEach(function (c) { c.el.style.transform = "translate3d(" + (-ax * w * 0.05 * c.d).toFixed(1) + "px," + (c.y - p * h * 0.35 * c.d + low * -h * 0.1).toFixed(1) + "px,0)"; });
