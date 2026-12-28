@@ -93,7 +93,8 @@ and how the pipeline previews, renders and finishes them.
 - **All text that appears on screen is in `meta.json`**, word for word, because only `meta.json`
   goes through the money-claims check. The pipeline checks this before rendering: every
   `.text(...)` string and `.counter(...)` number in `scene.py` must be written literally (no
-  variables or f-strings) and appear in `meta.json`, or the Reel fails.
+  variables, f-strings, loops or helper functions that pass the words on) and appear in
+  `meta.json`, or the Reel fails. `python reels_blender.py text <folder>` runs this check.
 - **No credentials.** `scene.py` runs without the job's tokens and keys; it needs none.
 
 ## Preview and fix
@@ -106,7 +107,9 @@ and how the pipeline previews, renders and finishes them.
   run of the scene (`film.json`). Fix every FAIL. Preview a frame from every place and the frames
   around each transition (a change of place is always smooth: both places are mixed for a few frames,
   which take twice as long to render).
-- The command prints how long each frame took and any Python errors.
+- `python reels_blender.py text <folder>` checks the on-screen text. Run it after your last change;
+  it must print `TEXT_CHECK PASS`.
+- The `stills` command prints how long each frame took and any Python errors.
 - Do not render the full video yourself. The pipeline does that on many machines, adds the music,
   the sound effects on your `events` and the voiceover on your `voice` lines, and makes the
   1080x1920 MP4.

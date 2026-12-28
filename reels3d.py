@@ -884,6 +884,11 @@ def unfinished(outdir, scene_name):
     return [n for n in (scene_name, "meta.json") if (pathlib.Path(outdir) / n).exists()]
 
 
+class Rejected(Exception):
+    """A director's finished Reel failed one of the pipeline's own checks. The message says what to fix,
+    and goes to the second try."""
+
+
 def continue_block(rel, scene_name, minutes):
     """Goes in front of the second session's prompt: finish the first one's Reel, don't start over
     (Harish, 2026-12-22)."""
@@ -1064,7 +1069,13 @@ def build(history, chosen, ask, outdir, remake=None, director=None, scene_name="
             print(f"::notice::Trying again with {model or 'the default model'} for up to {minutes:.0f} minutes"
                   + (f", continuing the unfinished Reel ({', '.join(left)})" if left else ""))
             resume = bool(left)
-        meta = director(outdir, chosen, history, remake, feedback, model=model, minutes=minutes, resume=resume)
+        try:
+            meta = director(outdir, chosen, history, remake, feedback, model=model, minutes=minutes, resume=resume)
+        except Rejected as e:
+            # Harish (2026-12-28): the second try must know why the first was turned down
+            print(f"::warning::The Reel was turned down: {str(e)[:600]}".replace("\n", " "))
+            feedback = f"\n\nYOUR LAST VERSION WAS TURNED DOWN by the pipeline's check. Fix all of this first:\n{e}"
+            continue
         if not meta:
             continue
         script = as_script(meta)
