@@ -164,7 +164,7 @@ body.app.neo #modal h3 { margin-bottom: 12px; }
   body.app.neo .days .keys { grid-row: 1; justify-content: flex-end; align-self: end; margin: 0 0 20px; padding: 0; } body.app.neo .days-line > .fn-grid, body.app.neo .days-line > :last-child:not(.keys):not(.card-head) { grid-row: 2; }
   body.app.neo .days-prints > .card-head { right: auto; left: 0; }
 }
-body.app.neo .rules-say { margin: 0; max-width: 21em; font: 400 clamp(24px, 2.15vw, 38px)/1.24 var(--hand); font-style: italic; font-variation-settings: "opsz" 28; letter-spacing: -.01em; color: var(--paper-2); text-wrap: pretty; } body.app.neo .rules-say b { font: 500 1em/1.2 var(--stand); font-variation-settings: "opsz" 28; color: #0a2519; box-shadow: 0 1px rgba(20, 110, 66, .55); }
+body.app.neo .rules-say { margin: 0; max-width: 21em; font: 400 clamp(24px, 2.15vw, 38px)/1.24 var(--hand); font-style: italic; font-variation-settings: "opsz" 28; letter-spacing: -.01em; color: var(--paper-2); text-wrap: pretty; } body.app.neo .rules-say b { font: 500 1em/1.2 var(--stand); font-variation-settings: "opsz" 28; color: var(--paper-ink); box-shadow: 0 1px rgba(31, 178, 115, .6); }
 @media (min-width: 901px) { body.app.neo .rules .card-head { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 0 40px; align-items: end; } }
 @media (max-width: 900px) { body.app.neo .rules-say { margin-top: 26px; } }
 body.app.neo .days .post-card .fmt { padding: 5px 9px 5px 8px; left: 0; bottom: 0; background: rgba(4, 21, 13, .82); text-shadow: none; }
