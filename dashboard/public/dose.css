@@ -61,7 +61,7 @@ body.app .dose h2 { display: grid; gap: 12px; margin: 0; font: 800 24px/0.95 var
 .dose-num > .off { width: 0; opacity: 0; }
 .dose-line { display: grid; margin: 24px 0 0; overflow: hidden; overflow: clip; font: 800 clamp(30px, 3.5vw, 50px)/0.98 var(--display); font-stretch: 72%; text-transform: uppercase; text-wrap: balance; }
 .dose-line > span { grid-area: 1 / 1; }
-body.app .dose #budget-note { margin: 12px 0 0; max-width: 56ch; min-height: 3em; font-size: 15px; line-height: 1.5; color: var(--soft); font-variant-numeric: tabular-nums; }
+body.app .dose #budget-note { margin: 12px 0 0; max-width: 56ch; min-height: 3em; font-size: 15px; line-height: 1.5; color: var(--soft); font-variant-numeric: tabular-nums; text-wrap: pretty; }
 
 /* posts of the kind this budget pays for; they fly out of the cap and back into it */
 .dose-posts { position: relative; align-self: stretch; min-height: 300px; transform-style: preserve-3d; }
@@ -131,8 +131,9 @@ body.app .dose .btn-ghost:hover { border-color: var(--on); }
   body.app .dose-post.still { height: 160px; margin-top: -80px; }
   .dose-post:nth-child(1) { --x: -88px; } .dose-post:nth-child(3) { --x: 88px; }
 }
+@media (max-width: 900px) { .dose { scroll-margin-top: 60px; } }
 @media (max-width: 640px) {
-  .dose { grid-template-columns: minmax(0, 1fr); margin-block: 30px 34px; padding-block: 26px 22px; scroll-margin-top: 60px; }
+  .dose { grid-template-columns: minmax(0, 1fr); margin-block: 30px 34px; padding-block: 26px 22px; }
   .dose-head { gap: 16px; align-items: center; }
   .dose-stops { gap: 6px; }
   .dose-stop b { font-size: 13px; } .dose-stop small { font-size: 12px; }
@@ -140,10 +141,10 @@ body.app .dose .btn-ghost:hover { border-color: var(--on); }
   .dose-sum output { flex-direction: column; align-items: flex-start; gap: 12px; font-size: 15px; }
   .dose-line { margin-top: 18px; font-size: 32px; min-height: 1.96em; align-content: end; }
   body.app .dose #budget-note { font-size: 14px; min-height: 4.5em; }
-  .dose-posts { position: absolute; right: 18px; top: 128px; width: 150px; height: 142px; min-height: 0; }
-  body.app .dose-post { width: 78px; height: 130px; margin: -65px 0 0 -39px; border-radius: 6px; }
-  body.app .dose-post.still { height: 98px; margin-top: -49px; }
-  .dose-post:nth-child(1) { --x: -44px; --y: 4px; } .dose-post:nth-child(2) { --x: 2px; --y: -4px; } .dose-post:nth-child(3) { --x: 47px; --y: 6px; }
+  .dose-posts { position: absolute; right: calc(var(--gutter) + 5px); top: 152px; width: 146px; height: 136px; min-height: 0; }
+  body.app .dose-post { width: 74px; height: 124px; margin: -62px 0 0 -37px; border-radius: 6px; }
+  body.app .dose-post.still { height: 93px; margin-top: -46px; }
+  .dose-post:nth-child(1) { --x: -42px; --y: 4px; } .dose-post:nth-child(2) { --x: 0px; --y: -2px; } .dose-post:nth-child(3) { --x: 42px; --y: 5px; }
   .dose-dial { width: 520px; height: 520px; margin-top: -380px; right: -220px; }
   .dose-foot { margin-top: 10px; }
   .dose-foot .row { flex: 1; } .dose-foot .row .btn { flex: 1; } .dose-foot .row #budget-save { flex: 2; }

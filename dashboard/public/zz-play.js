@@ -33,7 +33,7 @@
     if (play === "fling") { await drag(to, 200, true); freeze(0); }
     if (play === "set") await drag(to, 450);
     if (play === "freeze") { var was = box().dataset.state; drag(to, 260, true); await till(function () { return box().dataset.state !== was; }, 3000); await wait(t * 0.6); freeze(t); }
-    if (play === "seal") { await drag(to, 400); await wait(700); $("#budget-save").click(); await till(function () { return $(".dose-ring"); }, 6000); await wait(t * 0.6); freeze(t); }
+    if (play === "seal") { await drag(to, 400); await wait(700); var st = window.setTimeout; window.setTimeout = function (f, ms) { return ms === 1500 ? 0 : st.apply(window, arguments); }; $("#budget-save").click(); await till(function () { return $(".dose-ring"); }, 6000); await wait(t * 0.6); freeze(t); }
     if (play === "fps") {
       var gaps = [], work = [], last = 0, on = true, P = window.RxtCapsule.prototype, d0 = P.draw, s0 = P.step, cost = 0, draws = 0;
       P.draw = function (c) { var a = performance.now(); d0.call(this, c); cost += performance.now() - a; draws++; };

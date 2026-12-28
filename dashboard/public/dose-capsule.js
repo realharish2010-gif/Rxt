@@ -293,7 +293,7 @@
     var g = this.g, r = g.R + Math.max(6, g.R * 0.13), y = g.cy, ink = this.ink, lum = (ink[0] + ink[1] + ink[2]) / 765;
     var stretch = Math.max(0, this.tip - g.max) * 0.35;
     pill(c, g.x0 - (r - g.R), y, g.x1 + (r - g.R) + stretch, r);
-    var shade = c.createLinearGradient(0, y - r, 0, y + r), dark = [3, 9, 6];
+    var shade = c.createLinearGradient(0, y - r, 0, y + r), dark = blend([24, 44, 30], [3, 9, 6], lum);
     shade.addColorStop(0, rgba(dark, mix(0.2, 0.46, lum))); shade.addColorStop(0.35, rgba(dark, mix(0.1, 0.27, lum))); shade.addColorStop(1, rgba(dark, mix(0.06, 0.18, lum)));
     c.fillStyle = shade; c.fill();
     c.lineWidth = 1; c.strokeStyle = rgba(ink, 0.13); c.stroke();
