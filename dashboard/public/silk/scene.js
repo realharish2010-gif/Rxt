@@ -55,7 +55,7 @@
       g.lineCap = "round"; for (var i = 0; i < n; i++) { var k = i / (n - 1), rare = i === n >> 1; line(0, 1, k); g.strokeStyle = rare ? C.rare : i % 2 ? C.line2 : C.line; g.lineWidth = rare ? 1.3 : .9; g.globalAlpha = rare ? .95 : .5; g.stroke(); } g.globalAlpha = 1;
       /* the hours, cut into the inside of the dome */
       g.strokeStyle = C.soft; g.fillStyle = C.soft; g.textAlign = "center"; g.textBaseline = "middle"; g.font = "500 " + (G.sm ? 10 : 11.5) + 'px "Instrument Sans"';
-      for (var h = from; h <= to; h += 30) { var q = X(h), big = h % 180 === 0, a = P(q, -(G.sm ? 15 : 22)), z = P(q, -(G.sm ? 15 : 22) - (big ? 9 : 4)); g.globalAlpha = big ? .8 : .32; g.lineWidth = 1; g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(z[0], z[1]); g.stroke(); if (big && !G.sm) { var e = P(q, -46); g.globalAlpha = .72; g.fillText(T.hm(h), e[0], e[1]); } } g.globalAlpha = 1;
+      for (var h = from; h <= to; h += 30) { var q = X(h), big = h % 180 === 0, a = P(q, -(G.sm ? 15 : 22)), z = P(q, -(G.sm ? 15 : 22) - (big ? 9 : 4)); g.globalAlpha = big ? .8 : .32; g.lineWidth = 1; g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(z[0], z[1]); g.stroke(); if (big && !G.sm && !S.some(function (s) { return h > s.from && h < s.to; })) { var e = P(q, -46); g.globalAlpha = .72; g.fillText(T.hm(h), e[0], e[1]); } } g.globalAlpha = 1;
       /* a slot that has posted is closed silk; one that is open now fills as the sun crosses it; one to come is gold thread */
       S.forEach(function (s) {
         var a = X(s.from), z = X(s.to), c = s.off ? a : s.done ? z : clamp(x, a, z), R = C.r, N = G.sm ? 11 : 19, L = Math.max(4, Math.round((z - a) * 60));
