@@ -165,3 +165,4 @@ html.loader-on body.landing .appear { animation-delay: calc(var(--d, .05s) + 1.7
 /* ================================================================ 14. stillness, and paper */
 @media (prefers-reduced-motion: reduce) { .appear, .slide-cap::after, .sheet, .sheet-box { animation: none; } .o-post u path { animation: none; stroke-dashoffset: 0; } .say .w { opacity: 1; } .glint { display: none; } html.loader-on .loader { display: none; } }
 @media print { .loader, .rule, .glint, .band, .rosette, .thread { display: none !important; } }
+@media (max-width: 380px) { .reel-does { gap: 10px 12px; } }
