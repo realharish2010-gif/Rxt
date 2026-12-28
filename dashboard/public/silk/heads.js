@@ -37,7 +37,7 @@
   /* m: w, h (screen), Y (scrolled), t, band (height of the masthead), foot (where the foot begins), lampFoot [x, y, r], alarm, play, day */
   function flow(n, m) {
     var h = H[n] || H.overview, sd = SIDE[n] || SIDE.overview, U = 2 / m.h, a = m.w / m.h, thin = narrow(m.w, m.band), P = pill(n, m.w, m.band), k = smooth((m.Y - m.band * .30) / (m.band * .75)), s = sd[0];
-    var o = { hem: 1 - (m.band * (thin ? .70 : .72) - m.Y) * U, tilt: thin ? .10 : h[4][0] > 0 ? .16 : -.16, turn: h[2] + k * .5 * s, half: (thin ? .06 : .135) * sd[1], side: 0, wave: sd[2], many: sd[3], flow: 0, alarm: m.alarm, play: m.play }; if (IDLE[n]) IDLE[n](m.t, o);
+    var o = { hem: 1 - (m.band * (m.day ? thin ? .84 : .94 : thin ? .70 : .72) - m.Y) * U, tilt: thin ? .10 : h[4][0] > 0 ? .16 : -.16, turn: h[2] + k * .5 * s, half: (thin ? .06 : .135) * sd[1], side: 0, wave: sd[2], many: sd[3], flow: 0, alarm: m.alarm, play: m.play }; if (IDLE[n]) IDLE[n](m.t, o);
     var top = o.hem > 1 + a * Math.abs(o.tilt) + .5, end = 1 - (m.foot + m.h * .10 - m.Y) * U, low = end < -1.6, foot = top && m.Y > m.band;
     var A = foot ? [1.571 - .07 * s, end - 3.4, 3.4, .10, 1.4] : [1.571 + o.tilt, o.hem + 3.4, 3.4, .06, 1.3], B = [.05 * s, s * (a + (thin ? .045 : -.02) + (1 - k) * .95) + o.side, o.half, o.wave, o.many];
     var up = m.Y > P.y + P.r * 2.4, q = up ? m.lampFoot : [P.x, P.y, P.r], at = [(q[0] - m.w / 2) * U, 1 - (q[1] - m.Y) * U, q[2] * U, up ? 2.86 : P.a, .24];
