@@ -1116,7 +1116,7 @@
         if (v.live()) refresh();
       } catch (e) { save.disabled = range.disabled = false; if (dose) dose.fail(); oops(e, 6000); }
     };
-    $("#budget-go").onclick = () => { box.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" }); range.focus({ preventScroll: true }); };
+    $("#budget-go").onclick = () => { box.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }); range.focus({ preventScroll: true }); };
     draw();
   }
 

@@ -65,7 +65,7 @@
   Capsule.layout = function (w, pad) {
     var R = clamp(w * 0.052, 33, 60), over = Math.round(R * 0.42);
     var top = over + R, comb = top + R + Math.round(R * 0.36) + 6;
-    return { w: w, R: R, x0: pad, x1: w - pad, cy: top, comb: comb, tooth: Math.round(mix(11, 15, (R - 33) / 27)), h: comb + Math.round(R * 0.36) + 24, cap: R * 2.12, least: R * 3.55 };
+    return { w: w, R: R, x0: pad, x1: w - pad, cy: top, comb: comb, tooth: Math.round(mix(11, 15, (R - 33) / 27)), h: comb + Math.round(mix(11, 15, (R - 33) / 27) * 1.7) + 9, cap: R * 2.12, least: R * 3.55 };
   };
   P.size = function (w, pad) {
     var g = this.g = Capsule.layout(w, pad);

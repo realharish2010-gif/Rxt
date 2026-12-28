@@ -5,7 +5,7 @@
 
 .dose {
   --ground: #0c3527; --on: #e9f2ea; --soft: #a9c6b6;
-  position: relative; isolation: isolate; overflow: hidden; overflow: clip;
+  position: relative; isolation: isolate; overflow: hidden; overflow: clip; scroll-margin-top: 102px;
   display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 400px); column-gap: 40px;
   margin: 40px calc(50% - 50vw) 44px; padding: 40px calc(50vw - 50%) 34px;
   background: var(--ground); color: var(--on); transition: color 0.4s var(--ease);
@@ -25,7 +25,7 @@ html[data-desk="light"] .dose:not([data-state="room"]) .dose-dial { filter: brig
 .dose-ring { position: absolute; z-index: 2; border: 2px solid var(--gold); border-radius: 50%; }
 
 /* the head: its name, the three stops and the sound switch */
-.dose-head { grid-column: 1 / -1; display: grid; grid-template-columns: auto minmax(0, 660px) auto; justify-content: space-between; align-items: end; gap: 14px 40px; }
+.dose-head { grid-column: 1 / -1; display: grid; grid-template-columns: auto minmax(0, 660px) auto; justify-content: space-between; align-items: start; gap: 14px 40px; }
 body.app .dose h2 { display: grid; gap: 12px; margin: 0; font: 800 24px/0.95 var(--display); font-stretch: 72%; letter-spacing: 0.005em; text-transform: uppercase; color: inherit; }
 .dose h2::before { content: ""; width: 18px; height: 3px; background: var(--gold); }
 .dose-stops { display: flex; gap: 8px; }
@@ -56,7 +56,7 @@ body.app .dose h2 { display: grid; gap: 12px; margin: 0; font: 800 24px/0.95 var
 .dose-sum output > b { font: 800 clamp(108px, 13.4vw, 190px)/0.8 var(--display); font-stretch: 64%; letter-spacing: -0.02em; color: var(--on); font-variant-numeric: tabular-nums; }
 .dose-num { display: inline-flex; font: 800 clamp(108px, 13.4vw, 190px)/0.8 var(--display); font-stretch: 64%; letter-spacing: -0.02em; color: var(--on); font-variant-numeric: tabular-nums; }
 .dose-num > i { font-style: normal; }
-.dose-num > span { display: block; width: 0.5em; height: 0.8em; overflow: hidden; overflow: clip; overflow-clip-margin: 0.03em; transition: width 0.45s var(--spring), opacity 0.2s; }
+.dose-num > span { display: block; width: calc(1ch - 0.02em); height: 0.8em; overflow: hidden; overflow: clip; overflow-clip-margin: 0.03em; transition: width 0.45s var(--spring), opacity 0.2s; }
 .dose-num > span > span { display: block; white-space: pre; line-height: 1em; margin-top: -0.1em; transition: transform 0.55s cubic-bezier(0.22, 1.25, 0.36, 1); }
 .dose-num > .off { width: 0; opacity: 0; }
 .dose-line { display: grid; margin: 24px 0 0; overflow: hidden; overflow: clip; font: 800 clamp(30px, 3.5vw, 50px)/0.98 var(--display); font-stretch: 72%; text-transform: uppercase; text-wrap: balance; }
@@ -109,7 +109,7 @@ body.app .dose-set.on .dose-post {
 /* the scale and what to do next */
 .dose-scale { grid-column: 1 / -1; display: flex; justify-content: space-between; position: relative; height: 20px; font: 500 13px/20px var(--sans); color: var(--soft); font-variant-numeric: tabular-nums; }
 .dose.live .dose-scale span { position: absolute; top: 0; left: calc(var(--x) * 1px); translate: -50% 0; white-space: nowrap; }
-.dose.live .dose-scale .edge { translate: -100% 0; }
+.dose.live .dose-scale .edge:last-child { translate: -100% 0; }
 .dose-used { color: var(--on); }
 .dose-used::before { content: ""; position: absolute; left: 50%; bottom: 100%; margin: 0 0 -1px -4px; border: solid transparent; border-width: 0 4px 6px; border-bottom-color: currentColor; }
 .dose:not(.live) .dose-used { display: none; }
@@ -132,7 +132,7 @@ body.app .dose .btn-ghost:hover { border-color: var(--on); }
   .dose-post:nth-child(1) { --x: -88px; } .dose-post:nth-child(3) { --x: 88px; }
 }
 @media (max-width: 640px) {
-  .dose { grid-template-columns: minmax(0, 1fr); margin-block: 30px 34px; padding-block: 26px 22px; }
+  .dose { grid-template-columns: minmax(0, 1fr); margin-block: 30px 34px; padding-block: 26px 22px; scroll-margin-top: 60px; }
   .dose-head { gap: 16px; align-items: center; }
   .dose-stops { gap: 6px; }
   .dose-stop b { font-size: 13px; } .dose-stop small { font-size: 12px; }
