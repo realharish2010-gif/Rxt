@@ -148,13 +148,13 @@
     // The new colour bursts out of the cap and floods the band, a gold line running ahead of it.
     function flood(was) {
       if (still() || !world) return;
-      var s = seam(), far = Math.hypot(Math.max(s.x, s.w - s.x), Math.max(s.y, s.h - s.y)) + 20, at = " at " + s.x.toFixed(0) + "px " + s.y.toFixed(0) + "px)", ground = getComputedStyle(box).getPropertyValue("--ground").trim();
+      var s = seam(), far = Math.ceil(Math.hypot(Math.max(s.x, s.w - s.x), Math.max(s.y, s.h - s.y))) + 20, ground = getComputedStyle(box).getPropertyValue("--ground").trim();
       box.style.setProperty("--was", was); box.classList.add("is-flooding");
       [["var(--gold)", 0], [ground, 28]].forEach(function (x, i) {
         var w = make("i", "");
-        w.style.background = x[0];
+        w.style.cssText = "background:" + x[0] + ";width:" + far + "px;height:" + far + "px;left:" + (s.x - far / 2) + "px;top:" + (s.y - far / 2) + "px";
         world.insertBefore(w, dial);
-        var run = w.animate({ clipPath: ["circle(0px" + at, "circle(" + far.toFixed(0) + "px" + at] }, { duration: 850, delay: x[1], easing: "cubic-bezier(0.3, 0.05, 0.25, 1)", fill: "both" });
+        var run = w.animate({ transform: ["scale(0)", "scale(2)"] }, { duration: 850, delay: x[1], easing: "cubic-bezier(0.3, 0.05, 0.25, 1)", fill: "both" });
         run.onfinish = function () {                               // the floods before this one lie under it now
           if (i) { while (world.firstChild !== w) world.firstChild.remove(); box.style.setProperty("--was", ground); }
           if (world.querySelectorAll("i").length === 1) { w.remove(); box.classList.remove("is-flooding"); }

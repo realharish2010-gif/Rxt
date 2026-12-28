@@ -19,7 +19,7 @@ html[data-desk="light"] .dose[data-state="room"] { --ground: #0a6a48; --on: #f4f
 
 /* the world behind it: floods of colour (dose.js adds them) and an engraved dial that turns with the cap */
 .dose-world { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
-.dose-world i { position: absolute; inset: 0; }
+.dose-world i { position: absolute; border-radius: 50%; will-change: transform; }
 .dose-dial { position: absolute; z-index: 1; right: max(-180px, calc(50vw - 760px)); top: 50%; width: 760px; height: 760px; margin-top: -440px; background: url("/rosette.svg") center / contain no-repeat; opacity: 0.17; }
 html[data-desk="light"] .dose:not([data-state="room"]) .dose-dial { filter: brightness(0.42); opacity: 0.2; }
 .dose-ring { position: absolute; z-index: 2; border: 2px solid var(--gold); border-radius: 50%; }

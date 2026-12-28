@@ -39,9 +39,14 @@
       P.draw = function (c) { var a = performance.now(); d0.call(this, c); cost += performance.now() - a; draws++; };
       P.step = function (x) { var a = performance.now(), r = s0.call(this, x); cost += performance.now() - a; return r; };
       (function f(n) { if (last) gaps.push(n - last); last = n; if (on) requestAnimationFrame(f); })(performance.now());
-      var still = q.has("still"), t0 = performance.now(); if (still) await wait(3000); else for (var i = 0; i < 4; i++) { await drag(i % 2 ? 40 : 118, 520); await wait(260); }
+      var still = q.has("still"), t0 = performance.now(); if (still) await wait(3000); else for (var i = 0; i < 4; i++) { await drag(i % 2 ? Number(q.get('a') || 40) : Number(q.get('b') || 118), 520); await wait(260); }
       on = false; gaps.sort(function (a, b) { return a - b; });
       print((still ? "at rest" : "dragging") + " " + innerWidth + "x" + innerHeight + " dpr " + devicePixelRatio + "\nframes a second: " + (gaps.length / (performance.now() - t0) * 1000).toFixed(1) + "\nmiddle frame " + gaps[gaps.length >> 1].toFixed(1) + " ms, slowest in 20: " + gaps[Math.floor(gaps.length * 0.95)].toFixed(1) + " ms\ncapsule: " + draws + " drawings, " + (cost / Math.max(1, draws)).toFixed(2) + " ms of script each");
+    }
+    if (play === "failcheck") {
+      await drag(105, 350); await wait(700); $("#budget-save").click(); await wait(2500);
+      var e = document.querySelector(".toast, #toast, [role=status]");
+      print("value " + $("#budget-range").value + "\nsave hidden " + $("#budget-ask").hidden + ", disabled " + $("#budget-save").disabled + ", says " + $("#budget-save").textContent + "\nheld " + box().hasAttribute("data-hold") + "\nmessages: " + [].map.call(document.querySelectorAll("[class*=toast]"), function (x) { return x.textContent; }).join(" | "));
     }
     if (play === "check") await check();
     async function check() {
