@@ -153,9 +153,20 @@
   function wires() {
     $$("#settings .set", page).forEach(function (s) { if ($(".set-cv", s) || s.children.length < 2) return; var c = make("canvas", "set-cv"), ctl = s.children[1], x = ctl.id; s.insertBefore(c, ctl); T.cable(c, function () { if (x === "xpost") return !!$("button.on", ctl); if (x === "mode") { var b = $("button.on", ctl); return !!b && b.dataset.v === "auto"; } if (x === "ai-label") { b = $("button.on", ctl); return !!b && b.dataset.v === "true"; } return true; }, s); ctl.addEventListener("click", function () { if (c.pulse) c.pulse(); }); });
   }
-  /* 6e. new post, and adding to the queue: one thread strings together the tags you have picked, down to the seal */
+  /* 6e. new post, and adding to the queue: one thread strings together the tags you have picked. It leaves each tag at its hole, runs down
+     the margin, clear of every word, and ends at the seal; change a tag and it is tugged */
   function threadForm() {
-    ["#new-form", "#q-form"].forEach(function (q) { var f = $(q, page); if (!f || f._l || !$(".choice", f)) return; f._l = 1; var c = make("canvas", "wire"); f.insertBefore(c, f.firstChild); T.wire(c, function () { var r = c.getBoundingClientRect(); return $$(".choices", f).map(function (g) { var i = $("input:checked", g); return i && i.parentNode; }).concat([$('button[type="submit"]', f)]).filter(function (e) { return e && e.offsetWidth; }).map(function (e) { var b = e.getBoundingClientRect(); return [b.left - r.left + 21, b.top - r.top + b.height / 2]; }); }); f.addEventListener("change", function () { if (c.tug) c.tug(); pluck(165, .6); tick(1); }); });
+    ["#new-form", "#q-form"].forEach(function (q) {
+      var f = $(q, page); if (!f || f._l || !$(".choice", f)) return; f._l = 1; var c = make("canvas", "wire"), P = [], tug = [0, 0]; f.insertBefore(c, f.firstChild);
+      function pts() { var r = c.getBoundingClientRect(); return $$(".choices", f).map(function (g) { var i = $("input:checked", g); return i && i.parentNode; }).concat([$('button[type="submit"]', f)]).filter(function (e) { return e && e.offsetWidth; }).map(function (e) { var b = e.getBoundingClientRect(); return [b.left - r.left + 6, b.top - r.top + b.height / 2]; }); }
+      K.live(c, function (b, t, dt) {
+        var g = b.g, C = T.pal(), Q = pts(); K.spring(tug, 0, 38, dt, .32); Q.forEach(function (p, i) { if (!P[i]) P[i] = [[p[0], 0], [p[1], 0]]; K.spring(P[i][0], p[0], 90, dt, .7); K.spring(P[i][1], p[1], 90, dt, .7); }); P.length = Q.length; if (P.length < 2) return; g.lineCap = "round";
+        [[-2.6, C.line2, 1], [0, C.rare, 1.3], [2.6, C.on, 1.3]].forEach(function (s, n) {
+          g.beginPath(); P.forEach(function (p, i) { if (!i) return; var a = P[i - 1], ax = a[0][0], ay = a[1][0], bx = p[0][0], by = p[1][0], m = 11 + s[0], k = Math.min(26, Math.max(2, (by - ay) / 2 - 1)), w = tug[0] * (1 + n * .4) + Math.sin(t * .8 + i + n) * 1.2; g.moveTo(ax, ay + s[0]); g.bezierCurveTo(m + 2, ay + s[0], m, ay + k * .4, m, ay + k); g.bezierCurveTo(m + w, ay + (by - ay) * .35, m - w, ay + (by - ay) * .65, m, by - k); g.bezierCurveTo(m, by - k * .4, m + 2, by + s[0], bx, by + s[0]); });
+          g.strokeStyle = s[1]; g.lineWidth = s[2]; g.stroke();
+        });
+      }); f.addEventListener("change", function () { tug[1] = 60; c.wake(); pluck(165, .6); tick(1); });
+    });
   }
   /* 6f. music: every track is seven strings, tuned to a chord of its own */
   var CHORD = [[1, 1.25, 1.5, 1.875, 2, 2.5, 3], [1, 1.2, 1.5, 1.8, 2, 2.4, 3], [1, 1.333, 1.5, 1.667, 2, 2.667, 3], [1, 1.125, 1.5, 1.6875, 2, 2.25, 3]], KEYS = [110, 98, 130.8, 123.5, 87.3, 146.8];
