@@ -20,18 +20,18 @@
   function dressHead() {
     var head = $(":scope > .page-head", page); if (!head) { slab = null; return; }
     if ($(":scope > .ph-slab", head)) return;
-    var s = make("div", "ph-slab", '<div class="lamp"><div class="lamp-in"><i class="lamp-stone"></i></div></div>'); head.appendChild(s);
-    slab = { el: s, lamp: $(".lamp", s), inn: $(".lamp-in", s), d: 0 }; L.swept = performance.now(); wake(2600);
+    var s = make("div", "ph-slab", '<div class="torch"><div class="torch-in"><i class="torch-stone"></i></div></div>'); head.appendChild(s);
+    slab = { el: s, lamp: $(".torch", s), inn: $(".torch-in", s), d: 0 }; L.swept = performance.now(); wake(2600);
     head.addEventListener("pointerdown", function (e) {
       if (e.target.closest("a,button,input,.ph-ticker") || still()) return; var r = s.getBoundingClientRect(), i = make("i", "ring-out"); i.style.left = e.clientX - r.left + "px"; i.style.top = e.clientY - r.top + "px"; s.appendChild(i); setTimeout(function () { i.remove(); }, 1950);
     });
   }
   jobs.push(function (t, dt) {
     if (!slab || !slab.el.isConnected) return false; var r = slab.el.getBoundingClientRect(); if (r.bottom < 0) return false;
-    slab.d = slab.lamp.offsetWidth; slab.lamp.classList.add("is-lit"); slab.inn.style.setProperty("--sw", r.width + "px"); slab.inn.style.setProperty("--sh", r.height + "px");
+    slab.d = slab.torch.offsetWidth; slab.torch.classList.add("is-lit"); slab.inn.style.setProperty("--sw", r.width + "px"); slab.inn.style.setProperty("--sh", r.height + "px");
     var tx = mouse.x, ty = mouse.y, k = (t - L.swept) / 2200; if (!fine || !mouse.on) { tx = W * (.62 + .3 * Math.sin(window.scrollY * .004)); ty = r.height * .42 + r.top; } if (k < 1 && !still()) { tx = lerp(W * .05, tx, smooth(k)); }
     ease(L.x, tx, 60, dt); ease(L.y, ty, 60, dt); var x = L.x[0] - r.left, y = L.y[0] - r.top;
-    slab.lamp.style.transform = "translate3d(" + x.toFixed(1) + "px," + y.toFixed(1) + "px,0)"; slab.inn.style.transform = "translate3d(" + (slab.d / 2 - x).toFixed(1) + "px," + (slab.d / 2 - y).toFixed(1) + "px,0)";
+    slab.torch.style.transform = "translate3d(" + x.toFixed(1) + "px," + y.toFixed(1) + "px,0)"; slab.inn.style.transform = "translate3d(" + (slab.d / 2 - x).toFixed(1) + "px," + (slab.d / 2 - y).toFixed(1) + "px,0)";
     return Math.abs(L.x[1]) + Math.abs(L.y[1]) > 2;
   });
   /* the title's letters thicken near the light (magnet.js already makes them lean) */

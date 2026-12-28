@@ -35,18 +35,18 @@ body.landing :focus-visible { outline: 1.5px solid var(--champagne); outline-off
 .slab--jade { background: var(--jade); }
 .slab[data-slab="jade"] { --img: url("/stone/jade.avif?1"); --dim: 1; }
 .slab[data-slab="jade2"] { --img: url("/stone/jade2.avif?1"); --dim: 1; }
-.slab::before, .lamp-stone { background: var(--img) center / cover no-repeat; }
+.slab::before, .torch-stone { background: var(--img) center / cover no-repeat; }
 .slab::before { content: ""; position: absolute; inset: 0; opacity: var(--dim); transform: var(--turn, none); }
-.lamp { position: absolute; left: 0; top: 0; width: var(--ld); height: var(--ld); margin: calc(var(--ld) / -2) 0 0 calc(var(--ld) / -2); overflow: hidden; border-radius: 50%; will-change: transform; opacity: 0; transition: opacity 1.4s var(--out);
+.torch { position: absolute; left: 0; top: 0; width: var(--ld); height: var(--ld); margin: calc(var(--ld) / -2) 0 0 calc(var(--ld) / -2); overflow: hidden; border-radius: 50%; will-change: transform; opacity: 0; transition: opacity 1.4s var(--out);
   -webkit-mask: radial-gradient(closest-side, #000 0, rgba(0, 0, 0, .8) 30%, rgba(0, 0, 0, .34) 64%, transparent); mask: radial-gradient(closest-side, #000 0, rgba(0, 0, 0, .8) 30%, rgba(0, 0, 0, .34) 64%, transparent); }
-.lamp.is-lit { opacity: 1; }
-.lamp::after { content: ""; position: absolute; inset: 0; background: radial-gradient(closest-side, rgba(255, 240, 205, .3), rgba(255, 240, 205, .1) 42%, transparent 78%); mix-blend-mode: overlay; }
-.lamp-in { position: absolute; left: 0; top: 0; width: var(--sw, 100vw); height: var(--sh, 100vh); transform-origin: 0 0; will-change: transform; }
-.lamp-stone { position: absolute; inset: 0; transform: var(--turn, none); }
+.torch.is-lit { opacity: 1; }
+.torch::after { content: ""; position: absolute; inset: 0; background: radial-gradient(closest-side, rgba(255, 240, 205, .3), rgba(255, 240, 205, .1) 42%, transparent 78%); mix-blend-mode: overlay; }
+.torch-in { position: absolute; left: 0; top: 0; width: var(--sw, 100vw); height: var(--sh, 100vh); transform-origin: 0 0; will-change: transform; }
+.torch-stone { position: absolute; inset: 0; transform: var(--turn, none); }
 /* engraved under the hero, seen only in your light */
-.lamp-lines { position: absolute; left: 4%; bottom: -16%; width: 62vh; height: 62vh; background: var(--champagne); opacity: .8; -webkit-mask: url("/rosette.svg") center / contain no-repeat; mask: url("/rosette.svg") center / contain no-repeat; }
-.lamp-word { position: absolute; font: 400 clamp(20px, 2.1vw, 34px)/1 var(--ed); color: var(--champagne); white-space: nowrap; }
-.lamp-word--1 { left: 42%; top: 12%; } .lamp-word--2 { left: 88%; top: 27%; } .lamp-word--3 { left: 31%; top: 90%; } .lamp-word--4 { left: 41%; top: 72%; } .lamp-word--5 { left: 78%; top: 25%; font-size: 15px; display: none; }
+.torch-lines { position: absolute; left: 4%; bottom: -16%; width: 62vh; height: 62vh; background: var(--champagne); opacity: .8; -webkit-mask: url("/rosette.svg") center / contain no-repeat; mask: url("/rosette.svg") center / contain no-repeat; }
+.torch-word { position: absolute; font: 400 clamp(20px, 2.1vw, 34px)/1 var(--ed); color: var(--champagne); white-space: nowrap; }
+.torch-word--1 { left: 42%; top: 12%; } .torch-word--2 { left: 88%; top: 27%; } .torch-word--3 { left: 31%; top: 90%; } .torch-word--4 { left: 41%; top: 72%; } .torch-word--5 { left: 78%; top: 25%; font-size: 15px; display: none; }
 /* where you press, the rings spread */
 .ring-out { position: absolute; width: 10px; height: 10px; margin: -5px; border-radius: 50%; pointer-events: none; box-shadow: 0 0 0 .12px var(--celadon), 0 0 0 .7px rgba(163, 210, 182, 0), 0 0 0 .82px rgba(163, 210, 182, .6), inset 0 0 0 .16px var(--champagne); animation: ring-out 1.9s var(--out) forwards; }
 @keyframes ring-out { from { transform: scale(1); opacity: .95; } to { transform: scale(74); opacity: 0; } }
@@ -288,7 +288,7 @@ body.landing .stats b { font-weight: 600; color: var(--bone); }
   .ht { position: relative; left: auto; right: auto; top: auto; }
   .ht-a { font-size: 7.6vw; }
   .ht-b { font-size: 27.4vw; margin-left: -.05em; letter-spacing: -.045em; }
-  .lamp-word { display: none; }
+  .torch-word { display: none; }
   .ht-c { font-size: 15.5vw; margin: -.06em 0 0 .5em; }
   .cap { position: relative; right: auto; bottom: auto; width: 128vw; margin: -7vw 0 -4vw -21vw; order: 2; }
   .cap-hint { left: 24%; top: 91%; }
@@ -347,9 +347,9 @@ body.landing .stats b { font-weight: 600; color: var(--bone); }
   body.landing .scroll-cue i::after, .slide-word { animation: none !important; }
   .slide-word { color: rgba(238, 233, 218, .84); background: none; }
   .st-hand { height: auto; } .hand-stage { position: relative; }
-  .lamp { transition: none; } .ring-out { display: none; }
+  .torch { transition: none; } .ring-out { display: none; }
 }
-@media print { .slab, .lamp, .rule, .cap, .coin, .slide { display: none !important; } }
+@media print { .slab, .torch, .rule, .cap, .coin, .slide { display: none !important; } }
 
 /* ================================================================ 15. the first visit: the monogram on dark stone */
 .loader { background: var(--night) !important; }

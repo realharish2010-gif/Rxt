@@ -17,25 +17,25 @@
 
   /* ------------------------------------------------------------ the light: one lamp, every slab */
   part(function () {
-    var slabs = $$(".slab", top).filter(function (s) { return $(".lamp", s); }).map(function (s) { return { el: s, lamp: $(".lamp", s), inn: $(".lamp-in", s), w: 0, h: 0, d: 0, lit: false }; });
+    var slabs = $$(".slab", top).filter(function (s) { return $(".torch", s); }).map(function (s) { return { el: s, lamp: $(".torch", s), inn: $(".torch-in", s), w: 0, h: 0, d: 0, lit: false }; });
     var L = { x: [0, 0], y: [0, 0], s: [1, 0], hold: false };
-    sizes.push(function () { slabs.forEach(function (s) { s.w = s.el.offsetWidth; s.h = s.el.offsetHeight; s.d = s.lamp.offsetWidth; s.inn.style.setProperty("--sw", s.w + "px"); s.inn.style.setProperty("--sh", s.h + "px"); }); if (!L.x[0]) { L.x[0] = W * .74; L.y[0] = H * .5; } });
+    sizes.push(function () { slabs.forEach(function (s) { s.w = s.el.offsetWidth; s.h = s.el.offsetHeight; s.d = s.torch.offsetWidth; s.inn.style.setProperty("--sw", s.w + "px"); s.inn.style.setProperty("--sh", s.h + "px"); }); if (!L.x[0]) { L.x[0] = W * .74; L.y[0] = H * .5; } });
     jobs.push(function (t, dt) {
       var free = !mouse.on || t - mouse.t > (fine ? 9000 : 1400), tx = mouse.x, ty = mouse.y;
       if (free) { tx = W * (.56 + .34 * Math.sin(t * .00023)); ty = H * (.5 + .3 * Math.sin(t * .00031 + 1)); if (still()) { tx = W * .7; ty = H * .45; } }
       ease(L.x, tx, free ? 1.4 : 70, dt); ease(L.y, ty, free ? 1.4 : 70, dt); ease(L.s, L.hold ? 1.7 : 1, 26, dt);
       slabs.forEach(function (s) {
         var r = s.el.getBoundingClientRect(), on = r.bottom > 0 && r.top < H;
-        if (on !== s.lit) { s.lit = on; s.lamp.classList.toggle("is-lit", on); }
+        if (on !== s.lit) { s.lit = on; s.torch.classList.toggle("is-lit", on); }
         if (!on) return;
         var x = L.x[0] - r.left, y = L.y[0] - r.top, k = L.s[0], q = 1 / k, c = s.d / 2;
-        s.lamp.style.transform = "translate3d(" + x.toFixed(1) + "px," + y.toFixed(1) + "px,0) scale(" + k.toFixed(4) + ")";
+        s.torch.style.transform = "translate3d(" + x.toFixed(1) + "px," + y.toFixed(1) + "px,0) scale(" + k.toFixed(4) + ")";
         s.inn.style.transform = "translate3d(" + (c - x * q).toFixed(2) + "px," + (c - y * q).toFixed(2) + "px,0) scale(" + q.toFixed(5) + ")";
       });
     });
     top.addEventListener("pointerdown", function (e) {
       if (e.button || e.target.closest("a,button,input,.reels-shelf")) return;
-      var st = e.target.closest(".st, .band"), sl = st && $(".slab", st); if (!sl || !$(".lamp", sl)) return;
+      var st = e.target.closest(".st, .band"), sl = st && $(".slab", st); if (!sl || !$(".torch", sl)) return;
       L.hold = true; if (still()) return;
       var r = sl.getBoundingClientRect(), i = doc.createElement("i"); i.className = "ring-out"; i.style.left = e.clientX - r.left + "px"; i.style.top = e.clientY - r.top + "px"; sl.appendChild(i); setTimeout(function () { i.remove(); }, 1950);
     });
