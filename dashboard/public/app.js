@@ -1135,7 +1135,7 @@
     const slotCards = slotOrder(s).map((name) => {
       const w = s.slots[name], p = t.posts.find((x) => whereSlot(x, s) === name);
       const hours = `<div class="slot-when">${esc(w.window[0])} to ${esc(w.window[1])}</div>`;
-      if (!plan.slots[name] && !p) return `<div class="slot off"><span class="thumb thumb-none" aria-hidden="true"></span><div class="slot-main"><div class="slot-name">${esc(name)}</div>${hours}<p>Not in the slot plan</p></div><span class="badge">Off today</span></div>`;
+      if (!plan.slots[name] && !p) return `<div class="slot off" data-slot="${esc(name)}"><span class="thumb thumb-none" aria-hidden="true"></span><div class="slot-main"><div class="slot-name">${esc(name)}</div>${hours}<p>Not in the slot plan</p></div><span class="badge">Off today</span></div>`;
       const [a, b] = w.window.map(hmToMin);
       const open = !p && now >= a && now < b;
       const made = !p && draft && draft.slot === name && whereDay(draft) === t.day;
@@ -1144,7 +1144,7 @@
         : made ? `<span class="badge warn">${o.autoPublish ? "Made, not posted" : "Ready, needs a yes"}</span>`
         : open ? '<span class="badge info">Open now</span>' : now >= b ? '<span class="badge bad">Missed</span>' : '<span class="badge">Later</span>';
       const pic = p || made ? folderOf(p || draft) : "";
-      return `<div class="slot ${p ? "done" : open || made ? "now" : ""}">
+      return `<div class="slot ${p ? "done" : open || made ? "now" : ""}" data-slot="${esc(name)}">
         ${pic ? `<button class="thumb" data-cover="${esc(pic)}" data-key="${esc(pic)}" aria-label="Open the ${esc(name)} post"></button>` : '<span class="thumb thumb-none" aria-hidden="true"></span>'}
         <div class="slot-main"><div class="slot-name">${esc(name)}</div>${hours}
           <p>${p ? esc(p.topic) : made ? esc(draft.topic) : ours ? `<a href="#/queue">${esc(ours.topic || "Our own upload")}</a>` : esc(planText(plan.slots[name], o.reels, name))}</p>

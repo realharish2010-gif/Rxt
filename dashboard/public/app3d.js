@@ -967,9 +967,6 @@ function onPage() {
   if (!document.body.classList.contains("app")) return;
   if (!init()) return;
   const name = currentPage();
-  // the Overview has no 3D piece any more (Dec 19, Harish's ask): no bottle and no small emblem there
-  mountSignature(name);
-  mountEmblem(name === "overview" ? "" : name);
   if (views.has("chart") && !views.get("chart").box.isConnected) { views.get("chart").dispose(); views.delete("chart"); }
 }
 document.addEventListener("rxt:page", onPage);
@@ -977,7 +974,7 @@ let pend = 0;
 const pageEl = document.getElementById("page");
 if (pageEl) new MutationObserver(() => {
   if (pend) return;
-  pend = requestAnimationFrame(() => { pend = 0; const h = document.querySelector("#page .page-head"); if (h && !h.querySelector(".ph3d, .sig3d")) onPage(); });
+  pend = requestAnimationFrame(() => { pend = 0; const h = document.querySelector("#page .page-head"); if (h) onPage(); });
 }).observe(pageEl, { childList: true });
 document.addEventListener("rxt:chart", mountChart);
 let resizeT = 0;

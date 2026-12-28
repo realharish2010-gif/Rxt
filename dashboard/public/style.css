@@ -741,11 +741,7 @@ body.app .ov-stats .tile .sub { margin-top: auto; padding-top: 8px; }
 .music-genre-tracks .music-link { width: auto; min-width: 130px; padding: 4px 8px; font-size: 12.5px; }
 
 /* ================================================================ 13. 3D pieces (app3d.js) */
-.ph-title { position: relative; padding-left: 128px; }
-.ph3d { position: absolute; left: -22px; top: 50%; width: 150px; height: 124px; transform: translateY(-54%); pointer-events: none; opacity: 0; transition: opacity 0.8s var(--ease); }
-.ph3d.is-live { opacity: 1; }
-.ph-title:not(:has(.ph3d.is-live)) { padding-left: 0; }
-.ph3d canvas, .chart3d canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.chart3d canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .chart3d { position: relative; height: clamp(150px, 24vw, 300px); margin: -6px -8px 0; opacity: 0; transition: opacity 0.6s ease; }
 .chart3d.is-live { opacity: 1; }
 .chart3d-ticks { position: absolute; inset: 0; pointer-events: none; }
@@ -952,60 +948,6 @@ body.app #page { padding-top: 0; }
   body.app #page::before { content: ""; position: absolute; top: 0; bottom: 0; left: calc(var(--gutter) - 18px); width: 1px; background: rgba(8, 122, 80, 0.22); pointer-events: none; }
 }
 
-/* ---- the masthead */
-body.app .page-head {
-  position: relative; isolation: isolate; overflow: hidden;
-  align-items: flex-end; gap: 22px 32px;
-  margin: 0 calc(50% - 50vw) 40px;
-  padding: clamp(44px, 6.2vw, 92px) calc(50vw - 50%) clamp(34px, 4vw, 56px);
-  background: var(--ink); border-bottom: 0;
-  /* a perforated bottom edge, torn off a ledger book */
-  -webkit-mask: radial-gradient(circle at 9px 100%, transparent 4.5px, #000 5px) 0 0 / 18px 100% repeat-x;
-  mask: radial-gradient(circle at 9px 100%, transparent 4.5px, #000 5px) 0 0 / 18px 100% repeat-x;
-}
-/* engraved money lines, drifting slowly */
-body.app .page-head::before {
-  content: ""; position: absolute; inset: -12% -6%; z-index: -1; pointer-events: none;
-  background: rgba(242, 201, 76, 0.1);
-  -webkit-mask: url("/contours.svg") center / cover no-repeat;
-  mask: url("/contours.svg") center / cover no-repeat;
-  animation: ledger-drift 48s linear infinite alternate;
-}
-@keyframes ledger-drift { from { transform: translate3d(-2.5%, 1%, 0); } to { transform: translate3d(2.5%, -2%, 0); } }
-/* the doctor's signature, once per screen */
-body.app .page-head::after {
-  content: "Rx"; position: absolute; z-index: -1; right: max(2vw, calc(50vw - 50% - 40px)); bottom: -0.34em; pointer-events: none;
-  font: 400 clamp(150px, 21vw, 330px)/1 var(--script); color: rgba(228, 233, 225, 0.07);
-}
-/* the ledger line: page number and today's date */
-body.app .page-head > div:first-child::before {
-  content: var(--eyebrow, ""); display: block; margin-bottom: clamp(16px, 2vw, 26px); white-space: pre;
-  font: var(--caps); letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold);
-}
-body.app .page-head h1 {
-  font-size: clamp(42px, 6.3vw, 100px); font-stretch: 122%; font-weight: 840; line-height: 0.88; letter-spacing: -0.02em;
-  margin-bottom: 16px; color: var(--chalk); max-width: 16ch;
-}
-body.app .page-head h1 em { color: var(--gold); font-size: 1.04em; letter-spacing: -0.02em; }
-body.app .page-head p { color: #a9b2aa; font-size: 15px; line-height: 1.5; max-width: 56ch; }
-body.app .page-head p.muted { color: #a9b2aa; }
-body.app .page-head > :not(:first-child) { position: relative; }
-body.app .page-head .ph3d { left: -18px; width: 158px; height: 132px; }
-/* the signature piece: RXT's prescription bottle, standing in the Overview masthead (app3d.js) */
-body.app #page .page-head > .sig3d {
-  position: absolute; z-index: 0; right: clamp(10px, 4.5vw, 96px); top: clamp(6px, 1.6vw, 24px); bottom: clamp(58px, 6vw, 84px);
-  width: min(36vw, 480px); opacity: 0; transform: translateY(18px) scale(0.96);
-  transition: opacity 1.1s var(--ease), transform 1.4s var(--ease-out);
-  cursor: grab; touch-action: pan-y; -webkit-tap-highlight-color: transparent;
-}
-body.app #page .page-head > .sig3d.is-live { opacity: 1; transform: none; }
-body.app #page .page-head > .sig3d.grabbing { cursor: grabbing; }
-body.app #page .page-head > .sig3d canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-/* the title and the button stay above the bottle */
-body.app #page .page-head:has(> .sig3d) > :first-child { position: relative; z-index: 1; }
-body.app #page .page-head:has(> .sig3d) > .btn { position: relative; z-index: 2; }
-@media (max-width: 759px) { body.app #page .page-head > .sig3d { display: none; } }
-
 /* ---- the instrument strip: numbers hanging from the masthead */
 body.app #page:has(> .tiles.ov-stats) > .page-head,
 body.app #page:has(> #an-body > .tiles:first-child) > .page-head { margin-bottom: 0; -webkit-mask: none; mask: none; }
@@ -1086,8 +1028,6 @@ body.app .modal-box { border-top: 4px solid var(--ink); box-shadow: 0 40px 100px
 body.app .modal-box h2 { font-size: 36px; }
 
 /* ---- motion: the masthead settles, the numbers count in one after another */
-#page.enter .page-head::after { animation: rx-in 1.4s var(--ease) 0.12s both; }
-#page.enter .page-head > div:first-child::before { animation: rise-in 0.7s var(--ease) both; }
 @keyframes rx-in { from { opacity: 0; transform: translateY(24px) rotate(-8deg); } to { opacity: 1; transform: none; } }
 #page.enter .tiles.ov-stats, #page.enter #an-body > .tiles:first-child { animation: none; }
 #page.enter .tiles.ov-stats > .tile, #page.enter #an-body > .tiles:first-child > .tile { animation: rise-in 0.7s var(--ease) backwards; }
@@ -1120,21 +1060,11 @@ body.app .modal-box h2 { font-size: 36px; }
 }
 .ph-spark::after { left: -36px; top: -36px; width: 72px; height: 72px; border-radius: 50%; border: 1px solid var(--gold); opacity: 0; }
 
-/* in each masthead: a faint engraving behind the title, drifting a little slower than the page as you scroll */
-body.app .page-head > .ph-hands {
-  position: absolute; z-index: -1; left: 50%; top: 60%; width: min(104vw, 1400px);
-  transform: translate(-51.36%, -50.8%) translateY(calc(var(--sy, 0) * 0.28px));
-  -webkit-mask: linear-gradient(90deg, transparent 4%, #000 26%, #000 78%, transparent 97%);
-  mask: linear-gradient(90deg, transparent 4%, #000 26%, #000 78%, transparent 97%);
-}
-body.app .page-head > .ph-hands .ph-hand { background: rgba(228, 233, 225, 0.17); }
-body.app .page-head > .ph-hands .ph-hand::after { opacity: 0.38; }
-body.app .page-head > .ph-hands .ph-spark::before { opacity: 0.55; transform: scale(0.8); }
 /* they meet as the page opens */
-#page.enter .page-head > .ph-hands .ph-hand--l { animation: ph-meet-l 1.6s var(--ease-out) 0.1s both; }
-#page.enter .page-head > .ph-hands .ph-hand--r { animation: ph-meet-r 1.6s var(--ease-out) 0.1s both; }
-#page.enter .page-head > .ph-hands .ph-spark::before { animation: ph-spark 1.9s var(--ease) both; }
-#page.enter .page-head > .ph-hands .ph-spark::after { animation: ph-ring 1.4s var(--ease) 1.1s both; }
+#page.enter .page-head .ph-hands .ph-hand--l { animation: ph-meet-l 1.6s var(--ease-out) 0.1s both; }
+#page.enter .page-head .ph-hands .ph-hand--r { animation: ph-meet-r 1.6s var(--ease-out) 0.1s both; }
+#page.enter .page-head .ph-hands .ph-spark::before { animation: ph-spark 1.9s var(--ease) both; }
+#page.enter .page-head .ph-hands .ph-spark::after { animation: ph-ring 1.4s var(--ease) 1.1s both; }
 @keyframes ph-meet-l { from { opacity: 0; transform: translate3d(-26%, 6%, 0) rotate(4deg); } 40% { opacity: 1; } to { opacity: 1; transform: translateX(1.1%); } }
 @keyframes ph-meet-r { from { opacity: 0; transform: translate3d(26%, -6%, 0) rotate(-4deg); } 40% { opacity: 1; } to { opacity: 1; transform: translateX(-1.1%); } }
 @keyframes ph-spark { 0%, 55% { opacity: 0; transform: scale(0.2); } 72% { opacity: 1; transform: scale(1.25); } 100% { opacity: 0.55; transform: scale(0.8); } }
@@ -1168,17 +1098,12 @@ body.app #page .sr { opacity: 0; }
 body.app #page .sr.sr-in { opacity: 1; animation: rise-in 0.8s var(--ease) both; }
 
 @media (max-width: 900px) {
-  body.app .page-head > .ph-hands { width: 180vw; top: 66%; }
   .rx-welcome-band { width: 200vw; }
 }
 @media print { .rx-welcome, .ph-hands { display: none !important; } body.app #page .sr { opacity: 1; } }
 
 /* ---- phones and tablets */
 @media (max-width: 900px) {
-  body.app .page-head { margin-bottom: 26px; padding-top: 34px; padding-bottom: 30px; }
-  body.app .page-head h1 { font-size: clamp(34px, 10.4vw, 58px); max-width: none; }
-  body.app .page-head p { font-size: 14px; }
-  body.app .page-head::after { font-size: 150px; right: 2vw; }
   body.app[data-route="overview"] .tiles.ov-stats,
   body.app[data-route="analytics"] #an-body > .tiles:first-child { margin-bottom: 26px; }
   body.app[data-route="overview"] .tiles.ov-stats > .tile,
@@ -1189,9 +1114,7 @@ body.app #page .sr.sr-in { opacity: 1; animation: rise-in 0.8s var(--ease) both;
 /* ================================================================ 16. motion, responsive, reduced motion */
 
 /* page changes: the title rises out of its line, then the content follows in order */
-#page.enter .page-head h1, #page.enter > h1 { animation: title-in 0.9s var(--ease) both; }
 #page.enter .page-head p { animation: rise-in 0.8s var(--ease) 0.08s both; }
-#page.enter .page-head h1 em, #page.enter > h1 em { display: inline-block; animation: em-in 1.1s var(--ease) 0.15s both; }
 #page.enter .card, #page.enter .tiles, #page.enter .post-card, #page.enter .callout, #page.enter .slot, #page.enter .run { animation: rise-in 0.75s var(--ease) backwards; animation-delay: 0.08s; }
 #page.enter .grid > :nth-child(2), #page.enter .post-grid > :nth-child(2), #page.enter > .card:nth-of-type(2) { animation-delay: 0.14s; }
 #page.enter .grid > :nth-child(3), #page.enter .post-grid > :nth-child(3), #page.enter > .card:nth-of-type(3) { animation-delay: 0.2s; }
@@ -1284,8 +1207,6 @@ body.app #page .sr.sr-in { opacity: 1; animation: rise-in 0.8s var(--ease) both;
   .sheet-box { padding: 34px 22px 24px; }
 }
 @media (max-width: 700px) {
-  .ph-title { padding-left: 78px; }
-  .ph3d { left: -14px; width: 96px; height: 84px; }
   body.app .tiles.ov-stats { grid-template-columns: 1fr 1fr; }
   body.app .ov-stats .ov-last { grid-column: 1 / -1; order: 3; min-height: 0; }
   body.app .ov-stats #followers-tile { order: 4; }

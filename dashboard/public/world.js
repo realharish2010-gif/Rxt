@@ -175,7 +175,7 @@
     function halves() { W.picture("ship-front").then(function (i) { front = i; }); W.picture("ship-back").then(function (i) { back = i; }); }
     function pad(n) { return (n < 10 ? "0" : "") + n; }
     function nearest(n) { for (var d = 0; d < YAWS; d++) { if (pics[n - d]) return n - d; if (pics[n + d]) return n + d; } return -1; }
-    S.load = load;
+    S.load = load; S.fit = c.fit;
     S.canOpen = function () { return !!(front && back); };
     // where a point of the ship sits on the canvas, in css pixels, from the numbers written when it was rendered
     S.at = function (key) {

@@ -49,7 +49,7 @@
       done.landing = true;
       LANDING.forEach(function (src) { add(src); });
     },
-    desk3d: function () { later(function () { if (document.body.classList.contains("app") && has3d()) add("/app3d.js", true); }, 500); },
+    desk3d: function () { if (!/^#\/analytics/.test(location.hash)) return; later(function () { if (document.body.classList.contains("app") && has3d()) add("/app3d.js", true); }, 500); },
   };
   if (!known) {
     LANDING.forEach(function (src) { var l = document.createElement("link"); l.rel = "preload"; l.as = "script"; l.href = src; document.head.appendChild(l); });
