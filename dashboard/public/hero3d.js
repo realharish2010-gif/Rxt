@@ -343,7 +343,7 @@ function start() {
         if (shown && document.documentElement.classList.contains("loader-done")) intro += dt;
         openLikePicture();
       } else intro = 1;
-    }
+    } else if (document.body.classList.contains("is-covered")) return;   // the Reels cover the whole screen: nothing to draw
     pose(t, dt, false);
     render();
   }

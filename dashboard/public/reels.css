@@ -13,14 +13,17 @@
   --night: #080d0a;
   position: relative; z-index: 3; isolation: isolate; overflow: clip;
   color: var(--chalk); color-scheme: dark;
-  padding: clamp(76px, 13vh, 150px) 0 clamp(96px, 15vh, 180px);
+  padding: clamp(76px, 13vh, 150px) 0 clamp(130px, 21vh, 236px);
   border-radius: clamp(28px, 3.4vw, 52px) clamp(28px, 3.4vw, 52px) 0 0;
 }
 /* the sheet fades into the dark page below it, so there is no edge to see */
 .reels::before {
   content: ""; position: absolute; inset: 0; z-index: -2; background: var(--night);
-  -webkit-mask: linear-gradient(#000 calc(100% - 200px), transparent); mask: linear-gradient(#000 calc(100% - 200px), transparent);
+  -webkit-mask: linear-gradient(#000 calc(100% - 120px), transparent); mask: linear-gradient(#000 calc(100% - 120px), transparent);
 }
+/* while it covers the whole screen, what's behind it rests (story.js says when): that keeps the slider smooth */
+body.landing.is-covered :is(.contours, .aura, .hero-3d) { visibility: hidden; }
+body.landing.is-covered .grain { animation-play-state: paused; }
 .reels-light { position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; -webkit-mask: linear-gradient(transparent, #000 34%, #000 62%, transparent 96%); mask: linear-gradient(transparent, #000 34%, #000 62%, transparent 96%); }
 .reels-light i { position: absolute; inset: -9% -7%; background: center / 100% 100% no-repeat; opacity: 0; visibility: hidden; }
 .reels-light::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse 74% 66% at 50% 52%, rgba(8, 13, 10, 0.3), rgba(8, 13, 10, 0.76) 88%); }
@@ -182,7 +185,7 @@
     --w: clamp(212px, calc((100svh - var(--header-h) - 322px) * 0.5625), min(76vw, 460px));
     --h: calc(var(--w) / 0.5625);
     --words: min(86vw, 470px); --below: 226px;
-    padding: 72px 0 104px; border-radius: 30px 30px 0 0;
+    padding: 72px 0 140px; border-radius: 30px 30px 0 0;
   }
   .reels-head { margin-bottom: 30px; gap: 12px; }
   .reels-head p { padding: 0; }
@@ -201,7 +204,7 @@
 }
 /* a phone on its side: short and wide */
 @media (min-width: 640px) and (max-height: 500px) {
-  .reels { --h: clamp(256px, calc(100svh - var(--header-h) - 22px), 420px); --aside: 30px; padding: 48px 0 84px; }
+  .reels { --h: clamp(256px, calc(100svh - var(--header-h) - 22px), 420px); --aside: 30px; padding: 48px 0 130px; }
   .reels-head { margin-bottom: 26px; }
   .reel-info { padding-bottom: 54px; }
   .reel-title { font-size: 31px; margin: 3px 0 7px; } .reel-line { font-size: 15px; line-height: 1.4; }
