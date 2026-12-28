@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated_at": "2026-12-28T07:59:58+00:00",
+ "updated_at": "2026-12-28T09:09:16+00:00",
  "reels": 2,
  "measured": 1,
  "other_reels": 12,
@@ -8,15 +8,15 @@
  "views_effect": {
   "n": 1,
   "weight": 1,
-  "raw": 7.15,
+  "raw": 7.03,
   "estimate": 1.63,
   "range80": [
    0.96,
-   2.8
+   2.77
   ],
   "range95": [
    0.72,
-   3.72
+   3.67
   ],
   "direction": "better",
   "confidence": "low"
@@ -56,7 +56,7 @@
    "metric": "watch_through",
    "label": "Share of the Reel watched",
    "viral": 0.675,
-   "others": 0.38,
+   "others": 0.374,
    "n": [
     1,
     12
@@ -115,5 +115,5 @@
    "score": 8.37
   }
  ],
- "updated": "2026-12-28T07:59:58+00:00"
+ "updated": "2026-12-28T09:09:16+00:00"
 }

@@ -3973,7 +3973,614 @@
    "patterns": [
     "each-shot-flows-visibly-into-the-next"
    ]
+  },
+  {
+   "id": "18132772456799824",
+   "group": "hit",
+   "account": "dudeperfect",
+   "niche": "sport and adventure",
+   "url": "https://www.instagram.com/reel/DhWItgfzQfr/",
+   "posted": "2026-12-24T21:11:20+00:00",
+   "watched_at": "2026-12-28T09:12:46+00:00",
+   "rel": 88.33,
+   "views": 1454175,
+   "opening_words": "Don't Touch The Barrel",
+   "subject": "people trying not to touch a barrel",
+   "environment": "indoor sports arena on an inflatable mat",
+   "look": "bright studio lighting, high angle wide shot, clean floor",
+   "camera": "static overhead view capturing the entire play area",
+   "story": "players hold sticks and push each other, trying to avoid touching the central barrel, leading to chaotic falls and laughter",
+   "ending": "one player crashes heavily into the barrel, knocking it over and causing mass laughter",
+   "why": "physical comedy, fast-paced action, and the suspense of who will mess up first keep viewers hooked",
+   "measured": {
+    "camera": {
+     "still": 1.0
+    },
+    "camera_moving": 0,
+    "duration": 37.6,
+    "cuts": 0,
+    "shot_s": 37.58,
+    "first_cut": null,
+    "motion": 0.65,
+    "opening_motion": 0.95,
+    "brightness": 46,
+    "colour": 15
+   },
+   "seen": "video",
+   "by": "gemini",
+   "patterns": [
+    "challenge-or-goal-stated-on-screen-immediately",
+    "each-step-escalates-the-last"
+   ]
+  },
+  {
+   "id": "18100351181257110",
+   "group": "hit",
+   "account": "hugomilgrau",
+   "niche": "cars",
+   "url": "https://www.instagram.com/reel/DhLQoqAIi6K/",
+   "posted": "2026-12-20T15:54:26+00:00",
+   "watched_at": "2026-12-28T09:12:46+00:00",
+   "rel": 5.72,
+   "views": 4376860,
+   "opening_words": "Pra quem não lembra",
+   "subject": "A musician talking to a crowd from a stage",
+   "environment": "An outdoor festival on a sunny day",
+   "look": "Bright daylight, vibrant clothing, large crowd under white tents",
+   "camera": "Handheld selfie-style shot facing the stage and the crowd",
+   "story": "The speaker tells about his past, shows a sign from the crowd, brings a friend on stage, and they thank everyone.",
+   "ending": "The speaker and his friends raise their hands to the cheering crowd.",
+   "why": "The emotional speech and the connection between the speaker and the large crowd create anticipation.",
+   "measured": {
+    "camera": {
+     "sideways": 1.0
+    },
+    "camera_moving": 100,
+    "duration": 90.0,
+    "cuts": 0,
+    "shot_s": 90.0,
+    "first_cut": null,
+    "motion": 5.12,
+    "opening_motion": 4.01,
+    "brightness": 39,
+    "colour": 36
+   },
+   "seen": "video",
+   "by": "gemini",
+   "patterns": [
+    "opening-on-a-vast-gathered-crowd",
+    "one-unbroken-take-carries-the-change"
+   ]
+  },
+  {
+   "id": "18144730246711774",
+   "group": "hit",
+   "account": "duolingo",
+   "niche": "brands",
+   "url": "https://www.instagram.com/reel/Dg-W4csxx2L/",
+   "posted": "2026-12-15T15:33:01+00:00",
+   "watched_at": "2026-12-28T09:12:46+00:00",
+   "rel": 4.64,
+   "views": 3303082,
+   "opening_words": "La-dum, ga-dum, ba-dah, I want a hamburger",
+   "subject": "Duolingo owl orders fast food",
+   "environment": "Fast food restaurant counter",
+   "look": "Mixed live-action background with animated cartoon characters",
+   "camera": "Static medium shot with sudden close-up cuts",
+   "story": "The green owl sings an order to a cashier, who listens silently and confusingly before the scene cuts back.",
+   "ending": "The owl adds a soda to the order while pointing with eyes closed.",
+   "why": "The contrast between an animated duolingo owl and a realistic anime-style cashier creates a humorous and surreal expectation.",
+   "measured": {
+    "camera": {
+     "still": 1.0
+    },
+    "camera_moving": 0,
+    "duration": 9.1,
+    "cuts": 3,
+    "shot_s": 2.27,
+    "first_cut": 4.5,
+    "motion": 0.43,
+    "opening_motion": 0.26,
+    "brightness": 40,
+    "colour": 46
+   },
+   "seen": "video",
+   "by": "gemini",
+   "patterns": [
+    "opening-pairs-things-that-don-t-belong",
+    "action-and-cuts-locked-to-music"
+   ]
+  },
+  {
+   "id": "18121659623011099",
+   "group": "hit",
+   "account": "mrbeast",
+   "niche": "big spectacle",
+   "url": "https://www.instagram.com/reel/DhGSfXqtB2v/",
+   "posted": "2026-12-18T17:30:05+00:00",
+   "watched_at": "2026-12-28T09:12:46+00:00",
+   "rel": 3.12,
+   "views": 16823768,
+   "opening_words": "Whatever I grabbed",
+   "subject": "human crane machine grabs prizes for person",
+   "environment": "game show studio set",
+   "look": "bright studio lighting, saturated primary colors",
+   "camera": "fast cuts, dynamic crane shots, steady tracking",
+   "story": "a person controls a suspended human who grabs prizes from a platform, tallying value against a countdown timer",
+   "ending": "they high-five after revealing bonus merch and tickets from a suitcase",
+   "why": "high-stakes countdown paired with unusual human claw mechanics creates suspense and engagement",
+   "measured": {
+    "camera": {
+     "sideways": 0.44,
+     "up or down": 0.14,
+     "still": 0.14,
+     "push-in": 0.13,
+     "pull-back": 0.09,
+     "shaky": 0.07
+    },
+    "camera_moving": 86,
+    "duration": 50.1,
+    "cuts": 34,
+    "shot_s": 1.43,
+    "first_cut": 2.33,
+    "motion": 2.76,
+    "opening_motion": 7.02,
+    "brightness": 38,
+    "colour": 41
+   },
+   "seen": "video",
+   "by": "gemini",
+   "patterns": [
+    "opening-pairs-things-that-don-t-belong",
+    "visible-count-leads-to-the-answer",
+    "numbers-made-visible-on-screen",
+    "person-acts-as-a-machine-or-object"
+   ]
+  },
+  {
+   "id": "17978343417187386",
+   "group": "hit",
+   "account": "financewithsharan",
+   "niche": "money",
+   "url": "https://www.instagram.com/reel/Dg1qiNRBJpa/",
+   "posted": "2026-12-12T06:30:05+00:00",
+   "watched_at": "2026-12-28T09:12:46+00:00",
+   "rel": 3.05,
+   "views": 1028351,
+   "opening_words": "Bengaluru has 80,000",
+   "subject": "Bengaluru's housing market and AI impact",
+   "environment": "various city streets, offices and digital animations",
+   "look": "clean high contrast video mixed with 3d charts",
+   "camera": "shifting between presenter, drone footage and 3d models",
+   "story": "shares alarming housing stats, compares past and present data, explains tech and ai influence, questions future affordability.",
+   "ending": "asking viewers to choose between buying and renting in the comments.",
+   "why": "high contrast between alarming housing stats and everyday reality creates strong curiosity about personal finances.",
+   "measured": {
+    "camera": {
+     "sideways": 0.62,
+     "still": 0.18,
+     "push-in": 0.15,
+     "up or down": 0.05
+    },
+    "camera_moving": 82,
+    "duration": 83.3,
+    "cuts": 24,
+    "shot_s": 3.33,
+    "first_cut": 2.83,
+    "motion": 2.64,
+    "opening_motion": 3.7,
+    "brightness": 29,
+    "colour": 19
+   },
+   "seen": "video",
+   "by": "gemini",
+   "patterns": [
+    "big-motion-in-the-very-first-frame"
+   ]
+  },
+  {
+   "id": "17970897068980415",
+   "group": "hit",
+   "account": "ranveer.brar",
+   "niche": "food",
+   "url": "https://www.instagram.com/reel/DhNl81Wg8Py/",
+   "posted": "2026-12-21T13:32:56+00:00",
+   "watched_at": "2026-12-28T09:12:46+00:00",
+   "rel": 2.82,
+   "views": 746302,
+   "subject": "A man transitioning from casual wear to party wear",
+   "environment": "A stylish, warmly lit modern living room",
+   "look": "Warm ambient lighting, chic neutral tones, and sleek interior decor",
+   "camera": "Handheld selfie-style panning shot, transitioning to a stable wide shot",
+   "story": "A man addresses the camera, then steps back to reveal his room, and suddenly a sharp transition transforms his casual outfit into a glamorous party suit, ending with energetic dancing.",
+   "ending": "The man dances energetically in his new outfit as the video fades out.",
+   "why": "The seamless wardrobe transition combined with charismatic energy and a catchy beat makes it engaging and satisfying to watch.",
+   "measured": {
+    "camera": {
+     "shaky": 0.78,
+     "still": 0.22
+    },
+    "camera_moving": 78,
+    "duration": 12.8,
+    "cuts": 2,
+    "shot_s": 4.25,
+    "first_cut": 4.67,
+    "motion": 3.88,
+    "opening_motion": 5.1,
+    "brightness": 40,
+    "colour": 39
+   },
+   "seen": "video",
+   "by": "gemini",
+   "patterns": [
+    "confident-face-close-to-the-lens",
+    "each-shot-flows-visibly-into-the-next"
+   ]
+  },
+  {
+   "id": "18140837323657928",
+   "group": "hit",
+   "account": "a24",
+   "niche": "film and photography",
+   "url": "https://www.instagram.com/reel/DhQcCUHx7h4/",
+   "posted": "2026-12-22T16:04:14+00:00",
+   "watched_at": "2026-12-28T09:12:46+00:00",
+   "rel": 2.71,
+   "views": 1552463,
+   "opening_words": "Don't worry she's",
+   "subject": "man and boy walking outdoors",
+   "environment": "park walkway near a river with city skyline",
+   "look": "warm daylight, natural colors, cinematic feel",
+   "camera": "side tracking shot, keeping pace with walkers",
+   "story": "Man and child talk as they walk, the child repeats a curse word, man reacts and trips the child, then apologizes.",
+   "ending": "The man and boy continue walking together amicably after apologizing.",
+   "why": "Unusual dynamic between the man and child creates curiosity and slight tension regarding what will happen next.",
+   "measured": {
+    "camera": {
+     "still": 0.59,
+     "sideways": 0.41
+    },
+    "camera_moving": 41,
+    "duration": 34.0,
+    "cuts": 1,
+    "shot_s": 17.0,
+    "first_cut": 14.08,
+    "motion": 1.68,
+    "opening_motion": 2.92,
+    "brightness": 34,
+    "colour": 24
+   },
+   "seen": "video",
+   "by": "gemini",
+   "patterns": [
+    "forbidden-words-from-an-unexpected-mouth",
+    "each-step-escalates-the-last",
+    "sudden-mild-cruelty-from-the-unexpected"
+   ]
+  },
+  {
+   "id": "18128195875928211",
+   "group": "hit",
+   "account": "masoudkipanya",
+   "niche": "animation",
+   "url": "https://www.instagram.com/reel/DgHT0nAtrca/",
+   "posted": "2026-11-24T06:30:03+00:00",
+   "watched_at": "2026-12-28T09:12:46+00:00",
+   "rel": 2.53,
+   "views": 290898,
+   "opening_words": "\"If The First Man Was White...\"",
+   "subject": "Reacting to a historical speech about human origins",
+   "environment": "Two split-screen footage sources",
+   "look": "Video collage with overlay subtitles and brand watermark",
+   "camera": "Split screen with a speaker reacting and vintage footage",
+   "story": "A speaker delivers a lecture while a reactor reacts, nods, and agrees with the statements in real-time until the video concludes.",
+   "ending": "The reactor smiles and claps as the vintage video ends.",
+   "why": "The speaker's confident delivery combined with the reactor's enthusiastic agreement creates curiosity and emotional engagement.",
+   "measured": {
+    "camera": {
+     "still": 0.75,
+     "sideways": 0.25
+    },
+    "camera_moving": 25,
+    "duration": 82.5,
+    "cuts": 5,
+    "shot_s": 13.75,
+    "first_cut": 20.67,
+    "motion": 3.09,
+    "opening_motion": 2.24,
+    "brightness": 36,
+    "colour": 35
+   },
+   "seen": "video",
+   "by": "gemini",
+   "patterns": [
+    "open-with-a-bold-claim",
+    "reactor-shown-alongside-the-source-footage"
+   ]
+  },
+  {
+   "id": "17878088496640213",
+   "group": "ordinary",
+   "account": "dudeperfect",
+   "niche": "sport and adventure",
+   "url": "https://www.instagram.com/reel/DhVdxCiTHoV/",
+   "posted": "2026-12-24T14:55:40+00:00",
+   "watched_at": "2026-12-28T09:12:46+00:00",
+   "rel": 0.87,
+   "views": 14396,
+   "opening_words": "Depression Can't Hit a Moving Target",
+   "subject": "DJs dancing enthusiastically behind DJ booth",
+   "environment": "Nightclub or outdoor party at night",
+   "look": "Dark setting with colorful flashing strobe and party lights",
+   "camera": "Dynamic shaky handheld camera with sudden movements and zooms",
+   "story": "DJs mixing music, then enthusiastically dancing and hyping up the crowd together",
+   "ending": "Group of enthusiastic DJs dancing and celebrating together behind the booth",
+   "why": "High energy music, enthusiastic dancing, and uplifting party atmosphere create contagious excitement",
+   "measured": {
+    "camera": {
+     "shaky": 0.82,
+     "pull-back": 0.13,
+     "up or down": 0.05
+    },
+    "camera_moving": 100,
+    "duration": 14.8,
+    "cuts": 5,
+    "shot_s": 2.47,
+    "first_cut": 0.5,
+    "motion": 6.29,
+    "opening_motion": 3.87,
+    "brightness": 20,
+    "colour": 60
+   },
+   "seen": "video",
+   "by": "gemini",
+   "patterns": [
+    "opening-line-speaks-straight-to-you",
+    "action-and-cuts-locked-to-music"
+   ]
+  },
+  {
+   "id": "18117112610621147",
+   "group": "ordinary",
+   "account": "duolingo",
+   "niche": "brands",
+   "url": "https://www.instagram.com/reel/DhGBorCBSBx/",
+   "posted": "2026-12-18T15:00:58+00:00",
+   "watched_at": "2026-12-28T09:12:46+00:00",
+   "rel": 0.86,
+   "views": 609761,
+   "subject": "Green animated characters walking in a line",
+   "environment": "Lush green grassy field under sunlight",
+   "look": "Bright, vibrant, 3D animated with detailed textures",
+   "camera": "Static low-angle medium shot tracking the moving characters",
+   "story": "A line of identical green characters in matching hats walk in unison across the grass.",
+   "ending": "The characters continue marching together in a synchronized line.",
+   "why": "The cute, synchronized movement and recognizable outfits create instant visual appeal and curiosity.",
+   "measured": {
+    "camera": {
+     "sideways": 1.0
+    },
+    "camera_moving": 100,
+    "duration": 16.0,
+    "cuts": 0,
+    "shot_s": 16.0,
+    "first_cut": null,
+    "motion": 10.33,
+    "opening_motion": 10.3,
+    "brightness": 39,
+    "colour": 69
+   },
+   "seen": "video",
+   "by": "gemini",
+   "patterns": [
+    "row-of-identical-figures-fills-opening",
+    "one-unbroken-take-carries-the-change",
+    "seamless-loop-with-no-visible-ending"
+   ]
+  },
+  {
+   "id": "18119920096836351",
+   "group": "ordinary",
+   "account": "financewithsharan",
+   "niche": "money",
+   "url": "https://www.instagram.com/reel/DgzywWNAKUK/",
+   "posted": "2026-12-11T13:06:55+00:00",
+   "watched_at": "2026-12-28T09:12:46+00:00",
+   "rel": 1.09,
+   "views": 366049,
+   "opening_words": "What would you tell me to convince me to have a base in Dubai?",
+   "subject": "Why having a base in Dubai is a no-brainer",
+   "environment": "Podcast studio and various exterior locations",
+   "look": "Professional interview lighting with dynamic stock footage cutaways",
+   "camera": "Static podcast shots mixed with dynamic aerial and street tracking",
+   "story": "Host asks finance expert why Dubai is great, expert gives three clear reasons with evidence, ending on safety and tax perks.",
+   "ending": "Direct call to action to watch the full video on YouTube.",
+   "why": "Clear, fast-paced bullet points answering a specific question with undeniable economic and cultural arguments.",
+   "measured": {
+    "camera": {
+     "still": 0.48,
+     "sideways": 0.38,
+     "push-in": 0.11,
+     "shaky": 0.02,
+     "up or down": 0.02
+    },
+    "camera_moving": 52,
+    "duration": 51.7,
+    "cuts": 25,
+    "shot_s": 1.99,
+    "first_cut": 1.92,
+    "motion": 1.16,
+    "opening_motion": 0.6,
+    "brightness": 16,
+    "colour": 15
+   },
+   "seen": "video",
+   "by": "gemini",
+   "patterns": []
+  },
+  {
+   "id": "18005997705101931",
+   "group": "ordinary",
+   "account": "ranveer.brar",
+   "niche": "food",
+   "url": "https://www.instagram.com/reel/DhQF_Ufgg0U/",
+   "posted": "2026-12-22T12:52:09+00:00",
+   "watched_at": "2026-12-28T09:12:46+00:00",
+   "rel": 0.54,
+   "views": 142446,
+   "opening_words": "Achha ab pata kaise chalega cake hua bhi hai ki nahi?",
+   "subject": "testing if a cake is ready in the oven",
+   "environment": "modern home kitchen with wooden shelves",
+   "look": "warm professional kitchen lighting, blue apron, white t-shirt",
+   "camera": "medium shot talking to camera, close-up in oven",
+   "story": "expert asks a question, shows test methods in oven, explains the center part, gives final advice",
+   "ending": "chef waves goodbye while summarizing the most important part",
+   "why": "quick expert tip on baking delivered with confident authority and clear visual demonstration",
+   "measured": {
+    "camera": {
+     "sideways": 0.59,
+     "shaky": 0.23,
+     "still": 0.18
+    },
+    "camera_moving": 82,
+    "duration": 28.0,
+    "cuts": 5,
+    "shot_s": 4.67,
+    "first_cut": 4.33,
+    "motion": 3.64,
+    "opening_motion": 4.29,
+    "brightness": 27,
+    "colour": 47
+   },
+   "seen": "video",
+   "by": "gemini",
+   "patterns": [
+    "opening-line-speaks-straight-to-you",
+    "common-mistake-shown-then-corrected"
+   ]
+  },
+  {
+   "id": "18097295078693629",
+   "group": "ordinary",
+   "account": "a24",
+   "niche": "film and photography",
+   "url": "https://www.instagram.com/reel/DhQTwVGR043/",
+   "posted": "2026-12-22T14:59:53+00:00",
+   "watched_at": "2026-12-28T09:12:46+00:00",
+   "rel": 0.74,
+   "views": 426229,
+   "opening_words": "This is the one thing I do.",
+   "subject": "celebrities playing a music quiz game show",
+   "environment": "studio stage with red curtain backdrop",
+   "look": "warm lighting, colorful typography, professional television production style",
+   "camera": "frequent jump cuts between interviewees with slight pans and zooms",
+   "story": "celebrities read lyrics, guess the songs, laugh, and compete for points in a trivia game",
+   "ending": "hosts read the final clue while the contestants listen intently",
+   "why": "seeing famous actors struggle with simple trivia lyrics creates fun, relatable, and humorous moments",
+   "measured": {
+    "camera": {
+     "still": 0.49,
+     "sideways": 0.33,
+     "up or down": 0.1,
+     "shaky": 0.04,
+     "pull-back": 0.03
+    },
+    "camera_moving": 51,
+    "duration": 90.0,
+    "cuts": 33,
+    "shot_s": 2.65,
+    "first_cut": 2.08,
+    "motion": 1.11,
+    "opening_motion": 0.78,
+    "brightness": 20,
+    "colour": 68
+   },
+   "seen": "video",
+   "by": "gemini",
+   "patterns": [
+    "drop-into-an-exchange-already-happening",
+    "high-status-person-fumbles-a-humble-task"
+   ]
+  },
+  {
+   "id": "18471801973191883",
+   "group": "ours",
+   "account": "ours",
+   "niche": "ours",
+   "url": "https://www.instagram.com/reel/Dhe2FjFMsox/",
+   "posted": "2026-12-28T06:20:55+00:00",
+   "watched_at": "2026-12-28T09:12:46+00:00",
+   "rel": null,
+   "views": null,
+   "opening_words": "I don't like how I look in this photo",
+   "subject": "desis judge wedding shagun envelopes",
+   "environment": "festive Indian wedding decor",
+   "look": "stop motion animation, warm lighting, vibrant colours",
+   "camera": "static framing",
+   "story": "discontented mother checks a wedding envelope, then daughter appears annoyed by her mother's preoccupation.",
+   "ending": "daughter asks mum to stop right now",
+   "why": "relatable cultural humour targeting Indian wedding envelope customs",
+   "measured": {
+    "camera": {
+     "still": 1.0
+    },
+    "camera_moving": 0,
+    "duration": 6.0,
+    "cuts": 1,
+    "shot_s": 3.0,
+    "first_cut": 2.83,
+    "motion": 0.27,
+    "opening_motion": 0.0,
+    "brightness": 27,
+    "colour": 75
+   },
+   "seen": "video",
+   "by": "gemini",
+   "patterns": [
+    "information-performed-by-characters"
+   ]
+  },
+  {
+   "id": "18131504680905356",
+   "group": "ours",
+   "account": "ours",
+   "niche": "ours",
+   "url": "https://www.instagram.com/reel/Dhdqaf8qv2I/",
+   "posted": "2026-12-27T19:19:45+00:00",
+   "watched_at": "2026-12-28T09:12:46+00:00",
+   "rel": null,
+   "views": null,
+   "opening_words": "in this town everyone knows the secret except me",
+   "subject": "financial scam warning told by animated coins",
+   "environment": "outdoor mountain landscape turning into city streets",
+   "look": "bright daylight, vibrant colors, cartoonish 3d animated characters",
+   "camera": "shifting angles, pulling back and tracking characters closely",
+   "story": "a coin tries a guaranteed double scheme, realizes the profit comes from new investors, calls police, exposes the boss",
+   "ending": "the scammer boss is caught with a packed suitcase",
+   "why": "engaging 3d characters explain financial scams with humor and clarity, keeping viewers hooked until the reveal",
+   "measured": {
+    "camera": {
+     "pull-back": 0.59,
+     "still": 0.21,
+     "sideways": 0.12,
+     "shaky": 0.08
+    },
+    "camera_moving": 79,
+    "duration": 25.0,
+    "cuts": 10,
+    "shot_s": 2.27,
+    "first_cut": 1.75,
+    "motion": 2.22,
+    "opening_motion": 7.0,
+    "brightness": 39,
+    "colour": 33
+   },
+   "seen": "video",
+   "by": "gemini",
+   "patterns": [
+    "information-performed-by-characters"
+   ]
   }
  ],
- "updated": "2026-12-27T10:11:33+00:00"
+ "updated": "2026-12-28T09:13:03+00:00"
 }

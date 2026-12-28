@@ -9,12 +9,12 @@
     {
      "option": "family and social money",
      "goal": "views",
-     "estimate": 1.55,
+     "estimate": 1.54,
      "n": 9,
      "confidence": "medium",
      "range80": [
-      1.07,
-      2.24
+      1.06,
+      2.23
      ],
      "posts": [
       "18119915555101374",
@@ -85,7 +85,7 @@
      "n": 7,
      "confidence": "medium",
      "range80": [
-      1.04,
+      1.03,
       1.32
      ],
      "posts": [
@@ -103,7 +103,7 @@
     {
      "option": "follow",
      "goal": "watch",
-     "estimate": 0.87,
+     "estimate": 0.86,
      "n": 9,
      "confidence": "medium",
      "range80": [
@@ -129,12 +129,12 @@
     {
      "option": "under 20 s",
      "goal": "watch",
-     "estimate": 1.17,
+     "estimate": 1.18,
      "n": 7,
      "confidence": "medium",
      "range80": [
       1.04,
-      1.32
+      1.33
      ],
      "posts": [
       "18062450498569203",
@@ -303,7 +303,7 @@
    "media_id": "18082291937765050",
    "hook": "WOULD YOU DATE HIM?",
    "genre": "red-flag-green-flag",
-   "x": 7.09,
+   "x": 6.71,
    "hook_type": "question",
    "structure": "skit or dialogue",
    "cta_type": "question to comment",
@@ -311,5 +311,5 @@
   }
  ],
  "explore_share": 0.33,
- "updated": "2026-12-28T07:59:58+00:00"
+ "updated": "2026-12-28T09:09:16+00:00"
 }
