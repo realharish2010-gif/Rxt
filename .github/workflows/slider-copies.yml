@@ -1,0 +1,52 @@
+# TEMPORARY, on the slider's own branch only: makes small web copies of seven finished Reels for the landing page.
+# It posts nothing, touches nothing the bot uses, and is taken out again once the copies are in.
+name: Slider copies (temporary)
+on:
+  push:
+    branches: [claude/featured-reels-slider-wxoxi0]
+    paths: [.github/workflows/slider-copies.yml]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  copies:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            dashboard/public
+            .github/workflows
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Make the copies
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          out=dashboard/public/reels; mkdir -p "$out"
+          while read -r name run folder; do
+            id=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run/artifacts" --jq ".artifacts[]|select(.name==\"reel-$run\")|.id")
+            mkdir -p "/tmp/$name"; gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "/tmp/$name/a.zip"
+            unzip -q -o "/tmp/$name/a.zip" -d "/tmp/$name"
+            find "/tmp/$name" -name '*.mp4' -printf '%P %s\n'
+            src=$(find "/tmp/$name" -path "*$folder*" -name reel.mp4 | head -1); [ -n "$src" ] || src=$(find "/tmp/$name" -name reel.mp4 | head -1)
+            ffprobe -v error -show_entries stream=codec_name,width,height,r_frame_rate,duration,bit_rate -of csv=p=0 "$src"
+            ffmpeg -v error -y -i "$src" -vf "scale=720:1280:flags=lanczos,format=yuv420p" -c:v libx264 -preset veryslow -profile:v high -crf 24 \
+              -maxrate 2200k -bufsize 4400k -g 60 -c:a aac -b:a 112k -ac 2 -movflags +faststart -map_metadata -1 "$out/$name.mp4" < /dev/null
+            rm -rf "/tmp/$name"
+          done <<'LIST'
+          chai 51341199319 2026-12-23_131827
+          gullak 51771686080 2026-12-25_103955
+          date 50744445803 2026-12-21_064444
+          pool 51576932177 2026-12-24_113921
+          submarine 51394512739 2026-12-23_173011
+          minimum 50629157984 2026-12-20_131121
+          rich 51231956474 2026-12-23_025253
+          LIST
+          ls -la "$out"
+      - name: Put them on this branch
+        run: |
+          git config user.name "carousel-bot"; git config user.email "carousel-bot@users.noreply.github.com"
+          git add dashboard/public/reels
+          git commit -m "Slider: small web copies of seven Reels" && git push
