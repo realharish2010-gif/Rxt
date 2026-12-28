@@ -20,7 +20,7 @@
   function dressHead() {
     var head = $(":scope > .page-head", page); if (!head) { slab = null; return; }
     if ($(":scope > .ph-slab", head)) return;
-    var s = make("div", "ph-slab", '<div class="lamp"><div class="lamp-in"><i class="lamp-stone"></i></div></div>'); head.insertBefore(s, head.firstChild);
+    var s = make("div", "ph-slab", '<div class="lamp"><div class="lamp-in"><i class="lamp-stone"></i></div></div>'); head.appendChild(s);
     slab = { el: s, lamp: $(".lamp", s), inn: $(".lamp-in", s), d: 0 }; L.swept = performance.now(); wake(2600);
     head.addEventListener("pointerdown", function (e) {
       if (e.target.closest("a,button,input,.ph-ticker") || still()) return; var r = s.getBoundingClientRect(), i = make("i", "ring-out"); i.style.left = e.clientX - r.left + "px"; i.style.top = e.clientY - r.top + "px"; s.appendChild(i); setTimeout(function () { i.remove(); }, 1950);

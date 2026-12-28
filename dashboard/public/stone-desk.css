@@ -53,7 +53,7 @@ html[data-desk="light"] body.app .page-head p, html[data-desk="light"] body.app 
 body.app .page-head > div:first-child::before { font: 400 15px/1.3 var(--sans); letter-spacing: 0; color: var(--gold-text); }
 body.app .page-head .ph-hello { background: none; box-shadow: none; padding: 0; margin: 0 0 14px; border-radius: 0; font: 400 clamp(21px, 1.9vw, 30px)/1.1 var(--display); color: var(--gold-text); }
 .ph-hello i { display: none; }
-body.app .page-head > .ph-hands { z-index: -1; width: min(1180px, 104%); left: auto; right: -9%; top: 47%; -webkit-mask: none; mask: none; }
+body.app .page-head > .ph-hands { z-index: -1; width: min(1240px, 88vw); left: auto; right: calc(50% - 50vw - 1vw); top: 40%; transform: translateY(-50%); -webkit-mask: none; mask: none; }
 body.app .page-head > .ph-hands .ph-hand { background: linear-gradient(90deg, #8a6a33, #e6cb93 60%, #fff0c9); opacity: .5; }
 body.app .page-head > .ph-hands .ph-hand--r { background: linear-gradient(270deg, #8a6a33, #e6cb93 60%, #fff0c9); }
 body.app .page-head > .ph-hands .ph-hand::after { content: none; }
@@ -121,8 +121,8 @@ body.app .spinner { background: conic-gradient(from 20deg, #b48f4c, #fff2c9, #c7
 /* ================================================================ 5. Overview */
 body.app[data-route="overview"] #page { display: flex; flex-direction: column; }
 body.app[data-route="overview"] #page > * { flex: none; }
-body.app[data-route="overview"] #page > .page-head { order: -3; padding-bottom: clamp(258px, 22vw, 330px); margin-bottom: 0; }
-body.app[data-route="overview"] #page > .ov-stats { order: -2; position: relative; z-index: 3; margin: clamp(-240px, -15.4vw, -196px) 0 74px; background: none !important; border-color: var(--edge-3) !important; border-bottom: 0 !important; }
+body.app[data-route="overview"] #page > .page-head { order: -3; padding-bottom: 352px; margin-bottom: 0; }
+body.app[data-route="overview"] #page > .ov-stats { order: -2; position: relative; z-index: 3; margin: -290px 0 138px; min-height: 226px; background: none !important; border-color: var(--edge-3) !important; border-bottom: 0 !important; }
 body.app[data-route="overview"] .ov-stats > .tile { padding: 20px 26px 22px 0 !important; margin: 0 26px 0 0 !important; border-right: 1px solid var(--edge-2) !important; min-height: 150px; }
 body.app[data-route="overview"] .ov-stats > .tile:last-child { border-right: 0 !important; margin-right: 0 !important; }
 body.app[data-route="overview"] .tiles.ov-stats .value { font-size: clamp(54px, 5.9vw, 104px); margin-top: 8px; cursor: ns-resize; touch-action: none; -webkit-user-select: none; user-select: none; position: relative; width: max-content; max-width: 100%; }
