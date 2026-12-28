@@ -159,7 +159,7 @@
         var th = [13, 8.4, 5.6, 2.6, 1.7][i], gl = g.createLinearGradient(0, 0, w, 0), c = clamp(lx / w, .02, .98);
         gl.addColorStop(0, "#0d6b43"); gl.addColorStop(Math.max(0, c - .28), "#1fb273"); gl.addColorStop(c, "#ffe7a0"); gl.addColorStop(Math.min(1, c + .28), "#1fb273"); gl.addColorStop(1, "#0d6b43");
         function trace(dy) { g.beginPath(); g.moveTo(pts[0][0], pts[0][1] + dy); for (var k = 1; k < pts.length - 1; k++) g.quadraticCurveTo(pts[k][0], pts[k][1] + dy, (pts[k][0] + pts[k + 1][0]) / 2, (pts[k][1] + pts[k + 1][1]) / 2 + dy); g.lineTo(w, pts[pts.length - 1][1] + dy); }
-        g.lineCap = "butt"; g.strokeStyle = "rgba(0,9,6,.6)"; g.lineWidth = th * 1.5; trace(th * 1.4 + 3); g.stroke();
+        g.lineCap = "butt"; g.strokeStyle = "rgba(0,9,6,.17)"; trace(th * .9 + 2); [2.6, 2, 1.45, .95, .5].forEach(function (q) { g.lineWidth = th * q + 1; g.stroke(); });   /* a soft shadow */
         s.glow *= Math.exp(-2.2 * dt); if (s.glow > .02) { g.strokeStyle = "rgba(255,214,110," + (.2 * s.glow).toFixed(3) + ")"; g.lineWidth = th + 16 * s.glow; trace(0); g.stroke(); }
         g.strokeStyle = gl; g.lineWidth = th; trace(0); g.stroke();
         if (th > 2) { g.strokeStyle = "rgba(1,24,14,.62)"; g.lineWidth = th * .34; trace(th * .33); g.stroke(); g.strokeStyle = "rgba(240,255,246,.62)"; g.lineWidth = Math.max(.7, th * .11); trace(-th * .25); g.stroke(); }
