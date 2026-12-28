@@ -55,7 +55,7 @@
   hem.addEventListener("pointermove", function (e) { hx = e.clientX; hemCv.wake(); }); hem.addEventListener("pointerleave", function () { hx = null; });
   hem.addEventListener("click", function () { if (route !== "overview") location.hash = "#/"; });
   K.live(hemCv, function (b, t) {
-    var g = b.g, w = b.w, h = b.h, C = T.pal(), n = clamp((IST.m - A0) / (B0 - A0), 0, 1); if (IST.m < 300) n = 1;   /* after midnight the day is still the one that ended */
+    var g = b.g, w = b.w, h = b.h, C = T.pal(), n = clamp((IST.m - A0) / (B0 - A0), 0, 1);
     function f(u, k) { var d = hx === null ? 0 : Math.exp(-Math.pow((u * w - hx) / 90, 2)); return h * (.16 + .68 * k) + Math.sin(u * 34 + k * 3 + t * .5) * .8 * (u > n ? 1.5 : .5) + d * (k - .5) * h * .3; }
     T.open(g, w, h > 8 ? 7 : 4, f, n, 1, t, { alpha: .8 }); T.cloth(g, w, f, 0, n, t, { folds: 1.2 });
     marks.forEach(function (s) { if (s.off) return; var a = (s.from - A0) / (B0 - A0) * w, z = (s.to - A0) / (B0 - A0) * w; g.fillStyle = C.gold; g.globalAlpha = .95; g.fillRect(a, 0, z - a, 1.6); [a, z].forEach(function (x) { g.fillRect(x - .7, 0, 1.4, h); }); g.globalAlpha = 1; });
