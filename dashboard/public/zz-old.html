@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#050f0b">
+  <meta name="color-scheme" content="light dark">
+  <title>RXT Marketing — Instagram on Autopilot</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/png" href="/favicon-64.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/silk/flex.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/silk/hand.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preconnect" href="https://raw.githubusercontent.com" crossorigin>
+  <script src="/loader.js"></script>
+  <link rel="stylesheet" href="/silk/kit.css?40">
+  <link rel="stylesheet" href="/silk/site.css?40">
+  <link rel="stylesheet" href="/silk/moves.css?40">
+  <link rel="stylesheet" href="/reels.css?40">
+  <link rel="stylesheet" href="/silk/desk.css?40">
+</head>
+<body class="landing">
+  <!-- First visit per tab: a branded loader (CSS only; loader.js decides if it plays, it always lifts itself). -->
+  <div class="loader" aria-hidden="true">
+    <div class="loader-mark">
+      <svg viewBox="0 0 120 120" fill="none" stroke-linecap="square" stroke-linejoin="miter">
+        <circle class="loader-ring" cx="60" cy="60" r="54"/>
+        <path class="loader-r" d="M38 88 V30 H62 C74 30 80 37 80 46 C80 55 74 62 62 62 H38"/>
+        <path class="loader-x" d="M58 62 L88 94 M88 66 L62 94"/>
+      </svg>
+    </div>
+    <span class="loader-count"></span>
+    <span class="loader-word">Filling the prescription</span>
+  </div>
+  <div class="page">
+    <div class="menu-backdrop" aria-hidden="true"></div>
+    <!-- The ground of the whole site: silk, engraved lines and the pill, one live scene behind everything (silk/world.js, silk/path.js). -->
+    <div class="world" id="world" aria-hidden="true"><canvas class="w-gl"></canvas></div>
+
+    <header class="header">
+      <a class="logo appear appear--soft" href="#top" style="--d:0.05s" aria-label="RXT Marketing">
+        <img class="logo-mark" src="/rxt-logo.png" width="181" height="74" alt="">
+        <span class="logo-tag landing-only" aria-hidden="true">Marketing<br>desk</span>
+      </a>
+
+      <nav id="site-nav" class="sidebar" aria-label="Primary">
+        <a href="#/" data-page="overview" class="appear appear--soft" style="--d:0.12s">Overview</a>
+        <a href="#/new" data-page="new" class="appear appear--soft" style="--d:0.18s">New post</a>
+        <a href="#/queue" data-page="queue" class="app-only">Queue</a>
+        <a href="#/slots" data-page="slots" class="app-only">Slots</a>
+        <a href="#/genres" data-page="genres" class="app-only">Genres</a>
+        <a href="#/music" data-page="music" class="app-only">Music</a>
+        <a href="#/styles" data-page="styles" class="app-only">Styles</a>
+        <a href="#/posts" data-page="posts" class="app-only">Posts</a>
+        <a href="#/analytics" data-page="analytics" class="appear appear--soft" style="--d:0.24s">Analytics</a>
+        <a href="#/learning" data-page="learning" class="app-only">Learning</a>
+        <a href="#/trends" data-page="trends" class="app-only">Trends</a>
+        <a href="#/runs" data-page="runs" class="app-only">Runs</a>
+        <a href="#/alerts" data-page="alerts" class="app-only">Alerts<span class="nav-count" id="alert-count" hidden></span></a>
+        <a href="#/reports" data-page="reports" class="appear appear--soft" style="--d:0.30s">Reports</a>
+        <a href="#/audit" data-page="audit" class="app-only">Activity</a>
+      </nav>
+
+      <div class="header-end">
+        <button class="hush coin-b" type="button" id="hush" aria-pressed="false" aria-label="Sound" title="Sound"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.6v4.8h3.4L12 18.4V5.6L7.4 9.6z"/><path class="w" d="M15.4 9.2a4 4 0 0 1 0 5.6M18 6.8a7.6 7.6 0 0 1 0 10.4"/><path class="x" d="m16 9.8 4.4 4.4m0-4.4L16 14.2"/></svg></button>
+        <a class="btn btn-sm header-cta appear appear--soft landing-only" href="#signin" data-signin style="--d:0.36s">Sign in</a>
+        <button class="desk-find coin-b app-only" type="button" data-find aria-label="Search" title="Search (Ctrl K)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.6 15.6 5 5"/></svg></button>
+        <div class="me app-only" id="me"></div>
+        <button class="burger" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Open menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </header>
+
+    <main class="landing-only" id="top">
+      <!-- The opening: AUTOPILOT cast in glass on RXT green silk (silk/world.js). The pill is the lamp: drag it, flick it, tap it open. -->
+      <section class="open" id="open" data-name="Autopilot" aria-labelledby="hero-title">
+        <picture class="w-pic" aria-hidden="true"><source media="(pointer: coarse) and (max-width: 699px)" srcset="/silk/reel/land/0.avif?1"><source media="(max-width: 860px), (max-aspect-ratio: 43/50)" srcset="/silk/open-tall.webp?9"><img src="/silk/open-wide.webp?9" alt="" fetchpriority="high" decoding="async"></picture>
+        <div class="o-weights" aria-hidden="true"><span>Shares ×5</span><span>Saves ×3</span><span>Comments ×2</span><span>Reach ×1</span><span>Measured after 3 days</span></div>
+        <h1 class="sr-only" id="hero-title">RXT's Instagram, on Autopilot, with you in charge</h1>
+        <p class="o-pre hand" aria-hidden="true"><span class="appear appear--mask" style="--d:.15s">RXT’s </span><span class="appear appear--mask" style="--d:.3s">Instagram, on</span></p>
+        <p class="o-post hand" aria-hidden="true"><span class="appear appear--mask" style="--d:.7s">with <u>you<svg viewBox="0 0 200 24" preserveAspectRatio="none"><path pathLength="1" d="M3 15C48 5 96 4 197 11C140 11 74 14 34 21"/></svg></u> in charge</span></p>
+        <div class="o-notes" id="capsule">
+          <button type="button" class="cap-open" aria-pressed="false"><span class="sr-only">Open the capsule</span></button>
+          <button type="button" class="note-dot" data-spot="gold" aria-describedby="spot-gold"><span class="sr-only">The gold half</span><i aria-hidden="true"></i><span class="note-card" id="spot-gold" role="tooltip"><b>The gold half</b>The results: every post measured three days after it goes out.</span></button>
+          <button type="button" class="note-dot" data-spot="seam" aria-describedby="spot-seam"><span class="sr-only">The seam</span><i aria-hidden="true"></i><span class="note-card" id="spot-seam" role="tooltip"><b>The seam</b>You. Preview, approve or step in before anything goes live.</span></button>
+          <button type="button" class="note-dot" data-spot="green" aria-describedby="spot-green"><span class="sr-only">The green half</span><i aria-hidden="true"></i><span class="note-card" id="spot-green" role="tooltip"><b>The green half</b>The plan: slots, formats and genres, set from the dashboard.</span></button>
+        </div>
+        <div class="o-foot">
+          <div class="o-lede appear appear--soft" style="--d:.8s">
+            <p class="hand">Plan, make and post three times a day.</p>
+            <p>Preview every slide, approve what goes live, and see what works by type, slot and format.</p>
+            <div class="acts"><a class="btn btn-lg" href="#signin" data-signin>Sign in <em>to the</em> dashboard</a><a class="btn btn-ghost" href="#/analytics">See <em>what’s</em> working</a></div>
+          </div>
+          <div class="rx appear appear--soft" style="--d:1s" role="group" aria-label="Prescription">
+            <span class="rx-mark" aria-hidden="true">Rx</span>
+            <dl><div><dt>Dose</dt><dd>3 posts a day</dd></div><div><dt>Slots</dt><dd>Morning, midday, evening</dd></div><div><dt>Clock</dt><dd data-ist>IST</dd></div></dl>
+          </div>
+        </div>
+        <a class="cue appear appear--soft" href="#reels" style="--d:1.3s"><span class="hand">The full prescription</span><i aria-hidden="true"></i></a>
+      </section>
+
+      <!-- Featured Reels: reels.js builds the shelf from reels/reels.json. -->
+      <section class="reels" id="reels" data-tone="ink" data-name="Reels" aria-labelledby="reels-title" aria-roledescription="carousel">
+        <img class="drape d-river" src="/silk/river.webp?9" width="1600" height="1000" alt="" loading="lazy" decoding="async" data-drift=".10">
+        <div class="reels-light" aria-hidden="true"></div>
+        <div class="reels-head">
+          <h2 class="fx" id="reels-title" data-w="92">Fresh from the feed</h2>
+          <p class="hand" data-reveal>Seven Reels made and posted by the desk. None runs past 25 seconds.</p>
+        </div>
+        <div class="reels-shelf">
+        <ul class="reels-rail"><li class="reels-hush" role="presentation" aria-hidden="true"></li></ul>
+        <div class="reels-nav">
+          <button type="button" class="reels-prev coin-b" aria-label="Previous Reel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 5.5-6.5 6.5 6.5 6.5"/></svg></button>
+          <div class="reels-dots" role="group" aria-label="Choose a Reel"></div>
+          <button type="button" class="reels-next coin-b" aria-label="Next Reel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.5 5.5 6.5 6.5-6.5 6.5"/></svg></button>
+        </div>
+        </div>
+        <p class="reels-said sr-only" aria-live="polite"></p>
+      </section>
+
+      <!-- The formula: five cords, each as thick as its weight. -->
+      <section class="st st-formula" id="formula" data-name="The formula" aria-labelledby="formula-title">
+        <h2 class="say" id="formula-title" data-words><span class="ln">Every post <em>is</em></span> <span class="ln ln-2 fx cut" data-w="118">Measured.</span> <span class="ln ln-3"><em>The next one</em> learns.</span></h2>
+        <div class="strings" id="strings">
+          <canvas aria-hidden="true"></canvas>
+          <dl class="wts" aria-label="How a post is scored">
+            <div><dt>Shares</dt><dd>×5</dd></div>
+            <div><dt>Saves</dt><dd>×3</dd></div>
+            <div><dt>Comments</dt><dd>×2</dd></div>
+            <div><dt>Reach</dt><dd>×1</dd></div>
+            <div><dt>Likes</dt><dd>×1</dd></div>
+          </dl>
+        </div>
+        <div class="tally-foot">
+          <div class="tally" id="score" aria-hidden="true"><span class="score-n cut">0</span><span class="score-t hand">Run across the cords to score a post.</span></div>
+          <p class="note" data-reveal>Three days after a post goes out, its reach, saves, shares and comments come back and are weighed. The calendar then leans toward what worked, and keeps trying a few new ideas.</p>
+        </div>
+      </section>
+
+      <!-- The routine: an engraved dial with four stops. -->
+      <section class="st st-routine" id="routine" data-name="The routine" aria-labelledby="routine-title">
+        <img class="drape d-swag" src="/silk/swag.webp?9" width="1100" height="1000" alt="" loading="lazy" decoding="async" data-drift="-.08">
+        <h2 class="fx" id="routine-title" data-w="96">Four steps,|every slot</h2>
+        <div class="dial" id="dial" role="slider" tabindex="0" aria-label="The routine, step by step" aria-valuemin="1" aria-valuemax="4" aria-valuenow="1" aria-valuetext="Plan">
+          <canvas class="dial-plate" aria-hidden="true"></canvas>
+          <img class="dial-bezel" src="/silk/bezel.avif?9" width="1400" height="1400" alt="" loading="lazy" decoding="async">
+          <span class="dial-knob" aria-hidden="true"></span>
+        </div>
+        <ol class="turns">
+          <li class="is-on"><button type="button" class="step-t" aria-expanded="true">Plan</button><div class="step-b"><div><p>The calendar picks the slot, the format and the topic, inside the daily limits.</p><a class="step-link lnk" href="#/slots">Slots<i class="arr" aria-hidden="true"></i></a></div></div></li>
+          <li><button type="button" class="step-t" aria-expanded="false">Make</button><div class="step-b"><div><p>A carousel or a Reel is made in RXT's style, with its caption and tags.</p><a class="step-link lnk" href="#/styles">Styles<i class="arr" aria-hidden="true"></i></a></div></div></li>
+          <li><button type="button" class="step-t" aria-expanded="false">Approve</button><div class="step-b"><div><p>Posts go out on their own, or wait for someone to preview every slide and approve.</p><a class="step-link lnk" href="#/">Overview<i class="arr" aria-hidden="true"></i></a></div></div></li>
+          <li><button type="button" class="step-t" aria-expanded="false">Learn</button><div class="step-b"><div><p>The numbers come back after three days and steer the next pick.</p><a class="step-link lnk" href="#/analytics">Analytics<i class="arr" aria-hidden="true"></i></a></div></div></li>
+        </ol>
+      </section>
+
+      <!-- Two giant rows on a length of silk: they slide with scroll and can be thrown. A signature writes itself across them. -->
+      <div class="band" id="band" data-name="Every day" aria-hidden="true">
+        <img class="band-silk" src="/silk/band.webp?9" width="1600" height="820" alt="" loading="lazy" decoding="async">
+        <div class="band-row band-row--1"><div class="band-track"><span>Plan it <i></i> Make it <i></i> Approve it <i></i> Learn from it <i></i> </span></div></div>
+        <div class="band-row band-row--2 hand"><div class="band-track"><span>three posts a day <i></i> every day <i></i> </span></div></div>
+        <span class="band-sign">RXT</span>
+      </div>
+
+      <!-- House rules: the prescription, printed like a banknote, and a magnifying glass for the fine print. -->
+      <section class="st st-label" id="label" data-name="House rules" aria-labelledby="label-title">
+        <div class="label-copy">
+          <h2 class="fx" id="label-title" data-w="96">House rules,|kept for you</h2>
+          <p class="note" data-reveal>The limits are built in. Anyone on the team can still step in with a post of their own, and every action carries a name.</p>
+          <p class="label-hint hand" aria-hidden="true">Slide the glass over the fine print.</p>
+        </div>
+        <div class="label-desk" id="desk">
+          <img class="drape d-cuff" src="/silk/cuff.webp?9" width="1000" height="760" alt="" loading="lazy" decoding="async" data-drift=".05">
+          <div class="rx-paper" role="group" aria-label="The daily limits">
+            <div class="rx-paper-head"><span class="rx-mark" aria-hidden="true">Rx</span><span>RXT Marketing desk</span><span class="rx-paper-no">No. 001</span></div>
+            <p class="micro" aria-hidden="true"><span>Every action logged by name. Every post measured after three days. One each, morning, midday, evening. At least 150 minutes apart. </span></p>
+            <dl>
+              <div><dt>Dose</dt><dd>3 posts a day</dd></div>
+              <div><dt>Interval</dt><dd>At least 150 minutes apart</dd></div>
+              <div><dt>Slots</dt><dd>One each: morning, midday, evening</dd></div>
+              <div><dt>Review</dt><dd>Every post measured after 3 days</dd></div>
+              <div><dt>Record</dt><dd>Every action logged by name</dd></div>
+            </dl>
+            <p class="micro" aria-hidden="true"><span>Preview, approve or step in before anything goes live. You set the rules and give the final yes. The bot plans, makes and measures. </span></p>
+            <div class="rx-paper-sign"><span class="rx-signature" aria-hidden="true">RXT</span><small>Educational content only. Not personalised financial advice.</small></div>
+            <span class="foil" aria-hidden="true"><i>RXT</i></span>
+          </div>
+          <div class="loupe" id="loupe" aria-hidden="true"><div class="loupe-glass"><div class="loupe-view"></div><span class="loupe-shine"></span></div><img src="/silk/loupe.avif?9" width="1200" height="1200" alt="" loading="lazy" decoding="async" draggable="false"></div>
+        </div>
+      </section>
+
+      <!-- The handover: two engraved hands meet over a rosette you can wind. Their sleeves are silk. -->
+      <section class="st st-hand" id="handover" data-name="The handover" aria-labelledby="handover-title">
+        <div class="hand-stage">
+          <canvas class="rosette" id="rosette" aria-hidden="true"></canvas>
+          <h2 id="handover-title"><span class="hand">Your call</span> <span class="fx" data-w="104" data-cw="no">meets its work.</span></h2>
+          <div class="hands" aria-hidden="true">
+            <span class="hand-side hand-side--l"><img src="/silk/cuff.webp?9" width="1000" height="760" alt="" loading="lazy" decoding="async"><span class="palm palm--l"></span></span>
+            <span class="hand-side hand-side--r"><img src="/silk/cuff.webp?9" width="1000" height="760" alt="" loading="lazy" decoding="async"><span class="palm palm--r"></span></span>
+            <canvas class="thread" id="thread"></canvas>
+          </div>
+          <p class="note" data-reveal>The bot plans, makes and measures. You set the rules and give the final yes. Every post starts where the two meet.</p>
+        </div>
+      </section>
+
+      <!-- Take it from here: flip the coin, or slide to sign in. -->
+      <section class="st st-cta" id="start" data-name="Take it from here" aria-labelledby="cta-title">
+        <img class="drape d-rise" src="/silk/rise.webp?9" width="1600" height="800" alt="" loading="lazy" decoding="async" data-drift="-.06">
+        <h2 class="fx" id="cta-title" data-w="112">Take it|from here.</h2>
+        <div class="coin" id="coin">
+          <span class="coin-shadow" aria-hidden="true"></span>
+          <canvas aria-hidden="true"></canvas>
+          <button type="button" class="coin-flip"><span class="sr-only">Flip the coin: post or wait</span></button>
+          <p class="coin-said hand" aria-live="polite"><span>Post or wait? Flick the coin.</span></p>
+        </div>
+        <div class="cta-foot">
+          <p class="note" data-reveal>The desk never leaves it to chance: it plans, measures and learns. The last word is still yours.</p>
+          <div class="slide" id="slide" data-signin-slide><span class="slide-fill" aria-hidden="true"></span><span class="slide-word" aria-hidden="true">Slide <em>to</em> sign in</span><span class="slide-cap" aria-hidden="true"></span></div>
+          <div class="acts"><a class="btn btn-lg" href="#signin" data-signin>Sign in <em>to the</em> dashboard</a><a class="btn btn-ghost" href="#/reports">Read <em>the</em> weekly report</a></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- An engraved rule down the side of the page: each mark is a section, and it can be dragged. -->
+    <nav class="rule landing-only" id="rule" aria-label="Sections"></nav>
+
+    <main id="page" class="app-only" tabindex="-1"></main>
+
+<nav class="tabbar app-only" aria-label="Main">
+      <a href="#/" data-page="overview"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10.5 12 3.8l8.5 6.7"/><path d="M5.5 9v10.2c0 .7.5 1.2 1.2 1.2h3.6v-6h3.4v6h3.6c.7 0 1.2-.5 1.2-1.2V9"/></svg><span>Home</span></a>
+      <a href="#/queue" data-page="queue"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 9.8h17M8 3.2v3.4M16 3.2v3.4"/><path d="M8 14h3.5M8 17h6"/></svg><span>Queue</span></a>
+      <a href="#/new" data-page="new" class="tab-new" id="tab-new" aria-label="New post"><span class="tab-new-btn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.5v13M5.5 12h13"/></svg></span><span>New</span></a>
+      <a href="#/posts" data-page="posts"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7.2" height="7.2" rx="1.6"/><rect x="13.3" y="3.5" width="7.2" height="7.2" rx="1.6"/><rect x="3.5" y="13.3" width="7.2" height="7.2" rx="1.6"/><rect x="13.3" y="13.3" width="7.2" height="7.2" rx="1.6"/></svg><span>Posts</span></a>
+      <button type="button" class="tab-more" id="tab-more" aria-controls="more-sheet" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5.5" cy="12" r="1.3" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.3" fill="currentColor" stroke="none"/><circle cx="18.5" cy="12" r="1.3" fill="currentColor" stroke="none"/></svg><span>More</span><span class="tab-dot" id="more-dot" hidden></span></button>
+    </nav>
+
+    <div class="more-sheet app-only" id="more-sheet" hidden>
+      <div class="more-box" role="dialog" aria-modal="true" aria-label="More pages">
+        <span class="more-grip" aria-hidden="true"></span>
+        <nav class="more-links" aria-label="More pages">
+        <a href="#/slots" data-page="slots"><span class="more-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.2 1.9"/><path d="M4.5 4.5 7 7M19.5 4.5 17 7"/></svg></span><span class="more-txt"><b>Slots</b><small>How many posts a day, and what each one is</small></span><span class="more-chev"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></span></a>
+        <a href="#/genres" data-page="genres"><span class="more-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="3.5" width="15" height="17" rx="2.2"/><path d="m10 9 5 3-5 3z"/></svg></span><span class="more-txt"><b>Genres</b><small>Your kinds of Reel, each with its own prompt</small></span><span class="more-chev"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></span></a>
+        <a href="#/music" data-page="music"><span class="more-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5.5l10.5-2v12.5"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17" cy="16" r="2.5"/></svg></span><span class="more-txt"><b>Music</b><small>Your tracks and which genres play them</small></span><span class="more-chev"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></span></a>
+        <a href="#/styles" data-page="styles"><span class="more-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="9" cy="10" r="1.3"/><circle cx="14.5" cy="8.8" r="1.3"/><circle cx="15.8" cy="13.8" r="1.3"/><path d="M12 20.5a2 2 0 0 1 0-4h1.5"/></svg></span><span class="more-txt"><b>Styles</b><small>How Reels look, and the skills behind them</small></span><span class="more-chev"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></span></a>
+        <a href="#/analytics" data-page="analytics"><span class="more-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20.5h16"/><path d="M6.5 16.5v-5M11 16.5V7M15.5 16.5v-7M20 16.5V4.5" /></svg></span><span class="more-txt"><b>Analytics</b><small>Why posts work, growth checks</small></span><span class="more-chev"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></span></a>
+        <a href="#/learning" data-page="learning"><span class="more-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0-3.5 10.9V17h7v-3.1A6 6 0 0 0 12 3z"/><path d="M9.5 20.5h5"/></svg></span><span class="more-txt"><b>Learning</b><small>What the bot learned and changed</small></span><span class="more-chev"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></span></a>
+        <a href="#/trends" data-page="trends"><span class="more-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 17.5 9 12l4 4 7.5-8.5"/><path d="M15 7.5h5.5V13"/></svg></span><span class="more-txt"><b>Trends</b><small>Instagram formats working now</small></span><span class="more-chev"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></span></a>
+        <a href="#/runs" data-page="runs"><span class="more-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span><span class="more-txt"><b>Runs</b><small>Every bot run and its steps</small></span><span class="more-chev"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></span></a>
+        <a href="#/alerts" data-page="alerts"><span class="more-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.2 16.5V11a5.8 5.8 0 0 1 11.6 0v5.5l1.7 2H4.5z"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/></svg></span><span class="more-txt"><b>Alerts<span class="nav-count" id="alert-count-more" hidden></span></b><small>Problems the bot has flagged</small></span><span class="more-chev"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></span></a>
+        <a href="#/reports" data-page="reports"><span class="more-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5h7.5l4.5 4.5v12.5H6.5z"/><path d="M13.5 3.5V8.5h5M9.5 13h6M9.5 16.5h6"/></svg></span><span class="more-txt"><b>Reports</b><small>Weekly recaps and reviews</small></span><span class="more-chev"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></span></a>
+        <a href="#/audit" data-page="audit"><span class="more-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h2M4 12h2M4 18h2M9.5 6H20M9.5 12H20M9.5 18H20"/></svg></span><span class="more-txt"><b>Activity</b><small>Who did what, and when</small></span><span class="more-chev"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></span></a>
+        </nav>
+        <div class="more-me" id="more-me"></div>
+      </div>
+    </div>
+
+        <footer class="stats landing-only">
+      <span class="stat"><b>RXT</b> Financial Health Clinic</span>
+      <span class="stat">Team dashboard · sign-in only</span>
+      <span class="stat">Every action logged by name</span>
+    </footer>
+  </div>
+
+<div id="signin" class="sheet" hidden>
+    <div class="sheet-box" role="dialog" aria-modal="true" aria-labelledby="signin-title">
+      <button class="sheet-close coin-b" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+      <h2 id="signin-title">Sign in <em>to</em> RXT</h2>
+      <p class="muted">Use your work account. Only people on the team list can get in.</p>
+      <div id="google-btn"></div>
+      <a id="github-btn" class="btn btn-ghost" href="/api/auth/github" hidden>Sign in with GitHub</a>
+      <button id="dev-btn" class="btn btn-ghost" type="button" hidden>Local test sign-in</button>
+      <p id="signin-error" class="error" role="alert" hidden></p>
+      <p id="signin-setup" class="muted small" hidden>Google sign-in is not set up yet. See the setup guide in dashboard/README.md.</p>
+    </div>
+  </div>
+
+  <div id="modal" class="modal" hidden>
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button class="modal-close coin-b" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+  <div id="tooltip" class="tooltip" role="tooltip" hidden></div>
+  <div id="toast" class="toast" role="status" hidden></div>
+
+  <!-- intel.js, find.js, the landing page's scripts and the 3D are fetched when they are needed (app.js, loader.js) -->
+  <script src="/silk/kit.js?40"></script>
+  <script src="/silk/reel.js?40"></script>
+  <script src="/silk/world.js?40"></script>
+  <script src="/silk/path.js?40"></script>
+  <script src="/silk/heads.js?40"></script>
+  <script src="/silk/threads.js?40"></script>
+  <script src="/silk/feel.js?40"></script>
+  <script src="/landing.js"></script>
+  <script src="/markdown.js"></script>
+  <script src="/silk/dose.js?40"></script>
+  <script src="/app.js"></script>
+  <script src="/silk/toys.js?40"></script>
+  <script src="/silk/desk.js?40"></script>
+</body>
+</html>
