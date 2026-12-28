@@ -1,0 +1,45 @@
+// TEMPORARY test page: the landing page in a frame of any size, with a list of things to do to the slider.
+(async function () {
+  var q = new URLSearchParams(location.search), w = +(q.get("w") || 1440), h = +(q.get("h") || 900), todo = (q.get("do") || "top").split(","), z = +(q.get("z") || 1);
+  var wait = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
+  var pre = document.createElement("pre"), log = function (s) { pre.textContent += s + "\n"; };
+  if (q.get("side")) { pre.style.left = w * z + 8 + "px"; pre.style.top = 0; pre.style.width = "560px"; } else pre.style.top = h * z + 4 + "px";
+  try { sessionStorage.setItem("rxt-loaded", "1"); } catch (e) {}
+  var f = document.createElement("iframe"); f.width = w; f.height = h; f.style.cssText = "width:" + w + "px;height:" + h + "px;transform-origin:0 0;transform:scale(" + z + ")"; f.allow = "autoplay";
+  document.body.append(f, pre); f.src = q.get("src") || "/?zz";
+  while (!(f.contentWindow && f.contentWindow.location.href !== "about:blank" && f.contentDocument.querySelector(".reels.is-built"))) await wait(30);
+  var W = f.contentWindow, D = f.contentDocument, $ = function (s) { return D.querySelector(s); };
+  ["warn", "error"].forEach(function (m) { var o = W.console[m]; W.console[m] = function () { log("!" + m + " " + [].map.call(arguments, function (x) { return x && x.message || x; }).join(" ")); o.apply(W.console, arguments); }; });
+  W.addEventListener("error", function (e) { log("!err " + e.message + " " + (e.filename || "").split("/").pop() + ":" + e.lineno); });
+  var st = D.createElement("style"); st.textContent = "html{scrollbar-width:none!important;scroll-behavior:auto!important}"; D.head.append(st);
+  await wait(400);
+  var root = $(".reels"), rail = $(".reels-rail");
+  function ev(el, type, x, y, kind, more) { el.dispatchEvent(new W.PointerEvent(type, Object.assign({ bubbles: true, cancelable: true, composed: true, clientX: x, clientY: y, pointerId: 7, isPrimary: true, pointerType: kind || "touch", button: type === "pointermove" ? -1 : 0, buttons: type === "pointerup" ? 0 : 1 }, more || {}))); }
+  function now() { return [].findIndex.call(D.querySelectorAll(".reel"), function (l) { return l.classList.contains("is-now"); }); }
+  function card() { return D.querySelectorAll(".reel-card")[now()]; }
+  function frames(ms) { return new Promise(function (r) { var t = [], s = W.performance.now(); (function go(n) { t.push(n); if (n - s < ms) W.requestAnimationFrame(go); else { var d = t.slice(1).map(function (v, i) { return v - t[i]; }).sort(function (a, b) { return a - b; }); r({ fps: Math.round(1000 * (t.length - 1) / (t[t.length - 1] - t[0])), p95: Math.round(d[Math.floor(d.length * .95)]), worst: Math.round(d[d.length - 1]) }); } })(s); }); }
+  var held = null;
+  for (var i = 0; i < todo.length; i++) {
+    var a = todo[i].split(":"), k = a[0], b;
+    if (k === "top") { b = rail.getBoundingClientRect(); W.scrollTo(0, W.scrollY + b.top - (a[1] ? +a[1] : 90)); }
+    if (k === "y") W.scrollTo(0, W.scrollY + root.getBoundingClientRect().top + +a[1]);
+    if (k === "abs") W.scrollTo(0, +a[1]);
+    if (k === "wait") await wait(+a[1]);
+    if (k === "go") D.querySelectorAll(".reels-dot")[+a[1]].click();
+    if (k === "next" || k === "prev") $(".reels-" + k).click();
+    if (k === "watch") D.querySelectorAll(".reel-watch")[now()].click();
+    if (k === "tap") card().click();
+    if (k === "key") (D.activeElement && root.contains(D.activeElement) ? D.activeElement : $(".reels-dot[aria-current]")).dispatchEvent(new W.KeyboardEvent("keydown", { key: a[1], bubbles: true, cancelable: true }));
+    if (k === "hover") { b = card().getBoundingClientRect(); var hx = b.left + b.width * a[1], hy = b.top + b.height * a[2]; ev(D.elementFromPoint(hx, hy) || card(), "pointermove", hx, hy, "mouse", { buttons: 0 }); }
+    if (k === "drag" || k === "hold") {                                  // drag:dx:ms  hold: the same, not let go
+      b = rail.getBoundingClientRect(); var x0 = b.left + b.width / 2 - (w > 900 ? w * .14 : 0), y0 = b.top + b.height * .5, el = D.elementFromPoint(x0, y0) || rail, ms = +(a[2] || 220), kind = a[3] || "touch", s = W.performance.now(), n = 0, fp = [], lt = s;
+      ev(el, "pointerdown", x0, y0, kind);
+      await new Promise(function (r) { (function go(t) { var u = Math.min(1, (t - s) / ms); if (t > lt) fp.push(t - lt); lt = t; ev(el, "pointermove", x0 + a[1] * u, y0 + 3 * u, kind); if (u < 1) W.requestAnimationFrame(go); else r(); })(s); });
+      if (k === "drag") { ev(el, "pointerup", x0 + +a[1], y0 + 3, kind); el.click && ev(el, "click", x0 + +a[1], y0 + 3, kind); } else held = [el, x0 + +a[1], y0 + 3, kind];
+    }
+    if (k === "free" && held) { ev(held[0], "pointerup", held[1], held[2], held[3]); held = null; }
+    if (k === "fps") { var r = await frames(+(a[2] || 1500)); log("fps " + a[1] + " " + JSON.stringify(r)); }
+    if (k === "say") { var v = $(".reel-film"), l = $(".reel-loop"); log([a[1] || i, "now " + now(), "class " + root.className, "loop " + (l ? (l.paused ? "paused" : "playing") + " " + l.currentTime.toFixed(2) + (l.classList.contains("on") ? " shown" : "") : "-"), "film " + (v ? (v.paused ? "paused" : "playing") + " " + v.currentTime.toFixed(2) + (v.muted ? " muted" : "") + (v.classList.contains("on") ? " shown" : "") : "-"), "btn " + D.querySelectorAll(".reel-watch")[now()].textContent, "said " + $(".reels-said").textContent.slice(0, 40), "docW " + D.documentElement.scrollWidth + "/" + W.innerWidth].join(" | ")); }
+  }
+  document.title = "ready";
+})();
