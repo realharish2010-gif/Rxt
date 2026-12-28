@@ -125,5 +125,5 @@ var ZZ_ROOTS = []; (function () { var a = Element.prototype.attachShadow; Elemen
   await wait(4200); hello.remove();   // the browser tool describes the page as it opens: let it see an empty one
   if (Q.get("one")) { for (var j of jobs) await run.apply(null, j); } else await Promise.all(jobs.map(function (j) { return run.apply(null, j); }));
   document.title = "ready";
-  var r = document.createElement("i"); r.textContent = "zz-ready"; r.style.cssText = "position:fixed;right:0;bottom:0;font:8px/1 a;background:#fff;z-index:9"; document.body.append(r);
+  var r = document.createElement("i"); r.textContent = "zz-ready"; r.style.cssText = "position:fixed;right:0;bottom:0;font:8px/1 a;background:#fff;z-index:9"; if (/[?&]clean=1/.test(location.search)) { r.style.fontSize = "1px"; r.style.opacity = ".01"; var k = document.createElement("style"); k.textContent = "html,body{margin:0!important;padding:0!important;overflow:hidden!important;background:#04110b!important;gap:0!important}pre{display:none!important}"; document.head.append(k); } document.body.append(r);
 })();
