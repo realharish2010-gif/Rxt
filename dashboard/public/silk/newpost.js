@@ -74,8 +74,8 @@
     if (day) { day.className = "np-today"; foot.appendChild(day); }
     if (grid !== P) grid.hidden = true;
     function fit() {   /* on a phone the line keeps one height, so the rolls never move under a finger: long lines are set smaller */
-      var W = innerWidth, top = Math.max(42, Math.min(84, W * .126)), z = top, room = top * 2.9; line.style.height = "auto"; line.style.minHeight = "0"; line.style.fontSize = z + "px";
-      while (z > 22 && line.scrollHeight - 16 > room) { z *= .94; line.style.fontSize = z.toFixed(1) + "px"; } line.style.height = line.style.minHeight = Math.round(room + 16) + "px";
+      var W = innerWidth, top = Math.max(42, Math.min(84, W * .126)), z = top, room = top * 2.9; line.style.height = "auto"; line.style.minHeight = "0"; line.style.paddingTop = ""; line.style.fontSize = z + "px";
+      while (z > 22 && line.scrollHeight - 16 > room) { z *= .94; line.style.fontSize = z.toFixed(1) + "px"; } line.style.paddingTop = Math.max(16, Math.round(room + 16 - line.scrollHeight + 16)) + "px"; line.style.height = line.style.minHeight = Math.round(room + 16) + "px";
     }
     function say() {
       var f = form.format.value, s = form.slot.value, g = w.genre && w.genre.at() ? w.genre.value().b : "", st = w.style && w.style.at() ? w.style.value().b : "", stills = f === "carousel";
@@ -87,7 +87,7 @@
     if ("ResizeObserver" in window) { var ro = new ResizeObserver(place); ro.observe(line); if (head) ro.observe(head); } place();
     form.addEventListener("change", say); if (limit) limit.addEventListener("change", function () { form.dispatchEvent(new Event("change")); }); say();
     go.addEventListener("pointerdown", function () { if (!go.disabled) { F.tick(1.4); F.buzz(12); F.pluck(98, .8); } });
-    small.addEventListener("change", function () { line.style.height = line.style.minHeight = line.style.fontSize = ""; if (small.matches) fit(); else S.two(line); if (form.isConnected) Object.keys(w).forEach(function (k) { w[k].draw(); }); });
+    small.addEventListener("change", function () { line.style.height = line.style.minHeight = line.style.paddingTop = line.style.fontSize = ""; if (small.matches) fit(); else S.two(line); if (form.isConnected) Object.keys(w).forEach(function (k) { w[k].draw(); }); });
   }
   S.pages.new = build;
 })();
