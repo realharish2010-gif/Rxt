@@ -143,6 +143,8 @@ def _post(where, folder, chosen, local):
         from intel import discover, recipe
         if chosen.get("viral"):
             tags.update(discover.used_in(meta, chosen["viral"]))
+        if chosen.get("opening"):
+            tags["opening"] = "trend" if tags.get("viral_trend") else "original"
         if chosen.get("patterns"):
             tags.update(recipe.used_in(meta, chosen["patterns"]))
     except Exception as e:
@@ -171,7 +173,7 @@ def keep_draft(post):
     try:
         clean = {k: v for k, v in post.items() if k not in ("blocked", "slot", "post_time", "spare")}
         line = {k: v for k, v in clean.items()
-                if k in ("day", "topic", "template", "hook", "format", "angle", "viral_trend") or k.startswith("reel_")}
+                if k in ("day", "topic", "template", "hook", "format", "angle", "viral_trend", "opening") or k.startswith("reel_")}
         spot = _bundle() / folder
         if (ROOT / "posts" / folder).is_dir():
             shutil.copytree(ROOT / "posts" / folder, spot / "folder", ignore=SKIP, symlinks=True, dirs_exist_ok=True)

@@ -92,10 +92,13 @@ def trusted():
     return (rec if fresh else test_judge()).get("trusted", False)
 
 
-def write_lines(genre, follow, opportunity, recent, trends=()):
+def write_lines(genre, follow, opportunity, recent, trends=(), opening=None):
     extra = ""
     if trends:
         extra += discover.writer_block(trends)
+    elif opening:
+        from . import openings
+        extra += openings.WRITER
     if follow:
         from . import hits
         extra += "\n" + hits.prompt_block(follow)
@@ -127,7 +130,7 @@ Return ONLY a JSON list: [{{"line": "...", "story": "<what happens, one sentence
     return list(out.values())
 
 
-def contest(genre=None, follow=None, opportunity=None, history=(), trends=()):
+def contest(genre=None, follow=None, opportunity=None, history=(), trends=(), opening=None):
     """The winning opening line and two reserves, or None (judge not trusted, Claude not available,
     anything went wrong): the Reel is then made as before. Never raises."""
     try:
@@ -141,7 +144,7 @@ def contest(genre=None, follow=None, opportunity=None, history=(), trends=()):
             print("No hook contest: the judge could not tell our old hits from our flops")
             return None
         recent = [h["hook"] for h in history if h.get("format") == "reel" and h.get("hook")][-25:]
-        lines = write_lines(genre, follow, opportunity, recent, trends)
+        lines = write_lines(genre, follow, opportunity, recent, trends, opening)
         if len(lines) < 5:
             print("No hook contest: too few usable lines")
             return None
@@ -149,7 +152,7 @@ def contest(genre=None, follow=None, opportunity=None, history=(), trends=()):
         ranked = sorted((x for x in lines if x["line"] in marks), key=lambda x: -marks[x["line"]])
         ranked = [{**x, "mark": marks[x["line"]]} for x in ranked]
         log = store.load(CONTESTS, {"runs": []})
-        log.setdefault("runs", []).append({"at": store.iso(), "genre": genre["id"] if genre else None, "lines": ranked})
+        log.setdefault("runs", []).append({"at": store.iso(), "genre": genre["id"] if genre else None, "opening": opening, "lines": ranked})
         log["runs"] = log["runs"][-100:]
         store.save(CONTESTS, log)
         print(f"Hook contest: {ranked[0]['line']!r} won with {ranked[0]['mark']:.0f} of {len(ranked)} lines")
