@@ -3,7 +3,7 @@
    what every button, link and form does lives elsewhere. Pictures in /stone are our own renders (dashboard/stone-kit). */
 
 /* ================================================================ 1. type, colour, rhythm */
-@font-face { font-family: "Playfair RXT"; font-style: normal; font-weight: 300 700; font-display: swap; src: url("playfair-var.woff2") format("woff2"); }
+@font-face { font-family: "Playfair RXT"; font-style: normal; font-weight: 300 700; font-display: swap; src: url("playfair-rxt.woff2") format("woff2"); }
 :root {
   --night: #021711; --bottle: #06251c; --malachite: #0f5a41; --vein: #4aa17e; --celadon: #a3d2b6;
   --bone: #eee9da; --champagne: #e6cb93; --gold-deep: #b48f4c; --jade: #d5dfd0; --pine: #0a2f23;
