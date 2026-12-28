@@ -10,18 +10,20 @@ window.ZZ_MORE = function (S, T) {
         var o = {}; for (var i = 0; i < c.length; i++) o[c[i]] = c.getPropertyValue(c[i]); L[path + (p || "")] = o;
       });
       var k = {}; [].forEach.call(e.children, function (c) {
-        if (skip.test(c.tagName) || c.classList.contains("app-only") || c.id === "tabbar" || c.id === "more") return;
+        if (skip.test(c.tagName) || c.classList.contains("app-only") || c.id === "tabbar" || c.id === "more" || c.id === "modal" || c.id === "tooltip" || T.W.getComputedStyle(c).display === "none") return;
         var t = c.tagName.toLowerCase() + (c.id ? "#" + c.id : ""); k[t] = (k[t] || 0) + 1; go(c, path + ">" + t + (k[t] > 1 ? "." + k[t] : ""));
       });
     })(T.D.documentElement, "html");
     (window.ZZ_SNAP = window.ZZ_SNAP || {})[n] = L; T.log(n + ": " + Object.keys(L).length + " elements measured");
   };
-  S.same = function (a, b) {
+  S.same = async function (a, b) {
+    await T.till(function () { return window.ZZ_SNAP && window.ZZ_SNAP[a]; }, 15000);
     var A = window.ZZ_SNAP[a], B = window.ZZ_SNAP[b], out = {}, n = 0, only = [];
-    Object.keys(A).forEach(function (k) { if (!B[k]) return only.push("only in " + a + ": " + k); Object.keys(A[k]).forEach(function (p) { if (/^--/.test(p)) { if (A[k][p].trim() === (B[k][p] || "").trim()) return; } else if (A[k][p] === B[k][p]) return; n++; (out[p] = out[p] || []).push([k, A[k][p], B[k][p]]); }); });
+    Object.keys(A).forEach(function (k) { if (!B[k]) return only.push("only in " + a + ": " + k); Object.keys(A[k]).forEach(function (p) { if (/^--/.test(p) || A[k][p] === B[k][p]) return; n++; (out[p] = out[p] || []).push([k, A[k][p], B[k][p]]); }); });
     Object.keys(B).forEach(function (k) { if (!A[k]) only.push("only in " + b + ": " + k); });
     T.log(n + " differences, " + only.length + " unmatched"); only.slice(0, 12).forEach(T.log);
-    Object.keys(out).sort(function (x, y) { return out[y].length - out[x].length; }).slice(0, 40).forEach(function (p) { T.log(p + " x" + out[p].length + ": " + out[p].slice(0, 3).map(function (v) { return v[0].split(">").slice(-3).join(">") + " " + String(v[1]).slice(0, 60) + " / " + String(v[2]).slice(0, 60); }).join(" || ")); });
+    var by = {}; Object.keys(out).forEach(function (p) { out[p].forEach(function (v) { (by[v[0]] = by[v[0]] || []).push(p + " " + String(v[1]).slice(0, 44) + " / " + String(v[2]).slice(0, 44)); }); });
+    Object.keys(by).slice(0, 60).forEach(function (k) { T.log(k.split(">").slice(-4).join(">") + " [" + by[k].length + "] " + by[k].slice(0, 7).join("; ")); });
   };
   S.pt = function (fx, fy, ms) { return T.move(T.W.innerWidth * fx, T.W.innerHeight * fy, +ms || 300); };
   S.press = async function (fx, fy) { var x = T.W.innerWidth * fx, y = T.W.innerHeight * fy; await T.move(x, y, 200); T.ev("pointerdown", x, y, "mouse"); };
@@ -82,15 +84,16 @@ var ZZ_M1 = window.ZZ_MORE; window.ZZ_MORE = function (S, T) {
         var o = {}; for (var i = 0; i < c.length; i++) o[c[i]] = c.getPropertyValue(c[i]); L[path + (p || "")] = o;
       });
       var k = {}; [].forEach.call(e.children, function (c) {
-        if (skip.test(c.tagName) || c.classList.contains("app-only") || c.id === "tabbar" || c.id === "more") return;
+        if (skip.test(c.tagName) || c.classList.contains("app-only") || c.id === "tabbar" || c.id === "more" || c.id === "modal" || c.id === "tooltip" || T.W.getComputedStyle(c).display === "none") return;
         var t = c.tagName.toLowerCase() + (c.id ? "#" + c.id : ""); k[t] = (k[t] || 0) + 1; go(c, path + ">" + t + (k[t] > 1 ? "." + k[t] : ""));
       });
     })(T.D.documentElement, "html");
     (window.ZZ_SNAP = window.ZZ_SNAP || {})[n] = L; T.log(n + ": " + Object.keys(L).length + " elements measured");
   };
-  S.same = function (a, b) {
+  S.same = async function (a, b) {
+    await T.till(function () { return window.ZZ_SNAP && window.ZZ_SNAP[a]; }, 15000);
     var A = window.ZZ_SNAP[a], B = window.ZZ_SNAP[b], out = {}, n = 0, only = [];
-    Object.keys(A).forEach(function (k) { if (!B[k]) return only.push("only in " + a + ": " + k); Object.keys(A[k]).forEach(function (p) { if (/^--/.test(p)) { if (A[k][p].trim() === (B[k][p] || "").trim()) return; } else if (A[k][p] === B[k][p]) return; n++; (out[p] = out[p] || []).push([k, A[k][p], B[k][p]]); }); });
+    Object.keys(A).forEach(function (k) { if (!B[k]) return only.push("only in " + a + ": " + k); Object.keys(A[k]).forEach(function (p) { if (/^--/.test(p) || A[k][p] === B[k][p]) return; n++; (out[p] = out[p] || []).push([k, A[k][p], B[k][p]]); }); });
     Object.keys(B).forEach(function (k) { if (!A[k]) only.push("only in " + b + ": " + k); });
     T.log(n + " differences, " + only.length + " unmatched"); only.slice(0, 12).forEach(T.log);
     Object.keys(out).sort(function (x, y) { return out[y].length - out[x].length; }).slice(0, 40).forEach(function (p) { T.log(p + " x" + out[p].length + ": " + out[p].slice(0, 3).map(function (v) { return v[0].split(">").slice(-3).join(">") + " " + String(v[1]).slice(0, 60) + " / " + String(v[2]).slice(0, 60); }).join(" || ")); });
@@ -238,15 +241,16 @@ var ZZ_M3 = window.ZZ_MORE; window.ZZ_MORE = function (S, T) {
         var o = {}; for (var i = 0; i < c.length; i++) o[c[i]] = c.getPropertyValue(c[i]); L[path + (p || "")] = o;
       });
       var k = {}; [].forEach.call(e.children, function (c) {
-        if (skip.test(c.tagName) || c.classList.contains("app-only") || c.id === "tabbar" || c.id === "more") return;
+        if (skip.test(c.tagName) || c.classList.contains("app-only") || c.id === "tabbar" || c.id === "more" || c.id === "modal" || c.id === "tooltip" || T.W.getComputedStyle(c).display === "none") return;
         var t = c.tagName.toLowerCase() + (c.id ? "#" + c.id : ""); k[t] = (k[t] || 0) + 1; go(c, path + ">" + t + (k[t] > 1 ? "." + k[t] : ""));
       });
     })(T.D.documentElement, "html");
     (window.ZZ_SNAP = window.ZZ_SNAP || {})[n] = L; T.log(n + ": " + Object.keys(L).length + " elements measured");
   };
-  S.same = function (a, b) {
+  S.same = async function (a, b) {
+    await T.till(function () { return window.ZZ_SNAP && window.ZZ_SNAP[a]; }, 15000);
     var A = window.ZZ_SNAP[a], B = window.ZZ_SNAP[b], out = {}, n = 0, only = [];
-    Object.keys(A).forEach(function (k) { if (!B[k]) return only.push("only in " + a + ": " + k); Object.keys(A[k]).forEach(function (p) { if (/^--/.test(p)) { if (A[k][p].trim() === (B[k][p] || "").trim()) return; } else if (A[k][p] === B[k][p]) return; n++; (out[p] = out[p] || []).push([k, A[k][p], B[k][p]]); }); });
+    Object.keys(A).forEach(function (k) { if (!B[k]) return only.push("only in " + a + ": " + k); Object.keys(A[k]).forEach(function (p) { if (/^--/.test(p) || A[k][p] === B[k][p]) return; n++; (out[p] = out[p] || []).push([k, A[k][p], B[k][p]]); }); });
     Object.keys(B).forEach(function (k) { if (!A[k]) only.push("only in " + b + ": " + k); });
     T.log(n + " differences, " + only.length + " unmatched"); only.slice(0, 12).forEach(T.log);
     Object.keys(out).sort(function (x, y) { return out[y].length - out[x].length; }).slice(0, 40).forEach(function (p) { T.log(p + " x" + out[p].length + ": " + out[p].slice(0, 3).map(function (v) { return v[0].split(">").slice(-3).join(">") + " " + String(v[1]).slice(0, 60) + " / " + String(v[2]).slice(0, 60); }).join(" || ")); });
