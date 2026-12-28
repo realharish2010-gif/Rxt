@@ -360,7 +360,7 @@ body.landing .stats b { font-weight: 600; color: var(--bone); }
 }
 @media (min-width: 861px) and (max-height: 760px) { .st-hero { --hh: clamp(640px, 100svh, 1180px); --hf: 62px; --hl: 16px; --hc: min(7.7vw, 11svh); } }
 /* the clinic's name folds in two where the capsule comes near it, and steps aside where there is no room beside it */
-@media (min-width: 861px) and (max-width: 1400px), (min-width: 861px) and (max-height: 800px) { body.landing .badge { max-width: 14em; text-align: right; } }
+@media (min-width: 861px) and (max-width: 1400px), (min-width: 861px) and (max-height: 800px) { body.landing .badge { max-width: 14em; text-align: right; white-space: normal; bottom: 24px; } }
 @media (min-width: 861px) and (max-width: 1100px) {
   body.landing .badge { display: none; }
   .cap { width: min(60vw, 112svh); right: -7vw; bottom: -3svh; }
