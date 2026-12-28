@@ -87,7 +87,7 @@
     w.forEach(function (x, i) { var s = art("span", "wd" + (w.length > 2 && CATCH.test(x) ? " wd-i" : "")); x.split("").forEach(function (c) { var l = make("i", "lt"); l.textContent = c; l.style.setProperty("--n", L.length); s.appendChild(l); L.push({ el: l, k: 0, v: 0 }); }); el.appendChild(s); if (i < w.length - 1) el.appendChild(D.createTextNode(" ")); }); el._l = L; sets = sets.filter(function (e) { return e.isConnected && e !== el; }); sets.push(el);
   }
   /* the line keeps to two rows, so it stays on the silk: longer words are set a little smaller */
-  function two(el) { el.style.fontSize = ""; var f = parseFloat(getComputedStyle(el).fontSize), n = 0; while (el.offsetHeight > f * .86 * 2.4 && n++ < 9) { f *= .93; el.style.fontSize = f.toFixed(1) + "px"; } }
+  function two(el) { el.style.fontSize = ""; var f = parseFloat(getComputedStyle(el).fontSize), n = 0; while (el.offsetHeight > f * .88 * 2.4 && n++ < 12) { f *= .93; el.style.fontSize = f.toFixed(1) + "px"; } }
   var mx = -1e4, my = -1e4, run = false; function press(dt) {
     var busy = false; sets.forEach(function (el) { if (!el.isConnected) return; var b = el.getBoundingClientRect(); if (b.bottom < -80 || b.top > innerHeight + 80) return; var em = parseFloat(getComputedStyle(el).fontSize) || 80; el._l.forEach(function (l) { var x = l.x === undefined || l.w0 !== b.width ? (l.w0 = b.width, l.x = l.el.offsetLeft + l.el.offsetWidth / 2, l.y = l.el.offsetTop + l.el.offsetHeight / 2, l.x) : l.x, d = Math.hypot(b.left + x - mx, (b.top + l.y - my) * .8) / (em * 1.15), to = Math.exp(-d * d); l.v += ((to - l.k) * 120 - l.v * 17) * dt; l.k += l.v * dt; if (Math.abs(l.v) > .002 || Math.abs(to - l.k) > .002) busy = true; else l.k = to; var q = l.k.toFixed(3); if (q !== l.q) { l.q = q; l.el.style.setProperty("--k", q); } }); }); return (run = busy);
   }
@@ -168,5 +168,5 @@
     if (still() || $(".meet")) return; var m = art("div", "meet app-only", '<i class="m-l"></i><i class="m-r"></i><b></b>'), left = 2, t0 = Date.now(); ["/hand-left-s.webp", "/hand-right-s.webp"].forEach(function (s) { var i = new Image(); i.onload = i.onerror = function () { if (--left === 0 && Date.now() - t0 < 1600) { D.body.appendChild(m); setTimeout(function () { m.remove(); }, 3200); F.buzz([10, 60, 24]); setTimeout(function () { F.pluck(196, .9); F.pluck(294, .6); }, 760); } }; i.src = s; });
   }
 
-  window.RXTScene = { pages: { overview: overview }, meet: meet, letters: letters, india: india, hour: hour };
+  window.RXTScene = { pages: { overview: overview }, meet: meet, letters: letters, two: two, india: india, hour: hour };
 })();
