@@ -322,7 +322,7 @@ html[data-desk="light"] .track-line { background: rgba(80, 56, 10, 0.14); box-sh
 .track-past { border-radius: 99px 0 0 99px; } .track-win { border-radius: 99px; padding: 0 20px; }
 .track-win:is(.open, .still) { background: linear-gradient(180deg, #ffe08a, #f0bd45 55%, #dd9f2c); } .track-win:is(.done, .reel) { background: linear-gradient(180deg, #2ec48a, #0f8f61); color: #042216; }
 .track-now { width: 3px; background: #ffe08a; box-shadow: 0 0 14px #ffd25e; } .track-now b { padding: 5px 10px; border-radius: 99px; background: var(--gold-foil); color: #10281d; }
-.track-now::before { content: ""; position: absolute; left: 50%; top: 100%; width: 66px; height: 50px; margin: -8px 0 0 -33px; background: url("/world/ship-08.webp?8") center / contain no-repeat; filter: drop-shadow(0 6px 6px rgba(0, 0, 0, 0.4)); animation: isle-bob 4s ease-in-out infinite; }
+.track-now::before { content: ""; position: absolute; left: 50%; top: 100%; width: 66px; height: 50px; margin: -8px 0 0 -33px; background: url("/world/ship-08.webp?9") center / contain no-repeat; filter: drop-shadow(0 6px 6px rgba(0, 0, 0, 0.4)); animation: isle-bob 4s ease-in-out infinite; }
 .track-hours { margin-top: 30px; }
 
 /* fourteen days: capsules instead of squares */

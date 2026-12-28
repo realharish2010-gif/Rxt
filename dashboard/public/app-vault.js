@@ -406,7 +406,7 @@
   // ------------------------------------------------------------ 7. the closing card
   var foot = el("footer", "app-foot app-only", "");
   var phrase = "<span>Plan it</span><b>✦</b><span>Make it</span><b>✦</b><span>Approve it</span><b>✦</b><span>Learn from it</span><b>✦</b>";
-  foot.innerHTML = '<div class="app-foot-card"><img class="foot-ship" src="/world/ship-08.webp?8" width="560" height="426" alt="" loading="lazy" decoding="async"><div class="app-foot-band"><div class="app-foot-track">' + phrase + phrase + phrase + phrase + "</div></div>" +
+  foot.innerHTML = '<div class="app-foot-card"><img class="foot-ship" src="/world/ship-08.webp?9" width="560" height="426" alt="" loading="lazy" decoding="async"><div class="app-foot-band"><div class="app-foot-track">' + phrase + phrase + phrase + phrase + "</div></div>" +
     '<span class="app-foot-sign">RXT</span><div class="app-foot-line"><span><b>RXT</b> Financial Health Clinic</span><span>Three posts a day, every day</span><span>Every action logged by name</span></div></div>';
   page.insertAdjacentElement("afterend", foot);
   if (hasIO) {
