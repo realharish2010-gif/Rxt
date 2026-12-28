@@ -109,7 +109,7 @@ html[data-light="evening"] i[data-l="evening"], html[data-light="night"] i[data-
 .hotspot-card b { display: block; font: 400 24px/1.05 var(--serif); color: #ffd667; margin-bottom: 5px; }
 .hotspot.flip .hotspot-card { left: auto; right: 34px; border-radius: 16px 3px 16px 16px; transform: translate(10px, -50%) scale(0.94); transform-origin: right center; }
 .hotspot:hover .hotspot-card, .hotspot:focus-visible .hotspot-card, .hotspot.open .hotspot-card { opacity: 1; visibility: visible; transform: translate(0, -50%); }
-.hotspot:is(:hover, :focus-visible, .open) { z-index: 2; } .hotspots.reading .hotspot:not(.open) { opacity: 0; pointer-events: none; }
+.hotspot:is(:hover, :focus-visible, .open) { z-index: 2; } .hotspots.noted .hotspot:not(.open) { opacity: 0; pointer-events: none; }
 .hotspot:focus-visible { outline: 3px solid #fff; border-radius: 50%; }
 
 /* clouds: cotton, drifting; the near ones pass in front of the lens */
@@ -189,7 +189,8 @@ body.landing .hero-actions .btn-ghost:hover { background: #fff6de; color: #0b2a1
 @media (max-width: 560px) {
   body.landing .hero-foot .hero-actions .btn { width: 100%; height: 52px; }
   .hero-foot .hero-actions { gap: 9px; }
-  .hotspot-card { width: 210px; font-size: 13.5px; }
+  .hotspot-card { width: 214px; font-size: 13.5px; left: calc(22px - 107px + var(--nudge, 0px)); top: 40px; border-radius: 16px; transform: translateY(8px) scale(0.94); transform-origin: 50% 0; }
+  .hotspot:is(:hover, :focus-visible, .open) .hotspot-card { transform: none; }
   /* a short phone (or one with its address bar showing): everything keeps its place, a size smaller */
   .stage.short { --dash: 52px; } .stage.short .badge { display: none; } .stage.short .h-above { font-size: 8.6vw; } .stage.short .h-script { font-size: 15vw; }
   body.landing .stage.short .hero-actions .btn { height: 46px; } body.landing .stage.short .hero-actions .btn + .btn { height: 38px; font-size: 14px; } .stage.short .hero-actions { gap: 7px; } .stage.short .hero-foot { bottom: calc(var(--dash) + 10px); } .stage.short .lede { font-size: 3.7vw; line-height: 1.36; margin-bottom: 10px; }

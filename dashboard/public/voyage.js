@@ -235,9 +235,9 @@
     });
     grab.addEventListener("pointerenter", function () { yaw.v += 60; tilt.v -= 26; });
     spots.forEach(function (s) {
-      s.addEventListener("click", function () { var on = !s.classList.contains("open"); spots.forEach(function (o) { o.classList.remove("open"); }); s.classList.toggle("open", on); spotBox.classList.toggle("reading", on); });
+      s.addEventListener("click", function () { var on = !s.classList.contains("open"); spots.forEach(function (o) { o.classList.remove("open"); }); s.classList.toggle("open", on); spotBox.classList.toggle("noted", on); });
     });
-    document.addEventListener("pointerdown", function (e) { if (!e.target.closest || !e.target.closest(".hotspot")) spots.forEach(function (o) { o.classList.remove("open"); }); });
+    document.addEventListener("pointerdown", function (e) { if (!e.target.closest || !e.target.closest(".hotspot")) { spots.forEach(function (o) { o.classList.remove("open"); }); spotBox.classList.remove("noted"); } });
 
     // --- clouds
     var clouds = $$(".cloud", stage).map(function (el, i) { return { el: el, i: i }; });
@@ -298,7 +298,7 @@
       if (tall) size = Math.min(W0 / 1.9, h * 0.2); else { "AUTOPILOT".split("").forEach(function (ch) { sum += wide(ch, 80); }); size = Math.min(W0 / sum, h * 0.46); }
       stage.style.setProperty("--ws", size.toFixed(1) + "px");
       words.forEach(function (U) { U.fit(); });
-      wordTop = tall ? (squat ? 101 : h * 0.165) : h * 0.29 + (h * 0.46 - size) * 0.35;
+      wordTop = tall ? (squat ? 111 : h * 0.165) : h * 0.29 + (h * 0.46 - size) * 0.35;
       stage.style.setProperty("--wt", wordTop.toFixed(0) + "px");
       stage.style.setProperty("--ha", tall ? (squat ? "61px" : "9%") : "13.5%");
       stage.style.setProperty("--hx", tall ? "9vw" : "5vw"); stage.style.setProperty("--hy", tall ? Math.round(wordTop + words[0].size * (squat ? 1.36 : 1.43)) + "px" : Math.round(h * 0.135 + Math.min(104, Math.max(34, w * 0.054)) * 0.82) + "px");
@@ -402,7 +402,7 @@
       ship.draw(dt);
       var P = function (key) { var q = ship.at(key); return q && [X + sw / 2 + (q[0] - sw / 2) * k, Y + sh / 2 + (q[1] - sh / 2) * k]; };
       grab.style.transform = "translate3d(" + cx.toFixed(0) + "px," + (cy - sh * 0.03).toFixed(0) + "px,0)";
-      if (gone < 0.25) spots.forEach(function (s) { var q = P(s.getAttribute("data-spot")); if (q) { s.style.transform = "translate3d(" + q[0].toFixed(1) + "px," + q[1].toFixed(1) + "px,0)"; s.classList.toggle("flip", q[0] > w - 320); } });
+      if (gone < 0.25) spots.forEach(function (s) { var q = P(s.getAttribute("data-spot")); if (q) { s.style.transform = "translate3d(" + q[0].toFixed(1) + "px," + q[1].toFixed(1) + "px,0)"; s.classList.toggle("flip", w > 560 && q[0] > w - 320); if (w <= 560) s.style.setProperty("--nudge", (clamp(q[0], 117, w - 117) - q[0]).toFixed(0) + "px"); } });
 
       // handwriting: the pen keeps up with the ship
       var tail = P("tow"), wr = calm ? 1 : smooth(clamp((age - 0.5) / 1.5, 0, 1));
