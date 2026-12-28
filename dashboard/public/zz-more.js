@@ -61,13 +61,15 @@ window.ZZ_TOUCH = function (S, T) {
   function gap(a, b) { var n = 0; for (var i = 0; i < a.length; i++) n += Math.abs(a[i] - b[i]); return n / a.length; }
   async function proof(name, sel, act, quiet) {
     var c = await see(sel, 1500), idle = 0, a, i; if (!c) { ok(name, false, "not on the page"); return; }
-    mute = true; buzzes = 0; for (i = 0; i < 3; i++) { a = shot(c); await act(c, true); idle = Math.max(idle, gap(a, shot(c))); } var still = buzzes;
-    mute = false; buzzes = 0; a = shot(c); await act(c, false); var real = gap(a, shot(c));
+    async function peak(muted) { mute = muted; var a = shot(c), m = 0, done = false, p = act(c, muted).then(function () { done = true; }), n = 0; while (!done || n++ < 6) { await wait(40); m = Math.max(m, gap(a, shot(c))); } await p; mute = false; return m; }
+    await wait(3500); buzzes = 0; for (i = 0; i < 3; i++) idle = Math.max(idle, await peak(true)); var still = buzzes;
+    buzzes = 0; var real = await peak(false);
     ok(name, real > idle * 1.5 && (quiet || (buzzes > 0 && still === 0)), "moved " + real.toFixed(2) + " touched, " + idle.toFixed(2) + " untouched; buzzed " + buzzes + " touched, " + still + " untouched");
   }
   async function held(name, sel, fx, fy, dx, dy, stays) {
     var c = await see(sel, 1500); if (!c || !c.clientWidth) { ok(name, false, "not on the page"); return; } if (!c.at) { ok(name, false, "does not say where it is"); return; }
     var go = function () { return pull(c, fx, fy, c.clientWidth * dx, c.clientHeight * dy, 500, async function () { await wait(500); return c.at(); }); };
+    for (var q = 0, was = -9; q < 24 && Math.abs(c.at() - was) > .002; q++) { was = c.at(); await wait(350); }
     var a = c.at(); mute = true; var m = (await go()).out; mute = false; var r = (await go()).out; await wait(3200); var z = c.at();
     ok(name, Math.abs(r - a) > .15 && Math.abs(m - a) < .03 && (stays || Math.abs(z - a) < .05), "stood at " + a.toFixed(2) + ", muted " + m.toFixed(2) + ", held at " + r.toFixed(2) + ", after " + z.toFixed(2));
   }
