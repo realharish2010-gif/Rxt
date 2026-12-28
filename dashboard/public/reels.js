@@ -223,7 +223,7 @@
         put(r, "pop", "opacity", clamp(p * 6, 0, 1).toFixed(2));
       }
 
-      const words = clamp((a - 0.45) / 0.5, 0, 1);
+      const words = clamp((a - 0.66) / 0.32, 0, 1);
       put(r, "info", "visibility", words ? "visible" : "hidden");
       if (words) {
         put(r, "info", "transform", side ? `translate3d(${(left + wide + aside + (1 - words) * 34).toFixed(2)}px,0,0)` : `translate3d(${(d * W * 0.42).toFixed(2)}px,0,0)`);
@@ -270,6 +270,7 @@
   function leave() { still(); stepTo = goal === x ? 1 : stepTo; }
   function arrive() {
     x = goal = mod(goal, N); v = 0;
+    draw();
     if (film.on && film.i !== now) stop();
     stepTo = film.on ? 0 : 1;
     stock(true);
