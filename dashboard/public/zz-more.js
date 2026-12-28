@@ -51,7 +51,7 @@ window.ZZ_MORE2 = function (S, T) {
 var ZZ_M1 = window.ZZ_MORE; window.ZZ_MORE = function (S, T) { ZZ_M1(S, T); window.ZZ_MORE2(S, T); };
 // tries the things to play with, by touch, and says what happened
 window.ZZ_TOUCH = function (S, T) {
-  var $ = T.$, $$ = T.$$, wait = T.wait, ev = T.ev, W = T.W, D = T.D, raf = T.raf;
+  var D = T.D, W = T.W, $ = function (q, r) { return (r || D).querySelector(q); }, $$ = function (q, r) { return [].slice.call((r || D).querySelectorAll(q)); }, wait = T.wait, ev = T.ev, raf = T.raf;
   async function see(e, off) { if (typeof e === "string") e = $(e); if (!e) return null; e.scrollIntoView({ block: "center", behavior: "instant" }); await wait(off || 700); return e; }
   function ok(n, v, more) { T.log((v ? "ok   " : "FAIL ") + n + (more ? "  " + more : "")); }
   async function pull(e, fx, fy, dx, dy, ms, hold) { var b = e.getBoundingClientRect(), x = b.left + b.width * fx, y = b.top + b.height * fy, el = D.elementFromPoint(x, y) || e, n = Math.max(3, Math.round((ms || 300) / 16)), out; ev("pointerdown", x, y, "touch", el); for (var i = 1; i <= n; i++) { ev("pointermove", x + dx * i / n, y + dy * i / n, "touch", el, true); await raf(); } if (hold) out = await hold(); ev("pointerup", x + dx, y + dy, "touch", el); return { el: el.className || el.tagName, out: out }; }
