@@ -131,7 +131,7 @@
     var n = track && $(".track-now", track), a = n ? +n.dataset.from : 360, z = n ? +n.dataset.to : 1440, num = function (s) { return (s.match(/-?[\d.]+(?=%)/g) || []).map(Number); }, cards = $$(".slot", list), names = cards.map(function (c) { return clean($(".slot-name", c).textContent).toLowerCase(); });
     var S = $$(".track-win", track).map(function (e) { var l = num(e.style.left)[0], w = num(e.style.width), end = w.length > 1 ? w[0] : l + w[0], nm = clean($("b", e).textContent), c = cards[names.indexOf(nm.toLowerCase())], p = c && /Posted (\d+):(\d+)/.exec(clean(c.textContent)); return { name: nm, from: Math.round(a + l / 100 * (z - a)), to: Math.round(a + end / 100 * (z - a)), off: e.classList.contains("off"), done: p ? +p[1] * 60 + +p[2] : 0, card: c }; });
     var nb = $(".v-names", B); nb.textContent = ""; V.names = S.map(function (s) { var e = make("p", "v-name" + (s.off ? " is-off" : s.done ? " is-done" : ""), "<b></b><span></span>"); e.firstChild.textContent = s.name; e.lastChild.textContent = s.off ? "off today" : s.done ? "posted " + T.hm(s.done) : T.hm(s.from) + " to " + T.hm(s.to); nb.appendChild(e); return e; }); V.dome.slots(S, a, z); S.forEach(function (s) { if (s.card && fine) s.card.addEventListener("mouseenter", function () { V.dome.go((s.from + s.to) / 2); }); });
-    since(P, mark); fort(P); bands(P); late(P); V.dome.wake(); if (V.enter && !still()) { B.classList.add("is-first"); setTimeout(function () { B.classList.remove("is-first"); V.enter = false; }, 2600); } if (V.box.relight) V.box.relight();
+    greet(P); since(P, mark); fort(P); bands(P); late(P); V.dome.wake(); if (V.enter && !still()) { B.classList.add("is-first"); setTimeout(function () { B.classList.remove("is-first"); V.enter = false; }, 2600); } if (V.box.relight) V.box.relight();
     if (!small.matches && !V.idle) { V.idle = 1; setTimeout(function () { if (V.box.isConnected) V.warm(); }, 5000); }
   }
   /* things that arrive a moment later: pictures, the followers, the latest posts */
@@ -174,6 +174,10 @@
     });
   }
   /* the rest of the page, in its own order: the budget, the rules of the house, the runs */
+  function greet(P) {
+    var h = $(".v-copy .page-head", P), t = h && $("h1", h); if (!t || $(".ph-hello", h)) return; var n = $(".me-box b") || $(".me .name"), who = n ? n.textContent.trim().split(/[\s@.]/)[0] : "", m = Math.floor(india() / 60), e = make("p", "ph-hello");
+    e.textContent = (m < 5 ? "Still up" : m < 12 ? "Good morning" : m < 17 ? "Good afternoon" : "Good evening") + (who ? ", " + who : ""); t.parentNode.insertBefore(e, t);
+  }
   /* the rules said back in one sentence, read from the switches themselves */
   function told(set) {
     var head = $(".card-head", set), on = function (id) { var b = $("#" + id + " .on", set); return b ? b.textContent.trim() : ""; }; if (!head || !$("#mode", set)) return;
