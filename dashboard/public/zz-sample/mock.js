@@ -120,6 +120,7 @@
     trends: { freshness: fresh, opportunities: opps, formats: { formats: formats, researched_at: iso(now - 20 * H), accounts_checked: ["a", "b", "c", "d"], errors: [], engines: { a: "claude" }, factors: { popularity: "observed", momentum: "observed", freshness: "observed" }, sources_last_run: [] } } };
   var report = "## Weekly recap\n\n### What worked\n\n- **Shares** led again: worked examples with numbers were shared 2.1x more than plain explainers.\n- Evening Reels reached the most people; morning carousels were saved the most.\n\n### What to try next\n\n1. One more *myth vs fact* carousel on credit scores.\n2. A Reel in the **Plot twist** genre about insurance.\n\n> Sample text for the preview only.\n\n### By format\n\n| Format | Posts | Average reach |\n|---|---|---|\n| Carousel | 8 | 312 |\n| Reel | 13 | 904 |\n";
 
+  var genreStyles = { "desi-family-drama": ["cinematic-real", "retro-tv"] };
   var budget = { min: 20, max: 125, step: 5, usd: Number(Q.get("usd") || 65), used: Q.has("used") ? (Q.get("used") === "x" ? null : Number(Q.get("used"))) : 61.4, held: 2.1, unknown: Q.has("unread") };
   if (Q.has("viewer")) setTimeout(function () { me.role = "viewer"; }, 0);
   if (Q.has("sonnet")) setTimeout(function () { state.model = "sonnet"; }, 0);
@@ -141,7 +142,7 @@
     "/api/slots": function () { return { slotPlan: slotPlan, schedule: schedule, reels: reels, published: published, today: today, genres: names(genres), styles: names(styles), defaultStyle: state.def, rotate: state.rotate }; },
     "/api/genres": function () { return { genres: genres, slotPlan: slotPlan, schedule: schedule, today: today }; },
     "/api/music": function () { return { tracks: tracks, genres: names(genres), keySet: false }; },
-    "/api/styles": function () { return { styles: styles, helpers: helpers, default: state.def, rotate: state.rotate, rotation: styles.filter(function (s) { return !s.lookOf; }).map(function (s) { return s.id; }), genres: names(genres), genreStyles: { "desi-family-drama": "cinematic-real" }, slotPlan: slotPlan, schedule: schedule, today: today, repo: "realharish2010-gif/rxt", branch: "main" }; },
+    "/api/styles": function () { return { styles: styles, helpers: helpers, default: state.def, rotate: state.rotate, rotation: styles.filter(function (s) { return !s.lookOf; }).map(function (s) { return s.id; }), genres: names(genres), genreStyles: genreStyles, slotPlan: slotPlan, schedule: schedule, today: today, repo: "realharish2010-gif/rxt", branch: "main" }; },
     "/api/facebook": function () { return { enabled: true, fetched_at: iso(now - 6e5), errors: [], reels: all.filter(function (x) { return x.p.format === "reel"; }).slice(0, 6).map(function (x) { return { posted_at: x.p.at, topic: x.p.topic, link: "", metrics: { plays: Math.round(x.m.views * 0.3), reach: Math.round(x.m.reach * 0.3), avg_watch_ms: 5200, reactions: 4, comments: 1, shares: 2 } }; }) }; },
     "/api/intel": function (q) { return INTEL[q.get("part") || "analytics"]; }
   };
@@ -166,7 +167,7 @@
     "/api/queue/update": function (b) { var x = queueItems.filter(function (q) { return q.id === b.id; })[0]; x.not_before = b.day || x.not_before; x.slot = b.slot || x.slot; if (b.caption) x.caption = b.caption; return { ok: true }; },
     "/api/queue/delete": function (b) { queueItems = queueItems.filter(function (x) { return x.id !== b.id; }); return { ok: true }; },
     "/api/styles/look": function (b) { styles.forEach(function (x) { if ((x.lookOf || x.id) === b.id) x.inUse = x.id === b.look; }); return { ok: true }; },
-    "/api/styles/default": function (b) { state.def = b.id; return { ok: true }; }, "/api/styles/rotate": function (b) { state.rotate = b.on; return { ok: true }; }, "/api/styles/genre": function () { return { ok: true }; }, "/api/helpers/scope": function () { return { ok: true }; },
+    "/api/styles/default": function (b) { state.def = b.id; return { ok: true }; }, "/api/styles/rotate": function (b) { state.rotate = b.on; return { ok: true }; }, "/api/styles/genre": function (b) { genreStyles[b.genre] = b.styles; return { ok: true }; }, "/api/helpers/scope": function () { return { ok: true }; },
     "/api/music/update": function (b) { var t = tracks.filter(function (x) { return x.id === b.id; })[0]; Object.assign(t, { title: b.title, genres: b.genres, moods: b.moods, bpm: b.bpm }); return { ok: true }; }
   };
   window.__calls = [];

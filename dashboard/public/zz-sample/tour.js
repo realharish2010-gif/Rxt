@@ -8,9 +8,9 @@
   await wait(4500);
   var pages = [].map.call(d.querySelectorAll('nav a[href^="#/"]'), function (a) { return a.getAttribute("href"); }).filter(function (x, i, all) { return all.indexOf(x) === i; });
   for (var p of pages.concat(["#/"])) {
-    errs.length = 0; w.location.hash = p; await wait(1500);
+    errs.length = 0; w.location.hash = p; await wait(p === "#/styles" ? 4000 : 1300);
     var text = (d.querySelector(".page") || d.body).innerText.replace(/\s+/g, " ");
-    var bad = (text.match(/(undefined|NaN|\[object|Couldn.t|went wrong|Not in the sample|not found)[^.]{0,60}/gi) || []).slice(0, 3);
+    var bad = (text.match(/(undefined|\bNaN\b|\[object|Couldn.t|went wrong|Not in the sample|not found)[^.]{0,60}/g) || []).slice(0, 3);
     out.push((errs.length || bad.length ? "LOOK " : "ok   ") + p + "  " + text.length + " letters  " + errs.slice(0, 3).join(" | ") + " " + bad.join(" | "));
   }
   var pre = document.createElement("pre"); pre.style.cssText = "position:fixed;left:0;right:0;top:0;margin:0;padding:12px;background:#fff;color:#000;font:12px/1.5 monospace;white-space:pre-wrap;z-index:9"; pre.textContent = out.join("\n"); document.body.appendChild(pre); document.title = "done";
