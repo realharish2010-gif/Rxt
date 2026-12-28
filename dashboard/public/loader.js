@@ -40,13 +40,12 @@
     var go = function () { setTimeout(function () { if (window.requestIdleCallback) requestIdleCallback(fn, { timeout: 1500 }); else fn(); }, ms); };
     if (document.readyState === "complete") go(); else window.addEventListener("load", go, { once: true });
   }
-  var LANDING = ["/story.js", "/handover.js", "/lando.js", "/reels.js"];
+  var LANDING = ["/stone.js", "/reels.js"];
   window.rxtParts = {
     landing: function () {
       if (done.landing) return;
       done.landing = true;
       LANDING.forEach(function (src) { add(src); });
-      later(function () { if (document.body.classList.contains("landing") && has3d()) add("/hero3d.js", true); }, 60);
     },
     desk3d: function () { later(function () { if (document.body.classList.contains("app") && has3d()) add("/app3d.js", true); }, 500); },
   };
