@@ -97,7 +97,8 @@
       function roll(n) { clearTimeout(v._r); v.classList.add("is-held"); var i = 0; (function step() { if (!v.isConnected) return; if (i++ >= n) { set(null); v.classList.remove("is-held"); tick(1.2); buzz(8); return; } set("?"); if (i % 3 === 0) tick(.35); v._r = setTimeout(step, 24 + Math.pow(i / n, 3) * 130); })(); }
       drag(v, { start: function () { v.classList.add("is-held"); }, move: function (s) { if (Math.abs(s.y - s.y0) > 6) set(String(((Math.floor((s.y0 - s.y) / 14) % 10) + 10) % 10)); }, end: function (s) { if (still()) { set(null); v.classList.remove("is-held"); return; } roll(s.far < 7 ? 14 : clamp(Math.abs(s.vy) / 60, 12, 34) | 0); } });
     });
-    var t = $(".ov-stats .tile", page), of = t && $("small", t), n = of && /(\d+)/.exec(of.textContent); if (n && !$(".fig-cv", t)) { var c = make("canvas", "fig-cv"); t.appendChild(c); T.comb(c, parseInt($(".value", t).dataset.said, 10) || 0, +n[1]); }
+    /* the day's slots as small marks: silk went out, a gold edge is next */
+    var t = $(".ov-stats .tile", page), of = t && $("small", t), n = of && /(\d+)/.exec(of.textContent), lit = t ? parseInt($(".value", t).dataset.said, 10) || 0 : 0; if (n && +n[1] < 9 && !$(".pips", t)) { var c = make("span", "pips"); for (var i = 0; i < +n[1]; i++) { var m = doc.createElement("i"); if (i < lit) m.className = "on"; else if (i === lit) m.className = "next"; c.appendChild(m); } t.appendChild(c); }
   }
 
   /* ================================================================ 5. one of several: a swatch of silk that slides, or can be thrown */
