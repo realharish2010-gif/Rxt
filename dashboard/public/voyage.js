@@ -644,7 +644,7 @@
       // the airship: ahead of the reader, up and down with the islands, nose toward where it is going
       if (ship.ready) {
         var bob = Math.sin(t * 1.1) * 8, wave = Math.cos(s * Math.PI * 2), sx, sy;
-        if (up) { sx = w * (0.76 - 0.1 * wave); sy = h * 0.3 - wave * 22 + bob; var li = items[clamp(Math.round(s), 0, 3)]; sy = list.offsetTop + Math.min(w, h) * 0.12 + bob - wave * 14; }
+        if (up) { sx = w * (0.76 - 0.1 * wave); sy = h * 0.3 - wave * 22 + bob; var li = items[clamp(Math.round(s), 0, 3)]; sy = list.offsetTop + Math.min(w, h) * (h < 700 ? 0.25 : 0.15) + bob - wave * 14; }
         else { sx = w * (0.74 - 0.12 * wave) + mx * 26; sy = h * (0.2 - 0.05 * wave) + bob; }
         ship.yaw += (clamp(-26 + clamp(v * 0.012, -30, 22), -60, 12) - ship.yaw) * Math.min(1, dt * 5);
         ship.tilt += (clamp(Math.sin(s * Math.PI * 2) * 5 + v * 0.0016, -11, 11) - ship.tilt) * Math.min(1, dt * 5);
