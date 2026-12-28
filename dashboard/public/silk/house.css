@@ -34,10 +34,10 @@ html[data-desk="light"] body.app {
   color-scheme: light;
 }
 html:has(body.app) { background: #020c08; scrollbar-color: rgba(95, 224, 164, .4) transparent; scrollbar-gutter: stable; } html[data-desk="light"]:has(body.app) { background: #eee9dd; scrollbar-color: rgba(12, 82, 54, .4) transparent; }
-:is(body.app:not(.neo), body.app :where(.modal, .toast, .tooltip)) :where(h1, h2, h3, h4, p, ul, ol, dl, dd, figure, fieldset) { margin: 0; padding: 0; } :is(body.app:not(.neo), body.app :where(.modal, .toast, .tooltip)) :where(ul, ol) { list-style: revert; } :is(body.app:not(.neo), body.app :where(.modal, .toast, .tooltip)) :where(fieldset) { border: 0; min-width: 0; }
-:is(body.app:not(.neo), body.app :where(.modal, .toast, .tooltip)) ::selection { background: #1fb273; color: #02120a; }
-:is(body.app:not(.neo), body.app :where(.modal, .toast, .tooltip)) :focus-visible { outline: 2px solid var(--leaf); outline-offset: 3px; } :is(body.app:not(.neo), body.app :where(.modal, .toast, .tooltip)) #page:focus-visible { outline: none; }
-:is(body.app:not(.neo), body.app :where(.modal, .toast, .tooltip)) #site-nav, :is(body.app:not(.neo), body.app :where(.modal, .toast, .tooltip)) #world { display: none !important; }
+body.app:not(.x) :where(h1, h2, h3, h4, p, ul, ol, dl, dd, figure, fieldset) { margin: 0; padding: 0; } body.app:not(.x) :where(ul, ol) { list-style: revert; } body.app:not(.x) :where(fieldset) { border: 0; min-width: 0; }
+body.app:not(.x) ::selection { background: #1fb273; color: #02120a; }
+body.app:not(.x) :focus-visible { outline: 2px solid var(--leaf); outline-offset: 3px; } :is(body.app:not(.neo), body.app :where(.modal, .toast, .tooltip)) #page:focus-visible { outline: none; }
+body.app:not(.x) #site-nav, body.app:not(.x) #world { display: none !important; }
 /* the bench the cabinet stands on: engraved at its edges only */
 body.app:not(.x)::before { content: ""; position: fixed; z-index: -1; inset: 0; pointer-events: none; background: var(--plate) 50% 0 / 1600px auto; opacity: .5; -webkit-mask: linear-gradient(90deg, #000, transparent 9% 91%, #000); mask: linear-gradient(90deg, #000, transparent 9% 91%, #000); }
 :is(body.app:not(.neo), body.app :where(.modal, .toast, .tooltip)) .muted { color: var(--ink-3); } :is(body.app:not(.neo), body.app :where(.modal, .toast, .tooltip)) .small { font-size: 13.5px; line-height: 1.5; } :is(body.app:not(.neo), body.app :where(.modal, .toast, .tooltip)) .error { color: var(--rose); }

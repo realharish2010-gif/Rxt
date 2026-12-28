@@ -10,6 +10,7 @@ html[data-desk="light"] body.app:not(.x) { --deep: #e4dcc9; --land-deep: #eee9dd
 body.app.neo { --ground: #04150d; --g: clamp(20px, 3.9vw, 64px); --paper: #eee9dd; --paper-ink: #0a2519; --paper-2: #4d6a5a; --paper-line: rgba(12, 82, 54, .24); --ease: cubic-bezier(.16, 1, .3, 1); }
 html[data-desk="light"] body.app.neo { --ground: #eee9dd; --paper: #06281a; --paper-ink: #f1f6ec; --paper-2: #9dbba9; --paper-line: rgba(140, 208, 174, .26); }
 body.app.neo::before { display: none; }
+body.app.neo .muted { color: var(--ink-3); } body.app.neo .small { font-size: 13.5px; line-height: 1.45; } body.app.neo .error { color: var(--rose); } body.app.neo .row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; } body.app.neo .stack { display: grid; gap: 14px; align-content: start; min-width: 0; }
 body.app.neo #page { display: block; width: 100%; margin: 0; background: none; overflow: clip; }
 body.app.neo #page > .spinner, body.app.neo #page > .empty.wait { min-height: 80vh; }
 
