@@ -37,10 +37,10 @@ body.app .nav-count { background: #a53a30; color: #fff4e6; }
 
 /* ================================================================ 3. the head of a page: a slab, the title, the hands */
 body.app #page { overflow: visible; }
-body.app .page-head { overflow: visible; padding: clamp(70px, 8vw, 120px) 0 clamp(104px, 10vw, 140px); margin-bottom: 44px; align-items: flex-end; }
+body.app .page-head { overflow: visible; isolation: isolate; padding: clamp(70px, 8vw, 120px) 0 clamp(104px, 10vw, 140px); margin-bottom: 44px; align-items: flex-end; }
 body.app .page-head::before { content: none; }
 body.app .page-head::after { content: none; }
-.ph-slab { position: absolute; z-index: -3; left: 50%; top: calc(var(--header-h, 108px) * -1); bottom: 0; width: 100vw; margin-left: -50vw; overflow: hidden; pointer-events: none; --ld: clamp(420px, 52vw, 860px); --img: var(--ground-img); background: var(--world); }
+body.app .page-head > .ph-slab { position: absolute; z-index: -3; left: 50%; top: calc(var(--header-h, 108px) * -1); bottom: 0; width: 100vw; margin-left: -50vw; overflow: hidden; pointer-events: none; --ld: clamp(420px, 52vw, 860px); --img: var(--ground-img); background: var(--world); }
 .ph-slab::before { content: ""; position: absolute; inset: 0; background: var(--img) 50% 30% / cover no-repeat; opacity: var(--head-dim); }
 .ph-slab .lamp-stone { background: var(--img) 50% 30% / cover no-repeat; }
 .ph-slab::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, color-mix(in srgb, var(--world) 74%, transparent), transparent 56%); }
@@ -53,8 +53,8 @@ html[data-desk="light"] body.app .page-head p, html[data-desk="light"] body.app 
 body.app .page-head > div:first-child::before { font: 400 15px/1.3 var(--sans); letter-spacing: 0; color: var(--gold-text); }
 body.app .page-head .ph-hello { background: none; box-shadow: none; padding: 0; margin: 0 0 14px; border-radius: 0; font: 400 clamp(21px, 1.9vw, 30px)/1.1 var(--display); color: var(--gold-text); }
 .ph-hello i { display: none; }
-body.app .page-head > .ph-hands { z-index: -1; width: min(1240px, 88vw); left: auto; right: calc(50% - 50vw - 1vw); top: 40%; transform: translateY(-50%); -webkit-mask: none; mask: none; }
-body.app .page-head > .ph-hands .ph-hand { background: linear-gradient(90deg, #8a6a33, #e6cb93 60%, #fff0c9); opacity: .5; }
+body.app .page-head > .ph-hands { z-index: -1; width: min(1180px, 66vw); left: auto; right: calc(50% - 50vw - 1vw); top: 40%; transform: translateY(-50%); -webkit-mask: linear-gradient(90deg, transparent 2%, #000 34%); mask: linear-gradient(90deg, transparent 2%, #000 34%); }
+body.app .page-head > .ph-hands .ph-hand { background: linear-gradient(90deg, #8a6a33, #e6cb93 60%, #fff0c9); opacity: .94; }
 body.app .page-head > .ph-hands .ph-hand--r { background: linear-gradient(270deg, #8a6a33, #e6cb93 60%, #fff0c9); }
 body.app .page-head > .ph-hands .ph-hand::after { content: none; }
 html[data-desk="light"] body.app .page-head > .ph-hands .ph-hand { background: #7d5c17; opacity: .3; }
@@ -121,12 +121,16 @@ body.app .spinner { background: conic-gradient(from 20deg, #b48f4c, #fff2c9, #c7
 /* ================================================================ 5. Overview */
 body.app[data-route="overview"] #page { display: flex; flex-direction: column; }
 body.app[data-route="overview"] #page > * { flex: none; }
-body.app[data-route="overview"] #page > .page-head { order: -3; padding-bottom: 352px; margin-bottom: 0; }
+body.app[data-route="overview"] #page > .page-head { order: -3; padding-top: clamp(40px, 4.4vw, 76px); padding-bottom: 344px; margin-bottom: 0; }
+body.app[data-route="overview"] .page-head h1 { font-size: clamp(60px, 10.6vw, 190px); line-height: .84; }
+body.app[data-route="overview"] .page-head h1 em { display: block; }
+body.app[data-route="overview"] .page-head > .ph-hands { top: 33%; }
 body.app[data-route="overview"] #page > .ov-stats { order: -2; position: relative; z-index: 3; margin: -290px 0 138px; min-height: 226px; background: none !important; border-color: var(--edge-3) !important; border-bottom: 0 !important; }
 body.app[data-route="overview"] .ov-stats > .tile { padding: 20px 26px 22px 0 !important; margin: 0 26px 0 0 !important; border-right: 1px solid var(--edge-2) !important; min-height: 150px; }
 body.app[data-route="overview"] .ov-stats > .tile:last-child { border-right: 0 !important; margin-right: 0 !important; }
 body.app[data-route="overview"] .tiles.ov-stats .value { font-size: clamp(54px, 5.9vw, 104px); margin-top: 8px; cursor: ns-resize; touch-action: none; -webkit-user-select: none; user-select: none; position: relative; width: max-content; max-width: 100%; }
-body.app[data-route="overview"] .tiles.ov-stats .value-badge { margin-top: 18px; cursor: default; touch-action: auto; }
+body.app[data-route="overview"] .tiles.ov-stats .value-badge { margin-top: 14px; cursor: default; touch-action: auto; letter-spacing: 0; }
+body.app[data-route="overview"] .ov-stats .value-badge .badge { padding: 0; border: 0; background: none; color: var(--chalk); font: 380 clamp(26px, 2.5vw, 42px)/1.02 var(--display); letter-spacing: -.02em; white-space: normal; text-align: left; }
 body.app[data-route="overview"] .tile .sub { font-size: 14px; line-height: 1.4; color: var(--text-2); }
 body.app[data-route="overview"] #page > .callout { margin: 0 0 44px !important; }
 /* figures you can flick: each digit is a drum */
@@ -188,7 +192,7 @@ body.app .day .slot .slot-name { font: 380 clamp(26px, 2.5vw, 38px)/1 var(--disp
 
 /* the latest posts, spread like prints on a table */
 .fan { position: relative; }
-body.app #page .post-grid.is-fan { display: block; position: relative; height: calc(var(--fw) * 1.78 + 40px); touch-action: pan-y; perspective: none; overflow: visible; }
+body.app #page .post-grid.is-fan { display: block; position: relative; height: calc(var(--fw) * 1.25 + 150px); touch-action: pan-y; perspective: none; overflow: visible; }
 body.app #page .post-grid.is-fan > .post-card { position: absolute; left: 0; top: 24px; width: var(--fw); margin: 0; transition: none; will-change: transform; transform-origin: 50% 110%; }
 body.app #page .post-grid.is-fan > .post-card .thumb { box-shadow: 0 0 0 1px rgba(255, 250, 230, .12), -14px 22px 36px -14px rgba(0, 0, 0, .8); }
 body.app #page .post-grid.is-fan > .post-card .body { opacity: 0; transition: opacity .4s; pointer-events: none; }
@@ -197,14 +201,14 @@ body.app #page #latest-posts .post-card .body::before { content: none; }
 
 /* ================================================================ 6. the foot: the same words, on stone, and they can be thrown */
 body.app .app-foot { max-width: none; padding: 60px 0 0; margin: 0; }
-.app-foot-card { border-radius: 0; padding: clamp(50px, 7vw, 100px) 0 34px; background: linear-gradient(rgba(2, 23, 17, .4), rgba(2, 23, 17, .62)), url("/stone/deep.avif?1") center / cover; overflow: hidden; }
+.app-foot-card { border-radius: 0; padding: clamp(110px, 13vw, 220px) 0 34px; background: linear-gradient(rgba(2, 23, 17, .4), rgba(2, 23, 17, .62)), url("/stone/deep.avif?1") center / cover; overflow: hidden; }
 .app-foot-card::before, .app-foot-card::after { content: none; }
 .app-foot-band { -webkit-mask: none; mask: none; cursor: grab; touch-action: pan-y; -webkit-user-select: none; user-select: none; }
 .app-foot-band.is-held { cursor: grabbing; }
 .app-foot-track { font: 340 clamp(90px, 14.6vw, 260px)/1.05 var(--display); letter-spacing: -.04em; color: #e6cb93; will-change: transform; }
 .app-foot-track b { width: .13em; height: .4em; overflow: hidden; color: transparent; background: #4aa17e; font-size: 1em; -webkit-clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); margin-top: .12em; }
 .app-foot-track span:nth-of-type(even) { font: inherit; letter-spacing: inherit; text-transform: none; color: #eee9da; }
-.app-foot-sign { top: 4%; font-size: clamp(150px, 20vw, 340px); text-shadow: 0 10px 40px rgba(0, 9, 6, .9); color: #e6cb93; }
+.app-foot-sign { top: 2%; right: 7%; font-size: clamp(120px, 15vw, 250px); text-shadow: 0 10px 40px rgba(0, 9, 6, .9); color: #e6cb93; }
 .app-foot-line { margin: 40px var(--gutter) 0; font: 420 14px/1.4 var(--sans); letter-spacing: 0; text-transform: none; color: rgba(238, 233, 218, .7); border-color: rgba(230, 203, 147, .24); }
 
 /* ================================================================ 7. phones and tablets */
@@ -214,7 +218,7 @@ body.app .app-foot { max-width: none; padding: 60px 0 0; margin: 0; }
   body.app .page-head { padding: 52px 0 94px; }
   .ph-slab { top: -70px; --ld: 110vw; }
   body.app .page-head h1 { font-size: clamp(56px, 18.4vw, 112px); overflow-wrap: normal; }
-  body.app .page-head > .ph-hands { width: 150%; right: -40%; top: 62%; }
+  body.app .page-head > .ph-hands, body.app[data-route="overview"] .page-head > .ph-hands { width: 132%; right: -34%; top: 70%; -webkit-mask: linear-gradient(90deg, transparent 6%, #000 40%); mask: linear-gradient(90deg, transparent 6%, #000 40%); }
   body.app[data-route="overview"] #page > .page-head { padding-bottom: 86px; margin-bottom: 0; }
   body.app[data-route="overview"] #page > .ov-stats { margin: 0 0 46px; border-top: 0 !important; display: grid !important; grid-template-columns: 1fr 1fr; }
   body.app[data-route="overview"] .ov-stats > .tile { margin: 0 !important; padding: 20px 14px 20px 0 !important; border-right: 0 !important; border-bottom: 1px solid var(--edge) !important; min-height: 0; }
