@@ -71,7 +71,7 @@
           y.el.style.backgroundImage = 'url("' + ims[n].src + '")';
         });
         last.key = ""; if (then) then();
-      }, function () { asked[light] = false; });
+      }, function () { setTimeout(function () { asked[light] = false; }, 20000); });      // offline: try again in a while
     }
     var last = { key: "" }, stars = $(".sky-stars"), sun = $(".sun"), range = $(".sun input"), rays = $(".sky-rays"), clockEl = $(".dash-clock b"), slotEls = $$(".dash-slots b"), arc = $(".arc path");
     function light(hr) {
