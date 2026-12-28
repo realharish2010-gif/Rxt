@@ -50,12 +50,20 @@ body.app .slot-edit .switch b { font: 880 34px/1 var(--display); font-stretch: 7
 .slot-edit.is-off .slot-edit-head { filter: saturate(0.25) brightness(0.8); } body.app #slots-form .slot-edit.is-off { padding-bottom: 0; }
 
 /* ---------------------------------------------------------------- Genres: a shelf of tapes */
+body.app #page .genres-grid { grid-template-columns: minmax(0, 1fr); gap: 0; }
+body.app #page .genres-grid > .stack + .stack::before { content: none; }
+body.app #page .genres-grid > .stack + .stack { margin-top: 58px; padding-top: 52px; border-top: 2px dashed var(--stitch); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px 72px; align-items: start; }
+body.app #page .genres-grid > .stack + .stack > .card { margin: 0; padding: 0; border: 0; display: block; } body.app #page .genres-grid > .stack + .stack .card-head { position: static; margin-bottom: 22px; }
+body.app #page .genres-grid > .stack:first-child > .card { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(360px, 100%), 1fr)); gap: 26px 28px; align-items: stretch; }
+body.app #page .genres-grid > .stack:first-child .card-head { grid-column: 1 / -1; position: static; flex-direction: row; align-items: end; gap: 18px; margin: 0 0 8px; }
+body.app #page .genres-grid > .stack:first-child .card-head h2 { font-size: clamp(44px, 5.4vw, 92px); line-height: 0.86; }
+body.app .genres-grid .genre-item:not(.music-item) { --t: 20; }
 body.app .genres-grid .genre-item:not(.music-item) {
-  --t: 20; position: relative; margin: 0 0 18px; padding: 18px 22px 18px 116px; min-height: 104px; border: 0; border-radius: 14px; color: #1c2a20; --text: #1c2a20; --chalk: #10281d; --muted: #55604f; --edge-3: rgba(20, 34, 24, 0.4); --good: #0d6b46;
+  position: relative; margin: 0; padding: 22px 24px 22px 116px; min-height: 150px; border: 0; border-radius: 14px; color: #1c2a20; --text: #1c2a20; --chalk: #10281d; --muted: #55604f; --edge-3: rgba(20, 34, 24, 0.4); --good: #0d6b46;
   background: linear-gradient(90deg, transparent 96px, #fbf4e0 96px calc(100% - 9px), transparent calc(100% - 9px)) 0 9px / 100% calc(100% - 18px) no-repeat, linear-gradient(180deg, oklch(0.5 0.14 var(--t)), oklch(0.36 0.11 var(--t)));
   box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.3), 0 16px 20px -14px rgba(0, 0, 0, 0.65); transition: transform 0.45s cubic-bezier(0.2, 1.5, 0.4, 1);
 }
-.genres-grid .genre-item:nth-of-type(6n+2) { --t: 85; } .genres-grid .genre-item:nth-of-type(6n+3) { --t: 160; } .genres-grid .genre-item:nth-of-type(6n+4) { --t: 235; } .genres-grid .genre-item:nth-of-type(6n+5) { --t: 300; } .genres-grid .genre-item:nth-of-type(6n) { --t: 350; }
+body.app .genres-grid .genre-item:not(.music-item):nth-of-type(6n+2) { --t: 85; } body.app .genres-grid .genre-item:not(.music-item):nth-of-type(6n+3) { --t: 160; } body.app .genres-grid .genre-item:not(.music-item):nth-of-type(6n+4) { --t: 235; } body.app .genres-grid .genre-item:not(.music-item):nth-of-type(6n+5) { --t: 300; } body.app .genres-grid .genre-item:not(.music-item):nth-of-type(6n) { --t: 350; }
 body.app .genres-grid .genre-item:not(.music-item):hover { transform: translateX(12px) rotate(-0.5deg); }
 .genres-grid .genre-item:not(.music-item)::before, .genres-grid .genre-item:not(.music-item)::after { content: ""; position: absolute; left: 14px; top: 50%; width: 32px; height: 32px; margin-top: -16px; border-radius: 50%; background: radial-gradient(circle, #12201a 0 22%, transparent 23%), repeating-conic-gradient(#fff6de 0 22deg, #2a2320 22deg 60deg); box-shadow: 0 0 0 4px #1a1512, 0 0 0 6px rgba(255, 255, 255, 0.35); transition: transform 1.2s cubic-bezier(0.3, 0, 0.2, 1); }
 .genres-grid .genre-item:not(.music-item)::after { left: 56px; } .genres-grid .genre-item:hover::before, .genres-grid .genre-item:hover::after { transform: rotate(300deg); }
@@ -64,7 +72,7 @@ body.app .genre-item > .row b { font: 860 23px/1 var(--display); font-stretch: 7
 .genre-help { font-size: 14.5px; line-height: 1.5; gap: 10px; }
 
 /* ---------------------------------------------------------------- Music: records in their sleeves */
-body.app .music-item { position: relative; margin: 0 0 20px; padding: 20px 22px 20px 0; border: 0; min-height: 112px; }
+body.app .music-item { position: relative; margin: 0; padding: 0; border: 0; min-height: 112px; }
 body.app .music-item .music-title { gap: 22px !important; }
 body.app .music-play {
   width: 104px; height: 104px; border: 0; font-size: 19px; color: #10281d; opacity: 1;
@@ -75,6 +83,15 @@ body.app .music-play::after { content: ""; position: absolute; width: 104px; hei
 body.app .music-play:hover:not(:disabled) { transform: rotate(38deg) scale(1.05); background: radial-gradient(circle, #ffe08a 0 9%, #ffd25e 9% 31%, #0c1713 32% 33%, transparent 34%), repeating-radial-gradient(circle, #15211c 0 2px, #26352e 2px 3.4px); color: #10281d; }
 .music-item:has(.music-player:not([hidden])) .music-play { animation: record 2.2s linear infinite; }
 @keyframes record { to { transform: rotate(360deg); } }
+@media (min-width: 901px) {
+  body.app .music-item .music-head { display: grid; gap: 18px !important; } body.app .music-item .music-title { display: grid; justify-items: start; gap: 24px !important; }
+  body.app .music-item .music-play, body.app .music-item .music-play::after { width: min(15vw, 230px); height: min(15vw, 230px); } body.app .music-item .music-play { font-size: 34px; } body.app #page .music-item .music-genres { margin: 14px 0 0; } body.app #page .music-item .music-player { margin: 16px 0 0; }
+  body.app #page .genres-grid > .stack:first-child > .card:has(.music-item) { grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 44px 40px; }
+  /* the sleeve behind the record */
+  body.app .music-item::before { content: ""; position: absolute; left: min(5vw, 78px); top: 0; width: min(15vw, 230px); height: min(15vw, 230px); border-radius: 8px; background: repeating-conic-gradient(from 0deg at 0 50%, rgba(255, 246, 222, 0.2) 0 7deg, transparent 7deg 14deg), linear-gradient(150deg, oklch(0.6 0.13 var(--t)), oklch(0.4 0.11 var(--t))); box-shadow: inset 0 0 0 2px rgba(255, 246, 222, 0.28), 0 22px 26px -16px rgba(0, 0, 0, 0.75); transition: transform 0.6s cubic-bezier(0.2, 1.3, 0.4, 1); }
+  .music-item { --t: 150; } .music-item:nth-of-type(4n+2) { --t: 40; } .music-item:nth-of-type(4n+3) { --t: 270; } .music-item:nth-of-type(4n) { --t: 350; }
+  body.app .music-item:hover::before { transform: translateX(26px) rotate(3deg); } body.app .music-item .music-play { position: relative; z-index: 1; }
+}
 body.app .music-title b { font: 860 30px/0.95 var(--display); font-stretch: 76%; text-transform: uppercase; color: var(--chalk); }
 .music-genres { margin: -26px 0 0 126px; display: flex; flex-wrap: wrap; gap: 6px; } .music-genres .genre-used { margin: 0; } .music-player { margin: 16px 0 0 126px; }
 .music-chip { border-radius: 99px !important; border: 0 !important; padding: 7px 14px !important; background: var(--good-bg); }
@@ -118,27 +135,30 @@ body.app #run-list .title { font: 860 23px/1 var(--display); font-stretch: 78%; 
 body.app .run:hover { background: linear-gradient(90deg, transparent, var(--wash-3) 20%, transparent); }
 
 /* ---------------------------------------------------------------- Alerts: a slip under a turning light */
-body.app #page .alert-card { position: relative; overflow: hidden; display: block; margin: 34px 0 44px !important; padding: 92px 34px 32px; border: 0; border-radius: 8px; box-shadow: 0 30px 34px -24px rgba(0, 0, 0, 0.8); }
+body.app #page .alert-card { position: relative; overflow: hidden; display: block; margin: 66px 0 78px !important; padding: 92px 34px 32px; border: 0; border-radius: 8px; box-shadow: 0 30px 34px -24px rgba(0, 0, 0, 0.8); }
 body.app #page .alert-card::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 66px; background: radial-gradient(circle at 60px 66px, #fff 0 8px, #ff6d5a 9px 30px, #7c130b 31px 37px, transparent 38px), repeating-linear-gradient(120deg, #c52e20 0 26px, #a8231b 26px 52px); }
 body.app #page .alert-card::after { content: ""; position: absolute; left: 60px; top: 66px; width: 1500px; height: 340px; margin: -170px 0 0 0; transform-origin: 0 50%; background: linear-gradient(90deg, rgba(255, 170, 120, 0.42), transparent 60%); -webkit-mask: conic-gradient(from 74deg at 0 50%, #000 32deg, transparent 0); mask: conic-gradient(from 74deg at 0 50%, #000 32deg, transparent 0); mix-blend-mode: multiply; animation: beam 5s ease-in-out infinite; pointer-events: none; }
 @keyframes beam { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(38deg); } }
 body.app #page .alert-card > .card-head { position: static; flex-direction: row; align-items: center; margin-bottom: 14px; } body.app #page .alert-card > .card-head h2 { font-size: clamp(34px, 3.4vw, 54px); } body.app #page .alert-card > * { position: relative; z-index: 1; }
 
 /* ---------------------------------------------------------------- Reports: a letter on a stack of paper */
-body.app #page #doc { width: min(100%, 860px); max-width: none; margin: 34px auto 70px; padding: clamp(34px, 5vw, 76px) clamp(24px, 6vw, 84px) 96px; border: 0; border-radius: 3px; isolation: isolate; background: repeating-linear-gradient(180deg, transparent 0 33px, rgba(20, 60, 90, 0.07) 33px 34px) 0 90px, #fbf4e0; box-shadow: 0 30px 40px -26px rgba(0, 0, 0, 0.8); }
+body.app #page #doc { width: min(100%, 860px); max-width: none; margin: 0 auto 90px; padding: clamp(34px, 5vw, 76px) clamp(24px, 6vw, 84px) 96px; border: 0; border-radius: 3px; isolation: isolate; background: repeating-linear-gradient(180deg, transparent 0 33px, rgba(20, 60, 90, 0.07) 33px 34px) 0 90px, #fbf4e0; box-shadow: 0 30px 40px -26px rgba(0, 0, 0, 0.8); }
 body.app #page #doc::before, body.app #page #doc::after { content: ""; position: absolute; z-index: -1; left: 0; top: 0; width: 100%; height: 100%; margin: 0; right: auto; bottom: auto; border-radius: 3px; background: #efe4c6; -webkit-mask: none; mask: none; box-shadow: 0 18px 26px -18px rgba(0, 0, 0, 0.7); }
 body.app #page #doc { isolation: auto; z-index: 1; } body.app #page #doc::before { transform: rotate(-1.7deg); } body.app #page #doc::after { transform: rotate(1.3deg); background: #f5ebd1; }
 body.app #doc h2 { font: 400 clamp(38px, 4.2vw, 62px)/0.95 var(--serif); color: #10281d; } body.app #doc h3 { font: 400 italic 28px/1.1 var(--serif); letter-spacing: 0; text-transform: none; color: #a03c12; } body.app #doc :is(p, li) { font-size: 16.5px; line-height: 1.62; }
 body.app .md h3 { font: 400 italic 26px/1.1 var(--serif); letter-spacing: 0; text-transform: none; color: var(--pop); }
 
 /* ---------------------------------------------------------------- Activity: the ledger */
-body.app #audit > .table-wrap { padding: 26px 30px 30px 74px; border-radius: 6px 18px 18px 6px; background: radial-gradient(circle at 24px 24px, var(--paper) 0 9px, transparent 9.5px) 0 0 / 48px 92px repeat-y, linear-gradient(90deg, transparent 53px, #d9604e 53px 54.5px, transparent 54.5px 57px, #d9604e 57px 58.5px, transparent 58.5px), repeating-linear-gradient(180deg, transparent 0 45px, rgba(40, 90, 130, 0.16) 45px 46px), #fbf6e6; box-shadow: 0 30px 34px -24px rgba(0, 0, 0, 0.75), 10px 0 0 -4px #efe4c6, 18px 0 0 -8px #e2d5b2; }
+body.app #audit > .table-wrap { padding: 26px 30px 30px 74px; border-radius: 6px 18px 18px 6px; background: radial-gradient(circle at 24px 24px, var(--paper) 0 9px, transparent 9.5px) 0 0 / 48px 92px repeat-y, linear-gradient(90deg, transparent 53px, #d9604e 53px 54.5px, transparent 54.5px 57px, #d9604e 57px 58.5px, transparent 58.5px), linear-gradient(180deg, #fbf6e6, #f7edd2); box-shadow: 0 30px 34px -24px rgba(0, 0, 0, 0.75), 10px 0 0 -4px #efe4c6, 18px 0 0 -8px #e2d5b2; }
 
 /* filters: one enamel bar for every page */
-body.app #page .filters { position: relative; z-index: 3; margin: 30px 0 8px; gap: 12px 14px; align-items: center; }
-body.app #page .card .filters { margin-top: 0; }
+body.app #page .filters { position: relative; z-index: 3; margin: 0; padding: 40px 0 76px; gap: 12px 14px; align-items: center; }
+body.app #page .filters + :is(#doc, .post-grid, #posts) { margin-top: 0; }
+body.app #page .card .filters { margin: 0 0 20px; padding: 0; }
 
 @media (max-width: 900px) {
+  body.app #page .genres-grid > .stack + .stack { grid-template-columns: minmax(0, 1fr); }
+  body.app #page .filters { padding: 30px 0 62px; }
   body.app .genres-grid .genre-item:not(.music-item) { padding-left: 104px; } body.app .music-play, body.app .music-play::after { width: 84px; height: 84px; } .music-genres, .music-player { margin-left: 106px; margin-top: 6px; } .music-player { margin-top: 14px; }
   body.app #audit > .table-wrap { padding: 20px 14px 22px 66px; } body.app #run-list .run { grid-template-columns: 42px minmax(0, 1fr); gap: 6px 16px; } body.app #run-list .run::before { grid-row: 1 / 4; align-self: start; } body.app #run-list .run > * { grid-column: 2; }
   body.app #page .alert-card { padding: 88px 20px 26px; }
