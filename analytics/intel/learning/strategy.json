@@ -103,7 +103,7 @@
     {
      "option": "follow",
      "goal": "watch",
-     "estimate": 0.86,
+     "estimate": 0.87,
      "n": 9,
      "confidence": "medium",
      "range80": [
@@ -293,7 +293,7 @@
    "media_id": "18117185186281353",
    "hook": "Same ₹30,000 salary",
    "genre": "who-wins",
-   "x": 7.95,
+   "x": 7.84,
    "hook_type": "relatable situation",
    "structure": "comparison",
    "cta_type": "save",
@@ -311,5 +311,5 @@
   }
  ],
  "explore_share": 0.33,
- "updated": "2026-12-28T13:09:20+00:00"
+ "updated": "2026-12-28T14:08:31+00:00"
 }
