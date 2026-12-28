@@ -16,13 +16,13 @@
 
   /* ================= the live scene */
   var SC = {
-    glass: { word: "Autopilot", two: ["Auto", "pilot"], font: function (s) { return "560 " + s + 'px "Mona"'; }, wide: true, ls: -.045, base: .50, size: .36, pos: [.50, -.35, .45], tilt: [.34, .24], t: 4, tall: { base: [.262, 0], size: .225, pos: [.015, -.085, .45], tilt: [.56, .22], w: .90 } },
-    flute: { word: "Autopilot", two: ["Auto", "pilot"], font: function (s) { return "440 " + s + 'px "Host"'; }, ls: -.062, base: .560, size: .275, pos: [-.09, -.38, .45], tilt: [.62, .22], t: 4, tall: { base: [.262, 0], size: .20, pos: [-.06, -.12, .45], tilt: [.62, .2], w: .90 } },
-    silk: { word: "AUTOPILOT", two: ["AUTO", "PILOT"], font: function (s) { return "560 " + s + 'px "Antonio"'; }, ls: -.012, base: .745, size: .265, pos: [.66, .25, .55], tilt: [.58, .20], t: 9, tall: { base: [.31, .515], size: .175, pos: [.05, -.23, .55], tilt: [.60, .2], w: .88 } }
+    glass: { word: "Autopilot", two: ["Auto", "pilot"], font: function (s) { return "560 " + s + 'px "Mona"'; }, wide: true, cap: .729, ls: -.045, base: .50, size: .36, pos: [.50, -.35, .45], tilt: [.34, .24], t: 4, tall: { size: .188, pos: [0, -.035, .45], tilt: [.50, .22], w: .90 } },
+    flute: { word: "Autopilot", two: ["Auto", "pilot"], font: function (s) { return "440 " + s + 'px "Host"'; }, cap: .70, ls: -.062, base: .560, size: .275, pos: [-.09, -.38, .45], tilt: [.62, .22], t: 4, tall: { size: .180, pos: [-.03, -.055, .45], tilt: [.52, .2], w: .90 } },
+    silk: { word: "AUTOPILOT", two: ["AUTO", "PILOT"], font: function (s) { return "560 " + s + 'px "Antonio"'; }, cap: .87, ls: -.012, base: .745, size: .265, pos: [.66, .25, .55], tilt: [.58, .20], t: 9, tall: { size: .160, pos: [.03, -.115, .55], tilt: [.50, .2], w: .74 } }
   }[LOOK];
   function width(g, t, s) { g.font = SC.font(s); if (SC.wide && "fontStretch" in g) g.fontStretch = "expanded"; return [].reduce.call(t, function (a, ch) { return a + g.measureText(ch).width + SC.ls * s; }, 0) - SC.ls * s; }
   function layout(g, W, H) {
-    var tall = W / H < .85, p = W * (tall ? .05 : .031), s, y, o; if (tall) { s = Math.min(100 * (W * SC.tall.w) / Math.max(width(g, SC.two[0], 100), width(g, SC.two[1], 100)), H * .30); y = H * SC.tall.base[0]; o = [{ t: SC.two[0], x: p, y: y, s: s }, { t: SC.two[1], x: p, y: LOOK === "silk" ? H * SC.tall.base[1] : y + s * .86, s: s }]; }
+    var tall = W / H < .85, p = W * (tall ? .05 : .031), s, y, o; if (tall) { s = Math.min(100 * (W * SC.tall.w) / Math.max(width(g, SC.two[0], 100), width(g, SC.two[1], 100)), H * .30); var cap = SC.cap * s, pr = $(".pre"); y = pr.offsetTop + pr.offsetHeight + (LOOK === "silk" ? 14 : 8) + cap; o = [{ t: SC.two[0], x: p, y: y, s: s }, { t: SC.two[1], x: p, y: LOOK === "silk" ? y + cap + .075 * s : y + s * .86, s: s }]; }
     else { s = Math.min(100 * (W - p * 2) / width(g, SC.word, 100), H * (LOOK === "silk" ? .78 : .52)); y = H * SC.base; if (LOOK === "glass") y = Math.max(y, $(".pre").offsetTop + $(".pre").offsetHeight + 8 + .72 * s); o = [{ t: SC.word, x: p, y: y, s: s }]; }
     return o;
   }
