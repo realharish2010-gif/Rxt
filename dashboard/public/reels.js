@@ -113,7 +113,10 @@
       im.addEventListener("load", () => r.card.classList.add("has-pic"), { once: true });
       r.pic.querySelector("source").srcset = r.at + ".avif"; im.src = r.at + ".webp";
     }
-    if (character && r.pop && !r.pop.src) r.pop.src = r.at + "-pop.webp";
+    if (character && r.pop && !r.pop.src) {
+      r.pop.addEventListener("load", () => { if (r === reels[now] && step > 0) { step = stepV = 0; kick(); } }, { once: true });   // came in late: it still steps out
+      r.pop.src = r.at + "-pop.webp";
+    }
   }
 
   // ---------------------------------------------------------------- sizes
@@ -249,7 +252,7 @@
       r.dot.tabIndex = on ? 0 : -1;
     });
     stock();
-    if (hand && hand.live && navigator.vibrate) { try { navigator.vibrate(4); } catch (e) {} }
+    if (hand && hand.live && navigator.vibrate && navigator.userActivation && navigator.userActivation.hasBeenActive) navigator.vibrate(4);
   }
 
   // ---------------------------------------------------------------- going somewhere
@@ -280,7 +283,7 @@
   function wire() {
     rail.addEventListener("pointerdown", (e) => {
       if (e.button || !e.isPrimary || e.target.closest(".reel-seek, .reel-info a, .reel-info button")) return;
-      hand = { id: e.pointerId, x0: e.clientX, y0: e.clientY, from: x, live: false, track: [[e.timeStamp, e.clientX]], touch: e.pointerType !== "mouse" };
+      hand = { id: e.pointerId, x0: e.clientX, y0: e.clientY, from: x, base: Math.round(goal), live: false, track: [[e.timeStamp, e.clientX]], touch: e.pointerType !== "mouse" };
       if (e.target.closest(".reel-card") === reels[now].card && !film.on) { pressTo = 1; kick(); }
       if (x !== goal) { grab(e); }                                       // catch the shelf while it glides
     });
@@ -395,10 +398,12 @@
     const [t0, x0] = h.track[0], [t1, x1] = h.track[h.track.length - 1];
     const idle = e.timeStamp - t1 > 70;                                  // held still before letting go: no throw
     v = idle || t1 === t0 ? 0 : clamp((-(x1 - x0) / travel()) / ((t1 - t0) / 1000), -9, 9);
-    let to = Math.round(x + v * 0.2);                                    // where it would roll to on its own
-    if (v > 0.7) to = Math.max(to, Math.floor(x) + 1);                   // a flick always turns the page
-    if (v < -0.7) to = Math.min(to, Math.ceil(x) - 1);
-    go(clamp(to, Math.round(h.from) - 2, Math.round(h.from) + 2), true);
+    const went = x - h.from, way = Math.sign(v);
+    let to = Math.round(x + v * 0.12);
+    if (Math.abs(v) > 0.7) {                                             // a flick turns one page, or as many as the hand went; back again, it returns
+      to = way === Math.sign(went) ? h.base + way * Math.max(1, Math.round(Math.abs(went))) : way > 0 ? Math.floor(x) + 1 : Math.ceil(x) - 1;
+    }
+    go(to, true);
   }
 
   // The first time the shelf is seen it slides in and opens

@@ -8,6 +8,7 @@ async function run(q, X, Y) {
   try { sessionStorage.setItem("rxt-loaded", "1"); } catch (e) {}
   var f = document.createElement("iframe"); f.width = w; f.height = h; f.style.cssText = "width:" + w + "px;height:" + h + "px;position:absolute;left:" + X + "px;top:" + Y + "px;transform-origin:0 0;transform:scale(" + z + ")"; f.allow = "autoplay"; f.setAttribute("aria-hidden", "true");
   document.body.append(f, pre); f.src = "/?zz";
+  if (q.get("calm")) (async function () { while (!(f.contentWindow && f.contentWindow.location.href !== "about:blank")) await wait(0); var mm = f.contentWindow.matchMedia; f.contentWindow.matchMedia = function (s) { return /reduced-motion: reduce/.test(s) ? { matches: true, addEventListener: function () {}, addListener: function () {} } : mm.call(f.contentWindow, s); }; })();
   while (!(f.contentWindow && f.contentWindow.location.href !== "about:blank" && f.contentDocument.querySelector(".reels.is-built"))) await wait(30);
   var W = f.contentWindow, D = f.contentDocument, $ = function (s) { return D.querySelector(s); };
   ["warn", "error"].forEach(function (m) { var o = W.console[m]; W.console[m] = function () { log("!" + m + " " + [].map.call(arguments, function (x) { return x && x.message || x; }).join(" ")); o.apply(W.console, arguments); }; });
