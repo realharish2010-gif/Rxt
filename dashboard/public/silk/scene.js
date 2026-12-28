@@ -143,14 +143,30 @@
   /* ================================================================ 7. fourteen days, with the latest prints hung from their own days */
   function fort(P) {
     var pair = $(".ov-pair", P), g = pair && $(".fn-grid", pair), late = $("#latest-posts", P); if (!g || !late) return; var card = g.closest("section"), last = late.closest("section"), box = make("div", "days"); pair.parentNode.insertBefore(box, pair); box.appendChild(art("canvas", "days-cv")); card.className = "days-line"; last.className = "days-prints"; box.appendChild(card); box.appendChild(last);
+    /* press any day and a wave runs out from it over the fortnight, and up the threads the prints hang by */
+    g.addEventListener("pointerdown", function (e) {
+      var f = e.target.closest(".fn"); if (!f || still()) return; var o = f.getBoundingClientRect(), ox = o.left + o.width / 2, oy = o.top + o.height / 2;
+      $$(".fn", g).forEach(function (c, i) { var b = c.getBoundingClientRect(), far = Math.hypot(b.left + b.width / 2 - ox, (b.top + b.height / 2 - oy) * 1.2) / Math.max(14, o.width) * 46; clearTimeout(c._w); c._w = setTimeout(function () { c.classList.toggle("is-struck", false); void c.offsetWidth; c.classList.add("is-struck"); if (i % 3 === 0) F.tick(.35); }, far); });
+      (hung || []).forEach(function (q) { if (!q.k) return; var b = q.k.getBoundingClientRect(); setTimeout(function () { q.s[1] += 130; q.r[1] += (b.left - ox > 0 ? 1 : -1) * 16; cv.wake(); }, Math.abs(b.left - ox) / Math.max(14, o.width) * 46); });
+    });
+    var cv = $(".days-cv", box);
     var s = $(".card-head .muted", card), m = s && /(\d+) of (\d+)/.exec(s.textContent); if (m) { s.className = "days-sum"; s.innerHTML = "<b></b><span></span>"; s.firstChild.textContent = m[1]; s.lastChild.textContent = "of " + m[2] + " slots went out"; }
   }
   var hung = null;
   function hang(P) {
     var box = $(".days", P), cv = box && $(".days-cv", box), cards = box ? $$("#latest-posts .post-card", box) : []; if (!cv || !cards.length || box._n === cards.length + cards[0].dataset.key) return; box._n = cards.length + cards[0].dataset.key;
-    cards.forEach(function (c, i) { c.style.setProperty("--i", i); }); hung = cards.map(function (c) { var k = $('.fn[data-key="' + (window.CSS && CSS.escape ? CSS.escape(c.dataset.key) : c.dataset.key) + '"]', box); return { c: c, k: k, s: [0, 0], h: [0, 0], on: false }; });
+    cards.forEach(function (c, i) { c.style.setProperty("--i", i); }); hung = cards.map(function (c) { var k = $('.fn[data-key="' + (window.CSS && CSS.escape ? CSS.escape(c.dataset.key) : c.dataset.key) + '"]', box); return { c: c, k: k, s: [0, 0], h: [0, 0], r: [0, 0], w: 0, on: false }; });
     hung.forEach(function (q) { [q.c, q.k].forEach(function (e) { if (!e) return; e.addEventListener("pointerenter", function () { q.on = true; q.s[1] += 90; q.c.classList.add("is-on"); if (q.k) q.k.classList.add("is-on"); cv.wake(); }); e.addEventListener("pointerleave", function () { q.on = false; q.c.classList.remove("is-on"); if (q.k) q.k.classList.remove("is-on"); cv.wake(); }); }); });
-    if (cv._l) return; cv._l = 1; K.live(cv, function (b, t, dt) {
+    if (cv._l) return; cv._l = 1; var late = $("#latest-posts", box), left = late.scrollLeft, pull = null, held = false;
+    /* the prints hang by their threads: throw the row on a phone, or pull one with the mouse, and they swing and come to rest */
+    late.addEventListener("scroll", function () { var d = late.scrollLeft - left; left = late.scrollLeft; if (still()) return; (hung || []).forEach(function (q, i) { q.r[1] = clamp(q.r[1] + d * (1.5 + i * .16), -90, 90); }); cv.wake(); }, { passive: true });
+    late.addEventListener("pointerdown", function (e) { held = false; var c = e.target.closest(".post-card"); if (e.pointerType !== "mouse" || e.button || !c || still()) return; pull = { q: hung.filter(function (q) { return q.c === c; })[0], x: e.clientX, far: 0 }; });
+    late.addEventListener("pointermove", function (e) { if (!pull || !pull.q) return; var d = e.clientX - pull.x; pull.far = Math.max(pull.far, Math.abs(d)); if (pull.far > 5) { pull.q.to = clamp(-d * .09, -16, 16); cv.wake(); } }, { passive: true });
+    D.addEventListener("pointerup", function () { if (!pull) return; var p = pull; pull = null; if (p.q) p.q.to = null; if (p.far > 5) { held = true; F.tick(1); cv.wake(); } });
+    late.addEventListener("click", function (e) { if (held) { held = false; e.stopPropagation(); e.preventDefault(); } }, true);
+    late.addEventListener("dragstart", function (e) { e.preventDefault(); });
+    K.live(cv, function (b, t, dt) {
+      (hung || []).forEach(function (q) { if (typeof q.to === "number") ease(q.r, q.to, 160, dt); else K.spring(q.r, 0, 46, dt, .13); if (Math.abs(q.r[0] - q.w) > .02) { q.w = q.r[0]; q.c.style.setProperty("--lean", q.w.toFixed(2) + "deg"); } });
       var g = b.g, r = cv.getBoundingClientRect(), C = T.pal(); (hung || []).forEach(function (q, i) {
         if (!q.k || !q.c.isConnected) return; var a = q.k.getBoundingClientRect(), z = q.c.getBoundingClientRect(), x0 = a.left - r.left + a.width / 2, y0 = a.top - r.top + a.height / 2, x1 = z.left - r.left + z.width / 2, y1 = z.top - r.top + 4; if (x1 < -80 || x1 > b.w + 80) return; K.spring(q.s, 0, 60, dt, .16); ease(q.h, q.on ? 1 : 0, 60, dt);
         for (var j = 0; j < 3; j++) { var o = (j - 1) * 2.4, w = Math.sin(t * .8 + i + j) * 2 + q.s[0] * (1 + j * .3); g.beginPath(); g.moveTo(x0, y0); g.bezierCurveTo(x0 + o, y0 + (y1 - y0) * .55 + w, x1 + o * 2, y0 + (y1 - y0) * .35 + w * 2, x1 + o * 3, y1); g.strokeStyle = q.h[0] > .5 || j === 1 ? C.rare : C.line2; g.globalAlpha = j === 1 ? .95 : .35 + .5 * q.h[0]; g.lineWidth = j === 1 ? 1.2 + q.h[0] : .9; g.stroke(); } g.globalAlpha = 1;
