@@ -60,7 +60,7 @@ class GenreTest(unittest.TestCase):
 
     def test_the_brief_names_the_cast_and_the_storytelling_helper_allows_it(self):
         brief = genres.prompt_block(self.genre, [])
-        for word in ("Kaasu", "Velli", "15 to 18 seconds", "at most 12 lines"):
+        for word in ("Kaasu", "Velli", "16 to 19 seconds", "at most 15 lines"):
             self.assertIn(word, brief)
         helper = re.sub(r"\s+", " ", (ROOT / "reel_helpers" / "rxt-storytelling" / "SKILL.md").read_text())
         self.assertIn(self.genre["name"], helper)

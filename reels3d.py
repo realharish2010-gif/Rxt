@@ -1052,6 +1052,9 @@ def build(history, chosen, ask, outdir, remake=None, director=None, scene_name="
     outdir.mkdir(parents=True, exist_ok=True)
     if chosen.get("genre"):  # the music library matches tracks to the genre
         (outdir / "genre.json").write_text(json.dumps({"genre": chosen["genre"]["id"]}) + "\n")
+    if chosen.get("series"):  # the episode's number and score, for the check below and the director's own
+        import series
+        (outdir / series.FILE).write_text(json.dumps(chosen["series"]) + "\n")
     if chosen.get("recreate"):
         import viral
         viral.record(chosen, outdir)
@@ -1101,6 +1104,15 @@ def build(history, chosen, ask, outdir, remake=None, director=None, scene_name="
                 rejected.hold(outdir, scene_name, "rules", problems)
                 feedback = ("\n\nYOUR LAST VERSION WAS BLOCKED by the compliance check. Fix all of these and "
                             f"update {scene_name} and meta.json:\n" + "\n".join(f"- {p}" for p in problems))
+                continue
+        if chosen.get("series"):
+            import series
+            wrong = series.check(outdir)
+            if wrong:
+                print("::warning::The episode's number, score or next race is wrong: " + "; ".join(wrong))
+                rejected.hold(outdir, scene_name, "series", wrong)
+                feedback = (f"\n\nYOUR LAST VERSION WAS TURNED DOWN. Fix these in {scene_name} and meta.json:\n"
+                            + "\n".join(f"- {p}" for p in wrong))
                 continue
         try:
             late = time.time() - start > 200 * 60  # short on time: skip motion blur (3x faster render)

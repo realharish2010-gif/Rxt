@@ -137,6 +137,9 @@ def _post(where, folder, chosen, local):
                 reel_genre=genre.get("id"), genre_turn=genre.get("turn"),
                 reel_visual_style=style.get("id"), reel_style_by=chosen.get("style_by") if style else None,
                 restyle_of=(chosen.get("restyle") or {}).get("folder"))
+    if chosen.get("series"):
+        import series
+        tags["series"] = series.tag(chosen["series"], meta)
     if not chosen.get("restyle"):
         tags["reel_length"] = "own" if genre.get("id") in reels.OWN_LENGTH else reels.length()
     try:

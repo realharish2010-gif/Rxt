@@ -582,11 +582,14 @@ def make_reel(history, chosen, why, slot, post_time, local, opportunity=None, sp
         # clearly won on views (2026-12-02); otherwise Claude invents an original concept from
         # scratch, with no idea list to copy (2026-12-06). News, checklists and promos stay
         # carousels, even when a Reel slot's content type was set by hand on the Slots page.
+        import series
         # Harish's own Reel genres (2026-12-06): a genre is a prompt Claude follows to invent a
         # brand-new Reel. Once any genre exists the genres simply cycle (or follow the one picked
         # on New post / the Slots page), with no weekly sequel breaking the cycle (his call)
         try:
-            genre, genre_why = genres.pick(slot, local, seen)
+            # a spare can wait for weeks, so it is never an episode: its number and score would be old
+            later = set(series.SERIES) if spare else set()
+            genre, genre_why = genres.pick(slot, local, seen, skip=later)
         except Exception as e:  # a broken genre file must not cost the slot its Reel
             print(f"::warning::Could not pick a Reel genre ({e})")
             genre, genre_why = None, "genre pick failed"
@@ -603,7 +606,7 @@ def make_reel(history, chosen, why, slot, post_time, local, opportunity=None, sp
                 trend = viral.choose(seen, (opportunity or {}).get("viral_trend"))
             if not trend:
                 try:
-                    genre, genre_why = genres.pick(slot, local, seen, skip={viral.ID})
+                    genre, genre_why = genres.pick(slot, local, seen, skip={viral.ID, *later})
                     genre_why += "; no trend was worth recreating for Viral Trend"
                 except Exception as e:
                     print(f"::warning::Could not pick a Reel genre ({e})")
@@ -633,6 +636,10 @@ def make_reel(history, chosen, why, slot, post_time, local, opportunity=None, sp
             why["idea"] = f"sequel of a winning Reel ({sequel['views']} views, typical {sequel['typical']}): {sequel.get('hook') or sequel.get('caption', '')[:80]}"
         elif genre:
             chosen["genre"] = genre
+            if genre["id"] in series.SERIES:  # the next numbered episode (Harish, 2026-12-28)
+                chosen["series"] = series.state(genre["id"])
+                chosen["genre"] = {**genre, "prompt": genre["prompt"] + "\n\n" + series.prompt_block(chosen["series"])}
+                genre_why += f"; episode {chosen['series']['episode']} of the series"
             why["idea"] = f"Claude invents a new Reel in the genre {genre['name']!r} ({genre_why})"
             # a genre can have its own style (optional, Styles page; Harish 2026-12-07)
             try:
@@ -772,6 +779,12 @@ def make_reel(history, chosen, why, slot, post_time, local, opportunity=None, sp
         tags["reel_genre"] = chosen["genre"]["id"]
         if chosen["genre"].get("turn"):
             tags["genre_turn"] = chosen["genre"]["turn"]
+    if chosen.get("series"):
+        import series
+        try:
+            tags["series"] = series.tag(chosen["series"], json.loads((outdir / "meta.json").read_text()))
+        except Exception as e:
+            print(f"::warning::Could not log the episode ({e})")
     if not chosen.get("restyle"):
         tags["reel_length"] = "own" if tags.get("reel_genre") in reels.OWN_LENGTH else reels.length()
     if chosen.get("follow_up"):

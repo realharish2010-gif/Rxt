@@ -738,7 +738,14 @@ def text_cli(folder):
     except ValueError as e:
         print(f"TEXT_CHECK FAIL\nmeta.json is not valid JSON: {e}")
         return
-    print("TEXT_CHECK FAIL\n" + text_problems(bad, folder.as_posix()) if bad else "TEXT_CHECK PASS")
+    import series
+    episode = series.check(folder)
+    if episode:
+        print("TEXT_CHECK FAIL\nThe episode's number, score or next race:\n" + "\n".join(f"- {b}" for b in episode))
+    if bad:
+        print("TEXT_CHECK FAIL\n" + text_problems(bad, folder.as_posix()))
+    if not (bad or episode):
+        print("TEXT_CHECK PASS")
 
 
 def build(history, chosen, ask, outdir, remake=None):

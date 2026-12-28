@@ -78,6 +78,10 @@ def follow_up(history, now=None):
 
 def prompt_block(f):
     """What the director is told about a follow-up."""
+    import series
+    if f.get("genre") in series.SERIES:  # its returning characters and score are the point, so it goes on as the next episode
+        return (f"THE LAST HIT WAS AN EPISODE OF THIS SERIES ({f['views']} views; its opening: {str(f.get('hook'))[:200]!r}). This Reel is the "
+                "next episode: same two characters and the same pull, with a new race, place, props and numbers.")
     about = "; ".join(f"{k}: {str(f[k])[:500]}" for k in ("hook", "topic", "idea", "spine") if f.get(k))
     return (f"THIS REEL FOLLOWS UP A HIT ({f['views']} views; story {f['number']} of 2 made from it). What the hit was: {about}\n"
             "First name its TENSION in one line: the question or feeling that made people stay (for example \"is this "
