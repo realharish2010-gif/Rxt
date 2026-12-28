@@ -90,6 +90,7 @@ def rows():
             "post_time": rec.get("post_time"), "duration_s": rec.get("duration_s"),
             "length_band": length_band(rec.get("duration_s")), "angle": rec.get("angle"), "trend_format": rec.get("trend_format"),
             "viral_trend": rec.get("viral_trend"), "viral_element": rec.get("viral_element"), "viral_kept": rec.get("viral_kept"),
+            "opening": rec.get("opening"),
             "test": (rec.get("levers") or {}).get("test"),
             "idea_score": idea_score(rec.get("idea_scores")),
             "template": rec.get("template") if kind == "feed" else None,

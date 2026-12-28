@@ -1,36 +1,68 @@
 {
-  "day": "2026-12-27",
-  "folder": "2026-12-27_205700",
-  "topic": "Everyday signs you need a financial health checkup",
-  "template": "brutal",
-  "content_type": "promotional",
-  "hook_style": "bold clear statement",
-  "topic_area": "money habits and mindset",
-  "angle": "promotional",
-  "promo_angle": "is this you?",
-  "hook": "Money confusion is not a personal failure.",
-  "format": "carousel",
+  "day": "2026-12-28",
+  "folder": "2026-12-28_052604",
+  "topic": "Not right now honey photo trend: Mummy and the shagun envelope",
+  "template": "reel",
+  "content_type": "worked example with numbers",
+  "hook_style": null,
+  "topic_area": null,
+  "angle": "educational",
+  "format": "reel",
+  "hook": "I don't like how I look in this photo",
   "local_day": "2026-12-28",
-  "slot": "midday",
-  "post_time": "13:00",
+  "reel_genre": "viral-trend",
+  "reel_length": "own",
+  "viral_trend": "not-right-now-honey-i-don-t-like-how-i-look-in-this-photo",
+  "viral_element": "visual",
+  "viral_kept": true,
+  "reel_visual_style": "adaptive-cinematic",
+  "reel_style_by": "genre",
+  "reel_engine": "blender",
+  "reel_director": "claude",
+  "reel_format": "viral trend: tight crop with a complaint, then the full photo and the named reply",
+  "slot": "evening",
+  "post_time": "19:00",
+  "trend_sound": {
+    "kind": "music",
+    "title": "original sound (remix of La Bouche's \"Be My Lover\"), used by the biggest TikTok posts; Instagram posts also use other or",
+    "artist": "maycondiadia_songs (Erikmaycon)",
+    "bpm": null,
+    "role": "The crop and complaint sit on the lead-in, and the full photo lands on the beat. An original track with a clear drop can do the same job, since the remix is someone else's copyrighted music.",
+    "needed": false
+  },
   "plan_reasons": {
-    "angle": "testing promotional posts (25% of posts until there is data)",
+    "angle": "testing general trends posts (25% of posts until there is data) (promotional already used enough today)",
     "content_type": "testing (working for similar accounts)",
     "hook_style": "testing (working for similar accounts)",
-    "topic_area": "testing (working for similar accounts)",
-    "promo_angle": "testing (least tried)",
-    "template": "testing (rotation)"
+    "topic_area": "from the trend: Blockbuster Advance Booking Rush",
+    "template": "testing (rotation)",
+    "format": "chosen by hand",
+    "style": "Adaptive Cinematic (the style set for this genre)",
+    "idea": "recreates the viral trend \"Not right now honey (I don't like how I look in this photo)\" (chosen on New post)"
   },
-  "caption": "Money confusion isn't a lack of discipline\u2014it's usually just a lack of plain-language guidance. \ud83c\udf31\n\nAt RXT Financial Health Clinic, we help everyday individuals build financial health through clear education on budgeting, saving, debt, and credit basics. We explain money concepts simply, without selling financial products or using confusing jargon.\n\nWhich everyday money habit would you like to make simpler this month?\n\nSave this for later and share it with someone who needs it.\n\n#FinancialHealth #MoneyMindset #BudgetingBasics #PersonalFinanceIndia #FinancialLiteracy #MoneyHabits #EmergencyFund\n\nEducational content only. This is not personalised financial advice.",
-  "urls": [
-    "https://raw.githubusercontent.com/realharish2010-gif/Rxt/main/posts/2026-12-27_205700/slide_1.jpg",
-    "https://raw.githubusercontent.com/realharish2010-gif/Rxt/main/posts/2026-12-27_205700/slide_2.jpg",
-    "https://raw.githubusercontent.com/realharish2010-gif/Rxt/main/posts/2026-12-27_205700/slide_3.jpg",
-    "https://raw.githubusercontent.com/realharish2010-gif/Rxt/main/posts/2026-12-27_205700/slide_4.jpg",
-    "https://raw.githubusercontent.com/realharish2010-gif/Rxt/main/posts/2026-12-27_205700/slide_5.jpg",
-    "https://raw.githubusercontent.com/realharish2010-gif/Rxt/main/posts/2026-12-27_205700/slide_6.jpg",
-    "https://raw.githubusercontent.com/realharish2010-gif/Rxt/main/posts/2026-12-27_205700/slide_7.jpg"
-  ],
-  "run_id": "52159845132",
-  "posted": true
+  "caption": "Mummy was busy judging Sharma ji's \u20b9101 shagun \ud83d\ude2d Send this to the mum who checks every envelope.\nFollow RXT for more.\n#notrightnow #desimom #shaadiseason #shagun #relatable\n\nEducational content only. This is not personalised financial advice.",
+  "cover_ms": 600,
+  "render": {
+    "duration": 6.0,
+    "music": "Highlight Reel (highlight-reel, claude, from 0:14.8)",
+    "cover_ms": 600,
+    "seed": 823406711,
+    "events": 5,
+    "engine": "blender",
+    "style": "adaptive-cinematic",
+    "director": "claude",
+    "model": "sonnet"
+  },
+  "quality": {
+    "director": "claude",
+    "format": "viral trend: tight crop with a complaint, then the full photo and the named reply",
+    "model": "sonnet"
+  },
+  "run_id": "52230948190",
+  "posted": true,
+  "crossposts": {
+    "facebook": {
+      "id": "1932617168086230"
+    }
+  }
 }

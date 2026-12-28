@@ -34,6 +34,16 @@
         "type": "auto",
         "genre": "who-wins"
       }
+    },
+    "2026-12-28": {
+      "midday": {
+        "format": "reel",
+        "type": "auto"
+      },
+      "evening": {
+        "format": "reel",
+        "type": "auto"
+      }
     }
   }
 }

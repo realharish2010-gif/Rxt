@@ -667,6 +667,9 @@ def brief(chosen, history, remake=None):
     if chosen.get("hook_contest"):
         from intel import hooks
         lines.append(hooks.prompt_block(chosen["hook_contest"]))
+    if chosen.get("opening") == "original":  # Harish (2026-12-28): half of the Reels open on our own hook
+        from intel import openings
+        lines.append(openings.BLOCK)
     if chosen.get("viral"):  # Harish (2026-12-23): the actual viral hook, not a vague idea of it
         try:
             from intel import discover, hooks
@@ -717,7 +720,7 @@ def brief(chosen, history, remake=None):
         from intel import brief as intel_brief
         block = intel_brief.block((chosen.get("genre") or {}).get("id"), sum(h.get("format") == "reel" for h in history),
                                  picked=chosen.get("opportunity"), hook_chosen=bool(chosen.get("hook_contest")),
-                                 follow_up=bool(chosen.get("follow_up")), viral=bool(chosen.get("viral")))  # "Make this Reel" on the Trends page
+                                 follow_up=bool(chosen.get("follow_up")), viral=bool(chosen.get("viral") or chosen.get("opening")))  # "Make this Reel" on the Trends page
         if block:
             lines.append(block)
     except Exception as e:  # never cost a Reel its brief

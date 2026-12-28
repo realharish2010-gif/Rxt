@@ -139,6 +139,7 @@ numbers. They were **little stories with a character**. Copy the *approach*, nev
 **When the brief names a viral trend, build the Reel on it instead of this list** (Harish, 2026-12-23):
 it opens the Reel and carries it to the end, with our story built around it. Drop it only when it
 would be really bad. Keep its recognisable words exactly, even if that makes the hook 8 or 9 words.
+**When the brief says the Reel opens on our own hook, skip this list** (Harish, 2026-12-28: half of the Reels).
 
 - **What if I saved ₹X every day?** The total jumps day → month → year → 10 years.
 - **10 years vs 20 years** (or "start at 25 vs start at 35"): two worlds side by side, time running.

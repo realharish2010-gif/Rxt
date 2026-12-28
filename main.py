@@ -652,17 +652,24 @@ def make_reel(history, chosen, why, slot, post_time, local, opportunity=None, sp
             chosen["opportunity"] = opportunity
             why["idea"] += f", built on the Instagram format {opportunity.get('format')!r} picked on Trends ({opportunity['id']})"
         print("Reel idea:", why["idea"])
-        # Harish (2026-12-23): every Reel opens on a real viral hook, found anywhere on the internet by the
-        # trend scouts, whatever genre the trend comes from (intel/discover.py)
-        from intel import discover, hooks
+        # Harish (2026-12-28): half of the Reels open on a real viral hook, found anywhere on the internet by
+        # the trend scouts whatever genre it comes from (intel/discover.py), half on a hook of our own (intel/openings.py)
+        from intel import discover, hooks, openings
         offered = chosen.get("viral") or [t for t in [discover.get((opportunity or {}).get("viral_trend"))] if t]
         plain = bool(genre) and genre["id"] in genres.NO_TREND
         if not (opportunity or offered or plain):  # a hand-picked card on the Trends page is built on its own trend or format only
-            offered = discover.for_reel(seen, spare=spare)
+            if openings.in_mix(genre) and not trend:
+                chosen["opening"] = openings.draw(seen, slot, genre)
+            if chosen.get("opening") != openings.ORIGINAL:
+                offered = discover.for_reel(seen, spare=spare)
+            if chosen.get("opening") and not offered:
+                chosen["opening"] = openings.ORIGINAL  # its turn, or no trend is live
+            if chosen.get("opening"):
+                print("Reel opening:", chosen["opening"])
         chosen["viral"] = offered
         print("Viral trends offered:", ", ".join(t["id"] for t in offered) or "none live")
         # a recreated trend brings its own opening
-        chosen["hook_contest"] = hooks.contest(genre, follow, opportunity, seen, offered) if reels.can_make() and not trend else None
+        chosen["hook_contest"] = hooks.contest(genre, follow, opportunity, seen, offered, chosen.get("opening")) if reels.can_make() and not trend else None
         if not trend:  # a recreated trend is told as it is (its own brief)
             from intel import recipe
             try:
@@ -788,6 +795,8 @@ def make_reel(history, chosen, why, slot, post_time, local, opportunity=None, sp
             print("::warning::This Reel was made without a viral trend:", str(v.get("how") if isinstance(v, dict) else "no reason given")[:300])
         elif not tags.get("viral_kept"):
             print(f"::warning::The words of the trend {tags['viral_trend']!r} are not in the Reel's opening lines")
+    if chosen.get("opening"):  # a trend the director turned down is an opening of our own
+        tags["opening"] = "trend" if tags.get("viral_trend") else "original"
     if chosen.get("patterns"):
         try:
             from intel import recipe

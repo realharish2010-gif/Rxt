@@ -224,10 +224,10 @@ const routes = {
     // freshness is optional metadata: if it can't be read, the page still shows its data
     const freshness = await f("freshness.json").catch(() => ({ unavailable: true }));
     if (part === "analytics") {
-      const [analysis, content, snapshots, viral, config] = await Promise.all([
-        f("analysis.json"), f("content.json"), f("snapshots.json"), f("viral_trend.json").catch(() => ({})), file(env, "config.json", { json: true, fallback: {} }),
+      const [analysis, content, snapshots, viral, openings, config] = await Promise.all([
+        f("analysis.json"), f("content.json"), f("snapshots.json"), f("viral_trend.json").catch(() => ({})), f("openings.json").catch(() => ({})), file(env, "config.json", { json: true, fallback: {} }),
       ]);
-      return json({ analysis, content: content.posts || {}, snapshots: snapshots.posts || {}, viral, freshness, schedule: config.schedule || {} });
+      return json({ analysis, content: content.posts || {}, snapshots: snapshots.posts || {}, viral, openings, freshness, schedule: config.schedule || {} });
     }
     if (part === "learning") {
       const [strategy, beliefs, decisions, files, camera] = await Promise.all([
@@ -1124,7 +1124,7 @@ function publicSession(s) {
 
 // what the bot logs with each post in posts/published.json (main.log_published: "hook" + learning.TAGS)
 const LOG_TAGS = ["hook", "content_type", "hook_style", "topic_area", "angle", "promo_angle", "trend", "slot", "post_time", "local_day",
-  "format", "remake_of", "reel_idea", "sequel_of", "follow_up_of", "genre_turn", "reel_length", "hook_mark", "viral_trend", "viral_element", "viral_kept", "patterns", "spare", "ai_label", "reel_genre", "reel_visual_style", "reel_style_by", "restyle_of", "reel_style",
+  "format", "remake_of", "reel_idea", "sequel_of", "follow_up_of", "genre_turn", "reel_length", "hook_mark", "viral_trend", "viral_element", "viral_kept", "opening", "patterns", "spare", "ai_label", "reel_genre", "reel_visual_style", "reel_style_by", "restyle_of", "reel_style",
   "reel_engine", "reel_director", "reel_format", "source", "trial"];
 
 // Reels the bot or Instagram turned down (rejected.py: the same file, days and id shape)

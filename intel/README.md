@@ -89,7 +89,7 @@ and count toward the Reels' weekly budget (`reels3d.week_spend`). Tagging stays 
 Set `intel.ai` to anything but `"claude"` to use Gemini only. Actions > Intelligence > Run workflow
 with "trends" ticked redoes the research at once.
 
-## Viral trends from the whole internet, and their real hook in every Reel (2026-12-23)
+## Viral trends from the whole internet, and their real hook in half of the Reels (2026-12-23)
 
 `discover.py`, a round every 3 days (`python -m intel scouts` or the workflow's `scouts` tick forces one):
 
@@ -101,7 +101,7 @@ with "trends" ticked redoes the research at once.
 3. **Adapt**: up to 4 ways to use each, across genres, with our story built around the trend (`CARRY`). A line that lost the recognisable words is thrown away.
 4. **Into the Reel**: `for_reel` picks up to 4 different live trends. The hook contest writes its lines on them
    (`hooks.py`), the director gets the winner's exact words (`reels3d.brief`), and `used_in` checks the finished Reel.
-   Using one is the default (Harish, 2026-12-23): the director drops it only when the result would be really bad, after
+   On a trend turn using one is the default (Harish, 2026-12-23): the director drops it only when the result would be really bad, after
    trying the spare ones, and the run's log says why. A trend rests for 10 Reels and is used at most 3 times while there
    are enough others. Any genre may use any trend.
 5. **Learn**: results are grouped by trend, by kind of hook, and with/without one (`learn.py`: viral, viral_element,
@@ -112,6 +112,15 @@ Data: `trends/live.json`. Settings (config `intel`): `discover_every_hours` 72, 
 `discover_rest_reels` 10, `discover_max_uses` 3. Its Claude use counts toward the weekly Reel budget,
 but has its own part of it (`scout_budget_usd`, $6 a week, `ai.scout_pot`): nothing else may spend that part, so the search
 still runs when Reels and other research have used the rest (Harish, 2026-12-27).
+
+## Trend or our own hook (openings.py, 2026-12-28)
+
+Harish: half of the Reels open on a trend, half on a hook of our own (a shocking ₹ amount, a character already in trouble,
+a question people need answered). `openings.draw` decides per Reel and keeps the two even overall, per slot and per genre;
+the log line's `opening` says how the Reel really opened. Viral Trend always keeps its trend, Who wins? never gets one, Rich
+for a night keeps its own first frame; these, remakes and hand-picked Trends ideas are outside the mix. After 20 measured
+Reels (8 of each at least) `openings.compare` looks at views and early skips: a clear winner gets 7 in 10, else it stays half
+and half. Result: `openings.json`, shown on Analytics.
 
 ## Viral Trend genre (viral.py, 2026-12-23)
 

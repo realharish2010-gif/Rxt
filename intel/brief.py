@@ -54,14 +54,15 @@ def block(genre_id=None, n_made=None, picked=None, hook_chosen=False, follow_up=
         lines.append("- What our best Reels share, structurally (learn the shape, never reuse their ideas, "
                      f"characters, names or wording): {'; '.join(traits)}")
     tests = [t for t in s.get("tests") or [] if t["lever"] != "length_band"]  # length is set by Harish's switch
-    if hook_chosen or viral:  # the viral trend or the hook contest already decided how this Reel opens
+    if hook_chosen or viral:  # the viral trend, our own hook (openings.py) or the hook contest already decided how this Reel opens
         tests = [t for t in tests if t["lever"] != "hook_type"]
     if tests and not follow_up:  # a follow-up already copies one thing on purpose: the hit's tension
         t = tests[(n_made or 0) % len(tests)]
         lines.append(f"THIS REEL'S TEST (one deliberate change, so the result teaches us something): use "
                      f"{learn.LABEL.get(t['lever'], t['lever']).lower()}{' (in the caption, never in the video)' if t['lever'] == 'cta_type' else ''} = {t['option']} ({t['reels_so_far']} Reels tried so far), "
                      "unless it truly cannot fit the genre; then say why in meta.json.")
-    # viral: the Reel already rides on a live viral trend (discover.prompt_block), so no second format competes with it
+    # viral: the Reel already rides on a live viral trend (discover.prompt_block), so no second format competes with it,
+    # or it is one of the half that opens on our own hook (openings.py), so no trend format at all
     # genres.NO_TREND: a genre that is judged on its own format gets no borrowed one either
     opps = [] if picked or viral or genre_id in genres.NO_TREND else trends_ig.for_genre(genre_id, 2)
     if picked:
