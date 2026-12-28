@@ -160,6 +160,7 @@ body.app.neo .lately .run { display: grid; grid-template-columns: 108px minmax(0
 body.app.neo .lately .run .btn { height: 34px; padding: 0 2px !important; border-radius: 0; background: none !important; box-shadow: none !important; color: var(--ink-2) !important; font: 560 14px/1 var(--text-font); transform: none !important; } body.app.neo .lately .run .btn::after { content: none !important; } @media (hover: hover) { body.app.neo .lately .run .btn:hover { color: var(--gold) !important; } } body.app.neo .lately .run > .row { gap: 18px; } body.app.neo .lately .run .btn[aria-expanded="true"] { color: var(--gold) !important; }
 
 body.app.neo #modal h3 { margin-bottom: 12px; }
+@media (min-width: 901px) { body.app.neo .v-tag span { max-width: 132px; white-space: normal; text-align: center; text-wrap: balance; } }
 /* the foot */
 body.app.neo .app-foot { display: flex; flex-wrap: wrap; gap: 6px 34px; width: 100%; margin: 0; padding: 26px var(--g) 34px; background: var(--ground); box-shadow: 0 -1px var(--rule-2); } body.app.neo .app-foot-band { display: none; }
 
