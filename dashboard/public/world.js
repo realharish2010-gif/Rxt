@@ -19,7 +19,7 @@
   var clamp = W.clamp, mix = W.mix, smooth = W.smooth;
 
   // ------------------------------------------------------------ pictures
-  var V = "?3";                                            // these are cached for a week: raise it when a picture changes
+  var V = "?4";                                            // these are cached for a week: raise it when a picture changes
   var avif = null;                                         // null until known; webp is the safe answer
   W.avif = new Promise(function (ok) {
     var i = new Image();

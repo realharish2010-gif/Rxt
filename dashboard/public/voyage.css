@@ -20,6 +20,15 @@ body.landing .header .btn-solid:hover { background: var(--gild); color: #13251a;
 body.landing.tone-ink .header .btn-solid { background: var(--gild); color: #13251a; }
 body.landing #site-nav a { color: var(--fg); font-weight: 600; }
 
+/* no bar: the logo, the links and the button each float on their own little plate once you scroll */
+body.landing.scrolled .header { background: none; border-color: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; pointer-events: none; }
+body.landing .header > * { pointer-events: auto; }
+body.landing #site-nav, body.landing .logo { transition: background-color 0.4s var(--ease), box-shadow 0.4s var(--ease), padding 0.4s var(--ease); border-radius: 99px; }
+body.landing.scrolled #site-nav { background: #07382a; box-shadow: inset 0 0 0 1.5px var(--gild), 0 14px 26px -14px rgba(2, 26, 18, 0.7); padding: 3px 10px; }
+body.landing.scrolled #site-nav a { color: #f6efd9; }
+body.landing.scrolled .logo { background: #fff6de; box-shadow: inset 0 0 0 1.5px var(--gild), 0 14px 26px -14px rgba(2, 26, 18, 0.7); padding: 8px 18px; }
+body.landing.scrolled .logo-tag { color: #3c4a40; border-color: rgba(12, 60, 42, 0.25); }
+
 /* where two sections meet: three sheets of cut paper with a gold rim, sliding a little against each other.
    voyage.js draws them from the section's own colours (data-edge). */
 .edge { position: absolute; left: 0; right: 0; bottom: calc(100% - 2px); height: clamp(70px, 11vw, 190px); pointer-events: none; z-index: 2; overflow: hidden; }

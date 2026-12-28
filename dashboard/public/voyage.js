@@ -77,17 +77,19 @@
     function light(hr) {
       var m = W.sky.at(hr), a = m.a, b = m.b, t = m.t;
       if (!have[a]) picture(a);
-      if (b && !have[b]) { picture(b); if (have[a]) t = 0; }
-      if (b && !have[a] && have[b]) t = 1;
-      var key = a + b + t.toFixed(2);
+      if (b && !have[b]) picture(b);
+      // a landscape that has not arrived yet: the last one stays until it does (the sky needs no picture, so it never waits)
+      var la = have[a] ? a : b && have[b] ? b : last.land, lb = have[a] && b && have[b] ? b : null;
+      if (la) last.land = lb && t > 0.5 ? lb : la;
+      var key = a + b + la + lb + t.toFixed(2);
       if (key !== last.key) {
         last.key = key;
         layers.forEach(function (y) {
-          var o = y.l === b ? t : y.l === a ? 1 : 0;        // the light underneath stays whole, the next one fades in over it
-          if (y.l === a && b && t > 0.995) o = 0;
+          var A = y.land ? la : a, B = y.land ? lb : b, o = y.l === B ? t : y.l === A ? 1 : 0;   // the light underneath stays whole, the next one fades in over it
+          if (y.l === A && B && t > 0.995) o = 0;
           if (y.o === o) return;
           y.o = o; y.el.style.opacity = o; y.el.classList.toggle("off", !o);
-          y.el.style.zIndex = y.l === b ? 1 : 0;
+          y.el.style.zIndex = y.l === B ? 1 : 0;
         });
         var main = t > 0.5 && b ? b : a;
         if (stage.getAttribute("data-light") !== main) {
@@ -212,7 +214,7 @@
     var grab = $(".ship-grab"), spotBox = $(".hotspots", stage), spots = $$(".hotspot", stage), fxc = $(".fx"), fx = W.canvas(fxc, 1.25);
     var sx = W.spring(-0.4, 9, 0.9), sy = W.spring(0.3, 9, 0.85), yaw = W.spring(-20, 22, 0.8), tilt = W.spring(0, 26, 0.6), scl = W.spring(1, 14, 1), open = W.spring(0, 60, 0.62), gust = 0;
     // where it flies while the day goes round: [scroll, x, y, size, yaw]
-    var WIDE = [[0, 0.765, 0.235, 0.9, -24], [0.13, 0.86, 0.22, 0.7, -8], [0.3, 0.27, 0.3, 0.78, -52], [0.5, 0.74, 0.25, 0.86, -18], [0.72, 0.26, 0.27, 0.74, -50], [0.9, 0.7, 0.3, 0.9, -20], [1, 0.84, 0.1, 0.8, -6]];
+    var WIDE = [[0, 0.765, 0.235, 0.9, -24], [0.13, 0.86, 0.22, 0.7, -8], [0.3, 0.25, 0.2, 0.74, -52], [0.5, 0.75, 0.19, 0.8, -18], [0.72, 0.28, 0.19, 0.72, -50], [0.92, 0.7, 0.26, 0.86, -20], [1, 0.84, 0.12, 0.8, -6]];
     var TALL = [[0, 0.5, 0.56, 1, -26], [0.13, 0.6, 0.3, 0.72, -10], [0.3, 0.36, 0.42, 0.7, -48], [0.5, 0.64, 0.4, 0.74, -18], [0.72, 0.36, 0.42, 0.7, -48], [0.9, 0.58, 0.42, 0.86, -20], [1, 0.7, 0.2, 0.8, -8]];
     function fly(v) {
       var K = tall ? TALL : WIDE, i = 0;
@@ -361,7 +363,7 @@
       lands.back.style.transform = "translate3d(" + (-ax * w * 0.008).toFixed(1) + "px," + (low * h * 0.2 + push * h * 0.02 + (tall ? 0 : h * 0.028)).toFixed(1) + "px,0)";
       lands.mid.style.transform = "translate3d(" + (-ax * w * 0.02).toFixed(1) + "px," + (low * h * 0.42 - ay * h * 0.008 + push * h * 0.035 + (tall ? 0 : h * 0.05)).toFixed(1) + "px,0) scale(" + (1 + push * 0.04).toFixed(4) + ")";
       lands.front.style.transform = "translate3d(" + (-ax * w * 0.045).toFixed(1) + "px," + (low * h * 0.62 - ay * h * 0.022 + push * h * 0.07).toFixed(1) + "px,0) scale(" + (1.02 + push * 0.1).toFixed(4) + ")";
-      clouds.forEach(function (c) { c.el.style.transform = "translate3d(" + (-ax * w * 0.05 * c.d).toFixed(1) + "px," + (c.y - p * h * 0.35 * c.d + low * -h * 0.1).toFixed(1) + "px,0)"; });
+      clouds.forEach(function (c) { c.el.style.transform = "translate3d(" + (-ax * w * 0.05 * c.d).toFixed(1) + "px," + (c.y + p * h * (c.i === 2 ? 0.3 : -0.1) + low * -h * 0.1).toFixed(1) + "px,0)"; });
 
       // the words
       var phase = p < 0.09 ? 0 : p < 0.18 ? -1 : p < 0.4 ? 1 : p < 0.42 ? -1 : p < 0.62 ? 2 : p < 0.64 ? -1 : p < 0.86 ? 3 : -1;
@@ -450,7 +452,7 @@
     window.addEventListener("resize", function () { last.pen = null; last.gone = -1; fit(); L.wake(); });
     fit(); ship.load(); L.wake();
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { glyph = {}; last.pen = null; fit(); L.wake(); });
-    var idle = window.requestIdleCallback || function (f) { setTimeout(f, 900); };
+    var idle = function (f) { if (window.requestIdleCallback) requestIdleCallback(f, { timeout: 1500 }); else setTimeout(f, 900); };
     window.addEventListener("load", function () { idle(buildDrops); setTimeout(function () { if (landing()) warm(); }, 2600); });
     if (document.readyState === "complete") { idle(buildDrops); setTimeout(warm, 1800); }
     if (!calm) setTimeout(function () { sun.classList.add("hint"); setTimeout(function () { sun.classList.remove("hint"); }, 4200); }, wait * 1000 + 3200);
