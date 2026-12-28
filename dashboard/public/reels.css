@@ -213,7 +213,7 @@ body.landing.is-covered .grain { animation-play-state: paused; }
   .reel-title { font-size: 31px; margin: 3px 0 7px; } .reel-line { font-size: 15px; line-height: 1.4; }
   .reel-does { margin-top: 13px; } .reel-watch { height: 44px; } .reel-facts { margin-top: 9px; }
 }
-/* the 3D pill keeps the same room above the formula as before (hero3d.js measures it) */
+/* phones: room for the sky between the Reels and the formula */
 @media (max-width: 900px) { .reels + .chapter.chapter--formula { padding-top: calc(clamp(170px, 34vw, 300px) + 56px); } }
 @media (hover: none) { .reels-nav > button { display: none; } .reels-dots { background: none; box-shadow: none; } }
 

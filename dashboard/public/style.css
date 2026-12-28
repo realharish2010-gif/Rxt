@@ -7,7 +7,7 @@
    Contents
     1. Fonts            6. Landing chapters        11. Forms and controls
     2. Tokens           7. Entrance and reveal     12. Page-specific parts
-    3. Base             8. Sign-in and pop-ups     13. 3D pieces (app3d.js)
+    3. Base             8. Sign-in and pop-ups
     4. Layers           9. Dashboard frame         14. Phone navigation
     5. Header, buttons 10. Dashboard components    15. The ledger desk (signed-in compositions)
                                                    16. Motion, responsive, reduced motion
@@ -739,9 +739,6 @@ body.app .ov-stats .tile .sub { margin-top: auto; padding-top: 8px; }
 .music-chip button { padding: 0 5px; border: 0; border-radius: 2px; background: none; color: var(--good); font-size: 14px; line-height: 1; cursor: pointer; }
 .music-chip button:hover { background: var(--wash-3); color: var(--text); }
 .music-genre-tracks .music-link { width: auto; min-width: 130px; padding: 4px 8px; font-size: 12.5px; }
-
-/* ================================================================ 13. 3D pieces (app3d.js) */
-.card.chart-3d-on:not(.chart-flat) #timeline { height: 1px; overflow: hidden; clip-path: inset(50%); margin-top: -1px; }
 
 /* ================================================================ 14. phone navigation
    On phones the header links give way to a tab bar for the pages used most and a "More" sheet. */
