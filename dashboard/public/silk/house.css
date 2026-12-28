@@ -7,8 +7,9 @@
    Order: 1 values, 2 the cabinet and its cells, 3 lettering, 4 what you press, 5 blanks you fill in, 6 rows, tables and words,
    7 the bar on top, 8 phone tabs, 9 pop-ups, 10 each page, 11 the foot, 12 smaller screens, 13 stillness.
    The landing page has its own files (site.css, moves.css, reels.css) and nothing here reaches it: every rule starts at body.app.
-   One motion it borrows from this place, as approved, stands here first. */
+   Two small things it borrows from this place, as approved, stand here first. */
 @keyframes rise { from { opacity: 0; transform: translateY(50px) scale(.95); } }
+html[data-desk="light"] .glint { mix-blend-mode: multiply; filter: brightness(.62) saturate(1.3); }
 
 /* ================================================================ 1. values */
 body.app {

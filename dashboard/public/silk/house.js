@@ -234,7 +234,15 @@
   }
 
   /* ================================================================ 9. looking again after every redraw */
-  function dress() { if (!inApp()) return; [stagger, title, segs, dayLine, looms, strip, wires, threadForm, music, papers, figures].forEach(safe); if (window.RXTToys) window.RXTToys.dress(route, page); }
+  /* what a check rests on is stored as code; it reads better as words. The numbers are the page's own */
+  function plain() {
+    $$("#page dd.small").forEach(function (d) {
+      if (d._p) return; d._p = 1; var t = d.textContent.trim(), o; if (t.charAt(0) !== "{") return; try { o = JSON.parse(t); } catch (e) { return; }
+      var l = Object.keys(o).filter(function (n) { return o[n] === null || typeof o[n] !== "object"; }); if (!l.length || l.length !== Object.keys(o).length) return;
+      d.textContent = l.map(function (n) { return n.replace(/_/g, " ") + " " + o[n]; }).join(", ");
+    });
+  }
+  function dress() { if (!inApp()) return; [stagger, title, segs, dayLine, looms, strip, wires, threadForm, music, papers, plain, figures].forEach(safe); if (window.RXTToys) window.RXTToys.dress(route, page); }
   var late = 0; new MutationObserver(function (l) { if (late || !l.some(function (r) { return [].some.call(r.addedNodes, function (n) { return n.nodeType === 1 && n.getAttribute("aria-hidden") !== "true"; }); })) return; late = setTimeout(function () { late = 0; dress(); }, 50); }).observe(page, { childList: true, subtree: true });
   doc.addEventListener("rxt:page", function () { var n = named(location.hash); if (n !== route || body.getAttribute("data-route") !== n) setRoute(n); dress(); });
   /* the landing page draws a living ground of its own; behind the desk it rests */

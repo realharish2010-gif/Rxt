@@ -1,6 +1,6 @@
 /* toys.js: something of its own to play with on the pages whose work is mostly reading. Each is drawn from what the page already
    shows: a style's own colours, the posts on the chart, the ranges, the stage of every pattern, how each run went, who did what.
-   desk.js calls dress() after every redraw. Everything here is hidden from screen readers, and stands still for less motion. */
+   house.js calls dress() after every redraw. Everything here is hidden from screen readers, and stands still for less motion. */
 (function () {
   "use strict";
   var F = window.rxtFeel, K = window.RXTKit, T = window.RXTThreads; if (!F || !K || !T) return;
@@ -49,7 +49,7 @@
       if (m !== n) { n = m; P.forEach(function (q, i) { q.el.classList.toggle("is-sewn", i === m); }); say.innerHTML = "<b></b><span></span>"; say.firstChild.textContent = P[m].t; say.lastChild.textContent = P[m].s; if (held) { tick(.9); pluck(196 * PENTA[clamp(Math.round((1 - P[m].y / vb.height) * 10), 0, 10)], .4); buzz(5); } }
       function run(o, col, wd, al) { g.beginPath(); g.moveTo(P[0].x * k, P[0].y * k); for (var i = 1; i < P.length; i++) { var A = P[i - 1], B = P[i], u = clamp((p[0] - A.x) / Math.max(.01, B.x - A.x), 0, 1); if (u <= 0) break; var bow = Math.sin(t * 1.3 + i * 1.9 + o) * 2.4 + o * 2.2, cx = (A.x + B.x) / 2 * k, y0 = A.y * k + bow, y1 = B.y * k - bow; if (u >= 1) g.bezierCurveTo(cx, y0, cx, y1, B.x * k, B.y * k); else for (var j = 1; j <= 12; j++) { var v = u * j / 12, w = 1 - v; g.lineTo((w * w * w * A.x + 3 * w * w * v * (A.x + B.x) / 2 + 3 * w * v * v * (A.x + B.x) / 2 + v * v * v * B.x) * k, w * w * w * A.y * k + 3 * w * w * v * y0 + 3 * w * v * v * y1 + v * v * v * B.y * k); } } g.strokeStyle = col; g.lineWidth = wd; g.globalAlpha = al; g.stroke(); g.globalAlpha = 1; }
       g.lineJoin = "round"; run(-1, C.line2, 1, .7); run(1, C.on, 1.2, .8); run(0, C.gold, 1.7, .95);
-      var i = 1; while (i < P.length - 1 && P[i].x < p[0]) i++; var A = P[i - 1], B = P[i], u = clamp((p[0] - A.x) / Math.max(.01, B.x - A.x), 0, 1), s = u * u * (3 - 2 * u), x = p[0] * k, y = (A.y + (B.y - A.y) * s) * k, im = K.pic("bead"); if (im) { g.save(); g.shadowColor = "rgba(243,190,60,.6)"; g.shadowBlur = 14; g.translate(x, y); g.rotate(Math.atan2((B.y - A.y) * 6 * u * (1 - u), B.x - A.x)); g.drawImage(im, -22, -11, 44, 22); g.restore(); }
+      var i = 1; while (i < P.length - 1 && P[i].x < p[0]) i++; var A = P[i - 1], B = P[i], u = clamp((p[0] - A.x) / Math.max(.01, B.x - A.x), 0, 1), s = u * u * (3 - 2 * u), x = p[0] * k, y = (A.y + (B.y - A.y) * s) * k, day = light(), nd = g.createLinearGradient(0, -3, 0, 3); nd.addColorStop(0, day ? "#a87d1c" : "#fff3c4"); nd.addColorStop(1, day ? "#5d4204" : "#c98f14"); g.save(); g.translate(x, y); g.rotate(Math.atan2((B.y - A.y) * 6 * u * (1 - u), B.x - A.x)); g.fillStyle = nd; g.beginPath(); g.moveTo(3, 0); g.quadraticCurveTo(-16, -2.6, -34, -2.8); g.quadraticCurveTo(-41, 0, -34, 2.8); g.quadraticCurveTo(-16, 2.6, 3, 0); g.moveTo(-28, -.9); g.lineTo(-28, .9); g.lineTo(-35, 1); g.lineTo(-35, -1); g.closePath(); g.fill("evenodd"); g.restore();
     });
   }
 
