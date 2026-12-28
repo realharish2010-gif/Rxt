@@ -97,7 +97,7 @@ body.on-paper-mid .rule a span { color: var(--pine); text-shadow: 0 0 14px var(-
 .ht-a { display: block; overflow: hidden; font-size: clamp(27px, 3.5vw, 62px); line-height: 1.12; letter-spacing: -.012em; padding-bottom: .1em; }
 .ht-a > span { display: block; }
 .ht-b { display: block; white-space: nowrap; font-size: min(25.9vw, 46svh); line-height: .84; letter-spacing: -.035em; margin: .03em 0 0 -.03em; padding-bottom: .16em; }
-.ht-c { display: block; position: relative; z-index: 3; width: max-content; font-size: min(7.7vw, 14svh); line-height: .7; color: var(--champagne); margin: -.42em 0 0 .3em; padding: .14em .3em .2em 0; pointer-events: none; }
+.ht-c { display: block; position: relative; z-index: 3; width: max-content; font-size: min(7.7vw, 12svh); line-height: .7; color: var(--champagne); margin: -.62em 0 0 .3em; padding: .14em .3em .2em 0; pointer-events: none; }
 [data-letters] .ltr { display: inline-block; will-change: transform; }
 .appear--rise .ltr { opacity: 0; }
 .rx-meta { position: absolute; right: calc(var(--gutter) + 26px); top: clamp(112px, 16.2svh, 182px); display: flex; align-items: flex-start; gap: clamp(20px, 2.4vw, 40px); font: 450 14px/1.35 var(--ui); color: var(--bone); z-index: 2; }
