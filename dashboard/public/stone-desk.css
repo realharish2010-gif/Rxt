@@ -36,7 +36,7 @@ html[data-desk="light"] body.app { --gold: #dcbd7e; --gold-2: #e6cb93; --gold-te
 body.app .nav-count { background: #a53a30; color: #fff4e6; }
 
 /* ================================================================ 3. the head of a page: a slab, the title, the hands */
-body.app #page { overflow: visible; }
+body.app #page { overflow: visible; max-width: clamp(1280px, 80vw, 1640px); }
 body.app .page-head { overflow: visible; isolation: isolate; padding: clamp(70px, 8vw, 120px) 0 clamp(104px, 10vw, 140px); margin-bottom: 44px; align-items: flex-end; }
 body.app .page-head::before { content: none; }
 body.app .page-head::after { content: none; }
@@ -128,8 +128,8 @@ body.app[data-route="overview"] .page-head > .ph-hands { top: 31%; }
 body.app[data-route="overview"] #page > .ov-stats { order: -2; position: relative; z-index: 3; margin: -290px 0 138px; min-height: 226px; background: none !important; border-color: var(--edge-3) !important; border-bottom: 0 !important; }
 body.app[data-route="overview"] .ov-stats > .tile { padding: 20px 26px 22px 0 !important; margin: 0 26px 0 0 !important; border-right: 1px solid var(--edge-2) !important; min-height: 150px; }
 body.app[data-route="overview"] .ov-stats > .tile:last-child { border-right: 0 !important; margin-right: 0 !important; }
-body.app[data-route="overview"] .tiles.ov-stats .value { font-size: clamp(54px, 5.9vw, 104px); margin-top: 8px; cursor: ns-resize; touch-action: none; -webkit-user-select: none; user-select: none; position: relative; width: max-content; max-width: 100%; }
-body.app[data-route="overview"] .tiles.ov-stats .value-badge { margin-top: 14px; cursor: default; touch-action: auto; letter-spacing: 0; }
+body.app[data-route="overview"] .tiles.ov-stats .value { font-size: clamp(54px, 5.7vw, 100px); white-space: nowrap; margin-top: 8px; cursor: ns-resize; touch-action: none; -webkit-user-select: none; user-select: none; position: relative; width: max-content; max-width: 100%; }
+body.app[data-route="overview"] .tiles.ov-stats .value-badge { margin-top: 14px; white-space: normal; cursor: default; touch-action: auto; letter-spacing: 0; }
 body.app[data-route="overview"] .ov-stats .value-badge .badge { padding: 0; border: 0; background: none; color: var(--chalk); font: 380 clamp(26px, 2.5vw, 42px)/1.02 var(--display); letter-spacing: -.02em; white-space: normal; text-align: left; }
 body.app[data-route="overview"] .tile .sub { font-size: 14px; line-height: 1.4; color: var(--text-2); }
 body.app[data-route="overview"] #page > .callout { margin: 0 0 44px !important; }
@@ -239,6 +239,7 @@ body.app .app-foot { max-width: none; padding: 60px 0 0; margin: 0; }
   .arc-say { max-width: 74%; } .arc-say b { font-size: 17.5vw; }
   body.app .day .slots { grid-template-columns: 1fr; }
   body.app .day .slot { border-right: 0; margin-right: 0; border-bottom: 1px solid var(--edge); grid-template-columns: 104px minmax(0, 1fr); padding: 22px 0; }
+  body.app .app-foot { padding-top: 10px; }
   .fn-names, .fn-day { grid-template-rows: repeat(var(--rows), 34px) auto; } .fn-grid { gap: 3px; }
   body.app .set .seg { width: 100%; } body.app .set .seg button { flex: 1; }
 }
