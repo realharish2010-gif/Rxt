@@ -52,7 +52,7 @@
   part(function () {
     var h = $("#cta-title"), s = [0, 0], on = false, ls; if (!h) return; K.ready.then(function () { if (!h._fx) return; ls = h._fx; ls.lock = true; });
     once(h, function () { on = true; }, .35);
-    jobs.push(function (t, dt) { if (!ls || s[0] > .999 && Math.abs(s[1]) < .01) { if (ls && ls.lock && on) ls.lock = false; return; } if (!seen(h)) return; if (on) K.spring(s, 1, 46, dt, .5); h.style.setProperty("--pull", clamp(s[0], .02, 1.2).toFixed(4)); });
+    jobs.push(function (t, dt) { if (!ls || s[0] > .999 && Math.abs(s[1]) < .01) { if (ls && ls.lock && on) ls.lock = false; return; } if (!seen(h)) return; if (on) K.spring(s, 1, 60, dt, .78); h.style.setProperty("--pull", clamp(s[0], .02, 1.2).toFixed(4)); });
   });
 
   /* ---- paragraphs are woven: one word over, one word under */
@@ -71,8 +71,8 @@
       var free = G.Y > H * .16 || open;
       all.forEach(function (c, i) {
         if (free && !c.out) { c.out = true; c.x[0] = p.x; c.y[0] = p.y; c.x[1] = (i - (N - 1) / 2) * 420; c.y[1] = -260 - i * 60; c.va = 40; } if (!free && c.out && G.Y < H * .1) c.out = false;
-        var s0 = Math.floor(st), u = smooth(clamp((st - s0 - i * .06) * 1.25, 0, 1)), A = POOL[(i * 2 + s0 * 3) % 9], B = POOL[(i * 2 + (s0 + 1) * 3) % 9], x = lerp(A[0], B[0], u) * W, y = lerp(A[1], B[1], u) * H, small = W < 861 ? .62 : 1, size = c.size * small;
-        x += Math.sin(T * (.31 + i * .05) + i * 2) * 14; y += Math.cos(T * (.27 + i * .04) + i) * 18 - clamp(G.V * .045 * c.d, -90, 90);
+        var s0 = Math.floor(st), u = smooth(clamp((st - s0 - i * .06) * 1.25, 0, 1)), A = POOL[(i * 2 + s0 * 3) % 9], B = POOL[(i * 2 + (s0 + 1) * 3) % 9], x = lerp(A[0], B[0], u) * W, y = lerp(A[1], B[1], u) * H, small = W < 861 ? .62 : 1, size = c.size * small; if (small < 1) x = A[0] < .5 ? lerp(-9, B[0] < .5 ? -9 : W + 9, u) : lerp(W + 9, B[0] < .5 ? -9 : W + 9, u);
+        x += Math.sin(T * (.31 + i * .05) + i * 2) * (small < 1 ? 5 : 14); y += Math.cos(T * (.27 + i * .04) + i) * 18 - clamp(G.V * .045 * c.d, -90, 90);
         if (!c.out) { x = p.x; y = p.y; } if (open) { var q = T * .7 + i / N * 6.283; x = p.x + Math.cos(q) * p.r * 3.3; y = p.y + Math.sin(q) * p.r * 1.7; }
         if (near > 0) { var go = smooth(clamp(near * 1.5 - i * .1, 0, 1)), cx = b.left + b.width / 2, cy = b.top + b.height / 2, w = go * 5 + i; x = lerp(x, cx + Math.cos(w) * (1 - go) * 240, go); y = lerp(y, cy + Math.sin(w) * (1 - go) * 160, go); size = lerp(size, b.width * .30, go); c.gone = go > .97; } else c.gone = false;
         if (G.mouse.on && F.fine) { var dx = c.x[0] - G.mouse.x, dy = c.y[0] - G.mouse.y, d = Math.hypot(dx, dy) || 1; if (d < 150) { x += dx / d * (150 - d) * 1.3; y += dy / d * (150 - d) * 1.3; c.va += (150 - d) * .16 * dt * 60 * .1; } }

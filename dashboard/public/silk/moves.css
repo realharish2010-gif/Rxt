@@ -2,7 +2,7 @@
    who ask for less motion, everything simply stands where it belongs. */
 @media (prefers-reduced-motion: no-preference) {
   /* the opening: two written lines part along the silk, the rest sinks at its own pace */
-  html.moves .o-pre { translate: calc(var(--off, 0) * -34vw) calc(var(--off, 0) * 11vh); rotate: calc(var(--off, 0) * -5deg); } html.moves .o-post { translate: calc(var(--off, 0) * 42vw) calc(var(--off, 0) * -7vh); rotate: calc(var(--off, 0) * 4deg); } html.moves .o-foot { translate: 0 calc(var(--off, 0) * 16vh); opacity: calc(1.25 - var(--off, 0) * 1.7); }
+  html.moves .o-pre { translate: calc(var(--off, 0) * -34vw) calc(var(--off, 0) * 11vh); rotate: calc(var(--off, 0) * -5deg); } html.moves .o-post { translate: calc(var(--off, 0) * 42vw) calc(var(--off, 0) * -7vh); rotate: calc(var(--off, 0) * 4deg); } html.moves .o-foot { translate: 0 calc(var(--off, 0) * 16vh); opacity: calc(1.25 - var(--off, 0) * 1.7); } @media (min-width: 861px) { html.moves .o-foot .rx { opacity: calc(1.15 - var(--off, 0) * 5); } }
 
   /* the formula: hollow letters are cut one by one; the last word is a window onto running silk */
   html.moves .say .ln-2 .uncut { color: var(--bg); transition: color .5s; } html.moves .say .ln-2 .cutting { color: transparent; transition: color .42s linear; }
