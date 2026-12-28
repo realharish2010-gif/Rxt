@@ -84,7 +84,7 @@ body.app .music-play:hover:not(:disabled) { transform: rotate(38deg) scale(1.05)
 @media (min-width: 901px) {
   body.app .music-item .music-head { display: grid; gap: 18px !important; } body.app .music-item .music-title { display: grid; justify-items: start; gap: 24px !important; }
   body.app .music-item .music-play, body.app .music-item .music-play::after { width: min(15vw, 230px); height: min(15vw, 230px); } body.app .music-item .music-play { font-size: 34px; } body.app #page .music-item .music-genres { margin: 14px 0 0; } body.app #page .music-item .music-player { margin: 16px 0 0; }
-  html body.app #page .genres-grid > .stack:first-child > .card:has(> .music-item):has(> .card-head) { grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 54px 40px; }
+  html body.app #page .genres-grid > .stack:first-child > .card:has(> .music-item):has(> .card-head) { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, max(26vw, 260px)), 1fr)); gap: 54px 40px; }
   html body.app #page .genres-grid > .stack:first-child > .card:has(> .music-item):has(> .card-head) > .music-item { grid-column: auto; }
   html body.app #page .genres-grid > .stack:first-child > .card:has(> .music-item):has(> .card-head) > .card-head { grid-column: 1 / -1; grid-row: 1; position: static; flex-direction: row; align-items: end; justify-content: flex-start; gap: 20px; }
   /* the sleeve behind the record */
@@ -222,3 +222,6 @@ body.app #page > .empty .spinner { width: 92px; height: 92px; }
 }
 body.app .btn-danger, html[data-desk="light"] body.app .btn-danger { background: linear-gradient(180deg, #e0523f, #b3281b); color: #fff8ea; box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.35), 0 10px 18px -10px rgba(0, 0, 0, 0.65); }
 @media (min-width: 901px) { body.app .post-grid:not(.compact) > .post-card:first-child .topic { font: 860 34px/0.96 var(--display); font-stretch: 78%; letter-spacing: -0.01em; } }
+/* very wide screens: the pages use the room */
+@media (min-width: 1500px) { body.app #page, body.app .app-foot { max-width: min(1700px, 86vw); } }
+body.app .tiles .value:not(.value-text) { white-space: nowrap; }
