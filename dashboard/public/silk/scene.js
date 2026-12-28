@@ -174,9 +174,20 @@
     });
   }
   /* the rest of the page, in its own order: the budget, the rules of the house, the runs */
+  /* the rules said back in one sentence, read from the switches themselves */
+  function told(set) {
+    var head = $(".card-head", set), on = function (id) { var b = $("#" + id + " .on", set); return b ? b.textContent.trim() : ""; }; if (!head || !$("#mode", set)) return;
+    var p = make("p", "rules-say"), was = ""; head.appendChild(p);
+    function say() {
+      var len = /(\d+)/.exec(on("reel-length")), to = $$("#xpost button", set).filter(function (b) { return b.getAttribute("aria-pressed") === "true"; }).map(function (b) { return b.textContent.trim(); }), all = ["Instagram"].concat(to), money = $("#budget-range"), v = money && money.defaultValue;
+      var t = (/manual/i.test(on("mode")) ? "Every post *waits for your yes*." : "Posts *go out by themselves*.") + (len ? " Reels run *" + len[1] + " seconds*" : " Reels") + (len ? ", go" : " go") + " to *" + (all.length > 1 ? all.slice(0, -1).join(", ") + " and " + all[all.length - 1] : all[0]) + "*" + (on("ai-label") ? ", *" + (/on/i.test(on("ai-label")) ? "with" : "without") + "* the AI label" : "") + (on("reel-model") ? ", and " + (/opus/i.test(on("reel-model")) ? "ask for *Opus* first" : "use *Sonnet*") : "") + "." + (v ? " All of it within *$" + v + " a week*." : "");
+      if (t === was) return; was = t; p.textContent = ""; t.split("*").forEach(function (c, i) { if (!c) return; if (i % 2) { var b = D.createElement("b"); b.textContent = c; p.appendChild(b); } else p.appendChild(D.createTextNode(c)); });
+    }
+    say(); new MutationObserver(say).observe(set, { subtree: true, attributes: true, attributeFilter: ["class", "aria-pressed"] });
+  }
   function bands(P) {
     var bud = $("#budget", P), set = $("#settings", P), pair = $(".ov-pair", P), runs = $("#recent-runs", P); if (bud) { P.appendChild(bud); $$(".dose-stop", bud).forEach(function (s) { var r = $("#budget-range", bud); if (!s.dataset.from || !r) return; var lo = +r.min, w = +r.max - lo; s.style.setProperty("--a", ((+s.dataset.from - lo) / w).toFixed(4)); s.style.setProperty("--b", ((+s.dataset.to - lo) / w).toFixed(4)); }); }
-    if (set) { set.className = "rules"; P.appendChild(set); } if (runs) { var c = runs.closest("section"); c.className = "lately"; P.appendChild(c); } if (pair) pair.remove();
+    if (set) { set.className = "rules"; P.appendChild(set); told(set); } if (runs) { var c = runs.closest("section"); c.className = "lately"; P.appendChild(c); } if (pair) pair.remove();
   }
 
   /* ================================================================ 8. when something goes out, two hands meet over the page */
