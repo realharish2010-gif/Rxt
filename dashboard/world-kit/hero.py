@@ -9,17 +9,21 @@ G = {'back': ('0b5a40', '1b8a62', '5fc296', 'cdeed2'), 'mid': ('06452f', '0c7a52
 want = lambda l: layer in (l, 'all')
 q = random.Random(4)
 tall = cam == 'tall'
+# on wide screens the headline stands behind the left-hand hills: they stay low there, so its first letters can be read
+low = lambda f, at, wide, by: f if tall else (lambda X, Y: f(X, Y) * (1 - by * np.exp(-((X - at) / wide) ** 4)))
 if want('back'):
     f = bumps(21, -30, 30, 24, 44, 17, 2.2, 5.6, 3.5, 7.0, 0.2, keep=lambda X, Y: 0.3 + 0.7 * np.clip((np.abs(X - 0.6) / 13) ** 1.5, 0, 1))
+    f = low(f, -17, 10, 0.55)
     _, top = hills(f, (-46, 46, 17, 56), step=0.36, levels=22, n=620, cols=G['back'], bev=0.03, tag='b')
     if night:
         for x, y in [(-13, 19), (16, 21), (0, 26)]:
             l = bpy.data.lights.new('p', 'POINT'); l.energy = 420; l.color = (1, 0.66, 0.3); l.shadow_soft_size = 0.5; o = bpy.data.objects.new('p', l); bpy.context.scene.collection.objects.link(o); o.location = (x, y, 4.5)
     for i in range(34):
         x, y = q.uniform(-26, 26), q.uniform(20, 32); paper_tree(x, y, top(x, y), q.uniform(0.9, 1.6), seed=i, cols=('14805a', '7fd3a5'))
-    for x, y, n in [(-14, 22, 20), (-15.6, 23, 34), (16.5, 24, 28), (18, 23, 16), (14.6, 25, 40)]: tower(x, y, top(x, y), n, 0.8, n, 0.16)
+    for x, y, n in ([(-14, 22, 20), (-15.6, 23, 34)] if tall else [(-14, 22, 7), (-15.6, 23, 12)]) + [(16.5, 24, 28), (18, 23, 16), (14.6, 25, 40)]: tower(x, y, top(x, y), n, 0.8, n, 0.16)
 if want('mid'):
     f = bumps(5, -19, 19, 6, 17, 15, 1.2, 3.5, 2.4, 4.6, 0.26, keep=lambda X, Y: 0.16 + 0.84 * np.clip((np.abs(X - 0.4) / 9) ** 1.7, 0, 1))
+    f = low(f, -8, 6.6, 0.66)
     _, top = hills(f, (-32, 32, 2.5, 20), step=0.24, levels=24, n=700, cols=G['mid'], tag='m')
     for i in range(44):
         x, y = q.uniform(-15, 15), q.uniform(4, 15)

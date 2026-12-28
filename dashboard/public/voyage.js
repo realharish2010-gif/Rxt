@@ -301,7 +301,7 @@
       words.forEach(function (U) { U.fit(); });
       if (tall) {
         wordTop = squat ? 111 : h * 0.165;
-        put("--ha", squat ? "61px" : "9%"); put("--hx", "9vw"); put("--hy", Math.round(wordTop + words[0].size * (squat ? 1.36 : 1.43)) + "px");
+        put("--ha", squat ? "61px" : "9.8%"); put("--hx", "9vw"); put("--hy", Math.round(wordTop + words[0].size * (squat ? 1.36 : 1.43)) + "px");
       } else {
         // sideways: the first line sits on the letters, the letters stand on the hills, and the handwriting runs across their feet
         var z = words[0].size, line = Math.min(128, Math.max(34, Math.min(w * 0.054, h * 0.094))), caps = Math.max(94 + line, h * 0.485 - z * 0.69);
