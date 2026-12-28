@@ -26,6 +26,8 @@
     D.open();
     W.__Q = q.q ? "?" + q.q.replace(/,/g, "&") : "?x=1";
     if (q.h) W.location.hash = q.h;
+    var raf0 = W.requestAnimationFrame.bind(W); W.__busy = 0; W.__n = 0; W.__f = 0;          // how long the page's own frame work takes
+    W.requestAnimationFrame = function (cb) { return raf0(function (t) { var a = performance.now(); if (t !== W.__f) { W.__f = t; W.__n++; } cb(t); W.__busy += performance.now() - a; }); };
     var mm = W.matchMedia.bind(W), fake = function (v) { return { matches: v, addEventListener: function () {}, addListener: function () {} }; };
     W.matchMedia = function (s) { return q.calm && /reduced-motion: reduce/.test(s) ? fake(true) : q.touch && /hover: hover/.test(s) ? fake(false) : mm(s); };
     ["warn", "error"].forEach(function (m) { var o = W.console[m]; W.console[m] = function () { log("!" + m + " " + [].map.call(arguments, function (a) { return (a && a.message) || a; }).join(" ")); o.apply(W.console, arguments); }; });
@@ -86,7 +88,7 @@
       to: function (sel, off) { var b = $(sel).getBoundingClientRect(); W.scrollTo(0, W.scrollY + b.top - (+off || 0)); },
       glide: function (sel, off, ms) { var b = $(sel).getBoundingClientRect(); return roll(b.top - (+off || 0), +ms || 900); },
       roll: async function (far, ms, n) { log((n || "scroll") + " " + JSON.stringify(await roll(+far, +ms || 1500))); },
-      fps: async function (n, ms) { log(n + " " + JSON.stringify(await frames(+ms || 1500))); },
+      fps: async function (n, ms) { W.__busy = 0; W.__n = 0; var r = await frames(+ms || 1500); log(n + " " + JSON.stringify(r) + " script " + (W.__busy / Math.max(1, W.__n)).toFixed(1) + " ms a frame"); },
       click: function (sel) { if ($(sel)) $(sel).click(); else log("no " + sel); },
       hover: function (sel, fx, fy) { return hover(sel, fx === undefined ? 0.5 : +fx, fy === undefined ? 0.5 : +fy); },
       drag: function (sel, dx, dy, ms, kind, keep) { return drag(sel, +dx, +dy, +ms, kind, keep); },
