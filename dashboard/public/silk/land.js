@@ -49,7 +49,7 @@
     job.want = function (t) { return held || Math.abs(x[0]) + Math.abs(x[1]) + Math.abs(y[0]) + Math.abs(y[1]) > .2 || t - t0 < 1100 || (left > 0 && goal); }; jobs.push(job);
     dots.forEach(function (d) { d.el.addEventListener("click", function (e) { e.stopPropagation(); var was = d.el.classList.contains("open"); dots.forEach(function (q) { q.el.classList.remove("open"); }); d.el.classList.toggle("open", !was); buzz(6); }); });
     doc.addEventListener("click", function () { dots.forEach(function (q) { q.el.classList.remove("open"); }); });
-    sizes.push(function () { var k = W / 390; box.style.setProperty("--y0", (110 * k).toFixed(1) + "px"); box.style.setProperty("--y1", (466 * k).toFixed(1) + "px"); lay(); R.forEach(function (r) { r.size(); }); spread(); });
+    sizes.push(function () { var k = W / 390; box.style.setProperty("--y0", (110 * k).toFixed(1) + "px"); box.style.setProperty("--y1", (466 * k).toFixed(1) + "px"); spread(); }); ground.lay = function () { lay(); R.forEach(function (r) { r.size(); }); };
   });
 
   else part(function () {
@@ -198,7 +198,7 @@
       end: function (s) { held = false; dial.classList.remove("is-held"); if (s.far < 6) { var n = (step + 1) % 4; to(n); return; } var v = s.vx || s.vy ? clamp(s.va, -1400, 1400) : 0; A[1] = v; goal = Math.round((A[0] + v * .26) / 90) * 90; }
     });
     function along() { var q = dial.closest(".st").getBoundingClientRect(), p = clamp((H * .62 - q.top) / (q.height + H * .1), 0, .999); goal = -90 * Math.floor(p * 4); }
-    if (lite) { rests.push(function () { if (here(dial) && !mine && !still()) along(); }); dial.addEventListener("pointerdown", go); items.forEach(function (li) { li.addEventListener("click", go); }); sizes.push(function () { var ul = items[0].parentNode, b = items.map(function (li) { return $(".step-b > div", li).scrollHeight; }); ul.style.minHeight = ul.offsetHeight - $(".is-on .step-b", ul).offsetHeight + Math.max.apply(null, b) + "px"; }); }
+    if (lite) { rests.push(function () { if (here(dial) && !mine && !still()) along(); }); dial.addEventListener("pointerdown", go); items.forEach(function (li) { li.addEventListener("click", go); }); sizes.push(function () { var ul = items[0].parentNode; ul.style.minHeight = ""; var b = items.map(function (li) { return $(".step-b > div", li).scrollHeight; }); ul.style.minHeight = ul.offsetHeight - $(".is-on .step-b", ul).offsetHeight + Math.max.apply(null, b) + "px"; }); }
     jobs.push(function (t, dt) {
       var r = seen(dial); if (!r) return;
       if (!mine && !still()) along();
@@ -371,7 +371,7 @@
   window.rxtLand = { lite: lite, go: function () { go(); }, once: once, F: F, coarse: coarse, jobs: jobs, sizes: sizes, mouse: mouse, ground: ground, seen: seen, part: part, get W() { return W; }, get H() { return H; }, get Y() { return Y; }, get V() { return V; } };
 
   /* ------------------------------------------------------------ the loop */
-  function measure() { if (!body.classList.contains("landing")) return; W = window.innerWidth; H = window.innerHeight; Y = window.scrollY; sizes.forEach(function (f) { try { f(); } catch (e) {} }); }
+  function measure() { if (!body.classList.contains("landing")) return; W = window.innerWidth; H = window.innerHeight; Y = window.scrollY; sizes.forEach(function (f) { try { f(); } catch (e) {} }); if (ground.lay) ground.lay(); }
   var tm; window.addEventListener("resize", function () { if (window.innerWidth === W && !fine) { H = window.innerHeight; return; } clearTimeout(tm); tm = setTimeout(measure, 120); });
   window.addEventListener("pointermove", function (e) { mouse.x = e.clientX; mouse.y = e.clientY; mouse.on = true; mouse.t = performance.now(); }, { passive: true });
   window.addEventListener("pointerdown", function (e) { mouse.x = e.clientX; mouse.y = e.clientY; mouse.on = true; mouse.t = performance.now(); }, { passive: true });
