@@ -200,27 +200,29 @@ body.app .page-head .ph-hello i { color: #f0bd45; font-size: 0.5em; }
 /* ================================================================ 5. sheets: every section is printed on its own sheet of paper */
 body.app #page { --wave-a: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 40' preserveAspectRatio='none'%3E%3Cpath d='M0 24C130 2 250 40 420 25S690 2 850 17s250 20 350-5v30H0z'/%3E%3C/svg%3E"); --line-a: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 40' preserveAspectRatio='none'%3E%3Cpath d='M0 24C130 2 250 40 420 25S690 2 850 17s250 20 350-5' fill='none' stroke='%23000' stroke-width='1.6' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
   --wave-b: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 40' preserveAspectRatio='none'%3E%3Cpath d='M0 12C160 34 300 0 470 14s300 24 430 6 210-14 300 8v14H0z'/%3E%3C/svg%3E"); --line-b: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 40' preserveAspectRatio='none'%3E%3Cpath d='M0 12C160 34 300 0 470 14s300 24 430 6 210-14 300 8' fill='none' stroke='%23000' stroke-width='1.6' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E"); }
-body.app #page .card:not(.grid .card, .stack .card, .modal .card, .empty), body.app #page > .grid, body.app #page > div > .grid {
+body.app #page .card:not(:is(.grid, .stack, .style-grid, .modal) .card, .alert-card, .empty), body.app #page > :is(.grid, .style-grid), body.app #page > div > .grid {
   --paper: var(--world); --wave: var(--wave-a); --wline: var(--line-a);
   position: relative; isolation: isolate; margin: 0; padding: 62px 0 84px; border: 0; background: none;
 }
-body.app #page :is(.card:not(.grid .card, .stack .card, .empty), .grid):nth-child(even) { --paper: var(--sheet); --wave: var(--wave-b); --wline: var(--line-b); }
-body.app #page .card:not(.grid .card, .stack .card, .modal .card, .empty)::before, body.app #page > .grid::before, body.app #page > div > .grid::before,
-body.app #page .card:not(.grid .card, .stack .card, .modal .card, .empty)::after, body.app #page > .grid::after, body.app #page > div > .grid::after {
+body.app #page :is(.card:not(:is(.grid, .stack, .style-grid, .modal) .card, .alert-card, .empty), .grid):nth-child(even) { --paper: var(--sheet); --wave: var(--wave-b); --wline: var(--line-b); }
+body.app #page .card:not(:is(.grid, .stack, .style-grid, .modal) .card, .alert-card, .empty)::before, body.app #page > :is(.grid, .style-grid)::before, body.app #page > div > .grid::before,
+body.app #page .card:not(:is(.grid, .stack, .style-grid, .modal) .card, .alert-card, .empty)::after, body.app #page > :is(.grid, .style-grid)::after, body.app #page > div > .grid::after {
   content: ""; position: absolute; z-index: -1; left: 50%; right: auto; width: 100vw; margin: 0 0 0 -50vw; top: -38px; pointer-events: none; border: 0; border-radius: 0; opacity: 1; transform: none;
 }
-body.app #page .card:not(.grid .card, .stack .card, .modal .card, .empty)::before, body.app #page > .grid::before, body.app #page > div > .grid::before {
+body.app #page .card:not(:is(.grid, .stack, .style-grid, .modal) .card, .alert-card, .empty)::before, body.app #page > :is(.grid, .style-grid)::before, body.app #page > div > .grid::before {
   bottom: 0; background: var(--paper);
   -webkit-mask: var(--wave) top / 100% 39px no-repeat, linear-gradient(#000 0 0) 0 38px / 100% 100% no-repeat; mask: var(--wave) top / 100% 39px no-repeat, linear-gradient(#000 0 0) 0 38px / 100% 100% no-repeat;
 }
-body.app #page .card:not(.grid .card, .stack .card, .modal .card, .empty)::after, body.app #page > .grid::after, body.app #page > div > .grid::after {
+body.app #page .card:not(:is(.grid, .stack, .style-grid, .modal) .card, .alert-card, .empty)::after, body.app #page > :is(.grid, .style-grid)::after, body.app #page > div > .grid::after {
   height: 39px; bottom: auto; background: linear-gradient(90deg, rgba(240, 189, 69, 0.25), var(--gild) 24%, rgba(240, 189, 69, 0.35) 52%, var(--gild) 78%, rgba(240, 189, 69, 0.25));
   -webkit-mask: var(--wline) top / 100% 39px no-repeat; mask: var(--wline) top / 100% 39px no-repeat;
 }
-body.app #page :is(.grid, .stack) .card { padding: 0; border: 0; } body.app #page .grid { gap: 40px 64px; }
+body.app #page :is(.grid, .stack, .style-grid) .card { padding: 0; border: 0; } body.app #page .grid { gap: 40px 64px; }
 body.app #page .stack > .card + .card { margin-top: 44px; padding-top: 44px; border-top: 2px dashed var(--stitch); }
 @media (min-width: 901px) { body.app #page .grid-2 > :is(.card, .stack) + :is(.card, .stack) { position: relative; } body.app #page .grid-2 > :is(.card, .stack) + :is(.card, .stack)::before { content: ""; position: absolute; left: -32px; top: 0; bottom: 0; border-left: 2px dashed var(--stitch); } }
 body.app .card-head h2 { font-size: 34px; gap: 14px; }
+/* switches in the left column of a section wrap instead of running into the section */
+body.app .card-head .seg { flex-wrap: wrap; border-radius: 22px; max-width: 100%; }
 /* the little capsule that opens every section */
 body.app .card-head h2::before, body.app .day-head h2::before { width: 38px; height: 15px; border-radius: 99px; background: linear-gradient(90deg, #0b7a53 0 50%, #f0bd45 50%); box-shadow: inset 0 3px 3px rgba(255, 255, 255, 0.42), inset 0 -4px 5px rgba(0, 0, 0, 0.28), 0 4px 6px -3px rgba(0, 0, 0, 0.5); transform: rotate(-9deg); transition: transform 0.6s cubic-bezier(0.2, 1.8, 0.4, 1); }
 body.app .card:hover .card-head h2::before, body.app .day:hover .day-head h2::before { transform: rotate(171deg); }
@@ -329,6 +331,9 @@ html[data-desk="light"] .track-line { background: rgba(80, 56, 10, 0.14); box-sh
 .fn.still, html[data-desk="light"] .fn.still { background: linear-gradient(180deg, #ffe08a, #e0a431); box-shadow: inset 0 3px 3px rgba(255, 255, 255, 0.55), inset 0 -4px 5px rgba(120, 70, 0, 0.25); }
 .keys .fn { width: 20px; height: 11px; }
 
+/* styles: film posters under their lamps */
+body.app #page .style-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(236px, 1fr)); gap: 44px 34px; }
+body.app #page .style-grid > .style-card { display: flex; flex-direction: column; box-shadow: none; }
 /* posts: prints pinned to the page */
 body.app .post-card .thumb { border-radius: 14px; box-shadow: 0 0 0 3px #fff6de, 0 22px 26px -18px rgba(0, 0, 0, 0.8); }
 body.app .post-card .body::before { width: 26px; height: 10px; border-radius: 99px; background: linear-gradient(90deg, #0b7a53 0 50%, #f0bd45 50%); }
@@ -369,7 +374,7 @@ body.app .app-foot { max-width: none; margin: 0; padding: 90px 0 0; }
   .ph-isle { width: 46vw; right: -5vw; bottom: 26px; }
   body.app .page-head > .ph-seal { display: none; }
   body.app .page-head > .ph-ticker { height: 40px; bottom: 24px; }
-  body.app #page .card:not(.grid .card, .stack .card, .modal .card, .empty), body.app #page > .grid, body.app #page > div > .grid { padding: 44px 0 66px; }
+  body.app #page .card:not(:is(.grid, .stack, .style-grid, .modal) .card, .alert-card, .empty), body.app #page > :is(.grid, .style-grid), body.app #page > div > .grid { padding: 44px 0 66px; }
   body.app .tile { border-bottom: 0; }
   .foot-ship { width: 170px; top: -84px; right: 2vw; }
   .app-foot-line { margin: 26px var(--gutter) 0; padding-bottom: 6px; } .app-foot-sign { left: auto; right: 22px; bottom: 58px; font-size: 64px; }
