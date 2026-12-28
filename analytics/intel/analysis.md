@@ -1,6 +1,6 @@
 # Analytics intelligence
 
-Updated 2026-12-28T06:58:28+00:00 UTC. Posts with numbers: 36 Reels, 10 carousels/photos. Group results are correlations, shrunk toward typical; 'low' confidence can easily be chance.
+Updated 2026-12-28T09:09:16+00:00 UTC. Posts with numbers: 37 Reels, 10 carousels/photos. Group results are correlations, shrunk toward typical; 'low' confidence can easily be chance.
 
 ## People watch, but few follow
 
@@ -15,7 +15,7 @@ Updated 2026-12-28T06:58:28+00:00 UTC. Posts with numbers: 36 Reels, 10 carousel
 |---|---|---|
 | Reach turning into followers | flagged | +14 followers from 7809 accounts reached in 7 days (1.8 per 1,000) |
 | Engaging Reels that do not spread | ok | 0 of the last 13 Reels |
-| Strong first day that fades | not enough data | 1 Reels with 1- and 7-day views, needs 6 |
+| Strong first day that fades | not enough data | 2 Reels with 1- and 7-day views, needs 6 |
 | Viewers watching less of each Reel | ok | median watch-through 37% (last 5) vs 39% (5 before); estimated |
 | Profile visits turning into follows | not enough data | Instagram gives profile visits per post only for carousels and photos; 5 so far, needs 20 |
 | Content attracting the wrong audience | unavailable | Instagram shares audience demographics only from 100 followers (now 321) |
@@ -24,76 +24,76 @@ Updated 2026-12-28T06:58:28+00:00 UTC. Posts with numbers: 36 Reels, 10 carousel
 
 | Option | Posts | vs typical (shrunk) | 80% range | Confidence |
 |---|---|---|---|---|
-| viral-trend | 1 | 1.47x | 0.86-2.52x | low |
+| viral-trend | 1 | 1.47x | 0.86-2.5x | low |
 | who-wins | 2 | 1.25x | 0.77-2.01x | low |
-| big-number | 1 | 1.06x | 0.62-1.81x | low |
-| red-flag-green-flag | 3 | 1.02x | 0.66-1.59x | low |
-| time-traveller | 1 | 0.89x | 0.52-1.52x | low |
-| survive-the-month | 1 | 0.89x | 0.52-1.53x | low |
-| rich-for-a-night | 1 | 0.87x | 0.51-1.49x | low |
-| plot-twist | 2 | 0.86x | 0.53-1.39x | low |
+| big-number | 1 | 1.06x | 0.62-1.8x | low |
+| red-flag-green-flag | 3 | 1.01x | 0.66-1.57x | low |
+| survive-the-month | 1 | 0.9x | 0.53-1.54x | low |
+| time-traveller | 1 | 0.89x | 0.52-1.51x | low |
+| rich-for-a-night | 1 | 0.87x | 0.51-1.48x | low |
+| plot-twist | 2 | 0.86x | 0.54-1.39x | low |
 | relatable-skit | 1 | 0.82x | 0.48-1.4x | low |
 
 ## Reels by visual style
 
 | Option | Posts | vs typical (shrunk) | 80% range | Confidence |
 |---|---|---|---|---|
-| adaptive-cinematic | 1 | 1.47x | 0.86-2.52x | low |
-| cinematic-real | 4 | 1.05x | 0.7-1.58x | low |
-| retro-tv | 3 | 1.02x | 0.66-1.59x | low |
+| adaptive-cinematic | 1 | 1.47x | 0.86-2.5x | low |
+| cinematic-real | 4 | 1.05x | 0.7-1.57x | low |
+| retro-tv | 3 | 1.01x | 0.66-1.57x | low |
 | coin-city | 2 | 0.94x | 0.58-1.51x | low |
-| inked-cutout | 3 | 0.75x | 0.49-1.17x | low |
+| inked-cutout | 3 | 0.76x | 0.49-1.17x | low |
 
 ## Reels by reel length
 
 | Option | Posts | vs typical (shrunk) | 80% range | Confidence |
 |---|---|---|---|---|
-| under 20 s | 5 | 1.18x | 0.8-1.72x | low |
-| 20-30 s | 8 | 0.89x | 0.64-1.23x | low |
+| under 20 s | 5 | 1.18x | 0.81-1.71x | low |
+| 20-30 s | 8 | 0.89x | 0.64-1.22x | low |
 
 ## Reels by time slot
 
 | Option | Posts | vs typical (shrunk) | 80% range | Confidence |
 |---|---|---|---|---|
 | extra | 3 | 1.05x | 0.68-1.62x | low |
-| midday | 5 | 1.0x | 0.68-1.46x | low |
-| evening | 5 | 0.96x | 0.66-1.41x | low |
+| midday | 5 | 1.0x | 0.69-1.46x | low |
+| evening | 5 | 0.97x | 0.66-1.41x | low |
 
 ## Reels by hook type
 
 | Option | Posts | vs typical (shrunk) | 80% range | Confidence |
 |---|---|---|---|---|
-| relatable situation | 2 | 1.84x | 1.14-2.97x | low |
+| relatable situation | 2 | 1.84x | 1.14-2.96x | low |
 | question | 5 | 0.97x | 0.66-1.41x | low |
-| mystery or open loop | 2 | 0.85x | 0.53-1.38x | low |
-| story cold open | 4 | 0.75x | 0.5-1.13x | low |
+| mystery or open loop | 2 | 0.85x | 0.53-1.37x | low |
+| story cold open | 4 | 0.76x | 0.51-1.13x | low |
 
 ## Reels by story structure
 
 | Option | Posts | vs typical (shrunk) | 80% range | Confidence |
 |---|---|---|---|---|
-| comparison | 3 | 1.25x | 0.8-1.93x | low |
-| skit or dialogue | 2 | 1.12x | 0.7-1.82x | low |
+| comparison | 3 | 1.25x | 0.81-1.93x | low |
+| skit or dialogue | 2 | 1.11x | 0.69-1.79x | low |
 | mini story with a twist | 7 | 0.88x | 0.63-1.24x | low |
-| myth vs fact | 1 | 0.85x | 0.5-1.46x | low |
+| myth vs fact | 1 | 0.85x | 0.5-1.45x | low |
 
 ## Reels by call to action
 
 | Option | Posts | vs typical (shrunk) | 80% range | Confidence |
 |---|---|---|---|---|
-| save | 1 | 1.45x | 0.85-2.48x | low |
-| question to comment | 5 | 1.03x | 0.7-1.5x | low |
-| share or tag a friend | 5 | 0.89x | 0.61-1.31x | low |
+| save | 1 | 1.45x | 0.85-2.47x | low |
+| question to comment | 5 | 1.02x | 0.7-1.49x | low |
+| share or tag a friend | 5 | 0.9x | 0.62-1.31x | low |
 | follow | 2 | 0.85x | 0.53-1.37x | low |
 
 ## Reels by topic
 
 | Option | Posts | vs typical (shrunk) | 80% range | Confidence |
 |---|---|---|---|---|
-| family and social money | 3 | 1.48x | 0.96-2.3x | low |
-| saving | 1 | 1.45x | 0.85-2.48x | low |
-| investing and compounding | 1 | 1.06x | 0.62-1.81x | low |
-| credit | 1 | 0.92x | 0.54-1.57x | low |
+| family and social money | 3 | 1.47x | 0.95-2.27x | low |
+| saving | 1 | 1.45x | 0.85-2.47x | low |
+| investing and compounding | 1 | 1.06x | 0.62-1.8x | low |
+| credit | 1 | 0.92x | 0.54-1.56x | low |
 | emergency fund | 3 | 0.79x | 0.51-1.22x | low |
 | spending habits | 4 | 0.72x | 0.48-1.08x | low |
 
@@ -101,14 +101,14 @@ Updated 2026-12-28T06:58:28+00:00 UTC. Posts with numbers: 36 Reels, 10 carousel
 
 | Option | Posts | vs typical (shrunk) | 80% range | Confidence |
 |---|---|---|---|---|
-| entertain | 5 | 1.16x | 0.79-1.69x | low |
-| educate | 8 | 0.9x | 0.65-1.24x | low |
+| entertain | 5 | 1.15x | 0.79-1.68x | low |
+| educate | 8 | 0.9x | 0.66-1.24x | low |
 
 ## Reels by content type
 
 | Option | Posts | vs typical (shrunk) | 80% range | Confidence |
 |---|---|---|---|---|
-| educational | 13 | 1.0x | 0.76-1.31x | low |
+| educational | 13 | 1.0x | 0.77-1.3x | low |
 
 ## Reels by instagram format used
 
@@ -120,12 +120,12 @@ Updated 2026-12-28T06:58:28+00:00 UTC. Posts with numbers: 36 Reels, 10 carousel
 
 | Option | Posts | vs typical (shrunk) | 80% range | Confidence |
 |---|---|---|---|---|
-| according-to-a-study-i-just-made-up | 1 | 1.47x | 0.86-2.52x | low |
-| lalala-pipipi | 1 | 0.86x | 0.5-1.47x | low |
+| according-to-a-study-i-just-made-up | 1 | 1.47x | 0.86-2.5x | low |
+| lalala-pipipi | 1 | 0.86x | 0.51-1.46x | low |
 
 ## Reels by kind of viral hook
 
 | Option | Posts | vs typical (shrunk) | 80% range | Confidence |
 |---|---|---|---|---|
-| sentence shape | 1 | 1.47x | 0.86-2.52x | low |
-| visual | 1 | 0.86x | 0.5-1.47x | low |
+| sentence shape | 1 | 1.47x | 0.86-2.5x | low |
+| visual | 1 | 0.86x | 0.51-1.46x | low |

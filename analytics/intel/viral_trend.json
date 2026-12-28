@@ -1,22 +1,22 @@
 {
  "schema": 1,
- "updated_at": "2026-12-28T06:58:28+00:00",
- "reels": 1,
+ "updated_at": "2026-12-28T09:09:16+00:00",
+ "reels": 2,
  "measured": 1,
  "other_reels": 12,
  "verdict": "Too early to say: 1 of 5 Viral Trend Reels measured.",
  "views_effect": {
   "n": 1,
   "weight": 1,
-  "raw": 7.15,
+  "raw": 7.03,
   "estimate": 1.63,
   "range80": [
    0.96,
-   2.8
+   2.77
   ],
   "range95": [
    0.72,
-   3.72
+   3.67
   ],
   "direction": "better",
   "confidence": "low"
@@ -56,7 +56,7 @@
    "metric": "watch_through",
    "label": "Share of the Reel watched",
    "viral": 0.675,
-   "others": 0.38,
+   "others": 0.374,
    "n": [
     1,
     12
@@ -97,6 +97,15 @@
  },
  "made": [
   {
+   "media_id": "18471801973191883",
+   "posted_at": "2026-12-28T06:20:55+00:00",
+   "permalink": "https://www.instagram.com/reel/Dhe2FjFMsox/",
+   "hook": "I don't like how I look in this photo",
+   "trend": "not-right-now-honey-i-don-t-like-how-i-look-in-this-photo",
+   "views": 249,
+   "score": null
+  },
+  {
    "media_id": "18082481090744476",
    "posted_at": "2026-12-23T14:18:33+00:00",
    "permalink": "https://www.instagram.com/reel/DhS0xOdMyKQ/",
@@ -106,5 +115,5 @@
    "score": 8.37
   }
  ],
- "updated": "2026-12-28T06:58:28+00:00"
+ "updated": "2026-12-28T09:09:16+00:00"
 }

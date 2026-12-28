@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "updated_at": "2026-12-28T06:58:28+00:00",
+ "updated_at": "2026-12-28T09:09:16+00:00",
  "counts": {
-  "reel": 36,
+  "reel": 37,
   "feed": 10
  },
  "posts": [
@@ -1730,19 +1730,20 @@
    "values": {
     "1h": 1038,
     "1d": 1091,
-    "3d": 1095
+    "3d": 1095,
+    "7d": 1096
    },
-   "latest_checkpoint": "3d",
+   "latest_checkpoint": "7d",
    "latest": {
-    "views": 1095,
+    "views": 1096,
     "reach": 878,
-    "likes": 11,
+    "likes": 12,
     "comments": 0,
     "saved": 0,
     "shares": 4,
-    "ig_reels_avg_watch_time": 11864,
-    "total_interactions": 15,
-    "ig_reels_video_view_total_time": 10524083,
+    "ig_reels_avg_watch_time": 11856,
+    "total_interactions": 16,
+    "ig_reels_video_view_total_time": 10528731,
     "reposts": 0,
     "reels_skip_rate": 34
    },
@@ -1760,7 +1761,7 @@
     "reels_skip_rate": "measured"
    },
    "derived": {
-    "engagement_rate": 0.0171,
+    "engagement_rate": 0.0182,
     "saves_per_1k_reach": 0.0,
     "shares_per_1k_reach": 4.6,
     "watch_through": 0.494,
@@ -1780,10 +1781,16 @@
      "baseline": 153.5,
      "n": 20,
      "log": 1.9592283711701608
+    },
+    "7d": {
+     "x": 6.71,
+     "baseline": 162.5,
+     "n": 20,
+     "log": 1.9035214699379222
     }
    },
-   "compare_at": "3d",
-   "score": 7.09
+   "compare_at": "7d",
+   "score": 6.71
   },
   {
    "media_id": "18363263683170823",
@@ -1819,21 +1826,22 @@
    "values": {
     "1h": 29,
     "1d": 58,
-    "3d": 61
+    "3d": 61,
+    "7d": 62
    },
-   "latest_checkpoint": "3d",
+   "latest_checkpoint": "7d",
    "latest": {
-    "views": 61,
+    "views": 62,
     "reach": 47,
     "likes": 3,
     "comments": 0,
     "saved": 0,
     "shares": 0,
-    "ig_reels_avg_watch_time": 2222,
+    "ig_reels_avg_watch_time": 2197,
     "total_interactions": 3,
-    "ig_reels_video_view_total_time": 122238,
+    "ig_reels_video_view_total_time": 123046,
     "reposts": 0,
-    "reels_skip_rate": 90.9
+    "reels_skip_rate": 91.1
    },
    "latest_status": {
     "views": "measured",
@@ -1852,8 +1860,8 @@
     "engagement_rate": 0.0638,
     "saves_per_1k_reach": 0.0,
     "shares_per_1k_reach": 0.0,
-    "hook_hold": 0.091,
-    "views_per_viewer": 1.3
+    "hook_hold": 0.089,
+    "views_per_viewer": 1.32
    },
    "legacy": false,
    "lift": {
@@ -1862,10 +1870,16 @@
      "baseline": 161,
      "n": 5,
      "log": -0.9604619501872925
+    },
+    "7d": {
+     "x": 1.88,
+     "baseline": 32.5,
+     "n": 10,
+     "log": 0.631589287560512
     }
    },
-   "compare_at": "3d",
-   "score": 0.38
+   "compare_at": "7d",
+   "score": 1.88
   },
   {
    "media_id": "18120934466151321",
@@ -3158,21 +3172,22 @@
    "objective": "educate",
    "values": {
     "1h": 149,
-    "1d": 220
+    "1d": 220,
+    "3d": 233
    },
-   "latest_checkpoint": "1d",
+   "latest_checkpoint": "3d",
    "latest": {
-    "views": 220,
-    "reach": 183,
+    "views": 233,
+    "reach": 185,
     "likes": 6,
     "comments": 0,
     "saved": 0,
     "shares": 0,
-    "ig_reels_avg_watch_time": 9541,
+    "ig_reels_avg_watch_time": 9246,
     "total_interactions": 6,
-    "ig_reels_video_view_total_time": 1726966,
+    "ig_reels_video_view_total_time": 1756799,
     "reposts": 0,
-    "reels_skip_rate": 34.8
+    "reels_skip_rate": 36.3
    },
    "latest_status": {
     "views": "measured",
@@ -3188,12 +3203,12 @@
     "reels_skip_rate": "measured"
    },
    "derived": {
-    "engagement_rate": 0.0328,
+    "engagement_rate": 0.0324,
     "saves_per_1k_reach": 0.0,
     "shares_per_1k_reach": 0.0,
-    "watch_through": 0.382,
-    "hook_hold": 0.652,
-    "views_per_viewer": 1.2
+    "watch_through": 0.37,
+    "hook_hold": 0.637,
+    "views_per_viewer": 1.26
    },
    "legacy": false,
    "lift": {
@@ -3208,10 +3223,16 @@
      "baseline": 192,
      "n": 11,
      "log": 0.13547251261286733
+    },
+    "3d": {
+     "x": 1.18,
+     "baseline": 197,
+     "n": 11,
+     "log": 0.16705408466316624
     }
    },
-   "compare_at": "1d",
-   "score": 1.15
+   "compare_at": "3d",
+   "score": 1.18
   },
   {
    "media_id": "18117185186281353",
@@ -3763,6 +3784,87 @@
    "lift": {},
    "compare_at": null,
    "score": null
+  },
+  {
+   "media_id": "18471801973191883",
+   "posted_at": "2026-12-28T06:20:55+00:00",
+   "kind": "reel",
+   "format": "reel",
+   "source": "bot",
+   "permalink": "https://www.instagram.com/reel/Dhe2FjFMsox/",
+   "hook": "I don't like how I look in this photo",
+   "topic": "Not right now honey photo trend: Mummy and the shagun envelope",
+   "cta": "Mummy, please not right now",
+   "genre": "viral-trend",
+   "style": "adaptive-cinematic",
+   "slot": "evening",
+   "post_time": "19:00",
+   "duration_s": 6.0,
+   "length_band": "under 20 s",
+   "angle": "educational",
+   "trend_format": null,
+   "viral_trend": "not-right-now-honey-i-don-t-like-how-i-look-in-this-photo",
+   "viral_element": "visual",
+   "viral_kept": true,
+   "opening": null,
+   "test": null,
+   "idea_score": null,
+   "template": null,
+   "record": "full",
+   "hook_type": "relatable situation",
+   "structure": "skit or dialogue",
+   "cta_type": "share or tag a friend",
+   "topic_cluster": "family and social money",
+   "objective": "entertain",
+   "values": {
+    "1h": 249
+   },
+   "latest_checkpoint": "1h",
+   "latest": {
+    "views": 249,
+    "reach": 129,
+    "likes": 0,
+    "comments": 0,
+    "saved": 0,
+    "shares": 0,
+    "ig_reels_avg_watch_time": 6533,
+    "total_interactions": 0,
+    "ig_reels_video_view_total_time": 921290,
+    "reposts": 0,
+    "reels_skip_rate": 36.8
+   },
+   "latest_status": {
+    "views": "measured",
+    "reach": "measured",
+    "likes": "measured",
+    "comments": "measured",
+    "saved": "measured",
+    "shares": "measured",
+    "ig_reels_avg_watch_time": "measured",
+    "total_interactions": "measured",
+    "ig_reels_video_view_total_time": "measured",
+    "reposts": "measured",
+    "reels_skip_rate": "measured"
+   },
+   "derived": {
+    "engagement_rate": 0.0,
+    "saves_per_1k_reach": 0.0,
+    "shares_per_1k_reach": 0.0,
+    "watch_through": 1.089,
+    "hook_hold": 0.632,
+    "views_per_viewer": 1.93
+   },
+   "legacy": false,
+   "lift": {
+    "1h": {
+     "x": 1.59,
+     "baseline": 156.5,
+     "n": 14,
+     "log": 0.4620354595965586
+    }
+   },
+   "compare_at": null,
+   "score": null
   }
  ],
  "groups": {
@@ -3771,15 +3873,15 @@
     {
      "n": 1,
      "weight": 1,
-     "raw": 4.68,
+     "raw": 4.69,
      "estimate": 1.47,
      "range80": [
       0.86,
-      2.52
+      2.5
      ],
      "range95": [
       0.65,
-      3.34
+      3.32
      ],
      "direction": "better",
      "confidence": "low",
@@ -3799,7 +3901,7 @@
      ],
      "range95": [
       0.6,
-      2.6
+      2.58
      ],
      "direction": "better",
      "confidence": "low",
@@ -3816,11 +3918,11 @@
      "estimate": 1.06,
      "range80": [
       0.62,
-      1.81
+      1.8
      ],
      "range95": [
       0.47,
-      2.41
+      2.39
      ],
      "direction": "better",
      "confidence": "low",
@@ -3832,15 +3934,15 @@
     {
      "n": 3,
      "weight": 3,
-     "raw": 1.05,
-     "estimate": 1.02,
+     "raw": 1.03,
+     "estimate": 1.01,
      "range80": [
       0.66,
-      1.59
+      1.57
      ],
      "range95": [
       0.52,
-      2.0
+      1.97
      ],
      "direction": "better",
      "confidence": "low",
@@ -3854,34 +3956,14 @@
     {
      "n": 1,
      "weight": 1,
-     "raw": 0.63,
-     "estimate": 0.89,
+     "raw": 0.66,
+     "estimate": 0.9,
      "range80": [
-      0.52,
-      1.52
+      0.53,
+      1.54
      ],
      "range95": [
-      0.39,
-      2.02
-     ],
-     "direction": "worse",
-     "confidence": "low",
-     "option": "time-traveller",
-     "posts": [
-      "18120934466151321"
-     ]
-    },
-    {
-     "n": 1,
-     "weight": 1,
-     "raw": 0.64,
-     "estimate": 0.89,
-     "range80": [
-      0.52,
-      1.53
-     ],
-     "range95": [
-      0.39,
+      0.4,
       2.03
      ],
      "direction": "worse",
@@ -3894,15 +3976,35 @@
     {
      "n": 1,
      "weight": 1,
+     "raw": 0.63,
+     "estimate": 0.89,
+     "range80": [
+      0.52,
+      1.51
+     ],
+     "range95": [
+      0.39,
+      2.01
+     ],
+     "direction": "worse",
+     "confidence": "low",
+     "option": "time-traveller",
+     "posts": [
+      "18120934466151321"
+     ]
+    },
+    {
+     "n": 1,
+     "weight": 1,
      "raw": 0.57,
      "estimate": 0.87,
      "range80": [
       0.51,
-      1.49
+      1.48
      ],
      "range95": [
-      0.38,
-      1.98
+      0.39,
+      1.96
      ],
      "direction": "worse",
      "confidence": "low",
@@ -3917,12 +4019,12 @@
      "raw": 0.69,
      "estimate": 0.86,
      "range80": [
-      0.53,
+      0.54,
       1.39
      ],
      "range95": [
-      0.41,
-      1.79
+      0.42,
+      1.78
      ],
      "direction": "worse",
      "confidence": "low",
@@ -3943,7 +4045,7 @@
      ],
      "range95": [
       0.36,
-      1.86
+      1.85
      ],
      "direction": "worse",
      "confidence": "low",
@@ -3957,15 +4059,15 @@
     {
      "n": 1,
      "weight": 1,
-     "raw": 4.68,
+     "raw": 4.69,
      "estimate": 1.47,
      "range80": [
       0.86,
-      2.52
+      2.5
      ],
      "range95": [
       0.65,
-      3.34
+      3.32
      ],
      "direction": "better",
      "confidence": "low",
@@ -3981,11 +4083,11 @@
      "estimate": 1.05,
      "range80": [
       0.7,
-      1.58
+      1.57
      ],
      "range95": [
-      0.56,
-      1.96
+      0.57,
+      1.95
      ],
      "direction": "better",
      "confidence": "low",
@@ -4000,15 +4102,15 @@
     {
      "n": 3,
      "weight": 3,
-     "raw": 1.05,
-     "estimate": 1.02,
+     "raw": 1.03,
+     "estimate": 1.01,
      "range80": [
       0.66,
-      1.59
+      1.57
      ],
      "range95": [
       0.52,
-      2.0
+      1.97
      ],
      "direction": "better",
      "confidence": "low",
@@ -4030,7 +4132,7 @@
      ],
      "range95": [
       0.45,
-      1.95
+      1.94
      ],
      "direction": "worse",
      "confidence": "low",
@@ -4044,13 +4146,13 @@
      "n": 3,
      "weight": 3,
      "raw": 0.57,
-     "estimate": 0.75,
+     "estimate": 0.76,
      "range80": [
       0.49,
       1.17
      ],
      "range95": [
-      0.38,
+      0.39,
       1.47
      ],
      "direction": "worse",
@@ -4067,15 +4169,15 @@
     {
      "n": 5,
      "weight": 5,
-     "raw": 1.29,
+     "raw": 1.3,
      "estimate": 1.18,
      "range80": [
-      0.8,
-      1.72
+      0.81,
+      1.71
      ],
      "range95": [
       0.66,
-      2.1
+      2.09
      ],
      "direction": "better",
      "confidence": "low",
@@ -4095,11 +4197,11 @@
      "estimate": 0.89,
      "range80": [
       0.64,
-      1.23
+      1.22
      ],
      "range95": [
       0.54,
-      1.46
+      1.45
      ],
      "direction": "worse",
      "confidence": "low",
@@ -4128,7 +4230,7 @@
      ],
      "range95": [
       0.54,
-      2.05
+      2.04
      ],
      "direction": "better",
      "confidence": "low",
@@ -4145,14 +4247,14 @@
      "raw": 1.0,
      "estimate": 1.0,
      "range80": [
-      0.68,
+      0.69,
       1.46
      ],
      "range95": [
       0.56,
-      1.79
+      1.78
      ],
-     "direction": "better",
+     "direction": "worse",
      "confidence": "low",
      "option": "midday",
      "posts": [
@@ -4166,8 +4268,8 @@
     {
      "n": 5,
      "weight": 5,
-     "raw": 0.94,
-     "estimate": 0.96,
+     "raw": 0.95,
+     "estimate": 0.97,
      "range80": [
       0.66,
       1.41
@@ -4192,15 +4294,15 @@
     {
      "n": 2,
      "weight": 2,
-     "raw": 4.56,
+     "raw": 4.57,
      "estimate": 1.84,
      "range80": [
       1.14,
-      2.97
+      2.96
      ],
      "range95": [
-      0.88,
-      3.83
+      0.89,
+      3.8
      ],
      "direction": "better",
      "confidence": "low",
@@ -4221,7 +4323,7 @@
      ],
      "range95": [
       0.54,
-      1.73
+      1.72
      ],
      "direction": "worse",
      "confidence": "low",
@@ -4241,11 +4343,11 @@
      "estimate": 0.85,
      "range80": [
       0.53,
-      1.38
+      1.37
      ],
      "range95": [
       0.41,
-      1.78
+      1.77
      ],
      "direction": "worse",
      "confidence": "low",
@@ -4259,9 +4361,9 @@
      "n": 4,
      "weight": 4,
      "raw": 0.61,
-     "estimate": 0.75,
+     "estimate": 0.76,
      "range80": [
-      0.5,
+      0.51,
       1.13
      ],
      "range95": [
@@ -4286,12 +4388,12 @@
      "raw": 1.56,
      "estimate": 1.25,
      "range80": [
-      0.8,
+      0.81,
       1.93
      ],
      "range95": [
       0.64,
-      2.44
+      2.43
      ],
      "direction": "better",
      "confidence": "low",
@@ -4305,15 +4407,15 @@
     {
      "n": 2,
      "weight": 2,
-     "raw": 1.34,
-     "estimate": 1.12,
+     "raw": 1.31,
+     "estimate": 1.11,
      "range80": [
-      0.7,
-      1.82
+      0.69,
+      1.79
      ],
      "range95": [
       0.54,
-      2.34
+      2.3
      ],
      "direction": "better",
      "confidence": "low",
@@ -4326,14 +4428,14 @@
     {
      "n": 7,
      "weight": 7,
-     "raw": 0.83,
+     "raw": 0.84,
      "estimate": 0.88,
      "range80": [
       0.63,
       1.24
      ],
      "range95": [
-      0.52,
+      0.53,
       1.48
      ],
      "direction": "worse",
@@ -4356,11 +4458,11 @@
      "estimate": 0.85,
      "range80": [
       0.5,
-      1.46
+      1.45
      ],
      "range95": [
       0.38,
-      1.94
+      1.92
      ],
      "direction": "worse",
      "confidence": "low",
@@ -4374,15 +4476,15 @@
     {
      "n": 1,
      "weight": 1,
-     "raw": 4.45,
+     "raw": 4.46,
      "estimate": 1.45,
      "range80": [
       0.85,
-      2.48
+      2.47
      ],
      "range95": [
       0.64,
-      3.3
+      3.28
      ],
      "direction": "better",
      "confidence": "low",
@@ -4394,15 +4496,15 @@
     {
      "n": 5,
      "weight": 5,
-     "raw": 1.04,
-     "estimate": 1.03,
+     "raw": 1.03,
+     "estimate": 1.02,
      "range80": [
       0.7,
-      1.5
+      1.49
      ],
      "range95": [
       0.57,
-      1.84
+      1.81
      ],
      "direction": "better",
      "confidence": "low",
@@ -4419,13 +4521,13 @@
      "n": 5,
      "weight": 5,
      "raw": 0.84,
-     "estimate": 0.89,
+     "estimate": 0.9,
      "range80": [
-      0.61,
+      0.62,
       1.31
      ],
      "range95": [
-      0.5,
+      0.51,
       1.6
      ],
      "direction": "worse",
@@ -4442,7 +4544,7 @@
     {
      "n": 2,
      "weight": 2,
-     "raw": 0.66,
+     "raw": 0.67,
      "estimate": 0.85,
      "range80": [
       0.53,
@@ -4450,7 +4552,7 @@
      ],
      "range95": [
       0.41,
-      1.77
+      1.76
      ],
      "direction": "worse",
      "confidence": "low",
@@ -4465,15 +4567,15 @@
     {
      "n": 3,
      "weight": 3,
-     "raw": 2.2,
-     "estimate": 1.48,
+     "raw": 2.16,
+     "estimate": 1.47,
      "range80": [
-      0.96,
-      2.3
+      0.95,
+      2.27
      ],
      "range95": [
       0.76,
-      2.9
+      2.86
      ],
      "direction": "better",
      "confidence": "low",
@@ -4487,15 +4589,15 @@
     {
      "n": 1,
      "weight": 1,
-     "raw": 4.45,
+     "raw": 4.46,
      "estimate": 1.45,
      "range80": [
       0.85,
-      2.48
+      2.47
      ],
      "range95": [
       0.64,
-      3.3
+      3.28
      ],
      "direction": "better",
      "confidence": "low",
@@ -4511,11 +4613,11 @@
      "estimate": 1.06,
      "range80": [
       0.62,
-      1.81
+      1.8
      ],
      "range95": [
       0.47,
-      2.41
+      2.39
      ],
      "direction": "better",
      "confidence": "low",
@@ -4527,15 +4629,15 @@
     {
      "n": 1,
      "weight": 1,
-     "raw": 0.7,
+     "raw": 0.71,
      "estimate": 0.92,
      "range80": [
       0.54,
-      1.57
+      1.56
      ],
      "range95": [
-      0.4,
-      2.08
+      0.41,
+      2.07
      ],
      "direction": "worse",
      "confidence": "low",
@@ -4547,14 +4649,14 @@
     {
      "n": 3,
      "weight": 3,
-     "raw": 0.62,
+     "raw": 0.63,
      "estimate": 0.79,
      "range80": [
       0.51,
       1.22
      ],
      "range95": [
-      0.4,
+      0.41,
       1.54
      ],
      "direction": "worse",
@@ -4577,7 +4679,7 @@
      ],
      "range95": [
       0.39,
-      1.34
+      1.33
      ],
      "direction": "worse",
      "confidence": "low",
@@ -4594,15 +4696,15 @@
     {
      "n": 5,
      "weight": 5,
-     "raw": 1.26,
-     "estimate": 1.16,
+     "raw": 1.25,
+     "estimate": 1.15,
      "range80": [
       0.79,
-      1.69
+      1.68
      ],
      "range95": [
       0.65,
-      2.07
+      2.05
      ],
      "direction": "better",
      "confidence": "low",
@@ -4618,10 +4720,10 @@
     {
      "n": 8,
      "weight": 8,
-     "raw": 0.86,
+     "raw": 0.87,
      "estimate": 0.9,
      "range80": [
-      0.65,
+      0.66,
       1.24
      ],
      "range95": [
@@ -4650,14 +4752,14 @@
      "raw": 1.0,
      "estimate": 1.0,
      "range80": [
-      0.76,
-      1.31
+      0.77,
+      1.3
      ],
      "range95": [
-      0.66,
-      1.51
+      0.67,
+      1.5
      ],
-     "direction": "worse",
+     "direction": "better",
      "confidence": "low",
      "option": "educational",
      "posts": [
@@ -4689,7 +4791,7 @@
      ],
      "range95": [
       0.36,
-      1.86
+      1.85
      ],
      "direction": "worse",
      "confidence": "low",
@@ -4703,15 +4805,15 @@
     {
      "n": 1,
      "weight": 1,
-     "raw": 4.68,
+     "raw": 4.69,
      "estimate": 1.47,
      "range80": [
       0.86,
-      2.52
+      2.5
      ],
      "range95": [
       0.65,
-      3.34
+      3.32
      ],
      "direction": "better",
      "confidence": "low",
@@ -4726,12 +4828,12 @@
      "raw": 0.55,
      "estimate": 0.86,
      "range80": [
-      0.5,
-      1.47
+      0.51,
+      1.46
      ],
      "range95": [
       0.38,
-      1.96
+      1.94
      ],
      "direction": "worse",
      "confidence": "low",
@@ -4745,15 +4847,15 @@
     {
      "n": 1,
      "weight": 1,
-     "raw": 4.68,
+     "raw": 4.69,
      "estimate": 1.47,
      "range80": [
       0.86,
-      2.52
+      2.5
      ],
      "range95": [
       0.65,
-      3.34
+      3.32
      ],
      "direction": "better",
      "confidence": "low",
@@ -4768,12 +4870,12 @@
      "raw": 0.55,
      "estimate": 0.86,
      "range80": [
-      0.5,
-      1.47
+      0.51,
+      1.46
      ],
      "range95": [
       0.38,
-      1.96
+      1.94
      ],
      "direction": "worse",
      "confidence": "low",
@@ -4809,11 +4911,11 @@
     "18013703502061450"
    ],
    "best_watch_through": [
+    "18471801973191883",
     "18082481090744476",
     "18117185186281353",
     "18082291937765050",
-    "18123626627598390",
-    "17921816763470955"
+    "18123626627598390"
    ],
    "best_hook_hold": [
     "18117185186281353",
@@ -4861,7 +4963,7 @@
    "id": "early_fade",
    "name": "Strong first day that fades",
    "status": "not enough data",
-   "note": "1 Reels with 1- and 7-day views, needs 6"
+   "note": "2 Reels with 1- and 7-day views, needs 6"
   },
   {
    "id": "retention",
@@ -5074,5 +5176,5 @@
    "audience demographics (under 100 followers)"
   ]
  },
- "updated": "2026-12-28T06:58:28+00:00"
+ "updated": "2026-12-28T09:09:16+00:00"
 }
