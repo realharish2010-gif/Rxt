@@ -159,6 +159,59 @@
     }
    ],
    "chosen": 0
+  },
+  {
+   "at": "2026-12-28T17:29:56+00:00",
+   "genre": "big-number",
+   "turned_down": 0,
+   "concepts": [
+    {
+     "story": "“My maid refused my advance.” Homemaker Ritu's rejected advance slip sobs and sues Shanti, so a tiny ₹30 coin testifies, stacking itself through 12 years at an assumed 6% yearly. But the judge freezes mid-gavel: “Comment your guess!” So the ₹ counter races past ₹1 lakh to ₹1.89 lakh, and the slip faints.",
+     "places": "a towering teak courtroom; a dusty record room with 12 year-shelves; sunlit stone court steps",
+     "camera": "Snap zooms between witness, slip and judge; a tall vertical crane follows the coin stack past the ceiling fans.",
+     "look": "Paper cut-out puppets, hard noon window beams, teak brown, legal-file pink and brass. Rate and disclaimer stamped on screen.",
+     "ending": "Ritu, to the judge: “Case closed. Shanti, can I borrow your habit?” Tiny footer: illustration, returns not guaranteed.",
+     "close": {
+      "place": 1,
+      "story": 3,
+      "camera": 3,
+      "look": 4
+     },
+     "pull": 6,
+     "closest": "Why is Dadi charging him rent?"
+    },
+    {
+     "story": "“My maid refused my advance.” Shanti is calmly mopping a snow peak while a yak holds her bucket, so Ritu climbs after her. But chatty ₹40 coins are hiking too, one day's saving at a time, piling through 15 years at an assumed 6%. At the summit they freeze: “Guess!” So the counter hits ₹3.49 lakh.",
+     "places": "a snowy summit; a prayer-flag rope bridge; a yak camp; a cloud-level ledge",
+     "camera": "One unbroken climb, circling up the mountain, then a huge pull-back revealing the coin stack rivalling the peak.",
+     "look": "Soft clay animation, blue dawn warming to gold, white snow, red mop, bright flags. Assumed-rate label on every camp.",
+     "ending": "Ritu, breathless, holding out the advance: “Forget this. Teach me the ₹40 thing.” The yak: “Start downhill.”",
+     "close": {
+      "place": 2,
+      "story": 4,
+      "camera": 4,
+      "look": 2
+     },
+     "pull": 6,
+     "closest": "Same ₹30,000 salary"
+    },
+    {
+     "story": "“My maid refused my advance.” At a midnight auction, Ritu waves it, but Shanti's plump emergency cushion, wearing spectacles, outbids her with ₹70 a day. So the auctioneer flips 18 year-cards as coins climb at an assumed 6%. But the hammer stops mid-air: “Comment your guess!” So it slams on ₹8.13 lakh, and bidders drop their paddles.",
+     "places": "a grand auction hall; its velvet-curtained stage; a cavernous storeroom of covered antiques; the rainy entrance porch",
+     "camera": "Whip pans between paddle bids, low hero shots of the cushion, slow push on the hanging hammer.",
+     "look": "Glossy 3D, midnight plum and emerald, one warm spotlight, golden coins. Assumed rate and disclaimer on the auction board.",
+     "ending": "Ritu raises her paddle one last time: “What's the bid for your habit?” Cushion: “₹70. Daily.”",
+     "close": {
+      "place": 2,
+      "story": 4,
+      "camera": 3,
+      "look": 3
+     },
+     "pull": 6,
+     "closest": "Same ₹30,000 salary"
+    }
+   ],
+   "chosen": 0
   }
  ],
  "updated": "2026-12-27T17:14:13+00:00"

@@ -864,6 +864,109 @@
      "mark": 15.0
     }
    ]
+  },
+  {
+   "at": "2026-12-28T17:29:25+00:00",
+   "genre": "big-number",
+   "opening": "original",
+   "lines": [
+    {
+     "line": "My maid refused my advance.",
+     "story": "Homemaker Ritu is puzzled when Shanti declines a salary advance, and learns Shanti built her own emergency cushion from ₹30 a day over 12 years at a labelled assumed rate.",
+     "ending": "Ritu sees the lakhs and asks, \"Can I borrow your habit?\"",
+     "mark": 73.0
+    },
+    {
+     "line": "Who ate ₹18 lakh at lunch?",
+     "story": "Office friends Neha and Gaurav compare ordering lunch daily with carrying a tiffin four days a week, investing the honestly worked difference over 20 years at a labelled assumed rate, with the line's figure matched to the calculation.",
+     "ending": "Gaurav looks at the total and says, \"I don't even remember what I ate.\"",
+     "mark": 67.0
+    },
+    {
+     "line": "Appa pays rent for an empty chair.",
+     "story": "Daughter Nila discovers Appa still pays ₹900 a month for a reading-room seat he stopped using, and they calculate what that amount could become over 15 years at a labelled assumed rate.",
+     "ending": "Appa sees the lakhs figure, looks at the chair and says, \"I never even liked it.\"",
+     "mark": 63.0
+    },
+    {
+     "line": "Husband says ₹40. Wife says ₹11 lakh.",
+     "story": "Farida and Yusuf argue over his ₹40 daily paan, and she works out what the same money could grow to over 25 years at a labelled assumed rate, using the exact calculated figure in the line.",
+     "ending": "Yusuf stops mid-chew and says, \"Then this is a very expensive leaf.\"",
+     "mark": 61.0
+    },
+    {
+     "line": "Bride's father cancelled the fireworks. Why?",
+     "story": "Ramesh shocks relatives by cancelling a ₹60,000 fireworks show and putting that money in his daughter's name for 20 years at a labelled assumed rate.",
+     "ending": "Twenty years later she sees the lakhs and says, \"Best fireworks I never saw.\"",
+     "mark": 58.0
+    },
+    {
+     "line": "Don't tell Amma what I earn.",
+     "story": "Delivery rider Imran secretly sends ₹60 a day to a separate account while Amma thinks he is wasting it, and the coin stack climbs for 25 years at a labelled assumed rate.",
+     "ending": "Amma sees the lakhs on the counter and says, \"Now tell me what you earn.\"",
+     "mark": 54.0
+    },
+    {
+     "line": "Why did Meena hide her payslip?",
+     "story": "Auto-showroom cashier Meena hides her payslip from husband Karthik, who suspects a pay cut, while she has actually been moving ₹2,300 a month from her raise into a separate account for 18 years at a clearly labelled assumed rate, with a disclaimer, as a climbing coin stack shows the total.",
+     "ending": "Karthik stares at the honestly calculated lakhs and whispers, \"That was inside one payslip?\"",
+     "mark": 51.0
+    },
+    {
+     "line": "Two brides. One wore rented gold.",
+     "story": "Cousins Divya and Sana have the same wedding budget, but Sana rents part of her jewellery and invests the ₹1.5 lakh difference for 20 years at a labelled assumed rate, while Divya buys extra sets, with gold's own possible value change stated as not counted.",
+     "ending": "At their 20th anniversary Divya sees Sana's total and asks, \"Who noticed it was rented?\"",
+     "mark": 49.0
+    },
+    {
+     "line": "The watchman asked about my EMI.",
+     "story": "Flat owner Arjun brags about upgrading his car until watchman Bahadur compares Arjun's extra ₹6,000 monthly EMI over 7 years with investing it at a labelled assumed rate and leaving it for 20 years in total.",
+     "ending": "Arjun looks at the figure, then at his car, and asks Bahadur, \"Who taught you this?\"",
+     "mark": 46.0
+    },
+    {
+     "line": "This scooter costs ₹9 lakh. Why?",
+     "story": "College lecturer Deepak replaces a working scooter every four years while colleague Anita keeps hers eight, and the yearly difference is invested over 24 years at a labelled assumed rate, with the line's figure set to the calculated result.",
+     "ending": "Deepak pats his shiny new scooter and says, \"You had better be worth it.\"",
+     "mark": 44.0
+    },
+    {
+     "line": "She broke the family's Diwali rule.",
+     "story": "Lakshmi refuses the family habit of spending the entire bonus and keeps ₹8,000 aside each Diwali, while her brother Vikram spends all of his, compared over 20 years at a labelled assumed rate.",
+     "ending": "Vikram sees the lakhs and asks, \"Is this rule still breakable next year?\"",
+     "mark": 41.0
+    },
+    {
+     "line": "Your tailor is richer than you.",
+     "story": "Office manager Rohit mocks tailor Salim for stitching late, then we compare Salim putting away ₹70 a day with Rohit spending the same on cold coffee for 22 years at a labelled assumed rate.",
+     "ending": "Rohit sees the gap in lakhs and quietly asks Salim, \"Do you need an assistant?\"",
+     "mark": 37.0
+    },
+    {
+     "line": "Why is Kavya's piggy bank locked?",
+     "story": "Ten-year-old Kavya guards a piggy bank that her mother feeds ₹25 a day, and we watch it move into savings in her mother's name and grow until Kavya is 28 at a labelled assumed rate.",
+     "ending": "Grown-up Kavya sees the lakhs and asks, \"All this from the box I tried to break?\"",
+     "mark": 34.0
+    },
+    {
+     "line": "Grandpa's tin box has a date.",
+     "story": "Grandson Aarav finds a tin labelled with a date 30 years old and learns Thatha set aside ₹500 every month since then into a deposit at a labelled assumed rate, not as cash in the tin.",
+     "ending": "The counter reveals the lakhs and Thatha says, \"The tin only holds the receipts.\"",
+     "mark": 31.0
+    },
+    {
+     "line": "He started late. He paid double.",
+     "story": "Friends Senthil and Joseph both aim for retirement at 55, with Senthil saving ₹2,000 a month from 25 and Joseph saving ₹4,000 a month from 40, at the same labelled assumed rate.",
+     "ending": "Joseph, having put in the same total money, sees how far behind he is and says, \"So the extra was never money. It was years.\"",
+     "mark": 24.0
+    },
+    {
+     "line": "Same auto stand. Only one sleeps well.",
+     "story": "Auto drivers Murugan and Ravi earn alike, but Murugan puts ₹50 a day aside while Ravi borrows for every repair, compared over 15 years with labelled assumed rates for both saving and borrowing.",
+     "ending": "Ravi sees the gap in lakhs and asks Murugan, \"Fifty rupees did that?\"",
+     "mark": 22.0
+    }
+   ]
   }
  ],
  "updated": "2026-12-27T17:13:49+00:00"

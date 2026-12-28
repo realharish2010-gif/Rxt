@@ -1,0 +1,561 @@
+{
+  "topic": "A ₹30-a-day emergency cushion that lets Shanti say no to a salary advance",
+  "scenes": [
+    {
+      "type": "hook",
+      "say": "My maid refused my advance.",
+      "text": "My maid refused my advance."
+    },
+    {
+      "type": "statement",
+      "say": "Me, Ritu",
+      "text": "Me, Ritu"
+    },
+    {
+      "type": "statement",
+      "say": "A ₹10,000 salary advance.",
+      "text": "A ₹10,000 salary advance."
+    },
+    {
+      "type": "statement",
+      "say": "Shanti said NO.",
+      "text": "Shanti said NO."
+    },
+    {
+      "type": "statement",
+      "say": "So the slip sued her.",
+      "text": "So the slip sued her."
+    },
+    {
+      "type": "statement",
+      "say": "ADVANCE ₹10,000",
+      "text": "ADVANCE ₹10,000"
+    },
+    {
+      "type": "statement",
+      "say": "NOBODY REFUSES ME!",
+      "text": "NOBODY REFUSES ME!"
+    },
+    {
+      "type": "statement",
+      "say": "Witness: ₹30",
+      "text": "Witness: ₹30"
+    },
+    {
+      "type": "statement",
+      "say": "saved daily from her salary",
+      "text": "saved daily from her salary"
+    },
+    {
+      "type": "statement",
+      "say": "For 12 years",
+      "text": "For 12 years"
+    },
+    {
+      "type": "statement",
+      "say": "at an assumed 6% a year",
+      "text": "at an assumed 6% a year"
+    },
+    {
+      "type": "statement",
+      "say": "Year 8",
+      "text": "Year 8"
+    },
+    {
+      "type": "statement",
+      "say": "₹1 LAKH!",
+      "text": "₹1 LAKH!"
+    },
+    {
+      "type": "statement",
+      "say": "After 12 years?",
+      "text": "After 12 years?"
+    },
+    {
+      "type": "statement",
+      "say": "Comment your guess!",
+      "text": "Comment your guess!"
+    },
+    {
+      "type": "statement",
+      "say": "₹1,89,135",
+      "text": "₹1,89,135"
+    },
+    {
+      "type": "statement",
+      "say": "No advance needed.",
+      "text": "No advance needed."
+    },
+    {
+      "type": "statement",
+      "say": "Case closed.",
+      "text": "Case closed."
+    },
+    {
+      "type": "statement",
+      "say": "Shanti, can I borrow your habit?",
+      "text": "Shanti, can I borrow your habit?"
+    },
+    {
+      "type": "statement",
+      "say": "Illustration at an assumed 6% yearly return. Real returns vary and aren't guaranteed.",
+      "text": "Illustration at an assumed 6% yearly return. Real returns vary and aren't guaranteed."
+    },
+    {
+      "type": "statement",
+      "say": "₹900 a month, compounded monthly.",
+      "text": "₹900 a month, compounded monthly."
+    },
+    {
+      "type": "cta",
+      "say": "Shanti, can I borrow your habit?",
+      "text": "Shanti, can I borrow your habit?"
+    },
+    {
+      "type": "voiceover",
+      "say": "My maid refused my advance.",
+      "text": ""
+    },
+    {
+      "type": "voiceover",
+      "say": "A ten thousand rupee advance. Shanti said no.",
+      "text": ""
+    },
+    {
+      "type": "voiceover",
+      "say": "So the slip sued her.",
+      "text": ""
+    },
+    {
+      "type": "voiceover",
+      "say": "Nobody refuses me!",
+      "text": ""
+    },
+    {
+      "type": "voiceover",
+      "say": "Witness: thirty rupees a day, from her salary.",
+      "text": ""
+    },
+    {
+      "type": "voiceover",
+      "say": "For twelve years, at an assumed six percent...",
+      "text": ""
+    },
+    {
+      "type": "voiceover",
+      "say": "After twelve years? Comment your guess!",
+      "text": ""
+    },
+    {
+      "type": "voiceover",
+      "say": "Over one lakh eighty-nine thousand, no advance needed!",
+      "text": ""
+    },
+    {
+      "type": "voiceover",
+      "say": "Case closed. Shanti, can I borrow your habit?",
+      "text": ""
+    }
+  ],
+  "caption": "Why would Shanti say no to a ₹10,000 salary advance? 👀\nIllustration: ₹30 a day saved as ₹900 a month for 12 years at an assumed 6% yearly return, compounded monthly. Real returns vary and aren't guaranteed.\nSend this to the friend who is always asking for an advance before salary day.\nFollow RXT for better financial health\n#emergencyfund #savinghabits #salaryday #moneytips #financialhealth",
+  "format": "The big number, told as a courtroom debate: a rejected advance slip sues, a ₹30 coin testifies",
+  "meta": {
+    "topic": "A ₹30-a-day emergency cushion that lets Shanti say no to a salary advance",
+    "format": "The big number, told as a courtroom debate: a rejected advance slip sues, a ₹30 coin testifies",
+    "idea": "Ritu's refused salary advance slip takes Shanti to court, and the witness is a tiny ₹30 coin that has been saving for 12 years",
+    "spine": "Ritu offers Shanti a ₹10,000 salary advance, BUT Shanti says no, SO the rejected slip sues her, SO a ₹30 coin testifies that Shanti saved ₹30 a day from her salary, SO its pile climbs over 12 years at an assumed 6%, BUT the judge stops mid-gavel and asks for guesses, SO the total is revealed, ₹1,89,135, and she needs no advance, SO the slip faints and Ritu asks to borrow the habit",
+    "hook": "My maid refused my advance.",
+    "hook_choice": "The chosen line, word for word: it makes people wonder why anyone would refuse, and the next lines say at once that it is a salary advance",
+    "send_to": "The friend who runs out before salary day and asks for an advance, and the one who quietly saves a little every day",
+    "on_screen": [
+      "Me, Ritu",
+      "A ₹10,000 salary advance.",
+      "Shanti said NO.",
+      "So the slip sued her.",
+      "ADVANCE ₹10,000",
+      "NOBODY REFUSES ME!",
+      "Witness: ₹30",
+      "saved daily from her salary",
+      "For 12 years",
+      "at an assumed 6% a year",
+      "Year 8",
+      "₹1 LAKH!",
+      "After 12 years?",
+      "Comment your guess!",
+      "₹1,89,135",
+      "No advance needed.",
+      "Case closed.",
+      "Shanti, can I borrow your habit?",
+      "Illustration at an assumed 6% yearly return. Real returns vary and aren't guaranteed.",
+      "₹900 a month, compounded monthly."
+    ],
+    "numbers": {
+      "year4": 48688,
+      "year8": 110546,
+      "year12": 189135
+    },
+    "cta": "Shanti, can I borrow your habit?",
+    "caption": "Why would Shanti say no to a ₹10,000 salary advance? 👀\nIllustration: ₹30 a day saved as ₹900 a month for 12 years at an assumed 6% yearly return, compounded monthly. Real returns vary and aren't guaranteed.\nSend this to the friend who is always asking for an advance before salary day.\nFollow RXT for better financial health\n#emergencyfund #savinghabits #salaryday #moneytips #financialhealth",
+    "set": "a brick-walled cafe-like home corner with framed bird prints; a gilded old hall as a courtroom with a judge's bench; a record room of old ledger shelves and a climbing coin stack; the gravel forecourt of a sunlit Roman villa",
+    "camera": "Eye level throughout, documentary operator: a push into court, a climb that follows the coin stack up, a dead-still freeze at the gavel",
+    "patterns": [
+      "opening-pairs-things-that-don-t-belong",
+      "information-performed-by-characters"
+    ],
+    "viral_trend": null,
+    "levers": {
+      "hook_type": "mystery or open loop",
+      "structure": "debate or opinion",
+      "cta_type": "share or tag a friend",
+      "topic_cluster": "emergency fund",
+      "objective": "educate",
+      "test": "structure = debate or opinion, done: a courtroom case where the advance slip argues against Shanti's refusal and the coin answers",
+      "opportunity": null
+    },
+    "idea_scores": [
+      {
+        "concept": "The refused salary advance slip sues Shanti; a ₹30 coin testifies through 12 years",
+        "scores": {
+          "past_results": 7,
+          "audience_relevance": 9,
+          "trend_fit": 6,
+          "shareability": 8,
+          "save_value": 6,
+          "educational_value": 8,
+          "brand_fit": 9,
+          "growth_potential": 7
+        },
+        "total": 60,
+        "reason": "Family and social money and a relatable home situation did best for us; the slip and coin act out the idea; trend fit: no data"
+      },
+      {
+        "concept": "Shanti's own passbook takes the stand at a kitchen table while the advance money waits to be taken",
+        "scores": {
+          "past_results": 7,
+          "audience_relevance": 9,
+          "trend_fit": 5,
+          "shareability": 7,
+          "save_value": 6,
+          "educational_value": 8,
+          "brand_fit": 9,
+          "growth_potential": 6
+        },
+        "total": 57,
+        "reason": "Clearer but quieter; no courtroom stakes and little to watch; trend fit: no data"
+      },
+      {
+        "concept": "The ₹30 coin walks Ritu back through 12 years of mornings to show where it was going",
+        "scores": {
+          "past_results": 5,
+          "audience_relevance": 8,
+          "trend_fit": 5,
+          "shareability": 6,
+          "save_value": 6,
+          "educational_value": 7,
+          "brand_fit": 8,
+          "growth_potential": 5
+        },
+        "total": 50,
+        "reason": "A tour has weaker so/but links and no debate; trend fit: no data"
+      }
+    ],
+    "film": {
+      "plan": {
+        "open": "coins burst, Shanti drops into a home corner as Ritu holds out a talking pink advance slip, and Shanti shakes her head",
+        "places": "home corner, the court in a gilded old hall, a record room of ledger shelves, the villa forecourt outside",
+        "energy": "bang, then the refusal; a push into court and the slip's outburst; a re-hook as the coin stack starts climbing; dead stop at the gavel; the number; a calm sunlit ending",
+        "look": "Shanti's face first, then the pink slip, then the top of the coin stack and the number",
+        "end": "Ritu asks to borrow the habit beside Shanti in the sun"
+      },
+      "choices": {
+        "test": "done: every shot is at eye level",
+        "why": "Eye level keeps the court honest and close, so the climb up the coin stack and the frozen gavel stand out"
+      },
+      "places": [
+        {
+          "id": "home",
+          "what": "a brick-walled home corner with framed bird prints, a broom and a bucket"
+        },
+        {
+          "id": "court",
+          "what": "a gilded old hall with tall windows: the judge's dark wood bench and gavel"
+        },
+        {
+          "id": "records",
+          "what": "a record room: shelves of old ledgers, a suitcase of files, the growing coin stack"
+        },
+        {
+          "id": "steps",
+          "what": "the sunlit gravel forecourt of an old Roman villa among umbrella pines"
+        }
+      ],
+      "shots": [
+        {
+          "t": 0.0,
+          "place": "home",
+          "shot": "full: Ritu, the slip and Shanti shaking her head",
+          "why": "hook"
+        },
+        {
+          "t": 2.5,
+          "place": "home",
+          "shot": "medium on Ritu, shocked, the slip in front",
+          "why": "who offered, how much"
+        },
+        {
+          "t": 5.6,
+          "place": "court",
+          "shot": "wide after a push in: judge, slip, Shanti",
+          "why": "the case"
+        },
+        {
+          "t": 7.55,
+          "place": "court",
+          "shot": "close on the shouting slip",
+          "why": "the slip's side"
+        },
+        {
+          "t": 9.1,
+          "place": "records",
+          "shot": "medium: the tiny coin on its first coins",
+          "why": "the witness"
+        },
+        {
+          "t": 12.8,
+          "place": "records",
+          "shot": "the camera climbs with the stack",
+          "why": "the years"
+        },
+        {
+          "t": 16.0,
+          "place": "court",
+          "shot": "medium on the judge, frozen mid-gavel",
+          "why": "guess"
+        },
+        {
+          "t": 18.5,
+          "place": "records",
+          "shot": "full stack and the number, the slip faints",
+          "why": "the reveal"
+        },
+        {
+          "t": 21.75,
+          "place": "steps",
+          "shot": "full: Ritu and Shanti",
+          "why": "the punchline"
+        }
+      ]
+    },
+    "timeline": {
+      "duration": 25.0,
+      "bpm": 94,
+      "music": {
+        "track": "knockout"
+      },
+      "cover": 2.25,
+      "events": [
+        {
+          "t": 0.0,
+          "kind": "boom"
+        },
+        {
+          "t": 0.5,
+          "kind": "whoosh",
+          "gain": 0.7
+        },
+        {
+          "t": 0.6,
+          "kind": "impact"
+        },
+        {
+          "t": 1.5,
+          "kind": "impact",
+          "gain": 0.8
+        },
+        {
+          "t": 2.6,
+          "kind": "pop"
+        },
+        {
+          "t": 4.2,
+          "kind": "buzz",
+          "gain": 0.6
+        },
+        {
+          "t": 4.65,
+          "kind": "sad",
+          "gain": 0.45
+        },
+        {
+          "t": 5.45,
+          "kind": "whoosh"
+        },
+        {
+          "t": 5.8,
+          "kind": "thunk"
+        },
+        {
+          "t": 6.48,
+          "kind": "thunk"
+        },
+        {
+          "t": 7.7,
+          "kind": "impact",
+          "gain": 0.7
+        },
+        {
+          "t": 8.0,
+          "kind": "pop"
+        },
+        {
+          "t": 9.0,
+          "kind": "whoosh",
+          "gain": 0.6
+        },
+        {
+          "t": 9.3,
+          "kind": "clink"
+        },
+        {
+          "t": 10.3,
+          "kind": "pop",
+          "gain": 0.6
+        },
+        {
+          "t": 12.8,
+          "kind": "riser",
+          "len": 2.4,
+          "gain": 0.6
+        },
+        {
+          "t": 12.9,
+          "kind": "clink"
+        },
+        {
+          "t": 13.35,
+          "kind": "clink",
+          "gain": 0.6
+        },
+        {
+          "t": 13.85,
+          "kind": "ding",
+          "gain": 0.6
+        },
+        {
+          "t": 14.4,
+          "kind": "clink",
+          "gain": 0.6
+        },
+        {
+          "t": 14.85,
+          "kind": "cash"
+        },
+        {
+          "t": 15.9,
+          "kind": "whoosh",
+          "gain": 0.6
+        },
+        {
+          "t": 16.62,
+          "kind": "scratch",
+          "gain": 0.6
+        },
+        {
+          "t": 16.85,
+          "kind": "pop"
+        },
+        {
+          "t": 17.2,
+          "kind": "riser",
+          "len": 1.25
+        },
+        {
+          "t": 18.4,
+          "kind": "whoosh",
+          "gain": 0.6
+        },
+        {
+          "t": 18.55,
+          "kind": "tick"
+        },
+        {
+          "t": 18.8,
+          "kind": "tick"
+        },
+        {
+          "t": 19.05,
+          "kind": "tick"
+        },
+        {
+          "t": 19.35,
+          "kind": "reveal"
+        },
+        {
+          "t": 19.37,
+          "kind": "boom"
+        },
+        {
+          "t": 20.35,
+          "kind": "cash",
+          "gain": 0.7
+        },
+        {
+          "t": 20.45,
+          "kind": "thunk"
+        },
+        {
+          "t": 21.9,
+          "kind": "whoosh",
+          "gain": 0.5
+        },
+        {
+          "t": 22.05,
+          "kind": "thunk",
+          "gain": 0.8
+        },
+        {
+          "t": 23.15,
+          "kind": "ding"
+        }
+      ],
+      "voice": [
+        {
+          "t": 0.1,
+          "say": "My maid refused my advance."
+        },
+        {
+          "t": 2.5,
+          "say": "A ten thousand rupee advance. Shanti said no."
+        },
+        {
+          "t": 5.8,
+          "say": "So the slip sued her."
+        },
+        {
+          "t": 7.7,
+          "say": "Nobody refuses me!"
+        },
+        {
+          "t": 9.35,
+          "say": "Witness: thirty rupees a day, from her salary."
+        },
+        {
+          "t": 12.95,
+          "say": "For twelve years, at an assumed six percent..."
+        },
+        {
+          "t": 16.1,
+          "say": "After twelve years? Comment your guess!"
+        },
+        {
+          "t": 18.45,
+          "say": "Over one lakh eighty-nine thousand, no advance needed!"
+        },
+        {
+          "t": 21.8,
+          "say": "Case closed. Shanti, can I borrow your habit?"
+        }
+      ]
+    }
+  }
+}

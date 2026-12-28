@@ -1,0 +1,60 @@
+{
+ "voice": "en-US-AndrewMultilingualNeural",
+ "duration": 25.0,
+ "lines": [
+  {
+   "t": 0.1,
+   "say": "My maid refused my advance.",
+   "seconds": 1.44,
+   "ends": 1.54
+  },
+  {
+   "t": 2.5,
+   "say": "A ten thousand rupee advance. Shanti said no.",
+   "seconds": 2.91,
+   "ends": 5.41
+  },
+  {
+   "t": 5.8,
+   "say": "So the slip sued her.",
+   "seconds": 1.11,
+   "ends": 6.91
+  },
+  {
+   "t": 7.7,
+   "say": "Nobody refuses me!",
+   "seconds": 1.28,
+   "ends": 8.98
+  },
+  {
+   "t": 9.35,
+   "say": "Witness: thirty rupees a day, from her salary.",
+   "seconds": 3.06,
+   "ends": 12.41
+  },
+  {
+   "t": 12.95,
+   "say": "For twelve years, at an assumed six percent...",
+   "seconds": 2.74,
+   "ends": 15.69
+  },
+  {
+   "t": 16.1,
+   "say": "After twelve years? Comment your guess!",
+   "seconds": 2.22,
+   "ends": 18.32
+  },
+  {
+   "t": 18.45,
+   "say": "Over one lakh eighty-nine thousand, no advance needed!",
+   "seconds": 3.21,
+   "ends": 21.66
+  },
+  {
+   "t": 21.8,
+   "say": "Case closed. Shanti, can I borrow your habit?",
+   "seconds": 3.08,
+   "ends": 24.88
+  }
+ ]
+}
