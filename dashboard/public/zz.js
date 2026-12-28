@@ -1,3 +1,4 @@
+var ZZ_ROOTS = []; (function () { var a = Element.prototype.attachShadow; Element.prototype.attachShadow = function (o) { var r = a.call(this, o); ZZ_ROOTS.push(r); return r; }; })();
 // TEMPORARY test page (never shipped): the site in frames of any size, each with a list of things to do.
 //   /zz?a=<frame>&b=<frame>   a frame is settings with ; between them (url-encoded)
 //   p=land|app  h=#/posts  w=1440  hh=900  z=.5  t=light  calm=1  touch=1  wait=1400  do=step:arg:arg,step
@@ -17,7 +18,7 @@
     } catch (e) {}
     var f = document.createElement("iframe"); f.setAttribute("aria-hidden", "true"); f.tabIndex = -1;
     f.style.cssText = "left:" + X + "px;top:" + Y + "px;width:" + w + "px;height:" + h + "px;transform:scale(" + z + ")";
-    document.body.append(f, pre);
+    var hid = document.createElement("div"); document.body.append(hid, pre); hid.attachShadow({ mode: "closed" }).innerHTML = "<style>iframe{position:absolute;border:0;display:block;transform-origin:0 0}</style>"; hid = null; ZZ_ROOTS[ZZ_ROOTS.length - 1].append(f);
     var html = (await (await fetch("/zz-" + (q.p || "land"))).text()).replace("<html lang=\"en\">", "<html lang=\"en\" aria-hidden=\"true\">"), W = f.contentWindow, D = f.contentDocument;
     if (q.calm) {                                            // the less-motion styles, as if the device had asked for them
       var links = html.match(/<link rel="stylesheet" href="[^"]+">/g) || [];
@@ -35,7 +36,7 @@
     W.addEventListener("unhandledrejection", function (e) { log("!promise " + ((e.reason && e.reason.message) || e.reason)); });
     D.write(html); D.close();
     await till(function () { return D.readyState === "complete"; }, 12000);
-    D.body.setAttribute("aria-hidden", "true"); var st = D.createElement("style"); st.textContent = "html{scrollbar-width:none!important;scroll-behavior:auto!important}"; D.head.append(st);
+    var st = D.createElement("style"); st.textContent = "html{scrollbar-width:none!important;scroll-behavior:auto!important}"; D.head.append(st);
     if (q.p === "app") await till(function () { return D.body.classList.contains("app") && !D.querySelector("#page .wait") && D.querySelector("#page").textContent.length > 100; }, 9000);
     await wait(+(q.wait || 1400));
 

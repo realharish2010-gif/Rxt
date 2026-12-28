@@ -290,12 +290,12 @@
     $$(".micro span", paper).forEach(function (m) { m.textContent = new Array(4).join(m.textContent); });
     var Z = 2.5, copy = paper.cloneNode(true), P = { x: [0, 0], y: [0, 0], tx: 0, ty: 0 }, D = null, held = false, mine = false, toured = 0, tx = [0, 0], ty = [0, 0], q = 0;
     copy.removeAttribute("role"); copy.removeAttribute("aria-label"); view.appendChild(copy);
-    sizes.push(function () { D = { w: desk.offsetWidth, h: desk.offsetHeight, l: paper.offsetLeft, t: paper.offsetTop, pw: paper.offsetWidth, ph: paper.offsetHeight, r: glass.offsetWidth / 2 }; view.style.width = D.w + "px"; view.style.height = D.h + "px"; copy.style.left = D.l + "px"; copy.style.top = D.t + "px"; copy.style.width = D.pw + "px"; if (!mine) { P.tx = D.l + D.pw * .93; P.ty = D.t + D.ph * .62; P.x[0] = P.tx + 60; P.y[0] = P.ty; } });
+    sizes.push(function () { D = { w: desk.offsetWidth, h: desk.offsetHeight, l: paper.offsetLeft, t: paper.offsetTop, pw: paper.offsetWidth, ph: paper.offsetHeight, r: glass.offsetWidth / 2 }; view.style.width = D.w + "px"; view.style.height = D.h + "px"; copy.style.left = D.l + "px"; copy.style.top = D.t + "px"; copy.style.width = D.pw + "px"; if (!mine) { P.tx = D.l + D.pw * .95; P.ty = D.t + D.ph * .13; P.x[0] = P.tx + 90; P.y[0] = P.ty; } });
     drag(glass, { start: function (s) { held = mine = true; desk.classList.add("is-held"); buzz(6); }, move: function (s) { P.tx += s.dx; P.ty += s.dy; }, end: function () { held = false; desk.classList.remove("is-held"); P.tx = clamp(P.tx, 0, D.w); P.ty = clamp(P.ty, 0, D.h); } });
     paper.addEventListener("click", function (e) { var r = desk.getBoundingClientRect(); mine = true; P.tx = e.clientX - r.left; P.ty = e.clientY - r.top; buzz(5); });
     jobs.push(function (t, dt) {
       var r = seen(desk); if (!r || !D) return;
-      if (!mine && !still() && r.top < H * .45) { if (!toured) toured = t; var k = (t - toured - 500) / 3400; if (k > 0 && k < 1) { var e = smooth(k); P.tx = D.l + D.pw * lerp(.12, .9, e); P.ty = D.t + D.ph * (.215 + .02 * (1 - e)); } else if (k >= 1) { P.tx = D.l + D.pw * .9; P.ty = D.t + D.ph * .56; } }
+      if (!mine && !still() && r.top < H * .45) { if (!toured) toured = t; var k = (t - toured - 500) / 3400; if (k > 0 && k < 1) { var e = smooth(k); P.tx = D.l + D.pw * lerp(.12, .9, e); P.ty = D.t + D.ph * (.215 + .02 * (1 - e)); } else if (k >= 1) { P.tx = D.l + D.pw * .95; P.ty = D.t + D.ph * .13; } }
       ease(P.x, P.tx, held ? 420 : mine ? 60 : 24, dt); ease(P.y, P.ty, held ? 420 : mine ? 60 : 24, dt);
       loupe.style.transform = "translate3d(" + P.x[0].toFixed(1) + "px," + P.y[0].toFixed(1) + "px,0)";
       view.style.transform = "translate3d(" + (D.r - Z * P.x[0]).toFixed(1) + "px," + (D.r - Z * P.y[0]).toFixed(1) + "px,0) scale(" + Z + ")";
