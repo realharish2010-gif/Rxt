@@ -8,6 +8,7 @@
   "use strict";
   var body = document.body;
   var chapters = Array.prototype.slice.call(document.querySelectorAll(".chapter[data-chapter]"));
+  var between = Array.prototype.slice.call(document.querySelectorAll("main.hero > [data-tone]:not([data-chapter])"));
   var story = window.__rxtStory = { pos: 0, chapter: 0, ready: false };
   if (!chapters.length) return;
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -62,6 +63,10 @@
     story.chapter = current;
     story.ready = true;
     var tone = chapters[current].getAttribute("data-tone");
+    between.forEach(function (el) {                       // a section between two chapters can set the light too (the Reels)
+      var b = el.getBoundingClientRect();
+      if (b.top <= mid && b.bottom > mid) tone = el.getAttribute("data-tone");
+    });
     body.classList.toggle("tone-ink", tone === "ink");
     if (body.getAttribute("data-chapter") !== String(current)) body.setAttribute("data-chapter", String(current));
 

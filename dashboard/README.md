@@ -14,7 +14,7 @@ A private website for the team to run the Instagram bot without touching GitHub:
 - **Reports**: the Monday weekly recap, "What works" and the trends report, as the bot writes them.
 - **Activity log**: who signed in, who started or published a post, and who changed the publishing mode.
 
-Signed-out visitors see a one-screen landing page (black, with a 3D RXT capsule that opens and lets gold coins out); every link on it opens the sign-in box. People sign in with Google (GitHub sign-in is optional). Only email addresses on your allowlist can get in.
+Signed-out visitors see the landing page: a 3D RXT capsule that opens and lets gold coins out, a slider of featured Reels they can watch, and how the desk works. Its links open the sign-in box. People sign in with Google (GitHub sign-in is optional). Only email addresses on your allowlist can get in.
 
 It lives entirely in this `dashboard/` folder. It does not change the bot's code or its workflows, and it adds no GitHub Actions workflows. It only does what a person could do by hand on GitHub: run the **Content calendar** and **Publish latest post** workflows, change the `AUTO_PUBLISH` variable, and commit uploads to `queue/` (the bot's `queued.py` posts them).
 
@@ -114,6 +114,14 @@ Open the site, sign in with Google, and check:
 Add two more variables to the Pages project, as secrets: `IG_TOKEN` and `IG_USER_ID`, the same values the bot uses in the repository's Actions secrets. Then Analytics gets a **Live now** view, Posts show today's numbers, and Overview shows your follower count. Numbers are cached for 10 minutes.
 
 This puts a second copy of the Instagram token in Cloudflare. It is never sent to the browser, but skip this step if you prefer to keep that token only in GitHub.
+
+### The Reels on the landing page
+
+The slider under the landing page's first screen ("Fresh from the feed") shows the Reels listed in `public/reels/reels.json`, in that order. Anyone can watch them without signing in, so only put Reels there that are already public on Instagram, and only numbers anyone can see there (views, likes).
+
+- **Take one out or change the order**: edit the list. It needs three Reels or more.
+- **Change the words or numbers**: edit `kind`, `title`, `line` or `numbers`.
+- **Add one**: download the finished Reel from its run on GitHub (kept for 30 days), then run `python3 dashboard/reels-kit.py my-reel.mp4 --id short-name --at 2.3` and paste the block it prints into the list. `--at` is the moment to use as the cover. The notes at the top of that file cover the rest, including how to let the character step out of the picture.
 
 ### Reel music (optional)
 
