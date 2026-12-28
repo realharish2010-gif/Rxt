@@ -16,16 +16,16 @@
     /* the opening: a curtain of silk from the top, its hem across the lower third */
     stop(0, H * .10, { rib: [Math.atan2(1, k), -.62 / n + 3.4, 3.4, .05, 1.3].concat(OFF), soft: .30, turn: 0, pill: function (Y) { return [h0.x, h0.y + Y / H * 1.9, h0.R, h0.a, .24]; }, open: 0, floor: .5, lit: 0 });
     /* Reels: the hem lets go of the top and becomes a river that runs under the shelf */
-    if (B.reels) stop(mid(B.reels, .5), H * .10, { rib: [tall ? 1.30 : 1.42, -.05, tall ? .62 : .60, .10, 1.2].concat(OFF), soft: .26, turn: .30, pill: tall ? pin(B.reels, .84, .975, .072, 3.5) : pin(B.reels, .93, .30, .115, 3.45, .5), open: 0, floor: .45 });
+    if (B.reels) stop(mid(B.reels, .5), H * .10, { rib: [tall ? 1.30 : 1.42, -.05, tall ? .62 : .60, .10, 1.2].concat(OFF), soft: .26, turn: .30, pill: tall ? pin(B.reels, .90, .985, .058, 3.5) : pin(B.reels, .93, .30, .115, 3.45, .5), open: 0, floor: .45 });
     /* the formula: the river comes apart into cords; the pill opens over the word */
-    if (B.formula) stop(mid(B.formula, tall ? .16 : .24), H * .08, { rib: [1.66, tall ? .1 : .30, .02, .20, 1.7].concat(OFF), soft: .22, turn: .12, pill: tall ? pin(B.formula, .80, .035, .085, 6.5) : pin(B.formula, .735, .112, .155, 6.62, .34), open: 1, floor: .62 });
-    if (B.strings) stop(mid(B.strings, .55), H * .10, { rib: [1.571, 0, .10, .05, 1.1].concat(OFF), soft: .42, turn: .50, pill: tall ? pin(B.strings, .62, 1.10, .08, 7.6) : pin(B.strings, .50, 1.30, .13, 7.5, .3), open: .0, floor: .62 });
+    if (B.formula) stop(mid(B.formula, tall ? .16 : .24), H * .08, { rib: [1.66, tall ? .1 : .30, .02, .20, 1.7].concat(OFF), soft: .22, turn: .12, pill: tall ? pin(B.formula, .88, .030, .062, 6.5) : pin(B.formula, .745, .064, .108, 6.42, .30), open: 1, floor: .62 });
+    if (B.strings) stop(mid(B.strings, .55), H * .10, { rib: [1.571, 0, .10, .05, 1.1].concat(OFF), soft: .42, turn: .50, pill: tall ? pin(B.strings, .90, 1.05, .060, 7.6) : pin(B.strings, .945, 1.05, .085, 7.6, .3), open: .0, floor: .62 });
     /* the routine: a swag over the corner; the pill goes home into the dial */
     if (B.dial) { var dc = pin(B.dial, .5, .5, px(B.dial[2] * .070), P2 * 8, .08); stop(mid(B.routine, tall ? .34 : .5), H * .16, { rib: [tall ? .95 : .64, (tall ? .62 : .98) + 1.6, 1.6, .10, 1.9].concat(OFF), soft: .24, turn: 1.05, pill: dc, open: 0, floor: .5, dock: 'dial' }); }
     /* the band: silk edge to edge, and the pill rolls along it behind the words */
-    if (B.band) { var roll = function (s0) { return function (Y) { var u = clamp((Y - s0 + H * .5) / H, 0, 1), y = 1 - (B.band[1] + B.band[3] * .5 - Y) / (H / 2); return [mix(-a * .8, a * .8, u), y + (tall ? .34 : .50), tall ? .075 : .15, 14.6 - u * 5.4, .24 + .9 * Math.sin(u * Math.PI)]; }; }, bs = mid(B.band, .5); stop(bs, H * .14, { rib: [1.50, 0, tall ? .44 : .60, .12, 1.7].concat(OFF), soft: .20, turn: .36, pill: roll(bs), open: 0, floor: .5 }); }
+    if (B.band) { var roll = function (s0) { return function (Y) { var u = clamp((Y - s0 + H * .5) / H, 0, 1), y = 1 - (B.band[1] + B.band[3] * .5 - Y) / (H / 2); return [mix(-a * .8, a * .8, u), y + (tall ? .34 : .50), tall ? .062 : .15, 14.6 - u * 5.4, .24 + .9 * Math.sin(u * Math.PI)]; }; }, bs = mid(B.band, .5); stop(bs, H * .14, { rib: [1.50, 0, tall ? .44 : .60, .12, 1.7].concat(OFF), soft: .20, turn: .36, pill: roll(bs), open: 0, floor: .5 }); }
     /* the rules: a cuff of silk behind the certificate */
-    if (B.paper) { var pc = (B.paper[0] + B.paper[2] * .52 - W / 2) / (H / 2); stop(mid(B.label, tall ? .60 : .5), H * .12, { rib: [.22, pc * .97, tall ? .24 : .36, .12, 1.6].concat(OFF), soft: .24, turn: 1.45, pill: tall ? pin(B.label, .84, .012, .07, 6.0) : pin(B.label, .30, .17, .125, 5.95, .3), open: 0, floor: .5 }); }
+    if (B.paper) { var pc = (B.paper[0] + B.paper[2] * .52 - W / 2) / (H / 2); stop(mid(B.label, tall ? .60 : .5), H * .12, { rib: [.22, pc * .97, tall ? .24 : .36, .12, 1.6].concat(OFF), soft: .24, turn: 1.45, pill: tall ? pin(B.label, .90, .008, .058, 6.0) : pin(B.label, .30, .17, .125, 5.95, .3), open: 0, floor: .5 }); }
     /* the handover: two sleeves draw apart, and the pill hangs between the fingers */
     if (B.handover) {
       var span = Math.max(1, B.handover[3] - H), held = function (Y) { var t = M.tip || [W / 2, H * .62]; return [(t[0] - W / 2) / (H / 2), 1 - t[1] / (H / 2), tall ? px(24) : px(clamp(W * .021, 24, 40)), P2 * 8 + .06, .24]; }, two = function (e) { return [Math.PI, e + 1.2, 1.2, .10, 2.2, 0, e + 1.2, 1.2, .10, 2.2]; };
@@ -35,7 +35,7 @@
     /* the last word: silk rises from the foot of the page, and the pill goes into the slide */
     if (B.start) {
       var cap = pin(B.cap, .5, .5, px(B.cap[2] / 4.9), P2 * 12, .05);
-      stop(mid(B.start, tall ? .3 : .34), H * .06, { rib: [1.70, -.66 - 2.6, 2.6, .10, 1.5].concat(OFF), soft: .30, turn: -.35, pill: tall ? pin(B.start, .84, .015, .075, 15.2) : pin(B.start, .60, .93, .12, 15.4, .3), open: 0, floor: .5 });
+      stop(mid(B.start, tall ? .3 : .34), H * .06, { rib: [1.70, -.66 - 2.6, 2.6, .10, 1.5].concat(OFF), soft: .30, turn: -.35, pill: tall ? pin(B.start, .90, .008, .058, 15.2) : pin(B.start, .60, .93, .12, 15.4, .3), open: 0, floor: .5 });
       stop(Math.min(M.end, mid(B.start, tall ? .72 : .62)), H * .02, { rib: [1.64, -.18 - 2.6, 2.6, .10, 1.5].concat(OFF), soft: .32, turn: -.35, pill: cap, open: 0, floor: .5, dock: 'slide' });
     }
     stops.sort(function (p, q) { return p.s - q.s; });
@@ -44,7 +44,7 @@
       var i = 0, n = stops.length, A, C, k, out; while (i < n - 1 && Y > stops[i + 1].s - stops[i + 1].hold) i++; A = stops[i]; C = stops[Math.min(n - 1, i + 1)]; k = A === C ? 0 : clamp((Y - A.s - A.hold) / Math.max(60, C.s - C.hold - A.s - A.hold), 0, 1); var e = smooth(k), p = val(A.o, Y), q = val(C.o, Y);
       out = { lit: mix(p.lit, q.lit, e), rib: mix(p.rib, q.rib, e), soft: mix(p.soft, q.soft, e), turn: mix(p.turn, q.turn, e), floor: mix(p.floor, q.floor, e), open: e < .5 ? p.open * (1 - e * 2) : q.open * (e * 2 - 1), pill: mix(p.pill, q.pill, e) };
       /* in flight it turns toward you and swings out, so it is never a slide from one place to the next */
-      var air = Math.sin(e * Math.PI); out.pill[4] += air * 1.1; out.pill[0] += air * (i % 2 ? -.10 : .10) * a; out.pill[2] *= 1 + air * .22;
+      var air = Math.sin(e * Math.PI); out.pill[4] += air * 1.1; out.pill[0] += air * (tall ? 0 : i % 2 ? -.10 : .10) * a; out.pill[2] *= 1 + air * (tall ? 0 : .22);
       var dk = A === C || k <= 0 ? A.o.dock : null, near = 1; if (!dk && C.o.dock && A !== C) { dk = C.o.dock; near = smooth((e - .90) / .09); } if (A.o.dock && A !== C && k > 0 && e < .12) { dk = A.o.dock; near = 1 - smooth(e / .10); }
       out.dock = dk ? [dk, near] : null; if (dk) out.pill[2] *= 1 - near; out.stop = i; out.along = e; out.shift = Y * .55; out.wind = clamp((V || 0) / 2600, -1, 1); out.rate = 7; out.hold = Math.abs(V || 0) > 40 ? 15 : 9; return out;
     };

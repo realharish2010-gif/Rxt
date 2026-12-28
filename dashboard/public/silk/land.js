@@ -30,7 +30,7 @@
     function dock(n, k) { for (var i in docks) { var v = i === n ? k.toFixed(2) : "0"; if (docks[i] && docks[i]._k !== v) { docks[i]._k = v; docks[i].style.setProperty("--home", v); } } }
     var M = { W: 1, H: 1, end: 1, tip: null, box: {} }, opts = {
       texts: { hero: function (w, h) { return set(w, h).lines; } },
-      flow: function (w, h) { if (!path) return null; var y = window.scrollY, f; M.tip = ground.tip; f = path(y, w, h, V); f.text = y < H * 1.25 ? "hero" : null; f.ty = -y; if (live()) dock(f.dock && f.dock[0], f.dock ? f.dock[1] : 0); ground.f = f; return f; },
+      flow: function (w, h) { if (!path) return null; var y = window.scrollY, f; M.tip = ground.tip; f = path(y, w, h, V); f.text = y < H * 1.25 ? "hero" : null; f.ty = -y; f.calm = []; M.calm.forEach(function (c) { if (f.calm.length > 8 || c[1] - y > h || c[1] + c[3] < y) return; f.calm.push((c[0] + c[2] * .46 - w / 2) / h * 2, 1 - (c[1] + c[3] / 2 - y) / h * 2, c[2] / h * .8, c[3] / h * .8); }); if (live()) dock(f.dock && f.dock[0], f.dock ? f.dock[1] : 0); ground.f = f; return f; },
       onopen: function (o) { btn.setAttribute("aria-pressed", String(o)); tick(1.6); pluck(o ? 294 : 196, .5); }
     };
     sizes.push(function () {
@@ -39,6 +39,7 @@
       box.style.setProperty("--y0", y0.toFixed(1) + "px"); box.style.setProperty("--y1", y1.toFixed(1) + "px"); said = live() ? 1 : 0;
       M.W = r.width; M.H = r.height; M.end = root.scrollHeight - H; M.box = {};
       [["reels", "#reels"], ["formula", "#formula"], ["strings", "#strings"], ["routine", "#routine"], ["dial", "#dial"], ["band", "#band"], ["label", "#label"], ["paper", ".rx-paper"], ["handover", "#handover"], ["start", "#start"], ["cap", "#slide"]].forEach(function (d) { var e = $(d[1], top), q; if (!e) return; q = e.getBoundingClientRect(); if (d[0] === "cap") { var c = $(".slide-cap", e); q = { left: q.left + c.offsetLeft, top: q.top + c.offsetTop, width: c.offsetWidth, height: c.offsetHeight }; } M.box[d[0]] = [q.left, q.top + Y, q.width, q.height]; });
+      M.calm = $$(".o-lede, .tally-foot .note, .label-copy .note, .cta-foot .note, .turns", top).map(function (e) { var q = e.getBoundingClientRect(); return [q.left, q.top + Y, q.width, q.height]; });
       if (window.RXTPath) path = window.RXTPath(M, hero); window.__rxtM = M;
     });
     if (L && window.RXTWorld && host) { world = window.rxtGround; if (world) world.use(opts); else world = window.rxtGround = window.RXTWorld(host, opts); ground.api = world; }
@@ -250,7 +251,7 @@
   part(function () {
     var box = $("#coin"), cv = $("canvas", box), btn = $(".coin-flip", box), say = $(".coin-said", box), sh = $(".coin-shadow", box); if (!box) return;
     var N = 30, F = [], ok = false, asked = false, B = null, fly = null, at = 0, lift = [0, 0], held = false, last = "", run = 0, best = 0, wob = 0, tw = 0;
-    function load() { if (asked) return; asked = true; var left = N; for (var i = 0; i < N; i++) (function (i) { var m = new Image(); m.onload = function () { F[i] = m; if (!--left || i === 0) last = ""; ok = !left; }; m.src = "/silk/coin/" + (i < 10 ? "0" : "") + i + ".avif?1"; })(i); }
+    function load() { if (asked) return; asked = true; var left = N; for (var i = 0; i < N; i++) (function (i) { var m = new Image(); m.onload = function () { F[i] = m; if (!--left || i === 0) last = ""; ok = !left; }; m.src = "/silk/coin/" + (i < 10 ? "0" : "") + i + ".avif?2"; })(i); }
     new IntersectionObserver(function (e, o) { if (e[0].isIntersecting) { load(); o.disconnect(); } }, { rootMargin: "140% 0px" }).observe(box);
     sizes.push(function () { B = board(cv, 2); last = ""; });
     try { best = +sessionStorage.getItem("rxt-coin") || 0; } catch (e) {}
