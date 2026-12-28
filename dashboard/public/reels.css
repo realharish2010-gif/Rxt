@@ -191,8 +191,12 @@
   .reel-line { font-size: 15.5px; line-height: 1.45; max-width: 36ch; }
   .reel-does { margin-top: 16px; justify-content: center; }
   .reel-facts { margin-top: 12px; }
-  .reels-nav { position: static; justify-content: center; margin-top: 18px; }
+  .reels-nav { position: static; justify-content: center; margin-top: 14px; }
   .reels-dots { order: 0; }
+}
+@media (max-width: 639px) and (max-height: 720px) {
+  .reel-info { top: calc(var(--h) + 18px); }
+  .reel-title { font-size: 31px; margin: 3px 0 6px; } .reel-line { font-size: 15px; } .reel-does { margin-top: 12px; }
 }
 /* the 3D pill keeps the same room above the formula as before (hero3d.js measures it) */
 @media (max-width: 900px) { .reels + .chapter.chapter--formula { padding-top: calc(clamp(170px, 34vw, 300px) + 56px); } }

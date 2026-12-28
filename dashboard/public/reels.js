@@ -119,6 +119,7 @@
     reels.forEach((r) => { r.sink = ((r.drop || 0) / 100) * r.card.offsetHeight; });   // how far down the character comes, once out
     gap = parseFloat(gaps.columnGap) || 0; aside = parseFloat(gaps.rowGap) || 0;
     room = side ? aside + reels[0].info.offsetWidth : 0;                  // what the shelf opens for the words
+    rail.style.marginBottom = side ? "" : reels[0].info.offsetTop - reels[0].card.offsetHeight + Math.max(...reels.map((r) => r.info.offsetHeight)) + "px";
     draw();
   }
 
@@ -280,8 +281,9 @@
       if (!hand || e.pointerId !== hand.id) return;
       const dx = e.clientX - hand.x0, dy = e.clientY - hand.y0;
       if (!hand.live) {
-        if (Math.abs(dx) < (hand.touch ? 8 : 5) || Math.abs(dx) < Math.abs(dy)) return;
-        grab(e);
+        const slack = hand.touch ? 8 : 5;
+        if (Math.abs(dx) < slack || Math.abs(dx) < Math.abs(dy)) return;
+        grab(e, hand.x0 + Math.sign(dx) * slack);
       }
       hand.track.push([e.timeStamp, e.clientX]);
       while (hand.track.length > 2 && e.timeStamp - hand.track[0][0] > 90) hand.track.shift();
@@ -368,8 +370,8 @@
     if (lean.tx || lean.ty) { lean.tx = lean.ty = 0; kick(); }
     root.querySelectorAll(".is-lit").forEach((c) => c.classList.remove("is-lit"));
   }
-  function grab(e) {
-    hand.live = true; hand.from = x; hand.x1 = e.clientX; v = 0;
+  function grab(e, at) {
+    hand.live = true; hand.from = x; hand.x1 = at === undefined ? e.clientX : at; v = 0;
     hand.track = [[e.timeStamp, e.clientX]];
     pressTo = 0; level(); still();
     root.classList.add("is-held");
