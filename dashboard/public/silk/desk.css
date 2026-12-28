@@ -393,5 +393,7 @@ body.app .calls { margin: 0; padding-left: 0; list-style: none; } body.app .card
 }
 @media (min-width: 701px) { .has-seal { min-width: 250px; } }
 @media (max-width: 900px) { .pat-cats { flex-wrap: nowrap; } }
+/* New post: the pill is open here, so the seal stands clear of its coins */
+@media (min-width: 1181px) { body.app[data-route="new"] .ph-seal { right: auto; left: 37%; } html:not(.lite) body.app[data-route="new"] .ph3d { right: auto; left: calc(37% + 27px); } }
 /* the scooped corners are cut to each piece's own size (--sc) */
 .badge, .chip, .seg, #xpost button, .switch-ui, .choice > span, .form-bar::after, .fn-grid .fn::after, .keys .fn, body.app .modal-box, .toast, body.app .find-list a, .q-drop, .q-chip, .music-chip, .look-pick, .cursor-ring.is-post, body.app .tabbar::before, .tab-ink, .more-box, .ov-pair .fn-grid .fn::after { --scoop: radial-gradient(circle var(--sc, 14px) at 0 0, #0000 97%, #000) 0 0 / 51% 51% no-repeat, radial-gradient(circle var(--sc, 14px) at 100% 0, #0000 97%, #000) 100% 0 / 51% 51% no-repeat, radial-gradient(circle var(--sc, 14px) at 0 100%, #0000 97%, #000) 0 100% / 51% 51% no-repeat, radial-gradient(circle var(--sc, 14px) at 100% 100%, #0000 97%, #000) 100% 100% / 51% 51% no-repeat; }
