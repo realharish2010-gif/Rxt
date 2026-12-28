@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated_at": "2026-12-28T01:08:44+00:00",
+ "updated_at": "2026-12-28T02:09:01+00:00",
  "counts": {
   "reel": 36,
   "feed": 10
@@ -3045,16 +3045,17 @@
    "objective": "promote RXT",
    "values": {
     "1h": 3,
-    "1d": 15
+    "1d": 15,
+    "3d": 18
    },
-   "latest_checkpoint": "1d",
+   "latest_checkpoint": "3d",
    "latest": {
-    "reach": 15,
+    "reach": 18,
     "likes": 2,
     "comments": 0,
     "saved": 0,
     "shares": 0,
-    "views": 28,
+    "views": 35,
     "total_interactions": 2,
     "profile_visits": 0,
     "profile_activity": 0,
@@ -3075,11 +3076,11 @@
     "reposts": "measured"
    },
    "derived": {
-    "engagement_rate": 0.1333,
+    "engagement_rate": 0.1111,
     "saves_per_1k_reach": 0.0,
     "shares_per_1k_reach": 0.0,
     "visit_rate": 0.0,
-    "views_per_viewer": 1.87
+    "views_per_viewer": 1.94
    },
    "legacy": false,
    "lift": {},
@@ -5027,5 +5028,5 @@
    "audience demographics (under 100 followers)"
   ]
  },
- "updated": "2026-12-28T01:08:44+00:00"
+ "updated": "2026-12-28T02:09:01+00:00"
 }
