@@ -195,7 +195,7 @@ body.landing .step-link:hover { background-size: 0 1px; background-position: 100
 body.landing .step-link::after, body.landing .step-link::before { content: none; }
 
 /* ================================================================ 8. the band: words you can throw */
-.band { position: relative; isolation: isolate; padding: clamp(50px, 9vh, 110px) 0 clamp(60px, 11vh, 130px); overflow: clip; touch-action: pan-y; cursor: grab; -webkit-user-select: none; user-select: none; margin: 0; background: none; border: 0; }
+.band { position: relative; isolation: isolate; padding: clamp(150px, 15.5vw, 290px) 0 clamp(60px, 11vh, 130px); overflow: clip; touch-action: pan-y; cursor: grab; -webkit-user-select: none; user-select: none; margin: 0; background: none; border: 0; }
 .band.is-held { cursor: grabbing; }
 .band .band-row { overflow: visible; margin: 0; border: 0; background: none; transform: none; }
 .band .band-track { display: flex; width: max-content; animation: none; will-change: transform; padding: 0; }
@@ -204,7 +204,7 @@ body.landing .step-link::after, body.landing .step-link::before { content: none;
 .band .band-row--2 { font: 340 min(10vw, 190px)/1.1 var(--ed); letter-spacing: -.03em; color: var(--champagne); margin-top: .06em; }
 .band-track i { display: inline-block; width: .13em; height: .4em; margin: .1em .2em 0; background: var(--champagne); -webkit-clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
 .band-row--2 i { background: var(--vein); }
-.band .band-sign { position: absolute; right: 12vw; top: 50%; left: auto; bottom: auto; transform: translateY(-50%) rotate(-7deg); font: 400 min(26vw, 460px)/.8 "Saint Delafield", cursive; color: var(--champagne); pointer-events: none; text-shadow: 0 10px 40px rgba(0, 9, 6, .9); -webkit-mask: linear-gradient(90deg, #000 50%, transparent 58%) 100% 0 / 220% 100% no-repeat; mask: linear-gradient(90deg, #000 50%, transparent 58%) 100% 0 / 220% 100% no-repeat; padding: .2em .15em; }
+.band .band-sign { position: absolute; right: 9vw; top: clamp(34px, 3.4vw, 70px); left: auto; bottom: auto; transform: rotate(-7deg); font: 400 min(17vw, 310px)/.8 "Saint Delafield", cursive; color: var(--champagne); pointer-events: none; text-shadow: 0 10px 40px rgba(0, 9, 6, .9); -webkit-mask: linear-gradient(90deg, #000 50%, transparent 58%) 100% 0 / 220% 100% no-repeat; mask: linear-gradient(90deg, #000 50%, transparent 58%) 100% 0 / 220% 100% no-repeat; padding: .2em .15em; }
 .band .band-sign.in { -webkit-mask-position: 0 0; mask-position: 0 0; transition: -webkit-mask-position 2.2s var(--io), mask-position 2.2s var(--io); }
 
 /* ================================================================ 9. house rules: the label and the glass */
@@ -330,7 +330,7 @@ body.landing .stats b { font-weight: 600; color: var(--bone); }
   .st-routine { display: flex; flex-direction: column; } .routine-copy { display: contents; }
   .routine-copy > h2 { order: 0; margin: 0 var(--gutter) 40px; } .dial { order: 1; } .turns { order: 2; margin: 0 var(--gutter); }
   .band .band-row--1 { font-size: 27vw; } .band .band-row--2 { font-size: 16vw; }
-  .band .band-sign { font-size: 46vw; right: 4vw; }
+  .band { padding-top: 40vw; } .band .band-sign { font-size: 38vw; right: 8vw; top: 8vw; }
   .st-label { display: block; padding: 96px 16px 84px; min-height: 0; }
   .label-copy { padding: 0 6px; } .label-copy h2 { font-size: 13vw; }
   .label-desk { margin-top: 54px; }

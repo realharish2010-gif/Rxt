@@ -49,7 +49,7 @@ html[data-desk="light"] .ph-slab::after { background: linear-gradient(90deg, rgb
 html[data-desk="light"] .ph-slab .torch { display: none; }
 body.app .page-head h1 { font: 350 clamp(60px, 10.2vw, 176px)/.88 var(--display); letter-spacing: -.036em; max-width: none; margin-bottom: 26px; color: var(--chalk); text-transform: none; }
 body.app .page-head h1 em { font-style: normal; font-size: 1em; letter-spacing: -.036em; color: var(--gold-text); }
-body.app .page-head.is-two h1 em, body.app #page.enter .page-head.is-two h1 em { display: block; }
+body.app .page-head.is-two h1 em { display: block !important; }
 body.app .page-head p, body.app .page-head p.muted { font-size: 17px; color: var(--text-2); }
 html[data-desk="light"] body.app .page-head p, html[data-desk="light"] body.app .page-head p.muted { color: var(--text-2); }
 body.app .page-head > div:first-child::before { font: 400 15px/1.3 var(--sans); letter-spacing: 0; color: var(--gold-text); }
