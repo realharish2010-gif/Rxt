@@ -29,8 +29,9 @@ window.ZZ_MORE = function (S, T) {
 // what a person can read and press on this page; the two sites are then laid side by side
 window.ZZ_MORE2 = function (S, T) {
   var B = window.ZZ_INV = window.ZZ_INV || {}, sq = function (s) { return (s || "").toLowerCase().replace(/[\s\u00a0]+/g, "").replace(/[\u2018\u2019]/g, "'"); };
-  function shown(e) { for (var p = e; p && p !== T.D.documentElement; p = p.parentElement) { var c = T.W.getComputedStyle(p); if (c.display === "none" || c.visibility === "hidden" || (+c.opacity === 0 && p !== e)) return false; } var b = e.getBoundingClientRect(); return b.width > 1.5 && b.height > 1.5 || T.W.getComputedStyle(e).display === "contents"; }
+  function shown(e) { if (e.checkVisibility && !e.checkVisibility()) return false; for (var p = e; p && p !== T.D.documentElement; p = p.parentElement) { var c = T.W.getComputedStyle(p); if (c.display === "none" || c.visibility === "hidden" || (+c.opacity === 0 && p !== e)) return false; } var b = e.getBoundingClientRect(); return b.width > 1.5 && b.height > 1.5 || T.W.getComputedStyle(e).display === "contents"; }
   S.inv = async function (n, root) {
+    T.$$("details").forEach(function (d) { d.open = true; }); await T.wait(200);
     var H = T.W.innerHeight; for (var y = 0; y < T.D.documentElement.scrollHeight; y += H * .8) { T.W.scrollTo(0, y); await T.wait(60); } T.W.scrollTo(0, 0); await T.wait(500);
     var R = root ? T.$(root) : T.D.body, texts = [], ctl = [], tw = T.D.createTreeWalker(R, 4), t; if (!R) { T.log("no " + root); return; }
     while ((t = tw.nextNode())) { var s = t.nodeValue.trim(), p = t.parentElement; if (!s || /^(SCRIPT|STYLE|NOSCRIPT|OPTION)$/.test(p.tagName) || !shown(p)) continue; texts.push([s, (p.closest("[id]") || p).id || p.className]); }

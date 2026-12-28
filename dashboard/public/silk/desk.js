@@ -44,15 +44,25 @@
   function mood() { var b = route === "overview" && $("#budget", page); if (!b) return ""; var r = b.getBoundingClientRect(); return r.top < H * .7 && r.bottom > H * .3 ? b.dataset.state : ""; }
   opts = { flow: flow, texts: {} }; HD.names.forEach(function (n) { opts.texts[n] = function (w) { return HD.lines(n, w, tall()); }; });
   function ground() { if (!inApp() || !window.RXTWorld || document.documentElement.classList.contains("lite")) return; if (window.rxtGround) { world = window.rxtGround; if (world.use) world.use(opts); } else world = window.rxtGround = window.RXTWorld($("#world"), opts); }
+  /* on a phone nothing is drawn live: the same silk, title and lines lie in the page as sharp recorded loops (reel.js). The masthead
+     has its own; below it two lengths of engraving follow each other down the page, there and back, however long the page is */
+  var lite = root.classList.contains("lite") && !!window.RXTReel, runs = null, cap = null, long_ = null;
+  function lay() {
+    if (!lite || !inApp()) return; var ok = W <= 700; root.classList.toggle("strip-on", ok); if (!runs) { long_ = make("div", "w-strip app-only"); band.insertAdjacentElement("beforebegin", long_); runs = window.RXTReel.run(long_, RV); cap = window.RXTReel.cap(band, { ver: RV, drag: drag, tap: function (o) { pluck(o ? 294 : 196, .5); buzz(o ? [10, 40, 16] : 12); } }); }
+    if (!ok) { runs.set([]); return; } var k = W / 390, d = light() ? "d" : "", E = Math.round(620 * k), end = Math.max(H, foot ? foot.offsetTop + foot.offsetHeight : 0), o = [{ src: "/silk/reel/app/" + route + d + "-0", top: 0, h: E + 1 }], b = "/silk/reel/app/b" + (HD.side(route) > 0 ? "r" : "l") + d + "-", seq = [[0, 0], [1, 0], [1, 1], [0, 1]];
+    for (var y = E, i = 0; y < end; y += E, i++) { var q = seq[i % 4]; o.push({ src: b + q[0], top: y, h: E + 1, flip: q[1] }); } long_.style.height = end + "px"; runs.set(o);
+    var p = HD.pill(route, W, 560 * k); cap.set("/silk/reel/app/p-" + route + "-", 14, p.x - 195 * k, p.y - 192 * k, p.a);
+  }
+  var RV = "?1"; if (lite && "ResizeObserver" in window) { var lt = 0, lo = new ResizeObserver(function () { clearTimeout(lt); lt = setTimeout(lay, 60); }); lo.observe(page); }
   function rest() { calm = $$(".page-head p, .ph-hello", page).map(function (e) { var r = e.getBoundingClientRect(); return [r.left - 20, r.top + window.scrollY - 14, r.width + 40, r.height + 28]; }).slice(0, 3); }
   var ys = Y, yt = 0; job(function (t, dt) { var y = window.scrollY; V = lerp(V, (y - ys) / Math.max(.008, dt), 1 - Math.exp(-14 * dt)); ys = y; Y = y; return Math.abs(V) > 8; });
 
   /* ================================================================ 3. the header: a clock, tabs, day and night */
-  var logo = $(".logo", header), clock = make("div", "rail-clock", '<b class="rc-time"><span class="rc-d"></span><span class="rc-d"></span><span class="rc-c">:</span><span class="rc-d"></span><span class="rc-d"></span><span class="rc-s"></span></b><span class="rc-sub"></span>'), digits = $$(".rc-d", clock), fmt = null, IST = { m: 0 }; logo.insertAdjacentElement("afterend", clock);
+  var logo = $(".logo", header), clock = make("div", "rail-clock", '<b class="rc-time"><span class="rc-d"></span><span class="rc-d"></span><span class="rc-c">:</span><span class="rc-d"></span><span class="rc-d"></span><span class="rc-s"></span></b><span class="rc-sub"><span></span><b>Desk open</b></span>'), digits = $$(".rc-d", clock), fmt = null, IST = { m: 0 }; logo.insertAdjacentElement("afterend", clock);
   try { fmt = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Kolkata", hour: "2-digit", minute: "2-digit", second: "2-digit", weekday: "short", day: "numeric", month: "short", hour12: false }); } catch (e) {}
   function time() {
     var p = {}; if (fmt) fmt.formatToParts(new Date()).forEach(function (q) { p[q.type] = q.value; }); else { var d = new Date(); p = { hour: ("0" + d.getHours()).slice(-2), minute: ("0" + d.getMinutes()).slice(-2), second: ("0" + d.getSeconds()).slice(-2), weekday: "", day: d.getDate(), month: "" }; } IST.m = (+p.hour % 24) * 60 + +p.minute;
-    if (!inApp() || doc.hidden || W < 901) return; (p.hour + p.minute).replace(/\D/g, "").split("").slice(0, 4).forEach(function (c, i) { var e = digits[i]; if (e.textContent === c) return; e.textContent = c; if (still()) return; e.classList.remove("flip"); void e.offsetWidth; e.classList.add("flip"); }); $(".rc-s", clock).textContent = p.second; $(".rc-sub", clock).textContent = "IST, " + [p.weekday, p.day, p.month].join(" ").trim();
+    if (!inApp() || doc.hidden || W < 901) return; (p.hour + p.minute).replace(/\D/g, "").split("").slice(0, 4).forEach(function (c, i) { var e = digits[i]; if (e.textContent === c) return; e.textContent = c; if (still()) return; e.classList.remove("flip"); void e.offsetWidth; e.classList.add("flip"); }); $(".rc-s", clock).textContent = p.second; $(".rc-sub", clock).firstChild.textContent = "IST, " + [p.weekday, p.day, p.month].join(" ").trim();
   }
   time(); setInterval(time, 1000);
   /* letters roll over to the right ones when you point at a tab */
@@ -70,7 +80,7 @@
   (function () {
     var end = $(".header-end", header); if (!end) return; var b = doc.createElement("button"); b.type = "button"; b.className = "desk-mode app-only"; b.innerHTML = '<i aria-hidden="true"></i><span class="sr-only"></span>'; end.insertBefore(b, $("#me", end));
     function name() { var s = light() ? "Switch to dark mode" : "Switch to light mode"; b.setAttribute("aria-label", s); b.title = s; b.setAttribute("aria-pressed", String(light())); b.lastChild.textContent = s; } name();
-    b.addEventListener("click", function () { var to = !light(); root.classList.add("desk-switching"); if (to) root.setAttribute("data-desk", "light"); else root.removeAttribute("data-desk"); try { localStorage.setItem("rxt-desk-theme", to ? "light" : "dark"); } catch (e) {} name(); picture(); pluck(to ? 294 : 196, .6); if (world && world.live) { world.wake(); var r = b.getBoundingClientRect(); world.ripple(world.xy(r.left + r.width / 2, r.top + r.height / 2), 1.6); } $$("canvas", page).forEach(function (c) { if (c.wake) c.wake(); }); clearTimeout(b._t); b._t = setTimeout(function () { root.classList.remove("desk-switching"); }, 600); });
+    b.addEventListener("click", function () { var to = !light(); root.classList.add("desk-switching"); if (to) root.setAttribute("data-desk", "light"); else root.removeAttribute("data-desk"); try { localStorage.setItem("rxt-desk-theme", to ? "light" : "dark"); } catch (e) {} name(); picture(); lay(); pluck(to ? 294 : 196, .6); if (world && world.live) { world.wake(); var r = b.getBoundingClientRect(); world.ripple(world.xy(r.left + r.width / 2, r.top + r.height / 2), 1.6); } $$("canvas", page).forEach(function (c) { if (c.wake) c.wake(); }); clearTimeout(b._t); b._t = setTimeout(function () { root.classList.remove("desk-switching"); }, 600); });
     window.rxtFlipMode = function () { b.click(); };   // the search box offers it too
   })();
 
@@ -78,7 +88,7 @@
   var shutter = make("div", "shutter", [0, 1, 2, 3, 4, 5, 6].map(function (n) { return '<i style="--n:' + n + '"></i>'; }).join("") + "<b></b>"); body.appendChild(shutter);
   function named(hash) { var n = hash.replace(/^#\/?/, "").split(/[/?]/)[0] || "overview"; return HD.has(n) ? n : "overview"; }
   function label(n) { var a = $('#site-nav a[data-page="' + n + '"]'); return a ? own(a) : n; }
-  function setRoute(n) { route = n; if (inApp()) body.setAttribute("data-route", n); else body.removeAttribute("data-route"); picture(); hands(); }
+  function setRoute(n) { route = n; if (inApp()) body.setAttribute("data-route", n); else body.removeAttribute("data-route"); picture(); hands(); lay(); }
   window.addEventListener("hashchange", function () {
     var n = named(location.hash); if (n === route) { setTimeout(showTab, 60); return; } letGo(); if (!inApp()) { setRoute(n); return; } if (still()) { setRoute(n); setTimeout(showTab, 60); return; }
     shutter.lastChild.textContent = label(n); shutter.classList.remove("go"); void shutter.offsetWidth; shutter.classList.add("go"); clearTimeout(shutter._t); shutter._t = setTimeout(function () { shutter.classList.remove("go"); }, 1150);
@@ -233,9 +243,9 @@
 
   /* ================================================================ 10. scrolling, and the foot */
   var foot = make("footer", "app-foot app-only", '<div class="app-foot-band"><div class="app-foot-track">' + [1, 1, 1, 1].map(function () { return "<span>Plan it</span><b></b><span>Make it</span><b></b><span>Approve it</span><b></b><span>Learn from it</span><b></b>"; }).join("") + '</div></div><span class="app-foot-sign">RXT</span><div class="app-foot-line"><span><b>RXT</b> Financial Health Clinic</span><span>Three posts a day, every day</span><span>Every action logged by name</span></div>'); page.insertAdjacentElement("afterend", foot); if (away) away.observe(foot); throwable($(".app-foot-band", foot), $(".app-foot-track", foot)); once(foot, function () { foot.classList.add("in", "seen"); }, .2);
-  var ticking = false, stop = 0; function scrolled() { ticking = false; if (!inApp()) return; var y = window.scrollY, on = y > 8; if (on !== body.classList.contains("scrolled")) body.classList.toggle("scrolled", on); header.style.setProperty("--sp", clamp(y / Math.max(1, root.scrollHeight - H), 0, 1).toFixed(4)); if (!(world && world.live) && !still()) band.style.setProperty("--sy", Math.min(900, y).toFixed(0)); wake(400); }
-  window.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(scrolled); } if (!root.classList.contains("is-scrolling")) root.classList.add("is-scrolling"); clearTimeout(stop); stop = setTimeout(function () { root.classList.remove("is-scrolling"); }, 180); }, { passive: true });
-  window.addEventListener("resize", function () { W = window.innerWidth; H = window.innerHeight; if (!inApp()) return; $$("h2.fx", page).forEach(function (h) { h.style.width = ""; }); picture(); hands(); rest(); scrolled(); });
+  var ticking = false, stop = 0; function scrolled() { ticking = false; if (!inApp()) return; var y = window.scrollY, on = y > 8; if (on !== body.classList.contains("scrolled")) body.classList.toggle("scrolled", on); if (lite) return; header.style.setProperty("--sp", clamp(y / Math.max(1, root.scrollHeight - H), 0, 1).toFixed(4)); if (!(world && world.live) && !still()) band.style.setProperty("--sy", Math.min(900, y).toFixed(0)); wake(400); }
+  window.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(scrolled); } if (lite) { clearTimeout(stop); stop = setTimeout(function () { wake(400); }, 180); } }, { passive: true });
+  window.addEventListener("resize", function () { W = window.innerWidth; H = window.innerHeight; if (!inApp()) return; $$("h2.fx", page).forEach(function (h) { h.style.width = ""; }); picture(); hands(); lay(); rest(); scrolled(); });
 
   /* a short welcome, once per tab: the two hands meet over the silk. Any click, key or scroll ends it */
   function welcome() {

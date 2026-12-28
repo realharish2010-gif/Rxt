@@ -43,5 +43,5 @@
     var up = m.Y > P.y + P.r * 2.4, q = up ? m.lampFoot : [P.x, P.y, P.r], at = [(q[0] - m.w / 2) * U, 1 - (q[1] - m.Y) * U, q[2] * U, up ? 2.86 : P.a, .24];
     return { rib: A.concat(B), soft: thin ? .20 : .28, turn: o.turn, floor: k * -.16 + .40, level: 1, lamp: at, pill: up ? [at[0], at[1], 0, 0, .24] : at, open: h[6] && !up ? .9 : 0, shift: m.Y * .55 + o.flow, lit: .22, foot: foot, up: up, idle: top && low };
   }
-  window.RXTHeads = { names: Object.keys(H), has: function (n) { return !!H[n]; }, lines: lines, pill: pill, flow: flow, narrow: narrow, still: function (n, tall, day) { return "/silk/" + (day ? "day/" : "") + "heads/" + (H[n] ? n : "overview") + (tall ? "-tall" : "-wide") + ".webp?9"; } };
+  window.RXTHeads = { side: function (n) { return (H[n] || H.overview)[2] >= 0 ? 1 : -1; }, names: Object.keys(H), has: function (n) { return !!H[n]; }, lines: lines, pill: pill, flow: flow, narrow: narrow, still: function (n, tall, day) { return "/silk/" + (day ? "day/" : "") + "heads/" + (H[n] ? n : "overview") + (tall ? "-tall" : "-wide") + ".webp?9"; } };
 })();

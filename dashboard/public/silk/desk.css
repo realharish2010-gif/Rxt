@@ -333,6 +333,13 @@ body.app input[type="file"]::file-selector-button { padding: 10px 20px 9px; bord
 .choice > span { padding: 20px 24px 18px; } .choice > span::before { inset: 1px; border-radius: 21px; -webkit-mask: none; mask: none; } .choice > span::after { inset: 0; border: 24px solid transparent; border-image: var(--pane) 48 fill / 24px stretch; } .choice > input:checked + span::after { border-image-source: url(/silk/pane-rim.webp?1); }
 /* night and day: the same tube of glass */
 .desk-mode { width: 74px; height: 42px; border-radius: 99px; } .desk-mode::before { border: solid transparent; border-width: 0 21px; border-image: var(--pl) 0 75 fill / 0 21px stretch; } .desk-mode i { left: 9px; top: 9px; } html[data-desk="light"] .desk-mode i { transform: translateX(32px); }
+.rc-sub { white-space: nowrap; } .rc-sub b { margin-left: 16px; padding-left: 15px; font: inherit; color: var(--leaf); background: radial-gradient(circle at 4px 55%, var(--leaf) 0 3px, transparent 3.6px); }
 /* small round tools: close, back and forward, play */
 .modal-close, .nav-arrow { color: var(--text); } .modal-close::before, .nav-arrow::before { background: var(--orb) 50% / 100% 100% no-repeat; }
 @media (max-width: 860px) { .seg button { padding-inline: 16px; font-size: 20px; } #xpost { gap: 9px; } #xpost button { height: 50px; padding: .06em 20px 0 52px; font-size: 21px; } #xpost button::before { left: 9px; } .choice > span { padding: 16px 20px 14px; } }
+
+/* ================================================================ 17. the phone: the silk lies in the page as recorded loops (reel.js, desk.js), and nothing is worked out while you scroll */
+.w-strip { position: absolute; z-index: 0; left: 0; right: 0; top: 0; overflow: clip; pointer-events: none; } html:not(.strip-on) :is(.w-strip, .w-band .cap) { display: none; } html.strip-on body.app { --band: 143.6vw; } html.strip-on body.app::before { background: var(--bg); } html.strip-on .w-band .w-pic { display: none; } html.strip-on body.app .app-foot::before { opacity: 1; }
+.w-band .cap { z-index: 1; width: 100%; transition: transform .9s var(--spring); } .w-band .cap-hit { left: 24%; top: 38%; width: 52%; height: 24%; } .w-band .cap > :is(img, canvas) { transform-origin: 50% 50%; }
+html.lite body.app .ph-hand { transform: translate3d(0, -50%, 0); }
+@supports (animation-timeline: scroll()) { html.lite body.app .header::after { width: 100%; transform-origin: 0 50%; animation: run-x linear both; animation-timeline: scroll(root); } @keyframes run-x { from { transform: scaleX(0); } to { transform: scaleX(1); } } }
