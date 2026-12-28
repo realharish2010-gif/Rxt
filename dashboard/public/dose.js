@@ -83,7 +83,7 @@
     var still = function () { return calm.matches; };
 
     cap.locked = !!o.locked;
-    cap.word = "RXT " + o.saved;
+    cap.word = o.saved === null ? "" : "RXT " + o.saved;
     cap.at = place(now.value);
     box.classList.add("live");
     box.classList.toggle("locked", !!o.locked);

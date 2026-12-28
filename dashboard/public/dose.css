@@ -35,8 +35,9 @@ body.app .dose h2 { display: grid; gap: 12px; margin: 0; font: 800 24px/0.95 var
 .dose-stop b { font: 750 14px/1.2 var(--sans); color: inherit; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .dose-stop small { font-size: 13px; font-variant-numeric: tabular-nums; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .dose-stop[aria-current] { color: var(--on); }
-.dose-stop:disabled { cursor: default; opacity: 0.72; }
-.dose-stop:disabled i { background: repeating-linear-gradient(90deg, color-mix(in srgb, var(--on) 34%, transparent) 0 4px, transparent 4px 8px); }
+.dose-stop:disabled { cursor: default; }
+.dose-stop.far { opacity: 0.72; }
+.dose-stop.far i { background: repeating-linear-gradient(90deg, color-mix(in srgb, var(--on) 34%, transparent) 0 4px, transparent 4px 8px); }
 @media (hover: hover) { .dose-stop:not(:disabled):hover { color: var(--on); } .dose-stop:not(:disabled):hover i { scale: 1 1.75; } }
 .dose-stop:active:not(:disabled) i { scale: 0.97 1; }
 .dose :is(.dose-stop, .dose-sound, .btn, .dose-post):focus-visible { outline: 2px solid var(--on); outline-offset: 4px; border-radius: 4px; }
@@ -114,6 +115,8 @@ body.app .dose-set.on .dose-post {
 .dose-used::before { content: ""; position: absolute; left: 50%; bottom: 100%; margin: 0 0 -1px -4px; border: solid transparent; border-width: 0 4px 6px; border-bottom-color: currentColor; }
 .dose:not(.live) .dose-used { display: none; }
 .dose-foot { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 12px 24px; min-height: 44px; margin-top: 14px; }
+.dose.locked .dose-foot { min-height: 0; margin: 0; }
+.dose.unread .dose-num { opacity: 0.4; }
 .dose-foot p { margin: 0; font-size: 14px; color: var(--soft); }
 .dose-foot .row { flex-wrap: nowrap; gap: 10px; margin-left: auto; }
 .dose-foot .row[hidden] { display: none; }
@@ -139,6 +142,7 @@ body.app .dose .btn-ghost:hover { border-color: var(--on); }
   .dose-stop b { font-size: 13px; } .dose-stop small { font-size: 12px; }
   .dose-say { padding: 24px 0 14px; }
   .dose-sum output { flex-direction: column; align-items: flex-start; gap: 12px; font-size: 15px; }
+  .dose-sum output > b, .dose-num { font-size: min(108px, 27vw); }
   .dose-line { margin-top: 18px; font-size: 32px; min-height: 1.96em; align-content: end; }
   body.app .dose #budget-note { font-size: 14px; min-height: 4.5em; }
   .dose-posts { position: absolute; right: calc(var(--gutter) + 5px); top: 152px; width: 146px; height: 136px; min-height: 0; }
@@ -152,6 +156,7 @@ body.app .dose .btn-ghost:hover { border-color: var(--on); }
   .dose-sound span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .dose-sound { width: 40px; justify-content: center; margin-right: -8px; }
 }
+@media (max-width: 380px) { .dose-post:nth-child(1) { --x: -34px; } .dose-post:nth-child(3) { --x: 34px; } .dose-posts { width: 124px; } }
 
 @media (prefers-reduced-motion: reduce) {
   .dose, .dose *, .dose *::before { transition: none !important; animation: none !important; }

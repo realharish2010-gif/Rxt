@@ -1069,10 +1069,10 @@
     const state = budgetState(b, b.usd), first = o.reelModel, off = !isAdmin() || b.unknown;
     const past = (o.published || []).slice().reverse(), reels = past.filter((p) => p.format === "reel"), stills = past.filter((p) => p.format !== "reel");
     const sets = { spent: [stills[0], reels.find((p) => p.spare) || reels[0], stills[1]], tight: reels.slice(0, 3), room: reels.length > 5 ? reels.slice(3, 6) : reels.slice(0, 3) };
-    return `<section class="dose" id="budget" data-state="${state}" aria-labelledby="dose-title">
+    return `<section class="dose ${b.unknown ? "unread" : ""}" id="budget" data-state="${state}" aria-labelledby="dose-title">
       <div class="dose-world" aria-hidden="true"><span class="dose-dial"></span></div>
       <div class="dose-head"><h2 id="dose-title">Weekly Claude budget</h2>
-        ${state ? `<div class="dose-stops" role="group" aria-label="What the budget pays for">${budgetStops(b, first).map((s) => `<button type="button" class="dose-stop" ${s.from === undefined ? "disabled" : `data-from="${s.from}" data-to="${s.to}"`} ${s.id === state ? 'aria-current="true"' : ""}><i aria-hidden="true"></i><b>${s.name}</b><small>${s.text}</small></button>`).join("")}</div>` : ""}</div>
+        ${state ? `<div class="dose-stops" role="group" aria-label="What the budget pays for">${budgetStops(b, first).map((s) => `<button type="button" class="dose-stop ${s.from === undefined ? "far" : ""}" ${s.from === undefined ? "disabled" : `data-from="${s.from}" data-to="${s.to}"`} ${s.id === state ? 'aria-current="true"' : ""}><i aria-hidden="true"></i><b>${s.name}</b><small>${s.text}</small></button>`).join("")}</div>` : ""}</div>
       <div class="dose-say">
         <p class="dose-sum"><output for="budget-range"><b>$${b.usd}</b> a week</output></p>
         <p class="dose-line"><span>${budgetLine(b, state, first)}</span></p>
@@ -1088,7 +1088,7 @@
 
   function wireBudget(b, first, v) {
     const range = $("#budget-range"), ask = $("#budget-ask"), box = $("#budget"), out = $("#budget output b"), save = $("#budget-save");
-    const dose = window.rxtDose ? window.rxtDose(box, { saved: b.usd, locked: range.disabled, intro: page.classList.contains("enter") }) : null;
+    const dose = window.rxtDose ? window.rxtDose(box, { saved: b.unknown ? null : b.usd, locked: range.disabled, intro: page.classList.contains("enter") }) : null;
     const draw = () => {
       const usd = Number(range.value), changed = usd !== b.usd, state = budgetState(b, usd), line = budgetLine(b, state, first);
       out.textContent = `$${usd}`;
