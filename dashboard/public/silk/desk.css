@@ -349,3 +349,10 @@ html.lite body.app .ph-hand { transform: translate3d(0, -50%, 0); }
   .ov-pair .fn-grid .fn::after { width: min(92%, 62px); height: 38px; --sc: 5px; } .ov-pair .fn-names span { font-size: 26px; }
 }
 @media (max-width: 700px) { .ph-hello { font-size: 32px; margin-bottom: 4px; } body.app .page-head > .row { gap: 8px; } html.strip-on body.app[data-route="styles"] { --band: 162vw; } body.app[data-route="styles"] .page-head > .row { flex-direction: column; align-items: flex-start; } body.app .page-head > .row .btn { --h: 46px; } }
+/* Overview: the draft gets a poster and a headline, the budget's words stand together */
+body.app #page > .dose { grid-template-rows: repeat(6, auto) 1fr; } .dose-foot { align-self: start; } .ov-pair { align-items: stretch !important; }
+.ov-pair :is(.fn-names, .fn-day) > span:last-child { height: 50px; }
+@media (min-width: 861px) {
+  .dose-line { font-size: clamp(40px, 4.5vw, 84px); } body.app #draft-thumb { width: clamp(170px, 15vw, 250px) !important; } #draft > .row { gap: 38px !important; align-items: center !important; }
+  #draft .stack > div:first-child > b { display: block; max-width: 24em; margin-bottom: 10px; font: 400 clamp(28px, 3vw, 54px)/1.02 var(--flex); font-variation-settings: "wdth" 66; letter-spacing: .008em; text-transform: uppercase; text-wrap: balance; } #draft .stack { gap: 20px !important; }
+}
