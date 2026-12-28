@@ -30,7 +30,7 @@ var ZZ_ROOTS = []; (function () { var a = Element.prototype.attachShadow; Elemen
     var raf0 = W.requestAnimationFrame.bind(W); W.__busy = 0; W.__n = 0; W.__f = 0;          // how long the page's own frame work takes
     W.requestAnimationFrame = function (cb) { return raf0(function (t) { var a = performance.now(); if (t !== W.__f) { W.__f = t; W.__n++; } cb(t); W.__busy += performance.now() - a; }); };
     var mm = W.matchMedia.bind(W), fake = function (v) { return { matches: v, addEventListener: function () {}, addListener: function () {} }; };
-    W.matchMedia = function (s) { return q.calm && /reduced-motion: reduce/.test(s) ? fake(true) : q.touch && /hover: hover/.test(s) ? fake(false) : mm(s); };
+    W.matchMedia = function (s) { return q.calm && /reduced-motion: reduce/.test(s) ? fake(true) : q.touch && /hover: hover|pointer: fine/.test(s) ? fake(false) : q.touch && /pointer: coarse/.test(s) ? fake(true) : mm(s); };
     ["warn", "error"].forEach(function (m) { var o = W.console[m]; W.console[m] = function () { log("!" + m + " " + [].map.call(arguments, function (a) { return (a && a.message) || a; }).join(" ")); o.apply(W.console, arguments); }; });
     W.addEventListener("error", function (e) { log("!err " + (e.message || "") + " " + String(e.filename || (e.target && (e.target.src || e.target.href)) || "").split("/").pop() + ":" + (e.lineno || "")); }, true);
     W.addEventListener("unhandledrejection", function (e) { log("!promise " + ((e.reason && e.reason.message) || e.reason)); });
@@ -89,6 +89,7 @@ var ZZ_ROOTS = []; (function () { var a = Element.prototype.attachShadow; Elemen
       to: function (sel, off) { var b = $(sel).getBoundingClientRect(); W.scrollTo(0, W.scrollY + b.top - (+off || 0)); },
       glide: function (sel, off, ms) { var b = $(sel).getBoundingClientRect(); return roll(b.top - (+off || 0), +ms || 900); },
       roll: async function (far, ms, n) { log((n || "scroll") + " " + JSON.stringify(await roll(+far, +ms || 1500))); },
+      ride: async function (ms, n) { var end = D.documentElement.scrollHeight - W.innerHeight; W.scrollTo(0, 0); await wait(900); W.__busy = 0; W.__n = 0; var y0 = 0, r = await frames(+ms || 9000, function (u) { W.scrollTo(0, end * u); }); log((n || "whole page") + " " + JSON.stringify(r) + " script " + (W.__busy / Math.max(1, W.__n)).toFixed(2) + " ms a frame"); },
       fps: async function (n, ms) { W.__busy = 0; W.__n = 0; var r = await frames(+ms || 1500); log(n + " " + JSON.stringify(r) + " script " + (W.__busy / Math.max(1, W.__n)).toFixed(1) + " ms a frame"); },
       click: function (sel) { if ($(sel)) $(sel).click(); else log("no " + sel); },
       hover: function (sel, fx, fy) { return hover(sel, fx === undefined ? 0.5 : +fx, fy === undefined ? 0.5 : +fy); },

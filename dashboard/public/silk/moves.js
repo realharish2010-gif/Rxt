@@ -1,7 +1,6 @@
-/* moves.js: how the landing page moves. The ground (silk, lines, pill) is in world.js and path.js, the things you play with are in
+/* moves.js: how the landing page moves. The ground (silk and lines) is in world.js and path.js, the things you play with are in
    land.js; this file makes the words and the small objects belong to them. Every section has its own way of moving:
      opening        the two written lines pull apart as the silk carries the title away; the pill's coins get loose
-     all lettering  swells where the pill passes, as it does under your finger
      the formula    MEASURED. is cut letter by letter by a burin that throws sparks
      the routine    the heading is geared to the dial and ticks into place
      house rules    letters are stamped, the certificate comes off the press
@@ -16,16 +15,11 @@
   function once(el, f, at) { new IntersectionObserver(function (es, o) { if (es[0].isIntersecting) { o.disconnect(); f(); } }, { threshold: at || .35 }).observe(el); }
   root.classList.add("moves");
 
+  /* endless movement runs only in the section you are in */
+  part(function () { [$("#open"), $(".say", top), $("#desk")].forEach(function (e) { if (e) new IntersectionObserver(function (es) { e.classList.toggle("is-here", es[0].isIntersecting); }).observe(e); }); });
+
   /* ---- the opening lets go: its two written lines slide off opposite ways along the silk */
   part(function () { var box = $("#open"), was = -1; jobs.push(function () { var p = Math.round(clamp(G.Y / G.H, 0, 1.1) * 400) / 400; if (p === was) return; was = p; box.style.setProperty("--off", p); }); });
-
-  /* ---- lettering feels the pill go by */
-  part(function () {
-    var hs = $$(".fx", top); jobs.push(function () {
-      var p = G.ground.pill; if (!p || G.mouse.on && F.fine && performance.now() - G.mouse.t < 900) return;
-      hs.forEach(function (h) { if (!h._fx || h._fx.lock) return; var b = seen(h); if (!b) return; h._fx.forEach(function (l) { var r = l.el.getBoundingClientRect(), dy = Math.abs(p.y - r.top - r.height / 2) / (r.height + p.r * 1.4), k = clamp(1.25 - dy, 0, 1); if (k > .02 && p.r > 6) { l.go((p.x - r.left) / r.width, 74 * k); l.by = 1; } else if (l.by) { l.by = 0; l.go(l.to, 0); } }); });
-    });
-  });
 
   /* ---- MEASURED. is cut by hand: hollow letters fill with engraved line behind a burin */
   part(function () {
@@ -57,7 +51,7 @@
 
   /* ---- paragraphs are woven: one word over, one word under */
   part(function () {
-    $$("p.note[data-reveal]", top).forEach(function (p) { var ws = p.textContent.trim().split(/\s+/); p.textContent = ""; p.classList.add("woven"); ws.forEach(function (w, i) { var s = doc.createElement("span"); s.textContent = w; s.style.setProperty("--n", i); s.className = i % 2 ? "un" : "ov"; p.appendChild(s); p.appendChild(doc.createTextNode(" ")); }); });
+    $$("p.note[data-reveal]", top).forEach(function (p) { var ws = p.textContent.trim().split(/\s+/), few = G.coarse ? 4 : 1; if (few > 1) ws = ws.reduce(function (a, w, i) { if (i % few) a[a.length - 1] += " " + w; else a.push(w); return a; }, []); p.textContent = ""; p.classList.add("woven"); ws.forEach(function (w, i) { var s = doc.createElement("span"); s.textContent = w; s.style.setProperty("--n", i * few); s.className = i % 2 ? "un" : "ov"; p.appendChild(s); p.appendChild(doc.createTextNode(" ")); }); });
   });
 
   /* ---- five coins from inside the pill. They keep to the edges of the page, turn with your scrolling, get out of the way of your
@@ -77,7 +71,7 @@
         if (near > 0) { var go = smooth(clamp(near * 1.5 - i * .1, 0, 1)), cx = b.left + b.width / 2, cy = b.top + b.height / 2, w = go * 5 + i; x = lerp(x, cx + Math.cos(w) * (1 - go) * 240, go); y = lerp(y, cy + Math.sin(w) * (1 - go) * 160, go); size = lerp(size, b.width * .30, go); c.gone = go > .97; } else c.gone = false;
         if (G.mouse.on && F.fine) { var dx = c.x[0] - G.mouse.x, dy = c.y[0] - G.mouse.y, d = Math.hypot(dx, dy) || 1; if (d < 150) { x += dx / d * (150 - d) * 1.3; y += dy / d * (150 - d) * 1.3; c.va += (150 - d) * .16 * dt * 60 * .1; } }
         ease(c.x, x, 15 - i, dt); ease(c.y, y, 15 - i, dt); ease(c.s, c.out && !c.gone ? 1 : 0, 40, dt); c.va *= Math.exp(-1.4 * dt); c.a += (3.2 + c.va + Math.abs(G.V) * .02) * dt * (i % 2 ? -1 : 1);
-        var n = ((Math.floor(c.a) % 30) + 30) % 30; if (n !== c.f) { c.f = n; c.pic.style.transform = "translate3d(" + (-n * 100 / 30).toFixed(3) + "%,0,0)"; }
+        var n = ((Math.floor(c.a) % 30) + 30) % 30; if (n !== c.f) { c.f = n; c.pic.style.backgroundPosition = (n / 29 * 100).toFixed(3) + "% 0"; }
         c.el.style.transform = "translate3d(" + (c.x[0] - 48).toFixed(1) + "px," + (c.y[0] - 48).toFixed(1) + "px,0) rotate(" + (Math.sin(T * .4 + i) * 14).toFixed(1) + "deg) scale(" + (c.s[0] * size / 96).toFixed(3) + ")";
       });
       var h = near > .93 ? 1 : 0; if (h !== home) { home = h; if (h && G.ground.coinIn) G.ground.coinIn(); }

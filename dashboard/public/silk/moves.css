@@ -2,13 +2,14 @@
    who ask for less motion, everything simply stands where it belongs. */
 @media (prefers-reduced-motion: no-preference) {
   /* the opening: two written lines part along the silk, the rest sinks at its own pace */
+  html.moves .open.is-here :is(.o-pre, .o-post, .o-foot) { will-change: transform; }
   html.moves .o-pre { translate: calc(var(--off, 0) * -34vw) calc(var(--off, 0) * 11vh); rotate: calc(var(--off, 0) * -5deg); } html.moves .o-post { translate: calc(var(--off, 0) * 42vw) calc(var(--off, 0) * -7vh); rotate: calc(var(--off, 0) * 4deg); } html.moves .o-foot { translate: 0 calc(var(--off, 0) * 16vh); opacity: calc(1.25 - var(--off, 0) * 1.7); } @media (min-width: 861px) { html.moves .o-foot .rx { opacity: calc(1.15 - var(--off, 0) * 5); } }
 
   /* the formula: hollow letters are cut one by one; the last word is a window onto running silk */
   html.moves .say .ln-2 .uncut { color: var(--bg); transition: color .5s; } html.moves .say .ln-2 .cutting { color: transparent; transition: color .42s linear; }
   .burin { position: absolute; z-index: 3; left: 0; top: 0; width: 0; height: 0; opacity: 0; transition: opacity .3s; pointer-events: none; } .burin.on { opacity: 1; } .burin::before { content: ""; position: absolute; width: 170px; height: 170px; margin: -85px; background: radial-gradient(closest-side, #fff7d8, rgba(255, 214, 110, .75) 9%, rgba(243, 190, 60, .22) 34%, transparent); } .burin::after { content: ""; position: absolute; left: 0; top: -92px; width: 2px; height: 92px; background: linear-gradient(transparent, #fff0b8); transform: rotate(32deg); transform-origin: 50% 100%; }
   .burin-chip { position: absolute; width: 16px; height: 1.6px; margin: -1px 0 0; background: linear-gradient(90deg, #fff6cf, #f3cd5a); transform: rotate(var(--a)) translateX(8px); transform-origin: 0 50%; opacity: 0; } .burin.on .burin-chip { animation: chip .46s linear infinite; animation-delay: calc(var(--n) * -.051s); } @keyframes chip { 0% { transform: rotate(var(--a)) translateX(4px) scaleX(1); opacity: 1; } 100% { transform: rotate(var(--a)) translateX(78px) scaleX(.2); opacity: 0; } }
-  html.moves .say .ln-3 .w.silk { background-size: 230% auto, auto; animation: run-silk 22s ease-in-out infinite alternate; } @keyframes run-silk { from { background-position: 0 30%, 0 0; } to { background-position: 100% 64%, 0 0; } }
+  html.moves .say .ln-3 .w.silk { background-size: 230% auto, auto; animation: run-silk 22s steps(330) infinite alternate paused; } html.moves .say.is-here .ln-3 .w.silk { animation-play-state: running; } @keyframes run-silk { from { background-position: 0 30%, 0 0; } to { background-position: 100% 64%, 0 0; } }
 
   /* the routine: letters click round into place like teeth on a wheel */
   html.moves .gear { display: inline-block; white-space: pre; transform-origin: 0 108%; transform: rotate(-96deg); opacity: 0; } html.moves .is-geared .gear { transform: none; opacity: 1; transition: transform .74s steps(5, jump-end), opacity .1s; transition-delay: calc(var(--n) * 52ms); }
@@ -17,7 +18,7 @@
   html.moves .stamp { display: inline-block; white-space: pre; opacity: 0; scale: 1.7; } html.moves .is-stamped .stamp { opacity: 1; scale: 1; transition: scale .26s cubic-bezier(.5, 0, .9, .4), opacity .12s; transition-delay: calc(var(--n) * 62ms); }
   .press-ready #desk .rx-paper { clip-path: inset(0 0 100% 0); } .press-ready #desk.is-printed .rx-paper { clip-path: inset(-20% -20% -20% -20%); transition: clip-path 2.1s cubic-bezier(.45, .05, .3, 1); } .press-ready #desk .loupe { opacity: 0; } .press-ready #desk.is-printed .loupe { opacity: 1; transition: opacity .5s 1.5s; } .loupe-view .rx-paper { clip-path: none !important; }
   .roller { position: absolute; z-index: 2; left: 2%; right: 2%; top: 0; height: 34px; opacity: 0; pointer-events: none; rotate: -3deg; background: linear-gradient(#0000, #fff6cf 40%, #f3cd5a 52%, #1fb273 60%, #0000); filter: blur(1px) drop-shadow(0 0 24px rgba(255, 220, 130, .9)); } .is-printed .roller { animation: roll 2.1s cubic-bezier(.45, .05, .3, 1) both; } @keyframes roll { 0% { top: 0; opacity: 0; } 8%, 86% { opacity: 1; } 100% { top: 100%; opacity: 0; } }
-  .micro span { display: inline-block; animation: crawl 90s linear infinite; } .micro ~ .micro span { animation-direction: reverse; } @keyframes crawl { to { transform: translateX(-33.33%); } }
+  .micro span { display: inline-block; animation: crawl 90s steps(1000) infinite paused; } .is-here .micro span { animation-play-state: running; } .micro ~ .micro span { animation-direction: reverse; } @keyframes crawl { to { transform: translateX(-33.33%); } }
 
   /* the handover: the two lines come in with the two hands */
   html.moves .hand-stage h2 .hand { translate: calc((1 - var(--t, 1)) * -26vw) 0; } html.moves .hand-stage h2 .fx { translate: calc((1 - var(--t, 1)) * 34vw) 0; }
@@ -31,4 +32,4 @@
 }
 /* loose coins and a loose thread: over the silk, under the words */
 .motes, .stray { position: fixed; z-index: 0; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; overflow: hidden; } .motes { overflow: clip; } body:not(.landing) :is(.motes, .stray) { display: none; }
-.mote { position: absolute; left: 0; top: 0; width: 96px; height: 96px; overflow: hidden; will-change: transform; } .mote i { position: absolute; left: 0; top: 0; width: 3000%; height: 100%; background: url(/silk/coins.webp?10) 0 0 / 100% 100% no-repeat; will-change: transform; } .mote::before { content: ""; position: absolute; inset: 16% 4% -6%; border-radius: 50%; background: radial-gradient(closest-side, rgba(0, 10, 5, .55), transparent); }
+.mote { position: absolute; left: 0; top: 0; width: 96px; height: 96px; overflow: hidden; will-change: transform; } .mote i { position: absolute; inset: 0; background: url(/silk/coins.webp?10) 0 0 / 3000% 100% no-repeat; } .mote::before { content: ""; position: absolute; inset: 16% 4% -6%; border-radius: 50%; background: radial-gradient(closest-side, rgba(0, 10, 5, .55), transparent); }

@@ -13,13 +13,16 @@
   var F = window.rxtFeel, $ = F.$, $$ = F.$$, still = F.still, fine = F.fine, clamp = F.clamp, lerp = F.lerp, smooth = F.smooth, ease = F.ease, drag = F.drag, board = F.board, tick = F.tick, pluck = F.pluck, buzz = F.buzz;
   var W = 0, H = 0, Y = 0, V = 0, jobs = [], sizes = [], mouse = { x: 0, y: 0, on: false, t: 0 };
   function part(fn) { try { fn(); } catch (e) { if (window.console) console.warn("land:", e); } }
-  function seen(el) { var r = el.getBoundingClientRect(); return r.bottom > -80 && r.top < H + 80 && r.width ? r : null; }
+  /* where a piece is, or nothing if it is not on the screen. The browser keeps the list of what is on the screen, so pieces that
+     are far away cost nothing */
+  var coarse = window.matchMedia("(pointer: coarse)").matches, far = "IntersectionObserver" in window ? new IntersectionObserver(function (es) { es.forEach(function (e) { e.target._here = e.isIntersecting; }); }, { rootMargin: "120px 0px" }) : null;
+  function seen(el) { if (far) { if (el._here === undefined) { el._here = true; far.observe(el); } if (!el._here) return null; } var r = el.getBoundingClientRect(); return r.bottom > -80 && r.top < H + 80 && r.width ? r : null; }
 
-  /* ------------------------------------------------------------ the ground under it all: AUTOPILOT in glass, then one length of silk and one
-     pill that go down the page with you (silk/world.js draws them, silk/path.js says where) */
+  /* ------------------------------------------------------------ the ground under it all: AUTOPILOT and the pill in glass, then one length of
+     silk that goes down the page with you (silk/world.js draws it, silk/path.js says where) */
   var ground = { api: null, tip: null, pill: null };
   part(function () {
-    var box = $("#open"), host = $("#world"), L = window.RXTLetters, notes = $("#capsule"), btn = $(".cap-open", notes), secret = $(".o-weights", box), world = null, path = null, said = 0, docks = { dial: $(".dial-knob"), slide: $("#slide") }; if (!box) return;
+    var box = $("#open"), host = $("#world"), L = window.RXTLetters, notes = $("#capsule"), btn = $(".cap-open", notes), secret = $(".o-weights", box), world = null, path = null, said = 0; if (!box) return;
     function tallish(w, h) { return w < 861 || w / h < .86; }
     function set(w, h) {   // the same sums as the stills, so the picture and the live scene agree
       if (tallish(w, h)) { var g = 18, c = Math.min(w * .44, h * .215), y = 110; return { t: true, g: g, c: c, y0: y, y1: y + c * 2.075, lines: [{ t: "AUTO", x: g, y: y + c, s: c / L.CAP, w: w - 2 * g }, { t: "PILOT", x: g, y: y + c * 2.075, s: c / L.CAP, w: w - 2 * g }] }; }
@@ -27,10 +30,9 @@
     }
     function hero(w, h) { var p = set(w, h), a = w / h, e = 1 - p.y1 / h * 2; return p.t ? { x: .03, y: e + .06, R: Math.min(.15, a * .32), a: .40 } : { x: a * .47, y: e - .28, R: .265, a: .36 }; }
     function live() { return world && world.live; }
-    function dock(n, k) { for (var i in docks) { var v = i === n ? k.toFixed(2) : "0"; if (docks[i] && docks[i]._k !== v) { docks[i]._k = v; docks[i].style.setProperty("--home", v); } } }
     var M = { W: 1, H: 1, end: 1, tip: null, box: {} }, opts = {
       texts: { hero: function (w, h) { return set(w, h).lines; } },
-      flow: function (w, h) { if (!path) return null; var y = window.scrollY, f; M.tip = ground.tip; f = path(y, w, h, V); f.text = y < H * 1.25 ? "hero" : null; f.ty = -y; f.calm = []; M.calm.forEach(function (c) { if (f.calm.length > 8 || c[1] - y > h || c[1] + c[3] < y) return; f.calm.push((c[0] + c[2] * .46 - w / 2) / h * 2, 1 - (c[1] + c[3] / 2 - y) / h * 2, c[2] / h * .8, c[3] / h * .8); }); if (live()) dock(f.dock && f.dock[0], f.dock ? f.dock[1] : 0); ground.f = f; return f; },
+      flow: function (w, h) { if (!path) return null; var y = window.scrollY, f; M.tip = ground.tip; f = path(y, w, h, V); f.text = y < H * 1.25 ? "hero" : null; f.ty = -y; f.calm = []; M.calm.forEach(function (c) { if (f.calm.length > 8 || c[1] - y > h || c[1] + c[3] < y) return; f.calm.push((c[0] + c[2] * .46 - w / 2) / h * 2, 1 - (c[1] + c[3] / 2 - y) / h * 2, c[2] / h * .8, c[3] / h * .8); }); ground.f = f; return f; },
       onopen: function (o) { btn.setAttribute("aria-pressed", String(o)); tick(1.6); pluck(o ? 294 : 196, .5); }
     };
     sizes.push(function () {
@@ -69,7 +71,7 @@
   /* ------------------------------------------------------------ lengths of silk drift a little slower than the page */
   part(function () {
     var ds = $$("[data-drift]", top).map(function (d) { return { el: d, k: +d.dataset.drift, base: d.classList.contains("d-cuff") ? " scaleX(-1)" : "" }; }); if (still()) return;
-    jobs.push(function () { ds.forEach(function (d) { var r = d.el.parentNode.getBoundingClientRect(); if (r.bottom < -300 || r.top > H + 300) return; var v = ((r.top + r.height / 2 - H / 2) * d.k).toFixed(1); if (d.v !== v) { d.v = v; d.el.style.transform = "translate3d(0," + v + "px,0)" + d.base; } }); });
+    jobs.push(function () { if (ground.api && ground.api.live) return; ds.forEach(function (d) { var r = d.el.parentNode.getBoundingClientRect(); if (r.bottom < -300 || r.top > H + 300) return; var v = ((r.top + r.height / 2 - H / 2) * d.k).toFixed(1); if (d.v !== v) { d.v = v; d.el.style.transform = "translate3d(0," + v + "px,0)" + d.base; } }); });
   });
 
   /* ------------------------------------------------------------ reading: words light up as you reach them */
@@ -88,8 +90,8 @@
   /* ------------------------------------------------------------ the formula: five silk cords, each as thick as its weight */
   part(function () {
     var box = $("#strings"), cv = $("canvas", box), rows = $$(".wts > div", box), out = $("#score .score-n"), say = $("#score .score-t"); if (!box) return;
-    var WT = [5, 3, 2, 1, 1], HZ = [98, 147, 196, 294, 392], NAME = ["share", "save", "comment", "reach", "like"], S = WT.map(function (w, i) { return { w: w, y: 0, held: false, x: 0, d: 0, amp: 0, t0: 0, p: .5, glow: 0 }; }), B = null, prev = null, sum = 0, count = [0, 0, 0, 0, 0], shown = [0, 0], dirty = 3, first = false;
-    sizes.push(function () { B = board(cv, 2); S.forEach(function (s, i) { s.y = B.h / 5 * (i + 1) - 14; }); dirty = 3; });
+    var WT = [5, 3, 2, 1, 1], HZ = [98, 147, 196, 294, 392], NAME = ["share", "save", "comment", "reach", "like"], S = WT.map(function (w, i) { return { w: w, y: 0, held: false, x: 0, d: 0, amp: 0, t0: 0, p: .5, glow: 0 }; }), B = null, prev = null, sum = 0, count = [0, 0, 0, 0, 0], shown = [0, 0], dirty = 3, first = false, odd = false;
+    sizes.push(function () { B = board(cv, coarse ? 1.5 : 2); S.forEach(function (s, i) { s.y = B.h / 5 * (i + 1) - 14; }); dirty = 3; });
     function ring(i, x, d, t) {
       var s = S[i]; s.held = false; s.p = clamp(x / B.w, .04, .96); s.amp = clamp(d, -46, 46); s.t0 = t; s.glow = 1; sum += s.w; count[i]++; pluck(HZ[i], Math.abs(d) / 34); buzz(6 + s.w * 2);
       rows[i].classList.add("is-rung"); setTimeout(function () { rows[i].classList.remove("is-rung"); }, 90);
@@ -110,7 +112,7 @@
       var r = seen(box); if (!r || !B) return;
       if (!first && r.top < H * .5) { first = true; if (!still()) { var keep = sum; S.forEach(function (s, i) { setTimeout(function () { s.p = .72; s.amp = 15; s.t0 = performance.now(); s.glow = .7; dirty = 3; }, i * 110); }); sum = keep; } }
       ease(shown, sum, 60, dt); var n = String(Math.round(shown[0])); if (out.textContent !== n) out.textContent = n;
-      var breath = still() ? 0 : clamp(1.3 + Math.abs(V) * .006, 0, 11), busy = breath || S.some(function (s) { return s.held || (s.amp && t - s.t0 < 3600); }); if (!busy && dirty <= 0) return; dirty--;
+      var breath = still() ? 0 : clamp(1.3 + Math.abs(V) * .006, 0, 11), busy = breath || S.some(function (s) { return s.held || (s.amp && t - s.t0 < 3600); }); if (!busy && dirty <= 0) return; dirty--; odd = !odd; if (odd && Math.abs(V) < 60 && !S.some(function (s) { return s.held || s.glow > .05; })) return;
       var g = B.g, w = B.w, lx = mouse.x - r.left; g.clearRect(0, 0, w, B.h);
       S.forEach(function (s, i) {
         var pts = [], T = (t - s.t0) / 1000, live = s.amp && T < 3.6 && !still(), hz = [5.2, 6.4, 7.6, 9.4, 10.8][i];
@@ -193,7 +195,7 @@
     var desk = $("#desk"), paper = $(".rx-paper", desk), loupe = $("#loupe"), glass = $(".loupe-glass", loupe), view = $(".loupe-view", loupe); if (!desk) return;
     $$(".micro span", paper).forEach(function (m) { m.textContent = new Array(4).join(m.textContent); });
     var Z = 2.5, copy = paper.cloneNode(true), P = { x: [0, 0], y: [0, 0], tx: 0, ty: 0 }, D = null, held = false, mine = false, toured = 0, tx = [0, 0], ty = [0, 0], q = 0;
-    copy.removeAttribute("role"); copy.removeAttribute("aria-label"); view.appendChild(copy);
+    copy.removeAttribute("role"); copy.removeAttribute("aria-label"); view.appendChild(copy); var fq = 0, foils = $$(".foil", desk);
     sizes.push(function () { D = { w: desk.offsetWidth, h: desk.offsetHeight, l: paper.offsetLeft, t: paper.offsetTop, pw: paper.offsetWidth, ph: paper.offsetHeight, r: glass.offsetWidth / 2 }; view.style.width = D.w + "px"; view.style.height = D.h + "px"; copy.style.left = D.l + "px"; copy.style.top = D.t + "px"; copy.style.width = D.pw + "px"; if (!mine) { P.tx = D.l + D.pw * .95; P.ty = D.t + D.ph * .13; P.x[0] = P.tx + 90; P.y[0] = P.ty; } });
     drag(glass, { start: function (s) { held = mine = true; desk.classList.add("is-held"); buzz(6); }, move: function (s) { P.tx += s.dx; P.ty += s.dy; }, end: function () { held = false; desk.classList.remove("is-held"); P.tx = clamp(P.tx, 0, D.w); P.ty = clamp(P.ty, 0, D.h); } });
     paper.addEventListener("click", function (e) { var r = desk.getBoundingClientRect(); mine = true; P.tx = e.clientX - r.left; P.ty = e.clientY - r.top; buzz(5); });
@@ -204,7 +206,7 @@
       loupe.style.transform = "translate3d(" + P.x[0].toFixed(1) + "px," + P.y[0].toFixed(1) + "px,0)";
       view.style.transform = "translate3d(" + (D.r - Z * P.x[0]).toFixed(1) + "px," + (D.r - Z * P.y[0]).toFixed(1) + "px,0) scale(" + Z + ")";
       var ax = 0, ay = 0; if (mouse.on && !still()) { ax = clamp((mouse.x - r.left) / r.width - .5, -.7, .7) * 13; ay = clamp((mouse.y - r.top) / r.height - .5, -.7, .7) * -10; } else if (!still()) { ax = Math.sin(t * .0006) * 4; ay = clamp((r.top + r.height / 2 - H / 2) / H, -1, 1) * 9; }
-      ease(tx, ax, 22, dt); ease(ty, ay, 22, dt); var key = Math.round(tx[0] * 20) * 1000 + Math.round(ty[0] * 20); if (key !== q) { q = key; paper.style.setProperty("--tx", tx[0].toFixed(2)); paper.style.setProperty("--ty", ty[0].toFixed(2)); copy.style.setProperty("--tx", tx[0].toFixed(2)); copy.style.setProperty("--ty", ty[0].toFixed(2)); }
+      ease(tx, ax, 22, dt); ease(ty, ay, 22, dt); var key = Math.round(tx[0] * 20) * 1000 + Math.round(ty[0] * 20), few = coarse ? 3 : 12; if (key !== q) { q = key; paper.style.transform = copy.style.transform = "rotate(-3deg) rotateX(" + ty[0].toFixed(2) + "deg) rotateY(" + tx[0].toFixed(2) + "deg)"; } key = Math.round(tx[0] * few) * 1000 + Math.round(ty[0] * few); if (key !== fq) { fq = key; foils.forEach(function (f) { f.style.setProperty("--tx", tx[0].toFixed(2)); f.style.setProperty("--ty", ty[0].toFixed(2)); }); }
     });
   });
 
@@ -213,7 +215,7 @@
     var sec = $("#handover"), stage = $(".hand-stage", sec), hands = $(".hands", sec), pair = $$(".hand-side", sec), cv = $("#thread"), rc = $("#rosette"); if (!sec) return;
     var B = null, C = null, t_ = -1, met = false, pull = { x: [0, 0], y: [0, 0], on: false, let: 0, ax: 0, ay: 0 }, wind = [0, 0], turn = 0, was = "", hot = 0, drawn = false;
     new IntersectionObserver(function (e, o) { if (e[0].isIntersecting) { sec.classList.add("is-near"); o.disconnect(); } }, { rootMargin: "120% 0px" }).observe(sec);
-    sizes.push(function () { B = board(cv, 1.5); C = board(rc, W < 861 ? 1.5 : 1.25); was = ""; });
+    sizes.push(function () { B = board(cv, coarse ? 1.25 : 1.5); C = board(rc, 1.25); was = ""; });
     function tips() { var r = pair[0].getBoundingClientRect(), q = pair[1].getBoundingClientRect(), s = cv.getBoundingClientRect(); return { ax: r.right - r.width * .021 - s.left, ay: r.top + r.height * .735 - s.top, bx: q.left + q.width * .021 - s.left, by: q.top + q.height * .335 - s.top }; }
     drag(stage, { start: function (s, e) { if (e.target.closest("a,button")) return false; s.mode = null; }, move: function (s) { if (!s.mode) { var p = tips(), r = cv.getBoundingClientRect(); s.mode = Math.hypot(s.x0 - r.left - (p.ax + p.bx) / 2, s.y0 - r.top - (p.ay + p.by) / 2) < 210 ? "thread" : "wind"; } if (s.mode === "wind") { wind[1] += 0; turn += s.dx * .0042; s.w = s.vx * .0042; if (Math.floor(turn * 9) !== s.n) { s.n = Math.floor(turn * 9); tick(.5); buzz(2); } } }, end: function (s) { if (s.mode === "wind") wind[1] = clamp(s.w || 0, -7, 7); } });
     jobs.push(function (t, dt) {
@@ -237,11 +239,11 @@
         g.globalCompositeOperation = "source-over";
       } else if (a <= .001 && drawn) { drawn = false; g.clearRect(0, 0, B.w, B.h); }
       /* the rosette */
-      turn += wind[1] * dt; wind[1] *= Math.exp(-1.5 * dt); var key2 = (p * 260 | 0) + "|" + turn.toFixed(3); if (key2 === was) return; was = key2;
+      turn += wind[1] * dt; wind[1] *= Math.exp(-1.5 * dt); var key2 = (p * (coarse ? 90 : 260) | 0) + "|" + turn.toFixed(coarse ? 2 : 3); if (key2 === was) return; was = key2;
       var c = C.g, cw = C.w, hw = cw / 2, grow = smooth(p / .8), lines = W < 861 ? 26 : 40; c.clearRect(0, 0, cw, cw); c.lineWidth = .8;
       for (var n = 0; n < lines; n++) {
         var f = n / (lines - 1), fold = 12, amp = (.05 + .11 * Math.sin(f * Math.PI)) * grow, rad = (.2 + .72 * f) * (.72 + .28 * grow), ph = turn * (1 + f * 5) * .5 + p * 1.3 + f * Math.PI * (2 + 1.5 * Math.sin(turn * .6)); c.beginPath();
-        for (var s = 0; s <= 240; s++) { var th = s / 240 * Math.PI * 2, rr = hw * clamp(rad + amp * Math.cos(fold * th + ph) * (n % 2 ? 1 : -1), 0, .995), x = hw + rr * Math.cos(th + turn * .12), y = hw + rr * Math.sin(th + turn * .12); s ? c.lineTo(x, y) : c.moveTo(x, y); }
+        for (var s = 0, all = coarse ? 144 : 240; s <= all; s++) { var th = s / all * Math.PI * 2, rr = hw * clamp(rad + amp * Math.cos(fold * th + ph) * (n % 2 ? 1 : -1), 0, .995), x = hw + rr * Math.cos(th + turn * .12), y = hw + rr * Math.sin(th + turn * .12); s ? c.lineTo(x, y) : c.moveTo(x, y); }
         c.strokeStyle = (n % 5 === 2 ? "rgba(243,205,90," : "rgba(95,224,164,") + (.09 + .24 * grow * (1 - Math.abs(f - .55))).toFixed(3) + ")"; c.stroke();
       }
     });
@@ -316,7 +318,7 @@
   });
 
   /* what moves.js needs from here */
-  window.rxtLand = { F: F, jobs: jobs, sizes: sizes, mouse: mouse, ground: ground, seen: seen, part: part, get W() { return W; }, get H() { return H; }, get Y() { return Y; }, get V() { return V; } };
+  window.rxtLand = { F: F, coarse: coarse, jobs: jobs, sizes: sizes, mouse: mouse, ground: ground, seen: seen, part: part, get W() { return W; }, get H() { return H; }, get Y() { return Y; }, get V() { return V; } };
 
   /* ------------------------------------------------------------ the loop */
   function measure() { if (!body.classList.contains("landing")) return; W = window.innerWidth; H = window.innerHeight; Y = window.scrollY; sizes.forEach(function (f) { try { f(); } catch (e) {} }); }
@@ -328,6 +330,7 @@
   var before = 0, wasOn = false;
   function frame(t) {
     requestAnimationFrame(frame);
+    if (t - before < 10) return;   // a screen that shows 120 pictures a second gets 60 good ones
     var on = body.classList.contains("landing") && !doc.hidden; if (!on) { wasOn = false; return; } if (!wasOn) { wasOn = true; before = t; measure(); }
     var dt = clamp((t - before) / 1000, .001, .05); before = t; var y = window.scrollY; V = lerp(V, (y - Y) / dt, .25); Y = y;
     for (var i = 0; i < jobs.length; i++) { try { jobs[i](performance.now(), dt); } catch (e) { if (!jobs[i].bad) { jobs[i].bad = 1; if (window.console) console.warn("land:", e); } } }
