@@ -7,7 +7,7 @@
    voyage.js moves things; without it, or with less motion, every section still shows its scene and all its words. */
 
 /* ================================================================ 1. shared pieces */
-body.landing { --gild: #f0bd45; overflow-x: clip; }
+body.landing { --edge: clamp(70px, 11vw, 190px); --gild: #f0bd45; overflow-x: clip; }
 body.landing .page { z-index: auto; }
 main.hero { display: block; position: relative; }
 .chapter { position: relative; z-index: 3; }
@@ -31,8 +31,8 @@ body.landing.scrolled .logo-tag { color: #3c4a40; border-color: rgba(12, 60, 42,
 
 /* where two sections meet: three sheets of cut paper with a gold rim, sliding a little against each other.
    voyage.js draws them from the section's own colours (data-edge). */
-.edge { position: absolute; left: 0; right: 0; bottom: calc(100% - 2px); height: clamp(70px, 11vw, 190px); pointer-events: none; z-index: 2; overflow: hidden; }
-.edge svg { position: absolute; left: -6%; bottom: -1px; width: 112%; height: 100%; overflow: visible; will-change: transform; }
+.edge { position: absolute; left: 0; right: 0; bottom: calc(100% - 2px); height: var(--edge); pointer-events: none; z-index: 2; overflow: hidden; }
+.edge svg { max-width: none; position: absolute; left: -6%; bottom: -1px; width: 112%; height: 100%; overflow: visible; will-change: transform; }
 .edge path { stroke: var(--gild); stroke-width: 1.6; vector-effect: non-scaling-stroke; }
 
 /* ================================================================ 2. the flight */
@@ -196,7 +196,7 @@ body.landing .hero-actions .btn-ghost:hover { background: #fff6de; color: #0b2a1
 .eyebrow { font: 400 italic clamp(20px, 1.7vw, 27px)/1 var(--serif); letter-spacing: 0; text-transform: none; color: var(--accent); margin: 0 0 18px; }
 
 /* ================================================================ 3. the scale: copper ground, brass, one thing to load */
-.chapter--formula { --accent: #ffc94f; padding: clamp(70px, 10vh, 130px) 0 clamp(90px, 13vh, 170px); color: #fff1d8;
+.chapter--formula { --accent: #ffc94f; padding: clamp(70px, 10vh, 130px) 0 calc(var(--edge) + 64px); color: #fff1d8;
   background: radial-gradient(70% 56% at 70% 62%, #c0672f 0%, transparent 70%), radial-gradient(50% 40% at 12% 12%, #8c4520 0%, transparent 75%), linear-gradient(180deg, #45200f 0%, #7a3a1c 46%, #57280f 100%); }
 .formula-in { position: relative; width: min(100%, 1680px); min-height: 860px; min-height: max(820px, 96svh); margin: 0 auto; padding: 0 max(var(--gutter), 3.6vw); }
 .statement { font-family: var(--display); font-weight: 880; font-stretch: 78%; font-size: clamp(52px, 8.9vw, 176px); line-height: 0.83; letter-spacing: -0.015em; text-transform: uppercase; max-width: 8.4em; color: #fff1d8; position: relative; z-index: 0; }
@@ -266,16 +266,16 @@ body.landing .step-link::before { display: none; }
 .trip-fx { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 
 /* ================================================================ 5. the banners: cloth on a gold sky */
-.band { position: relative; z-index: 3; height: clamp(460px, 86svh, 900px); background: radial-gradient(46% 60% at 74% 40%, #fff0b4 0%, transparent 70%), linear-gradient(180deg, #f7c24b, #ee9f33 74%, #e58a34); }
+.band { position: relative; z-index: 3; height: clamp(520px, 98svh, 1040px); background: radial-gradient(46% 60% at 74% 40%, #fff0b4 0%, transparent 70%), linear-gradient(180deg, #f7c24b, #ee9f33 74%, #e58a34); }
 .band-cloth { position: absolute; inset: 0; width: 100%; height: 100%; }
 .band-ship { position: absolute; left: 0; top: 0; width: clamp(230px, 31vw, 520px); aspect-ratio: 1 / 0.76; opacity: 0; will-change: transform; }
 .band-ship.on { opacity: 1; }
-.band-sign { position: absolute; left: 7vw; bottom: 3%; font: 400 clamp(130px, 19vw, 350px)/1 var(--script); color: #0b4a35; transform: rotate(-9deg); clip-path: inset(-20% 100% -20% -5%); }
+.band-sign { position: absolute; left: 58vw; bottom: calc(var(--edge) * 0.5); font: 400 clamp(120px, 16vw, 300px)/1 var(--script); color: #0b4a35; transform: rotate(-9deg); clip-path: inset(-20% 100% -20% -5%); }
 .band.in .band-sign { animation: in-write 1.6s cubic-bezier(0.45, 0, 0.2, 1) 0.25s forwards; }
 
 /* ================================================================ 6. the desk: lamp light on green leather */
-.chapter--label { --accent: #ffc94f; padding: 0; min-height: 100vh; min-height: max(760px, 100svh); background: #2e160b; color: #fff3dc; display: flex; align-items: stretch; }
-.desk { position: absolute; inset: 0; overflow: hidden; }
+.chapter--label { --accent: #ffc94f; padding: 0; min-height: 100vh; min-height: calc(max(760px, 100svh) + var(--edge) * 0.8); background: #2e160b; color: #fff3dc; display: flex; align-items: stretch; }
+.desk { position: absolute; inset: 0 0 calc(var(--edge) * 0.4); overflow: hidden; }
 .desk picture, .desk-lit { position: absolute; left: 50%; top: 50%; width: max(100%, calc(100svh * 1.667)); width: max(var(--dw, 100%), 100%); aspect-ratio: 1.6667; transform: translate(-50%, -50%); }
 .desk-lit picture { left: 0; top: 0; width: 100%; transform: none; }
 .desk img { width: 100%; height: 100%; object-fit: cover; max-width: none; }
@@ -287,10 +287,10 @@ html:not(.no-lamp) .desk-lamp.on { width: var(--lr, 900px); height: var(--lr, 90
 .desk-lamp.on + .desk-glow { opacity: 1; }
 .label-copy { position: static; width: min(58vw, 960px); padding: clamp(96px, 13svh, 150px) 0 0 max(var(--gutter), 5vw); pointer-events: none; }
 .label-copy > * { position: relative; z-index: 2; }
-.label-copy h2 { font: 400 clamp(56px, 7.6vw, 150px)/0.86 var(--serif); letter-spacing: -0.03em; color: #fff3dc; text-shadow: 0 4px 30px rgba(3, 24, 16, 0.7); }
+.label-copy h2 { font: 400 clamp(52px, 6.4vw, 128px)/0.86 var(--serif); letter-spacing: -0.03em; color: #fff3dc; text-shadow: 0 4px 30px rgba(3, 24, 16, 0.7); }
 .label-copy h2 em { font-style: italic; color: var(--accent); }
 .label-copy .note { position: absolute; left: calc(95vw - min(31vw, 520px)); top: clamp(96px, 13svh, 150px); width: min(31vw, 520px); max-width: none; font-size: clamp(18px, 1.5vw, 25px); color: #e3efdf; }
-.rx-label { position: relative; z-index: 2; align-self: flex-end; margin: 270px max(var(--gutter), 5vw) 46px auto; width: min(31vw, 520px); padding: 30px 32px 28px; background: #fbf4e0; color: #15291f; border-radius: 6px 6px 22px 22px; transform: rotate(2.4deg); box-shadow: 0 0 0 1.5px rgba(201, 138, 34, 0.7), 0 50px 60px -24px rgba(0, 8, 4, 0.85); }
+.rx-label { position: relative; z-index: 2; align-self: flex-end; margin: 260px max(var(--gutter), 5vw) calc(var(--edge) + 24px) auto; width: min(31vw, 520px); padding: 30px 32px 28px; background: #fbf4e0; color: #15291f; border-radius: 6px 6px 22px 22px; transform: rotate(2.4deg); box-shadow: 0 0 0 1.5px rgba(201, 138, 34, 0.7), 0 50px 60px -24px rgba(0, 8, 4, 0.85); }
 .rx-label::before { content: ""; position: absolute; left: 50%; top: -34px; width: 132px; height: 62px; margin-left: -66px; border-radius: 10px 10px 6px 6px; background: linear-gradient(180deg, #ffe89c, #f0bd45 40%, #a86c12); box-shadow: 0 10px 14px -6px rgba(0, 0, 0, 0.6), inset 0 2px 0 #fff3c4; }
 .rx-label::after { content: ""; position: absolute; left: 50%; top: -24px; width: 26px; height: 26px; margin-left: -13px; border-radius: 50%; background: #0d5a40; box-shadow: inset 0 3px 6px rgba(0, 0, 0, 0.6); }
 .rx-label-head { display: flex; align-items: center; gap: 14px; padding: 16px 0 14px; border-bottom: 3px solid #15291f; font: 700 15px/1.2 var(--sans); }
@@ -442,7 +442,7 @@ footer.stats { position: relative; z-index: 4; display: flex; flex-wrap: wrap; j
   .trip-ship { width: min(44vw, 330px); }
 
   .band { height: min(92vw, 60svh); min-height: 380px; }
-  .band-sign { font-size: min(38vw, 250px); }
+  .band-sign { font-size: min(38vw, 250px); left: 40vw; }
 
   .chapter--label { flex-direction: column; padding-bottom: 56px; background: #0b3a2a; }
   .desk { position: relative; order: 2; inset: auto; width: 100%; height: min(104vw, 74svh); margin-top: 26px; }

@@ -699,9 +699,9 @@
       c.clear();
       if (!strips.length) return;
       var S1 = strips[0], S2 = strips[1];
-      var y2 = function (x) { return h * (small ? 0.5 : 0.53) - x * 0.035 + Math.sin(x * 0.0062 + t * 1.5) * A * 0.9 + Math.sin(x * 0.013 + t * 2.4) * A * 0.3; };
+      var y2 = function (x) { return h * (small ? 0.44 : 0.43) - x * 0.03 + Math.sin(x * 0.0062 + t * 1.5) * A * 0.9 + Math.sin(x * 0.013 + t * 2.4) * A * 0.3; };
       cloth(g, S2, -10, w + 10, y2, -run * 0.8, t);
-      var y1 = function (x) { var f = clamp((end - x) / w, 0, 1); return h * 0.2 + Math.sin(x * 0.0068 - t * 1.9) * A * (0.35 + f) + (end - x) * 0.09 + Math.sin(x * 0.017 - t * 3.1) * A * 0.22; };
+      var y1 = function (x) { var f = clamp((end - x) / w, 0, 1); return h * 0.13 + Math.sin(x * 0.0068 - t * 1.9) * A * (0.35 + f) + (end - x) * 0.09 + Math.sin(x * 0.017 - t * 3.1) * A * 0.22; };
       if (ship.ready) {
         var X = end + sw * 0.36, Y = y1(end) + S1.h * 0.5 - sw * 0.33 + Math.sin(t * 1.2) * 5;
         ship.yaw += (-14 - gust * 16 - ship.yaw) * Math.min(1, dt * 4); ship.tilt = -4 + Math.sin(t * 0.9) * 1.6 - gust * 4 * dir; ship.speed = 1.2 + gust * 2;
