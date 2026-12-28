@@ -344,7 +344,8 @@
     rule.addEventListener("pointermove", function (e) { hover = e.clientY - rule.getBoundingClientRect().top; }); rule.addEventListener("pointerleave", function () { hover = -1; });
     var moved = false;
     drag(rule, { start: function () { held = true; moved = false; }, move: function (s) { if (s.far < 5) return; moved = true; rule.classList.add("is-held"); var r = rule.getBoundingClientRect(), p = clamp((s.y - r.top) / r.height, 0, 1); hover = p * r.height; window.scrollTo(0, p * end()); var k = Math.floor(p * 60); if (k !== n) { n = k; tick(.5); } }, end: function () { held = false; setTimeout(function () { rule.classList.remove("is-held"); moved = false; }, 60); } });
-    rule.addEventListener("click", function (e) { var a = e.target.closest("a"); if (moved) { e.preventDefault(); return; } if (!a) return; e.preventDefault(); doc.getElementById(a.hash.slice(1)).scrollIntoView({ behavior: still() ? "auto" : "smooth" }); });
+    rule.addEventListener("click", function (e) { var a = e.target.closest("a"); if (moved) { e.preventDefault(); return; }
+      if (!a) { var r = rule.getBoundingClientRect(), y = e.clientY - r.top, m = marks.slice().sort(function (p, q) { return Math.abs(p.p * r.height - y) - Math.abs(q.p * r.height - y); })[0]; if (!m || Math.abs(m.p * r.height - y) > 24) return; a = m.a; }   /* while the rule is held, a press belongs to it and not to the mark under it */ e.preventDefault(); doc.getElementById(a.hash.slice(1)).scrollIntoView({ behavior: still() ? "auto" : "smooth" }); });
     jobs.push(function (t, dt) {
       if (!B) return; var p = clamp(Y / end(), 0, 1); ease(wave, hover >= 0 ? 1 : 0, 60, dt); var key = Math.round(p * 1500) + "|" + Math.round(hover) + "|" + Math.round(wave[0] * 50); if (key === was) return; was = key;
       var g = B.g, h = B.h, w = B.w, c = 72; g.clearRect(0, 0, w, h); g.strokeStyle = g.fillStyle = getComputedStyle(rule).color;
