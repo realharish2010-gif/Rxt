@@ -64,6 +64,10 @@ body.app .page-head > .ph-marquee { overflow: clip; transform: translateY(-50%);
 html[data-desk="light"] body.app .page-head > .ph-marquee { -webkit-text-stroke-color: rgba(125, 92, 23, .17); }
 .ph-seal text { font: 480 9.4px/1 var(--sans); letter-spacing: .4px; fill: var(--gold-text); }
 .ph-seal::before { border: 1px solid var(--edge-3); }
+/* the hands that greet you after signing in, on the same stone */
+.rx-welcome { background: radial-gradient(ellipse 60% 60% at 50% 50%, transparent, rgba(2, 23, 17, .82)), url("/stone/quiet.avif?1") center / cover, #021711; }
+.rx-welcome::before { content: none; }
+.rx-welcome .ph-hand { background: linear-gradient(90deg, #8a6a33, #e6cb93 60%, #fff0c9); } .rx-welcome .ph-hand--r { background: linear-gradient(270deg, #8a6a33, #e6cb93 60%, #fff0c9); } .rx-welcome .ph-hand::after { content: none; }
 /* the ribbon: the page's own numbers on a strip of brushed gold; it can be thrown */
 body.app .page-head > .ph-ticker { left: 50%; right: auto; width: 100vw; margin-left: -50vw; bottom: 0; height: 46px; transform: none; pointer-events: auto; cursor: grab; touch-action: pan-y; background: linear-gradient(180deg, #f3e2b7, #dcbd80 46%, #c7a25c 54%, #dcc087); box-shadow: inset 0 1px 0 rgba(255, 252, 235, .8), inset 0 -1px 0 rgba(90, 64, 18, .5), 0 18px 40px -20px rgba(0, 0, 0, .8); -webkit-user-select: none; user-select: none; }
 body.app .page-head > .ph-ticker.is-held { cursor: grabbing; }
