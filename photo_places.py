@@ -402,14 +402,15 @@ Look closely at every picture and be strict: these videos must pass for real foo
 "real": 0 to 10, would people believe that this was filmed at a real place (10: no doubt at all, 7: fine, 5: something is odd)
 "faults": any of "floating" (the feet don't touch the ground), "sinking" (the feet are inside something), "stands on" (stands on water, furniture,
  a wall, a plant or in the air), "through" (something of the place goes through the coin), "torn" (smeared, doubled or cut edges in the
- place), "bent" (walls, poles or trunks that bend where they should be straight), "scale" (the coin is clearly far too big or too small next
+ place, or something that shows twice beside the edge of a wall or post, the second time mirrored like the other wing of a butterfly),
+ "bent" (walls, poles or trunks that bend where they should be straight), "scale" (the coin is clearly far too big or too small next
  to doors, cars, chairs; it is 1.55 m tall), "dark" (hard to see), "bright" (mostly white), "blurry" (the place is soft like a small
  picture made big), "light" (the coin is lit quite differently from the place), "blocked" (something in front hides the coin),
  "frozen" (big waves, splashing water, moving traffic or people that would have to move), "dull" (nothing to look at)
 "people": true if there is any person in the place, also small, far away, from behind or only as a dark shape (look along railings, benches
  and pavements)
-"brands": true if the name or logo of a real company (also far away on a building, on goods in a shelf, or in another language), or a number
- plate, can be read
+"brands": true if the name or logo of a real company (also far away on a building, on goods in a shelf, small on a sign or a timetable, or in
+ another language), or a number plate, can be read
 "soft": true if the character stands on grass, sand, snow or leaves
 "sensitive": true if it is a place of worship, a grave or memorial, a hospital, a prison, a military place, or anything sad or adult
 "about": what is seen behind the coin, for the director, at most 10 words

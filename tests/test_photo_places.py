@@ -230,6 +230,23 @@ class Measuring(unittest.TestCase):
         self.assertAlmostEqual(float(np.median(x[side])), 3.0, delta=.15)
         self.assertAlmostEqual(float(np.median(y[np.abs(np.degrees(a)) < 20])), 5.0, delta=.25)
 
+    def seen(self, wrong):
+        """What becomes of the room if the networks see it wrong by that much, away from its floor."""
+        return pm.world((self.true * wrong).astype(np.float32), self.EYE, say=lambda *a: None)
+
+    def test_the_corner_of_a_room_is_no_deep_hole(self):
+        az, el = np.meshgrid((np.arange(4096) + .5) / 4096 * 360 - 180, np.degrees(pm.elevation(2048)))
+        got = self.seen(np.where((np.abs(az - 31) < 2.5) & (el > 17) & (el < 30), .25, 1))      # dark, where two walls and the ceiling meet
+        there = (np.abs(az - 31) < 14) & (np.abs(el) < 12)
+        self.assertLess(np.abs(np.log(got["inv"] / self.true))[there].max(), .1)
+        self.assertEqual(float(got["rim"][there].max()), 0)              # nothing stands in front of the walls
+
+    def test_a_ceiling_is_flat_and_has_no_hole_above_the_lens(self):
+        el = np.degrees(pm.elevation(2048))[:, None]
+        got = self.seen(np.where(self.true < np.sin(np.radians(el)) / self.UP * 1.001, 1 + .35 * np.clip((62 - el) / 35, 0, 1), 1) * (el < 78))
+        there = np.repeat((el > 46) & (el < 88), 4096, 1)
+        self.assertLess(np.percentile(np.abs(np.log(got["inv"] / self.true))[there], 98), .1)
+
     def test_there_is_room_for_a_character_and_the_camera(self):
         s = np.full((2048, 4096, 3), .2, np.float32) * (1 + .3 * np.random.default_rng(1).random((2048, 4096, 1), np.float32))
         found = pm.views(self.shape, s, {"eye": self.EYE})
