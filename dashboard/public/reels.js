@@ -52,7 +52,7 @@
   // ---------------------------------------------------------------- the shelf, built from reels.json
   function build() {
     reels.forEach((r, i) => {
-      const at = "/reels/" + r.id;
+      const at = "/reels/" + r.id, video = "/reels/video/" + r.id;
       const li = make("li", "reel");
       li.setAttribute("role", "group"); li.setAttribute("aria-roledescription", "slide");
       li.setAttribute("aria-label", `${i + 1} of ${N}: ${r.title}`);
@@ -89,7 +89,7 @@
 
       const glow = make("i"); glow.style.backgroundImage = `url("${r.light}")`; lights.append(glow);
       const dot = make("button", "reels-dot", "<i><b></b></i>"); dot.type = "button"; dot.setAttribute("aria-label", `Reel ${i + 1}: ${r.title}`); dotBox.append(dot);
-      Object.assign(r, { at, li, card, glare, shade, was: {}, frame, pic, pop, watch, info, glow, dot, bar: dot.querySelector("i"), fill: dot.querySelector("b"), a: -1, ready: false });
+      Object.assign(r, { at, video, li, card, glare, shade, was: {}, frame, pic, pop, watch, info, glow, dot, bar: dot.querySelector("i"), fill: dot.querySelector("b"), a: -1, ready: false });
       card.addEventListener("dragstart", (e) => e.preventDefault());
     });
     lens.el = make("li", "reels-lens"); lens.el.setAttribute("role", "presentation"); lens.el.setAttribute("aria-hidden", "true"); rail.append(lens.el);
@@ -420,7 +420,7 @@
     loop.on = true; loop.times = 0;
     r.frame.insertBefore(el, r.glare);
     try {
-      el.src = r.at + "-loop.mp4";
+      el.src = r.video + "-loop.mp4";
       await el.play();                                                   // loaded, and allowed to play
       if (!mine()) return;
       el.pause(); el.currentTime = 0;
@@ -493,7 +493,7 @@
     root.classList.add("is-on", "is-waiting");
     el.classList.remove("on");
     el.volume = 1; film.sound();
-    if (el.getAttribute("src") !== r.at + ".mp4") el.src = r.at + ".mp4"; else el.currentTime = 0;
+    if (el.getAttribute("src") !== r.video + ".mp4") el.src = r.video + ".mp4"; else el.currentTime = 0;
     film.wake();
     el.play().catch((e) => { if (e.name === "NotAllowedError") { film.quiet = true; film.sound(); el.play().catch(() => stop()); } });
     label(r, "stop", "Stop");

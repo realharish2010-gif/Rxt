@@ -6,10 +6,10 @@
 
 --at is the moment to use as the cover, in seconds. It writes these into public/reels/ and prints the block for reels.json:
 
-    pool.mp4         the Reel, web sized (720 x 1280), played when someone presses Watch
-    pool-loop.mp4    a few silent seconds that start on the cover's own frame and melt back into it
-    pool.avif/.webp  the cover
-    pool-pop.webp    with --cut only: the character on its own, so it can step out of the picture
+    video/pool.mp4        the Reel, web sized (720 x 1280), played when someone presses Watch
+    video/pool-loop.mp4   a few silent seconds that start on the cover's own frame and melt back into it
+    pool.avif/.webp       the cover
+    pool-pop.webp         with --cut only: the character on its own, so it can step out of the picture
 
 --cut is the cover frame with everything but the character see-through (a PNG from any background remover;
 --save-cover cover.png gives you the frame to put through one). Without it the slide works the same, just flat.
@@ -34,17 +34,17 @@ def seconds(src):
 def videos(src, name, at, length):
     x264 = ["-c:v", "libx264", "-preset", "slow", "-profile:v", "high", "-movflags", "+faststart", "-map_metadata", "-1"]
     ff("-i", src, "-vf", "scale=720:1280:flags=lanczos,format=yuv420p", *x264, "-crf", 25, "-maxrate", "1700k", "-bufsize", "3400k",
-       "-g", 60, "-c:a", "aac", "-b:a", "112k", "-ac", 2, OUT / f"{name}.mp4")
+       "-g", 60, "-c:a", "aac", "-b:a", "112k", "-ac", 2, OUT / "video" / f"{name}.mp4")
     a, b, fade, off = f"trim={at}:{at + length}", f"trim={max(0, at - .5)}:{at}", .5, length - .5
     ff("-i", src, "-filter_complex",
        f"[0:v]scale=720:1280:flags=lanczos,format=yuv420p,fps=30,split[p][q];[p]{a},setpts=PTS-STARTPTS,settb=1/30[a];"
        f"[q]{b},setpts=PTS-STARTPTS,settb=1/30[b];[a][b]xfade=duration={fade}:offset={off},format=yuv420p[v]",
-       "-map", "[v]", "-an", *x264, "-crf", 27, "-maxrate", "1600k", "-bufsize", "3200k", "-g", 120, OUT / f"{name}-loop.mp4")
+       "-map", "[v]", "-an", *x264, "-crf", 27, "-maxrate", "1600k", "-bufsize", "3200k", "-g", 120, OUT / "video" / f"{name}-loop.mp4")
 
 
 def cover(still, name):
     im = still.convert("RGB").resize((CW, CH), Image.LANCZOS)
-    im.save(OUT / f"{name}.avif", quality=58, speed=3)
+    im.save(OUT / f"{name}.avif", quality=50, speed=3)
     im.resize((720, 1280), Image.LANCZOS).save(OUT / f"{name}.webp", quality=80, method=6)
     return im
 

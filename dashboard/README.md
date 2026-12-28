@@ -123,6 +123,8 @@ The slider under the landing page's first screen ("Fresh from the feed") shows t
 - **Change the words or numbers**: edit `kind`, `title`, `line` or `numbers`.
 - **Add one**: download the finished Reel from its run on GitHub (kept for 30 days), then run `python3 dashboard/reels-kit.py my-reel.mp4 --id short-name --at 2.3` and paste the block it prints into the list. `--at` is the moment to use as the cover. The notes at the top of that file cover the rest, including how to let the character step out of the picture.
 
+The videos go through one small function (`functions/reels/video/[file].js`), because Safari only plays a video when the server can send it in parts.
+
 ### Reel music (optional)
 
 The **Music** page plays, uploads, edits and deletes the Reel tracks in `assets/music/`. They are stored encrypted, so add one more secret to the Pages project: `MUSIC_KEY`, the same value as the repository's `MUSIC_KEY` Actions secret. Then redeploy. Tracks are unlocked and locked in the browser, so the key is only given to signed-in users, and only editors and admins can change tracks.
