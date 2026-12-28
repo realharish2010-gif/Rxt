@@ -225,3 +225,5 @@ body.app .btn-danger, html[data-desk="light"] body.app .btn-danger { background:
 /* very wide screens: the pages use the room */
 @media (min-width: 1500px) { body.app #page { max-width: min(1700px, 86vw); } }
 body.app .tiles .value:not(.value-text) { white-space: nowrap; }
+/* the title's box ends with its words, so it never lies over the posts hanging in the sky */
+body.app[data-route="overview"] .page-head h1 { width: fit-content; }

@@ -8,7 +8,7 @@ window.ZZ_MORE = function (S, T) {
     for (var y = 0; y < D.documentElement.scrollHeight; y += Math.round(H * 0.45)) {
       W.scrollTo(0, y); await T.wait(90);
       T.$$("#page a, #page button, #page input, #page select, #page textarea, #page summary, main a, main button, .hero-actions a").forEach(function (e) {
-        if (seen.has(e) || e.closest("[hidden]") || e.disabled) return;
+        if (seen.has(e) || e.closest("[hidden]") || e.disabled || (e.tagName !== "SUMMARY" && e.closest("details:not([open])"))) return;
         var b = e.getBoundingClientRect(), cs = W.getComputedStyle(e); if (b.width < 3 || b.height < 3 || cs.visibility === "hidden" || cs.pointerEvents === "none") return;
         var x = b.left + b.width / 2, m = b.top + b.height / 2; if (m < 130 || m > H - 110 || x < 0 || x > W.innerWidth) return;
         seen.add(e); n++; var h = D.elementFromPoint(x, m), l = e.closest("label");
