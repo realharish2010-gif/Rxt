@@ -110,7 +110,7 @@
     function clockNow() { return new Date().toLocaleTimeString("en-GB", { timeZone: "Asia/Kolkata", hour: "2-digit", minute: "2-digit" }) + " IST"; }
 
     // --- the sun's road: 5 in the morning on the left, 9 at night on the right; the silver coin takes the night
-    function road(t) { return [mix(0.03, 0.97, t) * w, (tall ? 0.46 : 0.42) * h - Math.sin(clamp(t, 0, 1) * Math.PI) * (tall ? 0.2 : 0.3) * h]; }
+    function road(t) { return [mix(0.03, 0.97, t) * w, (tall ? 0.45 : 0.42) * h - Math.sin(clamp(t, 0, 1) * Math.PI) * (tall ? 0.25 : 0.3) * h]; }
     var sunX = 0, sunY = 0, sunDrag = false;
     function putSun(hr) {
       var hh = ((hr % 24) + 24) % 24, day = hh >= 5 && hh < 20, t = day ? (hh - 5) / 15 : ((hh - 20 + 24) % 24) / 9, q = road(mix(0.04, 0.96, t));

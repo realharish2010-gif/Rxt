@@ -448,7 +448,7 @@ footer.stats { position: relative; z-index: 4; display: flex; flex-wrap: wrap; j
   .chapter--label { flex-direction: column; padding-bottom: calc(var(--edge) + 40px); background: linear-gradient(180deg, #2e160b, #452110 40%, #1c0d06); }
   .desk { position: relative; order: 2; inset: auto; width: 100%; height: min(104vw, 74svh); margin-top: 26px; }
   .desk picture, .desk-lit { left: 0; transform: translate(0, -50%); height: 100%; width: auto; }
-  .desk-lit { transform: none; top: 0; }
+  .desk-dim { transform: none !important; top: 0 !important; } .desk-lit, .desk .desk-lit picture { transform: none; top: 0; }
   .label-copy { width: auto; order: 1; padding: 84px var(--gutter) 0; }
   .label-copy h2 { font-size: min(17.5vw, 150px); }
   .label-copy .note { position: static; width: auto; display: block; font-size: 19px; margin-top: 18px; max-width: 34ch; }
