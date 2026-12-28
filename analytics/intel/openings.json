@@ -1,0 +1,30 @@
+{
+ "schema": 1,
+ "updated_at": "2026-12-28T06:58:28+00:00",
+ "made": {
+  "trend": 0,
+  "original": 0
+ },
+ "measured": {
+  "trend": 0,
+  "original": 0
+ },
+ "winner": null,
+ "share": 0.5,
+ "verdict": "Too early to say: 0 of 20 Reels measured (0 with a trend, 0 with our own hook). Half and half until then.",
+ "metrics": [
+  {
+   "metric": "views",
+   "label": "Views",
+   "trend": null,
+   "original": null
+  },
+  {
+   "metric": "hook_hold",
+   "label": "Kept past 3 seconds",
+   "trend": null,
+   "original": null
+  }
+ ],
+ "updated": "2026-12-28T06:58:28+00:00"
+}
