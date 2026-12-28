@@ -134,6 +134,7 @@ html[data-light="evening"] i[data-l="evening"], html[data-light="night"] i[data-
 /* the words on the meadow */
 .hero-foot { left: 50%; bottom: calc(var(--dash, 64px) + clamp(18px, 3.6vh, 44px)); width: min(92vw, 620px); transform: translate(-50%, 0); text-align: center; color: #f3f7ea; }
 .hero-foot::before { content: ""; position: absolute; z-index: -1; inset: -46px -22% -60px; background: radial-gradient(closest-side, rgba(2, 44, 29, 0.72), rgba(2, 44, 29, 0.4) 55%, transparent); }
+.hero-foot::before { animation: foot-shade 0.8s ease 0.75s backwards; } @keyframes foot-shade { from { opacity: 0; } }   /* comes with the words, after the hills */
 .hero-foot .lede { font: 500 clamp(16px, 1.22vw, 20px)/1.45 var(--sans); color: #f3f7ea; max-width: 52ch; margin: 0 auto 20px; text-wrap: balance; text-shadow: 0 1px 14px rgba(2, 40, 26, 0.75); }
 .hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
 body.landing .hero-actions .btn { height: 56px; padding: 0 28px; font: 700 16px/1 var(--sans); border-radius: 99px; }
