@@ -209,6 +209,7 @@
       g.restore();
     }
     S.draw = function (dt) {
+      if (reduce.matches) dt = 0;                          // the propeller rests too
       if (!S.ready) return;
       S.spin += dt * 15 * S.speed;
       c.clear();

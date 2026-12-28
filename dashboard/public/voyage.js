@@ -439,7 +439,7 @@
         ring.style.transform = "translate3d(" + lx.x.toFixed(1) + "px," + ly.x.toFixed(1) + "px,0) scale(" + s2.toFixed(3) + ") rotate(" + (lx.x * 0.1).toFixed(1) + "deg)";
         lensIn.style.transform = "scale(" + (1 / s2).toFixed(4) + ") translate(" + (R * s2 - lx.x).toFixed(1) + "px," + (R * s2 - ly.x).toFixed(1) + "px)";
       }
-      if (calm) return false;
+      if (calm && age > 8) return false;                      // a still picture: stop once everything in it has arrived
     }
     var L = W.loop(stage, frame);
 
@@ -768,7 +768,7 @@
   (function landingScene() {
     var sec = $(".chapter--cta"), world = $(".cta-world"); if (!sec || !world) return;
     var shipEl = $(".cta-ship"), ship = W.ship(shipEl), cv = $(".cta-coins"), c = W.canvas(cv, 1.5), stars = W.canvas($(".cta-stars"), 1.5);
-    var lands = { back: $(".land--back", world), mid: $(".land--mid", world), front: $(".land--front", world) }, mx = 0, sx = W.spring(0, 14, 0.9), pile = [], poured = false, hold = null, w = 0, h = 0, seen = false;
+    var lands = { back: $(".land--back", world), mid: $(".land--mid", world), front: $(".land--front", world) }, mx = 0, sx = W.spring(0, 14, 0.9), pile = [], poured = false, hold = null, still = 0, w = 0, h = 0, seen = false;
     function load() {
       var kind = window.innerWidth <= window.innerHeight ? "t" : "w";
       ["back", "mid", "front"].forEach(function (n) { W.picture(kind + "-night-" + n).then(function (i) { lands[n].firstElementChild.style.backgroundImage = 'url("' + i.src + '")'; }, function () {}); });
@@ -783,7 +783,12 @@
     function pour() {
       if (poured) return; poured = true;
       var n = w < 760 ? 26 : 46;
-      for (var i = 0; i < n; i++) (function (i) { setTimeout(function () { var r = (w < 760 ? 19 : 25) + Math.random() * (w < 760 ? 9 : 14); pile.push({ x: w * (0.5 + (Math.random() - 0.5) * 0.5), y: -40 - Math.random() * 60, vx: (Math.random() - 0.5) * 320, vy: 80, r: r, a: Math.random() * 24, w: 0, z: 0 }); L.wake(); }, calm ? 0 : i * 55); })(i);
+      function drop(i) {
+        var r = (w < 760 ? 19 : 25) + Math.random() * (w < 760 ? 9 : 14);
+        pile.push({ x: w * (0.5 + (Math.random() - 0.5) * (calm ? 0.9 : 0.5)), y: calm ? h - 40 - i * 9 : -40 - Math.random() * 60, vx: calm ? 0 : (Math.random() - 0.5) * 320, vy: 80, r: r, a: Math.random() * 24, w: 0, z: 0 });
+      }
+      for (var i = 0; i < n; i++) if (calm) drop(i); else (function (i) { setTimeout(function () { drop(i); L.wake(); }, i * 55); })(i);
+      if (calm) for (var k = 0; k < 260; k++) physics(1 / 60);       // no falling for people who ask for less motion: the pile is just there
     }
     function physics(dt) {
       var n = pile.length, floor = h - 3, i, j, k, s;
@@ -825,7 +830,7 @@
       ship.yaw = mix(4, -26, e) + sx.x * -22; ship.tilt = mix(9, 0, e) + (calm ? 0 : Math.sin(t * 0.8) * 1.2); ship.speed = mix(2.4, 0.9, e);
       shipEl.style.transform = "translate3d(" + (X - sw / 2).toFixed(1) + "px," + (Y - sw * 0.38).toFixed(1) + "px,0) scale(" + k.toFixed(3) + ")"; ship.draw(dt);
       if (pile.length) { physics(dt); c.clear(); for (var i = 0; i < pile.length; i++) W.coin(c.g, pile[i].x, pile[i].y, pile[i].r, pile[i].a); }
-      if (calm && pile.length > 20 && t > 4) return false;
+      if (calm && !hold && (still += dt) > 8) return false;
     }
     var L = W.loop(sec, frame);
     if (fine.matches) sec.addEventListener("pointermove", function (e) { mx = e.clientX / w - 0.5; }, { passive: true });

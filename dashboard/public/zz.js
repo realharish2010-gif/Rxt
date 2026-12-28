@@ -19,6 +19,10 @@
     f.style.cssText = "left:" + X + "px;top:" + Y + "px;width:" + w + "px;height:" + h + "px;transform:scale(" + z + ")";
     document.body.append(f, pre);
     var html = (await (await fetch("/zz-" + (q.p || "land"))).text()).replace("<html lang=\"en\">", "<html lang=\"en\" aria-hidden=\"true\">"), W = f.contentWindow, D = f.contentDocument;
+    if (q.calm) {                                            // the less-motion styles, as if the device had asked for them
+      var links = html.match(/<link rel="stylesheet" href="[^"]+">/g) || [];
+      for (var li = 0; li < links.length; li++) { var css = await (await fetch(links[li].match(/href="([^"]+)"/)[1])).text(); html = html.split(links[li]).join("<style>" + css.replace(/\(prefers-reduced-motion: reduce\)/g, "all").replace(/@media all \{/g, "@media all {") + "</style>"); }
+    }
     D.open();
     W.__Q = q.q ? "?" + q.q.replace(/,/g, "&") : "?x=1";
     if (q.h) W.location.hash = q.h;
