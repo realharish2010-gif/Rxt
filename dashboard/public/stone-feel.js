@@ -46,8 +46,11 @@
   }
   function board(c, max) { var d = Math.min(window.devicePixelRatio || 1, max || 2), w = c.offsetWidth, h = c.offsetHeight; c.width = Math.round(w * d); c.height = Math.round(h * d); var g = c.getContext("2d"); g.setTransform(d, 0, 0, d, 0, 0); return { g: g, w: w, h: h, d: d }; }
   try { loud = localStorage.getItem("rxt-sound") === "1"; } catch (e) {}
+  /* one switch for all sound: the header's and the budget capsule's own always agree */
   var b = doc.getElementById("hush"), show = function () { b.setAttribute("aria-pressed", String(loud)); b.title = loud ? "Sound on" : "Sound off"; };
-  if (b) { show(); b.addEventListener("click", function () { loud = !loud; try { localStorage.setItem("rxt-sound", loud ? "1" : "0"); } catch (e) {} show(); if (loud) { pluck(196, .8); setTimeout(function () { pluck(294, .7); }, 130); } }); }
+  function set(v) { loud = v; try { localStorage.setItem("rxt-sound", v ? "1" : "0"); localStorage.setItem("rxt-dose-sound", v ? "on" : "off"); } catch (e) {} if (b) show(); }
+  if (b) { show(); b.addEventListener("click", function () { var d = doc.querySelector(".dose-sound"); if (d && (d.getAttribute("aria-pressed") === "true") === loud) { d.click(); return; } set(!loud); if (loud) { pluck(196, .8); setTimeout(function () { pluck(294, .7); }, 130); } }); }
+  doc.addEventListener("click", function (e) { var d = e.target.closest && e.target.closest(".dose-sound"); if (d) set(d.getAttribute("aria-pressed") === "true"); });
   window.rxtFeel = {
     $: function (s, el) { return (el || doc).querySelector(s); }, $$: function (s, el) { return Array.prototype.slice.call((el || doc).querySelectorAll(s)); },
     still: still, fine: fine, clamp: clamp, lerp: lerp, smooth: function (v) { v = clamp(v, 0, 1); return v * v * (3 - 2 * v); }, ease: ease, drag: drag, board: board, tick: tick, pluck: pluck, buzz: buzz

@@ -79,10 +79,8 @@ body.landing .btn-ghost::before { border-color: rgba(230, 203, 147, .22); }
 body.landing .btn-ghost::after { background: linear-gradient(90deg, transparent, rgba(230, 203, 147, .4), transparent); }
 body.landing .header .header-cta { height: 42px; padding: 0 20px; font-size: 14.5px; }
 .hush { display: inline-flex; align-items: center; justify-content: center; gap: 3px; width: 44px; height: 44px; border: 0; background: none; color: inherit; cursor: pointer; }
-.hush i { width: 2px; height: 14px; background: currentColor; transform: scaleY(.18); transition: transform .4s var(--out); }
-.hush[aria-pressed="true"] i { animation: hush 1.1s ease-in-out infinite alternate; }
-.hush i:nth-child(2) { animation-delay: -.5s !important; } .hush i:nth-child(3) { animation-delay: -.2s !important; } .hush i:nth-child(4) { animation-delay: -.8s !important; }
-@keyframes hush { from { transform: scaleY(.25); } to { transform: scaleY(1); } }
+.hush .w { opacity: 0; transform: translateX(-3px); transition: opacity .4s, transform .5s var(--out); } .hush .x { transition: opacity .4s; }
+.hush[aria-pressed="true"] .w { opacity: 1; transform: none; } .hush[aria-pressed="true"] .x { opacity: 0; }
 
 .rule { position: fixed; right: 0; top: 50%; z-index: 40; height: min(56vh, 480px); width: 58px; transform: translateY(-50%); color: var(--champagne); touch-action: none; cursor: ns-resize; transition: color .4s; }
 body.on-paper-mid .rule { color: #6b531d; }
@@ -346,7 +344,7 @@ body.landing .stats b { font-weight: 600; color: var(--bone); }
 
 /* ================================================================ 14. less motion: everything in place, nothing by itself */
 @media (prefers-reduced-motion: reduce) {
-  body.landing .scroll-cue i::after, .slide-word, .hush i { animation: none !important; }
+  body.landing .scroll-cue i::after, .slide-word { animation: none !important; }
   .slide-word { color: rgba(238, 233, 218, .84); background: none; }
   .st-hand { height: auto; } .hand-stage { position: relative; }
   .lamp { transition: none; } .ring-out { display: none; }
