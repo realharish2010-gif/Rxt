@@ -49,6 +49,10 @@ async function run(q, X, Y) {
     }
     if (k === "range") { var rr = await fetch("/reels/video/chai.mp4", { headers: { Range: "bytes=0-99" }, cache: "no-store" }); log("range " + rr.status + " " + rr.headers.get("content-range") + " len " + rr.headers.get("content-length") + " cc " + rr.headers.get("cache-control") + " cf " + rr.headers.get("cf-cache-status")); rr.body && rr.body.cancel(); }
     if (k === "box") { [".reel.is-now .reel-card", ".reel.is-now .reel-info", ".reel.is-now .reel-watch", ".reels-nav", ".chapter--formula"].forEach(function (s) { var q = $(s).getBoundingClientRect(); log(s.split(" ").pop() + " " + [q.left, q.top, q.right, q.bottom].map(Math.round).join(",")); }); }
+    if (k === "seek") { var sk = $(".reel-seek"); sk.dispatchEvent(new W.PointerEvent("pointerdown", { bubbles: true })); sk.value = Math.round(a[1] * 1000); sk.dispatchEvent(new W.Event("input", { bubbles: true })); await wait(120); W.dispatchEvent(new W.PointerEvent("pointerup", { bubbles: true })); }
+    if (k === "press") { var pb = $(a[1]); pb ? pb.click() : log("no " + a[1]); }
+    if (k === "focus") { var fb = $(a[1]); fb.focus(); }
+    if (k === "break") { $(".reel-film").src = "/reels/video/none.mp4"; }
     if (k === "say") { var v = $(".reel-film"), l = $(".reel-loop"); log([a[1] || i, "now " + now(), "class " + root.className, "loop " + (l ? (l.paused ? "paused" : "playing") + " " + l.currentTime.toFixed(2) + (l.classList.contains("on") ? " shown" : "") : "-"), "film " + (v ? (v.paused ? "paused" : "playing") + " " + v.currentTime.toFixed(2) + (v.muted ? " muted" : "") + (v.classList.contains("on") ? " shown" : "") : "-"), "btn " + D.querySelectorAll(".reel-watch")[now()].textContent, "said " + $(".reels-said").textContent.slice(0, 40), "docW " + D.documentElement.scrollWidth + "/" + W.innerWidth].join(" | ")); }
   }
 }

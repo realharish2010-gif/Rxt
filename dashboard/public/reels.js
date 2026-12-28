@@ -262,7 +262,7 @@
     x = goal = mod(goal, N); v = 0;
     if (film.on && film.i !== now) stop();
     stepTo = film.on ? 0 : 1;
-    for (let i = 2; i <= N / 2; i++) { dress(now + i); dress(now - i); }
+    if (!thrifty()) { dress(now + 2); dress(now - 2); }
     if (speak) { speak = false; write(said, `Reel ${now + 1} of ${N}: ${reels[now].title}. ${reels[now].line}`); }
     stir();
     kick();
