@@ -305,6 +305,12 @@ def _blur1(y, sigma):
     return cv2.GaussianBlur(np.concatenate([y] * 3)[None].astype(np.float32), (0, 0), sigma)[0][n:2 * n]
 
 
+def _open(m, wide):
+    """Which columns of a ring belong to a stretch of at least that many."""
+    n = len(m)
+    return cv2.morphologyEx(np.concatenate([m] * 3).astype(np.uint8)[None], cv2.MORPH_OPEN, np.ones((1, wide), np.uint8))[0][n:2 * n] > 0
+
+
 def _twice(m):
     """Two rounds side by side, so that nothing is cut where the picture begins."""
     return np.concatenate([m.astype(np.uint8)] * 2, 1)
@@ -519,6 +525,13 @@ def _relief(own, whole, base, e, wide=15, clear=5):
         hangs[i] = up[y + high - 1] > clear and across * math.cos(math.radians(up[y + high // 2])) > wide * w / 360
     if not hangs.any():
         return own, base
+    # smooth and only a little nearer: that is the ceiling itself, measured a bit wrong, and it is flat
+    t = np.log(np.maximum(whole, 1e-5)).astype(np.float32)
+    bumps = np.abs(t - _round(t, 120, lambda y: cv2.GaussianBlur(y, (0, 0), 34)))
+    for i in np.flatnonzero(hangs):
+        it = (lab[:, :w] == i) | (lab[:, w:] == i)
+        if np.median(bumps[it]) < .03 and np.percentile((whole / base)[it], 90) < 1.5:
+            hangs[i], own = False, own & ~it
     part = hangs[lab][:, :w] | hangs[lab][:, w:]
     soft = lambda x: _round(x.astype(np.float32), 80, lambda y: cv2.GaussianBlur(y, (0, 0), 16))
     shape = np.exp(soft(np.log(np.maximum(np.where(part, whole, base), 1e-5))))
@@ -733,11 +746,13 @@ def straight(w, foot, n=512, each=.05, least=4, most=24):
     ends = []
     for m, (b, e, *_), after in zip(move, parts, parts[1:] + parts[:1]):
         c = (first + e) * k
-        near = np.arange(c - 3 * k, c + 3 * k) % w0
+        side = [np.log(np.median(w[np.arange(c + x, c + x + 2 * k) % w0])) for x in (-3 * k, k)]
+        reach = (3 if abs(side[0] - side[1]) > .15 else 10) * k           # a corner in the photo: the walls are off a little, not apart
+        near = np.arange(c - reach, c + reach) % w0
         gap = np.sign(line(parts[len(ends)], near) - line(after, near))
         turn = np.nonzero(gap[1:] != gap[:-1])[0]
         if len(turn):
-            ends.append(c - 3 * k + 1 + int(turn[np.argmin(np.abs(turn - 3 * k))]))
+            ends.append(c - reach + 1 + int(turn[np.argmin(np.abs(turn - reach))]))
             continue
         near = np.arange(c - 12, c + 12) % w0
         seen = np.log(w[near]) - m
@@ -853,7 +868,9 @@ def world(inv, eye, say=print):
     # above a low wall something further away may show: that is the wall then, and the low one stands before it
     beyond = ~air & (e < np.radians(45)) & (e > np.radians(.3)) & (ih < wall[None] / 2)
     srt, many = np.sort(np.where(beyond, ih, np.inf)[:h0 // 2], 0), beyond.sum(0)
-    wall = np.where(many > 5 * h0 // 180, np.maximum(srt[np.minimum(many // 2, h0 // 2 - 1), np.arange(w0)], 1 / 300), wall).astype(np.float32)
+    # (in a stretch of 8 degrees at least: where two walls and the ceiling of a room meet, the networks often see a narrow deep hole)
+    many = np.where(_open(many > 5 * h0 // 180, 8 * w0 // 360 | 1), many, 0)
+    wall = np.where(many > 0, np.maximum(srt[np.minimum(many // 2, h0 // 2 - 1), np.arange(w0)], 1 / 300), wall).astype(np.float32)
     wall = _without_posts(wall)
     straight_, walls, jumps = straight(wall, foot)
     off_ = _blur1(np.log(straight_ / wall).clip(-.5, .5), 60)            # what is about as far away as the wall is put right with it
@@ -865,6 +882,8 @@ def world(inv, eye, say=print):
     if roof:
         lo, hi = np.nanpercentile(high, [20, 80])
         roof = roof if hi / lo < 1.5 else 0.
+    if roof:
+        air &= e < np.radians(50)                                         # right above the lens nothing was measured: no hole, the ceiling goes on
     base = np.maximum(plane, wall[None])
     if roof:
         base = np.maximum(base, np.maximum(np.tan(e), 0) / roof)
