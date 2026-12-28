@@ -200,6 +200,7 @@ jobs:
           MUSIC_KEY: ${{ secrets.MUSIC_KEY }}  # unlocks Harish's music tracks in assets/music/ (music_library.py)
           REEL_MODEL: ${{ vars.REEL_MODEL }}  # opus or sonnet, set on the dashboard; the other is the retry
           REEL_LENGTH: ${{ vars.REEL_LENGTH }}  # long (24 s) or short (15 s), set on the dashboard
+          CLAUDE_WEEKLY_BUDGET: ${{ vars.CLAUDE_WEEKLY_BUDGET }}  # dollars in 7 days, the slider on the dashboard (claude_budget.py)
           PYTHONUNBUFFERED: "1"
           # (the render helpers' token comes from the step above, never as an env var here)
       - name: Stop anything the Reel step left running

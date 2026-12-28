@@ -69,7 +69,8 @@ def claude_ready(making=False, scouts=False):
     except ImportError:
         pass
     try:
-        budget = float((store.CFG.get("reels") or {}).get("claude_weekly_budget_usd") or 0)
+        import claude_budget  # the dashboard's slider, else config.json
+        budget = claude_budget.weekly((store.CFG.get("reels") or {}).get("claude_weekly_budget_usd"))
         pot = scout_pot()
         if scouts and budget and pot:
             used = week_cost(steps=SCOUT_STEPS)

@@ -15,6 +15,10 @@ import { clearTrigger, markTriggered, recent, record, recentlyTriggered } from "
 // cinematography and set library helpers; styles.REQUIRED)
 const REQUIRED_HELPERS = ["rxt-rules", "cinematography", "set-library"];
 
+// The week's Claude budget in dollars (Harish, 2026-12-28), repo variable CLAUDE_WEEKLY_BUDGET; until it is set,
+// config.json counts. The ends are the same in claude_budget.py.
+const BUDGET = { min: 20, max: 125, step: 5 };
+
 const SLOTS = ["next", "morning", "midday", "evening"]; // the choices calendar.yml accepts
 const FORMATS = ["auto", "reel", "carousel"];
 
@@ -135,7 +139,7 @@ const routes = {
 
   // Everything the home page needs in one call.
   "GET /api/overview": async ({ env }) => {
-    const [config, published, latest, autoPublish, reelModel, reelLength, aiLabel, reserve, cal, pub, weekly, health, alertList, queue, slotPlan, reelStyle, postFacebook, postYoutube] = await Promise.all([
+    const [config, published, latest, autoPublish, reelModel, reelLength, aiLabel, reserve, cal, pub, weekly, health, alertList, queue, slotPlan, reelStyle, postFacebook, postYoutube, budgetSet, reelUse, intelUse] = await Promise.all([
       file(env, "config.json", { json: true, fallback: {} }),
       file(env, "posts/published.json", { json: true, fallback: [] }),
       file(env, "posts/latest.json", { json: true, fallback: null }),
@@ -154,6 +158,9 @@ const routes = {
       defaultStyle(env).catch(() => null),
       variable(env, "POST_FACEBOOK").catch(() => undefined), // undefined = could not read; null = never set (off)
       variable(env, "POST_YOUTUBE").catch(() => undefined),
+      variable(env, "CLAUDE_WEEKLY_BUDGET").catch(() => undefined), // undefined = could not read; null = never set
+      file(env, "claude_usage.json", { json: true, fallback: [] }).catch(() => null),
+      file(env, "analytics/intel/claude_usage.json", { json: true, fallback: {} }).catch(() => null),
     ]);
     return json({
       slotPlan, reelStyle, crosspost: { facebook: isTrue(postFacebook), youtube: isTrue(postYoutube), unknown: postFacebook === undefined || postYoutube === undefined },
@@ -164,6 +171,7 @@ const routes = {
       reelModel: reelModel === "sonnet" ? "sonnet" : "opus",
       reelLength: String(reelLength || config.reels?.length || "").trim().toLowerCase() === "short" ? "short" : "long",
       aiLabel: { on: String(aiLabel ?? "").trim().toLowerCase() !== "false", unknown: aiLabel === undefined },
+      claudeBudget: claudeBudget(config, budgetSet, reelUse, intelUse),
       spareReels: { ready: spareReady(reserve), of: config.reels?.reserve ?? 3 },
       runs: [...cal, ...pub, ...weekly, ...health].sort((a, b) => b.created_at.localeCompare(a.created_at)),
       liveEnabled: liveEnabled(env), repo: repo(env), branch: branch(env),
@@ -983,6 +991,16 @@ const routes = {
     return json({ ok: true, reelLength: length });
   },
 
+  // dollars of Claude use the bot may spend in 7 days (claude_budget.py), repo variable CLAUDE_WEEKLY_BUDGET
+  "POST /api/claudebudget": async ({ env, request, session }) => {
+    if (!can.admin(session)) throw new HttpError(403, "only admins can change the Claude budget");
+    const { usd } = await body(request);
+    if (!Number.isInteger(usd) || usd < BUDGET.min || usd > BUDGET.max) throw new HttpError(400, `the budget must be a whole number from ${BUDGET.min} to ${BUDGET.max} dollars`);
+    await setVariable(env, "CLAUDE_WEEKLY_BUDGET", String(usd));
+    await record(env, session, `set the weekly Claude budget to $${usd}`);
+    return json({ ok: true, usd });
+  },
+
   // Meta's AI label on Reels with the AI voice (ai_label.py), repo variable AI_LABEL; on unless "false"
   "POST /api/ailabel": async ({ env, request, session }) => {
     if (!can.admin(session)) throw new HttpError(403, "only admins can change the AI label");
@@ -1028,6 +1046,19 @@ function redirectHome(message) {
 // spare Reels whose video GitHub still keeps (reserve.py KEEP_DAYS)
 function spareReady(list) {
   return (Array.isArray(list) ? list : []).filter((x) => x && Date.now() - Date.parse(x.made_at) < 25 * 864e5).length;
+}
+
+// The weekly Claude budget as the bot reads it (claude_budget.weekly), what the last 7 days used (reels3d.week_spend)
+// and the part still kept for the trend search (intel/ai.py held_for_scouts), which Reels can't use.
+function claudeBudget(config, set, reelUse, intelUse) {
+  const n = String(set ?? "").trim() === "" ? NaN : Number(set);
+  const usd = Number.isFinite(n) ? Math.min(Math.max(n, BUDGET.min), BUDGET.max) : Number(config.reels?.claude_weekly_budget_usd ?? 90);
+  const week = (list) => (Array.isArray(list) ? list : []).filter((u) => u && Date.now() - Date.parse(u.at) < 7 * 864e5);
+  const sum = (list) => list.reduce((t, u) => t + (Number(u.cost_usd) || 0), 0);
+  const research = week(intelUse?.runs), scouts = research.filter((u) => /^(scout-|trend-check|trend-ideas)/.test(u.step || ""));
+  const used = reelUse && intelUse ? Math.round((sum(week(reelUse)) + sum(research)) * 100) / 100 : null; // null = could not read
+  const pot = (config.intel?.ai ?? "claude") === "claude" ? Number(config.intel?.scout_budget_usd ?? 6) : 0;
+  return { ...BUDGET, usd, used, held: Math.max(0, pot - sum(scouts)), unknown: set === undefined };
 }
 
 // read a repo switch the way the bot does (crosspost.switched_on): " TRUE " counts as on

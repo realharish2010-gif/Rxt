@@ -36,7 +36,7 @@ Everything here is free on Cloudflare's free plan (100,000 requests a day, 1,000
 |---|---|
 | `viewer` | See everything |
 | `editor` | Also make new posts, approve drafts, remake Reels in another style and pick Reel styles |
-| `admin` | Also switch between auto-publish and manual approval, and add Reel styles and helper skills (a style can bring code that runs in the Reel job) |
+| `admin` | Also switch between auto-publish and manual approval, set the weekly Claude budget, and add Reel styles and helper skills (a style can bring code that runs in the Reel job) |
 
 You set them with three lists (see step 3). An entry is an email address (`asha@company.com`), a whole domain (`@company.com`), or a GitHub username (`gh:asha-dev`, only if you turn on GitHub sign-in). Anyone on no list cannot sign in. Changes take effect straight away, even for people already signed in.
 
@@ -54,7 +54,7 @@ You need a free Cloudflare account and a Google account. Do the steps in order.
 4. **Repository permissions**:
    - **Actions**: Read and write (to start posts and see runs)
    - **Contents**: Read and write (to read posts and reports, and to save uploads to the Queue). Read-only still works for everything except the Queue and Slots.
-   - **Variables**: Read and write (for the publishing-mode switch)
+   - **Variables**: Read and write (for the switches and the weekly Claude budget on the Overview)
    - **Issues**: Read and write (to show the bot's failure alerts and mark them fixed)
    - Metadata: Read-only is added automatically.
    Leave everything else as *No access*.
