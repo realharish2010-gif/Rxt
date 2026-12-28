@@ -70,9 +70,10 @@ real story where each moment is **caused by** the one before it.
   jeyippa? (Who wins?)".
 - **"Yaaru jeyippa? (Who wins?)" has its own shape** (added 2026-12-22), and where it differs from
   this helper its brief wins: two characters who want the same thing and return every episode,
-  15 to 18 seconds, at most 12 lines of text, the sum and both choices in the first frame, a turn
-  near second 7, and the exact answer as the very last thing (no loop ending, no comment question
-  and no "Follow RXT" in the video; those go in the caption).
+  16 to 19 seconds, at most 15 lines of text, the sum and both choices in the first frame, a turn
+  near second 7, and at the end the exact answer, the new score and the next race as a question
+  (Harish, 2026-12-28: a numbered series). No loop ending, no comment question and no "Follow RXT"
+  in the video; those go in the caption.
 - Relatable and fun beats preachy: humour, Indian everyday life, ₹ amounts.
 
 ## The opening

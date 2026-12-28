@@ -10,7 +10,8 @@ page, or for one Reel on New post. "Bot decides" takes turns through all of them
 
 "Yaaru jeyippa? (Who wins?)" (`who-wins.md`) is a series: the same two characters, Kaasu and Velli,
 return every time with their own voices (`voice.py` CAST), and it never shows investment growth
-(`genres.NO_GROWTH`).
+(`genres.NO_GROWTH`). Its Reels are numbered episodes with a running score, and each ends on the next race
+(`series.py`, Harish, 2026-12-28). Only episodes that were posted count.
 
 "Viral Trend" (`viral-trend.md`) recreates one live internet trend as it is (`viral.py`). It takes its trends from
 the trend engine (`intel/discover.py`), looks at real examples first, and skips its turn when no trend is good
