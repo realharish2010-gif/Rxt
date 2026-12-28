@@ -51,15 +51,15 @@
     if (!lite || !inApp()) return; var ok = W <= 700; root.classList.toggle("strip-on", ok); if (!runs) { long_ = make("div", "w-strip app-only"); band.insertAdjacentElement("beforebegin", long_); runs = window.RXTReel.run(long_, RV); cap = window.RXTReel.cap(band, { ver: RV, drag: drag, tap: function (o) { pluck(o ? 294 : 196, .5); buzz(o ? [10, 40, 16] : 12); } }); }
     if (!ok) { runs.set([]); return; } var k = W / 390, d = light() ? "d" : "", E = Math.round(620 * k), end = Math.max(H, foot ? foot.offsetTop + foot.offsetHeight : 0), o = [{ src: "/silk/reel/app/" + route + d + "-0", top: 0, h: E + 1 }], b = "/silk/reel/app/b" + (HD.side(route) > 0 ? "r" : "l") + d + "-", seq = [[0, 0], [1, 0], [1, 1], [0, 1]];
     for (var y = E, i = 0; y < end; y += E, i++) { var q = seq[i % 4]; o.push({ src: b + q[0], top: y, h: E + 1, flip: q[1] }); } long_.style.height = end + "px"; runs.set(o);
-    var p = HD.pill(route, W, 560 * k), at = where(p, k); cap.set("/silk/reel/app/p-" + route + "-", 14, at[0] - 195 * k, at[1] - 192 * k, p.a);
+    var p = HD.pill(route, W, 560 * k), at = where(p, k); cap.set("/silk/reel/app/p-" + route + "-", 14, at[0] - 195 * k, at[1] - 192 * k, p.a, at[2]);
   }
   /* the pill never lies on a word: it rests between the title and the text under it, or beside the lowest button when they are close */
   function where(p, k) {
     var L = HD.lines(route, W, 560 * k), end = L[L.length - 1].y, top = 1e5, low = null;
     $$(".page-head p, .page-head .ph-hello, .page-head .btn, .page-head button", page).forEach(function (e) { var r = e.getBoundingClientRect(); if (!r.width) return; var t = r.top + window.scrollY; top = Math.min(top, t); if (e.matches(".btn, button")) { if (!low) low = [r.right, t, r.bottom + window.scrollY]; else { low[0] = Math.max(low[0], r.right); low[1] = Math.min(low[1], t); low[2] = Math.max(low[2], r.bottom + window.scrollY); } } });
-    if (top - end >= 74 || !low) return [clamp(p.x, 82 * k, W - 82 * k), Math.max(end + 50 * k, Math.min(p.y + 40 * k, (end + top) / 2 + 6))]; return [Math.max((low[0] + W) / 2, low[0] + 74 * k), (low[1] + low[2]) / 2];
+    var gap = top - end; if (gap >= 78 || !low) return [clamp(p.x, 80 * k, W - 80 * k), end + gap / 2 + 4, clamp(gap / (116 * k), .7, 1)]; return [Math.max((low[0] + W) / 2, low[0] + 78 * k), (low[1] + low[2]) / 2, clamp((W - low[0]) / (150 * k), .7, 1)];
   }
-  var RV = "?1"; if (lite && "ResizeObserver" in window) { var lt = 0, lo = new ResizeObserver(function () { clearTimeout(lt); lt = setTimeout(lay, 60); }); lo.observe(page); }
+  var RV = "?2"; if (lite && "ResizeObserver" in window) { var lt = 0, lo = new ResizeObserver(function () { clearTimeout(lt); lt = setTimeout(lay, 60); }); lo.observe(page); }
   function rest() { calm = $$(".page-head p, .ph-hello", page).map(function (e) { var r = e.getBoundingClientRect(); return [r.left - 20, r.top + window.scrollY - 14, r.width + 40, r.height + 28]; }).slice(0, 3); }
   var ys = Y, yt = 0; job(function (t, dt) { var y = window.scrollY; V = lerp(V, (y - ys) / Math.max(.008, dt), 1 - Math.exp(-14 * dt)); ys = y; Y = y; return Math.abs(V) > 8; });
 

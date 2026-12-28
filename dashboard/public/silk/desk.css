@@ -333,7 +333,7 @@ body.app input[type="file"]::file-selector-button { padding: 10px 20px 9px; bord
 .choice > span { padding: 20px 24px 18px; } .choice > span::before { inset: 1px; border-radius: 21px; -webkit-mask: none; mask: none; } .choice > span::after { inset: 0; border: 24px solid transparent; border-image: var(--pane) 48 fill / 24px stretch; } .choice > input:checked + span::after { border-image-source: url(/silk/pane-rim.webp?1); }
 /* night and day: the same tube of glass */
 .desk-mode { width: 74px; height: 42px; border-radius: 99px; } .desk-mode::before { border: solid transparent; border-width: 0 21px; border-image: var(--pl) 0 75 fill / 0 21px stretch; } .desk-mode i { left: 9px; top: 9px; } html[data-desk="light"] .desk-mode i { transform: translateX(32px); }
-.rc-sub { white-space: nowrap; } .rc-sub b { margin-left: 16px; padding-left: 15px; font: inherit; color: var(--leaf); background: radial-gradient(circle at 4px 55%, var(--leaf) 0 3px, transparent 3.6px); }
+.rc-sub { white-space: nowrap; } .rc-sub b { display: inline; margin-left: 16px; padding-left: 15px; font: inherit; color: var(--leaf); background: radial-gradient(circle at 4px 55%, var(--leaf) 0 3px, transparent 3.6px); }
 /* small round tools: close, back and forward, play */
 .modal-close, .nav-arrow { color: var(--text); } .modal-close::before, .nav-arrow::before { background: var(--orb) 50% / 100% 100% no-repeat; }
 @media (max-width: 860px) { .seg button { padding-inline: 16px; font-size: 20px; } #xpost { gap: 9px; } #xpost button { height: 50px; padding: .06em 20px 0 52px; font-size: 21px; } #xpost button::before { left: 9px; } .choice > span { padding: 16px 20px 14px; } }
@@ -348,4 +348,4 @@ html.lite body.app .ph-hand { transform: translate3d(0, -50%, 0); }
   .ov-pair > .card:first-child { display: flex; flex-direction: column; } .ov-pair .fn-grid { flex: 1; } .ov-pair :is(.fn-names, .fn-day) { grid-template-rows: repeat(var(--rows), minmax(74px, 1fr)) auto; }
   .ov-pair .fn-grid .fn::after { width: min(92%, 62px); height: 38px; --sc: 5px; } .ov-pair .fn-names span { font-size: 26px; }
 }
-@media (max-width: 700px) { .ph-hello { font-size: 32px; margin-bottom: 4px; } body.app .page-head > .row { gap: 8px; } body.app .page-head > .row .btn { --h: 46px; } }
+@media (max-width: 700px) { .ph-hello { font-size: 32px; margin-bottom: 4px; } body.app .page-head > .row { gap: 8px; } html.strip-on body.app[data-route="styles"] { --band: 162vw; } body.app[data-route="styles"] .page-head > .row { flex-direction: column; align-items: flex-start; } body.app .page-head > .row .btn { --h: 46px; } }
