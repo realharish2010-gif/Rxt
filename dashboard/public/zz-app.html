@@ -14,10 +14,10 @@
   <link rel="preconnect" href="https://raw.githubusercontent.com" crossorigin>
   <script src="/zz-mock.js"></script>
   <script src="/loader.js"></script>
-  <link rel="stylesheet" href="/silk/kit.css?6">
-  <link rel="stylesheet" href="/silk/site.css?6">
-  <link rel="stylesheet" href="/reels.css?6">
-  <link rel="stylesheet" href="/silk/desk.css?6">
+  <link rel="stylesheet" href="/silk/kit.css?7">
+  <link rel="stylesheet" href="/silk/site.css?7">
+  <link rel="stylesheet" href="/reels.css?7">
+  <link rel="stylesheet" href="/silk/desk.css?7">
 </head>
 <body class="landing">
   <!-- First visit per tab: a branded loader (CSS only; loader.js decides if it plays, it always lifts itself). -->
@@ -73,7 +73,7 @@
     <main class="landing-only" id="top">
       <!-- The opening: AUTOPILOT cast in glass on RXT green silk (silk/world.js). The pill is the lamp: drag it, flick it, tap it open. -->
       <section class="open" id="open" data-name="Autopilot" aria-labelledby="hero-title">
-        <picture class="w-pic" aria-hidden="true"><source media="(max-width: 860px), (max-aspect-ratio: 43/50)" srcset="/silk/open-tall.webp?6"><img src="/silk/open-wide.webp?6" alt="" fetchpriority="high" decoding="async"></picture>
+        <picture class="w-pic" aria-hidden="true"><source media="(max-width: 860px), (max-aspect-ratio: 43/50)" srcset="/silk/open-tall.webp?7"><img src="/silk/open-wide.webp?7" alt="" fetchpriority="high" decoding="async"></picture>
         <canvas class="w-gl" aria-hidden="true"></canvas>
         <div class="o-weights" aria-hidden="true"><span>Shares ×5</span><span>Saves ×3</span><span>Comments ×2</span><span>Reach ×1</span><span>Measured after 3 days</span></div>
         <h1 class="sr-only" id="hero-title">RXT's Instagram, on Autopilot, with you in charge</h1>
@@ -101,7 +101,7 @@
 
       <!-- Featured Reels: reels.js builds the shelf from reels/reels.json. -->
       <section class="reels" id="reels" data-tone="ink" data-name="Reels" aria-labelledby="reels-title" aria-roledescription="carousel">
-        <img class="drape d-river" src="/silk/river.webp?6" width="1600" height="1000" alt="" loading="lazy" decoding="async" data-drift=".10">
+        <img class="drape d-river" src="/silk/river.webp?7" width="1600" height="1000" alt="" loading="lazy" decoding="async" data-drift=".10">
         <div class="reels-light" aria-hidden="true"></div>
         <div class="reels-head">
           <h2 class="fx" id="reels-title" data-w="92">Fresh from the feed</h2>
@@ -120,7 +120,7 @@
 
       <!-- The formula: five cords, each as thick as its weight. -->
       <section class="st st-formula" id="formula" data-name="The formula" aria-labelledby="formula-title">
-        <h2 class="say" id="formula-title" data-words><span class="ln">Every post <em>is</em></span> <span class="ln ln-2">measured.</span> <span class="ln ln-3"><em>The next one</em> learns.</span></h2>
+        <h2 class="say" id="formula-title" data-words><span class="ln">Every post <em>is</em></span> <span class="ln ln-2 fx cut" data-w="118">Measured.</span> <span class="ln ln-3"><em>The next one</em> learns.</span></h2>
         <div class="strings" id="strings">
           <canvas aria-hidden="true"></canvas>
           <dl class="wts" aria-label="How a post is scored">
@@ -132,18 +132,18 @@
           </dl>
         </div>
         <div class="tally-foot">
-          <div class="tally" id="score" aria-hidden="true"><span class="score-n cut">0</span><span class="score-t hand">Run across the strings to score a post.</span></div>
+          <div class="tally" id="score" aria-hidden="true"><span class="score-n cut">0</span><span class="score-t hand">Run across the cords to score a post.</span></div>
           <p class="note" data-reveal>Three days after a post goes out, its reach, saves, shares and comments come back and are weighed. The calendar then leans toward what worked, and keeps trying a few new ideas.</p>
         </div>
       </section>
 
       <!-- The routine: an engraved dial with four stops. -->
       <section class="st st-routine" id="routine" data-name="The routine" aria-labelledby="routine-title">
-        <img class="drape d-swag" src="/silk/swag.webp?6" width="1100" height="1000" alt="" loading="lazy" decoding="async" data-drift="-.08">
+        <img class="drape d-swag" src="/silk/swag.webp?7" width="1100" height="1000" alt="" loading="lazy" decoding="async" data-drift="-.08">
         <h2 class="fx" id="routine-title" data-w="96">Four steps,|every slot</h2>
         <div class="dial" id="dial" role="slider" tabindex="0" aria-label="The routine, step by step" aria-valuemin="1" aria-valuemax="4" aria-valuenow="1" aria-valuetext="Plan">
           <canvas class="dial-plate" aria-hidden="true"></canvas>
-          <img class="dial-bezel" src="/silk/bezel.avif?6" width="1400" height="1400" alt="" loading="lazy" decoding="async">
+          <img class="dial-bezel" src="/silk/bezel.avif?7" width="1400" height="1400" alt="" loading="lazy" decoding="async">
           <span class="dial-knob" aria-hidden="true"></span>
         </div>
         <ol class="turns">
@@ -156,7 +156,7 @@
 
       <!-- Two giant rows on a length of silk: they slide with scroll and can be thrown. A signature writes itself across them. -->
       <div class="band" id="band" data-name="Every day" aria-hidden="true">
-        <img class="band-silk" src="/silk/band.webp?6" width="1600" height="820" alt="" loading="lazy" decoding="async">
+        <img class="band-silk" src="/silk/band.webp?7" width="1600" height="820" alt="" loading="lazy" decoding="async">
         <div class="band-row band-row--1"><div class="band-track"><span>Plan it <i></i> Make it <i></i> Approve it <i></i> Learn from it <i></i> </span></div></div>
         <div class="band-row band-row--2 hand"><div class="band-track"><span>three posts a day <i></i> every day <i></i> </span></div></div>
         <span class="band-sign">RXT</span>
@@ -170,7 +170,7 @@
           <p class="label-hint hand" aria-hidden="true">Slide the glass over the fine print.</p>
         </div>
         <div class="label-desk" id="desk">
-          <img class="drape d-cuff" src="/silk/cuff.webp?6" width="1000" height="760" alt="" loading="lazy" decoding="async" data-drift=".05">
+          <img class="drape d-cuff" src="/silk/cuff.webp?7" width="1000" height="760" alt="" loading="lazy" decoding="async" data-drift=".05">
           <div class="rx-paper" role="group" aria-label="The daily limits">
             <div class="rx-paper-head"><span class="rx-mark" aria-hidden="true">Rx</span><span>RXT Marketing desk</span><span class="rx-paper-no">No. 001</span></div>
             <p class="micro" aria-hidden="true"><span>Every action logged by name. Every post measured after three days. One each, morning, midday, evening. At least 150 minutes apart. </span></p>
@@ -185,7 +185,7 @@
             <div class="rx-paper-sign"><span class="rx-signature" aria-hidden="true">RXT</span><small>Educational content only. Not personalised financial advice.</small></div>
             <span class="foil" aria-hidden="true"><i>RXT</i></span>
           </div>
-          <div class="loupe" id="loupe" aria-hidden="true"><div class="loupe-glass"><div class="loupe-view"></div><span class="loupe-shine"></span></div><img src="/silk/loupe.avif?6" width="1200" height="1200" alt="" loading="lazy" decoding="async" draggable="false"></div>
+          <div class="loupe" id="loupe" aria-hidden="true"><div class="loupe-glass"><div class="loupe-view"></div><span class="loupe-shine"></span></div><img src="/silk/loupe.avif?7" width="1200" height="1200" alt="" loading="lazy" decoding="async" draggable="false"></div>
         </div>
       </section>
 
@@ -195,8 +195,8 @@
           <canvas class="rosette" id="rosette" aria-hidden="true"></canvas>
           <h2 id="handover-title"><span class="hand">Your call</span> <span class="fx" data-w="104" data-cw="no">meets its work.</span></h2>
           <div class="hands" aria-hidden="true">
-            <span class="hand-side hand-side--l"><img src="/silk/cuff.webp?6" width="1000" height="760" alt="" loading="lazy" decoding="async"><span class="palm palm--l"></span></span>
-            <span class="hand-side hand-side--r"><img src="/silk/cuff.webp?6" width="1000" height="760" alt="" loading="lazy" decoding="async"><span class="palm palm--r"></span></span>
+            <span class="hand-side hand-side--l"><img src="/silk/cuff.webp?7" width="1000" height="760" alt="" loading="lazy" decoding="async"><span class="palm palm--l"></span></span>
+            <span class="hand-side hand-side--r"><img src="/silk/cuff.webp?7" width="1000" height="760" alt="" loading="lazy" decoding="async"><span class="palm palm--r"></span></span>
             <canvas class="thread" id="thread"></canvas>
           </div>
           <p class="note" data-reveal>The bot plans, makes and measures. You set the rules and give the final yes. Every post starts where the two meet.</p>
@@ -205,7 +205,7 @@
 
       <!-- Take it from here: flip the coin, or slide to sign in. -->
       <section class="st st-cta" id="start" data-name="Take it from here" aria-labelledby="cta-title">
-        <img class="drape d-rise" src="/silk/rise.webp?6" width="1600" height="800" alt="" loading="lazy" decoding="async" data-drift="-.06">
+        <img class="drape d-rise" src="/silk/rise.webp?7" width="1600" height="800" alt="" loading="lazy" decoding="async" data-drift="-.06">
         <h2 class="fx" id="cta-title" data-w="112">Take it|from here.</h2>
         <div class="coin" id="coin">
           <span class="coin-shadow" aria-hidden="true"></span>
@@ -284,15 +284,15 @@
   <div id="toast" class="toast" role="status" hidden></div>
 
   <!-- intel.js, find.js, the landing page's scripts and the 3D are fetched when they are needed (app.js, loader.js) -->
-  <script src="/silk/kit.js?6"></script>
-  <script src="/silk/world.js?6"></script>
-  <script src="/silk/heads.js?6"></script>
-  <script src="/silk/threads.js?6"></script>
-  <script src="/silk/feel.js?6"></script>
+  <script src="/silk/kit.js?7"></script>
+  <script src="/silk/world.js?7"></script>
+  <script src="/silk/heads.js?7"></script>
+  <script src="/silk/threads.js?7"></script>
+  <script src="/silk/feel.js?7"></script>
   <script src="/landing.js"></script>
   <script src="/markdown.js"></script>
-  <script src="/silk/dose.js?6"></script>
+  <script src="/silk/dose.js?7"></script>
   <script src="/app.js"></script>
-  <script src="/silk/desk.js?6"></script>
+  <script src="/silk/desk.js?7"></script>
 </body>
 </html>

@@ -17,12 +17,12 @@
 }
 .reels-light { position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; -webkit-mask: linear-gradient(transparent, #000 34%, #000 62%, transparent 96%); mask: linear-gradient(transparent, #000 34%, #000 62%, transparent 96%); }
 .reels-light i { position: absolute; inset: -9% -7%; background: center / 100% 100% no-repeat; opacity: 0; visibility: hidden; }
-.reels-light { opacity: 0.62; }
+.reels-light { opacity: 0.30; }
 
-.reels .d-river { left: -4%; top: -9%; width: max(74vw, 900px); height: auto; }
+.reels .d-river { left: -2%; top: -7%; width: max(104vw, 900px); height: auto; }
 .reels-head { position: relative; margin: 0 0 clamp(30px, 6vh, 70px); padding: 0 calc(var(--g) + 30px) 0 var(--g); }
 .reels-head h2 { font-size: clamp(60px, 14.6vw, 280px); text-shadow: 0 8px 50px rgba(0, 14, 8, 0.75); }
-.reels-head p { position: relative; z-index: 1; margin: -0.34em 0 0 auto; width: max-content; max-width: 100%; font-size: clamp(24px, 2.7vw, 50px); line-height: 1.05; --opsz: 44; color: var(--gold); text-shadow: 0 2px 20px rgba(0, 14, 8, 0.95), 0 0 5px rgba(0, 14, 8, 0.8); }
+.reels-head p { position: relative; z-index: 1; margin: -0.34em 0 0 auto; width: max-content; max-width: 100%; font-size: clamp(24px, 2.7vw, 50px); line-height: 1.05; --opsz: 26; color: var(--gold); text-shadow: 0 2px 20px rgba(0, 14, 8, 0.95), 0 0 5px rgba(0, 14, 8, 0.8); }
 
 /* ---------------------------------------------------------------- the shelf */
 .reels-rail {
@@ -75,7 +75,7 @@
 .reel-watch-ic svg { width: 100%; height: 100%; }
 .reel-watch-t { font: 460 1em/1 var(--hand); font-style: italic; letter-spacing: 0; font-feature-settings: "lnum", "tnum"; color: #5a3400; }
 @media (hover: hover) and (pointer: fine) { .reel-watch:hover .reel-watch-ic { transform: translateX(calc(var(--h) * 0.27)) scale(1.1); } }
-.reel-facts { margin-top: 24px; font: 440 21px/1.1 var(--hand); font-style: italic; color: rgba(255, 255, 255, 0.86); }
+.reel-facts { margin-top: 24px; font: 440 21px/1.15 var(--hand); font-style: italic; text-wrap: balance; color: rgba(255, 255, 255, 0.86); }
 .reel-facts b { font: 400 34px/0.9 var(--flex); font-variation-settings: "wdth" 86; letter-spacing: 0.01em; color: var(--gold); }
 .reel-link { position: relative; padding: 12px 0; font: 440 23px/1.1 var(--hand); font-style: italic; color: var(--text); text-decoration: none; }
 .reel-link span { background: linear-gradient(var(--gold), var(--gold)) 0 100% / 100% 1px no-repeat; padding-bottom: 3px; transition: background-size 0.5s var(--out); }
