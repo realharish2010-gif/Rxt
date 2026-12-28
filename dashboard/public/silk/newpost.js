@@ -62,7 +62,7 @@
     var form = $("#new-form", P); if (!form || form._np) return; form._np = 1;
     var head = $(":scope > .page-head", P), grid = form.parentNode, will = $("#prediction", P), mini = $("#today-mini", P), day = mini && mini.closest(".card"), go = $("#go", form), w = {}, was = "";
     var box = D.createElement("section"), line = D.createElement("p"), foot = D.createElement("div"); box.className = "np"; box.setAttribute("aria-label", "Make a new post"); line.className = "np-line"; line.setAttribute("aria-live", "polite"); foot.className = "np-foot";
-    P.insertBefore(box, P.firstChild); box.appendChild(make("div", "np-bed", '<picture><source media="(max-width: 900px)" srcset="/silk/land/cap-tall-b.webp?1"><img src="/silk/land/cap-wide-b.webp?1" alt="" decoding="async"></picture>'));
+    P.insertBefore(box, P.firstChild); box.appendChild(make("div", "np-bed", '<picture><source media="(max-width: 900px)" srcset="/silk/land/cap-tall-b.webp?2"><img src="/silk/land/cap-wide-b.webp?2" srcset="/silk/land/cap-wide-b-m.webp?2 1500w, /silk/land/cap-wide-b.webp?2 2240w" sizes="100vw" alt="" decoding="async"></picture>'));
     if (head) box.appendChild(head); box.appendChild(line); box.appendChild(form); box.appendChild(foot); form.className = "np-form"; go.className = "np-cap";
     ["slot", "format", "genre", "style"].forEach(function (k, i) {
       var f = form[k], e = f && (f.options ? f : f[0] || f), set = e && e.closest("fieldset");
