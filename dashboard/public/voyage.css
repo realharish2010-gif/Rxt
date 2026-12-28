@@ -109,6 +109,7 @@ html[data-light="evening"] i[data-l="evening"], html[data-light="night"] i[data-
 .hotspot-card b { display: block; font: 400 24px/1.05 var(--serif); color: #ffd667; margin-bottom: 5px; }
 .hotspot.flip .hotspot-card { left: auto; right: 34px; border-radius: 16px 3px 16px 16px; transform: translate(10px, -50%) scale(0.94); transform-origin: right center; }
 .hotspot:hover .hotspot-card, .hotspot:focus-visible .hotspot-card, .hotspot.open .hotspot-card { opacity: 1; visibility: visible; transform: translate(0, -50%); }
+.hotspot:is(:hover, :focus-visible, .open) { z-index: 2; } .hotspots.reading .hotspot:not(.open) { opacity: 0; pointer-events: none; }
 .hotspot:focus-visible { outline: 3px solid #fff; border-radius: 50%; }
 
 /* clouds: cotton, drifting; the near ones pass in front of the lens */

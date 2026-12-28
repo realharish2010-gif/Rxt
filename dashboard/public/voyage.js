@@ -219,7 +219,7 @@
     var sx = W.spring(-0.4, 9, 0.9), sy = W.spring(0.3, 9, 0.85), yaw = W.spring(-20, 22, 0.8), tilt = W.spring(0, 26, 0.6), scl = W.spring(1, 14, 1), open = W.spring(0, 60, 0.62), gust = 0;
     // where it flies while the day goes round: [scroll, x, y, size, yaw]
     var WIDE = [[0, 0.765, 0.235, 0.9, -24], [0.13, 0.86, 0.22, 0.7, -8], [0.3, 0.25, 0.2, 0.74, -52], [0.5, 0.75, 0.19, 0.8, -18], [0.72, 0.28, 0.19, 0.72, -50], [0.92, 0.7, 0.26, 0.86, -20], [1, 0.84, 0.12, 0.8, -6]];
-    var TALL = [[0, 0.52, 0.53, 0.86, -26], [0.13, 0.6, 0.3, 0.72, -10], [0.3, 0.36, 0.42, 0.7, -48], [0.5, 0.64, 0.4, 0.74, -18], [0.72, 0.36, 0.42, 0.7, -48], [0.9, 0.58, 0.42, 0.86, -20], [1, 0.7, 0.2, 0.8, -8]];
+    var TALL = [[0, 0.52, 0.552, 0.8, -26], [0.13, 0.6, 0.3, 0.72, -10], [0.3, 0.36, 0.42, 0.7, -48], [0.5, 0.64, 0.4, 0.74, -18], [0.72, 0.36, 0.42, 0.7, -48], [0.9, 0.58, 0.42, 0.86, -20], [1, 0.7, 0.2, 0.8, -8]];
     function fly(v) {
       var K = tall ? TALL : WIDE, i = 0;
       while (i < K.length - 2 && v > K[i + 1][0]) i++;
@@ -234,7 +234,7 @@
     });
     grab.addEventListener("pointerenter", function () { yaw.v += 60; tilt.v -= 26; });
     spots.forEach(function (s) {
-      s.addEventListener("click", function () { var on = !s.classList.contains("open"); spots.forEach(function (o) { o.classList.remove("open"); }); s.classList.toggle("open", on); });
+      s.addEventListener("click", function () { var on = !s.classList.contains("open"); spots.forEach(function (o) { o.classList.remove("open"); }); s.classList.toggle("open", on); spotBox.classList.toggle("reading", on); });
     });
     document.addEventListener("pointerdown", function (e) { if (!e.target.closest || !e.target.closest(".hotspot")) spots.forEach(function (o) { o.classList.remove("open"); }); });
 
@@ -300,7 +300,7 @@
       wordTop = tall ? h * 0.165 : h * 0.29 + (h * 0.46 - size) * 0.35;
       stage.style.setProperty("--wt", wordTop.toFixed(0) + "px");
       stage.style.setProperty("--ha", tall ? "9%" : "13.5%");
-      stage.style.setProperty("--hx", tall ? "9vw" : "5vw"); stage.style.setProperty("--hy", tall ? Math.round(h * 0.165 + words[0].size * 1.5) + "px" : Math.round(h * 0.135 + Math.min(104, Math.max(34, w * 0.054)) * 0.82) + "px");
+      stage.style.setProperty("--hx", tall ? "9vw" : "5vw"); stage.style.setProperty("--hy", tall ? Math.round(h * 0.165 + words[0].size * 1.43) + "px" : Math.round(h * 0.135 + Math.min(104, Math.max(34, w * 0.054)) * 0.82) + "px");
       top0 = sec.getBoundingClientRect().top + window.scrollY; span = Math.max(1, sec.offsetHeight - h);
       var a = road(0), pts = [];
       for (var i = 0; i <= 24; i++) { a = road(i / 24); pts.push(a[0].toFixed(0) + " " + a[1].toFixed(0)); }
