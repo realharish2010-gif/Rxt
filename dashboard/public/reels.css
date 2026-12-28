@@ -19,7 +19,8 @@
 /* the sheet fades into the dark page below it, so there is no edge to see */
 .reels::before {
   content: ""; position: absolute; inset: 0; z-index: -2; background: var(--night);
-  -webkit-mask: linear-gradient(#000 calc(100% - 120px), transparent); mask: linear-gradient(#000 calc(100% - 120px), transparent);
+  --fade: linear-gradient(0deg, transparent, rgba(0, 0, 0, 0.12) 24px, rgba(0, 0, 0, 0.44) 62px, rgba(0, 0, 0, 0.8) 96px, rgba(0, 0, 0, 0.97) 126px, #000 160px);
+  -webkit-mask: var(--fade); mask: var(--fade);
 }
 /* while it covers the whole screen, what's behind it rests (story.js says when): that keeps the slider smooth */
 body.landing.is-covered :is(.contours, .aura, .hero-3d) { visibility: hidden; }
@@ -76,9 +77,9 @@ body.landing.is-covered .grain { animation-play-state: paused; }
   display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding-bottom: 84px;
   opacity: 0; visibility: hidden; -webkit-user-select: text; user-select: text; cursor: auto;
 }
-.reel-kind { font: 600 14.5px/1.3 var(--sans); letter-spacing: -0.005em; color: color-mix(in srgb, var(--tint) 82%, #fff); }
+.reel-kind { font: 600 14.5px/1.3 var(--sans); letter-spacing: -0.005em; color: color-mix(in srgb, var(--tint) 68%, #fff); }
 .reel-title { margin: 12px 0 18px; font: 400 clamp(40px, 4.35vw, 72px)/0.96 var(--serif); letter-spacing: -0.018em; text-wrap: balance; color: #f3f5f0; }
-.reel-line { font: 400 clamp(16px, 1.18vw, 18px)/1.5 var(--sans); letter-spacing: -0.008em; color: rgba(255, 255, 255, 0.8); text-wrap: pretty; }
+.reel-line { font: 400 clamp(16px, 1.18vw, 18px)/1.5 var(--sans); letter-spacing: -0.008em; color: rgba(255, 255, 255, 0.86); text-wrap: pretty; }
 /* what you can do with it */
 .reel-does { display: flex; align-items: center; gap: 10px 24px; margin-top: 30px; }
 .reel-watch {
@@ -95,7 +96,7 @@ body.landing.is-covered .grain { animation-play-state: paused; }
   .reel-watch:hover { background: var(--gold); scale: 1.035; }
   .reel-watch:hover .reel-watch-ic svg { transform: scale(1.12); }
 }
-.reel-facts { margin-top: 26px; font: 400 14.5px/1.45 var(--sans); color: rgba(255, 255, 255, 0.62); font-variant-numeric: tabular-nums; }
+.reel-facts { margin-top: 26px; font: 400 14.5px/1.45 var(--sans); color: rgba(255, 255, 255, 0.74); font-variant-numeric: tabular-nums; }
 .reel-facts b { font-weight: 650; color: #fff; }
 .reel-link { padding: 12px 0; font: 500 15px/1.3 var(--sans); color: #eef1ea; }
 .reel-link span { background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat; padding-bottom: 2px; transition: background-size 0.5s var(--ease-out); }
