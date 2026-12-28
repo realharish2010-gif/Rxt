@@ -57,7 +57,7 @@
       var still = calmer.matches, T = (t - t0) / 1000 * (still ? .12 : 1) + 9, r = host.getBoundingClientRect(), roll = clamp(-r.top / h, 0, 1);
       spring(S.x, S.tx, S.held ? 300 : 30, dt, S.held ? 1 : .55); spring(S.y, S.ty, S.held ? 300 : 30, dt, S.held ? 1 : .55); spring(S.open, S.o, 70, dt, .62); spring(S.moon[0], -.45 + S.mx * .5, 22, dt); spring(S.moon[1], .62 + S.my * .25, 22, dt); spring(S.level, 1 + (S.o ? .18 : 0), 9, dt); S.sp *= Math.exp(-1.5 * dt); S.spin += (S.sp + (still ? 0 : .12)) * dt; spring(S.f[2], S.fi, 40, dt);
       var R = pose.R, px = pose.x + S.x[0] + (still ? 0 : Math.sin(T * .43) * R * .07), py = pose.y + S.y[0] + (still ? 0 : Math.sin(T * .61) * R * .06) + roll * .5, ang = pose.a + S.x[1] * -.05 + (still ? 0 : Math.sin(T * .37) * .03) - roll * 1.1 + S.a[0]; S.now = [px, py, R, ang];
-      if (Ls) { spring(S.at, S.px === null ? clamp((px / asp * .5 + .5) * .94, .1, .9) : S.px, 60, dt); spring(S.amp, S.px === null ? 56 : 78, 40, dt); letters(); }
+      if (Ls) { spring(S.at, S.px === null ? clamp((px / asp * .5 + .5) * .94, .1, .9) : S.px, 60, dt); spring(S.amp, (S.px === null ? 56 : 78) * (Ls[0].t.length > 12 ? .72 : 1), 40, dt); letters(); }
       S.touch.forEach(function (k) { if (k[3] > 0) { k[2] += dt; k[3] = Math.max(0, k[3] - dt * .45); } });
       var ax = [Math.cos(ang), Math.sin(ang), pose.tz === undefined ? .24 : pose.tz, Math.max(0, S.open[0]) * R * 1.35], pl = [px, py, R, R * 1.42], moon = [S.moon[0][0], S.moon[1][0]], tch = [].concat.apply([], S.touch);
       run("cloth", cl.b, cl.w, cl.h, { uRes: [cl.w, cl.h], uAsp: asp, uTime: T, uTouch: tch, uPill: pl, uAxis: ax, uCalm: calm });
