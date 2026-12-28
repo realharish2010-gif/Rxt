@@ -57,7 +57,7 @@ body.app .page-head > .ph-hands { z-index: -1; width: min(1180px, 66vw); left: a
 body.app .page-head > .ph-hands .ph-hand { background: linear-gradient(90deg, #8a6a33, #e6cb93 60%, #fff0c9); opacity: .94; }
 body.app .page-head > .ph-hands .ph-hand--r { background: linear-gradient(270deg, #8a6a33, #e6cb93 60%, #fff0c9); }
 body.app .page-head > .ph-hands .ph-hand::after { content: none; }
-html[data-desk="light"] body.app .page-head > .ph-hands .ph-hand { background: #7d5c17; opacity: .3; }
+html[data-desk="light"] body.app .page-head > .ph-hands .ph-hand { background: #7d5c17; opacity: .5; }
 body.app .page-head > .ph-marquee { transform: translateY(-50%); top: 40%; z-index: -2; width: 100vw; left: 50%; margin-left: -50vw; font: 300 clamp(190px, 25vw, 420px)/1 var(--display); letter-spacing: -.05em; text-transform: none; -webkit-text-stroke: 1px rgba(230, 203, 147, .16); -webkit-mask: none; mask: none; }
 html[data-desk="light"] body.app .page-head > .ph-marquee { -webkit-text-stroke-color: rgba(125, 92, 23, .17); }
 .ph-seal text { font: 480 9.4px/1 var(--sans); letter-spacing: .4px; fill: var(--gold-text); }
@@ -156,7 +156,9 @@ body.app .dose h2 { font: 370 clamp(30px, 3vw, 46px)/1.02 var(--display); letter
 .dose h2::before { content: none; }
 .dose-num, .dose-sum output > b { font: 350 clamp(112px, 14.6vw, 214px)/1 var(--display); letter-spacing: -.04em; font-variant-numeric: lining-nums tabular-nums; }
 .dose-num > span { width: .462em; }
-.dose-world::after { content: ""; position: absolute; inset: 0; z-index: 1; background: url("/stone/quiet.avif?1") center / cover; mix-blend-mode: soft-light; opacity: .95; }
+.dose-world::after { content: ""; position: absolute; inset: 0; z-index: 1; background: url("/stone/quiet.avif?1") center / cover; opacity: .84; transition: filter .8s; }
+.dose[data-state="spent"] .dose-world::after { filter: saturate(.3) sepia(.42) brightness(.86); } .dose[data-state="room"] .dose-world::after { filter: brightness(1.32) saturate(1.12); }
+html[data-desk="light"] .dose:not([data-state="room"]) .dose-world::after { background-image: url("/stone/jade.avif?1"); } html[data-desk="light"] .dose[data-state="spent"] .dose-world::after { filter: sepia(.6) brightness(1.02); }
 .dose-line { font: 370 clamp(30px, 3.6vw, 56px)/1.04 var(--display); letter-spacing: -.022em; }
 .dose-stop b { font: 560 14.5px/1.2 var(--sans); }
 
@@ -177,6 +179,9 @@ body.app .day .slot.done, body.app .day .slot.now { box-shadow: none; background
 .day .slot .thumb { width: 100%; border-radius: 0; box-shadow: 0 18px 30px -16px rgba(0, 0, 0, .8); }
 body.app .day .slot .slot-name { font: 380 clamp(26px, 2.5vw, 38px)/1 var(--display); letter-spacing: -.02em; }
 .day.is-scrub .slot { opacity: .34; } .day.is-scrub .slot.is-lit { opacity: 1; transform: translateY(-8px); }
+
+html[data-desk="light"] body.app .day .slot { background: none; box-shadow: none; border-top: 0; }
+html[data-desk="light"] body.app[data-route="overview"] .tiles.ov-stats .value { color: var(--chalk); }
 
 /* fourteen days of enamel tiles: they catch the light, and ring when struck */
 .fn-grid { gap: 4px; } .fn-names, .fn-day { grid-template-rows: repeat(var(--rows), clamp(40px, 4.4vw, 62px)) auto; gap: 4px; }
