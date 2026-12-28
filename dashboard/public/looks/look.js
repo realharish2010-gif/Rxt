@@ -17,9 +17,16 @@
   /* ================= the live scene */
   var SC = {
     glass: { word: "Autopilot", two: ["Auto", "pilot"], font: function (s) { return "560 " + s + 'px "Mona"'; }, wide: true, ls: -.045, base: .50, size: .36, pos: [.50, -.35, .45], tilt: [.34, .24], t: 4, tall: { base: [.262, 0], size: .225, pos: [.015, -.085, .45], tilt: [.56, .22], w: .90 } },
-    flute: { word: "Autopilot", two: ["Auto", "pilot"], font: function (s) { return "440 " + s + 'px "Host"'; }, ls: -.062, base: .580, size: .30, pos: [-.16, -.36, .45], tilt: [.40, .22], t: 4, tall: { base: [.262, 0], size: .20, pos: [-.06, -.12, .45], tilt: [.62, .2], w: .90 } },
-    silk: { word: "AUTOPILOT", two: ["AUTO", "PILOT"], font: function (s) { return "560 " + s + 'px "Antonio"'; }, ls: -.012, base: .800, size: .265, pos: [.66, .25, .55], tilt: [.58, .20], t: 9, tall: { base: [.31, .515], size: .175, pos: [.05, -.23, .55], tilt: [.60, .2], w: .88 } }
+    flute: { word: "Autopilot", two: ["Auto", "pilot"], font: function (s) { return "440 " + s + 'px "Host"'; }, ls: -.062, base: .560, size: .275, pos: [-.09, -.38, .45], tilt: [.62, .22], t: 4, tall: { base: [.262, 0], size: .20, pos: [-.06, -.12, .45], tilt: [.62, .2], w: .90 } },
+    silk: { word: "AUTOPILOT", two: ["AUTO", "PILOT"], font: function (s) { return "560 " + s + 'px "Antonio"'; }, ls: -.012, base: .745, size: .265, pos: [.66, .25, .55], tilt: [.58, .20], t: 9, tall: { base: [.31, .515], size: .175, pos: [.05, -.23, .55], tilt: [.60, .2], w: .88 } }
   }[LOOK];
+  function width(g, t, s) { g.font = SC.font(s); if (SC.wide && "fontStretch" in g) g.fontStretch = "expanded"; return [].reduce.call(t, function (a, ch) { return a + g.measureText(ch).width + SC.ls * s; }, 0) - SC.ls * s; }
+  function layout(g, W, H) {
+    var tall = W / H < .85, p = W * (tall ? .05 : .031), s, y, o; if (tall) { s = Math.min(100 * (W * SC.tall.w) / Math.max(width(g, SC.two[0], 100), width(g, SC.two[1], 100)), H * .30); y = H * SC.tall.base[0]; o = [{ t: SC.two[0], x: p, y: y, s: s }, { t: SC.two[1], x: p, y: LOOK === "silk" ? H * SC.tall.base[1] : y + s * .86, s: s }]; }
+    else { s = Math.min(100 * (W - p * 2) / width(g, SC.word, 100), H * (LOOK === "silk" ? .78 : .52)); y = H * SC.base; if (LOOK === "glass") y = Math.max(y, $(".pre").offsetTop + $(".pre").offsetHeight + 8 + .72 * s); o = [{ t: SC.word, x: p, y: y, s: s }]; }
+    return o;
+  }
+  function place() { var r = hero.getBoundingClientRect(), l = layout(D.createElement("canvas").getContext("2d"), r.width, r.height).pop(); hero.style.setProperty("--wb", l.y.toFixed(0) + "px"); hero.style.setProperty("--ws", l.s.toFixed(0) + "px"); }
   var hero = $(".hero"), cv = $(".gl"), S = { open: [0, 0], o: 0, px: [0, 0], py: [0, 0], tx: 0, ty: 0, spin: [0, 0], sp: 0, lx: [0, 0], ly: [0, 0], ax: 0, ay: 0, edge: [0, 0], ed: 0, touch: [[0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]], n: 0, held: false };
   function scene(src) {
     var gl = null; try { gl = cv.getContext("webgl", { alpha: false, antialias: false, powerPreference: "high-performance" }); } catch (e) {} if (!gl) return;
@@ -29,12 +36,8 @@
     var U = {}; ["uRes", "uTime", "uOpen", "uSpin", "uPos", "uTilt", "uLight", "uSize", "uLevel", "uEdge", "uEnd", "uFlute", "uWord", "uTouch"].forEach(function (n) { U[n] = gl.getUniformLocation(P, n); });
     var tex = gl.createTexture(), W, H, tall, q = matchMedia("(pointer: coarse)").matches ? 1.35 : 1.25, slow = 0, seen = 0, last = 0, t0 = performance.now(), vis = true;
     function word() {
-      var c = D.createElement("canvas"), k = Math.min(2, window.devicePixelRatio || 1), m = Math.min(1, 2048 / (Math.max(W, H) * k)); k *= m; c.width = W * k; c.height = H * k; var g = c.getContext("2d"); g.scale(k, k); g.fillStyle = "#000"; g.fillRect(0, 0, W, H); g.fillStyle = "#fff"; g.textBaseline = "alphabetic"; 
-      function wd(t, s) { g.font = SC.font(s); if (SC.wide && "fontStretch" in g) g.fontStretch = "expanded"; return [].reduce.call(t, function (a, ch) { return a + g.measureText(ch).width + SC.ls * s; }, 0) - SC.ls * s; }
-      function put(t, x, y, s) { wd(t, s); [].forEach.call(t, function (ch) { g.fillText(ch, x, y); x += g.measureText(ch).width + SC.ls * s; }); }
-      var pad_ = W * (tall ? .05 : .031), s;
-      if (tall) { s = 100; var w2 = Math.max(wd(SC.two[0], s), wd(SC.two[1], s)); s = Math.min(100 * (W * SC.tall.w) / w2, H * .30); put(SC.two[0], pad_, H * SC.tall.base[0], s); put(SC.two[1], pad_, LOOK === "silk" ? H * SC.tall.base[1] : H * SC.tall.base[0] + s * .86, s); }
-      else { s = 100 * (W - pad_ * 2) / wd(SC.word, 100); s = Math.min(s, H * (LOOK === "silk" ? .78 : .52)); var pr = $(".pre"), y0 = H * SC.base; if (LOOK === "glass") y0 = Math.max(y0, pr.offsetTop + pr.offsetHeight + 8 + .72 * s); put(SC.word, pad_, y0, s); }
+      var c = D.createElement("canvas"), k = Math.min(2, window.devicePixelRatio || 1), m = Math.min(1, 2048 / (Math.max(W, H) * k)); k *= m; c.width = W * k; c.height = H * k; var g = c.getContext("2d"); g.scale(k, k); g.fillStyle = "#000"; g.fillRect(0, 0, W, H); g.fillStyle = "#fff"; g.textBaseline = "alphabetic";
+      layout(g, W, H).forEach(function (l) { var x = l.x; width(g, l.t, l.s); [].forEach.call(l.t, function (ch) { g.fillText(ch, x, l.y); x += g.measureText(ch).width + SC.ls * l.s; }); });
       gl.bindTexture(gl.TEXTURE_2D, tex); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true); gl.texImage2D(gl.TEXTURE_2D, 0, gl.LUMINANCE, gl.LUMINANCE, gl.UNSIGNED_BYTE, c); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
     }
     function size() { var r = hero.getBoundingClientRect(); W = r.width; H = r.height; tall = W / H < .85; cv.width = Math.round(W * q); cv.height = Math.round(H * q); gl.viewport(0, 0, cv.width, cv.height); word(); }
@@ -51,6 +54,7 @@
     }
     requestAnimationFrame(frame);
   }
+  D.fonts.load(SC.font(80), "Autopilot").then(place); addEventListener("resize", place);
   fetch("/looks/" + LOOK + ".frag?" + (B.dataset.v || 1)).then(function (r) { return r.text(); }).then(function (s) { return Promise.all([s, D.fonts.load(SC.font(80), "Autopilot")]); }).then(function (a) { scene(a[0]); }).catch(function (e) { console.warn(e); });
   /* what your finger does up there */
   var mode = ""; drag(cv, {
@@ -127,7 +131,7 @@
   var strip = $(".posts-in"), PO = $$(".post").map(function (e, i) { return { e: e, i: i, cv: $("canvas", e), im: $("img", e), c: [0, 0], to: 0 }; }); if (strip) { var sx = 0; drag(strip, { start: function () { sx = strip.scrollLeft; }, move: function (dx) { if (matchMedia("(pointer: fine)").matches) strip.scrollLeft -= dx; } }); PO.forEach(function (p) { p.e.addEventListener("pointerenter", function () { p.to = 1; }); p.e.addEventListener("pointerleave", function () { p.to = 0; }); }); }
   $$(".sw").forEach(function (s) { s.addEventListener("click", function () { var on = s.getAttribute("aria-checked") !== "true"; s.setAttribute("aria-checked", on); buzz(8); }); });
 
-  var last = 0, seenCv = new Map(), io = new IntersectionObserver(function (es) { es.forEach(function (e) { seenCv.set(e.target, e.isIntersecting); }); }, { rootMargin: "80px" }); [day.cv, bud.cv, two.cv].concat(PO.map(function (p) { return p.cv; })).forEach(function (c) { if (c) io.observe(c); });
+  var last = 0, ALL = /still/.test(location.search), seenCv = new Map(), io = new IntersectionObserver(function (es) { es.forEach(function (e) { seenCv.set(e.target, ALL || e.isIntersecting); }); }, { rootMargin: "80px" }); [day.cv, bud.cv, two.cv].concat(PO.map(function (p) { return p.cv; })).forEach(function (c) { if (c) io.observe(c); });
   function loop(t) {
     requestAnimationFrame(loop); var dt = clamp((t - last) / 1000, .001, .05); last = t; if (D.hidden) return; var T = still ? 3 : t / 1000, n = ist().t;
     ls.forEach(function (l) { if (!l.r || (t | 0) % 9 === 0) { l.r = l.e.getBoundingClientRect(); } var cx = l.r.left + l.r.width / 2, cy = l.r.top + l.r.height / 2, d = Math.hypot(mx - cx, my - cy), k = still ? 0 : Math.pow(clamp(1 - d / (l.r.height * 1.25), 0, 1), 1.5); if (k < .001 && Math.abs(l.v[0]) < .001 && Math.abs(l.v[1]) < .01) return; spring(l.v, k, 120, dt); l.e.style.setProperty("--k", l.v[0].toFixed(3)); });
