@@ -15,6 +15,7 @@
   function own(a) { var t = ""; for (var c = a.firstChild; c; c = c.nextSibling) if (c.nodeType === 3) t += c.textContent; return clean(t); }
   function safe(f) { try { return f(); } catch (e) { if (window.console) console.warn("house:", e); } }
   function once(el, f, at) { if (!hasIO) { f(); return; } new IntersectionObserver(function (es, o) { if (es[0].isIntersecting) { o.disconnect(); f(); } }, { threshold: at || .35 }).observe(el); }
+  var styleOf = Object.getOwnPropertyDescriptor(HTMLElement.prototype, "style").get, css = function (e) { return styleOf.call(e); };   /* a form with a field called "style" answers with the field */
   function keep(k, v) { try { if (v === undefined) return JSON.parse(sessionStorage.getItem(k) || "null"); sessionStorage.setItem(k, JSON.stringify(v)); } catch (e) {} return null; }
 
   /* ================================================================ 1. one clock; it sleeps when nothing moves */
@@ -194,7 +195,7 @@
   function sealed() { $$('#modal [data-act="yes"], #approve, [data-rej="publish"]').forEach(function (b) { if (/^(publish|approve)/i.test(clean(b.textContent))) b.dataset.job = "publish"; }); }
   var mb = $("#modal-body"); if (mb) new MutationObserver(sealed).observe(mb, { childList: true, subtree: true });
   /* cells open one after another, bars and columns grow in turn */
-  function stagger() { var n = 0; $$(":scope > .card, :scope > .tiles, :scope > .dose, :scope > .filters, :scope > .grid > .card, :scope > .ov-pair > .card, #ai-body > .card", page).forEach(function (e) { e.style.setProperty("--i", Math.min(n++, 7)); }); $$(".bars", page).forEach(function (b) { $$(".bar-fill", b).forEach(function (e, i) { e.style.setProperty("--i", i); }); }); $$(".chart-svg", page).forEach(function (s) { $$(".col", s).forEach(function (e, i) { e.style.setProperty("--i", Math.min(i, 40)); }); }); }
+  function stagger() { var n = 0; $$(":scope > .card, :scope > .tiles, :scope > .dose, :scope > .filters, :scope > .grid > .card, :scope > .ov-pair > .card, #ai-body > .card", page).forEach(function (e) { css(e).setProperty("--i", Math.min(n++, 7)); }); $$(".bars", page).forEach(function (b) { $$(".bar-fill", b).forEach(function (e, i) { e.style.setProperty("--i", i); }); }); $$(".chart-svg", page).forEach(function (s) { $$(".col", s).forEach(function (e, i) { e.style.setProperty("--i", Math.min(i, 40)); }); }); }
 
   /* ================================================================ 7. the hand: prints that tilt, a loupe, coins when something goes out */
   var tilt = null; function untilt() { if (tilt) { ["--rx", "--ry"].forEach(function (p) { tilt.style.removeProperty(p); }); tilt = null; } }
