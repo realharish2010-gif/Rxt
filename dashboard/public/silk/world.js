@@ -20,7 +20,9 @@
     for (var j = 0; j < 22; j++) { var m = (lo + hi) / 2; if (q(m) < width) lo = m; else hi = m; } q(lo); return ws;
   }
   var CAP = L.cap / L.upm;
-  window.RXTLetters = { fit: fit, CAP: CAP };
+  /* the tallest a line can stand in this much room without its letters getting too thin */
+  function tall(t, width, max, thin) { for (var i = 0, s = 0; i < t.length; i++) s += adv(t[i], thin || 46); return Math.min(max, width / (s / L.upm + .012 * (t.length - 1)) * CAP); }
+  window.RXTLetters = { fit: fit, CAP: CAP, tall: tall };
 
   window.RXTWorld = function (host, o) {
     var cv = host.querySelector(".w-gl"), gl = null; if (!cv) return null;
