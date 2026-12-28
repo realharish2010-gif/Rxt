@@ -25,28 +25,35 @@ jobs:
         run: |
           set -euo pipefail
           out=dashboard/public/reels; mkdir -p "$out"
-          while read -r name run folder; do
+          while read -r name run folder at len; do
             id=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run/artifacts" --jq ".artifacts[]|select(.name==\"reel-$run\")|.id")
             mkdir -p "/tmp/$name"; gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "/tmp/$name/a.zip"
             unzip -q -o "/tmp/$name/a.zip" -d "/tmp/$name"
             find "/tmp/$name" -name '*.mp4' -printf '%P %s\n'
             src=$(find "/tmp/$name" -path "*$folder*" -name reel.mp4 | head -1); [ -n "$src" ] || src=$(find "/tmp/$name" -name reel.mp4 | head -1)
             ffprobe -v error -show_entries stream=codec_name,width,height,r_frame_rate,duration,bit_rate -of csv=p=0 "$src"
-            ffmpeg -v error -y -i "$src" -vf "scale=720:1280:flags=lanczos,format=yuv420p" -c:v libx264 -preset veryslow -profile:v high -crf 24 \
-              -maxrate 2200k -bufsize 4400k -g 60 -c:a aac -b:a 112k -ac 2 -movflags +faststart -map_metadata -1 "$out/$name.mp4" < /dev/null
+            ffmpeg -v error -y -i "$src" -vf "scale=720:1280:flags=lanczos,format=yuv420p" -c:v libx264 -preset slow -profile:v high -crf 25 \
+              -maxrate 1700k -bufsize 3400k -g 60 -c:a aac -b:a 112k -ac 2 -movflags +faststart -map_metadata -1 "$out/$name.mp4" < /dev/null &
+            ffmpeg -v error -y -i "$src" -vf "trim=$at,scale=1080:1920:flags=lanczos" -frames:v 1 "$out/$name-still.png" < /dev/null &
+            # the silent preview: starts on the cover's own frame and melts back into it, so it repeats without a jump
+            if [ "$len" = all ]; then a="trim=start=$at"; b="trim=end=$at"; fade=0.25; off=$(ffprobe -v error -select_streams v -show_entries stream=duration -of csv=p=0 "$src" | awk -v t=$at '{print $1-t-0.25}')
+            else a="trim=$at:$(awk "BEGIN{print $at+$len}")"; b="trim=$(awk "BEGIN{print $at-0.5}"):$at"; fade=0.5; off=$(awk "BEGIN{print $len-0.5}"); fi
+            ffmpeg -v error -y -i "$src" -filter_complex "[0:v]scale=720:1280:flags=lanczos,format=yuv420p,fps=30,split[p][q];[p]$a,setpts=PTS-STARTPTS,settb=1/30[a];[q]$b,setpts=PTS-STARTPTS,settb=1/30[b];[a][b]xfade=duration=$fade:offset=$off[v]" \
+              -map "[v]" -an -c:v libx264 -preset slow -profile:v high -crf 27 -maxrate 1600k -bufsize 3200k -g 120 -movflags +faststart -map_metadata -1 "$out/$name-loop.mp4" < /dev/null
+            wait
             rm -rf "/tmp/$name"
           done <<'LIST'
-          chai 51341199319 2026-12-23_131827
-          gullak 51771686080 2026-12-25_103955
-          date 50744445803 2026-12-21_064444
-          pool 51576932177 2026-12-24_113921
-          submarine 51394512739 2026-12-23_173011
-          minimum 50629157984 2026-12-20_131121
-          rich 51231956474 2026-12-23_025253
+          chai 51341199319 2026-12-23_131827 5.9 all
+          gullak 51771686080 2026-12-25_103955 1.7 3.4
+          date 50744445803 2026-12-21_064444 1.4 3.4
+          pool 51576932177 2026-12-24_113921 2.3 3.2
+          submarine 51394512739 2026-12-23_173011 1.9 2.6
+          minimum 50629157984 2026-12-20_131121 4.6 3.4
+          rich 51231956474 2026-12-23_025253 3 3.4
           LIST
           ls -la "$out"
       - name: Put them on this branch
         run: |
           git config user.name "carousel-bot"; git config user.email "carousel-bot@users.noreply.github.com"
           git add dashboard/public/reels
-          git commit -m "Slider: small web copies of seven Reels" && git push
+          git commit -m "Slider: smaller copies, silent previews and cover frames of the seven Reels" && git push
