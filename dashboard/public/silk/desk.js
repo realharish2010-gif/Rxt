@@ -209,7 +209,7 @@
     $$(".music-item", page).forEach(function (m, n) { if ($(".music-str", m)) return; var c = make("canvas", "music-str"), a = null, look = function () { var x = $("audio", m); if (x !== a) { a = x; } var p = !!a && !a.paused; if (p !== m.classList.contains("is-playing")) m.classList.toggle("is-playing", p); return a; }; ($(".music-head", m) || m.firstChild).insertAdjacentElement("afterend", c); T.strings(c, { sound: function (i, v) { pluck(KEYS[n % 6] * CHORD[n % 4][6 - i], v); if (!K.fine.matches) buzz(3); }, playing: function () { look(); return !!a && !a.paused; }, done: function () { return a && a.duration ? a.currentTime / a.duration : 0; } }); m.addEventListener("click", function () { if (c.wake) { c.wake(); setTimeout(c.wake, 600); } }); });
   }
   /* 8g. genres: press a prompt to read all of it */
-  page.addEventListener("click", function (e) { var p = e.target.closest && e.target.closest(".genre-prompt"); if (p && !String(window.getSelection())) { p.classList.toggle("open"); tick(1); } });
+  page.addEventListener("click", function (e) { var p = e.target.closest && e.target.closest(".genre-prompt"); if (p) tick(1); });
   /* 8h. posts: the loupe from the front page over every print */
   var lens = null, LZ = 2.3;
   function look(e) {
