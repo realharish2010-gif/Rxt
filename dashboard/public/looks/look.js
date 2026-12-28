@@ -18,7 +18,7 @@
   var SC = {
     glass: { word: "Autopilot", two: ["Auto", "pilot"], font: function (s) { return "560 " + s + 'px "Mona"'; }, wide: true, cap: .729, ls: -.045, base: .50, size: .36, pos: [.50, -.35, .45], tilt: [.34, .24], t: 4, tall: { size: .188, pos: [0, -.035, .45], tilt: [.50, .22], w: .90 } },
     flute: { word: "Autopilot", two: ["Auto", "pilot"], font: function (s) { return "440 " + s + 'px "Host"'; }, cap: .70, ls: -.062, base: .560, size: .275, pos: [-.09, -.38, .45], tilt: [.62, .22], t: 4, tall: { size: .180, pos: [-.03, -.055, .45], tilt: [.52, .2], w: .90 } },
-    silk: { word: "AUTOPILOT", two: ["AUTO", "PILOT"], font: function (s) { return "560 " + s + 'px "Antonio"'; }, cap: .87, ls: -.012, base: .745, size: .265, pos: [.66, .25, .55], tilt: [.58, .20], t: 9, tall: { size: .160, pos: [.03, -.115, .55], tilt: [.50, .2], w: .74 } }
+    silk: { word: "AUTOPILOT", two: ["AUTO", "PILOT"], font: function (s) { return "560 " + s + 'px "Antonio"'; }, cap: .87, ls: -.012, base: .745, size: .235, pos: [.93, .43, .55], tilt: [.46, .20], t: 9, tall: { size: .160, pos: [.03, -.115, .55], tilt: [.50, .2], w: .74 } }
   }[LOOK];
   function width(g, t, s) { g.font = SC.font(s); if (SC.wide && "fontStretch" in g) g.fontStretch = "expanded"; return [].reduce.call(t, function (a, ch) { return a + g.measureText(ch).width + SC.ls * s; }, 0) - SC.ls * s; }
   function layout(g, W, H) {
