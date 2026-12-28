@@ -92,8 +92,9 @@
       start: function (s) { load(); var r = cap.getBoundingClientRect(); s.side = ((s.x - r.left - r.width * .52) * AX.x + (s.y - r.top - r.height * .5) * AX.y) > 0 ? 1 : -1; s.w = r.width; held = s; btn.dataset.moved = ""; cap.classList.add("is-held"); a[1] = 0; },
       move: function (s) {
         if (s.far > 6) { btn.dataset.moved = "1"; cap.classList.add("was-used"); }
+        var whole = (s.x - s.x0) * AX.x + (s.y - s.y0) * AX.y; if (o[0] < .01 && Math.abs(whole) > 10) s.side = whole > 0 ? 1 : -1;   // closed, it comes apart whichever way it is pulled
         var along = (s.dx * AX.x + s.dy * AX.y) * s.side, across = s.dx * PX.x + s.dy * PX.y;
-        if (o[0] > .01 || Math.abs(s.x - s.x0) * 1 > 0 && ((s.x - s.x0) * AX.x + (s.y - s.y0) * AX.y) * s.side > 14) { o[0] = clamp(o[0] + along / (s.w * .30), 0, 1); o[1] = 0; }
+        if (o[0] > .01 || Math.abs(whole) > 14) { o[0] = clamp(o[0] + along / (s.w * .30), 0, 1); o[1] = 0; }
         if (o[0] < .02) turn += across / (s.w * .0079);
         s.across = lerp(s.across || 0, (s.vx * PX.x + s.vy * PX.y) / (s.w * .0079), .5); s.along = lerp(s.along || 0, (s.vx * AX.x + s.vy * AX.y) * s.side / (s.w * .30), .5);
       },
