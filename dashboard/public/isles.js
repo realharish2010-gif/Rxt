@@ -10,7 +10,7 @@
   "use strict";
   var W = window.rxtWorld, body = document.body, root = document.documentElement, page = document.getElementById("page");
   if (!W || !page) return;
-  var NS = "http://www.w3.org/2000/svg", V = "?7", calm = W.calm, clamp = W.clamp, mix = W.mix;
+  var NS = "http://www.w3.org/2000/svg", V = "?8", calm = W.calm, clamp = W.clamp, mix = W.mix;
   var fine = window.matchMedia("(hover: hover) and (pointer: fine)");
   var ISLE = { "new": "new", queue: "queue", slots: "plan", genres: "genres", music: "music", styles: "make", posts: "posts", analytics: "learn", learning: "learning", trends: "trends", runs: "runs", alerts: "alerts", reports: "reports", audit: "audit" };
   var ORDER = ["new", "queue", "slots", "genres", "music", "styles", "posts", "analytics", "learning", "trends", "runs", "alerts", "reports", "audit"];
