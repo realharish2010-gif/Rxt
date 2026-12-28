@@ -1,5 +1,7 @@
 // TEMPORARY: extra steps for the test page
 window.ZZ_MORE = function (S, T) {
+    S.val = function () { var f = T.$("#new-form"); T.log("form slot=" + f.slot.value + " format=" + f.format.value + " genre=" + (f.genre && f.genre.value) + " style=" + (f.style && f.style.value) + " force=" + f.force.checked + " // " + (T.$(".np-line").getAttribute("aria-label") || T.$(".np-line").textContent) + " // " + T.$("#go").textContent + " // " + T.$("#prediction strong").textContent); };
+    S.txt = function (s) { T.log(s + ": " + (T.$(s) ? T.$(s).textContent.replace(/\s+/g, " ").trim().slice(0, 200) : "none")); };
   // every landing element's computed look, to lay two versions side by side
   S.snap = async function (n) {
     T.D.getAnimations().forEach(function (a) { try { a.pause(); a.currentTime = 0; } catch (e) {} });
