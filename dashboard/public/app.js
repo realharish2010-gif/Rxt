@@ -1042,41 +1042,81 @@
     return { html: `<div class="fn-grid" style="--rows:${names.length}"><div class="fn-names">${names.map((n) => `<span>${esc(cap(n))}</span>`).join("")}<span></span></div>${cols}</div>`, due, out, blank };
   }
 
-  // What a weekly budget of `usd` means today; the same steps as reels3d.pick_model in the bot.
-  function budgetNote(b, usd) {
+  // ---- the weekly Claude budget (the capsule on the Overview, dose.js)
+  // What a weekly budget of `usd` means today; the same steps as reels3d.pick_model in the bot. "" = can't tell.
+  function budgetState(b, usd) {
+    return b.unknown || b.used === null ? "" : b.used < 0.7 * usd ? "room" : b.used < usd - b.held ? "tight" : "spent";
+  }
+  const budgetLine = (b, state, first) => (b.unknown ? "Budget not read" : { room: first === "sonnet" ? "Sonnet goes first on Reels" : "Opus makes the Reels", tight: "Sonnet makes the Reels", spent: "Spare Reels and carousels" }[state] || "The bot's weekly limit");
+  function budgetNote(b, usd, first) {
     if (b.unknown) return "Couldn't read the budget just now; reload to try again.";
     const locked = isAdmin() ? "" : " Admins can change this.";
     if (b.used === null) return `The most the bot may use in any 7 days.${locked}`;
-    const then = b.used < 0.7 * usd ? "There is room, so Reels get the model picked above."
-      : b.used < usd - b.held ? "It is getting tight, so Sonnet makes the Reels."
-      : "That is all of it, so Reel slots post a spare Reel or a carousel until older use drops out.";
+    const then = { room: first === "sonnet" ? "There is room, so Sonnet makes the Reels and Opus steps in if it fails." : "There is room, so Opus makes the Reels.", tight: "It is getting tight, so Sonnet makes the Reels.", spent: "That is all of it, so Reel slots post a spare Reel or a carousel until older use drops out." }[budgetState(b, usd)];
     return `$${b.used.toFixed(2)} used in the last 7 days. ${then}${locked}`;
   }
+  // The amounts on the slider that lead to each of the three, or what it would take.
+  function budgetStops(b, first) {
+    const all = Array.from({ length: Math.floor((b.max - b.min) / b.step) + 1 }, (_, i) => b.min + i * b.step);
+    const over = (x) => (Math.floor(x / b.step) + 1) * b.step;
+    return [["spent", "Carousels", 0], ["tight", first === "sonnet" ? "Sonnet only" : "Sonnet Reels", over(b.used + b.held)], ["room", first === "sonnet" ? "Sonnet first" : "Opus Reels", over(b.used / 0.7)]].map(([id, name, need]) => {
+      const mine = all.filter((v) => budgetState(b, v) === id), from = mine[0], to = mine[mine.length - 1];
+      return { id, name, from, to, text: !mine.length ? (need > b.max ? `needs $${need}` : "not this week") : from === to ? `$${from}` : to === b.max ? `from $${from}` : from === b.min ? `up to $${to}` : `$${from} to $${to}` };
+    });
+  }
 
-  function wireBudget(b) {
-    const range = $("#budget-range"), ask = $("#budget-ask"), box = $("#budget"), out = $("#budget output b");
+  function budgetSection(b, o) {
+    const state = budgetState(b, b.usd), first = o.reelModel, off = !isAdmin() || b.unknown;
+    const past = (o.published || []).slice().reverse(), reels = past.filter((p) => p.format === "reel"), stills = past.filter((p) => p.format !== "reel");
+    const sets = { spent: [stills[0], reels.find((p) => p.spare) || reels[0], stills[1]], tight: reels.slice(0, 3), room: reels.length > 5 ? reels.slice(3, 6) : reels.slice(0, 3) };
+    return `<section class="dose ${b.unknown ? "unread" : ""}" id="budget" data-state="${state}" aria-labelledby="dose-title">
+      <div class="dose-world" aria-hidden="true"><span class="dose-dial"></span></div>
+      <div class="dose-head"><h2 id="dose-title">Weekly Claude budget</h2>
+        ${state ? `<div class="dose-stops" role="group" aria-label="What the budget pays for">${budgetStops(b, first).map((s) => `<button type="button" class="dose-stop ${s.from === undefined ? "far" : ""}" ${s.from === undefined ? "disabled" : `data-from="${s.from}" data-to="${s.to}"`} ${s.id === state ? 'aria-current="true"' : ""}><i aria-hidden="true"></i><b>${s.name}</b><small>${s.text}</small></button>`).join("")}</div>` : ""}</div>
+      <div class="dose-say">
+        <p class="dose-sum"><output for="budget-range"><b>$${b.usd}</b> a week</output></p>
+        <p class="dose-line"><span>${budgetLine(b, state, first)}</span></p>
+        <p id="budget-note" aria-live="polite">${budgetNote(b, b.usd, first)}</p></div>
+      <div class="dose-posts">${state ? Object.entries(sets).map(([id, list]) => `<div class="dose-set ${id === state ? "on" : ""}" data-for="${id}">${list.filter(Boolean).map((p) => `<button type="button" class="dose-post ${p.format === "reel" ? "" : "still"}" data-cover="${esc(folderOf(p))}" data-key="${esc(folderOf(p))}" aria-label="Open the post: ${esc(p.topic)}"></button>`).join("")}</div>`).join("") : ""}</div>
+      <div class="dose-rig"><canvas aria-hidden="true"></canvas>
+        <input type="range" id="budget-range" min="${b.min}" max="${b.max}" step="${b.step}" value="${b.usd}" aria-label="Weekly Claude budget in dollars" aria-describedby="budget-note" ${off ? "disabled" : ""}></div>
+      <div class="dose-scale" aria-hidden="true"><span class="edge">$${b.min}</span>${b.used ? `<span class="dose-used" data-usd="${b.used}">$${Math.round(b.used)} used</span>` : ""}<span class="edge">$${b.max}</span></div>
+      <div class="dose-foot"><p>${off ? "" : "Pull the green cap. Nothing changes until you save."}</p>
+        <span class="row" id="budget-ask" hidden><button class="btn btn-ghost" id="budget-undo">Undo</button><button class="btn" id="budget-save">Save</button></span></div>
+    </section>`;
+  }
+
+  function wireBudget(b, first, v) {
+    const range = $("#budget-range"), ask = $("#budget-ask"), box = $("#budget"), out = $("#budget output b"), save = $("#budget-save");
+    const dose = window.rxtDose ? window.rxtDose(box, { saved: b.unknown ? null : b.usd, locked: range.disabled, intro: page.classList.contains("enter") }) : null;
     const draw = () => {
-      const usd = Number(range.value), changed = usd !== b.usd;
+      const usd = Number(range.value), changed = usd !== b.usd, state = budgetState(b, usd), line = budgetLine(b, state, first);
       out.textContent = `$${usd}`;
-      range.setAttribute("aria-valuetext", `$${usd} a week`);
+      range.setAttribute("aria-valuetext", `$${usd} a week${state ? `: ${line}` : ""}`);
       range.style.setProperty("--at", `${((usd - b.min) / (b.max - b.min)) * 100}%`);
+      save.textContent = `Save $${usd}`;
       ask.hidden = !changed;
       box.toggleAttribute("data-hold", changed);   // an unsaved choice is not redrawn away
-      const note = budgetNote(b, usd);
+      const note = budgetNote(b, usd, first);
       if ($("#budget-note").textContent !== note) $("#budget-note").textContent = note;
+      if (dose) dose.set(usd, { changed, state, line }); else { box.dataset.state = state; $(".dose-line").textContent = line; }
     };
     range.oninput = draw;
-    $("#budget-undo").onclick = () => { range.value = b.usd; draw(); range.focus(); };
-    $("#budget-save").onclick = async () => {
-      const usd = Number(range.value), save = $("#budget-save");
+    $("#budget-undo").onclick = () => { range.value = b.usd; draw(); range.focus({ preventScroll: true }); };
+    save.onclick = async () => {
+      const usd = Number(range.value);
       save.disabled = range.disabled = true;
+      if (dose) dose.saving();
       try {
         await api("/api/claudebudget", { method: "POST", body: { usd } });
         toast(`The weekly Claude budget is now $${usd}`);
         bust();
-        refresh();
-      } catch (e) { save.disabled = range.disabled = false; oops(e, 6000); }
+        ask.hidden = true;
+        if (dose) await dose.seal(usd);   // the cap closes first, then the page is redrawn
+        if (v.live()) refresh();
+      } catch (e) { save.disabled = range.disabled = false; if (dose) dose.fail(); oops(e, 6000); }
     };
+    $("#budget-go").onclick = () => { box.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }); range.focus({ preventScroll: true }); };
     draw();
   }
 
@@ -1141,6 +1181,7 @@
             <div><b>${esc(draft.topic)}</b><div class="muted small">${esc(cap(draft.format || "carousel"))} · ${esc(cap(draft.content_type || ""))} · made for ${esc(draft.slot || "today")} ${esc(dayLabel(draft.local_day || draft.day))}</div></div>
             <div class="row"><button class="btn btn-sm" id="draft-view">Preview${canPost() ? " and publish" : ""}</button>${canPost() ? '<button class="btn btn-sm btn-ghost" id="draft-posted" title="You put it on Instagram yourself: the bot will not post it">Mark as posted</button>' : ""}</div>
           </div></div></div>` : ""}
+      ${bud ? budgetSection(bud, o) : ""}
       <section class="card day" id="day" aria-label="Today's calendar">
         <div class="day-head"><div><h2 id="day-line">${esc(day.line)}</h2><p id="day-sub">${esc(day.sub)}</p></div><a class="btn btn-ghost btn-sm" href="#/slots">${canPost() ? "Change slots" : "Slot plan"}</a></div>
         ${dayTrack(s, (n, a, b) => ({ cls: !plan.slots[n] ? "off" : t.done.has(n) ? "done" : now >= b ? "gone" : now >= a ? "open" : "" }), { posts: t.posts, now })}
@@ -1171,12 +1212,8 @@
           <div class="set"><div><b>AI label</b><p>${ai.unknown ? "Couldn't read this switch just now; reload to try again" : ai.on ? "Reels with the AI voice carry Meta's AI label on Instagram and Facebook" : "New Reels go out without Meta's AI label"}.${locked}</p></div>
             <div class="seg" id="ai-label" role="radiogroup" aria-label="AI label">
               ${[[true, "On"], [false, "Off"]].map(([k, n]) => `<button data-v="${k}" role="radio" aria-checked="${!ai.unknown && ai.on === k}" class="${!ai.unknown && ai.on === k ? "on" : ""}" ${isAdmin() && !ai.unknown ? "" : "disabled"}>${n}</button>`).join("")}</div></div>
-          ${bud ? `<div class="set"><div><b>Weekly Claude budget</b><p id="budget-note" aria-live="polite">${budgetNote(bud, bud.usd)}</p></div>
-            <div class="budget" id="budget">
-              <div class="budget-now"><output for="budget-range"><b>$${bud.usd}</b> a week</output>
-                <span class="row" id="budget-ask" hidden><button class="btn btn-ghost btn-sm" id="budget-undo">Undo</button><button class="btn btn-sm" id="budget-save">Save</button></span></div>
-              <input type="range" id="budget-range" min="${bud.min}" max="${bud.max}" step="${bud.step}" value="${bud.usd}" aria-label="Weekly Claude budget in dollars" aria-valuetext="$${bud.usd} a week" ${isAdmin() && !bud.unknown ? "" : "disabled"}>
-              <div class="budget-ends" aria-hidden="true"><span>$${bud.min}</span><span>$${bud.max}</span></div></div></div>` : ""}
+          ${bud ? `<div class="set"><div><b>Weekly Claude budget</b><p>The most the bot may use in any 7 days.${locked}</p></div>
+            <div class="set-now"><b>${bud.unknown ? "–" : `$${bud.usd}`}</b><button class="btn btn-ghost btn-sm" id="budget-go">${isAdmin() ? "Change" : "See it"}</button></div></div>` : ""}
           ${o.spareReels && o.spareReels.of ? `<div class="set"><div><b>Spare Reels</b><p>Posted when a slot's own Reel can't be made. One is made at night while Claude has room.</p></div>
             <div class="set-now"><b>${o.spareReels.ready} of ${o.spareReels.of} ready</b></div></div>` : ""}
           <div class="set"><div><b>Reel style</b><p>${o.reelStyle && o.reelStyle.rotate ? "Each Reel takes the next style in turn." : `The default look for new Reels${o.reelStyle ? ` (${o.reelStyle.engine === "web3d" ? "web 3D" : "Blender"})` : ""}.`}</p></div>
@@ -1223,7 +1260,7 @@
         } catch (e) { oops(e, 6000); }
       };
     });
-    if (bud) wireBudget(bud);
+    if (bud) wireBudget(bud, o.reelModel, v);
     document.querySelectorAll("#ai-label button").forEach((b) => {
       b.onclick = async () => {
         const enable = b.dataset.v === "true";
@@ -1262,7 +1299,7 @@
         b.innerHTML = thumbs.img(mediaFor({ folder: b.dataset.cover }, files)[0]);
         b.removeAttribute("data-cover");
       });
-      page.querySelectorAll(".slot .thumb[data-key], .fn[data-key]").forEach((b) => {
+      page.querySelectorAll(".slot .thumb[data-key], .fn[data-key], .dose-post[data-key]").forEach((b) => {
         const mine = draft && b.dataset.key === folderOf(draft), p = list.find((x) => folderOf(x) === b.dataset.key);
         b.onclick = () => (mine ? openPost({ ...draft, draft: true }, files, { onPublish: canPost() ? () => publishDraft(o, draft) : null }) : p && openPost(p, files, { list }));
       });

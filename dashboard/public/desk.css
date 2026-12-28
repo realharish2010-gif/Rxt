@@ -895,19 +895,6 @@ button.fn:focus-visible { outline: 2px solid var(--chalk); outline-offset: 2px; 
 .set b { font-weight: 650; font-size: 16px; color: var(--chalk); }
 .set p { margin: 4px 0 0; font-size: 14px; color: var(--muted); }
 .set-now { display: flex; align-items: center; gap: 14px; }
-.budget { flex: 0 1 340px; min-width: 0; }
-.budget-now { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 38px; font-size: 14px; color: var(--muted); }
-.budget-now output b { font-size: 22px; font-variant-numeric: tabular-nums; }
-.budget-now .row { gap: 8px; flex-wrap: nowrap; }
-.budget-now .row[hidden] { display: none; }
-.budget-ends { display: flex; justify-content: space-between; font-size: 12.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
-.budget input[type="range"] { -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 32px; margin: 0; padding: 0; border: 0; background: none; cursor: pointer; touch-action: pan-y; }
-.budget input[type="range"]::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: linear-gradient(var(--gold), var(--gold)) 0 / var(--at, 0%) 100% no-repeat var(--edge-2); }
-.budget input[type="range"]::-moz-range-track { height: 6px; border-radius: 3px; background: linear-gradient(var(--gold), var(--gold)) 0 / var(--at, 0%) 100% no-repeat var(--edge-2); }
-.budget input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; margin-top: -8px; border: 0; border-radius: 50%; background: var(--gold); }
-.budget input[type="range"]::-moz-range-thumb { width: 22px; height: 22px; border: 0; border-radius: 50%; background: var(--gold); }
-.budget input[type="range"]:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
-.budget input[type="range"]:disabled { cursor: default; opacity: 0.55; }
 body.app .set .seg button { min-height: 38px; padding-left: 16px; padding-right: 16px; }
 
 /* d. the calendars on Queue and Slots: filled cells you can read across the page */
@@ -995,7 +982,6 @@ html[data-desk="light"] body.app .slot.now { background: rgba(242, 201, 76, 0.12
   .set .seg { display: flex; width: 100%; }
   body.app .set .seg button { flex: 1; min-height: 42px; }
   .set-now { width: 100%; justify-content: space-between; }
-  .budget { flex-basis: 100%; }
   body.app .q-cal tbody th { width: 52px; font-size: 12.5px; }
   body.app .q-cal th .muted { font-size: 11.5px; }
   body.app :is(.q-free, .q-chip) { padding: 5px 7px; font-size: 12px; }
