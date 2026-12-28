@@ -6,7 +6,9 @@
    Buttons are named after their job, one shape for each (section 4): seal, ticket, thread, key, bolt, shuttle, tag, tear, shutter, corner, pull.
    Order: 1 values, 2 the cabinet and its cells, 3 lettering, 4 what you press, 5 blanks you fill in, 6 rows, tables and words,
    7 the bar on top, 8 phone tabs, 9 pop-ups, 10 each page, 11 the foot, 12 smaller screens, 13 stillness.
-   The landing page has its own files (site.css, moves.css, reels.css) and nothing here reaches it: every rule starts at body.app. */
+   The landing page has its own files (site.css, moves.css, reels.css) and nothing here reaches it: every rule starts at body.app.
+   One motion it borrows from this place, as approved, stands here first. */
+@keyframes rise { from { opacity: 0; transform: translateY(50px) scale(.95); } }
 
 /* ================================================================ 1. values */
 body.app {
@@ -212,7 +214,7 @@ body.app .tabbar, body.app .more-sheet { display: none; }
 
 /* ================================================================ 9. pop-ups */
 body.app .modal { position: fixed; z-index: 90; inset: 0; display: grid; place-items: center; padding: 20px; background: rgba(1, 7, 4, .78); animation: fade .2s; } @keyframes fade { from { opacity: 0; } }
-body.app .modal-box { position: relative; width: min(1040px, 100%); max-height: calc(100dvh - 40px); overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; padding: 24px 28px 28px; border-radius: 6px; background: var(--i-swag) 100% 0 / 420px auto no-repeat, var(--cell), var(--lac-1); background-blend-mode: normal; box-shadow: 0 0 0 1px var(--inlay-2), 0 50px 90px -30px #000; animation: rise .4s var(--out); } @keyframes rise { from { opacity: 0; transform: translateY(26px); } } @supports (corner-shape: scoop) { body.app .modal-box { border-radius: 18px; corner-shape: scoop; } } body.app .modal-box:has(> #modal-body > h2:first-child) { width: min(640px, 100%); } body.app .modal-box:has(.detail) { width: min(1120px, 100%); background: var(--cell); }
+body.app .modal-box { position: relative; width: min(1040px, 100%); max-height: calc(100dvh - 40px); overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; padding: 24px 28px 28px; border-radius: 6px; background: var(--i-swag) 100% 0 / 420px auto no-repeat, var(--cell), var(--lac-1); background-blend-mode: normal; box-shadow: 0 0 0 1px var(--inlay-2), 0 50px 90px -30px #000; animation: lift .4s var(--out); } @keyframes lift { from { opacity: 0; transform: translateY(26px); } } @supports (corner-shape: scoop) { body.app .modal-box { border-radius: 18px; corner-shape: scoop; } } body.app .modal-box:has(> #modal-body > h2:first-child) { width: min(640px, 100%); } body.app .modal-box:has(.detail) { width: min(1120px, 100%); background: var(--cell); }
 body.app .modal-box h2 { margin: 0 52px 16px 0; font-size: 30px; font-variation-settings: "wdth" 72; line-height: .98; } body.app .modal-close { position: absolute; z-index: 5; right: 14px; top: 14px; }
 body.app .detail { display: grid; grid-template-columns: minmax(0, 1.02fr) minmax(0, 1fr); gap: 24px 34px; } body.app .viewer { display: grid; gap: 12px; align-content: start; min-width: 0; } body.app .frame-wrap { position: relative; } body.app .viewer .frame { position: relative; display: grid; place-items: center; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 3px; background: #020806; box-shadow: 0 0 0 1px var(--inlay); } body.app .viewer .frame.reel { aspect-ratio: 9 / 16; max-height: 70vh; width: 100%; max-width: 400px; margin: 0 auto; } body.app .viewer .frame.reel:has(img) { cursor: pointer; } body.app .viewer :is(img, video) { width: 100%; height: 100%; object-fit: contain; }
 body.app .reel-play-btn { --d: 84px; position: absolute; z-index: 3; left: 50%; top: 50%; margin: calc(var(--d) / -2); } body.app .reel-status { text-align: center; } body.app .reel-status:empty { display: none; }

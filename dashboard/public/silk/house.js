@@ -40,7 +40,15 @@
   }
   if (rail) { new MutationObserver(function () { swatch(); }).observe(rail, { subtree: true, attributes: true, attributeFilter: ["class"] }); window.addEventListener("resize", function () { swatch(true); }); K.ready.then(function () { swatch(true); }); }
   /* letters roll over to the right ones when you point at a drawer */
-  var GLYPHS = "RXTSILKGOLDPAY%&=+01"; $$(".dep-n", rail).forEach(function (a) { a.addEventListener("mouseenter", function () { if (a._r || still() || a.parentNode.classList.contains("is-in")) return; var n = a.firstChild, s = n.textContent, i = 0; a._r = true; a.style.width = a.offsetWidth + "px"; (function step() { n.textContent = s.split("").map(function (c, j) { return c === " " || j < i / 12 * s.length ? c : GLYPHS[Math.random() * GLYPHS.length | 0]; }).join(""); if (++i <= 12) requestAnimationFrame(step); else { n.textContent = s; a.style.width = ""; a._r = false; } })(); }); });
+  var GLYPHS = "RXTSILKGOLDPAY%&=+01";
+  function roll(a, when, hold) {
+    a.addEventListener("mouseenter", function () {
+      if (a._r || still() || !when(a)) return; var n = a.firstChild; while (n && !(n.nodeType === 3 && n.textContent.trim())) n = n.nextSibling; if (!n) return; var s = n.textContent, i = 0; a._r = true; if (hold) a.style.width = a.offsetWidth + "px";
+      (function step() { n.textContent = s.split("").map(function (c, k) { return c === " " || k < i / 12 * s.length ? c : GLYPHS[Math.random() * GLYPHS.length | 0]; }).join(""); if (++i <= 12) requestAnimationFrame(step); else { n.textContent = s; if (hold) a.style.width = ""; a._r = false; } })();
+    });
+  }
+  $$(".dep-n", rail).forEach(function (a) { roll(a, function () { return !a.parentNode.classList.contains("is-in"); }, true); });
+  $$("#site-nav a").forEach(function (a) { roll(a, function () { return W >= 901 && !a.classList.contains("active"); }); });   /* the landing page's own four links, as approved */
   var tabs = $(".tabbar"), tabInk = make("span", "tab-ink"), tabFirst = true; if (tabs) { tabs.insertBefore(tabInk, tabs.firstChild); new MutationObserver(tabMove).observe(tabs, { attributes: true, subtree: true, attributeFilter: ["class"] }); window.addEventListener("resize", function () { tabFirst = true; tabMove(); }); tabs.addEventListener("click", function () { buzz(6); }); }
   function tabMove() { var a = $("a.active:not(.tab-new), button.active", tabs); if (!a || !a.offsetWidth) { tabInk.style.opacity = "0"; return; } if (tabFirst || still()) tabInk.style.transition = "none"; tabInk.style.width = a.offsetWidth - 6 + "px"; tabInk.style.transform = "translateX(" + (a.offsetLeft + 3) + "px)"; tabInk.style.opacity = "1"; if (tabFirst) { void tabInk.offsetWidth; tabInk.style.transition = ""; } tabFirst = false; }
 
