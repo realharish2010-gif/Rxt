@@ -16,7 +16,7 @@
   "ground": [0.1457, 0.1137, 0.1301],
   "lit": [0.23033, 0.2092, 0.20828]
  },
- "data": {"commit": "daf22e71026c90bddb2718e7f9ece42caf394a7e", "file": "cinema_lobby-1.bin", "sha256": "72915d1cc749b571f2e510971dc98ddd34e52bddbabf28476d27748028298a1e", "bytes": 47288352},
+ "data": {"commit": "537d7e8d88329d9e6d0d9e08da5fa1904b2ba316", "file": "cinema_lobby-2.bin", "sha256": "6aced1b7296de8da571ba7b735422e0b2b9ecdef25cb8091024eda8e64ece0bc", "bytes": 46807072},
  "samples": [8, 8],
  "work": 0.3,
  "transparent": true,
