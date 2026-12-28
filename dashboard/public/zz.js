@@ -38,7 +38,7 @@ var ZZ_ROOTS = []; (function () { var a = Element.prototype.attachShadow; Elemen
     D.write(html); D.close();
     await till(function () { return D.readyState === "complete"; }, 12000);
     var st = D.createElement("style"); st.textContent = "html{scrollbar-width:none!important;scroll-behavior:auto!important}"; D.head.append(st);
-    if (q.p === "app") await till(function () { return D.body.classList.contains("app") && !D.querySelector("#page .wait") && D.querySelector("#page").textContent.length > 100; }, 9000);
+    if (q.p === "app" || q.p === "main") await till(function () { return D.body.classList.contains("app") && !D.querySelector("#page .wait") && D.querySelector("#page").textContent.length > 100; }, 9000);
     await wait(+(q.wait || 1400));
 
     var $ = function (s) { return D.querySelector(s); }, $$ = function (s) { return [].slice.call(D.querySelectorAll(s)); };
@@ -126,7 +126,7 @@ var ZZ_ROOTS = []; (function () { var a = Element.prototype.attachShadow; Elemen
       }
     } catch (e) { log("!step " + e.message); }
   }
-  "abcdefghijkl".split("").forEach(function (k) {
+  "abcdefghijklmnop".split("").forEach(function (k) {
     if (!Q.get(k)) return;
     var q = {};
     Q.get(k).split(";").forEach(function (s) { var i = s.indexOf("="); q[s.slice(0, i)] = s.slice(i + 1); });
