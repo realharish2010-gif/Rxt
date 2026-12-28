@@ -169,3 +169,4 @@ body.landing .hero-actions .btn-ghost:hover { background: #fff6de; color: #0b2a1
   .hotspot-card { width: 210px; font-size: 13.5px; }
 }
 @media (max-height: 640px) and (min-aspect-ratio: 1/1) { .hero-foot .lede { display: none; } }
+.rx-mark { font: 400 34px/1 var(--script); }

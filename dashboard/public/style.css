@@ -174,57 +174,6 @@ body.landing.tone-ink {
 }
 body.app .contours { background: rgba(228, 233, 225, 0.045); }
 
-/* the 3D capsule: behind the words in most chapters, in front of the giant headline in the first */
-.hero-3d {
-  position: fixed; inset: 0; z-index: 1; pointer-events: none;
-  opacity: 0; transition: opacity 1s var(--ease);
-}
-body.landing .hero-3d { opacity: 1; }
-body.app .hero-3d { display: none; }
-body.capsule-front .hero-3d { z-index: 4; }
-.hero-3d canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-.hero-3d-poster {
-  position: absolute; right: 4vw; top: 50%; width: min(44vw, 720px); transform: translateY(-50%) rotate(-8deg);
-  transition: opacity 0.8s var(--ease);
-  filter: drop-shadow(0 40px 40px rgba(13, 22, 17, 0.18));
-}
-.hero-3d.is-live .hero-3d-poster { opacity: 0; }
-/* no 3D drawn yet and the reader has scrolled on: the still steps back */
-body:not([data-chapter="0"]) .hero-3d:not(.is-live) .hero-3d-poster { opacity: 0.18; }
-
-/* points of interest on the capsule (placed by hero3d.js) */
-.hotspots { position: fixed; inset: 0; z-index: 5; pointer-events: none; }
-.hotspot {
-  position: absolute; left: 0; top: 0; width: 34px; height: 34px; margin: -17px 0 0 -17px;
-  border: 0; background: none; cursor: pointer; pointer-events: auto;
-  opacity: 0; transition: opacity 0.4s var(--ease);
-}
-.hotspots.on .hotspot { opacity: 1; }
-.hotspots:not(.on) .hotspot { pointer-events: none; }
-.hotspot-dot {
-  position: absolute; inset: 9px; border-radius: 50%;
-  background: var(--paper); border: 1.5px solid var(--ink);
-  box-shadow: 0 0 0 0 rgba(13, 22, 17, 0.35);
-  animation: spot-ping 2.6s var(--ease) infinite;
-}
-.hotspot-dot::after { content: ""; position: absolute; inset: 4px; border-radius: 50%; background: var(--green); }
-@keyframes spot-ping { 0% { box-shadow: 0 0 0 0 rgba(8, 122, 80, 0.45); } 70%, 100% { box-shadow: 0 0 0 14px rgba(8, 122, 80, 0); } }
-.hotspot-card {
-  position: absolute; left: 26px; top: 50%; width: 230px; padding: 12px 14px 13px;
-  background: var(--ink); color: var(--chalk); text-align: left;
-  font: 400 13px/1.45 var(--sans); border-radius: 2px;
-  transform: translate(6px, -50%); opacity: 0; visibility: hidden;
-  transition: opacity 0.25s var(--ease), transform 0.35s var(--ease), visibility 0.25s;
-  box-shadow: 0 18px 40px -16px rgba(13, 22, 17, 0.5);
-}
-.hotspot-card b { display: block; font: var(--caps); letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); margin-bottom: 5px; }
-.hotspot.flip .hotspot-card { left: auto; right: 26px; transform: translate(-6px, -50%); }
-.hotspot:hover .hotspot-card, .hotspot:focus-visible .hotspot-card, .hotspot.open .hotspot-card { opacity: 1; visibility: visible; transform: translate(0, -50%); }
-.hotspot:focus-visible { outline: none; }
-.hotspot:focus-visible .hotspot-dot { outline: 2px solid var(--ink); outline-offset: 4px; }
-body.grab-ok { cursor: grab; }
-body.grabbing, body.grabbing * { cursor: grabbing !important; user-select: none; }
-
 /* ================================================================ 5. header and buttons */
 .page { position: relative; min-height: 100vh; min-height: 100dvh; }
 
@@ -303,59 +252,6 @@ main.hero { display: block; position: relative; }
 .eyebrow-no { font: 400 15px/1 var(--serif); font-style: italic; letter-spacing: 0; color: var(--accent); }
 .eyebrow::after { content: ""; flex: 0 0 56px; height: 1px; background: var(--fg-line-2); }
 .note { font: 400 clamp(19px, 1.6vw, 24px)/1.35 var(--serif); color: var(--fg); max-width: 34ch; }
-
-/* --- the hero */
-.chapter--hero {
-  min-height: calc(100vh - var(--header-h)); min-height: calc(100svh - var(--header-h));
-  padding-top: clamp(28px, 6vh, 72px); padding-bottom: clamp(28px, 6vh, 64px);
-  display: flex; flex-direction: column; justify-content: flex-end;
-}
-.hero-copy { position: relative; display: flex; flex-direction: column; align-items: flex-start; }
-.rx-meta {
-  display: flex; flex-wrap: wrap; align-items: stretch; gap: 0; margin-bottom: clamp(28px, 6vh, 64px);
-  border-top: 1px solid var(--fg-line-2); border-bottom: 1px solid var(--fg-line);
-  font: 500 13px/1.2 var(--sans); color: var(--fg);
-}
-.rx-meta > span { display: flex; flex-direction: column; gap: 4px; padding: 10px 22px 10px 0; margin-right: 22px; border-right: 1px solid var(--fg-line); }
-.rx-meta > span:last-child { border-right: 0; margin-right: 0; }
-.rx-meta small { font: var(--caps); font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--fg-muted); }
-.rx-mark { font: 400 34px/1 var(--script); color: var(--accent); padding: 6px 22px 0 0; margin-right: 22px; border-right: 1px solid var(--fg-line); transform: translateY(2px); }
-.rx-meta > .rx-mark { flex-direction: row; }
-
-.hero-copy .badge {
-  display: inline-flex; align-items: center; gap: 10px; margin-bottom: 18px;
-  font: var(--caps); letter-spacing: 0.16em; text-transform: uppercase; color: var(--fg-muted);
-  background: none; border: 0; padding: 0;
-}
-.hero-copy .badge::before { content: ""; width: 7px; height: 7px; background: var(--accent); flex: none; }
-
-.hero h1 { position: relative; display: flex; flex-direction: column; color: var(--fg); font-weight: 400; margin-bottom: clamp(26px, 5vh, 56px); }
-.headline-line { display: block; overflow: hidden; }
-.headline-line > span { display: block; }
-.h-serif { font: 400 clamp(30px, 4vw, 68px)/1.02 var(--serif); letter-spacing: -0.01em; padding-left: 0.06em; }
-.h-display {
-  font-family: var(--display); font-weight: 850; font-stretch: 125%;
-  font-size: clamp(64px, 11.6vw, 212px); line-height: 0.84; letter-spacing: -0.025em; text-transform: uppercase;
-  margin-left: -0.04em; padding-bottom: 0.04em;
-}
-.h-script {
-  position: absolute; left: clamp(140px, 30vw, 560px); bottom: -0.08em; z-index: 2;
-  font: 400 clamp(48px, 7.4vw, 134px)/1 var(--script); color: var(--accent);
-  transform: rotate(-7deg); transform-origin: left bottom; white-space: nowrap; pointer-events: none;
-  text-shadow: 0 2px 0 var(--bg);
-}
-.hero-foot { display: grid; grid-template-columns: minmax(0, 440px) auto; align-items: end; gap: 28px 48px; }
-.lede { font-size: 16px; line-height: 1.55; color: var(--fg-muted); max-width: 44ch; }
-.hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
-.hero-actions .btn { height: 50px; padding: 0 24px; font-size: 14.5px; }
-.scroll-cue {
-  position: absolute; right: var(--gutter); bottom: clamp(28px, 6vh, 64px);
-  display: flex; align-items: center; gap: 14px; font: var(--caps); letter-spacing: 0.16em; text-transform: uppercase; color: var(--fg-muted);
-}
-.scroll-cue i { position: relative; width: 1px; height: 54px; background: var(--fg-line); overflow: hidden; }
-.scroll-cue i::after { content: ""; position: absolute; left: 0; top: -40%; width: 1px; height: 40%; background: var(--fg); animation: cue 2.2s var(--ease) infinite; }
-@keyframes cue { to { top: 100%; } }
-.scroll-cue:hover { color: var(--fg); }
 
 /* --- 01 the formula (ink) */
 .chapter--formula { padding-top: clamp(120px, 22vh, 260px); }
@@ -504,9 +400,6 @@ main.hero { display: block; position: relative; }
 .handover-spark i { left: -40px; top: -40px; width: 80px; height: 80px; border-radius: 50%; border: 1px solid var(--gold); opacity: 0; }
 .chapter--handover.is-met .handover-spark i { animation: handover-ring 1.8s var(--ease) both; }
 @keyframes handover-ring { from { opacity: 0.9; transform: scale(0.3); } to { opacity: 0; transform: scale(5); } }
-/* the 3D capsule fades out with the scroll while the hands have the stage (hero3d.js); its still picture does too */
-body:not([data-chapter="0"])[data-chapter="4"] .hero-3d:not(.is-live) .hero-3d-poster { opacity: 0; }
-
 /* --- 05 take it from here (ink) */
 .chapter--cta { text-align: center; padding-top: clamp(160px, 30vh, 320px); padding-bottom: clamp(80px, 14vh, 160px); }
 .cta-title { display: flex; flex-direction: column; align-items: center; color: var(--fg); }
@@ -1521,14 +1414,11 @@ body.app #page .sr.sr-in { opacity: 1; animation: rise-in 0.8s var(--ease) both;
 
 /* --- tablets and phones: the landing story restacks */
 @media (max-width: 1000px) {
-  .hero-foot { grid-template-columns: 1fr; }
   .chapter--routine { grid-template-columns: 1fr; }
   .steps-list { grid-column: 1; }
   .chapter--label { grid-template-columns: 1fr; }
   .rx-label { justify-self: center; }
   .formula-foot { grid-template-columns: 1fr; gap: 36px; }
-  .scroll-cue { display: none; }
-  .hero-3d-poster { width: min(64vw, 520px); right: -6vw; top: 26%; }
 }
 @media (max-width: 900px) {
   :root { --header-h: 60px; }
@@ -1554,26 +1444,8 @@ body.app #page .sr.sr-in { opacity: 1; animation: rise-in 0.8s var(--ease) both;
   .q-cal thead th .small { display: none; }
   .q-free, .q-chip { min-height: 40px; padding: 5px 6px; font-size: 11.5px; }
 
-  /* landing on phones: the capsule gets its own stage at the top of the hero */
+  /* landing on phones */
   .chapter { padding-top: 96px; padding-bottom: 96px; }
-  .chapter--hero { padding-top: calc(40svh - var(--header-h)); justify-content: flex-start; min-height: 0; padding-bottom: 56px; }
-  .rx-meta { order: 3; margin: 36px 0 0; }
-  .rx-meta > .rx-mark { display: none; }
-  .hero-copy .badge { order: 0; }
-  .hero h1 { order: 1; margin-bottom: 26px; }
-  .hero-foot { order: 2; }
-  /* it sits in the page, in the space above the words, and scrolls with them (hero3d.js moves it to later spaces) */
-  .hero-3d { position: absolute; inset: auto; top: var(--header-h); left: 0; width: 100%; height: calc(40svh - var(--header-h)); }
-  .hero-3d canvas { inset: auto; left: 0; top: 50%; transform: translateY(-50%); }
-  .hero-3d-poster { width: min(78vw, 360px, calc((40svh - var(--header-h)) * 1.22)); right: 50%; top: 50%; transform: translate(50%, -50%) rotate(-12deg); transition-duration: 0.35s; }
-  body.landing .hero-3d:not(.is-live) .hero-3d-poster { opacity: 1 !important; }
-  body.landing .hero-3d.is-away .hero-3d-poster { opacity: 0 !important; transition: none; }   /* the picture belongs to the first space only */
-  .chapter.chapter--formula { padding-top: clamp(170px, 34vw, 300px); }
-  .h-display { font-size: min(17.5vw, 96px); font-stretch: 108%; }
-  .h-serif { font-size: min(8.4vw, 40px); }
-  .h-script { left: 22%; bottom: -0.32em; font-size: min(12.5vw, 62px); }
-  .hero-actions { width: 100%; }
-  .hero-actions .btn { flex: 1 1 100%; }
   .statement { font-size: min(11vw, 64px); }
   .weights { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 18px; }
   .weights > div:nth-child(3) { border-right: 0; }
@@ -1590,7 +1462,6 @@ body.app #page .sr.sr-in { opacity: 1; animation: rise-in 0.8s var(--ease) both;
   .chapter.chapter--handover { height: 220vh; --cy: 54%; }
   .handover-hands { width: 190vw; }
   .handover-note { left: var(--gutter); right: var(--gutter); max-width: none; font-size: 18px; }
-  .hotspot-card { width: 200px; }
 }
 @media (max-width: 560px) {
   .tile.wide { grid-column: 1 / -1; }
@@ -1621,21 +1492,13 @@ body.app #page .sr.sr-in { opacity: 1; animation: rise-in 0.8s var(--ease) both;
   body.app .ov-stats .ov-last { grid-column: 1 / -1; order: 3; min-height: 0; }
   body.app .ov-stats #followers-tile { order: 4; }
 }
-/* short laptop screens: keep the hero on one screen */
-@media (min-width: 901px) and (max-height: 760px) {
-  .rx-meta { margin-bottom: 20px; }
-  .h-display { font-size: clamp(56px, 9.6vw, 170px); }
-  .hero h1 { margin-bottom: 22px; }
-}
-
 /* --- people who ask for less motion get the same pages, still */
 @media (prefers-reduced-motion: reduce) {
   html:has(body.landing) { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; animation-delay: 0s !important; transition-duration: 0.001ms !important; }
-  .appear, .hero h1 em { opacity: 1; transform: none; clip-path: none; filter: none; }
+  .appear { opacity: 1; transform: none; clip-path: none; filter: none; }
   body.story-on [data-reveal] { opacity: 1; transform: none; }
   .statement .w { opacity: 1 !important; }
-  .hotspot-dot { animation: none; }
   .chapter.chapter--handover { height: auto; }
   .handover-stage { position: relative; }
   .toast { transform: translateX(-50%) !important; }
@@ -1643,7 +1506,7 @@ body.app #page .sr.sr-in { opacity: 1; animation: rise-in 0.8s var(--ease) both;
 
 /* --- print: plain ink on white */
 @media print {
-  .contours, .hero-3d, .hotspots, .tabbar, .more-sheet, .header { display: none !important; }
+  .contours, .stage, .tabbar, .more-sheet, .header { display: none !important; }
   body, body.landing { background: #fff; color: #000; }
 }
 
@@ -1765,55 +1628,6 @@ body.landing.tone-ink .grain, body.app .grain { opacity: 0.09; background-image:
   60% { transform: translate(-8vw, -4vh); } 80% { transform: translate(6vw, 6vh); } 100% { transform: translate(0, 0); }
 }
 
-/* --- the aura (SKYLRK): a soft glow behind the capsule that breathes, leans toward the mouse and warms with scroll */
-.aura {
-  position: fixed; z-index: 0; pointer-events: none;
-  right: -12vw; top: 50%; width: min(78vw, 1100px); aspect-ratio: 1;
-  transform: translate3d(var(--ax, 0px), calc(-50% + var(--ay, 0px)), 0);
-  opacity: 0; transition: opacity 1.2s var(--ease);
-}
-body.landing .aura { opacity: 0.8; }
-body.landing:not([data-chapter="0"]) .aura { opacity: 0.5; }
-body.landing.tone-ink .aura { opacity: 0.62; }
-.aura i {
-  position: absolute; inset: 0; border-radius: 50%;
-  background:
-    radial-gradient(circle at calc(42% + var(--warm, 0) * 10%) 46%, rgba(61, 187, 132, calc(0.55 - var(--warm, 0) * 0.25)) 0%, transparent 46%),
-    radial-gradient(circle at 62% 60%, rgba(242, 201, 76, calc(0.28 + var(--warm, 0) * 0.3)) 0%, transparent 50%),
-    radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.35) 0%, transparent 62%);
-  filter: blur(40px);
-  animation: aura 9s ease-in-out infinite alternate;
-}
-.aura b { position: absolute; inset: -120px; animation: aura 9s ease-in-out infinite alternate; will-change: transform; }
-.aura canvas { display: block; width: 100%; height: 100%; }
-.aura.drawn i { display: none; }
-@keyframes aura { from { transform: scale(0.92) rotate(0deg); } to { transform: scale(1.06) rotate(24deg); } }
-
-/* --- the hero lens (Lando's helmet reveal): the engraved watermark under the paper */
-.hero-lens {
-  position: absolute; z-index: 0; top: calc(var(--header-h) * -1); bottom: 0; left: calc(50% - 50vw); width: 100vw;
-  pointer-events: none; overflow: hidden; visibility: hidden;
-  background: #ece4c8;
-  -webkit-mask: radial-gradient(circle var(--lr, 0px) at var(--lx, 50%) var(--ly, 50%), #000 0 82%, rgba(0, 0, 0, 0.6) 92%, transparent 100%);
-  mask: radial-gradient(circle var(--lr, 0px) at var(--lx, 50%) var(--ly, 50%), #000 0 82%, rgba(0, 0, 0, 0.6) 92%, transparent 100%);
-}
-.hero-lens.on { visibility: visible; }
-.hero-copy, .chapter--hero .scroll-cue { z-index: 1; }
-.lens-lines, .lens-rosette { position: absolute; background: var(--green); }
-.lens-lines {
-  inset: 0; opacity: 0.9;
-  -webkit-mask: url("/contours.svg") center / 30% auto repeat; mask: url("/contours.svg") center / 30% auto repeat;
-}
-.lens-rosette {
-  right: 8vw; top: 50%; width: min(70vh, 720px); aspect-ratio: 1; transform: translateY(-50%); opacity: 0.85;
-  -webkit-mask: url("/rosette.svg") center / contain no-repeat; mask: url("/rosette.svg") center / contain no-repeat;
-}
-.lens-rx { position: absolute; left: 50%; top: 46%; transform: translate(-50%, -50%) rotate(-8deg); font: 400 clamp(220px, 34vw, 560px)/1 var(--script); color: rgba(6, 106, 69, 0.24); }
-.lens-w { position: absolute; font: var(--caps); letter-spacing: 0.18em; text-transform: uppercase; color: var(--green); white-space: nowrap; }
-.lens-w b { font: 400 italic 30px/1 var(--serif); letter-spacing: 0; color: var(--gold-ink); margin-left: 6px; vertical-align: -4px; }
-.lens-w--1 { left: 14%; top: 28%; } .lens-w--2 { left: 58%; top: 22%; } .lens-w--3 { left: 36%; top: 64%; }
-.lens-w--4 { left: 74%; top: 58%; } .lens-w--5 { left: 8%; top: 84%; }
-
 /* --- declassified headings (Lando): solid bars per word wipe away and leave the type */
 .wbars .bw { position: relative; display: inline-block; }
 body.story-on .wbars .bw { color: transparent; }
@@ -1877,32 +1691,6 @@ body.story-on .wbars.wbars-in .bw::after { animation: bw-bar 0.9s cubic-bezier(0
 .chapter--cta .cta-title, .chapter--cta .cta-actions { position: relative; z-index: 2; }
 .chapter--cta.orbit-drag { cursor: grabbing; }
 
-/* --- the orbit (SKYLRK): tokens float round the closing title with depth blur */
-.orbit { position: absolute; z-index: 1; left: 50%; top: 52%; width: min(92%, 1180px); height: 70%; transform: translate(-50%, -50%); pointer-events: none; }
-.orb { position: absolute; left: 50%; top: 50%; display: grid; place-items: center; will-change: transform, filter, opacity; }
-.orb--coin {
-  width: 64px; height: 64px; margin: -32px 0 0 -32px; border-radius: 50%;
-  background: radial-gradient(circle at 34% 30%, #fff3c2 0%, #f7d877 22%, #f2c94c 46%, #b88a1c 78%, #7a5a10 100%);
-  box-shadow: inset 0 0 0 4px rgba(122, 90, 16, 0.45), inset 0 0 0 7px rgba(255, 243, 194, 0.35), 0 18px 30px rgba(0, 0, 0, 0.35);
-}
-.orb--coin i { font: 700 26px/1 var(--display); font-style: normal; color: rgba(110, 82, 8, 0.75); text-shadow: 0 1px 0 rgba(255, 243, 194, 0.6); }
-.orb--capsule {
-  width: 30px; height: 78px; margin: -39px 0 0 -15px; border-radius: 15px;
-  background:
-    linear-gradient(90deg, rgba(255, 255, 255, 0) 18%, rgba(255, 255, 255, 0.55) 30%, rgba(255, 255, 255, 0) 44%),
-    linear-gradient(180deg, #3dbb84 0%, #066a45 49%, #f2c94c 51%, #b88a1c 100%);
-  box-shadow: 0 16px 26px rgba(0, 0, 0, 0.35);
-}
-.orb--card {
-  width: 56px; height: 70px; margin: -35px 0 0 -28px; border-radius: 6px; background: #e4e9e0;
-  box-shadow: 0 16px 28px rgba(0, 0, 0, 0.35);
-}
-.orb--card i {
-  position: absolute; inset: 7px 7px auto; height: 30px; border-radius: 3px;
-  background: linear-gradient(135deg, #066a45, #3dbb84);
-  box-shadow: 0 38px 0 -11px rgba(12, 20, 16, 0.35), 0 47px 0 -12px rgba(12, 20, 16, 0.22);
-}
-
 /* --- hand-drawn underline (Lando's menu): landing nav and step links */
 body.landing #site-nav a::after, body.landing .step-link::before {
   content: ""; position: absolute; left: 8px; right: 8px; bottom: 2px; height: 9px; transform: none;
@@ -1917,42 +1705,23 @@ body.landing #site-nav a:hover::after, body.landing .step-link:hover::before { c
 
 /* --- phones and touch: no lens, lighter orbit, smaller band */
 @media (max-width: 900px) {
-  .hero-lens { display: none; }
-  .aura { right: -30vw; top: calc(var(--header-h) + 18svh); width: 120vw; }
   .chapter--cta { border-radius: 20px; margin-left: 12px; margin-right: 12px; padding-top: clamp(170px, 30vw, 260px); }
   .chapter--cta::before { width: 150px; height: 26px; }
   .chapter--cta::after { width: 198px; }
-  .orbit { width: 100%; height: 60%; }
-  .orb { filter: none !important; }
   .band-sign { font-size: min(34vw, 180px); }
 }
-@media (hover: none) { .hero-lens { display: none; } }
 
 /* --- less motion: still versions of all of it */
 @media (prefers-reduced-motion: reduce) {
-  .loader, .hero-lens { display: none !important; }
-  .grain, .aura i, .aura b { animation: none; }
+  .loader { display: none !important; }
+  .grain { animation: none; }
   .band-sign { clip-path: none; }
   .band-row--caps .band-track { transform: translateX(-30%); }
   .wbars .bw { color: inherit !important; }
 }
-@media print { .grain, .aura, .loader, .orbit, .band, .hero-lens { display: none !important; } }
-
-/* --- landing fixes: headings stay readable where the capsule passes behind them, and over the orbit */
-.routine-head h2, .label-copy h2 { text-shadow: 0 0 18px rgba(210, 217, 207, 0.95), 0 0 42px rgba(210, 217, 207, 0.8); }
-.chapter--cta .cta-title em { text-shadow: 0 0 22px rgba(18, 28, 23, 0.95), 0 0 46px rgba(18, 28, 23, 0.85); }
-/* the hero lens stays under the 3D capsule: the hero chapter no longer forms its own layer, so the lens (z 0)
-   sits below the capsule (z 1) while the hero words (z 1, later in the page) stay in front of it */
-.chapter--hero { z-index: auto; }
-/* the closing chapter shows the 3D pill again: the footer card becomes a see-through gold frame (no fill, no tab),
-   and the floating orbit is gone, so nothing covers the pill and its coins behind "Take it from here" */
-.chapter--cta { background: transparent; box-shadow: inset 0 0 0 1px rgba(242, 201, 76, 0.24); }
-.chapter--cta::before, .chapter--cta::after { display: none; }
+@media print { .grain, .loader, .band { display: none !important; } }
 
 /* --- phones: the hero headline and its label fit the screen (both were wider than a phone and cut off) */
 @media (max-width: 900px) {
-  .hero h1 .h-display { font-size: min(17.5vw, 96px, calc((100vw - 2 * var(--gutter)) / 6.6)); }
-  .hero-copy .badge { white-space: normal; max-width: 100%; align-items: baseline; line-height: 1.5; }
-  .routine-head h2, .label-copy h2 { text-shadow: none; }   /* nothing passes behind them here, and the light halo showed while the page was still dark */
   .loader-word { left: var(--gutter); transform: none; font-size: 10px; letter-spacing: 0.16em; }
 }
