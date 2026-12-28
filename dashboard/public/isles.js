@@ -165,7 +165,7 @@
   function hang() {
     if (!F) return;
     var slots = Array.prototype.slice.call(page.querySelectorAll(".day .slot[data-slot]")), box = page.querySelector(".day .slots");
-    if (box && seen !== box) { seen = box; new MutationObserver(hang).observe(box, { childList: true, subtree: true }); }   // the covers arrive a little later
+    if (box && seen !== box) { seen = box; new MutationObserver(hang).observe(box, { childList: true, subtree: true, attributes: true, attributeFilter: ["src"] }); }   // the covers arrive a little later
     var html = slots.map(function (s) {
       var img = s.querySelector(".thumb img"), when = s.querySelector(".slot-when"), b = s.querySelector(":scope > .badge"), hm = (when ? when.textContent : "").match(/(\d+):(\d+)\D+(\d+):(\d+)/), ampm = when && when.textContent.match(/[ap]m/gi);
       if (!hm) return "";
@@ -173,7 +173,7 @@
       if (ampm && ampm.length === 2) { a = a % 12 + (/p/i.test(ampm[0]) ? 12 : 0); z = z % 12 + (/p/i.test(ampm[1]) ? 12 : 0); }
       var state = s.classList.contains("done") ? "done" : s.classList.contains("now") ? "now" : s.classList.contains("off") ? "off" : "later";
       var esc = function (t) { return t.replace(/[&<>"]/g, ""); };
-      return '<button type="button" tabindex="-1" class="fl-drop ' + state + '" data-slot="' + esc(s.getAttribute("data-slot")) + '" data-h="' + ((a + z) / 2).toFixed(2) + '"><i></i><span class="fl-card">' + (img ? '<img alt="" src="' + img.src.replace(/"/g, "") + '">' : "") + "</span><b>" + esc(s.getAttribute("data-slot")) + "</b><small>" + esc(b ? b.textContent.trim() : "") + "</small></button>";
+      return '<button type="button" tabindex="-1" class="fl-drop ' + state + '" data-slot="' + esc(s.getAttribute("data-slot")) + '" data-h="' + ((a + z) / 2).toFixed(2) + '"><i></i><span class="fl-card">' + (img && img.src ? '<img alt="" src="' + img.src.replace(/"/g, "") + '">' : "") + "</span><b>" + esc(s.getAttribute("data-slot")) + "</b><small>" + esc(b ? b.textContent.trim() : "") + "</small></button>";
     }).join("");
     if (html === F.sig) return;
     F.sig = html; F.drops.innerHTML = html; F.seat();

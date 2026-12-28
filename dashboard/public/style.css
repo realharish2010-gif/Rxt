@@ -982,14 +982,6 @@ body.app .badge.brand { color: var(--ink); }
 body.app .empty h2 { font-size: 34px; }
 
 /* the post waiting for approval, as a prescription label: gold band, punched holes, the "Rx" */
-body.app #draft { padding-left: 46px; overflow: hidden; border-color: var(--line-2); }
-body.app #draft::before {
-  content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 18px;
-  background: radial-gradient(circle at 9px 11px, var(--paper) 3.5px, transparent 4px) 0 0 / 18px 22px repeat-y, var(--gold);
-  border-right: 1px dashed rgba(13, 22, 17, 0.35);
-}
-body.app #draft::after { content: "Rx"; position: absolute; right: 18px; bottom: -0.3em; font: 400 120px/1 var(--script); color: rgba(8, 122, 80, 0.1); pointer-events: none; }
-body.app #draft > * { position: relative; z-index: 1; }
 
 /* posts: prints on the desk, the newest one featured */
 body.app .post-card { padding: 7px 7px 0; background: var(--surface); box-shadow: 0 18px 34px -30px rgba(13, 22, 17, 0.6); }
@@ -1035,7 +1027,6 @@ body.app .modal-box h2 { font-size: 36px; }
 #page.enter .tiles.ov-stats > .tile:nth-child(2), #page.enter #an-body > .tiles:first-child > .tile:nth-child(2) { animation-delay: 0.2s; }
 #page.enter .tiles.ov-stats > .tile:nth-child(3), #page.enter #an-body > .tiles:first-child > .tile:nth-child(3) { animation-delay: 0.26s; }
 #page.enter .tiles.ov-stats > .tile:nth-child(n+4), #page.enter #an-body > .tiles:first-child > .tile:nth-child(n+4) { animation-delay: 0.32s; }
-#page.enter #draft::before { animation: band-in 0.9s var(--ease) 0.2s backwards; transform-origin: top; }
 @keyframes band-in { from { transform: scaleY(0); } to { transform: none; } }
 
 /* ---- the hands, carried in from the landing page (app-story.js adds them; decoration only, nothing to click) */
@@ -1108,7 +1099,6 @@ body.app #page .sr.sr-in { opacity: 1; animation: rise-in 0.8s var(--ease) both;
   body.app[data-route="analytics"] #an-body > .tiles:first-child { margin-bottom: 26px; }
   body.app[data-route="overview"] .tiles.ov-stats > .tile,
   body.app[data-route="analytics"] #an-body > .tiles:first-child > .tile { border-bottom: 1px solid var(--line); margin-bottom: -1px; }
-  body.app #draft { padding-left: 34px; }
 }
 
 /* ================================================================ 16. motion, responsive, reduced motion */

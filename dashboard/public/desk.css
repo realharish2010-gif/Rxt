@@ -169,7 +169,6 @@ body.app .tiles, body.app[data-route="overview"] .tiles.ov-stats, body.app[data-
   border-radius: 0; background: none; -webkit-mask: none; mask: none; overflow: hidden;
 }
 body.app .tiles + .tiles { border-top: 0; }
-body.app #page:has(> .tiles.ov-stats) > .page-head, body.app #page:has(> #an-body > .tiles:first-child) > .page-head { margin-bottom: 26px; }
 body.app .tile, body.app[data-route="overview"] .tiles.ov-stats > .tile, body.app[data-route="analytics"] #an-body > .tiles:first-child > .tile {
   margin: 0 -1px 0 0; padding: 22px 26px 24px; border: 0; border-right: 1px solid var(--edge); border-radius: 0; background: none; box-shadow: none;
   transition: background-color 0.25s var(--ease);
@@ -256,9 +255,6 @@ body.app table:not(.q-cal) tbody tr:hover .badge { color: var(--ink); border-col
 body.app table:not(.q-cal) td:first-child { transition: background-color 0.15s var(--ease), color 0.15s var(--ease), padding 0.2s var(--ease); }
 body.app .run { border-bottom-color: var(--edge); transition: background-color 0.2s var(--ease); }
 body.app .run:hover { background: rgba(242, 201, 76, 0.05); }
-body.app #draft { border-color: rgba(242, 201, 76, 0.32); }
-body.app #draft::before { background: radial-gradient(circle at 9px 11px, var(--world) 3.5px, transparent 4px) 0 0 / 18px 22px repeat-y, var(--gold); border-right: 1px dashed rgba(242, 201, 76, 0.5); }
-body.app #draft::after { color: rgba(242, 201, 76, 0.06); }
 body.app .empty h2 { color: var(--chalk); }
 
 /* ================================================================ 7. controls: Lando's buttons and race-card choices */
@@ -539,7 +535,6 @@ html[data-desk="light"] body.app .switch input:checked + .switch-ui::after { bac
 html[data-desk="light"] body.app .post-card::after { background: linear-gradient(225deg, var(--world) 49%, rgba(0, 0, 0, 0.18) 50%, var(--gold) 52%, var(--gold-2) 100%); }
 html[data-desk="light"] .cursor-ring::before { border-color: rgba(138, 101, 16, 0.85); }
 html[data-desk="light"] body.app .slot.done { box-shadow: inset 0 3px 0 var(--good); }
-html[data-desk="light"] body.app #draft::before { background: radial-gradient(circle at 9px 11px, var(--world) 3.5px, transparent 4px) 0 0 / 18px 22px repeat-y, var(--gold); }
 html[data-desk="light"] body.app { scrollbar-color: rgba(138, 101, 16, 0.45) transparent; }
 /* a soft change between the two modes (skipped for people who ask for less motion) */
 html.desk-switching body.app, html.desk-switching body.app * { transition: background-color 0.45s ease, color 0.45s ease, border-color 0.45s ease !important; }
