@@ -1283,7 +1283,7 @@ ol.calls { list-style: decimal; padding-left: 18px; }
 .ev { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 6px; font-size: 12.5px; }
 
 /* ================================================================ 16. round 5: after landonorris.com and skylrk.com
-   Decoration only (loader.js, lando.js). Nothing here changes a page's layout of controls or what they do. */
+   Decoration only (loader.js). Nothing here changes a page's layout of controls or what they do. */
 
 /* --- the loader: first visit per tab; CSS alone lifts it, so it can never block the page */
 .loader { display: none; }

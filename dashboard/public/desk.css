@@ -70,12 +70,6 @@ body.app[data-route="analytics"], body.app[data-route="learning"], body.app[data
 body.app[data-route="runs"], body.app[data-route="alerts"], body.app[data-route="audit"] { --hue: rgba(120, 150, 230, 0.36); }
 body.app[data-route="reports"], body.app[data-route="slots"], body.app[data-route="genres"] { --hue: rgba(190, 120, 220, 0.32); }
 
-/* the orbs (SKYLRK): three soft lights drifting behind everything, leaning toward the mouse. app-vault.js draws them on
-   one tiny canvas that is stretched over the screen: the same lights, without three giant see-through layers for the
-   graphics chip to hold and blend. --orb is how strong they are. */
-.orbs { display: none; --orb: 0.55; }
-body.app .orbs { display: block; position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
-.orbs canvas { display: block; width: 100%; height: 100%; }
 body.app .contours { background: rgba(242, 201, 76, 0.04); }
 body.app .grain { opacity: 0.06; }
 
@@ -451,7 +445,7 @@ body.app ::-webkit-scrollbar-thumb { background: rgba(242, 201, 76, 0.35); borde
   body.app .post-card:hover, body.app .tile:hover, body.app .slot:hover, body.app #page .post-card.tilting, body.app .tile.tilting { transform: none; }
 }
 @media print {
-  .orbs, .shutter, .cursor-ring, .app-foot, .ph-ticker, .ph-seal, .rail-clock, .coin-fx { display: none !important; }
+  .shutter, .cursor-ring, .app-foot, .ph-ticker, .ph-seal, .rail-clock, .coin-fx { display: none !important; }
   html:has(body.app), body.app { background: #fff; }
 }
 
@@ -501,7 +495,6 @@ html[data-desk="light"] body.app[data-route="analytics"] #an-body > .tiles:first
   color-scheme: light;
   color: var(--text);
 }
-html[data-desk="light"] body.app .orbs { --orb: 0.32; }
 html[data-desk="light"] body.app .grain { opacity: 0.05; }
 html[data-desk="light"] body.app .contours { background: rgba(12, 20, 16, 0.05); }
 /* header and tabs */
