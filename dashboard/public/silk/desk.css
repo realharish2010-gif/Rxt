@@ -348,3 +348,4 @@ html.lite body.app .ph-hand { transform: translate3d(0, -50%, 0); }
   .ov-pair > .card:first-child { display: flex; flex-direction: column; } .ov-pair .fn-grid { flex: 1; } .ov-pair :is(.fn-names, .fn-day) { grid-template-rows: repeat(var(--rows), minmax(74px, 1fr)) auto; }
   .ov-pair .fn-grid .fn::after { width: min(92%, 62px); height: 38px; --sc: 5px; } .ov-pair .fn-names span { font-size: 26px; }
 }
+@media (max-width: 700px) { .ph-hello { font-size: 32px; margin-bottom: 4px; } body.app .page-head > .row { gap: 8px; } body.app .page-head > .row .btn { --h: 46px; } }
