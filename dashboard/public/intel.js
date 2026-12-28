@@ -64,6 +64,18 @@
       <p class="muted small" style="margin:12px 0 0">Instagram gives no follower count per Reel, so that line compares days with a Viral Trend Reel to days without one. The genre gets no extra turns: like every genre, it earns them with views.</p></div>`;
   }
 
+  // Reels that open on a trend next to Reels that open on our own hook (intel/openings.py).
+  function openingsCard(x) {
+    if (!x || !x.metrics) return "";
+    const show = (m, n) => (n == null ? "–" : m === "hook_hold" ? pct(n) : num(Math.round(n)));
+    return `<div class="card" id="ai-openings"><div class="card-head"><h2>Trend or our own hook</h2><span class="muted small">middle value of each group</span></div>
+      <p>${esc(x.verdict)}</p>
+      <table style="min-width:0;width:100%"><thead><tr><th></th><th>Opens on a trend</th><th>Our own hook</th></tr></thead><tbody>
+        <tr><td>Reels made</td><td>${num(x.made.trend)}</td><td>${num(x.made.original)}</td></tr>
+        ${x.metrics.map((r) => `<tr><td>${esc(r.label)}</td><td>${show(r.metric, r.trend)}</td><td>${show(r.metric, r.original)}</td></tr>`).join("")}</tbody></table>
+      <p class="muted small" style="margin:12px 0 0">Counted from 28 December 2026. Viral Trend, Who wins and Rich for a night have a fixed opening, so they are not part of this.</p></div>`;
+  }
+
   pages.analytics = async function (v) {
     const d = await cached("/api/intel?part=analytics", 60);
     setOffset((d.schedule || {}).utc_offset);
@@ -83,6 +95,7 @@
         <select id="ai-topic" aria-label="Topic"></select>
       </div>
       <div id="ai-body"></div>
+      ${openingsCard(d.openings)}
       ${viralCard(d.viral)}
       <div class="card" id="ai-fb"><div class="card-head"><h2>Facebook Reels</h2><span class="muted small">live from the Facebook Page · to look at only, the bot does not learn from these</span></div><p class="muted small">Loading…</p></div>`);
     facebookCard();

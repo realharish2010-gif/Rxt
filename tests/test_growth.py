@@ -20,7 +20,7 @@ import reels  # noqa: E402
 import reels3d  # noqa: E402
 import reserve  # noqa: E402
 import slots  # noqa: E402
-from intel import ai, analyze, brief, hits, hooks, learn, past, stats, store, tags, trends_ig  # noqa: E402
+from intel import ai, analyze, brief, hits, hooks, learn, openings, past, stats, store, tags, trends_ig  # noqa: E402
 
 NOW = dt.datetime(2026, 12, 22, 14, 0, tzinfo=dt.timezone.utc)
 
@@ -200,7 +200,7 @@ class FollowUpAndTurnsTest(Base):
 class MakeReelTest(Base):
     """main.make_reel with everything expensive faked: what gets decided and logged."""
 
-    def run_it(self, history=(), spare=False, made=True, slot="midday"):
+    def run_it(self, history=(), spare=False, made=True, slot="midday", opening="trend"):
         self.latest, self.hist = self.dir / "latest.json", self.dir / "history.json"
         seen = {}
 
@@ -215,6 +215,7 @@ class MakeReelTest(Base):
         with mock.patch.object(main, "POSTS", self.dir), mock.patch.object(main, "LATEST", self.latest), \
                 mock.patch.object(main, "HISTORY", self.hist), mock.patch.object(reels, "build", build), \
                 mock.patch.object(reels, "can_make", lambda: True), mock.patch.object(hooks, "contest", lambda *a: contest), \
+                mock.patch.object(openings, "draw", lambda *a: opening), \
                 mock.patch.object(slots, "day_plans", lambda: {"from": {"2026-12-01": {"midday": {"format": "reel"}, "morning": {"format": "carousel"}}}}), \
                 mock.patch.dict(os.environ, {"GENRE": "", "FORMAT": "", "RESTYLE": "", "GITHUB_RUN_ID": "7"}):
             return main.make_reel(list(history), chosen, {}, slot, "13:00", "2026-12-23", spare=spare), seen
