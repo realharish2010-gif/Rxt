@@ -85,7 +85,8 @@
   if (me) { new MutationObserver(function () { safe(account); }).observe(me, { childList: true }); safe(account); me.addEventListener("click", function (e) { if (e.target.closest(".who")) me.classList.toggle("open"); }); me.addEventListener("keydown", function (e) { if ((e.key === "Enter" || e.key === " ") && e.target.closest(".who")) { e.preventDefault(); me.classList.toggle("open"); } if (e.key === "Escape") { me.classList.remove("open"); doc.activeElement.blur(); } }); doc.addEventListener("pointerdown", function (e) { if (!me.contains(e.target)) me.classList.remove("open"); }); }
 
   /* ================================================================ 3. changing page */
-  function setRoute(n) { route = n; if (inApp()) body.setAttribute("data-route", n); else body.removeAttribute("data-route"); if (rail) drawer(); }
+  var SC = window.RXTScene, neo = function () { return !!(SC && SC.pages[route]); };
+  function setRoute(n) { route = n; body.classList.toggle("neo", inApp() && neo()); if (inApp()) body.setAttribute("data-route", n); else body.removeAttribute("data-route"); if (rail) drawer(); }
   window.addEventListener("hashchange", function () { var n = named(location.hash); if (n === route) return; letGo(); setRoute(n); if (inApp()) pluck(110, .4); });
 
   /* ================================================================ 4. titles that stretch toward you, and figures you can flick */
@@ -214,7 +215,7 @@
   root.addEventListener("mouseleave", letGo);
   function coin(x, y, dx, dy, big, ms) { if (!body.animate) return; var c = make("span", "coin-fx" + (big ? " big" : "")), s = Math.random() * 720 - 360; body.appendChild(c); c.animate([{ transform: "translate(" + x + "px," + y + "px) rotate(0) scale(.6)", opacity: 1 }, { transform: "translate(" + (x + dx * .55) + "px," + (y + dy) + "px) rotate(" + s / 2 + "deg) scale(1)", opacity: 1, offset: .4 }, { transform: "translate(" + (x + dx) + "px," + (y + dy + 260) + "px) rotate(" + s + "deg) scale(.9)", opacity: 0 }], { duration: ms, easing: "cubic-bezier(.3, .6, .5, 1)" }).onfinish = function () { c.remove(); }; }
   /* coins only for the one thing the desk is for: something went out to Instagram, or into the queue */
-  var toast = $("#toast"); if (toast) new MutationObserver(function () { if (toast.hidden || !inApp() || still() || toast.getAttribute("role") === "alert" || !/publish|approved|added to the queue|posting/i.test(toast.textContent) || toast._s === toast.textContent) return; toast._s = toast.textContent; setTimeout(function () { toast._s = ""; }, 4000); var r = toast.getBoundingClientRect(); for (var i = 0; i < 9; i++) coin(r.left + r.width * (i + .5) / 9, r.top, (Math.random() - .5) * 160, -90 - Math.random() * 150, i % 4 === 0, 1100 + Math.random() * 500); }).observe(toast, { attributes: true, childList: true, characterData: true, subtree: true });
+  var toast = $("#toast"); if (toast) new MutationObserver(function () { if (toast.hidden || !inApp() || still() || toast.getAttribute("role") === "alert" || !/publish|approved|added to the queue|posting/i.test(toast.textContent) || toast._s === toast.textContent) return; toast._s = toast.textContent; setTimeout(function () { toast._s = ""; }, 4000); if (SC && /publish|approved|posting/i.test(toast.textContent)) SC.meet(); var r = toast.getBoundingClientRect(); for (var i = 0; i < 9; i++) coin(r.left + r.width * (i + .5) / 9, r.top, (Math.random() - .5) * 160, -90 - Math.random() * 150, i % 4 === 0, 1100 + Math.random() * 500); }).observe(toast, { attributes: true, childList: true, characterData: true, subtree: true });
   /* type rxt: it rains */
   var typed = ""; doc.addEventListener("keydown", function (e) { if (!inApp() || still() || e.ctrlKey || e.metaKey || e.altKey) return; var t = e.target; if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return; typed = (typed + (e.key || "").toLowerCase()).slice(-3); if (typed !== "rxt") return; typed = ""; for (var i = 0; i < 36; i++) setTimeout(function () { coin(Math.random() * W, -40, (Math.random() - .5) * 120, H * (.55 + Math.random() * .4), true, 1700 + Math.random() * 1100); }, i * 45); var s = make("span", "stamp-fx", "Rx"); body.appendChild(s); setTimeout(function () { s.remove(); }, 2500); [0, 2, 4, 7].forEach(function (n, k) { setTimeout(function () { pluck(196 * Math.pow(2, n / 12), .9); }, k * 110); }); });
 
@@ -229,7 +230,7 @@
 
   /* a short welcome, once per tab: the two hands meet over the silk. Any click, key or scroll ends it */
   function welcome() {
-    if (keep("rxt-welcome") || !inApp() || still()) return; keep("rxt-welcome", 1); var t0 = Date.now(), left = 2; ["/hand-left-s.webp", "/hand-right-s.webp"].forEach(function (s) { var i = new Image(); i.onload = i.onerror = function () { if (--left === 0 && Date.now() - t0 < 900) play(); }; i.src = s; });
+    if (keep("rxt-welcome") || !inApp() || still() || neo()) return; keep("rxt-welcome", 1); var t0 = Date.now(), left = 2; ["/hand-left-s.webp", "/hand-right-s.webp"].forEach(function (s) { var i = new Image(); i.onload = i.onerror = function () { if (--left === 0 && Date.now() - t0 < 900) play(); }; i.src = s; });
     function play() { var v = make("div", "rx-welcome", '<span class="rx-welcome-band"><i class="ph-hand ph-hand--l"></i><i class="ph-hand ph-hand--r"></i><b class="ph-spark"></b></span>'), done = false, E = ["pointerdown", "keydown", "wheel", "touchstart"]; body.appendChild(v); function end(fast) { if (done) return; done = true; v.classList.add(fast ? "is-skipped" : "is-out"); E.forEach(function (n) { window.removeEventListener(n, skip, true); }); setTimeout(function () { v.remove(); }, fast ? 320 : 700); } function skip() { end(true); } E.forEach(function (n) { window.addEventListener(n, skip, { capture: true, passive: true }); }); setTimeout(function () { end(false); }, 1500); }
   }
 
@@ -242,8 +243,8 @@
       d.textContent = l.map(function (n) { return n.replace(/_/g, " ") + " " + o[n]; }).join(", ");
     });
   }
-  function dress() { if (!inApp()) return; [stagger, title, segs, dayLine, looms, strip, wires, threadForm, music, papers, plain, figures].forEach(safe); if (window.RXTToys) window.RXTToys.dress(route, page); }
-  var late = 0; new MutationObserver(function (l) { if (late || !l.some(function (r) { return [].some.call(r.addedNodes, function (n) { return n.nodeType === 1 && n.getAttribute("aria-hidden") !== "true"; }); })) return; late = setTimeout(function () { late = 0; dress(); }, 50); }).observe(page, { childList: true, subtree: true });
+  function dress() { if (!inApp()) return; if (neo()) { safe(function () { SC.pages[route](page); }); [segs, papers, plain, figures].forEach(safe); return; } [stagger, title, segs, dayLine, looms, strip, wires, threadForm, music, papers, plain, figures].forEach(safe); if (window.RXTToys) window.RXTToys.dress(route, page); }
+  var late = 0; new MutationObserver(function (l) { if (inApp() && neo()) safe(function () { SC.pages[route](page); }); if (late || !l.some(function (r) { return [].some.call(r.addedNodes, function (n) { return n.nodeType === 1 && n.getAttribute("aria-hidden") !== "true"; }); })) return; late = setTimeout(function () { late = 0; dress(); }, 50); }).observe(page, { childList: true, subtree: true });
   doc.addEventListener("rxt:page", function () { var n = named(location.hash); if (n !== route || body.getAttribute("data-route") !== n) setRoute(n); dress(); });
   /* the landing page draws a living ground of its own; behind the desk it rests */
   function ground(run) { var g = window.rxtGround; if (g && g.run) safe(function () { g.run(run); }); }

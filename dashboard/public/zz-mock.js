@@ -4,6 +4,8 @@
 (function () {
   "use strict";
   var Q = new URLSearchParams(window.__Q || location.search), LAT = Number(Q.get("lat") || window.__MOCK_LAT || 140);
+  // the hour to show, for checking the look at another time of day: at=18:40 (India)
+  var AT = Q.get("at"); if (AT) (function () { var R = Date, p = AT.split(":"), n = R.now() + 330 * 6e4, day = n - n % 864e5, d = day + p[0] * 36e5 + p[1] * 6e4 - 330 * 6e4 - R.now(); function N(a, b, c, e, f, g, h) { if (!(this instanceof N)) return new R(R.now() + d).toString(); var k = arguments.length; return k === 0 ? new R(R.now() + d) : k === 1 ? new R(a) : new R(a, b, c || 1, e || 0, f || 0, g || 0, h || 0); } N.prototype = R.prototype; N.now = function () { return R.now() + d; }; N.parse = R.parse; N.UTC = R.UTC; window.Date = N; })();
   var RAW = "https://raw.githubusercontent.com/realharish2010-gif/rxt/claude/rxt-dashboard-upgrade-83a879/";
   ["localStorage", "sessionStorage"].forEach(function (name) {
     try { window[name].getItem("x"); } catch (e) {
@@ -65,6 +67,8 @@
     plan_reasons: { angle: "educational (the usual share)", content_type: "best so far (1.6x typical)", topic_area: "testing (least tried)", format: "the day's plan" }, posted: false };
   folders[draftSrc.f] = ["cover.jpg"];
 
+  // a visit nine hours ago, so the Overview has something to tell
+  try { var then = now - 9 * H; localStorage.setItem("rxt-seen", JSON.stringify({ last: { t: then, f: 1256, a: 1, p: published.filter(function (x) { return Date.parse(x.at) < then; }).map(function (x) { return x.folder; }) } })); } catch (e) {}
   // ---- runs
   var runId = 9100;
   var mkRun = function (wf, mins, len, concl, how) { var t = now - mins * 6e4; return { id: ++runId, workflow: wf, name: wf, title: how === "timer" ? "Content calendar (timer)" : wf, event: how || "schedule", status: concl ? "completed" : "in_progress", conclusion: concl, created_at: iso(t), started_at: iso(t), updated_at: iso(concl ? t + len * 6e4 : now), url: "#", actor: "rxt-bot" }; };
