@@ -200,20 +200,20 @@ body.app .page-head .ph-hello i { color: #f0bd45; font-size: 0.5em; }
 /* ================================================================ 5. sheets: every section is printed on its own sheet of paper */
 body.app #page { --wave-a: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 40' preserveAspectRatio='none'%3E%3Cpath d='M0 24C130 2 250 40 420 25S690 2 850 17s250 20 350-5v30H0z'/%3E%3C/svg%3E"); --line-a: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 40' preserveAspectRatio='none'%3E%3Cpath d='M0 24C130 2 250 40 420 25S690 2 850 17s250 20 350-5' fill='none' stroke='%23000' stroke-width='1.6' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
   --wave-b: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 40' preserveAspectRatio='none'%3E%3Cpath d='M0 12C160 34 300 0 470 14s300 24 430 6 210-14 300 8v14H0z'/%3E%3C/svg%3E"); --line-b: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 40' preserveAspectRatio='none'%3E%3Cpath d='M0 12C160 34 300 0 470 14s300 24 430 6 210-14 300 8' fill='none' stroke='%23000' stroke-width='1.6' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E"); }
-body.app #page .card:not(:is(.grid, .stack, .style-grid, .modal) .card, .alert-card, .empty), body.app #page > :is(.grid, .style-grid), body.app #page > div > .grid {
+body.app #page .card:not(:is(.grid, .stack, .style-grid, .modal) .card, .alert-card, #doc, .empty), body.app #page > :is(.grid, .style-grid), body.app #page > div > .grid {
   --paper: var(--world); --wave: var(--wave-a); --wline: var(--line-a);
   position: relative; isolation: isolate; margin: 0; padding: 62px 0 84px; border: 0; background: none;
 }
-body.app #page :is(.card:not(:is(.grid, .stack, .style-grid, .modal) .card, .alert-card, .empty), .grid):nth-child(even) { --paper: var(--sheet); --wave: var(--wave-b); --wline: var(--line-b); }
-body.app #page .card:not(:is(.grid, .stack, .style-grid, .modal) .card, .alert-card, .empty)::before, body.app #page > :is(.grid, .style-grid)::before, body.app #page > div > .grid::before,
-body.app #page .card:not(:is(.grid, .stack, .style-grid, .modal) .card, .alert-card, .empty)::after, body.app #page > :is(.grid, .style-grid)::after, body.app #page > div > .grid::after {
+body.app #page :is(.card:not(:is(.grid, .stack, .style-grid, .modal) .card, .alert-card, #doc, .empty), .grid):nth-child(even) { --paper: var(--sheet); --wave: var(--wave-b); --wline: var(--line-b); }
+body.app #page .card:not(:is(.grid, .stack, .style-grid, .modal) .card, .alert-card, #doc, .empty)::before, body.app #page > :is(.grid, .style-grid)::before, body.app #page > div > .grid::before,
+body.app #page .card:not(:is(.grid, .stack, .style-grid, .modal) .card, .alert-card, #doc, .empty)::after, body.app #page > :is(.grid, .style-grid)::after, body.app #page > div > .grid::after {
   content: ""; position: absolute; z-index: -1; left: 50%; right: auto; width: 100vw; margin: 0 0 0 -50vw; top: -38px; pointer-events: none; border: 0; border-radius: 0; opacity: 1; transform: none;
 }
-body.app #page .card:not(:is(.grid, .stack, .style-grid, .modal) .card, .alert-card, .empty)::before, body.app #page > :is(.grid, .style-grid)::before, body.app #page > div > .grid::before {
+body.app #page .card:not(:is(.grid, .stack, .style-grid, .modal) .card, .alert-card, #doc, .empty)::before, body.app #page > :is(.grid, .style-grid)::before, body.app #page > div > .grid::before {
   bottom: 0; background: var(--paper);
   -webkit-mask: var(--wave) top / 100% 39px no-repeat, linear-gradient(#000 0 0) 0 38px / 100% 100% no-repeat; mask: var(--wave) top / 100% 39px no-repeat, linear-gradient(#000 0 0) 0 38px / 100% 100% no-repeat;
 }
-body.app #page .card:not(:is(.grid, .stack, .style-grid, .modal) .card, .alert-card, .empty)::after, body.app #page > :is(.grid, .style-grid)::after, body.app #page > div > .grid::after {
+body.app #page .card:not(:is(.grid, .stack, .style-grid, .modal) .card, .alert-card, #doc, .empty)::after, body.app #page > :is(.grid, .style-grid)::after, body.app #page > div > .grid::after {
   height: 39px; bottom: auto; background: linear-gradient(90deg, rgba(240, 189, 69, 0.25), var(--gild) 24%, rgba(240, 189, 69, 0.35) 52%, var(--gild) 78%, rgba(240, 189, 69, 0.25));
   -webkit-mask: var(--wline) top / 100% 39px no-repeat; mask: var(--wline) top / 100% 39px no-repeat;
 }
@@ -374,7 +374,7 @@ body.app .app-foot { max-width: none; margin: 0; padding: 90px 0 0; }
   .ph-isle { width: 46vw; right: -5vw; bottom: 26px; }
   body.app .page-head > .ph-seal { display: none; }
   body.app .page-head > .ph-ticker { height: 40px; bottom: 24px; }
-  body.app #page .card:not(:is(.grid, .stack, .style-grid, .modal) .card, .alert-card, .empty), body.app #page > :is(.grid, .style-grid), body.app #page > div > .grid { padding: 44px 0 66px; }
+  body.app #page .card:not(:is(.grid, .stack, .style-grid, .modal) .card, .alert-card, #doc, .empty), body.app #page > :is(.grid, .style-grid), body.app #page > div > .grid { padding: 44px 0 66px; }
   body.app .tile { border-bottom: 0; }
   .tab-new-btn { border: 0 !important; border-radius: 50% !important; background: var(--gold-foil) !important; box-shadow: inset 0 0 0 2px rgba(120, 78, 10, 0.35), inset 0 0 0 5px rgba(255, 246, 210, 0.45), 0 0 0 5px #0a2c21, 0 0 0 6.5px var(--gild), 0 12px 20px -6px rgba(0, 0, 0, 0.6) !important; }
   html[data-desk="light"] .tab-new-btn { box-shadow: inset 0 0 0 2px rgba(120, 78, 10, 0.35), inset 0 0 0 5px rgba(255, 246, 210, 0.45), 0 0 0 5px #fbf4e4, 0 0 0 6.5px var(--gild), 0 12px 20px -6px rgba(80, 50, 0, 0.4) !important; }

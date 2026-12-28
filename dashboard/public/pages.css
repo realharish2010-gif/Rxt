@@ -1,0 +1,152 @@
+/* pages.css: what makes each signed-in page its own place, on top of isles.css.
+   The page's things look like what they are: genres are tapes, tracks are records, runs are lamps on a pipe, reports
+   are letters, the activity log is a ledger, ideas are pinned storyboards. Looks only; the markup is app.js's. */
+
+/* paper: everything printed on it uses ink, in the dark desk and in the light one */
+body.app :is(#doc, .opp, #audit > .table-wrap, #prediction, .alert-card) {
+  --text: #1c2a20; --text-2: #2b382f; --chalk: #10281d; --muted: #5a6259; --dim: #7a817a; --line: rgba(20, 34, 24, 0.16); --line-2: rgba(20, 34, 24, 0.26); --line-3: rgba(20, 34, 24, 0.42);
+  --edge: rgba(20, 34, 24, 0.14); --edge-2: rgba(20, 34, 24, 0.24); --edge-3: rgba(20, 34, 24, 0.4); --wash: rgba(20, 34, 24, 0.03); --wash-2: rgba(20, 34, 24, 0.06); --stitch: rgba(60, 40, 10, 0.26);
+  --good: #0d6b46; --good-bg: rgba(13, 107, 70, 0.13); --warn: #7a570b; --warn-bg: rgba(242, 201, 76, 0.32); --bad: #a8231b; --bad-bg: rgba(168, 35, 27, 0.1); --info: #235480; --info-bg: rgba(35, 84, 128, 0.12);
+  --accent: #0b6b49; --gold-text: #7a570b; --pop: #a03c12;
+  color: var(--text); background-color: #fbf4e0;
+}
+body.app :is(#doc, .opp, #audit > .table-wrap, #prediction, .alert-card) .btn-ghost { color: #10281d; }
+body.app #page :is(#doc, .opp, #audit > .table-wrap, #prediction, .alert-card) a:not(.btn) { color: #0b5a3e; }
+
+/* ---------------------------------------------------------------- New post: a slip from the till, and a big shutter button */
+body.app :is(#new-form, #q-form, #slots-form) legend:not(.sr-only) { font: 400 italic 25px/1 var(--serif); letter-spacing: 0; text-transform: none; color: var(--pop); margin-bottom: 13px; }
+body.app :is(#new-form, #q-form) fieldset { margin: 0 0 30px; }
+body.app #page #prediction {
+  position: relative; padding: 34px 30px 40px; transform: rotate(1.1deg); filter: drop-shadow(0 22px 20px rgba(0, 0, 0, 0.42));
+  -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% 100% / 18px 52% repeat-x, conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) 50% 0 / 18px 52% repeat-x;
+  mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% 100% / 18px 52% repeat-x, conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) 50% 0 / 18px 52% repeat-x;
+}
+body.app #page #prediction h2 { font: 400 italic 38px/1 var(--serif); color: #10281d; margin: 0 0 14px; padding-bottom: 14px; border-bottom: 2px dashed var(--stitch); }
+body.app #page #prediction .callout { padding: 6px 0 4px 42px; } body.app #page #prediction .callout::before { top: 9px; }
+body.app #page .card > h2 { font: 800 32px/0.95 var(--display); font-stretch: 72%; text-transform: uppercase; color: var(--chalk); margin: 0 0 16px; }
+body.app #new-form #go, body.app #q-form #q-go { min-height: 66px; padding: 18px 44px; font-size: 19px; }
+/* slots in a picker show their hour of the day */
+body.app .choice:has(input[value="morning"], input[value="midday"], input[value="evening"]) span { position: relative; padding-top: 58px; }
+body.app .choice:has(input[value="morning"], input[value="midday"], input[value="evening"]) span::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 44px; background: url("/world/sun.webp") 18px 26px / 30px no-repeat, linear-gradient(180deg, #6db9cd, #ffd6a2); }
+body.app .choice:has(input[value="midday"]) span::before { background: url("/world/sun.webp") 18px 7px / 30px no-repeat, linear-gradient(180deg, #2f96c4, #a6dfe2) !important; }
+body.app .choice:has(input[value="evening"]) span::before { background: url("/world/moon.webp") 18px 8px / 28px no-repeat, linear-gradient(180deg, #2a2658, #e2815f) !important; }
+.today-mini, #today-mini { font-size: 15px; }
+
+/* ---------------------------------------------------------------- Queue: a film gate to drop into, a belt that carries what waits */
+body.app .q-drop { min-height: 190px; border: 0; border-radius: 26px; background: repeating-linear-gradient(90deg, transparent 0 18px, rgba(255, 246, 222, 0.6) 18px 34px, transparent 34px 52px) 0 12px / 52px 14px repeat-x, repeating-linear-gradient(90deg, transparent 0 18px, rgba(255, 246, 222, 0.6) 18px 34px, transparent 34px 52px) 0 calc(100% - 12px) / 52px 14px repeat-x, linear-gradient(180deg, var(--deep), var(--deep-2)); color: #fff6e0; box-shadow: 0 0 0 2px var(--gild), 0 20px 26px -18px rgba(0, 0, 0, 0.7); transition: transform 0.4s cubic-bezier(0.2, 1.5, 0.4, 1); }
+body.app .q-drop:hover { transform: rotate(-0.6deg) scale(1.01); } .q-drop > span { font: 860 30px/1 var(--display); font-stretch: 78%; text-transform: uppercase; } .q-drop small { color: rgba(255, 246, 222, 0.8); font-size: 15px; }
+body.app #q-waiting { padding-bottom: 34px; background: radial-gradient(circle at 13px 13px, #d99d2b 0 6px, #7e4c0b 6.5px 8px, transparent 8.5px) 0 100% / 44px 27px repeat-x, linear-gradient(180deg, #3b3f3a, #15201a) 0 100% / 100% 27px no-repeat; border-radius: 0 0 14px 14px; }
+body.app #q-waiting:has(> .empty) { background: none; }
+body.app .q-row { border-bottom: 0; transition: transform 0.4s cubic-bezier(0.2, 1.4, 0.4, 1); } body.app .q-row:hover { transform: translateX(8px); }
+
+/* ---------------------------------------------------------------- Slots: three windows, as on Overview */
+body.app #slots-form .slot-edit { position: relative; margin: 0 0 26px; padding: 0 20px 24px; border: 0; border-radius: 30px; background: var(--sheet); box-shadow: 0 0 0 2px var(--edge-2), 0 22px 26px -22px rgba(0, 0, 0, 0.7); }
+html[data-desk="light"] body.app #slots-form .slot-edit { background: rgba(255, 253, 246, 0.72); }
+body.app #slots-form .slot-edit-head { position: relative; overflow: hidden; margin: 0 -20px; padding: 24px 22px 40px; border-radius: 30px 30px 0 0; background: var(--sk); }
+.slot-edit { --sk: linear-gradient(180deg, var(--deep), var(--deep-2)); }
+.slot-edit[data-slot="morning"] { --sk: url("/world/sun.webp") calc(100% - 28px) 40px / 56px no-repeat, linear-gradient(180deg, #5fb2c8, #ffd6a2 80%); } .slot-edit[data-slot="midday"] { --sk: url("/world/sun.webp") calc(100% - 28px) 14px / 56px no-repeat, linear-gradient(180deg, #2f96c4, #a6dfe2 90%); } .slot-edit[data-slot="evening"] { --sk: url("/world/moon.webp") calc(100% - 28px) 16px / 52px no-repeat, linear-gradient(180deg, #2a2658, #9a4d74 60%, #ec8f62); }
+body.app #slots-form .slot-edit-head::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 24px; background: #0e6a4b; -webkit-mask: var(--wave-b) center / 100% 100% no-repeat; mask: var(--wave-b) center / 100% 100% no-repeat; }
+body.app .slot-edit .switch b { font: 880 34px/1 var(--display); font-stretch: 78%; color: #fff6de; text-shadow: 0 2px 0 #a8701a, 0 4px 0 rgba(6, 40, 28, 0.5); } body.app .slot-edit-head .muted { color: #fff6de; font-weight: 600; text-shadow: 0 1px 3px rgba(4, 34, 24, 0.8); }
+.slot-edit.is-off .slot-edit-head { filter: saturate(0.25) brightness(0.8); } body.app #slots-form .slot-edit.is-off { padding-bottom: 0; }
+
+/* ---------------------------------------------------------------- Genres: a shelf of tapes */
+body.app .genres-grid .genre-item:not(.music-item) {
+  --t: 20; position: relative; margin: 0 0 18px; padding: 18px 22px 18px 116px; min-height: 104px; border: 0; border-radius: 14px; color: #1c2a20; --text: #1c2a20; --chalk: #10281d; --muted: #55604f; --edge-3: rgba(20, 34, 24, 0.4); --good: #0d6b46;
+  background: linear-gradient(90deg, transparent 96px, #fbf4e0 96px calc(100% - 9px), transparent calc(100% - 9px)) 0 9px / 100% calc(100% - 18px) no-repeat, linear-gradient(180deg, oklch(0.5 0.14 var(--t)), oklch(0.36 0.11 var(--t)));
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.3), 0 16px 20px -14px rgba(0, 0, 0, 0.65); transition: transform 0.45s cubic-bezier(0.2, 1.5, 0.4, 1);
+}
+.genres-grid .genre-item:nth-of-type(6n+2) { --t: 85; } .genres-grid .genre-item:nth-of-type(6n+3) { --t: 160; } .genres-grid .genre-item:nth-of-type(6n+4) { --t: 235; } .genres-grid .genre-item:nth-of-type(6n+5) { --t: 300; } .genres-grid .genre-item:nth-of-type(6n) { --t: 350; }
+body.app .genres-grid .genre-item:not(.music-item):hover { transform: translateX(12px) rotate(-0.5deg); }
+.genres-grid .genre-item:not(.music-item)::before, .genres-grid .genre-item:not(.music-item)::after { content: ""; position: absolute; left: 14px; top: 50%; width: 32px; height: 32px; margin-top: -16px; border-radius: 50%; background: radial-gradient(circle, #12201a 0 22%, transparent 23%), repeating-conic-gradient(#fff6de 0 22deg, #2a2320 22deg 60deg); box-shadow: 0 0 0 4px #1a1512, 0 0 0 6px rgba(255, 255, 255, 0.35); transition: transform 1.2s cubic-bezier(0.3, 0, 0.2, 1); }
+.genres-grid .genre-item:not(.music-item)::after { left: 56px; } .genres-grid .genre-item:hover::before, .genres-grid .genre-item:hover::after { transform: rotate(300deg); }
+body.app .genre-item > .row b { font: 860 23px/1 var(--display); font-stretch: 78%; text-transform: uppercase; } .genre-item.is-editing { box-shadow: 0 0 0 4px var(--gild) !important; }
+.genre-used { border: 0; border-radius: 99px; padding: 4px 10px; background: var(--good-bg); font: 650 12px/1.2 var(--sans); letter-spacing: 0; text-transform: none; }
+.genre-help { font-size: 14.5px; line-height: 1.5; gap: 10px; }
+
+/* ---------------------------------------------------------------- Music: records in their sleeves */
+body.app .music-item { position: relative; margin: 0 0 20px; padding: 20px 22px 20px 0; border: 0; min-height: 112px; }
+body.app .music-item .music-title { gap: 22px !important; }
+body.app .music-play {
+  width: 104px; height: 104px; border: 0; font-size: 19px; color: #10281d; opacity: 1;
+  background: radial-gradient(circle, #ffe08a 0 9%, #f0bd45 9% 31%, #0c1713 32% 33%, transparent 34%), repeating-radial-gradient(circle, #15211c 0 2px, #26352e 2px 3.4px); box-shadow: inset 0 0 0 3px #0a120f, 0 16px 18px -10px rgba(0, 0, 0, 0.75);
+  transition: transform 0.6s cubic-bezier(0.2, 1.3, 0.4, 1);
+}
+body.app .music-play::after { content: ""; position: absolute; width: 104px; height: 104px; border-radius: 50%; background: conic-gradient(from 20deg, transparent 0 30deg, rgba(255, 255, 255, 0.24) 44deg, transparent 62deg 210deg, rgba(255, 255, 255, 0.2) 226deg, transparent 246deg); pointer-events: none; }
+body.app .music-play:hover:not(:disabled) { transform: rotate(38deg) scale(1.05); background: radial-gradient(circle, #ffe08a 0 9%, #ffd25e 9% 31%, #0c1713 32% 33%, transparent 34%), repeating-radial-gradient(circle, #15211c 0 2px, #26352e 2px 3.4px); color: #10281d; }
+.music-item:has(.music-player:not([hidden])) .music-play { animation: record 2.2s linear infinite; }
+@keyframes record { to { transform: rotate(360deg); } }
+body.app .music-title b { font: 860 30px/0.95 var(--display); font-stretch: 76%; text-transform: uppercase; color: var(--chalk); }
+.music-genres { margin: -26px 0 0 126px; display: flex; flex-wrap: wrap; gap: 6px; } .music-genres .genre-used { margin: 0; } .music-player { margin: 16px 0 0 126px; }
+.music-chip { border-radius: 99px !important; border: 0 !important; padding: 7px 14px !important; background: var(--good-bg); }
+
+/* ---------------------------------------------------------------- Styles: frames of film under a lamp */
+.style-sample { height: 330px; max-height: 330px; width: 100%; aspect-ratio: auto; margin-bottom: 14px; border: 0; border-radius: 16px; background: #12100e; box-shadow: 0 0 0 9px #17130f, 0 0 0 11px var(--gild), 0 30px 30px -20px rgba(0, 0, 0, 0.75); transition: transform 0.5s cubic-bezier(0.2, 1.4, 0.4, 1); }
+.style-sample::before, .style-sample::after { content: ""; position: absolute; z-index: 2; top: 0; bottom: 0; width: 9px; background: repeating-linear-gradient(180deg, transparent 0 9px, rgba(255, 246, 222, 0.85) 9px 21px, transparent 21px 26px); border-radius: 2px; } .style-sample::before { left: 7px; } .style-sample::after { right: 7px; }
+.style-card:hover .style-sample { transform: translateY(-8px) rotate(-1.2deg); }
+body.app .style-card h2 { font: 860 27px/0.95 var(--display); font-stretch: 76%; text-transform: uppercase; color: var(--chalk); }
+.style-play { background: var(--gold-foil); }
+.look-pick { border: 0; border-radius: 16px; background: var(--wash-3); } .look-pick[aria-pressed="true"] { box-shadow: 0 0 0 2.5px var(--gild); }
+
+/* ---------------------------------------------------------------- Analytics and Learning */
+.leaders { gap: 40px 44px; } .leaders h3, .avail h3, .drill-grid :is(h3, h4), .opp h4 { font: 400 italic 24px/1 var(--serif); letter-spacing: 0; text-transform: none; color: var(--pop); margin-bottom: 14px; }
+.leaders ol { list-style: none; padding: 0; counter-reset: n; gap: 11px; font-size: 14.5px; } .leaders ol li { counter-increment: n; position: relative; padding-left: 40px; min-height: 28px; }
+.leaders ol li::before { content: counter(n); position: absolute; left: 0; top: -3px; width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; background: var(--gold-foil); color: #4a3106; font: 860 14px/1 var(--display); box-shadow: inset 0 0 0 1.5px rgba(120, 78, 10, 0.4), 0 4px 6px -3px rgba(0, 0, 0, 0.6); }
+.leaders ol li:nth-child(n+4)::before { background: linear-gradient(165deg, #e8ece6, #98a49b); color: #26302a; }
+.calls { gap: 20px; } .calls li { position: relative; padding-left: 40px; font-size: 16px; gap: 5px; } .calls li span:not(.badge) { font-size: 14px; } ol.calls { list-style: none; padding: 0; counter-reset: c; }
+.calls li:not(.muted)::before { content: "↗"; position: absolute; left: 0; top: -2px; width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; background: linear-gradient(180deg, #3fd39a, #129a69); color: #04261a; font: 800 16px/1 var(--sans); }
+.grid-3 > .card:nth-child(2) .calls li:not(.muted)::before { content: "↘"; background: linear-gradient(180deg, #ffb27a, #d9693a); } ol.calls li:not(.muted)::before { counter-increment: c; content: counter(c) !important; background: var(--gold-foil) !important; color: #4a3106 !important; }
+.genre-grid { gap: 30px 34px !important; } .genre-card { padding: 0 0 0 20px; border: 0; border-left: 6px solid var(--gild); border-radius: 0; gap: 7px; } .genre-card b { font: 860 22px/1 var(--display); font-stretch: 78%; text-transform: uppercase; color: var(--chalk); } .genre-card ul { font-size: 14px; }
+.timeline { gap: 0; } .timeline li { position: relative; grid-template-columns: 96px 1fr; padding: 0 0 26px 38px; border-left: 3px solid var(--gild); margin-left: 13px; font-size: 15px; } .timeline li:last-child { padding-bottom: 0; }
+.timeline li::before { content: ""; position: absolute; left: -15px; top: -3px; width: 27px; height: 27px; border-radius: 50%; background: radial-gradient(circle at 36% 30%, #fff, #ffe08a 45%, #e0a431); box-shadow: 0 0 22px rgba(255, 214, 100, 0.75), 0 0 0 4px var(--paper, var(--world)); } .timeline .when { font-size: 14px; }
+
+/* ---------------------------------------------------------------- Trends: storyboards pinned to the wall, star cards for the patterns */
+.opp-grid { gap: 40px 34px; padding-top: 14px; grid-template-columns: repeat(auto-fill, minmax(min(330px, 100%), 1fr)); }
+.opp { position: relative; padding: 36px 26px 26px; gap: 12px; border: 0; border-radius: 4px; box-shadow: 0 26px 28px -20px rgba(0, 0, 0, 0.75); transform: rotate(-0.8deg); transition: transform 0.45s cubic-bezier(0.2, 1.5, 0.4, 1); }
+.opp:nth-child(even) { transform: rotate(0.9deg); } .opp:hover { transform: translateY(-6px) rotate(0deg); }
+.opp::before { content: ""; position: absolute; left: 50%; top: -11px; width: 28px; height: 28px; margin-left: -14px; border-radius: 50%; background: var(--gold-foil); box-shadow: inset 0 0 0 3px rgba(120, 78, 10, 0.3), 0 8px 8px -3px rgba(0, 0, 0, 0.55); }
+body.app .opp h3 { font: 860 30px/0.92 var(--display); font-stretch: 76%; text-transform: uppercase; color: #10281d; } .opp p, .opp ol { font-size: 15px; line-height: 1.45; } .opp h4 { margin: 6px 0 0; } .opp ol { gap: 7px; }
+.chip { border-radius: 99px !important; }
+.pat-grid { gap: 14px !important; } body.app .fmt[data-id] { padding: 18px 20px; border: 0; border-radius: 20px; gap: 7px; background: linear-gradient(160deg, var(--deep), var(--deep-2)); color: #fff6e0; --muted: rgba(255, 246, 222, 0.76); box-shadow: inset 0 0 0 1.5px rgba(240, 189, 69, 0.4), 0 16px 20px -16px rgba(0, 0, 0, 0.7); transition: transform 0.4s cubic-bezier(0.2, 1.5, 0.4, 1); }
+body.app .fmt[data-id]:hover, body.app .fmt[data-id].on { transform: translateY(-5px); background: linear-gradient(160deg, var(--deep), var(--deep-2)); box-shadow: inset 0 0 0 2.5px var(--gild), 0 22px 24px -16px rgba(0, 0, 0, 0.8); } .pat-grid .fmt b { font: 860 21px/1 var(--display); font-stretch: 78%; text-transform: uppercase; }
+
+/* ---------------------------------------------------------------- Runs: lamps along a copper pipe */
+body.app :is(#run-list, #recent-runs) { position: relative; }
+body.app #run-list::before { content: ""; position: absolute; left: 15px; top: 22px; bottom: 22px; width: 12px; border-radius: 99px; background: linear-gradient(90deg, #7a3a1c, #f0a56c 34%, #b8622f 62%, #5f2b12); box-shadow: 0 6px 12px rgba(0, 0, 0, 0.4); }
+body.app #run-list .run { grid-template-columns: 42px 104px minmax(0, 1fr) auto; padding: 17px 0; } body.app #run-list .run::before { --l: #aab4ac; content: ""; z-index: 1; width: 42px; height: 42px; border-radius: 50%; background: radial-gradient(circle at 36% 30%, #fff, var(--l) 44%); box-shadow: 0 0 0 5px #3a1d0e, 0 0 0 7px #d98b52, 0 0 26px color-mix(in oklab, var(--l) 70%, transparent); }
+body.app #run-list .run:has(> .badge.good)::before { --l: #35cf8d; } body.app #run-list .run:has(> .badge.bad)::before { --l: #ff6d5a; } body.app #run-list .run:has(> .badge.info)::before { --l: #ffd25e; animation: lamp 1.3s ease-in-out infinite; }
+body.app #run-list .title { font: 860 23px/1 var(--display); font-stretch: 78%; text-transform: uppercase; color: var(--chalk); } .run .sub { font-size: 13.5px; margin-top: 5px; }
+body.app .run:hover { background: linear-gradient(90deg, transparent, var(--wash-3) 20%, transparent); }
+
+/* ---------------------------------------------------------------- Alerts: a slip under a turning light */
+body.app #page .alert-card { position: relative; overflow: hidden; display: block; margin: 34px 0 44px !important; padding: 92px 34px 32px; border: 0; border-radius: 8px; box-shadow: 0 30px 34px -24px rgba(0, 0, 0, 0.8); }
+body.app #page .alert-card::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 66px; background: radial-gradient(circle at 60px 66px, #fff 0 8px, #ff6d5a 9px 30px, #7c130b 31px 37px, transparent 38px), repeating-linear-gradient(120deg, #c52e20 0 26px, #a8231b 26px 52px); }
+body.app #page .alert-card::after { content: ""; position: absolute; left: 60px; top: 66px; width: 1500px; height: 340px; margin: -170px 0 0 0; transform-origin: 0 50%; background: linear-gradient(90deg, rgba(255, 170, 120, 0.42), transparent 60%); -webkit-mask: conic-gradient(from 74deg at 0 50%, #000 32deg, transparent 0); mask: conic-gradient(from 74deg at 0 50%, #000 32deg, transparent 0); mix-blend-mode: multiply; animation: beam 5s ease-in-out infinite; pointer-events: none; }
+@keyframes beam { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(38deg); } }
+body.app #page .alert-card > .card-head { position: static; flex-direction: row; align-items: center; margin-bottom: 14px; } body.app #page .alert-card > .card-head h2 { font-size: clamp(34px, 3.4vw, 54px); } body.app #page .alert-card > * { position: relative; z-index: 1; }
+
+/* ---------------------------------------------------------------- Reports: a letter on a stack of paper */
+body.app #page #doc { width: min(100%, 860px); max-width: none; margin: 34px auto 70px; padding: clamp(34px, 5vw, 76px) clamp(24px, 6vw, 84px) 96px; border: 0; border-radius: 3px; isolation: isolate; background: repeating-linear-gradient(180deg, transparent 0 33px, rgba(20, 60, 90, 0.07) 33px 34px) 0 90px, #fbf4e0; box-shadow: 0 30px 40px -26px rgba(0, 0, 0, 0.8); }
+body.app #page #doc::before, body.app #page #doc::after { content: ""; position: absolute; z-index: -1; left: 0; top: 0; width: 100%; height: 100%; margin: 0; right: auto; bottom: auto; border-radius: 3px; background: #efe4c6; -webkit-mask: none; mask: none; box-shadow: 0 18px 26px -18px rgba(0, 0, 0, 0.7); }
+body.app #page #doc { isolation: auto; z-index: 1; } body.app #page #doc::before { transform: rotate(-1.7deg); } body.app #page #doc::after { transform: rotate(1.3deg); background: #f5ebd1; }
+body.app #doc h2 { font: 400 clamp(38px, 4.2vw, 62px)/0.95 var(--serif); color: #10281d; } body.app #doc h3 { font: 400 italic 28px/1.1 var(--serif); letter-spacing: 0; text-transform: none; color: #a03c12; } body.app #doc :is(p, li) { font-size: 16.5px; line-height: 1.62; }
+body.app .md h3 { font: 400 italic 26px/1.1 var(--serif); letter-spacing: 0; text-transform: none; color: var(--pop); }
+
+/* ---------------------------------------------------------------- Activity: the ledger */
+body.app #audit > .table-wrap { padding: 26px 30px 30px 74px; border-radius: 6px 18px 18px 6px; background: radial-gradient(circle at 24px 24px, var(--paper) 0 9px, transparent 9.5px) 0 0 / 48px 92px repeat-y, linear-gradient(90deg, transparent 53px, #d9604e 53px 54.5px, transparent 54.5px 57px, #d9604e 57px 58.5px, transparent 58.5px), repeating-linear-gradient(180deg, transparent 0 45px, rgba(40, 90, 130, 0.16) 45px 46px), #fbf6e6; box-shadow: 0 30px 34px -24px rgba(0, 0, 0, 0.75), 10px 0 0 -4px #efe4c6, 18px 0 0 -8px #e2d5b2; }
+
+/* filters: one enamel bar for every page */
+body.app #page .filters { position: relative; z-index: 3; margin: 30px 0 8px; gap: 12px 14px; align-items: center; }
+body.app #page .card .filters { margin-top: 0; }
+
+@media (max-width: 900px) {
+  body.app .genres-grid .genre-item:not(.music-item) { padding-left: 104px; } body.app .music-play, body.app .music-play::after { width: 84px; height: 84px; } .music-genres, .music-player { margin-left: 106px; margin-top: 6px; } .music-player { margin-top: 14px; }
+  body.app #audit > .table-wrap { padding: 20px 14px 22px 66px; } body.app #run-list .run { grid-template-columns: 42px minmax(0, 1fr); gap: 6px 16px; } body.app #run-list .run::before { grid-row: 1 / 4; align-self: start; } body.app #run-list .run > * { grid-column: 2; }
+  body.app #page .alert-card { padding: 88px 20px 26px; }
+}
+@media (max-width: 560px) {
+  body.app #page #doc { width: auto; margin-inline: -6px; } .opp { padding-inline: 20px; }
+  body.app .choice:has(input[value="morning"], input[value="midday"], input[value="evening"]) span { padding-inline: 12px; }
+  body.app #slots-form .slot-edit { margin-inline: -8px; padding-inline: 14px; } body.app #slots-form .slot-edit-head { margin-inline: -14px; }
+}
+@media (hover: none) { .genres-grid .genre-item:hover, .q-row:hover, .opp:hover { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .alert-card::after, .run::before, .music-play { animation: none !important; } .opp, .genre-item, .q-row, .fmt, .style-sample { transition: none !important; } }
