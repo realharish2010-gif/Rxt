@@ -89,7 +89,7 @@
     const ui = pages.analytics.ui = { kind: "reel", days: "all", genre: "", topic: "", dim: "genre", sort: "posted_at", down: true, ...kept, open: null };
     v.show(`<div class="res analytics">
       <section class="pl-head"><h1 id="ai-head"><span>Analytics intelligence</span></h1>
-        <div class="pl-more"><p>Every post against this account's own typical post, what goes with better results, and a growth check. ${esc(freshLine(d.freshness, "instagram", "Instagram read"))}.</p>
+        <div class="pl-more"><p>Every post against this account's own typical post, what goes with better results, and a growth check. The number is the median of each post's latest reading ${kindBadge("measured")}. ${esc(freshLine(d.freshness, "instagram", "Instagram read"))}.</p>
         <a class="btn btn-ghost" href="#/reports?doc=intel-analysis">Full report</a></div></section>
       ${freshWarn(d.freshness, ["instagram", "tagging"])}
       <div class="filters po-find">
@@ -141,7 +141,6 @@
           ...(ui.kind === "reel" ? [["Kept past 3 s", pct(median(rows.map((p) => p.derived.hook_hold))), `median, 1 − skip rate ${kindBadge("measured")}`],
           ["Watch-through", pct(median(rows.map((p) => p.derived.watch_through))), `median avg watch ÷ length ${kindBadge("estimated")}`]] : []),
           ["Followers", lastDay ? num(lastDay.followers) : "–", lastDay ? `${esc(lastDay.day)}${nonF !== null ? ` · ${pct(nonF / lastDay.reach)} of reach from non-followers` : ""}` : "daily account reading starts with the first run"]])}
-        <p class="an-note">The large number at the top is the median of the latest reading per post ${kindBadge("measured")}</p>
         <section class="an-grow"><div><h2>Growth analyst</h2>
           ${findings.length ? findings.map((f) => `<div class="callout ${f.severity === "warning" ? "warn" : "info"} finding"><strong>${esc(f.title)}</strong>
             <dl><dt>What is happening</dt><dd>${esc(f.what)}</dd><dt>Likely why</dt><dd>${esc(f.why)}</dd><dt>Try</dt><dd>${esc(f.action)}</dd><dt>How we will know</dt><dd>${esc(f.measure)} · check on ${esc(f.check_on)}</dd>
@@ -505,7 +504,7 @@
         const rows = pats.filter((p) => (ui.cat === "all" || p.category === ui.cat) && (ui.stage === "all" || p.stage === ui.stage));
         const shown = ui.more ? rows : rows.slice(0, SHOWN);
         $("#tr-list").innerHTML = `${ui.cat !== "all" ? `<p class="tr-about">${esc(cap(CAT_ABOUT[ui.cat]))}.</p>` : ""}
-          ${shown.length ? `<div class="pat-grid">${shown.map((p) => `<button type="button" class="fmt" data-id="${esc(p.id)}" aria-expanded="${ui.open === p.id}"><span class="fmt-lift">${p.lift ? `${engraved(xx(p.lift))}<small>as common in hits</small>` : `${engraved(num1(p.hits))}<small>hit${p.hits === 1 ? "" : "s"} so far</small>`}</span><span class="fmt-say"><span class="tags">${stageBadge(p.stage)}<span class="data">${esc(CATS[p.category] || p.category)}${p.local ? " · Tamil Nadu" : ""}</span></span>
+          ${shown.length ? `<div class="pat-grid">${shown.map((p) => `<button type="button" class="fmt" data-id="${esc(p.id)}" aria-expanded="${ui.open === p.id}"><span class="fmt-lift">${p.lift ? `${engraved(`${num1(p.lift)}×`)}<small>as common in hits</small>` : `${engraved(num1(p.hits))}<small>hit${p.hits === 1 ? "" : "s"} so far</small>`}</span><span class="fmt-say"><span class="tags">${stageBadge(p.stage)}<span class="data">${esc(CATS[p.category] || p.category)}${p.local ? " · Tamil Nadu" : ""}</span></span>
             <b>${esc(p.name)}</b><span>${esc(p.mechanic)}</span>
             <span class="data">${(p.niches || []).length} niche${(p.niches || []).length === 1 ? "" : "s"} · ${esc(p.confidence)} confidence</span></span></button>`).join("")}</div>` : '<p class="muted">Nothing here yet.</p>'}
           ${rows.length > SHOWN ? `<div class="tr-all"><button type="button" class="btn btn-ghost" id="tr-more">${ui.more ? "Show fewer" : `Show all ${rows.length}`}</button></div>` : ""}
