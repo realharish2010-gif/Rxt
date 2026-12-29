@@ -3,12 +3,23 @@
 // the page works the same without it, and people who ask for less motion get the finished print, still.
 //  1 the note: a petal for every post made  2 the crop on the Overview  3 the whole note  4 numbers that turn into place
 //  5 presses, stamps and switches  6 a picture opens into its page and folds back  7 panels settle as you reach them
+//  8 things to play with: the dial, the petals, the paper against the light, the charts under a finger, the foil
 (function () {
   "use strict";
   var K = window.rxtDesk; if (!K || window.rxtDay) return;
   var page = K.page, $ = K.$, all = K.all, make = K.make, inks = K.inks, clamp = K.clamp, ease = K.ease, still = K.still, TAU = Math.PI * 2, DAY = 864e5;
   var SPRING = "cubic-bezier(0.2, 1.36, 0.4, 1)", SETTLE = "cubic-bezier(0.16, 0.84, 0.3, 1)";   // the two ways things come to rest here
   var buzz = function (ms) { try { if (navigator.vibrate) navigator.vibrate(ms); } catch (e) { /* not on this phone */ } };
+
+  // A sideways pull on something that also scrolls and also has things to press: up and down stays the page's, and a pull is never a press.
+  function pull(el, o) {
+    var id = null, on = false, x = 0, y = 0, done = -1e9;
+    el.addEventListener("pointerdown", function (e) { if (e.button || (o.skip && o.skip(e))) return; id = e.pointerId; x = e.clientX; y = e.clientY; on = false; if (o.down) o.down(e); });
+    el.addEventListener("pointermove", function (e) { if (e.pointerId !== id) return; if (!on) { if (Math.abs(e.clientX - x) + Math.abs(e.clientY - y) < 7) return; on = true; try { el.setPointerCapture(id); } catch (x2) { /* gone already */ } if (o.start) o.start(e); } o.move(e); });
+    ["pointerup", "pointercancel"].forEach(function (t) { el.addEventListener(t, function (e) { if (e.pointerId !== id) return; id = null; if (on) { on = false; done = performance.now(); if (o.end) o.end(e); } }); });
+    el.addEventListener("click", function (e) { if (performance.now() - done < 300) { done = -1e9; e.preventDefault(); e.stopPropagation(); } }, true);
+    el.addEventListener("dragstart", function (e) { e.preventDefault(); });
+  }
 
   // ================================================================ 1 the note
   // One turn is the days from the first post to the last (at least 28), and each slot has its own ring, the first of the day innermost.
@@ -38,8 +49,8 @@
   }
   var hue = function (ink) { return { green: ink.green, gold: ink.gold, red: ink.red, lit: { green: "#d6f6e4", gold: "#fff0c4", red: "#ffd9c8" } }; };
   // The parts every note has: the rings, a mark for each day, and the opening words of the posts, too small to read on purpose.
-  function frame(g, L, R, d, ink, words) {
-    var i, a, wide = Math.max(0.75 * d, R / 620);
+  function frame(g, L, R, d, ink, words, full) {
+    var i, a, wide = full ? 0.7 * d : Math.max(0.75 * d, R / 620);
     g.lineWidth = wide; g.strokeStyle = ink.leaf;
     L.rings.of.forEach(function (r) { g.globalAlpha = 0.95; [-2.6, 0, 2.6].forEach(function (o) { g.beginPath(); g.arc(0, 0, R * r.mid + o * d, 0, TAU); g.stroke(); }); });
     g.strokeStyle = ink.red; g.globalAlpha = 0.9; [-1.4, 1.4].forEach(function (o) { g.beginPath(); g.arc(0, 0, R * L.rings.rim.mid + o * d, 0, TAU); g.stroke(); });
@@ -47,7 +58,7 @@
     var mon = L.first === null ? 1 : (8 - new Date(L.first).getUTCDay()) % 7;   // the first Monday of the turn
     for (i = 0; i < L.turn; i++) { a = -Math.PI / 2 + i / L.turn * TAU; var big = i % 7 === mon % 7, r1 = R * 1.01, r2 = R * (big ? 1.034 : 1.02); g.lineWidth = (big ? 1.5 : 1) * d; g.beginPath(); g.moveTo(r1 * Math.cos(a), r1 * Math.sin(a)); g.lineTo(r2 * Math.cos(a), r2 * Math.sin(a)); g.stroke(); }
     if (words) {
-      var size = Math.max(5.4 * d, R * 0.0165), r = R * 1.044; g.font = "500 " + size + "px 'DM Mono', monospace"; g.fillStyle = ink.text; g.globalAlpha = 0.66; g.textAlign = "center";
+      var size = Math.max(5.4 * (full || d), R * 0.0165), r = R * 1.044; g.font = "500 " + size + "px 'DM Mono', monospace"; g.fillStyle = ink.text; g.globalAlpha = 0.66; g.textAlign = "center";
       var step = g.measureText("0").width * 1.06 / r, room = Math.floor(TAU / step), t = words.slice(-room); while (t.length && t.length < room) t += " \u00b7";
       for (i = 0; i < t.length; i++) { if (t[i] === " ") continue; a = -Math.PI / 2 + i * step; g.save(); g.rotate(a + Math.PI / 2); g.fillText(t[i], 0, -r); g.restore(); }
     }
@@ -61,9 +72,9 @@
     var me = this, g = cv.getContext("2d"), d = Math.min(3, window.devicePixelRatio || 1), W = box.w, H = box.h; if (W * H * d * d > 6e6) d = Math.sqrt(6e6 / (W * H));
     if (o.top) d = Math.min(d, o.top); cv.width = Math.round(W * d); cv.height = Math.round(H * d);
     var pens = o.sheets && o.sheets.map(function (c) { if (c === cv) return g; c.width = cv.width; c.height = cv.height; return c.getContext("2d"); }), R = box.r * d, cx = box.x * d, cy = box.y * d, L = layout(posts, slots, o.inner), ink = inks(o.from || cv.parentElement), seen = L.petals.filter(function (q) { var x = cx + R * q.mid * Math.cos(q.a), y = cy + R * q.mid * Math.sin(q.a), m = R * (q.amp + q.half); return x > -m && x < cv.width + m && y > -m && y < cv.height + m; }), at = 0, raf = 0, t0 = 0, cuts = {};
-    this.d = d; this.R = R; this.cx = cx; this.cy = cy; this.seen = seen; this.petals = L.petals; this.ink = ink; this.done = false;
+    this.d = d; this.R = R; this.cx = cx; this.cy = cy; this.seen = seen; this.petals = L.petals; this.ink = ink; this.done = false; this.lay = L; this.words = o.words ? microprint(posts) : "";
     this.path = function (q) { return cuts[q.i] || (cuts[q.i] = petal(q, R)); };
-    (pens || [g]).forEach(function (k) { k.setTransform(1, 0, 0, 1, cx, cy); k.lineJoin = "round"; k.globalAlpha = 0.94; }); frame(g, L, R, d, ink, o.words ? microprint(posts) : "");
+    (pens || [g]).forEach(function (k) { k.setTransform(1, 0, 0, 1, cx, cy); k.lineJoin = "round"; k.globalAlpha = 0.94; }); frame(g, L, R, d, ink, this.words);
     function some(n) { g.globalAlpha = 0.94; for (; n > 0 && at < seen.length; n--, at++) strokePetal(pens ? pens[o.sheetOf(seen[at])] : g, seen[at], me.path(seen[at]), ink, d, R); g.globalAlpha = 1; if (at >= seen.length && !me.done) { me.done = true; if (o.then) o.then(me); } }
     this.finish = function () { cancelAnimationFrame(raf); some(1e4); };
     if (!o.ms || still()) some(1e4);
@@ -122,7 +133,7 @@
     if ("IntersectionObserver" in window) new IntersectionObserver(function (l, io) { if (!box.isConnected) { io.disconnect(); return; } box.classList.toggle("away", !l[l.length - 1].isIntersecting); }).observe(box);
     // how far the sheet a petal lies on has swung just now: [angle, size]
     function lean() { var now = rings.map(function (c) { var m = /matrix\(([^)]+)\)/.exec(getComputedStyle(c).transform); if (!m) return [0, 1]; var v = m[1].split(","); return [Math.atan2(+v[1], +v[0]), Math.sqrt(v[0] * v[0] + v[1] * v[1])]; }); return function (q) { return now[q.ring < 0 ? rings.length - 1 : q.ring % rings.length]; }; }
-    var at = function (e) { var r = box.getBoundingClientRect(); return face && face.hit(e.clientX - r.left + EDGE, e.clientY - r.top + EDGE, lean()); }, onNote = function (e) { return !(e.target instanceof Element) || !e.target.closest(".rose, .nt-tag"); };
+    var at = function (e) { var r = box.getBoundingClientRect(); return face && face.hit(e.clientX - r.left + EDGE, e.clientY - r.top + EDGE, lean()); }, onNote = function (e) { return !(e.target instanceof Element) || !e.target.closest(".rose, .nt-tag, .gold-seal"); };
     var label = null;
     function peek(q) {
       if (q === hot) return; hot = q; box.classList.toggle("on-petal", !!q);
@@ -138,7 +149,9 @@
       if (still()) return;
       var r = box.getBoundingClientRect(); box.style.setProperty("--tx", ((e.clientX - r.left) / r.width * 2 - 1).toFixed(3)); box.style.setProperty("--ty", ((e.clientY - r.top) / r.height * 2 - 1).toFixed(3));
     }, { passive: true });
-    box.addEventListener("pointerleave", function () { box.classList.remove("held"); peek(null); box.style.setProperty("--tx", 0); box.style.setProperty("--ty", 0); });
+    // a finger drawn along the petals reads them one after the other; the last one stays named for a moment
+    var stay = 0; pull(box, { skip: function (e) { return e.pointerType === "mouse" || !onNote(e); }, start: function () { clearTimeout(stay); box.classList.add("held"); }, move: function (e) { var q = at(e); if (q) peek(q); }, end: function () { stay = setTimeout(function () { box.classList.remove("held"); peek(null); }, 1800); } });
+    box.addEventListener("pointerleave", function (e) { if (e.pointerType !== "mouse") return; box.classList.remove("held"); peek(null); box.style.setProperty("--tx", 0); box.style.setProperty("--ty", 0); });
     box.addEventListener("click", function (e) { if (!onNote(e) || !box._open || !posts || !posts.length) return; var q = at(e); if (q) box._open(q.i); });
     this.box = box;
   }
@@ -154,8 +167,23 @@
     function draw(ms) { var s = box.clientWidth; if (!s) return; art = new Printer(cv, { w: s, h: s, x: s / 2, y: s / 2, r: s / 2 / 1.075 }, posts, slots, { inner: 0, words: true, ms: ms, then: function () { light(); } }); over.width = cv.width; over.height = cv.height; g = over.getContext("2d"); }
     function light() { if (!g || !art.petals[now]) return; g.clearRect(0, 0, over.width, over.height); var q = art.petals[now]; g.save(); g.translate(art.cx, art.cy); g.beginPath(); var r1 = art.R * 0.31, r2 = art.R * 1.0; g.moveTo(r1 * Math.cos(q.a), r1 * Math.sin(q.a)); g.lineTo(r2 * Math.cos(q.a), r2 * Math.sin(q.a)); g.strokeStyle = art.ink.red; g.lineWidth = 1.4 * art.d; g.stroke(); strokePetal(g, q, art.path(q), art.ink, art.d, art.R, true); strokePetal(g, q, art.path(q), art.ink, art.d, art.R, true); g.restore(); }
     var go = function (i) { if (i === now) return; now = i; light(); }, read = function (e) { var r = box.getBoundingClientRect(), q = art && art.hit(e.clientX - r.left, e.clientY - r.top); if (q && q.i !== now) { go(q.i); pick(q.i); } };
-    box.addEventListener("pointerdown", function (e) { held = true; read(e); }); window.addEventListener("pointerup", function up() { if (!box.isConnected) window.removeEventListener("pointerup", up); held = false; });
-    box.addEventListener("pointermove", function (e) { if (e.pointerType === "mouse" || held) read(e); });
+    // The loupe: press and hold the note (or press and slide) and look close. The small print on the rim can be read in it.
+    var glass = make("canvas", "wn-loupe"), lg = glass.getContext("2d"), G = 0, up = false, wait = 0, lx = 0, ly = 0; box.appendChild(glass);
+    function look() {
+      if (!art) return; var Z = 3.3, dd = Math.min(2.5, window.devicePixelRatio || 1), S = glass.clientWidth || 150, r = box.getBoundingClientRect(), x = clamp(lx - r.left, 0, r.width), y = clamp(ly - r.top, 0, r.height), far = S / 2 / Z * art.d + 4;
+      if (G !== S * dd) { G = S * dd; glass.width = glass.height = Math.round(G); }
+      var above = y > S + 14; glass.style.translate = clamp(x - S / 2, 4, r.width - S - 4) + "px " + (above ? y - S - 26 : y + 40) + "px";
+      lg.setTransform(1, 0, 0, 1, 0, 0); lg.fillStyle = K.dark() ? "#0a3325" : "#0d5039"; lg.fillRect(0, 0, G, G);
+      var k = Z * dd / art.d; lg.setTransform(k, 0, 0, k, G / 2 - (x * art.d - art.cx) * k, G / 2 - (y * art.d - art.cy) * k); lg.lineJoin = "round";
+      var px = x * art.d - art.cx, py = y * art.d - art.cy; frame(lg, art.lay, art.R, art.d * 0.55, art.ink, Math.hypot(px, py) > art.R * 0.8 ? art.words : "", art.d); lg.globalAlpha = 0.95;
+      art.petals.forEach(function (q) { if (Math.hypot(px - art.R * q.mid * Math.cos(q.a), py - art.R * q.mid * Math.sin(q.a)) < art.R * (q.amp + q.half) + far) strokePetal(lg, q, art.path(q), art.ink, art.d * 0.5, art.R * 0.5, q.i === now); });
+    }
+    function lift() { clearTimeout(wait); held = false; if (up) { up = false; glass.classList.remove("on"); } }
+    function raise() { if (!held || up || !posts.length) return; up = true; glass.classList.add("on"); look(); }
+    box.addEventListener("pointerdown", function (e) { if (e.button) return; held = true; lx = e.clientX; ly = e.clientY; read(e); clearTimeout(wait); wait = setTimeout(raise, 190); });
+    box.addEventListener("pointermove", function (e) { var far = Math.abs(e.clientX - lx) + Math.abs(e.clientY - ly); if (e.pointerType === "mouse" || held) read(e); if (held && !up && far > 8) raise(); if (up) { lx = e.clientX; ly = e.clientY; look(); } });
+    ["pointerup", "pointercancel", "pointerleave"].forEach(function (t) { box.addEventListener(t, lift); });
+    box.addEventListener("touchmove", function (e) { if (up && e.cancelable) e.preventDefault(); }, { passive: false }); box.addEventListener("contextmenu", function (e) { if (held || up) e.preventDefault(); });
     draw(posts.length ? 700 : 0);
     var size = function () { if (!box.isConnected) { window.removeEventListener("resize", size); return; } draw(0); }; window.addEventListener("resize", size);
     return { pick: go };
@@ -222,7 +250,7 @@
   var from = null, modal = $("#modal"), box = modal && $(".modal-box", modal);
   document.addEventListener("click", function (e) {
     var b = here() && e.target instanceof Element && e.target.closest("[data-key], #draft-view, #note-open, .plate, #draft-posted, #mode button, #xpost button"); from = null; if (!b || modal.contains(b)) return;
-    var pic = b.id === "draft-view" ? $(".tk-pic") : b.matches(".plate") ? $(".rose", b) : b.matches("#note-open") ? $(".rose") : $(".thumb", b) || b; if (pic) from = { el: pic, t: performance.now() };
+    var pic = b.id === "draft-view" ? $(".tk-pic") : b.matches(".plate") ? $(".rose", b) : b.matches("#note-open") ? $(".rose") : $(".thumb", b) || b; if (pic) from = { el: pic, t: performance.now() }; var peel = $(".thumb", b); if (peel && b.matches(".post-card")) { peel.classList.add("peeled"); setTimeout(function () { peel.classList.remove("peeled"); }, 700); }
   }, true);
   if (box && "MutationObserver" in window) {
     var opened = null;
@@ -262,6 +290,82 @@
     hold(all(":scope > :not(.td-lead) .eng[data-ink]", day), "num", day._watch[1]); hold(all(".fn-grid", day), "hold", day._watch[1]); hold(all(".rc", day), "hold", day._watch[1]);
   }
 
+  // ================================================================ 8 things to play with
+  // They only answer the hand: nothing here saves, sends or changes anything, and the page is complete for whoever never finds them.
+  var tipBox = document.getElementById("tooltip");
+  function tip(html, x, y) { if (!tipBox) return; if (!html) { tipBox.hidden = true; return; } tipBox.innerHTML = html; tipBox.hidden = false; var r = tipBox.getBoundingClientRect(); tipBox.style.left = clamp(x - r.width / 2, 8, window.innerWidth - r.width - 8) + "px"; tipBox.style.top = Math.max(8, y - r.height - 34) + "px"; }
+
+  // The dial in the middle is a lathe: turn it by hand, or give it a push. It has weight, and its foil takes the light as it turns.
+  function dial(day) {
+    var box = $("#rose", day), r = box && box._rose; if (!r || !r.turn || box._dial) return; box._dial = true;
+    var v = 0, a = 0, raf = 0, last = 0, b = null, x = 0, y = 0, t0 = 0;
+    function show(by) { a += by; r.turn(by); box.style.setProperty("--spin", a.toFixed(3) + "rad"); box.style.setProperty("--glint", still() ? 0 : Math.min(1, 0.3 + Math.abs(v) / 8).toFixed(2)); }
+    function stop() { v = 0; r.hold(false); box.style.setProperty("--glint", 0); box.classList.remove("turning"); }
+    function coast(t) { raf = 0; if (!box.isConnected) return; var dt = Math.min(0.04, (t - last) / 1000 || 0.016); last = t; v *= Math.exp(-0.95 * dt); v -= (v > 0 ? 1 : -1) * Math.min(Math.abs(v), 0.3 * dt); if (Math.abs(v) < 0.09) return stop(); show(v * dt); raf = requestAnimationFrame(coast); }
+    pull(box, {
+      down: function () { if (raf) { cancelAnimationFrame(raf); raf = 0; v = 0; } },                       // a hand on the dial stops it
+      start: function (e) { b = box.getBoundingClientRect(); x = e.clientX; y = e.clientY; t0 = e.timeStamp; v = 0; r.hold(true); box.classList.add("turning"); },
+      move: function (e) {
+        var dx = e.clientX - x, dy = e.clientY - y, px = x - b.left - b.width / 2, py = y - b.top - b.height / 2, R = b.width / 2, far = Math.hypot(px, py), by = far < R * 0.3 ? dx / (R * 0.7) : (px * dy - py * dx) / Math.pow(Math.max(far, R * 0.5), 2), dt = Math.max(4, e.timeStamp - t0) / 1000;
+        x = e.clientX; y = e.clientY; t0 = e.timeStamp; v = clamp(v * 0.7 + by / dt * 0.3, -14, 14); show(by);
+      },
+      end: function (e) { if (still() || e.timeStamp - t0 > 90 || Math.abs(v) < 0.3) return stop(); last = performance.now(); raf = requestAnimationFrame(coast); }
+    });
+    box.addEventListener("pointerup", function () { if (!raf && box.classList.contains("turning")) stop(); });
+  }
+
+  // Hold the headline and the paper is against the light: the print goes pale and the watermark shows.
+  function light(day) {
+    var h = $(".td-h1", day), lead = $(".td-lead", day); if (!h || h._lit) return; h._lit = true;
+    var i = make("i", "td-light"), t = 0, on = false, x = 0, y = 0; lead.appendChild(i);
+    function put(e) { var b = lead.getBoundingClientRect(), k = h.getBoundingClientRect(); x = e.clientX; y = e.clientY; i.style.setProperty("--lx", x - b.left + "px"); i.style.setProperty("--ly", y - b.top + "px"); i.style.setProperty("--wx", k.left - b.left + "px"); i.style.setProperty("--wy", k.top - b.top + "px"); i.style.setProperty("--ww", Math.min(k.width, b.width) + "px"); i.style.setProperty("--wh", k.height + "px"); }
+    function off() { clearTimeout(t); if (!on) return; on = false; h._at = performance.now(); lead.classList.remove("lit"); }
+    h.addEventListener("pointerdown", function (e) { if (e.button) return; put(e); clearTimeout(t); t = setTimeout(function () { on = true; lead.classList.add("lit"); }, 260); });
+    h.addEventListener("pointermove", function (e) { if (on) put(e); else if (Math.abs(e.clientX - x) + Math.abs(e.clientY - y) > 9) clearTimeout(t); });
+    ["pointerup", "pointercancel", "pointerleave"].forEach(function (n) { h.addEventListener(n, off); });
+    h.addEventListener("touchmove", function (e) { if (on && e.cancelable) e.preventDefault(); }, { passive: false });
+    h.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+    h.addEventListener("click", function (e) { if (h._at && performance.now() - h._at < 300) e.stopPropagation(); }, true);
+  }
+
+  // Run a finger along the bars or the 14 days: each one answers and says what it is. With a mouse the days swell under it.
+  function along(box, sel, wave) {
+    if (!box || box._along) return; box._along = true; var hot = null, gone = 0, cols = wave ? all(".fn-day", box) : null;
+    function swell(x) { if (!cols || still()) return; cols.forEach(function (c) { var r = c.getBoundingClientRect(), d = x === null ? 9 : (x - r.left - r.width / 2) / r.width; c.style.setProperty("--w", Math.exp(-d * d / 1.6).toFixed(3)); }); box.classList.toggle("swell", x !== null); }
+    function mark(el) { if (hot === el) return; if (hot) hot.classList.remove("hot"); hot = el; if (el) el.classList.add("hot"); }
+    pull(box, {
+      skip: function (e) { return e.pointerType === "mouse"; }, start: function () { clearTimeout(gone); box.classList.add("read"); },
+      move: function (e) { var b = box.getBoundingClientRect(), el = document.elementFromPoint(clamp(e.clientX, b.left + 2, b.right - 2), clamp(e.clientY, b.top + 4, b.bottom - 4)); el = el && el.closest(sel); swell(e.clientX); if (!el || !box.contains(el)) return; mark(el); var r = el.getBoundingClientRect(); tip(el.getAttribute("data-tip"), e.clientX, Math.min(e.clientY, wave ? e.clientY : r.top + 40)); },
+      end: function () { gone = setTimeout(function () { mark(null); tip(null); swell(null); box.classList.remove("read"); }, 1300); }
+    });
+    if (wave) { box.addEventListener("pointermove", function (e) { if (e.pointerType === "mouse") swell(e.clientX); }, { passive: true }); box.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse") swell(null); }); }
+  }
+
+  // Press a big number and its wheels go round once more. Press the day's gold seal and it is struck again.
+  document.addEventListener("click", function (e) {
+    var t = here() && e.target instanceof Element && e.target; if (!t || t.closest(".modal")) return;
+    var n = t.closest(".today .eng[data-ink]"), s = t.closest(".gold-seal"); if (n && !t.closest("button, a, label")) roll(n, false);
+    if (s && !still()) { s.classList.remove("strike", "again"); void s.offsetWidth; s.classList.add("strike", "again"); }
+  });
+
+  // The ticket is torn off once its post is really out.
+  function tear(old, day) {
+    var o = old && $(".ticket.ask", old), n = $(".ticket", day); if (!o || !n || n.matches(".ask") || still() || page.classList.contains("enter")) return;
+    var r = n.getBoundingClientRect(); if (r.bottom < 0 || r.top > window.innerHeight) return;
+    o.removeAttribute("id"); all("[id]", o).forEach(function (x) { x.removeAttribute("id"); }); o.setAttribute("aria-hidden", "true"); o.setAttribute("inert", ""); o.classList.add("torn"); o.style.cssText = "left:" + r.left + "px;top:" + r.top + "px;width:" + r.width + "px"; document.body.appendChild(o);
+    var bye = function () { o.remove(); }; o.animate([{ transform: "none" }, { transform: "translate(3px, 8px) rotate(2.6deg)", offset: 0.28, easing: "cubic-bezier(0.5, 0, 0.9, 0.5)" }, { transform: "translate(34px, 300px) rotate(11deg)", opacity: 1, offset: 0.85 }, { transform: "translate(40px, 380px) rotate(13deg)", opacity: 0 }], { duration: 620, fill: "forwards" }).onfinish = bye; setTimeout(bye, 900);
+  }
+
+  // Tilt an Android phone and the note's sheets shift a little against each other, as they do under a mouse on a computer.
+  var level = null, tilted = 0;
+  if (!K.fine.matches && "DeviceOrientationEvent" in window && typeof window.DeviceOrientationEvent.requestPermission !== "function") window.addEventListener("deviceorientation", function (e) {
+    if (e.gamma === null || !crop || !crop.box.isConnected || crop.box.matches(".away, .hush") || still() || performance.now() - tilted < 90) return; tilted = performance.now();
+    if (!level) level = [e.gamma, e.beta]; level[0] += (e.gamma - level[0]) * 0.03; level[1] += (e.beta - level[1]) * 0.03;      // however you hold it soon counts as level
+    crop.box.style.setProperty("--tx", clamp((e.gamma - level[0]) / 16, -1, 1).toFixed(2)); crop.box.style.setProperty("--ty", clamp((e.beta - level[1]) / 16, -1, 1).toFixed(2));
+  }, { passive: true });
+
+  function play(day) { dial(day); light(day); along($(".rc", day), ".rc-bar", false); along($(".fn-grid", day), ".fn-day .fn", true); }
+
   // ================================================================ the Overview has been drawn, or drawn again
   var opening = null, inked = false;
   window.rxtDay = function () {
@@ -269,7 +373,7 @@
     if (!crop || crop.box !== note) { crop = new Crop(note); var h = $(".td-h1 .eng", day); if (h && page.classList.contains("enter")) roll(h, day.classList.contains("again")); }
     if (page.classList.contains("enter") && opening !== day) { opening = day; inked = false; }      // a new visit: the posts are printed once, whenever they arrive
     var got = !!note._posts, fresh = got && !inked; if (got) inked = true;
-    settle(day); crop.draw(fresh); wentOut(day); goldSeal(day); switches(day);
+    settle(day); crop.draw(fresh); if (before && before.day !== day) tear(before.day, day); play(day); wentOut(day); goldSeal(day); switches(day);
   };
   window.rxtDay();
 })();

@@ -28,6 +28,13 @@
   var dark = function () { return root.getAttribute("data-desk") === "dark"; };
   function labelMode() { var t = dark() ? "Switch to light mode" : "Switch to dark mode"; if (modeBtn) { modeBtn.setAttribute("aria-label", t); modeBtn.title = t; } if (modeRow) modeRow.textContent = t; var m = $('meta[name="theme-color"]'); if (m && inApp()) m.content = dark() ? "#0c1f17" : "#e2d7bc"; }
   function flip() {
+    if (!document.startViewTransition || still() || document.body.dataset.route !== "overview") return turnMode();
+    var b = modeBtn && modeBtn.offsetWidth ? modeBtn.getBoundingClientRect() : { left: window.innerWidth, top: 0, width: 0, height: 0 }, x = b.left + b.width / 2, y = b.top + b.height / 2, w = window.innerWidth, h = window.innerHeight;
+    root.classList.add("flood"); var t = document.startViewTransition(turnMode), off = function () { root.classList.remove("flood"); };
+    t.ready.then(function () { root.animate({ clipPath: ["circle(0px at " + x + "px " + y + "px)", "circle(" + Math.hypot(Math.max(x, w - x), Math.max(y, h - y)) + "px at " + x + "px " + y + "px)"] }, { duration: 460, easing: "cubic-bezier(0.4, 0, 0.3, 1)", pseudoElement: "::view-transition-new(root)" }); }).catch(function () { /* pressed again meanwhile */ });
+    t.finished.then(off, off);
+  }
+  function turnMode() {
     var to = dark() ? "light" : "dark";
     root.setAttribute("data-desk", to);
     try { window.localStorage.setItem("rxt-desk-theme", to); } catch (e) { /* private mode */ }
@@ -185,7 +192,7 @@
   function Rose(box) {
     var cv = $("canvas", box), g = cv.getContext("2d"), slots = JSON.parse(box.dataset.slots || "[]"), n = slots.length || 1, S = 0, R = 0, d = 1, plates = null, raf = 0, last = 0, self = this;
     var parts = slots.map(function (s, i) { return { s: s, a: -Math.PI / 2 + i * TAU / n, w: TAU / n, full: 0, pale: 0, out: 0, tf: 0, tp: 0, to: 0, st: "", say: s.say }; });
-    var turned = Rose.turned = Rose.turned || [0, 0, 0, 0], idle = 0, near = true, PACE = [-0.045, 0.095, -0.15, 0.22];                    // how far each ring has turned, and how fast, in radians a second
+    var turned = Rose.turned = Rose.turned || [0, 0, 0, 0], taken = false, idle = 0, near = true, PACE = [-0.045, 0.095, -0.15, 0.22];                    // how far each ring has turned, and how fast, in radians a second
     function plate(draw, part) { var c = document.createElement("canvas"), k = c.getContext("2d"); c.width = c.height = part ? Math.ceil((R * part + 4 * d) * 2) : cv.width; k.translate(c.width / 2, c.height / 2); k.lineJoin = "round"; draw(k); return c; }
     function cutPlates() {
       var ink = inks(box), wide = Math.max(0.9 * d, R / 430), cuts = LATHE.map(function (s) { return curves(R, s); });
@@ -230,7 +237,7 @@
     function live() { if (!idle && !still() && box.isConnected && near && !document.hidden) { last = performance.now(); idle = requestAnimationFrame(turn); } }
     function turn(now) {
       idle = 0; if (!box.isConnected || raf || !near || document.hidden) return;
-      var gap = now - last; if (gap > (small.matches ? 30 : 15)) { last = now; if (!box.closest(".hush") && gap < 400) { PACE.forEach(function (v, i) { turned[i] = (turned[i] + v * Math.min(gap, 50) / 1000) % TAU; }); draw(); } }
+      var gap = now - last; if (gap > (small.matches ? 30 : 15)) { last = now; if (!taken && !box.closest(".hush") && gap < 400) { PACE.forEach(function (v, i) { turned[i] = (turned[i] + v * Math.min(gap, 50) / 1000) % TAU; }); draw(); } }
       idle = requestAnimationFrame(turn);
     }
     document.addEventListener("visibilitychange", live);
@@ -249,6 +256,8 @@
       wake();
       return parts.map(function (p) { return { name: p.s.name, st: p.st, say: p.say }; });
     };
+    this.turn = function (a) { [1, -1.45, 2.1, -2.9].forEach(function (k, i) { turned[i] = (turned[i] + a * k) % TAU; }); if (!raf) draw(); };
+    this.hold = function (on) { taken = on; };
     this.pull = function (name) { parts.forEach(function (p) { p.to = p.s.name === name ? 1 : 0; }); wake(); };
     this.again = function () { if (size()) { wake(true); } };
     this.alive = function () { return box.isConnected; };
@@ -273,14 +282,17 @@
     var real = function () { var t = new Date(Date.now() + 330 * 6e4); return t.getUTCHours() * 60 + t.getUTCMinutes(); };
     var keep = coupons.map(function (c) { var s = $("[data-say]", c); return { c: c, st: c.dataset.st, s: s, cls: s.className, txt: s.textContent }; }), held = false;
     var CLS = { done: "good", made: "warn", open: "info", gone: "bad" };
+    var hours = all(".track-hours span", track).map(function (s) { return { s: s, m: parseInt(s.textContent, 10) * 60 }; });
+    function near(min) { hours.forEach(function (h) { h.s.style.setProperty("--near", min === null ? 0 : Math.max(0, 1 - Math.abs(h.m - min) / 80).toFixed(2)); }); }
     function show(min) {
+      near(min);
       var x = ((clamp(min, from, to) - from) / (to - from) * 100).toFixed(2) + "%";
       now.style.left = past.style.width = x; word.textContent = pad(Math.floor(min / 60)) + ":" + pad(Math.floor(min % 60));
       if (!rose) return;
       rose.at(min).forEach(function (p) { keep.forEach(function (k) { if (k.c.dataset.slot !== p.name) return; if (k.c.dataset.st !== p.st) k.c.dataset.st = p.st; k.s.className = "badge " + (CLS[p.st] || ""); k.s.textContent = p.say; }); });
     }
     function rest() {
-      held = false; host.removeAttribute("data-hold");
+      held = false; host.removeAttribute("data-hold"); near(null);
       keep.forEach(function (k) { k.c.dataset.st = k.st; k.s.className = k.cls; k.s.textContent = k.txt; });
       var m = real(), x = ((clamp(m, from, to) - from) / (to - from) * 100).toFixed(2) + "%"; now.style.left = past.style.width = x; word.textContent = pad(Math.floor(m / 60)) + ":" + pad(m % 60);
       if (rose) rose.at(null); if (slider) { slider.value = m; slider.setAttribute("aria-valuetext", word.textContent); }
@@ -315,7 +327,7 @@
   window.rxtDose = function (box, o) {
     var rig = $(".bud-rig", box), cv = $("canvas", rig), range = $("input", rig), g = cv && cv.getContext("2d"), used = $(".bud-used", box);
     if (!g) return null;
-    var min = Number(range.min), max = Number(range.max), step = Number(range.step) || 5, W = 0, H = 0, d = 1, edge = 0, r = 0, x = 0, v = 0, turn = 0, spin = 0, raf = 0, last = 0, strip = null, coin = new Image(), lit = false;
+    var min = Number(range.min), max = Number(range.max), step = Number(range.step) || 5, W = 0, H = 0, d = 1, edge = 0, r = 0, x = 0, v = 0, turn = 0, spin = 0, raf = 0, last = 0, strip = null, coin = new Image(), lit = false, hop = 0;
     var place = function (usd) { return edge + r + (usd - min) / (max - min) * (W - 2 * edge - 2 * r); };
     var goal = Number(range.value);
     function size() {
@@ -348,7 +360,7 @@
       g.globalAlpha = 1;
       if (used && !used.hidden) { var ux = place(Number(used.dataset.usd)); g.strokeStyle = ink.line; g.lineWidth = 1.6; g.setLineDash([3, 3]); g.beginPath(); g.moveTo(ux, top - 6); g.lineTo(ux, H); g.stroke(); g.setLineDash([]); }
       if (coin.complete && coin.naturalWidth) {
-        var cy = top + tall / 2, sq = Math.abs(Math.cos(spin * Math.PI)) * 0.98 + 0.02;
+        var cy = top + tall / 2 - hop, sq = Math.abs(Math.cos(spin * Math.PI)) * 0.98 + 0.02;
         g.save(); g.translate(x, cy); g.fillStyle = ink.ground; g.beginPath(); g.arc(0, 0, r + 5, 0, TAU); g.fill(); g.strokeStyle = ink.line; g.lineWidth = 1; g.beginPath(); g.arc(0, 0, r + 4.4, 0, TAU); g.stroke();
         g.scale(sq, 1); g.rotate(turn); g.drawImage(coin, -r, -r, 2 * r, 2 * r); g.restore();
       }
@@ -362,6 +374,12 @@
       raf = x !== to || v || spin ? requestAnimationFrame(frame) : 0;
     }
     function wake() { if (still()) { turn += (place(goal) - x) / (r || 1); x = place(goal); draw(); return; } if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); } }
+    var tap = null, toss = 0;
+    range.addEventListener("pointerdown", function (e) { tap = { x: e.clientX, v: range.value }; });
+    range.addEventListener("click", function (e) {
+      var t = tap; tap = null; if (!t || still() || toss || range.value !== t.v || Math.abs(e.clientX - t.x) > 5 || Math.abs(e.clientX - rig.getBoundingClientRect().left - x) > r) return;
+      var t0 = performance.now(); toss = 1; (function f(t) { var u = clamp((t - t0) / 900, 0, 1); spin = u < 1 ? 5 * (1 - Math.pow(1 - u, 2.4)) : 0; toss = u < 1 ? 1 : 0; hop = Math.sin(Math.PI * Math.min(1, u * 1.5)) * r * 0.34; draw(); if (u < 1 && box.isConnected) requestAnimationFrame(f); })(t0);
+    });
     function start() { if (!size()) return; if (o.intro && !still() && !lit) { x = place(min); draw(); } else { x = place(goal); draw(); lit = true; } }
     coin.onload = function () { draw(); }; coin.src = "/look/coin.svg";
     start();
