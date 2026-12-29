@@ -164,7 +164,7 @@
   };
 
   S.new = async function () {
-    await open("new", "rested"); var F = $("#page form"); ok("slots, formats, genres, styles", F.slot.length === 4 && F.format.length === 3 && F.genre.length === 7 && F.style.length === 9, [F.slot.length, F.format.length, F.genre.length, F.style.length].join());
+    await open("new", "rested&nodraft"); var F = $("#page form"); ok("slots, formats, genres, styles", F.slot.length === 4 && F.format.length === 3 && F.genre.length === 7 && F.style.length === 9, [F.slot.length, F.format.length, F.genre.length, F.style.length].join());
     ok("what will happen", /What will happen/.test($("#prediction").textContent) && $("#mint-notes").textContent.length > 60); ok("today so far", /08:32|Today so far/.test($("#page").textContent));
     var box = function (n) { return $("#" + n + "-box"); }, chosen = function (n) { return F[n].value; };
     box("format").querySelector(".drum-nudge.down").click(); await wait(500); ok("down arrow turns to Reel", chosen("format") === "reel", chosen("format")); box("format").querySelector(".drum-nudge.down").click(); await wait(500); ok("and to Carousel", chosen("format") === "carousel"); ok("genre and style shut for a carousel", box("genre").classList.contains("shut") && box("style").classList.contains("shut")); ok("the note says CAROUSEL", /CAROUSEL/.test($("#prediction").textContent));
