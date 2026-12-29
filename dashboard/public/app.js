@@ -599,11 +599,11 @@
   let routeSeq = 0;
   let redrawLater = false;
   const query = () => new URLSearchParams(location.hash.split("?")[1] || "");
-  const LOADING = `<div class="empty wait"><span class="spinner"></span> Loading…</div>`;
-  // The Overview's own: the first lines of today's note, being cut.
-  const LOADING_DAY = `<div class="ld wait" role="status"><svg viewBox="-200 -200 400 400" aria-hidden="true">${[[190, 0], [168, 9], [140, 12], [104, 9], [72, 6]].map(([r, k], i) => {
+  const TICK = (cls = "") => `<i class="tk ${cls}" aria-hidden="true"><svg viewBox="0 0 24 24"><path pathLength="1" d="M3.5 13 9.5 19 21 4.5"/></svg></i>`;
+  // While a page is on its way: the first lines of a plate, being cut.
+  const loading = (says) => `<div class="ld wait" role="status"><svg viewBox="-200 -200 400 400" aria-hidden="true">${[[190, 0], [168, 9], [140, 12], [104, 9], [72, 6]].map(([r, k], i) => {
     const d = Array.from({ length: 181 }, (_, j) => { const a = j / 90 * Math.PI, q = r + (k ? 13 * Math.sin(k * a + i) : 0); return `${j ? "L" : "M"}${(q * Math.cos(a)).toFixed(1)} ${(q * Math.sin(a)).toFixed(1)}`; }).join("");
-    return `<path pathLength="1" d="${d}" style="--i:${i}"/>`; }).join("")}</svg><p>Loading today…</p></div>`;
+    return `<path pathLength="1" d="${d}" style="--i:${i}"/>`; }).join("")}</svg><p>${says}</p></div>`;
 
   // Each page function gets `v`: v.show(html) puts the page up (and stops there if you moved on meanwhile),
   // v.live() says whether this is still the page on screen.
@@ -653,7 +653,7 @@
       },
     };
     // Nothing flashes when the answer is already here; a slow one says "Loading" after a moment.
-    if (!soft && !page.querySelector(".wait")) slow = setTimeout(() => { if (seq === routeSeq && first) { page.innerHTML = current === "overview" ? LOADING_DAY : LOADING; window.scrollTo({ top: 0, behavior: "instant" }); } }, page.firstElementChild ? 140 : 0);
+    if (!soft && !page.querySelector(".wait")) slow = setTimeout(() => { if (seq === routeSeq && first) { page.innerHTML = loading(current === "overview" ? "Loading today…" : "Loading…"); window.scrollTo({ top: 0, behavior: "instant" }); } }, page.firstElementChild ? 140 : 0);
     toCheck = new Set();
     drawing = !soft;
     const old = {};
@@ -1554,15 +1554,19 @@
     }
     const slots = Object.entries(o.schedule.slots || {});
     // The four choices are the wheels of a numbering machine (look/desk.js turns them); underneath they are plain radio buttons.
-    const wheel = (name, title, list, more = "") => `<fieldset class="drum" id="${name}-box" data-drum="${name}"><legend>${title}</legend>
+    const wheel = (name, title, list, more = "") => `<fieldset class="drum" id="${name}-box" data-drum="${name}"><legend>${title}</legend>${TICK("drum-ok")}
       <div class="drum-win">${list.map(([v, l, sub], i) => `<label class="face"><input type="radio" name="${name}" value="${esc(v)}" ${i ? "" : "checked"}><span>${esc(l)}${sub ? `<small>${esc(sub)}</small>` : ""}</span></label>`).join("")}</div>${more ? `<p class="drum-more">${more}</p>` : ""}</fieldset>`;
     const t = today(o), cap3 = o.schedule.max_per_day || 3;
+    // the portrait on the sheet: the last post that went out in that style (or that kind), so you see what the choice looks like
+    const lastOut = (kind, id) => (o.published || []).filter((x) => x.folder && (x.format || "carousel") === kind && (!id || x.reel_visual_style === id)).sort((a, b) => String(a.at || a.day || "").localeCompare(String(b.at || b.day || ""))).pop();
+    const from = Math.min(...t.posts.map((p) => (p.at ? localMinutes(new Date(p.at)) : 1440)), ...slots.map(([, w]) => hmToMin(w.window[0]))), till = Math.max(...slots.map(([, w]) => hmToMin(w.window[1])), localMinutes());
+    const beats = `M0 34${t.posts.filter((p) => p.at).map((p) => (localMinutes(new Date(p.at)) - from) / Math.max(1, till - from) * 300).sort((a, b) => a - b).map((x) => `H${Math.max(0, x - 13).toFixed(1)}l4-4 4 4 3 5 4-27 4 31 4-9`).join("")}H${((localMinutes() - from) / Math.max(1, till - from) * 300).toFixed(1)}`;
     v.show(`
-      <div class="mint">
-      <div class="page-head"><div><h1>Make a new post</h1><p class="muted">Make a post right now instead of waiting for the calendar.</p></div>
-        <div class="mint-today"><h2>Today so far</h2><div id="today-mini"></div></div></div>
+      <div class="mint room">
+      <div class="page-head"><h1>Make a new post</h1><p class="muted">Make a post right now instead of waiting for the calendar.</p></div>
       <form id="new-form">
         <div class="machine">
+          <div class="rollers" aria-hidden="true"><i><b></b></i><i><b></b></i></div>
           <div class="drums">
           ${wheel("slot", "Slot", [["next", "Next open slot", "recommended"], ...slots.map(([n, w]) => [n, cap(n), `${w.window[0]} to ${w.window[1]}`])])}
           ${wheel("format", "Format", [["auto", "Let the bot decide", "follows the slot plan"], ["reel", "Reel", "20 to 35 s video"], ["carousel", "Carousel", "7 slides"]])}
@@ -1571,13 +1575,17 @@
           </div>
         </div>
         <div class="mint-out">
-          <div class="slip-note" id="prediction" aria-live="polite"></div>
+          <div class="mint-sheet"><div class="ms-paper on-paper">
+            <div class="ms-art" aria-hidden="true"></div><div class="ms-face" aria-hidden="true"></div>
+            <div class="slip-note" id="prediction" aria-live="polite"></div></div></div>
           <div class="mint-press">
             <button class="btn btn-press" type="submit" id="go">Make the post</button>
+            <div class="mint-today on-paper"><h2>Today so far</h2><div id="today-mini"></div><svg viewBox="0 0 300 48" preserveAspectRatio="none" aria-hidden="true"><path class="base" d="M0 34H300"/><path class="beat" pathLength="1" d="${beats}"/></svg></div>
             <label class="force"><input type="checkbox" class="sr-only" name="force"><i aria-hidden="true">Post<br>anyway</i><span><b>Post anyway</b><small>Skip the bot's daily limits: ${cap3} posts a day, ${o.schedule.min_gap_minutes || 150} min apart, one per slot.</small></span></label>
             <div id="mint-notes"></div>
           </div>
         </div>
+        <div id="mint-way"></div>
       </form></div>`);
 
     $("#today-mini").innerHTML = t.posts.length ? `<ul>${t.posts.map((p) => `<li><b>${p.at ? localHM(p.at) : ""}</b> <span>${esc(cap(whereSlot(p, o.schedule)))}, ${esc((p.format || "carousel") === "reel" ? "Reel" : p.format || "carousel")}: ${esc(p.topic)}</span></li>`).join("")}</ul>` : '<p class="muted">Nothing posted yet today.</p>';
@@ -1598,18 +1606,26 @@
       const reel = p.runs && !p.ours && p.makes === "reel";
       const word = !p.runs ? "NOTHING" : p.ours ? "OURS" : p.makes === "reel" ? "REEL" : "CAROUSEL";
       const fields = !p.runs ? [] : [["Slot", `${cap(p.slot)}${win ? `, ${win[0]} to ${win[1]}` : ""}`],
-        p.ours ? ["Our own", `${kindLabel(p.ours)}: ${p.ours.topic || p.ours.id}`] : p.sure ? null : ["Format", `The bot's usual pick for ${p.slot === "extra" ? "an extra post" : "this slot"}`],
+        p.ours ? ["Our own", `${kindLabel(p.ours)}: ${p.ours.topic || p.ours.id}`] : ["Format", p.sure ? (p.makes === "reel" ? "Reel" : "Carousel") : `The bot's usual pick for ${p.slot === "extra" ? "an extra post" : "this slot"}`],
         reel && ["Genre", input.genre !== "auto" ? genreName(input.genre) : slotPlan.genre ? genreName(slotPlan.genre) : genres.length ? "The next one in turn" : "Claude's own idea"],
         reel && ["Style", input.style !== "auto" ? styleName(input.style) : slotPlan.style ? styleName(slotPlan.style) : gd.rotate ? "The next one in turn" : styleName(gd.defaultStyle) || "The default"]].filter(Boolean);
-      $("#prediction").innerHTML = `<div class="sn ${p.runs ? (p.publishes ? "good" : "info") : "void"} ${reel ? "is-reel" : "is-still"}">
+      const inStyle = input.style !== "auto" ? input.style : slotPlan.style || (gd.rotate ? "" : gd.defaultStyle || ""), inGenre = input.genre !== "auto" ? input.genre : slotPlan.genre || "";
+      const face = !p.runs || p.ours ? null : lastOut(p.makes, reel ? inStyle : ""), seal = p.runs && !p.ours && reel && inStyle ? inStyle : p.runs ? word : "", key = `${face ? folderOf(face) : ""}|${seal}`, box = $(".ms-face");
+      if (box.dataset.face !== key) {
+        box.dataset.face = key;
+        box.innerHTML = `<canvas class="seal ms-seal" data-seal="${esc(seal)}"></canvas>${face ? `<span class="thumb proof">${thumbs.img(`https://raw.githubusercontent.com/${o.repo}/${o.branch}/posts/${folderOf(face)}/${p.makes === "reel" ? "cover" : "slide_1"}.jpg`)}</span><small>${esc(p.makes !== "reel" ? "Our last carousel" : inStyle ? `Our last Reel in ${styleName(inStyle)}` : "Our last Reel")}</small>` : ""}`;
+        thumbs.watch(box);
+      }
+      $("#prediction").innerHTML = `<div data-run="${word}" data-slot="${esc(p.slot || "")}" data-mid="${win ? (hmToMin(win[0]) + hmToMin(win[1])) / 2 : ""}" data-genre="${esc(reel ? inGenre : "")}" data-style="${esc(reel ? inStyle : "")}" class="sn ${p.runs ? (p.publishes ? "good" : "info") : "void"} ${reel ? "is-reel" : "is-still"}">
           <div class="sn-top"><span class="sn-no">${p.runs ? `No. <b>${t.posts.length + 1}</b> today` : "Not printed"}</span><h2>What will happen</h2></div>
           <p class="sn-word"><span class="eng" data-t="${word}">${word}</span></p>
           <div class="sn-say"><strong>${p.runs ? (p.publishes ? "A new post will be made and published" : "A new post will be made, not published yet") : "Nothing will be posted"}</strong> <span>${esc(p.why)}</span></div>
-          ${fields.length ? `<dl class="sn-fields">${fields.map(([k, x]) => `<div><dt>${k}</dt><dd>${esc(x)}</dd></div>`).join("")}</dl>` : ""}
-          ${p.runs ? `<ol class="sn-way" aria-label="What happens after you press the button">${way(p).map(([k, x]) => `<li><i aria-hidden="true"></i><b>${k}</b><span>${x}</span></li>`).join("")}</ol>` : ""}</div>`;
+          ${fields.length ? `<dl class="sn-fields">${fields.map(([k, x]) => `<div data-k="${k.toLowerCase()}">${TICK()}<dt>${k}</dt><dd>${esc(x)}</dd></div>`).join("")}</dl>` : ""}</div>`;
+      $("#mint-way").innerHTML = `${p.runs ? `<ol class="sn-way" aria-label="What happens after you press the button">${way(p).map(([k, x]) => `<li><i aria-hidden="true"></i><b>${k}</b><span>${x}</span></li>`).join("")}</ol>` : ""}`;
       $("#mint-notes").innerHTML = `${p.warnings.length ? `<div class="callout warn"><strong>Heads up</strong><ul>${p.warnings.map((w) => `<li>${esc(w)}</li>`).join("")}</ul></div>` : ""}
         ${p.notes.length ? `<ul class="fine">${p.notes.map((w) => `<li>${esc(w)}</li>`).join("")}</ul>` : ""}`;
       $("#go").disabled = !p.runs;
+      $("#go").dataset.n = p.runs ? t.posts.length + 1 : "";
       $("#go").textContent = p.runs ? (p.publishes ? "Make and publish the post" : "Make the post") : "Nothing to post";
       window.rxtNew?.();   // the wheels turn to what is chosen, also when a link or the page chose it
       return p;
@@ -1734,7 +1750,7 @@
 
   // The next days as a sheet: a row for each slot, a column for each day; on a phone the sheet is turned, a row for each day.
   const sheet14 = (names, day0, cell, heads = "") => `<table class="wk" role="table" style="--rows:${names.length}"><tr role="row"><th role="columnheader"><span class="sr-only">Slot</span></th>${Array.from({ length: QUEUE_DAYS }, (_, i) => addDays(day0, i)).map((day, i) => `<th role="columnheader" scope="col" class="${i ? "" : "today"}"><span>${esc(i ? weekday(day) : "Today")}</span><b>${esc(i && !day.endsWith("-01") ? Number(day.slice(8)) : fmtDate(`${day}T06:30:00Z`, false))}</b></th>`).join("")}</tr>
-      ${names.map((n) => `<tr role="row"><th role="rowheader" scope="row"><b>${esc(cap(n))}</b>${heads ? `<span class="data">${esc(heads(n))}</span>` : ""}</th>${Array.from({ length: QUEUE_DAYS }, (_, i) => `<td role="cell">${cell(addDays(day0, i), n, i)}</td>`).join("")}</tr>`).join("")}</table>`;
+      ${names.map((n) => `<tr role="row"><th role="rowheader" scope="row"><b>${esc(cap(n))}</b>${heads ? `<span class="data">${esc(heads(n))}</span>` : ""}</th>${Array.from({ length: QUEUE_DAYS }, (_, i) => `<td role="cell" style="--c:${i}">${cell(addDays(day0, i), n, i)}</td>`).join("")}</tr>`).join("")}</table>`;
 
   function queueCalendar(q) {
     const t = today(q);
@@ -1760,14 +1776,14 @@
     const waiting = items.filter((x) => !x.used).sort((a, b) => (a.not_before + a.slot).localeCompare(b.not_before + b.slot));
     const done = items.filter((x) => x.used).sort((a, b) => (b.used.local_day || "").localeCompare(a.used.local_day || "")).slice(0, 12);
     const slots = Object.entries(q.schedule.slots || {});
-    v.show(`<div class="plan">
-      <section class="pl-head"><h1>${waiting.length ? `${engraved(waiting.length)} <span>of our own posts ${waiting.length === 1 ? "is" : "are"} waiting</span>` : "<span>Our own posts</span>"}</h1>
-        <div class="pl-more"><p>Upload a Reel, a photo or a carousel and pick its day and slot. The calendar posts it then, instead of making a post itself.</p>${canPost() ? '<button type="button" class="btn" id="q-jump">Add a post</button>' : ""}</div></section>
-      <section class="pl-sheet" aria-labelledby="q-cal-h"><div class="sec-head"><h2 id="q-cal-h">Next ${QUEUE_DAYS} days</h2><p class="muted">${canPost() ? "Press a day to put one of ours there. " : ""}Times in ${tzLabel()}.</p></div>
+    v.show(`<div class="plan queue">
+      <section class="qd-head"><div class="qd-say"><h1>${waiting.length ? `${engraved(waiting.length)} <span>of our own posts ${waiting.length === 1 ? "is" : "are"} waiting</span>` : "<span>Our own posts</span>"}</h1>
+        <p>Upload a Reel, a photo or a carousel and pick its day and slot. The calendar posts it then, instead of making a post itself.</p>${canPost() ? '<button type="button" class="btn" id="q-jump">Add a post</button>' : ""}</div>
+        <section class="q-tickets" aria-labelledby="q-wait-h"><h2 id="q-wait-h" class="sr-only">Waiting</h2><p class="sr-only">${waiting.length} post${waiting.length === 1 ? "" : "s"}</p>
+        <div id="q-waiting" style="--n:${waiting.length}">${waiting.map((x) => queueRow(x, q)).join("") || '<p class="q-blank">Nothing queued yet. Add a post and it shows up here and on the calendar.</p>'}</div></section></section>
+      <section class="pl-sheet" aria-labelledby="q-cal-h"><div class="ql"><i class="ql-edge" aria-hidden="true"></i><div class="sec-head"><h2 id="q-cal-h">Next ${QUEUE_DAYS} days</h2><p class="muted">${canPost() ? "Press a day to put one of ours there. " : ""}Times in ${tzLabel()}.</p></div>
         ${queueCalendar(q)}
-        <p class="pl-fine">Each slot posts one of ours if one is queued, otherwise the bot makes its post as usual. The daily limits still apply: one post per slot, ${q.schedule.max_per_day || 3} a day, ${q.schedule.min_gap_minutes || 150} min apart.</p></section>
-      <section class="q-tickets" aria-labelledby="q-wait-h"><div class="sec-head"><h2 id="q-wait-h">Waiting</h2><p class="muted">${waiting.length} post${waiting.length === 1 ? "" : "s"}</p></div>
-        <div id="q-waiting">${waiting.map((x) => queueRow(x, q)).join("") || '<p class="empty">Nothing queued yet. Add a post and it shows up here and on the calendar.</p>'}</div></section>
+        <p class="pl-fine">Each slot posts one of ours if one is queued, otherwise the bot makes its post as usual. The daily limits still apply: one post per slot, ${q.schedule.max_per_day || 3} a day, ${q.schedule.min_gap_minutes || 150} min apart.</p><i class="ql-edge" aria-hidden="true"></i></div></section>
       ${canPost() ? `<form class="q-form" id="q-form" data-guard novalidate aria-labelledby="q-form-h">
         <div class="qf-bed">
           <div class="card-head"><h2 id="q-form-h">Add a post</h2><button type="button" class="btn-quiet" id="q-forget" hidden>Start over</button></div>
@@ -1777,13 +1793,15 @@
             <label class="choice"><input type="radio" name="kind" value="carousel"><span>Carousel<small>2 to 10 pictures</small></span></label>
           </div></fieldset>
           <fieldset class="qf-files"><legend id="q-files-label">Video</legend>
-            <div class="qf-sheet"><label class="q-drop" id="q-drop"><input type="file" id="q-file"><i class="fn" id="q-mark" aria-hidden="true"></i><span id="q-drop-text">Choose a video</span><small>or drop it here</small></label>
+            <div class="qf-sheet"><label class="q-drop" id="q-drop"><input type="file" id="q-file"><span class="q-rose" aria-hidden="true"><i class="fn" id="q-mark"></i></span><span id="q-drop-text">Choose a video</span><small>or drop it here</small></label>
             <div class="q-previews" id="q-previews"></div></div>
             <p class="small muted" id="q-file-hint"></p>
           </fieldset>
         </div>
         <div class="qf-words">
-          <fieldset><legend><label for="q-caption">Caption</label></legend>
+          <div class="q-fills" aria-hidden="true"><div class="q-stub"><span id="qs-wd"></span><span class="eng" id="qs-day"></span><span id="qs-mo"></span><b id="qs-slot"></b></div>
+            <ul><li data-f="what">${TICK()}What it is</li><li data-f="file">${TICK()}File</li><li data-f="when">${TICK()}Day and slot</li><li data-f="words">${TICK()}Caption</li></ul></div>
+          <fieldset class="qf-cap"><legend><label for="q-caption">Caption</label></legend>
             <textarea id="q-caption" rows="7" placeholder="The words and hashtags that go under the post"></textarea>
             <p class="small muted"><span id="q-count" class="data">0</span>${q.captionFooter ? ` · this line is added at the end: <i>${esc(q.captionFooter)}</i>` : ""}</p>
           </fieldset>
@@ -2017,6 +2035,10 @@
       $("#q-check").innerHTML = (p.errors.length && (picked.length || $("#q-caption").value.trim()) ? `<div class="callout bad" style="margin-top:4px"><strong>Before it can be added</strong><ul>${p.errors.map((w) => `<li>${esc(w)}</li>`).join("")}</ul></div>` : "")
         + (p.warnings.length ? `<div class="callout warn" style="margin-top:8px"><strong>Heads up</strong><ul>${p.warnings.map((w) => `<li>${esc(w)}</li>`).join("")}</ul></div>` : "");
       $("#q-go").disabled = p.errors.length > 0;
+      // the ticket beside the form is printed as you fill it in: a tick means only that this part is there
+      const n = picked.length, d = day ? new Date(`${day}T06:30:00Z`) : null, words = $("#q-caption").value.trim(), there = { what: true, file: kind() === "carousel" ? n > 1 && n < 11 : n === 1, when: !!day && day >= today(q).day && !(q.items || []).some((x) => !x.used && x.not_before === day && x.slot === form.slot.value), words: !!words && words.length + footer <= 2200 };
+      Object.entries(there).forEach(([k, on]) => form.querySelector(`.q-fills [data-f="${k}"]`).classList.toggle("on", on));
+      $("#qs-wd").textContent = day ? weekday(day) : ""; $("#qs-day").textContent = $("#qs-day").dataset.t = d ? d.getUTCDate() : ""; $("#qs-mo").textContent = d ? d.toLocaleDateString("en-GB", { month: "long", timeZone: "UTC" }) : ""; $("#qs-slot").textContent = cap(form.slot.value);
       page.querySelectorAll("[data-pick]").forEach((b) => b.classList.toggle("is-picked", b.dataset.pick === `${day}|${form.slot.value}`));   // the calendar shows where it will go
       return p;
     }

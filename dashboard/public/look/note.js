@@ -206,7 +206,7 @@
   new MutationObserver(function (l) { l.forEach(function (m) { if (m.target.id === "followers" && m.oldValue && m.oldValue !== m.target.dataset.t) roll(m.target, true); }); }).observe(page, { subtree: true, attributes: true, attributeFilter: ["data-t"], attributeOldValue: true });
 
   // ================================================================ 5 presses, stamps and switches
-  var here = function () { return document.body.dataset.route === "overview"; };
+  var here = function () { return document.body.classList.contains("app"); };
   // a pressed plate leaves its ink for a moment
   document.addEventListener("click", function (e) {
     var b = here() && e.target instanceof Element && e.target.closest(".btn:not(:disabled)"); if (!b || still()) return;
@@ -249,7 +249,7 @@
   // ================================================================ 6 a picture opens into its page, and folds back to where it was
   var from = null, modal = $("#modal"), box = modal && $(".modal-box", modal);
   document.addEventListener("click", function (e) {
-    var b = here() && e.target instanceof Element && e.target.closest("[data-key], #draft-view, #note-open, .plate, #draft-posted, #mode button, #xpost button"); from = null; if (!b || modal.contains(b)) return;
+    var b = here() && e.target instanceof Element && e.target.closest("[data-key], #draft-view, #note-open, .plate, #draft-posted, #mode button, #xpost button, .post-card, .q-thumb, .q-chip, [data-edit], [data-opens]"); from = null; if (!b || modal.contains(b)) return;
     var pic = b.id === "draft-view" ? $(".tk-pic") : b.matches(".plate") ? $(".rose", b) : b.matches("#note-open") ? $(".rose") : $(".thumb", b) || b; if (pic) from = { el: pic, t: performance.now() }; var peel = $(".thumb", b); if (peel && b.matches(".post-card")) { peel.classList.add("peeled"); setTimeout(function () { peel.classList.remove("peeled"); }, 700); }
   }, true);
   if (box && "MutationObserver" in window) {
@@ -298,13 +298,17 @@
   // The dial in the middle is a lathe: turn it by hand, or give it a push. It has weight, and its foil takes the light as it turns.
   function dial(day) {
     var box = $("#rose", day), r = box && box._rose; if (!r || !r.turn || box._dial) return; box._dial = true;
+    coaster(box, function (by, v, a) { r.turn(by); box.style.setProperty("--spin", a.toFixed(3) + "rad"); box.style.setProperty("--glint", still() ? 0 : Math.min(1, 0.3 + Math.abs(v) / 8).toFixed(2)); }, function (on) { r.hold(on); if (!on) box.style.setProperty("--glint", 0); });
+  }
+  // Anything round can be turned by hand, or given a push. It has weight: it runs on and comes to rest by itself.
+  function coaster(box, turn, hold) {
     var v = 0, a = 0, raf = 0, last = 0, b = null, x = 0, y = 0, t0 = 0;
-    function show(by) { a += by; r.turn(by); box.style.setProperty("--spin", a.toFixed(3) + "rad"); box.style.setProperty("--glint", still() ? 0 : Math.min(1, 0.3 + Math.abs(v) / 8).toFixed(2)); }
-    function stop() { v = 0; r.hold(false); box.style.setProperty("--glint", 0); box.classList.remove("turning"); }
+    function show(by) { a += by; turn(by, v, a); }
+    function stop() { v = 0; hold(false); box.classList.remove("turning"); }
     function coast(t) { raf = 0; if (!box.isConnected) return; var dt = Math.min(0.04, (t - last) / 1000 || 0.016); last = t; v *= Math.exp(-0.95 * dt); v -= (v > 0 ? 1 : -1) * Math.min(Math.abs(v), 0.3 * dt); if (Math.abs(v) < 0.09) return stop(); show(v * dt); raf = requestAnimationFrame(coast); }
     pull(box, {
-      down: function () { if (raf) { cancelAnimationFrame(raf); raf = 0; v = 0; } },                       // a hand on the dial stops it
-      start: function (e) { b = box.getBoundingClientRect(); x = e.clientX; y = e.clientY; t0 = e.timeStamp; v = 0; r.hold(true); box.classList.add("turning"); },
+      down: function () { if (raf) { cancelAnimationFrame(raf); raf = 0; v = 0; } },                       // a hand on it stops it
+      start: function (e) { b = box.getBoundingClientRect(); x = e.clientX; y = e.clientY; t0 = e.timeStamp; v = 0; hold(true); box.classList.add("turning"); },
       move: function (e) {
         var dx = e.clientX - x, dy = e.clientY - y, px = x - b.left - b.width / 2, py = y - b.top - b.height / 2, R = b.width / 2, far = Math.hypot(px, py), by = far < R * 0.3 ? dx / (R * 0.7) : (px * dy - py * dx) / Math.pow(Math.max(far, R * 0.5), 2), dt = Math.max(4, e.timeStamp - t0) / 1000;
         x = e.clientX; y = e.clientY; t0 = e.timeStamp; v = clamp(v * 0.7 + by / dt * 0.3, -14, 14); show(by);
@@ -344,7 +348,7 @@
   // Press a big number and its wheels go round once more. Press the day's gold seal and it is struck again.
   document.addEventListener("click", function (e) {
     var t = here() && e.target instanceof Element && e.target; if (!t || t.closest(".modal")) return;
-    var n = t.closest(".today .eng[data-ink]"), s = t.closest(".gold-seal"); if (n && !t.closest("button, a, label")) roll(n, false);
+    var n = t.closest("#page .eng[data-ink]"), s = t.closest(".gold-seal"); if (n && !t.closest("button, a, label")) roll(n, false);
     if (s && !still()) { s.classList.remove("strike", "again"); void s.offsetWidth; s.classList.add("strike", "again"); }
   });
 
@@ -376,4 +380,6 @@
     settle(day); crop.draw(fresh); if (before && before.day !== day) tear(before.day, day); play(day); wentOut(day); goldSeal(day); switches(day);
   };
   window.rxtDay();
+  window.rxtHand = { pull: pull, coaster: coaster, roll: roll, tick: tick, stamp: stamp, buzz: buzz, tip: tip, along: along, SPRING: SPRING, SETTLE: SETTLE };   // for the other pages (look/pages.js)
+  if (window.rxtPage) window.rxtPage();
 })();

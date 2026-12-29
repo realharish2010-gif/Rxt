@@ -2,7 +2,8 @@
 // the page's own controls, so the desk works the same without it. People who ask for less motion get the finished print, still.
 //  1 small tools  2 clock, light and dark, header, tab bar  3 pictures as proofs  4 letters and buttons that lean to the mouse
 //  5 the day's rosette and its line  6 the last 14 days  7 the budget coin  8 the numbering machine (New post)  9 hands, coins  10 seals and tracks  11 coin stacks (Analytics)
-//  "Your note" and the rest of the Overview's drawing is in look/note.js, fetched the first time someone is at the desk.
+//  "Your note" and the rest of the Overview's drawing is in look/note.js, and the showpieces of the other pages are in
+//  look/pages.js. Both are fetched the first time someone is at the desk.
 (function () {
   "use strict";
   var page = document.getElementById("page");
@@ -29,7 +30,7 @@
   function labelMode() { var t = dark() ? "Switch to light mode" : "Switch to dark mode"; if (modeBtn) { modeBtn.setAttribute("aria-label", t); modeBtn.title = t; } if (modeRow) modeRow.textContent = t; var m = $('meta[name="theme-color"]'); if (m && inApp()) m.content = dark() ? "#0c1f17" : "#e2d7bc"; }
   var flood = null;
   function flip() {
-    if (still() || flood || document.body.dataset.route !== "overview") { if (flood) flood.done(); return turnMode(); }
+    if (still() || flood || !inApp()) { if (flood) flood.done(); return turnMode(); }
     var b = modeBtn && modeBtn.offsetWidth ? modeBtn.getBoundingClientRect() : { left: window.innerWidth, top: 0, width: 0, height: 0 }, x = b.left + b.width / 2, y = b.top + b.height / 2, w = window.innerWidth, h = window.innerHeight, far = Math.hypot(Math.max(x, w - x), Math.max(y, h - y));
     var i = make("i", "flood" + (dark() ? " to-light" : "")), turned = false, me = { done: function () { if (!turned) { turned = true; turnMode(); } if (flood === me) flood = null; i.remove(); } }; flood = me; i.style.cssText = "left:" + (x - far) + "px;top:" + (y - far) + "px;width:" + 2 * far + "px;height:" + 2 * far + "px"; document.body.appendChild(i);
     i.animate([{ transform: "scale(0.02)" }, { transform: "scale(1)" }], { duration: 260, easing: "cubic-bezier(0.45, 0, 0.55, 1)", fill: "both" });
@@ -401,6 +402,7 @@
     var win = $(".drum-win", box), faces = all(".face", win), radios = faces.map(function (f) { return $("input", f); }), n = faces.length, at = 0, v = 0, raf = 0, last = 0, held = null, moved = false, self = this;
     if (!n) return;
     box.classList.add("live");
+    var pawl = make("i", "drum-pawl"), stood = null; win.appendChild(pawl);
     var up = make("button", "drum-nudge up"), down = make("button", "drum-nudge down"); [up, down].forEach(function (b, i) { b.type = "button"; b.tabIndex = -1; b.addEventListener("click", function (e) { e.preventDefault(); go(picked() + (i ? 1 : -1)); }); win.appendChild(b); });
     function picked() { for (var i = 0; i < n; i++) if (radios[i].checked) return i; return 0; }
     function place() {
@@ -410,6 +412,7 @@
         f.style.opacity = on ? "" : "0"; f.style.pointerEvents = on ? "" : "none";
         if (on) { var p = Math.sin(a) * R, s = Math.max(0.05, Math.cos(a)); f.style.transform = flat ? "translateX(" + p.toFixed(1) + "px) scaleX(" + (0.5 + s / 2).toFixed(3) + ")" : "translateY(" + p.toFixed(1) + "px) scaleY(" + s.toFixed(3) + ")"; f.style.zIndex = Math.abs(i - at) < 0.5 ? 1 : 0; }
       });
+      box.style.setProperty("--at", at.toFixed(3)); var notch = Math.round(at); if (notch !== stood) { if (stood !== null && !still() && pawl.animate) pawl.animate([{ rotate: "0deg" }, { rotate: (notch > stood ? 24 : -24) + "deg", offset: 0.3 }, { rotate: "0deg" }], { duration: 110, easing: "ease-out" }); stood = notch; }
       up.disabled = Math.round(at) <= 0; down.disabled = Math.round(at) >= n - 1;
     }
     function step(now) {
@@ -441,6 +444,7 @@
   window.rxtNew = function () {
     var form = $("#new-form"); if (!form) return;
     all(".drum", form).forEach(function (b) { if (b._wheel) b._wheel.sync(false); else b._wheel = new Wheel(b); });
+    if (window.rxtPress) window.rxtPress();
   };
 
   // ================================================================ 9 coins
@@ -476,15 +480,18 @@
   // ================================================================ 10 a seal for every genre, a line for every track
   // The same name always gives the same rosette, so a genre is known by its seal wherever it shows.
   function seed(t) { var h = 2166136261; for (var i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 16777619); } return function () { h = Math.imul(h ^ (h >>> 15), 2246822507); h = Math.imul(h ^ (h >>> 13), 3266489909); return ((h ^= h >>> 16) >>> 0) / 4294967296; }; }
+  function sealOf(name) {
+    var n = seed("rxt" + name), a = Math.floor(n() * 4), b = (a + 1 + Math.floor(n() * 3)) % 4, lobes = 5 + Math.floor(n() * 8), hole = 0.16 + n() * 0.2;
+    return { a: a, b: b, outer: [lobes * (1 + Math.floor(n() * 3)), 16, 0.58 + n() * 0.12, 0.99, n() * 0.3, lobes, n() * 1.4, n() * 6], inner: [lobes, 14, hole, 0.62 + n() * 0.1, n() * 0.24, lobes, 0.3 + n(), n() * 6] };
+  }
   window.rxtSeals = function () {
     all("canvas.seal", inApp() ? document : page).forEach(function (cv) {
       var w = cv.clientWidth, name = cv.dataset.seal || "", key = name + w + dark(); if (!w || cv._key === key) return; cv._key = key;
-      var d = fit(cv, w, w), g = cv.getContext("2d"), ink = inks(cv), n = seed("rxt" + name), R = (cv.width / 2 - d) * 0.915, set = [ink.leaf, ink.gold, ink.red, ink.green], a = Math.floor(n() * 4), b = (a + 1 + Math.floor(n() * 3)) % 4;
+      var d = fit(cv, w, w), g = cv.getContext("2d"), ink = inks(cv), R = (cv.width / 2 - d) * 0.915, set = [ink.leaf, ink.gold, ink.red, ink.green];
       g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, cv.width, cv.height); g.translate(cv.width / 2, cv.height / 2);
       if (!name) { g.setLineDash([3 * d, 4 * d]); g.strokeStyle = ink.rule; g.lineWidth = d; [0.99, 0.6, 0.24].forEach(function (r) { g.beginPath(); g.arc(0, 0, R * r, 0, TAU); g.stroke(); }); g.setLineDash([]); return; }
-      var lobes = 5 + Math.floor(n() * 8), thin = Math.max(0.55 * d, Math.min(d * 0.95, w / 170 * d)), k = w < 80 ? 0.55 : 1, hole = 0.16 + n() * 0.2;
-      lathe(g, R, [lobes * (1 + Math.floor(n() * 3)), Math.round(16 * k), 0.58 + n() * 0.12, 0.99, n() * 0.3, lobes, n() * 1.4, n() * 6, ""], set[a], thin, 0.95);
-      lathe(g, R, [lobes, Math.round(14 * k), hole, 0.62 + n() * 0.1, n() * 0.24, lobes, 0.3 + n(), n() * 6, ""], set[b], thin, 0.95);
+      var q = sealOf(name), thin = Math.max(0.55 * d, Math.min(d * 0.95, w / 170 * d)), k = w < 80 ? 0.55 : 1;
+      q.outer[1] = Math.round(16 * k); q.inner[1] = Math.round(14 * k); lathe(g, R, q.outer, set[q.a], thin, 0.95); lathe(g, R, q.inner, set[q.b], thin, 0.95);
     });
   };
   // A track's line has one link for every bar it plays: a longer or faster track has more of them. What has been played is printed over in red and gold.
@@ -579,8 +586,8 @@
   var stackW = 0; window.addEventListener("resize", function () { if (stacks && stacks.box.isConnected && stacks.box.clientWidth !== stackW) { stackW = stacks.box.clientWidth; stacks.size(); } });
 
   // ================================================================ a page has been drawn: dress it
-  window.rxtDesk = { page: page, $: $, all: all, make: make, inks: inks, fit: fit, dpr: dpr, clamp: clamp, ease: ease, still: still, dark: dark, small: small, fine: fine, lathe: lathe, curves: curves, onMode: onMode };
-  var asked = false, opened = false;
+  window.rxtDesk = { page: page, $: $, all: all, make: make, inks: inks, fit: fit, dpr: dpr, clamp: clamp, ease: ease, still: still, dark: dark, small: small, fine: fine, lathe: lathe, curves: curves, onMode: onMode, seed: seed, sealOf: sealOf, cut: cut };
+  var asked = false, opened = false, been = {};
   // Your own seal, grown from your name, beside it in the header.
   function sign() {
     var who = $("#me .who"), name = who && $(".name", who);
@@ -588,11 +595,15 @@
   }
   function dress() {
     if (!inApp()) return;
-    if (!asked) { asked = true; var s = document.createElement("script"); s.src = "/look/note.js"; document.head.appendChild(s); }
+    if (!asked) { asked = true; ["note", "pages"].forEach(function (n) { var s = document.createElement("script"); s.async = false; s.src = "/look/" + n + ".js"; document.head.appendChild(s); }); }
+    if (page.classList.contains("enter") && page._shown !== page.firstElementChild) {
+      page._shown = page.firstElementChild; var route = document.body.dataset.route, seen = []; try { seen = (window.sessionStorage.getItem("rxt-been") || "").split(","); if (seen.indexOf(route) < 0) window.sessionStorage.setItem("rxt-been", seen.concat(route).join()); } catch (e) { /* private mode */ }
+      page.dataset.visit = seen.indexOf(route) < 0 && !been[route] ? "first" : "again"; been[route] = true;
+    }
     var day = $(".today", page);
     if (day && page.classList.contains("enter")) {                // the full entrance once in a visit; after that only a short one
-      var been = opened; try { been = been || !!window.sessionStorage.getItem("rxt-day"); window.sessionStorage.setItem("rxt-day", "1"); } catch (e) { /* private mode */ }
-      day.classList.add(been && !day._first ? "again" : "first"); if (!been) day._first = true; opened = true;
+      var old = opened; try { old = old || !!window.sessionStorage.getItem("rxt-day"); window.sessionStorage.setItem("rxt-day", "1"); } catch (e) { /* private mode */ }
+      day.classList.add(old && !day._first ? "again" : "first"); if (!old) day._first = true; opened = true;
     }
     sign();
     tick(); remember(); labelMode(); magnet(); proofs(page);
@@ -603,6 +614,7 @@
     var prints = all(".fn-day button.fn"); if (prints.length && $("#fort-look") && prints[prints.length - 1].dataset.pic !== undefined && !$("#fort-look")._f) look(prints[prints.length - 1]);
     here();
     if (window.rxtDay) window.rxtDay();
+    if (window.rxtPage) window.rxtPage();
   }
   window.rxtDress = dress;                                     // app.js calls it when the pictures have arrived
   document.addEventListener("rxt:page", dress);
