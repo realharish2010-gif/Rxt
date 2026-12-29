@@ -140,7 +140,7 @@
     var N = 24, crisp = $(".crisp", flatten), box = $(".crisp-in", crisp), cv = $("canvas", crisp), g = cv.getContext("2d"), label = $(".rx-label", flatten), stage = $(".flatten-stage", flatten);
     var kind = small.matches ? "ph" : "pc", dim = kind === "ph" ? [1000, 562] : [1600, 900], frames = [], ready = false, shown = -1, at = 0, p = 0, press = 0, pressing = false, last = 0, tf = "";
     cv.width = dim[0]; cv.height = dim[1];
-    tip("Press and hold to crumple it", crisp, true);
+    if (small.matches) tip("Press and hold the note to crumple it", $(".rx-label-sign", label), true); else tip("Press and hold the note to crumple it", $(".rx-label-head span:nth-child(2)", label));
     near(flatten, function () {
       var queue = [], had = {}, going = 0, got = 0, again = {}; [8, 4, 2, 1].forEach(function (s) { for (var i = 0; i < N; i += s) if (!had[i]) { had[i] = 1; queue.push(i); } }); queue.splice(1, 0, N - 1);
       if (kind === "ph") queue = queue.filter(function (i) { return i % 2 === 0 || i === N - 1; });      // phones: every other picture is enough

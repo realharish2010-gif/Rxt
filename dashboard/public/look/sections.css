@@ -125,7 +125,7 @@ body.landing .weights > div { position: relative; padding: 0 !important; border:
 
 /* what your hand can do here, in small print */
 .tip { font: 500 var(--size-data)/1.5 var(--face-data); } .tip::before { content: ""; display: inline-block; width: 9px; height: 9px; margin-right: 9px; border-radius: 50%; background: var(--mark, var(--plate-red)); }
-.chapter--formula .tip { margin-top: 18px; } .crisp .tip { position: absolute; right: var(--edge); bottom: -4px; opacity: 0; transition: opacity 0.1s linear; } .is-flat .crisp .tip { opacity: 1; transition-delay: 0.6s; }
+.chapter--formula .tip { margin-top: 18px; } .rx-label-head .tip { margin-left: auto; } .rx-label-head .tip + .rx-label-no { margin-left: 34px; } .rx-label-sign .tip { margin-top: 6px; font-size: 12.5px; }
 
 /* ---------------------------------------------------------------- 02 the routine: one post, four passes of the press */
 body.landing .chapter.chapter--routine { display: block; padding: clamp(84px, 13vh, 150px) 0 clamp(60px, 9vh, 110px); background: var(--plate-green); color: var(--light); --mark: var(--thread); }
