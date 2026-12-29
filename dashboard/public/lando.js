@@ -53,7 +53,7 @@
     });
   }
   if (hasIO && !still()) {
-    var heads = document.querySelectorAll("main.hero h2:not([data-words])");
+    var heads = document.querySelectorAll("main.hero h2:not([data-words], [data-cut])");
     var headIO = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
         if (e.isIntersecting) { e.target.classList.add("wbars-in"); headIO.unobserve(e.target); }

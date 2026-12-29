@@ -7,18 +7,23 @@
   const A = window.rxtApp;
   if (!A) return;
   const { pages, $, esc, cached, num, num1, cap, fmtDate, ago, setOffset } = A;
+  const engraved = A.engraved || ((x) => `<span class="eng" data-ink data-t="${esc(x)}">${esc(x)}</span>`);
 
   const pct = (v) => (v === null || v === undefined || Number.isNaN(v) ? "–" : `${Math.round(v * 100)}%`);
   const xx = (v) => (v === null || v === undefined ? "–" : `${(Math.round(v * 100) / 100).toFixed(2)}×`);
   const median = (a) => { const v = a.filter((x) => x !== null && x !== undefined && !Number.isNaN(x)).sort((p, q) => p - q); if (!v.length) return null; const m = v.length >> 1; return v.length % 2 ? v[m] : (v[m - 1] + v[m]) / 2; };
   const safeLink = (u) => (u && /^https:\/\//.test(u) ? u : null);
   const CONF = { high: "good", medium: "info", low: "warn" };
-  const confBadge = (c) => `<span class="badge ${CONF[c] || "warn"}" data-tip="${esc(c === "high" ? "15+ posts, range clear of typical" : c === "medium" ? "5+ posts pointing the same way" : "Few posts: could easily be chance")}">${esc(c || "low")} confidence</span>`;
+  const confBadge = (c) => `<span class="badge ${CONF[c] || "warn"}" data-tip="${esc(c === "high" ? "15+ posts, range clear of typical" : c === "medium" ? "5+ posts pointing the same way" : "Few posts: could easily be chance")}">${esc(cap(c || "low"))} confidence</span>`;
   const kindBadge = (k) => `<span class="src src-${k}" data-tip="${esc({ measured: "Instagram reported this number", estimated: "Worked out by the bot from measured numbers", unavailable: "Instagram does not offer this", predicted: "AI judgement, not observed", observed: "Seen in real Instagram data", watched: "The bot watched this video", cover: "Only its cover and caption could be read", reported: "Stated by a published source" }[k] || k)}">${esc(k)}</span>`;
   const LEVER = { hook_type: "Hook type", structure: "Structure", cta_type: "Call to action", topic_cluster: "Topic", length_band: "Reel length",
     hook_has_number: "Number in the hook", hook_is_question: "Question hook", hook_says_you: "Hook says “you”", hook_length: "Hook length",
     objective: "Objective", style: "Visual style", slot: "Time slot", genre: "Genre", angle: "Content type", template: "Carousel template", trend_format: "Instagram format used", viral: "Viral hook", viral_element: "Kind of viral hook", viral_trend: "Viral trend" };
   const GOAL = { views: "Views vs typical", shares: "Shares per 1,000 reached", saves: "Saves per 1,000 reached", watch: "Watch-through (estimated)", hold: "Kept past 3 s", rewatch: "Views per viewer (rewatches)" };
+
+  // a strip of figures: what it is, the number, one line under it
+  const facts = (list) => `<dl class="facts" style="--n:${list.length}">${list.map(([l, x, sub]) => `<div><dt>${l}</dt><dd>${x}</dd><dd class="sub">${sub}</dd></div>`).join("")}</dl>`;
+  const words = (o) => Object.entries(o || {}).map(([k, x]) => `${esc(cap(k.replace(/_/g, " ")))}: ${esc(typeof x === "object" ? JSON.stringify(x) : x)}`).join(" · ");
 
   function freshLine(fr, key, label) {
     const s = (fr.sources || {})[key];
@@ -35,16 +40,15 @@
     if (!rows.length) return '<p class="muted small">No posts with this information yet.</p>';
     const L = Math.log(lo), H = Math.log(hi);
     const pos = (v) => `${Math.max(0, Math.min(100, ((Math.log(Math.max(lo, Math.min(hi, v))) - L) / (H - L)) * 100))}%`;
-    return `<div class="rng-head"><span></span><div class="rng-axis"><span style="left:${pos(0.5)}">0.5×</span><span style="left:${pos(1)}">typical</span><span style="left:${pos(2)}">2×</span></div><span></span></div>
+    return `<div class="rng" style="--one:${pos(1)}"><div class="rng-head"><span></span><div class="rng-axis"><span style="left:${pos(0.5)}">0.5×</span><span style="left:${pos(1)}">typical</span><span style="left:${pos(2)}">2×</span></div><span></span></div>
       <div class="rng-list">${rows.map((r) => {
         const tip = `<b>${esc(cap(label(r)))}</b><br>${xx(r.estimate)} typical after shrinking (raw ${xx(r.raw)})<br>80% range ${xx(r.range80[0])} to ${xx(r.range80[1])}<br>${r.n} post${r.n > 1 ? "s" : ""} · ${esc(r.confidence)} confidence`;
         const dir = r.confidence !== "low" ? (r.estimate >= 1 ? "up" : "down") : "flat";
         return `<div class="rng-row" data-tip="${esc(tip)}"><span class="lbl">${esc(cap(label(r)))}</span>
-          <div class="rng-track"><span class="rng-one" style="left:${pos(1)}"></span>
-            <span class="rng-bar ${dir}" style="left:${pos(r.range80[0])};width:calc(${pos(r.range80[1])} - ${pos(r.range80[0])})"></span>
+          <div class="rng-track"><span class="rng-bar ${dir}" style="--gap:${(2.2 + 4.4 / Math.max(0.6, r.estimate * r.estimate)).toFixed(1)}px;left:${pos(r.range80[0])};width:calc(${pos(r.range80[1])} - ${pos(r.range80[0])})"></span>
             <span class="rng-dot ${dir}" style="left:${pos(r.estimate)}"></span></div>
-          <span class="val">${xx(r.estimate)} <span class="n">· ${r.n}</span> ${confBadge(r.confidence)}</span></div>`;
-      }).join("")}</div>`;
+          <span class="val"><b>${xx(r.estimate)}</b><span class="n">${r.n} post${r.n > 1 ? "s" : ""}</span>${confBadge(r.confidence)}</span></div>`;
+      }).join("")}</div></div>`;
   }
 
   // ------------------------------------------------------------------ Analytics intelligence
@@ -55,25 +59,25 @@
     const pct = ["hook_hold", "watch_through"];
     const show = (m, n) => (n == null ? "–" : pct.includes(m) ? `${Math.round(n * 100)}%` : num(Math.round(n * 10) / 10));
     const f = x.follows || {}, per = (g) => (g && g.per_1k_reach != null ? num(g.per_1k_reach) : "–");
-    return `<div class="card" id="ai-viral"><div class="card-head"><h2>Viral Trend genre</h2><span class="muted small">${num(x.reels)} made · middle value of each group</span></div>
-      <p>${esc(x.verdict)}</p>
-      <table style="min-width:0;width:100%"><thead><tr><th></th><th>Viral Trend</th><th>Others</th></tr></thead><tbody>
+    return `<section class="an-pair" id="ai-viral"><h2>Viral Trend genre</h2><p class="data">${num(x.reels)} made · middle value of each group</p>
+      <p class="an-verdict">${esc(x.verdict)}</p>
+      <table><thead><tr><th></th><th>Viral Trend</th><th>Others</th></tr></thead><tbody>
         ${x.metrics.map((r) => `<tr><td>${esc(r.label)}</td><td><b>${show(r.metric, r.viral)}</b></td><td>${show(r.metric, r.others)}</td></tr>`).join("")}
         <tr><td>New followers per 1,000 (estimated)</td><td><b>${per(f.viral)}</b></td><td>${per(f.others)}</td></tr></tbody></table>
-      ${(x.made || []).length ? `<details style="margin-top:12px"><summary>Trends we joined (${x.made.length})</summary><ul class="small" style="padding-left:18px">${x.made.map((m) => `<li>${/^https:\/\//.test(m.permalink || "") ? `<a href="${esc(m.permalink)}" target="_blank" rel="noopener">${esc(m.hook || m.trend || "Reel")}</a>` : esc(m.hook || m.trend || "Reel")} · ${esc(cap(String(m.trend || "").replace(/-/g, " ")))} · ${num(m.views)} views</li>`).join("")}</ul></details>` : ""}
-      <p class="muted small" style="margin:12px 0 0">Instagram gives no follower count per Reel, so that line compares days with a Viral Trend Reel to days without one. The genre gets no extra turns: like every genre, it earns them with views.</p></div>`;
+      ${(x.made || []).length ? `<details><summary>Trends we joined (${x.made.length})</summary><ul>${x.made.map((m) => `<li>${/^https:\/\//.test(m.permalink || "") ? `<a href="${esc(m.permalink)}" target="_blank" rel="noopener">${esc(m.hook || m.trend || "Reel")}</a>` : esc(m.hook || m.trend || "Reel")} · ${esc(cap(String(m.trend || "").replace(/-/g, " ")))} · ${num(m.views)} views</li>`).join("")}</ul></details>` : ""}
+      <p class="pl-fine">Instagram gives no follower count per Reel, so that line compares days with a Viral Trend Reel to days without one. The genre gets no extra turns: like every genre, it earns them with views.</p></section>`;
   }
 
   // Reels that open on a trend next to Reels that open on our own hook (intel/openings.py).
   function openingsCard(x) {
     if (!x || !x.metrics) return "";
     const show = (m, n) => (n == null ? "–" : m === "hook_hold" ? pct(n) : num(Math.round(n)));
-    return `<div class="card" id="ai-openings"><div class="card-head"><h2>Trend or our own hook</h2><span class="muted small">middle value of each group</span></div>
-      <p>${esc(x.verdict)}</p>
-      <table style="min-width:0;width:100%"><thead><tr><th></th><th>Opens on a trend</th><th>Our own hook</th></tr></thead><tbody>
+    return `<section class="an-pair" id="ai-openings"><h2>Trend or our own hook</h2><p class="data">Middle value of each group</p>
+      <p class="an-verdict">${esc(x.verdict)}</p>
+      <table><thead><tr><th></th><th>Opens on a trend</th><th>Our own hook</th></tr></thead><tbody>
         <tr><td>Reels made</td><td>${num(x.made.trend)}</td><td>${num(x.made.original)}</td></tr>
         ${x.metrics.map((r) => `<tr><td>${esc(r.label)}</td><td>${show(r.metric, r.trend)}</td><td>${show(r.metric, r.original)}</td></tr>`).join("")}</tbody></table>
-      <p class="muted small" style="margin:12px 0 0">Counted from 28 December 2026. Viral Trend, Who wins and Rich for a night have a fixed opening, so they are not part of this.</p></div>`;
+      <p class="pl-fine">Counted from 28 December 2026. Viral Trend, Who wins and Rich for a night have a fixed opening, so they are not part of this.</p></section>`;
   }
 
   pages.analytics = async function (v) {
@@ -83,24 +87,23 @@
     const all = a.posts || [];
     const kept = pages.analytics.ui || {};   // your filters stay put while you look at other pages
     const ui = pages.analytics.ui = { kind: "reel", days: "all", genre: "", topic: "", dim: "genre", sort: "posted_at", down: true, ...kept, open: null };
-    v.show(`
-      <div class="page-head"><div><h1>Analytics <em>intelligence</em></h1>
-        <p class="muted">Every post against this account's own typical post, what goes with better results, and a growth check. ${esc(freshLine(d.freshness, "instagram", "Instagram read"))}.</p></div>
-        <a class="btn btn-ghost btn-sm" href="#/reports?doc=intel-analysis">Full report</a></div>
+    v.show(`<div class="res analytics">
+      <section class="pl-head"><h1 id="ai-head"><span>Analytics intelligence</span></h1>
+        <div class="pl-more"><p>Every post against this account's own typical post, what goes with better results, and a growth check. The number is the median of each post's latest reading ${kindBadge("measured")}. ${esc(freshLine(d.freshness, "instagram", "Instagram read"))}.</p>
+        <a class="btn btn-ghost" href="#/reports?doc=intel-analysis">Full report</a></div></section>
       ${freshWarn(d.freshness, ["instagram", "tagging"])}
-      <div class="filters">
-        <div class="seg" id="ai-kind"><button data-v="reel">Reels</button><button data-v="feed">Carousels</button></div>
+      <div class="filters po-find">
+        <div class="seg" id="ai-kind" role="group" aria-label="Kind of post"><button data-v="reel">Reels</button><button data-v="feed">Carousels</button></div>
         <select id="ai-days" aria-label="Date range"><option value="all">All time</option><option value="90">Last 90 days</option><option value="30">Last 30 days</option><option value="14">Last 14 days</option></select>
         <select id="ai-genre" aria-label="Genre"></select>
         <select id="ai-topic" aria-label="Topic"></select>
       </div>
       <div id="ai-body"></div>
-      ${openingsCard(d.openings)}
-      ${viralCard(d.viral)}
-      <div class="card" id="ai-fb"><div class="card-head"><h2>Facebook Reels</h2><span class="muted small">live from the Facebook Page · to look at only, the bot does not learn from these</span></div><p class="muted small">Loading…</p></div>`);
+      ${d.openings || d.viral ? `<div class="an-pairs">${openingsCard(d.openings)}${viralCard(d.viral)}</div>` : ""}
+      <section class="pl-sheet" id="ai-fb"><div class="card-head"><h2>Facebook Reels</h2><p class="muted">Live from the Facebook Page. To look at only, the bot does not learn from these.</p></div><p class="muted">Loading…</p></section></div>`);
     facebookCard();
     if (!all.length) {
-      $("#ai-body").innerHTML = '<div class="card empty"><h2>No numbers yet</h2><p>The intelligence job reads Instagram every 4 hours. The first results show up after its first run.</p></div>';
+      $("#ai-body").innerHTML = '<div class="empty"><h2>No numbers yet</h2><p>The intelligence job reads Instagram every 4 hours. The first results show up after its first run.</p></div>';
       return;
     }
     const genres = [...new Set(all.map((p) => p.genre).filter(Boolean))].sort();
@@ -116,7 +119,7 @@
     };
 
     const draw = () => {
-      document.querySelectorAll("#ai-kind button").forEach((b) => b.classList.toggle("on", b.dataset.v === ui.kind));
+      document.querySelectorAll("#ai-kind button").forEach((b) => { b.classList.toggle("on", b.dataset.v === ui.kind); b.setAttribute("aria-pressed", String(b.dataset.v === ui.kind)); });
       $("#ai-genre").hidden = ui.kind !== "reel" || !genres.length;
       const rows = filtered();
       const metric = ui.kind === "reel" ? "views" : "reach";
@@ -126,33 +129,33 @@
       const lastDay = acct[acct.length - 1];
       const nonF = lastDay && lastDay.reach ? (lastDay.reach_non_follower ?? null) : null;
       const findings = a.findings || [];
+      const what = ui.kind === "reel" ? "Reel" : "carousel";
+      $("#ai-head").innerHTML = rows.length ? `${engraved(num(median(vals)))} <span>${metric === "views" ? "views" : "people reached"} is our middle ${what}</span>` : `<span>No ${what}s here</span>`; window.rxtTitle?.();
       $("#ai-body").innerHTML = `
-        <div class="tiles">
-          <div class="tile"><div class="label">Posts</div><div class="value">${rows.length}</div><div class="sub">${rows.filter((p) => p.record === "full").length} with full script on record</div></div>
-          <div class="tile"><div class="label">Median ${metric}</div><div class="value">${num(median(vals))}</div><div class="sub">latest reading per post ${kindBadge("measured")}</div></div>
-          <div class="tile"><div class="label">Median vs typical</div><div class="value">${xx(median(scores))}</div><div class="sub">${scores.length} posts with 5+ earlier ones to compare</div></div>
-          <div class="tile"><div class="label">Engagement rate</div><div class="value">${pct(median(rows.map((p) => p.derived.engagement_rate)))}</div><div class="sub">median, interactions ÷ reach ${kindBadge("estimated")}</div></div>
-          ${ui.kind === "reel" ? `<div class="tile"><div class="label">Kept past 3 s</div><div class="value">${pct(median(rows.map((p) => p.derived.hook_hold)))}</div><div class="sub">median, 1 − skip rate ${kindBadge("measured")}</div></div>` : ""}
-          ${ui.kind === "reel" ? `<div class="tile"><div class="label">Watch-through</div><div class="value">${pct(median(rows.map((p) => p.derived.watch_through)))}</div><div class="sub">median avg watch ÷ length ${kindBadge("estimated")}</div></div>` : ""}
-          <div class="tile"><div class="label">Followers</div><div class="value">${lastDay ? num(lastDay.followers) : "–"}</div><div class="sub">${lastDay ? `${esc(lastDay.day)}${nonF !== null ? ` · ${pct(nonF / lastDay.reach)} of reach from non-followers` : ""}` : "daily account reading starts with the first run"}</div></div>
-        </div>
-        <div class="card"><div class="card-head"><h2>Growth analyst</h2><span class="muted small">checks run on every analysis; findings are correlations</span></div>
+        <section class="pl-sheet an-chart"><div class="card-head"><h2>Each ${ui.kind === "reel" ? "Reel" : "post"} against our typical</h2><div class="seg" id="ai-view" role="group" aria-label="Chart style" hidden><button type="button" data-v="3d">Coin stacks</button><button type="button" data-v="flat">Flat</button></div></div>
+          <div id="ai-dots"></div>
+          <p class="pl-fine">Each one is compared with the median of our previous 20 at the same age. Press one for its details.</p></section>
+        ${facts([["Posts", rows.length, `${rows.filter((p) => p.record === "full").length} with full script on record`],
+          ["Median vs typical", xx(median(scores)), `${scores.length} posts with 5+ earlier ones to compare`],
+          ["Engagement rate", pct(median(rows.map((p) => p.derived.engagement_rate))), `median, interactions ÷ reach ${kindBadge("estimated")}`],
+          ...(ui.kind === "reel" ? [["Kept past 3 s", pct(median(rows.map((p) => p.derived.hook_hold))), `median, 1 − skip rate ${kindBadge("measured")}`],
+          ["Watch-through", pct(median(rows.map((p) => p.derived.watch_through))), `median avg watch ÷ length ${kindBadge("estimated")}`]] : []),
+          ["Followers", lastDay ? num(lastDay.followers) : "–", lastDay ? `${esc(lastDay.day)}${nonF !== null ? ` · ${pct(nonF / lastDay.reach)} of reach from non-followers` : ""}` : "daily account reading starts with the first run"]])}
+        <section class="an-grow"><div><h2>Growth analyst</h2>
           ${findings.length ? findings.map((f) => `<div class="callout ${f.severity === "warning" ? "warn" : "info"} finding"><strong>${esc(f.title)}</strong>
             <dl><dt>What is happening</dt><dd>${esc(f.what)}</dd><dt>Likely why</dt><dd>${esc(f.why)}</dd><dt>Try</dt><dd>${esc(f.action)}</dd><dt>How we will know</dt><dd>${esc(f.measure)} · check on ${esc(f.check_on)}</dd>
-            <dt>Evidence</dt><dd class="small">${esc(JSON.stringify(f.evidence))}</dd></dl></div>`).join("") : '<p class="muted">No problems flagged right now.</p>'}
-          <div class="table-wrap" style="margin-top:12px"><table><thead><tr><th>Check</th><th>Status</th><th>Note</th></tr></thead><tbody>
-            ${(a.checks || []).map((c) => `<tr><td>${esc(c.name)}</td><td><span class="badge ${{ ok: "good", flagged: "warn", unavailable: "info" }[c.status] || "info"}">${esc(c.status)}</span></td><td class="small">${esc(c.note)}</td></tr>`).join("")}</tbody></table></div></div>
-        <div class="card"><div class="card-head"><h2>Each ${ui.kind === "reel" ? "Reel" : "post"} vs our typical</h2><span class="muted small">dot = one post, compared with the median of our previous 20 at the same age; click for details</span></div>
-          <div id="ai-dots"></div></div>
-        <div class="card"><div class="card-head"><h2>What goes with better results</h2>
+            <dt>Evidence</dt><dd class="data">${words(f.evidence)}</dd></dl></div>`).join("") : '<p class="muted">No problems flagged right now.</p>'}</div>
+          <div><h3>Checks run on every analysis</h3><p class="muted">Findings are correlations.</p><ul class="an-checks">
+            ${(a.checks || []).map((c) => `<li><span class="badge ${{ ok: "good", flagged: "warn", unavailable: "info" }[c.status] || "info"}">${esc(cap(c.status))}</span><div><b>${esc(c.name)}</b><span>${esc(c.note)}</span></div></li>`).join("")}</ul></div></section>
+        <section class="pl-sheet an-groups"><div class="card-head"><h2>What goes with better results</h2>
           <select id="ai-dim" aria-label="Group by">${Object.keys((a.groups || {})[ui.kind] || {}).map((k) => `<option value="${k}">${esc(LEVER[k] || k)}</option>`).join("")}</select></div>
           <div id="ai-groups"></div>
-          <p class="muted small" style="margin:12px 0 0">All-time estimates: the date, genre and topic filters don't change this section. Bot-made posts only, each against our other posts. Estimates are pulled toward typical until enough posts back them, so one viral post cannot top a list on its own. Correlation, not proof: a deliberate test is what settles it.</p></div>
-        <div class="card"><div class="card-head"><h2>Leaders</h2></div><div class="leaders" id="ai-leaders"></div></div>
-        <div class="card" id="ai-drill" hidden></div>
-        <div class="card"><div class="card-head"><h2>Every post</h2><button class="btn btn-ghost btn-sm" id="ai-csv">Download as CSV</button></div><div class="table-wrap" id="ai-table"></div></div>
-        <div class="card"><div class="card-head"><h2>What Instagram gives us</h2></div><div class="avail">
-          ${["measured", "estimated", "unavailable"].map((k) => `<div><h3>${kindBadge(k)}</h3><ul>${((a.availability || {})[k] || []).map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>`).join("")}</div></div>`;
+          <p class="pl-fine">All-time estimates: the date, genre and topic filters don't change this section. Bot-made posts only, each against our other posts. Estimates are pulled toward typical until enough posts back them, so one viral post cannot top a list on its own. Correlation, not proof: a deliberate test is what settles it.</p></section>
+        <section class="an-lead"><h2>Leaders</h2><div class="leaders" id="ai-leaders"></div></section>
+        <section class="an-drill" id="ai-drill" hidden></section>
+        <section class="an-every"><div class="card-head"><h2>Every post</h2><button class="btn btn-ghost" id="ai-csv">Download as CSV</button></div><div class="table-wrap" id="ai-table"></div></section>
+        <section class="an-avail"><h2>What Instagram gives us</h2><div class="avail">
+          ${["measured", "estimated", "unavailable"].map((k) => `<div><h3>${kindBadge(k)}</h3><ul>${((a.availability || {})[k] || []).map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>`).join("")}</div></section>`;
       drawDots(rows);
       const dims = Object.keys((a.groups || {})[ui.kind] || {});
       if (!dims.includes(ui.dim)) ui.dim = dims[0];
@@ -209,6 +212,7 @@
           return `<circle class="pt ${p.score >= 1 ? "up" : "down"}" cx="${X(Date.parse(p.posted_at))}" cy="${Y(p.score)}" r="${W < 600 ? 4.5 : 5.5}" data-id="${esc(p.media_id)}" data-tip="${esc(t)}"></circle>`; }).join("")}
         <text class="axis-text" x="${L}" y="${H - 6}">${esc(fmtDate(pts[0].posted_at, false))}</text><text class="axis-text" x="${W - R}" y="${H - 6}" text-anchor="end">${esc(fmtDate(pts[pts.length - 1].posted_at, false))}</text></svg>`;
       box.querySelectorAll("circle.pt").forEach((c) => { c.onclick = () => drill(c.dataset.id); });
+      window.rxtStacks?.(box, pts.map((p) => ({ id: p.media_id, score: p.score, day: fmtDate(p.posted_at, false) })), drill);   // the same posts as stacks of coins (look/desk.js)
     };
 
     const drawGroups = () => {  // whole-history estimates, shown as they are (never cut down by the filters)
@@ -223,7 +227,7 @@
         most_shared: top("shares_per_1k_reach"), most_saved: top("saves_per_1k_reach"), best_watch_through: top("watch_through"), best_hook_hold: top("hook_hold") };
       const list = (key, title, fmt) => {
         const items = L[key] || [];
-        return `<div><h3>${esc(title)}</h3>${items.length ? `<ol>${items.map((p) => `<li><a href="#" data-id="${esc(p.media_id)}">${esc((p.hook || p.topic || "").slice(0, 60))}</a> <span class="muted small">${fmt(p)}</span></li>`).join("")}</ol>` : '<p class="muted small">Not enough data</p>'}</div>`;
+        return `<div><h3>${esc(title)}</h3>${items.length ? `<ol>${items.map((p) => `<li><span class="data">${fmt(p)}</span><a href="#" data-id="${esc(p.media_id)}">${esc((p.hook || p.topic || "").slice(0, 60))}</a></li>`).join("")}</ol>` : '<p class="muted">Not enough data</p>'}</div>`;
       };
       $("#ai-leaders").innerHTML = list("best", "Best vs typical", (p) => xx(p.score)) + list("worst", "Weakest vs typical", (p) => xx(p.score))
         + list("most_shared", "Most shared", (p) => `${num1(p.derived.shares_per_1k_reach)} / 1k reached`) + list("most_saved", "Most saved", (p) => `${num1(p.derived.saves_per_1k_reach)} / 1k reached`)
@@ -250,12 +254,12 @@
       const link = safeLink(p.permalink || c.permalink);
       const box = $("#ai-drill");
       box.hidden = false;
-      box.innerHTML = `<div class="card-head"><h2>${esc((p.hook || p.topic || "Post").slice(0, 90))}</h2><div class="row"><button class="btn btn-ghost btn-sm" id="ai-see">See the post</button>${link ? `<a class="btn btn-ghost btn-sm" href="${esc(link)}" target="_blank" rel="noopener noreferrer">Open on Instagram</a>` : ""}<button class="btn btn-ghost btn-sm" id="ai-close">Close</button></div></div>
-        <p class="muted small">${esc(fmtDate(p.posted_at))} · ${esc(p.format)}${p.genre ? " · " + esc(p.genre) : ""}${p.style ? " · " + esc(p.style) : ""}${p.duration_s ? ` · ${num1(p.duration_s)} s` : ""}${p.slot ? " · " + esc(p.slot) : ""} · record ${esc(p.record)}</p>
+      box.innerHTML = `<div class="card-head"><h2>${esc((p.hook || p.topic || "Post").slice(0, 90))}</h2><div class="row"><button class="btn-quiet" id="ai-see">See the post</button>${link ? `<a class="btn-quiet" href="${esc(link)}" target="_blank" rel="noopener noreferrer">Open on Instagram</a>` : ""}<button class="btn-quiet" id="ai-close">Close</button></div></div>
+        <p class="data">${esc(fmtDate(p.posted_at))} · ${esc(p.format)}${p.genre ? " · " + esc(p.genre) : ""}${p.style ? " · " + esc(p.style) : ""}${p.duration_s ? ` · ${num1(p.duration_s)} s` : ""}${p.slot ? " · " + esc(p.slot) : ""} · record ${esc(p.record)}</p>
         <div class="table-wrap"><table><thead><tr><th>Metric</th>${cps.map((x) => `<th class="num">${x}${s[x] && s[x].age_h ? `<div class="muted small">${num1(s[x].age_h)} h</div>` : ""}</th>`).join("")}</tr></thead>
-          <tbody>${metrics.map((m) => `<tr><td>${esc(m.replace(/_/g, " "))}</td>${cps.map((cp) => cell(cp, m)).join("")}</tr>`).join("")}</tbody></table></div>
+          <tbody>${metrics.map((m) => `<tr><td>${esc(cap(m.replace(/^ig_/, "").replace(/_/g, " ")))}</td>${cps.map((cp) => cell(cp, m)).join("")}</tr>`).join("")}</tbody></table></div>
         <div class="drill-grid">
-          <div><h3>Worked out ${kindBadge("estimated")}</h3><ul>${Object.entries(p.derived).map(([k, v]) => `<li>${esc(k.replace(/_/g, " "))}: <b>${/rate|through/.test(k) ? pct(v) : num1(v)}</b></li>`).join("") || "<li class='muted'>nothing yet</li>"}</ul>
+          <div><h3>Worked out ${kindBadge("estimated")}</h3><ul>${Object.entries(p.derived).map(([k, v]) => `<li>${esc(cap(k.replace(/_/g, " ")))}: <b>${/rate|through|hold/.test(k) ? pct(v) : num1(v)}</b></li>`).join("") || "<li class='muted'>nothing yet</li>"}</ul>
             ${p.lift && Object.keys(p.lift).length ? `<h3>Vs typical</h3><ul>${Object.entries(p.lift).map(([cp, l]) => `<li>${esc(cp)}: <b>${xx(l.x)}</b> <span class="muted small">(typical ${num(l.baseline)}, ${l.n} earlier posts)</span></li>`).join("")}</ul>` : ""}
             <h3>Tags</h3><p class="small">${["hook_type", "structure", "cta_type", "topic_cluster", "objective"].map((k) => p[k] ? `<span class="chip">${esc(LEVER[k] || k)}: ${esc(p[k])}</span>` : "").join(" ") || '<span class="muted">not tagged yet</span>'} ${c.tags_by ? kindBadge("predicted") : ""}</p></div>
           <div>${c.cta ? `<h3>Call to action</h3><p>${esc(c.cta)}</p>` : ""}
@@ -290,25 +294,20 @@
     try { d = await cached("/api/facebook", 300); } catch (e) { if (box()) box().querySelector("p").textContent = e.message; return; }
     if (!box()) return;
     const head = box().querySelector(".card-head").outerHTML;
-    if (!d.enabled) { box().innerHTML = head + '<p class="muted small">Needs the Page token in the dashboard settings.</p>'; return; }
+    if (!d.enabled) { box().innerHTML = head + '<p class="muted">Needs the Page token in the dashboard settings.</p>'; return; }
     const rows = d.reels || [];
-    if (!rows.length) { box().innerHTML = head + '<p class="muted small">No Reels on the Facebook Page yet. They show here once the bot cross-posts one.</p>'; return; }
+    if (!rows.length) { box().innerHTML = head + '<p class="muted">No Reels on the Facebook Page yet. They show here once the bot cross-posts one.</p>'; return; }
     const sum = (k) => rows.reduce((a, r) => a + (r.metrics[k] || 0), 0);
     const failed = rows.filter((r) => r.error).length;
     box().innerHTML = head + `
-      <div class="tiles">
-        <div class="tile"><div class="label">Reels</div><div class="value">${rows.length}</div><div class="sub">most recent 25</div></div>
-        <div class="tile"><div class="label">Plays</div><div class="value">${num(sum("plays"))}</div><div class="sub">total</div></div>
-        <div class="tile"><div class="label">Reached</div><div class="value">${num(sum("reach"))}</div><div class="sub">total</div></div>
-        <div class="tile"><div class="label">Reactions</div><div class="value">${num(sum("reactions"))}</div><div class="sub">${num(sum("comments"))} comments · ${num(sum("shares"))} shares</div></div>
-      </div>
-      ${failed ? `<div class="callout warn small">Facebook didn't give numbers for ${failed} Reel${failed > 1 ? "s" : ""}: ${esc((d.errors || [])[0] || "")}. The Page token may need the <code>read_insights</code> permission.</div>` : ""}
+      ${facts([["Reels", rows.length, "most recent 25"], ["Plays", num(sum("plays")), "total"], ["Reached", num(sum("reach")), "total"], ["Reactions", num(sum("reactions")), `${num(sum("comments"))} comments · ${num(sum("shares"))} shares`]])}
+      ${failed ? `<div class="callout warn">Facebook didn't give numbers for ${failed} Reel${failed > 1 ? "s" : ""}: ${esc((d.errors || [])[0] || "")}. The Page token may need the <code>read_insights</code> permission.</div>` : ""}
       <div class="table-wrap"><table><thead><tr><th>Posted</th><th>Reel</th><th class="num">Plays</th><th class="num">Reached</th><th class="num">Avg watch</th><th class="num">Reactions</th><th class="num">Comments</th><th class="num">Shares</th></tr></thead><tbody>
         ${rows.map((r) => { const m = r.metrics, link = safeLink(r.link);
           return `<tr><td>${esc(r.posted_at ? fmtDate(r.posted_at, false) : "")}</td><td>${link ? `<a href="${esc(link)}" target="_blank" rel="noopener noreferrer">${esc(r.topic.slice(0, 70))}</a>` : esc(r.topic.slice(0, 70))}</td>
             ${r.error ? '<td colspan="6" class="small muted">no numbers</td>' : `<td class="num">${num(m.plays)}</td><td class="num">${num(m.reach)}</td><td class="num">${m.avg_watch_ms ? num1(m.avg_watch_ms / 1000) + " s" : "–"}</td><td class="num">${num(m.reactions)}</td><td class="num">${num(m.comments)}</td><td class="num">${num(m.shares)}</td>`}</tr>`; }).join("")}
       </tbody></table></div>
-      <p class="muted small" style="margin:10px 0 0">Updated ${esc(ago(d.fetched_at))}.</p>`;
+      <p class="pl-fine">Updated ${esc(ago(d.fetched_at))}.</p>`;
   }
 
   // ------------------------------------------------------------------ AI learning engine
@@ -324,11 +323,11 @@
     const rows = Object.entries(CAM).flatMap(([dim, [label, goal]]) => Object.entries(tried[dim] || {}).sort((p, q) => q[1] - p[1])
       .map(([o, n], i) => `<tr><td>${i ? "" : `<b>${esc(label)}</b>`}</td><td>${esc(cap(o))}</td><td class="num">${num(n)}</td><td class="num">${cell(goal, dim, o)}</td><td class="num">${cell("views", dim, o)}</td></tr>`));
     const calls = c.calls || [];
-    return `<div class="card" id="ln-cam"><div class="card-head"><h2>Camera and effects</h2><span class="muted small">${reels} Reels on record, ${num(c.measured || 0)} with results</span></div>
-      <p class="muted">The bot chooses the camera and effects of every Reel and tries one new choice each time. The art style and the picture quality are locked.
+    return `<section class="ln-cam" id="ln-cam"><div class="card-head"><h2>Camera and effects</h2><p class="muted">${reels} Reels on record, ${num(c.measured || 0)} with results</p></div>
+      <p class="ln-lead">The bot chooses the camera and effects of every Reel and tries one new choice each time. The art style and the picture quality are locked.
         ${calls.length ? `Acting on: ${calls.map((x) => `<b>${esc((CAM[x.lever] || [x.lever])[0])}: ${esc(x.option)}</b> (${esc(x.call)}, ${xx(x.estimate)})`).join(", ")}.` : "No choice is proven yet, so it varies them on purpose."}</p>
       <div class="table-wrap"><table><thead><tr><th>Choice</th><th>Tried</th><th class="num">Reels</th><th class="num">Kept or watched</th><th class="num">Views</th></tr></thead><tbody>${rows.join("")}</tbody></table></div>
-      <p class="muted small" style="margin:10px 0 0">1.0× is our typical Reel. The opening choices are judged on viewers kept past 3 seconds, the others on how much of the Reel is watched. Early means too few Reels to trust.</p></div>`;
+      <p class="pl-fine">1.0× is our typical Reel. The opening choices are judged on viewers kept past 3 seconds, the others on how much of the Reel is watched. Early means too few Reels to trust.</p></section>`;
   }
 
   pages.learning = async function (v) {
@@ -337,13 +336,13 @@
     const b = (d.beliefs || {}).beliefs || {};
     const goals = Object.keys(GOAL).filter((g) => b[g]);
     const ui = { goal: goals.includes("views") ? "views" : goals[0], scope: "account", lever: "hook_type" };
-    v.show(`
-      <div class="page-head"><div><h1>AI <em>learning</em> engine</h1>
-        <p class="muted">What the bot has learned from its own Reels, what it changed, and what it is testing next. It steers how every Reel is told, in every genre; it never picks the genre or style for you. ${esc(freshLine(d.freshness, "learning", "Updated"))}.</p></div></div>
+    v.show(`<div class="res learning">
+      <section class="pl-head"><h1>${s.version ? `${engraved(num(s.reels_used))} <span>${s.reels_used === 1 ? "Reel has" : "Reels have"} taught the bot</span>` : "<span>AI learning engine</span>"}</h1>
+        <div class="pl-more"><p>What the bot has learned from its own Reels, what it changed, and what it is testing next. It steers how every Reel is told, in every genre; it never picks the genre or style for you. ${esc(freshLine(d.freshness, "learning", "Updated"))}.</p></div></section>
       ${freshWarn(d.freshness, ["learning"])}
-      <div id="ln-body"></div>`);
+      <div id="ln-body"></div></div>`);
     if (!s.version) {
-      $("#ln-body").innerHTML = '<div class="card empty"><h2>Nothing learned yet</h2><p>The learning engine runs after each analysis (every 4 hours).</p></div>';
+      $("#ln-body").innerHTML = '<div class="empty"><h2>Nothing learned yet</h2><p>The learning engine runs after each analysis (every 4 hours).</p></div>';
       return;
     }
     const lv = s.levers || {};
@@ -351,34 +350,29 @@
     const lean = calls("lean in"), ease = calls("ease off");
     const changes = d.decisions.filter((x) => x.type === "change");
     $("#ln-body").innerHTML = `
-      <div class="tiles">
-        <div class="tile"><div class="label">Reels learned from</div><div class="value">${num(s.reels_used)}</div><div class="sub">bot-made, with numbers</div></div>
-        <div class="tile"><div class="label">Patterns acted on</div><div class="value">${lean.length + ease.length}</div><div class="sub">medium or high confidence only</div></div>
-        <div class="tile"><div class="label">Tests queued</div><div class="value">${(s.tests || []).length}</div><div class="sub">one per Reel, in turn</div></div>
-        <div class="tile"><div class="label">Decisions logged</div><div class="value">${changes.length}</div><div class="sub">strategy ${esc(s.version)}</div></div>
+      <div class="ln-calls">
+        <section class="ln-lean"><h2>Leaning in</h2>${lean.length ? `<ul class="calls">${lean.map((x) => `<li>${engraved(xx(x.estimate))}<b>${esc(LEVER[x.dim] || x.dim)}: ${esc(x.option)}</b><span>${esc(GOAL[x.goal])} · ${x.n} Reels</span>${confBadge(x.confidence)}</li>`).join("")}</ul>` : '<p>Nothing yet. No pattern has reached medium confidence, so the bot keeps testing instead of guessing.</p>'}</section>
+        <section><h2>Easing off</h2>${ease.length ? `<ul class="calls">${ease.map((x) => `<li>${engraved(xx(x.estimate))}<b>${esc(LEVER[x.dim] || x.dim)}: ${esc(x.option)}</b><span>${esc(GOAL[x.goal])} · ${x.n} Reels</span>${confBadge(x.confidence)}</li>`).join("")}</ul>` : '<p class="muted">Nothing yet.</p>'}</section>
+        <section><h2>Testing next</h2><ol class="calls ln-tests">${(s.tests || []).map((t) => `<li><b>${esc(LEVER[t.lever] || t.lever)}: ${esc(t.option)}</b><span>${t.reels_so_far} Reel${t.reels_so_far === 1 ? "" : "s"} so far</span></li>`).join("") || '<li class="muted">Nothing queued</li>'}</ol></section>
       </div>
-      <div class="grid grid-3">
-        <div class="card"><div class="card-head"><h2>Leaning in</h2></div>${lean.length ? `<ul class="calls">${lean.map((x) => `<li><b>${esc(LEVER[x.dim] || x.dim)}: ${esc(x.option)}</b><span>${esc(GOAL[x.goal])} ${xx(x.estimate)} · ${x.n} Reels</span>${confBadge(x.confidence)}</li>`).join("")}</ul>` : '<p class="muted">Nothing yet. No pattern has reached medium confidence, so the bot keeps testing instead of guessing.</p>'}</div>
-        <div class="card"><div class="card-head"><h2>Easing off</h2></div>${ease.length ? `<ul class="calls">${ease.map((x) => `<li><b>${esc(LEVER[x.dim] || x.dim)}: ${esc(x.option)}</b><span>${esc(GOAL[x.goal])} ${xx(x.estimate)} · ${x.n} Reels</span>${confBadge(x.confidence)}</li>`).join("")}</ul>` : '<p class="muted">Nothing yet.</p>'}</div>
-        <div class="card"><div class="card-head"><h2>Testing next</h2></div><ol class="calls">${(s.tests || []).map((t) => `<li><b>${esc(LEVER[t.lever] || t.lever)}: ${esc(t.option)}</b><span>${t.reels_so_far} Reels so far</span></li>`).join("") || '<li class="muted">Nothing queued</li>'}</ol></div>
-      </div>
+      ${facts([["Reels learned from", num(s.reels_used), "bot-made, with numbers"], ["Patterns acted on", lean.length + ease.length, "medium or high confidence only"], ["Tests queued", (s.tests || []).length, "one per Reel, in turn"], ["Decisions logged", changes.length, `strategy ${esc(s.version)}`]])}
       ${cameraCard(d.camera || {})}
-      <div class="card"><div class="card-head"><h2>Beliefs</h2><div class="row">
-          <div class="seg" id="ln-goal">${Object.keys(GOAL).filter((g) => b[g]).map((g) => `<button data-v="${g}">${esc(GOAL[g])}</button>`).join("")}</div>
+      <section class="pl-sheet ln-bel"><div class="card-head"><h2>Beliefs</h2><div class="row">
           <select id="ln-scope" aria-label="Scope"></select><select id="ln-lever" aria-label="Lever"></select></div></div>
+          <div class="tabs" id="ln-goal" role="group" aria-label="Judged by">${Object.keys(GOAL).filter((g) => b[g]).map((g) => `<button data-v="${g}">${esc(GOAL[g])}</button>`).join("")}</div>
         <div id="ln-beliefs"></div>
-        <p class="muted small" style="margin:12px 0 0">A genre's estimate starts from the account-wide one and only moves with that genre's own Reels. Every genre is treated the same way.</p></div>
-      <div class="card"><div class="card-head"><h2>Per genre</h2></div><div class="genre-grid">${Object.entries(s.genres || {}).sort().map(([g, x]) => `<div class="genre-card"><b>${esc(cap(g.replace(/-/g, " ")))}</b><span class="muted small">${x.reels} Reel${x.reels === 1 ? "" : "s"}</span>
-        ${x.levers.length ? `<ul>${x.levers.map((c) => `<li>${esc(c.call)}: ${esc(LEVER[c.lever] || c.lever)} = ${esc(c.option)} ${confBadge(c.confidence)}</li>`).join("")}</ul>` : '<p class="small muted">No clear pattern yet: follows account-wide learning.</p>'}</div>`).join("")}</div></div>
-      <div class="card"><div class="card-head"><h2>Decision history</h2><span class="muted small">every strategy change, with evidence and a check-back 14 days later</span></div>
-        ${d.decisions.length ? `<ul class="timeline">${d.decisions.map((x) => x.type === "change"
-          ? `<li><span class="when">${esc(fmtDate(x.at, false))}</span><div><b>${esc(LEVER[x.lever] || x.lever)}: ${esc(x.option)}</b> ${esc(x.from)} → <b>${esc(x.to)}</b><div class="small muted">${esc(x.goal)} ${xx(x.estimate)} (80% ${xx(x.range80[0])}–${xx(x.range80[1])}), ${x.n} Reels, ${esc(x.confidence)} · ${esc(x.basis)} · check on ${esc(x.check_on)}</div></div></li>`
-          : `<li><span class="when">${esc(fmtDate(x.at, false))}</span><div>Check-back: <b>${esc(LEVER[x.lever] || x.lever)}: ${esc(x.option)}</b> <span class="badge ${x.result === "held" ? "good" : "warn"}">${esc(x.result)}</span><div class="small muted">${Array.isArray(x.posts_since) ? x.posts_since.length : x.posts_since} Reels since, ${xx(x.vs_typical ?? x.views_vs_typical)} typical ${esc(x.goal || "views")}</div></div></li>`).join("")}</ul>` : '<p class="muted">No changes yet. The first one is logged when a pattern reaches medium confidence.</p>'}</div>
-      <div class="card"><div class="card-head"><h2>Learning reports</h2>${d.reports.length ? `<select id="ln-rep" aria-label="Report">${d.reports.map((r) => `<option value="${esc(r)}">${esc(r.replace(/^learning-|\.md$/g, ""))}</option>`).join("")}</select>` : ""}</div><div class="md" id="ln-doc">${d.reports.length ? "" : '<p class="muted">The first weekly report is written on Monday.</p>'}</div></div>`;
+        <p class="pl-fine">A genre's estimate starts from the account-wide one and only moves with that genre's own Reels. Every genre is treated the same way.</p></section>
+      <section class="ln-genres"><h2>Per genre</h2><div class="genre-grid">${Object.entries(s.genres || {}).sort().map(([g, x]) => `<div class="genre-card"><canvas class="seal" data-seal="${esc(g)}" aria-hidden="true"></canvas><div><b>${esc(cap(g.replace(/-/g, " ")))}</b><span class="data">${x.reels} Reel${x.reels === 1 ? "" : "s"}</span>
+        ${x.levers.length ? `<ul>${x.levers.map((c) => `<li>${esc(cap(c.call))}: ${esc(LEVER[c.lever] || c.lever)}, ${esc(c.option)} ${confBadge(c.confidence)}</li>`).join("")}</ul>` : '<p>No clear pattern yet: follows account-wide learning.</p>'}</div></div>`).join("")}</div></section>
+      <section class="pl-sheet ln-hist"><div class="card-head"><h2>Decision history</h2><p class="muted">Every strategy change, with evidence and a check-back 14 days later</p></div>
+        ${d.decisions.length ? `<ul class="ledger">${d.decisions.map((x, i) => x.type === "change"
+          ? `<li><i>${String(d.decisions.length - i).padStart(4, "0")}</i><span class="when">${esc(fmtDate(x.at, false))}</span><div><b>${esc(LEVER[x.lever] || x.lever)}: ${esc(x.option)}</b> <span>${esc(cap(x.from))} → ${esc(cap(x.to))}</span><p class="data">${esc(cap(x.goal))} ${xx(x.estimate)} (80% ${xx(x.range80[0])}–${xx(x.range80[1])}), ${x.n} Reels, ${esc(x.confidence)} · ${esc(x.basis)} · check on ${esc(x.check_on)}</p></div></li>`
+          : `<li><i>${String(d.decisions.length - i).padStart(4, "0")}</i><span class="when">${esc(fmtDate(x.at, false))}</span><div>Check-back: <b>${esc(LEVER[x.lever] || x.lever)}: ${esc(x.option)}</b> <span class="badge ${x.result === "held" ? "good" : "warn"}">${esc(cap(x.result))}</span><p class="data">${Array.isArray(x.posts_since) ? x.posts_since.length : x.posts_since} Reels since, ${xx(x.vs_typical ?? x.views_vs_typical)} typical ${esc(x.goal || "views")}</p></div></li>`).join("")}</ul>` : '<p class="muted">No changes yet. The first one is logged when a pattern reaches medium confidence.</p>'}</section>
+      <section class="ln-rep"><div class="card-head"><h2>Learning reports</h2>${d.reports.length ? `<select id="ln-rep" aria-label="Report">${d.reports.map((r) => `<option value="${esc(r)}">${esc(r.replace(/^learning-|\.md$/g, ""))}</option>`).join("")}</select>` : ""}</div><div class="md" id="ln-doc">${d.reports.length ? "" : '<p class="muted">The first weekly report is written on Monday.</p>'}</div></section>`;
     const scopes = () => [["account", "Account-wide"], ...Object.keys((b[ui.goal] || {}).genres || {}).sort().map((g) => [g, cap(g.replace(/-/g, " "))])];
     const levers = () => Object.keys(ui.scope === "account" ? ((b[ui.goal] || {}).account || {}) : (((b[ui.goal] || {}).genres || {})[ui.scope] || {}));
     const drawB = () => {
-      document.querySelectorAll("#ln-goal button").forEach((x) => x.classList.toggle("on", x.dataset.v === ui.goal));
+      document.querySelectorAll("#ln-goal button").forEach((x) => { x.classList.toggle("on", x.dataset.v === ui.goal); x.setAttribute("aria-pressed", String(x.dataset.v === ui.goal)); });
       const sc = scopes();
       if (!sc.some(([k]) => k === ui.scope)) ui.scope = "account";
       $("#ln-scope").innerHTML = sc.map(([k, l]) => `<option value="${esc(k)}">${esc(l)}</option>`).join("");
@@ -418,8 +412,8 @@
   const STAGE = { emerging: ["info", "New: showing up in hits now, hardly before"], accelerating: ["good", "A clearly bigger share of hits than a few weeks ago"],
     mainstream: ["info", "Steady, in many niches"], watching: ["", "Too few videos to say yet"], saturated: ["warn", "Common in ordinary videos too, so it no longer helps"],
     declining: ["bad", "A much smaller share of hits than before"] };
-  const stageBadge = (x) => `<span class="badge ${(STAGE[x] || [""])[0]}" data-tip="${esc((STAGE[x] || ["", x])[1])}">${esc(x || "watching")}</span>`;
-  const patConf = (c) => `<span class="badge ${CONF[c] || "warn"}" data-tip="${esc(c === "high" ? "8+ hits from 5+ accounts in 4+ niches, and clearly rarer in ordinary videos" : c === "medium" ? "4+ hits from 3+ accounts in 3+ niches" : "Seen too rarely, or in too few niches")}">${esc(c || "low")} confidence</span>`;
+  const stageBadge = (x) => `<span class="badge ${(STAGE[x] || [""])[0]}" data-tip="${esc((STAGE[x] || ["", x])[1])}">${esc(cap(x || "watching"))}</span>`;
+  const patConf = (c) => `<span class="badge ${CONF[c] || "warn"}" data-tip="${esc(c === "high" ? "8+ hits from 5+ accounts in 4+ niches, and clearly rarer in ordinary videos" : c === "medium" ? "4+ hits from 3+ accounts in 3+ niches" : "Seen too rarely, or in too few niches")}">${esc(cap(c || "low"))} confidence</span>`;
   const MEASURES = [["shot_s", "Average shot", " s"], ["first_cut", "First cut at", " s"], ["opening_motion", "Movement in the first 2 seconds", ""], ["motion", "Movement overall", ""], ["camera_moving", "Time the camera is moving", "%"],
     ["duration", "Length", " s"], ["brightness", "Brightness", "%"], ["colour", "Colour strength", "%"]];
 
@@ -427,37 +421,38 @@
     const rows = MEASURES.filter(([k]) => m[k] && typeof m[k].hit === "number" && typeof m[k].ordinary === "number");
     if (!rows.length) return "";
     const v = (x, u) => (typeof x === "number" ? `${num1(x)}${u}` : "–");
-    return `<div class="card"><div class="card-head"><h2>What hits do differently</h2><span class="muted small">hits, ordinary videos and our own Reels, measured from the picture itself (middle value of each)</span></div>
-      <div class="table-wrap"><table><thead><tr><th>Measured</th><th class="num">Hits</th><th class="num">Ordinary</th><th class="num">Ours</th></tr></thead>
-      <tbody>${rows.map(([k, l, u]) => `<tr><td>${esc(l)}</td><td class="num"><b>${v(m[k].hit, u)}</b></td><td class="num">${v(m[k].ordinary, u)}</td><td class="num">${v(m[k].ours, u)}</td></tr>`).join("")}</tbody></table></div></div>`;
+    const at = (x, k) => { const top = Math.max(m[k].hit, m[k].ordinary, typeof m[k].ours === "number" ? m[k].ours : 0) || 1; return typeof x === "number" ? `${Math.round((x / top) * 100)}%` : null; };
+    return `<section class="pl-sheet tr-meas"><div class="card-head"><h2>What hits do differently</h2><p class="muted">Hits, ordinary videos and our own Reels, measured from the picture itself (middle value of each)</p></div>
+      <div class="table-wrap"><table><thead><tr><th>Measured</th><th class="tr-line"><span class="keys"><i class="hit"></i>Hits <i class="ord"></i>Ordinary <i class="our"></i>Ours</span></th><th class="num">Hits</th><th class="num">Ordinary</th><th class="num">Ours</th></tr></thead>
+      <tbody>${rows.map(([k, l, u]) => `<tr><td>${esc(l)}</td><td class="tr-line"><div aria-hidden="true"><i class="ord" style="width:${at(m[k].ordinary, k)}"></i><i class="hit" style="width:${at(m[k].hit, k)}"></i>${at(m[k].ours, k) ? `<i class="our" style="left:${at(m[k].ours, k)}"></i>` : ""}</div></td><td class="num"><b>${v(m[k].hit, u)}</b></td><td class="num">${v(m[k].ordinary, u)}</td><td class="num">${v(m[k].ours, u)}</td></tr>`).join("")}</tbody></table></div></section>`;
   }
 
   function ideasCard(opps) {
-    return `<div class="card"><div class="card-head"><h2>Reel ideas</h2><span class="muted small">written by AI from the patterns above; predictions until tested on RXT</span></div>
-        ${opps.length ? `<div class="opp-grid">${opps.map((o) => `<article class="opp">
-          <div class="row"><span class="badge brand">${esc(o.score ?? "–")}/10</span><span class="badge info">${esc(o.stage || "")}</span>${o.local ? '<span class="badge brand">Tamil Nadu</span>' : ""}${patConf(o.confidence)}</div>
-          <h3>${esc(o.title || o.format)}</h3><p class="muted small">${esc([o.format, o.why].filter(Boolean).join(" · "))}</p>
+    return `<section class="tr-ideas"><div class="card-head"><h2>Reel ideas</h2><p class="muted">Written by AI from the patterns above; predictions until tested on RXT</p></div>
+        ${opps.length ? opps.map((o) => `<article class="opp idea">
+          <div class="idea-stub"><span>${engraved(o.score ?? "–")}</span><small>out of 10</small><span class="badge info">${esc(cap(o.stage || ""))}</span>${o.local ? '<span class="badge brand">Tamil Nadu</span>' : ""}${patConf(o.confidence)}</div>
+          <div class="idea-main"><h3>${esc(o.title || o.format)}</h3><p class="data">${esc([o.format, o.why].filter(Boolean).join(" · "))}</p>
           <p>${esc(o.adaptation || "")}</p>
-          <h4>Three hooks</h4><ol>${(Array.isArray(o.hooks) ? o.hooks : []).map((h) => `<li>${esc(h)}</li>`).join("")}</ol>
-          <details><summary class="small">Script, direction, caption</summary><ol class="small">${(Array.isArray(o.script) ? o.script : o.script ? [String(o.script)] : []).map((l) => `<li>${esc(l)}</li>`).join("")}</ol>
-            <p class="small"><b>Visual and editing:</b> ${esc(o.direction || "")}</p><p class="small"><b>Caption:</b> ${esc(o.caption || "")}</p><p class="small"><b>CTA:</b> ${esc(o.cta || "")}</p></details>
-          <p class="small muted">Fits: ${(Array.isArray(o.fits_genres) ? o.fits_genres : []).map((g) => `<span class="chip">${esc(g)}</span>`).join(" ") || "any genre"} · window: ${esc(o.window || "")}</p>
-          <details><summary class="small">Evidence (${(o.evidence || []).length})</summary>${evidence(o.evidence)}</details>
-          ${A.canPost && A.canPost() ? `<div class="row" style="justify-content:flex-end"><button class="btn opp-make" type="button" data-id="${esc(o.id)}">Make this Reel</button></div>` : ""}</article>`).join("")}</div>` : '<p class="muted">No open ideas right now. New ones are written every 3 days.</p>'}</div>`;
+          <details><summary>Script, direction, caption</summary><ol>${(Array.isArray(o.script) ? o.script : o.script ? [String(o.script)] : []).map((l) => `<li>${esc(l)}</li>`).join("")}</ol>
+            <p><b>Visual and editing:</b> ${esc(o.direction || "")}</p><p><b>Caption:</b> ${esc(o.caption || "")}</p><p><b>CTA:</b> ${esc(o.cta || "")}</p></details>
+          <details><summary>Evidence (${(o.evidence || []).length})</summary>${evidence(o.evidence)}</details></div>
+          <div class="idea-hooks"><h4>Three hooks</h4><ol>${(Array.isArray(o.hooks) ? o.hooks : []).map((h) => `<li>${esc(h)}</li>`).join("")}</ol>
+          <p class="data">Fits ${(Array.isArray(o.fits_genres) ? o.fits_genres : []).map((g) => esc(cap(g.replace(/-/g, " ")))).join(", ") || "any genre"}${o.window ? ` · window: ${esc(o.window)}` : ""}</p>
+          ${A.canPost && A.canPost() ? `<button class="btn opp-make" type="button" data-id="${esc(o.id)}">Make this Reel</button>` : ""}</div></article>`).join("") : '<p class="muted">No open ideas right now. New ones are written every 3 days.</p>'}</section>`;
   }
 
   // Viral trends found across the internet (intel/discover.py): the recognisable part, word for word
   function viralCard(live) {
     const list = Object.values((live || {}).trends || {}).filter((x) => x && x.status === "live").sort((p, q) => (q.score || 0) - (p.score || 0));
     if (!list.length) return "";
-    const one = (x) => `<article class="opp"><div class="row"><span class="badge brand">${esc(x.score ?? "–")}/10</span>${stageBadge(x.stage)}<span class="small muted">${esc([(x.platforms || []).join(", "), (x.origin || {}).country].filter(Boolean).join(" · "))}</span></div>
-          <h3>${esc(x.name)}</h3>${x.hook ? `<p>“${esc(x.hook)}”</p>` : ""}${x.english ? `<p class="muted small">In English: ${esc(x.english)}</p>` : ""}
-          <p class="muted small">${esc(x.mechanism || x.why || "")}</p>
-          ${(x.adaptations || []).length ? `<details><summary class="small">How RXT could use it (${x.adaptations.length})</summary><ul class="small">${x.adaptations.map((a) => `<li><b>${esc(a.line || "")}</b> <span class="muted">${esc(cap(String(a.genre || "").replace(/-/g, " ")))}${a.unexpected ? ", unexpected mix" : ""}</span><br>${esc(a.story || "")}</li>`).join("")}</ul></details>` : ""}
-          <details><summary class="small">Evidence (${(x.evidence || []).length})</summary>${evidence((x.evidence || []).map((e) => ({ kind: "reported", date: e.date, claim: e.claim, source: e.title, url: e.url })))}</details></article>`;
-    return `<div class="card"><div class="card-head"><h2>Viral right now</h2><span class="muted small">hooks and memes from across the internet, checked ${esc(live.updated ? ago(live.updated) : "")}</span></div>
+    const one = (x) => `<article class="opp viral"><div class="tags"><span class="badge brand">${esc(x.score ?? "–")}/10</span>${stageBadge(x.stage)}<span class="data">${esc([(x.platforms || []).join(", "), (x.origin || {}).country].filter(Boolean).join(" · "))}</span></div>
+          ${x.hook ? `<p class="viral-hook">“${esc(x.hook)}”</p>` : ""}<h3>${esc(x.name)}</h3>${x.english ? `<p>In English: ${esc(x.english)}</p>` : ""}
+          <p>${esc(x.mechanism || x.why || "")}</p>
+          ${(x.adaptations || []).length ? `<details><summary>How RXT could use it (${x.adaptations.length})</summary><ul>${x.adaptations.map((a) => `<li><b>${esc(a.line || "")}</b> <span class="muted">${esc(cap(String(a.genre || "").replace(/-/g, " ")))}${a.unexpected ? ", unexpected mix" : ""}</span><br>${esc(a.story || "")}</li>`).join("")}</ul></details>` : ""}
+          <details><summary>Evidence (${(x.evidence || []).length})</summary>${evidence((x.evidence || []).map((e) => ({ kind: "reported", date: e.date, claim: e.claim, source: e.title, url: e.url })))}</details></article>`;
+    return `<section class="tr-viral"><div class="card-head"><h2>Viral right now</h2><p>Hooks and memes from across the internet, checked ${esc(live.updated ? ago(live.updated) : "")}</p></div>
       <div class="opp-grid">${list.slice(0, 6).map(one).join("")}</div>
-      ${list.length > 6 ? `<details style="margin-top:12px"><summary>Show ${list.length - 6} more</summary><div class="opp-grid" style="margin-top:12px">${list.slice(6).map(one).join("")}</div></details>` : ""}</div>`;
+      ${list.length > 6 ? `<details class="tr-more"><summary>Show ${list.length - 6} more</summary><div class="opp-grid">${list.slice(6).map(one).join("")}</div></details>` : ""}</section>`;
   }
 
   function patternDetail(p, all, mine) {
@@ -472,7 +467,7 @@
           <li>Seen from ${esc(fmtDate(p.first_seen, false))} to ${esc(fmtDate(p.last_seen, false))}</li>
           <li>${(p.stage_history || []).map((h) => `${esc(h.stage)} (${esc(fmtDate(h.date, false))})`).join(" → ")}</li></ul>
           ${often.length ? `<h4>Often seen with</h4><p>${often.map(([id, n]) => `<span class="chip">${esc(name(id))} · ${n}</span>`).join(" ")}</p>` : ""}
-          <h4>On our Reels</h4><p class="small">${p.ours ? `Seen in ${p.ours} of our Reels.` : "Not seen in any of our Reels yet."} ${mine ? `${xx(mine.estimate)} typical views from ${mine.reels} Reel${mine.reels === 1 ? "" : "s"}, ${esc(mine.confidence)} confidence${mine.verdict ? `: ${esc(mine.verdict)}` : ""}.` : ""}</p></div>
+          <h4>On our Reels</h4><p>${p.ours ? `Seen in ${p.ours} of our Reels.` : "Not seen in any of our Reels yet."} ${mine ? `${xx(mine.estimate)} typical views from ${mine.reels} Reel${mine.reels === 1 ? "" : "s"}, ${esc(mine.confidence)} confidence${mine.verdict ? `: ${esc(mine.verdict)}` : ""}.` : ""}</p></div>
         <div><h4>Evidence</h4>${evidence(p.evidence)}</div></div></div>`;
   }
 
@@ -482,41 +477,37 @@
     const opps = (d.opportunities || []).filter((o) => o.status === "new").sort((p, q) => (q.score || 0) - (p.score || 0));
     const used = (d.opportunities || []).filter((o) => o.status === "used");
     const ui = pages.trends.ui = { cat: "all", stage: "all", more: false, ...(pages.trends.ui || {}), open: null };
-    v.show(`
-      <div class="page-head"><div><h1>Creative <em>intelligence</em></h1>
-        <p class="muted">How successful short videos work, whatever they are about. The bot watches hits and ordinary videos from the same accounts across unrelated niches, and keeps the techniques that hits use more. ${db.round_at ? `Last round ${esc(ago(db.round_at))}` : "No round yet"}.</p></div></div>
-      ${freshWarn(d.freshness, ["trends", "opportunities"])}${(db.errors || []).length ? `<details class="small muted" style="margin-bottom:14px"><summary>${db.errors.length} note(s) from the last round</summary><ul>${db.errors.map((e) => `<li>${esc(e)}</li>`).join("")}</ul></details>` : ""}
-      <div id="tr-body"></div>`);
+    v.show(`<div class="res trends">
+      <section class="pl-head"><h1>${pats.length ? `${engraved(pats.length)} <span>patterns that hits use more</span>` : "<span>Creative intelligence</span>"}</h1>
+        <div class="pl-more"><p>How successful short videos work, whatever they are about. The bot watches hits and ordinary videos from the same accounts across unrelated niches, and keeps the techniques that hits use more. ${db.round_at ? `Last round ${esc(ago(db.round_at))}` : "No round yet"}.</p>
+        ${(db.errors || []).length ? `<details class="muted"><summary>${db.errors.length} note${db.errors.length === 1 ? "" : "s"} from the last round</summary><ul>${db.errors.map((e) => `<li>${esc(e)}</li>`).join("")}</ul></details>` : ""}</div></section>
+      ${freshWarn(d.freshness, ["trends", "opportunities"])}
+      <div id="tr-body"></div></div>`);
     if (!pats.length) {
-      $("#tr-body").innerHTML = `<div class="card empty"><h2>No patterns yet</h2><p>The first round runs with the next intelligence job, then once a day.</p></div>${viralCard(d.live)}${opps.length ? ideasCard(opps) : ""}`;
+      $("#tr-body").innerHTML = `<div class="empty"><h2>No patterns yet</h2><p>The first round runs with the next intelligence job, then once a day.</p></div>${viralCard(d.live)}${opps.length ? ideasCard(opps) : ""}`;
     } else {
       $("#tr-body").innerHTML = `
-      <div class="tiles">
-        <div class="tile"><div class="label">Patterns on record</div><div class="value">${pats.length}</div><div class="sub">${pats.filter((p) => p.stage === "emerging" || p.stage === "accelerating").length} emerging or accelerating</div></div>
-        <div class="tile"><div class="label">Videos studied</div><div class="value">${num((t.hits || 0) + (t.ordinary || 0))}</div><div class="sub">${num(t.hits)} hits, ${num(t.ordinary)} ordinary</div></div>
-        <div class="tile"><div class="label">Niches covered</div><div class="value">${Object.keys(db.coverage || {}).length}</div><div class="sub">${num(pan.accounts)} accounts, read in turns</div></div>
-        <div class="tile"><div class="label">Our Reels studied</div><div class="value">${num(t.ours)}</div><div class="sub">the same way as the others</div></div>
-      </div>
-      <div class="card"><div class="card-head"><h2>Creative patterns</h2><select id="tr-stage" aria-label="Stage"><option value="all">Every stage</option>${Object.keys(STAGE).map((x) => `<option value="${x}">${cap(x)} (${pats.filter((p) => p.stage === x).length})</option>`).join("")}</select></div>
-        <div class="filters"><div class="seg pat-cats" id="tr-cats">${[["all", "All"], ...Object.entries(CATS)].map(([k, l]) => `<button type="button" data-v="${k}">${l}</button>`).join("")}</div></div>
-        <div id="tr-list"></div></div>
-      ${measuredCard(db.measured || {})}
+      <section class="pl-sheet tr-pats"><div class="tr-bar"><h2>Creative patterns</h2><select id="tr-stage" aria-label="Stage"><option value="all">Every stage</option>${Object.keys(STAGE).map((x) => `<option value="${x}">${cap(x)} (${pats.filter((p) => p.stage === x).length})</option>`).join("")}</select></div>
+        <div class="tabs" id="tr-cats" role="group" aria-label="Kind of pattern">${[["all", "All"], ...Object.entries(CATS)].map(([k, l]) => `<button type="button" data-v="${k}">${l}</button>`).join("")}</div>
+        <div id="tr-list"></div></section>
+      ${facts([["Rising", pats.filter((p) => p.stage === "emerging" || p.stage === "accelerating").length, "emerging or accelerating"], ["Videos studied", num((t.hits || 0) + (t.ordinary || 0)), `${num(t.hits)} hits, ${num(t.ordinary)} ordinary`], ["Niches covered", Object.keys(db.coverage || {}).length, `${num(pan.accounts)} accounts, read in turns`], ["Our Reels studied", num(t.ours), "the same way as the others"]])}
       ${viralCard(d.live)}
       ${ideasCard(opps)}
-      <div class="card"><div class="card-head"><h2>Where the evidence comes from</h2><span class="muted small">videos studied per niche</span></div>
-        <p>${Object.entries(db.coverage || {}).map(([k, n]) => `<span class="chip">${esc(k)} · ${n}</span>`).join(" ")}</p>
-        <p class="muted small" style="margin:8px 0 0">Instagram gives the video file for some accounts only. For the others the bot sees the cover and caption, and those count as half. Accounts need at least 1 million followers, except the ones you chose. Every 3 weeks new trend starters come in and the least useful accounts leave.</p></div>
-      ${used.length ? `<div class="card"><div class="card-head"><h2>Ideas RXT has used</h2></div><div class="table-wrap"><table><thead><tr><th>Idea</th><th>Used</th><th>Post</th></tr></thead><tbody>${used.map((o) => `<tr><td>${esc(o.format)}</td><td>${esc(fmtDate(o.used_at, false))}</td><td class="small">${esc(o.used_by || "")}</td></tr>`).join("")}</tbody></table></div></div>` : ""}`;
+      ${measuredCard(db.measured || {})}
+      <section class="tr-src"><div class="card-head"><h2>Where the evidence comes from</h2><p class="muted">Videos studied per niche</p></div>
+        <ul class="tr-niches">${Object.entries(db.coverage || {}).sort((p, q) => q[1] - p[1]).map(([k, n], i, l) => `<li><span>${esc(cap(k))}</span><i style="width:${Math.max(4, Math.round((n / l[0][1]) * 100))}%"></i><b>${num(n)}</b></li>`).join("")}</ul>
+        <p class="pl-fine">Instagram gives the video file for some accounts only. For the others the bot sees the cover and caption, and those count as half. Accounts need at least 1 million followers, except the ones you chose. Every 3 weeks new trend starters come in and the least useful accounts leave.</p></section>
+      ${used.length ? `<section class="tr-used"><h2>Ideas RXT has used</h2><div class="table-wrap"><table><thead><tr><th>Idea</th><th>Used</th><th>Post</th></tr></thead><tbody>${used.map((o) => `<tr><td>${esc(o.format)}</td><td>${esc(fmtDate(o.used_at, false))}</td><td>${esc(o.used_by || "")}</td></tr>`).join("")}</tbody></table></div></section>` : ""}`;
       const small = window.matchMedia("(max-width: 700px)").matches, SHOWN = small ? 6 : 12;
       const draw = () => {
         document.querySelectorAll("#tr-cats button").forEach((x) => { x.classList.toggle("on", x.dataset.v === ui.cat); x.setAttribute("aria-pressed", String(x.dataset.v === ui.cat)); });
         const rows = pats.filter((p) => (ui.cat === "all" || p.category === ui.cat) && (ui.stage === "all" || p.stage === ui.stage));
         const shown = ui.more ? rows : rows.slice(0, SHOWN);
-        $("#tr-list").innerHTML = `${ui.cat !== "all" ? `<p class="muted small" style="margin:0 0 10px">${esc(cap(CAT_ABOUT[ui.cat]))}.</p>` : ""}
-          ${shown.length ? `<div class="pat-grid">${shown.map((p) => `<button type="button" class="fmt" data-id="${esc(p.id)}" aria-expanded="${ui.open === p.id}"><span class="row">${stageBadge(p.stage)}<span class="small muted">${esc(CATS[p.category] || p.category)}${p.local ? " · Tamil Nadu" : ""}</span></span>
-            <b>${esc(p.name)}</b><span class="small">${esc(p.mechanic)}</span>
-            <span class="small muted">${p.lift ? `${xx(p.lift)} as common in hits` : `in ${num1(p.hits)} hit${p.hits === 1 ? "" : "s"} so far`} · ${(p.niches || []).length} niche${(p.niches || []).length === 1 ? "" : "s"} · ${esc(p.confidence)} confidence</span></button>`).join("")}</div>` : '<p class="muted">Nothing here yet.</p>'}
-          ${rows.length > SHOWN ? `<div class="row" style="justify-content:center;margin-top:12px"><button type="button" class="btn btn-ghost btn-sm" id="tr-more">${ui.more ? "Show fewer" : `Show all ${rows.length}`}</button></div>` : ""}
+        $("#tr-list").innerHTML = `${ui.cat !== "all" ? `<p class="tr-about">${esc(cap(CAT_ABOUT[ui.cat]))}.</p>` : ""}
+          ${shown.length ? `<div class="pat-grid">${shown.map((p) => `<button type="button" class="fmt" data-id="${esc(p.id)}" aria-expanded="${ui.open === p.id}"><span class="fmt-lift">${p.lift ? `${engraved(`${num1(p.lift)}×`)}<small>as common in hits</small>` : `${engraved(num1(p.hits))}<small>hit${p.hits === 1 ? "" : "s"} so far</small>`}</span><span class="fmt-say"><span class="tags">${stageBadge(p.stage)}<span class="data">${esc(CATS[p.category] || p.category)}${p.local ? " · Tamil Nadu" : ""}</span></span>
+            <b>${esc(p.name)}</b><span>${esc(p.mechanic)}</span>
+            <span class="data">${(p.niches || []).length} niche${(p.niches || []).length === 1 ? "" : "s"} · ${esc(p.confidence)} confidence</span></span></button>`).join("")}</div>` : '<p class="muted">Nothing here yet.</p>'}
+          ${rows.length > SHOWN ? `<div class="tr-all"><button type="button" class="btn btn-ghost" id="tr-more">${ui.more ? "Show fewer" : `Show all ${rows.length}`}</button></div>` : ""}
           <div id="tr-fmt"></div>`;
         if ($("#tr-more")) $("#tr-more").onclick = () => { ui.more = !ui.more; draw(); };
         document.querySelectorAll("#tr-list .fmt").forEach((btn) => { btn.onclick = () => {
@@ -552,9 +543,9 @@
     A.openModal(`<h2 id="modal-title">Make “${esc(o.title || o.format)}” as a Reel</h2>
       <form class="stack" id="opp-form" style="gap:12px">
         <p class="muted small">Claude makes a new Reel built on this idea (its hooks, beats and direction), told inside the genre you pick. It is a normal Reel post in the slot you pick, uses about one Reel's worth of your Claude usage, and is made even if this week's budget is spent (on the lighter model). The idea then leaves this list. If the Reel can't be made, nothing is posted and the idea stays here.</p>
-        <label class="field genre-field-row"><span class="small muted">Genre</span><select name="genre" class="genre-select"><option value="auto"${first ? "" : " selected"}>Auto (slot plan, or take turns)</option>${genres.map((g) => `<option value="${esc(g.id)}"${first && g.id === first.id ? " selected" : ""}>${esc(g.name)}${fits.includes(g.id) ? " · fits this idea" : ""}</option>`).join("")}</select></label>
-        <label class="field genre-field-row"><span class="small muted">Style</span><select name="style" class="genre-select"><option value="auto">Auto (slot plan, genre's style, or default)</option>${(d.styles || []).map((g) => `<option value="${esc(g.id)}">${esc(g.name)}</option>`).join("")}</select></label>
-        <label class="field genre-field-row"><span class="small muted">Slot</span><select name="slot" class="genre-select"><option value="next">Next open slot</option>${slots.map(([n, v]) => `<option value="${esc(n)}">${esc(cap(n))}${v.window ? ` (${esc(v.window[0])}–${esc(v.window[1])})` : ""}</option>`).join("")}</select></label>
+        <label class="field"><span class="small">Genre</span><select name="genre"><option value="auto"${first ? "" : " selected"}>Auto (slot plan, or take turns)</option>${genres.map((g) => `<option value="${esc(g.id)}"${first && g.id === first.id ? " selected" : ""}>${esc(g.name)}${fits.includes(g.id) ? " · fits this idea" : ""}</option>`).join("")}</select></label>
+        <label class="field"><span class="small">Style</span><select name="style"><option value="auto">Auto (slot plan, genre's style, or default)</option>${(d.styles || []).map((g) => `<option value="${esc(g.id)}">${esc(g.name)}</option>`).join("")}</select></label>
+        <label class="field"><span class="small">Slot</span><select name="slot"><option value="next">Next open slot</option>${slots.map(([n, v]) => `<option value="${esc(n)}">${esc(cap(n))}${v.window ? ` (${esc(v.window[0])}–${esc(v.window[1])})` : ""}</option>`).join("")}</select></label>
         <label class="check"><input type="checkbox" name="force"><span><b>Post anyway</b><br><span class="muted small">Skip the bot's daily limits (posts a day, gap between posts, one per slot).</span></span></label>
         <div class="row" style="justify-content:flex-end;gap:8px"><button class="btn btn-ghost" type="button" data-act="no">Cancel</button><button class="btn" type="submit" id="opp-go">Make this Reel</button></div>
       </form>`, (el) => {
