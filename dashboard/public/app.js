@@ -3484,7 +3484,7 @@
       const end = Date.now(), start = Math.min(...runs.map(at)), wide = Math.max(36e5, end - start), top = Math.max(10, ...runs.map(minutes)), x = (t) => ((t - start) / wide * 100).toFixed(2), days = [];
       const step = wide < 36 * 36e5 ? 6 : 24;
       for (let t = Date.parse(localDay(start) + "T00:00:00Z") - offsetMin * 60e3; t < end; t += step * 36e5) if (t > start) days.push(t);
-      box.innerHTML = `<div class="press-in">${days.map((t) => `<span class="press-day" style="left:${x(t)}%"><em>${esc(step === 24 ? dayLabel(localDay(t)) : localHM(t))}</em></span>`).join("")}
+      box.innerHTML = `<div class="press-in${days.length > 5 ? " many" : ""}">${days.map((t) => `<span class="press-day" style="left:${x(t)}%"><em>${esc(step === 24 ? dayLabel(localDay(t)) : localHM(t))}</em></span>`).join("")}
         <span class="press-top">${esc(spell(top))}</span>
         ${runs.map((r) => {
           const l = runLabel(r), bad = r.status === "completed" && !["success", "skipped", "cancelled"].includes(r.conclusion), m = minutes(r), check = r.workflow === "health" || r.workflow === "weekly";
@@ -3615,7 +3615,7 @@
     const far = Math.max(90, days || 0);
     return `<section class="al-token" aria-labelledby="tok-h"><div class="card-head"><h2 id="tok-h">Token reminders</h2>${badge}</div>
       ${d && days >= 0 ? `<p class="al-days">${engraved(days)} <span>${days === 1 ? "day" : "days"} left on the dashboard GitHub token</span></p>
-      <div class="al-rule${days < 14 ? " is-late" : ""}" style="--at:${(days / far * 100).toFixed(1)}%;--mail:${(14 / far * 100).toFixed(1)}%" aria-hidden="true"><i></i><b></b></div><p class="al-ends data"><span>Expires</span><span>Email, 14 days before</span><span>${far} days</span></p>` : `<p class="al-days"><span>Dashboard GitHub token</span></p>`}
+      <div class="al-rule${days < 14 ? " is-late" : ""}" style="--at:${(days / far * 100).toFixed(1)}%;--mail:${(14 / far * 100).toFixed(1)}%" aria-hidden="true"><i></i><b></b></div><p class="al-ends data" style="--mail:${(14 / far * 100).toFixed(1)}%"><span>Email, 14 days before</span><span>${far} days</span></p>` : `<p class="al-days"><span>Dashboard GitHub token</span></p>`}
       <dl class="kv"><dt>Expires</dt><dd>${d ? esc(fmtDate(d.toISOString(), false)) + " " + d.getUTCFullYear() : "Saved after the next page load"}</dd><dt>Reminder</dt><dd>emailed 14 days before expiry</dd></dl>
       <p>Lets this site show runs, start posts and switch the publishing mode.</p></section>`;
   }
