@@ -48,9 +48,10 @@ body.landing .chapter--hero .btn-ghost:hover { background: rgba(5, 13, 9, 0.66);
 
 /* ---------------------------------------------------------------- the opening */
 .chapter--hero {
-  --above: 0px;                     /* extra room below the first screen, where the lines calm down (set when the script runs) */
+  --above: clamp(28px, 3.4vw, 52px);  /* room below the first screen: the next section's rounded top, or, when the script runs, where the lines calm down (set when the script runs) */
   /* where the word stands: the field, the picture and the notes all read this box */
-  --wx: 2.15vw; --ww: 95.65vw; --wh: calc(var(--ww) * 0.1798); --wy: 42svh;
+  --wx: 2.15vw; --ww: 95.65vw; --wh: calc(var(--ww) * 0.1798); --size-script: clamp(34px, 2.95vw, 60px);
+  --wy: min(42svh, 91svh - var(--wh) - var(--size-text) * 4.7 - var(--size-script) * 1.2 - 56px);      /* never so low that the heartbeat touches the words under it */
   display: block; position: relative; isolation: isolate; z-index: 3; touch-action: pan-y;
   max-width: none; margin: calc(var(--header-h) * -1) 0 0; padding: 0;
   min-height: calc(100vh + var(--above)); min-height: calc(100svh + var(--above));
@@ -75,13 +76,13 @@ html:not(.lamp-live) .field { position: relative; }                  /* at rest,
 .marks { position: absolute; inset: 0; -webkit-mask: radial-gradient(circle clamp(120px, 15vw, 250px) at var(--lx) var(--ly), #000 45%, transparent); mask: radial-gradient(circle clamp(120px, 15vw, 250px) at var(--lx) var(--ly), #000 45%, transparent); }
 .marks .lens-w { position: absolute; font: 400 var(--size-data)/1 var(--face-data); font-stretch: 87.5%; letter-spacing: 0; text-transform: none; color: var(--lamp-white); white-space: nowrap; }
 .marks .lens-w b { font: 400 40px/1 var(--face-display); color: var(--ember); vertical-align: -6px; }
-.marks .lens-w--1 { left: 62%; top: 25svh; } .marks .lens-w--2 { left: 78%; top: 31svh; } .marks .lens-w--3 { left: 71%; top: 15svh; } .marks .lens-w--4 { left: 88%; top: 20svh; } .marks .lens-w--5 { left: 62%; top: 35.5svh; }
+.marks .lens-w--1 { left: 62%; top: calc(var(--wy) - 17svh); } .marks .lens-w--2 { left: 79%; top: calc(var(--wy) - 12svh); } .marks .lens-w--3 { left: 71%; top: calc(var(--wy) - 25svh); } .marks .lens-w--4 { left: 88%; top: calc(var(--wy) - 21svh); } .marks .lens-w--5 { left: 58%; top: calc(var(--wy) - 6.5svh); }
 
 /* ---------------------------------------------------------------- the words */
 .chapter--hero .hero-copy { position: relative; display: block; z-index: auto; height: 100vh; height: 100svh; }
 .chapter--hero h1 { position: static; display: block; margin: 0; color: inherit; font-weight: 400; }
 .chapter--hero h1 .h-serif { position: absolute; z-index: 4; left: calc(var(--edge) - 4px); bottom: calc(100svh - var(--wy) + 1.2svh); font: 400 var(--size-title)/1.16 var(--face-display); letter-spacing: -0.012em; padding: 0; white-space: nowrap; }
-.chapter--hero h1 .h-script { position: absolute; z-index: 4; left: var(--edge); bottom: calc(4.6svh + var(--size-text) * 4.7 + 12px); font: 400 clamp(34px, 2.95vw, 60px)/1.2 var(--face-display); letter-spacing: 0; color: var(--ember); transform: none; text-shadow: none; }
+.chapter--hero h1 .h-script { position: absolute; z-index: 4; left: var(--edge); bottom: calc(4.6svh + var(--size-text) * 4.7 + 12px); font: 400 var(--size-script)/1.2 var(--face-display); letter-spacing: 0; color: var(--ember); transform: none; text-shadow: none; }
 .chapter--hero .hero-actions { position: absolute; z-index: 4; left: 37.2vw; bottom: calc(4.6svh + 4px); width: auto; display: flex; flex-wrap: nowrap; gap: 20px; }
 body.landing .chapter--hero .hero-actions .btn-solid { height: 58px; padding: 0 92px 0 22px; }
 body.landing .chapter--hero .hero-actions .btn-ghost { height: 58px; padding: 0 22px; }
@@ -144,11 +145,13 @@ html.loader-on body.landing .appear { animation-delay: calc(var(--d, 0.05s) + 0.
 /* ---------------------------------------------------------------- narrower and shorter computers */
 @media (min-width: 901px) and (max-width: 1279px) {
   .hero-more .rx-meta, .hero-more .scroll-cue { left: 72vw; }
+  .chapter--hero { --wy: min(42svh, 91svh - var(--wh) - var(--size-text) * 6.2 - var(--size-script) * 1.2 - 56px); }
+  .hero-more .lede { width: 32vw; } .chapter--hero h1 .h-script { bottom: calc(4.6svh + var(--size-text) * 6.2 + 12px); }
   .chapter--hero .hero-actions { flex-direction: column; align-items: stretch; gap: 12px; bottom: 4.6svh; }
   body.landing .chapter--hero .hero-actions .btn { height: 50px; }
 }
 @media (min-width: 901px) and (max-height: 760px) {
-  .chapter--hero { --wy: 38svh; --size-title: clamp(44px, 10svh, 84px); } .hero-more .badge { top: calc(var(--header-h) + 1.4svh); }
+  .chapter--hero { --size-title: clamp(44px, 10svh, 84px); } .hero-more .badge { top: calc(var(--header-h) + 1.4svh); }
 }
 
 /* ---------------------------------------------------------------- phones and tablets: the word in two storeys, the line below it, the button in reach */
