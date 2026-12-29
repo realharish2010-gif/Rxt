@@ -320,11 +320,10 @@
     (function step(now) { if (me.run !== token || !box.isConnected) return; var k = still() ? 1 : clamp((now - t0) / D, 0, 1); me.list.forEach(function (p, i) { var o = fresh ? clamp(k * 1.5 - 0.5 * i / me.list.length, 0, 1) : k; me.cur[p.key] = from[p.key] + ((p.on ? 1 : 0.05) - from[p.key]) * ease(o); }); me.sun = fresh ? ease(k) : 1; paint(); if (k < 1) requestAnimationFrame(step); else { me.run = null; glow(); } })(t0 + (still() ? D : 0));
 
     function plan(w, h) {
-      var n = me.list.length, S = small.matches, max = n ? me.list[0].v : 1, slots = [], i, j, r; me.w = w; me.h = h; me.R = S ? 25 : 38; me.N = S ? 120 : 240; me.yH = h * (S ? 0.5 : 0.56); me.A = h * (S ? 0.3 : 0.39);
-      for (i = 0; i < n; i++) slots.push(n < 2 ? 0.6 : 0.05 + 0.88 * i / (n - 1));
-      var take = function (x) { var b = 0; slots.forEach(function (q, k) { if (Math.abs(q - x) < Math.abs(slots[b] - x)) b = k; }); return slots.splice(b, 1)[0]; }, sx = clamp(0.66 / Math.max(5, n), 0.028, 0.1), want = S ? [0.52, 0.16, 0.86] : [0.655, 0.45, 0.88], deep = S ? [0.24, 0.42, 0.36] : [0.2, 0.36, 0.4];
+      var n = me.list.length, S = small.matches, max = n ? me.list[0].v : 1, j, r; me.w = w; me.h = h; me.R = S ? 25 : 38; me.N = S ? 120 : 240; me.yH = h * (S ? 0.5 : 0.56); me.A = h * (S ? 0.3 : 0.39);
+      var sx = clamp(0.66 / Math.max(5, n), 0.028, 0.1), at = S ? [0.52, 0.17, 0.85] : [0.655, 0.472, 0.885], deep = S ? [0.24, 0.42, 0.36] : [0.2, 0.42, 0.4], rest = [0.21, 0.06, 0.77, 0.34, 0.96, 0.56, 0.13];
       me.list.forEach(function (p, k) {
-        p.x = take(k < 3 ? want[k] : [0.2, 0.05, 0.76, 0.33, 0.95][(k - 3) % 5]); p.d = k < 3 ? deep[k] : 0.52 + 0.3 * ((k * 0.618) % 1); p.a = me.A * p.v / max; p.gx = new Float32Array(me.N + 1); p.gr = new Float32Array(me.R);
+        p.x = k < 3 ? at[k] : k < 10 ? rest[k - 3] : 0.03 + 0.94 * ((k * 0.618) % 1); p.d = k < 3 ? deep[k] : 0.52 + 0.3 * ((k * 0.618) % 1); p.a = me.A * p.v / max; p.gx = new Float32Array(me.N + 1); p.gr = new Float32Array(me.R);
         for (j = 0; j <= me.N; j++) p.gx[j] = Math.exp(-Math.pow(Math.abs((-60 + j / me.N * (w + 120)) / w - p.x) / (sx * (k < 3 ? 1.12 : 1)), 1.75)); for (r = 0; r < me.R; r++) p.gr[r] = Math.exp(-Math.pow(Math.abs(r / (me.R - 1) - p.d) / 0.17, 1.9));
       });
     }
