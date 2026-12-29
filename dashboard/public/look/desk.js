@@ -444,7 +444,7 @@
   window.rxtSeals = function () {
     all("canvas.seal", inApp() ? document : page).forEach(function (cv) {
       var w = cv.clientWidth, name = cv.dataset.seal || "", key = name + w + dark(); if (!w || cv._key === key) return; cv._key = key;
-      var d = fit(cv, w, w), g = cv.getContext("2d"), ink = inks(cv), n = seed("rxt" + name), R = cv.width / 2 - d, set = [ink.leaf, ink.gold, ink.red, ink.green], a = Math.floor(n() * 4), b = (a + 1 + Math.floor(n() * 3)) % 4;
+      var d = fit(cv, w, w), g = cv.getContext("2d"), ink = inks(cv), n = seed("rxt" + name), R = (cv.width / 2 - d) * 0.915, set = [ink.leaf, ink.gold, ink.red, ink.green], a = Math.floor(n() * 4), b = (a + 1 + Math.floor(n() * 3)) % 4;
       g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, cv.width, cv.height); g.translate(cv.width / 2, cv.height / 2);
       if (!name) { g.setLineDash([3 * d, 4 * d]); g.strokeStyle = ink.rule; g.lineWidth = d; [0.99, 0.6, 0.24].forEach(function (r) { g.beginPath(); g.arc(0, 0, R * r, 0, TAU); g.stroke(); }); g.setLineDash([]); return; }
       var lobes = 5 + Math.floor(n() * 8), thin = Math.max(0.55 * d, Math.min(d * 0.95, w / 170 * d)), k = w < 80 ? 0.55 : 1, hole = 0.16 + n() * 0.2;
