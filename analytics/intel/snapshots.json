@@ -3680,6 +3680,37 @@
       "reels_skip_rate": "measured"
      },
      "status": "done"
+    },
+    "3d": {
+     "at": "2026-12-29T10:39:01+00:00",
+     "age_h": 72.1,
+     "metrics": {
+      "views": 99,
+      "reach": 72,
+      "likes": 5,
+      "comments": 0,
+      "saved": 0,
+      "shares": 0,
+      "ig_reels_avg_watch_time": 4610,
+      "total_interactions": 5,
+      "ig_reels_video_view_total_time": 359628,
+      "reposts": 0,
+      "reels_skip_rate": 74
+     },
+     "metric_status": {
+      "views": "measured",
+      "reach": "measured",
+      "likes": "measured",
+      "comments": "measured",
+      "saved": "measured",
+      "shares": "measured",
+      "ig_reels_avg_watch_time": "measured",
+      "total_interactions": "measured",
+      "ig_reels_video_view_total_time": "measured",
+      "reposts": "measured",
+      "reels_skip_rate": "measured"
+     },
+     "status": "done"
     }
    }
   },
@@ -4057,6 +4088,37 @@
       "reels_skip_rate": "measured"
      },
      "status": "done"
+    },
+    "1d": {
+     "at": "2026-12-29T10:39:00+00:00",
+     "age_h": 24.1,
+     "metrics": {
+      "views": 42,
+      "reach": 30,
+      "likes": 2,
+      "comments": 0,
+      "saved": 0,
+      "shares": 0,
+      "ig_reels_avg_watch_time": 1944,
+      "total_interactions": 2,
+      "ig_reels_video_view_total_time": 64184,
+      "reposts": 0,
+      "reels_skip_rate": 84.8
+     },
+     "metric_status": {
+      "views": "measured",
+      "reach": "measured",
+      "likes": "measured",
+      "comments": "measured",
+      "saved": "measured",
+      "shares": "measured",
+      "ig_reels_avg_watch_time": "measured",
+      "total_interactions": "measured",
+      "ig_reels_video_view_total_time": "measured",
+      "reposts": "measured",
+      "reels_skip_rate": "measured"
+     },
+     "status": "done"
     }
    }
   },
@@ -4133,7 +4195,12 @@
      "status": "done"
     }
    }
+  },
+  "18025541738969819": {
+   "posted_at": "2026-12-29T10:30:55+00:00",
+   "kind": "reel",
+   "checkpoints": {}
   }
  },
- "updated": "2026-12-29T09:39:03+00:00"
+ "updated": "2026-12-29T10:39:01+00:00"
 }

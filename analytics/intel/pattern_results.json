@@ -1,61 +1,11 @@
 {
  "schema": 1,
- "show-the-stages-from-raw-to-finished": {
-  "reels": 2,
-  "estimate": 1.26,
-  "range80": [
-   0.76,
-   2.09
-  ],
-  "confidence": "low",
-  "verdict": "still testing"
- },
- "open-on-something-that-needs-explaining": {
-  "reels": 3,
-  "estimate": 1.19,
-  "range80": [
-   0.75,
-   1.88
-  ],
-  "confidence": "low",
-  "verdict": "still testing"
- },
- "payoff-delayed-while-it-is-prepared": {
-  "reels": 1,
-  "estimate": 1.28,
-  "range80": [
-   0.73,
-   2.24
-  ],
-  "confidence": "low",
-  "verdict": "still testing"
- },
- "lead-viewer-to-judge-then-turn-it": {
-  "reels": 1,
-  "estimate": 1.44,
-  "range80": [
-   0.82,
-   2.52
-  ],
-  "confidence": "low",
-  "verdict": "still testing"
- },
  "uncannily-specific-moment-viewers-recognise": {
   "reels": 2,
   "estimate": 0.98,
   "range80": [
    0.59,
    1.62
-  ],
-  "confidence": "low",
-  "verdict": "still testing"
- },
- "last-moment-turn-flips-the-story": {
-  "reels": 1,
-  "estimate": 0.99,
-  "range80": [
-   0.57,
-   1.74
   ],
   "confidence": "low",
   "verdict": "still testing"
@@ -70,12 +20,42 @@
   "confidence": "low",
   "verdict": "still testing"
  },
- "open-with-a-bold-claim": {
-  "reels": 2,
-  "estimate": 0.98,
+ "information-acted-out-as-live-drama": {
+  "reels": 5,
+  "estimate": 1.09,
   "range80": [
-   0.59,
-   1.61
+   0.74,
+   1.63
+  ],
+  "confidence": "low",
+  "verdict": "still testing"
+ },
+ "payoff-delayed-while-it-is-prepared": {
+  "reels": 1,
+  "estimate": 1.28,
+  "range80": [
+   0.73,
+   2.24
+  ],
+  "confidence": "low",
+  "verdict": "still testing"
+ },
+ "last-moment-turn-flips-the-story": {
+  "reels": 1,
+  "estimate": 0.99,
+  "range80": [
+   0.57,
+   1.74
+  ],
+  "confidence": "low",
+  "verdict": "still testing"
+ },
+ "lead-viewer-to-judge-then-turn-it": {
+  "reels": 1,
+  "estimate": 1.44,
+  "range80": [
+   0.82,
+   2.52
   ],
   "confidence": "low",
   "verdict": "still testing"
@@ -90,15 +70,35 @@
   "confidence": "low",
   "verdict": "still testing"
  },
- "information-acted-out-as-live-drama": {
-  "reels": 5,
-  "estimate": 1.09,
+ "open-on-something-that-needs-explaining": {
+  "reels": 3,
+  "estimate": 1.19,
   "range80": [
-   0.74,
-   1.63
+   0.75,
+   1.88
   ],
   "confidence": "low",
   "verdict": "still testing"
  },
- "updated": "2026-12-29T09:39:03+00:00"
+ "show-the-stages-from-raw-to-finished": {
+  "reels": 2,
+  "estimate": 1.26,
+  "range80": [
+   0.76,
+   2.09
+  ],
+  "confidence": "low",
+  "verdict": "still testing"
+ },
+ "open-with-a-bold-claim": {
+  "reels": 2,
+  "estimate": 0.98,
+  "range80": [
+   0.59,
+   1.61
+  ],
+  "confidence": "low",
+  "verdict": "still testing"
+ },
+ "updated": "2026-12-29T10:39:20+00:00"
 }
