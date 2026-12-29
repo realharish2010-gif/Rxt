@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "updated_at": "2026-12-29T07:42:50+00:00",
+ "updated_at": "2026-12-29T08:39:30+00:00",
  "counts": {
-  "reel": 39,
+  "reel": 41,
   "feed": 10
  },
  "posts": [
@@ -821,6 +821,86 @@
      "baseline": 42.0,
      "n": 6,
      "log": -0.150282203049338
+    }
+   },
+   "compare_at": null,
+   "score": null
+  },
+  {
+   "media_id": "17902752471395771",
+   "posted_at": "2026-12-01T08:08:36+00:00",
+   "kind": "reel",
+   "format": "reel",
+   "source": "instagram app",
+   "permalink": "https://www.instagram.com/reel/DgZg8JZjKTD/",
+   "hook": "Friends எல்லாரும் Invest பண்றாங்கன்னு நீங்களும் Invest பண்றீங்களா? 🤔",
+   "topic": null,
+   "cta": "Friends எல்லாரும் Invest பண்றாங்கன்னு நீங்களும் Invest பண்றீங்களா? 🤔",
+   "genre": null,
+   "style": null,
+   "slot": null,
+   "post_time": null,
+   "duration_s": null,
+   "length_band": null,
+   "angle": null,
+   "trend_format": null,
+   "viral_trend": null,
+   "viral_element": null,
+   "viral_kept": null,
+   "opening": null,
+   "test": null,
+   "idea_score": null,
+   "template": null,
+   "record": "partial",
+   "hook_type": "question",
+   "structure": "explainer",
+   "cta_type": "none",
+   "topic_cluster": "investing and compounding",
+   "objective": "educate",
+   "values": {
+    "28d": 31
+   },
+   "latest_checkpoint": "28d",
+   "latest": {
+    "views": 31,
+    "reach": 20,
+    "likes": 2,
+    "comments": 0,
+    "saved": 1,
+    "shares": 0,
+    "ig_reels_avg_watch_time": 3291,
+    "total_interactions": 3,
+    "ig_reels_video_view_total_time": 85575,
+    "reposts": 0,
+    "reels_skip_rate": 73.1
+   },
+   "latest_status": {
+    "views": "measured",
+    "reach": "measured",
+    "likes": "measured",
+    "comments": "measured",
+    "saved": "measured",
+    "shares": "measured",
+    "ig_reels_avg_watch_time": "measured",
+    "total_interactions": "measured",
+    "ig_reels_video_view_total_time": "measured",
+    "reposts": "measured",
+    "reels_skip_rate": "measured"
+   },
+   "derived": {
+    "engagement_rate": 0.15,
+    "saves_per_1k_reach": 50.0,
+    "shares_per_1k_reach": 0.0,
+    "hook_hold": 0.269,
+    "views_per_viewer": 1.55
+   },
+   "legacy": false,
+   "lift": {
+    "28d": {
+     "x": 0.74,
+     "baseline": 42,
+     "n": 7,
+     "log": -0.2954642128938359
     }
    },
    "compare_at": null,
@@ -4056,6 +4136,87 @@
    },
    "compare_at": null,
    "score": null
+  },
+  {
+   "media_id": "18120173417163827",
+   "posted_at": "2026-12-29T07:37:57+00:00",
+   "kind": "reel",
+   "format": "reel",
+   "source": "bot",
+   "permalink": "https://www.instagram.com/reel/DhhjsfqzPiW/",
+   "hook": "My maid refused my advance.",
+   "topic": "A ₹30-a-day emergency cushion that lets Shanti say no to a salary advance",
+   "cta": "Shanti, can I borrow your habit?",
+   "genre": "big-number",
+   "style": "photorealism",
+   "slot": "midday",
+   "post_time": "12:30",
+   "duration_s": 25.0,
+   "length_band": "20-30 s",
+   "angle": "educational",
+   "trend_format": null,
+   "viral_trend": null,
+   "viral_element": null,
+   "viral_kept": null,
+   "opening": "original",
+   "test": "structure = debate or opinion, done: a courtroom case where the advance slip argues against Shanti's refusal and the coin answers",
+   "idea_score": 60,
+   "template": null,
+   "record": "full",
+   "hook_type": "story cold open",
+   "structure": "mini story with a twist",
+   "cta_type": "question to comment",
+   "topic_cluster": "saving",
+   "objective": "entertain",
+   "values": {
+    "1h": 127
+   },
+   "latest_checkpoint": "1h",
+   "latest": {
+    "views": 127,
+    "reach": 90,
+    "likes": 0,
+    "comments": 0,
+    "saved": 0,
+    "shares": 0,
+    "ig_reels_avg_watch_time": 6108,
+    "total_interactions": 0,
+    "ig_reels_video_view_total_time": 543639,
+    "reposts": 0,
+    "reels_skip_rate": 39.8
+   },
+   "latest_status": {
+    "views": "measured",
+    "reach": "measured",
+    "likes": "measured",
+    "comments": "measured",
+    "saved": "measured",
+    "shares": "measured",
+    "ig_reels_avg_watch_time": "measured",
+    "total_interactions": "measured",
+    "ig_reels_video_view_total_time": "measured",
+    "reposts": "measured",
+    "reels_skip_rate": "measured"
+   },
+   "derived": {
+    "engagement_rate": 0.0,
+    "saves_per_1k_reach": 0.0,
+    "shares_per_1k_reach": 0.0,
+    "watch_through": 0.244,
+    "hook_hold": 0.602,
+    "views_per_viewer": 1.41
+   },
+   "legacy": false,
+   "lift": {
+    "1h": {
+     "x": 0.78,
+     "baseline": 164,
+     "n": 15,
+     "log": -0.25391520998096345
+    }
+   },
+   "compare_at": null,
+   "score": null
   }
  ],
  "groups": {
@@ -5521,5 +5682,5 @@
    "audience demographics (under 100 followers)"
   ]
  },
- "updated": "2026-12-29T07:42:50+00:00"
+ "updated": "2026-12-29T08:39:30+00:00"
 }

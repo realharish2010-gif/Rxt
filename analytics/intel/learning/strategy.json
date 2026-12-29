@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "version": "20261229",
- "reels_used": 46,
+ "reels_used": 47,
  "old_account_reels": 31,
  "levers": {
   "hook_type": {
@@ -32,12 +32,12 @@
     {
      "option": "relatable situation",
      "goal": "watch",
-     "estimate": 1.26,
+     "estimate": 1.28,
      "n": 7,
      "confidence": "medium",
      "range80": [
-      1.12,
-      1.43
+      1.13,
+      1.45
      ],
      "posts": [
       "18124821218065305",
@@ -79,12 +79,12 @@
     {
      "option": "family and social money",
      "goal": "watch",
-     "estimate": 1.19,
+     "estimate": 1.21,
      "n": 9,
      "confidence": "medium",
      "range80": [
-      1.06,
-      1.33
+      1.07,
+      1.35
      ],
      "posts": [
       "18124821218065305",
@@ -125,12 +125,12 @@
     {
      "option": "under 20 s",
      "goal": "watch",
-     "estimate": 1.16,
+     "estimate": 1.18,
      "n": 7,
      "confidence": "medium",
      "range80": [
-      1.04,
-      1.3
+      1.05,
+      1.32
      ],
      "posts": [
       "18062450498569203",
@@ -149,12 +149,12 @@
     {
      "option": "share or tag a friend",
      "goal": "watch",
-     "estimate": 1.15,
+     "estimate": 1.17,
      "n": 7,
      "confidence": "medium",
      "range80": [
-      1.03,
-      1.29
+      1.04,
+      1.31
      ],
      "posts": [
       "17935801851162485",
@@ -164,30 +164,6 @@
       "18082481090744476",
       "18361950514264147",
       "18471801973191883"
-     ]
-    }
-   ],
-   "ease off": [
-    {
-     "option": "follow",
-     "goal": "watch",
-     "estimate": 0.87,
-     "n": 9,
-     "confidence": "medium",
-     "range80": [
-      0.77,
-      0.98
-     ],
-     "posts": [
-      "18045261791841866",
-      "17941580016406199",
-      "18086366573342861",
-      "18118636574276188",
-      "18128578615923384",
-      "18124785923591526",
-      "18062450498569203",
-      "18242192779325969",
-      "18120934466151321"
      ]
     }
    ]
@@ -222,7 +198,7 @@
  ],
  "genres": {
   "big-number": {
-   "reels": 2,
+   "reels": 3,
    "levers": []
   },
   "desi-family-drama": {
@@ -355,5 +331,5 @@
   }
  ],
  "explore_share": 0.33,
- "updated": "2026-12-29T07:42:50+00:00"
+ "updated": "2026-12-29T08:39:30+00:00"
 }

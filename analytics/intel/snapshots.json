@@ -733,6 +733,37 @@
     "7d": {
      "status": "missed",
      "note": "no reading was taken in time"
+    },
+    "28d": {
+     "at": "2026-12-29T08:39:30+00:00",
+     "age_h": 672.5,
+     "metrics": {
+      "views": 31,
+      "reach": 20,
+      "likes": 2,
+      "comments": 0,
+      "saved": 1,
+      "shares": 0,
+      "ig_reels_avg_watch_time": 3291,
+      "total_interactions": 3,
+      "ig_reels_video_view_total_time": 85575,
+      "reposts": 0,
+      "reels_skip_rate": 73.1
+     },
+     "metric_status": {
+      "views": "measured",
+      "reach": "measured",
+      "likes": "measured",
+      "comments": "measured",
+      "saved": "measured",
+      "shares": "measured",
+      "ig_reels_avg_watch_time": "measured",
+      "total_interactions": "measured",
+      "ig_reels_video_view_total_time": "measured",
+      "reposts": "measured",
+      "reels_skip_rate": "measured"
+     },
+     "status": "done"
     }
    }
   },
@@ -4038,8 +4069,40 @@
   "18120173417163827": {
    "posted_at": "2026-12-29T07:37:57+00:00",
    "kind": "reel",
-   "checkpoints": {}
+   "checkpoints": {
+    "1h": {
+     "at": "2026-12-29T08:39:29+00:00",
+     "age_h": 1.0,
+     "metrics": {
+      "views": 127,
+      "reach": 90,
+      "likes": 0,
+      "comments": 0,
+      "saved": 0,
+      "shares": 0,
+      "ig_reels_avg_watch_time": 6108,
+      "total_interactions": 0,
+      "ig_reels_video_view_total_time": 543639,
+      "reposts": 0,
+      "reels_skip_rate": 39.8
+     },
+     "metric_status": {
+      "views": "measured",
+      "reach": "measured",
+      "likes": "measured",
+      "comments": "measured",
+      "saved": "measured",
+      "shares": "measured",
+      "ig_reels_avg_watch_time": "measured",
+      "total_interactions": "measured",
+      "ig_reels_video_view_total_time": "measured",
+      "reposts": "measured",
+      "reels_skip_rate": "measured"
+     },
+     "status": "done"
+    }
+   }
   }
  },
- "updated": "2026-12-29T07:38:55+00:00"
+ "updated": "2026-12-29T08:39:30+00:00"
 }
