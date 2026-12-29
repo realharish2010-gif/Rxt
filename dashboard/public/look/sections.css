@@ -185,7 +185,7 @@ body.landing .label-copy .note { position: absolute; right: 0; bottom: 0; margin
 .sheets-live .mark { opacity: 0; scale: 1.7; } .sheets-live .is-flat .mark { opacity: 1; scale: 1; }
 .is-flat .mark--2 { transition-delay: 0.1s; } .is-flat .mark--3 { transition-delay: 0.2s; } .is-flat .mark--4 { transition-delay: 0.3s; } .is-flat .mark--5 { transition-delay: 0.4s; }
 .mark.on { background: #12261c; scale: 1.35 !important; transition-delay: 0s !important; }
-body.landing .rx-label { position: relative; width: auto; max-width: none; margin: 0 var(--edge); padding: 0 0 clamp(20px, 3svh, 34px); transform: none !important; border: 0; border-radius: 0; background: none; box-shadow: none; color: #12261c; opacity: 1 !important; font-family: var(--face-text); }
+body.landing .rx-label { position: relative; justify-self: stretch; width: auto; max-width: none; margin: 0 var(--edge); padding: 0 0 clamp(20px, 3svh, 34px); transform: none !important; border: 0; border-radius: 0; background: none; box-shadow: none; color: #12261c; opacity: 1 !important; font-family: var(--face-text); }
 body.landing .rx-label::before { display: none; }
 body.landing .rx-label-head { display: flex; gap: 14px; align-items: baseline; padding: 0 0 8px; border: solid #12261c; border-width: 0 0 2px; font: 500 var(--size-data)/1.3 var(--face-data); letter-spacing: 0; text-transform: none; }
 body.landing .rx-label-head .rx-mark { padding: 0; border: 0; margin: 0; font: italic 400 26px/0.9 var(--face-text); color: #12261c; } body.landing .rx-label-no { font: inherit; color: #6b1f0e; }
@@ -255,13 +255,13 @@ body.landing .stat b { font-weight: 500; color: var(--thread); }
   body.landing .weights { display: block; height: calc(100vw * 2.32); margin-top: 34px; }
   body.landing .weights > div { position: absolute; } .den--1 { left: -7vw; top: 0; width: 88vw; } .den--2 { right: -9vw; top: 80vw; width: 66vw; } .den--3 { left: -4vw; top: 121vw; width: 50vw; } .den--4 { right: 2vw; top: 157vw; width: 40vw; } .den--5 { left: 8vw; top: 185vw; width: 37vw; }
   .den dt { margin-top: 8px; font-size: 22px !important; } .den--1 dt { font-size: 28px !important; } .den--2 dt { font-size: 25px !important; }
-  .lit { font-size: 15px; top: 79%; } .den--1 .lit { top: 65%; font-size: 17px; } .den--2 .lit { top: 72%; }
+  .lit { font-size: 15px; top: 79%; } .den--1 .lit { top: 61%; font-size: 15.5px; } .den--2 .lit { top: 72%; }
   .lamp-rim { box-shadow: inset 0 0 0 1.4px #f6e9a8, inset 0 0 0 4px #06281d, inset 0 0 0 4.8px rgba(125, 240, 176, 0.9), 0 0 0 4px var(--note), 0 0 0 5px var(--ink); }
 
   body.landing .chapter.chapter--routine { padding: 62px 0 40px; }
-  .printing { --bed: calc(54svh - 30px); --col: calc(100vw - 40px); display: block; margin-top: 30px; } .bed { z-index: 2; top: 62px; height: calc(var(--bed) + 30px); padding: 14px 0 16px; background: var(--plate-green); } .proof, .sheets-live .bed::before { height: var(--bed); box-shadow: 4px 5px 0 -1px #cfc19d, 5px 6px 0 -1px #0a3a29, 9px 11px 0 -2px #d9cca9, 10px 12px 0 -2px #0a3a29; }
+  .printing { --bed: calc(54svh - 30px); --col: calc(100vw - 40px); display: block; margin-top: 30px; } .bed { z-index: 2; top: 62px; height: calc(var(--bed) + 30px); padding: 14px 0 16px; } .proof, .sheets-live .bed::before { height: var(--bed); box-shadow: 4px 5px 0 -1px #cfc19d, 5px 6px 0 -1px #0a3a29, 9px 11px 0 -2px #d9cca9, 10px 12px 0 -2px #0a3a29; }
   .sheets-live .bed::before { top: calc(14px + var(--bed) / 2); }
-  .bed::after { content: ""; position: absolute; left: 0; right: 0; top: calc(100% - 1px); height: 26px; background: linear-gradient(var(--plate-green), rgba(11, 74, 51, 0)); }
+  .bed::after { content: ""; position: absolute; z-index: -1; inset: -2px 0 -26px; background: linear-gradient(var(--plate-green) calc(100% - 26px), rgba(11, 74, 51, 0)); }
   body.landing .steps-list li, body.landing .steps-list li:nth-child(even) { width: auto; min-height: 58svh; margin: 0 20px; padding: 26px 0 0; } body.landing .steps-list li:last-child { min-height: 46svh; }
   body.landing .steps-list h3 { font-size: 58px; margin-top: 6px; } body.landing .steps-list p { font-size: 20px; max-width: 32ch; } body.landing .step-link { margin-top: 16px; }
 
