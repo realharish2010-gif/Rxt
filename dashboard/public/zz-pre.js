@@ -1,0 +1,2 @@
+(function(){var u=new URL(document.currentScript.src),r=u.searchParams.get("r")||"";window.__R=r;window.__Q="?"+(u.searchParams.get("q")||"");if(u.searchParams.get("t")==="dark"){window.__dark=1}
+var o=Document.prototype;document.addEventListener("DOMContentLoaded",function(){if(window.__dark)document.documentElement.setAttribute("data-desk","dark")});if(window.__dark)document.documentElement.setAttribute("data-desk","dark")})();

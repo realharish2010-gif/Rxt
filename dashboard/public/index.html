@@ -12,15 +12,15 @@
   <link rel="preload" href="/look/newsreader.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/look/word.svg" as="image" type="image/svg+xml" fetchpriority="high">
   <link rel="preconnect" href="https://raw.githubusercontent.com" crossorigin>
+  <!-- Look: Fresh print. The landing page and the signed-in pages each have their own sheets; loader.js switches them. -->
+  <style>html.desk-wait{background:#e2d7bc}html.desk-wait[data-desk="dark"]{background:#0c1f17}html.desk-wait body{visibility:hidden}</style>
   <script src="/loader.js"></script>
-  <link rel="stylesheet" href="/style.css">
-  <link rel="stylesheet" href="/desk.css">
-  <link rel="stylesheet" href="/dose.css">
-  <link rel="stylesheet" href="/reels.css">
-  <!-- Look: Fresh print. Tokens first, then the opening, then every section below it. -->
   <link rel="stylesheet" href="/look/tokens.css">
-  <link rel="stylesheet" href="/look/opening.css">
-  <link rel="stylesheet" href="/look/sections.css">
+  <link rel="stylesheet" href="/style.css" data-for="landing">
+  <link rel="stylesheet" href="/reels.css" data-for="landing">
+  <link rel="stylesheet" href="/look/opening.css" data-for="landing">
+  <link rel="stylesheet" href="/look/sections.css" data-for="landing">
+  <link rel="stylesheet" href="/look/desk.css" data-for="desk" media="not all">
 </head>
 <body class="landing">
   <!-- First visit per tab: a branded loader (CSS only; loader.js decides if it plays, it always lifts itself). -->
@@ -35,10 +35,6 @@
     <span class="loader-count"></span>
     <span class="loader-word">Filling the prescription</span>
   </div>
-  <!-- Fine film grain over the signed-in pages (decoration). -->
-  <div class="grain" aria-hidden="true"></div>
-  <!-- Engraved money lines behind every page (a mask, so each page tone can colour them). -->
-  <div class="contours" aria-hidden="true"></div>
 
   <!-- Points of interest on the note; look/opening.js keeps them on the engraved capsule (computers). -->
   <div class="hotspots landing-only" data-own hidden>
@@ -50,7 +46,7 @@
   <div class="page">
     <div class="menu-backdrop" aria-hidden="true"></div>
 
-    <header class="header">
+    <header class="header landing-only">
       <a class="logo appear appear--soft" href="#top" style="--d:0.05s" aria-label="RXT Marketing">
         <img class="logo-mark" src="/rxt-logo.png" width="181" height="74" alt="">
         <span class="logo-tag landing-only" aria-hidden="true">Marketing<br>desk</span>
@@ -59,28 +55,39 @@
       <nav id="site-nav" class="sidebar" aria-label="Primary">
         <a href="#/" data-page="overview" class="appear appear--soft" style="--d:0.12s">Overview</a>
         <a href="#/new" data-page="new" class="appear appear--soft" style="--d:0.18s">New post</a>
-        <a href="#/queue" data-page="queue" class="app-only">Queue</a>
-        <a href="#/slots" data-page="slots" class="app-only">Slots</a>
-        <a href="#/genres" data-page="genres" class="app-only">Genres</a>
-        <a href="#/music" data-page="music" class="app-only">Music</a>
-        <a href="#/styles" data-page="styles" class="app-only">Styles</a>
-        <a href="#/posts" data-page="posts" class="app-only">Posts</a>
         <a href="#/analytics" data-page="analytics" class="appear appear--soft" style="--d:0.24s">Analytics</a>
-        <a href="#/learning" data-page="learning" class="app-only">Learning</a>
-        <a href="#/trends" data-page="trends" class="app-only">Trends</a>
-        <a href="#/runs" data-page="runs" class="app-only">Runs</a>
-        <a href="#/alerts" data-page="alerts" class="app-only">Alerts<span class="nav-count" id="alert-count" hidden></span></a>
         <a href="#/reports" data-page="reports" class="appear appear--soft" style="--d:0.30s">Reports</a>
-        <a href="#/audit" data-page="audit" class="app-only">Activity</a>
       </nav>
 
       <div class="header-end">
         <a class="btn btn-solid header-cta appear appear--soft landing-only" href="#signin" data-signin style="--d:0.36s">Sign in</a>
-        <button class="desk-find app-only" type="button" data-find aria-label="Search" title="Search (Ctrl K)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.6 15.6 5 5"/></svg></button>
-        <div class="me app-only" id="me"></div>
         <button class="burger" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Open menu">
           <span></span><span></span><span></span>
         </button>
+      </div>
+    </header>
+
+    <!-- The signed-in pages: five groups, and under them the pages of the group you are in. -->
+    <header class="desk-head app-only">
+      <a class="logo dh-logo" href="#/" aria-label="RXT Marketing, back to the Overview"><img src="/rxt-logo.png" width="181" height="74" alt=""></a>
+      <nav class="dh-nav sidebar" aria-label="Main">
+        <div class="dh-group" data-group="today"><a class="dh-top" href="#/" data-top="today">Today</a>
+          <div class="dh-sub"><a href="#/" data-page="overview">Overview</a><button type="button" data-jump="day">The day</button><button type="button" data-jump="latest">Latest posts</button><button type="button" data-jump="fortnight">Last 14 days</button><button type="button" data-jump="budget">Claude budget</button><button type="button" data-jump="settings">Switches</button><button type="button" data-jump="runs-now">Recent runs</button></div></div>
+        <div class="dh-group" data-group="plan"><a class="dh-top" href="#/queue" data-top="plan">Plan</a>
+          <div class="dh-sub"><a href="#/queue" data-page="queue">Queue</a><a href="#/slots" data-page="slots">Slots</a><a href="#/genres" data-page="genres">Genres</a><a href="#/styles" data-page="styles">Styles</a><a href="#/music" data-page="music">Music</a></div></div>
+        <div class="dh-group" data-group="new"><a class="dh-top" href="#/new" data-top="new">New</a>
+          <div class="dh-sub"><a href="#/new" data-page="new">New post</a><a href="#/new?format=reel">Make a Reel</a><a href="#/new?format=carousel">Make a carousel</a><a href="#/queue">Upload our own</a></div></div>
+        <div class="dh-group" data-group="results"><a class="dh-top" href="#/posts" data-top="results">Results</a>
+          <div class="dh-sub"><a href="#/posts" data-page="posts">Posts</a><a href="#/analytics" data-page="analytics">Analytics</a><a href="#/learning" data-page="learning">Learning</a><a href="#/trends" data-page="trends">Trends</a><a href="#/reports" data-page="reports">Reports</a></div></div>
+        <div class="dh-group" data-group="desk"><a class="dh-top" href="#/runs" data-top="desk">Desk<span class="dh-dot" data-alert-dot hidden></span></a>
+          <div class="dh-sub"><a href="#/runs" data-page="runs">Runs</a><a href="#/alerts" data-page="alerts">Alerts<span class="nav-count" id="alert-count" hidden></span></a><a href="#/audit" data-page="audit">Activity</a></div></div>
+      </nav>
+      <div class="dh-end">
+        <span class="dh-clock" id="desk-clock" title="The time in India"></span>
+        <button class="dh-find" type="button" data-find aria-label="Search" title="Search (Ctrl K)"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.4 15.4 5.6 5.6"/></svg><span aria-hidden="true">Search</span><kbd aria-hidden="true">Ctrl K</kbd></button>
+        <button class="dh-mode" type="button" id="desk-mode"><i aria-hidden="true"></i></button>
+        <div class="me" id="me"></div>
+        <button type="button" class="dh-all" id="tab-more" aria-controls="more-sheet" aria-expanded="false" aria-label="All pages"><i aria-hidden="true"></i></button>
       </div>
     </header>
 
@@ -270,29 +277,45 @@
     <main id="page" class="app-only" tabindex="-1"></main>
 
 <nav class="tabbar app-only" aria-label="Main">
-      <a href="#/" data-page="overview"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10.5 12 3.8l8.5 6.7"/><path d="M5.5 9v10.2c0 .7.5 1.2 1.2 1.2h3.6v-6h3.4v6h3.6c.7 0 1.2-.5 1.2-1.2V9"/></svg><span>Home</span></a>
-      <a href="#/queue" data-page="queue"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 9.8h17M8 3.2v3.4M16 3.2v3.4"/><path d="M8 14h3.5M8 17h6"/></svg><span>Queue</span></a>
-      <a href="#/new" data-page="new" class="tab-new" id="tab-new" aria-label="New post"><span class="tab-new-btn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.5v13M5.5 12h13"/></svg></span><span>New</span></a>
-      <a href="#/posts" data-page="posts"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7.2" height="7.2" rx="1.6"/><rect x="13.3" y="3.5" width="7.2" height="7.2" rx="1.6"/><rect x="3.5" y="13.3" width="7.2" height="7.2" rx="1.6"/><rect x="13.3" y="13.3" width="7.2" height="7.2" rx="1.6"/></svg><span>Posts</span></a>
-      <button type="button" class="tab-more" id="tab-more" aria-controls="more-sheet" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5.5" cy="12" r="1.3" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.3" fill="currentColor" stroke="none"/><circle cx="18.5" cy="12" r="1.3" fill="currentColor" stroke="none"/></svg><span>More</span><span class="tab-dot" id="more-dot" hidden></span></button>
+      <i class="tab-coin" aria-hidden="true"></i>
+      <a href="#/" data-top="today"><span>Today</span></a>
+      <a href="#/queue" data-top="plan"><span>Plan</span></a>
+      <a href="#/new" data-top="new" id="tab-new" aria-label="New post"><span>New</span></a>
+      <a href="#/posts" data-top="results"><span>Results</span></a>
+      <a href="#/runs" data-top="desk"><span>Desk<span class="tab-dot" id="more-dot" data-alert-dot hidden></span></span></a>
     </nav>
 
     <div class="more-sheet app-only" id="more-sheet" hidden>
-      <div class="more-box" role="dialog" aria-modal="true" aria-label="More pages">
+      <div class="more-box" role="dialog" aria-modal="true" aria-label="All pages">
         <span class="more-grip" aria-hidden="true"></span>
-        <nav class="more-links" aria-label="More pages">
-        <a href="#/slots" data-page="slots"><span class="more-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.2 1.9"/><path d="M4.5 4.5 7 7M19.5 4.5 17 7"/></svg></span><span class="more-txt"><b>Slots</b><small>How many posts a day, and what each one is</small></span><span class="more-chev"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></span></a>
-        <a href="#/genres" data-page="genres"><span class="more-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="3.5" width="15" height="17" rx="2.2"/><path d="m10 9 5 3-5 3z"/></svg></span><span class="more-txt"><b>Genres</b><small>Your kinds of Reel, each with its own prompt</small></span><span class="more-chev"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></span></a>
-        <a href="#/music" data-page="music"><span class="more-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5.5l10.5-2v12.5"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17" cy="16" r="2.5"/></svg></span><span class="more-txt"><b>Music</b><small>Your tracks and which genres play them</small></span><span class="more-chev"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></span></a>
-        <a href="#/styles" data-page="styles"><span class="more-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="9" cy="10" r="1.3"/><circle cx="14.5" cy="8.8" r="1.3"/><circle cx="15.8" cy="13.8" r="1.3"/><path d="M12 20.5a2 2 0 0 1 0-4h1.5"/></svg></span><span class="more-txt"><b>Styles</b><small>How Reels look, and the skills behind them</small></span><span class="more-chev"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></span></a>
-        <a href="#/analytics" data-page="analytics"><span class="more-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20.5h16"/><path d="M6.5 16.5v-5M11 16.5V7M15.5 16.5v-7M20 16.5V4.5" /></svg></span><span class="more-txt"><b>Analytics</b><small>Why posts work, growth checks</small></span><span class="more-chev"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></span></a>
-        <a href="#/learning" data-page="learning"><span class="more-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0-3.5 10.9V17h7v-3.1A6 6 0 0 0 12 3z"/><path d="M9.5 20.5h5"/></svg></span><span class="more-txt"><b>Learning</b><small>What the bot learned and changed</small></span><span class="more-chev"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></span></a>
-        <a href="#/trends" data-page="trends"><span class="more-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 17.5 9 12l4 4 7.5-8.5"/><path d="M15 7.5h5.5V13"/></svg></span><span class="more-txt"><b>Trends</b><small>Instagram formats working now</small></span><span class="more-chev"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></span></a>
-        <a href="#/runs" data-page="runs"><span class="more-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span><span class="more-txt"><b>Runs</b><small>Every bot run and its steps</small></span><span class="more-chev"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></span></a>
-        <a href="#/alerts" data-page="alerts"><span class="more-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.2 16.5V11a5.8 5.8 0 0 1 11.6 0v5.5l1.7 2H4.5z"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/></svg></span><span class="more-txt"><b>Alerts<span class="nav-count" id="alert-count-more" hidden></span></b><small>Problems the bot has flagged</small></span><span class="more-chev"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></span></a>
-        <a href="#/reports" data-page="reports"><span class="more-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5h7.5l4.5 4.5v12.5H6.5z"/><path d="M13.5 3.5V8.5h5M9.5 13h6M9.5 16.5h6"/></svg></span><span class="more-txt"><b>Reports</b><small>Weekly recaps and reviews</small></span><span class="more-chev"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></span></a>
-        <a href="#/audit" data-page="audit"><span class="more-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h2M4 12h2M4 18h2M9.5 6H20M9.5 12H20M9.5 18H20"/></svg></span><span class="more-txt"><b>Activity</b><small>Who did what, and when</small></span><span class="more-chev"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></span></a>
+        <nav class="more-links" aria-label="All pages">
+          <section><h2>Today</h2>
+            <a href="#/" data-page="overview"><b>Overview</b><small>The day so far, and what waits for you</small></a>
+          </section>
+          <section><h2>Plan</h2>
+            <a href="#/queue" data-page="queue"><b>Queue</b><small>Your own Reels, photos and carousels</small></a>
+            <a href="#/slots" data-page="slots"><b>Slots</b><small>How many posts a day, and what each one is</small></a>
+            <a href="#/genres" data-page="genres"><b>Genres</b><small>Your kinds of Reel, each with its own prompt</small></a>
+            <a href="#/styles" data-page="styles"><b>Styles</b><small>How Reels look, and the skills behind them</small></a>
+            <a href="#/music" data-page="music"><b>Music</b><small>Your tracks and which genres play them</small></a>
+          </section>
+          <section><h2>New</h2>
+            <a href="#/new" data-page="new"><b>New post</b><small>Make a post right now</small></a>
+          </section>
+          <section><h2>Results</h2>
+            <a href="#/posts" data-page="posts"><b>Posts</b><small>Every post with its slides, caption and numbers</small></a>
+            <a href="#/analytics" data-page="analytics"><b>Analytics</b><small>Why posts work, growth checks</small></a>
+            <a href="#/learning" data-page="learning"><b>Learning</b><small>What the bot learned and changed</small></a>
+            <a href="#/trends" data-page="trends"><b>Trends</b><small>Instagram formats working now</small></a>
+            <a href="#/reports" data-page="reports"><b>Reports</b><small>Weekly recaps and reviews</small></a>
+          </section>
+          <section><h2>Desk</h2>
+            <a href="#/runs" data-page="runs"><b>Runs</b><small>Every bot run and its steps</small></a>
+            <a href="#/alerts" data-page="alerts"><b>Alerts<span class="nav-count" id="alert-count-more" hidden></span></b><small>Problems the bot has flagged</small></a>
+            <a href="#/audit" data-page="audit"><b>Activity</b><small>Who did what, and when</small></a>
+          </section>
         </nav>
+        <button type="button" class="more-mode" data-mode></button>
         <div class="more-me" id="more-me"></div>
       </div>
     </div>
@@ -329,13 +352,7 @@
   <!-- intel.js, find.js, the landing page's scripts and the 3D are fetched when they are needed (app.js, loader.js) -->
   <script src="/landing.js"></script>
   <script src="/markdown.js"></script>
-  <script src="/dose-capsule.js"></script>
-  <script src="/dose.js"></script>
+  <script src="/look/desk.js"></script>
   <script src="/app.js"></script>
-  <script src="/motion.js"></script>
-  <script src="/app-art.js"></script>
-  <script src="/app-story.js"></script>
-  <script src="/app-vault.js"></script>
-  <script src="/magnet.js"></script>
 </body>
 </html>

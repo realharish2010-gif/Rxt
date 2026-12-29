@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#e2d7bc">
+  <meta name="color-scheme" content="light dark">
+  <title>RXT Marketing — Instagram on Autopilot</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/png" href="/favicon-64.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/look/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/look/word.svg" as="image" type="image/svg+xml" fetchpriority="high">
+  <link rel="preconnect" href="https://raw.githubusercontent.com" crossorigin>
+  <!-- Look: Fresh print. The landing page and the signed-in pages each have their own sheets; loader.js switches them. -->
+  <style>html.desk-wait{background:#e2d7bc}html.desk-wait[data-desk="dark"]{background:#0c1f17}html.desk-wait body{visibility:hidden}</style>
+  <script src="/zz-mock.js?1798527226"></script>
+  <script src="/loader.js?1798527226"></script>
+  <link rel="stylesheet" href="/look/tokens.css?1798527226">
+  <link rel="stylesheet" href="/style.css" data-for="landing">
+  <link rel="stylesheet" href="/reels.css" data-for="landing">
+  <link rel="stylesheet" href="/look/opening.css?1798527226" data-for="landing">
+  <link rel="stylesheet" href="/look/sections.css?1798527226" data-for="landing">
+  <link rel="stylesheet" href="/look/desk.css?1798527226" data-for="desk" media="not all">
+</head>
+<body class="landing">
+  <!-- First visit per tab: a branded loader (CSS only; loader.js decides if it plays, it always lifts itself). -->
+  <div class="loader" aria-hidden="true">
+    <div class="loader-mark">
+      <svg viewBox="0 0 120 120" fill="none" stroke-linecap="square" stroke-linejoin="miter">
+        <circle class="loader-ring" cx="60" cy="60" r="54"/>
+        <path class="loader-r" d="M38 88 V30 H62 C74 30 80 37 80 46 C80 55 74 62 62 62 H38"/>
+        <path class="loader-x" d="M58 62 L88 94 M88 66 L62 94"/>
+      </svg>
+    </div>
+    <span class="loader-count"></span>
+    <span class="loader-word">Filling the prescription</span>
+  </div>
+
+  <!-- Points of interest on the note; look/opening.js keeps them on the engraved capsule (computers). -->
+  <div class="hotspots landing-only" data-own hidden>
+    <button type="button" class="hotspot" data-spot="green" aria-describedby="spot-green"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-card" id="spot-green" role="tooltip"><b>The emerald half</b>The plan: slots, formats and genres, set from the dashboard.</span></button>
+    <button type="button" class="hotspot" data-spot="gold" aria-describedby="spot-gold"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-card" id="spot-gold" role="tooltip"><b>The gold half</b>The results: every post measured three days after it goes out.</span></button>
+    <button type="button" class="hotspot" data-spot="seam" aria-describedby="spot-seam"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-card" id="spot-seam" role="tooltip"><b>The seam</b>You. Preview, approve or step in before anything goes live.</span></button>
+  </div>
+
+  <div class="page">
+    <div class="menu-backdrop" aria-hidden="true"></div>
+
+    <header class="header landing-only">
+      <a class="logo appear appear--soft" href="#top" style="--d:0.05s" aria-label="RXT Marketing">
+        <img class="logo-mark" src="/rxt-logo.png" width="181" height="74" alt="">
+        <span class="logo-tag landing-only" aria-hidden="true">Marketing<br>desk</span>
+      </a>
+
+      <nav id="site-nav" class="sidebar" aria-label="Primary">
+        <a href="#/" data-page="overview" class="appear appear--soft" style="--d:0.12s">Overview</a>
+        <a href="#/new" data-page="new" class="appear appear--soft" style="--d:0.18s">New post</a>
+        <a href="#/analytics" data-page="analytics" class="appear appear--soft" style="--d:0.24s">Analytics</a>
+        <a href="#/reports" data-page="reports" class="appear appear--soft" style="--d:0.30s">Reports</a>
+      </nav>
+
+      <div class="header-end">
+        <a class="btn btn-solid header-cta appear appear--soft landing-only" href="#signin" data-signin style="--d:0.36s">Sign in</a>
+        <button class="burger" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Open menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- The signed-in pages: five groups, and under them the pages of the group you are in. -->
+    <header class="desk-head app-only">
+      <a class="logo dh-logo" href="#/" aria-label="RXT Marketing, back to the Overview"><img src="/rxt-logo.png" width="181" height="74" alt=""></a>
+      <nav class="dh-nav sidebar" aria-label="Main">
+        <div class="dh-group" data-group="today"><a class="dh-top" href="#/" data-top="today">Today</a>
+          <div class="dh-sub"><a href="#/" data-page="overview">Overview</a><button type="button" data-jump="day">The day</button><button type="button" data-jump="latest">Latest posts</button><button type="button" data-jump="fortnight">Last 14 days</button><button type="button" data-jump="budget">Claude budget</button><button type="button" data-jump="settings">Switches</button><button type="button" data-jump="runs-now">Recent runs</button></div></div>
+        <div class="dh-group" data-group="plan"><a class="dh-top" href="#/queue" data-top="plan">Plan</a>
+          <div class="dh-sub"><a href="#/queue" data-page="queue">Queue</a><a href="#/slots" data-page="slots">Slots</a><a href="#/genres" data-page="genres">Genres</a><a href="#/styles" data-page="styles">Styles</a><a href="#/music" data-page="music">Music</a></div></div>
+        <div class="dh-group" data-group="new"><a class="dh-top" href="#/new" data-top="new">New</a>
+          <div class="dh-sub"><a href="#/new" data-page="new">New post</a><a href="#/new?format=reel">Make a Reel</a><a href="#/new?format=carousel">Make a carousel</a><a href="#/queue">Upload our own</a></div></div>
+        <div class="dh-group" data-group="results"><a class="dh-top" href="#/posts" data-top="results">Results</a>
+          <div class="dh-sub"><a href="#/posts" data-page="posts">Posts</a><a href="#/analytics" data-page="analytics">Analytics</a><a href="#/learning" data-page="learning">Learning</a><a href="#/trends" data-page="trends">Trends</a><a href="#/reports" data-page="reports">Reports</a></div></div>
+        <div class="dh-group" data-group="desk"><a class="dh-top" href="#/runs" data-top="desk">Desk<span class="dh-dot" data-alert-dot hidden></span></a>
+          <div class="dh-sub"><a href="#/runs" data-page="runs">Runs</a><a href="#/alerts" data-page="alerts">Alerts<span class="nav-count" id="alert-count" hidden></span></a><a href="#/audit" data-page="audit">Activity</a></div></div>
+      </nav>
+      <div class="dh-end">
+        <span class="dh-clock" id="desk-clock" title="The time in India"></span>
+        <button class="dh-find" type="button" data-find aria-label="Search" title="Search (Ctrl K)"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.4 15.4 5.6 5.6"/></svg><span aria-hidden="true">Search</span><kbd aria-hidden="true">Ctrl K</kbd></button>
+        <button class="dh-mode" type="button" id="desk-mode"><i aria-hidden="true"></i></button>
+        <div class="me" id="me"></div>
+        <button type="button" class="dh-all" id="tab-more" aria-controls="more-sheet" aria-expanded="false" aria-label="All pages"><i aria-hidden="true"></i></button>
+      </div>
+    </header>
+
+    <main class="hero landing-only" id="top">
+      <!-- The opening: a sheet of money straight off the press. One red line comes in as a heartbeat, runs round the portrait and
+           prints it: green, then ochre, then red, then foil (look/opening.js draws the lines; the plates are pictures). -->
+      <section class="chapter chapter--hero plated" data-tone="paper" data-sheet="note" data-chapter="0" aria-labelledby="hero-title">
+        <div class="ground" aria-hidden="true"></div>
+        <!-- The lens: a loupe that follows the mouse and shows what is printed too small to see (lando.js). -->
+        <div class="hero-lens" aria-hidden="true">
+          <span class="lens-lines"></span>
+          <span class="lens-rosette"></span>
+          <span class="lens-w lens-w--1">Shares <b>×5</b></span>
+          <span class="lens-w lens-w--2">Saves <b>×3</b></span>
+          <span class="lens-w lens-w--3">Comments <b>×2</b></span>
+          <span class="lens-w lens-w--4">Reach <b>×1</b></span>
+          <span class="lens-w lens-w--5">No. 001 · Measured after 3 days</span>
+        </div>
+        <div class="press" aria-hidden="true">
+          <span class="foil"></span>
+          <canvas class="beat"></canvas>
+          <div class="portrait">
+            <div class="turn turn--ochre"><canvas></canvas></div>
+            <div class="turn turn--green"><canvas></canvas></div>
+            <canvas class="rim"></canvas>
+            <div class="capsule">
+              <picture class="half half--gold"><source media="(max-width: 900px)" srcset="/look/half-gold-s.webp"><img src="/look/half-gold.webp" width="976" height="744" alt="" decoding="async"></picture>
+              <picture class="half half--green"><source media="(max-width: 900px)" srcset="/look/half-green-s.webp"><img src="/look/half-green.webp" width="976" height="744" alt="" decoding="async"></picture>
+            </div>
+            <img class="coin" src="/look/coin-1.webp" width="372" height="273" alt="" decoding="async"><img class="coin" src="/look/coin-2.webp" width="336" height="183" alt="" decoding="async"><img class="coin" src="/look/coin-3.webp" width="348" height="315" alt="" decoding="async"><img class="coin" src="/look/coin-4.webp" width="288" height="285" alt="" decoding="async">
+          </div>
+        </div>
+        <div class="hero-copy">
+          <h1 id="hero-title">
+            <span class="sr-only">RXT's Instagram, on Autopilot with you in charge</span>
+            <span class="headline-line h-serif" aria-hidden="true"><span class="appear appear--mask" style="--d:0.04s">RXT's Instagram, on</span></span>
+            <span class="headline-line h-display" aria-hidden="true"><img class="appear appear--mask" style="--d:0.02s" src="/look/word.svg" width="623" height="185" alt=""></span>
+            <span class="h-script appear appear--write" style="--d:0.5s" aria-hidden="true">with you in charge</span>
+          </h1>
+          <div class="hero-actions">
+            <a class="btn btn-solid appear appear--btn" href="#signin" data-signin style="--d:0.3s">Sign in to the dashboard<i aria-hidden="true"></i></a>
+            <a class="btn btn-ghost appear appear--btn" href="#/analytics" style="--d:0.4s">See what's working</a>
+          </div>
+        </div>
+        <div class="hero-more">
+          <span class="badge appear appear--soft" style="--d:0.16s">RXT Financial Health Clinic <i>/</i> Marketing desk</span>
+          <p class="lede appear appear--soft" style="--d:0.24s">Plan, make and post three times a day. Preview every slide, approve what goes live, and see what works by type, slot and format.</p>
+          <p class="rx-meta" aria-label="Prescription">
+            <span><small>Dose</small>3 posts a day</span>
+            <span><small>Slots</small>Morning · Midday · Evening</span>
+            <span class="rx-meta-tz"><small>Clock</small>IST</span>
+          </p>
+          <a class="scroll-cue" href="#reels"><span>The full prescription</span><i aria-hidden="true"></i></a>
+          <img class="three" src="/look/three.svg" width="132" height="132" alt="" aria-hidden="true" loading="lazy">
+        </div>
+      </section>
+
+      <!-- Featured Reels: a strip of stamps on the green plate. The one in the middle is in full colour, the ones beside it are engraved.
+           reels.js builds the shelf from reels/reels.json. -->
+      <section class="reels" id="reels" data-tone="ink" data-sheet="green" aria-labelledby="reels-title" aria-roledescription="carousel">
+        <div class="reels-light" aria-hidden="true"></div>
+        <div class="reels-head" data-reveal>
+          <h2 id="reels-title" data-cut><span class="line">Fresh from</span> <em><span class="sr-only">the feed</span><span class="cut" aria-hidden="true"><picture class="cut-side"><source media="(max-width: 900px)" srcset="/look/words/feed-s-side.svg" width="555" height="218"><img src="/look/words/feed-side.svg" width="1022" height="106" alt="" loading="lazy" decoding="async"></picture><picture class="cut-face"><source media="(max-width: 900px)" srcset="/look/words/feed-s-face.svg" width="555" height="218"><img src="/look/words/feed-face.svg" width="1022" height="106" alt="" loading="lazy" decoding="async"></picture></span></em></h2>
+          <p>Seven Reels made and posted by the desk. None runs past 25 seconds.</p>
+        </div>
+        <div class="reels-shelf">
+        <ul class="reels-rail"><li class="reels-hush" role="presentation" aria-hidden="true"></li></ul>
+        <div class="reels-nav">
+          <button type="button" class="reels-prev" aria-label="Previous Reel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 5.5-6.5 6.5 6.5 6.5"/></svg></button>
+          <div class="reels-dots" role="group" aria-label="Choose a Reel"></div>
+          <button type="button" class="reels-next" aria-label="Next Reel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.5 5.5 6.5 6.5-6.5 6.5"/></svg></button>
+        </div>
+        </div>
+        <p class="reels-said sr-only" aria-live="polite"></p>
+      </section>
+
+      <!-- The formula: five denominations, as large as what they count for. A lamp goes over the paper (look/sections.js): it follows the
+           mouse or a finger, and by itself the scroll, and shows what is hidden in the paper. Without it, every word is still here. -->
+      <section class="chapter chapter--formula" id="formula" data-tone="paper" data-sheet="note" data-chapter="1" aria-labelledby="formula-title">
+        <div class="formula-in">
+          <p class="eyebrow"><span class="eyebrow-no">01</span> The formula</p>
+          <h2 class="statement" id="formula-title" data-words>Every post is measured. The next one learns.</h2>
+          <p class="note">Three days after a post goes out, its reach, saves, shares and comments come back and are weighed. The calendar then leans toward what worked, and keeps trying a few new ideas.</p>
+          <dl class="weights" aria-label="How a post is scored">
+          <div class="den den--1" data-lit="One share counts five times"><dt>Shares</dt><dd><img class="lathe" src="/look/lathe-5.svg" width="1000" height="1000" alt="" loading="lazy" decoding="async"><span class="sr-only">×5</span><span class="cut" aria-hidden="true"><picture class="cut-side"><img src="/look/words/x5-side.svg" width="177" height="103" alt="" loading="lazy" decoding="async"></picture><picture class="cut-face"><img src="/look/words/x5-face.svg" width="177" height="103" alt="" loading="lazy" decoding="async"></picture></span></dd></div>
+          <div class="den den--2" data-lit="One save counts three times"><dt>Saves</dt><dd><img class="lathe" src="/look/lathe-3.svg" width="1000" height="1000" alt="" loading="lazy" decoding="async"><span class="sr-only">×3</span><span class="cut" aria-hidden="true"><picture class="cut-side"><img src="/look/words/x3-side.svg" width="177" height="104" alt="" loading="lazy" decoding="async"></picture><picture class="cut-face"><img src="/look/words/x3-face.svg" width="177" height="104" alt="" loading="lazy" decoding="async"></picture></span></dd></div>
+          <div class="den den--3" data-lit="One comment counts twice"><dt>Comments</dt><dd><img class="lathe" src="/look/lathe-2.svg" width="1000" height="1000" alt="" loading="lazy" decoding="async"><span class="sr-only">×2</span><span class="cut" aria-hidden="true"><picture class="cut-side"><img src="/look/words/x2-side.svg" width="175" height="102" alt="" loading="lazy" decoding="async"></picture><picture class="cut-face"><img src="/look/words/x2-face.svg" width="175" height="102" alt="" loading="lazy" decoding="async"></picture></span></dd></div>
+          <div class="den den--4" data-lit="Counts once"><dt>Reach</dt><dd><img class="lathe" src="/look/lathe-1.svg" width="1000" height="1000" alt="" loading="lazy" decoding="async"><span class="sr-only">×1</span><span class="cut" aria-hidden="true"><picture class="cut-side"><img src="/look/words/x1-side.svg" width="166" height="99" alt="" loading="lazy" decoding="async"></picture><picture class="cut-face"><img src="/look/words/x1-face.svg" width="166" height="99" alt="" loading="lazy" decoding="async"></picture></span></dd></div>
+          <div class="den den--5" data-lit="Counts once"><dt>Likes</dt><dd><img class="lathe" src="/look/lathe-1b.svg" width="1000" height="1000" alt="" loading="lazy" decoding="async"><span class="sr-only">×1</span><span class="cut" aria-hidden="true"><picture class="cut-side"><img src="/look/words/x1-side.svg" width="166" height="99" alt="" loading="lazy" decoding="async"></picture><picture class="cut-face"><img src="/look/words/x1-face.svg" width="166" height="99" alt="" loading="lazy" decoding="async"></picture></span></dd></div>
+          </dl>
+        </div>
+      </section>
+
+      <!-- The routine: one post goes through a press in four passes, one per step, as the steps scroll by (look/sections.js). -->
+      <section class="chapter chapter--routine" id="routine" data-tone="ink" data-sheet="green" data-chapter="2" aria-labelledby="routine-title">
+        <div class="routine-head">
+          <p class="eyebrow"><span class="eyebrow-no">02</span> The routine</p>
+          <h2 id="routine-title" data-cut><span class="line">Four steps,</span> <em><span class="sr-only">every slot</span><span class="cut" aria-hidden="true"><picture class="cut-side"><source media="(max-width: 900px)" srcset="/look/words/slot-s-side.svg" width="704" height="221"><img src="/look/words/slot-side.svg" width="1245" height="111" alt="" loading="lazy" decoding="async"></picture><picture class="cut-face"><source media="(max-width: 900px)" srcset="/look/words/slot-s-face.svg" width="704" height="221"><img src="/look/words/slot-face.svg" width="1245" height="111" alt="" loading="lazy" decoding="async"></picture></span></em></h2>
+        </div>
+        <div class="printing">
+          <div class="bed" aria-hidden="true">
+            <div class="proof">
+              <div class="pass pass--plan"><picture><source media="(max-width: 900px)" srcset="/look/pass-plan-s.webp"><source type="image/avif" srcset="/look/pass-plan.avif"><img src="/look/pass-plan-s.webp" width="1080" height="1350" alt="" loading="lazy" decoding="async"></picture></div>
+              <div class="pass pass--make"><picture><source media="(max-width: 900px)" srcset="/look/pass-make-s.webp"><source type="image/avif" srcset="/look/pass-make.avif"><img src="/look/pass-make-s.webp" width="1080" height="1350" alt="" loading="lazy" decoding="async"></picture></div>
+              <div class="pass pass--approve"><picture><source media="(max-width: 900px)" srcset="/look/pass-approve-s.webp"><source type="image/avif" srcset="/look/pass-approve.avif"><img src="/look/pass-approve-s.webp" width="1080" height="1350" alt="" loading="lazy" decoding="async"></picture></div>
+              <div class="pass pass--learn"><picture><source media="(max-width: 900px)" srcset="/look/pass-learn-s.webp"><source type="image/avif" srcset="/look/pass-learn.avif"><img src="/look/pass-learn-s.webp" width="1080" height="1350" alt="" loading="lazy" decoding="async"></picture></div>
+              <i class="roller"></i>
+            </div>
+          </div>
+          <ol class="steps-list">
+            <li><span class="step-no">01</span><h3>Plan</h3><p>The calendar picks the slot, the format and the topic, inside the daily limits.</p><a class="step-link" href="#/slots">Slots</a></li>
+            <li><span class="step-no">02</span><h3>Make</h3><p>A carousel or a Reel is made in RXT's style, with its caption and tags.</p><a class="step-link" href="#/styles">Styles</a></li>
+            <li><span class="step-no">03</span><h3>Approve</h3><p>Posts go out on their own, or wait for someone to preview every slide and approve.</p><a class="step-link" href="#/">Overview</a></li>
+            <li><span class="step-no">04</span><h3>Learn</h3><p>The numbers come back after three days and steer the next pick.</p><a class="step-link" href="#/analytics">Analytics</a></li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- The foil strip: two giant rows that slide with scroll, and a signature that writes itself (decoration, lando.js). -->
+      <div class="band" aria-hidden="true">
+        <div class="band-row band-row--serif"><div class="band-track"><span>Plan it · Make it · Approve it · Learn from it · </span><span>Plan it · Make it · Approve it · Learn from it · </span></div></div>
+        <div class="band-row band-row--caps"><div class="band-track"><span>Three posts a day, every day · </span><span>Three posts a day, every day · </span></div></div>
+        <span class="band-sign">RXT</span>
+      </div>
+
+      <!-- House rules: a crumpled note smooths flat with the scroll, and the rules it carries are numbered on it (look/sections.js). -->
+      <section class="chapter chapter--label" id="label" data-tone="paper" data-sheet="ochre" data-chapter="3" aria-labelledby="label-title">
+        <div class="label-copy">
+          <p class="eyebrow"><span class="eyebrow-no">03</span> On the label</p>
+          <h2 id="label-title" data-cut><span class="sr-only">House rules,</span><span class="cut" aria-hidden="true"><picture class="cut-side"><source media="(max-width: 900px)" srcset="/look/words/house-s-side.svg" width="733" height="239"><img src="/look/words/house-side.svg" width="1475" height="129" alt="" loading="lazy" decoding="async"></picture><picture class="cut-face"><source media="(max-width: 900px)" srcset="/look/words/house-s-face.svg" width="733" height="239"><img src="/look/words/house-face.svg" width="1475" height="129" alt="" loading="lazy" decoding="async"></picture></span> <em class="line">kept for you</em></h2>
+          <p class="note">The limits are built in. Anyone on the team can still step in with a post of their own, and every action carries a name.</p>
+        </div>
+        <div class="flatten">
+          <div class="flatten-stage">
+            <div class="crisp" aria-hidden="true">
+              <div class="crisp-in">
+                <img class="crisp-still" src="/look/flat/still.webp" width="1600" height="900" alt="" loading="lazy" decoding="async">
+                <canvas width="1600" height="900"></canvas>
+                <i class="mark mark--1">1</i><i class="mark mark--2">2</i><i class="mark mark--3">3</i><i class="mark mark--4">4</i><i class="mark mark--5">5</i>
+              </div>
+            </div>
+            <div class="rx-label" role="group" aria-label="The daily limits">
+              <div class="rx-label-head"><span class="rx-mark" aria-hidden="true">Rx</span><span>RXT Marketing desk</span><span class="rx-label-no">No. 001</span></div>
+              <dl>
+                <div data-rule="1"><dt data-n="1">Dose</dt><dd>3 posts a day</dd></div>
+                <div data-rule="2"><dt data-n="2">Interval</dt><dd>At least 150 minutes apart</dd></div>
+                <div data-rule="3"><dt data-n="3">Slots</dt><dd>One each: morning, midday, evening</dd></div>
+                <div data-rule="4"><dt data-n="4">Review</dt><dd>Every post measured after 3 days</dd></div>
+                <div data-rule="5"><dt data-n="5">Record</dt><dd>Every action logged by name</dd></div>
+              </dl>
+              <div class="rx-label-sign"><span class="rx-signature" aria-hidden="true">RXT</span><small>Educational content only. Not personalised financial advice.</small></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="chapter chapter--handover" id="handover" data-tone="ink" data-sheet="ink" data-chapter="4" aria-labelledby="handover-title">
+        <div class="handover-stage">
+          <div class="handover-copy">
+            <p class="eyebrow"><span class="eyebrow-no">04</span> The handover</p>
+            <h2 id="handover-title" data-cut><span class="ho-call">Your call</span> <span class="ho-meets">meets</span> <em><span class="sr-only">its work.</span><span class="cut" aria-hidden="true"><picture class="cut-side"><source media="(max-width: 900px)" srcset="/look/words/work-s-side.svg" width="735" height="223"><img src="/look/words/work-side.svg" width="1113" height="111" alt="" loading="lazy" decoding="async"></picture><picture class="cut-face"><source media="(max-width: 900px)" srcset="/look/words/work-s-face.svg" width="735" height="223"><img src="/look/words/work-face.svg" width="1113" height="111" alt="" loading="lazy" decoding="async"></picture></span></em></h2>
+          </div>
+          <div class="handover-art" aria-hidden="true">
+            <img class="handover-rosette" src="/look/lathe-5.svg" alt="" width="1000" height="1000" loading="lazy" decoding="async">
+            <span class="ho-line ho-l"></span><span class="ho-line ho-r"></span>
+            <div class="handover-hands">
+              <span class="hand hand--left"></span>
+              <span class="hand hand--right"></span>
+              <span class="handover-spark"><i></i></span>
+            </div>
+          </div>
+          <p class="note handover-note">The bot plans, makes and measures. You set the rules and give the final yes. Every post starts where the two meet.</p>
+        </div>
+      </section>
+
+      <!-- Take it from here: the living line runs in once more and engraves the last rosette round the title (look/sections.js). -->
+      <section class="chapter chapter--cta plated" id="start" data-tone="paper" data-sheet="note" data-chapter="5" aria-labelledby="cta-title">
+        <div class="finale" aria-hidden="true"><canvas class="finale-line"></canvas><div class="finale-turn"><canvas></canvas></div><div class="finale-turn finale-turn--back"><canvas></canvas></div></div>
+        <h2 class="cta-title" id="cta-title" data-cut><span class="cta-take"><span class="sr-only">Take it</span><span class="cut" aria-hidden="true"><picture class="cut-side"><img src="/look/words/take-side.svg" width="821" height="106" alt="" loading="lazy" decoding="async"></picture><picture class="cut-face"><img src="/look/words/take-face.svg" width="821" height="106" alt="" loading="lazy" decoding="async"></picture></span></span> <span class="h-serif line">from here.</span></h2>
+        <div class="hero-actions cta-actions">
+          <a class="btn btn-solid" href="#signin" data-signin>Sign in to the dashboard <i aria-hidden="true"></i></a>
+          <a class="btn btn-ghost" href="#/reports">Read the weekly report</a>
+        </div>
+      </section>
+    </main>
+
+    <main id="page" class="app-only" tabindex="-1"></main>
+
+<nav class="tabbar app-only" aria-label="Main">
+      <i class="tab-coin" aria-hidden="true"></i>
+      <a href="#/" data-top="today"><span>Today</span></a>
+      <a href="#/queue" data-top="plan"><span>Plan</span></a>
+      <a href="#/new" data-top="new" id="tab-new" aria-label="New post"><span>New</span></a>
+      <a href="#/posts" data-top="results"><span>Results</span></a>
+      <a href="#/runs" data-top="desk"><span>Desk<span class="tab-dot" id="more-dot" data-alert-dot hidden></span></span></a>
+    </nav>
+
+    <div class="more-sheet app-only" id="more-sheet" hidden>
+      <div class="more-box" role="dialog" aria-modal="true" aria-label="All pages">
+        <span class="more-grip" aria-hidden="true"></span>
+        <nav class="more-links" aria-label="All pages">
+          <section><h2>Today</h2>
+            <a href="#/" data-page="overview"><b>Overview</b><small>The day so far, and what waits for you</small></a>
+          </section>
+          <section><h2>Plan</h2>
+            <a href="#/queue" data-page="queue"><b>Queue</b><small>Your own Reels, photos and carousels</small></a>
+            <a href="#/slots" data-page="slots"><b>Slots</b><small>How many posts a day, and what each one is</small></a>
+            <a href="#/genres" data-page="genres"><b>Genres</b><small>Your kinds of Reel, each with its own prompt</small></a>
+            <a href="#/styles" data-page="styles"><b>Styles</b><small>How Reels look, and the skills behind them</small></a>
+            <a href="#/music" data-page="music"><b>Music</b><small>Your tracks and which genres play them</small></a>
+          </section>
+          <section><h2>New</h2>
+            <a href="#/new" data-page="new"><b>New post</b><small>Make a post right now</small></a>
+          </section>
+          <section><h2>Results</h2>
+            <a href="#/posts" data-page="posts"><b>Posts</b><small>Every post with its slides, caption and numbers</small></a>
+            <a href="#/analytics" data-page="analytics"><b>Analytics</b><small>Why posts work, growth checks</small></a>
+            <a href="#/learning" data-page="learning"><b>Learning</b><small>What the bot learned and changed</small></a>
+            <a href="#/trends" data-page="trends"><b>Trends</b><small>Instagram formats working now</small></a>
+            <a href="#/reports" data-page="reports"><b>Reports</b><small>Weekly recaps and reviews</small></a>
+          </section>
+          <section><h2>Desk</h2>
+            <a href="#/runs" data-page="runs"><b>Runs</b><small>Every bot run and its steps</small></a>
+            <a href="#/alerts" data-page="alerts"><b>Alerts<span class="nav-count" id="alert-count-more" hidden></span></b><small>Problems the bot has flagged</small></a>
+            <a href="#/audit" data-page="audit"><b>Activity</b><small>Who did what, and when</small></a>
+          </section>
+        </nav>
+        <button type="button" class="more-mode" data-mode></button>
+        <div class="more-me" id="more-me"></div>
+      </div>
+    </div>
+
+        <footer class="stats landing-only" data-sheet="green">
+      <span class="stat"><b>RXT</b> Financial Health Clinic</span>
+      <span class="stat">Team dashboard · sign-in only</span>
+      <span class="stat">Every action logged by name</span>
+    </footer>
+  </div>
+
+<div id="signin" class="sheet" hidden>
+    <div class="sheet-box" role="dialog" aria-modal="true" aria-labelledby="signin-title">
+      <button class="sheet-close" type="button" aria-label="Close">×</button>
+      <h2 id="signin-title">Sign in to <em>RXT</em></h2>
+      <p class="muted">Use your work account. Only people on the team list can get in.</p>
+      <div id="google-btn"></div>
+      <a id="github-btn" class="btn btn-ghost" href="/api/auth/github" hidden>Sign in with GitHub</a>
+      <button id="dev-btn" class="btn btn-ghost" type="button" hidden>Local test sign-in</button>
+      <p id="signin-error" class="error" role="alert" hidden></p>
+      <p id="signin-setup" class="muted small" hidden>Google sign-in is not set up yet. See the setup guide in dashboard/README.md.</p>
+    </div>
+  </div>
+
+  <div id="modal" class="modal" hidden>
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button class="modal-close" aria-label="Close">×</button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+  <div id="tooltip" class="tooltip" role="tooltip" hidden></div>
+  <div id="toast" class="toast" role="status" hidden></div>
+
+  <!-- intel.js, find.js, the landing page's scripts and the 3D are fetched when they are needed (app.js, loader.js) -->
+  <script src="/landing.js?1798527226"></script>
+  <script src="/markdown.js"></script>
+  <script src="/look/desk.js?1798527226"></script>
+  <script src="/app.js?1798527226"></script>
+</body>
+</html>

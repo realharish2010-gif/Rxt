@@ -1,11 +1,13 @@
 /* Fresh print: the shared tokens of this look. Colours, lettering, spacing and motion live here and nowhere else;
-   opening.css and sections.css only read them. */
+   opening.css, sections.css and desk.css only read them. */
 @font-face { font-family: "Newsreader"; font-weight: 350 650; font-style: normal; font-display: swap; src: url("/look/newsreader.woff2") format("woff2"); }
 @font-face { font-family: "Newsreader"; font-weight: 400; font-style: italic; font-display: swap; src: url("/look/newsreader-italic.woff2") format("woff2"); }
 @font-face { font-family: "DM Mono"; font-weight: 500; font-display: swap; src: url("/look/dm-mono.woff2") format("woff2"); }
+@font-face { font-family: "Plate Cut"; font-weight: 400; font-display: swap; src: url("/look/plate-cut.woff2") format("woff2"); }     /* engraved numbers and capitals: the face */
+@font-face { font-family: "Plate Side"; font-weight: 400; font-display: swap; src: url("/look/plate-side.woff2") format("woff2"); }   /* and its hatched side, laid behind it */
 @font-face { font-family: "Plate Caps"; font-weight: 400; font-display: swap; src: url("/look/plate-caps.woff2") format("woff2"); }
 
-:root:has(body.landing) {   /* the signed-in pages keep their own until their turn comes */
+:root:has(body.landing), :root:has(body.app) {
   /* paper and the inks, in the order a press lays them down */
   --note: #e2d7bc;              /* banknote paper: the ground */
   --note-clear: #eee5cf;        /* the clear parts of the sheet */
