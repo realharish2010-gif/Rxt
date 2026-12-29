@@ -495,23 +495,23 @@
     });
   };
   // A track's line has one link for every bar it plays: a longer or faster track has more of them. What has been played is printed over in red and gold.
-  window.rxtWave = function () {
-    all("canvas.wave").forEach(function (cv) {
+  window.rxtWave = function (one) {
+    (one && one.nodeType ? [one] : all("canvas.wave")).forEach(function (cv) {
       var w = cv.clientWidth, h = cv.clientHeight, item = cv.closest(".music-item"), au = item && $("audio", item), jump = item && $("[data-jump]", item); if (!w) return;
       var bars = Math.round(Number(cv.dataset.bpm) * Number(cv.dataset.sec) / 240), at = au && au.duration ? au.currentTime / au.duration : 0, key = [w, h, bars, dark()].join();
       var d = fit(cv, w, h), g = cv.getContext("2d");
       if (cv._key !== key) { cv._key = key; cv._pale = strip(false); cv._full = strip(true); }
       function strip(full) {
-        var c = document.createElement("canvas"), k = c.getContext("2d"), ink = inks(cv), W = c.width = cv.width, H = c.height = cv.height, m = H / 2, i, x, lines = bars ? 9 : 5; k.lineWidth = Math.max(0.9, 0.8 * d);
+        var c = document.createElement("canvas"), k = c.getContext("2d"), ink = inks(cv), W = c.width = cv.width, H = c.height = cv.height, m = H / 2, i, x, lines = !bars ? 5 : h > 130 ? 15 : 9, wide = h > 130; k.lineWidth = Math.max(0.9, (wide ? 1.15 : 0.8) * d);
         for (i = 0; i < lines; i++) {
           var u = lines > 1 ? i / (lines - 1) * 2 - 1 : 0; k.beginPath();
-          for (x = 0; x <= W; x += 1.5) { var t = x / W, y = m + (bars ? Math.sin(t * bars * Math.PI) * u * m * 0.86 * (0.72 + 0.28 * Math.sin(t * 9 + 1)) : u * m * 0.5); if (x) k.lineTo(x, y); else k.moveTo(x, y); }
+          for (x = 0; x <= W; x += 1.5) { var t = x / W, y = m + (bars ? Math.sin(t * bars * Math.PI) * u * m * (wide ? 0.94 * (0.62 + 0.24 * Math.sin(t * 7.3 + 1) + 0.14 * Math.sin(t * 23 + bars)) : 0.86 * (0.72 + 0.28 * Math.sin(t * 9 + 1))) : u * m * 0.5); if (x) k.lineTo(x, y); else k.moveTo(x, y); }
           k.strokeStyle = full ? (i % 3 === 1 ? ink.gold : ink.red) : i % 3 === 1 ? ink.gold : ink.leaf; k.globalAlpha = full ? 1 : 0.85; k.stroke();
         }
         return c;
       }
       g.clearRect(0, 0, cv.width, cv.height); g.drawImage(cv._pale, 0, 0);
-      if (at > 0) { var X = Math.round(at * cv.width); g.clearRect(0, 0, X, cv.height); if (X) g.drawImage(cv._full, 0, 0, X, cv.height, 0, 0, X, cv.height); g.fillStyle = inks(cv).red; g.fillRect(X - d, 0, 2 * d, cv.height); }
+      if (at > 0) { var X = Math.round(at * cv.width); g.clearRect(0, 0, X, cv.height); if (X) g.drawImage(cv._full, 0, 0, X, cv.height, 0, 0, X, cv.height); g.fillStyle = inks(cv).red; g.fillRect(X - (h > 130 ? 1.5 : 1) * d, 0, (h > 130 ? 3 : 2) * d, cv.height); }
       if (jump && au && au.duration) { var a = Number(jump.dataset.jump) / au.duration * cv.width, b = Math.min(1, (Number(jump.dataset.jump) + 25) / au.duration) * cv.width; g.fillStyle = inks(cv).text; g.fillRect(a, cv.height - 3 * d, b - a, 3 * d); }
     });
   };

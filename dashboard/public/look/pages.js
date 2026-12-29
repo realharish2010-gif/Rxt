@@ -2,6 +2,7 @@
 // app.js and intel.js own every number, button and request. This file draws what they handed over and lets it press, turn and settle;
 // each page works the same without it, and people who ask for less motion get the finished print, still.
 //  1 a rosette that is alive  2 small things every page shares  3 New post: the press  4 Queue: the long sheet
+//  5 Slots: the sundial  6 Genres: the giant seal  7 Music: the gold line
 (function () {
   "use strict";
   var K = window.rxtDesk, H = window.rxtHand; if (!K || !H || window.rxtPage) return;
@@ -28,6 +29,7 @@
       if (p.sec) { c.style.setProperty("--sec", Math.abs(p.sec) + "s"); c.style.animationDirection = p.sec < 0 ? "reverse" : "normal"; c.style.animationDelay = -(performance.now() / 1000 % Math.abs(p.sec)).toFixed(2) + "s"; } else c.classList.add("stands");
       all(".md-sheet", p.el).forEach(function (old) { if (!cutIn || still()) return old.remove(); old.classList.add("lifts"); setTimeout(function () { old.remove(); }, 200); });
       var sheet = make("i", "md-sheet"); sheet.appendChild(c); p.el.appendChild(sheet);
+      if (p.from !== undefined) { sheet.style.setProperty("--from", p.from + "deg"); sheet.style.setProperty("--span", p.span + "deg"); }
       if (cutIn && !still()) { sheet.classList.add("cutting"); sheet.style.animationDelay = (wait || 0) + "ms"; setTimeout(function () { sheet.classList.remove("cutting"); }, 640 + (wait || 0)); }
     }
     // list: the parts from the outside in. Only the ones whose key has changed are printed again.
@@ -38,6 +40,7 @@
       list.forEach(function (p) { var was = parts[p.id]; if (was && was.key === p.key) return; if (was) p.el = was.el; parts[p.id] = p; print(p, cutIn, cutIn ? n++ * 70 : 0); });
       order.forEach(function (id) { if (parts[id].el.parentNode !== box) box.appendChild(parts[id].el); }); if (!glint.parentNode) box.appendChild(glint);
     };
+    this.part = function (id) { return parts[id] && parts[id].el; };
     this.again = function () { S = box.clientWidth; if (me.later && S) { var l = me.later; me.later = null; return me.set(l[0], l[1]); } if (S) order.forEach(function (id) { print(parts[id], false); }); };
     this.size = function () { if (box.clientWidth !== S) me.again(); };
     if (o.turn !== false) H.coaster(box, function (by, v, a) { box.style.setProperty("--by", a.toFixed(3) + "rad"); box.style.setProperty("--glint", still() ? 0 : Math.min(1, 0.25 + Math.abs(v) / 8).toFixed(2)); }, function (on) { box.classList.toggle("taken", on); if (!on) box.style.setProperty("--glint", 0); });
@@ -121,10 +124,84 @@
     q.addEventListener("pointerleave", function () { q._on = null; off(); });
   }
 
+  // ================================================================ 5 Slots: the sundial
+  // Noon stands at the top. Every slot is a wedge in the ink of what it posts; a slot that is off is only outlined. The red dots are real posts.
+  window.rxtSlots = function () {
+    var box = $("#slots-dial", page), form = $("#slots-form", page); if (!box || !form) return; var fresh = !box._medal, m = box._medal || new Medal(box, { fine: 620, turn: false });
+    var slots = all(".slot-edit", form).map(function (b) { var f = $(".sl-plate .fn", b); return { name: b.dataset.slot, a: +b.dataset.a, b: +b.dataset.b, box: b, kind: ["reel", "still", "auto"].filter(function (k) { return f && f.classList.contains(k); })[0] || "off" }; });
+    var rad = function (t) { return t / 1440 * TAU + Math.PI / 2; };
+    m.set([{ id: "face", key: "face", out: 1, draw: function (g, R, ink, d) {
+      g.fillStyle = ink.raised; g.beginPath(); g.arc(0, 0, R, 0, TAU); g.fill(); ring(g, R, 0.997, ink.text, 2 * d); ring(g, R, 0.965, ink.text, d);
+      for (var i = 0; i < 96; i++) { var a = i / 96 * TAU, big = i % 4 === 0, long = i % 12 === 0, r1 = R * 0.965, r2 = R * (long ? 0.885 : big ? 0.905 : 0.938); g.strokeStyle = ink.text; g.lineWidth = (long ? 2.4 : big ? 1.8 : 1) * d; g.beginPath(); g.moveTo(r1 * Math.cos(a), r1 * Math.sin(a)); g.lineTo(r2 * Math.cos(a), r2 * Math.sin(a)); g.stroke(); }
+      g.fillStyle = ink.text; g.font = "500 " + Math.round(Math.max(13 * d, R * 0.045)) + "px 'DM Mono', monospace"; g.textAlign = "center"; g.textBaseline = "middle"; for (var h = 0; h < 24; h += 3) { var q = rad(h * 60); g.fillText((h < 10 ? "0" : "") + h, R * 0.828 * Math.cos(q), R * 0.828 * Math.sin(q)); }
+    } }, { id: "band", key: "band", sets: [[24, 40, 0.44, 0.74, 0.1, 6, 0.9, 0.3]], ink: ["leaf"], alpha: 0.42, sec: 240 }].concat(slots.map(function (s) {
+      return { id: "w-" + s.name, key: s.kind, out: 0.79, from: s.a / 4 + 180, span: (s.b - s.a) / 4 + 2, draw: function (g, R, ink, d) {
+        var a = rad(s.a), b = rad(s.b), r1 = R * 0.392, r2 = R * 0.775, path = function (x, y) { g.beginPath(); g.arc(0, 0, r2, x, y); g.arc(0, 0, r1, y, x, true); g.closePath(); };
+        if (s.kind === "off") { g.setLineDash([4 * d, 5 * d]); g.strokeStyle = ink.text; g.lineWidth = 1.3 * d; path(a, b); g.stroke(); g.setLineDash([]); return; }
+        (s.kind === "auto" ? [["leaf", a, (a + b) / 2], ["gold", (a + b) / 2, b]] : [[s.kind === "reel" ? "leaf" : "gold", a, b]]).forEach(function (w) {
+          g.save(); path(w[1], w[2]); g.fillStyle = ink.raised; g.fill(); g.globalAlpha = 0.3; g.fillStyle = ink[w[0]]; g.fill(); g.globalAlpha = 1; g.clip(); K.lathe(g, R, [40, 36, 0.386, 0.782, 0, 6, 0, 0], ink[w[0]], Math.max(1.1 * d, R / 380), 1); g.restore();
+        });
+        g.strokeStyle = ink.text; g.lineWidth = 1.4 * d; path(a, b); g.stroke();
+      } };
+    }), [{ id: "hub", key: "hub", out: 0.4, draw: function (g, R, ink, d) { g.fillStyle = ink.raised; g.beginPath(); g.arc(0, 0, R * 0.39, 0, TAU); g.fill(); K.lathe(g, R, [44, 16, 0.318, 0.388, 0, 6, 0, 0], ink.green, Math.max(0.9 * d, R / 620), 0.95); ring(g, R, 0.392, ink.text, 1.3 * d); ring(g, R, 0.314, ink.text, 1.3 * d); } }]), !fresh || entering());
+    var n = $("#slots-count .eng", page); if (n && n._was !== n.dataset.t) { if (box._n && box._n !== n.dataset.t) H.roll(n, true); box._n = n._was = n.dataset.t; }
+    if (!fresh) return;
+    // point at a slot's paper and its wedge steps out of the dial; press a wedge and its paper comes to you
+    var lift = function (s, on) { var el = m.part("w-" + s.name); if (el) { var q = rad((s.a + s.b) / 2); el.style.translate = on ? "calc(-50% + " + (Math.cos(q) * 13).toFixed(1) + "px) calc(-50% + " + (Math.sin(q) * 13).toFixed(1) + "px)" : ""; } s.box.classList.toggle("lit", on); };
+    var hit = function (e) { var r = box.getBoundingClientRect(), x = e.clientX - r.left - r.width / 2, y = e.clientY - r.top - r.height / 2, far = Math.hypot(x, y) / (r.width / 2), t = ((Math.atan2(y, x) - Math.PI / 2) / TAU * 1440 + 2880) % 1440; return far < 0.38 || far > 0.8 ? null : slots.filter(function (s) { return t >= s.a && t <= s.b; })[0] || null; }, hot = null;
+    slots.forEach(function (s) { s.box.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") lift(s, true); }); s.box.addEventListener("pointerleave", function () { lift(s, false); }); s.box.addEventListener("focusin", function () { lift(s, true); }); s.box.addEventListener("focusout", function () { lift(s, false); }); });
+    box.addEventListener("pointermove", function (e) { if (e.pointerType !== "mouse") return; var s = hit(e); if (s === hot) return; if (hot) lift(hot, false); hot = s; if (s) lift(s, true); box.style.cursor = s ? "pointer" : ""; }, { passive: true });
+    box.addEventListener("pointerleave", function () { if (hot) lift(hot, false); hot = null; });
+    box.addEventListener("click", function (e) { var s = hit(e); if (!s) return; s.box.scrollIntoView({ behavior: still() ? "auto" : "smooth", block: small.matches ? "center" : "nearest" }); lift(s, true); setTimeout(function () { if (hot !== s) lift(s, false); }, 900); move(s.box, [{ scale: 1 }, { scale: 1.02, offset: 0.4 }, { scale: 1 }], { duration: 280, easing: SETTLE }); });
+  };
+
+  // ================================================================ 6 Genres: the giant seal
+  // The seal on the wall belongs to the genre that is open. Press a coin of the chain: it rolls up onto the wall and the wall is cut again.
+  function wall(cutIn) {
+    var box = $(".ge-giant", page); if (!box) return; if (!box._medal) new Medal(box, { fine: 330 });
+    var name = box.dataset.seal, parts = name ? sealParts(name, "g") : [];
+    if (parts[0]) { parts[0].sec = 130; parts[1].sec = -88; } box._medal.set(parts.concat([{ id: "rim", key: "rim", out: 1.05, draw: function (g, R, ink, d) { ring(g, R, 1.045, ink.text, 1.5 * d); ring(g, R, 1.025, ink.text, 0.8 * d, [2 * d, 5 * d]); } }]), cutIn);
+  }
+  window.rxtGenre = function (coin) {
+    var box = $(".ge-giant", page), cv = $("canvas", coin); if (!box) return; wall(true);
+    var say = $(".genre-item.open .ge-say", page); move(say, [{ transform: "rotateX(-70deg)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 300, easing: SETTLE });
+    if (still() || !cv) return; var a = cv.getBoundingClientRect(), b = box.getBoundingClientRect(), g = make("canvas", "ge-fly"); g.width = cv.width; g.height = cv.height; g.getContext("2d").drawImage(cv, 0, 0);
+    g.style.cssText = "left:" + a.left + "px;top:" + a.top + "px;width:" + a.width + "px;height:" + a.height + "px"; document.body.appendChild(g); var gone = function () { g.remove(); };
+    g.animate([{ transform: "none", opacity: 1 }, { transform: "translate(" + (b.left + b.width / 2 - a.left - a.width / 2) + "px," + (b.top + b.height / 2 - a.top - a.height / 2) + "px) scale(" + b.width / a.width * 0.94 + ") rotate(-200deg)", opacity: 0.12 }], { duration: 420, easing: "cubic-bezier(0.3, 0.1, 0.3, 1)" }).onfinish = gone; setTimeout(gone, 700);
+  };
+
+  // ================================================================ 7 Music: the gold line
+  // The track you play lies across the whole page. While it plays its line moves on every frame, and swells a little on every beat.
+  var beatRaf = 0;
+  window.rxtLead = function (id) {
+    var list = $(".mu-list", page), item = list && $('.music-item[data-id="' + id + '"]', list), old = list && $(".music-item.lead", list); if (!item || item === old) return;
+    var at = all(".music-item", list).map(function (x) { return [x, x.getBoundingClientRect()]; }); if (old) old.classList.remove("lead"); item.classList.add("lead"); if (window.rxtWave) window.rxtWave();
+    at.forEach(function (x) { var b = x[0].getBoundingClientRect(), a = x[1]; if (x[0] === item) move(item, [{ clipPath: "inset(40% 0 40% 0)", opacity: 0 }, { clipPath: "inset(-20% 0 -20% 0)", opacity: 1 }], { duration: 380, easing: SETTLE }); else move(x[0], [{ transform: "translate(" + (a.left - b.left) + "px," + (a.top - b.top) + "px)" }, { transform: "none" }], { duration: 320, easing: SETTLE }); });
+    var y = list.getBoundingClientRect().top; if (y < 60) window.scrollBy({ top: y - 80, behavior: still() ? "auto" : "smooth" });
+  };
+  function beat() {
+    beatRaf = 0; var au = $(".music-item audio", page); if (!au || au.paused || document.hidden) { all(".music-item .wave", page).forEach(function (w) { w.style.transform = ""; }); return; }
+    var item = au.closest(".music-item"), cv = $(".wave", item), bpm = Number(cv.dataset.bpm) || 0; if (window.rxtWave) window.rxtWave(cv);
+    if (bpm && !still()) { var u = au.currentTime * bpm / 60 % 1; cv.style.transform = "scaleY(" + (1 + 0.075 * Math.pow(1 - u, 3)).toFixed(4) + ")"; }
+    beatRaf = requestAnimationFrame(beat);
+  }
+  page.addEventListener("play", function () { if (!beatRaf) beatRaf = requestAnimationFrame(beat); }, true);
+  // which track plays where: a ribbon from every genre to its tracks
+  function ribbons() {
+    var map = $(".mu-map", page); if (!map) return; var old = $("svg", map); if (old) old.remove(); var ends = $(".mu-ends", map); if (!ends || !ends.offsetWidth) return;
+    var b = map.getBoundingClientRect(), k = b.width / map.offsetWidth || 1, tone = ["var(--leaf)", "var(--gold)", "var(--red)"], order = all("[data-end]", ends).map(function (e) { return e.dataset.end; }), used = {}, svg = document.createElementNS("http://www.w3.org/2000/svg", "svg"), html = "", i = 0;
+    all(".music-genre-row", map).forEach(function (row) { all(".music-chip[data-to]", row).forEach(function (c) {
+      var e = $('[data-end="' + c.dataset.to + '"]', ends); if (!e) return; var r = c.getBoundingClientRect(), t = e.getBoundingClientRect(), n = used[c.dataset.to] = (used[c.dataset.to] || 0) + 1, x0 = (r.right - b.left) / k + 6, y0 = (r.top + r.height / 2 - b.top) / k, x1 = (t.left - b.left) / k - 7, y1 = (t.top - b.top) / k + 8 + n * 9, m = (x0 + x1) / 2, ink = tone[order.indexOf(c.dataset.to) % 3];
+      for (var j = -1; j < 2; j++) html += '<path pathLength="1" style="--i:' + i + ";stroke:" + ink + '" data-g="' + c.dataset.to + '" d="M' + x0 + " " + (y0 + j * 3) + "C" + m + " " + (y0 + j * 3) + " " + m + " " + (y1 + j * 3) + " " + x1 + " " + (y1 + j * 3) + '"/>'; i++;
+    }); });
+    svg.setAttribute("aria-hidden", "true"); svg.innerHTML = html; map.appendChild(svg);
+  }
+  window.addEventListener("resize", ribbons);
+
   // ================================================================ a page has been drawn, or drawn again
   window.rxtPage = function () {
     if (!document.body.classList.contains("app")) return;
-    window.rxtPress(); queue();
+    window.rxtPress(); queue(); window.rxtSlots(); wall(entering()); ribbons();
   };
   window.rxtPage();
 })();

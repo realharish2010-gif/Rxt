@@ -2258,23 +2258,25 @@
     const usedIn = (id) => Object.entries(plan).filter(([, v]) => v.genre === id && v.format !== "carousel").map(([n]) => cap(n));
     const editing = query().get("edit") || "";
     const cur = genres.find((g) => g.id === editing) || null;
+    const opened = (cur || genres.find((g) => g.id === state.genreOpen) || genres.find((g) => usedIn(g.id).length) || genres[0] || {}).id;
     v.show(`<div class="plan genres">
-      <section class="pl-head"><h1>${genres.length ? `${engraved(genres.length)} <span>Reel ${genres.length === 1 ? "genre" : "genres"} of your own</span>` : "<span>Reel genres</span>"}</h1>
-        <div class="pl-more"><p>Each genre is a prompt: Claude follows it and invents a brand-new Reel every time. Genres set the story and content, not the look.</p></div></section>
-      <div class="ge-desk">
-        <section class="ge-list" aria-label="Your genres">
+      <div class="ge-wall">
+      <div class="ge-giant" data-seal="${esc(opened || "")}" aria-hidden="true"></div>
+      <section class="ge-head"><h1>${genres.length ? `${engraved(genres.length)} <span>Reel ${genres.length === 1 ? "genre" : "genres"} of your own</span>` : "<span>Reel genres</span>"}</h1>
+        <p>Each genre is a prompt: Claude follows it and invents a brand-new Reel every time. Genres set the story and content, not the look.</p></section>
+        <section class="ge-list" aria-label="Your genres" style="--n:${genres.length}">
             ${genres.length ? genres.map((g) => {
               const used = usedIn(g.id);
-              return `<article class="genre-item ${g.id === editing ? "is-editing" : ""}">
-                <canvas class="seal" data-seal="${esc(g.id)}" aria-hidden="true"></canvas>
-                <div class="ge-say"><h2>${esc(g.name)}</h2>${used.length ? `<span class="genre-used">${esc(used.join(", "))} slot${used.length > 1 ? "s" : ""}</span>` : ""}
+              return `<article class="genre-item ${g.id === editing ? "is-editing" : ""} ${g.id === opened ? "open" : ""}" data-genre="${esc(g.id)}">
+                <button type="button" class="ge-coin" aria-expanded="${g.id === opened}" aria-controls="ge-${esc(g.id)}"><canvas class="seal" data-seal="${esc(g.id)}" aria-hidden="true"></canvas><span>${esc(g.name)}${used.length ? `<small>${esc(used.join(", "))}</small>` : ""}</span></button>
+                <div class="ge-say on-paper" id="ge-${esc(g.id)}">${used.length ? `<span class="genre-used">${esc(used.join(", "))} slot${used.length > 1 ? "s" : ""}</span>` : ""}<h2>${esc(g.name)}</h2>
                 <p class="genre-prompt">${esc(g.prompt)}</p>
-                ${edit ? `<div class="row"><a class="btn-quiet" href="#/genres?edit=${esc(g.id)}">Edit</a><button class="btn-quiet" data-del="${esc(g.id)}">Delete</button></div>` : ""}</div>
+                ${edit ? `<div class="row"><a class="btn-quiet" href="#/genres?edit=${esc(g.id)}">Edit</a><button class="btn-quiet" data-del="${esc(g.id)}">Delete</button></div>` : ""}<i class="micro" aria-hidden="true">${esc(`${g.name} · `.repeat(Math.ceil(170 / (g.name.length + 3))))}</i></div>
               </article>`;
             }).join("") : '<p class="empty">No genres yet, so Claude invents each Reel freely. Add your first genre.</p>'}
         </section>
-        <div class="ge-side">
-          ${edit ? `<form class="ge-sheet" id="genre-form" data-guard>
+        </div><div class="ge-side">
+          ${edit ? `<form class="ge-sheet on-paper" id="genre-form" data-guard>
             <canvas class="seal" id="genre-seal" data-seal="${esc(cur ? cur.id : "")}" aria-hidden="true"></canvas>
             <div class="card-head"><h2>${cur ? `Edit “${esc(cur.name)}”` : "Add a genre"}</h2>${cur ? '<a class="small" href="#/genres">Add a new one instead</a>' : ""}</div>
             <label class="field ge-title"><span class="small">Name</span><input type="text" name="name" maxlength="60" required placeholder="e.g. Mini drama with a twist" value="${esc(cur ? cur.name : "")}"></label>
@@ -2283,7 +2285,6 @@
             <div class="row"><button class="btn" type="submit" id="genre-save">${cur ? "Save changes" : "Add genre"}</button>${cur ? '<a class="btn btn-ghost" href="#/genres">Cancel</a>' : ""}</div>
           </form>` : '<div class="callout">Your role is <b>viewer</b>, so you can see the genres but not change them.</div>'}
         </div>
-      </div>
       <section class="know" aria-labelledby="know-h"><h2 id="know-h">How genres work</h2>
             <ul>
               <li>Pick a genre for each Reel slot on <a href="#/slots">Slots</a>, or for one Reel on <a href="#/new">New post</a>.</li>
@@ -2313,6 +2314,17 @@
       };
     });
 
+    // Press a coin of the chain and its genre is the one on the wall.
+    page.querySelectorAll(".ge-coin").forEach((b) => {
+      b.onclick = () => {
+        const item = b.closest(".genre-item"), old = page.querySelector(".genre-item.open");
+        if (item === old) return;
+        state.genreOpen = item.dataset.genre;
+        page.querySelectorAll(".genre-item").forEach((x) => { x.classList.toggle("open", x === item); x.querySelector(".ge-coin").setAttribute("aria-expanded", x === item); });
+        page.querySelector(".ge-giant").dataset.seal = item.dataset.genre;
+        window.rxtGenre?.(b);
+      };
+    });
     page.querySelectorAll(".genre-prompt").forEach((el) => { 
       const flip = () => el.setAttribute("aria-expanded", el.classList.toggle("open"));
       el.tabIndex = 0;
@@ -2450,10 +2462,13 @@
     const gname = (id) => (genres.find((g) => g.id === id) || {}).name || id;
     const editing = query().get("edit") || "";
     const ticks = (name, on) => `<div class="scope-ticks">${genres.map((g) => `<label class="check-inline"><input type="checkbox" name="${name}" value="${esc(g.id)}" ${on.includes(g.id) ? "checked" : ""}> ${esc(g.name)}</label>`).join("")}</div>`;
+    // the track you played last lies across the page; the others wait under it
+    const lead = (tracks.find((t) => t.id === editing) || tracks.find((t) => t.id === state.musicLead) || tracks[0] || {}).id;
+    const paced = tracks.filter((t) => t.bpm).sort((a, b) => a.bpm - b.bpm), low = paced.length ? Math.min(70, Math.floor(paced[0].bpm / 10) * 10 - 10) : 0, high = paced.length ? Math.max(130, Math.ceil(paced[paced.length - 1].bpm / 10) * 10 + 10) : 0;
     const trackRow = (t) => {
       const meta = [t.seconds ? mmss(t.seconds) : "", t.bpm ? `${t.bpm} BPM` : "", (t.moods || []).join(", ")].filter(Boolean).join(" · ");
       const on = t.genres || [];
-      return `<article class="music-item ${t.id === editing ? "is-editing" : ""}" data-id="${esc(t.id)}">
+      return `<article class="music-item ${t.id === editing ? "is-editing" : ""} ${t.id === lead ? "lead" : ""}" data-id="${esc(t.id)}">
         <button class="music-play" data-play="${esc(t.id)}" aria-label="Play ${esc(t.title || t.id)}" ${d.keySet ? "" : "disabled"}></button>
         <div class="mu-say"><h2>${esc(t.title || t.id)}</h2><p class="data">${esc(meta)}</p></div>
         <canvas class="wave" data-wave="${esc(t.id)}" data-bpm="${Number(t.bpm) || 0}" data-sec="${Number(t.seconds) || 0}" aria-hidden="true"></canvas>
@@ -2469,21 +2484,24 @@
         </form>` : ""}
       </article>`;
     };
-    v.show(`<div class="plan music">
+    v.show(`<div class="plan music room">
       <section class="pl-head"><h1>${tracks.length ? `${engraved(tracks.length)} <span>${tracks.length === 1 ? "track" : "tracks"} for your Reels</span>` : "<span>Reel music</span>"}</h1>
         <div class="pl-more"><p>Your own tracks. Each Reel plays a track picked for its genre, from the track's strongest part, softly under the voice. A genre with no track uses the bot's generated beat.</p></div></section>
       ${d.keySet ? "" : `<div class="notice"><strong>One setup step left</strong><span>Add <code>MUSIC_KEY</code> to the website's Cloudflare settings (Workers &amp; Pages → rxt → Settings → Variables and secrets, the same value as the GitHub secret), then redeploy. Until then tracks can't be played or uploaded here.</span></div>`}
       <section class="mu-list" aria-label="Your tracks">${tracks.length ? tracks.map(trackRow).join("") : '<p class="empty">No tracks yet, so every Reel uses the generated beat. Add your first track.</p>'}</section>
-      <section class="pl-sheet mu-pairs" aria-labelledby="mu-g-h"><div class="sec-head"><h2 id="mu-g-h">Music per genre</h2><p class="muted">With two or more tracks in a genre, Claude picks the one that fits each story and the same track doesn't play twice in a row.</p></div>
-            <div class="mu-grid">${genres.map((g) => {
+      ${paced.length ? `<section class="mu-tempo" aria-labelledby="mu-t-h"><h2 id="mu-t-h">Tempo</h2><div class="mt-rule" style="--steps:${high - low}">${Array.from({ length: (high - low) / 10 + 1 }, (_, i) => `<span style="left:${(i * 1000 / (high - low)).toFixed(2)}%">${low + i * 10}</span>`).join("")}
+        ${paced.map((t, i) => `<span class="mt-mark" data-near="${esc(t.id)}" style="left:${((t.bpm - low) / (high - low) * 100).toFixed(2)}%;--row:${i % 2};--beat:${(60 / t.bpm).toFixed(3)}s"><b>${esc(t.title || t.id)}</b><small>${t.bpm} BPM</small></span>`).join("")}</div></section>` : ""}
+      <div class="mu-floor"><section class="pl-sheet mu-pairs on-paper" aria-labelledby="mu-g-h"><div class="sec-head"><h2 id="mu-g-h">Music per genre</h2><p class="muted">With two or more tracks in a genre, Claude picks the one that fits each story and the same track doesn't play twice in a row.</p></div>
+            <div class="mu-map"><div class="mu-grid">${genres.map((g) => {
               const mine = tracks.filter((t) => (t.genres || []).includes(g.id));
               const others = tracks.filter((t) => !(t.genres || []).includes(g.id));
               return `<div class="music-genre-row">
                 <canvas class="seal" data-seal="${esc(g.id)}" aria-hidden="true"></canvas><h3>${esc(g.name)}</h3>
-                <div class="music-genre-tracks">${mine.length ? mine.map((t) => `<span class="music-chip">${esc(t.title || t.id)}${edit ? `<button data-unlink="${esc(t.id)}" data-genre="${esc(g.id)}" aria-label="Stop using ${esc(t.title || t.id)} for ${esc(g.name)}" title="Remove from this genre">×</button>` : ""}</span>`).join("") : '<span class="muted">Generated beat</span>'}
+                <div class="music-genre-tracks">${mine.length ? mine.map((t) => `<span class="music-chip" data-to="${esc(t.id)}">${esc(t.title || t.id)}${edit ? `<button data-unlink="${esc(t.id)}" data-genre="${esc(g.id)}" aria-label="Stop using ${esc(t.title || t.id)} for ${esc(g.name)}" title="Remove from this genre">×</button>` : ""}</span>`).join("") : '<span class="muted">Generated beat</span>'}
                   ${edit && others.length ? `<select class="genre-select music-link" data-genre="${esc(g.id)}" aria-label="Add a track to ${esc(g.name)}"><option value="">+ Add track</option>${others.map((t) => `<option value="${esc(t.id)}">${esc(t.title || t.id)}</option>`).join("")}</select>` : ""}</div>
               </div>`;
-            }).join("") || '<p class="empty">No genres yet. Add them on <a href="#/genres">Genres</a>.</p>'}</div></section>
+            }).join("") || '<p class="empty">No genres yet. Add them on <a href="#/genres">Genres</a>.</p>'}</div>
+              ${tracks.length && genres.length ? `<ol class="mu-ends" aria-hidden="true">${tracks.map((t) => `<li data-end="${esc(t.id)}"><b>${esc(t.title || t.id)}</b><small>${plural(genres.filter((g) => (t.genres || []).includes(g.id)).length, "genre")}</small></li>`).join("")}</ol>` : ""}</div></section>
       ${edit ? `<form class="q-form mu-form" id="music-form" data-guard aria-labelledby="mu-a-h">
             <div class="qf-bed"><div class="card-head"><h2 id="mu-a-h">Add a track</h2></div>
               <div class="qf-files"><div class="qf-sheet"><label class="q-drop"><input type="file" name="file" accept="audio/*,.mp3,.m4a,.wav,.ogg,.aac,.flac,.mp4" required><canvas class="wave" id="music-wave" data-wave="new" data-bpm="0" data-sec="0" aria-hidden="true"></canvas><span id="music-file">Choose an audio file</span><small>MP3, M4A, WAV, or an MP4 with sound</small></label></div>
@@ -2496,7 +2514,7 @@
             <label class="check"><input type="checkbox" name="rights" required><span>I have the rights to use this track on Instagram</span></label>
             <button class="btn btn-press" type="submit" id="music-save">Add track</button>
             <div class="q-progress" id="music-progress" hidden><div></div><span class="small"></span></div></div>
-          </form>` : canPost() ? "" : '<div class="callout plan-note">Your role is <b>viewer</b>, so you can listen to the tracks but not change them.</div>'}</div>`);
+          </form>` : canPost() ? "" : '<div class="callout plan-note">Your role is <b>viewer</b>, so you can listen to the tracks but not change them.</div>'}</div></div>`);
 
     const done = (msg) => { bust(); toast(msg); };
     const save = async (t, patch) => api("/api/music/update", { method: "POST", body: { id: t.id, title: t.title || t.id, genres: t.genres || [], moods: t.moods || [], bpm: t.bpm || 0, ...patch } });
@@ -2506,6 +2524,7 @@
       b.onclick = async () => {
         const t = tracks.find((x) => x.id === b.dataset.play);
         const box = $(`#player-${CSS.escape(t.id)}`);
+        if (box.hidden && state.musicLead !== t.id) { state.musicLead = t.id; window.rxtLead?.(t.id); }
         const sign = (el, on) => { el.innerHTML = ""; el.classList.toggle("on", on); if (!on) el.classList.remove("playing"); el.setAttribute("aria-label", `${on ? "Stop" : "Play"} ${(tracks.find((x) => x.id === el.dataset.play) || {}).title || el.dataset.play}`); };
         if (!box.hidden) { box.innerHTML = ""; box.hidden = true; sign(b, false); window.rxtWave?.(); return; }
         page.querySelectorAll(".music-player:not([hidden])").forEach((x) => { x.innerHTML = ""; x.hidden = true; sign(x.closest(".music-item").querySelector("[data-play]"), false); });
@@ -2674,7 +2693,8 @@
     const opened = styles.some((x) => x.id === state.styleOpen) ? state.styleOpen : styles.some((x) => x.id === d.default) ? d.default : (styles[0] || {}).id;
     const print = (x) => { const y = looksOf(x).find((z) => z.inUse && z.poster) || looksOf(x).find((z) => z.poster) || x; return y.poster ? `<img src="${raw(y.poster)}" alt="" loading="lazy" decoding="async">` : `<canvas class="seal" data-seal="${esc(x.id)}"></canvas>`; };
     const tick = (x, on, attr, off) => `<label class="st-tick"><input type="checkbox" ${attr} ${on ? "checked" : ""} ${off ? "disabled" : ""}><i aria-hidden="true">${print(x)}</i><span>${esc(x.name)}</span></label>`;
-    v.show(`<div class="plan styles">
+    const madeIn = styles.map((x) => ({ x, n: looksOf(x).reduce((n, y) => n + (y.posts || 0), 0) })).sort((a, b) => b.n - a.n), most = Math.max(1, ...madeIn.map((m) => m.n));
+    v.show(`<div class="plan styles room">
       <section class="pl-head"><h1>${styles.length ? `${engraved(styles.length)} <span>Reel ${styles.length === 1 ? "style" : "styles"} to print in</span>` : "<span>Reel styles</span>"}</h1>
         <div class="pl-more"><p>How Reels look. Each style is a Claude skill with visuals only; Claude still makes every Reel from scratch. Helper skills add the story, rules, brand and Blender know-how.</p>
         ${isAdmin() ? '<div class="row"><button class="btn" data-add="style">Add style</button><button class="btn btn-ghost" data-add="helper">Add helper</button></div>' : ""}</div></section>
@@ -2697,14 +2717,16 @@
             ${base.id === d.default ? "" : `<button class="btn-quiet" data-del-style="${esc(base.id)}">Delete</button>`}</div>` : ""}</div></div></div>
         </article>`;
       }).join("") || '<p class="empty">No styles yet.</p>'}</section>
+      <div class="st-floor">
+      <section class="st-made on-paper" aria-labelledby="made-h"><h2 id="made-h">Posts made in each style</h2><ul>${madeIn.map(({ x, n }) => `<li class="${x.id === d.default ? "is-default" : ""}"><span>${esc(x.name)}</span><i style="--w:${(n / most).toFixed(3)}" aria-hidden="true"></i><b>${n}</b></li>`).join("")}</ul></section>
       <section class="st-rotate" id="rotate-card" aria-labelledby="rot-h">
         <div class="st-rot-say"><h2 id="rot-h">Rotate styles</h2>
           <label class="switch"><input type="checkbox" id="rotate-on" ${d.rotate ? "checked" : ""} ${edit ? "" : "disabled"} aria-label="Rotate styles"><span class="switch-ui" aria-hidden="true"></span><b>${d.rotate ? "On" : "Off"}</b></label>
           <p>When on, each Reel takes the next ticked style in turn, instead of the default. A slot or a single post that picks a style still wins.</p></div>
         <div class="st-ticks">${styles.map((x) => tick(x, (d.rotation || []).includes(x.id), `data-rot="${esc(x.id)}"`, !edit)).join("")}
           ${edit ? '<button class="btn" id="rotate-save" hidden>Save</button>' : ""}</div>
-      </section>
-      <section class="pl-sheet" id="genre-style-card" aria-labelledby="gs-h"><div class="sec-head"><h2 id="gs-h">Styles per genre</h2><p class="muted">Optional</p></div>
+      </section></div>
+      <div class="st-papers"><section class="pl-sheet on-paper" id="genre-style-card" aria-labelledby="gs-h"><div class="sec-head"><h2 id="gs-h">Styles per genre</h2><p class="muted">Optional</p></div>
         <p class="pl-fine">Open a genre and tick its styles. One style: its Reels always use it. Two or more: its Reels shuffle between them, never the same one twice in a row. None: it ${d.rotate ? "rotates through the ticked styles above" : "uses the default style"}. A slot or a single post that picks a style still wins.</p>
         ${(d.genres || []).length ? `<div class="genre-style-list">${d.genres.map((g) => {
           const cur = (d.genreStyles || {})[g.id] || [];
@@ -2715,7 +2737,7 @@
           </details>`;
         }).join("")}</div>` : '<p class="empty">No genres yet. Add them on <a href="#/genres">Genres</a>.</p>'}
       </section>
-      <section class="st-help" aria-labelledby="hs-h"><div class="sec-head"><h2 id="hs-h">Helper skills</h2><p class="muted">Added to the styles ticked for each</p></div>
+      <section class="st-help on-paper" aria-labelledby="hs-h"><div class="sec-head"><h2 id="hs-h">Helper skills</h2><p class="muted">Added to the styles ticked for each</p></div>
         ${helpers.map((h) => `<article class="helper-item" data-helper="${esc(h.id)}">
           <div><h3>${esc(h.name)}</h3><p class="data">${esc(scopeText(h))}</p></div>
           <div><p>${esc(h.description)}</p>
@@ -2727,7 +2749,7 @@
           ${edit ? `<div class="row"><a class="btn-quiet" href="https://github.com/${esc(d.repo)}/blob/${esc(d.branch)}/reel_helpers/${esc(h.id)}/SKILL.md" target="_blank" rel="noopener noreferrer">Open</a><button class="btn-quiet" data-del-helper="${esc(h.id)}">Delete</button></div>` : ""}
         </article>`).join("") || '<p class="empty">No helper skills yet.</p>'}
         <p class="pl-fine">Helpers go with Blender styles. The old web 3D style keeps its own playbook (reel3d/DIRECTOR.md).</p>
-      </section>
+      </section></div>
       <section class="know" aria-labelledby="know-h"><h2 id="know-h">How styles work</h2>
         <ul>
           <li>The <b>default</b> style makes every Reel, unless a slot on <a href="#/slots">Slots</a> or one post on <a href="#/new">New post</a> picks another. It stays the default until you change it.</li>
@@ -2960,7 +2982,7 @@
     const slotBox = (name) => {
       const v = current.slots[name];
       const w = s.slots[name].window;
-      return `<fieldset class="slot-edit ${v ? "" : "is-off"}" data-slot="${esc(name)}">
+      return `<fieldset class="slot-edit on-paper ${v ? "" : "is-off"}" data-slot="${esc(name)}" data-a="${hmToMin(w[0])}" data-b="${hmToMin(w[1])}">
         <legend class="sr-only">${esc(cap(name))} slot</legend>
         <label class="switch"><input type="checkbox" name="on-${esc(name)}" ${v ? "checked" : ""} ${dis}><span class="switch-ui" aria-hidden="true"></span>
           <span class="sl-name"><b>${esc(cap(name))}</b> <span class="data">${esc(w[0])}–${esc(w[1])} ${tzLabel()}</span></span></label>
@@ -2979,11 +3001,13 @@
     };
     v.show(`<div class="plan slots">
       <section class="pl-head"><h1>Daily slots</h1>
-        <div class="sl-count"><h2 id="slots-count" aria-live="polite"></h2></div>
         <p class="sl-lead">Choose how many posts go out a day and what each slot posts. A change carries on every day after it, until you change it again.</p></section>
       <form id="slots-form" data-guard>
         <section class="sl-sheet" id="slots-day" aria-label="The day you are planning">
           <div id="slots-track"></div>
+          <div class="sd"><div class="sd-face" id="slots-dial" aria-hidden="true">${(d.published || []).filter((p) => p.at).map((p, i, l) => `<i class="sd-dot" style="--m:${localMinutes(new Date(p.at))};--i:${i};--n:${l.length}" data-tip="${esc(`<b>${localHM(p.at)}</b> ${esc(dayLabel(whereDay(p)))}<br>${esc(p.topic)}`)}"></i>`).join("")}<b class="sd-hand" style="--m:${localMinutes()}"></b></div>
+            <div class="sl-count"><h2 id="slots-count" aria-live="polite"></h2></div>
+            ${(d.published || []).some((p) => p.at) ? `<p class="sd-key"><i class="sd-dot"></i>Red dots: when the last ${plural((d.published || []).filter((p) => p.at).length, "post")} went out</p>` : ""}</div>
           <div class="sl-coupons" style="--n:${names.length}">${names.map(slotBox).join("")}</div>
           <p class="pl-fine">${genres.length ? 'A genre is what a Reel is about: Claude follows its prompt and invents a new one each time. <a href="#/genres">Edit genres</a>.' : 'No genres yet, so Claude invents freely. <a href="#/genres">Add a genre</a>.'} A style is how it looks. <a href="#/styles">See styles</a>.</p>
         </section>
@@ -3102,6 +3126,7 @@
         <ul class="fine">${notes.map((w) => `<li>${esc(w)}</li>`).join("")}</ul>`;
       if ($("#slots-what").dataset.now !== what) { $("#slots-what").dataset.now = what; $("#slots-what").innerHTML = what; }
       week(plan, start && start >= day0 ? start : "");
+      window.rxtSlots?.();
       if (edit) {
         $("#slots-line").textContent = !start ? (changed.length ? "Now pick when it starts." : "Change a slot, then pick when it starts.")
           : `From ${whenText(start)}: ${changed.length ? `${changed.join(", ")} change${changed.length > 1 ? "" : "s"}.` : later.length ? `replaces what was planned from ${dayLabel(later[0])}.` : "same as planned, nothing changes."}`;
@@ -3159,6 +3184,7 @@
         btn.disabled = false;
       }
     });
+    every(30e3, () => { const h = page.querySelector(".sd-hand"); if (h) h.style.setProperty("--m", localMinutes()); });   // the hand of the dial keeps the time
     page.querySelectorAll("[data-cancel]").forEach((b) => {
       b.onclick = async () => {
         const x = b.dataset.cancel;
