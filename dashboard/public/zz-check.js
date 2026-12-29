@@ -3,6 +3,7 @@
   var q = new URLSearchParams(location.search), s = Number(q.get("s") || 1);
   try { sessionStorage.setItem("rxt-loaded", "1"); } catch (e) {}
   document.body.setAttribute("aria-hidden", "true");
+  document.title = "check"; setTimeout(function () {
   fetch("/").then(function (r) { return r.text(); }).then(function (t) {
     (q.get("v") || "390x780").split(",").forEach(function (v) {
       var m = v.match(/(\d+)x(\d+)(?:@(\d+))?/), d = document.createElement("div"), f = document.createElement("iframe");
@@ -12,4 +13,5 @@
         if (m[3]) setTimeout(function () { f.contentWindow.scrollTo(0, Number(m[3])); }, 900); };
     });
   });
+  }, 1500);
 })();
