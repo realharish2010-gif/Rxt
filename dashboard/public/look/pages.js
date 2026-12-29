@@ -80,8 +80,8 @@
         for (var h = 0; h < 24; h++) { var a = h / 24 * TAU - Math.PI / 2, r1 = R * 0.9, r2 = R * (h % 6 ? 0.877 : 0.86); g.strokeStyle = ink.text; g.globalAlpha = 0.8; g.lineWidth = (h % 6 ? 1 : 2) * d; g.beginPath(); g.moveTo(r1 * Math.cos(a), r1 * Math.sin(a)); g.lineTo(r2 * Math.cos(a), r2 * Math.sin(a)); g.stroke(); } g.globalAlpha = 1;
         if (now.mid) { var m = now.mid / 1440 * TAU - Math.PI / 2; g.save(); g.rotate(m); g.fillStyle = ink.red; g.beginPath(); g.moveTo(R * 0.86, 0); g.lineTo(R * 1.0, -R * 0.034); g.lineTo(R * 1.0, R * 0.034); g.closePath(); g.fill(); g.restore(); }
       } },
-      { id: "format", key: now.run, sets: w ? [w[0]] : [[12, 10, 0.6, 0.88, 0.22, 12, 0.7, 0.4]], ink: [w ? w[1] : dead], alpha: w ? 0.95 : 0.35, sec: 74, gear: -1.4 },
-      { id: "genre", key: now.run + now.genre, sets: [on && now.genre ? big(K.sealOf(now.genre).outer) : [9, on ? 24 : 8, 0.4, 0.71, 0.16, 9, 1, 0]], ink: [on ? (now.run === "CAROUSEL" ? "gold" : "leaf") : dead], alpha: on ? 0.95 : 0.35, sec: -52, gear: 2.1 }
+      { id: "format", key: now.run, sets: w ? [w[0]] : [[12, 10, 0.6, 0.88, 0.22, 12, 0.7, 0.4]], ink: [w ? w[1] : dead], alpha: w ? 0.95 : 0.35, sec: w ? 74 : 0, gear: -1.4 },
+      { id: "genre", key: now.run + now.genre, sets: [on && now.genre ? big(K.sealOf(now.genre).outer) : [9, on ? 24 : 8, 0.4, 0.71, 0.16, 9, 1, 0]], ink: [on ? (now.run === "CAROUSEL" ? "gold" : "leaf") : dead], alpha: on ? 0.95 : 0.35, sec: on ? -52 : 0, gear: 2.1 }
     ], true);
     var turned = function (k) { return !was || was[k] !== now[k] || was.run !== now.run; };
     // the sheet takes the pressure, and the rollers run on by one step
