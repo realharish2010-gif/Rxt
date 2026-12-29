@@ -5,5 +5,6 @@ archivo-var.woff2: Archivo (latin, variable weight and width), Copyright 2020 Th
 saint-delafield.woff2: Mrs Saint Delafield (latin), Copyright (c) 2004 Alejandro Paul, Reserved Font Name "Mrs Saint Delafield". SIL Open Font License 1.1.
 newsreader.woff2, newsreader-italic.woff2 (public/look): Newsreader (latin), Copyright 2020 The Newsreader Project Authors. SIL Open Font License 1.1.
 dm-mono.woff2 (public/look): DM Mono (latin), Copyright 2020 The DM Mono Project Authors. SIL Open Font License 1.1.
-The word in word.svg is set in Diplomata SC, the 3 in three.svg in Rozha One; both SIL Open Font License 1.1.
+plate-caps.woff2 (public/look): a cut-down version (capitals and figures) of Diplomata SC, Copyright 2011 The Diplomata Project Authors, Reserved Font Name "Diplomata". SIL Open Font License 1.1.
+The words in word.svg and look/words are set in Diplomata SC, the 3 in three.svg in Rozha One; both SIL Open Font License 1.1.
 Full licence text: https://openfontlicense.org

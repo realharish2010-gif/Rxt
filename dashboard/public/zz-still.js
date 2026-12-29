@@ -1,0 +1,1 @@
+(function () { var real = window.matchMedia.bind(window); window.matchMedia = function (q) { return /reduced-motion/.test(q) ? { matches: true, media: q, addEventListener: function () {}, removeEventListener: function () {}, addListener: function () {} } : real(q); }; })();

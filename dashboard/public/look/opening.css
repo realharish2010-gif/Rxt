@@ -1,6 +1,6 @@
 /* Fresh print: the opening (landing page, first chapter) and the pieces that travel with it: header, sign-in sheet, loader.
    Layers inside the opening, back to front: the paper, the loupe, the plates and the living line, the words and links.
-   Everything is scoped to the landing page, so no signed-in page changes. */
+   The sections below it are in sections.css. Everything is scoped to the landing page, so no signed-in page changes. */
 
 /* ---------------------------------------------------------------- the light the page is read in */
 body.landing:not(.tone-ink):is([data-chapter="0"], :not([data-chapter])) {
@@ -8,48 +8,53 @@ body.landing:not(.tone-ink):is([data-chapter="0"], :not([data-chapter])) {
   --accent: var(--plate-red); --accent-ink: var(--light); color-scheme: light;
 }
 /* the earlier sections keep their own ink; the opening's is the plate's */
-.chapter--hero, body.landing.opening-on .header, body.landing .sheet-box { --ink: #12261c; }
+.chapter--hero, body.landing .sheet-box { --ink: #12261c; }
 html:has(body.landing[data-chapter="0"]), html:has(body.landing:not([data-chapter])) { background: var(--note); }
-body.landing.opening-on :is(.contours, .aura, .hero-3d) { visibility: hidden; }
+body.landing :is(.contours, .grain) { display: none; }
 
-/* ---------------------------------------------------------------- the header: the top margin of the sheet, with its double rule */
-body.landing.opening-on .header {
+/* ---------------------------------------------------------------- the header: the top margin of the sheet, with its double rule.
+   It takes the ink of the sheet under it (look/sections.js sets data-sheet on the page; without it, paper) */
+body.landing { --head-ground: var(--note); --head-ink: #12261c; --head-act: #12261c; --head-act-ink: var(--light); }
+body.landing[data-sheet="green"] { --head-ground: var(--plate-green); --head-ink: var(--light); --head-act: var(--light); --head-act-ink: #12261c; }
+body.landing[data-sheet="ink"] { --head-ground: var(--plate-night); --head-ink: var(--light); --head-act: var(--light); --head-act-ink: #12261c; }
+body.landing[data-sheet="ochre"] { --head-ground: var(--foil-ochre); }
+body.landing.landing .header {
   padding-inline: max(var(--edge), env(safe-area-inset-left)) max(var(--edge), env(safe-area-inset-right));
-  background: var(--note); border-color: transparent; -webkit-backdrop-filter: none; backdrop-filter: none;
+  background: var(--head-ground); color: var(--head-ink); border-color: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; transition: background-color var(--slow) var(--draw), color var(--slow) var(--draw);
 }
-body.landing.opening-on .header::after {
+body.landing.landing .header::after {
   content: ""; position: absolute; left: var(--edge); right: var(--edge); bottom: 0; height: 4.5px;
-  border: solid var(--ink); border-width: 1px 0 0.6px; opacity: 0.6;
+  border: solid currentColor; border-width: 1px 0 0.6px; opacity: 0.6;
 }
-body.landing.opening-on .logo-tag { display: none; }
-body.landing.opening-on #site-nav a { font: 500 var(--size-text)/1 var(--face-text); letter-spacing: 0; color: var(--ink); }
-body.landing.opening-on .header-cta {
-  height: 40px; padding: 0 18px; border: 0; border-radius: 0; background: var(--ink); color: var(--light); font: 600 17px/1 var(--face-text); letter-spacing: 0;
-  transition: background-color var(--slow) var(--draw), translate var(--quick) var(--draw);
+body.landing .logo-tag { display: none; }
+body.landing.landing #site-nav a { font: 500 var(--size-text)/1 var(--face-text); letter-spacing: 0; color: inherit; }
+body.landing.landing .header-cta {
+  height: 40px; padding: 0 18px; border: 0; border-radius: 0; background: var(--head-act); color: var(--head-act-ink); font: 600 17px/1 var(--face-text); letter-spacing: 0;
+  transition: background-color var(--slow) var(--draw), color var(--slow) var(--draw), translate var(--quick) var(--draw);
 }
-body.landing.opening-on .header-cta:hover { background: var(--plate-green); color: var(--light); }
-body.landing.opening-on .header-cta:active { translate: 0 1px; transform: none; }
+body.landing.landing .header-cta:hover { background: var(--plate-red); color: var(--light); }
+body.landing.landing .header-cta:active { translate: 0 1px; transform: none; }
 
 /* ---------------------------------------------------------------- printing plates: the buttons */
-body.landing .chapter--hero .btn-solid, body.landing .sheet-box .btn {
+body.landing .plated .btn-solid, body.landing .sheet-box .btn {
   --gap: 4px;
   position: relative; border: 0; border-radius: 0; background: var(--plate-green) url("/look/plate.webp") right center / 480px 100% no-repeat; color: var(--light);
   font: 600 var(--size-text)/1 var(--face-text); letter-spacing: 0;
   box-shadow: 0 0 0 var(--gap) var(--note), 0 0 0 calc(var(--gap) + 1.2px) var(--plate-green);
   transition: background-position var(--slow) var(--draw), box-shadow var(--quick) var(--draw), translate var(--quick) var(--draw);
 }
-body.landing .chapter--hero .btn-solid:hover { background-color: var(--plate-green); color: var(--light); background-position: calc(100% + 38px) center; }
-body.landing .chapter--hero .btn-solid:active { --gap: 1.5px; translate: 0 2px; transform: none; }
-.chapter--hero .btn-solid i { width: 38px; height: 38px; margin: 0 -8px 0 14px; background: url("/look/seal.svg") center / contain no-repeat; transition: rotate 1.2s var(--draw); }
-.chapter--hero .btn-solid:hover i { rotate: 200deg; }
-body.landing .chapter--hero .btn-ghost {
+body.landing .plated .btn-solid:hover { background-color: var(--plate-green); color: var(--light); background-position: calc(100% + 38px) center; }
+body.landing .plated .btn-solid:active { --gap: 1.5px; translate: 0 2px; transform: none; }
+.plated .btn-solid i { width: 38px; height: 38px; margin: 0 -8px 0 14px; background: url("/look/seal.svg") center / contain no-repeat; transition: rotate 1.2s var(--draw); }
+.plated .btn-solid:hover i { rotate: 200deg; }
+body.landing .plated .btn-ghost {
   border: 1.2px solid var(--ink); border-radius: 0; background: rgba(226, 215, 188, 0.9); color: var(--ink);
   font: 600 var(--size-text)/1 var(--face-text); letter-spacing: 0; box-shadow: inset 0 0 0 2.6px var(--note), inset 0 0 0 3.2px var(--ink);
   transition: background-color var(--slow) var(--draw), color var(--slow) var(--draw), box-shadow var(--slow) var(--draw), translate var(--quick) var(--draw);
 }
-body.landing .chapter--hero .btn-ghost:hover { background: var(--note-clear); color: var(--plate-green); border-color: var(--plate-green); box-shadow: inset 0 0 0 4.6px var(--note), inset 0 0 0 5.8px var(--plate-green); }
-body.landing .chapter--hero .btn-ghost:active { translate: 0 1px; transform: none; }
-.chapter--hero :is(a, button):focus-visible, body.landing.opening-on .header :focus-visible { outline: 2.5px solid var(--plate-red); outline-offset: 7px; }
+body.landing .plated .btn-ghost:hover { background: var(--note-clear); color: var(--plate-green); border-color: var(--plate-green); box-shadow: inset 0 0 0 4.6px var(--note), inset 0 0 0 5.8px var(--plate-green); }
+body.landing .plated .btn-ghost:active { translate: 0 1px; transform: none; }
+.plated :is(a, button):focus-visible, body.landing .header :focus-visible { outline: 2.5px solid var(--plate-red); outline-offset: 7px; }
 
 /* ---------------------------------------------------------------- the opening */
 .chapter--hero {
@@ -209,7 +214,7 @@ html.loader-on body.landing .appear { animation-delay: calc(var(--d, 0.05s) + 0.
 @media (max-width: 900px) {
   .chapter--hero { --edge: 20px; --u: min(0.147vw, (100svh - 366px) * 0.00122); --cx: 60vw; --cy: calc(50svh + 84px); --script-size: min(8vw, 44px); }
   html.print-live .chapter--hero { --above: 0px; }
-  body.landing.opening-on .header { --header-h: 62px; height: 62px; }
+  body.landing .header { height: 62px; }
   .ground::before { background-size: auto; -webkit-mask-size: 880px 264px; mask-size: 880px 264px; }
   .ground::after { background: radial-gradient(90vw 190px at 40vw 170px, rgba(226, 215, 188, 0.84) 40%, transparent); }
   .foil { display: none; }                 /* on a phone the portrait covers most of the strip, and the bits left over read as marks */

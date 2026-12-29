@@ -227,7 +227,7 @@ function start() {
   window.addEventListener("scroll", () => { const y = window.scrollY; spinV += (y - lastY) * 0.0016; if (phone) spinV = Math.min(1.2, Math.max(-1.2, spinV)); lastY = y; }, { passive: true });
 
   // ---------------------------------------------------------------- hotspots (hero only, desktop)
-  const spotBox = document.querySelector(".hotspots:not([data-own])");   // the opening places its own (look/opening.js)
+  const spotBox = document.querySelector(".hotspots");
   const spots = spotBox ? [...spotBox.querySelectorAll(".hotspot")] : [];
   const anchors = { green: new THREE.Vector3(0, 1.05, 0), gold: new THREE.Vector3(0, -1.05, 0), seam: new THREE.Vector3(0, 0, 0) };
   const v = new THREE.Vector3();
@@ -340,12 +340,11 @@ function start() {
     t += dt;
     if (phone) {
       if (lost || !place()) return;                      // off the screen: nothing to draw
-      if (document.body.classList.contains("opening-on")) return;   // the opening covers it
       if (space === 0 && intro < 0.5) {                  // hold the picture's pose until the picture has faded
         if (shown && document.documentElement.classList.contains("loader-done")) intro += dt;
         openLikePicture();
       } else intro = 1;
-    } else if (document.body.classList.contains("is-covered") || document.body.classList.contains("opening-on")) return;   // the Reels or the opening cover the whole screen: nothing to draw
+    } else if (document.body.classList.contains("is-covered")) return;   // the Reels cover the whole screen: nothing to draw
     pose(t, dt, false);
     render();
   }
