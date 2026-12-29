@@ -184,6 +184,8 @@
     var b = here() && e.target instanceof Element && e.target.closest(".btn:not(:disabled)"); if (!b || still()) return;
     var r = b.getBoundingClientRect(), i = make("i", "ink-print"); i.style.cssText = "left:" + r.left + "px;top:" + r.top + "px;width:" + r.width + "px;height:" + r.height + "px"; document.body.appendChild(i); setTimeout(function () { i.remove(); }, 460);
   }, true);
+  // the steps of a run are inked one after the other when you ask for them
+  document.addEventListener("click", function (e) { var b = here() && e.target instanceof Element && e.target.closest("[data-steps]"), r = b && b.closest(".run"); if (!r) return; r.classList.add("inking"); clearTimeout(r._ink); r._ink = setTimeout(function () { r.classList.remove("inking"); }, 1800); }, true);
   // Rewards in three sizes. A tick: a switch has been set. A stamp: something was saved. The gold seal: a whole day of posts is really out.
   function tick(near) { if (!near) return; var t = make("i", "ink-tick", '<svg viewBox="0 0 24 24"><path pathLength="1" d="M3.5 13 9.5 19 21 4.5"/></svg>'); near.appendChild(t); setTimeout(function () { t.remove(); }, 2600); }
   function stamp(box, words) { var s = make("div", "ink-stamp", "<b></b><span></span>"); s.firstChild.textContent = words[0]; s.lastChild.textContent = words[1]; box.appendChild(s); setTimeout(function () { s.remove(); }, 2600); }
@@ -198,6 +200,16 @@
     });
     now.day = day; said = now;
   }
+  // A post has gone out while you were looking: its postmark is struck, and the big number turns on by one.
+  var before = null;
+  function wentOut(day) {
+    var num = $(".td-h1 .eng", day), now = { day: day, n: num ? num.dataset.t : "", st: {} }; all(".coupon", day).forEach(function (c) { now.st[c.dataset.slot] = c.dataset.st; });
+    var was = before; before = now; if (!was || was.day === day || page.classList.contains("enter")) return;
+    var out = all(".coupon", day).filter(function (c) { return c.dataset.st === "done" && was.st[c.dataset.slot] && was.st[c.dataset.slot] !== "done"; }); if (!out.length) return;
+    if (num && was.n !== now.n) roll(num, true);
+    if (!still()) out.forEach(function (c) { c.classList.add("just-out"); });
+    if (!$(".gold-seal", day)) buzz(18);
+  }
   // The day's gold seal is struck once, the first time you see that every slot is out, and is simply there after that.
   function goldSeal(day) {
     var s = $(".gold-seal", day); if (!s || s._seen) return; s._seen = true;
@@ -209,7 +221,7 @@
   // ================================================================ 6 a picture opens into its page, and folds back to where it was
   var from = null, modal = $("#modal"), box = modal && $(".modal-box", modal);
   document.addEventListener("click", function (e) {
-    var b = here() && e.target instanceof Element && e.target.closest("[data-key], #draft-view, #note-open, .plate"); from = null; if (!b || modal.contains(b)) return;
+    var b = here() && e.target instanceof Element && e.target.closest("[data-key], #draft-view, #note-open, .plate, #draft-posted, #mode button, #xpost button"); from = null; if (!b || modal.contains(b)) return;
     var pic = b.id === "draft-view" ? $(".tk-pic") : b.matches(".plate") ? $(".rose", b) : b.matches("#note-open") ? $(".rose") : $(".thumb", b) || b; if (pic) from = { el: pic, t: performance.now() };
   }, true);
   if (box && "MutationObserver" in window) {
@@ -218,10 +230,11 @@
       if (!modal.hidden && from && performance.now() - from.t < 900 && !still()) {
         var a = from.el.getBoundingClientRect(), b = box.getBoundingClientRect(); opened = from; from = null; if (!a.width || !b.width) return;
         var s = clamp(a.width / b.width, 0.08, 0.6); box.animate([{ transform: "translate(" + (a.left + a.width / 2 - b.left - b.width / 2) + "px," + (a.top + a.height / 2 - b.top - b.height / 2) + "px) scale(" + s + ")", clipPath: "inset(0)" }, { transform: "none", clipPath: "inset(0)" }], { duration: 280, easing: SETTLE });
-        setTimeout(function () { var f = $(".frame img, .wn-plate", box); if (opened && f) { opened.at = f.getBoundingClientRect(); opened.src = f.nodeName === "IMG" ? f.src : ""; } }, 320);
+        setTimeout(function () { var f = $(".frame img, .wn-plate", box); if (opened && f) { opened.at = f.getBoundingClientRect(); opened.src = f.nodeName === "IMG" ? f.src : ""; if (!opened.src) opened.disc = $(".wn-note", f); } }, 320);
       } else if (modal.hidden && opened) {
-        var o = opened; opened = null; if (!o.src || !o.at || still() || !o.el.isConnected) return;
-        var to = o.el.getBoundingClientRect(), g = make("img", "fold"); if (!to.width || to.bottom < 0 || to.top > window.innerHeight) return; g.src = o.src; g.style.cssText = "left:" + to.left + "px;top:" + to.top + "px;width:" + to.width + "px;height:" + to.height + "px"; document.body.appendChild(g);
+        var o = opened; opened = null; if (!(o.src || o.disc) || !o.at || still() || !o.el.isConnected) return;
+        var to = o.el.getBoundingClientRect(), g = o.src ? make("img", "fold") : make("canvas", "fold disc"); if (!to.width || to.bottom < 0 || to.top > window.innerHeight) return; if (o.src) g.src = o.src; else { g.width = g.height = 420; g.getContext("2d").drawImage(o.disc, 0, 0, 420, 420); }      // the whole note folds back into the plate it came from
+        g.style.cssText = "left:" + to.left + "px;top:" + to.top + "px;width:" + to.width + "px;height:" + to.height + "px"; document.body.appendChild(g);
         g.animate([{ transform: "translate(" + (o.at.left - to.left) + "px," + (o.at.top - to.top) + "px) scale(" + o.at.width / to.width + "," + o.at.height / to.height + ")", opacity: 1 }, { transform: "none", opacity: 1, offset: 0.86 }, { transform: "none", opacity: 0 }], { duration: 240, easing: SETTLE }).onfinish = function () { g.remove(); };
         setTimeout(function () { g.remove(); }, 500);
       }
@@ -241,7 +254,7 @@
     var day = $(".today", page), note = day && $("#note", day); if (!note) return;
     if (!crop || crop.box !== note) { crop = new Crop(note); var h = $(".td-h1 .eng", day); if (h && page.classList.contains("enter")) roll(h, day.classList.contains("again")); }
     var got = !!note._posts, fresh = page.classList.contains("enter") && got && !note._inked; if (got) note._inked = true;
-    crop.draw(fresh); goldSeal(day); switches(day); settle(day);
+    crop.draw(fresh); wentOut(day); goldSeal(day); switches(day); settle(day);
   };
   window.rxtDay();
 })();
