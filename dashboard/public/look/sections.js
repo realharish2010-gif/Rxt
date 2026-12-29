@@ -15,6 +15,8 @@
   var $ = function (s, el) { return (el || document).querySelector(s); }, all = function (s, el) { return [].slice.call((el || document).querySelectorAll(s)); };
   var clamp = function (v, a, b) { return Math.min(b, Math.max(a, v)); };
   var smooth = function (a, b, x) { var t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+  var fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  function tip(text, after, inside) { var p = document.createElement("p"); p.className = "tip"; p.setAttribute("aria-hidden", "true"); p.textContent = text; if (inside) after.appendChild(p); else after.parentNode.insertBefore(p, after.nextSibling); }
   var parts = [];                                             // everything that moves with the scroll: { el, on, step(now) -> still moving? }
 
   // ------------------------------------------------------------ one loop for all of it
@@ -56,6 +58,7 @@
   // ------------------------------------------------------------ the formula and its lamp
   var formula = $(".chapter--formula");
   if (formula) near(formula, function () {
+    tip(fine ? "The lamp follows your mouse" : "The lamp follows your finger", $(".note", formula));
     var from = $(".formula-in", formula), dens = all(".den", from), lamp = document.createElement("div");
     lamp.className = "lamp"; lamp.setAttribute("aria-hidden", "true");
     lamp.innerHTML = '<div class="lamp-disc"><div class="lamp-in"></div></div><div class="lamp-rim"></div>';
@@ -137,6 +140,7 @@
     var N = 24, crisp = $(".crisp", flatten), box = $(".crisp-in", crisp), cv = $("canvas", crisp), g = cv.getContext("2d"), label = $(".rx-label", flatten), stage = $(".flatten-stage", flatten);
     var kind = small.matches ? "ph" : "pc", dim = kind === "ph" ? [1000, 562] : [1600, 900], frames = [], ready = false, shown = -1, at = 0, p = 0, press = 0, pressing = false, last = 0, tf = "";
     cv.width = dim[0]; cv.height = dim[1];
+    tip("Press and hold to crumple it", crisp, true);
     near(flatten, function () {
       var queue = [], had = {}, going = 0, got = 0, again = {}; [8, 4, 2, 1].forEach(function (s) { for (var i = 0; i < N; i += s) if (!had[i]) { had[i] = 1; queue.push(i); } }); queue.splice(1, 0, N - 1);
       if (kind === "ph") queue = queue.filter(function (i) { return i % 2 === 0 || i === N - 1; });      // phones: every other picture is enough
