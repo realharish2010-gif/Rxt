@@ -30,7 +30,7 @@ function start() {
   measure(); pictures();
   // two green grounds that let the lines lie between a sheet and what is printed on it
   [reels, more].forEach((el) => { if (el && !el.querySelector(":scope > .sheet-ground")) { const g = document.createElement("i"); g.className = "sheet-ground"; g.setAttribute("aria-hidden", "true"); el.prepend(g); } });
-  root.classList.add("lines-live");
+  root.classList.add("lines-live"); const mine = S; engine.ready.then(() => { mine.ready = true; }, () => { mine.ready = true; });
   print.clock = () => S ? S.time : print.time;
   wake();
 }
@@ -121,7 +121,7 @@ function frame(now) {
   if (y > S.reels.y + S.reels.h) { canvas.style.visibility = "hidden"; S.y = y; return; }      // another sheet covers it all: rest until a scroll brings it back
   canvas.style.visibility = "";
   const scrolled = y !== S.y; if (scrolled) S.idle = 0; else S.idle += dt; S.y = y;
-  if (!S.born && (!root.classList.contains("loader-on") || root.classList.contains("loader-done"))) {   // the first thing to see, not behind the loader
+  if (!S.born && S.ready && (!root.classList.contains("loader-on") || root.classList.contains("loader-done"))) {   // the first thing to see, not behind the loader
     S.born = now; S.carve = y < 40 && now < 8000;
   }
   const t = S.born ? (now - S.born) / 1000 : 0, over = y > S.seam - z.H * 0.05, busy = scrolled || t < 2 || S.idle < 0.25 || S.hand[2] > 0.01 || S.want > 0;
@@ -148,7 +148,7 @@ function frame(now) {
   });
   if (S.box) engine.set.uReliefBox.value.set(S.box[0], S.box[1] - y, S.box[2], S.box[3]);
   if (!print.taken && S.born) { print.taken = true; print.wake(); }
-  engine.draw(seam > 0 && S.born);
+  if (S.born) engine.draw(seam > 0);
 }
 // slower than it should be: a little less sharp, then fewer lines, and in the end the still version
 function pace(gap, busy) {

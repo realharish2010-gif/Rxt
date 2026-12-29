@@ -228,7 +228,7 @@ export function engraving(canvas, opt) {
   ];
   parts.forEach((m, i) => { m.frustumCulled = false; m.renderOrder = i; scene.add(m); });
   return {
-    set: u, gl,
+    set: u, gl, ready: press.compileAsync ? press.compileAsync(scene, eye) : Promise.resolve(),      // the drawing instructions are prepared off to the side, so the page never stops for them
     size(w, h, dpr) { press.setPixelRatio(dpr); press.setSize(w, h, false); u.uSize.value.set(w, h); u.uDpr.value = Math.round(w * dpr) / w; },
     lines(count) { u.uCount.value = count; body.instanceCount = count; hills.instanceCount = count - 1; },
     picture(name, data, w, h) { const t = new DataTexture(data, w, h); t.magFilter = t.minFilter = LinearFilter; t.needsUpdate = true; u[name].value.dispose(); u[name].value = t; },
