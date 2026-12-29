@@ -1,0 +1,187 @@
+/* Under the lamp: the opening (landing page, first chapter) and the pieces that travel with it: header, sign-in sheet, loader.
+   Layers inside the opening, back to front: the field of lines, the marks in the paper, the living line, the words and links.
+   Everything is scoped to the landing page, so no signed-in page changes. */
+
+/* ---------------------------------------------------------------- the light the page is read in */
+body.landing:not(.tone-ink):is([data-chapter="0"], :not([data-chapter])) {
+  --bg: var(--night); --fg: var(--lamp-white); --fg-muted: var(--lamp-soft); --fg-line: rgba(156, 201, 176, 0.2); --fg-line-2: rgba(156, 201, 176, 0.45);
+  --accent: var(--ember); --accent-ink: var(--night); color-scheme: dark;
+}
+html:has(body.landing[data-chapter="0"]), html:has(body.landing:not([data-chapter])) { background: #050d09; }
+body.landing.opening-on :is(.contours, .aura, .hero-3d) { visibility: hidden; }
+
+/* ---------------------------------------------------------------- the header */
+body.landing.opening-on .header { padding-inline: max(var(--edge), env(safe-area-inset-left)) max(var(--edge), env(safe-area-inset-right)); background: none; border-color: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; transition: background-color var(--slow) var(--glide); }
+body.landing.opening-on.scrolled .header { background: rgba(5, 13, 9, 0.9); }
+body.landing.opening-on .logo-tag { display: none; }
+body.landing.opening-on #site-nav a { font: 450 var(--size-text)/1 var(--face-text); letter-spacing: 0; color: var(--lamp-text); transition: color var(--slow) var(--glide), text-shadow var(--slow) var(--glide); }
+body.landing.opening-on #site-nav a:hover { color: var(--lamp-white); text-shadow: 0 0 18px rgba(243, 247, 126, 0.7); }
+
+/* ---------------------------------------------------------------- lit threads: the buttons */
+body.landing .chapter--hero .btn-solid, body.landing .sheet-box .btn, body.landing.opening-on .header-cta {
+  --glow: 0.42;
+  position: relative; border: 1.6px solid transparent; border-radius: 0; color: var(--lamp-white);
+  background: linear-gradient(#0a1d14, #0a1d14) padding-box, var(--tube) border-box;
+  font: 560 var(--size-text)/1 var(--face-text); letter-spacing: 0;
+  transition: --glow var(--slow) var(--glide), color var(--slow) var(--glide), translate var(--quick) var(--glide);
+}
+@property --glow { syntax: "<number>"; inherits: false; initial-value: 0.42; }
+body.landing .chapter--hero .btn-solid::before, body.landing .sheet-box .btn::before {
+  content: ""; position: absolute; inset: -9px; z-index: -1; background: var(--tube); filter: blur(13px); opacity: var(--glow); pointer-events: none;
+}
+body.landing .chapter--hero .btn-solid::after {
+  content: ""; position: absolute; inset: 0 0 0 auto; width: 40%; pointer-events: none;
+  background: var(--tube); -webkit-mask: url("/look/thread.svg") right center / auto 100%; mask: url("/look/thread.svg") right center / auto 100%; opacity: 0.85;
+  transition: -webkit-mask-position 1s var(--glide), mask-position 1s var(--glide);
+}
+body.landing .chapter--hero .btn-solid:hover { --glow: 0.85; color: #fff; background: linear-gradient(#0e2a1d, #0e2a1d) padding-box, var(--tube) border-box; }
+body.landing .chapter--hero .btn-solid:hover::after { -webkit-mask-position: calc(100% + 54px) center; mask-position: calc(100% + 54px) center; }
+body.landing .chapter--hero .btn-solid:active { --glow: 1; translate: 0 1px; transform: none; }
+body.landing.opening-on .header-cta { height: 40px; padding: 0 18px; background: rgba(5, 13, 9, 0.72); border: 1.1px solid rgba(156, 201, 176, 0.7); }
+body.landing.opening-on .header-cta:hover { border-color: var(--lemon); background: rgba(12, 33, 26, 0.9); color: #fff; box-shadow: 0 0 22px -4px rgba(243, 247, 126, 0.6); }
+body.landing .chapter--hero .btn-ghost {
+  border: 1.1px solid rgba(156, 201, 176, 0.7); border-radius: 0; background: rgba(5, 13, 9, 0.66); color: var(--lamp-white);
+  font: 460 var(--size-text)/1 var(--face-text); letter-spacing: 0; transition: border-color var(--slow) var(--glide), box-shadow var(--slow) var(--glide);
+}
+body.landing .chapter--hero .btn-ghost:hover { background: rgba(5, 13, 9, 0.66); border-color: var(--lemon); box-shadow: 0 0 22px -4px rgba(243, 247, 126, 0.6); }
+.chapter--hero :is(a, button):focus-visible, body.landing.opening-on .header :focus-visible { outline: 2.5px solid var(--lemon); outline-offset: 5px; }
+
+/* ---------------------------------------------------------------- the opening */
+.chapter--hero {
+  --above: 0px;                     /* extra room below the first screen, where the lines calm down (set when the script runs) */
+  /* where the word stands: the field, the picture and the notes all read this box */
+  --wx: 2.15vw; --ww: 95.65vw; --wh: calc(var(--ww) * 0.1798); --wy: calc(43.5svh);
+  display: block; position: relative; isolation: isolate; z-index: 3; touch-action: pan-y;
+  max-width: none; margin: calc(var(--header-h) * -1) 0 0; padding: 0;
+  min-height: calc(100vh + var(--above)); min-height: calc(100svh + var(--above));
+  color: var(--lamp-white); font-family: var(--face-text); background: var(--night);
+}
+html.lamp-live .chapter--hero { --above: 96svh; }
+.chapter--hero + .reels { margin-top: calc(clamp(28px, 3.4vw, 52px) * -1); }
+
+.field { position: sticky; top: 0; z-index: 1; height: 100vh; height: 100svh; margin-bottom: -100vh; margin-bottom: -100svh; overflow: clip; pointer-events: none; --lx: 68vw; --ly: 52svh; }
+.word-box { position: absolute; left: var(--wx); top: var(--wy); width: var(--ww); height: var(--wh); }
+.field-gl { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 0.5s linear; }
+.field.is-live .field-gl { opacity: 1; }
+/* the still picture: its word sits in the same box (the picture is drawn 2000 wide with the word's box at 43, 652) */
+.field-still img { position: absolute; left: 0; top: calc(var(--wy) - 32.6vw); width: 100vw; height: auto; max-width: none; -webkit-mask: linear-gradient(transparent, #000 12%, #000 84%, transparent); mask: linear-gradient(transparent, #000 12%, #000 84%, transparent); }
+/* without WebGL the lamp is a soft light over the picture */
+.field:not(.is-live)::after { content: ""; position: absolute; inset: 0; background: radial-gradient(circle 30vw at var(--lx) var(--ly), rgba(243, 247, 126, 0.16), transparent); }
+.veil { position: absolute; inset: 0; background: radial-gradient(46vw 20svh at 22vw 27svh, rgba(5, 13, 9, 0.78) 30%, transparent), linear-gradient(transparent 76svh, rgba(5, 13, 9, 0.86) 88svh); }
+.beat { position: absolute; left: 0; top: calc(var(--wy) + var(--wh) + 5.5svh - 150px); width: 100%; height: 300px; }
+
+/* marks in the paper: read only where the lamp stands */
+.marks { position: absolute; inset: 0; -webkit-mask: radial-gradient(circle clamp(120px, 15vw, 250px) at var(--lx) var(--ly), #000 45%, transparent); mask: radial-gradient(circle clamp(120px, 15vw, 250px) at var(--lx) var(--ly), #000 45%, transparent); }
+.marks .lens-w { position: absolute; font: 400 var(--size-data)/1 var(--face-data); font-stretch: 87.5%; letter-spacing: 0; text-transform: none; color: var(--lamp-white); white-space: nowrap; }
+.marks .lens-w b { font: 400 40px/1 var(--face-display); color: var(--ember); vertical-align: -6px; }
+.marks .lens-w--1 { left: 57%; top: 24svh; } .marks .lens-w--2 { left: 76%; top: 33svh; } .marks .lens-w--3 { left: 69%; top: 15svh; } .marks .lens-w--4 { left: 86%; top: 20svh; } .marks .lens-w--5 { left: 44%; top: 38svh; }
+
+/* ---------------------------------------------------------------- the words */
+.chapter--hero .hero-copy { position: relative; display: block; z-index: auto; height: 100vh; height: 100svh; }
+.chapter--hero h1 { position: static; display: block; margin: 0; color: inherit; font-weight: 400; }
+.chapter--hero h1 .h-serif { position: absolute; z-index: 4; left: calc(var(--edge) - 4px); bottom: calc(100svh - var(--wy) + 1.2svh); font: 400 var(--size-title)/1.16 var(--face-display); letter-spacing: -0.012em; padding: 0; white-space: nowrap; }
+.chapter--hero h1 .h-script { position: absolute; z-index: 4; left: var(--edge); bottom: calc(4.6svh + var(--size-text) * 4.7 + 12px); font: 400 clamp(34px, 2.95vw, 60px)/1.2 var(--face-display); letter-spacing: 0; color: var(--ember); transform: none; text-shadow: none; }
+.chapter--hero .hero-actions { position: absolute; z-index: 4; left: 37.2vw; bottom: calc(4.6svh + 4px); width: auto; display: flex; flex-wrap: nowrap; gap: 20px; }
+body.landing .chapter--hero .hero-actions .btn-solid { height: 58px; padding: 0 86px 0 22px; }
+body.landing .chapter--hero .hero-actions .btn-ghost { height: 58px; padding: 0 22px; }
+
+.hero-more { position: absolute; inset: 0 0 auto; height: 100vh; height: 100svh; pointer-events: none; }
+.hero-more > * { pointer-events: auto; }
+.hero-more .badge { position: absolute; z-index: 4; left: var(--edge); top: calc(var(--header-h) + 5svh); display: block; padding: 0; border: 0; background: none; font: 400 var(--size-data)/1.6 var(--face-data); font-stretch: 87.5%; letter-spacing: 0; text-transform: none; color: var(--lamp-soft); white-space: nowrap; }
+.hero-more .badge i { font-style: normal; color: var(--ember); }
+.hero-more .lede { position: absolute; z-index: 4; left: var(--edge); bottom: 4.6svh; width: 30vw; max-width: none; font: 400 var(--size-text)/1.45 var(--face-text); color: var(--lamp-text); }
+.hero-more .rx-meta { position: absolute; z-index: 4; left: 77.4vw; bottom: calc(4.6svh + 34px); display: block; margin: 0; border: 0; font: 400 var(--size-data)/1.8 var(--face-data); font-stretch: 87.5%; color: var(--lamp-white); }
+.hero-more .rx-meta > span { display: grid; grid-template-columns: 5em auto; gap: 0; margin: 0; padding: 0; border: 0; white-space: nowrap; }
+.hero-more .rx-meta small { font: inherit; letter-spacing: 0; text-transform: none; color: var(--lamp-soft); }
+.hero-more .scroll-cue { position: absolute; z-index: 4; left: 77.4vw; right: auto; bottom: calc(4.6svh - 12px); min-height: 40px; display: flex; gap: 10px; font: 500 var(--size-text)/1 var(--face-text); letter-spacing: 0; text-transform: none; color: var(--lamp-white); }
+.hero-more .scroll-cue span { padding-bottom: 4px; background: var(--tube) 0 100% / 100% 1.5px no-repeat; }
+.hero-more .scroll-cue:hover { color: var(--lemon); }
+.hero-more .scroll-cue i { width: 11px; height: 16px; overflow: hidden; background: none; }
+.hero-more .scroll-cue i::after { inset: 0; width: auto; height: auto; background: currentColor; clip-path: polygon(45% 0, 55% 0, 55% 82%, 90% 52%, 100% 60%, 50% 100%, 0 60%, 10% 52%, 45% 82%); animation: cue-step 2.6s var(--glide) infinite; }
+@keyframes cue-step { 0%, 55% { transform: none; } 75% { transform: translateY(100%); } 75.01% { transform: translateY(-100%); } 100% { transform: none; } }
+
+/* the words step back as the lines take the room (opening.js moves --gone from 0 to 1) */
+.chapter--hero :is(h1 > .h-serif, h1 > .h-script, .hero-actions, .lede, .badge, .rx-meta, .scroll-cue, .marks, .veil) { opacity: calc(1 - var(--gone, 0)); }
+.chapter--hero.words-gone :is(h1 > .h-serif, h1 > .h-script, .lede, .badge, .rx-meta, .marks) { visibility: hidden; }
+.chapter--hero.words-gone :is(.hero-actions, .scroll-cue):not(:focus-within, :focus) { pointer-events: none; }
+.chapter--hero :is(.hero-actions:focus-within, .scroll-cue:focus) { opacity: 1; }
+
+/* ---------------------------------------------------------------- three notes in the lines */
+.hotspots[data-own] { z-index: 6; }
+.hotspots[data-own] .hotspot { width: 44px; height: 44px; margin: -22px 0 0 -22px; }
+.hotspots[data-own] .hotspot-dot { inset: 15px; background: var(--lemon); border: 0; box-shadow: 0 0 0 4px rgba(5, 13, 9, 0.8), 0 0 18px 5px rgba(243, 247, 126, 0.5); animation: none; transition: transform var(--slow) var(--glide), box-shadow var(--slow) var(--glide); }
+.hotspots[data-own] .hotspot-dot::after { content: none; }
+.hotspots[data-own] .hotspot:is(:hover, :focus-visible, .open) .hotspot-dot { transform: scale(1.35); box-shadow: 0 0 0 4px rgba(5, 13, 9, 0.8), 0 0 30px 12px rgba(243, 247, 126, 0.6); }
+.hotspots[data-own] .hotspot:focus-visible .hotspot-dot { outline: 2.5px solid var(--lemon); outline-offset: 7px; }
+.hotspots[data-own] .hotspot-card { left: 38px; width: 250px; padding: 15px 18px 16px; background: #07130e; color: var(--lamp-text); font: 420 15.5px/1.42 var(--face-text); border: 1.2px solid rgba(156, 201, 176, 0.6); border-radius: 0; box-shadow: 0 0 40px -6px rgba(141, 247, 180, 0.35); }
+.hotspots[data-own] .hotspot.flip .hotspot-card { left: auto; right: 38px; }
+.hotspots[data-own] .hotspot-card b { font: 400 25px/1.1 var(--face-display); letter-spacing: 0; text-transform: none; color: var(--ember); margin-bottom: 5px; }
+
+/* ---------------------------------------------------------------- the sign-in sheet */
+body.landing .sheet { background: rgba(2, 7, 5, 0.8); -webkit-backdrop-filter: none; backdrop-filter: none; }
+body.landing .sheet-box { isolation: isolate; padding: 40px 36px 34px; justify-items: start; text-align: left; border: 1.6px solid transparent; border-radius: 0; color: var(--lamp-white); font-family: var(--face-text); background: linear-gradient(#07130e, #07130e) padding-box, var(--tube) border-box; box-shadow: 0 0 90px -10px rgba(141, 247, 180, 0.35); }
+body.landing .sheet-box::before { content: none; }
+body.landing .sheet-box h2 { font: 400 48px/1.05 var(--face-display); letter-spacing: -0.01em; }
+body.landing .sheet-box h2 em { font-style: normal; color: var(--ember); }
+body.landing .sheet-box .muted { color: var(--lamp-text); font-size: 16px; line-height: 1.45; }
+body.landing .sheet-box .btn { max-width: 100%; height: 50px; } body.landing .sheet-box .btn::before { inset: -4px; filter: blur(8px); }
+body.landing .sheet-box .btn:hover { --glow: 0.8; color: #fff; background: linear-gradient(#0e2a1d, #0e2a1d) padding-box, var(--tube) border-box; }
+body.landing .sheet-box .error { color: #ffa79b; }
+body.landing .sheet-close { width: 44px; height: 44px; color: var(--lamp-white); }
+body.landing .sheet-close:hover { background: rgba(156, 201, 176, 0.14); color: #fff; }
+body.landing .sheet :focus-visible { outline-color: var(--lemon); }
+
+/* ---------------------------------------------------------------- the first visit: the mark lights up, then the room is there (0.9 s in all) */
+html.loader-on .loader { background: #050d09; color: var(--lemon); animation: lights 0.45s var(--glide) 0.45s forwards; }
+@keyframes lights { to { opacity: 0; visibility: hidden; } }
+.loader-ring { animation-duration: 0.5s; stroke: var(--ember) !important; opacity: 1; stroke-width: 2; }
+.loader-r { animation-duration: 0.34s; animation-delay: 0.04s; } .loader-x { animation-duration: 0.2s; animation-delay: 0.3s; }
+.loader-count { display: none; }
+.loader-word { font: 400 12px/1 var(--face-data); letter-spacing: 0; text-transform: none; color: var(--lamp-soft); }
+html.loader-on body.landing .appear { animation-delay: calc(var(--d, 0.05s) + 0.5s); }
+
+/* ---------------------------------------------------------------- narrower and shorter computers */
+@media (min-width: 901px) and (max-width: 1279px) {
+  .hero-more .rx-meta, .hero-more .scroll-cue { left: 72vw; }
+  .chapter--hero .hero-actions { flex-direction: column; align-items: stretch; gap: 12px; bottom: 4.6svh; }
+  body.landing .chapter--hero .hero-actions .btn { height: 50px; }
+}
+@media (min-width: 901px) and (max-height: 760px) {
+  .chapter--hero { --wy: 38svh; --size-title: clamp(44px, 10svh, 84px); } .hero-more .badge { top: calc(var(--header-h) + 1.4svh); }
+}
+
+/* ---------------------------------------------------------------- phones and tablets: the word in two storeys, the line below it, the button in reach */
+@media (max-width: 900px) {
+  .chapter--hero { --edge: 20px; --ww: min(100.5vw, calc((100svh - 356px) * 1.062)); --wh: calc(var(--ww) * 0.9414); --wx: calc((100vw - var(--ww)) / 2 - 0.25vw); --wy: 132px; }
+  html.lamp-live .chapter--hero { --above: 0px; }
+  .field { --lx: 60vw; --ly: 44svh; }
+  /* the picture is drawn 780 wide with the word's box at -4, 700 and 784 wide */
+  .field-still img { width: calc(var(--ww) * 0.995); left: calc(var(--wx) + var(--ww) * 0.005); top: calc(var(--wy) - var(--ww) * 0.8929); }
+  .field:not(.is-live)::after { background: radial-gradient(circle 60vw at var(--lx) var(--ly), rgba(243, 247, 126, 0.16), transparent); }
+  .veil { background: linear-gradient(rgba(5, 13, 9, 0.7) 60px, transparent 150px), linear-gradient(transparent calc(100svh - 170px), rgba(5, 13, 9, 0.84) calc(100svh - 110px)); }
+  .beat { top: calc(var(--wy) + var(--wh) + 34px - 100px); height: 200px; }
+  .marks .lens-w--1 { left: 10%; top: 25svh; } .marks .lens-w--2 { left: 62%; top: 33svh; } .marks .lens-w--3 { left: 14%; top: 45svh; } .marks .lens-w--4 { left: 66%; top: 57svh; } .marks .lens-w--5 { left: 26%; top: 62svh; }
+  .chapter--hero .hero-copy { height: calc(100svh + 66px); }
+  .chapter--hero h1 .h-serif { left: 18px; bottom: auto; top: 78px; font-size: min(10.9vw, 64px); line-height: 1.1; }
+  .chapter--hero h1 .h-script { left: 20px; bottom: calc(66px + 82px); font-size: min(9.4vw, 52px); }
+  .chapter--hero .hero-actions { inset: auto 20px 0; flex-direction: column; align-items: stretch; gap: 18px; }
+  body.landing .chapter--hero .hero-actions .btn-solid { height: 54px; flex: none; justify-content: flex-start; padding: 0 20px; font-size: 17.5px; }
+  body.landing .chapter--hero .hero-actions .btn-ghost { height: 48px; flex: none; align-self: flex-start; font-size: 16.5px; }
+  /* room for the lines to close, then the prescription in the dark */
+  html.lamp-live .hero-more { margin-top: 96svh; }
+  .hero-more { position: relative; inset: auto; z-index: 5; height: auto; padding: 44px 20px 92px; background: var(--night-2); border-top: 1px solid rgba(156, 201, 176, 0.3); display: grid; gap: 24px; }
+  .hero-more .badge, .hero-more .lede, .hero-more .rx-meta, .hero-more .scroll-cue { position: static; width: auto; opacity: 1; visibility: visible !important; }
+  .hero-more .badge { font-size: 12px; white-space: normal; }
+  .hero-more .lede { font-size: 20px; line-height: 1.44; color: var(--lamp-white); }
+  .hero-more .rx-meta { font-size: 12.5px; border-top: 1px solid rgba(156, 201, 176, 0.3); }
+  .hero-more .rx-meta > span { grid-template-columns: 5em 1fr; padding: 11px 0; border-bottom: 1px solid rgba(156, 201, 176, 0.3); }
+  .hero-more .scroll-cue { justify-self: start; pointer-events: auto; font-size: 17px; }
+}
+@media (max-width: 900px) and (min-width: 600px) { .chapter--hero { --ww: min(86vw, calc((100svh - 400px) * 1.062)); --wy: 170px; } }
+
+/* ---------------------------------------------------------------- less motion: the picture, at rest */
+@media (prefers-reduced-motion: reduce) {
+  .hero-more .scroll-cue i::after { animation: none; }
+  body.landing .chapter--hero .btn, body.landing .chapter--hero .btn-solid::after { transition: none; }
+}
+@media print { .field { display: none; } .chapter--hero { color: #000; } }

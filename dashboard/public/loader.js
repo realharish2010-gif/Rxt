@@ -40,7 +40,7 @@
     var go = function () { setTimeout(function () { if (window.requestIdleCallback) requestIdleCallback(fn, { timeout: 1500 }); else fn(); }, ms); };
     if (document.readyState === "complete") go(); else window.addEventListener("load", go, { once: true });
   }
-  var LANDING = ["/story.js", "/handover.js", "/lando.js", "/reels.js"];
+  var LANDING = ["/look/opening.js", "/story.js", "/handover.js", "/lando.js", "/reels.js"];
   window.rxtParts = {
     landing: function () {
       if (done.landing) return;

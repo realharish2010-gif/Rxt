@@ -1,0 +1,33 @@
+/* Under the lamp: the shared tokens of this look. Colours, lettering, spacing, light and motion live here and nowhere else;
+   opening.css (and later every other section) only reads them. The field's own colours are in opening.js, from the same palette. */
+@font-face { font-family: "Italiana"; font-weight: 400; font-display: swap; src: url("/look/italiana.woff2") format("woff2"); }
+@font-face { font-family: "Schibsted Grotesk"; font-weight: 400 700; font-display: swap; src: url("/look/schibsted.woff2") format("woff2"); }
+@font-face { font-family: "Martian Mono"; font-weight: 400 600; font-stretch: 87.5%; font-display: swap; src: url("/look/martian.woff2") format("woff2"); }
+
+:root {
+  --night: #050d09;             /* the dark room */
+  --night-2: #07130e;           /* strips and sheets */
+  --night-3: #0c211a;
+  --line: #2c7a58;              /* engraved lines at rest */
+  --lamp-white: #eafbd9;        /* text, 17.4 to 1 */
+  --lamp-soft: #9cc9b0;         /* small print, 10.3 to 1 */
+  --lamp-text: #d3e6d9;         /* reading text */
+  --mint: #8df7b4;              /* calm, done */
+  --lemon: #f3f77e;             /* under the lamp */
+  --ember: #ffb45e;             /* needs you, 10.8 to 1 */
+  --ember-hot: #ff8a4c;
+  --tube: linear-gradient(100deg, #ff9a4a, #f3f77e 48%, #8df7b4);     /* a lit thread */
+  /* lettering */
+  --face-display: "Italiana", "Times New Roman", serif;
+  --face-text: "Schibsted Grotesk", system-ui, sans-serif;
+  --face-data: "Martian Mono", ui-monospace, monospace;
+  --size-title: clamp(46px, 6.4vw, 128px);
+  --size-text: clamp(16px, 1.15vw, 21px);
+  --size-data: clamp(11.5px, 0.77vw, 14px);
+  /* space */
+  --edge: clamp(20px, 3.8vw, 92px);
+  /* light glides: one easing, two lengths, never a blink */
+  --glide: cubic-bezier(0.3, 0.6, 0.2, 1);
+  --quick: 0.2s;
+  --slow: 0.5s;
+}
