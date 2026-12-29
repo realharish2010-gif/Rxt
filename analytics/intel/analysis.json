@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "updated_at": "2026-12-29T15:10:14+00:00",
+ "updated_at": "2026-12-29T16:09:17+00:00",
  "counts": {
-  "reel": 42,
+  "reel": 43,
   "feed": 10
  },
  "posts": [
@@ -3639,16 +3639,17 @@
    "objective": "educate",
    "values": {
     "1h": 3,
-    "1d": 10
+    "1d": 10,
+    "3d": 13
    },
-   "latest_checkpoint": "1d",
+   "latest_checkpoint": "3d",
    "latest": {
-    "reach": 10,
+    "reach": 13,
     "likes": 1,
     "comments": 0,
     "saved": 0,
     "shares": 0,
-    "views": 28,
+    "views": 36,
     "total_interactions": 1,
     "profile_visits": 1,
     "profile_activity": 0,
@@ -3669,12 +3670,12 @@
     "reposts": "measured"
    },
    "derived": {
-    "engagement_rate": 0.1,
+    "engagement_rate": 0.0769,
     "saves_per_1k_reach": 0.0,
     "shares_per_1k_reach": 0.0,
-    "visit_rate": 0.1,
+    "visit_rate": 0.0769,
     "visit_to_follow": 0.0,
-    "views_per_viewer": 2.8
+    "views_per_viewer": 2.77
    },
    "legacy": false,
    "lift": {},
@@ -4335,6 +4336,87 @@
      "baseline": 15.0,
      "n": 8,
      "log": -0.3746934494414107
+    }
+   },
+   "compare_at": null,
+   "score": null
+  },
+  {
+   "media_id": "17992462466887886",
+   "posted_at": "2026-12-29T14:30:43+00:00",
+   "kind": "reel",
+   "format": "reel",
+   "source": "bot",
+   "permalink": "https://www.instagram.com/reel/DhiS7W3KZje/",
+   "hook": "Same ₹1,40,000 debt",
+   "topic": "Two debts, the same ₹10,000 a month: clearing the small phone loan first against clearing the costly card bill first",
+   "cta": "Velli wins by ₹6,061!",
+   "genre": "who-wins",
+   "style": "retro-tv",
+   "slot": "evening",
+   "post_time": "20:00",
+   "duration_s": 19.0,
+   "length_band": "under 20 s",
+   "angle": "educational",
+   "trend_format": null,
+   "viral_trend": null,
+   "viral_element": null,
+   "viral_kept": null,
+   "opening": null,
+   "test": "Camera test: cutting pace fast, a new shot about every 1.6 s.",
+   "idea_score": 67,
+   "template": null,
+   "record": "full",
+   "hook_type": "shocking number",
+   "structure": "comparison",
+   "cta_type": "question to comment",
+   "topic_cluster": "debt and loans",
+   "objective": "educate",
+   "values": {
+    "1h": 140
+   },
+   "latest_checkpoint": "1h",
+   "latest": {
+    "views": 140,
+    "reach": 109,
+    "likes": 2,
+    "comments": 0,
+    "saved": 0,
+    "shares": 0,
+    "ig_reels_avg_watch_time": 6538,
+    "total_interactions": 2,
+    "ig_reels_video_view_total_time": 719215,
+    "reposts": 0,
+    "reels_skip_rate": 41.5
+   },
+   "latest_status": {
+    "views": "measured",
+    "reach": "measured",
+    "likes": "measured",
+    "comments": "measured",
+    "saved": "measured",
+    "shares": "measured",
+    "ig_reels_avg_watch_time": "measured",
+    "total_interactions": "measured",
+    "ig_reels_video_view_total_time": "measured",
+    "reposts": "measured",
+    "reels_skip_rate": "measured"
+   },
+   "derived": {
+    "engagement_rate": 0.0183,
+    "saves_per_1k_reach": 0.0,
+    "shares_per_1k_reach": 0.0,
+    "watch_through": 0.344,
+    "hook_hold": 0.585,
+    "views_per_viewer": 1.28
+   },
+   "legacy": false,
+   "lift": {
+    "1h": {
+     "x": 0.9,
+     "baseline": 156.5,
+     "n": 16,
+     "log": -0.11066556788751943
     }
    },
    "compare_at": null,
@@ -5581,7 +5663,7 @@
    "id": "retention",
    "name": "Viewers watching less of each Reel",
    "status": "ok",
-   "note": "median watch-through 37% (last 5) vs 39% (5 before); estimated"
+   "note": "median watch-through 35% (last 5) vs 37% (5 before); estimated"
   },
   {
    "id": "visits_to_follows",
@@ -5804,5 +5886,5 @@
    "audience demographics (under 100 followers)"
   ]
  },
- "updated": "2026-12-29T15:10:14+00:00"
+ "updated": "2026-12-29T16:09:17+00:00"
 }

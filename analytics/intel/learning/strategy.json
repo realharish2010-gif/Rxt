@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "version": "20261229",
- "reels_used": 47,
+ "reels_used": 48,
  "old_account_reels": 31,
  "levers": {
   "hook_type": {
@@ -83,7 +83,7 @@
      "n": 9,
      "confidence": "medium",
      "range80": [
-      1.07,
+      1.08,
       1.36
      ],
      "posts": [
@@ -125,12 +125,12 @@
     {
      "option": "under 20 s",
      "goal": "watch",
-     "estimate": 1.18,
-     "n": 7,
+     "estimate": 1.16,
+     "n": 8,
      "confidence": "medium",
      "range80": [
-      1.05,
-      1.33
+      1.04,
+      1.29
      ],
      "posts": [
       "18062450498569203",
@@ -139,7 +139,8 @@
       "18082481090744476",
       "17920896303502490",
       "18117185186281353",
-      "18471801973191883"
+      "18471801973191883",
+      "17992462466887886"
      ]
     }
    ]
@@ -149,12 +150,12 @@
     {
      "option": "share or tag a friend",
      "goal": "watch",
-     "estimate": 1.17,
+     "estimate": 1.18,
      "n": 7,
      "confidence": "medium",
      "range80": [
-      1.04,
-      1.31
+      1.05,
+      1.32
      ],
      "posts": [
       "17935801851162485",
@@ -262,7 +263,7 @@
    "levers": []
   },
   "who-wins": {
-   "reels": 2,
+   "reels": 3,
    "levers": []
   }
  },
@@ -331,5 +332,5 @@
   }
  ],
  "explore_share": 0.33,
- "updated": "2026-12-29T15:10:14+00:00"
+ "updated": "2026-12-29T16:09:17+00:00"
 }
