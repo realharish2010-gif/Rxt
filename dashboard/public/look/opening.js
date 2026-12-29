@@ -268,6 +268,8 @@
   });
   window.addEventListener("scroll", function () { if (still()) spots(); else wake(); }, { passive: true });
   document.addEventListener("visibilitychange", wake);
+  // the scroll bar can come or go without the window changing: measure again when the opening's own width does
+  if (window.ResizeObserver) new ResizeObserver(function () { if (W && Math.abs(root.clientWidth - W) > 0.5) window.dispatchEvent(new Event("resize")); }).observe(hero);
   if (reduce.addEventListener) reduce.addEventListener("change", function () { start(true); });
   new MutationObserver(function () { var l = landing(); if (body.classList.contains("opening-on") && !l) body.classList.remove("opening-on"); else if (l && onScreen && !body.classList.contains("opening-on")) seen(true); }).observe(body, { attributes: true, attributeFilter: ["class"] });
 })();
