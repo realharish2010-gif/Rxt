@@ -84,7 +84,7 @@ body.app hr { border: 0; border-top: 1px solid var(--rule); margin: 1.4em 0; }
 .dh-sub {
   position: absolute; left: 0; right: 0; top: 100%; display: flex; align-items: center; gap: clamp(16px, 1.9vw, 34px); height: var(--sub-h); padding: 0 var(--edge) 0 calc(var(--edge) + 86px + clamp(20px, 3vw, 56px));
   background: var(--ground); border-bottom: 1px solid var(--hair); font: 450 clamp(15.5px, 1.1vw, 18px)/1 var(--face-text); white-space: nowrap;
-  visibility: hidden; opacity: 0; transition: visibility 0s 0.1s, opacity 0s 0.1s, translate 0.3s var(--draw);
+  visibility: hidden; opacity: 0; clip-path: inset(0); transition: visibility 0s 0.1s, opacity 0s 0.1s, translate 0.3s var(--draw), clip-path 0.3s var(--draw);
 }
 .dh-top.on ~ .dh-sub { visibility: visible; opacity: 1; }
 @media (hover: hover) and (min-width: 901px) {
@@ -92,7 +92,7 @@ body.app hr { border: 0; border-top: 1px solid var(--rule); margin: 1.4em 0; }
   .dh-nav .dh-group:hover .dh-top ~ .dh-sub, .dh-nav .dh-group:hover .dh-top.on ~ .dh-sub { visibility: visible; opacity: 1; z-index: 1; }
 }
 .dh-nav:not(:has(.dh-group:hover)) .dh-group:focus-within .dh-sub { visibility: visible; opacity: 1; z-index: 1; }
-body.tucked .dh-sub { translate: 0 calc(-1 * var(--sub-h)); z-index: -1 !important; }
+body.tucked .dh-nav:not(:hover, :focus-within) .dh-sub { translate: 0 calc(-1 * var(--sub-h)); clip-path: inset(100% 0 0 0); pointer-events: none; }
 body.app .dh-sub :is(a, button) { position: relative; display: flex; align-items: center; height: 100%; color: var(--soft); text-decoration: none; transition: color var(--quick) var(--draw); }
 body.app .dh-sub :is(a, button):hover { color: var(--text); }
 body.app .dh-sub a.active { color: var(--text); font-weight: 620; }
@@ -266,6 +266,7 @@ body.app .modal { position: fixed; inset: 0; z-index: 80; display: grid; place-i
 body.app .modal-box { position: relative; width: min(620px, 100%); max-height: calc(100svh - 48px); overflow-y: auto; overscroll-behavior: contain; padding: clamp(24px, 3vw, 42px); background: var(--ground) var(--paper-tile) 0 0 / 1320px 396px; box-shadow: 0 0 0 1.2px var(--text), 0 0 0 7px var(--ground), 0 0 0 8.2px var(--text); animation: lay 0.26s var(--draw); }
 @keyframes lay { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
 body.app .modal-box:has(.detail) { width: min(1120px, 100%); } body.app .modal-box h2 { font-size: clamp(28px, 2.5vw, 40px); padding-right: 40px; margin-bottom: 16px; }
+body.app .modal-box:has(.hands) .modal-close { background: none; color: #f3ebd8; }
 body.app .modal-close { position: sticky; float: right; top: 0; z-index: 4; width: 44px; height: 44px; margin: -12px -14px 0 0; display: grid; place-items: center; font: 300 34px/1 var(--face-text); background: var(--ground); } body.app .modal-close:hover { color: var(--red); }
 .detail { display: grid; gap: 34px; } @media (min-width: 800px) { .detail { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr); } .detail .viewer { position: sticky; top: 0; align-self: start; } }
 .post-nav { margin-bottom: 14px; } .frame-wrap { position: relative; } .frame { display: grid; place-items: center; background: #0c1f17; aspect-ratio: 4 / 5; overflow: hidden; } .frame.reel { aspect-ratio: 9 / 16; max-height: 68svh; margin-inline: auto; } .frame :is(img, video) { width: 100%; height: 100%; object-fit: contain; }
@@ -283,6 +284,19 @@ body.app .tooltip { position: fixed; z-index: 99; max-width: 300px; padding: 10p
 }
 .find-box { padding: 0 !important; width: min(720px, 100%) !important; align-self: start; margin-top: 8vh; } body.app .find-box input { min-height: 72px; padding: 0 clamp(20px, 2.6vw, 34px); font-size: 26px; background: transparent; } .find-list { max-height: 60svh; overflow-y: auto; padding: 8px clamp(20px, 2.6vw, 34px) 20px; } body.app .find-list h3 { margin: 16px 0 4px; font-size: 15px; color: var(--soft); }
 body.app .find-list a { display: grid; grid-template-columns: 34px 1fr auto; gap: 14px; align-items: center; min-height: 46px; padding: 5px 8px 5px 0; text-decoration: none; border-bottom: 1px solid var(--hair); } .find-list i { width: 34px; height: 34px; display: grid; place-items: center; overflow: hidden; border: 1.2px solid var(--rule); font: 560 17px/1 var(--face-text); } .find-list i img { width: 100%; height: 100%; object-fit: cover; } .find-list b { font-weight: 520; } .find-list small { color: var(--soft); } body.app .find-list a.on { background: var(--raised); box-shadow: -8px 0 0 var(--raised), -11px 0 0 var(--red); }
+
+/* two hands over the box that sends a post out: they lean in as you reach for the button, and meet when it is done */
+.hands { --gap: 46px; --w: 380px; position: relative; height: 176px; margin: calc(-1 * clamp(24px, 3vw, 42px)) calc(-1 * clamp(24px, 3vw, 42px)) 26px; overflow: hidden; background: #0c1f17 url("/look/band.svg") 50% 50% / 1020px 306px; }
+.hands i { position: absolute; top: 50%; width: var(--w); background: #efe4c8; translate: var(--dx) 0; transition: translate 0.5s var(--draw); }
+.hands i:first-child { --dx: calc(-1 * var(--gap)); right: calc(50% - var(--w) * 0.0188); aspect-ratio: 960 / 465; margin-top: calc(var(--w) * -0.346); -webkit-mask: url("/hand-left-s.webp") 0 0 / 100% 100%; mask: url("/hand-left-s.webp") 0 0 / 100% 100%; }
+.hands i:last-child { --dx: var(--gap); left: calc(50% - var(--w) * 0.0177); aspect-ratio: 960 / 507; margin-top: calc(var(--w) * -0.177); -webkit-mask: url("/hand-right-s.webp") 0 0 / 100% 100%; mask: url("/hand-right-s.webp") 0 0 / 100% 100%; }
+.hands b { position: absolute; left: 50%; top: 50%; width: calc(2 * var(--gap)); height: 2px; margin-top: -1px; translate: -50% 0; background: #d2603d; transition: width 0.5s var(--draw); }
+.modal-box:has([data-act="yes"]:not(:disabled):is(:hover, :focus-visible)) .hands { --gap: 14px; }
+.hands--out { --w: min(52vw, 900px); --gap: 9vw; position: fixed; z-index: 92; inset: 50% 0 auto; height: min(44svh, 460px); margin: 0; translate: 0 -50%; pointer-events: none; animation: hands-out 1.5s linear both; }
+.hands--out.met { --gap: 0px; } .hands--out i, .hands--out b { transition-duration: 0.62s; }
+.hands--out::after { content: ""; position: absolute; left: 50%; top: 50%; width: 340px; height: 340px; margin: -170px; background: repeating-conic-gradient(from 3deg, #f3dc9a 0 1.1deg, transparent 1.1deg 7.5deg); -webkit-mask: radial-gradient(circle, transparent 9%, #000 10% 30%, transparent 70%); mask: radial-gradient(circle, transparent 9%, #000 10% 30%, transparent 70%); scale: 0.1; opacity: 0; transition: scale 0.6s var(--draw) 0.44s, opacity 0.01s 0.44s; } .hands--out.met::after { scale: 1; opacity: 1; }
+@keyframes hands-out { 0% { clip-path: inset(50% 0); animation-timing-function: cubic-bezier(0.2, 0.7, 0.1, 1); } 16% { clip-path: inset(0); } 84% { clip-path: inset(0); animation-timing-function: cubic-bezier(0.6, 0, 0.8, 0.3); } 100% { clip-path: inset(50% 0); } }
+@media (max-width: 700px) { .hands { --w: 260px; height: 128px; margin: -22px calc(-1 * var(--edge)) 20px; } .hands--out { --w: 74vw; height: 240px; } }
 
 /* ================================================================ 8 Overview: the day is one rosette, printed a third at a time */
 .today { display: block; }
@@ -343,9 +357,9 @@ body.app .td-facts { display: grid; grid-template-columns: 1.5fr 1.2fr 0.8fr; pa
 .fort-look { display: grid; grid-template-columns: 112px 1fr; gap: 22px; align-items: center; margin-top: clamp(18px, 2.2vw, 40px); min-height: 130px; opacity: 0; transition: opacity 0.2s linear; } .fort-look.on { opacity: 1; } .fort-look .thumb { aspect-ratio: 4 / 5; box-shadow: 0 0 0 1.2px var(--text), 0 0 0 5px var(--raised), 0 0 0 5.8px var(--rule); overflow: hidden; } .fort-look p { font-size: 16.5px; line-height: 1.26; } .fort-look p b { font-weight: 640; }
 .fort-look.bare { grid-template-columns: 1fr; } .fort-look.bare .thumb { display: none; }
 .fn-grid { display: grid; grid-template-columns: max-content repeat(14, minmax(0, 1fr)); border: solid var(--rule); border-width: 1px 0; }
-.fn-names, .fn-day { display: grid; grid-template-rows: repeat(var(--rows), auto) auto; } .fn-names span { display: flex; align-items: center; padding-right: 16px; font-size: 16.5px; } .fn-names span:last-child { min-height: 46px; }
-.fn-day { border-left: 1px dotted var(--rule); } .fn-day > .fn { width: 100%; aspect-ratio: 1 / 1.12; border-bottom: 1px dotted var(--rule) !important; } .fn-names span:not(:last-child) { border-bottom: 1px dotted var(--rule); }
-.fn-day > span:last-child { display: grid; place-items: center; align-content: center; min-height: 46px; font: 500 12px/1.25 var(--face-data); color: var(--soft); } .fn-day > span b { color: var(--text); font-weight: 500; font-size: 14px; } .fn-day.today > span:last-child { background: var(--press); color: #f6eedb; } .fn-day.today > span b { color: inherit; }
+.fn-day { display: grid; grid-template-rows: repeat(var(--rows), auto) auto; } .fn-names { display: grid; grid-template-rows: repeat(var(--rows), 1fr) 47px; } .fn-names span { display: flex; align-items: center; padding-right: 16px; font-size: 16.5px; }
+.fn-day { border-left: 1px dotted var(--rule); } .fn-day > .fn { width: 100%; aspect-ratio: 1 / 1.12; border-bottom: 1px dotted var(--rule) !important; } .fn-names span { border-bottom: 1px dotted var(--rule); }
+.fn-day > span:last-child { display: grid; place-items: center; align-content: center; height: 47px; font: 500 12px/1.25 var(--face-data); color: var(--soft); } .fn-day > span b { color: var(--text); font-weight: 500; font-size: 14px; } .fn-day.today > span:last-child { background: var(--press); color: #f6eedb; } .fn-day.today > span b { color: inherit; }
 /* one little print for every slot: a Reel is the green rosette, a still the ochre one, a missed slot is struck out, a coming one only a ring */
 body.app .fn { position: relative; display: block; } .fn::before { content: ""; position: absolute; inset: 11%; }
 .fn.reel::before { background: var(--leaf); -webkit-mask: url("/look/stamp-reel.webp") center / contain no-repeat; mask: url("/look/stamp-reel.webp") center / contain no-repeat; }
@@ -374,6 +388,7 @@ body.app .bud-stop { padding: 6px 0 9px; border-bottom: 3px solid transparent; l
 .desk-set { padding: clamp(44px, 5vw, 96px) var(--edge) clamp(30px, 3.4vw, 64px); }
 .set-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(36px, 5.6vw, 116px); border-top: 1.2px solid var(--text); }
 .set { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 14px 28px; align-items: center; min-height: 118px; padding: 20px 0; border-bottom: 1px solid var(--rule); }
+.set:last-child:nth-child(even) { grid-column: 1 / -1; }
 .set h3 { font-size: clamp(21px, 1.6vw, 28px); } .set-say p { margin-top: 4px; color: var(--soft); font-size: 16px; line-height: 1.32; max-width: 30em; }
 .set-now { display: grid; justify-items: end; gap: 2px; text-align: right; } .set-now b { font: 480 clamp(22px, 1.7vw, 30px)/1.1 var(--face-text); }
 /* the gate, which decides whether a post goes out by itself: two halves of one plate, spanning the whole row */

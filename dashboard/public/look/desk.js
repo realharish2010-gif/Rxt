@@ -419,6 +419,15 @@
     if (typed === "rxt") { typed = ""; rain(); }
   });
 
+  // a post has been sent out: the two hands meet across the page, once, and nothing waits for them
+  window.rxtMeet = function () {
+    if (still()) return;
+    all(".hands--out").forEach(function (x) { x.remove(); });
+    var h = make("div", "hands hands--out", "<i></i><b></b><i></i>");
+    body.appendChild(h); h.offsetWidth; requestAnimationFrame(function () { h.classList.add("met"); });
+    setTimeout(function () { h.remove(); }, 1600);
+  };
+
   // the foot of the sheet
   var foot = make("footer", "desk-foot app-only", '<i><b style="--c:#0b4a33"></b><b style="--c:#1c7a55"></b><b style="--c:#c08a36"></b><b style="--c:#9c3f27"></b><b style="--c:#12261c"></b></i><span>RXT Financial Health Clinic</span><span>Every action logged by name</span>');
   foot.removeAttribute("aria-hidden"); foot.firstChild.setAttribute("aria-hidden", "true"); page.appendChild ? page.insertAdjacentElement("afterend", foot) : 0;

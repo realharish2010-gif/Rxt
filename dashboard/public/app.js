@@ -318,10 +318,10 @@
     });
   }
 
-  function confirmBox({ title, body, ok = "Confirm", no = "Cancel", danger = false }) {
+  function confirmBox({ title, body, ok = "Confirm", no = "Cancel", danger = false, hands = false }) {
     return new Promise((resolve) => {
       let yes = false;
-      openModal(`<h2 id="modal-title">${esc(title)}</h2><div class="stack" style="gap:12px">${body}</div>
+      openModal(`${hands ? '<div class="hands" aria-hidden="true"><i></i><b></b><i></i></div>' : ""}<h2 id="modal-title">${esc(title)}</h2><div class="stack" style="gap:12px">${body}</div>
         <div class="row" style="margin-top:18px;justify-content:flex-end">
           <button class="btn btn-ghost" data-act="no">${esc(no)}</button>
           <button class="btn ${danger ? "btn-danger" : ""}" data-act="yes">${esc(ok)}</button></div>`, (el) => {
@@ -1045,7 +1045,7 @@
         blank = blank || before;
         const kind = p ? (p.format === "reel" ? "reel" : "still") : before ? "none" : !on ? "off" : over ? "miss" : "next";
         const word = p ? `${cap(p.format || "carousel")}: ${p.topic}` : { none: `No record: the log starts on ${dayLabel(first)}`, off: "Slot off", miss: "Nothing went out", next: "Still to come" }[kind];
-        const label = `<b>${esc(`${weekday(day)} ${dayLabel(day)}, ${n}`)}</b><br>${esc(word)}`, said = esc(`${dayLabel(day)}, ${n}. ${word}`);
+        const label = `<b>${esc(`${/^\d/.test(dayLabel(day)) ? `${weekday(day)} ` : ""}${dayLabel(day)}, ${n}`)}</b><br>${esc(word)}`, said = esc(`${dayLabel(day)}, ${n}. ${word}`);
         return p ? `<button class="fn ${kind}" data-key="${esc(folderOf(p))}" data-tip="${esc(label)}" aria-label="${said}"></button>` : `<span class="fn ${kind}" role="img" aria-label="${said}" data-tip="${esc(label)}"></span>`;
       }).join("");
       return `<div class="fn-day${day === day0 ? " today" : ""}">${cells}<span>${esc(weekday(day).slice(0, 1))}<b>${Number(day.slice(8))}</b></span></div>`;
@@ -1398,7 +1398,7 @@
       ${oldDay ? `<div class="callout warn">This draft was made for ${esc(dayLabel(draft.local_day || draft.day))}. Check it still fits today.</div>` : ""}
       ${needsForce ? `<div class="callout warn"><strong>Today's limit is already used</strong>${slotDone ? `The ${esc(draft.slot)} slot already posted today.` : full ? `There are already ${t.posts.length} posts today.` : "A post already went out today."}
         <label class="check" style="margin-top:6px"><input type="checkbox" id="pub-force"><span>Post anyway</span></label></div>` : ""}`;
-    const asked = confirmBox({ title: "Publish this post?", body, ok: "Publish to Instagram" });
+    const asked = confirmBox({ title: "Publish this post?", body, ok: "Publish to Instagram", hands: true });
     // The bot refuses a publish over today's limit unless "Post anyway" is ticked, so ask for the tick first.
     if (needsForce) $('#modal [data-act="yes"]').disabled = true;
     const ok = await asked;
@@ -1407,7 +1407,7 @@
     try {
       // the folder pins the publish to this exact draft: the bot refuses any other one
       const res = await api("/api/publish", { method: "POST", body: { force, folder: draft.folder || "" } });
-      toast("Publishing started. It takes a few minutes.");
+      window.rxtMeet?.(); toast("Publishing started. It takes a few minutes.");
       bust();
       location.hash = `#/runs?watch=publish&since=${encodeURIComponent(res.started_at)}${res.run?.id ? "&id=" + res.run.id : ""}`;
     } catch (e) {
@@ -1539,12 +1539,14 @@
           ${p.warnings.length ? `<div class="callout warn"><ul>${p.warnings.map((w) => `<li>${esc(w)}</li>`).join("")}</ul></div>` : ""}
           ${p.publishes ? '<p class="small muted">It goes to Instagram automatically when it is ready.</p>' : ""}`,
         ok: p.publishes ? "Make and publish" : "Make the post",
+        hands: true,
       });
       if (!ok) return;
       $("#go").disabled = true;
       $("#go").innerHTML = '<span class="spinner"></span> Starting…';
       try {
         const res = await api("/api/trigger", { method: "POST", body: input });
+        window.rxtMeet?.();
         bust();
         location.hash = `#/runs?watch=calendar&since=${encodeURIComponent(res.started_at)}${res.run?.id ? "&id=" + res.run.id : ""}`;
       } catch (err) {
@@ -3240,7 +3242,7 @@
       closeModal();
       bust();
       if (what === "publish") {
-        toast("Publishing started. It takes a few minutes.");
+        window.rxtMeet?.(); toast("Publishing started. It takes a few minutes.");
         location.hash = `#/runs?watch=publish&since=${encodeURIComponent(res.started_at)}${res.run?.id ? "&id=" + res.run.id : ""}`;
         return;
       }
