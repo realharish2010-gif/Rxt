@@ -1221,7 +1221,8 @@
     "topic_cluster": "credit",
     "objective": "educate"
    },
-   "tags_by": "gemini"
+   "tags_by": "gemini",
+   "by_hand": null
   },
   "18082291937765050": {
    "topic": "Red flag, green flag: a first date's money moves (checking prices, paying a date bill with grocery money, saying yes to a split)",
@@ -1358,8 +1359,7 @@
     "topic_cluster": "family and social money",
     "objective": "entertain"
    },
-   "tags_by": "gemini",
-   "by_hand": null
+   "tags_by": "gemini"
   },
   "18363263683170823": {
    "media_id": "18363263683170823",
@@ -1502,8 +1502,7 @@
     "topic_cluster": "spending habits",
     "objective": "educate"
    },
-   "tags_by": "gemini",
-   "by_hand": null
+   "tags_by": "gemini"
   },
   "17921816763470955": {
    "topic": "Starting early vs starting late: 10 early years of ₹3,000 a month beside 25 later years of the same ₹3,000 a month",
@@ -1643,8 +1642,7 @@
     "topic_cluster": "investing and compounding",
     "objective": "educate"
    },
-   "tags_by": "gemini",
-   "by_hand": null
+   "tags_by": "gemini"
   },
   "17963280165018177": {
    "media_id": "17963280165018177",
@@ -1800,7 +1798,8 @@
     "topic_cluster": "emergency fund",
     "objective": "entertain"
    },
-   "tags_by": "gemini"
+   "tags_by": "gemini",
+   "by_hand": null
   },
   "18459718135126641": {
    "topic": "Automating small savings habits and plain-language guidance",
@@ -1835,10 +1834,7 @@
     "topic_cluster": "saving",
     "objective": "educate"
    },
-   "tags_by": "gemini",
-   "by_hand": null,
-   "genre": null,
-   "style": null
+   "tags_by": "gemini"
   },
   "18029233541715423": {
    "topic": "A 2 AM shopping cart cooling off in the fridge",
@@ -1958,7 +1954,8 @@
     "topic_cluster": "spending habits",
     "objective": "entertain"
    },
-   "tags_by": "gemini"
+   "tags_by": "gemini",
+   "by_hand": null
   },
   "18123626627598390": {
    "topic": "Looking rich vs being rich: a broke man is mistaken for a donor for one night",
@@ -2092,7 +2089,8 @@
     "topic_cluster": "family and social money",
     "objective": "entertain"
    },
-   "tags_by": "gemini"
+   "tags_by": "gemini",
+   "by_hand": null
   },
   "18182106889452278": {
    "media_id": "18182106889452278",
@@ -2256,8 +2254,7 @@
     "topic_cluster": "spending habits",
     "objective": "educate"
    },
-   "tags_by": "gemini",
-   "by_hand": null
+   "tags_by": "gemini"
   },
   "18082481090744476": {
    "topic": "dunking a biscuit in chai",
@@ -2317,8 +2314,7 @@
     "topic_cluster": "family and social money",
     "objective": "entertain"
    },
-   "tags_by": "gemini",
-   "by_hand": null
+   "tags_by": "gemini"
   },
   "18013703502061450": {
    "topic": "Red flag, green flag: secret savings out of a couple's joint account (Mummy's emergency fund vs Papa's bike)",
@@ -2464,7 +2460,8 @@
     "topic_cluster": "emergency fund",
     "objective": "educate"
    },
-   "tags_by": "gemini"
+   "tags_by": "gemini",
+   "by_hand": null
   },
   "18115024229310451": {
    "media_id": "18115024229310451",
@@ -2598,8 +2595,7 @@
     "topic_cluster": "spending habits",
     "objective": "educate"
    },
-   "tags_by": "gemini",
-   "by_hand": null
+   "tags_by": "gemini"
   },
   "17909534214433581": {
    "media_id": "17909534214433581",
@@ -2756,8 +2752,7 @@
     "topic_cluster": "emergency fund",
     "objective": "educate"
    },
-   "tags_by": "gemini",
-   "by_hand": null
+   "tags_by": "gemini"
   },
   "18117185186281353": {
    "topic": "A fixed ₹5,000 a month against saving one rupee more every day for a year",
@@ -2884,7 +2879,8 @@
     "topic_cluster": "saving",
     "objective": "educate"
    },
-   "tags_by": "gemini"
+   "tags_by": "gemini",
+   "by_hand": null
   },
   "17999349665847150": {
    "topic": "Busting myths about seeking money guidance",
@@ -2919,10 +2915,7 @@
     "topic_cluster": "about RXT",
     "objective": "promote RXT"
    },
-   "tags_by": "gemini",
-   "by_hand": null,
-   "genre": null,
-   "style": null
+   "tags_by": "gemini"
   },
   "18004957404044266": {
    "media_id": "18004957404044266",
@@ -2984,10 +2977,7 @@
     "topic_cluster": "budgeting",
     "objective": "educate"
    },
-   "tags_by": "gemini",
-   "by_hand": null,
-   "genre": null,
-   "style": null
+   "tags_by": "gemini"
   },
   "18045441725894670": {
    "topic": "Measuring financial progress against personal goals instead of peer comparison",
@@ -3027,7 +3017,10 @@
     "topic_cluster": "spending habits",
     "objective": "educate"
    },
-   "tags_by": "gemini"
+   "tags_by": "gemini",
+   "by_hand": null,
+   "genre": null,
+   "style": null
   },
   "18131504680905356": {
    "topic": "Scam exposed: a secret double-money plan where each 'profit' is the next person's deposit",
@@ -3175,8 +3168,7 @@
     "topic_cluster": "scams and safety",
     "objective": "educate"
    },
-   "tags_by": "gemini",
-   "by_hand": null
+   "tags_by": "gemini"
   },
   "18123477977099313": {
    "topic": "Everyday signs you need a financial health checkup",
@@ -3211,10 +3203,7 @@
     "topic_cluster": "about RXT",
     "objective": "promote RXT"
    },
-   "tags_by": "gemini",
-   "by_hand": null,
-   "genre": null,
-   "style": null
+   "tags_by": "gemini"
   },
   "18471801973191883": {
    "topic": "Not right now honey photo trend: Mummy and the shagun envelope",
@@ -3273,8 +3262,7 @@
     "topic_cluster": "family and social money",
     "objective": "entertain"
    },
-   "tags_by": "gemini",
-   "by_hand": null
+   "tags_by": "gemini"
   },
   "18151159408578629": {
    "media_id": "18151159408578629",
@@ -3319,7 +3307,151 @@
     "objective": "promote RXT"
    },
    "tags_by": "gemini"
+  },
+  "18120173417163827": {
+   "topic": "A ₹30-a-day emergency cushion that lets Shanti say no to a salary advance",
+   "hook": "My maid refused my advance.",
+   "template": "reel",
+   "content_type": "worked example with numbers",
+   "angle": "educational",
+   "slot": "midday",
+   "post_time": "12:30",
+   "local_day": "2026-12-29",
+   "format": "reel",
+   "reel_genre": "big-number",
+   "reel_visual_style": "photorealism",
+   "reel_style_by": "genre",
+   "reel_engine": "blender",
+   "reel_director": "claude",
+   "reel_format": "The big number, told as a courtroom debate: a rejected advance slip sues, a ₹30 coin testifies",
+   "genre_turn": "proven",
+   "reel_length": "long",
+   "hook_mark": 73.0,
+   "opening": "original",
+   "patterns": [
+    "opening-pairs-things-that-don-t-belong",
+    "information-performed-by-characters"
+   ],
+   "spare": true,
+   "run_id": "52347653046",
+   "forced": false,
+   "media_id": "18120173417163827",
+   "folder": "2026-12-28_172956",
+   "published_at": "2026-12-29T07:38:03+00:00",
+   "idea": "Ritu's refused salary advance slip takes Shanti to court, and the witness is a tiny ₹30 coin that has been saving for 12 years",
+   "set": "a brick-walled cafe-like home corner with framed bird prints; a gilded old hall as a courtroom with a judge's bench; a record room of old ledger shelves and a climbing coin stack; the gravel forecourt of a sunlit Roman villa",
+   "spine": "Ritu offers Shanti a ₹10,000 salary advance, BUT Shanti says no, SO the rejected slip sues her, SO a ₹30 coin testifies that Shanti saved ₹30 a day from her salary, SO its pile climbs over 12 years at an assumed 6%, BUT the judge stops mid-gavel and asks for guesses, SO the total is revealed, ₹1,89,135, and she needs no advance, SO the slip faints and Ritu asks to borrow the habit",
+   "on_screen": [
+    "Me, Ritu",
+    "A ₹10,000 salary advance.",
+    "Shanti said NO.",
+    "So the slip sued her.",
+    "ADVANCE ₹10,000",
+    "NOBODY REFUSES ME!",
+    "Witness: ₹30",
+    "saved daily from her salary",
+    "For 12 years",
+    "at an assumed 6% a year",
+    "Year 8",
+    "₹1 LAKH!",
+    "After 12 years?",
+    "Comment your guess!",
+    "₹1,89,135",
+    "No advance needed.",
+    "Case closed.",
+    "Shanti, can I borrow your habit?",
+    "Illustration at an assumed 6% yearly return. Real returns vary and aren't guaranteed.",
+    "₹900 a month, compounded monthly."
+   ],
+   "voiceover": [
+    "My maid refused my advance.",
+    "A ten thousand rupee advance. Shanti said no.",
+    "So the slip sued her.",
+    "Nobody refuses me!",
+    "Witness: thirty rupees a day, from her salary.",
+    "For twelve years, at an assumed six percent...",
+    "After twelve years? Comment your guess!",
+    "Over one lakh eighty-nine thousand, no advance needed!",
+    "Case closed. Shanti, can I borrow your habit?"
+   ],
+   "camera": "Eye level throughout, documentary operator: a push into court, a climb that follows the coin stack up, a dead-still freeze at the gavel",
+   "cta": "Shanti, can I borrow your habit?",
+   "caption": "Why would Shanti say no to a ₹10,000 salary advance? 👀\nIllustration: ₹30 a day saved as ₹900 a month for 12 years at an assumed 6% yearly return, compounded monthly. Real returns vary and aren't guaranteed.\nSend this to the friend who is always asking for an advance before salary day.\nFollow RXT for better financial health\n#emergencyfund #savinghabits #salaryday #moneytips #financialhealth",
+   "duration_s": 25.0,
+   "idea_scores": [
+    {
+     "concept": "The refused salary advance slip sues Shanti; a ₹30 coin testifies through 12 years",
+     "scores": {
+      "past_results": 7,
+      "audience_relevance": 9,
+      "trend_fit": 6,
+      "shareability": 8,
+      "save_value": 6,
+      "educational_value": 8,
+      "brand_fit": 9,
+      "growth_potential": 7
+     },
+     "total": 60,
+     "reason": "Family and social money and a relatable home situation did best for us; the slip and coin act out the idea; trend fit: no data"
+    },
+    {
+     "concept": "Shanti's own passbook takes the stand at a kitchen table while the advance money waits to be taken",
+     "scores": {
+      "past_results": 7,
+      "audience_relevance": 9,
+      "trend_fit": 5,
+      "shareability": 7,
+      "save_value": 6,
+      "educational_value": 8,
+      "brand_fit": 9,
+      "growth_potential": 6
+     },
+     "total": 57,
+     "reason": "Clearer but quieter; no courtroom stakes and little to watch; trend fit: no data"
+    },
+    {
+     "concept": "The ₹30 coin walks Ritu back through 12 years of mornings to show where it was going",
+     "scores": {
+      "past_results": 5,
+      "audience_relevance": 8,
+      "trend_fit": 5,
+      "shareability": 6,
+      "save_value": 6,
+      "educational_value": 7,
+      "brand_fit": 8,
+      "growth_potential": 5
+     },
+     "total": 50,
+     "reason": "A tour has weaker so/but links and no debate; trend fit: no data"
+    }
+   ],
+   "levers": {
+    "hook_type": "mystery or open loop",
+    "structure": "debate or opinion",
+    "cta_type": "share or tag a friend",
+    "topic_cluster": "emergency fund",
+    "objective": "educate",
+    "test": "structure = debate or opinion, done: a courtroom case where the advance slip argues against Shanti's refusal and the coin answers",
+    "opportunity": null
+   },
+   "genre": "big-number",
+   "style": "photorealism",
+   "music": "knockout",
+   "record": "full",
+   "target_audience": "RXT is a financial health clinic. It helps individuals build financial health through simple financial education and guidance: budgeting, saving, debt, credit, emergency funds, insurance basics, and making informed money decisions. The audience is everyday people who feel unsure about money and want",
+   "permalink": "https://www.instagram.com/reel/DhhjsfqzPiW/",
+   "posted_at": "2026-12-29T07:37:57+00:00",
+   "tag_answers": 1,
+   "tags": {
+    "hook_type": "story cold open",
+    "structure": "mini story with a twist",
+    "cta_type": "question to comment",
+    "topic_cluster": "saving",
+    "objective": "entertain"
+   },
+   "tags_by": "gemini",
+   "by_hand": null
   }
  },
- "updated": "2026-12-29T03:03:26+00:00"
+ "updated": "2026-12-29T08:39:30+00:00"
 }

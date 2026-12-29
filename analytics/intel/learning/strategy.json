@@ -1,20 +1,67 @@
 {
  "schema": 1,
  "version": "20261229",
- "reels_used": 46,
+ "reels_used": 47,
  "old_account_reels": 31,
  "levers": {
+  "hook_type": {
+   "lean in": [
+    {
+     "option": "relatable situation",
+     "goal": "views",
+     "estimate": 1.48,
+     "n": 10,
+     "confidence": "medium",
+     "range80": [
+      1.02,
+      2.14
+     ],
+     "posts": [
+      "18473441830184136",
+      "17890438071690702",
+      "17869733247678288",
+      "18124821218065305",
+      "17935801851162485",
+      "18124785923591526",
+      "18646743646024884",
+      "18082481090744476",
+      "18117185186281353",
+      "18471801973191883"
+     ]
+    },
+    {
+     "option": "relatable situation",
+     "goal": "watch",
+     "estimate": 1.28,
+     "n": 7,
+     "confidence": "medium",
+     "range80": [
+      1.13,
+      1.45
+     ],
+     "posts": [
+      "18124821218065305",
+      "17935801851162485",
+      "18124785923591526",
+      "18646743646024884",
+      "18082481090744476",
+      "18117185186281353",
+      "18471801973191883"
+     ]
+    }
+   ]
+  },
   "topic_cluster": {
    "lean in": [
     {
      "option": "family and social money",
      "goal": "views",
-     "estimate": 1.55,
-     "n": 9,
+     "estimate": 1.7,
+     "n": 10,
      "confidence": "medium",
      "range80": [
-      1.07,
-      2.23
+      1.19,
+      2.44
      ],
      "posts": [
       "18119915555101374",
@@ -25,7 +72,8 @@
       "18124785923591526",
       "18082291937765050",
       "18123626627598390",
-      "18082481090744476"
+      "18082481090744476",
+      "18471801973191883"
      ]
     },
     {
@@ -36,7 +84,7 @@
      "confidence": "medium",
      "range80": [
       1.07,
-      1.36
+      1.35
      ],
      "posts": [
       "18124821218065305",
@@ -52,24 +100,44 @@
     }
    ]
   },
-  "hook_type": {
+  "length_band": {
    "lean in": [
     {
-     "option": "relatable situation",
-     "goal": "watch",
-     "estimate": 1.28,
+     "option": "under 20 s",
+     "goal": "views",
+     "estimate": 1.47,
      "n": 7,
      "confidence": "medium",
      "range80": [
-      1.13,
-      1.47
+      1.02,
+      2.13
      ],
      "posts": [
-      "18124821218065305",
-      "17935801851162485",
-      "18124785923591526",
-      "18646743646024884",
+      "18062450498569203",
+      "18029233541715423",
+      "18123626627598390",
       "18082481090744476",
+      "17920896303502490",
+      "18117185186281353",
+      "18471801973191883"
+     ]
+    },
+    {
+     "option": "under 20 s",
+     "goal": "watch",
+     "estimate": 1.18,
+     "n": 7,
+     "confidence": "medium",
+     "range80": [
+      1.05,
+      1.32
+     ],
+     "posts": [
+      "18062450498569203",
+      "18029233541715423",
+      "18123626627598390",
+      "18082481090744476",
+      "17920896303502490",
       "18117185186281353",
       "18471801973191883"
      ]
@@ -86,7 +154,7 @@
      "confidence": "medium",
      "range80": [
       1.04,
-      1.32
+      1.31
      ],
      "posts": [
       "17935801851162485",
@@ -95,54 +163,6 @@
       "18034406255871892",
       "18082481090744476",
       "18361950514264147",
-      "18471801973191883"
-     ]
-    }
-   ],
-   "ease off": [
-    {
-     "option": "follow",
-     "goal": "watch",
-     "estimate": 0.87,
-     "n": 9,
-     "confidence": "medium",
-     "range80": [
-      0.76,
-      0.98
-     ],
-     "posts": [
-      "18045261791841866",
-      "17941580016406199",
-      "18086366573342861",
-      "18118636574276188",
-      "18128578615923384",
-      "18124785923591526",
-      "18062450498569203",
-      "18242192779325969",
-      "18120934466151321"
-     ]
-    }
-   ]
-  },
-  "length_band": {
-   "lean in": [
-    {
-     "option": "under 20 s",
-     "goal": "watch",
-     "estimate": 1.18,
-     "n": 7,
-     "confidence": "medium",
-     "range80": [
-      1.04,
-      1.33
-     ],
-     "posts": [
-      "18062450498569203",
-      "18029233541715423",
-      "18123626627598390",
-      "18082481090744476",
-      "17920896303502490",
-      "18117185186281353",
       "18471801973191883"
      ]
     }
@@ -178,7 +198,7 @@
  ],
  "genres": {
   "big-number": {
-   "reels": 2,
+   "reels": 3,
    "levers": []
   },
   "desi-family-drama": {
@@ -248,10 +268,10 @@
  },
  "formats": {
   "reel": {
-   "recent": 1.18,
-   "before": 1.03,
-   "change": 1.15,
-   "direction": "steady"
+   "recent": 1.2,
+   "before": 0.98,
+   "change": 1.22,
+   "direction": "improving"
   },
   "feed": {
    "direction": "not enough data",
@@ -290,6 +310,16 @@
    "length_band": "under 20 s"
   },
   {
+   "media_id": "18471801973191883",
+   "hook": "I don't like how I look in this photo",
+   "genre": "viral-trend",
+   "x": 8.31,
+   "hook_type": "relatable situation",
+   "structure": "skit or dialogue",
+   "cta_type": "share or tag a friend",
+   "length_band": "under 20 s"
+  },
+  {
    "media_id": "18117185186281353",
    "hook": "Same ₹30,000 salary",
    "genre": "who-wins",
@@ -298,18 +328,8 @@
    "structure": "comparison",
    "cta_type": "save",
    "length_band": "under 20 s"
-  },
-  {
-   "media_id": "18082291937765050",
-   "hook": "WOULD YOU DATE HIM?",
-   "genre": "red-flag-green-flag",
-   "x": 6.71,
-   "hook_type": "question",
-   "structure": "skit or dialogue",
-   "cta_type": "question to comment",
-   "length_band": "20-30 s"
   }
  ],
  "explore_share": 0.33,
- "updated": "2026-12-29T03:03:27+00:00"
+ "updated": "2026-12-29T08:39:30+00:00"
 }

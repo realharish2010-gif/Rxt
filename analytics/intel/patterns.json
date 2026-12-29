@@ -2,42 +2,426 @@
  "schema": 1,
  "patterns": [
   {
-   "id": "one-unbroken-take-carries-the-change",
-   "category": "editing",
-   "name": "One unbroken take carries the change",
-   "mechanic": "A single continuous shot travels from setup to payoff, or through a constructed space, with no visible cut.",
-   "why": "No cut means no escape point, and the change or space feels real.",
-   "how_to": "Keep one camera moving through the whole story, letting each new development enter the frame without cutting.",
+   "id": "open-on-something-that-needs-explaining",
+   "category": "attention",
+   "name": "Open on something that needs explaining",
+   "mechanic": "The first moment shows something hidden, puzzling or badly out of place, without saying why.",
+   "why": "An unanswered question keeps viewers watching until it makes sense.",
+   "how_to": "Start with a character guarding, doing or saying something that clearly does not fit, and explain it only near the end.",
    "added": "2026-12-23T12:48:37+00:00",
    "merged": [
-    "one-unbroken-shot-sustains-an-impossible-space",
-    "real-time-uncut-take-links-the-change"
+    "calm-mundane-goal-over-extreme-action",
+    "familiar-act-performed-in-the-wrong-place",
+    "famous-face-beside-a-total-unknown",
+    "forbidden-words-from-an-unexpected-mouth",
+    "mystery-object-pushed-toward-the-lens",
+    "open-on-an-unexplained-or-hidden-thing",
+    "opening-pairs-things-that-don-t-belong",
+    "opening-text-announces-something-hidden",
+    "unexplained-fine-work-on-a-throwaway-item"
+   ],
+   "stage": "mainstream",
+   "stage_history": [
+    {
+     "stage": "mainstream",
+     "date": "2026-12-29T07:45:46+00:00"
+    }
+   ],
+   "confidence": "high",
+   "hits": 14.0,
+   "ordinary": 2.0,
+   "lift": 2.93,
+   "lift_low": 1.23,
+   "accounts": 15,
+   "niches": [
+    "art and craft",
+    "big spectacle",
+    "brands",
+    "cars",
+    "comedy",
+    "film and photography",
+    "fitness and health",
+    "food",
+    "learning and ideas",
+    "live and gaming",
+    "magic and tricks",
+    "technology"
+   ],
+   "local": false,
+   "often_with": {
+    "last-moment-turn-flips-the-story": 2,
+    "payoff-delayed-while-it-is-prepared": 2,
+    "plain-look-snaps-to-spectacular": 2,
+    "changes-land-exactly-on-the-beat": 2,
+    "each-step-escalates-the-last": 2,
+    "scale-is-made-strangely-wrong": 1,
+    "reaction-badly-mismatched-to-the-stakes": 1,
+    "unbroken-visual-flow-between-moments": 1,
+    "watch-something-slowly-become-something-else": 1,
+    "ending-rolls-straight-into-a-restart": 1,
+    "item-framed-as-part-of-a-quest": 1,
+    "show-the-stages-from-raw-to-finished": 1
+   },
+   "first_seen": "2026-11-18T14:48:23+00:00",
+   "last_seen": "2026-12-25T19:11:33+00:00",
+   "ours": 1,
+   "evidence": [
+    {
+     "kind": "watched",
+     "date": "2026-12-10T10:21:38+00:00",
+     "account": "zachking",
+     "niche": "magic and tricks",
+     "url": "https://www.instagram.com/reel/Dgw7LLTNfj8/",
+     "rel": 50.75,
+     "views": 69384183,
+     "note": "The creative contrast between extreme cave exploration and everyday living room furniture.",
+     "opening_words": "I'll find the remote"
+    },
+    {
+     "kind": "watched",
+     "date": "2026-12-25T19:11:33+00:00",
+     "account": "gymshark",
+     "niche": "fitness and health",
+     "url": "https://www.instagram.com/reel/DhYfxrshvT8/",
+     "rel": 19.44,
+     "views": 876663,
+     "note": "unexpected holiday transformation of a standard gym space catches attention",
+     "opening_words": "the only place on our Christmas wishlist"
+    },
+    {
+     "kind": "watched",
+     "date": "2026-12-01T12:22:23+00:00",
+     "account": "youneszarou",
+     "niche": "magic and tricks",
+     "url": "https://www.instagram.com/reel/DgZ93gzxjn9/",
+     "rel": 13.07,
+     "views": 67668331,
+     "note": "unexpected perspective from inside a dishwasher combined with the surprise appearance of a pet."
+    },
+    {
+     "kind": "cover",
+     "date": "2026-12-21T13:21:07+00:00",
+     "account": "5.min.crafts",
+     "niche": "art and craft",
+     "url": "https://www.instagram.com/reel/DhNik1HgnMm/",
+     "rel": 9.7,
+     "views": 8094977,
+     "note": "the unusual process of creating footwear from unexpected household materials creates intense curiosity"
+    },
+    {
+     "kind": "watched",
+     "date": "2026-11-26T19:30:22+00:00",
+     "account": "adamw",
+     "niche": "comedy",
+     "url": "https://www.instagram.com/reel/DgN2VD-SMDU/",
+     "rel": 8.6,
+     "views": 55929809,
+     "note": "bizarre twist on roles between humans and turkeys creates instant curiosity and humor",
+     "opening_words": "when i see you again"
+    },
+    {
+     "kind": "watched",
+     "date": "2026-12-08T21:14:36+00:00",
+     "account": "devonrodriguezart",
+     "niche": "art and craft",
+     "url": "https://www.instagram.com/reel/Dgs8Ui_TwoF/",
+     "rel": 6.18,
+     "views": 2080964,
+     "note": "A likeness takes shape on an odd surface while its unaware model sits nearby, promising a reaction.",
+     "opening_words": "Keep Smiling"
+    },
+    {
+     "kind": "cover",
+     "date": "2026-11-25T16:57:37+00:00",
+     "account": "topgear",
+     "niche": "cars",
+     "url": "https://www.instagram.com/reel/DgLAojoNnOm/",
+     "rel": 5.92,
+     "views": 1795696,
+     "note": "the unexpected pairing of a famous celebrity chef with a iconic motoring show host role"
+    },
+    {
+     "kind": "watched",
+     "date": "2026-12-18T14:00:06+00:00",
+     "account": "nick.digiovanni",
+     "niche": "food",
+     "url": "https://www.instagram.com/reel/DhF6xrtBdB0/",
+     "rel": 5.23,
+     "views": 2266174,
+     "note": "Humorous interaction between Santa and a chef, high-speed baking process, and the suspense of the naughty list.",
+     "opening_words": "Give me your cookie recipe."
+    }
+   ],
+   "score": 10
+  },
+  {
+   "id": "last-moment-turn-flips-the-story",
+   "category": "storytelling",
+   "name": "Last-moment turn flips the story",
+   "mechanic": "Just as the story seems settled, an ending reverses the success, the roles or the scale of what was shown.",
+   "why": "The surprise rewards staying and recasts what came before, inviting a rewatch.",
+   "how_to": "Let the story resolve, then in the final two seconds topple it, swap who acts on whom or shrink everything.",
+   "added": "2026-12-23T12:48:37+00:00",
+   "merged": [
+    "huge-spectacle-shrinks-to-small-item",
+    "roles-swap-between-doer-and-done-to",
+    "sudden-mishap-just-as-things-settle"
+   ],
+   "stage": "watching",
+   "stage_history": [
+    {
+     "stage": "watching",
+     "date": "2026-12-29T07:45:46+00:00"
+    }
+   ],
+   "confidence": "low",
+   "hits": 3.0,
+   "ordinary": 0,
+   "lift": 4.88,
+   "lift_low": 0.71,
+   "accounts": 3,
+   "niches": [
+    "big spectacle",
+    "comedy",
+    "magic and tricks"
+   ],
+   "local": false,
+   "often_with": {
+    "open-on-something-that-needs-explaining": 2,
+    "scale-is-made-strangely-wrong": 2,
+    "reaction-badly-mismatched-to-the-stakes": 1,
+    "unbroken-visual-flow-between-moments": 1,
+    "start-with-things-already-underway": 1
+   },
+   "first_seen": "2026-11-26T19:30:22+00:00",
+   "last_seen": "2026-12-22T00:02:16+00:00",
+   "ours": 1,
+   "evidence": [
+    {
+     "kind": "watched",
+     "date": "2026-12-10T10:21:38+00:00",
+     "account": "zachking",
+     "niche": "magic and tricks",
+     "url": "https://www.instagram.com/reel/Dgw7LLTNfj8/",
+     "rel": 50.75,
+     "views": 69384183,
+     "note": "The creative contrast between extreme cave exploration and everyday living room furniture.",
+     "opening_words": "I'll find the remote"
+    },
+    {
+     "kind": "watched",
+     "date": "2026-11-26T19:30:22+00:00",
+     "account": "adamw",
+     "niche": "comedy",
+     "url": "https://www.instagram.com/reel/DgN2VD-SMDU/",
+     "rel": 8.6,
+     "views": 55929809,
+     "note": "bizarre twist on roles between humans and turkeys creates instant curiosity and humor",
+     "opening_words": "when i see you again"
+    },
+    {
+     "kind": "watched",
+     "date": "2026-12-22T00:02:16+00:00",
+     "account": "mrbeast",
+     "niche": "big spectacle",
+     "url": "https://www.instagram.com/reel/DhOtn_0u2Gh/",
+     "rel": 3.31,
+     "views": 31609726,
+     "note": "The absurdity and scale of the giant prop falling creates instant curiosity and visual surprise.",
+     "opening_words": "Go"
+    }
+   ],
+   "score": 8.9
+  },
+  {
+   "id": "changes-land-exactly-on-the-beat",
+   "category": "editing",
+   "name": "Changes land exactly on the beat",
+   "mechanic": "Hits, cuts, labels or diagram parts appear precisely on musical beats or spoken points.",
+   "why": "Precise timing feels satisfying, sets up anticipation of the next hit and guides the eye.",
+   "how_to": "Set a steady beat, then make each footstep, cut and label snap onto it, saving the strongest accent for the payoff.",
+   "added": "2026-12-23T12:48:37+00:00",
+   "merged": [
+    "action-and-cuts-locked-to-music",
+    "beat-timed-cuts-between-performer-and-screen",
+    "breakdown-graphic-builds-in-step-with-narration",
+    "on-screen-text-builds-beat-by-beat",
+    "physical-impacts-land-on-the-beat",
+    "short-labels-name-each-beat"
    ],
    "stage": "accelerating",
    "stage_history": [
     {
      "stage": "accelerating",
-     "date": "2026-12-23T15:14:21+00:00"
-    },
-    {
-     "stage": "watching",
-     "date": "2026-12-24T13:43:10+00:00"
-    },
-    {
-     "stage": "accelerating",
-     "date": "2026-12-25T12:14:58+00:00"
+     "date": "2026-12-29T07:45:46+00:00"
     }
    ],
    "confidence": "medium",
-   "hits": 8.0,
-   "ordinary": 1.0,
-   "lift": 2.08,
-   "lift_low": 0.64,
-   "accounts": 7,
+   "hits": 11.0,
+   "ordinary": 6.0,
+   "lift": 1.13,
+   "lift_low": 0.62,
+   "accounts": 9,
+   "niches": [
+    "architecture",
+    "brands",
+    "fitness and health",
+    "food",
+    "money",
+    "music and dance",
+    "satisfying",
+    "sport and adventure"
+   ],
+   "local": false,
+   "often_with": {
+    "open-with-a-bold-claim": 3,
+    "visible-progress-toward-a-point-ahead": 2,
+    "doubt-raised-before-the-success": 2,
+    "open-on-something-that-needs-explaining": 2,
+    "start-with-things-already-underway": 2,
+    "one-bright-colour-marks-the-key-figure": 1,
+    "doubter-or-rival-is-visibly-won-over": 1,
+    "information-acted-out-as-live-drama": 1,
+    "serious-speech-remixed-into-a-song": 1,
+    "each-repeat-fails-or-reacts-differently": 1,
+    "past-feats-intercut-with-the-live-moment": 1,
+    "plain-look-snaps-to-spectacular": 1
+   },
+   "first_seen": "2026-11-17T16:00:16+00:00",
+   "last_seen": "2026-12-24T14:55:40+00:00",
+   "ours": 4,
+   "evidence": [
+    {
+     "kind": "watched",
+     "date": "2026-12-23T19:22:28+00:00",
+     "account": "gymshark",
+     "niche": "fitness and health",
+     "url": "https://www.instagram.com/reel/DhTXeTghpcs/",
+     "rel": 59.4,
+     "views": 1783974,
+     "note": "fast rhythm and stylish black and white aesthetics create strong motivation and aesthetic appeal."
+    },
+    {
+     "kind": "watched",
+     "date": "2026-12-22T19:14:43+00:00",
+     "account": "gymshark",
+     "niche": "fitness and health",
+     "url": "https://www.instagram.com/reel/DhQxyCNBtjj/",
+     "rel": 43.23,
+     "views": 1215476,
+     "note": "The opening line promises an underestimated person will surprise, so viewers stay to see how far the reversal goes.",
+     "opening_words": "Why never to judge a book by its cover / \"Do u mind if I jump in\""
+    },
+    {
+     "kind": "watched",
+     "date": "2026-12-21T13:01:24+00:00",
+     "account": "ankurwarikoo",
+     "niche": "money",
+     "url": "https://www.instagram.com/reel/DhNiUWEqNqo/",
+     "rel": 31.27,
+     "views": 5397849,
+     "note": "Audiences are drawn to financial breakdowns and curiosity about online creator earnings.",
+     "opening_words": "Samay Raina ke pehle YouTuber"
+    },
+    {
+     "kind": "watched",
+     "date": "2026-12-03T05:08:55+00:00",
+     "account": "zomato",
+     "niche": "brands",
+     "url": "https://www.instagram.com/reel/DgeV0RkAF8U/",
+     "rel": 11.99,
+     "views": 21965494,
+     "note": "Curiosity about how a person with a disability manages intense delivery and sports keeps viewers engaged.",
+     "opening_words": "How long will you take to reach?"
+    },
+    {
+     "kind": "watched",
+     "date": "2026-12-18T14:00:06+00:00",
+     "account": "nick.digiovanni",
+     "niche": "food",
+     "url": "https://www.instagram.com/reel/DhF6xrtBdB0/",
+     "rel": 5.23,
+     "views": 2266174,
+     "note": "Humorous interaction between Santa and a chef, high-speed baking process, and the suspense of the naughty list.",
+     "opening_words": "Give me your cookie recipe."
+    },
+    {
+     "kind": "watched",
+     "date": "2026-11-30T13:18:08+00:00",
+     "account": "riswan_freestyle",
+     "niche": "sport and adventure",
+     "url": "https://www.instagram.com/reel/DgXfSC4T7KR/",
+     "rel": 4.92,
+     "views": 2359943,
+     "note": "viewers stay to witness the incredible football juggling skills and the high-energy stage performance."
+    },
+    {
+     "kind": "watched",
+     "date": "2026-12-15T15:33:01+00:00",
+     "account": "duolingo",
+     "niche": "brands",
+     "url": "https://www.instagram.com/reel/Dg-W4csxx2L/",
+     "rel": 4.64,
+     "views": 3303082,
+     "note": "The contrast between an animated duolingo owl and a realistic anime-style cashier creates a humorous and surreal expectation.",
+     "opening_words": "La-dum, ga-dum, ba-dah, I want a hamburger"
+    },
+    {
+     "kind": "watched",
+     "date": "2026-12-19T17:49:18+00:00",
+     "account": "riswan_freestyle",
+     "niche": "sport and adventure",
+     "url": "https://www.instagram.com/reel/DhI5R-rzUIR/",
+     "rel": 4.58,
+     "views": 2422601,
+     "note": "The smooth transition from casual crowd interaction to jaw-dropping athletic skills keeps viewers hooked."
+    }
+   ],
+   "score": 8.6
+  },
+  {
+   "id": "unbroken-visual-flow-between-moments",
+   "category": "editing",
+   "name": "Unbroken visual flow between moments",
+   "mechanic": "Moments connect through one continuous camera move, matching shapes or zooms, so each visibly turns into the next.",
+   "why": "The eye gets no natural exit point and wants to see where the movement leads.",
+   "how_to": "Travel from setup to payoff in one move, zooming into a picture or matching a shape at each change of place.",
+   "added": "2026-12-23T12:48:37+00:00",
+   "merged": [
+    "continuous-zoom-through-nested-pictures",
+    "each-shot-flows-visibly-into-the-next",
+    "match-cuts-link-similar-shapes-across-places",
+    "one-unbroken-shot-sustains-an-impossible-space",
+    "one-unbroken-take-carries-the-change",
+    "real-time-uncut-take-links-the-change"
+   ],
+   "reported": [
+    {
+     "kind": "reported",
+     "date": "2026-12-23T12:47:53+00:00",
+     "claim": "New Engen lists a photo-inside-a-photo zoom loop as the editing trick behind this week's recap Reels.",
+     "source": "Instagram Trends: December 2026 — Updated Weekly",
+     "url": "https://newengen.com/insights/instagram-trends/"
+    }
+   ],
+   "stage": "accelerating",
+   "stage_history": [
+    {
+     "stage": "accelerating",
+     "date": "2026-12-29T07:45:46+00:00"
+    }
+   ],
+   "confidence": "medium",
+   "hits": 9.0,
+   "ordinary": 3.0,
+   "lift": 1.1,
+   "lift_low": 0.47,
+   "accounts": 8,
    "niches": [
     "big spectacle",
     "cars",
     "film and photography",
+    "food",
     "magic and tricks",
     "sport and adventure",
     "travel"
@@ -45,20 +429,20 @@
    "local": false,
    "often_with": {
     "scale-is-made-strangely-wrong": 2,
-    "coming-action-laid-out-from-start": 2,
-    "opening-pairs-things-that-don-t-belong": 1,
-    "trivial-act-staged-as-epic-drama": 1,
-    "sudden-mishap-just-as-things-settle": 1,
+    "reaction-badly-mismatched-to-the-stakes": 2,
+    "show-what-is-at-stake-upfront": 2,
+    "early-reveal-overturns-the-first-view": 2,
+    "a-mass-of-figures-fills-frame-one": 2,
+    "open-on-something-that-needs-explaining": 1,
+    "last-moment-turn-flips-the-story": 1,
     "plain-look-snaps-to-spectacular": 1,
     "ordinary-worker-faces-absurd-silent-crowd": 1,
-    "main-payoff-held-back-until-late": 1,
+    "payoff-delayed-while-it-is-prepared": 1,
     "each-step-escalates-the-last": 1,
-    "careless-act-where-safety-matters-most": 1,
-    "total-calm-in-the-middle-of-chaos": 1,
-    "big-motion-in-the-very-first-frame": 1
+    "careless-act-where-safety-matters-most": 1
    },
    "first_seen": "2026-11-13T21:47:48+00:00",
-   "last_seen": "2026-12-20T15:54:26+00:00",
+   "last_seen": "2026-12-22T13:00:06+00:00",
    "ours": 0,
    "evidence": [
     {
@@ -136,311 +520,23 @@
     },
     {
      "kind": "watched",
-     "date": "2026-12-15T20:22:22+00:00",
-     "account": "a24",
-     "niche": "film and photography",
-     "url": "https://www.instagram.com/reel/Dg-3-9aNfDn/",
-     "rel": 2.81,
-     "views": 1559188,
-     "note": "The intimate atmosphere and emotional song create a heartwarming scene that draws viewers in.",
-     "opening_words": "Born in America"
-    }
-   ],
-   "score": 10
-  },
-  {
-   "id": "opening-pairs-things-that-don-t-belong",
-   "category": "attention",
-   "name": "Opening pairs things that don't belong",
-   "mechanic": "The first moment combines mismatched goal, action, setting or people, played without explanation.",
-   "why": "Viewers stay to resolve why these things are together.",
-   "how_to": "Open on a character doing something routine somewhere impossible, or beside a wildly unlikely companion, unexplained.",
-   "added": "2026-12-23T12:48:37+00:00",
-   "merged": [
-    "calm-mundane-goal-over-extreme-action",
-    "familiar-act-performed-in-the-wrong-place",
-    "famous-face-beside-a-total-unknown"
-   ],
-   "stage": "mainstream",
-   "stage_history": [
-    {
-     "stage": "watching",
-     "date": "2026-12-23T15:14:21+00:00"
-    },
-    {
-     "stage": "declining",
-     "date": "2026-12-25T12:14:58+00:00"
-    },
-    {
-     "stage": "mainstream",
-     "date": "2026-12-28T09:13:03+00:00"
-    }
-   ],
-   "confidence": "medium",
-   "hits": 7.0,
-   "ordinary": 1.0,
-   "lift": 3.01,
-   "lift_low": 0.97,
-   "accounts": 8,
-   "niches": [
-    "big spectacle",
-    "brands",
-    "cars",
-    "comedy",
-    "food",
-    "learning and ideas",
-    "magic and tricks"
-   ],
-   "local": false,
-   "often_with": {
-    "action-and-cuts-locked-to-music": 2,
-    "scale-is-made-strangely-wrong": 1,
-    "trivial-act-staged-as-epic-drama": 1,
-    "one-unbroken-take-carries-the-change": 1,
-    "sudden-mishap-just-as-things-settle": 1,
-    "roles-swap-between-doer-and-done-to": 1,
-    "show-the-stages-from-raw-to-finished": 1,
-    "visible-count-leads-to-the-answer": 1,
-    "numbers-made-visible-on-screen": 1,
-    "person-acts-as-a-machine-or-object": 1
-   },
-   "first_seen": "2026-11-18T14:48:23+00:00",
-   "last_seen": "2026-12-18T17:30:05+00:00",
-   "ours": 0,
-   "evidence": [
-    {
-     "kind": "watched",
-     "date": "2026-12-10T10:21:38+00:00",
-     "account": "zachking",
-     "niche": "magic and tricks",
-     "url": "https://www.instagram.com/reel/Dgw7LLTNfj8/",
-     "rel": 50.75,
-     "views": 69384183,
-     "note": "The creative contrast between extreme cave exploration and everyday living room furniture.",
-     "opening_words": "I'll find the remote"
-    },
-    {
-     "kind": "watched",
-     "date": "2026-11-26T19:30:22+00:00",
-     "account": "adamw",
-     "niche": "comedy",
-     "url": "https://www.instagram.com/reel/DgN2VD-SMDU/",
-     "rel": 8.6,
-     "views": 55929809,
-     "note": "bizarre twist on roles between humans and turkeys creates instant curiosity and humor",
-     "opening_words": "when i see you again"
-    },
-    {
-     "kind": "cover",
-     "date": "2026-11-25T16:57:37+00:00",
-     "account": "topgear",
-     "niche": "cars",
-     "url": "https://www.instagram.com/reel/DgLAojoNnOm/",
-     "rel": 5.92,
-     "views": 1795696,
-     "note": "the unexpected pairing of a famous celebrity chef with a iconic motoring show host role"
-    },
-    {
-     "kind": "watched",
-     "date": "2026-12-18T14:00:06+00:00",
-     "account": "nick.digiovanni",
+     "date": "2026-12-21T13:32:56+00:00",
+     "account": "ranveer.brar",
      "niche": "food",
-     "url": "https://www.instagram.com/reel/DhF6xrtBdB0/",
-     "rel": 5.23,
-     "views": 2266174,
-     "note": "Humorous interaction between Santa and a chef, high-speed baking process, and the suspense of the naughty list.",
-     "opening_words": "Give me your cookie recipe."
+     "url": "https://www.instagram.com/reel/DhNl81Wg8Py/",
+     "rel": 2.82,
+     "views": 746302,
+     "note": "The seamless wardrobe transition combined with charismatic energy and a catchy beat makes it engaging and satisfying to watch."
     },
     {
-     "kind": "watched",
-     "date": "2026-12-15T15:33:01+00:00",
-     "account": "duolingo",
-     "niche": "brands",
-     "url": "https://www.instagram.com/reel/Dg-W4csxx2L/",
-     "rel": 4.64,
-     "views": 3303082,
-     "note": "The contrast between an animated duolingo owl and a realistic anime-style cashier creates a humorous and surreal expectation.",
-     "opening_words": "La-dum, ga-dum, ba-dah, I want a hamburger"
-    },
-    {
-     "kind": "watched",
-     "date": "2026-12-18T17:30:05+00:00",
-     "account": "mrbeast",
-     "niche": "big spectacle",
-     "url": "https://www.instagram.com/reel/DhGSfXqtB2v/",
-     "rel": 3.12,
-     "views": 16823768,
-     "note": "high-stakes countdown paired with unusual human claw mechanics creates suspense and engagement",
-     "opening_words": "Whatever I grabbed"
-    },
-    {
-     "kind": "cover",
-     "date": "2026-11-18T14:48:23+00:00",
-     "account": "dhruvrathee",
-     "niche": "learning and ideas",
-     "url": "https://www.instagram.com/reel/Df4v8oHNI0T/",
-     "rel": 2.68,
-     "views": 35825365,
-     "note": "viewers stay to see if their political views are validated or challenged by the commentary.",
-     "opening_words": "Does India deserve this type of a leader?"
-    },
-    {
-     "kind": "watched",
-     "date": "2026-11-23T15:52:40+00:00",
-     "account": "amauryguichon",
-     "niche": "food",
-     "url": "https://www.instagram.com/reel/DgFulPdO-G0/",
-     "rel": 2.15,
-     "views": 14806357,
-     "note": "viewers are fascinated by the incredible scale and detail of constructing complex functional appliances entirely out of chocolate."
+     "kind": "reported",
+     "date": "2026-12-23T12:47:53+00:00",
+     "claim": "New Engen lists a photo-inside-a-photo zoom loop as the editing trick behind this week's recap Reels.",
+     "source": "Instagram Trends: December 2026 — Updated Weekly",
+     "url": "https://newengen.com/insights/instagram-trends/"
     }
    ],
-   "score": 10
-  },
-  {
-   "id": "action-and-cuts-locked-to-music",
-   "category": "editing",
-   "name": "Action and cuts locked to music",
-   "mechanic": "Hits, bounces or cuts between sources are timed to land exactly on musical beats.",
-   "why": "Predictable sync is satisfying and makes viewers anticipate the next hit.",
-   "how_to": "Time each footstep, landing or cut to the soundtrack's beat, saving the biggest hit for the drop.",
-   "added": "2026-12-23T14:09:07+00:00",
-   "merged": [
-    "beat-timed-cuts-between-performer-and-screen",
-    "physical-impacts-land-on-the-beat"
-   ],
-   "stage": "accelerating",
-   "stage_history": [
-    {
-     "stage": "watching",
-     "date": "2026-12-23T15:14:21+00:00"
-    },
-    {
-     "stage": "mainstream",
-     "date": "2026-12-25T12:14:58+00:00"
-    },
-    {
-     "stage": "accelerating",
-     "date": "2026-12-27T10:11:33+00:00"
-    }
-   ],
-   "confidence": "medium",
-   "hits": 8.0,
-   "ordinary": 3.0,
-   "lift": 1.69,
-   "lift_low": 0.78,
-   "accounts": 8,
-   "niches": [
-    "architecture",
-    "brands",
-    "fitness and health",
-    "food",
-    "music and dance",
-    "satisfying",
-    "sport and adventure"
-   ],
-   "local": false,
-   "often_with": {
-    "opening-pairs-things-that-don-t-belong": 2,
-    "humble-person-turns-out-impressive": 1,
-    "serious-speech-remixed-into-a-song": 1,
-    "each-repeat-fails-or-reacts-differently": 1,
-    "open-with-a-bold-claim": 1,
-    "plain-look-snaps-to-spectacular": 1,
-    "opening-line-speaks-straight-to-you": 1
-   },
-   "first_seen": "2026-11-17T16:00:16+00:00",
-   "last_seen": "2026-12-24T14:55:40+00:00",
-   "ours": 3,
-   "evidence": [
-    {
-     "kind": "watched",
-     "date": "2026-12-23T19:22:28+00:00",
-     "account": "gymshark",
-     "niche": "fitness and health",
-     "url": "https://www.instagram.com/reel/DhTXeTghpcs/",
-     "rel": 59.4,
-     "views": 1783974,
-     "note": "fast rhythm and stylish black and white aesthetics create strong motivation and aesthetic appeal."
-    },
-    {
-     "kind": "watched",
-     "date": "2026-12-03T05:08:55+00:00",
-     "account": "zomato",
-     "niche": "brands",
-     "url": "https://www.instagram.com/reel/DgeV0RkAF8U/",
-     "rel": 11.99,
-     "views": 21965494,
-     "note": "Curiosity about how a person with a disability manages intense delivery and sports keeps viewers engaged.",
-     "opening_words": "How long will you take to reach?"
-    },
-    {
-     "kind": "watched",
-     "date": "2026-12-18T14:00:06+00:00",
-     "account": "nick.digiovanni",
-     "niche": "food",
-     "url": "https://www.instagram.com/reel/DhF6xrtBdB0/",
-     "rel": 5.23,
-     "views": 2266174,
-     "note": "Humorous interaction between Santa and a chef, high-speed baking process, and the suspense of the naughty list.",
-     "opening_words": "Give me your cookie recipe."
-    },
-    {
-     "kind": "watched",
-     "date": "2026-12-15T15:33:01+00:00",
-     "account": "duolingo",
-     "niche": "brands",
-     "url": "https://www.instagram.com/reel/Dg-W4csxx2L/",
-     "rel": 4.64,
-     "views": 3303082,
-     "note": "The contrast between an animated duolingo owl and a realistic anime-style cashier creates a humorous and surreal expectation.",
-     "opening_words": "La-dum, ga-dum, ba-dah, I want a hamburger"
-    },
-    {
-     "kind": "watched",
-     "date": "2026-12-19T17:49:18+00:00",
-     "account": "riswan_freestyle",
-     "niche": "sport and adventure",
-     "url": "https://www.instagram.com/reel/DhI5R-rzUIR/",
-     "rel": 4.58,
-     "views": 2422601,
-     "note": "The smooth transition from casual crowd interaction to jaw-dropping athletic skills keeps viewers hooked."
-    },
-    {
-     "kind": "watched",
-     "date": "2026-12-19T23:00:04+00:00",
-     "account": "architecture_hunter",
-     "niche": "architecture",
-     "url": "https://www.instagram.com/reel/DhJdX0HhfyN/",
-     "rel": 4.1,
-     "views": 285418,
-     "note": "dynamic camera movements and unusual building design make viewers curious to explore the whole structure",
-     "opening_words": "Norway's most unconventional Opera House"
-    },
-    {
-     "kind": "watched",
-     "date": "2026-12-07T12:16:54+00:00",
-     "account": "yashrajmukhate",
-     "niche": "music and dance",
-     "url": "https://www.instagram.com/reel/DgpZ55fMD6x/",
-     "rel": 2.58,
-     "views": 3956671,
-     "note": "The contrast between serious dramatic soap opera acting and a bouncy electronic beat creates instant curiosity and humour.",
-     "opening_words": "Gen-Z Garba!"
-    },
-    {
-     "kind": "watched",
-     "date": "2026-11-17T16:00:16+00:00",
-     "account": "hydraulicpresschannel",
-     "niche": "satisfying",
-     "url": "https://www.instagram.com/reel/Df2T1xSBH5z/",
-     "rel": 2.18,
-     "views": 297394,
-     "note": "viewers stay for the satisfying and destructive action of the hydraulic press on various objects",
-     "opening_words": "Cutting compilation"
-    }
-   ],
-   "score": 9.8
+   "score": 8.5
   },
   {
    "id": "open-with-a-bold-claim",
@@ -485,18 +581,18 @@
    ],
    "local": false,
    "often_with": {
+    "changes-land-exactly-on-the-beat": 3,
     "doubter-or-rival-is-visibly-won-over": 3,
-    "on-screen-text-builds-beat-by-beat": 2,
-    "information-performed-by-characters": 2,
+    "information-acted-out-as-live-drama": 2,
     "each-step-escalates-the-last": 2,
-    "failures-first-show-how-hard-it-is": 1,
-    "help-refused-just-before-the-attempt": 1,
+    "doubt-raised-before-the-success": 1,
     "one-bright-colour-marks-the-key-figure": 1,
     "famous-person-s-case-carries-a-common-problem": 1,
     "put-the-viewer-inside-a-what-if": 1,
-    "one-unbroken-take-carries-the-change": 1,
-    "action-and-cuts-locked-to-music": 1,
-    "reactor-shown-alongside-the-source-footage": 1
+    "unbroken-visual-flow-between-moments": 1,
+    "reactor-shown-alongside-the-source-footage": 1,
+    "visible-progress-toward-a-point-ahead": 1,
+    "one-way-contrasted-against-another": 1
    },
    "first_seen": "2026-11-13T21:47:48+00:00",
    "last_seen": "2026-12-23T09:35:58+00:00",
@@ -594,65 +690,189 @@
    "score": 7.6
   },
   {
-   "id": "big-motion-in-the-very-first-frame",
-   "category": "attention",
-   "name": "Big motion in the very first frame",
-   "mechanic": "The video starts with movement already underway: first-person travel, something falling or an object swinging at the lens.",
-   "why": "Sudden motion grabs the eye before viewers can decide to scroll.",
-   "how_to": "Make frame one a running viewpoint, a falling giant or a swinging object, then explain.",
-   "added": "2026-12-23T12:57:35+00:00",
+   "id": "visible-progress-toward-a-point-ahead",
+   "category": "storytelling",
+   "name": "Visible progress toward a point ahead",
+   "mechanic": "A counter, countdown or marker on screen shows how close the action is to an undecided result.",
+   "why": "Viewers can measure the gap and feel compelled to see it close.",
+   "how_to": "Put a goal line or ticking tally in view, move steadily toward it, and settle the outcome at the last moment.",
+   "added": "2026-12-23T12:48:37+00:00",
    "merged": [
-    "giant-object-crashes-in-at-once",
-    "object-swings-right-before-the-lens",
-    "open-already-moving-through-performer-s-eyes"
+    "in-frame-marker-shows-the-goal",
+    "next-harder-hurdle-looms-in-advance",
+    "on-screen-countdown-delays-the-awaited-reply",
+    "running-tally-toward-an-unknown-total",
+    "target-visibly-waits-ahead",
+    "visible-count-leads-to-the-answer"
    ],
    "stage": "accelerating",
    "stage_history": [
     {
-     "stage": "watching",
-     "date": "2026-12-23T15:14:21+00:00"
-    },
-    {
-     "stage": "emerging",
-     "date": "2026-12-26T11:23:10+00:00"
-    },
-    {
      "stage": "accelerating",
-     "date": "2026-12-27T10:11:33+00:00"
+     "date": "2026-12-29T07:45:46+00:00"
     }
    ],
    "confidence": "low",
-   "hits": 7.0,
-   "ordinary": 5.0,
-   "lift": 0.82,
-   "lift_low": 0.41,
-   "accounts": 7,
+   "hits": 4.0,
+   "ordinary": 2.0,
+   "lift": 0.98,
+   "lift_low": 0.35,
+   "accounts": 4,
    "niches": [
     "big spectacle",
-    "comedy",
-    "food",
-    "magic and tricks",
+    "live and gaming",
     "money",
     "sport and adventure"
    ],
    "local": false,
    "often_with": {
-    "each-step-escalates-the-last": 3,
-    "ground-drops-away-seconds-in": 1,
-    "target-visibly-waits-ahead": 1,
-    "one-unbroken-take-carries-the-change": 1,
-    "horizon-tumbles-while-limbs-stay-framed": 1,
-    "shadow-shows-the-unseen-performer": 1,
+    "changes-land-exactly-on-the-beat": 2,
+    "start-with-things-already-underway": 1,
+    "early-reveal-overturns-the-first-view": 1,
+    "unbroken-visual-flow-between-moments": 1,
+    "first-person-view-shows-your-own-body": 1,
     "long-calm-exhale-after-the-peak": 1,
-    "scale-is-made-strangely-wrong": 1,
-    "huge-spectacle-shrinks-to-small-item": 1,
-    "main-payoff-held-back-until-late": 1,
-    "cut-to-borrowed-epic-as-comparison": 1
+    "reaction-badly-mismatched-to-the-stakes": 1,
+    "open-on-something-that-needs-explaining": 1,
+    "numbers-made-visible-on-screen": 1,
+    "person-acts-as-a-machine-or-object": 1,
+    "cut-from-real-scene-into-device-screen": 1,
+    "doubter-or-rival-is-visibly-won-over": 1
    },
-   "first_seen": "2026-11-26T13:17:51+00:00",
-   "last_seen": "2026-12-22T00:02:16+00:00",
+   "first_seen": "2026-11-22T18:36:44+00:00",
+   "last_seen": "2026-12-21T13:01:24+00:00",
    "ours": 0,
    "evidence": [
+    {
+     "kind": "watched",
+     "date": "2026-12-21T13:01:24+00:00",
+     "account": "ankurwarikoo",
+     "niche": "money",
+     "url": "https://www.instagram.com/reel/DhNiUWEqNqo/",
+     "rel": 31.27,
+     "views": 5397849,
+     "note": "Audiences are drawn to financial breakdowns and curiosity about online creator earnings.",
+     "opening_words": "Samay Raina ke pehle YouTuber"
+    },
+    {
+     "kind": "watched",
+     "date": "2026-12-20T15:15:05+00:00",
+     "account": "gopro",
+     "niche": "sport and adventure",
+     "url": "https://www.instagram.com/reel/DhLM_0iBGIf/",
+     "rel": 5.76,
+     "views": 4453790,
+     "note": "The viewer sits in the performer's seat, and a second, bigger challenge looms right after the first is survived."
+    },
+    {
+     "kind": "watched",
+     "date": "2026-12-18T17:30:05+00:00",
+     "account": "mrbeast",
+     "niche": "big spectacle",
+     "url": "https://www.instagram.com/reel/DhGSfXqtB2v/",
+     "rel": 3.12,
+     "views": 16823768,
+     "note": "high-stakes countdown paired with unusual human claw mechanics creates suspense and engagement",
+     "opening_words": "Whatever I grabbed"
+    },
+    {
+     "kind": "watched",
+     "date": "2026-11-22T18:36:44+00:00",
+     "account": "ishowspeed",
+     "niche": "live and gaming",
+     "url": "https://www.instagram.com/reel/DgDdOyuSV1S/",
+     "rel": 2.37,
+     "views": 98372254,
+     "note": "The bold claim to outrun a legendary athlete creates immediate curiosity about the outcome.",
+     "opening_words": "Let's see if I'm faster than Usain Bolt."
+    }
+   ],
+   "score": 6.5
+  },
+  {
+   "id": "start-with-things-already-underway",
+   "category": "attention",
+   "name": "Start with things already underway",
+   "mechanic": "The video begins partway through movement, attempts or a conversation, with no lead-in.",
+   "why": "Action in progress catches the eye and makes viewers catch up before they can leave.",
+   "how_to": "Make frame one a fall, a chase or a mid-argument reaction, then let the cause become clear as it continues.",
+   "added": "2026-12-23T12:48:37+00:00",
+   "merged": [
+    "big-motion-in-the-very-first-frame",
+    "drop-into-an-exchange-already-happening",
+    "giant-object-crashes-in-at-once",
+    "object-swings-right-before-the-lens",
+    "open-already-moving-through-performer-s-eyes",
+    "open-mid-reaction-to-someone-off-screen",
+    "open-mid-sentence-in-a-familiar-quarrel",
+    "split-screen-previews-several-trials-underway"
+   ],
+   "stage": "mainstream",
+   "stage_history": [
+    {
+     "stage": "mainstream",
+     "date": "2026-12-29T07:45:46+00:00"
+    }
+   ],
+   "confidence": "low",
+   "hits": 14.5,
+   "ordinary": 8.0,
+   "lift": 0.94,
+   "lift_low": 0.56,
+   "accounts": 14,
+   "niches": [
+    "art and craft",
+    "big spectacle",
+    "comedy",
+    "design",
+    "food",
+    "magic and tricks",
+    "money",
+    "real people and stories",
+    "satisfying",
+    "sport and adventure",
+    "technology"
+   ],
+   "local": false,
+   "often_with": {
+    "each-step-escalates-the-last": 5,
+    "high-status-person-fumbles-a-humble-task": 2,
+    "promotion-hidden-inside-entertainment": 2,
+    "changes-land-exactly-on-the-beat": 2,
+    "numbers-made-visible-on-screen": 1,
+    "locked-framing-only-the-variable-changes": 1,
+    "each-repeat-fails-or-reacts-differently": 1,
+    "early-reveal-overturns-the-first-view": 1,
+    "visible-progress-toward-a-point-ahead": 1,
+    "unbroken-visual-flow-between-moments": 1,
+    "first-person-view-shows-your-own-body": 1,
+    "long-calm-exhale-after-the-peak": 1
+   },
+   "first_seen": "2026-11-17T17:54:27+00:00",
+   "last_seen": "2026-12-22T14:59:53+00:00",
+   "ours": 0,
+   "evidence": [
+    {
+     "kind": "watched",
+     "date": "2026-12-12T16:00:04+00:00",
+     "account": "hydraulicpresschannel",
+     "niche": "satisfying",
+     "url": "https://www.instagram.com/reel/Dg2ryioBu47/",
+     "rel": 14.32,
+     "views": 1947412,
+     "note": "A ranking question stays open while each new contender behaves differently and the rising numbers invite comparison.",
+     "opening_words": "What is the STRONGEST METAL"
+    },
+    {
+     "kind": "watched",
+     "date": "2026-12-15T17:02:57+00:00",
+     "account": "gordongram",
+     "niche": "food",
+     "url": "https://www.instagram.com/reel/Dg-hFFZo540/",
+     "rel": 11.95,
+     "views": 8741829,
+     "note": "Famous faces fumbling through a hands-on task together; loose chaos and reactions, though there is little visible build-up."
+    },
     {
      "kind": "watched",
      "date": "2026-12-20T15:15:05+00:00",
@@ -675,6 +895,38 @@
     },
     {
      "kind": "watched",
+     "date": "2026-11-30T13:18:08+00:00",
+     "account": "riswan_freestyle",
+     "niche": "sport and adventure",
+     "url": "https://www.instagram.com/reel/DgXfSC4T7KR/",
+     "rel": 4.92,
+     "views": 2359943,
+     "note": "viewers stay to witness the incredible football juggling skills and the high-energy stage performance."
+    },
+    {
+     "kind": "watched",
+     "date": "2026-11-27T19:33:17+00:00",
+     "account": "adamw",
+     "niche": "comedy",
+     "url": "https://www.instagram.com/reel/DgQbn6CStkt/",
+     "rel": 3.95,
+     "views": 44106813,
+     "note": "Humor and frustration escalate quickly with unexpected plot twists involving hidden gaming setups.",
+     "opening_words": "You've been playing this game."
+    },
+    {
+     "kind": "watched",
+     "date": "2026-12-03T06:29:39+00:00",
+     "account": "efatiheksi",
+     "niche": "design",
+     "url": "https://www.instagram.com/reel/DgefJN8OeNs/",
+     "rel": 3.76,
+     "views": 2128058,
+     "note": "It combines luxury visuals with moral suspense, building tension through escalating mockery and sudden divine judgment.",
+     "opening_words": "Ooo Halil!"
+    },
+    {
+     "kind": "watched",
      "date": "2026-12-22T00:02:16+00:00",
      "account": "mrbeast",
      "niche": "big spectacle",
@@ -683,52 +935,372 @@
      "views": 31609726,
      "note": "The absurdity and scale of the giant prop falling creates instant curiosity and visual surprise.",
      "opening_words": "Go"
-    },
-    {
-     "kind": "watched",
-     "date": "2026-11-26T13:17:51+00:00",
-     "account": "youneszarou",
-     "niche": "magic and tricks",
-     "url": "https://www.instagram.com/reel/DgNMQFGxZz_/",
-     "rel": 3.15,
-     "views": 19240658,
-     "note": "High adrenaline POV perspective makes the viewer believe someone is actually falling to their death."
-    },
-    {
-     "kind": "watched",
-     "date": "2026-12-12T06:30:05+00:00",
-     "account": "financewithsharan",
-     "niche": "money",
-     "url": "https://www.instagram.com/reel/Dg1qiNRBJpa/",
-     "rel": 3.05,
-     "views": 1028351,
-     "note": "high contrast between alarming housing stats and everyday reality creates strong curiosity about personal finances.",
-     "opening_words": "Bengaluru has 80,000"
-    },
-    {
-     "kind": "watched",
-     "date": "2026-12-18T17:19:51+00:00",
-     "account": "gordongram",
-     "niche": "food",
-     "url": "https://www.instagram.com/reel/DhGRaW9oS7K/",
-     "rel": 2.36,
-     "views": 1896013,
-     "note": "The strong authority figure, fast-paced instruction, and satisfying transformation of a ruined food item into something delicious.",
-     "opening_words": "It's dry, but I know how to fix it. Watch closely."
-    },
-    {
-     "kind": "watched",
-     "date": "2026-12-19T17:00:04+00:00",
-     "account": "redbull",
-     "niche": "sport and adventure",
-     "url": "https://www.instagram.com/reel/DhI0JtXBO4b/",
-     "rel": 2.28,
-     "views": 9430752,
-     "note": "combines high-stakes cliff diving with humorous listicle steps, keeping viewers curious about the payoff",
-     "opening_words": "how to recover after slipping"
     }
    ],
-   "score": 6.4
+   "score": 5.7
+  },
+  {
+   "id": "reaction-badly-mismatched-to-the-stakes",
+   "category": "psychology",
+   "name": "Reaction badly mismatched to the stakes",
+   "mechanic": "A tiny act gets grave epic treatment, or real chaos is met with calm indifference, played completely straight.",
+   "why": "The gap between event and seriousness is funny and invites viewers to see how long it lasts.",
+   "how_to": "Give a minor chore slow motion and grim faces, or let a character sip tea while everything collapses behind.",
+   "added": "2026-12-23T12:48:37+00:00",
+   "merged": [
+    "culprit-calmly-resumes-the-trivial-habit",
+    "total-calm-in-the-middle-of-chaos",
+    "trivial-act-staged-as-epic-drama",
+    "unbothered-onlooker-beside-total-chaos"
+   ],
+   "stage": "declining",
+   "stage_history": [
+    {
+     "stage": "declining",
+     "date": "2026-12-29T07:45:46+00:00"
+    }
+   ],
+   "confidence": "medium",
+   "hits": 6.0,
+   "ordinary": 2.0,
+   "lift": 1.25,
+   "lift_low": 0.47,
+   "accounts": 4,
+   "niches": [
+    "brands",
+    "comedy",
+    "live and gaming",
+    "magic and tricks"
+   ],
+   "local": false,
+   "often_with": {
+    "each-step-escalates-the-last": 4,
+    "scale-is-made-strangely-wrong": 2,
+    "unbroken-visual-flow-between-moments": 2,
+    "show-what-is-at-stake-upfront": 2,
+    "open-on-something-that-needs-explaining": 1,
+    "last-moment-turn-flips-the-story": 1,
+    "character-panels-slide-in-side-by-side": 1,
+    "numbers-made-visible-on-screen": 1,
+    "calm-line-met-by-intense-close-up": 1,
+    "careless-act-where-safety-matters-most": 1,
+    "screen-fiction-breaks-into-real-life": 1,
+    "visible-progress-toward-a-point-ahead": 1
+   },
+   "first_seen": "2026-11-21T14:45:20+00:00",
+   "last_seen": "2026-12-10T10:21:38+00:00",
+   "ours": 0,
+   "evidence": [
+    {
+     "kind": "watched",
+     "date": "2026-12-10T10:21:38+00:00",
+     "account": "zachking",
+     "niche": "magic and tricks",
+     "url": "https://www.instagram.com/reel/Dgw7LLTNfj8/",
+     "rel": 50.75,
+     "views": 69384183,
+     "note": "The creative contrast between extreme cave exploration and everyday living room furniture.",
+     "opening_words": "I'll find the remote"
+    },
+    {
+     "kind": "watched",
+     "date": "2026-11-25T21:16:06+00:00",
+     "account": "duolingo",
+     "niche": "brands",
+     "url": "https://www.instagram.com/reel/DgLeP2ch2Op/",
+     "rel": 14.3,
+     "views": 7509408,
+     "note": "A mundane lesson phrase is staged like a showdown, so viewers stay to see how far the drama goes.",
+     "opening_words": "You should order a drink before asking questions"
+    },
+    {
+     "kind": "watched",
+     "date": "2026-12-08T15:56:30+00:00",
+     "account": "zachking",
+     "niche": "magic and tricks",
+     "url": "https://www.instagram.com/reel/DgsXyxexfwo/",
+     "rel": 10.16,
+     "views": 13886770,
+     "note": "A small chain reaction keeps growing in scale, so viewers stay to see how big and destructive it gets."
+    },
+    {
+     "kind": "watched",
+     "date": "2026-11-21T14:45:20+00:00",
+     "account": "zachking",
+     "niche": "magic and tricks",
+     "url": "https://www.instagram.com/reel/DgAeVJVB1rC/",
+     "rel": 5.6,
+     "views": 7663140,
+     "note": "The sudden transition from a casual video game to a destructive real-world car crash creates immediate surprise and humor."
+    },
+    {
+     "kind": "watched",
+     "date": "2026-11-27T19:33:17+00:00",
+     "account": "adamw",
+     "niche": "comedy",
+     "url": "https://www.instagram.com/reel/DgQbn6CStkt/",
+     "rel": 3.95,
+     "views": 44106813,
+     "note": "Humor and frustration escalate quickly with unexpected plot twists involving hidden gaming setups.",
+     "opening_words": "You've been playing this game."
+    },
+    {
+     "kind": "watched",
+     "date": "2026-11-22T18:36:44+00:00",
+     "account": "ishowspeed",
+     "niche": "live and gaming",
+     "url": "https://www.instagram.com/reel/DgDdOyuSV1S/",
+     "rel": 2.37,
+     "views": 98372254,
+     "note": "The bold claim to outrun a legendary athlete creates immediate curiosity about the outcome.",
+     "opening_words": "Let's see if I'm faster than Usain Bolt."
+    }
+   ],
+   "score": 5.5
+  },
+  {
+   "id": "each-step-escalates-the-last",
+   "category": "storytelling",
+   "name": "Each step escalates the last",
+   "mechanic": "Successive events, proofs or attempts grow bigger, more precise or more desperate than the one before.",
+   "why": "Rising intensity makes viewers need to see how far it goes.",
+   "how_to": "Chain four or five beats, each clearly larger or more urgent, ending on the extreme one.",
+   "added": "2026-12-23T12:57:35+00:00",
+   "merged": [
+    "chasing-a-runaway-consequence-always-late",
+    "each-consequence-bigger-than-the-last",
+    "each-proof-more-precise-and-personal",
+    "search-widens-place-by-place"
+   ],
+   "stage": "accelerating",
+   "stage_history": [
+    {
+     "stage": "watching",
+     "date": "2026-12-23T15:14:21+00:00"
+    },
+    {
+     "stage": "accelerating",
+     "date": "2026-12-27T10:11:33+00:00"
+    }
+   ],
+   "confidence": "low",
+   "hits": 8.0,
+   "ordinary": 8.0,
+   "lift": 0.61,
+   "lift_low": 0.34,
+   "accounts": 6,
+   "niches": [
+    "comedy",
+    "film and photography",
+    "magic",
+    "magic and tricks",
+    "sport and adventure"
+   ],
+   "local": false,
+   "often_with": {
+    "start-with-things-already-underway": 5,
+    "show-what-is-at-stake-upfront": 4,
+    "reaction-badly-mismatched-to-the-stakes": 4,
+    "doubter-or-rival-is-visibly-won-over": 4,
+    "proof-was-already-on-show": 2,
+    "open-with-a-bold-claim": 2,
+    "open-on-something-that-needs-explaining": 2,
+    "unbroken-visual-flow-between-moments": 1,
+    "scale-is-made-strangely-wrong": 1,
+    "careless-act-where-safety-matters-most": 1,
+    "sudden-petty-meanness-for-a-laugh": 1,
+    "promotion-hidden-inside-entertainment": 1
+   },
+   "first_seen": "2026-11-27T19:33:17+00:00",
+   "last_seen": "2026-12-24T21:11:20+00:00",
+   "ours": 0,
+   "evidence": [
+    {
+     "kind": "watched",
+     "date": "2026-12-24T21:11:20+00:00",
+     "account": "dudeperfect",
+     "niche": "sport and adventure",
+     "url": "https://www.instagram.com/reel/DhWItgfzQfr/",
+     "rel": 88.33,
+     "views": 1454175,
+     "note": "physical comedy, fast-paced action, and the suspense of who will mess up first keep viewers hooked",
+     "opening_words": "Don't Touch The Barrel"
+    },
+    {
+     "kind": "watched",
+     "date": "2026-12-23T08:57:14+00:00",
+     "account": "ashmagic",
+     "niche": "magic",
+     "url": "https://www.instagram.com/reel/DhSPxTpPfnF/",
+     "rel": 39.24,
+     "views": 1575053,
+     "note": "The extreme reactions of a major celebrity to seemingly impossible mind-reading create instant curiosity and disbelief.",
+     "opening_words": "Imagine"
+    },
+    {
+     "kind": "watched",
+     "date": "2026-12-08T15:56:30+00:00",
+     "account": "zachking",
+     "niche": "magic and tricks",
+     "url": "https://www.instagram.com/reel/DgsXyxexfwo/",
+     "rel": 10.16,
+     "views": 13886770,
+     "note": "A small chain reaction keeps growing in scale, so viewers stay to see how big and destructive it gets."
+    },
+    {
+     "kind": "watched",
+     "date": "2026-12-21T10:50:36+00:00",
+     "account": "ashmagic",
+     "niche": "magic",
+     "url": "https://www.instagram.com/reel/DhNTGrXAT29/",
+     "rel": 8.11,
+     "views": 1510860,
+     "note": "Unbelievable mind-reading stunts create extreme suspense and genuine reactions from a major celebrity.",
+     "opening_words": "Imagine anybody that you know"
+    },
+    {
+     "kind": "watched",
+     "date": "2026-12-19T17:30:39+00:00",
+     "account": "khaby00",
+     "niche": "comedy",
+     "url": "https://www.instagram.com/reel/DhI3QhMCzwi/",
+     "rel": 4.92,
+     "views": 97512973,
+     "note": "extreme escalating destruction from a tiny initial action creates instant curiosity."
+    },
+    {
+     "kind": "watched",
+     "date": "2026-11-27T19:33:17+00:00",
+     "account": "adamw",
+     "niche": "comedy",
+     "url": "https://www.instagram.com/reel/DgQbn6CStkt/",
+     "rel": 3.95,
+     "views": 44106813,
+     "note": "Humor and frustration escalate quickly with unexpected plot twists involving hidden gaming setups.",
+     "opening_words": "You've been playing this game."
+    },
+    {
+     "kind": "watched",
+     "date": "2026-12-16T15:14:06+00:00",
+     "account": "zachking",
+     "niche": "magic and tricks",
+     "url": "https://www.instagram.com/reel/DhA5h02h9op/",
+     "rel": 3.62,
+     "views": 5823290,
+     "note": "the seamless blend of physical stunts with visual effects keeps viewers guessing what is real and what is AI"
+    },
+    {
+     "kind": "watched",
+     "date": "2026-12-22T16:04:14+00:00",
+     "account": "a24",
+     "niche": "film and photography",
+     "url": "https://www.instagram.com/reel/DhQcCUHx7h4/",
+     "rel": 2.71,
+     "views": 1552463,
+     "note": "Unusual dynamic between the man and child creates curiosity and slight tension regarding what will happen next.",
+     "opening_words": "Don't worry she's"
+    }
+   ],
+   "score": 5.4
+  },
+  {
+   "id": "doubt-raised-before-the-success",
+   "category": "storytelling",
+   "name": "Doubt raised before the success",
+   "mechanic": "Low status, failed tries or refused help make success look unlikely, then the character pulls it off.",
+   "why": "Lowered expectations create suspense and make the win more surprising and rewarding.",
+   "how_to": "Show a stumble or a dismissive glance, let the underdog wave off help, then deliver a clean, striking success.",
+   "added": "2026-12-23T12:48:42+00:00",
+   "merged": [
+    "doubter-struggles-first-and-sets-bar",
+    "everyday-role-reveals-unexpected-expert-skill",
+    "failures-first-show-how-hard-it-is",
+    "help-refused-just-before-the-attempt",
+    "humble-person-turns-out-impressive",
+    "messy-failures-montage-before-the-outcome",
+    "troubled-past-set-against-present-achievement"
+   ],
+   "reported": [
+    {
+     "kind": "reported",
+     "date": "2026-12-23T12:47:53+00:00",
+     "claim": "Later's 18 December entry: a montage of the messy middle of working toward a goal.",
+     "source": "Top Instagram Reels Trends to Try in 2026 (Updated Weekly)",
+     "url": "https://later.com/blog/instagram-reels-trends/"
+    }
+   ],
+   "stage": "watching",
+   "stage_history": [
+    {
+     "stage": "watching",
+     "date": "2026-12-29T07:45:46+00:00"
+    }
+   ],
+   "confidence": "low",
+   "hits": 3.0,
+   "ordinary": 1.0,
+   "lift": 1.16,
+   "lift_low": 0.32,
+   "accounts": 3,
+   "niches": [
+    "brands",
+    "cars",
+    "fitness and health"
+   ],
+   "local": false,
+   "often_with": {
+    "changes-land-exactly-on-the-beat": 2,
+    "open-with-a-bold-claim": 1,
+    "one-bright-colour-marks-the-key-figure": 1,
+    "doubter-or-rival-is-visibly-won-over": 1,
+    "information-acted-out-as-live-drama": 1
+   },
+   "first_seen": "2026-12-03T05:08:55+00:00",
+   "last_seen": "2026-12-22T19:14:43+00:00",
+   "ours": 0,
+   "evidence": [
+    {
+     "kind": "watched",
+     "date": "2026-12-22T19:14:43+00:00",
+     "account": "gymshark",
+     "niche": "fitness and health",
+     "url": "https://www.instagram.com/reel/DhQxyCNBtjj/",
+     "rel": 43.23,
+     "views": 1215476,
+     "note": "The opening line promises an underestimated person will surprise, so viewers stay to see how far the reversal goes.",
+     "opening_words": "Why never to judge a book by its cover / \"Do u mind if I jump in\""
+    },
+    {
+     "kind": "watched",
+     "date": "2026-12-03T05:08:55+00:00",
+     "account": "zomato",
+     "niche": "brands",
+     "url": "https://www.instagram.com/reel/DgeV0RkAF8U/",
+     "rel": 11.99,
+     "views": 21965494,
+     "note": "Curiosity about how a person with a disability manages intense delivery and sports keeps viewers engaged.",
+     "opening_words": "How long will you take to reach?"
+    },
+    {
+     "kind": "watched",
+     "date": "2026-12-20T21:03:53+00:00",
+     "account": "hugomilgrau",
+     "niche": "cars",
+     "url": "https://www.instagram.com/reel/DhLzllOo664/",
+     "rel": 4.76,
+     "views": 4597934,
+     "note": "The strong juxtaposition between criminalized street stunts and massive philanthropic achievements creates powerful curiosity and inspiration.",
+     "opening_words": "um cara simples que veio de baixo"
+    },
+    {
+     "kind": "reported",
+     "date": "2026-12-23T12:47:53+00:00",
+     "claim": "Later's 18 December entry: a montage of the messy middle of working toward a goal.",
+     "source": "Top Instagram Reels Trends to Try in 2026 (Updated Weekly)",
+     "url": "https://later.com/blog/instagram-reels-trends/"
+    }
+   ],
+   "score": 5.3
   },
   {
    "id": "opening-line-speaks-straight-to-you",
@@ -779,9 +1351,9 @@
    "often_with": {
     "chapter-icon-row-shows-progress": 1,
     "harsh-outside-verdict-answered-by-reassurance": 1,
-    "petty-revenge-delivers-the-final-punchline": 1,
-    "action-and-cuts-locked-to-music": 1,
-    "common-mistake-shown-then-corrected": 1
+    "sudden-petty-meanness-for-a-laugh": 1,
+    "changes-land-exactly-on-the-beat": 1,
+    "one-way-contrasted-against-another": 1
    },
    "first_seen": "2026-11-18T18:45:56+00:00",
    "last_seen": "2026-12-24T14:55:40+00:00",
@@ -921,76 +1493,66 @@
    "score": 5.1
   },
   {
-   "id": "show-the-stages-from-raw-to-finished",
-   "category": "storytelling",
-   "name": "Show the stages from raw to finished",
-   "mechanic": "A piece is followed from unfamiliar material or rough outline through stages to its completed form.",
-   "why": "Viewers want to see what the early, incomplete version turns into.",
-   "how_to": "Start on a sketch or odd raw lump, advance through clear stages, and end on the result.",
-   "added": "2026-12-23T12:48:37+00:00",
+   "id": "sudden-petty-meanness-for-a-laugh",
+   "category": "psychology",
+   "name": "Sudden petty meanness for a laugh",
+   "mechanic": "A character abruptly does something small and childishly unkind, as payback or when care was expected.",
+   "why": "The harmless breach of good manners surprises, and viewers recognise the mean little impulse.",
+   "how_to": "Build a gentle or losing moment, then end with one tiny spiteful act, such as flicking the winner's hat off.",
+   "added": "2026-12-26T11:23:10+00:00",
    "merged": [
-    "raw-mystery-before-finished-result",
-    "work-climbs-from-rough-plan-to-finish"
+    "petty-revenge-delivers-the-final-punchline",
+    "sudden-mild-cruelty-from-the-unexpected"
    ],
    "stage": "watching",
    "stage_history": [
     {
      "stage": "watching",
-     "date": "2026-12-23T15:14:21+00:00"
+     "date": "2026-12-29T07:45:46+00:00"
     }
    ],
    "confidence": "low",
-   "hits": 3.0,
+   "hits": 2.0,
    "ordinary": 1.0,
    "lift": 1.16,
    "lift_low": 0.32,
-   "accounts": 3,
+   "accounts": 2,
    "niches": [
-    "architecture",
-    "food"
+    "design",
+    "film and photography"
    ],
    "local": false,
    "often_with": {
-    "first-impression-proves-completely-wrong": 1,
-    "chapter-icon-row-shows-progress": 1,
-    "watch-something-slowly-become-something-else": 1,
-    "scale-is-made-strangely-wrong": 1,
-    "opening-pairs-things-that-don-t-belong": 1,
-    "open-directly-with-the-finished-result": 1
+    "start-with-things-already-underway": 1,
+    "open-on-something-that-needs-explaining": 1,
+    "each-step-escalates-the-last": 1,
+    "opening-line-speaks-straight-to-you": 1
    },
-   "first_seen": "2026-11-22T14:00:05+00:00",
-   "last_seen": "2026-12-21T21:00:05+00:00",
-   "ours": 1,
+   "first_seen": "2026-11-23T03:09:20+00:00",
+   "last_seen": "2026-12-22T16:04:14+00:00",
+   "ours": 0,
    "evidence": [
     {
      "kind": "watched",
-     "date": "2026-11-22T14:00:05+00:00",
-     "account": "nick.digiovanni",
-     "niche": "food",
-     "url": "https://www.instagram.com/reel/DgC-EFchtBM/",
-     "rel": 12.26,
-     "views": 5278195,
-     "note": "Quick transformations each pay off within seconds, and the flag row shows more places are still coming."
+     "date": "2026-12-03T06:29:39+00:00",
+     "account": "efatiheksi",
+     "niche": "design",
+     "url": "https://www.instagram.com/reel/DgefJN8OeNs/",
+     "rel": 3.76,
+     "views": 2128058,
+     "note": "It combines luxury visuals with moral suspense, building tension through escalating mockery and sudden divine judgment.",
+     "opening_words": "Ooo Halil!"
     },
     {
      "kind": "watched",
-     "date": "2026-12-21T21:00:05+00:00",
-     "account": "architecture_hunter",
-     "niche": "architecture",
-     "url": "https://www.instagram.com/reel/DhOZLvnh8d1/",
-     "rel": 3.22,
-     "views": 156876,
-     "note": "mesmerizing digital drawing techniques combined with smooth spatial transitions keep viewers hooked on the creative process"
-    },
-    {
-     "kind": "watched",
-     "date": "2026-11-23T15:52:40+00:00",
-     "account": "amauryguichon",
-     "niche": "food",
-     "url": "https://www.instagram.com/reel/DgFulPdO-G0/",
-     "rel": 2.15,
-     "views": 14806357,
-     "note": "viewers are fascinated by the incredible scale and detail of constructing complex functional appliances entirely out of chocolate."
+     "date": "2026-12-22T16:04:14+00:00",
+     "account": "a24",
+     "niche": "film and photography",
+     "url": "https://www.instagram.com/reel/DhQcCUHx7h4/",
+     "rel": 2.71,
+     "views": 1552463,
+     "note": "Unusual dynamic between the man and child creates curiosity and slight tension regarding what will happen next.",
+     "opening_words": "Don't worry she's"
     }
    ],
    "score": 5.1
@@ -1027,14 +1589,14 @@
    ],
    "local": false,
    "often_with": {
-    "split-screen-previews-several-trials-underway": 1,
+    "start-with-things-already-underway": 1,
     "locked-framing-only-the-variable-changes": 1,
     "each-repeat-fails-or-reacts-differently": 1,
-    "trivial-act-staged-as-epic-drama": 1,
+    "reaction-badly-mismatched-to-the-stakes": 1,
     "character-panels-slide-in-side-by-side": 1,
     "calm-line-met-by-intense-close-up": 1,
-    "opening-pairs-things-that-don-t-belong": 1,
-    "visible-count-leads-to-the-answer": 1,
+    "open-on-something-that-needs-explaining": 1,
+    "visible-progress-toward-a-point-ahead": 1,
     "person-acts-as-a-machine-or-object": 1
    },
    "first_seen": "2026-11-25T21:16:06+00:00",
@@ -1078,16 +1640,16 @@
    "score": 4.9
   },
   {
-   "id": "visible-count-leads-to-the-answer",
-   "category": "storytelling",
-   "name": "Visible count leads to the answer",
-   "mechanic": "A tally or countdown advances on screen toward a total, reply or reaction not yet known.",
-   "why": "Each tick shows the answer is closer, so viewers wait.",
-   "how_to": "Ask a question early, then add items or count down until the answer lands.",
+   "id": "plain-look-snaps-to-spectacular",
+   "category": "visual",
+   "name": "Plain look snaps to spectacular",
+   "mechanic": "Ordinary or dull imagery switches abruptly to richly coloured or dramatically lit imagery.",
+   "why": "The sharp contrast jolts attention and feels like a reward.",
+   "how_to": "Draw the opening flat and grey, then flip to saturated, lit, slow shots at the turning point.",
    "added": "2026-12-23T12:48:37+00:00",
    "merged": [
-    "on-screen-countdown-delays-the-awaited-reply",
-    "running-tally-toward-an-unknown-total"
+    "drab-scene-flips-to-vivid-spectacle",
+    "plain-footage-snaps-to-cinematic-glamour"
    ],
    "stage": "watching",
    "stage_history": [
@@ -1098,65 +1660,157 @@
    ],
    "confidence": "low",
    "hits": 3.0,
-   "ordinary": 2.0,
-   "lift": 0.97,
-   "lift_low": 0.35,
+   "ordinary": 1.0,
+   "lift": null,
+   "lift_low": null,
    "accounts": 3,
    "niches": [
     "big spectacle",
-    "live and gaming",
-    "money"
+    "fitness and health",
+    "technology"
    ],
    "local": false,
    "often_with": {
-    "on-screen-text-builds-beat-by-beat": 2,
-    "trivial-act-staged-as-epic-drama": 1,
-    "opening-pairs-things-that-don-t-belong": 1,
-    "numbers-made-visible-on-screen": 1,
-    "person-acts-as-a-machine-or-object": 1,
-    "cut-from-real-scene-into-device-screen": 1,
-    "doubter-or-rival-is-visibly-won-over": 1,
-    "open-with-a-bold-claim": 1
+    "open-on-something-that-needs-explaining": 2,
+    "unbroken-visual-flow-between-moments": 1,
+    "ordinary-worker-faces-absurd-silent-crowd": 1,
+    "payoff-delayed-while-it-is-prepared": 1,
+    "item-framed-as-part-of-a-quest": 1,
+    "changes-land-exactly-on-the-beat": 1
    },
-   "first_seen": "2026-11-22T18:36:44+00:00",
-   "last_seen": "2026-12-21T13:01:24+00:00",
+   "first_seen": "2026-11-27T16:42:38+00:00",
+   "last_seen": "2026-12-25T19:11:33+00:00",
    "ours": 0,
    "evidence": [
     {
      "kind": "watched",
-     "date": "2026-12-21T13:01:24+00:00",
-     "account": "ankurwarikoo",
-     "niche": "money",
-     "url": "https://www.instagram.com/reel/DhNiUWEqNqo/",
-     "rel": 31.27,
-     "views": 5397849,
-     "note": "Audiences are drawn to financial breakdowns and curiosity about online creator earnings.",
-     "opening_words": "Samay Raina ke pehle YouTuber"
+     "date": "2026-12-25T19:11:33+00:00",
+     "account": "gymshark",
+     "niche": "fitness and health",
+     "url": "https://www.instagram.com/reel/DhYfxrshvT8/",
+     "rel": 19.44,
+     "views": 876663,
+     "note": "unexpected holiday transformation of a standard gym space catches attention",
+     "opening_words": "the only place on our Christmas wishlist"
     },
     {
      "kind": "watched",
-     "date": "2026-12-18T17:30:05+00:00",
+     "date": "2026-12-14T17:31:47+00:00",
      "account": "mrbeast",
      "niche": "big spectacle",
-     "url": "https://www.instagram.com/reel/DhGSfXqtB2v/",
-     "rel": 3.12,
-     "views": 16823768,
-     "note": "high-stakes countdown paired with unusual human claw mechanics creates suspense and engagement",
-     "opening_words": "Whatever I grabbed"
+     "url": "https://www.instagram.com/reel/Dg7_lbrtqw7/",
+     "rel": 6.73,
+     "views": 64231882,
+     "note": "A frozen, open-mouthed stare hides its cause, so viewers wait to see it; the crowd reveal answers it."
     },
     {
      "kind": "watched",
-     "date": "2026-11-22T18:36:44+00:00",
-     "account": "ishowspeed",
-     "niche": "live and gaming",
-     "url": "https://www.instagram.com/reel/DgDdOyuSV1S/",
-     "rel": 2.37,
-     "views": 98372254,
-     "note": "The bold claim to outrun a legendary athlete creates immediate curiosity about the outcome.",
-     "opening_words": "Let's see if I'm faster than Usain Bolt."
+     "date": "2026-12-07T19:28:04+00:00",
+     "account": "unboxtherapy",
+     "niche": "technology",
+     "url": "https://www.instagram.com/reel/DgqLK3NOzWU/",
+     "rel": 3.48,
+     "views": 675482,
+     "note": "Layered packaging keeps promising another item inside, while the actual product is held back until late renders.",
+     "opening_words": "THE LORD OF THE RINGS x RingConn"
     }
    ],
-   "score": 4.8
+   "score": 4.9
+  },
+  {
+   "id": "payoff-delayed-while-it-is-prepared",
+   "category": "storytelling",
+   "name": "Payoff delayed while it is prepared",
+   "mechanic": "Preparation, layers or hidden work are shown at length while the awaited reveal or reaction is kept until late.",
+   "why": "Viewers sense something coming and stay to see it land.",
+   "how_to": "Alternate a character secretly preparing something with the unaware recipient, and reveal it only in the last seconds.",
+   "added": "2026-12-23T12:48:37+00:00",
+   "merged": [
+    "big-action-postponed-through-small-preparations",
+    "hero-item-withheld-until-late",
+    "layers-each-reveal-something-before-the-core",
+    "main-payoff-held-back-until-late",
+    "payoff-crammed-into-the-final-seconds",
+    "secret-work-intercut-with-unaware-subject"
+   ],
+   "stage": "watching",
+   "stage_history": [
+    {
+     "stage": "watching",
+     "date": "2026-12-29T07:45:46+00:00"
+    }
+   ],
+   "confidence": "low",
+   "hits": 4.0,
+   "ordinary": 0,
+   "lift": null,
+   "lift_low": null,
+   "accounts": 3,
+   "niches": [
+    "art and craft",
+    "sport and adventure",
+    "technology"
+   ],
+   "local": false,
+   "often_with": {
+    "open-on-something-that-needs-explaining": 2,
+    "watch-something-slowly-become-something-else": 1,
+    "ending-rolls-straight-into-a-restart": 1,
+    "show-what-is-at-stake-upfront": 1,
+    "unbroken-visual-flow-between-moments": 1,
+    "plain-look-snaps-to-spectacular": 1,
+    "item-framed-as-part-of-a-quest": 1,
+    "start-with-things-already-underway": 1
+   },
+   "first_seen": "2026-12-07T19:28:04+00:00",
+   "last_seen": "2026-12-19T17:00:04+00:00",
+   "ours": 1,
+   "evidence": [
+    {
+     "kind": "watched",
+     "date": "2026-12-08T21:14:36+00:00",
+     "account": "devonrodriguezart",
+     "niche": "art and craft",
+     "url": "https://www.instagram.com/reel/Dgs8Ui_TwoF/",
+     "rel": 6.18,
+     "views": 2080964,
+     "note": "A likeness takes shape on an odd surface while its unaware model sits nearby, promising a reaction.",
+     "opening_words": "Keep Smiling"
+    },
+    {
+     "kind": "watched",
+     "date": "2026-12-07T19:28:04+00:00",
+     "account": "unboxtherapy",
+     "niche": "technology",
+     "url": "https://www.instagram.com/reel/DgqLK3NOzWU/",
+     "rel": 3.48,
+     "views": 675482,
+     "note": "Layered packaging keeps promising another item inside, while the actual product is held back until late renders.",
+     "opening_words": "THE LORD OF THE RINGS x RingConn"
+    },
+    {
+     "kind": "watched",
+     "date": "2026-12-19T13:00:04+00:00",
+     "account": "redbull",
+     "niche": "sport and adventure",
+     "url": "https://www.instagram.com/reel/DhIYwH4Bw5v/",
+     "rel": 3.29,
+     "views": 11646172,
+     "note": "The dizzying height promises a drop, and the long preparation keeps postponing it, so viewers wait to see it happen."
+    },
+    {
+     "kind": "watched",
+     "date": "2026-12-19T17:00:04+00:00",
+     "account": "redbull",
+     "niche": "sport and adventure",
+     "url": "https://www.instagram.com/reel/DhI0JtXBO4b/",
+     "rel": 2.28,
+     "views": 9430752,
+     "note": "combines high-stakes cliff diving with humorous listicle steps, keeping viewers curious about the payoff",
+     "opening_words": "how to recover after slipping"
+    }
+   ],
+   "score": 4.9
   },
   {
    "id": "chapter-icon-row-shows-progress",
@@ -1174,25 +1828,25 @@
     }
    ],
    "confidence": "low",
-   "hits": 2.0,
+   "hits": 3.0,
    "ordinary": 0,
    "lift": null,
    "lift_low": null,
-   "accounts": 2,
+   "accounts": 3,
    "niches": [
     "food",
     "money"
    ],
    "local": false,
    "often_with": {
-    "first-impression-proves-completely-wrong": 1,
+    "early-reveal-overturns-the-first-view": 1,
     "show-the-stages-from-raw-to-finished": 1,
     "watch-something-slowly-become-something-else": 1,
     "scale-is-made-strangely-wrong": 1,
     "opening-line-speaks-straight-to-you": 1
    },
    "first_seen": "2026-11-22T14:00:05+00:00",
-   "last_seen": "2026-12-17T16:17:21+00:00",
+   "last_seen": "2026-12-26T05:27:36+00:00",
    "ours": 0,
    "evidence": [
     {
@@ -1215,140 +1869,17 @@
      "views": 5487930,
      "note": "practical, highly actionable financial and health advice for elderly parents keeps adult children watching.",
      "opening_words": "If you have senior citizen parents,"
-    }
-   ],
-   "score": 4.7
-  },
-  {
-   "id": "on-screen-text-builds-beat-by-beat",
-   "category": "editing",
-   "name": "On-screen text builds beat by beat",
-   "mechanic": "Labels, list lines or diagram parts appear or change exactly as each moment or spoken point arrives.",
-   "why": "Viewers always know what matters now and wait for the next piece.",
-   "how_to": "Pop a two-word label on each story beat, or add one diagram part per narrated line.",
-   "added": "2026-12-23T12:48:37+00:00",
-   "merged": [
-    "breakdown-graphic-builds-in-step-with-narration",
-    "short-labels-name-each-beat"
-   ],
-   "stage": "watching",
-   "stage_history": [
-    {
-     "stage": "watching",
-     "date": "2026-12-23T15:14:21+00:00"
-    }
-   ],
-   "confidence": "low",
-   "hits": 2.0,
-   "ordinary": 1.0,
-   "lift": null,
-   "lift_low": null,
-   "accounts": 2,
-   "niches": [
-    "fitness and health",
-    "money"
-   ],
-   "local": false,
-   "often_with": {
-    "visible-count-leads-to-the-answer": 2,
-    "open-with-a-bold-claim": 2,
-    "failures-first-show-how-hard-it-is": 1,
-    "help-refused-just-before-the-attempt": 1,
-    "one-bright-colour-marks-the-key-figure": 1,
-    "doubter-or-rival-is-visibly-won-over": 1,
-    "information-performed-by-characters": 1
-   },
-   "first_seen": "2026-12-12T12:38:54+00:00",
-   "last_seen": "2026-12-22T19:14:43+00:00",
-   "ours": 1,
-   "evidence": [
-    {
-     "kind": "watched",
-     "date": "2026-12-22T19:14:43+00:00",
-     "account": "gymshark",
-     "niche": "fitness and health",
-     "url": "https://www.instagram.com/reel/DhQxyCNBtjj/",
-     "rel": 43.23,
-     "views": 1215476,
-     "note": "The opening line promises an underestimated person will surprise, so viewers stay to see how far the reversal goes.",
-     "opening_words": "Why never to judge a book by its cover / \"Do u mind if I jump in\""
     },
     {
      "kind": "watched",
-     "date": "2026-12-21T13:01:24+00:00",
+     "date": "2026-12-26T05:27:36+00:00",
      "account": "ankurwarikoo",
      "niche": "money",
-     "url": "https://www.instagram.com/reel/DhNiUWEqNqo/",
-     "rel": 31.27,
-     "views": 5397849,
-     "note": "Audiences are drawn to financial breakdowns and curiosity about online creator earnings.",
-     "opening_words": "Samay Raina ke pehle YouTuber"
-    }
-   ],
-   "score": 4.7
-  },
-  {
-   "id": "plain-look-snaps-to-spectacular",
-   "category": "visual",
-   "name": "Plain look snaps to spectacular",
-   "mechanic": "Ordinary or dull imagery switches abruptly to richly coloured or dramatically lit imagery.",
-   "why": "The sharp contrast jolts attention and feels like a reward.",
-   "how_to": "Draw the opening flat and grey, then flip to saturated, lit, slow shots at the turning point.",
-   "added": "2026-12-23T12:48:37+00:00",
-   "merged": [
-    "drab-scene-flips-to-vivid-spectacle",
-    "plain-footage-snaps-to-cinematic-glamour"
-   ],
-   "stage": "watching",
-   "stage_history": [
-    {
-     "stage": "watching",
-     "date": "2026-12-23T15:14:21+00:00"
-    }
-   ],
-   "confidence": "low",
-   "hits": 2.0,
-   "ordinary": 1.0,
-   "lift": null,
-   "lift_low": null,
-   "accounts": 2,
-   "niches": [
-    "big spectacle",
-    "technology"
-   ],
-   "local": false,
-   "often_with": {
-    "one-unbroken-take-carries-the-change": 1,
-    "ordinary-worker-faces-absurd-silent-crowd": 1,
-    "open-on-an-unexplained-or-hidden-thing": 1,
-    "main-payoff-held-back-until-late": 1,
-    "item-framed-as-part-of-a-quest": 1,
-    "action-and-cuts-locked-to-music": 1
-   },
-   "first_seen": "2026-11-27T16:42:38+00:00",
-   "last_seen": "2026-12-14T17:31:47+00:00",
-   "ours": 0,
-   "evidence": [
-    {
-     "kind": "watched",
-     "date": "2026-12-14T17:31:47+00:00",
-     "account": "mrbeast",
-     "niche": "big spectacle",
-     "url": "https://www.instagram.com/reel/Dg7_lbrtqw7/",
-     "rel": 6.73,
-     "views": 64231882,
-     "note": "A frozen, open-mouthed stare hides its cause, so viewers wait to see it; the crowd reveal answers it."
-    },
-    {
-     "kind": "watched",
-     "date": "2026-12-07T19:28:04+00:00",
-     "account": "unboxtherapy",
-     "niche": "technology",
-     "url": "https://www.instagram.com/reel/DgqLK3NOzWU/",
-     "rel": 3.48,
-     "views": 675482,
-     "note": "Layered packaging keeps promising another item inside, while the actual product is held back until late renders.",
-     "opening_words": "THE LORD OF THE RINGS x RingConn"
+     "url": "https://www.instagram.com/reel/DhZmU-sKHyv/",
+     "rel": 2.37,
+     "views": 458743,
+     "note": "curiosity about unconventional lifestyle choices combined with clear step-by-step visual metaphors",
+     "opening_words": "5 unusual financial decisions"
     }
    ],
    "score": 4.7
@@ -1384,13 +1915,13 @@
    ],
    "local": false,
    "often_with": {
-    "first-impression-proves-completely-wrong": 1,
+    "early-reveal-overturns-the-first-view": 1,
     "chapter-icon-row-shows-progress": 1,
     "show-the-stages-from-raw-to-finished": 1,
     "scale-is-made-strangely-wrong": 1,
-    "open-on-an-unexplained-or-hidden-thing": 1,
-    "secret-work-intercut-with-unaware-subject": 1,
-    "cycle-restarts-right-after-payoff": 1
+    "open-on-something-that-needs-explaining": 1,
+    "payoff-delayed-while-it-is-prepared": 1,
+    "ending-rolls-straight-into-a-restart": 1
    },
    "first_seen": "2026-11-22T14:00:05+00:00",
    "last_seen": "2026-12-08T21:14:36+00:00",
@@ -1421,23 +1952,18 @@
    "score": 4.7
   },
   {
-   "id": "information-performed-by-characters",
-   "category": "format",
-   "name": "Information performed by characters",
-   "mechanic": "Objects, processes or abstract rules get voices, faces or dialogue and act out the explanation as a story.",
-   "why": "Characters with wants are easier to follow and care about than facts.",
-   "how_to": "Give the thing being explained a face and lines, and let it experience each step.",
+   "id": "one-bright-colour-marks-the-key-figure",
+   "category": "visual",
+   "name": "One bright colour marks the key figure",
+   "mechanic": "The important subject wears a saturated colour while the setting and rivals stay dark.",
+   "why": "The eye finds it instantly and tracks the contrast.",
+   "how_to": "Make the underdog the only bright red shape in a charcoal world.",
    "added": "2026-12-23T12:57:35+00:00",
-   "merged": [
-    "cartoon-figures-act-out-abstract-rules",
-    "demonstration-told-as-captioned-mini-drama",
-    "object-narrates-its-own-story"
-   ],
    "stage": "watching",
    "stage_history": [
     {
      "stage": "watching",
-     "date": "2026-12-23T15:14:21+00:00"
+     "date": "2026-12-23T12:57:35+00:00"
     }
    ],
    "confidence": "low",
@@ -1448,14 +1974,83 @@
    "accounts": 2,
    "niches": [
     "fitness and health",
+    "technology"
+   ],
+   "local": false,
+   "often_with": {
+    "open-with-a-bold-claim": 1,
+    "doubt-raised-before-the-success": 1,
+    "changes-land-exactly-on-the-beat": 1,
+    "doubter-or-rival-is-visibly-won-over": 1,
+    "information-acted-out-as-live-drama": 1,
+    "start-with-things-already-underway": 1
+   },
+   "first_seen": "2026-11-30T20:26:01+00:00",
+   "last_seen": "2026-12-22T19:14:43+00:00",
+   "ours": 0,
+   "evidence": [
+    {
+     "kind": "watched",
+     "date": "2026-12-22T19:14:43+00:00",
+     "account": "gymshark",
+     "niche": "fitness and health",
+     "url": "https://www.instagram.com/reel/DhQxyCNBtjj/",
+     "rel": 43.23,
+     "views": 1215476,
+     "note": "The opening line promises an underestimated person will surprise, so viewers stay to see how far the reversal goes.",
+     "opening_words": "Why never to judge a book by its cover / \"Do u mind if I jump in\""
+    },
+    {
+     "kind": "watched",
+     "date": "2026-11-30T20:26:01+00:00",
+     "account": "unboxtherapy",
+     "niche": "technology",
+     "url": "https://www.instagram.com/reel/DgYQW8Nu7Go/",
+     "rel": 2.47,
+     "views": 480780,
+     "note": "viewers stay to see how a full home gym can fold into such a compact and smart unit",
+     "opening_words": "So the AEKE S1 Pro is a smart home gym"
+    }
+   ],
+   "score": 4.7
+  },
+  {
+   "id": "information-acted-out-as-live-drama",
+   "category": "format",
+   "name": "Information acted out as live drama",
+   "mechanic": "Facts, rules or figures become moving competitors or talking characters whose actions carry the explanation.",
+   "why": "Characters and rivalry give dry information stakes, so viewers follow to see what happens.",
+   "how_to": "Give each idea or number a face or runner, and let them argue or overtake one another until one wins.",
+   "added": "2026-12-23T12:57:35+00:00",
+   "merged": [
+    "cartoon-figures-act-out-abstract-rules",
+    "data-race-animates-changing-ranks",
+    "demonstration-told-as-captioned-mini-drama",
+    "information-performed-by-characters",
+    "object-narrates-its-own-story"
+   ],
+   "stage": "watching",
+   "stage_history": [
+    {
+     "stage": "watching",
+     "date": "2026-12-29T07:45:46+00:00"
+    }
+   ],
+   "confidence": "low",
+   "hits": 2.0,
+   "ordinary": 1.0,
+   "lift": null,
+   "lift_low": null,
+   "accounts": 2,
+   "niches": [
+    "fitness and health",
     "money"
    ],
    "local": false,
    "often_with": {
     "open-with-a-bold-claim": 2,
-    "failures-first-show-how-hard-it-is": 1,
-    "help-refused-just-before-the-attempt": 1,
-    "on-screen-text-builds-beat-by-beat": 1,
+    "doubt-raised-before-the-success": 1,
+    "changes-land-exactly-on-the-beat": 1,
     "one-bright-colour-marks-the-key-figure": 1,
     "doubter-or-rival-is-visibly-won-over": 1,
     "famous-person-s-case-carries-a-common-problem": 1,
@@ -1491,166 +2086,22 @@
    "score": 4.7
   },
   {
-   "id": "coming-action-laid-out-from-start",
-   "category": "attention",
-   "name": "Coming action laid out from start",
-   "mechanic": "The first frame shows the whole route or a primed setup that is clearly about to be set off.",
-   "why": "Viewers predict what will happen and wait to see it.",
-   "how_to": "Open on dominoes, a wobbling stack or a full obstacle path before anyone touches it.",
-   "added": "2026-12-23T12:48:37+00:00",
+   "id": "show-a-version-beside-its-source",
+   "category": "format",
+   "name": "Show a version beside its source",
+   "mechanic": "The original or raw footage appears beside or before the recreated or finished version.",
+   "why": "Viewers enjoy checking one against the other and seeing how the match was made.",
+   "how_to": "Keep a small inset of the source or backstage view while the animated version plays it out.",
+   "added": "2026-12-26T11:18:27+00:00",
    "merged": [
-    "loaded-trigger-waits-in-plain-view",
-    "whole-challenge-visible-from-frame-one"
+    "show-the-original-then-recreate-it",
+    "side-by-side-split-screen-reveals-the-illusion"
    ],
    "stage": "watching",
    "stage_history": [
     {
      "stage": "watching",
-     "date": "2026-12-23T15:14:21+00:00"
-    }
-   ],
-   "confidence": "low",
-   "hits": 2.0,
-   "ordinary": 2.0,
-   "lift": null,
-   "lift_low": null,
-   "accounts": 2,
-   "niches": [
-    "magic and tricks",
-    "sport and adventure"
-   ],
-   "local": false,
-   "often_with": {
-    "each-step-escalates-the-last": 3,
-    "one-unbroken-take-carries-the-change": 2,
-    "total-calm-in-the-middle-of-chaos": 2,
-    "main-payoff-held-back-until-late": 1,
-    "scale-is-made-strangely-wrong": 1,
-    "careless-act-where-safety-matters-most": 1
-   },
-   "first_seen": "2026-12-07T14:53:45+00:00",
-   "last_seen": "2026-12-21T19:44:00+00:00",
-   "ours": 0,
-   "evidence": [
-    {
-     "kind": "watched",
-     "date": "2026-12-08T15:56:30+00:00",
-     "account": "zachking",
-     "niche": "magic and tricks",
-     "url": "https://www.instagram.com/reel/DgsXyxexfwo/",
-     "rel": 10.16,
-     "views": 13886770,
-     "note": "A small chain reaction keeps growing in scale, so viewers stay to see how big and destructive it gets."
-    },
-    {
-     "kind": "watched",
-     "date": "2026-12-19T13:00:04+00:00",
-     "account": "redbull",
-     "niche": "sport and adventure",
-     "url": "https://www.instagram.com/reel/DhIYwH4Bw5v/",
-     "rel": 3.29,
-     "views": 11646172,
-     "note": "The dizzying height promises a drop, and the long preparation keeps postponing it, so viewers wait to see it happen."
-    }
-   ],
-   "score": 4.7
-  },
-  {
-   "id": "main-payoff-held-back-until-late",
-   "category": "storytelling",
-   "name": "Main payoff held back until late",
-   "mechanic": "The expected action or item is delayed by preparations, surroundings or layers, arriving only near the end.",
-   "why": "Anticipation builds and leaving early means missing the point.",
-   "how_to": "Promise the main thing early, spend most of the time on lead-up, and deliver it last.",
-   "added": "2026-12-23T12:48:37+00:00",
-   "merged": [
-    "big-action-postponed-through-small-preparations",
-    "hero-item-withheld-until-late",
-    "layers-each-reveal-something-before-the-core",
-    "payoff-crammed-into-the-final-seconds"
-   ],
-   "stage": "watching",
-   "stage_history": [
-    {
-     "stage": "watching",
-     "date": "2026-12-23T15:14:21+00:00"
-    }
-   ],
-   "confidence": "low",
-   "hits": 3.0,
-   "ordinary": 0,
-   "lift": null,
-   "lift_low": null,
-   "accounts": 2,
-   "niches": [
-    "sport and adventure",
-    "technology"
-   ],
-   "local": false,
-   "often_with": {
-    "coming-action-laid-out-from-start": 1,
-    "one-unbroken-take-carries-the-change": 1,
-    "open-on-an-unexplained-or-hidden-thing": 1,
-    "plain-look-snaps-to-spectacular": 1,
-    "item-framed-as-part-of-a-quest": 1,
-    "big-motion-in-the-very-first-frame": 1
-   },
-   "first_seen": "2026-12-07T19:28:04+00:00",
-   "last_seen": "2026-12-19T17:00:04+00:00",
-   "ours": 0,
-   "evidence": [
-    {
-     "kind": "watched",
-     "date": "2026-12-07T19:28:04+00:00",
-     "account": "unboxtherapy",
-     "niche": "technology",
-     "url": "https://www.instagram.com/reel/DgqLK3NOzWU/",
-     "rel": 3.48,
-     "views": 675482,
-     "note": "Layered packaging keeps promising another item inside, while the actual product is held back until late renders.",
-     "opening_words": "THE LORD OF THE RINGS x RingConn"
-    },
-    {
-     "kind": "watched",
-     "date": "2026-12-19T13:00:04+00:00",
-     "account": "redbull",
-     "niche": "sport and adventure",
-     "url": "https://www.instagram.com/reel/DhIYwH4Bw5v/",
-     "rel": 3.29,
-     "views": 11646172,
-     "note": "The dizzying height promises a drop, and the long preparation keeps postponing it, so viewers wait to see it happen."
-    },
-    {
-     "kind": "watched",
-     "date": "2026-12-19T17:00:04+00:00",
-     "account": "redbull",
-     "niche": "sport and adventure",
-     "url": "https://www.instagram.com/reel/DhI0JtXBO4b/",
-     "rel": 2.28,
-     "views": 9430752,
-     "note": "combines high-stakes cliff diving with humorous listicle steps, keeping viewers curious about the payoff",
-     "opening_words": "how to recover after slipping"
-    }
-   ],
-   "score": 4.7
-  },
-  {
-   "id": "humble-person-turns-out-impressive",
-   "category": "storytelling",
-   "name": "Humble person turns out impressive",
-   "mechanic": "Someone is established as ordinary or low-status, then shown with striking mastery or achievement.",
-   "why": "Overturned expectations feel inspiring and reward the viewer's interest.",
-   "how_to": "Introduce the hero in a dull or disgraced state, then reveal what they can do or built.",
-   "added": "2026-12-23T14:09:07+00:00",
-   "merged": [
-    "everyday-role-reveals-unexpected-expert-skill",
-    "troubled-past-set-against-present-achievement"
-   ],
-   "stage": "watching",
-   "stage_history": [
-    {
-     "stage": "watching",
-     "date": "2026-12-23T15:14:21+00:00"
+     "date": "2026-12-29T07:45:46+00:00"
     }
    ],
    "confidence": "low",
@@ -1660,138 +2111,39 @@
    "lift_low": null,
    "accounts": 2,
    "niches": [
-    "brands",
-    "cars"
-   ],
-   "local": false,
-   "often_with": {
-    "action-and-cuts-locked-to-music": 1
-   },
-   "first_seen": "2026-12-03T05:08:55+00:00",
-   "last_seen": "2026-12-20T21:03:53+00:00",
-   "ours": 0,
-   "evidence": [
-    {
-     "kind": "watched",
-     "date": "2026-12-03T05:08:55+00:00",
-     "account": "zomato",
-     "niche": "brands",
-     "url": "https://www.instagram.com/reel/DgeV0RkAF8U/",
-     "rel": 11.99,
-     "views": 21965494,
-     "note": "Curiosity about how a person with a disability manages intense delivery and sports keeps viewers engaged.",
-     "opening_words": "How long will you take to reach?"
-    },
-    {
-     "kind": "watched",
-     "date": "2026-12-20T21:03:53+00:00",
-     "account": "hugomilgrau",
-     "niche": "cars",
-     "url": "https://www.instagram.com/reel/DhLzllOo664/",
-     "rel": 4.76,
-     "views": 4597934,
-     "note": "The strong juxtaposition between criminalized street stunts and massive philanthropic achievements creates powerful curiosity and inspiration.",
-     "opening_words": "um cara simples que veio de baixo"
-    }
-   ],
-   "score": 4.7
-  },
-  {
-   "id": "sudden-mishap-just-as-things-settle",
-   "category": "storytelling",
-   "name": "Sudden mishap just as things settle",
-   "mechanic": "Right after the character reaches stability or success, an abrupt comic failure ends the video.",
-   "why": "The relaxed viewer is caught off guard and rewatches.",
-   "how_to": "Character finishes the tower, sighs happily, then it collapses in the last second.",
-   "added": "2026-12-23T12:48:37+00:00",
-   "stage": "watching",
-   "stage_history": [
-    {
-     "stage": "watching",
-     "date": "2026-12-23T12:48:42+00:00"
-    }
-   ],
-   "confidence": "low",
-   "hits": 1.0,
-   "ordinary": 0,
-   "lift": null,
-   "lift_low": null,
-   "accounts": 1,
-   "niches": [
+    "food",
     "magic and tricks"
    ],
    "local": false,
    "often_with": {
-    "opening-pairs-things-that-don-t-belong": 1,
-    "scale-is-made-strangely-wrong": 1,
-    "trivial-act-staged-as-epic-drama": 1,
-    "one-unbroken-take-carries-the-change": 1
+    "cut-to-borrowed-epic-as-comparison": 1
    },
-   "first_seen": "2026-12-10T10:21:38+00:00",
-   "last_seen": "2026-12-10T10:21:38+00:00",
-   "ours": 1,
-   "evidence": [
-    {
-     "kind": "watched",
-     "date": "2026-12-10T10:21:38+00:00",
-     "account": "zachking",
-     "niche": "magic and tricks",
-     "url": "https://www.instagram.com/reel/Dgw7LLTNfj8/",
-     "rel": 50.75,
-     "views": 69384183,
-     "note": "The creative contrast between extreme cave exploration and everyday living room furniture.",
-     "opening_words": "I'll find the remote"
-    }
-   ],
-   "score": 4.5
-  },
-  {
-   "id": "split-screen-previews-several-trials-underway",
-   "category": "attention",
-   "name": "Split screen previews several trials underway",
-   "mechanic": "The opening shows multiple simultaneous attempts in panels, each already mid-action.",
-   "why": "Many payoffs are promised before the first resolves.",
-   "how_to": "Open on four panels of characters mid-attempt, then follow each in turn.",
-   "added": "2026-12-23T12:48:37+00:00",
-   "stage": "watching",
-   "stage_history": [
-    {
-     "stage": "watching",
-     "date": "2026-12-23T12:48:42+00:00"
-    }
-   ],
-   "confidence": "low",
-   "hits": 1.0,
-   "ordinary": 0,
-   "lift": null,
-   "lift_low": null,
-   "accounts": 1,
-   "niches": [
-    "satisfying"
-   ],
-   "local": false,
-   "often_with": {
-    "numbers-made-visible-on-screen": 1,
-    "locked-framing-only-the-variable-changes": 1,
-    "each-repeat-fails-or-reacts-differently": 1
-   },
-   "first_seen": "2026-12-12T16:00:04+00:00",
-   "last_seen": "2026-12-12T16:00:04+00:00",
+   "first_seen": "2026-12-05T16:02:17+00:00",
+   "last_seen": "2026-12-23T17:30:01+00:00",
    "ours": 0,
    "evidence": [
     {
      "kind": "watched",
-     "date": "2026-12-12T16:00:04+00:00",
-     "account": "hydraulicpresschannel",
-     "niche": "satisfying",
-     "url": "https://www.instagram.com/reel/Dg2ryioBu47/",
-     "rel": 14.32,
-     "views": 1947412,
-     "note": "A ranking question stays open while each new contender behaves differently and the rising numbers invite comparison.",
-     "opening_words": "What is the STRONGEST METAL"
+     "date": "2026-12-23T17:30:01+00:00",
+     "account": "cznburak",
+     "niche": "food",
+     "url": "https://www.instagram.com/reel/DhTKmVjogbe/",
+     "rel": 7.88,
+     "views": 9723118,
+     "note": "humorous reenactment of a classic cartoon combined with live-action cosplay keeps viewers entertained"
+    },
+    {
+     "kind": "watched",
+     "date": "2026-12-05T16:02:17+00:00",
+     "account": "zachking",
+     "niche": "magic and tricks",
+     "url": "https://www.instagram.com/reel/DgkqUK1xkF0/",
+     "rel": 4.46,
+     "views": 11205272,
+     "note": "Seeing the split screen showing the final stylized product alongside the messy reality satisfies curiosity about filmmaking."
     }
    ],
-   "score": 4.5
+   "score": 4.7
   },
   {
    "id": "locked-framing-only-the-variable-changes",
@@ -1819,7 +2171,7 @@
    ],
    "local": false,
    "often_with": {
-    "split-screen-previews-several-trials-underway": 1,
+    "start-with-things-already-underway": 1,
     "numbers-made-visible-on-screen": 1,
     "each-repeat-fails-or-reacts-differently": 1,
     "a-hand-mid-action-in-nearly-every-shot": 1
@@ -1868,10 +2220,10 @@
    ],
    "local": false,
    "often_with": {
-    "split-screen-previews-several-trials-underway": 1,
+    "start-with-things-already-underway": 1,
     "numbers-made-visible-on-screen": 1,
     "locked-framing-only-the-variable-changes": 1,
-    "action-and-cuts-locked-to-music": 1
+    "changes-land-exactly-on-the-beat": 1
    },
    "first_seen": "2026-11-17T16:00:16+00:00",
    "last_seen": "2026-12-12T16:00:04+00:00",
@@ -1928,7 +2280,7 @@
    ],
    "local": false,
    "often_with": {
-    "trivial-act-staged-as-epic-drama": 1,
+    "reaction-badly-mismatched-to-the-stakes": 1,
     "numbers-made-visible-on-screen": 1,
     "calm-line-met-by-intense-close-up": 1
    },
@@ -1976,7 +2328,7 @@
    ],
    "local": false,
    "often_with": {
-    "trivial-act-staged-as-epic-drama": 1,
+    "reaction-badly-mismatched-to-the-stakes": 1,
     "character-panels-slide-in-side-by-side": 1,
     "numbers-made-visible-on-screen": 1
    },
@@ -2024,7 +2376,7 @@
    ],
    "local": false,
    "often_with": {
-    "one-unbroken-take-carries-the-change": 1,
+    "unbroken-visual-flow-between-moments": 1,
     "plain-look-snaps-to-spectacular": 1
    },
    "first_seen": "2026-12-14T17:31:47+00:00",
@@ -2040,204 +2392,6 @@
      "rel": 6.73,
      "views": 64231882,
      "note": "A frozen, open-mouthed stare hides its cause, so viewers wait to see it; the crowd reveal answers it."
-    }
-   ],
-   "score": 4.5
-  },
-  {
-   "id": "secret-work-intercut-with-unaware-subject",
-   "category": "storytelling",
-   "name": "Secret work intercut with unaware subject",
-   "mechanic": "Glances reveal a hidden target; cuts alternate between the growing work and that person, delaying discovery.",
-   "why": "Suspense builds about how they will react.",
-   "how_to": "Character sketches while glancing away; alternate progress and the oblivious subject until handover.",
-   "added": "2026-12-23T12:48:37+00:00",
-   "stage": "watching",
-   "stage_history": [
-    {
-     "stage": "watching",
-     "date": "2026-12-23T12:48:42+00:00"
-    }
-   ],
-   "confidence": "low",
-   "hits": 1.0,
-   "ordinary": 0,
-   "lift": null,
-   "lift_low": null,
-   "accounts": 1,
-   "niches": [
-    "art and craft"
-   ],
-   "local": false,
-   "often_with": {
-    "open-on-an-unexplained-or-hidden-thing": 1,
-    "watch-something-slowly-become-something-else": 1,
-    "cycle-restarts-right-after-payoff": 1
-   },
-   "first_seen": "2026-12-08T21:14:36+00:00",
-   "last_seen": "2026-12-08T21:14:36+00:00",
-   "ours": 1,
-   "evidence": [
-    {
-     "kind": "watched",
-     "date": "2026-12-08T21:14:36+00:00",
-     "account": "devonrodriguezart",
-     "niche": "art and craft",
-     "url": "https://www.instagram.com/reel/Dgs8Ui_TwoF/",
-     "rel": 6.18,
-     "views": 2080964,
-     "note": "A likeness takes shape on an odd surface while its unaware model sits nearby, promising a reaction.",
-     "opening_words": "Keep Smiling"
-    }
-   ],
-   "score": 4.5
-  },
-  {
-   "id": "cycle-restarts-right-after-payoff",
-   "category": "format",
-   "name": "Cycle restarts right after payoff",
-   "mechanic": "Once one story completes, a new person and new surface immediately begin the same pattern.",
-   "why": "Curiosity renews just when the viewer might leave.",
-   "how_to": "After the first gift lands, the character spots a new target and starts again.",
-   "added": "2026-12-23T12:48:37+00:00",
-   "stage": "watching",
-   "stage_history": [
-    {
-     "stage": "watching",
-     "date": "2026-12-23T12:48:42+00:00"
-    }
-   ],
-   "confidence": "low",
-   "hits": 1.0,
-   "ordinary": 0,
-   "lift": null,
-   "lift_low": null,
-   "accounts": 1,
-   "niches": [
-    "art and craft"
-   ],
-   "local": false,
-   "often_with": {
-    "open-on-an-unexplained-or-hidden-thing": 1,
-    "secret-work-intercut-with-unaware-subject": 1,
-    "watch-something-slowly-become-something-else": 1
-   },
-   "first_seen": "2026-12-08T21:14:36+00:00",
-   "last_seen": "2026-12-08T21:14:36+00:00",
-   "ours": 0,
-   "evidence": [
-    {
-     "kind": "watched",
-     "date": "2026-12-08T21:14:36+00:00",
-     "account": "devonrodriguezart",
-     "niche": "art and craft",
-     "url": "https://www.instagram.com/reel/Dgs8Ui_TwoF/",
-     "rel": 6.18,
-     "views": 2080964,
-     "note": "A likeness takes shape on an odd surface while its unaware model sits nearby, promising a reaction.",
-     "opening_words": "Keep Smiling"
-    }
-   ],
-   "score": 4.5
-  },
-  {
-   "id": "help-refused-just-before-the-attempt",
-   "category": "storytelling",
-   "name": "Help refused just before the attempt",
-   "mechanic": "The underdog rejects an offered aid at the last moment, raising the difficulty right before trying.",
-   "why": "Doubt and suspense spike just before the payoff.",
-   "how_to": "At second twelve, the hero pushes away the offered ladder, then jumps.",
-   "added": "2026-12-23T12:57:35+00:00",
-   "stage": "watching",
-   "stage_history": [
-    {
-     "stage": "watching",
-     "date": "2026-12-23T12:57:35+00:00"
-    }
-   ],
-   "confidence": "low",
-   "hits": 1.0,
-   "ordinary": 0,
-   "lift": null,
-   "lift_low": null,
-   "accounts": 1,
-   "niches": [
-    "fitness and health"
-   ],
-   "local": false,
-   "often_with": {
-    "open-with-a-bold-claim": 1,
-    "failures-first-show-how-hard-it-is": 1,
-    "on-screen-text-builds-beat-by-beat": 1,
-    "one-bright-colour-marks-the-key-figure": 1,
-    "doubter-or-rival-is-visibly-won-over": 1,
-    "information-performed-by-characters": 1
-   },
-   "first_seen": "2026-12-22T19:14:43+00:00",
-   "last_seen": "2026-12-22T19:14:43+00:00",
-   "ours": 0,
-   "evidence": [
-    {
-     "kind": "watched",
-     "date": "2026-12-22T19:14:43+00:00",
-     "account": "gymshark",
-     "niche": "fitness and health",
-     "url": "https://www.instagram.com/reel/DhQxyCNBtjj/",
-     "rel": 43.23,
-     "views": 1215476,
-     "note": "The opening line promises an underestimated person will surprise, so viewers stay to see how far the reversal goes.",
-     "opening_words": "Why never to judge a book by its cover / \"Do u mind if I jump in\""
-    }
-   ],
-   "score": 4.5
-  },
-  {
-   "id": "one-bright-colour-marks-the-key-figure",
-   "category": "visual",
-   "name": "One bright colour marks the key figure",
-   "mechanic": "The important subject wears a saturated colour while the setting and rivals stay dark.",
-   "why": "The eye finds it instantly and tracks the contrast.",
-   "how_to": "Make the underdog the only bright red shape in a charcoal world.",
-   "added": "2026-12-23T12:57:35+00:00",
-   "stage": "watching",
-   "stage_history": [
-    {
-     "stage": "watching",
-     "date": "2026-12-23T12:57:35+00:00"
-    }
-   ],
-   "confidence": "low",
-   "hits": 1.0,
-   "ordinary": 0,
-   "lift": null,
-   "lift_low": null,
-   "accounts": 1,
-   "niches": [
-    "fitness and health"
-   ],
-   "local": false,
-   "often_with": {
-    "open-with-a-bold-claim": 1,
-    "failures-first-show-how-hard-it-is": 1,
-    "help-refused-just-before-the-attempt": 1,
-    "on-screen-text-builds-beat-by-beat": 1,
-    "doubter-or-rival-is-visibly-won-over": 1,
-    "information-performed-by-characters": 1
-   },
-   "first_seen": "2026-12-22T19:14:43+00:00",
-   "last_seen": "2026-12-22T19:14:43+00:00",
-   "ours": 0,
-   "evidence": [
-    {
-     "kind": "watched",
-     "date": "2026-12-22T19:14:43+00:00",
-     "account": "gymshark",
-     "niche": "fitness and health",
-     "url": "https://www.instagram.com/reel/DhQxyCNBtjj/",
-     "rel": 43.23,
-     "views": 1215476,
-     "note": "The opening line promises an underestimated person will surprise, so viewers stay to see how far the reversal goes.",
-     "opening_words": "Why never to judge a book by its cover / \"Do u mind if I jump in\""
     }
    ],
    "score": 4.5
@@ -2268,7 +2422,7 @@
    ],
    "local": false,
    "often_with": {
-    "drop-into-an-exchange-already-happening": 2,
+    "start-with-things-already-underway": 2,
     "promotion-hidden-inside-entertainment": 1
    },
    "first_seen": "2026-12-15T17:02:57+00:00",
@@ -2314,11 +2468,11 @@
    ],
    "local": false,
    "often_with": {
-    "coming-action-laid-out-from-start": 1,
+    "show-what-is-at-stake-upfront": 1,
     "each-step-escalates-the-last": 1,
-    "one-unbroken-take-carries-the-change": 1,
+    "unbroken-visual-flow-between-moments": 1,
     "scale-is-made-strangely-wrong": 1,
-    "total-calm-in-the-middle-of-chaos": 1
+    "reaction-badly-mismatched-to-the-stakes": 1
    },
    "first_seen": "2026-12-08T15:56:30+00:00",
    "last_seen": "2026-12-08T15:56:30+00:00",
@@ -2333,167 +2487,6 @@
      "rel": 10.16,
      "views": 13886770,
      "note": "A small chain reaction keeps growing in scale, so viewers stay to see how big and destructive it gets."
-    }
-   ],
-   "score": 4.5
-  },
-  {
-   "id": "ground-drops-away-seconds-in",
-   "category": "attention",
-   "name": "Ground drops away seconds in",
-   "mechanic": "Within about two seconds, an ordinary-seeming view opens onto huge height or scale below.",
-   "why": "A stomach-drop surprise arrives before viewers think of scrolling.",
-   "how_to": "A character walks a plank, then the view tips to show a city far below.",
-   "added": "2026-12-23T12:57:35+00:00",
-   "stage": "watching",
-   "stage_history": [
-    {
-     "stage": "watching",
-     "date": "2026-12-23T12:57:35+00:00"
-    }
-   ],
-   "confidence": "low",
-   "hits": 2.0,
-   "ordinary": 0,
-   "lift": null,
-   "lift_low": null,
-   "accounts": 1,
-   "niches": [
-    "sport and adventure"
-   ],
-   "local": false,
-   "often_with": {
-    "big-motion-in-the-very-first-frame": 1,
-    "target-visibly-waits-ahead": 1,
-    "one-unbroken-take-carries-the-change": 1,
-    "horizon-tumbles-while-limbs-stay-framed": 1,
-    "shadow-shows-the-unseen-performer": 1,
-    "long-calm-exhale-after-the-peak": 1
-   },
-   "first_seen": "2026-12-20T15:15:05+00:00",
-   "last_seen": "2026-12-23T15:30:04+00:00",
-   "ours": 0,
-   "evidence": [
-    {
-     "kind": "watched",
-     "date": "2026-12-23T15:30:04+00:00",
-     "account": "gopro",
-     "niche": "sport and adventure",
-     "url": "https://www.instagram.com/reel/DhS9Ekvh3z0/",
-     "rel": 41.22,
-     "views": 27875880,
-     "note": "Extreme danger combined with a sudden twist that reveals it was a planned BASE jump all along keeps the viewer hooked.",
-     "opening_words": "PSA: Never follow random ski tracks"
-    },
-    {
-     "kind": "watched",
-     "date": "2026-12-20T15:15:05+00:00",
-     "account": "gopro",
-     "niche": "sport and adventure",
-     "url": "https://www.instagram.com/reel/DhLM_0iBGIf/",
-     "rel": 5.76,
-     "views": 4453790,
-     "note": "The viewer sits in the performer's seat, and a second, bigger challenge looms right after the first is survived."
-    }
-   ],
-   "score": 4.5
-  },
-  {
-   "id": "horizon-tumbles-while-limbs-stay-framed",
-   "category": "visual",
-   "name": "Horizon tumbles while limbs stay framed",
-   "mechanic": "At the peak, the first-person horizon rolls sideways or upside down while the performer's limbs stay visible.",
-   "why": "Disorientation makes the height felt in the body.",
-   "how_to": "At the top of the leap, rotate the whole world around the character's feet.",
-   "added": "2026-12-23T12:57:35+00:00",
-   "stage": "watching",
-   "stage_history": [
-    {
-     "stage": "watching",
-     "date": "2026-12-23T12:57:35+00:00"
-    }
-   ],
-   "confidence": "low",
-   "hits": 1.0,
-   "ordinary": 0,
-   "lift": null,
-   "lift_low": null,
-   "accounts": 1,
-   "niches": [
-    "sport and adventure"
-   ],
-   "local": false,
-   "often_with": {
-    "big-motion-in-the-very-first-frame": 1,
-    "ground-drops-away-seconds-in": 1,
-    "target-visibly-waits-ahead": 1,
-    "one-unbroken-take-carries-the-change": 1,
-    "shadow-shows-the-unseen-performer": 1,
-    "long-calm-exhale-after-the-peak": 1
-   },
-   "first_seen": "2026-12-20T15:15:05+00:00",
-   "last_seen": "2026-12-20T15:15:05+00:00",
-   "ours": 0,
-   "evidence": [
-    {
-     "kind": "watched",
-     "date": "2026-12-20T15:15:05+00:00",
-     "account": "gopro",
-     "niche": "sport and adventure",
-     "url": "https://www.instagram.com/reel/DhLM_0iBGIf/",
-     "rel": 5.76,
-     "views": 4453790,
-     "note": "The viewer sits in the performer's seat, and a second, bigger challenge looms right after the first is survived."
-    }
-   ],
-   "score": 4.5
-  },
-  {
-   "id": "shadow-shows-the-unseen-performer",
-   "category": "visual",
-   "name": "Shadow shows the unseen performer",
-   "mechanic": "Low light casts the viewpoint character's long shadow onto the obstacle being approached.",
-   "why": "Reveals the hidden self meeting the challenge in one striking image.",
-   "how_to": "In first-person, let the hero's shadow stretch up the wall before the jump.",
-   "added": "2026-12-23T12:57:35+00:00",
-   "stage": "watching",
-   "stage_history": [
-    {
-     "stage": "watching",
-     "date": "2026-12-23T12:57:35+00:00"
-    }
-   ],
-   "confidence": "low",
-   "hits": 1.0,
-   "ordinary": 0,
-   "lift": null,
-   "lift_low": null,
-   "accounts": 1,
-   "niches": [
-    "sport and adventure"
-   ],
-   "local": false,
-   "often_with": {
-    "big-motion-in-the-very-first-frame": 1,
-    "ground-drops-away-seconds-in": 1,
-    "target-visibly-waits-ahead": 1,
-    "one-unbroken-take-carries-the-change": 1,
-    "horizon-tumbles-while-limbs-stay-framed": 1,
-    "long-calm-exhale-after-the-peak": 1
-   },
-   "first_seen": "2026-12-20T15:15:05+00:00",
-   "last_seen": "2026-12-20T15:15:05+00:00",
-   "ours": 0,
-   "evidence": [
-    {
-     "kind": "watched",
-     "date": "2026-12-20T15:15:05+00:00",
-     "account": "gopro",
-     "niche": "sport and adventure",
-     "url": "https://www.instagram.com/reel/DhLM_0iBGIf/",
-     "rel": 5.76,
-     "views": 4453790,
-     "note": "The viewer sits in the performer's seat, and a second, bigger challenge looms right after the first is survived."
     }
    ],
    "score": 4.5
@@ -2524,12 +2517,11 @@
    ],
    "local": false,
    "often_with": {
-    "big-motion-in-the-very-first-frame": 1,
-    "ground-drops-away-seconds-in": 1,
-    "target-visibly-waits-ahead": 1,
-    "one-unbroken-take-carries-the-change": 1,
-    "horizon-tumbles-while-limbs-stay-framed": 1,
-    "shadow-shows-the-unseen-performer": 1
+    "start-with-things-already-underway": 1,
+    "early-reveal-overturns-the-first-view": 1,
+    "visible-progress-toward-a-point-ahead": 1,
+    "unbroken-visual-flow-between-moments": 1,
+    "first-person-view-shows-your-own-body": 1
    },
    "first_seen": "2026-12-20T15:15:05+00:00",
    "last_seen": "2026-12-20T15:15:05+00:00",
@@ -2574,8 +2566,8 @@
    ],
    "local": false,
    "often_with": {
-    "open-on-an-unexplained-or-hidden-thing": 1,
-    "main-payoff-held-back-until-late": 1,
+    "open-on-something-that-needs-explaining": 1,
+    "payoff-delayed-while-it-is-prepared": 1,
     "plain-look-snaps-to-spectacular": 1
    },
    "first_seen": "2026-12-07T19:28:04+00:00",
@@ -2773,7 +2765,7 @@
    ],
    "local": false,
    "often_with": {
-    "blocked-first-frame-suddenly-clears": 1,
+    "early-reveal-overturns-the-first-view": 1,
     "lead-viewer-to-judge-then-turn-it": 1,
     "same-flaw-repeats-up-every-rank": 1
    },
@@ -2821,7 +2813,7 @@
    ],
    "local": false,
    "often_with": {
-    "blocked-first-frame-suddenly-clears": 1,
+    "early-reveal-overturns-the-first-view": 1,
     "one-inner-line-passes-between-people": 1,
     "same-flaw-repeats-up-every-rank": 1
    },
@@ -2869,7 +2861,7 @@
    ],
    "local": false,
    "often_with": {
-    "blocked-first-frame-suddenly-clears": 1,
+    "early-reveal-overturns-the-first-view": 1,
     "one-inner-line-passes-between-people": 1,
     "lead-viewer-to-judge-then-turn-it": 1
    },
@@ -2887,53 +2879,6 @@
      "views": 3207176,
      "note": "It mirrors an uncomfortable personal truth—comparing oneself favorably to others—capturing attention through relatable human flaws.",
      "opening_words": "Bunun için kendinizi temiz çıkarmayın."
-    }
-   ],
-   "score": 4.5
-  },
-  {
-   "id": "huge-spectacle-shrinks-to-small-item",
-   "category": "storytelling",
-   "name": "Huge spectacle shrinks to small item",
-   "mechanic": "A large-scale event resolves into the ordinary, hand-sized thing it was standing for.",
-   "why": "The abrupt change of scale works as a punchline and fixes the item in memory.",
-   "how_to": "Build a giant crash or descent, then cut to a character calmly picking up its tiny everyday version.",
-   "added": "2026-12-23T14:09:07+00:00",
-   "stage": "watching",
-   "stage_history": [
-    {
-     "stage": "watching",
-     "date": "2026-12-23T14:09:34+00:00"
-    }
-   ],
-   "confidence": "low",
-   "hits": 1.0,
-   "ordinary": 0,
-   "lift": null,
-   "lift_low": null,
-   "accounts": 1,
-   "niches": [
-    "big spectacle"
-   ],
-   "local": false,
-   "often_with": {
-    "big-motion-in-the-very-first-frame": 1,
-    "scale-is-made-strangely-wrong": 1
-   },
-   "first_seen": "2026-12-22T00:02:16+00:00",
-   "last_seen": "2026-12-22T00:02:16+00:00",
-   "ours": 0,
-   "evidence": [
-    {
-     "kind": "watched",
-     "date": "2026-12-22T00:02:16+00:00",
-     "account": "mrbeast",
-     "niche": "big spectacle",
-     "url": "https://www.instagram.com/reel/DhOtn_0u2Gh/",
-     "rel": 3.31,
-     "views": 31609726,
-     "note": "The absurdity and scale of the giant prop falling creates instant curiosity and visual surprise.",
-     "opening_words": "Go"
     }
    ],
    "score": 4.5
@@ -3008,7 +2953,7 @@
    ],
    "local": false,
    "often_with": {
-    "action-and-cuts-locked-to-music": 1
+    "changes-land-exactly-on-the-beat": 1
    },
    "first_seen": "2026-12-07T12:16:54+00:00",
    "last_seen": "2026-12-07T12:16:54+00:00",
@@ -3024,52 +2969,6 @@
      "views": 3956671,
      "note": "The contrast between serious dramatic soap opera acting and a bouncy electronic beat creates instant curiosity and humour.",
      "opening_words": "Gen-Z Garba!"
-    }
-   ],
-   "score": 4.5
-  },
-  {
-   "id": "roles-swap-between-doer-and-done-to",
-   "category": "storytelling",
-   "name": "Roles swap between doer and done-to",
-   "mechanic": "After showing a normal relationship, the story flips it so the object or target now treats the person the same way.",
-   "why": "Reversing a taken-for-granted order surprises and makes viewers see it afresh.",
-   "how_to": "Show a character handling something for most of the story, then cut to that thing handling the character identically.",
-   "added": "2026-12-23T15:13:10+00:00",
-   "stage": "watching",
-   "stage_history": [
-    {
-     "stage": "watching",
-     "date": "2026-12-23T15:14:21+00:00"
-    }
-   ],
-   "confidence": "low",
-   "hits": 1.0,
-   "ordinary": 0,
-   "lift": null,
-   "lift_low": null,
-   "accounts": 1,
-   "niches": [
-    "comedy"
-   ],
-   "local": false,
-   "often_with": {
-    "opening-pairs-things-that-don-t-belong": 1
-   },
-   "first_seen": "2026-11-26T19:30:22+00:00",
-   "last_seen": "2026-11-26T19:30:22+00:00",
-   "ours": 0,
-   "evidence": [
-    {
-     "kind": "watched",
-     "date": "2026-11-26T19:30:22+00:00",
-     "account": "adamw",
-     "niche": "comedy",
-     "url": "https://www.instagram.com/reel/DgN2VD-SMDU/",
-     "rel": 8.6,
-     "views": 55929809,
-     "note": "bizarre twist on roles between humans and turkeys creates instant curiosity and humor",
-     "opening_words": "when i see you again"
     }
    ],
    "score": 4.5
@@ -3100,7 +2999,7 @@
    ],
    "local": false,
    "often_with": {
-    "total-calm-in-the-middle-of-chaos": 1
+    "reaction-badly-mismatched-to-the-stakes": 1
    },
    "first_seen": "2026-11-21T14:45:20+00:00",
    "last_seen": "2026-11-21T14:45:20+00:00",
@@ -3146,7 +3045,7 @@
    "local": false,
    "often_with": {
     "open-with-a-bold-claim": 1,
-    "information-performed-by-characters": 1,
+    "information-acted-out-as-live-drama": 1,
     "put-the-viewer-inside-a-what-if": 1
    },
    "first_seen": "2026-11-16T17:02:56+00:00",
@@ -3195,7 +3094,7 @@
    "often_with": {
     "open-with-a-bold-claim": 1,
     "famous-person-s-case-carries-a-common-problem": 1,
-    "information-performed-by-characters": 1
+    "information-acted-out-as-live-drama": 1
    },
    "first_seen": "2026-11-16T17:02:56+00:00",
    "last_seen": "2026-11-16T17:02:56+00:00",
@@ -3211,70 +3110,6 @@
      "views": 1228936,
      "note": "starts with a shocking claim about a famous celebrity, then pivots into a universally applicable financial warning.",
      "opening_words": "Amitabh Bachchan could lose his ₹100 crore Mumbai bungalow Jalsa"
-    }
-   ],
-   "score": 4.5
-  },
-  {
-   "id": "total-calm-in-the-middle-of-chaos",
-   "category": "psychology",
-   "name": "Total calm in the middle of chaos",
-   "mechanic": "A character carries on a small calm activity, indifferent to disaster or frenzy around them or caused by them.",
-   "why": "The mismatch is funny and viewers wait for the calm to break.",
-   "how_to": "After the mayhem, hold on one character calmly sipping, tapping or resuming the habit that caused it.",
-   "added": "2026-12-23T12:57:35+00:00",
-   "merged": [
-    "culprit-calmly-resumes-the-trivial-habit",
-    "unbothered-onlooker-beside-total-chaos"
-   ],
-   "stage": "watching",
-   "stage_history": [
-    {
-     "stage": "watching",
-     "date": "2026-12-23T15:14:21+00:00"
-    }
-   ],
-   "confidence": "low",
-   "hits": 2.0,
-   "ordinary": 1.0,
-   "lift": null,
-   "lift_low": null,
-   "accounts": 1,
-   "niches": [
-    "magic and tricks"
-   ],
-   "local": false,
-   "often_with": {
-    "coming-action-laid-out-from-start": 2,
-    "each-step-escalates-the-last": 2,
-    "one-unbroken-take-carries-the-change": 1,
-    "scale-is-made-strangely-wrong": 1,
-    "careless-act-where-safety-matters-most": 1,
-    "screen-fiction-breaks-into-real-life": 1
-   },
-   "first_seen": "2026-11-21T14:45:20+00:00",
-   "last_seen": "2026-12-08T15:56:30+00:00",
-   "ours": 0,
-   "evidence": [
-    {
-     "kind": "watched",
-     "date": "2026-12-08T15:56:30+00:00",
-     "account": "zachking",
-     "niche": "magic and tricks",
-     "url": "https://www.instagram.com/reel/DgsXyxexfwo/",
-     "rel": 10.16,
-     "views": 13886770,
-     "note": "A small chain reaction keeps growing in scale, so viewers stay to see how big and destructive it gets."
-    },
-    {
-     "kind": "watched",
-     "date": "2026-11-21T14:45:20+00:00",
-     "account": "zachking",
-     "niche": "magic and tricks",
-     "url": "https://www.instagram.com/reel/DgAeVJVB1rC/",
-     "rel": 5.6,
-     "views": 7663140,
-     "note": "The sudden transition from a casual video game to a destructive real-world car crash creates immediate surprise and humor."
     }
    ],
    "score": 4.5
@@ -3309,7 +3144,7 @@
    ],
    "local": false,
    "often_with": {
-    "drop-into-an-exchange-already-happening": 2,
+    "start-with-things-already-underway": 2,
     "high-status-person-fumbles-a-humble-task": 1,
     "each-step-escalates-the-last": 1
    },
@@ -3326,253 +3161,6 @@
      "rel": 11.95,
      "views": 8741829,
      "note": "Famous faces fumbling through a hands-on task together; loose chaos and reactions, though there is little visible build-up."
-    }
-   ],
-   "score": 4.5
-  },
-  {
-   "id": "first-impression-proves-completely-wrong",
-   "category": "attention",
-   "name": "First impression proves completely wrong",
-   "mechanic": "The opening makes the subject look like one thing, then a cut, bite or pull-back exposes another.",
-   "why": "Being fooled startles viewers and makes them look again.",
-   "how_to": "Frame something so it reads as a creature or place, then zoom out or slice it open.",
-   "added": "2026-12-23T12:48:37+00:00",
-   "merged": [
-    "lifelike-object-fools-then-gets-bitten",
-    "misleading-tight-crop-then-zoom-out"
-   ],
-   "reported": [
-    {
-     "kind": "reported",
-     "date": "2026-12-23T12:47:53+00:00",
-     "claim": "Later's December list: a cropped image with a self-deprecating caption, then a zoom-out reveals the flattering whole.",
-     "source": "Top Instagram Reels Trends to Try in 2026 (Updated Weekly)",
-     "url": "https://later.com/blog/instagram-reels-trends/"
-    }
-   ],
-   "stage": "watching",
-   "stage_history": [
-    {
-     "stage": "watching",
-     "date": "2026-12-23T15:14:21+00:00"
-    }
-   ],
-   "confidence": "low",
-   "hits": 1.0,
-   "ordinary": 0,
-   "lift": null,
-   "lift_low": null,
-   "accounts": 1,
-   "niches": [
-    "food"
-   ],
-   "local": false,
-   "often_with": {
-    "chapter-icon-row-shows-progress": 1,
-    "show-the-stages-from-raw-to-finished": 1,
-    "watch-something-slowly-become-something-else": 1,
-    "scale-is-made-strangely-wrong": 1
-   },
-   "first_seen": "2026-11-22T14:00:05+00:00",
-   "last_seen": "2026-11-22T14:00:05+00:00",
-   "ours": 0,
-   "evidence": [
-    {
-     "kind": "watched",
-     "date": "2026-11-22T14:00:05+00:00",
-     "account": "nick.digiovanni",
-     "niche": "food",
-     "url": "https://www.instagram.com/reel/DgC-EFchtBM/",
-     "rel": 12.26,
-     "views": 5278195,
-     "note": "Quick transformations each pay off within seconds, and the flag row shows more places are still coming."
-    },
-    {
-     "kind": "reported",
-     "date": "2026-12-23T12:47:53+00:00",
-     "claim": "Later's December list: a cropped image with a self-deprecating caption, then a zoom-out reveals the flattering whole.",
-     "source": "Top Instagram Reels Trends to Try in 2026 (Updated Weekly)",
-     "url": "https://later.com/blog/instagram-reels-trends/"
-    }
-   ],
-   "score": 4.5
-  },
-  {
-   "id": "blocked-first-frame-suddenly-clears",
-   "category": "attention",
-   "name": "Blocked first frame suddenly clears",
-   "mechanic": "The video opens blacked out or covered, then an action or switch reveals the scene.",
-   "why": "Eyes wait for the hidden view, then are rewarded by the reveal.",
-   "how_to": "Begin on fog, paint or darkness that a wipe or light switch clears to show the setting.",
-   "added": "2026-12-23T14:09:07+00:00",
-   "merged": [
-    "darkness-snaps-to-a-bright-space",
-    "obscured-first-view-gets-cleared"
-   ],
-   "stage": "watching",
-   "stage_history": [
-    {
-     "stage": "watching",
-     "date": "2026-12-23T15:14:21+00:00"
-    }
-   ],
-   "confidence": "low",
-   "hits": 1.0,
-   "ordinary": 1.0,
-   "lift": null,
-   "lift_low": null,
-   "accounts": 1,
-   "niches": [
-    "design"
-   ],
-   "local": false,
-   "often_with": {
-    "one-inner-line-passes-between-people": 1,
-    "lead-viewer-to-judge-then-turn-it": 1,
-    "same-flaw-repeats-up-every-rank": 1,
-    "each-shot-flows-visibly-into-the-next": 1,
-    "two-ways-of-living-side-by-side": 1
-   },
-   "first_seen": "2026-11-23T08:59:13+00:00",
-   "last_seen": "2026-12-17T18:01:45+00:00",
-   "ours": 0,
-   "evidence": [
-    {
-     "kind": "watched",
-     "date": "2026-11-23T08:59:13+00:00",
-     "account": "efatiheksi",
-     "niche": "design",
-     "url": "https://www.instagram.com/reel/DgFARIUodqx/",
-     "rel": 5.73,
-     "views": 3207176,
-     "note": "It mirrors an uncomfortable personal truth—comparing oneself favorably to others—capturing attention through relatable human flaws.",
-     "opening_words": "Bunun için kendinizi temiz çıkarmayın."
-    }
-   ],
-   "score": 4.5
-  },
-  {
-   "id": "target-visibly-waits-ahead",
-   "category": "storytelling",
-   "name": "Target visibly waits ahead",
-   "mechanic": "A marker or upcoming obstacle in the scene shows what must be reached or beaten next.",
-   "why": "A visible target lets viewers judge the odds and root for success.",
-   "how_to": "Draw a finish line, height mark or larger hurdle in the background before each attempt.",
-   "added": "2026-12-23T12:57:35+00:00",
-   "merged": [
-    "in-frame-marker-shows-the-goal",
-    "next-harder-hurdle-looms-in-advance"
-   ],
-   "stage": "watching",
-   "stage_history": [
-    {
-     "stage": "watching",
-     "date": "2026-12-23T15:14:21+00:00"
-    }
-   ],
-   "confidence": "low",
-   "hits": 1.0,
-   "ordinary": 0,
-   "lift": null,
-   "lift_low": null,
-   "accounts": 1,
-   "niches": [
-    "sport and adventure"
-   ],
-   "local": false,
-   "often_with": {
-    "big-motion-in-the-very-first-frame": 1,
-    "ground-drops-away-seconds-in": 1,
-    "one-unbroken-take-carries-the-change": 1,
-    "horizon-tumbles-while-limbs-stay-framed": 1,
-    "shadow-shows-the-unseen-performer": 1,
-    "long-calm-exhale-after-the-peak": 1
-   },
-   "first_seen": "2026-12-20T15:15:05+00:00",
-   "last_seen": "2026-12-20T15:15:05+00:00",
-   "ours": 0,
-   "evidence": [
-    {
-     "kind": "watched",
-     "date": "2026-12-20T15:15:05+00:00",
-     "account": "gopro",
-     "niche": "sport and adventure",
-     "url": "https://www.instagram.com/reel/DhLM_0iBGIf/",
-     "rel": 5.76,
-     "views": 4453790,
-     "note": "The viewer sits in the performer's seat, and a second, bigger challenge looms right after the first is survived."
-    }
-   ],
-   "score": 4.5
-  },
-  {
-   "id": "failures-first-show-how-hard-it-is",
-   "category": "storytelling",
-   "name": "Failures first show how hard it is",
-   "mechanic": "Someone fails or struggles at the task, once or repeatedly, before the successful outcome is shown.",
-   "why": "Failure sets the difficulty, making later success more satisfying.",
-   "how_to": "Show a confident character botching it, or a quick run of flops, then the success.",
-   "added": "2026-12-23T12:48:42+00:00",
-   "merged": [
-    "doubter-struggles-first-and-sets-bar",
-    "messy-failures-montage-before-the-outcome"
-   ],
-   "reported": [
-    {
-     "kind": "reported",
-     "date": "2026-12-23T12:47:53+00:00",
-     "claim": "Later's 18 December entry: a montage of the messy middle of working toward a goal.",
-     "source": "Top Instagram Reels Trends to Try in 2026 (Updated Weekly)",
-     "url": "https://later.com/blog/instagram-reels-trends/"
-    }
-   ],
-   "stage": "watching",
-   "stage_history": [
-    {
-     "stage": "watching",
-     "date": "2026-12-23T15:14:21+00:00"
-    }
-   ],
-   "confidence": "low",
-   "hits": 1.0,
-   "ordinary": 0,
-   "lift": null,
-   "lift_low": null,
-   "accounts": 1,
-   "niches": [
-    "fitness and health"
-   ],
-   "local": false,
-   "often_with": {
-    "open-with-a-bold-claim": 1,
-    "help-refused-just-before-the-attempt": 1,
-    "on-screen-text-builds-beat-by-beat": 1,
-    "one-bright-colour-marks-the-key-figure": 1,
-    "doubter-or-rival-is-visibly-won-over": 1,
-    "information-performed-by-characters": 1
-   },
-   "first_seen": "2026-12-22T19:14:43+00:00",
-   "last_seen": "2026-12-22T19:14:43+00:00",
-   "ours": 0,
-   "evidence": [
-    {
-     "kind": "watched",
-     "date": "2026-12-22T19:14:43+00:00",
-     "account": "gymshark",
-     "niche": "fitness and health",
-     "url": "https://www.instagram.com/reel/DhQxyCNBtjj/",
-     "rel": 43.23,
-     "views": 1215476,
-     "note": "The opening line promises an underestimated person will surprise, so viewers stay to see how far the reversal goes.",
-     "opening_words": "Why never to judge a book by its cover / \"Do u mind if I jump in\""
-    },
-    {
-     "kind": "reported",
-     "date": "2026-12-23T12:47:53+00:00",
-     "claim": "Later's 18 December entry: a montage of the messy middle of working toward a goal.",
-     "source": "Top Instagram Reels Trends to Try in 2026 (Updated Weekly)",
-     "url": "https://later.com/blog/instagram-reels-trends/"
     }
    ],
    "score": 4.5
@@ -3603,7 +3191,7 @@
    ],
    "local": false,
    "often_with": {
-    "drop-into-an-exchange-already-happening": 1,
+    "start-with-things-already-underway": 1,
     "opening-line-speaks-straight-to-you": 1
    },
    "first_seen": "2026-11-17T17:54:27+00:00",
@@ -3620,312 +3208,6 @@
      "views": 1349852,
      "note": "The strong emotional hook and relatable premise create immediate curiosity about the source.",
      "opening_words": "The sounds I would get annoyed by"
-    }
-   ],
-   "score": 4.5
-  },
-  {
-   "id": "side-by-side-split-screen-reveals-the-illusion",
-   "category": "format",
-   "name": "Side-by-side split screen reveals the illusion",
-   "mechanic": "The finished scene plays side-by-side with raw backstage footage showing how the visual trick was produced.",
-   "why": "Demystifies cinematic spectacle and satisfies curiosity about how challenging feats are pulled off.",
-   "how_to": "Animate a heroic action scene in the top half while the bottom half shows stagehands frantically moving props.",
-   "added": "2026-12-26T11:18:27+00:00",
-   "stage": "watching",
-   "stage_history": [
-    {
-     "stage": "watching",
-     "date": "2026-12-26T11:23:10+00:00"
-    }
-   ],
-   "confidence": "low",
-   "hits": 1.0,
-   "ordinary": 0,
-   "lift": null,
-   "lift_low": null,
-   "accounts": 1,
-   "niches": [
-    "magic and tricks"
-   ],
-   "local": false,
-   "often_with": {},
-   "first_seen": "2026-12-05T16:02:17+00:00",
-   "last_seen": "2026-12-05T16:02:17+00:00",
-   "ours": 0,
-   "evidence": [
-    {
-     "kind": "watched",
-     "date": "2026-12-05T16:02:17+00:00",
-     "account": "zachking",
-     "niche": "magic and tricks",
-     "url": "https://www.instagram.com/reel/DgkqUK1xkF0/",
-     "rel": 4.46,
-     "views": 11205272,
-     "note": "Seeing the split screen showing the final stylized product alongside the messy reality satisfies curiosity about filmmaking."
-    }
-   ],
-   "score": 4.5
-  },
-  {
-   "id": "petty-revenge-delivers-the-final-punchline",
-   "category": "psychology",
-   "name": "petty revenge delivers the final punchline",
-   "mechanic": "After losing or being slighted, the character enacts a ridiculously minor, childish act of payback as the closing beat.",
-   "why": "The contrast between intense frustration and trivial vengeance gives viewers comic relief and relatable vindication.",
-   "how_to": "An animated baker rejected by a haughty judge subtly swaps the judge's sugar for salt right as the credits roll.",
-   "added": "2026-12-26T11:23:10+00:00",
-   "stage": "watching",
-   "stage_history": [
-    {
-     "stage": "watching",
-     "date": "2026-12-26T11:23:10+00:00"
-    }
-   ],
-   "confidence": "low",
-   "hits": 1.0,
-   "ordinary": 1.0,
-   "lift": null,
-   "lift_low": null,
-   "accounts": 1,
-   "niches": [
-    "design"
-   ],
-   "local": false,
-   "often_with": {
-    "drop-into-an-exchange-already-happening": 1,
-    "opening-line-speaks-straight-to-you": 1
-   },
-   "first_seen": "2026-11-23T03:09:20+00:00",
-   "last_seen": "2026-12-03T06:29:39+00:00",
-   "ours": 0,
-   "evidence": [
-    {
-     "kind": "watched",
-     "date": "2026-12-03T06:29:39+00:00",
-     "account": "efatiheksi",
-     "niche": "design",
-     "url": "https://www.instagram.com/reel/DgefJN8OeNs/",
-     "rel": 3.76,
-     "views": 2128058,
-     "note": "It combines luxury visuals with moral suspense, building tension through escalating mockery and sudden divine judgment.",
-     "opening_words": "Ooo Halil!"
-    }
-   ],
-   "score": 4.5
-  },
-  {
-   "id": "each-step-escalates-the-last",
-   "category": "storytelling",
-   "name": "Each step escalates the last",
-   "mechanic": "Successive events, proofs or attempts grow bigger, more precise or more desperate than the one before.",
-   "why": "Rising intensity makes viewers need to see how far it goes.",
-   "how_to": "Chain four or five beats, each clearly larger or more urgent, ending on the extreme one.",
-   "added": "2026-12-23T12:57:35+00:00",
-   "merged": [
-    "chasing-a-runaway-consequence-always-late",
-    "each-consequence-bigger-than-the-last",
-    "each-proof-more-precise-and-personal",
-    "search-widens-place-by-place"
-   ],
-   "stage": "accelerating",
-   "stage_history": [
-    {
-     "stage": "watching",
-     "date": "2026-12-23T15:14:21+00:00"
-    },
-    {
-     "stage": "accelerating",
-     "date": "2026-12-27T10:11:33+00:00"
-    }
-   ],
-   "confidence": "low",
-   "hits": 6.0,
-   "ordinary": 8.0,
-   "lift": 0.45,
-   "lift_low": 0.23,
-   "accounts": 5,
-   "niches": [
-    "comedy",
-    "film and photography",
-    "magic",
-    "magic and tricks",
-    "sport and adventure"
-   ],
-   "local": false,
-   "often_with": {
-    "doubter-or-rival-is-visibly-won-over": 4,
-    "coming-action-laid-out-from-start": 3,
-    "big-motion-in-the-very-first-frame": 3,
-    "total-calm-in-the-middle-of-chaos": 2,
-    "proof-was-already-on-show": 2,
-    "open-with-a-bold-claim": 2,
-    "one-unbroken-take-carries-the-change": 1,
-    "scale-is-made-strangely-wrong": 1,
-    "careless-act-where-safety-matters-most": 1,
-    "challenge-or-goal-stated-on-screen-immediately": 1,
-    "forbidden-words-from-an-unexpected-mouth": 1,
-    "sudden-mild-cruelty-from-the-unexpected": 1
-   },
-   "first_seen": "2026-11-29T19:42:22+00:00",
-   "last_seen": "2026-12-24T21:11:20+00:00",
-   "ours": 0,
-   "evidence": [
-    {
-     "kind": "watched",
-     "date": "2026-12-24T21:11:20+00:00",
-     "account": "dudeperfect",
-     "niche": "sport and adventure",
-     "url": "https://www.instagram.com/reel/DhWItgfzQfr/",
-     "rel": 88.33,
-     "views": 1454175,
-     "note": "physical comedy, fast-paced action, and the suspense of who will mess up first keep viewers hooked",
-     "opening_words": "Don't Touch The Barrel"
-    },
-    {
-     "kind": "watched",
-     "date": "2026-12-23T08:57:14+00:00",
-     "account": "ashmagic",
-     "niche": "magic",
-     "url": "https://www.instagram.com/reel/DhSPxTpPfnF/",
-     "rel": 39.24,
-     "views": 1575053,
-     "note": "The extreme reactions of a major celebrity to seemingly impossible mind-reading create instant curiosity and disbelief.",
-     "opening_words": "Imagine"
-    },
-    {
-     "kind": "watched",
-     "date": "2026-12-08T15:56:30+00:00",
-     "account": "zachking",
-     "niche": "magic and tricks",
-     "url": "https://www.instagram.com/reel/DgsXyxexfwo/",
-     "rel": 10.16,
-     "views": 13886770,
-     "note": "A small chain reaction keeps growing in scale, so viewers stay to see how big and destructive it gets."
-    },
-    {
-     "kind": "watched",
-     "date": "2026-12-21T10:50:36+00:00",
-     "account": "ashmagic",
-     "niche": "magic",
-     "url": "https://www.instagram.com/reel/DhNTGrXAT29/",
-     "rel": 8.11,
-     "views": 1510860,
-     "note": "Unbelievable mind-reading stunts create extreme suspense and genuine reactions from a major celebrity.",
-     "opening_words": "Imagine anybody that you know"
-    },
-    {
-     "kind": "watched",
-     "date": "2026-12-19T17:30:39+00:00",
-     "account": "khaby00",
-     "niche": "comedy",
-     "url": "https://www.instagram.com/reel/DhI3QhMCzwi/",
-     "rel": 4.92,
-     "views": 97512973,
-     "note": "extreme escalating destruction from a tiny initial action creates instant curiosity."
-    },
-    {
-     "kind": "watched",
-     "date": "2026-12-22T16:04:14+00:00",
-     "account": "a24",
-     "niche": "film and photography",
-     "url": "https://www.instagram.com/reel/DhQcCUHx7h4/",
-     "rel": 2.71,
-     "views": 1552463,
-     "note": "Unusual dynamic between the man and child creates curiosity and slight tension regarding what will happen next.",
-     "opening_words": "Don't worry she's"
-    }
-   ],
-   "score": 4.5
-  },
-  {
-   "id": "challenge-or-goal-stated-on-screen-immediately",
-   "category": "attention",
-   "name": "Challenge or goal stated on screen immediately",
-   "mechanic": "Bold opening text spells out the task or rules before the action begins.",
-   "why": "Viewers know what success looks like and stay to see the outcome.",
-   "how_to": "Open on large text naming the goal, then start the character's attempt right beneath it.",
-   "added": "2026-12-28T09:13:01+00:00",
-   "stage": "watching",
-   "stage_history": [
-    {
-     "stage": "watching",
-     "date": "2026-12-28T09:13:03+00:00"
-    }
-   ],
-   "confidence": "low",
-   "hits": 1.0,
-   "ordinary": 0,
-   "lift": null,
-   "lift_low": null,
-   "accounts": 1,
-   "niches": [
-    "sport and adventure"
-   ],
-   "local": false,
-   "often_with": {
-    "each-step-escalates-the-last": 1
-   },
-   "first_seen": "2026-12-24T21:11:20+00:00",
-   "last_seen": "2026-12-24T21:11:20+00:00",
-   "ours": 0,
-   "evidence": [
-    {
-     "kind": "watched",
-     "date": "2026-12-24T21:11:20+00:00",
-     "account": "dudeperfect",
-     "niche": "sport and adventure",
-     "url": "https://www.instagram.com/reel/DhWItgfzQfr/",
-     "rel": 88.33,
-     "views": 1454175,
-     "note": "physical comedy, fast-paced action, and the suspense of who will mess up first keep viewers hooked",
-     "opening_words": "Don't Touch The Barrel"
-    }
-   ],
-   "score": 4.5
-  },
-  {
-   "id": "opening-on-a-vast-gathered-crowd",
-   "category": "attention",
-   "name": "Opening on a vast gathered crowd",
-   "mechanic": "The first frame shows a huge mass of people or things filling the view.",
-   "why": "Sheer numbers signal that something important is happening.",
-   "how_to": "Start wide on hundreds of characters packed together, then pick out the one the story follows.",
-   "added": "2026-12-28T09:13:01+00:00",
-   "stage": "watching",
-   "stage_history": [
-    {
-     "stage": "watching",
-     "date": "2026-12-28T09:13:03+00:00"
-    }
-   ],
-   "confidence": "low",
-   "hits": 1.0,
-   "ordinary": 0,
-   "lift": null,
-   "lift_low": null,
-   "accounts": 1,
-   "niches": [
-    "cars"
-   ],
-   "local": false,
-   "often_with": {
-    "one-unbroken-take-carries-the-change": 1
-   },
-   "first_seen": "2026-12-20T15:54:26+00:00",
-   "last_seen": "2026-12-20T15:54:26+00:00",
-   "ours": 0,
-   "evidence": [
-    {
-     "kind": "watched",
-     "date": "2026-12-20T15:54:26+00:00",
-     "account": "hugomilgrau",
-     "niche": "cars",
-     "url": "https://www.instagram.com/reel/DhLQoqAIi6K/",
-     "rel": 5.72,
-     "views": 4376860,
-     "note": "The emotional speech and the connection between the speaker and the large crowd create anticipation.",
-     "opening_words": "Pra quem não lembra"
     }
    ],
    "score": 4.5
@@ -3956,8 +3238,8 @@
    ],
    "local": false,
    "often_with": {
-    "opening-pairs-things-that-don-t-belong": 1,
-    "visible-count-leads-to-the-answer": 1,
+    "open-on-something-that-needs-explaining": 1,
+    "visible-progress-toward-a-point-ahead": 1,
     "numbers-made-visible-on-screen": 1
    },
    "first_seen": "2026-12-18T17:30:05+00:00",
@@ -4004,7 +3286,7 @@
    ],
    "local": false,
    "often_with": {
-    "each-shot-flows-visibly-into-the-next": 1
+    "unbroken-visual-flow-between-moments": 1
    },
    "first_seen": "2026-12-21T13:32:56+00:00",
    "last_seen": "2026-12-21T13:32:56+00:00",
@@ -4019,100 +3301,6 @@
      "rel": 2.82,
      "views": 746302,
      "note": "The seamless wardrobe transition combined with charismatic energy and a catchy beat makes it engaging and satisfying to watch."
-    }
-   ],
-   "score": 4.5
-  },
-  {
-   "id": "forbidden-words-from-an-unexpected-mouth",
-   "category": "attention",
-   "name": "Forbidden words from an unexpected mouth",
-   "mechanic": "Someone expected to be proper or innocent says something taboo or rude.",
-   "why": "Breaking a speech rule shocks and amuses, and viewers await the reaction.",
-   "how_to": "A sweet character blurts a bleeped word in the first seconds while another freezes.",
-   "added": "2026-12-28T09:13:01+00:00",
-   "stage": "watching",
-   "stage_history": [
-    {
-     "stage": "watching",
-     "date": "2026-12-28T09:13:03+00:00"
-    }
-   ],
-   "confidence": "low",
-   "hits": 1.0,
-   "ordinary": 0,
-   "lift": null,
-   "lift_low": null,
-   "accounts": 1,
-   "niches": [
-    "film and photography"
-   ],
-   "local": false,
-   "often_with": {
-    "each-step-escalates-the-last": 1,
-    "sudden-mild-cruelty-from-the-unexpected": 1
-   },
-   "first_seen": "2026-12-22T16:04:14+00:00",
-   "last_seen": "2026-12-22T16:04:14+00:00",
-   "ours": 0,
-   "evidence": [
-    {
-     "kind": "watched",
-     "date": "2026-12-22T16:04:14+00:00",
-     "account": "a24",
-     "niche": "film and photography",
-     "url": "https://www.instagram.com/reel/DhQcCUHx7h4/",
-     "rel": 2.71,
-     "views": 1552463,
-     "note": "Unusual dynamic between the man and child creates curiosity and slight tension regarding what will happen next.",
-     "opening_words": "Don't worry she's"
-    }
-   ],
-   "score": 4.5
-  },
-  {
-   "id": "sudden-mild-cruelty-from-the-unexpected",
-   "category": "psychology",
-   "name": "Sudden mild cruelty from the unexpected",
-   "mechanic": "A character who should be caring abruptly does something petty or rough to another, played for laughs.",
-   "why": "Breaking the expected kindness surprises and produces guilty laughter.",
-   "how_to": "After repeated annoyance, the patient character calmly sticks out a foot and trips the pest.",
-   "added": "2026-12-28T09:13:01+00:00",
-   "stage": "watching",
-   "stage_history": [
-    {
-     "stage": "watching",
-     "date": "2026-12-28T09:13:03+00:00"
-    }
-   ],
-   "confidence": "low",
-   "hits": 1.0,
-   "ordinary": 0,
-   "lift": null,
-   "lift_low": null,
-   "accounts": 1,
-   "niches": [
-    "film and photography"
-   ],
-   "local": false,
-   "often_with": {
-    "forbidden-words-from-an-unexpected-mouth": 1,
-    "each-step-escalates-the-last": 1
-   },
-   "first_seen": "2026-12-22T16:04:14+00:00",
-   "last_seen": "2026-12-22T16:04:14+00:00",
-   "ours": 0,
-   "evidence": [
-    {
-     "kind": "watched",
-     "date": "2026-12-22T16:04:14+00:00",
-     "account": "a24",
-     "niche": "film and photography",
-     "url": "https://www.instagram.com/reel/DhQcCUHx7h4/",
-     "rel": 2.71,
-     "views": 1552463,
-     "note": "Unusual dynamic between the man and child creates curiosity and slight tension regarding what will happen next.",
-     "opening_words": "Don't worry she's"
     }
    ],
    "score": 4.5
@@ -4159,6 +3347,256 @@
      "views": 290898,
      "note": "The speaker's confident delivery combined with the reactor's enthusiastic agreement creates curiosity and emotional engagement.",
      "opening_words": "\"If The First Man Was White...\""
+    }
+   ],
+   "score": 4.5
+  },
+  {
+   "id": "cut-to-borrowed-epic-as-comparison",
+   "category": "editing",
+   "name": "Cut to borrowed epic as comparison",
+   "mechanic": "On a beat, footage hard cuts to a grand fictional scene that stands as a comparison for the real moment.",
+   "why": "The sudden leap in scale exaggerates the feeling and lands as a joke.",
+   "how_to": "A character lifts a heavy grocery bag; on the beat, cut to a titan hoisting a mountain.",
+   "added": "2026-12-23T14:09:23+00:00",
+   "stage": "watching",
+   "stage_history": [
+    {
+     "stage": "watching",
+     "date": "2026-12-23T14:09:34+00:00"
+    }
+   ],
+   "confidence": "low",
+   "hits": 1.0,
+   "ordinary": 1.0,
+   "lift": null,
+   "lift_low": null,
+   "accounts": 1,
+   "niches": [
+    "food"
+   ],
+   "local": false,
+   "often_with": {
+    "show-a-version-beside-its-source": 1,
+    "start-with-things-already-underway": 1
+   },
+   "first_seen": "2026-12-13T22:02:43+00:00",
+   "last_seen": "2026-12-23T17:30:01+00:00",
+   "ours": 0,
+   "evidence": [
+    {
+     "kind": "watched",
+     "date": "2026-12-23T17:30:01+00:00",
+     "account": "cznburak",
+     "niche": "food",
+     "url": "https://www.instagram.com/reel/DhTKmVjogbe/",
+     "rel": 7.88,
+     "views": 9723118,
+     "note": "humorous reenactment of a classic cartoon combined with live-action cosplay keeps viewers entertained"
+    }
+   ],
+   "score": 4.5
+  },
+  {
+   "id": "past-feats-intercut-with-the-live-moment",
+   "category": "storytelling",
+   "name": "Past feats intercut with the live moment",
+   "mechanic": "Cuts alternate between earlier accomplishments and the present setting where the performer or audience is reacting.",
+   "why": "Earlier proof builds stakes and makes the current moment feel earned and anticipated.",
+   "how_to": "Alternate a character waiting on stage with three quick flashbacks of earlier feats, then show the attempt.",
+   "added": "2026-12-29T07:45:04+00:00",
+   "stage": "watching",
+   "stage_history": [
+    {
+     "stage": "watching",
+     "date": "2026-12-29T07:45:46+00:00"
+    }
+   ],
+   "confidence": "low",
+   "hits": 1.0,
+   "ordinary": 0,
+   "lift": null,
+   "lift_low": null,
+   "accounts": 1,
+   "niches": [
+    "sport and adventure"
+   ],
+   "local": false,
+   "often_with": {
+    "start-with-things-already-underway": 1,
+    "changes-land-exactly-on-the-beat": 1
+   },
+   "first_seen": "2026-11-30T13:18:08+00:00",
+   "last_seen": "2026-11-30T13:18:08+00:00",
+   "ours": 0,
+   "evidence": [
+    {
+     "kind": "watched",
+     "date": "2026-11-30T13:18:08+00:00",
+     "account": "riswan_freestyle",
+     "niche": "sport and adventure",
+     "url": "https://www.instagram.com/reel/DgXfSC4T7KR/",
+     "rel": 4.92,
+     "views": 2359943,
+     "note": "viewers stay to witness the incredible football juggling skills and the high-energy stage performance."
+    }
+   ],
+   "score": 4.5
+  },
+  {
+   "id": "a-mass-of-figures-fills-frame-one",
+   "category": "attention",
+   "name": "A mass of figures fills frame one",
+   "mechanic": "The first frame is packed with a huge crowd or a line of matching figures or objects.",
+   "why": "Unusual abundance or repetition stops the scroll and prompts questions about why they are there.",
+   "how_to": "Open on dozens of identical characters facing one way, then single out the one that matters.",
+   "added": "2026-12-28T09:13:01+00:00",
+   "merged": [
+    "opening-on-a-vast-gathered-crowd",
+    "row-of-identical-figures-fills-opening"
+   ],
+   "stage": "watching",
+   "stage_history": [
+    {
+     "stage": "watching",
+     "date": "2026-12-29T07:45:46+00:00"
+    }
+   ],
+   "confidence": "low",
+   "hits": 1.0,
+   "ordinary": 1.0,
+   "lift": null,
+   "lift_low": null,
+   "accounts": 1,
+   "niches": [
+    "cars"
+   ],
+   "local": false,
+   "often_with": {
+    "unbroken-visual-flow-between-moments": 2,
+    "ending-rolls-straight-into-a-restart": 1
+   },
+   "first_seen": "2026-12-18T15:00:58+00:00",
+   "last_seen": "2026-12-20T15:54:26+00:00",
+   "ours": 0,
+   "evidence": [
+    {
+     "kind": "watched",
+     "date": "2026-12-20T15:54:26+00:00",
+     "account": "hugomilgrau",
+     "niche": "cars",
+     "url": "https://www.instagram.com/reel/DhLQoqAIi6K/",
+     "rel": 5.72,
+     "views": 4376860,
+     "note": "The emotional speech and the connection between the speaker and the large crowd create anticipation.",
+     "opening_words": "Pra quem não lembra"
+    }
+   ],
+   "score": 4.5
+  },
+  {
+   "id": "first-person-view-shows-your-own-body",
+   "category": "visual",
+   "name": "First-person view shows your own body",
+   "mechanic": "A first-person view includes the performer's limbs or shadow as they approach or go through the action.",
+   "why": "Body cues make viewers feel they are the one doing it.",
+   "how_to": "Show the scene through the hero's eyes, with hands, feet or a long shadow moving toward the challenge.",
+   "added": "2026-12-23T12:57:35+00:00",
+   "merged": [
+    "horizon-tumbles-while-limbs-stay-framed",
+    "shadow-shows-the-unseen-performer"
+   ],
+   "stage": "watching",
+   "stage_history": [
+    {
+     "stage": "watching",
+     "date": "2026-12-29T07:45:46+00:00"
+    }
+   ],
+   "confidence": "low",
+   "hits": 1.0,
+   "ordinary": 0,
+   "lift": null,
+   "lift_low": null,
+   "accounts": 1,
+   "niches": [
+    "sport and adventure"
+   ],
+   "local": false,
+   "often_with": {
+    "start-with-things-already-underway": 1,
+    "early-reveal-overturns-the-first-view": 1,
+    "visible-progress-toward-a-point-ahead": 1,
+    "unbroken-visual-flow-between-moments": 1,
+    "long-calm-exhale-after-the-peak": 1
+   },
+   "first_seen": "2026-12-20T15:15:05+00:00",
+   "last_seen": "2026-12-20T15:15:05+00:00",
+   "ours": 0,
+   "evidence": [
+    {
+     "kind": "watched",
+     "date": "2026-12-20T15:15:05+00:00",
+     "account": "gopro",
+     "niche": "sport and adventure",
+     "url": "https://www.instagram.com/reel/DhLM_0iBGIf/",
+     "rel": 5.76,
+     "views": 4453790,
+     "note": "The viewer sits in the performer's seat, and a second, bigger challenge looms right after the first is survived."
+    }
+   ],
+   "score": 4.5
+  },
+  {
+   "id": "ending-rolls-straight-into-a-restart",
+   "category": "format",
+   "name": "Ending rolls straight into a restart",
+   "mechanic": "Right after the payoff, a new round begins or the last movement flows back into the first.",
+   "why": "Without a clear stopping point, viewers keep watching into the next round or replay.",
+   "how_to": "Make the final pose or object match the opening one, or start a new character on the same task.",
+   "added": "2026-12-23T12:48:37+00:00",
+   "merged": [
+    "cycle-restarts-right-after-payoff",
+    "seamless-loop-with-no-visible-ending"
+   ],
+   "stage": "watching",
+   "stage_history": [
+    {
+     "stage": "watching",
+     "date": "2026-12-29T07:45:46+00:00"
+    }
+   ],
+   "confidence": "low",
+   "hits": 1.0,
+   "ordinary": 1.0,
+   "lift": null,
+   "lift_low": null,
+   "accounts": 1,
+   "niches": [
+    "art and craft"
+   ],
+   "local": false,
+   "often_with": {
+    "open-on-something-that-needs-explaining": 1,
+    "payoff-delayed-while-it-is-prepared": 1,
+    "watch-something-slowly-become-something-else": 1,
+    "a-mass-of-figures-fills-frame-one": 1,
+    "unbroken-visual-flow-between-moments": 1
+   },
+   "first_seen": "2026-12-08T21:14:36+00:00",
+   "last_seen": "2026-12-18T15:00:58+00:00",
+   "ours": 0,
+   "evidence": [
+    {
+     "kind": "watched",
+     "date": "2026-12-08T21:14:36+00:00",
+     "account": "devonrodriguezart",
+     "niche": "art and craft",
+     "url": "https://www.instagram.com/reel/Dgs8Ui_TwoF/",
+     "rel": 6.18,
+     "views": 2080964,
+     "note": "A likeness takes shape on an odd surface while its unaware model sits nearby, promising a reaction.",
+     "opening_words": "Keep Smiling"
     }
    ],
    "score": 4.5
@@ -4243,38 +3681,6 @@
    "score": 4.3
   },
   {
-   "id": "cut-to-borrowed-epic-as-comparison",
-   "category": "editing",
-   "name": "Cut to borrowed epic as comparison",
-   "mechanic": "On a beat, footage hard cuts to a grand fictional scene that stands as a comparison for the real moment.",
-   "why": "The sudden leap in scale exaggerates the feeling and lands as a joke.",
-   "how_to": "A character lifts a heavy grocery bag; on the beat, cut to a titan hoisting a mountain.",
-   "added": "2026-12-23T14:09:23+00:00",
-   "stage": "watching",
-   "stage_history": [
-    {
-     "stage": "watching",
-     "date": "2026-12-23T14:09:34+00:00"
-    }
-   ],
-   "confidence": "low",
-   "hits": 0,
-   "ordinary": 1.0,
-   "lift": null,
-   "lift_low": null,
-   "accounts": 0,
-   "niches": [],
-   "local": false,
-   "often_with": {
-    "big-motion-in-the-very-first-frame": 1
-   },
-   "first_seen": "2026-12-13T22:02:43+00:00",
-   "last_seen": "2026-12-13T22:02:43+00:00",
-   "ours": 0,
-   "evidence": [],
-   "score": 4.3
-  },
-  {
    "id": "cut-from-real-scene-into-device-screen",
    "category": "editing",
    "name": "Cut from real scene into device screen",
@@ -4298,7 +3704,7 @@
    "niches": [],
    "local": false,
    "often_with": {
-    "visible-count-leads-to-the-answer": 1,
+    "visible-progress-toward-a-point-ahead": 1,
     "doubter-or-rival-is-visibly-won-over": 1
    },
    "first_seen": "2026-12-19T15:31:55+00:00",
@@ -4368,56 +3774,18 @@
    "score": 4.3
   },
   {
-   "id": "two-ways-of-living-side-by-side",
+   "id": "intercutting-implies-one-side-controls-another",
    "category": "storytelling",
-   "name": "Two ways of living, side by side",
-   "mechanic": "Contrasting approaches are alternated or followed in parallel so their results or feel can be compared.",
-   "why": "Viewers pick a side and watch to see which proves better.",
-   "how_to": "Cut between two characters or paces, keeping the situations matched, and end on the difference.",
-   "added": "2026-12-23T14:09:34+00:00",
-   "merged": [
-    "rushing-world-set-against-one-calm-focus",
-    "two-choices-same-goal-outcomes-compared"
-   ],
+   "name": "Intercutting implies one side controls another",
+   "mechanic": "Cuts alternate between a character's small gesture and others elsewhere acting on cue, implying hidden command.",
+   "why": "Viewers connect cause and effect themselves and enjoy the absurd hidden link.",
+   "how_to": "A cat taps its paw; cut to office workers jumping in response, with each tap bigger than before.",
+   "added": "2026-12-29T07:45:04+00:00",
    "stage": "watching",
    "stage_history": [
     {
      "stage": "watching",
-     "date": "2026-12-23T15:14:21+00:00"
-    }
-   ],
-   "confidence": "low",
-   "hits": 0,
-   "ordinary": 2.0,
-   "lift": null,
-   "lift_low": null,
-   "accounts": 0,
-   "niches": [],
-   "local": false,
-   "often_with": {
-    "blocked-first-frame-suddenly-clears": 1,
-    "each-shot-flows-visibly-into-the-next": 1,
-    "open-with-a-bold-claim": 1
-   },
-   "first_seen": "2026-12-17T18:01:45+00:00",
-   "last_seen": "2026-12-18T12:56:21+00:00",
-   "ours": 1,
-   "evidence": [],
-   "score": 4.3
-  },
-  {
-   "id": "data-race-animates-changing-ranks",
-   "category": "format",
-   "name": "data race animates changing ranks",
-   "mechanic": "Data or rankings animate dynamically over a timeline as horizontal or vertical bars constantly passing each other like a live race.",
-   "why": "Turns abstract historical or comparative statistics into competitive drama where viewers root for outcomes.",
-   "how_to": "Animate potion ingredients or animal speeds as moving labeled bars jostling for top rank across centuries in seconds.",
-   "added": "2026-12-25T12:14:17+00:00",
-   "stage": "watching",
-   "stage_history": [
-    {
-     "stage": "watching",
-     "date": "2026-12-25T12:14:58+00:00"
+     "date": "2026-12-29T07:45:46+00:00"
     }
    ],
    "confidence": "low",
@@ -4428,313 +3796,129 @@
    "accounts": 0,
    "niches": [],
    "local": false,
-   "often_with": {},
-   "first_seen": "2026-12-05T03:55:50+00:00",
-   "last_seen": "2026-12-05T03:55:50+00:00",
+   "often_with": {
+    "open-on-something-that-needs-explaining": 1
+   },
+   "first_seen": "2026-11-21T02:31:40+00:00",
+   "last_seen": "2026-11-21T02:31:40+00:00",
    "ours": 0,
    "evidence": [],
    "score": 4.3
   },
   {
-   "id": "open-directly-with-the-finished-result",
+   "id": "early-reveal-overturns-the-first-view",
    "category": "attention",
-   "name": "Open directly with the finished result",
-   "mechanic": "The very first shot displays the completed, cut-open, or perfected final result before jumping back to the process.",
-   "why": "Gives instant sensory gratification and proves the destination is worth sticking around for.",
-   "how_to": "Show a gleaming, fully restored vintage clock ticking on beat one, then cut to its rusty initial gears.",
-   "added": "2026-12-26T11:18:27+00:00",
-   "stage": "watching",
-   "stage_history": [
-    {
-     "stage": "watching",
-     "date": "2026-12-26T11:23:10+00:00"
-    }
-   ],
-   "confidence": "low",
-   "hits": 0,
-   "ordinary": 1.0,
-   "lift": null,
-   "lift_low": null,
-   "accounts": 0,
-   "niches": [],
-   "local": false,
-   "often_with": {
-    "show-the-stages-from-raw-to-finished": 1
-   },
-   "first_seen": "2026-12-20T14:00:06+00:00",
-   "last_seen": "2026-12-20T14:00:06+00:00",
-   "ours": 0,
-   "evidence": [],
-   "score": 4.3
-  },
-  {
-   "id": "row-of-identical-figures-fills-opening",
-   "category": "attention",
-   "name": "Row of identical figures fills opening",
-   "mechanic": "Several matching characters or objects are lined up in the first frame.",
-   "why": "Repetition forms a striking pattern the eye stops on.",
-   "how_to": "Open on five identical characters in a row, then let them move or let one differ.",
-   "added": "2026-12-28T09:13:01+00:00",
-   "stage": "watching",
-   "stage_history": [
-    {
-     "stage": "watching",
-     "date": "2026-12-28T09:13:03+00:00"
-    }
-   ],
-   "confidence": "low",
-   "hits": 0,
-   "ordinary": 1.0,
-   "lift": null,
-   "lift_low": null,
-   "accounts": 0,
-   "niches": [],
-   "local": false,
-   "often_with": {
-    "one-unbroken-take-carries-the-change": 1,
-    "seamless-loop-with-no-visible-ending": 1
-   },
-   "first_seen": "2026-12-18T15:00:58+00:00",
-   "last_seen": "2026-12-18T15:00:58+00:00",
-   "ours": 0,
-   "evidence": [],
-   "score": 4.3
-  },
-  {
-   "id": "seamless-loop-with-no-visible-ending",
-   "category": "format",
-   "name": "Seamless loop with no visible ending",
-   "mechanic": "The final movement leads straight back into the first, so playback repeats unnoticed.",
-   "why": "Smooth repetition is hypnotic and earns rewatches.",
-   "how_to": "End the characters in their starting pose mid-rhythm so the last beat feeds the first.",
-   "added": "2026-12-28T09:13:01+00:00",
-   "stage": "watching",
-   "stage_history": [
-    {
-     "stage": "watching",
-     "date": "2026-12-28T09:13:03+00:00"
-    }
-   ],
-   "confidence": "low",
-   "hits": 0,
-   "ordinary": 1.0,
-   "lift": null,
-   "lift_low": null,
-   "accounts": 0,
-   "niches": [],
-   "local": false,
-   "often_with": {
-    "row-of-identical-figures-fills-opening": 1,
-    "one-unbroken-take-carries-the-change": 1
-   },
-   "first_seen": "2026-12-18T15:00:58+00:00",
-   "last_seen": "2026-12-18T15:00:58+00:00",
-   "ours": 0,
-   "evidence": [],
-   "score": 4.3
-  },
-  {
-   "id": "common-mistake-shown-then-corrected",
-   "category": "storytelling",
-   "name": "Common mistake shown, then corrected",
-   "mechanic": "The video demonstrates an error many people make and shows the right way.",
-   "why": "Viewers check their own habit and enjoy the sudden insight.",
-   "how_to": "A character does the usual thing, gets a poor result, then another shows the small fix.",
-   "added": "2026-12-28T09:13:01+00:00",
-   "stage": "watching",
-   "stage_history": [
-    {
-     "stage": "watching",
-     "date": "2026-12-28T09:13:03+00:00"
-    }
-   ],
-   "confidence": "low",
-   "hits": 0,
-   "ordinary": 1.0,
-   "lift": null,
-   "lift_low": null,
-   "accounts": 0,
-   "niches": [],
-   "local": false,
-   "often_with": {
-    "opening-line-speaks-straight-to-you": 1
-   },
-   "first_seen": "2026-12-22T12:52:09+00:00",
-   "last_seen": "2026-12-22T12:52:09+00:00",
-   "ours": 0,
-   "evidence": [],
-   "score": 4.3
-  },
-  {
-   "id": "drop-into-an-exchange-already-happening",
-   "category": "attention",
-   "name": "Drop into an exchange already happening",
-   "mechanic": "The video starts partway through a reaction or conversation, with the other person or cause not yet explained.",
-   "why": "Viewers instinctively work out what they missed.",
-   "how_to": "Open on a half-finished line or a shocked face aimed off-screen, then show what caused it.",
-   "added": "2026-12-23T12:57:35+00:00",
-   "merged": [
-    "open-mid-reaction-to-someone-off-screen",
-    "open-mid-sentence-in-a-familiar-quarrel"
-   ],
-   "stage": "watching",
-   "stage_history": [
-    {
-     "stage": "watching",
-     "date": "2026-12-23T15:14:21+00:00"
-    }
-   ],
-   "confidence": "low",
-   "hits": 3.5,
-   "ordinary": 2.0,
-   "lift": 0.69,
-   "lift_low": 0.23,
-   "accounts": 4,
-   "niches": [
-    "art and craft",
-    "design",
-    "food",
-    "real people and stories"
-   ],
-   "local": false,
-   "often_with": {
-    "high-status-person-fumbles-a-humble-task": 2,
-    "promotion-hidden-inside-entertainment": 2,
-    "harsh-outside-verdict-answered-by-reassurance": 1,
-    "petty-revenge-delivers-the-final-punchline": 1,
-    "each-step-escalates-the-last": 1
-   },
-   "first_seen": "2026-11-17T17:54:27+00:00",
-   "last_seen": "2026-12-22T14:59:53+00:00",
-   "ours": 0,
-   "evidence": [
-    {
-     "kind": "watched",
-     "date": "2026-12-15T17:02:57+00:00",
-     "account": "gordongram",
-     "niche": "food",
-     "url": "https://www.instagram.com/reel/Dg-hFFZo540/",
-     "rel": 11.95,
-     "views": 8741829,
-     "note": "Famous faces fumbling through a hands-on task together; loose chaos and reactions, though there is little visible build-up."
-    },
-    {
-     "kind": "watched",
-     "date": "2026-12-03T06:29:39+00:00",
-     "account": "efatiheksi",
-     "niche": "design",
-     "url": "https://www.instagram.com/reel/DgefJN8OeNs/",
-     "rel": 3.76,
-     "views": 2128058,
-     "note": "It combines luxury visuals with moral suspense, building tension through escalating mockery and sudden divine judgment.",
-     "opening_words": "Ooo Halil!"
-    },
-    {
-     "kind": "cover",
-     "date": "2026-11-17T17:54:27+00:00",
-     "account": "goodnews_movement",
-     "niche": "real people and stories",
-     "url": "https://www.instagram.com/reel/Df2gthGvaEN/",
-     "rel": 2.3,
-     "views": 1349852,
-     "note": "The strong emotional hook and relatable premise create immediate curiosity about the source.",
-     "opening_words": "The sounds I would get annoyed by"
-    },
-    {
-     "kind": "watched",
-     "date": "2026-12-17T12:54:36+00:00",
-     "account": "devonrodriguezart",
-     "niche": "art and craft",
-     "url": "https://www.instagram.com/reel/DhDOHeEBzhr/",
-     "rel": 2.0,
-     "views": 632639,
-     "note": "contrasts extreme facial tattoos with vulnerable human vulnerability and kindness.",
-     "opening_words": "WHOA. NO WAY."
-    }
-   ],
-   "score": 4.0
-  },
-  {
-   "id": "trivial-act-staged-as-epic-drama",
-   "category": "psychology",
-   "name": "Trivial act staged as epic drama",
-   "mechanic": "A minor everyday action gets action-film gravity: serious faces, slow motion, high stakes, played completely straight.",
-   "why": "The mismatch between stakes and staging is funny.",
-   "how_to": "Two characters face off over the last biscuit with standoff framing and solemn slow motion.",
+   "name": "Early reveal overturns the first view",
+   "mechanic": "Within seconds, a cut, pull-back or cleared obstruction shows the scene is very different from what it first seemed.",
+   "why": "The sudden correction jolts attention and makes viewers look again.",
+   "how_to": "Show a cosy or blank close view, then at second two pull back to reveal a startling place, size or identity.",
    "added": "2026-12-23T12:48:37+00:00",
-   "stage": "declining",
+   "merged": [
+    "blocked-first-frame-suddenly-clears",
+    "darkness-snaps-to-a-bright-space",
+    "first-impression-proves-completely-wrong",
+    "ground-drops-away-seconds-in",
+    "lifelike-object-fools-then-gets-bitten",
+    "misleading-tight-crop-then-zoom-out",
+    "obscured-first-view-gets-cleared"
+   ],
+   "reported": [
+    {
+     "kind": "reported",
+     "date": "2026-12-23T12:47:53+00:00",
+     "claim": "Later's December list: a cropped image with a self-deprecating caption, then a zoom-out reveals the flattering whole.",
+     "source": "Top Instagram Reels Trends to Try in 2026 (Updated Weekly)",
+     "url": "https://later.com/blog/instagram-reels-trends/"
+    }
+   ],
+   "stage": "watching",
    "stage_history": [
     {
      "stage": "watching",
-     "date": "2026-12-23T12:48:42+00:00"
-    },
-    {
-     "stage": "declining",
-     "date": "2026-12-25T12:14:58+00:00"
+     "date": "2026-12-29T07:45:46+00:00"
     }
    ],
    "confidence": "low",
-   "hits": 3.0,
-   "ordinary": 1.0,
-   "lift": 1.16,
-   "lift_low": 0.32,
+   "hits": 4.0,
+   "ordinary": 2.0,
+   "lift": 0.7,
+   "lift_low": 0.23,
    "accounts": 3,
    "niches": [
-    "brands",
-    "live and gaming",
-    "magic and tricks"
+    "design",
+    "food",
+    "sport and adventure"
    ],
    "local": false,
    "often_with": {
-    "opening-pairs-things-that-don-t-belong": 1,
+    "unbroken-visual-flow-between-moments": 2,
+    "chapter-icon-row-shows-progress": 1,
+    "show-the-stages-from-raw-to-finished": 1,
+    "watch-something-slowly-become-something-else": 1,
     "scale-is-made-strangely-wrong": 1,
-    "one-unbroken-take-carries-the-change": 1,
-    "sudden-mishap-just-as-things-settle": 1,
-    "character-panels-slide-in-side-by-side": 1,
-    "numbers-made-visible-on-screen": 1,
-    "calm-line-met-by-intense-close-up": 1,
-    "visible-count-leads-to-the-answer": 1,
-    "each-step-escalates-the-last": 1
+    "start-with-things-already-underway": 1,
+    "visible-progress-toward-a-point-ahead": 1,
+    "first-person-view-shows-your-own-body": 1,
+    "long-calm-exhale-after-the-peak": 1,
+    "one-inner-line-passes-between-people": 1,
+    "lead-viewer-to-judge-then-turn-it": 1,
+    "same-flaw-repeats-up-every-rank": 1
    },
-   "first_seen": "2026-11-22T18:36:44+00:00",
-   "last_seen": "2026-12-10T10:21:38+00:00",
+   "first_seen": "2026-11-22T14:00:05+00:00",
+   "last_seen": "2026-12-23T15:30:04+00:00",
    "ours": 0,
    "evidence": [
     {
      "kind": "watched",
-     "date": "2026-12-10T10:21:38+00:00",
-     "account": "zachking",
-     "niche": "magic and tricks",
-     "url": "https://www.instagram.com/reel/Dgw7LLTNfj8/",
-     "rel": 50.75,
-     "views": 69384183,
-     "note": "The creative contrast between extreme cave exploration and everyday living room furniture.",
-     "opening_words": "I'll find the remote"
+     "date": "2026-12-23T15:30:04+00:00",
+     "account": "gopro",
+     "niche": "sport and adventure",
+     "url": "https://www.instagram.com/reel/DhS9Ekvh3z0/",
+     "rel": 41.22,
+     "views": 27875880,
+     "note": "Extreme danger combined with a sudden twist that reveals it was a planned BASE jump all along keeps the viewer hooked.",
+     "opening_words": "PSA: Never follow random ski tracks"
     },
     {
      "kind": "watched",
-     "date": "2026-11-25T21:16:06+00:00",
-     "account": "duolingo",
-     "niche": "brands",
-     "url": "https://www.instagram.com/reel/DgLeP2ch2Op/",
-     "rel": 14.3,
-     "views": 7509408,
-     "note": "A mundane lesson phrase is staged like a showdown, so viewers stay to see how far the drama goes.",
-     "opening_words": "You should order a drink before asking questions"
+     "date": "2026-11-22T14:00:05+00:00",
+     "account": "nick.digiovanni",
+     "niche": "food",
+     "url": "https://www.instagram.com/reel/DgC-EFchtBM/",
+     "rel": 12.26,
+     "views": 5278195,
+     "note": "Quick transformations each pay off within seconds, and the flag row shows more places are still coming."
     },
     {
      "kind": "watched",
-     "date": "2026-11-22T18:36:44+00:00",
-     "account": "ishowspeed",
-     "niche": "live and gaming",
-     "url": "https://www.instagram.com/reel/DgDdOyuSV1S/",
-     "rel": 2.37,
-     "views": 98372254,
-     "note": "The bold claim to outrun a legendary athlete creates immediate curiosity about the outcome.",
-     "opening_words": "Let's see if I'm faster than Usain Bolt."
+     "date": "2026-12-20T15:15:05+00:00",
+     "account": "gopro",
+     "niche": "sport and adventure",
+     "url": "https://www.instagram.com/reel/DhLM_0iBGIf/",
+     "rel": 5.76,
+     "views": 4453790,
+     "note": "The viewer sits in the performer's seat, and a second, bigger challenge looms right after the first is survived."
+    },
+    {
+     "kind": "watched",
+     "date": "2026-11-23T08:59:13+00:00",
+     "account": "efatiheksi",
+     "niche": "design",
+     "url": "https://www.instagram.com/reel/DgFARIUodqx/",
+     "rel": 5.73,
+     "views": 3207176,
+     "note": "It mirrors an uncomfortable personal truth—comparing oneself favorably to others—capturing attention through relatable human flaws.",
+     "opening_words": "Bunun için kendinizi temiz çıkarmayın."
+    },
+    {
+     "kind": "reported",
+     "date": "2026-12-23T12:47:53+00:00",
+     "claim": "Later's December list: a cropped image with a self-deprecating caption, then a zoom-out reveals the flattering whole.",
+     "source": "Top Instagram Reels Trends to Try in 2026 (Updated Weekly)",
+     "url": "https://later.com/blog/instagram-reels-trends/"
     }
    ],
-   "score": 3.8
+   "score": 3.9
   },
   {
    "id": "doubter-or-rival-is-visibly-won-over",
@@ -4774,12 +3958,11 @@
     "each-step-escalates-the-last": 4,
     "open-with-a-bold-claim": 3,
     "proof-was-already-on-show": 2,
-    "failures-first-show-how-hard-it-is": 1,
-    "help-refused-just-before-the-attempt": 1,
-    "on-screen-text-builds-beat-by-beat": 1,
+    "doubt-raised-before-the-success": 1,
+    "changes-land-exactly-on-the-beat": 1,
     "one-bright-colour-marks-the-key-figure": 1,
-    "information-performed-by-characters": 1,
-    "visible-count-leads-to-the-answer": 1,
+    "information-acted-out-as-live-drama": 1,
+    "visible-progress-toward-a-point-ahead": 1,
     "cut-from-real-scene-into-device-screen": 1
    },
    "first_seen": "2026-12-19T15:31:55+00:00",
@@ -4823,116 +4006,81 @@
    "score": 3.8
   },
   {
-   "id": "open-on-an-unexplained-or-hidden-thing",
-   "category": "attention",
-   "name": "Open on an unexplained or hidden thing",
-   "mechanic": "The opening presents a concealed, wrapped or puzzlingly handled object, or says something is hidden, without saying what.",
-   "why": "An open question about the object makes viewers wait for identification.",
-   "how_to": "Start with a character presenting or carefully altering an unexplained item; reveal its purpose late.",
+   "id": "show-the-stages-from-raw-to-finished",
+   "category": "storytelling",
+   "name": "Show the stages from raw to finished",
+   "mechanic": "A piece is followed from unfamiliar material or rough outline through stages to its completed form.",
+   "why": "Viewers want to see what the early, incomplete version turns into.",
+   "how_to": "Start on a sketch or odd raw lump, advance through clear stages, and end on the result.",
    "added": "2026-12-23T12:48:37+00:00",
    "merged": [
-    "mystery-object-pushed-toward-the-lens",
-    "opening-text-announces-something-hidden",
-    "unexplained-fine-work-on-a-throwaway-item"
+    "raw-mystery-before-finished-result",
+    "work-climbs-from-rough-plan-to-finish"
    ],
-   "stage": "declining",
+   "stage": "watching",
    "stage_history": [
     {
      "stage": "watching",
      "date": "2026-12-23T15:14:21+00:00"
-    },
-    {
-     "stage": "declining",
-     "date": "2026-12-25T12:14:58+00:00"
-    },
-    {
-     "stage": "watching",
-     "date": "2026-12-26T11:23:10+00:00"
-    },
-    {
-     "stage": "declining",
-     "date": "2026-12-28T09:13:03+00:00"
     }
    ],
    "confidence": "low",
-   "hits": 4.0,
-   "ordinary": 0,
-   "lift": null,
-   "lift_low": null,
-   "accounts": 5,
+   "hits": 3.0,
+   "ordinary": 2.0,
+   "lift": 0.7,
+   "lift_low": 0.23,
+   "accounts": 3,
    "niches": [
-    "art and craft",
-    "live and gaming",
-    "magic and tricks",
-    "technology"
+    "architecture",
+    "food"
    ],
    "local": false,
    "often_with": {
-    "secret-work-intercut-with-unaware-subject": 1,
+    "early-reveal-overturns-the-first-view": 1,
+    "chapter-icon-row-shows-progress": 1,
     "watch-something-slowly-become-something-else": 1,
-    "cycle-restarts-right-after-payoff": 1,
-    "main-payoff-held-back-until-late": 1,
-    "plain-look-snaps-to-spectacular": 1,
-    "item-framed-as-part-of-a-quest": 1
+    "scale-is-made-strangely-wrong": 1,
+    "open-on-something-that-needs-explaining": 1,
+    "show-what-is-at-stake-upfront": 1,
+    "start-with-things-already-underway": 1,
+    "changes-land-exactly-on-the-beat": 1
    },
-   "first_seen": "2026-12-01T12:22:23+00:00",
-   "last_seen": "2026-12-21T13:21:07+00:00",
+   "first_seen": "2026-11-22T14:00:05+00:00",
+   "last_seen": "2026-12-21T21:00:05+00:00",
    "ours": 1,
    "evidence": [
     {
      "kind": "watched",
-     "date": "2026-12-01T12:22:23+00:00",
-     "account": "youneszarou",
-     "niche": "magic and tricks",
-     "url": "https://www.instagram.com/reel/DgZ93gzxjn9/",
-     "rel": 13.07,
-     "views": 67668331,
-     "note": "unexpected perspective from inside a dishwasher combined with the surprise appearance of a pet."
-    },
-    {
-     "kind": "cover",
-     "date": "2026-12-21T13:21:07+00:00",
-     "account": "5.min.crafts",
-     "niche": "art and craft",
-     "url": "https://www.instagram.com/reel/DhNik1HgnMm/",
-     "rel": 9.7,
-     "views": 8094977,
-     "note": "the unusual process of creating footwear from unexpected household materials creates intense curiosity"
+     "date": "2026-11-22T14:00:05+00:00",
+     "account": "nick.digiovanni",
+     "niche": "food",
+     "url": "https://www.instagram.com/reel/DgC-EFchtBM/",
+     "rel": 12.26,
+     "views": 5278195,
+     "note": "Quick transformations each pay off within seconds, and the flag row shows more places are still coming."
     },
     {
      "kind": "watched",
-     "date": "2026-12-08T21:14:36+00:00",
-     "account": "devonrodriguezart",
-     "niche": "art and craft",
-     "url": "https://www.instagram.com/reel/Dgs8Ui_TwoF/",
-     "rel": 6.18,
-     "views": 2080964,
-     "note": "A likeness takes shape on an odd surface while its unaware model sits nearby, promising a reaction.",
-     "opening_words": "Keep Smiling"
-    },
-    {
-     "kind": "cover",
-     "date": "2026-12-17T13:12:02+00:00",
-     "account": "playstation",
-     "niche": "live and gaming",
-     "url": "https://www.instagram.com/reel/DhDQXHdkVai/",
-     "rel": 3.59,
-     "views": 6058261,
-     "note": "viewers are curious about the massive scale of industrial testing for consumer goods."
+     "date": "2026-12-21T21:00:05+00:00",
+     "account": "architecture_hunter",
+     "niche": "architecture",
+     "url": "https://www.instagram.com/reel/DhOZLvnh8d1/",
+     "rel": 3.22,
+     "views": 156876,
+     "note": "mesmerizing digital drawing techniques combined with smooth spatial transitions keep viewers hooked on the creative process"
     },
     {
      "kind": "watched",
-     "date": "2026-12-07T19:28:04+00:00",
-     "account": "unboxtherapy",
-     "niche": "technology",
-     "url": "https://www.instagram.com/reel/DgqLK3NOzWU/",
-     "rel": 3.48,
-     "views": 675482,
-     "note": "Layered packaging keeps promising another item inside, while the actual product is held back until late renders.",
-     "opening_words": "THE LORD OF THE RINGS x RingConn"
+     "date": "2026-11-23T15:52:40+00:00",
+     "account": "amauryguichon",
+     "niche": "food",
+     "url": "https://www.instagram.com/reel/DgFulPdO-G0/",
+     "rel": 2.15,
+     "views": 14806357,
+     "note": "viewers are fascinated by the incredible scale and detail of constructing complex functional appliances entirely out of chocolate."
     }
    ],
-   "score": 3.6
+   "score": 3.7
   },
   {
    "id": "scale-is-made-strangely-wrong",
@@ -4978,18 +4126,18 @@
    ],
    "local": false,
    "often_with": {
-    "one-unbroken-take-carries-the-change": 2,
-    "opening-pairs-things-that-don-t-belong": 1,
-    "trivial-act-staged-as-epic-drama": 1,
-    "sudden-mishap-just-as-things-settle": 1,
-    "first-impression-proves-completely-wrong": 1,
+    "reaction-badly-mismatched-to-the-stakes": 2,
+    "unbroken-visual-flow-between-moments": 2,
+    "last-moment-turn-flips-the-story": 2,
+    "open-on-something-that-needs-explaining": 1,
+    "early-reveal-overturns-the-first-view": 1,
     "chapter-icon-row-shows-progress": 1,
     "show-the-stages-from-raw-to-finished": 1,
     "watch-something-slowly-become-something-else": 1,
-    "coming-action-laid-out-from-start": 1,
+    "show-what-is-at-stake-upfront": 1,
     "each-step-escalates-the-last": 1,
     "careless-act-where-safety-matters-most": 1,
-    "total-calm-in-the-middle-of-chaos": 1
+    "start-with-things-already-underway": 1
    },
    "first_seen": "2026-11-22T14:00:05+00:00",
    "last_seen": "2026-12-22T00:02:16+00:00",
@@ -5041,123 +4189,193 @@
    "score": 3.4
   },
   {
-   "id": "each-shot-flows-visibly-into-the-next",
-   "category": "editing",
-   "name": "Each shot flows visibly into the next",
-   "mechanic": "Transitions connect shots through matching shapes or zooming into a picture inside the frame, so one becomes another.",
-   "why": "The seamless morph surprises the eye and pulls it onward.",
-   "how_to": "Turn a round clock into a wheel, or zoom into a photo that becomes the next scene.",
+   "id": "show-what-is-at-stake-upfront",
+   "category": "attention",
+   "name": "Show what is at stake upfront",
+   "mechanic": "The opening displays the goal, primed route, rival options or end result before the process starts.",
+   "why": "Viewers know what to expect, form a guess and stay to see how it turns out.",
+   "how_to": "In the first two seconds, show the finish line, contenders or final object with a short label, then start.",
    "added": "2026-12-23T12:48:37+00:00",
    "merged": [
-    "continuous-zoom-through-nested-pictures",
-    "match-cuts-link-similar-shapes-across-places"
-   ],
-   "reported": [
-    {
-     "kind": "reported",
-     "date": "2026-12-23T12:47:53+00:00",
-     "claim": "New Engen lists a photo-inside-a-photo zoom loop as the editing trick behind this week's recap Reels.",
-     "source": "Instagram Trends: December 2026 — Updated Weekly",
-     "url": "https://newengen.com/insights/instagram-trends/"
-    }
+    "challenge-or-goal-stated-on-screen-immediately",
+    "coming-action-laid-out-from-start",
+    "loaded-trigger-waits-in-plain-view",
+    "open-directly-with-the-finished-result",
+    "two-rivals-set-up-to-pick-between",
+    "whole-challenge-visible-from-frame-one"
    ],
    "stage": "watching",
    "stage_history": [
     {
      "stage": "watching",
-     "date": "2026-12-23T15:14:21+00:00"
+     "date": "2026-12-29T07:45:46+00:00"
     }
    ],
    "confidence": "low",
-   "hits": 1.0,
-   "ordinary": 2.0,
-   "lift": 0.42,
-   "lift_low": 0.11,
-   "accounts": 1,
+   "hits": 3.5,
+   "ordinary": 4.0,
+   "lift": 0.23,
+   "lift_low": 0.07,
+   "accounts": 4,
    "niches": [
-    "food"
+    "magic and tricks",
+    "memes and viral clips",
+    "sport and adventure"
    ],
    "local": false,
    "often_with": {
-    "confident-face-close-to-the-lens": 1,
-    "blocked-first-frame-suddenly-clears": 1,
-    "two-ways-of-living-side-by-side": 1
+    "each-step-escalates-the-last": 4,
+    "unbroken-visual-flow-between-moments": 2,
+    "reaction-badly-mismatched-to-the-stakes": 2,
+    "payoff-delayed-while-it-is-prepared": 1,
+    "scale-is-made-strangely-wrong": 1,
+    "careless-act-where-safety-matters-most": 1,
+    "show-the-stages-from-raw-to-finished": 1,
+    "changes-land-exactly-on-the-beat": 1
    },
-   "first_seen": "2026-12-17T18:01:45+00:00",
-   "last_seen": "2026-12-22T13:00:06+00:00",
+   "first_seen": "2026-11-27T19:50:07+00:00",
+   "last_seen": "2026-12-25T21:03:11+00:00",
    "ours": 0,
    "evidence": [
     {
      "kind": "watched",
-     "date": "2026-12-21T13:32:56+00:00",
-     "account": "ranveer.brar",
-     "niche": "food",
-     "url": "https://www.instagram.com/reel/DhNl81Wg8Py/",
-     "rel": 2.82,
-     "views": 746302,
-     "note": "The seamless wardrobe transition combined with charismatic energy and a catchy beat makes it engaging and satisfying to watch."
+     "date": "2026-12-24T21:11:20+00:00",
+     "account": "dudeperfect",
+     "niche": "sport and adventure",
+     "url": "https://www.instagram.com/reel/DhWItgfzQfr/",
+     "rel": 88.33,
+     "views": 1454175,
+     "note": "physical comedy, fast-paced action, and the suspense of who will mess up first keep viewers hooked",
+     "opening_words": "Don't Touch The Barrel"
     },
     {
-     "kind": "reported",
-     "date": "2026-12-23T12:47:53+00:00",
-     "claim": "New Engen lists a photo-inside-a-photo zoom loop as the editing trick behind this week's recap Reels.",
-     "source": "Instagram Trends: December 2026 — Updated Weekly",
-     "url": "https://newengen.com/insights/instagram-trends/"
+     "kind": "watched",
+     "date": "2026-12-08T15:56:30+00:00",
+     "account": "zachking",
+     "niche": "magic and tricks",
+     "url": "https://www.instagram.com/reel/DgsXyxexfwo/",
+     "rel": 10.16,
+     "views": 13886770,
+     "note": "A small chain reaction keeps growing in scale, so viewers stay to see how big and destructive it gets."
+    },
+    {
+     "kind": "watched",
+     "date": "2026-12-19T13:00:04+00:00",
+     "account": "redbull",
+     "niche": "sport and adventure",
+     "url": "https://www.instagram.com/reel/DhIYwH4Bw5v/",
+     "rel": 3.29,
+     "views": 11646172,
+     "note": "The dizzying height promises a drop, and the long preparation keeps postponing it, so viewers wait to see it happen."
+    },
+    {
+     "kind": "cover",
+     "date": "2026-12-25T21:03:11+00:00",
+     "account": "ladbible",
+     "niche": "memes and viral clips",
+     "url": "https://www.instagram.com/reel/DhYsab8htIf/",
+     "rel": 2.96,
+     "views": 1847531,
+     "note": "Curiosity about personal preferences regarding famous divisive foods keeps viewers engaged.",
+     "opening_words": "Oh!"
     }
    ],
-   "score": 2.0
+   "score": 0.9
+  },
+  {
+   "id": "one-way-contrasted-against-another",
+   "category": "storytelling",
+   "name": "One way contrasted against another",
+   "mechanic": "Two approaches, such as wrong and right, are shown in turn or side by side with their results.",
+   "why": "Viewers compare themselves with each version and want to know which does better.",
+   "how_to": "Have two characters tackle the same moment differently, alternating between them until the results separate clearly.",
+   "added": "2026-12-23T14:09:34+00:00",
+   "merged": [
+    "common-mistake-shown-then-corrected",
+    "rushing-world-set-against-one-calm-focus",
+    "two-choices-same-goal-outcomes-compared",
+    "two-ways-of-living-side-by-side"
+   ],
+   "stage": "watching",
+   "stage_history": [
+    {
+     "stage": "watching",
+     "date": "2026-12-29T07:45:46+00:00"
+    }
+   ],
+   "confidence": "low",
+   "hits": 0,
+   "ordinary": 3.0,
+   "lift": 0.1,
+   "lift_low": 0.01,
+   "accounts": 0,
+   "niches": [],
+   "local": false,
+   "often_with": {
+    "early-reveal-overturns-the-first-view": 1,
+    "unbroken-visual-flow-between-moments": 1,
+    "open-with-a-bold-claim": 1,
+    "opening-line-speaks-straight-to-you": 1
+   },
+   "first_seen": "2026-12-17T18:01:45+00:00",
+   "last_seen": "2026-12-22T12:52:09+00:00",
+   "ours": 1,
+   "evidence": [],
+   "score": 0.3
   }
  ],
  "measured": {
   "duration": {
-   "hit": 36.4,
-   "ordinary": 51.7,
+   "hit": 36.55,
+   "ordinary": 40.4,
    "ours": 24.0
   },
   "shot_s": {
-   "hit": 3.64,
-   "ordinary": 3.35,
+   "hit": 3.58,
+   "ordinary": 3.48,
    "ours": 2.4
   },
   "first_cut": {
-   "hit": 2.17,
+   "hit": 2.33,
    "ordinary": 2.92,
-   "ours": 2.29
+   "ours": 2.33
   },
   "motion": {
-   "hit": 2.64,
-   "ordinary": 2.88,
-   "ours": 2.22
+   "hit": 2.62,
+   "ordinary": 2.91,
+   "ours": 2.19
   },
   "opening_motion": {
-   "hit": 2.27,
-   "ordinary": 2.07,
-   "ours": 5.43
+   "hit": 2.25,
+   "ordinary": 2.05,
+   "ours": 5.33
   },
   "camera_moving": {
-   "hit": 59.5,
-   "ordinary": 82,
+   "hit": 78,
+   "ordinary": 86.0,
    "ours": null
   },
   "brightness": {
-   "hit": 42,
-   "ordinary": 40,
-   "ours": 34
+   "hit": 42.0,
+   "ordinary": 38.5,
+   "ours": 33.5
   },
   "colour": {
-   "hit": 32,
-   "ordinary": 32,
-   "ours": 51
+   "hit": 32.0,
+   "ordinary": 31.5,
+   "ours": 49.0
   }
  },
  "coverage": {
-  "food": 14,
-  "sport and adventure": 12,
-  "magic and tricks": 11,
-  "money": 11,
-  "comedy": 8,
+  "food": 15,
+  "sport and adventure": 14,
+  "magic and tricks": 13,
+  "money": 12,
+  "comedy": 10,
   "brands": 7,
   "big spectacle": 6,
+  "fitness and health": 5,
+  "technology": 5,
   "animation": 5,
   "learning and ideas": 5,
   "magic": 4,
@@ -5166,28 +4384,29 @@
   "cars": 4,
   "travel": 4,
   "art and craft": 3,
-  "fitness and health": 3,
-  "technology": 3,
   "design": 3,
   "live and gaming": 3,
   "satisfying": 2,
   "music and dance": 1,
-  "real people and stories": 1
+  "real people and stories": 1,
+  "memes and viral clips": 1
  },
  "totals": {
-  "hits": 77,
-  "ordinary": 41,
-  "ours": 15,
-  "watched": 110
+  "hits": 85,
+  "ordinary": 46,
+  "ours": 16,
+  "watched": 122
  },
- "round_at": "2026-12-28T09:13:03+00:00",
+ "round_at": "2026-12-29T07:45:46+00:00",
  "swapped_at": "2026-12-23T12:47:53+00:00",
- "errors": [],
+ "errors": [
+  "@chennaimemes: Invalid user id"
+ ],
  "panel": {
   "accounts": 104,
   "niches": 32,
-  "read": 96,
+  "read": 97,
   "with_files": 66
  },
- "updated": "2026-12-28T09:13:03+00:00"
+ "updated": "2026-12-29T07:45:46+00:00"
 }

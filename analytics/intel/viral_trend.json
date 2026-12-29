@@ -1,22 +1,22 @@
 {
  "schema": 1,
- "updated_at": "2026-12-29T03:03:27+00:00",
+ "updated_at": "2026-12-29T08:39:30+00:00",
  "reels": 2,
- "measured": 1,
+ "measured": 2,
  "other_reels": 13,
- "verdict": "Too early to say: 1 of 5 Viral Trend Reels measured.",
+ "verdict": "Too early to say: 2 of 5 Viral Trend Reels measured.",
  "views_effect": {
-  "n": 1,
-  "weight": 1,
-  "raw": 7.08,
-  "estimate": 1.63,
+  "n": 2,
+  "weight": 2,
+  "raw": 7.06,
+  "estimate": 2.19,
   "range80": [
-   0.97,
-   2.74
+   1.32,
+   3.61
   ],
   "range95": [
-   0.74,
-   3.61
+   1.01,
+   4.71
   ],
   "direction": "better",
   "confidence": "low"
@@ -25,40 +25,40 @@
   {
    "metric": "views",
    "label": "Views",
-   "viral": 1623,
+   "viral": 1634.0,
    "others": 200,
    "n": [
-    1,
+    2,
     13
    ]
   },
   {
    "metric": "reach",
    "label": "Accounts reached",
-   "viral": 1141,
+   "viral": 1088.5,
    "others": 163,
    "n": [
-    1,
+    2,
     13
    ]
   },
   {
    "metric": "hook_hold",
    "label": "Kept past 3 seconds",
-   "viral": 0.565,
+   "viral": 0.562,
    "others": 0.577,
    "n": [
-    1,
+    2,
     13
    ]
   },
   {
    "metric": "watch_through",
    "label": "Share of the Reel watched",
-   "viral": 0.675,
+   "viral": 0.7915000000000001,
    "others": 0.37,
    "n": [
-    1,
+    2,
     13
    ]
   },
@@ -68,7 +68,7 @@
    "viral": 0.0,
    "others": 0.0,
    "n": [
-    1,
+    2,
     13
    ]
   },
@@ -78,7 +78,7 @@
    "viral": 0.0,
    "others": 0.0,
    "n": [
-    1,
+    2,
     13
    ]
   }
@@ -102,8 +102,8 @@
    "permalink": "https://www.instagram.com/reel/Dhe2FjFMsox/",
    "hook": "I don't like how I look in this photo",
    "trend": "not-right-now-honey-i-don-t-like-how-i-look-in-this-photo",
-   "views": 249,
-   "score": null
+   "views": 1645,
+   "score": 8.31
   },
   {
    "media_id": "18082481090744476",
@@ -115,5 +115,5 @@
    "score": 8.37
   }
  ],
- "updated": "2026-12-29T03:03:27+00:00"
+ "updated": "2026-12-29T08:39:30+00:00"
 }

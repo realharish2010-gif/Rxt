@@ -32,11 +32,11 @@
    "seen": "video",
    "by": "gemini",
    "patterns": [
-    "opening-pairs-things-that-don-t-belong",
+    "open-on-something-that-needs-explaining",
     "scale-is-made-strangely-wrong",
-    "trivial-act-staged-as-epic-drama",
-    "one-unbroken-take-carries-the-change",
-    "sudden-mishap-just-as-things-settle"
+    "reaction-badly-mismatched-to-the-stakes",
+    "unbroken-visual-flow-between-moments",
+    "last-moment-turn-flips-the-story"
    ]
   },
   {
@@ -70,8 +70,8 @@
    "seen": "video",
    "by": "gemini",
    "patterns": [
-    "visible-count-leads-to-the-answer",
-    "on-screen-text-builds-beat-by-beat"
+    "visible-progress-toward-a-point-ahead",
+    "changes-land-exactly-on-the-beat"
    ]
   },
   {
@@ -105,7 +105,7 @@
    "seen": "frames",
    "by": "claude",
    "patterns": [
-    "split-screen-previews-several-trials-underway",
+    "start-with-things-already-underway",
     "numbers-made-visible-on-screen",
     "locked-framing-only-the-variable-changes",
     "each-repeat-fails-or-reacts-differently"
@@ -142,7 +142,7 @@
    "seen": "frames",
    "by": "claude",
    "patterns": [
-    "trivial-act-staged-as-epic-drama",
+    "reaction-badly-mismatched-to-the-stakes",
     "character-panels-slide-in-side-by-side",
     "numbers-made-visible-on-screen",
     "calm-line-met-by-intense-close-up"
@@ -178,7 +178,7 @@
    "seen": "frames",
    "by": "claude",
    "patterns": [
-    "first-impression-proves-completely-wrong",
+    "early-reveal-overturns-the-first-view",
     "chapter-icon-row-shows-progress",
     "show-the-stages-from-raw-to-finished",
     "watch-something-slowly-become-something-else",
@@ -215,7 +215,7 @@
    "seen": "frames",
    "by": "claude",
    "patterns": [
-    "one-unbroken-take-carries-the-change",
+    "unbroken-visual-flow-between-moments",
     "plain-look-snaps-to-spectacular",
     "ordinary-worker-faces-absurd-silent-crowd"
    ]
@@ -251,10 +251,10 @@
    "seen": "frames",
    "by": "claude",
    "patterns": [
-    "open-on-an-unexplained-or-hidden-thing",
-    "secret-work-intercut-with-unaware-subject",
+    "open-on-something-that-needs-explaining",
+    "payoff-delayed-while-it-is-prepared",
     "watch-something-slowly-become-something-else",
-    "cycle-restarts-right-after-payoff"
+    "ending-rolls-straight-into-a-restart"
    ]
   },
   {
@@ -287,9 +287,9 @@
    "seen": "frames",
    "by": "claude",
    "patterns": [
-    "coming-action-laid-out-from-start",
-    "main-payoff-held-back-until-late",
-    "one-unbroken-take-carries-the-change"
+    "show-what-is-at-stake-upfront",
+    "payoff-delayed-while-it-is-prepared",
+    "unbroken-visual-flow-between-moments"
    ]
   },
   {
@@ -324,12 +324,11 @@
    "by": "claude",
    "patterns": [
     "open-with-a-bold-claim",
-    "failures-first-show-how-hard-it-is",
-    "help-refused-just-before-the-attempt",
-    "on-screen-text-builds-beat-by-beat",
+    "doubt-raised-before-the-success",
+    "changes-land-exactly-on-the-beat",
     "one-bright-colour-marks-the-key-figure",
     "doubter-or-rival-is-visibly-won-over",
-    "information-performed-by-characters"
+    "information-acted-out-as-live-drama"
    ]
   },
   {
@@ -362,7 +361,7 @@
    "seen": "frames",
    "by": "claude",
    "patterns": [
-    "drop-into-an-exchange-already-happening",
+    "start-with-things-already-underway",
     "high-status-person-fumbles-a-humble-task",
     "promotion-hidden-inside-entertainment"
    ]
@@ -397,12 +396,12 @@
    "seen": "frames",
    "by": "claude",
    "patterns": [
-    "coming-action-laid-out-from-start",
+    "show-what-is-at-stake-upfront",
     "each-step-escalates-the-last",
-    "one-unbroken-take-carries-the-change",
+    "unbroken-visual-flow-between-moments",
     "scale-is-made-strangely-wrong",
     "careless-act-where-safety-matters-most",
-    "total-calm-in-the-middle-of-chaos"
+    "reaction-badly-mismatched-to-the-stakes"
    ]
   },
   {
@@ -435,12 +434,11 @@
    "seen": "frames",
    "by": "claude",
    "patterns": [
-    "big-motion-in-the-very-first-frame",
-    "ground-drops-away-seconds-in",
-    "target-visibly-waits-ahead",
-    "one-unbroken-take-carries-the-change",
-    "horizon-tumbles-while-limbs-stay-framed",
-    "shadow-shows-the-unseen-performer",
+    "start-with-things-already-underway",
+    "early-reveal-overturns-the-first-view",
+    "visible-progress-toward-a-point-ahead",
+    "unbroken-visual-flow-between-moments",
+    "first-person-view-shows-your-own-body",
     "long-calm-exhale-after-the-peak"
    ]
   },
@@ -475,8 +473,8 @@
    "seen": "frames",
    "by": "claude",
    "patterns": [
-    "open-on-an-unexplained-or-hidden-thing",
-    "main-payoff-held-back-until-late",
+    "open-on-something-that-needs-explaining",
+    "payoff-delayed-while-it-is-prepared",
     "plain-look-snaps-to-spectacular",
     "item-framed-as-part-of-a-quest"
    ]
@@ -611,8 +609,8 @@
    "seen": "video",
    "by": "gemini",
    "patterns": [
-    "humble-person-turns-out-impressive",
-    "action-and-cuts-locked-to-music"
+    "doubt-raised-before-the-success",
+    "changes-land-exactly-on-the-beat"
    ]
   },
   {
@@ -751,7 +749,7 @@
    "seen": "video",
    "by": "gemini",
    "patterns": [
-    "blocked-first-frame-suddenly-clears",
+    "early-reveal-overturns-the-first-view",
     "one-inner-line-passes-between-people",
     "lead-viewer-to-judge-then-turn-it",
     "same-flaw-repeats-up-every-rank"
@@ -822,9 +820,9 @@
    "seen": "video",
    "by": "gemini",
    "patterns": [
-    "big-motion-in-the-very-first-frame",
+    "start-with-things-already-underway",
     "scale-is-made-strangely-wrong",
-    "huge-spectacle-shrinks-to-small-item"
+    "last-moment-turn-flips-the-story"
    ]
   },
   {
@@ -956,7 +954,7 @@
    "seen": "video",
    "by": "gemini",
    "patterns": [
-    "action-and-cuts-locked-to-music",
+    "changes-land-exactly-on-the-beat",
     "serious-speech-remixed-into-a-song"
    ]
   },
@@ -1012,7 +1010,7 @@
    "seen": "cover",
    "by": "gemini",
    "patterns": [
-    "open-on-an-unexplained-or-hidden-thing"
+    "open-on-something-that-needs-explaining"
    ]
   },
   {
@@ -1035,7 +1033,7 @@
    "seen": "cover",
    "by": "gemini",
    "patterns": [
-    "opening-pairs-things-that-don-t-belong"
+    "open-on-something-that-needs-explaining"
    ]
   },
   {
@@ -1069,7 +1067,7 @@
    "seen": "video",
    "by": "gemini",
    "patterns": [
-    "big-motion-in-the-very-first-frame",
+    "start-with-things-already-underway",
     "cut-to-borrowed-epic-as-comparison"
    ]
   },
@@ -1103,7 +1101,7 @@
    "seen": "video",
    "by": "gemini",
    "patterns": [
-    "big-motion-in-the-very-first-frame",
+    "start-with-things-already-underway",
     "each-step-escalates-the-last"
    ]
   },
@@ -1273,7 +1271,7 @@
    "seen": "video",
    "by": "gemini",
    "patterns": [
-    "drop-into-an-exchange-already-happening",
+    "start-with-things-already-underway",
     "each-step-escalates-the-last",
     "promotion-hidden-inside-entertainment"
    ]
@@ -1309,7 +1307,7 @@
    "seen": "video",
    "by": "gemini",
    "patterns": [
-    "visible-count-leads-to-the-answer",
+    "visible-progress-toward-a-point-ahead",
     "cut-from-real-scene-into-device-screen",
     "doubter-or-rival-is-visibly-won-over"
    ]
@@ -1344,9 +1342,9 @@
    "seen": "video",
    "by": "gemini",
    "patterns": [
-    "blocked-first-frame-suddenly-clears",
-    "each-shot-flows-visibly-into-the-next",
-    "two-ways-of-living-side-by-side"
+    "early-reveal-overturns-the-first-view",
+    "unbroken-visual-flow-between-moments",
+    "one-way-contrasted-against-another"
    ]
   },
   {
@@ -1414,7 +1412,7 @@
    "by": "gemini",
    "patterns": [
     "common-belief-set-against-the-fact",
-    "on-screen-text-builds-beat-by-beat"
+    "changes-land-exactly-on-the-beat"
    ]
   },
   {
@@ -1582,8 +1580,8 @@
    "seen": "video",
    "by": "gemini",
    "patterns": [
-    "opening-pairs-things-that-don-t-belong",
-    "roles-swap-between-doer-and-done-to"
+    "open-on-something-that-needs-explaining",
+    "last-moment-turn-flips-the-story"
    ]
   },
   {
@@ -1617,7 +1615,7 @@
    "by": "gemini",
    "patterns": [
     "screen-fiction-breaks-into-real-life",
-    "total-calm-in-the-middle-of-chaos"
+    "reaction-badly-mismatched-to-the-stakes"
    ]
   },
   {
@@ -1651,7 +1649,7 @@
    "seen": "video",
    "by": "gemini",
    "patterns": [
-    "humble-person-turns-out-impressive"
+    "doubt-raised-before-the-success"
    ]
   },
   {
@@ -1687,7 +1685,7 @@
    "patterns": [
     "open-with-a-bold-claim",
     "famous-person-s-case-carries-a-common-problem",
-    "information-performed-by-characters",
+    "information-acted-out-as-live-drama",
     "put-the-viewer-inside-a-what-if"
    ]
   },
@@ -1831,7 +1829,7 @@
    "by": "gemini",
    "patterns": [
     "each-step-escalates-the-last",
-    "trivial-act-staged-as-epic-drama"
+    "reaction-badly-mismatched-to-the-stakes"
    ]
   },
   {
@@ -1896,7 +1894,7 @@
    "seen": "video",
    "by": "gemini",
    "patterns": [
-    "big-motion-in-the-very-first-frame"
+    "start-with-things-already-underway"
    ]
   },
   {
@@ -1965,10 +1963,10 @@
    "seen": "video",
    "by": "gemini",
    "patterns": [
-    "open-on-an-unexplained-or-hidden-thing",
-    "sudden-mishap-just-as-things-settle",
+    "open-on-something-that-needs-explaining",
+    "last-moment-turn-flips-the-story",
     "time-jump-cut-reveals-what-changed",
-    "information-performed-by-characters"
+    "information-acted-out-as-live-drama"
    ]
   },
   {
@@ -2003,7 +2001,7 @@
    "by": "gemini",
    "patterns": [
     "opening-line-speaks-straight-to-you",
-    "two-ways-of-living-side-by-side",
+    "one-way-contrasted-against-another",
     "counterintuitive-result-overturns-the-obvious-bet"
    ]
   },
@@ -2037,7 +2035,7 @@
    "seen": "video",
    "by": "gemini",
    "patterns": [
-    "open-on-an-unexplained-or-hidden-thing"
+    "open-on-something-that-needs-explaining"
    ]
   },
   {
@@ -2134,7 +2132,7 @@
    "seen": "video",
    "by": "gemini",
    "patterns": [
-    "action-and-cuts-locked-to-music"
+    "changes-land-exactly-on-the-beat"
    ]
   },
   {
@@ -2200,7 +2198,7 @@
    "seen": "video",
    "by": "gemini",
    "patterns": [
-    "one-unbroken-take-carries-the-change"
+    "unbroken-visual-flow-between-moments"
    ]
   },
   {
@@ -2234,7 +2232,7 @@
    "seen": "video",
    "by": "gemini",
    "patterns": [
-    "drop-into-an-exchange-already-happening"
+    "start-with-things-already-underway"
    ]
   },
   {
@@ -2292,7 +2290,7 @@
    "seen": "video",
    "by": "gemini",
    "patterns": [
-    "opening-pairs-things-that-don-t-belong"
+    "open-on-something-that-needs-explaining"
    ]
   },
   {
@@ -2357,7 +2355,7 @@
    "seen": "video",
    "by": "gemini",
    "patterns": [
-    "data-race-animates-changing-ranks"
+    "information-acted-out-as-live-drama"
    ]
   },
   {
@@ -2423,7 +2421,7 @@
    "seen": "video",
    "by": "gemini",
    "patterns": [
-    "action-and-cuts-locked-to-music"
+    "changes-land-exactly-on-the-beat"
    ]
   },
   {
@@ -2458,7 +2456,7 @@
    "by": "gemini",
    "patterns": [
     "opening-line-speaks-straight-to-you",
-    "action-and-cuts-locked-to-music",
+    "changes-land-exactly-on-the-beat",
     "uncannily-specific-moment-viewers-recognise"
    ]
   },
@@ -2493,8 +2491,8 @@
    "seen": "video",
    "by": "gemini",
    "patterns": [
-    "action-and-cuts-locked-to-music",
-    "information-performed-by-characters"
+    "changes-land-exactly-on-the-beat",
+    "information-acted-out-as-live-drama"
    ]
   },
   {
@@ -2529,7 +2527,7 @@
    "by": "gemini",
    "patterns": [
     "opening-line-speaks-straight-to-you",
-    "secret-work-intercut-with-unaware-subject",
+    "payoff-delayed-while-it-is-prepared",
     "lead-viewer-to-judge-then-turn-it"
    ]
   },
@@ -2563,7 +2561,7 @@
    "seen": "video",
    "by": "gemini",
    "patterns": [
-    "action-and-cuts-locked-to-music"
+    "changes-land-exactly-on-the-beat"
    ]
   },
   {
@@ -2731,8 +2729,8 @@
    "seen": "video",
    "by": "gemini",
    "patterns": [
-    "visible-count-leads-to-the-answer",
-    "trivial-act-staged-as-epic-drama"
+    "visible-progress-toward-a-point-ahead",
+    "reaction-badly-mismatched-to-the-stakes"
    ]
   },
   {
@@ -2766,7 +2764,7 @@
    "seen": "video",
    "by": "gemini",
    "patterns": [
-    "action-and-cuts-locked-to-music",
+    "changes-land-exactly-on-the-beat",
     "each-repeat-fails-or-reacts-differently"
    ]
   },
@@ -2800,7 +2798,7 @@
    "seen": "video",
    "by": "gemini",
    "patterns": [
-    "opening-pairs-things-that-don-t-belong",
+    "open-on-something-that-needs-explaining",
     "show-the-stages-from-raw-to-finished"
    ]
   },
@@ -2866,7 +2864,7 @@
    "seen": "video",
    "by": "gemini",
    "patterns": [
-    "action-and-cuts-locked-to-music",
+    "changes-land-exactly-on-the-beat",
     "plain-look-snaps-to-spectacular"
    ]
   },
@@ -2901,7 +2899,7 @@
    "seen": "video",
    "by": "gemini",
    "patterns": [
-    "coming-action-laid-out-from-start",
+    "show-what-is-at-stake-upfront",
     "each-step-escalates-the-last"
    ]
   },
@@ -3007,7 +3005,7 @@
     "opening-line-speaks-straight-to-you",
     "show-the-stages-from-raw-to-finished",
     "uncannily-specific-moment-viewers-recognise",
-    "action-and-cuts-locked-to-music"
+    "changes-land-exactly-on-the-beat"
    ]
   },
   {
@@ -3109,8 +3107,8 @@
    "seen": "video",
    "by": "gemini",
    "patterns": [
-    "opening-pairs-things-that-don-t-belong",
-    "action-and-cuts-locked-to-music"
+    "open-on-something-that-needs-explaining",
+    "changes-land-exactly-on-the-beat"
    ]
   },
   {
@@ -3143,7 +3141,7 @@
    "seen": "video",
    "by": "gemini",
    "patterns": [
-    "big-motion-in-the-very-first-frame",
+    "start-with-things-already-underway",
     "each-step-escalates-the-last"
    ]
   },
@@ -3177,7 +3175,7 @@
    "seen": "video",
    "by": "gemini",
    "patterns": [
-    "side-by-side-split-screen-reveals-the-illusion"
+    "show-a-version-beside-its-source"
    ]
   },
   {
@@ -3245,8 +3243,8 @@
    "seen": "video",
    "by": "gemini",
    "patterns": [
-    "big-motion-in-the-very-first-frame",
-    "main-payoff-held-back-until-late"
+    "start-with-things-already-underway",
+    "payoff-delayed-while-it-is-prepared"
    ]
   },
   {
@@ -3269,7 +3267,7 @@
    "seen": "cover",
    "by": "gemini",
    "patterns": [
-    "open-on-an-unexplained-or-hidden-thing"
+    "open-on-something-that-needs-explaining"
    ]
   },
   {
@@ -3293,7 +3291,7 @@
    "seen": "cover",
    "by": "gemini",
    "patterns": [
-    "opening-pairs-things-that-don-t-belong"
+    "open-on-something-that-needs-explaining"
    ]
   },
   {
@@ -3316,7 +3314,7 @@
    "seen": "cover",
    "by": "gemini",
    "patterns": [
-    "drop-into-an-exchange-already-happening",
+    "start-with-things-already-underway",
     "harsh-outside-verdict-answered-by-reassurance"
    ]
   },
@@ -3351,7 +3349,7 @@
    "seen": "video",
    "by": "gemini",
    "patterns": [
-    "open-directly-with-the-finished-result",
+    "show-what-is-at-stake-upfront",
     "show-the-stages-from-raw-to-finished"
    ]
   },
@@ -3385,9 +3383,9 @@
    "seen": "video",
    "by": "gemini",
    "patterns": [
-    "coming-action-laid-out-from-start",
+    "show-what-is-at-stake-upfront",
     "each-step-escalates-the-last",
-    "total-calm-in-the-middle-of-chaos"
+    "reaction-badly-mismatched-to-the-stakes"
    ]
   },
   {
@@ -3422,8 +3420,8 @@
    "by": "gemini",
    "patterns": [
     "open-with-a-bold-claim",
-    "visible-count-leads-to-the-answer",
-    "on-screen-text-builds-beat-by-beat"
+    "visible-progress-toward-a-point-ahead",
+    "changes-land-exactly-on-the-beat"
    ]
   },
   {
@@ -3456,7 +3454,7 @@
    "seen": "video",
    "by": "gemini",
    "patterns": [
-    "big-motion-in-the-very-first-frame",
+    "start-with-things-already-underway",
     "each-step-escalates-the-last"
    ]
   },
@@ -3492,7 +3490,7 @@
    "by": "gemini",
    "patterns": [
     "opening-line-speaks-straight-to-you",
-    "petty-revenge-delivers-the-final-punchline"
+    "sudden-petty-meanness-for-a-laugh"
    ]
   },
   {
@@ -3558,7 +3556,7 @@
    "seen": "video",
    "by": "gemini",
    "patterns": [
-    "ground-drops-away-seconds-in"
+    "early-reveal-overturns-the-first-view"
    ]
   },
   {
@@ -3629,7 +3627,7 @@
    "by": "gemini",
    "patterns": [
     "open-with-a-bold-claim",
-    "one-unbroken-take-carries-the-change"
+    "unbroken-visual-flow-between-moments"
    ]
   },
   {
@@ -3698,7 +3696,7 @@
    "by": "gemini",
    "patterns": [
     "open-with-a-bold-claim",
-    "action-and-cuts-locked-to-music"
+    "changes-land-exactly-on-the-beat"
    ]
   },
   {
@@ -3732,8 +3730,8 @@
    "seen": "video",
    "by": "gemini",
    "patterns": [
-    "drop-into-an-exchange-already-happening",
-    "petty-revenge-delivers-the-final-punchline"
+    "start-with-things-already-underway",
+    "sudden-petty-meanness-for-a-laugh"
    ]
   },
   {
@@ -3766,7 +3764,7 @@
    "seen": "video",
    "by": "gemini",
    "patterns": [
-    "big-motion-in-the-very-first-frame"
+    "start-with-things-already-underway"
    ]
   },
   {
@@ -3800,7 +3798,7 @@
    "seen": "video",
    "by": "gemini",
    "patterns": [
-    "big-motion-in-the-very-first-frame"
+    "start-with-things-already-underway"
    ]
   },
   {
@@ -3834,7 +3832,7 @@
    "seen": "video",
    "by": "gemini",
    "patterns": [
-    "big-motion-in-the-very-first-frame"
+    "start-with-things-already-underway"
    ]
   },
   {
@@ -3905,7 +3903,7 @@
    "by": "gemini",
    "patterns": [
     "open-with-a-bold-claim",
-    "two-ways-of-living-side-by-side"
+    "one-way-contrasted-against-another"
    ]
   },
   {
@@ -3971,7 +3969,7 @@
    "seen": "video",
    "by": "gemini",
    "patterns": [
-    "each-shot-flows-visibly-into-the-next"
+    "unbroken-visual-flow-between-moments"
    ]
   },
   {
@@ -4009,7 +4007,7 @@
    "seen": "video",
    "by": "gemini",
    "patterns": [
-    "challenge-or-goal-stated-on-screen-immediately",
+    "show-what-is-at-stake-upfront",
     "each-step-escalates-the-last"
    ]
   },
@@ -4048,8 +4046,8 @@
    "seen": "video",
    "by": "gemini",
    "patterns": [
-    "opening-on-a-vast-gathered-crowd",
-    "one-unbroken-take-carries-the-change"
+    "a-mass-of-figures-fills-frame-one",
+    "unbroken-visual-flow-between-moments"
    ]
   },
   {
@@ -4087,8 +4085,8 @@
    "seen": "video",
    "by": "gemini",
    "patterns": [
-    "opening-pairs-things-that-don-t-belong",
-    "action-and-cuts-locked-to-music"
+    "open-on-something-that-needs-explaining",
+    "changes-land-exactly-on-the-beat"
    ]
   },
   {
@@ -4131,8 +4129,8 @@
    "seen": "video",
    "by": "gemini",
    "patterns": [
-    "opening-pairs-things-that-don-t-belong",
-    "visible-count-leads-to-the-answer",
+    "open-on-something-that-needs-explaining",
+    "visible-progress-toward-a-point-ahead",
     "numbers-made-visible-on-screen",
     "person-acts-as-a-machine-or-object"
    ]
@@ -4175,7 +4173,7 @@
    "seen": "video",
    "by": "gemini",
    "patterns": [
-    "big-motion-in-the-very-first-frame"
+    "start-with-things-already-underway"
    ]
   },
   {
@@ -4214,7 +4212,7 @@
    "by": "gemini",
    "patterns": [
     "confident-face-close-to-the-lens",
-    "each-shot-flows-visibly-into-the-next"
+    "unbroken-visual-flow-between-moments"
    ]
   },
   {
@@ -4253,9 +4251,9 @@
    "seen": "video",
    "by": "gemini",
    "patterns": [
-    "forbidden-words-from-an-unexpected-mouth",
+    "open-on-something-that-needs-explaining",
     "each-step-escalates-the-last",
-    "sudden-mild-cruelty-from-the-unexpected"
+    "sudden-petty-meanness-for-a-laugh"
    ]
   },
   {
@@ -4336,7 +4334,7 @@
    "by": "gemini",
    "patterns": [
     "opening-line-speaks-straight-to-you",
-    "action-and-cuts-locked-to-music"
+    "changes-land-exactly-on-the-beat"
    ]
   },
   {
@@ -4373,9 +4371,9 @@
    "seen": "video",
    "by": "gemini",
    "patterns": [
-    "row-of-identical-figures-fills-opening",
-    "one-unbroken-take-carries-the-change",
-    "seamless-loop-with-no-visible-ending"
+    "a-mass-of-figures-fills-frame-one",
+    "unbroken-visual-flow-between-moments",
+    "ending-rolls-straight-into-a-restart"
    ]
   },
   {
@@ -4456,7 +4454,7 @@
    "by": "gemini",
    "patterns": [
     "opening-line-speaks-straight-to-you",
-    "common-mistake-shown-then-corrected"
+    "one-way-contrasted-against-another"
    ]
   },
   {
@@ -4498,7 +4496,7 @@
    "seen": "video",
    "by": "gemini",
    "patterns": [
-    "drop-into-an-exchange-already-happening",
+    "start-with-things-already-underway",
     "high-status-person-fumbles-a-humble-task"
    ]
   },
@@ -4537,7 +4535,7 @@
    "seen": "video",
    "by": "gemini",
    "patterns": [
-    "information-performed-by-characters"
+    "information-acted-out-as-live-drama"
    ]
   },
   {
@@ -4578,9 +4576,564 @@
    "seen": "video",
    "by": "gemini",
    "patterns": [
-    "information-performed-by-characters"
+    "information-acted-out-as-live-drama"
    ]
+  },
+  {
+   "id": "18107204225422606",
+   "group": "hit",
+   "account": "gymshark",
+   "niche": "fitness and health",
+   "url": "https://www.instagram.com/reel/DhYfxrshvT8/",
+   "posted": "2026-12-25T19:11:33+00:00",
+   "watched_at": "2026-12-29T07:44:55+00:00",
+   "rel": 19.44,
+   "views": 876663,
+   "opening_words": "the only place on our Christmas wishlist",
+   "subject": "gym decorated with Christmas lights",
+   "environment": "weight training gym at night",
+   "look": "dark atmosphere with glowing multi-colored fairy lights",
+   "camera": "smooth forward tracking shots of decorated gym equipment",
+   "story": "pan across workout equipment adorned in lights, revealing a festive gym environment",
+   "ending": "final shot of glowing workout racks in the dark gym",
+   "why": "unexpected holiday transformation of a standard gym space catches attention",
+   "measured": {
+    "camera": {
+     "sideways": 0.84,
+     "still": 0.16
+    },
+    "camera_moving": 84,
+    "duration": 7.4,
+    "cuts": 3,
+    "shot_s": 1.85,
+    "first_cut": 0.33,
+    "motion": 2.32,
+    "opening_motion": 1.85,
+    "brightness": 12,
+    "colour": 65
+   },
+   "seen": "video",
+   "by": "gemini",
+   "patterns": [
+    "open-on-something-that-needs-explaining",
+    "plain-look-snaps-to-spectacular"
+   ]
+  },
+  {
+   "id": "18348731503278790",
+   "group": "hit",
+   "account": "cznburak",
+   "niche": "food",
+   "url": "https://www.instagram.com/reel/DhTKmVjogbe/",
+   "posted": "2026-12-23T17:30:01+00:00",
+   "watched_at": "2026-12-29T07:44:55+00:00",
+   "rel": 7.88,
+   "views": 9723118,
+   "subject": "two men reenacting a cartoon scene",
+   "environment": "living room and terrace dining area",
+   "look": "warm lighting, natural colours, indoor and outdoor settings",
+   "camera": "mostly static medium shots with occasional panning",
+   "story": "men hold up a picture of a pose, transition to acting it out in a terrace, sit at table, sharpen knives enthusiastically, then cartoon clip plays",
+   "ending": "cuts to a cartoon clip of a cat sharpening cutlery excitedly",
+   "why": "humorous reenactment of a classic cartoon combined with live-action cosplay keeps viewers entertained",
+   "measured": {
+    "camera": {
+     "sideways": 0.45,
+     "up or down": 0.36,
+     "still": 0.2
+    },
+    "camera_moving": 80,
+    "duration": 20.1,
+    "cuts": 2,
+    "shot_s": 6.69,
+    "first_cut": 7.17,
+    "motion": 2.02,
+    "opening_motion": 1.08,
+    "brightness": 27,
+    "colour": 48
+   },
+   "seen": "video",
+   "by": "gemini",
+   "patterns": [
+    "cut-to-borrowed-epic-as-comparison",
+    "show-a-version-beside-its-source"
+   ]
+  },
+  {
+   "id": "17921921388522393",
+   "group": "hit",
+   "account": "riswan_freestyle",
+   "niche": "sport and adventure",
+   "url": "https://www.instagram.com/reel/DgXfSC4T7KR/",
+   "posted": "2026-11-30T13:18:08+00:00",
+   "watched_at": "2026-12-29T07:44:55+00:00",
+   "rel": 4.92,
+   "views": 2359943,
+   "subject": "talented teenager performs football skills on stage",
+   "environment": "large indoor awards ceremony stage with large screen",
+   "look": "bright stage lighting with blue screen backdrop and colorful accents",
+   "camera": "mix of steady wide shots and shaky handheld tracking angles",
+   "story": "a young man walks on stage accepting an award, performs impressive football juggling tricks, and gets celebrated.",
+   "ending": "the young man finishes his routine with a celebratory football trick and smile.",
+   "why": "viewers stay to witness the incredible football juggling skills and the high-energy stage performance.",
+   "measured": {
+    "camera": {
+     "still": 0.57,
+     "sideways": 0.43
+    },
+    "camera_moving": 43,
+    "duration": 36.8,
+    "cuts": 6,
+    "shot_s": 5.26,
+    "first_cut": 2.67,
+    "motion": 4.04,
+    "opening_motion": 7.54,
+    "brightness": 40,
+    "colour": 43
+   },
+   "seen": "video",
+   "by": "gemini",
+   "patterns": [
+    "start-with-things-already-underway",
+    "changes-land-exactly-on-the-beat",
+    "past-feats-intercut-with-the-live-moment"
+   ]
+  },
+  {
+   "id": "17920393803534777",
+   "group": "hit",
+   "account": "adamw",
+   "niche": "comedy",
+   "url": "https://www.instagram.com/reel/DgQbn6CStkt/",
+   "posted": "2026-11-27T19:33:17+00:00",
+   "watched_at": "2026-12-29T07:44:55+00:00",
+   "rel": 3.95,
+   "views": 44106813,
+   "opening_words": "You've been playing this game.",
+   "subject": "A gamer plays video games using AR glasses.",
+   "environment": "A modern well-lit living room.",
+   "look": "Natural bright light with a clean home aesthetic.",
+   "camera": "Dynamic mix of tracking shots, pans, and first-person POVs.",
+   "story": "A man's screens keep getting smashed by a woman. He gets AR glasses, plays anywhere, and continues gaming unnoticed.",
+   "ending": "He games in peace while wearing AR glasses on the couch.",
+   "why": "Humor and frustration escalate quickly with unexpected plot twists involving hidden gaming setups.",
+   "measured": {
+    "camera": {
+     "sideways": 0.46,
+     "push-in": 0.18,
+     "still": 0.17,
+     "up or down": 0.1,
+     "pull-back": 0.09
+    },
+    "camera_moving": 83,
+    "duration": 45.8,
+    "cuts": 19,
+    "shot_s": 2.29,
+    "first_cut": 3.83,
+    "motion": 3.57,
+    "opening_motion": 3.78,
+    "brightness": 46,
+    "colour": 22
+   },
+   "seen": "video",
+   "by": "gemini",
+   "patterns": [
+    "start-with-things-already-underway",
+    "each-step-escalates-the-last",
+    "reaction-badly-mismatched-to-the-stakes"
+   ]
+  },
+  {
+   "id": "18033150038927073",
+   "group": "hit",
+   "account": "zachking",
+   "niche": "magic and tricks",
+   "url": "https://www.instagram.com/reel/DhA5h02h9op/",
+   "posted": "2026-12-16T15:14:06+00:00",
+   "watched_at": "2026-12-29T07:44:55+00:00",
+   "rel": 3.62,
+   "views": 5823290,
+   "subject": "man demonstrates AI generated video content reality",
+   "environment": "living room",
+   "look": "bright natural indoor lighting, warm tones",
+   "camera": "handheld tracking shot, slightly shaky motion",
+   "story": "a man complains about AI videos, then interacts with floating glitch objects, causing chaos as other people appear and tackle him",
+   "ending": "another person reveals it was a setup, tagging the video as AI content",
+   "why": "the seamless blend of physical stunts with visual effects keeps viewers guessing what is real and what is AI",
+   "measured": {
+    "camera": {
+     "shaky": 1.0
+    },
+    "camera_moving": 100,
+    "duration": 16.8,
+    "cuts": 0,
+    "shot_s": 16.75,
+    "first_cut": null,
+    "motion": 7.01,
+    "opening_motion": 3.68,
+    "brightness": 43,
+    "colour": 40
+   },
+   "seen": "video",
+   "by": "gemini",
+   "patterns": [
+    "open-on-something-that-needs-explaining",
+    "each-step-escalates-the-last"
+   ]
+  },
+  {
+   "id": "18200371327407181",
+   "group": "hit",
+   "account": "unboxtherapy",
+   "niche": "technology",
+   "url": "https://www.instagram.com/reel/DgYQW8Nu7Go/",
+   "posted": "2026-11-30T20:26:01+00:00",
+   "watched_at": "2026-12-29T07:44:55+00:00",
+   "rel": 2.47,
+   "views": 480780,
+   "opening_words": "So the AEKE S1 Pro is a smart home gym",
+   "subject": "reviewing a compact smart home gym system",
+   "environment": "modern brightly lit minimalist studio space",
+   "look": "clean high-tech aesthetic with purple accent lighting",
+   "camera": "steady close-up shots tracking setup and interface actions",
+   "story": "unfolds the gym equipment setup demonstrates various adjustments displays app assessment features guides through workout routines showcases versatility and folds it away",
+   "ending": "the presenter folds the gym system back up neatly into position",
+   "why": "viewers stay to see how a full home gym can fold into such a compact and smart unit",
+   "measured": {
+    "camera": {
+     "still": 0.57,
+     "push-in": 0.15,
+     "pull-back": 0.1,
+     "sideways": 0.1,
+     "up or down": 0.05,
+     "shaky": 0.04
+    },
+    "camera_moving": 43,
+    "duration": 90.0,
+    "cuts": 30,
+    "shot_s": 2.9,
+    "first_cut": 3.92,
+    "motion": 1.15,
+    "opening_motion": 0.68,
+    "brightness": 31,
+    "colour": 27
+   },
+   "seen": "video",
+   "by": "gemini",
+   "patterns": [
+    "start-with-things-already-underway",
+    "one-bright-colour-marks-the-key-figure"
+   ]
+  },
+  {
+   "id": "17983148004179434",
+   "group": "hit",
+   "account": "ankurwarikoo",
+   "niche": "money",
+   "url": "https://www.instagram.com/reel/DhZmU-sKHyv/",
+   "posted": "2026-12-26T05:27:36+00:00",
+   "watched_at": "2026-12-29T07:44:55+00:00",
+   "rel": 2.37,
+   "views": 458743,
+   "opening_words": "5 unusual financial decisions",
+   "subject": "unconventional family financial decisions discussed by couple",
+   "environment": "home with bookshelves in background",
+   "look": "bright indoor lighting, casual appearance, bookshelf with props",
+   "camera": "mostly static medium shot, occasional closeups of props",
+   "story": "couple presents five unusual financial decisions: no real estate, rented car, separate investments, no book budgets, and spending on tennis.",
+   "ending": "couple reaffirms their intentional financial choices with a smile",
+   "why": "curiosity about unconventional lifestyle choices combined with clear step-by-step visual metaphors",
+   "measured": {
+    "camera": {
+     "still": 0.77,
+     "push-in": 0.15,
+     "sideways": 0.08
+    },
+    "camera_moving": 23,
+    "duration": 51.2,
+    "cuts": 19,
+    "shot_s": 2.56,
+    "first_cut": 3.83,
+    "motion": 0.86,
+    "opening_motion": 1.98,
+    "brightness": 48,
+    "colour": 37
+   },
+   "seen": "video",
+   "by": "gemini",
+   "patterns": [
+    "chapter-icon-row-shows-progress"
+   ]
+  },
+  {
+   "id": "18142428197292952",
+   "group": "hit",
+   "account": "ladbible",
+   "niche": "memes and viral clips",
+   "url": "https://www.instagram.com/reel/DhYsab8htIf/",
+   "posted": "2026-12-25T21:03:11+00:00",
+   "watched_at": "2026-12-29T07:44:55+00:00",
+   "rel": 2.96,
+   "views": 1847531,
+   "opening_words": "Oh!",
+   "subject": "Celebrity choosing between two competing iconic food spreads",
+   "environment": "Minimalist white studio table setup with props",
+   "look": "Clean bright lighting with graphic overlays for branding",
+   "camera": "Medium static shot framing the subject and table items",
+   "story": "Host reacts to choices, two competing regional brands are contrasted, suspense builds toward her final preference reveal.",
+   "ending": "Encourages viewers to watch the full episode on YouTube",
+   "why": "Curiosity about personal preferences regarding famous divisive foods keeps viewers engaged.",
+   "seen": "cover",
+   "by": "gemini",
+   "patterns": [
+    "show-what-is-at-stake-upfront"
+   ]
+  },
+  {
+   "id": "17904208785394709",
+   "group": "ordinary",
+   "account": "gymshark",
+   "niche": "fitness and health",
+   "url": "https://www.instagram.com/reel/DhN_xeVIxTW/",
+   "posted": "2026-12-21T17:18:42+00:00",
+   "watched_at": "2026-12-29T07:44:55+00:00",
+   "rel": 0.52,
+   "views": 31123,
+   "opening_words": "Why never to judge a book by its cover",
+   "subject": "Gym visitor unexpectedly beats fit guy's pull-up record",
+   "environment": "modern gym with black racks and floors",
+   "look": "bright gym lighting, natural colours, casual clothing",
+   "camera": "mostly static wide shots capturing the full exercise area",
+   "story": "A man does weighted pull-ups. A woman asks to join, picks a much heavier weight, and performs pull-ups effortlessly. He is amazed.",
+   "ending": "The man and woman fist bump in mutual respect after her successful lift.",
+   "why": "Surprise at the sudden contrast in strength between the characters, creating disbelief and admiration.",
+   "measured": {
+    "camera": {
+     "still": 0.88,
+     "sideways": 0.09,
+     "up or down": 0.03
+    },
+    "camera_moving": 12,
+    "duration": 32.2,
+    "cuts": 20,
+    "shot_s": 1.54,
+    "first_cut": 1.5,
+    "motion": 1.18,
+    "opening_motion": 1.23,
+    "brightness": 31,
+    "colour": 16
+   },
+   "seen": "video",
+   "by": "gemini",
+   "patterns": [
+    "doubt-raised-before-the-success"
+   ]
+  },
+  {
+   "id": "18126536353898229",
+   "group": "ordinary",
+   "account": "riswan_freestyle",
+   "niche": "sport and adventure",
+   "url": "https://www.instagram.com/reel/DgjsBSlTBAi/",
+   "posted": "2026-12-05T06:58:10+00:00",
+   "watched_at": "2026-12-29T07:44:55+00:00",
+   "rel": 1.0,
+   "views": 479762,
+   "opening_words": "Discipline is painful",
+   "subject": "freestyle footballer's journey from practice to success",
+   "environment": "outdoor road and indoor event stages",
+   "look": "desaturated colour grading, then high contrast stage lighting",
+   "camera": "dynamic tracking shots, closeups, and wide stage angles",
+   "story": "hard practice outdoors leads to recognition, interviews, billboard features, and an award presentation on stage.",
+   "ending": "award winner stands proudly on stage with smoke effects.",
+   "why": "transformative journey from humble practice to massive public success inspires viewers through resilience.",
+   "measured": {
+    "camera": {
+     "sideways": 0.45,
+     "pull-back": 0.3,
+     "push-in": 0.15,
+     "still": 0.1
+    },
+    "camera_moving": 90,
+    "duration": 11.2,
+    "cuts": 4,
+    "shot_s": 2.23,
+    "first_cut": 3.0,
+    "motion": 2.93,
+    "opening_motion": 1.21,
+    "brightness": 31,
+    "colour": 17
+   },
+   "seen": "video",
+   "by": "gemini",
+   "patterns": [
+    "start-with-things-already-underway",
+    "show-the-stages-from-raw-to-finished",
+    "changes-land-exactly-on-the-beat"
+   ]
+  },
+  {
+   "id": "17981877033133779",
+   "group": "ordinary",
+   "account": "adamw",
+   "niche": "comedy",
+   "url": "https://www.instagram.com/reel/Df_KSNruB91/",
+   "posted": "2026-11-21T02:31:40+00:00",
+   "watched_at": "2026-12-29T07:44:55+00:00",
+   "rel": 1.08,
+   "views": 12058855,
+   "subject": "A baby orchestrating a ransom plot",
+   "environment": "Living room and nursery",
+   "look": "Natural lighting with high contrast between domestic and criminal scenes",
+   "camera": "Close-ups and static shots with dramatic panning movements",
+   "story": "A baby watches a ransom negotiation, gives subtle cues, and finally orders the capture of the victim.",
+   "ending": "The victim is bagged and dragged away by henchmen.",
+   "why": "The contrast between an innocent infant and a ruthless mob boss creates immediate comedic tension.",
+   "measured": {
+    "camera": {
+     "push-in": 0.39,
+     "sideways": 0.23,
+     "shaky": 0.2,
+     "up or down": 0.18
+    },
+    "camera_moving": 100,
+    "duration": 36.0,
+    "cuts": 9,
+    "shot_s": 3.6,
+    "first_cut": 2.0,
+    "motion": 3.32,
+    "opening_motion": 4.22,
+    "brightness": 42,
+    "colour": 25
+   },
+   "seen": "video",
+   "by": "gemini",
+   "patterns": [
+    "open-on-something-that-needs-explaining",
+    "intercutting-implies-one-side-controls-another"
+   ]
+  },
+  {
+   "id": "18140897476641796",
+   "group": "ordinary",
+   "account": "zachking",
+   "niche": "magic and tricks",
+   "url": "https://www.instagram.com/reel/DhN5yX7SfzM/",
+   "posted": "2026-12-21T16:27:18+00:00",
+   "watched_at": "2026-12-29T07:44:55+00:00",
+   "rel": 0.78,
+   "views": 1254598,
+   "opening_words": "Thanks so much for coming on the podcast, man.",
+   "subject": "Podcast interview revealed to be a floor set",
+   "environment": "Studio set built on the floor",
+   "look": "Warm lighting with wood paneling and red walls",
+   "camera": "Handheld camera zooming out to reveal the trick",
+   "story": "Two podcasters converse, then one steps out of frame, revealing the entire set is laid flat on the floor.",
+   "ending": "The illusion is fully exposed, showing the camera pointing down.",
+   "why": "The clever optical illusion perspective switch catches viewers off guard and forces a rewatch.",
+   "measured": {
+    "camera": {
+     "shaky": 1.0
+    },
+    "camera_moving": 100,
+    "duration": 12.8,
+    "cuts": 0,
+    "shot_s": 12.75,
+    "first_cut": null,
+    "motion": 3.98,
+    "opening_motion": 0.67,
+    "brightness": 27,
+    "colour": 57
+   },
+   "seen": "video",
+   "by": "gemini",
+   "patterns": [
+    "early-reveal-overturns-the-first-view"
+   ]
+  },
+  {
+   "id": "18140610586726935",
+   "group": "ordinary",
+   "account": "unboxtherapy",
+   "niche": "technology",
+   "url": "https://www.instagram.com/reel/DgQd8NChxGG/",
+   "posted": "2026-11-27T19:50:07+00:00",
+   "watched_at": "2026-12-29T07:44:55+00:00",
+   "rel": 0.53,
+   "views": 102517,
+   "opening_words": "So you heard about this, the CineBeam S, now meet its bigger brother.",
+   "subject": "Reviewing a 4K ultra short throw projector",
+   "environment": "Modern living room with a neutral wall and ceiling",
+   "look": "Cinematic lighting, high contrast, warm colour grading",
+   "camera": "Dynamic camera movements with smooth push-ins and pans",
+   "story": "Presenter introduces a portable projector, then transitions to its larger counterpart, showcasing features, brightness, upscaling, AI assistant, and surround sound.",
+   "ending": "Presenter expresses excitement about a movie recommendation from the AI.",
+   "why": "Fast-paced demonstration of impressive technology keeps the viewer engaged from start to finish.",
+   "measured": {
+    "camera": {
+     "still": 0.33,
+     "push-in": 0.24,
+     "pull-back": 0.15,
+     "up or down": 0.11,
+     "sideways": 0.09,
+     "shaky": 0.08
+    },
+    "camera_moving": 67,
+    "duration": 90.0,
+    "cuts": 22,
+    "shot_s": 3.91,
+    "first_cut": 7.08,
+    "motion": 1.42,
+    "opening_motion": 2.67,
+    "brightness": 29,
+    "colour": 29
+   },
+   "seen": "video",
+   "by": "gemini",
+   "patterns": [
+    "show-what-is-at-stake-upfront",
+    "changes-land-exactly-on-the-beat"
+   ]
+  },
+  {
+   "id": "18120173417163827",
+   "group": "ours",
+   "account": "ours",
+   "niche": "ours",
+   "url": "https://www.instagram.com/reel/DhhjsfqzPiW/",
+   "posted": "2026-12-29T07:37:57+00:00",
+   "watched_at": "2026-12-29T07:44:55+00:00",
+   "rel": null,
+   "views": null,
+   "opening_words": "My maid refused my advance.",
+   "subject": "maid refuses salary advance for daily savings",
+   "environment": "living room and courtroom with animated characters",
+   "look": "3D animated characters interacting in real-world spaces, bright",
+   "camera": "smooth push-ins and sideways moves tracking character actions",
+   "story": "A salary advance slip sues a maid for refusing a loan. A savings coin testifies about compound growth. The advance loses.",
+   "ending": "The maid and the coin walk together, friend asks to borrow habit.",
+   "why": "Personifying financial concepts as cartoon characters makes a dry savings lesson funny and memorable.",
+   "measured": {
+    "camera": {
+     "push-in": 0.57,
+     "sideways": 0.2,
+     "up or down": 0.13,
+     "pull-back": 0.1
+    },
+    "camera_moving": 100,
+    "duration": 25.0,
+    "cuts": 5,
+    "shot_s": 4.17,
+    "first_cut": 2.5,
+    "motion": 2.06,
+    "opening_motion": 5.22,
+    "brightness": 32,
+    "colour": 36
+   },
+   "seen": "video",
+   "by": "gemini",
+   "patterns": []
   }
  ],
- "updated": "2026-12-28T09:13:03+00:00"
+ "updated": "2026-12-29T07:45:46+00:00"
 }

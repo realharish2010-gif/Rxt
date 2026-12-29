@@ -1,68 +1,60 @@
 {
-  "day": "2026-12-28",
-  "folder": "2026-12-28_052604",
-  "topic": "Not right now honey photo trend: Mummy and the shagun envelope",
+  "day": "2026-12-29",
+  "folder": "2026-12-28_172956",
+  "topic": "A \u20b930-a-day emergency cushion that lets Shanti say no to a salary advance",
   "template": "reel",
   "content_type": "worked example with numbers",
   "hook_style": null,
   "topic_area": null,
   "angle": "educational",
   "format": "reel",
-  "hook": "I don't like how I look in this photo",
-  "local_day": "2026-12-28",
-  "reel_genre": "viral-trend",
-  "reel_length": "own",
-  "viral_trend": "not-right-now-honey-i-don-t-like-how-i-look-in-this-photo",
-  "viral_element": "visual",
-  "viral_kept": true,
-  "reel_visual_style": "adaptive-cinematic",
+  "hook": "My maid refused my advance.",
+  "reel_genre": "big-number",
+  "genre_turn": "proven",
+  "reel_length": "long",
+  "hook_mark": 73.0,
+  "opening": "original",
+  "patterns": [
+    "opening-pairs-things-that-don-t-belong",
+    "information-performed-by-characters"
+  ],
+  "spare": true,
+  "reel_visual_style": "photorealism",
   "reel_style_by": "genre",
   "reel_engine": "blender",
   "reel_director": "claude",
-  "reel_format": "viral trend: tight crop with a complaint, then the full photo and the named reply",
-  "slot": "evening",
-  "post_time": "19:00",
-  "trend_sound": {
-    "kind": "music",
-    "title": "original sound (remix of La Bouche's \"Be My Lover\"), used by the biggest TikTok posts; Instagram posts also use other or",
-    "artist": "maycondiadia_songs (Erikmaycon)",
-    "bpm": null,
-    "role": "The crop and complaint sit on the lead-in, and the full photo lands on the beat. An original track with a clear drop can do the same job, since the remix is someone else's copyrighted music.",
-    "needed": false
-  },
+  "reel_format": "The big number, told as a courtroom debate: a rejected advance slip sues, a \u20b930 coin testifies",
   "plan_reasons": {
-    "angle": "testing general trends posts (25% of posts until there is data) (promotional already used enough today)",
-    "content_type": "testing (working for similar accounts)",
-    "hook_style": "testing (working for similar accounts)",
-    "topic_area": "from the trend: Blockbuster Advance Booking Rush",
-    "template": "testing (rotation)",
-    "format": "chosen by hand",
-    "style": "Adaptive Cinematic (the style set for this genre)",
-    "idea": "recreates the viral trend \"Not right now honey (I don't like how I look in this photo)\" (chosen on New post)"
+    "format": "a spare Reel made on 2026-12-28, because this slot's own Reel could not be made",
+    "style": "Photorealism (shuffled from this genre's 2 styles)",
+    "idea": "Claude invents a new Reel in the genre 'The big number' (a proven genre's turn (7 in 10), the one used least recently)"
   },
-  "caption": "Mummy was busy judging Sharma ji's \u20b9101 shagun \ud83d\ude2d Send this to the mum who checks every envelope.\nFollow RXT for more.\n#notrightnow #desimom #shaadiseason #shagun #relatable\n\nEducational content only. This is not personalised financial advice.",
-  "cover_ms": 600,
+  "caption": "Why would Shanti say no to a \u20b910,000 salary advance? \ud83d\udc40\nIllustration: \u20b930 a day saved as \u20b9900 a month for 12 years at an assumed 6% yearly return, compounded monthly. Real returns vary and aren't guaranteed.\nSend this to the friend who is always asking for an advance before salary day.\nFollow RXT for better financial health\n#emergencyfund #savinghabits #salaryday #moneytips #financialhealth\n\nEducational content only. This is not personalised financial advice.",
+  "cover_ms": 2266,
   "render": {
-    "duration": 6.0,
-    "music": "Highlight Reel (highlight-reel, claude, from 0:14.8)",
-    "cover_ms": 600,
-    "seed": 823406711,
-    "events": 5,
+    "duration": 25.0,
+    "music": "Knockout (knockout, claude, from 1:46.0) + voice (9 lines)",
+    "cover_ms": 2266,
+    "seed": 200423951,
+    "events": 36,
     "engine": "blender",
-    "style": "adaptive-cinematic",
+    "style": "photorealism",
     "director": "claude",
     "model": "sonnet"
   },
   "quality": {
     "director": "claude",
-    "format": "viral trend: tight crop with a complaint, then the full photo and the named reply",
+    "format": "The big number, told as a courtroom debate: a rejected advance slip sues, a \u20b930 coin testifies",
     "model": "sonnet"
   },
-  "run_id": "52230948190",
+  "run_id": "52347653046",
   "posted": true,
+  "local_day": "2026-12-29",
+  "slot": "midday",
+  "post_time": "12:30",
   "crossposts": {
     "facebook": {
-      "id": "1932617168086230"
+      "id": "1205547828983893"
     }
   }
 }
