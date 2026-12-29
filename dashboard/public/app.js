@@ -2470,8 +2470,8 @@
       const on = t.genres || [];
       return `<article class="music-item ${t.id === editing ? "is-editing" : ""} ${t.id === lead ? "lead" : ""}" data-id="${esc(t.id)}">
         <button class="music-play" data-play="${esc(t.id)}" aria-label="Play ${esc(t.title || t.id)}" ${d.keySet ? "" : "disabled"}></button>
-        <div class="mu-say"><h2>${esc(t.title || t.id)}</h2><p class="data">${esc(meta)}</p></div>
         <canvas class="wave" data-wave="${esc(t.id)}" data-bpm="${Number(t.bpm) || 0}" data-sec="${Number(t.seconds) || 0}" aria-hidden="true"></canvas>
+        <div class="mu-card"><div class="mu-say"><h2>${esc(t.title || t.id)}</h2><p class="data">${esc(meta)}</p></div>
         <div class="mu-foot"><p class="music-genres">${on.length ? `Plays for ${on.map((g) => `<b>${esc(gname(g))}</b>`).join(", ")}` : '<span class="muted">Not used by any genre yet</span>'}</p>
           ${edit ? `<div class="row"><a class="btn-quiet" href="#/music?edit=${esc(t.id)}">Edit</a><button class="btn-quiet" data-del="${esc(t.id)}">Delete</button></div>` : ""}</div>
         <div class="music-player" id="player-${esc(t.id)}" hidden></div>
@@ -2481,7 +2481,7 @@
           <div class="mu-pair"><label class="field"><span class="small">Mood words (optional, comma between)</span><input type="text" name="moods" value="${esc((t.moods || []).join(", "))}" placeholder="e.g. dark, tense"></label>
             <label class="field"><span class="small">Tempo (BPM)</span><input type="number" name="bpm" min="40" max="220" value="${esc(t.bpm || "")}"></label></div>
           <div class="row"><button class="btn" type="submit">Save</button><a class="btn btn-ghost" href="#/music">Cancel</a></div>
-        </form>` : ""}
+        </form>` : ""}</div>
       </article>`;
     };
     v.show(`<div class="plan music room">
@@ -2705,7 +2705,7 @@
           <button type="button" class="st-spine" aria-expanded="${open}" aria-controls="st-${esc(base.id)}">${print(base)}<span><b>${esc(x.name)}</b>${base.id === d.default ? "<small>Default</small>" : ""}</span></button>
           <div class="st-body" id="st-${esc(base.id)}" ${open ? "" : "inert"}><div class="st-in">
           <div class="style-sample${x.poster ? " has-poster" : ""}" data-sample="${esc(x.sample || "")}" data-poster="${esc(x.poster || "")}">${x.poster ? `<img class="style-poster" src="${raw(x.poster)}" alt="A frame from the ${esc(x.name)} style" loading="lazy">` : ""}${x.sample ? `<button class="style-play" aria-label="Play the sample clip"></button>${x.poster ? "" : '<span class="small muted">Sample clip</span>'}` : (x.poster ? "" : '<span class="small muted">No sample clip yet</span>')}</div>
-          <div class="st-say">
+          <div class="st-say on-paper">
           <h2>${esc(x.name)}</h2>
           <div class="tags">${base.id === d.default ? '<span class="badge good">Default</span>' : ""}<span class="badge">${x.engine === "web3d" ? "Web 3D (old)" : "Blender"}</span>${x.look ? `<span class="badge info">${esc(x.look)}</span>` : ""}</div>
           <p class="style-desc">${esc(x.description || "No description in its SKILL.md.")}</p>
@@ -2770,6 +2770,7 @@
           if (!on) c.querySelectorAll("video").forEach((m) => m.pause());
         });
         state.styleOpen = card.dataset.style;
+        window.rxtVeil?.(card);
       };
     });
     page.querySelectorAll(".st-spine img, .st-tick img").forEach((img) => { img.onerror = () => img.remove(); });

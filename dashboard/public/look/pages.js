@@ -2,7 +2,7 @@
 // app.js and intel.js own every number, button and request. This file draws what they handed over and lets it press, turn and settle;
 // each page works the same without it, and people who ask for less motion get the finished print, still.
 //  1 a rosette that is alive  2 small things every page shares  3 New post: the press  4 Queue: the long sheet
-//  5 Slots: the sundial  6 Genres: the giant seal  7 Music: the gold line
+//  5 Slots: the sundial  6 Genres: the giant seal  7 Music: the gold line  8 Styles: the curtains
 (function () {
   "use strict";
   var K = window.rxtDesk, H = window.rxtHand; if (!K || !H || window.rxtPage) return;
@@ -134,12 +134,14 @@
       g.fillStyle = ink.raised; g.beginPath(); g.arc(0, 0, R, 0, TAU); g.fill(); ring(g, R, 0.997, ink.text, 2 * d); ring(g, R, 0.965, ink.text, d);
       for (var i = 0; i < 96; i++) { var a = i / 96 * TAU, big = i % 4 === 0, long = i % 12 === 0, r1 = R * 0.965, r2 = R * (long ? 0.885 : big ? 0.905 : 0.938); g.strokeStyle = ink.text; g.lineWidth = (long ? 2.4 : big ? 1.8 : 1) * d; g.beginPath(); g.moveTo(r1 * Math.cos(a), r1 * Math.sin(a)); g.lineTo(r2 * Math.cos(a), r2 * Math.sin(a)); g.stroke(); }
       g.fillStyle = ink.text; g.font = "500 " + Math.round(Math.max(13 * d, R * 0.045)) + "px 'DM Mono', monospace"; g.textAlign = "center"; g.textBaseline = "middle"; for (var h = 0; h < 24; h += 3) { var q = rad(h * 60); g.fillText((h < 10 ? "0" : "") + h, R * 0.828 * Math.cos(q), R * 0.828 * Math.sin(q)); }
-    } }, { id: "band", key: "band", sets: [[24, 40, 0.44, 0.74, 0.1, 6, 0.9, 0.3]], ink: ["leaf"], alpha: 0.42, sec: 240 }].concat(slots.map(function (s) {
+    } }, { id: "band", key: "band", sets: [[18, 20, 0.44, 0.75, 0.1, 6, 1.1, 0.3]], ink: ["leaf"], alpha: 0.5, sec: 240 }].concat(slots.map(function (s) {
       return { id: "w-" + s.name, key: s.kind, out: 0.79, from: s.a / 4 + 180, span: (s.b - s.a) / 4 + 2, draw: function (g, R, ink, d) {
         var a = rad(s.a), b = rad(s.b), r1 = R * 0.392, r2 = R * 0.775, path = function (x, y) { g.beginPath(); g.arc(0, 0, r2, x, y); g.arc(0, 0, r1, y, x, true); g.closePath(); };
         if (s.kind === "off") { g.setLineDash([4 * d, 5 * d]); g.strokeStyle = ink.text; g.lineWidth = 1.3 * d; path(a, b); g.stroke(); g.setLineDash([]); return; }
         (s.kind === "auto" ? [["leaf", a, (a + b) / 2], ["gold", (a + b) / 2, b]] : [[s.kind === "reel" ? "leaf" : "gold", a, b]]).forEach(function (w) {
-          g.save(); path(w[1], w[2]); g.fillStyle = ink.raised; g.fill(); g.globalAlpha = 0.3; g.fillStyle = ink[w[0]]; g.fill(); g.globalAlpha = 1; g.clip(); K.lathe(g, R, [40, 36, 0.386, 0.782, 0, 6, 0, 0], ink[w[0]], Math.max(1.1 * d, R / 380), 1); g.restore();
+          g.save(); path(w[1], w[2]); g.fillStyle = ink.raised; g.fill(); g.globalAlpha = 0.34; g.fillStyle = ink[w[0]]; g.fill(); g.globalAlpha = 1; g.clip(); g.strokeStyle = ink[w[0]]; g.lineWidth = Math.max(1.5 * d, R / 175); g.beginPath();
+          for (var k = 0; k < 34; k++) for (var t = w[1] - 0.02, st = (w[2] - w[1] + 0.04) / 150, n = 0; n <= 150; n++) { var q = t + n * st, r = R * (0.386 + k * 0.0121 + 0.0052 * Math.sin(q * 64 + k * 0.55)); if (n) g.lineTo(r * Math.cos(q), r * Math.sin(q)); else g.moveTo(r * Math.cos(q), r * Math.sin(q)); }
+          g.stroke(); g.restore();
         });
         g.strokeStyle = ink.text; g.lineWidth = 1.4 * d; path(a, b); g.stroke();
       } };
@@ -190,13 +192,25 @@
   function ribbons() {
     var map = $(".mu-map", page); if (!map) return; var old = $("svg", map); if (old) old.remove(); var ends = $(".mu-ends", map); if (!ends || !ends.offsetWidth) return;
     var b = map.getBoundingClientRect(), k = b.width / map.offsetWidth || 1, tone = ["var(--leaf)", "var(--gold)", "var(--red)"], order = all("[data-end]", ends).map(function (e) { return e.dataset.end; }), used = {}, svg = document.createElementNS("http://www.w3.org/2000/svg", "svg"), html = "", i = 0;
-    all(".music-genre-row", map).forEach(function (row) { all(".music-chip[data-to]", row).forEach(function (c) {
-      var e = $('[data-end="' + c.dataset.to + '"]', ends); if (!e) return; var r = c.getBoundingClientRect(), t = e.getBoundingClientRect(), n = used[c.dataset.to] = (used[c.dataset.to] || 0) + 1, x0 = (r.right - b.left) / k + 6, y0 = (r.top + r.height / 2 - b.top) / k, x1 = (t.left - b.left) / k - 7, y1 = (t.top - b.top) / k + 8 + n * 9, m = (x0 + x1) / 2, ink = tone[order.indexOf(c.dataset.to) % 3];
-      for (var j = -1; j < 2; j++) html += '<path pathLength="1" style="--i:' + i + ";stroke:" + ink + '" data-g="' + c.dataset.to + '" d="M' + x0 + " " + (y0 + j * 3) + "C" + m + " " + (y0 + j * 3) + " " + m + " " + (y1 + j * 3) + " " + x1 + " " + (y1 + j * 3) + '"/>'; i++;
+    all(".music-genre-row", map).forEach(function (row, at) { all(".music-chip[data-to]", row).forEach(function (c) {
+      var e = $('[data-end="' + c.dataset.to + '"]', ends); if (!e) return; var r = row.getBoundingClientRect(), t = e.getBoundingClientRect(), n = used[c.dataset.to] = (used[c.dataset.to] || 0) + 1, x0 = (r.right - b.left) / k + 4, y0 = (r.top + r.height / 2 - b.top) / k + (all(".music-chip[data-to]", row).indexOf(c) - 0.5) * 13, x1 = (t.left - b.left) / k - 7, y1 = (t.top - b.top) / k + 8 + n * 9, m = (x0 + x1) / 2, ink = tone[order.indexOf(c.dataset.to) % 3];
+      for (var j = -1; j < 2; j++) html += '<path pathLength="1" style="--i:' + i + ";stroke:" + ink + '" data-r="' + at + '" data-g="' + c.dataset.to + '" d="M' + x0 + " " + (y0 + j * 3) + "C" + m + " " + (y0 + j * 3) + " " + m + " " + (y1 + j * 3) + " " + x1 + " " + (y1 + j * 3) + '"/>'; i++;
     }); });
     svg.setAttribute("aria-hidden", "true"); svg.innerHTML = html; map.appendChild(svg);
   }
   window.addEventListener("resize", ribbons);
+  // point at a genre or a track and only its own ribbons stay inked; point at a mark on the rule and its track steps forward
+  page.addEventListener("pointerover", function (e) {
+    var map = $(".mu-map", page); if (!map || e.pointerType !== "mouse") return; var t = e.target, row = t.closest(".music-genre-row"), end = t.closest(".mu-ends li"), rows = all(".music-genre-row", map), on = row ? rows.indexOf(row) : end ? end.dataset.end : "";
+    if (map._on !== on) { map._on = on; if (on === "") map.removeAttribute("data-on"); else map.dataset.on = ""; all("path", map).forEach(function (p) { p.classList.toggle("on", on !== "" && (row ? +p.dataset.r === on : p.dataset.g === on)); }); }
+    var mark = t.closest(".mt-mark"); all(".music-item", page).forEach(function (x) { x.classList.toggle("near", !!mark && x.dataset.id === mark.dataset.near); });
+  }, { passive: true });
+
+  // ================================================================ 8 Styles: the curtain is drawn
+  window.rxtVeil = function (card) {
+    var box = $(".style-sample", card), say = $(".st-say", card); if (!box || !card.classList.contains("open")) return; if (window.rxtSeals) window.rxtSeals(); if (still()) return;
+    var old = $(".st-shut", box); if (old) old.remove(); var shut = make("i", "st-shut"); shut.innerHTML = "<i></i><i></i>"; box.appendChild(shut); setTimeout(function () { shut.remove(); }, 620); say.classList.remove("just"); void say.offsetWidth; say.classList.add("just"); setTimeout(function () { say.classList.remove("just"); }, 620);
+  };
 
   // ================================================================ a page has been drawn, or drawn again
   window.rxtPage = function () {
