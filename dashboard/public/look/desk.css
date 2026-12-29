@@ -531,6 +531,7 @@ body.app #page:has(> .ld) { padding-top: var(--sub-h); }
   body.app .td-facts { grid-column: 1 / span 9; } .latest { grid-column: 10 / -1; grid-template-columns: minmax(0, 0.8fr) repeat(2, minmax(0, 1fr)); }
   .fort, .bud { grid-column: 1 / -1; } .fort { border-right: 0; } .fort::after { display: none; } .bud { --bud-l: var(--edge); } .desk-set { grid-column: 1 / span 15; } .log { grid-column: 16 / -1; } .cp-what { -webkit-line-clamp: 3; } .cp-kind { display: none; }
 }
+@media (max-width: 1120px) and (min-width: 901px) { .me .seal { display: none; } }
 @media (max-width: 1080px) and (min-width: 901px) { .desk-set, .log { grid-column: 1 / -1; } .log { margin: 0 var(--edge) 40px; } .cp-art { display: none; } }
 
 /* ---- a phone: the note is the room, the paper is cut round the day, and the parts lock together two by two */
@@ -560,7 +561,7 @@ body.app #page:has(> .ld) { padding-top: var(--sub-h); }
   body.app .modal-box:has(.wn) { padding: 0 0 env(safe-area-inset-bottom); } .wn { grid-template-columns: minmax(0, 1fr); } .wn-plate { width: 100%; } body.app .modal-box:has(.wn) .modal-close { z-index: 5; color: #f3ebd8; } .wn-say { padding: 18px var(--edge) 24px; } .wn-say h2 { order: -3; } .wn-read { order: -2; } .wn-walk { order: -1; }
 }
 @media (min-width: 601px) and (max-width: 900px) {
-  .td-lead { --plate-h: 470px; --rs: 420px; --ry: 238px; } .td-h1 { font-size: 56px; margin-top: -70px !important; gap: 24px; } .td-h1 .eng { font-size: 170px; } .cp-art { display: block; } .cp-pic, .cp-blank { width: 96px; } #followers { font-size: 84px; } .latest .post-card { flex-basis: 24% !important; } .latest .post-card:first-child { flex-basis: 34% !important; } .fort { margin-right: 40px; } .bud-sum .eng { font-size: 130px; } .bud-posts { display: block; } .bud-top { grid-template-columns: minmax(0, 1fr) auto; } body.app .ticket h2 { font-size: 25px; } body.app .ticket .btn { flex: none; padding: 0 24px; } .ticket .row { justify-content: flex-start; } .nt-tag { width: 170px !important; }
+  .td-lead { --plate-h: 470px; --rs: 420px; --ry: 238px; } .td-h1 { font-size: 56px; margin-top: -40px !important; gap: 24px; } .td-h1 .eng { font-size: 170px; } .cp-art { display: block; } .cp-pic, .cp-blank { width: 96px; } #followers { font-size: 84px; } .latest .post-card { flex-basis: 24% !important; } .latest .post-card:first-child { flex-basis: 34% !important; } .fort { margin-right: 40px; } .bud-sum .eng { font-size: 130px; } .bud-posts { display: block; } .bud-top { grid-template-columns: minmax(0, 1fr) auto; } body.app .ticket h2 { font-size: 25px; } body.app .ticket .btn { flex: none; padding: 0 24px; } .ticket .row { justify-content: flex-start; } .nt-tag { width: 170px !important; }
 }
 
 /* ================================================================ 9 New post: a numbering machine. Four wheels set the post, the sheet under them shows what gets printed */

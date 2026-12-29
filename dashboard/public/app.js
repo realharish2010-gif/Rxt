@@ -1436,7 +1436,6 @@
         b.removeAttribute("data-cover");
       });
       page.querySelectorAll(".fn[data-key]").forEach((b) => { b.dataset.pic = mediaFor({ folder: b.dataset.key }, files)[0] || ""; });
-      window.rxtDress?.();
       page.querySelectorAll("[data-key]:not(.post-card)").forEach((b) => {
         const mine = draft && b.dataset.key === folderOf(draft), p = list.find((x) => folderOf(x) === b.dataset.key);
         b.onclick = () => (mine ? openPost({ ...draft, draft: true }, files, { onPublish: canPost() ? () => publishDraft(o, draft) : null }) : p && openPost(p, files, { list }));
@@ -1447,6 +1446,7 @@
       $("#latest-posts").innerHTML = few.map((x) => postCard(x, files, state.cache["/api/live"]?.data, false, true)).join("") || '<p class="empty">No posts yet.</p>';
       wirePostCards($("#latest-posts"), list, files);
       thumbs.watch(page);
+      window.rxtDress?.();
     };
     if (draft) {
       $("#draft-thumb").onclick = $("#draft-view").onclick = $("#draft .tk-pic").onclick = () => toast("One moment: the preview is still loading");
