@@ -326,7 +326,7 @@ body.app .find-list a { display: grid; grid-template-columns: 34px 1fr auto; gap
 body.app #page:has(> .today) { padding-top: var(--sub-h); }
 
 /* the fine print of the paper stops where the words are: it shows again only round the ticket */
-.td-lead::before { content: ""; position: absolute; inset: 0; background: linear-gradient(var(--paper-plain) 0 58%, transparent 84%); pointer-events: none; } .td-lead { --paper-plain: #e2d7bc; } [data-desk="dark"] .td-lead { --paper-plain: #0c1f17; }
+.td-lead::before { content: ""; order: -9; position: absolute; inset: 0; background: linear-gradient(var(--paper-plain) 0 58%, transparent 84%); pointer-events: none; } .td-lead { --paper-plain: #e2d7bc; } [data-desk="dark"] .td-lead { --paper-plain: #0c1f17; }
 /* ---- the lead: what today looks like, and the note it belongs to */
 .td-lead { position: relative; display: grid; grid-template-columns: minmax(0, 41fr) minmax(0, 59fr); min-height: clamp(500px, calc(100svh - var(--head-h) - var(--sub-h) - 232px), 800px); padding-left: var(--edge); }
 .td-say { position: relative; z-index: 3; display: flex; flex-direction: column; justify-content: space-between; gap: clamp(8px, 1.4vh, 16px); padding: clamp(14px, 2vh, 24px) 0 clamp(26px, 3.4vh, 40px); }
