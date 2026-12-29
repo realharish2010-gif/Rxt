@@ -317,8 +317,8 @@
   // Hold the headline and the paper is against the light: the print goes pale and the watermark shows.
   function light(day) {
     var h = $(".td-h1", day), lead = $(".td-lead", day); if (!h || h._lit) return; h._lit = true;
-    var i = make("i", "td-light"), t = 0, on = false, x = 0, y = 0; lead.appendChild(i);
-    function put(e) { var b = lead.getBoundingClientRect(), k = h.getBoundingClientRect(); x = e.clientX; y = e.clientY; i.style.setProperty("--lx", x - b.left + "px"); i.style.setProperty("--ly", y - b.top + "px"); i.style.setProperty("--wx", k.left - b.left + "px"); i.style.setProperty("--wy", k.top - b.top + "px"); i.style.setProperty("--ww", Math.min(k.width, b.width) + "px"); i.style.setProperty("--wh", k.height + "px"); }
+    var i = make("i", "td-light"), m = make("i", "td-mark"), cut = $(".nt-cut", day), t = 0, on = false, x = 0, y = 0; lead.append(i, m);
+    function put(e) { var b = lead.getBoundingClientRect(), k = h.getBoundingClientRect(); x = e.clientX; y = e.clientY; i.style.setProperty("--lx", x - b.left + "px"); i.style.setProperty("--ly", y - b.top + "px"); if (cut) { var c = cut.getBoundingClientRect(); cut.style.setProperty("--lx", x - c.left + "px"); cut.style.setProperty("--ly", y - c.top + "px"); } m.style.cssText = "left:" + (k.left - b.left) + "px;top:" + (k.top - b.top) + "px;width:" + Math.min(k.width, 560) + "px;height:" + k.height + "px"; }
     function off() { clearTimeout(t); if (!on) return; on = false; h._at = performance.now(); lead.classList.remove("lit"); }
     h.addEventListener("pointerdown", function (e) { if (e.button) return; put(e); clearTimeout(t); t = setTimeout(function () { on = true; lead.classList.add("lit"); }, 260); });
     h.addEventListener("pointermove", function (e) { if (on) put(e); else if (Math.abs(e.clientX - x) + Math.abs(e.clientY - y) > 9) clearTimeout(t); });
@@ -335,7 +335,7 @@
     function mark(el) { if (hot === el) return; if (hot) hot.classList.remove("hot"); hot = el; if (el) el.classList.add("hot"); }
     pull(box, {
       skip: function (e) { return e.pointerType === "mouse"; }, start: function () { clearTimeout(gone); box.classList.add("read"); },
-      move: function (e) { var b = box.getBoundingClientRect(), el = document.elementFromPoint(clamp(e.clientX, b.left + 2, b.right - 2), clamp(e.clientY, b.top + 4, b.bottom - 4)); el = el && el.closest(sel); swell(e.clientX); if (!el || !box.contains(el)) return; mark(el); var r = el.getBoundingClientRect(); tip(el.getAttribute("data-tip"), e.clientX, Math.min(e.clientY, wave ? e.clientY : r.top + 40)); },
+      move: function (e) { var b = box.getBoundingClientRect(), el = document.elementFromPoint(clamp(e.clientX, b.left + 2, b.right - 2), clamp(e.clientY, b.top + 4, b.bottom - 4)); el = el && el.closest(sel); swell(e.clientX); if (!el || !box.contains(el)) return; mark(el); var r = el.getBoundingClientRect(); tip(el.getAttribute("data-tip"), e.clientX, wave ? b.top + 26 : Math.min(e.clientY, r.top + 40)); },
       end: function () { gone = setTimeout(function () { mark(null); tip(null); swell(null); box.classList.remove("read"); }, 1300); }
     });
     if (wave) { box.addEventListener("pointermove", function (e) { if (e.pointerType === "mouse") swell(e.clientX); }, { passive: true }); box.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse") swell(null); }); }
