@@ -108,17 +108,18 @@
     var mid = BH / 2, unit = Math.max(62, 112 * u), high = Math.max(38, 74 * u) * calm, step = phone ? 1 : 1.6;
     gb.save();
     if (shown < 1) { gb.beginPath(); gb.rect(0, 0, ex * shown + 1, BH); gb.clip(); }
-    function line(off, k) {
+    var C = Math.cos(START), S = Math.sin(START) * side;     // the way out from the middle, where it meets the rim
+    function line(off, k, open) {
       gb.beginPath();
       for (var x = x0; x < bend; x += step) { var y = mid + off - pulse(x / unit - time * 0.5) * high * k * Math.pow(clamp(1 - x / bend, 0, 1), 0.9); if (x === x0) gb.moveTo(x, y); else gb.lineTo(x, y); }
       gb.lineTo(bend, mid + off);
-      gb.bezierCurveTo(bend + 45 * u, mid + off, ex - 34 * u, mid + (ey - yb) - side * 17 * u + off * 0.5, ex + off * 0.3 * side * -1, mid + (ey - yb) + off * 0.6);
+      if (!open) { var o = off * 0.7, tx = ex + o * C, ty = mid + (ey - yb) + o * S; gb.bezierCurveTo(bend + 45 * u, mid + off, tx - 34 * u, ty - side * 17 * u, tx, ty); }
       gb.stroke();
     }
     gb.lineJoin = gb.lineCap = "round";
-    gb.strokeStyle = NOTE; gb.lineWidth = 6.5; line(0, 1);
+    gb.strokeStyle = NOTE; gb.lineWidth = 6.5; line(0, 1, true);
     gb.strokeStyle = GREEN; gb.lineWidth = 0.95;
-    for (var d = 1; d < 6; d++) { gb.globalAlpha = 0.75 - 0.08 * d; line(d * Math.max(3, 4.4 * u), 1 - 0.17 * d); }
+    for (var d = 1; d < 6; d++) { gb.globalAlpha = 0.75 - 0.08 * d; line(d * 4.4 * u * side, 1 - 0.17 * d); }
     gb.globalAlpha = 1; gb.strokeStyle = RED; gb.lineWidth = phone ? 2.2 : 2.6; line(0, 1);
     gb.restore();
   }

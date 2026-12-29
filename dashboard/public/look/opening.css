@@ -33,7 +33,7 @@ body.landing.opening-on .header-cta:active { translate: 0 1px; transform: none; 
 /* ---------------------------------------------------------------- printing plates: the buttons */
 body.landing .chapter--hero .btn-solid, body.landing .sheet-box .btn {
   --gap: 4px;
-  position: relative; border: 0; border-radius: 0; background: var(--plate-green) url("/look/plate.svg") right center / auto 100% no-repeat; color: var(--light);
+  position: relative; border: 0; border-radius: 0; background: var(--plate-green) url("/look/plate.svg") right center / 480px 100% no-repeat; color: var(--light);
   font: 600 var(--size-text)/1 var(--face-text); letter-spacing: 0;
   box-shadow: 0 0 0 var(--gap) var(--note), 0 0 0 calc(var(--gap) + 1.2px) var(--plate-green);
   transition: background-position var(--slow) var(--draw), box-shadow var(--quick) var(--draw), translate var(--quick) var(--draw);
@@ -55,7 +55,7 @@ body.landing .chapter--hero .btn-ghost:active { translate: 0 1px; transform: non
 .chapter--hero {
   --above: 0px;                     /* extra room below the first screen, where the print finishes (set when the script runs) */
   /* the portrait is built in units: 382 of them from its middle to its rim */
-  --u: min(0.0627vw, 0.1003svh); --cx: 75.3vw; --cy: 47.5svh;
+  --u: min(0.0627vw, 0.0965svh); --cx: 75.3vw; --cy: 46.4svh;
   display: block; position: relative; isolation: isolate; z-index: 3;
   max-width: none; margin: calc(var(--header-h) * -1) 0 0; padding: 0;
   min-height: calc(100vh + var(--above)); min-height: calc(100svh + var(--above));
@@ -85,7 +85,7 @@ html.print-live .chapter--hero { --above: 88svh; }
 .press { position: sticky; top: 0; z-index: 2; height: 100vh; height: 100svh; margin-bottom: -100vh; margin-bottom: -100svh; overflow: clip; pointer-events: none; }
 .foil {
   --shift: 0%;
-  position: absolute; left: 50.4vw; top: calc(var(--header-h) + 18px); bottom: 0; width: 15px; background: var(--foil); background-size: 100% 260%; background-position: 0 var(--shift);
+  position: absolute; left: 50.4vw; top: calc(var(--header-h) + 18px); bottom: 17svh; width: 15px; background: var(--foil); background-size: 100% 260%; background-position: 0 var(--shift);
   -webkit-mask: linear-gradient(#000 0 48px, transparent 48px 62px) 0 0 / 100% 62px; mask: linear-gradient(#000 0 48px, transparent 48px 62px) 0 0 / 100% 62px;
 }
 .beat { position: absolute; left: 0; top: 0; z-index: 3; width: 100%; height: calc(320 * var(--u)); }
@@ -162,6 +162,7 @@ body.landing .chapter--hero .hero-actions .btn-ghost { height: 56px; padding: 0 
 
 /* ---------------------------------------------------------------- three notes on the capsule */
 .hotspots[data-own] { z-index: 6; }
+.hotspots[data-own] .hotspot { transition-duration: 0.15s; }
 .hotspots[data-own] .hotspot { width: 44px; height: 44px; margin: -22px 0 0 -22px; }
 .hotspots[data-own] .hotspot-dot { inset: 12px; background: var(--note); border: 1.4px solid #12261c; box-shadow: 0 0 0 2.4px var(--note), 0 0 0 3.2px #12261c; animation: none; transition: transform var(--slow) var(--draw); }
 .hotspots[data-own] .hotspot-dot::after { inset: 5px; background: var(--plate-red); }
