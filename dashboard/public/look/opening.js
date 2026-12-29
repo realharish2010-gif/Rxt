@@ -54,7 +54,7 @@
             next();
           };
           going++;
-          im.decoding = "async"; im.src = "/look/note/" + kind + "-" + (i < 10 ? "0" : "") + i + ".avif";
+          im.decoding = "async"; im.src = "/look/paper/" + kind + "-" + (i < 10 ? "0" : "") + i + ".avif";
           im.decode().then(function () { return window.createImageBitmap ? createImageBitmap(im) : im; }).then(done, function () { done(null); });
         })(queue.shift());
       }
