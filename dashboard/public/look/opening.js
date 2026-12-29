@@ -126,8 +126,8 @@
     gb.restore();
   }
 
-  // what look/living.js needs to know to stand its lines round the portrait; taken: it draws the living line now; clock: and keeps the time
-  var print = window.rxtPrint = { at: [0, 0, 1], coins: [[0, 0], [0, 0], [0, 0], [0, 0]], part: 66, calm: 1, time: 0.4, shown: 1, gone: 0, p: 0, taken: false, clock: null, sizes: function () { return { W: W, H: H, U: U, CX: CX, CY: CY, phone: phone, base: CY + side * 306 * U }; }, wake: function () { beat.style.visibility = print.taken ? "hidden" : ""; wake(); } };
+  // what look/living.js needs to know to stand its lines round the portrait. taken: it draws the living line now · draw: called when the portrait has its place, so both always move together
+  var print = window.rxtPrint = { at: [0, 0, 1], calm: 1, time: 0.4, shown: 1, gone: 0, p: 0, taken: false, draw: null, seek: null, born: 0, running: false, sizes: function () { return { W: W, H: H, U: U, CX: CX, CY: CY, phone: phone, base: CY + side * 306 * U }; }, wake: function () { beat.style.visibility = print.taken ? "hidden" : ""; wake(); } };
   function line(at, calm, time, shown) {
     print.at = at; print.calm = calm; print.time = time; print.shown = shown;
     if (!print.taken) drawBeat(at[0], at[1], at[2], calm, time, shown);
@@ -140,12 +140,11 @@
     var S = 1 + (phone ? 0.12 : 0.2) * e, cx = CX + (W * 0.5 - CX) * e, cy = CY + (H * (phone ? 0.52 : 0.54) - CY) * e;
     var dx = px * 10 * (1 - e), dy = py * 7 * (1 - e);
     portrait.style.transform = "translate3d(" + (cx - CX + dx).toFixed(2) + "px," + (cy - CY + dy).toFixed(2) + "px,0) scale(" + S.toFixed(4) + ")";
-    var part = clamp(open + e * 0.85, 0, 1.15); print.part = 66 + 92 * part + 3 * Math.sin(time * 0.8);
-    capsule.style.setProperty("--part", print.part.toFixed(1));
+    var part = clamp(open + e * 0.85, 0, 1.15);
+    capsule.style.setProperty("--part", (66 + 92 * part + 3 * Math.sin(time * 0.8)).toFixed(1));
     ochre.style.transform = "rotate(" + (spin + 46 * e).toFixed(2) + "deg)"; green.style.transform = "rotate(" + (-0.7 * spin - 64 * e).toFixed(2) + "deg)";
     coins.forEach(function (c, i) {
       var q = REST[i], out = 0.62 * part + 0.02 * Math.sin(time * 0.9 + i * 1.7);
-      print.coins[i] = [(q[0] * (1 + out * 1.25)) * U, (q[1] * (1 + out) - 34 * part) * U];
       c.style.transform = "translate3d(" + (q[0] * out * U * 1.25).toFixed(1) + "px," + (q[1] * out * U - 34 * part * U).toFixed(1) + "px,0) rotate(" + (q[2] + part * (i % 2 ? 70 : -55) + spin * 0.15).toFixed(1) + "deg)";
     });
     foil.style.opacity = root.classList.contains("will-print") ? "" : clamp(1 - e * 2.4, 0, 1).toFixed(2);   // the strip leaves before the portrait takes the middle
@@ -154,8 +153,8 @@
   }
   function frame(now) {
     if (!running) return;
-    if (!onScreen || document.hidden || !landing()) { running = false; return; }
-    var dt = clamp((now - last) / 1000 || 0.016, 0, 0.05); last = now; clock = print.clock ? print.clock() : clock + dt;   // never backwards: after a long wait the browser hands out a frame time from before the wake
+    if (!onScreen || document.hidden || !landing()) { running = print.running = false; if (print.draw) print.draw(now); return; }
+    var dt = clamp((now - last) / 1000 || 0.016, 0, 0.05); last = now; clock = print.seek === null ? clock + dt : print.seek; print.seek = null;   // never backwards: after a long wait the browser hands out a frame time from before the wake
     var k = function (s) { return 1 - Math.exp(-dt / s); };
     var want = clamp(-hero.getBoundingClientRect().top / (H * 0.8), 0, 1);
     scrollP += (want - scrollP) * k(0.09); open += (wantOpen - open) * k(0.24); px += (mx - px) * k(0.25); py += (my - py) * k(0.25);
@@ -173,11 +172,12 @@
     var busy = age < 2.6 || Math.abs(want - scrollP) > 0.0006 || Math.abs(wantOpen - open) > 0.002 || Math.abs(speed) > 0.4 || turning || Math.abs(mx - px) + Math.abs(my - py) > 0.004;
     odd = !odd;
     if (busy || odd) { var at = pose(e, clock); line(at, Math.pow(1 - scrollP, 1.6), clock, smooth(0, 0.62, age)); spots(at); }
+    if (print.draw) print.draw(now);
     requestAnimationFrame(frame);
   }
   function wake() {
     if (running || still() || !U || !onScreen || document.hidden || !landing()) return;
-    running = true; last = performance.now(); requestAnimationFrame(frame);
+    running = print.running = true; last = performance.now(); requestAnimationFrame(frame);
   }
 
   // ------------------------------------------------------------ hands on the print
@@ -234,10 +234,10 @@
     root.classList.toggle("print-live", !still());
     portrait.style.transform = ""; measure(); plates();
     if (still()) {                                           // the finished print, once
-      running = false; root.classList.remove("will-print"); hero.style.removeProperty("--gone"); hero.classList.remove("words-gone");
+      running = print.running = false; root.classList.remove("will-print"); hero.style.removeProperty("--gone"); hero.classList.remove("words-gone");
       engrave(1); var at = pose(0, 0); print.p = print.gone = 0; line(at, 1, 0.4, 1); spots(at); return;
     }
-    if (again) { engrave(1); } else born = performance.now() + (root.classList.contains("loader-on") && !root.classList.contains("loader-done") ? 480 : 60);
+    if (again) { engrave(1); } else born = print.born = performance.now() + (root.classList.contains("loader-on") && !root.classList.contains("loader-done") ? 480 : 60);
     wake();
   }
   start(false);

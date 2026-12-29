@@ -127,15 +127,11 @@ html.pass-3 .coin:nth-of-type(2) { transition-delay: 0.09s; } html.pass-3 .coin:
 @keyframes show-plate { to { opacity: 1; clip-path: inset(0); scale: 1; } }
 .chapter--hero.on-wheel { cursor: grab; } .chapter--hero.turning { cursor: grabbing; }
 
-/* ---------------------------------------------------------------- the living lines (look/living.js): one canvas between the sheets and what is printed on them.
-   While it runs, the opening and the Reels give up their own layers, so the canvas can lie over their paper and under their words */
-.lines { position: fixed; left: 0; top: 0; z-index: 3; display: block; width: 100%; height: 100vh; height: 100lvh; pointer-events: none; }
-.sheet-ground { display: none; position: absolute; inset: 0; z-index: 2; pointer-events: none; background: var(--plate-green); }
-html.lines-live :is(.chapter--hero, .reels) { z-index: auto; isolation: auto; }
-html.lines-live .reels { background: none; } html.lines-live .reels::before { display: none; }
-html.lines-live .reels > .sheet-ground { display: block; }
-.reels > .sheet-ground::before { content: ""; position: absolute; inset: 0; background: var(--thread); opacity: 0.17; -webkit-mask: url("/look/waves.svg") 0 0 / 1020px 306px; mask: url("/look/waves.svg") 0 0 / 1020px 306px; }
-html.lines-live .reels > :is(.reels-head, .reels-shelf) { position: relative; z-index: 4; }
+/* ---------------------------------------------------------------- the living lines (look/living.js): two canvases, each on the sheet it is printed on, so it scrolls with it.
+   One behind the portrait, held in place with it; one on the green sheet that follows, under its words */
+canvas.lines { position: absolute; left: 0; top: 0; z-index: 0; display: block; width: 100%; max-width: none; pointer-events: none; transition: opacity 0.6s linear; }
+:is(.reels, .hero-more) > canvas.lines { z-index: -1; }
+canvas.lines.leaving { opacity: 0; }
 /* the lines carve the headline, so it stands still from the first moment */
 html.lively .chapter--hero h1 .appear--mask { animation: none; opacity: 1; clip-path: none; transform: none; }
 /* the same land, drawn once */
@@ -250,8 +246,6 @@ html.loader-on body.landing .appear { animation-delay: calc(var(--d, 0.05s) + 0.
   .hero-more .rx-meta { font-size: 14px; border-top: 1px solid rgba(243, 235, 216, 0.35); }
   .hero-more .rx-meta > span { grid-template-columns: 4.6em 1fr; padding: 11px 0; border-bottom: 1px solid rgba(243, 235, 216, 0.35); }
   .hero-more .rx-meta small { color: #e3bd6c; }
-  html.lines-live .hero-more { z-index: auto; background: none; } html.lines-live .hero-more > .sheet-ground { display: block; }
-  html.lines-live .hero-more > :not(.sheet-ground) { position: relative; inset: auto; z-index: 5; }
   .hero-more .scroll-cue { justify-self: start; pointer-events: auto; font-size: 18px; } .hero-more .scroll-cue:hover { color: #e3bd6c; }
   .hero-more .three { display: none; }
 }

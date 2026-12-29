@@ -14,13 +14,18 @@ export function draw() {
   let c = hero.querySelector(".land-still"); if (!c) { c = document.createElement("canvas"); c.className = "land-still"; c.setAttribute("aria-hidden", "true"); hero.querySelector(".ground").after(c); }
   const z = print.sizes(), { W, H, phone } = z, dpr = Math.min(2, devicePixelRatio || 1); if (!W || !H) return;
   c.width = Math.round(W * dpr); c.height = Math.round(H * dpr); const g = c.getContext("2d"); g.scale(dpr, dpr);
-  const u = {}; "uTime uRoll uTangle uDrift uLand uShown uSeam uSoftTop uAlpha uWide uGlint uReach uBand uFan".split(" ").forEach((n) => { u[n] = { value: 0 }; });
-  "uCam uRows uPulse uShift uCarve uJoin uLive uDisc uCapsTurn uFade uHand uLens".split(" ").forEach((n) => { u[n] = box(); }); u.uCapsAt = list(2); u.uQuiet = list(8); u.uQuietK = list(8);
-  compose(u, { W, H, phone, at: [z.CX, z.CY, z.U], unit: z.U, base: z.base, part: 66, coins: [], calm: 1, shown: 1, p: 0, gone: 0, time: 0.4, q: 0, seam: 1e6, drift: 0, energy: 1, alpha: 1, land: 1, lift: 0, head: [0, 1], quiet: [], top: 0, glint: 0, hand: [0, 0, 0], lens: [0, 0, 0] });
-  const cam = u.uCam.value, rows = u.uRows.value, P = u.uPulse.value, N = phone ? 52 : 90, step = phone ? 1.5 : 2;
+  const u = {}; "uTime uRoll uTangle uLand uShown uSoftTop uAlpha uWide uGlint uReach uFar uBand uFan uLean uWild".split(" ").forEach((n) => { u[n] = { value: 0 }; });
+  "uCam uRows uPulse uShift uCarve uJoin uLive uDisc uFade uHand uLens uStrand uSoft".split(" ").forEach((n) => { u[n] = box(); }); u.uQuiet = list(8); u.uQuietK = list(8);
+  compose(u, { W, H, phone, at: [z.CX, z.CY, z.U], unit: z.U, base: z.base, calm: 1, shown: 1, p: 0, gone: 0, time: 0.4, q: 0, energy: 1, alpha: 1, land: 1, lift: 0, head: [0, 1], quiet: [], top: 0, glint: 0, hand: [0, 0, 0], lens: [0, 0, 0] });
+  const cam = u.uCam.value, rows = u.uRows.value, P = u.uPulse.value, N = phone ? 50 : 90, step = phone ? 1.5 : 2;
+  const ridge = (a, soft, far) => {
+    const c = Math.floor(a / 0.92); let y = 0;
+    for (let n = c - 1; n <= c + 1; n++) { const i = far - 0.9 - 0.25 * Math.sin(n * 1.7); y += beat(a - n * 0.92 - luck(n) * 0.5, soft) * (0.62 + 0.75 * luck(n + 40)) * bump(i, i < 0 ? u.uReach.value : 0.24); }
+    return y;
+  };
   const ground = (x, D) => {
-    const far = D / P.w, a = x * P.x * Math.pow(far, u.uFan.value - 1) + P.y - 0.2, b = a - 0.62 * (far - 1) - 0.05 * Math.sin(far * 9), i = far - 0.9 - 0.25 * Math.sin(Math.floor(b / 0.92) * 1.7);
-    const y = pulse(b, 0.046) * bump(i, i < 0 ? u.uReach.value : 0.24) * Math.min(1, Math.sqrt(far)) + 0.55 * pulse(a * 0.8 + 0.9 * (far - 1) + 11.3, 0.07) * bump(far - 1.72, 0.26);
+    const far = D / P.w, turn = P.x * Math.pow(far, u.uFan.value - 1), a = x * turn + P.y - 0.2, soft = Math.max(u.uSoft.value.x, u.uSoft.value.y * (phone ? 2.19 / step : 2.48 / step) * step * D / cam.x * turn), lean = u.uLean.value;
+    const y = ridge(a - lean * (far - 1 + 0.08 * Math.sin(far * 9)), soft, far) * Math.min(1, Math.sqrt(far)) * (1 + (u.uFar.value - 1) * smooth(0.45, 0.8, far)) + 0.55 * u.uFar.value * pulse(a * 0.8 + 1.45 * lean * (far - 1) + 11.3, soft * 1.5) * bump(far - 1.72, 0.26);
     return y * P.z + (0.13 * Math.sin(x * 0.8 + D * 0.9) + 0.07 * Math.sin(x * 1.9 - D * 0.7) + 0.05 * Math.sin(x * 0.37 + D * 0.31)) * u.uRoll.value * smooth(0.03, 0.4, far);
   };
   g.lineJoin = "round";
