@@ -75,15 +75,15 @@
         g.stroke();
       });
       if (!n) {                                              // the living line, round the rim, with its echoes in green
-        var ring = function (off, ink, wide, al) {
+        var ring = function (off, ink, wide, al, back) {     // back: how many steps to reach over the piece before, so the ring has no gaps
           g.globalAlpha = al; g.strokeStyle = ink; g.lineWidth = wide * s.k; g.beginPath();
-          var from = side * (START - (a / STEPS) * TAU), till = side * (START - Math.min(1, b / STEPS) * TAU);
+          var from = side * (START - (Math.max(0, a - (back || 0)) / STEPS) * TAU), till = side * (START - Math.min(1, b / STEPS) * TAU);
           g.arc(c, c, (382 + off * 0.7) * s.k, from, till, side > 0); g.stroke();
         };
         var w = Math.max(1, 0.8 / U);
-        ring(0, NOTE, 7 * w, 1);
+        g.lineCap = "butt"; ring(0, NOTE, 7 * w, 1);
         for (j = 1; j < 6; j++) ring(j * 4.4, GREEN, 0.95 * w, 0.75 - 0.08 * j);
-        ring(0, RED, 2.6 * w, 1);
+        g.lineCap = "round"; ring(0, RED, 2.6 * w, 1, 6);
       }
     });
     done = to; cut = b;
