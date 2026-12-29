@@ -77,9 +77,12 @@
     }
     sizers.push(measure); measure();
     x = tx = path[0][0]; y = ty = path[0][1];
-    function place() {
-      disc.style.transform = rim.style.transform = "translate3d(" + (x - R).toFixed(1) + "px," + (y - R).toFixed(1) + "px,0) scale(" + s.toFixed(4) + ")";
-      inner.style.transform = "translate3d(" + R + "px," + R + "px,0) scale(" + (1 / Math.max(s, 0.02)).toFixed(4) + ") translate3d(" + (-x).toFixed(1) + "px," + (-y).toFixed(1) + "px,0)";
+    var shut = null;
+    function place() {                                        // it opens by a small step and a fade: the copy inside is never enlarged, so it stays cheap to draw
+      var z = 0.84 + 0.16 * s, off = s < 0.012;
+      if (off !== shut) { shut = off; lamp.style.visibility = off ? "hidden" : "visible"; } if (off) return;
+      disc.style.transform = rim.style.transform = "translate3d(" + (x - R).toFixed(1) + "px," + (y - R).toFixed(1) + "px,0) scale(" + z.toFixed(4) + ")"; disc.style.opacity = rim.style.opacity = clamp(s * 1.6, 0, 1).toFixed(3);
+      inner.style.transform = "translate3d(" + R + "px," + R + "px,0) scale(" + (1 / z).toFixed(4) + ") translate3d(" + (-x).toFixed(1) + "px," + (-y).toFixed(1) + "px,0)";
     }
     function aim(cx, cy) { var b = formula.getBoundingClientRect(); tx = cx - b.left; ty = cy - b.top; }
     function step(now) {
@@ -95,7 +98,7 @@
           var i = Math.min(n - 1, Math.floor(q)), f = smooth(0.12, 0.88, q - i); tx = path[i][0] + (path[i + 1][0] - path[i][0]) * f; ty = path[i][1] + (path[i + 1][1] - path[i][1]) * f;
         }
       }
-      want = t < vh * 0.62 && t + H > vh * 0.3 ? (down ? 1.32 : 1) : 0;
+      want = t < vh * 0.62 && t + H > vh * 0.3 ? (down ? 2.6 : 1) : 0;
       var k = 1 - Math.exp(-dt / (hand ? 0.055 : 0.16)), dx = tx - x, dy = ty - y, ds = want - s;
       if (still) { x = tx; y = ty; s = want; } else { x += dx * k; y += dy * k; s += ds * (1 - Math.exp(-dt / 0.16)); }
       place();
