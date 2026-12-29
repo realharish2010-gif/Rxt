@@ -1,0 +1,13 @@
+// Preview only: plays the try-out page on a clock of its own and shows it frame by frame, so pictures of it can be put together as a film.
+// ?size=390x844&n=5&fps=24&q=extra&cue=ms:y,ms:y  Every picture taken (or any key) moves on to the next n frames.
+(function(){var q=new URLSearchParams(location.search),wh=(q.get("size")||"390x844").split("x").map(Number),n=Number(q.get("n")||5),fps=Number(q.get("fps")||24),w=innerWidth/n,s=w/wh[0],F=[],b=-1,busy=true,p=document.getElementById("p");
+ var cue=(q.get("cue")||"").split(",").filter(Boolean).map(function(x){return x.split(":").map(Number)});
+ function y(t){if(!cue.length||t<=cue[0][0])return cue.length?cue[0][1]:0;for(var i=1;i<cue.length;i++)if(t<=cue[i][0]){var u=(t-cue[i-1][0])/(cue[i][0]-cue[i-1][0]);u=u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2;return cue[i-1][1]+(cue[i][1]-cue[i-1][1])*u}return cue[cue.length-1][1]}
+ function mark(){p.innerHTML=[0,1,2,3,4,5,6,7].map(function(i){return '<span style="display:inline-block;width:36px;height:36px;margin-right:24px;background:'+((b>>i)&1?"#fff":"#333")+'"></span>'}).join("")+" "+b}
+ async function next(){if(busy&&b>=0)return;busy=true;p.style.opacity=.2;b++;await Promise.all(F.map(function(f,i){return f.contentWindow.__film.to((b*n+i)*1000/fps,y)}));mark();p.style.opacity=1;setTimeout(function(){busy=false},60)}
+ fetch("/zz-app.html?"+Date.now()).then(function(r){return r.text()}).then(function(h){var left=n;for(var i=0;i<n;i++){var d=document.createElement("div"),f=document.createElement("iframe");d.style.cssText="width:"+w+"px;height:"+Math.round(wh[1]*s)+"px";f.width=wh[0];f.height=wh[1];f.style.cssText="border:0;transform-origin:0 0;transform:scale("+s+")";d.attachShadow({mode:"closed"}).appendChild(f);document.body.appendChild(d);F.push(f);f.onload=function(){if(!--left)setTimeout(next,1500)};
+  f.srcdoc=h.replace("<head>",'<head><base href="'+location.origin+'/"><script src="/zz-pre.js?r=&t='+(q.get("dark")?"dark":"")+"&q="+encodeURIComponent("film&"+(q.get("q")||""))+'"><\/script>')}});
+ // a picture has been taken: the tool puts a style in the page for the moment and takes it out again
+ new MutationObserver(function(l){l.forEach(function(m){m.removedNodes.forEach(function(x){if(x.nodeName==="STYLE"&&!busy)next()})})}).observe(document,{childList:true,subtree:true});
+ addEventListener("keydown",function(){if(!busy)next()});
+})();

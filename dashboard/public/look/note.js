@@ -247,7 +247,7 @@
   function settle(day) {
     if (still() || !page.classList.contains("enter") || day._settling || !("IntersectionObserver" in window)) return; day._settling = true;
     var first = day.classList.contains("first"), parts = first ? all(":scope > :not(.td-lead)", day) : [], bits = all(":scope > :not(.td-lead) .eng[data-ink], .fn-grid", day);
-    var seen = function (l, io) { l.forEach(function (e) { if (!e.isIntersecting) return; io.unobserve(e.target); e.target.classList.remove("wait", "hold"); if (e.target.matches(".eng")) roll(e.target, !first); }); };
+    var seen = function (l, io) { l.forEach(function (e) { if (!e.isIntersecting) return; io.unobserve(e.target); e.target.classList.remove("wait", "hold"); if (e.target.matches(".eng")) roll(e.target, !first); else if (e.target.matches(".fn-grid")) setTimeout(function () { e.target.classList.add("done"); }, 1300); }); };
     var a = new IntersectionObserver(seen, { rootMargin: "0px 0px -7% 0px" }), b = day._bits = new IntersectionObserver(seen, { rootMargin: "0px 0px -17% 0px" });
     parts.forEach(function (p) { p.classList.add("wait"); a.observe(p); }); bits.forEach(function (p) { if (!p.matches(".eng")) p.classList.add("hold"); b.observe(p); });
   }
