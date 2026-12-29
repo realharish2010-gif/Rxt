@@ -44,6 +44,7 @@ function start() {
 function second() {
   if (S.plate !== undefined || !S.born) return;
   S.plate = null; const host = S.phone ? more : reels; if (host) { S.plate = layer(host, true, S.phone ? 12 : 90, S.phone ? 160 : 420); measure(); }
+  import("/look/sheets.js").then((m) => { if (S) m.start(level); }).catch(() => {});       // and with it the lines of every sheet further down
 }
 function end() {                                // signed in, or giving up: nothing stays behind
   cancelAnimationFrame(raf); raf = 0; const was = S; S = null;
@@ -126,6 +127,9 @@ function wake() { if (S && !raf && !S.quitting && !print.running && !document.hi
 function frame(now) {
   raf = 0; if (!S || S.quitting || document.hidden) return;
   if (!landing()) return end();
+  const far = scrollY > S.sheet.y + S.sheet.h + S.z.H * 1.6;           // a long way down the page the opening gives back its memory
+  if (far !== !!S.far) { S.far = far; if (far) [S.paper, S.plate].forEach((L) => { if (L) { L.w = L.h = L.dpr = 1; L.engine.size(1, 1, 1, S.z.H); } }); else measure(); }
+  if (far) { S.last = 0; return; }
   const y = scrollY, z = S.z, gap = S.last ? now - S.last : 16.7, dt = clamp(gap / 1000, 0, 0.05), scrolled = y !== S.y; S.last = now; S.y = y;
   if (scrolled) S.idle = 0; else S.idle += dt;
   if (!S.born && S.paper.ready && (!root.classList.contains("loader-on") || root.classList.contains("loader-done"))) {

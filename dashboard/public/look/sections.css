@@ -108,6 +108,12 @@ body.landing .weights > div { position: relative; padding: 0 !important; border:
 .den dt { order: 2; width: 100%; margin-top: clamp(12px, 1.6vw, 26px); padding: 0; text-align: center; font: 450 clamp(20px, 1.9vw, 34px)/1.1 var(--face-text) !important; letter-spacing: 0; text-transform: none; color: var(--ink); }
 .sheets-live .den .lathe { transform: rotate(calc((1 - var(--in, 1)) * -70deg)) scale(calc(0.8 + 0.2 * var(--in, 1))); }
 
+/* the sheet darkens while the lamp is lit: one still shade, held in place on the screen by the browser, lighter in the middle. Every word keeps its contrast */
+.dusk { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.dusk i { position: sticky; top: 0; display: block; height: 100vh; height: 100svh; opacity: 0; background: radial-gradient(120% 90% at 50% 45%, rgba(12, 31, 23, 0.1), rgba(12, 31, 23, 0.3)); will-change: opacity; }
+/* the living lines wind up the five rosettes; each one's own drawing takes over when it has come to rest (look/sheets.js) */
+.chapter--formula.is-lathed > .formula-in .den .lathe { transform: none; opacity: var(--rest, 0); }
+
 /* the lamp: a round window over a copy of the sheet, on the dark paper with everything that glows. Only the window and the copy move,
    both by transform, so nothing is painted again while it goes */
 .lamp { position: absolute; inset: 0; z-index: 4; overflow: hidden; pointer-events: none; contain: strict; }
@@ -157,6 +163,13 @@ body.landing .step-link { position: relative; display: inline-flex; align-items:
 body.landing .step-link::before { display: none; } .step-link::after { content: ""; width: 12px; height: 12px; margin-left: 10px; background: currentColor; clip-path: polygon(0 45%, 78% 45%, 48% 12%, 57% 4%, 100% 50%, 57% 96%, 48% 88%, 78% 55%, 0 55%); }
 body.landing .step-link:hover { background: var(--light); color: #12261c; border-color: var(--light); } body.landing .step-link:active { translate: 0 1px; }
 .chapter--routine :focus-visible { outline: 2.5px solid var(--thread); outline-offset: 5px; }
+
+/* the pattern behind the post: held in place with it by the browser. The words keep a clear patch of the sheet that scrolls with them */
+.lathe-bed { position: sticky; z-index: -1; top: calc(var(--header-h) + (100svh - var(--header-h) - var(--bed)) / 2 - 2px); height: var(--bed); pointer-events: none; }
+.printing.is-lathed .steps-list li::before {
+  content: ""; display: block; position: absolute; z-index: -1; left: -14px; right: -14px; top: calc(var(--say-top, 0px) - 8px); height: calc(var(--say, 0px) + 22px); width: auto; margin: 0; transform: none; border: 0; border-radius: 0;
+  background: var(--plate-green); box-shadow: 0 0 30px 26px var(--plate-green); opacity: 1;
+}
 
 /* ---------------------------------------------------------------- the foil strip */
 .band { overflow: clip; padding: clamp(26px, 4vw, 60px) 0 clamp(30px, 4.4vw, 66px); background: #b9862f; color: #12261c; isolation: isolate; }
@@ -236,6 +249,10 @@ body.landing .chapter--cta .cta-title .h-serif { display: block; width: max-cont
 body.landing .chapter--cta .cta-actions { position: relative; z-index: 2; width: auto; margin-top: clamp(22px, 3svh, 40px); display: flex; flex-direction: column; align-items: center; gap: 20px; }
 body.landing .chapter--cta .btn-solid { height: 62px; padding: 0 22px 0 28px; } body.landing .chapter--cta .btn-ghost { height: 50px; padding: 0 24px; }
 
+/* with the living lines, the canvas carries this whole sheet: the ground, the note and the last rosette */
+.chapter--cta.is-lathed .finale { display: none; } .lathe-on .stats { --above-sheet: var(--plate-green); }
+.chapter--handover.is-lathed .handover-rosette { visibility: hidden; }
+
 /* ---------------------------------------------------------------- the foot of the sheet */
 body.landing .stats { display: flex; justify-content: space-between; gap: 10px 32px; padding: 44px var(--edge) max(34px, env(safe-area-inset-bottom)); border: 0; background: var(--plate-green); color: var(--light); font: 500 var(--size-data)/1.4 var(--face-data); letter-spacing: 0; text-transform: none; }
 body.landing .stat b { font-weight: 500; color: var(--thread); }
@@ -261,6 +278,7 @@ body.landing .stat b { font-weight: 500; color: var(--thread); }
   body.landing .chapter.chapter--routine { padding: 62px 0 40px; }
   .printing { --bed: calc(54svh - 30px); --col: calc(100vw - 40px); display: block; margin-top: 30px; } .bed { z-index: 2; top: 62px; height: calc(var(--bed) + 30px); padding: 14px 0 16px; } .proof, .sheets-live .bed::before { height: var(--bed); box-shadow: 4px 5px 0 -1px #cfc19d, 5px 6px 0 -1px #0a3a29, 9px 11px 0 -2px #d9cca9, 10px 12px 0 -2px #0a3a29; }
   .sheets-live .bed::before { top: calc(14px + var(--bed) / 2); }
+  .lathe-bed { top: 62px; height: calc(var(--bed) + 30px); margin-bottom: calc((var(--bed) + 30px) * -1); }
   .bed::after { content: ""; position: absolute; z-index: -1; inset: -2px 0 -26px; background: linear-gradient(var(--plate-green) calc(100% - 26px), rgba(11, 74, 51, 0)); }
   body.landing .steps-list li, body.landing .steps-list li:nth-child(even) { width: auto; min-height: 58svh; margin: 0 20px; padding: 26px 0 0; } body.landing .steps-list li:last-child { min-height: 46svh; }
   body.landing .steps-list h3 { font-size: 58px; margin-top: 6px; } body.landing .steps-list p { font-size: 20px; max-width: 32ch; } body.landing .step-link { margin-top: 16px; }

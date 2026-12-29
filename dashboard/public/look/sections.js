@@ -4,7 +4,8 @@
 //  - the formula: a lamp goes over the paper. It follows the mouse or a finger; left alone, it follows the scroll from weight to weight
 //  - the routine: one post goes through the press in four passes, one per step
 //  - house rules: the crumpled note smooths flat with the scroll; press and hold to crumple it again; touch a rule to find it on the note
-//  - the ending: the living line runs in and engraves the last rosette
+//  - the ending: the living line runs in and engraves the last rosette (only where look/sheets.js doesn't draw the whole note)
+//  - the sheet of the formula darkens while its lamp is lit
 // Each part rests while it is off the screen. People who ask for less motion get every sheet finished (the lamp still answers to their hand).
 (function () {
   "use strict";
@@ -67,6 +68,7 @@
     all("[loading]", copy).forEach(function (n) { n.loading = "eager"; if (/words\/x/.test(n.src)) n.src = n.getAttribute("src").replace("words/x", "words/lit-x"); });
     all(".den", copy).forEach(function (d) { var t = document.createElement("em"); t.className = "lit"; t.textContent = d.getAttribute("data-lit"); $("dd", d).appendChild(t); });   // what the lamp says about each weight
     inner.appendChild(copy); formula.appendChild(lamp);
+    var dusk = document.createElement("div"), shade = 0; dusk.className = "dusk"; dusk.setAttribute("aria-hidden", "true"); dusk.innerHTML = "<i></i>"; formula.insertBefore(dusk, formula.firstChild);
     var R = 0, W = 0, H = 0, path = [], x = 0, y = 0, tx = 0, ty = 0, s = 0, held = 0, hand = false, touch = false, down = false, last = 0;
     function measure() {
       W = formula.offsetWidth; H = formula.offsetHeight; if (!W) return;
@@ -102,6 +104,7 @@
       var k = 1 - Math.exp(-dt / (hand ? 0.055 : 0.16)), dx = tx - x, dy = ty - y, ds = want - s;
       if (still) { x = tx; y = ty; s = want; } else { x += dx * k; y += dy * k; s += ds * (1 - Math.exp(-dt / 0.16)); }
       place();
+      var dim = (clamp(s, 0, 1) * smooth(vh * -0.07, vh * -0.32, t)).toFixed(3); if (dim !== shade) { shade = dim; dusk.firstChild.style.opacity = dim; }      // not before the small red print has gone under the header
       return Math.abs(dx) + Math.abs(dy) > 0.3 || Math.abs(ds) > 0.002 || now < held;
     }
     part(formula, step, "0px");
@@ -188,7 +191,8 @@
 
   // ------------------------------------------------------------ the ending: the last rosette
   var cta = $(".chapter--cta"), fin = cta && $(".finale", cta);
-  if (fin) near(cta, function () {
+  function finale() {
+    if (finale.done) return; finale.done = true;
     var css = getComputedStyle(root), GREEN = "#1c7a55", OCHRE = "#c08a36", RED = css.getPropertyValue("--plate-red").trim() || "#9c3f27", DARK = css.getPropertyValue("--plate-green").trim(), NOTE = css.getPropertyValue("--note").trim(), TAU = Math.PI * 2;
     var turns = all(".finale-turn", fin), a = $("canvas", turns[0]), b = $("canvas", turns[1]), line = $(".finale-line", fin), D = 0, S = 0, dpr = 1, W = 0, H = 0, START = 2.72, STEPS = 1500, cut = 0, t0 = 0, runs = false, ends = false;
     // [canvas, ink, strength, petals, strokes, inner, outer, scallop, lobes, twist, start]; the radius is 1 at the edge of the ring
@@ -228,7 +232,9 @@
       if (!runs) { if (top(cta) > window.innerHeight * 0.62) return false; runs = true; t0 = now; }
       var q = clamp((now - t0) / 2600, 0, 1), e = q < 0.5 ? 2 * q * q : 1 - Math.pow(-2 * q + 2, 2) / 2; engrave(clamp((e - 0.2) / 0.8, 0, 1)); red(e); ends = q >= 1; return !ends;
     }, "0px");
-  }, "60% 0px");
+  }
+  // the living lines draw the whole note there (look/sheets.js); this flat rosette is for devices that can't, and takes over if they stop
+  if (fin) near(cta, function () { if (root.classList.contains("lathe-on")) window.rxtFinale = finale; else finale(); }, "60% 0px");
 
   size();
 })();

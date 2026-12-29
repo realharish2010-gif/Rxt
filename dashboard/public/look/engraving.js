@@ -218,11 +218,6 @@ export function engraving(canvas, opt) {
   };
   opt.beats.forEach((b, i) => u.uBeat.value[i].set(b[0], b[1]));
 
-  function strip(points, count) {              // one flat ribbon; the chip repeats it for every line
-    const g = new InstancedBufferGeometry(), at = new Float32Array(points * 4), ix = new Uint16Array((points - 1) * 6);
-    for (let i = 0; i < points; i++) { at.set([i / (points - 1), -1, i / (points - 1), 1], i * 4); if (i) ix.set([2 * i - 2, 2 * i - 1, 2 * i, 2 * i, 2 * i - 1, 2 * i + 1], (i - 1) * 6); }
-    g.setAttribute("at", new BufferAttribute(at, 2)); g.setIndex(new BufferAttribute(ix, 1)); g.instanceCount = count; return g;
-  }
   const kind = (vertexShader, more) => new RawShaderMaterial(Object.assign({ glslVersion: GLSL3, uniforms: u, vertexShader, fragmentShader: INK, side: DoubleSide, transparent: true, depthWrite: false, blending: CustomBlending, blendSrc: OneFactor, blendDst: OneMinusSrcAlphaFactor, blendSrcAlpha: OneFactor, blendDstAlpha: OneMinusSrcAlphaFactor }, more));
   const scene = new Scene(), eye = new Camera(), body = strip(opt.points, opt.lines), hills = new InstancedBufferGeometry();
   hills.setAttribute("at", body.attributes.at); hills.setIndex(body.index); hills.instanceCount = opt.lines - 1;
@@ -243,4 +238,9 @@ export function engraving(canvas, opt) {
     end() { parts.forEach((m) => { m.geometry.dispose(); m.material.dispose(); }); u.uRelief.value.dispose(); press.dispose(); if (!opt.context) press.forceContextLoss(); },
   };
 }
-function hex(c) { const x = parseInt(c.slice(1), 16); return new Vector3((x >> 16) / 255, ((x >> 8) & 255) / 255, (x & 255) / 255); }
+export function strip(points, count) {              // one flat ribbon; the chip repeats it for every line
+  const g = new InstancedBufferGeometry(), at = new Float32Array(points * 4), ix = new Uint16Array((points - 1) * 6);
+  for (let i = 0; i < points; i++) { at.set([i / (points - 1), -1, i / (points - 1), 1], i * 4); if (i) ix.set([2 * i - 2, 2 * i - 1, 2 * i, 2 * i, 2 * i - 1, 2 * i + 1], (i - 1) * 6); }
+  g.setAttribute("at", new BufferAttribute(at, 2)); g.setIndex(new BufferAttribute(ix, 1)); g.instanceCount = count; return g;
+}
+export function hex(c) { const x = parseInt(c.slice(1), 16); return new Vector3((x >> 16) / 255, ((x >> 8) & 255) / 255, (x & 255) / 255); }

@@ -132,6 +132,7 @@ html.pass-3 .coin:nth-of-type(2) { transition-delay: 0.09s; } html.pass-3 .coin:
 canvas.lines { position: absolute; left: 0; top: 0; z-index: 0; display: block; width: 100%; max-width: none; pointer-events: none; transition: opacity 0.6s linear; }
 :is(.reels, .hero-more) > canvas.lines { z-index: -1; }
 canvas.lines.leaving { opacity: 0; }
+canvas.lines.lathe { width: auto; z-index: -1; } .handover-art > canvas.lines.lathe { z-index: 0; }
 /* the lines carve the headline, so it stands still from the first moment */
 html.lively .chapter--hero h1 .appear--mask { animation: none; opacity: 1; clip-path: none; transform: none; }
 /* the same land, drawn once */
