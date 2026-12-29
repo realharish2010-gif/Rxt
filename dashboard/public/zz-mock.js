@@ -48,7 +48,7 @@
     for (var s = 0; s < 3 && k < list.length; s++) {
       if (d % 5 === 2 && s === 1) continue;                         // a missed slot now and then
       var day = dayAgo(d), t = at(day, times[s][1] + (d * 3 + s) % 10);
-      if (t > now - 20 * 6e4) continue;
+      if (t > now - (Q.has("rested") ? 160 : 20) * 6e4) continue;
       var p = list[k++], id = "1800000000000" + (100 + k);
       folders[p.f] = p.reel ? ["cover.jpg"] : Array.from({ length: p.n }, function (_, i) { return "slide_" + (i + 1) + ".jpg"; });
       var reach = Math.round((p.reel ? 620 : 260) * (0.45 + rnd() * 2.2)), m = { reach: reach, saved: Math.round(reach * (0.006 + rnd() * 0.03)), shares: Math.round(reach * (0.004 + rnd() * 0.028)), likes: Math.round(reach * (0.03 + rnd() * 0.05)), comments: Math.round(rnd() * 9) };
