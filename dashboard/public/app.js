@@ -1625,45 +1625,44 @@
 
   function queueThumb(x, q) {
     const m = queuedMedia(x)[0];
-    if (!m || x.used) return `<div class="q-thumb"><span>${esc(kindLabel(x))}</span></div>`;
-    if ((x.kind || "reel") === "reel") return `<button class="q-thumb" data-play="${esc(x.id)}" aria-label="Play the video"><span>▶</span></button>`;
-    return `<div class="q-thumb"><img src="${esc(q.rawBase + m)}" alt="" loading="lazy">${queuedMedia(x).length > 1 ? `<span class="q-count">${queuedMedia(x).length}</span>` : ""}</div>`;
+    if (!m || x.used) return `<div class="q-thumb"><i class="fn ${(x.kind || "reel") === "reel" ? "reel" : "still"}"></i></div>`;
+    if ((x.kind || "reel") === "reel") return `<button class="q-thumb" data-play="${esc(x.id)}" aria-label="Play the video"><i class="fn reel"></i><span class="q-play" aria-hidden="true"></span></button>`;
+    return `<button class="q-thumb thumb proof" data-play="${esc(x.id)}" aria-label="Look at this post">${thumbs.img(q.rawBase + m)}${queuedMedia(x).length > 1 ? `<span class="q-count">${queuedMedia(x).length} pictures</span>` : ""}</button>`;
   }
 
   function queueRow(x, q) {
     const s = queueStatus(x, q);
-    const open = !x.used;
-    return `<div class="q-row" data-id="${esc(x.id)}">
+    const open = !x.used, d = new Date(`${x.not_before}T06:30:00Z`);
+    return `<article class="q-row" data-id="${esc(x.id)}">
       ${queueThumb(x, q)}
       <div class="q-main">
-        <div class="title">${esc(x.topic || x.id)}</div>
-        <div class="muted small">${esc(kindLabel(x))} · ${esc(weekday(x.not_before || ""))} ${esc(dayLabel(x.not_before))}, ${esc(cap(x.slot))} · ${esc(ANGLE_LABEL[x.angle] || cap(x.angle || "educational"))}${x.added_by ? ` · added by ${esc(x.added_by)}` : ""}</div>
-        <div><span class="badge ${s.cls}">${esc(s.text)}</span>${s.note ? ` <span class="muted small">${esc(s.note)}</span>` : ""}</div>
+        <h3 class="title">${esc(x.topic || x.id)}</h3>
+        <p class="muted small">${esc(kindLabel(x))} · ${esc(ANGLE_LABEL[x.angle] || cap(x.angle || "educational"))}${x.added_by ? ` · added by ${esc(x.added_by)}` : ""}</p>
+        <p class="q-state"><span class="badge ${s.cls}">${esc(s.text)}</span>${s.note ? ` <span class="muted small">${esc(s.note)}</span>` : ""}</p>
+        ${open && canPost() ? `<div class="row"><button class="btn-quiet" data-edit="${esc(x.id)}">Edit or move</button><button class="btn-quiet" data-del="${esc(x.id)}">Remove</button></div>` : ""}
       </div>
-      ${open && canPost() ? `<div class="row"><button class="btn btn-ghost btn-sm" data-edit="${esc(x.id)}">Edit</button><button class="btn btn-ghost btn-sm" data-del="${esc(x.id)}">Remove</button></div>` : ""}
-    </div>`;
+      <div class="q-stub"><span>${esc(weekday(x.not_before || ""))}</span>${isNaN(d) ? "" : `<span class="eng" data-t="${d.getUTCDate()}">${d.getUTCDate()}</span><span>${esc(d.toLocaleDateString("en-GB", { month: "long", timeZone: "UTC" }))}</span>`}<b>${esc(cap(x.slot))}</b></div>
+    </article>`;
   }
+
+  // The next days as a sheet: a row for each slot, a column for each day; on a phone the sheet is turned, a row for each day.
+  const sheet14 = (names, day0, cell, heads = "") => `<table class="wk" role="table" style="--rows:${names.length}"><tr role="row"><th role="columnheader"><span class="sr-only">Slot</span></th>${Array.from({ length: QUEUE_DAYS }, (_, i) => addDays(day0, i)).map((day, i) => `<th role="columnheader" scope="col" class="${i ? "" : "today"}"><span>${esc(i ? weekday(day) : "Today")}</span><b>${esc(i && !day.endsWith("-01") ? Number(day.slice(8)) : fmtDate(`${day}T06:30:00Z`, false))}</b></th>`).join("")}</tr>
+      ${names.map((n) => `<tr role="row"><th role="rowheader" scope="row"><b>${esc(cap(n))}</b>${heads ? `<span class="data">${esc(heads(n))}</span>` : ""}</th>${Array.from({ length: QUEUE_DAYS }, (_, i) => `<td role="cell">${cell(addDays(day0, i), n, i)}</td>`).join("")}</tr>`).join("")}</table>`;
 
   function queueCalendar(q) {
     const t = today(q);
-    const slots = Object.entries(q.schedule.slots || {});
+    const slots = Object.fromEntries(Object.entries(q.schedule.slots || {}));
     const waiting = (q.items || []).filter((x) => !x.used);
-    const rows = [];
-    for (let i = 0; i < QUEUE_DAYS; i++) {
-      const day = addDays(t.day, i);
-      const cells = slots.map(([name, v]) => {
+    return sheet14(slotOrder(q.schedule), t.day, (day, name, i) => {
         const x = waiting.find((e) => e.not_before === day && e.slot === name);
         const on = planFor(q.slotPlan, day, q.schedule).slots[name];
-        if (x) return `<td><button class="q-chip ${on ? "" : "q-off"}" data-open="${esc(x.id)}" title="${esc(x.topic || "")}">${(x.kind || "reel") !== "reel" && queuedMedia(x)[0] ? `<img src="${esc(q.rawBase + queuedMedia(x)[0])}" alt="" loading="lazy" decoding="async">` : '<i aria-hidden="true"></i>'}<b>${esc(kindLabel(x))}</b><span>${esc(x.topic || x.id)}</span></button></td>`;
-        const gone = i === 0 && (t.done.has(name) || localMinutes() >= hmToMin(v.window[1]));
-        if (gone) return `<td><span class="q-free muted">${t.done.has(name) ? "Posted" : on ? "Closed" : "Off"}</span></td>`;
-        if (!on) return `<td><span class="q-free q-off muted" title="Off in the slot plan">Off</span></td>`;
-        const label = on.format === "auto" ? "Bot post" : `Bot ${FORMAT_LABEL[on.format].toLowerCase()}`;
-        return `<td>${canPost() ? `<button class="q-free" data-pick="${day}|${esc(name)}">${esc(label)}<span>Add ours</span></button>` : `<span class="q-free muted">${esc(label)}</span>`}</td>`;
-      }).join("");
-      rows.push(`<tr><th scope="row">${esc(weekday(day))} <span class="muted">${esc(i === 0 ? "today" : fmtDate(`${day}T06:30:00Z`, false))}</span></th>${cells}</tr>`);
-    }
-    return `<div class="q-cal-wrap"><table class="q-cal"><thead><tr><th></th>${slots.map(([n, v]) => `<th>${esc(cap(n))}<span class="muted small">${esc(v.window[0])}–${esc(v.window[1])}</span></th>`).join("")}</tr></thead><tbody>${rows.join("")}</tbody></table></div>`;
+        if (x) return `<button class="wk-cell q-chip ${on ? "" : "q-off"}" data-open="${esc(x.id)}" title="${esc(x.topic || "")}"><i class="thumb proof">${(x.kind || "reel") !== "reel" && queuedMedia(x)[0] ? thumbs.img(q.rawBase + queuedMedia(x)[0]) : '<u class="fn reel"></u>'}</i><b>${esc(kindLabel(x))}</b><small>${esc(x.topic || x.id)}</small></button>`;
+        const gone = i === 0 && (t.done.has(name) || localMinutes() >= hmToMin(slots[name].window[1]));
+        if (gone) { const p = t.posts.find((e) => whereSlot(e, q.schedule) === name); return `<span class="wk-cell gone">${t.done.has(name) ? `<i class="fn ${p && p.format !== "reel" ? "still" : "reel"} done"></i><b>Posted</b>` : on ? '<i class="fn miss"></i><b>Closed</b>' : '<i class="fn off"></i><b>Off</b>'}</span>`; }
+        if (!on) return `<span class="wk-cell gone" title="Off in the slot plan"><i class="fn off"></i><b>Off</b></span>`;
+        const label = on.format === "auto" ? "Bot post" : `Bot ${FORMAT_LABEL[on.format].toLowerCase()}`, mark = `<i class="fn ${on.format === "reel" ? "reel" : on.format === "carousel" ? "still" : "auto"}"></i>`;
+        return canPost() ? `<button class="wk-cell q-free" data-pick="${day}|${esc(name)}" aria-label="${esc(`${label}, ${dayLabel(day)}, ${name}. Add ours`)}">${mark}<b>${esc(label)}</b><small>Add ours</small></button>` : `<span class="wk-cell">${mark}<b>${esc(label)}</b></span>`;
+    }, (n) => slots[n].window.join("–"));
   }
 
   pages.queue = async function (v) {
@@ -1674,55 +1673,60 @@
     const waiting = items.filter((x) => !x.used).sort((a, b) => (a.not_before + a.slot).localeCompare(b.not_before + b.slot));
     const done = items.filter((x) => x.used).sort((a, b) => (b.used.local_day || "").localeCompare(a.used.local_day || "")).slice(0, 12);
     const slots = Object.entries(q.schedule.slots || {});
-    v.show(`
-      <div class="page-head"><div><h1>Our own <em>posts</em></h1><p class="muted">Upload a Reel, a photo or a carousel and pick its day and slot. The calendar posts it then, instead of making a post itself.</p></div></div>
-      <div class="grid grid-2 q-top">
-        ${canPost() ? `<form class="card" id="q-form" data-guard novalidate>
-          <div class="card-head"><h2>Add a post</h2><button type="button" class="linkish small" id="q-forget" hidden>Start over</button></div>
-          <fieldset><legend>What is it?</legend><div class="choices">
+    v.show(`<div class="plan">
+      <section class="pl-head"><h1>${waiting.length ? `${engraved(waiting.length)} <span>of our own posts ${waiting.length === 1 ? "is" : "are"} waiting</span>` : "<span>Our own posts</span>"}</h1>
+        <div class="pl-more"><p>Upload a Reel, a photo or a carousel and pick its day and slot. The calendar posts it then, instead of making a post itself.</p>${canPost() ? '<button type="button" class="btn" id="q-jump">Add a post</button>' : ""}</div></section>
+      <section class="pl-sheet" aria-labelledby="q-cal-h"><div class="sec-head"><h2 id="q-cal-h">Next ${QUEUE_DAYS} days</h2><p class="muted">${canPost() ? "Press a day to put one of ours there. " : ""}Times in ${tzLabel()}.</p></div>
+        ${queueCalendar(q)}
+        <p class="pl-fine">Each slot posts one of ours if one is queued, otherwise the bot makes its post as usual. The daily limits still apply: one post per slot, ${q.schedule.max_per_day || 3} a day, ${q.schedule.min_gap_minutes || 150} min apart.</p></section>
+      <section class="q-tickets" aria-labelledby="q-wait-h"><div class="sec-head"><h2 id="q-wait-h">Waiting</h2><p class="muted">${waiting.length} post${waiting.length === 1 ? "" : "s"}</p></div>
+        <div id="q-waiting">${waiting.map((x) => queueRow(x, q)).join("") || '<p class="empty">Nothing queued yet. Add a post and it shows up here and on the calendar.</p>'}</div></section>
+      ${canPost() ? `<form class="q-form" id="q-form" data-guard novalidate aria-labelledby="q-form-h">
+        <div class="qf-bed">
+          <div class="card-head"><h2 id="q-form-h">Add a post</h2><button type="button" class="btn-quiet" id="q-forget" hidden>Start over</button></div>
+          <fieldset class="qf-kind"><legend>What is it?</legend><div class="choices">
             <label class="choice"><input type="radio" name="kind" value="reel" checked><span>Reel<small>one video, 3 s to 15 min</small></span></label>
             <label class="choice"><input type="radio" name="kind" value="image"><span>Photo<small>one picture</small></span></label>
             <label class="choice"><input type="radio" name="kind" value="carousel"><span>Carousel<small>2 to 10 pictures</small></span></label>
           </div></fieldset>
-          <fieldset><legend id="q-files-label">Video</legend>
-            <label class="q-drop" id="q-drop"><input type="file" id="q-file"><span id="q-drop-text">Choose a video</span><small>or drop it here</small></label>
-            <div class="q-previews" id="q-previews"></div>
-            <p class="small muted" id="q-file-hint" style="margin-top:8px"></p>
+          <fieldset class="qf-files"><legend id="q-files-label">Video</legend>
+            <div class="qf-sheet"><label class="q-drop" id="q-drop"><input type="file" id="q-file"><i class="fn" id="q-mark" aria-hidden="true"></i><span id="q-drop-text">Choose a video</span><small>or drop it here</small></label>
+            <div class="q-previews" id="q-previews"></div></div>
+            <p class="small muted" id="q-file-hint"></p>
           </fieldset>
+        </div>
+        <div class="qf-words">
           <fieldset><legend><label for="q-caption">Caption</label></legend>
-            <textarea id="q-caption" rows="6" placeholder="The words and hashtags that go under the post"></textarea>
-            <p class="small muted" style="margin-top:6px"><span id="q-count">0</span>${q.captionFooter ? ` · this line is added at the end: <i>${esc(q.captionFooter)}</i>` : ""}</p>
+            <textarea id="q-caption" rows="7" placeholder="The words and hashtags that go under the post"></textarea>
+            <p class="small muted"><span id="q-count" class="data">0</span>${q.captionFooter ? ` · this line is added at the end: <i>${esc(q.captionFooter)}</i>` : ""}</p>
           </fieldset>
-          <fieldset><legend>When</legend>
-            <div class="row" style="gap:12px;align-items:center"><input type="date" id="q-day" min="${t.day}" value="${t.day}" aria-label="Day"><span class="muted small" id="q-day-note"></span></div>
-            <div class="choices" style="margin-top:10px">${slots.map(([n, v], i) => `<label class="choice"><input type="radio" name="slot" value="${esc(n)}" ${i === 0 ? "checked" : ""}><span>${esc(cap(n))}<small>${esc(v.window[0])}–${esc(v.window[1])}</small></span></label>`).join("")}</div>
+          <fieldset class="qf-when"><legend>When</legend>
+            <div class="qf-day"><input type="date" id="q-day" min="${t.day}" value="${t.day}" aria-label="Day"><span class="muted small" id="q-day-note"></span></div>
+            <div class="choices">${slots.map(([n, v], i) => `<label class="choice"><input type="radio" name="slot" value="${esc(n)}" ${i === 0 ? "checked" : ""}><span>${esc(cap(n))}<small>${esc(v.window[0])}–${esc(v.window[1])}</small></span></label>`).join("")}</div>
           </fieldset>
+          <div class="qf-pair">
           <fieldset><legend><label for="q-angle">Kind of post</label></legend>
             <select id="q-angle">${Object.entries(ANGLE_LABEL).map(([v, l]) => `<option value="${esc(v)}">${esc(l)}</option>`).join("")}</select>
-            <p class="small muted" style="margin-top:6px">Only used so the bot balances its own posts around it (for example, one promotional post a day).</p>
+            <p class="small muted">Only used so the bot balances its own posts around it (for example, one promotional post a day).</p>
           </fieldset>
           <fieldset id="q-cover-box"><legend><label for="q-cover">Cover frame</label></legend>
-            <div class="row" style="gap:10px;align-items:center"><input type="number" id="q-cover" min="0" step="0.5" value="1" style="width:90px"><span class="muted small">seconds into the video</span></div>
-          </fieldset>
+            <div class="qf-cover"><input type="number" id="q-cover" min="0" step="0.5" value="1"><span class="muted small">seconds into the video</span></div>
+          </fieldset></div>
           <fieldset id="q-trial-box"><legend>Trial Reel</legend>
             <label class="check"><input type="checkbox" id="q-trial"><span>Post as a trial Reel<small class="muted" style="display:block">Instagram shows it to people who don't follow us first, so we can test it before our followers see it.</small></span></label>
-            <div class="choices" id="q-trial-how" style="margin-top:10px" hidden>
+            <div class="choices" id="q-trial-how" hidden>
               <label class="choice"><input type="radio" name="trial" value="auto" checked><span>Share if it does well<small>Instagram decides from how it does</small></span></label>
               <label class="choice"><input type="radio" name="trial" value="manual"><span>I'll decide<small>share it in the Instagram app</small></span></label>
             </div>
           </fieldset>
           <div id="q-check"></div>
-          <div class="q-progress" id="q-progress" hidden><div></div><span class="small muted"></span></div>
-          <button class="btn" type="submit" id="q-go" style="margin-top:12px">Add to the queue</button>
-        </form>` : `<div class="card"><div class="card-head"><h2>Add a post</h2></div><div class="callout">Your role is <b>viewer</b>, so you can see the queue but not add to it. Ask an admin to make you an editor.</div></div>`}
-        <div class="card"><div class="card-head"><h2>Next ${QUEUE_DAYS} days</h2><span class="muted small">times in ${tzLabel()}</span></div>
-          ${queueCalendar(q)}
-          <p class="small muted" style="margin-top:10px">Each slot posts one of ours if one is queued, otherwise the bot makes its post as usual. The daily limits still apply: one post per slot, ${q.schedule.max_per_day || 3} a day, ${q.schedule.min_gap_minutes || 150} min apart.</p>
+          <div class="q-progress" id="q-progress" hidden><div></div><span class="small"></span></div>
+          <button class="btn btn-press" type="submit" id="q-go">Add to the queue</button>
         </div>
-      </div>
-      <div class="card" style="margin-top:16px"><div class="card-head"><h2>Waiting</h2><span class="muted small">${waiting.length} post${waiting.length === 1 ? "" : "s"}</span></div>
-        <div id="q-waiting">${waiting.map((x) => queueRow(x, q)).join("") || '<p class="empty">Nothing queued yet. Add a post and it shows up here and on the calendar.</p>'}</div></div>
-      ${done.length ? `<div class="card"><div class="card-head"><h2>Already taken</h2><a href="#/posts" class="small">See them in Posts</a></div><div>${done.map((x) => queueRow(x, q)).join("")}</div></div>` : ""}`);
+      </form>` : `<section class="pl-sheet"><h2>Add a post</h2><div class="callout" style="margin-top:16px">Your role is <b>viewer</b>, so you can see the queue but not add to it. Ask an admin to make you an editor.</div></section>`}
+      ${done.length ? `<section class="q-taken" aria-labelledby="q-done-h"><div class="sec-head"><h2 id="q-done-h">Already taken</h2><a href="#/posts" class="btn-quiet">See them in Posts</a></div><div>${done.map((x) => queueRow(x, q)).join("")}</div></section>` : ""}</div>`);
+    thumbs.watch(page);
+    if ($("#q-jump")) $("#q-jump").onclick = () => { $("#q-form").scrollIntoView({ behavior: "smooth", block: "start" }); $("#q-form").querySelector('input[name="kind"]:checked').focus({ preventScroll: true }); };
 
     wireQueueList(q);
     page.querySelectorAll("[data-open]").forEach((b) => { b.onclick = () => openQueued(q, b.dataset.open); });
@@ -1904,12 +1908,15 @@
       input.multiple = k === "carousel";
       $("#q-drop-text").textContent = picked.length ? (k === "carousel" ? "Add more pictures" : "Choose a different file") : k === "reel" ? "Choose a video" : k === "carousel" ? "Choose pictures" : "Choose a picture";
       $("#q-file-hint").textContent = k === "reel" ? `MP4 or MOV, up to ${mb(MAX_VIDEO)}. Upright 9:16 looks best.` : `JPG, PNG or WebP, up to ${mb(MAX_IMAGE)} each. 4:5 (1080×1350) looks best.`;
+      form.dataset.kind = k;
+      form.classList.toggle("has-files", picked.length > 0);
+      $("#q-mark").className = `fn ${k === "reel" ? "reel" : "still"}`;
       $("#q-cover-box").hidden = k !== "reel";
       $("#q-trial-box").hidden = k !== "reel";
       $("#q-previews").innerHTML = picked.map((p, i) => `<div class="q-prev">
         ${/\.(mp4|mov|m4v)$/i.test(p.file.name) ? `<video src="${p.url}" muted playsinline controls preload="metadata"></video>` : `<img src="${p.url}" alt="">`}
         <div class="q-prev-bar"><span class="small">${k === "carousel" ? `${i + 1}. ` : ""}${esc(p.file.name)} · ${mb(p.file.size)}${p.seconds ? ` · ${Math.round(p.seconds)} s` : ""}</span>
-          <span>${k === "carousel" && i > 0 ? `<button type="button" class="btn btn-ghost btn-sm" data-left="${i}" aria-label="Move earlier">←</button>` : ""}${k === "carousel" && i < picked.length - 1 ? `<button type="button" class="btn btn-ghost btn-sm" data-right="${i}" aria-label="Move later">→</button>` : ""}<button type="button" class="btn btn-ghost btn-sm" data-rm="${i}" aria-label="Remove">×</button></span></div></div>`).join("");
+          <span>${k === "carousel" && i > 0 ? `<button type="button" class="q-tiny" data-left="${i}" aria-label="Move earlier">←</button>` : ""}${k === "carousel" && i < picked.length - 1 ? `<button type="button" class="q-tiny" data-right="${i}" aria-label="Move later">→</button>` : ""}<button type="button" class="q-tiny" data-rm="${i}" aria-label="Remove">×</button></span></div></div>`).join("");
       $("#q-previews").querySelectorAll("[data-rm]").forEach((b) => { b.onclick = () => { const [p] = picked.splice(Number(b.dataset.rm), 1); URL.revokeObjectURL(p.url); drawFiles(); check(); }; });
       $("#q-previews").querySelectorAll("[data-left]").forEach((b) => { b.onclick = () => { const i = Number(b.dataset.left); [picked[i - 1], picked[i]] = [picked[i], picked[i - 1]]; drawFiles(); check(); }; });
       $("#q-previews").querySelectorAll("[data-right]").forEach((b) => { b.onclick = () => { const i = Number(b.dataset.right); [picked[i + 1], picked[i]] = [picked[i], picked[i + 1]]; drawFiles(); check(); }; });
@@ -2833,52 +2840,50 @@
       const w = s.slots[name].window;
       return `<fieldset class="slot-edit ${v ? "" : "is-off"}" data-slot="${esc(name)}">
         <legend class="sr-only">${esc(cap(name))} slot</legend>
-        <div class="slot-edit-head">
-          <label class="switch"><input type="checkbox" name="on-${esc(name)}" ${v ? "checked" : ""} ${dis}><span class="switch-ui" aria-hidden="true"></span>
-            <span><b>${esc(cap(name))}</b> <span class="muted small">${esc(w[0])}–${esc(w[1])} ${tzLabel()}</span></span></label>
-          <span class="slot-was small" hidden></span>
-        </div>
+        <label class="switch"><input type="checkbox" name="on-${esc(name)}" ${v ? "checked" : ""} ${dis}><span class="switch-ui" aria-hidden="true"></span>
+          <span class="sl-name"><b>${esc(cap(name))}</b> <span class="data">${esc(w[0])}–${esc(w[1])} ${tzLabel()}</span></span></label>
+        <div class="sl-plate" aria-hidden="true"><i class="fn ${kindOf(v)}"></i><span class="eng" data-t="OFF">OFF</span></div>
+        <p class="slot-was" hidden></p>
         <div class="slot-edit-body">
           <div class="choices">${["auto", "reel", "carousel"].map((f) => `<label class="choice"><input type="radio" name="fmt-${esc(name)}" value="${f}" ${(v ? v.format : "auto") === f ? "checked" : ""} ${dis}><span>${esc(FORMAT_LABEL[f])}<small>${f === "auto" ? ((d.reels.slots || []).includes(name) ? "usually a Reel" : "usually a carousel") : f === "reel" ? "made by Claude" : "7 slides"}</small></span></label>`).join("")}</div>
           <div class="slot-picks">
-            <label class="field genre-field"><span class="small muted">Reel genre</span><select name="genre-${esc(name)}" ${dis || (genres.length ? "" : "disabled")}>${genreOpts(v && v.genre)}</select></label>
-            <label class="field style-field"><span class="small muted">Reel style</span><select name="style-${esc(name)}" ${dis}>${styleOpts(v && v.style)}</select></label>
-            <label class="field type-field"><span class="small muted">Content type</span><select name="type-${esc(name)}" ${dis}>${typeOpts(v && v.format !== "reel" ? v.type : "auto")}</select></label>
+            <label class="field genre-field"><span class="small">Reel genre</span><select name="genre-${esc(name)}" ${dis || (genres.length ? "" : "disabled")}>${genreOpts(v && v.genre)}</select></label>
+            <label class="field style-field"><span class="small">Reel style</span><select name="style-${esc(name)}" ${dis}>${styleOpts(v && v.style)}</select></label>
+            <label class="field type-field"><span class="small">Content type</span><select name="type-${esc(name)}" ${dis}>${typeOpts(v && v.format !== "reel" ? v.type : "auto")}</select></label>
           </div>
-          ${edit && names.length > 1 ? `<button type="button" class="linkish small slot-copy" data-copy="${esc(name)}">Use this for the other slots too</button>` : ""}
+          ${edit && names.length > 1 ? `<button type="button" class="btn-quiet slot-copy" data-copy="${esc(name)}">Use this for the other slots too</button>` : ""}
         </div>
       </fieldset>`;
     };
-    v.show(`
-      <div class="page-head"><div><h1>Daily <em>slots</em></h1><p class="muted">Choose how many posts go out a day and what each slot posts. A change carries on every day after it, until you change it again.</p></div></div>
-      <section class="card day" id="slots-day" aria-label="The day you are planning">
-        <div class="day-head"><div><h2 id="slots-count"></h2><p id="slots-say"></p></div></div>
-        <div id="slots-track"></div>
-        <p class="keys"><span><i class="fn reel"></i>Reel</span><span><i class="fn still"></i>Carousel</span><span><i class="fn auto"></i>Bot decides</span><span><i class="fn off"></i>Off</span></p>
-      </section>
-      <div class="grid grid-2">
-        <form class="card" id="slots-form" data-guard>
-          <div class="card-head"><h2>What each slot posts</h2></div>
-          ${names.map(slotBox).join("")}
-          <p class="small muted slot-help">${genres.length ? 'A genre is what a Reel is about: Claude follows its prompt and invents a new one each time. <a href="#/genres">Edit genres</a>.' : 'No genres yet, so Claude invents freely. <a href="#/genres">Add a genre</a>.'} A style is how it looks. <a href="#/styles">See styles</a>.</p>
+    v.show(`<div class="plan slots">
+      <section class="pl-head"><h1>Daily slots</h1>
+        <div class="sl-count"><h2 id="slots-count" aria-live="polite"></h2></div>
+        <p class="sl-lead">Choose how many posts go out a day and what each slot posts. A change carries on every day after it, until you change it again.</p></section>
+      <form id="slots-form" data-guard>
+        <section class="sl-sheet" id="slots-day" aria-label="The day you are planning">
+          <div id="slots-track"></div>
+          <div class="sl-coupons" style="--n:${names.length}">${names.map(slotBox).join("")}</div>
+          <p class="pl-fine">${genres.length ? 'A genre is what a Reel is about: Claude follows its prompt and invents a new one each time. <a href="#/genres">Edit genres</a>.' : 'No genres yet, so Claude invents freely. <a href="#/genres">Add a genre</a>.'} A style is how it looks. <a href="#/styles">See styles</a>.</p>
+        </section>
+        <div class="sl-save">
           <fieldset class="slot-start"><legend>When does it start?</legend><div class="choices">
             <label class="choice"><input type="radio" name="start" value="today" ${dis}><span>Today<small>${esc(fmtDate(`${day0}T06:30:00Z`, false))}</small></span></label>
             <label class="choice"><input type="radio" name="start" value="tomorrow" ${dis}><span>Tomorrow<small>${esc(fmtDate(`${addDays(day0, 1)}T06:30:00Z`, false))}</small></span></label>
             <label class="choice"><input type="radio" name="start" value="date" ${dis}><span>Another day<small id="slots-other">pick a date</small></span></label>
-          </div>
-          <input type="date" id="slots-date" class="slots-date" aria-label="Day the change starts" min="${day0}" value="${addDays(day0, 2)}" ${dis} hidden></fieldset>
-          ${edit ? '<div class="form-bar"><p id="slots-line" aria-live="polite"></p><button class="btn btn-ghost" type="button" id="slots-undo" hidden>Undo</button><button class="btn" type="submit" id="slots-save">Save slots</button></div>' : '<div class="callout">Your role is <b>viewer</b>, so you can see the slot plan but not change it.</div>'}
-        </form>
-        <div class="stack slots-side">
-          <div class="card"><div class="card-head"><h2>Next 14 days</h2><span class="muted small" id="slots-as"></span></div><div id="slots-week"></div></div>
-          ${upcoming.length ? `<div class="card"><div class="card-head"><h2>Changes coming up</h2></div>${upcoming.map((x) => {
-            const pl = cleanPlan(d.slotPlan.from[x], s) || {};
-            return `<div class="slot-next"><div><b>From ${esc(weekday(x))} ${esc(dayLabel(x))}</b><div class="muted small">${plural(Object.keys(pl).length, "slot")}: ${esc(Object.entries(pl).map(([n, y]) => `${cap(n)} (${short(y, n)})`).join(", ") || "no posts")}</div></div>
-              ${edit ? `<div class="row"><button class="btn btn-ghost btn-sm" data-load="${esc(x)}">Edit</button><button class="btn btn-ghost btn-sm" data-cancel="${esc(x)}">Cancel</button></div>` : ""}</div>`;
-          }).join("")}</div>` : ""}
-          <div class="card" id="slots-what"></div>
+            <input type="date" id="slots-date" class="slots-date" aria-label="Day the change starts" min="${day0}" value="${addDays(day0, 2)}" ${dis} hidden></div></fieldset>
+          ${edit ? '<div class="form-bar"><p id="slots-line" aria-live="polite"></p><button class="btn btn-ghost" type="button" id="slots-undo" hidden>Undo</button><button class="btn" type="submit" id="slots-save">Save slots</button></div>' : '<p class="sl-view">Your role is <b>viewer</b>, so you can see the slot plan but not change it.</p>'}
         </div>
-      </div>`);
+      </form>
+      <section class="pl-sheet" aria-labelledby="sl-week-h"><div class="sec-head"><h2 id="sl-week-h">Next 14 days</h2><p class="muted" id="slots-as"></p></div><div id="slots-week"></div>
+        <p class="keys"><span><i class="fn reel"></i>Reel</span><span><i class="fn still"></i>Carousel</span><span><i class="fn auto"></i>Bot decides</span><span><i class="fn off"></i>Off</span></p></section>
+      <div class="sl-foot">
+        ${upcoming.length ? `<section aria-labelledby="sl-next-h"><h2 id="sl-next-h">Changes coming up</h2>${upcoming.map((x) => {
+            const pl = cleanPlan(d.slotPlan.from[x], s) || {}, when = new Date(`${x}T06:30:00Z`);
+            return `<div class="slot-next"><span class="q-stub"><span>From ${esc(weekday(x))}</span><span class="eng" data-t="${when.getUTCDate()}">${when.getUTCDate()}</span><span>${esc(when.toLocaleDateString("en-GB", { month: "long", timeZone: "UTC" }))}</span></span><div><b>${plural(Object.keys(pl).length, "slot")}</b><p>${esc(Object.entries(pl).map(([n, y]) => `${cap(n)} (${short(y, n)})`).join(", ") || "no posts")}</p>
+              ${edit ? `<div class="row"><button class="btn-quiet" type="button" data-load="${esc(x)}">Edit</button><button class="btn-quiet" type="button" data-cancel="${esc(x)}">Cancel</button></div>` : ""}</div></div>`;
+          }).join("")}</section>` : ""}
+        <section id="slots-what"></section>
+      </div></div>`);
 
     const form = $("#slots-form");
     const read = () => {
@@ -2912,23 +2917,19 @@
     const same = (a, b) => { const key = (x) => (!x ? "off" : [x.format, x.format === "reel" ? "" : x.type, x.format === "carousel" ? "" : `${x.genre || ""}/${x.style || ""}`].join("|")); return key(a) === key(b); };
 
     // A calendar cell: what it makes, and under it the genre, style or type if one is picked.
-    const cell = (x) => { if (!x) return "Off"; const [what, ...more] = short(x).split(" · "); return `<b>${esc(what)}</b>${more.length ? `<small>${esc(more.join(" · "))}</small>` : ""}`; };
+    const cell = (x) => { if (!x) return "<b>Off</b>"; const [what, ...more] = short(x).split(" · "); return `<b>${esc(what)}</b>${more.length ? `<small>${esc(more.join(" · "))}</small>` : ""}`; };
 
     function week(plan, start) {
       let any = false;
-      const rows = Array.from({ length: 14 }, (_, i) => addDays(day0, i)).map((day) => {
+      $("#slots-week").innerHTML = sheet14(names, day0, (day, n) => {
         const saved = planFor(d.slotPlan, day, s).slots, next = start && day >= start ? plan : saved;
-        const cells = names.map((n) => {
-          const gone = day === day0 && (posted.has(n) || localMinutes() >= hmToMin(s.slots[n].window[1]));
-          if (gone) return `<td><span class="q-free muted">${posted.has(n) ? "Posted" : saved[n] ? "Closed" : "Off"}</span></td>`;
-          const diff = !same(saved[n], next[n]);
-          any = any || diff;
-          return `<td><span class="q-free is-${kindOf(next[n])}${next[n] ? "" : " q-off"}${diff ? " is-new" : ""}">${cell(next[n])}</span></td>`;
-        }).join("");
-        return `<tr><th scope="row">${esc(weekday(day))} <span class="muted">${esc(day === day0 ? "today" : fmtDate(`${day}T06:30:00Z`, false))}</span></th>${cells}</tr>`;
-      }).join("");
-      $("#slots-week").innerHTML = `<div class="q-cal-wrap"><table class="q-cal"><thead><tr><th></th>${names.map((n) => `<th scope="col">${esc(cap(n))}</th>`).join("")}</tr></thead><tbody>${rows}</tbody></table></div>`;
-      $("#slots-as").textContent = any ? "outlined: changes when you save" : "as saved";
+        const gone = day === day0 && (posted.has(n) || localMinutes() >= hmToMin(s.slots[n].window[1]));
+        if (gone) { const p = (d.published || []).find((e) => whereDay(e) === day0 && whereSlot(e, s) === n); return `<span class="wk-cell gone">${posted.has(n) ? `<i class="fn ${p && p.format !== "reel" ? "still" : "reel"} done"></i><b>Posted</b>` : saved[n] ? '<i class="fn miss"></i><b>Closed</b>' : '<i class="fn off"></i><b>Off</b>'}</span>`; }
+        const diff = !same(saved[n], next[n]);
+        any = any || diff;
+        return `<span class="wk-cell${diff ? " is-new" : ""}"><i class="fn ${kindOf(next[n])}"></i>${cell(next[n])}</span>`;
+      });
+      $("#slots-as").textContent = any ? "Ringed in red: changes when you save." : "As saved.";
     }
 
     function explain() {
@@ -2936,13 +2937,15 @@
       const n = Object.keys(plan).length;
       const base = planFor(d.slotPlan, start || day0, s).slots;   // what would run on that day without this change
       const changed = names.filter((x) => !same(plan[x], base[x]));
-      $("#slots-count").textContent = n ? `${plural(n, "post")} a day` : "No posts";
-      $("#slots-say").textContent = n ? `${names.filter((x) => plan[x]).map((x) => `${cap(x)}: ${short(plan[x], x)}`).join(". ")}.` : "The bot stays quiet until you switch a slot back on.";
+      const head = n ? `${engraved(n)} <span>${n === 1 ? "post" : "posts"} a day</span>` : "<span>No posts. The bot stays quiet until you switch a slot back on.</span>";
+      if ($("#slots-count").dataset.n !== String(n)) { $("#slots-count").dataset.n = n; $("#slots-count").innerHTML = head; }
       $("#slots-track").innerHTML = dayTrack(s, (x) => ({ cls: kindOf(plan[x]), text: plan[x] ? (plan[x].format === "auto" ? "Bot decides" : FORMAT_LABEL[plan[x].format]) : "Off" }));
       names.forEach((x) => {  // Reel slots pick a genre, carousel slots a content type, Bot decides both
         const fmt = form[`fmt-${x}`].value;
         const box = form.querySelector(`.slot-edit[data-slot="${x}"]`), was = box.querySelector(".slot-was");
         box.classList.toggle("is-off", !plan[x]);
+        const mark = box.querySelector(".sl-plate .fn"), kind = kindOf(plan[x]);
+        if (!mark.classList.contains(kind)) { mark.className = `fn ${kind}`; void mark.offsetWidth; mark.classList.add("struck"); }   // a new print is struck on the coupon
         box.querySelector(".type-field").hidden = fmt === "reel";
         box.querySelector(".genre-field").hidden = fmt === "carousel";
         box.querySelector(".style-field").hidden = fmt === "carousel";
@@ -2972,9 +2975,9 @@
       if (later.length) warns.push(`This replaces the change${later.length > 1 ? "s" : ""} planned from ${later.map(dayLabel).join(", ")}.`);
       if (genres.length) notes.push(`Reel genres set to Bot decides cycle through your ${genres.length} genres, one after another (the one used least recently goes next). A genre picked here always wins.`);
       notes.push("Slots set to Bot decides keep learning which format and content type work best. A Reel slot posts a carousel if Claude can't make a Reel. Our own uploads in the Queue still replace the bot's post in their slot.");
-      const what = `<div class="card-head"><h2>Good to know</h2></div>
+      const what = `<h2>Good to know</h2>
         ${warns.map((w) => `<div class="callout warn">${esc(w)}</div>`).join("")}
-        ${notes.map((w) => `<p class="small muted">${esc(w)}</p>`).join("")}`;
+        <ul class="fine">${notes.map((w) => `<li>${esc(w)}</li>`).join("")}</ul>`;
       if ($("#slots-what").dataset.now !== what) { $("#slots-what").dataset.now = what; $("#slots-what").innerHTML = what; }
       week(plan, start && start >= day0 ? start : "");
       if (edit) {
@@ -3009,6 +3012,7 @@
         };
       });
     }
+    names.forEach((x) => { const b = form.querySelector(`.slot-edit[data-slot="${x}"]`), t = () => form.querySelectorAll(".track-win").forEach((w, i) => w.classList.toggle("lit", names[i] === x)); b.addEventListener("pointerenter", t); b.addEventListener("focusin", t); });
 
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
