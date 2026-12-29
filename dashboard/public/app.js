@@ -2117,11 +2117,11 @@
   function postCard(p, files, live, big, compact) {
     const img = mediaFor(p, files)[0];
     const m = metricsFor(p, files, live);
-    const nums = m.measured || m.live, waits = p.draft || p.rejected, day = dayLabel(whereDay(p)).split(" ");
+    const nums = m.measured || m.live, waits = p.draft || p.rejected, day = String(whereDay(p) || "");
     return `<button class="post-card${big ? " is-big" : ""}" data-key="${esc(folderOf(p))}">
       <div class="thumb${waits ? " proof" : ""}">${thumbs.img(img)}
         <span class="fmt badge ${waits ? "warn" : "brand"}">${p.rejected ? (p.rejected.video ? "Rejected" : p.rejected.making ? "Making video" : "No video yet") : p.draft ? "Draft" : esc(cap(p.format || "carousel"))}</span>
-        ${waits ? "" : `<i class="pmark" aria-hidden="true"><b>${esc(day[0])}</b>${esc(day[1] || "")}</i>`}</div>
+        ${waits ? "" : `<i class="pmark" aria-hidden="true"><b>${Number(day.slice(8, 10)) || ""}</b>${["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][Number(day.slice(5, 7)) - 1] || ""}</i>`}</div>
       <div class="body"><div class="topic">${esc(p.topic)}</div>
         ${p.rejected ? `<div class="meta">${esc(dayLabel(whereDay(p)))} · ${esc(REJECTED_BY[p.rejected.by]?.[0] || "Turned down")}</div>` : compact ? "" : `<div class="meta">${esc(dayLabel(whereDay(p)))}${p.slot ? " · " + esc(cap(p.slot)) : ""} · ${esc(cap(p.content_type || p.angle || ""))}</div>`}
         ${nums && !compact ? `<div class="nums"><span><b>${num(nums.reach)}</b> reach</span><span><b>${num(nums.saved)}</b> saves</span><span><b>${num(nums.shares)}</b> shares</span></div>` : ""}
@@ -3086,7 +3086,7 @@
     const opt = (k, x, l) => `<option value="${esc(x)}" ${ui[k] === x ? "selected" : ""}>${esc(l)}</option>`;
     const kinds = [["", "All"], ["reel", "Reels"], ["carousel", "Carousels"], ["image", "Photos"]].filter(([k]) => !k || k === ui.format || all.some((p) => (p.format || "carousel") === k));
     v.show(`<div class="posts-page">
-      <section class="pl-head"><h1>${all.length ? `${engraved(all.length)} <span>${all.length === 1 ? "post has" : "posts have"} been printed</span>` : "<span>Every post</span>"}</h1>
+      <section class="pl-head"><h1>${all.length ? `${engraved(all.length)} <span>${all.length === 1 ? "post" : "posts"} printed so far</span>` : "<span>Every post</span>"}</h1>
         <div class="pl-more"><p>Press one to see its slides or Reel, caption and numbers. In each sheet the two largest stamps reached the most people.</p></div></section>
       ${(files.rejected || []).length ? `<section class="po-held" id="rejected" aria-labelledby="rej-h"><div class="po-held-say"><h2 id="rej-h">Rejected Reels</h2><p>The bot finished these but a check or Instagram turned them down. Watch one, read why, and publish it by hand if you still want it. They are never posted by themselves.</p></div>
         <div class="post-grid compact" id="rejected-grid">${files.rejected.map((p) => postCard(p, files, null)).join("")}</div></section>` : ""}
