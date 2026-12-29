@@ -40,6 +40,6 @@ export function draw() {
   const top = hero.getBoundingClientRect().top; g.fillStyle = "#000"; g.shadowColor = "#000"; g.shadowBlur = 22 * dpr;
   hero.querySelectorAll("h1, .hero-actions" + (phone ? "" : ", .hero-more > :is(.badge, .lede, .rx-meta, .three)")).forEach((el) => { const b = el.getBoundingClientRect(); g.fillRect(b.left - 4, b.top - top, b.width + 8, b.height); });
 }
-draw();
+(window.requestIdleCallback || setTimeout)(draw);                  // when nothing else is waiting for its turn
 let rt = 0; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(draw, 220); });
-if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
+if (document.fonts && document.fonts.status !== "loaded") document.fonts.ready.then(draw);

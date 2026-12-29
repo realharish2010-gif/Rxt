@@ -40,7 +40,7 @@ function end() {                                // signed in, or giving up: noth
   if (canvas) canvas.remove(); canvas = null;
   if (print) { print.taken = false; print.clock = null; print.wake(); }
 }
-function quit() { gaveUp = true; end(); import("/look/still.js").then((m) => m.draw(), () => {}); }
+function quit() { gaveUp = true; end(); import("/look/still.js").catch(() => {}); }
 
 // ------------------------------------------------------------ where things are, in the page's own pixels
 function measure() {
