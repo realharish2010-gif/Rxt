@@ -30,8 +30,8 @@ body.landing .chapter--hero .btn-solid::before, body.landing .sheet-box .btn::be
   content: ""; position: absolute; inset: -9px; z-index: -1; background: var(--tube); filter: blur(13px); opacity: var(--glow); pointer-events: none;
 }
 body.landing .chapter--hero .btn-solid::after {
-  content: ""; position: absolute; inset: 0 0 0 auto; width: 40%; pointer-events: none;
-  background: var(--tube); -webkit-mask: url("/look/thread.svg") right center / auto 100%; mask: url("/look/thread.svg") right center / auto 100%; opacity: 0.85;
+  content: ""; position: absolute; inset: 0 0 0 auto; width: 72px; pointer-events: none;
+  background: var(--tube); -webkit-mask: url("/look/thread.svg") right center / 54px 100%; mask: url("/look/thread.svg") right center / 54px 100%; opacity: 0.85;
   transition: -webkit-mask-position 1s var(--glide), mask-position 1s var(--glide);
 }
 body.landing .chapter--hero .btn-solid:hover { --glow: 0.85; color: #fff; background: linear-gradient(#0e2a1d, #0e2a1d) padding-box, var(--tube) border-box; }
@@ -50,7 +50,7 @@ body.landing .chapter--hero .btn-ghost:hover { background: rgba(5, 13, 9, 0.66);
 .chapter--hero {
   --above: 0px;                     /* extra room below the first screen, where the lines calm down (set when the script runs) */
   /* where the word stands: the field, the picture and the notes all read this box */
-  --wx: 2.15vw; --ww: 95.65vw; --wh: calc(var(--ww) * 0.1798); --wy: calc(43.5svh);
+  --wx: 2.15vw; --ww: 95.65vw; --wh: calc(var(--ww) * 0.1798); --wy: 42svh;
   display: block; position: relative; isolation: isolate; z-index: 3; touch-action: pan-y;
   max-width: none; margin: calc(var(--header-h) * -1) 0 0; padding: 0;
   min-height: calc(100vh + var(--above)); min-height: calc(100svh + var(--above));
@@ -68,7 +68,7 @@ html.lamp-live .chapter--hero { --above: 96svh; }
 /* without WebGL the lamp is a soft light over the picture */
 .field:not(.is-live)::after { content: ""; position: absolute; inset: 0; background: radial-gradient(circle 30vw at var(--lx) var(--ly), rgba(243, 247, 126, 0.16), transparent); }
 .veil { position: absolute; inset: 0; background: radial-gradient(46vw 20svh at 22vw 27svh, rgba(5, 13, 9, 0.78) 30%, transparent), linear-gradient(transparent 76svh, rgba(5, 13, 9, 0.86) 88svh); }
-.beat { position: absolute; left: 0; top: calc(var(--wy) + var(--wh) + 5.5svh - 150px); width: 100%; height: 300px; }
+.beat { position: absolute; left: 0; top: calc(var(--wy) + var(--wh) + 4.4svh - 150px); width: 100%; height: 300px; }
 
 /* marks in the paper: read only where the lamp stands */
 .marks { position: absolute; inset: 0; -webkit-mask: radial-gradient(circle clamp(120px, 15vw, 250px) at var(--lx) var(--ly), #000 45%, transparent); mask: radial-gradient(circle clamp(120px, 15vw, 250px) at var(--lx) var(--ly), #000 45%, transparent); }
@@ -82,7 +82,7 @@ html.lamp-live .chapter--hero { --above: 96svh; }
 .chapter--hero h1 .h-serif { position: absolute; z-index: 4; left: calc(var(--edge) - 4px); bottom: calc(100svh - var(--wy) + 1.2svh); font: 400 var(--size-title)/1.16 var(--face-display); letter-spacing: -0.012em; padding: 0; white-space: nowrap; }
 .chapter--hero h1 .h-script { position: absolute; z-index: 4; left: var(--edge); bottom: calc(4.6svh + var(--size-text) * 4.7 + 12px); font: 400 clamp(34px, 2.95vw, 60px)/1.2 var(--face-display); letter-spacing: 0; color: var(--ember); transform: none; text-shadow: none; }
 .chapter--hero .hero-actions { position: absolute; z-index: 4; left: 37.2vw; bottom: calc(4.6svh + 4px); width: auto; display: flex; flex-wrap: nowrap; gap: 20px; }
-body.landing .chapter--hero .hero-actions .btn-solid { height: 58px; padding: 0 86px 0 22px; }
+body.landing .chapter--hero .hero-actions .btn-solid { height: 58px; padding: 0 92px 0 22px; }
 body.landing .chapter--hero .hero-actions .btn-ghost { height: 58px; padding: 0 22px; }
 
 .hero-more { position: absolute; inset: 0 0 auto; height: 100vh; height: 100svh; pointer-events: none; }
@@ -166,6 +166,7 @@ html.loader-on body.landing .appear { animation-delay: calc(var(--d, 0.05s) + 0.
   .chapter--hero h1 .h-script { left: 20px; bottom: calc(66px + 82px); font-size: min(9.4vw, 52px); }
   .chapter--hero .hero-actions { inset: auto 20px 0; flex-direction: column; align-items: stretch; gap: 18px; }
   body.landing .chapter--hero .hero-actions .btn-solid { height: 54px; flex: none; justify-content: flex-start; padding: 0 20px; font-size: 17.5px; }
+  body.landing .chapter--hero .btn-solid::after { width: 108px; }
   body.landing .chapter--hero .hero-actions .btn-ghost { height: 48px; flex: none; align-self: flex-start; font-size: 16.5px; }
   /* room for the lines to close, then the prescription in the dark */
   html.lamp-live .hero-more { margin-top: 96svh; }

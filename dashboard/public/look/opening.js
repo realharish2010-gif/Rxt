@@ -72,7 +72,7 @@
     "  vec3 lit = m < 0.25 ? mix(ember, lemon, m / 0.25) : m < 0.55 ? mix(lemon, leaf, (m - 0.25) / 0.3) : m < 0.8 ? mix(leaf, mint, (m - 0.55) / 0.25) : mix(mint, sea, (m - 0.8) / 0.2);",
     "  vec3 c = vec3(0.0196, 0.051, 0.0353) + exp(-pow(r / (uReach * 1.25), 2.0)) * uOn * vec3(0.040, 0.160, 0.113);",
     "  float l = clamp(near * 1.15, 0.0, 1.0);",
-    "  c += cov * (rest * (0.32 + 0.5 * hard) * (1.0 - l) + lit * l * (0.42 + 0.75 * hard));",
+    "  c += cov * (rest * (0.32 + 0.86 * hard) * (1.0 - l) + lit * l * (0.42 + 0.75 * hard));",
     "  c += halo * lit * (0.10 + 0.26 * hard) + hard * core * lit * 0.12;",
     // the rosette, only in the light; it takes over as the lines close
     "  float turn = uTime * 0.035, cs = cos(turn), sn = sin(turn), size = uReach * 1.66 * (1.0 + 0.22 * ring);",
@@ -251,11 +251,11 @@
   // ------------------------------------------------------------ start
   var made = false;
   function start(again) {
-    root.classList.toggle("lamp-live", !still());
     measure(); on = null;
-    if (still()) { running = false; stage.classList.remove("is-live"); hero.style.removeProperty("--gone"); hero.classList.remove("words-gone"); stage.style.setProperty("--lx", home[0] + "px"); stage.style.setProperty("--ly", home[1] + "px"); drawBeat(1, 0.4, 1, 1); spots(); return; }
+    if (still()) { running = false; root.classList.remove("lamp-live"); stage.classList.remove("is-live"); hero.style.removeProperty("--gone"); hero.classList.remove("words-gone"); stage.style.setProperty("--lx", home[0] + "px"); stage.style.setProperty("--ly", home[1] + "px"); drawBeat(1, 0.4, 1, 1); spots(); return; }
     if (!again) born = performance.now() + (root.classList.contains("loader-on") && !root.classList.contains("loader-done") ? 480 : 40);
     if (!made) { made = true; build(); canvas.addEventListener("webglcontextlost", function (e) { e.preventDefault(); ready = false; stage.classList.remove("is-live"); }); canvas.addEventListener("webglcontextrestored", function () { if (build()) { fit(); picture(wake); } }); }
+    root.classList.toggle("lamp-live", !!gl);                 // the extra room is only worth scrolling when the lines can move
     fit(); ready = false; picture(wake); wake();
   }
   start(false);
