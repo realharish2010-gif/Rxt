@@ -78,8 +78,8 @@ body.landing.story-on .reels-head[data-reveal] { opacity: 1; transform: none; }
 .reels-nav > button { width: 48px; height: 48px; border-radius: 0; color: var(--light); box-shadow: inset 0 0 0 1.2px var(--light), inset 0 0 0 3.6px var(--plate-green), inset 0 0 0 4.2px var(--light); transition: background-color var(--slow) var(--draw), color var(--slow) var(--draw), translate var(--quick) var(--draw); }
 .reels-nav > button:active { scale: 1; translate: 0 1px; }
 @media (hover: hover) and (pointer: fine) { .reels-nav > button:hover { background: var(--light); color: #12261c; } }
-.reels-dot i { width: 9px; height: 13px; border-radius: 0; background: none; opacity: 1; box-shadow: inset 0 0 0 1.2px var(--light); } .reels-dot b { background: var(--thread); }
-.reels-dot[aria-current] i { box-shadow: inset 0 0 0 1.2px var(--thread); }
+.reels-dot i { width: 4px; height: 14px; border-radius: 0; background: rgba(243, 234, 214, 0.62); opacity: 1; } .reels-dot b { background: var(--thread); }
+.reels-dot[aria-current] i { background: none; box-shadow: inset 0 0 0 1.2px var(--thread); }
 .reels.is-playing .reels-dot[aria-current] i { background: none; }
 .reels-lens::before { background: var(--plate-green); -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: inset 0 0 0 1.4px var(--light), inset 0 0 0 4px var(--plate-green), inset 0 0 0 4.8px var(--light); }
 .reel-bar { border-radius: 0; background: rgba(8, 32, 23, 0.86); -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; } .reel-bar button { border-radius: 0; }
