@@ -52,8 +52,8 @@
   parts.push({ on: true, step: header });
   if (!still) {
     root.classList.add("sheets-live");
-    var ink = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { ($("[data-cut]", e.target) || e.target).classList.add("inked"); ink.unobserve(e.target); } }); }, { rootMargin: "0px 0px -16% 0px", threshold: 0.15 });
-    all("[data-cut], .den").forEach(function (h) { ink.observe(h.closest(".reels-head") || h); });
+    var ink = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { ($("[data-cut]", e.target) || e.target.closest("[data-cut]") || e.target).classList.add("inked"); ink.unobserve(e.target); } }); }, { rootMargin: "0px 0px -16% 0px", threshold: 0.15 });
+    all("[data-cut], .den").forEach(function (h) { ink.observe(h.closest(".reels-head") || h.closest(".handover-copy") && $(".cut", h) || h); });      // the title beside the hands has no height of its own, so its big word is watched instead: it prints even after a jump down the page
   }
 
   // ------------------------------------------------------------ the formula and its lamp
