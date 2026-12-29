@@ -1516,6 +1516,7 @@
         ${p.notes.length ? `<ul class="fine">${p.notes.map((w) => `<li>${esc(w)}</li>`).join("")}</ul>` : ""}`;
       $("#go").disabled = !p.runs;
       $("#go").textContent = p.runs ? (p.publishes ? "Make and publish the post" : "Make the post") : "Nothing to post";
+      window.rxtNew?.();   // the wheels turn to what is chosen, also when a link or the page chose it
       return p;
     };
     form.addEventListener("change", update);

@@ -366,7 +366,7 @@
       var flat = small.matches, step = flat ? Math.min(window.innerWidth * 0.62, 290) + 6 : 88, R = flat ? win.clientWidth * 0.62 : win.clientHeight * 0.52;
       faces.forEach(function (f, i) {
         var a = (i - at) * step / R, on = Math.abs(a) < 1.5;
-        f.style.visibility = on ? "" : "hidden";
+        f.style.opacity = on ? "" : "0"; f.style.pointerEvents = on ? "" : "none";
         if (on) { var p = Math.sin(a) * R, s = Math.max(0.05, Math.cos(a)); f.style.transform = flat ? "translateX(" + p.toFixed(1) + "px) scaleX(" + (0.5 + s / 2).toFixed(3) + ")" : "translateY(" + p.toFixed(1) + "px) scaleY(" + s.toFixed(3) + ")"; f.style.zIndex = Math.abs(i - at) < 0.5 ? 1 : 0; }
       });
       up.disabled = Math.round(at) <= 0; down.disabled = Math.round(at) >= n - 1;
@@ -391,7 +391,7 @@
       var q = -d / (flat ? Math.min(window.innerWidth * 0.62, 290) : 88), dt = Math.max(1, e.timeStamp - held.t); held.v = held.v * 0.6 + (q - held.p) / dt * 400; held.p = q; held.t = e.timeStamp;
       at = clamp(held.at + q, -0.35, n - 0.65); place();
     });
-    function drop(e) { if (!held || e.pointerId !== held.id) return; var h = held; held = null; if (!moved) return; win.classList.remove("held"); v = clamp(h.v * 2, -14, 14); go(Math.round(at + clamp(h.v * 0.35, -2, 2))); setTimeout(function () { moved = false; }, 0); }
+    function drop(e) { if (!held || e.pointerId !== held.id) return; var h = held; held = null; if (!moved) return; win.classList.remove("held"); v = clamp(h.v * 2, -14, 14); go(Math.round(at + clamp(h.v * 0.22, -1.4, 1.4))); setTimeout(function () { moved = false; }, 0); }
     window.addEventListener("pointerup", drop); window.addEventListener("pointercancel", drop);
     win.addEventListener("click", function (e) { if (moved) { e.preventDefault(); e.stopPropagation(); } }, true);
     window.addEventListener("resize", function () { if (box.isConnected) self.sync(true); });
@@ -399,7 +399,7 @@
   }
   window.rxtNew = function () {
     var form = $("#new-form"); if (!form) return;
-    all(".drum", form).forEach(function (b) { if (b._wheel) b._wheel.sync(true); else b._wheel = new Wheel(b); });
+    all(".drum", form).forEach(function (b) { if (b._wheel) b._wheel.sync(false); else b._wheel = new Wheel(b); });
   };
 
   // ================================================================ 9 coins
