@@ -30,6 +30,8 @@
   if ("IntersectionObserver" in window) new IntersectionObserver(function (e) { seen(e[e.length - 1].isIntersecting); }).observe(hero);
   body.classList.toggle("opening-on", body.classList.contains("landing"));
 
+  if ("IntersectionObserver" in window) new IntersectionObserver(function (e) { body.classList.toggle("opening-ground", e[e.length - 1].isIntersecting); }, { rootMargin: "0px 0px -92% 0px" }).observe(hero.querySelector(".hero-more"));   // phones: the bar gets a ground once the text panel slides under it
+
   // ------------------------------------------------------------ the pictures
   function order(n, step) {                                   // coarse steps first, then everything between them
     var out = [], had = {};

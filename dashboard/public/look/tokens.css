@@ -3,7 +3,7 @@
 @font-face { font-family: "Rozha One"; font-weight: 400; font-display: swap; src: url("/look/rozha.woff2") format("woff2"); }
 @font-face { font-family: "Familjen Grotesk"; font-weight: 400 700; font-display: swap; src: url("/look/familjen.woff2") format("woff2"); }
 @font-face { font-family: "Spline Sans Mono"; font-weight: 300 700; font-display: swap; src: url("/look/spline.woff2") format("woff2"); }
-@property --fold { syntax: "<length>"; inherits: false; initial-value: 16px; }
+@property --fold { syntax: "<length>"; inherits: true; initial-value: 16px; }
 
 :root {
   /* the desk and the paper on it */
