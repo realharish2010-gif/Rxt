@@ -133,7 +133,7 @@ body.landing .chapter--hero .hero-actions .btn-solid { height: 58px; padding: 0 
 .hero-more > * { pointer-events: auto; }
 .hero-more .badge {
   position: absolute; z-index: 4; left: var(--edge); top: calc(var(--header-h) + 5svh); display: block; padding: 0; border: 0; background: none;
-  font: 450 var(--size-data)/1.48 var(--face-data); letter-spacing: 0; text-transform: none; color: var(--mint); white-space: nowrap;
+  font: 450 var(--size-data)/1.48 var(--face-data); letter-spacing: 0; text-transform: none; color: var(--mint-2); white-space: nowrap;
 }
 .hero-more .badge i { position: absolute; opacity: 0; } .hero-more .badge span { display: block; }
 .hero-more .lede {

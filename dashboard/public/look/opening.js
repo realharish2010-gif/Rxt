@@ -192,6 +192,8 @@
   window.addEventListener("scroll", function () { if (still()) spots(); else wake(); }, { passive: true });
   window.addEventListener("resize", function () { measure(); if (still()) spots(); else wake(); });
   document.addEventListener("visibilitychange", wake);
+  // the scroll bar can come or go without the window changing: measure again when the opening's own width does
+  if (window.ResizeObserver) new ResizeObserver(function () { if (W && Math.abs(root.clientWidth - W) > 0.5) window.dispatchEvent(new Event("resize")); }).observe(hero);
   var again = function () { start(); };
   if (small.addEventListener) { small.addEventListener("change", again); reduce.addEventListener("change", again); }
   new MutationObserver(function () { var l = body.classList.contains("landing"); if (body.classList.contains("opening-on") && !l) body.classList.remove("opening-on"); else if (l && onScreen && !body.classList.contains("opening-on")) seen(true); }).observe(body, { attributes: true, attributeFilter: ["class"] });
