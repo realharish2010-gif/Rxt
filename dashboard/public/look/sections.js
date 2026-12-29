@@ -199,14 +199,14 @@
       cut = till;
     }
     function red(q) {                                          // the living line: in from the left, a last heartbeat, then once round the rim
-      var g = line.getContext("2d"), r = D / 2 * 0.958, cx = W / 2, cy = H / 2, jx = cx + r * Math.cos(START), jy = cy + r * Math.sin(START), inn = clamp(q / 0.22, 0, 1), rnd = clamp((q - 0.2) / 0.8, 0, 1), x;
+      var g = line.getContext("2d"), r = D / 2 * 0.958, cx = W / 2, cy = H / 2, jx = cx + r * Math.cos(START), jy = cy + r * Math.sin(START), inn = clamp(q / 0.22, 0, 1), rnd = clamp((q - 0.2) / 0.8, 0, 1), d;
       g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H); g.lineJoin = "round";
       function go(off, ink, w, al) {
         g.beginPath(); g.strokeStyle = ink; g.lineWidth = w; g.globalAlpha = al;
-        if (jx > 0) for (x = 0; x <= jx * inn; x += 2) { var u = (x - jx * 0.45) / (W * 0.03), up = Math.exp(-u * u * 9) - 0.42 * Math.exp(-(u - 0.5) * (u - 0.5) * 9) - 0.2 * Math.exp(-(u + 0.5) * (u + 0.5) * 9), yy = jy + off - up * 74 * (1 - off / 60); if (x) g.lineTo(x, yy); else g.moveTo(x, yy); }
+        if (jx > 0) for (var x = 0; x <= jx * inn; x += 2) { var u = (x - jx * 0.45) / (W * 0.03), up = Math.exp(-u * u * 9) - 0.42 * Math.exp(-(u - 0.5) * (u - 0.5) * 9) - 0.2 * Math.exp(-(u + 0.5) * (u + 0.5) * 9), yy = jy + off - up * 74 * (1 - off / 60); if (x) g.lineTo(x, yy); else g.moveTo(x, yy); }
         g.stroke(); if (rnd > 0) { g.beginPath(); g.arc(cx, cy, r + off * 0.55, START, START + rnd * TAU); g.stroke(); }
       }
-      go(0, NOTE, 10, 1); for (x = 1; x < 6; x++) go(x * 5, DARK, 1, 0.72 - 0.1 * x); go(0, RED, small.matches ? 3 : 4, 1);
+      go(0, NOTE, 10, 1); for (d = 1; d < 6; d++) go(d * 5, DARK, 1, 0.72 - 0.1 * d); go(0, RED, small.matches ? 3 : 4, 1);
     }
     sizers.push(function () { if (Math.abs(cta.clientWidth - W) > 1 || Math.abs(turns[0].offsetWidth - D) > 2) { fit(); if (ends || still) red(1); } });
     fit(); if (still) { red(1); return; }
