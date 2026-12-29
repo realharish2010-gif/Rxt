@@ -43,7 +43,7 @@
     var mine = set = SETS[kind], coarse = 0;
     frames = []; ready = false; stage.classList.remove("is-live");
     canvas.width = mine.w; canvas.height = mine.h;
-    var queue = order(mine.n, (navigator.deviceMemory && navigator.deviceMemory <= 3) ? 2 : 1), first = Math.ceil(mine.n / 4) + 1, going = 0;
+    var again = {}, queue = order(mine.n, (navigator.deviceMemory && navigator.deviceMemory <= 3) ? 2 : 1), first = Math.ceil(mine.n / 4) + 1, going = 0;
     function next() {
       while (going < 4 && queue.length && set === mine) {
         (function (i) {
@@ -51,6 +51,7 @@
             going--;
             if (set !== mine) return;
             if (bmp) { frames[i] = bmp; coarse++; shown = -1; if (!ready && coarse >= first) { ready = true; draw(at); stage.classList.add("is-live"); } wake(); }
+            else if (!again[i]) { again[i] = 1; setTimeout(function () { queue.push(i); next(); }, 1200); }   // a picture that got lost on the way is asked for once more
             next();
           };
           going++;
@@ -61,6 +62,9 @@
     }
     next();
   }
+  var first = stage.querySelector("img");
+  function retry() { if (!first.dataset.again) { first.dataset.again = "1"; setTimeout(function () { var s = first.currentSrc || first.src; first.removeAttribute("srcset"); [].forEach.call(first.parentNode.querySelectorAll("source"), function (o) { o.remove(); }); first.src = s + "?again"; }, 900); } }
+  first.addEventListener("error", retry); if (first.complete && !first.naturalWidth) retry();
   var shown = -1;
   function draw(x) {
     if (!ready) return;
