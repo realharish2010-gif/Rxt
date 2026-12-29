@@ -212,7 +212,7 @@ html.loader-on body.landing .appear { animation-delay: calc(var(--d, 0.05s) + 0.
   body.landing.opening-on .header { --header-h: 62px; height: 62px; }
   .ground::before { background-size: auto; -webkit-mask-size: 880px 264px; mask-size: 880px 264px; }
   .ground::after { background: radial-gradient(90vw 190px at 40vw 170px, rgba(226, 215, 188, 0.84) 40%, transparent); }
-  .foil { left: 20px; top: calc(50svh + 60px); bottom: 104px; width: 12px; }
+  .foil { display: none; }                 /* on a phone the portrait covers most of the strip, and the bits left over read as marks */
   .chapter--hero .hero-copy { height: calc(100svh + 44px); }
   .chapter--hero h1 { left: 20px; top: 76px; right: 20px; }
   .chapter--hero h1 .h-serif { font-size: min(9.5vw, 56px); line-height: 1.05; }
