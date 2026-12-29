@@ -274,7 +274,7 @@ body.landing .stat b { font-weight: 500; color: var(--thread); }
   body.landing .rx-label { margin: 0 20px; padding-bottom: 16px; } body.landing .rx-label-head .rx-mark { font-size: 22px; } body.landing .rx-label dl { display: block; }
   body.landing .rx-label dl > div, body.landing .rx-label dl > div + div { display: grid; grid-template-columns: 7.4em 1fr; gap: 0; align-items: baseline; padding: min(1.15svh, 11px) 0; border: 0; border-bottom: 0.8px solid #12261c; } body.landing .rx-label dt { padding: 0; font-size: 13.5px; } body.landing .rx-label dd { font-size: min(19px, 4.9vw); line-height: 1.16; }
   body.landing .rx-label-sign { display: block; border: 0; } .rx-signature { display: none; } body.landing .rx-label-sign small { display: block; text-align: left; font-size: 12.5px; }
-  .mark { width: 21px; margin: -10.5px; font-size: 11.5px; }
+  .mark { width: 21px; margin: -10.5px; font-size: 11.5px; } .mark--1 { left: 35.5%; top: 13.4%; } .mark--3 { left: 44.4%; top: 24.8%; } .mark--5 { left: 30%; top: 30%; }
 
   body.landing .chapter.chapter--handover { --cy: 50%; } .sheets-live body.landing .chapter.chapter--handover { height: 210svh; }
   .handover-hands { width: 212vw; } .ho-call { top: calc(var(--header-h) + 6.4svh + 14px); font-size: 20vw; } .ho-meets { top: calc(var(--header-h) + 6.4svh + 14px + 19vw); font-size: 14vw; }
