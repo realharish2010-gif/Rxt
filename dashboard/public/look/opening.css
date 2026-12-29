@@ -153,7 +153,7 @@ body.landing .chapter--hero .hero-actions .btn-ghost { height: 56px; padding: 0 
 .hero-more .scroll-cue i { width: 11px; height: 16px; overflow: hidden; background: none; }
 .hero-more .scroll-cue i::after { inset: 0; width: auto; height: auto; background: currentColor; clip-path: polygon(45% 0, 55% 0, 55% 82%, 90% 52%, 100% 60%, 50% 100%, 0 60%, 10% 52%, 45% 82%); animation: cue-step 2.4s var(--draw) infinite; }
 @keyframes cue-step { 0%, 55% { transform: none; } 75% { transform: translateY(100%); } 75.01% { transform: translateY(-100%); } 100% { transform: none; } }
-.hero-more .three { position: absolute; z-index: 4; right: var(--edge); bottom: 4.4svh; width: 7.3vw; height: auto; pointer-events: none; }
+.hero-more .three { position: absolute; z-index: 4; right: var(--edge); bottom: 4.4svh; width: 6.2vw; height: auto; pointer-events: none; }
 
 /* the words on the sheet step back as the print takes the room (opening.js moves --gone from 0 to 1) */
 .chapter--hero :is(h1, .hero-actions, .lede, .badge, .rx-meta, .scroll-cue, .three) { opacity: calc(1 - var(--gone, 0)); }
