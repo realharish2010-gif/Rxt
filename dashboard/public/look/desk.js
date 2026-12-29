@@ -87,7 +87,7 @@
     var d = fit(cv, w, h), W = cv.width, H = cv.height, g = cv.getContext("2d", { willReadFrequently: true }), k = Math.max(W / img.naturalWidth, H / img.naturalHeight);
     var at = /([\d.]+)% ([\d.]+)%/.exec(getComputedStyle(img).objectPosition) || [0, 50, 50];
     g.drawImage(img, (W - img.naturalWidth * k) * at[1] / 100, (H - img.naturalHeight * k) * at[2] / 100, img.naturalWidth * k, img.naturalHeight * k);
-    var im = g.getImageData(0, 0, W, H), p = im.data, pitch = 3.4 * d, m = /#(..)(..)(..)/.exec(ink) || [0, "0b", "4a", "33"], R = parseInt(m[1], 16), G = parseInt(m[2], 16), B = parseInt(m[3], 16), lum = new Float32Array(W * H), i, x, y, lo = 1, hi = 0;
+    var im = g.getImageData(0, 0, W, H), p = im.data, pitch = clamp(w / 46, d > 1.5 ? 1.7 : 2.3, 3.4) * d, m = /#(..)(..)(..)/.exec(ink) || [0, "0b", "4a", "33"], R = parseInt(m[1], 16), G = parseInt(m[2], 16), B = parseInt(m[3], 16), lum = new Float32Array(W * H), i, x, y, lo = 1, hi = 0;
     for (i = 0; i < W * H; i++) lum[i] = (p[4 * i] * 0.3 + p[4 * i + 1] * 0.59 + p[4 * i + 2] * 0.11) / 255;
     for (i = 0; i < W * H; i += 41) { if (lum[i] < lo) lo = lum[i]; if (lum[i] > hi) hi = lum[i]; }
     var span = Math.max(0.2, hi - lo);
@@ -185,7 +185,7 @@
         pale: plate(function (k) { LATHE.forEach(function (s) { lathe(k, R, s, ink.leaf, wide * 0.84, 0.4); }); }),
         rings: plate(function (k) { k.strokeStyle = ink.rule; k.lineWidth = d; [1, 0.885, 0.62, 0.45].forEach(function (r, i) { k.setLineDash(i ? [] : [2.4 * d, 4 * d]); k.beginPath(); k.arc(0, 0, R * r, 0, TAU); k.stroke(); }); }) };
     }
-    function size() { S = box.clientWidth; if (!S) return false; d = fit(cv, S, S); R = cv.width / 2 * 0.915; plates = null; return true; }
+    function size() { S = box.clientWidth; if (!S) return false; d = fit(cv, S, S); R = (S / 2 - Math.max(S * 0.0425, 23)) * d; plates = null; return true; }
     function wedge(p, from, to, plateOf, pull) {
       if (to <= from) return;
       var gap = 0.0085, a = p.a + gap + (p.w - 2 * gap) * from, b = p.a + gap + (p.w - 2 * gap) * to, m = p.a + p.w / 2, c = cv.width / 2;
