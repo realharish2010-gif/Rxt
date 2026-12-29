@@ -1349,6 +1349,7 @@
         b.removeAttribute("data-cover");
       });
       page.querySelectorAll(".fn[data-key]").forEach((b) => { b.dataset.pic = mediaFor({ folder: b.dataset.key }, files)[0] || ""; });
+      window.rxtDress?.();
       page.querySelectorAll("[data-key]:not(.post-card)").forEach((b) => {
         const mine = draft && b.dataset.key === folderOf(draft), p = list.find((x) => folderOf(x) === b.dataset.key);
         b.onclick = () => (mine ? openPost({ ...draft, draft: true }, files, { onPublish: canPost() ? () => publishDraft(o, draft) : null }) : p && openPost(p, files, { list }));
@@ -2100,7 +2101,7 @@
     const m = metricsFor(p, files, live);
     const nums = m.measured || m.live;
     return `<button class="post-card" data-key="${esc(folderOf(p))}">
-      <div class="thumb">${thumbs.img(img)}
+      <div class="thumb${p.draft || p.rejected ? " proof" : ""}">${thumbs.img(img)}
         <span class="fmt badge ${p.draft || p.rejected ? "warn" : "brand"}">${p.rejected ? (p.rejected.video ? "Rejected" : p.rejected.making ? "Making video" : "No video yet") : p.draft ? "Draft" : esc(cap(p.format || "carousel"))}</span></div>
       <div class="body"><div class="topic">${esc(p.topic)}</div>
         ${p.rejected ? `<div class="meta">${esc(dayLabel(whereDay(p)))} · ${esc(REJECTED_BY[p.rejected.by]?.[0] || "Turned down")}</div>` : compact ? "" : `<div class="meta">${esc(dayLabel(whereDay(p)))}${p.slot ? " · " + esc(cap(p.slot)) : ""} · ${esc(cap(p.content_type || p.angle || ""))}</div>`}

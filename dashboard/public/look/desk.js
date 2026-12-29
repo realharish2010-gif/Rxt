@@ -104,7 +104,7 @@
       if ($(":scope > canvas", box)) return;
       var go = function () {
         if (!img.isConnected || !img.naturalWidth || $(":scope > canvas", box)) return;
-        var cv = make("canvas"), w = box.clientWidth, h = box.clientHeight;
+        var cv = make("canvas"), w = img.clientWidth, h = img.clientHeight;
         if (!w || !h) return;
         try { cut(img, cv, w, h, dark() ? "#0b4a33" : inks().green); box.appendChild(cv); } catch (e) { /* the picture itself stays */ }
       };
@@ -136,7 +136,7 @@
   function magnet() {
     var h = page.querySelector(".td-h1, .page-head h1");
     if (!h || h.dataset.mag || !fine.matches || still()) { if (!h) mag = null; return; }
-    h.dataset.mag = "1"; h.setAttribute("aria-label", h.textContent.replace(/\s+/g, " ").trim()); h.setAttribute("role", "heading"); h.setAttribute("aria-level", "1");
+    h.dataset.mag = "1"; h.setAttribute("aria-label", h.innerText.replace(/\s+/g, " ").trim()); h.setAttribute("role", "heading"); h.setAttribute("aria-level", "1");
     mag = { h: h, of: letters(h), size: 0 };
   }
   function measureMag() { var b = mag.h.getBoundingClientRect(); mag.size = parseFloat(getComputedStyle(mag.h).fontSize) || 60; mag.of.forEach(function (s) { var r = s.el.getBoundingClientRect(); s.cx = r.left - b.left + r.width / 2 - s.x; s.cy = r.top - b.top + r.height / 2 - s.y; }); }
@@ -163,7 +163,7 @@
 
   // ================================================================ 5 the day's rosette
   // Lathe work: every curve swings between two circles, r = middle + swing · sin(petals · angle + its own start). [petals, curves, inner, outer, scallop, lobes, twist, phase, ink]
-  var LATHE = [[30, 14, 0.885, 1, 0, 6, 0, 0, "leaf"], [12, 20, 0.6, 0.91, 0.22, 12, 0.7, 0.4, "gold"], [9, 18, 0.39, 0.72, 0.16, 9, 1, 0, "leaf"], [6, 13, 0.3, 0.5, 0, 6, 0.6, 0, "red"]];
+  var LATHE = [[30, 16, 0.885, 1, 0, 6, 0, 0, "green"], [12, 26, 0.6, 0.91, 0.22, 12, 0.7, 0.4, "gold"], [9, 24, 0.39, 0.72, 0.16, 9, 1, 0, "leaf"], [6, 16, 0.3, 0.5, 0, 6, 0.6, 0, "red"]];
   function lathe(g, R, set, ink, width, alpha) {
     var steps = 1400, mid = (set[2] + set[3]) / 2, amp = (set[3] - set[2]) / 2, i, j;
     g.beginPath();
@@ -178,10 +178,10 @@
     var parts = slots.map(function (s, i) { return { s: s, a: -Math.PI / 2 + i * TAU / n, w: TAU / n, full: 0, pale: 0, out: 0, tf: 0, tp: 0, to: 0, st: "", say: s.say }; });
     function plate(draw) { var c = document.createElement("canvas"), k = c.getContext("2d"); c.width = c.height = cv.width; k.translate(c.width / 2, c.height / 2); k.lineJoin = "round"; draw(k); return c; }
     function cutPlates() {
-      var ink = inks(), wide = Math.max(0.8 * d, R / 470);
+      var ink = inks(), wide = Math.max(0.9 * d, R / 430);
       plates = { ink: ink,
-        full: plate(function (k) { LATHE.forEach(function (s) { lathe(k, R, s, ink[s[8]], wide, 0.86); }); }),
-        pale: plate(function (k) { LATHE.forEach(function (s) { lathe(k, R, s, ink.leaf, wide * 0.92, 0.42); }); }),
+        full: plate(function (k) { LATHE.forEach(function (s) { lathe(k, R, s, ink[s[8]], wide, 0.95); }); }),
+        pale: plate(function (k) { LATHE.forEach(function (s) { lathe(k, R, s, ink.leaf, wide * 0.84, 0.4); }); }),
         rings: plate(function (k) { k.strokeStyle = ink.rule; k.lineWidth = d; [1, 0.885, 0.62, 0.45].forEach(function (r, i) { k.setLineDash(i ? [] : [2.4 * d, 4 * d]); k.beginPath(); k.arc(0, 0, R * r, 0, TAU); k.stroke(); }); }) };
     }
     function size() { S = box.clientWidth; if (!S) return false; d = fit(cv, S, S); R = cv.width / 2 * 0.915; plates = null; return true; }
@@ -430,8 +430,10 @@
     var r = $("#rose"), line = $(".td-line");
     if (r && !r._rose) { r._rose = rose = new Rose(r); if (line) DayLine(line, rose); }
     if (window.rxtNew) window.rxtNew();
+    var prints = all(".fn-day button.fn"); if (prints.length && $("#fort-look") && prints[prints.length - 1].dataset.pic !== undefined && !$("#fort-look")._f) look(prints[prints.length - 1]);
     here();
   }
+  window.rxtDress = dress;                                     // app.js calls it when the pictures have arrived
   document.addEventListener("rxt:page", dress);
   dress();
 })();
