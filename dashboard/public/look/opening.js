@@ -117,7 +117,8 @@
       gb.stroke();
     }
     gb.lineJoin = gb.lineCap = "round";
-    gb.strokeStyle = NOTE; gb.lineWidth = 6.5; line(0, 1, true);
+    var edge = gb.createLinearGradient(bend - 150 * u, 0, bend - 20 * u, 0); edge.addColorStop(0, NOTE); edge.addColorStop(1, NOTE + "00");   // the pale edge thins out before the capsule
+    gb.lineCap = "butt"; gb.strokeStyle = edge; gb.lineWidth = 6.5; line(0, 1, true); gb.lineCap = "round";
     gb.strokeStyle = GREEN; gb.lineWidth = 0.95;
     for (var d = 1; d < 6; d++) { gb.globalAlpha = 0.75 - 0.08 * d; line(d * 4.4 * u * side, 1 - 0.17 * d); }
     gb.globalAlpha = 1; gb.strokeStyle = RED; gb.lineWidth = phone ? 2.2 : 2.6; line(0, 1);
@@ -138,6 +139,7 @@
       var q = REST[i], out = 0.62 * part + 0.02 * Math.sin(time * 0.9 + i * 1.7);
       c.style.transform = "translate3d(" + (q[0] * out * U * 1.25).toFixed(1) + "px," + (q[1] * out * U - 34 * part * U).toFixed(1) + "px,0) rotate(" + (q[2] + part * (i % 2 ? 70 : -55) + spin * 0.15).toFixed(1) + "deg)";
     });
+    foil.style.opacity = root.classList.contains("will-print") ? "" : clamp(1 - e * 2.4, 0, 1).toFixed(2);   // the strip leaves before the portrait takes the middle
     foil.style.setProperty("--shift", (clamp(px + 0.5, 0, 1) * 30 + e * 70).toFixed(1) + "%");
     return [cx + dx, cy + dy, U * S];
   }
