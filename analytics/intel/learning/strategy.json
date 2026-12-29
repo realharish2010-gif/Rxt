@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "version": "20261229",
- "reels_used": 48,
+ "reels_used": 49,
  "old_account_reels": 31,
  "levers": {
   "hook_type": {
@@ -32,12 +32,12 @@
     {
      "option": "relatable situation",
      "goal": "watch",
-     "estimate": 1.28,
+     "estimate": 1.29,
      "n": 7,
      "confidence": "medium",
      "range80": [
-      1.13,
-      1.45
+      1.14,
+      1.46
      ],
      "posts": [
       "18124821218065305",
@@ -79,7 +79,7 @@
     {
      "option": "family and social money",
      "goal": "watch",
-     "estimate": 1.21,
+     "estimate": 1.22,
      "n": 9,
      "confidence": "medium",
      "range80": [
@@ -125,12 +125,12 @@
     {
      "option": "under 20 s",
      "goal": "watch",
-     "estimate": 1.15,
+     "estimate": 1.17,
      "n": 8,
      "confidence": "medium",
      "range80": [
-      1.04,
-      1.29
+      1.05,
+      1.3
      ],
      "posts": [
       "18062450498569203",
@@ -145,26 +145,26 @@
     }
    ]
   },
-  "cta_type": {
+  "structure": {
    "lean in": [
     {
-     "option": "share or tag a friend",
-     "goal": "watch",
-     "estimate": 1.17,
+     "option": "skit or dialogue",
+     "goal": "shares",
+     "estimate": 1.24,
      "n": 7,
      "confidence": "medium",
      "range80": [
-      1.05,
-      1.32
+      1.03,
+      1.49
      ],
      "posts": [
+      "18124821218065305",
       "17935801851162485",
+      "18062450498569203",
+      "18082291937765050",
       "18029233541715423",
-      "18123626627598390",
-      "18034406255871892",
-      "18082481090744476",
-      "18361950514264147",
-      "18471801973191883"
+      "18471801973191883",
+      "17921185902589392"
      ]
     }
    ]
@@ -235,7 +235,7 @@
    "levers": []
   },
   "relatable-skit": {
-   "reels": 3,
+   "reels": 4,
    "levers": []
   },
   "rich-for-a-night": {
@@ -332,5 +332,5 @@
   }
  ],
  "explore_share": 0.33,
- "updated": "2026-12-29T20:43:27+00:00"
+ "updated": "2026-12-29T22:17:18+00:00"
 }

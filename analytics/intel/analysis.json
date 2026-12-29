@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "updated_at": "2026-12-29T20:43:27+00:00",
+ "updated_at": "2026-12-29T22:17:18+00:00",
  "counts": {
-  "reel": 43,
+  "reel": 44,
   "feed": 10
  },
  "posts": [
@@ -4429,6 +4429,87 @@
    },
    "compare_at": null,
    "score": null
+  },
+  {
+   "media_id": "17921185902589392",
+   "posted_at": "2026-12-29T20:59:50+00:00",
+   "kind": "reel",
+   "format": "reel",
+   "source": "bot",
+   "permalink": "https://www.instagram.com/reel/Dhi_dqhJkIP/",
+   "hook": "Mummy, the cat knows your UPI PIN.",
+   "topic": "Saying your UPI PIN out loud at the shop: change it, then cover the screen",
+   "cta": "Face the wall. Both of you.",
+   "genre": "relatable-skit",
+   "style": "cinematic-real",
+   "slot": "midday",
+   "post_time": "13:00",
+   "duration_s": 24.0,
+   "length_band": "20-30 s",
+   "angle": "educational",
+   "trend_format": "gojo-hollow-purple-imaginary-mass-on-pets",
+   "viral_trend": "gojo-hollow-purple-imaginary-mass-on-pets",
+   "viral_element": "visual",
+   "viral_kept": true,
+   "opening": null,
+   "test": "Call to action = save, in the caption only: 'Save it for the next shop visit'.",
+   "idea_score": 67,
+   "template": null,
+   "record": "full",
+   "hook_type": "story cold open",
+   "structure": "skit or dialogue",
+   "cta_type": "share or tag a friend",
+   "topic_cluster": "scams and safety",
+   "objective": "entertain",
+   "values": {
+    "1h": 76
+   },
+   "latest_checkpoint": "1h",
+   "latest": {
+    "views": 76,
+    "reach": 50,
+    "likes": 0,
+    "comments": 0,
+    "saved": 0,
+    "shares": 0,
+    "ig_reels_avg_watch_time": 6949,
+    "total_interactions": 0,
+    "ig_reels_video_view_total_time": 347478,
+    "reposts": 0,
+    "reels_skip_rate": 21.5
+   },
+   "latest_status": {
+    "views": "measured",
+    "reach": "measured",
+    "likes": "measured",
+    "comments": "measured",
+    "saved": "measured",
+    "shares": "measured",
+    "ig_reels_avg_watch_time": "measured",
+    "total_interactions": "measured",
+    "ig_reels_video_view_total_time": "measured",
+    "reposts": "measured",
+    "reels_skip_rate": "measured"
+   },
+   "derived": {
+    "engagement_rate": 0.0,
+    "saves_per_1k_reach": 0.0,
+    "shares_per_1k_reach": 0.0,
+    "watch_through": 0.29,
+    "hook_hold": 0.785,
+    "views_per_viewer": 1.52
+   },
+   "legacy": false,
+   "lift": {
+    "1h": {
+     "x": 0.51,
+     "baseline": 149,
+     "n": 17,
+     "log": -0.666829872242572
+    }
+   },
+   "compare_at": null,
+   "score": null
   }
  ],
  "groups": {
@@ -5620,11 +5701,11 @@
     "18123626627598390"
    ],
    "best_hook_hold": [
+    "17921185902589392",
     "18117185186281353",
     "18082291937765050",
     "18361950514264147",
-    "18029233541715423",
-    "18131504680905356"
+    "18029233541715423"
    ]
   },
   "feed": {
@@ -5671,7 +5752,7 @@
    "id": "retention",
    "name": "Viewers watching less of each Reel",
    "status": "ok",
-   "note": "median watch-through 35% (last 5) vs 37% (5 before); estimated"
+   "note": "median watch-through 34% (last 5) vs 37% (5 before); estimated"
   },
   {
    "id": "visits_to_follows",
@@ -5910,5 +5991,5 @@
    "audience demographics (under 100 followers)"
   ]
  },
- "updated": "2026-12-29T20:43:27+00:00"
+ "updated": "2026-12-29T22:17:18+00:00"
 }
