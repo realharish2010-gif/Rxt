@@ -30,7 +30,7 @@ body.app .landing-only, body.landing .app-only, body.app .loader, body.app .menu
 html.was-in body.landing > * { visibility: hidden; }
 [hidden] { display: none !important; }
 *, *::before, *::after { box-sizing: border-box; }
-html:has(body.app) { background: var(--ground); -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--head-h) + 24px); }
+html:has(body.app) { scrollbar-gutter: stable; background: var(--ground); -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--head-h) + 24px); }
 body.app {
   margin: 0; min-height: 100vh; min-height: 100svh; color: var(--text); background: var(--ground) var(--paper-tile) 50% 0 / 1320px 396px;
   font: 420 var(--size-body)/1.42 var(--face-text); -webkit-font-smoothing: antialiased; font-optical-sizing: auto; overflow-x: clip;
@@ -238,9 +238,9 @@ body.app .seg button:disabled { cursor: default; } body.app .seg button:disabled
 .kv { display: grid; grid-template-columns: max-content 1fr; gap: 0 22px; } .kv > * { padding: 7px 0; border-bottom: 1px solid var(--hair); } .kv dt { color: var(--soft); } body.app .kv dd { padding: 7px 0; font-weight: 520; overflow-wrap: anywhere; }
 .tags { display: flex; flex-wrap: wrap; gap: 6px 16px; }
 /* a slip: something the desk wants to say. The mark at its left says how serious it is */
-.callout { position: relative; padding: 13px 0 14px 28px; line-height: 1.4; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); background: var(--raised); --slip: var(--text); }
+.callout { position: relative; padding: 13px 0 14px 30px; line-height: 1.4; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); background: var(--raised); --slip: var(--text); }
 .callout::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 12px; background: repeating-linear-gradient(0deg, var(--slip) 0 1.4px, transparent 1.4px 4px); }
-.callout { padding-right: 18px; } .callout strong { display: block; font-weight: 640; } .callout ul { padding-left: 18px; } .callout.good { --slip: var(--good); } .callout.warn { --slip: var(--warn); } .callout.bad { --slip: var(--bad); } .callout.info { --slip: var(--red); }
+.callout { padding-right: 18px; } .callout strong { display: block; font-weight: 640; } .callout ul { padding-left: 17px; } .callout li::marker { font-size: 0.8em; } .callout.good { --slip: var(--good); } .callout.warn { --slip: var(--warn); } .callout.bad { --slip: var(--bad); } .callout.info { --slip: var(--red); }
 .callout.bad strong { color: var(--bad); }
 .empty { padding: 34px 0; text-align: center; color: var(--soft); }
 .empty.wait { min-height: 60vh; display: grid; place-content: center; place-items: center; gap: 14px; padding-top: 120px; font-size: 20px; } .empty.wait .spinner { width: 92px; height: 92px; background: repeating-conic-gradient(var(--c) 0 2deg, transparent 2deg 8deg); animation-duration: 5s; }
@@ -266,8 +266,7 @@ body.app .modal { position: fixed; inset: 0; z-index: 80; display: grid; place-i
 body.app .modal-box { position: relative; width: min(620px, 100%); max-height: calc(100svh - 48px); overflow-y: auto; overscroll-behavior: contain; padding: clamp(24px, 3vw, 42px); background: var(--ground) var(--paper-tile) 0 0 / 1320px 396px; box-shadow: 0 0 0 1.2px var(--text), 0 0 0 7px var(--ground), 0 0 0 8.2px var(--text); animation: lay 0.26s var(--draw); }
 @keyframes lay { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
 body.app .modal-box:has(.detail) { width: min(1120px, 100%); } body.app .modal-box h2 { font-size: clamp(28px, 2.5vw, 40px); padding-right: 40px; margin-bottom: 16px; }
-body.app .modal-box:has(.hands) .modal-close { background: none; color: #f3ebd8; }
-body.app .modal-close { position: sticky; float: right; top: 0; z-index: 4; width: 44px; height: 44px; margin: -12px -14px 0 0; display: grid; place-items: center; font: 300 34px/1 var(--face-text); background: var(--ground); } body.app .modal-close:hover { color: var(--red); }
+body.app .modal-close { position: sticky; float: right; top: 0; z-index: 4; width: 44px; height: 44px; margin: -12px -14px 0 0; display: grid; place-items: center; font: 300 34px/1 var(--face-text); background: var(--ground); } body.app .modal-close:hover { color: var(--red); } body.app .modal-box:has(.hands) .modal-close { position: absolute; float: none; right: 8px; top: 8px; margin: 0; background: none; color: #f3ebd8; }
 .detail { display: grid; gap: 34px; } @media (min-width: 800px) { .detail { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr); } .detail .viewer { position: sticky; top: 0; align-self: start; } }
 .post-nav { margin-bottom: 14px; } .frame-wrap { position: relative; } .frame { display: grid; place-items: center; background: #0c1f17; aspect-ratio: 4 / 5; overflow: hidden; } .frame.reel { aspect-ratio: 9 / 16; max-height: 68svh; margin-inline: auto; } .frame :is(img, video) { width: 100%; height: 100%; object-fit: contain; }
 body.app :is(.nav-arrow, .reel-play-btn) { position: absolute; top: 50%; translate: 0 -50%; width: 52px; height: 52px; display: grid; place-items: center; background: #f3ebd8; color: #12261c; font-size: 26px; box-shadow: 0 0 0 1.2px #12261c; } .nav-arrow.prev { left: 10px; } .nav-arrow.next { right: 10px; } body.app .reel-play-btn { left: 50%; translate: -50% -50%; width: 76px; height: 76px; border-radius: 50%; padding-left: 5px; } body.app :is(.nav-arrow, .reel-play-btn):hover { background: var(--gold); }
