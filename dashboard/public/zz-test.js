@@ -39,7 +39,7 @@
     var was = D.documentElement.dataset.desk; await click("#desk-mode"); ok("dark and light switch", D.documentElement.dataset.desk !== was, D.documentElement.dataset.desk); ok("the choice is kept", W.localStorage.getItem("rxt-desk-theme") === D.documentElement.dataset.desk); await click("#desk-mode");
     ok("India clock runs", /^\d\d:\d\d/.test($("#desk-clock").textContent.trim()), $("#desk-clock").textContent);
     ok("alert count", /1/.test(($("[data-page=alerts] .nav-count") || {}).textContent), ($("[data-page=alerts]") || {}).textContent);
-    ok("magnetic title", $("#page h1 .ml, #page h1 [class]")); "rxt".split("").forEach(function (k) { key(k); }); await wait(120); ok("typing rxt makes it rain coins", $("body > canvas"), all("body > *").map(function (e) { return e.className; }).join(" "));
+    ok("magnetic title", $("#page h1 .ml, #page h1 [class]")); "rxt".split("").forEach(function (k) { key(k); }); await wait(120); ok("typing rxt makes it rain coins", all("body > div img[src*=coin]").length > 10, all("body > *").map(function (e) { return e.className; }).join(" "));
     var out1 = all("button").filter(function (b) { return /sign out/i.test(b.textContent); })[0]; if (ok("sign out button", out1)) { out1.click(); await wait(700); ok("sign out shows the homepage", D.body.classList.contains("landing") && !D.body.classList.contains("app"), D.body.className); ok("homepage styles are back", !!W.getComputedStyle($(".hero, .chapter, main")).display); }
     clean("sign out");
   };

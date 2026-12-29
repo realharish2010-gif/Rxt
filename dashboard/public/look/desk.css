@@ -245,7 +245,7 @@ body.app .seg button:disabled { cursor: default; } body.app .seg button:disabled
 .empty { padding: 34px 0; text-align: center; color: var(--soft); }
 .empty.wait { min-height: 60vh; display: grid; place-content: center; place-items: center; gap: 14px; padding-top: 120px; font-size: 20px; } .empty.wait .spinner { width: 92px; height: 92px; background: repeating-conic-gradient(var(--c) 0 2deg, transparent 2deg 8deg); animation-duration: 5s; }
 .table-wrap { overflow-x: auto; } body.app table { width: 100%; border-collapse: collapse; } body.app :is(th, td) { padding: 11px 18px 11px 0; text-align: left; vertical-align: top; border-bottom: 1px solid var(--hair); } body.app th { font-weight: 520; color: var(--soft); font-size: 15px; border-color: var(--rule); }
-.thumb img { width: 100%; height: 100%; object-fit: cover; opacity: 0; } .thumb img.in { opacity: 1; }
+.thumb img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 26%; opacity: 0; } .thumb img.in { opacity: 1; } .thumb.oval img { object-position: 50% 78%; }
 /* a post is a stamp: a paper margin with a perforated edge */
 .post-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 34px 26px; }
 body.app .post-card { display: block; width: 100%; text-align: left; }
@@ -462,6 +462,12 @@ body.app .drum-nudge { position: absolute; z-index: 4; right: 10px; width: 44px;
 .sn.void .eng { --side: var(--red); color: transparent; -webkit-text-stroke: 1.4px var(--red); } .sn.void .eng::before { -webkit-text-stroke: 0; }
 .sn-say { max-width: 33em; } .sn-say strong { display: block; font: 480 clamp(22px, 1.75vw, 33px)/1.12 var(--face-text); letter-spacing: -0.01em; margin-bottom: 5px; }
 .sn-fields { display: flex; flex-wrap: wrap; gap: 12px clamp(22px, 2.6vw, 50px); margin-top: 18px !important; padding-top: 13px !important; border-top: 1px solid var(--rule); } .sn-fields dt { font-size: 14.5px; color: var(--soft); } .sn-fields dd { font-weight: 560; line-height: 1.2; }
+.sn { display: flex; flex-direction: column; } body.app .sn-way { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px 14px; margin-top: auto; padding-top: clamp(22px, 2.6vw, 50px); }
+.sn-way li { position: relative; display: grid; align-content: start; gap: 1px; } .sn-way i { width: clamp(52px, 4.6vw, 84px); aspect-ratio: 1; margin-bottom: 9px; background: var(--leaf); -webkit-mask: url("/look/stamp-reel.webp") center / contain no-repeat; mask: url("/look/stamp-reel.webp") center / contain no-repeat; }
+.is-still .sn-way i { -webkit-mask-image: url("/look/stamp-still.webp"); mask-image: url("/look/stamp-still.webp"); }
+.sn-way li:nth-child(1) i { background: var(--rule); opacity: 0.5; } .sn-way li:nth-child(2) i { opacity: 0.62; } .sn-way li:nth-child(3) i { background: linear-gradient(120deg, var(--leaf) 20%, var(--gold) 52%, var(--red) 86%); } .sn-way li:nth-child(4) i { background: var(--text); }
+.sn-way li:not(:last-child)::after { content: ""; position: absolute; left: calc(clamp(52px, 4.6vw, 84px) + 6px); right: -8px; top: calc(clamp(52px, 4.6vw, 84px) / 2); height: 1px; background: repeating-linear-gradient(90deg, var(--rule) 0 5px, transparent 5px 9px); }
+.sn-way b { font: 560 18px/1.15 var(--face-text); } .sn-way span { font-size: 15px; line-height: 1.25; color: var(--soft); }
 .mint-press { padding-top: clamp(26px, 2.4vw, 46px); }
 body.app .btn-press { width: calc(100% - 10px); min-height: 76px; background-size: 900px 100%; font-size: clamp(20px, 1.6vw, 28px); } body.app .btn-press:not(:disabled):active { translate: 0 4px; }
 /* post anyway: a rubber stamp. Off, it is only pressed into the paper; on, it is inked */
@@ -469,6 +475,7 @@ body.app .btn-press { width: calc(100% - 10px); min-height: 76px; background-siz
 .force b { display: block; font-weight: 600; } .force small { display: block; font-size: 15.5px; line-height: 1.32; color: var(--soft); } .force:hover i { border-color: var(--red); color: var(--red); } .force:active i { scale: 0.9; } .force input:checked + i { rotate: -7deg; border: 2.8px solid var(--red); color: var(--red); box-shadow: inset 0 0 0 2.6px var(--ground), inset 0 0 0 3.8px var(--red); } .force input:focus-visible + i { outline: 2.5px solid var(--red); outline-offset: 5px; }
 .fine { list-style: none; margin-top: 16px !important; border-top: 1px solid var(--rule); } .fine li { padding: 9px 0; border-bottom: 1px solid var(--hair); font-size: 15.5px; line-height: 1.36; color: var(--soft); }
 @media (max-width: 900px) {
+  body.app .sn-way { grid-template-columns: 1fr; gap: 12px; } .sn-way li { grid-template-columns: 46px 1fr; column-gap: 14px; } .sn-way i { width: 46px; margin: 0; grid-row: 1 / 3; } .sn-way li:not(:last-child)::after { display: none; } .sn-way b { align-self: end; }
   .mint .page-head { padding-top: 18px; gap: 14px; } .mint-today { width: 100%; }
   .drums { grid-auto-flow: row; grid-template-columns: minmax(0, 1fr); gap: 12px; } .machine { padding-block: 14px 18px; } body.app .drum legend { margin-bottom: 6px; font-size: 16px; }
   .drum.live .drum-win { height: 74px; touch-action: pan-y; margin-inline: calc(-1 * var(--edge)); width: calc(100% + 2 * var(--edge)); } .drum.live .drum-win::before { -webkit-mask: url("/look/drum-x.svg") 0 0 / 100% 8px; mask: url("/look/drum-x.svg") 0 0 / 100% 8px; }

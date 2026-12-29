@@ -1497,6 +1497,13 @@
 
     const form = $("#new-form");
     const read = () => ({ slot: form.slot.value, format: form.format.value, force: form.force.checked, genre: form.genre ? form.genre.value : "auto", style: form.style ? form.style.value : "auto" });
+    // the four stages every post goes through, from a bare outline to a finished print
+    const also = [["facebook", "Facebook"], ["youtube", "YouTube Shorts"]].filter(([k]) => o.crosspost?.[k]).map(([, n]) => n).join(" and ");
+    const way = (p) => [
+      ["Made", p.ours ? "Yours is ready already" : p.makes === "reel" ? "Usually 1.5 to 2.5 hours" : "Usually about 5 minutes"],
+      p.publishes ? ["No wait", "Auto-publish is on"] : ["Your yes", "It waits on the Overview"],
+      ["On Instagram", (p.ours ? (p.ours.kind || "reel") : p.makes) === "reel" && also ? `Then on ${also}` : "With its caption"],
+      ["Measured", "After 3 days"]];
     const update = () => {
       // a carousel has no genre and no style: those two wheels are shut
       ["#genre-box", "#style-box"].forEach((id) => { const box = $(id); if (box) { box.inert = form.format.value === "carousel"; box.classList.toggle("shut", box.inert); } });
@@ -1507,11 +1514,12 @@
         p.ours ? ["Our own", `${kindLabel(p.ours)}: ${p.ours.topic || p.ours.id}`] : p.sure ? null : ["Format", `The bot's usual pick for ${p.slot === "extra" ? "an extra post" : "this slot"}`],
         reel && ["Genre", input.genre !== "auto" ? genreName(input.genre) : slotPlan.genre ? genreName(slotPlan.genre) : genres.length ? "The next one in turn" : "Claude's own idea"],
         reel && ["Style", input.style !== "auto" ? styleName(input.style) : slotPlan.style ? styleName(slotPlan.style) : gd.rotate ? "The next one in turn" : styleName(gd.defaultStyle) || "The default"]].filter(Boolean);
-      $("#prediction").innerHTML = `<div class="sn ${p.runs ? (p.publishes ? "good" : "info") : "void"}">
+      $("#prediction").innerHTML = `<div class="sn ${p.runs ? (p.publishes ? "good" : "info") : "void"} ${reel ? "is-reel" : "is-still"}">
           <div class="sn-top"><span class="sn-no">${p.runs ? `No. <b>${t.posts.length + 1}</b> today` : "Not printed"}</span><h2>What will happen</h2></div>
           <p class="sn-word"><span class="eng" data-t="${word}">${word}</span></p>
           <div class="sn-say"><strong>${p.runs ? (p.publishes ? "A new post will be made and published" : "A new post will be made, not published yet") : "Nothing will be posted"}</strong> <span>${esc(p.why)}</span></div>
-          ${fields.length ? `<dl class="sn-fields">${fields.map(([k, x]) => `<div><dt>${k}</dt><dd>${esc(x)}</dd></div>`).join("")}</dl>` : ""}</div>`;
+          ${fields.length ? `<dl class="sn-fields">${fields.map(([k, x]) => `<div><dt>${k}</dt><dd>${esc(x)}</dd></div>`).join("")}</dl>` : ""}
+          ${p.runs ? `<ol class="sn-way" aria-label="What happens after you press the button">${way(p).map(([k, x]) => `<li><i aria-hidden="true"></i><b>${k}</b><span>${x}</span></li>`).join("")}</ol>` : ""}</div>`;
       $("#mint-notes").innerHTML = `${p.warnings.length ? `<div class="callout warn"><strong>Heads up</strong><ul>${p.warnings.map((w) => `<li>${esc(w)}</li>`).join("")}</ul></div>` : ""}
         ${p.notes.length ? `<ul class="fine">${p.notes.map((w) => `<li>${esc(w)}</li>`).join("")}</ul>` : ""}`;
       $("#go").disabled = !p.runs;
