@@ -46,6 +46,9 @@ vec2 swing(float a, float j, vec4 w, vec4 b, float open) {      // where a stran
 }
 vec3 place(float j, float t) {
   float open = uTurn.y, wind = uTurn.z, a = (t - 0.25) * TAU, k = uTurn.w;
+#ifdef FOIL
+  a += k;                                                                          // where on the ring the foil begins
+#endif
   if (wind < 1.0) a = -0.25 * TAU - uTail.x * (1.0 - t) * TAU;                    // the thread that comes in last lies at the top
   // from one pattern to the next: the petals lie down until every strand is a plain oval beside the others, then rise again as the new ones
   int now = uTurn.x < 0.5 ? 0 : 1; vec2 q = swing(a + k, j, uWave[now], uBand[now], open);

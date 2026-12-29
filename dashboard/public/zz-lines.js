@@ -1,6 +1,7 @@
 // ?v=390x844~.chapter--formula~0.4,...&dump=1&s=1 : the real landing page in frames, scrolled to a place in a section (in screens from its top), with the scenes of
 // look/sheets.js running on a stand-in for WebGL: it shows the pictures drawn elsewhere (/zz-frames/<name>.webp), or with dump=1 prints what each scene was asked to draw
 (function () {
+  var wait = document.createElement("p"); wait.textContent = "opening"; wait.style.cssText = "position:fixed;left:2px;top:0;margin:0;font:10px monospace"; document.body.appendChild(wait);
   var q = new URLSearchParams(location.search), s = Number(q.get("s") || 1), list = (q.get("v") || "390x844~.chapter--formula~0").split(","), left = list.length, out = [];
   function say(o) { out.push(o); if (--left === 0) { var p = document.createElement("pre"); p.textContent = out.map(function (x) { return JSON.stringify(x); }).join("\n") + "\nALLDONE"; if (q.get("dump")) document.body.innerHTML = ""; if (q.get("dump")) document.body.appendChild(p); else document.documentElement.appendChild(p); if (!q.get("dump")) p.style.cssText = "position:fixed;left:-9999px"; document.title = "done"; } }
   function cross(w) {      // does any lit or unlit window of the thread touch a word?
@@ -24,5 +25,5 @@
         }, 130);
       }, 3800);
     });
-  }); }, 2500);
+  }); }, 1500);
 })();

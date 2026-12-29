@@ -12,6 +12,7 @@
   var windows = [], rule = document.createElement("i"), lit = 0, raf = 0, W = 0, H = 0, long = 1, hand = null;
   rule.className = "thread-rule"; rule.setAttribute("aria-hidden", "true"); header.appendChild(rule);
 
+  function out() { return small.matches ? 0.13 : 0.345; }      // where it leaves the hands' sheet for the last one
   function box(el, from) { var b = el.getBoundingClientRect(), t = from.getBoundingClientRect(); return { x: b.left - t.left, y: b.top - t.top, r: b.right - t.left, b: b.bottom - t.top }; }
   // the way through each sheet: corners, measured from the sheet's own top left corner. It always runs on the side where there is nothing to read
   function ways() {
@@ -27,7 +28,7 @@
     if (tops[1] - tops[0] > H * 0.3) tops.slice(1).forEach(function (y, i) { way.push([i % 2 ? L : R, y], [i % 2 ? R : L, y]); }); else way.push([R, 24], [L, 24]);
     way.push([L, tall(routine)]); list.push([routine, way]);
     list.push([label, [[L, 0], [L, tall(label)]]]);
-    var foot = tall(stage) - (phone ? 17 : 27), out = phone ? W * 0.3 : W * 0.345; list.push([stage, [[L, 0], [L, foot], [out, foot], [out, tall(stage)]]]);
+    var foot = tall(stage) - (phone ? 17 : 27), off = W * out(); list.push([stage, [[L, 0], [L, foot], [off, foot], [off, tall(stage)]]]);
     return list;
   }
   function busy(host) {                                       // everything on this sheet that is there to be read or pressed
@@ -83,11 +84,12 @@
 
   // the last stretch, on the closing sheet: from under the sheet above down to the ring, which look/sheets.js draws in 3D. It gives the place where the ring begins
   window.rxtThread = {
-    join: function (x, y, w, show) {
+    join: function (to, show) {
       if (!hand) { hand = document.createElementNS("http://www.w3.org/2000/svg", "svg"); hand.setAttribute("class", "thread-end"); hand.setAttribute("aria-hidden", "true"); hand.innerHTML = '<path class="a"/><path class="b"/><path class="c"/>'; cta.appendChild(hand); }
-      if (show < 0) { hand.style.display = "none"; return; } hand.style.display = "";
-      var x0 = W * (small.matches ? 0.3 : 0.345), d = "M" + x0.toFixed(1) + " -8C" + x0.toFixed(1) + " " + (y * 0.72).toFixed(1) + " " + (x - (x - x0) * 0.62).toFixed(1) + " " + y.toFixed(1) + " " + (x + 1).toFixed(1) + " " + y.toFixed(1);
-      all("path", hand).forEach(function (p, i) { p.setAttribute("d", d); p.style.strokeWidth = [w, w * 0.62, w * 0.16][i]; p.style.strokeDasharray = "100"; p.setAttribute("pathLength", "100"); p.style.strokeDashoffset = (100 - 100 * Math.min(1, show)).toFixed(1); });
+      if (!to) { hand.style.display = "none"; return; } hand.style.display = "";
+      var x = to.x, y = to.y, x0 = W * out(), bend = to.way === null ? [x0, y * 0.72, x - (x - x0) * 0.62, y] : [to.way, y * 0.42, to.way - 3, y];
+      var d = "M" + x0.toFixed(1) + " -8C" + bend[0].toFixed(1) + " " + bend[1].toFixed(1) + " " + bend[2].toFixed(1) + " " + bend[3].toFixed(1) + " " + (x + 1).toFixed(1) + " " + y.toFixed(1);
+      all("path", hand).forEach(function (p, i) { p.setAttribute("d", d); p.style.strokeWidth = [to.wide, to.wide * 0.62, to.wide * 0.16][i]; p.style.strokeDasharray = "100"; p.setAttribute("pathLength", "100"); p.style.strokeDashoffset = (100 - 100 * Math.min(1, show)).toFixed(1); });
     }
   };
 })();

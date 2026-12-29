@@ -56,7 +56,7 @@ const scenes = {
   hands: {
     press: "a", el: handover, host: $(".handover-art"), tall: 1,
     place(m) {
-      const pic = $(".handover-rosette"), b = m.at(handover), w = pic.offsetWidth, h = w * 1.12, mid = pic.offsetTop; this.R = w / 2 * 0.98; this.abs = b.y; this.span = Math.max(1, b.h - m.H);
+      const pic = $(".handover-rosette"), b = m.at(handover), w = pic.offsetWidth, h = w * 1.12, mid = pic.offsetTop; this.R = m.phone ? Math.min(w / 2, m.W * 0.44) * 0.98 : w / 2 * 0.98; this.abs = b.y; this.span = Math.max(1, b.h - m.H);
       this.at = [m.W / 2, h / 2]; return { x: 0, y: mid - h / 2, w: m.W, h, abs: b.y, sticky: true };
     },
     step(y, H, E) {
@@ -81,10 +81,10 @@ const scenes = {
       const [mx, my] = P.mouse, sway = Math.sin(time * 0.45), d = this.dim, k = P.phone ? 0.8 : 1;
       const lean = [k * (-0.12 + 0.03 * sway * b + 0.05 * over) - my * 0.05, k * (0.05 + 0.05 * b + 0.035 * Math.cos(time * 0.37) * b - 0.05 * over) + mx * 0.08, -0.026 + 0.012 * over];
       draw.note(E, Object.assign({}, d, { at: this.at, phone: P.phone, gather: gather * gather * (3 - 2 * gather), back: b, lean, time, turn: (0.9 - top) * 0.5, glint: -1.9 + 2.2 * b + lean[1] * 7 + 0.15 * sway, ring: smooth(0.12, 0.96, back), alpha: 1 }));
-      if (window.rxtThread) window.rxtThread.join(...draw.ringStart(E, { at: this.at, phone: P.phone }), clamp((0.86 - top) / 0.44, 0, 1));
+      if (window.rxtThread) window.rxtThread.join(draw.ringStart(E, Object.assign({ at: this.at, phone: P.phone }, d)), clamp((0.86 - top) / 0.44, 0, 1));
       E.draw("note"); return true;
     },
-    leave() { if (window.rxtThread) window.rxtThread.join(0, 0, 0, -1); },
+    leave() { if (window.rxtThread) window.rxtThread.join(null); },
   },
 };
 

@@ -81,6 +81,7 @@ export function hands(E, s) {
   }));
 }
 
+const FOIL_AT = -0.4;                                      // on a phone the ring of foil begins a little left of the top, clear of the words
 // ------------------------------------------------------------ the last sheet. s.gather: from loose lines to the rosette · s.back: the eye moves back · s.lean: how the note is held
 export function note(E, s) {
   const { gather: g, back: b } = s, loose = 1 - g, F = 1500, near = mix(s.zoom, 1, b), [nw, nh] = s.note, [iw, ih] = s.words, ow = nw - s.rim[0], oh = nh - s.rim[1], u = E.set, set = E.sets.note, lean = [s.lean[0] * mix(0.3, 1, b), s.lean[1] * mix(0.3, 1, b), s.lean[2] * b];
@@ -92,16 +93,22 @@ export function note(E, s) {
   wave({ r: R[1], waves: [[12, 1.0, 12, 0, 0.02, 0.54, 0.6, -deep * (0.1 + 0.08 * loose)]], spin: -spin * 0.8 });
   wave({ r: R[2], waves: [[s.phone ? 40 : 56, 0, 6, 0, 0.93, 1.02, 0, deep * 0.02]], spin: spin * 0.4 });
   wave({ r: R[3], waves: [[1, 0, 1, 0, 0.975, 0.975, 0, 0]] });
-  wave({ r: R[4], waves: [[1, 0, 1, 0, 1.075, 1.075, 0, 0]], shown: [-1, s.ring >= 1 ? 2 : s.ring], wide: s.phone ? 5.5 : 8 });
+  wave({ r: R[4], waves: [[1, 0, 1, 0, 1.075, 1.075, 0, 0]], shown: [-1, s.ring >= 1 ? 2 : s.ring], wide: s.phone ? 5.5 : 8, spin: s.phone ? FOIL_AT : 0 });
   const c = s.corner, out = smooth(0.35, 0.9, b);
   [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach((q, i) => put(R[5 + i], { at: s.at, tilt: lean, move: [q[0] * (nw - s.set), q[1] * (nh - s.set)], ovals: [0, 0, c, c], waves: [[14, 0.6, 7, i, 0.62, 1, 0.1, 4]], spin: spin * 2 * q[0] * q[1], alpha: s.alpha * out }));
 }
-// where the ring of foil begins on the screen, and how wide the foil is there: the gold thread that comes down the page is joined to it (the same sums as seen() in look/lathe.js)
+// where the ring of foil begins on the screen, how wide the foil is there, and (on a phone) the way down to it between the corner's numeral and the name printed on the note.
+// The gold thread that comes down the page is joined to it (the same sums as seen() in look/lathe.js)
 export function ringStart(E, s) {
-  const o = E.sets.note.rings[4], v = o.uOvals.value, u = E.set, t = u.uTilt.value, bow = u.uBow.value, F = u.uEye.value; let x = 0, y = -(v.y + (v.w - v.y) * 1.075), c, d, q;
+  const o = E.sets.note.rings[4], v = o.uOvals.value, u = E.set, n = o.uShape.value, a = -Math.PI / 2 + (s.phone ? FOIL_AT : 0), full = Math.pow(Math.pow(Math.abs(Math.cos(a)), n) + Math.pow(Math.abs(Math.sin(a)), n), -1 / n);
+  const p = onScreen(E, s, (v.x + (v.z - v.x) * 1.075) * full * Math.cos(a), (v.y + (v.w - v.y) * 1.075) * full * Math.sin(a));
+  return { x: p[0], y: p[1], wide: (s.phone ? 5.5 : 8) * (1 + 0.55 * (p[2] - 1)), way: s.phone ? onScreen(E, s, -(s.note[0] - s.set - s.corner) + 15, -(s.note[1] - s.set))[0] : null };
+}
+function onScreen(E, s, x, y) {
+  const u = E.set, t = u.uTilt.value, bow = u.uBow.value, F = u.uEye.value; let c, d, q;
   let z = bow.x * (0.55 - Math.cos(x / bow.y * 1.35)) + bow.w * smooth(0.55, 1.5, x / bow.y + y / bow.z);
   c = Math.cos(t.z); d = Math.sin(t.z); q = c * x - d * y; y = d * x + c * y; x = q; c = Math.cos(t.x); d = Math.sin(t.x); q = c * y - d * z; z = d * y + c * z; y = q; c = Math.cos(t.y); d = Math.sin(t.y); q = c * x + d * z; z = c * z - d * x; x = q;
-  const k = F.x / Math.max(F.x * 0.1, F.x + F.y + z); return [s.at[0] + x * k, s.at[1] + y * k, (s.phone ? 5.5 : 8) * (1 + 0.55 * (k - 1))];
+  const k = F.x / Math.max(F.x * 0.1, F.x + F.y + z); return [s.at[0] + x * k, s.at[1] + y * k, k];
 }
 // how large everything on the note is, from the size of the sheet and of the words in its middle
 export function measureNote(W, H, screen, words, phone) {         // words: the size of the block of words and buttons
