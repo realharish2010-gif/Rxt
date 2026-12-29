@@ -3625,8 +3625,7 @@
       const end = Date.now(), start = Math.min(...runs.map(at)), wide = Math.max(36e5, end - start), top = Math.max(10, ...runs.map(minutes)), x = (t) => ((t - start) / wide * 100).toFixed(2), days = [];
       const step = wide < 36 * 36e5 ? 6 : 24;
       for (let t = Date.parse(localDay(start) + "T00:00:00Z") - offsetMin * 60e3; t < end; t += step * 36e5) if (t > start) days.push(t);
-      let labelled = -99;   // a bar says its minutes where there is room for them
-      const bars = runs.filter((r) => !runLabel(r).quick).sort((p, q) => at(p) - at(q)), told = new Set(bars.filter((r) => { const p = +x(at(r)); if (r.status !== "completed" || p - labelled >= 5.4) { labelled = p; return true; } return false; }).map((r) => r.id));
+      const bars = runs.filter((r) => !runLabel(r).quick), told = new Set(bars.filter((r) => r.status !== "completed" || !bars.some((o) => o !== r && Math.abs(x(at(o)) - x(at(r))) < 4.2 && (minutes(o) > minutes(r) || (minutes(o) === minutes(r) && at(o) > at(r))))).map((r) => r.id));   // a bar says its minutes where there is room for them
       box.innerHTML = `<div class="rn-paper"><div class="press-in${days.length > 5 ? " many" : ""}" style="--bw:${Math.max(1, Math.min(4.4, 60 / Math.max(1, bars.length))).toFixed(2)}%">${days.map((t) => `<span class="press-day" style="left:${x(t)}%"><em>${esc(step === 24 ? dayLabel(localDay(t)) : localHM(t))}</em></span>`).join("")}
         <span class="press-top">${esc(spell(top))}</span>
         ${runs.map((r) => {
@@ -3887,7 +3886,7 @@
         const d = await cached(path, 60);
         if (!v.live() || n !== turn) return;
         $("#doc").innerHTML = window.renderMarkdown(d.text);
-        head(name, d.text); lay(); window.rxtFront?.(name, d.text);
+        head(name, d.text); lay(); $("#doc").rxt = [name, d.text]; window.rxtFront?.(name, d.text);
       } catch (e) {
         if (v.live() && n === turn) { $("#doc-in").hidden = true; $("#doc").innerHTML = `<div class="empty">${esc(e.message)}</div>`; }
       }

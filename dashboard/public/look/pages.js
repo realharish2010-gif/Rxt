@@ -426,11 +426,12 @@
   };
   function pen(root, seals) {
     var cv = $(".au-pen", root) || root.insertBefore(make("canvas", "au-pen"), root.firstChild), b = root.getBoundingClientRect(), d = Math.min(1.5, K.dpr()), w = b.width, S = small.matches, foot = $(".au-page", root).getBoundingClientRect(), h = Math.min(foot.top - b.top + 60, 2200), ink = inks(root); if (!w || h < 50) return; cv.style.height = h + "px"; cv.width = Math.round(w * d); cv.height = Math.round(h * d);
-    var at = seals.map(function (c) { var r = c.getBoundingClientRect(); return { x: r.left - b.left + c.clientWidth / 2, y: r.top - b.top + c.clientHeight / 2, r: c.clientWidth / 2 }; }), P = [[-60, h * 0.42]], g = cv.getContext("2d"), i, j;
-    at.forEach(function (s, k) { P.push([s.x - s.r * 0.5, s.y - s.r * 0.72], [s.x + s.r * 0.6, s.y - s.r * 1.02], [s.x + s.r * 1.7, s.y - s.r * (k % 2 ? 0.5 : -0.1)], [s.x + s.r * 1.55, s.y + s.r * 0.62], [s.x + s.r * 0.7, s.y + s.r * 0.86]); });
-    P.push([foot.left - b.left + foot.width * (S ? 0.3 : 0.52), h - 150], [w * 0.93, h * 0.34], [w * 0.99, h * 0.62], [w * 0.9, h + 30]); var N = (P.length - 1) * 26, pts = [];
+    var at = seals.map(function (c) { var r = c.getBoundingClientRect(); return { x: r.left - b.left + c.clientWidth / 2, y: r.top - b.top + c.clientHeight / 2, r: c.clientWidth / 2 }; }), P = [], g = cv.getContext("2d"), i, j;
+    // it keeps clear of the names: under the first seal, up and over the second, and down the margin into the log
+    at.slice(0, 6).forEach(function (s, k) { if (!k) P.push([-70, s.y + s.r * 0.2], [s.x - s.r * 0.55, s.y + s.r * 0.98], [s.x + s.r * 0.7, s.y + s.r * 1.02], [s.x + s.r * (S ? 1.7 : 2.5), s.y + s.r * (S ? 1.12 : 0.96)]); else if (k === 1) P.push([s.x - s.r * 1.42, s.y + s.r * 0.5], [s.x - s.r * 0.8, s.y - s.r * 0.86], [s.x + s.r * 0.45, s.y - s.r * 1.1], [Math.min(w - 20, s.x + s.r * 1.9), s.y - s.r * 1.02]); else P.push([s.x - s.r * 0.6, s.y + s.r * 1.04], [s.x + s.r, s.y + s.r * 1.08]); });
+    P.push([w * 0.955, h * 0.36], [w * 0.985, h * 0.64], [w * 0.9, h + 30]); var N = (P.length - 1) * 26, pts = [];
     for (i = 0; i <= N; i++) { var t = i / 26, k = Math.min(P.length - 2, Math.floor(t)), f = t - k, p0 = P[Math.max(0, k - 1)], p1 = P[k], p2 = P[k + 1], p3 = P[Math.min(P.length - 1, k + 2)], cr = function (z) { return 0.5 * (2 * p1[z] + (p2[z] - p0[z]) * f + (2 * p0[z] - 5 * p1[z] + 4 * p2[z] - p3[z]) * f * f + (3 * p1[z] - p0[z] - 3 * p2[z] + p3[z]) * f * f * f); }; pts.push([cr(0), cr(1)]); }
-    g.setTransform(d, 0, 0, d, 0, 0); g.clearRect(0, 0, w, h); g.lineJoin = "round"; g.lineWidth = 1; g.strokeStyle = ink.green; g.globalAlpha = 0.62; var wide = S ? 17 : 34, L = S ? 13 : 23;
+    g.setTransform(d, 0, 0, d, 0, 0); g.clearRect(0, 0, w, h); g.lineJoin = "round"; g.lineWidth = 1; g.strokeStyle = ink.green; g.globalAlpha = 0.6; var wide = S ? 15 : 31, L = S ? 13 : 23;
     for (j = 0; j < L; j++) { var u = j / (L - 1) * 2 - 1; g.beginPath(); for (i = 0; i <= N; i++) { var q = pts[Math.max(0, i - 1)], z = pts[Math.min(N, i + 1)], dx = z[0] - q[0], dy = z[1] - q[1], l = Math.hypot(dx, dy) || 1, o = u * wide * Math.sin(i / 26 * 1.32 + 0.6 + u * 0.35), X = pts[i][0] - dy / l * o, Y = pts[i][1] + dx / l * o; if (i) g.lineTo(X, Y); else g.moveTo(X, Y); } g.stroke(); } g.globalAlpha = 1;
   }
   var pens = 0; window.addEventListener("resize", function () { clearTimeout(pens); pens = setTimeout(function () { var r = $(".activity-page", page); if (r) { r._mini = ""; window.rxtBook(); } }, 180); }); K.onMode.push(function () { var r = $(".activity-page", page); if (r) setTimeout(function () { r._mini = ""; window.rxtBook(); }, 30); });
@@ -463,7 +464,7 @@
   // ================================================================ a page has been drawn, or drawn again
   window.rxtPage = function () {
     if (!document.body.classList.contains("app")) return;
-    window.rxtPress(); queue(); window.rxtSlots(); wall(entering()); ribbons(); [window.rxtSky, window.rxtHorizon, window.rxtScales, window.rxtRange].forEach(function (f, i) { var b = $([".po-sky", ".an-horizon", ".ln-scales", ".tr-hills"][i], page); if (b && !b._sky) f(); }); window.rxtRoll(); if ($(".al-seal", page) && !$(".al-seal", page)._medal) window.rxtSpoil(); window.rxtBook(); if ($(".rp-seal", page) && !$(".rp-seal", page)._medal && $("#doc > *", page) && !$("#doc .spinner", page)) window.rxtFront(($("#week", page) || {}).value || "report", "");
+    window.rxtPress(); queue(); window.rxtSlots(); wall(entering()); ribbons(); [window.rxtSky, window.rxtHorizon, window.rxtScales, window.rxtRange].forEach(function (f, i) { var b = $([".po-sky", ".an-horizon", ".ln-scales", ".tr-hills"][i], page); if (b && !b._sky) f(); }); window.rxtRoll(); if ($(".al-seal", page) && !$(".al-seal", page)._medal) window.rxtSpoil(); window.rxtBook(); var paper = $(".reports-page #doc", page); if (paper && paper.rxt && !$(".rp-seal", page)._medal) window.rxtFront(paper.rxt[0], paper.rxt[1]);
   };
   window.rxtPage();
 })();
