@@ -241,20 +241,25 @@
     }).observe(modal, { attributes: true, attributeFilter: ["hidden"] });
   }
 
-  // ================================================================ 7 panels settle as you reach them, once
+  // ================================================================ 7 panels settle as you reach them; the charts and numbers in them print then
+  // The panels only move into place on the first visit. The bars, the prints of the 14 days and the numbers come in on every visit,
+  // shorter after the first, and each one waits until it is really in front of you: on a phone that is long after its panel.
   function settle(day) {
-    if (still() || !day.classList.contains("first") || day._settling || !("IntersectionObserver" in window)) return; day._settling = true;
-    var parts = all(":scope > :not(.td-lead)", day), io = new IntersectionObserver(function (l) { l.forEach(function (e) { if (!e.isIntersecting) return; io.unobserve(e.target); e.target.classList.remove("wait"); all(".eng[data-ink]", e.target).forEach(function (n) { roll(n); }); }); }, { rootMargin: "0px 0px -8% 0px" });
-    parts.forEach(function (p) { p.classList.add("wait"); io.observe(p); });
-    setTimeout(function () { parts.forEach(function (p) { if (p.getBoundingClientRect().top < window.innerHeight) p.classList.remove("wait"); }); }, 1200);   // never leave a panel waiting
+    if (still() || !page.classList.contains("enter") || day._settling || !("IntersectionObserver" in window)) return; day._settling = true;
+    var first = day.classList.contains("first"), parts = first ? all(":scope > :not(.td-lead)", day) : [], bits = all(":scope > :not(.td-lead) .eng[data-ink], .fn-grid", day);
+    var seen = function (l, io) { l.forEach(function (e) { if (!e.isIntersecting) return; io.unobserve(e.target); e.target.classList.remove("wait", "hold"); if (e.target.matches(".eng")) roll(e.target, !first); }); };
+    var a = new IntersectionObserver(seen, { rootMargin: "0px 0px -7% 0px" }), b = day._bits = new IntersectionObserver(seen, { rootMargin: "0px 0px -17% 0px" });
+    parts.forEach(function (p) { p.classList.add("wait"); a.observe(p); }); bits.forEach(function (p) { if (!p.matches(".eng")) p.classList.add("hold"); b.observe(p); });
   }
+  // the bars arrive a moment after the page, with the posts
+  function bars(day) { var rc = $(".rc", day); if (!rc || rc._seen || !day._bits) return; rc._seen = true; rc.classList.add("hold"); day._bits.observe(rc); }
 
   // ================================================================ the Overview has been drawn, or drawn again
   window.rxtDay = function () {
     var day = $(".today", page), note = day && $("#note", day); if (!note) return;
     if (!crop || crop.box !== note) { crop = new Crop(note); var h = $(".td-h1 .eng", day); if (h && page.classList.contains("enter")) roll(h, day.classList.contains("again")); }
     var got = !!note._posts, fresh = page.classList.contains("enter") && got && !note._inked; if (got) note._inked = true;
-    crop.draw(fresh); wentOut(day); goldSeal(day); switches(day); settle(day);
+    crop.draw(fresh); wentOut(day); goldSeal(day); switches(day); settle(day); bars(day);
   };
   window.rxtDay();
 })();
