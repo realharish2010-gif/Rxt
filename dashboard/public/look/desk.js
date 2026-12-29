@@ -185,7 +185,7 @@
   function Rose(box) {
     var cv = $("canvas", box), g = cv.getContext("2d"), slots = JSON.parse(box.dataset.slots || "[]"), n = slots.length || 1, S = 0, R = 0, d = 1, plates = null, raf = 0, last = 0, self = this;
     var parts = slots.map(function (s, i) { return { s: s, a: -Math.PI / 2 + i * TAU / n, w: TAU / n, full: 0, pale: 0, out: 0, tf: 0, tp: 0, to: 0, st: "", say: s.say }; });
-    var turned = [0, 0, 0, 0], idle = 0, near = true, PACE = [-0.045, 0.095, -0.15, 0.22];                    // how far each ring has turned, and how fast, in radians a second
+    var turned = Rose.turned = Rose.turned || [0, 0, 0, 0], idle = 0, near = true, PACE = [-0.045, 0.095, -0.15, 0.22];                    // how far each ring has turned, and how fast, in radians a second
     function plate(draw, part) { var c = document.createElement("canvas"), k = c.getContext("2d"); c.width = c.height = part ? Math.ceil((R * part + 4 * d) * 2) : cv.width; k.translate(c.width / 2, c.height / 2); k.lineJoin = "round"; draw(k); return c; }
     function cutPlates() {
       var ink = inks(box), wide = Math.max(0.9 * d, R / 430), cuts = LATHE.map(function (s) { return curves(R, s); });
@@ -212,6 +212,7 @@
       if (!plates) cutPlates();
       g.clearRect(0, 0, cv.width, cv.height);
       parts.forEach(function (p) {
+        Rose.was[p.s.name] = [p.full, p.pale];
         var pull = p.out * R * 0.045;
         wedge(p, Math.max(p.full, p.pale), 1, plates.rings, pull); wedge(p, p.full, p.pale, plates.pale, pull); wedge(p, 0, p.full, plates.full, pull); rim(p, pull);
       });
@@ -251,7 +252,8 @@
     this.pull = function (name) { parts.forEach(function (p) { p.to = p.s.name === name ? 1 : 0; }); wake(); };
     this.again = function () { if (size()) { wake(true); } };
     this.alive = function () { return box.isConnected; };
-    if (size()) { this.at(null); if (!page.classList.contains("enter") || still()) wake(true); if (document.fonts && document.fonts.load) document.fonts.load("500 14px 'DM Mono'").then(function () { if (self.alive() && !raf) draw(); }); }
+    Rose.was = Rose.was || {};
+    if (size()) { var on = !page.classList.contains("enter"); if (on) parts.forEach(function (p) { var w = Rose.was[p.s.name]; if (w) { p.full = w[0]; p.pale = w[1]; } }); this.at(null); if (still()) wake(true); if (document.fonts && document.fonts.load) document.fonts.load("500 14px 'DM Mono'").then(function () { if (self.alive() && !raf) draw(); }); }
   }
   // the line of the day: a heartbeat that beats where a post went out. Pull its red point back and the day prints itself again
   function DayLine(host, rose) {

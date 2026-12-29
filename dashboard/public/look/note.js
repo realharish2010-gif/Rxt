@@ -98,7 +98,7 @@
       rings = []; for (i = 0; i < (few ? 2 : slots.length + 1); i++) { var c = make("canvas", "nt-ring"); c.style.transformOrigin = q.x + "px " + q.y + "px"; c.style.setProperty("--by", [3.4, -3.1, 2.8, -1.8][i % 4] + "deg"); c._sec = [4.6, 5.3, 6.1, 7.4][i % 4]; rings.push(c); }
       wave.style.cssText = "width:" + q.r * 2.3 + "px;height:" + q.r * 2.3 + "px;left:" + (q.x - q.r * 1.15) + "px;top:" + (q.y - q.r * 1.15) + "px";
       glow = make("canvas", "nt-glow");
-      var ms = fresh && posts && !still() ? (box.closest(".first") ? 1500 : 800) : 0, top = rings[rings.length - 1];
+      var ms = fresh && posts && !still() ? (visit && !visit.first ? 900 : 1600) : 0, top = rings[rings.length - 1];
       face = new Printer(top, q, posts || [], slots, { inner: 0.34, words: !!(posts && posts.length), ms: ms, from: nt, top: few ? 2.4 : 0, sheets: rings, sheetOf: function (p) { return p.ring < 0 ? rings.length - 1 : p.ring % rings.length; } });
       var gd = Math.min(2, face.d); glow.width = Math.round(q.w * gd); glow.height = Math.round(q.h * gd); g = glow.getContext("2d");
       kept = { key: key, base: base, rings: rings, wave: wave, glow: glow, print: face, size: size }; hot = null;
@@ -244,22 +244,32 @@
   // ================================================================ 7 panels settle as you reach them; the charts and numbers in them print then
   // The panels only move into place on the first visit. The bars, the prints of the 14 days and the numbers come in on every visit,
   // shorter after the first, and each one waits until it is really in front of you: on a phone that is long after its panel.
+  // The page is often drawn a second time a moment after it opens, when newer answers arrive. What you have not reached by then still waits for you.
+  var visit = null, watch = null;
   function settle(day) {
-    if (still() || !page.classList.contains("enter") || day._settling || !("IntersectionObserver" in window)) return; day._settling = true;
-    var first = day.classList.contains("first"), parts = first ? all(":scope > :not(.td-lead)", day) : [], bits = all(":scope > :not(.td-lead) .eng[data-ink], .fn-grid", day);
-    var seen = function (l, io) { l.forEach(function (e) { if (!e.isIntersecting) return; io.unobserve(e.target); e.target.classList.remove("wait", "hold"); if (e.target.matches(".eng")) roll(e.target, !first); else if (e.target.matches(".fn-grid")) setTimeout(function () { e.target.classList.add("done"); }, 1300); }); };
-    var a = new IntersectionObserver(seen, { rootMargin: "0px 0px -7% 0px" }), b = day._bits = new IntersectionObserver(seen, { rootMargin: "0px 0px -17% 0px" });
-    parts.forEach(function (p) { p.classList.add("wait"); a.observe(p); }); bits.forEach(function (p) { if (!p.matches(".eng")) p.classList.add("hold"); b.observe(p); });
+    if (page.classList.contains("enter") && (!visit || visit.day !== day)) { visit = { first: day.classList.contains("first"), day: day, seen: {} }; }
+    if (still() || !visit || !("IntersectionObserver" in window)) return;
+    var again = visit.day !== day; if (!day._watch) {
+      var seen = function (l, io) { l.forEach(function (e) {
+        var t = e.target; if (!e.isIntersecting) return; io.unobserve(t); visit.seen[t._bit] = true; if (!t.matches(".wait, .hold, .eng")) return; t.classList.remove("wait", "hold");
+        if (t.matches(".eng")) roll(t, !visit.first); else if (t.matches(".fn-grid")) setTimeout(function () { t.classList.add("done"); }, 1300);
+      }); };
+      if (watch) watch.forEach(function (w) { w.disconnect(); });
+      watch = day._watch = [new IntersectionObserver(seen, { rootMargin: "0px 0px -7% 0px" }), new IntersectionObserver(seen, { rootMargin: "0px 0px -17% 0px" })]; day.classList.toggle("later", again);
+    }
+    var hold = function (list, cls, io) { list.forEach(function (p, i) { if (p._bit) return; p._bit = cls + (p.id || p.className.split(" ")[0]) + i; if (visit.seen[p._bit]) { if (cls === "hold") p.classList.add("done"); return; } if (!p.matches(".eng")) p.classList.add(cls); io.observe(p); }); };
+    if (visit.first) hold(all(":scope > :not(.td-lead)", day), "wait", day._watch[0]);
+    hold(all(":scope > :not(.td-lead) .eng[data-ink]", day), "num", day._watch[1]); hold(all(".fn-grid", day), "hold", day._watch[1]); hold(all(".rc", day), "hold", day._watch[1]);
   }
-  // the bars arrive a moment after the page, with the posts
-  function bars(day) { var rc = $(".rc", day); if (!rc || rc._seen || !day._bits) return; rc._seen = true; rc.classList.add("hold"); day._bits.observe(rc); }
 
   // ================================================================ the Overview has been drawn, or drawn again
+  var opening = null, inked = false;
   window.rxtDay = function () {
     var day = $(".today", page), note = day && $("#note", day); if (!note) return;
     if (!crop || crop.box !== note) { crop = new Crop(note); var h = $(".td-h1 .eng", day); if (h && page.classList.contains("enter")) roll(h, day.classList.contains("again")); }
-    var got = !!note._posts, fresh = page.classList.contains("enter") && got && !note._inked; if (got) note._inked = true;
-    crop.draw(fresh); wentOut(day); goldSeal(day); switches(day); settle(day); bars(day);
+    if (page.classList.contains("enter") && opening !== day) { opening = day; inked = false; }      // a new visit: the posts are printed once, whenever they arrive
+    var got = !!note._posts, fresh = got && !inked; if (got) inked = true;
+    settle(day); crop.draw(fresh); wentOut(day); goldSeal(day); switches(day);
   };
   window.rxtDay();
 })();
