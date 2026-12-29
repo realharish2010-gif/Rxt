@@ -60,7 +60,7 @@
   function Printer(cv, box, posts, slots, o) {
     var me = this, g = cv.getContext("2d"), d = Math.min(3, window.devicePixelRatio || 1), W = box.w, H = box.h; if (W * H * d * d > 6e6) d = Math.sqrt(6e6 / (W * H));
     if (o.top) d = Math.min(d, o.top); cv.width = Math.round(W * d); cv.height = Math.round(H * d);
-    var pens = o.sheets && o.sheets.map(function (c) { if (c === cv) return g; c.width = cv.width; c.height = cv.height; return c.getContext("2d"); }), R = box.r * d, cx = box.x * d, cy = box.y * d, L = layout(posts, slots, o.inner), ink = inks(cv.parentElement), seen = L.petals.filter(function (q) { var x = cx + R * q.mid * Math.cos(q.a), y = cy + R * q.mid * Math.sin(q.a), m = R * (q.amp + q.half); return x > -m && x < cv.width + m && y > -m && y < cv.height + m; }), at = 0, raf = 0, t0 = 0, cuts = {};
+    var pens = o.sheets && o.sheets.map(function (c) { if (c === cv) return g; c.width = cv.width; c.height = cv.height; return c.getContext("2d"); }), R = box.r * d, cx = box.x * d, cy = box.y * d, L = layout(posts, slots, o.inner), ink = inks(o.from || cv.parentElement), seen = L.petals.filter(function (q) { var x = cx + R * q.mid * Math.cos(q.a), y = cy + R * q.mid * Math.sin(q.a), m = R * (q.amp + q.half); return x > -m && x < cv.width + m && y > -m && y < cv.height + m; }), at = 0, raf = 0, t0 = 0, cuts = {};
     this.d = d; this.R = R; this.cx = cx; this.cy = cy; this.seen = seen; this.petals = L.petals; this.ink = ink; this.done = false;
     this.path = function (q) { return cuts[q.i] || (cuts[q.i] = petal(q, R)); };
     (pens || [g]).forEach(function (k) { k.setTransform(1, 0, 0, 1, cx, cy); k.lineJoin = "round"; k.globalAlpha = 0.94; }); frame(g, L, R, d, ink, o.words ? microprint(posts) : "");
@@ -99,7 +99,7 @@
       wave.style.cssText = "width:" + q.r * 2.3 + "px;height:" + q.r * 2.3 + "px;left:" + (q.x - q.r * 1.15) + "px;top:" + (q.y - q.r * 1.15) + "px";
       glow = make("canvas", "nt-glow");
       var ms = fresh && posts && !still() ? (box.closest(".first") ? 1500 : 800) : 0, top = rings[rings.length - 1];
-      face = new Printer(top, q, posts || [], slots, { inner: 0.34, words: !!(posts && posts.length), ms: ms, top: few ? 2.4 : 0, sheets: rings, sheetOf: function (p) { return p.ring < 0 ? rings.length - 1 : p.ring % rings.length; } });
+      face = new Printer(top, q, posts || [], slots, { inner: 0.34, words: !!(posts && posts.length), ms: ms, from: nt, top: few ? 2.4 : 0, sheets: rings, sheetOf: function (p) { return p.ring < 0 ? rings.length - 1 : p.ring % rings.length; } });
       var gd = Math.min(2, face.d); glow.width = Math.round(q.w * gd); glow.height = Math.round(q.h * gd); g = glow.getContext("2d");
       kept = { key: key, base: base, rings: rings, wave: wave, glow: glow, print: face, size: size }; hot = null;
       nt.textContent = ""; lay();
