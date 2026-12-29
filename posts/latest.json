@@ -1,14 +1,14 @@
 {
   "day": "2026-12-29",
   "folder": "2026-12-29_114004",
-  "topic": "Two debts, the same ₹10,000 a month: clearing the small phone loan first against clearing the costly card bill first",
+  "topic": "Two debts, the same \u20b910,000 a month: clearing the small phone loan first against clearing the costly card bill first",
   "template": "reel",
   "content_type": "worked example with numbers",
   "hook_style": null,
   "topic_area": null,
   "angle": "educational",
   "format": "reel",
-  "hook": "Same ₹1,40,000 debt",
+  "hook": "Same \u20b91,40,000 debt",
   "local_day": "2026-12-29",
   "reel_genre": "who-wins",
   "series": {
@@ -40,10 +40,10 @@
     "promo_angle": "testing (least tried)",
     "template": "testing (rotation)",
     "format": "the day's plan gives the evening slot a Reel",
-    "style": "Retro 90s TV · Realistic (shuffled from this genre's 2 styles)",
-    "idea": "Claude invents a new Reel in the genre 'Yaaru jeyippa? (Who wins?)' (follow-up 1 of a hit (1556 views): Same ₹30,000 salary; episode 3 of the series)"
+    "style": "Retro 90s TV \u00b7 Realistic (shuffled from this genre's 2 styles)",
+    "idea": "Claude invents a new Reel in the genre 'Yaaru jeyippa? (Who wins?)' (follow-up 1 of a hit (1556 views): Same \u20b930,000 salary; episode 3 of the series)"
   },
-  "caption": "Team Kaasu or Team Velli? 🪙\nSame ₹40,000 phone loan + ₹1,00,000 card bill, ₹10,000 a month on both. Kaasu cleared the phone first: ₹39,087 interest. Velli cleared the card first: ₹33,026, so ₹6,061 less.\nExample rates (phone 15%, card 36% a year), card minimum due taken as 5%, phone EMI ₹2,000, no new card spends; fees, tax and rate changes left out.\nFollow RXT for episode 4: no-cost EMI or pay full?\n#RXT #YaaruJeyippa #DebtFree #CreditCard #MoneyTips\n\nEducational content only. This is not personalised financial advice.",
+  "caption": "Team Kaasu or Team Velli? \ud83e\ude99\nSame \u20b940,000 phone loan + \u20b91,00,000 card bill, \u20b910,000 a month on both. Kaasu cleared the phone first: \u20b939,087 interest. Velli cleared the card first: \u20b933,026, so \u20b96,061 less.\nExample rates (phone 15%, card 36% a year), card minimum due taken as 5%, phone EMI \u20b92,000, no new card spends; fees, tax and rate changes left out.\nFollow RXT for episode 4: no-cost EMI or pay full?\n#RXT #YaaruJeyippa #DebtFree #CreditCard #MoneyTips\n\nEducational content only. This is not personalised financial advice.",
   "cover_ms": 1400,
   "render": {
     "duration": 19.0,
@@ -62,5 +62,5 @@
     "model": "sonnet"
   },
   "run_id": "52512372445",
-  "posted": false
+  "posted": true
 }

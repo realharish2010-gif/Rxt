@@ -644,5 +644,42 @@
         "id": "1205547828983893"
       }
     }
+  },
+  {
+    "day": "2026-12-29",
+    "folder": "2026-12-29_114004",
+    "topic": "Two debts, the same \u20b910,000 a month: clearing the small phone loan first against clearing the costly card bill first",
+    "template": "reel",
+    "hook": "Same \u20b91,40,000 debt",
+    "content_type": "worked example with numbers",
+    "angle": "educational",
+    "slot": "evening",
+    "post_time": "20:00",
+    "local_day": "2026-12-29",
+    "format": "reel",
+    "follow_up_of": "18117185186281353",
+    "series": {
+      "episode": 3,
+      "winner": "velli",
+      "score": {
+        "kaasu": 2,
+        "velli": 1
+      },
+      "next": "no-cost EMI or pay full?"
+    },
+    "reel_length": "own",
+    "patterns": [
+      "open-with-a-bold-claim"
+    ],
+    "reel_genre": "who-wins",
+    "reel_visual_style": "retro-tv",
+    "reel_style_by": "genre",
+    "reel_engine": "blender",
+    "reel_director": "claude",
+    "reel_format": "Yaaru jeyippa? (Who wins?): a debt race on a 90s TV game show, Episode 3",
+    "media_id": "17992462466887886",
+    "forced": false,
+    "run_id": "52512372445",
+    "at": "2026-12-29T14:30:49+00:00"
   }
 ]
