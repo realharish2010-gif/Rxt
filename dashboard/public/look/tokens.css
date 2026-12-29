@@ -1,0 +1,38 @@
+/* Crumpled to crisp: the shared tokens of this look. Colours, lettering, spacing, shadow and motion live here
+   and nowhere else; opening.css (and later every other section) only reads them. */
+@font-face { font-family: "Rozha One"; font-weight: 400; font-display: swap; src: url("/look/rozha.woff2") format("woff2"); }
+@font-face { font-family: "Familjen Grotesk"; font-weight: 400 700; font-display: swap; src: url("/look/familjen.woff2") format("woff2"); }
+@font-face { font-family: "Spline Sans Mono"; font-weight: 300 700; font-display: swap; src: url("/look/spline.woff2") format("woff2"); }
+@property --fold { syntax: "<length>"; inherits: false; initial-value: 16px; }
+
+:root {
+  /* the desk and the paper on it */
+  --desk: #0b5a40;
+  --desk-sun: #12714f;          /* where the afternoon sun falls */
+  --desk-shade: #073a29;        /* the far corner */
+  --desk-deep: #062e21;         /* menus, strips, the evening */
+  --note: #efe4cb;              /* banknote paper: lettering on the desk, slips, paper chapters */
+  --note-back: #cdbe9b;         /* the back of a turned corner */
+  --print: #0e2219;             /* ink on paper, 13.2 to 1 */
+  --mint: #b5e3cb;              /* small print on the desk, 5.8 to 1 */
+  --mint-2: #e6f1e5;            /* reading text on the desk */
+  --sun: #f5c080;               /* the one highlight */
+  --copper: #c9713a;            /* security foil only, never text */
+  --rust: #7a3f1c;              /* small print on paper */
+  /* lettering */
+  --face-display: "Rozha One", "Times New Roman", serif;
+  --face-text: "Familjen Grotesk", system-ui, sans-serif;
+  --face-data: "Spline Sans Mono", ui-monospace, monospace;
+  --size-word: min(22.5vw, 54svh);
+  --size-title: clamp(36px, 3.82vw, 76px);
+  --size-text: clamp(16px, 1.215vw, 21px);
+  --size-data: clamp(12.5px, 0.9vw, 16px);
+  /* space */
+  --edge: clamp(20px, 3.05vw, 72px);
+  --strip: 54px;
+  /* paper has weight: one easing, two lengths */
+  --settle: cubic-bezier(0.22, 0.8, 0.2, 1);
+  --quick: 0.18s;
+  --slow: 0.42s;
+  --cast: 0 7px 7px rgba(2, 23, 15, 0.5);     /* the shadow a slip of paper throws */
+}
