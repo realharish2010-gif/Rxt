@@ -17,6 +17,7 @@ asked at most for one look at the test shots of each photo.
 
   python photo_places.py night [photo ids]      what the workflow runs: tonight's place, unless it is there already (or certain ones: a,b,c)
   python photo_places.py need                   is there a place to make tonight?
+  python photo_places.py commit                 what the workflow runs next: puts what the run made onto the newest main
   python photo_places.py make <photo id>        makes and checks one place on this machine, publishes nothing
   python photo_places.py menu                   writes the list of places the Reel's director reads (places/MENU.md)
   python photo_places.py remove <place>         takes a place out of the list
@@ -115,6 +116,10 @@ def nights():
         return json.loads(NIGHTS.read_text())["photos"]
     except (OSError, ValueError, KeyError):
         return []
+
+
+def write_nights(log):
+    NIGHTS.write_text("{\"photos\": [\n" + ",\n".join(json.dumps(n, ensure_ascii=False) for n in log) + "\n]}\n")
 
 
 def made():
@@ -643,13 +648,49 @@ def night(photo=None, judge=ask):
                 entry["why"] = f"error: {type(e).__name__}: {e}"[:200]
                 print(f"::warning::{this}: {entry['why']}", flush=True)
         log = [n for n in log if n["photo"] != this] + [entry]
-        NIGHTS.write_text("{\"photos\": [\n" + ",\n".join(json.dumps(n, ensure_ascii=False) for n in log) + "\n]}\n")
+        write_nights(log)
         if not asked and needed(photos) or time.time() - t > LONGEST:
             break
     menu()
     if broke and not done:
         raise broke[-1]
     return done
+
+
+def commit():
+    """Puts what this run made onto the newest main: the places, the photos it tried and what Claude used. A run takes an hour and other
+    runs commit meanwhile, so this starts from their state instead of merging: on 2026-12-29 main had got a file that the run had written
+    too, git refused to go on and three finished places were lost."""
+    import reserve
+    git = lambda *a, **kw: subprocess.run(["git", *a], cwd=ROOT, **kw)
+    branch = os.environ.get("GITHUB_REF_NAME") or "main"
+    start = git("show", f"HEAD:{NIGHTS.relative_to(ROOT).as_posix()}", capture_output=True, text=True).stdout
+    before = json.loads(start)["photos"] if start else []
+    ours, used = [n for n in nights() if n not in before], reserve.used()
+    with tempfile.TemporaryDirectory(prefix="places-") as t:
+        for n in ours:
+            if n.get("place"):
+                shutil.move(PLACES / n["place"], pathlib.Path(t) / n["place"])
+        for wait in (5, 15, 30, 60, 0):
+            if git("fetch", "-q", "origin", branch).returncode == 0:
+                git("reset", "-q", "--hard", "FETCH_HEAD", check=True)
+                there = made()                                            # made by hand in the meantime: that one stays
+                new = [n for n in ours if n.get("place") not in there]
+                for n in new:
+                    if n.get("place"):
+                        shutil.copytree(pathlib.Path(t) / n["place"], PLACES / n["place"], dirs_exist_ok=True)
+                write_nights([n for n in nights() if n["photo"] not in {m["photo"] for m in new}] + new)
+                menu()
+                git("add", PLACES.relative_to(ROOT).as_posix(), *reserve.add_used(used), check=True)
+                if git("diff", "--cached", "--quiet").returncode == 0:
+                    print("Nothing to save")
+                    return
+                git("commit", "-q", "-m", f"New place for Photorealism {tonight()}" if any(n.get("place") for n in new) else "New place: what was tried", check=True)
+                if git("push", "-q", "origin", f"HEAD:{branch}").returncode == 0:
+                    return
+            print("Could not push (main moved on?), trying again on the newest main", flush=True)
+            time.sleep(wait)
+    raise SystemExit("Could not save the new places")
 
 
 # ---------------------------------------------------------------- the list for the director
@@ -685,6 +726,8 @@ def main(argv):
         why = needed()
         print("need=" + ("false" if why else "true"))
         print(why or "a place is to be made tonight", file=sys.stderr)
+    elif argv == ["commit"]:
+        commit()
     elif argv == ["menu"]:
         print(menu(), "places")
     elif len(argv) == 2 and argv[0] == "remove":

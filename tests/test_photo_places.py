@@ -1,7 +1,9 @@
 """The nightly places made from photos (photo_places.py, photo_measure.py; Harish, 2026-12-25). No network, no Blender."""
 import json
+import os
 import pathlib
 import random
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -11,6 +13,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 import photo_places as pp
 import ready_places
+import reserve
 
 try:
     import cv2
@@ -439,6 +442,98 @@ class Measuring(unittest.TestCase):
         self.assertLess(float(np.abs(seen - want).mean()), .01)
 
 
+class Saving(unittest.TestCase):
+    """commit() with real git and a main that moved on during the run."""
+    USED = "analytics/intel/claude_usage.json"
+    LIMIT = "analytics/intel/claude_limit.json"
+
+    def setUp(self):
+        self.dir = tempfile.TemporaryDirectory()
+        self.addCleanup(self.dir.cleanup)
+        d = pathlib.Path(self.dir.name)
+        self.bot, self.other = d / "bot", d / "other"
+        self.git(d, "init", "-q", "--bare", "-b", "main", "up.git")
+        self.git(d, "clone", "-q", "up.git", "other")
+        self.at(self.other)
+        self.place("old_mill")
+        pp.write_nights([{"night": "2026-12-28", "photo": "old_mill", "type": "ruin", "place": "old_mill"}])
+        pp.menu()
+        self.write(self.other / self.USED, {"runs": [{"at": "1"}]})
+        self.push()
+        self.git(d, "clone", "-q", "up.git", "bot")
+
+    def git(self, folder, *args):
+        return subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@t", *args], cwd=folder, check=True, capture_output=True, text=True).stdout
+
+    def at(self, folder):
+        """The bot's code works in this clone from now on."""
+        mock.patch.stopall()
+        places = folder / "reel_styles" / "photorealism" / "places"
+        for target, name, value in ((pp, "ROOT", folder), (pp, "PLACES", places), (pp, "NIGHTS", places / "nights.json"), (ready_places, "STYLES", folder / "reel_styles"),
+                                    (reserve, "ROOT", folder), (pp.time, "sleep", lambda s: None)):
+            mock.patch.object(target, name, value).start()
+        mock.patch.dict(os.environ, {"GITHUB_REF_NAME": "main", **{f"GIT_{w}_{k}": "t" for w in ("AUTHOR", "COMMITTER") for k in ("NAME", "EMAIL")}}).start()
+        self.addCleanup(mock.patch.stopall)
+
+    def write(self, path, data):
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(data, indent=1, ensure_ascii=False))
+
+    def place(self, pid, title="A place"):
+        pp.PLACES.mkdir(parents=True, exist_ok=True)
+        pp.save(pid, {"title": title, "about": "soft light", "type": "ruin", "made": "2026-12-29", "source": {"photo": pid}, "photo": {"eye": 1.5}, "data": {},
+                      "spots": {"wall": {"about": "old wall", "mark": [0, 2], "az": 0, "room": 1.3}}})
+
+    def push(self):
+        self.git(self.other, "add", "-A")
+        self.git(self.other, "commit", "-qm", "something else")
+        self.git(self.other, "push", "-q", "origin", "HEAD:main")
+
+    def run_of(self, *photos):
+        """What a night's run leaves in the bot's clone: the last photo makes no place."""
+        self.at(self.bot)
+        log = pp.nights()
+        for p in photos[:-1]:
+            self.place(p)
+            log.append({"night": "2026-12-29", "photo": p, "type": "ruin", "place": p})
+        pp.write_nights(log + [{"night": "2026-12-29", "photo": photos[-1], "type": "ruin", "why": "torn"}])
+        self.write(self.bot / self.USED, {"runs": [{"at": "1"}, {"at": "3", "for": "a new place"}]})
+        self.write(self.bot / self.LIMIT, {"until": "18:20", "noted_at": "3"})
+
+    def test_nothing_is_lost_when_main_got_the_same_new_file(self):
+        self.write(self.other / self.LIMIT, {"until": "18:20", "noted_at": "2"})                     # as on 2026-12-29, when git refused to merge
+        self.write(self.other / self.USED, {"runs": [{"at": "1"}, {"at": "2", "for": "a spare Reel"}]})
+        self.push()
+        self.run_of("bus_depot", "rooftop", "dark_wood")
+        pp.commit()
+        self.git(self.other, "pull", "-q", "origin", "main")
+        self.at(self.other)
+        self.assertEqual(set(pp.made()), {"old_mill", "bus_depot", "rooftop"})
+        self.assertEqual([n["photo"] for n in pp.nights()], ["old_mill", "bus_depot", "rooftop", "dark_wood"])
+        self.assertIn("`rooftop/wall`", (pp.PLACES / "MENU.md").read_text())
+        self.assertEqual([r["at"] for r in json.loads((self.other / self.USED).read_text())["runs"]], ["1", "2", "3"])
+        self.assertEqual(json.loads((self.other / self.LIMIT).read_text())["noted_at"], "3")
+        self.assertEqual(self.git(self.bot, "status", "--short"), "")
+
+    def test_a_place_that_was_made_by_hand_meanwhile_stays(self):
+        self.run_of("bus_depot", "rooftop", "dark_wood")
+        self.at(self.other)
+        self.place("rooftop", "Made by hand")
+        pp.write_nights(pp.nights() + [{"night": "2026-12-29", "photo": "rooftop", "type": "rooftop", "place": "rooftop"}])
+        pp.menu()
+        self.push()
+        self.at(self.bot)
+        pp.commit()
+        self.assertEqual({k: v["title"] for k, v in pp.made().items()}, {"old_mill": "A place", "bus_depot": "A place", "rooftop": "Made by hand"})
+        self.assertEqual([(n["photo"], n["type"]) for n in pp.nights()], [("old_mill", "ruin"), ("rooftop", "rooftop"), ("bus_depot", "ruin"), ("dark_wood", "ruin")])
+        self.assertEqual(self.git(self.bot, "rev-parse", "HEAD"), self.git(self.bot, "ls-remote", "origin", "main").split()[0] + "\n")
+
+    def test_a_run_that_made_nothing_saves_nothing(self):
+        self.at(self.bot)
+        pp.commit()
+        self.assertEqual(self.git(self.bot, "rev-list", "--count", "HEAD").strip(), "1")
+
+
 @unittest.skipUnless(cv2, "needs opencv")
 class Light(unittest.TestCase):
     def shot(self, coin, around=90):
@@ -460,7 +555,7 @@ class Light(unittest.TestCase):
 class TheWorkflow(unittest.TestCase):
     def test_it_follows_the_health_check_and_saves_after_a_failure(self):
         text = (ROOT / ".github" / "workflows" / "places.yml").read_text()
-        for part in ('workflows: ["Daily health check"]', "photo_places.py need", 'photo_places.py night "$PHOTO"', "!cancelled()", "alerts.py failed", "MUSIC_KEY"):
+        for part in ('workflows: ["Daily health check"]', "photo_places.py need", 'photo_places.py night "$PHOTO"', "!cancelled()", "photo_places.py commit", "alerts.py failed", "MUSIC_KEY"):
             self.assertIn(part, text)
         self.assertNotIn("${{ inputs.photo }}\"", text)                  # only ever handed over as a variable, never pasted into a command
 
