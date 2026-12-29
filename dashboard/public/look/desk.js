@@ -502,7 +502,7 @@
       var d = fit(cv, w, h), g = cv.getContext("2d");
       if (cv._key !== key) { cv._key = key; cv._pale = strip(false); cv._full = strip(true); }
       function strip(full) {
-        var c = document.createElement("canvas"), k = c.getContext("2d"), ink = inks(cv), W = c.width = cv.width, H = c.height = cv.height, m = H / 2, i, x, lines = !bars ? 5 : h > 130 ? 15 : 9, wide = h > 130; k.lineWidth = Math.max(0.9, (wide ? 1.15 : 0.8) * d);
+        var c = document.createElement("canvas"), k = c.getContext("2d"), ink = inks(cv), W = c.width = cv.width, H = c.height = cv.height, m = H / 2, i, x, lines = !bars ? 5 : h > 130 ? 15 : 9, wide = h > 130; if (wide) bars = Math.min(bars, Math.round(w / 24)); k.lineWidth = Math.max(0.9, (wide ? 1.15 : 0.8) * d);
         for (i = 0; i < lines; i++) {
           var u = lines > 1 ? i / (lines - 1) * 2 - 1 : 0; k.beginPath();
           for (x = 0; x <= W; x += 1.5) { var t = x / W, y = m + (bars ? Math.sin(t * bars * Math.PI) * u * m * (wide ? 0.94 * (0.62 + 0.24 * Math.sin(t * 7.3 + 1) + 0.14 * Math.sin(t * 23 + bars)) : 0.86 * (0.72 + 0.28 * Math.sin(t * 9 + 1))) : u * m * 0.5); if (x) k.lineTo(x, y); else k.moveTo(x, y); }
