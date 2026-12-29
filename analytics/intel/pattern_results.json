@@ -1,21 +1,51 @@
 {
  "schema": 1,
- "two-ways-of-living-side-by-side": {
-  "reels": 1,
-  "estimate": 1.09,
-  "range80": [
-   0.65,
-   1.83
-  ],
-  "confidence": "low",
-  "verdict": "still testing"
- },
  "uncannily-specific-moment-viewers-recognise": {
   "reels": 2,
   "estimate": 0.98,
   "range80": [
    0.62,
    1.56
+  ],
+  "confidence": "low",
+  "verdict": "still testing"
+ },
+ "sudden-mishap-just-as-things-settle": {
+  "reels": 1,
+  "estimate": 0.99,
+  "range80": [
+   0.59,
+   1.67
+  ],
+  "confidence": "low",
+  "verdict": "still testing"
+ },
+ "secret-work-intercut-with-unaware-subject": {
+  "reels": 1,
+  "estimate": 1.28,
+  "range80": [
+   0.76,
+   2.15
+  ],
+  "confidence": "low",
+  "verdict": "still testing"
+ },
+ "show-the-stages-from-raw-to-finished": {
+  "reels": 2,
+  "estimate": 1.26,
+  "range80": [
+   0.79,
+   2.01
+  ],
+  "confidence": "low",
+  "verdict": "still testing"
+ },
+ "two-ways-of-living-side-by-side": {
+  "reels": 1,
+  "estimate": 1.09,
+  "range80": [
+   0.65,
+   1.83
   ],
   "confidence": "low",
   "verdict": "still testing"
@@ -40,22 +70,12 @@
   "confidence": "low",
   "verdict": "still testing"
  },
- "show-the-stages-from-raw-to-finished": {
+ "open-on-an-unexplained-or-hidden-thing": {
   "reels": 2,
-  "estimate": 1.26,
+  "estimate": 1.22,
   "range80": [
-   0.79,
-   2.01
-  ],
-  "confidence": "low",
-  "verdict": "still testing"
- },
- "sudden-mishap-just-as-things-settle": {
-  "reels": 1,
-  "estimate": 0.99,
-  "range80": [
-   0.59,
-   1.67
+   0.77,
+   1.94
   ],
   "confidence": "low",
   "verdict": "still testing"
@@ -70,26 +90,6 @@
   "confidence": "low",
   "verdict": "still testing"
  },
- "secret-work-intercut-with-unaware-subject": {
-  "reels": 1,
-  "estimate": 1.28,
-  "range80": [
-   0.76,
-   2.15
-  ],
-  "confidence": "low",
-  "verdict": "still testing"
- },
- "open-on-an-unexplained-or-hidden-thing": {
-  "reels": 2,
-  "estimate": 1.22,
-  "range80": [
-   0.77,
-   1.94
-  ],
-  "confidence": "low",
-  "verdict": "still testing"
- },
  "open-with-a-bold-claim": {
   "reels": 2,
   "estimate": 0.98,
@@ -100,5 +100,5 @@
   "confidence": "low",
   "verdict": "still testing"
  },
- "updated": "2026-12-29T01:10:09+00:00"
+ "updated": "2026-12-29T02:09:12+00:00"
 }
