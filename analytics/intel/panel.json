@@ -5,11 +5,11 @@
    "niche": "comedy",
    "by": "start",
    "added": "2026-12-23T12:39:56+00:00",
-   "last_read": "2026-12-26T11:12:45+00:00",
-   "reads": 4,
+   "last_read": "2026-12-29T07:42:52+00:00",
+   "reads": 5,
    "files": 25,
    "videos": 25,
-   "followers": 77312628,
+   "followers": 77291413,
    "firsts": 0,
    "hits": 1
   },
@@ -17,12 +17,12 @@
    "niche": "comedy",
    "by": "start",
    "added": "2026-12-23T12:39:56+00:00",
-   "last_read": "2026-12-26T11:12:46+00:00",
-   "reads": 4,
+   "last_read": "2026-12-29T07:42:55+00:00",
+   "reads": 5,
    "files": 22,
    "videos": 25,
-   "followers": 12204247,
-   "hits": 2,
+   "followers": 12214116,
+   "hits": 3,
    "firsts": 0
   },
   "celestebarber": {
@@ -40,11 +40,11 @@
    "niche": "comedy",
    "by": "start",
    "added": "2026-12-23T12:39:56+00:00",
-   "last_read": "2026-12-26T11:12:47+00:00",
-   "reads": 4,
+   "last_read": "2026-12-29T07:42:56+00:00",
+   "reads": 5,
    "files": 23,
    "videos": 25,
-   "followers": 13509072,
+   "followers": 13508284,
    "firsts": 0
   },
   "filtercopy": {
@@ -142,7 +142,12 @@
    "niche": "comedy",
    "by": "start",
    "added": "2026-12-23T12:39:56+00:00",
-   "firsts": 0
+   "firsts": 0,
+   "last_read": "2026-12-29T07:42:58+00:00",
+   "reads": 1,
+   "files": 22,
+   "videos": 24,
+   "followers": 5064624
   },
   "niharika_nm": {
    "niche": "comedy",
@@ -167,11 +172,13 @@
    "by": "start",
    "added": "2026-12-23T12:39:56+00:00",
    "firsts": 0,
-   "last_read": "2026-12-25T12:08:30+00:00",
-   "reads": 2,
-   "files": 1,
-   "videos": 10,
-   "followers": 16466812
+   "last_read": "2026-12-29T07:43:05+00:00",
+   "reads": 3,
+   "files": 0,
+   "videos": 12,
+   "followers": 16467424,
+   "rest_until": "2027-01-08T07:43:05+00:00",
+   "hits": 1
   },
   "unilad": {
    "niche": "memes and viral clips",
@@ -212,12 +219,12 @@
    "niche": "magic and tricks",
    "by": "start",
    "added": "2026-12-23T12:39:56+00:00",
-   "last_read": "2026-12-26T11:12:48+00:00",
-   "reads": 4,
+   "last_read": "2026-12-29T07:42:57+00:00",
+   "reads": 5,
    "files": 25,
    "videos": 25,
-   "followers": 31968405,
-   "hits": 4,
+   "followers": 31959846,
+   "hits": 5,
    "firsts": 0
   },
   "youneszarou": {
@@ -298,12 +305,12 @@
    "by": "start",
    "added": "2026-12-23T12:39:56+00:00",
    "firsts": 0,
-   "last_read": "2026-12-24T13:38:57+00:00",
-   "reads": 1,
+   "last_read": "2026-12-29T07:42:59+00:00",
+   "reads": 2,
    "files": 15,
    "videos": 25,
-   "followers": 50717096,
-   "hits": 1
+   "followers": 50695073,
+   "hits": 2
   },
   "amauryguichon": {
    "niche": "food",
@@ -385,11 +392,11 @@
    "by": "start",
    "added": "2026-12-23T12:39:56+00:00",
    "firsts": 0,
-   "last_read": "2026-12-25T12:08:37+00:00",
-   "reads": 2,
+   "last_read": "2026-12-29T07:43:10+00:00",
+   "reads": 3,
    "files": 18,
    "videos": 23,
-   "followers": 927642,
+   "followers": 926916,
    "hits": 1
   },
   "a24": {
@@ -505,12 +512,12 @@
    "by": "start",
    "added": "2026-12-23T12:39:56+00:00",
    "firsts": 0,
-   "last_read": "2026-12-25T12:08:34+00:00",
-   "reads": 2,
+   "last_read": "2026-12-29T07:43:07+00:00",
+   "reads": 3,
    "files": 24,
    "videos": 25,
-   "followers": 2794316,
-   "hits": 2
+   "followers": 2793003,
+   "hits": 3
   },
   "redbull": {
    "niche": "sport and adventure",
@@ -565,12 +572,12 @@
    "by": "start",
    "added": "2026-12-23T12:39:56+00:00",
    "firsts": 0,
-   "last_read": "2026-12-24T13:39:00+00:00",
-   "reads": 1,
+   "last_read": "2026-12-29T07:43:00+00:00",
+   "reads": 2,
    "files": 12,
    "videos": 25,
-   "followers": 2710233,
-   "hits": 1
+   "followers": 2701828,
+   "hits": 2
   },
   "f1": {
    "niche": "sport and adventure",
@@ -613,12 +620,12 @@
    "by": "start",
    "added": "2026-12-23T12:39:56+00:00",
    "firsts": 0,
-   "last_read": "2026-12-25T12:08:35+00:00",
-   "reads": 2,
+   "last_read": "2026-12-29T07:43:08+00:00",
+   "reads": 3,
    "files": 22,
    "videos": 22,
-   "followers": 8877774,
-   "hits": 2
+   "followers": 8888301,
+   "hits": 3
   },
   "hudabeauty": {
    "niche": "beauty and fashion",
@@ -683,11 +690,11 @@
    "by": "start",
    "added": "2026-12-23T12:39:56+00:00",
    "firsts": 0,
-   "last_read": "2026-12-26T11:12:54+00:00",
-   "reads": 2,
+   "last_read": "2026-12-29T07:43:11+00:00",
+   "reads": 3,
    "files": 25,
    "videos": 25,
-   "followers": 4767528
+   "followers": 4765768
   },
   "drewbinsky": {
    "niche": "travel",
@@ -739,11 +746,11 @@
    "niche": "real people and stories",
    "by": "start",
    "added": "2026-12-23T12:39:56+00:00",
-   "last_read": "2026-12-25T12:08:24+00:00",
-   "reads": 2,
+   "last_read": "2026-12-29T07:43:02+00:00",
+   "reads": 3,
    "files": 21,
    "videos": 21,
-   "followers": 12570626,
+   "followers": 12566548,
    "firsts": 0
   },
   "goodnews_movement": {
@@ -823,11 +830,11 @@
    "niche": "satisfying",
    "by": "start",
    "added": "2026-12-23T12:39:56+00:00",
-   "last_read": "2026-12-25T12:08:26+00:00",
-   "reads": 2,
+   "last_read": "2026-12-29T07:43:03+00:00",
+   "reads": 3,
    "files": 23,
    "videos": 25,
-   "followers": 2444168,
+   "followers": 2442450,
    "hits": 2,
    "firsts": 0
   },
@@ -921,12 +928,12 @@
    "niche": "money",
    "by": "start",
    "added": "2026-12-23T12:39:56+00:00",
-   "last_read": "2026-12-25T12:08:28+00:00",
-   "reads": 2,
+   "last_read": "2026-12-29T07:43:04+00:00",
+   "reads": 3,
    "files": 17,
    "videos": 17,
-   "followers": 4100784,
-   "hits": 2,
+   "followers": 4108072,
+   "hits": 3,
    "firsts": 0
   },
   "casarthakahuja": {
@@ -1051,7 +1058,11 @@
    "niche": "tamil nadu",
    "by": "start",
    "added": "2026-12-23T12:39:56+00:00",
-   "firsts": 0
+   "firsts": 0,
+   "error": "Invalid user id",
+   "refused": 1,
+   "last_read": "2026-12-29T07:42:58+00:00",
+   "rest_until": "2027-01-05T07:42:58+00:00"
   },
   "tamilmemes_3": {
    "niche": "tamil nadu",
@@ -1188,13 +1199,13 @@
    "rest_until": "2027-01-23T13:39:03+00:00"
   }
  },
- "tried_at": "2026-12-28T09:09:16+00:00",
+ "tried_at": "2026-12-29T07:42:50+00:00",
  "web_tried_at": "2026-12-23T12:45:12+00:00",
  "left": [],
  "swapped_at": "2026-12-23T12:47:53+00:00",
- "round_at": "2026-12-28T09:13:03+00:00",
- "updated": "2026-12-28T09:13:03+00:00",
+ "round_at": "2026-12-29T07:45:46+00:00",
+ "updated": "2026-12-29T07:45:46+00:00",
  "missed": {},
  "short": false,
- "tidied_at": "2026-12-23T15:13:20+00:00"
+ "tidied_at": "2026-12-29T07:45:06+00:00"
 }

@@ -3519,6 +3519,37 @@
       "reposts": "measured"
      },
      "status": "done"
+    },
+    "3d": {
+     "at": "2026-12-29T07:38:55+00:00",
+     "age_h": 72.1,
+     "metrics": {
+      "reach": 12,
+      "likes": 1,
+      "comments": 0,
+      "saved": 1,
+      "shares": 0,
+      "views": 32,
+      "total_interactions": 2,
+      "profile_visits": 0,
+      "profile_activity": 0,
+      "follows": 0,
+      "reposts": 0
+     },
+     "metric_status": {
+      "reach": "measured",
+      "likes": "measured",
+      "comments": "measured",
+      "saved": "measured",
+      "shares": "measured",
+      "views": "measured",
+      "total_interactions": "measured",
+      "profile_visits": "measured",
+      "profile_activity": "measured",
+      "follows": "measured",
+      "reposts": "measured"
+     },
+     "status": "done"
     }
    }
   },
@@ -4003,7 +4034,12 @@
      "status": "done"
     }
    }
+  },
+  "18120173417163827": {
+   "posted_at": "2026-12-29T07:37:57+00:00",
+   "kind": "reel",
+   "checkpoints": {}
   }
  },
- "updated": "2026-12-29T06:38:39+00:00"
+ "updated": "2026-12-29T07:38:55+00:00"
 }
