@@ -949,7 +949,7 @@
   const openSteps = new Set();   // runs whose steps are open, so a redraw keeps them open
   function runRow(r) {
     const l = runLabel(r);
-    return `<div class="run" data-run="${r.id}">
+    return `<div class="run" data-run="${r.id}" data-st="${r.status !== "completed" ? "now" : r.conclusion === "success" ? (r.workflow === "health" || r.workflow === "weekly" ? "check" : "good") : r.conclusion === "skipped" || r.conclusion === "cancelled" ? "off" : "bad"}">
       ${l.badge}
       <div><div class="title">${esc(l.wf)}${l.quick ? ' <span class="muted small">no post due</span>' : ""}</div>
       <div class="sub">${esc(fmtDate(r.created_at))} ${tzLabel()} · ${esc(l.how)}${r.status !== "completed" ? ` · ${spell((Date.now() - Date.parse(r.started_at || r.created_at)) / 60e3)}` : l.secs ? ` · ${Math.max(1, Math.round(l.secs / 60))} min` : ""}</div>
@@ -3605,7 +3605,7 @@
     v.show(`<div class="res runs-page">
       <section class="pl-head"><h1 id="run-head"><span>What the bot is doing</span></h1><div class="pl-more"><p>What the bot has been doing on GitHub Actions. Open a run to see its steps.</p></div></section>
       <div id="watch"></div>
-      <section class="press" aria-labelledby="press-h"><div class="sec-head"><h2 id="press-h">Time on the press</h2><p class="keys" aria-hidden="true"><i class="k-post"></i>Posts <i class="k-check"></i>Checks <i class="k-bad"></i>Failed</p></div><div id="press" class="press-plot"></div></section>
+      <section class="press" aria-labelledby="press-h"><div class="sec-head"><h2 id="press-h">Time on the press</h2><p class="keys" aria-hidden="true"><i class="k-post"></i>Posts <i class="k-check"></i>Checks <i class="k-bad"></i>Failed</p></div><div id="press" class="press-plot"></div><p class="rn-ticks" id="rn-ticks" aria-hidden="true"></p></section>
       <div class="filters po-find"><div class="tabs" id="run-kind" role="group" aria-label="Kind of run">${Object.entries(kinds).map(([k, l]) => `<button data-v="${k}" class="${ui.kind === k ? "on" : ""}" aria-pressed="${ui.kind === k}">${l}</button>`).join("")}</div>
         <label class="check small"><input type="checkbox" id="show-quick" ${ui.quick ? "checked" : ""}><span>Show quick checks with no post due</span></label></div>
       <section class="run-book" aria-label="Runs"><div id="run-list"></div></section></div>`);
@@ -3625,14 +3625,18 @@
       const end = Date.now(), start = Math.min(...runs.map(at)), wide = Math.max(36e5, end - start), top = Math.max(10, ...runs.map(minutes)), x = (t) => ((t - start) / wide * 100).toFixed(2), days = [];
       const step = wide < 36 * 36e5 ? 6 : 24;
       for (let t = Date.parse(localDay(start) + "T00:00:00Z") - offsetMin * 60e3; t < end; t += step * 36e5) if (t > start) days.push(t);
-      box.innerHTML = `<div class="press-in${days.length > 5 ? " many" : ""}">${days.map((t) => `<span class="press-day" style="left:${x(t)}%"><em>${esc(step === 24 ? dayLabel(localDay(t)) : localHM(t))}</em></span>`).join("")}
+      let labelled = -99;   // a bar says its minutes where there is room for them
+      const bars = runs.filter((r) => !runLabel(r).quick).sort((p, q) => at(p) - at(q)), told = new Set(bars.filter((r) => { const p = +x(at(r)); if (r.status !== "completed" || p - labelled >= 5.4) { labelled = p; return true; } return false; }).map((r) => r.id));
+      box.innerHTML = `<div class="rn-paper"><div class="press-in${days.length > 5 ? " many" : ""}" style="--bw:${Math.max(1, Math.min(4.4, 60 / Math.max(1, bars.length))).toFixed(2)}%">${days.map((t) => `<span class="press-day" style="left:${x(t)}%"><em>${esc(step === 24 ? dayLabel(localDay(t)) : localHM(t))}</em></span>`).join("")}
         <span class="press-top">${esc(spell(top))}</span>
         ${runs.map((r) => {
           const l = runLabel(r), bad = r.status === "completed" && !["success", "skipped", "cancelled"].includes(r.conclusion), m = minutes(r), check = r.workflow === "health" || r.workflow === "weekly";
           if (l.quick) return `<i class="press-tick" style="left:${x(at(r))}%"></i>`;
           const word = r.status !== "completed" ? "running now" : bad ? "failed" : r.conclusion === "success" ? "done" : r.conclusion, name = `${l.wf}, ${fmtDate(r.created_at)}, ${spell(m)}, ${word}`;
-          return `<button class="press-bar ${r.status !== "completed" ? "is-now" : bad ? "is-bad" : check ? "is-check" : ""}" data-run-bar="${r.id}" style="left:${x(at(r))}%;--tall:${Math.max(5, Math.sqrt(m / top) * 100).toFixed(1)}%" aria-label="${esc(name)}. Open its steps" data-tip="${esc(name)}"></button>`;
-        }).join("")}</div>`;
+          return `<button class="press-bar ${r.status !== "completed" ? "is-now" : bad ? "is-bad" : check ? "is-check" : ""}" data-run-bar="${r.id}" style="left:${x(at(r))}%;--tall:${Math.max(5, Math.sqrt(m / top) * 100).toFixed(1)}%" aria-label="${esc(name)}. Open its steps" data-tip="${esc(name)}">${told.has(r.id) ? `<em aria-hidden="true">${esc(spell(m))}</em>` : ""}</button>`;
+        }).join("")}</div></div><canvas class="rn-drum" aria-hidden="true"></canvas>`;
+      $("#rn-ticks").innerHTML = `<span>${runs.length === 1 ? "The last run" : `The last ${runs.length} runs, a tick each`}</span><i>${runs.slice().sort((p, q) => at(p) - at(q)).map((r) => `<u class="${r.status !== "completed" ? "is-now" : r.conclusion === "success" ? "" : r.conclusion === "skipped" || r.conclusion === "cancelled" ? "is-off" : "is-bad"}"></u>`).join("")}</i>`;
+      window.rxtRoll?.();
       box.querySelectorAll("[data-run-bar]").forEach((b) => { b.onclick = () => {
         const id = b.dataset.runBar; hideTip();
         if (!$(`#run-list [data-run="${id}"]`)) pick("");
@@ -3776,6 +3780,7 @@
           <span>Edit the dashboard's GitHub token and set <b>Issues</b> to <b>Read and write</b> (step 1 of the setup guide in dashboard/README.md). The alert emails still reach you in the meantime.</span></div></div>${tokenCard(a.tokens || {})}</div>`;
         return;
       }
+      const took = (i) => Math.max(1, (Date.parse(i.closed_at) - Date.parse(i.created_at)) / 60e3) || 1, longest = Math.max(1, ...a.closed.map(took));   // how long each one stayed open
       const card = (i) => {
         const k = alertKind(i.title), day = local(i.created_at);
         return `<article class="al-sheet"><span class="pmark" aria-hidden="true"><b>${day.getUTCDate()}</b>${fmtDate(i.created_at, false).split(" ")[1]}</span>
@@ -3787,13 +3792,14 @@
             <a class="btn-quiet" href="${esc(i.url)}" target="_blank" rel="noopener">Open on GitHub</a></div>
         </article>`;
       };
-      box.innerHTML = `<div class="al-grid"><div class="al-open">${a.open.length ? a.open.map(card).join("")
+      box.innerHTML = `<div class="al-grid"><div class="al-seal" aria-hidden="true" data-open="${a.open.map((i) => i.number).join(",")}"><span class="al-core">${a.open.length ? engraved(a.open.length) : '<svg viewBox="0 0 24 24"><path pathLength="1" d="M4 13.2 9.4 18.6 20.4 5.6"/></svg>'}</span></div><div class="al-open">${a.open.length ? a.open.map(card).join("")
         : `<div class="al-clear"><h2>All clear</h2><p>No open alerts. The daily health check runs at about 22:57 ${tzLabel()}.</p></div>`}</div>
         ${tokenCard(a.tokens || {})}</div>
         <section class="al-fixed" aria-labelledby="fix-h"><h2 id="fix-h">Recently fixed</h2>${a.closed.length
-          ? `<ol class="ledger">${a.closed.map((i) => `<li><i>#${esc(i.number)}</i><b>${esc(cap(alertName(i.title)))}</b><span class="when">Started ${esc(fmtDate(i.created_at))}</span><span class="when">Fixed ${esc(fmtDate(i.closed_at))}</span>
+          ? `<ol class="ledger">${a.closed.map((i) => `<li style="--took:${took(i) / longest}"><i>#${esc(i.number)}</i><b>${esc(cap(alertName(i.title)))}</b><span class="when">Started ${esc(fmtDate(i.created_at))}</span><span class="when">Fixed ${esc(fmtDate(i.closed_at))}</span><span class="when al-took">Open for ${esc(spell(took(i)))}</span>
             <a class="btn-quiet" href="${esc(i.url)}" target="_blank" rel="noopener">GitHub</a></li>`).join("")}</ol>`
           : '<p class="empty">Nothing yet.</p>'}</section>`;
+      window.rxtSpoil?.();
       box.querySelectorAll("[data-close]").forEach((b) => {
         b.onclick = async () => {
           const ok = await confirmBox({ title: "Mark this alert fixed?", body: `<p>This closes “${esc(b.dataset.title)}” on GitHub. If the problem happens again, the bot opens a new alert.</p>`, ok: "Mark fixed" });
@@ -3834,7 +3840,7 @@
           <button data-v="weekly">Weekly recap</button><button data-v="report">What works</button><button data-v="trends">Trends</button></div>
         <span class="row" id="weeks" ${docs.weekly.length ? "" : "hidden"}><button class="btn-quiet" id="week-older">Older</button><select id="week" aria-label="Week">${docs.weekly.map((w) => `<option value="weekly/${esc(w)}">Week ending ${esc(w.replace(/\.md$/, ""))}</option>`).join("")}</select><button class="btn-quiet" id="week-newer">Newer</button></span>
       </div>
-      <div class="broad"><nav id="doc-in" aria-label="In this report" hidden></nav><article class="md" id="doc"></article></div></div>`);
+      <div class="broad"><div class="rp-plate room" aria-hidden="true"><div class="rp-seal"></div><span class="rp-core"></span></div><nav id="doc-in" aria-label="In this report" hidden></nav><article class="md" id="doc"></article></div></div>`);
     // The title carries the report's own date; a long report is laid out in columns, each part with its number in the list beside it.
     const months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
     const head = (name, text) => {
@@ -3881,7 +3887,7 @@
         const d = await cached(path, 60);
         if (!v.live() || n !== turn) return;
         $("#doc").innerHTML = window.renderMarkdown(d.text);
-        head(name, d.text); lay();
+        head(name, d.text); lay(); window.rxtFront?.(name, d.text);
       } catch (e) {
         if (v.live() && n === turn) { $("#doc-in").hidden = true; $("#doc").innerHTML = `<div class="empty">${esc(e.message)}</div>`; }
       }
@@ -3901,10 +3907,10 @@
     v.show(`<div class="res activity-page">
       <section class="pl-head"><h1 id="au-head"><span>Who did what</span></h1><div class="pl-more"><p>Who signed in and what they did from this dashboard. Kept for a year.</p></div></section>
       <div class="au-people" id="au-people" role="group" aria-label="People"></div>
-      <div class="filters po-find"><select id="au-who" aria-label="Person"><option value="">Everyone</option></select>
+      <div class="au-desk"><div class="au-hours on-paper" id="au-hours" aria-hidden="true"></div><div class="au-page on-paper"><div class="filters po-find"><select id="au-who" aria-label="Person"><option value="">Everyone</option></select>
         <input type="text" enterkeyhint="search" id="au-q" class="find-in" placeholder="Search people and actions" aria-label="Search the log" autocomplete="off" spellcheck="false"><span class="muted small" id="au-found" role="status"></span></div>
-      <section class="au-book" aria-label="The log"><div id="audit"></div><div id="more"></div></section></div>`);
-    const rows = [];
+      <section class="au-book" aria-label="The log"><div id="audit"></div><div id="more"></div></section></div></div></div>`);
+    const rows = [], order = () => [...new Set(rows.map((e) => e.who))];
     const draw = () => {
       const label = (e) => {
         const det = e.details || {};
@@ -3925,8 +3931,11 @@
       const days = [...new Set(list.map((e) => localDay(e.at)))];
       $("#au-found").textContent = who || words.length ? `${list.length} of ${rows.length}` : "";
       document.querySelectorAll("#au-people button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.who === who));
-      $("#audit").innerHTML = list.length ? days.map((day) => { const here = list.filter((e) => localDay(e.at) === day); return `<section class="run-day"><h2>${esc(dayLabel(day))}</h2><ol class="au-list">${here.map((e) => `<li class="${e.action === "sign-in refused" ? "is-refused" : ""}"><time class="data" datetime="${esc(e.at)}" data-tip="${esc(fmtDate(e.at))} ${tzLabel()}">${esc(localHM(e.at))}</time><span class="sign">${esc(e.name || e.who)}</span>
+      $("#audit").innerHTML = list.length ? days.map((day) => { const here = list.filter((e) => localDay(e.at) === day); return `<section class="run-day"><h2>${esc(dayLabel(day))}</h2><ol class="au-list">${here.map((e) => `<li class="${e.action === "sign-in refused" ? "is-refused" : ""}" data-at="${esc(e.at)}"><i class="au-mini" aria-hidden="true" style="background-image:var(--seal-${order().indexOf(e.who)})"></i><time class="data" datetime="${esc(e.at)}" data-tip="${esc(fmtDate(e.at))} ${tzLabel()}">${esc(localHM(e.at))}</time><span class="sign">${esc(e.name || e.who)}</span>
           <p>${label(e)}</p>${e.details?.run ? `<a class="btn-quiet" href="#/runs?watch=${e.action === "published the draft" ? "publish" : e.action === "ran the health check" ? "health" : "calendar"}&id=${esc(e.details.run)}">See the run</a>` : ""}</li>`).join("")}</ol></section>`; }).join("") : `<p class="empty">${rows.length ? "Nothing matches. Try another word, or load older entries." : "Nothing yet."}</p>`;
+      const spots = [...new Set(rows.map((e) => localDay(e.at)))].sort().reverse().slice(0, 7), mins = (iso) => { const [h, m] = localHM(iso).split(":").map(Number); return h * 60 + m; };
+      $("#au-hours").innerHTML = rows.length ? `<h2>Who, at what hour</h2><div class="au-dots"><p><span></span><i>${[0, 6, 12, 18].map((h) => `<b style="left:${h / 24 * 100}%">${String(h).padStart(2, "0")}:00</b>`).join("")}</i></p>${spots.map((day) => `<p><span>${esc(dayLabel(day))}</span><i>${rows.filter((e) => localDay(e.at) === day).map((e) => `<u class="c${order().indexOf(e.who) % 4}${e.action === "sign-in refused" ? " is-refused" : ""}${list.includes(e) ? "" : " is-out"}" data-spot="${esc(e.at)}" style="left:${(mins(e.at) / 14.4).toFixed(2)}%" data-tip="${esc(`${localHM(e.at)}, ${e.name || e.who}: ${e.action}`)}"></u>`).join("")}</i></p>`).join("")}</div>` : "";
+      window.rxtBook?.();
     };
     // Everyone in the log, each with a seal of their own. Press one to read only what they did.
     const people = () => {
@@ -3939,7 +3948,7 @@
     };
     const take = (d) => {
       if (d.disabled) {
-        $("#au-people").hidden = true; $("#audit").innerHTML = '<div class="callout warn"><strong>The activity log is not switched on</strong>Bind a KV namespace called AUDIT in Cloudflare (step 5 of the setup guide).</div>';
+        $("#au-people").hidden = $("#au-hours").hidden = true; $("#audit").innerHTML = '<div class="callout warn"><strong>The activity log is not switched on</strong>Bind a KV namespace called AUDIT in Cloudflare (step 5 of the setup guide).</div>';
         return;
       }
       rows.push(...d.entries);

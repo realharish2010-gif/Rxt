@@ -4,7 +4,8 @@
 //  1 a rosette that is alive  2 small things every page shares  3 New post: the press  4 Queue: the long sheet
 //  5 Slots: the sundial  6 Genres: the giant seal  7 Music: the gold line  8 Styles: the curtains
 //  9 Posts: the skyline  10 Analytics: the horizon  11 Learning: the scales
-// 12 Trends: the hills
+// 12 Trends: the hills  13 Runs: the roll and its drum  14 Alerts: the seal with a part missing  15 Activity: the line of the pen
+// 16 Reports: the front page
 (function () {
   "use strict";
   var K = window.rxtDesk, H = window.rxtHand; if (!K || !H || window.rxtPage) return;
@@ -321,7 +322,7 @@
 
     function plan(w, h) {
       var n = me.list.length, S = small.matches, max = n ? me.list[0].v : 1, j, r; me.w = w; me.h = h; me.R = S ? 25 : 38; me.N = S ? 120 : 240; me.yH = h * (S ? 0.5 : 0.56); me.A = h * (S ? 0.3 : 0.39);
-      var sx = clamp(0.66 / Math.max(5, n), 0.028, 0.1), at = S ? [0.52, 0.17, 0.85] : [0.655, 0.472, 0.885], deep = S ? [0.24, 0.42, 0.36] : [0.2, 0.42, 0.4], rest = [0.21, 0.06, 0.77, 0.34, 0.96, 0.56, 0.13];
+      var sx = clamp(0.66 / Math.max(5, n), 0.028, 0.1), at = S ? [0.52, 0.17, 0.82] : [0.655, 0.472, 0.885], deep = S ? [0.24, 0.42, 0.36] : [0.2, 0.42, 0.4], rest = [0.21, 0.06, 0.77, 0.34, 0.96, 0.56, 0.13];
       me.list.forEach(function (p, k) {
         p.x = k < 3 ? at[k] : k < 10 ? rest[k - 3] : 0.03 + 0.94 * ((k * 0.618) % 1); p.d = k < 3 ? deep[k] : 0.52 + 0.3 * ((k * 0.618) % 1); p.a = me.A * p.v / max; p.gx = new Float32Array(me.N + 1); p.gr = new Float32Array(me.R);
         for (j = 0; j <= me.N; j++) p.gx[j] = Math.exp(-Math.pow(Math.abs((-60 + j / me.N * (w + 120)) / w - p.x) / (sx * (k < 3 ? 1.12 : 1)), 1.75)); for (r = 0; r < me.R; r++) p.gr[r] = Math.exp(-Math.pow(Math.abs(r / (me.R - 1) - p.d) / 0.17, 1.9));
@@ -376,6 +377,85 @@
     }
   };
 
+  // ================================================================ 13 Runs: the roll and its drum
+  // The drum is only lines of light on glass. It turns by itself, faster while a run is on the press; pull it round and the paper is fed on a little.
+  window.rxtRoll = function () {
+    var plot = $("#press", page), cv = plot && $(".rn-drum", plot); if (!cv || cv._on) return; cv._on = true;
+    var busy = !!$(".press-bar.is-now", plot), a = window.rxtRoll.a || 0, push = 0, feed = 0, raf = 0, last = 0, away = false, W = 0;
+    function paint() {
+      var w = cv.clientWidth, h = cv.clientHeight, d = Math.min(2, K.dpr()); if (!w) return; if (W !== w + h) { W = w + h; cv.width = Math.round(w * d); cv.height = Math.round(h * d); } var g = cv.getContext("2d"), n = small.matches ? 34 : 52, R = w / 2 - 4, ry = w * 0.085, i; g.setTransform(d, 0, 0, d, 0, 0); g.clearRect(0, 0, w, h);
+      var shade = g.createLinearGradient(0, 0, w, 0); [[0, 0.62], [0.22, 0.16], [0.5, 0.06], [0.78, 0.16], [1, 0.62]].forEach(function (s) { shade.addColorStop(s[0], "rgba(6, 24, 16, " + s[1] + ")"); }); g.fillStyle = shade; g.beginPath(); g.ellipse(w / 2, ry + 3, R, ry, 0, Math.PI, 0); g.lineTo(w / 2 + R, h - ry - 3); g.ellipse(w / 2, h - ry - 3, R, ry, 0, 0, Math.PI); g.closePath(); g.fill();
+      for (i = 0; i < n; i++) { var t = a + i / n * TAU, x = w / 2 + Math.cos(t) * R, z = Math.sin(t); g.beginPath(); g.moveTo(x, ry + 3 + z * ry); g.lineTo(x, h - ry - 3 + z * ry); var lit = Math.pow(Math.max(0, Math.cos(t + 1.05)), 6); g.strokeStyle = z > 0 ? "rgba(" + (lit > 0.4 ? "255, 236, 190, " : "227, 189, 108, ") + (0.72 + 0.28 * lit) + ")" : "rgba(192, 138, 54, 0.3)"; g.lineWidth = z > 0 ? 1.5 + lit * 1.1 : 1; g.stroke(); }
+      [ry + 3, h - ry - 3].forEach(function (y, k) { [1, 0.9].forEach(function (q) { g.beginPath(); g.ellipse(w / 2, y, R * q, ry * q, 0, 0, k ? Math.PI : TAU); g.strokeStyle = "#e3bd6c"; g.lineWidth = q === 1 ? 2.4 : 1.1; g.stroke(); }); });
+    }
+    function step(t) { raf = 0; if (!cv.isConnected) return; var dt = Math.min(0.05, (t - (last || t)) / 1000 || 0.016); last = t; if (!page.classList.contains("hush")) { push *= Math.exp(-1.5 * dt); a += ((busy ? 0.75 : 0.2) + push) * dt; window.rxtRoll.a = a; var to = clamp(push * 13, -70, 70); if (Math.abs(to - feed) > 0.2 || feed) { feed += (to - feed) * Math.min(1, dt * 7); if (Math.abs(feed) < 0.3 && !to) feed = 0; plot.style.setProperty("--feed", feed.toFixed(1) + "px"); } paint(); } if (!away && !document.hidden) raf = requestAnimationFrame(step); }
+    function go() { if (!raf && !still()) { last = 0; raf = requestAnimationFrame(step); } }
+    paint(); if (still()) { K.onMode.push(paint); return; } go(); document.addEventListener("visibilitychange", go);
+    if ("IntersectionObserver" in window) new IntersectionObserver(function (l, io) { if (!cv.isConnected) return io.disconnect(); away = !l[l.length - 1].isIntersecting; if (!away) go(); }).observe(cv);
+    var x = 0, t0 = 0; H.pull(cv, { start: function (e) { x = e.clientX; t0 = e.timeStamp; cv.classList.add("turning"); }, move: function (e) { var by = e.clientX - x, dt = Math.max(4, e.timeStamp - t0) / 1000; x = e.clientX; t0 = e.timeStamp; a -= by / (cv.clientWidth / 2); push = clamp(push * 0.6 - by / (cv.clientWidth / 2) / dt * 0.4, -16, 16); go(); }, end: function () { cv.classList.remove("turning"); } });
+  };
+
+  // ================================================================ 14 Alerts: the seal with a part missing
+  // One part is missing for every open alert. It is only printed once GitHub has closed the alert and the page has read that back.
+  var spoiled = null;
+  window.rxtSpoil = function () {
+    var box = $(".al-seal", page); if (!box || !box.clientWidth) return; var m = box._medal || new Medal(box, { fine: 640 }), open = box.dataset.open ? box.dataset.open.split(",") : [], was = spoiled || open, gone = was.filter(function (n) { return open.indexOf(n) < 0; }), zones = was.concat(open.filter(function (n) { return was.indexOf(n) < 0; })), n = zones.length, span = n ? Math.min(56, 300 / n - 7) : 0; spoiled = open;
+    var SETS = [[[24, 26, 0.63, 0.925, 0.1, 12, 0.9, 0.4], "gold"], [[21, 26, 0.45, 0.735, 0.13, 7, 1.1, 1.2], "leaf"], [[17, 22, 0.3, 0.505, 0.1, 9, 0.8, 2.1], "red"]];
+    var mid = function (i) { return 218 + (i % 2 ? -1 : 1) * Math.ceil(i / 2) * Math.min(72, 340 / Math.max(1, n)); }, rad = function (deg) { return (deg - 90) / 180 * Math.PI; }, wedge = function (g, R, c, pad) { g.beginPath(); g.moveTo(0, 0); g.arc(0, 0, R * 0.995, rad(c - span / 2 - (pad || 0)), rad(c + span / 2 + (pad || 0))); g.closePath(); };
+    var bands = function (g, R, ink, d) { SETS.forEach(function (s) { K.lathe(g, R, s[0], ink[s[1]], Math.max(0.95 * d, R / 560), 0.95); }); };
+    var list = [{ id: "rim", key: 1, out: 1, sets: [[60, 16, 0.915, 0.985, 0, 6, 0, 0]], ink: ["green"], sec: 260, gear: 0.4 }, { id: "body", key: zones.join() + "|", out: 0.94, draw: function (g, R, ink, d) { g.beginPath(); g.arc(0, 0, R * 0.93, 0, TAU); g.fillStyle = ink.raised; g.globalAlpha = 0.72; g.fill(); g.globalAlpha = 1; bands(g, R, ink, d); g.globalCompositeOperation = "destination-out"; zones.forEach(function (z, i) { wedge(g, R, mid(i)); g.fill(); }); g.globalCompositeOperation = "source-over"; } }];
+    zones.forEach(function (z, i) { list.push({ id: "gap" + z, key: open.indexOf(z) >= 0 || gone.indexOf(z) >= 0 ? "open" : "", out: 0.94, draw: function (g, R, ink, d) { g.strokeStyle = ink.red; g.lineWidth = 1.9 * d; g.setLineDash([7 * d, 7 * d]); [0.925, 0.735, 0.63, 0.505, 0.3].forEach(function (r) { g.beginPath(); g.arc(0, 0, R * r, rad(mid(i) - span / 2), rad(mid(i) + span / 2)); g.stroke(); }); g.setLineDash([]); g.lineWidth = 2.6 * d; [-1, 1].forEach(function (q) { var a = rad(mid(i) + q * span / 2); g.beginPath(); g.moveTo(Math.cos(a) * R * 0.27, Math.sin(a) * R * 0.27); g.lineTo(Math.cos(a) * R * 0.93, Math.sin(a) * R * 0.93); g.stroke(); }); } }); });
+    var hub = { id: "hub", key: 1, out: 0.3, gear: 0.001, draw: function (g, R, ink, d) { g.fillStyle = ink.raised; g.beginPath(); g.arc(0, 0, R * 0.285, 0, TAU); g.fill(); ring(g, R, 0.285, ink.text, 1.8 * d); ring(g, R, 0.268, ink.text, d); } };
+    m.set(list.concat(hub), !gone.length && entering());
+    if (!gone.length) return; box.classList.add("just-fixed");
+    setTimeout(function () {   // it is closed on GitHub: the part is printed where it was missing, and the day struck on it
+      if (!box.isConnected) return; m.set(list.filter(function (p) { return gone.indexOf(p.id.slice(3)) < 0 || p.id.slice(0, 3) !== "gap"; }).concat(gone.map(function (z) { var i = zones.indexOf(z), c = mid(i); return { id: "fix" + z, key: 1, out: 0.94, from: (c - span / 2 - 1 + 720) % 360, span: span + 2, draw: function (g, R, ink, d) { g.save(); wedge(g, R, c, 0.4); g.clip(); g.fillStyle = ink.raised; g.globalAlpha = 0.72; g.beginPath(); g.arc(0, 0, R * 0.93, 0, TAU); g.fill(); g.globalAlpha = 1; bands(g, R, ink, d); g.restore(); } }; }), hub), true);
+      var h = box.querySelector('[data-part="hub"]'); if (h) box.appendChild(h); move(box, [{ scale: 1 }, { scale: 0.985, offset: 0.25 }, { scale: 1 }], { duration: 300, easing: SETTLE }); if (H.buzz) H.buzz(18);
+    }, still() ? 0 : 340);
+  };
+
+  // ================================================================ 15 Activity: the line of the pen
+  // One line runs from seal to seal and down into the log. Each person's own small seal stands in the rows; a dot and its row point at each other.
+  window.rxtBook = function () {
+    var root = $(".activity-page", page), people = root && $("#au-people", root); if (!people) return; var seals = all(".seal", people), key = seals.map(function (c) { return c.dataset.seal; }).join("|") + K.dark();
+    if (root._mini !== key && seals.length) { root._mini = key; if (window.rxtSeals) window.rxtSeals(); seals.forEach(function (c, i) { if (!c.width) { root._mini = ""; return; } var m = make("canvas", ""), g; m.width = m.height = 84; g = m.getContext("2d"); g.imageSmoothingQuality = "high"; g.drawImage(c, 0, 0, 84, 84); root.style.setProperty("--seal-" + i, "url(" + m.toDataURL() + ")"); }); pen(root, seals); }
+    if (root._book) return; root._book = true; var hot = null;
+    var pick = function (at) { if (hot) hot.forEach(function (x) { x.classList.remove("lit", "hot"); }); hot = at ? all('[data-at="' + at + '"], [data-spot="' + at + '"]', root) : null; if (hot) hot.forEach(function (x) { x.classList.add(x.dataset.spot ? "hot" : "lit"); }); };
+    root.addEventListener("pointerover", function (e) { var x = e.target.closest("[data-at], [data-spot]"); pick(x ? x.dataset.at || x.dataset.spot : ""); });
+    root.addEventListener("click", function (e) { var u = e.target.closest("[data-spot]"), li = u && $('.au-list [data-at="' + u.dataset.spot + '"]', root); if (li) { li.scrollIntoView({ block: "center", behavior: still() ? "auto" : "smooth" }); pick(u.dataset.spot); } });
+  };
+  function pen(root, seals) {
+    var cv = $(".au-pen", root) || root.insertBefore(make("canvas", "au-pen"), root.firstChild), b = root.getBoundingClientRect(), d = Math.min(1.5, K.dpr()), w = b.width, S = small.matches, foot = $(".au-page", root).getBoundingClientRect(), h = Math.min(foot.top - b.top + 60, 2200), ink = inks(root); if (!w || h < 50) return; cv.style.height = h + "px"; cv.width = Math.round(w * d); cv.height = Math.round(h * d);
+    var at = seals.map(function (c) { var r = c.getBoundingClientRect(); return { x: r.left - b.left + c.clientWidth / 2, y: r.top - b.top + c.clientHeight / 2, r: c.clientWidth / 2 }; }), P = [[-60, h * 0.42]], g = cv.getContext("2d"), i, j;
+    at.forEach(function (s, k) { P.push([s.x - s.r * 0.5, s.y - s.r * 0.72], [s.x + s.r * 0.6, s.y - s.r * 1.02], [s.x + s.r * 1.7, s.y - s.r * (k % 2 ? 0.5 : -0.1)], [s.x + s.r * 1.55, s.y + s.r * 0.62], [s.x + s.r * 0.7, s.y + s.r * 0.86]); });
+    P.push([foot.left - b.left + foot.width * (S ? 0.3 : 0.52), h - 150], [w * 0.93, h * 0.34], [w * 0.99, h * 0.62], [w * 0.9, h + 30]); var N = (P.length - 1) * 26, pts = [];
+    for (i = 0; i <= N; i++) { var t = i / 26, k = Math.min(P.length - 2, Math.floor(t)), f = t - k, p0 = P[Math.max(0, k - 1)], p1 = P[k], p2 = P[k + 1], p3 = P[Math.min(P.length - 1, k + 2)], cr = function (z) { return 0.5 * (2 * p1[z] + (p2[z] - p0[z]) * f + (2 * p0[z] - 5 * p1[z] + 4 * p2[z] - p3[z]) * f * f + (3 * p1[z] - p0[z] - 3 * p2[z] + p3[z]) * f * f * f); }; pts.push([cr(0), cr(1)]); }
+    g.setTransform(d, 0, 0, d, 0, 0); g.clearRect(0, 0, w, h); g.lineJoin = "round"; g.lineWidth = 1; g.strokeStyle = ink.green; g.globalAlpha = 0.62; var wide = S ? 17 : 34, L = S ? 13 : 23;
+    for (j = 0; j < L; j++) { var u = j / (L - 1) * 2 - 1; g.beginPath(); for (i = 0; i <= N; i++) { var q = pts[Math.max(0, i - 1)], z = pts[Math.min(N, i + 1)], dx = z[0] - q[0], dy = z[1] - q[1], l = Math.hypot(dx, dy) || 1, o = u * wide * Math.sin(i / 26 * 1.32 + 0.6 + u * 0.35), X = pts[i][0] - dy / l * o, Y = pts[i][1] + dx / l * o; if (i) g.lineTo(X, Y); else g.moveTo(X, Y); } g.stroke(); } g.globalAlpha = 1;
+  }
+  var pens = 0; window.addEventListener("resize", function () { clearTimeout(pens); pens = setTimeout(function () { var r = $(".activity-page", page); if (r) { r._mini = ""; window.rxtBook(); } }, 180); }); K.onMode.push(function () { var r = $(".activity-page", page); if (r) setTimeout(function () { r._mini = ""; window.rxtBook(); }, 30); });
+
+  // ================================================================ 16 Reports: the front page
+  // The report stays as the bot wrote it. Its first figures are set large, its slots are counted out as notes, and one figure of every small table is drawn under itself.
+  var opened = "";
+  window.rxtFront = function (name, text) {
+    var root = $(".reports-page", page), doc = root && $("#doc", root), plateBox = root && $(".rp-plate", root); if (!doc) return; var eng = window.rxtApp.engraved, i;
+    var turned = opened && opened !== name, back = turned && opened > name, day = (/(\d{4})-(\d\d)-(\d\d)/.exec(name) || /Updated (\d{4})-(\d\d)-(\d\d)/.exec(text || "") || []).slice(1).map(Number), MON = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"]; opened = name;
+    // how many went out, and of how many planned
+    var top = all(":scope > p", doc)[0], big = top && $("strong", top), m = big && /^(\d+) (posts?)$/.exec(big.textContent.trim()), posts = m ? Number(m[1]) : 0;
+    if (m) { var of = /of (\d+) planned/.exec(top.textContent), plan = of ? Math.min(60, Number(of[1])) : 0; top.className = "rp-sum"; big.innerHTML = eng(m[1]); var rest = make("span", ""); rest.append(" " + m[2]); while (big.nextSibling) rest.appendChild(big.nextSibling); rest.removeAttribute("aria-hidden"); top.appendChild(rest); if (plan >= posts && plan) { var row = make("i", "rp-slots"); for (i = 0; i < plan; i++) row.appendChild(make("u", i < posts ? "" : "is-out")); top.appendChild(row); } }
+    // a line that opens with a figure: the figure stands first
+    var nums = m && all(":scope > ul", doc)[0], done = 0; if (nums) { all(":scope > li", nums).forEach(function (li) { var b = li.firstChild, t = b && b.nextSibling, q = t && t.nodeType === 3 && b.nodeName === "STRONG" && /^:?\s*([\d.,]+[%×]?)\s*(.*)$/.exec(t.textContent); if (!q) return; done++; var small = make("small", ""); small.removeAttribute("aria-hidden"); small.textContent = q[2] ? " " + q[2] : ""; var e = make("span", "", " " + eng(q[1])); e = e.lastChild; li.insertBefore(document.createTextNode(" "), t); li.insertBefore(e, t); t.textContent = ""; if (q[2]) li.insertBefore(small, t); }); if (done > 1) nums.className = "rp-nums"; }
+    // one column of every small table, drawn as well
+    all("table", doc).forEach(function (t) { if (!t.rows[0] || t.rows[0].cells.length > 6) return; var heads = [].map.call(t.rows[0].cells, function (c) { return c.textContent.toLowerCase(); }), of = function (r, c) { var x = r.cells[c]; return x ? parseFloat(x.textContent.replace(/,/g, "")) : NaN; }, rows = [].slice.call(t.rows, 1), c = heads.findIndex(function (h) { return /reach|views/.test(h); }); if (c < 1) c = heads.findIndex(function (h, k) { return k && rows.length && rows.every(function (r) { return !isNaN(of(r, k)); }); }); if (c < 1 || rows.length < 2) return; var top = Math.max.apply(null, rows.map(function (r) { return of(r, c) || 0; })); if (!(top > 0)) return; rows.forEach(function (r) { var v = of(r, c); if (isNaN(v) || v < 0) return; r.cells[c].classList.add("rp-cell"); var b = make("i", ""); b.style.setProperty("--v", (v / top).toFixed(3)); r.cells[c].appendChild(b); }); });
+    // the seal: a petal for every post of the week and seven inside; for the other reports, the day it was written
+    var seal = $(".rp-seal", plateBox), med = seal._medal || new Medal(seal, { fine: 470 }), lobes = posts ? clamp(posts, 4, 40) : day.length ? Math.max(5, day[2]) : 12, inner = /^weekly/.test(name) ? 7 : day.length ? 12 : 9;
+    med.set([{ id: "rim", key: 1, out: 1, sets: [[52, 16, 0.915, 0.985, 0, 6, 0, 0]], ink: ["text"], sec: 210 }, { id: "petals", key: "p" + lobes, sets: [[lobes, 22, 0.6, 0.91, 0.2, lobes, 0.7, 0.4]], ink: ["gold"], sec: -96, gear: -1.3 }, { id: "days", key: "d" + inner, sets: [[inner, 26, 0.36, 0.68, 0.26, inner, 0.9, 1]], ink: ["leaf"], sec: 70, gear: 1.8 }, { id: "hub", key: 1, out: 0.36, gear: 0.001, draw: function (g, R, ink, d) { g.fillStyle = "#0f4c36"; g.beginPath(); g.arc(0, 0, R * 0.345, 0, TAU); g.fill(); ring(g, R, 0.345, ink.text, 1.4 * d); } }], turned || entering());
+    $(".rp-core", plateBox).innerHTML = posts ? eng(posts) + (posts === 1 ? "post" : "posts") : day.length ? eng(day[2]) + MON[day[1] - 1] : "";
+    var old = $(".pmark", plateBox); if (old) old.remove(); if (day.length) { var st = make("span", "pmark rp-date", "<b>" + day[2] + "</b>" + MON[day[1] - 1]); plateBox.appendChild(st); move(st, [{ opacity: 0, scale: 1.5 }, { opacity: 1, scale: 0.94, offset: 0.7 }, { opacity: 1, scale: 1 }], { duration: 240, delay: 380, easing: "cubic-bezier(0.5, 0, 0.7, 0.4)", fill: "backwards" }); }
+    root.classList.toggle("turned", !!turned); if (turned) move(doc, [{ opacity: 0, translate: (back ? -34 : 34) + "px 0" }, { opacity: 1, translate: "0 0" }], { duration: 280, easing: SETTLE });
+  };
+
   // the big drawings are printed again when the light changes or the window does
   var redo = 0, again = function () { clearTimeout(redo); redo = setTimeout(function () { [".po-sky", ".an-horizon", ".ln-scales", ".tr-hills"].forEach(function (q) { var b = $(q, page); if (b && b._sky && b._sky.again) b._sky.again(); }); }, 60); };
   K.onMode.push(again); window.addEventListener("resize", again);
@@ -383,7 +463,7 @@
   // ================================================================ a page has been drawn, or drawn again
   window.rxtPage = function () {
     if (!document.body.classList.contains("app")) return;
-    window.rxtPress(); queue(); window.rxtSlots(); wall(entering()); ribbons(); [window.rxtSky, window.rxtHorizon, window.rxtScales, window.rxtRange].forEach(function (f, i) { var b = $([".po-sky", ".an-horizon", ".ln-scales", ".tr-hills"][i], page); if (b && !b._sky) f(); });
+    window.rxtPress(); queue(); window.rxtSlots(); wall(entering()); ribbons(); [window.rxtSky, window.rxtHorizon, window.rxtScales, window.rxtRange].forEach(function (f, i) { var b = $([".po-sky", ".an-horizon", ".ln-scales", ".tr-hills"][i], page); if (b && !b._sky) f(); }); window.rxtRoll(); if ($(".al-seal", page) && !$(".al-seal", page)._medal) window.rxtSpoil(); window.rxtBook(); if ($(".rp-seal", page) && !$(".rp-seal", page)._medal && $("#doc > *", page) && !$("#doc .spinner", page)) window.rxtFront(($("#week", page) || {}).value || "report", "");
   };
   window.rxtPage();
 })();
