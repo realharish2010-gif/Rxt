@@ -298,7 +298,7 @@
       var m = real(), x = ((clamp(m, from, to) - from) / (to - from) * 100).toFixed(2) + "%"; now.style.left = past.style.width = x; word.textContent = pad(Math.floor(m / 60)) + ":" + pad(m % 60);
       if (rose) rose.at(null); if (slider) { slider.value = m; slider.setAttribute("aria-valuetext", word.textContent); }
     }
-    function glide(a) { var t0 = performance.now(), b = real(); (function f(t) { if (held || !track.isConnected) return; var u = clamp((t - t0) / 420, 0, 1); if (u < 1 && !still()) { show(a + (b - a) * ease(u)); requestAnimationFrame(f); } else rest(); })(t0); }
+    function glide(a) { var t0 = 0, b = real(); requestAnimationFrame(function f(t) { t0 = t0 || t; if (held || !track.isConnected) return; var u = clamp((t - t0) / 420, 0, 1); if (u < 1 && !still()) { show(a + (b - a) * ease(u)); requestAnimationFrame(f); } else rest(); }); }
     var minute = 0, id = null, x0 = 0;
     var read = function (e) { var r = track.getBoundingClientRect(); return clamp(from + (e.clientX - r.left) / r.width * (to - from), from, Math.min(to, real())); };
     track.addEventListener("pointerdown", function (e) { if (e.button) return; id = e.pointerId; x0 = e.clientX; if (e.pointerType === "mouse") begin(e); });
@@ -379,7 +379,7 @@
     range.addEventListener("pointerdown", function (e) { tap = { x: e.clientX, v: range.value }; });
     range.addEventListener("click", function (e) {
       var t = tap; tap = null; if (!t || still() || toss || range.value !== t.v || Math.abs(e.clientX - t.x) > 5 || Math.abs(e.clientX - rig.getBoundingClientRect().left - x) > r) return;
-      var t0 = performance.now(); toss = 1; (function f(t) { var u = clamp((t - t0) / 900, 0, 1); spin = u < 1 ? 5 * (1 - Math.pow(1 - u, 2.4)) : 0; toss = u < 1 ? 1 : 0; hop = Math.sin(Math.PI * Math.min(1, u * 1.5)) * r * 0.34; draw(); if (u < 1 && box.isConnected) requestAnimationFrame(f); })(t0);
+      var t0 = 0; toss = 1; requestAnimationFrame(function f(t) { t0 = t0 || t; var u = clamp((t - t0) / 900, 0, 1); spin = u < 1 ? 5 * (1 - Math.pow(1 - u, 2.4)) : 0; toss = u < 1 ? 1 : 0; hop = Math.sin(Math.PI * Math.min(1, u * 1.5)) * r * 0.34; draw(); if (u < 1 && box.isConnected) requestAnimationFrame(f); });
     });
     function start() { if (!size()) return; if (o.intro && !still() && !lit) { x = place(min); draw(); } else { x = place(goal); draw(); lit = true; } }
     coin.onload = function () { draw(); }; coin.src = "/look/coin.svg";
