@@ -125,9 +125,9 @@ body.app .dh-all { display: none; }
   .dh-top, .dh-group:not(:has(.dh-top.on)) .dh-sub, .dh-group:is([data-group="today"], [data-group="new"]) .dh-sub { display: none; }
   .dh-sub { gap: 26px; padding: 0 var(--edge); overflow-x: auto; scrollbar-width: none; font-size: 18px; scroll-padding: 0 60px; }
   .dh-sub::-webkit-scrollbar { display: none; }
-  .dh-end { justify-content: flex-end; gap: 6px; } .dh-clock { margin-right: 8px; }
+  .dh-end { justify-content: flex-end; gap: 2px; } .dh-clock { margin-right: 8px; } @media (max-width: 345px) { .dh-clock { display: none; } }
   body.app .dh-find { width: 44px; height: 44px; justify-content: center; border: 0; color: var(--text); } .dh-find :is(span, kbd) { display: none; }
-  .dh-mode, .desk-head .me { display: none !important; }
+  .desk-head .me { display: none !important; } body.app .dh-mode { width: 44px; height: 44px; }
   body.app .dh-all { display: grid; place-items: center; width: 44px; height: 44px; margin-right: -10px; }
   .dh-all i { width: 22px; height: 15px; border: solid var(--text); border-width: 1.6px 0; position: relative; } .dh-all i::before { content: ""; position: absolute; left: 0; right: 6px; top: 5px; height: 1.6px; background: var(--text); }
   body.app .tabbar {
