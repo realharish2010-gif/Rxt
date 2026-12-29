@@ -1057,7 +1057,7 @@
     return { html: `<div class="fn-grid" style="--rows:${names.length}"><div class="fn-names">${names.map((n) => `<span>${esc(cap(n))}</span>`).join("")}<span></span></div>${cols}</div>`, due, out, blank };
   }
 
-  // ---- the weekly Claude budget (the capsule on the Overview, dose.js)
+  // ---- the weekly Claude budget (the strip on the Overview)
   // What a weekly budget of `usd` means today; the same steps as reels3d.pick_model in the bot. "" = can't tell.
   function budgetState(b, usd) {
     return b.unknown || b.used === null ? "" : b.used < 0.7 * usd ? "room" : b.used < usd - b.held ? "tight" : "spent";
@@ -1102,7 +1102,6 @@
 
   function wireBudget(b, first, v) {
     const range = $("#budget-range"), ask = $("#budget-ask"), box = $("#budget"), out = $("#budget output .eng"), save = $("#budget-save"), stops = box.querySelectorAll(".bud-stop:not(:disabled)");
-    const dose = window.rxtDose ? window.rxtDose(box, { saved: b.unknown ? null : b.usd, locked: range.disabled, intro: page.classList.contains("enter") }) : null;
     const draw = () => {
       const usd = Number(range.value), changed = usd !== b.usd, state = budgetState(b, usd), line = budgetLine(b, state, first);
       out.textContent = out.dataset.t = `$${usd}`;
@@ -1116,7 +1115,6 @@
       box.toggleAttribute("data-hold", changed);   // an unsaved choice is not redrawn away
       const note = budgetNote(b, usd, first);
       if ($("#budget-note").textContent !== note) $("#budget-note").textContent = note;
-      if (dose) dose.set(usd, { changed, state, line });
     };
     // a word under the strip rolls the coin to the nearest amount that pays for it
     stops.forEach((s) => { s.onclick = () => { if (range.disabled) return; const usd = Number(range.value), a = Number(s.dataset.from), z = Number(s.dataset.to); range.value = usd < a ? a : usd > z ? z : usd; draw(); range.focus({ preventScroll: true }); }; });
@@ -1125,15 +1123,13 @@
     save.onclick = async () => {
       const usd = Number(range.value);
       save.disabled = range.disabled = true;
-      if (dose) dose.saving();
       try {
         await api("/api/claudebudget", { method: "POST", body: { usd } });
         toast(`The weekly Claude budget is now $${usd}`);
         bust();
         ask.hidden = true;
-        if (dose) await dose.seal(usd);   // the coin turns over once first, then the page is redrawn
         if (v.live()) refresh();
-      } catch (e) { save.disabled = range.disabled = false; if (dose) dose.fail(); oops(e, 6000); }
+      } catch (e) { save.disabled = range.disabled = false; oops(e, 6000); }
     };
     $("#budget-go").onclick = () => { box.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }); range.focus({ preventScroll: true }); };
     draw();
