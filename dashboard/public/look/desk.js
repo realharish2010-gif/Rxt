@@ -510,7 +510,7 @@
         }
         return c;
       }
-      g.clearRect(0, 0, cv.width, cv.height); g.drawImage(h > 130 && !au ? cv._full : cv._pale, 0, 0);
+      g.clearRect(0, 0, cv.width, cv.height); g.drawImage(h > 130 && !at ? cv._full : cv._pale, 0, 0);
       if (at > 0) { var X = Math.round(at * cv.width); g.clearRect(0, 0, X, cv.height); if (X) g.drawImage(cv._full, 0, 0, X, cv.height, 0, 0, X, cv.height); g.fillStyle = inks(cv).red; g.fillRect(X - (h > 130 ? 1.5 : 1) * d, 0, (h > 130 ? 3 : 2) * d, cv.height); }
       if (jump && au && au.duration) { var a = Number(jump.dataset.jump) / au.duration * cv.width, b = Math.min(1, (Number(jump.dataset.jump) + 25) / au.duration) * cv.width; g.fillStyle = inks(cv).text; g.fillRect(a, cv.height - 3 * d, b - a, 3 * d); }
     });
