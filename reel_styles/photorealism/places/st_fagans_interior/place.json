@@ -1,0 +1,58 @@
+{
+ "title": "Modern museum lobby",
+ "about": "soft overhead artificial lighting",
+ "type": "museum",
+ "dark": false,
+ "made": "2026-12-30",
+ "source": {
+  "photo": "st_fagans_interior",
+  "from": "Poly Haven (CC0)",
+  "page": "https://polyhaven.com/a/st_fagans_interior",
+  "by": ["Morgan Evans"]
+ },
+ "photo": {
+  "eye": 1.325,
+  "near": 1.11177,
+  "ground": [0.4659, 0.3117, 0.141],
+  "lit": [0.15275, 0.08533, 0.02764]
+ },
+ "data": {"commit": "b73571eed694c0530d21460c3e0cb617237d0305", "file": "st_fagans_interior-1.bin", "sha256": "7a77070011be3d6f9aea13e7f8adcac175e763013417caa83c17ff54fbaa13ef", "bytes": 25466912},
+ "samples": [8, 8],
+ "work": 0.3,
+ "transparent": true,
+ "own_glare": 0.3,
+ "behind": [
+  [-5, 12, 5.2, 6, 5, 1, 0.92, 0.8, 0.5],
+  [7.5, 11, 4.2, 4, 6, 1, 0.8, 0.64, 0.4],
+  [0, 14, 1.6, 26, 1.0, 1, 0.88, 0.7, 0.4],
+  [0, 15, 6.0, 28, 12, 1, 0.85, 0.65, 0.1]
+ ],
+ "cycles": {
+  "max_bounces": 6,
+  "diffuse_bounces": 3,
+  "glossy_bounces": 3,
+  "transmission_bounces": 4,
+  "transparent_max_bounces": 8,
+  "volume_bounces": 0,
+  "use_light_tree": false,
+  "sample_clamp_indirect": 6.0,
+  "sample_clamp_direct": 0.0,
+  "blur_glossy": 0.4,
+  "caustics_reflective": false,
+  "caustics_refractive": false
+ },
+ "look": {
+  "keep": 0.2,
+  "bloom": 0.03,
+  "vignette": 0.16,
+  "grain": 0.0075,
+  "scale": 0.555,
+  "ev": 0.22
+ },
+ "spots": {
+  "floor": {"about": "wooden floor with doors and ceiling lights", "mark": [2.856, 0.504], "az": 80, "view": [64, 96], "cam": [[-0.75, -1.5, 0.3], [0.2, 2.0, 2.1]], "room": 1.3, "gold": [1.29, 1.28, 1.09]},
+  "wall": {"about": "green wall and staircase in background", "mark": [1.0, -1.732], "az": 150, "view": [138, 162], "cam": [[-0.12, -0.7, 0.7], [0.35, 0.5, 1.6]], "room": 0.4, "gold": [1.08, 1.05, 0.89]},
+  "interior": {"about": "white interior with doors and screen", "mark": [2.222, 1.864], "az": 50, "view": [38, 62], "cam": [[-0.35, -0.7, 1.02], [0.22, 0.5, 1.53]], "room": 0.4, "gold": [1.29, 1.27, 1.08]},
+  "hallway": {"about": "hallway with reception desk and screen", "mark": [-1.671, 1.992], "az": -40, "view": [-52, -28], "cam": [[-0.35, -0.45, 0.7], [0.22, 0.5, 1.6]], "room": 0.4, "gold": [1.22, 1.12, 0.96]}
+ }
+}
