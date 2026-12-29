@@ -600,6 +600,10 @@
   let redrawLater = false;
   const query = () => new URLSearchParams(location.hash.split("?")[1] || "");
   const LOADING = `<div class="empty wait"><span class="spinner"></span> Loading…</div>`;
+  // The Overview's own: the first lines of today's note, being cut.
+  const LOADING_DAY = `<div class="ld wait" role="status"><svg viewBox="-200 -200 400 400" aria-hidden="true">${[[190, 0], [168, 9], [140, 12], [104, 9], [72, 6]].map(([r, k], i) => {
+    const d = Array.from({ length: 181 }, (_, j) => { const a = j / 90 * Math.PI, q = r + (k ? 13 * Math.sin(k * a + i) : 0); return `${j ? "L" : "M"}${(q * Math.cos(a)).toFixed(1)} ${(q * Math.sin(a)).toFixed(1)}`; }).join("");
+    return `<path pathLength="1" d="${d}" style="--i:${i}"/>`; }).join("")}</svg><p>Loading today…</p></div>`;
 
   // Each page function gets `v`: v.show(html) puts the page up (and stops there if you moved on meanwhile),
   // v.live() says whether this is still the page on screen.
@@ -649,7 +653,7 @@
       },
     };
     // Nothing flashes when the answer is already here; a slow one says "Loading" after a moment.
-    if (!soft && !page.querySelector(".wait")) slow = setTimeout(() => { if (seq === routeSeq && first) { page.innerHTML = LOADING; window.scrollTo({ top: 0, behavior: "instant" }); } }, page.firstElementChild ? 140 : 0);
+    if (!soft && !page.querySelector(".wait")) slow = setTimeout(() => { if (seq === routeSeq && first) { page.innerHTML = current === "overview" ? LOADING_DAY : LOADING; window.scrollTo({ top: 0, behavior: "instant" }); } }, page.firstElementChild ? 140 : 0);
     toCheck = new Set();
     drawing = !soft;
     const old = {};
@@ -1161,6 +1165,64 @@
     box.textContent = news.length ? `Since ${when}: ${news.join(" and ")}` : `Nothing new since ${when}`;
   }
 
+  // "Your note" (look/note.js draws it): one petal for every post the bot has made, by day, slot and kind.
+  // Nothing about how a post did goes in, so it can't read as a score. A post that is in the log can be opened from its petal.
+  function notePosts(files, schedule) {
+    const out = {};
+    (files.published || []).forEach((p) => { out[`${whereDay(p)}|${p.topic}`] = folderOf(p); });
+    const made = files.history && files.history.length ? files.history : files.published || [];
+    return made.map((p) => ({ day: String(whereDay(p) || ""), slot: whereSlot(p, schedule) || "", reel: p.format === "reel", topic: p.topic || "", hook: p.hook || p.topic || "", key: out[`${whereDay(p)}|${p.topic}`] || "" }))
+      .filter((p) => /^\d{4}-\d\d-\d\d$/.test(p.day)).sort((a, b) => a.day.localeCompare(b.day));
+  }
+  const noteCount = (posts) => (posts.length >= 200 ? "The last 200 posts made" : `${plural(posts.length, "post")} made`);
+
+  // The whole note, with what every part of it means. Walk through it with the slider, or point at a petal.
+  function openNote(posts, files, schedule, at = posts.length - 1) {
+    const names = slotOrder(schedule), list = postList(files, schedule), n = posts.length, days = n ? Math.max(28, Math.round((Date.parse(posts[n - 1].day) - Date.parse(posts[0].day)) / 864e5) + 1) : 28;
+    openModal(`<div class="wn">
+      <div class="wn-plate" data-slots="${esc(names.join(","))}"><canvas class="wn-note" aria-hidden="true"></canvas><canvas class="seal" data-seal="${esc(state.me.name || state.me.email || "RXT")}" aria-hidden="true"></canvas></div>
+      <div class="wn-say"><h2 id="modal-title">Your note</h2>
+        <p>${n ? `One petal for every post made since ${esc(fmtDate(`${posts[0].day}T06:30:00Z`, false))}. ${esc(noteCount(posts))}${n >= 200 ? "." : " so far."}` : "It is still blank. The first post prints the first petal."}</p>
+        ${n ? `<div class="wn-read" aria-live="polite"><span class="thumb"></span><div><p class="wn-when"></p><p class="wn-what"></p><button class="btn-quiet" hidden>Open the post</button></div></div>
+        <label class="wn-walk"><span>Walk through the posts</span><input type="range" min="0" max="${n - 1}" value="${at}"></label>` : ""}
+        <ul class="wn-key"><li><i class="k-reel"></i>A green petal is a Reel</li><li><i class="k-still"></i>A gold petal is a carousel or a photo</li><li><i class="k-extra"></i>A red petal on the rim is an extra post</li>
+          <li><i class="k-ring"></i>The rings are the slots: ${esc(names.slice().reverse().join(", then "))} in the middle</li><li><i class="k-day"></i>Once round is ${days} days, with a longer mark on Mondays</li></ul>
+        <p class="small muted">It shows what was made and when. It is not a score: reach, likes and followers never change it. Everyone at the desk sees the same petals, and the seal in the middle grows from your name.</p>
+      </div></div>`, (el) => {
+      const read = el.querySelector(".wn-read"), walk = el.querySelector(".wn-walk input");
+      const say = (i) => {
+        const p = posts[i];
+        if (!p || !read) return;
+        const pic = p.key ? mediaFor({ folder: p.key }, files)[0] : "", post = p.key && list.find((x) => folderOf(x) === p.key), b = read.querySelector("button");
+        read.querySelector(".thumb").innerHTML = pic ? thumbs.img(pic) : `<i class="fn ${p.reel ? "reel" : "still"}"></i>`;
+        thumbs.watch(read);
+        read.querySelector(".wn-when").textContent = `${dayLabel(p.day)}, ${names.includes(p.slot) ? p.slot : "extra"}. ${p.reel ? "Reel" : "Carousel or photo"}`;
+        read.querySelector(".wn-what").textContent = p.topic;
+        b.hidden = !post;
+        b.onclick = () => openPost(post, files, { list });
+        walk.value = i;
+        walk.setAttribute("aria-valuetext", `${dayLabel(p.day)}: ${p.topic}`);
+      };
+      const art = window.rxtWhole ? window.rxtWhole(el.querySelector(".wn-plate"), posts, at, (i) => say(i)) : null;
+      if (walk) walk.oninput = () => { say(Number(walk.value)); if (art) art.pick(Number(walk.value)); };
+      say(at);
+      window.rxtSeals?.();
+    });
+  }
+
+  // How many people the last posts reached, for those the bot has measured. The scale starts at nothing.
+  function reachBars(files) {
+    const m = (files.published || []).map((p) => ({ p, r: metricsFor(p, files, null).measured?.reach })).filter((x) => Number.isFinite(x.r)).slice(-12);
+    if (!m.length) return { n: 0, html: '<p class="rc-none">A bar is printed here three days after a post goes out, when the bot measures it.</p>' };
+    const top = Math.max(1, ...m.map((x) => x.r)), best = m.findIndex((x) => x.r === top);
+    return { n: m.length, html: `<div class="rc" style="--n:${m.length}">${m.map(({ p, r }, i) => `<button type="button" class="rc-bar${i === best ? " best" : ""}" data-key="${esc(folderOf(p))}" style="--h:${(r / top).toFixed(4)};--i:${i}" data-tip="${esc(`<b>${num(r)}</b> reached<br>${esc(dayLabel(whereDay(p)))}: ${esc(p.topic)}`)}" aria-label="${esc(`${num(r)} reached. ${dayLabel(whereDay(p))}: ${p.topic}`)}"><b>${num(r)}</b><i></i></button>`).join("")}</div>
+      <p class="rc-ends" aria-hidden="true"><span>${esc(dayLabel(whereDay(m[0].p)))}</span><span>${esc(dayLabel(whereDay(m[m.length - 1].p)))}</span></p>` };
+  }
+
+  // A switch shows at once that it is being set. It only turns over when the server has said yes and the page is drawn again.
+  const asking = (b, on = true) => { b.toggleAttribute("data-asking", on); if (on) b.setAttribute("aria-busy", "true"); else b.removeAttribute("aria-busy"); };
+  const fans = (n) => { const el = $("#followers"); if (el) el.textContent = el.dataset.t = num(n); };
+
   pages.overview = async function (v) {
     const o = await cached("/api/overview", 20), had = await peek("/api/posts"), live0 = await peek("/api/live");
     setOffset(o.schedule.utc_offset);
@@ -1190,7 +1252,8 @@
           <span class="badge ${WORD[c.st]}" data-say>${esc(says(c))}</span>
           <p class="cp-what">${x ? esc(x.topic) : c.st === "off" ? "Not in the slot plan" : c.ours ? `<a href="#/queue">${esc(c.ours.topic || "Our own upload")}</a>` : esc(planText(plan.slots[c.name], o.reels, c.name))}</p>
           ${x ? `<p class="cp-kind">${esc([cap(x.format || "carousel"), x.content_type || x.angle].filter(Boolean).join(", "))}</p>` : c.ours ? `<p class="cp-kind">Ours, ${esc(kindLabel(c.ours).toLowerCase())} from the queue</p>` : ""}</div>
-        ${pic ? `<button class="thumb cp-pic ${c.made ? "proof" : ""}" data-cover="${esc(pic)}" data-key="${esc(pic)}" aria-label="Open the ${esc(c.name)} post"></button>` : '<span class="cp-blank" aria-hidden="true"></span>'}
+        <div class="cp-art">${pic ? `<button class="thumb cp-pic ${c.made ? "proof" : ""}" data-cover="${esc(pic)}" data-key="${esc(pic)}" aria-label="Open the ${esc(c.name)} post"></button>` : `<span class="cp-blank" aria-hidden="true"><i class="fn ${plan.slots[c.name] && plan.slots[c.name].format === "carousel" ? "still" : "reel"}"></i></span>`}
+          ${c.p && c.p.at ? `<i class="cp-mark" aria-hidden="true"><b>${localHM(c.p.at)}</b>Posted</i>` : ""}</div>
       </article>`;
     }).join("");
     const extras = t.posts.filter((x) => !(s.slots || {})[whereSlot(x, s)]);
@@ -1204,28 +1267,37 @@
     const day = dayNow(o, t, plan.slots, draft), two = fortnight(o);
     const n = t.posts.length, of = Math.min(s.max_per_day || 3, Object.keys(plan.slots).length), face = draft || lastPost;
     const headline = !n && !of ? "No posts are planned today" : `${engraved(n)} <span>${n > of ? "posts are" : `of ${of} ${of === 1 ? "post" : "posts"} ${n === 1 ? "is" : "are"}`}<br>out today</span>`;
+    const allOut = Object.keys(plan.slots).length > 0 && Object.keys(plan.slots).every((x) => t.done.has(x));   // every slot of today has really posted
     const set = (id, name, says, control, kind) => `<div class="set set--${kind}"><div class="set-say"><h3 id="${id}-name">${name}</h3><p>${says}</p></div>${control}</div>`;
     const pickOf = (id, label, list, on, locked) => `<div class="seg" id="${id}" role="radiogroup" aria-label="${label}">${list.map(([k, l, more]) => `<button data-v="${k}" role="radio" aria-checked="${on === k}" class="${on === k ? "on" : ""}" ${locked ? "disabled" : ""}>${l}${more ? ` <small>${more}</small>` : ""}</button>`).join("")}</div>`;
 
     v.show(`
       <div class="today">
-      ${o.alerts && o.alerts.length ? `<div class="notice bad"><strong>${o.alerts.length} open alert${o.alerts.length > 1 ? "s" : ""} from the bot</strong>
-        <span>${o.alerts.slice(0, 3).map((a) => `${esc(alertName(a.title))}<span class="muted"> (${esc(ago(a.updated_at))})</span>`).join(", ")}. <a href="#/alerts">See alerts</a></span></div>`
-      : failed.length ? `<div class="notice bad"><strong>${failed.length} run${failed.length > 1 ? "s" : ""} failed in the last 2 days</strong><span><a href="#/runs">See Runs</a> for details.</span></div>` : ""}
-      ${o.rejectedReels ? `<div class="notice"><strong>${plural(o.rejectedReels, "rejected Reel")} to look at</strong><span>Finished, but not posted. <a href="#/posts">Watch on Posts</a> and publish by hand if you like ${o.rejectedReels > 1 ? "one" : "it"}.</span></div>` : ""}
       <section class="td-lead" id="day" aria-label="Today">
         <div class="td-say">
+          ${o.alerts && o.alerts.length ? `<div class="notice bad"><strong>${o.alerts.length} open alert${o.alerts.length > 1 ? "s" : ""} from the bot</strong>
+            <span>${o.alerts.slice(0, 3).map((a) => `${esc(alertName(a.title))}<span class="muted"> (${esc(ago(a.updated_at))})</span>`).join(", ")}. <a href="#/alerts">See alerts</a></span></div>`
+          : failed.length ? `<div class="notice bad"><strong>${failed.length} run${failed.length > 1 ? "s" : ""} failed in the last 2 days</strong><span><a href="#/runs">See Runs</a> for details.</span></div>` : ""}
+          ${o.rejectedReels ? `<div class="notice"><strong>${plural(o.rejectedReels, "rejected Reel")} to look at</strong><span>Finished, but not posted. <a href="#/posts">Watch on Posts</a> and publish by hand if you like ${o.rejectedReels > 1 ? "one" : "it"}.</span></div>` : ""}
           <p class="td-date"><b>${esc(new Date(`${t.day}T06:30:00Z`).toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" }))}</b> <span id="since"></span></p>
           <h1 class="td-h1${!n && !of ? " plain" : ""}">${headline}</h1>
           <p class="td-now"><strong id="day-line">${esc(day.line)}</strong> <span id="day-sub">${esc(day.sub)}</span></p>
-          ${draft ? `<div class="ask" id="draft"><p class="ask-kind">Waiting for your yes</p><h2>${esc(draft.topic)}</h2>
-            <p class="ask-meta">${esc(cap(draft.format || "carousel"))}, ${esc(draft.content_type || "")}, made for ${esc(draft.slot || "today")} ${esc(dayLabel(draft.local_day || draft.day).toLowerCase())}</p>
+          ${draft ? `<div class="ticket ask" id="draft"><button class="thumb tk-pic" data-cover="${esc(folderOf(draft))}" data-key="${esc(folderOf(draft))}" aria-label="Preview the draft"></button>
+            <div class="tk-say"><p class="ask-kind">Waiting for your yes</p><h2>${esc(draft.topic)}</h2>
+            <p class="ask-meta">${esc(cap(draft.format || "carousel"))}, ${esc(draft.content_type || "")}, made for ${esc(draft.slot || "today")} ${esc(dayLabel(draft.local_day || draft.day).toLowerCase())}</p></div>
             <div class="row"><button class="btn" id="draft-view">Preview${canPost() ? " and publish" : ""}</button>${canPost() ? '<button class="btn-quiet" id="draft-posted" title="You put it on Instagram yourself: the bot will not post it">Mark as posted</button>' : ""}</div></div>`
-          : canPost() ? '<div class="row td-go"><a class="btn" href="#/new">Make a new post</a></div>' : ""}
+          : `<div class="ticket ${lastPost ? "" : "ticket--blank"}">${lastPost ? `<button class="thumb tk-pic" data-cover="${esc(folderOf(lastPost))}" data-key="${esc(folderOf(lastPost))}" aria-label="Open the last post"></button>` : '<span class="tk-pic" aria-hidden="true"><i class="fn reel"></i></span>'}
+            <div class="tk-say"><p class="ask-kind">${lastPost ? `Last post, ${esc(ago(lastPost.at))}` : "A blank sheet"}</p><h2>${lastPost ? esc(lastPost.topic) : "The first post prints the first petal"}</h2></div>
+            ${canPost() ? '<div class="row td-go"><a class="btn" href="#/new">Make a new post</a></div>' : ""}</div>`}
         </div>
-        <div class="rose" id="rose" data-slots="${esc(JSON.stringify(cells.map((c) => ({ name: c.name, st: c.st, a: c.a, b: c.b, at: c.at, say: says(c) }))))}">
-          <canvas aria-hidden="true"></canvas>
-          ${face ? `<button class="thumb oval ${draft ? "proof" : ""}" ${draft ? 'id="draft-thumb"' : `data-key="${esc(folderOf(face))}"`} data-cover="${esc(folderOf(face))}" aria-label="${draft ? "Preview the draft" : "Open the last post"}: ${esc(face.topic)}"></button>` : ""}
+        <div class="plate" id="note" data-slots="${esc(slotOrder(s).join(","))}">
+          <div class="nt" aria-hidden="true"></div><i class="nt-cut" aria-hidden="true"></i>
+          <div class="rose" id="rose" data-slots="${esc(JSON.stringify(cells.map((c) => ({ name: c.name, st: c.st, a: c.a, b: c.b, at: c.at, say: says(c) }))))}">
+            <canvas aria-hidden="true"></canvas>
+            ${face ? `<button class="thumb oval ${draft ? "proof" : ""}" ${draft ? 'id="draft-thumb"' : `data-key="${esc(folderOf(face))}"`} data-cover="${esc(folderOf(face))}" aria-label="${draft ? "Preview the draft" : "Open the last post"}: ${esc(face.topic)}"></button>` : ""}
+            ${allOut ? `<span class="gold-seal" data-day="${t.day}" aria-hidden="true"><b>${n}</b><small>out today</small></span>` : ""}
+          </div>
+          <button type="button" class="nt-tag" id="note-open"><small>Your note</small><b id="note-count">One petal per post</b><span>See the whole note</span></button>
         </div>
       </section>
       <section class="td-strip" aria-label="Today's calendar">
@@ -1235,9 +1307,10 @@
         <div class="td-under"><p>${extras.length ? `Plus ${plural(extras.length, "extra post")} made with "Post anyway".` : `Times are in ${tzLabel()}. ${esc(o.brand || "RXT")}${o.handle ? `, ${esc(o.handle)}` : ""}.`}</p><a class="btn-quiet" href="#/slots">${canPost() ? "Change slots" : "See the slot plan"}</a></div>
       </section>
       <dl class="td-facts">
-        <div><dt>Last post</dt><dd><b>${lastPost ? esc(ago(lastPost.at)) : "None yet"}</b> <span>${lastPost ? esc(lastPost.topic) : ""}</span></dd></div>
-        <div><dt>The bot right now</dt><dd><b>${busy ? esc(runLabel(busy).wf) : "Idle"}</b> <span>${busy ? `<a href="#/runs">started ${esc(ago(busy.created_at))}</a>` : "checks every 30 min in each window"}</span></dd></div>
-        <div id="followers-tile" ${o.liveEnabled ? "" : "hidden"}><dt>Followers</dt><dd><b id="followers">${live0 && live0.account ? num(live0.account.followers_count) : "–"}</b> <span>live from Instagram</span></dd></div>
+        <div class="td-last"><dt>Last post</dt><dd><b>${lastPost ? esc(ago(lastPost.at)) : "None yet"}</b> <span>${lastPost ? esc(lastPost.topic) : ""}</span></dd></div>
+        <div class="td-bot${busy ? " busy" : ""}"><dt>The bot right now</dt><dd><b>${busy ? esc(runLabel(busy).wf) : "Idle"}</b> <span>${busy ? `<a href="#/runs">started ${esc(ago(busy.created_at))}</a>` : "checks every 30 min in each window"}</span></dd></div>
+        <div id="followers-tile" ${o.liveEnabled ? "" : "hidden"}><dt>Followers</dt><dd><b id="followers" class="eng" data-ink data-t="${live0 && live0.account ? num(live0.account.followers_count) : "–"}">${live0 && live0.account ? num(live0.account.followers_count) : "–"}</b> <span>live from Instagram</span></dd></div>
+        <div class="td-reach" id="reach"><dt>Reach</dt><dd></dd></div>
       </dl>
 
       <section class="latest" id="latest" aria-labelledby="latest-h"><div class="sec-head"><h2 id="latest-h">Latest posts</h2><a class="btn-quiet" href="#/posts">All posts</a></div>
@@ -1283,34 +1356,37 @@
           ? { title: "Switch to auto-publish?", body: "<p>The bot will publish each new post to Instagram as soon as it is made, up to 3 a day.</p>" + (draft ? "<p class=\"muted small\">The draft waiting now is not published by this; publish it from the Overview if you want it out.</p>" : ""), ok: "Switch to auto-publish" }
           : { title: "Switch to manual approval?", body: "<p>The bot keeps making posts on schedule, but each one waits on this Overview page. Someone previews it and presses <b>Publish</b> to send it to Instagram.</p><div class=\"callout warn\"><strong>Approve each draft before the next slot</strong>Only the newest draft can be published: when the next slot makes a new post, an unapproved draft is replaced.</div><p class=\"muted small\">This sets the AUTO_PUBLISH repository variable to false.</p>", ok: "Switch to manual approval" });
         if (!ok) return;
+        asking(b);
         try {
           await api("/api/autopublish", { method: "POST", body: { enabled: enable } });
           toast(enable ? "Auto-publish is on" : "Manual approval is on");
           bust();
           refresh();
-        } catch (e) { oops(e, 6000); }
+        } catch (e) { asking(b, false); oops(e, 6000); }
       };
     });
     document.querySelectorAll("#reel-model button").forEach((b) => {
       b.onclick = async () => {
         if (!isAdmin() || b.dataset.v === o.reelModel) return;
+        asking(b);
         try {
           await api("/api/reelmodel", { method: "POST", body: { model: b.dataset.v } });
           toast(`Reels now use ${b.dataset.v === "opus" ? "Opus" : "Sonnet"} first`);
           bust();
           refresh();
-        } catch (e) { oops(e, 6000); }
+        } catch (e) { asking(b, false); oops(e, 6000); }
       };
     });
     document.querySelectorAll("#reel-length button").forEach((b) => {
       b.onclick = async () => {
         if (!isAdmin() || b.dataset.v === o.reelLength) return;
+        asking(b);
         try {
           await api("/api/reellength", { method: "POST", body: { length: b.dataset.v } });
           toast(`New Reels are now ${b.dataset.v === "short" ? "15" : "24"} seconds`);
           bust();
           refresh();
-        } catch (e) { oops(e, 6000); }
+        } catch (e) { asking(b, false); oops(e, 6000); }
       };
     });
     if (bud) wireBudget(bud, o.reelModel, v);
@@ -1318,12 +1394,13 @@
       b.onclick = async () => {
         const enable = b.dataset.v === "true";
         if (!isAdmin() || ai.unknown || enable === ai.on) return;
+        asking(b);
         try {
           await api("/api/ailabel", { method: "POST", body: { enabled: enable } });
           toast(enable ? "New Reels carry the AI label" : "AI label is off for new Reels");
           bust();
           refresh();
-        } catch (e) { oops(e, 6000); }
+        } catch (e) { asking(b, false); oops(e, 6000); }
       };
     });
     document.querySelectorAll("#xpost button").forEach((b) => {
@@ -1336,18 +1413,24 @@
           ? { title: `Post Reels to ${name} too?`, body: `<p>Each new Reel goes to ${name} with the same video and caption, right after it is live on Instagram. Carousels stay on Instagram.</p><p class="muted small">It needs the GitHub secrets ${keys}. Until they are set, the bot skips ${name} and says why in the run's log; Instagram posts as usual.</p>`, ok: `Post to ${name}` }
           : { title: `Stop posting Reels to ${name}?`, body: `<p>New Reels will no longer go to ${name}. Reels already on ${name} stay there.</p>`, ok: "Stop" });
         if (!ok) return;
+        asking(b);
         try {
           await api("/api/crosspost", { method: "POST", body: { network: k, enabled: enable } });
           toast(enable ? `Reels now also go to ${name}` : `Reels no longer go to ${name}`);
           bust();
           refresh();
-        } catch (e) { oops(e, 6000); }
+        } catch (e) { asking(b, false); oops(e, 6000); }
       };
     });
     // pictures, latest posts and followers: at once when they are here already, otherwise as they arrive
     const pictures = (files) => {
       if (!v.live() || !$("#latest-posts")) return;
-      const list = postList(files, o.schedule), few = list.slice(0, 6);
+      const list = postList(files, o.schedule), few = list.slice(0, 6), made = notePosts(files, o.schedule), reach = reachBars(files);
+      $("#note")._posts = made;
+      $("#note")._open = (at) => openNote(made, files, o.schedule, at);
+      $("#note-open").onclick = () => openNote(made, files, o.schedule);
+      $("#note-count").textContent = made.length ? noteCount(made) : "No posts yet";
+      $("#reach").innerHTML = `<dt>${reach.n > 1 ? `Reach of the last ${reach.n} measured posts` : "Reach"}</dt><dd>${reach.html}</dd>`;
       page.querySelectorAll("[data-cover]").forEach((b) => {
         b.innerHTML = thumbs.img(mediaFor({ folder: b.dataset.cover }, files)[0]);
         b.removeAttribute("data-cover");
@@ -1366,16 +1449,16 @@
       thumbs.watch(page);
     };
     if (draft) {
-      $("#draft-thumb").onclick = $("#draft-view").onclick = () => toast("One moment: the preview is still loading");
+      $("#draft-thumb").onclick = $("#draft-view").onclick = $("#draft .tk-pic").onclick = () => toast("One moment: the preview is still loading");
       if ($("#draft-posted")) $("#draft-posted").onclick = () => markDraftPosted(draft);
     }
     if (had) pictures(had);
     cached("/api/posts", 30).then((files) => { if (files !== had) pictures(files); }).catch((e) => {
       if (!v.live() || had) return;
       $("#latest-posts").innerHTML = `<p class="error small">${esc(e.message)}</p>`;
-      if (draft) $("#draft-thumb").onclick = $("#draft-view").onclick = () => openPost({ ...draft, draft: true }, { folders: {}, rawBase: "" }, { onPublish: canPost() ? () => publishDraft(o, draft) : null });
+      if (draft) $("#draft-thumb").onclick = $("#draft-view").onclick = $("#draft .tk-pic").onclick = () => openPost({ ...draft, draft: true }, { folders: {}, rawBase: "" }, { onPublish: canPost() ? () => publishDraft(o, draft) : null });
     });
-    if (o.liveEnabled) cached("/api/live", 300).then((l) => { if (l.account && v.live() && $("#followers")) { $("#followers").textContent = num(l.account.followers_count); sinceLast(o, l); } }).catch(() => {});
+    if (o.liveEnabled) cached("/api/live", 300).then((l) => { if (l.account && v.live() && $("#followers")) { fans(l.account.followers_count); sinceLast(o, l); } }).catch(() => {});
     // The clock on the day's bar moves by itself; the page asks for news only while the bot is working.
     every(30000, () => {
       const n = $(".track-now");

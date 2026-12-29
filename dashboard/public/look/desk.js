@@ -2,6 +2,7 @@
 // the page's own controls, so the desk works the same without it. People who ask for less motion get the finished print, still.
 //  1 small tools  2 clock, light and dark, header, tab bar  3 pictures as proofs  4 letters and buttons that lean to the mouse
 //  5 the day's rosette and its line  6 the last 14 days  7 the budget coin  8 the numbering machine (New post)  9 hands, coins  10 seals and tracks  11 coin stacks (Analytics)
+//  "Your note" and the rest of the Overview's drawing is in look/note.js, fetched the first time someone is at the desk.
 (function () {
   "use strict";
   var page = document.getElementById("page");
@@ -68,7 +69,7 @@
     });
   });
   // a group remembers the page you used last in it
-  var visited = {};
+  var visited = {}, glide = null;
   function remember() {
     var g = body.dataset.group, r = body.dataset.route;
     if (!g || !r) return;
@@ -77,6 +78,8 @@
     var row = $(".dh-top.on ~ .dh-sub"), a = row && $("a.active", row);
     if (row && a && row.scrollWidth > row.clientWidth) row.scrollTo({ left: a.offsetLeft - (row.clientWidth - a.offsetWidth) / 2, behavior: "auto" });
     // the coin rolls along the tab bar to the word you chose: it turns as far as it travels
+    var top = $(".dh-top.on"), nav = $(".dh-nav");
+    if (top && nav && top.offsetWidth) { if (!glide) { glide = make("i", "dh-glide"); nav.appendChild(glide); nav.classList.add("threaded"); } glide.style.setProperty("--x", top.offsetLeft - nav.offsetLeft + "px"); glide.style.setProperty("--w", top.offsetWidth / 100); }
     var bar = $(".tabbar"), on = bar && $("a.on", bar), coin = bar && $(".tab-coin", bar);
     if (on && coin && bar.offsetWidth) { var x = on.offsetLeft + on.offsetWidth / 2; coin.style.setProperty("--x", x + "px"); coin.style.setProperty("--r", (x / 15 * 57.3).toFixed(0) + "deg"); }
   }
@@ -107,7 +110,7 @@
         if (!img.isConnected || !img.naturalWidth || $(":scope > canvas", box)) return;
         var cv = make("canvas"), w = img.clientWidth, h = img.clientHeight;
         if (!w || !h) return;
-        try { cut(img, cv, w, h, dark() ? "#0b4a33" : inks().green); box.appendChild(cv); } catch (e) { /* the picture itself stays */ }
+        try { cut(img, cv, w, h, "#0b4a33"); box.appendChild(cv); } catch (e) { /* the picture itself stays */ }
       };
       if (img.complete && img.naturalWidth) go(); else img.addEventListener("load", go, { once: true });
     });
@@ -184,7 +187,7 @@
     var parts = slots.map(function (s, i) { return { s: s, a: -Math.PI / 2 + i * TAU / n, w: TAU / n, full: 0, pale: 0, out: 0, tf: 0, tp: 0, to: 0, st: "", say: s.say }; });
     function plate(draw) { var c = document.createElement("canvas"), k = c.getContext("2d"); c.width = c.height = cv.width; k.translate(c.width / 2, c.height / 2); k.lineJoin = "round"; draw(k); return c; }
     function cutPlates() {
-      var ink = inks(), wide = Math.max(0.9 * d, R / 430), cuts = LATHE.map(function (s) { return curves(R, s); });
+      var ink = inks(box), wide = Math.max(0.9 * d, R / 430), cuts = LATHE.map(function (s) { return curves(R, s); });
       plates = { ink: ink,
         full: plate(function (k) { LATHE.forEach(function (s, i) { lathe(k, R, s, ink[s[8]], wide, 0.95, cuts[i]); }); }),
         pale: plate(function (k) { LATHE.forEach(function (s, i) { lathe(k, R, s, ink.leaf, wide * 0.84, 0.4, cuts[i]); }); }),
@@ -544,8 +547,22 @@
   var stackW = 0; window.addEventListener("resize", function () { if (stacks && stacks.box.isConnected && stacks.box.clientWidth !== stackW) { stackW = stacks.box.clientWidth; stacks.size(); } });
 
   // ================================================================ a page has been drawn: dress it
+  window.rxtDesk = { page: page, $: $, all: all, make: make, inks: inks, fit: fit, dpr: dpr, clamp: clamp, ease: ease, still: still, dark: dark, small: small, fine: fine, lathe: lathe, curves: curves, onMode: onMode };
+  var asked = false, opened = false;
+  // Your own seal, grown from your name, beside it in the header.
+  function sign() {
+    var who = $("#me .who"), name = who && $(".name", who);
+    if (name && !$(".seal", who)) { var c = make("canvas", "seal"); c.dataset.seal = name.textContent; who.appendChild(c); }
+  }
   function dress() {
     if (!inApp()) return;
+    if (!asked) { asked = true; var s = document.createElement("script"); s.src = "/look/note.js"; document.head.appendChild(s); }
+    var day = $(".today", page);
+    if (day && page.classList.contains("enter")) {                // the full entrance once in a visit; after that only a short one
+      var been = opened; try { been = been || !!window.sessionStorage.getItem("rxt-day"); window.sessionStorage.setItem("rxt-day", "1"); } catch (e) { /* private mode */ }
+      day.classList.add(been && !day._first ? "again" : "first"); if (!been) day._first = true; opened = true;
+    }
+    sign();
     tick(); remember(); labelMode(); magnet(); proofs(page);
     var r = $("#rose"), line = $(".td-line");
     if (r && !r._rose) { r._rose = rose = new Rose(r); if (line) DayLine(line, rose); }
@@ -553,6 +570,7 @@
     window.rxtSeals(); window.rxtWave();
     var prints = all(".fn-day button.fn"); if (prints.length && $("#fort-look") && prints[prints.length - 1].dataset.pic !== undefined && !$("#fort-look")._f) look(prints[prints.length - 1]);
     here();
+    if (window.rxtDay) window.rxtDay();
   }
   window.rxtDress = dress;                                     // app.js calls it when the pictures have arrived
   document.addEventListener("rxt:page", dress);
