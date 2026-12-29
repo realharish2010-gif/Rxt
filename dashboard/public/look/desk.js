@@ -442,7 +442,7 @@
   function seed(t) { var h = 2166136261; for (var i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 16777619); } return function () { h = Math.imul(h ^ (h >>> 15), 2246822507); h = Math.imul(h ^ (h >>> 13), 3266489909); return ((h ^= h >>> 16) >>> 0) / 4294967296; }; }
   window.rxtSeals = function () {
     all("canvas.seal", inApp() ? document : page).forEach(function (cv) {
-      var w = cv.clientWidth, name = cv.dataset.seal || "", key = name + w + dark(); if (!w || cv._key === key) return; cv._key = key;
+      var w = cv.clientWidth, name = cv.dataset.seal || "", key = name + w + dark(); (window.__seal = window.__seal || []).push([Math.round(performance.now()), name, w, getComputedStyle(cv).display, getComputedStyle(cv.parentNode).display, root.className].join(" ")); if (!w || cv._key === key) return; cv._key = key;
       var d = fit(cv, w, w), g = cv.getContext("2d"), ink = inks(cv), n = seed("rxt" + name), R = cv.width / 2 - d, set = [ink.leaf, ink.gold, ink.red, ink.green], a = Math.floor(n() * 4), b = (a + 1 + Math.floor(n() * 3)) % 4;
       g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, cv.width, cv.height); g.translate(cv.width / 2, cv.height / 2);
       if (!name) { g.setLineDash([3 * d, 4 * d]); g.strokeStyle = ink.rule; g.lineWidth = d; [0.99, 0.6, 0.24].forEach(function (r) { g.beginPath(); g.arc(0, 0, R * r, 0, TAU); g.stroke(); }); g.setLineDash([]); return; }
@@ -544,6 +544,7 @@
 
   // ================================================================ a page has been drawn: dress it
   function dress() {
+    (window.__seal = window.__seal || []).push("dress " + Math.round(performance.now()) + " " + inApp() + " " + document.querySelectorAll("canvas.seal").length);
     if (!inApp()) return;
     tick(); remember(); labelMode(); magnet(); proofs(page);
     var r = $("#rose"), line = $(".td-line");
