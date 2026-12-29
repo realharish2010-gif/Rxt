@@ -155,6 +155,9 @@
         })(queue.shift());
       })();
     }, "160% 0px");
+    function whole(x) { var n = Math.round(x); for (var d = 0; d < N; d++) { if (frames[n - d]) return n - d; if (frames[n + d]) return n + d; } return n; }   // the nearest picture that is here (phones have every other one)
+    var rest = 0, drop = 0;
+    sizers.push(function () { var a = crisp.getBoundingClientRect(), b = stage.getBoundingClientRect(); drop = small.matches ? Math.max(0, b.height * 0.52 - (a.top - b.top + a.height / 2)) : 0; });
     function draw(x) {
       if (!ready) return;
       var lo = Math.floor(x), hi = lo + 1; while (lo > 0 && !frames[lo]) lo--; while (hi < N - 1 && !frames[hi]) hi++; if (!frames[lo]) lo = hi; if (hi > N - 1 || !frames[hi]) hi = lo;
@@ -167,11 +170,12 @@
       var want = clamp((vh * 0.5 - t) / (vh * 0.5 + room * 0.62), 0, 1);
       p += (want - p) * (1 - Math.exp(-dt / 0.08)); press += ((pressing ? 1 : 0) - press) * (1 - Math.exp(-dt / (pressing ? 0.16 : 0.42)));
       var q = clamp(p * (1 - press * 0.62), 0, 1); at = q * (N - 1);
-      if (Math.abs(want - p) < 0.003 && Math.abs((pressing ? 1 : 0) - press) < 0.01) at += (Math.round(at) - at) * 0.5;      // it settles on a whole picture, so it is sharp at rest
+      var calm = Math.abs(want - p) < 0.003 && Math.abs((pressing ? 1 : 0) - press) < 0.01;                                    // once it stops it settles on a whole picture, so it is sharp at rest
+      rest += ((calm ? 1 : 0) - rest) * (1 - Math.exp(-dt / (calm ? 0.12 : 0.05))); if (calm && rest > 0.99) rest = 1; at += (whole(at) - at) * rest;
       draw(at);
-      var big = small.matches ? 1.34 : 1.1, sc = big + (1 - big) * smooth(0, 0.92, p) , mv = "scale(" + sc.toFixed(4) + ")"; if (mv !== tf) box.style.transform = tf = mv;
+      var big = small.matches ? 1.34 : 1.1, sc = big + (1 - big) * smooth(0, 0.92, p) , mv = "translate3d(0," + (drop * (1 - smooth(0.2, 0.86, p))).toFixed(1) + "px,0) scale(" + sc.toFixed(4) + ")"; if (mv !== tf) box.style.transform = tf = mv;
       flatten.classList.toggle("is-flat", q > 0.985); stage.classList.toggle("is-read", p > 0.62);
-      return Math.abs(want - p) > 0.0008 || Math.abs((pressing ? 1 : 0) - press) > 0.002 || Math.abs(at - shown) > 0.02 && ready;
+      return Math.abs(want - p) > 0.0008 || Math.abs((pressing ? 1 : 0) - press) > 0.002 || calm && rest < 1;
     });
     box.addEventListener("pointerdown", function (e) { if (e.button) return; pressing = true; wake(); });
     ["pointerup", "pointercancel", "blur"].forEach(function (n) { window.addEventListener(n, function () { if (pressing) { pressing = false; wake(); } }); });
