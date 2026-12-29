@@ -3473,7 +3473,138 @@
     "objective": "educate"
    },
    "tags_by": "gemini"
+  },
+  "17992462466887886": {
+   "topic": "Two debts, the same ₹10,000 a month: clearing the small phone loan first against clearing the costly card bill first",
+   "hook": "Same ₹1,40,000 debt",
+   "template": "reel",
+   "content_type": "worked example with numbers",
+   "angle": "educational",
+   "slot": "evening",
+   "post_time": "20:00",
+   "local_day": "2026-12-29",
+   "format": "reel",
+   "reel_genre": "who-wins",
+   "reel_visual_style": "retro-tv",
+   "reel_style_by": "genre",
+   "reel_engine": "blender",
+   "reel_director": "claude",
+   "reel_format": "Yaaru jeyippa? (Who wins?): a debt race on a 90s TV game show, Episode 3",
+   "follow_up_of": "18117185186281353",
+   "reel_length": "own",
+   "patterns": [
+    "open-with-a-bold-claim"
+   ],
+   "run_id": "52512372445",
+   "forced": false,
+   "media_id": "17992462466887886",
+   "folder": "2026-12-29_114004",
+   "published_at": "2026-12-29T14:30:49+00:00",
+   "idea": "Same ₹40,000 phone loan and ₹1,00,000 card bill; Kaasu closes the small one first and celebrates, Velli goes for the costly one and pays ₹6,061 less interest.",
+   "set": "A 90s TV debt-race floor (violet drapes, teal lacquer wall with neon chevrons, two bulb-edged podiums carrying lit debt columns); a pink teleshopping phone showroom with a giant phone on a plinth; a dark counting room with a wall of CRT televisions and two coin towers; a red-and-gold weighing show with a giant brass balance.",
+   "spine": "Kaasu and Velli each owe ₹1,40,000 and each pay ₹10,000 a month to clear it, so Kaasu goes for the small phone loan first and Velli for the costly card bill, so in month 9 Kaasu closes a loan and celebrates, BUT Kaasu still owes ₹77,161 while Velli owes only ₹75,010, because the card kept charging more, so by the end Kaasu has paid ₹39,087 interest and Velli ₹33,026, so Velli wins by ₹6,061.",
+   "on_screen": [
+    "Episode 3",
+    "Kaasu:\nphone first",
+    "Velli:\ncard first",
+    "₹40,000 phone loan\n+ ₹1,00,000 card bill",
+    "₹10,000 a month each.\nWho wins?",
+    "18 months. Example rates: phone 15%, card 36% a year",
+    "Month 9:\nKaasu closes a loan!",
+    "Kaasu owes ₹77,161",
+    "Velli owes ₹75,010",
+    "Kaasu's interest: ₹39,087",
+    "Velli's interest: ₹33,026",
+    "Velli wins by ₹6,061!",
+    "Kaasu 2 - 1 Velli",
+    "Next: no-cost EMI\nor pay full?"
+   ],
+   "voiceover": [
+    "Same debt. One lakh forty thousand.",
+    "Phone first!",
+    "Card first.",
+    "Ten thousand a month. Who wins?",
+    "Month nine. Kaasu closes a loan!",
+    "But Kaasu still owes more.",
+    "Velli wins, by six thousand and sixty-one!",
+    "Next: no-cost E M I, or pay full?"
+   ],
+   "cta": "Velli wins by ₹6,061!",
+   "caption": "Team Kaasu or Team Velli? 🪙\nSame ₹40,000 phone loan + ₹1,00,000 card bill, ₹10,000 a month on both. Kaasu cleared the phone first: ₹39,087 interest. Velli cleared the card first: ₹33,026, so ₹6,061 less.\nExample rates (phone 15%, card 36% a year), card minimum due taken as 5%, phone EMI ₹2,000, no new card spends; fees, tax and rate changes left out.\nFollow RXT for episode 4: no-cost EMI or pay full?\n#RXT #YaaruJeyippa #DebtFree #CreditCard #MoneyTips",
+   "duration_s": 19.0,
+   "idea_scores": [
+    {
+     "concept": "Two debts, same ₹10,000 a month: Kaasu clears the small phone loan first, Velli the costly card bill first; Velli pays ₹6,061 less.",
+     "scores": {
+      "past_results": 7,
+      "audience_relevance": 9,
+      "trend_fit": 7,
+      "shareability": 8,
+      "save_value": 9,
+      "educational_value": 9,
+      "brand_fit": 10,
+      "growth_potential": 8
+     },
+     "total": 67,
+     "reason": "Both choices feel sensible, Kaasu seems ahead when a loan closes first, and phone EMI plus card bill is everyday for young earners. The series had the last hit (1556 views); no data for debt races."
+    },
+    {
+     "concept": "Home loan bonus: Kaasu lowers the EMI with a ₹2 lakh bonus, Velli keeps the EMI and shortens the tenure.",
+     "scores": {
+      "past_results": 6,
+      "audience_relevance": 6,
+      "trend_fit": 6,
+      "shareability": 6,
+      "save_value": 8,
+      "educational_value": 9,
+      "brand_fit": 9,
+      "growth_potential": 6
+     },
+     "total": 56,
+     "reason": "A big, surprising gap but few of our viewers have a home loan yet. No data."
+    },
+    {
+     "concept": "No-cost EMI with a processing fee against paying the phone in full.",
+     "scores": {
+      "past_results": 6,
+      "audience_relevance": 9,
+      "trend_fit": 7,
+      "shareability": 7,
+      "save_value": 7,
+      "educational_value": 7,
+      "brand_fit": 9,
+      "growth_potential": 7
+     },
+     "total": 59,
+     "reason": "Very relatable but the gap is small; kept as the next episode. No data."
+    }
+   ],
+   "levers": {
+    "hook_type": "relatable situation",
+    "structure": "comparison",
+    "cta_type": "question to comment",
+    "topic_cluster": "debt and loans",
+    "objective": "educate",
+    "test": "Camera test: cutting pace fast, a new shot about every 1.6 s.",
+    "opportunity": null
+   },
+   "genre": "who-wins",
+   "style": "retro-tv",
+   "music": "blessed",
+   "record": "full",
+   "target_audience": "RXT is a financial health clinic. It helps individuals build financial health through simple financial education and guidance: budgeting, saving, debt, credit, emergency funds, insurance basics, and making informed money decisions. The audience is everyday people who feel unsure about money and want",
+   "permalink": "https://www.instagram.com/reel/DhiS7W3KZje/",
+   "posted_at": "2026-12-29T14:30:43+00:00",
+   "tag_answers": 1,
+   "tags": {
+    "hook_type": "shocking number",
+    "structure": "comparison",
+    "cta_type": "question to comment",
+    "topic_cluster": "debt and loans",
+    "objective": "educate"
+   },
+   "tags_by": "gemini"
   }
  },
- "updated": "2026-12-29T10:39:20+00:00"
+ "updated": "2026-12-29T15:10:14+00:00"
 }

@@ -84,7 +84,7 @@
      "confidence": "medium",
      "range80": [
       1.07,
-      1.35
+      1.36
      ],
      "posts": [
       "18124821218065305",
@@ -105,12 +105,12 @@
     {
      "option": "under 20 s",
      "goal": "views",
-     "estimate": 1.47,
+     "estimate": 1.48,
      "n": 7,
      "confidence": "medium",
      "range80": [
       1.02,
-      2.13
+      2.14
      ],
      "posts": [
       "18062450498569203",
@@ -130,7 +130,7 @@
      "confidence": "medium",
      "range80": [
       1.05,
-      1.32
+      1.33
      ],
      "posts": [
       "18062450498569203",
@@ -331,5 +331,5 @@
   }
  ],
  "explore_share": 0.33,
- "updated": "2026-12-29T10:39:20+00:00"
+ "updated": "2026-12-29T15:10:14+00:00"
 }

@@ -1,0 +1,57 @@
+{
+ "voice": "en-US-AndrewMultilingualNeural",
+ "duration": 19.0,
+ "lines": [
+  {
+   "t": 0.1,
+   "say": "Same debt. One lakh forty thousand.",
+   "seconds": 2.31,
+   "ends": 2.41
+  },
+  {
+   "t": 2.55,
+   "who": "kaasu",
+   "say": "Phone first!",
+   "seconds": 0.81,
+   "ends": 3.36
+  },
+  {
+   "t": 3.5,
+   "who": "velli",
+   "say": "Card first.",
+   "seconds": 0.92,
+   "ends": 4.42
+  },
+  {
+   "t": 4.6,
+   "say": "Ten thousand a month. Who wins?",
+   "seconds": 1.93,
+   "ends": 6.53
+  },
+  {
+   "t": 6.75,
+   "say": "Month nine. Kaasu closes a loan!",
+   "seconds": 2.15,
+   "ends": 8.9
+  },
+  {
+   "t": 9.1,
+   "say": "But Kaasu still owes more.",
+   "seconds": 1.41,
+   "ends": 10.51
+  },
+  {
+   "t": 12.95,
+   "say": "Velli wins, by six thousand and sixty-one!",
+   "seconds": 2.61,
+   "ends": 15.56
+  },
+  {
+   "t": 16.15,
+   "say": "Next: no-cost E M I, or pay full?",
+   "seconds": 2.81,
+   "ends": 18.96,
+   "problem": "runs 0.08 s into the end of the Reel (fits after a small speed-up)"
+  }
+ ]
+}

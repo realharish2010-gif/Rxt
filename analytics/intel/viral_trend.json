@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated_at": "2026-12-29T10:39:20+00:00",
+ "updated_at": "2026-12-29T15:10:14+00:00",
  "reels": 2,
  "measured": 2,
  "other_reels": 13,
@@ -8,15 +8,15 @@
  "views_effect": {
   "n": 2,
   "weight": 2,
-  "raw": 7.06,
-  "estimate": 2.19,
+  "raw": 7.19,
+  "estimate": 2.2,
   "range80": [
-   1.32,
-   3.61
+   1.33,
+   3.64
   ],
   "range95": [
-   1.01,
-   4.71
+   1.02,
+   4.74
   ],
   "direction": "better",
   "confidence": "low"
@@ -115,5 +115,5 @@
    "score": 8.37
   }
  ],
- "updated": "2026-12-29T10:39:20+00:00"
+ "updated": "2026-12-29T15:10:14+00:00"
 }
