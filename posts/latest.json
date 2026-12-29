@@ -59,5 +59,10 @@
     "model": "opus"
   },
   "run_id": "52586798989",
-  "posted": true
+  "posted": true,
+  "crossposts": {
+    "facebook": {
+      "id": "2267296420883256"
+    }
+  }
 }
