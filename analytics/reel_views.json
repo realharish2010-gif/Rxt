@@ -441,7 +441,9 @@
     "permalink": "https://www.instagram.com/reel/DhNG3KzjJ9C/",
     "caption": "If you could restart your financial journey today, what would you do differently?\n\nWould you:\n\nControl unnecessary expenses?\n\nAvoid past financial mistakes?\n\nMake more informed investment decisions?\n\nStart planning your financial goals earlier?\n\nWe cannot change our past financial decisions. But we can learn from them and make better choices moving forward.\n\nA Better Financial Future Starts with B",
     "views_1d": 58,
-    "views_1d_age": 1.0
+    "views_1d_age": 1.0,
+    "views_7d": 62,
+    "views_7d_age": 7.0
   },
   "18082291937765050": {
     "media_id": "18082291937765050",
@@ -455,7 +457,9 @@
     "reel_visual_style": "retro-tv",
     "reel_format": "Red flag, green flag round on a 90s TV dating show: hidden-camera clips of one first date, each judged in the studio when the giant heart arch floods red or green",
     "views_1d": 1091,
-    "views_1d_age": 1.0
+    "views_1d_age": 1.0,
+    "views_7d": 1096,
+    "views_7d_age": 7.0
   },
   "17921816763470955": {
     "media_id": "17921816763470955",
@@ -483,7 +487,9 @@
     "reel_visual_style": "inked-cutout",
     "reel_format": "Time traveller, mini story with a twist",
     "views_1d": 170,
-    "views_1d_age": 1.1
+    "views_1d_age": 1.1,
+    "views_7d": 179,
+    "views_7d_age": 7.1
   },
   "17963280165018177": {
     "media_id": "17963280165018177",
@@ -642,5 +648,19 @@
     "caption": "We always make sure our family's needs are taken care of. But what about our own needs?\n\nWe prioritise our children's education, family expenses and everyone's happiness. But sometimes, we keep postponing things that matter to us.\n\nYour health. Your learning. Your personal happiness. Your dreams.\n\nRemember, taking care of yourself isn't selfish. It's an important part of a balanced financial life.",
     "views_1d": 92,
     "views_1d_age": 1.0
+  },
+  "18131504680905356": {
+    "media_id": "18131504680905356",
+    "posted_at": "2026-12-27T19:19:45+00:00",
+    "permalink": "https://www.instagram.com/reel/Dhdqaf8qv2I/",
+    "caption": "Everyone in Kavya's town was in on the secret. What's the weirdest 'double your money' message YOU have ever got?\nSend this to the relative who keeps forwarding 'guaranteed' schemes.\nFollow RXT for better financial health\n#ScamAlert #MoneySafety #PersonalFinanceIndia #FinancialLiteracy\n\nMountain scenery: © swisstopo\n\nEducational content only. This is not personalised financial advice.",
+    "topic": "Scam exposed: a secret double-money plan where each 'profit' is the next person's deposit",
+    "hook": "IN THIS TOWN, everyone knows the secret except me",
+    "folder": "2026-12-27_171413",
+    "reel_genre": "scam-exposed",
+    "reel_visual_style": "photorealism",
+    "reel_format": "Scam exposed, before and after",
+    "views_1d": 202,
+    "views_1d_age": 1.2
   }
 }

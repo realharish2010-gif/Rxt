@@ -1786,5 +1786,34 @@
       "role": "The crop and complaint sit on the lead-in, and the full photo lands on the beat. An original track with a clear drop can do the same job, since the remix is someone else's copyrighted music.",
       "needed": false
     }
+  },
+  {
+    "day": "2026-12-29",
+    "topic": "A \u20b930-a-day emergency cushion that lets Shanti say no to a salary advance",
+    "template": "reel",
+    "content_type": "worked example with numbers",
+    "hook_style": null,
+    "topic_area": null,
+    "angle": "educational",
+    "format": "reel",
+    "hook": "My maid refused my advance.",
+    "reel_genre": "big-number",
+    "genre_turn": "proven",
+    "reel_length": "long",
+    "hook_mark": 73.0,
+    "opening": "original",
+    "patterns": [
+      "opening-pairs-things-that-don-t-belong",
+      "information-performed-by-characters"
+    ],
+    "spare": true,
+    "reel_visual_style": "photorealism",
+    "reel_style_by": "genre",
+    "reel_engine": "blender",
+    "reel_director": "claude",
+    "reel_format": "The big number, told as a courtroom debate: a rejected advance slip sues, a \u20b930 coin testifies",
+    "local_day": "2026-12-29",
+    "slot": "midday",
+    "post_time": "12:30"
   }
 ]
