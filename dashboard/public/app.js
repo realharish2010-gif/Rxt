@@ -3087,7 +3087,7 @@
     const kinds = [["", "All"], ["reel", "Reels"], ["carousel", "Carousels"], ["image", "Photos"]].filter(([k]) => !k || k === ui.format || all.some((p) => (p.format || "carousel") === k));
     v.show(`<div class="posts-page">
       <section class="pl-head"><h1>${all.length ? `${engraved(all.length)} <span>${all.length === 1 ? "post" : "posts"} printed so far</span>` : "<span>Every post</span>"}</h1>
-        <div class="pl-more"><p>Press one to see its slides or Reel, caption and numbers. In each sheet the two largest stamps reached the most people.</p></div></section>
+        <div class="pl-more"><p>Press one to see its slides or Reel, caption and numbers. Out of every dozen, the large stamp reached the most people.</p></div></section>
       ${(files.rejected || []).length ? `<section class="po-held" id="rejected" aria-labelledby="rej-h"><div class="po-held-say"><h2 id="rej-h">Rejected Reels</h2><p>The bot finished these but a check or Instagram turned them down. Watch one, read why, and publish it by hand if you still want it. They are never posted by themselves.</p></div>
         <div class="post-grid compact" id="rejected-grid">${files.rejected.map((p) => postCard(p, files, null)).join("")}</div></section>` : ""}
       <div class="filters po-find">
@@ -3107,7 +3107,10 @@
       if (drawn >= list.length) return;
       const part = list.slice(drawn, drawn + STEP);
       drawn += part.length;
-      if (part.length > 9) part.map((p) => [p, numsOf(p)?.reach || 0]).filter((x) => x[1]).sort((a, b) => b[1] - a[1]).slice(0, 2).forEach(([p]) => bigs.add(p));   // two larger stamps to a sheet: the ones most people saw
+      for (let i = 0; i + 9 <= part.length; i += 12) {   // one larger stamp to a dozen: the post most people saw
+        const top = part.slice(i, i + 12).filter((p) => numsOf(p)?.reach).sort((a, b) => numsOf(b).reach - numsOf(a).reach)[0];
+        if (top) bigs.add(top);
+      }
       grid.insertAdjacentHTML("beforeend", part.map((p) => postCard(p, files, live, bigs.has(p))).join(""));
       thumbs.watch(grid);
       wirePostCards(grid, list, files);
@@ -3171,8 +3174,8 @@
         ${at0 >= 0 && list.length > 1 ? `<div class="post-nav"><button data-to="prev" ${prev ? "" : "disabled"}>Newer</button><span>${at0 + 1} of ${list.length}</span><button data-to="next" ${next ? "" : "disabled"}>Older</button></div>` : ""}
         <div class="frame-wrap"><div class="frame ${isReel ? "reel" : ""}" id="frame">${imgs[0] ? `<img src="${esc(imgs[0])}" alt="Slide 1">` : '<span class="muted">No preview</span>'}</div>
           ${isReel && (!p.rejected || p.rejected.video) ? `<button class="reel-play-btn" id="play" aria-label="Play the Reel (loads the video from GitHub, kept 30 days)" title="Play the Reel"></button>` : ""}
-          ${!isReel && imgs.length > 1 ? `<button class="nav-arrow prev" data-step="-1" aria-label="Previous slide">‹</button><button class="nav-arrow next" data-step="1" aria-label="Next slide">›</button><span class="slide-count" id="slide-count">1 / ${imgs.length}</span>` : ""}</div>
-        ${!isReel && imgs.length > 1 ? `<div class="strip">${imgs.map((u, i) => `<button data-i="${i}" class="${i ? "" : "on"}" aria-label="Slide ${i + 1}"><img src="${esc(u)}" alt=""></button>`).join("")}</div>` : ""}
+          ${!isReel && imgs.length > 1 ? `<span class="slide-count" id="slide-count">1 / ${imgs.length}</span>` : ""}</div>
+        ${!isReel && imgs.length > 1 ? `<div class="pw-turn"><button class="nav-arrow prev" data-step="-1" aria-label="Previous slide">‹</button><div class="strip">${imgs.map((u, i) => `<button data-i="${i}" class="${i ? "" : "on"}" aria-label="Slide ${i + 1}"><img src="${esc(u)}" alt=""></button>`).join("")}</div><button class="nav-arrow next" data-step="1" aria-label="Next slide">›</button></div>` : ""}
         ${isReel ? `<div class="reel-status small" id="reel-status"></div>` : ""}
       </div>
       <div class="pw-say">
@@ -3195,9 +3198,9 @@
         <dl class="kv">
           <dt>When</dt><dd>${p.at ? esc(fmtDate(p.at)) + " " + tzLabel() : esc(dayLabel(whereDay(p)))}</dd>
           ${p.hook ? `<dt>Hook</dt><dd>${esc(p.hook)}</dd>` : ""}
-          ${p.hook_style ? `<dt>Hook style</dt><dd>${esc(p.hook_style)}</dd>` : ""}
-          ${p.topic_area ? `<dt>Topic area</dt><dd>${esc(p.topic_area)}</dd>` : ""}
-          ${p.template && p.template !== "reel" ? `<dt>Design</dt><dd>${esc(p.template)}</dd>` : ""}
+          ${p.hook_style ? `<dt>Hook style</dt><dd>${esc(cap(p.hook_style))}</dd>` : ""}
+          ${p.topic_area ? `<dt>Topic area</dt><dd>${esc(cap(p.topic_area))}</dd>` : ""}
+          ${p.template && p.template !== "reel" ? `<dt>Design</dt><dd>${esc(cap(p.template))}</dd>` : ""}
           ${p.trend && p.trend.headline ? `<dt>Trend</dt><dd>${p.trend.link && /^https?:/.test(p.trend.link) ? `<a href="${esc(p.trend.link)}" target="_blank" rel="noopener noreferrer">${esc(p.trend.headline)}</a>` : esc(p.trend.headline)}${p.trend.source ? ` <span class="muted">(${esc(p.trend.source)})</span>` : ""}</dd>` : ""}
           ${m.permalink && /^https:\/\/(www\.)?instagram\.com\//.test(m.permalink) ? `<dt>Instagram</dt><dd><a href="${esc(m.permalink)}" target="_blank" rel="noopener noreferrer">Open post</a></dd>` : ""}
         </dl>
