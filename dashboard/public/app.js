@@ -2113,6 +2113,7 @@
   const REJECTED_BY = {
     text: ["Words not checked", "The bot could not read some on-screen words, so they were never checked for risky money claims. Read every word in the video yourself before you publish it."],
     rules: ["Broke a content rule", "The money-claims check found a problem. Publish it only if you disagree with what it found."],
+    render: ["Video was not finished", "The Reel passed its checks, but making its video failed or took too long. If it is a numbered episode, check that this number has not been posted since."],
     series: ["Wrong episode details", "The episode number, score or next race on screen was missing or wrong. If the next episode is already out, this one's number and score are old."],
     instagram: ["Refused by Instagram", "Instagram would not take the video file. Publishing tries again, with a smaller copy if it is refused. You can also download it and post it from the Instagram app."],
     unposted: ["Never went out", "The Reel was finished, but something stopped it before it was posted."],

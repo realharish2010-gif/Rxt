@@ -1119,6 +1119,8 @@ def build(history, chosen, ask, outdir, remake=None, director=None, scene_name="
             info = renderer(outdir, late)
         except Exception as e:
             print(f"::warning::The scene would not render ({e})")
+            # it passed every check, so it is kept: its video can still be made on the Posts page
+            rejected.hold(outdir, scene_name, "render", [e])
             feedback = f"\n\nYOUR LAST SCENE FAILED TO RENDER: {str(e)[:800]}. Fix it."
             continue
         info["director"] = "claude"

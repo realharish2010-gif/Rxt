@@ -367,15 +367,18 @@ def render(folder, video=None, seed=None):
             job = jobs.get()
             if job is None:
                 return
+            if farm and farm.delivered(*job):  # a late helper was quicker after all
+                continue
             try:
                 frames(folder / "scene.py", *job, tmp)
             except Exception as e:
-                errors.append(e)
+                if not (farm and farm.delivered(*job)):
+                    errors.append(e)
 
+    farm = None
     local = threading.Thread(target=worker, daemon=True)
     local.start()
     jobs.put(parts[0])
-    farm = None
     enc = None
     try:
         if len(parts) > 1:
@@ -383,7 +386,7 @@ def render(folder, video=None, seed=None):
             mins = int(look.get("part_minutes") or _settings().get("blender_part_minutes", 75))
             farm = render_farm.Farm(folder / "scene.py", dict(enumerate(parts[1:], 1)), 1, 1, tmp,
                                     lambda k, a, b: jobs.put((a, b)), started_minutes=12, done_minutes=mins,
-                                    engine="blender")
+                                    engine="blender", keep_late=True)
             if not farm.start():
                 farm = None
                 for p in parts[1:]:
@@ -425,6 +428,8 @@ def render(folder, video=None, seed=None):
             p.kill()
         raise
     finally:
+        for p in list(_ACTIVE):  # every frame is in, so this could only be a part a late helper delivered first
+            p.kill()
         jobs.put(None)
         local.join(timeout=60)
         if farm:
