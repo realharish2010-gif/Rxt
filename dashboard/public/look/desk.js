@@ -185,7 +185,7 @@
         pale: plate(function (k) { LATHE.forEach(function (s) { lathe(k, R, s, ink.leaf, wide * 0.84, 0.4); }); }),
         rings: plate(function (k) { k.strokeStyle = ink.rule; k.lineWidth = d; [1, 0.885, 0.62, 0.45].forEach(function (r, i) { k.setLineDash(i ? [] : [2.4 * d, 4 * d]); k.beginPath(); k.arc(0, 0, R * r, 0, TAU); k.stroke(); }); }) };
     }
-    function size() { S = box.clientWidth; if (!S) return false; d = fit(cv, S, S); R = (S / 2 - Math.max(S * 0.0425, 23)) * d; plates = null; return true; }
+    function size() { S = box.clientWidth; if (!S) return false; d = fit(cv, S, S); R = (S / 2 - Math.max(S * 0.0425, 25)) * d; plates = null; return true; }
     function wedge(p, from, to, plateOf, pull) {
       if (to <= from) return;
       var gap = 0.0085, a = p.a + gap + (p.w - 2 * gap) * from, b = p.a + gap + (p.w - 2 * gap) * to, m = p.a + p.w / 2, c = cv.width / 2;
@@ -193,7 +193,7 @@
     }
     // the words round the rim are set on the circle, letter by letter; the ones at the foot run the other way so they stay upright
     function rim(p, pull) {
-      var ink = plates.ink, m = p.a + p.w / 2, c = cv.width / 2, low = Math.sin(m) > 0.35, size_ = Math.max(11.5, S * 0.0205) * d, r = R + (low ? size_ * 1.5 : size_ * 0.66), text = p.s.name.toUpperCase() + "   " + p.say;
+      var ink = plates.ink, m = p.a + p.w / 2, c = cv.width / 2, low = Math.sin(m) > 0.35, size_ = Math.max(11.5, S * 0.0205) * d, r = R + (low ? size_ * 1.4 : size_ * 0.66), text = p.s.name.toUpperCase() + "   " + p.say;
       g.save(); g.translate(c + Math.cos(m) * pull, c + Math.sin(m) * pull); g.font = "500 " + size_ + "px 'DM Mono', monospace"; g.textAlign = "center"; g.fillStyle = p.st === "open" || p.st === "made" || p.st === "gone" ? ink.red : p.st === "done" ? ink.green : ink.soft;
       var step = g.measureText("0").width * 1.03 / r * (low ? -1 : 1), t = m - step * (text.length - 1) / 2;
       Array.from(text).forEach(function (ch) { g.save(); g.rotate(t); g.translate(r, 0); g.rotate(low ? -Math.PI / 2 : Math.PI / 2); g.fillText(ch, 0, 0); g.restore(); t += step; });
