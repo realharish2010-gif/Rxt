@@ -96,6 +96,13 @@ export function note(E, s) {
   const c = s.corner, out = smooth(0.35, 0.9, b);
   [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach((q, i) => put(R[5 + i], { at: s.at, tilt: lean, move: [q[0] * (nw - s.set), q[1] * (nh - s.set)], ovals: [0, 0, c, c], waves: [[14, 0.6, 7, i, 0.62, 1, 0.1, 4]], spin: spin * 2 * q[0] * q[1], alpha: s.alpha * out }));
 }
+// where the ring of foil begins on the screen, and how wide the foil is there: the gold thread that comes down the page is joined to it (the same sums as seen() in look/lathe.js)
+export function ringStart(E, s) {
+  const o = E.sets.note.rings[4], v = o.uOvals.value, u = E.set, t = u.uTilt.value, bow = u.uBow.value, F = u.uEye.value; let x = 0, y = -(v.y + (v.w - v.y) * 1.075), c, d, q;
+  let z = bow.x * (0.55 - Math.cos(x / bow.y * 1.35)) + bow.w * smooth(0.55, 1.5, x / bow.y + y / bow.z);
+  c = Math.cos(t.z); d = Math.sin(t.z); q = c * x - d * y; y = d * x + c * y; x = q; c = Math.cos(t.x); d = Math.sin(t.x); q = c * y - d * z; z = d * y + c * z; y = q; c = Math.cos(t.y); d = Math.sin(t.y); q = c * x + d * z; z = c * z - d * x; x = q;
+  const k = F.x / Math.max(F.x * 0.1, F.x + F.y + z); return [s.at[0] + x * k, s.at[1] + y * k, (s.phone ? 5.5 : 8) * (1 + 0.55 * (k - 1))];
+}
 // how large everything on the note is, from the size of the sheet and of the words in its middle
 export function measureNote(W, H, screen, words, phone) {         // words: the size of the block of words and buttons
   const nw = phone ? Math.min(W * 0.475, 330) : Math.min(W * 0.438, screen * 0.8, 1100), nh = phone ? Math.min(screen * 0.415, nw * 2.1) : nw * 0.603;

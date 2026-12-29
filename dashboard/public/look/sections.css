@@ -86,6 +86,22 @@ body.landing.story-on .reels-head[data-reveal] { opacity: 1; transform: none; }
 .reel-time { font-family: var(--face-data); }
 .reels-hush { background: #062a1d; }
 
+/* ---------------------------------------------------------------- the gold thread (look/thread.js): a line in the paper, and the windows where it comes to the surface */
+.thread { position: absolute; left: 0; top: 0; z-index: 0; width: 100%; height: 0; pointer-events: none; --groove: rgba(127, 82, 16, 0.5); --rim: #7f5210; --wide: 6px; }
+.thread svg { position: absolute; left: 0; top: 0; overflow: visible; max-width: none; } .thread path { fill: none; stroke: var(--groove); stroke-width: 1.1; }
+.thread i {
+  position: absolute; left: 0; top: 0; display: block; height: var(--wide); margin-top: calc(var(--wide) / -2); opacity: 0; transition: opacity 0.28s linear;
+  background: linear-gradient(rgba(255, 250, 230, 0.75) 0 1px, transparent 1.4px calc(100% - 1.4px), rgba(60, 36, 6, 0.45) calc(100% - 1px)), linear-gradient(100deg, #a8741f, #e3bd6c 22%, #f6e7b4 34%, #c98a35 52%, #8fae78 70%, #e3bd6c 84%, #a5762a);
+}
+.thread i.on { opacity: 1; }
+:is(.hero-more, .reels, .chapter--routine, .handover-stage) > .thread { --groove: rgba(227, 189, 108, 0.42); } .chapter--label > .thread { --groove: rgba(60, 36, 6, 0.5); }
+.chapter--label > .thread i { box-shadow: 0 0 0 0.8px rgba(60, 36, 6, 0.55); }
+.thread-end { position: absolute; left: 0; top: 0; z-index: 1; width: 100%; height: 100%; overflow: hidden; pointer-events: none; }
+.thread-end path { fill: none; } .thread-end .a { stroke: #a5762a; } .thread-end .b { stroke: #dcb45f; } .thread-end .c { stroke: #fdf4d2; }
+.thread-rule { position: absolute; left: var(--edge); right: var(--edge); bottom: 0.9px; z-index: 1; height: 2.8px; pointer-events: none; transform: scaleX(0); transform-origin: 0 0; background: linear-gradient(90deg, #a8741f, #e3bd6c 18%, #f6e7b4 30%, #c98a35 48%, #8fae78 64%, #e3bd6c 82%, #c98a35); }
+body:not(.landing) .thread-rule { display: none; }
+@media (max-width: 900px) { .thread { --wide: 4px; } }
+
 /* ---------------------------------------------------------------- 01 the formula: five denominations under a lamp */
 body.landing .chapter.chapter--formula { padding: 0; background: var(--note); color: var(--ink); overflow: clip; }
 .chapter--formula::before {

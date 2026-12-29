@@ -78,9 +78,11 @@ const scenes = {
       const top = (this.abs - y) / H, rest = (this.mid - this.abs) / H - 0.5 - (P.phone ? 0.035 : 0.036), gather = clamp((0.92 - top) / 0.62, 0, 1), back = clamp((0.44 - top) / (0.44 + rest), 0, 1), over = clamp((-top - rest) / 0.2, 0, 1), b = back * back * (3 - 2 * back);
       const [mx, my] = P.mouse, sway = Math.sin(time * 0.45), d = this.dim, k = P.phone ? 0.8 : 1;
       const lean = [k * (-0.12 + 0.03 * sway * b + 0.05 * over) - my * 0.05, k * (0.05 + 0.05 * b + 0.035 * Math.cos(time * 0.37) * b - 0.05 * over) + mx * 0.08, -0.026 + 0.012 * over];
-      draw.note(E, Object.assign({}, d, { at: this.at, phone: P.phone, gather: gather * gather * (3 - 2 * gather), back: b, lean, time, turn: (0.9 - top) * 0.5, glint: -1.9 + 2.2 * b + lean[1] * 7 + 0.15 * sway, ring: smooth(0.1, 0.96, back), alpha: 1 }));
+      draw.note(E, Object.assign({}, d, { at: this.at, phone: P.phone, gather: gather * gather * (3 - 2 * gather), back: b, lean, time, turn: (0.9 - top) * 0.5, glint: -1.9 + 2.2 * b + lean[1] * 7 + 0.15 * sway, ring: smooth(0.12, 0.96, back), alpha: 1 }));
+      if (window.rxtThread) window.rxtThread.join(...draw.ringStart(E, { at: this.at, phone: P.phone }), clamp((0.86 - top) / 0.44, 0, 1));
       E.draw("note"); return true;
     },
+    leave() { if (window.rxtThread) window.rxtThread.join(0, 0, 0, -1); },
   },
 };
 

@@ -55,7 +55,7 @@
     s.src = src;
     document.head.appendChild(s);
   }
-  var LANDING = ["/look/opening.js", "/story.js", "/handover.js", "/lando.js", "/reels.js", "/look/sections.js"];
+  var LANDING = ["/look/opening.js", "/story.js", "/handover.js", "/lando.js", "/reels.js", "/look/sections.js", "/look/thread.js"];
   // The engraved lines come last, on a low priority: the page is up and working before them. A device that can't draw them gets the same land, still.
   function lines() {
     var live = d.classList.contains("lively"), files = live ? ["/look/living.js", "/look/engraving.js", "/look/scenes.js", "/vendor/three-0.169.js"] : ["/look/still.js", "/look/scenes.js"];
