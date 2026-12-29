@@ -157,7 +157,7 @@ body.landing .step-link:hover { background: var(--light); color: #12261c; border
 
 /* ---------------------------------------------------------------- the foil strip */
 .band { padding: clamp(26px, 4vw, 60px) 0 clamp(30px, 4.4vw, 66px); background: #b9862f; color: #12261c; isolation: isolate; }
-.band::before { content: ""; position: absolute; z-index: -1; inset: 0 -60%; background: linear-gradient(97deg, #c98a35, #6f9a5e 14%, #e0b25a 28%, #b7683a 42%, #6f9a5e 57%, #e6bd68 72%, #b7683a 88%, #c98a35); } .band.in.is-moving::before { animation: foil 26s linear infinite alternate; }
+.band::before { content: ""; position: absolute; z-index: -1; inset: 0 -60%; background: repeating-linear-gradient(118deg, rgba(255, 246, 214, 0.26) 0 1px, transparent 1px 7px), repeating-linear-gradient(62deg, rgba(18, 38, 28, 0.15) 0 1px, transparent 1px 7px), linear-gradient(97deg, #c98a35, #6f9a5e 14%, #e0b25a 28%, #b7683a 42%, #6f9a5e 57%, #e6bd68 72%, #b7683a 88%, #c98a35); } .band.in.is-moving::before { animation: foil 26s linear infinite alternate; }
 @keyframes foil { from { transform: translateX(-24%); } to { transform: translateX(24%); } }
 .band::after { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 50% 0, var(--plate-green) 4.4px, transparent 5px) 50% 0 / 17px 9px repeat-x; }
 .band-row--serif { font: 380 clamp(54px, 9.4vw, 190px)/1.06 var(--face-text); letter-spacing: -0.03em; color: #12261c; }
@@ -198,15 +198,15 @@ body.landing .rx-signature { font: italic 400 26px/1 var(--face-text); color: #6
 .sheets-live .rx-label > * { clip-path: inset(-2px 100% -2px -2px); transition: clip-path 0.7s var(--draw); } .sheets-live .is-read .rx-label > * { clip-path: inset(-2px -2px -2px -2px); } .sheets-live .is-read .rx-label > :nth-child(2) { transition-delay: 0.16s; } .sheets-live .is-read .rx-label > :nth-child(3) { transition-delay: 0.4s; }
 
 /* ---------------------------------------------------------------- 04 the handover: two hands on one line, on the darkest sheet */
-body.landing .chapter.chapter--handover { height: auto; background: var(--plate-night); color: var(--light); --mark: var(--thread); --cy: 53%; }
+body.landing .chapter.chapter--handover { height: auto; background: var(--plate-night); color: var(--light); --mark: var(--thread); --cy: 55%; }
 .sheets-live body.landing .chapter.chapter--handover { height: 260svh; }
 .handover-stage { background: var(--plate-night); }
 .handover-stage::before { content: ""; position: absolute; inset: 0; background: var(--thread); opacity: 0.1; -webkit-mask: url("/look/waves.svg") 0 0 / 1020px 306px; mask: url("/look/waves.svg") 0 0 / 1020px 306px; }
 body.landing .handover-copy { inset: 0; top: 0; text-align: left; pointer-events: none; }
 body.landing .handover-copy .eyebrow { position: absolute; left: var(--edge); top: calc(var(--header-h) + 3.4svh); }
-.ho-call { position: absolute; left: var(--edge); top: calc(var(--header-h) + 7svh); font-size: clamp(56px, 10.6vw, 214px); line-height: 0.9; letter-spacing: -0.035em; white-space: nowrap; transform: translateX(calc((1 - var(--t)) * -7vw)); }
+.ho-call { position: absolute; left: var(--edge); top: calc(var(--header-h) + 7svh); font-size: clamp(56px, 10.6vw, 214px); line-height: 0.9; letter-spacing: -0.035em; white-space: nowrap; transform: translateX(calc((1 - var(--t)) * -3vw)); paint-order: stroke; -webkit-text-stroke: 0.09em var(--plate-night); }
 .ho-meets { position: absolute; right: var(--edge); top: calc(var(--header-h) + 9.4svh); font: italic 400 clamp(40px, 6vw, 122px)/1 var(--face-text); color: var(--thread); }
-body.landing .handover-copy h2 em { position: absolute; right: var(--edge); bottom: 6svh; width: 57vw; transform: translateX(calc((1 - var(--t)) * 7vw)); }
+body.landing .handover-copy h2 em { position: absolute; right: var(--edge); bottom: 6svh; width: 57vw; transform: translateX(calc((1 - var(--t)) * 3vw)); }
 body.landing .handover-note { left: var(--edge); bottom: 6svh; max-width: 27ch; width: 25vw; min-width: 250px; color: var(--light); opacity: 1; transform: none; }
 .handover-rosette { width: min(74vmin, 820px); opacity: calc(0.16 + 0.44 * var(--s)); }
 .handover-hands { width: min(128vw, 200svh); -webkit-mask: none; mask: none; }
