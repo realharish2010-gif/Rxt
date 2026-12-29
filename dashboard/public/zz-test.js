@@ -8,7 +8,7 @@
   async function until(f, ms) { var t = Date.now(); while (Date.now() - t < (ms || 4000)) { try { var v = typeof f === "string" ? $(f) : f(); if (v) return v; } catch (e) {} await wait(40); } return null; }
   async function open(route, extra) {
     var box = document.getElementById("f"), f = document.createElement("iframe"), size = (Q.get("size") || "1440x900").split("x");
-    box.style.width = size[0] + "px"; box.style.height = size[1] + "px"; f.width = size[0]; f.height = size[1]; box.innerHTML = ""; box.appendChild(f);
+    box.style.width = size[0] + "px"; box.style.height = size[1] + "px"; f.width = size[0]; f.height = size[1]; box._sh = box._sh || box.attachShadow({ mode: "closed" }); box._sh.innerHTML = ""; box._sh.appendChild(f); f.style.border = "0";
     src = src || await (await fetch("/zz-app.html?" + Date.now())).text();
     f.srcdoc = src.replace("<head>", '<head><base href="' + location.origin + '/"><script src="/zz-pre.js?r=' + encodeURIComponent(route) + "&q=" + encodeURIComponent((Q.get("q") || "") + (extra ? "&" + extra : "") + "&lat=20") + '"><\/script>');
     await new Promise(function (r) { f.onload = r; }); W = f.contentWindow; D = f.contentDocument; W.__errs = []; W.addEventListener("error", function (e) { W.__errs.push(e.message); }); W.addEventListener("unhandledrejection", function (e) { W.__errs.push(String(e.reason)); });
@@ -47,7 +47,7 @@
   S.overview = async function () {
     await open("");
     var T = $("#page").textContent;
-    ok("posted today", /of 3 posts/.test($("h1").textContent.replace(/\u00a0/g, " ")), $("h1").textContent); ok("last post", /Last post/.test(T) && /ago/.test(T)); ok("what the bot is doing", /The bot right now\s*Content calendar/.test(T.replace(/\s+/g, " "))); ok("followers", /1,294/.test(($("#followers") || {}).textContent), ($("#followers") || {}).textContent);
+    ok("posted today", /of 3 posts/.test($("#page h1").textContent.replace(/\s+/g, " ")), $("#page h1").textContent); ok("last post", /Last post/.test(T) && /ago/.test(T)); ok("what the bot is doing", /The bot right now\s*Content calendar/.test(T.replace(/\s+/g, " "))); ok("followers", /1,294/.test(($("#followers") || {}).textContent), ($("#followers") || {}).textContent);
     ok("three slots of today", all(".td-strip article").length === 3); ok("today's hours", $("#day-pull")); ok("14 days, 3 slots each", all(".fn-day .fn").length === 42, all(".fn-day .fn").length);
     ok("recent runs", all("#recent-runs .run").length >= 4); ok("six latest posts", all("#latest-posts .post-card").length === 6);
     ok("open alert", /open alert/.test(T)); ok("since you were last here", /1 post|posts? went out|followers/.test($("#since").textContent), $("#since").textContent);
@@ -108,6 +108,6 @@
 
   (async function () {
     for (var n of (Q.get("s") || "shell").split(",")) { say("== " + n); try { await S[n](); } catch (e) { bad++; say("STOP  " + n + ": " + (e && e.stack || e)); } }
-    say("DONE  " + good + " worked, " + bad + " failed"); document.title = "done";
+    say("ALLDONE  " + good + " worked, " + bad + " failed"); document.title = "done";
   })();
 })();

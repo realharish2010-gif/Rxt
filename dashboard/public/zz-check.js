@@ -6,7 +6,7 @@
   setTimeout(next,d)})()}
  fetch("/zz-app.html?"+Date.now()).then(function(r){return r.text()}).then(function(h){
  (q.get("v")||"390x844~~0").split(",").forEach(function(x){var p=x.split("~"),wh=p[0].split("x").map(Number),y=Number(p[2]||0),d=document.createElement("div"),f=document.createElement("iframe");
-  d.style.cssText="width:"+wh[0]*s+"px;height:"+wh[1]*s+"px";f.width=wh[0];f.height=wh[1];f.style.transform="scale("+s+")";d.setAttribute("aria-hidden","true");d.appendChild(f);document.body.appendChild(d);
+  d.style.cssText="width:"+wh[0]*s+"px;height:"+wh[1]*s+"px";f.width=wh[0];f.height=wh[1];f.style.transform="scale("+s+")";d.attachShadow({mode:"closed"}).appendChild(f);f.style.border="0";f.style.transformOrigin="0 0";f.style.background="#fff";document.body.appendChild(d);
   if(p[1]==="@"){fetch("/index.html?"+Date.now()).then(function(r){return r.text()}).then(function(t){f.srcdoc=t.replace("<head>",'<head><base href="'+location.origin+'/">')})}
   else f.srcdoc=h.replace("<head>",'<head><base href="'+location.origin+'/"><meta name="q" content="'+(q.get("q")||"")+'"><script src="/zz-pre.js?r='+encodeURIComponent(p[1]||"")+"&q="+encodeURIComponent(q.get("q")||"")+"&t="+(p[3]||"")+'"><\/script>');
   setTimeout(function(){if(y)f.contentWindow.scrollTo(0,y);if(q.get("do"))run(f.contentWindow,q.get("do").split(";"))},Number(q.get("w")||4500));
