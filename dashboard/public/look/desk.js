@@ -1,7 +1,7 @@
 // Fresh print, signed in: movement and drawing. app.js owns every number, button and form; this file only draws over them and moves
 // the page's own controls, so the desk works the same without it. People who ask for less motion get the finished print, still.
 //  1 small tools  2 clock, light and dark, header, tab bar  3 pictures as proofs  4 letters and buttons that lean to the mouse
-//  5 the day's rosette and its line  6 the last 14 days  7 the budget coin  8 the numbering machine (New post)  9 hands, coins
+//  5 the day's rosette and its line  6 the last 14 days  7 the budget coin  8 the numbering machine (New post)  9 hands, coins  10 seals and tracks
 (function () {
   "use strict";
   var page = document.getElementById("page");
@@ -433,6 +433,47 @@
   var foot = make("footer", "desk-foot app-only", '<i><b style="--c:#0b4a33"></b><b style="--c:#1c7a55"></b><b style="--c:#c08a36"></b><b style="--c:#9c3f27"></b><b style="--c:#12261c"></b></i><span>RXT Financial Health Clinic</span><span>Every action logged by name</span>');
   foot.removeAttribute("aria-hidden"); foot.firstChild.setAttribute("aria-hidden", "true"); page.appendChild ? page.insertAdjacentElement("afterend", foot) : 0;
 
+  // ================================================================ 10 a seal for every genre, a line for every track
+  // The same name always gives the same rosette, so a genre is known by its seal wherever it shows.
+  function seed(t) { var h = 2166136261; for (var i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 16777619); } return function () { h = Math.imul(h ^ (h >>> 15), 2246822507); h = Math.imul(h ^ (h >>> 13), 3266489909); return ((h ^= h >>> 16) >>> 0) / 4294967296; }; }
+  window.rxtSeals = function () {
+    all("canvas.seal", inApp() ? document : page).forEach(function (cv) {
+      var w = cv.clientWidth, name = cv.dataset.seal || "", key = name + w + dark(); if (!w || cv._key === key) return; cv._key = key;
+      var d = fit(cv, w, w), g = cv.getContext("2d"), ink = inks(cv), n = seed("rxt" + name), R = cv.width / 2 - d, set = [ink.leaf, ink.gold, ink.red, ink.green], a = Math.floor(n() * 4), b = (a + 1 + Math.floor(n() * 3)) % 4;
+      g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, cv.width, cv.height); g.translate(cv.width / 2, cv.height / 2);
+      if (!name) { g.setLineDash([3 * d, 4 * d]); g.strokeStyle = ink.rule; g.lineWidth = d; [0.99, 0.6, 0.24].forEach(function (r) { g.beginPath(); g.arc(0, 0, R * r, 0, TAU); g.stroke(); }); g.setLineDash([]); return; }
+      var lobes = 5 + Math.floor(n() * 8), thin = Math.max(0.55 * d, Math.min(d * 0.95, w / 170 * d)), k = w < 80 ? 0.55 : 1, hole = 0.16 + n() * 0.2;
+      lathe(g, R, [lobes * (1 + Math.floor(n() * 3)), Math.round(16 * k), 0.58 + n() * 0.12, 0.99, n() * 0.3, lobes, n() * 1.4, n() * 6, ""], set[a], thin, 0.95);
+      lathe(g, R, [lobes, Math.round(14 * k), hole, 0.62 + n() * 0.1, n() * 0.24, lobes, 0.3 + n(), n() * 6, ""], set[b], thin, 0.95);
+    });
+  };
+  // A track's line has one link for every bar it plays: a longer or faster track has more of them. What has been played is printed over in red and gold.
+  window.rxtWave = function () {
+    all("canvas.wave").forEach(function (cv) {
+      var w = cv.clientWidth, h = cv.clientHeight, item = cv.closest(".music-item"), au = item && $("audio", item), jump = item && $("[data-jump]", item); if (!w) return;
+      var bars = Math.round(Number(cv.dataset.bpm) * Number(cv.dataset.sec) / 240), at = au && au.duration ? au.currentTime / au.duration : 0, key = [w, h, bars, dark()].join();
+      var d = fit(cv, w, h), g = cv.getContext("2d");
+      if (cv._key !== key) { cv._key = key; cv._pale = strip(false); cv._full = strip(true); }
+      function strip(full) {
+        var c = document.createElement("canvas"), k = c.getContext("2d"), ink = inks(cv), W = c.width = cv.width, H = c.height = cv.height, m = H / 2, i, x, lines = bars ? 9 : 5; k.lineWidth = Math.max(0.9, 0.8 * d);
+        for (i = 0; i < lines; i++) {
+          var u = lines > 1 ? i / (lines - 1) * 2 - 1 : 0; k.beginPath();
+          for (x = 0; x <= W; x += 1.5) { var t = x / W, y = m + (bars ? Math.sin(t * bars * Math.PI) * u * m * 0.86 * (0.72 + 0.28 * Math.sin(t * 9 + 1)) : u * m * 0.5); if (x) k.lineTo(x, y); else k.moveTo(x, y); }
+          k.strokeStyle = full ? (i % 3 === 1 ? ink.gold : ink.red) : i % 3 === 1 ? ink.gold : ink.leaf; k.globalAlpha = full ? 1 : 0.85; k.stroke();
+        }
+        return c;
+      }
+      g.clearRect(0, 0, cv.width, cv.height); g.drawImage(cv._pale, 0, 0);
+      if (at > 0) { var X = Math.round(at * cv.width); g.clearRect(0, 0, X, cv.height); if (X) g.drawImage(cv._full, 0, 0, X, cv.height, 0, 0, X, cv.height); g.fillStyle = inks(cv).red; g.fillRect(X - d, 0, 2 * d, cv.height); }
+      if (jump && au && au.duration) { var a = Number(jump.dataset.jump) / au.duration * cv.width, b = Math.min(1, (Number(jump.dataset.jump) + 25) / au.duration) * cv.width; g.fillStyle = inks(cv).text; g.fillRect(a, cv.height - 3 * d, b - a, 3 * d); }
+    });
+  };
+  ["timeupdate", "loadedmetadata", "seeked", "ended"].forEach(function (t) { page.addEventListener(t, function (e) { if (e.target.nodeName === "AUDIO") window.rxtWave(); }, true); });
+  page.addEventListener("pointerdown", function (e) { var cv = e.target.closest && e.target.closest(".music-item canvas.wave"), au = cv && $("audio", cv.closest(".music-item")); if (au && au.duration) { var r = cv.getBoundingClientRect(); au.currentTime = clamp((e.clientX - r.left) / r.width, 0, 1) * au.duration; } });
+  onMode.push(function () { window.rxtSeals(); window.rxtWave(); });
+  window.addEventListener("resize", function () { window.rxtSeals(); window.rxtWave(); });
+  page.addEventListener("toggle", function () { window.rxtSeals(); }, true);
+
   // ================================================================ a page has been drawn: dress it
   function dress() {
     if (!inApp()) return;
@@ -440,6 +481,7 @@
     var r = $("#rose"), line = $(".td-line");
     if (r && !r._rose) { r._rose = rose = new Rose(r); if (line) DayLine(line, rose); }
     if (window.rxtNew) window.rxtNew();
+    window.rxtSeals(); window.rxtWave();
     var prints = all(".fn-day button.fn"); if (prints.length && $("#fort-look") && prints[prints.length - 1].dataset.pic !== undefined && !$("#fort-look")._f) look(prints[prints.length - 1]);
     here();
   }

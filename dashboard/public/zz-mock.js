@@ -162,7 +162,7 @@
     "/api/queue": function () { return { slotPlan: slotPlan, items: queueItems, schedule: schedule, captionFooter: "Educational content only. This is not personalised financial advice.", published: published, latest: latest, rawBase: RAW }; },
     "/api/slots": function () { return { slotPlan: slotPlan, schedule: schedule, reels: reels, published: published, today: today, genres: names(genres), styles: names(styles), defaultStyle: state.def, rotate: state.rotate }; },
     "/api/genres": function () { return { genres: genres, slotPlan: slotPlan, schedule: schedule, today: today }; },
-    "/api/music": function () { return { tracks: tracks, genres: names(genres), keySet: false }; },
+    "/api/music": function () { return { tracks: tracks, genres: names(genres), keySet: !Q.has("nokey") }; },
     "/api/styles": function () { return { styles: styles, helpers: helpers, default: state.def, rotate: state.rotate, rotation: styles.filter(function (s) { return !s.lookOf; }).map(function (s) { return s.id; }), genres: names(genres), genreStyles: genreStyles, slotPlan: slotPlan, schedule: schedule, today: today, repo: "realharish2010-gif/rxt", branch: "main" }; },
     "/api/facebook": function () { return { enabled: true, fetched_at: iso(now - 6e5), errors: [], reels: all.filter(function (x) { return x.p.format === "reel"; }).slice(0, 6).map(function (x) { return { posted_at: x.p.at, topic: x.p.topic, link: "", metrics: { plays: Math.round(x.m.views * 0.3), reach: Math.round(x.m.reach * 0.3), avg_watch_ms: 5200, reactions: 4, comments: 1, shares: 2 } }; }) }; },
     "/api/intel": function (q) { return INTEL[q.get("part") || "analytics"]; }
@@ -189,8 +189,12 @@
     "/api/queue/delete": function (b) { queueItems = queueItems.filter(function (x) { return x.id !== b.id; }); return { ok: true }; },
     "/api/styles/look": function (b) { styles.forEach(function (x) { if ((x.lookOf || x.id) === b.id) x.inUse = x.id === b.look; }); return { ok: true }; },
     "/api/styles/default": function (b) { state.def = b.id; return { ok: true }; }, "/api/styles/rotate": function (b) { state.rotate = b.on; return { ok: true }; }, "/api/styles/genre": function (b) { genreStyles[b.genre] = b.styles; return { ok: true }; }, "/api/helpers/scope": function () { return { ok: true }; },
+    "/api/music/delete": function (b) { tracks = tracks.filter(function (x) { return x.id !== b.id; }); return { ok: true }; }, "/api/styles/delete": function (b) { if (b.kind === "style") styles = styles.filter(function (x) { return x.id !== b.id && x.lookOf !== b.id; }); else helpers = helpers.filter(function (x) { return x.id !== b.id; }); return { ok: true }; },
     "/api/music/update": function (b) { var t = tracks.filter(function (x) { return x.id === b.id; })[0]; Object.assign(t, { title: b.title, genres: b.genres, moods: b.moods, bpm: b.bpm }); return { ok: true }; }
   };
+  // a made-up beat, so the player has something to play: 40 seconds, louder in the middle
+  function tone() { var sr = 8000, n = sr * 40, b = new ArrayBuffer(44 + n * 2), v = new DataView(b), w = function (o, t) { for (var i = 0; i < t.length; i++) v.setUint8(o + i, t.charCodeAt(i)); }; w(0, "RIFF"); v.setUint32(4, 36 + n * 2, true); w(8, "WAVEfmt "); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true); v.setUint32(24, sr, true); v.setUint32(28, sr * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); w(36, "data"); v.setUint32(40, n * 2, true);
+    for (var i = 0; i < n; i++) { var t = i / sr, beat = t * 1.6 % 1, e = Math.exp(-beat * 7) * (t > 8 && t < 36 ? 0.5 : 0.16); v.setInt16(44 + i * 2, Math.sin(6.283 * (70 + 40 * Math.exp(-beat * 20)) * t) * e * 26000, true); } return b; }
   window.__calls = [];
   var real = window.fetch && window.fetch.bind(window);
   window.fetch = function (url, opts) {
@@ -198,6 +202,7 @@
     if (u.pathname.indexOf("/api/") < 0) return real(url, opts);
     var path = u.pathname.slice(u.pathname.indexOf("/api/")), method = (opts && opts.method) || "GET";
     window.__calls.push(method + " " + path + u.search); if (method !== "GET") (window.__posts = window.__posts || []).push([path, (opts && typeof opts.body === "string") ? opts.body : String(opts && opts.body)]);
+    if (path === "/api/music/file") return Promise.resolve({ ok: true, status: 200, arrayBuffer: function () { return Promise.resolve(tone()); } });
     return new Promise(function (ok) {
       setTimeout(function () {
         var fn = (method === "GET" ? GET : POST)[path], body, status = 200;
