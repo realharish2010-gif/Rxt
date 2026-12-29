@@ -166,6 +166,7 @@
   var state = { auto: false, length: "long", ai: true, model: "opus", xp: { facebook: true, youtube: false, unknown: false }, def: "cinematic-real", rotate: true };
   var me = { name: "Sample Admin", email: "admin@example.com", role: "admin", via: "dev" };
   var names = function (a) { return a.map(function (x) { return { id: x.id, name: x.look ? x.name + " \u00b7 " + x.look : x.name, engine: x.engine, look: x.look, lookOf: x.lookOf }; }); };
+  if (Q.has("bare")) setTimeout(function () { queueItems.length = 0; genres.length = 0; tracks.length = 0; audit.length = 0; older.length = 0; styles.splice(1); runs.length = 0; published.length = 0; alerts.open.length = 0; alerts.closed.length = 0; rejected.length = 0; INTEL = Q.has("nointel") ? {} : INTEL; }, 0);
   var GET = {
     "/api/config": function () { return { devLogin: true }; }, "/api/me": function () { return me; },
     "/api/overview": function () { return { slotPlan: slotPlan, reelStyle: { id: state.def, name: "Cinematic Real", engine: "blender", rotate: state.rotate }, crosspost: state.xp, queue: queueItems.filter(function (x) { return !x.used; }),
