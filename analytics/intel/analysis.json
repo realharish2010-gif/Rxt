@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated_at": "2026-12-29T08:39:30+00:00",
+ "updated_at": "2026-12-29T09:39:03+00:00",
  "counts": {
   "reel": 41,
   "feed": 10
@@ -2091,21 +2091,22 @@
    "values": {
     "1h": 220,
     "1d": 342,
-    "3d": 347
+    "3d": 347,
+    "7d": 349
    },
-   "latest_checkpoint": "3d",
+   "latest_checkpoint": "7d",
    "latest": {
-    "views": 347,
-    "reach": 281,
+    "views": 349,
+    "reach": 283,
     "likes": 10,
     "comments": 0,
     "saved": 0,
     "shares": 0,
-    "ig_reels_avg_watch_time": 9676,
+    "ig_reels_avg_watch_time": 9683,
     "total_interactions": 10,
-    "ig_reels_video_view_total_time": 2825627,
+    "ig_reels_video_view_total_time": 2846989,
     "reposts": 0,
-    "reels_skip_rate": 39.2
+    "reels_skip_rate": 38.9
    },
    "latest_status": {
     "views": "measured",
@@ -2121,11 +2122,11 @@
     "reels_skip_rate": "measured"
    },
    "derived": {
-    "engagement_rate": 0.0356,
+    "engagement_rate": 0.0353,
     "saves_per_1k_reach": 0.0,
     "shares_per_1k_reach": 0.0,
     "watch_through": 0.403,
-    "hook_hold": 0.608,
+    "hook_hold": 0.611,
     "views_per_viewer": 1.23
    },
    "legacy": false,
@@ -2147,10 +2148,16 @@
      "baseline": 153.5,
      "n": 20,
      "log": 0.8120083834366741
+    },
+    "7d": {
+     "x": 2.08,
+     "baseline": 167.0,
+     "n": 20,
+     "log": 0.7339691750802005
     }
    },
-   "compare_at": "3d",
-   "score": 2.25
+   "compare_at": "7d",
+   "score": 2.08
   },
   {
    "media_id": "17963280165018177",
@@ -4225,15 +4232,15 @@
     {
      "n": 2,
      "weight": 2,
-     "raw": 4.38,
+     "raw": 4.4,
      "estimate": 1.81,
      "range80": [
-      1.09,
-      2.98
+      1.1,
+      2.99
      ],
      "range95": [
       0.84,
-      3.89
+      3.9
      ],
      "direction": "better",
      "confidence": "low",
@@ -4246,7 +4253,7 @@
     {
      "n": 2,
      "weight": 2,
-     "raw": 1.61,
+     "raw": 1.62,
      "estimate": 1.21,
      "range80": [
       0.73,
@@ -4267,15 +4274,15 @@
     {
      "n": 1,
      "weight": 1,
-     "raw": 1.18,
-     "estimate": 1.04,
+     "raw": 1.1,
+     "estimate": 1.02,
      "range80": [
-      0.59,
-      1.83
+      0.58,
+      1.79
      ],
      "range95": [
-      0.44,
-      2.46
+      0.43,
+      2.41
      ],
      "direction": "better",
      "confidence": "low",
@@ -4287,11 +4294,11 @@
     {
      "n": 3,
      "weight": 3,
-     "raw": 0.96,
+     "raw": 0.97,
      "estimate": 0.98,
      "range80": [
       0.62,
-      1.55
+      1.56
      ],
      "range95": [
       0.49,
@@ -4317,7 +4324,7 @@
      ],
      "range95": [
       0.38,
-      2.09
+      2.1
      ],
      "direction": "worse",
      "confidence": "low",
@@ -4369,7 +4376,7 @@
     {
      "n": 1,
      "weight": 1,
-     "raw": 0.55,
+     "raw": 0.56,
      "estimate": 0.86,
      "range80": [
       0.49,
@@ -4410,15 +4417,15 @@
     {
      "n": 1,
      "weight": 1,
-     "raw": 0.42,
+     "raw": 0.43,
      "estimate": 0.81,
      "range80": [
       0.46,
-      1.41
+      1.42
      ],
      "range95": [
       0.34,
-      1.9
+      1.91
      ],
      "direction": "worse",
      "confidence": "low",
@@ -4432,15 +4439,15 @@
     {
      "n": 2,
      "weight": 2,
-     "raw": 4.38,
+     "raw": 4.4,
      "estimate": 1.81,
      "range80": [
-      1.09,
-      2.98
+      1.1,
+      2.99
      ],
      "range95": [
       0.84,
-      3.89
+      3.9
      ],
      "direction": "better",
      "confidence": "low",
@@ -4453,7 +4460,7 @@
     {
      "n": 4,
      "weight": 4,
-     "raw": 1.02,
+     "raw": 1.03,
      "estimate": 1.01,
      "range80": [
       0.66,
@@ -4476,11 +4483,11 @@
     {
      "n": 3,
      "weight": 3,
-     "raw": 0.96,
+     "raw": 0.97,
      "estimate": 0.98,
      "range80": [
       0.62,
-      1.55
+      1.56
      ],
      "range95": [
       0.49,
@@ -4498,15 +4505,15 @@
     {
      "n": 2,
      "weight": 2,
-     "raw": 0.8,
-     "estimate": 0.91,
+     "raw": 0.77,
+     "estimate": 0.9,
      "range80": [
       0.55,
-      1.51
+      1.49
      ],
      "range95": [
       0.42,
-      1.97
+      1.94
      ],
      "direction": "worse",
      "confidence": "low",
@@ -4519,7 +4526,7 @@
     {
      "n": 1,
      "weight": 1,
-     "raw": 0.55,
+     "raw": 0.56,
      "estimate": 0.86,
      "range80": [
       0.49,
@@ -4539,7 +4546,7 @@
     {
      "n": 3,
      "weight": 3,
-     "raw": 0.53,
+     "raw": 0.54,
      "estimate": 0.73,
      "range80": [
       0.46,
@@ -4547,7 +4554,7 @@
      ],
      "range95": [
       0.36,
-      1.47
+      1.48
      ],
      "direction": "worse",
      "confidence": "low",
@@ -4563,15 +4570,15 @@
     {
      "n": 6,
      "weight": 6,
-     "raw": 1.5,
-     "estimate": 1.31,
+     "raw": 1.51,
+     "estimate": 1.32,
      "range80": [
       0.9,
       1.91
      ],
      "range95": [
       0.74,
-      2.32
+      2.33
      ],
      "direction": "better",
      "confidence": "low",
@@ -4589,7 +4596,7 @@
      "n": 9,
      "weight": 9,
      "raw": 0.76,
-     "estimate": 0.82,
+     "estimate": 0.81,
      "range80": [
       0.59,
       1.13
@@ -4618,7 +4625,7 @@
     {
      "n": 6,
      "weight": 6,
-     "raw": 1.15,
+     "raw": 1.16,
      "estimate": 1.1,
      "range80": [
       0.76,
@@ -4643,15 +4650,15 @@
     {
      "n": 5,
      "weight": 5,
-     "raw": 0.94,
-     "estimate": 0.96,
+     "raw": 0.93,
+     "estimate": 0.95,
      "range80": [
       0.64,
-      1.43
+      1.42
      ],
      "range95": [
       0.52,
-      1.76
+      1.75
      ],
      "direction": "worse",
      "confidence": "low",
@@ -4692,8 +4699,8 @@
     {
      "n": 3,
      "weight": 3,
-     "raw": 4.29,
-     "estimate": 2.07,
+     "raw": 4.31,
+     "estimate": 2.08,
      "range80": [
       1.31,
       3.28
@@ -4714,15 +4721,15 @@
     {
      "n": 5,
      "weight": 5,
-     "raw": 0.89,
-     "estimate": 0.93,
+     "raw": 0.88,
+     "estimate": 0.92,
      "range80": [
       0.62,
-      1.38
+      1.37
      ],
      "range95": [
-      0.51,
-      1.7
+      0.5,
+      1.69
      ],
      "direction": "worse",
      "confidence": "low",
@@ -4738,7 +4745,7 @@
     {
      "n": 3,
      "weight": 3,
-     "raw": 0.6,
+     "raw": 0.61,
      "estimate": 0.78,
      "range80": [
       0.49,
@@ -4763,7 +4770,7 @@
      "raw": 0.57,
      "estimate": 0.73,
      "range80": [
-      0.47,
+      0.48,
       1.11
      ],
      "range95": [
@@ -4785,11 +4792,11 @@
     {
      "n": 3,
      "weight": 3,
-     "raw": 1.87,
+     "raw": 1.88,
      "estimate": 1.37,
      "range80": [
-      0.86,
-      2.16
+      0.87,
+      2.17
      ],
      "range95": [
       0.68,
@@ -4807,15 +4814,15 @@
     {
      "n": 3,
      "weight": 3,
-     "raw": 1.45,
-     "estimate": 1.21,
+     "raw": 1.42,
+     "estimate": 1.19,
      "range80": [
       0.76,
-      1.91
+      1.89
      ],
      "range95": [
-      0.6,
-      2.43
+      0.59,
+      2.4
      ],
      "direction": "better",
      "confidence": "low",
@@ -4856,8 +4863,8 @@
       1.14
      ],
      "range95": [
-      0.48,
-      1.36
+      0.49,
+      1.37
      ],
      "direction": "worse",
      "confidence": "low",
@@ -4878,14 +4885,14 @@
     {
      "n": 1,
      "weight": 1,
-     "raw": 4.12,
-     "estimate": 1.42,
+     "raw": 4.14,
+     "estimate": 1.43,
      "range80": [
       0.81,
       2.5
      ],
      "range95": [
-      0.6,
+      0.61,
       3.36
      ],
      "direction": "better",
@@ -4898,15 +4905,15 @@
     {
      "n": 6,
      "weight": 6,
-     "raw": 1.05,
-     "estimate": 1.03,
+     "raw": 1.06,
+     "estimate": 1.04,
      "range80": [
       0.71,
-      1.5
+      1.51
      ],
      "range95": [
-      0.58,
-      1.83
+      0.59,
+      1.84
      ],
      "direction": "better",
      "confidence": "low",
@@ -4924,14 +4931,14 @@
      "n": 6,
      "weight": 6,
      "raw": 0.88,
-     "estimate": 0.92,
+     "estimate": 0.91,
      "range80": [
       0.63,
-      1.34
+      1.33
      ],
      "range95": [
       0.52,
-      1.63
+      1.62
      ],
      "direction": "worse",
      "confidence": "low",
@@ -4952,7 +4959,7 @@
      "estimate": 0.83,
      "range80": [
       0.5,
-      1.36
+      1.37
      ],
      "range95": [
       0.38,
@@ -4971,15 +4978,15 @@
     {
      "n": 4,
      "weight": 4,
-     "raw": 2.46,
-     "estimate": 1.67,
+     "raw": 2.47,
+     "estimate": 1.68,
      "range80": [
-      1.09,
-      2.55
+      1.1,
+      2.56
      ],
      "range95": [
-      0.87,
-      3.2
+      0.88,
+      3.21
      ],
      "direction": "better",
      "confidence": "low",
@@ -4994,14 +5001,14 @@
     {
      "n": 1,
      "weight": 1,
-     "raw": 4.12,
-     "estimate": 1.42,
+     "raw": 4.14,
+     "estimate": 1.43,
      "range80": [
       0.81,
       2.5
      ],
      "range95": [
-      0.6,
+      0.61,
       3.36
      ],
      "direction": "better",
@@ -5014,15 +5021,15 @@
     {
      "n": 1,
      "weight": 1,
-     "raw": 1.18,
-     "estimate": 1.04,
+     "raw": 1.1,
+     "estimate": 1.02,
      "range80": [
-      0.59,
-      1.83
+      0.58,
+      1.79
      ],
      "range95": [
-      0.44,
-      2.46
+      0.43,
+      2.41
      ],
      "direction": "better",
      "confidence": "low",
@@ -5034,10 +5041,10 @@
     {
      "n": 1,
      "weight": 1,
-     "raw": 0.66,
+     "raw": 0.67,
      "estimate": 0.9,
      "range80": [
-      0.51,
+      0.52,
       1.58
      ],
      "range95": [
@@ -5054,7 +5061,7 @@
     {
      "n": 1,
      "weight": 1,
-     "raw": 0.55,
+     "raw": 0.56,
      "estimate": 0.86,
      "range80": [
       0.49,
@@ -5077,12 +5084,12 @@
      "raw": 0.59,
      "estimate": 0.77,
      "range80": [
-      0.48,
+      0.49,
       1.21
      ],
      "range95": [
       0.38,
-      1.54
+      1.55
      ],
      "direction": "worse",
      "confidence": "low",
@@ -5097,7 +5104,7 @@
      "n": 4,
      "weight": 4,
      "raw": 0.53,
-     "estimate": 0.69,
+     "estimate": 0.7,
      "range80": [
       0.45,
       1.06
@@ -5121,15 +5128,15 @@
     {
      "n": 6,
      "weight": 6,
-     "raw": 1.46,
+     "raw": 1.47,
      "estimate": 1.29,
      "range80": [
       0.89,
-      1.87
+      1.88
      ],
      "range95": [
       0.73,
-      2.28
+      2.29
      ],
      "direction": "better",
      "confidence": "low",
@@ -5146,7 +5153,7 @@
     {
      "n": 9,
      "weight": 9,
-     "raw": 0.78,
+     "raw": 0.77,
      "estimate": 0.83,
      "range80": [
       0.6,
@@ -5154,7 +5161,7 @@
      ],
      "range95": [
       0.5,
-      1.36
+      1.35
      ],
      "direction": "worse",
      "confidence": "low",
@@ -5186,7 +5193,7 @@
       0.67,
       1.5
      ],
-     "direction": "worse",
+     "direction": "better",
      "confidence": "low",
      "option": "educational",
      "posts": [
@@ -5212,15 +5219,15 @@
     {
      "n": 1,
      "weight": 1,
-     "raw": 0.42,
+     "raw": 0.43,
      "estimate": 0.81,
      "range80": [
       0.46,
-      1.41
+      1.42
      ],
      "range95": [
       0.34,
-      1.9
+      1.91
      ],
      "direction": "worse",
      "confidence": "low",
@@ -5234,7 +5241,7 @@
     {
      "n": 1,
      "weight": 1,
-     "raw": 4.4,
+     "raw": 4.42,
      "estimate": 1.45,
      "range80": [
       0.83,
@@ -5254,11 +5261,11 @@
     {
      "n": 1,
      "weight": 1,
-     "raw": 4.36,
+     "raw": 4.39,
      "estimate": 1.45,
      "range80": [
-      0.82,
-      2.53
+      0.83,
+      2.54
      ],
      "range95": [
       0.61,
@@ -5274,7 +5281,7 @@
     {
      "n": 1,
      "weight": 1,
-     "raw": 0.55,
+     "raw": 0.56,
      "estimate": 0.86,
      "range80": [
       0.49,
@@ -5294,11 +5301,11 @@
     {
      "n": 1,
      "weight": 1,
-     "raw": 0.51,
+     "raw": 0.52,
      "estimate": 0.85,
      "range80": [
       0.48,
-      1.48
+      1.49
      ],
      "range95": [
       0.36,
@@ -5316,7 +5323,7 @@
     {
      "n": 1,
      "weight": 1,
-     "raw": 4.4,
+     "raw": 4.42,
      "estimate": 1.45,
      "range80": [
       0.83,
@@ -5336,15 +5343,15 @@
     {
      "n": 2,
      "weight": 2,
-     "raw": 1.5,
+     "raw": 1.51,
      "estimate": 1.18,
      "range80": [
       0.71,
-      1.94
+      1.95
      ],
      "range95": [
       0.55,
-      2.53
+      2.54
      ],
      "direction": "better",
      "confidence": "low",
@@ -5357,7 +5364,7 @@
     {
      "n": 1,
      "weight": 1,
-     "raw": 0.55,
+     "raw": 0.56,
      "estimate": 0.86,
      "range80": [
       0.49,
@@ -5453,7 +5460,7 @@
    "id": "early_fade",
    "name": "Strong first day that fades",
    "status": "not enough data",
-   "note": "3 Reels with 1- and 7-day views, needs 6"
+   "note": "4 Reels with 1- and 7-day views, needs 6"
   },
   {
    "id": "retention",
@@ -5682,5 +5689,5 @@
    "audience demographics (under 100 followers)"
   ]
  },
- "updated": "2026-12-29T08:39:30+00:00"
+ "updated": "2026-12-29T09:39:03+00:00"
 }

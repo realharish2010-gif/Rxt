@@ -429,7 +429,7 @@
      "n": 4,
      "weight": 4.0,
      "raw": 1.06,
-     "estimate": 1.04,
+     "estimate": 1.03,
      "range80": [
       0.97,
       1.11
@@ -531,13 +531,13 @@
      "estimate": 1.0,
      "range80": [
       0.93,
-      1.07
+      1.08
      ],
      "range95": [
-      0.89,
+      0.9,
       1.12
      ],
-     "direction": "worse",
+     "direction": "better",
      "confidence": "low",
      "posts": [
       "18646743646024884",
@@ -1087,7 +1087,7 @@
     "rush": {
      "n": 3,
      "weight": 3.0,
-     "raw": 1.35,
+     "raw": 1.36,
      "estimate": 1.16,
      "range80": [
       0.76,
@@ -1108,10 +1108,10 @@
     "drop": {
      "n": 1,
      "weight": 1.0,
-     "raw": 0.7,
+     "raw": 0.71,
      "estimate": 0.92,
      "range80": [
-      0.54,
+      0.55,
       1.54
      ],
      "range95": [
@@ -1127,15 +1127,15 @@
     "rise": {
      "n": 1,
      "weight": 1.0,
-     "raw": 5.62,
+     "raw": 5.65,
      "estimate": 1.54,
      "range80": [
-      0.91,
+      0.92,
       2.59
      ],
      "range95": [
-      0.69,
-      3.42
+      0.7,
+      3.41
      ],
      "direction": "better",
      "confidence": "low",
@@ -1146,7 +1146,7 @@
     "reveal": {
      "n": 2,
      "weight": 2.0,
-     "raw": 0.88,
+     "raw": 0.89,
      "estimate": 0.95,
      "range80": [
       0.6,
@@ -1173,7 +1173,7 @@
       1.59
      ],
      "range95": [
-      0.42,
+      0.43,
       2.09
      ],
      "direction": "worse",
@@ -1185,15 +1185,15 @@
     "snap": {
      "n": 4,
      "weight": 3.5,
-     "raw": 0.96,
-     "estimate": 0.98,
+     "raw": 0.94,
+     "estimate": 0.97,
      "range80": [
-      0.65,
-      1.47
+      0.64,
+      1.46
      ],
      "range95": [
       0.52,
-      1.83
+      1.81
      ],
      "direction": "worse",
      "confidence": "low",
@@ -1213,7 +1213,7 @@
      "estimate": 1.1,
      "range80": [
       0.84,
-      1.45
+      1.44
      ],
      "range95": [
       0.72,
@@ -1246,7 +1246,7 @@
       1.22
      ],
      "range95": [
-      0.39,
+      0.4,
       1.54
      ],
      "direction": "worse",
@@ -1266,7 +1266,7 @@
      "estimate": 0.96,
      "range80": [
       0.57,
-      1.62
+      1.61
      ],
      "range95": [
       0.43,
@@ -1289,7 +1289,7 @@
      ],
      "range95": [
       0.59,
-      1.44
+      1.43
      ],
      "direction": "worse",
      "confidence": "low",
@@ -1310,7 +1310,7 @@
     "first cut after 2.6 s": {
      "n": 3,
      "weight": 3.0,
-     "raw": 1.5,
+     "raw": 1.51,
      "estimate": 1.23,
      "range80": [
       0.8,
@@ -1333,15 +1333,15 @@
     "fast: a shot every 1.8 s or less": {
      "n": 3,
      "weight": 3.0,
-     "raw": 0.92,
-     "estimate": 0.96,
+     "raw": 0.91,
+     "estimate": 0.95,
      "range80": [
-      0.63,
-      1.47
+      0.62,
+      1.45
      ],
      "range95": [
       0.5,
-      1.84
+      1.82
      ],
      "direction": "worse",
      "confidence": "low",
@@ -1354,14 +1354,14 @@
     "steady: a shot every 1.8 to 2.4 s": {
      "n": 10,
      "weight": 9.0,
-     "raw": 0.86,
-     "estimate": 0.89,
+     "raw": 0.87,
+     "estimate": 0.9,
      "range80": [
-      0.66,
+      0.67,
       1.21
      ],
      "range95": [
-      0.56,
+      0.57,
       1.42
      ],
      "direction": "worse",
@@ -1382,14 +1382,14 @@
     "slow: a shot every 2.4 s or more": {
      "n": 2,
      "weight": 2.0,
-     "raw": 2.2,
+     "raw": 2.21,
      "estimate": 1.37,
      "range80": [
       0.86,
       2.19
      ],
      "range95": [
-      0.67,
+      0.68,
       2.8
      ],
      "direction": "better",
@@ -1404,10 +1404,10 @@
     "push-ins": {
      "n": 8,
      "weight": 7.0,
-     "raw": 0.89,
-     "estimate": 0.92,
+     "raw": 0.9,
+     "estimate": 0.93,
      "range80": [
-      0.66,
+      0.67,
       1.29
      ],
      "range95": [
@@ -1430,7 +1430,7 @@
     "pull-backs": {
      "n": 1,
      "weight": 1.0,
-     "raw": 0.75,
+     "raw": 0.76,
      "estimate": 0.93,
      "range80": [
       0.55,
@@ -1438,7 +1438,7 @@
      ],
      "range95": [
       0.42,
-      2.07
+      2.06
      ],
      "direction": "worse",
      "confidence": "low",
@@ -1449,10 +1449,10 @@
     "crane and tilt moves": {
      "n": 1,
      "weight": 1.0,
-     "raw": 0.7,
+     "raw": 0.71,
      "estimate": 0.92,
      "range80": [
-      0.54,
+      0.55,
       1.54
      ],
      "range95": [
@@ -1468,15 +1468,15 @@
     "an even mix of moves": {
      "n": 5,
      "weight": 5.0,
-     "raw": 1.33,
-     "estimate": 1.2,
+     "raw": 1.32,
+     "estimate": 1.19,
      "range80": [
-      0.83,
-      1.73
+      0.82,
+      1.72
      ],
      "range95": [
       0.68,
-      2.1
+      2.08
      ],
      "direction": "better",
      "confidence": "low",
@@ -1513,11 +1513,11 @@
     "a third to half from low, high or top": {
      "n": 7,
      "weight": 7.0,
-     "raw": 1.3,
-     "estimate": 1.2,
+     "raw": 1.31,
+     "estimate": 1.21,
      "range80": [
-      0.86,
-      1.67
+      0.87,
+      1.68
      ],
      "range95": [
       0.73,
@@ -1538,15 +1538,15 @@
     "more than half from low, high or top": {
      "n": 6,
      "weight": 5.0,
-     "raw": 0.8,
-     "estimate": 0.87,
+     "raw": 0.79,
+     "estimate": 0.86,
      "range80": [
       0.6,
-      1.25
+      1.24
      ],
      "range95": [
       0.49,
-      1.52
+      1.51
      ],
      "direction": "worse",
      "confidence": "low",
@@ -1565,7 +1565,7 @@
      "n": 2,
      "weight": 1.5,
      "raw": 0.43,
-     "estimate": 0.75,
+     "estimate": 0.76,
      "range80": [
       0.46,
       1.23
@@ -1584,14 +1584,14 @@
     "one or two hard hits (whip, push or smash)": {
      "n": 9,
      "weight": 9.0,
-     "raw": 1.2,
+     "raw": 1.21,
      "estimate": 1.15,
      "range80": [
       0.85,
-      1.55
+      1.56
      ],
      "range95": [
-      0.72,
+      0.73,
       1.82
      ],
      "direction": "better",
@@ -1611,15 +1611,15 @@
     "three or more hard hits": {
      "n": 4,
      "weight": 3.5,
-     "raw": 0.89,
-     "estimate": 0.94,
+     "raw": 0.88,
+     "estimate": 0.93,
      "range80": [
-      0.63,
-      1.42
+      0.62,
+      1.4
      ],
      "range95": [
       0.5,
-      1.76
+      1.74
      ],
      "direction": "worse",
      "confidence": "low",
@@ -1635,14 +1635,14 @@
     "none": {
      "n": 1,
      "weight": 1.0,
-     "raw": 0.86,
+     "raw": 0.87,
      "estimate": 0.96,
      "range80": [
       0.57,
       1.62
      ],
      "range95": [
-      0.43,
+      0.44,
       2.14
      ],
      "direction": "worse",
@@ -1654,14 +1654,14 @@
     "one or two": {
      "n": 3,
      "weight": 3.0,
-     "raw": 1.53,
+     "raw": 1.54,
      "estimate": 1.24,
      "range80": [
       0.81,
-      1.89
+      1.9
      ],
      "range95": [
-      0.64,
+      0.65,
       2.37
      ],
      "direction": "better",
@@ -1675,10 +1675,10 @@
     "three or more": {
      "n": 1,
      "weight": 1.0,
-     "raw": 0.7,
+     "raw": 0.71,
      "estimate": 0.92,
      "range80": [
-      0.54,
+      0.55,
       1.54
      ],
      "range95": [
@@ -1696,14 +1696,14 @@
     "softer than the style's normal": {
      "n": 2,
      "weight": 2.0,
-     "raw": 2.2,
+     "raw": 2.21,
      "estimate": 1.37,
      "range80": [
       0.86,
       2.19
      ],
      "range95": [
-      0.67,
+      0.68,
       2.8
      ],
      "direction": "better",
@@ -1716,8 +1716,8 @@
     "the style's normal": {
      "n": 3,
      "weight": 3.0,
-     "raw": 0.76,
-     "estimate": 0.87,
+     "raw": 0.77,
+     "estimate": 0.88,
      "range80": [
       0.57,
       1.34
@@ -1739,7 +1739,7 @@
  },
  "calls": [],
  "measured": 16,
- "updated": "2026-12-29T08:39:30+00:00",
+ "updated": "2026-12-29T09:39:03+00:00",
  "tried": {
   "cam_opener": {
    "snap": 4,
