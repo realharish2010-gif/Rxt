@@ -6,7 +6,8 @@
   "use strict";
   const A = window.rxtApp;
   if (!A) return;
-  const { pages, $, esc, cached, num, num1, cap, fmtDate, ago, setOffset, engraved } = A;
+  const { pages, $, esc, cached, num, num1, cap, fmtDate, ago, setOffset } = A;
+  const engraved = A.engraved || ((x) => `<span class="eng" data-ink data-t="${esc(x)}">${esc(x)}</span>`);
 
   const pct = (v) => (v === null || v === undefined || Number.isNaN(v) ? "–" : `${Math.round(v * 100)}%`);
   const xx = (v) => (v === null || v === undefined ? "–" : `${(Math.round(v * 100) / 100).toFixed(2)}×`);
