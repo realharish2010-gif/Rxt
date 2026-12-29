@@ -24,6 +24,8 @@
   if ("IntersectionObserver" in window) new IntersectionObserver(function (e) { seen(e[e.length - 1].isIntersecting); }).observe(hero);
   body.classList.toggle("opening-on", landing());
 
+  if ("IntersectionObserver" in window) new IntersectionObserver(function (e) { body.classList.toggle("opening-ground", e[e.length - 1].isIntersecting); }, { rootMargin: "0px 0px -92% 0px" }).observe(hero.querySelector(".hero-more"));   // phones: the bar gets a ground once the text panel slides under it
+
   // ------------------------------------------------------------ sizes, read from the stylesheet
   var W = 0, H = 0, BH = 0, dpr = 1, phone = false, line = 0, word = [0, 0, 1, 1], home = [0, 0], reach = 430, quality = 1;
   function measure() {
