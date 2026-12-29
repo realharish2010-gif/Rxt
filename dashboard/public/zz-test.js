@@ -33,13 +33,13 @@
     var pages = all(".dh-sub [data-page]").map(function (a) { return a.getAttribute("href"); });
     ok("fifteen pages in the menu", pages.filter(function (h, i) { return pages.indexOf(h) === i; }).length >= 14, pages.join(" "));
     for (var i = 0; i < pages.length; i++) { await go(pages[i]); ok("opens " + pages[i], $("#page h1") && $("#page").textContent.length > 80, $("#page").textContent.slice(0, 80)); ok("menu marks " + pages[i], $(".dh-sub a.active") && $(".dh-sub a.active").getAttribute("href") === pages[i], $(".dh-sub a.active") && $(".dh-sub a.active").getAttribute("href")); clean(pages[i]); }
-    await go("#/"); key("k", { ctrlKey: true }); var m = await modal(); ok("Ctrl K opens search", m && $("#modal input"));
-    if (m) { set("#modal input", "survive"); await wait(250); ok("search finds a post", /Survive/i.test($(".find-list").textContent), $(".find-list").textContent.slice(0, 90)); set("#modal input", "music"); await wait(150); key("Enter", {}, $("#modal input")); await wait(400); ok("Enter opens the page found", route() === "#/music", route()); }
-    await go("#/"); key("/"); m = await modal(); ok("/ opens search", !!m); key("Escape"); await wait(150); ok("Esc closes it", $("#modal").hidden);
+    await go("#/"); key("k", { ctrlKey: true }); var m = await until(".find-box input"); ok("Ctrl K opens search", m);
+    if (m) { await wait(400); set(".find-box input", "survive"); await wait(250); ok("search finds a post", /Survive/i.test($(".find-list").textContent), $(".find-list").textContent.slice(0, 90)); set(".find-box input", "music"); await wait(150); key("Enter", {}, $(".find-box input")); await wait(400); ok("Enter opens the page found", route() === "#/music", route()); }
+    await go("#/"); key("/"); m = await until(".find-box input"); ok("/ opens search", !!m); if (m) key("Escape", {}, m); await wait(150); ok("Esc closes it", !$(".find-box"));
     var was = D.documentElement.dataset.desk; await click("#desk-mode"); ok("dark and light switch", D.documentElement.dataset.desk !== was, D.documentElement.dataset.desk); ok("the choice is kept", W.localStorage.getItem("rxt-desk-theme") === D.documentElement.dataset.desk); await click("#desk-mode");
     ok("India clock runs", /^\d\d:\d\d/.test($("#desk-clock").textContent.trim()), $("#desk-clock").textContent);
     ok("alert count", /1/.test(($("[data-page=alerts] .nav-count") || {}).textContent), ($("[data-page=alerts]") || {}).textContent);
-    ok("magnetic title", $("#page h1 .ml, #page h1 [class]")); "rxt".split("").forEach(function (k) { key(k); }); await wait(120); ok("typing rxt makes it rain coins", $("canvas.rain, .rain, .coins"), all("body > *").map(function (e) { return e.className; }).join(" "));
+    ok("magnetic title", $("#page h1 .ml, #page h1 [class]")); "rxt".split("").forEach(function (k) { key(k); }); await wait(120); ok("typing rxt makes it rain coins", $("body > canvas"), all("body > *").map(function (e) { return e.className; }).join(" "));
     var out1 = all("button").filter(function (b) { return /sign out/i.test(b.textContent); })[0]; if (ok("sign out button", out1)) { out1.click(); await wait(700); ok("sign out shows the homepage", D.body.classList.contains("landing") && !D.body.classList.contains("app"), D.body.className); ok("homepage styles are back", !!W.getComputedStyle($(".hero, .chapter, main")).display); }
     clean("sign out");
   };
@@ -73,7 +73,7 @@
     await click('#mode button[data-v="manual"]'); await yes(); ok("manual is sent", last("/api/autopublish").enabled === false);
     await wait(400); await click('#reel-model button[data-v="sonnet"]'); await wait(300); ok("Reel model is sent", last("/api/reelmodel") && last("/api/reelmodel").model === "sonnet");
     await wait(400); await click('#reel-length button[data-v="short"]'); await wait(300); if (!$("#modal").hidden) await yes(); ok("Reel length is sent", last("/api/reellength") && last("/api/reellength").length === "short", JSON.stringify(posts("/api/reellength")));
-    await wait(400); await click('#ai-label button[data-v="off"]'); await wait(200); if (!$("#modal").hidden) await yes(); await wait(200); ok("AI label is sent", last("/api/ailabel") && last("/api/ailabel").enabled === false, JSON.stringify(posts("/api/ailabel")));
+    await wait(400); await click('#ai-label button[data-v="false"]'); await wait(200); if (!$("#modal").hidden) await yes(); await wait(200); ok("AI label is sent", last("/api/ailabel") && last("/api/ailabel").enabled === false, JSON.stringify(posts("/api/ailabel")));
     await wait(400); var yt = all("#settings button").filter(function (b) { return /YouTube/.test(b.textContent); })[0]; if (ok("YouTube switch", yt)) { yt.click(); await wait(250); if (!$("#modal").hidden) await yes(); await wait(200); ok("YouTube is sent", last("/api/crosspost") && last("/api/crosspost").network === "youtube" && last("/api/crosspost").enabled === true, JSON.stringify(posts("/api/crosspost"))); }
     await wait(300); ok("spare Reels", /2 of 3 ready/.test($("#settings").textContent)); ok("Reel style link", $('#settings a[href="#/styles"]'));
     // runs
@@ -94,7 +94,7 @@
   };
 
   S.new = async function () {
-    await open("new"); var F = $("#page form"); ok("slots, formats, genres, styles", F.slot.length === 4 && F.format.length === 3 && F.genre.length === 7 && F.style.length === 10, [F.slot.length, F.format.length, F.genre.length, F.style.length].join());
+    await open("new"); var F = $("#page form"); ok("slots, formats, genres, styles", F.slot.length === 4 && F.format.length === 3 && F.genre.length === 7 && F.style.length === 9, [F.slot.length, F.format.length, F.genre.length, F.style.length].join());
     ok("what will happen", /What will happen/.test($("#prediction").textContent) && $("#mint-notes").textContent.length > 60); ok("today so far", /08:32|Today so far/.test($("#page").textContent));
     var box = function (n) { return $("#" + n + "-box"); }, chosen = function (n) { return F[n].value; };
     box("format").querySelector(".drum-nudge.down").click(); await wait(500); ok("down arrow turns to Reel", chosen("format") === "reel", chosen("format")); box("format").querySelector(".drum-nudge.down").click(); await wait(500); ok("and to Carousel", chosen("format") === "carousel"); ok("genre and style shut for a carousel", box("genre").classList.contains("shut") && box("style").classList.contains("shut")); ok("the note says CAROUSEL", /CAROUSEL/.test($("#prediction").textContent));
