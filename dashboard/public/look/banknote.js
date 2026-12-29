@@ -20,7 +20,7 @@ export function flat(W, H, k, phone, border, corner, set, face) {          // W,
   if (phone) { say("RXT", cx, set - 13, 27, face.cut, G); say("Financial Health Clinic", cx, set + 11, 11.5, face.data, G); say("Three posts a day,", cx, H - set - 9, 16.5, face.italic, RED); say("every day", cx, H - set + 10, 16.5, face.italic, RED); }
   else {
     const x = set + corner * 1.35; say("RXT", x, set - corner * 0.56, corner * 0.72, face.cut, G, 0, "left"); say("Financial", x + 1, set - corner * 0.05, corner * 0.26, face.data, G, 0, "left"); say("Health Clinic", x + 1, set + corner * 0.28, corner * 0.26, face.data, G, 0, "left");
-    say("Three posts a day,", W - x, H - set - corner * 0.02, corner * 0.42, face.italic, RED, 0, "right"); say("every day", W - x, H - set + corner * 0.48, corner * 0.42, face.italic, RED, 0, "right");
+    say("Three posts a day,", W - x, H - set + corner * 0.1, corner * 0.37, face.italic, RED, 0, "right"); say("every day", W - x, H - set + corner * 0.52, corner * 0.37, face.italic, RED, 0, "right");
   }
   return c;
 }
