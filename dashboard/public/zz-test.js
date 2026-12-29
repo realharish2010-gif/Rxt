@@ -81,7 +81,7 @@
     await click(all("#recent-runs button").filter(function (b) { return /Steps/.test(b.textContent); })[0]); ok("a run shows its steps", await until(function () { return /Render the frames/.test($("#recent-runs").textContent) || (!$("#modal").hidden && /Render the frames/.test($("#modal").textContent)); })); key("Escape");
     all(".dh-sub button[data-jump]").forEach(function (b) { ok("jump to " + b.dataset.jump, D.getElementById(b.dataset.jump)); });
     // publish and mark for real (sample answers)
-    await wait(300); await click("#draft-posted"); await yes(); ok("Mark as posted is sent", last("/api/draft/posted") && last("/api/draft/posted").folder); clean("Overview");
+    await wait(300); await click("#draft-posted"); await yes(); ok("Mark as posted is sent", last("/api/draft/posted") && last("/api/draft/posted").folder); $(".bud-rig").scrollIntoView({ block: "center" }); await wait(1600); ok("budget strip and coin are drawn", ink($(".bud-rig canvas"))); clean("Overview");
     await open(""); await click("#draft-view"); await modal(); all("#modal button").filter(function (b) { return /publish/i.test(b.textContent); })[0].click(); await wait(250); if ($("#pub-force")) { ok("over the limit the yes is locked", $('#modal [data-act="yes"]').disabled); set("#pub-force", true); } await yes(); await wait(250);
     ok("Publish is sent for this draft", last("/api/publish") && last("/api/publish").folder === "2026-12-21_131137", JSON.stringify(posts("/api/publish"))); ok("and goes on to Runs", /^#\/runs\?watch=publish/.test(route()), route()); ok("the hands meet", $(".hands--out")); await wait(1700); ok("and leave", !$(".hands--out")); clean("publish");
   };
