@@ -11,7 +11,7 @@
     return all + " windows, " + hits.length + " touch words " + hits.slice(0, 6).join("; ");
   }
   function presses(w) { var d = w.document, bad = []; [].forEach.call(d.querySelectorAll("a[href],button"), function (e) { var b = e.getBoundingClientRect(), x = b.left + b.width / 2, y = b.top + b.height / 2; if (b.width < 2 || x < 0 || y < 70 || x > w.innerWidth || y > w.innerHeight) return; var t = d.elementFromPoint(x, y); if (!t || !e.contains(t)) bad.push((e.textContent || e.className).trim().slice(0, 20) + " under " + (t && (t.className.baseVal || t.className || t.tagName))); }); return bad; }
-  fetch("/index.html?" + Date.now()).then(function (r) { return r.text(); }).then(function (t) {
+  setTimeout(function () { fetch("/index.html?" + Date.now()).then(function (r) { return r.text(); }).then(function (t) {
     list.forEach(function (x, n) {
       var p = x.split("~"), wh = p[0].split("x").map(Number), box = document.createElement("div"), f = document.createElement("iframe"); box.style.cssText = "flex:none;width:" + wh[0] * s + "px;height:" + wh[1] * s + "px;overflow:hidden"; f.width = wh[0]; f.height = wh[1]; f.style.cssText = "border:0;background:#fff;transform-origin:0 0;transform:scale(" + s + ")"; box.appendChild(f); document.body.appendChild(box);
       f.srcdoc = t.replace("<head>", '<head><base href="' + location.origin + '/">');
@@ -24,5 +24,5 @@
         }, 130);
       }, 3800);
     });
-  });
+  }); }, 2500);
 })();

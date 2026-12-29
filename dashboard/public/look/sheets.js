@@ -22,7 +22,7 @@ const scenes = {
     press: "a", el: formula, host: formula, tall: 1.0,
     place(m) {
       const box = $(".weights", formula), b = m.at(box), top = b.y - (m.phone ? 30 : b.h * 0.1), h = b.y + b.h + 10 - top;
-      this.list = all(".den", box).map((d, i) => { const r = m.at($("dd", d)), R = r.w * 0.54, x = r.x + r.w * 0.5, y = r.y + r.h * 0.5; return { d, x, y: y - top, abs: y, R, side: !m.phone || x + 1 > m.W / 2 ? 1 : -1, was: -1 }; });
+      this.list = all(".den", box).map((d, i) => { const r = m.at($("dd", d)), R = r.w * 0.54, x = r.x + r.w * 0.5, y = r.y + r.h * 0.5; return { d, x, y: y - top, abs: y, R, side: !m.phone || !i || x > m.W / 2 ? 1 : -1, was: -1 }; });
       return { x: 0, y: top - m.at(formula).y, w: m.W, h, abs: top };
     },
     step(y, H, E) {
