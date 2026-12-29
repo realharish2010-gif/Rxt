@@ -49,8 +49,8 @@
   parts.push({ on: true, step: header });
   if (!still) {
     root.classList.add("sheets-live");
-    var ink = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("inked"); ink.unobserve(e.target); } }); }, { rootMargin: "0px 0px -16% 0px", threshold: 0.15 });
-    all("[data-cut]").forEach(function (h) { ink.observe(h); });
+    var ink = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { ($("[data-cut]", e.target) || e.target).classList.add("inked"); ink.unobserve(e.target); } }); }, { rootMargin: "0px 0px -16% 0px", threshold: 0.15 });
+    all("[data-cut], .den").forEach(function (h) { ink.observe(h.closest(".reels-head") || h); });
   }
 
   // ------------------------------------------------------------ the formula and its lamp
@@ -61,7 +61,7 @@
     lamp.innerHTML = '<div class="lamp-disc"><div class="lamp-in"></div></div><div class="lamp-rim"></div>';
     var disc = lamp.firstChild, inner = disc.firstChild, rim = lamp.lastChild, copy = from.cloneNode(true);
     all("[id]", copy).forEach(function (n) { n.removeAttribute("id"); });
-    all("[loading]", copy).forEach(function (n) { n.loading = "eager"; });
+    all("[loading]", copy).forEach(function (n) { n.loading = "eager"; if (/words\/x/.test(n.src)) n.src = n.getAttribute("src").replace("words/x", "words/lit-x"); });
     inner.appendChild(copy); formula.appendChild(lamp);
     var R = 0, W = 0, H = 0, path = [], x = 0, y = 0, tx = 0, ty = 0, s = 0, held = 0, hand = false, touch = false, down = false, last = 0;
     function measure() {
@@ -126,6 +126,10 @@
     });
   }
 
+  // ------------------------------------------------------------ the foil strip shifts only while it is on the screen
+  var band = $(".band");
+  if (band && !still) new IntersectionObserver(function (e) { band.classList.toggle("is-moving", e[e.length - 1].isIntersecting); }).observe(band);
+
   // ------------------------------------------------------------ house rules: the note
   var flatten = $(".flatten");
   if (flatten && !still) (function () {
@@ -138,7 +142,7 @@
       (function next() {
         while (going < 4 && queue.length) (function (i) {
           var im = new Image(), done = function (b) { going--; if (b) { frames[i] = b; got++; shown = -1; if (!ready && got > 3) { ready = true; crisp.classList.add("is-live"); } wake(); } else if (!again[i]) { again[i] = 1; setTimeout(function () { queue.push(i); next(); }, 1200); } next(); };
-          going++; im.decoding = "async"; im.src = "/look/crisp/" + kind + "-" + (i < 10 ? "0" : "") + i + ".avif";
+          going++; im.decoding = "async"; im.src = "/look/flat/" + kind + "-" + (i < 10 ? "0" : "") + i + ".avif";
           im.decode().then(function () { return window.createImageBitmap ? createImageBitmap(im) : im; }).then(done, function () { done(null); });
         })(queue.shift());
       })();
@@ -211,6 +215,7 @@
       if (!runs) { if (top(cta) > window.innerHeight * 0.62) return false; runs = true; t0 = now; }
       var q = clamp((now - t0) / 2600, 0, 1), e = q < 0.5 ? 2 * q * q : 1 - Math.pow(-2 * q + 2, 2) / 2; engrave(clamp((e - 0.2) / 0.8, 0, 1)); red(e); ends = q >= 1; return !ends;
     }, "0px");
+    new IntersectionObserver(function (e) { fin.classList.toggle("is-done", e[e.length - 1].isIntersecting); }).observe(cta);      // it turns slowly, only while it is on the screen
   }, "60% 0px");
 
   size();
