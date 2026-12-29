@@ -169,6 +169,7 @@ void main() {
   if (vWho > 0.5 && vWho < 5.5) a *= 0.27 + 0.08 * vWho;
   if (vWho < 1.0) a *= 1.0 - smoothstep(uLive.x - 150.0, uLive.x - 20.0, p.x);
   if (p.x > uShown || plate > 0.5) discard;
+  for (int m = 0; m < 4; m++) a *= smoothstep(uCoin[m].z - 2.0, uCoin[m].z, length((p - uCoin[m].xy) * vec2(1.0, 1.12)));     // it runs behind a coin, not over it
 #else
   float lift = clamp(vInk.x / max(vInk.y, 0.5), -1.0, 1.0);          // ink stands up from the paper: one flank catches the light
   vec3 paper = mix(uInk[0], uInk[1], vInk.z) * (1.0 + 0.16 * lift); paper = mix(paper, uInk[1] * 0.42, vInk.w);
