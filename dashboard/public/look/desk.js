@@ -185,19 +185,20 @@
   function Rose(box) {
     var cv = $("canvas", box), g = cv.getContext("2d"), slots = JSON.parse(box.dataset.slots || "[]"), n = slots.length || 1, S = 0, R = 0, d = 1, plates = null, raf = 0, last = 0, self = this;
     var parts = slots.map(function (s, i) { return { s: s, a: -Math.PI / 2 + i * TAU / n, w: TAU / n, full: 0, pale: 0, out: 0, tf: 0, tp: 0, to: 0, st: "", say: s.say }; });
-    function plate(draw) { var c = document.createElement("canvas"), k = c.getContext("2d"); c.width = c.height = cv.width; k.translate(c.width / 2, c.height / 2); k.lineJoin = "round"; draw(k); return c; }
+    var turned = [0, 0, 0, 0], idle = 0, near = true, PACE = [-0.045, 0.095, -0.15, 0.22];                    // how far each ring has turned, and how fast, in radians a second
+    function plate(draw, part) { var c = document.createElement("canvas"), k = c.getContext("2d"); c.width = c.height = part ? Math.ceil((R * part + 4 * d) * 2) : cv.width; k.translate(c.width / 2, c.height / 2); k.lineJoin = "round"; draw(k); return c; }
     function cutPlates() {
       var ink = inks(box), wide = Math.max(0.9 * d, R / 430), cuts = LATHE.map(function (s) { return curves(R, s); });
       plates = { ink: ink,
-        full: plate(function (k) { LATHE.forEach(function (s, i) { lathe(k, R, s, ink[s[8]], wide, 0.95, cuts[i]); }); }),
-        pale: plate(function (k) { LATHE.forEach(function (s, i) { lathe(k, R, s, ink.leaf, wide * 0.84, 0.4, cuts[i]); }); }),
+        full: LATHE.map(function (s, i) { return plate(function (k) { lathe(k, R, s, ink[s[8]], wide, 0.95, cuts[i]); }, s[3]); }),
+        pale: LATHE.map(function (s, i) { return plate(function (k) { lathe(k, R, s, ink.leaf, wide * 0.84, 0.4, cuts[i]); }, s[3]); }),
         rings: plate(function (k) { k.strokeStyle = ink.rule; k.lineWidth = d; [1, 0.885, 0.62, 0.45].forEach(function (r, i) { k.setLineDash(i ? [] : [2.4 * d, 4 * d]); k.beginPath(); k.arc(0, 0, R * r, 0, TAU); k.stroke(); }); }) };
     }
     function size() { S = box.clientWidth; if (!S) return false; d = fit(cv, S, S); R = (S / 2 - Math.max(S * 0.0425, 25)) * d; plates = null; return true; }
     function wedge(p, from, to, plateOf, pull) {
       if (to <= from) return;
       var gap = 0.0085, a = p.a + gap + (p.w - 2 * gap) * from, b = p.a + gap + (p.w - 2 * gap) * to, m = p.a + p.w / 2, c = cv.width / 2;
-      g.save(); g.translate(c + Math.cos(m) * pull, c + Math.sin(m) * pull); g.beginPath(); g.moveTo(0, 0); g.arc(0, 0, R * 1.02, a, b); g.closePath(); g.clip(); g.drawImage(plateOf, -c, -c); g.restore();
+      g.save(); g.translate(c + Math.cos(m) * pull, c + Math.sin(m) * pull); g.beginPath(); g.moveTo(0, 0); g.arc(0, 0, R * 1.02, a, b); g.closePath(); g.clip(); if (plateOf.length) plateOf.forEach(function (one, i) { g.save(); g.rotate(turned[i]); g.drawImage(one, -one.width / 2, -one.width / 2); g.restore(); }); else g.drawImage(plateOf, -c, -c); g.restore();
     }
     // the words round the rim are set on the circle, letter by letter; the ones at the foot run the other way so they stay upright
     function rim(p, pull) {
@@ -222,8 +223,18 @@
       });
       draw();
       raf = busy ? requestAnimationFrame(step) : 0;
+      if (!raf) live();
     }
-    function wake(jump) { if (jump || still()) { parts.forEach(function (p) { p.full = p.tf; p.pale = p.tp; p.out = p.to; }); cancelAnimationFrame(raf); raf = 0; draw(); return; } if (!raf) { last = performance.now(); raf = requestAnimationFrame(step); } }
+    // at rest the rings go on turning, at 30 steps a second on a phone, and stop while the page is scrolled or the rosette is out of sight
+    function live() { if (!idle && !still() && box.isConnected && near && !document.hidden) { last = performance.now(); idle = requestAnimationFrame(turn); } }
+    function turn(now) {
+      idle = 0; if (!box.isConnected || raf || !near || document.hidden) return;
+      var gap = now - last; if (gap > (small.matches ? 30 : 15)) { last = now; if (!box.closest(".hush") && gap < 400) { PACE.forEach(function (v, i) { turned[i] = (turned[i] + v * Math.min(gap, 50) / 1000) % TAU; }); draw(); } }
+      idle = requestAnimationFrame(turn);
+    }
+    document.addEventListener("visibilitychange", live);
+    if ("IntersectionObserver" in window) new IntersectionObserver(function (l, io) { if (!box.isConnected) { io.disconnect(); document.removeEventListener("visibilitychange", live); return; } near = l[l.length - 1].isIntersecting; live(); }).observe(box);
+    function wake(jump) { if (jump || still()) { parts.forEach(function (p) { p.full = p.tf; p.pale = p.tp; p.out = p.to; }); cancelAnimationFrame(raf); raf = 0; draw(); live(); return; } if (!raf) { last = performance.now(); raf = requestAnimationFrame(step); } }
     function stand(p, st, say) { p.st = st; p.say = say; p.tf = st === "done" ? 1 : 0; p.tp = st === "done" || st === "open" || st === "made" ? 1 : 0; }
     // the day as it stood at a minute of the day (null: now)
     this.at = function (min) {

@@ -19,7 +19,7 @@
     posts.forEach(function (p) { var r = slots.indexOf(p.slot), k = p.day + "|" + r; (rooms[k] = rooms[k] || []).push(p); });
     var petals = posts.map(function (p, i) {
       var r = slots.indexOf(p.slot), room = rooms[p.day + "|" + r], at = room.indexOf(p), n = room.length, ring = r < 0 ? R.rim : R.of[r], d = Math.round((Date.parse(p.day) - first) / DAY);
-      return { i: i, p: p, mid: ring.mid, amp: ring.amp * (p.reel || r < 0 ? 1 : 0.92), a: -Math.PI / 2 + (d + (at + 0.5) / n) / turn * TAU, half: Math.PI / turn / n * 1.1, ink: r < 0 ? "red" : p.reel ? "green" : "gold", lines: n > 2 || r < 0 ? 9 : p.reel ? 13 : 12, waves: n > 2 ? 1 : r < 0 || p.reel || n > 1 ? 2 : 3 };
+      return { i: i, p: p, ring: r, mid: ring.mid, amp: ring.amp * (p.reel || r < 0 ? 1 : 0.92), a: -Math.PI / 2 + (d + (at + 0.5) / n) / turn * TAU, half: Math.PI / turn / n * 1.1, ink: r < 0 ? "red" : p.reel ? "green" : "gold", lines: n > 2 || r < 0 ? 9 : p.reel ? 13 : 12, waves: n > 2 ? 1 : r < 0 || p.reel || n > 1 ? 2 : 3 };
     });
     return { petals: petals, rings: R, turn: turn, first: first };
   }
@@ -59,94 +59,94 @@
   // Draws a note into a canvas a few petals at a time, in the order the posts were made, so a phone never has to wait for it.
   function Printer(cv, box, posts, slots, o) {
     var me = this, g = cv.getContext("2d"), d = Math.min(3, window.devicePixelRatio || 1), W = box.w, H = box.h; if (W * H * d * d > 6e6) d = Math.sqrt(6e6 / (W * H));
-    cv.width = Math.round(W * d); cv.height = Math.round(H * d);
-    var R = box.r * d, cx = box.x * d, cy = box.y * d, L = layout(posts, slots, o.inner), ink = inks(cv.parentElement), seen = L.petals.filter(function (q) { var x = cx + R * q.mid * Math.cos(q.a), y = cy + R * q.mid * Math.sin(q.a), m = R * (q.amp + q.half); return x > -m && x < cv.width + m && y > -m && y < cv.height + m; }), at = 0, raf = 0, t0 = 0, cuts = {};
+    if (o.top) d = Math.min(d, o.top); cv.width = Math.round(W * d); cv.height = Math.round(H * d);
+    var pens = o.sheets && o.sheets.map(function (c) { if (c === cv) return g; c.width = cv.width; c.height = cv.height; return c.getContext("2d"); }), R = box.r * d, cx = box.x * d, cy = box.y * d, L = layout(posts, slots, o.inner), ink = inks(cv.parentElement), seen = L.petals.filter(function (q) { var x = cx + R * q.mid * Math.cos(q.a), y = cy + R * q.mid * Math.sin(q.a), m = R * (q.amp + q.half); return x > -m && x < cv.width + m && y > -m && y < cv.height + m; }), at = 0, raf = 0, t0 = 0, cuts = {};
     this.d = d; this.R = R; this.cx = cx; this.cy = cy; this.seen = seen; this.petals = L.petals; this.ink = ink; this.done = false;
     this.path = function (q) { return cuts[q.i] || (cuts[q.i] = petal(q, R)); };
-    g.setTransform(1, 0, 0, 1, cx, cy); g.lineJoin = "round"; frame(g, L, R, d, ink, o.words ? microprint(posts) : "");
-    function some(n) { g.globalAlpha = 0.94; for (; n > 0 && at < seen.length; n--, at++) strokePetal(g, seen[at], me.path(seen[at]), ink, d, R); g.globalAlpha = 1; if (at >= seen.length && !me.done) { me.done = true; if (o.then) o.then(me); } }
+    (pens || [g]).forEach(function (k) { k.setTransform(1, 0, 0, 1, cx, cy); k.lineJoin = "round"; k.globalAlpha = 0.94; }); frame(g, L, R, d, ink, o.words ? microprint(posts) : "");
+    function some(n) { g.globalAlpha = 0.94; for (; n > 0 && at < seen.length; n--, at++) strokePetal(pens ? pens[o.sheetOf(seen[at])] : g, seen[at], me.path(seen[at]), ink, d, R); g.globalAlpha = 1; if (at >= seen.length && !me.done) { me.done = true; if (o.then) o.then(me); } }
     this.finish = function () { cancelAnimationFrame(raf); some(1e4); };
     if (!o.ms || still()) some(1e4);
     else raf = requestAnimationFrame(function run(t) { if (!t0) t0 = t; if (!cv.isConnected) return; var want = Math.ceil(ease((t - t0) / o.ms) * seen.length), stop = performance.now() + 9; while (at < want && performance.now() < stop) some(1); if (at < seen.length) raf = requestAnimationFrame(run); else some(0); });
-    // which petal is under a point (in css pixels)
-    this.hit = function (x, y) {
+    // which petal is under a point (in css pixels); lean(petal) says how far its ring has swung
+    this.hit = function (x, y, lean) {
       var px = x * d - cx, py = y * d - cy, r = Math.sqrt(px * px + py * py) / R, a = Math.atan2(py, px), best = null, near = 1.15;
-      L.petals.forEach(function (q) { var da = Math.abs(((a - q.a) % TAU + TAU + Math.PI) % TAU - Math.PI) / Math.max(q.half, 0.018), dr = Math.abs(r - q.mid) / Math.max(q.amp, 0.03), k = Math.max(da, dr * 0.94); if (k < near) { near = k; best = q; } });
+      L.petals.forEach(function (q) { var w = lean ? lean(q) : [0, 1], da = Math.abs(((a - w[0] - q.a) % TAU + TAU + Math.PI) % TAU - Math.PI) / Math.max(q.half, 0.018), dr = Math.abs(r / w[1] - q.mid) / Math.max(q.amp, 0.03), k = Math.max(da, dr * 0.94); if (k < near) { near = k; best = q; } });
       return best;
     };
   }
 
   // ================================================================ 2 the crop on the Overview
-  // Three sheets: the plate everyone gets turns very slowly underneath, the petals lie still on it, and a light walks through them
-  // one post at a time. Point at a petal and it says which post it is; press it and the whole note opens there.
-  var kept = null;                                             // the sheets of the last drawing: a redrawn page gets them back as they were
+  // The living part of the page. The rings of petals lie on sheets of their own and swing gently against each other, like the
+  // discs of a lathe, over the plate everyone gets, which turns; and every few seconds a ring of light runs out from today
+  // across all the posts before it. The sheets are drawn once and only moved after that, so the phone's graphics chip does the
+  // work. Everything rests while the page is scrolled, out of sight, or under the mouse, so a petal can be pointed at.
+  // Point at a petal and it says which post it is; press it and the whole note opens there.
+  var kept = null, EDGE = 44, lit0 = 0;                        // kept: the sheets of the last drawing: a redrawn page gets them back as they were
   function Crop(box) {
-    var nt = $(".nt", box), rose = $(".rose", box), tag = $(".nt-tag", box), slots = (box.dataset.slots || "").split(",").filter(Boolean), posts = box._posts || null, me = this, W = 0, H = 0, face = null, glow = null, g = null, raf = 0, seenNow = true, head = 0, last = 0, hot = null, base = null, was = null;
-    function geometry() { W = box.clientWidth; H = box.clientHeight; var s = rose.offsetWidth; return { w: W + 24, h: H + 24, x: rose.offsetLeft + 12, y: rose.offsetTop + 12, r: s / 2 / 0.545 }; }
+    var nt = $(".nt", box), rose = $(".rose", box), tag = $(".nt-tag", box), slots = (box.dataset.slots || "").split(",").filter(Boolean), posts = box._posts || null, W = 0, H = 0, face = null, glow = null, g = null, hot = null, base = null, rings = [];
+    function geometry() { W = box.clientWidth; H = box.clientHeight; var s = rose.offsetWidth; return { w: W + 2 * EDGE, h: H + 2 * EDGE, x: rose.offsetLeft + EDGE, y: rose.offsetTop + EDGE, r: s / 2 / 0.545 }; }
+    function lay() { nt.append.apply(nt, [kept.base].concat(kept.rings, [kept.wave, kept.glow])); kept.nt = nt; }
     this.draw = function (fresh) {
       var q = geometry(); if (!W || !q.r) return;
       posts = box._posts || null;
       var key = [W, H, Math.round(q.r), K.dark(), posts ? posts.length + (posts.length ? posts[posts.length - 1].topic : "") : "none"].join("|");
-      if (kept && kept.key === key) { if (kept.nt !== nt) { nt.append(kept.base, kept.face, kept.glow); kept.nt = nt; } face = kept.print; base = kept.base; glow = kept.glow; g = glow.getContext("2d"); turnOn(); return; }
-      var bare = !kept || !kept.base || kept.size !== [Math.round(q.r), K.dark()].join();
-      if (bare) base = plate(q); else base = kept.base;
-      var cv = document.createElement("canvas"); cv.className = "nt-face"; glow = document.createElement("canvas"); glow.className = "nt-glow"; g = null;
-      nt.textContent = ""; nt.append(base, cv, glow);
-      var ms = fresh && posts && !still() ? (box.closest(".first") ? 1150 : 420) : 0;
-      face = new Printer(cv, q, posts || [], slots, { inner: 0.34, words: !!(posts && posts.length), ms: ms, then: function (p) { if (ms && p.seen.length) head = p.seen.length - 1; } });
+      if (kept && kept.key === key) { if (kept.nt !== nt) lay(); face = kept.print; base = kept.base; glow = kept.glow; rings = kept.rings; g = glow.getContext("2d"); time(); return; }
+      var size = [Math.round(q.r), K.dark()].join(), few = K.small.matches, wave = make("i", "nt-wave"), i;
+      base = kept && kept.size === size ? kept.base : plate(q);
+      // a phone moves two sheets, a computer one for every ring; the last also carries the frame and the rim
+      rings = []; for (i = 0; i < (few ? 2 : slots.length + 1); i++) { var c = make("canvas", "nt-ring"); c.style.transformOrigin = q.x + "px " + q.y + "px"; c.style.setProperty("--by", [3.4, -3.1, 2.8, -1.8][i % 4] + "deg"); c._sec = [4.6, 5.3, 6.1, 7.4][i % 4]; rings.push(c); }
+      wave.style.cssText = "width:" + q.r * 2.3 + "px;height:" + q.r * 2.3 + "px;left:" + (q.x - q.r * 1.15) + "px;top:" + (q.y - q.r * 1.15) + "px";
+      glow = make("canvas", "nt-glow");
+      var ms = fresh && posts && !still() ? (box.closest(".first") ? 1500 : 800) : 0, top = rings[rings.length - 1];
+      face = new Printer(top, q, posts || [], slots, { inner: 0.34, words: !!(posts && posts.length), ms: ms, top: few ? 2.4 : 0, sheets: rings, sheetOf: function (p) { return p.ring < 0 ? rings.length - 1 : p.ring % rings.length; } });
       var gd = Math.min(2, face.d); glow.width = Math.round(q.w * gd); glow.height = Math.round(q.h * gd); g = glow.getContext("2d");
-      kept = { key: key, nt: nt, base: base, face: cv, glow: glow, print: face, size: [Math.round(q.r), K.dark()].join() };
-      turnOn();
+      kept = { key: key, base: base, rings: rings, wave: wave, glow: glow, print: face, size: size }; hot = null;
+      nt.textContent = ""; lay();
+      if (posts && !lit0) lit0 = performance.now() + (fresh ? 900 : 200);
+      time();
     };
-    // the plate everyone gets, pale, on a sheet of its own that turns once in four minutes
+    // the plate everyone gets, pale, on a sheet of its own that turns all the time
     function plate(q) {
       var c = document.createElement("canvas"), s = q.r * 1.94, d = Math.min(K.small.matches ? 1.6 : 2, window.devicePixelRatio || 1); if (s * d > 1900) d = 1900 / s; c.className = "nt-base"; c.width = c.height = Math.round(s * d); c.style.cssText = "width:" + s + "px;height:" + s + "px;left:" + (q.x - s / 2) + "px;top:" + (q.y - s / 2) + "px";
       var k = c.getContext("2d"), ink = inks(nt), R = c.width / 2; k.translate(R, R); k.lineJoin = "round";
       K.lathe(k, R, [36, 16, 0.86, 0.995, 0, 6, 0, 0], ink.leaf, Math.max(0.8 * d, R / 640), 0.5); K.lathe(k, R, [12, 26, 0.55, 0.94, 0.2, 12, 0.8, 0.4], ink.leaf, Math.max(0.8 * d, R / 640), 0.42);
       return c;
     }
-    function clear() { if (g && was) g.clearRect(was[0], was[1], was[2], was[3]); was = null; }
-    function mark(q, alpha) {
-      var s = glow.width / (face.d * (box.clientWidth + 24)), m = face.R * (q.amp + q.half * q.mid) + 6, x = face.cx + face.R * q.mid * Math.cos(q.a), y = face.cy + face.R * q.mid * Math.sin(q.a), b = [(x - m) * s, (y - m) * s, 2 * m * s, 2 * m * s];
-      g.save(); g.setTransform(s, 0, 0, s, face.cx * s, face.cy * s); g.globalAlpha = alpha; strokePetal(g, q, face.path(q), face.ink, face.d, face.R, true); g.restore();
-      if (!was) was = b; else { var x2 = Math.max(was[0] + was[2], b[0] + b[2]), y2 = Math.max(was[1] + was[3], b[1] + b[3]); was[0] = Math.min(was[0], b[0]); was[1] = Math.min(was[1], b[1]); was[2] = x2 - was[0]; was[3] = y2 - was[1]; }
+    // everything keeps one clock, so a page that is drawn again goes on from where it was
+    function time() {
+      var now = performance.now(); base.style.animationDelay = -(now / 1000 % 80).toFixed(2) + "s";
+      rings.forEach(function (c) { c.style.animationDuration = c._sec + "s"; c.style.animationDelay = -(now / 1000 % (2 * c._sec)).toFixed(2) + "s"; });
+      if (lit0) { kept.wave.style.animationDelay = ((lit0 - now) / 1000).toFixed(2) + "s"; kept.wave.classList.add("on"); }
     }
-    function step(t) {
-      raf = 0; if (!box.isConnected || !face || !g) return;
-      var dt = Math.min(0.1, (t - last) / 1000 || 0);
-      if (t - last > (K.small.matches ? 30 : 14)) {
-        last = t; clear();
-        if (hot) { mark(hot, 1); mark(hot, 1); }
-        else if (face.done && face.seen.length > 6) { head = (head + dt * 4.2) % face.seen.length; for (var k = 0; k < 6; k++) { var i = Math.floor(head) - k, f = head - Math.floor(head), a = k === 0 ? f : 1 - (k - 1 + f) / 5; mark(face.seen[(i + face.seen.length) % face.seen.length], 0.72 * a * a); } }
-      }
-      if (seenNow && !document.hidden && !still()) raf = requestAnimationFrame(step);
-    }
-    function turnOn() { nt.classList.toggle("still", !seenNow); if (base) base.style.animationDelay = -(performance.now() / 1000 % 240).toFixed(2) + "s"; if (!raf && seenNow && !still()) raf = requestAnimationFrame(step); }
-    this.wake = turnOn;
-    if ("IntersectionObserver" in window) new IntersectionObserver(function (l, io) { if (!box.isConnected) { io.disconnect(); return; } seenNow = l[l.length - 1].isIntersecting; nt.classList.toggle("still", !seenNow); if (seenNow) turnOn(); }).observe(box);
-    var at = function (e) { var r = box.getBoundingClientRect(); return face && face.hit(e.clientX - r.left + 12, e.clientY - r.top + 12); }, onNote = function (e) { return !(e.target instanceof Element) || !e.target.closest(".rose, .nt-tag"); };
+    if ("IntersectionObserver" in window) new IntersectionObserver(function (l, io) { if (!box.isConnected) { io.disconnect(); return; } box.classList.toggle("away", !l[l.length - 1].isIntersecting); }).observe(box);
+    // how far the sheet a petal lies on has swung just now: [angle, size]
+    function lean() { var now = rings.map(function (c) { var m = /matrix\(([^)]+)\)/.exec(getComputedStyle(c).transform); if (!m) return [0, 1]; var v = m[1].split(","); return [Math.atan2(+v[1], +v[0]), Math.sqrt(v[0] * v[0] + v[1] * v[1])]; }); return function (q) { return now[q.ring < 0 ? rings.length - 1 : q.ring % rings.length]; }; }
+    var at = function (e) { var r = box.getBoundingClientRect(); return face && face.hit(e.clientX - r.left + EDGE, e.clientY - r.top + EDGE, lean()); }, onNote = function (e) { return !(e.target instanceof Element) || !e.target.closest(".rose, .nt-tag"); };
     var label = null;
     function peek(q) {
       if (q === hot) return; hot = q; box.classList.toggle("on-petal", !!q);
       var b = $("b", tag), s = $("span", tag);
       if (q) { if (!label) label = [b.textContent, s.textContent]; b.textContent = new Date(q.p.day + "T06:30:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" }) + ", " + (slots.indexOf(q.p.slot) < 0 ? "extra" : q.p.slot); s.textContent = q.p.topic; }
       else if (label) { b.textContent = label[0]; s.textContent = label[1]; label = null; }
-      if (still() && g && face) { clear(); if (q) mark(q, 1); }
+      if (!g || !face) return; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, glow.width, glow.height); if (!q) return;
+      var k = glow.width / (face.d * (W + 2 * EDGE)), w = lean()(q); g.setTransform(k, 0, 0, k, face.cx * k, face.cy * k); g.rotate(w[0]); g.scale(w[1], w[1]); for (var n = 0; n < 2; n++) strokePetal(g, q, face.path(q), face.ink, face.d, face.R, true);
     }
     box.addEventListener("pointermove", function (e) {
       if (e.pointerType !== "mouse") return;
-      peek(onNote(e) ? at(e) : null);
+      var on = onNote(e); box.classList.toggle("held", on); peek(on ? at(e) : null);
       if (still()) return;
       var r = box.getBoundingClientRect(); box.style.setProperty("--tx", ((e.clientX - r.left) / r.width * 2 - 1).toFixed(3)); box.style.setProperty("--ty", ((e.clientY - r.top) / r.height * 2 - 1).toFixed(3));
     }, { passive: true });
-    box.addEventListener("pointerleave", function () { peek(null); box.style.setProperty("--tx", 0); box.style.setProperty("--ty", 0); });
+    box.addEventListener("pointerleave", function () { box.classList.remove("held"); peek(null); box.style.setProperty("--tx", 0); box.style.setProperty("--ty", 0); });
     box.addEventListener("click", function (e) { if (!onNote(e) || !box._open || !posts || !posts.length) return; var q = at(e); if (q) box._open(q.i); });
     this.box = box;
   }
   var crop = null, cropW = 0;
   K.onMode.push(function () { kept = null; if (crop && crop.box.isConnected) crop.draw(false); });
+  // while the page is being scrolled the whole phone is for scrolling: the note waits
+  var hush = 0; window.addEventListener("scroll", function () { if (!crop || !crop.box.isConnected) return; if (!hush) crop.box.classList.add("hush"); clearTimeout(hush); var b = crop.box; hush = setTimeout(function () { hush = 0; b.classList.remove("hush"); }, 160); }, { passive: true });
   window.addEventListener("resize", function () { if (crop && crop.box.isConnected) { clearTimeout(cropW); cropW = setTimeout(function () { crop.draw(false); }, 120); } });
-  document.addEventListener("visibilitychange", function () { if (!document.hidden && crop && crop.box.isConnected) crop.wake(); });
 
   // ================================================================ 3 the whole note, in its own box
   window.rxtWhole = function (box, posts, at, pick) {
