@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "updated_at": "2026-12-29T10:39:20+00:00",
+ "updated_at": "2026-12-29T12:08:23+00:00",
  "counts": {
-  "reel": 41,
+  "reel": 42,
   "feed": 10
  },
  "posts": [
@@ -2193,21 +2193,22 @@
    "values": {
     "1h": 17,
     "1d": 56,
-    "3d": 60
+    "3d": 60,
+    "7d": 63
    },
-   "latest_checkpoint": "3d",
+   "latest_checkpoint": "7d",
    "latest": {
-    "views": 60,
-    "reach": 40,
+    "views": 63,
+    "reach": 42,
     "likes": 3,
     "comments": 0,
     "saved": 0,
     "shares": 0,
-    "ig_reels_avg_watch_time": 2725,
+    "ig_reels_avg_watch_time": 2704,
     "total_interactions": 3,
-    "ig_reels_video_view_total_time": 125361,
+    "ig_reels_video_view_total_time": 132508,
     "reposts": 0,
-    "reels_skip_rate": 87
+    "reels_skip_rate": 85.7
    },
    "latest_status": {
     "views": "measured",
@@ -2223,10 +2224,10 @@
     "reels_skip_rate": "measured"
    },
    "derived": {
-    "engagement_rate": 0.075,
+    "engagement_rate": 0.0714,
     "saves_per_1k_reach": 0.0,
     "shares_per_1k_reach": 0.0,
-    "hook_hold": 0.13,
+    "hook_hold": 0.143,
     "views_per_viewer": 1.5
    },
    "legacy": false,
@@ -2236,10 +2237,16 @@
      "baseline": 111.0,
      "n": 6,
      "log": -0.6076250071217834
+    },
+    "7d": {
+     "x": 1.68,
+     "baseline": 37,
+     "n": 11,
+     "log": 0.5212969236332861
     }
    },
-   "compare_at": "3d",
-   "score": 0.54
+   "compare_at": "7d",
+   "score": 1.68
   },
   {
    "media_id": "17984342481135437",
@@ -4110,21 +4117,22 @@
    "topic_cluster": "about RXT",
    "objective": "promote RXT",
    "values": {
-    "1h": 5
+    "1h": 5,
+    "1d": 49
    },
-   "latest_checkpoint": "1h",
+   "latest_checkpoint": "1d",
    "latest": {
-    "views": 5,
-    "reach": 4,
-    "likes": 0,
+    "views": 49,
+    "reach": 41,
+    "likes": 2,
     "comments": 0,
     "saved": 0,
     "shares": 0,
-    "ig_reels_avg_watch_time": 1935,
-    "total_interactions": 0,
-    "ig_reels_video_view_total_time": 7742,
+    "ig_reels_avg_watch_time": 2233,
+    "total_interactions": 2,
+    "ig_reels_video_view_total_time": 93824,
     "reposts": 0,
-    "reels_skip_rate": 100
+    "reels_skip_rate": 69
    },
    "latest_status": {
     "views": "measured",
@@ -4140,11 +4148,11 @@
     "reels_skip_rate": "measured"
    },
    "derived": {
-    "engagement_rate": 0.0,
+    "engagement_rate": 0.0488,
     "saves_per_1k_reach": 0.0,
     "shares_per_1k_reach": 0.0,
-    "hook_hold": 0.0,
-    "views_per_viewer": 1.25
+    "hook_hold": 0.31,
+    "views_per_viewer": 1.2
    },
    "legacy": false,
    "lift": {
@@ -4153,10 +4161,16 @@
      "baseline": 16,
      "n": 7,
      "log": -1.041453874828161
+    },
+    "1d": {
+     "x": 0.85,
+     "baseline": 58,
+     "n": 9,
+     "log": -0.16551443847757344
     }
    },
-   "compare_at": null,
-   "score": null
+   "compare_at": "1d",
+   "score": 0.85
   },
   {
    "media_id": "18120173417163827",
@@ -4234,6 +4248,86 @@
      "baseline": 164,
      "n": 15,
      "log": -0.25391520998096345
+    }
+   },
+   "compare_at": null,
+   "score": null
+  },
+  {
+   "media_id": "18025541738969819",
+   "posted_at": "2026-12-29T10:30:55+00:00",
+   "kind": "reel",
+   "format": "reel",
+   "source": "instagram app",
+   "permalink": "https://www.instagram.com/reel/Dhh3fD3nP_9/",
+   "hook": "Planning to buy a home while also saving for your child's education?",
+   "topic": null,
+   "cta": "Both are important financial goals. But when multiple goals compete for the same income and budget, how do you manage them?",
+   "genre": null,
+   "style": null,
+   "slot": null,
+   "post_time": null,
+   "duration_s": null,
+   "length_band": null,
+   "angle": null,
+   "trend_format": null,
+   "viral_trend": null,
+   "viral_element": null,
+   "viral_kept": null,
+   "opening": null,
+   "test": null,
+   "idea_score": null,
+   "template": null,
+   "record": "partial",
+   "hook_type": "question",
+   "structure": "explainer",
+   "cta_type": "question to comment",
+   "topic_cluster": "budgeting",
+   "objective": "educate",
+   "values": {
+    "1h": 10
+   },
+   "latest_checkpoint": "1h",
+   "latest": {
+    "views": 10,
+    "reach": 5,
+    "likes": 0,
+    "comments": 0,
+    "saved": 0,
+    "shares": 0,
+    "ig_reels_avg_watch_time": 3221,
+    "total_interactions": 0,
+    "ig_reels_video_view_total_time": 16105,
+    "reposts": 0,
+    "reels_skip_rate": 83.3
+   },
+   "latest_status": {
+    "views": "measured",
+    "reach": "measured",
+    "likes": "measured",
+    "comments": "measured",
+    "saved": "measured",
+    "shares": "measured",
+    "ig_reels_avg_watch_time": "measured",
+    "total_interactions": "measured",
+    "ig_reels_video_view_total_time": "measured",
+    "reposts": "measured",
+    "reels_skip_rate": "measured"
+   },
+   "derived": {
+    "engagement_rate": 0.0,
+    "saves_per_1k_reach": 0.0,
+    "shares_per_1k_reach": 0.0,
+    "hook_hold": 0.167,
+    "views_per_viewer": 2.0
+   },
+   "legacy": false,
+   "lift": {
+    "1h": {
+     "x": 0.69,
+     "baseline": 15.0,
+     "n": 8,
+     "log": -0.3746934494414107
     }
    },
    "compare_at": null,
@@ -5703,5 +5797,5 @@
    "audience demographics (under 100 followers)"
   ]
  },
- "updated": "2026-12-29T10:39:20+00:00"
+ "updated": "2026-12-29T12:08:23+00:00"
 }
