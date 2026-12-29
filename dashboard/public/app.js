@@ -1206,7 +1206,7 @@
     v.show(`
       <div class="today">
       ${o.alerts && o.alerts.length ? `<div class="notice bad"><strong>${o.alerts.length} open alert${o.alerts.length > 1 ? "s" : ""} from the bot</strong>
-        <span>${o.alerts.slice(0, 3).map((a) => `${esc(alertName(a.title))} <span class="muted">(${esc(ago(a.updated_at))})</span>`).join(", ")}. <a href="#/alerts">See alerts</a></span></div>`
+        <span>${o.alerts.slice(0, 3).map((a) => `${esc(alertName(a.title))}<span class="muted"> (${esc(ago(a.updated_at))})</span>`).join(", ")}. <a href="#/alerts">See alerts</a></span></div>`
       : failed.length ? `<div class="notice bad"><strong>${failed.length} run${failed.length > 1 ? "s" : ""} failed in the last 2 days</strong><span><a href="#/runs">See Runs</a> for details.</span></div>` : ""}
       ${o.rejectedReels ? `<div class="notice"><strong>${plural(o.rejectedReels, "rejected Reel")} to look at</strong><span>Finished, but not posted. <a href="#/posts">Watch on Posts</a> and publish by hand if you like ${o.rejectedReels > 1 ? "one" : "it"}.</span></div>` : ""}
       <section class="td-lead" id="day" aria-label="Today">

@@ -143,7 +143,7 @@
 
   var genreStyles = { "desi-family-drama": ["cinematic-real", "retro-tv"] };
   var budget = { min: 20, max: 125, step: 5, usd: Number(Q.get("usd") || 65), used: Q.has("used") ? (Q.get("used") === "x" ? null : Number(Q.get("used"))) : 61.4, held: 2.1, unknown: Q.has("unread") };
-  if (Q.has("viewer")) setTimeout(function () { me.role = "viewer"; }, 0);
+  if (Q.has("viewer") || Q.get("role")) setTimeout(function () { me.role = Q.get("role") || "viewer"; me.name = me.role === "editor" ? "Sample Editor" : "Sample Viewer"; }, 0);
   if (Q.has("sonnet")) setTimeout(function () { state.model = "sonnet"; }, 0);
   var state = { auto: false, length: "long", ai: true, model: "opus", xp: { facebook: true, youtube: false, unknown: false }, def: "cinematic-real", rotate: true };
   var me = { name: "Sample Admin", email: "admin@example.com", role: "admin", via: "dev" };
@@ -197,7 +197,7 @@
     var u = new URL(String(url), document.baseURI);
     if (u.pathname.indexOf("/api/") < 0) return real(url, opts);
     var path = u.pathname.slice(u.pathname.indexOf("/api/")), method = (opts && opts.method) || "GET";
-    window.__calls.push(method + " " + path + u.search);
+    window.__calls.push(method + " " + path + u.search); if (method !== "GET") (window.__posts = window.__posts || []).push([path, (opts && typeof opts.body === "string") ? opts.body : String(opts && opts.body)]);
     return new Promise(function (ok) {
       setTimeout(function () {
         var fn = (method === "GET" ? GET : POST)[path], body, status = 200;

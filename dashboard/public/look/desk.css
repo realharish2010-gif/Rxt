@@ -240,7 +240,7 @@ body.app .seg button:disabled { cursor: default; } body.app .seg button:disabled
 /* a slip: something the desk wants to say. The mark at its left says how serious it is */
 .callout { position: relative; padding: 13px 0 14px 30px; line-height: 1.4; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); background: var(--raised); --slip: var(--text); }
 .callout::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 12px; background: repeating-linear-gradient(0deg, var(--slip) 0 1.4px, transparent 1.4px 4px); }
-.callout { padding-right: 18px; } .callout strong { display: block; font-weight: 640; } .callout ul { padding-left: 17px; } .callout li::marker { font-size: 0.8em; } .callout.good { --slip: var(--good); } .callout.warn { --slip: var(--warn); } .callout.bad { --slip: var(--bad); } .callout.info { --slip: var(--red); }
+.callout { padding-right: 18px; } .callout strong { display: block; font-weight: 640; } body.app .callout ul { padding-left: 16px; } .callout li::marker { font-size: 0.8em; } .callout.good { --slip: var(--good); } .callout.warn { --slip: var(--warn); } .callout.bad { --slip: var(--bad); } .callout.info { --slip: var(--red); }
 .callout.bad strong { color: var(--bad); }
 .empty { padding: 34px 0; text-align: center; color: var(--soft); }
 .empty.wait { min-height: 60vh; display: grid; place-content: center; place-items: center; gap: 14px; padding-top: 120px; font-size: 20px; } .empty.wait .spinner { width: 92px; height: 92px; background: repeating-conic-gradient(var(--c) 0 2deg, transparent 2deg 8deg); animation-duration: 5s; }
@@ -449,12 +449,12 @@ body.app .drum-nudge { position: absolute; z-index: 4; right: 10px; width: 44px;
 
 .mint-out { position: relative; display: grid; grid-template-columns: minmax(0, 1.42fr) minmax(0, 1fr); gap: clamp(28px, 4vw, 80px); padding: 0 var(--edge) clamp(50px, 6vw, 110px); }
 /* the sheet comes out from under the machine with its border, its number and the word it is worth */
-.slip-note { position: relative; min-height: 340px; padding: 7px 0 0; --side: var(--leaf); container-type: inline-size; }
+.slip-note { position: relative; min-height: 340px; padding: 7px 0 0; --side: var(--leaf); }
 .sn { position: relative; height: 100%; padding: clamp(24px, 2.3vw, 44px) clamp(24px, 2.8vw, 54px) clamp(22px, 2.2vw, 40px); background: var(--raised); border: 1.4px solid var(--text); border-top: 0; box-shadow: inset 0 0 0 5px var(--raised), inset 0 0 0 6px var(--rule); animation: roll-out 0.62s var(--draw) backwards; overflow: clip; }
 @keyframes roll-out { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
 .sn::before { content: ""; position: absolute; right: -4%; top: 50%; width: min(56%, 470px); aspect-ratio: 1; translate: 0 -50%; background: var(--leaf); opacity: 0.36; -webkit-mask: url("/look/lathe-3.svg") center / contain no-repeat; mask: url("/look/lathe-3.svg") center / contain no-repeat; } .sn.good::before { background: linear-gradient(120deg, var(--leaf), var(--gold) 55%, var(--red)); opacity: 0.5; } .sn.void::before { background: var(--rule); opacity: 0.16; }
 .sn > * { position: relative; } .sn-top { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; } body.app .sn-top h2 { order: -1; font: 560 17px/1.2 var(--face-text); letter-spacing: 0; } .sn-no { font: 500 var(--size-data)/1 var(--face-data); color: var(--red); } .sn-no b { font-weight: 500; font-size: 1.9em; letter-spacing: 0.04em; }
-.sn-word { margin: clamp(8px, 1vw, 20px) 0 clamp(14px, 1.4vw, 26px) !important; line-height: 0.95; } .sn-word .eng { font-size: min(15.6cqi, 150px); } .sn-word .eng[data-t="CAROUSEL"] { font-size: 9.9cqi; } .sn-word .eng[data-t="NOTHING"] { font-size: 11.4cqi; }
+.sn-word { margin: clamp(8px, 1vw, 20px) 0 clamp(14px, 1.4vw, 26px) !important; line-height: 0.95; container-type: inline-size; } .sn-word .eng { font-size: min(15.9cqi, 150px); } .sn-word .eng[data-t="CAROUSEL"] { font-size: min(9.05cqi, 150px); } .sn-word .eng[data-t="NOTHING"] { font-size: min(9.9cqi, 150px); }
 .sn.void .eng { --side: var(--red); color: transparent; -webkit-text-stroke: 1.4px var(--red); } .sn.void .eng::before { -webkit-text-stroke: 0; }
 .sn-say { max-width: 33em; } .sn-say strong { display: block; font: 480 clamp(22px, 1.75vw, 33px)/1.12 var(--face-text); letter-spacing: -0.01em; margin-bottom: 5px; }
 .sn-fields { display: flex; flex-wrap: wrap; gap: 12px clamp(22px, 2.6vw, 50px); margin-top: 18px !important; padding-top: 13px !important; border-top: 1px solid var(--rule); } .sn-fields dt { font-size: 14.5px; color: var(--soft); } .sn-fields dd { font-weight: 560; line-height: 1.2; }
