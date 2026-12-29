@@ -206,7 +206,7 @@
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") shut(); });
   function spots(at) {
     if (!box) return;
-    var show = !phone && onScreen && window.scrollY < H * 0.1 && landing();
+    var show = !phone && onScreen && window.scrollY < H * 0.1 && landing() && (still() || root.classList.contains("pass-3"));
     if (show !== on) {
       on = show; box.hidden = false; box.classList.toggle("on", show);
       dots.forEach(function (d) { d.tabIndex = show ? 0 : -1; if (!show) { d.classList.remove("open"); if (d === document.activeElement) d.blur(); } });
