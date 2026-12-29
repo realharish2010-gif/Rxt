@@ -78,8 +78,8 @@
     var row = $(".dh-top.on ~ .dh-sub"), a = row && $("a.active", row);
     if (row && a && row.scrollWidth > row.clientWidth) row.scrollTo({ left: a.offsetLeft - (row.clientWidth - a.offsetWidth) / 2, behavior: "auto" });
     // the coin rolls along the tab bar to the word you chose: it turns as far as it travels
-    var top = $(".dh-top.on"), nav = $(".dh-nav");
-    if (top && nav && top.offsetWidth) { if (!glide) { glide = make("i", "dh-glide"); nav.appendChild(glide); nav.classList.add("threaded"); } glide.style.setProperty("--x", top.offsetLeft - nav.offsetLeft + "px"); glide.style.setProperty("--w", top.offsetWidth / 100); }
+    var top = $(".dh-top.on"), nav = $(".dh-nav"), head = nav && nav.parentElement;
+    if (top && head && top.offsetWidth) { if (!glide) { glide = make("i", "dh-glide"); head.appendChild(glide); nav.classList.add("threaded"); } glide.style.setProperty("--x", top.getBoundingClientRect().left - head.getBoundingClientRect().left + "px"); glide.style.setProperty("--w", top.offsetWidth / 100); }
     var bar = $(".tabbar"), on = bar && $("a.on", bar), coin = bar && $(".tab-coin", bar);
     if (on && coin && bar.offsetWidth) { var x = on.offsetLeft + on.offsetWidth / 2; coin.style.setProperty("--x", x + "px"); coin.style.setProperty("--r", (x / 15 * 57.3).toFixed(0) + "deg"); }
   }
