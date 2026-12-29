@@ -555,5 +555,7 @@
   }
   window.rxtDress = dress;                                     // app.js calls it when the pictures have arrived
   document.addEventListener("rxt:page", dress);
+  var shown = false;                                           // on the first visit the page is written before its style sheet is here: dress it again once it can be seen
+  if (window.ResizeObserver) new ResizeObserver(function (l) { var on = l[0].contentRect.width > 0; if (on && !shown) dress(); shown = on; }).observe(page);
   dress();
 })();
