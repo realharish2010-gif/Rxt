@@ -224,7 +224,7 @@ html.loader-on body.landing .appear { animation-delay: calc(var(--d, 0.05s) + 0.
   body.landing .chapter--hero .hero-actions .btn-ghost { height: 48px; flex: none; align-self: flex-start; font-size: 17px; margin-left: -4px; }
   /* room for the print to finish, then the prescription on the green plate */
   html.print-live .hero-more { margin-top: 92svh; }
-  .hero-more { position: relative; inset: auto; z-index: 5; height: auto; padding: 42px 20px 92px; background: var(--plate-green); color: var(--light); display: grid; gap: 24px; }
+  .hero-more { position: relative; inset: auto; z-index: 5; height: auto; margin-top: 28px; padding: 42px 20px 92px; background: var(--plate-green); color: var(--light); display: grid; gap: 24px; }
   .hero-more .badge, .hero-more .lede, .hero-more .rx-meta, .hero-more .scroll-cue { position: static; width: auto; opacity: 1; visibility: visible !important; color: var(--light); }
   .hero-more .badge { font-size: min(13.5px, 3.28vw); white-space: nowrap; } .hero-more .badge i { color: #d9b25e; }
   .hero-more .lede { font-size: 22px; line-height: 1.34; font-weight: 420; }
