@@ -544,7 +544,7 @@
 
   // ================================================================ a page has been drawn: dress it
   function dress() {
-    (window.__seal = window.__seal || []).push("dress " + Math.round(performance.now()) + " " + inApp() + " " + document.querySelectorAll("canvas.seal").length);
+    (window.__seal = window.__seal || []).push("dress " + Math.round(performance.now()) + " " + inApp() + " " + document.querySelectorAll("canvas.seal").length + " " + page.innerHTML.length + " " + page.textContent.replace(/\s+/g, " ").slice(0, 60) + " " + (new Error().stack || "").split("\n").slice(2, 6).join(" < ").replace(/https:\S+dev/g, ""));
     if (!inApp()) return;
     tick(); remember(); labelMode(); magnet(); proofs(page);
     var r = $("#rose"), line = $(".td-line");
