@@ -599,7 +599,11 @@
   let routeSeq = 0;
   let redrawLater = false;
   const query = () => new URLSearchParams(location.hash.split("?")[1] || "");
-  const LOADING = `<div class="empty wait"><span class="spinner"></span> Loading…</div>`;
+  const TICK = (cls = "") => `<i class="tk ${cls}" aria-hidden="true"><svg viewBox="0 0 24 24"><path pathLength="1" d="M3.5 13 9.5 19 21 4.5"/></svg></i>`;
+  // While a page is on its way: the first lines of a plate, being cut.
+  const loading = (says) => `<div class="ld wait" role="status"><svg viewBox="-200 -200 400 400" aria-hidden="true">${[[190, 0], [168, 9], [140, 12], [104, 9], [72, 6]].map(([r, k], i) => {
+    const d = Array.from({ length: 181 }, (_, j) => { const a = j / 90 * Math.PI, q = r + (k ? 13 * Math.sin(k * a + i) : 0); return `${j ? "L" : "M"}${(q * Math.cos(a)).toFixed(1)} ${(q * Math.sin(a)).toFixed(1)}`; }).join("");
+    return `<path pathLength="1" d="${d}" style="--i:${i}"/>`; }).join("")}</svg><p>${says}</p></div>`;
 
   // Each page function gets `v`: v.show(html) puts the page up (and stops there if you moved on meanwhile),
   // v.live() says whether this is still the page on screen.
@@ -649,7 +653,7 @@
       },
     };
     // Nothing flashes when the answer is already here; a slow one says "Loading" after a moment.
-    if (!soft && !page.querySelector(".wait")) slow = setTimeout(() => { if (seq === routeSeq && first) { page.innerHTML = LOADING; window.scrollTo({ top: 0, behavior: "instant" }); } }, page.firstElementChild ? 140 : 0);
+    if (!soft && !page.querySelector(".wait")) slow = setTimeout(() => { if (seq === routeSeq && first) { page.innerHTML = loading(current === "overview" ? "Loading today…" : "Loading…"); window.scrollTo({ top: 0, behavior: "instant" }); } }, page.firstElementChild ? 140 : 0);
     toCheck = new Set();
     drawing = !soft;
     const old = {};
@@ -945,7 +949,7 @@
   const openSteps = new Set();   // runs whose steps are open, so a redraw keeps them open
   function runRow(r) {
     const l = runLabel(r);
-    return `<div class="run" data-run="${r.id}">
+    return `<div class="run" data-run="${r.id}" data-st="${r.status !== "completed" ? "now" : r.conclusion === "success" ? (r.workflow === "health" || r.workflow === "weekly" ? "check" : "good") : r.conclusion === "skipped" || r.conclusion === "cancelled" ? "off" : "bad"}">
       ${l.badge}
       <div><div class="title">${esc(l.wf)}${l.quick ? ' <span class="muted small">no post due</span>' : ""}</div>
       <div class="sub">${esc(fmtDate(r.created_at))} ${tzLabel()} · ${esc(l.how)}${r.status !== "completed" ? ` · ${spell((Date.now() - Date.parse(r.started_at || r.created_at)) / 60e3)}` : l.secs ? ` · ${Math.max(1, Math.round(l.secs / 60))} min` : ""}</div>
@@ -1161,6 +1165,64 @@
     box.textContent = news.length ? `Since ${when}: ${news.join(" and ")}` : `Nothing new since ${when}`;
   }
 
+  // "Your note" (look/note.js draws it): one petal for every post the bot has made, by day, slot and kind.
+  // Nothing about how a post did goes in, so it can't read as a score. A post that is in the log can be opened from its petal.
+  function notePosts(files, schedule) {
+    const out = {};
+    (files.published || []).forEach((p) => { out[`${whereDay(p)}|${p.topic}`] = folderOf(p); });
+    const made = files.history && files.history.length ? files.history : files.published || [];
+    return made.map((p) => ({ day: String(whereDay(p) || ""), slot: whereSlot(p, schedule) || "", reel: p.format === "reel", topic: p.topic || "", hook: p.hook || p.topic || "", key: out[`${whereDay(p)}|${p.topic}`] || "" }))
+      .filter((p) => /^\d{4}-\d\d-\d\d$/.test(p.day)).sort((a, b) => a.day.localeCompare(b.day));
+  }
+  const noteCount = (posts) => (posts.length >= 200 ? "The last 200 posts made" : `${plural(posts.length, "post")} made`);
+
+  // The whole note, with what every part of it means. Walk through it with the slider, or point at a petal.
+  function openNote(posts, files, schedule, at = posts.length - 1) {
+    const names = slotOrder(schedule), list = postList(files, schedule), n = posts.length, days = n ? Math.max(28, Math.round((Date.parse(posts[n - 1].day) - Date.parse(posts[0].day)) / 864e5) + 1) : 28;
+    openModal(`<div class="wn">
+      <div class="wn-plate" data-slots="${esc(names.join(","))}"><canvas class="wn-note" aria-hidden="true"></canvas><canvas class="seal" data-seal="${esc(state.me.name || state.me.email || "RXT")}" aria-hidden="true"></canvas></div>
+      <div class="wn-say"><h2 id="modal-title">Your note</h2>
+        <p>${n ? `One petal for every post made since ${esc(fmtDate(`${posts[0].day}T06:30:00Z`, false))}. ${esc(noteCount(posts))}${n >= 200 ? "." : " so far."}` : "It is still blank. The first post prints the first petal."}</p>
+        ${n ? `<div class="wn-read" aria-live="polite"><span class="thumb"></span><div><p class="wn-when"></p><p class="wn-what"></p><button class="btn-quiet" hidden>Open the post</button></div></div>
+        <label class="wn-walk"><span>Walk through the posts</span><input type="range" min="0" max="${n - 1}" value="${at}"></label>` : ""}
+        <ul class="wn-key"><li><i class="k-reel"></i>A green petal is a Reel</li><li><i class="k-still"></i>A gold petal is a carousel or a photo</li><li><i class="k-extra"></i>A red petal on the rim is an extra post</li>
+          <li><i class="k-ring"></i>The rings are the slots: ${esc(names.slice().reverse().join(", then "))} in the middle</li><li><i class="k-day"></i>Once round is ${days} days, with a longer mark on Mondays</li></ul>
+        <p class="small muted">It shows what was made and when. It is not a score: reach, likes and followers never change it. Everyone at the desk sees the same petals, and the seal in the middle grows from your name.</p>
+      </div></div>`, (el) => {
+      const read = el.querySelector(".wn-read"), walk = el.querySelector(".wn-walk input");
+      const say = (i) => {
+        const p = posts[i];
+        if (!p || !read) return;
+        const pic = p.key ? mediaFor({ folder: p.key }, files)[0] : "", post = p.key && list.find((x) => folderOf(x) === p.key), b = read.querySelector("button");
+        read.querySelector(".thumb").innerHTML = pic ? thumbs.img(pic) : `<i class="fn ${p.reel ? "reel" : "still"}"></i>`;
+        thumbs.watch(read);
+        read.querySelector(".wn-when").textContent = `${dayLabel(p.day)}, ${names.includes(p.slot) ? p.slot : "extra"}. ${p.reel ? "Reel" : "Carousel or photo"}`;
+        read.querySelector(".wn-what").textContent = p.topic;
+        b.hidden = !post;
+        b.onclick = () => openPost(post, files, { list });
+        walk.value = i;
+        walk.setAttribute("aria-valuetext", `${dayLabel(p.day)}: ${p.topic}`);
+      };
+      const art = window.rxtWhole ? window.rxtWhole(el.querySelector(".wn-plate"), posts, at, (i) => say(i)) : null;
+      if (walk) walk.oninput = () => { say(Number(walk.value)); if (art) art.pick(Number(walk.value)); };
+      say(at);
+      window.rxtSeals?.();
+    });
+  }
+
+  // How many people the last posts reached, for those the bot has measured. The scale starts at nothing.
+  function reachBars(files) {
+    const m = (files.published || []).map((p) => ({ p, r: metricsFor(p, files, null).measured?.reach })).filter((x) => Number.isFinite(x.r)).slice(-12);
+    if (!m.length) return { n: 0, html: '<p class="rc-none">A bar is printed here three days after a post goes out, when the bot measures it.</p>' };
+    const top = Math.max(1, ...m.map((x) => x.r)), best = m.findIndex((x) => x.r === top);
+    return { n: m.length, html: `<div class="rc" style="--n:${m.length}">${m.map(({ p, r }, i) => `<button type="button" class="rc-bar${i === best ? " best" : ""}" data-key="${esc(folderOf(p))}" style="--h:${(r / top).toFixed(4)};--i:${i}" data-tip="${esc(`<b>${num(r)}</b> reached<br>${esc(dayLabel(whereDay(p)))}: ${esc(p.topic)}`)}" aria-label="${esc(`${num(r)} reached. ${dayLabel(whereDay(p))}: ${p.topic}`)}"><b>${num(r)}</b><i></i></button>`).join("")}</div>
+      <p class="rc-ends" aria-hidden="true"><span>${esc(dayLabel(whereDay(m[0].p)))}</span><span>${esc(dayLabel(whereDay(m[m.length - 1].p)))}</span></p>` };
+  }
+
+  // A switch shows at once that it is being set. It only turns over when the server has said yes and the page is drawn again.
+  const asking = (b, on = true) => { b.toggleAttribute("data-asking", on); if (on) b.setAttribute("aria-busy", "true"); else b.removeAttribute("aria-busy"); };
+  const fans = (n) => { const el = $("#followers"); if (el) { el.style.setProperty("--n", num(n).length); el.textContent = el.dataset.t = num(n); } };
+
   pages.overview = async function (v) {
     const o = await cached("/api/overview", 20), had = await peek("/api/posts"), live0 = await peek("/api/live");
     setOffset(o.schedule.utc_offset);
@@ -1190,7 +1252,8 @@
           <span class="badge ${WORD[c.st]}" data-say>${esc(says(c))}</span>
           <p class="cp-what">${x ? esc(x.topic) : c.st === "off" ? "Not in the slot plan" : c.ours ? `<a href="#/queue">${esc(c.ours.topic || "Our own upload")}</a>` : esc(planText(plan.slots[c.name], o.reels, c.name))}</p>
           ${x ? `<p class="cp-kind">${esc([cap(x.format || "carousel"), x.content_type || x.angle].filter(Boolean).join(", "))}</p>` : c.ours ? `<p class="cp-kind">Ours, ${esc(kindLabel(c.ours).toLowerCase())} from the queue</p>` : ""}</div>
-        ${pic ? `<button class="thumb cp-pic ${c.made ? "proof" : ""}" data-cover="${esc(pic)}" data-key="${esc(pic)}" aria-label="Open the ${esc(c.name)} post"></button>` : '<span class="cp-blank" aria-hidden="true"></span>'}
+        <div class="cp-art">${pic ? `<button class="thumb cp-pic ${c.made ? "proof" : ""}" data-cover="${esc(pic)}" data-key="${esc(pic)}" aria-label="Open the ${esc(c.name)} post"></button>` : `<span class="cp-blank" aria-hidden="true"><i class="fn ${plan.slots[c.name] && plan.slots[c.name].format === "carousel" ? "still" : "reel"}"></i></span>`}
+          ${c.p && c.p.at ? `<i class="cp-mark" aria-hidden="true"><b>${localHM(c.p.at)}</b>Posted</i>` : ""}</div>
       </article>`;
     }).join("");
     const extras = t.posts.filter((x) => !(s.slots || {})[whereSlot(x, s)]);
@@ -1204,28 +1267,37 @@
     const day = dayNow(o, t, plan.slots, draft), two = fortnight(o);
     const n = t.posts.length, of = Math.min(s.max_per_day || 3, Object.keys(plan.slots).length), face = draft || lastPost;
     const headline = !n && !of ? "No posts are planned today" : `${engraved(n)} <span>${n > of ? "posts are" : `of ${of} ${of === 1 ? "post" : "posts"} ${n === 1 ? "is" : "are"}`}<br>out today</span>`;
+    const allOut = Object.keys(plan.slots).length > 0 && Object.keys(plan.slots).every((x) => t.done.has(x));   // every slot of today has really posted
     const set = (id, name, says, control, kind) => `<div class="set set--${kind}"><div class="set-say"><h3 id="${id}-name">${name}</h3><p>${says}</p></div>${control}</div>`;
     const pickOf = (id, label, list, on, locked) => `<div class="seg" id="${id}" role="radiogroup" aria-label="${label}">${list.map(([k, l, more]) => `<button data-v="${k}" role="radio" aria-checked="${on === k}" class="${on === k ? "on" : ""}" ${locked ? "disabled" : ""}>${l}${more ? ` <small>${more}</small>` : ""}</button>`).join("")}</div>`;
 
     v.show(`
       <div class="today">
-      ${o.alerts && o.alerts.length ? `<div class="notice bad"><strong>${o.alerts.length} open alert${o.alerts.length > 1 ? "s" : ""} from the bot</strong>
-        <span>${o.alerts.slice(0, 3).map((a) => `${esc(alertName(a.title))}<span class="muted"> (${esc(ago(a.updated_at))})</span>`).join(", ")}. <a href="#/alerts">See alerts</a></span></div>`
-      : failed.length ? `<div class="notice bad"><strong>${failed.length} run${failed.length > 1 ? "s" : ""} failed in the last 2 days</strong><span><a href="#/runs">See Runs</a> for details.</span></div>` : ""}
-      ${o.rejectedReels ? `<div class="notice"><strong>${plural(o.rejectedReels, "rejected Reel")} to look at</strong><span>Finished, but not posted. <a href="#/posts">Watch on Posts</a> and publish by hand if you like ${o.rejectedReels > 1 ? "one" : "it"}.</span></div>` : ""}
       <section class="td-lead" id="day" aria-label="Today">
         <div class="td-say">
+          ${o.alerts && o.alerts.length ? `<div class="notice bad"><strong>${o.alerts.length} open alert${o.alerts.length > 1 ? "s" : ""} from the bot</strong>
+            <span>${o.alerts.slice(0, 3).map((a) => `${esc(alertName(a.title))}<span class="muted"> (${esc(ago(a.updated_at))})</span>`).join(", ")}. <a href="#/alerts">See alerts</a></span></div>`
+          : failed.length ? `<div class="notice bad"><strong>${failed.length} run${failed.length > 1 ? "s" : ""} failed in the last 2 days</strong><span><a href="#/runs">See Runs</a> for details.</span></div>` : ""}
+          ${o.rejectedReels ? `<div class="notice"><strong>${plural(o.rejectedReels, "rejected Reel")} to look at</strong><span>Finished, but not posted. <a href="#/posts">Watch on Posts</a> and publish by hand if you like ${o.rejectedReels > 1 ? "one" : "it"}.</span></div>` : ""}
           <p class="td-date"><b>${esc(new Date(`${t.day}T06:30:00Z`).toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" }))}</b> <span id="since"></span></p>
           <h1 class="td-h1${!n && !of ? " plain" : ""}">${headline}</h1>
           <p class="td-now"><strong id="day-line">${esc(day.line)}</strong> <span id="day-sub">${esc(day.sub)}</span></p>
-          ${draft ? `<div class="ask" id="draft"><p class="ask-kind">Waiting for your yes</p><h2>${esc(draft.topic)}</h2>
-            <p class="ask-meta">${esc(cap(draft.format || "carousel"))}, ${esc(draft.content_type || "")}, made for ${esc(draft.slot || "today")} ${esc(dayLabel(draft.local_day || draft.day).toLowerCase())}</p>
+          ${draft ? `<div class="ticket ask" id="draft"><button class="thumb tk-pic" data-cover="${esc(folderOf(draft))}" data-key="${esc(folderOf(draft))}" aria-label="Preview the draft"></button>
+            <div class="tk-say"><p class="ask-kind">Waiting for your yes</p><h2>${esc(draft.topic)}</h2>
+            <p class="ask-meta">${esc(cap(draft.format || "carousel"))}, ${esc(draft.content_type || "")}, made for ${esc(draft.slot || "today")} ${esc(dayLabel(draft.local_day || draft.day).toLowerCase())}</p></div>
             <div class="row"><button class="btn" id="draft-view">Preview${canPost() ? " and publish" : ""}</button>${canPost() ? '<button class="btn-quiet" id="draft-posted" title="You put it on Instagram yourself: the bot will not post it">Mark as posted</button>' : ""}</div></div>`
-          : canPost() ? '<div class="row td-go"><a class="btn" href="#/new">Make a new post</a></div>' : ""}
+          : `<div class="ticket ${lastPost ? "" : "ticket--blank"}">${lastPost ? `<button class="thumb tk-pic" data-cover="${esc(folderOf(lastPost))}" data-key="${esc(folderOf(lastPost))}" aria-label="Open the last post"></button>` : '<span class="tk-pic" aria-hidden="true"><i class="fn reel"></i></span>'}
+            <div class="tk-say"><p class="ask-kind">${lastPost ? `Last post, ${esc(ago(lastPost.at))}` : "A blank sheet"}</p><h2>${lastPost ? esc(lastPost.topic) : "The first post prints the first petal"}</h2></div>
+            ${canPost() ? '<div class="row td-go"><a class="btn" href="#/new">Make a new post</a></div>' : ""}</div>`}
         </div>
-        <div class="rose" id="rose" data-slots="${esc(JSON.stringify(cells.map((c) => ({ name: c.name, st: c.st, a: c.a, b: c.b, at: c.at, say: says(c) }))))}">
-          <canvas aria-hidden="true"></canvas>
-          ${face ? `<button class="thumb oval ${draft ? "proof" : ""}" ${draft ? 'id="draft-thumb"' : `data-key="${esc(folderOf(face))}"`} data-cover="${esc(folderOf(face))}" aria-label="${draft ? "Preview the draft" : "Open the last post"}: ${esc(face.topic)}"></button>` : ""}
+        <div class="plate" id="note" data-slots="${esc(slotOrder(s).join(","))}">
+          <div class="nt" aria-hidden="true"></div><i class="nt-cut" aria-hidden="true"></i>
+          <div class="rose" id="rose" data-slots="${esc(JSON.stringify(cells.map((c) => ({ name: c.name, st: c.st, a: c.a, b: c.b, at: c.at, say: says(c) }))))}">
+            <canvas aria-hidden="true"></canvas>
+            ${face ? `<button class="thumb oval ${draft ? "proof" : ""}" ${draft ? 'id="draft-thumb"' : `data-key="${esc(folderOf(face))}"`} data-cover="${esc(folderOf(face))}" aria-label="${draft ? "Preview the draft" : "Open the last post"}: ${esc(face.topic)}"></button>` : ""}
+            ${allOut ? `<span class="gold-seal" data-day="${t.day}" aria-hidden="true"><b>${n}</b><small>out today</small></span>` : ""}
+          </div>
+          <button type="button" class="nt-tag" id="note-open"><small>Your note</small><b id="note-count">One petal per post</b><span>See the whole note</span></button>
         </div>
       </section>
       <section class="td-strip" aria-label="Today's calendar">
@@ -1235,9 +1307,10 @@
         <div class="td-under"><p>${extras.length ? `Plus ${plural(extras.length, "extra post")} made with "Post anyway".` : `Times are in ${tzLabel()}. ${esc(o.brand || "RXT")}${o.handle ? `, ${esc(o.handle)}` : ""}.`}</p><a class="btn-quiet" href="#/slots">${canPost() ? "Change slots" : "See the slot plan"}</a></div>
       </section>
       <dl class="td-facts">
-        <div><dt>Last post</dt><dd><b>${lastPost ? esc(ago(lastPost.at)) : "None yet"}</b> <span>${lastPost ? esc(lastPost.topic) : ""}</span></dd></div>
-        <div><dt>The bot right now</dt><dd><b>${busy ? esc(runLabel(busy).wf) : "Idle"}</b> <span>${busy ? `<a href="#/runs">started ${esc(ago(busy.created_at))}</a>` : "checks every 30 min in each window"}</span></dd></div>
-        <div id="followers-tile" ${o.liveEnabled ? "" : "hidden"}><dt>Followers</dt><dd><b id="followers">${live0 && live0.account ? num(live0.account.followers_count) : "–"}</b> <span>live from Instagram</span></dd></div>
+        <div class="td-last"><dt>Last post</dt><dd><b>${lastPost ? esc(ago(lastPost.at)) : "None yet"}</b> <span>${lastPost ? esc(lastPost.topic) : ""}</span></dd></div>
+        <div class="td-bot${busy ? " busy" : ""}"><dt>The bot right now</dt><dd><b>${busy ? esc(runLabel(busy).wf) : "Idle"}</b> <span>${busy ? `<a href="#/runs">started ${esc(ago(busy.created_at))}</a>` : "checks every 30 min in each window"}</span></dd></div>
+        <div id="followers-tile" ${o.liveEnabled ? "" : "hidden"}><dt>Followers</dt><dd><b id="followers" class="eng" data-ink style="--n:${live0 && live0.account ? num(live0.account.followers_count).length : 1}" data-t="${live0 && live0.account ? num(live0.account.followers_count) : "–"}">${live0 && live0.account ? num(live0.account.followers_count) : "–"}</b> <span>live from Instagram</span></dd></div>
+        <div class="td-reach" id="reach"><dt>Reach</dt><dd></dd></div>
       </dl>
 
       <section class="latest" id="latest" aria-labelledby="latest-h"><div class="sec-head"><h2 id="latest-h">Latest posts</h2><a class="btn-quiet" href="#/posts">All posts</a></div>
@@ -1283,34 +1356,37 @@
           ? { title: "Switch to auto-publish?", body: "<p>The bot will publish each new post to Instagram as soon as it is made, up to 3 a day.</p>" + (draft ? "<p class=\"muted small\">The draft waiting now is not published by this; publish it from the Overview if you want it out.</p>" : ""), ok: "Switch to auto-publish" }
           : { title: "Switch to manual approval?", body: "<p>The bot keeps making posts on schedule, but each one waits on this Overview page. Someone previews it and presses <b>Publish</b> to send it to Instagram.</p><div class=\"callout warn\"><strong>Approve each draft before the next slot</strong>Only the newest draft can be published: when the next slot makes a new post, an unapproved draft is replaced.</div><p class=\"muted small\">This sets the AUTO_PUBLISH repository variable to false.</p>", ok: "Switch to manual approval" });
         if (!ok) return;
+        asking(b);
         try {
           await api("/api/autopublish", { method: "POST", body: { enabled: enable } });
           toast(enable ? "Auto-publish is on" : "Manual approval is on");
           bust();
           refresh();
-        } catch (e) { oops(e, 6000); }
+        } catch (e) { asking(b, false); oops(e, 6000); }
       };
     });
     document.querySelectorAll("#reel-model button").forEach((b) => {
       b.onclick = async () => {
         if (!isAdmin() || b.dataset.v === o.reelModel) return;
+        asking(b);
         try {
           await api("/api/reelmodel", { method: "POST", body: { model: b.dataset.v } });
           toast(`Reels now use ${b.dataset.v === "opus" ? "Opus" : "Sonnet"} first`);
           bust();
           refresh();
-        } catch (e) { oops(e, 6000); }
+        } catch (e) { asking(b, false); oops(e, 6000); }
       };
     });
     document.querySelectorAll("#reel-length button").forEach((b) => {
       b.onclick = async () => {
         if (!isAdmin() || b.dataset.v === o.reelLength) return;
+        asking(b);
         try {
           await api("/api/reellength", { method: "POST", body: { length: b.dataset.v } });
           toast(`New Reels are now ${b.dataset.v === "short" ? "15" : "24"} seconds`);
           bust();
           refresh();
-        } catch (e) { oops(e, 6000); }
+        } catch (e) { asking(b, false); oops(e, 6000); }
       };
     });
     if (bud) wireBudget(bud, o.reelModel, v);
@@ -1318,12 +1394,13 @@
       b.onclick = async () => {
         const enable = b.dataset.v === "true";
         if (!isAdmin() || ai.unknown || enable === ai.on) return;
+        asking(b);
         try {
           await api("/api/ailabel", { method: "POST", body: { enabled: enable } });
           toast(enable ? "New Reels carry the AI label" : "AI label is off for new Reels");
           bust();
           refresh();
-        } catch (e) { oops(e, 6000); }
+        } catch (e) { asking(b, false); oops(e, 6000); }
       };
     });
     document.querySelectorAll("#xpost button").forEach((b) => {
@@ -1336,24 +1413,29 @@
           ? { title: `Post Reels to ${name} too?`, body: `<p>Each new Reel goes to ${name} with the same video and caption, right after it is live on Instagram. Carousels stay on Instagram.</p><p class="muted small">It needs the GitHub secrets ${keys}. Until they are set, the bot skips ${name} and says why in the run's log; Instagram posts as usual.</p>`, ok: `Post to ${name}` }
           : { title: `Stop posting Reels to ${name}?`, body: `<p>New Reels will no longer go to ${name}. Reels already on ${name} stay there.</p>`, ok: "Stop" });
         if (!ok) return;
+        asking(b);
         try {
           await api("/api/crosspost", { method: "POST", body: { network: k, enabled: enable } });
           toast(enable ? `Reels now also go to ${name}` : `Reels no longer go to ${name}`);
           bust();
           refresh();
-        } catch (e) { oops(e, 6000); }
+        } catch (e) { asking(b, false); oops(e, 6000); }
       };
     });
     // pictures, latest posts and followers: at once when they are here already, otherwise as they arrive
     const pictures = (files) => {
       if (!v.live() || !$("#latest-posts")) return;
-      const list = postList(files, o.schedule), few = list.slice(0, 6);
+      const list = postList(files, o.schedule), few = list.slice(0, 6), made = notePosts(files, o.schedule), reach = reachBars(files);
+      $("#note")._posts = made;
+      $("#note")._open = (at) => openNote(made, files, o.schedule, at);
+      $("#note-open").onclick = () => openNote(made, files, o.schedule);
+      $("#note-count").textContent = made.length ? noteCount(made) : "No posts yet";
+      $("#reach").innerHTML = `<dt>${reach.n > 1 ? `Reach of the last ${reach.n} measured posts` : "Reach"}</dt><dd>${reach.html}</dd>`;
       page.querySelectorAll("[data-cover]").forEach((b) => {
         b.innerHTML = thumbs.img(mediaFor({ folder: b.dataset.cover }, files)[0]);
         b.removeAttribute("data-cover");
       });
       page.querySelectorAll(".fn[data-key]").forEach((b) => { b.dataset.pic = mediaFor({ folder: b.dataset.key }, files)[0] || ""; });
-      window.rxtDress?.();
       page.querySelectorAll("[data-key]:not(.post-card)").forEach((b) => {
         const mine = draft && b.dataset.key === folderOf(draft), p = list.find((x) => folderOf(x) === b.dataset.key);
         b.onclick = () => (mine ? openPost({ ...draft, draft: true }, files, { onPublish: canPost() ? () => publishDraft(o, draft) : null }) : p && openPost(p, files, { list }));
@@ -1364,18 +1446,19 @@
       $("#latest-posts").innerHTML = few.map((x) => postCard(x, files, state.cache["/api/live"]?.data, false, true)).join("") || '<p class="empty">No posts yet.</p>';
       wirePostCards($("#latest-posts"), list, files);
       thumbs.watch(page);
+      window.rxtDress?.();
     };
     if (draft) {
-      $("#draft-thumb").onclick = $("#draft-view").onclick = () => toast("One moment: the preview is still loading");
+      $("#draft-thumb").onclick = $("#draft-view").onclick = $("#draft .tk-pic").onclick = () => toast("One moment: the preview is still loading");
       if ($("#draft-posted")) $("#draft-posted").onclick = () => markDraftPosted(draft);
     }
     if (had) pictures(had);
     cached("/api/posts", 30).then((files) => { if (files !== had) pictures(files); }).catch((e) => {
       if (!v.live() || had) return;
       $("#latest-posts").innerHTML = `<p class="error small">${esc(e.message)}</p>`;
-      if (draft) $("#draft-thumb").onclick = $("#draft-view").onclick = () => openPost({ ...draft, draft: true }, { folders: {}, rawBase: "" }, { onPublish: canPost() ? () => publishDraft(o, draft) : null });
+      if (draft) $("#draft-thumb").onclick = $("#draft-view").onclick = $("#draft .tk-pic").onclick = () => openPost({ ...draft, draft: true }, { folders: {}, rawBase: "" }, { onPublish: canPost() ? () => publishDraft(o, draft) : null });
     });
-    if (o.liveEnabled) cached("/api/live", 300).then((l) => { if (l.account && v.live() && $("#followers")) { $("#followers").textContent = num(l.account.followers_count); sinceLast(o, l); } }).catch(() => {});
+    if (o.liveEnabled) cached("/api/live", 300).then((l) => { if (l.account && v.live() && $("#followers")) { fans(l.account.followers_count); sinceLast(o, l); } }).catch(() => {});
     // The clock on the day's bar moves by itself; the page asks for news only while the bot is working.
     every(30000, () => {
       const n = $(".track-now");
@@ -1471,15 +1554,19 @@
     }
     const slots = Object.entries(o.schedule.slots || {});
     // The four choices are the wheels of a numbering machine (look/desk.js turns them); underneath they are plain radio buttons.
-    const wheel = (name, title, list, more = "") => `<fieldset class="drum" id="${name}-box" data-drum="${name}"><legend>${title}</legend>
+    const wheel = (name, title, list, more = "") => `<fieldset class="drum" id="${name}-box" data-drum="${name}"><legend>${title}</legend>${TICK("drum-ok")}
       <div class="drum-win">${list.map(([v, l, sub], i) => `<label class="face"><input type="radio" name="${name}" value="${esc(v)}" ${i ? "" : "checked"}><span>${esc(l)}${sub ? `<small>${esc(sub)}</small>` : ""}</span></label>`).join("")}</div>${more ? `<p class="drum-more">${more}</p>` : ""}</fieldset>`;
     const t = today(o), cap3 = o.schedule.max_per_day || 3;
+    // the portrait on the sheet: the last post that went out in that style (or that kind), so you see what the choice looks like
+    const lastOut = (kind, id) => (o.published || []).filter((x) => x.folder && (x.format || "carousel") === kind && (!id || x.reel_visual_style === id)).sort((a, b) => String(a.at || a.day || "").localeCompare(String(b.at || b.day || ""))).pop();
+    const from = Math.min(...t.posts.map((p) => (p.at ? localMinutes(new Date(p.at)) : 1440)), ...slots.map(([, w]) => hmToMin(w.window[0]))), till = Math.max(...slots.map(([, w]) => hmToMin(w.window[1])), localMinutes());
+    const beats = `M0 34${t.posts.filter((p) => p.at).map((p) => (localMinutes(new Date(p.at)) - from) / Math.max(1, till - from) * 300).sort((a, b) => a - b).map((x) => `H${Math.max(0, x - 13).toFixed(1)}l4-4 4 4 3 5 4-27 4 31 4-9`).join("")}H${((localMinutes() - from) / Math.max(1, till - from) * 300).toFixed(1)}`;
     v.show(`
-      <div class="mint">
-      <div class="page-head"><div><h1>Make a new post</h1><p class="muted">Make a post right now instead of waiting for the calendar.</p></div>
-        <div class="mint-today"><h2>Today so far</h2><div id="today-mini"></div></div></div>
+      <div class="mint room">
+      <div class="page-head"><h1>Make a new post</h1><p class="muted">Make a post right now instead of waiting for the calendar.</p></div>
       <form id="new-form">
         <div class="machine">
+          <div class="rollers" aria-hidden="true"><i><b></b></i><i><b></b></i></div>
           <div class="drums">
           ${wheel("slot", "Slot", [["next", "Next open slot", "recommended"], ...slots.map(([n, w]) => [n, cap(n), `${w.window[0]} to ${w.window[1]}`])])}
           ${wheel("format", "Format", [["auto", "Let the bot decide", "follows the slot plan"], ["reel", "Reel", "20 to 35 s video"], ["carousel", "Carousel", "7 slides"]])}
@@ -1488,11 +1575,14 @@
           </div>
         </div>
         <div class="mint-out">
-          <div class="slip-note" id="prediction" aria-live="polite"></div>
+          <div class="mint-left"><div class="mint-sheet"><div class="ms-paper on-paper">
+            <div class="ms-art" aria-hidden="true"></div><div class="ms-face" aria-hidden="true"></div>
+            <div class="slip-note" id="prediction" aria-live="polite"></div></div></div>
+            <div id="mint-way"></div><div id="mint-notes"></div></div>
           <div class="mint-press">
             <button class="btn btn-press" type="submit" id="go">Make the post</button>
+            <div class="mint-today on-paper"><h2>Today so far</h2><div id="today-mini"></div><svg viewBox="0 0 300 48" preserveAspectRatio="none" aria-hidden="true"><path class="base" d="M0 34H300"/><path class="beat" pathLength="1" d="${beats}"/></svg></div>
             <label class="force"><input type="checkbox" class="sr-only" name="force"><i aria-hidden="true">Post<br>anyway</i><span><b>Post anyway</b><small>Skip the bot's daily limits: ${cap3} posts a day, ${o.schedule.min_gap_minutes || 150} min apart, one per slot.</small></span></label>
-            <div id="mint-notes"></div>
           </div>
         </div>
       </form></div>`);
@@ -1515,18 +1605,26 @@
       const reel = p.runs && !p.ours && p.makes === "reel";
       const word = !p.runs ? "NOTHING" : p.ours ? "OURS" : p.makes === "reel" ? "REEL" : "CAROUSEL";
       const fields = !p.runs ? [] : [["Slot", `${cap(p.slot)}${win ? `, ${win[0]} to ${win[1]}` : ""}`],
-        p.ours ? ["Our own", `${kindLabel(p.ours)}: ${p.ours.topic || p.ours.id}`] : p.sure ? null : ["Format", `The bot's usual pick for ${p.slot === "extra" ? "an extra post" : "this slot"}`],
+        p.ours ? ["Our own", `${kindLabel(p.ours)}: ${p.ours.topic || p.ours.id}`] : ["Format", p.sure ? (p.makes === "reel" ? "Reel" : "Carousel") : `The bot's usual pick for ${p.slot === "extra" ? "an extra post" : "this slot"}`],
         reel && ["Genre", input.genre !== "auto" ? genreName(input.genre) : slotPlan.genre ? genreName(slotPlan.genre) : genres.length ? "The next one in turn" : "Claude's own idea"],
         reel && ["Style", input.style !== "auto" ? styleName(input.style) : slotPlan.style ? styleName(slotPlan.style) : gd.rotate ? "The next one in turn" : styleName(gd.defaultStyle) || "The default"]].filter(Boolean);
-      $("#prediction").innerHTML = `<div class="sn ${p.runs ? (p.publishes ? "good" : "info") : "void"} ${reel ? "is-reel" : "is-still"}">
+      const inStyle = input.style !== "auto" ? input.style : slotPlan.style || (gd.rotate ? "" : gd.defaultStyle || ""), inGenre = input.genre !== "auto" ? input.genre : slotPlan.genre || "";
+      const face = !p.runs || p.ours ? null : lastOut(p.makes, reel ? inStyle : ""), seal = p.runs && !p.ours && reel && inStyle ? inStyle : p.runs ? word : "", key = `${face ? folderOf(face) : ""}|${seal}`, box = $(".ms-face");
+      if (box.dataset.face !== key) {
+        box.dataset.face = key;
+        box.innerHTML = `<canvas class="seal ms-seal" data-seal="${esc(seal)}"></canvas>${face ? `<span class="thumb proof">${thumbs.img(`https://raw.githubusercontent.com/${o.repo}/${o.branch}/posts/${folderOf(face)}/${p.makes === "reel" ? "cover" : "slide_1"}.jpg`)}</span><small>${esc(p.makes !== "reel" ? "Our last carousel" : inStyle ? `Our last Reel in ${styleName(inStyle)}` : "Our last Reel")}</small>` : ""}`;
+        thumbs.watch(box);
+      }
+      $("#prediction").innerHTML = `<div data-run="${word}" data-slot="${esc(p.slot || "")}" data-mid="${win ? (hmToMin(win[0]) + hmToMin(win[1])) / 2 : ""}" data-genre="${esc(reel ? inGenre : "")}" data-style="${esc(reel ? inStyle : "")}" class="sn ${p.runs ? (p.publishes ? "good" : "info") : "void"} ${reel ? "is-reel" : "is-still"}">
           <div class="sn-top"><span class="sn-no">${p.runs ? `No. <b>${t.posts.length + 1}</b> today` : "Not printed"}</span><h2>What will happen</h2></div>
           <p class="sn-word"><span class="eng" data-t="${word}">${word}</span></p>
           <div class="sn-say"><strong>${p.runs ? (p.publishes ? "A new post will be made and published" : "A new post will be made, not published yet") : "Nothing will be posted"}</strong> <span>${esc(p.why)}</span></div>
-          ${fields.length ? `<dl class="sn-fields">${fields.map(([k, x]) => `<div><dt>${k}</dt><dd>${esc(x)}</dd></div>`).join("")}</dl>` : ""}
-          ${p.runs ? `<ol class="sn-way" aria-label="What happens after you press the button">${way(p).map(([k, x]) => `<li><i aria-hidden="true"></i><b>${k}</b><span>${x}</span></li>`).join("")}</ol>` : ""}</div>`;
+          ${fields.length ? `<dl class="sn-fields">${fields.map(([k, x]) => `<div data-k="${k.toLowerCase()}">${TICK()}<dt>${k}</dt><dd>${esc(x)}</dd></div>`).join("")}</dl>` : ""}</div>`;
+      $("#mint-way").innerHTML = `${p.runs ? `<ol class="sn-way" aria-label="What happens after you press the button">${way(p).map(([k, x]) => `<li><i aria-hidden="true"></i><b>${k}</b><span>${x}</span></li>`).join("")}</ol>` : ""}`;
       $("#mint-notes").innerHTML = `${p.warnings.length ? `<div class="callout warn"><strong>Heads up</strong><ul>${p.warnings.map((w) => `<li>${esc(w)}</li>`).join("")}</ul></div>` : ""}
         ${p.notes.length ? `<ul class="fine">${p.notes.map((w) => `<li>${esc(w)}</li>`).join("")}</ul>` : ""}`;
       $("#go").disabled = !p.runs;
+      $("#go").dataset.n = p.runs ? t.posts.length + 1 : "";
       $("#go").textContent = p.runs ? (p.publishes ? "Make and publish the post" : "Make the post") : "Nothing to post";
       window.rxtNew?.();   // the wheels turn to what is chosen, also when a link or the page chose it
       return p;
@@ -1651,7 +1749,7 @@
 
   // The next days as a sheet: a row for each slot, a column for each day; on a phone the sheet is turned, a row for each day.
   const sheet14 = (names, day0, cell, heads = "") => `<table class="wk" role="table" style="--rows:${names.length}"><tr role="row"><th role="columnheader"><span class="sr-only">Slot</span></th>${Array.from({ length: QUEUE_DAYS }, (_, i) => addDays(day0, i)).map((day, i) => `<th role="columnheader" scope="col" class="${i ? "" : "today"}"><span>${esc(i ? weekday(day) : "Today")}</span><b>${esc(i && !day.endsWith("-01") ? Number(day.slice(8)) : fmtDate(`${day}T06:30:00Z`, false))}</b></th>`).join("")}</tr>
-      ${names.map((n) => `<tr role="row"><th role="rowheader" scope="row"><b>${esc(cap(n))}</b>${heads ? `<span class="data">${esc(heads(n))}</span>` : ""}</th>${Array.from({ length: QUEUE_DAYS }, (_, i) => `<td role="cell">${cell(addDays(day0, i), n, i)}</td>`).join("")}</tr>`).join("")}</table>`;
+      ${names.map((n) => `<tr role="row"><th role="rowheader" scope="row"><b>${esc(cap(n))}</b>${heads ? `<span class="data">${esc(heads(n))}</span>` : ""}</th>${Array.from({ length: QUEUE_DAYS }, (_, i) => `<td role="cell" style="--c:${i}">${cell(addDays(day0, i), n, i)}</td>`).join("")}</tr>`).join("")}</table>`;
 
   function queueCalendar(q) {
     const t = today(q);
@@ -1677,14 +1775,14 @@
     const waiting = items.filter((x) => !x.used).sort((a, b) => (a.not_before + a.slot).localeCompare(b.not_before + b.slot));
     const done = items.filter((x) => x.used).sort((a, b) => (b.used.local_day || "").localeCompare(a.used.local_day || "")).slice(0, 12);
     const slots = Object.entries(q.schedule.slots || {});
-    v.show(`<div class="plan">
-      <section class="pl-head"><h1>${waiting.length ? `${engraved(waiting.length)} <span>of our own posts ${waiting.length === 1 ? "is" : "are"} waiting</span>` : "<span>Our own posts</span>"}</h1>
-        <div class="pl-more"><p>Upload a Reel, a photo or a carousel and pick its day and slot. The calendar posts it then, instead of making a post itself.</p>${canPost() ? '<button type="button" class="btn" id="q-jump">Add a post</button>' : ""}</div></section>
-      <section class="pl-sheet" aria-labelledby="q-cal-h"><div class="sec-head"><h2 id="q-cal-h">Next ${QUEUE_DAYS} days</h2><p class="muted">${canPost() ? "Press a day to put one of ours there. " : ""}Times in ${tzLabel()}.</p></div>
+    v.show(`<div class="plan queue">
+      <section class="qd-head"><div class="qd-say"><h1>${waiting.length ? `${engraved(waiting.length)} <span>of our own posts ${waiting.length === 1 ? "is" : "are"} waiting</span>` : "<span>Our own posts</span>"}</h1>
+        <p>Upload a Reel, a photo or a carousel and pick its day and slot. The calendar posts it then, instead of making a post itself.</p>${canPost() ? '<button type="button" class="btn" id="q-jump">Add a post</button>' : ""}</div>
+        <section class="q-tickets" aria-labelledby="q-wait-h"><h2 id="q-wait-h" class="sr-only">Waiting</h2><p class="sr-only">${waiting.length} post${waiting.length === 1 ? "" : "s"}</p>
+        <div id="q-waiting" style="--n:${waiting.length}">${waiting.map((x) => queueRow(x, q)).join("") || '<p class="q-blank">Nothing queued yet. Add a post and it shows up here and on the calendar.</p>'}</div></section></section>
+      <section class="pl-sheet" aria-labelledby="q-cal-h"><div class="ql"><i class="ql-edge" aria-hidden="true"></i><div class="sec-head"><h2 id="q-cal-h">Next ${QUEUE_DAYS} days</h2><p class="muted">${canPost() ? "Press a day to put one of ours there. " : ""}Times in ${tzLabel()}.</p></div>
         ${queueCalendar(q)}
-        <p class="pl-fine">Each slot posts one of ours if one is queued, otherwise the bot makes its post as usual. The daily limits still apply: one post per slot, ${q.schedule.max_per_day || 3} a day, ${q.schedule.min_gap_minutes || 150} min apart.</p></section>
-      <section class="q-tickets" aria-labelledby="q-wait-h"><div class="sec-head"><h2 id="q-wait-h">Waiting</h2><p class="muted">${waiting.length} post${waiting.length === 1 ? "" : "s"}</p></div>
-        <div id="q-waiting">${waiting.map((x) => queueRow(x, q)).join("") || '<p class="empty">Nothing queued yet. Add a post and it shows up here and on the calendar.</p>'}</div></section>
+        <p class="pl-fine">Each slot posts one of ours if one is queued, otherwise the bot makes its post as usual. The daily limits still apply: one post per slot, ${q.schedule.max_per_day || 3} a day, ${q.schedule.min_gap_minutes || 150} min apart.</p><i class="ql-edge" aria-hidden="true"></i></div></section>
       ${canPost() ? `<form class="q-form" id="q-form" data-guard novalidate aria-labelledby="q-form-h">
         <div class="qf-bed">
           <div class="card-head"><h2 id="q-form-h">Add a post</h2><button type="button" class="btn-quiet" id="q-forget" hidden>Start over</button></div>
@@ -1694,13 +1792,15 @@
             <label class="choice"><input type="radio" name="kind" value="carousel"><span>Carousel<small>2 to 10 pictures</small></span></label>
           </div></fieldset>
           <fieldset class="qf-files"><legend id="q-files-label">Video</legend>
-            <div class="qf-sheet"><label class="q-drop" id="q-drop"><input type="file" id="q-file"><i class="fn" id="q-mark" aria-hidden="true"></i><span id="q-drop-text">Choose a video</span><small>or drop it here</small></label>
+            <div class="qf-sheet"><label class="q-drop" id="q-drop"><input type="file" id="q-file"><span class="q-rose" aria-hidden="true"><i class="fn" id="q-mark"></i></span><span id="q-drop-text">Choose a video</span><small>or drop it here</small></label>
             <div class="q-previews" id="q-previews"></div></div>
             <p class="small muted" id="q-file-hint"></p>
           </fieldset>
         </div>
         <div class="qf-words">
-          <fieldset><legend><label for="q-caption">Caption</label></legend>
+          <div class="q-fills" aria-hidden="true"><div class="q-stub"><span id="qs-wd"></span><span class="eng" id="qs-day"></span><span id="qs-mo"></span><b id="qs-slot"></b></div>
+            <ul><li data-f="what">${TICK()}What it is</li><li data-f="file">${TICK()}File</li><li data-f="when">${TICK()}Day and slot</li><li data-f="words">${TICK()}Caption</li></ul></div>
+          <fieldset class="qf-cap"><legend><label for="q-caption">Caption</label></legend>
             <textarea id="q-caption" rows="7" placeholder="The words and hashtags that go under the post"></textarea>
             <p class="small muted"><span id="q-count" class="data">0</span>${q.captionFooter ? ` · this line is added at the end: <i>${esc(q.captionFooter)}</i>` : ""}</p>
           </fieldset>
@@ -1934,6 +2034,10 @@
       $("#q-check").innerHTML = (p.errors.length && (picked.length || $("#q-caption").value.trim()) ? `<div class="callout bad" style="margin-top:4px"><strong>Before it can be added</strong><ul>${p.errors.map((w) => `<li>${esc(w)}</li>`).join("")}</ul></div>` : "")
         + (p.warnings.length ? `<div class="callout warn" style="margin-top:8px"><strong>Heads up</strong><ul>${p.warnings.map((w) => `<li>${esc(w)}</li>`).join("")}</ul></div>` : "");
       $("#q-go").disabled = p.errors.length > 0;
+      // the ticket beside the form is printed as you fill it in: a tick means only that this part is there
+      const n = picked.length, d = day ? new Date(`${day}T06:30:00Z`) : null, words = $("#q-caption").value.trim(), there = { what: true, file: kind() === "carousel" ? n > 1 && n < 11 : n === 1, when: !!day && day >= today(q).day && !(q.items || []).some((x) => !x.used && x.not_before === day && x.slot === form.slot.value), words: !!words && words.length + footer <= 2200 };
+      Object.entries(there).forEach(([k, on]) => form.querySelector(`.q-fills [data-f="${k}"]`).classList.toggle("on", on));
+      $("#qs-wd").textContent = day ? weekday(day) : ""; $("#qs-day").textContent = $("#qs-day").dataset.t = d ? d.getUTCDate() : ""; $("#qs-mo").textContent = d ? d.toLocaleDateString("en-GB", { month: "long", timeZone: "UTC" }) : ""; $("#qs-slot").textContent = cap(form.slot.value);
       page.querySelectorAll("[data-pick]").forEach((b) => b.classList.toggle("is-picked", b.dataset.pick === `${day}|${form.slot.value}`));   // the calendar shows where it will go
       return p;
     }
@@ -2154,23 +2258,25 @@
     const usedIn = (id) => Object.entries(plan).filter(([, v]) => v.genre === id && v.format !== "carousel").map(([n]) => cap(n));
     const editing = query().get("edit") || "";
     const cur = genres.find((g) => g.id === editing) || null;
+    const opened = (cur || genres.find((g) => g.id === state.genreOpen) || genres.find((g) => usedIn(g.id).length) || genres[0] || {}).id;
     v.show(`<div class="plan genres">
-      <section class="pl-head"><h1>${genres.length ? `${engraved(genres.length)} <span>Reel ${genres.length === 1 ? "genre" : "genres"} of your own</span>` : "<span>Reel genres</span>"}</h1>
-        <div class="pl-more"><p>Each genre is a prompt: Claude follows it and invents a brand-new Reel every time. Genres set the story and content, not the look.</p></div></section>
-      <div class="ge-desk">
-        <section class="ge-list" aria-label="Your genres">
+      <div class="ge-wall">
+      <div class="ge-giant" data-seal="${esc(opened || "")}" aria-hidden="true"></div>
+      <section class="ge-head"><h1>${genres.length ? `${engraved(genres.length)} <span>Reel ${genres.length === 1 ? "genre" : "genres"} of your own</span>` : "<span>Reel genres</span>"}</h1>
+        <p>Each genre is a prompt: Claude follows it and invents a brand-new Reel every time. Genres set the story and content, not the look.</p></section>
+        <section class="ge-list" aria-label="Your genres" style="--n:${genres.length}">
             ${genres.length ? genres.map((g) => {
               const used = usedIn(g.id);
-              return `<article class="genre-item ${g.id === editing ? "is-editing" : ""}">
-                <canvas class="seal" data-seal="${esc(g.id)}" aria-hidden="true"></canvas>
-                <div class="ge-say"><h2>${esc(g.name)}</h2>${used.length ? `<span class="genre-used">${esc(used.join(", "))} slot${used.length > 1 ? "s" : ""}</span>` : ""}
+              return `<article class="genre-item ${g.id === editing ? "is-editing" : ""} ${g.id === opened ? "open" : ""}" data-genre="${esc(g.id)}">
+                <button type="button" class="ge-coin" aria-expanded="${g.id === opened}" aria-controls="ge-${esc(g.id)}"><canvas class="seal" data-seal="${esc(g.id)}" aria-hidden="true"></canvas><span>${esc(g.name)}${used.length ? `<small>${esc(used.join(", "))}</small>` : ""}</span></button>
+                <div class="ge-say on-paper" id="ge-${esc(g.id)}">${used.length ? `<span class="genre-used">${esc(used.join(", "))} slot${used.length > 1 ? "s" : ""}</span>` : ""}<h2>${esc(g.name)}</h2>
                 <p class="genre-prompt">${esc(g.prompt)}</p>
-                ${edit ? `<div class="row"><a class="btn-quiet" href="#/genres?edit=${esc(g.id)}">Edit</a><button class="btn-quiet" data-del="${esc(g.id)}">Delete</button></div>` : ""}</div>
+                ${edit ? `<div class="row"><a class="btn-quiet" href="#/genres?edit=${esc(g.id)}">Edit</a><button class="btn-quiet" data-del="${esc(g.id)}">Delete</button></div>` : ""}<i class="micro" aria-hidden="true">${esc(`${g.name} · `.repeat(Math.ceil(170 / (g.name.length + 3))))}</i></div>
               </article>`;
             }).join("") : '<p class="empty">No genres yet, so Claude invents each Reel freely. Add your first genre.</p>'}
         </section>
-        <div class="ge-side">
-          ${edit ? `<form class="ge-sheet" id="genre-form" data-guard>
+        </div><div class="ge-side">
+          ${edit ? `<form class="ge-sheet on-paper" id="genre-form" data-guard>
             <canvas class="seal" id="genre-seal" data-seal="${esc(cur ? cur.id : "")}" aria-hidden="true"></canvas>
             <div class="card-head"><h2>${cur ? `Edit “${esc(cur.name)}”` : "Add a genre"}</h2>${cur ? '<a class="small" href="#/genres">Add a new one instead</a>' : ""}</div>
             <label class="field ge-title"><span class="small">Name</span><input type="text" name="name" maxlength="60" required placeholder="e.g. Mini drama with a twist" value="${esc(cur ? cur.name : "")}"></label>
@@ -2179,7 +2285,6 @@
             <div class="row"><button class="btn" type="submit" id="genre-save">${cur ? "Save changes" : "Add genre"}</button>${cur ? '<a class="btn btn-ghost" href="#/genres">Cancel</a>' : ""}</div>
           </form>` : '<div class="callout">Your role is <b>viewer</b>, so you can see the genres but not change them.</div>'}
         </div>
-      </div>
       <section class="know" aria-labelledby="know-h"><h2 id="know-h">How genres work</h2>
             <ul>
               <li>Pick a genre for each Reel slot on <a href="#/slots">Slots</a>, or for one Reel on <a href="#/new">New post</a>.</li>
@@ -2209,6 +2314,17 @@
       };
     });
 
+    // Press a coin of the chain and its genre is the one on the wall.
+    page.querySelectorAll(".ge-coin").forEach((b) => {
+      b.onclick = () => {
+        const item = b.closest(".genre-item"), old = page.querySelector(".genre-item.open");
+        if (item === old) return;
+        state.genreOpen = item.dataset.genre;
+        page.querySelectorAll(".genre-item").forEach((x) => { x.classList.toggle("open", x === item); x.querySelector(".ge-coin").setAttribute("aria-expanded", x === item); });
+        page.querySelector(".ge-giant").dataset.seal = item.dataset.genre;
+        window.rxtGenre?.(b);
+      };
+    });
     page.querySelectorAll(".genre-prompt").forEach((el) => { 
       const flip = () => el.setAttribute("aria-expanded", el.classList.toggle("open"));
       el.tabIndex = 0;
@@ -2346,13 +2462,16 @@
     const gname = (id) => (genres.find((g) => g.id === id) || {}).name || id;
     const editing = query().get("edit") || "";
     const ticks = (name, on) => `<div class="scope-ticks">${genres.map((g) => `<label class="check-inline"><input type="checkbox" name="${name}" value="${esc(g.id)}" ${on.includes(g.id) ? "checked" : ""}> ${esc(g.name)}</label>`).join("")}</div>`;
+    // the track you played last lies across the page; the others wait under it
+    const lead = (tracks.find((t) => t.id === editing) || tracks.find((t) => t.id === state.musicLead) || tracks[0] || {}).id;
+    const paced = tracks.filter((t) => t.bpm).sort((a, b) => a.bpm - b.bpm), low = paced.length ? Math.min(70, Math.floor(paced[0].bpm / 10) * 10 - 10) : 0, high = paced.length ? Math.max(130, Math.ceil(paced[paced.length - 1].bpm / 10) * 10 + 10) : 0;
     const trackRow = (t) => {
       const meta = [t.seconds ? mmss(t.seconds) : "", t.bpm ? `${t.bpm} BPM` : "", (t.moods || []).join(", ")].filter(Boolean).join(" · ");
       const on = t.genres || [];
-      return `<article class="music-item ${t.id === editing ? "is-editing" : ""}" data-id="${esc(t.id)}">
+      return `<article class="music-item ${t.id === editing ? "is-editing" : ""} ${t.id === lead ? "lead" : ""}" data-id="${esc(t.id)}">
         <button class="music-play" data-play="${esc(t.id)}" aria-label="Play ${esc(t.title || t.id)}" ${d.keySet ? "" : "disabled"}></button>
-        <div class="mu-say"><h2>${esc(t.title || t.id)}</h2><p class="data">${esc(meta)}</p></div>
         <canvas class="wave" data-wave="${esc(t.id)}" data-bpm="${Number(t.bpm) || 0}" data-sec="${Number(t.seconds) || 0}" aria-hidden="true"></canvas>
+        <div class="mu-card"><div class="mu-say"><h2>${esc(t.title || t.id)}</h2><p class="data">${esc(meta)}</p></div>
         <div class="mu-foot"><p class="music-genres">${on.length ? `Plays for ${on.map((g) => `<b>${esc(gname(g))}</b>`).join(", ")}` : '<span class="muted">Not used by any genre yet</span>'}</p>
           ${edit ? `<div class="row"><a class="btn-quiet" href="#/music?edit=${esc(t.id)}">Edit</a><button class="btn-quiet" data-del="${esc(t.id)}">Delete</button></div>` : ""}</div>
         <div class="music-player" id="player-${esc(t.id)}" hidden></div>
@@ -2362,24 +2481,27 @@
           <div class="mu-pair"><label class="field"><span class="small">Mood words (optional, comma between)</span><input type="text" name="moods" value="${esc((t.moods || []).join(", "))}" placeholder="e.g. dark, tense"></label>
             <label class="field"><span class="small">Tempo (BPM)</span><input type="number" name="bpm" min="40" max="220" value="${esc(t.bpm || "")}"></label></div>
           <div class="row"><button class="btn" type="submit">Save</button><a class="btn btn-ghost" href="#/music">Cancel</a></div>
-        </form>` : ""}
+        </form>` : ""}</div>
       </article>`;
     };
-    v.show(`<div class="plan music">
+    v.show(`<div class="plan music room">
       <section class="pl-head"><h1>${tracks.length ? `${engraved(tracks.length)} <span>${tracks.length === 1 ? "track" : "tracks"} for your Reels</span>` : "<span>Reel music</span>"}</h1>
         <div class="pl-more"><p>Your own tracks. Each Reel plays a track picked for its genre, from the track's strongest part, softly under the voice. A genre with no track uses the bot's generated beat.</p></div></section>
       ${d.keySet ? "" : `<div class="notice"><strong>One setup step left</strong><span>Add <code>MUSIC_KEY</code> to the website's Cloudflare settings (Workers &amp; Pages → rxt → Settings → Variables and secrets, the same value as the GitHub secret), then redeploy. Until then tracks can't be played or uploaded here.</span></div>`}
       <section class="mu-list" aria-label="Your tracks">${tracks.length ? tracks.map(trackRow).join("") : '<p class="empty">No tracks yet, so every Reel uses the generated beat. Add your first track.</p>'}</section>
-      <section class="pl-sheet mu-pairs" aria-labelledby="mu-g-h"><div class="sec-head"><h2 id="mu-g-h">Music per genre</h2><p class="muted">With two or more tracks in a genre, Claude picks the one that fits each story and the same track doesn't play twice in a row.</p></div>
-            <div class="mu-grid">${genres.map((g) => {
+      ${paced.length ? `<section class="mu-tempo" aria-labelledby="mu-t-h"><h2 id="mu-t-h">Tempo</h2><div class="mt-rule" style="--steps:${high - low}">${Array.from({ length: (high - low) / 10 + 1 }, (_, i) => `<span style="left:${(i * 1000 / (high - low)).toFixed(2)}%">${low + i * 10}</span>`).join("")}
+        ${paced.map((t, i) => `<span class="mt-mark" data-near="${esc(t.id)}" style="left:${((t.bpm - low) / (high - low) * 100).toFixed(2)}%;--row:${i % 2};--row4:${i % 4};--beat:${(60 / t.bpm).toFixed(3)}s"><b>${esc(t.title || t.id)}</b><small>${t.bpm} BPM</small></span>`).join("")}</div></section>` : ""}
+      <div class="mu-floor"><section class="pl-sheet mu-pairs on-paper" aria-labelledby="mu-g-h"><div class="sec-head"><h2 id="mu-g-h">Music per genre</h2><p class="muted">With two or more tracks in a genre, Claude picks the one that fits each story and the same track doesn't play twice in a row.</p></div>
+            <div class="mu-map"><div class="mu-grid">${genres.map((g) => {
               const mine = tracks.filter((t) => (t.genres || []).includes(g.id));
               const others = tracks.filter((t) => !(t.genres || []).includes(g.id));
               return `<div class="music-genre-row">
                 <canvas class="seal" data-seal="${esc(g.id)}" aria-hidden="true"></canvas><h3>${esc(g.name)}</h3>
-                <div class="music-genre-tracks">${mine.length ? mine.map((t) => `<span class="music-chip">${esc(t.title || t.id)}${edit ? `<button data-unlink="${esc(t.id)}" data-genre="${esc(g.id)}" aria-label="Stop using ${esc(t.title || t.id)} for ${esc(g.name)}" title="Remove from this genre">×</button>` : ""}</span>`).join("") : '<span class="muted">Generated beat</span>'}
+                <div class="music-genre-tracks">${mine.length ? mine.map((t) => `<span class="music-chip" data-to="${esc(t.id)}">${esc(t.title || t.id)}${edit ? `<button data-unlink="${esc(t.id)}" data-genre="${esc(g.id)}" aria-label="Stop using ${esc(t.title || t.id)} for ${esc(g.name)}" title="Remove from this genre">×</button>` : ""}</span>`).join("") : '<span class="muted">Generated beat</span>'}
                   ${edit && others.length ? `<select class="genre-select music-link" data-genre="${esc(g.id)}" aria-label="Add a track to ${esc(g.name)}"><option value="">+ Add track</option>${others.map((t) => `<option value="${esc(t.id)}">${esc(t.title || t.id)}</option>`).join("")}</select>` : ""}</div>
               </div>`;
-            }).join("") || '<p class="empty">No genres yet. Add them on <a href="#/genres">Genres</a>.</p>'}</div></section>
+            }).join("") || '<p class="empty">No genres yet. Add them on <a href="#/genres">Genres</a>.</p>'}</div>
+              ${tracks.length && genres.length ? `<ol class="mu-ends" aria-hidden="true">${tracks.map((t) => `<li data-end="${esc(t.id)}"><b>${esc(t.title || t.id)}</b><small>${plural(genres.filter((g) => (t.genres || []).includes(g.id)).length, "genre")}</small></li>`).join("")}</ol>` : ""}</div></section>
       ${edit ? `<form class="q-form mu-form" id="music-form" data-guard aria-labelledby="mu-a-h">
             <div class="qf-bed"><div class="card-head"><h2 id="mu-a-h">Add a track</h2></div>
               <div class="qf-files"><div class="qf-sheet"><label class="q-drop"><input type="file" name="file" accept="audio/*,.mp3,.m4a,.wav,.ogg,.aac,.flac,.mp4" required><canvas class="wave" id="music-wave" data-wave="new" data-bpm="0" data-sec="0" aria-hidden="true"></canvas><span id="music-file">Choose an audio file</span><small>MP3, M4A, WAV, or an MP4 with sound</small></label></div>
@@ -2392,7 +2514,7 @@
             <label class="check"><input type="checkbox" name="rights" required><span>I have the rights to use this track on Instagram</span></label>
             <button class="btn btn-press" type="submit" id="music-save">Add track</button>
             <div class="q-progress" id="music-progress" hidden><div></div><span class="small"></span></div></div>
-          </form>` : canPost() ? "" : '<div class="callout plan-note">Your role is <b>viewer</b>, so you can listen to the tracks but not change them.</div>'}</div>`);
+          </form>` : canPost() ? "" : '<div class="callout plan-note">Your role is <b>viewer</b>, so you can listen to the tracks but not change them.</div>'}</div></div>`);
 
     const done = (msg) => { bust(); toast(msg); };
     const save = async (t, patch) => api("/api/music/update", { method: "POST", body: { id: t.id, title: t.title || t.id, genres: t.genres || [], moods: t.moods || [], bpm: t.bpm || 0, ...patch } });
@@ -2402,6 +2524,7 @@
       b.onclick = async () => {
         const t = tracks.find((x) => x.id === b.dataset.play);
         const box = $(`#player-${CSS.escape(t.id)}`);
+        if (box.hidden && state.musicLead !== t.id) { state.musicLead = t.id; window.rxtLead?.(t.id); }
         const sign = (el, on) => { el.innerHTML = ""; el.classList.toggle("on", on); if (!on) el.classList.remove("playing"); el.setAttribute("aria-label", `${on ? "Stop" : "Play"} ${(tracks.find((x) => x.id === el.dataset.play) || {}).title || el.dataset.play}`); };
         if (!box.hidden) { box.innerHTML = ""; box.hidden = true; sign(b, false); window.rxtWave?.(); return; }
         page.querySelectorAll(".music-player:not([hidden])").forEach((x) => { x.innerHTML = ""; x.hidden = true; sign(x.closest(".music-item").querySelector("[data-play]"), false); });
@@ -2570,7 +2693,8 @@
     const opened = styles.some((x) => x.id === state.styleOpen) ? state.styleOpen : styles.some((x) => x.id === d.default) ? d.default : (styles[0] || {}).id;
     const print = (x) => { const y = looksOf(x).find((z) => z.inUse && z.poster) || looksOf(x).find((z) => z.poster) || x; return y.poster ? `<img src="${raw(y.poster)}" alt="" loading="lazy" decoding="async">` : `<canvas class="seal" data-seal="${esc(x.id)}"></canvas>`; };
     const tick = (x, on, attr, off) => `<label class="st-tick"><input type="checkbox" ${attr} ${on ? "checked" : ""} ${off ? "disabled" : ""}><i aria-hidden="true">${print(x)}</i><span>${esc(x.name)}</span></label>`;
-    v.show(`<div class="plan styles">
+    const madeIn = styles.map((x) => ({ x, n: looksOf(x).reduce((n, y) => n + (y.posts || 0), 0) })).sort((a, b) => b.n - a.n), most = Math.max(1, ...madeIn.map((m) => m.n));
+    v.show(`<div class="plan styles room">
       <section class="pl-head"><h1>${styles.length ? `${engraved(styles.length)} <span>Reel ${styles.length === 1 ? "style" : "styles"} to print in</span>` : "<span>Reel styles</span>"}</h1>
         <div class="pl-more"><p>How Reels look. Each style is a Claude skill with visuals only; Claude still makes every Reel from scratch. Helper skills add the story, rules, brand and Blender know-how.</p>
         ${isAdmin() ? '<div class="row"><button class="btn" data-add="style">Add style</button><button class="btn btn-ghost" data-add="helper">Add helper</button></div>' : ""}</div></section>
@@ -2581,7 +2705,7 @@
           <button type="button" class="st-spine" aria-expanded="${open}" aria-controls="st-${esc(base.id)}">${print(base)}<span><b>${esc(x.name)}</b>${base.id === d.default ? "<small>Default</small>" : ""}</span></button>
           <div class="st-body" id="st-${esc(base.id)}" ${open ? "" : "inert"}><div class="st-in">
           <div class="style-sample${x.poster ? " has-poster" : ""}" data-sample="${esc(x.sample || "")}" data-poster="${esc(x.poster || "")}">${x.poster ? `<img class="style-poster" src="${raw(x.poster)}" alt="A frame from the ${esc(x.name)} style" loading="lazy">` : ""}${x.sample ? `<button class="style-play" aria-label="Play the sample clip"></button>${x.poster ? "" : '<span class="small muted">Sample clip</span>'}` : (x.poster ? "" : '<span class="small muted">No sample clip yet</span>')}</div>
-          <div class="st-say">
+          <div class="st-say on-paper">
           <h2>${esc(x.name)}</h2>
           <div class="tags">${base.id === d.default ? '<span class="badge good">Default</span>' : ""}<span class="badge">${x.engine === "web3d" ? "Web 3D (old)" : "Blender"}</span>${x.look ? `<span class="badge info">${esc(x.look)}</span>` : ""}</div>
           <p class="style-desc">${esc(x.description || "No description in its SKILL.md.")}</p>
@@ -2593,14 +2717,16 @@
             ${base.id === d.default ? "" : `<button class="btn-quiet" data-del-style="${esc(base.id)}">Delete</button>`}</div>` : ""}</div></div></div>
         </article>`;
       }).join("") || '<p class="empty">No styles yet.</p>'}</section>
+      <div class="st-floor">
+      <section class="st-made on-paper" aria-labelledby="made-h"><h2 id="made-h">Posts made in each style</h2><ul>${madeIn.map(({ x, n }) => `<li class="${x.id === d.default ? "is-default" : ""}"><span>${esc(x.name)}</span><i style="--w:${(n / most).toFixed(3)}" aria-hidden="true"></i><b>${n}</b></li>`).join("")}</ul></section>
       <section class="st-rotate" id="rotate-card" aria-labelledby="rot-h">
         <div class="st-rot-say"><h2 id="rot-h">Rotate styles</h2>
           <label class="switch"><input type="checkbox" id="rotate-on" ${d.rotate ? "checked" : ""} ${edit ? "" : "disabled"} aria-label="Rotate styles"><span class="switch-ui" aria-hidden="true"></span><b>${d.rotate ? "On" : "Off"}</b></label>
           <p>When on, each Reel takes the next ticked style in turn, instead of the default. A slot or a single post that picks a style still wins.</p></div>
         <div class="st-ticks">${styles.map((x) => tick(x, (d.rotation || []).includes(x.id), `data-rot="${esc(x.id)}"`, !edit)).join("")}
           ${edit ? '<button class="btn" id="rotate-save" hidden>Save</button>' : ""}</div>
-      </section>
-      <section class="pl-sheet" id="genre-style-card" aria-labelledby="gs-h"><div class="sec-head"><h2 id="gs-h">Styles per genre</h2><p class="muted">Optional</p></div>
+      </section></div>
+      <div class="st-papers"><section class="pl-sheet on-paper" id="genre-style-card" aria-labelledby="gs-h"><div class="sec-head"><h2 id="gs-h">Styles per genre</h2><p class="muted">Optional</p></div>
         <p class="pl-fine">Open a genre and tick its styles. One style: its Reels always use it. Two or more: its Reels shuffle between them, never the same one twice in a row. None: it ${d.rotate ? "rotates through the ticked styles above" : "uses the default style"}. A slot or a single post that picks a style still wins.</p>
         ${(d.genres || []).length ? `<div class="genre-style-list">${d.genres.map((g) => {
           const cur = (d.genreStyles || {})[g.id] || [];
@@ -2611,7 +2737,7 @@
           </details>`;
         }).join("")}</div>` : '<p class="empty">No genres yet. Add them on <a href="#/genres">Genres</a>.</p>'}
       </section>
-      <section class="st-help" aria-labelledby="hs-h"><div class="sec-head"><h2 id="hs-h">Helper skills</h2><p class="muted">Added to the styles ticked for each</p></div>
+      <section class="st-help on-paper" aria-labelledby="hs-h"><div class="sec-head"><h2 id="hs-h">Helper skills</h2><p class="muted">Added to the styles ticked for each</p></div>
         ${helpers.map((h) => `<article class="helper-item" data-helper="${esc(h.id)}">
           <div><h3>${esc(h.name)}</h3><p class="data">${esc(scopeText(h))}</p></div>
           <div><p>${esc(h.description)}</p>
@@ -2623,7 +2749,7 @@
           ${edit ? `<div class="row"><a class="btn-quiet" href="https://github.com/${esc(d.repo)}/blob/${esc(d.branch)}/reel_helpers/${esc(h.id)}/SKILL.md" target="_blank" rel="noopener noreferrer">Open</a><button class="btn-quiet" data-del-helper="${esc(h.id)}">Delete</button></div>` : ""}
         </article>`).join("") || '<p class="empty">No helper skills yet.</p>'}
         <p class="pl-fine">Helpers go with Blender styles. The old web 3D style keeps its own playbook (reel3d/DIRECTOR.md).</p>
-      </section>
+      </section></div>
       <section class="know" aria-labelledby="know-h"><h2 id="know-h">How styles work</h2>
         <ul>
           <li>The <b>default</b> style makes every Reel, unless a slot on <a href="#/slots">Slots</a> or one post on <a href="#/new">New post</a> picks another. It stays the default until you change it.</li>
@@ -2644,6 +2770,7 @@
           if (!on) c.querySelectorAll("video").forEach((m) => m.pause());
         });
         state.styleOpen = card.dataset.style;
+        window.rxtVeil?.(card);
       };
     });
     page.querySelectorAll(".st-spine img, .st-tick img").forEach((img) => { img.onerror = () => img.remove(); });
@@ -2856,7 +2983,7 @@
     const slotBox = (name) => {
       const v = current.slots[name];
       const w = s.slots[name].window;
-      return `<fieldset class="slot-edit ${v ? "" : "is-off"}" data-slot="${esc(name)}">
+      return `<fieldset class="slot-edit on-paper ${v ? "" : "is-off"}" data-slot="${esc(name)}" data-a="${hmToMin(w[0])}" data-b="${hmToMin(w[1])}">
         <legend class="sr-only">${esc(cap(name))} slot</legend>
         <label class="switch"><input type="checkbox" name="on-${esc(name)}" ${v ? "checked" : ""} ${dis}><span class="switch-ui" aria-hidden="true"></span>
           <span class="sl-name"><b>${esc(cap(name))}</b> <span class="data">${esc(w[0])}–${esc(w[1])} ${tzLabel()}</span></span></label>
@@ -2875,11 +3002,13 @@
     };
     v.show(`<div class="plan slots">
       <section class="pl-head"><h1>Daily slots</h1>
-        <div class="sl-count"><h2 id="slots-count" aria-live="polite"></h2></div>
         <p class="sl-lead">Choose how many posts go out a day and what each slot posts. A change carries on every day after it, until you change it again.</p></section>
       <form id="slots-form" data-guard>
         <section class="sl-sheet" id="slots-day" aria-label="The day you are planning">
           <div id="slots-track"></div>
+          <div class="sd"><div class="sd-face" id="slots-dial" aria-hidden="true">${(d.published || []).filter((p) => p.at).map((p, i, l) => `<i class="sd-dot" style="--m:${localMinutes(new Date(p.at))};--i:${i};--n:${l.length}" data-tip="${esc(`<b>${localHM(p.at)}</b> ${esc(dayLabel(whereDay(p)))}<br>${esc(p.topic)}`)}"></i>`).join("")}<b class="sd-hand" style="--m:${localMinutes()}"></b></div>
+            <div class="sl-count"><h2 id="slots-count" aria-live="polite"></h2></div>
+            ${(d.published || []).some((p) => p.at) ? `<p class="sd-key"><i class="sd-dot"></i>Red dots: when the last ${plural((d.published || []).filter((p) => p.at).length, "post")} went out</p>` : ""}</div>
           <div class="sl-coupons" style="--n:${names.length}">${names.map(slotBox).join("")}</div>
           <p class="pl-fine">${genres.length ? 'A genre is what a Reel is about: Claude follows its prompt and invents a new one each time. <a href="#/genres">Edit genres</a>.' : 'No genres yet, so Claude invents freely. <a href="#/genres">Add a genre</a>.'} A style is how it looks. <a href="#/styles">See styles</a>.</p>
         </section>
@@ -2998,6 +3127,7 @@
         <ul class="fine">${notes.map((w) => `<li>${esc(w)}</li>`).join("")}</ul>`;
       if ($("#slots-what").dataset.now !== what) { $("#slots-what").dataset.now = what; $("#slots-what").innerHTML = what; }
       week(plan, start && start >= day0 ? start : "");
+      window.rxtSlots?.();
       if (edit) {
         $("#slots-line").textContent = !start ? (changed.length ? "Now pick when it starts." : "Change a slot, then pick when it starts.")
           : `From ${whenText(start)}: ${changed.length ? `${changed.join(", ")} change${changed.length > 1 ? "" : "s"}.` : later.length ? `replaces what was planned from ${dayLabel(later[0])}.` : "same as planned, nothing changes."}`;
@@ -3055,6 +3185,7 @@
         btn.disabled = false;
       }
     });
+    every(30e3, () => { const h = page.querySelector(".sd-hand"); if (h) h.style.setProperty("--m", localMinutes()); });   // the hand of the dial keeps the time
     page.querySelectorAll("[data-cancel]").forEach((b) => {
       b.onclick = async () => {
         const x = b.dataset.cancel;
@@ -3090,8 +3221,9 @@
     const opt = (k, x, l) => `<option value="${esc(x)}" ${ui[k] === x ? "selected" : ""}>${esc(l)}</option>`;
     const kinds = [["", "All"], ["reel", "Reels"], ["carousel", "Carousels"], ["image", "Photos"]].filter(([k]) => !k || k === ui.format || all.some((p) => (p.format || "carousel") === k));
     v.show(`<div class="posts-page">
-      <section class="pl-head"><h1>${all.length ? `${engraved(all.length)} <span>${all.length === 1 ? "post" : "posts"} printed so far</span>` : "<span>Every post</span>"}</h1>
-        <div class="pl-more"><p>Press one to see its slides or Reel, caption and numbers. Out of every dozen, the large stamp reached the most people.</p></div></section>
+      <section class="po-head"><div class="po-say"><h1>${all.length ? `${engraved(all.length)} <span>${all.length === 1 ? "post" : "posts"} printed so far</span>` : "<span>Every post</span>"}</h1>
+        <p>Press one to see its slides or Reel, caption and numbers. Out of every dozen, the large stamp reached the most people.</p></div>
+        <div class="po-sky" aria-hidden="true"><canvas></canvas><b class="po-mark"><i></i><span></span></b><small>What each one reached</small></div></section>
       ${(files.rejected || []).length ? `<section class="po-held" id="rejected" aria-labelledby="rej-h"><div class="po-held-say"><h2 id="rej-h">Rejected Reels</h2><p>The bot finished these but a check or Instagram turned them down. Watch one, read why, and publish it by hand if you still want it. They are never posted by themselves.</p></div>
         <div class="post-grid compact" id="rejected-grid">${files.rejected.map((p) => postCard(p, files, null)).join("")}</div></section>` : ""}
       <div class="filters po-find">
@@ -3119,6 +3251,13 @@
       thumbs.watch(grid);
       wirePostCards(grid, list, files);
     };
+    // the skyline over the album: what every post you are looking at has reached, oldest to newest
+    const sky = () => {
+      const box = page.querySelector(".po-sky");
+      if (!box) return;
+      box.rxt = [list.filter((p) => numsOf(p)?.reach).map((p) => ({ key: folderOf(p), r: numsOf(p).reach, t: p.topic, at: p.at || String(whereDay(p) || "") })), (key) => openPost(list.find((p) => folderOf(p) === key), files, { list })];
+      window.rxtSky?.();
+    };
     const draw = () => {
       const words = ui.q.toLowerCase().split(/\s+/).filter(Boolean);
       const by = SORTS[ui.sort][1];
@@ -3133,6 +3272,7 @@
       drawn = 0;
       bigs.clear();
       more();
+      sky();
     };
     const save = () => {
       const p = new URLSearchParams();
@@ -3156,6 +3296,7 @@
       });
       thumbs.watch(grid);
       wirePostCards(grid, list, files);
+      sky();
     }).catch(() => {});
   };
 
@@ -3464,7 +3605,7 @@
     v.show(`<div class="res runs-page">
       <section class="pl-head"><h1 id="run-head"><span>What the bot is doing</span></h1><div class="pl-more"><p>What the bot has been doing on GitHub Actions. Open a run to see its steps.</p></div></section>
       <div id="watch"></div>
-      <section class="press" aria-labelledby="press-h"><div class="sec-head"><h2 id="press-h">Time on the press</h2><p class="keys" aria-hidden="true"><i class="k-post"></i>Posts <i class="k-check"></i>Checks <i class="k-bad"></i>Failed</p></div><div id="press" class="press-plot"></div></section>
+      <section class="press" aria-labelledby="press-h"><div class="sec-head"><h2 id="press-h">Time on the press</h2><p class="keys" aria-hidden="true"><i class="k-post"></i>Posts <i class="k-check"></i>Checks <i class="k-bad"></i>Failed</p></div><div id="press" class="press-plot"></div><p class="rn-ticks" id="rn-ticks" aria-hidden="true"></p></section>
       <div class="filters po-find"><div class="tabs" id="run-kind" role="group" aria-label="Kind of run">${Object.entries(kinds).map(([k, l]) => `<button data-v="${k}" class="${ui.kind === k ? "on" : ""}" aria-pressed="${ui.kind === k}">${l}</button>`).join("")}</div>
         <label class="check small"><input type="checkbox" id="show-quick" ${ui.quick ? "checked" : ""}><span>Show quick checks with no post due</span></label></div>
       <section class="run-book" aria-label="Runs"><div id="run-list"></div></section></div>`);
@@ -3484,14 +3625,17 @@
       const end = Date.now(), start = Math.min(...runs.map(at)), wide = Math.max(36e5, end - start), top = Math.max(10, ...runs.map(minutes)), x = (t) => ((t - start) / wide * 100).toFixed(2), days = [];
       const step = wide < 36 * 36e5 ? 6 : 24;
       for (let t = Date.parse(localDay(start) + "T00:00:00Z") - offsetMin * 60e3; t < end; t += step * 36e5) if (t > start) days.push(t);
-      box.innerHTML = `<div class="press-in${days.length > 5 ? " many" : ""}">${days.map((t) => `<span class="press-day" style="left:${x(t)}%"><em>${esc(step === 24 ? dayLabel(localDay(t)) : localHM(t))}</em></span>`).join("")}
+      const bars = runs.filter((r) => !runLabel(r).quick), told = new Set(bars.filter((r) => r.status !== "completed" || !bars.some((o) => o !== r && Math.abs(x(at(o)) - x(at(r))) < 5 && (minutes(o) > minutes(r) || (minutes(o) === minutes(r) && at(o) > at(r))))).map((r) => r.id));   // a bar says its minutes where there is room for them
+      box.innerHTML = `<div class="rn-paper"><div class="press-in${days.length > 5 ? " many" : ""}" style="--bw:${Math.max(1, Math.min(4.4, 60 / Math.max(1, bars.length))).toFixed(2)}%">${days.map((t) => `<span class="press-day" style="left:${x(t)}%"><em>${esc(step === 24 ? dayLabel(localDay(t)) : localHM(t))}</em></span>`).join("")}
         <span class="press-top">${esc(spell(top))}</span>
         ${runs.map((r) => {
           const l = runLabel(r), bad = r.status === "completed" && !["success", "skipped", "cancelled"].includes(r.conclusion), m = minutes(r), check = r.workflow === "health" || r.workflow === "weekly";
           if (l.quick) return `<i class="press-tick" style="left:${x(at(r))}%"></i>`;
           const word = r.status !== "completed" ? "running now" : bad ? "failed" : r.conclusion === "success" ? "done" : r.conclusion, name = `${l.wf}, ${fmtDate(r.created_at)}, ${spell(m)}, ${word}`;
-          return `<button class="press-bar ${r.status !== "completed" ? "is-now" : bad ? "is-bad" : check ? "is-check" : ""}" data-run-bar="${r.id}" style="left:${x(at(r))}%;--tall:${Math.max(5, Math.sqrt(m / top) * 100).toFixed(1)}%" aria-label="${esc(name)}. Open its steps" data-tip="${esc(name)}"></button>`;
-        }).join("")}</div>`;
+          return `<button class="press-bar ${r.status !== "completed" ? "is-now" : bad ? "is-bad" : check ? "is-check" : ""}" data-run-bar="${r.id}" style="left:${x(at(r))}%;--tall:${Math.max(5, Math.sqrt(m / top) * 100).toFixed(1)}%" aria-label="${esc(name)}. Open its steps" data-tip="${esc(name)}">${told.has(r.id) ? `<em aria-hidden="true"${m >= top ? ' class="is-top"' : ""}>${esc(spell(m))}</em>` : ""}</button>`;
+        }).join("")}</div></div><canvas class="rn-drum" aria-hidden="true"></canvas>`;
+      $("#rn-ticks").innerHTML = `<span>${runs.length === 1 ? "The last run" : `The last ${runs.length} runs, a tick each`}</span><i>${runs.slice().sort((p, q) => at(p) - at(q)).map((r) => `<u class="${r.status !== "completed" ? "is-now" : r.conclusion === "success" ? "" : r.conclusion === "skipped" || r.conclusion === "cancelled" ? "is-off" : "is-bad"}"></u>`).join("")}</i>`;
+      window.rxtRoll?.();
       box.querySelectorAll("[data-run-bar]").forEach((b) => { b.onclick = () => {
         const id = b.dataset.runBar; hideTip();
         if (!$(`#run-list [data-run="${id}"]`)) pick("");
@@ -3635,6 +3779,7 @@
           <span>Edit the dashboard's GitHub token and set <b>Issues</b> to <b>Read and write</b> (step 1 of the setup guide in dashboard/README.md). The alert emails still reach you in the meantime.</span></div></div>${tokenCard(a.tokens || {})}</div>`;
         return;
       }
+      const took = (i) => Math.max(1, (Date.parse(i.closed_at) - Date.parse(i.created_at)) / 60e3) || 1, longest = Math.max(1, ...a.closed.map(took));   // how long each one stayed open
       const card = (i) => {
         const k = alertKind(i.title), day = local(i.created_at);
         return `<article class="al-sheet"><span class="pmark" aria-hidden="true"><b>${day.getUTCDate()}</b>${fmtDate(i.created_at, false).split(" ")[1]}</span>
@@ -3646,13 +3791,14 @@
             <a class="btn-quiet" href="${esc(i.url)}" target="_blank" rel="noopener">Open on GitHub</a></div>
         </article>`;
       };
-      box.innerHTML = `<div class="al-grid"><div class="al-open">${a.open.length ? a.open.map(card).join("")
+      box.innerHTML = `<div class="al-grid"><div class="al-seal" aria-hidden="true" data-open="${a.open.map((i) => i.number).join(",")}"><span class="al-core">${a.open.length ? engraved(a.open.length) : '<svg viewBox="0 0 24 24"><path pathLength="1" d="M4 13.2 9.4 18.6 20.4 5.6"/></svg>'}</span></div><div class="al-open">${a.open.length ? a.open.map(card).join("")
         : `<div class="al-clear"><h2>All clear</h2><p>No open alerts. The daily health check runs at about 22:57 ${tzLabel()}.</p></div>`}</div>
         ${tokenCard(a.tokens || {})}</div>
         <section class="al-fixed" aria-labelledby="fix-h"><h2 id="fix-h">Recently fixed</h2>${a.closed.length
-          ? `<ol class="ledger">${a.closed.map((i) => `<li><i>#${esc(i.number)}</i><b>${esc(cap(alertName(i.title)))}</b><span class="when">Started ${esc(fmtDate(i.created_at))}</span><span class="when">Fixed ${esc(fmtDate(i.closed_at))}</span>
+          ? `<ol class="ledger">${a.closed.map((i) => `<li style="--took:${took(i) / longest}"><i>#${esc(i.number)}</i><b>${esc(cap(alertName(i.title)))}</b><span class="when">Started ${esc(fmtDate(i.created_at))}</span><span class="when">Fixed ${esc(fmtDate(i.closed_at))}</span><span class="when al-took">Open for ${esc(spell(took(i)))}</span>
             <a class="btn-quiet" href="${esc(i.url)}" target="_blank" rel="noopener">GitHub</a></li>`).join("")}</ol>`
           : '<p class="empty">Nothing yet.</p>'}</section>`;
+      window.rxtSpoil?.();
       box.querySelectorAll("[data-close]").forEach((b) => {
         b.onclick = async () => {
           const ok = await confirmBox({ title: "Mark this alert fixed?", body: `<p>This closes “${esc(b.dataset.title)}” on GitHub. If the problem happens again, the bot opens a new alert.</p>`, ok: "Mark fixed" });
@@ -3693,7 +3839,7 @@
           <button data-v="weekly">Weekly recap</button><button data-v="report">What works</button><button data-v="trends">Trends</button></div>
         <span class="row" id="weeks" ${docs.weekly.length ? "" : "hidden"}><button class="btn-quiet" id="week-older">Older</button><select id="week" aria-label="Week">${docs.weekly.map((w) => `<option value="weekly/${esc(w)}">Week ending ${esc(w.replace(/\.md$/, ""))}</option>`).join("")}</select><button class="btn-quiet" id="week-newer">Newer</button></span>
       </div>
-      <div class="broad"><nav id="doc-in" aria-label="In this report" hidden></nav><article class="md" id="doc"></article></div></div>`);
+      <div class="broad"><div class="rp-plate room" aria-hidden="true"><div class="rp-seal"></div><span class="rp-core"></span></div><nav id="doc-in" aria-label="In this report" hidden></nav><article class="md" id="doc"></article></div></div>`);
     // The title carries the report's own date; a long report is laid out in columns, each part with its number in the list beside it.
     const months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
     const head = (name, text) => {
@@ -3740,7 +3886,7 @@
         const d = await cached(path, 60);
         if (!v.live() || n !== turn) return;
         $("#doc").innerHTML = window.renderMarkdown(d.text);
-        head(name, d.text); lay();
+        head(name, d.text); lay(); $("#doc").rxt = [name, d.text]; window.rxtFront?.(name, d.text);
       } catch (e) {
         if (v.live() && n === turn) { $("#doc-in").hidden = true; $("#doc").innerHTML = `<div class="empty">${esc(e.message)}</div>`; }
       }
@@ -3760,10 +3906,10 @@
     v.show(`<div class="res activity-page">
       <section class="pl-head"><h1 id="au-head"><span>Who did what</span></h1><div class="pl-more"><p>Who signed in and what they did from this dashboard. Kept for a year.</p></div></section>
       <div class="au-people" id="au-people" role="group" aria-label="People"></div>
-      <div class="filters po-find"><select id="au-who" aria-label="Person"><option value="">Everyone</option></select>
+      <div class="au-desk"><div class="au-hours on-paper" id="au-hours" aria-hidden="true"></div><div class="au-page on-paper"><div class="filters po-find"><select id="au-who" aria-label="Person"><option value="">Everyone</option></select>
         <input type="text" enterkeyhint="search" id="au-q" class="find-in" placeholder="Search people and actions" aria-label="Search the log" autocomplete="off" spellcheck="false"><span class="muted small" id="au-found" role="status"></span></div>
-      <section class="au-book" aria-label="The log"><div id="audit"></div><div id="more"></div></section></div>`);
-    const rows = [];
+      <section class="au-book" aria-label="The log"><div id="audit"></div><div id="more"></div></section></div></div></div>`);
+    const rows = [], order = () => [...new Set(rows.map((e) => e.who))];
     const draw = () => {
       const label = (e) => {
         const det = e.details || {};
@@ -3784,8 +3930,11 @@
       const days = [...new Set(list.map((e) => localDay(e.at)))];
       $("#au-found").textContent = who || words.length ? `${list.length} of ${rows.length}` : "";
       document.querySelectorAll("#au-people button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.who === who));
-      $("#audit").innerHTML = list.length ? days.map((day) => { const here = list.filter((e) => localDay(e.at) === day); return `<section class="run-day"><h2>${esc(dayLabel(day))}</h2><ol class="au-list">${here.map((e) => `<li class="${e.action === "sign-in refused" ? "is-refused" : ""}"><time class="data" datetime="${esc(e.at)}" data-tip="${esc(fmtDate(e.at))} ${tzLabel()}">${esc(localHM(e.at))}</time><span class="sign">${esc(e.name || e.who)}</span>
+      $("#audit").innerHTML = list.length ? days.map((day) => { const here = list.filter((e) => localDay(e.at) === day); return `<section class="run-day"><h2>${esc(dayLabel(day))}</h2><ol class="au-list">${here.map((e) => `<li class="${e.action === "sign-in refused" ? "is-refused" : ""}" data-at="${esc(e.at)}"><i class="au-mini" aria-hidden="true" style="background-image:var(--seal-${order().indexOf(e.who)})"></i><time class="data" datetime="${esc(e.at)}" data-tip="${esc(fmtDate(e.at))} ${tzLabel()}">${esc(localHM(e.at))}</time><span class="sign">${esc(e.name || e.who)}</span>
           <p>${label(e)}</p>${e.details?.run ? `<a class="btn-quiet" href="#/runs?watch=${e.action === "published the draft" ? "publish" : e.action === "ran the health check" ? "health" : "calendar"}&id=${esc(e.details.run)}">See the run</a>` : ""}</li>`).join("")}</ol></section>`; }).join("") : `<p class="empty">${rows.length ? "Nothing matches. Try another word, or load older entries." : "Nothing yet."}</p>`;
+      const spots = [...new Set(rows.map((e) => localDay(e.at)))].sort().reverse().slice(0, 7), mins = (iso) => { const [h, m] = localHM(iso).split(":").map(Number); return h * 60 + m; };
+      $("#au-hours").innerHTML = rows.length ? `<h2>Who, at what hour</h2><div class="au-dots"><p><span></span><i>${[0, 6, 12, 18].map((h) => `<b style="left:${h / 24 * 100}%">${String(h).padStart(2, "0")}:00</b>`).join("")}</i></p>${spots.map((day) => `<p><span>${esc(dayLabel(day))}</span><i>${rows.filter((e) => localDay(e.at) === day).map((e) => `<u class="c${order().indexOf(e.who) % 4}${e.action === "sign-in refused" ? " no" : ""}${list.includes(e) ? "" : " is-out"}" data-spot="${esc(e.at)}" style="left:${(mins(e.at) / 14.4).toFixed(2)}%" data-tip="${esc(`${localHM(e.at)}, ${e.name || e.who}: ${e.action}`)}"></u>`).join("")}</i></p>`).join("")}</div>` : "";
+      window.rxtBook?.();
     };
     // Everyone in the log, each with a seal of their own. Press one to read only what they did.
     const people = () => {
@@ -3798,7 +3947,7 @@
     };
     const take = (d) => {
       if (d.disabled) {
-        $("#au-people").hidden = true; $("#audit").innerHTML = '<div class="callout warn"><strong>The activity log is not switched on</strong>Bind a KV namespace called AUDIT in Cloudflare (step 5 of the setup guide).</div>';
+        $("#au-people").hidden = $("#au-hours").hidden = true; $("#audit").innerHTML = '<div class="callout warn"><strong>The activity log is not switched on</strong>Bind a KV namespace called AUDIT in Cloudflare (step 5 of the setup guide).</div>';
         return;
       }
       rows.push(...d.entries);

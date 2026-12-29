@@ -2,6 +2,8 @@
 // the page's own controls, so the desk works the same without it. People who ask for less motion get the finished print, still.
 //  1 small tools  2 clock, light and dark, header, tab bar  3 pictures as proofs  4 letters and buttons that lean to the mouse
 //  5 the day's rosette and its line  6 the last 14 days  7 the budget coin  8 the numbering machine (New post)  9 hands, coins  10 seals and tracks  11 coin stacks (Analytics)
+//  "Your note" and the rest of the Overview's drawing is in look/note.js, and the showpieces of the other pages are in
+//  look/pages.js. Both are fetched the first time someone is at the desk.
 (function () {
   "use strict";
   var page = document.getElementById("page");
@@ -26,7 +28,15 @@
   var modeBtn = $("#desk-mode"), modeRow = $("[data-mode]");
   var dark = function () { return root.getAttribute("data-desk") === "dark"; };
   function labelMode() { var t = dark() ? "Switch to light mode" : "Switch to dark mode"; if (modeBtn) { modeBtn.setAttribute("aria-label", t); modeBtn.title = t; } if (modeRow) modeRow.textContent = t; var m = $('meta[name="theme-color"]'); if (m && inApp()) m.content = dark() ? "#0c1f17" : "#e2d7bc"; }
+  var flood = null;
   function flip() {
+    if (still() || flood || !inApp()) { if (flood) flood.done(); return turnMode(); }
+    var b = modeBtn && modeBtn.offsetWidth ? modeBtn.getBoundingClientRect() : { left: window.innerWidth, top: 0, width: 0, height: 0 }, x = b.left + b.width / 2, y = b.top + b.height / 2, w = window.innerWidth, h = window.innerHeight, far = Math.hypot(Math.max(x, w - x), Math.max(y, h - y));
+    var i = make("i", "flood" + (dark() ? " to-light" : "")), turned = false, me = { done: function () { if (!turned) { turned = true; turnMode(); } if (flood === me) flood = null; i.remove(); } }; flood = me; i.style.cssText = "left:" + (x - far) + "px;top:" + (y - far) + "px;width:" + 2 * far + "px;height:" + 2 * far + "px"; document.body.appendChild(i);
+    i.animate([{ transform: "scale(0.02)" }, { transform: "scale(1)" }], { duration: 260, easing: "cubic-bezier(0.45, 0, 0.55, 1)", fill: "both" });
+    setTimeout(function () { if (turned) return; turned = true; turnMode(); i.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 240, easing: "ease-out", fill: "both" }); setTimeout(me.done, 240); }, 250);
+  }
+  function turnMode() {
     var to = dark() ? "light" : "dark";
     root.setAttribute("data-desk", to);
     try { window.localStorage.setItem("rxt-desk-theme", to); } catch (e) { /* private mode */ }
@@ -68,7 +78,7 @@
     });
   });
   // a group remembers the page you used last in it
-  var visited = {};
+  var visited = {}, glide = null;
   function remember() {
     var g = body.dataset.group, r = body.dataset.route;
     if (!g || !r) return;
@@ -77,6 +87,8 @@
     var row = $(".dh-top.on ~ .dh-sub"), a = row && $("a.active", row);
     if (row && a && row.scrollWidth > row.clientWidth) row.scrollTo({ left: a.offsetLeft - (row.clientWidth - a.offsetWidth) / 2, behavior: "auto" });
     // the coin rolls along the tab bar to the word you chose: it turns as far as it travels
+    var top = $(".dh-top.on"), nav = $(".dh-nav"), head = nav && nav.parentElement;
+    if (top && head && top.offsetWidth) { if (!glide) { glide = make("i", "dh-glide"); head.appendChild(glide); nav.classList.add("threaded"); } glide.style.setProperty("--x", top.getBoundingClientRect().left - head.getBoundingClientRect().left + "px"); glide.style.setProperty("--w", top.offsetWidth / 100); }
     var bar = $(".tabbar"), on = bar && $("a.on", bar), coin = bar && $(".tab-coin", bar);
     if (on && coin && bar.offsetWidth) { var x = on.offsetLeft + on.offsetWidth / 2; coin.style.setProperty("--x", x + "px"); coin.style.setProperty("--r", (x / 15 * 57.3).toFixed(0) + "deg"); }
   }
@@ -107,7 +119,7 @@
         if (!img.isConnected || !img.naturalWidth || $(":scope > canvas", box)) return;
         var cv = make("canvas"), w = img.clientWidth, h = img.clientHeight;
         if (!w || !h) return;
-        try { cut(img, cv, w, h, dark() ? "#0b4a33" : inks().green); box.appendChild(cv); } catch (e) { /* the picture itself stays */ }
+        try { cut(img, cv, w, h, "#0b4a33"); box.appendChild(cv); } catch (e) { /* the picture itself stays */ }
       };
       if (img.complete && img.naturalWidth) go(); else img.addEventListener("load", go, { once: true });
     });
@@ -182,19 +194,20 @@
   function Rose(box) {
     var cv = $("canvas", box), g = cv.getContext("2d"), slots = JSON.parse(box.dataset.slots || "[]"), n = slots.length || 1, S = 0, R = 0, d = 1, plates = null, raf = 0, last = 0, self = this;
     var parts = slots.map(function (s, i) { return { s: s, a: -Math.PI / 2 + i * TAU / n, w: TAU / n, full: 0, pale: 0, out: 0, tf: 0, tp: 0, to: 0, st: "", say: s.say }; });
-    function plate(draw) { var c = document.createElement("canvas"), k = c.getContext("2d"); c.width = c.height = cv.width; k.translate(c.width / 2, c.height / 2); k.lineJoin = "round"; draw(k); return c; }
+    var turned = Rose.turned = Rose.turned || [0, 0, 0, 0], taken = false, idle = 0, near = true, PACE = [-0.045, 0.095, -0.15, 0.22];                    // how far each ring has turned, and how fast, in radians a second
+    function plate(draw, part) { var c = document.createElement("canvas"), k = c.getContext("2d"); c.width = c.height = part ? Math.ceil((R * part + 4 * d) * 2) : cv.width; k.translate(c.width / 2, c.height / 2); k.lineJoin = "round"; draw(k); return c; }
     function cutPlates() {
-      var ink = inks(), wide = Math.max(0.9 * d, R / 430), cuts = LATHE.map(function (s) { return curves(R, s); });
+      var ink = inks(box), wide = Math.max(0.9 * d, R / 430), cuts = LATHE.map(function (s) { return curves(R, s); });
       plates = { ink: ink,
-        full: plate(function (k) { LATHE.forEach(function (s, i) { lathe(k, R, s, ink[s[8]], wide, 0.95, cuts[i]); }); }),
-        pale: plate(function (k) { LATHE.forEach(function (s, i) { lathe(k, R, s, ink.leaf, wide * 0.84, 0.4, cuts[i]); }); }),
+        full: LATHE.map(function (s, i) { return plate(function (k) { lathe(k, R, s, ink[s[8]], wide, 0.95, cuts[i]); }, s[3]); }),
+        pale: LATHE.map(function (s, i) { return plate(function (k) { lathe(k, R, s, ink.leaf, wide * 0.84, 0.4, cuts[i]); }, s[3]); }),
         rings: plate(function (k) { k.strokeStyle = ink.rule; k.lineWidth = d; [1, 0.885, 0.62, 0.45].forEach(function (r, i) { k.setLineDash(i ? [] : [2.4 * d, 4 * d]); k.beginPath(); k.arc(0, 0, R * r, 0, TAU); k.stroke(); }); }) };
     }
     function size() { S = box.clientWidth; if (!S) return false; d = fit(cv, S, S); R = (S / 2 - Math.max(S * 0.0425, 25)) * d; plates = null; return true; }
     function wedge(p, from, to, plateOf, pull) {
       if (to <= from) return;
       var gap = 0.0085, a = p.a + gap + (p.w - 2 * gap) * from, b = p.a + gap + (p.w - 2 * gap) * to, m = p.a + p.w / 2, c = cv.width / 2;
-      g.save(); g.translate(c + Math.cos(m) * pull, c + Math.sin(m) * pull); g.beginPath(); g.moveTo(0, 0); g.arc(0, 0, R * 1.02, a, b); g.closePath(); g.clip(); g.drawImage(plateOf, -c, -c); g.restore();
+      g.save(); g.translate(c + Math.cos(m) * pull, c + Math.sin(m) * pull); g.beginPath(); g.moveTo(0, 0); g.arc(0, 0, R * 1.02, a, b); g.closePath(); g.clip(); if (plateOf.length) plateOf.forEach(function (one, i) { g.save(); g.rotate(turned[i]); g.drawImage(one, -one.width / 2, -one.width / 2); g.restore(); }); else g.drawImage(plateOf, -c, -c); g.restore();
     }
     // the words round the rim are set on the circle, letter by letter; the ones at the foot run the other way so they stay upright
     function rim(p, pull) {
@@ -208,6 +221,7 @@
       if (!plates) cutPlates();
       g.clearRect(0, 0, cv.width, cv.height);
       parts.forEach(function (p) {
+        Rose.was[p.s.name] = [p.full, p.pale];
         var pull = p.out * R * 0.045;
         wedge(p, Math.max(p.full, p.pale), 1, plates.rings, pull); wedge(p, p.full, p.pale, plates.pale, pull); wedge(p, 0, p.full, plates.full, pull); rim(p, pull);
       });
@@ -219,8 +233,18 @@
       });
       draw();
       raf = busy ? requestAnimationFrame(step) : 0;
+      if (!raf) live();
     }
-    function wake(jump) { if (jump || still()) { parts.forEach(function (p) { p.full = p.tf; p.pale = p.tp; p.out = p.to; }); cancelAnimationFrame(raf); raf = 0; draw(); return; } if (!raf) { last = performance.now(); raf = requestAnimationFrame(step); } }
+    // at rest the rings go on turning, at 30 steps a second on a phone, and stop while the page is scrolled or the rosette is out of sight
+    function live() { if (!idle && !still() && box.isConnected && near && !document.hidden) { last = performance.now(); idle = requestAnimationFrame(turn); } }
+    function turn(now) {
+      idle = 0; if (!box.isConnected || raf || !near || document.hidden) return;
+      var gap = now - last; if (gap > (small.matches ? 30 : 15)) { last = now; if (!taken && !box.closest(".hush") && gap < 400) { PACE.forEach(function (v, i) { turned[i] = (turned[i] + v * Math.min(gap, 50) / 1000) % TAU; }); draw(); } }
+      idle = requestAnimationFrame(turn);
+    }
+    document.addEventListener("visibilitychange", live);
+    if ("IntersectionObserver" in window) new IntersectionObserver(function (l, io) { if (!box.isConnected) { io.disconnect(); document.removeEventListener("visibilitychange", live); return; } near = l[l.length - 1].isIntersecting; live(); }).observe(box);
+    function wake(jump) { if (jump || still()) { parts.forEach(function (p) { p.full = p.tf; p.pale = p.tp; p.out = p.to; }); cancelAnimationFrame(raf); raf = 0; draw(); live(); return; } if (!raf) { last = performance.now(); raf = requestAnimationFrame(step); } }
     function stand(p, st, say) { p.st = st; p.say = say; p.tf = st === "done" ? 1 : 0; p.tp = st === "done" || st === "open" || st === "made" ? 1 : 0; }
     // the day as it stood at a minute of the day (null: now)
     this.at = function (min) {
@@ -234,10 +258,13 @@
       wake();
       return parts.map(function (p) { return { name: p.s.name, st: p.st, say: p.say }; });
     };
+    this.turn = function (a) { [1, -1.45, 2.1, -2.9].forEach(function (k, i) { turned[i] = (turned[i] + a * k) % TAU; }); if (!raf) draw(); };
+    this.hold = function (on) { taken = on; };
     this.pull = function (name) { parts.forEach(function (p) { p.to = p.s.name === name ? 1 : 0; }); wake(); };
     this.again = function () { if (size()) { wake(true); } };
     this.alive = function () { return box.isConnected; };
-    if (size()) { this.at(null); if (!page.classList.contains("enter") || still()) wake(true); if (document.fonts && document.fonts.load) document.fonts.load("500 14px 'DM Mono'").then(function () { if (self.alive() && !raf) draw(); }); }
+    Rose.was = Rose.was || {};
+    if (size()) { var on = !page.classList.contains("enter"); if (on) parts.forEach(function (p) { var w = Rose.was[p.s.name]; if (w) { p.full = w[0]; p.pale = w[1]; } }); this.at(null); if (still()) wake(true); if (document.fonts && document.fonts.load) document.fonts.load("500 14px 'DM Mono'").then(function () { if (self.alive() && !raf) draw(); }); }
   }
   // the line of the day: a heartbeat that beats where a post went out. Pull its red point back and the day prints itself again
   function DayLine(host, rose) {
@@ -257,19 +284,22 @@
     var real = function () { var t = new Date(Date.now() + 330 * 6e4); return t.getUTCHours() * 60 + t.getUTCMinutes(); };
     var keep = coupons.map(function (c) { var s = $("[data-say]", c); return { c: c, st: c.dataset.st, s: s, cls: s.className, txt: s.textContent }; }), held = false;
     var CLS = { done: "good", made: "warn", open: "info", gone: "bad" };
+    var hours = all(".track-hours span", track).map(function (s) { return { s: s, m: parseInt(s.textContent, 10) * 60 }; });
+    function near(min) { hours.forEach(function (h) { h.s.style.setProperty("--near", min === null ? 0 : Math.max(0, 1 - Math.abs(h.m - min) / 80).toFixed(2)); }); }
     function show(min) {
+      near(min);
       var x = ((clamp(min, from, to) - from) / (to - from) * 100).toFixed(2) + "%";
       now.style.left = past.style.width = x; word.textContent = pad(Math.floor(min / 60)) + ":" + pad(Math.floor(min % 60));
       if (!rose) return;
       rose.at(min).forEach(function (p) { keep.forEach(function (k) { if (k.c.dataset.slot !== p.name) return; if (k.c.dataset.st !== p.st) k.c.dataset.st = p.st; k.s.className = "badge " + (CLS[p.st] || ""); k.s.textContent = p.say; }); });
     }
     function rest() {
-      held = false; host.removeAttribute("data-hold");
+      held = false; host.removeAttribute("data-hold"); near(null);
       keep.forEach(function (k) { k.c.dataset.st = k.st; k.s.className = k.cls; k.s.textContent = k.txt; });
       var m = real(), x = ((clamp(m, from, to) - from) / (to - from) * 100).toFixed(2) + "%"; now.style.left = past.style.width = x; word.textContent = pad(Math.floor(m / 60)) + ":" + pad(m % 60);
       if (rose) rose.at(null); if (slider) { slider.value = m; slider.setAttribute("aria-valuetext", word.textContent); }
     }
-    function glide(a) { var t0 = performance.now(), b = real(); (function f(t) { if (held || !track.isConnected) return; var u = clamp((t - t0) / 420, 0, 1); if (u < 1 && !still()) { show(a + (b - a) * ease(u)); requestAnimationFrame(f); } else rest(); })(t0); }
+    function glide(a) { var t0 = 0, b = real(); requestAnimationFrame(function f(t) { t0 = t0 || t; if (held || !track.isConnected) return; var u = clamp((t - t0) / 420, 0, 1); if (u < 1 && !still()) { show(a + (b - a) * ease(u)); requestAnimationFrame(f); } else rest(); }); }
     var minute = 0, id = null, x0 = 0;
     var read = function (e) { var r = track.getBoundingClientRect(); return clamp(from + (e.clientX - r.left) / r.width * (to - from), from, Math.min(to, real())); };
     track.addEventListener("pointerdown", function (e) { if (e.button) return; id = e.pointerId; x0 = e.clientX; if (e.pointerType === "mouse") begin(e); });
@@ -299,7 +329,7 @@
   window.rxtDose = function (box, o) {
     var rig = $(".bud-rig", box), cv = $("canvas", rig), range = $("input", rig), g = cv && cv.getContext("2d"), used = $(".bud-used", box);
     if (!g) return null;
-    var min = Number(range.min), max = Number(range.max), step = Number(range.step) || 5, W = 0, H = 0, d = 1, edge = 0, r = 0, x = 0, v = 0, turn = 0, spin = 0, raf = 0, last = 0, strip = null, coin = new Image(), lit = false;
+    var min = Number(range.min), max = Number(range.max), step = Number(range.step) || 5, W = 0, H = 0, d = 1, edge = 0, r = 0, x = 0, v = 0, turn = 0, spin = 0, raf = 0, last = 0, strip = null, coin = new Image(), lit = false, hop = 0;
     var place = function (usd) { return edge + r + (usd - min) / (max - min) * (W - 2 * edge - 2 * r); };
     var goal = Number(range.value);
     function size() {
@@ -332,7 +362,7 @@
       g.globalAlpha = 1;
       if (used && !used.hidden) { var ux = place(Number(used.dataset.usd)); g.strokeStyle = ink.line; g.lineWidth = 1.6; g.setLineDash([3, 3]); g.beginPath(); g.moveTo(ux, top - 6); g.lineTo(ux, H); g.stroke(); g.setLineDash([]); }
       if (coin.complete && coin.naturalWidth) {
-        var cy = top + tall / 2, sq = Math.abs(Math.cos(spin * Math.PI)) * 0.98 + 0.02;
+        var cy = top + tall / 2 - hop, sq = Math.abs(Math.cos(spin * Math.PI)) * 0.98 + 0.02;
         g.save(); g.translate(x, cy); g.fillStyle = ink.ground; g.beginPath(); g.arc(0, 0, r + 5, 0, TAU); g.fill(); g.strokeStyle = ink.line; g.lineWidth = 1; g.beginPath(); g.arc(0, 0, r + 4.4, 0, TAU); g.stroke();
         g.scale(sq, 1); g.rotate(turn); g.drawImage(coin, -r, -r, 2 * r, 2 * r); g.restore();
       }
@@ -346,6 +376,12 @@
       raf = x !== to || v || spin ? requestAnimationFrame(frame) : 0;
     }
     function wake() { if (still()) { turn += (place(goal) - x) / (r || 1); x = place(goal); draw(); return; } if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); } }
+    var tap = null, toss = 0;
+    range.addEventListener("pointerdown", function (e) { tap = { x: e.clientX, v: range.value }; });
+    range.addEventListener("click", function (e) {
+      var t = tap; tap = null; if (!t || still() || toss || range.value !== t.v || Math.abs(e.clientX - t.x) > 5 || Math.abs(e.clientX - rig.getBoundingClientRect().left - x) > r) return;
+      var t0 = 0; toss = 1; requestAnimationFrame(function f(t) { t0 = t0 || t; var u = clamp((t - t0) / 900, 0, 1); spin = u < 1 ? 5 * (1 - Math.pow(1 - u, 2.4)) : 0; toss = u < 1 ? 1 : 0; hop = Math.sin(Math.PI * Math.min(1, u * 1.5)) * r * 0.34; draw(); if (u < 1 && box.isConnected) requestAnimationFrame(f); });
+    });
     function start() { if (!size()) return; if (o.intro && !still() && !lit) { x = place(min); draw(); } else { x = place(goal); draw(); lit = true; } }
     coin.onload = function () { draw(); }; coin.src = "/look/coin.svg";
     start();
@@ -366,6 +402,7 @@
     var win = $(".drum-win", box), faces = all(".face", win), radios = faces.map(function (f) { return $("input", f); }), n = faces.length, at = 0, v = 0, raf = 0, last = 0, held = null, moved = false, self = this;
     if (!n) return;
     box.classList.add("live");
+    var pawl = make("i", "drum-pawl"), stood = null; win.appendChild(pawl);
     var up = make("button", "drum-nudge up"), down = make("button", "drum-nudge down"); [up, down].forEach(function (b, i) { b.type = "button"; b.tabIndex = -1; b.addEventListener("click", function (e) { e.preventDefault(); go(picked() + (i ? 1 : -1)); }); win.appendChild(b); });
     function picked() { for (var i = 0; i < n; i++) if (radios[i].checked) return i; return 0; }
     function place() {
@@ -375,6 +412,7 @@
         f.style.opacity = on ? "" : "0"; f.style.pointerEvents = on ? "" : "none";
         if (on) { var p = Math.sin(a) * R, s = Math.max(0.05, Math.cos(a)); f.style.transform = flat ? "translateX(" + p.toFixed(1) + "px) scaleX(" + (0.5 + s / 2).toFixed(3) + ")" : "translateY(" + p.toFixed(1) + "px) scaleY(" + s.toFixed(3) + ")"; f.style.zIndex = Math.abs(i - at) < 0.5 ? 1 : 0; }
       });
+      box.style.setProperty("--at", at.toFixed(3)); var notch = Math.round(at); if (notch !== stood) { if (stood !== null && !still() && pawl.animate) pawl.animate([{ rotate: "0deg" }, { rotate: (notch > stood ? 24 : -24) + "deg", offset: 0.3 }, { rotate: "0deg" }], { duration: 110, easing: "ease-out" }); stood = notch; }
       up.disabled = Math.round(at) <= 0; down.disabled = Math.round(at) >= n - 1;
     }
     function step(now) {
@@ -406,6 +444,7 @@
   window.rxtNew = function () {
     var form = $("#new-form"); if (!form) return;
     all(".drum", form).forEach(function (b) { if (b._wheel) b._wheel.sync(false); else b._wheel = new Wheel(b); });
+    if (window.rxtPress) window.rxtPress();
   };
 
   // ================================================================ 9 coins
@@ -441,35 +480,38 @@
   // ================================================================ 10 a seal for every genre, a line for every track
   // The same name always gives the same rosette, so a genre is known by its seal wherever it shows.
   function seed(t) { var h = 2166136261; for (var i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 16777619); } return function () { h = Math.imul(h ^ (h >>> 15), 2246822507); h = Math.imul(h ^ (h >>> 13), 3266489909); return ((h ^= h >>> 16) >>> 0) / 4294967296; }; }
+  function sealOf(name) {
+    var n = seed("rxt" + name), a = Math.floor(n() * 4), b = (a + 1 + Math.floor(n() * 3)) % 4, lobes = 5 + Math.floor(n() * 8), hole = 0.16 + n() * 0.2;
+    return { a: a, b: b, outer: [lobes * (1 + Math.floor(n() * 3)), 16, 0.58 + n() * 0.12, 0.99, n() * 0.3, lobes, n() * 1.4, n() * 6], inner: [lobes, 14, hole, 0.62 + n() * 0.1, n() * 0.24, lobes, 0.3 + n(), n() * 6] };
+  }
   window.rxtSeals = function () {
     all("canvas.seal", inApp() ? document : page).forEach(function (cv) {
       var w = cv.clientWidth, name = cv.dataset.seal || "", key = name + w + dark(); if (!w || cv._key === key) return; cv._key = key;
-      var d = fit(cv, w, w), g = cv.getContext("2d"), ink = inks(cv), n = seed("rxt" + name), R = (cv.width / 2 - d) * 0.915, set = [ink.leaf, ink.gold, ink.red, ink.green], a = Math.floor(n() * 4), b = (a + 1 + Math.floor(n() * 3)) % 4;
+      var d = fit(cv, w, w), g = cv.getContext("2d"), ink = inks(cv), R = (cv.width / 2 - d) * 0.915, set = [ink.leaf, ink.gold, ink.red, ink.green];
       g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, cv.width, cv.height); g.translate(cv.width / 2, cv.height / 2);
       if (!name) { g.setLineDash([3 * d, 4 * d]); g.strokeStyle = ink.rule; g.lineWidth = d; [0.99, 0.6, 0.24].forEach(function (r) { g.beginPath(); g.arc(0, 0, R * r, 0, TAU); g.stroke(); }); g.setLineDash([]); return; }
-      var lobes = 5 + Math.floor(n() * 8), thin = Math.max(0.55 * d, Math.min(d * 0.95, w / 170 * d)), k = w < 80 ? 0.55 : 1, hole = 0.16 + n() * 0.2;
-      lathe(g, R, [lobes * (1 + Math.floor(n() * 3)), Math.round(16 * k), 0.58 + n() * 0.12, 0.99, n() * 0.3, lobes, n() * 1.4, n() * 6, ""], set[a], thin, 0.95);
-      lathe(g, R, [lobes, Math.round(14 * k), hole, 0.62 + n() * 0.1, n() * 0.24, lobes, 0.3 + n(), n() * 6, ""], set[b], thin, 0.95);
+      var q = sealOf(name), thin = Math.max(0.55 * d, Math.min(d * 0.95, w / 170 * d)), k = w < 80 ? 0.55 : 1;
+      q.outer[1] = Math.round(16 * k); q.inner[1] = Math.round(14 * k); lathe(g, R, q.outer, set[q.a], thin, 0.95); lathe(g, R, q.inner, set[q.b], thin, 0.95);
     });
   };
   // A track's line has one link for every bar it plays: a longer or faster track has more of them. What has been played is printed over in red and gold.
-  window.rxtWave = function () {
-    all("canvas.wave").forEach(function (cv) {
+  window.rxtWave = function (one) {
+    (one && one.nodeType ? [one] : all("canvas.wave")).forEach(function (cv) {
       var w = cv.clientWidth, h = cv.clientHeight, item = cv.closest(".music-item"), au = item && $("audio", item), jump = item && $("[data-jump]", item); if (!w) return;
       var bars = Math.round(Number(cv.dataset.bpm) * Number(cv.dataset.sec) / 240), at = au && au.duration ? au.currentTime / au.duration : 0, key = [w, h, bars, dark()].join();
       var d = fit(cv, w, h), g = cv.getContext("2d");
       if (cv._key !== key) { cv._key = key; cv._pale = strip(false); cv._full = strip(true); }
       function strip(full) {
-        var c = document.createElement("canvas"), k = c.getContext("2d"), ink = inks(cv), W = c.width = cv.width, H = c.height = cv.height, m = H / 2, i, x, lines = bars ? 9 : 5; k.lineWidth = Math.max(0.9, 0.8 * d);
+        var c = document.createElement("canvas"), k = c.getContext("2d"), ink = inks(cv), W = c.width = cv.width, H = c.height = cv.height, m = H / 2, own = seed("line" + (cv.dataset.wave || ""))() * TAU, i, x, lines = !bars ? 5 : h > 130 ? 15 : 9, wide = h > 130; if (wide) bars = Math.min(bars, Math.round(w / 24)); k.lineWidth = Math.max(0.9, (wide ? 1.15 : 0.8) * d);
         for (i = 0; i < lines; i++) {
           var u = lines > 1 ? i / (lines - 1) * 2 - 1 : 0; k.beginPath();
-          for (x = 0; x <= W; x += 1.5) { var t = x / W, y = m + (bars ? Math.sin(t * bars * Math.PI) * u * m * 0.86 * (0.72 + 0.28 * Math.sin(t * 9 + 1)) : u * m * 0.5); if (x) k.lineTo(x, y); else k.moveTo(x, y); }
-          k.strokeStyle = full ? (i % 3 === 1 ? ink.gold : ink.red) : i % 3 === 1 ? ink.gold : ink.leaf; k.globalAlpha = full ? 1 : 0.85; k.stroke();
+          for (x = 0; x <= W; x += 1.5) { var t = x / W, y = m + (bars ? Math.sin(t * bars * Math.PI) * u * m * (wide ? 0.94 * (0.62 + 0.24 * Math.sin(t * 7.3 + own) + 0.14 * Math.sin(t * 23 + own * 3)) : 0.86 * (0.72 + 0.28 * Math.sin(t * 9 + own))) : u * m * 0.5); if (x) k.lineTo(x, y); else k.moveTo(x, y); }
+          k.strokeStyle = wide ? (i % 4 === 1 ? ink.red : ink.gold) : full ? (i % 3 === 1 ? ink.gold : ink.red) : i % 3 === 1 ? ink.gold : ink.leaf; k.globalAlpha = full ? 1 : wide ? 0.36 : 0.85; k.stroke();
         }
         return c;
       }
-      g.clearRect(0, 0, cv.width, cv.height); g.drawImage(cv._pale, 0, 0);
-      if (at > 0) { var X = Math.round(at * cv.width); g.clearRect(0, 0, X, cv.height); if (X) g.drawImage(cv._full, 0, 0, X, cv.height, 0, 0, X, cv.height); g.fillStyle = inks(cv).red; g.fillRect(X - d, 0, 2 * d, cv.height); }
+      g.clearRect(0, 0, cv.width, cv.height); g.drawImage(h > 130 && !at ? cv._full : cv._pale, 0, 0);
+      if (at > 0) { var X = Math.round(at * cv.width); g.clearRect(0, 0, X, cv.height); if (X) g.drawImage(cv._full, 0, 0, X, cv.height, 0, 0, X, cv.height); g.fillStyle = inks(cv).red; g.fillRect(X - (h > 130 ? 1.5 : 1) * d, 0, (h > 130 ? 3 : 2) * d, cv.height); }
       if (jump && au && au.duration) { var a = Number(jump.dataset.jump) / au.duration * cv.width, b = Math.min(1, (Number(jump.dataset.jump) + 25) / au.duration) * cv.width; g.fillStyle = inks(cv).text; g.fillRect(a, cv.height - 3 * d, b - a, 3 * d); }
     });
   };
@@ -544,8 +586,26 @@
   var stackW = 0; window.addEventListener("resize", function () { if (stacks && stacks.box.isConnected && stacks.box.clientWidth !== stackW) { stackW = stacks.box.clientWidth; stacks.size(); } });
 
   // ================================================================ a page has been drawn: dress it
+  window.rxtDesk = { page: page, $: $, all: all, make: make, inks: inks, fit: fit, dpr: dpr, clamp: clamp, ease: ease, still: still, dark: dark, small: small, fine: fine, lathe: lathe, curves: curves, onMode: onMode, seed: seed, sealOf: sealOf, cut: cut };
+  var asked = false, opened = false, been = {};
+  // Your own seal, grown from your name, beside it in the header.
+  function sign() {
+    var who = $("#me .who"), name = who && $(".name", who);
+    if (name && !$(".seal", who)) { var c = make("canvas", "seal"); c.dataset.seal = name.textContent; who.appendChild(c); }
+  }
   function dress() {
     if (!inApp()) return;
+    if (!asked) { asked = true; ["note", "pages"].forEach(function (n) { var s = document.createElement("script"); s.async = false; s.src = "/look/" + n + ".js"; document.head.appendChild(s); }); }
+    if (page.classList.contains("enter") && page._shown !== page.firstElementChild) {
+      page._shown = page.firstElementChild; var route = document.body.dataset.route, seen = []; try { seen = (window.sessionStorage.getItem("rxt-been") || "").split(","); if (seen.indexOf(route) < 0) window.sessionStorage.setItem("rxt-been", seen.concat(route).join()); } catch (e) { /* private mode */ }
+      page.dataset.visit = seen.indexOf(route) < 0 && !been[route] ? "first" : "again"; been[route] = true;
+    }
+    var day = $(".today", page);
+    if (day && page.classList.contains("enter")) {                // the full entrance once in a visit; after that only a short one
+      var old = opened; try { old = old || !!window.sessionStorage.getItem("rxt-day"); window.sessionStorage.setItem("rxt-day", "1"); } catch (e) { /* private mode */ }
+      day.classList.add(old && !day._first ? "again" : "first"); if (!old) day._first = true; opened = true;
+    }
+    sign();
     tick(); remember(); labelMode(); magnet(); proofs(page);
     var r = $("#rose"), line = $(".td-line");
     if (r && !r._rose) { r._rose = rose = new Rose(r); if (line) DayLine(line, rose); }
@@ -553,6 +613,8 @@
     window.rxtSeals(); window.rxtWave();
     var prints = all(".fn-day button.fn"); if (prints.length && $("#fort-look") && prints[prints.length - 1].dataset.pic !== undefined && !$("#fort-look")._f) look(prints[prints.length - 1]);
     here();
+    if (window.rxtDay) window.rxtDay();
+    if (window.rxtPage) window.rxtPage();
   }
   window.rxtDress = dress;                                     // app.js calls it when the pictures have arrived
   document.addEventListener("rxt:page", dress);
