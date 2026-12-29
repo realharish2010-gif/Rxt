@@ -5,7 +5,7 @@
 //  5 Slots: the sundial  6 Genres: the giant seal  7 Music: the gold line  8 Styles: the curtains
 //  9 Posts: the skyline  10 Analytics: the horizon  11 Learning: the scales
 // 12 Trends: the hills  13 Runs: the roll and its drum  14 Alerts: the seal with a part missing  15 Activity: the line of the pen
-// 16 Reports: the front page
+// 16 Reports: the front page  17 sheets that are moved, not swapped
 (function () {
   "use strict";
   var K = window.rxtDesk, H = window.rxtHand; if (!K || !H || window.rxtPage) return;
@@ -458,6 +458,28 @@
     root.classList.toggle("turned", !!turned); if (turned) move(doc, [{ opacity: 0, translate: (back ? -34 : 34) + "px 0" }, { opacity: 1, translate: "0 0" }], { duration: 280, easing: SETTLE });
   };
 
+  // ================================================================ 17 sheets that are moved, not swapped
+  // A filter used to change a whole list in one blink. Now what stays is slid to its new place, and only what is new is laid down.
+  var LISTS = [["#grid", ".post-card", "key"], ["#tr-list", ".fmt", "id"], ["#audit", ".au-list li", "at"], ["#run-list", ".run", "run"], ["#ln-beliefs", ".rng-row", ""], ["#ai-groups", ".rng-row", ""]];
+  function sheets() {
+    LISTS.forEach(function (q) {
+      var box = $(q[0], page); if (!box || box._sheets || !("MutationObserver" in window)) return; var was = null;
+      var name = function (el) { return q[2] ? el.dataset[q[2]] : ($(".lbl", el) || el).textContent; };
+      function where() { var b = box.getBoundingClientRect(), m = {}; all(q[1], box).slice(0, 160).forEach(function (el) { var r = el.getBoundingClientRect(), bar = $(".rng-bar", el), z = bar && bar.getBoundingClientRect(); m[name(el)] = { el: el, x: r.left - b.left, y: r.top - b.top, top: r.top, w: r.width, bar: bar, bx: z ? z.left - b.left : 0, bw: z ? z.width : 0 }; }); return m; }
+      box._sheets = new MutationObserver(function () {
+        if (!box.isConnected) return; if (still() || entering()) { was = where(); return; } var now = where(), high = window.innerHeight, n = 0;
+        if (was) Object.keys(now).forEach(function (k) {
+          var a = was[k], b = now[k]; if (a && a.el === b.el || b.top > high + 120 || b.top < -500) return;
+          if (!a) { move(b.el, [{ opacity: 0, translate: "0 -10px" }, { opacity: 1, translate: "0 0" }], { duration: 190, delay: Math.min(8, n++) * 14, easing: SETTLE, fill: "backwards" }); return; }
+          var dx = clamp(a.x - b.x, -900, 900), dy = clamp(a.y - b.y, -700, 700); if (Math.abs(dx) + Math.abs(dy) > 2) move(b.el, [{ translate: dx + "px " + dy + "px" }, { translate: "0 0" }], { duration: 270, easing: SETTLE });
+          if (a.bar && b.bar && b.bw > 1) { b.bar.style.animation = "none"; move(b.bar, [{ transform: "translateX(" + (a.bx - b.bx) + "px) scaleX(" + Math.max(0.02, a.bw / b.bw).toFixed(3) + ")", transformOrigin: "0 50%" }, { transform: "none", transformOrigin: "0 50%" }], { duration: 300, easing: SETTLE }); }
+        });
+        was = now;
+      });
+      was = where(); box._sheets.observe(box, { childList: true, subtree: q[0] !== "#grid" && q[0] !== "#run-list" });
+    });
+  }
+
   // the big drawings are printed again when the light changes or the window does
   var redo = 0, again = function () { clearTimeout(redo); redo = setTimeout(function () { [".po-sky", ".an-horizon", ".ln-scales", ".tr-hills"].forEach(function (q) { var b = $(q, page); if (b && b._sky && b._sky.again) b._sky.again(); }); }, 60); };
   K.onMode.push(again); window.addEventListener("resize", again);
@@ -465,7 +487,7 @@
   // ================================================================ a page has been drawn, or drawn again
   window.rxtPage = function () {
     if (!document.body.classList.contains("app")) return;
-    window.rxtPress(); queue(); window.rxtSlots(); wall(entering()); ribbons(); [window.rxtSky, window.rxtHorizon, window.rxtScales, window.rxtRange].forEach(function (f, i) { var b = $([".po-sky", ".an-horizon", ".ln-scales", ".tr-hills"][i], page); if (b && !b._sky) f(); }); window.rxtRoll(); if ($(".al-seal", page) && !$(".al-seal", page)._medal) window.rxtSpoil(); window.rxtBook(); var paper = $(".reports-page #doc", page); if (paper && paper.rxt && !$(".rp-seal", page)._medal) window.rxtFront(paper.rxt[0], paper.rxt[1]);
+    window.rxtPress(); queue(); window.rxtSlots(); wall(entering()); ribbons(); [window.rxtSky, window.rxtHorizon, window.rxtScales, window.rxtRange].forEach(function (f, i) { var b = $([".po-sky", ".an-horizon", ".ln-scales", ".tr-hills"][i], page); if (b && !b._sky) f(); }); sheets(); window.rxtRoll(); if ($(".al-seal", page) && !$(".al-seal", page)._medal) window.rxtSpoil(); window.rxtBook(); var paper = $(".reports-page #doc", page); if (paper && paper.rxt && !$(".rp-seal", page)._medal) window.rxtFront(paper.rxt[0], paper.rxt[1]);
   };
   window.rxtPage();
 })();
