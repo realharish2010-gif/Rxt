@@ -89,12 +89,13 @@ function relief() {
   const h1 = hero.querySelector("h1"), word = h1.querySelector("img"); if (!word.complete || !word.naturalWidth) { word.addEventListener("load", () => { if (engine) relief(); }, { once: true }); return; }
   const b = h1.getBoundingClientRect(), pad = S.z.phone ? 14 : 34, W = b.width + pad * 2, H = b.height + pad * 2, w = S.z.phone ? 300 : 512, k = w / W, h = Math.round(H * k);
   const c = document.createElement("canvas"), g = c.getContext("2d", { willReadFrequently: true }); c.width = w; c.height = h; g.scale(k, k); g.translate(pad - b.left, pad - b.top);
+  g.globalAlpha = 0.4;                          // the thin letters lift the lines a little, the heavy ones fully: small type stays easy to read
   [].forEach.call(h1.querySelectorAll(".h-serif .appear, .h-script"), (el) => {
     const t = getComputedStyle(el), q = document.createRange(); q.selectNodeContents(el); const r = q.getBoundingClientRect();
     g.font = `${t.fontStyle} ${t.fontWeight} ${t.fontSize} ${t.fontFamily}`; if ("letterSpacing" in g) g.letterSpacing = t.letterSpacing;
     const m = g.measureText(el.textContent), up = m.fontBoundingBoxAscent || r.height * 0.78; g.fillText(el.textContent, r.left, r.top + up);
   });
-  const i = word.getBoundingClientRect(); g.drawImage(word, i.left, i.top, i.width, i.height);
+  g.globalAlpha = 1; const i = word.getBoundingClientRect(); g.drawImage(word, i.left, i.top, i.width, i.height);
   let d; try { d = g.getImageData(0, 0, w, h).data; } catch (e) { return; }
   const a = new Float32Array(w * h), blur = (from, r, times) => {        // a plain running average, across and then down
     let src = from, out = new Float32Array(w * h), n = 2 * r + 1;
