@@ -1,7 +1,7 @@
 // Fresh print, signed in: movement and drawing. app.js owns every number, button and form; this file only draws over them and moves
 // the page's own controls, so the desk works the same without it. People who ask for less motion get the finished print, still.
 //  1 small tools  2 clock, light and dark, header, tab bar  3 pictures as proofs  4 letters and buttons that lean to the mouse
-//  5 the day's rosette and its line  6 the last 14 days  7 the budget coin  8 the numbering machine (New post)  9 hands, coins  10 seals and tracks
+//  5 the day's rosette and its line  6 the last 14 days  7 the budget coin  8 the numbering machine (New post)  9 hands, coins  10 seals and tracks  11 coin stacks (Analytics)
 (function () {
   "use strict";
   var page = document.getElementById("page");
@@ -474,6 +474,69 @@
   onMode.push(function () { window.rxtSeals(); window.rxtWave(); });
   window.addEventListener("resize", function () { window.rxtSeals(); window.rxtWave(); });
   page.addEventListener("toggle", function () { window.rxtSeals(); }, true);
+
+  // ================================================================ 11 Analytics: every post is a stack of coins
+  // As tall as it did against our typical post. The coin at typical height is red, the ones above it are gold. Each stack is a real button, so it works from the keyboard too.
+  var stacks = null;
+  function Stacks(box, pts, pick) {
+    var me = this, svg = $("svg", box), tips = {}, wrap = document.createElement("div"), cv = document.createElement("canvas"), seg = $("#ai-view"), g = cv.getContext("2d");
+    all("circle.pt", svg).forEach(function (c) { tips[c.dataset.id] = c.dataset.tip; });
+    wrap.className = "stacks"; wrap.appendChild(cv); box.insertBefore(wrap, svg);
+    var W, H, slot, rx, U, L = 62, base, max = 0, tilt = 0, want = 0, sway = 0, wantX = 0, hot = -1, t0 = 0, running = false, btns = [];
+    pts.forEach(function (p) { max = Math.max(max, p.score); });
+    max = clamp(max * 1.06, 2.4, 8.4);
+    this.size = function () {
+      var w = box.clientWidth; if (!w || !box.classList.contains("is-3d")) return;
+      var tiny = w < 640; L = tiny ? 50 : 62; H = tiny ? 330 : Math.round(clamp(w * 0.33, 380, 560)); slot = Math.max(tiny ? 26 : 20, Math.min(104, (w - L - 26) / pts.length)); W = Math.max(w, Math.round(L + 26 + slot * pts.length)); rx = Math.min(slot * 0.62, 40);
+      base = H - 58; U = (base - 44) / max; cv.style.width = W + "px"; cv.style.height = H + "px"; fit(cv, W, H);
+      btns.forEach(function (b) { b.remove(); });
+      btns = pts.map(function (p, i) { var b = document.createElement("button"), at = spot(i), h = Math.min(p.score, 8) * U; b.type = "button"; b.className = "stk"; b.setAttribute("data-tip", tips[p.id] || ""); b.setAttribute("aria-label", (tips[p.id] || "").replace(/<br>/g, ", ").replace(/<[^>]+>/g, "")); b.style.cssText = "left:" + (at.x - slot / 2) + "px;top:" + (at.y - h - rx * 0.4) + "px;width:" + slot + "px;height:" + (h + rx * 0.8) + "px"; b.onclick = function () { pick(p.id); }; b.onpointerenter = b.onfocus = function () { hot = i; go(); }; b.onpointerleave = b.onblur = function () { if (hot === i) { hot = -1; go(); } }; wrap.appendChild(b); return b; });
+      wrap.scrollLeft = W; draw(1e9);
+    };
+    var spot = function (i) { var z = i % 3; return { x: L + slot * (i + 0.5) + (z - 1) * sway * 9, y: base + (z - 1) * (rx * 0.42 + tilt * 5), z: z }; };
+    function coin(x, y, t, ry, fill, line, d) {
+      g.beginPath(); g.moveTo(x - rx, y - t); g.lineTo(x - rx, y); g.ellipse(x, y, rx, ry, 0, Math.PI, 0, true); g.lineTo(x + rx, y - t); g.ellipse(x, y - t, rx, ry, 0, 0, Math.PI, false); g.closePath(); g.fillStyle = fill; g.fill();
+      g.beginPath(); g.ellipse(x, y, rx, ry, 0, 0, Math.PI, false); g.moveTo(x - rx, y); g.lineTo(x - rx, y - t); g.moveTo(x + rx, y); g.lineTo(x + rx, y - t);
+      for (var j = 5; j < 15; j++) { var a = Math.PI * (1 - j / 15), px = x + rx * Math.cos(a), py = ry * Math.sin(a); g.moveTo(px, y + py - t * 0.14); g.lineTo(px, y + py - t * (j > 11 ? 0.92 : j > 8 ? 0.78 : 0.5)); }
+      g.strokeStyle = line; g.lineWidth = 0.85 * d; g.stroke();
+    }
+    function draw(ms) {
+      var d = dpr(), ink = inks(wrap), night = dark(), i, k; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, cv.width, cv.height); g.scale(d, d); d = 1;
+      var paper = night ? "#17392a" : "#f3ebd8", green = night ? "#8fd4b1" : "#0b4a33", gold = night ? "#e3bd6c" : "#d9ac50", brown = night ? "#4a2f06" : "#6b430a", red = night ? "#f08a66" : "#9c3f27", ry = rx * (0.3 + tilt * 0.07);
+      // the wall behind: typical, twice, four times
+      g.font = "500 13px " + getComputedStyle(root).getPropertyValue("--face-data"); g.textBaseline = "middle"; g.textAlign = "left";
+      [1, 2, 4, 8].forEach(function (v) { if (v > max) return; var y = base - v * U; g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.setLineDash(v === 1 ? [] : [2, 5]); g.strokeStyle = v === 1 ? red : ink.rule; g.lineWidth = v === 1 ? 1.3 : 1; g.stroke(); g.setLineDash([]); g.fillStyle = v === 1 ? red : ink.soft; g.fillText(v === 1 ? "typical" : v + "\u00d7", 0, y - 10); });
+      // the table they stand on
+      g.beginPath(); for (k = 0; k < 9; k++) { var fy = base - rx * 0.62 + k * k * 0.62 + k * 2.4; g.moveTo(0, fy); g.lineTo(W, fy); } g.strokeStyle = ink.hair; g.lineWidth = 1; g.stroke();
+      for (var row = 0; row < 3; row++) for (i = row; i < pts.length; i += 3) {
+        var at = spot(i), score = Math.min(pts[i].score, 8), grow = ease((ms - i * 14) / 620), h = score * U * grow, n = Math.max(1, Math.round(h / clamp(rx * 0.3, 5, 11))), t = h / n, up = i === hot ? 7 : 0, one = U / t;
+        g.beginPath(); for (k = -3; k <= 3; k++) { var sy = at.y + k * ry * 0.26, sw = Math.sqrt(1 - k * k / 12) * rx; g.moveTo(at.x, sy); g.lineTo(at.x + sw * 1.7, sy); } g.strokeStyle = ink.rule; g.lineWidth = 0.9; g.stroke();
+        if (score < 1) { g.beginPath(); g.setLineDash([2, 4]); g.moveTo(at.x - rx, at.y - h); g.lineTo(at.x - rx, at.y - U); g.ellipse(at.x, at.y - U, rx, ry, 0, Math.PI, Math.PI * 3); g.moveTo(at.x + rx, at.y - U); g.lineTo(at.x + rx, at.y - h); g.strokeStyle = ink.rule; g.lineWidth = 1; g.stroke(); g.setLineDash([]); }
+        for (k = 0; k < n; k++) { var typical = score >= 1 && k === Math.min(n - 1, Math.floor(one - 0.5)), rich = k > one - 0.5, y = at.y - k * t - (k === n - 1 ? up : 0); coin(at.x + Math.sin(i * 7 + k * 2.3) * 0.7, y, t, ry, typical ? red : rich ? gold : paper, typical ? (night ? "#3a1206" : "#5e1f0f") : rich ? brown : green, d); }
+        var ty = at.y - n * t - up, rich2 = score > 1.04, face = rich2 ? gold : paper, edge = rich2 ? brown : green;
+        g.beginPath(); g.ellipse(at.x, ty, rx, ry, 0, 0, TAU); g.fillStyle = face; g.fill(); g.strokeStyle = i === hot ? red : edge; g.lineWidth = i === hot ? 2 : 1.1; g.stroke();
+        g.beginPath(); g.ellipse(at.x, ty, rx * 0.8, ry * 0.8, 0, 0, TAU); g.moveTo(at.x + rx * 0.66, ty); g.ellipse(at.x, ty, rx * 0.66, ry * 0.66, 0, 0, TAU); for (k = 0; k < 14; k++) { var a = k / 14 * TAU; g.moveTo(at.x + Math.cos(a) * rx * 0.3, ty + Math.sin(a) * ry * 0.3); g.lineTo(at.x + Math.cos(a) * rx * 0.56, ty + Math.sin(a) * ry * 0.56); } g.strokeStyle = edge; g.lineWidth = 0.8; g.stroke();
+      }
+      g.fillStyle = ink.soft; g.textBaseline = "alphabetic"; g.textAlign = "center"; var every = Math.max(1, Math.ceil(92 / slot)), last = -99; for (i = 0; i < pts.length; i += every) { if (pts[i].day === last) continue; last = pts[i].day; g.fillText(last, clamp(L + slot * (i + 0.5), 26, W - 30), H - 8); }
+    }
+    function loop(now) {
+      if (!wrap.isConnected) { running = false; return; }
+      if (!t0) t0 = now; tilt += (want - tilt) * 0.12; sway += (wantX - sway) * 0.12; var ms = now - t0; draw(ms);
+      if (ms < 700 + pts.length * 14 || Math.abs(want - tilt) + Math.abs(wantX - sway) > 0.01) requestAnimationFrame(loop); else running = false;
+    }
+    function go() { if (still()) return draw(1e9); if (!running) { running = true; requestAnimationFrame(loop); } }
+    wrap.addEventListener("pointermove", function (e) { if (e.pointerType !== "mouse" || still()) return; var r = wrap.getBoundingClientRect(); want = clamp((e.clientY - r.top) / r.height * 2 - 1, -1, 1) * -0.9; wantX = clamp((e.clientX - r.left) / r.width * 2 - 1, -1, 1); go(); }, { passive: true });
+    wrap.addEventListener("pointerleave", function () { want = wantX = 0; go(); });
+    this.box = box; this.paint = function () { if (box.classList.contains("is-3d")) draw(1e9); };
+    var mode = function (v) { box.classList.toggle("is-3d", v !== "flat"); all("button", seg).forEach(function (b) { var on = (b.dataset.v === "flat") === (v === "flat"); b.classList.toggle("on", on); b.setAttribute("aria-pressed", String(on)); }); me.size(); };
+    if (seg) { seg.hidden = false; all("button", seg).forEach(function (b) { b.onclick = function () { try { window.localStorage.setItem("rxt-chart", b.dataset.v); } catch (e) { /* private mode */ } mode(b.dataset.v); }; }); }
+    var pref = "3d"; try { pref = window.localStorage.getItem("rxt-chart") || "3d"; } catch (e) { /* private mode */ }
+    mode(pref);
+    if (!still() && box.classList.contains("is-3d")) { draw(0); new IntersectionObserver(function (l, io) { if (l[0].isIntersecting) { io.disconnect(); go(); } }, { threshold: 0.25 }).observe(wrap); }
+  }
+  window.rxtStacks = function (box, pts, pick) { stacks = new Stacks(box, pts, pick); };
+  onMode.push(function () { if (stacks && stacks.box.isConnected) stacks.paint(); });
+  var stackW = 0; window.addEventListener("resize", function () { if (stacks && stacks.box.isConnected && stacks.box.clientWidth !== stackW) { stackW = stacks.box.clientWidth; stacks.size(); } });
 
   // ================================================================ a page has been drawn: dress it
   function dress() {

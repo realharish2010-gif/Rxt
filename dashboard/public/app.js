@@ -3743,7 +3743,7 @@
   };
 
   // intel.js (Analytics intelligence, Learning, Trends), and find.js (search) use these
-  window.rxtApp = { pages, $, esc, api, cached, peek, num, num1, cap, plural, fmtDate, ago, dayLabel, setOffset, page, route, refresh, hideTip,
+  window.rxtApp = { engraved, pages, $, esc, api, cached, peek, num, num1, cap, plural, fmtDate, ago, dayLabel, setOffset, page, route, refresh, hideTip,
     openModal, closeModal, confirmBox, toast, oops, bust, noteStyles, canPost, isAdmin, thumbs, query,
     postList, folderOf, mediaFor, whereDay, openPost, publishDraft, logout, TITLES,
     get me() { return state.me; }, get route0() { return lastRoute; } };
