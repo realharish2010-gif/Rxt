@@ -1221,7 +1221,7 @@
 
   // A switch shows at once that it is being set. It only turns over when the server has said yes and the page is drawn again.
   const asking = (b, on = true) => { b.toggleAttribute("data-asking", on); if (on) b.setAttribute("aria-busy", "true"); else b.removeAttribute("aria-busy"); };
-  const fans = (n) => { const el = $("#followers"); if (el) el.textContent = el.dataset.t = num(n); };
+  const fans = (n) => { const el = $("#followers"); if (el) { el.style.setProperty("--n", num(n).length); el.textContent = el.dataset.t = num(n); } };
 
   pages.overview = async function (v) {
     const o = await cached("/api/overview", 20), had = await peek("/api/posts"), live0 = await peek("/api/live");
@@ -1309,7 +1309,7 @@
       <dl class="td-facts">
         <div class="td-last"><dt>Last post</dt><dd><b>${lastPost ? esc(ago(lastPost.at)) : "None yet"}</b> <span>${lastPost ? esc(lastPost.topic) : ""}</span></dd></div>
         <div class="td-bot${busy ? " busy" : ""}"><dt>The bot right now</dt><dd><b>${busy ? esc(runLabel(busy).wf) : "Idle"}</b> <span>${busy ? `<a href="#/runs">started ${esc(ago(busy.created_at))}</a>` : "checks every 30 min in each window"}</span></dd></div>
-        <div id="followers-tile" ${o.liveEnabled ? "" : "hidden"}><dt>Followers</dt><dd><b id="followers" class="eng" data-ink data-t="${live0 && live0.account ? num(live0.account.followers_count) : "–"}">${live0 && live0.account ? num(live0.account.followers_count) : "–"}</b> <span>live from Instagram</span></dd></div>
+        <div id="followers-tile" ${o.liveEnabled ? "" : "hidden"}><dt>Followers</dt><dd><b id="followers" class="eng" data-ink style="--n:${live0 && live0.account ? num(live0.account.followers_count).length : 1}" data-t="${live0 && live0.account ? num(live0.account.followers_count) : "–"}">${live0 && live0.account ? num(live0.account.followers_count) : "–"}</b> <span>live from Instagram</span></dd></div>
         <div class="td-reach" id="reach"><dt>Reach</dt><dd></dd></div>
       </dl>
 
