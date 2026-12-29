@@ -182,7 +182,7 @@ html.loader-on body.landing .appear { animation-delay: calc(var(--d, 0.05s) + 0.
   body.landing .chapter--hero .hero-actions .btn-ghost { height: 48px; flex: none; align-self: flex-start; font-size: 16.5px; }
   /* room for the lines to close, then the prescription in the dark */
   html.lamp-live .hero-more { margin-top: 96svh; }
-  .hero-more { position: relative; inset: auto; z-index: 5; height: auto; padding: 44px 20px 92px; background: var(--night-2); border-top: 1px solid rgba(156, 201, 176, 0.3); display: grid; gap: 24px; }
+  .hero-more { position: relative; inset: auto; z-index: 5; height: auto; margin-top: 28px; padding: 44px 20px 92px; background: var(--night-2); border-top: 1px solid rgba(156, 201, 176, 0.3); display: grid; gap: 24px; }
   .hero-more .badge, .hero-more .lede, .hero-more .rx-meta, .hero-more .scroll-cue { position: static; width: auto; opacity: 1; visibility: visible !important; }
   .hero-more .badge { font-size: 12px; white-space: normal; }
   .hero-more .lede { font-size: 20px; line-height: 1.44; color: var(--lamp-white); }
