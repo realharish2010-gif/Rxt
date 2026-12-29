@@ -686,5 +686,38 @@
         "id": "1631193565435958"
       }
     }
+  },
+  {
+    "day": "2026-12-29",
+    "folder": "2026-12-29_183704",
+    "topic": "Saying your UPI PIN out loud at the shop: change it, then cover the screen",
+    "template": "reel",
+    "hook": "Mummy, the cat knows your UPI PIN.",
+    "content_type": "worked example with numbers",
+    "angle": "educational",
+    "slot": "midday",
+    "post_time": "13:00",
+    "local_day": "2026-12-30",
+    "format": "reel",
+    "genre_turn": "proven",
+    "reel_length": "long",
+    "hook_mark": 66.0,
+    "viral_trend": "gojo-hollow-purple-imaginary-mass-on-pets",
+    "viral_element": "visual",
+    "viral_kept": true,
+    "patterns": [
+      "last-moment-turn-flips-the-story",
+      "sudden-petty-meanness-for-a-laugh"
+    ],
+    "reel_genre": "relatable-skit",
+    "reel_visual_style": "cinematic-real",
+    "reel_style_by": "genre",
+    "reel_engine": "blender",
+    "reel_director": "claude",
+    "reel_format": "Relatable skit: an epic anime attack on a cat who does not care",
+    "media_id": "17921185902589392",
+    "forced": false,
+    "run_id": "52586798989",
+    "at": "2026-12-29T20:59:55+00:00"
   }
 ]
