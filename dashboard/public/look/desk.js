@@ -469,6 +469,7 @@
     });
   };
   ["timeupdate", "loadedmetadata", "seeked", "ended"].forEach(function (t) { page.addEventListener(t, function (e) { if (e.target.nodeName === "AUDIO") window.rxtWave(); }, true); });
+  ["play", "pause", "ended"].forEach(function (t) { page.addEventListener(t, function (e) { var b = e.target.nodeName === "AUDIO" && e.target.closest(".music-item"); if (b) $(".music-play", b).classList.toggle("playing", t === "play"); }, true); });
   page.addEventListener("pointerdown", function (e) { var cv = e.target.closest && e.target.closest(".music-item canvas.wave"), au = cv && $("audio", cv.closest(".music-item")); if (au && au.duration) { var r = cv.getBoundingClientRect(); au.currentTime = clamp((e.clientX - r.left) / r.width, 0, 1) * au.duration; } });
   onMode.push(function () { window.rxtSeals(); window.rxtWave(); });
   window.addEventListener("resize", function () { window.rxtSeals(); window.rxtWave(); });

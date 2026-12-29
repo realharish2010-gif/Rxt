@@ -2397,7 +2397,7 @@
       b.onclick = async () => {
         const t = tracks.find((x) => x.id === b.dataset.play);
         const box = $(`#player-${CSS.escape(t.id)}`);
-        const sign = (el, on) => { el.innerHTML = ""; el.classList.toggle("on", on); el.setAttribute("aria-label", `${on ? "Stop" : "Play"} ${(tracks.find((x) => x.id === el.dataset.play) || {}).title || el.dataset.play}`); };
+        const sign = (el, on) => { el.innerHTML = ""; el.classList.toggle("on", on); if (!on) el.classList.remove("playing"); el.setAttribute("aria-label", `${on ? "Stop" : "Play"} ${(tracks.find((x) => x.id === el.dataset.play) || {}).title || el.dataset.play}`); };
         if (!box.hidden) { box.innerHTML = ""; box.hidden = true; sign(b, false); window.rxtWave?.(); return; }
         page.querySelectorAll(".music-player:not([hidden])").forEach((x) => { x.innerHTML = ""; x.hidden = true; sign(x.closest(".music-item").querySelector("[data-play]"), false); });
         b.disabled = true;
