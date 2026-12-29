@@ -1357,7 +1357,7 @@
       if (draft) {
         $("#draft-thumb").onclick = $("#draft-view").onclick = () => openPost({ ...draft, draft: true }, files, { onPublish: canPost() ? () => publishDraft(o, draft) : null });
       }
-      $("#latest-posts").innerHTML = few.map((x) => postCard(x, files, state.cache["/api/live"]?.data, true)).join("") || '<p class="empty">No posts yet.</p>';
+      $("#latest-posts").innerHTML = few.map((x) => postCard(x, files, state.cache["/api/live"]?.data, false, true)).join("") || '<p class="empty">No posts yet.</p>';
       wirePostCards($("#latest-posts"), list, files);
       thumbs.watch(page);
     };
@@ -2114,13 +2114,14 @@
     unposted: ["Never went out", "The Reel was finished, but something stopped it before it was posted."],
   };
 
-  function postCard(p, files, live, compact) {
+  function postCard(p, files, live, big, compact) {
     const img = mediaFor(p, files)[0];
     const m = metricsFor(p, files, live);
-    const nums = m.measured || m.live;
-    return `<button class="post-card" data-key="${esc(folderOf(p))}">
-      <div class="thumb${p.draft || p.rejected ? " proof" : ""}">${thumbs.img(img)}
-        <span class="fmt badge ${p.draft || p.rejected ? "warn" : "brand"}">${p.rejected ? (p.rejected.video ? "Rejected" : p.rejected.making ? "Making video" : "No video yet") : p.draft ? "Draft" : esc(cap(p.format || "carousel"))}</span></div>
+    const nums = m.measured || m.live, waits = p.draft || p.rejected, day = dayLabel(whereDay(p)).split(" ");
+    return `<button class="post-card${big ? " is-big" : ""}" data-key="${esc(folderOf(p))}">
+      <div class="thumb${waits ? " proof" : ""}">${thumbs.img(img)}
+        <span class="fmt badge ${waits ? "warn" : "brand"}">${p.rejected ? (p.rejected.video ? "Rejected" : p.rejected.making ? "Making video" : "No video yet") : p.draft ? "Draft" : esc(cap(p.format || "carousel"))}</span>
+        ${waits ? "" : `<i class="pmark" aria-hidden="true"><b>${esc(day[0])}</b>${esc(day[1] || "")}</i>`}</div>
       <div class="body"><div class="topic">${esc(p.topic)}</div>
         ${p.rejected ? `<div class="meta">${esc(dayLabel(whereDay(p)))} · ${esc(REJECTED_BY[p.rejected.by]?.[0] || "Turned down")}</div>` : compact ? "" : `<div class="meta">${esc(dayLabel(whereDay(p)))}${p.slot ? " · " + esc(cap(p.slot)) : ""} · ${esc(cap(p.content_type || p.angle || ""))}</div>`}
         ${nums && !compact ? `<div class="nums"><span><b>${num(nums.reach)}</b> reach</span><span><b>${num(nums.saved)}</b> saves</span><span><b>${num(nums.shares)}</b> shares</span></div>` : ""}
@@ -3083,29 +3084,31 @@
     const q = query();
     const ui = { format: q.get("format") || "", type: q.get("type") || "", slot: q.get("slot") || "", sort: SORTS[q.get("sort")] ? q.get("sort") : "new", q: q.get("q") || "" };
     const opt = (k, x, l) => `<option value="${esc(x)}" ${ui[k] === x ? "selected" : ""}>${esc(l)}</option>`;
-    v.show(`
-      <div class="page-head"><div><h1>Every <em>post</em></h1><p class="muted">${all.length} post${all.length === 1 ? "" : "s"}. Click one to see its slides or Reel, caption and numbers.</p></div></div>
-      ${(files.rejected || []).length ? `<section class="card" id="rejected"><div class="card-head"><h2>Rejected Reels</h2><span class="muted small">never posted by themselves</span></div>
-        <p class="muted small" style="margin:0 0 16px">The bot finished these but a check or Instagram turned them down. Watch one, read why, and publish it by hand if you still want it.</p>
+    const kinds = [["", "All"], ["reel", "Reels"], ["carousel", "Carousels"], ["image", "Photos"]].filter(([k]) => !k || k === ui.format || all.some((p) => (p.format || "carousel") === k));
+    v.show(`<div class="posts-page">
+      <section class="pl-head"><h1>${all.length ? `${engraved(all.length)} <span>${all.length === 1 ? "post has" : "posts have"} been printed</span>` : "<span>Every post</span>"}</h1>
+        <div class="pl-more"><p>Press one to see its slides or Reel, caption and numbers. In each sheet the two largest stamps reached the most people.</p></div></section>
+      ${(files.rejected || []).length ? `<section class="po-held" id="rejected" aria-labelledby="rej-h"><div class="po-held-say"><h2 id="rej-h">Rejected Reels</h2><p>The bot finished these but a check or Instagram turned them down. Watch one, read why, and publish it by hand if you still want it. They are never posted by themselves.</p></div>
         <div class="post-grid compact" id="rejected-grid">${files.rejected.map((p) => postCard(p, files, null)).join("")}</div></section>` : ""}
-      <div class="filters">
-        <select id="f-format" aria-label="Format">${[["", "All formats"], ["carousel", "Carousels"], ["reel", "Reels"], ["image", "Photos"]].map(([k, l]) => opt("format", k, l)).join("")}</select>
-        <select id="f-type" aria-label="Content type">${opt("type", "", "All content types")}${types.map((t) => opt("type", t, t)).join("")}</select>
-        <select id="f-slot" aria-label="Slot">${opt("slot", "", "All slots")}${Object.keys(o.schedule.slots || {}).map((x) => opt("slot", x, x)).join("")}</select>
+      <div class="filters po-find">
+        <div class="choices" id="f-format" role="radiogroup" aria-label="Format">${kinds.map(([k, l]) => `<label class="choice"><input type="radio" name="f-format" value="${k}" ${ui.format === k ? "checked" : ""}><span>${l}</span></label>`).join("")}</div>
+        <select id="f-type" aria-label="Content type">${opt("type", "", "All content types")}${types.map((t) => opt("type", t, cap(t))).join("")}</select>
+        <select id="f-slot" aria-label="Slot">${opt("slot", "", "All slots")}${Object.keys(o.schedule.slots || {}).map((x) => opt("slot", x, cap(x))).join("")}</select>
         <select id="f-sort" aria-label="Order">${Object.entries(SORTS).map(([k, [l]]) => opt("sort", k, l)).join("")}</select>
         <input type="text" enterkeyhint="search" id="f-q" class="find-in" placeholder="Search topics and captions" aria-label="Search posts" value="${esc(ui.q)}" autocomplete="off" spellcheck="false">
         <span class="muted small" id="found" role="status"></span>
       </div>
-      <div class="post-grid" id="grid"></div><div id="grid-end"></div>`);
+      <div class="post-grid po-sheet" id="grid"></div><div id="grid-end"></div></div>`);
     let live = state.cache["/api/live"]?.data || null, list = [], drawn = 0;
-    const STEP = 24, grid = $("#grid");
+    const STEP = 24, grid = $("#grid"), bigs = new Set();
     if ($("#rejected-grid")) wirePostCards($("#rejected-grid"), files.rejected, files);
     const numsOf = (p) => { const m = metricsFor(p, files, live); return m.measured || m.live; };
     const more = () => {
       if (drawn >= list.length) return;
       const part = list.slice(drawn, drawn + STEP);
       drawn += part.length;
-      grid.insertAdjacentHTML("beforeend", part.map((p) => postCard(p, files, live)).join(""));
+      if (part.length > 9) part.map((p) => [p, numsOf(p)?.reach || 0]).filter((x) => x[1]).sort((a, b) => b[1] - a[1]).slice(0, 2).forEach(([p]) => bigs.add(p));   // two larger stamps to a sheet: the ones most people saw
+      grid.insertAdjacentHTML("beforeend", part.map((p) => postCard(p, files, live, bigs.has(p))).join(""));
       thumbs.watch(grid);
       wirePostCards(grid, list, files);
     };
@@ -3118,9 +3121,10 @@
       else if (by) list = list.filter((p) => numsOf(p)).sort((a, b) => (by(numsOf(b)) || 0) - (by(numsOf(a)) || 0));
       const on = ui.format || ui.type || ui.slot || words.length;
       $("#found").innerHTML = on || by ? `${plural(list.length, "post")}${by ? " with numbers so far" : ""}${on ? ' <button class="linkish" id="f-clear">Clear filters</button>' : ""}` : "";
-      if ($("#f-clear")) $("#f-clear").onclick = () => { Object.assign(ui, { format: "", type: "", slot: "", q: "" }); $("#f-q").value = $("#f-format").value = $("#f-type").value = $("#f-slot").value = ""; save(); };
+      if ($("#f-clear")) $("#f-clear").onclick = () => { Object.assign(ui, { format: "", type: "", slot: "", q: "" }); $("#f-q").value = $("#f-type").value = $("#f-slot").value = ""; page.querySelector('#f-format input[value=""]').checked = true; save(); };
       grid.innerHTML = list.length ? "" : '<p class="empty">No posts match.</p>';
       drawn = 0;
+      bigs.clear();
       more();
     };
     const save = () => {
@@ -3130,7 +3134,8 @@
       history.replaceState(null, "", here);
       draw();
     };
-    [["#f-format", "format"], ["#f-type", "type"], ["#f-slot", "slot"], ["#f-sort", "sort"]].forEach(([s, k]) => { $(s).onchange = () => { ui[k] = $(s).value; save(); }; });
+    $("#f-format").onchange = (e) => { ui.format = e.target.value; save(); };
+    [["#f-type", "type"], ["#f-slot", "slot"], ["#f-sort", "sort"]].forEach(([s, k]) => { $(s).onchange = () => { ui[k] = $(s).value; save(); }; });
     let t = 0;
     $("#f-q").oninput = () => { clearTimeout(t); t = setTimeout(() => { ui.q = $("#f-q") ? $("#f-q").value.trim() : ""; if (v.live()) save(); }, 160); };
     draw();
@@ -3140,7 +3145,7 @@
       if (!v.live() || !l || !l.posts) return;
       grid.querySelectorAll(".post-card").forEach((el) => {
         const p = list.find((x) => folderOf(x) === el.dataset.key);
-        if (p && !el.querySelector(".nums") && numsOf(p)) { el.insertAdjacentHTML("afterend", postCard(p, files, live)); el.remove(); }
+        if (p && !el.querySelector(".nums") && numsOf(p)) { el.insertAdjacentHTML("afterend", postCard(p, files, live, bigs.has(p))); el.remove(); }
       });
       thumbs.watch(grid);
       wirePostCards(grid, list, files);
@@ -3156,33 +3161,37 @@
     const isReel = (p.format || "") === "reel";
     const live = state.cache["/api/live"]?.data;
     const m = metricsFor(p, files, live);
-    const metricRows = (x, label) => x ? `<h3 style="margin-top:14px">${label}</h3><dl class="kv">
-        <dt>Reach</dt><dd>${num(x.reach)}</dd><dt>Saves</dt><dd>${num(x.saved)}</dd><dt>Shares</dt><dd>${num(x.shares)}</dd>
-        <dt>Likes</dt><dd>${num(x.likes)}</dd><dt>Comments</dt><dd>${num(x.comments)}</dd>
-        ${x.views !== undefined ? `<dt>Views</dt><dd>${num(x.views)}</dd>` : ""}
-        ${x.ig_reels_avg_watch_time !== undefined ? `<dt>Avg watch</dt><dd>${num1(x.ig_reels_avg_watch_time / 1000)} s</dd>` : ""}</dl>` : "";
-    const reasons = p.plan_reasons ? `<h3 style="margin-top:14px">Why the bot chose this</h3><dl class="kv">${Object.entries(p.plan_reasons).map(([k, v]) => `<dt>${esc(cap(k.replace(/_/g, " ")))}</dt><dd>${esc(v)}</dd>`).join("")}</dl>` : "";
-    openModal(`${at0 >= 0 && list.length > 1 ? `<div class="row post-nav"><button class="btn btn-ghost btn-sm" data-to="prev" ${prev ? "" : "disabled"}>Newer</button><button class="btn btn-ghost btn-sm" data-to="next" ${next ? "" : "disabled"}>Older</button><span class="muted small">${at0 + 1} of ${list.length}</span></div>` : ""}<div class="detail">
+    const metricRows = (x, label) => x ? `<section class="pw-nums"><h3>${label}</h3><dl class="pw-big">${[["Reach", x.reach], ["Saves", x.saved], ["Shares", x.shares]].map(([k, y]) => `<div><dt>${k}</dt><dd>${engraved(num(y))}</dd></div>`).join("")}</dl>
+        <dl class="pw-small"><div><dt>Likes</dt><dd>${num(x.likes)}</dd></div><div><dt>Comments</dt><dd>${num(x.comments)}</dd></div>
+        ${x.views !== undefined ? `<div><dt>Views</dt><dd>${num(x.views)}</dd></div>` : ""}
+        ${x.ig_reels_avg_watch_time !== undefined ? `<div><dt>Avg watch</dt><dd>${num1(x.ig_reels_avg_watch_time / 1000)} s</dd></div>` : ""}</dl></section>` : "";
+    const reasons = p.plan_reasons ? `<section><h3>Why the bot chose this</h3><dl class="kv">${Object.entries(p.plan_reasons).map(([k, v]) => `<dt>${esc(cap(k.replace(/_/g, " ")))}</dt><dd>${esc(v)}</dd>`).join("")}</dl></section>` : "";
+    openModal(`<div class="detail pw">
       <div class="viewer">
+        ${at0 >= 0 && list.length > 1 ? `<div class="post-nav"><button data-to="prev" ${prev ? "" : "disabled"}>Newer</button><span>${at0 + 1} of ${list.length}</span><button data-to="next" ${next ? "" : "disabled"}>Older</button></div>` : ""}
         <div class="frame-wrap"><div class="frame ${isReel ? "reel" : ""}" id="frame">${imgs[0] ? `<img src="${esc(imgs[0])}" alt="Slide 1">` : '<span class="muted">No preview</span>'}</div>
-          ${isReel && (!p.rejected || p.rejected.video) ? `<button class="reel-play-btn" id="play" aria-label="Play the Reel (loads the video from GitHub, kept 30 days)" title="Play the Reel">▶</button>` : ""}
+          ${isReel && (!p.rejected || p.rejected.video) ? `<button class="reel-play-btn" id="play" aria-label="Play the Reel (loads the video from GitHub, kept 30 days)" title="Play the Reel"></button>` : ""}
           ${!isReel && imgs.length > 1 ? `<button class="nav-arrow prev" data-step="-1" aria-label="Previous slide">‹</button><button class="nav-arrow next" data-step="1" aria-label="Next slide">›</button><span class="slide-count" id="slide-count">1 / ${imgs.length}</span>` : ""}</div>
         ${!isReel && imgs.length > 1 ? `<div class="strip">${imgs.map((u, i) => `<button data-i="${i}" class="${i ? "" : "on"}" aria-label="Slide ${i + 1}"><img src="${esc(u)}" alt=""></button>`).join("")}</div>` : ""}
-        ${isReel ? `<div class="reel-status muted small" id="reel-status"></div>` : ""}
+        ${isReel ? `<div class="reel-status small" id="reel-status"></div>` : ""}
       </div>
-      <div>
+      <div class="pw-say">
         <h2 id="modal-title">${esc(p.topic)}</h2>
-        <div class="tags" style="margin-bottom:12px">
+        <div class="tags">
           ${p.rejected ? '<span class="badge warn">Rejected, not published</span>' : p.draft ? '<span class="badge warn">Draft, not published</span>' : '<span class="badge good">Published</span>'}
           <span class="badge brand">${esc(cap(p.format || "carousel"))}</span>
-          ${p.content_type ? `<span class="badge">${esc(p.content_type)}</span>` : ""}
-          ${p.slot ? `<span class="badge">${esc(p.slot)}</span>` : ""}
-          ${p.forced ? '<span class="badge warn">posted anyway</span>' : ""}
-          ${p.trial ? '<span class="badge info">trial Reel</span>' : ""}
+          ${p.content_type ? `<span class="badge">${esc(cap(p.content_type))}</span>` : ""}
+          ${p.slot ? `<span class="badge">${esc(cap(p.slot))}</span>` : ""}
+          ${p.forced ? '<span class="badge warn">Posted anyway</span>' : ""}
+          ${p.trial ? '<span class="badge info">Trial Reel</span>' : ""}
         </div>
-        ${p.rejected ? `<div class="callout warn" style="margin-bottom:12px"><strong>${esc(REJECTED_BY[p.rejected.by]?.[0] || "Turned down")}</strong><span>${esc(REJECTED_BY[p.rejected.by]?.[1] || "")}</span>
-          ${p.rejected.problems.length ? `<details style="margin-top:8px"><summary class="small">What was reported</summary><ul class="small" style="margin:6px 0 0;padding-left:18px;overflow-wrap:anywhere">${p.rejected.problems.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></details>` : ""}</div>
-          <p class="muted small" style="margin:0 0 12px">${p.rejected.video ? `Kept until ${esc(fmtDate(p.rejected.until, false))}.` : p.rejected.making ? "Its video is being made now. That usually takes 30 to 75 minutes." : p.rejected.failed ? `Its video could not be made: ${esc(p.rejected.failed)}` : "Its video has not been made yet."}</p>` : ""}
+        ${onPublish ? `<div class="pw-do"><button class="btn btn-press" id="approve">Approve and publish</button><p>Check every slide${isReel ? " and the Reel" : ""} and the caption first.</p></div>` : ""}
+        ${p.rejected ? `<div><div class="callout warn"><strong>${esc(REJECTED_BY[p.rejected.by]?.[0] || "Turned down")}</strong><span>${esc(REJECTED_BY[p.rejected.by]?.[1] || "")}</span>
+          ${p.rejected.problems.length ? `<details><summary>What was reported</summary><ul>${p.rejected.problems.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></details>` : ""}</div>
+          <p class="pw-fine">${p.rejected.video ? `Kept until ${esc(fmtDate(p.rejected.until, false))}.` : p.rejected.making ? "Its video is being made now. That usually takes 30 to 75 minutes." : p.rejected.failed ? `Its video could not be made: ${esc(p.rejected.failed)}` : "Its video has not been made yet."}</p></div>` : ""}
+        ${metricRows(m.measured, "Results at 3 days")}
+        ${!m.measured ? metricRows(m.live, "Live numbers") : ""}
+        ${!m.measured && !m.live && !p.draft && !p.rejected ? '<p class="pw-fine">Numbers appear here 3 days after posting, when the bot measures each post.</p>' : ""}
         <dl class="kv">
           <dt>When</dt><dd>${p.at ? esc(fmtDate(p.at)) + " " + tzLabel() : esc(dayLabel(whereDay(p)))}</dd>
           ${p.hook ? `<dt>Hook</dt><dd>${esc(p.hook)}</dd>` : ""}
@@ -3192,15 +3201,11 @@
           ${p.trend && p.trend.headline ? `<dt>Trend</dt><dd>${p.trend.link && /^https?:/.test(p.trend.link) ? `<a href="${esc(p.trend.link)}" target="_blank" rel="noopener noreferrer">${esc(p.trend.headline)}</a>` : esc(p.trend.headline)}${p.trend.source ? ` <span class="muted">(${esc(p.trend.source)})</span>` : ""}</dd>` : ""}
           ${m.permalink && /^https:\/\/(www\.)?instagram\.com\//.test(m.permalink) ? `<dt>Instagram</dt><dd><a href="${esc(m.permalink)}" target="_blank" rel="noopener noreferrer">Open post</a></dd>` : ""}
         </dl>
-        ${metricRows(m.measured, "Results at 3 days")}
-        ${!m.measured ? metricRows(m.live, "Live numbers") : ""}
-        ${!m.measured && !m.live && !p.draft && !p.rejected ? '<p class="muted small" style="margin-top:12px">Numbers appear here 3 days after posting, when the bot measures each post.</p>' : ""}
+        ${p.caption ? `<section><div class="pw-cap"><h3>Caption</h3><button class="btn-quiet" id="copy-cap">Copy</button></div><div class="caption">${esc(p.caption)}</div></section>` : ""}
         ${reasons}
-        ${p.caption ? `<div class="row" style="margin:14px 0 8px;justify-content:space-between"><h3>Caption</h3><button class="btn btn-ghost btn-sm" id="copy-cap">Copy</button></div><div class="caption">${esc(p.caption)}</div>` : ""}
-        ${isReel && (!p.rejected || p.rejected.video) ? `<div class="row" style="margin-top:16px"><button class="btn btn-ghost btn-sm" id="reel-download">Download Reel</button><span class="muted small">MP4, to post it on Instagram yourself${p.draft ? " (then press Mark as posted on the Overview)" : ""}</span></div>` : ""}
-        ${p.rejected && canPost() ? `<div class="row" style="margin-top:16px">${p.rejected.video ? '<button class="btn" data-rej="publish">Publish this Reel</button>' : p.rejected.making ? "" : `<button class="btn" data-rej="video">${p.rejected.failed ? "Try the video again" : "Make the video"}</button>`}<button class="btn btn-ghost btn-sm" data-rej="remove">Remove from the list</button></div>` : ""}
-        ${isReel && !p.rejected && canPost() && p.folder && /^\d{4}-\d{2}-\d{2}_\d{6}$/.test(p.folder) && !p.reel_style ? `<div class="row" style="margin-top:16px"><button class="btn btn-ghost btn-sm" id="restyle">Remake in another style</button><span class="muted small">Same story and words, new look${p.reel_visual_style ? ` (this one: ${esc(styleName(p.reel_visual_style).replace(/ · Realistic$/, ""))})` : ""}</span></div>` : ""}
-        ${onPublish ? `<div class="row" style="margin-top:16px"><button class="btn" id="approve">Approve and publish</button><span class="muted small">Check every slide${isReel ? " and the Reel" : ""} and the caption first.</span></div>` : ""}
+        ${p.rejected && canPost() ? `<div class="pw-do">${p.rejected.video ? '<button class="btn" data-rej="publish">Publish this Reel</button>' : p.rejected.making ? "" : `<button class="btn" data-rej="video">${p.rejected.failed ? "Try the video again" : "Make the video"}</button>`}<button class="btn-quiet" data-rej="remove">Remove from the list</button></div>` : ""}
+        ${isReel && !p.rejected && canPost() && p.folder && /^\d{4}-\d{2}-\d{2}_\d{6}$/.test(p.folder) && !p.reel_style ? `<div class="pw-do"><button class="btn" id="restyle">Remake in another style</button><p>Same story and words, new look${p.reel_visual_style ? ` (this one: ${esc(styleName(p.reel_visual_style).replace(/ · Realistic$/, ""))})` : ""}</p></div>` : ""}
+        ${isReel && (!p.rejected || p.rejected.video) ? `<div class="pw-do"><button class="btn btn-ghost" id="reel-download">Download Reel</button><p>MP4, to post it on Instagram yourself${p.draft ? " (then press Mark as posted on the Overview)" : ""}</p></div>` : ""}
       </div></div>`, (el) => {
       const ap = el.querySelector("#approve");
       if (ap) ap.onclick = () => { closeModal(); onPublish(); };
@@ -3289,8 +3294,8 @@
     openModal(`<h2 id="modal-title">Remake “${esc(p.topic)}” in another style</h2>
       <form class="stack" id="restyle-form" style="gap:12px">
         <p class="muted small">Claude remakes the same Reel, keeping its words, order and timing, with a new look. It is a new post in the slot you pick and uses about one Reel's worth of your Claude usage.</p>
-        <label class="field genre-field-row"><span class="small muted">Style</span><select name="style" class="genre-select">${styles.map((g) => `<option value="${esc(g.id)}">${esc(g.name)}</option>`).join("")}</select></label>
-        <label class="field genre-field-row"><span class="small muted">Slot</span><select name="slot" class="genre-select"><option value="next">Next open slot</option>${slots.map(([n, v]) => `<option value="${esc(n)}">${esc(cap(n))} (${esc(v.window[0])}–${esc(v.window[1])})</option>`).join("")}</select></label>
+        <label class="field"><span class="small">Style</span><select name="style">${styles.map((g) => `<option value="${esc(g.id)}">${esc(g.name)}</option>`).join("")}</select></label>
+        <label class="field"><span class="small">Slot</span><select name="slot"><option value="next">Next open slot</option>${slots.map(([n, v]) => `<option value="${esc(n)}">${esc(cap(n))} (${esc(v.window[0])}–${esc(v.window[1])})</option>`).join("")}</select></label>
         <label class="check"><input type="checkbox" name="force"><span><b>Post anyway</b><br><span class="muted small">Skip the bot's daily limits (posts a day, gap between posts, one per slot).</span></span></label>
         <div class="row" style="justify-content:flex-end;gap:8px"><button class="btn btn-ghost" type="button" data-act="no">Cancel</button><button class="btn" type="submit" id="restyle-go">Remake it</button></div>
       </form>`, (el) => {
@@ -3368,7 +3373,7 @@
       status.innerHTML = `<span class="error">${esc(e.message)}</span>`;
       btn.disabled = false;
       btn.classList.remove("loading");
-      btn.textContent = "▶";
+      btn.textContent = "";
     }
   }
 

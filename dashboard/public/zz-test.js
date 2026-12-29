@@ -10,6 +10,7 @@
     var box = document.getElementById("f"), f = document.createElement("iframe"), size = (Q.get("size") || "1440x900").split("x");
     box.style.width = size[0] + "px"; box.style.height = size[1] + "px"; f.width = size[0]; f.height = size[1]; box._sh = box._sh || box.attachShadow({ mode: "closed" }); box._sh.innerHTML = ""; box._sh.appendChild(f); f.style.border = "0";
     src = src || await (await fetch("/zz-app.html?" + Date.now())).text();
+    try { sessionStorage.removeItem("rxt-queue-draft"); } catch (e) {}
     f.srcdoc = src.replace("<head>", '<head><base href="' + location.origin + '/"><script src="/zz-pre.js?r=' + encodeURIComponent(route) + "&q=" + encodeURIComponent((Q.get("q") || "") + (extra ? "&" + extra : "") + "&lat=20") + '"><\/script>');
     await new Promise(function (r) { f.onload = r; }); W = f.contentWindow; D = f.contentDocument; W.__errs = []; W.addEventListener("error", function (e) { W.__errs.push(e.message); }); W.addEventListener("unhandledrejection", function (e) { W.__errs.push(String(e.reason)); });
     await until(function () { return D.body.classList.contains("app") && $("#page").children.length && !$("#page .skel, #page .skeleton"); }, 6000); await wait(350);

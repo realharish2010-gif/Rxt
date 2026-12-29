@@ -67,6 +67,9 @@
     plan_reasons: { angle: "educational (the usual share)", content_type: "best so far (1.6x typical)", topic_area: "testing (least tried)", format: "the day's plan" }, posted: false };
   folders[draftSrc.f] = ["cover.jpg"];
 
+  // three Reels a check turned down (made up from posted ones, for the try-out only)
+  var rejected = Q.has("norejected") ? [] : published.filter(function (x) { return x.format === "reel"; }).slice(-9, -6).map(function (x, i) { return Object.assign({}, x, { media_id: undefined, at: undefined, posted: false, rejected: [{ by: "text", problems: ["Frame at 12 s: the small print could not be read"], video: true, until: iso(now + 21 * DAY) }, { by: "series", problems: ["Episode 4 says episode 3"], video: true, until: iso(now + 12 * DAY) }, { by: "rules", problems: ["\u201cguaranteed\u201d is not allowed"], video: false }][i] }); });
+
   // a visit nine hours ago, so the Overview has something to tell
   try { var then = now - 9 * H; localStorage.setItem("rxt-seen", JSON.stringify({ last: { t: then, f: 1256, a: 1, p: published.filter(function (x) { return Date.parse(x.at) < then; }).map(function (x) { return x.folder; }) } })); } catch (e) {}
   // ---- runs
@@ -152,7 +155,7 @@
     "/api/config": function () { return { devLogin: true }; }, "/api/me": function () { return me; },
     "/api/overview": function () { return { slotPlan: slotPlan, reelStyle: { id: state.def, name: "Cinematic Real", engine: "blender", rotate: state.rotate }, crosspost: state.xp, queue: queueItems.filter(function (x) { return !x.used; }),
       alerts: alerts.open, schedule: schedule, reels: reels, brand: "RXT Financial Health Clinic", handle: "@rxt.sample", published: published, latest: latest, autoPublish: state.auto, reelModel: state.model, reelLength: state.length, aiLabel: { on: state.ai, unknown: false }, claudeBudget: Object.assign({}, budget), spareReels: { ready: 2, of: 3 }, runs: runs, liveEnabled: true, repo: "realharish2010-gif/rxt", branch: "main" }; },
-    "/api/posts": function () { return { published: published, latest: latest, history: [], insights: insights, folders: folders, rawBase: RAW }; },
+    "/api/posts": function () { return { published: published, latest: latest, history: [], insights: insights, folders: folders, rawBase: RAW, rejected: rejected }; },
     "/api/live": function () { return { enabled: true, account: { followers_count: 1294 }, posts: {} }; },
     "/api/docs": function () { return { weekly: [dayAgo(1) + ".md", dayAgo(8) + ".md", dayAgo(15) + ".md"] }; },
     "/api/doc": function () { return { name: "weekly", path: "", text: report }; },
@@ -179,6 +182,7 @@
     "/api/claudebudget": function (b) { if (Q.has("failsave")) throw new Error("GitHub did not answer. Try again in a moment."); budget.usd = b.usd; log("set the weekly Claude budget to $" + b.usd); return { ok: true }; },
     "/api/crosspost": function (b) { state.xp = Object.assign({}, state.xp); state.xp[b.network] = b.enabled; return { ok: true }; },
     "/api/trigger": function (b) { log("started a post", b); return start("calendar"); }, "/api/publish": function () { log("published the draft", { topic: latest.topic }); return start("publish"); }, "/api/health": function () { log("ran the health check"); return start("health"); },
+    "/api/rejected": function (b) { if (b.do === "publish") return start("publish"); if (b.do === "remove") rejected = rejected.filter(function (x) { return x.folder !== b.id; }); else rejected.forEach(function (x) { if (x.folder === b.id) x.rejected.making = true; }); return { ok: true, started_at: new Date().toISOString() }; },
     "/api/draft/posted": function () { latest.posted = true; return { ok: true }; },
     "/api/alerts/close": function (b) { alerts.open = alerts.open.filter(function (x) { if (x.number !== b.number) return true; x.closed_at = new Date().toISOString(); alerts.closed.unshift(x); return false; }); return { ok: true }; },
     "/api/slots": function (b) { Object.keys(slotPlan.from).forEach(function (d) { if (d > b.start) delete slotPlan.from[d]; }); slotPlan.from[b.start] = b.plan; log("changed the slot plan", { from: b.start, slots: Object.keys(b.plan).join(", ") }); return { ok: true }; },
