@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated_at": "2026-12-29T16:09:17+00:00",
+ "updated_at": "2026-12-29T20:43:27+00:00",
  "reels": 2,
  "measured": 2,
  "other_reels": 13,
@@ -90,9 +90,9 @@
    "per_1k_reach": 0.6
   },
   "others": {
-   "days": 5,
-   "gained": 10,
-   "per_1k_reach": 1.9
+   "days": 6,
+   "gained": 11,
+   "per_1k_reach": 1.7
   }
  },
  "made": [
@@ -115,5 +115,5 @@
    "score": 8.37
   }
  ],
- "updated": "2026-12-29T16:09:17+00:00"
+ "updated": "2026-12-29T20:43:27+00:00"
 }

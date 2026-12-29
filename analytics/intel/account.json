@@ -201,7 +201,28 @@
    "accounts_engaged": 22,
    "complete": true,
    "at": "2026-12-28T19:14:21+00:00"
+  },
+  "2026-12-29": {
+   "status": {
+    "reach": "measured",
+    "views": "measured",
+    "interactions": "measured",
+    "follows": "measured"
+   },
+   "followers": 322,
+   "media_count": 526,
+   "reach": 1054,
+   "reach_follower": 36,
+   "reach_non_follower": 1021,
+   "views": 1262,
+   "views_follower": 93,
+   "views_non_follower": 1169,
+   "total_interactions": 13,
+   "profile_links_taps": 0,
+   "accounts_engaged": 11,
+   "complete": true,
+   "at": "2026-12-29T20:43:27+00:00"
   }
  },
- "updated": "2026-12-29T16:09:17+00:00"
+ "updated": "2026-12-29T20:43:27+00:00"
 }

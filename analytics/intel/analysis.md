@@ -1,10 +1,10 @@
 # Analytics intelligence
 
-Updated 2026-12-29T16:09:17+00:00 UTC. Posts with numbers: 43 Reels, 10 carousels/photos. Group results are correlations, shrunk toward typical; 'low' confidence can easily be chance.
+Updated 2026-12-29T20:43:27+00:00 UTC. Posts with numbers: 43 Reels, 10 carousels/photos. Group results are correlations, shrunk toward typical; 'low' confidence can easily be chance.
 
 ## People watch, but few follow
 
-- What: 7815 accounts were reached in the last 7 days and followers changed by +10.
+- What: 8146 accounts were reached in the last 7 days and followers changed by +8.
 - Likely why: Likely: Reels are enjoyable on their own but do not show what else the account offers, so there is no reason to follow for more (estimated: Instagram gives no per-Reel follows).
 - Try: Test an ending that promises a series ('part 2 tomorrow') or names what following gets, on half the Reels for 2 weeks.
 - Measure: Followers gained per 1,000 accounts reached, test Reels vs the rest, 14 days. (check on 2027-01-12)
@@ -13,12 +13,12 @@ Updated 2026-12-29T16:09:17+00:00 UTC. Posts with numbers: 43 Reels, 10 carousel
 
 | Check | Status | Note |
 |---|---|---|
-| Reach turning into followers | flagged | +10 followers from 7815 accounts reached in 7 days (1.3 per 1,000) |
+| Reach turning into followers | flagged | +8 followers from 8146 accounts reached in 7 days (1.0 per 1,000) |
 | Engaging Reels that do not spread | ok | 0 of the last 15 Reels |
-| Strong first day that fades | not enough data | 5 Reels with 1- and 7-day views, needs 6 |
+| Strong first day that fades | ok | typical 7-day/1-day view ratio 1.05 |
 | Viewers watching less of each Reel | ok | median watch-through 35% (last 5) vs 37% (5 before); estimated |
 | Profile visits turning into follows | not enough data | Instagram gives profile visits per post only for carousels and photos; 5 so far, needs 20 |
-| Content attracting the wrong audience | unavailable | Instagram shares audience demographics only from 100 followers (now 321) |
+| Content attracting the wrong audience | unavailable | Instagram shares audience demographics only from 100 followers (now 322) |
 
 ## Reels by genre
 
@@ -92,7 +92,7 @@ Updated 2026-12-29T16:09:17+00:00 UTC. Posts with numbers: 43 Reels, 10 carousel
 
 | Option | Posts | vs typical (shrunk) | 80% range | Confidence |
 |---|---|---|---|---|
-| family and social money | 4 | 1.68x | 1.1-2.57x | low |
+| family and social money | 4 | 1.68x | 1.1-2.56x | low |
 | saving | 1 | 1.43x | 0.81-2.5x | low |
 | investing and compounding | 1 | 1.02x | 0.58-1.8x | low |
 | credit | 1 | 0.9x | 0.52-1.58x | low |
