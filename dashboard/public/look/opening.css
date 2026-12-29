@@ -103,6 +103,7 @@ html.paper-live .chapter--hero { --above: 92svh; }
 @keyframes land { from { transform: translateY(-4svh) rotate(-1.2deg) scale(1.035); } to { transform: none; } }
 html.loader-on .paper { animation-delay: 0.45s; }
 .h-display { -webkit-user-select: none; user-select: none; }
+html:not(.paper-live) body.landing.opening-on.scrolled .header { background: var(--desk-deep); }
 html:not(.paper-live) .paper { position: relative; }                  /* at rest, the note leaves with its page */
 .chapter--hero.on-paper { cursor: grab; }
 .chapter--hero.pressing { cursor: grabbing; }
