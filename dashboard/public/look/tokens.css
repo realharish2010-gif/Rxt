@@ -1,0 +1,30 @@
+/* Fresh print: the shared tokens of this look. Colours, lettering, spacing and motion live here and nowhere else;
+   opening.css (and later every other section) only reads them. */
+@font-face { font-family: "Newsreader"; font-weight: 350 650; font-style: normal; font-display: swap; src: url("/look/newsreader.woff2") format("woff2"); }
+@font-face { font-family: "Newsreader"; font-weight: 400; font-style: italic; font-display: swap; src: url("/look/newsreader-italic.woff2") format("woff2"); }
+@font-face { font-family: "DM Mono"; font-weight: 500; font-display: swap; src: url("/look/dm-mono.woff2") format("woff2"); }
+
+:root {
+  /* paper and the inks, in the order a press lays them down */
+  --note: #e2d7bc;              /* banknote paper: the ground */
+  --note-clear: #eee5cf;        /* the clear parts of the sheet */
+  --plate-green: #0b4a33;       /* first pass: capsule, buttons, dark chapters */
+  --plate-ochre: #7f5210;       /* second pass: coins, small gold print, 4.7 to 1 */
+  --plate-red: #9c3f27;         /* third pass: the living line, serials, 4.7 to 1 */
+  --ink: #12261c;               /* text, 11.1 to 1 */
+  --ink-soft: #2c4437;          /* small print */
+  --light: #f3ebd8;             /* text on the green plate, 8.7 to 1 */
+  --foil: linear-gradient(180deg, #c98a35, #2e8a62 22%, #e0b25a 44%, #a5562c 66%, #2e8a62 84%, #c98a35);
+  /* lettering */
+  --face-text: "Newsreader", Georgia, serif;
+  --face-data: "DM Mono", ui-monospace, monospace;
+  --size-title: clamp(40px, 4.03vw, 84px);
+  --size-text: clamp(17px, 1.285vw, 23px);
+  --size-data: clamp(12px, 0.83vw, 15px);
+  /* space */
+  --edge: clamp(20px, 5.14vw, 120px);
+  /* a press moves at one speed: lines are drawn evenly, buttons go down one step */
+  --draw: cubic-bezier(0.4, 0.05, 0.35, 1);
+  --quick: 0.14s;
+  --slow: 0.6s;
+}

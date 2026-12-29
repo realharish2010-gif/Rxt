@@ -3,21 +3,23 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#0d1611">
+  <meta name="theme-color" content="#e2d7bc">
   <meta name="color-scheme" content="light dark">
   <title>RXT Marketing — Instagram on Autopilot</title>
   <meta name="robots" content="noindex, nofollow">
   <link rel="icon" type="image/png" href="/favicon-64.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="preload" href="/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/inter.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/look/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/look/word.svg" as="image" type="image/svg+xml" fetchpriority="high">
   <link rel="preconnect" href="https://raw.githubusercontent.com" crossorigin>
   <script src="/loader.js"></script>
   <link rel="stylesheet" href="/style.css">
   <link rel="stylesheet" href="/desk.css">
   <link rel="stylesheet" href="/dose.css">
   <link rel="stylesheet" href="/reels.css">
+  <!-- Look: Fresh print. Tokens first, then the opening; the sections below still wear the earlier look. -->
+  <link rel="stylesheet" href="/look/tokens.css">
+  <link rel="stylesheet" href="/look/opening.css">
 </head>
 <body class="landing">
   <!-- First visit per tab: a branded loader (CSS only; loader.js decides if it plays, it always lifts itself). -->
@@ -44,8 +46,8 @@
     <img class="hero-3d-poster" src="/hero-3d.webp" width="593" height="447" alt="" loading="lazy" decoding="async">
     <canvas></canvas>
   </div>
-  <!-- Points of interest on the capsule; hero3d.js places them over the 3D and hides them when it can't draw. -->
-  <div class="hotspots landing-only" hidden>
+  <!-- Points of interest on the note; look/opening.js keeps them on the engraved capsule (computers). -->
+  <div class="hotspots landing-only" data-own hidden>
     <button type="button" class="hotspot" data-spot="green" aria-describedby="spot-green"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-card" id="spot-green" role="tooltip"><b>The emerald half</b>The plan: slots, formats and genres, set from the dashboard.</span></button>
     <button type="button" class="hotspot" data-spot="gold" aria-describedby="spot-gold"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-card" id="spot-gold" role="tooltip"><b>The gold half</b>The results: every post measured three days after it goes out.</span></button>
     <button type="button" class="hotspot" data-spot="seam" aria-describedby="spot-seam"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-card" id="spot-seam" role="tooltip"><b>The seam</b>You. Preview, approve or step in before anything goes live.</span></button>
@@ -79,7 +81,7 @@
       </nav>
 
       <div class="header-end">
-        <a class="btn btn-solid header-cta appear appear--soft landing-only" href="#signin" data-signin style="--d:0.36s">Sign in <span class="btn-arrow" aria-hidden="true">→</span></a>
+        <a class="btn btn-solid header-cta appear appear--soft landing-only" href="#signin" data-signin style="--d:0.36s">Sign in</a>
         <button class="desk-find app-only" type="button" data-find aria-label="Search" title="Search (Ctrl K)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.6 15.6 5 5"/></svg></button>
         <div class="me app-only" id="me"></div>
         <button class="burger" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Open menu">
@@ -89,40 +91,57 @@
     </header>
 
     <main class="hero landing-only" id="top">
+      <!-- The opening: a sheet of money straight off the press. One red line comes in as a heartbeat, runs round the portrait and
+           prints it: green, then ochre, then red, then foil (look/opening.js draws the lines; the plates are pictures). -->
       <section class="chapter chapter--hero" data-tone="paper" data-chapter="0" aria-labelledby="hero-title">
-        <!-- The lens: a circle that follows the mouse and uncovers the engraved watermark under the paper (lando.js). -->
+        <div class="ground" aria-hidden="true"></div>
+        <!-- The lens: a loupe that follows the mouse and shows what is printed too small to see (lando.js). -->
         <div class="hero-lens" aria-hidden="true">
           <span class="lens-lines"></span>
           <span class="lens-rosette"></span>
-          <span class="lens-rx">Rx</span>
           <span class="lens-w lens-w--1">Shares <b>×5</b></span>
           <span class="lens-w lens-w--2">Saves <b>×3</b></span>
           <span class="lens-w lens-w--3">Comments <b>×2</b></span>
           <span class="lens-w lens-w--4">Reach <b>×1</b></span>
           <span class="lens-w lens-w--5">No. 001 · Measured after 3 days</span>
         </div>
+        <div class="press" aria-hidden="true">
+          <span class="foil"></span>
+          <canvas class="beat"></canvas>
+          <div class="portrait">
+            <div class="turn turn--ochre"><canvas></canvas></div>
+            <div class="turn turn--green"><canvas></canvas></div>
+            <canvas class="rim"></canvas>
+            <div class="capsule">
+              <picture class="half half--gold"><source media="(max-width: 900px)" srcset="/look/half-gold-s.webp"><img src="/look/half-gold.webp" width="976" height="744" alt="" decoding="async"></picture>
+              <picture class="half half--green"><source media="(max-width: 900px)" srcset="/look/half-green-s.webp"><img src="/look/half-green.webp" width="976" height="744" alt="" decoding="async"></picture>
+            </div>
+            <img class="coin" src="/look/coin-1.webp" width="372" height="273" alt="" decoding="async"><img class="coin" src="/look/coin-2.webp" width="336" height="183" alt="" decoding="async"><img class="coin" src="/look/coin-3.webp" width="348" height="315" alt="" decoding="async"><img class="coin" src="/look/coin-4.webp" width="288" height="285" alt="" decoding="async">
+          </div>
+        </div>
         <div class="hero-copy">
-          <p class="rx-meta appear appear--soft" style="--d:0.2s" aria-label="Prescription">
-            <span class="rx-mark" aria-hidden="true">Rx</span>
+          <h1 id="hero-title">
+            <span class="sr-only">RXT's Instagram, on Autopilot with you in charge</span>
+            <span class="headline-line h-serif" aria-hidden="true"><span class="appear appear--mask" style="--d:0.04s">RXT's Instagram, on</span></span>
+            <span class="headline-line h-display" aria-hidden="true"><img class="appear appear--mask" style="--d:0.02s" src="/look/word.svg" width="623" height="185" alt=""></span>
+            <span class="h-script appear appear--write" style="--d:0.5s" aria-hidden="true">with you in charge</span>
+          </h1>
+          <div class="hero-actions">
+            <a class="btn btn-solid appear appear--btn" href="#signin" data-signin style="--d:0.3s">Sign in to the dashboard<i aria-hidden="true"></i></a>
+            <a class="btn btn-ghost appear appear--btn" href="#/analytics" style="--d:0.4s">See what's working</a>
+          </div>
+        </div>
+        <div class="hero-more">
+          <span class="badge appear appear--soft" style="--d:0.16s">RXT Financial Health Clinic <i>/</i> Marketing desk</span>
+          <p class="lede appear appear--soft" style="--d:0.24s">Plan, make and post three times a day. Preview every slide, approve what goes live, and see what works by type, slot and format.</p>
+          <p class="rx-meta" aria-label="Prescription">
             <span><small>Dose</small>3 posts a day</span>
             <span><small>Slots</small>Morning · Midday · Evening</span>
             <span class="rx-meta-tz"><small>Clock</small>IST</span>
           </p>
-          <span class="badge appear appear--soft" style="--d:0.28s">RXT Financial Health Clinic · Marketing desk</span>
-          <h1 id="hero-title">
-            <span class="headline-line h-serif"><span class="appear appear--mask" style="--d:0.36s">RXT's Instagram, on</span></span>
-            <span class="headline-line h-display"><span class="appear appear--mask" style="--d:0.48s">Autopilot</span></span>
-            <span class="h-script appear appear--write" style="--d:1.05s">with you in charge</span>
-          </h1>
-          <div class="hero-foot">
-            <p class="lede appear appear--soft" style="--d:0.7s">Plan, make and post three times a day. Preview every slide, approve what goes live, and see what works by type, slot and format.</p>
-            <div class="hero-actions">
-              <a class="btn btn-solid appear appear--btn" href="#signin" data-signin style="--d:0.82s">Sign in to the dashboard <span class="btn-arrow" aria-hidden="true">→</span></a>
-              <a class="btn btn-ghost appear appear--btn" href="#/analytics" style="--d:0.92s">See what's working</a>
-            </div>
-          </div>
+          <a class="scroll-cue" href="#reels"><span>The full prescription</span><i aria-hidden="true"></i></a>
+          <img class="three" src="/look/three.svg" width="132" height="132" alt="" aria-hidden="true" loading="lazy">
         </div>
-        <a class="scroll-cue appear appear--soft" href="#reels" style="--d:1.3s"><span>The full prescription</span><i aria-hidden="true"></i></a>
       </section>
 
       <!-- Featured Reels: a dark sheet with the Reels on it. reels.js builds the shelf from reels/reels.json. -->

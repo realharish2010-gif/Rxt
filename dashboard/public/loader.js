@@ -13,6 +13,7 @@
     var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (known || still || window.sessionStorage.getItem("rxt-loaded")) d.classList.add("no-loader");
     else { window.sessionStorage.setItem("rxt-loaded", "1"); d.classList.add("loader-on"); }
+    if (!known && !still) d.classList.add("will-print");   // the opening is printed in passes (look/opening.js); without it everything shows
   } catch (e) { d.classList.add("no-loader"); }
 
   function add(src, module) {
@@ -40,7 +41,7 @@
     var go = function () { setTimeout(function () { if (window.requestIdleCallback) requestIdleCallback(fn, { timeout: 1500 }); else fn(); }, ms); };
     if (document.readyState === "complete") go(); else window.addEventListener("load", go, { once: true });
   }
-  var LANDING = ["/story.js", "/handover.js", "/lando.js", "/reels.js"];
+  var LANDING = ["/look/opening.js", "/story.js", "/handover.js", "/lando.js", "/reels.js"];
   window.rxtParts = {
     landing: function () {
       if (done.landing) return;
