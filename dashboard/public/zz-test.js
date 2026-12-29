@@ -80,6 +80,13 @@
   };
   // ==== end your note
 
+  // the first seconds, at rest and while scrolling, frame by frame
+  S.pace = async function () {
+    var count = async function (name, ms, each) { var r = await new Promise(function (done) { var n = 0, a = performance.now(), last = a, slow = 0, worst = 0; (function f() { var t = performance.now(), d = t - last; last = t; if (n) { if (d > 34) slow++; worst = Math.max(worst, d); } n++; if (each) each(); if (t - a > ms) return done([Math.round((n - 1) / (t - a) * 1000), slow, n - 1, Math.round(worst)]); requestAnimationFrame(f); })(); }); say("   " + name + ": " + r[0] + " frames a second, " + r[1] + " of " + r[2] + " late, longest " + r[3] + " ms"); };
+    try { sessionStorage.removeItem("rxt-day"); } catch (e) {}
+    var t = performance.now(), p = open("", Q.get("x") || ""); await count("opening", 3500); await p; say("   ready after " + Math.round(performance.now() - t) + " ms at most"); await wait(1500); await count("at rest", 3000); await count("scrolling", 3000, function () { W.scrollBy(0, 18); }); W.scrollTo(0, 0); await wait(300); $("#note-open").click(); await count("opening the whole note", 1500); set(".wn-walk input", 5); await count("walking through it", 1500, function () { var w = $(".wn-walk input"); set(w, String((+w.value + 1) % (+w.max))); }); key("Escape"); clean("pace"); ok("measured", true);
+  };
+
   S.overview = async function () {
     await open("");
     var T = $("#page").textContent;
