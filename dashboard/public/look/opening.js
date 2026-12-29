@@ -101,7 +101,7 @@
     return y;
   }
   function drawBeat(cx, cy, u, calm, time, shown) {
-    var ex = cx - 169.6 * u, ey = side * 342 * u, yb = side * 306 * u, top = cy + yb - BH / 2, x0 = -6, bend = Math.max(x0 + 8, ex - 128 * u);
+    var ex = cx - 169.6 * u, ey = side * 342 * u, yb = side * 306 * u, top = cy + yb - BH / 2, x0 = -6, bend = clamp(ex - 128 * u, x0 + 8, W + 60);
     beat.style.transform = "translate3d(0," + top.toFixed(1) + "px,0)";
     gb.setTransform(dpr, 0, 0, dpr, 0, 0); gb.clearRect(0, 0, W, BH);
     if (shown <= 0 || ex < 0) return;
@@ -146,7 +146,7 @@
   function frame(now) {
     if (!running) return;
     if (!onScreen || document.hidden || !landing()) { running = false; return; }
-    var dt = Math.min(0.05, (now - last) / 1000 || 0.016); last = now; clock += dt;
+    var dt = clamp((now - last) / 1000 || 0.016, 0, 0.05); last = now; clock += dt;   // never backwards: after a long wait the browser hands out a frame time from before the wake
     var k = function (s) { return 1 - Math.exp(-dt / s); };
     var want = clamp(-hero.getBoundingClientRect().top / (H * 0.8), 0, 1);
     scrollP += (want - scrollP) * k(0.09); open += (wantOpen - open) * k(0.24); px += (mx - px) * k(0.25); py += (my - py) * k(0.25);

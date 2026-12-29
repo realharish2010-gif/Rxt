@@ -86,7 +86,7 @@
     }
     function aim(cx, cy) { var b = formula.getBoundingClientRect(); tx = cx - b.left; ty = cy - b.top; }
     function step(now) {
-      var dt = Math.min(0.05, (now - last) / 1000 || 0.016); last = now;
+      var dt = clamp((now - last) / 1000 || 0.016, 0, 0.05); last = now;
       var t = top(formula), vh = window.innerHeight, want = 1;
       if (!still) dens.forEach(function (d, i) { var k = smooth(vh * 1.02, vh * 0.55, t + path[i + 1][1]).toFixed(3); if (d.k !== k) { d.k = k; d.style.setProperty("--in", k); } });
       if (!hand && now > held) {                              // left alone: from the statement to ×5, ×3, ×2, ×1, ×1, as the reader goes down
@@ -163,7 +163,7 @@
       if (f > 0.002) { g.globalCompositeOperation = "lighter"; g.globalAlpha = f; g.drawImage(frames[hi], 0, 0, dim[0], dim[1]); }
     }
     part(flatten, function (now) {
-      var dt = Math.min(0.05, (now - last) / 1000 || 0.016), vh = window.innerHeight, t = top(flatten), room = Math.max(1, flatten.offsetHeight - stage.offsetHeight); last = now;
+      var dt = clamp((now - last) / 1000 || 0.016, 0, 0.05), vh = window.innerHeight, t = top(flatten), room = Math.max(1, flatten.offsetHeight - stage.offsetHeight); last = now;
       var want = clamp((vh * 0.5 - t) / (vh * 0.5 + room * 0.62), 0, 1);
       p += (want - p) * (1 - Math.exp(-dt / 0.08)); press += ((pressing ? 1 : 0) - press) * (1 - Math.exp(-dt / (pressing ? 0.16 : 0.42)));
       var q = clamp(p * (1 - press * 0.62), 0, 1); at = q * (N - 1);
