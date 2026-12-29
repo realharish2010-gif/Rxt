@@ -156,11 +156,11 @@ body.landing .chapter--hero .hero-actions .btn-solid { height: 58px; padding: 0 
 @keyframes cue-step { 0%, 55% { transform: none; } 75% { transform: translateY(100%); } 75.01% { transform: translateY(-100%); } 100% { transform: none; } }
 
 /* the words on the desk step back as the paper takes the room (opening.js moves --gone from 0 to 1) */
-.chapter--hero :is(.h-serif, .hero-actions, .lede, .badge) { opacity: calc(1 - var(--gone, 0)); }
-.chapter--hero :is(.h-display, .h-script) { opacity: calc(1 - var(--under, 0)); }
-.chapter--hero.words-gone :is(.h-serif, .lede, .badge) { visibility: hidden; }
-.chapter--hero.words-gone .hero-actions:not(:focus-within) { pointer-events: none; }
-.chapter--hero .hero-actions:focus-within { opacity: 1; }
+.chapter--hero :is(.h-serif, .h-script, .hero-actions, .lede, .badge, .rx-meta, .scroll-cue), .hero-more::after { opacity: calc(1 - var(--gone, 0)); }
+.chapter--hero .h-display { opacity: calc(1 - var(--under, 0)); }
+.chapter--hero.words-gone :is(.h-serif, .h-script, .lede, .badge, .rx-meta) { visibility: hidden; }
+.chapter--hero.words-gone :is(.hero-actions, .scroll-cue):not(:focus-within, :focus) { pointer-events: none; }
+.chapter--hero :is(.hero-actions:focus-within, .scroll-cue:focus) { opacity: 1; }
 
 /* ---------------------------------------------------------------- three notes on the paper */
 .hotspots[data-own] { z-index: 6; }
@@ -175,7 +175,7 @@ body.landing .chapter--hero .hero-actions .btn-solid { height: 58px; padding: 0 
 
 /* ---------------------------------------------------------------- the sign-in slip */
 body.landing .sheet { background: rgba(4, 30, 21, 0.72); -webkit-backdrop-filter: none; backdrop-filter: none; }
-body.landing .sheet-box { --fold: 46px; padding: 46px 36px 34px; justify-items: start; text-align: left; border: 0; border-radius: 0; color: var(--print); font-family: var(--face-text);
+body.landing .sheet-box { --fold: 46px; padding: 46px 36px 82px; justify-items: start; text-align: left; border: 0; border-radius: 0; color: var(--print); font-family: var(--face-text);
   background: linear-gradient(225deg, transparent calc(var(--fold) * 0.7071), var(--note) calc(var(--fold) * 0.7071 + 0.4px)); box-shadow: none; filter: drop-shadow(0 26px 24px rgba(1, 16, 11, 0.6)); }
 body.landing .sheet-box::before { content: ""; position: absolute; right: 0; top: 0; padding: 0; margin: 0; border-radius: 0; box-sizing: border-box; font-size: 0; width: var(--fold); height: var(--fold); background: linear-gradient(45deg, var(--note-back) 49.5%, transparent 50%); }
 body.landing .sheet-box h2 { font: 400 44px/1 var(--face-display); letter-spacing: -0.005em; }
@@ -183,7 +183,7 @@ body.landing .sheet-box h2 em { font-style: normal; color: var(--desk); }
 body.landing .sheet-box .muted { color: #40544a; font-size: 16px; line-height: 1.4; }
 body.landing .sheet-box .btn { --slip: var(--desk); --back: #08432f; color: var(--note); filter: none; max-width: 100%; height: 50px; font-size: 16px; }
 body.landing .sheet-box .btn:hover { --fold: 26px; background-color: transparent; color: var(--note); }
-body.landing .sheet-close { top: auto; bottom: 30px; right: 28px; width: 44px; height: 44px; color: var(--print); }
+body.landing .sheet-close { top: auto; bottom: 22px; right: 24px; width: 44px; height: 44px; color: var(--print); }
 body.landing .sheet-close:hover { background: rgba(14, 34, 25, 0.08); color: var(--print); }
 body.landing .sheet :focus-visible { outline-color: var(--desk); }
 
