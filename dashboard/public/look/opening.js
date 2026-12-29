@@ -77,7 +77,7 @@
       if (!n) {                                              // the living line, round the rim, with its echoes in green
         var ring = function (off, ink, wide, al) {
           g.globalAlpha = al; g.strokeStyle = ink; g.lineWidth = wide * s.k; g.beginPath();
-          var from = side * (START - (a / STEPS) * TAU), till = side * (START - Math.min(0.992, b / STEPS) * TAU);
+          var from = side * (START - (a / STEPS) * TAU), till = side * (START - Math.min(1, b / STEPS) * TAU);
           g.arc(c, c, (382 + off * 0.7) * s.k, from, till, side > 0); g.stroke();
         };
         var w = Math.max(1, 0.8 / U);
@@ -237,6 +237,8 @@
   });
   window.addEventListener("scroll", function () { if (still()) spots([CX, CY, U]); else wake(); }, { passive: true });
   document.addEventListener("visibilitychange", function () { wake(); });
+  // the scroll bar can come or go without the window changing: measure again when the opening's own width does
+  if (window.ResizeObserver) new ResizeObserver(function () { if (W && Math.abs(root.clientWidth - W) > 0.5) window.dispatchEvent(new Event("resize")); }).observe(hero);
   if (reduce.addEventListener) reduce.addEventListener("change", function () { start(true); });
   new MutationObserver(function () { var l = landing(); if (body.classList.contains("opening-on") && !l) body.classList.remove("opening-on"); else if (l && onScreen && !body.classList.contains("opening-on")) seen(true); }).observe(body, { attributes: true, attributeFilter: ["class"] });
 })();
