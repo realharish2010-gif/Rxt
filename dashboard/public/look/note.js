@@ -117,7 +117,7 @@
     function time() {
       var now = performance.now(); base.style.animationDelay = -(now / 1000 % 80).toFixed(2) + "s";
       rings.forEach(function (c) { c.style.animationDuration = c._sec + "s"; c.style.animationDelay = -(now / 1000 % (2 * c._sec)).toFixed(2) + "s"; });
-      if (lit0) { kept.wave.style.animationDelay = ((lit0 - now) / 1000).toFixed(2) + "s"; kept.wave.classList.add("on"); }
+      if (lit0 && !still()) { kept.wave.style.animationDelay = ((lit0 - now) / 1000).toFixed(2) + "s"; kept.wave.classList.add("on"); }
     }
     if ("IntersectionObserver" in window) new IntersectionObserver(function (l, io) { if (!box.isConnected) { io.disconnect(); return; } box.classList.toggle("away", !l[l.length - 1].isIntersecting); }).observe(box);
     // how far the sheet a petal lies on has swung just now: [angle, size]
