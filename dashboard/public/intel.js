@@ -456,7 +456,7 @@
           <p>${esc(x.mechanism || x.why || "")}</p>
           ${(x.adaptations || []).length ? `<details><summary>How RXT could use it (${x.adaptations.length})</summary><ul>${x.adaptations.map((a) => `<li><b>${esc(a.line || "")}</b> <span class="muted">${esc(cap(String(a.genre || "").replace(/-/g, " ")))}${a.unexpected ? ", unexpected mix" : ""}</span><br>${esc(a.story || "")}</li>`).join("")}</ul></details>` : ""}
           <details><summary>Evidence (${(x.evidence || []).length})</summary>${evidence((x.evidence || []).map((e) => ({ kind: "reported", date: e.date, claim: e.claim, source: e.title, url: e.url })))}</details></article>`;
-    return `<section class="tr-viral"><div class="card-head"><h2>Viral right now</h2><p>Hooks and memes from across the internet, checked ${esc(live.updated ? ago(live.updated) : "")}</p></div>
+    return `<section class="tr-viral room"><div class="card-head"><h2>Viral right now</h2><p>Hooks and memes from across the internet, checked ${esc(live.updated ? ago(live.updated) : "")}</p></div>
       <div class="opp-grid">${list.slice(0, 6).map(one).join("")}</div>
       ${list.length > 6 ? `<details class="tr-more"><summary>Show ${list.length - 6} more</summary><div class="opp-grid">${list.slice(6).map(one).join("")}</div></details>` : ""}</section>`;
   }
@@ -484,9 +484,10 @@
     const used = (d.opportunities || []).filter((o) => o.status === "used");
     const ui = pages.trends.ui = { cat: "all", stage: "all", more: false, ...(pages.trends.ui || {}), open: null };
     v.show(`<div class="res trends">
-      <section class="pl-head"><h1>${pats.length ? `${engraved(pats.length)} <span>patterns that hits use more</span>` : "<span>Creative intelligence</span>"}</h1>
+      <section class="pl-head tr-range${pats.some((p) => p.lift) ? " has-hills" : ""}"><h1>${pats.length ? `${engraved(pats.length)} <span>patterns that hits use more</span>` : "<span>Creative intelligence</span>"}</h1>
         <div class="pl-more"><p>How successful short videos work, whatever they are about. The bot watches hits and ordinary videos from the same accounts across unrelated niches, and keeps the techniques that hits use more. ${db.round_at ? `Last round ${esc(ago(db.round_at))}` : "No round yet"}.</p>
-        ${(db.errors || []).length ? `<details class="muted"><summary>${db.errors.length} note${db.errors.length === 1 ? "" : "s"} from the last round</summary><ul>${db.errors.map((e) => `<li>${esc(e)}</li>`).join("")}</ul></details>` : ""}</div></section>
+        ${(db.errors || []).length ? `<details class="muted"><summary>${db.errors.length} note${db.errors.length === 1 ? "" : "s"} from the last round</summary><ul>${db.errors.map((e) => `<li>${esc(e)}</li>`).join("")}</ul></details>` : ""}</div>
+        ${pats.some((p) => p.lift) ? `<div class="tr-hills" aria-hidden="true"><canvas></canvas><i class="tr-peaks"></i><b class="po-mark"><i></i><span></span></b><small>A hill for each pattern: the higher, the more hits use it</small></div>` : ""}</section>
       ${freshWarn(d.freshness, ["trends", "opportunities"])}
       <div id="tr-body"></div></div>`);
     if (!pats.length) {
@@ -499,10 +500,10 @@
       ${facts([["Rising", pats.filter((p) => p.stage === "emerging" || p.stage === "accelerating").length, "emerging or accelerating"], ["Videos studied", num((t.hits || 0) + (t.ordinary || 0)), `${num(t.hits)} hits, ${num(t.ordinary)} ordinary`], ["Niches covered", Object.keys(db.coverage || {}).length, `${num(pan.accounts)} accounts, read in turns`], ["Our Reels studied", num(t.ours), "the same way as the others"]])}
       ${viralCard(d.live)}
       ${ideasCard(opps)}
-      ${measuredCard(db.measured || {})}
+      <div class="tr-two">${measuredCard(db.measured || {})}
       <section class="tr-src"><div class="card-head"><h2>Where the evidence comes from</h2><p class="muted">Videos studied per niche</p></div>
         <ul class="tr-niches">${Object.entries(db.coverage || {}).sort((p, q) => q[1] - p[1]).map(([k, n], i, l) => `<li><span>${esc(cap(k))}</span><i style="width:${Math.max(4, Math.round((n / l[0][1]) * 100))}%"></i><b>${num(n)}</b></li>`).join("")}</ul>
-        <p class="pl-fine">Instagram gives the video file for some accounts only. For the others the bot sees the cover and caption, and those count as half. Accounts need at least 1 million followers, except the ones you chose. Every 3 weeks new trend starters come in and the least useful accounts leave.</p></section>
+        <p class="pl-fine">Instagram gives the video file for some accounts only. For the others the bot sees the cover and caption, and those count as half. Accounts need at least 1 million followers, except the ones you chose. Every 3 weeks new trend starters come in and the least useful accounts leave.</p></section></div>
       ${used.length ? `<section class="tr-used"><h2>Ideas RXT has used</h2><div class="table-wrap"><table><thead><tr><th>Idea</th><th>Used</th><th>Post</th></tr></thead><tbody>${used.map((o) => `<tr><td>${esc(o.format)}</td><td>${esc(fmtDate(o.used_at, false))}</td><td>${esc(o.used_by || "")}</td></tr>`).join("")}</tbody></table></div></section>` : ""}`;
       const small = window.matchMedia("(max-width: 700px)").matches, SHOWN = small ? 6 : 12;
       const draw = () => {
@@ -510,11 +511,13 @@
         const rows = pats.filter((p) => (ui.cat === "all" || p.category === ui.cat) && (ui.stage === "all" || p.stage === ui.stage));
         const shown = ui.more ? rows : rows.slice(0, SHOWN);
         $("#tr-list").innerHTML = `${ui.cat !== "all" ? `<p class="tr-about">${esc(cap(CAT_ABOUT[ui.cat]))}.</p>` : ""}
-          ${shown.length ? `<div class="pat-grid">${shown.map((p) => `<button type="button" class="fmt" data-id="${esc(p.id)}" aria-expanded="${ui.open === p.id}"><span class="fmt-lift">${p.lift ? `${engraved(`${num1(p.lift)}×`)}<small>as common in hits</small>` : `${engraved(num1(p.hits))}<small>hit${p.hits === 1 ? "" : "s"} so far</small>`}</span><span class="fmt-say"><span class="tags">${stageBadge(p.stage)}<span class="data">${esc(CATS[p.category] || p.category)}${p.local ? " · Tamil Nadu" : ""}</span></span>
+          ${shown.length ? `<div class="pat-grid">${shown.map((p) => `<button type="button" class="fmt" data-id="${esc(p.id)}" aria-expanded="${ui.open === p.id}"><span class="fmt-lift">${p.lift ? `${engraved(`${num1(p.lift)}×`)}<small>as common in hits</small><i class="fmt-two" aria-hidden="true" style="--h:${Math.min(1, p.lift).toFixed(3)};--o:${Math.min(1, 1 / p.lift).toFixed(3)}"></i>` : `${engraved(num1(p.hits))}<small>hit${p.hits === 1 ? "" : "s"} so far</small>`}</span><span class="fmt-say"><span class="tags">${stageBadge(p.stage)}<span class="data">${esc(CATS[p.category] || p.category)}${p.local ? " · Tamil Nadu" : ""}</span></span>
             <b>${esc(p.name)}</b><span>${esc(p.mechanic)}</span>
             <span class="data">${(p.niches || []).length} niche${(p.niches || []).length === 1 ? "" : "s"} · ${esc(p.confidence)} confidence</span></span></button>`).join("")}</div>` : '<p class="muted">Nothing here yet.</p>'}
           ${rows.length > SHOWN ? `<div class="tr-all"><button type="button" class="btn btn-ghost" id="tr-more">${ui.more ? "Show fewer" : `Show all ${rows.length}`}</button></div>` : ""}
           <div id="tr-fmt"></div>`;
+        const hills = $(".tr-hills"), at = (id) => [...document.querySelectorAll("#tr-list .fmt")].find((x) => x.dataset.id === id);
+        if (hills) { hills.rxt = [pats.filter((p) => p.lift).map((p) => ({ key: p.id, n: p.name, v: p.lift, t: `${num1(p.lift)}×`, on: rows.includes(p) })), (id) => { if (!at(id)) { ui.more = true; draw(); } if (at(id) && ui.open !== id) at(id).click(); }]; window.rxtRange?.(); }
         if ($("#tr-more")) $("#tr-more").onclick = () => { ui.more = !ui.more; draw(); };
         document.querySelectorAll("#tr-list .fmt").forEach((btn) => { btn.onclick = () => {
           ui.open = ui.open === btn.dataset.id ? null : btn.dataset.id;
