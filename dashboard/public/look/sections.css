@@ -224,7 +224,7 @@ body.landing .chapter.chapter--cta {
 body.landing .chapter--cta::before { content: ""; display: block; position: absolute; inset: 0; z-index: -1; width: auto; height: auto; border-radius: 0; transform: none; background: linear-gradient(104deg, #1c8a5e, #6e9a4c 28%, #b9862f 55%, #b4573a 80%, #1c8a5e); opacity: 0.42; box-shadow: none; -webkit-mask: url("/look/waves.svg") 0 0 / 1020px 306px; mask: url("/look/waves.svg") 0 0 / 1020px 306px; }
 body.landing .chapter--cta::after { display: block; left: 0; width: auto; transform: none; border-radius: 0; box-shadow: none; }
 .finale { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
-.finale-turn { position: absolute; left: 50%; top: 50%; width: var(--ring); height: var(--ring); margin: calc(var(--ring) / -2) 0 0 calc(var(--ring) / -2); } .sheets-live .is-done .finale-turn:not(.finale-turn--back) { animation: wheel 420s linear infinite; }
+.finale-turn { position: absolute; left: 50%; top: 50%; width: var(--ring); height: var(--ring); margin: calc(var(--ring) / -2) 0 0 calc(var(--ring) / -2); } .finale-turn:not(.finale-turn--back) { will-change: transform; }
 .finale canvas { display: block; width: 100%; height: 100%; } .finale-line { position: absolute; inset: 0; }
 .finale::after { content: ""; position: absolute; left: 50%; top: 50%; width: calc(var(--ring) * 0.5); height: calc(var(--ring) * 0.5); translate: -50% -50%; border-radius: 50%; background: radial-gradient(closest-side, var(--note-clear) 82%, rgba(238, 229, 207, 0)); z-index: 0; }
 body.landing .cta-title { position: relative; z-index: 2; display: block; width: min(43vw, 88svh); color: inherit; }
@@ -284,7 +284,7 @@ body.landing .stat b { font-weight: 500; color: var(--thread); }
 
 /* ---------------------------------------------------------------- less motion: every sheet finished and still */
 @media (prefers-reduced-motion: reduce) {
-  .band::before, .finale-turn { animation: none; }
+  .band::before { animation: none; }
   .bed { position: static; height: auto; padding: 0; } .proof { height: auto; width: min(76vw, 520px); }
   .printing { display: block; } body.landing .steps-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px 32px; padding: 60px var(--edge) 0; } body.landing .steps-list li:nth-child(n) { width: auto; min-height: 0; margin: 0; padding: 0; } body.landing .steps-list h3 { font-size: 54px; }
   body.landing .rx-label { padding-bottom: 60px; }

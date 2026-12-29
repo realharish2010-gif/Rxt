@@ -182,7 +182,7 @@
     // [canvas, ink, strength, petals, strokes, inner, outer, scallop, lobes, twist, start]; the radius is 1 at the edge of the ring
     var SETS = [[b, GREEN, 0.85, 40, 12, 0.925, 0.995, 0, 6, 0, 0], [a, OCHRE, 0.85, 18, 24, 0.66, 0.91, 0.12, 18, 0.7, 0.4], [a, GREEN, 0.85, 12, 24, 0.50, 0.70, 0.12, 12, 1.0, 0]];
     function fit() {
-      dpr = Math.min(small.matches ? 2 : 1.6, window.devicePixelRatio || 1); D = turns[0].offsetWidth; W = cta.clientWidth; H = cta.clientHeight; S = Math.min(small.matches ? 1500 : 2300, Math.round(D * dpr));
+      dpr = Math.min(small.matches ? 2 : 1.6, window.devicePixelRatio || 1); D = turns[0].offsetWidth; W = cta.clientWidth; H = cta.clientHeight; S = Math.min(small.matches ? 1200 : 1800, Math.round(D * dpr));
       [a, b].forEach(function (c) { c.width = c.height = S; }); line.width = Math.round(W * dpr); line.height = Math.round(H * dpr); cut = 0; if (ends || still) engrave(1);
     }
     function engrave(to) {
@@ -211,11 +211,11 @@
     sizers.push(function () { if (Math.abs(cta.clientWidth - W) > 1 || Math.abs(turns[0].offsetWidth - D) > 2) { fit(); if (ends || still) red(1); } });
     fit(); if (still) { red(1); return; }
     part(cta, function (now) {
+      turns[0].style.transform = "rotate(" + (top(cta) / window.innerHeight * 16).toFixed(2) + "deg)";            // the petals turn a little with the scroll
       if (ends) return false;
       if (!runs) { if (top(cta) > window.innerHeight * 0.62) return false; runs = true; t0 = now; }
       var q = clamp((now - t0) / 2600, 0, 1), e = q < 0.5 ? 2 * q * q : 1 - Math.pow(-2 * q + 2, 2) / 2; engrave(clamp((e - 0.2) / 0.8, 0, 1)); red(e); ends = q >= 1; return !ends;
     }, "0px");
-    new IntersectionObserver(function (e) { fin.classList.toggle("is-done", e[e.length - 1].isIntersecting); }).observe(cta);      // it turns slowly, only while it is on the screen
   }, "60% 0px");
 
   size();
