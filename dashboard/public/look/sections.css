@@ -126,7 +126,7 @@ body.landing .weights > div { position: relative; padding: 0 !important; border:
 
 /* the sheet darkens while the lamp is lit: one still shade, held in place on the screen by the browser, lighter in the middle. Every word keeps its contrast */
 .dusk { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
-.dusk i { position: sticky; top: 0; display: block; height: 100vh; height: 100svh; opacity: 0; background: radial-gradient(120% 90% at 50% 45%, rgba(12, 31, 23, 0.1), rgba(12, 31, 23, 0.3)); will-change: opacity; }
+.dusk i { position: sticky; top: 0; display: block; height: 100vh; height: 100svh; opacity: 0; background: radial-gradient(120% 90% at 50% 45%, rgba(38, 40, 18, 0.09), rgba(38, 40, 18, 0.3)); will-change: opacity; }
 /* the living lines wind up the five rosettes; each one's own drawing takes over when it has come to rest (look/sheets.js) */
 .chapter--formula.is-lathed > .formula-in .den .lathe { transform: none; opacity: var(--rest, 0); }
 
