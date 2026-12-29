@@ -156,6 +156,7 @@ body.landing .chapter--hero .hero-actions .btn-solid { height: 58px; padding: 0 
 
 /* the words on the desk step back as the paper takes the room (opening.js moves --gone from 0 to 1) */
 .chapter--hero :is(.h-serif, .hero-actions, .lede, .badge) { opacity: calc(1 - var(--gone, 0)); }
+.chapter--hero :is(.h-display, .h-script) { opacity: calc(1 - var(--under, 0)); }
 .chapter--hero.words-gone :is(.h-serif, .lede, .badge) { visibility: hidden; }
 .chapter--hero.words-gone .hero-actions:not(:focus-within) { pointer-events: none; }
 .chapter--hero .hero-actions:focus-within { opacity: 1; }
@@ -209,7 +210,7 @@ html.loader-on body.landing .appear { animation-delay: calc(var(--d, 0.05s) + 0.
 
 /* ---------------------------------------------------------------- phones and tablets: the note stands upright between the line and the word */
 @media (max-width: 900px) {
-  .chapter--hero { --size-word: 43.4vw; --base: 84px; --note-h: min(calc((100svh - 157px - 57.2vw) * 1.49), 172vw); }
+  .chapter--hero { --size-word: 43.4vw; --base: 84px; --note-h: min(calc((100svh - 157px - 57.2vw) * 1.41), 164vw); }
   html.paper-live .chapter--hero { --above: 0px; }
   body.landing.opening-on .header-cta { height: 40px; font-size: 16px; }
   .logo-mark--desk { height: 26px; }

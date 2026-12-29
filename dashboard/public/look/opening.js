@@ -67,7 +67,7 @@
     while (hi < set.n - 1 && !frames[hi]) hi++;
     if (!frames[lo]) lo = hi;
     if (hi > set.n - 1 || !frames[hi]) hi = lo;
-    var f = hi > lo ? clamp((x - lo) / (hi - lo), 0, 1) : 0, key = lo + f;
+    var f = hi > lo ? smooth(0.16, 0.84, (x - lo) / (hi - lo)) : 0, key = lo + f;
     if (Math.abs(key - shown) < 0.004) return;
     shown = key;
     g.globalCompositeOperation = "copy"; g.globalAlpha = 1 - f; g.drawImage(frames[lo], 0, 0, set.w, set.h);
@@ -84,7 +84,7 @@
     else { y1 = (H - P) / 2 + 14; s1 = Math.min(1, (H * 0.84) / (P * 0.7)); }
     shown = -1;
   }
-  var at = 0, scrollP = 0, press = 0, pressing = false, mx = 0, my = 0, px = 0, py = 0, tf = "";
+  var at = 0, scrollP = 0, press = 0, pressing = false, mx = 0, my = 0, px = 0, py = 0, rest = 1, tf = "";
   function point(k) {                                        // a named point on the paper, on the screen
     var i = Math.min(set.n - 1, Math.floor(at)), j = Math.min(set.n - 1, i + 1), f = at - i, a = set.at, o = k * 2;
     var x = (a[i * 14 + o] * (1 - f) + a[j * 14 + o] * f) / 1000, y = (a[i * 14 + o + 1] * (1 - f) + a[j * 14 + o + 1] * f) / 1000;
@@ -115,14 +115,20 @@
     var t = (now - beat0) / 1000, b = t < 1.3 ? pulse(t) * (1 - scrollP) * (1 - press) : 0;
     var p = clamp(scrollP + (1 - scrollP) * press * 0.985 + b, 0, 1);
     at = p * (set.n - 1);
+    // while the paper moves, two pictures are mixed; when it stops, it settles on the nearer one, so it is always sharp at rest
+    var stopped = Math.abs(want - scrollP) < 0.004 && Math.abs((pressing ? 1 : 0) - press) < 0.01 && t >= 1.3;
+    rest += ((stopped ? 1 : 0) - rest) * k(stopped ? 0.16 : 0.05);
+    at += (Math.round(at) - at) * rest;
     draw(at);
     var e = scrollP * scrollP * (3 - 2 * scrollP);
     var move = "translate3d(" + ((x0 + px * 9) * (1 - e)).toFixed(2) + "px," + (y0 + (y1 - y0) * e + py * 6 * (1 - e)).toFixed(2) + "px,0) scale(" + (1 + (s1 - 1) * e).toFixed(4) + ")";
     if (move !== tf) inner.style.transform = tf = move;
     var gone = smooth(0.03, phone ? 0.3 : 0.24, want).toFixed(3);
     if (gone !== frame.gone) { frame.gone = gone; hero.style.setProperty("--gone", gone); hero.classList.toggle("words-gone", gone > 0.98); }
+    var under = smooth(phone ? 0.36 : 0.5, phone ? 0.6 : 0.8, -hero.getBoundingClientRect().top / H).toFixed(3);          // the big word is under the paper by now
+    if (under !== frame.under) { frame.under = under; hero.style.setProperty("--under", under); }
     spots();
-    var busy = Math.abs(want - scrollP) > 0.0006 || Math.abs((pressing ? 1 : 0) - press) > 0.002 || Math.abs(mx - px) + Math.abs(my - py) > 0.004 || t < 1.3;
+    var busy = Math.abs(want - scrollP) > 0.0006 || Math.abs((pressing ? 1 : 0) - press) > 0.002 || Math.abs(mx - px) + Math.abs(my - py) > 0.004 || t < 1.3 || rest < 0.995;
     if (busy) requestAnimationFrame(frame);
     else { running = false; clearTimeout(timer); timer = setTimeout(function () { beat0 = performance.now(); wake(); }, Math.max(300, 4600 - t * 1000)); }
   }
@@ -171,7 +177,7 @@
   function start() {
     root.classList.toggle("paper-live", !still());
     set = SETS[kind()];
-    if (still()) { stage.classList.remove("is-live"); inner.style.transform = tf = ""; hero.style.removeProperty("--gone"); hero.classList.remove("words-gone"); at = 0; measure(); spots(); return; }
+    if (still()) { stage.classList.remove("is-live"); inner.style.transform = tf = ""; hero.style.removeProperty("--gone"); hero.style.removeProperty("--under"); hero.classList.remove("words-gone"); at = 0; measure(); spots(); return; }
     measure(); beat0 = performance.now() + 1200; wake();
     var go = function () { load(kind()); };
     if (document.readyState === "complete") setTimeout(go, 60); else window.addEventListener("load", function () { setTimeout(go, 60); }, { once: true });
