@@ -330,8 +330,8 @@
 
   // Run a finger along the bars or the 14 days: each one answers and says what it is. With a mouse the days swell under it.
   function along(box, sel, wave) {
-    if (!box || box._along) return; box._along = true; var hot = null, gone = 0, cols = wave ? all(".fn-day", box) : null;
-    function swell(x) { if (!cols || still()) return; cols.forEach(function (c) { var r = c.getBoundingClientRect(), d = x === null ? 9 : (x - r.left - r.width / 2) / r.width; c.style.setProperty("--w", Math.exp(-d * d / 1.6).toFixed(3)); }); box.classList.toggle("swell", x !== null); }
+    if (!box || box._along) return; box._along = true; var hot = null, gone = 0, cols = wave ? all(".fn-day", box) : null, at = null, seen = 0;
+    function swell(x) { if (!cols || still()) return; var t = performance.now(); if (!at || t - seen > 400) at = cols.map(function (c) { var r = c.getBoundingClientRect(); return [r.left + r.width / 2, r.width]; }); seen = t; cols.forEach(function (c, i) { var d = x === null ? 9 : (x - at[i][0]) / at[i][1]; c.style.setProperty("--w", Math.exp(-d * d / 1.6).toFixed(3)); }); box.classList.toggle("swell", x !== null); }
     function mark(el) { if (hot === el) return; if (hot) hot.classList.remove("hot"); hot = el; if (el) el.classList.add("hot"); }
     pull(box, {
       skip: function (e) { return e.pointerType === "mouse"; }, start: function () { clearTimeout(gone); box.classList.add("read"); },
