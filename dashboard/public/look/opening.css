@@ -231,7 +231,7 @@ html.loader-on body.landing .appear { animation-delay: calc(var(--d, 0.05s) + 0.
   body.landing .chapter--hero .hero-actions .btn-ghost { flex: none; align-self: flex-start; font-size: 17px; }
   /* room for the paper to finish, then the prescription on its own dark strip */
   html.paper-live .hero-more { margin-top: 96svh; }
-  .hero-more { position: relative; inset: auto; z-index: 5; height: auto; padding: 40px 20px 92px; background: var(--desk-deep); display: grid; gap: 22px; }
+  .hero-more { position: relative; inset: auto; z-index: 5; height: auto; margin-top: 28px; padding: 40px 20px 92px; background: var(--desk-deep); display: grid; gap: 22px; }
   .hero-more::after { content: none; }
   .hero-more .badge, .hero-more .lede, .hero-more .rx-meta, .hero-more .rx-meta > span, .hero-more .scroll-cue { position: static; width: auto; height: auto; opacity: 1; visibility: visible !important; }
   .hero-more .badge { font-size: 14px; white-space: normal; }
