@@ -3,3 +3,6 @@ var o=Document.prototype;document.addEventListener("DOMContentLoaded",function()
 
 ["replaceState","pushState"].forEach(function(n){var o=History.prototype[n];History.prototype[n]=function(a,b,u){try{return o.call(this,a,b,u)}catch(e){var h=String(u||"");if(h.indexOf("#")>=0&&location.hash!==h.slice(h.indexOf("#")))location.hash=h.slice(h.indexOf("#"))}}});
 (function(){var st=document.createElement("style");st.textContent="html{scrollbar-width:none!important;scrollbar-gutter:auto!important}html::-webkit-scrollbar{display:none}";document.head.appendChild(st)})();
+// q=still: as if the visitor had asked for less motion
+(function(){var q=new URL(document.currentScript.src).searchParams.get("q")||"";if(!/(^|&)still(&|$)/.test(q))return;var real=window.matchMedia.bind(window);window.matchMedia=function(m){if(!/prefers-reduced-motion/.test(m))return real(m);var on=/reduce/.test(m);return{matches:on,media:m,addEventListener:function(){},removeEventListener:function(){},addListener:function(){},removeListener:function(){}}};
+var st=document.createElement("style");st.textContent="body.app *,body.app *::before,body.app *::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important;transition-delay:0s!important;scroll-behavior:auto!important}body.app .spinner{animation:none!important}";document.head.appendChild(st)})();

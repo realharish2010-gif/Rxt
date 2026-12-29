@@ -37,6 +37,13 @@
     if (!known && !still) d.classList.add("will-print");   // the opening is printed in passes (look/opening.js); without it everything shows
   } catch (e) { d.classList.add("no-loader"); }
 
+  // The opening's plates start on their way at once for a visitor; someone already signed in never downloads them (their pictures are lazy and the opening is not shown).
+  if (!known) ["gold", "green"].forEach(function (x) {
+    [["", "(min-width: 901px)"], ["-s", "(max-width: 900px)"]].forEach(function (s) {
+      var l = document.createElement("link"); l.rel = "preload"; l.as = "image"; l.type = "image/webp"; l.media = s[1]; l.href = "/look/half-" + x + s[0] + ".webp"; document.head.appendChild(l);
+    });
+  });
+
   function add(src, module) {
     if (done[src]) return;
     done[src] = true;

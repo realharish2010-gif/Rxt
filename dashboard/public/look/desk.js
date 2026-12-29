@@ -169,24 +169,25 @@
   // ================================================================ 5 the day's rosette
   // Lathe work: every curve swings between two circles, r = middle + swing · sin(petals · angle + its own start). [petals, curves, inner, outer, scallop, lobes, twist, phase, ink]
   var LATHE = [[30, 16, 0.885, 1, 0, 6, 0, 0, "green"], [12, 26, 0.6, 0.91, 0.22, 12, 0.7, 0.4, "gold"], [9, 24, 0.39, 0.72, 0.16, 9, 1, 0, "leaf"], [6, 16, 0.3, 0.5, 0, 6, 0.6, 0, "red"]];
-  function lathe(g, R, set, ink, width, alpha) {
-    var steps = 1400, mid = (set[2] + set[3]) / 2, amp = (set[3] - set[2]) / 2, i, j;
-    g.beginPath();
+  // Only as many points as the eye can use: a small rosette or a slow curve needs far fewer than a large, busy one.
+  function curves(R, set) {
+    var path = new Path2D(), top = Math.max(set[0], set[5]), steps = Math.round(clamp(Math.min(top * 48, R * 5), top * 18, 1400)), mid = (set[2] + set[3]) / 2, amp = (set[3] - set[2]) / 2, i, j;
     for (j = 0; j < set[1]; j++) for (i = 0; i <= steps; i++) {
       var t = i / steps * TAU, r = R * (mid * (1 + set[4] * 0.35 * Math.sin(set[5] * t + set[7])) + amp * Math.sin(set[0] * t + set[6] * Math.sin(set[5] * t) + TAU * j / set[1])), x = r * Math.cos(t), y = r * Math.sin(t);
-      if (i) g.lineTo(x, y); else g.moveTo(x, y);
+      if (i) path.lineTo(x, y); else path.moveTo(x, y);
     }
-    g.globalAlpha = alpha; g.strokeStyle = ink; g.lineWidth = width; g.stroke(); g.globalAlpha = 1;
+    return path;
   }
+  function lathe(g, R, set, ink, width, alpha, path) { g.globalAlpha = alpha; g.strokeStyle = ink; g.lineWidth = width; g.stroke(path || curves(R, set)); g.globalAlpha = 1; }
   function Rose(box) {
     var cv = $("canvas", box), g = cv.getContext("2d"), slots = JSON.parse(box.dataset.slots || "[]"), n = slots.length || 1, S = 0, R = 0, d = 1, plates = null, raf = 0, last = 0, self = this;
     var parts = slots.map(function (s, i) { return { s: s, a: -Math.PI / 2 + i * TAU / n, w: TAU / n, full: 0, pale: 0, out: 0, tf: 0, tp: 0, to: 0, st: "", say: s.say }; });
     function plate(draw) { var c = document.createElement("canvas"), k = c.getContext("2d"); c.width = c.height = cv.width; k.translate(c.width / 2, c.height / 2); k.lineJoin = "round"; draw(k); return c; }
     function cutPlates() {
-      var ink = inks(), wide = Math.max(0.9 * d, R / 430);
+      var ink = inks(), wide = Math.max(0.9 * d, R / 430), cuts = LATHE.map(function (s) { return curves(R, s); });
       plates = { ink: ink,
-        full: plate(function (k) { LATHE.forEach(function (s) { lathe(k, R, s, ink[s[8]], wide, 0.95); }); }),
-        pale: plate(function (k) { LATHE.forEach(function (s) { lathe(k, R, s, ink.leaf, wide * 0.84, 0.4); }); }),
+        full: plate(function (k) { LATHE.forEach(function (s, i) { lathe(k, R, s, ink[s[8]], wide, 0.95, cuts[i]); }); }),
+        pale: plate(function (k) { LATHE.forEach(function (s, i) { lathe(k, R, s, ink.leaf, wide * 0.84, 0.4, cuts[i]); }); }),
         rings: plate(function (k) { k.strokeStyle = ink.rule; k.lineWidth = d; [1, 0.885, 0.62, 0.45].forEach(function (r, i) { k.setLineDash(i ? [] : [2.4 * d, 4 * d]); k.beginPath(); k.arc(0, 0, R * r, 0, TAU); k.stroke(); }); }) };
     }
     function size() { S = box.clientWidth; if (!S) return false; d = fit(cv, S, S); R = (S / 2 - Math.max(S * 0.0425, 25)) * d; plates = null; return true; }
