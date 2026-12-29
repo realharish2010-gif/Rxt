@@ -607,5 +607,37 @@
         "id": "1932617168086230"
       }
     }
+  },
+  {
+    "day": "2026-12-29",
+    "folder": "2026-12-28_172956",
+    "topic": "A \u20b930-a-day emergency cushion that lets Shanti say no to a salary advance",
+    "template": "reel",
+    "hook": "My maid refused my advance.",
+    "content_type": "worked example with numbers",
+    "angle": "educational",
+    "slot": "midday",
+    "post_time": "12:30",
+    "local_day": "2026-12-29",
+    "format": "reel",
+    "genre_turn": "proven",
+    "reel_length": "long",
+    "hook_mark": 73.0,
+    "opening": "original",
+    "patterns": [
+      "opening-pairs-things-that-don-t-belong",
+      "information-performed-by-characters"
+    ],
+    "spare": true,
+    "reel_genre": "big-number",
+    "reel_visual_style": "photorealism",
+    "reel_style_by": "genre",
+    "reel_engine": "blender",
+    "reel_director": "claude",
+    "reel_format": "The big number, told as a courtroom debate: a rejected advance slip sues, a \u20b930 coin testifies",
+    "media_id": "18120173417163827",
+    "forced": false,
+    "run_id": "52347653046",
+    "at": "2026-12-29T07:38:03+00:00"
   }
 ]

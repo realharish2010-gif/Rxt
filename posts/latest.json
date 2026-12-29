@@ -1,7 +1,7 @@
 {
   "day": "2026-12-29",
   "folder": "2026-12-28_172956",
-  "topic": "A ₹30-a-day emergency cushion that lets Shanti say no to a salary advance",
+  "topic": "A \u20b930-a-day emergency cushion that lets Shanti say no to a salary advance",
   "template": "reel",
   "content_type": "worked example with numbers",
   "hook_style": null,
@@ -23,13 +23,13 @@
   "reel_style_by": "genre",
   "reel_engine": "blender",
   "reel_director": "claude",
-  "reel_format": "The big number, told as a courtroom debate: a rejected advance slip sues, a ₹30 coin testifies",
+  "reel_format": "The big number, told as a courtroom debate: a rejected advance slip sues, a \u20b930 coin testifies",
   "plan_reasons": {
     "format": "a spare Reel made on 2026-12-28, because this slot's own Reel could not be made",
     "style": "Photorealism (shuffled from this genre's 2 styles)",
     "idea": "Claude invents a new Reel in the genre 'The big number' (a proven genre's turn (7 in 10), the one used least recently)"
   },
-  "caption": "Why would Shanti say no to a ₹10,000 salary advance? 👀\nIllustration: ₹30 a day saved as ₹900 a month for 12 years at an assumed 6% yearly return, compounded monthly. Real returns vary and aren't guaranteed.\nSend this to the friend who is always asking for an advance before salary day.\nFollow RXT for better financial health\n#emergencyfund #savinghabits #salaryday #moneytips #financialhealth\n\nEducational content only. This is not personalised financial advice.",
+  "caption": "Why would Shanti say no to a \u20b910,000 salary advance? \ud83d\udc40\nIllustration: \u20b930 a day saved as \u20b9900 a month for 12 years at an assumed 6% yearly return, compounded monthly. Real returns vary and aren't guaranteed.\nSend this to the friend who is always asking for an advance before salary day.\nFollow RXT for better financial health\n#emergencyfund #savinghabits #salaryday #moneytips #financialhealth\n\nEducational content only. This is not personalised financial advice.",
   "cover_ms": 2266,
   "render": {
     "duration": 25.0,
@@ -44,11 +44,11 @@
   },
   "quality": {
     "director": "claude",
-    "format": "The big number, told as a courtroom debate: a rejected advance slip sues, a ₹30 coin testifies",
+    "format": "The big number, told as a courtroom debate: a rejected advance slip sues, a \u20b930 coin testifies",
     "model": "sonnet"
   },
   "run_id": "52347653046",
-  "posted": false,
+  "posted": true,
   "local_day": "2026-12-29",
   "slot": "midday",
   "post_time": "12:30"
