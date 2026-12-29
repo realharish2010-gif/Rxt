@@ -62,6 +62,7 @@
     var disc = lamp.firstChild, inner = disc.firstChild, rim = lamp.lastChild, copy = from.cloneNode(true);
     all("[id]", copy).forEach(function (n) { n.removeAttribute("id"); });
     all("[loading]", copy).forEach(function (n) { n.loading = "eager"; if (/words\/x/.test(n.src)) n.src = n.getAttribute("src").replace("words/x", "words/lit-x"); });
+    all(".den", copy).forEach(function (d) { var t = document.createElement("em"); t.className = "lit"; t.textContent = d.getAttribute("data-lit"); $("dd", d).appendChild(t); });   // what the lamp says about each weight
     inner.appendChild(copy); formula.appendChild(lamp);
     var R = 0, W = 0, H = 0, path = [], x = 0, y = 0, tx = 0, ty = 0, s = 0, held = 0, hand = false, touch = false, down = false, last = 0;
     function measure() {

@@ -95,7 +95,7 @@ body.landing .chapter.chapter--formula { padding: 0; background: var(--note); co
 .formula-in { position: relative; padding: clamp(90px, 14vh, 170px) var(--edge) clamp(80px, 12vh, 150px); }
 body.landing .statement { max-width: none; font: 380 clamp(48px, 7.7vw, 156px)/1 var(--face-text); letter-spacing: -0.022em; text-transform: none; color: var(--ink); font-stretch: 100%; }
 .statement .w { transition: none; }
-.statement .w:nth-of-type(4), .statement .w:nth-of-type(8) { position: relative; display: block; height: auto; margin: 0.06em 0 0.2em; font-size: 0; background: center / 100% 100% no-repeat; }
+.statement .w:nth-of-type(4), .statement .w:nth-of-type(8) { position: relative; display: block; height: auto; margin: 0.4vw 0 1.3vw; font-size: 0; background: center / 100% 100% no-repeat; }
 .statement .w:nth-of-type(4) { width: 82%; aspect-ratio: 1226 / 122; background-image: url("/look/words/measured-face.svg"), url("/look/words/measured-side.svg"); }
 .statement .w:nth-of-type(8) { width: 60%; aspect-ratio: 907 / 125; margin-left: auto; margin-bottom: 0; background-image: url("/look/words/learns-face.svg"), url("/look/words/learns-side.svg"); }
 .statement .w:nth-of-type(5) { margin-left: calc(40% + 0.1em); }
@@ -106,7 +106,6 @@ body.landing .weights > div { position: relative; padding: 0 !important; border:
 .den .lathe { position: absolute; left: -4%; top: -4%; width: 108%; height: auto; max-width: none; }
 .den .cut { width: 82%; margin-left: 2%; }
 .den dt { order: 2; width: 100%; margin-top: clamp(12px, 1.6vw, 26px); padding: 0; text-align: center; font: 450 clamp(20px, 1.9vw, 34px)/1.1 var(--face-text) !important; letter-spacing: 0; text-transform: none; color: var(--ink); }
-.den::after { display: none; }
 .sheets-live .den .lathe { transform: rotate(calc((1 - var(--in, 1)) * -70deg)) scale(calc(0.8 + 0.2 * var(--in, 1))); }
 
 /* the lamp: a round window over a copy of the sheet, on the dark paper with everything that glows. Only the window and the copy move,
@@ -121,8 +120,8 @@ body.landing .weights > div { position: relative; padding: 0 !important; border:
 .lamp-in .statement .w:nth-of-type(4) { background-image: url("/look/words/lit-measured-face.svg"), url("/look/words/lit-measured-side.svg"); } .lamp-in .statement .w:nth-of-type(8) { background-image: url("/look/words/lit-learns-face.svg"), url("/look/words/lit-learns-side.svg"); }
 .lamp-in .den :is(.cut-side, .cut-face) { clip-path: none; opacity: 1; transform: none; transition: none; }
 .lamp-in .den .lathe { filter: brightness(2.2) saturate(1.25); opacity: 0.75; }
-.lamp-in .den::after { content: attr(data-lit); display: block; order: 3; position: absolute; left: 0; right: 0; top: 50%; padding: 0.35em 0 0.45em; text-align: center; background: rgba(6, 40, 29, 0.9); border: solid #7df0b0; border-width: 1px 0; font: italic 400 clamp(15px, 1.5vw, 27px)/1.15 var(--face-text); color: #7df0b0; translate: 0 calc(100% + 1.6vw); }
-.lamp-in .den--4::after, .lamp-in .den--5::after { font-size: clamp(13px, 1.1vw, 20px); }
+.lit { position: absolute; left: 50%; top: 78%; translate: -50% 0; padding: 0.35em 0.7em 0.45em; white-space: nowrap; background: rgba(6, 40, 29, 0.92); border: solid #7df0b0; border-width: 1px 0; font: italic 400 clamp(15px, 1.5vw, 27px)/1.15 var(--face-text); color: #7df0b0; }
+.den--4 .lit, .den--5 .lit { font-size: clamp(14px, 1.15vw, 20px); }
 
 /* ---------------------------------------------------------------- 02 the routine: one post, four passes of the press */
 body.landing .chapter.chapter--routine { display: block; padding: clamp(84px, 13vh, 150px) 0 clamp(60px, 9vh, 110px); background: var(--plate-green); color: var(--light); --mark: var(--thread); }
@@ -246,15 +245,16 @@ body.landing .stat b { font-weight: 500; color: var(--thread); }
 
   body.landing .chapter.chapter--formula, .reels + .chapter.chapter--formula { padding: 0; } .formula-in { padding: 66px 20px 74px; }
   body.landing .statement { font-size: min(15.4vw, 104px); line-height: 0.98; }
-  .statement .w:nth-of-type(4) { width: 100%; margin: 0.12em 0 0.3em; } .statement .w:nth-of-type(8) { width: 84%; margin-top: 0.12em; } .statement .w:nth-of-type(5) { margin-left: 0; }
+  .statement .w:nth-of-type(4) { width: 100%; margin: 1.4vw 0 3.6vw; } .statement .w:nth-of-type(8) { width: 84%; margin-top: 1.4vw; } .statement .w:nth-of-type(5) { margin-left: 0; }
   .chapter--formula .note { width: auto; margin: 30px 0 0; font-size: 20px; max-width: 32ch; }
   body.landing .weights { display: block; height: calc(100vw * 2.32); margin-top: 34px; }
   body.landing .weights > div { position: absolute; } .den--1 { left: -7vw; top: 0; width: 88vw; } .den--2 { right: -9vw; top: 80vw; width: 66vw; } .den--3 { left: -4vw; top: 121vw; width: 50vw; } .den--4 { right: 2vw; top: 157vw; width: 40vw; } .den--5 { left: 8vw; top: 185vw; width: 37vw; }
   .den dt { margin-top: 8px; font-size: 22px !important; } .den--1 dt { font-size: 28px !important; } .den--2 dt { font-size: 25px !important; }
-  .lamp-in .den::after { font-size: 15px; translate: 0 calc(100% + 6vw); }
+  .lit { font-size: 15px; top: 79%; } .den--1 .lit { font-size: 18px; }
+  .lamp-rim { box-shadow: inset 0 0 0 1.4px #f6e9a8, inset 0 0 0 4px #06281d, inset 0 0 0 4.8px rgba(125, 240, 176, 0.9), 0 0 0 4px var(--note), 0 0 0 5px var(--ink); }
 
   body.landing .chapter.chapter--routine { padding: 62px 0 40px; }
-  .printing { --bed: calc(54svh - 30px); --col: calc(100vw - 40px); display: block; margin-top: 30px; } .bed { z-index: 2; top: 62px; height: calc(var(--bed) + 30px); padding: 14px 0 16px; background: var(--plate-green); } .proof, .sheets-live .bed::before { height: var(--bed); }
+  .printing { --bed: calc(54svh - 30px); --col: calc(100vw - 40px); display: block; margin-top: 30px; } .bed { z-index: 2; top: 62px; height: calc(var(--bed) + 30px); padding: 14px 0 16px; background: var(--plate-green); } .proof, .sheets-live .bed::before { height: var(--bed); box-shadow: 4px 5px 0 -1px #cfc19d, 5px 6px 0 -1px #0a3a29, 9px 11px 0 -2px #d9cca9, 10px 12px 0 -2px #0a3a29; }
   .sheets-live .bed::before { top: calc(14px + var(--bed) / 2); }
   .bed::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 26px; background: linear-gradient(var(--plate-green), rgba(11, 74, 51, 0)); }
   body.landing .steps-list li, body.landing .steps-list li:nth-child(even) { width: auto; min-height: 58svh; margin: 0 20px; padding: 26px 0 0; } body.landing .steps-list li:last-child { min-height: 46svh; }
@@ -264,7 +264,7 @@ body.landing .stat b { font-weight: 500; color: var(--thread); }
 
   body.landing .chapter.chapter--label { padding-top: 62px; } body.landing .label-copy h2 em { font-size: min(14.4vw, 100px); margin-top: 10px; } body.landing .label-copy { margin: 0 20px; } body.landing .label-copy .note { position: static; font-size: 20px; margin-top: 18px; }
   .crisp-in { width: 112vw; margin: 0 0 0 -6vw; } .sheets-live .crisp-in { margin: 0; }
-  .sheets-live .flatten { height: 215svh; margin-top: 0; } .sheets-live .flatten-stage { grid-template-rows: auto 1fr; align-content: start; } .sheets-live .crisp { height: 62vw; overflow: visible; }
+  .sheets-live .flatten { height: 215svh; margin-top: 26px; } .sheets-live .flatten-stage { grid-template-rows: auto 1fr; align-content: start; } .sheets-live .crisp { height: 62vw; overflow: visible; }
   body.landing .rx-label { margin: 0 20px; padding-bottom: 16px; } body.landing .rx-label-head .rx-mark { font-size: 22px; } body.landing .rx-label dl { display: block; }
   body.landing .rx-label dl > div, body.landing .rx-label dl > div + div { display: grid; grid-template-columns: 7.4em 1fr; gap: 0; align-items: baseline; padding: min(1.15svh, 11px) 0; border: 0; border-bottom: 0.8px solid #12261c; } body.landing .rx-label dt { padding: 0; font-size: 13.5px; } body.landing .rx-label dd { font-size: min(19px, 4.9vw); line-height: 1.16; }
   body.landing .rx-label-sign { display: block; border: 0; } .rx-signature { display: none; } body.landing .rx-label-sign small { display: block; text-align: left; font-size: 12.5px; }
