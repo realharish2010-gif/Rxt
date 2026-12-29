@@ -5,7 +5,7 @@
   var w = Number(q.get("w") || 1425), h = Number(q.get("h") || 900), step = Number(q.get("step") || 300), log = ["run " + location.search];
   function say(t) { log.push(t); localStorage.setItem(key, log.join("\n")); }
   try { sessionStorage.setItem("rxt-loaded", "1"); } catch (e) {}
-  var f = document.createElement("iframe"); f.width = w; f.height = h; f.style.border = 0; f.src = "/"; document.body.insertBefore(f, o);
+  var f = document.createElement("iframe"); f.width = w; f.height = h; f.style.border = 0; fetch("/").then(function (r) { return r.text(); }).then(function (t) { f.srcdoc = t; document.body.insertBefore(f, o); });
   f.onload = function () {
     var W = f.contentWindow, d = f.contentDocument, st = d.createElement("style"); st.textContent = "html{scroll-behavior:auto!important}" + (q.get("hide") ? q.get("hide").split(",").map(function (s) { return "." + s; }).join(",") + "{display:none!important}" : "") + (q.get("css") || ""); d.head.appendChild(st);
     var max = 0, y = 0, dir = 1;
