@@ -4,6 +4,7 @@
 //  1 a rosette that is alive  2 small things every page shares  3 New post: the press  4 Queue: the long sheet
 //  5 Slots: the sundial  6 Genres: the giant seal  7 Music: the gold line  8 Styles: the curtains
 //  9 Posts: the skyline  10 Analytics: the horizon  11 Learning: the scales
+// 12 Trends: the hills
 (function () {
   "use strict";
   var K = window.rxtDesk, H = window.rxtHand; if (!K || !H || window.rxtPage) return;
@@ -309,14 +310,81 @@
     box.addEventListener("pointerdown", function (e) { if (still()) return; pull = side(e) * 20; box.classList.add("held"); go(); }); ["pointerup", "pointercancel", "pointerleave"].forEach(function (t) { box.addEventListener(t, off); });
     [["l", ".ln-lean .calls li"], ["r", ".ln-ease .calls li"]].forEach(function (s) { all(s[1], page).forEach(function (li, i) { li.addEventListener("pointerenter", function () { hot = s[0] + i; if (still()) paint(0); else { om += s[0] === "l" ? 0.12 : -0.12; go(); } }); li.addEventListener("pointerleave", function () { hot = ""; if (still()) paint(0); else go(); }); }); });
   };
-  // the three of them are drawn again when the light changes or the window does
-  var redo = 0, again = function () { clearTimeout(redo); redo = setTimeout(function () { [".po-sky", ".an-horizon", ".ln-scales"].forEach(function (q) { var b = $(q, page); if (b && b._sky && b._sky.again) b._sky.again(); }); }, 60); };
+  // ================================================================ 12 Trends: the hills
+  // A landscape in contour lines at sunrise. Every pattern that can be compared is one hill, and its height is its lift. Choose a kind or a stage
+  // and the other hills sink into the plain. On a PC the land turns a little under the mouse. A press opens the pattern.
+  window.rxtRange = function () {
+    var box = $(".tr-hills", page); if (!box || !box.rxt || !box.clientWidth) return; var me = box._sky, fresh = !me; if (!me) { me = box._sky = { cur: {}, hot: "", yaw: 0, to: 0, sun: 0 }; wire(); }
+    var known = me.list || []; me.list = box.rxt[0].slice().sort(function (a, b) { return b.v - a.v; }); me.open = box.rxt[1]; if (known.length) me.list.forEach(function (p) { known.forEach(function (o) { if (o.key === p.key) ["x", "d", "a", "gx", "gr"].forEach(function (f) { p[f] = o[f]; }); }); }); else me.w = 0;
+    var from = {}, t0 = performance.now(), D = fresh && first() ? 1000 : fresh ? 420 : 400, token = me.run = {}; me.list.forEach(function (p) { from[p.key] = me.cur[p.key] || 0; }); unglow(); peaks();
+    (function step(now) { if (me.run !== token || !box.isConnected) return; var k = still() ? 1 : clamp((now - t0) / D, 0, 1); me.list.forEach(function (p, i) { var o = fresh ? clamp(k * 1.5 - 0.5 * i / me.list.length, 0, 1) : k; me.cur[p.key] = from[p.key] + ((p.on ? 1 : 0.05) - from[p.key]) * ease(o); }); me.sun = fresh ? ease(k) : 1; paint(); if (k < 1) requestAnimationFrame(step); else { me.run = null; glow(); } })(t0 + (still() ? D : 0));
+
+    function plan(w, h) {
+      var n = me.list.length, S = small.matches, max = n ? me.list[0].v : 1, slots = [], i, j, r; me.w = w; me.h = h; me.R = S ? 25 : 38; me.N = S ? 120 : 240; me.yH = h * (S ? 0.5 : 0.56); me.A = h * (S ? 0.3 : 0.39);
+      for (i = 0; i < n; i++) slots.push(n < 2 ? 0.6 : 0.05 + 0.88 * i / (n - 1));
+      var take = function (x) { var b = 0; slots.forEach(function (q, k) { if (Math.abs(q - x) < Math.abs(slots[b] - x)) b = k; }); return slots.splice(b, 1)[0]; }, sx = clamp(0.66 / Math.max(5, n), 0.028, 0.1), want = S ? [0.52, 0.16, 0.86] : [0.655, 0.45, 0.88], deep = S ? [0.24, 0.42, 0.36] : [0.2, 0.36, 0.4];
+      me.list.forEach(function (p, k) {
+        p.x = take(k < 3 ? want[k] : [0.2, 0.05, 0.76, 0.33, 0.95][(k - 3) % 5]); p.d = k < 3 ? deep[k] : 0.52 + 0.3 * ((k * 0.618) % 1); p.a = me.A * p.v / max; p.gx = new Float32Array(me.N + 1); p.gr = new Float32Array(me.R);
+        for (j = 0; j <= me.N; j++) p.gx[j] = Math.exp(-Math.pow(Math.abs((-60 + j / me.N * (w + 120)) / w - p.x) / (sx * (k < 3 ? 1.12 : 1)), 1.75)); for (r = 0; r < me.R; r++) p.gr[r] = Math.exp(-Math.pow(Math.abs(r / (me.R - 1) - p.d) / 0.17, 1.9));
+      });
+    }
+    function rowY(q) { return me.yH + (me.h + 6 - me.yH) * Math.pow(q, 1.28); } function slide(q) { return me.yaw * (q * 74 - 16); }
+    // from the back to the front: the ground under a line covers whatever lies behind it
+    function land(g, fill, line, hot) {
+      var N = me.N, w = me.w, X = new Float32Array(N + 1), Y = new Float32Array(N + 1), own = new Int16Array(N + 1), up = new Float32Array(N + 1), r, j;
+      for (r = 0; r < me.R; r++) {
+        var q = r / (me.R - 1), y0 = rowY(q), dx = slide(q); up.fill(0); own.fill(-1);
+        me.list.forEach(function (p, i) { var m = me.cur[p.key] * p.a * p.gr[r]; if (m < 0.6) return; for (var j = 0; j <= N; j++) { var y = m * p.gx[j]; if (y > up[j]) { up[j] = y; own[j] = i; } } });
+        for (j = 0; j <= N; j++) { X[j] = -60 + j / N * (w + 120) + dx; Y[j] = y0 - up[j] - (3.2 * Math.sin(j * 0.055 + r * 0.42) + 2.2 * Math.sin(j * 0.13 - r * 0.3)) * (0.4 + 0.6 * q); }
+        g.beginPath(); g.moveTo(X[0], me.h + 12); for (j = 0; j <= N; j++) g.lineTo(X[j], Y[j]); g.lineTo(X[N], me.h + 12); g.closePath(); fill(g, q);
+        g.beginPath(); for (j = 0; j <= N; j++) if (j) g.lineTo(X[j], Y[j]); else g.moveTo(X[0], Y[0]); line(g, r, q); g.stroke();
+        if (!hot) continue; var on = false; g.beginPath(); for (j = 0; j <= N; j++) if (own[j] >= 0 && me.list[own[j]].key === me.hot && up[j] > 6) { if (on) g.lineTo(X[j], Y[j]); else g.moveTo(X[j], Y[j]); on = true; } else on = false; g.strokeStyle = hot; g.lineWidth = 2.2; g.stroke();
+      }
+    }
+    function paint() {
+      if (!box.clientWidth) return; if (me.w !== box.clientWidth || me.h !== box.clientHeight) plan(box.clientWidth, box.clientHeight);
+      var P = plate(box), g = P.g, w = P.w, h = P.h, ink = inks(box), dark = K.dark(), S = small.matches, i, cx = w * (S ? 0.7 : 0.775), cy = me.yH + h * 0.02 + (1 - me.sun) * h * 0.3, R = h * (S ? 0.15 : 0.2), gold = dark ? "240, 196, 110" : "160, 102, 22";
+      // the sun: light around it, rays, and a disc cut in rings
+      var halo = g.createRadialGradient(cx, cy, R * 0.6, cx, cy, R * 3.4); halo.addColorStop(0, dark ? "rgba(227, 168, 74, 0.5)" : "rgba(255, 247, 220, 0.95)"); halo.addColorStop(1, dark ? "rgba(227, 168, 74, 0)" : "rgba(255, 247, 220, 0)"); g.fillStyle = halo; g.fillRect(0, 0, w, h);
+      var ray = g.createRadialGradient(cx, cy, R, cx, cy, R * 2.7); ray.addColorStop(0, "rgba(" + gold + ", 0.85)"); ray.addColorStop(1, "rgba(" + gold + ", 0)"); g.strokeStyle = ray; g.lineWidth = 1.3; g.beginPath(); for (i = 0; i < 97; i++) { var a = Math.PI * (1 + i / 96), z = i % 4 ? i % 2 ? 1.5 : 1.95 : 2.7; g.moveTo(cx + Math.cos(a) * R * 1.1, cy + Math.sin(a) * R * 1.1); g.lineTo(cx + Math.cos(a) * R * z, cy + Math.sin(a) * R * z); } g.stroke();
+      g.beginPath(); g.arc(cx, cy, R, 0, TAU); g.fillStyle = dark ? "#d9993c" : "#fbf2d8"; g.fill(); g.strokeStyle = dark ? "#5a3806" : "#b0741e"; for (i = 1; i <= 15; i++) { g.beginPath(); g.arc(cx, cy, R * Math.sqrt(i / 15), 0, TAU); g.lineWidth = i === 15 ? 2 : 1; g.stroke(); }
+      var far = dark ? [40, 58, 34] : [240, 227, 190], near = dark ? [15, 38, 28] : [238, 229, 207];
+      land(g, function (g, q) { g.fillStyle = "rgb(" + far.map(function (v, k) { return Math.round(v + (near[k] - v) * q); }).join(",") + ")"; g.fill(); }, function (g, r) { g.strokeStyle = r % 5 ? ink.leaf : ink.green; g.lineWidth = r % 5 ? 1.15 : 2.1; }, me.hot ? ink.red : ""); place();
+    }
+    function unglow() { var o = $(".tr-glow", box); if (o) o.remove(); }
+    function glow() {
+      if (still()) return; unglow(); var e = make("i", "tr-glow"), c = make("canvas", ""), d = Math.min(1.5, K.dpr()), g = c.getContext("2d"), gold = inks(box).gold; c.width = Math.round(me.w * d); c.height = Math.round(me.h * d); g.setTransform(d, 0, 0, d, 0, 0); g.lineJoin = "round";
+      land(g, function (g) { g.globalCompositeOperation = "destination-out"; g.fillStyle = "#000"; g.fill(); g.globalCompositeOperation = "source-over"; }, function (g, r) { g.strokeStyle = gold; g.lineWidth = r % 5 ? 1.5 : 2.4; }, ""); e.appendChild(c); box.insertBefore(e, $(".tr-peaks", box));
+    }
+    // the three highest hills that are up carry their name
+    function peaks() { var tops = me.list.filter(function (p) { return p.on; }).slice(0, 3), id = tops.map(function (p) { return p.key; }).join("|"); if (me.tops && me.tops.id === id) return; me.tops = { id: id, l: tops }; $(".tr-peaks", box).innerHTML = tops.map(function (p) { return '<b class="tr-peak"><span>' + window.rxtApp.engraved(p.t) + plain(p.n) + "</span></b>"; }).join(""); }
+    function spot(p) { return [p.x * me.w + slide(p.d), rowY(p.d) - p.a]; }
+    function place() { all(".tr-peak", box).forEach(function (el, i) { var p = me.list.filter(function (q) { return q.key === me.tops.l[i].key; })[0], s = spot(p); el.style.translate = s[0].toFixed(1) + "px " + s[1].toFixed(1) + "px"; el.classList.toggle("hot", p.key === me.hot); }); }
+    function mark(key) {
+      if (key === me.hot) return; me.hot = key; if (!me.run) paint(); var b = $(".po-mark", box), p = me.list.filter(function (q) { return q.key === key; })[0], c = me.lit; if (c) c.classList.remove("lit"); me.lit = null;
+      if (!p) { b.classList.remove("on"); return; } me.lit = all("#tr-list .fmt", page).filter(function (x) { return x.dataset.id === key; })[0]; if (me.lit) me.lit.classList.add("lit");
+      if (me.tops.l.some(function (q) { return q.key === key; })) b.classList.remove("on"); else { var s = spot(p); pin(box, s[0], s[1], 0, "<b>" + plain(p.t) + "</b>" + plain(p.n)); }
+    }
+    function wire() {
+      var raf = 0, near = function (e) { var r = box.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, best = null, d = 1e9; me.list.forEach(function (p) { if (!p.on) return; var s = spot(p), q = Math.abs(x - s[0]) / me.w * 3 + Math.max(0, s[1] - 90 - y) / me.h * 2 + Math.max(0, y - s[1] - p.a) / me.h * 1.6; if (q < d) { d = q; best = p.key; } }); return y < 30 || d > 0.42 ? "" : best; };
+      function turn() { raf = 0; if (!box.isConnected) return; me.yaw += (me.to - me.yaw) * 0.14; if (Math.abs(me.to - me.yaw) < 0.004) me.yaw = me.to; if (!me.run) paint(); if (me.yaw !== me.to) raf = requestAnimationFrame(turn); else if (!me.to) box.classList.remove("near"); }
+      function lean(v) { if (still()) return; me.to = v; if (v) box.classList.add("near"); if (!raf) raf = requestAnimationFrame(turn); }
+      box.addEventListener("pointermove", function (e) { mark(near(e)); if (e.pointerType === "mouse") { var r = box.getBoundingClientRect(); lean(-((e.clientX - r.left) / r.width - 0.5) * 2); } }, { passive: true }); box.addEventListener("pointerdown", function (e) { me.was = me.hot; mark(near(e)); }, { passive: true });
+      box.addEventListener("pointerleave", function (e) { if (e.pointerType !== "mouse") return; mark(""); lean(0); }); var touch = false; box.addEventListener("pointerup", function (e) { touch = e.pointerType !== "mouse"; });
+      box.addEventListener("click", function (e) { var k = near(e); if (!k) return; if (touch && me.was !== k) return; me.open(k); });
+      var list = $("#tr-list", page); if (list) { list.addEventListener("pointerover", function (e) { if (e.pointerType !== "mouse") return; var c = e.target.closest(".fmt"); mark(c && me.list.some(function (p) { return p.key === c.dataset.id; }) ? c.dataset.id : ""); }); list.addEventListener("pointerleave", function () { mark(""); }); }
+      me.again = function () { me.run = null; paint(); if (!me.to) glow(); };
+    }
+  };
+
+  // the big drawings are printed again when the light changes or the window does
+  var redo = 0, again = function () { clearTimeout(redo); redo = setTimeout(function () { [".po-sky", ".an-horizon", ".ln-scales", ".tr-hills"].forEach(function (q) { var b = $(q, page); if (b && b._sky && b._sky.again) b._sky.again(); }); }, 60); };
   K.onMode.push(again); window.addEventListener("resize", again);
 
   // ================================================================ a page has been drawn, or drawn again
   window.rxtPage = function () {
     if (!document.body.classList.contains("app")) return;
-    window.rxtPress(); queue(); window.rxtSlots(); wall(entering()); ribbons(); [window.rxtSky, window.rxtHorizon, window.rxtScales].forEach(function (f, i) { var b = $([".po-sky", ".an-horizon", ".ln-scales"][i], page); if (b && !b._sky) f(); });
+    window.rxtPress(); queue(); window.rxtSlots(); wall(entering()); ribbons(); [window.rxtSky, window.rxtHorizon, window.rxtScales, window.rxtRange].forEach(function (f, i) { var b = $([".po-sky", ".an-horizon", ".ln-scales", ".tr-hills"][i], page); if (b && !b._sky) f(); });
   };
   window.rxtPage();
 })();
