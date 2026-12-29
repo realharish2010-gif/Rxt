@@ -1575,17 +1575,16 @@
           </div>
         </div>
         <div class="mint-out">
-          <div class="mint-sheet"><div class="ms-paper on-paper">
+          <div class="mint-left"><div class="mint-sheet"><div class="ms-paper on-paper">
             <div class="ms-art" aria-hidden="true"></div><div class="ms-face" aria-hidden="true"></div>
             <div class="slip-note" id="prediction" aria-live="polite"></div></div></div>
+            <div id="mint-way"></div><div id="mint-notes"></div></div>
           <div class="mint-press">
             <button class="btn btn-press" type="submit" id="go">Make the post</button>
             <div class="mint-today on-paper"><h2>Today so far</h2><div id="today-mini"></div><svg viewBox="0 0 300 48" preserveAspectRatio="none" aria-hidden="true"><path class="base" d="M0 34H300"/><path class="beat" pathLength="1" d="${beats}"/></svg></div>
             <label class="force"><input type="checkbox" class="sr-only" name="force"><i aria-hidden="true">Post<br>anyway</i><span><b>Post anyway</b><small>Skip the bot's daily limits: ${cap3} posts a day, ${o.schedule.min_gap_minutes || 150} min apart, one per slot.</small></span></label>
-            <div id="mint-notes"></div>
           </div>
         </div>
-        <div id="mint-way"></div>
       </form></div>`);
 
     $("#today-mini").innerHTML = t.posts.length ? `<ul>${t.posts.map((p) => `<li><b>${p.at ? localHM(p.at) : ""}</b> <span>${esc(cap(whereSlot(p, o.schedule)))}, ${esc((p.format || "carousel") === "reel" ? "Reel" : p.format || "carousel")}: ${esc(p.topic)}</span></li>`).join("")}</ul>` : '<p class="muted">Nothing posted yet today.</p>';
