@@ -1,0 +1,347 @@
+{
+ "style": "retro-tv",
+ "duration": 19.0,
+ "places": {
+  "floor": {
+   "seconds": 9.63,
+   "objects": 434,
+   "build_s": 2.7
+  },
+  "shop": {
+   "seconds": 4.37,
+   "objects": 415,
+   "build_s": 3.6
+  },
+  "count": {
+   "seconds": 2.0,
+   "objects": 270,
+   "build_s": 4.8
+  },
+  "scale": {
+   "seconds": 3.0,
+   "objects": 499,
+   "build_s": 6.8
+  }
+ },
+ "shots": [
+  {
+   "t0": 0.0,
+   "t1": 1.6,
+   "place": "floor",
+   "size": "full",
+   "angle": "eye",
+   "move": "dolly_in",
+   "into": "cut",
+   "open": "rush",
+   "lens": 35,
+   "fstop": 4.0,
+   "note": "hook: both coins, both debts"
+  },
+  {
+   "t0": 1.6,
+   "t1": 3.3,
+   "place": "floor",
+   "size": "medium",
+   "angle": "eye",
+   "move": "truck_right",
+   "into": "cut",
+   "open": null,
+   "lens": 36,
+   "fstop": 3.2,
+   "note": "Kaasu picks the phone loan"
+  },
+  {
+   "t0": 3.3,
+   "t1": 4.8,
+   "place": "floor",
+   "size": "medium",
+   "angle": "eye",
+   "move": "arc_left",
+   "into": "cut",
+   "open": null,
+   "lens": 36,
+   "fstop": 3.2,
+   "note": "Velli picks the card bill"
+  },
+  {
+   "t0": 4.8,
+   "t1": 6.5,
+   "place": "floor",
+   "size": "wide",
+   "angle": "high",
+   "move": "crane_down",
+   "into": "cut",
+   "open": null,
+   "lens": 36,
+   "fstop": 4.0,
+   "note": "the race: months tick off the columns"
+  },
+  {
+   "t0": 6.5,
+   "t1": 7.95,
+   "place": "shop",
+   "size": "full",
+   "angle": "eye",
+   "move": "pedestal_up",
+   "into": "blend",
+   "open": null,
+   "lens": 35,
+   "fstop": 4.0,
+   "note": "month 9: Kaasu closes a loan and celebrates"
+  },
+  {
+   "t0": 7.95,
+   "t1": 9.4,
+   "place": "shop",
+   "size": "close",
+   "angle": "eye",
+   "move": "dolly_in",
+   "into": "cut",
+   "open": null,
+   "lens": 40,
+   "fstop": 2.8,
+   "note": "Kaasu's face as the number lands"
+  },
+  {
+   "t0": 9.4,
+   "t1": 10.85,
+   "place": "shop",
+   "size": "medium",
+   "angle": "low",
+   "move": "arc_left",
+   "into": "cut",
+   "open": null,
+   "lens": 36,
+   "fstop": 3.5,
+   "note": "the turn: who owes more, from below"
+  },
+  {
+   "t0": 10.85,
+   "t1": 12.85,
+   "place": "count",
+   "size": "full",
+   "angle": "eye",
+   "move": "crane_up",
+   "into": "defocus",
+   "open": null,
+   "lens": 36,
+   "fstop": 4.0,
+   "note": "the interest, coin by coin"
+  },
+  {
+   "t0": 12.85,
+   "t1": 14.4,
+   "place": "scale",
+   "size": "wide",
+   "angle": "eye",
+   "move": "dolly_in",
+   "into": "blend",
+   "open": null,
+   "lens": 35,
+   "fstop": 4.0,
+   "note": "the balance tips: the answer"
+  },
+  {
+   "t0": 14.4,
+   "t1": 15.85,
+   "place": "scale",
+   "size": "close",
+   "angle": "low",
+   "move": "arc_right",
+   "into": "cut",
+   "open": null,
+   "lens": 38,
+   "fstop": 3.2,
+   "note": "Velli wins, seen from below"
+  },
+  {
+   "t0": 15.85,
+   "t1": 17.35,
+   "place": "floor",
+   "size": "full",
+   "angle": "eye",
+   "move": "truck_left",
+   "into": "dip",
+   "open": null,
+   "lens": 36,
+   "fstop": 4.0,
+   "note": "the score"
+  },
+  {
+   "t0": 17.35,
+   "t1": 19.0,
+   "place": "floor",
+   "size": "wide",
+   "angle": "eye",
+   "move": "dolly_out",
+   "into": "cut",
+   "open": null,
+   "lens": 35,
+   "fstop": 4.0,
+   "note": "the next race, back to the first frame"
+  }
+ ],
+ "hook": [
+  0.0,
+  0.9,
+  1.6
+ ],
+ "fx": {
+  "hook": 0.48,
+  "hits": 1,
+  "handheld": 0.0,
+  "energy": 0.8
+ },
+ "set": [
+  {
+   "t0": 0.0,
+   "place": "floor",
+   "size": "full",
+   "score": 0.71,
+   "dressed": 0.41,
+   "textured": 0.59,
+   "bare": 0.0,
+   "void": 0.0,
+   "layers": 2,
+   "subject_hidden": 0.0
+  },
+  {
+   "t0": 1.6,
+   "place": "floor",
+   "size": "medium",
+   "score": 0.73,
+   "dressed": 0.46,
+   "textured": 0.54,
+   "bare": 0.0,
+   "void": 0.0,
+   "layers": 2,
+   "subject_hidden": 0.0
+  },
+  {
+   "t0": 3.3,
+   "place": "floor",
+   "size": "medium",
+   "score": 0.71,
+   "dressed": 0.41,
+   "textured": 0.59,
+   "bare": 0.0,
+   "void": 0.0,
+   "layers": 2,
+   "subject_hidden": 0.0
+  },
+  {
+   "t0": 4.8,
+   "place": "floor",
+   "size": "wide",
+   "score": 0.67,
+   "dressed": 0.35,
+   "textured": 0.65,
+   "bare": 0.0,
+   "void": 0.0,
+   "layers": 1,
+   "subject_hidden": 0.0
+  },
+  {
+   "t0": 6.5,
+   "place": "shop",
+   "size": "full",
+   "score": 0.66,
+   "dressed": 0.33,
+   "textured": 0.66,
+   "bare": 0.01,
+   "void": 0.0,
+   "layers": 2,
+   "subject_hidden": 0.0
+  },
+  {
+   "t0": 7.95,
+   "place": "shop",
+   "size": "close",
+   "score": 0.8,
+   "dressed": 0.6,
+   "textured": 0.4,
+   "bare": 0.0,
+   "void": 0.0,
+   "layers": 2,
+   "subject_hidden": 0.0
+  },
+  {
+   "t0": 9.4,
+   "place": "shop",
+   "size": "medium",
+   "score": 0.7,
+   "dressed": 0.41,
+   "textured": 0.58,
+   "bare": 0.01,
+   "void": 0.0,
+   "layers": 2,
+   "subject_hidden": 0.0
+  },
+  {
+   "t0": 10.85,
+   "place": "count",
+   "size": "full",
+   "score": 0.7,
+   "dressed": 0.45,
+   "textured": 0.5,
+   "bare": 0.05,
+   "void": 0.0,
+   "layers": 1,
+   "subject_hidden": 0.0
+  },
+  {
+   "t0": 12.85,
+   "place": "scale",
+   "size": "wide",
+   "score": 0.76,
+   "dressed": 0.53,
+   "textured": 0.47,
+   "bare": 0.0,
+   "void": 0.0,
+   "layers": 2,
+   "subject_hidden": 0.0
+  },
+  {
+   "t0": 14.4,
+   "place": "scale",
+   "size": "close",
+   "score": 0.84,
+   "dressed": 0.69,
+   "textured": 0.31,
+   "bare": 0.0,
+   "void": 0.0,
+   "layers": 2,
+   "subject_hidden": 0.0
+  },
+  {
+   "t0": 15.85,
+   "place": "floor",
+   "size": "full",
+   "score": 0.63,
+   "dressed": 0.26,
+   "textured": 0.74,
+   "bare": 0.0,
+   "void": 0.0,
+   "layers": 2,
+   "subject_hidden": 0.0
+  },
+  {
+   "t0": 17.35,
+   "place": "floor",
+   "size": "wide",
+   "score": 0.71,
+   "dressed": 0.41,
+   "textured": 0.59,
+   "bare": 0.0,
+   "void": 0.0,
+   "layers": 2,
+   "subject_hidden": 0.0
+  }
+ ],
+ "check": "PASS",
+ "problems": [],
+ "notes": [
+  "flat set in the wide shot at 4.8s ('floor'): its dressing sits in one depth layer; add a foreground piece near the lens or detail far behind the subject",
+  "flat set in the full shot at 10.85s ('count'): its dressing sits in one depth layer; add a foreground piece near the lens or detail far behind the subject"
+ ]
+}

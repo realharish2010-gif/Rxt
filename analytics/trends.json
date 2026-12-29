@@ -123,12 +123,14 @@
   "patterns": {
     "hints": {
       "content_type": [
-        "simple explainer"
+        "simple explainer",
+        "quick rule of thumb",
+        "myth vs fact"
       ],
       "hook_style": [
         "bold clear statement",
         "surprising but true fact",
-        "direct question"
+        "number or list"
       ],
       "topic_area": [
         "money habits and mindset",
@@ -138,13 +140,17 @@
     },
     "counts": {
       "content_type": {
-        "simple explainer": 24
+        "simple explainer": 21,
+        "quick rule of thumb": 1,
+        "myth vs fact": 1,
+        "worked example with numbers": 1
       },
       "hook_style": {
-        "surprising but true fact": 4,
-        "bold clear statement": 16,
+        "surprising but true fact": 5,
+        "bold clear statement": 14,
+        "number or list": 2,
         "relatable everyday situation": 1,
-        "direct question": 3
+        "direct question": 2
       },
       "topic_area": {
         "money habits and mindset": 4,
@@ -153,59 +159,49 @@
       }
     },
     "formats": {
-      "single image/video": 10,
-      "reel": 15,
-      "carousel": 11
+      "single image/video": 19,
+      "carousel": 11,
+      "reel": 14
     },
     "best_hours_ist": [
+      10,
       11,
       12,
       13,
       14,
+      15,
       16,
       17,
-      18,
       19,
-      20,
-      21
+      20
     ],
     "notes": [
-      "Bold news headline detailing high value cyber crime event",
-      "Event update introducing prominent figure taking action",
-      "High stakes financial news headline with prominent numbers",
-      "Provocative title revealing hidden realities",
-      "Enthusiastic recap listing key themes and highlights",
-      "Shocking statement with urgency creating immediate intrigue",
-      "Podcast announcement spotlighting an intriguing career story",
-      "Exclamatory community celebration urging social interaction"
+      "Extreme rags-to-riches contrast sparks immediate narrative curiosity.",
+      "Alert emoji combined with bizarre celebrity executive action grabs attention.",
+      "Exposé-style title creates immediate tension and curiosity.",
+      "Highlights unconventional insider achievements to build strong credibility.",
+      "Absurd real-world incident immediately hooks reader curiosity.",
+      "Provocative high-stakes assertion commands instant viewer attention.",
+      "Alliterative list sets an engaging, celebratory, and rhythmic tone.",
+      "Pairs a familiar festive tradition with an alternative action."
     ],
     "examples": [
       {
         "account": "economictimes",
-        "permalink": "https://www.instagram.com/p/DhdAqHfDWzc/",
-        "rel": 9.97,
+        "permalink": "https://www.instagram.com/p/Dhh6X1qjWgL/",
+        "rel": 14.06,
         "format": "FEED",
-        "first_line": "#LinkInBio |  Pune couple arrested in Rs 92.54 crore cyber fraud | Following dawn raids on Sunday, Pune police arrested ",
+        "first_line": "[#LinkInBio] From sleeping on a shop terrace to a Rs 55,000 crore fortune | A young man from Nattika village in Kerala t",
         "content_type": "simple explainer",
         "hook_style": "surprising but true fact",
-        "topic_area": "other"
+        "topic_area": "money habits and mindset"
       },
       {
-        "account": "economictimes",
-        "permalink": "https://www.instagram.com/reel/DhdKrOiy3DC/",
-        "rel": 6.52,
-        "format": "REELS",
-        "first_line": "#US #Republican leader #VivekRamaswamy performs Ganga Aarti in #Kashi with his family",
-        "content_type": "simple explainer",
-        "hook_style": "bold clear statement",
-        "topic_area": "other"
-      },
-      {
-        "account": "economictimes",
-        "permalink": "https://www.instagram.com/p/Dhc6Ez7DV-b/",
-        "rel": 6.05,
+        "account": "moneycontrolcom",
+        "permalink": "https://www.instagram.com/p/Dhhd7z9B106/",
+        "rel": 5.49,
         "format": "FEED",
-        "first_line": "#LinkInBio |  A ₹74,000-crore bank deal is on the cards | Japan's Sumitomo Mitsui Banking Corporation (SMBC) is planning",
+        "first_line": "🚨Salesforce CEO Marc Benioff has revealed that he used an AI agent to unfollow everyone on X except Elon Musk. In a post",
         "content_type": "simple explainer",
         "hook_style": "surprising but true fact",
         "topic_area": "other"
@@ -213,7 +209,7 @@
       {
         "account": "labourlawadvisor",
         "permalink": "https://www.instagram.com/reel/Dg7vhQ1tUvm/",
-        "rel": 4.85,
+        "rel": 5.06,
         "format": "REELS",
         "first_line": "Dark Reality of Diagnostic Industry",
         "content_type": "simple explainer",
@@ -221,19 +217,29 @@
         "topic_area": "other"
       },
       {
-        "account": "labourlawadvisor",
-        "permalink": "https://www.instagram.com/p/DgzBfShjeLc/",
-        "rel": 4.32,
+        "account": "zerodhaonline",
+        "permalink": "https://www.instagram.com/p/DgPvTmOiN-x/",
+        "rel": 4.66,
         "format": "FEED",
-        "first_line": "Cricket, cinema, creators, conversations and some great music! ✨",
+        "first_line": "In the latest episode of The Back Office, we sit down with vishnus.jpg, one of the earliest members of Zerodha’s tech te",
         "content_type": "simple explainer",
         "hook_style": "bold clear statement",
         "topic_area": "other"
       },
       {
+        "account": "moneycontrolcom",
+        "permalink": "https://www.instagram.com/reel/DhhPeHej_8-/",
+        "rel": 4.62,
+        "format": "REELS",
+        "first_line": "A video of a man bathing on the roof of a moving car has landed three in police custody in Uttar Pradesh’s Meerut.",
+        "content_type": "simple explainer",
+        "hook_style": "surprising but true fact",
+        "topic_area": "other"
+      },
+      {
         "account": "labourlawadvisor",
         "permalink": "https://www.instagram.com/reel/DhIgFzAt53N/",
-        "rel": 4.3,
+        "rel": 4.5,
         "format": "REELS",
         "first_line": "PM ho yaa CM, 30 Din mai Kursi Jaayegi",
         "content_type": "simple explainer",
@@ -241,110 +247,110 @@
         "topic_area": "other"
       },
       {
-        "account": "zerodhaonline",
-        "permalink": "https://www.instagram.com/p/DgPvTmOiN-x/",
-        "rel": 4.22,
+        "account": "labourlawadvisor",
+        "permalink": "https://www.instagram.com/p/DgzBfShjeLc/",
+        "rel": 4.46,
         "format": "FEED",
-        "first_line": "In the latest episode of The Back Office, we sit down with vishnus.jpg, one of the earliest members of Zerodha’s tech te",
+        "first_line": "Cricket, cinema, creators, conversations and some great music! ✨",
         "content_type": "simple explainer",
-        "hook_style": "bold clear statement",
-        "topic_area": "money habits and mindset"
-      },
-      {
-        "account": "groww_official",
-        "permalink": "https://www.instagram.com/p/DgR0eb1ETwf/",
-        "rel": 3.87,
-        "format": "FEED",
-        "first_line": "What a turnout, Bengaluru! ✨💚",
-        "content_type": "simple explainer",
-        "hook_style": "bold clear statement",
-        "topic_area": "financial goals and planning"
-      },
-      {
-        "account": "economictimes",
-        "permalink": "https://www.instagram.com/p/DhdCuNQjXOa/",
-        "rel": 3.81,
-        "format": "FEED",
-        "first_line": "#LinkInBio |  Two earthquakes hit Chamba within 17 minutes | Two earthquakes of magnitude 4.3 and 2.7 hit Himachal Prade",
-        "content_type": "simple explainer",
-        "hook_style": "bold clear statement",
+        "hook_style": "number or list",
         "topic_area": "other"
       },
       {
         "account": "zerodhaonline",
         "permalink": "https://www.instagram.com/p/DfZJINVOFTI/",
-        "rel": 3.64,
+        "rel": 4.01,
         "format": "FEED",
         "first_line": "This festive season, gift stocks, ETFs, or mutual funds to your loved ones.😀",
-        "content_type": "simple explainer",
+        "content_type": "quick rule of thumb",
         "hook_style": "relatable everyday situation",
         "topic_area": "financial goals and planning"
       },
       {
-        "account": "groww_official",
-        "permalink": "https://www.instagram.com/p/DgUd3awESCS/",
-        "rel": 3.52,
+        "account": "moneycontrolcom",
+        "permalink": "https://www.instagram.com/p/DhhQueYh6g3/",
+        "rel": 3.94,
         "format": "FEED",
-        "first_line": "Facts Only.",
+        "first_line": "Tamil Nadu declares all 38 districts drought-hit. Chief Minister S Joseph Vijay has ordered the allocation of a total of",
         "content_type": "simple explainer",
         "hook_style": "bold clear statement",
         "topic_area": "other"
       },
       {
-        "account": "economictimes",
-        "permalink": "https://www.instagram.com/p/Dhc4-z8jZXp/",
-        "rel": 3.42,
+        "account": "groww_official",
+        "permalink": "https://www.instagram.com/p/DgR0eb1ETwf/",
+        "rel": 3.81,
         "format": "FEED",
-        "first_line": "#LinkInBio | Lula says his army is bigger than India's and China's | Brazilian President Luiz Inácio Lula da Silva has s",
+        "first_line": "What a turnout, Bengaluru! ✨💚",
         "content_type": "simple explainer",
-        "hook_style": "surprising but true fact",
+        "hook_style": "bold clear statement",
         "topic_area": "other"
+      },
+      {
+        "account": "moneycontrolcom",
+        "permalink": "https://www.instagram.com/p/DhhWcGNB6nz/",
+        "rel": 3.73,
+        "format": "FEED",
+        "first_line": "🚨Mayor Zohran Mamdani has condemned US military strikes on Cuba, calling the action an \"act of war\" and a violation of i",
+        "content_type": "simple explainer",
+        "hook_style": "bold clear statement",
+        "topic_area": "other"
+      },
+      {
+        "account": "zerodhaonline",
+        "permalink": "https://www.instagram.com/p/Dft61niksaP/",
+        "rel": 3.7,
+        "format": "FEED",
+        "first_line": "Not just on Children’s Day but all year round, across India, we’re helping children learn about money, build financial a",
+        "content_type": "simple explainer",
+        "hook_style": "bold clear statement",
+        "topic_area": "money habits and mindset"
       }
     ],
     "reels": [
       {
-        "account": "economictimes",
-        "permalink": "https://www.instagram.com/reel/DhdKrOiy3DC/",
-        "rel": 6.52
-      },
-      {
         "account": "labourlawadvisor",
         "permalink": "https://www.instagram.com/reel/Dg7vhQ1tUvm/",
-        "rel": 4.85
+        "rel": 5.06
+      },
+      {
+        "account": "moneycontrolcom",
+        "permalink": "https://www.instagram.com/reel/DhhPeHej_8-/",
+        "rel": 4.62
       },
       {
         "account": "labourlawadvisor",
         "permalink": "https://www.instagram.com/reel/DhIgFzAt53N/",
-        "rel": 4.3
-      },
-      {
-        "account": "labourlawadvisor",
-        "permalink": "https://www.instagram.com/reel/DgaZUKdTim8/",
-        "rel": 3.11
+        "rel": 4.5
       },
       {
         "account": "moneycontrolcom",
-        "permalink": "https://www.instagram.com/reel/Dhb8UPqjtT1/",
-        "rel": 2.8
+        "permalink": "https://www.instagram.com/reel/DhhgF_uDKsX/",
+        "rel": 3.57
       },
       {
         "account": "labourlawadvisor",
         "permalink": "https://www.instagram.com/reel/DhA6uWFtsq-/",
-        "rel": 2.41
+        "rel": 2.54
       },
       {
-        "account": "moneycontrolcom",
-        "permalink": "https://www.instagram.com/reel/DhcQG4Xjokl/",
-        "rel": 2.19
+        "account": "zerodhaonline",
+        "permalink": "https://www.instagram.com/reel/Dfo_w_UoIn7/",
+        "rel": 2.31
+      },
+      {
+        "account": "labourlawadvisor",
+        "permalink": "https://www.instagram.com/reel/DhNyuiehr3u/",
+        "rel": 2.22
       },
       {
         "account": "labourlawadvisor",
         "permalink": "https://www.instagram.com/reel/DgsNh-bKRZY/",
-        "rel": 2.15
+        "rel": 2.22
       }
     ],
-    "measured": 36,
-    "updated": "2026-12-27T17:13:20+00:00",
+    "measured": 44,
+    "updated": "2026-12-29T11:40:03+00:00",
     "looked_at": 150
   },
   "errors": [],
@@ -376,5 +382,5 @@
     "sbi-raises-key-lending-rates-how-much-costlier-could-home-ca",
     "what-is-upi-lite-no-pin-needed-for-small-transactions-but-yo"
   ],
-  "patterns_tried": "2026-12-27T17:12:37+00:00"
+  "patterns_tried": "2026-12-29T11:39:21+00:00"
 }

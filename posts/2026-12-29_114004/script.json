@@ -1,0 +1,533 @@
+{
+  "topic": "Two debts, the same ₹10,000 a month: clearing the small phone loan first against clearing the costly card bill first",
+  "scenes": [
+    {
+      "type": "hook",
+      "say": "Same ₹1,40,000 debt",
+      "text": "Same ₹1,40,000 debt"
+    },
+    {
+      "type": "statement",
+      "say": "Episode 3",
+      "text": "Episode 3"
+    },
+    {
+      "type": "statement",
+      "say": "Kaasu:\nphone first",
+      "text": "Kaasu:\nphone first"
+    },
+    {
+      "type": "statement",
+      "say": "Velli:\ncard first",
+      "text": "Velli:\ncard first"
+    },
+    {
+      "type": "statement",
+      "say": "₹40,000 phone loan\n+ ₹1,00,000 card bill",
+      "text": "₹40,000 phone loan\n+ ₹1,00,000 card bill"
+    },
+    {
+      "type": "statement",
+      "say": "₹10,000 a month each.\nWho wins?",
+      "text": "₹10,000 a month each.\nWho wins?"
+    },
+    {
+      "type": "statement",
+      "say": "18 months. Example rates: phone 15%, card 36% a year",
+      "text": "18 months. Example rates: phone 15%, card 36% a year"
+    },
+    {
+      "type": "statement",
+      "say": "Month 9:\nKaasu closes a loan!",
+      "text": "Month 9:\nKaasu closes a loan!"
+    },
+    {
+      "type": "statement",
+      "say": "Kaasu owes ₹77,161",
+      "text": "Kaasu owes ₹77,161"
+    },
+    {
+      "type": "statement",
+      "say": "Velli owes ₹75,010",
+      "text": "Velli owes ₹75,010"
+    },
+    {
+      "type": "statement",
+      "say": "Kaasu's interest: ₹39,087",
+      "text": "Kaasu's interest: ₹39,087"
+    },
+    {
+      "type": "statement",
+      "say": "Velli's interest: ₹33,026",
+      "text": "Velli's interest: ₹33,026"
+    },
+    {
+      "type": "statement",
+      "say": "Velli wins by ₹6,061!",
+      "text": "Velli wins by ₹6,061!"
+    },
+    {
+      "type": "statement",
+      "say": "Kaasu 2 - 1 Velli",
+      "text": "Kaasu 2 - 1 Velli"
+    },
+    {
+      "type": "statement",
+      "say": "Next: no-cost EMI\nor pay full?",
+      "text": "Next: no-cost EMI\nor pay full?"
+    },
+    {
+      "type": "cta",
+      "say": "Velli wins by ₹6,061!",
+      "text": "Velli wins by ₹6,061!"
+    },
+    {
+      "type": "voiceover",
+      "say": "Same debt. One lakh forty thousand.",
+      "text": ""
+    },
+    {
+      "type": "voiceover",
+      "say": "Phone first!",
+      "text": ""
+    },
+    {
+      "type": "voiceover",
+      "say": "Card first.",
+      "text": ""
+    },
+    {
+      "type": "voiceover",
+      "say": "Ten thousand a month. Who wins?",
+      "text": ""
+    },
+    {
+      "type": "voiceover",
+      "say": "Month nine. Kaasu closes a loan!",
+      "text": ""
+    },
+    {
+      "type": "voiceover",
+      "say": "But Kaasu still owes more.",
+      "text": ""
+    },
+    {
+      "type": "voiceover",
+      "say": "Velli wins, by six thousand and sixty-one!",
+      "text": ""
+    },
+    {
+      "type": "voiceover",
+      "say": "Next: no-cost E M I, or pay full?",
+      "text": ""
+    }
+  ],
+  "caption": "Team Kaasu or Team Velli? 🪙\nSame ₹40,000 phone loan + ₹1,00,000 card bill, ₹10,000 a month on both. Kaasu cleared the phone first: ₹39,087 interest. Velli cleared the card first: ₹33,026, so ₹6,061 less.\nExample rates (phone 15%, card 36% a year), card minimum due taken as 5%, phone EMI ₹2,000, no new card spends; fees, tax and rate changes left out.\nFollow RXT for episode 4: no-cost EMI or pay full?\n#RXT #YaaruJeyippa #DebtFree #CreditCard #MoneyTips",
+  "format": "Yaaru jeyippa? (Who wins?): a debt race on a 90s TV game show, Episode 3",
+  "meta": {
+    "topic": "Two debts, the same ₹10,000 a month: clearing the small phone loan first against clearing the costly card bill first",
+    "format": "Yaaru jeyippa? (Who wins?): a debt race on a 90s TV game show, Episode 3",
+    "idea": "Same ₹40,000 phone loan and ₹1,00,000 card bill; Kaasu closes the small one first and celebrates, Velli goes for the costly one and pays ₹6,061 less interest.",
+    "spine": "Kaasu and Velli each owe ₹1,40,000 and each pay ₹10,000 a month to clear it, so Kaasu goes for the small phone loan first and Velli for the costly card bill, so in month 9 Kaasu closes a loan and celebrates, BUT Kaasu still owes ₹77,161 while Velli owes only ₹75,010, because the card kept charging more, so by the end Kaasu has paid ₹39,087 interest and Velli ₹33,026, so Velli wins by ₹6,061.",
+    "hook": "Same ₹1,40,000 debt",
+    "on_screen": [
+      "Episode 3",
+      "Kaasu:\nphone first",
+      "Velli:\ncard first",
+      "₹40,000 phone loan\n+ ₹1,00,000 card bill",
+      "₹10,000 a month each.\nWho wins?",
+      "18 months. Example rates: phone 15%, card 36% a year",
+      "Month 9:\nKaasu closes a loan!",
+      "Kaasu owes ₹77,161",
+      "Velli owes ₹75,010",
+      "Kaasu's interest: ₹39,087",
+      "Velli's interest: ₹33,026",
+      "Velli wins by ₹6,061!",
+      "Kaasu 2 - 1 Velli",
+      "Next: no-cost EMI\nor pay full?"
+    ],
+    "cta": "Velli wins by ₹6,061!",
+    "series": {
+      "winner": "velli",
+      "next": "no-cost EMI or pay full?"
+    },
+    "patterns": [
+      "open-with-a-bold-claim"
+    ],
+    "caption": "Team Kaasu or Team Velli? 🪙\nSame ₹40,000 phone loan + ₹1,00,000 card bill, ₹10,000 a month on both. Kaasu cleared the phone first: ₹39,087 interest. Velli cleared the card first: ₹33,026, so ₹6,061 less.\nExample rates (phone 15%, card 36% a year), card minimum due taken as 5%, phone EMI ₹2,000, no new card spends; fees, tax and rate changes left out.\nFollow RXT for episode 4: no-cost EMI or pay full?\n#RXT #YaaruJeyippa #DebtFree #CreditCard #MoneyTips",
+    "set": "A 90s TV debt-race floor (violet drapes, teal lacquer wall with neon chevrons, two bulb-edged podiums carrying lit debt columns); a pink teleshopping phone showroom with a giant phone on a plinth; a dark counting room with a wall of CRT televisions and two coin towers; a red-and-gold weighing show with a giant brass balance.",
+    "idea_scores": [
+      {
+        "concept": "Two debts, same ₹10,000 a month: Kaasu clears the small phone loan first, Velli the costly card bill first; Velli pays ₹6,061 less.",
+        "scores": {
+          "past_results": 7,
+          "audience_relevance": 9,
+          "trend_fit": 7,
+          "shareability": 8,
+          "save_value": 9,
+          "educational_value": 9,
+          "brand_fit": 10,
+          "growth_potential": 8
+        },
+        "total": 67,
+        "reason": "Both choices feel sensible, Kaasu seems ahead when a loan closes first, and phone EMI plus card bill is everyday for young earners. The series had the last hit (1556 views); no data for debt races."
+      },
+      {
+        "concept": "Home loan bonus: Kaasu lowers the EMI with a ₹2 lakh bonus, Velli keeps the EMI and shortens the tenure.",
+        "scores": {
+          "past_results": 6,
+          "audience_relevance": 6,
+          "trend_fit": 6,
+          "shareability": 6,
+          "save_value": 8,
+          "educational_value": 9,
+          "brand_fit": 9,
+          "growth_potential": 6
+        },
+        "total": 56,
+        "reason": "A big, surprising gap but few of our viewers have a home loan yet. No data."
+      },
+      {
+        "concept": "No-cost EMI with a processing fee against paying the phone in full.",
+        "scores": {
+          "past_results": 6,
+          "audience_relevance": 9,
+          "trend_fit": 7,
+          "shareability": 7,
+          "save_value": 7,
+          "educational_value": 7,
+          "brand_fit": 9,
+          "growth_potential": 7
+        },
+        "total": 59,
+        "reason": "Very relatable but the gap is small; kept as the next episode. No data."
+      }
+    ],
+    "levers": {
+      "hook_type": "relatable situation",
+      "structure": "comparison",
+      "cta_type": "question to comment",
+      "topic_cluster": "debt and loans",
+      "objective": "educate",
+      "test": "Camera test: cutting pace fast, a new shot about every 1.6 s.",
+      "opportunity": null
+    },
+    "film": {
+      "plan": {
+        "open": "The studio crash zoom onto both coins, each with a phone column and a card column above its head, under the shared sum.",
+        "places": "Race floor (the choice), phone showroom (month 9), counting room (interest), weighing show (the answer), then the race floor again.",
+        "energy": "Hook, two quick picks, months ticking off the columns, Kaasu's celebration, the turn, coins stacking up, the balance tips, the score.",
+        "look": "Kaasu always left and gold, Velli always right and silver; blue blocks are the phone loan, red blocks the card bill; then the taller coin tower.",
+        "end": "Back on the race floor with every debt column gone, the new score, and a new phone rising for the next race."
+      },
+      "places": [
+        {
+          "id": "floor",
+          "what": "a 90s race show: violet drapes, teal lacquer flats with neon chevrons and rings, a round stage with running bulbs, two podiums carrying lit debt columns, television racks, a studio camera and the crew's things"
+        },
+        {
+          "id": "shop",
+          "what": "a teleshopping phone showroom: pink lightbox walls, a giant phone with a neon tick on a plinth, shelves, ribboned boxes, plants, confetti"
+        },
+        {
+          "id": "count",
+          "what": "a dark counting room: a wall of fifteen televisions, a button console, oak slats, gear shelves, a round table with two towers of coins"
+        },
+        {
+          "id": "scale",
+          "what": "a weighing show: red velvet, neon rings, a giant brass balance with a tower of coins on each pan, a treasure chest, vases and televisions"
+        }
+      ],
+      "shots": [
+        {
+          "t": 0.0,
+          "place": "floor",
+          "shot": "full, both coins, studio crash zoom",
+          "why": "hook: the sum and both choices"
+        },
+        {
+          "t": 1.6,
+          "place": "floor",
+          "shot": "medium on Kaasu, slow truck",
+          "why": "phone first"
+        },
+        {
+          "t": 3.3,
+          "place": "floor",
+          "shot": "medium on Velli, slow arc",
+          "why": "card first"
+        },
+        {
+          "t": 4.8,
+          "place": "floor",
+          "shot": "wide, high crane down",
+          "why": "months tick off the columns"
+        },
+        {
+          "t": 6.5,
+          "place": "shop",
+          "shot": "full, pedestal up",
+          "why": "month 9: a loan closes"
+        },
+        {
+          "t": 7.95,
+          "place": "shop",
+          "shot": "close on Kaasu, push in",
+          "why": "the celebration stops"
+        },
+        {
+          "t": 9.4,
+          "place": "shop",
+          "shot": "medium, low angle, both",
+          "why": "re-hook: who still owes more"
+        },
+        {
+          "t": 10.85,
+          "place": "count",
+          "shot": "full, small crane up, defocus in",
+          "why": "the interest, coin by coin"
+        },
+        {
+          "t": 12.85,
+          "place": "scale",
+          "shot": "wide, slow push",
+          "why": "the balance tips: the answer"
+        },
+        {
+          "t": 14.4,
+          "place": "scale",
+          "shot": "close, low angle on Velli",
+          "why": "Velli has the power now"
+        },
+        {
+          "t": 15.85,
+          "place": "floor",
+          "shot": "full, slow truck, through a dip",
+          "why": "the new score"
+        },
+        {
+          "t": 17.35,
+          "place": "floor",
+          "shot": "wide, small pull back",
+          "why": "next race, back to the first frame"
+        }
+      ],
+      "choices": {
+        "test": "done: 12 shots in 19 s, one about every 1.6 s; only the coin count holds 2 s so both interest lines can be read",
+        "why": "Quick vision-mixer cuts turn an EMI sum into a race, with no whip, push or smash, and the one low angle saved for the turn and the winner."
+      }
+    },
+    "timeline": {
+      "duration": 19.0,
+      "bpm": 80,
+      "music": {
+        "track": "blessed"
+      },
+      "cover": 1.4,
+      "events": [
+        {
+          "t": 0.0,
+          "kind": "boom",
+          "gain": 0.6
+        },
+        {
+          "t": 0.8,
+          "kind": "whoosh",
+          "gain": 0.35
+        },
+        {
+          "t": 0.9,
+          "kind": "impact",
+          "gain": 0.45
+        },
+        {
+          "t": 1.6,
+          "kind": "whoosh",
+          "gain": 0.3
+        },
+        {
+          "t": 2.15,
+          "kind": "pop"
+        },
+        {
+          "t": 2.55,
+          "kind": "ding",
+          "gain": 0.4
+        },
+        {
+          "t": 3.35,
+          "kind": "pop"
+        },
+        {
+          "t": 4.65,
+          "kind": "ding",
+          "gain": 0.6
+        },
+        {
+          "t": 5.0,
+          "kind": "tick"
+        },
+        {
+          "t": 5.2,
+          "kind": "tick"
+        },
+        {
+          "t": 5.4,
+          "kind": "tick"
+        },
+        {
+          "t": 5.6,
+          "kind": "tick"
+        },
+        {
+          "t": 5.8,
+          "kind": "tick"
+        },
+        {
+          "t": 6.0,
+          "kind": "tick"
+        },
+        {
+          "t": 6.2,
+          "kind": "tick"
+        },
+        {
+          "t": 6.4,
+          "kind": "whoosh",
+          "gain": 0.6
+        },
+        {
+          "t": 7.1,
+          "kind": "cash"
+        },
+        {
+          "t": 7.3,
+          "kind": "boing",
+          "gain": 0.6
+        },
+        {
+          "t": 8.65,
+          "kind": "scratch",
+          "gain": 0.6
+        },
+        {
+          "t": 8.9,
+          "kind": "impact",
+          "gain": 0.45
+        },
+        {
+          "t": 9.4,
+          "kind": "riser",
+          "len": 1.4,
+          "gain": 0.45
+        },
+        {
+          "t": 10.75,
+          "kind": "whoosh",
+          "gain": 0.6
+        },
+        {
+          "t": 11.0,
+          "kind": "clink",
+          "gain": 0.5
+        },
+        {
+          "t": 11.3,
+          "kind": "clink",
+          "gain": 0.5
+        },
+        {
+          "t": 11.6,
+          "kind": "clink",
+          "gain": 0.5
+        },
+        {
+          "t": 11.9,
+          "kind": "clink",
+          "gain": 0.5
+        },
+        {
+          "t": 12.2,
+          "kind": "thunk"
+        },
+        {
+          "t": 12.75,
+          "kind": "whoosh",
+          "gain": 0.6
+        },
+        {
+          "t": 13.1,
+          "kind": "reveal"
+        },
+        {
+          "t": 13.15,
+          "kind": "boom",
+          "gain": 0.65
+        },
+        {
+          "t": 13.4,
+          "kind": "cash"
+        },
+        {
+          "t": 14.4,
+          "kind": "pop",
+          "gain": 0.5
+        },
+        {
+          "t": 15.75,
+          "kind": "whoosh",
+          "gain": 0.5
+        },
+        {
+          "t": 15.9,
+          "kind": "ding"
+        },
+        {
+          "t": 16.3,
+          "kind": "pop"
+        },
+        {
+          "t": 17.55,
+          "kind": "thunk",
+          "gain": 0.7
+        }
+      ],
+      "voice": [
+        {
+          "t": 0.1,
+          "say": "Same debt. One lakh forty thousand."
+        },
+        {
+          "t": 2.55,
+          "who": "kaasu",
+          "say": "Phone first!"
+        },
+        {
+          "t": 3.5,
+          "who": "velli",
+          "say": "Card first."
+        },
+        {
+          "t": 4.6,
+          "say": "Ten thousand a month. Who wins?"
+        },
+        {
+          "t": 6.75,
+          "say": "Month nine. Kaasu closes a loan!"
+        },
+        {
+          "t": 9.1,
+          "say": "But Kaasu still owes more."
+        },
+        {
+          "t": 12.95,
+          "say": "Velli wins, by six thousand and sixty-one!"
+        },
+        {
+          "t": 16.15,
+          "say": "Next: no-cost E M I, or pay full?"
+        }
+      ]
+    }
+  }
+}
