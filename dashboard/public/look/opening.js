@@ -184,7 +184,7 @@
   function frame(now) {
     if (!running) return;
     if (!onScreen || document.hidden || !landing()) { running = false; return; }
-    var raw = (now - last) / 1000 || 0.016, dt = Math.min(0.05, raw); last = now; clock += dt;
+    var raw = (now - last) / 1000 || 0.016, dt = Math.max(0, Math.min(0.05, raw)); last = now; clock += dt;   // never backwards: after a long wait the browser hands out a frame time from before the wake
     var k = function (s) { return 1 - Math.exp(-dt / s); };
     var want = clamp(-hero.getBoundingClientRect().top / (H * 0.84), 0, 1);
     scrollP += (want - scrollP) * k(0.09);
