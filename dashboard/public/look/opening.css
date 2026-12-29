@@ -95,6 +95,7 @@ html.print-live .chapter--hero { --above: 88svh; }
 .turn canvas { --r: 370; left: calc(var(--r) * -1 * var(--u)); top: calc(var(--r) * -1 * var(--u)); width: calc(var(--r) * 2 * var(--u)); height: calc(var(--r) * 2 * var(--u)); max-width: none; animation: wheel 260s linear infinite; }
 .turn--ochre canvas { --r: 338; } .turn--green canvas { --r: 232; animation-direction: reverse; animation-duration: 190s; }
 @keyframes wheel { to { transform: rotate(360deg); } }
+html:not(.print-live) .press { position: relative; }                  /* at rest, the portrait leaves with its page */
 .rim { left: calc(-404 * var(--u)); top: calc(-404 * var(--u)); width: calc(808 * var(--u)); height: calc(808 * var(--u)); max-width: none; }
 /* the capsule lies along its own axis; the halves slide on it */
 .capsule { --part: 66; left: calc(-6 * var(--u)); top: calc(-30 * var(--u)); width: 0; height: 0; transform: rotate(-34.4deg); }
@@ -224,7 +225,7 @@ html.loader-on body.landing .appear { animation-delay: calc(var(--d, 0.05s) + 0.
   html.print-live .hero-more { margin-top: 92svh; }
   .hero-more { position: relative; inset: auto; z-index: 5; height: auto; padding: 42px 20px 92px; background: var(--plate-green); color: var(--light); display: grid; gap: 24px; }
   .hero-more .badge, .hero-more .lede, .hero-more .rx-meta, .hero-more .scroll-cue { position: static; width: auto; opacity: 1; visibility: visible !important; color: var(--light); }
-  .hero-more .badge { font-size: 13.5px; white-space: normal; } .hero-more .badge i { color: #d9b25e; }
+  .hero-more .badge { font-size: min(13.5px, 3.28vw); white-space: nowrap; } .hero-more .badge i { color: #d9b25e; }
   .hero-more .lede { font-size: 22px; line-height: 1.34; font-weight: 420; }
   .hero-more .rx-meta { font-size: 14px; border-top: 1px solid rgba(243, 235, 216, 0.35); }
   .hero-more .rx-meta > span { grid-template-columns: 4.6em 1fr; padding: 11px 0; border-bottom: 1px solid rgba(243, 235, 216, 0.35); }
