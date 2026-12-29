@@ -19,7 +19,7 @@
     posts.forEach(function (p) { var r = slots.indexOf(p.slot), k = p.day + "|" + r; (rooms[k] = rooms[k] || []).push(p); });
     var petals = posts.map(function (p, i) {
       var r = slots.indexOf(p.slot), room = rooms[p.day + "|" + r], at = room.indexOf(p), n = room.length, ring = r < 0 ? R.rim : R.of[r], d = Math.round((Date.parse(p.day) - first) / DAY);
-      return { i: i, p: p, mid: ring.mid, amp: ring.amp * (p.reel || r < 0 ? 1 : 0.92), a: -Math.PI / 2 + (d + (at + 0.5) / n) / turn * TAU, half: Math.PI / turn / n * 1.1, ink: r < 0 ? "red" : p.reel ? "green" : "gold", lines: r < 0 ? 8 : p.reel ? 13 : 12, waves: r < 0 || p.reel ? 2 : 3 };
+      return { i: i, p: p, mid: ring.mid, amp: ring.amp * (p.reel || r < 0 ? 1 : 0.92), a: -Math.PI / 2 + (d + (at + 0.5) / n) / turn * TAU, half: Math.PI / turn / n * 1.1, ink: r < 0 ? "red" : p.reel ? "green" : "gold", lines: n > 2 || r < 0 ? 9 : p.reel ? 13 : 12, waves: n > 2 ? 1 : r < 0 || p.reel || n > 1 ? 2 : 3 };
     });
     return { petals: petals, rings: R, turn: turn, first: first };
   }
