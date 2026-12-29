@@ -11,7 +11,7 @@
         var m = v.match(/(\d+)x(\d+)(?:@(\d+)|~(\w+)\.(-?\d+))?([rc]*)/), d = document.createElement("div"), f = document.createElement("iframe");
         d.style.width = m[1] * s + "px"; d.style.height = m[2] * s + "px"; f.width = m[1]; f.height = m[2]; f.style.width = m[1] + "px"; f.style.height = m[2] + "px"; f.style.transform = "scale(" + s + ")";
         f.srcdoc = m[6].indexOf("r") < 0 ? t : t.replace("<head>", '<head><script src="/zz-still.js"></script>').replace(/<link rel="stylesheet" href="([^"]+)">/g, function (a, h) { return "<style>" + (sheets[h] || "") + "</style>"; }); d.appendChild(f); document.body.appendChild(d);
-        f.onload = function () { var st = f.contentDocument.createElement("style"); st.textContent = "html{scrollbar-width:none;scroll-behavior:auto!important}"; f.contentDocument.head.appendChild(st);
+        f.onload = function () { var st = f.contentDocument.createElement("style"); st.textContent = "html{scrollbar-width:none;scroll-behavior:auto!important}" + (q.get("hide") ? q.get("hide").split(",").map(function (h) { return "." + h; }).join(",") + "{display:none!important}" : ""); f.contentDocument.head.appendChild(st);
           var go = function () { var y = Number(m[3] || 0), e = m[4] && f.contentDocument.getElementById(m[4]); if (e) y = e.getBoundingClientRect().top + f.contentWindow.scrollY + Number(m[5]); f.contentWindow.scrollTo(0, y); }; [900, 2200, 3600].forEach(function (w) { setTimeout(go, w); });
           if (m[6].indexOf("c") >= 0) setTimeout(function () { f.contentDocument.querySelector(".header-cta").click(); }, 1500); };
       });
