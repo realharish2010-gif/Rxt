@@ -52,8 +52,10 @@
   parts.push({ on: true, step: header });
   if (!still) {
     root.classList.add("sheets-live");
-    var ink = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { ($("[data-cut]", e.target) || e.target.closest("[data-cut]") || e.target).classList.add("inked"); ink.unobserve(e.target); } }); }, { rootMargin: "0px 0px -16% 0px", threshold: 0.15 });
-    all("[data-cut], .den").forEach(function (h) { ink.observe(h.closest(".reels-head") || h.closest(".handover-copy") && $(".cut", h) || h); });      // the title beside the hands has no height of its own, so its big word is watched instead: it prints even after a jump down the page
+    var printed = function (es, io) { es.forEach(function (e) { if (e.isIntersecting) { ($("[data-cut]", e.target) || e.target.closest("[data-cut]") || e.target).classList.add("inked"); io.unobserve(e.target); } }); };
+    var ink = new IntersectionObserver(printed, { rootMargin: "0px 0px -16% 0px", threshold: 0.15 }), low = new IntersectionObserver(printed, { threshold: 0.5 });
+    // the title beside the hands has no height of its own and its big word sits low on a held sheet: the word itself is watched, so it prints when it is seen, and after a jump down the page too
+    all("[data-cut], .den").forEach(function (h) { if (h.closest(".handover-copy")) low.observe($(".cut", h) || h); else ink.observe(h.closest(".reels-head") || h); });
   }
 
   // ------------------------------------------------------------ the formula and its lamp
