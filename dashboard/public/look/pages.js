@@ -3,6 +3,7 @@
 // each page works the same without it, and people who ask for less motion get the finished print, still.
 //  1 a rosette that is alive  2 small things every page shares  3 New post: the press  4 Queue: the long sheet
 //  5 Slots: the sundial  6 Genres: the giant seal  7 Music: the gold line  8 Styles: the curtains
+//  9 Posts: the skyline  10 Analytics: the horizon  11 Learning: the scales
 (function () {
   "use strict";
   var K = window.rxtDesk, H = window.rxtHand; if (!K || !H || window.rxtPage) return;
@@ -212,10 +213,110 @@
     var old = $(".st-shut", box); if (old) old.remove(); var shut = make("i", "st-shut"); shut.innerHTML = "<i></i><i></i>"; box.appendChild(shut); setTimeout(function () { shut.remove(); }, 620); say.classList.remove("just"); void say.offsetWidth; say.classList.add("just"); setTimeout(function () { say.classList.remove("just"); }, 620);
   };
 
+  // ================================================================ 9 Posts: the skyline
+  // One hill for every post, exactly as high as what it reached, oldest to newest. Filter the album and the hills move over to the posts that are left.
+  // Point at a hill and its stamp lifts; point at a stamp and the mark goes to its hill. A press opens the post.
+  function plate(box) { var cv = $("canvas", box), w = box.clientWidth, h = box.clientHeight, d = Math.min(2, K.dpr()); if (cv.width !== Math.round(w * d) || cv.height !== Math.round(h * d)) { cv.width = Math.round(w * d); cv.height = Math.round(h * d); } var g = cv.getContext("2d"); g.setTransform(d, 0, 0, d, 0, 0); g.clearRect(0, 0, w, h); g.lineJoin = "round"; return { g: g, w: w, h: h, d: d, cv: cv }; }
+  function pin(box, x, y, drop, html, rest) { var b = $(".po-mark", box), w = box.clientWidth; b.style.translate = x.toFixed(1) + "px " + y.toFixed(1) + "px"; b.style.setProperty("--drop", Math.max(0, drop - 8).toFixed(0)); b.style.setProperty("--side", clamp((x + 40) / (w + 40), x < 130 ? 0.06 : 0.3, x > w - 140 ? 0.96 : 0.7).toFixed(2)); if (b._h !== html) { b._h = html; $("span", b).innerHTML = html; } b.classList.toggle("rest", !!rest); b.classList.add("on"); }
+  var say = function (n) { return Number(n || 0).toLocaleString("en-IN"); }, plain = function (t) { return String(t || "").replace(/[<&]/g, function (c) { return c === "<" ? "&lt;" : "&amp;"; }); };
+  window.rxtSky = function () {
+    var box = $(".po-sky", page); if (!box || !box.rxt || !box.clientWidth) return; var me = box._sky, N = 300, i, fresh = !me; if (!me) { me = box._sky = { cur: new Array(N + 1).fill(0), hot: -1 }; wire(); }
+    me.pts = box.rxt[0].slice().sort(function (a, b) { return a.at < b.at ? -1 : a.at > b.at ? 1 : 0; }); me.open = box.rxt[1]; me.hot = -1;
+    var p = me.pts, n = p.length, max = Math.max.apply(null, p.map(function (x) { return x.r; }).concat(1)), to = [];
+    for (i = 0; i <= N; i++) { if (!n) { to.push(0); continue; } var t = (i / N * (n + 1)) - 1, a = Math.floor(t), f = t - a, q = f * f * (3 - 2 * f), v = function (k) { return k < 0 || k >= n ? 0.05 : p[k].r / max; }; to.push(v(a) + (v(a + 1) - v(a)) * q); }
+    me.max = max; me.top = p.reduce(function (m, x, k) { return x.r > (p[m] || { r: -1 }).r ? k : m; }, 0); var from = me.cur.slice(), t0 = performance.now(), D = fresh && first() ? 900 : fresh ? 380 : 420, token = me.run = {};
+    $(".po-mark", box).classList.remove("on");
+    (function step(now) { if (me.run !== token || !box.isConnected) return; var k = still() ? 1 : clamp((now - t0) / D, 0, 1); me.cur = to.map(function (y, j) { var o = fresh ? clamp(k * 1.7 - j / N * 0.7, 0, 1) : k; return from[j] + (y - from[j]) * ease(o); }); paint(k === 1); if (k < 1) requestAnimationFrame(step); else mark(-1); })(t0 + (still() ? D : 0));
+    function paint(done) {
+      var P = plate(box), g = P.g, w = P.w, h = P.h, ink = inks(box), base = h - 9, H = h - (small.matches ? 54 : 70), L = small.matches ? 13 : 19, k, j; me.w = w; me.h = h; me.base = base; me.H = H;
+      for (k = L; k >= 0; k--) { var q = 1 - k / L; g.beginPath(); for (j = 0; j <= N; j++) { var y = base - me.cur[j] * H * Math.pow(q, 1.12) - 1; if (j) g.lineTo(j / N * w, y); else g.moveTo(0, y); } g.strokeStyle = k ? ink.leaf : ink.green; g.lineWidth = k ? 1.15 : 2.6; g.stroke(); }
+      if (done && !still()) { var glow = $(".po-glow", box); if (glow) glow.remove(); glow = make("i", "po-glow"); var c = make("canvas", ""); c.width = P.cv.width; c.height = P.cv.height; var z = c.getContext("2d"); z.drawImage(P.cv, 0, 0); z.globalCompositeOperation = "source-in"; z.fillStyle = ink.gold; z.fillRect(0, 0, c.width, c.height); glow.appendChild(c); box.insertBefore(glow, $(".po-mark", box)); }
+    }
+    function mark(i) { var n = me.pts.length; if (!n) return; var rest = i < 0, k = rest ? me.top : i, p = me.pts[k], y = me.base - p.r / me.max * me.H; pin(box, (k + 1) / (n + 1) * me.w, y, me.base - y, "<b>" + say(p.r) + "</b><em>" + plain(p.t) + "</em>", rest); if (me.lit) me.lit.classList.remove("lit"); me.lit = rest ? null : $('.po-sheet .post-card[data-key="' + p.key + '"]', page); if (me.lit) me.lit.classList.add("lit"); }
+    function wire() {
+      var near = function (e) { var r = box.getBoundingClientRect(); return clamp(Math.round((e.clientX - r.left) / r.width * (me.pts.length + 1)) - 1, 0, me.pts.length - 1); }, go = function (e) { if (!me.pts.length) return; var k = near(e); if (k !== me.hot) { me.hot = k; mark(k); } };
+      box.addEventListener("pointermove", go, { passive: true }); box.addEventListener("pointerdown", go, { passive: true }); box.addEventListener("pointerleave", function (e) { if (e.pointerType !== "mouse") return; me.hot = -1; mark(-1); });
+      var touch = false; box.addEventListener("pointerup", function (e) { touch = e.pointerType !== "mouse"; }); box.addEventListener("click", function (e) { if (!me.pts.length) return; var k = near(e); if (touch && me.held !== k) { me.held = k; return; } me.open(me.pts[k].key); });
+      var grid = $(".po-sheet", page); if (grid) { grid.addEventListener("pointerover", function (e) { if (e.pointerType !== "mouse") return; var c = e.target.closest(".post-card"), k = c ? me.pts.map(function (x) { return x.key; }).indexOf(c.dataset.key) : -1; if (k !== me.hot) { me.hot = k; mark(k); } }); grid.addEventListener("pointerleave", function () { me.hot = -1; mark(-1); }); }
+      me.again = function () { me.run = {}; paint(true); mark(-1); };
+    }
+  };
+
+  // ================================================================ 10 Analytics: the horizon
+  // The account's own days, as the page has them already: a bar for the reach of each day, a red line for the followers.
+  window.rxtHorizon = function () {
+    var box = $(".an-horizon", page); if (!box || !box.rxt || !box.clientWidth) return; var pts = box.rxt, n = pts.length, me = box._sky; if (n < 2) { box.hidden = true; return; } box.hidden = false; if (me) { me.again(); return; } me = box._sky = {};
+    var R = Math.max.apply(null, pts.map(function (p) { return p.reach || 0; }).concat(1)), fs = pts.map(function (p) { return p.followers; }).filter(function (x) { return x !== undefined && x !== null; }), lo = Math.min.apply(null, fs), hi = Math.max.apply(null, fs), t0 = performance.now(), D = first() ? 900 : 400;
+    var X = function (i) { return (i + 0.5) / n * me.w; }, YF = function (p) { return me.h * 0.62 - (hi > lo ? (p.followers - lo) / (hi - lo) : 0.5) * me.h * 0.4; };
+    $("small", box).innerHTML = (fs.length ? "<span><u></u>Followers " + say(fs[fs.length - 1]) + "</span>" : "") + "<span><i></i>Reach, day by day</span>";
+    function paint(k) {
+      var P = plate(box), g = P.g, w = P.w, h = P.h, bw = w / n * 0.72, amber = K.dark() ? "#e3bd6c" : "#7a4a08", red = K.dark() ? "#ef9576" : "#9c3f27"; me.w = w; me.h = h;
+      pts.forEach(function (p, i) { var u = still() ? 1 : ease(clamp(k * 1.8 - i / n * 0.8, 0, 1)), H = (p.reach || 0) / R * h * 0.66 * u, x0 = X(i) - bw / 2; g.beginPath(); for (var x = 0; x <= bw; x += 4) { g.moveTo(x0 + x, h); g.lineTo(x0 + x, h - H); } g.strokeStyle = amber; g.globalAlpha = i === me.hot ? 0.95 : 0.5; g.lineWidth = 1.25; g.stroke(); g.globalAlpha = 1; });
+      if (fs.length > 1) { g.beginPath(); var on = false, end = (still() ? 1 : ease(clamp(k * 1.25 - 0.25, 0, 1))) * (n - 1); pts.forEach(function (p, i) { if (p.followers === undefined || p.followers === null || i > end + 1) return; var x = X(i), y = YF(p); if (i > end) { var q = pts[i - 1], f = end - (i - 1); x = X(i - 1) + (x - X(i - 1)) * f; y = YF(q) + (y - YF(q)) * f; } if (on) g.lineTo(x, y); else g.moveTo(x, y); on = true; }); g.strokeStyle = red; g.lineWidth = 3.2; g.stroke(); }
+    }
+    function mark(i) { me.hot = i; paint(1); if (i < 0) { $(".po-mark", box).classList.remove("on"); return; } var p = pts[i], has = p.followers !== undefined && p.followers !== null, y = has ? YF(p) : me.h - p.reach / R * me.h * 0.66; pin(box, X(i), y, me.h - y, "<b>" + plain(p.day) + "</b>" + say(p.reach) + " reached" + (has ? ", " + say(p.followers) + " followers" : "")); }
+    var over = function (e) { var r = box.getBoundingClientRect(), k = clamp(Math.floor((e.clientX - r.left) / r.width * n), 0, n - 1); if (k !== me.hot) mark(k); }, head = box.closest(".pl-head");
+    me.hot = -1; me.again = function () { paint(1); };
+    head.addEventListener("pointermove", function (e) { var r = box.getBoundingClientRect(); if (e.clientX < r.left) { if (me.hot >= 0) mark(-1); } else over(e); }, { passive: true }); head.addEventListener("pointerdown", function (e) { var r = box.getBoundingClientRect(); if (e.clientX >= r.left && e.clientY >= r.top) over(e); }, { passive: true }); head.addEventListener("pointerleave", function () { if (me.hot >= 0) mark(-1); });
+    (function step(now) { if (!box.isConnected || me.hot >= 0) return; var k = still() ? 1 : clamp((now - t0) / D, 0, 1); paint(k); if (k < 1) requestAnimationFrame(step); })(t0 + (still() ? D : 0));
+  };
+
+  // ================================================================ 11 Learning: the scales
+  // One coin for every Reel behind a pattern: what the bot leans into on the left pan, what it eases off on the right. They are real scales:
+  // the side with more Reels behind it hangs lower, and a pan you push down swings back.
+  window.rxtScales = function () {
+    var box = $(".ln-scales", page); if (!box || !box.rxt || !box.clientWidth) return; if (box._sky) { box._sky.again(); return; }
+    var L = box.rxt[0], R = box.rxt[1], me = box._sky = {}, sum = function (a) { return a.reduce(function (x, y) { return x + y; }, 0); }, all0 = sum(L) + sum(R), quick = !first(), shown = still() ? 1e9 : 0, th = 0, om = 0, pull = 0, raf = 0, last = 0, t0 = 0, hot = "", MAX = 0.215;
+    var order = []; [L, R].forEach(function (side, s) { side.forEach(function (n, i) { for (var k = 0; k < n; k++) order.push([s, i, k]); }); }); order.sort(function (a, b) { return a[2] - b[2] || a[0] - b[0] || a[1] - b[1]; });
+    var gap = quick ? 7 : Math.max(9, Math.min(46, 900 / Math.max(1, order.length))), FALL = 210;
+    function count(ms) { var c = [L.map(function () { return 0; }), R.map(function () { return 0; })], air = []; order.forEach(function (o, i) { var t = (ms - i * gap) / FALL; if (t >= 1) c[o[0]][o[1]]++; else if (t > 0) air.push([o, t]); }); return { c: c, air: air }; }
+    function paint(now) {
+      var P = plate(box), g = P.g, w = P.cv.clientWidth, h = P.cv.clientHeight; P.cv.width = Math.round(w * P.d); P.cv.height = Math.round(h * P.d); g.setTransform(P.d, 0, 0, P.d, 0, 0); g.lineJoin = "round"; g.lineCap = "round";
+      var gold = "#e3bd6c", deep = "#a8741f", light = "#f3ebd8", night = "#0a3324", cx = w / 2, py = h * 0.105, A = w * 0.345, S = h * 0.36, pw = Math.min(w * 0.155, h * 0.29), foot = h - (small.matches ? 34 : 66), i, k; me.g = { cx: cx, py: py, A: A, S: S, pw: pw, w: w };
+      // the pillar and its foot
+      g.strokeStyle = gold; g.lineWidth = 1.5; g.beginPath(); for (i = -4; i <= 4; i++) { g.moveTo(cx + i * 3.4, py + 8); g.lineTo(cx + i * 3.4, foot - 30); } g.stroke();
+      [[0.055, 30, 9], [0.1, 20, 11], [0.155, 8, 20]].forEach(function (r) { var bw = Math.max(44, w * r[0]), y = foot - r[1]; g.fillStyle = night; g.fillRect(cx - bw, y, bw * 2, r[2]); g.beginPath(); for (k = 0; k <= r[2]; k += 3.2) { g.moveTo(cx - bw, y + k); g.lineTo(cx + bw, y + k); } g.strokeStyle = gold; g.lineWidth = 1.4; g.stroke(); });
+      var state = count(shown), ends = [[cx - A * Math.cos(th), py + A * Math.sin(th)], [cx + A * Math.cos(th), py - A * Math.sin(th)]];
+      // the beam: nine lines that meet at its tips
+      for (i = -4; i <= 4; i++) { g.beginPath(); g.moveTo(ends[0][0], ends[0][1]); g.quadraticCurveTo(cx + Math.sin(th) * i * 3.2, py + i * 3.4, ends[1][0], ends[1][1]); g.strokeStyle = Math.abs(i) === 4 ? gold : i % 2 ? deep : gold; g.lineWidth = 1.5; g.stroke(); }
+      g.beginPath(); g.arc(cx, py, 17, 0, TAU); g.fillStyle = night; g.fill(); g.strokeStyle = gold; g.lineWidth = 2; g.stroke(); g.beginPath(); g.arc(cx, py, 7, 0, TAU); g.fillStyle = gold; g.fill(); g.beginPath(); g.moveTo(cx, py - 17); g.lineTo(cx + Math.sin(-th) * 26, py - 17 - 24 * Math.cos(th)); g.strokeStyle = light; g.lineWidth = 2.4; g.stroke();
+      ends.forEach(function (e, s) {
+        var lag = clamp(-om * 0.05, -0.1, 0.1) * (s ? -1 : 1), bx = e[0] + Math.sin(lag) * S, by = e[1] + S * Math.cos(lag), ry = pw * 0.13, side = s ? R : L, lit = hot[0] === "lr"[s];
+        g.strokeStyle = gold; g.lineWidth = 1.2; g.beginPath(); [-1, 1].forEach(function (q) { g.moveTo(e[0], e[1]); g.lineTo(bx + q * pw * 0.96, by); }); g.stroke(); g.beginPath(); g.arc(e[0], e[1], 5, 0, TAU); g.fillStyle = gold; g.fill();
+        // the pan: behind, then the coins, then the bowl in front
+        g.beginPath(); g.ellipse(bx, by, pw, ry, 0, 0, TAU); g.fillStyle = "rgba(4, 24, 16, 0.72)"; g.fill(); g.lineWidth = 2.2; g.strokeStyle = gold; g.stroke();
+        var rows = side.length, r = Math.min(pw * 0.34, pw * 0.86 / Math.max(1, rows)), top = Math.max.apply(null, side.concat(1)), t = Math.min(r * 0.22, (S * 0.8) / top), er = r * 0.27, pal = s ? [light, "#0b4a33", "#d9cfb2"] : ["#d9ac50", "#5a3806", "#e9c56f"];
+        side.forEach(function (n, j) {
+          var x = bx + (j - (rows - 1) / 2) * r * 2.12, y0 = by + ry * 0.3 - (j % 2 ? r * 0.12 : 0), up = hot === "lr"[s] + j ? 5 : 0, have = state.c[s][j], q; for (q = 0; q < have; q++) coin(x + Math.sin(q * 2.3 + j) * 0.8, y0 - q * t - (q === have - 1 ? up : 0), r, er, t, pal, q === have - 1);
+          state.air.forEach(function (a) { if (a[0][0] === s && a[0][1] === j) { var f = a[1] * a[1]; coin(x, y0 - a[0][2] * t - (1 - f) * h * 0.34, r, er, t, pal, true); } });
+        });
+        for (k = 0; k < 9; k++) { var u = k / 8, d = pw * (1 - u * 0.62), dy = by + pw * 0.3 * Math.sin(u * 1.45); g.beginPath(); g.ellipse(bx, dy, d, ry * (1 - u * 0.3), 0, 0, Math.PI); if (!k) { g.save(); g.beginPath(); g.ellipse(bx, by, pw, ry, 0, 0, Math.PI); g.bezierCurveTo(bx - pw * 0.8, by + pw * 0.34, bx + pw * 0.8, by + pw * 0.34, bx + pw, by); g.fillStyle = night; g.fill(); g.restore(); g.beginPath(); g.ellipse(bx, dy, d, ry, 0, 0, Math.PI); } g.strokeStyle = k % 2 ? deep : lit ? light : gold; g.lineWidth = k ? 1.3 : 2.4; g.stroke(); }
+        g.beginPath(); g.moveTo(bx - pw * 0.38, by + pw * 0.3); g.lineTo(bx + pw * 0.38, by + pw * 0.3); g.strokeStyle = gold; g.lineWidth = 3; g.stroke();
+      });
+      function coin(x, y, r, er, t, c, face) { g.beginPath(); g.ellipse(x, y, r, er, 0, 0, Math.PI); g.lineTo(x - r, y - t); g.ellipse(x, y - t, r, er, 0, Math.PI, 0, true); g.closePath(); g.fillStyle = c[0]; g.fill(); g.strokeStyle = c[1]; g.lineWidth = 0.9; g.stroke(); if (t > 3) { g.beginPath(); for (var a = 1; a < 12; a++) { var q = Math.PI * a / 12, x1 = x + r * Math.cos(q), y1 = y + er * Math.sin(q); g.moveTo(x1, y1); g.lineTo(x1, y1 - t * 0.55); } g.stroke(); } if (!face) return; g.beginPath(); g.ellipse(x, y - t, r, er, 0, 0, TAU); g.fillStyle = c[2]; g.fill(); g.lineWidth = 1.2; g.stroke(); [0.78, 0.5].forEach(function (z) { g.beginPath(); g.ellipse(x, y - t, r * z, er * z, 0, 0, TAU); g.lineWidth = 0.9; g.stroke(); }); }
+    }
+    function loop(now) {
+      raf = 0; if (!box.isConnected) return; if (!t0) t0 = now; var dt = Math.min(0.032, (now - (last || now)) / 1000 || 0.016); last = now; if (shown < 1e9) { shown = now - t0; if (shown > order.length * gap + FALL + 50) shown = 1e9; }
+      var c = shown >= 1e9 ? [sum(L), sum(R)] : count(shown).c.map(sum), rest = all0 ? clamp((c[0] - c[1]) / Math.max(4, c[0] + c[1]), -1, 1) * MAX : 0;
+      om += ((rest - th) * 46 - om * 3.1 + pull) * dt; th = clamp(th + om * dt, -0.33, 0.33); paint(now);
+      if (shown < 1e9 || pull || Math.abs(om) > 0.002 || Math.abs(rest - th) > 0.002) raf = requestAnimationFrame(loop); else last = 0;
+    }
+    function go() { if (!raf && !document.hidden) { last = 0; raf = requestAnimationFrame(loop); } }
+    if (still()) { th = all0 ? clamp((sum(L) - sum(R)) / Math.max(4, all0), -1, 1) * MAX : 0; paint(0); } else if (small.matches && "IntersectionObserver" in window) { paint(0); new IntersectionObserver(function (l, io) { if (l[0].isIntersecting) { io.disconnect(); go(); } }, { threshold: 0.4 }).observe(box); } else go();
+    me.again = function () { paint(0); };
+    // push a pan down, let it go
+    var side = function (e) { var r = $("canvas", box).getBoundingClientRect(); return e.clientX - r.left < r.width / 2 ? 1 : -1; }, off = function () { if (pull) { pull = 0; box.classList.remove("held"); go(); } };
+    box.addEventListener("pointerdown", function (e) { if (still()) return; pull = side(e) * 20; box.classList.add("held"); go(); }); ["pointerup", "pointercancel", "pointerleave"].forEach(function (t) { box.addEventListener(t, off); });
+    [["l", ".ln-lean .calls li"], ["r", ".ln-ease .calls li"]].forEach(function (s) { all(s[1], page).forEach(function (li, i) { li.addEventListener("pointerenter", function () { hot = s[0] + i; if (still()) paint(0); else { om += s[0] === "l" ? 0.12 : -0.12; go(); } }); li.addEventListener("pointerleave", function () { hot = ""; if (still()) paint(0); else go(); }); }); });
+  };
+  // the three of them are drawn again when the light changes or the window does
+  var redo = 0, again = function () { clearTimeout(redo); redo = setTimeout(function () { [".po-sky", ".an-horizon", ".ln-scales"].forEach(function (q) { var b = $(q, page); if (b && b._sky && b._sky.again) b._sky.again(); }); }, 60); };
+  K.onMode.push(again); window.addEventListener("resize", again);
+
   // ================================================================ a page has been drawn, or drawn again
   window.rxtPage = function () {
     if (!document.body.classList.contains("app")) return;
-    window.rxtPress(); queue(); window.rxtSlots(); wall(entering()); ribbons();
+    window.rxtPress(); queue(); window.rxtSlots(); wall(entering()); ribbons(); [window.rxtSky, window.rxtHorizon, window.rxtScales].forEach(function (f, i) { var b = $([".po-sky", ".an-horizon", ".ln-scales"][i], page); if (b && !b._sky) f(); });
   };
   window.rxtPage();
 })();

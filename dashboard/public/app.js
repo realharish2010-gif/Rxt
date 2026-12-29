@@ -3221,8 +3221,9 @@
     const opt = (k, x, l) => `<option value="${esc(x)}" ${ui[k] === x ? "selected" : ""}>${esc(l)}</option>`;
     const kinds = [["", "All"], ["reel", "Reels"], ["carousel", "Carousels"], ["image", "Photos"]].filter(([k]) => !k || k === ui.format || all.some((p) => (p.format || "carousel") === k));
     v.show(`<div class="posts-page">
-      <section class="pl-head"><h1>${all.length ? `${engraved(all.length)} <span>${all.length === 1 ? "post" : "posts"} printed so far</span>` : "<span>Every post</span>"}</h1>
-        <div class="pl-more"><p>Press one to see its slides or Reel, caption and numbers. Out of every dozen, the large stamp reached the most people.</p></div></section>
+      <section class="po-head"><div class="po-say"><h1>${all.length ? `${engraved(all.length)} <span>${all.length === 1 ? "post" : "posts"} printed so far</span>` : "<span>Every post</span>"}</h1>
+        <p>Press one to see its slides or Reel, caption and numbers. Out of every dozen, the large stamp reached the most people.</p></div>
+        <div class="po-sky" aria-hidden="true"><canvas></canvas><b class="po-mark"><i></i><span></span></b><small>What each one reached</small></div></section>
       ${(files.rejected || []).length ? `<section class="po-held" id="rejected" aria-labelledby="rej-h"><div class="po-held-say"><h2 id="rej-h">Rejected Reels</h2><p>The bot finished these but a check or Instagram turned them down. Watch one, read why, and publish it by hand if you still want it. They are never posted by themselves.</p></div>
         <div class="post-grid compact" id="rejected-grid">${files.rejected.map((p) => postCard(p, files, null)).join("")}</div></section>` : ""}
       <div class="filters po-find">
@@ -3250,6 +3251,13 @@
       thumbs.watch(grid);
       wirePostCards(grid, list, files);
     };
+    // the skyline over the album: what every post you are looking at has reached, oldest to newest
+    const sky = () => {
+      const box = page.querySelector(".po-sky");
+      if (!box) return;
+      box.rxt = [list.filter((p) => numsOf(p)?.reach).map((p) => ({ key: folderOf(p), r: numsOf(p).reach, t: p.topic, at: p.at || String(whereDay(p) || "") })), (key) => openPost(list.find((p) => folderOf(p) === key), files, { list })];
+      window.rxtSky?.();
+    };
     const draw = () => {
       const words = ui.q.toLowerCase().split(/\s+/).filter(Boolean);
       const by = SORTS[ui.sort][1];
@@ -3264,6 +3272,7 @@
       drawn = 0;
       bigs.clear();
       more();
+      sky();
     };
     const save = () => {
       const p = new URLSearchParams();
@@ -3287,6 +3296,7 @@
       });
       thumbs.watch(grid);
       wirePostCards(grid, list, files);
+      sky();
     }).catch(() => {});
   };
 
