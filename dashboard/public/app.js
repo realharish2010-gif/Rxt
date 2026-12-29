@@ -950,13 +950,18 @@
       <div><div class="title">${esc(l.wf)}${l.quick ? ' <span class="muted small">no post due</span>' : ""}</div>
       <div class="sub">${esc(fmtDate(r.created_at))} ${tzLabel()} · ${esc(l.how)}${r.status !== "completed" ? ` · ${spell((Date.now() - Date.parse(r.started_at || r.created_at)) / 60e3)}` : l.secs ? ` · ${Math.max(1, Math.round(l.secs / 60))} min` : ""}</div>
       <div class="run-steps"></div></div>
-      <div class="row"><button class="btn btn-ghost btn-sm" data-steps="${r.id}" aria-expanded="${openSteps.has(String(r.id))}">Steps</button><a class="btn btn-ghost btn-sm" href="${esc(r.url)}" target="_blank" rel="noopener">GitHub</a></div>
+      <div class="row"><button class="btn-quiet" data-steps="${r.id}" aria-expanded="${openSteps.has(String(r.id))}">Steps</button><a class="btn-quiet" href="${esc(r.url)}" target="_blank" rel="noopener">GitHub</a></div>
     </div>`;
   }
 
-  function stepIcon(s) {
-    if (s.status !== "completed") return s.status === "in_progress" ? '<span class="spinner"></span>' : '<span class="muted">○</span>';
-    return { success: '<span style="color:var(--good)">✓</span>', skipped: '<span class="muted">–</span>', failure: '<span style="color:var(--bad)">✕</span>', cancelled: '<span class="muted">⊘</span>' }[s.conclusion] || "•";
+  // Every step of a run as a numbered plate: inked when it is done, being inked while it runs, an outline while it waits.
+  function passes(jobs) {
+    const say = { done: "Done", now: "Working on it", wait: "Waiting", skip: "Skipped", bad: "Failed", off: "Stopped" };
+    return jobs.map((j) => `<ol class="passes">${j.steps.filter((x) => !/^(Set up job|Complete job|Post )/.test(x.name)).map((x) => {
+      const st = x.status !== "completed" ? (x.status === "in_progress" ? "now" : "wait") : ({ success: "done", failure: "bad", skipped: "skip", cancelled: "off" }[x.conclusion] || "done");
+      const sec = x.started_at && x.completed_at && st !== "skip" ? (Date.parse(x.completed_at) - Date.parse(x.started_at)) / 1000 : 0;
+      return `<li class="is-${st}"><i aria-hidden="true"></i><b>${esc(x.name)}</b><span>${say[st]}${sec >= 1 ? ` · ${sec < 60 ? Math.round(sec) + " s" : spell(sec / 60)}` : ""}</span></li>`;
+    }).join("")}</ol>`).join("");
   }
 
   async function loadSteps(container, id) {
@@ -964,8 +969,7 @@
     if (!box.innerHTML) box.innerHTML = '<span class="spinner"></span>';
     try {
       const { jobs } = await api(`/api/run?id=${id}`);
-      if (openSteps.has(String(id))) box.innerHTML = jobs.map((j) => `<ul class="steps">${j.steps.filter((s) => !/^(Set up job|Complete job|Post )/.test(s.name))
-        .map((s) => `<li><span class="ic">${stepIcon(s)}</span><span class="${s.conclusion === "skipped" ? "muted" : ""}">${esc(s.name)}</span></li>`).join("")}</ul>`).join("") || '<p class="muted small">No steps yet.</p>';
+      if (openSteps.has(String(id))) box.innerHTML = passes(jobs) || '<p class="muted small">No steps yet.</p>';
     } catch (e) {
       box.innerHTML = `<p class="error small">${esc(e.message)}</p>`;
     }
@@ -3457,20 +3461,56 @@
     const first = await cached("/api/runs", 8);
     const kinds = { "": "All", posts: "Posts", checks: "Checks", failed: "Failed" };
     const ui = pages.runs.ui = pages.runs.ui || { kind: "", quick: false };   // stays as you left it while you look at other pages
-    v.show(`
-      <div class="page-head"><div><h1>What the <em>bot</em> is doing</h1><p class="muted">What the bot has been doing on GitHub Actions.</p></div>
-        <div class="row"><label class="check small"><input type="checkbox" id="show-quick" ${ui.quick ? "checked" : ""}><span>Show quick checks with no post due</span></label></div></div>
+    v.show(`<div class="res runs-page">
+      <section class="pl-head"><h1 id="run-head"><span>What the bot is doing</span></h1><div class="pl-more"><p>What the bot has been doing on GitHub Actions. Open a run to see its steps.</p></div></section>
       <div id="watch"></div>
-      <div class="filters"><div class="seg" id="run-kind" role="group" aria-label="Kind of run">${Object.entries(kinds).map(([k, l]) => `<button data-v="${k}" class="${ui.kind === k ? "on" : ""}" aria-pressed="${ui.kind === k}">${l}</button>`).join("")}</div></div>
-      <div class="card"><div id="run-list"></div></div>`);
+      <section class="press" aria-labelledby="press-h"><div class="sec-head"><h2 id="press-h">Time on the press</h2><p class="keys" aria-hidden="true"><i class="k-post"></i>Posts <i class="k-check"></i>Checks <i class="k-bad"></i>Failed</p></div><div id="press" class="press-plot"></div></section>
+      <div class="filters po-find"><div class="tabs" id="run-kind" role="group" aria-label="Kind of run">${Object.entries(kinds).map(([k, l]) => `<button data-v="${k}" class="${ui.kind === k ? "on" : ""}" aria-pressed="${ui.kind === k}">${l}</button>`).join("")}</div>
+        <label class="check small"><input type="checkbox" id="show-quick" ${ui.quick ? "checked" : ""}><span>Show quick checks with no post due</span></label></div>
+      <section class="run-book" aria-label="Runs"><div id="run-list"></div></section></div>`);
+
+    // The answer first: is it working right now, and has it been going well?
+    const headline = (runs) => {
+      const now = runs.filter((r) => r.status !== "completed"), done = runs.filter((r) => r.status === "completed" && !["skipped", "cancelled"].includes(r.conclusion)), good = done.filter((r) => r.conclusion === "success").length;
+      const html = now.length ? `${engraved(now.length)} <span>${now.length === 1 ? "run is" : "runs are"} on the press now</span>` : done.length ? `${engraved(good)} <span>of the last ${done.length} runs finished cleanly</span>` : "<span>What the bot is doing</span>";
+      const h = $("#run-head"); if (h.dataset.was !== html) { h.dataset.was = html; h.innerHTML = html; window.rxtTitle?.(); }
+    };
+
+    // Every run where it stood on the clock: the taller the bar, the longer it took. Press one to open its steps in the list.
+    const minutes = (r) => Math.max(0, ((r.status === "completed" ? Date.parse(r.updated_at) : Date.now()) - Date.parse(r.started_at || r.created_at)) / 60e3) || 0;
+    const plot = (runs) => {
+      const box = $("#press"), at = (r) => Date.parse(r.started_at || r.created_at);
+      if (!runs.length) { box.innerHTML = '<p class="empty">No runs yet.</p>'; return; }
+      const end = Date.now(), start = Math.min(...runs.map(at)), wide = Math.max(36e5, end - start), top = Math.max(10, ...runs.map(minutes)), x = (t) => ((t - start) / wide * 100).toFixed(2), days = [];
+      const step = wide < 36 * 36e5 ? 6 : 24;
+      for (let t = Date.parse(localDay(start) + "T00:00:00Z") - offsetMin * 60e3; t < end; t += step * 36e5) if (t > start) days.push(t);
+      box.innerHTML = `<div class="press-in">${days.map((t) => `<span class="press-day" style="left:${x(t)}%"><em>${esc(step === 24 ? dayLabel(localDay(t)) : localHM(t))}</em></span>`).join("")}
+        <span class="press-top">${esc(spell(top))}</span>
+        ${runs.map((r) => {
+          const l = runLabel(r), bad = r.status === "completed" && !["success", "skipped", "cancelled"].includes(r.conclusion), m = minutes(r), check = r.workflow === "health" || r.workflow === "weekly";
+          if (l.quick) return `<i class="press-tick" style="left:${x(at(r))}%"></i>`;
+          const word = r.status !== "completed" ? "running now" : bad ? "failed" : r.conclusion === "success" ? "done" : r.conclusion, name = `${l.wf}, ${fmtDate(r.created_at)}, ${spell(m)}, ${word}`;
+          return `<button class="press-bar ${r.status !== "completed" ? "is-now" : bad ? "is-bad" : check ? "is-check" : ""}" data-run-bar="${r.id}" style="left:${x(at(r))}%;--tall:${Math.max(5, Math.sqrt(m / top) * 100).toFixed(1)}%" aria-label="${esc(name)}. Open its steps" data-tip="${esc(name)}"></button>`;
+        }).join("")}</div>`;
+      box.querySelectorAll("[data-run-bar]").forEach((b) => { b.onclick = () => {
+        const id = b.dataset.runBar; hideTip();
+        if (!$(`#run-list [data-run="${id}"]`)) pick("");
+        const row = $(`#run-list [data-run="${id}"]`); if (!row) return;
+        if (!openSteps.has(id)) row.querySelector("[data-steps]").click();
+        row.scrollIntoView({ block: "center", behavior: "smooth" }); row.classList.remove("found"); row.offsetWidth; row.classList.add("found");
+      }; });
+    };
 
     const fits = (r) => (!ui.kind || (ui.kind === "posts" ? r.workflow === "calendar" || r.workflow === "publish" : ui.kind === "checks" ? r.workflow === "health" || r.workflow === "weekly" : r.status === "completed" && !["success", "skipped", "cancelled"].includes(r.conclusion)));
     let shown = "";
     const list = (runs) => {
       const rows = runs.filter((r) => fits(r) && (ui.quick || !runLabel(r).quick));
-      const html = rows.map(runRow).join("") || `<p class="empty">${ui.kind === "failed" ? "Nothing has failed: every recent run finished cleanly." : "No runs yet."}</p>`;
+      headline(runs);
+      const days = [...new Set(rows.map((r) => localDay(r.created_at)))];
+      const html = days.map((d) => `<section class="run-day"><h2>${esc(dayLabel(d))}</h2><div>${rows.filter((r) => localDay(r.created_at) === d).map(runRow).join("")}</div></section>`).join("") || `<p class="empty">${ui.kind === "failed" ? "Nothing has failed: every recent run finished cleanly." : "No runs yet."}</p>`;
       if (html === shown) return;
       shown = html;
+      plot(runs);
       $("#run-list").innerHTML = html;
       wireRuns($("#run-list"));
     };
@@ -3495,7 +3535,7 @@
       const box = $("#watch");
       if (!v.live() || !box) return;
       if (!r) {
-        box.innerHTML = `<div class="card" style="margin-bottom:16px"><div class="row"><span class="spinner"></span><b>Starting your ${watch === "publish" ? "publish" : watch === "health" ? "health check" : "post"}…</b></div><p class="muted small" style="margin:6px 0 0">GitHub usually picks it up within a minute.</p></div>`;
+        box.innerHTML = `<section class="rn-watch"><div class="rn-say"><h2>Starting your ${watch === "publish" ? "publish" : watch === "health" ? "health check" : "post"}…</h2><p><span class="spinner"></span> GitHub usually picks it up within a minute.</p></div></section>`;
         return;
       }
       const l = runLabel(r);
@@ -3504,7 +3544,7 @@
       try {
         const { jobs } = await api(`/api/run?id=${r.id}`);
         flat = jobs.flatMap((j) => j.steps);
-        steps = jobs.map((j) => `<ul class="steps">${j.steps.filter((s) => !/^(Set up job|Complete job|Post )/.test(s.name)).map((s) => `<li><span class="ic">${stepIcon(s)}</span><span class="${s.conclusion === "skipped" ? "muted" : ""}">${esc(s.name)}</span></li>`).join("")}</ul>`).join("");
+        steps = passes(jobs);
       } catch { /* steps are optional */ }
       if (!v.live()) return;
       const done = r.status === "completed";
@@ -3512,22 +3552,24 @@
       const pub = flat.find((s) => /^Publish/.test(s.name));
       let result = "";
       if (done && r.conclusion === "success" && watch === "health") {
-        result = `<div class="callout good" style="margin-top:12px"><strong>Check finished</strong><span><a href="#/alerts">See Alerts</a>: anything it found is listed there.</span></div>`;
+        result = `<div class="callout good"><strong>Check finished</strong><span><a href="#/alerts">See Alerts</a>: anything it found is listed there.</span></div>`;
       } else if (done && r.conclusion === "success") {
         if (watch === "calendar" && gen && gen.conclusion === "skipped") {
-          result = `<div class="callout warn" style="margin-top:12px"><strong>The bot decided not to post</strong>The slot or today's limit was already used. <a href="${esc(r.url)}" target="_blank" rel="noopener">The run's summary</a> says why. You can try again with "Post anyway".</div>`;
+          result = `<div class="callout warn"><strong>The bot decided not to post</strong>The slot or today's limit was already used. <a href="${esc(r.url)}" target="_blank" rel="noopener">The run's summary</a> says why. You can try again with "Post anyway".</div>`;
         } else if (watch === "publish" && flat.some((s) => /^Stopped: the draft changed/.test(s.name) && s.conclusion === "success")) {
-          result = `<div class="callout warn" style="margin-top:12px"><strong>Nothing was posted</strong>A newer post replaced the draft you approved before this run started. <a href="#/">Check the new draft on the Overview</a> and publish it if it looks right.</div>`;
+          result = `<div class="callout warn"><strong>Nothing was posted</strong>A newer post replaced the draft you approved before this run started. <a href="#/">Check the new draft on the Overview</a> and publish it if it looks right.</div>`;
         } else if (watch === "calendar" && pub && pub.conclusion === "skipped") {
-          result = `<div class="callout info" style="margin-top:12px"><strong>The post is made and waiting</strong>Auto-publish is paused, so it is a draft now. <a href="#/">Publish it from the Overview</a>.</div>`;
+          result = `<div class="callout info"><strong>The post is made and waiting</strong>Auto-publish is paused, so it is a draft now. <a href="#/">Publish it from the Overview</a>.</div>`;
         } else {
-          result = `<div class="callout good" style="margin-top:12px"><strong>Finished</strong><span><a href="#/posts">See it in Posts</a>. If it is not there, <a href="${esc(r.url)}" target="_blank" rel="noopener">the run's log</a> says why the bot held it back.</span></div>`;
+          result = `<div class="callout good"><strong>Finished</strong><span><a href="#/posts">See it in Posts</a>. If it is not there, <a href="${esc(r.url)}" target="_blank" rel="noopener">the run's log</a> says why the bot held it back.</span></div>`;
         }
       } else if (done) {
-        result = `<div class="callout bad" style="margin-top:12px"><strong>The run ${esc(r.conclusion || "failed")}</strong><span><a href="${esc(r.url)}" target="_blank" rel="noopener">Open it on GitHub</a> to see what went wrong.</span></div>`;
+        result = `<div class="callout bad"><strong>The run ${esc(r.conclusion || "failed")}</strong><span><a href="${esc(r.url)}" target="_blank" rel="noopener">Open it on GitHub</a> to see what went wrong.</span></div>`;
       }
-      box.innerHTML = `<div class="card" style="margin-bottom:16px"><div class="card-head"><h2>Your ${watch === "publish" ? "publish" : watch === "health" ? "health check" : "new post"}</h2>${l.badge}</div>
-        <p class="muted small" style="margin:0">${esc(l.wf)} · started ${esc(ago(r.created_at))} · <a href="${esc(r.url)}" target="_blank" rel="noopener">GitHub</a></p>${steps}${result}</div>`;
+      const real = flat.filter((x) => !/^(Set up job|Complete job|Post )/.test(x.name)), past = real.filter((x) => x.status === "completed").length;
+      box.innerHTML = `<section class="rn-watch"><div class="rn-say"><h2>Your ${watch === "publish" ? "publish" : watch === "health" ? "health check" : "new post"}</h2>${l.badge}
+        <p>${esc(l.wf)} · started ${esc(ago(r.created_at))} · <a href="${esc(r.url)}" target="_blank" rel="noopener">GitHub</a></p></div>
+        ${real.length ? `<p class="rn-count">${engraved(`${past}/${real.length}`)} <span>steps done</span></p>` : ""}${steps}${result}</section>`;
       if (done) {
         bust(["/api/overview", "/api/posts", "/api/alerts", "/api/queue"]);
         if (!told && document.hidden) document.title = `${r.conclusion === "success" ? "Done" : "Failed"}: ${watch === "publish" ? "publish" : watch === "health" ? "health check" : "new post"} · RXT Marketing`;   // seen from another tab
@@ -3536,13 +3578,12 @@
     };
 
     $("#show-quick").onchange = (e) => { ui.quick = e.target.checked; draw(state.cache["/api/runs"].data.runs); };
-    document.querySelectorAll("#run-kind button").forEach((b) => {
-      b.onclick = () => {
-        ui.kind = b.dataset.v;
-        document.querySelectorAll("#run-kind button").forEach((x) => { x.classList.toggle("on", x === b); x.setAttribute("aria-pressed", x === b); });
-        list(state.cache["/api/runs"].data.runs);
-      };
-    });
+    const pick = (k) => {
+      ui.kind = k;
+      document.querySelectorAll("#run-kind button").forEach((x) => { x.classList.toggle("on", x.dataset.v === k); x.setAttribute("aria-pressed", x.dataset.v === k); });
+      list(state.cache["/api/runs"].data.runs);
+    };
+    document.querySelectorAll("#run-kind button").forEach((b) => { b.onclick = () => pick(b.dataset.v); });
     list(first.runs);
     let finished = await draw(first.runs);
     if (!v.live()) return;
@@ -3570,48 +3611,48 @@
     const d = tokens.dashboard ? new Date(tokens.dashboard) : null;
     const days = d ? Math.floor((d - Date.now()) / 86400e3) : null;
     const badge = !d ? '<span class="badge">Not known yet</span>'
-      : days < 0 ? '<span class="badge bad">Expired</span>'
-      : days < 14 ? `<span class="badge bad">${days} day${days === 1 ? "" : "s"} left</span>`
-      : days < 45 ? `<span class="badge warn">${days} days left</span>`
-      : `<span class="badge good">${days} days left</span>`;
-    return `<div class="card" style="margin-bottom:16px"><div class="card-head"><h2>Token reminders</h2><span class="muted small">emailed 14 days before expiry</span></div>
-      <div class="token-row"><div class="token-what"><b>Dashboard GitHub token</b><div class="muted small">Lets this site show runs, start posts and switch the publishing mode.</div></div>
-        <div class="token-when">${d ? "Expires " + esc(fmtDate(d.toISOString(), false)) + " " + d.getUTCFullYear() : "Saved after the next page load"}</div>${badge}</div>
-    </div>`;
+      : days < 0 ? '<span class="badge bad">Expired</span>' : "";
+    const far = Math.max(90, days || 0);
+    return `<section class="al-token" aria-labelledby="tok-h"><div class="card-head"><h2 id="tok-h">Token reminders</h2>${badge}</div>
+      ${d && days >= 0 ? `<p class="al-days">${engraved(days)} <span>${days === 1 ? "day" : "days"} left on the dashboard GitHub token</span></p>
+      <div class="al-rule${days < 14 ? " is-late" : ""}" style="--at:${(days / far * 100).toFixed(1)}%;--mail:${(14 / far * 100).toFixed(1)}%" aria-hidden="true"><i></i><b></b></div><p class="al-ends data"><span>Expires</span><span>Email, 14 days before</span><span>${far} days</span></p>` : `<p class="al-days"><span>Dashboard GitHub token</span></p>`}
+      <dl class="kv"><dt>Expires</dt><dd>${d ? esc(fmtDate(d.toISOString(), false)) + " " + d.getUTCFullYear() : "Saved after the next page load"}</dd><dt>Reminder</dt><dd>emailed 14 days before expiry</dd></dl>
+      <p>Lets this site show runs, start posts and switch the publishing mode.</p></section>`;
   }
 
   pages.alerts = async function (v) {
     const loaded = await cached("/api/alerts", 30);
-    v.show(`
-      <div class="page-head"><div><h1>Bot <em>alerts</em></h1><p class="muted">When a post, Reel or run fails, the dashboard's token is about to expire, or a slot passes without a post. Each alert is also emailed to you as a GitHub issue.</p></div>
-        ${canPost() ? '<button class="btn btn-ghost" id="run-health">Run health check now</button>' : ""}</div>
-      <div id="alerts"></div>`);
+    v.show(`<div class="res alerts-page">
+      <section class="pl-head"><h1 id="al-head"><span>Bot alerts</span></h1><div class="pl-more"><p>When a post, Reel or run fails, the dashboard's token is about to expire, or a slot passes without a post. Each alert is also emailed to you as a GitHub issue.</p>
+        ${canPost() ? '<button class="btn btn-ghost" id="run-health">Run health check now</button>' : ""}</div></section>
+      <div id="alerts"></div></div>`);
     const draw = (a) => {
       const box = $("#alerts");
+      $("#al-head").innerHTML = !a.enabled ? "<span>Bot alerts</span>" : a.open.length ? `${engraved(a.open.length)} <span>${a.open.length === 1 ? "thing needs" : "things need"} fixing</span>` : `${engraved(0)} <span>things need fixing</span>`;
+      window.rxtTitle?.();
       if (!a.enabled) {
-        box.innerHTML = `<div class="callout warn"><strong>The dashboard cannot read alerts yet</strong>
-          <span>Edit the dashboard's GitHub token and set <b>Issues</b> to <b>Read and write</b> (step 1 of the setup guide in dashboard/README.md). The alert emails still reach you in the meantime.</span></div>` + `<div style="margin-top:16px">${tokenCard(a.tokens || {})}</div>`;
+        box.innerHTML = `<div class="al-grid"><div class="al-open"><div class="callout warn"><strong>The dashboard cannot read alerts yet</strong>
+          <span>Edit the dashboard's GitHub token and set <b>Issues</b> to <b>Read and write</b> (step 1 of the setup guide in dashboard/README.md). The alert emails still reach you in the meantime.</span></div></div>${tokenCard(a.tokens || {})}</div>`;
         return;
       }
       const card = (i) => {
-        const k = alertKind(i.title);
-        return `<div class="card alert-card" style="margin-bottom:16px">
-          <div class="card-head"><h2>${esc(alertName(i.title))}</h2><span class="badge ${k.cls}">${esc(k.label)}</span></div>
-          <p class="muted small" style="margin:0 0 10px">First seen ${esc(fmtDate(i.created_at))} ${tzLabel()}${i.comments ? ` · happened again ${i.comments} time${i.comments > 1 ? "s" : ""}, last ${esc(ago(i.updated_at))}` : ""}</p>
+        const k = alertKind(i.title), day = local(i.created_at);
+        return `<article class="al-sheet"><span class="pmark" aria-hidden="true"><b>${day.getUTCDate()}</b>${fmtDate(i.created_at, false).split(" ")[1]}</span>
+          <span class="badge ${k.cls}">${esc(k.label)}</span><h2>${esc(cap(alertName(i.title)))}</h2>
+          <dl class="kv"><dt>First seen</dt><dd>${esc(fmtDate(i.created_at))} ${tzLabel()}</dd>${i.comments ? `<dt>Happened again</dt><dd>${i.comments} time${i.comments > 1 ? "s" : ""}, last ${esc(ago(i.updated_at))}</dd>` : ""}</dl>
           <div class="md">${window.renderMarkdown(i.latest ? i.latest.body.replace(/^\*\*It happened again\.\*\*\s*/, "") : i.body)}</div>
-          <div class="row" style="margin-top:12px">
-            ${canPost() ? `<button class="btn btn-sm" data-close="${i.number}" data-title="${esc(alertName(i.title))}">Mark fixed</button>` : ""}
-            <a class="btn btn-ghost btn-sm" href="${esc(i.url)}" target="_blank" rel="noopener">Open on GitHub</a></div>
-        </div>`;
+          <div class="row">
+            ${canPost() ? `<button class="btn" data-close="${i.number}" data-title="${esc(alertName(i.title))}">Mark fixed</button>` : ""}
+            <a class="btn-quiet" href="${esc(i.url)}" target="_blank" rel="noopener">Open on GitHub</a></div>
+        </article>`;
       };
-      box.innerHTML = (a.open.length ? a.open.map(card).join("")
-        : `<div class="callout good" style="margin-bottom:16px"><strong>All clear</strong><span>No open alerts. The daily health check runs at about 22:57 ${tzLabel()}.</span></div>`)
-        + tokenCard(a.tokens || {})
-        + `<div class="card"><div class="card-head"><h2>Recently fixed</h2></div>${a.closed.length
-          ? `<div class="table-wrap"><table><thead><tr><th>Alert</th><th>Started</th><th>Fixed</th><th></th></tr></thead><tbody>${a.closed.map((i) => `<tr>
-            <td>${esc(alertName(i.title))}</td><td style="white-space:nowrap">${esc(fmtDate(i.created_at))}</td><td style="white-space:nowrap">${esc(fmtDate(i.closed_at))}</td>
-            <td><a class="small" href="${esc(i.url)}" target="_blank" rel="noopener">GitHub</a></td></tr>`).join("")}</tbody></table></div>`
-          : '<p class="empty">Nothing yet.</p>'}</div>`;
+      box.innerHTML = `<div class="al-grid"><div class="al-open">${a.open.length ? a.open.map(card).join("")
+        : `<div class="al-clear"><h2>All clear</h2><p>No open alerts. The daily health check runs at about 22:57 ${tzLabel()}.</p></div>`}</div>
+        ${tokenCard(a.tokens || {})}</div>
+        <section class="al-fixed" aria-labelledby="fix-h"><h2 id="fix-h">Recently fixed</h2>${a.closed.length
+          ? `<ol class="ledger">${a.closed.map((i) => `<li><i>#${esc(i.number)}</i><b>${esc(cap(alertName(i.title)))}</b><span class="when">Started ${esc(fmtDate(i.created_at))}</span><span class="when">Fixed ${esc(fmtDate(i.closed_at))}</span>
+            <a class="btn-quiet" href="${esc(i.url)}" target="_blank" rel="noopener">GitHub</a></li>`).join("")}</ol>`
+          : '<p class="empty">Nothing yet.</p>'}</section>`;
       box.querySelectorAll("[data-close]").forEach((b) => {
         b.onclick = async () => {
           const ok = await confirmBox({ title: "Mark this alert fixed?", body: `<p>This closes “${esc(b.dataset.title)}” on GitHub. If the problem happens again, the bot opens a new alert.</p>`, ok: "Mark fixed" });
@@ -3645,20 +3686,40 @@
     const params = query();
     const docs = await cached("/api/docs", 60);
     const tab = params.get("doc") || (docs.weekly.length ? "weekly/" + docs.weekly[0] : "report");
-    v.show(`
-      <div class="page-head"><div><h1>The bot's <em>reports</em></h1><p class="muted">Written by the bot: the Monday recap, what is working, and today's trends.</p></div></div>
-      <div class="filters">
-        <div class="seg" id="doc-tabs">
+    v.show(`<div class="res reports-page">
+      <section class="pl-head"><h1 id="doc-head"><span>The bot's reports</span></h1><div class="pl-more"><p>Written by the bot: the Monday recap, what is working, and today's trends.</p></div></section>
+      <div class="filters po-find">
+        <div class="tabs" id="doc-tabs" role="group" aria-label="Report">
           <button data-v="weekly">Weekly recap</button><button data-v="report">What works</button><button data-v="trends">Trends</button></div>
-        <span class="row" id="weeks" ${docs.weekly.length ? "" : "hidden"}><button class="btn btn-ghost btn-sm" id="week-older">Older</button><select id="week" aria-label="Week">${docs.weekly.map((w) => `<option value="weekly/${esc(w)}">Week ending ${esc(w.replace(/\.md$/, ""))}</option>`).join("")}</select><button class="btn btn-ghost btn-sm" id="week-newer">Newer</button></span>
+        <span class="row" id="weeks" ${docs.weekly.length ? "" : "hidden"}><button class="btn-quiet" id="week-older">Older</button><select id="week" aria-label="Week">${docs.weekly.map((w) => `<option value="weekly/${esc(w)}">Week ending ${esc(w.replace(/\.md$/, ""))}</option>`).join("")}</select><button class="btn-quiet" id="week-newer">Newer</button></span>
       </div>
-      <div class="card md" id="doc"></div>`);
+      <div class="broad"><nav id="doc-in" aria-label="In this report" hidden></nav><article class="md" id="doc"></article></div></div>`);
+    // The title carries the report's own date; a long report is laid out in columns, each part with its number in the list beside it.
+    const months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+    const head = (name, text) => {
+      const day = (/(\d{4})-(\d\d)-(\d\d)/.exec(name) || /Updated (\d{4})-(\d\d)-(\d\d)/.exec(text || "") || []).slice(1).map(Number);
+      const words = name.startsWith("weekly") ? "The week to" : name === "report" ? "What works, as of" : name === "trends" ? "Trends, as of" : "";
+      $("#doc-head").innerHTML = words && day.length ? `<span>${words}</span> ${engraved(day[2])} <span>${months[day[1] - 1]}</span>` : `<span>${words ? cap(words.split(",")[0]) : "The bot's report"}</span>`;
+      window.rxtTitle?.();
+    };
+    const lay = () => {
+      const doc = $("#doc"), parts = [...doc.querySelectorAll(":scope > h3")], nav = $("#doc-in");
+      parts.forEach((h, i) => {
+        const sec = document.createElement("section"); sec.id = `part-${i + 1}`; sec.tabIndex = -1;
+        h.before(sec); let n = h; do { const next = n.nextSibling; sec.appendChild(n); n = next; } while (n && !(n.nodeType === 1 && /^H[23]$/.test(n.nodeName)));
+        if ([...sec.querySelectorAll("table")].some((t) => t.rows[0].cells.length > 5)) sec.className = "wide";
+      });
+      nav.hidden = parts.length < 2;
+      nav.innerHTML = nav.hidden ? "" : `<h2>In this report</h2><ol>${parts.map((h, i) => `<li><button data-part="part-${i + 1}">${esc(h.textContent)}</button></li>`).join("")}</ol>`;
+      nav.querySelectorAll("button").forEach((b) => { b.onclick = () => { const x = $("#" + b.dataset.part); x.scrollIntoView({ block: "start", behavior: "smooth" }); x.focus({ preventScroll: true }); }; });
+    };
     let turn = 0;
     const show = async (name) => {
       const kind = name.startsWith("weekly") ? "weekly" : name;
       document.querySelectorAll("#doc-tabs button").forEach((b) => b.classList.toggle("on", b.dataset.v === kind));
       $("#weeks").hidden = kind !== "weekly" || !docs.weekly.length;
       if (kind === "weekly" && !docs.weekly.length) {
+        $("#doc-in").hidden = true;
         $("#doc").innerHTML = '<div class="empty"><h2>No weekly recap yet</h2><p>The first one is written on Monday morning (about 05:47 IST) and also emailed as a GitHub issue.</p></div>';
         return;
       }
@@ -3679,8 +3740,9 @@
         const d = await cached(path, 60);
         if (!v.live() || n !== turn) return;
         $("#doc").innerHTML = window.renderMarkdown(d.text);
+        head(name, d.text); lay();
       } catch (e) {
-        if (v.live() && n === turn) $("#doc").innerHTML = `<div class="empty">${esc(e.message)}</div>`;
+        if (v.live() && n === turn) { $("#doc-in").hidden = true; $("#doc").innerHTML = `<div class="empty">${esc(e.message)}</div>`; }
       }
     };
     document.querySelectorAll("#doc-tabs button").forEach((b) => { b.onclick = () => show(b.dataset.v); });
@@ -3695,10 +3757,12 @@
 
   pages.audit = async function (v) {
     const first = await api("/api/audit");
-    v.show(`<div class="page-head"><div><h1>Who did <em>what</em></h1><p class="muted">Who signed in and what they did from this dashboard. Kept for a year.</p></div></div>
-      <div class="filters"><select id="au-who" aria-label="Person"><option value="">Everyone</option></select>
-        <input type="text" enterkeyhint="search" id="au-q" class="find-in" placeholder="Search people and actions" aria-label="Search the log" autocomplete="off" spellcheck="false"></div>
-      <div class="card"><div id="audit"></div><div id="more" style="margin-top:10px"></div></div>`);
+    v.show(`<div class="res activity-page">
+      <section class="pl-head"><h1 id="au-head"><span>Who did what</span></h1><div class="pl-more"><p>Who signed in and what they did from this dashboard. Kept for a year.</p></div></section>
+      <div class="au-people" id="au-people" role="group" aria-label="People"></div>
+      <div class="filters po-find"><select id="au-who" aria-label="Person"><option value="">Everyone</option></select>
+        <input type="text" enterkeyhint="search" id="au-q" class="find-in" placeholder="Search people and actions" aria-label="Search the log" autocomplete="off" spellcheck="false"><span class="muted small" id="au-found" role="status"></span></div>
+      <section class="au-book" aria-label="The log"><div id="audit"></div><div id="more"></div></section></div>`);
     const rows = [];
     const draw = () => {
       const label = (e) => {
@@ -3712,26 +3776,38 @@
         if (e.action === "published the draft") return `Published the draft “${esc(det.topic)}”${det.force ? " (post anyway)" : ""}`;
         if (e.action === "ran the health check") return "Ran the health check";
         if (e.action === "marked an alert fixed") return `Marked alert fixed · ${esc(det.title || "")}`;
-        if (e.action === "sign-in refused") return `<span class="error">Sign-in refused</span> · ${esc(det.reason || "")}`;
+        if (e.action === "sign-in refused") return `<span class="refused">Sign-in refused</span> ${esc(det.reason || "")}`;
         return esc(cap(e.action));
       };
       const words = $("#au-q").value.toLowerCase().split(/\s+/).filter(Boolean), who = $("#au-who").value;
       const list = rows.filter((e) => (!who || e.who === who) && words.every((w) => `${e.name || ""} ${e.who} ${e.action} ${JSON.stringify(e.details || {})}`.toLowerCase().includes(w)));
-      $("#audit").innerHTML = list.length ? `<div class="table-wrap"><table><thead><tr><th>When (${tzLabel()})</th><th>Who</th><th>What</th><th></th></tr></thead><tbody>
-        ${list.map((e) => `<tr><td style="white-space:nowrap">${esc(fmtDate(e.at))}</td><td>${esc(e.name || e.who)}<div class="muted small">${esc(e.who)}${e.role ? " · " + esc(e.role) : ""}</div></td><td>${label(e)}</td>
-          <td>${e.details?.run ? `<a class="small" href="#/runs?watch=${e.action === "published the draft" ? "publish" : e.action === "ran the health check" ? "health" : "calendar"}&id=${esc(e.details.run)}">run</a>` : ""}</td></tr>`).join("")}</tbody></table></div>` : `<p class="empty">${rows.length ? "Nothing matches. Try another word, or load older entries." : "Nothing yet."}</p>`;
+      const days = [...new Set(list.map((e) => localDay(e.at)))];
+      $("#au-found").textContent = who || words.length ? `${list.length} of ${rows.length}` : "";
+      document.querySelectorAll("#au-people button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.who === who));
+      $("#audit").innerHTML = list.length ? days.map((day) => { const here = list.filter((e) => localDay(e.at) === day); return `<section class="run-day"><h2>${esc(dayLabel(day))}</h2><ol class="au-list">${here.map((e) => `<li class="${e.action === "sign-in refused" ? "is-refused" : ""}"><time class="data" datetime="${esc(e.at)}" data-tip="${esc(fmtDate(e.at))} ${tzLabel()}">${esc(localHM(e.at))}</time><span class="sign">${esc(e.name || e.who)}</span>
+          <p>${label(e)}</p>${e.details?.run ? `<a class="btn-quiet" href="#/runs?watch=${e.action === "published the draft" ? "publish" : e.action === "ran the health check" ? "health" : "calendar"}&id=${esc(e.details.run)}">See the run</a>` : ""}</li>`).join("")}</ol></section>`; }).join("") : `<p class="empty">${rows.length ? "Nothing matches. Try another word, or load older entries." : "Nothing yet."}</p>`;
+    };
+    // Everyone in the log, each with a seal of their own. Press one to read only what they did.
+    const people = () => {
+      const by = new Map(); rows.forEach((e) => { const x = by.get(e.who) || { who: e.who, name: e.name || e.who, role: e.role, n: 0, last: e.at }; x.n++; if (e.at > x.last) x.last = e.at; by.set(e.who, x); });
+      $("#au-people").innerHTML = [...by.values()].map((x) => `<button data-who="${esc(x.who)}" aria-pressed="false"><canvas class="seal" data-seal="${esc(x.who)}" aria-hidden="true"></canvas><b>${esc(x.name)}</b><span>${esc(x.who)}${x.role ? " · " + esc(x.role) : ""}</span><span>${plural(x.n, "entry", "entries")}, last ${esc(ago(x.last))}</span></button>`).join("");
+      document.querySelectorAll("#au-people button").forEach((b) => { b.onclick = () => { $("#au-who").value = $("#au-who").value === b.dataset.who ? "" : b.dataset.who; draw(); }; });
+      window.rxtSeals?.();
+      $("#au-head").innerHTML = rows.length ? `${engraved(num(rows.length))} <span>${rows.length === 1 ? "thing" : "things"} done from here</span>` : "<span>Who did what</span>";
+      window.rxtTitle?.();
     };
     const take = (d) => {
       if (d.disabled) {
-        $("#audit").innerHTML = '<div class="callout warn"><strong>The activity log is not switched on</strong>Bind a KV namespace called AUDIT in Cloudflare (step 5 of the setup guide).</div>';
+        $("#au-people").hidden = true; $("#audit").innerHTML = '<div class="callout warn"><strong>The activity log is not switched on</strong>Bind a KV namespace called AUDIT in Cloudflare (step 5 of the setup guide).</div>';
         return;
       }
       rows.push(...d.entries);
-      const now = $("#au-who").value, people = [...new Map(rows.map((e) => [e.who, e.name || e.who])).entries()];
-      $("#au-who").innerHTML = `<option value="">Everyone</option>${people.map(([k, n]) => `<option value="${esc(k)}">${esc(n)}</option>`).join("")}`;
+      people();
+      const now = $("#au-who").value, names = [...new Map(rows.map((e) => [e.who, e.name || e.who])).entries()];
+      $("#au-who").innerHTML = `<option value="">Everyone</option>${names.map(([k, n]) => `<option value="${esc(k)}">${esc(n)}</option>`).join("")}`;
       $("#au-who").value = now;
       draw();
-      $("#more").innerHTML = d.cursor ? '<button class="btn btn-ghost btn-sm">Load more</button>' : "";
+      $("#more").innerHTML = d.cursor ? '<button class="btn btn-ghost">Load more</button>' : "";
       if (d.cursor) $("#more button").onclick = async (ev) => {
         ev.target.disabled = true;
         try { const m = await api(`/api/audit?cursor=${encodeURIComponent(d.cursor)}`); if (v.live()) take(m); } catch (e) { oops(e); ev.target.disabled = false; }

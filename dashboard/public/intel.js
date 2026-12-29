@@ -130,7 +130,7 @@
       const nonF = lastDay && lastDay.reach ? (lastDay.reach_non_follower ?? null) : null;
       const findings = a.findings || [];
       const what = ui.kind === "reel" ? "Reel" : "carousel";
-      $("#ai-head").innerHTML = rows.length ? `${engraved(num(median(vals)))} <span>${metric === "views" ? "views" : "people reached"} is our middle ${what}</span>` : `<span>No ${what}s here</span>`;
+      $("#ai-head").innerHTML = rows.length ? `${engraved(num(median(vals)))} <span>${metric === "views" ? "views" : "people reached"} is our middle ${what}</span>` : `<span>No ${what}s here</span>`; window.rxtTitle?.();
       $("#ai-body").innerHTML = `
         <section class="pl-sheet an-chart"><div class="card-head"><h2>Each ${ui.kind === "reel" ? "Reel" : "post"} against our typical</h2><div class="seg" id="ai-view" role="group" aria-label="Chart style" hidden><button type="button" data-v="3d">Coin stacks</button><button type="button" data-v="flat">Flat</button></div></div>
           <div id="ai-dots"></div>

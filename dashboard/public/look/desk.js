@@ -135,11 +135,15 @@
     return spans.map(function (s) { s.x = s.y = s.vx = s.vy = 0; return s; });
   }
   function magnet() {
-    var h = page.querySelector(".td-h1, .page-head h1");
-    if (!h || h.dataset.mag || !fine.matches || still()) { if (!h) mag = null; return; }
+    var h = page.querySelector(".td-h1, .page-head h1, .pl-head h1");
+    if (h && mag && mag.h === h && mag.of[0] && mag.of[0].el.isConnected) return;
+    mag = null; if (!h) return;
+    if (h.dataset.mag) h.removeAttribute("aria-label");
+    if (!fine.matches || still()) return;
     h.dataset.mag = "1"; h.setAttribute("aria-label", h.innerText.replace(/\s+/g, " ").trim()); h.setAttribute("role", "heading"); h.setAttribute("aria-level", "1");
     mag = { h: h, of: letters(h), size: 0 };
   }
+  window.rxtTitle = magnet;                                    // a page has written its title again
   function measureMag() { var b = mag.h.getBoundingClientRect(); mag.size = parseFloat(getComputedStyle(mag.h).fontSize) || 60; mag.of.forEach(function (s) { var r = s.el.getBoundingClientRect(); s.cx = r.left - b.left + r.width / 2 - s.x; s.cy = r.top - b.top + r.height / 2 - s.y; }); }
   function magStep() {
     if (!mag || !mag.h.isConnected) { magOn = false; return; }
