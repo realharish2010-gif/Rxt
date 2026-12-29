@@ -74,7 +74,7 @@ html.lamp-live .chapter--hero { --above: 96svh; }
 .marks { position: absolute; inset: 0; -webkit-mask: radial-gradient(circle clamp(120px, 15vw, 250px) at var(--lx) var(--ly), #000 45%, transparent); mask: radial-gradient(circle clamp(120px, 15vw, 250px) at var(--lx) var(--ly), #000 45%, transparent); }
 .marks .lens-w { position: absolute; font: 400 var(--size-data)/1 var(--face-data); font-stretch: 87.5%; letter-spacing: 0; text-transform: none; color: var(--lamp-white); white-space: nowrap; }
 .marks .lens-w b { font: 400 40px/1 var(--face-display); color: var(--ember); vertical-align: -6px; }
-.marks .lens-w--1 { left: 57%; top: 24svh; } .marks .lens-w--2 { left: 76%; top: 33svh; } .marks .lens-w--3 { left: 69%; top: 15svh; } .marks .lens-w--4 { left: 86%; top: 20svh; } .marks .lens-w--5 { left: 44%; top: 38svh; }
+.marks .lens-w--1 { left: 62%; top: 25svh; } .marks .lens-w--2 { left: 78%; top: 31svh; } .marks .lens-w--3 { left: 71%; top: 15svh; } .marks .lens-w--4 { left: 88%; top: 20svh; } .marks .lens-w--5 { left: 62%; top: 35.5svh; }
 
 /* ---------------------------------------------------------------- the words */
 .chapter--hero .hero-copy { position: relative; display: block; z-index: auto; height: 100vh; height: 100svh; }
@@ -101,8 +101,8 @@ body.landing .chapter--hero .hero-actions .btn-ghost { height: 58px; padding: 0 
 @keyframes cue-step { 0%, 55% { transform: none; } 75% { transform: translateY(100%); } 75.01% { transform: translateY(-100%); } 100% { transform: none; } }
 
 /* the words step back as the lines take the room (opening.js moves --gone from 0 to 1) */
-.chapter--hero :is(h1 > .h-serif, h1 > .h-script, .hero-actions, .lede, .badge, .rx-meta, .scroll-cue, .marks, .veil) { opacity: calc(1 - var(--gone, 0)); }
-.chapter--hero.words-gone :is(h1 > .h-serif, h1 > .h-script, .lede, .badge, .rx-meta, .marks) { visibility: hidden; }
+.chapter--hero :is(.h-serif, .h-script, .hero-actions, .lede, .badge, .rx-meta, .scroll-cue, .marks, .veil) { opacity: calc(1 - var(--gone, 0)); }
+.chapter--hero.words-gone :is(.h-serif, .h-script, .lede, .badge, .rx-meta, .marks) { visibility: hidden; }
 .chapter--hero.words-gone :is(.hero-actions, .scroll-cue):not(:focus-within, :focus) { pointer-events: none; }
 .chapter--hero :is(.hero-actions:focus-within, .scroll-cue:focus) { opacity: 1; }
 
@@ -152,21 +152,26 @@ html.loader-on body.landing .appear { animation-delay: calc(var(--d, 0.05s) + 0.
 
 /* ---------------------------------------------------------------- phones and tablets: the word in two storeys, the line below it, the button in reach */
 @media (max-width: 900px) {
-  .chapter--hero { --edge: 20px; --ww: min(100.5vw, calc((100svh - 356px) * 1.062)); --wh: calc(var(--ww) * 0.9414); --wx: calc((100vw - var(--ww)) / 2 - 0.25vw); --wy: 132px; }
+  .chapter--hero { --edge: 20px; --ww: min(100.5vw, calc((100svh - 368px) * 1.062)); --wh: calc(var(--ww) * 0.9414); --wx: calc((100vw - var(--ww)) / 2 - 0.25vw); --spare: max(0px, 100svh - 372px - var(--wh)); --wy: calc(130px + var(--spare) * 0.5); }
   html.lamp-live .chapter--hero { --above: 0px; }
   .field { --lx: 60vw; --ly: 44svh; }
   /* the picture is drawn 780 wide with the word's box at -4, 700 and 784 wide */
-  .field-still img { width: calc(var(--ww) * 0.995); left: calc(var(--wx) + var(--ww) * 0.005); top: calc(var(--wy) - var(--ww) * 0.8929); }
+  .field-still img { width: calc(var(--ww) * 0.995); left: calc(var(--wx) + var(--ww) * 0.005); top: calc(var(--wy) - var(--ww) * 0.8929); --side: clamp(0px, (100vw - var(--ww)) * 99, 34px);
+    -webkit-mask: linear-gradient(transparent, #000 12%, #000 84%, transparent), linear-gradient(90deg, transparent, #000 var(--side), #000 calc(100% - var(--side)), transparent); -webkit-mask-composite: source-in;
+    mask: linear-gradient(transparent, #000 12%, #000 84%, transparent), linear-gradient(90deg, transparent, #000 var(--side), #000 calc(100% - var(--side)), transparent); mask-composite: intersect; }
   .field:not(.is-live)::after { background: radial-gradient(circle 60vw at var(--lx) var(--ly), rgba(243, 247, 126, 0.16), transparent); }
   .veil { background: linear-gradient(rgba(5, 13, 9, 0.7) 60px, transparent 150px), linear-gradient(transparent calc(100svh - 170px), rgba(5, 13, 9, 0.84) calc(100svh - 110px)); }
   .beat { top: calc(var(--wy) + var(--wh) + 34px - 100px); height: 200px; }
-  .marks .lens-w--1 { left: 10%; top: 25svh; } .marks .lens-w--2 { left: 62%; top: 33svh; } .marks .lens-w--3 { left: 14%; top: 45svh; } .marks .lens-w--4 { left: 66%; top: 57svh; } .marks .lens-w--5 { left: 26%; top: 62svh; }
-  .chapter--hero .hero-copy { height: calc(100svh + 66px); }
-  .chapter--hero h1 .h-serif { left: 18px; bottom: auto; top: 78px; font-size: min(10.9vw, 64px); line-height: 1.1; }
+  /* on a phone the marks stand between the two storeys of the word and under the line, never on the letters */
+  .marks { --row: calc(var(--wy) + var(--wh) * 0.47); --foot: calc(var(--wy) + var(--wh) + 92px); }
+  .marks .lens-w b { font-size: 25px; vertical-align: -3px; }
+  .marks .lens-w--1 { left: 7%; top: var(--row); } .marks .lens-w--2 { left: 70%; top: var(--row); } .marks .lens-w--3 { left: 8%; top: var(--foot); } .marks .lens-w--4 { left: 72%; top: var(--foot); } .marks .lens-w--5 { left: 24%; top: calc(var(--foot) + 24px); }
+  .chapter--hero .hero-copy { height: calc(100svh + 46px); }
+  .chapter--hero h1 .h-serif { left: 18px; bottom: auto; top: calc(76px + var(--spare) * 0.22); font-size: min(10.9vw, 64px); line-height: 1.1; }
   .chapter--hero h1 .h-script { left: 20px; bottom: calc(66px + 82px); font-size: min(9.4vw, 52px); }
   .chapter--hero .hero-actions { inset: auto 20px 0; flex-direction: column; align-items: stretch; gap: 18px; }
   body.landing .chapter--hero .hero-actions .btn-solid { height: 54px; flex: none; justify-content: flex-start; padding: 0 20px; font-size: 17.5px; }
-  body.landing .chapter--hero .btn-solid::after { width: 108px; }
+  body.landing .chapter--hero .btn-solid::after { width: min(108px, 100vw - 290px); }
   body.landing .chapter--hero .hero-actions .btn-ghost { height: 48px; flex: none; align-self: flex-start; font-size: 16.5px; }
   /* room for the lines to close, then the prescription in the dark */
   html.lamp-live .hero-more { margin-top: 96svh; }

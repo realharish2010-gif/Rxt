@@ -190,17 +190,17 @@
     // where the lamp wants to be: your hand, or a slow walk along the word; in the end, the middle of the screen
     var tx = home[0] + Math.sin(clock * 0.31) * W * (phone ? 0.24 : 0.2) + lean[0], ty = home[1] + Math.sin(clock * 0.47 + 1) * word[3] * (phone ? 0.24 : 0.5) + lean[1];
     if (wish && !free) { tx = wish[0]; ty = wish[1]; }
-    var e = smooth(0.35, 1, scrollP); tx += (W / 2 - tx) * e; ty += (H * 0.52 - ty) * e;
+    var e = gl ? smooth(0.35, 1, scrollP) : 0; tx += (W / 2 - tx) * e; ty += (H * 0.52 - ty) * e;
     if (!lamp) lamp = [W * -0.1, ty];
     var g = k(wish && !free ? 0.09 : 0.7); lamp[0] += (tx - lamp[0]) * g; lamp[1] += (ty - lamp[1]) * g;
-    var gone = smooth(0.04, 0.26, want).toFixed(3);
+    var gone = (gl ? smooth(0.04, 0.26, want) : 0).toFixed(3);
     if (gone !== frame.gone) { frame.gone = gone; hero.style.setProperty("--gone", gone); hero.classList.toggle("words-gone", gone > 0.98); }
     // moving at 60; when only the heart beats, 30 is plenty
     var busy = age < 2.4 || Math.abs(want - scrollP) > 0.0006 || (wish && !free);
     odd = !odd;
     if (busy || odd) {
       var calm = Math.pow(1 - smooth(0, 0.6, scrollP), 1.3);
-      drawBeat(calm, clock, smooth(0, 1.1, age), 1 - smooth(0.45, 0.75, scrollP));
+      drawBeat(calm, clock, smooth(0, 1.1, age), gl ? 1 - smooth(0.45, 0.75, scrollP) : 1);
       stage.style.setProperty("--lx", lamp[0].toFixed(1) + "px"); stage.style.setProperty("--ly", lamp[1].toFixed(1) + "px");
       if (gl && ready) {
         shake(calm, clock);
