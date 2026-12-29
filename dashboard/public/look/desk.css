@@ -1189,7 +1189,7 @@ body.app .fmt-lift .eng, body.app .fmt-say b { transition: translate 0.24s var(-
   body.app .tr-two:has(> :nth-child(2)) { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); border-top: 1.2px solid var(--text); } .tr-two > .tr-meas { border: 0; } .tr-two > .tr-src { border-left: 1.2px solid var(--text); }
   body.app .tr-two .tr-niches { columns: 1; } body.app .tr-two .card-head { flex-wrap: wrap; }
 }
-body.app .tr-viral.room { --lamp: 24% 60%; padding-bottom: clamp(16px, 1.8vw, 34px); background: radial-gradient(58% 62% at var(--lamp), #17624a 0, #115239 40%, transparent 76%), #0a4430; } [data-desk="dark"] .tr-viral.room.room.room { background: radial-gradient(58% 62% at var(--lamp), #15553c 0, #0c3a29 40%, transparent 74%), linear-gradient(#06281c 0 0); }
+body.app .tr-viral.room { --lamp: 24% 60%; padding-bottom: clamp(16px, 1.8vw, 34px); background: radial-gradient(58% 62% at var(--lamp), #145742 0, #0f4c36 40%, transparent 76%), #0a4430; } [data-desk="dark"] .tr-viral.room.room.room { background: radial-gradient(58% 62% at var(--lamp), #15553c 0, #0c3a29 40%, transparent 74%), linear-gradient(#06281c 0 0); }
 /* an idea is a ticket: the stub gives a little when a hand comes near */
 body.app .idea-stub { transition: translate 0.26s var(--spring), rotate 0.26s var(--spring); } body.app .idea { grid-template-columns: clamp(170px, 17vw, 310px) minmax(0, 1.25fr) minmax(0, 1fr); } body.app .idea-stub .eng { font-size: clamp(50px, 4.7vw, 92px); line-height: 0.92; } body.app .idea-hooks li { font-size: clamp(19px, 1.45vw, 24px); } @media (hover: hover) { body.app .idea:hover .idea-stub { translate: -5px 0; rotate: -0.5deg; } }
 @media (max-width: 900px) {
