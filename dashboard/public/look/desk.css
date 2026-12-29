@@ -590,7 +590,7 @@ body.app #page:has(> .ld) { padding-top: var(--sub-h); }
 .eng[data-ink] { cursor: default; }
 body.app .ticket.torn { position: fixed; z-index: 70; margin: 0 !important; pointer-events: none; }
 .wn-loupe { opacity: 0; } body.app .wn-plate .wn-loupe { inset: 0 auto auto 0; z-index: 4; width: 168px; height: 168px; border-radius: 50%; pointer-events: none; box-shadow: 0 0 0 2px #12261c, 0 0 0 6px #e3bd6c, 0 0 0 7.5px #12261c, 0 16px 26px rgba(4, 16, 12, 0.55); scale: 0.6; transition: opacity 0.12s linear, scale 0.2s var(--spring); } body.app .wn-plate .wn-loupe.on { opacity: 1; scale: 1; } .wn-plate { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-html.flood::view-transition { pointer-events: none; } html.flood::view-transition-old(root), html.flood::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+body.app .flood { position: fixed; z-index: 96; border-radius: 50%; pointer-events: none; background: repeating-radial-gradient(circle, rgba(88, 176, 136, 0.26) 0 1.2px, transparent 1.2px 9px), #0c1f17; will-change: transform; } body.app .flood.to-light { background: repeating-radial-gradient(circle, rgba(11, 74, 51, 0.2) 0 1.2px, transparent 1.2px 9px), #e2d7bc; }
 /* less motion asked for: what would go on for ever is simply finished */
 @media (prefers-reduced-motion: reduce) { .today *, .today *::before, .today *::after, .ld * { animation-iteration-count: 1 !important; } body.app .nt > * { animation: none !important; } body.app .ld path { stroke-dashoffset: 0; } }
 /* ================================================================ 9 New post: a numbering machine. Four wheels set the post, the sheet under them shows what gets printed */

@@ -27,12 +27,13 @@
   var modeBtn = $("#desk-mode"), modeRow = $("[data-mode]");
   var dark = function () { return root.getAttribute("data-desk") === "dark"; };
   function labelMode() { var t = dark() ? "Switch to light mode" : "Switch to dark mode"; if (modeBtn) { modeBtn.setAttribute("aria-label", t); modeBtn.title = t; } if (modeRow) modeRow.textContent = t; var m = $('meta[name="theme-color"]'); if (m && inApp()) m.content = dark() ? "#0c1f17" : "#e2d7bc"; }
+  var flood = null;
   function flip() {
-    if (!document.startViewTransition || still() || document.body.dataset.route !== "overview") return turnMode();
-    var b = modeBtn && modeBtn.offsetWidth ? modeBtn.getBoundingClientRect() : { left: window.innerWidth, top: 0, width: 0, height: 0 }, x = b.left + b.width / 2, y = b.top + b.height / 2, w = window.innerWidth, h = window.innerHeight;
-    root.classList.add("flood"); var t = document.startViewTransition(turnMode), off = function () { root.classList.remove("flood"); };
-    t.ready.then(function () { root.animate({ clipPath: ["circle(0px at " + x + "px " + y + "px)", "circle(" + Math.hypot(Math.max(x, w - x), Math.max(y, h - y)) + "px at " + x + "px " + y + "px)"] }, { duration: 460, easing: "cubic-bezier(0.4, 0, 0.3, 1)", pseudoElement: "::view-transition-new(root)" }); }).catch(function () { /* pressed again meanwhile */ });
-    t.finished.then(off, off);
+    if (still() || flood || document.body.dataset.route !== "overview") { if (flood) flood.done(); return turnMode(); }
+    var b = modeBtn && modeBtn.offsetWidth ? modeBtn.getBoundingClientRect() : { left: window.innerWidth, top: 0, width: 0, height: 0 }, x = b.left + b.width / 2, y = b.top + b.height / 2, w = window.innerWidth, h = window.innerHeight, far = Math.hypot(Math.max(x, w - x), Math.max(y, h - y));
+    var i = make("i", "flood" + (dark() ? " to-light" : "")), turned = false, me = { done: function () { if (!turned) { turned = true; turnMode(); } if (flood === me) flood = null; i.remove(); } }; flood = me; i.style.cssText = "left:" + (x - far) + "px;top:" + (y - far) + "px;width:" + 2 * far + "px;height:" + 2 * far + "px"; document.body.appendChild(i);
+    i.animate([{ transform: "scale(0.02)" }, { transform: "scale(1)" }], { duration: 260, easing: "cubic-bezier(0.45, 0, 0.55, 1)", fill: "both" });
+    setTimeout(function () { if (turned) return; turned = true; turnMode(); i.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 240, easing: "ease-out", fill: "both" }); setTimeout(me.done, 240); }, 250);
   }
   function turnMode() {
     var to = dark() ? "light" : "dark";
