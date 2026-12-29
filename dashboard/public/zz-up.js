@@ -15,6 +15,17 @@
       y += dir * step; if (y > max) y = max; if (y < 0) y = 0; W.scrollTo(0, y); say((dir > 0 ? "down " : "up ") + Math.round(y) + " ...");
       frame(function (js, all) { log.pop(); say((dir > 0 ? "down " : "up ") + Math.round(y) + " " + name() + " script " + js + " frame " + all); if (dir > 0 && y >= max) { dir = -1; setTimeout(go, 4000); return; } if (dir < 0 && y <= 0) { say("done"); o.textContent = log.join("\n"); return; } go(); });
     }
-    setTimeout(function () { max = d.documentElement.scrollHeight - h; say("height " + max); go(); }, 3000);
+    function glide() {                                       // the real thing: the browser's own smooth travel, down then up, one line per frame
+      var t0 = performance.now(), was = t0, up = false, rest = 0;
+      W.scrollTo({ top: max, behavior: "smooth" });
+      (function tick() { W.requestAnimationFrame(function () {
+        var n = performance.now(), g = Math.round(n - was), yy = Math.round(W.scrollY); was = n;
+        if (g > 60 || (up && yy > 0 && yy < max)) say((up ? "up " : "down ") + yy + " " + name() + " +" + g);
+        if (!up && yy >= max - 2 && ++rest > 150) { up = true; W.scrollTo({ top: 0, behavior: "smooth" }); }
+        if (up && yy <= 0 && ++rest > 240) { say("done " + Math.round(n - t0)); o.textContent = log.join("\n"); return; }
+        tick();
+      }); })();
+    }
+    setTimeout(function () { max = d.documentElement.scrollHeight - h; say("height " + max); if (q.has("smooth")) glide(); else go(); }, 3000);
   };
 })();
