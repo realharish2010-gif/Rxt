@@ -251,7 +251,7 @@ html.loader-on body.landing .appear { animation-delay: calc(var(--d, 0.05s) + 0.
   .hero-more .rx-meta > span { grid-template-columns: 4.6em 1fr; padding: 11px 0; border-bottom: 1px solid rgba(243, 235, 216, 0.35); }
   .hero-more .rx-meta small { color: #e3bd6c; }
   html.lines-live .hero-more { z-index: auto; background: none; } html.lines-live .hero-more > .sheet-ground { display: block; }
-  html.lines-live .hero-more > :not(.sheet-ground) { position: relative; z-index: 5; }
+  html.lines-live .hero-more > :not(.sheet-ground) { position: relative; inset: auto; z-index: 5; }
   .hero-more .scroll-cue { justify-self: start; pointer-events: auto; font-size: 18px; } .hero-more .scroll-cue:hover { color: #e3bd6c; }
   .hero-more .three { display: none; }
 }

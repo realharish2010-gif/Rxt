@@ -173,9 +173,9 @@ void main() {
   float lift = clamp(vInk.x / max(vInk.y, 0.5), -1.0, 1.0);          // ink stands up from the paper: one flank catches the light
   vec3 paper = mix(uInk[0], uInk[1], vInk.z) * (1.0 + 0.16 * lift); paper = mix(paper, uInk[1] * 0.42, vInk.w);
   vec3 green = mix(uInk[2], uInk[3], vOdd);
-  float shine = exp(-pow((p.x + p.y * 0.35 - uGlint) / 110.0, 2.0)) * (1.0 - vOdd); green += vec3(0.32, 0.3, 0.22) * shine;
+  float shine = exp(-pow((p.x + p.y * 0.35 - uGlint) / 110.0, 2.0)) * (1.0 - vOdd); green += vec3(0.13, 0.12, 0.09) * shine;
   col = mix(paper, green, plate);
-  a *= mix(mix(uStrength.x, uStrength.y, max(vInk.z, vInk.w)), mix(uStrength.z, uStrength.w, vInk.z) * (1.0 + 0.7 * shine), plate);
+  a *= mix(mix(uStrength.x, uStrength.y, max(vInk.z, vInk.w)), mix(uStrength.z, uStrength.w, vInk.z) * (1.0 + 0.35 * shine), plate);
   for (int q = 0; q < QUIET; q++) if (uQuietK[q].y > 0.0) {
     vec2 d = max(abs(p - uQuiet[q].xy) - uQuiet[q].zw, 0.0); a *= 1.0 - uQuietK[q].y * (1.0 - smoothstep(0.0, uQuietK[q].x, length(d)));
   }
