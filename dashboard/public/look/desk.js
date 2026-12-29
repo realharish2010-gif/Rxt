@@ -555,7 +555,7 @@
   }
   window.rxtDress = dress;                                     // app.js calls it when the pictures have arrived
   document.addEventListener("rxt:page", dress);
-  var shown = false;                                           // on the first visit the page is written before its style sheet is here: dress it again once it can be seen
-  if (window.ResizeObserver) new ResizeObserver(function (l) { var on = l[0].contentRect.width > 0; if (on && !shown) dress(); shown = on; }).observe(page);
+  // On a first visit the page can be written before its style sheet has arrived, when nothing has a size yet: dress it again once the sheet is on.
+  if (root.classList.contains("desk-wait")) new MutationObserver(function (l, o) { if (!root.classList.contains("desk-wait")) { o.disconnect(); dress(); } }).observe(root, { attributes: true, attributeFilter: ["class"] });
   dress();
 })();
