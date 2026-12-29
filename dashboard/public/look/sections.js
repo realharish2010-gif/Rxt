@@ -89,9 +89,9 @@
       if (!hand && now > held) {                              // left alone: from the statement to ×5, ×3, ×2, ×1, ×1, as the reader goes down
         if (still) { tx = path[1][0]; ty = path[1][1]; }
         else {
-          var line = vh * 0.56 - t, a = path[0][1], b = path[path.length - 1][1], q = 0, n = path.length - 1;
+          var line = vh * 0.56 - t, b = path[path.length - 1][1], q = 0, n = path.length - 1;
           if (small.matches) { for (q = 0; q < n && path[q + 1][1] < line; q++); if (q < n) q += clamp((line - path[q][1]) / Math.max(1, path[q + 1][1] - path[q][1]), 0, 1); }
-          else q = clamp((vh * 0.72 - t - a) / (vh * 0.98), 0, 1) * n;
+          else { var row = t + b; q = row > vh * 0.84 ? clamp(1 - (row - vh * 0.84) / (vh * 0.45), 0, 1) : 1 + (n - 1) * clamp((vh * 0.84 - row) / (vh * 0.46), 0, 1); }
           var i = Math.min(n - 1, Math.floor(q)), f = smooth(0.12, 0.88, q - i); tx = path[i][0] + (path[i + 1][0] - path[i][0]) * f; ty = path[i][1] + (path[i + 1][1] - path[i][1]) * f;
         }
       }
