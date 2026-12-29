@@ -202,6 +202,23 @@ def _add_lines(rel, key, ours):
     path.write_text(json.dumps(theirs, indent=1, ensure_ascii=False))
 
 
+def used():
+    """What this run leaves in the logs of Claude's work: {path: content}."""
+    return {rel: _read(ROOT / rel) for rel in (*LOGS, *STATES)}
+
+
+def add_used(ours):
+    """Puts that into the files as main has them now. Returns the files to commit."""
+    for rel, key in LOGS.items():
+        _add_lines(rel, key, ours[rel])
+    for rel in STATES:
+        theirs = _read(ROOT / rel) or {}
+        when = lambda d: str(d.get("at") or d.get("noted_at") or "")
+        if ours[rel] and when(ours[rel]) > when(theirs):
+            (ROOT / rel).write_text(json.dumps(ours[rel], indent=1, ensure_ascii=False))
+    return [r for r in (*LOGS, *STATES) if (ROOT / r).exists()]
+
+
 def save():
     """Commits the spare (when one was made) and what Claude used, on top of the newest main. The run
     takes hours and other runs commit meanwhile, so this starts from their state instead of merging."""
@@ -210,24 +227,17 @@ def save():
     folder = entry["post"]["folder"] if entry else None
     if folder:
         shutil.copytree(ROOT / "posts" / folder, _bundle() / folder, dirs_exist_ok=True, ignore=shutil.ignore_patterns("reel.mp4"))
-    logs = {rel: _read(ROOT / rel) for rel in LOGS}
-    states = {rel: _read(ROOT / rel) for rel in STATES}
+    ours = used()
     branch = os.environ.get("GITHUB_REF_NAME") or "main"
     for _ in range(4):
         git("fetch", "-q", "origin", branch)
         git("reset", "-q", "--hard", "FETCH_HEAD")
-        for rel, key in LOGS.items():
-            _add_lines(rel, key, logs[rel])
-        for rel, ours in states.items():
-            theirs = _read(ROOT / rel) or {}
-            when = lambda d: str(d.get("at") or d.get("noted_at") or "")
-            if ours and when(ours) > when(theirs):
-                (ROOT / rel).write_text(json.dumps(ours, indent=1, ensure_ascii=False))
+        logs = add_used(ours)
         if folder:
             shutil.copytree(_bundle() / folder, ROOT / "posts" / folder, dirs_exist_ok=True)
             _save([x for x in ready() if x["id"] != entry["id"]] + [entry])
             git("add", "-A", f"posts/{folder}", "queue/reserve.json")
-        git("add", *[r for r in (*LOGS, *STATES) if (ROOT / r).exists()])
+        git("add", *logs)
         if git("diff", "--cached", "--quiet", check=False).returncode == 0:
             print("Nothing to save")
             return
