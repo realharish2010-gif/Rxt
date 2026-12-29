@@ -1140,7 +1140,7 @@
   }
 
   // A number or a short word in engraved capitals (look/tokens.css: one font for the face, one for its hatched side).
-  const engraved = (x) => `<span class="eng" data-ink data-t="${esc(x)}">${esc(x)}</span>`;
+  const engraved = (x) => `<span class="eng" data-ink data-t="${esc(x)}" style="--n:${String(x).length}">${esc(x)}</span>`;   // --n: how many signs, so a long number can be cut smaller
 
   // "Since 05:20: 1 post went out": what changed while you were away. Kept in this browser only.
   const SEEN_KEY = "rxt-seen";

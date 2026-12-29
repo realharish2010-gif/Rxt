@@ -491,7 +491,7 @@
     max = clamp(max * 1.06, 2.12, 8.4);
     this.size = function () {
       var w = box.clientWidth; if (!w || !box.classList.contains("is-3d")) return;
-      var tiny = w < 640; L = tiny ? 50 : 62; H = tiny ? 330 : Math.round(clamp(w * 0.33, 380, 560)); slot = Math.max(tiny ? 26 : 20, Math.min(104, (w - L - 26) / pts.length)); W = Math.max(w, Math.round(L + 26 + slot * pts.length)); rx = Math.min(slot * 0.62, 40);
+      var tiny = w < 640; L = tiny ? 58 : 62; H = tiny ? 330 : Math.round(clamp(w * 0.33, 380, 560)); slot = Math.max(tiny ? 23 : 20, Math.min(104, (w - L - (tiny ? 10 : 26)) / pts.length)); W = Math.max(w, Math.round(L + (tiny ? 10 : 26) + slot * pts.length)); rx = Math.min(slot * 0.62, 40);
       base = H - 58; U = (base - 44) / max; cv.style.width = W + "px"; cv.style.height = H + "px"; fit(cv, W, H);
       btns.forEach(function (b) { b.remove(); });
       btns = pts.map(function (p, i) { var b = document.createElement("button"), at = spot(i), h = Math.min(p.score, 8) * U; b.type = "button"; b.className = "stk"; b.setAttribute("data-tip", tips[p.id] || ""); b.setAttribute("aria-label", (tips[p.id] || "").replace(/<br>/g, ", ").replace(/<[^>]+>/g, "")); b.style.cssText = "left:" + (at.x - slot / 2) + "px;top:" + (at.y - h - rx * 0.4) + "px;width:" + slot + "px;height:" + (h + rx * 0.8) + "px"; b.onclick = function () { pick(p.id); }; b.onpointerenter = b.onfocus = function () { hot = i; go(); }; b.onpointerleave = b.onblur = function () { if (hot === i) { hot = -1; go(); } }; wrap.appendChild(b); return b; });
