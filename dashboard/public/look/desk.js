@@ -484,7 +484,7 @@
     wrap.className = "stacks"; wrap.appendChild(cv); box.insertBefore(wrap, svg);
     var W, H, slot, rx, U, L = 62, base, max = 0, tilt = 0, want = 0, sway = 0, wantX = 0, hot = -1, t0 = 0, running = false, btns = [];
     pts.forEach(function (p) { max = Math.max(max, p.score); });
-    max = clamp(max * 1.06, 2.4, 8.4);
+    max = clamp(max * 1.06, 2.12, 8.4);
     this.size = function () {
       var w = box.clientWidth; if (!w || !box.classList.contains("is-3d")) return;
       var tiny = w < 640; L = tiny ? 50 : 62; H = tiny ? 330 : Math.round(clamp(w * 0.33, 380, 560)); slot = Math.max(tiny ? 26 : 20, Math.min(104, (w - L - 26) / pts.length)); W = Math.max(w, Math.round(L + 26 + slot * pts.length)); rx = Math.min(slot * 0.62, 40);
