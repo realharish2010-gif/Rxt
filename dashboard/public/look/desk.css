@@ -453,7 +453,7 @@ body.app .drum-nudge { position: absolute; z-index: 4; right: 10px; width: 44px;
 
 .mint-out { position: relative; display: grid; grid-template-columns: minmax(0, 1.42fr) minmax(0, 1fr); gap: clamp(28px, 4vw, 80px); padding: 0 var(--edge) clamp(50px, 6vw, 110px); }
 /* the sheet comes out from under the machine with its border, its number and the word it is worth */
-.slip-note { position: relative; min-height: 340px; padding: 7px 0 0; --side: var(--leaf); }
+.slip-note { position: relative; align-self: start; min-height: 340px; padding: 7px 0 0; --side: var(--leaf); }
 .sn { position: relative; height: 100%; padding: clamp(24px, 2.3vw, 44px) clamp(24px, 2.8vw, 54px) clamp(22px, 2.2vw, 40px); background: var(--raised); border: 1.4px solid var(--text); border-top: 0; box-shadow: inset 0 0 0 5px var(--raised), inset 0 0 0 6px var(--rule); animation: roll-out 0.62s var(--draw) backwards; overflow: clip; }
 @keyframes roll-out { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
 .sn::before { content: ""; position: absolute; right: -4%; top: 50%; width: min(56%, 470px); aspect-ratio: 1; translate: 0 -50%; background: var(--leaf); opacity: 0.36; -webkit-mask: url("/look/lathe-3.svg") center / contain no-repeat; mask: url("/look/lathe-3.svg") center / contain no-repeat; } .sn.good::before { background: linear-gradient(120deg, var(--leaf), var(--gold) 55%, var(--red)); opacity: 0.5; } .sn.void::before { background: var(--rule); opacity: 0.16; }
@@ -462,7 +462,7 @@ body.app .drum-nudge { position: absolute; z-index: 4; right: 10px; width: 44px;
 .sn.void .eng { --side: var(--red); color: transparent; -webkit-text-stroke: 1.4px var(--red); } .sn.void .eng::before { -webkit-text-stroke: 0; }
 .sn-say { max-width: 33em; } .sn-say strong { display: block; font: 480 clamp(22px, 1.75vw, 33px)/1.12 var(--face-text); letter-spacing: -0.01em; margin-bottom: 5px; }
 .sn-fields { display: flex; flex-wrap: wrap; gap: 12px clamp(22px, 2.6vw, 50px); margin-top: 18px !important; padding-top: 13px !important; border-top: 1px solid var(--rule); } .sn-fields dt { font-size: 14.5px; color: var(--soft); } .sn-fields dd { font-weight: 560; line-height: 1.2; }
-.sn { display: flex; flex-direction: column; } body.app .sn-way { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px 14px; margin-top: auto; padding-top: clamp(22px, 2.6vw, 50px); }
+.sn { display: flex; flex-direction: column; } body.app .sn-way { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px 14px; margin-top: clamp(24px, 2.7vw, 52px) !important; }
 .sn-way li { position: relative; display: grid; align-content: start; gap: 1px; } .sn-way i { width: clamp(52px, 4.6vw, 84px); aspect-ratio: 1; margin-bottom: 9px; background: var(--leaf); -webkit-mask: url("/look/stamp-reel.webp") center / contain no-repeat; mask: url("/look/stamp-reel.webp") center / contain no-repeat; }
 .is-still .sn-way i { -webkit-mask-image: url("/look/stamp-still.webp"); mask-image: url("/look/stamp-still.webp"); }
 .sn-way li:nth-child(1) i { background: var(--rule); opacity: 0.5; } .sn-way li:nth-child(2) i { opacity: 0.62; } .sn-way li:nth-child(3) i { background: linear-gradient(120deg, var(--leaf) 20%, var(--gold) 52%, var(--red) 86%); } .sn-way li:nth-child(4) i { background: var(--text); }
