@@ -58,7 +58,7 @@
   // ------------------------------------------------------------ the formula and its lamp
   var formula = $(".chapter--formula");
   if (formula) near(formula, function () {
-    tip(fine ? "The lamp follows your mouse" : "The lamp follows your finger", $(".note", formula));
+    tip(fine && !small.matches ? "The lamp follows your mouse" : "The lamp follows your finger", $(".note", formula));
     var from = $(".formula-in", formula), dens = all(".den", from), lamp = document.createElement("div");
     lamp.className = "lamp"; lamp.setAttribute("aria-hidden", "true");
     lamp.innerHTML = '<div class="lamp-disc"><div class="lamp-in"></div></div><div class="lamp-rim"></div>';
