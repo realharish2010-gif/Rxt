@@ -112,7 +112,7 @@
   function pulse(t) { return 0.05 * Math.exp(-Math.pow((t - 0.32) / 0.1, 2)) + 0.03 * Math.exp(-Math.pow((t - 0.66) / 0.13, 2)); }
   function frame(now) {
     if (!running) return;
-    var dt = Math.min(0.05, (now - last) / 1000 || 0.016); last = now;
+    var dt = Math.max(0, Math.min(0.05, (now - last) / 1000 || 0.016)); last = now;   // never backwards: after a long wait the browser hands out a frame time from before the wake
     var k = function (s) { return 1 - Math.exp(-dt / s); };
     var want = clamp(-hero.getBoundingClientRect().top / (H * 0.84), 0, 1);
     scrollP += (want - scrollP) * k(0.09);
