@@ -1,8 +1,9 @@
 {
- "title": "Cruise Ship Shore Excursions Desk",
- "about": "Bright indoor retail area with warm spotlights.",
+ "title": "Arcade on a cruise ship",
+ "about": "warm spotlights, daylight from the portholes",
  "type": "mall",
  "dark": false,
+ "indoors": true,
  "made": "2026-12-27",
  "source": {
   "photo": "royal_esplanade",

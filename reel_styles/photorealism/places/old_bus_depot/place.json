@@ -3,6 +3,7 @@
  "about": "daylight through broken walls",
  "type": "ruin",
  "dark": false,
+ "indoors": true,
  "made": "2026-12-30",
  "source": {
   "photo": "old_bus_depot",

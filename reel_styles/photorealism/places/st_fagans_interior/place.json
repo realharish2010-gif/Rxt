@@ -3,6 +3,7 @@
  "about": "bright and calm, soft ceiling lamps, oak and white walls",
  "type": "museum",
  "dark": false,
+ "indoors": true,
  "made": "2026-12-30",
  "source": {
   "photo": "st_fagans_interior",

@@ -19,7 +19,8 @@ asked at most for one look at the test shots of each photo.
   python photo_places.py need                   is there a place to make tonight?
   python photo_places.py commit                 what the workflow runs next: puts what the run made onto the newest main
   python photo_places.py make <photo id>        makes and checks one place on this machine, publishes nothing
-  python photo_places.py menu                   writes the list of places the Reel's director reads (places/MENU.md)
+  python photo_places.py menu                   writes the list of places the Reel's director reads (places/MENU.md) and the website's (gallery.json)
+  python photo_places.py pictures <place>       films its spots again and renews its pictures, after a repair by hand
   python photo_places.py remove <place>         takes a place out of the list
 """
 import base64
@@ -309,7 +310,8 @@ def card(photo, info, block, views):
             "about": "", "mark": [round(d * math.sin(a), 3), round(d * math.cos(a), 3)], "az": v["az"], "view": [v["az"] - aside, v["az"] + aside],
             "cam": v["cam"], "room": v["room"]}
     return {
-        "title": info.get("name", photo), "about": "", "type": type_of(photo, info), "dark": dark(photo, info), "made": dt.datetime.now(IST).date().isoformat(),
+        "title": info.get("name", photo), "about": "", "type": type_of(photo, info), "dark": dark(photo, info),
+        "indoors": (info.get("attributes") or {}).get("environment") == "indoor", "made": tonight(),
         "source": {"photo": photo, "from": "Poly Haven (CC0)", "page": f"https://polyhaven.com/a/{photo}", "by": sorted(info.get("authors") or {})},
         "photo": block, "data": {}, "samples": [8, 8], "work": .3, "transparent": True, "own_glare": .3,
         "behind": [[-5, 12, 5.2, 6, 5, 1, .92, .8, .5], [7.5, 11, 4.2, 4, 6, 1, .8, .64, .4], [0, 14, 1.6, 26, 1.0, 1, .88, .7, .4],
@@ -335,7 +337,8 @@ def save(pid, place):
 # ---------------------------------------------------------------- filming it, and looking at the result
 
 def test_shots(pid, spots, folder):
-    """Films the buddy at every spot from three camera positions. Returns {spot: picture of the three side by side (jpg)}."""
+    """Films the buddy at every spot from three camera positions. Returns {spot: picture of the three side by side (jpg)}. The first one of
+    every spot stays in the folder in full size (<spot>.png)."""
     import cv2
     import numpy as np
 
@@ -353,6 +356,7 @@ def test_shots(pid, spots, folder):
         ims = [cv2.imread(str(folder / "shots" / f"f_{want[n * shots + k]:04d}.png")) for k in range(shots)]
         if any(i is None for i in ims):
             raise RuntimeError(f"no test shot of {pid}/{s}")
+        (folder / "shots" / f"f_{want[n * shots]:04d}.png").replace(folder / f"{s}.png")
         ok, jpg = cv2.imencode(".jpg", np.hstack([cv2.resize(i, (540, 960), interpolation=cv2.INTER_AREA) for i in ims]), [cv2.IMWRITE_JPEG_QUALITY, 90])
         out[s] = jpg.tobytes()
     return out
@@ -552,6 +556,7 @@ def make(photo, info, work, judge=ask, say=print, asked=False):
         trim(data, place)
         save(pid, place)
         _sheet([shots[s] for s in keep], PLACES / pid / "spots.jpg")
+        _prints(pid, dict(zip(place["spots"], keep)), work / "test")
         say(f"{place['title']}: {len(keep)} spots, judged by {who}, {time.time() - t:.0f} s")
         return pid, place
     except BaseException:
@@ -581,6 +586,26 @@ def _sheet(jpgs, path):
     import numpy as np
     ims = [cv2.imdecode(np.frombuffer(j, np.uint8), cv2.IMREAD_COLOR)[:, :540] for j in jpgs]
     cv2.imwrite(str(path), np.hstack([cv2.resize(i, (270, 480), interpolation=cv2.INTER_AREA) for i in ims]), [cv2.IMWRITE_JPEG_QUALITY, 80])
+
+
+def _prints(pid, spots, folder):
+    """The website's pictures of a place (its Places page): the first test shot of every spot in full size, <place>/<spot>.webp.
+    spots: {spot: the name it was filmed under}."""
+    import cv2
+    for s, filmed in spots.items():
+        if not cv2.imwrite(str(PLACES / pid / f"{s}.webp"), cv2.imread(str(pathlib.Path(folder) / f"{filmed}.png")), [cv2.IMWRITE_WEBP_QUALITY, 82]):
+            raise RuntimeError(f"could not write the picture of {pid}/{s}")
+
+
+def pictures(pid):
+    """After a repair by hand: films every spot of a place again and renews its pictures."""
+    place = rp.catalog(STYLE)[pid]
+    with tempfile.TemporaryDirectory(prefix="place-") as work:
+        shots = test_shots(pid, place["spots"], work)
+        if "photo" in place:                                              # those built by hand have example/spots.jpg
+            _sheet(shots.values(), PLACES / pid / "spots.jpg")
+        _prints(pid, {s: s for s in place["spots"]}, work)
+    menu()
 
 
 def tonight():
@@ -693,10 +718,32 @@ def commit():
     raise SystemExit("Could not save the new places")
 
 
-# ---------------------------------------------------------------- the list for the director
+# ---------------------------------------------------------------- the lists for the director and for the website
+
+def gallery():
+    """places/gallery.json: every place with its pictures, for the website's Places page (Harish, 2026-12-30: he wants to see each new
+    place there without asking). Newest first, then the two that were built by hand. The page reads this one file."""
+    places = []
+    for pid, p in rp.catalog(STYLE).items():
+        spots = []
+        for s, v in p["spots"].items():
+            f = PLACES / pid / f"{s}.webp"
+            if f.is_file():                                               # the end of the address changes with the picture, so no browser shows an old one
+                spots.append({"id": s, "about": v["about"], "picture": f"{pid}/{f.name}?{hashlib.sha256(f.read_bytes()).hexdigest()[:8]}"})
+        if spots:
+            src = p.get("source") or {}
+            places.append({"id": pid, "title": p["title"], "about": p["about"], "type": p.get("type"), "indoors": bool(p.get("indoors")),
+                           "dark": bool(p.get("dark")), "made": p.get("made"), "photo": {"page": src["page"], "by": src.get("by") or []} if src.get("page") else None,
+                           "credit": p.get("credit"), "spots": spots})
+    places.sort(key=lambda p: p["made"] or "", reverse=True)              # (the catalog is in the order of the alphabet, and stays so within a night)
+    count = [p["type"] for p in places]
+    one = lambda x: json.dumps(x, ensure_ascii=False)
+    (PLACES / "gallery.json").write_text('{"types": [\n' + ",\n".join(one({"id": t, "name": name, "places": count.count(t)}) for t, (name, _, _) in TYPES.items())
+                                         + '\n],\n"places": [\n' + ",\n".join(map(one, places)) + "\n]}\n")
+
 
 def menu():
-    """places/MENU.md: every place from a photo in one line, newest first."""
+    """places/MENU.md: every place from a photo in one line, newest first; and gallery.json for the website."""
     have = sorted(made().items(), key=lambda kv: (kv[1].get("made", ""), kv[0]), reverse=True)
     lines = ["# Places made from photos", "",
              "The machine makes new ones every night from real 360-degree photos (photo_places.py writes this list, newest place first).",
@@ -705,10 +752,10 @@ def menu():
              "| Place | Type of place | Light | Spots: what is seen behind the character | Free radius |", "|---|---|---|---|---|"]
     for pid, p in have:
         spots = "; ".join(f"`{pid}/{s}` {v['about']}" for s, v in p["spots"].items())
-        name, indoors, _ = TYPES.get(p.get("type"), ("other places", None, None))
-        lines.append(f"| {p['title']} | {name}{', indoors' if indoors else '' if indoors is None else ', outdoors'} | {'night: ' if p.get('dark') else ''}{p['about']} | {spots} | "
+        lines.append(f"| {p['title']} | {TYPES.get(p.get('type'), ('other places',))[0]}, {'indoors' if p.get('indoors') else 'outdoors'} | {'night: ' if p.get('dark') else ''}{p['about']} | {spots} | "
                      f"{min(v['room'] for v in p['spots'].values()):g} m |")
     (PLACES / "MENU.md").write_text("\n".join(lines) + "\n")
+    gallery()
     return len(have)
 
 
@@ -732,6 +779,8 @@ def main(argv):
         print(menu(), "places")
     elif len(argv) == 2 and argv[0] == "remove":
         remove(argv[1])
+    elif len(argv) == 2 and argv[0] == "pictures":
+        pictures(argv[1])
     elif len(argv) == 2 and argv[0] == "make":
         photos = _get(API + "assets?t=hdris").json()
         with tempfile.TemporaryDirectory(prefix="place-") as work:

@@ -7,7 +7,7 @@
   const { esc, cap, plural } = A;
   const PAGES = {
     overview: "today calendar draft publish switches home", new: "make create post carousel reel", queue: "upload our own reel photo schedule", slots: "plan times formats a day", genres: "reel prompts stories", music: "tracks songs beats",
-    styles: "looks visual skills helpers", posts: "published slides captions numbers", analytics: "views reach shares growth", learning: "what the bot learned tests", trends: "creative patterns instagram ideas opportunities hooks", runs: "github actions steps bot", alerts: "problems failures token", reports: "weekly recap what works", audit: "activity log who did what",
+    styles: "looks visual skills helpers", places: "photorealism locations environments backgrounds sets indoors outdoors night new", posts: "published slides captions numbers", analytics: "views reach shares growth", learning: "what the bot learned tests", trends: "creative patterns instagram ideas opportunities hooks", runs: "github actions steps bot", alerts: "problems failures token", reports: "weekly recap what works", audit: "activity log who did what",
   };
   const actions = () => [
     A.canPost() && ["Make a Reel", "#/new?format=reel", "New post, set to a Reel", "reel create"],
@@ -49,7 +49,7 @@
   function results(q) {
     const words = q.toLowerCase().split(/\s+/).filter(Boolean), out = [];
     const best = (list, n) => list.map((x) => ({ x, s: words.length ? score(words, x.name, x.more || "") : 1 })).filter((r) => r.s).sort((a, b) => b.s - a.s).slice(0, n).map((r) => r.x);
-    const pages = best(Object.keys(PAGES).map((k) => ({ name: A.TITLES[k], more: PAGES[k], go: k === "overview" ? "#/" : `#/${k}`, icon: A.TITLES[k].charAt(0), sub: "" })), words.length ? 5 : 15);
+    const pages = best(Object.keys(PAGES).map((k) => ({ name: A.TITLES[k], more: PAGES[k], go: k === "overview" ? "#/" : `#/${k}`, icon: A.TITLES[k].charAt(0), sub: "" })), words.length ? 5 : 16);
     const acts = best(actions().map(([name, go, sub, more]) => ({ name, go, sub, more, icon: "+" })), 5);
     if (!words.length) return [["Do something", acts], ["Go to", pages]];
     if (pages.length) out.push(["Pages", pages]);

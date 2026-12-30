@@ -3,6 +3,7 @@
  "about": "Daytime, soft natural light with warm interior lights",
  "type": "airport",
  "dark": false,
+ "indoors": true,
  "made": "2026-12-27",
  "source": {
   "photo": "rostock_laage_airport",

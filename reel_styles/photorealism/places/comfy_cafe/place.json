@@ -3,6 +3,7 @@
  "about": "daytime, soft white lamps, grey and brick walls",
  "type": "restaurant",
  "dark": false,
+ "indoors": true,
  "made": "2026-12-27",
  "source": {
   "photo": "comfy_cafe",

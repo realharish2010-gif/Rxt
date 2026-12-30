@@ -1,4 +1,5 @@
 """The nightly places made from photos (photo_places.py, photo_measure.py; Harish, 2026-12-25). No network, no Blender."""
+import hashlib
 import json
 import os
 import pathlib
@@ -509,6 +510,7 @@ class Saving(unittest.TestCase):
         log = pp.nights()
         for p in photos[:-1]:
             self.place(p)
+            (pp.PLACES / p / "wall.webp").write_bytes(p.encode())
             log.append({"night": "2026-12-29", "photo": p, "type": "ruin", "place": p})
         pp.write_nights(log + [{"night": "2026-12-29", "photo": photos[-1], "type": "ruin", "why": "torn"}])
         self.write(self.bot / self.USED, {"runs": [{"at": "1"}, {"at": "3", "for": "a new place"}]})
@@ -525,6 +527,9 @@ class Saving(unittest.TestCase):
         self.assertEqual(set(pp.made()), {"old_mill", "bus_depot", "rooftop"})
         self.assertEqual([n["photo"] for n in pp.nights()], ["old_mill", "bus_depot", "rooftop", "dark_wood"])
         self.assertIn("`rooftop/wall`", (pp.PLACES / "MENU.md").read_text())
+        site = json.loads((pp.PLACES / "gallery.json").read_text())["places"]                        # the website shows them the next morning
+        self.assertEqual([p["id"] for p in site], ["bus_depot", "rooftop"])                          # a place without a picture is left out
+        self.assertEqual((pp.PLACES / site[1]["spots"][0]["picture"].split("?")[0]).read_bytes(), b"rooftop")
         self.assertEqual([r["at"] for r in json.loads((self.other / self.USED).read_text())["runs"]], ["1", "2", "3"])
         self.assertEqual(json.loads((self.other / self.LIMIT).read_text())["noted_at"], "3")
         self.assertEqual(self.git(self.bot, "status", "--short"), "")
@@ -546,6 +551,37 @@ class Saving(unittest.TestCase):
         self.at(self.bot)
         pp.commit()
         self.assertEqual(self.git(self.bot, "rev-list", "--count", "HEAD").strip(), "1")
+
+
+class Website(unittest.TestCase):
+    """places/gallery.json and the pictures next to it: what the dashboard's Places page shows."""
+
+    def test_every_spot_of_every_place_is_on_the_page(self):
+        site = {p["id"]: p for p in json.loads((pp.PLACES / "gallery.json").read_text())["places"]}
+        places = ready_places.catalog(pp.STYLE)
+        self.assertEqual(set(site), set(places))
+        for pid, p in places.items():
+            for s, v in zip(site[pid]["spots"], p["spots"], strict=True):
+                file, mark = s["picture"].split("?")
+                with self.subTest(place=pid, spot=v):                     # after a repair by hand: python photo_places.py pictures <place>
+                    self.assertEqual((s["id"], file), (v, f"{pid}/{v}.webp"))
+                    self.assertEqual(mark, hashlib.sha256((pp.PLACES / file).read_bytes()).hexdigest()[:8])
+
+    def test_a_new_place_gets_a_picture_of_every_spot(self):
+        try:
+            import cv2
+            import numpy as np
+        except ImportError:
+            self.skipTest("needs opencv")
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(pp, "PLACES", pathlib.Path(d)):
+            (pp.PLACES / "mill").mkdir()
+            for name, light in (("a", 40), ("c", 200)):
+                cv2.imwrite(f"{d}/{name}.png", np.full((1920, 1080, 3), light, np.uint8))
+            pp._prints("mill", {"wall": "c", "door": "a"}, d)             # the spots got their names after they were filmed
+            for name, light in (("wall", 200), ("door", 40)):
+                im = cv2.imread(f"{d}/mill/{name}.webp")
+                self.assertEqual(im.shape, (1920, 1080, 3))
+                self.assertAlmostEqual(im.mean(), light, delta=3)
 
 
 @unittest.skipUnless(cv2, "needs opencv")

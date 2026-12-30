@@ -51,7 +51,7 @@
 
   // ---- answers kept between visits
   // The activity log is left out: it names people, and it is only useful fresh.
-  const KEEP = /^\/api\/(overview|posts|queue|slots|genres|music|styles|alerts|runs|docs|doc|intel|live|facebook)\b/;
+  const KEEP = /^\/api\/(overview|posts|queue|slots|genres|music|styles|places|alerts|runs|docs|doc|intel|live|facebook)\b/;
   const disk = {
     on: (() => { try { return window.isSecureContext && !!window.caches; } catch { return false; } })(),   // a locked-down browser may refuse even to be asked
     box: null,
@@ -528,7 +528,7 @@
   // ---------------------------------------------------------------- router
 
   const pages = {};
-  const TITLES = { overview: "Overview", new: "New post", queue: "Queue", slots: "Slots", genres: "Genres", music: "Music", styles: "Styles", posts: "Posts", analytics: "Analytics", learning: "Learning", trends: "Trends", runs: "Runs", alerts: "Alerts", reports: "Reports", audit: "Activity" };
+  const TITLES = { overview: "Overview", new: "New post", queue: "Queue", slots: "Slots", genres: "Genres", music: "Music", styles: "Styles", places: "Places", posts: "Posts", analytics: "Analytics", learning: "Learning", trends: "Trends", runs: "Runs", alerts: "Alerts", reports: "Reports", audit: "Activity" };
 
   // ---- work you have typed is never thrown away by a redraw or a stray tap on another tab
   const unsaved = () => page.querySelector("form[data-guard].dirty");
@@ -590,7 +590,7 @@
   window.matchMedia("(min-width: 901px)").addEventListener?.("change", (m) => { if (m.matches) setMore(false); });
   pullDown(moreSheet.querySelector(".more-box"), () => setMore(false), () => moreSheet.querySelector(".more-box").scrollTop <= 0);
   // The five groups in the header and the tab bar. A page's address does not change with its group.
-  const GROUP = { overview: "today", new: "new", queue: "plan", slots: "plan", genres: "plan", styles: "plan", music: "plan", posts: "results", analytics: "results", learning: "results", trends: "results", reports: "results", runs: "desk", alerts: "desk", audit: "desk" };
+  const GROUP = { overview: "today", new: "new", queue: "plan", slots: "plan", genres: "plan", styles: "plan", places: "plan", music: "plan", posts: "results", analytics: "results", learning: "results", trends: "results", reports: "results", runs: "desk", alerts: "desk", audit: "desk" };
 
   // ---------------------------------------------------------------- opening and redrawing pages
 
@@ -704,11 +704,11 @@
     const old = Object.fromEntries(paths.map((k) => [k, state.cache[k].text]));
     check(paths, old, routeSeq);
   }
-  const PATHS = { overview: ["/api/overview", "/api/posts"], new: ["/api/overview"], queue: ["/api/queue"], slots: ["/api/slots"], posts: ["/api/posts"], runs: ["/api/runs"], alerts: ["/api/alerts"] };
+  const PATHS = { overview: ["/api/overview", "/api/posts"], new: ["/api/overview"], queue: ["/api/queue"], slots: ["/api/slots"], posts: ["/api/posts"], runs: ["/api/runs"], alerts: ["/api/alerts"], places: ["/api/places"] };
   const pagePaths = () => (PATHS[lastRoute] || []).filter((k) => state.cache[k]);
 
   // Pointing at a tab (or touching it) starts its answer on the way, so the page is usually there by the tap's end.
-  const FIRST = { overview: ["/api/overview"], new: ["/api/overview", "/api/slots"], queue: ["/api/queue"], slots: ["/api/slots"], genres: ["/api/genres"], music: ["/api/music"], styles: ["/api/styles"], posts: ["/api/posts", "/api/overview"], analytics: ["/api/intel?part=analytics"], learning: ["/api/intel?part=learning"], trends: ["/api/intel?part=trends"], runs: ["/api/runs"], alerts: ["/api/alerts"], reports: ["/api/docs"] };
+  const FIRST = { overview: ["/api/overview"], new: ["/api/overview", "/api/slots"], queue: ["/api/queue"], slots: ["/api/slots"], genres: ["/api/genres"], music: ["/api/music"], styles: ["/api/styles"], places: ["/api/places"], posts: ["/api/posts", "/api/overview"], analytics: ["/api/intel?part=analytics"], learning: ["/api/intel?part=learning"], trends: ["/api/intel?part=trends"], runs: ["/api/runs"], alerts: ["/api/alerts"], reports: ["/api/docs"] };
   const early = (e) => {
     const a = state.me && e.target instanceof Element && e.target.closest("a[data-page]");
     if (!a || a.dataset.page === lastRoute) return;
@@ -2712,7 +2712,7 @@
           <p class="style-desc">${esc(x.description || "No description in its SKILL.md.")}</p>
           ${both.length > 1 ? `<div class="look-picks" role="group" aria-label="Look of ${esc(base.name)}">${both.map((y) => `<button type="button" class="look-pick" data-look="${esc(y.id)}" data-look-of="${esc(base.id)}" aria-pressed="${y.inUse}" ${edit ? "" : "disabled"}>${y.poster ? `<img src="${raw(y.poster)}" alt="" loading="lazy">` : ""}<span>${esc(y.look || y.name)}<small>${y.inUse ? "In use" : edit ? "Use this" : "Off"}</small></span></button>`).join("")}</div>` : ""}
           <dl class="st-facts"><div><dt>Slots</dt><dd>${used.length ? esc(used.join(", ")) : "None right now"}</dd></div><div><dt>Genres that ask for it</dt><dd>${esc((d.genres || []).filter((g) => ((d.genreStyles || {})[g.id] || []).includes(base.id)).map((g) => g.name).join(", ") || "None")}</dd></div><div><dt>Rotation</dt><dd>${(d.rotation || []).includes(base.id) ? (d.rotate ? "Takes its turn" : "Ticked, but Rotate is off") : "Not ticked"}</dd></div><div><dt>${posts === 1 ? "Post" : "Posts"} made in it</dt><dd>${posts ? engraved(posts) : "None yet"}</dd></div></dl>
-          <p class="st-file">${x.files} file${x.files > 1 ? "s" : ""} · ${kb(x.size)} · <code>reel_styles/${esc(x.id)}/</code></p>
+          <p class="st-file">${x.files} file${x.files > 1 ? "s" : ""} · ${kb(x.size)} · <code>reel_styles/${esc(x.id)}/</code>${x.id === "photorealism" ? ' · <a href="#/places">See its places</a>' : ""}</p>
           ${edit ? `<div class="row">${base.id === d.default ? "" : `<button class="btn" data-default="${esc(base.id)}">Set as default</button>`}
             <a class="btn-quiet" href="https://github.com/${esc(d.repo)}/tree/${esc(d.branch)}/reel_styles/${esc(x.id)}" target="_blank" rel="noopener noreferrer">Open in GitHub</a>
             ${base.id === d.default ? "" : `<button class="btn-quiet" data-del-style="${esc(base.id)}">Delete</button>`}</div>` : ""}</div></div></div>
@@ -2952,6 +2952,111 @@
     if (!/^---\s*\n[\s\S]*?\bname\s*:/m.test(skill)) throw new Error("SKILL.md needs a front matter with a name (--- name: ... ---).");
     return { skill, files: inside };
   }
+
+  // ---------------------------------------------------------------- Ready-made places
+
+  // The places Photorealism Reels are filmed in (Harish, 2026-12-30: a page with every one, so he sees each night's new ones by himself).
+  // The nightly run "New place" writes the list and a picture of every spot into the repo (photo_places.py), so nothing changes here for a new one.
+  pages.places = async function (v) {
+    const d = await cached("/api/places", 60);
+    const all = d.places || [], kinds = d.types || [], missing = kinds.filter((k) => !k.places);
+    const src = (spot) => `https://raw.githubusercontent.com/${d.repo}/${d.branch}/reel_styles/photorealism/places/${spot.picture}`;
+    const kind = (p) => cap((kinds.find((k) => k.id === p.type) || {}).name || "");
+    const latest = all.reduce((m, p) => (p.made > m ? p.made : m), "");
+    const isNew = (p) => p.made === latest && latest >= localDay(Date.now() - 2 * 86400e3);     // "new" wears off when no newer one comes
+    const WHERE = { "": ["All", () => true], in: ["Indoors", (p) => p.indoors], out: ["Outdoors", (p) => !p.indoors], night: ["Night", (p) => p.dark] };
+    const q = query(), ui = { where: WHERE[q.get("where")] ? q.get("where") : "", kind: kinds.some((k) => k.id === q.get("kind") && k.places) ? q.get("kind") : "" };
+    v.show(`<div class="places-page">
+      <section class="pc-head"><div class="pc-say"><h1>${all.length ? `${engraved(all.length)} <span>${all.length === 1 ? "place" : "places"} to film in</span>` : "<span>Places to film in</span>"}</h1>
+        <p>For Reels in the Photorealism style. New ones are made every night and show up here.</p></div>
+        <i class="pc-view" aria-hidden="true"></i></section>
+      <div class="filters po-find">
+        <div class="choices" id="pc-where" role="radiogroup" aria-label="Which places">${Object.entries(WHERE).map(([k, [l]]) => `<label class="choice"><input type="radio" name="pc-where" value="${k}" ${ui.where === k ? "checked" : ""}><span>${l}</span></label>`).join("")}</div>
+        <select id="pc-kind" aria-label="Kind of place"><option value="">Every kind of place</option>${kinds.filter((k) => k.places).map((k) => `<option value="${esc(k.id)}" ${ui.kind === k.id ? "selected" : ""}>${esc(cap(k.name))}</option>`).join("")}</select>
+        <span class="muted small" id="found" role="status"></span>
+      </div>
+      <section class="pc-table room" aria-label="The places"><div class="pc-cards" id="grid"></div></section>
+      ${kinds.length ? `<section class="pc-kinds" aria-labelledby="kinds-h"><div><h2 id="kinds-h">${kinds.length} kinds of place</h2>
+        <p>The machine shuffles them, so it is another kind every time. ${missing.length ? "It makes three places a night until every kind has one, then one a night." : "Every kind has a place now, so it makes one new place a night."} For each Reel, Claude picks the place that fits its story.</p></div>
+        <ul>${kinds.map((k) => `<li><button type="button" data-kind="${esc(k.id)}" ${k.places ? "" : "disabled"}><b>${k.places || "–"}</b><span>${esc(cap(k.name))}${k.places ? "" : "<small>Still to come</small>"}</span></button></li>`).join("")}</ul></section>` : ""}</div>`);
+    const grid = $("#grid");
+    let list = all;
+    const draw = () => {
+      list = all.filter((p) => WHERE[ui.where][1](p) && (!ui.kind || p.type === ui.kind));
+      $("#found").innerHTML = ui.where || ui.kind ? `${plural(list.length, "place")} <button class="linkish" id="pc-clear">Show all</button>` : "";
+      if ($("#pc-clear")) $("#pc-clear").onclick = () => set({ where: "", kind: "" });
+      grid.innerHTML = list.map((p, i) => {
+        const big = !i && list.length > 4, pic = src(p.spots[0]), day = String(p.made || "");
+        return `<button class="pc-card${big ? " is-big" : ""}" data-place="${esc(p.id)}"><span class="pc-pic">${big ? `<img class="in" src="${esc(pic)}" alt="" decoding="async">` : thumbs.img(pic)}
+          ${isNew(p) ? `<i class="pmark"><b>New</b>${esc(fmtDate(`${day}T06:30:00Z`, false))}</i>` : ""}</span>
+          <span class="pc-name"><b>${esc(p.title)}</b><small>${esc(kind(p))} ${p.spots.length > 1 ? `<span>${p.spots.length} spots</span>` : ""}</small></span></button>`;
+      }).join("") || `<p class="empty">${all.length ? "No place like that yet." : "The list of places could not be found."}</p>`;
+      thumbs.watch(grid);
+      grid.querySelectorAll(".pc-card").forEach((b) => { b.onclick = () => look(list.find((p) => p.id === b.dataset.place), list); });
+    };
+    const set = (to) => {
+      Object.assign(ui, to);
+      const p = new URLSearchParams(Object.entries(ui).filter(([, x]) => x));
+      here = `#/places${p.toString() ? `?${p}` : ""}`;
+      history.replaceState(null, "", here);
+      page.querySelector(`#pc-where input[value="${ui.where}"]`).checked = true;
+      $("#pc-kind").value = ui.kind;
+      draw();
+    };
+    $("#pc-where").onchange = (e) => set({ where: e.target.value });
+    $("#pc-kind").onchange = (e) => set({ kind: e.target.value });
+    page.querySelectorAll("[data-kind]").forEach((b) => { b.onclick = () => { set({ where: "", kind: b.dataset.kind }); page.querySelector(".po-find").scrollIntoView({ block: "start", behavior: "smooth" }); }; });
+    draw();
+
+    // One place up close: from spot to spot, and at the last one on to the next place. A tap on the picture fills the screen with it.
+    function look(p, among) {
+      let at = 0, strip = null;
+      openModal(`<div class="detail pw pc-look"><div class="viewer">
+          <div class="post-nav"><button data-go="-1">Newer</button><span></span><button data-go="1">Older</button></div>
+          <div class="frame-wrap"><div class="frame reel" id="frame"><img alt="" decoding="async"></div><span class="slide-count"></span></div>
+          <div class="pw-turn"><button class="nav-arrow prev" data-step="-1" aria-label="Previous spot">‹</button><div class="strip"></div><button class="nav-arrow next" data-step="1" aria-label="Next spot">›</button></div>
+        </div><div class="pw-say"></div></div>`, (el) => {
+        const $$ = (s) => el.querySelector(s), img = $$("#frame img");
+        img.onload = img.onerror = () => img.classList.remove("wait");
+        const go = (n) => { const to = among[among.indexOf(p) + n]; if (to) { p = to; at = 0; fill(); } };
+        const turn = (n) => {
+          if (p.spots[at + n]) at += n;
+          else { const to = among[among.indexOf(p) + n]; if (!to) return; p = to; at = n < 0 ? p.spots.length - 1 : 0; }
+          fill();
+        };
+        function fill() {
+          const i = among.indexOf(p), s = p.spots[at], n = p.spots.length;
+          $$(".post-nav").hidden = among.length < 2;
+          $$(".post-nav span").textContent = `${i + 1} of ${among.length}`;
+          el.querySelectorAll("[data-go]").forEach((b) => { b.disabled = !among[i + Number(b.dataset.go)]; });
+          if (img.src !== src(s)) { img.classList.add("wait"); img.src = src(s); }
+          img.alt = `${p.title}: ${s.about}`;
+          $$(".slide-count").hidden = $$(".pw-turn").hidden = n < 2;
+          $$(".slide-count").textContent = `${at + 1} / ${n}`;
+          if (strip !== p) {
+            strip = p;
+            $$(".strip").innerHTML = p.spots.map((x, k) => `<button data-i="${k}" aria-label="Spot ${k + 1}">${thumbs.img(src(x))}</button>`).join("");
+            thumbs.watch($$(".strip"));
+            el.querySelectorAll(".strip button").forEach((b) => { b.onclick = () => { at = Number(b.dataset.i); fill(); }; });
+          }
+          el.querySelectorAll(".strip button").forEach((b, k) => b.classList.toggle("on", k === at));
+          $$(".pw-say").innerHTML = `<h2 id="modal-title">${esc(p.title)}</h2>
+            <div class="tags">${isNew(p) ? '<span class="badge info">New</span>' : ""}<span class="badge">${esc(kind(p) || "Place")}</span><span class="badge">${p.indoors ? "Indoors" : "Outdoors"}</span>${p.dark ? '<span class="badge">Night</span>' : ""}</div>
+            <p>${esc(cap(p.about))}${/[.!]$/.test(p.about) ? "" : "."}</p>
+            <dl class="kv"><dt>Behind the buddy</dt><dd>${esc(cap(s.about))}</dd>
+              <dt>Made</dt><dd>${p.made ? esc(dayLabel(p.made)) : "Built by hand in 3D"}</dd>
+              ${p.photo ? `<dt>Photo</dt><dd><a href="${esc(p.photo.page)}" target="_blank" rel="noopener noreferrer">${esc(p.photo.by.join(", ") || "Poly Haven")}</a>${p.photo.by.length ? ", Poly Haven" : ""}</dd>` : ""}
+              ${p.credit ? `<dt>Credit</dt><dd>${esc(p.credit)}</dd>` : ""}</dl>`;
+          [p.spots[at + 1], (among[i + 1] || {}).spots?.[0]].forEach((x) => { if (x) new Image().src = src(x); });   // the next ones are there before you swipe
+        }
+        el.querySelectorAll("[data-go]").forEach((b) => { b.onclick = () => go(Number(b.dataset.go)); });
+        el.querySelectorAll("[data-step]").forEach((b) => { b.onclick = () => { at = (at + Number(b.dataset.step) + p.spots.length) % p.spots.length; fill(); }; });
+        $$("#frame").onclick = () => $$(".pc-look").classList.toggle("whole");
+        fill();
+        turning(el, turn);
+      });
+    }
+  };
 
   // ---------------------------------------------------------------- Slots (the slot plan)
 
@@ -3301,6 +3406,26 @@
     }).catch(() => {});
   };
 
+  // The arrow keys and a swipe over the picture in an open box: turn(-1) goes back, turn(1) goes on.
+  function turning(el, turn) {
+    const frame = el.querySelector("#frame");
+    const keys = (e) => {
+      if (!el.contains(frame)) { document.removeEventListener("keydown", keys); return; }
+      if (/^(INPUT|TEXTAREA|SELECT|VIDEO)$/.test(e.target.tagName)) return;
+      if (e.key === "ArrowLeft") turn(-1);
+      if (e.key === "ArrowRight") turn(1);
+    };
+    document.addEventListener("keydown", keys);
+    let x0 = null, y0 = 0;
+    frame.addEventListener("touchstart", (e) => { x0 = e.target.closest("video") ? null : e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+    frame.addEventListener("touchend", (e) => {
+      if (x0 == null) return;
+      const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+      x0 = null;
+      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.4) turn(dx > 0 ? -1 : 1);
+    }, { passive: true });
+  }
+
   // One post up close. `list` is what it was opened from: Newer and Older (and the arrow keys) step through it.
   function openPost(p, files, { onPublish = null, list = null } = {}) {
     if (!p) return;
@@ -3383,23 +3508,7 @@
       el.querySelectorAll("[data-step]").forEach((b) => { b.onclick = () => show(at + Number(b.dataset.step)); });
       // ← and → flip through the slides of a carousel, or step to the next post; a swipe does the same on a phone.
       const slides = !isReel && imgs.length > 1;
-      const turn = (n) => { if (slides) show(at + n); else step(n < 0 ? prev : next); };
-      const keys = (e) => {
-        if (!el.contains(frame)) { document.removeEventListener("keydown", keys); return; }
-        if (/^(INPUT|TEXTAREA|SELECT|VIDEO)$/.test(e.target.tagName)) return;
-        if (e.key === "ArrowLeft") turn(-1);
-        if (e.key === "ArrowRight") turn(1);
-      };
-      const frame = el.querySelector("#frame");
-      document.addEventListener("keydown", keys);
-      let x0 = null, y0 = 0;
-      frame.addEventListener("touchstart", (e) => { x0 = e.target.closest("video") ? null : e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
-      frame.addEventListener("touchend", (e) => {
-        if (x0 == null) return;
-        const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
-        x0 = null;
-        if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.4) turn(dx > 0 ? -1 : 1);
-      }, { passive: true });
+      turning(el, (n) => { if (slides) show(at + n); else step(n < 0 ? prev : next); });
       const play = el.querySelector("#play");
       if (play) {
         play.onclick = () => playReel(p, el);
