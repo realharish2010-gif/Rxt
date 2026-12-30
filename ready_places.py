@@ -240,14 +240,40 @@ def for_scene(style, scene):
     return wanted
 
 
-def usable(style):
+def picked(pid):
+    """The place somebody chose for a Reel on the website ("Make a Reel here"; Harish, 2026-12-30): its place.json with its
+    "id" and "style", or None when there is no such place (any more)."""
+    for f in sorted(STYLES.glob("*/places")):
+        info = catalog(f.parent.name).get(pid)
+        if info:
+            return {**info, "id": pid, "style": f.parent.name}
+    return None
+
+
+def where(place):
+    """The chosen place in a sentence or two, for every step that thinks up the Reel's story."""
+    seen = f"{place['about'].rstrip('. ')}, {'indoors' if place.get('indoors') else 'outdoors'}{', in the evening or at night' if place.get('dark') else ''}"
+    return (f"THE PLACE IS CHOSEN: this Reel happens in a place that was picked by hand: {place['title']} ({seen}). "
+            "The story has to belong there: what people do, want or argue about in exactly such a place.")
+
+
+def brief(place):
+    """The chosen place, for the director."""
+    spots = "; ".join(f"`{place['id']}/{s}` ({v['about']})" for s, v in place["spots"].items())
+    return (f"{where(place)}\nIts spots: {spots}. Open the Reel there, pay it off there and film at least half of it there, from every side "
+            "it has (the film check counts). The other places are only for where the story goes in between. This wins over what the "
+            "visual style says about choosing places.")
+
+
+def usable(style, pid=None):
     """Can this machine film in the style's ready-made places? Returns the problem, or "" when it can. Asked
-    before Claude starts on a Reel, so that a missing key or file costs no usage: it brings one place here."""
+    before Claude starts on a Reel, so that a missing key or file costs no usage: it brings one place here
+    (pid: the one chosen for this Reel)."""
     places = catalog(style)
     if not places:
         return ""
     try:
-        fetch(style, min(places, key=lambda p: (not here(p, places[p]), (places[p].get("data") or {}).get("bytes") or 0)))
+        fetch(style, pid or min(places, key=lambda p: (not here(p, places[p]), (places[p].get("data") or {}).get("bytes") or 0)))
         return ""
     except Exception as e:
         return str(e)

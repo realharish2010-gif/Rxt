@@ -5,7 +5,7 @@ import {
   readSession, roleFor, verifyGoogle,
 } from "../../lib/auth.js";
 import {
-  EXPIRY_VAR, fileAt, GENRE_DIR, GENRE_ID, MUSIC_DIR, MUSIC_ID, musicAt, GitHubError, HELPER_DIR, SKILL_ID, STYLE_DIR, frontMatter, setFront, skillTitle, skillsAt, alerts, branch, closeIssue, commit, dispatch, file, genreFile, genresAt, gh, queueAt, repo, runs, setVariable, slotPlanAt,
+  EXPIRY_VAR, fileAt, GENRE_DIR, GENRE_ID, MUSIC_DIR, MUSIC_ID, musicAt, GitHubError, HELPER_DIR, PLACE_ID, SKILL_ID, STYLE_DIR, frontMatter, setFront, skillTitle, skillsAt, alerts, branch, closeIssue, commit, dispatch, file, genreFile, genresAt, gh, queueAt, repo, runs, setVariable, slotPlanAt,
   syncTokenExpiry, tokenExpiry, tree, uploadBlob, variable,
 } from "../../lib/github.js";
 
@@ -349,18 +349,24 @@ const routes = {
       if (!o) throw new HttpError(400, "that Reel opportunity is gone; reload the Trends page");
       if (o.status !== "new") throw new HttpError(409, `that Reel opportunity was already ${o.status === "used" ? "used" : "retired (" + o.status + ")"}; reload the Trends page`);
     }
+    // "Make a Reel here" on the Places page (Harish, 2026-12-30): a Reel that happens in one ready-made place, in that place's style
+    const place = PLACE_ID.test(String(b.place || "")) ? String(b.place) : "";
+    if (b.place && !place) throw new HttpError(400, "that isn't a place");
+    if (place && (restyle || opportunity)) throw new HttpError(400, "pick only one: a remake, a trend opportunity or a place");
+    const there = place && (await file(env, `${STYLE_DIR}/photorealism/places/${place}/place.json`, { json: true, ttl: 0 }));
+    if (place && !there) throw new HttpError(400, "that place is gone; reload the Places page");
     if (await recentlyTriggered(env, "calendar")) throw new HttpError(409, "a post was started less than 90 seconds ago; check Runs before starting another");
     await markTriggered(env, "calendar", 90);
     let run;
     try {
-      run = await dispatch(env, "calendar", { slot, format: restyle || opportunity ? "reel" : format, force: String(force), genre, style, restyle,
-        ...(opportunity ? { opportunity } : {}) });
+      run = await dispatch(env, "calendar", { slot, format: restyle || opportunity || place ? "reel" : format, force: String(force), genre, style, restyle,
+        ...(opportunity ? { opportunity } : {}), ...(place ? { place } : {}) });
     } catch (e) {
       await clearTrigger(env, "calendar");
       throw e;
     }
-    await record(env, session, restyle ? "remade a Reel in another style" : opportunity ? "started a Reel from a trend opportunity" : "started a post",
-      { slot, format: opportunity ? "reel" : format, force, genre, style, restyle, opportunity, run: run?.id ? String(run.id) : "" });
+    await record(env, session, restyle ? "remade a Reel in another style" : opportunity ? "started a Reel from a trend opportunity" : place ? "started a Reel in a picked place" : "started a post",
+      { slot, format: opportunity || place ? "reel" : format, force, genre, style, restyle, opportunity, place: there ? there.title : "", run: run?.id ? String(run.id) : "" });
     return json({ ok: true, run, started_at: new Date().toISOString() });
   },
 

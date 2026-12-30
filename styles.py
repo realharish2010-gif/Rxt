@@ -191,7 +191,7 @@ def pick(slot, day):
     return all_.get(in_use(default_id(all_), all_)), "the default style"
 
 
-EXPLICIT = ("chosen on New post", "the slot plan")
+EXPLICIT = ("chosen on New post", "the slot plan", "the place picked")
 
 
 def genre_styles(all_=None):

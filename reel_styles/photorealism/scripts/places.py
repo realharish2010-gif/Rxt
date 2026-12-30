@@ -367,6 +367,21 @@ class Director(film.Director):
             b.inputs["Base Color"].default_value, b.inputs["Roughness"].default_value = (*GOLD, 1), .36
         self._work()
 
+    def _report(self, problems, notes, speeds):
+        """The film check. A Reel whose place was picked on the website (ready_places.brief) happens in that place."""
+        try:
+            want = json.loads(pathlib.Path("style.json").read_text()).get("place")
+        except (OSError, ValueError):
+            want = None
+        if want:
+            there = [s for s in self.shots if self.places[s.place].world3d.id == want]
+            share = sum(s.f1 - s.f0 + 1 for s in there) / self.frames
+            if share < .5:
+                problems.append(f"only {share:.0%} of the Reel is filmed in {want}, the place picked for it: film at least half of it there")
+            if self.shots[0] not in there:
+                problems.append(f"the Reel does not open in {want}, the place picked for it")
+        super()._report(problems, notes, speeds)
+
     def _work(self):
         """Adds to film.json how long each frame takes compared with the others, so that the render machines get equal
         shares: where two places mix both are drawn, and some places are quicker than others ("work" in place.json)."""
