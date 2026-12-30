@@ -350,11 +350,12 @@ body.landing .stat b { font-weight: 500; color: var(--thread); }
 /* ---------------------------------------------------------------- less motion: every sheet finished and still */
 @media (prefers-reduced-motion: reduce) {
   .band::before { animation: none; }
-  .bed { position: static; height: auto; padding: 0; } .proof { height: auto; width: min(76vw, 520px); }
+  .bed { position: static; height: auto; margin: 0; padding: 0; } .proof { height: auto; width: min(76vw, 520px); } .printing .steps-list { margin-top: 0; } body.landing .chapter.chapter--routine { padding-bottom: 40px; }
   .printing { display: block; } body.landing .steps-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px 32px; padding: 60px var(--edge) 0; } body.landing .steps-list li:nth-child(n) { width: auto; min-height: 0; margin: 0; padding: 0; } body.landing .steps-list h3 { font-size: 54px; }
   :is(.statue--approve, .statue--learn) { position: relative; inset: auto; left: 0; width: auto; height: 300px; margin-top: 26px; } :is(.statue--approve, .statue--learn) > i { position: relative; top: 0; height: 100%; } .statue:is(.statue--approve, .statue--learn) > i { background-size: contain; background-position: 0 50%; }
   body.landing .rx-label { padding-bottom: 60px; }
   body.landing .chapter.chapter--handover { height: 100svh; min-height: 640px; } .handover-stage { height: 100%; }
 }
-@media (max-height: 520px) { .statue, .statue-over { display: none; } .chapter--routine { --stand: 0px; } body.landing .chapter.chapter--routine { padding-bottom: 40px; } }
+@media (max-height: 520px) { .statue, .statue-over { display: none; } }
+@media (max-height: 520px) and (max-width: 900px) { .chapter--routine { --stand: 0px; } body.landing .chapter.chapter--routine { padding-bottom: 40px; } }
 @media print { .lamp, .finale, .band, .roller, .statue { display: none; } }
