@@ -20,7 +20,7 @@
     lines.sort(function (a, z) { return z.mid - a.mid || a.j - z.j; }); lines.forEach(function (l, i) { l.o = i / (lines.length - 1); });          // the outermost ring opens first and lands lowest
     var t0 = 0, slow = 0, was = 0, off = 0, raf = 0;
     var end = function () { cancelAnimationFrame(raf); STOP.forEach(function (n) { window.removeEventListener(n, stop, true); }); c.remove(); now = null; };
-    var stop = function () { if (!off) off = performance.now(); };
+    var stop = function () { if (off) return; off = performance.now(); setTimeout(function () { if (now === c) end(); }, 180); };      // the timer sees to it on a device that draws too slowly to fade
     STOP.forEach(function (n) { window.addEventListener(n, stop, { capture: true, passive: true }); });
     var draw = function (T) {
       var land = document.getElementById("land"), foot = land ? Math.min(H + 30, land.getBoundingClientRect().top + 60) : H + 30, top = Math.max(0, foot - H * 0.34); g.clearRect(0, 0, W, H);
