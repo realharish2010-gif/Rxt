@@ -18,7 +18,7 @@ const at = (el) => { const b = el.getBoundingClientRect(); return { x: b.left, y
 // each place: from and to are the scroll positions between which it plays · size: how large the thing is
 const places = {
   reel: { play(b, H) { return [b.y + b.h / 2 - H, b.y + b.h / 2 - H * 0.1]; }, size: (w, h) => Math.min(w * 0.36, h * 0.295, 250), rest: 0.03 },
-  approve: { play(b, H, i, phone) { return phone ? [b.y - H * 0.94, b.y + b.h - i.h - 62 - H * 0.36] : [b.y - H * 0.42, b.y + H * 0.47]; }, size: (w, h) => Math.min(w * 0.42, h * 0.375, 230), rest: 0.05 },
+  approve: { play(b, H, i, phone) { return phone ? [b.y - H * 0.94, b.y + b.h - i.h - 62 - H * 0.36] : [b.y - H * 0.42, b.y + H * 0.47]; }, size: (w, h) => Math.min(w * 0.42, h * 0.35, 230), rest: 0.05 },
   learn: { play(b, H, i, phone) { return phone ? [b.y - H * 0.94, b.y + b.h - i.h - 62 - H * 0.36] : [b.y - H * 0.34, b.y + H * 0.42]; }, size: (w, h) => Math.min(w / 4.05, h * 0.36, 190), rest: 0.02 },
 };
 function measure() {
