@@ -1,11 +1,31 @@
 {
  "schema": 1,
- "sudden-petty-meanness-for-a-laugh": {
+ "payoff-delayed-while-it-is-prepared": {
   "reels": 1,
-  "estimate": 1.0,
+  "estimate": 1.29,
   "range80": [
-   0.57,
-   1.75
+   0.73,
+   2.26
+  ],
+  "confidence": "low",
+  "verdict": "still testing"
+ },
+ "open-with-a-bold-claim": {
+  "reels": 3,
+  "estimate": 0.98,
+  "range80": [
+   0.62,
+   1.55
+  ],
+  "confidence": "low",
+  "verdict": "still testing"
+ },
+ "last-moment-turn-flips-the-story": {
+  "reels": 2,
+  "estimate": 0.96,
+  "range80": [
+   0.58,
+   1.58
   ],
   "confidence": "low",
   "verdict": "still testing"
@@ -30,12 +50,22 @@
   "confidence": "low",
   "verdict": "still testing"
  },
- "payoff-delayed-while-it-is-prepared": {
+ "sudden-petty-meanness-for-a-laugh": {
   "reels": 1,
-  "estimate": 1.29,
+  "estimate": 1.0,
   "range80": [
-   0.73,
-   2.26
+   0.57,
+   1.75
+  ],
+  "confidence": "low",
+  "verdict": "still testing"
+ },
+ "one-way-contrasted-against-another": {
+  "reels": 1,
+  "estimate": 1.09,
+  "range80": [
+   0.62,
+   1.9
   ],
   "confidence": "low",
   "verdict": "still testing"
@@ -70,36 +100,6 @@
   "confidence": "low",
   "verdict": "still testing"
  },
- "one-way-contrasted-against-another": {
-  "reels": 1,
-  "estimate": 1.09,
-  "range80": [
-   0.62,
-   1.9
-  ],
-  "confidence": "low",
-  "verdict": "still testing"
- },
- "last-moment-turn-flips-the-story": {
-  "reels": 2,
-  "estimate": 0.96,
-  "range80": [
-   0.58,
-   1.58
-  ],
-  "confidence": "low",
-  "verdict": "still testing"
- },
- "open-with-a-bold-claim": {
-  "reels": 3,
-  "estimate": 0.98,
-  "range80": [
-   0.62,
-   1.55
-  ],
-  "confidence": "low",
-  "verdict": "still testing"
- },
  "uncannily-specific-moment-viewers-recognise": {
   "reels": 2,
   "estimate": 0.98,
@@ -110,5 +110,5 @@
   "confidence": "low",
   "verdict": "still testing"
  },
- "updated": "2026-12-30T00:08:46+00:00"
+ "updated": "2026-12-30T01:09:02+00:00"
 }
