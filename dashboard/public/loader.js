@@ -15,6 +15,7 @@
   var face = known ? "desk" : "landing";
   function dress(l) { var on = l.getAttribute("data-for") === face ? "all" : "not all"; if (l.media !== on) l.media = on; }
   function wear(which) {
+    if (which === "desk" && face === "landing" && window.rxtCrossing) try { window.rxtCrossing(); } catch (e) {}       // just signed in: the rosette rolls out into the desk's lines (look/crossing.js)
     face = which;
     var links = document.querySelectorAll("link[data-for]"), desk = document.querySelector('link[data-for="desk"]');
     Array.prototype.forEach.call(links, dress);
@@ -69,6 +70,7 @@
       done.landing = true;
       LANDING.forEach(function (src) { add(src); });
       lines();
+      if (!known) setTimeout(function () { add("/look/crossing.js"); }, 3200);       // for the moment after signing in; long after everything a visitor needs
     },
   };
   if (!known) {
