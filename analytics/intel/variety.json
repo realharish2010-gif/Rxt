@@ -265,6 +265,59 @@
     }
    ],
    "chosen": 0
+  },
+  {
+   "at": "2026-12-30T17:30:15+00:00",
+   "genre": "red-flag-green-flag",
+   "turned_down": 0,
+   "concepts": [
+    {
+     "story": "On a kite-festival terrace, Ankit frantically saws a kite string with a nail cutter: 'You told her my salary?!' So his friend distracts him with flag rounds: borrows-and-forgets, red; says 'let me check my budget', green; always pays for everyone, red, because generosity needs a limit. But the kite flips, revealing his salary painted across it.",
+     "places": "crowded kite-festival terrace; narrow stairwell stacked with spools; neighbour's water-tank rooftop; open sky among hundreds of kites",
+     "camera": "Rides the kite string up and down, whip-pans between rooftops; four dimmed kite icons light per round.",
+     "look": "Crisp January noon turning tangerine dusk; turquoise sky, magenta and yellow paper kites, long terrace shadows.",
+     "ending": "Big RED FLAG unfurls on the kite. Below, Phupha ji reels it in: 'Beta, I have a kite business.'",
+     "close": {
+      "place": 3,
+      "story": 6,
+      "camera": 4,
+      "look": 3
+     },
+     "pull": 6,
+     "closest": "MY LANDLORD RETURNED WHAT?"
+    },
+    {
+     "story": "'You told her my salary?!' Ankit yells, barricading a snowbound cable car with a single mitten. His friend did, so relatives glide up in passing cabins holding requests. Each gets judged: 'urgent loan, no date', red; 'writes down what they owe', green; 'won't lend rent money to family', surprisingly green, because rent comes first. But the ropeway stops.",
+     "places": "swaying red cable car; passing cabins on the same wire; snowy mountain station; pine valley far below",
+     "camera": "Locked inside the cabin while relatives slide past the windows; one dizzy pull-out revealing the whole wire.",
+     "look": "Blue-white snow glare, cherry-red cabins, pale afternoon sinking into violet; breath fogging the glass.",
+     "ending": "Stuck side by side, Phupha ji slides his window open: 'Good, now we have time. RED FLAG business plan, page one.'",
+     "close": {
+      "place": 2,
+      "story": 5,
+      "camera": 3,
+      "look": 3
+     },
+     "pull": 6,
+     "closest": "MY LANDLORD RETURNED WHAT?"
+    },
+    {
+     "story": "Ankit feeds a parrot chilli after chilli, pleading it to forget: 'You told her my salary?!' So the story rewinds: parrot heard auntie, auntie heard the chaiwala, chaiwala heard his best friend. Each rewind judges one habit: gossiping salaries, red; asking before sharing, green; refusing to say your salary, green. Finally, rewind reaches who told the friend: Ankit, boasting.",
+     "places": "crowded bird market; rattling auto-rickshaw; roadside chai stall in drizzle; office lift with mirrored walls",
+     "camera": "Each chapter rewinds in one backward-running shot; four dimmed icons, parrot, cup, friend, mystery, light in turn.",
+     "look": "Monsoon grey-green with parrot-lime and marigold accents; wet reflections; morning light stepping back to last night.",
+     "ending": "RED FLAG slams onto Ankit himself. Parrot, deadpan, in his own proud voice: 'Plus bonus!'",
+     "close": {
+      "place": 3,
+      "story": 5,
+      "camera": 2,
+      "look": 3
+     },
+     "pull": 6,
+     "closest": "Mummy, the cat knows your UPI PIN."
+    }
+   ],
+   "chosen": 1
   }
  ],
  "updated": "2026-12-30T10:40:00+00:00"

@@ -1170,6 +1170,109 @@
      "mark": 18.0
     }
    ]
+  },
+  {
+   "at": "2026-12-30T17:29:53+00:00",
+   "genre": "red-flag-green-flag",
+   "opening": "original",
+   "lines": [
+    {
+     "line": "You told her my salary?!",
+     "story": "A best friend announces Ankit's salary at a wedding, and three relatives immediately arrive with 'small requests'.",
+     "ending": "RED FLAG: Now even Phupha ji has a business idea.",
+     "mark": 68.0
+    },
+    {
+     "line": "Papa's secret envelope is missing!",
+     "story": "The family panics over Papa's hidden cash until he reveals it was his emergency fund, used calmly when the geyser burst.",
+     "ending": "GREEN FLAG: Geyser cried, Papa didn't.",
+     "mark": 62.0
+    },
+    {
+     "line": "Who keeps returning Mom's ₹10?",
+     "story": "A mystery ₹10 keeps appearing, and it turns out the youngest returns every bit of leftover change without being asked.",
+     "ending": "GREEN FLAG: Audit department, age seven.",
+     "mark": 60.0
+    },
+    {
+     "line": "Why does Neha photograph every bill?",
+     "story": "Flatmates suspect Neha is building a case against them, until they learn she logs shared expenses and settles up fairly every Sunday.",
+     "ending": "GREEN FLAG: She even remembered the ₹12 she owed you.",
+     "mark": 57.0
+    },
+    {
+     "line": "Why did Bhai refuse free money?",
+     "story": "Vikram turns down a friend's offer to put a gadget on the friend's card because he has no plan to repay it this month.",
+     "ending": "GREEN FLAG: He said no before the bill could say hello.",
+     "mark": 55.0
+    },
+    {
+     "line": "Flatmate locked inside. Rent is due.",
+     "story": "Tara claims the bathroom lock is stuck every rent day while her online orders keep arriving.",
+     "ending": "RED FLAG: Lock opens instantly for delivery boys.",
+     "mark": 53.0
+    },
+    {
+     "line": "He checked the price. She left.",
+     "story": "A date walks out to take a call while Arjun reads the menu prices, and friends argue he is stingy until she returns and does the same.",
+     "ending": "GREEN FLAG: Two menu detectives, one happy table.",
+     "mark": 49.0
+    },
+    {
+     "line": "Boss says salary is 'emotionally' credited.",
+     "story": "An employee waits past payday while the boss offers motivational quotes and samosas but no date.",
+     "ending": "RED FLAG: Samosa is not a salary slip.",
+     "mark": 46.0
+    },
+    {
+     "line": "₹2,400 for one friend's 'forgot wallet'.",
+     "story": "A tally shows Sameer has forgotten his wallet at every outing this month, yet arrives with a new phone cover each time.",
+     "ending": "RED FLAG: Wallet forgets him only near the bill.",
+     "mark": 41.0
+    },
+    {
+     "line": "₹6,000 on a dog's birthday?!",
+     "story": "Friends are horrified by Kabir's pug party, then discover he saved ₹500 a month all year for it and skipped no bills.",
+     "ending": "GREEN FLAG: The pug has better planning than you.",
+     "mark": 38.0
+    },
+    {
+     "line": "₹15,000 shoes. Dinner: plain Maggi.",
+     "story": "Friends roast Dev for buying costly shoes, until he shows a months-long shoe jar and says Maggi is simply his favourite.",
+     "ending": "GREEN FLAG: Verdict stands. Maggi haters, comment below.",
+     "mark": 36.0
+    },
+    {
+     "line": "Never lends money. Everyone loves Meera.",
+     "story": "Meera politely says no to loans but helps friends list their expenses and find the gap, leaving viewers to judge.",
+     "ending": "GREEN FLAG: No cash, still the first one they call.",
+     "mark": 34.0
+    },
+    {
+     "line": "Rohan is hiding from his flatmate.",
+     "story": "Rohan ducks behind the sofa because he has 'forgotten' to return ₹900 three times while ordering biryani daily.",
+     "ending": "RED FLAG: His memory works only for biryani offers.",
+     "mark": 30.0
+    },
+    {
+     "line": "She paid only for her paneer.",
+     "story": "At a group dinner Isha refuses an equal split because she ate one starter while others ordered a feast, and the table erupts.",
+     "ending": "GREEN FLAG: Fight us in the comments, she ate four cubes.",
+     "mark": 27.0
+    },
+    {
+     "line": "My boss is splitting the cake.",
+     "story": "The boss throws a 'treat' for his own promotion and then sends the team a payment request for ₹180 each.",
+     "ending": "RED FLAG: Promotion his, instalment yours.",
+     "mark": 22.0
+    },
+    {
+     "line": "Priya's fridge has a ₹ sign.",
+     "story": "Priya labels every item and charges flatmates ₹2 for a spoon of pickle.",
+     "ending": "RED FLAG: Even the ice has a rate card.",
+     "mark": 19.0
+    }
+   ]
   }
  ],
  "updated": "2026-12-30T10:39:39+00:00"
