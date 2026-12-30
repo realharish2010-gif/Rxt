@@ -7,14 +7,14 @@
 import { WebGLRenderer, Scene, Camera, RawShaderMaterial, Mesh, DataTexture, Vector2, Vector4, GLSL3, RGBAFormat, DoubleSide, CustomBlending, OneFactor, OneMinusSrcAlphaFactor } from "/vendor/three-0.169.js";
 import { strip, hex } from "/look/engraving.js";
 
-const FLOAT = 1015, NEAREST = 1003, SKIRT = 0.29;      // how far a peak's foot reaches towards the next day, in days
+const FLOAT = 1015, NEAREST = 1003, SKIRT = 0.29, CLOSE = 0.075;      // how far a peak's foot reaches towards the next day, in days · the lines stand closer where a day's ridge runs
 const LEAF = "#5fae86", GOLD = "#e3bd6c", LIGHT = "#f3ebd8";
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), smooth = (a, b, v) => { const t = clamp((v - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }, mix = (a, b, k) => a + (b - a) * k;
 
 // ------------------------------------------------------------ where everything lies
 export function shape(W, small, edge) {
-  const g = small ? { seen: 7, dx: 4.5, dy: 33, peak: 172, left: 62, right: 53, foot: 27, top: 14, per: 8, points: 170 }
-    : { seen: 9, dx: Math.round(clamp(W * 0.0135, 13, 24)), dy: 27, peak: 232, left: edge + 82, right: edge + 74, foot: 34, top: 14, per: 9, points: 380 };
+  const g = small ? { seen: 7, dx: 4.5, dy: 33, peak: 172, left: 62, right: 53, foot: 27, top: 14, per: 10, points: 190 }
+    : { seen: 9, dx: Math.round(clamp(W * 0.0135, 13, 24)), dy: 27, peak: 232, left: edge + 82, right: edge + 74, foot: 34, top: 14, per: 12, points: 420 };
   g.W = W; g.small = small; g.lip = 0.45; g.w = W - g.left - g.right - g.dx * (g.seen - 1); g.H = Math.round(g.top + g.peak + g.dy * (g.seen - 1 + g.lip) + g.foot); g.x0 = g.left; g.y0 = g.H - g.foot - g.dy * g.lip;
   g.wide = Math.max(0.42, (small ? 6.4 : 9) / (g.w / 24)) / 24;       // half the width of a peak, as a part of the day
   return g;
@@ -40,6 +40,7 @@ const fall = (e) => { e /= SKIRT; return Math.exp(-e * e); };
 export const lifted = (S, u) => { const e = (u - S.lift[0]) / 0.42; return S.lift[1] * Math.exp(-e * e); };
 export const tip = (S, p) => { const z = S.front - p.d, [x, y] = at(S.g, p.min / 1440, z, p.state === "in" ? p.r / S.max * rising(S, p.d) : 0); return [x, y - lifted(S, p.d), z]; };
 const shown = (S, z) => smooth(S.g.seen + 0.1, S.g.seen - 0.75, z) * smooth(-0.95, -0.42, z);
+const place = (i, per) => { const s = i / per; return s - CLOSE * Math.sin(s * 2 * Math.PI); };
 const lines = (S) => { const g = S.g, first = Math.floor((S.front - g.seen) * g.per), last = Math.ceil((S.front + 0.95) * g.per); return { first, count: last - first + 1 }; };
 
 // ------------------------------------------------------------ on the graphics chip
@@ -50,6 +51,7 @@ uniform sampler2D uRows; uniform vec2 uGrid;           // points in a row, days
 uniform vec4 uBox, uView;      // left, base, width, height of the highest · step right and up for each day back, days in view, the far end
 uniform vec2 uSize, uLift;     // the canvas · which day is lifted and how far
 uniform float uFront, uFirst, uPer, uRise, uTurn, uCome;
+float place(float i) { float s = i / uPer; return s - ${CLOSE} * sin(s * 6.2831853); }      // which day a line belongs to
 float fall(float e) { e /= ${SKIRT}; return exp(-e * e); }
 float rising(float d) { float back = clamp(1.0 - (uFront - d) / (uView.z - 1.0), 0.0, 1.0), k = clamp(uRise * 1.8 - 0.8 * back, 0.0, 1.0); return 1.0 - pow(1.0 - k, 3.0); }
 vec4 row(float d, int c) { return d < 0.0 || d > uGrid.y - 0.5 ? vec4(0.0) : texelFetch(uRows, ivec2(c, int(d + 0.5)), 0); }
@@ -66,15 +68,18 @@ vec4 clip(vec2 p, float z, float near) { return vec4(p.x / uSize.x * 2.0 - 1.0, 
 const RIDGE = PLACE + `
 out vec4 vInk; out vec4 vHow; flat out float vDay;     // across, half width, along in px, height · slope, by hand, unfinished, how far back
 void main() {
-  float u = (uFirst + float(gl_InstanceID)) / uPer, z = uFront - u, last = uGrid.x - 1.0; int c = int(at.x * last + 0.5), n = min(c + 1, int(last)), b = max(c - 1, 0);
-  float h = high(u, c), up = lifted(u), day = floor(u + 0.5), main_ = 1.0 - step(0.02, abs(u - day));
+  float u = place(uFirst + float(gl_InstanceID)), z = uFront - u, last = uGrid.x - 1.0; int c = int(at.x * last + 0.5), n = min(c + 1, int(last)), b = max(c - 1, 0);
+  float h = high(u, c), up = lifted(u), day = floor(u + 0.5), main_ = 1.0 - step(0.01, abs(u - day));
   vec2 p = onto(at.x, z, h, up), q = onto(float(n) / last, z, high(u, n), up), o = onto(float(b) / last, z, high(u, b), up), dir = normalize(q - o + vec2(1e-4, 0.0));
-  float near = clamp(1.0 - z / uView.z, 0.0, 1.0), steep = abs(dir.y), w = mix(0.5, 1.05, near) + main_ * mix(0.55, 1.0, near) + 0.55 * steep * smoothstep(0.02, 0.3, h), half_ = 0.5 * w + 1.0;
+  float near = clamp(1.0 - z / uView.z, 0.0, 1.0), steep = abs(dir.y), w = mix(0.42, 0.9, near) + main_ * mix(0.6, 1.1, near) + 0.55 * steep * smoothstep(0.02, 0.3, h), half_ = 0.5 * w + 1.0;
   vec4 r = row(day, c); vInk = vec4(at.y * half_, 0.5 * w, p.x, h); vHow = vec4(dir.y, r.a, r.b * main_, z); vDay = main_ + (day < -0.5 ? 2.0 : 0.0);
-  gl_Position = clip(p + vec2(-dir.y, dir.x) * at.y * half_, z, 0.006);
+  gl_Position = clip(p + vec2(-dir.y, dir.x) * at.y * half_, z, 0.0095);
 }`;
+// the ground between two lines: it hides what lies behind it, and its flanks carry a breath of light
 const HILL = PLACE + `
-void main() { float u = (uFirst + float(gl_InstanceID) + 0.5 + 0.5 * at.y) / uPer, z = uFront - u; int c = int(at.x * (uGrid.x - 1.0) + 0.5); gl_Position = clip(onto(at.x, z, high(u, c), lifted(u)), z, 0.0); }`;
+out vec3 vBody;                // height, which way it falls, how far back
+void main() { float u = place(uFirst + float(gl_InstanceID) + 0.5 + 0.5 * at.y), z = uFront - u; int c = int(at.x * (uGrid.x - 1.0) + 0.5), last = int(uGrid.x) - 1;
+  float h = high(u, c); vBody = vec3(h, high(u, min(c + 1, last)) - high(u, max(c - 1, 0)), z); gl_Position = clip(onto(at.x, z, h, lifted(u)), z, 0.0); }`;
 // the lifted ridge: a strip of foil that runs out from the tip along its edge
 const FOIL = PLACE + `
 uniform vec4 uFoil;            // the time of its tip, how far it has run, its day, how strong
@@ -98,6 +103,11 @@ void main() {
   gl_Position = clip(onto(p.x, z, p.z * rising(p.y), lifted(p.y)) + q, z, 0.016);
 }`;
 const HEAD = "precision highp float; uniform float uDpr, uGlint; uniform vec3 uInk[4]; in vec4 vInk; out vec4 ink;\n";
+const BODY_INK = `precision highp float; uniform vec3 uDark, uInk[4]; uniform vec4 uView; in vec3 vBody; out vec4 ink;
+void main() {
+  float near = clamp(1.0 - vBody.z / uView.z, 0.0, 1.0), lit = clamp(vBody.y * 9.0, -1.0, 1.0), k = 0.035 + 0.05 * near + 0.1 * smoothstep(0.0, 0.5, vBody.x) + 0.1 * max(lit, 0.0) - 0.05 * max(-lit, 0.0);
+  float a = smoothstep(uView.z + 0.1, uView.z - 0.75, vBody.z) * smoothstep(-0.95, -0.42, vBody.z); ink = vec4(mix(uDark, uInk[0], max(k, 0.0)) * a, a);
+}`;
 const RIDGE_INK = HEAD + `
 in vec4 vHow; flat in float vDay; uniform vec4 uView;
 void main() {
@@ -132,7 +142,7 @@ export function press(canvas, opt) {
   let parts = [], cut = 0;
   const build = (points) => {
     parts.forEach((m) => { scene.remove(m); m.geometry.dispose(); }); const old = parts.map((m) => m.material); cut = points;
-    const mats = old.length ? old : [kind(HILL, "precision mediump float; out vec4 o; void main() { o = vec4(0.0); }", { transparent: false, colorWrite: false, depthWrite: true, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 }), kind(RIDGE, RIDGE_INK), kind(FOIL, FOIL_INK, { depthTest: false }, { uGhost: n(0.3), uGlint: foilGlint }), kind(FOIL, FOIL_INK, {}, { uGhost: n(1), uGlint: foilGlint }), kind(MARK, MARK_INK)];
+    const mats = old.length ? old : [kind(HILL, BODY_INK, { transparent: false, blending: 0, depthWrite: true, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 }), kind(RIDGE, RIDGE_INK), kind(FOIL, FOIL_INK, { depthTest: false }, { uGhost: n(0.3), uGlint: foilGlint }), kind(FOIL, FOIL_INK, {}, { uGhost: n(1), uGlint: foilGlint }), kind(MARK, MARK_INK)];
     parts = [strip(points, 1), strip(points, 1), strip(150, 1), strip(150, 1), strip(2, 1)].map((geo, i) => { const m = new Mesh(geo, mats[i]); m.frustumCulled = false; m.renderOrder = i; scene.add(m); return m; });
   };
   build(2);
@@ -166,7 +176,7 @@ export function pen(canvas) {
         x.fillStyle = p.hand ? dark : GOLD; x.fill(); if (p.hand) { x.strokeStyle = LIGHT; x.lineWidth = 1.5; x.stroke(); } x.globalAlpha = 1; });
       let was = 1e9;
       for (let i = 0; i < L.count; i++) {
-        const u = (L.first + i) / g.per, z = S.front - u, d = Math.floor(u + 0.001), e = u - d, day = Math.round(u), main = Math.abs(u - day) < 0.02, up = lifted(S, u), a = shown(S, z), near = clamp(1 - z / g.seen, 0, 1), f0 = fall(e), f1 = fall(e - 1), pts = []; let top = 0, hand = 0;
+        const u = place(L.first + i, g.per), z = S.front - u, d = Math.floor(u + 0.001), e = u - d, day = Math.round(u), main = Math.abs(u - day) < 0.01, up = lifted(S, u), a = shown(S, z), near = clamp(1 - z / g.seen, 0, 1), f0 = fall(e), f1 = fall(e - 1), pts = []; let top = 0, hand = 0;
         for (let c = 0; c < P; c += every) { let h = Math.max(crest(S, d, c) * f0, crest(S, d + 1, c) * f1); if (every > 1 && c + 1 < P) h = Math.max(h, Math.max(crest(S, d, c + 1) * f0, crest(S, d + 1, c + 1) * f1)); if (h > top) { top = h; hand = S.rows.data[(clamp(day, 0, S.rows.D - 1) * P + c) * 4 + 3]; } pts.push(at(g, c / (P - 1), z, h)); }
         const way = () => { x.beginPath(); pts.forEach((p, k) => (k ? x.lineTo(p[0], p[1] - up) : x.moveTo(p[0], p[1] - up))); };
         way(); x.lineTo(pts[pts.length - 1][0], g.H); x.lineTo(pts[0][0], g.H); x.closePath(); x.globalAlpha = smooth(-0.6, -0.4, z); x.fillStyle = dark; x.fill(); x.globalAlpha = 1;
