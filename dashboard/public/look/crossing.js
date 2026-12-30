@@ -14,7 +14,7 @@
     var rim = document.querySelector(".rim"), b = rim && rim.getBoundingClientRect(), W = window.innerWidth, H = window.innerHeight, small = W <= 900, x = W / 2, y = H * 0.42, R = Math.min(W, H) * 0.4;
     if (b && b.width > 40 && b.left + b.width / 2 > 0 && b.left + b.width / 2 < W && b.top + b.height / 2 > 0 && b.top + b.height / 2 < H) { x = b.left + b.width / 2; y = b.top + b.height / 2; R = b.width / 2; }      // it starts where you last saw it
     var c = document.createElement("canvas"), g = c.getContext("2d"), dpr = Math.min(small ? 1.5 : 2, window.devicePixelRatio || 1); if (!g) return;
-    c.setAttribute("aria-hidden", "true"); c.className = "crossing"; c.style.cssText = "position:fixed;left:0;top:0;width:100vw;height:100vh;z-index:70;pointer-events:none;max-width:none"; c.width = Math.round(W * dpr); c.height = Math.round(H * dpr); document.documentElement.appendChild(c); g.scale(dpr, dpr); g.lineJoin = "round";
+    c.setAttribute("aria-hidden", "true"); c.className = "crossing"; c.style.cssText = "position:fixed;left:0;top:0;width:100vw;height:100vh;z-index:40;pointer-events:none;max-width:none"; c.width = Math.round(W * dpr); c.height = Math.round(H * dpr); document.documentElement.appendChild(c); g.scale(dpr, dpr); g.lineJoin = "round";
     var lines = [], every = small ? 2 : 1, P = small ? 110 : 170;
     SETS.forEach(function (s) { var q = s[2], K = R * s[1] * 0.916; for (var j = 0; j < q[1]; j += every) lines.push({ ink: s[0], q: q, K: K, j: j, mid: (q[2] + q[3]) / 2 * K, amp: (q[3] - q[2]) / 2 * K }); });
     lines.sort(function (a, z) { return z.mid - a.mid || a.j - z.j; }); lines.forEach(function (l, i) { l.o = i / (lines.length - 1); });          // the outermost ring opens first and lands lowest

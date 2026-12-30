@@ -3,31 +3,34 @@
 //   tap             lifts the ridge you touched, runs foil along its edge, brings the ruler to it and shows its number on the card
 // Every number and word is app.js's (showLand); this file only draws them. It is fetched when the land is about to be seen, draws only while something
 // moves, rests while you type, and gives everything back when you leave the page. Without it the flat chart is shown.
-import { shape, at, rows, press, pen, tip, lifted } from "/look/terrain.js";
+import { shape, at, rows, pen, tip, lifted } from "/look/terrain.js";
 
 const root = document.documentElement, reduce = matchMedia("(prefers-reduced-motion: reduce)"), clamp = (v, a, b) => Math.min(b, Math.max(a, v)), SHARP = [1, 0.8, 0.66], WEEK = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"], MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const make = (tag, cls, to) => { const e = document.createElement(tag); e.className = cls; if (to) to.appendChild(e); return e; }, line = (to, cls) => { const p = document.createElementNS("http://www.w3.org/2000/svg", "path"); p.setAttribute("class", cls); to.appendChild(p); return p; };
-let S = null, raf = 0, level = 0, weak = false, kept = null, knows = false;       // kept: what the land looked like when the page was last redrawn, so that it goes on from there
+let press = null, S = null, raf = 0, level = 0, weak = false, kept = null, knows = false;       // kept: what the land looked like when the page was last redrawn, so that it goes on from there
 
 // ------------------------------------------------------------ start and end
 export function start(el) {
   if (S && S.el === el) return; leave(); if (S) end();
   const box = el.querySelector(".land-draw"), D = el._land; if (!box || !D) return;
   S = { el, box, D, posts: D.posts, max: D.max, front: 0, to: null, speed: 0, rise: 0, turn: 1, come: 0, lift: [0, 0], foil: [0, 0, 0, 0, -9], foilTo: 0, glint: -1e4, pick: null, hot: null, runs: {}, seen: false, W: 0, gaps: [] };
-  const d = new Date(D.days[0] + "T06:30:00Z"); S.first = d.getTime();
-  S.canvas = make("canvas", "land-lines", box); tools(); 
+  S.canvas = make("canvas", "land-lines", box);
   S.over = document.createElementNS("http://www.w3.org/2000/svg", "svg"); S.over.setAttribute("class", "land-over"); box.appendChild(S.over);
   S.level = line(S.over, "lo-level"); S.stem = line(S.over, "lo-stem"); S.rule = document.createElementNS("http://www.w3.org/2000/svg", "g"); S.over.appendChild(S.rule); S.ruler = line(S.rule, "lo-ruler");
   S.scale = make("div", "ld-scale", box); S.hours = make("div", "ld-hours", box); S.names = make("div", "ld-days", box); S.hint = make("p", "ld-hint", box); S.hint.innerHTML = "<i></i>Drag sideways for other days"; S.hint.hidden = true;
-  const last = Math.max(0, D.days.length - 1), g = shape(1000, small(), 0); S.front = kept && kept.days[0] === D.days[0] ? clamp(kept.front, low(g), last) : clamp(small() && D.fair ? D.posts.filter((p) => p.state === "in").pop().d + 1 : last, low(g), last);      // a phone starts at the newest numbers: the days still waiting are one drag away
-  measure(); if (S.g) fill(kept && kept.days[0] === D.days[0] ? kept.rows : null);
-  hands(); el._draw = { picked, view, data };
-  const go = () => { if (S && S.el === el) { S.ready = true; if (D.at !== null || D.day >= 0) choose("quiet"); if (still() || kept) { S.rise = S.come = 1; settle(); } paint(); watch(); } }; S.pen ? go() : S.tool.ready.then(go, go);
-  gone.observe(document.getElementById("page"), { childList: true });
+  gone.observe(document.getElementById("page"), { childList: true }); const me = S;
+  // the engine for the graphics chip is a large file: only a device that will use it fetches it
+  (able() && !press ? import("/look/ridges.js").then((m) => { press = m.press; }, () => { weak = true; }) : Promise.resolve()).then(() => {
+    if (S !== me || !el.isConnected) return; const D = S.D = el._land; S.posts = D.posts; S.max = D.max; S.first = new Date(D.days[0] + "T06:30:00Z").getTime(); tools();
+    const last = Math.max(0, D.days.length - 1), g = shape(1000, small(), 0), on = kept && kept.days[0] === D.days[0]; S.front = clamp(on ? kept.front : small() && D.fair ? D.posts.filter((p) => p.state === "in").pop().d + 1 : last, low(g), last);      // a phone starts at the newest numbers: the days still waiting are one drag away
+    measure(); fill(on ? kept.rows : null); hands(); el._draw = { picked, view, data };
+    const go = () => { if (S !== me) return; S.ready = true; if (S.D.at !== null || S.D.day >= 0) choose("quiet"); if (still() || kept) settle(); paint(); watch(); }; S.pen ? go() : S.tool.ready.then(go, go);
+  });
 }
 const small = () => matchMedia("(max-width: 900px)").matches, still = () => reduce.matches, low = (g) => Math.min(Math.max(0, S.D.days.length - 1), g.seen - 1 - 0.35);
+const able = () => !weak && !still() && root.classList.contains("lively");
 function tools() {
-  S.tool = null; const fit = !weak && !still() && root.classList.contains("lively") && !(window.rxtLandPen);
+  S.tool = null; const fit = able() && press;
   if (fit) try { S.tool = press(S.canvas); } catch (e) { S.tool = null; }
   if (!S.tool) { if (fit) { const c = make("canvas", "land-lines"); S.canvas.replaceWith(c); S.canvas = c; } S.tool = pen(S.canvas); }
   S.pen = S.tool.kind === "pen"; const me = S, c = S.canvas;
@@ -37,7 +40,7 @@ function plain() { weak = true; S.tool.end(); const c = make("canvas", "land-lin
 function end() { cancelAnimationFrame(raf); raf = 0; if (!S) return; const was = S; S = null; if (was.io) was.io.disconnect(); if (was.ro) was.ro.disconnect(); try { was.tool.end(); } catch (e) {} if (was.el._draw) was.el._draw = null; }
 const gone = new MutationObserver(() => leave());
 function leave() {                                 // the page was redrawn or left
-  if (!S || S.el.isConnected || !S.rows) return; kept = { front: Math.round(S.front), days: S.D.days, rows: { data: S.rows.data, P: S.rows.P, D: S.rows.D } }; end(); gone.disconnect();
+  if (!S || S.el.isConnected) return; if (S.rows && S.g) kept = { front: Math.round(S.front), days: S.D.days, rows: { data: S.rows.data, P: S.rows.P, D: S.rows.D } }; end(); gone.disconnect();
   if (document.body.dataset.route !== "overview") kept = null;
 }
 
@@ -57,7 +60,7 @@ function fill(from) {
   if (S.changed && !still()) { S.turn = 0; run("turn", 900, (k) => { S.turn = 1 - Math.pow(1 - k, 3); }); } else S.turn = 1;
 }
 // new numbers came in while you were looking: the land changes shape, it does not jump
-function data() { if (!S) return; const at_ = Math.round(S.front) === S.D.days.length - 1, was = S.D; S.D = S.el._land; S.posts = S.D.posts; S.max = S.D.max; if (at_ || S.D.days[0] !== was.days[0]) S.front = S.D.days.length - 1; S.W = 0; measure(); fill(); if (S.ready) { choose("quiet"); settle(); wake(); } }
+function data() { if (!S || !S.g) return; const at_ = Math.round(S.front) === S.D.days.length - 1, was = S.D; S.D = S.el._land; S.posts = S.D.posts; S.max = S.D.max; S.first = new Date(S.D.days[0] + "T06:30:00Z").getTime(); if (at_ || S.D.days[0] !== was.days[0]) S.front = S.D.days.length - 1; S.W = 0; measure(); fill(); if (S.ready) { choose("quiet"); settle(); wake(); } }
 
 // ------------------------------------------------------------ choosing a ridge
 function choose(how) {
@@ -145,4 +148,4 @@ setInterval(() => { if (!S || !S.ready || !S.here || still() || S.pen || documen
 document.addEventListener("visibilitychange", () => { if (S) wake(); });
 if (reduce.addEventListener) reduce.addEventListener("change", () => { if (S && still()) { settle(); plainIf(); } });
 function plainIf() { if (!S.pen) { const w = weak; plain(); weak = w; } else paint(); }
-export const again = () => { if (S) { S.W = 0; measure(); paint(); } };                  // light or dark
+export const again = () => { if (S && S.tool) { S.W = 0; measure(); paint(); } };                  // light or dark
