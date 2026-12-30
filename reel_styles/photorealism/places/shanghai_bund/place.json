@@ -3,6 +3,7 @@
  "about": "grand, glowing old bank buildings, calm night",
  "type": "finance",
  "dark": true,
+ "indoors": false,
  "made": "2026-12-27",
  "source": {
   "photo": "shanghai_bund",

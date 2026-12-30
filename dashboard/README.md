@@ -10,6 +10,7 @@ A private website for the team to run the Instagram bot without touching GitHub:
 - **Token reminders**: the dashboard reads its own GitHub token's expiry date from GitHub and saves it in the repo variable `DASHBOARD_TOKEN_EXPIRES`. The bot's nightly health check emails a `bot-alert` issue 14 days before that date, and the Alerts page shows the days left. After renewing the token, open the dashboard once so the new date is saved and the alert closes.
 - **Analytics**: posts, reach, saves and shares, with averages by content type, slot, format, hook style, topic area and design, a per-post chart and a full table. Uses the bot's own 3-day measurements, plus live Instagram numbers if you add the optional Instagram token.
 - **Posts**: every post with its slides, Reel video, caption, tags, the bot's reasons for choosing it, and its numbers.
+- **Places**: every ready-made place the Photorealism Reels are filmed in, with a picture of the buddy at each spot, newest first. The nightly run "New place" adds its new ones by itself: it writes `reel_styles/photorealism/places/gallery.json` and the pictures, and the page reads them from GitHub.
 - **Runs**: what the bot is doing on GitHub Actions, live step-by-step progress for a post you just started, and failures.
 - **Reports**: the Monday weekly recap, "What works" and the trends report, as the bot writes them.
 - **Activity log**: who signed in, who started or published a post, and who changed the publishing mode.

@@ -3,6 +3,7 @@
  "about": "cool, modern, calm cloudy day",
  "type": "finance",
  "dark": false,
+ "indoors": false,
  "made": "2026-12-27",
  "source": {
   "photo": "canary_wharf",

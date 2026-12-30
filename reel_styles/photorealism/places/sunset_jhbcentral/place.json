@@ -3,6 +3,7 @@
  "about": "just after sunset, soft blue light, first windows lit",
  "type": "rooftop",
  "dark": true,
+ "indoors": false,
  "made": "2026-12-30",
  "source": {
   "photo": "sunset_jhbcentral",

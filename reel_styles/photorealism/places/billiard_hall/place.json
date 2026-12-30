@@ -3,6 +3,7 @@
  "about": "warm lamps over pool tables, cosy old pub",
  "type": "gym",
  "dark": false,
+ "indoors": true,
  "made": "2026-12-30",
  "source": {
   "photo": "billiard_hall",

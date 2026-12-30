@@ -3,6 +3,7 @@
  "about": "grey autumn day, soft light, quiet",
  "type": "street",
  "dark": false,
+ "indoors": false,
  "made": "2026-12-25",
  "source": {
   "photo": "potsdamer_platz",

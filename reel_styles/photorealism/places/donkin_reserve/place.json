@@ -3,6 +3,7 @@
  "about": "night, wet ground, bright street lamps, dark clouds",
  "type": "park",
  "dark": true,
+ "indoors": false,
  "made": "2026-12-25",
  "source": {
   "photo": "donkin_reserve",

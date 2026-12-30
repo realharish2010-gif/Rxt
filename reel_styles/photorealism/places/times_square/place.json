@@ -1,6 +1,9 @@
 {
  "title": "Times Square, New York",
  "about": "The crossing of Broadway and 7th Avenue on a rainy evening: real buildings from survey data, invented adverts that play on the screens, yellow cabs waiting at the light, a wet road that mirrors it all, and people who really walk.",
+ "type": "street",
+ "dark": true,
+ "indoors": false,
  "prefix": "ts_",
  "data": {"commit": "d8a6cbcbf555be8d120e2491d68cd1152cfc9d34", "file": "times_square-1.bin", "sha256": "c489ed411771cb81f52f671d84639e8de8ce64d4d4b729f6ffffd5f1618ff81f", "bytes": 479436832},
  "samples": [4, 6],

@@ -3,6 +3,7 @@
  "about": "quiet, bright street lamps, lit clouds",
  "type": "beach",
  "dark": true,
+ "indoors": false,
  "made": "2026-12-30",
  "source": {
   "photo": "blue_lagoon_night",

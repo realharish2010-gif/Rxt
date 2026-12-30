@@ -3,6 +3,7 @@
  "about": "elegant, bright, lived-in",
  "type": "shop",
  "dark": false,
+ "indoors": true,
  "made": "2026-12-27",
  "source": {
   "photo": "decor_shop",

@@ -844,6 +844,13 @@ const routes = {
       slotPlan, schedule: config.schedule || {}, today: localToday(config.schedule), repo: repo(env), branch: branch(env) });
   },
 
+  // The ready-made places of the Photorealism style (Harish, 2026-12-30). The nightly run "New place" writes this list and the
+  // pictures it names into the repo (photo_places.py gallery()), so a new place is on the page without a change here.
+  "GET /api/places": async ({ env }) => {
+    const g = await file(env, `${STYLE_DIR}/photorealism/places/gallery.json`, { json: true, fallback: {} });
+    return json({ places: g.places || [], types: g.types || [], repo: repo(env), branch: branch(env) });
+  },
+
   "POST /api/styles/default": async ({ env, request, session }) => {
     if (!can.post(session)) throw new HttpError(403, "your role can only view");
     const id = String((await body(request)).id || "");

@@ -17,9 +17,12 @@ where the camera hardly moves.
 
 A place is a folder here:
 
-- `place.json`: what it is (`title`, `about`), its `spots`, its light and look, and `data`, the locked file with the 3D
-  models and pictures.
-- `spots.jpg` (places from photos): the buddy at every spot.
+- `place.json`: what it is (`title`, `about`, `type`, `indoors`, `dark`), its `spots`, its light and look, and `data`, the locked file
+  with the 3D models and pictures.
+- `spots.jpg` (places from photos): the buddy at every spot, small, for the Reel's director.
+- `<spot>.webp`: the same in full size, one picture a spot, for the Places page of the dashboard. `gallery.json` lists them all
+  (`python photo_places.py menu` writes it, together with `MENU.md`). After changing a place by hand:
+  `python photo_places.py pictures <place>` films its spots again and renews all of these.
 - `world.py` (optional): a `World(places.World)` with what this place needs beyond the basics: people, steam, a far view.
 - small files it needs for planning (`mountains/ground.json`: the height of the trail).
 
@@ -44,7 +47,7 @@ need it, and only for a Reel that uses the place. Every other run of the bot nev
 4. `python ready_places.py publish photorealism/<place> <data folder> <place>-1.bin` with `MUSIC_KEY` set. It locks the folder, puts it
    on the data branch in a commit of its own and writes the `data` line of `place.json`. A new version is `<place>-2.bin`: a Reel that
    is being made keeps the one it started with.
-5. Add its spots to the table in `../SKILL.md` and to `../example/spots.jpg`.
+5. Add its spots to the table in `../SKILL.md` and to `../example/spots.jpg`, and run `python photo_places.py pictures <place>`.
 
 ## Where the places come from
 

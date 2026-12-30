@@ -3,6 +3,7 @@
  "about": "clear spring day, snow on the lake, sunny",
  "type": "mountain",
  "dark": false,
+ "indoors": false,
  "made": "2026-12-27",
  "source": {
   "photo": "lago_disola",
