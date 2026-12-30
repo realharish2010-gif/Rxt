@@ -9,12 +9,12 @@
     {
      "option": "relatable situation",
      "goal": "views",
-     "estimate": 1.48,
+     "estimate": 1.5,
      "n": 10,
      "confidence": "medium",
      "range80": [
-      1.02,
-      2.14
+      1.04,
+      2.16
      ],
      "posts": [
       "18473441830184136",
@@ -32,12 +32,12 @@
     {
      "option": "relatable situation",
      "goal": "watch",
-     "estimate": 1.29,
+     "estimate": 1.28,
      "n": 7,
      "confidence": "medium",
      "range80": [
-      1.14,
-      1.46
+      1.13,
+      1.45
      ],
      "posts": [
       "18124821218065305",
@@ -56,12 +56,12 @@
     {
      "option": "family and social money",
      "goal": "views",
-     "estimate": 1.7,
+     "estimate": 1.73,
      "n": 10,
      "confidence": "medium",
      "range80": [
-      1.19,
-      2.44
+      1.21,
+      2.47
      ],
      "posts": [
       "18119915555101374",
@@ -79,12 +79,12 @@
     {
      "option": "family and social money",
      "goal": "watch",
-     "estimate": 1.22,
+     "estimate": 1.21,
      "n": 9,
      "confidence": "medium",
      "range80": [
       1.08,
-      1.36
+      1.35
      ],
      "posts": [
       "18124821218065305",
@@ -105,12 +105,12 @@
     {
      "option": "under 20 s",
      "goal": "views",
-     "estimate": 1.48,
+     "estimate": 1.5,
      "n": 7,
      "confidence": "medium",
      "range80": [
-      1.02,
-      2.14
+      1.04,
+      2.16
      ],
      "posts": [
       "18062450498569203",
@@ -125,12 +125,12 @@
     {
      "option": "under 20 s",
      "goal": "watch",
-     "estimate": 1.17,
+     "estimate": 1.16,
      "n": 8,
      "confidence": "medium",
      "range80": [
-      1.05,
-      1.3
+      1.04,
+      1.29
      ],
      "posts": [
       "18062450498569203",
@@ -269,10 +269,10 @@
  },
  "formats": {
   "reel": {
-   "recent": 1.2,
-   "before": 0.98,
-   "change": 1.22,
-   "direction": "improving"
+   "recent": 1.18,
+   "before": 1.03,
+   "change": 1.15,
+   "direction": "steady"
   },
   "feed": {
    "direction": "not enough data",
@@ -332,5 +332,5 @@
   }
  ],
  "explore_share": 0.33,
- "updated": "2026-12-30T06:49:40+00:00"
+ "updated": "2026-12-30T07:51:22+00:00"
 }

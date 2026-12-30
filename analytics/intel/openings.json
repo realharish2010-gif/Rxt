@@ -1,30 +1,30 @@
 {
  "schema": 1,
- "updated_at": "2026-12-30T06:49:40+00:00",
+ "updated_at": "2026-12-30T07:51:22+00:00",
  "made": {
   "trend": 0,
   "original": 1
  },
  "measured": {
   "trend": 0,
-  "original": 0
+  "original": 1
  },
  "winner": null,
  "share": 0.5,
- "verdict": "Too early to say: 0 of 20 Reels measured (0 with a trend, 0 with our own hook). Half and half until then.",
+ "verdict": "Too early to say: 1 of 20 Reels measured (0 with a trend, 1 with our own hook). Half and half until then.",
  "metrics": [
   {
    "metric": "views",
    "label": "Views",
    "trend": null,
-   "original": null
+   "original": 164
   },
   {
    "metric": "hook_hold",
    "label": "Kept past 3 seconds",
    "trend": null,
-   "original": null
+   "original": 0.553
   }
  ],
- "updated": "2026-12-30T06:49:40+00:00"
+ "updated": "2026-12-30T07:51:22+00:00"
 }
