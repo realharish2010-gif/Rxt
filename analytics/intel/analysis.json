@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated_at": "2026-12-30T10:08:52+00:00",
+ "updated_at": "2026-12-30T11:12:19+00:00",
  "counts": {
   "reel": 44,
   "feed": 11
@@ -2738,21 +2738,22 @@
    "values": {
     "1h": 8,
     "1d": 28,
-    "3d": 31
+    "3d": 31,
+    "7d": 36
    },
-   "latest_checkpoint": "3d",
+   "latest_checkpoint": "7d",
    "latest": {
-    "views": 31,
-    "reach": 27,
+    "views": 36,
+    "reach": 29,
     "likes": 4,
     "comments": 0,
     "saved": 0,
     "shares": 0,
-    "ig_reels_avg_watch_time": 2307,
+    "ig_reels_avg_watch_time": 2303,
     "total_interactions": 4,
-    "ig_reels_video_view_total_time": 66930,
+    "ig_reels_video_view_total_time": 76012,
     "reposts": 0,
-    "reels_skip_rate": 75.9
+    "reels_skip_rate": 75.8
    },
    "latest_status": {
     "views": "measured",
@@ -2768,11 +2769,11 @@
     "reels_skip_rate": "measured"
    },
    "derived": {
-    "engagement_rate": 0.1481,
+    "engagement_rate": 0.1379,
     "saves_per_1k_reach": 0.0,
     "shares_per_1k_reach": 0.0,
-    "hook_hold": 0.241,
-    "views_per_viewer": 1.15
+    "hook_hold": 0.242,
+    "views_per_viewer": 1.24
    },
    "legacy": false,
    "lift": {
@@ -2787,10 +2788,16 @@
      "baseline": 61,
      "n": 7,
      "log": -0.661398482245365
+    },
+    "7d": {
+     "x": 0.73,
+     "baseline": 49.5,
+     "n": 12,
+     "log": -0.3110554236370897
     }
    },
-   "compare_at": "3d",
-   "score": 0.52
+   "compare_at": "7d",
+   "score": 0.73
   },
   {
    "media_id": "18034406255871892",
@@ -4388,19 +4395,20 @@
    "topic_cluster": "budgeting",
    "objective": "educate",
    "values": {
-    "1h": 10
+    "1h": 10,
+    "1d": 41
    },
-   "latest_checkpoint": "1h",
+   "latest_checkpoint": "1d",
    "latest": {
-    "views": 10,
-    "reach": 5,
-    "likes": 0,
+    "views": 41,
+    "reach": 29,
+    "likes": 1,
     "comments": 0,
     "saved": 0,
     "shares": 0,
-    "ig_reels_avg_watch_time": 3221,
-    "total_interactions": 0,
-    "ig_reels_video_view_total_time": 16105,
+    "ig_reels_avg_watch_time": 2481,
+    "total_interactions": 1,
+    "ig_reels_video_view_total_time": 74441,
     "reposts": 0,
     "reels_skip_rate": 83.3
    },
@@ -4418,11 +4426,11 @@
     "reels_skip_rate": "measured"
    },
    "derived": {
-    "engagement_rate": 0.0,
+    "engagement_rate": 0.0345,
     "saves_per_1k_reach": 0.0,
     "shares_per_1k_reach": 0.0,
     "hook_hold": 0.167,
-    "views_per_viewer": 2.0
+    "views_per_viewer": 1.41
    },
    "legacy": false,
    "lift": {
@@ -4431,10 +4439,16 @@
      "baseline": 15.0,
      "n": 8,
      "log": -0.3746934494414107
+    },
+    "1d": {
+     "x": 0.72,
+     "baseline": 57.0,
+     "n": 10,
+     "log": -0.322773392263051
     }
    },
-   "compare_at": null,
-   "score": null
+   "compare_at": "1d",
+   "score": 0.72
   },
   {
    "media_id": "17992462466887886",
@@ -6088,5 +6102,5 @@
    "audience demographics (under 100 followers)"
   ]
  },
- "updated": "2026-12-30T10:08:52+00:00"
+ "updated": "2026-12-30T11:12:19+00:00"
 }
