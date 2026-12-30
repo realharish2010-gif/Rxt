@@ -2,9 +2,9 @@
  "schema": 1,
  "sources": {
   "content": {
-   "last_try": "2026-12-30T13:08:29+00:00",
-   "last_ok": "2026-12-30T13:08:29+00:00",
-   "note": "84 posts on record, 14 updated"
+   "last_try": "2026-12-30T14:08:33+00:00",
+   "last_ok": "2026-12-30T14:08:33+00:00",
+   "note": "85 posts on record, 10 updated"
   },
   "backfill": {
    "last_try": "2026-12-13T05:15:50+00:00",
@@ -12,18 +12,18 @@
    "note": "97 legacy readings added"
   },
   "analysis": {
-   "last_try": "2026-12-30T13:08:30+00:00",
-   "last_ok": "2026-12-30T13:08:30+00:00",
+   "last_try": "2026-12-30T14:09:52+00:00",
+   "last_ok": "2026-12-30T14:09:52+00:00",
    "note": "56 posts analysed, 1 findings"
   },
   "learning": {
-   "last_try": "2026-12-30T13:08:30+00:00",
-   "last_ok": "2026-12-30T13:08:30+00:00",
+   "last_try": "2026-12-30T14:09:52+00:00",
+   "last_ok": "2026-12-30T14:09:52+00:00",
    "note": "49 Reels, 0 changes"
   },
   "tagging": {
-   "last_try": "2026-12-30T11:12:19+00:00",
-   "last_ok": "2026-12-30T11:12:19+00:00",
+   "last_try": "2026-12-30T14:09:52+00:00",
+   "last_ok": "2026-12-30T14:09:52+00:00",
    "note": "1 posts tagged"
   },
   "trends": {
@@ -37,8 +37,8 @@
    "note": "6 open"
   },
   "instagram": {
-   "last_try": "2026-12-30T13:08:30+00:00",
-   "last_ok": "2026-12-30T13:08:30+00:00",
+   "last_try": "2026-12-30T14:08:35+00:00",
+   "last_ok": "2026-12-30T14:08:35+00:00",
    "note": "1 readings, 2 calls",
    "calls_last_run": 2,
    "paused_until": null
@@ -49,5 +49,5 @@
    "note": "13 live trends, 15 new"
   }
  },
- "updated": "2026-12-30T13:08:30+00:00"
+ "updated": "2026-12-30T14:09:52+00:00"
 }

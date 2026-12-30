@@ -470,6 +470,28 @@
     "crane_down": 1,
     "pedestal_down": 1
    }
+  },
+  "2026-12-30_104000": {
+   "style": "inked-cutout",
+   "choices": {
+    "cam_first_size": "opens on the body",
+    "cam_first_cut": "first cut before 1.6 s",
+    "cam_pace": "fast: a shot every 1.8 s or less",
+    "cam_move": "push-ins",
+    "cam_angle": "a third to half from low, high or top",
+    "cam_cuts": "three or more hard hits",
+    "cam_hits": "none",
+    "cam_hook": "the style's normal"
+   },
+   "shots": 16,
+   "moves": {
+    "dolly_in": 8,
+    "static": 4,
+    "crane_up": 2,
+    "arc_left": 1,
+    "arc_right": 1,
+    "truck_left": 1
+   }
   }
  },
  "beliefs": {
@@ -1816,7 +1838,7 @@
  },
  "calls": [],
  "measured": 18,
- "updated": "2026-12-30T13:08:30+00:00",
+ "updated": "2026-12-30T14:09:52+00:00",
  "tried": {
   "cam_opener": {
    "snap": 5,
@@ -1828,20 +1850,20 @@
   },
   "cam_first_size": {
    "opens wide on the place": 3,
-   "opens on the body": 19
+   "opens on the body": 20
   },
   "cam_first_cut": {
    "first cut at 1.6 to 2.6 s": 17,
-   "first cut before 1.6 s": 1,
+   "first cut before 1.6 s": 2,
    "first cut after 2.6 s": 4
   },
   "cam_pace": {
    "steady: a shot every 1.8 to 2.4 s": 12,
    "slow: a shot every 2.4 s or more": 6,
-   "fast: a shot every 1.8 s or less": 4
+   "fast: a shot every 1.8 s or less": 5
   },
   "cam_move": {
-   "push-ins": 12,
+   "push-ins": 13,
    "an even mix of moves": 8,
    "crane and tilt moves": 1,
    "pull-backs": 1
@@ -1849,20 +1871,20 @@
   "cam_angle": {
    "more than half from low, high or top": 7,
    "mostly eye level": 5,
-   "a third to half from low, high or top": 10
+   "a third to half from low, high or top": 11
   },
   "cam_cuts": {
    "soft cuts and blends only": 5,
-   "three or more hard hits": 4,
+   "three or more hard hits": 5,
    "one or two hard hits (whip, push or smash)": 13
   },
   "cam_hits": {
    "one or two": 5,
    "three or more": 1,
-   "none": 2
+   "none": 3
   },
   "cam_hook": {
-   "the style's normal": 4,
+   "the style's normal": 5,
    "softer than the style's normal": 4
   }
  }

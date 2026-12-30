@@ -1221,8 +1221,7 @@
     "topic_cluster": "credit",
     "objective": "educate"
    },
-   "tags_by": "gemini",
-   "by_hand": null
+   "tags_by": "gemini"
   },
   "18082291937765050": {
    "topic": "Red flag, green flag: a first date's money moves (checking prices, paying a date bill with grocery money, saying yes to a split)",
@@ -1359,7 +1358,8 @@
     "topic_cluster": "family and social money",
     "objective": "entertain"
    },
-   "tags_by": "gemini"
+   "tags_by": "gemini",
+   "by_hand": null
   },
   "18363263683170823": {
    "media_id": "18363263683170823",
@@ -1502,7 +1502,8 @@
     "topic_cluster": "spending habits",
     "objective": "educate"
    },
-   "tags_by": "gemini"
+   "tags_by": "gemini",
+   "by_hand": null
   },
   "17921816763470955": {
    "topic": "Starting early vs starting late: 10 early years of ₹3,000 a month beside 25 later years of the same ₹3,000 a month",
@@ -1642,7 +1643,8 @@
     "topic_cluster": "investing and compounding",
     "objective": "educate"
    },
-   "tags_by": "gemini"
+   "tags_by": "gemini",
+   "by_hand": null
   },
   "17963280165018177": {
    "media_id": "17963280165018177",
@@ -1798,8 +1800,7 @@
     "topic_cluster": "emergency fund",
     "objective": "entertain"
    },
-   "tags_by": "gemini",
-   "by_hand": null
+   "tags_by": "gemini"
   },
   "18459718135126641": {
    "topic": "Automating small savings habits and plain-language guidance",
@@ -1834,7 +1835,10 @@
     "topic_cluster": "saving",
     "objective": "educate"
    },
-   "tags_by": "gemini"
+   "tags_by": "gemini",
+   "by_hand": null,
+   "genre": null,
+   "style": null
   },
   "18029233541715423": {
    "topic": "A 2 AM shopping cart cooling off in the fridge",
@@ -1954,8 +1958,7 @@
     "topic_cluster": "spending habits",
     "objective": "entertain"
    },
-   "tags_by": "gemini",
-   "by_hand": null
+   "tags_by": "gemini"
   },
   "18123626627598390": {
    "topic": "Looking rich vs being rich: a broke man is mistaken for a donor for one night",
@@ -2089,8 +2092,7 @@
     "topic_cluster": "family and social money",
     "objective": "entertain"
    },
-   "tags_by": "gemini",
-   "by_hand": null
+   "tags_by": "gemini"
   },
   "18182106889452278": {
    "media_id": "18182106889452278",
@@ -2254,7 +2256,8 @@
     "topic_cluster": "spending habits",
     "objective": "educate"
    },
-   "tags_by": "gemini"
+   "tags_by": "gemini",
+   "by_hand": null
   },
   "18082481090744476": {
    "topic": "dunking a biscuit in chai",
@@ -2314,7 +2317,8 @@
     "topic_cluster": "family and social money",
     "objective": "entertain"
    },
-   "tags_by": "gemini"
+   "tags_by": "gemini",
+   "by_hand": null
   },
   "18013703502061450": {
    "topic": "Red flag, green flag: secret savings out of a couple's joint account (Mummy's emergency fund vs Papa's bike)",
@@ -2460,8 +2464,7 @@
     "topic_cluster": "emergency fund",
     "objective": "educate"
    },
-   "tags_by": "gemini",
-   "by_hand": null
+   "tags_by": "gemini"
   },
   "18115024229310451": {
    "media_id": "18115024229310451",
@@ -2595,7 +2598,8 @@
     "topic_cluster": "spending habits",
     "objective": "educate"
    },
-   "tags_by": "gemini"
+   "tags_by": "gemini",
+   "by_hand": null
   },
   "17909534214433581": {
    "media_id": "17909534214433581",
@@ -2752,7 +2756,8 @@
     "topic_cluster": "emergency fund",
     "objective": "educate"
    },
-   "tags_by": "gemini"
+   "tags_by": "gemini",
+   "by_hand": null
   },
   "18117185186281353": {
    "topic": "A fixed ₹5,000 a month against saving one rupee more every day for a year",
@@ -2879,8 +2884,7 @@
     "topic_cluster": "saving",
     "objective": "educate"
    },
-   "tags_by": "gemini",
-   "by_hand": null
+   "tags_by": "gemini"
   },
   "17999349665847150": {
    "topic": "Busting myths about seeking money guidance",
@@ -2915,7 +2919,10 @@
     "topic_cluster": "about RXT",
     "objective": "promote RXT"
    },
-   "tags_by": "gemini"
+   "tags_by": "gemini",
+   "by_hand": null,
+   "genre": null,
+   "style": null
   },
   "18004957404044266": {
    "media_id": "18004957404044266",
@@ -2977,7 +2984,10 @@
     "topic_cluster": "budgeting",
     "objective": "educate"
    },
-   "tags_by": "gemini"
+   "tags_by": "gemini",
+   "by_hand": null,
+   "genre": null,
+   "style": null
   },
   "18045441725894670": {
    "topic": "Measuring financial progress against personal goals instead of peer comparison",
@@ -3017,10 +3027,7 @@
     "topic_cluster": "spending habits",
     "objective": "educate"
    },
-   "tags_by": "gemini",
-   "by_hand": null,
-   "genre": null,
-   "style": null
+   "tags_by": "gemini"
   },
   "18131504680905356": {
    "topic": "Scam exposed: a secret double-money plan where each 'profit' is the next person's deposit",
@@ -3168,7 +3175,8 @@
     "topic_cluster": "scams and safety",
     "objective": "educate"
    },
-   "tags_by": "gemini"
+   "tags_by": "gemini",
+   "by_hand": null
   },
   "18123477977099313": {
    "topic": "Everyday signs you need a financial health checkup",
@@ -3203,7 +3211,10 @@
     "topic_cluster": "about RXT",
     "objective": "promote RXT"
    },
-   "tags_by": "gemini"
+   "tags_by": "gemini",
+   "by_hand": null,
+   "genre": null,
+   "style": null
   },
   "18471801973191883": {
    "topic": "Not right now honey photo trend: Mummy and the shagun envelope",
@@ -3262,7 +3273,8 @@
     "topic_cluster": "family and social money",
     "objective": "entertain"
    },
-   "tags_by": "gemini"
+   "tags_by": "gemini",
+   "by_hand": null
   },
   "18151159408578629": {
    "media_id": "18151159408578629",
@@ -3449,8 +3461,7 @@
     "topic_cluster": "saving",
     "objective": "entertain"
    },
-   "tags_by": "gemini",
-   "by_hand": null
+   "tags_by": "gemini"
   },
   "18025541738969819": {
    "media_id": "18025541738969819",
@@ -3603,7 +3614,8 @@
     "topic_cluster": "debt and loans",
     "objective": "educate"
    },
-   "tags_by": "gemini"
+   "tags_by": "gemini",
+   "by_hand": null
   },
   "17921185902589392": {
    "topic": "Saying your UPI PIN out loud at the shop: change it, then cover the screen",
@@ -3743,8 +3755,7 @@
     "topic_cluster": "scams and safety",
     "objective": "entertain"
    },
-   "tags_by": "gemini",
-   "by_hand": null
+   "tags_by": "gemini"
   },
   "18357671080282755": {
    "media_id": "18357671080282755",
@@ -3767,7 +3778,149 @@
     "objective": "educate"
    },
    "tags_by": "gemini"
+  },
+  "17949703800394860": {
+   "topic": "Two questions to ask before trusting a relative's 'secret' investment tip: how does it make money, and what if it fails?",
+   "hook": "Define aura: Nani refusing Mamaji's 'secret' tip.",
+   "template": "reel",
+   "content_type": "worked example with numbers",
+   "angle": "educational",
+   "slot": "evening",
+   "post_time": "19:00",
+   "local_day": "2026-12-30",
+   "format": "reel",
+   "reel_genre": "desi-family-drama",
+   "reel_visual_style": "inked-cutout",
+   "reel_style_by": "genre",
+   "reel_engine": "blender",
+   "reel_director": "claude",
+   "reel_format": "Define aura: a family debate on a night train, Mamaji's drama against Nani's two calm questions",
+   "genre_turn": "experiment",
+   "reel_length": "long",
+   "hook_mark": 58.0,
+   "viral_trend": "define-aura",
+   "viral_element": "sentence shape",
+   "viral_kept": true,
+   "opening": "trend",
+   "patterns": [
+    "payoff-delayed-while-it-is-prepared"
+   ],
+   "run_id": "52732416874",
+   "forced": false,
+   "media_id": "17949703800394860",
+   "folder": "2026-12-30_104000",
+   "published_at": "2026-12-30T13:44:43+00:00",
+   "idea": "On a night train Mamaji sells a 'secret' tip like a TV serial, but Nani keeps rolling rotis and sinks it with two questions, and the genius source turns out to be his barber hiding in the upper berth without a ticket.",
+   "set": "night train; covered city platform with a blue sleeper train braking in, sparks, amber lamps and luggage; rust-red sleeper coach bay with blue night lamps, rotis on a suitcase; mint-green steel vestibule with an open door onto the night and swinging straps; tiny moonlit village halt with a big tree and mist",
+   "spine": "Mamaji wants Nani's ₹50,000 savings for his 'secret' tip, but Nani asks how it makes money, but he can't say, so he gets the whole coach to vote yes, but Nani asks what happens if it fails, so he phones his big source at the next halt to prove it, but the phone rings in the upper berth, so everyone sees the source is his barber, but the ticket checker finds he has no ticket, so Nani hands over a roti and has the last word.",
+   "on_screen": [
+    "Define aura:",
+    "Nani refusing Mamaji's",
+    "'secret' tip.",
+    "“Sure-shot!",
+    "Give me your ₹50,000 savings!”",
+    "“How does it make money?”",
+    "“It's... secret.”",
+    "So he makes the whole coach vote yes.",
+    "“And if it fails?”",
+    "So he calls his big source.",
+    "But it rings... upstairs.",
+    "It's his barber!",
+    "With no ticket.",
+    "“But he's a genius!”",
+    "“Pehle ticket. Phir tip.”"
+   ],
+   "voiceover": [
+    "Define aura: Nani refusing Mamaji's secret tip.",
+    "Sure-shot! Give me your fifty thousand savings!",
+    "How does it make money?",
+    "It's... secret.",
+    "So he makes the whole coach vote yes.",
+    "And if it fails?",
+    "So he calls his big source.",
+    "But it rings... upstairs.",
+    "It's his barber!",
+    "With no ticket.",
+    "But he's a genius!",
+    "Pehle ticket. Phir tip."
+   ],
+   "camera": "Handheld and swaying with the train, crash zooms on Mamaji's thunder, and dead still every time Nani speaks.",
+   "cta": "“Pehle ticket. Phir tip.”",
+   "caption": "Which relative in your family always has a 'secret' tip? 👀\nSend this to the cousin who nearly said yes to him.\nFollow RXT for better financial health\n#DefineAura #DesiFamily #Nani #MoneyTalks #TrainJourney",
+   "duration_s": 24.0,
+   "idea_scores": [
+    {
+     "concept": "Night train: Mamaji's thundering 'secret' tip against Nani's two questions, ending on his ticketless barber in the upper berth.",
+     "scores": {
+      "past_results": 7,
+      "audience_relevance": 9,
+      "trend_fit": 9,
+      "shareability": 9,
+      "save_value": 6,
+      "educational_value": 8,
+      "brand_fit": 9,
+      "growth_potential": 8
+     },
+     "total": 65,
+     "reason": "Family and social money is our strongest topic (1.73x typical views, medium confidence), a relatable hook also leads, and the two questions are the lesson. No data yet on the debate structure."
+    },
+    {
+     "concept": "Same train, but the whole coach holds a vote on the tip and Nani casts the only no.",
+     "scores": {
+      "past_results": 6,
+      "audience_relevance": 8,
+      "trend_fit": 7,
+      "shareability": 7,
+      "save_value": 5,
+      "educational_value": 6,
+      "brand_fit": 8,
+      "growth_potential": 7
+     },
+     "total": 54,
+     "reason": "Good debate shape, but the vote has no twist, so the ending is weaker. No data on this structure."
+    },
+    {
+     "concept": "Mamaji sells the tip berth by berth for chai money while Nani quietly warns each passenger.",
+     "scores": {
+      "past_results": 6,
+      "audience_relevance": 7,
+      "trend_fit": 5,
+      "shareability": 6,
+      "save_value": 5,
+      "educational_value": 7,
+      "brand_fit": 7,
+      "growth_potential": 6
+     },
+     "total": 49,
+     "reason": "Teaches well but Nani has to work for it, which loses the effortless 'aura'. No data on this shape."
+    }
+   ],
+   "levers": {
+    "hook_type": "relatable situation",
+    "structure": "debate or opinion",
+    "cta_type": "question to comment",
+    "topic_cluster": "family and social money",
+    "objective": "entertain",
+    "test": "Structure = debate or opinion: Mamaji argues for the tip with drama and a crowd, Nani argues against it with two questions, and the reveal settles it.",
+    "opportunity": null
+   },
+   "genre": "desi-family-drama",
+   "style": "inked-cutout",
+   "music": "blessed",
+   "record": "full",
+   "target_audience": "RXT is a financial health clinic. It helps individuals build financial health through simple financial education and guidance: budgeting, saving, debt, credit, emergency funds, insurance basics, and making informed money decisions. The audience is everyday people who feel unsure about money and want",
+   "permalink": "https://www.instagram.com/reel/DhkycknAhZI/",
+   "posted_at": "2026-12-30T13:44:35+00:00",
+   "tag_answers": 1,
+   "tags": {
+    "hook_type": "relatable situation",
+    "structure": "skit or dialogue",
+    "cta_type": "share or tag a friend",
+    "topic_cluster": "family and social money",
+    "objective": "entertain"
+   },
+   "tags_by": "gemini"
   }
  },
- "updated": "2026-12-30T13:08:30+00:00"
+ "updated": "2026-12-30T14:09:52+00:00"
 }

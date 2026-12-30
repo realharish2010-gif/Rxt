@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated_at": "2026-12-30T13:08:30+00:00",
+ "updated_at": "2026-12-30T14:09:52+00:00",
  "counts": {
   "reel": 45,
   "feed": 11
@@ -3817,16 +3817,17 @@
    "objective": "educate",
    "values": {
     "1h": 4,
-    "1d": 9
+    "1d": 9,
+    "3d": 9
    },
-   "latest_checkpoint": "1d",
+   "latest_checkpoint": "3d",
    "latest": {
     "reach": 9,
     "likes": 0,
     "comments": 0,
     "saved": 0,
     "shares": 0,
-    "views": 27,
+    "views": 28,
     "total_interactions": 0,
     "profile_visits": 0,
     "profile_activity": 0,
@@ -3851,7 +3852,7 @@
     "saves_per_1k_reach": 0.0,
     "shares_per_1k_reach": 0.0,
     "visit_rate": 0.0,
-    "views_per_viewer": 3.0
+    "views_per_viewer": 3.11
    },
    "legacy": false,
    "lift": {},
@@ -6189,5 +6190,5 @@
    "audience demographics (under 100 followers)"
   ]
  },
- "updated": "2026-12-30T13:08:30+00:00"
+ "updated": "2026-12-30T14:09:52+00:00"
 }
