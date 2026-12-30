@@ -72,7 +72,12 @@ void main() {
   vec2 dir = c.xy - p.xy; dir /= max(length(dir), 1e-4);
   float high = clamp(0.5 - 0.5 * p3.z / max(1.0, max(uBand[0].w, uBand[1].w)), 0.0, 1.0), w = uWide * mix(0.72, 1.45, high) * mix(1.0, p.z, 0.55), half_ = 0.5 * w + 1.0;
   float free_ = 1.0 - smoothstep(0.75, 1.0, uTurn.z);                             // the ends of a band are drawn out thin
-  vInk = vec4(at.y * half_, 0.5 * w, high, mix(1.0, smoothstep(0.0, 0.05, at.x) * (1.0 - smoothstep(0.8, 1.0, at.x)), free_)); vWay = vec2(atan(p3.y, p3.x), at.x);
+  vInk = vec4(at.y * half_, 0.5 * w, high, mix(1.0, smoothstep(0.0, 0.05, at.x) * (1.0 - smoothstep(0.8, 1.0, at.x)), free_)); 
+#ifdef FOIL
+  vWay = vec2((at.x - 0.25) * TAU + uTurn.w, at.x);                               // the angle runs on without a jump, so there is no seam in the metal
+#else
+  vWay = vec2(atan(p3.y, p3.x), at.x);
+#endif
   gl_Position = onto(p.xy + vec2(-dir.y, dir.x) * at.y * half_);
 }`;
 
@@ -90,7 +95,7 @@ void main() {
   // foil: three metals that change places as the note tilts, and one hard light that runs along the edge
   float f = vWay.x * 2.0 + uTilt.y * 9.0 - uTilt.x * 6.0, m = 0.5 + 0.5 * sin(f), g = 0.5 + 0.5 * sin(f * 0.5 + 1.3);
   vec3 col = mix(vec3(0.60, 0.40, 0.10), vec3(0.89, 0.74, 0.42), m); col = mix(col, vec3(0.42, 0.60, 0.40), 0.55 * smoothstep(0.72, 1.0, g));
-  float hot = pow(max(0.0, cos(0.5 * (vWay.x - uGlint))), 26.0); col = mix(col, vec3(1.0, 0.97, 0.87), 0.9 * hot + 0.35 * smoothstep(0.1, 0.6, -lift));
+  float hot = pow(abs(cos(0.5 * (vWay.x - uGlint))), 26.0); col = mix(col, vec3(1.0, 0.97, 0.87), 0.9 * hot + 0.35 * smoothstep(0.1, 0.6, -lift));
   col = mix(mix(vec3(0.86, 0.71, 0.37), vec3(0.99, 0.95, 0.82), smoothstep(0.7, 0.2, abs(lift)) * 0.5), col, smoothstep(0.0, 0.08, min(vWay.y, 1.0 - vWay.y)));      // where the gold thread runs into it, the ring is the thread's own gold
   col *= 1.0 - 0.38 * smoothstep(0.35, 1.0, lift);
   a *= smoothstep(uShown.x - 0.002, uShown.x, vWay.y) * (1.0 - smoothstep(uShown.y - 0.002, uShown.y, vWay.y)) * uAlpha;
