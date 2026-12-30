@@ -270,8 +270,8 @@
  "formats": {
   "reel": {
    "recent": 1.18,
-   "before": 1.03,
-   "change": 1.15,
+   "before": 1.05,
+   "change": 1.12,
    "direction": "steady"
   },
   "feed": {
@@ -332,5 +332,5 @@
   }
  ],
  "explore_share": 0.33,
- "updated": "2026-12-30T09:09:01+00:00"
+ "updated": "2026-12-30T10:08:52+00:00"
 }
