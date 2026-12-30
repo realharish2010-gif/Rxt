@@ -866,9 +866,14 @@
     const lastAt = t.posts.map((p) => p.at).filter(Boolean).sort().pop();
     const gap = lastAt ? (Date.now() - Date.parse(lastAt)) / 60e3 : Infinity;
     const out = { runs: false, slot: null, why: "", notes: [], warnings: [], publishes: overview.autoPublish };
+    // A post that is being made right now has taken its slot by the time this run's turn comes. (A run that only looks is over in seconds.)
+    const other = activeRun(overview.runs, "calendar"), making = other && Date.now() - Date.parse(other.started_at) > 4 * 60e3;
+    const taken = making ? (slots.find((x) => !t.done.has(x.name) && x.name !== waiting && now < x.end) || {}).name : null;
 
     if (slot && slot !== "next") {
-      if (t.done.has(slot) && !force) {
+      if (slot === taken && !force) {
+        out.why = `The bot is making the ${slot} slot's post right now. Tick "Post anyway" to get this one too, as soon as that is done.`;
+      } else if (t.done.has(slot) && !force) {
         out.why = `The ${slot} slot already posted today. Tick "Post anyway" to post it again.`;
       } else if (!plan[slot] && !force) {
         out.why = `The ${slot} slot is off in the slot plan today. Tick "Post anyway" to post in it anyway, or switch it on in Slots.`;
@@ -883,10 +888,12 @@
       }
     } else if (t.posts.length >= maxDay && !force) {
       out.why = `There are already ${t.posts.length} posts today (the limit is ${maxDay}). Tick "Post anyway" for an extra post.`;
+    } else if (making && !force) {
+      out.why = `The bot is making ${taken ? `the ${taken} slot's` : "a"} post right now, and it leaves ${gapMin} min between posts. Tick "Post anyway" to get this one too, as soon as that is done.`;
     } else if (gap < gapMin && !force) {
       out.why = `The last post went out ${Math.round(gap)} min ago and the bot waits ${gapMin} min between posts. Wait ${Math.ceil(gapMin - gap)} more min, or tick "Post anyway".`;
     } else {
-      const open = slots.filter((x) => !t.done.has(x.name) && x.name !== waiting);
+      const open = slots.filter((x) => !t.done.has(x.name) && x.name !== waiting && x.name !== taken);
       const current = open.find((x) => x.start <= now && now < x.end);
       const next = open.find((x) => now < x.end);
       if (current) { out.runs = true; out.slot = current.name; out.why = `Makes the ${current.name} slot's post now (its window is open until ${current.window[1]} ${tzLabel()}).`; }
@@ -921,9 +928,11 @@
       if (!overview.autoPublish) out.publishes = false;
       if (!overview.autoPublish) out.notes.push("Manual approval is on, so the post will wait on the Overview page for someone to preview it and press Publish.");
       if (latest && !latest.posted && whereDay(latest) === t.day) out.warnings.push(`An unpublished draft ("${latest.topic}") is waiting. Making a new post replaces it as the latest draft.`);
-      const busy = activeRun(overview.runs);
-      out.line = busy ? `A ${busy.workflow} run is in progress, so this one will wait in line until it finishes.` : "";
-      if (busy) out.notes.push(out.line);
+      // calendar.yml and publish.yml stand in one line, and GitHub keeps only one waiting there
+      const line = (overview.runs || []).filter((r) => /^(calendar|publish)$/.test(r.workflow) && r.status !== "completed" && Date.now() - Date.parse(r.started_at) > 2 * 60e3);
+      if (line.length > 1) out.warnings.push("Another post is already waiting in line, and only one can wait: this one would push it out.");
+      out.line = line.length === 1 ? "Another post is being made right now, so this one waits in line until that is done." : "";
+      if (out.line) out.notes.push(out.line);
     }
     return out;
   }
