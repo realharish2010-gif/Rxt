@@ -1,31 +1,11 @@
 {
  "schema": 1,
- "open-on-something-that-needs-explaining": {
-  "reels": 3,
-  "estimate": 1.18,
+ "one-way-contrasted-against-another": {
+  "reels": 1,
+  "estimate": 1.09,
   "range80": [
-   0.75,
-   1.87
-  ],
-  "confidence": "low",
-  "verdict": "still testing"
- },
- "uncannily-specific-moment-viewers-recognise": {
-  "reels": 2,
-  "estimate": 0.98,
-  "range80": [
-   0.59,
-   1.62
-  ],
-  "confidence": "low",
-  "verdict": "still testing"
- },
- "show-the-stages-from-raw-to-finished": {
-  "reels": 2,
-  "estimate": 1.27,
-  "range80": [
-   0.77,
-   2.11
+   0.62,
+   1.9
   ],
   "confidence": "low",
   "verdict": "still testing"
@@ -40,12 +20,12 @@
   "confidence": "low",
   "verdict": "still testing"
  },
- "opening-line-speaks-straight-to-you": {
-  "reels": 5,
-  "estimate": 1.29,
+ "lead-viewer-to-judge-then-turn-it": {
+  "reels": 1,
+  "estimate": 1.44,
   "range80": [
-   0.87,
-   1.92
+   0.82,
+   2.53
   ],
   "confidence": "low",
   "verdict": "still testing"
@@ -56,16 +36,6 @@
   "range80": [
    0.73,
    2.26
-  ],
-  "confidence": "low",
-  "verdict": "still testing"
- },
- "lead-viewer-to-judge-then-turn-it": {
-  "reels": 1,
-  "estimate": 1.44,
-  "range80": [
-   0.82,
-   2.53
   ],
   "confidence": "low",
   "verdict": "still testing"
@@ -90,12 +60,42 @@
   "confidence": "low",
   "verdict": "still testing"
  },
- "one-way-contrasted-against-another": {
-  "reels": 1,
-  "estimate": 1.09,
+ "open-on-something-that-needs-explaining": {
+  "reels": 3,
+  "estimate": 1.18,
   "range80": [
-   0.62,
-   1.9
+   0.75,
+   1.87
+  ],
+  "confidence": "low",
+  "verdict": "still testing"
+ },
+ "show-the-stages-from-raw-to-finished": {
+  "reels": 2,
+  "estimate": 1.27,
+  "range80": [
+   0.77,
+   2.11
+  ],
+  "confidence": "low",
+  "verdict": "still testing"
+ },
+ "uncannily-specific-moment-viewers-recognise": {
+  "reels": 2,
+  "estimate": 0.98,
+  "range80": [
+   0.59,
+   1.62
+  ],
+  "confidence": "low",
+  "verdict": "still testing"
+ },
+ "opening-line-speaks-straight-to-you": {
+  "reels": 5,
+  "estimate": 1.29,
+  "range80": [
+   0.87,
+   1.92
   ],
   "confidence": "low",
   "verdict": "still testing"
@@ -110,5 +110,5 @@
   "confidence": "low",
   "verdict": "still testing"
  },
- "updated": "2026-12-30T02:08:58+00:00"
+ "updated": "2026-12-30T03:09:19+00:00"
 }
