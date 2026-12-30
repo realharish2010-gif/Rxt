@@ -1285,8 +1285,8 @@
     el.querySelectorAll(".land-seg button").forEach((b) => { b.onclick = () => { if (el.dataset.view !== b.dataset.v) el._view(b.dataset.v); }; });
     el._view = (v) => { land.view = el.dataset.view = v; el.querySelectorAll(".land-seg button").forEach((b) => { const on = b.dataset.v === v; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); }); if (v === "flat") { rail.scrollLeft = rail.scrollWidth; if (el._land.at !== null) pick(el._land.at, { from: "view" }); } if (el._draw) el._draw.view(v); };
     if (d.fair) {
-      const last = posts.filter((p) => p.state === "in").pop(), was = posts.find((p) => p.id === land.id);
-      pick((was || last).i); if (el.dataset.view === "flat") rail.scrollLeft = rail.scrollWidth;
+      const newest = posts.filter((p) => p.state === "in").pop().d, was = posts.find((p) => p.id === land.id);      // to begin with: the tallest of the last few days that have their number
+      pick((was || posts.filter((p) => p.state === "in" && p.d > newest - 5).reduce((a, b) => (b.r > a.r ? b : a))).i); if (el.dataset.view === "flat") rail.scrollLeft = rail.scrollWidth;
     } else {
       const w = posts.find((p) => p.state === "wait");
       say.innerHTML = `<p class="lc-n lc-word">The land is still flat</p><p class="lc-t">${w ? `The first peak rises around ${esc(weekDay(localDay(new Date(w.at + 3 * 864e5))))}, three days after “${esc(w.topic)}” went out.` : "A peak rises three days after a post goes out, when the bot counts the people it reached."}</p>${w || !canPost() ? "" : '<a class="btn" href="#/new">Make a new post</a>'}`;

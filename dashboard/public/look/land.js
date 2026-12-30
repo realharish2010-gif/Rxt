@@ -22,7 +22,7 @@ export function start(el) {
   // the engine for the graphics chip is a large file: only a device that will use it fetches it
   (able() && !press ? import("/look/ridges.js").then((m) => { press = m.press; }, () => { weak = true; }) : Promise.resolve()).then(() => {
     if (S !== me || !el.isConnected) return; const D = S.D = el._land; S.posts = D.posts; S.max = D.max; S.first = new Date(D.days[0] + "T06:30:00Z").getTime(); tools();
-    const last = Math.max(0, D.days.length - 1), g = shape(1000, small(), 0), on = kept && kept.days[0] === D.days[0]; S.front = clamp(on ? kept.front : small() && D.fair ? D.posts.filter((p) => p.state === "in").pop().d + 1 : last, low(g), last);      // a phone starts at the newest numbers: the days still waiting are one drag away
+    const last = Math.max(0, D.days.length - 1), g = shape(1000, small(), 0), on = kept && kept.days[0] === D.days[0]; S.front = clamp(on ? kept.front : D.fair ? D.posts.filter((p) => p.state === "in").pop().d + 1 : last, low(g), last);      // it starts at the newest numbers: the days still waiting for theirs are one drag away
     measure(); fill(on ? kept.rows : null); hands(); el._draw = { picked, view, data };
     const go = () => { if (S !== me) return; S.ready = true; if (S.D.at !== null || S.D.day >= 0) choose("quiet"); if (still() || kept) settle(); paint(); watch(); }; S.pen ? go() : S.tool.ready.then(go, go);
   });
