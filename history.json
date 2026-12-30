@@ -1880,5 +1880,35 @@
     "reel_format": "Relatable skit: an epic anime attack on a cat who does not care",
     "slot": "midday",
     "post_time": "13:00"
+  },
+  {
+    "day": "2026-12-30",
+    "topic": "Two questions to ask before trusting a relative's 'secret' investment tip: how does it make money, and what if it fails?",
+    "template": "reel",
+    "content_type": "worked example with numbers",
+    "hook_style": null,
+    "topic_area": null,
+    "angle": "educational",
+    "format": "reel",
+    "hook": "Define aura: Nani refusing Mamaji's 'secret' tip.",
+    "local_day": "2026-12-30",
+    "reel_genre": "desi-family-drama",
+    "genre_turn": "experiment",
+    "reel_length": "long",
+    "hook_mark": 58.0,
+    "viral_trend": "define-aura",
+    "viral_element": "sentence shape",
+    "viral_kept": true,
+    "opening": "trend",
+    "patterns": [
+      "payoff-delayed-while-it-is-prepared"
+    ],
+    "reel_visual_style": "inked-cutout",
+    "reel_style_by": "genre",
+    "reel_engine": "blender",
+    "reel_director": "claude",
+    "reel_format": "Define aura: a family debate on a night train, Mamaji's drama against Nani's two calm questions",
+    "slot": "evening",
+    "post_time": "19:00"
   }
 ]

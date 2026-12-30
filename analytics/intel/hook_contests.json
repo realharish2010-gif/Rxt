@@ -1086,7 +1086,91 @@
      "mark": 7.0
     }
    ]
+  },
+  {
+   "at": "2026-12-30T10:39:39+00:00",
+   "genre": "desi-family-drama",
+   "opening": "trend",
+   "lines": [
+    {
+     "line": "Define aura: Nani refusing Mamaji's 'secret' tip.",
+     "trend": "define-aura",
+     "story": "Mamaji whispers a sure-shot investment tip with thunder sound effects, and Nani, still rolling rotis, asks him to explain how it makes money and what happens if it fails.",
+     "ending": "Mamaji phones his source, who turns out to be Mamaji's barber, and Nani says, \"Roti khao.\"",
+     "mark": 58.0
+    },
+    {
+     "line": "Define aura: Dadi hearing your salary, unimpressed.",
+     "trend": "define-aura",
+     "story": "At a wedding, a nosy Phupha announces the hero's salary and compares it with Sharma ji's son's bigger one, until Dadi zooms in and asks both boys what is left after expenses.",
+     "ending": "Only the hero can answer, because they write it down monthly, and Dadi says, \"Phupha ji, now tell yours.\"",
+     "mark": 56.0
+    },
+    {
+     "line": "Define aura: bride cancelling her own drone entry.",
+     "trend": "define-aura",
+     "story": "Relatives demand a flying entry to beat a cousin's wedding, but the bride checks the family budget, sees it would need a loan, and walks in holding her Dadi's hand.",
+     "ending": "The drone man asks who will pay his advance, and every eye turns to the Bua who booked it.",
+     "mark": 53.0
+    },
+    {
+     "line": "Where did all your money go? Ask Bua.",
+     "trend": "where-did-all-your-money-go",
+     "story": "A new earner taps a card for Bua's \"small\" requests, a saree, a mixer, and her son's shoes, as Bua smiles wider with every chime.",
+     "ending": "The earner calmly shows a fixed monthly family-gift amount marked \"finished\", and Bua asks when next month starts.",
+     "mark": 49.0
+    },
+    {
+     "line": "Define aura: Mummy saying no to 600 guests.",
+     "trend": "define-aura",
+     "story": "A villainous Bua insists the family's honour needs 600 guests while violins screech, and Mummy calmly writes the cost per plate on the wedding card and hands Bua the pen.",
+     "ending": "Bua starts cutting names herself, and the first to go is her own neighbour.",
+     "mark": 44.0
+    },
+    {
+     "line": "Where did all your money go, Chachu?",
+     "trend": "where-did-all-your-money-go",
+     "story": "Show-off Chachu, who lectures everyone on money, is forced to tap his card on a massage chair, a second massage chair, and a cover for the massage chairs.",
+     "ending": "He quietly starts a one-day wait before big buys, and the delivery man arrives with yesterday's treadmill.",
+     "mark": 39.0
+    },
+    {
+     "line": "Define aura: the cousin who says 'Can't afford.'",
+     "trend": "define-aura",
+     "story": "Every cousin nods along to a costly destination trip in rising panic, until the quietest one says it is not in this month's budget and suggests the terrace.",
+     "ending": "Six cousins collapse in relief and confess they were all going to borrow from each other.",
+     "mark": 36.0
+    },
+    {
+     "line": "Define aura: Papa ignoring the neighbour's new car.",
+     "trend": "define-aura",
+     "story": "The neighbour honks a new car outside for twenty minutes while the family begs Papa to react, but Papa just ticks off another month on his own savings chart for a scooter paid in full.",
+     "ending": "The neighbour rings the bell to borrow petrol money, and Papa slowly raises one eyebrow.",
+     "mark": 33.0
+    },
+    {
+     "line": "Where did all your money go, shaadi planner?",
+     "trend": "where-did-all-your-money-go",
+     "story": "Papa makes the planner tap a card on a swan ice sculpture, a second swan for company, and a man to fan the swans.",
+     "ending": "Papa pulls out the written budget, crosses off the swans, and the fan man asks if he can fan Papa instead.",
+     "mark": 31.0
+    },
+    {
+     "line": "Where did all your money go? Not telling.",
+     "trend": "where-did-all-your-money-go",
+     "story": "A daughter refuses to answer while the family imagines shoes, parties and a secret boyfriend with each tap, until the last tap reveals an emergency fund.",
+     "ending": "Papa's scooter breaks down on cue, she says it is for her emergencies, and hands him the mechanic's number.",
+     "mark": 27.0
+    },
+    {
+     "line": "Where did all your money go, beta?",
+     "trend": "where-did-all-your-money-go",
+     "story": "Mummy holds court like a judge as the son taps his card on midnight momos, rain-day biryani, and a \"just one\" cold coffee, each tap getting a dramatic zoom.",
+     "ending": "He sets a weekly food-delivery limit, and Mummy approves, then asks him to order her jalebi within it.",
+     "mark": 18.0
+    }
+   ]
   }
  ],
- "updated": "2026-12-29T18:37:04+00:00"
+ "updated": "2026-12-30T10:39:39+00:00"
 }

@@ -1,0 +1,81 @@
+{
+ "voice": "en-US-AndrewMultilingualNeural",
+ "duration": 24.0,
+ "lines": [
+  {
+   "t": 0.05,
+   "say": "Define aura: Nani refusing Mamaji's secret tip.",
+   "seconds": 3.14,
+   "ends": 3.19,
+   "problem": "runs 0.01 s into the next line (fits after a small speed-up)"
+  },
+  {
+   "t": 3.3,
+   "say": "Sure-shot! Give me your fifty thousand savings!",
+   "seconds": 3.05,
+   "ends": 6.35,
+   "problem": "runs 0.32 s into the next line (fits after a small speed-up)"
+  },
+  {
+   "t": 6.15,
+   "say": "How does it make money?",
+   "seconds": 0.81,
+   "ends": 6.96
+  },
+  {
+   "t": 7.65,
+   "say": "It's... secret.",
+   "seconds": 0.66,
+   "ends": 8.31
+  },
+  {
+   "t": 9.0,
+   "say": "So he makes the whole coach vote yes.",
+   "seconds": 1.67,
+   "ends": 10.67
+  },
+  {
+   "t": 12.1,
+   "say": "And if it fails?",
+   "seconds": 0.92,
+   "ends": 13.02
+  },
+  {
+   "t": 13.5,
+   "say": "So he calls his big source.",
+   "seconds": 1.38,
+   "ends": 14.88
+  },
+  {
+   "t": 16.3,
+   "say": "But it rings... upstairs.",
+   "seconds": 1.66,
+   "ends": 17.96,
+   "problem": "runs 0.03 s into the next line (fits after a small speed-up)"
+  },
+  {
+   "t": 18.05,
+   "say": "It's his barber!",
+   "seconds": 0.74,
+   "ends": 18.79
+  },
+  {
+   "t": 19.5,
+   "say": "With no ticket.",
+   "seconds": 0.65,
+   "ends": 20.15
+  },
+  {
+   "t": 20.6,
+   "say": "But he's a genius!",
+   "seconds": 1.06,
+   "ends": 21.66
+  },
+  {
+   "t": 21.9,
+   "say": "Pehle ticket. Phir tip.",
+   "seconds": 1.75,
+   "ends": 23.65
+  }
+ ]
+}

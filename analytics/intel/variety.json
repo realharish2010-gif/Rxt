@@ -212,7 +212,60 @@
     }
    ],
    "chosen": 0
+  },
+  {
+   "at": "2026-12-30T10:40:00+00:00",
+   "genre": "desi-family-drama",
+   "turned_down": 0,
+   "concepts": [
+    {
+     "story": "On a night train, Mamaji whispers his secret tip with thunder, but Nani, rolling rotis on a suitcase, asks how it makes money. So he recruits the whole coach as his cheering squad, but Nani asks what happens if it fails. So he dramatically phones his source, but the ringtone comes from the upper berth: his barber, travelling ticketless.",
+     "places": "Sleeper coach berths; the swaying vestibule by the open washbasin; a moonlit platform halt",
+     "camera": "Handheld, swaying with the train; crash zooms on each thunderclap; dead still whenever Nani speaks",
+     "look": "Night: blue berth lamps, rust-red seats, passing station lights strobing gold across faces",
+     "ending": "The TC arrives; Mamaji pleads for his genius source. Nani, offering a roti: \"Pehle ticket. Phir tip.\"",
+     "close": {
+      "place": 1,
+      "story": 3,
+      "camera": 3,
+      "look": 3
+     },
+     "pull": 7,
+     "closest": "He answered to the wrong name. Once."
+    },
+    {
+     "story": "Mamaji prepares a grand secret-tip reveal with smoke, dhol and a gold-wrapped chart, but Nani quietly prepares something under a steel lid. So he rehearses thunder, bribes kids to clap and unveils a rocket drawing, but Nani lifts her lid: one roti asking, in ghee, \"Kamaayega kaise? Dooba toh?\" So Mamaji phones his barber, who has no answer.",
+     "places": "A rooftop among drying papads; the stairwell where Mamaji rehearses; Nani's smoky kitchen corner",
+     "camera": "Cross-cuts Mamaji's sweeping hero orbits with tight overheads of Nani's hands; lid lifts in slow motion",
+     "look": "Winter late afternoon: marigold sun, indigo shadows, white papads, pink smoke, bright steel",
+     "ending": "Mamaji, defeated, reaches to eat the questions. Nani slaps his hand: \"Pehle jawab. Phir roti.\"",
+     "close": {
+      "place": 2,
+      "story": 3,
+      "camera": 3,
+      "look": 3
+     },
+     "pull": 5,
+     "closest": "Same ₹30,000 salary"
+    },
+    {
+     "story": "Nani refuses Mamaji's tip, but he swears his source is solid. So she rides off in a scooter sidecar, rolling pin raised, to trace it: the tailor heard it from the juice-wala, but the juice-wala heard it from a loud man last Tuesday. So he replays his phone video, and the loud man is Mamaji.",
+     "places": "A courtyard with a hand pump; a tailor's lane; a sugarcane juice stall; the riverside ghat",
+     "camera": "Fast side-on tracking with the scooter; whip pans between witnesses; final slow push into the phone",
+     "look": "Crisp bright morning: turquoise scooter, mustard walls, green cane, flying dupattas, hard cinematic shadows",
+     "ending": "Nani stares at Mamaji: \"Apni hi tip pe bharosa? Roti khao, source ji.\"",
+     "close": {
+      "place": 3,
+      "story": 3,
+      "camera": 4,
+      "look": 3
+     },
+     "pull": 7,
+     "closest": "IN THIS TOWN, everyone knows the secret except me"
+    }
+   ],
+   "chosen": 0
   }
  ],
- "updated": "2026-12-27T17:14:13+00:00"
+ "updated": "2026-12-30T10:40:00+00:00"
 }

@@ -1,68 +1,61 @@
 {
-  "day": "2026-12-29",
-  "folder": "2026-12-29_183704",
-  "topic": "Saying your UPI PIN out loud at the shop: change it, then cover the screen",
+  "day": "2026-12-30",
+  "folder": "2026-12-30_104000",
+  "topic": "Two questions to ask before trusting a relative's 'secret' investment tip: how does it make money, and what if it fails?",
   "template": "reel",
   "content_type": "worked example with numbers",
   "hook_style": null,
   "topic_area": null,
   "angle": "educational",
   "format": "reel",
-  "hook": "Mummy, the cat knows your UPI PIN.",
+  "hook": "Define aura: Nani refusing Mamaji's 'secret' tip.",
   "local_day": "2026-12-30",
-  "reel_genre": "relatable-skit",
-  "genre_turn": "proven",
+  "reel_genre": "desi-family-drama",
+  "genre_turn": "experiment",
   "reel_length": "long",
-  "hook_mark": 66.0,
-  "viral_trend": "gojo-hollow-purple-imaginary-mass-on-pets",
-  "viral_element": "visual",
+  "hook_mark": 58.0,
+  "viral_trend": "define-aura",
+  "viral_element": "sentence shape",
   "viral_kept": true,
+  "opening": "trend",
   "patterns": [
-    "last-moment-turn-flips-the-story",
-    "sudden-petty-meanness-for-a-laugh"
+    "payoff-delayed-while-it-is-prepared"
   ],
-  "opportunity": "gojo-hollow-purple-imaginary-mass-on-pets-20261227",
-  "reel_visual_style": "cinematic-real",
+  "reel_visual_style": "inked-cutout",
   "reel_style_by": "genre",
   "reel_engine": "blender",
   "reel_director": "claude",
-  "reel_format": "Relatable skit: an epic anime attack on a cat who does not care",
-  "slot": "midday",
-  "post_time": "13:00",
+  "reel_format": "Define aura: a family debate on a night train, Mamaji's drama against Nani's two calm questions",
+  "slot": "evening",
+  "post_time": "19:00",
   "plan_reasons": {
-    "angle": "testing promotional posts (25% of posts until there is data)",
+    "angle": "educational until there is data on the other types",
     "content_type": "best so far (1.20x typical over 3 posts)",
     "hook_style": "best so far (1.00x typical over 2 posts)",
     "topic_area": "best so far (1.16x typical over 3 posts)",
-    "promo_angle": "testing (least tried)",
     "template": "testing (rotation)",
-    "format": "chosen by hand",
-    "style": "Cinematic Real \u00b7 Realistic (shuffled from this genre's 2 styles)",
-    "idea": "Claude invents a new Reel in the genre 'Relatable skit' (a proven genre's turn (7 in 10), the one used least recently; no trend was worth recreating for Viral Trend), built on the Instagram format 'Gojo Hollow Purple (\"imaginary mass\") on pets' picked on Trends (gojo-hollow-purple-imaginary-mass-on-pets-20261227)"
+    "format": "the day's plan gives the evening slot a Reel",
+    "style": "Inked Cutout Diorama · Realistic (shuffled from this genre's 2 styles)",
+    "idea": "Claude invents a new Reel in the genre 'Desi family drama' (an experiment's turn (3 in 10), the one used least recently)"
   },
-  "caption": "Who in your family says their UPI PIN out loud at the shop? \ud83d\udc08\nSend this to the one the whole lane can hear.\nSave it for the next shop visit: if someone heard your PIN, change it, and cover the screen when you type.\nFollow RXT for better financial health\n#UPI #IndianMoms #CatsOfInstagram #RelatableIndia #MoneyHabits\n\nEducational content only. This is not personalised financial advice.",
-  "cover_ms": 1600,
+  "caption": "Which relative in your family always has a 'secret' tip? 👀\nSend this to the cousin who nearly said yes to him.\nFollow RXT for better financial health\n#DefineAura #DesiFamily #Nani #MoneyTalks #TrainJourney\n\nEducational content only. This is not personalised financial advice.",
+  "cover_ms": 1900,
   "render": {
     "duration": 24.0,
-    "music": "Blessed (blessed, claude, from 1:08.6) + voice (10 lines)",
-    "cover_ms": 1600,
-    "seed": 822081997,
-    "events": 25,
+    "music": "Blessed (blessed, claude, from 1:20.8) + voice (12 lines)",
+    "cover_ms": 1900,
+    "seed": 257506264,
+    "events": 20,
     "engine": "blender",
-    "style": "cinematic-real",
+    "style": "inked-cutout",
     "director": "claude",
     "model": "opus"
   },
   "quality": {
     "director": "claude",
-    "format": "Relatable skit: an epic anime attack on a cat who does not care",
+    "format": "Define aura: a family debate on a night train, Mamaji's drama against Nani's two calm questions",
     "model": "opus"
   },
-  "run_id": "52586798989",
-  "posted": true,
-  "crossposts": {
-    "facebook": {
-      "id": "2267296420883256"
-    }
-  }
+  "run_id": "52732416874",
+  "posted": false
 }
