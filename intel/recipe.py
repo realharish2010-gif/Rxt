@@ -122,6 +122,11 @@ def _write(chosen, techniques, trends, recent, why_not):
     from . import discover
     genre, won = chosen.get("genre") or {}, (chosen.get("hook_contest") or {}).get("winner")
     trend = [t for t in trends if won and t["id"] == won.get("trend")] or trends
+    here = ""
+    if chosen.get("place"):  # picked on the Places page (Harish, 2026-12-30)
+        import ready_places
+        here = (ready_places.where(chosen["place"]) + " So the 3 concepts differ in story and in filming, not in this place: it comes first in "
+                "\"places\", and at least half of the Reel is there.\n")
     prompt = f"""You invent concepts for {store.CFG.get('brand')}'s Reels: short animated stories, entertaining first, with one true general money point.
 Kind of Reel: {genre.get('name', 'any')}
 {genre.get('prompt', '')}
@@ -129,7 +134,7 @@ RULES (always win): {store.CFG.get('rules')}
 {f"The opening line is fixed: {won['line']!r}. Its story so far: {won.get('story')} Ending: {won.get('ending')} Improve it freely." if won else ""}
 {"It is built on one of these viral trends, recognisable words kept in the opening. " + discover.CARRY + " " + discover.DATA + ": " + " / ".join(discover.about(t) for t in trend) if trend else ""}
 {prompt_block(techniques)}
-Write 3 concepts that are far apart from each other and from our recent Reels: another kind of place, another shape of story, another way of
+{here}Write 3 concepts that are far apart from each other and from our recent Reels: another kind of place, another shape of story, another way of
 filming. Surprise us. Recent Reels (never close to these): {json.dumps(recent, ensure_ascii=False)}
 {"Your last concepts were turned down: " + "; ".join(why_not) if why_not else ""}
 Return ONLY a JSON list of 3: {{"story": "<beats joined by so/but, max 60 words>", "places": "<3-4 places>", "camera": "<how it moves, max 20 words>",
@@ -172,7 +177,11 @@ def concept(chosen, techniques=(), trends=()):
             made = _write(chosen, techniques, trends, recent, why_not)
             if not made:
                 break
-            seen += _judge(made, recent)
+            judged = _judge(made, recent)
+            if chosen.get("place"):  # picked by hand: an earlier Reel there makes it no repeat
+                for c in judged:
+                    c["close"]["place"] = 0
+            seen += judged
             if any(not too_close(c) for c in seen):
                 break
             why_not = [f"{c['story'][:90]} (too close to {c['closest']!r}: {', '.join(x for x in AXES if c['close'][x] >= TOO_CLOSE)})" for c in seen]

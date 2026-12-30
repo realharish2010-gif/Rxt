@@ -1,0 +1,526 @@
+{
+  "topic": "Two questions to ask before trusting a relative's 'secret' investment tip: how does it make money, and what if it fails?",
+  "scenes": [
+    {
+      "type": "hook",
+      "say": "Define aura: Nani refusing Mamaji's 'secret' tip.",
+      "text": "Define aura: Nani refusing Mamaji's 'secret' tip."
+    },
+    {
+      "type": "statement",
+      "say": "Define aura:",
+      "text": "Define aura:"
+    },
+    {
+      "type": "statement",
+      "say": "Nani refusing Mamaji's",
+      "text": "Nani refusing Mamaji's"
+    },
+    {
+      "type": "statement",
+      "say": "'secret' tip.",
+      "text": "'secret' tip."
+    },
+    {
+      "type": "statement",
+      "say": "“Sure-shot!",
+      "text": "“Sure-shot!"
+    },
+    {
+      "type": "statement",
+      "say": "Give me your ₹50,000 savings!”",
+      "text": "Give me your ₹50,000 savings!”"
+    },
+    {
+      "type": "statement",
+      "say": "“How does it make money?”",
+      "text": "“How does it make money?”"
+    },
+    {
+      "type": "statement",
+      "say": "“It's... secret.”",
+      "text": "“It's... secret.”"
+    },
+    {
+      "type": "statement",
+      "say": "So he makes the whole coach vote yes.",
+      "text": "So he makes the whole coach vote yes."
+    },
+    {
+      "type": "statement",
+      "say": "“And if it fails?”",
+      "text": "“And if it fails?”"
+    },
+    {
+      "type": "statement",
+      "say": "So he calls his big source.",
+      "text": "So he calls his big source."
+    },
+    {
+      "type": "statement",
+      "say": "But it rings... upstairs.",
+      "text": "But it rings... upstairs."
+    },
+    {
+      "type": "statement",
+      "say": "It's his barber!",
+      "text": "It's his barber!"
+    },
+    {
+      "type": "statement",
+      "say": "With no ticket.",
+      "text": "With no ticket."
+    },
+    {
+      "type": "statement",
+      "say": "“But he's a genius!”",
+      "text": "“But he's a genius!”"
+    },
+    {
+      "type": "statement",
+      "say": "“Pehle ticket. Phir tip.”",
+      "text": "“Pehle ticket. Phir tip.”"
+    },
+    {
+      "type": "cta",
+      "say": "“Pehle ticket. Phir tip.”",
+      "text": "“Pehle ticket. Phir tip.”"
+    },
+    {
+      "type": "voiceover",
+      "say": "Define aura: Nani refusing Mamaji's secret tip.",
+      "text": ""
+    },
+    {
+      "type": "voiceover",
+      "say": "Sure-shot! Give me your fifty thousand savings!",
+      "text": ""
+    },
+    {
+      "type": "voiceover",
+      "say": "How does it make money?",
+      "text": ""
+    },
+    {
+      "type": "voiceover",
+      "say": "It's... secret.",
+      "text": ""
+    },
+    {
+      "type": "voiceover",
+      "say": "So he makes the whole coach vote yes.",
+      "text": ""
+    },
+    {
+      "type": "voiceover",
+      "say": "And if it fails?",
+      "text": ""
+    },
+    {
+      "type": "voiceover",
+      "say": "So he calls his big source.",
+      "text": ""
+    },
+    {
+      "type": "voiceover",
+      "say": "But it rings... upstairs.",
+      "text": ""
+    },
+    {
+      "type": "voiceover",
+      "say": "It's his barber!",
+      "text": ""
+    },
+    {
+      "type": "voiceover",
+      "say": "With no ticket.",
+      "text": ""
+    },
+    {
+      "type": "voiceover",
+      "say": "But he's a genius!",
+      "text": ""
+    },
+    {
+      "type": "voiceover",
+      "say": "Pehle ticket. Phir tip.",
+      "text": ""
+    }
+  ],
+  "caption": "Which relative in your family always has a 'secret' tip? 👀\nSend this to the cousin who nearly said yes to him.\nFollow RXT for better financial health\n#DefineAura #DesiFamily #Nani #MoneyTalks #TrainJourney",
+  "format": "Define aura: a family debate on a night train, Mamaji's drama against Nani's two calm questions",
+  "meta": {
+    "topic": "Two questions to ask before trusting a relative's 'secret' investment tip: how does it make money, and what if it fails?",
+    "format": "Define aura: a family debate on a night train, Mamaji's drama against Nani's two calm questions",
+    "idea": "On a night train Mamaji sells a 'secret' tip like a TV serial, but Nani keeps rolling rotis and sinks it with two questions, and the genius source turns out to be his barber hiding in the upper berth without a ticket.",
+    "spine": "Mamaji wants Nani's ₹50,000 savings for his 'secret' tip, but Nani asks how it makes money, but he can't say, so he gets the whole coach to vote yes, but Nani asks what happens if it fails, so he phones his big source at the next halt to prove it, but the phone rings in the upper berth, so everyone sees the source is his barber, but the ticket checker finds he has no ticket, so Nani hands over a roti and has the last word.",
+    "hook": "Define aura: Nani refusing Mamaji's 'secret' tip.",
+    "hook_choice": "Used the chosen line word for word, on screen and in the voice: it opens on Nani's calm and the whole story shows how she refuses.",
+    "on_screen": [
+      "Define aura:",
+      "Nani refusing Mamaji's",
+      "'secret' tip.",
+      "“Sure-shot!",
+      "Give me your ₹50,000 savings!”",
+      "“How does it make money?”",
+      "“It's... secret.”",
+      "So he makes the whole coach vote yes.",
+      "“And if it fails?”",
+      "So he calls his big source.",
+      "But it rings... upstairs.",
+      "It's his barber!",
+      "With no ticket.",
+      "“But he's a genius!”",
+      "“Pehle ticket. Phir tip.”"
+    ],
+    "cta": "“Pehle ticket. Phir tip.”",
+    "send_to": "The cousin who nearly said yes to a 'secret' tip at a family function, because they both know exactly which uncle this is.",
+    "caption": "Which relative in your family always has a 'secret' tip? 👀\nSend this to the cousin who nearly said yes to him.\nFollow RXT for better financial health\n#DefineAura #DesiFamily #Nani #MoneyTalks #TrainJourney",
+    "set": "night train; covered city platform with a blue sleeper train braking in, sparks, amber lamps and luggage; rust-red sleeper coach bay with blue night lamps, rotis on a suitcase; mint-green steel vestibule with an open door onto the night and swinging straps; tiny moonlit village halt with a big tree and mist",
+    "camera": "Handheld and swaying with the train, crash zooms on Mamaji's thunder, and dead still every time Nani speaks.",
+    "patterns": [
+      "payoff-delayed-while-it-is-prepared"
+    ],
+    "viral_trend": {
+      "id": "define-aura",
+      "used": "Define aura: Nani refusing Mamaji's 'secret' tip.",
+      "how": "Nani is the aura: the more dramatic Mamaji gets, the stiller she and the camera become, and her last line is the proof."
+    },
+    "film": {
+      "plan": {
+        "open": "The blue train brakes in with sparks flying, Fino cheering on the footboard, while Nani stands in the lit doorway, arms crossed, completely unbothered.",
+        "places": "City platform (amber lamps, blue train), sleeper bay (rust red, blue lamps), vestibule (mint steel, open door), village halt (moon and mist), then back to the bay.",
+        "energy": "A sprint and a second look at 1.5 s, thunder zooms, a crowd chant as the re-hook, moonlit suspense, a smash on the barber, then stillness.",
+        "look": "Nani's face with a round halo behind it (a lamp, then the full moon) every time she has the aura, then the phone, then the bundle in the upper berth.",
+        "end": "Nani holds out the roti she has been making since the start: the calm of frame 1 is explained."
+      },
+      "places": [
+        {
+          "id": "station",
+          "what": "covered city platform at night: long blue sleeper train with lit barred windows and a cream entrance, damp stone platform, iron columns, amber lamps, a bench, trunks, boxes and sacks near the lens"
+        },
+        {
+          "id": "bay",
+          "what": "sleeper coach bay: rust-red berths, chains, barred window with lights rushing past, fans, blue night lamps, steel trunk and suitcase kitchen, a bundle asleep in the upper berth with a barber's bag"
+        },
+        {
+          "id": "vestibule",
+          "what": "end of the coach: worn mint steel panels, washbasin and mirror, open door with the moonlit night rushing by, swinging hand straps, chequered steel floor"
+        },
+        {
+          "id": "halt",
+          "what": "tiny village halt under a big moon: the same blue train standing, earth platform, a big tree, an old house, bench, lamp posts, the ticket checker's lantern, mist"
+        }
+      ],
+      "shots": [
+        {
+          "t": 0.0,
+          "place": "station",
+          "shot": "full low, tracking: the train brakes in, Fino on the footboard, Nani calm in the door",
+          "why": "hook"
+        },
+        {
+          "t": 1.5,
+          "place": "station",
+          "shot": "medium, dead still: Nani in front of the round lamp, Mamaji whispering at her",
+          "why": "who has the aura"
+        },
+        {
+          "t": 3.0,
+          "place": "bay",
+          "shot": "wide: Mamaji's pitch, lightning, rotis on a suitcase",
+          "why": "the tip"
+        },
+        {
+          "t": 4.5,
+          "place": "bay",
+          "shot": "close low, crash zoom: Mamaji asks for the savings",
+          "why": "the stake"
+        },
+        {
+          "t": 6.0,
+          "place": "bay",
+          "shot": "medium, dead still: Nani's first question",
+          "why": "first blow"
+        },
+        {
+          "t": 7.5,
+          "place": "bay",
+          "shot": "full high, pushing in: Mamaji sweats, Fino is not convinced",
+          "why": "no answer"
+        },
+        {
+          "t": 9.0,
+          "place": "vestibule",
+          "shot": "wide: the coach squeezes in",
+          "why": "re-hook, he recruits"
+        },
+        {
+          "t": 10.5,
+          "place": "vestibule",
+          "shot": "medium low: the chant",
+          "why": "pressure peaks"
+        },
+        {
+          "t": 12.0,
+          "place": "vestibule",
+          "shot": "close, dead still: Nani's second question",
+          "why": "second blow"
+        },
+        {
+          "t": 13.5,
+          "place": "halt",
+          "shot": "wide: Mamaji phones under the moon, the ticket checker waits",
+          "why": "his proof"
+        },
+        {
+          "t": 15.0,
+          "place": "halt",
+          "shot": "close: smug, then he hears it ring",
+          "why": "suspense"
+        },
+        {
+          "t": 16.5,
+          "place": "bay",
+          "shot": "medium low: the glowing bundle in the upper berth",
+          "why": "the clue pays off"
+        },
+        {
+          "t": 18.0,
+          "place": "bay",
+          "shot": "close, smash: the barber",
+          "why": "twist"
+        },
+        {
+          "t": 19.5,
+          "place": "bay",
+          "shot": "full: the ticket checker arrives",
+          "why": "it gets worse"
+        },
+        {
+          "t": 20.6,
+          "place": "bay",
+          "shot": "close: Mamaji pleads",
+          "why": "last stand"
+        },
+        {
+          "t": 21.75,
+          "place": "bay",
+          "shot": "medium, dead still: Nani offers the roti",
+          "why": "punchline"
+        }
+      ],
+      "choices": {
+        "test": "done: cutting pace is fast, a new shot every 1.1 to 1.5 s, cut on the 80 bpm beat; only the punchline holds longer (2.25 s)",
+        "why": "The camera is on Mamaji's side (sway, crash zooms) until Nani speaks, then it obeys her and stops dead."
+      }
+    },
+    "idea_scores": [
+      {
+        "concept": "Night train: Mamaji's thundering 'secret' tip against Nani's two questions, ending on his ticketless barber in the upper berth.",
+        "scores": {
+          "past_results": 7,
+          "audience_relevance": 9,
+          "trend_fit": 9,
+          "shareability": 9,
+          "save_value": 6,
+          "educational_value": 8,
+          "brand_fit": 9,
+          "growth_potential": 8
+        },
+        "total": 65,
+        "reason": "Family and social money is our strongest topic (1.73x typical views, medium confidence), a relatable hook also leads, and the two questions are the lesson. No data yet on the debate structure."
+      },
+      {
+        "concept": "Same train, but the whole coach holds a vote on the tip and Nani casts the only no.",
+        "scores": {
+          "past_results": 6,
+          "audience_relevance": 8,
+          "trend_fit": 7,
+          "shareability": 7,
+          "save_value": 5,
+          "educational_value": 6,
+          "brand_fit": 8,
+          "growth_potential": 7
+        },
+        "total": 54,
+        "reason": "Good debate shape, but the vote has no twist, so the ending is weaker. No data on this structure."
+      },
+      {
+        "concept": "Mamaji sells the tip berth by berth for chai money while Nani quietly warns each passenger.",
+        "scores": {
+          "past_results": 6,
+          "audience_relevance": 7,
+          "trend_fit": 5,
+          "shareability": 6,
+          "save_value": 5,
+          "educational_value": 7,
+          "brand_fit": 7,
+          "growth_potential": 6
+        },
+        "total": 49,
+        "reason": "Teaches well but Nani has to work for it, which loses the effortless 'aura'. No data on this shape."
+      }
+    ],
+    "levers": {
+      "hook_type": "relatable situation",
+      "structure": "debate or opinion",
+      "cta_type": "question to comment",
+      "topic_cluster": "family and social money",
+      "objective": "entertain",
+      "test": "Structure = debate or opinion: Mamaji argues for the tip with drama and a crowd, Nani argues against it with two questions, and the reveal settles it.",
+      "opportunity": null
+    },
+    "timeline": {
+      "duration": 24.0,
+      "bpm": 80,
+      "music": {
+        "track": "blessed"
+      },
+      "cover": 1.9,
+      "events": [
+        {
+          "t": 0.0,
+          "kind": "boom",
+          "gain": 0.8
+        },
+        {
+          "t": 0.3,
+          "kind": "whoosh",
+          "gain": 0.7
+        },
+        {
+          "t": 1.33,
+          "kind": "impact",
+          "gain": 0.8
+        },
+        {
+          "t": 2.9,
+          "kind": "whoosh"
+        },
+        {
+          "t": 3.3,
+          "kind": "boom"
+        },
+        {
+          "t": 4.5,
+          "kind": "impact"
+        },
+        {
+          "t": 6.0,
+          "kind": "scratch",
+          "gain": 0.6
+        },
+        {
+          "t": 7.5,
+          "kind": "tick",
+          "gain": 0.7
+        },
+        {
+          "t": 8.9,
+          "kind": "whoosh"
+        },
+        {
+          "t": 10.5,
+          "kind": "pop"
+        },
+        {
+          "t": 12.0,
+          "kind": "scratch",
+          "gain": 0.6
+        },
+        {
+          "t": 13.4,
+          "kind": "whoosh"
+        },
+        {
+          "t": 15.55,
+          "kind": "buzz",
+          "gain": 0.7
+        },
+        {
+          "t": 16.4,
+          "kind": "whoosh",
+          "gain": 0.6
+        },
+        {
+          "t": 16.75,
+          "kind": "buzz"
+        },
+        {
+          "t": 17.35,
+          "kind": "riser",
+          "len": 0.65,
+          "gain": 0.7
+        },
+        {
+          "t": 18.0,
+          "kind": "reveal"
+        },
+        {
+          "t": 19.5,
+          "kind": "thunk"
+        },
+        {
+          "t": 20.6,
+          "kind": "boing",
+          "gain": 0.7
+        },
+        {
+          "t": 21.75,
+          "kind": "ding"
+        }
+      ],
+      "voice": [
+        {
+          "t": 0.05,
+          "say": "Define aura: Nani refusing Mamaji's secret tip."
+        },
+        {
+          "t": 3.3,
+          "say": "Sure-shot! Give me your fifty thousand savings!"
+        },
+        {
+          "t": 6.15,
+          "say": "How does it make money?"
+        },
+        {
+          "t": 7.65,
+          "say": "It's... secret."
+        },
+        {
+          "t": 9.0,
+          "say": "So he makes the whole coach vote yes."
+        },
+        {
+          "t": 12.1,
+          "say": "And if it fails?"
+        },
+        {
+          "t": 13.5,
+          "say": "So he calls his big source."
+        },
+        {
+          "t": 16.3,
+          "say": "But it rings... upstairs."
+        },
+        {
+          "t": 18.05,
+          "say": "It's his barber!"
+        },
+        {
+          "t": 19.5,
+          "say": "With no ticket."
+        },
+        {
+          "t": 20.6,
+          "say": "But he's a genius!"
+        },
+        {
+          "t": 21.9,
+          "say": "Pehle ticket. Phir tip."
+        }
+      ]
+    }
+  }
+}

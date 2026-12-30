@@ -853,7 +853,7 @@
 
   // Mirrors slots.due() and main.publish() in the bot, so people see what a run will do
   // before they press the button. The bot makes the final call.
-  function predict(overview, { slot, format, force, genre }) {
+  function predict(overview, { slot, format, force, genre, place }) {
     const s = overview.schedule || {};
     const maxDay = s.max_per_day || 3;
     const gapMin = s.min_gap_minutes || 150;
@@ -866,9 +866,14 @@
     const lastAt = t.posts.map((p) => p.at).filter(Boolean).sort().pop();
     const gap = lastAt ? (Date.now() - Date.parse(lastAt)) / 60e3 : Infinity;
     const out = { runs: false, slot: null, why: "", notes: [], warnings: [], publishes: overview.autoPublish };
+    // A post that is being made right now has taken its slot by the time this run's turn comes. (A run that only looks is over in seconds.)
+    const other = activeRun(overview.runs, "calendar"), making = other && Date.now() - Date.parse(other.started_at) > 4 * 60e3;
+    const taken = making ? (slots.find((x) => !t.done.has(x.name) && x.name !== waiting && now < x.end) || {}).name : null;
 
     if (slot && slot !== "next") {
-      if (t.done.has(slot) && !force) {
+      if (slot === taken && !force) {
+        out.why = `The bot is making the ${slot} slot's post right now. Tick "Post anyway" to get this one too, as soon as that is done.`;
+      } else if (t.done.has(slot) && !force) {
         out.why = `The ${slot} slot already posted today. Tick "Post anyway" to post it again.`;
       } else if (!plan[slot] && !force) {
         out.why = `The ${slot} slot is off in the slot plan today. Tick "Post anyway" to post in it anyway, or switch it on in Slots.`;
@@ -883,10 +888,12 @@
       }
     } else if (t.posts.length >= maxDay && !force) {
       out.why = `There are already ${t.posts.length} posts today (the limit is ${maxDay}). Tick "Post anyway" for an extra post.`;
+    } else if (making && !force) {
+      out.why = `The bot is making ${taken ? `the ${taken} slot's` : "a"} post right now, and it leaves ${gapMin} min between posts. Tick "Post anyway" to get this one too, as soon as that is done.`;
     } else if (gap < gapMin && !force) {
       out.why = `The last post went out ${Math.round(gap)} min ago and the bot waits ${gapMin} min between posts. Wait ${Math.ceil(gapMin - gap)} more min, or tick "Post anyway".`;
     } else {
-      const open = slots.filter((x) => !t.done.has(x.name) && x.name !== waiting);
+      const open = slots.filter((x) => !t.done.has(x.name) && x.name !== waiting && x.name !== taken);
       const current = open.find((x) => x.start <= now && now < x.end);
       const next = open.find((x) => now < x.end);
       if (current) { out.runs = true; out.slot = current.name; out.why = `Makes the ${current.name} slot's post now (its window is open until ${current.window[1]} ${tzLabel()}).`; }
@@ -896,7 +903,8 @@
     }
 
     const ours = out.runs && out.slot !== "extra" ? queuedFor(overview, out.slot) : null;
-    const usesOurs = ours && !(format !== "auto" && (format === "reel") !== ((ours.kind || "reel") === "reel"));
+    if (ours && place) out.warnings.push(`The ${out.slot} slot has one of our own posts queued ("${ours.topic || ours.id}"). This Reel takes its place today, and that post goes out in the same slot the next day.`);
+    const usesOurs = ours && !place && !(format !== "auto" && (format === "reel") !== ((ours.kind || "reel") === "reel"));
     out.ours = usesOurs ? ours : null;   // for the note on New post: what gets printed
     if (usesOurs) out.notes.push(`The ${out.slot} slot has one of our own posts queued ("${ours.topic || ours.id}", ${kindLabel(ours)}), so this run posts that instead of making a new one.`);
     if (out.runs) {
@@ -920,8 +928,11 @@
       if (!overview.autoPublish) out.publishes = false;
       if (!overview.autoPublish) out.notes.push("Manual approval is on, so the post will wait on the Overview page for someone to preview it and press Publish.");
       if (latest && !latest.posted && whereDay(latest) === t.day) out.warnings.push(`An unpublished draft ("${latest.topic}") is waiting. Making a new post replaces it as the latest draft.`);
-      const busy = activeRun(overview.runs);
-      if (busy) out.notes.push(`A ${busy.workflow} run is in progress, so this one will wait in line until it finishes.`);
+      // calendar.yml and publish.yml stand in one line, and GitHub keeps only one waiting there
+      const line = (overview.runs || []).filter((r) => /^(calendar|publish)$/.test(r.workflow) && r.status !== "completed" && Date.now() - Date.parse(r.started_at) > 2 * 60e3);
+      if (line.length > 1) out.warnings.push("Another post is already waiting in line, and only one can wait: this one would push it out.");
+      out.line = line.length === 1 ? "Another post is being made right now, so this one waits in line until that is done." : "";
+      if (out.line) out.notes.push(out.line);
     }
     return out;
   }
@@ -3126,10 +3137,19 @@
           $$(".pw-say").innerHTML = `<h2 id="modal-title">${esc(p.title)}</h2>
             <div class="tags">${isNew(p) ? '<span class="badge info">New</span>' : ""}<span class="badge">${esc(kind(p) || "Place")}</span><span class="badge">${p.indoors ? "Indoors" : "Outdoors"}</span>${p.dark ? '<span class="badge">Night</span>' : ""}</div>
             <p>${esc(cap(p.about))}${/[.!]$/.test(p.about) ? "" : "."}</p>
+            ${canPost() ? '<div class="pw-do pc-do"><button class="btn" id="pc-here">Make a Reel here</button></div>' : ""}
             <dl class="kv"><dt>Behind the buddy</dt><dd>${esc(cap(s.about))}</dd>
               <dt>Made</dt><dd>${p.made ? esc(dayLabel(p.made)) : "Built by hand in 3D"}</dd>
               ${p.photo ? `<dt>Photo</dt><dd><a href="${esc(p.photo.page)}" target="_blank" rel="noopener noreferrer">${esc(p.photo.by.join(", ") || "Poly Haven")}</a>${p.photo.by.length ? ", Poly Haven" : ""}</dd>` : ""}
               ${p.credit ? `<dt>Credit</dt><dd>${esc(p.credit)}</dd>` : ""}</dl>`;
+          if ($$("#pc-here")) $$("#pc-here").onclick = async (e) => {
+            const b = e.currentTarget, was = b.textContent;
+            b.disabled = true;
+            b.innerHTML = '<span class="spinner"></span> One moment…';
+            await makeHere(p, () => look(p, among));
+            b.disabled = false;
+            b.textContent = was;
+          };
           [p.spots[at + 1], (among[i + 1] || {}).spots?.[0]].forEach((x) => { if (x) new Image().src = src(x); });   // the next ones are there before you swipe
         }
         el.querySelectorAll("[data-go]").forEach((b) => { b.onclick = () => go(Number(b.dataset.go)); });
@@ -3137,6 +3157,51 @@
         $$("#frame").onclick = () => $$(".pc-look").classList.toggle("whole");
         fill();
         turning(el, turn);
+      });
+    }
+
+    // "Make a Reel here" (Harish, 2026-12-30): a new Reel that happens in this place. Slots and daily limits work as on New post.
+    async function makeHere(p, back) {
+      let o, s;
+      try { [o, s] = await Promise.all([cached("/api/overview", 15), cached("/api/slots", 15)]); } catch (e) { oops(e, 6000); return; }
+      noteGenres(s.genres || []);
+      setOffset(o.schedule.utc_offset);
+      const genres = (s.genres || []).filter((g) => g.id !== "viral-trend");                    // a recreated trend brings its own places
+      openModal(`<form class="pc-make">
+          <div class="pc-make-top">${thumbs.img(src(p.spots[0]))}<div><h2 id="modal-title">A Reel in “${esc(p.title)}”</h2>
+            <p>Claude writes a new story that happens here. It uses about one Reel's worth of your Claude plan.</p></div></div>
+          <label class="field"><span class="small">Genre</span><select name="genre"><option value="auto">The next one in turn</option>${genres.map((g) => `<option value="${esc(g.id)}">${esc(g.name)}</option>`).join("")}</select></label>
+          <label class="field"><span class="small">Slot</span><select name="slot"><option value="next">Next open slot</option>${Object.entries(o.schedule.slots || {}).map(([n, w]) => `<option value="${esc(n)}">${esc(cap(n))}, ${esc(w.window[0])} to ${esc(w.window[1])}</option>`).join("")}</select></label>
+          <label class="check"><input type="checkbox" name="force"><span><b>Post anyway</b><br><span class="muted small">Skip the bot's daily limits (${o.schedule.max_per_day || 3} posts a day, one per slot).</span></span></label>
+          <div id="pc-will" aria-live="polite"></div>
+          <div class="pc-make-go"><button class="btn btn-ghost" type="button" data-act="no">Back</button><button class="btn" type="submit">Make the Reel</button></div>
+        </form>`, (el) => {
+        const f = el.querySelector("form"), go = f.querySelector('[type="submit"]');
+        const ask = () => ({ slot: f.slot.value, format: "reel", force: f.force.checked, genre: f.genre.value, style: "photorealism", place: p.id });
+        const tell = () => {
+          const w = predict(o, ask()), more = [...w.warnings.filter((x) => !x.startsWith('"Post anyway"')), w.line].filter(Boolean);
+          el.querySelector("#pc-will").innerHTML = `<div class="callout${w.runs ? "" : " warn"}"><strong>${w.runs ? "What will happen" : "Nothing will be posted"}</strong><p>${esc(w.why)}${w.runs ? ` It usually takes 1.5 to 2.5 hours${w.publishes ? " and then goes to Instagram by itself." : ". Then it waits on the Overview for your yes."}` : ""}</p>
+            ${more.length ? `<ul>${more.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}</div>`;
+          go.disabled = !w.runs;
+        };
+        f.onchange = tell;
+        tell();
+        el.querySelector('[data-act="no"]').onclick = back;
+        f.onsubmit = async (e) => {
+          e.preventDefault();
+          go.disabled = true;
+          go.innerHTML = '<span class="spinner"></span> Starting…';
+          try {
+            const res = await api("/api/trigger", { method: "POST", body: ask() });
+            closeModal();
+            bust();
+            location.hash = `#/runs?watch=calendar&since=${encodeURIComponent(res.started_at)}${res.run?.id ? "&id=" + res.run.id : ""}`;
+          } catch (err) {
+            oops(err, 7000);
+            go.textContent = "Make the Reel";
+            tell();
+          }
+        };
       });
     }
   };
@@ -4111,6 +4176,7 @@
         if (/a Reel genre$/.test(e.action)) return `${esc(cap(e.action))} · ${esc(det.name || det.id || "")}`;
         if (/Reel (style|helper)|default Reel style|helper's styles|Reel style rotation/.test(e.action)) return `${esc(cap(e.action))} · ${esc(det.name || det.id || "")}${det.scope ? ` (${esc(det.scope)})` : ""}`;
         if (e.action === "remade a Reel in another style") return `Remade a Reel in another style · ${esc(det.restyle || "")} as ${esc(det.style || "")}`;
+        if (e.action === "started a Reel in a picked place") return `Started a Reel in “${esc(det.place)}” · slot ${esc(det.slot)}${det.genre && det.genre !== "auto" ? `, genre ${esc(det.genre)}` : ""}${det.force ? ", post anyway" : ""}`;
         if (e.action === "marked the draft as posted") return `Marked the draft “${esc(det.topic)}” as posted (put on Instagram by hand)`;
         if (e.action === "published the draft") return `Published the draft “${esc(det.topic)}”${det.force ? " (post anyway)" : ""}`;
         if (e.action === "ran the health check") return "Ran the health check";

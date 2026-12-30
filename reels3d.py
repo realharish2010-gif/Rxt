@@ -664,6 +664,9 @@ def brief(chosen, history, remake=None):
                      "line on screen while the numbers show: 'Illustration at an assumed X% yearly return. Real "
                      "returns vary and aren't guaranteed.' Never name a product, never say it is expected or certain. "
                      "Plain-saving maths is still great; use growth only when the story needs it.")
+    if chosen.get("place"):  # "Make a Reel here" on the Places page (Harish, 2026-12-30)
+        import ready_places
+        lines.append(ready_places.brief(chosen["place"]))
     if chosen.get("hook_contest"):
         from intel import hooks
         lines.append(hooks.prompt_block(chosen["hook_contest"]))

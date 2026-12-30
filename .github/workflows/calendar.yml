@@ -46,6 +46,10 @@ on:
         description: "Make a Reel built on this Instagram format opportunity (its id, from Analytics > Trends)"
         type: string
         default: ""
+      place:
+        description: "Make a Reel that happens in this ready-made place (its folder name, from the Places page)"
+        type: string
+        default: ""
       test:
         description: "Test run: make the post but don't post it or save it (download a Reel from this run's page)"
         type: boolean
@@ -142,12 +146,12 @@ jobs:
           PY
         env:
           SLOT: ${{ steps.due.outputs.slot }}
-          FORMAT: ${{ (inputs.restyle != '' || inputs.opportunity != '') && 'reel' || inputs.format }}
+          FORMAT: ${{ (inputs.restyle != '' || inputs.opportunity != '' || inputs.place != '') && 'reel' || inputs.format }}
       - name: Install (only what publishing needs, for a retry)
-        if: steps.due.outputs.slot != '' && steps.made.outputs.retry == 'true' && inputs.restyle == '' && inputs.opportunity == ''
+        if: steps.due.outputs.slot != '' && steps.made.outputs.retry == 'true' && inputs.restyle == '' && inputs.opportunity == '' && inputs.place == ''
         run: pip install -r requirements.txt
       - name: Install
-        if: steps.due.outputs.slot != '' && !(steps.made.outputs.retry == 'true' && inputs.restyle == '' && inputs.opportunity == '')
+        if: steps.due.outputs.slot != '' && !(steps.made.outputs.retry == 'true' && inputs.restyle == '' && inputs.opportunity == '' && inputs.place == '')
         run: |
           pip install -r requirements.txt
           playwright install --with-deps chromium
@@ -170,7 +174,7 @@ jobs:
         run: python main.py trends
         env:
           SLOT: ${{ steps.due.outputs.slot }}
-          FORMAT: ${{ (inputs.restyle != '' || inputs.opportunity != '') && 'reel' || inputs.format }}  # a Reel slot skips trends (Reels never use them)
+          FORMAT: ${{ (inputs.restyle != '' || inputs.opportunity != '' || inputs.place != '') && 'reel' || inputs.format }}  # a Reel slot skips trends (Reels never use them)
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -188,11 +192,12 @@ jobs:
         env:
           SLOT: ${{ steps.due.outputs.slot }}
           POST_TIME: ${{ steps.due.outputs.time }}
-          FORMAT: ${{ (inputs.restyle != '' || inputs.opportunity != '') && 'reel' || inputs.format }}  # a remake or a Trends pick is always a Reel
+          FORMAT: ${{ (inputs.restyle != '' || inputs.opportunity != '' || inputs.place != '') && 'reel' || inputs.format }}  # a remake, a Trends pick or a picked place is always a Reel
           GENRE: ${{ inputs.genre }}
           STYLE: ${{ inputs.style }}
           RESTYLE: ${{ inputs.restyle }}
           OPPORTUNITY: ${{ inputs.opportunity }}
+          PLACE: ${{ inputs.place }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           # Claude subscription login for Claude Code (made with `claude setup-token`); without it the
           # Reel slot posts a carousel instead (Gemini never makes Reels)
@@ -259,10 +264,10 @@ jobs:
             fi
             sleep 5; done
           exit 1
-      - name: Keep the Claude usage log when a remake or Trends Reel fails
+      - name: Keep the Claude usage log when a hand-picked Reel fails (a remake, a Trends pick, a place)
         # a failed "remake in another style" stops Generate, so Commit slides is skipped, but the
         # Claude it used still counts toward the weekly Reel budget
-        if: failure() && (inputs.restyle != '' || inputs.opportunity != '') && !inputs.test
+        if: failure() && (inputs.restyle != '' || inputs.opportunity != '' || inputs.place != '') && !inputs.test
         run: |
           git config user.name "carousel-bot"
           git config user.email "carousel-bot@users.noreply.github.com"

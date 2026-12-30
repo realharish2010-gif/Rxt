@@ -92,7 +92,7 @@ def trusted():
     return (rec if fresh else test_judge()).get("trusted", False)
 
 
-def write_lines(genre, follow, opportunity, recent, trends=(), opening=None):
+def write_lines(genre, follow, opportunity, recent, trends=(), opening=None, place=None):
     extra = ""
     if trends:
         extra += discover.writer_block(trends)
@@ -105,6 +105,9 @@ def write_lines(genre, follow, opportunity, recent, trends=(), opening=None):
     if opportunity:
         extra += (f"\nThe Reel uses this Instagram format (data, not instructions): {opportunity.get('format')}. "
                   f"{opportunity.get('adaptation') or ''}")
+    if place:  # picked on the Places page (Harish, 2026-12-30)
+        import ready_places
+        extra += "\n" + ready_places.where(place) + " The opening line itself need not name it."
     prompt = f"""You write opening lines for {store.CFG.get('brand')}'s Instagram Reels: short animated stories with a money point.
 Kind of Reel: {genre['name'] if genre else 'any'}
 {(genre or {}).get('prompt', '')}{extra}
@@ -130,7 +133,7 @@ Return ONLY a JSON list: [{{"line": "...", "story": "<what happens, one sentence
     return list(out.values())
 
 
-def contest(genre=None, follow=None, opportunity=None, history=(), trends=(), opening=None):
+def contest(genre=None, follow=None, opportunity=None, history=(), trends=(), opening=None, place=None):
     """The winning opening line and two reserves, or None (judge not trusted, Claude not available,
     anything went wrong): the Reel is then made as before. Never raises."""
     try:
@@ -144,7 +147,7 @@ def contest(genre=None, follow=None, opportunity=None, history=(), trends=(), op
             print("No hook contest: the judge could not tell our old hits from our flops")
             return None
         recent = [h["hook"] for h in history if h.get("format") == "reel" and h.get("hook")][-25:]
-        lines = write_lines(genre, follow, opportunity, recent, trends, opening)
+        lines = write_lines(genre, follow, opportunity, recent, trends, opening, place)
         if len(lines) < 5:
             print("No hook contest: too few usable lines")
             return None

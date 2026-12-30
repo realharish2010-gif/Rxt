@@ -298,6 +298,7 @@ export async function genresAt(env, sha) {
 export const STYLE_DIR = "reel_styles";
 export const HELPER_DIR = "reel_helpers";
 export const SKILL_ID = /^[a-z0-9][a-z0-9-]{0,47}$/;
+export const PLACE_ID = /^[a-z0-9][a-z0-9_-]{0,47}$/;  // a ready-made place, see ready_places.py
 export function frontMatter(text) {
   const meta = {};
   let body = String(text || "");

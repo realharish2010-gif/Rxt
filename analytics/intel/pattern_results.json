@@ -1,31 +1,21 @@
 {
  "schema": 1,
- "opening-line-speaks-straight-to-you": {
-  "reels": 5,
-  "estimate": 1.31,
+ "lead-viewer-to-judge-then-turn-it": {
+  "reels": 1,
+  "estimate": 1.45,
   "range80": [
-   0.88,
-   1.94
+   0.83,
+   2.52
   ],
   "confidence": "low",
   "verdict": "still testing"
  },
- "open-on-something-that-needs-explaining": {
-  "reels": 3,
-  "estimate": 1.15,
+ "one-way-contrasted-against-another": {
+  "reels": 1,
+  "estimate": 1.09,
   "range80": [
-   0.73,
-   1.81
-  ],
-  "confidence": "low",
-  "verdict": "still testing"
- },
- "uncannily-specific-moment-viewers-recognise": {
-  "reels": 3,
-  "estimate": 0.99,
-  "range80": [
-   0.62,
-   1.56
+   0.63,
+   1.9
   ],
   "confidence": "low",
   "verdict": "still testing"
@@ -40,22 +30,62 @@
   "confidence": "low",
   "verdict": "still testing"
  },
- "lead-viewer-to-judge-then-turn-it": {
-  "reels": 1,
-  "estimate": 1.44,
+ "opening-line-speaks-straight-to-you": {
+  "reels": 5,
+  "estimate": 1.31,
   "range80": [
-   0.83,
-   2.52
+   0.88,
+   1.94
   ],
   "confidence": "low",
   "verdict": "still testing"
  },
- "one-way-contrasted-against-another": {
-  "reels": 1,
+ "information-acted-out-as-live-drama": {
+  "reels": 6,
   "estimate": 1.09,
   "range80": [
-   0.62,
-   1.9
+   0.75,
+   1.57
+  ],
+  "confidence": "low",
+  "verdict": "still testing"
+ },
+ "uncannily-specific-moment-viewers-recognise": {
+  "reels": 3,
+  "estimate": 0.99,
+  "range80": [
+   0.63,
+   1.55
+  ],
+  "confidence": "low",
+  "verdict": "still testing"
+ },
+ "payoff-delayed-while-it-is-prepared": {
+  "reels": 2,
+  "estimate": 1.22,
+  "range80": [
+   0.74,
+   2.0
+  ],
+  "confidence": "low",
+  "verdict": "still testing"
+ },
+ "last-moment-turn-flips-the-story": {
+  "reels": 1,
+  "estimate": 1.0,
+  "range80": [
+   0.57,
+   1.74
+  ],
+  "confidence": "low",
+  "verdict": "still testing"
+ },
+ "open-on-something-that-needs-explaining": {
+  "reels": 3,
+  "estimate": 1.15,
+  "range80": [
+   0.73,
+   1.81
   ],
   "confidence": "low",
   "verdict": "still testing"
@@ -64,41 +94,11 @@
   "reels": 2,
   "estimate": 1.28,
   "range80": [
-   0.77,
-   2.1
+   0.78,
+   2.11
   ],
   "confidence": "low",
   "verdict": "still testing"
  },
- "last-moment-turn-flips-the-story": {
-  "reels": 1,
-  "estimate": 0.99,
-  "range80": [
-   0.57,
-   1.74
-  ],
-  "confidence": "low",
-  "verdict": "still testing"
- },
- "payoff-delayed-while-it-is-prepared": {
-  "reels": 1,
-  "estimate": 1.29,
-  "range80": [
-   0.74,
-   2.25
-  ],
-  "confidence": "low",
-  "verdict": "still testing"
- },
- "information-acted-out-as-live-drama": {
-  "reels": 6,
-  "estimate": 1.1,
-  "range80": [
-   0.76,
-   1.6
-  ],
-  "confidence": "low",
-  "verdict": "still testing"
- },
- "updated": "2026-12-30T12:08:42+00:00"
+ "updated": "2026-12-30T16:17:55+00:00"
 }

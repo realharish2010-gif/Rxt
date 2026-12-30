@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "version": "20261230",
- "reels_used": 49,
+ "reels_used": 50,
  "old_account_reels": 31,
  "levers": {
   "hook_type": {
@@ -9,12 +9,12 @@
     {
      "option": "relatable situation",
      "goal": "views",
-     "estimate": 1.5,
+     "estimate": 1.52,
      "n": 10,
      "confidence": "medium",
      "range80": [
-      1.04,
-      2.16
+      1.05,
+      2.18
      ],
      "posts": [
       "18473441830184136",
@@ -32,12 +32,12 @@
     {
      "option": "relatable situation",
      "goal": "watch",
-     "estimate": 1.28,
-     "n": 7,
+     "estimate": 1.23,
+     "n": 8,
      "confidence": "medium",
      "range80": [
-      1.13,
-      1.45
+      1.1,
+      1.38
      ],
      "posts": [
       "18124821218065305",
@@ -46,7 +46,8 @@
       "18646743646024884",
       "18082481090744476",
       "18117185186281353",
-      "18471801973191883"
+      "18471801973191883",
+      "17949703800394860"
      ]
     }
    ]
@@ -56,12 +57,12 @@
     {
      "option": "family and social money",
      "goal": "views",
-     "estimate": 1.73,
+     "estimate": 1.75,
      "n": 10,
      "confidence": "medium",
      "range80": [
-      1.21,
-      2.47
+      1.23,
+      2.5
      ],
      "posts": [
       "18119915555101374",
@@ -79,12 +80,12 @@
     {
      "option": "family and social money",
      "goal": "watch",
-     "estimate": 1.21,
-     "n": 9,
+     "estimate": 1.18,
+     "n": 10,
      "confidence": "medium",
      "range80": [
-      1.08,
-      1.35
+      1.06,
+      1.31
      ],
      "posts": [
       "18124821218065305",
@@ -95,33 +96,39 @@
       "18082291937765050",
       "18123626627598390",
       "18082481090744476",
-      "18471801973191883"
+      "18471801973191883",
+      "17949703800394860"
+     ]
+    }
+   ]
+  },
+  "structure": {
+   "lean in": [
+    {
+     "option": "skit or dialogue",
+     "goal": "shares",
+     "estimate": 1.2,
+     "n": 8,
+     "confidence": "medium",
+     "range80": [
+      1.01,
+      1.43
+     ],
+     "posts": [
+      "18124821218065305",
+      "17935801851162485",
+      "18062450498569203",
+      "18082291937765050",
+      "18029233541715423",
+      "18471801973191883",
+      "17921185902589392",
+      "17949703800394860"
      ]
     }
    ]
   },
   "length_band": {
    "lean in": [
-    {
-     "option": "under 20 s",
-     "goal": "views",
-     "estimate": 1.5,
-     "n": 7,
-     "confidence": "medium",
-     "range80": [
-      1.04,
-      2.16
-     ],
-     "posts": [
-      "18062450498569203",
-      "18029233541715423",
-      "18123626627598390",
-      "18082481090744476",
-      "17920896303502490",
-      "18117185186281353",
-      "18471801973191883"
-     ]
-    },
     {
      "option": "under 20 s",
      "goal": "watch",
@@ -141,30 +148,6 @@
       "18117185186281353",
       "18471801973191883",
       "17992462466887886"
-     ]
-    }
-   ]
-  },
-  "structure": {
-   "lean in": [
-    {
-     "option": "skit or dialogue",
-     "goal": "shares",
-     "estimate": 1.24,
-     "n": 7,
-     "confidence": "medium",
-     "range80": [
-      1.03,
-      1.49
-     ],
-     "posts": [
-      "18124821218065305",
-      "17935801851162485",
-      "18062450498569203",
-      "18082291937765050",
-      "18029233541715423",
-      "18471801973191883",
-      "17921185902589392"
      ]
     }
    ]
@@ -203,7 +186,7 @@
    "levers": []
   },
   "desi-family-drama": {
-   "reels": 2,
+   "reels": 3,
    "levers": []
   },
   "hot-take": {
@@ -269,9 +252,9 @@
  },
  "formats": {
   "reel": {
-   "recent": 1.18,
-   "before": 1.05,
-   "change": 1.12,
+   "recent": 1.05,
+   "before": 1.18,
+   "change": 0.89,
    "direction": "steady"
   },
   "feed": {
@@ -301,22 +284,22 @@
    "length_band": "20-30 s"
   },
   {
-   "media_id": "18082481090744476",
-   "hook": "People who never lose a biscuit",
-   "genre": "viral-trend",
-   "x": 8.37,
-   "hook_type": "relatable situation",
-   "structure": "mini story with a twist",
-   "cta_type": "share or tag a friend",
-   "length_band": "under 20 s"
-  },
-  {
    "media_id": "18471801973191883",
    "hook": "I don't like how I look in this photo",
    "genre": "viral-trend",
    "x": 8.31,
    "hook_type": "relatable situation",
    "structure": "skit or dialogue",
+   "cta_type": "share or tag a friend",
+   "length_band": "under 20 s"
+  },
+  {
+   "media_id": "18082481090744476",
+   "hook": "People who never lose a biscuit",
+   "genre": "viral-trend",
+   "x": 8.26,
+   "hook_type": "relatable situation",
+   "structure": "mini story with a twist",
    "cta_type": "share or tag a friend",
    "length_band": "under 20 s"
   },
@@ -332,5 +315,5 @@
   }
  ],
  "explore_share": 0.33,
- "updated": "2026-12-30T12:08:42+00:00"
+ "updated": "2026-12-30T16:17:55+00:00"
 }
