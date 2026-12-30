@@ -38,7 +38,8 @@ export function approve(E, s) {
   if (s.post) {                                            // on a phone: seen from above, over the post, down on its seal. What it leaves is that seal (look/sculptures.js), so its own mark stays away
     s.reach = s.size * 1.1; put(c.body, 0, [0, 0, 0], [1.02, 0.25 - 0.5 * k, 0]); put(c.pieces, 1, [0, 0, 0], [0, 0, 0], 0.0001);
     put(c.pieces, 11, [0, 0, 0], [0, 0, 0], 0.0001);          // and so do the rings under it: they would lie over the words of the post
-    put(c.pieces, 0, [0.3 * (1 - down) - 0.12 * off, 0.62 * (1 - down) + 0.2 * show + 0.1 * off, 0.1 * (1 - down) - 0.62 * off], [-1.25 * show - 0.16 * off, 1.4 - 3 * k, -0.24 * (1 - down) + 0.03 * off]);
+    const side = clamp(s.room - 0.82, -0.1, 0.3);             // how far beside the seal it waits, so that it is never cut by the edge of the screen
+    put(c.pieces, 0, [side * (1 - down) + (clamp(s.room - 1, -0.2, 0.18) - side) * off, 0.62 * (1 - down) + 0.2 * show + 0.1 * off, 0.1 * (1 - down) - 0.62 * off], [-1.25 * show - 0.16 * off, 1.4 - 3 * k, -0.24 * (1 - down) + 0.03 * off]);
   }
   E.show("approve", "stamp"); stage(E, s, rise, 0.0088);
 }

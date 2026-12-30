@@ -77,7 +77,7 @@ function frame(now) {
   let turning = false; if (name === "reel") { if (now - (P.asked || 0) > 220) { P.asked = now; const t = document.querySelector(".reel-card.is-now .reel-title"); P.rain = !!t && RAIN.test(t.textContent) ? 1 : 0; } if (!P.drawn) P.other = P.rain; const d = P.rain - P.other; if (d) { turning = true; P.other = Math.abs(d) < dt / 1.1 ? P.rain : P.other + Math.sign(d) * dt / 1.1; } }
   const lively = scrolled || hand || turning; if (P.idle < 9 || lively) raf = requestAnimationFrame(frame); pace(gap); if (!P) return;                       // after a while without a touch it stands still
   if (P.odd && P.drawn && (!lively || P.half)) return; P.time = 3;
-  act[name](P.engine, { k, W: s.w, H: s.h, at: s.spot || [s.w * (0.5 + s.off), s.h * (0.5 + (P.phone && s.low !== undefined ? s.low : s.rest))], post: !!s.spot, size: s.big, phone: P.phone, time: P.time, mouse: P.mouse, other: smooth(0, 1, P.other) }); P.engine.draw(); P.drawn = true; risen = s.spot ? 0 : P.engine.set.uRise.value;
+  act[name](P.engine, { k, W: s.w, H: s.h, at: s.spot || [s.w * (0.5 + s.off), s.h * (0.5 + (P.phone && s.low !== undefined ? s.low : s.rest))], post: !!s.spot, room: s.spot ? (s.w - s.spot[0]) / s.big : 9, size: s.big, phone: P.phone, time: P.time, mouse: P.mouse, other: smooth(0, 1, P.other) }); P.engine.draw(); P.drawn = true; risen = s.spot ? 0 : P.engine.set.uRise.value;
 }
 function pace(gap) {                                       // the same steps down as in look/living.js: less sharp, half the frames, then the still pictures
   if (gap > 200 || gap === 16.7) { P.gaps.length = 0; return; } P.gaps.push(gap); if (P.gaps.length < 30) return;
