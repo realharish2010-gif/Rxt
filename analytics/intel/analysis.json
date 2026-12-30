@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "updated_at": "2026-12-30T11:12:19+00:00",
+ "updated_at": "2026-12-30T12:08:41+00:00",
  "counts": {
-  "reel": 44,
+  "reel": 45,
   "feed": 11
  },
  "posts": [
@@ -4611,6 +4611,86 @@
    },
    "compare_at": null,
    "score": null
+  },
+  {
+   "media_id": "18357671080282755",
+   "posted_at": "2026-12-30T10:31:13+00:00",
+   "kind": "reel",
+   "format": "reel",
+   "source": "instagram app",
+   "permalink": "https://www.instagram.com/reel/DhkcTZeDLnu/",
+   "hook": "Have you ever made a financial decision in a hurry and regretted it later?",
+   "topic": null,
+   "cta": "Have you ever made a financial decision in a hurry and regretted it later?",
+   "genre": null,
+   "style": null,
+   "slot": null,
+   "post_time": null,
+   "duration_s": null,
+   "length_band": null,
+   "angle": null,
+   "trend_format": null,
+   "viral_trend": null,
+   "viral_element": null,
+   "viral_kept": null,
+   "opening": null,
+   "test": null,
+   "idea_score": null,
+   "template": null,
+   "record": "partial",
+   "hook_type": "question",
+   "structure": "list or steps",
+   "cta_type": "none",
+   "topic_cluster": "spending habits",
+   "objective": "educate",
+   "values": {
+    "1h": 13
+   },
+   "latest_checkpoint": "1h",
+   "latest": {
+    "views": 13,
+    "reach": 12,
+    "likes": 2,
+    "comments": 0,
+    "saved": 0,
+    "shares": 0,
+    "ig_reels_avg_watch_time": 2270,
+    "total_interactions": 2,
+    "ig_reels_video_view_total_time": 27248,
+    "reposts": 0,
+    "reels_skip_rate": 84.6
+   },
+   "latest_status": {
+    "views": "measured",
+    "reach": "measured",
+    "likes": "measured",
+    "comments": "measured",
+    "saved": "measured",
+    "shares": "measured",
+    "ig_reels_avg_watch_time": "measured",
+    "total_interactions": "measured",
+    "ig_reels_video_view_total_time": "measured",
+    "reposts": "measured",
+    "reels_skip_rate": "measured"
+   },
+   "derived": {
+    "engagement_rate": 0.1667,
+    "saves_per_1k_reach": 0.0,
+    "shares_per_1k_reach": 0.0,
+    "hook_hold": 0.154,
+    "views_per_viewer": 1.08
+   },
+   "legacy": false,
+   "lift": {
+    "1h": {
+     "x": 0.93,
+     "baseline": 14,
+     "n": 9,
+     "log": -0.06899287148695143
+    }
+   },
+   "compare_at": null,
+   "score": null
   }
  ],
  "groups": {
@@ -6102,5 +6182,5 @@
    "audience demographics (under 100 followers)"
   ]
  },
- "updated": "2026-12-30T11:12:19+00:00"
+ "updated": "2026-12-30T12:08:41+00:00"
 }
