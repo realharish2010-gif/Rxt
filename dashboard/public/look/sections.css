@@ -312,9 +312,16 @@ body.landing .stat b { font-weight: 500; color: var(--thread); }
   .sheets-live .bed::before { top: calc(14px + var(--bed) / 2); }
   .lathe-bed { top: 62px; height: calc(var(--bed) + 30px); margin-bottom: calc((var(--bed) + 30px) * -1); }
   .bed::after { content: ""; position: absolute; z-index: -1; inset: -2px 0 -26px; background: linear-gradient(var(--plate-green) calc(100% - 26px), rgba(11, 74, 51, 0)); }
-  body.landing .steps-list li, body.landing .steps-list li:nth-child(even) { width: auto; min-height: 58svh; margin: 0 20px; padding: 26px 0 0; } body.landing .steps-list li:last-child { min-height: 46svh; }
+  body.landing .steps-list li, body.landing .steps-list li:nth-child(even) { width: auto; min-height: 58svh; margin: 0 20px; padding: 26px 0 0; }
   .statue--reel { height: 64svh; margin: 10px 0 -34px; } .statue--reel > i { background-size: auto 66%; }
-  :is(.statue--approve, .statue--learn) { position: relative; inset: auto; left: -20px; width: 100vw; height: calc(66svh - 62px); margin-top: 14px; } :is(.statue--approve, .statue--learn) > i { top: calc(54svh + 62px); height: calc(46svh - 62px); background-size: auto 88%; background-position: 50% 50%; } .statue--learn.statue > i { background-size: auto 82%; background-position: 50% 50%; }
+  /* on a phone nothing stands in the narrow strip under the post. The stamp comes down on the post itself, on its red seal (.statue-over, laid over the bed by look/sculptures.js); as a still picture it stands under its words.
+     Buddy and his coins stand on the foil strip where the steps end: the bed lets go --stand sooner, so the post never passes over them */
+  .chapter--routine { --stand: min(68vw, 46svh, 400px); } body.landing .chapter.chapter--routine { padding-bottom: 0; } .bed { margin-bottom: var(--stand); } .printing .steps-list { margin-top: calc(var(--stand) * -1); }
+  :is(.statue--approve, .statue--learn) { position: relative; inset: auto; left: -20px; width: 100vw; height: var(--stand); margin-top: 18px; } :is(.statue--approve, .statue--learn) > i { position: relative; top: 0; height: 100%; background-size: auto 92%; background-position: 50% 50%; } .statue--learn.statue > i { background-size: auto 88%; background-position: 50% 100%; }
+  body.landing .steps-list li:last-child { min-height: 0; }
+  .statues-live .statue--approve { display: none; }
+  .statues-live body.landing .steps-list li:nth-child(3) { min-height: 78svh; } .statues-live .proof:not(.is-sealed) .pass--approve { visibility: hidden; }
+  .statue-over { position: absolute; z-index: 3; left: 0; top: 0; width: 100%; height: 100%; }
   body.landing .steps-list h3 { font-size: 58px; margin-top: 6px; } body.landing .steps-list p { font-size: 20px; max-width: 32ch; } body.landing .step-link { margin-top: 16px; }
 
   .band-row--serif { font-size: 62px; } .band-row--caps { font-size: 25px; }
@@ -349,5 +356,5 @@ body.landing .stat b { font-weight: 500; color: var(--thread); }
   body.landing .rx-label { padding-bottom: 60px; }
   body.landing .chapter.chapter--handover { height: 100svh; min-height: 640px; } .handover-stage { height: 100%; }
 }
-@media (max-height: 520px) { .statue { display: none; } }
+@media (max-height: 520px) { .statue, .statue-over { display: none; } .chapter--routine { --stand: 0px; } body.landing .chapter.chapter--routine { padding-bottom: 40px; } }
 @media print { .lamp, .finale, .band, .roller, .statue { display: none; } }

@@ -84,7 +84,7 @@ function frame(now) {
   if (S.drag) busy = true;
   else if (S.to !== null) { const d = S.to - S.front, k = 1 - Math.exp(-dt / 110); S.front += d * k; if (Math.abs(d) < 0.004) { S.front = S.to; S.to = null; } else busy = true; }
   else if (Math.abs(S.speed) > 0.0004) { S.front += S.speed * dt; S.speed *= Math.exp(-dt / 260); if (S.front < lo || S.front > hi || Math.abs(S.speed) < 0.0012) { S.to = clamp(Math.round(S.front + S.speed * 160), Math.ceil(lo), hi); if (S.to - 0.65 <= lo) S.to = lo; S.speed = 0; } busy = true; }
-  paint(); if (busy) { raf = requestAnimationFrame(frame); pace(gap); } else S.gaps.length = 0;
+  S.busy = busy; paint(); if (busy) { raf = requestAnimationFrame(frame); pace(gap); } else S.gaps.length = 0;
 }
 function pace(gap) {                               // slower than it should be: less sharp first, then plain lines
   if (S.pen || gap > 200) return; S.gaps.push(gap); if (S.gaps.length < 40) return; const mean = S.gaps.reduce((a, b) => a + b, 0) / S.gaps.length; S.gaps.length = 0; if (mean < 24) return;

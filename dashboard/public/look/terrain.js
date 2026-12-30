@@ -47,15 +47,18 @@ export function pen(canvas) {
     kind: "pen", ready: Promise.resolve(), numbers() {}, end() {}, dark(c) { dark = c; },
     size(to, d) { g = to; dpr = d; canvas.width = Math.round(g.W * d); canvas.height = Math.round(g.H * d); },
     draw(S) {
-      const L = lines(S), P = S.rows.P, every = P > 200 ? 2 : 1; x.setTransform(dpr, 0, 0, dpr, 0, 0); x.clearRect(0, 0, g.W, g.H); x.lineJoin = "round";
+      const L = lines(S), P = S.rows.P, every = P > 200 ? (S.busy ? 3 : 2) : 1; x.setTransform(dpr, 0, 0, dpr, 0, 0); x.clearRect(0, 0, g.W, g.H); x.lineJoin = "round";
       const marks = (z0, z1) => S.posts.forEach((p, i) => { if (p.state !== "in") return; const [px, py, z] = tip(S, p); if (z >= z0 || z < z1) return; const a = shown(S, z); if (a < 0.02) return; const R = (g.small ? 3.1 : 3.5) * (i === S.pick ? 1.5 : i === S.hot ? 1.4 : 1); x.globalAlpha = a; x.beginPath(); x.arc(px, py, R - (p.hand ? 0.75 : 0), 0, 7);
         x.fillStyle = p.hand ? dark : GOLD; x.fill(); if (p.hand) { x.strokeStyle = LIGHT; x.lineWidth = 1.5; x.stroke(); } x.globalAlpha = 1; });
       let was = 1e9;
       for (let i = 0; i < L.count; i++) {
-        const u = place(L.first + i, g.per), z = S.front - u, d = Math.floor(u + 0.001), e = u - d, day = Math.round(u), main = Math.abs(u - day) < 0.01, up = lifted(S, u), a = shown(S, z), near = clamp(1 - z / g.seen, 0, 1), f0 = fall(e), f1 = fall(e - 1), pts = []; let top = 0, hand = 0;
-        for (let c = 0; c < P; c += every) { let h = Math.max(crest(S, d, c) * f0, crest(S, d + 1, c) * f1); if (every > 1 && c + 1 < P) h = Math.max(h, Math.max(crest(S, d, c + 1) * f0, crest(S, d + 1, c + 1) * f1)); if (h > top) { top = h; hand = S.rows.data[(clamp(day, 0, S.rows.D - 1) * P + c) * 4 + 3]; } pts.push(at(g, c / (P - 1), z, h)); }
+        const u = place(L.first + i, g.per), z = S.front - u, d = Math.floor(u + 0.001), e = u - d, day = Math.round(u), main = Math.abs(u - day) < 0.01, up = lifted(S, u), a = shown(S, z); if (S.busy && (L.first + i) & 1) continue;             // every second thin line while it moves: nobody can count them then, and a slow device keeps up
+        const near = clamp(1 - z / g.seen, 0, 1), f0 = fall(e), f1 = fall(e - 1), pts = []; let top = 0, hand = 0;
+        const R = S.rows, inside = (n) => n >= 0 && n < R.D, k0 = inside(d) ? f0 * rising(S, d) : 0, k1 = inside(d + 1) ? f1 * rising(S, d + 1) : 0, r0 = d * P * 4, r1 = r0 + P * 4, own = (clamp(day, 0, R.D - 1) * P) * 4;
+        const high = (c) => Math.max(k0 > 0.004 ? k0 * mix(R.data[r0 + c * 4], R.data[r0 + c * 4 + 1], S.turn) : 0, k1 > 0.004 ? k1 * mix(R.data[r1 + c * 4], R.data[r1 + c * 4 + 1], S.turn) : 0);
+        for (let c = 0; c < P; c += every) { let h = 0; for (let n = c; n < c + every && n < P; n++) h = Math.max(h, high(n)); if (h > top) { top = h; hand = R.data[own + c * 4 + 3]; } pts.push(at(g, c / (P - 1), z, h)); }
         const way = () => { x.beginPath(); pts.forEach((p, k) => (k ? x.lineTo(p[0], p[1] - up) : x.moveTo(p[0], p[1] - up))); };
-        way(); x.lineTo(pts[pts.length - 1][0], g.H); x.lineTo(pts[0][0], g.H); x.closePath(); x.globalAlpha = smooth(-0.6, -0.4, z); x.fillStyle = dark; x.fill(); x.globalAlpha = 1;
+        const foot = g.y0 - z * g.dy + 4; way(); x.lineTo(pts[pts.length - 1][0], foot); x.lineTo(pts[0][0], foot); x.closePath(); x.globalAlpha = smooth(-0.6, -0.4, z); x.fillStyle = dark; x.fill(); x.globalAlpha = 1;
         if (a > 0.02) {
           const flank = top > 0.02, y0 = g.y0 - z * g.dy - up, hi = C.map((c, k) => mix(B[k], c, hand * 0.75)), ink = (k) => A.map((c, j) => { const q = mix(c, hi[j], k); return Math.round(main ? C[j] * 0.55 + q * 0.45 : q); }).join();
           if (flank) { const s = x.createLinearGradient(0, y0, 0, y0 - 0.62 * g.peak); s.addColorStop(0, `rgb(${ink(0)})`); s.addColorStop(1, `rgb(${ink(1)})`); x.strokeStyle = s; } else x.strokeStyle = `rgb(${ink(0)})`;
