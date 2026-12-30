@@ -26,7 +26,7 @@
       var land = document.getElementById("land"), foot = land ? Math.min(H + 30, land.getBoundingClientRect().top + 60) : H + 30, top = Math.max(0, foot - H * 0.34); g.clearRect(0, 0, W, H);
       lines.forEach(function (l) {
         var k = soft((T - 70 - l.o * 190) / 430), fall = clamp((T - 400 - l.o * 210) / 500), go = fall * fall * (3 - 2 * fall), q = l.q, turn = TAU * (1 - k), L = mix(TAU * l.mid, W * 1.12, k), wave = Math.pow(1 - k, 1.4);
-        var ax = mix(x, W / 2, k), ay = mix(y + l.mid, y + (0.5 - l.o) * R * 1.1, k); ay = mix(ay, mix(foot, top, l.o), go) + (go > 0 ? go * go * 40 : 0); var a = 0.82 * (1 - soft((T - 690 - l.o * 180) / 240)); if (a < 0.01) return;
+        var ax = mix(x, W / 2, k), ay = mix(y + l.mid, y + (0.5 - l.o) * R * 1.1, k); ay = mix(ay, mix(foot, top, l.o), go) + (go > 0 ? go * go * 40 : 0); var a = mix(0.82, 0.5, go) * (1 - soft((T - 690 - l.o * 180) / 240)); if (a < 0.01) return;
         g.globalAlpha = a * (off ? clamp(1 - (performance.now() - off) / 130) : 1); g.strokeStyle = l.ink; g.lineWidth = small ? 1.1 : 1; g.beginPath();
         for (var i = 0; i <= P; i++) {
           var u = i / P - 0.5, f = turn * u, sx = Math.abs(f) < 1e-3 ? 1 : Math.sin(f) / f, sy = Math.abs(f) < 1e-3 ? 0 : (1 - Math.cos(f)) / f, a_ = Math.PI / 2 - TAU * u;               // a ring cut at the top, bent less and less until it lies straight
