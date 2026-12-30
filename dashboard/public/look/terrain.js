@@ -157,7 +157,7 @@ export function press(canvas, opt) {
     draw(S) {
       const L = lines(S); parts[0].geometry.instanceCount = L.count - 1; parts[1].geometry.instanceCount = L.count;
       u.uFirst.value = L.first; u.uFront.value = S.front; u.uRise.value = S.rise; u.uTurn.value = S.turn; u.uCome.value = S.come; u.uLift.value.set(S.lift[0], S.lift[1]); u.uGlint.value = S.glint; foilGlint.value = S.foil[4];
-      u.uFoil.value.set(S.foil[0], S.foil[1], S.foil[2], S.foil[3]); parts[2].visible = parts[3].visible = S.foil[3] > 0.01 && S.foil[1] > 0.0005; u.uPick.value.set(S.pick === null ? -1 : S.pick, S.hot === null ? -1 : S.hot, S.g.small ? 3.1 : 3.5); parts[4].visible = S.come > 0.99 && S.rise > 0.55 && S.posts.length > 0;
+      u.uFoil.value.set(S.foil[0], S.foil[1], S.foil[2], S.foil[3] * shown(S, S.front - S.foil[2])); parts[2].visible = parts[3].visible = S.foil[3] > 0.01 && S.foil[1] > 0.0005; u.uPick.value.set(S.pick === null ? -1 : S.pick, S.hot === null ? -1 : S.hot, S.g.small ? 3.1 : 3.5); parts[4].visible = S.come > 0.99 && S.rise > 0.55 && S.posts.length > 0;
       paper.render(scene, eye);
     },
     end() { parts.forEach((m) => { m.geometry.dispose(); m.material.dispose(); }); u.uRows.value.dispose(); u.uPosts.value.dispose(); paper.dispose(); if (!(opt && opt.context)) paper.forceContextLoss(); },
@@ -188,7 +188,7 @@ export function pen(canvas) {
           if (open.length) { const cut = open.map((p) => [at(g, (p.min - 90) / 1440, z, 0)[0], at(g, (p.min + 90) / 1440, z, 0)[0]]); [false, true].forEach((dash) => { x.save(); x.beginPath(); if (!dash) { x.rect(0, 0, g.W, g.H); } cut.forEach(([l, r]) => x.rect(l, 0, r - l, g.H)); x.clip(dash ? "nonzero" : "evenodd"); way(); x.setLineDash(dash ? [3.8, 3.2] : []); x.stroke(); x.restore(); }); } else { way(); x.stroke(); }
           if (main && S.foil[3] > 0.01 && day === S.foil[2]) {
             const l = Math.max(0, S.foil[0] - S.foil[1]), r = Math.min(1, S.foil[0] + S.foil[1]), from = pts.filter((p, k) => { const t = k * every / (P - 1); return t >= l && t <= r; }); const s = x.createLinearGradient(g.x0 + z * g.dx + l * g.w, 0, g.x0 + z * g.dx + r * g.w, 0); [[0, "#c98a35"], [0.3, "#e3bd6c"], [0.5, "#fff0c4"], [0.7, "#e3bd6c"], [1, "#c98a35"]].forEach(([k, c]) => s.addColorStop(k, c));
-            x.beginPath(); from.forEach((p, k) => (k ? x.lineTo(p[0], p[1] - up) : x.moveTo(p[0], p[1] - up))); x.globalAlpha = S.foil[3]; x.strokeStyle = s; x.lineWidth = 3.2; x.lineCap = "round"; x.stroke(); x.lineCap = "butt";
+            x.beginPath(); from.forEach((p, k) => (k ? x.lineTo(p[0], p[1] - up) : x.moveTo(p[0], p[1] - up))); x.globalAlpha = S.foil[3] * a; x.strokeStyle = s; x.lineWidth = 3.2; x.lineCap = "round"; x.stroke(); x.lineCap = "butt";
           }
           x.globalAlpha = 1;
         }
