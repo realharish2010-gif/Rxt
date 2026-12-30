@@ -27,7 +27,7 @@
         var w = f.contentWindow, d = w.document, el = d.querySelector(p[1]), to = 0, i = 0; w.zz = { name: p[3] || "", tag: (wh[0] < 901 ? "ph-" : "pc-"), rec: {} };
         var m = d.createElement("script"); m.type = "module"; m.textContent = ""; m.src = "/zz-go.js?" + Date.now(); if (!q.has("still") && !q.has("flat")) d.head.appendChild(m);
         var goal = function () { return el.getBoundingClientRect().top + w.scrollY + Number(p[2]) * wh[1]; }, iv = setInterval(function () {
-          i++; to = goal(); w.scrollTo(0, to * Math.min(1, i / 14)); if (i < 26) return; clearInterval(iv);
+          i++; if (p[4] && i % 4 === 2 && i < 4 * Number(p[4])) d.querySelector('.reels-next').click(); to = goal(); w.scrollTo(0, to * Math.min(1, i / 14)); if (i < 26) return; clearInterval(iv);
           setTimeout(function () { if (q.has('leave')) return leave(w, x); say({ box: (q.get('box') || '').split(';').filter(Boolean).map(function (b) { return b + ' ' + [].map.call(d.querySelectorAll(b), function (e) { var r = e.getBoundingClientRect(); return [r.left, r.top + w.scrollY, r.width, r.height].map(Math.round).join(','); }).join(' | '); }), at: x, y: Math.round(w.scrollY), page: d.documentElement.scrollHeight, rec: w.zz.rec, thread: cross(w), bad: presses(w), titles: [].map.call(d.querySelectorAll('[data-cut]'), function (h) { var c = h.querySelector('.cut'), b = c && c.getBoundingClientRect(); return (h.id || h.className) + (h.classList.contains('inked') ? ' inked ' : ' - ') + (b ? [b.left, b.top, b.width, b.height].map(Math.round) : ''); }), cls: d.documentElement.className }); }, 1500);
         }, 130);
       }, 3800);
