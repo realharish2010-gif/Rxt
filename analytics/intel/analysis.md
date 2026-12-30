@@ -1,6 +1,6 @@
 # Analytics intelligence
 
-Updated 2026-12-30T12:08:41+00:00 UTC. Posts with numbers: 45 Reels, 11 carousels/photos. Group results are correlations, shrunk toward typical; 'low' confidence can easily be chance.
+Updated 2026-12-30T13:08:30+00:00 UTC. Posts with numbers: 45 Reels, 11 carousels/photos. Group results are correlations, shrunk toward typical; 'low' confidence can easily be chance.
 
 ## People watch, but few follow
 
@@ -24,7 +24,7 @@ Updated 2026-12-30T12:08:41+00:00 UTC. Posts with numbers: 45 Reels, 11 carousel
 
 | Option | Posts | vs typical (shrunk) | 80% range | Confidence |
 |---|---|---|---|---|
-| viral-trend | 2 | 1.85x | 1.12-3.05x | low |
+| viral-trend | 2 | 1.85x | 1.12-3.04x | low |
 | who-wins | 2 | 1.24x | 0.75-2.04x | low |
 | red-flag-green-flag | 3 | 1.01x | 0.64-1.6x | low |
 | survive-the-month | 1 | 0.9x | 0.52-1.57x | low |
@@ -39,7 +39,7 @@ Updated 2026-12-30T12:08:41+00:00 UTC. Posts with numbers: 45 Reels, 11 carousel
 
 | Option | Posts | vs typical (shrunk) | 80% range | Confidence |
 |---|---|---|---|---|
-| adaptive-cinematic | 2 | 1.85x | 1.12-3.05x | low |
+| adaptive-cinematic | 2 | 1.85x | 1.12-3.04x | low |
 | cinematic-real | 4 | 1.04x | 0.68-1.59x | low |
 | retro-tv | 3 | 1.01x | 0.64-1.6x | low |
 | coin-city | 2 | 0.92x | 0.56-1.52x | low |
@@ -57,17 +57,17 @@ Updated 2026-12-30T12:08:41+00:00 UTC. Posts with numbers: 45 Reels, 11 carousel
 
 | Option | Posts | vs typical (shrunk) | 80% range | Confidence |
 |---|---|---|---|---|
-| evening | 6 | 1.14x | 0.78-1.65x | low |
-| extra | 4 | 0.96x | 0.63-1.47x | low |
-| midday | 6 | 0.91x | 0.62-1.31x | low |
+| evening | 6 | 1.14x | 0.79-1.66x | low |
+| extra | 4 | 0.96x | 0.63-1.46x | low |
+| midday | 6 | 0.9x | 0.62-1.31x | low |
 
 ## Reels by hook type
 
 | Option | Posts | vs typical (shrunk) | 80% range | Confidence |
 |---|---|---|---|---|
-| relatable situation | 3 | 2.13x | 1.35-3.37x | low |
-| question | 5 | 0.95x | 0.64-1.41x | low |
-| mystery or open loop | 3 | 0.8x | 0.5-1.26x | low |
+| relatable situation | 3 | 2.13x | 1.35-3.36x | low |
+| question | 5 | 0.95x | 0.64-1.42x | low |
+| mystery or open loop | 3 | 0.8x | 0.5-1.25x | low |
 | story cold open | 5 | 0.71x | 0.48-1.05x | low |
 
 ## Reels by story structure
@@ -76,15 +76,15 @@ Updated 2026-12-30T12:08:41+00:00 UTC. Posts with numbers: 45 Reels, 11 carousel
 |---|---|---|---|---|
 | skit or dialogue | 3 | 1.41x | 0.89-2.22x | low |
 | comparison | 3 | 1.23x | 0.78-1.93x | low |
-| myth vs fact | 1 | 0.85x | 0.49-1.49x | low |
+| myth vs fact | 1 | 0.86x | 0.49-1.5x | low |
 | mini story with a twist | 9 | 0.8x | 0.58-1.11x | low |
 
 ## Reels by call to action
 
 | Option | Posts | vs typical (shrunk) | 80% range | Confidence |
 |---|---|---|---|---|
-| save | 1 | 1.45x | 0.83-2.53x | low |
-| share or tag a friend | 6 | 1.08x | 0.74-1.56x | low |
+| save | 1 | 1.45x | 0.83-2.52x | low |
+| share or tag a friend | 6 | 1.08x | 0.74-1.57x | low |
 | question to comment | 7 | 0.88x | 0.62-1.25x | low |
 | follow | 2 | 0.84x | 0.51-1.39x | low |
 
@@ -95,10 +95,10 @@ Updated 2026-12-30T12:08:41+00:00 UTC. Posts with numbers: 45 Reels, 11 carousel
 | family and social money | 4 | 1.73x | 1.14-2.64x | low |
 | saving | 2 | 1.15x | 0.7-1.89x | low |
 | investing and compounding | 1 | 1.04x | 0.59-1.81x | low |
-| credit | 1 | 0.92x | 0.52-1.6x | low |
+| credit | 1 | 0.91x | 0.52-1.6x | low |
 | scams and safety | 1 | 0.87x | 0.5-1.53x | low |
 | emergency fund | 3 | 0.78x | 0.5-1.24x | low |
-| spending habits | 4 | 0.72x | 0.47-1.09x | low |
+| spending habits | 4 | 0.72x | 0.47-1.1x | low |
 
 ## Reels by objective
 

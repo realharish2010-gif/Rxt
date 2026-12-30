@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated_at": "2026-12-30T12:08:42+00:00",
+ "updated_at": "2026-12-30T13:08:30+00:00",
  "reels": 2,
  "measured": 2,
  "other_reels": 14,
@@ -12,11 +12,11 @@
   "estimate": 2.22,
   "range80": [
    1.35,
-   3.67
+   3.66
   ],
   "range95": [
    1.04,
-   4.78
+   4.77
   ],
   "direction": "better",
   "confidence": "low"
@@ -46,7 +46,7 @@
    "metric": "hook_hold",
    "label": "Kept past 3 seconds",
    "viral": 0.562,
-   "others": 0.563,
+   "others": 0.5625,
    "n": [
     2,
     14
@@ -115,5 +115,5 @@
    "score": 8.37
   }
  ],
- "updated": "2026-12-30T12:08:42+00:00"
+ "updated": "2026-12-30T13:08:30+00:00"
 }
