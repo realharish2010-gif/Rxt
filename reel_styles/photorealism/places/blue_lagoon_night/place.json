@@ -1,6 +1,6 @@
 {
- "title": "Beachfront promenade with street lamps",
- "about": "Night, partly cloudy, bright lamps, city glow",
+ "title": "Seaside promenade at night",
+ "about": "quiet, bright street lamps, lit clouds",
  "type": "beach",
  "dark": true,
  "made": "2026-12-30",
@@ -24,7 +24,7 @@
    "colour": [1.0, 0.7719, 0.8154]
   }
  },
- "data": {"commit": "9e4136f6fb2e992c7d18dbd508b626a367ed0853", "file": "blue_lagoon_night-1.bin", "sha256": "9423f5ff940733c62859a1ed1816353bb33fc500b61ec768e2dda6b5763cf1a1", "bytes": 18503712},
+ "data": {"commit": "cc80e5097fdca0fe6ba9e0a08dc26daeba5b9c09", "file": "blue_lagoon_night-2.bin", "sha256": "592e8edad73c4548653a2d607cf257f551b7c1f68c9832140aaec9e2748b47e6", "bytes": 15554592},
  "samples": [8, 8],
  "work": 0.3,
  "transparent": true,
@@ -58,8 +58,8 @@
   "ev": 0.49
  },
  "spots": {
-  "promenade": {"about": "Promenade, railing, road bridge and lit hillside", "mark": [-2.801, -0.751], "az": -105, "view": [-121, -89], "cam": [[-0.75, -1.9, 0.3], [0.75, 2.0, 2.1]], "room": 1.3, "gold": [0.89, 0.81, 0.69]},
-  "mouth": {"about": "River mouth, bridge, lit towers and fence", "mark": [-2.801, 0.751], "az": -75, "view": [-91, -59], "cam": [[-0.75, -1.9, 0.3], [0.75, 2.0, 2.1]], "room": 1.3, "gold": [1.6, 1.61, 1.37]},
-  "promenade2": {"about": "Wide brick promenade, distant lamps, stalls and trees", "mark": [-1.864, -2.222], "az": -140, "view": [-156, -124], "cam": [[-0.75, -1.9, 0.3], [0.75, 2.0, 2.1]], "room": 1.3, "gold": [0.81, 0.72, 0.61]}
+  "bridge": {"about": "street lamps, a wooden fence, a bridge and a lit hillside", "mark": [-2.801, -0.751], "az": -105, "view": [-121, -89], "cam": [[-0.75, -1.9, 0.3], [0.75, 2.0, 2.1]], "room": 1.3, "gold": [0.89, 0.81, 0.69]},
+  "river": {"about": "river mouth behind a wooden fence, lit towers far away", "mark": [-2.801, 0.751], "az": -75, "view": [-91, -59], "cam": [[-0.75, -1.9, 0.3], [0.75, 2.0, 2.1]], "room": 1.3, "gold": [1.6, 1.61, 1.37]},
+  "square": {"about": "wide brick promenade with many street lamps", "mark": [-1.864, -2.222], "az": -140, "view": [-148, -124], "cam": [[-0.75, -1.9, 0.3], [0.75, 2.0, 2.1]], "room": 1.3, "gold": [0.81, 0.72, 0.61]}
  }
 }
