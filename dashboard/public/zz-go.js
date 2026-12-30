@@ -1,1 +1,0 @@
-import { start } from "/zz-sheets.js"; import { start as more } from "/zz-sculptures.js"; document.documentElement.classList.add("lively"); start(0); more(0); window.zz.go = 1; window.rxtStatues = () => {}; document.head.insertAdjacentHTML("beforeend", "<style>.statue > i { background-image: none !important; }</style>");
