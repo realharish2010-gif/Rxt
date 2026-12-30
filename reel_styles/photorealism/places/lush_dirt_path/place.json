@@ -1,0 +1,67 @@
+{
+ "title": "Dense forest dirt path",
+ "about": "midday, partly cloudy natural light with medium contrast",
+ "type": "forest",
+ "dark": false,
+ "indoors": false,
+ "made": "2026-12-30",
+ "source": {
+  "photo": "lush_dirt_path",
+  "from": "Poly Haven (CC0)",
+  "page": "https://polyhaven.com/a/lush_dirt_path",
+  "by": ["Alexander Scholten"]
+ },
+ "photo": {
+  "eye": 1.49,
+  "near": 1.45985,
+  "ground": [0.0411, 0.0392, 0.02],
+  "lit": [0.28487, 0.30778, 0.19353],
+  "when": "midday",
+  "sun": {
+   "az": 36.08,
+   "el": 39.42,
+   "angle": 0.53,
+   "strength": 23.4646,
+   "colour": [0.7757, 0.8352, 1.0]
+  },
+  "sink": 0.045
+ },
+ "data": {"commit": "6b8e14da54a00654145bcf0018f4bc5e3fd2d6f2", "file": "lush_dirt_path-1.bin", "sha256": "17ce45a8065e2b64c21e796c4c57d1ef9ff5de2145db157c03aed0278c6b0dc9", "bytes": 71884832},
+ "samples": [8, 8],
+ "work": 0.3,
+ "transparent": true,
+ "own_glare": 0.3,
+ "behind": [
+  [-5, 12, 5.2, 6, 5, 1, 0.92, 0.8, 0.5],
+  [7.5, 11, 4.2, 4, 6, 1, 0.8, 0.64, 0.4],
+  [0, 14, 1.6, 26, 1.0, 1, 0.88, 0.7, 0.4],
+  [0, 15, 6.0, 28, 12, 1, 0.85, 0.65, 0.1]
+ ],
+ "cycles": {
+  "max_bounces": 6,
+  "diffuse_bounces": 3,
+  "glossy_bounces": 3,
+  "transmission_bounces": 4,
+  "transparent_max_bounces": 8,
+  "volume_bounces": 0,
+  "use_light_tree": false,
+  "sample_clamp_indirect": 6.0,
+  "sample_clamp_direct": 0.0,
+  "blur_glossy": 0.4,
+  "caustics_reflective": false,
+  "caustics_refractive": false
+ },
+ "look": {
+  "keep": 0.2,
+  "bloom": 0.03,
+  "vignette": 0.16,
+  "grain": 0.0075,
+  "scale": 0.555,
+  "ev": -0.48
+ },
+ "spots": {
+  "path": {"about": "fork in a dirt path with trees", "mark": [2.376, 1.663], "az": 55, "view": [43, 67], "cam": [[-0.22, -0.7, 0.7], [0.35, 0.5, 1.6]], "room": 0.4, "gold": [1.88, 1.41, 1.2]},
+  "forest": {"about": "winding dirt path through forest", "mark": [1.992, 0.174], "az": 85, "view": [73, 97], "cam": [[-0.35, -0.7, 0.7], [0.22, 0.5, 1.6]], "room": 0.4, "gold": [1.88, 1.44, 1.22]},
+  "trees": {"about": "dirt path leading through trees", "mark": [0.0, 1.8], "az": 0, "view": [-12, 12], "cam": [[-0.22, -0.7, 0.7], [0.35, 0.5, 1.6]], "room": 0.4, "gold": [1.83, 1.39, 1.18]}
+ }
+}

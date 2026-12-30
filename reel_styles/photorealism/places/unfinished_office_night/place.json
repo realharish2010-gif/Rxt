@@ -1,0 +1,59 @@
+{
+ "title": "Unfinished office",
+ "about": "night, cool diffuse ceiling lights, soft shadows",
+ "type": "office",
+ "dark": true,
+ "indoors": true,
+ "made": "2026-12-30",
+ "source": {
+  "photo": "unfinished_office_night",
+  "from": "Poly Haven (CC0)",
+  "page": "https://polyhaven.com/a/unfinished_office_night",
+  "by": ["Sergej Majboroda"]
+ },
+ "photo": {
+  "eye": 1.555,
+  "near": 0.86262,
+  "ground": [0.2695, 0.2643, 0.2232],
+  "lit": [0.15376, 0.14925, 0.1226]
+ },
+ "data": {"commit": "3ff07730fc186cbd9d1d023cd4d7733cb2715a56", "file": "unfinished_office_night-1.bin", "sha256": "d7f98e98ebf2a8355b940b9c5b5fdecf707d4bed0d3f3a399694d231835bb628", "bytes": 16650272},
+ "samples": [8, 8],
+ "work": 0.3,
+ "transparent": true,
+ "own_glare": 0.3,
+ "behind": [
+  [-5, 12, 5.2, 6, 5, 1, 0.92, 0.8, 0.5],
+  [7.5, 11, 4.2, 4, 6, 1, 0.8, 0.64, 0.4],
+  [0, 14, 1.6, 26, 1.0, 1, 0.88, 0.7, 0.4],
+  [0, 15, 6.0, 28, 12, 1, 0.85, 0.65, 0.1]
+ ],
+ "cycles": {
+  "max_bounces": 6,
+  "diffuse_bounces": 3,
+  "glossy_bounces": 3,
+  "transmission_bounces": 4,
+  "transparent_max_bounces": 8,
+  "volume_bounces": 0,
+  "use_light_tree": false,
+  "sample_clamp_indirect": 6.0,
+  "sample_clamp_direct": 0.0,
+  "blur_glossy": 0.4,
+  "caustics_reflective": false,
+  "caustics_refractive": false
+ },
+ "look": {
+  "keep": 0.2,
+  "bloom": 0.03,
+  "vignette": 0.16,
+  "grain": 0.0075,
+  "scale": 0.555,
+  "ev": 0.22
+ },
+ "spots": {
+  "wall": {"about": "white wall, window and ceiling light", "mark": [1.032, 1.474], "az": 35, "view": [23, 47], "cam": [[-0.35, -0.7, 0.7], [0.35, 0.5, 1.6]], "room": 0.4, "gold": [1.23, 1.1, 0.94]},
+  "wall2": {"about": "white wall, window and ceiling light", "mark": [0.157, 1.793], "az": 5, "view": [-7, 17], "cam": [[-0.35, -0.7, 0.7], [0.35, 0.5, 1.6]], "room": 0.4, "gold": [1.2, 1.07, 0.91]},
+  "corner": {"about": "corner with closed door and small colored squares", "mark": [-0.313, -1.773], "az": -170, "view": [-182, -158], "cam": [[-0.35, -0.7, 0.7], [0.35, 0.5, 1.6]], "room": 0.4, "gold": [1.12, 0.98, 0.83]},
+  "corner2": {"about": "corner with door and wall decoration", "mark": [-1.273, -1.273], "az": -135, "view": [-147, -123], "cam": [[-0.35, -0.7, 0.7], [0.35, 0.5, 1.6]], "room": 0.4, "gold": [1.14, 1.01, 0.86]}
+ }
+}

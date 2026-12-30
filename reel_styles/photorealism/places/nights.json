@@ -26,5 +26,10 @@
 {"night": "2026-12-29", "photo": "felsenlabyrinth", "type": "forest", "why": "no free, level ground and room for the camera in at least two directions"},
 {"night": "2026-12-29", "photo": "sunset_jhbcentral", "type": "rooftop", "place": "sunset_jhbcentral"},
 {"night": "2026-12-29", "photo": "blue_lagoon_night", "type": "beach", "place": "blue_lagoon_night"},
-{"night": "2026-12-29", "photo": "billiard_hall", "type": "gym", "place": "billiard_hall"}
+{"night": "2026-12-29", "photo": "billiard_hall", "type": "gym", "place": "billiard_hall"},
+{"night": "2026-12-30", "photo": "storeroom", "type": "workshop", "why": "no free, level ground and room for the camera in at least two directions"},
+{"night": "2026-12-30", "photo": "unfinished_office_night", "type": "office", "place": "unfinished_office_night"},
+{"night": "2026-12-30", "photo": "lush_dirt_path", "type": "forest", "place": "lush_dirt_path"},
+{"night": "2026-12-30", "photo": "small_workshop", "type": "workshop", "why": "no free, level ground and room for the camera in at least two directions"},
+{"night": "2026-12-30", "photo": "machine_shop_01", "type": "workshop", "place": "machine_shop_01"}
 ]}
