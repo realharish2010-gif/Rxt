@@ -24,7 +24,7 @@ function stage(E, s, rise, wide) { const u = E.set; u.uRise.value = rise; u.uAt.
 
 // under the Reels. s.k: how far the sheet has carried it, 0 below the screen, 1 above it · s.other: from the gullak to the umbrella
 export function reel(E, s) {
-  const k = s.k, o = s.other || 0, rise = smooth(0.12, 0.46, k) * (1 - smooth(0.74, 1, k)), drop = smooth(0.4, 0.66, k), sway = 0.04 * Math.sin(s.time * 0.5), pot = E.kits.reel.forms.gullak, rain = E.kits.reel.forms.umbrella;
+  const k = s.k, o = s.other || 0, rise = smooth(0.12, 0.46, k) * (1 - smooth(0.74, 1, k)), drop = smooth(0.4, 0.66, k), sway = 0.04 * Math.sin(s.time * 0.5) + 0.14 * (s.mouse || 0), pot = E.kits.reel.forms.gullak, rain = E.kits.reel.forms.umbrella;
   put(pot.body, 0, [0, -0.12, 0], [0.32, 0.5 - 2.6 * (k - 0.5) + sway, 0]);
   const fall = 1 - drop; put(pot.pieces, 1, [0.62 * Math.sin(fall * 1.5), 0.68 + 0.9 * fall - 0.34 * fall * fall, 0.64 + 0.1 * fall], [-0.1, 1.45 * fall, -0.3 * fall], 1);          // the coin comes round on its edge and drops into the slot
   put(rain.body, 0, [0.05, 0.12, 0], [0.34, 0.3, -0.36 + 0.5 * sway]); put(rain.pieces, 0, [0, 0, 0], [0, -3.4 * (k - 0.5) + 2 * sway, 0]);
@@ -33,14 +33,14 @@ export function reel(E, s) {
 // at Approve. The stamp comes up, shows its face, goes down on the sheet and leaves its mark
 export function approve(E, s) {
   const k = s.k, rise = smooth(0.04, 0.3, k) * (1 - smooth(0.84, 1, k)), show = smooth(0.16, 0.36, k) * (1 - smooth(0.4, 0.53, k)), down = smooth(0.46, 0.57, k) * (1 - smooth(0.59, 0.76, k)), off = smooth(0.59, 0.78, k), c = E.kits.approve.forms.stamp;
-  put(c.body, 0, [0, -0.72, 0], [0.5, 0.25 - 0.5 * k, 0]);
-  put(c.pieces, 0, [0.12 * (1 - down) + 0.42 * off, 0.42 * (1 - down) + 0.3 * show + 0.16 * off, -0.3 * off], [-1.5 * show - 0.12 * off, 1.4 - 3 * k, -0.16 * (1 - down) - 0.22 * off]); put(c.pieces, 1, [0, 0, 0], [0, 0.3, 0], k > 0.58 ? 1 : 0.0001); put(c.pieces, 11, [0.1 * (1 - down) + 0.4 * off, 0, -0.3 * off], [0, 0, 0], 1 - 0.25 * (1 - down));
+  put(c.body, 0, [0, -0.72, 0], [0.5, 0.25 - 0.5 * k + 0.14 * (s.mouse || 0), 0]);
+  put(c.pieces, 0, [0.12 * (1 - down) + 0.36 * off, 0.42 * (1 - down) + 0.3 * show + 0.16 * off, -0.3 * off], [-1.5 * show - 0.12 * off, 1.4 - 3 * k, -0.16 * (1 - down) - 0.22 * off]); put(c.pieces, 1, [0, 0, 0], [0, 0.3, 0], k > 0.58 ? 1 : 0.0001); put(c.pieces, 11, [0.1 * (1 - down) + 0.34 * off, 0, -0.3 * off], [0, 0, 0], 1 - 0.25 * (1 - down));
   E.show("approve", "stamp"); stage(E, s, rise, 0.0088);
 }
 // at Learn. The coins come back one by one, and Buddy leans on them
 export function learn(E, s) {
   const k = s.k, rise = smooth(0.06, 0.4, k) * (1 - smooth(0.86, 1, k)), c = E.kits.learn.forms.buddy, wave = smooth(0.4, 0.55, k) * (1 - smooth(0.8, 0.95, k)), t = s.time;
-  put(c.body, 0, [0.12, 0.2, 0], [0.16, -0.32 + 0.5 * k + 0.02 * Math.sin(t * 0.6), 0]);
+  put(c.body, 0, [0.02, 0.2, 0], [0.16, -0.32 + 0.5 * k + 0.02 * Math.sin(t * 0.6) + 0.12 * (s.mouse || 0), 0]);
   const x = 0.42, lean = 0.1; put(c.pieces, 0, [x, 0.02 * Math.sin(t * 1.3), 0], [0, 0, lean]);
   const arm = (i, s2, a, b) => { const p = [s2 * 0.97, -0.1], C = Math.cos(lean), S = Math.sin(lean); put(c.pieces, i, [x + C * p[0] - S * p[1], S * p[0] + C * p[1], 0], [b || 0, 0, a]); };
   arm(1, -1, -0.95, 0.2); arm(2, 1, mix(0.35, 2.55 + 0.22 * Math.sin(t * 3.2), wave)); put(c.pieces, 5, [x, 0.02 * Math.sin(t * 1.3), 0], [0, 0, lean]);
