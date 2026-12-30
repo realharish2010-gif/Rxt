@@ -30,11 +30,11 @@ function start() {
   try {
     engine = engraving(canvas, { plate: true, lines: phone ? 12 : 90, points: phone ? 160 : 420, live: 2, beats: Array.from({ length: BEATS }, () => [0, 0]), inks: ["#1c7a55", "#0b4a33", "#e3bd6c", "#2f8f68"], red: "#9c3f27", note: "#e2d7bc" });
   } catch (e) { engine = null; }
-  if (!engine) { canvas.remove(); gaveUp = true; return; }
+  if (!engine) { canvas.remove(); gaveUp = true; if (window.rxtStatues) window.rxtStatues(); return; }
   S = { phone, host, canvas, engine, ready: false, w: 0, h: 0, time: 3, last: 0, y: -1, hand: [0, 0, 0], want: 0, checked: 0, met: 0, gaps: [], idle: 0, odd: false };
   canvas.addEventListener("webglcontextlost", (e) => { e.preventDefault(); if (S) quit(); });
   const go = () => { if (S) { S.ready = true; wake(); } }; engine.ready.then(go, go); measure();
-  import("/look/sheets.js").then((m) => { if (S) m.start(level); }).catch(() => {});       // and with it the lines of every sheet further down
+  import("/look/sheets.js").then((m) => { if (S) m.start(level); return import("/look/sculptures.js"); }).then((m) => { if (S) m.start(level); }).catch(() => {});       // and with it the lines of every sheet further down, and the sculptures
 }
 function end() { cancelAnimationFrame(raf); raf = 0; const was = S; S = null; if (was) { try { was.engine.end(); } catch (e) {} was.canvas.remove(); } }       // signed in, or giving up: nothing stays behind
 function quit() { gaveUp = true; S.quitting = true; cancelAnimationFrame(raf); S.canvas.classList.add("leaving"); setTimeout(end, 700); }
@@ -44,7 +44,7 @@ function measure() {
   if (!S) return; const y = scrollY, b = S.host.getBoundingClientRect(); S.W = root.clientWidth; S.H = innerHeight; S.sheet = { y: b.top + y, h: b.height }; S.over = S.phone ? 0 : Math.round(S.H * 0.3);
   const h = S.phone ? Math.round(b.height) : S.H + 2 * S.over, dpr = Math.max(1, Math.min(2, devicePixelRatio || 1) * SHARP[level]);
   if (S.w !== S.W || S.h !== h || S.dpr !== dpr) { S.w = S.W; S.h = h; S.dpr = dpr; S.canvas.style.height = h + "px"; S.engine.size(S.W, h, dpr, S.H); }
-  S.quiet = []; if (S.phone) clear(".hero-more > :is(.badge, .lede, .rx-meta, .scroll-cue)", 5, 4, 20); else { clear(".reels-head h2 .line, .reels-head h2 .cut, .reels-head p", 5, 4, 26); shelf(); }
+  S.quiet = []; if (S.phone) clear(".hero-more > :is(.badge, .lede, .rx-meta, .scroll-cue)", 5, 4, 20); else { clear(".reels-head h2 .line, .reels-head h2 .cut, .reels-head p", 5, 4, 26); clear(".statue--reel", 0, 0, 90); shelf(); }
 }
 function clear(sel, dx, dy, soft, shelf) {
   [].forEach.call(document.querySelectorAll(sel), (el) => {

@@ -138,6 +138,10 @@
     });
   }
 
+  // ------------------------------------------------------------ the line sculptures as still pictures, where they can't be drawn in 3D (look/sculptures.js)
+  window.rxtStatues = function () { all(".statue > i").forEach(function (i) { near(i, function () { i.style.backgroundImage = "url(/look/statues/" + /statue--(\w+)/.exec(i.parentElement.className)[1] + ".webp)"; }, "80% 0px"); }); };
+  if (!root.classList.contains("lively")) window.rxtStatues();
+
   // ------------------------------------------------------------ the foil strip shifts only while it is on the screen
   var band = $(".band");
   if (band && !still) new IntersectionObserver(function (e) { band.classList.toggle("is-moving", e[e.length - 1].isIntersecting); }).observe(band);

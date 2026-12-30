@@ -18,7 +18,7 @@
   function ways() {
     var edge = parseFloat(getComputedStyle(reels.querySelector(".reels-head")).paddingLeft) || 20, L = Math.round(edge / 2), R = W - L, phone = small.matches, list = [];
     var tall = function (el) { return el.offsetHeight; }, card = $(".reel-card.is-now", reels) || $(".reels-rail", reels), shelf = box($(".reels-shelf", reels), reels), head = box($(".reels-head", reels), reels), c = box(card, reels);
-    var gap = (head.b + c.y - (phone ? 14 : 20)) / 2, under = Math.min(tall(reels) - 34, Math.max(shelf.b, c.b + 20) + (tall(reels) - Math.max(shelf.b, c.b + 20)) / 2);
+    var gap = (head.b + c.y - (phone ? 14 : 20)) / 2, low_ = Math.max(shelf.b, c.b + 20), under = low_ + Math.min(phone ? 40 : 62, (tall(reels) - low_) / 2);
     if (phone) { list.push([more, [[R, 12], [R, tall(more)]]]); list.push([reels, [[R, 0], [R, gap], [L, gap], [L, tall(reels)]]]); }
     else { var x0 = W * 0.504 + 7, xc = (c.x + c.r) / 2; list.push([reels, [[x0, 10], [x0, 44], [R, 44], [R, gap], [xc, gap], [xc, under], [L, under], [L, tall(reels)]]]); }
     var w = box($(".weights", formula), formula), above = box($(".formula-in > .note", formula), formula), tip = $(".formula-in > .tip", formula); if (tip) above.b = Math.max(above.b, box(tip, formula).b);

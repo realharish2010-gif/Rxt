@@ -11,6 +11,7 @@ import * as real from "/look/patterns.js";
 const plain = (o) => JSON.parse(JSON.stringify(o, (k, v) => (v instanceof Element ? undefined : typeof v === "number" ? Math.round(v * 1e4) / 1e4 : v)));
 const draw = Object.assign({}, real); ["weights", "routine", "hands", "note"].forEach((n) => { draw[n] = (E, s) => { window.zz.now = n; window.zz.rec[n] = { s: plain(s), size: E.set.uSize.value.toArray(), dpr: E.set.uDpr.value }; real[n](E, s); }; });
 import { flat } from "/look/banknote.js";
+import { up } from "/zz-sculptures.js";
 
 const { smooth } = draw, body = document.body, root = document.documentElement, $ = (s, el) => (el || document).querySelector(s), all = (s, el) => [].slice.call((el || document).querySelectorAll(s));
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), landing = () => body.classList.contains("landing"), SHARP = [1, 0.8, 0.66];
@@ -43,14 +44,14 @@ const scenes = {
     get host() { let h = $(".lathe-bed", printing); if (!h) { h = document.createElement("div"); h.className = "lathe-bed"; h.setAttribute("aria-hidden", "true"); printing.prepend(h); } return h; },
     place(m) {
       const bed = $(".bed", printing), b = m.at(bed), proof = $(".proof", bed), tall = proof.offsetHeight; this.tops = all(".steps-list li", printing).map((li) => m.at(li).y);
-      all(".steps-list li", printing).forEach((li) => { const a = li.firstElementChild.getBoundingClientRect(), z = li.lastElementChild.getBoundingClientRect(); li.style.setProperty("--say-top", li.firstElementChild.offsetTop + "px"); li.style.setProperty("--say", z.bottom - a.top + "px"); });   // the clear patch behind each step's words is as tall as they are
+      all(".steps-list li", printing).forEach((li) => { const a = li.firstElementChild.getBoundingClientRect(), z = $(".step-link", li).getBoundingClientRect(); li.style.setProperty("--say-top", li.firstElementChild.offsetTop + "px"); li.style.setProperty("--say", z.bottom - a.top + "px"); });   // the clear patch behind each step's words is as tall as they are
       this.bed = tall; const top = m.phone ? bed.offsetHeight - 30 : -(m.H - bed.offsetHeight) / 2, h = m.phone ? m.H - 62 - top : m.H;
       this.at = [m.W / 2, m.phone ? 14 + tall / 2 - top : bed.offsetHeight / 2 - top];
       return { x: 0, y: top, w: m.W, h, abs: b.y + top, sticky: true };
     },
     step(y, H, E, time) {
       const k = this.tops.map((t) => (P.phone ? smooth(H, H * 0.62, t - y) : smooth(H * 0.62, H * 0.06, t - y)));
-      draw.routine(E, { k, at: this.at, bed: this.bed, time, phone: P.phone, alpha: 1 }); E.draw("routine"); return true;
+      draw.routine(E, { k, at: this.at, bed: this.bed, time, phone: P.phone, alpha: 1 - 0.66 * up() }); E.draw("routine"); return true;        // it steps back while a line sculpture stands beside the post
     },
   },
   hands: {
