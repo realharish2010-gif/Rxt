@@ -15,6 +15,7 @@
   var face = known ? "desk" : "landing";
   function dress(l) { var on = l.getAttribute("data-for") === face ? "all" : "not all"; if (l.media !== on) l.media = on; }
   function wear(which) {
+    if (which === "desk" && face === "landing" && window.rxtCrossing) try { window.rxtCrossing(); } catch (e) {}       // just signed in: the rosette rolls out into the desk's lines (look/crossing.js)
     face = which;
     var links = document.querySelectorAll("link[data-for]"), desk = document.querySelector('link[data-for="desk"]');
     Array.prototype.forEach.call(links, dress);
@@ -35,6 +36,9 @@
     if (known || still || window.sessionStorage.getItem("rxt-loaded")) d.classList.add("no-loader");
     else { window.sessionStorage.setItem("rxt-loaded", "1"); d.classList.add("loader-on"); }
     if (!known && !still) d.classList.add("will-print");   // the opening is printed in passes (look/opening.js); without it everything shows
+    // can this device draw the living lines below the opening in 3D? (look/living.js)
+    var net = navigator.connection || {};
+    if (!still && window.WebGL2RenderingContext && !net.saveData && (navigator.deviceMemory || 4) > 2) d.classList.add("lively");
   } catch (e) { d.classList.add("no-loader"); }
 
   // The opening's plates start on their way at once for a visitor; someone already signed in never downloads them (their pictures are lazy and the opening is not shown).
@@ -52,13 +56,21 @@
     s.src = src;
     document.head.appendChild(s);
   }
-  var LANDING = ["/look/opening.js", "/story.js", "/handover.js", "/lando.js", "/reels.js", "/look/sections.js"];
+  var LANDING = ["/look/opening.js", "/story.js", "/handover.js", "/lando.js", "/reels.js", "/look/sections.js", "/look/thread.js"];
+  // The living lines come last, on a low priority: the page is up and working before them. A device that can't draw them keeps the page's own drawings.
+  function lines() {
+    if (!d.classList.contains("lively")) return;
+    ["/look/living.js", "/look/engraving.js", "/look/scenes.js", "/vendor/three-0.169.js"].forEach(function (src) { var l = document.createElement("link"); l.rel = "modulepreload"; l.href = src; l.setAttribute("fetchpriority", "low"); document.head.appendChild(l); });
+    var s = document.createElement("script"); s.type = "module"; s.async = false; s.src = "/look/living.js"; document.head.appendChild(s);
+  }
   window.rxtParts = {
     wear: wear,
     landing: function () {
       if (done.landing) return;
       done.landing = true;
       LANDING.forEach(function (src) { add(src); });
+      lines();
+      setTimeout(function () { add("/look/crossing.js"); }, 3200);       // for the moment after signing in; long after everything a visitor needs
     },
   };
   if (!known) {

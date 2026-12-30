@@ -1230,6 +1230,81 @@
       <p class="rc-ends" aria-hidden="true"><span>${esc(dayLabel(whereDay(m[0].p)))}</span><span>${esc(dayLabel(whereDay(m[m.length - 1].p)))}</span></p>` };
   }
 
+  // ---- Your reach landscape: another look at numbers this page has already loaded; nothing new is asked for, kept or sent.
+  // A post stands at the day and the hour it went out, as high as the people it had reached about three days later. A post measured sooner or later than
+  // that can't stand beside the others, so it is named and not drawn. look/land.js draws the land; the flat chart and every word are made here.
+  const land = { view: "land", id: "" };       // what you were looking at, while the site is open
+  const DAYS3 = [2.5, 4], WEEK = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+  const dayTime = (day) => new Date(`${day}T06:30:00Z`), weekDay = (day) => `${WEEK[local(dayTime(day)).getUTCDay()]} ${fmtDate(dayTime(day), false)}`;
+  function landOf(files) {
+    const log = new Map((files.published || []).map((p) => [String(p.media_id || folderOf(p)), p])), every = [], now = Date.now();
+    const put = (id, at, r, state, p, m) => { const t = Date.parse(at); if (!t || t > now) return; const d = new Date(t);
+      every.push({ id, at: t, day: localDay(d), min: localMinutes(d), r, state, hand: !p, key: p ? folderOf(p) : "", what: cap((p || m).format || "post"), age: m ? m.age_days : 0,
+        topic: ((p && p.topic) || (m && m.topic) || String((m && m.caption) || "").split("\n").map((x) => x.trim()).find((x) => x && x[0] !== "#") || "A post without words").slice(0, 110),
+        link: m && /^https:\/\/(www\.)?instagram\.com\//.test(m.permalink || "") ? m.permalink : "" }); };
+    Object.values(files.insights || {}).forEach((m) => { const r = m.metrics ? m.metrics.reach : null, known = Number.isFinite(r); put(String(m.media_id), m.posted_at, known ? r : null, !known ? "none" : m.age_days >= DAYS3[0] && m.age_days < DAYS3[1] ? "in" : "late", log.get(String(m.media_id)), m); });
+    log.forEach((p, id) => { if (!(files.insights || {})[id]) put(id, p.at, null, now - Date.parse(p.at) < 4.5 * 864e5 ? "wait" : "none", p); });
+    every.sort((a, b) => a.at - b.at);
+    const fair = every.filter((p) => p.state === "in"), from = (fair[0] || every.find((p) => p.state === "wait") || { day: localDay() }).day, posts = every.filter((p) => p.day >= from), days = [];
+    for (let t = dayTime(from).getTime(), end = localDay(); days.length < 800; t += 864e5) { const day = new Date(t).toISOString().slice(0, 10); if (day > end) break; days.push(day); }
+    posts.forEach((p, i) => { p.i = i; p.d = days.indexOf(p.day); });
+    const max = Math.max(1, ...fair.map((p) => p.r)); let step = 1; for (let k = 1; max / step > 4; k *= 10) for (const x of [1, 2, 5]) if (max / step > 4) step = x * k;
+    return { days, posts, max, step, fair: fair.length, early: every.length - posts.length };
+  }
+  const landSays = { in: (p) => `${num(p.r)} people in 3 days`, wait: () => "not measured yet", late: (p) => `${num(p.r)} people, but measured after ${Math.round(p.age)} days`, none: () => "no number came back" };
+  const landWho = (p) => (p.hand ? "posted by hand" : "posted by the bot"), landWhen = (p) => `${weekDay(p.day)}, ${localHM(new Date(p.at))}`;
+  function landCard(p, day) {
+    if (!p) return `<p class="lc-n lc-word">No post</p><p class="lc-t">Nothing went out on this day, so its ridge is flat.</p><p class="lc-w">${esc(weekDay(day))}</p>`;
+    const due = () => weekDay(localDay(new Date(p.at + 3 * 864e5)));
+    return `${p.state === "in" ? `<p class="lc-n">${engraved(num(p.r))} <span>people<br>in 3 days</span></p>` : `<p class="lc-n lc-word">${p.state === "wait" ? "Not measured yet" : p.state === "late" ? "Measured late" : "No number"}</p>`}
+      <p class="lc-t">${esc(p.topic)}</p>
+      ${p.state === "in" ? "" : `<p class="lc-m">${p.state === "wait" ? `Its number comes about 3 days after it went out, around ${esc(due())}.` : p.state === "late" ? `It had reached ${num(p.r)} people after ${Math.round(p.age)} days, so it can't stand beside the others.` : "The bot could not measure this one."}</p>`}
+      <p class="lc-w">${esc(landWhen(p))}<br>${esc(p.what)}, ${landWho(p)}</p>
+      ${p.key ? '<button type="button" class="btn-quiet lc-open">Open the post</button>' : p.link ? `<a class="btn-quiet lc-open" href="${esc(p.link)}" target="_blank" rel="noopener noreferrer">See it on Instagram</a>` : ""}`;
+  }
+  function showLand(el, d, open) {
+    if (!el) return;
+    const card = el.querySelector(".land-card"), flat = el.querySelector(".land-flat"), { posts, days, max, step } = d;
+    const ticks = Array.from({ length: Math.floor(max / step) + 1 }, (_, i) => i * step);
+    el.classList.toggle("bare", !d.fair);
+    el.querySelector(".land-key").innerHTML = [posts.some((p) => p.hand) && '<span><i class="lk hand"></i>Posted by hand, not by the bot</span>', posts.some((p) => p.state !== "in") && '<span><i class="lk wait"></i>No 3-day number yet</span>',
+      d.early && `<span>${plural(d.early, "older post")} ${d.early === 1 ? "was" : "were"} measured later than 3 days, so ${d.early === 1 ? "it is" : "they are"} left out.</span>`].filter(Boolean).join("");
+    flat.innerHTML = `<div class="lf-scale" aria-hidden="true"><em>people</em>${ticks.map((v) => `<span style="--v:${(v / max).toFixed(4)}">${num(v)}</span>`).join("")}</div>
+      <ol class="lf-days" aria-label="People reached in 3 days, post by post. The arrow keys move from post to post.">${days.map((day, i) => `<li><span class="lf-day">${WEEK[local(dayTime(day)).getUTCDay()]} <b>${Number(day.slice(8))}</b></span><div class="lf-bars">${posts.filter((p) => p.d === i).map((p) => `<button type="button" class="lf-bar${p.hand ? " hand" : ""}${p.state === "in" ? "" : " no"}" data-i="${p.i}" tabindex="-1" style="--h:${p.state === "in" ? (p.r / max).toFixed(4) : 0}" aria-label="${esc(`${cap(landSays[p.state](p))}. ${landWhen(p)}. ${p.topic}. ${cap(landWho(p))}`)}"><i></i></button>`).join("")}</div></li>`).join("")}</ol>`;
+    card.innerHTML = `<div class="lc-say"></div>${d.fair && posts.length > 1 ? '<div class="lc-go"><button type="button" data-step="-1" aria-label="Earlier post"></button><button type="button" data-step="1" aria-label="Later post"></button></div>' : ""}`;
+    const rail = flat.querySelector(".lf-days"), bars = [...flat.querySelectorAll(".lf-bar")], say = card.querySelector(".lc-say"), steps = [...card.querySelectorAll("[data-step]")];
+    const pick = (i, { day = null, from = "" } = {}) => {
+      const p = i === null ? null : posts[i]; el._land.at = p ? p.i : null; el._land.day = p ? p.d : days.indexOf(day); land.id = p ? p.id : "";
+      bars.forEach((b, k) => { b.tabIndex = k === i ? 0 : -1; if (k === i) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current"); });
+      const of = String(p ? `${p.id}|${p.state}|${p.r}` : day), now = el._land.at, on = el._land.day;
+      if (say._of !== of) {
+        say._of = of; say.setAttribute("aria-live", from === "step" || from === "land" ? "polite" : "off"); say.innerHTML = landCard(p, day);      // the bars say their own words to a screen reader
+        const o = say.querySelector("button.lc-open"); if (o) o.onclick = () => open(p.key);
+        if (from && window.rxtRoll && say.querySelector(".eng")) window.rxtRoll(say.querySelector(".eng"), true);
+      }
+      steps.forEach((b) => { const s = Number(b.dataset.step), to = now === null ? (s < 0 ? posts.filter((x) => x.d < on).pop() : posts.find((x) => x.d > on)) : posts[now + s]; b.setAttribute("aria-disabled", !to); b.onclick = () => to && pick(to.i, { from: "step" }); });
+      if (from !== "flat" && i !== null && el.dataset.view === "flat") { const b = bars[i], x = b.getBoundingClientRect(), r = rail.getBoundingClientRect(); if (x.left < r.left + 8 || x.right > r.right - 8) rail.scrollLeft += x.left - r.left - r.width / 2; }
+      if (from !== "land" && el._draw) el._draw.picked(from);
+    };
+    el._land = { ...d, ticks, names: ticks.map(num), pick, at: null, day: -1 };
+    bars.forEach((b, i) => { b.onclick = () => pick(i, { from: "flat" }); });
+    rail.onclick = (e) => {                        // a bar is narrower than a finger: the nearest one to the tap is meant
+      if (e.target.closest(".lf-bar")) return; let best = null, near = 30;
+      bars.forEach((b, i) => { const r = b.getBoundingClientRect(), x = Math.abs(e.clientX - (r.left + r.right) / 2); if (x < near) { near = x; best = i; } }); if (best !== null) pick(best, { from: "flat" });
+    };
+    rail.onkeydown = (e) => { const to = { ArrowLeft: el._land.at - 1, ArrowRight: el._land.at + 1, Home: 0, End: posts.length - 1 }[e.key]; if (to === undefined || !bars[to]) return; e.preventDefault(); pick(to, { from: "flat" }); bars[to].focus(); };
+    el.querySelectorAll(".land-seg button").forEach((b) => { b.onclick = () => { if (el.dataset.view !== b.dataset.v) el._view(b.dataset.v); }; });
+    el._view = (v) => { land.view = el.dataset.view = v; el.querySelectorAll(".land-seg button").forEach((b) => { const on = b.dataset.v === v; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); }); if (v === "flat") { rail.scrollLeft = rail.scrollWidth; if (el._land.at !== null) pick(el._land.at, { from: "view" }); } if (el._draw) el._draw.view(v); };
+    if (d.fair) {
+      const newest = posts.filter((p) => p.state === "in").pop().d, was = posts.find((p) => p.id === land.id);      // to begin with: the tallest of the last few days that have their number
+      pick((was || posts.filter((p) => p.state === "in" && p.d > newest - 5).reduce((a, b) => (b.r > a.r ? b : a))).i); if (el.dataset.view === "flat") rail.scrollLeft = rail.scrollWidth;
+    } else {
+      const w = posts.find((p) => p.state === "wait");
+      say.innerHTML = `<p class="lc-n lc-word">The land is still flat</p><p class="lc-t">${w ? `The first peak rises around ${esc(weekDay(localDay(new Date(w.at + 3 * 864e5))))}, three days after “${esc(w.topic)}” went out.` : "A peak rises three days after a post goes out, when the bot counts the people it reached."}</p>${w || !canPost() ? "" : '<a class="btn" href="#/new">Make a new post</a>'}`;
+    }
+    if (el._draw) el._draw.data();
+  }
+
   // A switch shows at once that it is being set. It only turns over when the server has said yes and the page is drawn again.
   const asking = (b, on = true) => { b.toggleAttribute("data-asking", on); if (on) b.setAttribute("aria-busy", "true"); else b.removeAttribute("aria-busy"); };
   const fans = (n) => { const el = $("#followers"); if (el) { el.style.setProperty("--n", num(n).length); el.textContent = el.dataset.t = num(n); } };
@@ -1316,6 +1391,13 @@
           <input type="range" class="sr-only" id="day-pull" min="0" max="1439" step="15" value="${now}" aria-label="Look back through today" aria-valuetext="${localHM(new Date())}"></div>
         <div class="coupons" style="--n:${cells.length || 1}">${coupons}</div>
         <div class="td-under"><p>${extras.length ? `Plus ${plural(extras.length, "extra post")} made with "Post anyway".` : `Times are in ${tzLabel()}. ${esc(o.brand || "RXT")}${o.handle ? `, ${esc(o.handle)}` : ""}.`}</p><a class="btn-quiet" href="#/slots">${canPost() ? "Change slots" : "See the slot plan"}</a></div>
+      </section>
+      <section class="land" id="land" data-view="${land.view}" aria-labelledby="land-h">
+        <div class="land-say"><h2 id="land-h">Your reach landscape</h2><p>Each ridge is a day. Each peak is a post, as high as the people it reached in 3 days.</p></div>
+        <div class="seg land-seg" role="group" aria-label="How to show your reach">${[["land", "Landscape"], ["flat", "Flat chart"]].map(([k, l]) => `<button type="button" data-v="${k}" class="${land.view === k ? "on" : ""}" aria-pressed="${land.view === k}">${l}</button>`).join("")}</div>
+        <div class="land-view"><div class="land-draw" aria-hidden="true"></div><div class="land-flat"></div></div>
+        <div class="land-card"></div>
+        <p class="land-key"></p>
       </section>
       <dl class="td-facts">
         <div class="td-last"><dt>Last post</dt><dd><b>${lastPost ? esc(ago(lastPost.at)) : "None yet"}</b> <span>${lastPost ? esc(lastPost.topic) : ""}</span></dd></div>
@@ -1441,6 +1523,7 @@
       $("#note")._open = (at) => openNote(made, files, o.schedule, at);
       $("#note-open").onclick = () => openNote(made, files, o.schedule);
       $("#note-count").textContent = made.length ? noteCount(made) : "No posts yet";
+      showLand($("#land"), landOf(files), (key) => { const p = list.find((x) => folderOf(x) === key); if (p) openPost(p, files, { list }); });
       $("#reach").innerHTML = `<dt>${reach.n > 1 ? `Reach of the last ${reach.n} measured posts` : "Reach"}</dt><dd>${reach.html}</dd>`;
       page.querySelectorAll("[data-cover]").forEach((b) => {
         b.innerHTML = thumbs.img(mediaFor({ folder: b.dataset.cover }, files)[0]);

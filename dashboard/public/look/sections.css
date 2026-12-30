@@ -16,6 +16,22 @@ body.landing :is(.chapter, .reels, .stats) { max-width: none; }
 .reels { --above-sheet: var(--note); } .chapter--formula { --above-sheet: var(--plate-green); } .chapter--routine { --above-sheet: var(--note); }
 .chapter--label { --above-sheet: #a5562c; } .chapter--cta { --above-sheet: var(--plate-night); } .stats { --above-sheet: var(--note); }
 
+/* ---------------------------------------------------------------- the living lines (look/living.js, look/sheets.js): each canvas lies on the sheet it is printed on, under the words, so it scrolls with it */
+canvas.lines { position: absolute; left: 0; top: 0; z-index: 0; display: block; width: 100%; max-width: none; pointer-events: none; transition: opacity 0.6s linear; }
+:is(.reels, .hero-more) > canvas.lines { z-index: -1; }
+canvas.lines.leaving { opacity: 0; }
+canvas.lines.lathe { width: auto; z-index: -1; } .handover-art > canvas.lines.lathe { z-index: 0; }
+@media print { canvas.lines { display: none; } }
+/* the places of the line sculptures (look/sculptures.js). .statue is the way a sculpture has on its sheet, its <i> the stage that stands still for a while on the way.
+   A device that can't draw them gets a still picture on the same stage */
+.statue { position: relative; z-index: -1; pointer-events: none; }
+.statue > i { display: block; position: relative; height: 100%; background: center / contain no-repeat; }
+.statue--reel { height: 74svh; margin: 26px 0 -56px; } .statue--reel > i { background-size: auto 78%; }
+:is(.statue--approve, .statue--learn) { --tall: min(70svh, 660px); position: absolute; width: calc((100vw - var(--bed) * 0.8) / 2 + 6px); top: calc((100svh - var(--header-h)) * -0.66 + 330px); }
+.statue--approve { left: calc((100vw + var(--bed) * 0.8) / 2 - var(--edge) - 10px); bottom: calc((100svh - var(--header-h)) * -0.2 + 36px); }
+.statue--learn { left: calc(var(--edge) + var(--col) - 100vw); bottom: 0; }
+:is(.statue--approve, .statue--learn) > i { position: sticky; top: calc(var(--header-h) + (100svh - var(--header-h) - var(--tall)) / 2); height: var(--tall); background-size: 66% auto; background-position: 34% 38%; } .statue--learn.statue > i { background-size: 78% auto; background-position: 62% 74%; }
+
 body.landing .eyebrow { display: block; margin: 0 0 clamp(18px, 2.2vw, 34px); font: 500 var(--size-data)/1.4 var(--face-data); letter-spacing: 0; text-transform: none; color: inherit; }
 body.landing .eyebrow::before, body.landing .eyebrow::after { display: none; }
 body.landing .eyebrow-no { margin-right: 0.9em; font: inherit; font-style: normal; color: var(--mark, var(--plate-red)); }
@@ -86,6 +102,22 @@ body.landing.story-on .reels-head[data-reveal] { opacity: 1; transform: none; }
 .reel-time { font-family: var(--face-data); }
 .reels-hush { background: #062a1d; }
 
+/* ---------------------------------------------------------------- the gold thread (look/thread.js): a line in the paper, and the windows where it comes to the surface */
+.thread { position: absolute; left: 0; top: 0; z-index: 0; width: 100%; height: 0; pointer-events: none; --groove: rgba(127, 82, 16, 0.5); --rim: #7f5210; --wide: 6px; }
+.thread svg { position: absolute; left: 0; top: 0; overflow: visible; max-width: none; } .thread path { fill: none; stroke: var(--groove); stroke-width: 1.1; }
+.thread i {
+  position: absolute; left: 0; top: 0; display: block; height: var(--wide); margin-top: calc(var(--wide) / -2); opacity: 0; transition: opacity 0.28s linear;
+  background: linear-gradient(rgba(255, 250, 230, 0.75) 0 1px, transparent 1.4px calc(100% - 1.4px), rgba(60, 36, 6, 0.45) calc(100% - 1px)), linear-gradient(100deg, #a8741f, #e3bd6c 22%, #f6e7b4 34%, #c98a35 52%, #8fae78 70%, #e3bd6c 84%, #a5762a);
+}
+.thread i.on { opacity: 1; }
+:is(.hero-more, .reels, .chapter--routine, .handover-stage) > .thread { --groove: rgba(227, 189, 108, 0.42); } .chapter--label > .thread { --groove: rgba(60, 36, 6, 0.5); }
+.chapter--label > .thread i { box-shadow: 0 0 0 0.8px rgba(60, 36, 6, 0.55); }
+.thread-end { position: absolute; left: 0; top: 0; z-index: 1; width: 100%; height: 100%; overflow: hidden; pointer-events: none; }
+.thread-end path { fill: none; } .thread-end .a { stroke: #a5762a; } .thread-end .b { stroke: #dcb45f; } .thread-end .c { stroke: #fdf4d2; }
+.thread-rule { position: absolute; left: var(--edge); right: var(--edge); bottom: 0.9px; z-index: 1; height: 2.8px; pointer-events: none; transform: scaleX(0); transform-origin: 0 0; background: linear-gradient(90deg, #a8741f, #e3bd6c 18%, #f6e7b4 30%, #c98a35 48%, #8fae78 64%, #e3bd6c 82%, #c98a35); }
+body:not(.landing) .thread-rule { display: none; }
+@media (max-width: 900px) { .thread { --wide: 4px; } }
+
 /* ---------------------------------------------------------------- 01 the formula: five denominations under a lamp */
 body.landing .chapter.chapter--formula { padding: 0; background: var(--note); color: var(--ink); overflow: clip; }
 .chapter--formula::before {
@@ -107,6 +139,12 @@ body.landing .weights > div { position: relative; padding: 0 !important; border:
 .den .cut { width: 82%; margin-left: 2%; }
 .den dt { order: 2; width: 100%; margin-top: clamp(12px, 1.6vw, 26px); padding: 0; text-align: center; font: 450 clamp(20px, 1.9vw, 34px)/1.1 var(--face-text) !important; letter-spacing: 0; text-transform: none; color: var(--ink); }
 .sheets-live .den .lathe { transform: rotate(calc((1 - var(--in, 1)) * -70deg)) scale(calc(0.8 + 0.2 * var(--in, 1))); }
+
+/* the sheet darkens while the lamp is lit: one still shade, held in place on the screen by the browser, lighter in the middle. Every word keeps its contrast */
+.dusk { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.dusk i { position: sticky; top: 0; display: block; height: 100vh; height: 100svh; opacity: 0; background: radial-gradient(120% 90% at 50% 45%, rgba(38, 40, 18, 0.09), rgba(38, 40, 18, 0.3)); will-change: opacity; }
+/* the living lines wind up the five rosettes; each one's own drawing takes over when it has come to rest (look/sheets.js) */
+.chapter--formula.is-lathed > .formula-in .den .lathe { transform: none; opacity: var(--rest, 0); }
 
 /* the lamp: a round window over a copy of the sheet, on the dark paper with everything that glows. Only the window and the copy move,
    both by transform, so nothing is painted again while it goes */
@@ -157,6 +195,13 @@ body.landing .step-link { position: relative; display: inline-flex; align-items:
 body.landing .step-link::before { display: none; } .step-link::after { content: ""; width: 12px; height: 12px; margin-left: 10px; background: currentColor; clip-path: polygon(0 45%, 78% 45%, 48% 12%, 57% 4%, 100% 50%, 57% 96%, 48% 88%, 78% 55%, 0 55%); }
 body.landing .step-link:hover { background: var(--light); color: #12261c; border-color: var(--light); } body.landing .step-link:active { translate: 0 1px; }
 .chapter--routine :focus-visible { outline: 2.5px solid var(--thread); outline-offset: 5px; }
+
+/* the pattern behind the post: held in place with it by the browser. The words keep a clear patch of the sheet that scrolls with them */
+.lathe-bed { position: sticky; z-index: -1; top: calc(var(--header-h) + (100svh - var(--header-h) - var(--bed)) / 2 - 2px); height: var(--bed); pointer-events: none; }
+.printing.is-lathed .steps-list li::before {
+  content: ""; display: block; position: absolute; z-index: -1; left: -14px; right: -14px; top: calc(var(--say-top, 0px) - 8px); height: calc(var(--say, 0px) + 22px); width: auto; margin: 0; transform: none; border: 0; border-radius: 0;
+  background: var(--plate-green); box-shadow: 0 0 30px 26px var(--plate-green); opacity: 1;
+}
 
 /* ---------------------------------------------------------------- the foil strip */
 .band { overflow: clip; padding: clamp(26px, 4vw, 60px) 0 clamp(30px, 4.4vw, 66px); background: #b9862f; color: #12261c; isolation: isolate; }
@@ -236,6 +281,10 @@ body.landing .chapter--cta .cta-title .h-serif { display: block; width: max-cont
 body.landing .chapter--cta .cta-actions { position: relative; z-index: 2; width: auto; margin-top: clamp(22px, 3svh, 40px); display: flex; flex-direction: column; align-items: center; gap: 20px; }
 body.landing .chapter--cta .btn-solid { height: 62px; padding: 0 22px 0 28px; } body.landing .chapter--cta .btn-ghost { height: 50px; padding: 0 24px; }
 
+/* with the living lines, the canvas carries this whole sheet: the ground, the note and the last rosette */
+.chapter--cta.is-lathed .finale { display: none; } .lathe-on .stats { --above-sheet: var(--plate-green); }
+.chapter--handover.is-lathed .handover-rosette { visibility: hidden; }
+
 /* ---------------------------------------------------------------- the foot of the sheet */
 body.landing .stats { display: flex; justify-content: space-between; gap: 10px 32px; padding: 44px var(--edge) max(34px, env(safe-area-inset-bottom)); border: 0; background: var(--plate-green); color: var(--light); font: 500 var(--size-data)/1.4 var(--face-data); letter-spacing: 0; text-transform: none; }
 body.landing .stat b { font-weight: 500; color: var(--thread); }
@@ -261,8 +310,18 @@ body.landing .stat b { font-weight: 500; color: var(--thread); }
   body.landing .chapter.chapter--routine { padding: 62px 0 40px; }
   .printing { --bed: calc(54svh - 30px); --col: calc(100vw - 40px); display: block; margin-top: 30px; } .bed { z-index: 2; top: 62px; height: calc(var(--bed) + 30px); padding: 14px 0 16px; } .proof, .sheets-live .bed::before { height: var(--bed); box-shadow: 4px 5px 0 -1px #cfc19d, 5px 6px 0 -1px #0a3a29, 9px 11px 0 -2px #d9cca9, 10px 12px 0 -2px #0a3a29; }
   .sheets-live .bed::before { top: calc(14px + var(--bed) / 2); }
+  .lathe-bed { top: 62px; height: calc(var(--bed) + 30px); margin-bottom: calc((var(--bed) + 30px) * -1); }
   .bed::after { content: ""; position: absolute; z-index: -1; inset: -2px 0 -26px; background: linear-gradient(var(--plate-green) calc(100% - 26px), rgba(11, 74, 51, 0)); }
-  body.landing .steps-list li, body.landing .steps-list li:nth-child(even) { width: auto; min-height: 58svh; margin: 0 20px; padding: 26px 0 0; } body.landing .steps-list li:last-child { min-height: 46svh; }
+  body.landing .steps-list li, body.landing .steps-list li:nth-child(even) { width: auto; min-height: 58svh; margin: 0 20px; padding: 26px 0 0; }
+  .statue--reel { height: 64svh; margin: 10px 0 -34px; } .statue--reel > i { background-size: auto 66%; }
+  /* on a phone nothing stands in the narrow strip under the post. The stamp comes down on the post itself, on its red seal (.statue-over, laid over the bed by look/sculptures.js); as a still picture it stands under its words.
+     Buddy and his coins stand on the foil strip where the steps end: the bed lets go --stand sooner, so the post never passes over them */
+  .chapter--routine { --stand: min(68vw, 46svh, 400px); } body.landing .chapter.chapter--routine { padding-bottom: 0; } .bed { margin-bottom: var(--stand); } .printing .steps-list { margin-top: calc(var(--stand) * -1); }
+  :is(.statue--approve, .statue--learn) { position: relative; inset: auto; left: -20px; width: 100vw; height: var(--stand); margin-top: 18px; } :is(.statue--approve, .statue--learn) > i { position: relative; top: 0; height: 100%; background-size: auto 92%; background-position: 50% 50%; } .statue--learn.statue > i { background-size: auto 88%; background-position: 50% 100%; }
+  body.landing .steps-list li:last-child { min-height: 0; }
+  .statues-live .statue--approve { display: none; }
+  .statues-live body.landing .steps-list li:nth-child(3) { min-height: 78svh; } .statues-live .proof:not(.is-sealed) .pass--approve { visibility: hidden; }
+  .statue-over { position: absolute; z-index: 3; left: 0; top: 0; width: 100%; height: 100%; }
   body.landing .steps-list h3 { font-size: 58px; margin-top: 6px; } body.landing .steps-list p { font-size: 20px; max-width: 32ch; } body.landing .step-link { margin-top: 16px; }
 
   .band-row--serif { font-size: 62px; } .band-row--caps { font-size: 25px; }
@@ -291,9 +350,13 @@ body.landing .stat b { font-weight: 500; color: var(--thread); }
 /* ---------------------------------------------------------------- less motion: every sheet finished and still */
 @media (prefers-reduced-motion: reduce) {
   .band::before { animation: none; }
-  .bed { position: static; height: auto; padding: 0; } .proof { height: auto; width: min(76vw, 520px); }
+  .bed { position: static; height: auto; margin: 0; padding: 0; } .proof { height: auto; width: min(76vw, 520px); } .printing .steps-list { margin-top: 0; }
   .printing { display: block; } body.landing .steps-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px 32px; padding: 60px var(--edge) 0; } body.landing .steps-list li:nth-child(n) { width: auto; min-height: 0; margin: 0; padding: 0; } body.landing .steps-list h3 { font-size: 54px; }
+  :is(.statue--approve, .statue--learn) { position: relative; inset: auto; left: 0; width: auto; height: 300px; margin-top: 26px; } :is(.statue--approve, .statue--learn) > i { position: relative; top: 0; height: 100%; } .statue:is(.statue--approve, .statue--learn) > i { background-size: contain; background-position: 0 50%; }
   body.landing .rx-label { padding-bottom: 60px; }
   body.landing .chapter.chapter--handover { height: 100svh; min-height: 640px; } .handover-stage { height: 100%; }
 }
-@media print { .lamp, .finale, .band, .roller { display: none; } }
+@media (max-height: 520px) { .statue, .statue-over { display: none; } }
+@media (prefers-reduced-motion: reduce) and (max-width: 900px) { body.landing .chapter.chapter--routine { padding-bottom: 40px; } }
+@media (max-height: 520px) and (max-width: 900px) { .chapter--routine { --stand: 0px; } body.landing .chapter.chapter--routine { padding-bottom: 40px; } }
+@media print { .lamp, .finale, .band, .roller, .statue { display: none; } }

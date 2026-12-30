@@ -593,6 +593,16 @@
     var who = $("#me .who"), name = who && $(".name", who);
     if (name && !$(".seal", who)) { var c = make("canvas", "seal"); c.dataset.seal = name.textContent; who.appendChild(c); }
   }
+  // The reach landscape is fetched when it is about to be seen. Where it can't be drawn at all, the flat chart shows the same numbers.
+  var land = null;
+  function ground() {
+    var el = $("#land"); if (!el || !el._land || el._near || !window.IntersectionObserver) { if (el && el._land && !window.IntersectionObserver && el._view) el._view("flat"); return; }
+    el._near = new IntersectionObserver(function (l) {
+      if (!l[l.length - 1].isIntersecting) return; el._near.disconnect();
+      import("/look/land.js").then(function (m) { land = m; if (el.isConnected) m.start(el); }).catch(function () { if (el.isConnected && el._land.fair) el._view("flat"); });
+    }, { rootMargin: "80% 0px" }); el._near.observe(el);
+  }
+  onMode.push(function () { if (land) land.again(); });
   function dress() {
     if (!inApp()) return;
     if (!asked) { asked = true; ["note", "pages"].forEach(function (n) { var s = document.createElement("script"); s.async = false; s.src = "/look/" + n + ".js"; document.head.appendChild(s); }); }
@@ -613,6 +623,7 @@
     window.rxtSeals(); window.rxtWave();
     var prints = all(".fn-day button.fn"); if (prints.length && $("#fort-look") && prints[prints.length - 1].dataset.pic !== undefined && !$("#fort-look")._f) look(prints[prints.length - 1]);
     here();
+    ground();
     if (window.rxtDay) window.rxtDay();
     if (window.rxtPage) window.rxtPage();
   }
