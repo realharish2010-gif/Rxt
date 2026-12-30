@@ -30,7 +30,7 @@ canvas.lines.lathe { width: auto; z-index: -1; } .handover-art > canvas.lines.la
 :is(.statue--approve, .statue--learn) { --tall: min(70svh, 660px); position: absolute; width: calc((100vw - var(--bed) * 0.8) / 2 + 6px); top: calc((100svh - var(--header-h)) * -0.66 + 330px); }
 .statue--approve { left: calc((100vw + var(--bed) * 0.8) / 2 - var(--edge) - 10px); bottom: calc((100svh - var(--header-h)) * -0.2 + 36px); }
 .statue--learn { left: calc(var(--edge) + var(--col) - 100vw); bottom: 0; }
-:is(.statue--approve, .statue--learn) > i { position: sticky; top: calc(var(--header-h) + (100svh - var(--header-h) - var(--tall)) / 2); height: var(--tall); background-size: 86% auto; }
+:is(.statue--approve, .statue--learn) > i { position: sticky; top: calc(var(--header-h) + (100svh - var(--header-h) - var(--tall)) / 2); height: var(--tall); background-size: 66% auto; background-position: 34% 38%; } .statue--learn.statue > i { background-size: 78% auto; background-position: 62% 74%; }
 
 body.landing .eyebrow { display: block; margin: 0 0 clamp(18px, 2.2vw, 34px); font: 500 var(--size-data)/1.4 var(--face-data); letter-spacing: 0; text-transform: none; color: inherit; }
 body.landing .eyebrow::before, body.landing .eyebrow::after { display: none; }
@@ -314,7 +314,7 @@ body.landing .stat b { font-weight: 500; color: var(--thread); }
   .bed::after { content: ""; position: absolute; z-index: -1; inset: -2px 0 -26px; background: linear-gradient(var(--plate-green) calc(100% - 26px), rgba(11, 74, 51, 0)); }
   body.landing .steps-list li, body.landing .steps-list li:nth-child(even) { width: auto; min-height: 58svh; margin: 0 20px; padding: 26px 0 0; } body.landing .steps-list li:last-child { min-height: 46svh; }
   .statue--reel { height: 64svh; margin: 10px 0 -34px; } .statue--reel > i { background-size: auto 66%; }
-  :is(.statue--approve, .statue--learn) { position: relative; inset: auto; left: -20px; width: 100vw; height: calc(66svh - 62px); margin-top: 14px; } :is(.statue--approve, .statue--learn) > i { top: calc(54svh + 62px); height: calc(46svh - 62px); background-size: auto 88%; }
+  :is(.statue--approve, .statue--learn) { position: relative; inset: auto; left: -20px; width: 100vw; height: calc(66svh - 62px); margin-top: 14px; } :is(.statue--approve, .statue--learn) > i { top: calc(54svh + 62px); height: calc(46svh - 62px); background-size: auto 88%; background-position: 50% 50%; } .statue--learn.statue > i { background-size: auto 82%; background-position: 50% 50%; }
   body.landing .steps-list h3 { font-size: 58px; margin-top: 6px; } body.landing .steps-list p { font-size: 20px; max-width: 32ch; } body.landing .step-link { margin-top: 16px; }
 
   .band-row--serif { font-size: 62px; } .band-row--caps { font-size: 25px; }
@@ -345,7 +345,7 @@ body.landing .stat b { font-weight: 500; color: var(--thread); }
   .band::before { animation: none; }
   .bed { position: static; height: auto; padding: 0; } .proof { height: auto; width: min(76vw, 520px); }
   .printing { display: block; } body.landing .steps-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px 32px; padding: 60px var(--edge) 0; } body.landing .steps-list li:nth-child(n) { width: auto; min-height: 0; margin: 0; padding: 0; } body.landing .steps-list h3 { font-size: 54px; }
-  :is(.statue--approve, .statue--learn) { position: relative; inset: auto; left: 0; width: auto; height: 300px; margin-top: 26px; } :is(.statue--approve, .statue--learn) > i { position: relative; top: 0; height: 100%; background-size: contain; background-position: 0 50%; }
+  :is(.statue--approve, .statue--learn) { position: relative; inset: auto; left: 0; width: auto; height: 300px; margin-top: 26px; } :is(.statue--approve, .statue--learn) > i { position: relative; top: 0; height: 100%; } .statue:is(.statue--approve, .statue--learn) > i { background-size: contain; background-position: 0 50%; }
   body.landing .rx-label { padding-bottom: 60px; }
   body.landing .chapter.chapter--handover { height: 100svh; min-height: 640px; } .handover-stage { height: 100%; }
 }
