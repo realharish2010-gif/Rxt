@@ -1,4 +1,5 @@
 // ?v=390x844~.chapter--formula~0.4,...&dump=1&s=1 : the real landing page in frames, scrolled to a place in a section (in screens from its top), with the scenes of
+// still=1: as for a visitor who asked for less motion · flat=1: as on a device without WebGL. Otherwise with the scenes of
 // look/sheets.js running on a stand-in for WebGL: it shows the pictures drawn elsewhere (/zz-frames/<name>.webp), or with dump=1 prints what each scene was asked to draw
 (function () {
   var q = new URLSearchParams(location.search), s = Number(q.get("s") || 1), list = (q.get("v") || "390x844~.chapter--formula~0").split(","), left = list.length, out = [];
@@ -14,10 +15,10 @@
   setTimeout(function () { fetch("/index.html?" + Date.now()).then(function (r) { return r.text(); }).then(function (t) {
     list.forEach(function (x, n) {
       var p = x.split("~"), wh = p[0].split("x").map(Number), box = document.createElement("div"), f = document.createElement("iframe"); box.style.cssText = "flex:none;width:" + wh[0] * s + "px;height:" + wh[1] * s + "px;overflow:hidden"; f.width = wh[0]; f.height = wh[1]; f.style.cssText = "border:0;background:#fff;transform-origin:0 0;transform:scale(" + s + ")"; box.setAttribute("aria-hidden", "true"); f.setAttribute("aria-hidden", "true"); f.tabIndex = -1; box.appendChild(f); document.body.appendChild(box);
-      f.srcdoc = t.replace("<head>", '<head><base href="' + location.origin + '/">');
+      f.srcdoc = t.replace("<head>", '<head><base href="' + location.origin + '/">' + (q.has("still") ? '<script src="/zz-pre.js?q=still"><\/script>' : ""));
       setTimeout(function () {
         var w = f.contentWindow, d = w.document, el = d.querySelector(p[1]), to = 0, i = 0; w.zz = { name: p[3] || "", tag: (wh[0] < 901 ? "ph-" : "pc-"), rec: {} };
-        var m = d.createElement("script"); m.type = "module"; m.textContent = ""; m.src = "/zz-go.js?" + Date.now(); d.head.appendChild(m);
+        var m = d.createElement("script"); m.type = "module"; m.textContent = ""; m.src = "/zz-go.js?" + Date.now(); if (!q.has("still") && !q.has("flat")) d.head.appendChild(m);
         var goal = function () { return el.getBoundingClientRect().top + w.scrollY + Number(p[2]) * wh[1]; }, iv = setInterval(function () {
           i++; to = goal(); w.scrollTo(0, to * Math.min(1, i / 14)); if (i < 26) return; clearInterval(iv);
           setTimeout(function () { say({ at: x, y: Math.round(w.scrollY), page: d.documentElement.scrollHeight, rec: w.zz.rec, thread: cross(w), bad: presses(w), titles: [].map.call(d.querySelectorAll('[data-cut]'), function (h) { var c = h.querySelector('.cut'), b = c && c.getBoundingClientRect(); return (h.id || h.className) + (h.classList.contains('inked') ? ' inked ' : ' - ') + (b ? [b.left, b.top, b.width, b.height].map(Math.round) : ''); }), cls: d.documentElement.className }); }, 1500);
