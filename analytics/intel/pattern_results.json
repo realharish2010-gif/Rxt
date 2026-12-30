@@ -1,61 +1,11 @@
 {
  "schema": 1,
- "opening-line-speaks-straight-to-you": {
-  "reels": 5,
-  "estimate": 1.31,
-  "range80": [
-   0.88,
-   1.94
-  ],
-  "confidence": "low",
-  "verdict": "still testing"
- },
- "show-the-stages-from-raw-to-finished": {
-  "reels": 2,
-  "estimate": 1.28,
-  "range80": [
-   0.78,
-   2.11
-  ],
-  "confidence": "low",
-  "verdict": "still testing"
- },
- "open-on-something-that-needs-explaining": {
-  "reels": 3,
-  "estimate": 1.15,
-  "range80": [
-   0.73,
-   1.81
-  ],
-  "confidence": "low",
-  "verdict": "still testing"
- },
- "information-acted-out-as-live-drama": {
-  "reels": 6,
-  "estimate": 1.09,
-  "range80": [
-   0.75,
-   1.57
-  ],
-  "confidence": "low",
-  "verdict": "still testing"
- },
- "uncannily-specific-moment-viewers-recognise": {
-  "reels": 3,
-  "estimate": 0.99,
-  "range80": [
-   0.63,
-   1.55
-  ],
-  "confidence": "low",
-  "verdict": "still testing"
- },
- "one-way-contrasted-against-another": {
+ "last-moment-turn-flips-the-story": {
   "reels": 1,
-  "estimate": 1.09,
+  "estimate": 1.0,
   "range80": [
-   0.63,
-   1.9
+   0.57,
+   1.74
   ],
   "confidence": "low",
   "verdict": "still testing"
@@ -80,12 +30,52 @@
   "confidence": "low",
   "verdict": "still testing"
  },
- "last-moment-turn-flips-the-story": {
+ "one-way-contrasted-against-another": {
   "reels": 1,
-  "estimate": 1.0,
+  "estimate": 1.09,
   "range80": [
-   0.57,
-   1.74
+   0.63,
+   1.9
+  ],
+  "confidence": "low",
+  "verdict": "still testing"
+ },
+ "show-the-stages-from-raw-to-finished": {
+  "reels": 2,
+  "estimate": 1.28,
+  "range80": [
+   0.78,
+   2.11
+  ],
+  "confidence": "low",
+  "verdict": "still testing"
+ },
+ "uncannily-specific-moment-viewers-recognise": {
+  "reels": 3,
+  "estimate": 0.99,
+  "range80": [
+   0.63,
+   1.55
+  ],
+  "confidence": "low",
+  "verdict": "still testing"
+ },
+ "information-acted-out-as-live-drama": {
+  "reels": 6,
+  "estimate": 1.09,
+  "range80": [
+   0.75,
+   1.57
+  ],
+  "confidence": "low",
+  "verdict": "still testing"
+ },
+ "opening-line-speaks-straight-to-you": {
+  "reels": 5,
+  "estimate": 1.31,
+  "range80": [
+   0.88,
+   1.94
   ],
   "confidence": "low",
   "verdict": "still testing"
@@ -100,5 +90,15 @@
   "confidence": "low",
   "verdict": "still testing"
  },
- "updated": "2026-12-30T15:08:52+00:00"
+ "open-on-something-that-needs-explaining": {
+  "reels": 3,
+  "estimate": 1.15,
+  "range80": [
+   0.73,
+   1.81
+  ],
+  "confidence": "low",
+  "verdict": "still testing"
+ },
+ "updated": "2026-12-30T16:09:05+00:00"
 }
