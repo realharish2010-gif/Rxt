@@ -16,6 +16,13 @@ body.landing :is(.chapter, .reels, .stats) { max-width: none; }
 .reels { --above-sheet: var(--note); } .chapter--formula { --above-sheet: var(--plate-green); } .chapter--routine { --above-sheet: var(--note); }
 .chapter--label { --above-sheet: #a5562c; } .chapter--cta { --above-sheet: var(--plate-night); } .stats { --above-sheet: var(--note); }
 
+/* ---------------------------------------------------------------- the living lines (look/living.js, look/sheets.js): each canvas lies on the sheet it is printed on, under the words, so it scrolls with it */
+canvas.lines { position: absolute; left: 0; top: 0; z-index: 0; display: block; width: 100%; max-width: none; pointer-events: none; transition: opacity 0.6s linear; }
+:is(.reels, .hero-more) > canvas.lines { z-index: -1; }
+canvas.lines.leaving { opacity: 0; }
+canvas.lines.lathe { width: auto; z-index: -1; } .handover-art > canvas.lines.lathe { z-index: 0; }
+@media print { canvas.lines { display: none; } }
+
 body.landing .eyebrow { display: block; margin: 0 0 clamp(18px, 2.2vw, 34px); font: 500 var(--size-data)/1.4 var(--face-data); letter-spacing: 0; text-transform: none; color: inherit; }
 body.landing .eyebrow::before, body.landing .eyebrow::after { display: none; }
 body.landing .eyebrow-no { margin-right: 0.9em; font: inherit; font-style: normal; color: var(--mark, var(--plate-red)); }

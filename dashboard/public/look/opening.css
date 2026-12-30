@@ -127,17 +127,6 @@ html.pass-3 .coin:nth-of-type(2) { transition-delay: 0.09s; } html.pass-3 .coin:
 @keyframes show-plate { to { opacity: 1; clip-path: inset(0); scale: 1; } }
 .chapter--hero.on-wheel { cursor: grab; } .chapter--hero.turning { cursor: grabbing; }
 
-/* ---------------------------------------------------------------- the living lines (look/living.js): two canvases, each on the sheet it is printed on, so it scrolls with it.
-   One behind the portrait, held in place with it; one on the green sheet that follows, under its words */
-canvas.lines { position: absolute; left: 0; top: 0; z-index: 0; display: block; width: 100%; max-width: none; pointer-events: none; transition: opacity 0.6s linear; }
-:is(.reels, .hero-more) > canvas.lines { z-index: -1; }
-canvas.lines.leaving { opacity: 0; }
-canvas.lines.lathe { width: auto; z-index: -1; } .handover-art > canvas.lines.lathe { z-index: 0; }
-/* the lines carve the headline, so it stands still from the first moment */
-html.lively .chapter--hero h1 .appear--mask { animation: none; opacity: 1; clip-path: none; transform: none; }
-/* the same land, drawn once */
-.land-still { position: absolute; left: 0; top: 0; z-index: 1; width: 100%; height: 100vh; height: 100svh; pointer-events: none; opacity: calc(1 - var(--gone, 0)); }
-
 /* ---------------------------------------------------------------- the words */
 .chapter--hero .hero-copy { position: relative; display: block; z-index: auto; height: 100vh; height: 100svh; }
 .chapter--hero h1 { position: absolute; z-index: 4; left: var(--edge); top: calc(var(--header-h) + 6.4svh + 40px); display: block; margin: 0; color: inherit; font-weight: 400; }
@@ -257,4 +246,4 @@ html.loader-on body.landing .appear { animation-delay: calc(var(--d, 0.05s) + 0.
   .turn canvas, .hero-more .scroll-cue i::after { animation: none; }
   body.landing .chapter--hero .btn, .chapter--hero .btn-solid i { transition: none; }
 }
-@media print { .press, .ground, .lines, .land-still { display: none; } .chapter--hero { color: #000; } }
+@media print { .press, .ground { display: none; } .chapter--hero { color: #000; } }

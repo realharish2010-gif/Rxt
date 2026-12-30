@@ -5,7 +5,6 @@
 //  - scrolling calms the heartbeat to a straight line, opens the capsule and brings the portrait to the middle
 //  - the rosette turns under a finger or the mouse, and a tap opens or closes the capsule
 //  - three notes stay on the capsule while it moves (computers)
-// Where the browser can draw in 3D, look/living.js takes the living line over and stands it in a landscape; everything else here stays as it is.
 // People who ask for less motion get the finished print and a one-screen opening.
 (function () {
   "use strict";
@@ -95,7 +94,7 @@
   (function () { for (var i = 0; i < 200; i++) { var x = B0 + (B1 - B0) * i / 199, y = 0;
     [[-0.17, 0.12, 0.035], [-0.045, -0.2, 0.016], [0, 1, 0.017], [0.045, -0.42, 0.02], [0.2, 0.22, 0.05]].forEach(function (p) { y += p[1] * Math.exp(-Math.pow((x - p[0]) / p[2], 2)); });
     ONE[i] = y; } })();
-  function luck(n) { var s = Math.sin((((n % 32) + 32) % 32) * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); }   // the pattern comes round every 32 beats (look/engraving.js uses the same one)
+  function luck(n) { var s = Math.sin(n * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); }
   function pulse(x) {                                        // uneven on purpose: no two gaps and no two beats are the same
     var c = Math.floor(x / 0.92), y = 0;
     for (var n = c - 1; n <= c + 1; n++) { var d = x - (n * 0.92 + luck(n) * 0.5); if (d > B0 && d < B1) y += ONE[((d - B0) / (B1 - B0) * 199) | 0] * (0.62 + 0.75 * luck(n + 40)); }
@@ -126,13 +125,6 @@
     gb.restore();
   }
 
-  // what look/living.js needs to know to stand its lines round the portrait. taken: it draws the living line now · draw: called when the portrait has its place, so both always move together
-  var print = window.rxtPrint = { at: [0, 0, 1], calm: 1, time: 0.4, shown: 1, gone: 0, p: 0, taken: false, draw: null, seek: null, born: 0, running: false, sizes: function () { return { W: W, H: H, U: U, CX: CX, CY: CY, phone: phone, base: CY + side * 306 * U }; }, wake: function () { beat.style.visibility = print.taken ? "hidden" : ""; wake(); } };
-  function line(at, calm, time, shown) {
-    print.at = at; print.calm = calm; print.time = time; print.shown = shown;
-    if (!print.taken) drawBeat(at[0], at[1], at[2], calm, time, shown);
-  }
-
   // ------------------------------------------------------------ the loop
   var running = false, last = 0, clock = 0, odd = false, born = 0, scrollP = 0, open = 0, wantOpen = 0, spin = 0, speed = 0, mx = 0, my = 0, px = 0, py = 0;
   var REST = [[-100, 106, -24], [28, 190, 16], [-134, -176, 30], [158, 118, 8]];   // where each coin lies, from the middle of the portrait
@@ -153,13 +145,13 @@
   }
   function frame(now) {
     if (!running) return;
-    if (!onScreen || document.hidden || !landing()) { running = print.running = false; if (print.draw) print.draw(now); return; }
-    var dt = clamp((now - last) / 1000 || 0.016, 0, 0.05); last = now; clock = print.seek === null ? clock + dt : print.seek; print.seek = null;   // never backwards: after a long wait the browser hands out a frame time from before the wake
+    if (!onScreen || document.hidden || !landing()) { running = false; return; }
+    var dt = clamp((now - last) / 1000 || 0.016, 0, 0.05); last = now; clock += dt;   // never backwards: after a long wait the browser hands out a frame time from before the wake
     var k = function (s) { return 1 - Math.exp(-dt / s); };
     var want = clamp(-hero.getBoundingClientRect().top / (H * 0.8), 0, 1);
     scrollP += (want - scrollP) * k(0.09); open += (wantOpen - open) * k(0.24); px += (mx - px) * k(0.25); py += (my - py) * k(0.25);
     if (!turning) { spin += speed * dt; speed *= Math.exp(-dt / 0.9); }
-    var age = (now - born) / 1000, e = scrollP * scrollP * (3 - 2 * scrollP); print.p = scrollP;
+    var age = (now - born) / 1000, e = scrollP * scrollP * (3 - 2 * scrollP);
     // the passes, in the order a press lays them down
     if (done < 1) engrave(smooth(0.5, 1.75, age));
     if (age > 0.85) root.classList.add("pass-1");
@@ -167,17 +159,16 @@
     if (age > 1.75) root.classList.add("pass-3");
     if (age > 2.6 && root.classList.contains("will-print")) root.classList.remove("will-print");
     var gone = smooth(0.04, 0.3, want).toFixed(3);
-    if (gone !== frame.gone) { frame.gone = gone; print.gone = +gone; hero.style.setProperty("--gone", gone); hero.classList.toggle("words-gone", gone > 0.98); }
+    if (gone !== frame.gone) { frame.gone = gone; hero.style.setProperty("--gone", gone); hero.classList.toggle("words-gone", gone > 0.98); }
     // everything settles at 60; when only the heartbeat runs, half of that is plenty
     var busy = age < 2.6 || Math.abs(want - scrollP) > 0.0006 || Math.abs(wantOpen - open) > 0.002 || Math.abs(speed) > 0.4 || turning || Math.abs(mx - px) + Math.abs(my - py) > 0.004;
     odd = !odd;
-    if (busy || odd) { var at = pose(e, clock); line(at, Math.pow(1 - scrollP, 1.6), clock, smooth(0, 0.62, age)); spots(at); }
-    if (print.draw) print.draw(now);
+    if (busy || odd) { var at = pose(e, clock); drawBeat(at[0], at[1], at[2], Math.pow(1 - scrollP, 1.6), clock, smooth(0, 0.62, age)); spots(at); }
     requestAnimationFrame(frame);
   }
   function wake() {
     if (running || still() || !U || !onScreen || document.hidden || !landing()) return;
-    running = print.running = true; last = performance.now(); requestAnimationFrame(frame);
+    running = true; last = performance.now(); requestAnimationFrame(frame);
   }
 
   // ------------------------------------------------------------ hands on the print
@@ -234,10 +225,10 @@
     root.classList.toggle("print-live", !still());
     portrait.style.transform = ""; measure(); plates();
     if (still()) {                                           // the finished print, once
-      running = print.running = false; root.classList.remove("will-print"); hero.style.removeProperty("--gone"); hero.classList.remove("words-gone");
-      engrave(1); var at = pose(0, 0); print.p = print.gone = 0; line(at, 1, 0.4, 1); spots(at); return;
+      running = false; root.classList.remove("will-print"); hero.style.removeProperty("--gone"); hero.classList.remove("words-gone");
+      engrave(1); var at = pose(0, 0); drawBeat(at[0], at[1], at[2], 1, 0.4, 1); spots(at); return;
     }
-    if (again) { engrave(1); } else born = print.born = performance.now() + (root.classList.contains("loader-on") && !root.classList.contains("loader-done") ? 480 : 60);
+    if (again) { engrave(1); } else born = performance.now() + (root.classList.contains("loader-on") && !root.classList.contains("loader-done") ? 480 : 60);
     wake();
   }
   start(false);

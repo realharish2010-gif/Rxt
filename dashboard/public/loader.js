@@ -35,7 +35,7 @@
     if (known || still || window.sessionStorage.getItem("rxt-loaded")) d.classList.add("no-loader");
     else { window.sessionStorage.setItem("rxt-loaded", "1"); d.classList.add("loader-on"); }
     if (!known && !still) d.classList.add("will-print");   // the opening is printed in passes (look/opening.js); without it everything shows
-    // can this device draw the opening's lines in 3D? If so the headline stands still and the lines do the moving (look/living.js)
+    // can this device draw the living lines below the opening in 3D? (look/living.js)
     var net = navigator.connection || {};
     if (!still && window.WebGL2RenderingContext && !net.saveData && (navigator.deviceMemory || 4) > 2) d.classList.add("lively");
   } catch (e) { d.classList.add("no-loader"); }
@@ -56,11 +56,11 @@
     document.head.appendChild(s);
   }
   var LANDING = ["/look/opening.js", "/story.js", "/handover.js", "/lando.js", "/reels.js", "/look/sections.js", "/look/thread.js"];
-  // The engraved lines come last, on a low priority: the page is up and working before them. A device that can't draw them gets the same land, still.
+  // The living lines come last, on a low priority: the page is up and working before them. A device that can't draw them keeps the page's own drawings.
   function lines() {
-    var live = d.classList.contains("lively"), files = live ? ["/look/living.js", "/look/engraving.js", "/look/scenes.js", "/vendor/three-0.169.js"] : ["/look/still.js", "/look/scenes.js"];
-    files.forEach(function (src) { var l = document.createElement("link"); l.rel = "modulepreload"; l.href = src; l.setAttribute("fetchpriority", "low"); document.head.appendChild(l); });
-    var s = document.createElement("script"); s.type = "module"; s.async = false; s.src = files[0]; document.head.appendChild(s);
+    if (!d.classList.contains("lively")) return;
+    ["/look/living.js", "/look/engraving.js", "/look/scenes.js", "/vendor/three-0.169.js"].forEach(function (src) { var l = document.createElement("link"); l.rel = "modulepreload"; l.href = src; l.setAttribute("fetchpriority", "low"); document.head.appendChild(l); });
+    var s = document.createElement("script"); s.type = "module"; s.async = false; s.src = "/look/living.js"; document.head.appendChild(s);
   }
   window.rxtParts = {
     wear: wear,
