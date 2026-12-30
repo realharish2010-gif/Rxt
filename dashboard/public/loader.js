@@ -70,7 +70,7 @@
       done.landing = true;
       LANDING.forEach(function (src) { add(src); });
       lines();
-      if (!known) setTimeout(function () { add("/look/crossing.js"); }, 3200);       // for the moment after signing in; long after everything a visitor needs
+      setTimeout(function () { add("/look/crossing.js"); }, 3200);       // for the moment after signing in; long after everything a visitor needs
     },
   };
   if (!known) {
