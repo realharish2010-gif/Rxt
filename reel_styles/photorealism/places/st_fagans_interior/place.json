@@ -1,6 +1,6 @@
 {
  "title": "Modern museum lobby",
- "about": "soft overhead artificial lighting",
+ "about": "bright and calm, soft ceiling lamps, oak and white walls",
  "type": "museum",
  "dark": false,
  "made": "2026-12-30",
@@ -16,7 +16,7 @@
   "ground": [0.4659, 0.3117, 0.141],
   "lit": [0.15275, 0.08533, 0.02764]
  },
- "data": {"commit": "b73571eed694c0530d21460c3e0cb617237d0305", "file": "st_fagans_interior-1.bin", "sha256": "7a77070011be3d6f9aea13e7f8adcac175e763013417caa83c17ff54fbaa13ef", "bytes": 25466912},
+ "data": {"commit": "276b0d82f9d7c35615baf83fbd4b7348c7d7f9bc", "file": "st_fagans_interior-2.bin", "sha256": "22345b8bc8d293eb58af41223932027aea7076516bca14e96c1ff174d75888e4", "bytes": 26009632},
  "samples": [8, 8],
  "work": 0.3,
  "transparent": true,
@@ -50,9 +50,7 @@
   "ev": 0.22
  },
  "spots": {
-  "floor": {"about": "wooden floor with doors and ceiling lights", "mark": [2.856, 0.504], "az": 80, "view": [64, 96], "cam": [[-0.75, -1.5, 0.3], [0.2, 2.0, 2.1]], "room": 1.3, "gold": [1.29, 1.28, 1.09]},
-  "wall": {"about": "green wall and staircase in background", "mark": [1.0, -1.732], "az": 150, "view": [138, 162], "cam": [[-0.12, -0.7, 0.7], [0.35, 0.5, 1.6]], "room": 0.4, "gold": [1.08, 1.05, 0.89]},
-  "interior": {"about": "white interior with doors and screen", "mark": [2.222, 1.864], "az": 50, "view": [38, 62], "cam": [[-0.35, -0.7, 1.02], [0.22, 0.5, 1.53]], "room": 0.4, "gold": [1.29, 1.27, 1.08]},
-  "hallway": {"about": "hallway with reception desk and screen", "mark": [-1.671, 1.992], "az": -40, "view": [-52, -28], "cam": [[-0.35, -0.45, 0.7], [0.22, 0.5, 1.6]], "room": 0.4, "gold": [1.22, 1.12, 0.96]}
+  "reception": {"about": "white reception desk, red benches, oak doors", "mark": [-1.671, 1.992], "az": -40, "view": [-52, -28], "cam": [[-0.35, -0.45, 0.7], [0.22, 0.5, 1.6]], "room": 0.4, "gold": [1.22, 1.12, 0.96]},
+  "screen": {"about": "white wall with a screen, oak doors, a pillar", "mark": [2.222, 1.864], "az": 50, "view": [38, 62], "cam": [[-0.35, -0.05, 1.02], [0.22, 0.5, 1.53]], "room": 0.4, "gold": [1.29, 1.27, 1.08]}
  }
 }

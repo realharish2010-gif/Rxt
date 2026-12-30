@@ -327,6 +327,20 @@ class Measuring(unittest.TestCase):
         self.assertAlmostEqual(float(np.nanmedian(x)), 112 + 300 * there[0] / there[1], delta=3)
         self.assertLess(red.mean(), 1.6 * 300 * .19 / there[1] / 225)                         # and no wider: nothing is smeared beside it
 
+    def test_a_table_right_beside_the_camera_is_seen(self):
+        import photoview
+        e, a = pm.elevation(1024)[:, None], ((np.arange(2048) + .5) / 2048 * 2 * np.pi - np.pi)[None]
+        room = np.maximum(self.true[::2, ::2], 0)
+        top = (np.abs(a) < np.radians(35)) & (e < np.radians(-20)) & (e > np.radians(-60)) & (np.sin(-e) / .6 > room)       # a flat top .6 m below the lens
+        shape = {"inv": room, "near": np.where(top, np.sin(-e) / .6, 0).astype(np.float32), "rim": top.astype(np.float32), "aside": np.zeros((*room.shape, 2), np.float32)}
+        im = np.where(top[..., None], np.float16([.9, 0, 0]), np.float16([.2, .2, .2])).astype(np.float16)
+        light = np.nan_to_num(np.arange(65536, dtype=np.uint16).view(np.float16).astype(np.float32), posinf=0, neginf=0)
+        M, t = np.eye(4), np.radians(45)
+        M[:3, 0], M[:3, 1], M[:3, 2], M[:3, 3] = (1, 0, 0), (0, np.sin(t), np.cos(t)), (0, -np.cos(t), np.sin(t)), (0, .1, self.EYE - .1)       # half a metre above it, looking down
+        z, seen = photoview.shot(M, 300., 0., 400, 225, self.EYE, np.ascontiguousarray(im).view(np.uint16), light, shape, 1)
+        self.assertGreater((seen[150:250, 60:165, 0] > .6).mean(), .98)
+        self.assertAlmostEqual(float(z[200, 112]), .5 / np.sin(t), delta=.04)
+
     def test_a_closer_look_finds_thin_posts(self):
         e, a = pm.elevation(2048)[:, None], ((np.arange(4096) + .5) / 4096 * 2 * np.pi - np.pi)[None]
         plane = np.maximum(-np.sin(e), 0) / self.EYE

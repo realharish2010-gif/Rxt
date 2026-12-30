@@ -1,6 +1,6 @@
 {
- "title": "Abandoned industrial bus depot",
- "about": "soft midday natural light, medium contrast, warm dusty tones",
+ "title": "Abandoned bus depot",
+ "about": "daylight through broken walls",
  "type": "ruin",
  "dark": false,
  "made": "2026-12-30",
@@ -12,11 +12,11 @@
  },
  "photo": {
   "eye": 1.336,
-  "near": 1.30929,
+  "near": 1.30926,
   "ground": [0.3173, 0.28, 0.2369],
   "lit": [0.18826, 0.16877, 0.13406]
  },
- "data": {"commit": "af232c241d51084db0cc8fbf64416d790e462ab4", "file": "old_bus_depot-1.bin", "sha256": "39528ccca7d5629a3f53e20bb47e1d3cc48fcb08fa17d2f46dd9de654c26abf3", "bytes": 37365792},
+ "data": {"commit": "01ec5a0ee1858dc8dbaacb5660c6541ea8276756", "file": "old_bus_depot-2.bin", "sha256": "348f8681de9c5eabbf318c5a8cac36c60f67f061d533cb065ba6c7d601301627", "bytes": 32122912},
  "samples": [8, 8],
  "work": 0.3,
  "transparent": true,
@@ -47,12 +47,11 @@
   "vignette": 0.16,
   "grain": 0.0075,
   "scale": 0.555,
-  "ev": 0.52
+  "ev": 0.54
  },
  "spots": {
-  "pillars": {"about": "concrete pillars and roof beams in large abandoned hall", "mark": [2.801, 0.751], "az": 75, "view": [59, 91], "cam": [[-0.35, -1.9, 0.3], [0.75, 2.0, 2.1]], "room": 1.3, "gold": [1.44, 1.43, 1.22]},
-  "interior": {"about": "spacious concrete warehouse interior with support columns", "mark": [-2.051, -2.051], "az": -135, "view": [-151, -119], "cam": [[-0.2, -1.9, 0.3], [0.75, 2.0, 2.1]], "room": 1.3, "gold": [0.96, 0.84, 0.71]},
-  "walls": {"about": "brick walls and daylight streaming through openings in industrial hall", "mark": [-2.9, 0.0], "az": -90, "view": [-106, -74], "cam": [[-0.75, -1.9, 0.3], [0.75, 2.0, 2.1]], "room": 1.3, "gold": [1.09, 1.0, 0.85]},
-  "area": {"about": "open warehouse area with concrete pillars and brick background", "mark": [-2.511, 1.45], "az": -60, "view": [-76, -44], "cam": [[-0.75, -1.9, 0.3], [0.35, 2.0, 2.1]], "room": 1.3, "gold": [1.12, 1.04, 0.89]}
+  "car": {"about": "old hall, a blue car, a white and blue bus on the right", "mark": [2.511, -1.45], "az": 120, "view": [104, 136], "cam": [[-0.75, -1.9, 0.3], [0.35, 2.0, 2.1]], "room": 1.3, "gold": [1.23, 1.16, 0.99]},
+  "bus": {"about": "old white and blue bus in an empty hall", "mark": [1.864, -2.222], "az": 140, "view": [126, 152], "cam": [[-0.75, -1.9, 0.3], [0.2, 1.0, 2.1]], "room": 1.3, "gold": [1.23, 1.16, 0.99]},
+  "hall": {"about": "long bright hall, burnt brick wall and a pillar", "mark": [2.801, 0.751], "az": 75, "view": [59, 91], "cam": [[-0.35, -1.9, 0.3], [0.5, 1.4, 2.1]], "room": 1.3, "gold": [1.42, 1.41, 1.2]}
  }
 }

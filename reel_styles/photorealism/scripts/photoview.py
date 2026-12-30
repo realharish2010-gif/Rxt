@@ -178,7 +178,10 @@ def shot(MT, fT, sT, H, W, eye, im, light, shape, sub=2):
     out = _look(MT, fT, sT, z, eye, im, light, sub, shape["aside"] if front else NOTHING)
     if front:
         least = float(shape["near"][shape["near"] > 0].min()) * .6
-        zt, cover = things(MT, fT, sT, H, W, eye, shape["near"], shape["rim"][..., None], least)
+        off = math.sqrt(MT[0, 3] ** 2 + MT[1, 3] ** 2 + (MT[2, 3] - eye) ** 2)
+        first = min(max(1. / float(shape["near"].max()) - off, .3), .8)       # a table can stand closer to the camera than .8 m
+        steps = round(56 * (1. / first - least) / (1. / .8 - least))
+        zt, cover = things(MT, fT, sT, H, W, eye, shape["near"], shape["rim"][..., None], least, steps, first)
         if cover.any():
             out += (_look(MT, fT, sT, zt, eye, im, light, sub, NOTHING) - out) * cover[..., None]
             z = np.where(cover > .5, zt, z)

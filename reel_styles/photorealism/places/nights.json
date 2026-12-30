@@ -24,6 +24,7 @@
 {"night": "2026-12-29", "photo": "old_bus_depot", "type": "ruin", "place": "old_bus_depot"},
 {"night": "2026-12-29", "photo": "st_fagans_interior", "type": "museum", "place": "st_fagans_interior"},
 {"night": "2026-12-29", "photo": "felsenlabyrinth", "type": "forest", "why": "no free, level ground and room for the camera in at least two directions"},
-{"night": "2026-12-29", "photo": "sunset_jhbcentral", "type": "rooftop", "why": "Claude saw problems: a: looks 6 of 10 real; b: torn, looks 5 of 10 real; c: looks 6 of 10 real"},
-{"night": "2026-12-29", "photo": "blue_lagoon_night", "type": "beach", "place": "blue_lagoon_night"}
+{"night": "2026-12-29", "photo": "sunset_jhbcentral", "type": "rooftop", "place": "sunset_jhbcentral"},
+{"night": "2026-12-29", "photo": "blue_lagoon_night", "type": "beach", "place": "blue_lagoon_night"},
+{"night": "2026-12-29", "photo": "billiard_hall", "type": "gym", "place": "billiard_hall"}
 ]}
