@@ -731,7 +731,7 @@
     "first cut after 2.6 s": {
      "n": 4,
      "weight": 4.0,
-     "raw": 1.02,
+     "raw": 1.03,
      "estimate": 1.01,
      "range80": [
       0.94,
@@ -827,7 +827,7 @@
     "steady: a shot every 1.8 to 2.4 s": {
      "n": 9,
      "weight": 8.5,
-     "raw": 0.99,
+     "raw": 0.98,
      "estimate": 0.99,
      "range80": [
       0.93,
@@ -905,7 +905,7 @@
     "pull-backs": {
      "n": 1,
      "weight": 1.0,
-     "raw": 0.98,
+     "raw": 0.97,
      "estimate": 0.99,
      "range80": [
       0.89,
@@ -1188,12 +1188,12 @@
      "raw": 1.03,
      "estimate": 1.02,
      "range80": [
-      0.72,
+      0.71,
       1.45
      ],
      "range95": [
       0.59,
-      1.75
+      1.74
      ],
      "direction": "better",
      "confidence": "low",
@@ -1227,7 +1227,7 @@
     "rise": {
      "n": 1,
      "weight": 1.0,
-     "raw": 6.06,
+     "raw": 6.07,
      "estimate": 1.57,
      "range80": [
       0.95,
@@ -1246,7 +1246,7 @@
     "reveal": {
      "n": 2,
      "weight": 2.0,
-     "raw": 0.93,
+     "raw": 0.94,
      "estimate": 0.97,
      "range80": [
       0.62,
@@ -1254,7 +1254,7 @@
      ],
      "range95": [
       0.49,
-      1.92
+      1.93
      ],
      "direction": "worse",
      "confidence": "low",
@@ -1372,7 +1372,7 @@
      ],
      "range95": [
       0.46,
-      2.09
+      2.1
      ],
      "direction": "worse",
      "confidence": "low",
@@ -1422,7 +1422,7 @@
      ],
      "range95": [
       0.68,
-      2.37
+      2.38
      ],
      "direction": "better",
      "confidence": "low",
@@ -1487,11 +1487,11 @@
     "slow: a shot every 2.4 s or more": {
      "n": 3,
      "weight": 3.0,
-     "raw": 1.52,
-     "estimate": 1.23,
+     "raw": 1.53,
+     "estimate": 1.24,
      "range80": [
       0.82,
-      1.85
+      1.86
      ],
      "range95": [
       0.66,
@@ -1537,15 +1537,15 @@
     "pull-backs": {
      "n": 1,
      "weight": 1.0,
-     "raw": 0.81,
-     "estimate": 0.95,
+     "raw": 0.79,
+     "estimate": 0.94,
      "range80": [
-      0.58,
-      1.56
+      0.57,
+      1.55
      ],
      "range95": [
       0.44,
-      2.03
+      2.02
      ],
      "direction": "worse",
      "confidence": "low",
@@ -1583,7 +1583,7 @@
      ],
      "range95": [
       0.69,
-      1.9
+      1.91
      ],
      "direction": "better",
      "confidence": "low",
@@ -1627,7 +1627,7 @@
      "estimate": 1.27,
      "range80": [
       0.93,
-      1.74
+      1.75
      ],
      "range95": [
       0.79,
@@ -1649,14 +1649,14 @@
      "n": 6,
      "weight": 5.0,
      "raw": 0.84,
-     "estimate": 0.9,
+     "estimate": 0.89,
      "range80": [
       0.63,
-      1.28
+      1.27
      ],
      "range95": [
       0.52,
-      1.54
+      1.53
      ],
      "direction": "worse",
      "confidence": "low",
@@ -1702,7 +1702,7 @@
       1.52
      ],
      "range95": [
-      0.76,
+      0.75,
       1.76
      ],
      "direction": "better",
@@ -1731,7 +1731,7 @@
      ],
      "range95": [
       0.54,
-      1.77
+      1.78
      ],
      "direction": "worse",
      "confidence": "low",
@@ -1755,7 +1755,7 @@
      ],
      "range95": [
       0.46,
-      2.1
+      2.11
      ],
      "direction": "worse",
      "confidence": "low",
@@ -1766,15 +1766,15 @@
     "one or two": {
      "n": 5,
      "weight": 5.0,
-     "raw": 1.11,
-     "estimate": 1.07,
+     "raw": 1.1,
+     "estimate": 1.06,
      "range80": [
       0.75,
-      1.52
+      1.51
      ],
      "range95": [
       0.62,
-      1.83
+      1.82
      ],
      "direction": "better",
      "confidence": "low",
@@ -1814,7 +1814,7 @@
      "estimate": 1.22,
      "range80": [
       0.81,
-      1.83
+      1.84
      ],
      "range95": [
       0.66,
@@ -1835,7 +1835,7 @@
      "estimate": 0.86,
      "range80": [
       0.59,
-      1.26
+      1.25
      ],
      "range95": [
       0.48,
@@ -1855,7 +1855,7 @@
  },
  "calls": [],
  "measured": 19,
- "updated": "2026-12-30T16:17:55+00:00",
+ "updated": "2026-12-30T20:10:49+00:00",
  "tried": {
   "cam_opener": {
    "snap": 5,

@@ -1448,10 +1448,71 @@
    ],
    "shareability_note": "People will tag dinner friends who dread the awkward group bill moment.",
    "label": "AI-written idea from patterns counted in real videos; predicted, not yet tested on RXT"
+  },
+  {
+   "id": "don-t-put-too-much-weight-on-it-ai-roof-remakes-20261230",
+   "format_id": "don-t-put-too-much-weight-on-it-ai-roof-remakes",
+   "format": "Don't put too much weight on it (AI roof remakes)",
+   "viral_trend": "don-t-put-too-much-weight-on-it-ai-roof-remakes",
+   "created": "2026-12-30T20:13:04+00:00",
+   "status": "new",
+   "local": false,
+   "score": 5.4,
+   "stage": "accelerating",
+   "confidence": "medium",
+   "why": "Calm, useless advice triggers a furious rant, and putting your pet on the roof makes it personal.",
+   "evidence": [
+    {
+     "kind": "reported",
+     "date": "2026-12-27T19:23:56+00:00",
+     "claim": "AI versions spread around Dec 15; two trackers listed it as new Dec 26.",
+     "source": "Don't put too much weight on it meme",
+     "url": "https://trendrundown.com/x/what-is-the-dont-put-too-much-weight-on-it-meme"
+    },
+    {
+     "kind": "reported",
+     "date": "2026-12-27T19:23:56+00:00",
+     "claim": "Remakes put your dog on the roof, shouting back.",
+     "source": "Don't Put Too Much Weight on It AI Trend",
+     "url": "https://remakethetrend.com/trends/dont-put-too-much-weight-on-it-ai-trend/"
+    },
+    {
+     "kind": "reported",
+     "date": "2026-12-27T19:26:16+00:00",
+     "claim": "The clip returned mid-December as AI remakes with dogs, cats and toys.",
+     "source": "What are the new memes this week? (Dec. 20–26, 2026)",
+     "url": "https://trendrundown.com/x/new-memes-this-week"
+    }
+   ],
+   "window": "use this week; feels current until 2027-01-08",
+   "title": "Don't put too much weight on it",
+   "adaptation": "A shopper hangs precariously off a brittle wooden shelf while stacking four 'Buy Now Pay Later' gadgets. The store clerk calmly offers the useless viral line, sending the customer into a frantic wake-up call about compounding debts.",
+   "hooks": [
+    "Don't put too much weight on it",
+    "Don't put too much weight on it",
+    "Don't put too much weight on it"
+   ],
+   "script": [
+    "Animated shopper clings to a cracking roof labeled 'My Monthly Income'.",
+    "Clerk below gives calm advice: 'Don't put too much weight on it.'",
+    "Shopper panics as three separate BNPL payment deadlines crack the tiles beneath him.",
+    "He drops the impulse gadgets to steady his footing and breathe.",
+    "Rule shown: keep short-term debt repayments well below twenty percent of monthly pay."
+   ],
+   "direction": "A pet or person clings to a slate roof, ranting, while a friend below calmly advises.",
+   "caption": null,
+   "cta": null,
+   "fits_genres": [
+    "roast-my-spending",
+    "red-flag-green-flag",
+    "big-number"
+   ],
+   "shareability_note": null,
+   "label": "AI-generated idea on a viral trend found by the trend scouts; not yet tested on RXT"
   }
  ],
  "generated_for": "2026-12-22T14:08:56+00:00",
- "updated": "2026-12-29T22:16:55+00:00",
+ "updated": "2026-12-30T20:13:04+00:00",
  "ideas_tried_at": "2026-12-29T20:43:27+00:00",
  "generated_at": "2026-12-29T20:44:33+00:00"
 }

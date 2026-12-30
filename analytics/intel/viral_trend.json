@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated_at": "2026-12-30T16:17:55+00:00",
+ "updated_at": "2026-12-30T20:10:49+00:00",
  "reels": 2,
  "measured": 2,
  "other_reels": 15,
@@ -16,7 +16,7 @@
   ],
   "range95": [
    1.05,
-   4.79
+   4.8
   ],
   "direction": "better",
   "confidence": "low"
@@ -56,7 +56,7 @@
    "metric": "watch_through",
    "label": "Share of the Reel watched",
    "viral": 0.7925,
-   "others": 0.352,
+   "others": 0.35,
    "n": [
     2,
     15
@@ -90,8 +90,8 @@
    "per_1k_reach": 0.6
   },
   "others": {
-   "days": 6,
-   "gained": 11,
+   "days": 7,
+   "gained": 12,
    "per_1k_reach": 1.7
   }
  },
@@ -115,5 +115,5 @@
    "score": 8.26
   }
  ],
- "updated": "2026-12-30T16:17:55+00:00"
+ "updated": "2026-12-30T20:10:49+00:00"
 }

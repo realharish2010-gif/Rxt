@@ -1,31 +1,21 @@
 {
  "schema": 1,
- "lead-viewer-to-judge-then-turn-it": {
-  "reels": 1,
-  "estimate": 1.45,
-  "range80": [
-   0.83,
-   2.52
-  ],
-  "confidence": "low",
-  "verdict": "still testing"
- },
- "one-way-contrasted-against-another": {
-  "reels": 1,
-  "estimate": 1.09,
-  "range80": [
-   0.63,
-   1.9
-  ],
-  "confidence": "low",
-  "verdict": "still testing"
- },
  "open-with-a-bold-claim": {
   "reels": 3,
   "estimate": 1.04,
   "range80": [
    0.66,
-   1.63
+   1.64
+  ],
+  "confidence": "low",
+  "verdict": "still testing"
+ },
+ "show-the-stages-from-raw-to-finished": {
+  "reels": 2,
+  "estimate": 1.29,
+  "range80": [
+   0.78,
+   2.12
   ],
   "confidence": "low",
   "verdict": "still testing"
@@ -40,32 +30,12 @@
   "confidence": "low",
   "verdict": "still testing"
  },
- "information-acted-out-as-live-drama": {
-  "reels": 6,
-  "estimate": 1.09,
+ "lead-viewer-to-judge-then-turn-it": {
+  "reels": 1,
+  "estimate": 1.45,
   "range80": [
-   0.75,
-   1.57
-  ],
-  "confidence": "low",
-  "verdict": "still testing"
- },
- "uncannily-specific-moment-viewers-recognise": {
-  "reels": 3,
-  "estimate": 0.99,
-  "range80": [
-   0.63,
-   1.55
-  ],
-  "confidence": "low",
-  "verdict": "still testing"
- },
- "payoff-delayed-while-it-is-prepared": {
-  "reels": 2,
-  "estimate": 1.22,
-  "range80": [
-   0.74,
-   2.0
+   0.83,
+   2.52
   ],
   "confidence": "low",
   "verdict": "still testing"
@@ -80,6 +50,16 @@
   "confidence": "low",
   "verdict": "still testing"
  },
+ "uncannily-specific-moment-viewers-recognise": {
+  "reels": 3,
+  "estimate": 0.99,
+  "range80": [
+   0.63,
+   1.56
+  ],
+  "confidence": "low",
+  "verdict": "still testing"
+ },
  "open-on-something-that-needs-explaining": {
   "reels": 3,
   "estimate": 1.15,
@@ -90,15 +70,35 @@
   "confidence": "low",
   "verdict": "still testing"
  },
- "show-the-stages-from-raw-to-finished": {
+ "payoff-delayed-while-it-is-prepared": {
   "reels": 2,
-  "estimate": 1.28,
+  "estimate": 1.22,
   "range80": [
-   0.78,
-   2.11
+   0.74,
+   2.0
   ],
   "confidence": "low",
   "verdict": "still testing"
  },
- "updated": "2026-12-30T16:17:55+00:00"
+ "one-way-contrasted-against-another": {
+  "reels": 1,
+  "estimate": 1.09,
+  "range80": [
+   0.63,
+   1.91
+  ],
+  "confidence": "low",
+  "verdict": "still testing"
+ },
+ "information-acted-out-as-live-drama": {
+  "reels": 6,
+  "estimate": 1.09,
+  "range80": [
+   0.75,
+   1.57
+  ],
+  "confidence": "low",
+  "verdict": "still testing"
+ },
+ "updated": "2026-12-30T20:10:49+00:00"
 }

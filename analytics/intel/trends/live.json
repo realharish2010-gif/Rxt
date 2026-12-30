@@ -1130,47 +1130,6 @@
    "why": "The partner misses the effort, and the exact number invites people to compare counts.",
    "recognised_by": "The '17 products' line over a full makeup routine."
   },
-  "in-my-hood-everybody-crying-over-they-ex": {
-   "id": "in-my-hood-everybody-crying-over-they-ex",
-   "name": "In my hood everybody crying over they ex",
-   "element": "sentence shape",
-   "hook": "In my hood everybody crying over they ex",
-   "template": "In my hood everybody ___",
-   "english": "Where I'm from everyone is crying over their ex (except me).",
-   "mechanism": "Sets the poster apart from everyone around them, a small brag that viewers tag friends on. A sibling of the known \"In this town\" format.",
-   "opening": "Creator lip-syncs the line about everyone in the neighbourhood crying over exes.",
-   "structure": [
-    "Lip-sync the line about everyone else",
-    "Creator shows they are unbothered",
-    "Viewer reads the contrast as the joke"
-   ],
-   "editing": "Lip-sync to camera. Cuts and length not stated on the pages read.",
-   "look": "Not stated on the pages read.",
-   "sound": "Original TikTok sound posted by tess7270l47, lip-synced.",
-   "platforms": [
-    "TikTok",
-    "Instagram Reels"
-   ],
-   "origin": {
-    "country": "US",
-    "language": "English",
-    "community": "General lip-sync creators (e.g. @dianajha__, @alencarzaofici"
-   },
-   "stage": "accelerating",
-   "evidence": [
-    {
-     "url": "https://virlo.ai/trends/in-my-hood-everybody-crying-over-they-ex",
-     "title": "In My Hood Everybody Crying Over They Ex trend (Virlo)",
-     "date": "2026-12-23",
-     "claim": "35 creators in last 7 days, up from 6; 24.8M total views.",
-     "scout": "instagram",
-     "found": "2026-12-23T12:51:06+00:00"
-    }
-   ],
-   "status": "unchecked",
-   "first_seen": "2026-12-23T12:51:41+00:00",
-   "adaptations": []
-  },
   "where-did-all-your-money-go": {
    "id": "where-did-all-your-money-go",
    "name": "Where did all your money go?",
@@ -1370,105 +1329,6 @@
    "reason": "Mainly used to mock a real, identifiable creator; unsuitable for a brand.",
    "why": "People join in mocking a YouTuber's excited delivery and an uncanny AI render of their avatar.",
    "recognised_by": "Saberspark's shouted line or the AI raised-fist image."
-  },
-  "copy-the-monkey-challenge": {
-   "id": "copy-the-monkey-challenge",
-   "name": "Copy the Monkey challenge",
-   "element": "visual",
-   "hook": null,
-   "template": null,
-   "english": null,
-   "mechanism": "The toy lands at random, so viewers wait to see the absurd pose and who copies it worst. Any group can replay it.",
-   "opening": "A group stands ready as someone tosses a stuffed monkey into the air.",
-   "structure": [
-    "Group gathers",
-    "One person tosses the stuffed toy",
-    "Toy lands in a random position",
-    "Everyone drops into the same pose and freezes"
-   ],
-   "editing": "Toss, landing, then the group's poses. Cuts and length not documented.",
-   "look": "Stuffed monkey, friends, family or coworkers, floor space.",
-   "sound": "Lou Bega, \"Mambo No. 5\".",
-   "platforms": [
-    "TikTok",
-    "Instagram Reels"
-   ],
-   "origin": {
-    "country": "not stated",
-    "language": "none",
-    "community": "Friend groups, families, workplaces"
-   },
-   "stage": "mainstream",
-   "evidence": [
-    {
-     "url": "https://newengen.com/insights/tiktok-trends/",
-     "title": "TikTok Trends: December 2026",
-     "date": "2026-12-18",
-     "claim": "Lists toss-and-copy-the-pose challenge to \"Mambo No. 5\".",
-     "scout": "shorts",
-     "found": "2026-12-23T12:51:11+00:00"
-    },
-    {
-     "url": "https://newengen.com/insights/instagram-trends/",
-     "title": "Instagram Trends: December 2026",
-     "date": "2026-12-18",
-     "claim": "Lists the same challenge as a current Instagram trend.",
-     "scout": "shorts",
-     "found": "2026-12-23T12:51:11+00:00"
-    }
-   ],
-   "status": "unchecked",
-   "first_seen": "2026-12-23T12:51:41+00:00",
-   "adaptations": []
-  },
-  "nobody-is-locked-in-except-me-huss-huss-huss-spin-off": {
-   "id": "nobody-is-locked-in-except-me-huss-huss-huss-spin-off",
-   "name": "Nobody is locked in except me (Huss Huss Huss spin-off)",
-   "element": "sentence shape",
-   "hook": "In this town, nobody is locked in except me",
-   "template": "In this town, nobody is ___ except me",
-   "english": null,
-   "mechanism": "Flips the known party line into a self-flattering contrast: everyone slacks while the poster, or their pet, grinds to the chant.",
-   "opening": "\"In this town, nobody is locked in except me\" with the \"huss, huss, huss\" chant.",
-   "structure": [
-    "Line sets up the town that isn't focused",
-    "Cut to the poster or pet working intensely",
-    "Chant continues as the effort repeats"
-   ],
-   "editing": "Text or voice line, then clips of studying, lifting or working timed to the chant. Length not documented.",
-   "look": "Gym, late-night desk, work shift, pets; original was a Roblox-style animation.",
-   "sound": "Narrated line and \"huss, huss, huss\" chant; movements follow the chant.",
-   "platforms": [
-    "TikTok",
-    "Instagram Reels"
-   ],
-   "origin": {
-    "country": "not stated",
-    "language": "English",
-    "community": "Students, gym-goers, workers, pet owners"
-   },
-   "stage": "mainstream",
-   "evidence": [
-    {
-     "url": "https://newengen.com/insights/tiktok-trends/",
-     "title": "TikTok Trends: December 2026",
-     "date": "2026-12-18",
-     "claim": "Lists \"In this town, nobody is locked in except me\" as a December trend.",
-     "scout": "shorts",
-     "found": "2026-12-23T12:51:11+00:00"
-    },
-    {
-     "url": "https://huss-huss-huss.com/in-this-town-meme",
-     "title": "In This Town Meme: \"Nobody Is Locked In, Except Me\"",
-     "date": null,
-     "claim": "Search summary: spin-off of a November 13 Roblox-style video.",
-     "scout": "shorts",
-     "found": "2026-12-23T12:51:11+00:00"
-    }
-   ],
-   "status": "unchecked",
-   "first_seen": "2026-12-23T12:51:41+00:00",
-   "adaptations": []
   },
   "gojo-hollow-purple-imaginary-mass-on-pets": {
    "id": "gojo-hollow-purple-imaginary-mass-on-pets",
@@ -1853,7 +1713,50 @@
    ],
    "status": "live",
    "first_seen": "2026-12-27T19:24:28+00:00",
-   "adaptations": [],
+   "adaptations": [
+    {
+     "genre": "roast-my-spending",
+     "unexpected": false,
+     "line": "Don't put too much weight on it",
+     "story": "A shopper hangs precariously off a brittle wooden shelf while stacking four 'Buy Now Pay Later' gadgets. The store clerk calmly offers the useless viral line, sending the customer into a frantic wake-up call about compounding debts.",
+     "turn": "Clinging to a cracking roof mirrors stacking multiple short-term installment debts on an already fragile income.",
+     "beats": [
+      "Animated shopper clings to a cracking roof labeled 'My Monthly Income'.",
+      "Clerk below gives calm advice: 'Don't put too much weight on it.'",
+      "Shopper panics as three separate BNPL payment deadlines crack the tiles beneath him.",
+      "He drops the impulse gadgets to steady his footing and breathe.",
+      "Rule shown: keep short-term debt repayments well below twenty percent of monthly pay."
+     ]
+    },
+    {
+     "genre": "red-flag-green-flag",
+     "unexpected": true,
+     "line": "Don't put too much weight on it",
+     "story": "A newlywed couple perches atop a crumbling house made entirely of single-income stress. When an in-law calls from below with calm platitudes, they realize the red flag of lacking term health insurance for the breadwinner.",
+     "turn": "Calm useless advice during a crisis exposes the urgent need for basic family health insurance buffers.",
+     "beats": [
+      "Couple dangles from a slippery roof in the middle of a rainstorm.",
+      "Relative stands safely dry below shouting the calm advice hook.",
+      "Couple screams back that a single medical bill would wipe out their roof.",
+      "They drop down a safety harness labeled 'Basic Term and Health Insurance'.",
+      "Green flag prompt: secure basic health coverage before taking on heavy financial burdens."
+     ]
+    },
+    {
+     "genre": "big-number",
+     "unexpected": true,
+     "line": "Don't put too much weight on it",
+     "story": "A graduate stands atop an unstable mountain of credit card debt totaling five lakhs. The friendly automated helpline plays smooth elevator music and useless advice, pushing the graduate to adopt a focused avalanche repayment plan.",
+     "turn": "Facing a towering debt balance with calm platitudes sparks the switch to structured debt repayment methods.",
+     "beats": [
+      "Character balances on top of a giant 5,00,000 rupee revolving credit balance.",
+      "Phone audio responds with cheerful calm advice: 'Don't put too much weight on it.'",
+      "Character screams back at the absurdity of paying just the minimum due.",
+      "RXT roadmap appears targeting high-interest debt first to reduce overall weight.",
+      "Concrete step: pay more than the minimum due to avoid prolonged interest cycles."
+     ]
+    }
+   ],
    "last_checked": "2026-12-27T19:26:16+00:00",
    "reason": "Real AI remakes, but it leans on a real man's swearing rant and thick Scottish accent.",
    "why": "Calm, useless advice triggers a furious rant, and putting your pet on the roof makes it personal.",
@@ -1917,7 +1820,64 @@
    ],
    "status": "live",
    "first_seen": "2026-12-27T19:24:28+00:00",
-   "adaptations": [],
+   "adaptations": [
+    {
+     "genre": "survive-the-month",
+     "unexpected": false,
+     "line": "To me, my emergency fund",
+     "story": "When an unexpected laptop breakdown threatens to derail work, a freelancer throws her hand forward in heroic slow motion. Instead of superheroes, three modest monthly savings deposits zoom in to cover the replacement cost instantly.",
+     "turn": "The heroic superhero rally summons modest emergency savings to rescue a suddenly disrupted work month.",
+     "beats": [
+      "Laptop sparks and dies right before a major client project deadline.",
+      "Freelancer summons with dramatic flair: 'To me, my emergency fund!'",
+      "Slow-motion montage shows three months of disciplined small savings rushing in.",
+      "The fund pays for the repair immediately without touching credit lines.",
+      "Advice slide: build a liquid fund specifically for unexpected work equipment repairs."
+     ]
+    },
+    {
+     "genre": "desi-family-drama",
+     "unexpected": true,
+     "line": "To me, my splitwise gang",
+     "story": "After a massive cousin dinner where everyone silently expects the eldest to pay the bill, the eldest raises a commanding finger. He rallies his younger cousins to divide the bill equally on their phones before anyone leaves the table.",
+     "turn": "A superhero summoning gesture breaks awkward family spending traditions by normalizing equal bill splitting.",
+     "beats": [
+      "Waiter places a massive family dinner bill directly in front of the eldest cousin.",
+      "The table falls awkwardly quiet, waiting for him to absorb the cost.",
+      "He strikes the iconic pose: 'To me, my bill splitters!'",
+      "Cousins whip out their phones in slow motion and scan the shared QR code.",
+      "Takeaway: set polite payment expectations upfront to prevent awkward family overspending."
+     ]
+    },
+    {
+     "genre": "plot-twist",
+     "unexpected": true,
+     "line": "To me, my tax deductions",
+     "story": "An office worker faces an intimidating tax assessment monster looming over his annual salary slip. With a single battle cry, he summons his documented rent receipts and health insurance declarations to vanquish the taxable surprise.",
+     "turn": "Summoning basic tax deductions like superheroes to lawfully reduce stressful end-of-year tax liabilities.",
+     "beats": [
+      "Giant animated tax monster prepares to swallow twenty percent of the worker's bonus.",
+      "Worker extends hand: 'To me, my tax deductions!'",
+      "Rent receipts, health premiums, and standard deductions fly in like heroic shields.",
+      "The monster shrinks down to a manageable, transparent calculation.",
+      "Action step: organize eligible deductions and proofs early instead of scrambling in March."
+     ]
+    },
+    {
+     "genre": "money-mystery",
+     "unexpected": true,
+     "line": "To me, my forgotten bank accounts",
+     "story": "A detective examines three unsolved missing salary payments scattered across old dormant college accounts. He issues the grand rallying command, consolidating the scattered balances into one tracked primary emergency buffer.",
+     "turn": "Calling forth forgotten accounts like an epic team to solve personal cash leakages.",
+     "beats": [
+      "Detective stares at a board of three old, forgotten zero-balance salary accounts.",
+      "He points forward boldly: 'To me, my lost deposits!'",
+      "Small scattered balances fly in from old job portals and dormant banks.",
+      "Combined, they form a solid initial emergency cash buffer.",
+      "Tip: close or consolidate unused bank accounts to track your true net worth clearly."
+     ]
+    }
+   ],
    "last_checked": "2026-12-27T19:26:16+00:00",
    "reason": "Not emerging: main wave was late November, with a film-release bump. Marvel property.",
    "why": "A heroic rally cry makes summoning pets, friends or coworkers feel absurdly epic.",
@@ -2663,8 +2623,8 @@
   }
  },
  "note": "First trends found and checked by hand on 2026-12-23, before the scouts' first round",
- "updated": "2026-12-27T19:27:06+00:00",
- "tried_at": "2026-12-27T19:22:01+00:00",
+ "updated": "2026-12-30T20:13:04+00:00",
+ "tried_at": "2026-12-30T20:10:49+00:00",
  "scouts": {
   "tiktok": {
    "last_try": "2026-12-27T19:22:02+00:00",
@@ -2682,15 +2642,15 @@
    "found": 6
   },
   "communities": {
-   "last_try": "2026-12-27T05:38:18+00:00",
+   "last_try": "2026-12-30T20:10:49+00:00",
    "error": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.g"
   },
   "memes": {
-   "last_try": "2026-12-27T05:38:19+00:00",
+   "last_try": "2026-12-30T20:10:50+00:00",
    "error": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.g"
   },
   "phrases": {
-   "last_try": "2026-12-27T05:38:19+00:00",
+   "last_try": "2026-12-30T20:10:50+00:00",
    "error": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.g"
   },
   "india": {
@@ -2706,6 +2666,11 @@
    "error": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.g"
   }
  },
- "failed": false,
- "errors": []
+ "failed": true,
+ "errors": [
+  "communities scout: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.g",
+  "memes scout: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.g",
+  "phrases scout: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.g",
+  "check: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.g"
+ ]
 }
