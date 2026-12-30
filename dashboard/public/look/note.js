@@ -203,6 +203,7 @@
     var runs = wheels.map(function (w, i) { return w[0].animate([{ transform: "translateY(0)" }, { transform: "translateY(" + -w[1] * 1.2 + "em)" }], { duration: (quick ? 260 : 420) + i * 90, delay: i * 30, easing: "cubic-bezier(0.18, 0.82, 0.26, 1.04)", fill: "both" }).finished.catch(function () {}); });
     var late = 0, end = function () { clearTimeout(late); if (!over.parentNode) return; over.remove(); el.classList.remove("rolling"); }; Promise.all(runs).then(end); late = setTimeout(end, 1600);
   }
+  window.rxtRoll = roll;                                       // the number on the reach landscape's card turns too
   new MutationObserver(function (l) { l.forEach(function (m) { if (m.target.id === "followers" && m.oldValue && m.oldValue !== m.target.dataset.t) roll(m.target, true); }); }).observe(page, { subtree: true, attributes: true, attributeFilter: ["data-t"], attributeOldValue: true });
 
   // ================================================================ 5 presses, stamps and switches

@@ -61,6 +61,11 @@
       if (now - t > 3 * DAY) insights[id] = { media_id: id, posted_at: iso(t), permalink: "", caption: p.t, topic: p.t, folder: p.f, format: post.format, metrics: m, measured_at: iso(t + 3 * DAY), age_days: 3, content_type: post.content_type, hook_style: post.hook_style, topic_area: post.topic_area, angle: post.angle };
     }
   }
+  // posts put up by hand, outside the bot (made up): some measured after three days, older ones much later, and one a few days late
+  [["Three money habits for the new year", 4, "11:24", 3], ["How we plan a festival budget", 5, "17:31", 3], ["Behind the scenes at the clinic", 6, "14:31", 3.1], ["What a credit report really shows", 7, "10:10", 3], ["Ask us anything about loans", 8, "16:30", 3], ["Team day at the clinic", 9, "16:45", 6.2], ["A quiet word on impulse buying", 10, "21:40", 3],
+    ["Why we started RXT", 19, "17:31", 12], ["Our first workshop", 22, "15:30", 15], ["Meet the team", 26, "12:05", 19]].forEach(function (x, i) {
+    var t = at(dayAgo(x[1]), x[2]), id = "1700000000000" + (300 + i), reach = Math.round(i === 0 ? 1420 : 30 + rnd() * 260); insights[id] = { media_id: id, posted_at: iso(t), permalink: "https://www.instagram.com/", caption: x[0] + "\n#RXT", format: "reel", metrics: { reach: reach, saved: 2, shares: 1, likes: Math.round(reach * 0.04), comments: 0 }, measured_at: iso(t + x[3] * DAY), age_days: x[3] };
+  });
   var latest = { day: today, local_day: today, folder: draftSrc.f, topic: draftSrc.t, hook: draftSrc.h, template: "reel", format: "reel", content_type: "worked example with numbers", topic_area: "budgeting", angle: "educational",
     slot: "evening", post_time: "20:00", reel_genre: draftSrc.g, reel_visual_style: draftSrc.s, run_id: "7001",
     caption: "Which line is missing from your budget? \ud83d\udc47\nRent, food, travel, savings. And then a phone screen cracks.\nGive surprises a line of their own: even \u20b9500 a month means the food money stays food money.\nFollow RXT for better financial health.\n#RXT #MoneyTips #Budgeting #PersonalFinance\n\nEducational content only. This is not personalised financial advice.",
