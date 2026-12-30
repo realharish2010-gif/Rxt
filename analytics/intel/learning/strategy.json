@@ -9,12 +9,12 @@
     {
      "option": "relatable situation",
      "goal": "views",
-     "estimate": 1.52,
+     "estimate": 1.54,
      "n": 10,
      "confidence": "medium",
      "range80": [
-      1.05,
-      2.18
+      1.07,
+      2.21
      ],
      "posts": [
       "18473441830184136",
@@ -37,7 +37,7 @@
      "confidence": "medium",
      "range80": [
       1.1,
-      1.39
+      1.38
      ],
      "posts": [
       "18124821218065305",
@@ -57,12 +57,12 @@
     {
      "option": "family and social money",
      "goal": "views",
-     "estimate": 1.75,
+     "estimate": 1.77,
      "n": 10,
      "confidence": "medium",
      "range80": [
-      1.23,
-      2.5
+      1.25,
+      2.52
      ],
      "posts": [
       "18119915555101374",
@@ -252,10 +252,10 @@
  },
  "formats": {
   "reel": {
-   "recent": 1.03,
-   "before": 1.18,
-   "change": 0.87,
-   "direction": "steady"
+   "recent": 0.81,
+   "before": 1.2,
+   "change": 0.68,
+   "direction": "declining"
   },
   "feed": {
    "direction": "not enough data",
@@ -315,5 +315,5 @@
   }
  ],
  "explore_share": 0.33,
- "updated": "2026-12-30T20:10:49+00:00"
+ "updated": "2026-12-30T22:14:22+00:00"
 }

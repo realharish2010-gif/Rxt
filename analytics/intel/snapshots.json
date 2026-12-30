@@ -4355,6 +4355,37 @@
       "reposts": "measured"
      },
      "status": "done"
+    },
+    "3d": {
+     "at": "2026-12-30T22:14:22+00:00",
+     "age_h": 73.2,
+     "metrics": {
+      "reach": 8,
+      "likes": 0,
+      "comments": 0,
+      "saved": 0,
+      "shares": 0,
+      "views": 24,
+      "total_interactions": 0,
+      "profile_visits": 0,
+      "profile_activity": 0,
+      "follows": 0,
+      "reposts": 0
+     },
+     "metric_status": {
+      "reach": "measured",
+      "likes": "measured",
+      "comments": "measured",
+      "saved": "measured",
+      "shares": "measured",
+      "views": "measured",
+      "total_interactions": "measured",
+      "profile_visits": "measured",
+      "profile_activity": "measured",
+      "follows": "measured",
+      "reposts": "measured"
+     },
+     "status": "done"
     }
    }
   },
@@ -4800,6 +4831,37 @@
       "reels_skip_rate": "measured"
      },
      "status": "done"
+    },
+    "1d": {
+     "at": "2026-12-30T22:14:22+00:00",
+     "age_h": 25.2,
+     "metrics": {
+      "views": 150,
+      "reach": 126,
+      "likes": 1,
+      "comments": 0,
+      "saved": 0,
+      "shares": 0,
+      "ig_reels_avg_watch_time": 7135,
+      "total_interactions": 1,
+      "ig_reels_video_view_total_time": 906206,
+      "reposts": 0,
+      "reels_skip_rate": 38.6
+     },
+     "metric_status": {
+      "views": "measured",
+      "reach": "measured",
+      "likes": "measured",
+      "comments": "measured",
+      "saved": "measured",
+      "shares": "measured",
+      "ig_reels_avg_watch_time": "measured",
+      "total_interactions": "measured",
+      "ig_reels_video_view_total_time": "measured",
+      "reposts": "measured",
+      "reels_skip_rate": "measured"
+     },
+     "status": "done"
     }
    }
   },
@@ -4878,5 +4940,5 @@
    }
   }
  },
- "updated": "2026-12-30T20:10:49+00:00"
+ "updated": "2026-12-30T22:14:22+00:00"
 }

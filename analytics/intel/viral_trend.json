@@ -1,22 +1,22 @@
 {
  "schema": 1,
- "updated_at": "2026-12-30T20:10:49+00:00",
+ "updated_at": "2026-12-30T22:14:22+00:00",
  "reels": 2,
  "measured": 2,
- "other_reels": 15,
+ "other_reels": 16,
  "verdict": "Too early to say: 2 of 5 Viral Trend Reels measured.",
  "views_effect": {
   "n": 2,
   "weight": 2,
-  "raw": 7.53,
-  "estimate": 2.24,
+  "raw": 7.72,
+  "estimate": 2.27,
   "range80": [
-   1.36,
-   3.69
+   1.38,
+   3.71
   ],
   "range95": [
-   1.05,
-   4.8
+   1.06,
+   4.82
   ],
   "direction": "better",
   "confidence": "low"
@@ -26,40 +26,40 @@
    "metric": "views",
    "label": "Views",
    "viral": 1639.5,
-   "others": 200,
+   "others": 197.0,
    "n": [
     2,
-    15
+    16
    ]
   },
   {
    "metric": "reach",
    "label": "Accounts reached",
    "viral": 1090.5,
-   "others": 154,
+   "others": 153.0,
    "n": [
     2,
-    15
+    16
    ]
   },
   {
    "metric": "hook_hold",
    "label": "Kept past 3 seconds",
    "viral": 0.562,
-   "others": 0.556,
+   "others": 0.5625,
    "n": [
     2,
-    15
+    16
    ]
   },
   {
    "metric": "watch_through",
    "label": "Share of the Reel watched",
    "viral": 0.7925,
-   "others": 0.35,
+   "others": 0.3495,
    "n": [
     2,
-    15
+    16
    ]
   },
   {
@@ -69,7 +69,7 @@
    "others": 0.0,
    "n": [
     2,
-    15
+    16
    ]
   },
   {
@@ -79,7 +79,7 @@
    "others": 0.0,
    "n": [
     2,
-    15
+    16
    ]
   }
  ],
@@ -115,5 +115,5 @@
    "score": 8.26
   }
  ],
- "updated": "2026-12-30T20:10:49+00:00"
+ "updated": "2026-12-30T22:14:22+00:00"
 }
