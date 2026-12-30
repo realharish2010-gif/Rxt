@@ -1849,5 +1849,36 @@
     "reel_format": "Yaaru jeyippa? (Who wins?): a debt race on a 90s TV game show, Episode 3",
     "slot": "evening",
     "post_time": "20:00"
+  },
+  {
+    "day": "2026-12-29",
+    "topic": "Saying your UPI PIN out loud at the shop: change it, then cover the screen",
+    "template": "reel",
+    "content_type": "worked example with numbers",
+    "hook_style": null,
+    "topic_area": null,
+    "angle": "educational",
+    "format": "reel",
+    "hook": "Mummy, the cat knows your UPI PIN.",
+    "local_day": "2026-12-30",
+    "reel_genre": "relatable-skit",
+    "genre_turn": "proven",
+    "reel_length": "long",
+    "hook_mark": 66.0,
+    "viral_trend": "gojo-hollow-purple-imaginary-mass-on-pets",
+    "viral_element": "visual",
+    "viral_kept": true,
+    "patterns": [
+      "last-moment-turn-flips-the-story",
+      "sudden-petty-meanness-for-a-laugh"
+    ],
+    "opportunity": "gojo-hollow-purple-imaginary-mass-on-pets-20261227",
+    "reel_visual_style": "cinematic-real",
+    "reel_style_by": "genre",
+    "reel_engine": "blender",
+    "reel_director": "claude",
+    "reel_format": "Relatable skit: an epic anime attack on a cat who does not care",
+    "slot": "midday",
+    "post_time": "13:00"
   }
 ]

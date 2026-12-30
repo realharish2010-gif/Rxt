@@ -529,7 +529,9 @@
     "reel_visual_style": "cinematic-real",
     "reel_format": "Plot twist",
     "views_1d": 184,
-    "views_1d_age": 1.0
+    "views_1d_age": 1.0,
+    "views_7d": 194,
+    "views_7d_age": 7.0
   },
   "18182106889452278": {
     "media_id": "18182106889452278",
@@ -687,6 +689,14 @@
     "reel_visual_style": "adaptive-cinematic",
     "reel_format": "viral trend: tight crop with a complaint, then the full photo and the named reply",
     "views_1d": 1645,
+    "views_1d_age": 1.0
+  },
+  "18145617466757217": {
+    "media_id": "18145617466757217",
+    "posted_at": "2026-12-28T12:01:36+00:00",
+    "permalink": "https://www.instagram.com/reel/DhfdEf-AJ0p/",
+    "caption": "2027-ல் வெறும் Resolutions மட்டும் வேண்டாம். அதைச் செயல்படுத்த ஒரு தெளிவான திட்டமும் வேண்டும்! 🎯\n\nஉங்களுடைய Financial Goals-க்கு சரியான Direction கொடுக்கத் தயாரா?\n\nJoin us for a special session:\n\nDON'T JUST MAKE RESOLUTIONS. MAKE THEM HAPPEN.\n\n📅 Sunday, 10 January 2027\n⏰ 6:00 PM IST\n💻 Live Online – Zoom\n🎟️ FREE REGISTRATION\n\n🎙️ Session by P. C. Balasingh\nFounder & CEO\nRxT – A Financial Health Clin",
+    "views_1d": 49,
     "views_1d_age": 1.0
   }
 }

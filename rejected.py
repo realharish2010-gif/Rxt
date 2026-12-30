@@ -10,6 +10,7 @@ person can watch it and decide. Nothing here ever posts by itself, and the check
 queue/rejected.json lists them, newest last: {"id" (its posts/ folder), "at", "by", "problems", "scene",
 "video": {"run_id", "at"} or null, "failed" (why its video could not be made), "post", "history"}.
 "by": "text" = on-screen words the money-claims check can't read, "rules" = that check found a problem,
+"render" = it passed the checks but its video failed or took too long, "series" = a wrong episode number or score,
 "instagram" = Instagram refused the video file, "unposted" = made, but it never went out.
 The video is not in git: it is the reel-<run_id> artifact, which GitHub keeps 30 days.
 

@@ -3,6 +3,7 @@
  "about": "Indoors, cool daylight from skylight, warm fluorescent lamps",
  "type": "station",
  "dark": false,
+ "indoors": true,
  "made": "2026-12-29",
  "source": {
   "photo": "subway_entrance",

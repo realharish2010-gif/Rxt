@@ -126,8 +126,12 @@ class Farm:
     parts: {k: (start, end)} for the helpers. takeover(k, start, end) is called (once per part)
     when a helper can't deliver, so the caller renders that part itself."""
 
-    def __init__(self, scene, parts, blur, browsers, tmp, takeover, started_minutes=8, done_minutes=45, engine="web3d"):
+    def __init__(self, scene, parts, blur, browsers, tmp, takeover, started_minutes=8, done_minutes=45, engine="web3d", keep_late=False):
         self.scene, self.parts, self.blur, self.browsers = pathlib.Path(scene).resolve(), parts, blur, browsers
+        # keep_late: a helper that is slow or waiting for a machine keeps going after this machine took over its
+        # part, and whoever is first wins (2026-12-29: one waited 46 minutes, was done in 31 more, and the Reel
+        # was lost because its frames were no longer looked at)
+        self.keep_late = keep_late
         self.engine = engine  # web3d (scene.js in a browser) or blender (scene.py, reels_blender.py)
         self.tmp, self.takeover = pathlib.Path(tmp), takeover
         self.repo = os.environ["GITHUB_REPOSITORY"]
@@ -163,14 +167,21 @@ class Farm:
         print(f"  started {len(self.parts)} helper machine(s): " + ", ".join(f"{a}-{b - 1}" for a, b in self.parts.values()), flush=True)
         return True
 
-    def _give_up(self, k, why):
+    def delivered(self, start, end):
+        """Did the helper with exactly these frames hand them in?"""
+        return any(p == (start, end) and self.state[k] == "done" for k, p in self.parts.items())
+
+    def _give_up(self, k, why, late=False):
+        late = late and self.keep_late
         with self.lock:
-            if self.state[k] in ("done", "local"):
+            if self.state[k] != "waiting":
+                if self.state[k] == "late" and not late:
+                    self.state[k] = "local"  # this machine has been on it since the helper was late
                 return
-            self.state[k] = "local"
+            self.state[k] = "late" if late else "local"
         print(f"::warning::Render helper {k} {why}; this machine renders frames {self.parts[k][0]}-{self.parts[k][1] - 1} itself")
         run = getattr(self, "runs", {}).get(k)
-        if run:
+        if run and not late:
             try:
                 _gh("POST", f"/repos/{self.repo}/actions/runs/{run}/cancel")
             except Exception:
@@ -196,7 +207,7 @@ class Farm:
             if missing:
                 raise RuntimeError(f"{len(missing)} frames missing from its artifact")
             for f in range(a, b):
-                part = self.tmp / f"{f:05d}.part"
+                part = self.tmp / f"{f:05d}.helper"  # not .part: this machine may be making the same frame
                 part.write_bytes(zf.read(f"{f:05d}.jpg"))
                 part.rename(self.tmp / f"{f:05d}.jpg")
         return True
@@ -210,7 +221,7 @@ class Farm:
 
     def _watch_loop(self):
         self.runs, self.empty = {}, {}
-        while not self.stop.is_set() and any(s == "waiting" for s in self.state.values()):
+        while not self.stop.is_set() and any(s in ("waiting", "late") for s in self.state.values()):
             mins = (time.time() - self.t0) / 60
             try:
                 runs = self._runs()
@@ -218,7 +229,7 @@ class Farm:
                 print(f"  (could not read helper runs: {str(e)[:200]})")
                 runs = {}
             for k, run in runs.items():
-                if self.state[k] != "waiting":
+                if self.state[k] not in ("waiting", "late"):
                     continue
                 if run:
                     self.runs[k] = run["id"]
@@ -229,7 +240,7 @@ class Farm:
                     try:
                         if self._fetch(k):
                             with self.lock:
-                                if self.state[k] == "waiting":
+                                if self.state[k] in ("waiting", "late"):
                                     self.state[k] = "done"
                                     print(f"  helper {k} delivered frames {self.parts[k][0]}-{self.parts[k][1] - 1} ({mins:.1f} min)", flush=True)
                         else:  # finished, but its artifact isn't listed yet: try again for a minute
@@ -238,16 +249,18 @@ class Farm:
                                 self._give_up(k, "finished without sending its frames")
                     except Exception as e:
                         self._give_up(k, f"sent frames that could not be used ({str(e)[:200]})")
+                elif self.state[k] == "late":
+                    continue
                 elif (not run or run["status"] in ("queued", "waiting", "pending", "requested")) and mins > self.started_minutes:
-                    self._give_up(k, f"had not started after {self.started_minutes} minutes")
+                    self._give_up(k, f"had not started after {self.started_minutes} minutes", late=True)
                 elif mins > self.done_minutes:
-                    self._give_up(k, f"was not done after {self.done_minutes} minutes")
+                    self._give_up(k, f"was not done after {self.done_minutes} minutes", late=True)
             self.stop.wait(15)
 
     def close(self):
         self.stop.set()
         for k, s in self.state.items():
-            if s == "waiting" and self.runs.get(k):
+            if s in ("waiting", "late") and self.runs.get(k):
                 try:
                     _gh("POST", f"/repos/{self.repo}/actions/runs/{self.runs[k]}/cancel")
                 except Exception:

@@ -71,16 +71,7 @@ jobs:
           git config user.name "carousel-bot"
           git config user.email "carousel-bot@users.noreply.github.com"
           git config --local http.https://github.com/.extraheader "AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
-          push() { for i in 1 2 3 4 5; do git push -q && return 0; echo "Push refused (main moved on), rebasing and retrying"; git pull --rebase -q || { git rebase --abort; return 1; }; sleep 5; done; return 1; }
-          git add reel_styles/photorealism/places
-          git diff --cached --quiet || git commit -q -m "New place for Photorealism $(TZ=Asia/Kolkata date +%F)"
-          git stash -q 2>/dev/null || true  # what Claude used is saved after the place, so that it can never stop it
-          push
-          git stash pop -q 2>/dev/null || true
-          git add analytics/intel
-          git diff --cached --quiet && exit 0
-          git commit -q -m "New place: what Claude used"
-          push || echo "::warning::could not save what Claude used"
+          python photo_places.py commit
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: Email an alert if this run failed (opens a GitHub issue, see alerts.py)

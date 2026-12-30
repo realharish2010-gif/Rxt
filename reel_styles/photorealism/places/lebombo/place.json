@@ -3,6 +3,7 @@
  "about": "soft daylight indoors, warm wall lamps, dim corners",
  "type": "home",
  "dark": false,
+ "indoors": true,
  "made": "2026-12-28",
  "source": {
   "photo": "lebombo",

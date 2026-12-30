@@ -3,6 +3,7 @@
  "about": "warm, rustic, quiet daylight",
  "type": "restaurant",
  "dark": false,
+ "indoors": true,
  "made": "2026-12-27",
  "source": {
   "photo": "warm_restaurant",

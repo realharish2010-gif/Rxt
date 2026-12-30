@@ -153,7 +153,13 @@
    "niche": "comedy",
    "by": "start",
    "added": "2026-12-23T12:39:56+00:00",
-   "firsts": 0
+   "firsts": 0,
+   "last_read": "2026-12-30T06:09:42+00:00",
+   "reads": 1,
+   "files": 10,
+   "videos": 11,
+   "followers": 3459191,
+   "hits": 1
   },
   "9gag": {
    "niche": "memes and viral clips",
@@ -231,13 +237,13 @@
    "niche": "magic and tricks",
    "by": "start",
    "added": "2026-12-23T12:39:56+00:00",
-   "last_read": "2026-12-27T10:04:15+00:00",
-   "reads": 4,
+   "last_read": "2026-12-30T06:09:39+00:00",
+   "reads": 5,
    "files": 19,
    "videos": 25,
-   "followers": 26621599,
+   "followers": 26793078,
    "firsts": 0,
-   "hits": 3
+   "hits": 4
   },
   "juliusdein": {
    "niche": "magic and tricks",
@@ -317,12 +323,12 @@
    "by": "start",
    "added": "2026-12-23T12:39:56+00:00",
    "firsts": 0,
-   "last_read": "2026-12-25T12:08:19+00:00",
-   "reads": 1,
+   "last_read": "2026-12-30T06:09:44+00:00",
+   "reads": 2,
    "files": 2,
    "videos": 25,
-   "followers": 19021166,
-   "hits": 1
+   "followers": 19008928,
+   "hits": 2
   },
   "devonrodriguezart": {
    "niche": "art and craft",
@@ -428,11 +434,11 @@
    "niche": "film and photography",
    "by": "start",
    "added": "2026-12-23T12:39:56+00:00",
-   "last_read": "2026-12-27T10:04:17+00:00",
-   "reads": 4,
-   "files": 2,
+   "last_read": "2026-12-30T06:09:40+00:00",
+   "reads": 5,
+   "files": 3,
    "videos": 20,
-   "followers": 15697053,
+   "followers": 15715520,
    "firsts": 0,
    "hits": 1
   },
@@ -523,12 +529,12 @@
    "niche": "sport and adventure",
    "by": "start",
    "added": "2026-12-23T12:39:56+00:00",
-   "last_read": "2026-12-26T11:12:53+00:00",
-   "reads": 2,
-   "files": 15,
+   "last_read": "2026-12-30T06:09:45+00:00",
+   "reads": 3,
+   "files": 16,
    "videos": 25,
-   "followers": 35064548,
-   "hits": 2,
+   "followers": 35120881,
+   "hits": 3,
    "firsts": 0
   },
   "gopro": {
@@ -595,11 +601,11 @@
    "niche": "fitness and health",
    "by": "start",
    "added": "2026-12-23T12:39:56+00:00",
-   "last_read": "2026-12-27T10:04:17+00:00",
-   "reads": 4,
+   "last_read": "2026-12-30T06:09:41+00:00",
+   "reads": 5,
    "files": 18,
    "videos": 20,
-   "followers": 18020298,
+   "followers": 17996423,
    "firsts": 0
   },
   "doctor.mike": {
@@ -712,12 +718,13 @@
    "niche": "music and dance",
    "by": "start",
    "added": "2026-12-23T12:39:56+00:00",
-   "last_read": "2026-12-27T10:04:19+00:00",
-   "reads": 4,
+   "last_read": "2026-12-30T06:09:41+00:00",
+   "reads": 5,
    "files": 10,
    "videos": 10,
-   "followers": 39764847,
-   "firsts": 0
+   "followers": 39753880,
+   "firsts": 0,
+   "hits": 1
   },
   "bellapoarch": {
    "niche": "music and dance",
@@ -735,11 +742,11 @@
    "by": "start",
    "added": "2026-12-23T12:39:56+00:00",
    "firsts": 0,
-   "last_read": "2026-12-26T11:12:55+00:00",
-   "reads": 2,
+   "last_read": "2026-12-30T06:09:46+00:00",
+   "reads": 3,
    "files": 15,
    "videos": 19,
-   "followers": 2440224,
+   "followers": 2438216,
    "hits": 1
   },
   "humansofny": {
@@ -758,11 +765,11 @@
    "by": "start",
    "added": "2026-12-23T12:39:56+00:00",
    "firsts": 0,
-   "last_read": "2026-12-26T11:12:56+00:00",
-   "reads": 2,
+   "last_read": "2026-12-30T06:09:47+00:00",
+   "reads": 3,
    "files": 7,
    "videos": 11,
-   "followers": 5497929,
+   "followers": 5495701,
    "hits": 1
   },
   "ishowspeed": {
@@ -782,12 +789,12 @@
    "by": "start",
    "added": "2026-12-23T12:39:56+00:00",
    "firsts": 0,
-   "last_read": "2026-12-26T11:12:57+00:00",
-   "reads": 2,
-   "files": 2,
-   "videos": 15,
-   "followers": 33169527,
-   "hits": 1
+   "last_read": "2026-12-30T06:09:47+00:00",
+   "reads": 3,
+   "files": 1,
+   "videos": 16,
+   "followers": 33178445,
+   "hits": 2
   },
   "duolingo": {
    "niche": "brands",
@@ -806,11 +813,11 @@
    "by": "start",
    "added": "2026-12-23T12:39:56+00:00",
    "firsts": 0,
-   "last_read": "2026-12-26T11:12:58+00:00",
-   "reads": 2,
+   "last_read": "2026-12-30T06:09:48+00:00",
+   "reads": 3,
    "files": 13,
    "videos": 16,
-   "followers": 2216509,
+   "followers": 2226637,
    "hits": 1
   },
   "lego": {
@@ -893,12 +900,12 @@
    "by": "start",
    "added": "2026-12-23T12:39:56+00:00",
    "firsts": 0,
-   "last_read": "2026-12-26T11:12:59+00:00",
-   "reads": 2,
+   "last_read": "2026-12-30T06:09:49+00:00",
+   "reads": 3,
    "files": 3,
    "videos": 25,
-   "followers": 20231904,
-   "hits": 1
+   "followers": 20215607,
+   "hits": 2
   },
   "ishansharma7390": {
    "niche": "learning and ideas",
@@ -941,12 +948,12 @@
    "by": "start",
    "added": "2026-12-23T12:39:56+00:00",
    "firsts": 0,
-   "last_read": "2026-12-26T11:13:01+00:00",
-   "reads": 2,
+   "last_read": "2026-12-30T06:09:52+00:00",
+   "reads": 3,
    "files": 23,
    "videos": 23,
-   "followers": 3910944,
-   "hits": 2
+   "followers": 3915115,
+   "hits": 3
   },
   "financewithsharan": {
    "niche": "money",
@@ -1068,7 +1075,11 @@
    "niche": "tamil nadu",
    "by": "start",
    "added": "2026-12-23T12:39:56+00:00",
-   "firsts": 0
+   "firsts": 0,
+   "error": "Invalid user id",
+   "refused": 1,
+   "last_read": "2026-12-30T06:09:43+00:00",
+   "rest_until": "2027-01-06T06:09:43+00:00"
   },
   "madangowri": {
    "niche": "tamil nadu",
@@ -1086,11 +1097,11 @@
    "niche": "architecture",
    "by": "search",
    "added": "2026-12-23T12:47:53+00:00",
-   "last_read": "2026-12-27T10:04:24+00:00",
-   "reads": 2,
-   "files": 6,
-   "videos": 7,
-   "followers": 3221111,
+   "last_read": "2026-12-30T06:09:52+00:00",
+   "reads": 3,
+   "files": 5,
+   "videos": 6,
+   "followers": 3220671,
    "hits": 2
   },
   "efatiheksi": {
@@ -1130,11 +1141,11 @@
    "niche": "big spectacle",
    "by": "search",
    "added": "2026-12-23T12:47:53+00:00",
-   "last_read": "2026-12-26T11:13:00+00:00",
-   "reads": 2,
+   "last_read": "2026-12-30T06:09:51+00:00",
+   "reads": 3,
    "files": 11,
    "videos": 14,
-   "followers": 3280474
+   "followers": 3276700
   },
   "ashmagic": {
    "niche": "magic",
@@ -1199,12 +1210,12 @@
    "rest_until": "2027-01-23T13:39:03+00:00"
   }
  },
- "tried_at": "2026-12-29T07:42:50+00:00",
+ "tried_at": "2026-12-30T06:09:37+00:00",
  "web_tried_at": "2026-12-23T12:45:12+00:00",
  "left": [],
  "swapped_at": "2026-12-23T12:47:53+00:00",
- "round_at": "2026-12-29T07:45:46+00:00",
- "updated": "2026-12-29T07:45:46+00:00",
+ "round_at": "2026-12-30T06:12:56+00:00",
+ "updated": "2026-12-30T06:12:56+00:00",
  "missed": {},
  "short": false,
  "tidied_at": "2026-12-29T07:45:06+00:00"

@@ -3,6 +3,7 @@
  "about": "Bright clear morning sun over green autumn field",
  "type": "field",
  "dark": false,
+ "indoors": false,
  "made": "2026-12-27",
  "source": {
   "photo": "autumn_field",

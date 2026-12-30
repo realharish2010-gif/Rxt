@@ -1,7 +1,10 @@
 """The nightly places made from photos (photo_places.py, photo_measure.py; Harish, 2026-12-25). No network, no Blender."""
+import hashlib
 import json
+import os
 import pathlib
 import random
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -11,6 +14,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 import photo_places as pp
 import ready_places
+import reserve
 
 try:
     import cv2
@@ -324,6 +328,20 @@ class Measuring(unittest.TestCase):
         self.assertAlmostEqual(float(np.nanmedian(x)), 112 + 300 * there[0] / there[1], delta=3)
         self.assertLess(red.mean(), 1.6 * 300 * .19 / there[1] / 225)                         # and no wider: nothing is smeared beside it
 
+    def test_a_table_right_beside_the_camera_is_seen(self):
+        import photoview
+        e, a = pm.elevation(1024)[:, None], ((np.arange(2048) + .5) / 2048 * 2 * np.pi - np.pi)[None]
+        room = np.maximum(self.true[::2, ::2], 0)
+        top = (np.abs(a) < np.radians(35)) & (e < np.radians(-20)) & (e > np.radians(-60)) & (np.sin(-e) / .6 > room)       # a flat top .6 m below the lens
+        shape = {"inv": room, "near": np.where(top, np.sin(-e) / .6, 0).astype(np.float32), "rim": top.astype(np.float32), "aside": np.zeros((*room.shape, 2), np.float32)}
+        im = np.where(top[..., None], np.float16([.9, 0, 0]), np.float16([.2, .2, .2])).astype(np.float16)
+        light = np.nan_to_num(np.arange(65536, dtype=np.uint16).view(np.float16).astype(np.float32), posinf=0, neginf=0)
+        M, t = np.eye(4), np.radians(45)
+        M[:3, 0], M[:3, 1], M[:3, 2], M[:3, 3] = (1, 0, 0), (0, np.sin(t), np.cos(t)), (0, -np.cos(t), np.sin(t)), (0, .1, self.EYE - .1)       # half a metre above it, looking down
+        z, seen = photoview.shot(M, 300., 0., 400, 225, self.EYE, np.ascontiguousarray(im).view(np.uint16), light, shape, 1)
+        self.assertGreater((seen[150:250, 60:165, 0] > .6).mean(), .98)
+        self.assertAlmostEqual(float(z[200, 112]), .5 / np.sin(t), delta=.04)
+
     def test_a_closer_look_finds_thin_posts(self):
         e, a = pm.elevation(2048)[:, None], ((np.arange(4096) + .5) / 4096 * 2 * np.pi - np.pi)[None]
         plane = np.maximum(-np.sin(e), 0) / self.EYE
@@ -439,6 +457,133 @@ class Measuring(unittest.TestCase):
         self.assertLess(float(np.abs(seen - want).mean()), .01)
 
 
+class Saving(unittest.TestCase):
+    """commit() with real git and a main that moved on during the run."""
+    USED = "analytics/intel/claude_usage.json"
+    LIMIT = "analytics/intel/claude_limit.json"
+
+    def setUp(self):
+        self.dir = tempfile.TemporaryDirectory()
+        self.addCleanup(self.dir.cleanup)
+        d = pathlib.Path(self.dir.name)
+        self.bot, self.other = d / "bot", d / "other"
+        self.git(d, "init", "-q", "--bare", "-b", "main", "up.git")
+        self.git(d, "clone", "-q", "up.git", "other")
+        self.at(self.other)
+        self.place("old_mill")
+        pp.write_nights([{"night": "2026-12-28", "photo": "old_mill", "type": "ruin", "place": "old_mill"}])
+        pp.menu()
+        self.write(self.other / self.USED, {"runs": [{"at": "1"}]})
+        self.push()
+        self.git(d, "clone", "-q", "up.git", "bot")
+
+    def git(self, folder, *args):
+        return subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@t", *args], cwd=folder, check=True, capture_output=True, text=True).stdout
+
+    def at(self, folder):
+        """The bot's code works in this clone from now on."""
+        mock.patch.stopall()
+        places = folder / "reel_styles" / "photorealism" / "places"
+        for target, name, value in ((pp, "ROOT", folder), (pp, "PLACES", places), (pp, "NIGHTS", places / "nights.json"), (ready_places, "STYLES", folder / "reel_styles"),
+                                    (reserve, "ROOT", folder), (pp.time, "sleep", lambda s: None)):
+            mock.patch.object(target, name, value).start()
+        mock.patch.dict(os.environ, {"GITHUB_REF_NAME": "main", **{f"GIT_{w}_{k}": "t" for w in ("AUTHOR", "COMMITTER") for k in ("NAME", "EMAIL")}}).start()
+        self.addCleanup(mock.patch.stopall)
+
+    def write(self, path, data):
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(data, indent=1, ensure_ascii=False))
+
+    def place(self, pid, title="A place"):
+        pp.PLACES.mkdir(parents=True, exist_ok=True)
+        pp.save(pid, {"title": title, "about": "soft light", "type": "ruin", "made": "2026-12-29", "source": {"photo": pid}, "photo": {"eye": 1.5}, "data": {},
+                      "spots": {"wall": {"about": "old wall", "mark": [0, 2], "az": 0, "room": 1.3}}})
+
+    def push(self):
+        self.git(self.other, "add", "-A")
+        self.git(self.other, "commit", "-qm", "something else")
+        self.git(self.other, "push", "-q", "origin", "HEAD:main")
+
+    def run_of(self, *photos):
+        """What a night's run leaves in the bot's clone: the last photo makes no place."""
+        self.at(self.bot)
+        log = pp.nights()
+        for p in photos[:-1]:
+            self.place(p)
+            (pp.PLACES / p / "wall.webp").write_bytes(p.encode())
+            log.append({"night": "2026-12-29", "photo": p, "type": "ruin", "place": p})
+        pp.write_nights(log + [{"night": "2026-12-29", "photo": photos[-1], "type": "ruin", "why": "torn"}])
+        self.write(self.bot / self.USED, {"runs": [{"at": "1"}, {"at": "3", "for": "a new place"}]})
+        self.write(self.bot / self.LIMIT, {"until": "18:20", "noted_at": "3"})
+
+    def test_nothing_is_lost_when_main_got_the_same_new_file(self):
+        self.write(self.other / self.LIMIT, {"until": "18:20", "noted_at": "2"})                     # as on 2026-12-29, when git refused to merge
+        self.write(self.other / self.USED, {"runs": [{"at": "1"}, {"at": "2", "for": "a spare Reel"}]})
+        self.push()
+        self.run_of("bus_depot", "rooftop", "dark_wood")
+        pp.commit()
+        self.git(self.other, "pull", "-q", "origin", "main")
+        self.at(self.other)
+        self.assertEqual(set(pp.made()), {"old_mill", "bus_depot", "rooftop"})
+        self.assertEqual([n["photo"] for n in pp.nights()], ["old_mill", "bus_depot", "rooftop", "dark_wood"])
+        self.assertIn("`rooftop/wall`", (pp.PLACES / "MENU.md").read_text())
+        site = json.loads((pp.PLACES / "gallery.json").read_text())["places"]                        # the website shows them the next morning
+        self.assertEqual([p["id"] for p in site], ["bus_depot", "rooftop"])                          # a place without a picture is left out
+        self.assertEqual((pp.PLACES / site[1]["spots"][0]["picture"].split("?")[0]).read_bytes(), b"rooftop")
+        self.assertEqual([r["at"] for r in json.loads((self.other / self.USED).read_text())["runs"]], ["1", "2", "3"])
+        self.assertEqual(json.loads((self.other / self.LIMIT).read_text())["noted_at"], "3")
+        self.assertEqual(self.git(self.bot, "status", "--short"), "")
+
+    def test_a_place_that_was_made_by_hand_meanwhile_stays(self):
+        self.run_of("bus_depot", "rooftop", "dark_wood")
+        self.at(self.other)
+        self.place("rooftop", "Made by hand")
+        pp.write_nights(pp.nights() + [{"night": "2026-12-29", "photo": "rooftop", "type": "rooftop", "place": "rooftop"}])
+        pp.menu()
+        self.push()
+        self.at(self.bot)
+        pp.commit()
+        self.assertEqual({k: v["title"] for k, v in pp.made().items()}, {"old_mill": "A place", "bus_depot": "A place", "rooftop": "Made by hand"})
+        self.assertEqual([(n["photo"], n["type"]) for n in pp.nights()], [("old_mill", "ruin"), ("rooftop", "rooftop"), ("bus_depot", "ruin"), ("dark_wood", "ruin")])
+        self.assertEqual(self.git(self.bot, "rev-parse", "HEAD"), self.git(self.bot, "ls-remote", "origin", "main").split()[0] + "\n")
+
+    def test_a_run_that_made_nothing_saves_nothing(self):
+        self.at(self.bot)
+        pp.commit()
+        self.assertEqual(self.git(self.bot, "rev-list", "--count", "HEAD").strip(), "1")
+
+
+class Website(unittest.TestCase):
+    """places/gallery.json and the pictures next to it: what the dashboard's Places page shows."""
+
+    def test_every_spot_of_every_place_is_on_the_page(self):
+        site = {p["id"]: p for p in json.loads((pp.PLACES / "gallery.json").read_text())["places"]}
+        places = ready_places.catalog(pp.STYLE)
+        self.assertEqual(set(site), set(places))
+        for pid, p in places.items():
+            for s, v in zip(site[pid]["spots"], p["spots"], strict=True):
+                file, mark = s["picture"].split("?")
+                with self.subTest(place=pid, spot=v):                     # after a repair by hand: python photo_places.py pictures <place>
+                    self.assertEqual((s["id"], file), (v, f"{pid}/{v}.webp"))
+                    self.assertEqual(mark, hashlib.sha256((pp.PLACES / file).read_bytes()).hexdigest()[:8])
+
+    def test_a_new_place_gets_a_picture_of_every_spot(self):
+        try:
+            import cv2
+            import numpy as np
+        except ImportError:
+            self.skipTest("needs opencv")
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(pp, "PLACES", pathlib.Path(d)):
+            (pp.PLACES / "mill").mkdir()
+            for name, light in (("a", 40), ("c", 200)):
+                cv2.imwrite(f"{d}/{name}.png", np.full((1920, 1080, 3), light, np.uint8))
+            pp._prints("mill", {"wall": "c", "door": "a"}, d)             # the spots got their names after they were filmed
+            for name, light in (("wall", 200), ("door", 40)):
+                im = cv2.imread(f"{d}/mill/{name}.webp")
+                self.assertEqual(im.shape, (1920, 1080, 3))
+                self.assertAlmostEqual(im.mean(), light, delta=3)
+
+
 @unittest.skipUnless(cv2, "needs opencv")
 class Light(unittest.TestCase):
     def shot(self, coin, around=90):
@@ -460,7 +605,7 @@ class Light(unittest.TestCase):
 class TheWorkflow(unittest.TestCase):
     def test_it_follows_the_health_check_and_saves_after_a_failure(self):
         text = (ROOT / ".github" / "workflows" / "places.yml").read_text()
-        for part in ('workflows: ["Daily health check"]', "photo_places.py need", 'photo_places.py night "$PHOTO"', "!cancelled()", "alerts.py failed", "MUSIC_KEY"):
+        for part in ('workflows: ["Daily health check"]', "photo_places.py need", 'photo_places.py night "$PHOTO"', "!cancelled()", "photo_places.py commit", "alerts.py failed", "MUSIC_KEY"):
             self.assertIn(part, text)
         self.assertNotIn("${{ inputs.photo }}\"", text)                  # only ever handed over as a variable, never pasted into a command
 

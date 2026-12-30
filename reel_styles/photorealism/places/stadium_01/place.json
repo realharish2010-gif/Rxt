@@ -3,6 +3,7 @@
  "about": "Early morning, low warm sun, clear sky",
  "type": "track",
  "dark": false,
+ "indoors": false,
  "made": "2026-12-28",
  "source": {
   "photo": "stadium_01",

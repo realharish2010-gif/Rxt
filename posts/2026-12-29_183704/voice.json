@@ -1,0 +1,66 @@
+{
+ "voice": "en-US-AndrewMultilingualNeural",
+ "duration": 24.0,
+ "lines": [
+  {
+   "t": 0.05,
+   "say": "Mummy, the cat knows your UPI PIN.",
+   "seconds": 2.66,
+   "ends": 2.71
+  },
+  {
+   "t": 2.85,
+   "say": "Take the amplified and the reversal...",
+   "seconds": 2.16,
+   "ends": 5.01
+  },
+  {
+   "t": 5.15,
+   "say": "Imaginary technique: Purple.",
+   "seconds": 1.82,
+   "ends": 6.97
+  },
+  {
+   "t": 8.1,
+   "say": "The cat did not care.",
+   "seconds": 1.11,
+   "ends": 9.21
+  },
+  {
+   "t": 9.5,
+   "say": "Who told the cat?",
+   "seconds": 0.75,
+   "ends": 10.25
+  },
+  {
+   "t": 10.45,
+   "say": "You did. At the shop.",
+   "seconds": 1.25,
+   "ends": 11.7
+  },
+  {
+   "t": 12.0,
+   "say": "Four! Two! Seven!",
+   "seconds": 1.85,
+   "ends": 13.85
+  },
+  {
+   "t": 14.1,
+   "say": "And nine, said the barber. Next door.",
+   "seconds": 2.48,
+   "ends": 16.58
+  },
+  {
+   "t": 16.9,
+   "say": "So Mummy set a new PIN. But two heads leaned in.",
+   "seconds": 2.7,
+   "ends": 19.6
+  },
+  {
+   "t": 20.2,
+   "say": "Face the wall. Both of you.",
+   "seconds": 1.53,
+   "ends": 21.73
+  }
+ ]
+}

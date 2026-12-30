@@ -3,6 +3,7 @@
  "about": "evening, blue neon light and white ceiling lamps",
  "type": "cinema",
  "dark": false,
+ "indoors": true,
  "made": "2026-12-27",
  "source": {
   "photo": "cinema_lobby",

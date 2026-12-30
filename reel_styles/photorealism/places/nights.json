@@ -20,5 +20,11 @@
 {"night": "2026-12-28", "photo": "lebombo", "type": "home", "place": "lebombo"},
 {"night": "2026-12-28", "photo": "small_empty_room_3", "type": "office", "why": "no free, level ground and room for the camera in at least two directions"},
 {"night": "2026-12-28", "photo": "de_balie", "type": "office", "why": "no free, level ground and room for the camera in at least two directions"},
-{"night": "2026-12-28", "photo": "subway_entrance", "type": "station", "place": "subway_entrance"}
+{"night": "2026-12-28", "photo": "subway_entrance", "type": "station", "place": "subway_entrance"},
+{"night": "2026-12-29", "photo": "old_bus_depot", "type": "ruin", "place": "old_bus_depot"},
+{"night": "2026-12-29", "photo": "st_fagans_interior", "type": "museum", "place": "st_fagans_interior"},
+{"night": "2026-12-29", "photo": "felsenlabyrinth", "type": "forest", "why": "no free, level ground and room for the camera in at least two directions"},
+{"night": "2026-12-29", "photo": "sunset_jhbcentral", "type": "rooftop", "place": "sunset_jhbcentral"},
+{"night": "2026-12-29", "photo": "blue_lagoon_night", "type": "beach", "place": "blue_lagoon_night"},
+{"night": "2026-12-29", "photo": "billiard_hall", "type": "gym", "place": "billiard_hall"}
 ]}

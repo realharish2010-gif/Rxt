@@ -3,6 +3,7 @@
  "about": "soft daylight through tall windows, warm wood, worn gold",
  "type": "hall",
  "dark": false,
+ "indoors": true,
  "made": "2026-12-25",
  "source": {
   "photo": "mirrored_hall",

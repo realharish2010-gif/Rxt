@@ -736,7 +736,7 @@
    "format": "Define aura",
    "viral_trend": "define-aura",
    "created": "2026-12-23T12:53:50+00:00",
-   "status": "new",
+   "status": "expired",
    "local": false,
    "score": 6.2,
    "stage": "mainstream",
@@ -816,7 +816,7 @@
    ],
    "created": "2026-12-23T12:57:45+00:00",
    "local": false,
-   "status": "new",
+   "status": "expired",
    "score": 4.7,
    "stage": "watching",
    "confidence": "low",
@@ -881,7 +881,7 @@
    ],
    "created": "2026-12-23T12:57:45+00:00",
    "local": false,
-   "status": "new",
+   "status": "expired",
    "score": 4.5,
    "stage": "watching",
    "confidence": "low",
@@ -1218,7 +1218,7 @@
    "format": "Gojo Hollow Purple (\"imaginary mass\") on pets",
    "viral_trend": "gojo-hollow-purple-imaginary-mass-on-pets",
    "created": "2026-12-27T19:27:06+00:00",
-   "status": "new",
+   "status": "used",
    "local": false,
    "score": 7.4,
    "stage": "accelerating",
@@ -1287,7 +1287,9 @@
     "time-traveller"
    ],
    "shareability_note": null,
-   "label": "AI-generated idea on a viral trend found by the trend scouts; not yet tested on RXT"
+   "label": "AI-generated idea on a viral trend found by the trend scouts; not yet tested on RXT",
+   "used_at": "2026-12-29T22:16:55+00:00",
+   "used_by": "17921185902589392"
   },
   {
    "id": "not-right-now-honey-i-don-t-like-how-i-look-in-this-photo-20261227",
@@ -1351,10 +1353,105 @@
    ],
    "shareability_note": null,
    "label": "AI-generated idea on a viral trend found by the trend scouts; not yet tested on RXT"
+  },
+  {
+   "id": "open-on-something-that-needs-explaining-20261229",
+   "format_id": "open-on-something-that-needs-explaining",
+   "format": "Open on something that needs explaining",
+   "patterns": [
+    "open-on-something-that-needs-explaining"
+   ],
+   "created": "2026-12-29T20:44:33+00:00",
+   "local": false,
+   "status": "new",
+   "score": 10,
+   "stage": "mainstream",
+   "confidence": "high",
+   "why": "An unanswered question keeps viewers watching until it makes sense.",
+   "evidence": [
+    {
+     "kind": "watched",
+     "date": "2026-12-10T10:21:38+00:00",
+     "account": "zachking",
+     "niche": "magic and tricks",
+     "url": "https://www.instagram.com/reel/Dgw7LLTNfj8/",
+     "rel": 50.75,
+     "views": 69384183,
+     "note": "The creative contrast between extreme cave exploration and everyday living room furniture.",
+     "opening_words": "I'll find the remote"
+    },
+    {
+     "kind": "watched",
+     "date": "2026-12-25T19:11:33+00:00",
+     "account": "gymshark",
+     "niche": "fitness and health",
+     "url": "https://www.instagram.com/reel/DhYfxrshvT8/",
+     "rel": 19.44,
+     "views": 876663,
+     "note": "unexpected holiday transformation of a standard gym space catches attention",
+     "opening_words": "the only place on our Christmas wishlist"
+    },
+    {
+     "kind": "watched",
+     "date": "2026-12-01T12:22:23+00:00",
+     "account": "youneszarou",
+     "niche": "magic and tricks",
+     "url": "https://www.instagram.com/reel/DgZ93gzxjn9/",
+     "rel": 13.07,
+     "views": 67668331,
+     "note": "unexpected perspective from inside a dishwasher combined with the surprise appearance of a pet."
+    },
+    {
+     "kind": "cover",
+     "date": "2026-12-21T13:21:07+00:00",
+     "account": "5.min.crafts",
+     "niche": "art and craft",
+     "url": "https://www.instagram.com/reel/DhNik1HgnMm/",
+     "rel": 9.7,
+     "views": 8094977,
+     "note": "the unusual process of creating footwear from unexpected household materials creates intense curiosity"
+    },
+    {
+     "kind": "watched",
+     "date": "2026-11-26T19:30:22+00:00",
+     "account": "adamw",
+     "niche": "comedy",
+     "url": "https://www.instagram.com/reel/DgN2VD-SMDU/",
+     "rel": 8.6,
+     "views": 55929809,
+     "note": "bizarre twist on roles between humans and turkeys creates instant curiosity and humor",
+     "opening_words": "when i see you again"
+    }
+   ],
+   "window": "evening (best so far for Reels, 1.12x typical, low confidence)",
+   "title": "The Padlocked Menu Box",
+   "adaptation": "Buddy sits at a family dinner table guarding a locked metal box. The reveal shows an agreed spending cap inside, teaching how setting clear group limits prevents social bill shock.",
+   "hooks": [
+    "Why is Buddy padlocking the restaurant table before anyone orders?",
+    "That awkward pause before someone suggests splitting an uneven dinner bill.",
+    "Buddy refused to let anyone touch the menu until this box opened."
+   ],
+   "script": [
+    "Buddy sits defensively at a crowded family dinner table, guarding a padlocked metal box.",
+    "Relatives reach for luxury entrees, but Buddy taps the lock firmly.",
+    "The table goes quiet. Buddy finally enters the combination and pops the lid.",
+    "Inside is a single card: 'Pre-agreed group dinner limit: 500 per person.'",
+    "Agreeing on a spending range before ordering keeps group meals fun and drama-free."
+   ],
+   "direction": "3D clay animation. Dramatic close-up on the locked box with tense thriller lighting, snapping instantly into bright, cheerful family dining ambiance upon the reveal. Fast 15-second pacing.",
+   "caption": "Splitting a group bill shouldn't feel like a guessing game at the end of the night. Agreeing on a simple comfort limit before opening the menu protects your monthly budget and your friendships.",
+   "cta": "Do you prefer agreeing on a dining budget before or after ordering?",
+   "fits_genres": [
+    "money-mystery",
+    "desi-family-drama",
+    "relatable-skit"
+   ],
+   "shareability_note": "People will tag dinner friends who dread the awkward group bill moment.",
+   "label": "AI-written idea from patterns counted in real videos; predicted, not yet tested on RXT"
   }
  ],
  "generated_for": "2026-12-22T14:08:56+00:00",
- "updated": "2026-12-27T19:27:06+00:00",
- "ideas_tried_at": "2026-12-26T16:09:21+00:00",
- "generated_at": "2026-12-26T16:09:50+00:00"
+ "updated": "2026-12-29T22:16:55+00:00",
+ "ideas_tried_at": "2026-12-29T20:43:27+00:00",
+ "generated_at": "2026-12-29T20:44:33+00:00"
 }

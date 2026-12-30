@@ -967,7 +967,126 @@
      "mark": 22.0
     }
    ]
+  },
+  {
+   "at": "2026-12-29T18:37:04+00:00",
+   "genre": "relatable-skit",
+   "opening": null,
+   "lines": [
+    {
+     "line": "Mummy, the cat knows your UPI PIN.",
+     "trend": "gojo-hollow-purple-imaginary-mass-on-pets",
+     "story": "A son claims the cat watched Mummy say her PIN aloud at the shop, so Mummy unleashes Purple on the cat, who does not care, and then quietly checks who else heard.",
+     "ending": "Mummy changes the PIN, covers the screen, and glares at the cat.",
+     "mark": 66.0
+    },
+    {
+     "line": "Nobody tell Papa what the hamster saw.",
+     "trend": "gojo-hollow-purple-imaginary-mass-on-pets",
+     "story": "A daughter tries to erase the only witness to her secret midnight order with Purple, but the hamster keeps running its wheel as the delivery bell rings.",
+     "ending": "Papa: \"Return window kab tak hai?\"",
+     "mark": 63.0
+    },
+    {
+     "line": "Who taught the cat to say 'kal dunga'?",
+     "trend": "gojo-hollow-purple-imaginary-mass-on-pets",
+     "story": "A woman blasts her cat for behaving exactly like her friend who borrows and vanishes, pawing her wallet and walking off unbothered.",
+     "ending": "The friend calls for another loan, and she copies the cat's blank stare and says no.",
+     "mark": 58.0
+    },
+    {
+     "line": "Two brothers. One tortoise. ₹2,000 missing.",
+     "trend": "gojo-hollow-purple-imaginary-mass-on-pets",
+     "story": "Two brothers merge their blue and red accusations into Purple at the tortoise, who takes forever to move and finally reveals the note under it, where neither had written down who kept it.",
+     "ending": "Tortoise walks off, and they start a shared expense note.",
+     "mark": 55.0
+    },
+    {
+     "line": "Don't blink. I'm deleting Dadi's goat.",
+     "trend": "gojo-hollow-purple-imaginary-mass-on-pets",
+     "story": "A grandson performs the full Gojo merge at a goat chewing his expense diary, while Dadi says her own hisaab is safe because she writes it on the kitchen calendar.",
+     "ending": "Goat turns to the calendar, and Dadi suddenly does Purple herself.",
+     "mark": 52.0
+    },
+    {
+     "line": "Sheru, you ate WHICH envelope?",
+     "trend": "gojo-hollow-purple-imaginary-mass-on-pets",
+     "story": "A man merges blue 'guilt' and red 'rage' orbs at his unbothered dog for chewing the rent envelope, while his flatmate reveals the envelope held only old bills because rent was auto-transferred on salary day.",
+     "ending": "Flatmate: \"Rent gaya pehli ko. Tera Purple late hai.\"",
+     "mark": 49.0
+    },
+    {
+     "line": "Why is Papa attacking the sleeping cat?",
+     "trend": "gojo-hollow-purple-imaginary-mass-on-pets",
+     "story": "A son secretly rehearses Gojo's merge on the cat, a red 'EMI' orb and a blue 'salary' orb, because he cannot explain to his family where the month went, and the cat only yawns.",
+     "ending": "Mummy: \"Cat ko chhodo. Pehle EMI ki date likho.\"",
+     "mark": 47.0
+    },
+    {
+     "line": "Your dog cost more than your brother.",
+     "trend": "gojo-hollow-purple-imaginary-mass-on-pets",
+     "story": "A father tallies the dog's surprise vet bill and tries Purple on the dog, who licks his hand, so he melts and argues with his son about who will pay next time.",
+     "ending": "Papa starts a 'Bruno fund' jar and blasts anyone who touches it.",
+     "mark": 44.0
+    },
+    {
+     "line": "Rohan owes ₹500. The parrot remembers.",
+     "trend": "gojo-hollow-purple-imaginary-mass-on-pets",
+     "story": "A girl aims Purple at the family parrot to stop it shouting 'Rohan, paisa!' before Rohan arrives, but the parrot ignores her and shouts it at the door.",
+     "ending": "Rohan pays instantly, and the parrot starts shouting the next friend's name.",
+     "mark": 41.0
+    },
+    {
+     "line": "Sir, the buffalo is not scared.",
+     "trend": "gojo-hollow-purple-imaginary-mass-on-pets",
+     "story": "A man practises Gojo's blast on a buffalo blocking his scooter while his phone buzzes with a late fee he forgot, and the buffalo stays exactly where it is.",
+     "ending": "He sets auto-pay while waiting, since the buffalo clearly has all day.",
+     "mark": 36.0
+    },
+    {
+     "line": "She's doing Purple again. It's the 25th.",
+     "trend": "gojo-hollow-purple-imaginary-mass-on-pets",
+     "story": "A broke girl tries to blast her dog for eating the last good biscuit, but her fingers droop and the orbs shrink to tiny dots like her balance.",
+     "ending": "Dog shares half the biscuit, the only one here with savings.",
+     "mark": 30.0
+    },
+    {
+     "line": "Imaginary technique: Purple. Target: my 2AM cart.",
+     "trend": "gojo-hollow-purple-imaginary-mass-on-pets",
+     "story": "A girl charges the blast to stop her cat from stepping on the 'Buy Now' button, but the cat sits calmly on the phone while she realises she saved her card there.",
+     "ending": "She removes the saved card, and the cat finally approves.",
+     "mark": 27.0
+    },
+    {
+     "line": "I warned this cat. Imaginary technique: SIP.",
+     "trend": "gojo-hollow-purple-imaginary-mass-on-pets",
+     "story": "A man keeps blasting his cat for knocking coins off the table into a jar, not noticing the jar quietly filling while he spends everything in his wallet.",
+     "ending": "Wife: \"Billi tumse better saver hai. Har mahine, bina bhoole.\"",
+     "mark": 21.0
+    },
+    {
+     "line": "This fish has survived 47 Hollow Purples.",
+     "trend": "gojo-hollow-purple-imaginary-mass-on-pets",
+     "story": "Every salary day a man blasts his goldfish in celebration, and by the 25th he is too broke and weak to lift even one orb while the fish swims on.",
+     "ending": "Fish's view: \"Is baar pehle din thoda side mein rakh.\"",
+     "mark": 18.0
+    },
+    {
+     "line": "Blue is rent. Red is Goa. Bruno?",
+     "trend": "gojo-hollow-purple-imaginary-mass-on-pets",
+     "story": "A man merges his two money orbs into one purple blast at his dog, and by mixing them he can no longer tell which money was rent and which was Goa.",
+     "ending": "Friend: \"Alag account rakhta, toh Purple nahi banta.\"",
+     "mark": 14.0
+    },
+    {
+     "line": "Take the amplified bill and the reversal.",
+     "trend": "gojo-hollow-purple-imaginary-mass-on-pets",
+     "story": "At a restaurant, a friend who ate only dal merges the bill orbs and aims at the friend's pet pug on the next chair, because its owner ordered three starters and said 'equal split'.",
+     "ending": "Pug burps, and everyone orders separate bills next time before eating.",
+     "mark": 7.0
+    }
+   ]
   }
  ],
- "updated": "2026-12-27T17:13:49+00:00"
+ "updated": "2026-12-29T18:37:04+00:00"
 }
