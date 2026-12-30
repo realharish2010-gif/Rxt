@@ -1,9 +1,9 @@
 {
  "schema": 1,
- "updated_at": "2026-12-30T04:08:54+00:00",
+ "updated_at": "2026-12-30T05:08:51+00:00",
  "counts": {
   "reel": 44,
-  "feed": 10
+  "feed": 11
  },
  "posts": [
   {
@@ -903,6 +903,79 @@
      "log": -0.2954642128938359
     }
    },
+   "compare_at": null,
+   "score": null
+  },
+  {
+   "media_id": "17869807314680022",
+   "posted_at": "2026-12-02T04:21:17+00:00",
+   "kind": "feed",
+   "format": "image",
+   "source": "instagram app",
+   "permalink": "https://www.instagram.com/p/DgbrxJahgKb/",
+   "hook": "Warren Buffett, 1930–2026. 🙏",
+   "topic": null,
+   "cta": null,
+   "genre": null,
+   "style": null,
+   "slot": null,
+   "post_time": null,
+   "duration_s": null,
+   "length_band": null,
+   "angle": null,
+   "trend_format": null,
+   "viral_trend": null,
+   "viral_element": null,
+   "viral_kept": null,
+   "opening": null,
+   "test": null,
+   "idea_score": null,
+   "template": null,
+   "record": "partial",
+   "hook_type": "bold claim or hot take",
+   "structure": "list or steps",
+   "cta_type": "none",
+   "topic_cluster": "investing and compounding",
+   "objective": "educate",
+   "values": {
+    "28d": 18
+   },
+   "latest_checkpoint": "28d",
+   "latest": {
+    "reach": 18,
+    "likes": 2,
+    "comments": 0,
+    "saved": 0,
+    "shares": 0,
+    "views": 32,
+    "total_interactions": 2,
+    "profile_visits": 0,
+    "profile_activity": 0,
+    "follows": 0,
+    "reposts": 0
+   },
+   "latest_status": {
+    "reach": "measured",
+    "likes": "measured",
+    "comments": "measured",
+    "saved": "measured",
+    "shares": "measured",
+    "views": "measured",
+    "total_interactions": "measured",
+    "profile_visits": "measured",
+    "profile_activity": "measured",
+    "follows": "measured",
+    "reposts": "measured"
+   },
+   "derived": {
+    "engagement_rate": 0.1111,
+    "saves_per_1k_reach": 0.0,
+    "shares_per_1k_reach": 0.0,
+    "visit_rate": 0.0,
+    "views_per_viewer": 1.78
+   },
+   "legacy": false,
+   "lift": {},
    "compare_at": null,
    "score": null
   },
@@ -5991,5 +6064,5 @@
    "audience demographics (under 100 followers)"
   ]
  },
- "updated": "2026-12-30T04:08:54+00:00"
+ "updated": "2026-12-30T05:08:51+00:00"
 }
