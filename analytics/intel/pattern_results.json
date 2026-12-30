@@ -1,25 +1,5 @@
 {
  "schema": 1,
- "last-moment-turn-flips-the-story": {
-  "reels": 1,
-  "estimate": 1.0,
-  "range80": [
-   0.57,
-   1.74
-  ],
-  "confidence": "low",
-  "verdict": "still testing"
- },
- "payoff-delayed-while-it-is-prepared": {
-  "reels": 2,
-  "estimate": 1.22,
-  "range80": [
-   0.74,
-   2.0
-  ],
-  "confidence": "low",
-  "verdict": "still testing"
- },
  "lead-viewer-to-judge-then-turn-it": {
   "reels": 1,
   "estimate": 1.45,
@@ -40,32 +20,12 @@
   "confidence": "low",
   "verdict": "still testing"
  },
- "show-the-stages-from-raw-to-finished": {
-  "reels": 2,
-  "estimate": 1.28,
-  "range80": [
-   0.78,
-   2.11
-  ],
-  "confidence": "low",
-  "verdict": "still testing"
- },
- "uncannily-specific-moment-viewers-recognise": {
+ "open-with-a-bold-claim": {
   "reels": 3,
-  "estimate": 0.99,
+  "estimate": 1.04,
   "range80": [
-   0.63,
-   1.55
-  ],
-  "confidence": "low",
-  "verdict": "still testing"
- },
- "information-acted-out-as-live-drama": {
-  "reels": 6,
-  "estimate": 1.09,
-  "range80": [
-   0.75,
-   1.57
+   0.66,
+   1.63
   ],
   "confidence": "low",
   "verdict": "still testing"
@@ -80,12 +40,42 @@
   "confidence": "low",
   "verdict": "still testing"
  },
- "open-with-a-bold-claim": {
-  "reels": 3,
-  "estimate": 1.04,
+ "information-acted-out-as-live-drama": {
+  "reels": 6,
+  "estimate": 1.09,
   "range80": [
-   0.66,
-   1.63
+   0.75,
+   1.57
+  ],
+  "confidence": "low",
+  "verdict": "still testing"
+ },
+ "uncannily-specific-moment-viewers-recognise": {
+  "reels": 3,
+  "estimate": 0.99,
+  "range80": [
+   0.63,
+   1.55
+  ],
+  "confidence": "low",
+  "verdict": "still testing"
+ },
+ "payoff-delayed-while-it-is-prepared": {
+  "reels": 2,
+  "estimate": 1.22,
+  "range80": [
+   0.74,
+   2.0
+  ],
+  "confidence": "low",
+  "verdict": "still testing"
+ },
+ "last-moment-turn-flips-the-story": {
+  "reels": 1,
+  "estimate": 1.0,
+  "range80": [
+   0.57,
+   1.74
   ],
   "confidence": "low",
   "verdict": "still testing"
@@ -100,5 +90,15 @@
   "confidence": "low",
   "verdict": "still testing"
  },
- "updated": "2026-12-30T16:09:05+00:00"
+ "show-the-stages-from-raw-to-finished": {
+  "reels": 2,
+  "estimate": 1.28,
+  "range80": [
+   0.78,
+   2.11
+  ],
+  "confidence": "low",
+  "verdict": "still testing"
+ },
+ "updated": "2026-12-30T16:17:55+00:00"
 }
