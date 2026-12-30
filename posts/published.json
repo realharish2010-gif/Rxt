@@ -724,5 +724,38 @@
         "id": "2267296420883256"
       }
     }
+  },
+  {
+    "day": "2026-12-30",
+    "folder": "2026-12-30_104000",
+    "topic": "Two questions to ask before trusting a relative's 'secret' investment tip: how does it make money, and what if it fails?",
+    "template": "reel",
+    "hook": "Define aura: Nani refusing Mamaji's 'secret' tip.",
+    "content_type": "worked example with numbers",
+    "angle": "educational",
+    "slot": "evening",
+    "post_time": "19:00",
+    "local_day": "2026-12-30",
+    "format": "reel",
+    "genre_turn": "experiment",
+    "reel_length": "long",
+    "hook_mark": 58.0,
+    "viral_trend": "define-aura",
+    "viral_element": "sentence shape",
+    "viral_kept": true,
+    "opening": "trend",
+    "patterns": [
+      "payoff-delayed-while-it-is-prepared"
+    ],
+    "reel_genre": "desi-family-drama",
+    "reel_visual_style": "inked-cutout",
+    "reel_style_by": "genre",
+    "reel_engine": "blender",
+    "reel_director": "claude",
+    "reel_format": "Define aura: a family debate on a night train, Mamaji's drama against Nani's two calm questions",
+    "media_id": "17949703800394860",
+    "forced": false,
+    "run_id": "52732416874",
+    "at": "2026-12-30T13:44:43+00:00"
   }
 ]

@@ -35,10 +35,10 @@
     "topic_area": "best so far (1.16x typical over 3 posts)",
     "template": "testing (rotation)",
     "format": "the day's plan gives the evening slot a Reel",
-    "style": "Inked Cutout Diorama · Realistic (shuffled from this genre's 2 styles)",
+    "style": "Inked Cutout Diorama \u00b7 Realistic (shuffled from this genre's 2 styles)",
     "idea": "Claude invents a new Reel in the genre 'Desi family drama' (an experiment's turn (3 in 10), the one used least recently)"
   },
-  "caption": "Which relative in your family always has a 'secret' tip? 👀\nSend this to the cousin who nearly said yes to him.\nFollow RXT for better financial health\n#DefineAura #DesiFamily #Nani #MoneyTalks #TrainJourney\n\nEducational content only. This is not personalised financial advice.",
+  "caption": "Which relative in your family always has a 'secret' tip? \ud83d\udc40\nSend this to the cousin who nearly said yes to him.\nFollow RXT for better financial health\n#DefineAura #DesiFamily #Nani #MoneyTalks #TrainJourney\n\nEducational content only. This is not personalised financial advice.",
   "cover_ms": 1900,
   "render": {
     "duration": 24.0,
@@ -57,5 +57,5 @@
     "model": "opus"
   },
   "run_id": "52732416874",
-  "posted": false
+  "posted": true
 }
