@@ -19,7 +19,7 @@ export function start(el) {
   S.over = document.createElementNS("http://www.w3.org/2000/svg", "svg"); S.over.setAttribute("class", "land-over"); box.appendChild(S.over);
   S.level = line(S.over, "lo-level"); S.stem = line(S.over, "lo-stem"); S.rule = document.createElementNS("http://www.w3.org/2000/svg", "g"); S.over.appendChild(S.rule); S.ruler = line(S.rule, "lo-ruler");
   S.scale = make("div", "ld-scale", box); S.hours = make("div", "ld-hours", box); S.names = make("div", "ld-days", box); S.hint = make("p", "ld-hint", box); S.hint.innerHTML = "<i></i>Drag sideways for other days"; S.hint.hidden = true;
-  const last = Math.max(0, D.days.length - 1), g = shape(1000, small(), 0); S.front = kept && kept.days[0] === D.days[0] ? clamp(kept.front, low(g), last) : last;
+  const last = Math.max(0, D.days.length - 1), g = shape(1000, small(), 0); S.front = kept && kept.days[0] === D.days[0] ? clamp(kept.front, low(g), last) : clamp(small() && D.fair ? D.posts.filter((p) => p.state === "in").pop().d + 1 : last, low(g), last);      // a phone starts at the newest numbers: the days still waiting are one drag away
   measure(); if (S.g) fill(kept && kept.days[0] === D.days[0] ? kept.rows : null);
   hands(); el._draw = { picked, view, data };
   const go = () => { if (S && S.el === el) { S.ready = true; if (D.at !== null || D.day >= 0) choose("quiet"); if (still() || kept) { S.rise = S.come = 1; settle(); } paint(); watch(); } }; S.pen ? go() : S.tool.ready.then(go, go);
@@ -63,7 +63,7 @@ function data() { if (!S) return; const at_ = Math.round(S.front) === S.D.days.l
 function choose(how) {
   const D = S.D, p = D.at === null ? null : S.posts[D.at], day = p ? p.d : D.day; S.pick = p ? p.i : null; if (day < 0) return;
   const calm = still() || how === "quiet", lo = low(S.g), hi = D.days.length - 1; if (day > S.front || day < S.front - S.g.seen + 1.6) { S.to = clamp(day > S.front ? day + 1 : day + S.g.seen - 3, lo, hi); if (calm) { S.front = S.to; S.to = null; } }
-  const from = S.lift.slice(), H = S.g.small ? 9 : 12; S.foil = [p ? p.min / 1440 : 0.5, 0, day, 1, -9]; S.foilTo = p ? (S.g.small ? 4.4 : 2.9) / 24 : 0.5;
+  const from = S.lift.slice(), H = S.g.small ? 9 : 12; S.foil = [p ? p.min / 1440 : 0.5, 0, day, 1, -9]; S.foilTo = p ? Math.min((S.g.small ? 4.4 : 2.9) / 24, ...S.posts.filter((q) => q.d === day && q !== p && q.state === "in").map((q) => Math.abs(q.min - p.min) / 2880)) : 0.5;
   if (calm) { S.lift = [day, H]; S.foil[1] = S.foilTo; return; }
   // up with a little spring, while the foil runs out from the tip both ways and the light follows it
   run("lift", 420, (k) => { S.lift = [day, H * (1 - Math.pow(1 - k, 3) * Math.cos(k * 5.2))]; if (from[0] !== day && k === 1) S.lift[1] = H; }); run("foil", 460, (k) => { S.foil[1] = S.foilTo * (1 - Math.pow(1 - k, 2.4)); S.foil[4] = -1.3 + 2.6 * k; });

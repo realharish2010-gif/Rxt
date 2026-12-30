@@ -13,7 +13,7 @@ const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), smooth = (a, b, v) => { 
 
 // ------------------------------------------------------------ where everything lies
 export function shape(W, small, edge) {
-  const g = small ? { seen: 7, dx: 4.5, dy: 33, peak: 172, left: 58, right: 54, foot: 27, top: 14, per: 8, points: 170 }
+  const g = small ? { seen: 7, dx: 4.5, dy: 33, peak: 172, left: 62, right: 53, foot: 27, top: 14, per: 8, points: 170 }
     : { seen: 9, dx: Math.round(clamp(W * 0.0135, 13, 24)), dy: 27, peak: 232, left: edge + 82, right: edge + 74, foot: 34, top: 14, per: 9, points: 380 };
   g.W = W; g.small = small; g.lip = 0.45; g.w = W - g.left - g.right - g.dx * (g.seen - 1); g.H = Math.round(g.top + g.peak + g.dy * (g.seen - 1 + g.lip) + g.foot); g.x0 = g.left; g.y0 = g.H - g.foot - g.dy * g.lip;
   g.wide = Math.max(0.42, (small ? 6.4 : 9) / (g.w / 24)) / 24;       // half the width of a peak, as a part of the day
@@ -118,9 +118,8 @@ void main() {
 const MARK_INK = HEAD + `
 flat in vec2 vKind; uniform vec3 uDark;
 void main() {
-  float R = vInk.z, d = length(vInk.xy), s = 0.6 / uDpr, disc = 1.0 - smoothstep(R - s, R + s, d), hole = 1.0 - smoothstep(R - 1.5 - s, R - 1.5 + s, d); float turn = atan(vInk.y, vInk.x) * 1.2732395 * 0.5;
-  vec3 col = vKind.x < 0.5 ? uInk[1] : uInk[2]; float ring = vKind.x > 1.5 ? step(0.4, fract(turn + 0.2)) : 1.0;
-  if (vKind.x > 0.5) col = mix(col * ring, uDark, hole); float a = disc * vKind.y * (vKind.x > 1.5 ? max(ring, hole) : 1.0); ink = vec4(col * a, a);
+  float R = vInk.z, d = length(vInk.xy), s = 0.6 / uDpr, disc = 1.0 - smoothstep(R - s, R + s, d), hole = 1.0 - smoothstep(R - 1.5 - s, R - 1.5 + s, d), a = disc * vKind.y * step(vKind.x, 1.5);
+  ink = vec4(vKind.x < 0.5 ? uInk[1] : mix(uInk[2], uDark, hole), 1.0) * a;                 // a dot for the bot's posts, a ring for the ones put up by hand
 }`;
 
 export function press(canvas, opt) {
@@ -163,8 +162,8 @@ export function pen(canvas) {
     size(to, d) { g = to; dpr = d; canvas.width = Math.round(g.W * d); canvas.height = Math.round(g.H * d); },
     draw(S) {
       const L = lines(S), P = S.rows.P, every = P > 200 ? 2 : 1; x.setTransform(dpr, 0, 0, dpr, 0, 0); x.clearRect(0, 0, g.W, g.H); x.lineJoin = "round";
-      const marks = (z0, z1) => S.posts.forEach((p, i) => { const [px, py, z] = tip(S, p); if (z >= z0 || z < z1) return; const a = shown(S, z); if (a < 0.02) return; const R = (g.small ? 3.1 : 3.5) * (i === S.pick ? 1.5 : i === S.hot ? 1.4 : 1); x.globalAlpha = a; x.beginPath(); x.arc(px, py, R - (p.state !== "in" || p.hand ? 0.75 : 0), 0, 7);
-        if (p.state === "in" && !p.hand) { x.fillStyle = GOLD; x.fill(); } else { x.fillStyle = dark; x.fill(); x.setLineDash(p.state === "in" ? [] : [2.4, 2]); x.strokeStyle = LIGHT; x.lineWidth = 1.5; x.stroke(); x.setLineDash([]); } x.globalAlpha = 1; });
+      const marks = (z0, z1) => S.posts.forEach((p, i) => { if (p.state !== "in") return; const [px, py, z] = tip(S, p); if (z >= z0 || z < z1) return; const a = shown(S, z); if (a < 0.02) return; const R = (g.small ? 3.1 : 3.5) * (i === S.pick ? 1.5 : i === S.hot ? 1.4 : 1); x.globalAlpha = a; x.beginPath(); x.arc(px, py, R - (p.hand ? 0.75 : 0), 0, 7);
+        x.fillStyle = p.hand ? dark : GOLD; x.fill(); if (p.hand) { x.strokeStyle = LIGHT; x.lineWidth = 1.5; x.stroke(); } x.globalAlpha = 1; });
       let was = 1e9;
       for (let i = 0; i < L.count; i++) {
         const u = (L.first + i) / g.per, z = S.front - u, d = Math.floor(u + 0.001), e = u - d, day = Math.round(u), main = Math.abs(u - day) < 0.02, up = lifted(S, u), a = shown(S, z), near = clamp(1 - z / g.seen, 0, 1), f0 = fall(e), f1 = fall(e - 1), pts = []; let top = 0, hand = 0;

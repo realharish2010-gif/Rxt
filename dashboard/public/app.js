@@ -1228,7 +1228,7 @@
   function landOf(files) {
     const log = new Map((files.published || []).map((p) => [String(p.media_id || folderOf(p)), p])), every = [], now = Date.now();
     const put = (id, at, r, state, p, m) => { const t = Date.parse(at); if (!t || t > now) return; const d = new Date(t);
-      every.push({ id, at: t, day: localDay(d), min: localMinutes(d), r, state, hand: !p, key: p ? folderOf(p) : "", reel: ((p || m).format || "") === "reel", age: m ? m.age_days : 0,
+      every.push({ id, at: t, day: localDay(d), min: localMinutes(d), r, state, hand: !p, key: p ? folderOf(p) : "", what: cap((p || m).format || "post"), age: m ? m.age_days : 0,
         topic: ((p && p.topic) || (m && m.topic) || String((m && m.caption) || "").split("\n").map((x) => x.trim()).find((x) => x && x[0] !== "#") || "A post without words").slice(0, 110),
         link: m && /^https:\/\/(www\.)?instagram\.com\//.test(m.permalink || "") ? m.permalink : "" }); };
     Object.values(files.insights || {}).forEach((m) => { const r = m.metrics ? m.metrics.reach : null, known = Number.isFinite(r); put(String(m.media_id), m.posted_at, known ? r : null, !known ? "none" : m.age_days >= DAYS3[0] && m.age_days < DAYS3[1] ? "in" : "late", log.get(String(m.media_id)), m); });
@@ -1248,7 +1248,7 @@
     return `${p.state === "in" ? `<p class="lc-n">${engraved(num(p.r))} <span>people<br>in 3 days</span></p>` : `<p class="lc-n lc-word">${p.state === "wait" ? "Not measured yet" : p.state === "late" ? "Measured late" : "No number"}</p>`}
       <p class="lc-t">${esc(p.topic)}</p>
       ${p.state === "in" ? "" : `<p class="lc-m">${p.state === "wait" ? `Its number comes about 3 days after it went out, around ${esc(due())}.` : p.state === "late" ? `It had reached ${num(p.r)} people after ${Math.round(p.age)} days, so it can't stand beside the others.` : "The bot could not measure this one."}</p>`}
-      <p class="lc-w">${esc(landWhen(p))}<br>${p.reel ? "Reel" : "Carousel or photo"}, ${landWho(p)}</p>
+      <p class="lc-w">${esc(landWhen(p))}<br>${esc(p.what)}, ${landWho(p)}</p>
       ${p.key ? '<button type="button" class="btn-quiet lc-open">Open the post</button>' : p.link ? `<a class="btn-quiet lc-open" href="${esc(p.link)}" target="_blank" rel="noopener noreferrer">See it on Instagram</a>` : ""}`;
   }
   function showLand(el, d, open) {
