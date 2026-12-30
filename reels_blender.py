@@ -479,6 +479,8 @@ def brief(chosen, history, remake=None, outdir=None):
         import ready_places
         rule = ("film in other places wherever the story allows" if ready_places.catalog(s["id"])
                 else "never repeat the first 3")
+        if chosen.get("place"):
+            rule = "the place chosen above stays, whoever used it; for the others, " + rule
         text += (f"\nPlaces used by the latest Reels in this style, newest first ({rule}; "
                  "put a one-line description of yours in meta.json as \"set\"): " + " | ".join(places))
     return text
@@ -528,7 +530,8 @@ def direct(outdir, chosen, history, remake=None, feedback="", model="", minutes=
     style = chosen["style"]
     outdir = pathlib.Path(outdir).resolve()
     outdir.mkdir(parents=True, exist_ok=True)
-    (outdir / "style.json").write_text(json.dumps({"style": style["id"]}))
+    place = (chosen.get("place") or {}).get("id")  # picked on the Places page; the style's film check reads it here
+    (outdir / "style.json").write_text(json.dumps({"style": style["id"], **({"place": place} if place else {})}))
     (outdir / "brief.md").write_text(brief(chosen, history, remake, outdir) + feedback)
     rel = outdir.relative_to(ROOT.resolve()).as_posix()
     try:
@@ -586,7 +589,7 @@ Do not render the full video and do not change any file outside {rel}/."""
         cmd += ["--effort", s["claude_effort"]]
     ensure_blender()  # before the clock starts on Claude
     import ready_places
-    missing = ready_places.usable(style["id"])
+    missing = ready_places.usable(style["id"], place)
     if missing:
         print(f"::warning::the ready-made places of {style['name']} can't be used: {missing}; no Blender Reel")
         return None
@@ -631,6 +634,8 @@ Do not render the full video and do not change any file outside {rel}/."""
     if credit and credit not in meta["caption"]:   # a ready-made place whose data asks for its source to be named
         meta["caption"] = meta["caption"].rstrip() + "\n\n" + credit
         (outdir / "meta.json").write_text(json.dumps(meta, indent=2, ensure_ascii=False))
+    if place and place not in ready_places.named(outdir / "scene.py", ready_places.catalog(style["id"])):
+        raise reels3d.Rejected(f"- scene.py never films in `{place}`, the place that was picked by hand for this Reel: film it there, as the brief says")
     film = film_check(outdir)
     if film:
         # visual only: the Reel still renders (a camera rule never costs a Reel), but the run says so

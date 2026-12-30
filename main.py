@@ -365,7 +365,21 @@ def generate():
                 return
             # never fall back to some other Reel nobody asked for
             raise SystemExit(f"OPPORTUNITY {opp_id!r} is not an open Reel opportunity any more (used or expired): nothing made")
-    if already_made() and not (restyling or opportunity):
+    # "Make a Reel here" on the Places page (Harish, 2026-12-30): a Reel that happens in one ready-made place
+    place_id = os.environ.get("PLACE", "").strip()
+    place = None
+    if place_id:
+        import ready_places
+        if restyling or opp_id:
+            raise SystemExit("Pick only one of a remake (RESTYLE), a Trends opportunity (OPPORTUNITY) and a place (PLACE): nothing made")
+        place = ready_places.picked(place_id)
+        if not place:
+            raise SystemExit(f"PLACE {place_id!r} is no ready-made place (any more): nothing made")
+        last = json.loads(LATEST.read_text()) if LATEST.exists() else {}
+        if last.get("place") == place_id and not last.get("posted") and last.get("run_id") and last["run_id"] == os.environ.get("GITHUB_RUN_ID"):
+            print(f"The Reel in {place_id} is already made and waiting to publish ({last.get('folder')})")  # a rerun after a failed publish
+            return
+    if already_made() and not (restyling or opportunity or place):
         print("This slot's carousel already exists, skipping (publish will retry it)")
         return
     if LATEST.exists():
@@ -388,7 +402,7 @@ def generate():
     history = json.loads(HISTORY.read_text()) if HISTORY.exists() else []
     slot, post_time = current_slot()
     local = slots.local_day()
-    if not restyling and not opportunity and post_queued(history, slot, post_time, local):
+    if not (restyling or opportunity or place) and post_queued(history, slot, post_time, local):
         return
     # plan this post from what has worked so far (content type, hook, topic area, template)
     # and from today's safe news/search trends and what works for similar accounts
@@ -406,11 +420,13 @@ def generate():
 
     old_trends = not trends.current() and reel_planned()  # skipped by the trends step: this slot makes a Reel
     chosen, why, notes = plan_post()
-    made = make_reel(history, chosen, why, slot, post_time, local, opportunity)
+    made = make_reel(history, chosen, why, slot, post_time, local, opportunity, place=place)
     if made:
         return
     if restyling:   # a remake is a Reel or nothing, never an unrelated carousel
         raise SystemExit("The Reel could not be remade in the new style (Reels off, today's Reel cap, or the render failed): nothing posted")
+    if place:       # the same for a Reel in a picked place
+        raise SystemExit(f"The Reel in {place['title']} ({place_id}) could not be made: nothing posted")
     if made is False:  # a Reel slot whose own Reel could not be made: a spare one goes out (Harish, 2026-12-22)
         import reserve
         if reserve.use(history, slot, post_time, local):
@@ -542,12 +558,13 @@ def load_restyle(folder):
     return {"folder": folder, "meta": json.loads(meta.read_text())}
 
 
-def make_reel(history, chosen, why, slot, post_time, local, opportunity=None, spare=False):
+def make_reel(history, chosen, why, slot, post_time, local, opportunity=None, spare=False, place=None):
     """Makes this slot's post a Reel when the calendar says so (reels.choose_format). Returns
     True when it did, None when this isn't a Reel slot, and False when it is one but the Reel did not
     pass its reviews and quality check (the slot then uses a spare Reel or posts a carousel).
     spare: make one for the reserve instead (reserve.py): no slot, and it returns what would have been
-    saved as the latest post, {"post", "history"}, without touching latest.json or history.json."""
+    saved as the latest post, {"post", "history"}, without touching latest.json or history.json.
+    place: the ready-made place it was asked to happen in (ready_places.picked)."""
     import reels
     import reserve
     posts = learning.scored(learning.measured_posts(reels=True))  # Reel vs carousel, for "bot decides" slots only
@@ -567,6 +584,9 @@ def make_reel(history, chosen, why, slot, post_time, local, opportunity=None, sp
     except Exception as e:  # a broken style folder must not cost the slot its Reel
         print(f"::warning::Could not pick a Reel style ({e})")
         style, style_why = None, "style pick failed"
+    if place:  # it brings its style with it
+        chosen["place"] = place
+        style, style_why = styles.load()[place["style"]], f"the place picked on the website, {place['title']}, is in this style"
     chosen["style"] = style
     why["style"] = f"{style['label']} ({style_why})" if style else style_why
     print("Reel style:", why["style"])
@@ -577,18 +597,19 @@ def make_reel(history, chosen, why, slot, post_time, local, opportunity=None, sp
                       invent=False, sequel=None, genre=None, restyle=restyle)
         why["idea"] = f"the Reel {restyle['meta'].get('topic')!r} ({restyle['folder']}) remade in another style"
         print("Restyle:", why["idea"])
-    elif reels.invents() or opportunity:  # a Trends pick is always invented around its format
+    elif reels.invents() or opportunity or place:  # a Trends pick is always invented around its format, a picked place gets a story of its own
         # Harish: Reels never come from the day's plan. About once a week a sequel of a Reel that
         # clearly won on views (2026-12-02); otherwise Claude invents an original concept from
         # scratch, with no idea list to copy (2026-12-06). News, checklists and promos stay
         # carousels, even when a Reel slot's content type was set by hand on the Slots page.
         import series
+        import viral
         # Harish's own Reel genres (2026-12-06): a genre is a prompt Claude follows to invent a
         # brand-new Reel. Once any genre exists the genres simply cycle (or follow the one picked
         # on New post / the Slots page), with no weekly sequel breaking the cycle (his call)
         try:
             # a spare can wait for weeks, so it is never an episode: its number and score would be old
-            later = set(series.SERIES) if spare else set()
+            later = set(series.SERIES) if spare else {viral.ID} if place else set()  # a recreated trend brings its own places
             genre, genre_why = genres.pick(slot, local, seen, skip=later)
         except Exception as e:  # a broken genre file must not cost the slot its Reel
             print(f"::warning::Could not pick a Reel genre ({e})")
@@ -597,7 +618,6 @@ def make_reel(history, chosen, why, slot, post_time, local, opportunity=None, sp
         # 3 days, ahead of the genre turns. A genre picked by hand or for this slot still wins, and a
         # spare never is one (it could wait for weeks)
         follow = None
-        import viral
         trend = None
         if genre and genre["id"] == viral.ID:
             # Harish (2026-12-23): this genre recreates a live trend as it is. A spare can wait for weeks, so
@@ -658,6 +678,8 @@ def make_reel(history, chosen, why, slot, post_time, local, opportunity=None, sp
         if opportunity:
             chosen["opportunity"] = opportunity
             why["idea"] += f", built on the Instagram format {opportunity.get('format')!r} picked on Trends ({opportunity['id']})"
+        if place:
+            why["idea"] += f", set in {place['title']!r}, picked on the Places page"
         print("Reel idea:", why["idea"])
         # Harish (2026-12-28): half of the Reels open on a real viral hook, found anywhere on the internet by
         # the trend scouts whatever genre it comes from (intel/discover.py), half on a hook of our own (intel/openings.py)
@@ -676,7 +698,7 @@ def make_reel(history, chosen, why, slot, post_time, local, opportunity=None, sp
         chosen["viral"] = offered
         print("Viral trends offered:", ", ".join(t["id"] for t in offered) or "none live")
         # a recreated trend brings its own opening
-        chosen["hook_contest"] = hooks.contest(genre, follow, opportunity, seen, offered, chosen.get("opening")) if reels.can_make() and not trend else None
+        chosen["hook_contest"] = hooks.contest(genre, follow, opportunity, seen, offered, chosen.get("opening"), place) if reels.can_make() and not trend else None
         if not trend:  # a recreated trend is told as it is (its own brief)
             from intel import recipe
             try:
@@ -830,6 +852,8 @@ def make_reel(history, chosen, why, slot, post_time, local, opportunity=None, sp
         tags["reel_visual_style"] = chosen["style"]["id"]
         if chosen.get("style_by"):
             tags["reel_style_by"] = chosen["style_by"]
+    if chosen.get("place"):
+        tags["place"] = chosen["place"]["id"]
     if chosen.get("restyle"):
         tags["restyle_of"] = chosen["restyle"]["folder"]
     if info.get("engine") == "blender":  # a Blender Reel (reels_blender.py)
