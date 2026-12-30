@@ -12,6 +12,13 @@
     return all + " windows, " + hits.length + " touch words " + hits.slice(0, 6).join("; ");
   }
   function presses(w) { var d = w.document, bad = []; [].forEach.call(d.querySelectorAll("a[href],button"), function (e) { var b = e.getBoundingClientRect(), x = b.left + b.width / 2, y = b.top + b.height / 2; if (b.width < 2 || x < 0 || y < 70 || x > w.innerWidth || y > w.innerHeight) return; var t = d.elementFromPoint(x, y); if (!t || !e.contains(t)) bad.push((e.textContent || e.className).trim().slice(0, 20) + " under " + (t && (t.className.baseVal || t.className || t.tagName))); }); return bad; }
+  // leave=1: what is left of the 3D after signing in, after coming back, and after the graphics chip gives out
+  function leave(w, x) {
+    var d = w.document, now = function () { return { lathe: d.querySelectorAll("canvas.lathe").length, on: d.documentElement.classList.contains("lathe-on"), lathed: [].map.call(d.querySelectorAll(".is-lathed"), function (e) { return e.className.split(" ").filter(function (c) { return /printing|--/.test(c); }).join("."); }), rest: d.querySelectorAll(".den[style*='--rest']").length, end: (d.querySelector(".thread-end") || { style: { display: "none" } }).style.display !== "none", finale: (d.querySelector(".finale") || { offsetHeight: -1 }).offsetHeight > 0 && w.getComputedStyle(d.querySelector(".finale")).visibility + " " + w.getComputedStyle(d.querySelector(".finale")).display }; };
+    var o = { at: x, there: now() }, late = function (f, ms) { return new Promise(function (r) { setTimeout(function () { f(); r(); }, ms); }); };
+    d.body.classList.remove("landing");
+    late(function () { o.signedIn = now(); d.body.classList.add("landing"); }, 700).then(function () { return late(function () { w.scrollBy(0, 2); }, 700); }).then(function () { return late(function () { o.back = now(); var c = d.querySelector("canvas.lathe"); if (c) c.dispatchEvent(new w.Event("webglcontextlost", { cancelable: true })); }, 1200); }).then(function () { return late(function () { o.chipLost = now(); say(o); }, 900); });
+  }
   setTimeout(function () { fetch("/index.html?" + Date.now()).then(function (r) { return r.text(); }).then(function (t) {
     list.forEach(function (x, n) {
       var p = x.split("~"), wh = p[0].split("x").map(Number), box = document.createElement("div"), f = document.createElement("iframe"); box.style.cssText = "flex:none;width:" + wh[0] * s + "px;height:" + wh[1] * s + "px;overflow:hidden"; f.width = wh[0]; f.height = wh[1]; f.style.cssText = "border:0;background:#fff;transform-origin:0 0;transform:scale(" + s + ")"; box.setAttribute("aria-hidden", "true"); f.setAttribute("aria-hidden", "true"); f.tabIndex = -1; box.appendChild(f); document.body.appendChild(box);
@@ -21,7 +28,7 @@
         var m = d.createElement("script"); m.type = "module"; m.textContent = ""; m.src = "/zz-go.js?" + Date.now(); if (!q.has("still") && !q.has("flat")) d.head.appendChild(m);
         var goal = function () { return el.getBoundingClientRect().top + w.scrollY + Number(p[2]) * wh[1]; }, iv = setInterval(function () {
           i++; to = goal(); w.scrollTo(0, to * Math.min(1, i / 14)); if (i < 26) return; clearInterval(iv);
-          setTimeout(function () { say({ at: x, y: Math.round(w.scrollY), page: d.documentElement.scrollHeight, rec: w.zz.rec, thread: cross(w), bad: presses(w), titles: [].map.call(d.querySelectorAll('[data-cut]'), function (h) { var c = h.querySelector('.cut'), b = c && c.getBoundingClientRect(); return (h.id || h.className) + (h.classList.contains('inked') ? ' inked ' : ' - ') + (b ? [b.left, b.top, b.width, b.height].map(Math.round) : ''); }), cls: d.documentElement.className }); }, 1500);
+          setTimeout(function () { if (q.has('leave')) return leave(w, x); say({ at: x, y: Math.round(w.scrollY), page: d.documentElement.scrollHeight, rec: w.zz.rec, thread: cross(w), bad: presses(w), titles: [].map.call(d.querySelectorAll('[data-cut]'), function (h) { var c = h.querySelector('.cut'), b = c && c.getBoundingClientRect(); return (h.id || h.className) + (h.classList.contains('inked') ? ' inked ' : ' - ') + (b ? [b.left, b.top, b.width, b.height].map(Math.round) : ''); }), cls: d.documentElement.className }); }, 1500);
         }, 130);
       }, 3800);
     });
