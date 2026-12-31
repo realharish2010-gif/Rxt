@@ -31,5 +31,6 @@
 {"night": "2026-12-30", "photo": "unfinished_office_night", "type": "office", "place": "unfinished_office_night"},
 {"night": "2026-12-30", "photo": "lush_dirt_path", "type": "forest", "place": "lush_dirt_path"},
 {"night": "2026-12-30", "photo": "small_workshop", "type": "workshop", "why": "no free, level ground and room for the camera in at least two directions"},
-{"night": "2026-12-30", "photo": "machine_shop_01", "type": "workshop", "place": "machine_shop_01"}
+{"night": "2026-12-30", "photo": "machine_shop_01", "type": "workshop", "place": "machine_shop_01"},
+{"night": "2026-12-31", "photo": "forgotten_miniland", "type": "track", "place": "forgotten_miniland"}
 ]}
