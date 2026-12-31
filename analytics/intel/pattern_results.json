@@ -1,11 +1,11 @@
 {
  "schema": 1,
- "lead-viewer-to-judge-then-turn-it": {
+ "one-way-contrasted-against-another": {
   "reels": 1,
-  "estimate": 1.45,
+  "estimate": 1.1,
   "range80": [
-   0.84,
-   2.52
+   0.63,
+   1.9
   ],
   "confidence": "low",
   "verdict": "still testing"
@@ -20,32 +20,12 @@
   "confidence": "low",
   "verdict": "still testing"
  },
- "last-moment-turn-flips-the-story": {
-  "reels": 1,
-  "estimate": 1.0,
+ "opening-line-speaks-straight-to-you": {
+  "reels": 5,
+  "estimate": 1.32,
   "range80": [
-   0.58,
-   1.74
-  ],
-  "confidence": "low",
-  "verdict": "still testing"
- },
- "information-acted-out-as-live-drama": {
-  "reels": 6,
-  "estimate": 1.1,
-  "range80": [
-   0.76,
-   1.58
-  ],
-  "confidence": "low",
-  "verdict": "still testing"
- },
- "payoff-delayed-while-it-is-prepared": {
-  "reels": 1,
-  "estimate": 1.3,
-  "range80": [
-   0.75,
-   2.25
+   0.89,
+   1.95
   ],
   "confidence": "low",
   "verdict": "still testing"
@@ -60,12 +40,22 @@
   "confidence": "low",
   "verdict": "still testing"
  },
- "each-step-escalates-the-last": {
-  "reels": 1,
-  "estimate": 0.99,
+ "information-acted-out-as-live-drama": {
+  "reels": 6,
+  "estimate": 1.1,
   "range80": [
-   0.57,
-   1.72
+   0.76,
+   1.58
+  ],
+  "confidence": "low",
+  "verdict": "still testing"
+ },
+ "last-moment-turn-flips-the-story": {
+  "reels": 1,
+  "estimate": 1.0,
+  "range80": [
+   0.58,
+   1.74
   ],
   "confidence": "low",
   "verdict": "still testing"
@@ -80,22 +70,12 @@
   "confidence": "low",
   "verdict": "still testing"
  },
- "one-way-contrasted-against-another": {
+ "each-step-escalates-the-last": {
   "reels": 1,
-  "estimate": 1.1,
+  "estimate": 0.99,
   "range80": [
-   0.63,
-   1.9
-  ],
-  "confidence": "low",
-  "verdict": "still testing"
- },
- "opening-line-speaks-straight-to-you": {
-  "reels": 5,
-  "estimate": 1.32,
-  "range80": [
-   0.89,
-   1.95
+   0.57,
+   1.72
   ],
   "confidence": "low",
   "verdict": "still testing"
@@ -110,5 +90,25 @@
   "confidence": "low",
   "verdict": "still testing"
  },
- "updated": "2026-12-31T07:49:46+00:00"
+ "lead-viewer-to-judge-then-turn-it": {
+  "reels": 1,
+  "estimate": 1.45,
+  "range80": [
+   0.84,
+   2.52
+  ],
+  "confidence": "low",
+  "verdict": "still testing"
+ },
+ "payoff-delayed-while-it-is-prepared": {
+  "reels": 1,
+  "estimate": 1.3,
+  "range80": [
+   0.75,
+   2.25
+  ],
+  "confidence": "low",
+  "verdict": "still testing"
+ },
+ "updated": "2026-12-31T09:09:10+00:00"
 }

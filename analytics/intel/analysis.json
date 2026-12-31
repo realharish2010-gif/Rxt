@@ -1,9 +1,9 @@
 {
  "schema": 1,
- "updated_at": "2026-12-31T07:49:46+00:00",
+ "updated_at": "2026-12-31T09:09:10+00:00",
  "counts": {
   "reel": 47,
-  "feed": 11
+  "feed": 12
  },
  "posts": [
   {
@@ -4903,6 +4903,86 @@
    },
    "compare_at": null,
    "score": null
+  },
+  {
+   "media_id": "18220658266364481",
+   "posted_at": "2026-12-31T07:48:06+00:00",
+   "kind": "feed",
+   "format": "carousel",
+   "source": "bot",
+   "permalink": "https://www.instagram.com/p/DhmufEwjT2Y/",
+   "hook": "Household Debt Rises to 45.9% of GDP",
+   "topic": "Managing Personal Loan Load as Household Debt Rises",
+   "cta": "Save this for later and share it with someone who needs it.",
+   "genre": null,
+   "style": null,
+   "slot": "midday",
+   "post_time": "13:00",
+   "duration_s": null,
+   "length_band": null,
+   "angle": "trend-tied",
+   "trend_format": null,
+   "viral_trend": null,
+   "viral_element": null,
+   "viral_kept": null,
+   "opening": null,
+   "test": null,
+   "idea_score": null,
+   "template": "arches",
+   "record": "partial",
+   "hook_type": "shocking number",
+   "structure": "explainer",
+   "cta_type": "save",
+   "topic_cluster": "debt and loans",
+   "objective": "educate",
+   "values": {
+    "1h": 3
+   },
+   "latest_checkpoint": "1h",
+   "latest": {
+    "reach": 3,
+    "likes": 0,
+    "comments": 0,
+    "saved": 0,
+    "shares": 0,
+    "views": 9,
+    "total_interactions": 0,
+    "profile_visits": 0,
+    "profile_activity": 0,
+    "follows": 0,
+    "reposts": 0
+   },
+   "latest_status": {
+    "reach": "measured",
+    "likes": "measured",
+    "comments": "measured",
+    "saved": "measured",
+    "shares": "measured",
+    "views": "measured",
+    "total_interactions": "measured",
+    "profile_visits": "measured",
+    "profile_activity": "measured",
+    "follows": "measured",
+    "reposts": "measured"
+   },
+   "derived": {
+    "engagement_rate": 0.0,
+    "saves_per_1k_reach": 0.0,
+    "shares_per_1k_reach": 0.0,
+    "visit_rate": 0.0,
+    "views_per_viewer": 3.0
+   },
+   "legacy": false,
+   "lift": {
+    "1h": {
+     "x": 1.0,
+     "baseline": 3,
+     "n": 5,
+     "log": 0.0
+    }
+   },
+   "compare_at": null,
+   "score": null
   }
  ],
  "groups": {
@@ -6509,5 +6589,5 @@
    "audience demographics (under 100 followers)"
   ]
  },
- "updated": "2026-12-31T07:49:46+00:00"
+ "updated": "2026-12-31T09:09:10+00:00"
 }
