@@ -789,5 +789,24 @@
     "forced": false,
     "run_id": "52924848424",
     "at": "2026-12-31T07:48:10+00:00"
+  },
+  {
+    "day": "2026-12-31",
+    "folder": "2026-12-31_134525",
+    "topic": "Busting the myth that saving requires extreme deprivation",
+    "template": "spray",
+    "hook": "Myth: Saving money means giving up every treat",
+    "content_type": "simple explainer",
+    "hook_style": "myth-busting",
+    "topic_area": "saving",
+    "angle": "educational",
+    "slot": "evening",
+    "post_time": "19:00",
+    "local_day": "2026-12-31",
+    "format": "carousel",
+    "media_id": "17898332694653327",
+    "forced": false,
+    "run_id": "52974485075",
+    "at": "2026-12-31T13:46:19+00:00"
   }
 ]
