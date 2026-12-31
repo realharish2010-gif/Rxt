@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "version": "20261230",
+ "version": "20261231",
  "reels_used": 50,
  "old_account_reels": 31,
  "levers": {
@@ -315,5 +315,5 @@
   }
  ],
  "explore_share": 0.33,
- "updated": "2026-12-30T23:08:45+00:00"
+ "updated": "2026-12-31T00:08:48+00:00"
 }
