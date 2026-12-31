@@ -1932,5 +1932,19 @@
     "local_day": "2026-12-31",
     "slot": "midday",
     "post_time": "13:00"
+  },
+  {
+    "day": "2026-12-31",
+    "topic": "Busting the myth that saving requires extreme deprivation",
+    "template": "spray",
+    "content_type": "simple explainer",
+    "hook_style": "myth-busting",
+    "topic_area": "saving",
+    "angle": "educational",
+    "hook": "Myth: Saving money means giving up every treat",
+    "format": "carousel",
+    "local_day": "2026-12-31",
+    "slot": "evening",
+    "post_time": "19:00"
   }
 ]

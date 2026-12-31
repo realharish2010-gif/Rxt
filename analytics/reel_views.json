@@ -629,7 +629,9 @@
     "permalink": "https://www.instagram.com/reel/DhVDAiZjiwT/",
     "caption": "",
     "views_1d": 53,
-    "views_1d_age": 1.0
+    "views_1d_age": 1.0,
+    "views_7d": 63,
+    "views_7d_age": 7.0
   },
   "18361950514264147": {
     "media_id": "18361950514264147",
@@ -759,6 +761,14 @@
     "reel_visual_style": "retro-tv",
     "reel_format": "Yaaru jeyippa? (Who wins?): a debt race on a 90s TV game show, Episode 3",
     "views_1d": 150,
+    "views_1d_age": 1.0
+  },
+  "18357671080282755": {
+    "media_id": "18357671080282755",
+    "posted_at": "2026-12-30T10:31:13+00:00",
+    "permalink": "https://www.instagram.com/reel/DhkcTZeDLnu/",
+    "caption": "Have you ever made a financial decision in a hurry and regretted it later?\n\nA sudden market movement, an attractive loan offer or someone else's investment suggestion can create pressure to act quickly.\n\nBut remember, not every urgent decision is the right decision.\n\nBefore making your next financial move:\n\n✔️ Understand your actual need\n✔️ Evaluate the risks involved\n✔️ Consider the long-term imp",
+    "views_1d": 27,
     "views_1d_age": 1.0
   }
 }

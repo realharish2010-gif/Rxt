@@ -1,26 +1,18 @@
 # Trend intelligence
 
-Updated 2026-12-31 07:41 UTC. 187 fresh headlines and search trends were read; the ones below passed the safety screen (word blocklist + a Gemini check against the brand rules).
-
-> **Notes:**
-> - General trend feed failed (https://news.google.com/rss/headlines/section/topic/ENTERTAINMENT?hl=en-IN&gl=IN): 429 Client Error: Too Many Requests for url: https://news.google.com/rss/headlines/section/topic/ENTERTAINMENT?hl=en-IN&gl=IN&ceid=IN:en
+Updated 2026-12-31 13:42 UTC. 185 fresh headlines and search trends were read; the ones below passed the safety screen (word blocklist + a Gemini check against the brand rules).
 
 ## Usable timely topics
 
 | Relevance | Post type | Topic area | Angle | Story |
 |---|---|---|---|---|
-| 5/5 | news content | debt | When household debt rises overall, reviewing your own loan obligations helps ensure monthly repayments remain within a safe, manageable limit. | [India’s household debt climbs to 45.9% of GDP; RBI warns of multiple loans and pressure on borrowers’ repayment capacity - Livemint](https://news.google.com/rss/articles/CBMikgJBVV95cUxOWFFfUlNKYjdJX3dPNGNzR0E0Z0tuc1UwTDFQTGdFSmhaZnNESVNnX09hMmo4VU45YldPVlZ4M2huWk1pZjhTTmQzZmd3QmxSVzFVa0dLbWdpOHRxZjNrQ0NTV0tqc2d3WWh2TUp2SXc5ajhlWTdQcVBRa1NRZWs4amwwRE9mZTNWd1hUU05FcVkyLWwtLXlKdUVHZXA0c3ZqTDZPMV85YVV0TTFnR1Uzcm8wYk9jWXZoLWt1dktMcDBVZFBYRHdzallEMC1MRTR5cUxFMWp0bGVLVE1YWm1xenFRc3h6RE9KclAzeFJkcHlwZGhuUWNOamFPczdtdnBsSjN6WDdISi02QUhVSWprSTNB0gGXAkFVX3lxTFBteGZfWGRhdk9vaENIUWlOdDRoRDZ6X0xSQVJpX1Qzc0cxTUNuWHVQUGdYbnVJb0o1V0JDaFctWkZRTlExLWxqcWl0czZsTVJQcm5SRHk0TlZMRVlpMk41cHlHbzRPUW8wNzIxbktYbkxHZnhudDZYcFlSR216amVPRU03bFpzLU93dElRN3R3UjliSk1NNjE5MmRZVkV1NHJjaWtOT3JlYUNnOWtOa3lvVmJCdUtOaHRTZjFOQkNLYnJDNlEwU2JVRGR1RmdibGM4cDBDdDZLZmRCcVRFQ1lOUEpzX3ZOallmTGlCdlItVFRKY1FEbnhKNldyQWRUaW5wZlVCeS02VVhrVWNkalV4dTVIdEo3WQ?oc=5) |
-| 4/5 | news content | insurance basics | Centralised digital insurance platforms make it simpler to compare coverage options and renew mandatory motor insurance on time. | [Bima Sugam expands Bima Vahan: Car, bike insurance renewals now available with 10 insurers - CNBC TV18](https://news.google.com/rss/articles/CBMiwgFBVV95cUxQQjhXc2NKczhxRXJQYldXSWFITlZ5VVAxMVFIMGZHaURuejU2YlJyS0dwXzNmYVJzaWhTRFdCa1Z0ZGt4MWtPc1M4VzdiOVZ1WnZMZ2xtNTRtR2xYYVV2VWg5TnJSazdMcXZ4S0xpb094SkNoZGVYUVNNSnVWSjlHdi1kb2RBMzY5a3JfN1BKY2JFNW00WTJnM3NDWjM2NHltVjZQU3BtRk9jbmd1ZF8wdHdBVVFDRU9tZ0JVTldRWXliZ9IBxwFBVV95cUxOVmNVNDNkR29COVJhN1V1Qm1kVGdhS3lPUC1tem9lWUhTbXlUMWdZcDl6bUpQRjhUNWN5R3dVYlVwRXV6d25TMEhwTTZ4N0E1RWItY2dlTDRyRGduVmZqRDBmekdvTG1RclVPajdmSnVBS3BGMFFoYXVuNHpVTktzc2V5OEY0M19ydFM4MEdGdDJhZEhGQWZrWnF1YzVsVlhoaHBVZ1hBUURjWlhwNDlIbEhHYjAzOXY2b1lvNEZZT1JtRjcteFBn?oc=5) |
-| 4/5 | news content | money habits and mindset | Reviewing upcoming financial and regulatory updates at the turn of the year helps you adjust your budget and spending habits calmly. | [Personal Finance Changes From January 2027: Top 5 Changes That Will Impact Your ITR, Credit Card Spending - NDTV Profit](https://news.google.com/rss/articles/CBMi7AFBVV95cUxPbnlrbk1ZcVRhWm9zd2NCWmVFTVZNUUd1SVBfMFlPVzBEVURDVnZQRXd6RG5wUjNrOGk3eFotVEo1UnJXdVpHY0pobm5uNDc1NkR1SU1VTE9zbzdDclFSdVlsb0VMcHhYeWJpUmFVTHlicG9wNDBDNTJKd3B2d3lMb1E3MDZySHhKeG5RVjUwenJHWHBJNV90N1BRb2dOUnEyZUdjd2hiZlBoRkhNZGJGSUt6cHRBZ0NYYWFCMXhXSy1RT3pLeHFXZnZXUFk1ai00WmZvM2Rqcm9YdDJDelVybEg3a2xQdVpsaFkyR9IB9AFBVV95cUxPSC1sYUcxSlJIUHl1WnRrWGxEdVYyY2p3YWtod2JYVU1aT3FFa3Rtd2cxQTVKNGN3aU54NTM0T05RTTA1aHd3QW9KR3FXYkE4bDN4SEZucGJ3cmxMX3hlLWxMVVo1ekM5Ukk0S0Q4U09BUlRYN0duTEtjUGRvdHYtRUJKQ1g2ZmJkd3p0a18yeE9UZDBpRHJPRkM2bEpiSzMwZjRIQlNZQ0RRWWdmMC1zLTBWMHh4YVE0S3UzQTdSa2hBZndobTRJOWMwRlZSaEtYSkhfa05COW5BVFh2ZGdaVUJxWDI1MFlfbnBrdFhoRFY4VzJu?oc=5) |
+| 4/5 | news content | saving | Tracking shifts in bank lending and deposit rates helps individuals evaluate how interest affects their savings and loan obligations. | [Lending and Deposit Rates of Scheduled Commercial Banks – December 2026](https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64301) |
 
 ## General trends
 
-105 popular non-finance trends were read (Google Trends, entertainment / sport / tech news, Wikipedia most-read); these passed the stricter screen (no tragedy, crime, illness, politics, religion or gossip) and fit RXT in a fun way.
+124 popular non-finance trends were read (Google Trends, entertainment / sport / tech news, Wikipedia most-read); these passed the stricter screen (no tragedy, crime, illness, politics, religion or gossip) and fit RXT in a fun way.
 
-| Popular | Fun fit | Topic area | Trend | Link to money | Hook idea |
-|---|---|---|---|---|---|
-| 4/5 | 4/5 | financial goals and planning | [New Year Resolutions and Greetings](https://trends.google.com/trending/rss?geo=IN) | While sharing New Year wishes is a fun tradition, mapping out a few simple money goals sets you up for a confident year ahead. | Make your New Year financial goals actually stick |
-| 4/5 | 4/5 | budgeting | [2026 Travel Recap Reel Trend](https://news.google.com/rss/articles/CBMivwFBVV95cUxPbThFel85S2JaajZKMXprZzlCcjRMSjRic1FXcVhHMnBwdzRrUEZWbFBHelJKZ0puS2FJTHRmVnlfU2hFb05FUmMyYmFqY1BpcHY2ZWk2RU5SN210cGZSSk51dWxqSnNma0w1MnpOeU1QaDFyX3AtNUN6OUtVdjU2RjZCN3VsTjJzSURoMHNGVXhnT0wteGVIRDFtcUQwWWJLSF9DSF9pQmMtYlV0b3BHOHN4RjV5M1BKclRCVVpjSdIBxwFBVV95cUxPVGRQc2JDMW1HdU9GSE1hc1kyU1RzNWVXTGpoX2pTMXpZbXlGZFpKSlRkOVpxNVo0RzJ2aV96NEx1UDE0VnB1RGJqa0loSFFCM1YzVHRKN2JrNlVCZm5GUTlQVXhNZTNseDlib3Q5LVJhVjRGUFRhNjNVcUJraG5HRV85Rm1nWm5QOUNLdW1BdlJ4X0xqSm1sVHp0amFUX05Samp1RXh4ZVhSdmFHU0xWbFJOOWZPT05URjlDYlVmUGd0eWR3Zndj?oc=5) | Looking back at your favorite trips from the past year is great, and creating a dedicated monthly travel fund helps you plan future vacations without breaking your budget. | Love travel recaps? Here is a simple travel budget |
+None today.
 
 ## What is working for similar accounts
 
