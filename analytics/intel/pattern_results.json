@@ -1,91 +1,11 @@
 {
  "schema": 1,
- "information-acted-out-as-live-drama": {
-  "reels": 6,
-  "estimate": 1.1,
-  "range80": [
-   0.76,
-   1.58
-  ],
-  "confidence": "low",
-  "verdict": "still testing"
- },
- "payoff-delayed-while-it-is-prepared": {
-  "reels": 2,
-  "estimate": 1.22,
-  "range80": [
-   0.74,
-   2.0
-  ],
-  "confidence": "low",
-  "verdict": "still testing"
- },
- "last-moment-turn-flips-the-story": {
-  "reels": 1,
-  "estimate": 1.0,
-  "range80": [
-   0.58,
-   1.74
-  ],
-  "confidence": "low",
-  "verdict": "still testing"
- },
- "open-with-a-bold-claim": {
-  "reels": 3,
-  "estimate": 0.97,
-  "range80": [
-   0.62,
-   1.52
-  ],
-  "confidence": "low",
-  "verdict": "still testing"
- },
- "uncannily-specific-moment-viewers-recognise": {
-  "reels": 3,
-  "estimate": 0.96,
-  "range80": [
-   0.61,
-   1.51
-  ],
-  "confidence": "low",
-  "verdict": "still testing"
- },
  "open-on-something-that-needs-explaining": {
   "reels": 3,
   "estimate": 1.16,
   "range80": [
    0.74,
    1.82
-  ],
-  "confidence": "low",
-  "verdict": "still testing"
- },
- "opening-line-speaks-straight-to-you": {
-  "reels": 5,
-  "estimate": 1.32,
-  "range80": [
-   0.89,
-   1.95
-  ],
-  "confidence": "low",
-  "verdict": "still testing"
- },
- "lead-viewer-to-judge-then-turn-it": {
-  "reels": 1,
-  "estimate": 1.45,
-  "range80": [
-   0.83,
-   2.52
-  ],
-  "confidence": "low",
-  "verdict": "still testing"
- },
- "one-way-contrasted-against-another": {
-  "reels": 1,
-  "estimate": 1.1,
-  "range80": [
-   0.63,
-   1.91
   ],
   "confidence": "low",
   "verdict": "still testing"
@@ -100,5 +20,85 @@
   "confidence": "low",
   "verdict": "still testing"
  },
- "updated": "2026-12-31T03:08:56+00:00"
+ "payoff-delayed-while-it-is-prepared": {
+  "reels": 2,
+  "estimate": 1.22,
+  "range80": [
+   0.74,
+   2.0
+  ],
+  "confidence": "low",
+  "verdict": "still testing"
+ },
+ "lead-viewer-to-judge-then-turn-it": {
+  "reels": 1,
+  "estimate": 1.45,
+  "range80": [
+   0.83,
+   2.52
+  ],
+  "confidence": "low",
+  "verdict": "still testing"
+ },
+ "last-moment-turn-flips-the-story": {
+  "reels": 1,
+  "estimate": 1.0,
+  "range80": [
+   0.58,
+   1.74
+  ],
+  "confidence": "low",
+  "verdict": "still testing"
+ },
+ "one-way-contrasted-against-another": {
+  "reels": 1,
+  "estimate": 1.1,
+  "range80": [
+   0.63,
+   1.91
+  ],
+  "confidence": "low",
+  "verdict": "still testing"
+ },
+ "opening-line-speaks-straight-to-you": {
+  "reels": 5,
+  "estimate": 1.32,
+  "range80": [
+   0.89,
+   1.95
+  ],
+  "confidence": "low",
+  "verdict": "still testing"
+ },
+ "information-acted-out-as-live-drama": {
+  "reels": 6,
+  "estimate": 1.1,
+  "range80": [
+   0.76,
+   1.58
+  ],
+  "confidence": "low",
+  "verdict": "still testing"
+ },
+ "uncannily-specific-moment-viewers-recognise": {
+  "reels": 3,
+  "estimate": 0.96,
+  "range80": [
+   0.61,
+   1.51
+  ],
+  "confidence": "low",
+  "verdict": "still testing"
+ },
+ "open-with-a-bold-claim": {
+  "reels": 3,
+  "estimate": 0.97,
+  "range80": [
+   0.62,
+   1.52
+  ],
+  "confidence": "low",
+  "verdict": "still testing"
+ },
+ "updated": "2026-12-31T04:09:04+00:00"
 }
