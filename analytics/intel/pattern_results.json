@@ -10,12 +10,22 @@
   "confidence": "low",
   "verdict": "still testing"
  },
- "opening-line-speaks-straight-to-you": {
-  "reels": 5,
-  "estimate": 1.32,
+ "uncannily-specific-moment-viewers-recognise": {
+  "reels": 3,
+  "estimate": 0.96,
   "range80": [
-   0.89,
-   1.95
+   0.61,
+   1.51
+  ],
+  "confidence": "low",
+  "verdict": "still testing"
+ },
+ "last-moment-turn-flips-the-story": {
+  "reels": 1,
+  "estimate": 1.0,
+  "range80": [
+   0.58,
+   1.74
   ],
   "confidence": "low",
   "verdict": "still testing"
@@ -40,46 +50,6 @@
   "confidence": "low",
   "verdict": "still testing"
  },
- "uncannily-specific-moment-viewers-recognise": {
-  "reels": 3,
-  "estimate": 0.96,
-  "range80": [
-   0.61,
-   1.51
-  ],
-  "confidence": "low",
-  "verdict": "still testing"
- },
- "one-way-contrasted-against-another": {
-  "reels": 1,
-  "estimate": 1.1,
-  "range80": [
-   0.63,
-   1.9
-  ],
-  "confidence": "low",
-  "verdict": "still testing"
- },
- "open-with-a-bold-claim": {
-  "reels": 3,
-  "estimate": 0.97,
-  "range80": [
-   0.62,
-   1.52
-  ],
-  "confidence": "low",
-  "verdict": "still testing"
- },
- "open-on-something-that-needs-explaining": {
-  "reels": 3,
-  "estimate": 1.16,
-  "range80": [
-   0.74,
-   1.81
-  ],
-  "confidence": "low",
-  "verdict": "still testing"
- },
  "show-the-stages-from-raw-to-finished": {
   "reels": 2,
   "estimate": 1.29,
@@ -100,15 +70,45 @@
   "confidence": "low",
   "verdict": "still testing"
  },
- "last-moment-turn-flips-the-story": {
-  "reels": 1,
-  "estimate": 1.0,
+ "open-with-a-bold-claim": {
+  "reels": 3,
+  "estimate": 0.97,
   "range80": [
-   0.58,
-   1.74
+   0.62,
+   1.52
   ],
   "confidence": "low",
   "verdict": "still testing"
  },
- "updated": "2026-12-31T06:49:58+00:00"
+ "one-way-contrasted-against-another": {
+  "reels": 1,
+  "estimate": 1.1,
+  "range80": [
+   0.63,
+   1.9
+  ],
+  "confidence": "low",
+  "verdict": "still testing"
+ },
+ "opening-line-speaks-straight-to-you": {
+  "reels": 5,
+  "estimate": 1.32,
+  "range80": [
+   0.89,
+   1.95
+  ],
+  "confidence": "low",
+  "verdict": "still testing"
+ },
+ "open-on-something-that-needs-explaining": {
+  "reels": 3,
+  "estimate": 1.16,
+  "range80": [
+   0.74,
+   1.81
+  ],
+  "confidence": "low",
+  "verdict": "still testing"
+ },
+ "updated": "2026-12-31T07:49:46+00:00"
 }
