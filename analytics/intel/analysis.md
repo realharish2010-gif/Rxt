@@ -1,10 +1,10 @@
 # Analytics intelligence
 
-Updated 2026-12-31T16:31:41+00:00 UTC. Posts with numbers: 48 Reels, 13 carousels/photos. Group results are correlations, shrunk toward typical; 'low' confidence can easily be chance.
+Updated 2026-12-31T20:29:32+00:00 UTC. Posts with numbers: 48 Reels, 13 carousels/photos. Group results are correlations, shrunk toward typical; 'low' confidence can easily be chance.
 
 ## People watch, but few follow
 
-- What: 7123 accounts were reached in the last 7 days and followers changed by +7.
+- What: 6508 accounts were reached in the last 7 days and followers changed by +6.
 - Likely why: Likely: Reels are enjoyable on their own but do not show what else the account offers, so there is no reason to follow for more (estimated: Instagram gives no per-Reel follows).
 - Try: Test an ending that promises a series ('part 2 tomorrow') or names what following gets, on half the Reels for 2 weeks.
 - Measure: Followers gained per 1,000 accounts reached, test Reels vs the rest, 14 days. (check on 2027-01-14)
@@ -13,12 +13,12 @@ Updated 2026-12-31T16:31:41+00:00 UTC. Posts with numbers: 48 Reels, 13 carousel
 
 | Check | Status | Note |
 |---|---|---|
-| Reach turning into followers | flagged | +7 followers from 7123 accounts reached in 7 days (1.0 per 1,000) |
+| Reach turning into followers | flagged | +6 followers from 6508 accounts reached in 7 days (0.9 per 1,000) |
 | Engaging Reels that do not spread | ok | 0 of the last 15 Reels |
 | Strong first day that fades | ok | typical 7-day/1-day view ratio 1.05 |
 | Viewers watching less of each Reel | ok | median watch-through 32% (last 5) vs 35% (5 before); estimated |
 | Profile visits turning into follows | not enough data | Instagram gives profile visits per post only for carousels and photos; 5 so far, needs 20 |
-| Content attracting the wrong audience | unavailable | Instagram shares audience demographics only from 100 followers (now 323) |
+| Content attracting the wrong audience | unavailable | Instagram shares audience demographics only from 100 followers (now 322) |
 
 ## Reels by genre
 
