@@ -1,9 +1,9 @@
 {
  "schema": 1,
- "updated_at": "2026-12-31T14:09:19+00:00",
+ "updated_at": "2026-12-31T15:08:51+00:00",
  "counts": {
   "reel": 48,
-  "feed": 12
+  "feed": 13
  },
  "posts": [
   {
@@ -3234,21 +3234,22 @@
    "values": {
     "1h": 41,
     "1d": 229,
-    "3d": 235
+    "3d": 235,
+    "7d": 243
    },
-   "latest_checkpoint": "3d",
+   "latest_checkpoint": "7d",
    "latest": {
-    "views": 235,
-    "reach": 188,
+    "views": 243,
+    "reach": 191,
     "likes": 5,
     "comments": 0,
     "saved": 0,
     "shares": 0,
-    "ig_reels_avg_watch_time": 6041,
+    "ig_reels_avg_watch_time": 6019,
     "total_interactions": 5,
-    "ig_reels_video_view_total_time": 1159968,
+    "ig_reels_video_view_total_time": 1185860,
     "reposts": 0,
-    "reels_skip_rate": 53.9
+    "reels_skip_rate": 55.1
    },
    "latest_status": {
     "views": "measured",
@@ -3264,12 +3265,12 @@
     "reels_skip_rate": "measured"
    },
    "derived": {
-    "engagement_rate": 0.0266,
+    "engagement_rate": 0.0262,
     "saves_per_1k_reach": 0.0,
     "shares_per_1k_reach": 0.0,
-    "watch_through": 0.349,
-    "hook_hold": 0.461,
-    "views_per_viewer": 1.25
+    "watch_through": 0.348,
+    "hook_hold": 0.449,
+    "views_per_viewer": 1.27
    },
    "legacy": false,
    "lift": {
@@ -3290,10 +3291,16 @@
      "baseline": 195.0,
      "n": 10,
      "log": 0.18571714579509285
+    },
+    "7d": {
+     "x": 1.22,
+     "baseline": 199.5,
+     "n": 10,
+     "log": 0.19635397854657793
     }
    },
-   "compare_at": "3d",
-   "score": 1.2
+   "compare_at": "7d",
+   "score": 1.22
   },
   {
    "media_id": "17909534214433581",
@@ -5098,6 +5105,86 @@
    },
    "compare_at": null,
    "score": null
+  },
+  {
+   "media_id": "17898332694653327",
+   "posted_at": "2026-12-31T13:46:14+00:00",
+   "kind": "feed",
+   "format": "carousel",
+   "source": "bot",
+   "permalink": "https://www.instagram.com/p/DhnXdgJiWrm/",
+   "hook": "Myth: Saving money means giving up every treat",
+   "topic": "Busting the myth that saving requires extreme deprivation",
+   "cta": "Save this for later and share it with someone who needs it.",
+   "genre": null,
+   "style": null,
+   "slot": "evening",
+   "post_time": "19:00",
+   "duration_s": null,
+   "length_band": null,
+   "angle": "educational",
+   "trend_format": null,
+   "viral_trend": null,
+   "viral_element": null,
+   "viral_kept": null,
+   "opening": null,
+   "test": null,
+   "idea_score": null,
+   "template": "spray",
+   "record": "partial",
+   "hook_type": "myth to bust",
+   "structure": "myth vs fact",
+   "cta_type": "save",
+   "topic_cluster": "budgeting",
+   "objective": "educate",
+   "values": {
+    "1h": 3
+   },
+   "latest_checkpoint": "1h",
+   "latest": {
+    "reach": 3,
+    "likes": 0,
+    "comments": 0,
+    "saved": 1,
+    "shares": 0,
+    "views": 8,
+    "total_interactions": 1,
+    "profile_visits": 0,
+    "profile_activity": 0,
+    "follows": 0,
+    "reposts": 0
+   },
+   "latest_status": {
+    "reach": "measured",
+    "likes": "measured",
+    "comments": "measured",
+    "saved": "measured",
+    "shares": "measured",
+    "views": "measured",
+    "total_interactions": "measured",
+    "profile_visits": "measured",
+    "profile_activity": "measured",
+    "follows": "measured",
+    "reposts": "measured"
+   },
+   "derived": {
+    "engagement_rate": 0.3333,
+    "saves_per_1k_reach": 333.3,
+    "shares_per_1k_reach": 0.0,
+    "visit_rate": 0.0,
+    "views_per_viewer": 2.67
+   },
+   "legacy": false,
+   "lift": {
+    "1h": {
+     "x": 1.0,
+     "baseline": 3.0,
+     "n": 6,
+     "log": 0.0
+    }
+   },
+   "compare_at": null,
+   "score": null
   }
  ],
  "groups": {
@@ -5106,7 +5193,7 @@
     {
      "n": 2,
      "weight": 2,
-     "raw": 5.18,
+     "raw": 5.17,
      "estimate": 1.93,
      "range80": [
       1.19,
@@ -5336,7 +5423,7 @@
     {
      "n": 2,
      "weight": 2,
-     "raw": 5.18,
+     "raw": 5.17,
      "estimate": 1.93,
      "range80": [
       1.19,
@@ -5357,7 +5444,7 @@
     {
      "n": 5,
      "weight": 5,
-     "raw": 1.01,
+     "raw": 1.02,
      "estimate": 1.01,
      "range80": [
       0.69,
@@ -5537,7 +5624,7 @@
       1.47
      ],
      "range95": [
-      0.64,
+      0.65,
       1.75
      ],
      "direction": "better",
@@ -5608,7 +5695,7 @@
     {
      "n": 4,
      "weight": 4,
-     "raw": 2.99,
+     "raw": 2.98,
      "estimate": 1.87,
      "range80": [
       1.24,
@@ -5616,7 +5703,7 @@
      ],
      "range95": [
       1.0,
-      3.5
+      3.49
      ],
      "direction": "better",
      "confidence": "low",
@@ -5732,7 +5819,7 @@
      ],
      "range95": [
       0.65,
-      2.09
+      2.08
      ],
      "direction": "better",
      "confidence": "low",
@@ -5872,10 +5959,10 @@
      "estimate": 0.9,
      "range80": [
       0.65,
-      1.24
+      1.25
      ],
      "range95": [
-      0.54,
+      0.55,
       1.48
      ],
      "direction": "worse",
@@ -6074,7 +6161,7 @@
      ],
      "range95": [
       0.41,
-      1.44
+      1.45
      ],
      "direction": "worse",
      "confidence": "low",
@@ -6362,7 +6449,7 @@
      ],
      "range95": [
       0.6,
-      2.64
+      2.63
      ],
      "direction": "better",
      "confidence": "low",
@@ -6383,7 +6470,7 @@
      ],
      "range95": [
       0.55,
-      2.13
+      2.12
      ],
      "direction": "better",
      "confidence": "low",
@@ -6754,5 +6841,5 @@
    "audience demographics (under 100 followers)"
   ]
  },
- "updated": "2026-12-31T14:09:19+00:00"
+ "updated": "2026-12-31T15:08:51+00:00"
 }
