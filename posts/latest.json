@@ -1,66 +1,42 @@
 {
-  "day": "2026-12-30",
-  "folder": "2026-12-30_104000",
-  "topic": "Two questions to ask before trusting a relative's 'secret' investment tip: how does it make money, and what if it fails?",
-  "template": "reel",
-  "content_type": "worked example with numbers",
-  "hook_style": null,
-  "topic_area": null,
-  "angle": "educational",
-  "format": "reel",
-  "hook": "Define aura: Nani refusing Mamaji's 'secret' tip.",
-  "local_day": "2026-12-30",
-  "reel_genre": "desi-family-drama",
-  "genre_turn": "experiment",
-  "reel_length": "long",
-  "hook_mark": 58.0,
-  "viral_trend": "define-aura",
-  "viral_element": "sentence shape",
-  "viral_kept": true,
-  "opening": "trend",
-  "patterns": [
-    "payoff-delayed-while-it-is-prepared"
-  ],
-  "reel_visual_style": "inked-cutout",
-  "reel_style_by": "genre",
-  "reel_engine": "blender",
-  "reel_director": "claude",
-  "reel_format": "Define aura: a family debate on a night train, Mamaji's drama against Nani's two calm questions",
-  "slot": "evening",
-  "post_time": "19:00",
+  "day": "2026-12-31",
+  "folder": "2026-12-31_074723",
+  "topic": "Managing Personal Loan Load as Household Debt Rises",
+  "template": "arches",
+  "content_type": "news content",
+  "hook_style": "bold clear statement",
+  "topic_area": "debt",
+  "angle": "trend-tied",
+  "trend": {
+    "id": "india-s-household-debt-climbs-to-45-9-of-gdp-rbi-warns-of-mu",
+    "headline": "India\u2019s household debt climbs to 45.9% of GDP; RBI warns of multiple loans and pressure on borrowers\u2019 repayment capacity - Livemint",
+    "source": "Livemint",
+    "link": "https://news.google.com/rss/articles/CBMikgJBVV95cUxOWFFfUlNKYjdJX3dPNGNzR0E0Z0tuc1UwTDFQTGdFSmhaZnNESVNnX09hMmo4VU45YldPVlZ4M2huWk1pZjhTTmQzZmd3QmxSVzFVa0dLbWdpOHRxZjNrQ0NTV0tqc2d3WWh2TUp2SXc5ajhlWTdQcVBRa1NRZWs4amwwRE9mZTNWd1hUU05FcVkyLWwtLXlKdUVHZXA0c3ZqTDZPMV85YVV0TTFnR1Uzcm8wYk9jWXZoLWt1dktMcDBVZFBYRHdzallEMC1MRTR5cUxFMWp0bGVLVE1YWm1xenFRc3h6RE9KclAzeFJkcHlwZGhuUWNOamFPczdtdnBsSjN6WDdISi02QUhVSWprSTNB0gGXAkFVX3lxTFBteGZfWGRhdk9vaENIUWlOdDRoRDZ6X0xSQVJpX1Qzc0cxTUNuWHVQUGdYbnVJb0o1V0JDaFctWkZRTlExLWxqcWl0czZsTVJQcm5SRHk0TlZMRVlpMk41cHlHbzRPUW8wNzIxbktYbkxHZnhudDZYcFlSR216amVPRU03bFpzLU93dElRN3R3UjliSk1NNjE5MmRZVkV1NHJjaWtOT3JlYUNnOWtOa3lvVmJCdUtOaHRTZjFOQkNLYnJDNlEwU2JVRGR1RmdibGM4cDBDdDZLZmRCcVRFQ1lOUEpzX3ZOallmTGlCdlItVFRKY1FEbnhKNldyQWRUaW5wZlVCeS02VVhrVWNkalV4dTVIdEo3WQ?oc=5",
+    "published": "2026-12-31T02:52:40+00:00",
+    "format": "news content"
+  },
+  "hook": "Household Debt Rises to 45.9% of GDP",
+  "format": "carousel",
+  "local_day": "2026-12-31",
+  "slot": "midday",
+  "post_time": "13:00",
   "plan_reasons": {
-    "angle": "educational until there is data on the other types",
-    "content_type": "best so far (1.20x typical over 3 posts)",
-    "hook_style": "best so far (1.00x typical over 2 posts)",
-    "topic_area": "best so far (1.16x typical over 3 posts)",
-    "template": "testing (rotation)",
-    "format": "the day's plan gives the evening slot a Reel",
-    "style": "Inked Cutout Diorama \u00b7 Realistic (shuffled from this genre's 2 styles)",
-    "idea": "Claude invents a new Reel in the genre 'Desi family drama' (an experiment's turn (3 in 10), the one used least recently)"
+    "angle": "testing trend-tied posts (25% of posts until there is data)",
+    "content_type": "best so far (1.09x typical over 4 posts)",
+    "hook_style": "testing (working for similar accounts)",
+    "topic_area": "from the trend: India\u2019s household debt climbs to 45.9% of GDP; RBI warns of multiple loans and p",
+    "template": "testing (rotation)"
   },
-  "caption": "Which relative in your family always has a 'secret' tip? \ud83d\udc40\nSend this to the cousin who nearly said yes to him.\nFollow RXT for better financial health\n#DefineAura #DesiFamily #Nani #MoneyTalks #TrainJourney\n\nEducational content only. This is not personalised financial advice.",
-  "cover_ms": 1900,
-  "render": {
-    "duration": 24.0,
-    "music": "Blessed (blessed, claude, from 1:20.8) + voice (12 lines)",
-    "cover_ms": 1900,
-    "seed": 257506264,
-    "events": 20,
-    "engine": "blender",
-    "style": "inked-cutout",
-    "director": "claude",
-    "model": "opus"
-  },
-  "quality": {
-    "director": "claude",
-    "format": "Define aura: a family debate on a night train, Mamaji's drama against Nani's two calm questions",
-    "model": "opus"
-  },
-  "run_id": "52732416874",
-  "posted": true,
-  "crossposts": {
-    "facebook": {
-      "id": "1167913242315736"
-    }
-  }
+  "caption": "India's household debt has reached 45.9% of GDP, with the RBI highlighting how multiple loans can strain monthly repayment capacity.\n\nWhen general borrowing rises, reviewing your personal loan obligations ensures repayments stay within a comfortable limit. Keeping total EMIs balanced protects your monthly cash flow from unexpected stress.\n\nHow do you keep track of your monthly loan commitments?\n\nSave this for later and share it with someone who needs it.\n\n#FinancialHealth #DebtManagement #BudgetingTips #PersonalFinance #SmartMoney #RXT #FinancialEducation\n\nEducational content only. This is not personalised financial advice.",
+  "urls": [
+    "https://raw.githubusercontent.com/realharish2010-gif/Rxt/main/posts/2026-12-31_074723/slide_1.jpg",
+    "https://raw.githubusercontent.com/realharish2010-gif/Rxt/main/posts/2026-12-31_074723/slide_2.jpg",
+    "https://raw.githubusercontent.com/realharish2010-gif/Rxt/main/posts/2026-12-31_074723/slide_3.jpg",
+    "https://raw.githubusercontent.com/realharish2010-gif/Rxt/main/posts/2026-12-31_074723/slide_4.jpg",
+    "https://raw.githubusercontent.com/realharish2010-gif/Rxt/main/posts/2026-12-31_074723/slide_5.jpg",
+    "https://raw.githubusercontent.com/realharish2010-gif/Rxt/main/posts/2026-12-31_074723/slide_6.jpg",
+    "https://raw.githubusercontent.com/realharish2010-gif/Rxt/main/posts/2026-12-31_074723/slide_7.jpg"
+  ],
+  "run_id": "52924848424",
+  "posted": false
 }

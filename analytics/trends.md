@@ -1,59 +1,61 @@
 # Trend intelligence
 
-Updated 2026-12-27 20:53 UTC. 184 fresh headlines and search trends were read; the ones below passed the safety screen (word blocklist + a Gemini check against the brand rules).
+Updated 2026-12-31 07:41 UTC. 187 fresh headlines and search trends were read; the ones below passed the safety screen (word blocklist + a Gemini check against the brand rules).
+
+> **Notes:**
+> - General trend feed failed (https://news.google.com/rss/headlines/section/topic/ENTERTAINMENT?hl=en-IN&gl=IN): 429 Client Error: Too Many Requests for url: https://news.google.com/rss/headlines/section/topic/ENTERTAINMENT?hl=en-IN&gl=IN&ceid=IN:en
 
 ## Usable timely topics
 
 | Relevance | Post type | Topic area | Angle | Story |
 |---|---|---|---|---|
-| 4/5 | news content | money habits and mindset | Why verifying regulatory registration matters before putting money into unconventional or fractional asset platforms. | [Cautionary Notice to Public regarding unregulated platforms offering fractional ownerships in real estate](https://www.sebi.gov.in/media-and-notifications/press-releases/dec-2026/cautionary-notice-to-public-regarding-unregulated-platforms-offering-fractional-ownerships-in-real-estate_106391.html) |
-| 4/5 | lesson | emergency fund | Practical digital hygiene steps everyday depositors can take to protect their bank accounts and emergency savings from cyber risks. | [Cyber threats hit Indian banks: What happened and how safe is your money - CNBC TV18](https://news.google.com/rss/articles/CBMivwFBVV95cUxPYkhYWmVWcTJWajluQ181V1A2azJvZTM1Z0d2UTNMNDcyNWZ4TjVqMkhLVVlPQjd2dU9DMzhhLUN1dlRJWG1YNHlCNzlUQ3VmVDh2RnhZTlVPaURtN29qTlJLX3RTR2FHTERUSm1fZzhnZ1dMRVlxSUtnaWF5Mk83Zm5KMElYSEUxdVRQVGExU2Z2TjBDVXpJN0lTY3hwSndHV1YtRzRmQWZLNHA0WW5WanJmQm0yXzJXZ1dPM3RWVdIBxAFBVV95cUxOS2UxWUJJMDJ5alhiX242cHZmMG9WbTFYU09TOE00a3VhUi1oUFI0Q3pmVDBYM0FmeTRvSzB0U3V6aGZvV1BLYm9wSTkyY2ZmUWlNTk5qazF1UURFM3hOOVdPUGRZdWV4ZldlSDBLTWRjc0I2RHJad0dlNi1rZ1JtSUF1a0dyV2dxdmtya2hIU3pMQ0ZTZmpCcllial9PN1hiR1REMzhfNjJteGlEbzZGNzV4blZ0UHpoM3lxWjc4NmI4RVot?oc=5) |
-| 4/5 | lesson | saving | How to align fixed-tenure deposit offers with your short-term savings timelines without compromising liquidity. | [Special FDs: Banks offer up to 7.90% interest on 333-777-day deposits - Business Standard](https://news.google.com/rss/articles/CBMi3wFBVV95cUxPd0F3Y1JGU1hiLWd6cjZpNzRvdzM3SnRodm8yemswcEdwNTJqMGZtX3N0d2pRN09qdTBUOWNNTW43ZWtxOW9LbU9COHh1Uk8wNWhlZEZxclFEOUlYY2JSX0l2U1VaQXZ5WGpIVVdSTE1YUFA4SHA5TlNXVlRKYmNtcEpPbS1yYnp4QkE1Z1VvMkN2SWplVnVFbE00ZjE3SHYyYVA3QzJ2c2lobWRsbk5uYU1kX2dNLWNaOGQ0R1kzaGp4cXR6eU9sWUJNVUFhS2Fjd0p0MDIzVFViNmNFckZV0gHkAUFVX3lxTFBsSExoOEVRRl9mY1ROY0JhdlNFcGwtTjRUbjB0QVVFV0lSaG91aHludmFHaWFUQXFmYlAzdWR4emp5Y3AzRi1Md05EX0ExZ3hxSXFQcXhvTjlmMWV1OTFxUVFJMlhnNDEwbXJ3QkoxMUpLMDh5U25Mel8tSUFYS1VDN1BMLTMzMXBjMWdnSUEwLVdpOU1KeGdPaV9sMmpFVkxUS2JwazNUNHhsOVBrT0pzLXBINFZaQVlFNW1MU0UwblhxaXBjdjl3eUNTeHN1Uk1IY1JPaGp4M3Rvbmx5UkZwamVXbA?oc=5) |
-| 3/5 | lesson | insurance basics | Why planning for basic insurance coverage during travel protects your regular savings and emergency fund from unexpected expenses. | [India's 2026 travel trends: Comfort, flexibility and insurance matter more - Business Standard](https://news.google.com/rss/articles/CBMi5gFBVV95cUxNMDhoRGxsQi1GUmV1REV4T2kwanNUcTAxelNPTkFxakY2STZGeVdjQXc4dWNrZDJWOTJxUnlKXzRaekRxTVJqY3FCZ1hxUXBEZkhRY2NScTlZUXpWMzQ3bVBWRktLTnEyQmJ5UEY4OUQxNHFsSnlwVUl5Zm5VekVZZ0JzQ3RYLWxKdVNSbDBENmtwbW1BTnVaQVh6bS13UkhjYTh1TFJ6bmNLZHZRZVpvTzBmVDRjY01sTUhySjc1NmFjOWxPbVBfOHdWZVRUN3BaN09PZnRqZVVYakNSNDdkOWJueUEwQdIB6wFBVV95cUxNcEtFSFY1eFItYUxtdXZTU2ZNeXRQeDIydmQ3SE0tSDhQOS1ia1dYLVg2MktDbnQ0WHlNRzFCZFM1QXNIOEJ5YUozT0l1X0VuVEhSa2ZhdGVtWnd6cEJzb1RWQk13RnN4elhFTDA0RW56dWd4LThIS1pOQmhhcnRDWWUtZG1IZDM3MzBYTURHRkM3RzdHMVU0dDY4aXVIU3Vab19KRVc5WFM4bVFpLWNTQmtSWk1EWFhhUUVoSnNMT1pDUDJrdUo3TkVFb1I4bXhhTE5jYmpWa1pfT0pfY1ZMTGFPdlh2eVhEWFI4?oc=5) |
+| 5/5 | news content | debt | When household debt rises overall, reviewing your own loan obligations helps ensure monthly repayments remain within a safe, manageable limit. | [India’s household debt climbs to 45.9% of GDP; RBI warns of multiple loans and pressure on borrowers’ repayment capacity - Livemint](https://news.google.com/rss/articles/CBMikgJBVV95cUxOWFFfUlNKYjdJX3dPNGNzR0E0Z0tuc1UwTDFQTGdFSmhaZnNESVNnX09hMmo4VU45YldPVlZ4M2huWk1pZjhTTmQzZmd3QmxSVzFVa0dLbWdpOHRxZjNrQ0NTV0tqc2d3WWh2TUp2SXc5ajhlWTdQcVBRa1NRZWs4amwwRE9mZTNWd1hUU05FcVkyLWwtLXlKdUVHZXA0c3ZqTDZPMV85YVV0TTFnR1Uzcm8wYk9jWXZoLWt1dktMcDBVZFBYRHdzallEMC1MRTR5cUxFMWp0bGVLVE1YWm1xenFRc3h6RE9KclAzeFJkcHlwZGhuUWNOamFPczdtdnBsSjN6WDdISi02QUhVSWprSTNB0gGXAkFVX3lxTFBteGZfWGRhdk9vaENIUWlOdDRoRDZ6X0xSQVJpX1Qzc0cxTUNuWHVQUGdYbnVJb0o1V0JDaFctWkZRTlExLWxqcWl0czZsTVJQcm5SRHk0TlZMRVlpMk41cHlHbzRPUW8wNzIxbktYbkxHZnhudDZYcFlSR216amVPRU03bFpzLU93dElRN3R3UjliSk1NNjE5MmRZVkV1NHJjaWtOT3JlYUNnOWtOa3lvVmJCdUtOaHRTZjFOQkNLYnJDNlEwU2JVRGR1RmdibGM4cDBDdDZLZmRCcVRFQ1lOUEpzX3ZOallmTGlCdlItVFRKY1FEbnhKNldyQWRUaW5wZlVCeS02VVhrVWNkalV4dTVIdEo3WQ?oc=5) |
+| 4/5 | news content | insurance basics | Centralised digital insurance platforms make it simpler to compare coverage options and renew mandatory motor insurance on time. | [Bima Sugam expands Bima Vahan: Car, bike insurance renewals now available with 10 insurers - CNBC TV18](https://news.google.com/rss/articles/CBMiwgFBVV95cUxQQjhXc2NKczhxRXJQYldXSWFITlZ5VVAxMVFIMGZHaURuejU2YlJyS0dwXzNmYVJzaWhTRFdCa1Z0ZGt4MWtPc1M4VzdiOVZ1WnZMZ2xtNTRtR2xYYVV2VWg5TnJSazdMcXZ4S0xpb094SkNoZGVYUVNNSnVWSjlHdi1kb2RBMzY5a3JfN1BKY2JFNW00WTJnM3NDWjM2NHltVjZQU3BtRk9jbmd1ZF8wdHdBVVFDRU9tZ0JVTldRWXliZ9IBxwFBVV95cUxOVmNVNDNkR29COVJhN1V1Qm1kVGdhS3lPUC1tem9lWUhTbXlUMWdZcDl6bUpQRjhUNWN5R3dVYlVwRXV6d25TMEhwTTZ4N0E1RWItY2dlTDRyRGduVmZqRDBmekdvTG1RclVPajdmSnVBS3BGMFFoYXVuNHpVTktzc2V5OEY0M19ydFM4MEdGdDJhZEhGQWZrWnF1YzVsVlhoaHBVZ1hBUURjWlhwNDlIbEhHYjAzOXY2b1lvNEZZT1JtRjcteFBn?oc=5) |
+| 4/5 | news content | money habits and mindset | Reviewing upcoming financial and regulatory updates at the turn of the year helps you adjust your budget and spending habits calmly. | [Personal Finance Changes From January 2027: Top 5 Changes That Will Impact Your ITR, Credit Card Spending - NDTV Profit](https://news.google.com/rss/articles/CBMi7AFBVV95cUxPbnlrbk1ZcVRhWm9zd2NCWmVFTVZNUUd1SVBfMFlPVzBEVURDVnZQRXd6RG5wUjNrOGk3eFotVEo1UnJXdVpHY0pobm5uNDc1NkR1SU1VTE9zbzdDclFSdVlsb0VMcHhYeWJpUmFVTHlicG9wNDBDNTJKd3B2d3lMb1E3MDZySHhKeG5RVjUwenJHWHBJNV90N1BRb2dOUnEyZUdjd2hiZlBoRkhNZGJGSUt6cHRBZ0NYYWFCMXhXSy1RT3pLeHFXZnZXUFk1ai00WmZvM2Rqcm9YdDJDelVybEg3a2xQdVpsaFkyR9IB9AFBVV95cUxPSC1sYUcxSlJIUHl1WnRrWGxEdVYyY2p3YWtod2JYVU1aT3FFa3Rtd2cxQTVKNGN3aU54NTM0T05RTTA1aHd3QW9KR3FXYkE4bDN4SEZucGJ3cmxMX3hlLWxMVVo1ekM5Ukk0S0Q4U09BUlRYN0duTEtjUGRvdHYtRUJKQ1g2ZmJkd3p0a18yeE9UZDBpRHJPRkM2bEpiSzMwZjRIQlNZQ0RRWWdmMC1zLTBWMHh4YVE0S3UzQTdSa2hBZndobTRJOWMwRlZSaEtYSkhfa05COW5BVFh2ZGdaVUJxWDI1MFlfbnBrdFhoRFY4VzJu?oc=5) |
 
 ## General trends
 
-120 popular non-finance trends were read (Google Trends, entertainment / sport / tech news, Wikipedia most-read); these passed the stricter screen (no tragedy, crime, illness, politics, religion or gossip) and fit RXT in a fun way.
+105 popular non-finance trends were read (Google Trends, entertainment / sport / tech news, Wikipedia most-read); these passed the stricter screen (no tragedy, crime, illness, politics, religion or gossip) and fit RXT in a fun way.
 
 | Popular | Fun fit | Topic area | Trend | Link to money | Hook idea |
 |---|---|---|---|---|---|
-| 4/5 | 4/5 | budgeting | [Blockbuster Advance Booking Rush](https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9VMXVFeUp4WUhsQ2Z6eko2MDBzOFM2NEpMTGVwaVhYTFljVHNCd3YtRWtzalFtYUdMQkJZWHRWOHR6MnVnMFc3NnhPcGlHaVo1QXZNMWZIcDJzTHpxSEFzaXljek93d1k?oc=5) | Spontaneous weekend cinema outings are fun when you set aside a dedicated entertainment fund so you can splurge guilt-free. | Booking houseful weekend shows without busting your budget |
-| 4/5 | 4/5 | emergency fund | [T20 Cricket Series Clean Sweep](https://news.google.com/rss/articles/CBMimwFBVV95cUxNUGJOaXVPeW5HSy1OYmlvMkRGQWU3M2ExRHNSNlRselVfTE1PMlZ5Uk9UYnVyMHNVMk5OS1pjVkx3dnZveEZXaHd4anN4LWFzdTJ5Q2VDYzFmTGQ0S2xuVXlIVkdjX0FjQmYzMmxMenJuSHNBUzdfcElGUHVicDFuSmZlWXNDWkpiRHNlR1B6ckF6Rzk4eGNVWEJJWQ?oc=5) | Just like keeping a solid defensive buffer to survive a late-match comeback, an emergency fund keeps sudden end-of-month surprises from rattling your finances. | Surviving unexpected late-month expenses like a thriller match |
+| 4/5 | 4/5 | financial goals and planning | [New Year Resolutions and Greetings](https://trends.google.com/trending/rss?geo=IN) | While sharing New Year wishes is a fun tradition, mapping out a few simple money goals sets you up for a confident year ahead. | Make your New Year financial goals actually stick |
+| 4/5 | 4/5 | budgeting | [2026 Travel Recap Reel Trend](https://news.google.com/rss/articles/CBMivwFBVV95cUxPbThFel85S2JaajZKMXprZzlCcjRMSjRic1FXcVhHMnBwdzRrUEZWbFBHelJKZ0puS2FJTHRmVnlfU2hFb05FUmMyYmFqY1BpcHY2ZWk2RU5SN210cGZSSk51dWxqSnNma0w1MnpOeU1QaDFyX3AtNUN6OUtVdjU2RjZCN3VsTjJzSURoMHNGVXhnT0wteGVIRDFtcUQwWWJLSF9DSF9pQmMtYlV0b3BHOHN4RjV5M1BKclRCVVpjSdIBxwFBVV95cUxPVGRQc2JDMW1HdU9GSE1hc1kyU1RzNWVXTGpoX2pTMXpZbXlGZFpKSlRkOVpxNVo0RzJ2aV96NEx1UDE0VnB1RGJqa0loSFFCM1YzVHRKN2JrNlVCZm5GUTlQVXhNZTNseDlib3Q5LVJhVjRGUFRhNjNVcUJraG5HRV85Rm1nWm5QOUNLdW1BdlJ4X0xqSm1sVHp0amFUX05Samp1RXh4ZVhSdmFHU0xWbFJOOWZPT05URjlDYlVmUGd0eWR3Zndj?oc=5) | Looking back at your favorite trips from the past year is great, and creating a dedicated monthly travel fund helps you plan future vacations without breaking your budget. | Love travel recaps? Here is a simple travel budget |
 
 ## What is working for similar accounts
 
-From 150 public posts (5 competitor accounts), 36 are outperforming (at least 1.5x their account's median engagement).
+From 150 public posts (5 competitor accounts), 43 are outperforming (at least 1.5x their account's median engagement).
 
 - **Content type:** simple explainer (24)
-- **Hook style:** bold clear statement (16), surprising but true fact (4), direct question (3), relatable everyday situation (1)
-- **Topic area:** money habits and mindset (4), financial goals and planning (2), saving (1)
-- **Format:** single image/video (10), reel (15), carousel (11)
-- **Hours (IST) that show up more than once:** 11, 12, 13, 14, 16, 17, 18, 19, 20, 21
+- **Hook style:** bold clear statement (16), surprising but true fact (5), relatable everyday situation (2), number or list (1)
+- **Topic area:** money habits and mindset (3), saving (2), financial goals and planning (1), budgeting (1)
+- **Format:** single image/video (18), reel (12), carousel (13)
+- **Hours (IST) that show up more than once:** 9, 10, 11, 13, 16, 17, 19, 20, 21, 22
 
 Patterns:
-- Bold news headline detailing high value cyber crime event
-- Event update introducing prominent figure taking action
-- High stakes financial news headline with prominent numbers
-- Provocative title revealing hidden realities
-- Enthusiastic recap listing key themes and highlights
-- Shocking statement with urgency creating immediate intrigue
-- Podcast announcement spotlighting an intriguing career story
-- Exclamatory community celebration urging social interaction
+- headline style statement announcing major expansion goals
+- news headline highlighting a major government financial disbursement
+- concise news snippet announcing corporate license approvals
+- emotional story opening with video tag and act of kindness
+- short provocative phrase promising to expose an industry truth
+- sensational executive quote driving curiosity about brand controversy
+- date-driven headline creating urgency about major corporate choices
+- dramatic vernacular statement asserting an absolute rule
 
 | Post | Account | vs typical | Opening line |
 |---|---|---|---|
-| [FEED](https://www.instagram.com/p/DhdAqHfDWzc/) | economictimes | 9.97x | #LinkInBio /  Pune couple arrested in Rs 92.54 crore cyber fraud / Following dawn raids on Sunday, Pune police arrested  |
-| [REELS](https://www.instagram.com/reel/DhdKrOiy3DC/) | economictimes | 6.52x | #US #Republican leader #VivekRamaswamy performs Ganga Aarti in #Kashi with his family |
-| [FEED](https://www.instagram.com/p/Dhc6Ez7DV-b/) | economictimes | 6.05x | #LinkInBio /  A ₹74,000-crore bank deal is on the cards / Japan's Sumitomo Mitsui Banking Corporation (SMBC) is planning |
-| [REELS](https://www.instagram.com/reel/Dg7vhQ1tUvm/) | labourlawadvisor | 4.85x | Dark Reality of Diagnostic Industry |
-| [FEED](https://www.instagram.com/p/DgzBfShjeLc/) | labourlawadvisor | 4.32x | Cricket, cinema, creators, conversations and some great music! ✨ |
-| [REELS](https://www.instagram.com/reel/DhIgFzAt53N/) | labourlawadvisor | 4.3x | PM ho yaa CM, 30 Din mai Kursi Jaayegi |
-| [FEED](https://www.instagram.com/p/DgPvTmOiN-x/) | zerodhaonline | 4.22x | In the latest episode of The Back Office, we sit down with vishnus.jpg, one of the earliest members of Zerodha’s tech te |
-| [FEED](https://www.instagram.com/p/DgR0eb1ETwf/) | groww_official | 3.87x | What a turnout, Bengaluru! ✨💚 |
-| [FEED](https://www.instagram.com/p/DhdCuNQjXOa/) | economictimes | 3.81x | #LinkInBio /  Two earthquakes hit Chamba within 17 minutes / Two earthquakes of magnitude 4.3 and 2.7 hit Himachal Prade |
-| [FEED](https://www.instagram.com/p/DfZJINVOFTI/) | zerodhaonline | 3.64x | This festive season, gift stocks, ETFs, or mutual funds to your loved ones.😀 |
-| [FEED](https://www.instagram.com/p/DgUd3awESCS/) | groww_official | 3.52x | Facts Only. |
-| [FEED](https://www.instagram.com/p/Dhc4-z8jZXp/) | economictimes | 3.42x | #LinkInBio / Lula says his army is bigger than India's and China's / Brazilian President Luiz Inácio Lula da Silva has s |
+| [FEED](https://www.instagram.com/p/DhlGKNfjRrW/) | economictimes | 11.71x | #LinkInBio /  Air Ayodhya wants to put Ramayana and Buddhist circuits on the aviation map / Regional airline venture Air |
+| [FEED](https://www.instagram.com/p/DhlHAdvjeOk/) | economictimes | 10.83x | #LinkInBio /  Thousands of appointment letters and crores in job incentives coming / PM Modi will disburse employment in |
+| [FEED](https://www.instagram.com/p/DhlGRBkDS-w/) | economictimes | 10.59x | #LinkInBio /  Satellite internet race heats up in India / The Department of Telecommunications (DoT) has granted Unified |
+| [REELS](https://www.instagram.com/reel/Dhk6A7-AkM8/) | moneycontrolcom | 6.96x | #WATCH / CISF personnel shelter mother dog and puppies amid heavy snowfall |
+| [REELS](https://www.instagram.com/reel/Dg7vhQ1tUvm/) | labourlawadvisor | 5.4x | Dark Reality of Diagnostic Industry |
+| [FEED](https://www.instagram.com/p/DhlH7dbDViG/) | economictimes | 5.33x | #LinkInBio /  Gucci CEO’s blunt remarks about wealthy shoppers spark backlash / Kering CEO Luca de Meo apologised for sa |
+| [FEED](https://www.instagram.com/p/DhlJxalDVqN/) | economictimes | 5.06x | #LinkInBio /  Microsoft and IBM employees face major career decisions on December 31 / December 31 is shaping up to be a |
+| [REELS](https://www.instagram.com/reel/DhIgFzAt53N/) | labourlawadvisor | 4.88x | PM ho yaa CM, 30 Din mai Kursi Jaayegi |
+| [FEED](https://www.instagram.com/p/DgzBfShjeLc/) | labourlawadvisor | 4.76x | Cricket, cinema, creators, conversations and some great music! ✨ |
+| [FEED](https://www.instagram.com/p/DhlK_l5oM5k/) | economictimes | 4.69x | #LinkInBio / 2026: The final whistle for sporting legends / From MS Dhoni ending his long-standing IPL association with  |
+| [FEED](https://www.instagram.com/p/DgPvTmOiN-x/) | zerodhaonline | 4.66x | In the latest episode of The Back Office, we sit down with vishnus.jpg, one of the earliest members of Zerodha’s tech te |
+| [FEED](https://www.instagram.com/p/DhlBmBAICU-/) | economictimes | 4.36x | #LinkInBio / 2026: Gen Z takes its anger from screens to streets / From India's Cockroach Janata Party (CJP), which emer |
 
 The bot uses these as hints when it tests something new (see analytics/report.md); our own results always outrank them.
 
@@ -61,11 +63,11 @@ The bot uses these as hints when it tests something new (see analytics/report.md
 
 Instagram has no API for trending audio, and carousels posted through the API cannot carry music, so the bot cannot pick or add audio. To use it by hand: in the Instagram app, tracks with a small upward arrow in the Reels audio picker are trending. The Reels below are outperforming right now; open them to see which audio they use.
 
-- [economictimes](https://www.instagram.com/reel/DhdKrOiy3DC/) (6.52x typical)
-- [labourlawadvisor](https://www.instagram.com/reel/Dg7vhQ1tUvm/) (4.85x typical)
-- [labourlawadvisor](https://www.instagram.com/reel/DhIgFzAt53N/) (4.3x typical)
-- [labourlawadvisor](https://www.instagram.com/reel/DgaZUKdTim8/) (3.11x typical)
-- [moneycontrolcom](https://www.instagram.com/reel/Dhb8UPqjtT1/) (2.8x typical)
-- [labourlawadvisor](https://www.instagram.com/reel/DhA6uWFtsq-/) (2.41x typical)
-- [moneycontrolcom](https://www.instagram.com/reel/DhcQG4Xjokl/) (2.19x typical)
-- [labourlawadvisor](https://www.instagram.com/reel/DgsNh-bKRZY/) (2.15x typical)
+- [moneycontrolcom](https://www.instagram.com/reel/Dhk6A7-AkM8/) (6.96x typical)
+- [labourlawadvisor](https://www.instagram.com/reel/Dg7vhQ1tUvm/) (5.4x typical)
+- [labourlawadvisor](https://www.instagram.com/reel/DhIgFzAt53N/) (4.88x typical)
+- [moneycontrolcom](https://www.instagram.com/reel/DhmROZ6AMi4/) (2.84x typical)
+- [labourlawadvisor](https://www.instagram.com/reel/DhA6uWFtsq-/) (2.75x typical)
+- [labourlawadvisor](https://www.instagram.com/reel/DhNyuiehr3u/) (2.41x typical)
+- [labourlawadvisor](https://www.instagram.com/reel/DgsNh-bKRZY/) (2.38x typical)
+- [zerodhaonline](https://www.instagram.com/reel/Dfo_w_UoIn7/) (2.31x typical)
