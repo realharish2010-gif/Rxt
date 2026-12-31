@@ -762,5 +762,32 @@
         "id": "1167913242315736"
       }
     }
+  },
+  {
+    "day": "2026-12-31",
+    "folder": "2026-12-31_074723",
+    "topic": "Managing Personal Loan Load as Household Debt Rises",
+    "template": "arches",
+    "hook": "Household Debt Rises to 45.9% of GDP",
+    "content_type": "news content",
+    "hook_style": "bold clear statement",
+    "topic_area": "debt",
+    "angle": "trend-tied",
+    "trend": {
+      "id": "india-s-household-debt-climbs-to-45-9-of-gdp-rbi-warns-of-mu",
+      "headline": "India\u2019s household debt climbs to 45.9% of GDP; RBI warns of multiple loans and pressure on borrowers\u2019 repayment capacity - Livemint",
+      "source": "Livemint",
+      "link": "https://news.google.com/rss/articles/CBMikgJBVV95cUxOWFFfUlNKYjdJX3dPNGNzR0E0Z0tuc1UwTDFQTGdFSmhaZnNESVNnX09hMmo4VU45YldPVlZ4M2huWk1pZjhTTmQzZmd3QmxSVzFVa0dLbWdpOHRxZjNrQ0NTV0tqc2d3WWh2TUp2SXc5ajhlWTdQcVBRa1NRZWs4amwwRE9mZTNWd1hUU05FcVkyLWwtLXlKdUVHZXA0c3ZqTDZPMV85YVV0TTFnR1Uzcm8wYk9jWXZoLWt1dktMcDBVZFBYRHdzallEMC1MRTR5cUxFMWp0bGVLVE1YWm1xenFRc3h6RE9KclAzeFJkcHlwZGhuUWNOamFPczdtdnBsSjN6WDdISi02QUhVSWprSTNB0gGXAkFVX3lxTFBteGZfWGRhdk9vaENIUWlOdDRoRDZ6X0xSQVJpX1Qzc0cxTUNuWHVQUGdYbnVJb0o1V0JDaFctWkZRTlExLWxqcWl0czZsTVJQcm5SRHk0TlZMRVlpMk41cHlHbzRPUW8wNzIxbktYbkxHZnhudDZYcFlSR216amVPRU03bFpzLU93dElRN3R3UjliSk1NNjE5MmRZVkV1NHJjaWtOT3JlYUNnOWtOa3lvVmJCdUtOaHRTZjFOQkNLYnJDNlEwU2JVRGR1RmdibGM4cDBDdDZLZmRCcVRFQ1lOUEpzX3ZOallmTGlCdlItVFRKY1FEbnhKNldyQWRUaW5wZlVCeS02VVhrVWNkalV4dTVIdEo3WQ?oc=5",
+      "published": "2026-12-31T02:52:40+00:00",
+      "format": "news content"
+    },
+    "slot": "midday",
+    "post_time": "13:00",
+    "local_day": "2026-12-31",
+    "format": "carousel",
+    "media_id": "18220658266364481",
+    "forced": false,
+    "run_id": "52924848424",
+    "at": "2026-12-31T07:48:10+00:00"
   }
 ]
