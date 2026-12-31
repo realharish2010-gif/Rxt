@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated_at": "2026-12-31T10:08:34+00:00",
+ "updated_at": "2026-12-31T11:08:54+00:00",
  "counts": {
   "reel": 47,
   "feed": 12
@@ -3139,21 +3139,22 @@
    "values": {
     "1h": 7,
     "1d": 53,
-    "3d": 56
+    "3d": 56,
+    "7d": 63
    },
-   "latest_checkpoint": "3d",
+   "latest_checkpoint": "7d",
    "latest": {
-    "views": 56,
-    "reach": 42,
+    "views": 63,
+    "reach": 46,
     "likes": 2,
     "comments": 0,
     "saved": 0,
     "shares": 0,
-    "ig_reels_avg_watch_time": 2079,
+    "ig_reels_avg_watch_time": 2019,
     "total_interactions": 2,
-    "ig_reels_video_view_total_time": 95675,
+    "ig_reels_video_view_total_time": 107058,
     "reposts": 0,
-    "reels_skip_rate": 82.6
+    "reels_skip_rate": 83
    },
    "latest_status": {
     "views": "measured",
@@ -3169,11 +3170,11 @@
     "reels_skip_rate": "measured"
    },
    "derived": {
-    "engagement_rate": 0.0476,
+    "engagement_rate": 0.0435,
     "saves_per_1k_reach": 0.0,
     "shares_per_1k_reach": 0.0,
-    "hook_hold": 0.174,
-    "views_per_viewer": 1.33
+    "hook_hold": 0.17,
+    "views_per_viewer": 1.37
    },
    "legacy": false,
    "lift": {
@@ -3188,10 +3189,16 @@
      "baseline": 60.5,
      "n": 8,
      "log": -0.07598590697792199
+    },
+    "7d": {
+     "x": 1.68,
+     "baseline": 37,
+     "n": 13,
+     "log": 0.5212969236332861
     }
    },
-   "compare_at": "3d",
-   "score": 0.93
+   "compare_at": "7d",
+   "score": 1.68
   },
   {
    "media_id": "17920896303502490",
@@ -4171,21 +4178,22 @@
    "objective": "promote RXT",
    "values": {
     "1h": 14,
-    "1d": 42
+    "1d": 42,
+    "3d": 46
    },
-   "latest_checkpoint": "1d",
+   "latest_checkpoint": "3d",
    "latest": {
-    "views": 42,
-    "reach": 30,
-    "likes": 2,
+    "views": 46,
+    "reach": 33,
+    "likes": 3,
     "comments": 0,
     "saved": 0,
     "shares": 0,
-    "ig_reels_avg_watch_time": 1944,
-    "total_interactions": 2,
-    "ig_reels_video_view_total_time": 64184,
+    "ig_reels_avg_watch_time": 1934,
+    "total_interactions": 3,
+    "ig_reels_video_view_total_time": 71574,
     "reposts": 0,
-    "reels_skip_rate": 84.8
+    "reels_skip_rate": 83.8
    },
    "latest_status": {
     "views": "measured",
@@ -4201,11 +4209,11 @@
     "reels_skip_rate": "measured"
    },
    "derived": {
-    "engagement_rate": 0.0667,
+    "engagement_rate": 0.0909,
     "saves_per_1k_reach": 0.0,
     "shares_per_1k_reach": 0.0,
-    "hook_hold": 0.152,
-    "views_per_viewer": 1.4
+    "hook_hold": 0.162,
+    "views_per_viewer": 1.39
    },
    "legacy": false,
    "lift": {
@@ -4220,10 +4228,16 @@
      "baseline": 75.0,
      "n": 8,
      "log": -0.5695332245927687
+    },
+    "3d": {
+     "x": 0.76,
+     "baseline": 60.5,
+     "n": 10,
+     "log": -0.2688895731024135
     }
    },
-   "compare_at": "1d",
-   "score": 0.57
+   "compare_at": "3d",
+   "score": 0.76
   },
   {
    "media_id": "18145617466757217",
@@ -4695,21 +4709,22 @@
    "topic_cluster": "spending habits",
    "objective": "educate",
    "values": {
-    "1h": 13
+    "1h": 13,
+    "1d": 27
    },
-   "latest_checkpoint": "1h",
+   "latest_checkpoint": "1d",
    "latest": {
-    "views": 13,
-    "reach": 12,
+    "views": 27,
+    "reach": 28,
     "likes": 2,
     "comments": 0,
     "saved": 0,
     "shares": 0,
-    "ig_reels_avg_watch_time": 2270,
+    "ig_reels_avg_watch_time": 2197,
     "total_interactions": 2,
-    "ig_reels_video_view_total_time": 27248,
+    "ig_reels_video_view_total_time": 59319,
     "reposts": 0,
-    "reels_skip_rate": 84.6
+    "reels_skip_rate": 85.2
    },
    "latest_status": {
     "views": "measured",
@@ -4725,11 +4740,11 @@
     "reels_skip_rate": "measured"
    },
    "derived": {
-    "engagement_rate": 0.1667,
+    "engagement_rate": 0.0714,
     "saves_per_1k_reach": 0.0,
     "shares_per_1k_reach": 0.0,
-    "hook_hold": 0.154,
-    "views_per_viewer": 1.08
+    "hook_hold": 0.148,
+    "views_per_viewer": 0.96
    },
    "legacy": false,
    "lift": {
@@ -4738,10 +4753,16 @@
      "baseline": 14,
      "n": 9,
      "log": -0.06899287148695143
+    },
+    "1d": {
+     "x": 0.49,
+     "baseline": 56,
+     "n": 11,
+     "log": -0.7108467576593462
     }
    },
-   "compare_at": null,
-   "score": null
+   "compare_at": "1d",
+   "score": 0.49
   },
   {
    "media_id": "17949703800394860",
@@ -6589,5 +6610,5 @@
    "audience demographics (under 100 followers)"
   ]
  },
- "updated": "2026-12-31T10:08:34+00:00"
+ "updated": "2026-12-31T11:08:54+00:00"
 }
