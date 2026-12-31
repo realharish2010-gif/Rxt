@@ -1,21 +1,11 @@
 {
  "schema": 1,
- "last-moment-turn-flips-the-story": {
-  "reels": 1,
-  "estimate": 1.0,
+ "information-acted-out-as-live-drama": {
+  "reels": 6,
+  "estimate": 1.1,
   "range80": [
-   0.58,
-   1.74
-  ],
-  "confidence": "low",
-  "verdict": "still testing"
- },
- "uncannily-specific-moment-viewers-recognise": {
-  "reels": 3,
-  "estimate": 0.96,
-  "range80": [
-   0.61,
-   1.51
+   0.76,
+   1.58
   ],
   "confidence": "low",
   "verdict": "still testing"
@@ -30,6 +20,16 @@
   "confidence": "low",
   "verdict": "still testing"
  },
+ "last-moment-turn-flips-the-story": {
+  "reels": 1,
+  "estimate": 1.0,
+  "range80": [
+   0.58,
+   1.74
+  ],
+  "confidence": "low",
+  "verdict": "still testing"
+ },
  "open-with-a-bold-claim": {
   "reels": 3,
   "estimate": 0.97,
@@ -40,42 +40,12 @@
   "confidence": "low",
   "verdict": "still testing"
  },
- "one-way-contrasted-against-another": {
-  "reels": 1,
-  "estimate": 1.1,
+ "uncannily-specific-moment-viewers-recognise": {
+  "reels": 3,
+  "estimate": 0.96,
   "range80": [
-   0.63,
-   1.91
-  ],
-  "confidence": "low",
-  "verdict": "still testing"
- },
- "opening-line-speaks-straight-to-you": {
-  "reels": 5,
-  "estimate": 1.32,
-  "range80": [
-   0.89,
-   1.95
-  ],
-  "confidence": "low",
-  "verdict": "still testing"
- },
- "show-the-stages-from-raw-to-finished": {
-  "reels": 2,
-  "estimate": 1.29,
-  "range80": [
-   0.79,
-   2.12
-  ],
-  "confidence": "low",
-  "verdict": "still testing"
- },
- "lead-viewer-to-judge-then-turn-it": {
-  "reels": 1,
-  "estimate": 1.45,
-  "range80": [
-   0.83,
-   2.52
+   0.61,
+   1.51
   ],
   "confidence": "low",
   "verdict": "still testing"
@@ -90,15 +60,45 @@
   "confidence": "low",
   "verdict": "still testing"
  },
- "information-acted-out-as-live-drama": {
-  "reels": 6,
-  "estimate": 1.1,
+ "opening-line-speaks-straight-to-you": {
+  "reels": 5,
+  "estimate": 1.32,
   "range80": [
-   0.76,
-   1.58
+   0.89,
+   1.95
   ],
   "confidence": "low",
   "verdict": "still testing"
  },
- "updated": "2026-12-31T02:08:58+00:00"
+ "lead-viewer-to-judge-then-turn-it": {
+  "reels": 1,
+  "estimate": 1.45,
+  "range80": [
+   0.83,
+   2.52
+  ],
+  "confidence": "low",
+  "verdict": "still testing"
+ },
+ "one-way-contrasted-against-another": {
+  "reels": 1,
+  "estimate": 1.1,
+  "range80": [
+   0.63,
+   1.91
+  ],
+  "confidence": "low",
+  "verdict": "still testing"
+ },
+ "show-the-stages-from-raw-to-finished": {
+  "reels": 2,
+  "estimate": 1.29,
+  "range80": [
+   0.79,
+   2.12
+  ],
+  "confidence": "low",
+  "verdict": "still testing"
+ },
+ "updated": "2026-12-31T03:08:56+00:00"
 }
