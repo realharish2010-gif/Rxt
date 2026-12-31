@@ -5683,7 +5683,583 @@
     "information-acted-out-as-live-drama",
     "changes-land-exactly-on-the-beat"
    ]
+  },
+  {
+   "id": "18114321503525731",
+   "group": "hit",
+   "account": "drewbinsky",
+   "niche": "travel",
+   "url": "https://www.instagram.com/reel/DgDCwbIxhDs/",
+   "posted": "2026-11-22T14:42:45+00:00",
+   "watched_at": "2026-12-31T05:12:58+00:00",
+   "rel": 12.55,
+   "views": 1225024,
+   "opening_words": "People call this the depressing city on earth.",
+   "subject": "Investigating life in the world's most depressing city",
+   "environment": "Snowy Arctic town of Nuuk, Greenland",
+   "look": "Muted blue and white winter tones with contrasting colorful buildings",
+   "camera": "Mix of shaky handheld vlogging and cinematic drone sweeps",
+   "story": "Host introduces harsh realities, explores town beauty, reveals dark history of suicide rates and alcoholism, and questions local survival.",
+   "ending": "Host looks over a frozen lake as text directs viewers to full video.",
+   "why": "Contrasts stunning Arctic beauty with shocking social statistics, creating powerful suspense and emotional weight.",
+   "measured": {
+    "camera": {
+     "sideways": 0.68,
+     "shaky": 0.16,
+     "still": 0.06,
+     "up or down": 0.06,
+     "push-in": 0.05
+    },
+    "camera_moving": 94,
+    "duration": 48.1,
+    "cuts": 27,
+    "shot_s": 1.72,
+    "first_cut": 2.67,
+    "motion": 2.24,
+    "opening_motion": 5.13,
+    "brightness": 46,
+    "colour": 17
+   },
+   "seen": "video",
+   "by": "gemini",
+   "patterns": [
+    "open-with-a-bold-claim"
+   ]
+  },
+  {
+   "id": "18126215836950980",
+   "group": "hit",
+   "account": "ashmagic",
+   "niche": "magic",
+   "url": "https://www.instagram.com/reel/DhfAelvhzaC/",
+   "posted": "2026-12-28T07:50:49+00:00",
+   "watched_at": "2026-12-31T05:12:58+00:00",
+   "rel": 7.86,
+   "views": 1092500,
+   "opening_words": "Imagine anybody that you know",
+   "subject": "Mentalist guesses Chris Hemsworth's thoughts",
+   "environment": "studio setting with dark green background",
+   "look": "casual interview setting with colorful graphics and picture-in-picture",
+   "camera": "close-up shots alternating between subject and reaction with subtle zooms",
+   "story": "Mentalist performs a mind-reading trick with Chris Hemsworth, who gets increasingly stunned as the trick escalates to exact names from the past.",
+   "ending": "Chris Hemsworth is left laughing in disbelief at the mentalist's spooky accuracy.",
+   "why": "The escalating impossibility of the mind-reading tricks creates high curiosity and genuine surprise.",
+   "measured": {
+    "camera": {
+     "still": 0.44,
+     "sideways": 0.27,
+     "shaky": 0.21,
+     "up or down": 0.06,
+     "pull-back": 0.02
+    },
+    "camera_moving": 56,
+    "duration": 90.0,
+    "cuts": 54,
+    "shot_s": 1.64,
+    "first_cut": 0.83,
+    "motion": 2.86,
+    "opening_motion": 1.6,
+    "brightness": 39,
+    "colour": 32
+   },
+   "seen": "video",
+   "by": "gemini",
+   "patterns": [
+    "doubter-or-rival-is-visibly-won-over",
+    "two-people-take-one-challenge-side-by-side"
+   ]
+  },
+  {
+   "id": "17981889414189057",
+   "group": "hit",
+   "account": "gopro",
+   "niche": "sport and adventure",
+   "url": "https://www.instagram.com/reel/DhGDX_GhwKn/",
+   "posted": "2026-12-18T15:15:05+00:00",
+   "watched_at": "2026-12-31T05:12:58+00:00",
+   "rel": 6.37,
+   "views": 3689826,
+   "subject": "navigating a narrow river on a jetski",
+   "environment": "narrow river channel flanked by grassy banks and cliffs",
+   "look": "bright sunny daylight, vivid colors, high contrast action footage",
+   "camera": "first person pov, fast motion, dynamic shaking camera",
+   "story": "driving through a narrow winding stream, making sharp turns close to banks, exiting into a wide river.",
+   "ending": "jetski emerges into a wider river and cruises away under bright blue sky.",
+   "why": "the extreme speed and close proximity to obstacles in a tight space create high tension and excitement.",
+   "measured": {
+    "camera": {
+     "push-in": 0.9,
+     "still": 0.1
+    },
+    "camera_moving": 90,
+    "duration": 19.2,
+    "cuts": 1,
+    "shot_s": 9.58,
+    "first_cut": 17.25,
+    "motion": 7.3,
+    "opening_motion": 6.41,
+    "brightness": 30,
+    "colour": 42
+   },
+   "seen": "video",
+   "by": "gemini",
+   "patterns": [
+    "start-with-things-already-underway",
+    "each-step-escalates-the-last"
+   ]
+  },
+  {
+   "id": "18194617009371248",
+   "group": "hit",
+   "account": "duolingo",
+   "niche": "brands",
+   "url": "https://www.instagram.com/reel/DgX5kKpBuyR/",
+   "posted": "2026-11-30T17:05:47+00:00",
+   "watched_at": "2026-12-31T05:12:58+00:00",
+   "rel": 4.8,
+   "views": 3224591,
+   "opening_words": "November 30",
+   "subject": "cartoon characters sing a song",
+   "environment": "winter landscape outdoors",
+   "look": "bright vector animation, blue and white color palette",
+   "camera": "still medium shot",
+   "story": "a character thaws out from ice, then sings along with a group of friends",
+   "ending": "the characters perform together with changing expressions",
+   "why": "dynamic character transformations and synchronization with catchy music retain viewer attention",
+   "measured": {
+    "camera": {
+     "shaky": 0.63,
+     "still": 0.37
+    },
+    "camera_moving": 63,
+    "duration": 10.8,
+    "cuts": 2,
+    "shot_s": 3.61,
+    "first_cut": 4.0,
+    "motion": 5.11,
+    "opening_motion": 0.12,
+    "brightness": 59,
+    "colour": 50
+   },
+   "seen": "video",
+   "by": "gemini",
+   "patterns": [
+    "start-with-things-already-underway",
+    "changes-land-exactly-on-the-beat"
+   ]
+  },
+  {
+   "id": "18139996588734783",
+   "group": "hit",
+   "account": "celestebarber",
+   "niche": "comedy",
+   "url": "https://www.instagram.com/reel/DgpII_8yLuj/",
+   "posted": "2026-12-07T09:42:37+00:00",
+   "watched_at": "2026-12-31T05:12:58+00:00",
+   "rel": 4.11,
+   "views": 8812878,
+   "opening_words": "I don't even care anymore",
+   "subject": "woman dancing in a swimsuit at home",
+   "environment": "bright indoor living space with plants and dining area",
+   "look": "natural daylight, casual home video style, authentic and unpolished",
+   "camera": "static full shot keeping the dancing subject centered throughout",
+   "story": "a woman in a black swimsuit dances energetically in her living room, lip-syncing playfully and raising her arms towards the end",
+   "ending": "she flips off the camera with both hands while smiling brightly",
+   "why": "her infectious energy, carefree attitude, and the cheeky rebellious ending keep viewers hooked",
+   "measured": {
+    "camera": {
+     "still": 1.0
+    },
+    "camera_moving": 0,
+    "duration": 14.7,
+    "cuts": 1,
+    "shot_s": 7.33,
+    "first_cut": 14.58,
+    "motion": 2.13,
+    "opening_motion": 1.75,
+    "brightness": 46,
+    "colour": 28
+   },
+   "seen": "video",
+   "by": "gemini",
+   "patterns": [
+    "start-with-things-already-underway"
+   ]
+  },
+  {
+   "id": "17924519238531386",
+   "group": "hit",
+   "account": "efatiheksi",
+   "niche": "design",
+   "url": "https://www.instagram.com/reel/DgwnWCaIgR9/",
+   "posted": "2026-12-10T07:30:35+00:00",
+   "watched_at": "2026-12-31T05:12:58+00:00",
+   "rel": 3.46,
+   "views": 1999711,
+   "opening_words": "Arayüz el-lezî yukezzibu bid-dîn",
+   "subject": "inner quality versus outer appearance in humans",
+   "environment": "modern luxury building lobby with marble pillars",
+   "look": "bright natural light, cool tones, clean high-end aesthetic",
+   "camera": "close-up core sampling transitions to medium talking head shots",
+   "story": "a pillar core sample reveals crumbling concrete despite flawless marble, followed by a parallel message about human character and Quranic verses.",
+   "ending": "speaker emphasizes that true character is judged by inner actions towards the needy.",
+   "why": "the surprising visual demonstration of structural failure creates immediate curiosity about the deeper moral lesson.",
+   "measured": {
+    "camera": {
+     "push-in": 0.36,
+     "sideways": 0.34,
+     "up or down": 0.17,
+     "still": 0.12
+    },
+    "camera_moving": 88,
+    "duration": 90.0,
+    "cuts": 19,
+    "shot_s": 4.5,
+    "first_cut": 1.33,
+    "motion": 2.09,
+    "opening_motion": 1.82,
+    "brightness": 44,
+    "colour": 22
+   },
+   "seen": "video",
+   "by": "gemini",
+   "patterns": [
+    "open-on-something-that-needs-explaining",
+    "unbroken-visual-flow-between-moments"
+   ]
+  },
+  {
+   "id": "17880214059583643",
+   "group": "hit",
+   "account": "madangowri",
+   "niche": "tamil nadu",
+   "local": true,
+   "url": "https://www.instagram.com/reel/Dguwyzvze2d/",
+   "posted": "2026-12-09T14:10:26+00:00",
+   "watched_at": "2026-12-31T05:12:58+00:00",
+   "rel": 3.42,
+   "views": 2324704,
+   "opening_words": "The year end is almost here",
+   "subject": "Reflecting on the past year and staying strong",
+   "environment": "A dimly lit room with newspaper background",
+   "look": "Cinematic colour grading with film clips and subtitles",
+   "camera": "Mixing still shots, slow pans, and cuts to film clips",
+   "story": "Acknowledge hardships, remember resilience like in movies, prepare to start fresh next year, and share encouragement with friends.",
+   "ending": "A black screen with the creator's name on it.",
+   "why": "It uses famous movie scenes to connect personal struggles with universal themes of resilience.",
+   "measured": {
+    "camera": {
+     "up or down": 0.4,
+     "still": 0.35,
+     "sideways": 0.2,
+     "shaky": 0.05
+    },
+    "camera_moving": 65,
+    "duration": 41.2,
+    "cuts": 22,
+    "shot_s": 1.79,
+    "first_cut": 3.0,
+    "motion": 1.78,
+    "opening_motion": 1.69,
+    "brightness": 25,
+    "colour": 39
+   },
+   "seen": "video",
+   "by": "gemini",
+   "patterns": [
+    "show-what-is-at-stake-upfront"
+   ]
+  },
+  {
+   "id": "17917398468604433",
+   "group": "hit",
+   "account": "mrbeast",
+   "niche": "big spectacle",
+   "url": "https://www.instagram.com/reel/DhGLp7Jt_5R/",
+   "posted": "2026-12-18T16:28:41+00:00",
+   "watched_at": "2026-12-31T05:12:58+00:00",
+   "rel": 3.34,
+   "views": 13909619,
+   "subject": "two creators talking to camera in a studio",
+   "environment": "studio interior with branded backdrop",
+   "look": "casual lighting and natural color tones",
+   "camera": "close up selfie style handheld shot",
+   "story": "speaker addresses camera closely, pans to reveal another person, pans back to address camera again",
+   "ending": "speaker points downward at the end while talking to camera",
+   "why": "personal selfie delivery and energetic movement create anticipation for what they are showing",
+   "measured": {
+    "camera": {
+     "shaky": 1.0
+    },
+    "camera_moving": 100,
+    "duration": 6.4,
+    "cuts": 0,
+    "shot_s": 6.42,
+    "first_cut": null,
+    "motion": 7.05,
+    "opening_motion": 6.75,
+    "brightness": 44,
+    "colour": 26
+   },
+   "seen": "video",
+   "by": "gemini",
+   "patterns": [
+    "confident-face-close-to-the-lens",
+    "unbroken-visual-flow-between-moments"
+   ]
+  },
+  {
+   "id": "17909144220608493",
+   "group": "ordinary",
+   "account": "ashmagic",
+   "niche": "magic",
+   "url": "https://www.instagram.com/reel/Dhe9mzHvdaW/",
+   "posted": "2026-12-28T07:29:10+00:00",
+   "watched_at": "2026-12-31T05:12:58+00:00",
+   "rel": 1.0,
+   "views": 139032,
+   "opening_words": "Imagine",
+   "subject": "Mentalist surprises Chris Hemsworth with impossible mind-reading trick",
+   "environment": "Interview setup with green backdrop and professional lighting",
+   "look": "Crisp interview lighting with split-screen editing and dynamic captioning",
+   "camera": "Split-screen static shots combined with occasional shaky camera closeups",
+   "story": "Mentalist has Hemsworth imagine a random food, reveals a t-shirt of Hugh Jackman eating it, then guesses random numbers and a childhood friend's name.",
+   "ending": "Hemsworth is completely blown away, laughing in disbelief at the mind-reading trick.",
+   "why": "The combination of celebrity reaction, humor, and truly impossible mentalist feats keeps viewers hooked.",
+   "measured": {
+    "camera": {
+     "still": 0.44,
+     "sideways": 0.27,
+     "shaky": 0.21,
+     "up or down": 0.06,
+     "pull-back": 0.02
+    },
+    "camera_moving": 56,
+    "duration": 90.0,
+    "cuts": 54,
+    "shot_s": 1.64,
+    "first_cut": 0.83,
+    "motion": 2.86,
+    "opening_motion": 1.6,
+    "brightness": 39,
+    "colour": 32
+   },
+   "seen": "video",
+   "by": "gemini",
+   "patterns": [
+    "start-with-things-already-underway",
+    "changes-land-exactly-on-the-beat",
+    "doubter-or-rival-is-visibly-won-over",
+    "two-people-take-one-challenge-side-by-side"
+   ]
+  },
+  {
+   "id": "17980592802179620",
+   "group": "ordinary",
+   "account": "gopro",
+   "niche": "sport and adventure",
+   "url": "https://www.instagram.com/reel/Dg33PYlh_n2/",
+   "posted": "2026-12-12T16:11:51+00:00",
+   "watched_at": "2026-12-31T05:12:58+00:00",
+   "rel": 0.85,
+   "views": 492854,
+   "opening_words": "Best of 2026",
+   "subject": "GoPro highlights from extreme action sports",
+   "environment": "Mountains, oceans, and skies worldwide",
+   "look": "High contrast, action-cam wide angle, vivid colors",
+   "camera": "Dynamic POV, fast cuts, shaky first-person perspective",
+   "story": "Rapid montage of diverse extreme sports, featuring high-speed action, breathtaking stunts, and incredible wildlife encounters.",
+   "ending": "A steep snowy descent with a wide mountain view.",
+   "why": "Non-stop adrenaline-fueled action keeps viewers hooked from the first second.",
+   "measured": {
+    "camera": {
+     "push-in": 0.33,
+     "up or down": 0.28,
+     "shaky": 0.18,
+     "sideways": 0.14,
+     "pull-back": 0.04,
+     "still": 0.03
+    },
+    "camera_moving": 97,
+    "duration": 90.0,
+    "cuts": 32,
+    "shot_s": 2.73,
+    "first_cut": 2.0,
+    "motion": 4.97,
+    "opening_motion": 1.95,
+    "brightness": 39,
+    "colour": 42
+   },
+   "seen": "video",
+   "by": "gemini",
+   "patterns": [
+    "start-with-things-already-underway",
+    "changes-land-exactly-on-the-beat"
+   ]
+  },
+  {
+   "id": "18122624455777870",
+   "group": "ordinary",
+   "account": "duolingo",
+   "niche": "brands",
+   "url": "https://www.instagram.com/reel/DgqVrRXTndn/",
+   "posted": "2026-12-07T20:57:51+00:00",
+   "watched_at": "2026-12-31T05:12:58+00:00",
+   "rel": 0.79,
+   "views": 530235,
+   "subject": "Duolingo owl speaks French to a baby",
+   "environment": "Paris street view and baby stroller",
+   "look": "Bright 2D vector animation style, colorful and clean",
+   "camera": "Fixed framing switching back and forth between two characters",
+   "story": "Owl wearing a beret greets baby, baby is quiet, owl leaves, baby starts crying loudly",
+   "ending": "Baby cries inconsolably in the stroller as the owl is gone",
+   "why": "The contrast between the cute, polite owl and the sudden dramatic crying of the baby hooks the viewer.",
+   "measured": {
+    "camera": {
+     "still": 0.63,
+     "shaky": 0.24,
+     "up or down": 0.13
+    },
+    "camera_moving": 37,
+    "duration": 17.0,
+    "cuts": 8,
+    "shot_s": 1.89,
+    "first_cut": 2.25,
+    "motion": 2.1,
+    "opening_motion": 2.67,
+    "brightness": 41,
+    "colour": 71
+   },
+   "seen": "video",
+   "by": "gemini",
+   "patterns": [
+    "open-on-something-that-needs-explaining"
+   ]
+  },
+  {
+   "id": "18123788855602841",
+   "group": "ordinary",
+   "account": "celestebarber",
+   "niche": "comedy",
+   "url": "https://www.instagram.com/reel/DhJdvwcSlsj/",
+   "posted": "2026-12-19T23:05:08+00:00",
+   "watched_at": "2026-12-31T05:12:58+00:00",
+   "rel": 0.97,
+   "views": 2074599,
+   "subject": "Expectation versus reality of festive women dancing",
+   "environment": "Home living room decorated for Christmas",
+   "look": "Glamorous professional commercial footage contrasting with grainy home video",
+   "camera": "Fast-paced montage cuts transitioning into a static wide shot",
+   "story": "Gorgeous models in holiday attire pose and dance gracefully until a clumsy woman in a cheap costume hilariously mimics them.",
+   "ending": "The woman drinks from a wine glass and stares blankly.",
+   "why": "The sharp comedic contrast between glamorous professional models and an awkward real-life attempt keeps viewers watching.",
+   "measured": {
+    "camera": {
+     "sideways": 0.84,
+     "up or down": 0.16
+    },
+    "camera_moving": 100,
+    "duration": 15.8,
+    "cuts": 5,
+    "shot_s": 2.64,
+    "first_cut": 4.08,
+    "motion": 3.78,
+    "opening_motion": 6.23,
+    "brightness": 37,
+    "colour": 39
+   },
+   "seen": "video",
+   "by": "gemini",
+   "patterns": [
+    "changes-land-exactly-on-the-beat",
+    "uncannily-specific-moment-viewers-recognise"
+   ]
+  },
+  {
+   "id": "18025336799951851",
+   "group": "ordinary",
+   "account": "efatiheksi",
+   "niche": "design",
+   "url": "https://www.instagram.com/reel/Dg0iXbaorRF/",
+   "posted": "2026-12-11T20:01:47+00:00",
+   "watched_at": "2026-12-31T05:12:58+00:00",
+   "rel": 0.78,
+   "views": 449113,
+   "opening_words": "Yapma!",
+   "subject": "defending a machine against its supposed user",
+   "environment": "dark industrial steampunk chamber with giant glowing sphere",
+   "look": "dark and gritty with dramatic red and orange lighting",
+   "camera": "close-up shaky tracking shots creating frantic, high-tension atmosphere",
+   "story": "workers struggle with a valve against one man's warnings, releasing pressure and gas, then face an interactive hologram message",
+   "ending": "confrontation between workers and the holographic guide over system control",
+   "why": "high-stakes conflict over survival creates immediate tension that keeps viewers hooked until the twist",
+   "measured": {
+    "camera": {
+     "sideways": 0.41,
+     "shaky": 0.32,
+     "push-in": 0.22,
+     "still": 0.05
+    },
+    "camera_moving": 95,
+    "duration": 90.0,
+    "cuts": 12,
+    "shot_s": 6.92,
+    "first_cut": 4.58,
+    "motion": 3.26,
+    "opening_motion": 3.28,
+    "brightness": 27,
+    "colour": 29
+   },
+   "seen": "video",
+   "by": "gemini",
+   "patterns": [
+    "start-with-things-already-underway",
+    "plain-look-snaps-to-spectacular"
+   ]
+  },
+  {
+   "id": "17949703800394860",
+   "group": "ours",
+   "account": "ours",
+   "niche": "ours",
+   "url": "https://www.instagram.com/reel/DhkycknAhZI/",
+   "posted": "2026-12-30T13:44:35+00:00",
+   "watched_at": "2026-12-31T05:12:58+00:00",
+   "rel": null,
+   "views": null,
+   "opening_words": "Define aura: Nani refusing Mamaji's 'secret' tip.",
+   "subject": "A funny animation about desi family financial tips",
+   "environment": "Inside an Indian train carriage set",
+   "look": "Flat cardboard cutout animation style with warm lighting",
+   "camera": "Shaky hand-held movement with push-ins on characters",
+   "story": "A man tries to get his relatives' savings with a secret tip, fails, calls his barber who also has no ticket, but still considers himself a genius.",
+   "ending": "A ticket first, then a tip, leaving the family amused.",
+   "why": "Relatable desi family dynamics and absurd financial advice keep viewers entertained until the punchline.",
+   "measured": {
+    "camera": {
+     "push-in": 0.47,
+     "still": 0.22,
+     "shaky": 0.13,
+     "sideways": 0.11,
+     "up or down": 0.06
+    },
+    "camera_moving": 78,
+    "duration": 24.0,
+    "cuts": 14,
+    "shot_s": 1.6,
+    "first_cut": 1.5,
+    "motion": 2.79,
+    "opening_motion": 3.09,
+    "brightness": 33,
+    "colour": 47
+   },
+   "seen": "video",
+   "by": "gemini",
+   "patterns": [
+    "each-step-escalates-the-last",
+    "changes-land-exactly-on-the-beat"
+   ]
   }
  ],
- "updated": "2026-12-30T06:12:56+00:00"
+ "updated": "2026-12-31T05:16:59+00:00"
 }

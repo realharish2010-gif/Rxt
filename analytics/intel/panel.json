@@ -29,12 +29,13 @@
    "niche": "comedy",
    "by": "start",
    "added": "2026-12-23T12:39:56+00:00",
-   "last_read": "2026-12-23T12:40:07+00:00",
-   "reads": 1,
-   "files": 14,
-   "videos": 15,
-   "followers": 9397147,
-   "firsts": 0
+   "last_read": "2026-12-31T05:09:25+00:00",
+   "reads": 2,
+   "files": 13,
+   "videos": 13,
+   "followers": 9388884,
+   "firsts": 0,
+   "hits": 1
   },
   "nicocapone.comedy": {
    "niche": "comedy",
@@ -203,11 +204,12 @@
    "by": "start",
    "added": "2026-12-23T12:39:56+00:00",
    "firsts": 0,
-   "last_read": "2026-12-27T10:04:31+00:00",
-   "reads": 2,
-   "files": 5,
-   "videos": 6,
-   "followers": 12959061
+   "last_read": "2026-12-31T05:09:35+00:00",
+   "reads": 3,
+   "files": 0,
+   "videos": 3,
+   "followers": 12941857,
+   "rest_until": "2027-01-30T05:09:35+00:00"
   },
   "ghantaa": {
    "niche": "memes and viral clips",
@@ -261,11 +263,11 @@
    "niche": "food",
    "by": "start",
    "added": "2026-12-23T12:39:56+00:00",
-   "last_read": "2026-12-26T11:12:51+00:00",
-   "reads": 2,
+   "last_read": "2026-12-31T05:09:26+00:00",
+   "reads": 3,
    "files": 25,
    "videos": 25,
-   "followers": 4664060,
+   "followers": 4663674,
    "hits": 2,
    "firsts": 0
   },
@@ -542,12 +544,12 @@
    "by": "start",
    "added": "2026-12-23T12:39:56+00:00",
    "firsts": 0,
-   "last_read": "2026-12-27T10:04:23+00:00",
-   "reads": 2,
-   "files": 14,
-   "videos": 15,
-   "followers": 19814618,
-   "hits": 2
+   "last_read": "2026-12-31T05:09:27+00:00",
+   "reads": 3,
+   "files": 15,
+   "videos": 16,
+   "followers": 19808311,
+   "hits": 3
   },
   "dudeperfect": {
    "niche": "sport and adventure",
@@ -662,9 +664,9 @@
    "added": "2026-12-23T12:39:56+00:00",
    "firsts": 0,
    "error": "Invalid user id",
-   "refused": 1,
-   "last_read": "2026-12-23T14:01:59+00:00",
-   "rest_until": "2026-12-30T14:01:59+00:00"
+   "refused": 2,
+   "last_read": "2026-12-31T05:09:25+00:00",
+   "rest_until": "2027-01-07T05:09:25+00:00"
   },
   "komalpandeyofficial": {
    "niche": "beauty and fashion",
@@ -707,12 +709,12 @@
    "by": "start",
    "added": "2026-12-23T12:39:56+00:00",
    "firsts": 0,
-   "last_read": "2026-12-27T10:04:32+00:00",
-   "reads": 2,
-   "files": 17,
-   "videos": 21,
-   "followers": 1521128,
-   "hits": 2
+   "last_read": "2026-12-31T05:09:37+00:00",
+   "reads": 3,
+   "files": 16,
+   "videos": 20,
+   "followers": 1520340,
+   "hits": 3
   },
   "charlidamelio": {
    "niche": "music and dance",
@@ -730,11 +732,11 @@
    "niche": "music and dance",
    "by": "start",
    "added": "2026-12-23T12:39:56+00:00",
-   "last_read": "2026-12-28T09:09:18+00:00",
-   "reads": 4,
+   "last_read": "2026-12-31T05:09:16+00:00",
+   "reads": 5,
    "files": 9,
    "videos": 12,
-   "followers": 10877736,
+   "followers": 10870856,
    "firsts": 0
   },
   "yashrajmukhate": {
@@ -776,11 +778,11 @@
    "niche": "live and gaming",
    "by": "start",
    "added": "2026-12-23T12:39:56+00:00",
-   "last_read": "2026-12-28T09:09:19+00:00",
-   "reads": 4,
-   "files": 22,
-   "videos": 23,
-   "followers": 56692471,
+   "last_read": "2026-12-31T05:09:18+00:00",
+   "reads": 5,
+   "files": 24,
+   "videos": 24,
+   "followers": 56812905,
    "hits": 3,
    "firsts": 0
   },
@@ -800,12 +802,12 @@
    "niche": "brands",
    "by": "start",
    "added": "2026-12-23T12:39:56+00:00",
-   "last_read": "2026-12-28T09:09:20+00:00",
-   "reads": 4,
-   "files": 17,
-   "videos": 18,
-   "followers": 5498743,
-   "hits": 3,
+   "last_read": "2026-12-31T05:09:20+00:00",
+   "reads": 5,
+   "files": 18,
+   "videos": 19,
+   "followers": 5502399,
+   "hits": 4,
    "firsts": 0
   },
   "zomato": {
@@ -923,12 +925,12 @@
    "niche": "big spectacle",
    "by": "start",
    "added": "2026-12-23T12:39:56+00:00",
-   "last_read": "2026-12-28T09:09:21+00:00",
-   "reads": 4,
-   "files": 18,
-   "videos": 18,
-   "followers": 91911789,
-   "hits": 4,
+   "last_read": "2026-12-31T05:09:21+00:00",
+   "reads": 5,
+   "files": 17,
+   "videos": 17,
+   "followers": 91919928,
+   "hits": 5,
    "firsts": 0
   },
   "ankurwarikoo": {
@@ -1085,7 +1087,13 @@
    "niche": "tamil nadu",
    "by": "start",
    "added": "2026-12-23T12:39:56+00:00",
-   "firsts": 0
+   "firsts": 0,
+   "last_read": "2026-12-31T05:09:22+00:00",
+   "reads": 1,
+   "files": 18,
+   "videos": 25,
+   "followers": 2935375,
+   "hits": 1
   },
   "irfansview": {
    "niche": "tamil nadu",
@@ -1108,12 +1116,12 @@
    "niche": "design",
    "by": "search",
    "added": "2026-12-23T12:47:53+00:00",
-   "last_read": "2026-12-27T10:04:26+00:00",
-   "reads": 2,
+   "last_read": "2026-12-31T05:09:30+00:00",
+   "reads": 3,
    "files": 25,
    "videos": 25,
-   "followers": 2644792,
-   "hits": 2
+   "followers": 2647487,
+   "hits": 3
   },
   "hugomilgrau": {
    "niche": "cars",
@@ -1151,21 +1159,21 @@
    "niche": "magic",
    "by": "search",
    "added": "2026-12-23T12:47:53+00:00",
-   "last_read": "2026-12-27T10:04:28+00:00",
-   "reads": 2,
-   "files": 23,
-   "videos": 23,
-   "followers": 3375962,
-   "hits": 2
+   "last_read": "2026-12-31T05:09:31+00:00",
+   "reads": 3,
+   "files": 25,
+   "videos": 25,
+   "followers": 3438115,
+   "hits": 3
   },
   "coolman": {
    "niche": "animation",
    "by": "search",
    "added": "2026-12-23T12:47:53+00:00",
    "error": "Invalid user id",
-   "refused": 1,
-   "last_read": "2026-12-23T15:08:19+00:00",
-   "rest_until": "2026-12-30T15:08:19+00:00"
+   "refused": 2,
+   "last_read": "2026-12-31T05:09:25+00:00",
+   "rest_until": "2027-01-07T05:09:25+00:00"
   },
   "masoudkipanya": {
    "niche": "animation",
@@ -1182,21 +1190,21 @@
    "niche": "road vlogs",
    "by": "search",
    "added": "2026-12-23T12:47:53+00:00",
-   "last_read": "2026-12-27T10:04:29+00:00",
-   "reads": 2,
+   "last_read": "2026-12-31T05:09:33+00:00",
+   "reads": 3,
    "files": 22,
    "videos": 24,
-   "followers": 2087239
+   "followers": 2083758
   },
   "piyushnagar": {
    "niche": "automotive",
    "by": "search",
    "added": "2026-12-23T12:47:53+00:00",
-   "last_read": "2026-12-27T10:04:30+00:00",
-   "reads": 2,
+   "last_read": "2026-12-31T05:09:33+00:00",
+   "reads": 3,
    "files": 2,
    "videos": 9,
-   "followers": 11795059
+   "followers": 11793408
   },
   "artsy": {
    "niche": "art",
@@ -1210,12 +1218,12 @@
    "rest_until": "2027-01-23T13:39:03+00:00"
   }
  },
- "tried_at": "2026-12-30T06:09:37+00:00",
+ "tried_at": "2026-12-31T05:09:14+00:00",
  "web_tried_at": "2026-12-23T12:45:12+00:00",
  "left": [],
  "swapped_at": "2026-12-23T12:47:53+00:00",
- "round_at": "2026-12-30T06:12:56+00:00",
- "updated": "2026-12-30T06:12:56+00:00",
+ "round_at": "2026-12-31T05:16:59+00:00",
+ "updated": "2026-12-31T05:16:59+00:00",
  "missed": {},
  "short": false,
  "tidied_at": "2026-12-29T07:45:06+00:00"
