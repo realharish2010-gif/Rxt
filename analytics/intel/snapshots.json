@@ -5122,6 +5122,37 @@
       "reels_skip_rate": "measured"
      },
      "status": "done"
+    },
+    "1d": {
+     "at": "2026-12-31T14:09:06+00:00",
+     "age_h": 24.4,
+     "metrics": {
+      "views": 183,
+      "reach": 142,
+      "likes": 3,
+      "comments": 0,
+      "saved": 0,
+      "shares": 0,
+      "ig_reels_avg_watch_time": 8162,
+      "total_interactions": 3,
+      "ig_reels_video_view_total_time": 1199951,
+      "reposts": 0,
+      "reels_skip_rate": 39.5
+     },
+     "metric_status": {
+      "views": "measured",
+      "reach": "measured",
+      "likes": "measured",
+      "comments": "measured",
+      "saved": "measured",
+      "shares": "measured",
+      "ig_reels_avg_watch_time": "measured",
+      "total_interactions": "measured",
+      "ig_reels_video_view_total_time": "measured",
+      "reposts": "measured",
+      "reels_skip_rate": "measured"
+     },
+     "status": "done"
     }
    }
   },
@@ -5235,7 +5266,12 @@
      "status": "done"
     }
    }
+  },
+  "17898332694653327": {
+   "posted_at": "2026-12-31T13:46:14+00:00",
+   "kind": "feed",
+   "checkpoints": {}
   }
  },
- "updated": "2026-12-31T13:01:26+00:00"
+ "updated": "2026-12-31T14:09:06+00:00"
 }
