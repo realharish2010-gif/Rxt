@@ -9,12 +9,12 @@
     {
      "option": "relatable situation",
      "goal": "views",
-     "estimate": 1.54,
+     "estimate": 1.53,
      "n": 10,
      "confidence": "medium",
      "range80": [
       1.07,
-      2.21
+      2.2
      ],
      "posts": [
       "18473441830184136",
@@ -284,22 +284,22 @@
    "length_band": "20-30 s"
   },
   {
-   "media_id": "18471801973191883",
-   "hook": "I don't like how I look in this photo",
-   "genre": "viral-trend",
-   "x": 8.31,
-   "hook_type": "relatable situation",
-   "structure": "skit or dialogue",
-   "cta_type": "share or tag a friend",
-   "length_band": "under 20 s"
-  },
-  {
    "media_id": "18082481090744476",
    "hook": "People who never lose a biscuit",
    "genre": "viral-trend",
    "x": 8.26,
    "hook_type": "relatable situation",
    "structure": "mini story with a twist",
+   "cta_type": "share or tag a friend",
+   "length_band": "under 20 s"
+  },
+  {
+   "media_id": "18471801973191883",
+   "hook": "I don't like how I look in this photo",
+   "genre": "viral-trend",
+   "x": 8.18,
+   "hook_type": "relatable situation",
+   "structure": "skit or dialogue",
    "cta_type": "share or tag a friend",
    "length_band": "under 20 s"
   },
@@ -315,5 +315,5 @@
   }
  ],
  "explore_share": 0.33,
- "updated": "2026-12-31T06:09:26+00:00"
+ "updated": "2026-12-31T06:49:58+00:00"
 }

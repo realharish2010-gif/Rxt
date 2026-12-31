@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated_at": "2026-12-31T06:09:26+00:00",
+ "updated_at": "2026-12-31T06:49:58+00:00",
  "reels": 2,
  "measured": 2,
  "other_reels": 16,
@@ -8,15 +8,15 @@
  "views_effect": {
   "n": 2,
   "weight": 2,
-  "raw": 7.72,
-  "estimate": 2.27,
+  "raw": 7.66,
+  "estimate": 2.26,
   "range80": [
    1.38,
-   3.71
+   3.7
   ],
   "range95": [
    1.06,
-   4.82
+   4.8
   ],
   "direction": "better",
   "confidence": "low"
@@ -25,7 +25,7 @@
   {
    "metric": "views",
    "label": "Views",
-   "viral": 1639.5,
+   "viral": 1641.0,
    "others": 197.0,
    "n": [
     2,
@@ -35,7 +35,7 @@
   {
    "metric": "reach",
    "label": "Accounts reached",
-   "viral": 1090.5,
+   "viral": 1091.5,
    "others": 153.0,
    "n": [
     2,
@@ -45,7 +45,7 @@
   {
    "metric": "hook_hold",
    "label": "Kept past 3 seconds",
-   "viral": 0.562,
+   "viral": 0.5609999999999999,
    "others": 0.5625,
    "n": [
     2,
@@ -55,7 +55,7 @@
   {
    "metric": "watch_through",
    "label": "Share of the Reel watched",
-   "viral": 0.7925,
+   "viral": 0.7915000000000001,
    "others": 0.3495,
    "n": [
     2,
@@ -102,8 +102,8 @@
    "permalink": "https://www.instagram.com/reel/Dhe2FjFMsox/",
    "hook": "I don't like how I look in this photo",
    "trend": "not-right-now-honey-i-don-t-like-how-i-look-in-this-photo",
-   "views": 1645,
-   "score": 8.31
+   "views": 1648,
+   "score": 8.18
   },
   {
    "media_id": "18082481090744476",
@@ -115,5 +115,5 @@
    "score": 8.26
   }
  ],
- "updated": "2026-12-31T06:09:26+00:00"
+ "updated": "2026-12-31T06:49:58+00:00"
 }
