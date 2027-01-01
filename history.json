@@ -1946,5 +1946,27 @@
     "local_day": "2026-12-31",
     "slot": "evening",
     "post_time": "19:00"
+  },
+  {
+    "day": "2027-01-01",
+    "topic": "Why round savings milestones like \u20b91 crore can mislead long-term planning",
+    "template": "ribbon",
+    "content_type": "myth vs fact",
+    "hook_style": "bold clear statement",
+    "topic_area": "financial goals and planning",
+    "angle": "trend-tied",
+    "trend": {
+      "id": "is-1-crore-enough-for-retirement-in-india-iit-madras-profess",
+      "headline": "Is \u20b91 crore enough for retirement in India? IIT Madras professor explains how inflation can push your needs to \u20b94 crore - Livemint",
+      "source": "Livemint",
+      "link": "https://news.google.com/rss/articles/CBMikgJBVV95cUxNSjkzZ3BxSTJ6M2E5XzRLRXI4MWJnWXdJLWVCNHR0N29XZ0VndnByeGxqUjNic21OVDN2eUh2VEhzY3ZJMk9iS0g4ZGhKYk9Hdk1IU0pTSjdheXZocjQ2Mk9IaVIybndiTkFKck1IYnVoUzZrczFMdFNoODNQRGZuLWM1bm91cjhOdEIxOFZ1M3RqaFQ2R0ttclZrLUpZY0lkZmhwdTlOSV9iOXZQc0hOb2dfOWdKV2VYRF9rU0JJSUZzOFVzdnVLMGFqWWppSUpBWThLMU80RDdxWlI3X0tVbDZzQ2FEYXc3clE3b0R5OXdYYWtQSkVsZTh4VkdwMzU2U0tOMFJBMGVhNVJLQXZ6eUtn0gGXAkFVX3lxTFBiZTAxLUNEaWRtTEsyVTZTR05NVVIyWGpHeUNGejRwY1U3d0VOOTM0YS14TkJBNmNGOExJQTdNZzI0SndjTzRvZDJSaEY3TVlfU0VqeDUxYklVT0kxZndfaXBzeGxwVDR0aHFvSE5paDhRSUFSSW5DdVdUNm50eXpfcHcxbWh3aVZ5N0xqd29GTEY0S0EwOHk3MHpPb0VsMThScHZvZWZDOThoSl9USmQtV2ZjbGs4TW9YWkFiUF9fdmllVm9oWFBSbTN6MkVyZFpxSFNvbllLc3NBMDFfdUFOdTNsMnJuQnRDOVRuLWlVaV9KcTNUcEVKTXVFNzN4WjZEN3doSmZiN3N5UVh0UHNHWXd1R1JZVQ?oc=5",
+      "published": "2026-12-30T07:01:29+00:00",
+      "format": "lesson"
+    },
+    "hook": "A round savings target is not a plan.",
+    "format": "carousel",
+    "local_day": "2027-01-01",
+    "slot": "midday",
+    "post_time": "13:00"
   }
 ]

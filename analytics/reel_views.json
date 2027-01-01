@@ -621,7 +621,9 @@
     "reel_visual_style": "cinematic-real",
     "reel_format": "Yaaru jeyippa? (Who wins?): a pool race, Kaasu pays monthly, Velli pays the year",
     "views_1d": 229,
-    "views_1d_age": 1.0
+    "views_1d_age": 1.0,
+    "views_7d": 243,
+    "views_7d_age": 7.0
   },
   "18115024229310451": {
     "media_id": "18115024229310451",
@@ -769,6 +771,28 @@
     "permalink": "https://www.instagram.com/reel/DhkcTZeDLnu/",
     "caption": "Have you ever made a financial decision in a hurry and regretted it later?\n\nA sudden market movement, an attractive loan offer or someone else's investment suggestion can create pressure to act quickly.\n\nBut remember, not every urgent decision is the right decision.\n\nBefore making your next financial move:\n\n✔️ Understand your actual need\n✔️ Evaluate the risks involved\n✔️ Consider the long-term imp",
     "views_1d": 27,
+    "views_1d_age": 1.0
+  },
+  "18040844531911745": {
+    "media_id": "18040844531911745",
+    "posted_at": "2026-12-31T05:31:23+00:00",
+    "permalink": "https://www.instagram.com/reel/Dhmeyz2gIRb/",
+    "caption": "Are you working just to earn money, or are you building the freedom to choose how you live?\n\nSometimes, financial commitments make us feel like we cannot step away from work, even when we want to.\n\nTrue financial freedom is about having choices:\n✔️ The freedom to choose the work you want.\n✔️ More time with your family.\n✔️ The ability to pursue your passions.\n✔️ The confidence to handle your financ",
+    "views_1d": 15,
+    "views_1d_age": 1.0
+  },
+  "17949703800394860": {
+    "media_id": "17949703800394860",
+    "posted_at": "2026-12-30T13:44:35+00:00",
+    "permalink": "https://www.instagram.com/reel/DhkycknAhZI/",
+    "caption": "Which relative in your family always has a 'secret' tip? 👀\nSend this to the cousin who nearly said yes to him.\nFollow RXT for better financial health\n#DefineAura #DesiFamily #Nani #MoneyTalks #TrainJourney\n\nEducational content only. This is not personalised financial advice.",
+    "topic": "Two questions to ask before trusting a relative's 'secret' investment tip: how does it make money, and what if it fails?",
+    "hook": "Define aura: Nani refusing Mamaji's 'secret' tip.",
+    "folder": "2026-12-30_104000",
+    "reel_genre": "desi-family-drama",
+    "reel_visual_style": "inked-cutout",
+    "reel_format": "Define aura: a family debate on a night train, Mamaji's drama against Nani's two calm questions",
+    "views_1d": 183,
     "views_1d_age": 1.0
   }
 }
