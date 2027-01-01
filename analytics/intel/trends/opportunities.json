@@ -938,7 +938,7 @@
    ],
    "created": "2026-12-23T15:14:38+00:00",
    "local": false,
-   "status": "new",
+   "status": "expired",
    "score": 6.4,
    "stage": "accelerating",
    "confidence": "low",
@@ -1037,7 +1037,7 @@
    ],
    "created": "2026-12-23T15:14:38+00:00",
    "local": false,
-   "status": "new",
+   "status": "expired",
    "score": 4.9,
    "stage": "watching",
    "confidence": "low",
@@ -1509,10 +1509,203 @@
    ],
    "shareability_note": null,
    "label": "AI-generated idea on a viral trend found by the trend scouts; not yet tested on RXT"
+  },
+  {
+   "id": "changes-land-exactly-on-the-beat-20270101",
+   "format_id": "changes-land-exactly-on-the-beat",
+   "format": "Changes land exactly on the beat",
+   "patterns": [
+    "changes-land-exactly-on-the-beat"
+   ],
+   "created": "2027-01-01T20:47:58+00:00",
+   "local": true,
+   "status": "new",
+   "score": 6.6,
+   "stage": "accelerating",
+   "confidence": "low",
+   "why": "Precise timing feels satisfying, sets up anticipation of the next hit and guides the eye.",
+   "evidence": [
+    {
+     "kind": "watched",
+     "date": "2026-12-23T19:22:28+00:00",
+     "account": "gymshark",
+     "niche": "fitness and health",
+     "url": "https://www.instagram.com/reel/DhTXeTghpcs/",
+     "rel": 59.4,
+     "views": 1783974,
+     "note": "fast rhythm and stylish black and white aesthetics create strong motivation and aesthetic appeal."
+    },
+    {
+     "kind": "watched",
+     "date": "2026-12-22T19:14:43+00:00",
+     "account": "gymshark",
+     "niche": "fitness and health",
+     "url": "https://www.instagram.com/reel/DhQxyCNBtjj/",
+     "rel": 43.23,
+     "views": 1215476,
+     "note": "The opening line promises an underestimated person will surprise, so viewers stay to see how far the reversal goes.",
+     "opening_words": "Why never to judge a book by its cover / \"Do u mind if I jump in\""
+    },
+    {
+     "kind": "watched",
+     "date": "2026-12-21T13:01:24+00:00",
+     "account": "ankurwarikoo",
+     "niche": "money",
+     "url": "https://www.instagram.com/reel/DhNiUWEqNqo/",
+     "rel": 31.27,
+     "views": 5397849,
+     "note": "Audiences are drawn to financial breakdowns and curiosity about online creator earnings.",
+     "opening_words": "Samay Raina ke pehle YouTuber"
+    },
+    {
+     "kind": "watched",
+     "date": "2026-12-03T05:08:55+00:00",
+     "account": "zomato",
+     "niche": "brands",
+     "url": "https://www.instagram.com/reel/DgeV0RkAF8U/",
+     "rel": 11.99,
+     "views": 21965494,
+     "note": "Curiosity about how a person with a disability manages intense delivery and sports keeps viewers engaged.",
+     "opening_words": "How long will you take to reach?"
+    },
+    {
+     "kind": "watched",
+     "date": "2026-12-28T14:06:20+00:00",
+     "account": "casarthakahuja",
+     "niche": "money",
+     "url": "https://www.instagram.com/reel/Dhfq6mjRkF2/",
+     "rel": 6.01,
+     "views": 3709973,
+     "note": "urgent warning about a widespread financial scam paired with actionable prevention steps keeps viewers engaged.",
+     "opening_words": "You know what's going to happen in India next week?"
+    }
+   ],
+   "window": "evening (best so far for Reels, 1.09x typical, low confidence)",
+   "title": "The Grocery Bill Beat Drop",
+   "adaptation": "Buddy uses rhythmic snap-cuts in a busy Madurai grocery store, timing unplanned cart additions to a steady percussion beat to reveal how small impulse snacks quietly blow the monthly kitchen budget.",
+   "hooks": [
+    "Why does a quick grocery run always double your planned spend?",
+    "Every snack you toss in has its own rhythm.",
+    "The secret reason your monthly grocery bill never matches your list."
+   ],
+   "script": [
+    "Beat 1: Buddy drops rice bag into cart. Total: planned.",
+    "Beat 2: Sambar masala tossed in. Total: planned.",
+    "Beat 3: Extra sweet mixture box tossed in! [SNAP].",
+    "Beat 4: Fancy foreign biscuit pack hits cart! [SNAP].",
+    "Beat 5: Pack of three cool drinks lands! [LOUDEST SNAP].",
+    "Payoff: Impulse items cost more than the week's groceries.",
+    "Fix: Stick to a written list before you step inside."
+   ],
+   "direction": "Claymation aesthetic. A traditional mridangam rhythm drives the pacing; every grocery drop, price tag pop-up, and screen cut locks precisely onto the percussive strikes.",
+   "caption": "Ever walked in for coriander leaves and walked out with three bags of snacks? Unplanned treats feel harmless individually, but they quietly eat away your monthly cash flow. Make a firm list before entering the store and stick to the aisles you actually need. What is your biggest weakness at the checkout counter?",
+   "cta": "Save this reel for your next weekend market trip.",
+   "fits_genres": [
+    "relatable-skit",
+    "survive-the-month"
+   ],
+   "shareability_note": "Every shopper who buys unplanned snacks will instantly tag their shopping partner.",
+   "label": "AI-written idea from patterns counted in real videos; predicted, not yet tested on RXT"
+  },
+  {
+   "id": "show-what-is-at-stake-upfront-20270101",
+   "format_id": "show-what-is-at-stake-upfront",
+   "format": "Show what is at stake upfront",
+   "patterns": [
+    "show-what-is-at-stake-upfront"
+   ],
+   "created": "2027-01-01T20:47:58+00:00",
+   "local": true,
+   "status": "new",
+   "score": 5.1,
+   "stage": "accelerating",
+   "confidence": "low",
+   "why": "Viewers know what to expect, form a guess and stay to see how it turns out.",
+   "evidence": [
+    {
+     "kind": "watched",
+     "date": "2026-12-24T21:11:20+00:00",
+     "account": "dudeperfect",
+     "niche": "sport and adventure",
+     "url": "https://www.instagram.com/reel/DhWItgfzQfr/",
+     "rel": 88.33,
+     "views": 1454175,
+     "note": "physical comedy, fast-paced action, and the suspense of who will mess up first keep viewers hooked",
+     "opening_words": "Don't Touch The Barrel"
+    },
+    {
+     "kind": "watched",
+     "date": "2026-12-30T13:13:37+00:00",
+     "account": "filtercopy",
+     "niche": "comedy",
+     "url": "https://www.instagram.com/reel/DhkursYoDZ_/",
+     "rel": 12.06,
+     "views": 1866645,
+     "note": "The witty banter and emotional tension between the fake partners make you wonder if feelings are real.",
+     "opening_words": "Kiss!"
+    },
+    {
+     "kind": "watched",
+     "date": "2026-12-08T15:56:30+00:00",
+     "account": "zachking",
+     "niche": "magic and tricks",
+     "url": "https://www.instagram.com/reel/DgsXyxexfwo/",
+     "rel": 10.16,
+     "views": 13886770,
+     "note": "A small chain reaction keeps growing in scale, so viewers stay to see how big and destructive it gets."
+    },
+    {
+     "kind": "watched",
+     "date": "2026-12-09T14:10:26+00:00",
+     "account": "madangowri",
+     "niche": "tamil nadu",
+     "url": "https://www.instagram.com/reel/Dguwyzvze2d/",
+     "rel": 3.42,
+     "views": 2324704,
+     "note": "It uses famous movie scenes to connect personal struggles with universal themes of resilience.",
+     "opening_words": "The year end is almost here"
+    },
+    {
+     "kind": "watched",
+     "date": "2026-12-19T13:00:04+00:00",
+     "account": "redbull",
+     "niche": "sport and adventure",
+     "url": "https://www.instagram.com/reel/DhIYwH4Bw5v/",
+     "rel": 3.29,
+     "views": 11646172,
+     "note": "The dizzying height promises a drop, and the long preparation keeps postponing it, so viewers wait to see it happen."
+    }
+   ],
+   "window": "evening (best so far for Reels, 1.09x typical, low confidence)",
+   "title": "The Emergency Gold Chain Standoff",
+   "adaptation": "Open on a treasured family sovereign chain sitting on a pawn shop scale, establishing the high-stakes consequence of not having a separate cash emergency fund when unexpected medical expenses strike.",
+   "hooks": [
+    "This family heirloom is two hours away from being pawned.",
+    "Would you pledge family gold just to fix a sudden scooter breakdown?",
+    "Here is what happens when you have savings, but no emergency fund."
+   ],
+   "script": [
+    "Frame 1: A gold chain rests on a brass scale. Text: 'Family Heirloom at Risk'.",
+    "Buddy steps in: 'One hospital visit should not cost your family heritage.'",
+    "Flashback: Uncle saved money for years, but kept zero accessible emergency cash.",
+    "Sudden fever struck; bank fixed deposits were locked, so gold was pledged.",
+    "Buddy shows the clean alternative: 3 months of basic living costs kept in a liquid savings account.",
+    "Back to present: Chain safely returned to neck.",
+    "Rule: Protect emotional assets by building liquid emergency buffers first."
+   ],
+   "direction": "Stylized 3D Blender aesthetic set in a Chennai living room. Immediate close-up on the weighing scale, contrasting warm gold tones with cold pawnshop counters.",
+   "caption": "Pledging family gold or borrowing at high interest during sudden emergencies often happens simply because cash is tied up in illiquid places. A true emergency fund lives in a simple, separate savings account you can tap within minutes. Aim for 3 to 6 months of bare essentials.",
+   "cta": "Share this with family to start the emergency fund conversation.",
+   "fits_genres": [
+    "desi-family-drama",
+    "red-flag-green-flag"
+   ],
+   "shareability_note": "Deeply resonates with Indian families who fear pledging heirloom jewelry for emergencies.",
+   "label": "AI-written idea from patterns counted in real videos; predicted, not yet tested on RXT"
   }
  ],
  "generated_for": "2026-12-22T14:08:56+00:00",
- "updated": "2027-01-01T11:41:46+00:00",
- "ideas_tried_at": "2026-12-29T20:43:27+00:00",
- "generated_at": "2026-12-29T20:44:33+00:00"
+ "updated": "2027-01-01T20:48:24+00:00",
+ "ideas_tried_at": "2027-01-01T20:47:48+00:00",
+ "generated_at": "2027-01-01T20:47:58+00:00"
 }

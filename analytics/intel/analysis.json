@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated_at": "2027-01-01T16:09:06+00:00",
+ "updated_at": "2027-01-01T20:47:48+00:00",
  "counts": {
   "reel": 49,
   "feed": 15
@@ -7173,7 +7173,7 @@
    "id": "reach_to_follow",
    "name": "Reach turning into followers",
    "status": "flagged",
-   "note": "+6 followers from 6508 accounts reached in 7 days (0.9 per 1,000)"
+   "note": "+4 followers from 5102 accounts reached in 7 days (0.8 per 1,000)"
   },
   {
    "id": "engaged_low_reach",
@@ -7210,19 +7210,19 @@
   {
    "id": "reach_to_follow",
    "title": "People watch, but few follow",
-   "what": "6508 accounts were reached in the last 7 days and followers changed by +6.",
+   "what": "5102 accounts were reached in the last 7 days and followers changed by +4.",
    "evidence": {
-    "reach_7d": 6508,
-    "followers_gained": 6,
-    "per_1k": 0.92,
+    "reach_7d": 5102,
+    "followers_gained": 4,
+    "per_1k": 0.78,
     "days": [
-     "2026-12-25",
      "2026-12-26",
      "2026-12-27",
      "2026-12-28",
      "2026-12-29",
      "2026-12-30",
-     "2026-12-31"
+     "2026-12-31",
+     "2027-01-01"
     ]
    },
    "why": "Likely: Reels are enjoyable on their own but do not show what else the account offers, so there is no reason to follow for more (estimated: Instagram gives no per-Reel follows).",
@@ -7432,6 +7432,22 @@
    "accounts_engaged": 9,
    "complete": true,
    "at": "2026-12-31T20:29:32+00:00"
+  },
+  {
+   "day": "2027-01-01",
+   "followers": 322,
+   "media_count": 536,
+   "reach": 26,
+   "reach_non_follower": 2,
+   "reach_follower": 24,
+   "views": 76,
+   "views_follower": 72,
+   "views_non_follower": 4,
+   "total_interactions": 4,
+   "profile_links_taps": 0,
+   "accounts_engaged": 4,
+   "complete": true,
+   "at": "2027-01-01T20:47:48+00:00"
   }
  ],
  "availability": {
@@ -7462,5 +7478,5 @@
    "audience demographics (under 100 followers)"
   ]
  },
- "updated": "2027-01-01T16:09:06+00:00"
+ "updated": "2027-01-01T20:47:48+00:00"
 }
