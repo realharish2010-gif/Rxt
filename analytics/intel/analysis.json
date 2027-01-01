@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated_at": "2027-01-01T14:00:42+00:00",
+ "updated_at": "2027-01-01T14:53:48+00:00",
  "counts": {
   "reel": 49,
   "feed": 14
@@ -4577,21 +4577,22 @@
    "objective": "educate",
    "values": {
     "1h": 140,
-    "1d": 150
+    "1d": 150,
+    "3d": 153
    },
-   "latest_checkpoint": "1d",
+   "latest_checkpoint": "3d",
    "latest": {
-    "views": 150,
-    "reach": 127,
-    "likes": 4,
+    "views": 153,
+    "reach": 129,
+    "likes": 5,
     "comments": 0,
     "saved": 0,
     "shares": 0,
-    "ig_reels_avg_watch_time": 5991,
-    "total_interactions": 4,
-    "ig_reels_video_view_total_time": 766900,
+    "ig_reels_avg_watch_time": 5923,
+    "total_interactions": 5,
+    "ig_reels_video_view_total_time": 775966,
     "reposts": 0,
-    "reels_skip_rate": 47.7
+    "reels_skip_rate": 48.1
    },
    "latest_status": {
     "views": "measured",
@@ -4607,12 +4608,12 @@
     "reels_skip_rate": "measured"
    },
    "derived": {
-    "engagement_rate": 0.0315,
+    "engagement_rate": 0.0388,
     "saves_per_1k_reach": 0.0,
     "shares_per_1k_reach": 0.0,
-    "watch_through": 0.315,
-    "hook_hold": 0.523,
-    "views_per_viewer": 1.18
+    "watch_through": 0.312,
+    "hook_hold": 0.519,
+    "views_per_viewer": 1.19
    },
    "legacy": false,
    "lift": {
@@ -4627,9 +4628,15 @@
      "baseline": 197.0,
      "n": 16,
      "log": -0.2709871938796109
+    },
+    "3d": {
+     "x": 0.76,
+     "baseline": 200.5,
+     "n": 16,
+     "log": -0.26883677897310854
     }
    },
-   "compare_at": "1d",
+   "compare_at": "3d",
    "score": 0.76
   },
   {
@@ -5516,7 +5523,7 @@
      "estimate": 0.91,
      "range80": [
       0.53,
-      1.57
+      1.56
      ],
      "range95": [
       0.4,
@@ -6048,7 +6055,7 @@
     {
      "n": 4,
      "weight": 4,
-     "raw": 1.23,
+     "raw": 1.24,
      "estimate": 1.13,
      "range80": [
       0.75,
@@ -6056,7 +6063,7 @@
      ],
      "range95": [
       0.6,
-      2.1
+      2.11
      ],
      "direction": "better",
      "confidence": "low",
@@ -6107,7 +6114,7 @@
      ],
      "range95": [
       0.39,
-      2.02
+      2.01
      ],
      "direction": "worse",
      "confidence": "low",
@@ -6460,7 +6467,7 @@
       0.7,
       1.42
      ],
-     "direction": "worse",
+     "direction": "better",
      "confidence": "low",
      "option": "educational",
      "posts": [
@@ -7104,7 +7111,7 @@
    "id": "retention",
    "name": "Viewers watching less of each Reel",
    "status": "ok",
-   "note": "median watch-through 32% (last 5) vs 35% (5 before); estimated"
+   "note": "median watch-through 31% (last 5) vs 35% (5 before); estimated"
   },
   {
    "id": "visits_to_follows",
@@ -7375,5 +7382,5 @@
    "audience demographics (under 100 followers)"
   ]
  },
- "updated": "2027-01-01T14:00:42+00:00"
+ "updated": "2027-01-01T14:53:48+00:00"
 }

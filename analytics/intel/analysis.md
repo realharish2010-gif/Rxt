@@ -1,6 +1,6 @@
 # Analytics intelligence
 
-Updated 2027-01-01T14:00:42+00:00 UTC. Posts with numbers: 49 Reels, 14 carousels/photos. Group results are correlations, shrunk toward typical; 'low' confidence can easily be chance.
+Updated 2027-01-01T14:53:48+00:00 UTC. Posts with numbers: 49 Reels, 14 carousels/photos. Group results are correlations, shrunk toward typical; 'low' confidence can easily be chance.
 
 ## People watch, but few follow
 
@@ -16,7 +16,7 @@ Updated 2027-01-01T14:00:42+00:00 UTC. Posts with numbers: 49 Reels, 14 carousel
 | Reach turning into followers | flagged | +6 followers from 6508 accounts reached in 7 days (0.9 per 1,000) |
 | Engaging Reels that do not spread | ok | 0 of the last 15 Reels |
 | Strong first day that fades | ok | typical 7-day/1-day view ratio 1.05 |
-| Viewers watching less of each Reel | ok | median watch-through 32% (last 5) vs 35% (5 before); estimated |
+| Viewers watching less of each Reel | ok | median watch-through 31% (last 5) vs 35% (5 before); estimated |
 | Profile visits turning into follows | not enough data | Instagram gives profile visits per post only for carousels and photos; 5 so far, needs 20 |
 | Content attracting the wrong audience | unavailable | Instagram shares audience demographics only from 100 followers (now 322) |
 
@@ -29,7 +29,7 @@ Updated 2027-01-01T14:00:42+00:00 UTC. Posts with numbers: 49 Reels, 14 carousel
 | red-flag-green-flag | 3 | 1.08x | 0.7-1.68x | low |
 | big-number | 2 | 0.93x | 0.57-1.51x | low |
 | survive-the-month | 1 | 0.93x | 0.54-1.59x | low |
-| time-traveller | 1 | 0.91x | 0.53-1.57x | low |
+| time-traveller | 1 | 0.91x | 0.53-1.56x | low |
 | plot-twist | 2 | 0.9x | 0.55-1.45x | low |
 | rich-for-a-night | 1 | 0.9x | 0.53-1.54x | low |
 | scam-exposed | 1 | 0.9x | 0.52-1.54x | low |
