@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated_at": "2026-12-31T23:08:39+00:00",
+ "updated_at": "2027-01-01T00:09:09+00:00",
  "counts": {
   "reel": 48,
   "feed": 13
@@ -6624,7 +6624,7 @@
    "action": "Test an ending that promises a series ('part 2 tomorrow') or names what following gets, on half the Reels for 2 weeks.",
    "measure": "Followers gained per 1,000 accounts reached, test Reels vs the rest, 14 days.",
    "severity": "warning",
-   "check_on": "2027-01-14",
+   "check_on": "2027-01-15",
    "basis": "correlation"
   }
  ],
@@ -6857,5 +6857,5 @@
    "audience demographics (under 100 followers)"
   ]
  },
- "updated": "2026-12-31T23:08:39+00:00"
+ "updated": "2027-01-01T00:09:09+00:00"
 }
