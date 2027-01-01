@@ -1,9 +1,9 @@
 {
  "schema": 1,
- "updated_at": "2027-01-01T14:53:48+00:00",
+ "updated_at": "2027-01-01T16:09:06+00:00",
  "counts": {
   "reel": 49,
-  "feed": 14
+  "feed": 15
  },
  "posts": [
   {
@@ -5405,6 +5405,86 @@
    },
    "compare_at": null,
    "score": null
+  },
+  {
+   "media_id": "18463262611122935",
+   "posted_at": "2027-01-01T13:58:17+00:00",
+   "kind": "feed",
+   "format": "carousel",
+   "source": "bot",
+   "permalink": "https://www.instagram.com/p/Dhp9pQXiVY7/",
+   "hook": "Expectation vs reality: Travel reels hide the bills",
+   "topic": "Using a travel sinking fund to budget for your next vacation",
+   "cta": "Save this for later and share it with someone who needs it.",
+   "genre": null,
+   "style": null,
+   "slot": "evening",
+   "post_time": "19:00",
+   "duration_s": null,
+   "length_band": null,
+   "angle": "general trends",
+   "trend_format": null,
+   "viral_trend": null,
+   "viral_element": null,
+   "viral_kept": null,
+   "opening": null,
+   "test": null,
+   "idea_score": null,
+   "template": "brutal",
+   "record": "partial",
+   "hook_type": "relatable situation",
+   "structure": "comparison",
+   "cta_type": "save",
+   "topic_cluster": "saving",
+   "objective": "educate",
+   "values": {
+    "1h": 5
+   },
+   "latest_checkpoint": "1h",
+   "latest": {
+    "reach": 5,
+    "likes": 0,
+    "comments": 0,
+    "saved": 0,
+    "shares": 0,
+    "views": 17,
+    "total_interactions": 0,
+    "profile_visits": 0,
+    "profile_activity": 0,
+    "follows": 0,
+    "reposts": 0
+   },
+   "latest_status": {
+    "reach": "measured",
+    "likes": "measured",
+    "comments": "measured",
+    "saved": "measured",
+    "shares": "measured",
+    "views": "measured",
+    "total_interactions": "measured",
+    "profile_visits": "measured",
+    "profile_activity": "measured",
+    "follows": "measured",
+    "reposts": "measured"
+   },
+   "derived": {
+    "engagement_rate": 0.0,
+    "saves_per_1k_reach": 0.0,
+    "shares_per_1k_reach": 0.0,
+    "visit_rate": 0.0,
+    "views_per_viewer": 3.4
+   },
+   "legacy": false,
+   "lift": {
+    "1h": {
+     "x": 1.5,
+     "baseline": 3.0,
+     "n": 8,
+     "log": 0.4054651081081644
+    }
+   },
+   "compare_at": null,
+   "score": null
   }
  ],
  "groups": {
@@ -7382,5 +7462,5 @@
    "audience demographics (under 100 followers)"
   ]
  },
- "updated": "2027-01-01T14:53:48+00:00"
+ "updated": "2027-01-01T16:09:06+00:00"
 }

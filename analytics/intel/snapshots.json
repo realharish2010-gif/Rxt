@@ -5722,8 +5722,40 @@
   "18463262611122935": {
    "posted_at": "2027-01-01T13:58:17+00:00",
    "kind": "feed",
-   "checkpoints": {}
+   "checkpoints": {
+    "1h": {
+     "at": "2027-01-01T16:09:06+00:00",
+     "age_h": 2.2,
+     "metrics": {
+      "reach": 5,
+      "likes": 0,
+      "comments": 0,
+      "saved": 0,
+      "shares": 0,
+      "views": 17,
+      "total_interactions": 0,
+      "profile_visits": 0,
+      "profile_activity": 0,
+      "follows": 0,
+      "reposts": 0
+     },
+     "metric_status": {
+      "reach": "measured",
+      "likes": "measured",
+      "comments": "measured",
+      "saved": "measured",
+      "shares": "measured",
+      "views": "measured",
+      "total_interactions": "measured",
+      "profile_visits": "measured",
+      "profile_activity": "measured",
+      "follows": "measured",
+      "reposts": "measured"
+     },
+     "status": "done"
+    }
+   }
   }
  },
- "updated": "2027-01-01T14:53:48+00:00"
+ "updated": "2027-01-01T16:09:06+00:00"
 }
