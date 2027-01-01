@@ -1,6 +1,6 @@
 # Analytics intelligence
 
-Updated 2027-01-01T07:50:10+00:00 UTC. Posts with numbers: 49 Reels, 13 carousels/photos. Group results are correlations, shrunk toward typical; 'low' confidence can easily be chance.
+Updated 2027-01-01T08:39:14+00:00 UTC. Posts with numbers: 49 Reels, 13 carousels/photos. Group results are correlations, shrunk toward typical; 'low' confidence can easily be chance.
 
 ## People watch, but few follow
 
@@ -45,7 +45,7 @@ Updated 2027-01-01T07:50:10+00:00 UTC. Posts with numbers: 49 Reels, 13 carousel
 | coin-city | 2 | 0.97x | 0.6-1.57x | low |
 | retro-tv | 4 | 0.96x | 0.64-1.45x | low |
 | photorealism | 2 | 0.81x | 0.5-1.31x | low |
-| inked-cutout | 4 | 0.77x | 0.51-1.16x | low |
+| inked-cutout | 4 | 0.77x | 0.51-1.15x | low |
 
 ## Reels by reel length
 
@@ -86,7 +86,7 @@ Updated 2027-01-01T07:50:10+00:00 UTC. Posts with numbers: 49 Reels, 13 carousel
 | Option | Posts | vs typical (shrunk) | 80% range | Confidence |
 |---|---|---|---|---|
 | save | 1 | 1.49x | 0.87-2.56x | low |
-| share or tag a friend | 8 | 1.02x | 0.73-1.41x | low |
+| share or tag a friend | 8 | 1.01x | 0.73-1.41x | low |
 | question to comment | 8 | 0.9x | 0.65-1.25x | low |
 | follow | 2 | 0.89x | 0.55-1.44x | low |
 
@@ -94,7 +94,7 @@ Updated 2027-01-01T07:50:10+00:00 UTC. Posts with numbers: 49 Reels, 13 carousel
 
 | Option | Posts | vs typical (shrunk) | 80% range | Confidence |
 |---|---|---|---|---|
-| family and social money | 5 | 1.61x | 1.1-2.35x | medium |
+| family and social money | 5 | 1.61x | 1.1-2.36x | medium |
 | saving | 2 | 1.21x | 0.75-1.96x | low |
 | investing and compounding | 1 | 1.07x | 0.62-1.84x | low |
 | credit | 1 | 0.94x | 0.55-1.62x | low |
@@ -120,7 +120,7 @@ Updated 2027-01-01T07:50:10+00:00 UTC. Posts with numbers: 49 Reels, 13 carousel
 
 | Option | Posts | vs typical (shrunk) | 80% range | Confidence |
 |---|---|---|---|---|
-| pov-relatable-sketch | 1 | 0.84x | 0.49-1.45x | low |
+| pov-relatable-sketch | 1 | 0.85x | 0.49-1.45x | low |
 | gojo-hollow-purple-imaginary-mass-on-pets | 1 | 0.84x | 0.49-1.44x | low |
 
 ## Reels by viral trend used
@@ -141,3 +141,51 @@ Updated 2027-01-01T07:50:10+00:00 UTC. Posts with numbers: 49 Reels, 13 carousel
 | sentence shape | 2 | 1.25x | 0.77-2.04x | low |
 | visual | 3 | 1.08x | 0.69-1.68x | low |
 | phrase | 1 | 0.9x | 0.52-1.54x | low |
+
+## Carousels by time slot
+
+| Option | Posts | vs typical (shrunk) | 80% range | Confidence |
+|---|---|---|---|---|
+| midday | 1 | 1.0x | 0.68-1.47x | low |
+
+## Carousels by hook type
+
+| Option | Posts | vs typical (shrunk) | 80% range | Confidence |
+|---|---|---|---|---|
+| shocking number | 1 | 1.0x | 0.68-1.47x | low |
+
+## Carousels by story structure
+
+| Option | Posts | vs typical (shrunk) | 80% range | Confidence |
+|---|---|---|---|---|
+| explainer | 1 | 1.0x | 0.68-1.47x | low |
+
+## Carousels by call to action
+
+| Option | Posts | vs typical (shrunk) | 80% range | Confidence |
+|---|---|---|---|---|
+| save | 1 | 1.0x | 0.68-1.47x | low |
+
+## Carousels by topic
+
+| Option | Posts | vs typical (shrunk) | 80% range | Confidence |
+|---|---|---|---|---|
+| debt and loans | 1 | 1.0x | 0.68-1.47x | low |
+
+## Carousels by objective
+
+| Option | Posts | vs typical (shrunk) | 80% range | Confidence |
+|---|---|---|---|---|
+| educate | 1 | 1.0x | 0.68-1.47x | low |
+
+## Carousels by content type
+
+| Option | Posts | vs typical (shrunk) | 80% range | Confidence |
+|---|---|---|---|---|
+| trend-tied | 1 | 1.0x | 0.68-1.47x | low |
+
+## Carousels by carousel template
+
+| Option | Posts | vs typical (shrunk) | 80% range | Confidence |
+|---|---|---|---|---|
+| arches | 1 | 1.0x | 0.68-1.47x | low |

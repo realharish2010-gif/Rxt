@@ -255,13 +255,13 @@
  "formats": {
   "reel": {
    "recent": 0.84,
-   "before": 1.18,
-   "change": 0.71,
+   "before": 1.17,
+   "change": 0.72,
    "direction": "declining"
   },
   "feed": {
    "direction": "not enough data",
-   "posts": 0
+   "posts": 1
   }
  },
  "winners": [
@@ -317,5 +317,5 @@
   }
  ],
  "explore_share": 0.33,
- "updated": "2027-01-01T07:50:10+00:00"
+ "updated": "2027-01-01T08:39:14+00:00"
 }

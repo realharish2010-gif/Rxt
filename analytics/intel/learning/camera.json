@@ -689,7 +689,7 @@
      ],
      "range95": [
       0.92,
-      1.17
+      1.16
      ],
      "direction": "better",
      "confidence": "low",
@@ -785,7 +785,7 @@
      ],
      "range95": [
       0.92,
-      1.11
+      1.1
      ],
      "direction": "better",
      "confidence": "low",
@@ -1146,8 +1146,8 @@
       1.12
      ],
      "range95": [
-      0.92,
-      1.17
+      0.91,
+      1.16
      ],
      "direction": "better",
      "confidence": "low",
@@ -1367,7 +1367,7 @@
     "first cut before 1.6 s": {
      "n": 2,
      "weight": 2.0,
-     "raw": 0.86,
+     "raw": 0.85,
      "estimate": 0.94,
      "range80": [
       0.61,
@@ -1636,7 +1636,7 @@
      "estimate": 1.18,
      "range80": [
       0.9,
-      1.56
+      1.55
      ],
      "range95": [
       0.78,
@@ -1782,7 +1782,7 @@
      "n": 5,
      "weight": 5.0,
      "raw": 1.16,
-     "estimate": 1.1,
+     "estimate": 1.09,
      "range80": [
       0.78,
       1.53
@@ -1855,7 +1855,7 @@
      ],
      "range95": [
       0.52,
-      1.46
+      1.45
      ],
      "direction": "worse",
      "confidence": "low",
@@ -1872,7 +1872,7 @@
  },
  "calls": [],
  "measured": 19,
- "updated": "2027-01-01T07:50:10+00:00",
+ "updated": "2027-01-01T08:39:14+00:00",
  "tried": {
   "cam_opener": {
    "snap": 5,
