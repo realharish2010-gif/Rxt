@@ -1,11 +1,11 @@
 {
  "schema": 1,
- "open-with-a-bold-claim": {
-  "reels": 3,
-  "estimate": 0.97,
+ "opening-line-speaks-straight-to-you": {
+  "reels": 5,
+  "estimate": 1.33,
   "range80": [
-   0.63,
-   1.51
+   0.91,
+   1.95
   ],
   "confidence": "low",
   "verdict": "still testing"
@@ -20,6 +20,16 @@
   "confidence": "low",
   "verdict": "still testing"
  },
+ "open-with-a-bold-claim": {
+  "reels": 3,
+  "estimate": 0.97,
+  "range80": [
+   0.63,
+   1.51
+  ],
+  "confidence": "low",
+  "verdict": "still testing"
+ },
  "open-on-something-that-needs-explaining": {
   "reels": 3,
   "estimate": 1.16,
@@ -30,12 +40,12 @@
   "confidence": "low",
   "verdict": "still testing"
  },
- "uncannily-specific-moment-viewers-recognise": {
-  "reels": 3,
-  "estimate": 0.97,
+ "information-acted-out-as-live-drama": {
+  "reels": 6,
+  "estimate": 1.11,
   "range80": [
-   0.62,
-   1.51
+   0.77,
+   1.59
   ],
   "confidence": "low",
   "verdict": "still testing"
@@ -46,6 +56,36 @@
   "range80": [
    0.8,
    2.11
+  ],
+  "confidence": "low",
+  "verdict": "still testing"
+ },
+ "each-step-escalates-the-last": {
+  "reels": 1,
+  "estimate": 0.98,
+  "range80": [
+   0.57,
+   1.68
+  ],
+  "confidence": "low",
+  "verdict": "still testing"
+ },
+ "last-moment-turn-flips-the-story": {
+  "reels": 1,
+  "estimate": 1.0,
+  "range80": [
+   0.58,
+   1.73
+  ],
+  "confidence": "low",
+  "verdict": "still testing"
+ },
+ "uncannily-specific-moment-viewers-recognise": {
+  "reels": 3,
+  "estimate": 0.97,
+  "range80": [
+   0.62,
+   1.51
   ],
   "confidence": "low",
   "verdict": "still testing"
@@ -70,45 +110,5 @@
   "confidence": "low",
   "verdict": "still testing"
  },
- "last-moment-turn-flips-the-story": {
-  "reels": 1,
-  "estimate": 1.0,
-  "range80": [
-   0.58,
-   1.73
-  ],
-  "confidence": "low",
-  "verdict": "still testing"
- },
- "opening-line-speaks-straight-to-you": {
-  "reels": 5,
-  "estimate": 1.33,
-  "range80": [
-   0.91,
-   1.95
-  ],
-  "confidence": "low",
-  "verdict": "still testing"
- },
- "each-step-escalates-the-last": {
-  "reels": 1,
-  "estimate": 0.98,
-  "range80": [
-   0.57,
-   1.68
-  ],
-  "confidence": "low",
-  "verdict": "still testing"
- },
- "information-acted-out-as-live-drama": {
-  "reels": 6,
-  "estimate": 1.11,
-  "range80": [
-   0.77,
-   1.59
-  ],
-  "confidence": "low",
-  "verdict": "still testing"
- },
- "updated": "2027-01-01T05:38:30+00:00"
+ "updated": "2027-01-01T06:39:04+00:00"
 }
