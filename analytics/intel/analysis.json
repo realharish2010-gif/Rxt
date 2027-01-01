@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated_at": "2027-01-01T10:38:40+00:00",
+ "updated_at": "2027-01-01T11:39:02+00:00",
  "counts": {
   "reel": 49,
   "feed": 14
@@ -5094,21 +5094,22 @@
    "topic_cluster": "budgeting",
    "objective": "promote RXT",
    "values": {
-    "1h": 4
+    "1h": 4,
+    "1d": 35
    },
-   "latest_checkpoint": "1h",
+   "latest_checkpoint": "1d",
    "latest": {
-    "views": 4,
-    "reach": 3,
-    "likes": 0,
+    "views": 35,
+    "reach": 28,
+    "likes": 5,
     "comments": 0,
     "saved": 0,
     "shares": 0,
-    "ig_reels_avg_watch_time": 841,
-    "total_interactions": 0,
-    "ig_reels_video_view_total_time": 2524,
+    "ig_reels_avg_watch_time": 1876,
+    "total_interactions": 5,
+    "ig_reels_video_view_total_time": 58162,
     "reposts": 0,
-    "reels_skip_rate": 100
+    "reels_skip_rate": 87.1
    },
    "latest_status": {
     "views": "measured",
@@ -5124,11 +5125,11 @@
     "reels_skip_rate": "measured"
    },
    "derived": {
-    "engagement_rate": 0.0,
+    "engagement_rate": 0.1786,
     "saves_per_1k_reach": 0.0,
     "shares_per_1k_reach": 0.0,
-    "hook_hold": 0.0,
-    "views_per_viewer": 1.33
+    "hook_hold": 0.129,
+    "views_per_viewer": 1.25
    },
    "legacy": false,
    "lift": {
@@ -5137,10 +5138,16 @@
      "baseline": 13,
      "n": 11,
      "log": -1.0296194171811581
+    },
+    "1d": {
+     "x": 0.67,
+     "baseline": 53,
+     "n": 13,
+     "log": -0.40546510810816444
     }
    },
-   "compare_at": null,
-   "score": null
+   "compare_at": "1d",
+   "score": 0.67
   },
   {
    "media_id": "17898332694653327",
@@ -7230,5 +7237,5 @@
    "audience demographics (under 100 followers)"
   ]
  },
- "updated": "2027-01-01T10:38:40+00:00"
+ "updated": "2027-01-01T11:39:02+00:00"
 }
