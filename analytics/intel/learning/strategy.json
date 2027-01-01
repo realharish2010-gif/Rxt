@@ -261,7 +261,7 @@
   },
   "feed": {
    "direction": "not enough data",
-   "posts": 1
+   "posts": 2
   }
  },
  "winners": [
@@ -309,7 +309,7 @@
    "media_id": "18117185186281353",
    "hook": "Same ₹30,000 salary",
    "genre": "who-wins",
-   "x": 7.84,
+   "x": 7.65,
    "hook_type": "relatable situation",
    "structure": "comparison",
    "cta_type": "save",
@@ -317,5 +317,5 @@
   }
  ],
  "explore_share": 0.33,
- "updated": "2027-01-01T12:57:13+00:00"
+ "updated": "2027-01-01T14:00:42+00:00"
 }
