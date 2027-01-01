@@ -1,0 +1,58 @@
+{
+ "title": "Metro station platform",
+ "about": "night, artificial lighting, arched glass roof, reflections",
+ "type": "station",
+ "dark": false,
+ "indoors": true,
+ "made": "2027-01-01",
+ "source": {
+  "photo": "metro_noord",
+  "from": "Poly Haven (CC0)",
+  "page": "https://polyhaven.com/a/metro_noord",
+  "by": ["Greg Zaal"]
+ },
+ "photo": {
+  "eye": 1.705,
+  "near": 1.67123,
+  "ground": [0.0881, 0.0866, 0.0812],
+  "lit": [0.26905, 0.16151, 0.06988]
+ },
+ "data": {"commit": "146041c461025376d955dcb6f9b279452c5e796a", "file": "metro_noord-1.bin", "sha256": "6195c47dd7a1fde3247e0ef5ea932a25973c6f719331eae4cda7a90c7f03052c", "bytes": 62515232},
+ "samples": [8, 8],
+ "work": 0.3,
+ "transparent": true,
+ "own_glare": 0.3,
+ "behind": [
+  [-5, 12, 5.2, 6, 5, 1, 0.92, 0.8, 0.5],
+  [7.5, 11, 4.2, 4, 6, 1, 0.8, 0.64, 0.4],
+  [0, 14, 1.6, 26, 1.0, 1, 0.88, 0.7, 0.4],
+  [0, 15, 6.0, 28, 12, 1, 0.85, 0.65, 0.1]
+ ],
+ "cycles": {
+  "max_bounces": 6,
+  "diffuse_bounces": 3,
+  "glossy_bounces": 3,
+  "transmission_bounces": 4,
+  "transparent_max_bounces": 8,
+  "volume_bounces": 0,
+  "use_light_tree": false,
+  "sample_clamp_indirect": 6.0,
+  "sample_clamp_direct": 0.0,
+  "blur_glossy": 0.4,
+  "caustics_reflective": false,
+  "caustics_refractive": false
+ },
+ "look": {
+  "keep": 0.2,
+  "bloom": 0.03,
+  "vignette": 0.16,
+  "grain": 0.0075,
+  "scale": 0.555,
+  "ev": 0.59
+ },
+ "spots": {
+  "roof": {"about": "glass roof with city skyline reflecting, train cars behind", "mark": [-0.0, -2.3], "az": -180, "view": [-196, -164], "cam": [[-0.75, -1.9, 0.3], [0.2, 1.4, 2.1]], "room": 0.7, "gold": [1.04, 1.12, 0.95]},
+  "outside": {"about": "curved glass windows showing night city outside", "mark": [1.226, 2.628], "az": 25, "view": [9, 41], "cam": [[-0.75, -1.9, 0.3], [0.35, 2.0, 2.1]], "room": 1.3, "gold": [1.19, 1.19, 1.02]},
+  "cityscape": {"about": "glass canopy structure overlooking a nighttime cityscape", "mark": [-0.253, 2.889], "az": -5, "view": [-21, 11], "cam": [[-0.35, -1.9, 0.3], [0.75, 2.0, 2.1]], "room": 1.3, "gold": [1.05, 1.12, 0.95]}
+ }
+}

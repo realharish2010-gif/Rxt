@@ -32,5 +32,7 @@
 {"night": "2026-12-30", "photo": "lush_dirt_path", "type": "forest", "place": "lush_dirt_path"},
 {"night": "2026-12-30", "photo": "small_workshop", "type": "workshop", "why": "no free, level ground and room for the camera in at least two directions"},
 {"night": "2026-12-30", "photo": "machine_shop_01", "type": "workshop", "place": "machine_shop_01"},
-{"night": "2026-12-31", "photo": "forgotten_miniland", "type": "track", "place": "forgotten_miniland"}
+{"night": "2026-12-31", "photo": "forgotten_miniland", "type": "track", "place": "forgotten_miniland"},
+{"night": "2027-01-01", "photo": "leadenhall_market", "type": "mall", "why": "Gemini saw problems: a: people; b: people, brands; c: brands; d: brands; e: brands; f: brands"},
+{"night": "2027-01-01", "photo": "metro_noord", "type": "station", "place": "metro_noord"}
 ]}
