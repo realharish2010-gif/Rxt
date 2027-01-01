@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated_at": "2027-01-01T06:39:04+00:00",
+ "updated_at": "2027-01-01T07:50:10+00:00",
  "made": {
   "trend": 1,
   "original": 1
@@ -17,14 +17,14 @@
    "metric": "views",
    "label": "Views",
    "trend": 183,
-   "original": 164
+   "original": 170
   },
   {
    "metric": "hook_hold",
    "label": "Kept past 3 seconds",
    "trend": 0.605,
-   "original": 0.553
+   "original": 0.547
   }
  ],
- "updated": "2027-01-01T06:39:04+00:00"
+ "updated": "2027-01-01T07:50:10+00:00"
 }

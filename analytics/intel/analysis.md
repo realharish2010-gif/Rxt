@@ -1,6 +1,6 @@
 # Analytics intelligence
 
-Updated 2027-01-01T06:39:03+00:00 UTC. Posts with numbers: 49 Reels, 13 carousels/photos. Group results are correlations, shrunk toward typical; 'low' confidence can easily be chance.
+Updated 2027-01-01T07:50:10+00:00 UTC. Posts with numbers: 49 Reels, 13 carousels/photos. Group results are correlations, shrunk toward typical; 'low' confidence can easily be chance.
 
 ## People watch, but few follow
 
@@ -27,10 +27,10 @@ Updated 2027-01-01T06:39:03+00:00 UTC. Posts with numbers: 49 Reels, 13 carousel
 | viral-trend | 2 | 1.93x | 1.19-3.13x | low |
 | who-wins | 3 | 1.1x | 0.71-1.72x | low |
 | red-flag-green-flag | 3 | 1.08x | 0.7-1.68x | low |
-| survive-the-month | 1 | 0.93x | 0.54-1.6x | low |
-| big-number | 2 | 0.92x | 0.57-1.5x | low |
+| big-number | 2 | 0.93x | 0.57-1.51x | low |
+| survive-the-month | 1 | 0.93x | 0.54-1.59x | low |
 | time-traveller | 1 | 0.91x | 0.53-1.57x | low |
-| plot-twist | 2 | 0.9x | 0.55-1.46x | low |
+| plot-twist | 2 | 0.9x | 0.55-1.45x | low |
 | rich-for-a-night | 1 | 0.9x | 0.52-1.55x | low |
 | scam-exposed | 1 | 0.9x | 0.52-1.54x | low |
 | desi-family-drama | 1 | 0.88x | 0.51-1.51x | low |
@@ -42,9 +42,9 @@ Updated 2027-01-01T06:39:03+00:00 UTC. Posts with numbers: 49 Reels, 13 carousel
 |---|---|---|---|---|
 | adaptive-cinematic | 2 | 1.93x | 1.19-3.13x | low |
 | cinematic-real | 5 | 1.01x | 0.69-1.48x | low |
-| coin-city | 2 | 0.97x | 0.6-1.58x | low |
+| coin-city | 2 | 0.97x | 0.6-1.57x | low |
 | retro-tv | 4 | 0.96x | 0.64-1.45x | low |
-| photorealism | 2 | 0.8x | 0.49-1.3x | low |
+| photorealism | 2 | 0.81x | 0.5-1.31x | low |
 | inked-cutout | 4 | 0.77x | 0.51-1.16x | low |
 
 ## Reels by reel length
@@ -60,7 +60,7 @@ Updated 2027-01-01T06:39:03+00:00 UTC. Posts with numbers: 49 Reels, 13 carousel
 |---|---|---|---|---|
 | evening | 8 | 1.06x | 0.77-1.47x | low |
 | extra | 4 | 1.02x | 0.68-1.54x | low |
-| midday | 7 | 0.92x | 0.65-1.29x | low |
+| midday | 7 | 0.92x | 0.65-1.3x | low |
 
 ## Reels by hook type
 
@@ -70,7 +70,7 @@ Updated 2027-01-01T06:39:03+00:00 UTC. Posts with numbers: 49 Reels, 13 carousel
 | question | 5 | 1.03x | 0.7-1.51x | low |
 | mystery or open loop | 3 | 0.84x | 0.54-1.31x | low |
 | shocking number | 1 | 0.83x | 0.48-1.43x | low |
-| story cold open | 6 | 0.73x | 0.51-1.04x | low |
+| story cold open | 6 | 0.73x | 0.51-1.05x | low |
 
 ## Reels by story structure
 
@@ -94,21 +94,21 @@ Updated 2027-01-01T06:39:03+00:00 UTC. Posts with numbers: 49 Reels, 13 carousel
 
 | Option | Posts | vs typical (shrunk) | 80% range | Confidence |
 |---|---|---|---|---|
-| family and social money | 5 | 1.61x | 1.1-2.36x | medium |
-| saving | 2 | 1.2x | 0.74-1.95x | low |
+| family and social money | 5 | 1.61x | 1.1-2.35x | medium |
+| saving | 2 | 1.21x | 0.75-1.96x | low |
 | investing and compounding | 1 | 1.07x | 0.62-1.84x | low |
 | credit | 1 | 0.94x | 0.55-1.62x | low |
-| emergency fund | 3 | 0.84x | 0.54-1.3x | low |
+| emergency fund | 3 | 0.83x | 0.54-1.3x | low |
 | debt and loans | 1 | 0.83x | 0.48-1.43x | low |
-| scams and safety | 2 | 0.8x | 0.49-1.29x | low |
+| scams and safety | 2 | 0.79x | 0.49-1.29x | low |
 | spending habits | 4 | 0.77x | 0.51-1.16x | low |
 
 ## Reels by objective
 
 | Option | Posts | vs typical (shrunk) | 80% range | Confidence |
 |---|---|---|---|---|
-| entertain | 9 | 1.13x | 0.82-1.54x | low |
-| educate | 10 | 0.9x | 0.66-1.21x | low |
+| entertain | 9 | 1.13x | 0.83-1.54x | low |
+| educate | 10 | 0.89x | 0.66-1.21x | low |
 
 ## Reels by content type
 
@@ -120,14 +120,14 @@ Updated 2027-01-01T06:39:03+00:00 UTC. Posts with numbers: 49 Reels, 13 carousel
 
 | Option | Posts | vs typical (shrunk) | 80% range | Confidence |
 |---|---|---|---|---|
-| pov-relatable-sketch | 1 | 0.85x | 0.49-1.45x | low |
+| pov-relatable-sketch | 1 | 0.84x | 0.49-1.45x | low |
 | gojo-hollow-purple-imaginary-mass-on-pets | 1 | 0.84x | 0.49-1.44x | low |
 
 ## Reels by viral trend used
 
 | Option | Posts | vs typical (shrunk) | 80% range | Confidence |
 |---|---|---|---|---|
-| according-to-a-study-i-just-made-up | 1 | 1.51x | 0.88-2.6x | low |
+| according-to-a-study-i-just-made-up | 1 | 1.51x | 0.88-2.59x | low |
 | not-right-now-honey-i-don-t-like-how-i-look-in-this-photo | 1 | 1.51x | 0.88-2.59x | low |
 | in-this-town | 1 | 0.9x | 0.52-1.54x | low |
 | lalala-pipipi | 1 | 0.89x | 0.52-1.53x | low |
@@ -138,6 +138,6 @@ Updated 2027-01-01T06:39:03+00:00 UTC. Posts with numbers: 49 Reels, 13 carousel
 
 | Option | Posts | vs typical (shrunk) | 80% range | Confidence |
 |---|---|---|---|---|
-| sentence shape | 2 | 1.26x | 0.77-2.04x | low |
+| sentence shape | 2 | 1.25x | 0.77-2.04x | low |
 | visual | 3 | 1.08x | 0.69-1.68x | low |
 | phrase | 1 | 0.9x | 0.52-1.54x | low |
