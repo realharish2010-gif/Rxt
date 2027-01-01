@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated_at": "2027-01-01T04:38:44+00:00",
+ "updated_at": "2027-01-01T05:38:30+00:00",
  "counts": {
   "reel": 49,
   "feed": 13
@@ -4899,21 +4899,22 @@
    "topic_cluster": "budgeting",
    "objective": "educate",
    "values": {
-    "1h": 9
+    "1h": 9,
+    "1d": 15
    },
-   "latest_checkpoint": "1h",
+   "latest_checkpoint": "1d",
    "latest": {
-    "views": 9,
-    "reach": 4,
-    "likes": 0,
+    "views": 15,
+    "reach": 8,
+    "likes": 2,
     "comments": 0,
     "saved": 0,
     "shares": 0,
-    "ig_reels_avg_watch_time": 3261,
-    "total_interactions": 0,
-    "ig_reels_video_view_total_time": 13044,
+    "ig_reels_avg_watch_time": 2476,
+    "total_interactions": 2,
+    "ig_reels_video_view_total_time": 24761,
     "reposts": 0,
-    "reels_skip_rate": 75
+    "reels_skip_rate": 80
    },
    "latest_status": {
     "views": "measured",
@@ -4929,11 +4930,11 @@
     "reels_skip_rate": "measured"
    },
    "derived": {
-    "engagement_rate": 0.0,
+    "engagement_rate": 0.25,
     "saves_per_1k_reach": 0.0,
     "shares_per_1k_reach": 0.0,
-    "hook_hold": 0.25,
-    "views_per_viewer": 2.25
+    "hook_hold": 0.2,
+    "views_per_viewer": 1.88
    },
    "legacy": false,
    "lift": {
@@ -4942,10 +4943,16 @@
      "baseline": 13.5,
      "n": 10,
      "log": -0.37156355643248296
+    },
+    "1d": {
+     "x": 0.29,
+     "baseline": 54.5,
+     "n": 12,
+     "log": -1.2437942985126076
     }
    },
-   "compare_at": null,
-   "score": null
+   "compare_at": "1d",
+   "score": 0.29
   },
   {
    "media_id": "18220658266364481",
@@ -6934,5 +6941,5 @@
    "audience demographics (under 100 followers)"
   ]
  },
- "updated": "2027-01-01T04:38:44+00:00"
+ "updated": "2027-01-01T05:38:30+00:00"
 }
