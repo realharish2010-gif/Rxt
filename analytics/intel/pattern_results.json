@@ -1,21 +1,21 @@
 {
  "schema": 1,
- "uncannily-specific-moment-viewers-recognise": {
+ "open-on-something-that-needs-explaining": {
   "reels": 3,
-  "estimate": 0.97,
+  "estimate": 1.16,
   "range80": [
-   0.62,
-   1.5
+   0.75,
+   1.81
   ],
   "confidence": "low",
   "verdict": "still testing"
  },
- "information-acted-out-as-live-drama": {
-  "reels": 6,
-  "estimate": 1.11,
+ "opening-line-speaks-straight-to-you": {
+  "reels": 5,
+  "estimate": 1.33,
   "range80": [
-   0.77,
-   1.58
+   0.91,
+   1.95
   ],
   "confidence": "low",
   "verdict": "still testing"
@@ -30,22 +30,22 @@
   "confidence": "low",
   "verdict": "still testing"
  },
- "lead-viewer-to-judge-then-turn-it": {
-  "reels": 1,
-  "estimate": 1.46,
-  "range80": [
-   0.85,
-   2.5
-  ],
-  "confidence": "low",
-  "verdict": "still testing"
- },
  "open-with-a-bold-claim": {
   "reels": 3,
   "estimate": 0.97,
   "range80": [
    0.62,
    1.51
+  ],
+  "confidence": "low",
+  "verdict": "still testing"
+ },
+ "each-step-escalates-the-last": {
+  "reels": 1,
+  "estimate": 0.98,
+  "range80": [
+   0.57,
+   1.68
   ],
   "confidence": "low",
   "verdict": "still testing"
@@ -80,35 +80,35 @@
   "confidence": "low",
   "verdict": "still testing"
  },
- "opening-line-speaks-straight-to-you": {
-  "reels": 5,
-  "estimate": 1.33,
-  "range80": [
-   0.91,
-   1.95
-  ],
-  "confidence": "low",
-  "verdict": "still testing"
- },
- "open-on-something-that-needs-explaining": {
-  "reels": 3,
-  "estimate": 1.16,
-  "range80": [
-   0.75,
-   1.81
-  ],
-  "confidence": "low",
-  "verdict": "still testing"
- },
- "each-step-escalates-the-last": {
+ "lead-viewer-to-judge-then-turn-it": {
   "reels": 1,
-  "estimate": 0.98,
+  "estimate": 1.46,
   "range80": [
-   0.57,
-   1.68
+   0.85,
+   2.5
   ],
   "confidence": "low",
   "verdict": "still testing"
  },
- "updated": "2027-01-01T22:20:35+00:00"
+ "information-acted-out-as-live-drama": {
+  "reels": 6,
+  "estimate": 1.11,
+  "range80": [
+   0.77,
+   1.58
+  ],
+  "confidence": "low",
+  "verdict": "still testing"
+ },
+ "uncannily-specific-moment-viewers-recognise": {
+  "reels": 3,
+  "estimate": 0.97,
+  "range80": [
+   0.62,
+   1.5
+  ],
+  "confidence": "low",
+  "verdict": "still testing"
+ },
+ "updated": "2027-01-01T23:38:34+00:00"
 }
