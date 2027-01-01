@@ -1,31 +1,11 @@
 {
  "schema": 1,
- "open-with-a-bold-claim": {
+ "uncannily-specific-moment-viewers-recognise": {
   "reels": 3,
   "estimate": 0.97,
   "range80": [
-   0.63,
-   1.51
-  ],
-  "confidence": "low",
-  "verdict": "still testing"
- },
- "opening-line-speaks-straight-to-you": {
-  "reels": 5,
-  "estimate": 1.33,
-  "range80": [
-   0.91,
-   1.95
-  ],
-  "confidence": "low",
-  "verdict": "still testing"
- },
- "show-the-stages-from-raw-to-finished": {
-  "reels": 2,
-  "estimate": 1.29,
-  "range80": [
-   0.8,
-   2.1
+   0.62,
+   1.5
   ],
   "confidence": "low",
   "verdict": "still testing"
@@ -40,12 +20,32 @@
   "confidence": "low",
   "verdict": "still testing"
  },
- "each-step-escalates-the-last": {
+ "last-moment-turn-flips-the-story": {
   "reels": 1,
-  "estimate": 0.98,
+  "estimate": 1.0,
   "range80": [
-   0.57,
-   1.68
+   0.59,
+   1.72
+  ],
+  "confidence": "low",
+  "verdict": "still testing"
+ },
+ "lead-viewer-to-judge-then-turn-it": {
+  "reels": 1,
+  "estimate": 1.46,
+  "range80": [
+   0.85,
+   2.5
+  ],
+  "confidence": "low",
+  "verdict": "still testing"
+ },
+ "open-with-a-bold-claim": {
+  "reels": 3,
+  "estimate": 0.97,
+  "range80": [
+   0.62,
+   1.51
   ],
   "confidence": "low",
   "verdict": "still testing"
@@ -70,22 +70,22 @@
   "confidence": "low",
   "verdict": "still testing"
  },
- "lead-viewer-to-judge-then-turn-it": {
-  "reels": 1,
-  "estimate": 1.46,
+ "show-the-stages-from-raw-to-finished": {
+  "reels": 2,
+  "estimate": 1.29,
   "range80": [
-   0.85,
-   2.5
+   0.8,
+   2.1
   ],
   "confidence": "low",
   "verdict": "still testing"
  },
- "uncannily-specific-moment-viewers-recognise": {
-  "reels": 3,
-  "estimate": 0.97,
+ "opening-line-speaks-straight-to-you": {
+  "reels": 5,
+  "estimate": 1.33,
   "range80": [
-   0.62,
-   1.5
+   0.91,
+   1.95
   ],
   "confidence": "low",
   "verdict": "still testing"
@@ -100,15 +100,15 @@
   "confidence": "low",
   "verdict": "still testing"
  },
- "last-moment-turn-flips-the-story": {
+ "each-step-escalates-the-last": {
   "reels": 1,
-  "estimate": 1.0,
+  "estimate": 0.98,
   "range80": [
-   0.59,
-   1.72
+   0.57,
+   1.68
   ],
   "confidence": "low",
   "verdict": "still testing"
  },
- "updated": "2027-01-01T20:47:48+00:00"
+ "updated": "2027-01-01T22:20:35+00:00"
 }

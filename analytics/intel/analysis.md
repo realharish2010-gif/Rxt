@@ -1,6 +1,6 @@
 # Analytics intelligence
 
-Updated 2027-01-01T20:47:48+00:00 UTC. Posts with numbers: 49 Reels, 15 carousels/photos. Group results are correlations, shrunk toward typical; 'low' confidence can easily be chance.
+Updated 2027-01-01T22:20:35+00:00 UTC. Posts with numbers: 49 Reels, 15 carousels/photos. Group results are correlations, shrunk toward typical; 'low' confidence can easily be chance.
 
 ## People watch, but few follow
 
@@ -29,9 +29,9 @@ Updated 2027-01-01T20:47:48+00:00 UTC. Posts with numbers: 49 Reels, 15 carousel
 | red-flag-green-flag | 3 | 1.08x | 0.7-1.68x | low |
 | big-number | 2 | 0.93x | 0.57-1.51x | low |
 | survive-the-month | 1 | 0.93x | 0.54-1.59x | low |
-| time-traveller | 1 | 0.91x | 0.53-1.56x | low |
+| time-traveller | 1 | 0.91x | 0.53-1.57x | low |
 | plot-twist | 2 | 0.9x | 0.55-1.45x | low |
-| rich-for-a-night | 1 | 0.9x | 0.53-1.54x | low |
+| rich-for-a-night | 1 | 0.9x | 0.53-1.55x | low |
 | scam-exposed | 1 | 0.9x | 0.52-1.54x | low |
 | desi-family-drama | 1 | 0.88x | 0.51-1.51x | low |
 | relatable-skit | 2 | 0.76x | 0.47-1.23x | low |
@@ -59,7 +59,7 @@ Updated 2027-01-01T20:47:48+00:00 UTC. Posts with numbers: 49 Reels, 15 carousel
 | Option | Posts | vs typical (shrunk) | 80% range | Confidence |
 |---|---|---|---|---|
 | evening | 8 | 1.06x | 0.77-1.47x | low |
-| extra | 4 | 1.02x | 0.68-1.54x | low |
+| extra | 4 | 1.03x | 0.68-1.54x | low |
 | midday | 7 | 0.92x | 0.65-1.29x | low |
 
 ## Reels by hook type
@@ -94,13 +94,13 @@ Updated 2027-01-01T20:47:48+00:00 UTC. Posts with numbers: 49 Reels, 15 carousel
 
 | Option | Posts | vs typical (shrunk) | 80% range | Confidence |
 |---|---|---|---|---|
-| family and social money | 5 | 1.61x | 1.1-2.35x | medium |
+| family and social money | 5 | 1.61x | 1.1-2.36x | medium |
 | saving | 2 | 1.21x | 0.74-1.95x | low |
 | investing and compounding | 1 | 1.07x | 0.62-1.84x | low |
 | credit | 1 | 0.94x | 0.55-1.62x | low |
 | emergency fund | 3 | 0.83x | 0.54-1.3x | low |
 | debt and loans | 1 | 0.83x | 0.49-1.43x | low |
-| scams and safety | 2 | 0.8x | 0.49-1.29x | low |
+| scams and safety | 2 | 0.79x | 0.49-1.29x | low |
 | spending habits | 4 | 0.77x | 0.51-1.16x | low |
 
 ## Reels by objective
@@ -121,25 +121,25 @@ Updated 2027-01-01T20:47:48+00:00 UTC. Posts with numbers: 49 Reels, 15 carousel
 | Option | Posts | vs typical (shrunk) | 80% range | Confidence |
 |---|---|---|---|---|
 | pov-relatable-sketch | 1 | 0.85x | 0.49-1.45x | low |
-| gojo-hollow-purple-imaginary-mass-on-pets | 1 | 0.84x | 0.49-1.44x | low |
+| gojo-hollow-purple-imaginary-mass-on-pets | 1 | 0.84x | 0.49-1.43x | low |
 
 ## Reels by viral trend used
 
 | Option | Posts | vs typical (shrunk) | 80% range | Confidence |
 |---|---|---|---|---|
 | according-to-a-study-i-just-made-up | 1 | 1.51x | 0.88-2.59x | low |
-| not-right-now-honey-i-don-t-like-how-i-look-in-this-photo | 1 | 1.51x | 0.88-2.58x | low |
+| not-right-now-honey-i-don-t-like-how-i-look-in-this-photo | 1 | 1.51x | 0.88-2.59x | low |
 | in-this-town | 1 | 0.9x | 0.52-1.54x | low |
 | lalala-pipipi | 1 | 0.89x | 0.52-1.53x | low |
 | define-aura | 1 | 0.88x | 0.51-1.51x | low |
-| gojo-hollow-purple-imaginary-mass-on-pets | 1 | 0.84x | 0.49-1.44x | low |
+| gojo-hollow-purple-imaginary-mass-on-pets | 1 | 0.84x | 0.49-1.43x | low |
 
 ## Reels by kind of viral hook
 
 | Option | Posts | vs typical (shrunk) | 80% range | Confidence |
 |---|---|---|---|---|
-| sentence shape | 2 | 1.26x | 0.77-2.03x | low |
-| visual | 3 | 1.08x | 0.7-1.68x | low |
+| sentence shape | 2 | 1.26x | 0.77-2.04x | low |
+| visual | 3 | 1.08x | 0.69-1.68x | low |
 | phrase | 1 | 0.9x | 0.52-1.54x | low |
 
 ## Carousels by time slot
