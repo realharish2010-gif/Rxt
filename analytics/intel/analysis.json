@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "updated_at": "2027-01-01T01:27:41+00:00",
+ "updated_at": "2027-01-01T02:39:21+00:00",
  "counts": {
-  "reel": 48,
+  "reel": 49,
   "feed": 13
  },
  "posts": [
@@ -3336,16 +3336,17 @@
    "values": {
     "1h": 3,
     "1d": 15,
-    "3d": 18
+    "3d": 18,
+    "7d": 19
    },
-   "latest_checkpoint": "3d",
+   "latest_checkpoint": "7d",
    "latest": {
-    "reach": 18,
+    "reach": 19,
     "likes": 2,
     "comments": 0,
     "saved": 0,
     "shares": 0,
-    "views": 35,
+    "views": 36,
     "total_interactions": 2,
     "profile_visits": 0,
     "profile_activity": 0,
@@ -3366,11 +3367,11 @@
     "reposts": "measured"
    },
    "derived": {
-    "engagement_rate": 0.1111,
+    "engagement_rate": 0.1053,
     "saves_per_1k_reach": 0.0,
     "shares_per_1k_reach": 0.0,
     "visit_rate": 0.0,
-    "views_per_viewer": 1.94
+    "views_per_viewer": 1.89
    },
    "legacy": false,
    "lift": {},
@@ -5185,6 +5186,82 @@
    },
    "compare_at": null,
    "score": null
+  },
+  {
+   "media_id": "17952356865363447",
+   "posted_at": "2027-01-01T01:31:10+00:00",
+   "kind": "reel",
+   "format": "reel",
+   "source": "instagram app",
+   "permalink": "https://www.instagram.com/reel/DhooG3TEhvy/",
+   "hook": "A new year brings new hopes, fresh opportunities and new possibilities. ✨",
+   "topic": null,
+   "cta": null,
+   "genre": null,
+   "style": null,
+   "slot": null,
+   "post_time": null,
+   "duration_s": null,
+   "length_band": null,
+   "angle": null,
+   "trend_format": null,
+   "viral_trend": null,
+   "viral_element": null,
+   "viral_kept": null,
+   "opening": null,
+   "test": null,
+   "idea_score": null,
+   "template": null,
+   "record": "partial",
+   "hook_type": "relatable situation",
+   "structure": "explainer",
+   "cta_type": "none",
+   "topic_cluster": "about RXT",
+   "objective": "promote RXT",
+   "values": {
+    "1h": 0
+   },
+   "latest_checkpoint": "1h",
+   "latest": {
+    "views": 0,
+    "reach": 0,
+    "likes": 0,
+    "comments": 0,
+    "saved": 0,
+    "shares": 0,
+    "ig_reels_avg_watch_time": 0,
+    "total_interactions": 0,
+    "ig_reels_video_view_total_time": 0,
+    "reposts": 0,
+    "reels_skip_rate": 0
+   },
+   "latest_status": {
+    "views": "measured",
+    "reach": "measured",
+    "likes": "measured",
+    "comments": "measured",
+    "saved": "measured",
+    "shares": "measured",
+    "ig_reels_avg_watch_time": "measured",
+    "total_interactions": "measured",
+    "ig_reels_video_view_total_time": "measured",
+    "reposts": "measured",
+    "reels_skip_rate": "measured"
+   },
+   "derived": {
+    "hook_hold": 1.0
+   },
+   "legacy": false,
+   "lift": {
+    "1h": {
+     "x": 0.08,
+     "baseline": 11.5,
+     "n": 12,
+     "log": -2.5257286443082556
+    }
+   },
+   "compare_at": null,
+   "score": null
   }
  ],
  "groups": {
@@ -6857,5 +6934,5 @@
    "audience demographics (under 100 followers)"
   ]
  },
- "updated": "2027-01-01T01:27:41+00:00"
+ "updated": "2027-01-01T02:39:21+00:00"
 }
