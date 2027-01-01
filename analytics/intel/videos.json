@@ -6259,7 +6259,524 @@
     "each-step-escalates-the-last",
     "changes-land-exactly-on-the-beat"
    ]
+  },
+  {
+   "id": "18122839721037735",
+   "group": "hit",
+   "account": "filtercopy",
+   "niche": "comedy",
+   "url": "https://www.instagram.com/reel/DhkursYoDZ_/",
+   "posted": "2026-12-30T13:13:37+00:00",
+   "watched_at": "2027-01-01T03:41:45+00:00",
+   "rel": 12.06,
+   "views": 1866645,
+   "opening_words": "Kiss!",
+   "subject": "Two people pretending to be a couple",
+   "environment": "A festive indoor party setting",
+   "look": "Warm indoor lighting, casual party attire, decorated with Christmas ornaments",
+   "camera": "Handheld, close-up shots with quick cuts between characters",
+   "story": "A man and woman agree to be fake partners at a party, but their act starts feeling too real for comfort.",
+   "ending": "The man walks away, questioning the authenticity of their fake relationship.",
+   "why": "The witty banter and emotional tension between the fake partners make you wonder if feelings are real.",
+   "measured": {
+    "camera": {
+     "sideways": 0.49,
+     "up or down": 0.19,
+     "shaky": 0.14,
+     "push-in": 0.12,
+     "still": 0.06
+    },
+    "camera_moving": 94,
+    "duration": 86.5,
+    "cuts": 38,
+    "shot_s": 2.22,
+    "first_cut": 1.67,
+    "motion": 3.02,
+    "opening_motion": 3.83,
+    "brightness": 37,
+    "colour": 42
+   },
+   "seen": "video",
+   "by": "gemini",
+   "patterns": [
+    "show-what-is-at-stake-upfront"
+   ]
+  },
+  {
+   "id": "18124774183786431",
+   "group": "hit",
+   "account": "dudeperfect",
+   "niche": "sport and adventure",
+   "url": "https://www.instagram.com/reel/DhjIO0mz1uL/",
+   "posted": "2026-12-29T22:17:20+00:00",
+   "watched_at": "2027-01-01T03:41:45+00:00",
+   "rel": 9.5,
+   "views": 1988744,
+   "subject": "men attempting to kick field goals",
+   "environment": "professional football stadium",
+   "look": "natural daylight from open roof, green turf, steel structure",
+   "camera": "handheld camera tracking kicking attempts with slight zooms",
+   "story": "players take turns kicking footballs through goalposts, accumulating misses and makes tracked by on-screen icons, until one succeeds.",
+   "ending": "a player hits all kicks and celebrates excitedly.",
+   "why": "viewers watch to see if each player can complete the challenging field goal challenge.",
+   "measured": {
+    "camera": {
+     "push-in": 0.8,
+     "sideways": 0.2
+    },
+    "camera_moving": 100,
+    "duration": 46.3,
+    "cuts": 2,
+    "shot_s": 15.44,
+    "first_cut": 16.42,
+    "motion": 4.25,
+    "opening_motion": 3.75,
+    "brightness": 38,
+    "colour": 34
+   },
+   "seen": "video",
+   "by": "gemini",
+   "patterns": []
+  },
+  {
+   "id": "18398037727227985",
+   "group": "hit",
+   "account": "hugomilgrau",
+   "niche": "cars",
+   "url": "https://www.instagram.com/reel/DhLY1XuIyUK/",
+   "posted": "2026-12-20T17:01:10+00:00",
+   "watched_at": "2027-01-01T03:41:45+00:00",
+   "rel": 4.6,
+   "views": 3120320,
+   "subject": "man provoking security guard gets confronted",
+   "environment": "outdoor stage or venue",
+   "look": "bright daylight, shaky mobile phone footage",
+   "camera": "shaky handheld camera close up",
+   "story": "a young man points at a security guard, then suddenly the guard grabs him by the collar and yells in his face",
+   "ending": "the security guard aggressively confronts the young man",
+   "why": "viewers watch to see the escalation and consequence of provoking security staff",
+   "measured": {
+    "camera": {
+     "shaky": 1.0
+    },
+    "camera_moving": 100,
+    "duration": 6.0,
+    "cuts": 0,
+    "shot_s": 6.0,
+    "first_cut": null,
+    "motion": 9.03,
+    "opening_motion": 5.57,
+    "brightness": 43,
+    "colour": 27
+   },
+   "seen": "video",
+   "by": "gemini",
+   "patterns": []
+  },
+  {
+   "id": "17921290599512648",
+   "group": "hit",
+   "account": "masoudkipanya",
+   "niche": "animation",
+   "url": "https://www.instagram.com/reel/Dgz9imktq0E/",
+   "posted": "2026-12-11T14:39:19+00:00",
+   "watched_at": "2027-01-01T03:41:45+00:00",
+   "rel": 3.68,
+   "views": 306433,
+   "opening_words": "You guys married?",
+   "subject": "Prankster offers large cash to buy someone's wife",
+   "environment": "Sunny parking lot outside a store",
+   "look": "Natural daylight, casual street videography style, realistic colors",
+   "camera": "Fixed medium shot observing the interaction from a distance",
+   "story": "A man offers cash for another man's wife, increasing the amount until she accepts the deal and walks away with the stranger.",
+   "ending": "The wife eagerly accepts the money and leaves with the stranger, while the husband accepts it jokingly.",
+   "why": "The extreme and absurd proposal escalates quickly, creating suspense as money amounts rise.",
+   "measured": {
+    "camera": {
+     "still": 0.89,
+     "shaky": 0.08,
+     "sideways": 0.04
+    },
+    "camera_moving": 11,
+    "duration": 90.0,
+    "cuts": 2,
+    "shot_s": 30.0,
+    "first_cut": 3.17,
+    "motion": 2.37,
+    "opening_motion": 2.38,
+    "brightness": 45,
+    "colour": 17
+   },
+   "seen": "video",
+   "by": "gemini",
+   "patterns": [
+    "each-step-escalates-the-last",
+    "sudden-petty-meanness-for-a-laugh"
+   ]
+  },
+  {
+   "id": "18477520366140003",
+   "group": "hit",
+   "account": "ishansharma7390",
+   "niche": "learning and ideas",
+   "url": "https://www.instagram.com/reel/Dgfb0xDIr1F/",
+   "posted": "2026-12-03T15:24:45+00:00",
+   "watched_at": "2027-01-01T03:41:45+00:00",
+   "rel": 3.12,
+   "views": 325388,
+   "opening_words": "I want to go viral on social media.",
+   "subject": "ai tools for going viral on social media",
+   "environment": "indoors in a modern office setup",
+   "look": "bright natural lighting with crisp digital graphic inserts",
+   "camera": "medium shot with occasional push-ins and screen overlays",
+   "story": "speakers discuss ai tools for social media, present specific github repositories, explain outbound and skill tools, and end with a call to share.",
+   "ending": "speakers look at the camera asking viewers to share the video right now.",
+   "why": "presents actionable niche ai tools with clear demonstrations that appeal to content creators.",
+   "measured": {
+    "camera": {
+     "still": 0.52,
+     "push-in": 0.25,
+     "up or down": 0.21,
+     "pull-back": 0.03
+    },
+    "camera_moving": 48,
+    "duration": 69.8,
+    "cuts": 15,
+    "shot_s": 4.36,
+    "first_cut": 0.08,
+    "motion": 2.7,
+    "opening_motion": 2.42,
+    "brightness": 54,
+    "colour": 20
+   },
+   "seen": "video",
+   "by": "gemini",
+   "patterns": [
+    "opening-line-speaks-straight-to-you"
+   ]
+  },
+  {
+   "id": "18078940043742257",
+   "group": "hit",
+   "account": "financewithsharan",
+   "niche": "money",
+   "url": "https://www.instagram.com/reel/DgfifNrAP7j/",
+   "posted": "2026-12-03T16:18:34+00:00",
+   "watched_at": "2027-01-01T03:41:45+00:00",
+   "rel": 2.94,
+   "views": 1030978,
+   "opening_words": "Jeff Bezos just declared war on the entire AI industry.",
+   "subject": "Amazon entering the AI infrastructure market",
+   "environment": "Studio setting with a speaker and conference clips",
+   "look": "Polished corporate presentation slides mixed with vlogging footage",
+   "camera": "Dynamic framing mixing talking head with fast-moving stock clips",
+   "story": "Amazon launches Ergo AI model, offers free downloads for custom servers, leverages AWS and custom chips to capture business AI spending.",
+   "ending": "Host asks viewers to share with their finance friend and follow.",
+   "why": "Fast-paced reveal of massive corporate strategy changes keeps viewers engaged through visual evidence.",
+   "measured": {
+    "camera": {
+     "still": 0.47,
+     "sideways": 0.26,
+     "push-in": 0.13,
+     "up or down": 0.1,
+     "shaky": 0.04
+    },
+    "camera_moving": 53,
+    "duration": 83.0,
+    "cuts": 41,
+    "shot_s": 1.98,
+    "first_cut": 3.92,
+    "motion": 1.7,
+    "opening_motion": 4.6,
+    "brightness": 20,
+    "colour": 27
+   },
+   "seen": "video",
+   "by": "gemini",
+   "patterns": [
+    "open-on-something-that-needs-explaining",
+    "changes-land-exactly-on-the-beat"
+   ]
+  },
+  {
+   "id": "18165593014516101",
+   "group": "hit",
+   "account": "zachking",
+   "niche": "magic and tricks",
+   "url": "https://www.instagram.com/reel/DhIp6NhhUNw/",
+   "posted": "2026-12-19T15:31:50+00:00",
+   "watched_at": "2027-01-01T03:41:45+00:00",
+   "rel": 2.85,
+   "views": 4918497,
+   "subject": "man playing a pirate marionette in public",
+   "environment": "outdoor market area with parked cars",
+   "look": "bright daylight, natural colors, handheld videography style",
+   "camera": "shaky handheld camera following the puppet's action closely",
+   "story": "a marionette puppet steals a money chest, runs away, avoids obstacles, and escapes into traffic",
+   "ending": "the puppet successfully runs away with the stolen money into a parking lot",
+   "why": "novelty of a marionette acting completely independently and committing a heist",
+   "measured": {
+    "camera": {
+     "shaky": 1.0
+    },
+    "camera_moving": 100,
+    "duration": 20.0,
+    "cuts": 0,
+    "shot_s": 20.0,
+    "first_cut": null,
+    "motion": 8.6,
+    "opening_motion": 7.18,
+    "brightness": 36,
+    "colour": 25
+   },
+   "seen": "video",
+   "by": "gemini",
+   "patterns": [
+    "start-with-things-already-underway",
+    "each-step-escalates-the-last",
+    "unbroken-visual-flow-between-moments"
+   ]
+  },
+  {
+   "id": "18139905874597213",
+   "group": "hit",
+   "account": "irfansview",
+   "niche": "tamil nadu",
+   "local": true,
+   "url": "https://www.instagram.com/reel/Dhj_xiJPhJf/",
+   "posted": "2026-12-30T06:25:46+00:00",
+   "watched_at": "2027-01-01T03:41:45+00:00",
+   "rel": 2.46,
+   "views": 801974,
+   "subject": "a little girl imagined in papercraft worlds",
+   "environment": "handmade paper cutout stop-motion style sets",
+   "look": "vibrant papercraft art, cheerful primary and pastel colors",
+   "camera": "playful panning and zooming shots following the action",
+   "story": "a child emerges from curtains, leaps over a town, flies through clouds, rides a whale, climbs a giant zipper, and flies a paper plane.",
+   "ending": "the girl smiles proudly from the cockpit of a paper airplane.",
+   "why": "viewers enjoy the charming, whimsical stop-motion effects that blend a real child into miniature paper worlds.",
+   "measured": {
+    "camera": {
+     "sideways": 0.5,
+     "push-in": 0.32,
+     "up or down": 0.17
+    },
+    "camera_moving": 100,
+    "duration": 17.3,
+    "cuts": 5,
+    "shot_s": 2.89,
+    "first_cut": 2.25,
+    "motion": 5.42,
+    "opening_motion": 5.48,
+    "brightness": 54,
+    "colour": 43
+   },
+   "seen": "video",
+   "by": "gemini",
+   "patterns": [
+    "changes-land-exactly-on-the-beat"
+   ]
+  },
+  {
+   "id": "18006060642109960",
+   "group": "ordinary",
+   "account": "filtercopy",
+   "niche": "comedy",
+   "url": "https://www.instagram.com/reel/Dhi6EmyIOAZ/",
+   "posted": "2026-12-29T20:16:07+00:00",
+   "watched_at": "2027-01-01T03:41:45+00:00",
+   "rel": 0.72,
+   "views": 110945,
+   "opening_words": "Not every romantic moment needs a fancy date. Sometimes it's just sitting on a train, sharing songs and enjoying the journey.",
+   "subject": "romantic train ride for young couple",
+   "environment": "moving train interior",
+   "look": "warm golden lighting, nostalgic anime-style illustration",
+   "camera": "static wide shot",
+   "story": "a young couple shares a pair of earphones while resting on a train, moving steadily through a landscape.",
+   "ending": "the couple continues their peaceful ride together.",
+   "why": "the cozy, nostalgic mood and relatable theme of simple romantic moments create a comforting, relaxing viewing experience.",
+   "measured": {
+    "camera": {
+     "still": 1.0
+    },
+    "camera_moving": 0,
+    "duration": 12.0,
+    "cuts": 0,
+    "shot_s": 12.0,
+    "first_cut": null,
+    "motion": 0.46,
+    "opening_motion": 0.4,
+    "brightness": 30,
+    "colour": 51
+   },
+   "seen": "video",
+   "by": "gemini",
+   "patterns": []
+  },
+  {
+   "id": "18021803018750707",
+   "group": "ordinary",
+   "account": "dudeperfect",
+   "niche": "sport and adventure",
+   "url": "https://www.instagram.com/reel/DhVepeEzToF/",
+   "posted": "2026-12-24T15:03:20+00:00",
+   "watched_at": "2027-01-01T03:41:45+00:00",
+   "rel": 0.76,
+   "views": 138018,
+   "opening_words": "POV: the dj does the worst mix you ever heard in your life",
+   "subject": "DJs playing a shockingly bad mix at a party",
+   "environment": "Dark club or party venue with stage lights",
+   "look": "Low-light club atmosphere with colorful flashing party lights and lens flare",
+   "camera": "Fast, shaky handheld camera movements with occasional rapid zoom effects",
+   "story": "DJs dance energetically, drop a mix that suddenly cuts to total chaos and noise, and everyone reacts in disbelief",
+   "ending": "The DJs jump up and down aggressively as the terrible mix plays out",
+   "why": "The contrast between hyped-up performers and a hilariously abrupt, terrible audio drop creates instant comedic surprise",
+   "measured": {
+    "camera": {
+     "shaky": 0.92,
+     "pull-back": 0.08
+    },
+    "camera_moving": 100,
+    "duration": 12.4,
+    "cuts": 4,
+    "shot_s": 2.48,
+    "first_cut": 3.83,
+    "motion": 7.26,
+    "opening_motion": 5.2,
+    "brightness": 20,
+    "colour": 59
+   },
+   "seen": "video",
+   "by": "gemini",
+   "patterns": [
+    "opening-line-speaks-straight-to-you",
+    "last-moment-turn-flips-the-story"
+   ]
+  },
+  {
+   "id": "17922320565533224",
+   "group": "ordinary",
+   "account": "ishansharma7390",
+   "niche": "learning and ideas",
+   "url": "https://www.instagram.com/reel/DgPlK3ftBbE/",
+   "posted": "2026-11-27T11:36:05+00:00",
+   "watched_at": "2027-01-01T03:41:45+00:00",
+   "rel": 0.66,
+   "views": 68710,
+   "opening_words": "I'm here with the cofounder",
+   "subject": "Interviewing an AI company cofounder about the AI future",
+   "environment": "conference foyer with branding panels",
+   "look": "well-lit professional event space with animated graphics",
+   "camera": "handheld moving shot alternating with static interview frames",
+   "story": "Host introduces the topic with fast numbers, meets expert guest, asks rapid-fire questions about AI business and future skills, ends with a handshake.",
+   "ending": "Host and guest shake hands and smile in agreement.",
+   "why": "Rapid-fire format and high-stakes questions about AI future keep viewers engaged through quick editing.",
+   "measured": {
+    "camera": {
+     "sideways": 0.47,
+     "still": 0.4,
+     "pull-back": 0.07,
+     "push-in": 0.04,
+     "up or down": 0.02
+    },
+    "camera_moving": 60,
+    "duration": 76.0,
+    "cuts": 35,
+    "shot_s": 2.11,
+    "first_cut": 0.58,
+    "motion": 1.61,
+    "opening_motion": 4.52,
+    "brightness": 36,
+    "colour": 24
+   },
+   "seen": "video",
+   "by": "gemini",
+   "patterns": [
+    "open-with-a-bold-claim"
+   ]
+  },
+  {
+   "id": "18113015657109859",
+   "group": "ordinary",
+   "account": "financewithsharan",
+   "niche": "money",
+   "url": "https://www.instagram.com/reel/DgcFECFAxbO/",
+   "posted": "2026-12-02T08:18:52+00:00",
+   "watched_at": "2027-01-01T03:41:45+00:00",
+   "rel": 0.96,
+   "views": 337357,
+   "opening_words": "Warren Buffett has passed away at the age of 96.",
+   "subject": "investing legend life story and wealth",
+   "environment": "studio and archival footage mix",
+   "look": "talking head with archival clips and charts",
+   "camera": "cut from speaker to archival photos and videos",
+   "story": "hook about a death claim, reveal of actual age, tracing how he made billions, investment growth chart, humble lifestyle, philanthropy promise, conclusion",
+   "ending": "call to follow the creator for more finance tips",
+   "why": "curiosity about a famous investor's life and growth numbers keeps the viewer engaged until the very end",
+   "measured": {
+    "camera": {
+     "still": 0.57,
+     "sideways": 0.23,
+     "shaky": 0.1,
+     "push-in": 0.1
+    },
+    "camera_moving": 43,
+    "duration": 72.0,
+    "cuts": 31,
+    "shot_s": 2.25,
+    "first_cut": 1.5,
+    "motion": 1.64,
+    "opening_motion": 1.33,
+    "brightness": 23,
+    "colour": 22
+   },
+   "seen": "video",
+   "by": "gemini",
+   "patterns": [
+    "open-with-a-bold-claim",
+    "changes-land-exactly-on-the-beat",
+    "numbers-made-visible-on-screen"
+   ]
+  },
+  {
+   "id": "18005710065103521",
+   "group": "ordinary",
+   "account": "adamw",
+   "niche": "comedy",
+   "url": "https://www.instagram.com/reel/DhYhGEGusBn/",
+   "posted": "2026-12-25T19:26:23+00:00",
+   "watched_at": "2027-01-01T03:41:45+00:00",
+   "rel": 1.0,
+   "views": 8008532,
+   "opening_words": "When I see you again",
+   "subject": "people on escalators change into surreal groups",
+   "environment": "shopping mall with escalators",
+   "look": "bright daylight, realistic costumes, casual video style",
+   "camera": "quick cuts synced to music with sideways and pull-back moves",
+   "story": "three guys eating meat on an escalator turn into sheep carrying a man in a burrito blanket, then back, then a woman eating grass",
+   "ending": "a woman standing on an escalator proudly chewing on a piece of grass",
+   "why": "the absurd and unexpected transformation of people into animals and bizarre scenarios keeps viewers hooked",
+   "measured": {
+    "camera": {
+     "pull-back": 0.59,
+     "sideways": 0.41
+    },
+    "camera_moving": 100,
+    "duration": 19.5,
+    "cuts": 5,
+    "shot_s": 3.25,
+    "first_cut": 3.08,
+    "motion": 4.38,
+    "opening_motion": 3.11,
+    "brightness": 47,
+    "colour": 22
+   },
+   "seen": "video",
+   "by": "gemini",
+   "patterns": [
+    "changes-land-exactly-on-the-beat"
+   ]
   }
  ],
- "updated": "2026-12-31T05:16:59+00:00"
+ "updated": "2027-01-01T03:45:59+00:00"
 }

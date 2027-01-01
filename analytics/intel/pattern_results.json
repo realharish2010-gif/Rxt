@@ -1,5 +1,15 @@
 {
  "schema": 1,
+ "lead-viewer-to-judge-then-turn-it": {
+  "reels": 1,
+  "estimate": 1.46,
+  "range80": [
+   0.85,
+   2.5
+  ],
+  "confidence": "low",
+  "verdict": "still testing"
+ },
  "each-step-escalates-the-last": {
   "reels": 1,
   "estimate": 0.98,
@@ -10,22 +20,12 @@
   "confidence": "low",
   "verdict": "still testing"
  },
- "open-with-a-bold-claim": {
+ "open-on-something-that-needs-explaining": {
   "reels": 3,
-  "estimate": 0.97,
+  "estimate": 1.16,
   "range80": [
-   0.63,
-   1.51
-  ],
-  "confidence": "low",
-  "verdict": "still testing"
- },
- "information-acted-out-as-live-drama": {
-  "reels": 6,
-  "estimate": 1.11,
-  "range80": [
-   0.77,
-   1.59
+   0.75,
+   1.81
   ],
   "confidence": "low",
   "verdict": "still testing"
@@ -36,26 +36,6 @@
   "range80": [
    0.76,
    2.24
-  ],
-  "confidence": "low",
-  "verdict": "still testing"
- },
- "last-moment-turn-flips-the-story": {
-  "reels": 1,
-  "estimate": 1.0,
-  "range80": [
-   0.58,
-   1.73
-  ],
-  "confidence": "low",
-  "verdict": "still testing"
- },
- "lead-viewer-to-judge-then-turn-it": {
-  "reels": 1,
-  "estimate": 1.46,
-  "range80": [
-   0.85,
-   2.5
   ],
   "confidence": "low",
   "verdict": "still testing"
@@ -80,12 +60,12 @@
   "confidence": "low",
   "verdict": "still testing"
  },
- "open-on-something-that-needs-explaining": {
+ "open-with-a-bold-claim": {
   "reels": 3,
-  "estimate": 1.16,
+  "estimate": 0.97,
   "range80": [
-   0.75,
-   1.81
+   0.63,
+   1.51
   ],
   "confidence": "low",
   "verdict": "still testing"
@@ -100,6 +80,16 @@
   "confidence": "low",
   "verdict": "still testing"
  },
+ "information-acted-out-as-live-drama": {
+  "reels": 6,
+  "estimate": 1.11,
+  "range80": [
+   0.77,
+   1.59
+  ],
+  "confidence": "low",
+  "verdict": "still testing"
+ },
  "opening-line-speaks-straight-to-you": {
   "reels": 5,
   "estimate": 1.33,
@@ -110,5 +100,15 @@
   "confidence": "low",
   "verdict": "still testing"
  },
- "updated": "2027-01-01T02:39:21+00:00"
+ "last-moment-turn-flips-the-story": {
+  "reels": 1,
+  "estimate": 1.0,
+  "range80": [
+   0.58,
+   1.73
+  ],
+  "confidence": "low",
+  "verdict": "still testing"
+ },
+ "updated": "2027-01-01T03:39:29+00:00"
 }
