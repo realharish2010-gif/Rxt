@@ -1,9 +1,9 @@
 {
  "schema": 1,
- "updated_at": "2027-01-01T08:39:14+00:00",
+ "updated_at": "2027-01-01T09:38:45+00:00",
  "counts": {
   "reel": 49,
-  "feed": 13
+  "feed": 14
  },
  "posts": [
   {
@@ -5290,6 +5290,86 @@
    },
    "compare_at": null,
    "score": null
+  },
+  {
+   "media_id": "17961236073336940",
+   "posted_at": "2027-01-01T07:45:19+00:00",
+   "kind": "feed",
+   "format": "carousel",
+   "source": "bot",
+   "permalink": "https://www.instagram.com/p/DhpS8ygCRBS/",
+   "hook": "A round savings target is not a plan.",
+   "topic": "Why round savings milestones like ₹1 crore can mislead long-term planning",
+   "cta": "Save this for later and share it with someone who needs it.",
+   "genre": null,
+   "style": null,
+   "slot": "midday",
+   "post_time": "13:00",
+   "duration_s": null,
+   "length_band": null,
+   "angle": "trend-tied",
+   "trend_format": null,
+   "viral_trend": null,
+   "viral_element": null,
+   "viral_kept": null,
+   "opening": null,
+   "test": null,
+   "idea_score": null,
+   "template": "ribbon",
+   "record": "partial",
+   "hook_type": "bold claim or hot take",
+   "structure": "explainer",
+   "cta_type": "share or tag a friend",
+   "topic_cluster": "saving",
+   "objective": "educate",
+   "values": {
+    "1h": 3
+   },
+   "latest_checkpoint": "1h",
+   "latest": {
+    "reach": 3,
+    "likes": 0,
+    "comments": 0,
+    "saved": 0,
+    "shares": 0,
+    "views": 10,
+    "total_interactions": 0,
+    "profile_visits": 0,
+    "profile_activity": 0,
+    "follows": 0,
+    "reposts": 0
+   },
+   "latest_status": {
+    "reach": "measured",
+    "likes": "measured",
+    "comments": "measured",
+    "saved": "measured",
+    "shares": "measured",
+    "views": "measured",
+    "total_interactions": "measured",
+    "profile_visits": "measured",
+    "profile_activity": "measured",
+    "follows": "measured",
+    "reposts": "measured"
+   },
+   "derived": {
+    "engagement_rate": 0.0,
+    "saves_per_1k_reach": 0.0,
+    "shares_per_1k_reach": 0.0,
+    "visit_rate": 0.0,
+    "views_per_viewer": 3.33
+   },
+   "legacy": false,
+   "lift": {
+    "1h": {
+     "x": 1.0,
+     "baseline": 3,
+     "n": 7,
+     "log": 0.0
+    }
+   },
+   "compare_at": null,
+   "score": null
   }
  ],
  "groups": {
@@ -7143,5 +7223,5 @@
    "audience demographics (under 100 followers)"
   ]
  },
- "updated": "2027-01-01T08:39:14+00:00"
+ "updated": "2027-01-01T09:38:45+00:00"
 }
