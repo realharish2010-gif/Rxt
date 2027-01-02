@@ -1,6 +1,6 @@
 # Analytics intelligence
 
-Updated 2027-01-02T07:41:14+00:00 UTC. Posts with numbers: 49 Reels, 15 carousels/photos. Group results are correlations, shrunk toward typical; 'low' confidence can easily be chance.
+Updated 2027-01-02T08:39:12+00:00 UTC. Posts with numbers: 49 Reels, 15 carousels/photos. Group results are correlations, shrunk toward typical; 'low' confidence can easily be chance.
 
 ## People watch, but few follow
 
@@ -146,52 +146,56 @@ Updated 2027-01-02T07:41:14+00:00 UTC. Posts with numbers: 49 Reels, 15 carousel
 
 | Option | Posts | vs typical (shrunk) | 80% range | Confidence |
 |---|---|---|---|---|
-| evening | 1 | 1.01x | 0.69-1.48x | low |
-| midday | 1 | 0.99x | 0.68-1.46x | low |
+| midday | 2 | 1.01x | 0.96-1.06x | low |
+| evening | 1 | 0.99x | 0.94-1.05x | low |
 
 ## Carousels by hook type
 
 | Option | Posts | vs typical (shrunk) | 80% range | Confidence |
 |---|---|---|---|---|
-| myth to bust | 1 | 1.01x | 0.69-1.48x | low |
-| shocking number | 1 | 0.99x | 0.68-1.46x | low |
+| bold claim or hot take | 1 | 1.03x | 0.97-1.09x | low |
+| myth to bust | 1 | 0.99x | 0.94-1.05x | low |
+| shocking number | 1 | 0.98x | 0.92-1.04x | low |
 
 ## Carousels by story structure
 
 | Option | Posts | vs typical (shrunk) | 80% range | Confidence |
 |---|---|---|---|---|
-| myth vs fact | 1 | 1.01x | 0.69-1.48x | low |
-| explainer | 1 | 0.99x | 0.68-1.46x | low |
+| explainer | 2 | 1.01x | 0.96-1.06x | low |
+| myth vs fact | 1 | 0.99x | 0.94-1.05x | low |
 
 ## Carousels by call to action
 
 | Option | Posts | vs typical (shrunk) | 80% range | Confidence |
 |---|---|---|---|---|
-| save | 2 | 1.0x | 0.71-1.41x | low |
+| share or tag a friend | 1 | 1.03x | 0.97-1.09x | low |
+| save | 2 | 0.98x | 0.93-1.03x | low |
 
 ## Carousels by topic
 
 | Option | Posts | vs typical (shrunk) | 80% range | Confidence |
 |---|---|---|---|---|
-| budgeting | 1 | 1.01x | 0.69-1.48x | low |
-| debt and loans | 1 | 0.99x | 0.68-1.46x | low |
+| saving | 1 | 1.03x | 0.97-1.09x | low |
+| budgeting | 1 | 0.99x | 0.94-1.05x | low |
+| debt and loans | 1 | 0.98x | 0.92-1.04x | low |
 
 ## Carousels by objective
 
 | Option | Posts | vs typical (shrunk) | 80% range | Confidence |
 |---|---|---|---|---|
-| educate | 2 | 1.0x | 0.71-1.41x | low |
+| educate | 3 | 1.0x | 0.95-1.05x | low |
 
 ## Carousels by content type
 
 | Option | Posts | vs typical (shrunk) | 80% range | Confidence |
 |---|---|---|---|---|
-| educational | 1 | 1.01x | 0.69-1.48x | low |
-| trend-tied | 1 | 0.99x | 0.68-1.46x | low |
+| trend-tied | 2 | 1.01x | 0.96-1.06x | low |
+| educational | 1 | 0.99x | 0.94-1.05x | low |
 
 ## Carousels by carousel template
 
 | Option | Posts | vs typical (shrunk) | 80% range | Confidence |
 |---|---|---|---|---|
-| spray | 1 | 1.01x | 0.69-1.48x | low |
-| arches | 1 | 0.99x | 0.68-1.46x | low |
+| ribbon | 1 | 1.03x | 0.97-1.09x | low |
+| spray | 1 | 0.99x | 0.94-1.05x | low |
+| arches | 1 | 0.98x | 0.92-1.04x | low |
