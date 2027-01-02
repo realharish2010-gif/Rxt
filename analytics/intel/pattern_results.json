@@ -10,22 +10,12 @@
   "confidence": "low",
   "verdict": "still testing"
  },
- "open-on-something-that-needs-explaining": {
+ "uncannily-specific-moment-viewers-recognise": {
   "reels": 3,
-  "estimate": 1.16,
+  "estimate": 0.97,
   "range80": [
-   0.75,
-   1.81
-  ],
-  "confidence": "low",
-  "verdict": "still testing"
- },
- "each-step-escalates-the-last": {
-  "reels": 1,
-  "estimate": 0.98,
-  "range80": [
-   0.57,
-   1.68
+   0.62,
+   1.5
   ],
   "confidence": "low",
   "verdict": "still testing"
@@ -36,6 +26,36 @@
   "range80": [
    0.64,
    1.89
+  ],
+  "confidence": "low",
+  "verdict": "still testing"
+ },
+ "lead-viewer-to-judge-then-turn-it": {
+  "reels": 1,
+  "estimate": 1.46,
+  "range80": [
+   0.85,
+   2.5
+  ],
+  "confidence": "low",
+  "verdict": "still testing"
+ },
+ "last-moment-turn-flips-the-story": {
+  "reels": 1,
+  "estimate": 1.0,
+  "range80": [
+   0.59,
+   1.72
+  ],
+  "confidence": "low",
+  "verdict": "still testing"
+ },
+ "each-step-escalates-the-last": {
+  "reels": 1,
+  "estimate": 0.98,
+  "range80": [
+   0.57,
+   1.68
   ],
   "confidence": "low",
   "verdict": "still testing"
@@ -70,12 +90,12 @@
   "confidence": "low",
   "verdict": "still testing"
  },
- "uncannily-specific-moment-viewers-recognise": {
+ "open-on-something-that-needs-explaining": {
   "reels": 3,
-  "estimate": 0.97,
+  "estimate": 1.16,
   "range80": [
-   0.62,
-   1.5
+   0.75,
+   1.81
   ],
   "confidence": "low",
   "verdict": "still testing"
@@ -90,25 +110,5 @@
   "confidence": "low",
   "verdict": "still testing"
  },
- "last-moment-turn-flips-the-story": {
-  "reels": 1,
-  "estimate": 1.0,
-  "range80": [
-   0.59,
-   1.72
-  ],
-  "confidence": "low",
-  "verdict": "still testing"
- },
- "lead-viewer-to-judge-then-turn-it": {
-  "reels": 1,
-  "estimate": 1.46,
-  "range80": [
-   0.85,
-   2.5
-  ],
-  "confidence": "low",
-  "verdict": "still testing"
- },
- "updated": "2027-01-02T10:40:02+00:00"
+ "updated": "2027-01-02T11:38:26+00:00"
 }

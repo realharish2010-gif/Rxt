@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "updated_at": "2027-01-02T10:40:02+00:00",
+ "updated_at": "2027-01-02T11:38:26+00:00",
  "counts": {
-  "reel": 49,
+  "reel": 50,
   "feed": 16
  },
  "posts": [
@@ -5606,6 +5606,86 @@
    },
    "compare_at": null,
    "score": null
+  },
+  {
+   "media_id": "18347993506285164",
+   "posted_at": "2027-01-02T10:31:23+00:00",
+   "kind": "reel",
+   "format": "reel",
+   "source": "instagram app",
+   "permalink": "https://www.instagram.com/reel/DhsKtNck1qP/",
+   "hook": "You're investing for your dream home, your child's higher education and a better future. But what happens if an unexpected health emergency interrupts your plan",
+   "topic": null,
+   "cta": "✔️ Have you considered the impact of a medical emergency on your investments?",
+   "genre": null,
+   "style": null,
+   "slot": null,
+   "post_time": null,
+   "duration_s": null,
+   "length_band": null,
+   "angle": null,
+   "trend_format": null,
+   "viral_trend": null,
+   "viral_element": null,
+   "viral_kept": null,
+   "opening": null,
+   "test": null,
+   "idea_score": null,
+   "template": null,
+   "record": "partial",
+   "hook_type": "question",
+   "structure": "explainer",
+   "cta_type": "none",
+   "topic_cluster": "insurance",
+   "objective": "educate",
+   "values": {
+    "1h": 7
+   },
+   "latest_checkpoint": "1h",
+   "latest": {
+    "views": 7,
+    "reach": 3,
+    "likes": 1,
+    "comments": 0,
+    "saved": 0,
+    "shares": 0,
+    "ig_reels_avg_watch_time": 7822,
+    "total_interactions": 1,
+    "ig_reels_video_view_total_time": 31290,
+    "reposts": 0,
+    "reels_skip_rate": 50
+   },
+   "latest_status": {
+    "views": "measured",
+    "reach": "measured",
+    "likes": "measured",
+    "comments": "measured",
+    "saved": "measured",
+    "shares": "measured",
+    "ig_reels_avg_watch_time": "measured",
+    "total_interactions": "measured",
+    "ig_reels_video_view_total_time": "measured",
+    "reposts": "measured",
+    "reels_skip_rate": "measured"
+   },
+   "derived": {
+    "engagement_rate": 0.3333,
+    "saves_per_1k_reach": 0.0,
+    "shares_per_1k_reach": 0.0,
+    "hook_hold": 0.5,
+    "views_per_viewer": 2.33
+   },
+   "legacy": false,
+   "lift": {
+    "1h": {
+     "x": 0.73,
+     "baseline": 10,
+     "n": 13,
+     "log": -0.3184537311185346
+    }
+   },
+   "compare_at": null,
+   "score": null
   }
  ],
  "groups": {
@@ -7685,5 +7765,5 @@
    "audience demographics (under 100 followers)"
   ]
  },
- "updated": "2027-01-02T10:40:02+00:00"
+ "updated": "2027-01-02T11:38:26+00:00"
 }
