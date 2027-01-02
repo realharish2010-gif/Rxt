@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated_at": "2027-01-02T09:38:47+00:00",
+ "updated_at": "2027-01-02T10:40:02+00:00",
  "counts": {
   "reel": 49,
   "feed": 16
@@ -3692,21 +3692,22 @@
    "values": {
     "1h": 16,
     "1d": 92,
-    "3d": 99
+    "3d": 99,
+    "7d": 103
    },
-   "latest_checkpoint": "3d",
+   "latest_checkpoint": "7d",
    "latest": {
-    "views": 99,
-    "reach": 72,
+    "views": 103,
+    "reach": 75,
     "likes": 5,
     "comments": 0,
     "saved": 0,
     "shares": 0,
-    "ig_reels_avg_watch_time": 4610,
+    "ig_reels_avg_watch_time": 4523,
     "total_interactions": 5,
-    "ig_reels_video_view_total_time": 359628,
+    "ig_reels_video_view_total_time": 370900,
     "reposts": 0,
-    "reels_skip_rate": 74
+    "reels_skip_rate": 74.1
    },
    "latest_status": {
     "views": "measured",
@@ -3722,11 +3723,11 @@
     "reels_skip_rate": "measured"
    },
    "derived": {
-    "engagement_rate": 0.0694,
+    "engagement_rate": 0.0667,
     "saves_per_1k_reach": 0.0,
     "shares_per_1k_reach": 0.0,
-    "hook_hold": 0.26,
-    "views_per_viewer": 1.38
+    "hook_hold": 0.259,
+    "views_per_viewer": 1.37
    },
    "legacy": false,
    "lift": {
@@ -3747,10 +3748,16 @@
      "baseline": 60,
      "n": 9,
      "log": 0.49429632181478017
+    },
+    "7d": {
+     "x": 2.06,
+     "baseline": 49.5,
+     "n": 14,
+     "log": 0.7224175628600585
     }
    },
-   "compare_at": "3d",
-   "score": 1.64
+   "compare_at": "7d",
+   "score": 2.06
   },
   {
    "media_id": "18063783587563810",
@@ -4768,9 +4775,10 @@
    "objective": "educate",
    "values": {
     "1h": 13,
-    "1d": 27
+    "1d": 27,
+    "3d": 27
    },
-   "latest_checkpoint": "1d",
+   "latest_checkpoint": "3d",
    "latest": {
     "views": 27,
     "reach": 28,
@@ -4817,9 +4825,15 @@
      "baseline": 56,
      "n": 11,
      "log": -0.7108467576593462
+    },
+    "3d": {
+     "x": 0.49,
+     "baseline": 56,
+     "n": 13,
+     "log": -0.7108467576593462
     }
    },
-   "compare_at": "1d",
+   "compare_at": "3d",
    "score": 0.49
   },
   {
@@ -7671,5 +7685,5 @@
    "audience demographics (under 100 followers)"
   ]
  },
- "updated": "2027-01-02T09:38:47+00:00"
+ "updated": "2027-01-02T10:40:02+00:00"
 }
