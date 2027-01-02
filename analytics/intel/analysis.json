@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated_at": "2027-01-02T06:46:19+00:00",
+ "updated_at": "2027-01-02T07:41:14+00:00",
  "counts": {
   "reel": 49,
   "feed": 15
@@ -3616,16 +3616,17 @@
    "values": {
     "1h": 2,
     "1d": 8,
-    "3d": 12
+    "3d": 12,
+    "7d": 15
    },
-   "latest_checkpoint": "3d",
+   "latest_checkpoint": "7d",
    "latest": {
-    "reach": 12,
+    "reach": 15,
     "likes": 1,
     "comments": 0,
     "saved": 1,
     "shares": 0,
-    "views": 32,
+    "views": 43,
     "total_interactions": 2,
     "profile_visits": 0,
     "profile_activity": 0,
@@ -3646,11 +3647,11 @@
     "reposts": "measured"
    },
    "derived": {
-    "engagement_rate": 0.1667,
-    "saves_per_1k_reach": 83.3,
+    "engagement_rate": 0.1333,
+    "saves_per_1k_reach": 66.7,
     "shares_per_1k_reach": 0.0,
     "visit_rate": 0.0,
-    "views_per_viewer": 2.67
+    "views_per_viewer": 2.87
    },
    "legacy": false,
    "lift": {},
@@ -7496,5 +7497,5 @@
    "audience demographics (under 100 followers)"
   ]
  },
- "updated": "2027-01-02T06:46:19+00:00"
+ "updated": "2027-01-02T07:41:14+00:00"
 }
