@@ -1940,5 +1940,95 @@
     },
     "measured_at": "2027-01-01T13:35:40+00:00",
     "age_days": 3.0
+  },
+  "17921185902589392": {
+    "media_id": "17921185902589392",
+    "posted_at": "2026-12-29T20:59:50+00:00",
+    "permalink": "https://www.instagram.com/reel/Dhi_dqhJkIP/",
+    "caption": "Who in your family says their UPI PIN out loud at the shop? 🐈\nSend this to the one the whole lane can hear.\nSave it for the next shop visit: if someone heard your PIN, change it, and cover the screen when you type.\nFollow RXT for better financial health\n#UPI #IndianMoms #CatsOfInstagram #RelatableIndia #MoneyHabits\n\nEducational content only. This is not personalised financial advice.",
+    "topic": "Saying your UPI PIN out loud at the shop: change it, then cover the screen",
+    "template": "reel",
+    "hook": "Mummy, the cat knows your UPI PIN.",
+    "folder": "2026-12-29_183704",
+    "content_type": "worked example with numbers",
+    "angle": "educational",
+    "slot": "midday",
+    "post_time": "13:00",
+    "local_day": "2026-12-30",
+    "format": "reel",
+    "genre_turn": "proven",
+    "reel_length": "long",
+    "hook_mark": 66.0,
+    "viral_trend": "gojo-hollow-purple-imaginary-mass-on-pets",
+    "viral_element": "visual",
+    "viral_kept": true,
+    "patterns": [
+      "last-moment-turn-flips-the-story",
+      "sudden-petty-meanness-for-a-laugh"
+    ],
+    "reel_genre": "relatable-skit",
+    "reel_visual_style": "cinematic-real",
+    "reel_style_by": "genre",
+    "reel_engine": "blender",
+    "reel_director": "claude",
+    "reel_format": "Relatable skit: an epic anime attack on a cat who does not care",
+    "metrics": {
+      "reach": 128,
+      "saved": 0,
+      "shares": 0,
+      "likes": 2,
+      "comments": 0,
+      "views": 153,
+      "ig_reels_avg_watch_time": 7000
+    },
+    "measured_at": "2027-01-02T07:39:23+00:00",
+    "age_days": 3.1
+  },
+  "17992462466887886": {
+    "media_id": "17992462466887886",
+    "posted_at": "2026-12-29T14:30:43+00:00",
+    "permalink": "https://www.instagram.com/reel/DhiS7W3KZje/",
+    "caption": "Team Kaasu or Team Velli? 🪙\nSame ₹40,000 phone loan + ₹1,00,000 card bill, ₹10,000 a month on both. Kaasu cleared the phone first: ₹39,087 interest. Velli cleared the card first: ₹33,026, so ₹6,061 less.\nExample rates (phone 15%, card 36% a year), card minimum due taken as 5%, phone EMI ₹2,000, no new card spends; fees, tax and rate changes left out.\nFollow RXT for episode 4: no-cost EMI or pay full?\n#RXT #YaaruJeyippa #DebtFree #CreditCard #MoneyTips\n\nEducational content only. This is not personalised financial advice.",
+    "topic": "Two debts, the same ₹10,000 a month: clearing the small phone loan first against clearing the costly card bill first",
+    "template": "reel",
+    "hook": "Same ₹1,40,000 debt",
+    "folder": "2026-12-29_114004",
+    "content_type": "worked example with numbers",
+    "angle": "educational",
+    "slot": "evening",
+    "post_time": "20:00",
+    "local_day": "2026-12-29",
+    "format": "reel",
+    "follow_up_of": "18117185186281353",
+    "series": {
+      "episode": 3,
+      "winner": "velli",
+      "score": {
+        "kaasu": 2,
+        "velli": 1
+      },
+      "next": "no-cost EMI or pay full?"
+    },
+    "reel_length": "own",
+    "patterns": [
+      "open-with-a-bold-claim"
+    ],
+    "reel_genre": "who-wins",
+    "reel_visual_style": "retro-tv",
+    "reel_style_by": "genre",
+    "reel_engine": "blender",
+    "reel_director": "claude",
+    "reel_format": "Yaaru jeyippa? (Who wins?): a debt race on a 90s TV game show, Episode 3",
+    "metrics": {
+      "reach": 129,
+      "saved": 0,
+      "shares": 0,
+      "likes": 5,
+      "comments": 0,
+      "views": 153,
+      "ig_reels_avg_watch_time": 5923
+    },
+    "measured_at": "2027-01-02T07:39:23+00:00",
+    "age_days": 3.0
   }
 }

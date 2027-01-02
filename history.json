@@ -1990,5 +1990,27 @@
     "local_day": "2027-01-01",
     "slot": "evening",
     "post_time": "19:00"
+  },
+  {
+    "day": "2027-01-02",
+    "topic": "Using an annual expense review to build a stress-free travel fund",
+    "template": "spray",
+    "content_type": "general trends",
+    "hook_style": "bold clear statement",
+    "topic_area": "financial goals and planning",
+    "angle": "general trends",
+    "trend": {
+      "id": "gt-google-maps-timeline-2026-how-to-create-your-own-travel-w",
+      "headline": "Annual Travel Timeline Wrapped Reels",
+      "source": "IndulgExpress",
+      "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOakZrc0VrYjFmU01LenVyNHRQMEhSUVZxb19vbGtYOE0yTWxvTVhkeXQyXzRqQXZqN3RaSFZqYXRCMGFfWDROa0ZQclJmZXFDR3dQN29HWDM5c09kSzNzdUxrU0MyUGdfYUQ0cDMwSGZEWnNoU201cldmeUlNOHR1cjl5UVhodFZIeVp0eDNtNDFCOVJEdHhSci1nZjJnbXhXaC0yWGNUbmwzWHRQZDdSczhIU2xmeFZuTkJhQUo0SDJzWm1kZklaMnBESlXSAdoBQVVfeXFMUDh5djBDSUM2SjhfZTJWSU5zM29kU0ZzYmZheG5JdnlyZVVTVW5pdWR1b2J4bDB1RGMyVXRfMUtaV0NwSy00bnY5RnFUdG0zNVNHU0pTTWJ6WkdiTnZIUWZDVHU2U0J5eTkwcS0wT19ER2JMa1E1b3lLajBnUjRtZndYMTdnX3pjTVI3d0FKZDB6bXlhMVhKVWQxMjAzWGR1ZjNFbFNNSW94eUhtdTdqQkswQ3VXU3lqSTlQUnNBTjExQ1kySHA3cG5sbjNVM0RWMXpuRXFRYUpJeXc?oc=5",
+      "published": "2026-12-30T08:23:26+00:00",
+      "format": "general trends"
+    },
+    "hook": "POV: Your bank account just dropped its Annual Wrapped",
+    "format": "carousel",
+    "local_day": "2027-01-02",
+    "slot": "midday",
+    "post_time": "13:00"
   }
 ]

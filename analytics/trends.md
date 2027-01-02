@@ -1,6 +1,6 @@
 # Trend intelligence
 
-Updated 2027-01-01 13:41 UTC. 185 fresh headlines and search trends were read; the ones below passed the safety screen (word blocklist + a Gemini check against the brand rules).
+Updated 2027-01-02 07:41 UTC. 175 fresh headlines and search trends were read; the ones below passed the safety screen (word blocklist + a Gemini check against the brand rules).
 
 > **Notes:**
 > - Feed failed (https://www.rbi.org.in/pressreleases_rss.xml): not well-formed (invalid token): line 1, column 54
@@ -9,55 +9,54 @@ Updated 2027-01-01 13:41 UTC. 185 fresh headlines and search trends were read; t
 
 | Relevance | Post type | Topic area | Angle | Story |
 |---|---|---|---|---|
-| 5/5 | news content | money habits and mindset | Understanding your basic banking rights and consumer safeguards regarding fraud compensation, alerts, and recovery agent behavior. | [RBI new rules from today: Cyber fraud compensation, recovery agents, SMS alerts and more - CNBC TV18](https://news.google.com/rss/articles/CBMiyAFBVV95cUxNZTVsTVJUVVg5dF93M3Q1cUY4dEwzZU5qdEQ5RXl1a3R3T0hEcFhSN1Uzd3lnLW9QN1plQjFuWndYekRMXzF3ZmVTWmhNUHpLejQ0N0xPREdpQy1ZckhrZTVjRDExWWpjZnlpeWt4T0dGYTNmNjRRWTA5Ri1IOF9tTVc4ekliMTU4OEZmT2I1dmk0ZXdSYjJiZlhQT2xuOTFudFhXZGp3bVdNWTBLY0lpMXExU3JMVzZzdVdVb2xBMjJTRUlESEVQQ9IBzgFBVV95cUxOVk5lOFA2aEhiYlg2THBQS2FDTC10VDhPRkphakp5eVpaSkYzczdQUXlwVXNkXzNpbUZuWlV2alZCazJqY0wwdVZ1R3E5Y1QyNnlnZHpGMTg1MzBTaWZ0N01qWnJQWFpIZzlqaFVNaHVybE52dmtuc3BYUEFOZUdycFE3eWxyWGtxN3lsWTR3cDFPdU5tWnQ1cWZkZ1ZPekNPSUxZOENkOWhBMUhLYmRVM0JzRU5PbUNaRGRZbG54c3U0TGxoc21uTDJXN3prZw?oc=5) |
-| 4/5 | lesson | saving | How deposit insurance works to protect everyday bank savings and what everyday account holders should understand about safety limits. | [Cyber Attacks On Indian Banks: Does DICGC Insurance Protects Your Deposits? - NDTV Profit](https://news.google.com/rss/articles/CBMixAFBVV95cUxNNnJ6aTRYYnR3eHpzLXRzWTNqM2dLS2ZTaDMybnB1V0dNeWZrSy1kM2NvTUUxd2ZQSFc0UlBpclRnTTNwZ1EwU2N0SzJ0cmluSzBfTzIzLXhRZ2I5dHJyS01PbHlYaFRfWG5NVzZpMTdVdmxUZWZyRXZBY1YzN25mczRHMzJ6RzFJNWVBbndsUjhRakVUMnJvdWRlNjh5UmlvQmVOa2hEbEZHN3Q5VmJVeWtOSnFqOUJaUVJmd091TVUzSHY30gHMAUFVX3lxTE9KYXBSS0hUcG5BUlhqaDRmMm9DeEsxazl2b0JPNVhBVzhPV2RGaHdZUXBTUHVCQl9hVG5zajRZTU1OUjEtQnQ0SjFpTklJcHNvY1R3QmlubWNHbDU2RkNjSVh0alotWHNCX1JBRjJRWGE5aFFrRVlnT2o3dHZHRWtHS0Y3azVDNF8yUldVTHhhZ2RfeUNyc3k5b2NpcW15TmhRSEV3dEJtcktNb2pTWnNZenAxcFlTUlh0VmZhY3lmYTRGRDVLTC1WeDh6Rw?oc=5) |
-| 4/5 | lesson | insurance basics | Key factors to review before switching a health policy so you understand how premium changes and waiting periods affect your coverage. | [Want To Switch Health Insurance: What It Costs, Your New Premium — Key Things To Know - NDTV Profit](https://news.google.com/rss/articles/CBMi1AFBVV95cUxNd2d4eFAxMFFteDlDRzVqeUVPZ0J5RlQ5Mk92RXRtTkxUVDZHQVpUNFRSNWlxQWFWR1JIbzIwTDB3UHg1TXlXd3lxWm1FZGJsbUg1NnBjNWZHREpHTVJUNWFWOURDOTc1ZGlTaGhIWENRZ25KS20wZW1KOS1mNFZYSDVsZDlWejVOb0RBU1JfNGVZRlpkZXdkQ3p2WUhvUkNlaGpzNzVYb1ZVT0xtdWVtd3lfUGRQSzBubDNqN051Q2g3cVpyc3RXZEIzSlFXYzhNQUFGY9IB3AFBVV95cUxQSGZvMTF5c0hsekd2WG9Gd2RLTHZSY2VjX2RTZG94Y0lQTWtJMTk5YnFlVWpDZjFEWXNwRE5WdU9PdVR1a3ozbV9GR2pWREJrSXdyb2tOUTE0VmNkS0k2ZDd4UE1OZHF1bkRHNXVqN1M5dlIzU0FHbDl3UWNGSWpPTDFNZFV4bEwzQVVnbXF3SnJ0dno2bmNxSmxJUjdhNW5pVU9PQmdsRVFnLWtfSGhFbFgwSUZRemNqSjhKdnRrbDFhaXRJZFhwWEUxZkhOd09fd2dwMUV2RUdmNldC?oc=5) |
-| 4/5 | lesson | credit | Why an annual review of your credit card terms and charges helps prevent unnecessary fees and supports a healthy credit profile. | [Credit Card Rules 2027: Changes In Rewards, Charges And Benefits To Watch - NDTV Profit](https://news.google.com/rss/articles/CBMiwgFBVV95cUxPejQ2Vl85UGNCT1dzRERlNEREYmZyclBqZFJ5RGJBajd5djEwMzJ3aE85Z0VPOE9tQ1JRZWhrcEZTQnhGNHoyX1Qwd3Q5Y3RMNEtJcWJRVmZoWnpvNzd0U1lWWVB3RUY0MmFYeUplbGN6VVdOcEstYWRJaURtTDd3RzJWMG1KOWdOcnByaU1lRk9FaG92eFRDWFdaZEVLV0NQU0kxWlZUcE1wcXNCYXRyMWphRFU1RU5lN1dBRjBRRDdWd9IBygFBVV95cUxQRFpja193bk5nREtVM3pYYnEtYkNVekw4UnljRHRpdEJJYmVkbDBhTlNicDJPblRnWm50WnpqRmpIWUxOUWgzN1ZXX1Z1aWxwYmFhZmxjTy05V1dONUVKZUFnanFxdUhyYVRWYk91bVk3WTV2elJ3c054MnR5cXdwTUF1QnlPelJ3bW9LTVd2SVZMMC1BZmVfbGlXUlRoSTJLTXlfUmNwRXM5VzZpQ1VXU2NxU1NDdzN0cHcxZFZWSkc3X1dHMlZyQmNn?oc=5) |
+| 4/5 | lesson | credit | How consistently building a strong credit score can lower your borrowing costs over time. | [CIBIL score: How a 10-point rise can save lakhs in loan interest - Business Standard](https://news.google.com/rss/articles/CBMi2gFBVV95cUxOVHZuQnNmOExjcWQ0bEJwOUZYNzdZTEdrbW12bFRVN2Z6Rnh5ZnJ0cERlWmxUbVg0Y21wclY3bDREOTJCc1k4YlZVVHpQLUUwSko5ODdtRjl2RWF3SFhIT0p4ZEpTaUN2NzdnYVZZa0FMOEJHWUxDMWI1b0NfUndFMTVUNEZzZzRaRGhGemtRMlV4SWdsWFROM1BlWjNuMUhjMENxdEk1WGtDQjhJUDZ4TmxOU2RrVWM2Tm1pZjdMVkFCUXJaY2o5eUhORVBVb0ZLdzB2R1pleUR0Z9IB3wFBVV95cUxQNTRXQ2lELW5jMGxEaGRsYnp1VzN4cGhoUHFVWUtLZWljcjVvaGtFalp5YkZEbHVXNEF6a3p5QWxWOEtkOURMZFNTZkQwbFBjQ3JUc191aW9uOFRkdUo4MFNjbEhjSDVIQlhUNFE4bHNaNjN5YmFDNlNzX0dyZ0IzNzAyVnpxN2h3MXJMZGo0cE84SkVqSVdFanFrZXItYmlRVDl5UGo4R3Y4eUpTU1dLY0tYcDNUUVhyYmpwZFZkYWx5RnFaQzlUTTBlazc5cGZGMGxpVjQ0aTRRUmh1c0o4?oc=5) |
+| 4/5 | lesson | debt | How benchmark lending rate adjustments impact your loan tenure and monthly EMI payments. | [PNB, Bank of India, Indian Bank revise MCLR rates; check new lending rates - CNBC TV18](https://news.google.com/rss/articles/CBMiygFBVV95cUxPUlY1cUZzdnJYSzlOeFZEeWtKb2FnelVqZkpia19LdHNBbTVMbzhkZlBmZURHM2RUdnBHX3A1WGRtOGhMaUtzNnJVSjAtbGZXQW1ZaldxVHZ6QmRPU2Q4cFFHa2pHbm56WUhrU1EzMGl1b1dpS2hfbWVZVWE2Zm5KZWs2bHBrQkdCVGxBbko1WGgyVU92ZERSSWFtRU41Z1hLd3BXMHMyU2d4cDNaTUd5azVYOGxtZG9HVFBWS0lvaElxMnJpcXgtbGln0gHPAUFVX3lxTE5HRkM0SlNlWkw4Q25wVWNUb19qbndNVGNheVltYTF0UWhjODgwUVR0QURrdjJkR3FLQVM4R1RoU0Q2ZUdfVDE0S0RYNXlMSlM5MnB3OHBIQzh0WG0wUTBJdU5zdHZ3RUxhNndnRUh2Zm1ScnpERGQ4WjhLM3NUQzd4OENPX256dUFJNVZHdUsxNGI4bWRfZi1RZHRBWnRnbXZNWDJWTXBoYllHVlF1MmNBNlJfdEJEVGR1eW1UVnhSRzRWaktvemZZZG9XcjZCcw?oc=5) |
+| 4/5 | lesson | insurance basics | Essential checklist to review before switching health insurance policies so you do not lose critical coverage benefits. | [Want To Switch Health Insurance: What It Costs, Your New Premium — Key Things To Know - NDTV Profit](https://news.google.com/rss/articles/CBMi1AFBVV95cUxNd2d4eFAxMFFteDlDRzVqeUVPZ0J5RlQ5Mk92RXRtTkxUVDZHQVpUNFRSNWlxQWFWR1JIbzIwTDB3UHg1TXlXd3lxWm1FZGJsbUg1NnBjNWZHREpHTVJUNWFWOURDOTc1ZGlTaGhIWENRZ25KS20wZW1KOS1mNFZYSDVsZDlWejVOb0RBU1JfNGVZRlpkZXdkQ3p2WUhvUkNlaGpzNzVYb1ZVT0xtdWVtd3lfUGRQSzBubDNqN051Q2g3cVpyc3RXZEIzSlFXYzhNQUFGY9IB3AFBVV95cUxQSGZvMTF5c0hsekd2WG9Gd2RLTHZSY2VjX2RTZG94Y0lQTWtJMTk5YnFlVWpDZjFEWXNwRE5WdU9PdVR1a3ozbV9GR2pWREJrSXdyb2tOUTE0VmNkS0k2ZDd4UE1OZHF1bkRHNXVqN1M5dlIzU0FHbDl3UWNGSWpPTDFNZFV4bEwzQVVnbXF3SnJ0dno2bmNxSmxJUjdhNW5pVU9PQmdsRVFnLWtfSGhFbFgwSUZRemNqSjhKdnRrbDFhaXRJZFhwWEUxZkhOd09fd2dwMUV2RUdmNldC?oc=5) |
 
 ## General trends
 
-130 popular non-finance trends were read (Google Trends, entertainment / sport / tech news, Wikipedia most-read); these passed the stricter screen (no tragedy, crime, illness, politics, religion or gossip) and fit RXT in a fun way.
+120 popular non-finance trends were read (Google Trends, entertainment / sport / tech news, Wikipedia most-read); these passed the stricter screen (no tragedy, crime, illness, politics, religion or gossip) and fit RXT in a fun way.
 
 | Popular | Fun fit | Topic area | Trend | Link to money | Hook idea |
 |---|---|---|---|---|---|
-| 4/5 | 5/5 | financial goals and planning | [Year-End Travel Recap Reels](https://news.google.com/rss/articles/CBMihgJBVV95cUxNTTBCa1VtV0h4dUxGU2dRTUJPejdjMTBlYVhaUEtwZ29ZczVDOU8zc3dUaDVmN3gyZlFvTldIcVVIQVNjcUZMa2dNUXkyam9qSFVVYTBoaVlZXy1KWVlac2JROXFWRVZMcU9XdFMtTFVSOVVZalVYVFk4R0JKZXNUWG5Od3N4QVQ2ZUgxc1hQSExONFM2UVo0TlN3dnhkVWFhaVJHNHN5Vm9JczdMZEwyVlhBWWVNWUJTTjlWWU1xTXJzMzBQaTQzM3ctbGh3S0hYZ1BsTElaVGVSdG9pZzRweFQtV1cxXzBNMlZsSkZoVG9tWldXTWdib1M3VjdSTEVkdVktYUt30gGLAkFVX3lxTE9GeVpTY3NEN0lrZWJCYllfQW44NGF2d19VMzJtaklnLW41cWwwd2ZVWDJlYWU4YzQ5eGt6WjFVVGlGYU82d2hxOVFMUGkyNWw2dXVvYUNIUXV3RmVEX2RUVWFvSXNiVmNxcm0xcGswV3ZLMnBJYkxrODlUVnZGcTU5ZDg4SG1jSVk2a09XeXd3V25HVU1jaFZlVUk1bktRTHFzWUx5YWRWVU1aekFhdXd6YV8zeS1OZFAyazRWZnNZSWxjRlFUZEswZkh1M2hZdmt0Njdyci1wM2R2VDVNLW5vZjB0WXpINUttbFQwbGI4V0VSMXNiVmhhaVNyU0E4NlBYWjFFUEZOODh5VQ?oc=5) | Watching travel recap reels inspires wanderlust, but setting up a simple sinking fund now makes your next getaway completely guilt-free. | Love travel recaps? Plan your next trip guilt-free |
-| 4/5 | 5/5 | money habits and mindset | [Year-End Social Media Wrapped](https://news.google.com/rss/articles/CBMirgFBVV95cUxPN1A1eFhyYVVmWThvTklheGM1OTFsaXVnby0welIxT1BHZFVJVm1sQlMzdUs1eHEwdUJsdG4wN1NvS3pzLTIyRTVwc3dBUE8zeG1sZVZsNVVHeFZRdEpNU1lLb0xnN3pJREppSWVwUTlyTDN2c3NzQWM1VF9LRFh1OE9kaFpWMktqekg2U29aalRDOWFTbU9kOUdtbGMwVW00TUs1czdBeTUzRmZ0SnfSAbsBQVVfeXFMT1l6eFlxdWM2blMtSmFOT09yS0FhakUxbUpva2JSbDFnLVZNTXpscFJrVWJsTS01UXV4WVZ1ZlpoUnktQmxadDB5dVdvQ2paM1FJM0g3aU9tb1ItZVpEUDhBeGMwX0xDMFlxWHdURjdUdXVWUW1HN3pQSmdnNlA0UnZtVnFfOUYtZ3dUQnFNaTlDRHpXaVNiZndzeUthTmxDek5IVUdtQTFpaGUzM2VEM0VEX3hVVE5lQWRYaw?oc=5) | Just like rounding up your favourite internet moments, doing a quick recap of your spending shows which expenses actually brought you happiness. | What if your bank account had a yearly wrapped? |
-| 4/5 | 4/5 | budgeting | [New Smartphone Launch Season](https://news.google.com/rss/articles/CBMieEFVX3lxTE9jd3IyaHhUNGpMYjZDRFFiM2pwOGRHZEsyanRMN0s5eVV6NGF1UUo5SXhldk1IRWRES3plQVl3a0JuU1VwUi1Qb2xPaGZmSmZoSEZ3TU5pUlZiM1RTUDZPS1o1U3EzVXBHUzc1U1BKNHpVdXIxNVc5Yg?oc=5) | The urge to buy the newest phone is tempting, but applying a waiting period helps you budget for intentional upgrades instead of impulse purchases. | New smartphone launches vs your current bank balance |
+| 4/5 | 4/5 | financial goals and planning | [Annual Travel Timeline Wrapped Reels](https://news.google.com/rss/articles/CBMizAFBVV95cUxOakZrc0VrYjFmU01LenVyNHRQMEhSUVZxb19vbGtYOE0yTWxvTVhkeXQyXzRqQXZqN3RaSFZqYXRCMGFfWDROa0ZQclJmZXFDR3dQN29HWDM5c09kSzNzdUxrU0MyUGdfYUQ0cDMwSGZEWnNoU201cldmeUlNOHR1cjl5UVhodFZIeVp0eDNtNDFCOVJEdHhSci1nZjJnbXhXaC0yWGNUbmwzWHRQZDdSczhIU2xmeFZuTkJhQUo0SDJzWm1kZklaMnBESlXSAdoBQVVfeXFMUDh5djBDSUM2SjhfZTJWSU5zM29kU0ZzYmZheG5JdnlyZVVTVW5pdWR1b2J4bDB1RGMyVXRfMUtaV0NwSy00bnY5RnFUdG0zNVNHU0pTTWJ6WkdiTnZIUWZDVHU2U0J5eTkwcS0wT19ER2JMa1E1b3lLajBnUjRtZndYMTdnX3pjTVI3d0FKZDB6bXlhMVhKVWQxMjAzWGR1ZjNFbFNNSW94eUhtdTdqQkswQ3VXU3lqSTlQUnNBTjExQ1kySHA3cG5sbjNVM0RWMXpuRXFRYUpJeXc?oc=5) | Looking back at your annual travel map is satisfying, and taking that same look at your annual expenses gives you the exact clarity needed to plan your next holiday stress-free. | If your bank account got an annual wrapped |
+| 4/5 | 4/5 | budgeting | [Blockbuster Box Office Craze](https://news.google.com/rss/articles/CBMiYkFVX3lxTE1XUTA0aEVuWk80c2Jka3NKQ3paY19rcjZMdENWY1B1SHNKUnpkWm9GOGpjREJycHl1al9SNGZvWGx4ZnFhS1ZfVEZnc0ZiUE1QbTBXRWx4Wk1aQlBrYjJVWnpB?oc=5) | Joining the crowd for the newest big-screen release is exciting, and keeping a dedicated fun bucket in your monthly budget lets you buy the tickets without any financial regret. | Budgeting for weekend movie plans without the guilt |
+| 3/5 | 4/5 | money habits and mindset | [Next-Gen Smartphone Leaks](https://news.google.com/rss/articles/CBMi1gFBVV95cUxOcTNzWnZVN1E3ajN2UFBVMjY2V21QZ21YVlM1bHRHanpKWk1UcmNncGhoQkh0eHRPUk1hbHBqa2psbGFYSXZnRVRXemI4WS1ya1lXbjRYekVCVWs3ZXh2eExEbWVCZ1NfcFQ3SjNPLV9xNEwxRC0xWldsemswb043bUI5ckNLeldmaEk1WURzM18tNkctcUw2V1g3MFJKcUlqa0pxZXJvaThoLXduLUN6X0I3d1RKREkweUNYbHpUcC0xXzc4YWs3QUZsaGlCNUFpUG5IMzdR?oc=5) | New device rumors can make upgrading feel urgent, but applying a 30-day cooling-off rule helps differentiate between genuine lifestyle needs and shiny gadget hype. | When every new phone leak tempts your wallet |
 
 ## What is working for similar accounts
 
-From 150 public posts (5 competitor accounts), 44 are outperforming (at least 1.5x their account's median engagement).
+From 150 public posts (5 competitor accounts), 48 are outperforming (at least 1.5x their account's median engagement).
 
-- **Content type:** simple explainer (22), quick rule of thumb (1), worked example with numbers (1)
-- **Hook style:** bold clear statement (17), surprising but true fact (3), relatable everyday situation (2), number or list (1), direct question (1)
-- **Topic area:** money habits and mindset (4), financial goals and planning (1)
-- **Format:** carousel (12), reel (21), single image/video (11)
-- **Hours (IST) that show up more than once:** 0, 8, 9, 10, 11, 13, 16, 17, 19, 20
+- **Content type:** simple explainer (23), common mistakes to avoid (1)
+- **Hook style:** bold clear statement (15), surprising but true fact (4), relatable everyday situation (3), direct question (2)
+- **Topic area:** debt (1), financial goals and planning (1), money habits and mindset (1), saving (1)
+- **Format:** carousel (14), reel (21), single image/video (13)
+- **Hours (IST) that show up more than once:** 8, 9, 10, 11, 13, 16, 17, 18, 19, 20, 21
 
 Patterns:
-- States key incident clearly to report unfolding news event directly
-- Visual callout paired with an impressive population statistic creates intrigue
-- Direct quote headline creates immediate political interest and momentum
-- Visual prompt sets location and captures celebratory atmosphere instantly
-- Highlights an unusual annual tradition to capture immediate local curiosity
-- Brief and direct holiday greeting builds community engagement
-- Visual tag anchored by location and notable cultural gathering
-- Provocative short title evokes curiosity about an unseen systemic issue
+- Highlights an unusual law enforcement strategy using trending cultural slang
+- Dramatic exposes promise hidden truths behind a familiar consumer industry
+- Opens with a staggering financial loss to create an immediate cautionary tale
+- Celebrity politician narrative framed around cultural roots and traditions
+- Aggressive ultimatum hook creates instant tension and political curiosity
+- Urgent real-world news alert hooks viewers via current events impact
+- Alliterative energetic summary sets an appreciative event recap tone
+- Teases behind-the-scenes insider journey of a key company builder
 
 | Post | Account | vs typical | Opening line |
 |---|---|---|---|
-| [FEED](https://www.instagram.com/p/DhpIUB4AM7s/) | moneycontrolcom | 12.79x | Police personnel on night duty in Kalaburagi, Karnataka celebrated New Year 2027 by cutting a cake at Sardar Vallabhbhai |
-| [REELS](https://www.instagram.com/reel/DhouD8hgkii/) | moneycontrolcom | 9.46x | #WATCH / A dazzling drone display lit up the night sky as the sprawling Chinese city welcomed 2027. Once China’s wartime |
-| [FEED](https://www.instagram.com/p/DhowTFcsvbi/) | moneycontrolcom | 8.09x | Day will come soon when POK is a part of India again: Ashwini Vaishnaw |
-| [REELS](https://www.instagram.com/reel/Dhn3bgRjY31/) | moneycontrolcom | 7.42x | #WATCH / Bengaluru, Karnataka / Large crowds gather around MG Road, Brigade Junction, Church Street and Ashok Nagar on N |
-| [REELS](https://www.instagram.com/reel/DhpBNqoylvS/) | economictimes | 7.04x | #MumbaiLocal train motormen sound horns in unison at midnight to welcome 2027, an iconic annual tradition 🔗 https://tiny |
-| [REELS](https://www.instagram.com/reel/Dhn4D-fxuFT/) | economictimes | 6.36x | The Economic Times wishes you a very Happy New Year  |
-| [REELS](https://www.instagram.com/reel/Dhn5jBIkVmz/) | moneycontrolcom | 6.22x | #WATCH / Tirupati, Andhra Pradesh / A huge crowd of devotees thronged the Tirumala Venkateswara Temple to offer prayers  |
-| [REELS](https://www.instagram.com/reel/Dg7vhQ1tUvm/) | labourlawadvisor | 5.27x | Dark Reality of Diagnostic Industry |
-| [REELS](https://www.instagram.com/reel/DhIgFzAt53N/) | labourlawadvisor | 4.8x | PM ho yaa CM, 30 Din mai Kursi Jaayegi |
-| [FEED](https://www.instagram.com/p/DgPvTmOiN-x/) | zerodhaonline | 4.66x | In the latest episode of The Back Office, we sit down with vishnus.jpg, one of the earliest members of Zerodha’s tech te |
-| [FEED](https://www.instagram.com/p/DgzBfShjeLc/) | labourlawadvisor | 4.65x | Cricket, cinema, creators, conversations and some great music! ✨ |
-| [FEED](https://www.instagram.com/p/DhnffR6DSU2/) | economictimes | 4.13x | #LinkInBio / Some flights are about to pull off a time-travel trick / A few lucky travellers will get to celebrate the N |
+| [FEED](https://www.instagram.com/p/DhpvnsHBn2o/) | moneycontrolcom | 10.85x | Mumbai Police are learning the language of Gen Z for an unusual reason: to identify drug trafficking networks allegedly  |
+| [REELS](https://www.instagram.com/reel/Dg7vhQ1tUvm/) | labourlawadvisor | 5.88x | Dark Reality of Diagnostic Industry |
+| [FEED](https://www.instagram.com/p/Dhpt9kShmln/) | moneycontrolcom | 5.67x | A 29-year-old man from Delhi has taken to Reddit seeking help after claiming to have lost nearly Rs 60 lakh through trad |
+| [FEED](https://www.instagram.com/p/Dhrb5I8P-42/) | moneycontrolcom | 5.51x | #InPics / Indian-origin US politician Vivek Ramaswamy visited Kerala’s famed Guruvayur Sri Krishna Temple with his famil |
+| [REELS](https://www.instagram.com/reel/DhIgFzAt53N/) | labourlawadvisor | 5.38x | PM ho yaa CM, 30 Din mai Kursi Jaayegi |
+| [FEED](https://www.instagram.com/p/DhrZksiDfEi/) | economictimes | 5.37x | [#LinkInBio] Emirates suspends check-in for Dubai departures as fresh strikes hit the region / United Arab Emirates-base |
+| [FEED](https://www.instagram.com/p/DgzBfShjeLc/) | labourlawadvisor | 5.18x | Cricket, cinema, creators, conversations and some great music! ✨ |
+| [FEED](https://www.instagram.com/p/DgPvTmOiN-x/) | zerodhaonline | 4.64x | In the latest episode of The Back Office, we sit down with vishnus.jpg, one of the earliest members of Zerodha’s tech te |
+| [FEED](https://www.instagram.com/p/DhrSUGth2Uf/) | moneycontrolcom | 4.62x | OpenAI CEO Sam Altman and his husband Oliver Mulherin have welcomed their third child, according to a family announcemen |
+| [REELS](https://www.instagram.com/reel/DhrffsukSF0/) | moneycontrolcom | 4.6x | #WATCH 🎥 / A JetBlue Airbus A320 made an emergency landing at Fort Lauderdale-Hollywood International Airport after its  |
+| [FEED](https://www.instagram.com/p/DhqHAJsDYeA/) | economictimes | 4.16x | #LinkInBio /  Dunkin' shuts its doors in India / Jubilant FoodWorks Ltd (JFL) has shut down all Dunkin’ stores in India  |
+| [FEED](https://www.instagram.com/p/DfZJINVOFTI/) | zerodhaonline | 4.0x | This festive season, gift stocks, ETFs, or mutual funds to your loved ones.😀 |
 
 The bot uses these as hints when it tests something new (see analytics/report.md); our own results always outrank them.
 
@@ -65,11 +64,11 @@ The bot uses these as hints when it tests something new (see analytics/report.md
 
 Instagram has no API for trending audio, and carousels posted through the API cannot carry music, so the bot cannot pick or add audio. To use it by hand: in the Instagram app, tracks with a small upward arrow in the Reels audio picker are trending. The Reels below are outperforming right now; open them to see which audio they use.
 
-- [moneycontrolcom](https://www.instagram.com/reel/DhouD8hgkii/) (9.46x typical)
-- [moneycontrolcom](https://www.instagram.com/reel/Dhn3bgRjY31/) (7.42x typical)
-- [economictimes](https://www.instagram.com/reel/DhpBNqoylvS/) (7.04x typical)
-- [economictimes](https://www.instagram.com/reel/Dhn4D-fxuFT/) (6.36x typical)
-- [moneycontrolcom](https://www.instagram.com/reel/Dhn5jBIkVmz/) (6.22x typical)
-- [labourlawadvisor](https://www.instagram.com/reel/Dg7vhQ1tUvm/) (5.27x typical)
-- [labourlawadvisor](https://www.instagram.com/reel/DhIgFzAt53N/) (4.8x typical)
-- [economictimes](https://www.instagram.com/reel/DhpA_XUygC2/) (3.45x typical)
+- [labourlawadvisor](https://www.instagram.com/reel/Dg7vhQ1tUvm/) (5.88x typical)
+- [labourlawadvisor](https://www.instagram.com/reel/DhIgFzAt53N/) (5.38x typical)
+- [moneycontrolcom](https://www.instagram.com/reel/DhrffsukSF0/) (4.6x typical)
+- [economictimes](https://www.instagram.com/reel/DhqDUMmSqTO/) (3.07x typical)
+- [labourlawadvisor](https://www.instagram.com/reel/DhA6uWFtsq-/) (2.99x typical)
+- [labourlawadvisor](https://www.instagram.com/reel/DhNyuiehr3u/) (2.71x typical)
+- [labourlawadvisor](https://www.instagram.com/reel/DgsNh-bKRZY/) (2.58x typical)
+- [economictimes](https://www.instagram.com/reel/DhrkUqASetK/) (2.49x typical)
