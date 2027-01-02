@@ -1,9 +1,9 @@
 {
  "schema": 1,
- "updated_at": "2027-01-02T08:39:12+00:00",
+ "updated_at": "2027-01-02T09:38:47+00:00",
  "counts": {
   "reel": 49,
-  "feed": 15
+  "feed": 16
  },
  "posts": [
   {
@@ -5511,6 +5511,87 @@
    },
    "compare_at": null,
    "score": null
+  },
+  {
+   "media_id": "17985359909923109",
+   "posted_at": "2027-01-02T07:52:42+00:00",
+   "kind": "feed",
+   "format": "carousel",
+   "source": "bot",
+   "permalink": "https://www.instagram.com/p/Dhr4l9xD8s0/",
+   "hook": "POV: Your bank account just dropped its Annual Wrapped",
+   "topic": "Using an annual expense review to build a stress-free travel fund",
+   "cta": "Save this for later and share it with someone who needs it.",
+   "genre": null,
+   "style": null,
+   "slot": "midday",
+   "post_time": "13:00",
+   "duration_s": null,
+   "length_band": null,
+   "angle": "general trends",
+   "trend_format": null,
+   "viral_trend": null,
+   "viral_element": null,
+   "viral_kept": null,
+   "opening": null,
+   "test": null,
+   "idea_score": null,
+   "template": "spray",
+   "record": "partial",
+   "hook_type": "pov",
+   "structure": "pov scenario",
+   "cta_type": "save",
+   "topic_cluster": "budgeting",
+   "objective": "educate",
+   "values": {
+    "1h": 4
+   },
+   "latest_checkpoint": "1h",
+   "latest": {
+    "reach": 4,
+    "likes": 0,
+    "comments": 0,
+    "saved": 0,
+    "shares": 0,
+    "views": 12,
+    "total_interactions": 0,
+    "profile_visits": 1,
+    "profile_activity": 0,
+    "follows": 0,
+    "reposts": 0
+   },
+   "latest_status": {
+    "reach": "measured",
+    "likes": "measured",
+    "comments": "measured",
+    "saved": "measured",
+    "shares": "measured",
+    "views": "measured",
+    "total_interactions": "measured",
+    "profile_visits": "measured",
+    "profile_activity": "measured",
+    "follows": "measured",
+    "reposts": "measured"
+   },
+   "derived": {
+    "engagement_rate": 0.0,
+    "saves_per_1k_reach": 0.0,
+    "shares_per_1k_reach": 0.0,
+    "visit_rate": 0.25,
+    "visit_to_follow": 0.0,
+    "views_per_viewer": 3.0
+   },
+   "legacy": false,
+   "lift": {
+    "1h": {
+     "x": 1.25,
+     "baseline": 3,
+     "n": 9,
+     "log": 0.22314355131420976
+    }
+   },
+   "compare_at": null,
+   "score": null
   }
  ],
  "groups": {
@@ -7309,7 +7390,7 @@
    "id": "visits_to_follows",
    "name": "Profile visits turning into follows",
    "status": "not enough data",
-   "note": "Instagram gives profile visits per post only for carousels and photos; 5 so far, needs 20"
+   "note": "Instagram gives profile visits per post only for carousels and photos; 6 so far, needs 20"
   },
   {
    "id": "audience_fit",
@@ -7590,5 +7671,5 @@
    "audience demographics (under 100 followers)"
   ]
  },
- "updated": "2027-01-02T08:39:12+00:00"
+ "updated": "2027-01-02T09:38:47+00:00"
 }

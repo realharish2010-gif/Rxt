@@ -2,9 +2,9 @@
  "schema": 1,
  "sources": {
   "content": {
-   "last_try": "2027-01-02T08:38:57+00:00",
-   "last_ok": "2027-01-02T08:38:57+00:00",
-   "note": "93 posts on record, 18 updated"
+   "last_try": "2027-01-02T09:38:46+00:00",
+   "last_ok": "2027-01-02T09:38:46+00:00",
+   "note": "93 posts on record, 11 updated"
   },
   "backfill": {
    "last_try": "2026-12-13T05:15:50+00:00",
@@ -12,13 +12,13 @@
    "note": "97 legacy readings added"
   },
   "analysis": {
-   "last_try": "2027-01-02T08:39:12+00:00",
-   "last_ok": "2027-01-02T08:39:12+00:00",
-   "note": "64 posts analysed, 1 findings"
+   "last_try": "2027-01-02T09:38:47+00:00",
+   "last_ok": "2027-01-02T09:38:47+00:00",
+   "note": "65 posts analysed, 1 findings"
   },
   "learning": {
-   "last_try": "2027-01-02T08:39:13+00:00",
-   "last_ok": "2027-01-02T08:39:13+00:00",
+   "last_try": "2027-01-02T09:38:47+00:00",
+   "last_ok": "2027-01-02T09:38:47+00:00",
    "note": "50 Reels, 0 changes"
   },
   "tagging": {
@@ -37,8 +37,8 @@
    "note": "6 open"
   },
   "instagram": {
-   "last_try": "2027-01-02T08:38:59+00:00",
-   "last_ok": "2027-01-02T08:38:59+00:00",
+   "last_try": "2027-01-02T09:38:47+00:00",
+   "last_ok": "2027-01-02T09:38:47+00:00",
    "note": "1 readings, 2 calls",
    "calls_last_run": 2,
    "paused_until": null
@@ -50,5 +50,5 @@
    "error": "tiktok scout: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.g; instagram scout: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exc"
   }
  },
- "updated": "2027-01-02T08:39:13+00:00"
+ "updated": "2027-01-02T09:38:47+00:00"
 }
