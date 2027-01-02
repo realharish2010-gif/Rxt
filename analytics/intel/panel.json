@@ -65,12 +65,12 @@
    "by": "start",
    "added": "2026-12-23T12:39:56+00:00",
    "firsts": 0,
-   "last_read": "2026-12-23T14:01:50+00:00",
-   "reads": 1,
+   "last_read": "2027-01-02T02:39:23+00:00",
+   "reads": 2,
    "files": 12,
    "videos": 16,
-   "followers": 4413784,
-   "hits": 1
+   "followers": 4401572,
+   "hits": 2
   },
   "zakirkhan_208": {
    "niche": "comedy",
@@ -239,13 +239,13 @@
    "niche": "magic and tricks",
    "by": "start",
    "added": "2026-12-23T12:39:56+00:00",
-   "last_read": "2026-12-30T06:09:39+00:00",
-   "reads": 5,
-   "files": 19,
+   "last_read": "2027-01-02T02:39:18+00:00",
+   "reads": 6,
+   "files": 18,
    "videos": 25,
-   "followers": 26793078,
+   "followers": 26982382,
    "firsts": 0,
-   "hits": 4
+   "hits": 5
   },
   "juliusdein": {
    "niche": "magic and tricks",
@@ -288,12 +288,12 @@
    "by": "start",
    "added": "2026-12-23T12:39:56+00:00",
    "firsts": 0,
-   "last_read": "2026-12-28T09:09:25+00:00",
-   "reads": 2,
-   "files": 13,
-   "videos": 16,
-   "followers": 4726316,
-   "hits": 2
+   "last_read": "2027-01-02T02:39:25+00:00",
+   "reads": 3,
+   "files": 15,
+   "videos": 19,
+   "followers": 4723101,
+   "hits": 3
   },
   "albert_cancook": {
    "niche": "food",
@@ -400,11 +400,11 @@
    "by": "start",
    "added": "2026-12-23T12:39:56+00:00",
    "firsts": 0,
-   "last_read": "2026-12-29T07:43:10+00:00",
-   "reads": 3,
-   "files": 18,
+   "last_read": "2027-01-02T02:39:33+00:00",
+   "reads": 4,
+   "files": 17,
    "videos": 23,
-   "followers": 926916,
+   "followers": 926054,
    "hits": 1
   },
   "a24": {
@@ -436,13 +436,13 @@
    "niche": "film and photography",
    "by": "start",
    "added": "2026-12-23T12:39:56+00:00",
-   "last_read": "2026-12-30T06:09:40+00:00",
-   "reads": 5,
-   "files": 3,
-   "videos": 20,
-   "followers": 15715520,
+   "last_read": "2027-01-02T02:39:20+00:00",
+   "reads": 6,
+   "files": 2,
+   "videos": 18,
+   "followers": 15739183,
    "firsts": 0,
-   "hits": 1
+   "hits": 2
   },
   "natgeo": {
    "niche": "science and nature",
@@ -520,11 +520,11 @@
    "by": "start",
    "added": "2026-12-23T12:39:56+00:00",
    "firsts": 0,
-   "last_read": "2026-12-29T07:43:07+00:00",
-   "reads": 3,
+   "last_read": "2027-01-02T02:39:32+00:00",
+   "reads": 4,
    "files": 24,
    "videos": 25,
-   "followers": 2793003,
+   "followers": 2791773,
    "hits": 3
   },
   "redbull": {
@@ -580,12 +580,12 @@
    "by": "start",
    "added": "2026-12-23T12:39:56+00:00",
    "firsts": 0,
-   "last_read": "2026-12-29T07:43:00+00:00",
-   "reads": 2,
-   "files": 12,
+   "last_read": "2027-01-02T02:39:27+00:00",
+   "reads": 3,
+   "files": 13,
    "videos": 25,
-   "followers": 2701828,
-   "hits": 2
+   "followers": 2707021,
+   "hits": 3
   },
   "f1": {
    "niche": "sport and adventure",
@@ -603,11 +603,11 @@
    "niche": "fitness and health",
    "by": "start",
    "added": "2026-12-23T12:39:56+00:00",
-   "last_read": "2026-12-30T06:09:41+00:00",
-   "reads": 5,
+   "last_read": "2027-01-02T02:39:21+00:00",
+   "reads": 6,
    "files": 18,
    "videos": 20,
-   "followers": 17996423,
+   "followers": 17975467,
    "firsts": 0
   },
   "doctor.mike": {
@@ -628,23 +628,24 @@
    "by": "start",
    "added": "2026-12-23T12:39:56+00:00",
    "firsts": 0,
-   "last_read": "2026-12-29T07:43:08+00:00",
-   "reads": 3,
-   "files": 22,
-   "videos": 22,
-   "followers": 8888301,
-   "hits": 3
+   "last_read": "2027-01-02T02:39:32+00:00",
+   "reads": 4,
+   "files": 20,
+   "videos": 20,
+   "followers": 8901208,
+   "hits": 4
   },
   "hudabeauty": {
    "niche": "beauty and fashion",
    "by": "start",
    "added": "2026-12-23T12:39:56+00:00",
-   "last_read": "2026-12-28T09:09:37+00:00",
-   "reads": 3,
+   "last_read": "2027-01-02T02:39:26+00:00",
+   "reads": 4,
    "files": 3,
    "videos": 21,
-   "followers": 56153388,
-   "firsts": 0
+   "followers": 56147548,
+   "firsts": 0,
+   "hits": 1
   },
   "jamescharles": {
    "niche": "beauty and fashion",
@@ -698,11 +699,11 @@
    "by": "start",
    "added": "2026-12-23T12:39:56+00:00",
    "firsts": 0,
-   "last_read": "2026-12-29T07:43:11+00:00",
-   "reads": 3,
+   "last_read": "2027-01-02T02:39:34+00:00",
+   "reads": 4,
    "files": 25,
    "videos": 25,
-   "followers": 4765768
+   "followers": 4763641
   },
   "drewbinsky": {
    "niche": "travel",
@@ -720,11 +721,11 @@
    "niche": "music and dance",
    "by": "start",
    "added": "2026-12-23T12:39:56+00:00",
-   "last_read": "2026-12-30T06:09:41+00:00",
-   "reads": 5,
+   "last_read": "2027-01-02T02:39:22+00:00",
+   "reads": 6,
    "files": 10,
    "videos": 10,
-   "followers": 39753880,
+   "followers": 39745898,
    "firsts": 0,
    "hits": 1
   },
@@ -755,11 +756,11 @@
    "niche": "real people and stories",
    "by": "start",
    "added": "2026-12-23T12:39:56+00:00",
-   "last_read": "2026-12-29T07:43:02+00:00",
-   "reads": 3,
+   "last_read": "2027-01-02T02:39:28+00:00",
+   "reads": 4,
    "files": 21,
    "videos": 21,
-   "followers": 12566548,
+   "followers": 12561980,
    "firsts": 0
   },
   "goodnews_movement": {
@@ -839,11 +840,11 @@
    "niche": "satisfying",
    "by": "start",
    "added": "2026-12-23T12:39:56+00:00",
-   "last_read": "2026-12-29T07:43:03+00:00",
-   "reads": 3,
+   "last_read": "2027-01-02T02:39:29+00:00",
+   "reads": 4,
    "files": 23,
    "videos": 25,
-   "followers": 2442450,
+   "followers": 2440663,
    "hits": 2,
    "firsts": 0
   },
@@ -937,12 +938,12 @@
    "niche": "money",
    "by": "start",
    "added": "2026-12-23T12:39:56+00:00",
-   "last_read": "2026-12-29T07:43:04+00:00",
-   "reads": 3,
+   "last_read": "2027-01-02T02:39:29+00:00",
+   "reads": 4,
    "files": 17,
    "videos": 17,
-   "followers": 4108072,
-   "hits": 3,
+   "followers": 4109449,
+   "hits": 4,
    "firsts": 0
   },
   "casarthakahuja": {
@@ -1035,11 +1036,11 @@
    "by": "start",
    "added": "2026-12-23T12:39:56+00:00",
    "firsts": 0,
-   "last_read": "2026-12-26T11:12:50+00:00",
-   "reads": 1,
+   "last_read": "2027-01-02T02:39:24+00:00",
+   "reads": 2,
    "files": 19,
    "videos": 19,
-   "followers": 2260275
+   "followers": 2275935
   },
   "irjbalaji": {
    "niche": "tamil nadu",
@@ -1224,12 +1225,12 @@
    "rest_until": "2027-01-23T13:39:03+00:00"
   }
  },
- "tried_at": "2027-01-01T03:39:29+00:00",
+ "tried_at": "2027-01-02T02:39:17+00:00",
  "web_tried_at": "2026-12-23T12:45:12+00:00",
  "left": [],
  "swapped_at": "2026-12-23T12:47:53+00:00",
- "round_at": "2027-01-01T03:45:59+00:00",
- "updated": "2027-01-01T03:45:59+00:00",
+ "round_at": "2027-01-02T02:45:06+00:00",
+ "updated": "2027-01-02T02:45:06+00:00",
  "missed": {},
  "short": false,
  "tidied_at": "2026-12-29T07:45:06+00:00"

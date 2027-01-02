@@ -6776,7 +6776,503 @@
    "patterns": [
     "changes-land-exactly-on-the-beat"
    ]
+  },
+  {
+   "id": "17916257532670688",
+   "group": "hit",
+   "account": "gymshark",
+   "niche": "fitness and health",
+   "url": "https://www.instagram.com/reel/DhlWxathrEx/",
+   "posted": "2026-12-30T19:02:16+00:00",
+   "watched_at": "2027-01-02T02:41:10+00:00",
+   "rel": 53.5,
+   "views": 2441430,
+   "opening_words": "you vs you.",
+   "subject": "gym motivation",
+   "environment": "gym",
+   "look": "dimly lit, grainy, moody filter",
+   "camera": "static shot",
+   "story": "a man checks his phone in the gym, then starts lifting heavy weights",
+   "ending": "lifting heavy dumbbells",
+   "why": "the video builds a strong contrast between rest and effort, motivating viewers to push their limits",
+   "measured": {
+    "camera": {
+     "still": 1.0
+    },
+    "camera_moving": 0,
+    "duration": 14.2,
+    "cuts": 0,
+    "shot_s": 14.25,
+    "first_cut": null,
+    "motion": 0.95,
+    "opening_motion": 0.38,
+    "brightness": 33,
+    "colour": 29
+   },
+   "seen": "video",
+   "by": "gemini",
+   "patterns": [
+    "ghost-trail-effect-on-movement",
+    "one-way-contrasted-against-another"
+   ]
+  },
+  {
+   "id": "17953074360363077",
+   "group": "hit",
+   "account": "ankurwarikoo",
+   "niche": "money",
+   "url": "https://www.instagram.com/reel/DhpHmuuKm51/",
+   "posted": "2027-01-01T06:07:01+00:00",
+   "watched_at": "2027-01-02T02:41:10+00:00",
+   "rel": 20.0,
+   "views": 514211,
+   "opening_words": "When you’re going through a bad time,",
+   "subject": "Motivational speaker talks about self trust and resilience",
+   "environment": "Studio room with books",
+   "look": "Professional warm lighting with a motivational speaker and animated text",
+   "camera": "Static medium shot of the speaker, center framed",
+   "story": "Speaker discusses hard times, notes nobody truly understands you, reveals you are the only one who knows yourself, emphasizes self trust.",
+   "ending": "Speaker delivers the final encouraging message about never giving up on yourself.",
+   "why": "The emotional vulnerability and relatable message about isolation in hard times create a strong connection.",
+   "measured": {
+    "camera": {
+     "still": 1.0
+    },
+    "camera_moving": 0,
+    "duration": 53.8,
+    "cuts": 4,
+    "shot_s": 10.77,
+    "first_cut": 33.58,
+    "motion": 0.7,
+    "opening_motion": 1.96,
+    "brightness": 28,
+    "colour": 18
+   },
+   "seen": "video",
+   "by": "gemini",
+   "patterns": [
+    "changes-land-exactly-on-the-beat",
+    "floating-3d-objects-around-speaker"
+   ]
+  },
+  {
+   "id": "17906525043386668",
+   "group": "hit",
+   "account": "ranveer.brar",
+   "niche": "food",
+   "url": "https://www.instagram.com/reel/Dhhb2READai/",
+   "posted": "2026-12-29T06:30:08+00:00",
+   "watched_at": "2027-01-02T02:41:10+00:00",
+   "rel": 6.11,
+   "views": 1051825,
+   "subject": "Chef receives an unexpected food award trophy.",
+   "environment": "Overpass above a highway, later a studio.",
+   "look": "Dim night lighting, high-contrast digital elements, sharp focus.",
+   "camera": "Dynamic push-in through bridge railings, tracking camera movement.",
+   "story": "A box falls from an overpass onto the ground, someone opens it, revealing an award trophy held by a chef.",
+   "ending": "A chef proudly displays his Icon Chef award amidst animated fireworks.",
+   "why": "The dramatic transition from a highway drop to an unboxing hooks curiosity instantly.",
+   "measured": {
+    "camera": {
+     "push-in": 0.34,
+     "sideways": 0.31,
+     "still": 0.24,
+     "shaky": 0.11
+    },
+    "camera_moving": 76,
+    "duration": 21.2,
+    "cuts": 5,
+    "shot_s": 3.54,
+    "first_cut": 6.5,
+    "motion": 3.11,
+    "opening_motion": 2.9,
+    "brightness": 23,
+    "colour": 48
+   },
+   "seen": "video",
+   "by": "gemini",
+   "patterns": [
+    "open-on-something-that-needs-explaining",
+    "changes-land-exactly-on-the-beat"
+   ]
+  },
+  {
+   "id": "18029438927706608",
+   "group": "hit",
+   "account": "youneszarou",
+   "niche": "magic and tricks",
+   "url": "https://www.instagram.com/reel/DhmllLHx5za/",
+   "posted": "2026-12-31T06:31:18+00:00",
+   "watched_at": "2027-01-02T02:41:10+00:00",
+   "rel": 3.57,
+   "views": 11817477,
+   "opening_words": "JAFFNA Special",
+   "subject": "Surprising random follower with expensive gifts in Jaffna",
+   "environment": "Urban street and electronics store in Jaffna",
+   "look": "Bright daylight, vibrant street colors, casual social media video style",
+   "camera": "Dynamic handheld movement, fast tracking shots, close-ups of products",
+   "story": "Creator approaches random follower, finds out he followed him, takes him to a store, buys multiple expensive gadgets and appliances, pays at checkout, and celebrates.",
+   "ending": "Follower receives all purchased items as the creator and store crowd cheer and celebrate.",
+   "why": "High stakes generosity and the relatable fantasy of random good fortune keep viewers hooked until the end.",
+   "measured": {
+    "camera": {
+     "sideways": 0.49,
+     "up or down": 0.25,
+     "shaky": 0.17,
+     "push-in": 0.08
+    },
+    "camera_moving": 100,
+    "duration": 35.1,
+    "cuts": 16,
+    "shot_s": 2.06,
+    "first_cut": 5.67,
+    "motion": 6.62,
+    "opening_motion": 7.08,
+    "brightness": 46,
+    "colour": 22
+   },
+   "seen": "video",
+   "by": "gemini",
+   "patterns": [
+    "open-on-something-that-needs-explaining",
+    "changes-land-exactly-on-the-beat",
+    "numbers-made-visible-on-screen"
+   ]
+  },
+  {
+   "id": "18255231682309841",
+   "group": "hit",
+   "account": "kushakapila",
+   "niche": "comedy",
+   "url": "https://www.instagram.com/reel/Dg1uEJ0N69T/",
+   "posted": "2026-12-12T07:05:43+00:00",
+   "watched_at": "2027-01-02T02:41:10+00:00",
+   "rel": 2.33,
+   "views": 11721199,
+   "opening_words": "ma'am ma'am",
+   "subject": "two women playfully mock paparazzi culture",
+   "environment": "an outdoor paved courtyard with lush greenery",
+   "look": "natural daylight, casual style, authentic handheld vertical video",
+   "camera": "close-up tracking shots, rapid pans between subjects, handheld shaky movement",
+   "story": "photographers catch a woman greeting a celebrity, they exchange funny banter about fashion and paparazzi, then a third person arrives in a car.",
+   "ending": "the celebrity points at the newcomer while mocking his jacket.",
+   "why": "humorous dialogue and relatable mockery of celebrity culture keep viewers entertained throughout.",
+   "measured": {
+    "camera": {
+     "sideways": 0.76,
+     "up or down": 0.14,
+     "still": 0.06,
+     "pull-back": 0.04
+    },
+    "camera_moving": 94,
+    "duration": 63.4,
+    "cuts": 16,
+    "shot_s": 3.73,
+    "first_cut": 2.42,
+    "motion": 4.58,
+    "opening_motion": 8.95,
+    "brightness": 40,
+    "colour": 41
+   },
+   "seen": "video",
+   "by": "gemini",
+   "patterns": [
+    "opening-line-speaks-straight-to-you",
+    "uncannily-specific-moment-viewers-recognise"
+   ]
+  },
+  {
+   "id": "18109026445996149",
+   "group": "hit",
+   "account": "riswan_freestyle",
+   "niche": "sport and adventure",
+   "url": "https://www.instagram.com/reel/DgY_z3Bx2ZB/",
+   "posted": "2026-12-01T03:19:40+00:00",
+   "watched_at": "2027-01-02T02:41:10+00:00",
+   "rel": 2.17,
+   "views": 2807781,
+   "subject": "A poorly aimed soccer kick hits a screen.",
+   "environment": "An indoor stage with bright lights and an audience.",
+   "look": "Bright stage lighting with a blue and black theme.",
+   "camera": "Handheld panning shot following the action.",
+   "story": "A man kicks a soccer ball on stage, the camera pans to follow it, and it accidentally strikes a large LED screen, causing gasps and laughter.",
+   "ending": "The camera pans to the audience reacting and clapping.",
+   "why": "The unexpected and accidental destruction of stage equipment creates a humorous and shocking moment.",
+   "measured": {
+    "camera": {
+     "sideways": 1.0
+    },
+    "camera_moving": 100,
+    "duration": 7.0,
+    "cuts": 0,
+    "shot_s": 7.0,
+    "first_cut": null,
+    "motion": 6.74,
+    "opening_motion": 8.03,
+    "brightness": 33,
+    "colour": 51
+   },
+   "seen": "video",
+   "by": "gemini",
+   "patterns": [
+    "confident-face-close-to-the-lens",
+    "unbroken-visual-flow-between-moments",
+    "careless-act-where-safety-matters-most"
+   ]
+  },
+  {
+   "id": "18083074106441104",
+   "group": "hit",
+   "account": "hudabeauty",
+   "niche": "beauty and fashion",
+   "url": "https://www.instagram.com/reel/DhXuk2HB3Id/",
+   "posted": "2026-12-25T14:00:48+00:00",
+   "watched_at": "2027-01-02T02:41:10+00:00",
+   "rel": 3.47,
+   "views": 5428442,
+   "subject": "decorating a makeup palette shaped cookie",
+   "environment": "clean white studio surface",
+   "look": "bright saturated colors with realistic metallic food textures",
+   "camera": "static top down close up shot",
+   "story": "a hand squeezes icing into a molded cookie compartment to simulate makeup",
+   "ending": "the cookie compartment fills completely with smooth red icing",
+   "why": "viewers stay to watch the satisfying precision of icing filling a molded shape",
+   "seen": "cover",
+   "by": "gemini",
+   "patterns": []
+  },
+  {
+   "id": "17991370169892341",
+   "group": "hit",
+   "account": "netflix_in",
+   "niche": "film and photography",
+   "url": "https://www.instagram.com/reel/Dhk20DYuhWA/",
+   "posted": "2026-12-30T14:30:03+00:00",
+   "watched_at": "2027-01-02T02:41:10+00:00",
+   "rel": 2.98,
+   "views": 3596736,
+   "subject": "A close-up portrait of a smiling woman",
+   "environment": "An indoor setting with soft lighting",
+   "look": "Cinematic cool tones with soft natural lighting",
+   "camera": "Close-up static shot focused on the face",
+   "story": "A person looks thoughtfully to the side before glancing into the camera with a warm smile.",
+   "ending": "A gentle expression of contentment while looking away.",
+   "why": "The emotional, serene facial expression creates an immediate sense of intimacy and curiosity.",
+   "seen": "cover",
+   "by": "gemini",
+   "patterns": [
+    "confident-face-close-to-the-lens"
+   ]
+  },
+  {
+   "id": "18116853950618596",
+   "group": "ordinary",
+   "account": "gymshark",
+   "niche": "fitness and health",
+   "url": "https://www.instagram.com/reel/DhLtj5ahY2K/",
+   "posted": "2026-12-20T20:00:05+00:00",
+   "watched_at": "2027-01-02T02:41:10+00:00",
+   "rel": 0.9,
+   "views": 41002,
+   "opening_words": "I've realized a lot of people fall off their goals because they start with this intensity that they just can't maintain",
+   "subject": "consistency vs intensity in fitness goals",
+   "environment": "gym with wooden wall paneling",
+   "look": "warm gym lighting with cinematic color grading",
+   "camera": "handheld close-ups alternating with steady workout shots",
+   "story": "speaker explains why intense starts fail, contrasts short term intensity with long term consistency, gives advice on building sustainable habits.",
+   "ending": "speaker gives final advice about building a consistent routine and locking in on it",
+   "why": "relatable fitness struggle explained directly to camera with dynamic visual pacing keeps viewers engaged",
+   "measured": {
+    "camera": {
+     "shaky": 0.45,
+     "still": 0.31,
+     "up or down": 0.15,
+     "push-in": 0.05,
+     "sideways": 0.03
+    },
+    "camera_moving": 69,
+    "duration": 56.9,
+    "cuts": 19,
+    "shot_s": 2.85,
+    "first_cut": 2.67,
+    "motion": 5.01,
+    "opening_motion": 2.26,
+    "brightness": 36,
+    "colour": 32
+   },
+   "seen": "video",
+   "by": "gemini",
+   "patterns": [
+    "opening-line-speaks-straight-to-you"
+   ]
+  },
+  {
+   "id": "18106636799454706",
+   "group": "ordinary",
+   "account": "ankurwarikoo",
+   "niche": "money",
+   "url": "https://www.instagram.com/reel/DhlElZwqkm2/",
+   "posted": "2026-12-30T16:23:41+00:00",
+   "watched_at": "2027-01-02T02:41:10+00:00",
+   "rel": 0.66,
+   "views": 17033,
+   "opening_words": "That's probably the best answer I've heard on overthinking.",
+   "subject": "Why overthinking happens between possibility and probability",
+   "environment": "podcast studio with black background",
+   "look": "dark studio lighting with colourful illustrative stock footage",
+   "camera": "close-up shots with handheld movement and push-ins",
+   "story": "A speaker explains overthinking using examples of extreme possibilities versus probabilities, illustrating how the mind confuses the two with relatable relationship fears.",
+   "ending": "The speaker concludes that overthinking is merely blurring the line between probability and possibility in the mind.",
+   "why": "It names a common mental trap using vivid, relatable examples, making viewers recognize their own thought patterns.",
+   "measured": {
+    "camera": {
+     "shaky": 0.51,
+     "sideways": 0.23,
+     "push-in": 0.15,
+     "up or down": 0.1
+    },
+    "camera_moving": 100,
+    "duration": 48.0,
+    "cuts": 22,
+    "shot_s": 2.09,
+    "first_cut": 2.08,
+    "motion": 2.36,
+    "opening_motion": 1.45,
+    "brightness": 18,
+    "colour": 46
+   },
+   "seen": "video",
+   "by": "gemini",
+   "patterns": [
+    "opening-line-speaks-straight-to-you"
+   ]
+  },
+  {
+   "id": "17923791012498100",
+   "group": "ordinary",
+   "account": "ranveer.brar",
+   "niche": "food",
+   "url": "https://www.instagram.com/reel/Dhhr48CgDFv/",
+   "posted": "2026-12-29T08:50:04+00:00",
+   "watched_at": "2027-01-02T02:41:10+00:00",
+   "rel": 0.63,
+   "views": 106703,
+   "opening_words": "bicky se hi hamari",
+   "subject": "chef talking about a famous traditional winter dal",
+   "environment": "well-lit modern kitchen with shelves",
+   "look": "warm natural light with professional colour grading",
+   "camera": "handheld medium shot facing the presenter",
+   "story": "presenter introduces a traditional recipe, shows ingredients, demonstrates cooking steps, and presents the final dish",
+   "ending": "shows the final prepared dal with channel logo",
+   "why": "the presenter's engaging energy and the appeal of traditional comfort food keep viewers hooked",
+   "measured": {
+    "camera": {
+     "sideways": 0.65,
+     "shaky": 0.18,
+     "still": 0.14,
+     "up or down": 0.03
+    },
+    "camera_moving": 86,
+    "duration": 24.7,
+    "cuts": 6,
+    "shot_s": 3.52,
+    "first_cut": 6.17,
+    "motion": 5.53,
+    "opening_motion": 6.92,
+    "brightness": 49,
+    "colour": 31
+   },
+   "seen": "video",
+   "by": "gemini",
+   "patterns": [
+    "changes-land-exactly-on-the-beat"
+   ]
+  },
+  {
+   "id": "17964342351298369",
+   "group": "ordinary",
+   "account": "youneszarou",
+   "niche": "magic and tricks",
+   "url": "https://www.instagram.com/reel/Dhi5w0yRFN8/",
+   "posted": "2026-12-29T20:10:34+00:00",
+   "watched_at": "2027-01-02T02:41:10+00:00",
+   "rel": 0.76,
+   "views": 2506732,
+   "opening_words": "So guys this guy came to me",
+   "subject": "buying an umrah flight ticket for a stranger",
+   "environment": "outside a building at night",
+   "look": "warm outdoor lighting at night, casual street clothing",
+   "camera": "handheld camera with sudden push-ins and shaky moments",
+   "story": "a stranger asks for an umrah flight, the creator books and pays for it on his phone, then surprises the man with a boarding pass and a hug",
+   "ending": "the creator and the happy recipient exchange goodbyes and a thumbs up",
+   "why": "acts of unexpected kindness and generosity always create strong emotional engagement and curiosity about the recipient's reaction",
+   "measured": {
+    "camera": {
+     "sideways": 0.51,
+     "push-in": 0.25,
+     "shaky": 0.25
+    },
+    "camera_moving": 100,
+    "duration": 32.0,
+    "cuts": 19,
+    "shot_s": 1.6,
+    "first_cut": 2.75,
+    "motion": 5.14,
+    "opening_motion": 3.36,
+    "brightness": 41,
+    "colour": 43
+   },
+   "seen": "video",
+   "by": "gemini",
+   "patterns": [
+    "cut-from-real-scene-into-device-screen",
+    "show-the-stages-from-raw-to-finished",
+    "doubter-or-rival-is-visibly-won-over"
+   ]
+  },
+  {
+   "id": "18144602443628467",
+   "group": "ordinary",
+   "account": "kushakapila",
+   "niche": "comedy",
+   "url": "https://www.instagram.com/reel/DgzpTc4Sya0/",
+   "posted": "2026-12-11T11:42:52+00:00",
+   "watched_at": "2027-01-02T02:41:10+00:00",
+   "rel": 1.09,
+   "views": 5474649,
+   "opening_words": "baby humare relationship mein gap aa gaya hai",
+   "subject": "Woman talks in slang terms",
+   "environment": "Bright modern living room",
+   "look": "Bright natural lighting, casual aesthetic indoors",
+   "camera": "Mainly still and sideways tracking shots",
+   "story": "A woman speaks in absurd slang terms about relationships, food, and daily life, frustrating her partner.",
+   "ending": "She recommends a skincare product directly to the camera.",
+   "why": "The comedic contrast between traditional settings and hyper-modern slang keeps viewers amused.",
+   "measured": {
+    "camera": {
+     "still": 0.34,
+     "sideways": 0.33,
+     "push-in": 0.12,
+     "shaky": 0.1,
+     "up or down": 0.09,
+     "pull-back": 0.03
+    },
+    "camera_moving": 66,
+    "duration": 90.0,
+    "cuts": 50,
+    "shot_s": 1.76,
+    "first_cut": 1.92,
+    "motion": 1.56,
+    "opening_motion": 0.71,
+    "brightness": 51,
+    "colour": 32
+   },
+   "seen": "video",
+   "by": "gemini",
+   "patterns": [
+    "overuse-trendy-slang-for-absurd-contrast"
+   ]
   }
  ],
- "updated": "2027-01-01T03:45:59+00:00"
+ "updated": "2027-01-02T02:45:06+00:00"
 }
