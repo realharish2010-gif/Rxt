@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated_at": "2027-01-02T00:39:10+00:00",
+ "updated_at": "2027-01-02T01:39:22+00:00",
  "counts": {
   "reel": 49,
   "feed": 15
@@ -5289,21 +5289,22 @@
    "topic_cluster": "about RXT",
    "objective": "promote RXT",
    "values": {
-    "1h": 0
+    "1h": 0,
+    "1d": 27
    },
-   "latest_checkpoint": "1h",
+   "latest_checkpoint": "1d",
    "latest": {
-    "views": 0,
-    "reach": 0,
-    "likes": 0,
+    "views": 27,
+    "reach": 14,
+    "likes": 4,
     "comments": 0,
     "saved": 0,
     "shares": 0,
-    "ig_reels_avg_watch_time": 0,
-    "total_interactions": 0,
-    "ig_reels_video_view_total_time": 0,
+    "ig_reels_avg_watch_time": 3305,
+    "total_interactions": 4,
+    "ig_reels_video_view_total_time": 42969,
     "reposts": 0,
-    "reels_skip_rate": 0
+    "reels_skip_rate": 69.2
    },
    "latest_status": {
     "views": "measured",
@@ -5319,7 +5320,11 @@
     "reels_skip_rate": "measured"
    },
    "derived": {
-    "hook_hold": 1.0
+    "engagement_rate": 0.2857,
+    "saves_per_1k_reach": 0.0,
+    "shares_per_1k_reach": 0.0,
+    "hook_hold": 0.308,
+    "views_per_viewer": 1.93
    },
    "legacy": false,
    "lift": {
@@ -5328,10 +5333,16 @@
      "baseline": 11.5,
      "n": 12,
      "log": -2.5257286443082556
+    },
+    "1d": {
+     "x": 0.54,
+     "baseline": 51.0,
+     "n": 14,
+     "log": -0.6190392084062235
     }
    },
-   "compare_at": null,
-   "score": null
+   "compare_at": "1d",
+   "score": 0.54
   },
   {
    "media_id": "17961236073336940",
@@ -7485,5 +7496,5 @@
    "audience demographics (under 100 followers)"
   ]
  },
- "updated": "2027-01-02T00:39:10+00:00"
+ "updated": "2027-01-02T01:39:22+00:00"
 }
